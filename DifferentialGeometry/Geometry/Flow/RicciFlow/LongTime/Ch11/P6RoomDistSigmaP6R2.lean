@@ -1,38 +1,21 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SelectionRetainedP6R2
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6LateCoreP6X
 
-/-!
-# `hroom` / `hdistσ` 的 producer 与 `CanonicalLateCore_P6X` 链对接（O-CH11-P6REST2 G2，`_P6R2`）
-
-* `hdistσ_of_retained_P6R2`：G1 的 ball ⑧ + `L = √(R₀ r²)/4` + `R₀ ≤ R` + `R₀ r² → ∞` ⇒ closed 主形
-  `false_of_selection_eventSlab_late_closed_Cg_P6S3` 的 `hdistσ` binder 逐字（任意 `Aκ ≥ A + 3`；
-  `L/√R ≤ r/4`、eventually `1/√R ≤ r`）。
-* `lateCoreAt_of_selected_retained_P6R2` / **`canonicalLateCore_of_selected_retained_P6R2`**：
-  `canonicalLateCore_of_selected_P6X` 的副本，selection 换成 G1 `selection_of_bad_sequence_retained_P6R2`；
-  gap binder `hP6R` = 旧 `hP6` 的全部前件 **再加** `R ≤ ρ(Tn)⁻²`（selector ④，旧链丢掉）、per-n `hroom`、
-  per-n ball、主形形 `hdistσ`（`Aκ := A + 3`）。前件更多 ⇒ 新定理强于旧定理（consumer `example`）。
-  闭合 `hP6R` 时 `hroom` / `hdistσ` 逐字交给 closed 主形（`K := fun k => F.tower.history (ind k)`、
-  `hKh := rfl`），不再是 binder。
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal Topology ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 namespace ObservedHistory
 
-/-- **`hdistσ` producer（`_P6R2`）**：selector 的 ball `d_σ(O_σ, y) < (A+1) r`、`L = √(R₀ r²)/4`、
-`R₀ ≤ R`、`R₀ r² → ∞` ⇒ eventually `d_σ(O_σ, y) + (L+1)/√R ≤ Aκ r`（`A + 3 ≤ Aκ`）。结论逐字 =
-closed 主形 `hdistσ` binder。 -/
 theorem hdistσ_of_retained_P6R2 {Kh : ℕ → ObservedHistory.{u}} {A Aκ : ℝ} (hA : 0 < A)
     (hAκ : A + 3 ≤ Aκ)
     {σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon} {y : ∀ n, ((Kh n).stageAt (σ n)).Carrier}
@@ -81,22 +64,20 @@ theorem hdistσ_of_retained_P6R2 {Kh : ℕ → ObservedHistory.{u}} {A Aκ : ℝ
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Geometry.Collapse
 open scoped ENNReal
 
 universe u
 
-/-- 单个 `A > 1` 处的 (b) ⇐ retained selection 反证（`_P6R2`）：`lateCoreAt_of_selected_P6X` 的副本，
-selection 换 G1 retained 版，gap binder `hP6R` 多收 `R ≤ ρ(Tn)⁻²`、per-n `hroom`、per-n ball、`hdistσ`。 -/
 theorem lateCoreAt_of_selected_retained_P6R2 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     (hanti : AntitoneOn q.neckRadius (Ici 0))
     (hcan : HistoryCanonicalSupply_C11S F q.neckRadius ε C1 C2)
     (hder : TimeDerivativeSupply_C11E F q.neckRadius Ctime)
@@ -229,13 +210,8 @@ theorem lateCoreAt_of_selected_retained_P6R2 {P : OrientedThreeStage.{u}} {g : P
   exact hP6R ind Tn pT r hr hlate htime hsmall hvol aSeed haT hclock (fun k => (hst k).some) σ y R
     hsT has L hRdef hRpos hRr hL hbad hgood hwin hwin' hroomT hradii hQρ hroom hball hdistσ
 
-/-- **G2 主定理：(b) 最小合同 ⇐ native canonical + native time-derivative + retained selection 缺口
-`hP6R`（`_P6R2`）**。`A ≤ 2` 借 `max A 2`（`lateCoreAt_mono_P6X`）。`hP6R` 比
-`canonicalLateCore_of_selected_P6X` 的 `hP6` 多四个前件：`R ≤ ρ(Tn)⁻²`、per-n `hroom`、per-n ball
-`y ∈ B_σ(O_σ, (A+1) r)`、`hdistσ`（`Aκ := A + 3`）——后两个正是 closed 主形
-`false_of_selection_eventSlab_late_closed_Cg_P6S3` 的 `hroom` / `hdistσ` binder。 -/
 theorem canonicalLateCore_of_selected_retained_P6R2 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     (hanti : AntitoneOn q.neckRadius (Ici 0))
     (hcan : HistoryCanonicalSupply_C11S F q.neckRadius ε C1 C2)
     (hder : TimeDerivativeSupply_C11E F q.neckRadius Ctime)
@@ -290,14 +266,4 @@ theorem canonicalLateCore_of_selected_retained_P6R2 {P : OrientedThreeStage.{u}}
   exact lateCoreAt_mono_P6X (lateCoreAt_of_selected_retained_P6R2 hanti hcan hder hA2 (hP6R _ hA2))
     hA (le_max_left _ _)
 
-/-- consumer：retained 链严格强于旧链——`canonicalLateCore_of_selected_P6X`（旧 `hP6`）由本文件主定理
-推出（`hP6R` 的四个新前件直接丢弃）。 -/
-example : type_of% @canonicalLateCore_of_selected_P6X.{u} := by
-  intro P g F q ε C1 C2 Ctime hanti hcan hder hP6
-  refine canonicalLateCore_of_selected_retained_P6R2 hanti hcan hder ?_
-  intro A hA ind Kh Tn pT r hr hlate htime hsmall hvol aSeed haT hclock seedTrace σ y R hsT has L
-    hRdef hRpos hRr hL hbad hgood hwin hwin' hroomT hradii _ _ _ _
-  exact hP6 A hA ind Tn pT r hr hlate htime hsmall hvol aSeed haT hclock seedTrace σ y R hsT has L
-    hRdef hRpos hRr hL hbad hgood hwin hwin' hroomT hradii
-
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

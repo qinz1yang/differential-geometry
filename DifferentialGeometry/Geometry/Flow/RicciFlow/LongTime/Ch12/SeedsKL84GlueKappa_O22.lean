@@ -1,26 +1,17 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SeedsKL84Glue_O12
 
-/-!
-# CH12-O22 G5: KL84.2 ⇒ `hG2`, glue with an existential traced-region radius `κ₀ r0`
-
-Same as `hG2_of_kl82_v3_O22` but `hG2c` only provides some radius factor `κ₀ > 0` (in the ∃-list)
-instead of the fixed `1/40`; it accepts every fixed-radius form (`r0/8`, `r0/40`, …) and the
-radius `κ₀ r0` with `κ₀` depending on the canonical-neighbourhood constants that the spatial
-route to Sub86.3 produces.  Glue constants: `κ := min κ₀ (min τ₂ (1/(K+1)))`, `σ κ ≤ κ₀/2`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
+  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
   DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Riemannian
   DifferentialGeometry.Geometry.Riemannian.VolumeComparison DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -96,11 +87,8 @@ private theorem sub_div_mul_square_eq_O22 (t v x : ℝ) (hx : x ≠ 0) :
   rw [div_mul_cancel₀ _ (pow_ne_zero 2 hx)]
   ring
 
-/-- KL84.2 in the exact `hG2` shape of `W2_of_G2_CX2`, from KL82.1 (`hKL82`, `[FROZEN v2]
-CH12-O11` shape), the slice pinching input `hpinchS` (`hpinchS_O16`) and KL Lemma 86.2 in
-traced-family form with radius `κ₀ * r0`, `κ₀` existential (`[FROZEN] CH12-O22 G5`). -/
 theorem hG2_of_kl82_kappa_O22 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     (_hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
     (hKL82 : ∀ w : ℝ, 0 < w → ∃ τ₀ K₀ : ℝ, 0 < τ₀ ∧ τ₀ ≤ 1 ∧ 0 < K₀ ∧
       ∀ (H : ObservedHistory.{u}) (top : Icc (0 : ℝ) H.horizon) (x0 : (H.stageAt top).Carrier)
@@ -375,9 +363,8 @@ theorem hG2_of_kl82_kappa_O22 {P : OrientedThreeStage.{u}} {g : P.Metric}
       have h3 : 0 ≤ (σ * κ * θ * r) ^ 3 := by positivity
       linarith only [mul_le_mul_of_nonneg_right hc₁sd h3]
 
-/-- `hG2c v2` (radius `r0 / 40`, `[FROZEN v2] CH12-O22`) gives the `κ₀`-form with `κ₀ = 1/40`. -/
 theorem hG2c_kappa_of_v2_O22 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     (hG2c : ∃ ε C₁ K τ₁ τ₂ b T : ℝ, 0 < ε ∧ 1 ≤ C₁ ∧ 0 < K ∧ 0 < τ₁ ∧ 0 < τ₂ ∧ 0 < b ∧ 0 < T ∧
       ∀ s : RegularSlice F.observation, T ≤ s.time →
       ∀ (x0 : (s.history.stageAt (sliceTop_S8 s)).Carrier) (r0 : ℝ), 0 < r0 →
@@ -442,4 +429,4 @@ theorem hG2c_kappa_of_v2_O22 {P : OrientedThreeStage.{u}} {g : P.Metric}
   rw [e]
   exact hTF u hau hut
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

@@ -214,5 +214,4 @@ theorem integration_by_parts_of_tsupport_subset_boundary_chart
   · rw [voss_weyl_divergence_with_boundary_formula g (alpha : M) X
       (hs (subset_tsupport f hx))]
 
-
 end DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary

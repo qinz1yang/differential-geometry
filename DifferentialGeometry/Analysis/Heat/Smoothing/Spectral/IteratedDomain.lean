@@ -262,7 +262,6 @@ private lemma iteratedResolventL2_oneMinusLapHeat_basis
   rw [h_eq_basis] at h_rhs
   exact h_rhs.symm
 
-
 private lemma hasSum_repr_smul_mapL {ι : Type*} {X Y : Type*}
     [NormedAddCommGroup X] [InnerProductSpace ℝ X]
     [NormedAddCommGroup Y] [NormedSpace ℝ Y]

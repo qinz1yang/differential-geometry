@@ -1,7 +1,7 @@
 import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
-
 import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Product
 import DifferentialGeometry.Geometry.Curvature.Bounds.RicciOperatorNorm
+
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
@@ -159,7 +159,6 @@ theorem metricDerivNormSupOn_self
   · exact Real.sSup_nonneg (fun r hr => by
       obtain ⟨a, _ha, x, _hx, rfl⟩ := hr
       rw [metricDerivNorm_self])
-
 
 end CheegerGromovCompactness
 end DifferentialGeometry

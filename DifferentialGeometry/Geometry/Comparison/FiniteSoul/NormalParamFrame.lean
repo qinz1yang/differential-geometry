@@ -3,22 +3,6 @@ import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalTubeDefs
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalTubeLocal
 import DifferentialGeometry.Analysis.Calculus.ContDiff.OrthonormalBasis
 
-/-!
-# Orthonormal normal frames of a `C^r` slice (lane CMS3-CARRIER, group G2, part 1)
-
-Ingredients of the §10 normal parametrization (`exists_normalParametrization`):
-* sections of `TM` ALONG a map `b : X → M`: sums, scalar multiples, finite sums, the zero section,
-  and the bump trick (a scalar with closed support inside an open set where the section is `C^m`);
-* `eq_sum_bilin_basis`: coefficients in a basis orthonormal for a symmetric form;
-* `exists_sliceNormalFrame`: in a slice chart `c` of order `r` onto an affine subspace `A`, a
-  `C^{r−1}` family `ν_k`, `k : Fin (dim − d)`, orthonormal for the slice coefficients of `g`,
-  orthogonal to `A.direction` and spanning the coefficient-normal space. It is the orthonormalisation
-  (tree `ContDiffOn.exists_orthonormal_basis`) of the raise `N = G⁻¹|_{Dᗮ}`;
-* `sliceNormalFrame_*`: the vectors `n_k y = d(c⁻¹)(ν_k (c y))` are a `g`-orthonormal frame of the
-  normal space `ν_y S` at `y ∈ S ∩ c.source` (frame identity `v = Σ g(v, n_k) n_k`), and `C^{r−1}`
-  along any `C^{r−1}` map.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -37,7 +21,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {G : Type*} [TopologicalSpace G] {J : ModelWithCorners ℝ F G}
   {X : Type*} [TopologicalSpace X] [ChartedSpace G X] {m : ℕ∞ω} {b : X → M} {x₀ : X}
 
-/-- Sum of two `C^m` vector fields along a map. -/
 theorem contMDiffAt_along_add {v w : ∀ x, TangentSpace I (b x)}
     (hv : ContMDiffAt J I.tangent m (fun x => (⟨b x, v x⟩ : TangentBundle I M)) x₀)
     (hw : ContMDiffAt J I.tangent m (fun x => (⟨b x, w x⟩ : TangentBundle I M)) x₀) :
@@ -49,7 +32,6 @@ theorem contMDiffAt_along_add {v w : ∀ x, TangentSpace I (b x)}
     (e.open_baseSet.mem_nhds (mem_baseSet_trivializationAt E (TangentSpace I) (b x₀)))] with x hx
   exact (e.linear ℝ hx).map_add (v x) (w x)
 
-/-- A `C^m` scalar multiple of a `C^m` vector field along a map. -/
 theorem contMDiffAt_along_smul {f : X → ℝ} {v : ∀ x, TangentSpace I (b x)}
     (hf : ContMDiffAt J 𝓘(ℝ, ℝ) m f x₀)
     (hv : ContMDiffAt J I.tangent m (fun x => (⟨b x, v x⟩ : TangentBundle I M)) x₀) :
@@ -61,7 +43,6 @@ theorem contMDiffAt_along_smul {f : X → ℝ} {v : ∀ x, TangentSpace I (b x)}
     (e.open_baseSet.mem_nhds (mem_baseSet_trivializationAt E (TangentSpace I) (b x₀)))] with x hx
   exact (e.linear ℝ hx).map_smul (f x) (v x)
 
-/-- The zero vector field along a `C^m` map. -/
 theorem contMDiffAt_along_zero (hb : ContMDiffAt J I m b x₀) :
     ContMDiffAt J I.tangent m (fun x => (⟨b x, (0 : TangentSpace I (b x))⟩ : TangentBundle I M))
       x₀ := by
@@ -72,7 +53,6 @@ theorem contMDiffAt_along_zero (hb : ContMDiffAt J I m b x₀) :
     (e.open_baseSet.mem_nhds (mem_baseSet_trivializationAt E (TangentSpace I) (b x₀)))] with x hx
   exact (e.linear ℝ hx).map_zero
 
-/-- A finite sum of `C^m` vector fields along a `C^m` map. -/
 theorem contMDiffAt_along_sum {ι : Type*} (s : Finset ι) {v : ι → ∀ x, TangentSpace I (b x)}
     (hb : ContMDiffAt J I m b x₀)
     (hv : ∀ i ∈ s, ContMDiffAt J I.tangent m
@@ -88,8 +68,6 @@ theorem contMDiffAt_along_sum {ι : Type*} (s : Finset ι) {v : ι → ∀ x, Ta
     exact contMDiffAt_along_add (hv a (Finset.mem_insert_self a s))
       (ih fun i hi => hv i (Finset.mem_insert_of_mem hi))
 
-/-- **Bump trick.** A scalar with closed support inside a set `W` times a vector field that is
-`C^m` at the points of `W` is `C^m` along a `C^m` map. -/
 theorem contMDiffAt_along_smul_of_tsupport {f : X → ℝ} {v : ∀ x, TangentSpace I (b x)}
     {W : Set X} (hfW : tsupport f ⊆ W) (hf : ContMDiffAt J 𝓘(ℝ, ℝ) m f x₀)
     (hb : ContMDiffAt J I m b x₀)
@@ -107,7 +85,6 @@ end Along
 
 section Basis
 
-/-- Coefficients in a basis orthonormal for a symmetric bilinear form. -/
 theorem eq_sum_bilin_basis {W : Type*} [AddCommGroup W] [Module ℝ W] {ι : Type*} [Fintype ι]
     [DecidableEq ι] (β : Module.Basis ι ℝ W) (B : W →ₗ[ℝ] W →ₗ[ℝ] ℝ)
     (hB : ∀ i j, B (β i) (β j) = if i = j then 1 else 0) (w : W) :
@@ -130,10 +107,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 variable {r : ℕ∞}
 
-/-- **Normal frame in a slice chart (coefficient form).** In a partial diffeomorphism `c` of order
-`r ≥ 1` and for an affine subspace `A` of dimension `d`, there are `C^{r−1}` vectors
-`ν_k`, `k : Fin (dim − d)`, orthonormal for the coefficients of `g`, orthogonal to `A.direction`,
-and spanning the coefficient-normal space. -/
 theorem exists_sliceNormalFrame (hr : 1 ≤ r)
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (c : PartialDiffeomorph I 𝓘(ℝ, E) M E (r : ℕ∞ω)) (A : AffineSubspace ℝ E) {d : ℕ}
@@ -228,7 +201,6 @@ theorem exists_sliceNormalFrame (hr : 1 ≤ r)
         rw [hBf_apply, ← hvN]
 
 omit [FiniteDimensional ℝ E] in
-/-- The metric along the frame vector `d(c⁻¹)(a)`, read in the chart. -/
 theorem inner_mfderiv_symm_slice (hr : 1 ≤ r)
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     {c : PartialDiffeomorph I 𝓘(ℝ, E) M E (r : ℕ∞ω)} {y : M} (hy : y ∈ c.source) (a : E)
@@ -243,9 +215,6 @@ theorem inner_mfderiv_symm_slice (hr : 1 ≤ r)
     (mfderiv_apply_mfderiv_symm_of_mem_source_ofOrder hk0 hy a)
 
 omit [FiniteDimensional ℝ E] in
-/-- **The slice normal frame on `M`.** For `y ∈ S ∩ c.source` (slice chart onto `A`), the vectors
-`n_k = d(c⁻¹)(ν_k (c y))` are `g`-orthonormal, normal to `S`, and every normal vector is
-`Σ g(v, n_k) n_k`. -/
 theorem sliceNormalFrame_spec (hr : 1 ≤ r)
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     {c : PartialDiffeomorph I 𝓘(ℝ, E) M E (r : ℕ∞ω)} {A : AffineSubspace ℝ E}
@@ -309,9 +278,6 @@ theorem sliceNormalFrame_spec (hr : 1 ≤ r)
     exact hv'.trans (h1.trans (h2.trans h3))
 
 omit [FiniteDimensional ℝ E] in
-/-- **Regularity of the slice frame along a map.** If `b` is `C^{r−1}` at `x₀` with `b x₀` in the
-chart source and `ν_k` is `C^{r−1}` on the chart target, then `x ↦ ⟨b x, d(c⁻¹)(ν_k (c (b x)))⟩` is
-`C^{r−1}` at `x₀`. -/
 theorem contMDiffAt_sliceFrame_along (hr : 1 ≤ r)
     {c : PartialDiffeomorph I 𝓘(ℝ, E) M E (r : ℕ∞ω)} {ν : E → E}
     (hν : ContDiffOn ℝ ((r - 1 : ℕ∞) : ℕ∞ω) ν c.target)

@@ -8,10 +8,10 @@ open Set Bundle Manifold DifferentialGeometry
 open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 
@@ -21,7 +21,7 @@ theorem PartialStandardSolution.exists_strict_extension_of_closed_restart
     (hlifetime : S.lifetime = ENNReal.ofReal T)
     (G H : ℝ → SmoothRiemannianMetric (𝓡 3) E3)
     (hagree : ∀ t ∈ Ico 0 T, G t = S.metric t)
-    (hGinitial : G 0 = DifferentialGeometry.PDE.RicciFlow.StandardCap.metric)
+    (hGinitial : G 0 = DifferentialGeometry.RicciFlow.StandardCap.metric)
     (hGcomplete : ∀ t ∈ Icc 0 T, RiemannianMetricComplete (G t))
     (hGjets :
       ∀ (r : ℕ) (x₀ : E3) (i j : Fin (Module.finrank ℝ E3)),
@@ -78,7 +78,7 @@ theorem PartialStandardSolution.exists_strict_extension_of_closed_restart
     gluedFamily_of_lt G H T ht
   have hrightSlice (t : ℝ) (ht : T ≤ t) : F t = H (t - T) :=
     gluedFamily_of_ge G H T ht
-  have hFzero : F 0 = DifferentialGeometry.PDE.RicciFlow.StandardCap.metric :=
+  have hFzero : F 0 = DifferentialGeometry.RicciFlow.StandardCap.metric :=
     (hleftSlice 0 hT).trans hGinitial
   have hFcomplete :
       ∀ t ∈ Icc 0 (T + τ), RiemannianMetricComplete (F t) := by
@@ -149,4 +149,4 @@ theorem PartialStandardSolution.exists_strict_extension_of_closed_restart
     exact (hleftSlice t htT).trans (hagree t ⟨htdomain.1, htT⟩)
   exact ⟨Q, rfl, rfl, hextends, hstrict, hFcomplete, hFcurvature⟩
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

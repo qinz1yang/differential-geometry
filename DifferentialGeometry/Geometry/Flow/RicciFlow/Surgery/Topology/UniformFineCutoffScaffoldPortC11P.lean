@@ -4,25 +4,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.PoincareHor
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventDistanceScalar
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StaticCapCoordinates
 
-/-!
-# S-CH11-FIX7 port of astra `UniformFineCutoffScaffold`（`PortC11P`）
-
-来源：donor `UniformFineCutoffScaffold.lean`（Jui-Hui `chapter11-astra` @ `a73e4bdbfd`）。
-donor 文本在本树 elaboration 失败；本 port 只做 elaboration 层面修补
-（no statement / definition / proof idea altered）：
-* 新增 import：`PoincareHornCutoffRecordOfFineCutNecksDistanceC11X`（S-CH11-FIX7 补回的 donor
-  `…_with_distance_scalars` 私有声明，见该文件）、`Topology.EventDistanceScalar`
-  （`MetricCutCapEvent.HasUniformDistanceScalar`）、`Topology.StaticCapCoordinates`
-  （`StaticCapWitness.HasRadialCoordinates`）：donor 里它们经被替换的宿主传递 import，本树里宿主是
-  extension 的底座，需要显式 import。
-* `open private … from …PoincareHornCutoffRecordOfFineCutNecks` 一条拆成两条：distance 版取自
-  extension 文件，`exists_poincareStandardDiscarded_…` 仍取自宿主；donor 同一条里列出的非 distance
-  `exists_horn_cutoff_record_at_scale_…_fineCutNecks` 在本文件里从未使用，删去。
-* `dsimp only at radialProjectionh68 ⊢` 与 `dsimp only at distanceProjectionh68 ⊢`（donor 两个投影定理里
-  各一处）在本树 `dsimp made no progress`，写成 `try`。
-原路径 `UniformFineCutoffScaffold` 是只 import 本文件的 re-export shim。
--/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -31,14 +12,14 @@ open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Topology.ThreeManifold.Surgery
 open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Manifold
-open DifferentialGeometry.PDE.RicciFlow.StandardCap DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.RicciFlow.StandardCap DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open private
   exists_horn_cutoff_record_at_scale_of_prepared_history_of_fineCutNecks_with_distance_scalars from
@@ -58,9 +39,6 @@ private local instance {P : OrientedThreeStage.{u}} {a s : ℝ}
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)
 
-/-- One scaffold and recenter constant serve every initial metric. The actual
-initial curvature, pinching and singular-time choices remain inside the
-metric-dependent callback; the selected record and volume debit are retained. -/
 theorem exists_uniform_horn_cutoff_record_with_volume_debit_of_fineCutNecks_with_radial_coordinates_with_distance_scalars :
     ∃ Cdist : ℝ≥0, 1 ≤ Cdist ∧
     ∃ (fixed : StaticCapScaffold) (recenterConstant : ℝ),
@@ -281,7 +259,6 @@ theorem exists_uniform_horn_cutoff_record_with_volume_debit_of_fineCutNecks_with
 private theorem uniformFineCutoffMapAnd {p q r : Prop} (h : p ∧ q) (f : q → r) : p ∧ r :=
   ⟨h.1, f h.2⟩
 
-/-- Forget the distance certificate from the same producer result. -/
 theorem exists_uniform_horn_cutoff_record_with_volume_debit_of_fineCutNecks_with_radial_coordinates :
     ∃ (fixed : StaticCapScaffold) (recenterConstant : ℝ), 4 ≤ recenterConstant ∧
     ∃ εcoarse : ℝ, 0 < εcoarse ∧
@@ -500,9 +477,6 @@ theorem exists_uniform_horn_cutoff_record_with_volume_debit_of_fineCutNecks_with
   exact distanceProjectionh89.1
 
 open OneStepIncoming in
-/-- The same common scaffold supports every positive requested presentation
-accuracy. This replays the actual radius selection and fine-neck construction;
-all returned record data and the canonical-family callback are unchanged. -/
 theorem exists_uniform_horn_cutoff_record_of_fineCutNecks_of_le_with_radial_coordinates_with_distance_scalars :
     ∃ Cdist : ℝ≥0, 1 ≤ Cdist ∧
     ∃ (fixed : StaticCapScaffold) (recenterConstant : ℝ),
@@ -757,7 +731,6 @@ theorem exists_uniform_horn_cutoff_record_of_fineCutNecks_of_le_with_radial_coor
     exact (hρle D.endTime (D.startTime_nonneg.trans D.startTime_lt_endTime.le)).trans hρold
 
 open OneStepIncoming in
-/-- Forget the distance certificate from the same producer result. -/
 theorem exists_uniform_horn_cutoff_record_of_fineCutNecks_of_le_with_radial_coordinates :
     ∃ (fixed : StaticCapScaffold) (recenterConstant : ℝ), 4 ≤ recenterConstant ∧
     ∀ (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) (η : ℝ), 0 < η →
@@ -976,7 +949,6 @@ theorem exists_uniform_horn_cutoff_record_of_fineCutNecks_of_le_with_radial_coor
     hfields.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1,
     hfields.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1⟩
 
-/-- Forget the radial certificate from the same stronger producer result. -/
 theorem exists_uniform_horn_cutoff_record_with_volume_debit_of_fineCutNecks :
     ∃ (fixed : StaticCapScaffold) (recenterConstant : ℝ), 4 ≤ recenterConstant ∧
     ∃ εcoarse : ℝ, 0 < εcoarse ∧
@@ -1194,9 +1166,7 @@ theorem exists_uniform_horn_cutoff_record_with_volume_debit_of_fineCutNecks :
   refine uniformFineCutoffMapAnd projectionTail (fun radialProjectionh94 => ?_)
   exact radialProjectionh94.1
 
-
 open OneStepIncoming in
-/-- Forget the radial certificate from the same stronger producer result. -/
 theorem exists_uniform_horn_cutoff_record_of_fineCutNecks_of_le :
     ∃ (fixed : StaticCapScaffold) (recenterConstant : ℝ), 4 ≤ recenterConstant ∧
     ∀ (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) (η : ℝ), 0 < η →
@@ -1469,7 +1439,6 @@ theorem exists_uniform_horn_cutoff_record_of_fineCutNecks_of_le :
   refine uniformFineCutoffMapAnd projectionTail (fun radialProjectionh116 => ?_)
   exact radialProjectionh116.2.2
 
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end

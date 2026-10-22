@@ -1,22 +1,15 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.ExteriorWindowMain
 
-/-!
-# CP1-D8 (G4a): ambient isotopy inside one stage from a smooth window
-
-For a smooth window (D7) and two times `s ≤ t` in it, an ambient homeomorphism of the stage `j`
-(any `j` in the stage range) moves `Φ_j (z_i (s, ·))` to `Φ_j (z_i (t, ·))` on the retained cores.
--/
-
 set_option autoImplicit false
 noncomputable section
-open Set Filter Topology Manifold DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint
+open Set Filter Topology Manifold DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology GC.LongTime
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {K : ℕ} {slices : ℕ → RegularSlice F.observation}
 
 theorem exists_ambient_stage_CPD8 {L : LateCutFamily F K slices}
@@ -53,7 +46,6 @@ theorem exists_ambient_stage_CPD8 {L : LateCutFamily F K slices}
     isOpenEmbedding_survivorMap_CPD7 _ _ _ _ _ _ _
   have hueq : ∀ u (hu : u ∈ J), postStage T u = (T.history N).stage (jj u hu) := fun u hu =>
     postStage_eq_stage_active_CPD2 T N ⟨u, (hJh u hu).1, (hJh u hu).2⟩
-  -- the family composed with Φ is the actual map, up to the cast
   have hcast : ∀ i u (hu : u ∈ J) (hu' : cores.start ≤ u) (y : (cores.model i).Carrier),
       y ∈ U i → Φ u hu ((D i).z (u, y)) = carrierHomeo_CPD2 (hueq u hu) (cores.map i u hu' y) := by
     intro i u hu hu' y hy
@@ -138,4 +130,4 @@ theorem exists_ambient_stage_CPD8 {L : LateCutFamily F K slices}
     ⟨le_rfl, hst'⟩ ⟨hst', le_rfl⟩ (fun i y _ => rfl) (fun i y _ => rfl)
   exact ⟨Θ, fun i c => hΘ i _ ⟨c, rfl⟩⟩
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

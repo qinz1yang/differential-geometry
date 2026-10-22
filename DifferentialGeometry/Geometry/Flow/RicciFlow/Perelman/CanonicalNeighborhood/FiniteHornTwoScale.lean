@@ -5,10 +5,10 @@ noncomputable section
 open Filter Manifold Set
 open scoped Topology Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -46,4 +46,4 @@ theorem finite_horn_two_scale_comparison_of_upper_bound {g : SmoothRiemannianMet
   filter_upwards [hlower, hupper] with i hli hhi
   exact ⟨hli, hhi.trans (le_max_left _ _)⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

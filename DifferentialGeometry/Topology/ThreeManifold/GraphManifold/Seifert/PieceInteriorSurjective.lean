@@ -3,24 +3,17 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledG
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.LinearSeams
 import Mathlib.AlgebraicTopology.FundamentalGroupoid.InducedMaps
 
-/-!
-# Pushing closed pieces into their interiors
-
-Finite disjoint boundary collars provide a jointly continuous inward deformation.
-The compact half-height strips control its support and the basepoint track stays interior.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Topology GC.GraphManifold GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Topology.Manifold Set Topology
 open scoped ContinuousMap unitInterval
 
 universe u
 
-namespace GC.Seifert.TorusPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.TorusPresentation
 
 variable {W : CompactCarrier.{u}} (G : TorusPresentation W)
 
@@ -199,7 +192,7 @@ private theorem collarPush_interior {C : CompactCarrier.{u}} {n : ℕ}
       (T.collar j).toOpenPartialHomeomorph.injOn hk hp' (heq.trans hformula)
     have hz : max (p.2.val 0) ((t : ℝ) / 4) = 0 := by
       have heh := congrArg (fun q : Torus × EuclideanHalfSpace 1 => q.2.val 0) he
-      simpa only [collarHeightPush_coordinate, halfZero, GC.Endpoint.halfPoint] using heh.symm
+      simpa only [collarHeightPush_coordinate, halfZero, DifferentialGeometry.Topology.ThreeManifold.halfSpacePoint] using heh.symm
     rcases h with hx | ht
     · have hle : p.2.val 0 ≤ 0 := by
         have hm := le_max_left (p.2.val 0) ((t : ℝ) / 4)
@@ -296,4 +289,4 @@ theorem surjective_pieceInteriorToPiece (i : Fin G.components.count)
         E.functor.obj (FundamentalGroupoid.mk y)))
   exact (E.fullyFaithfulFunctor.map_bijective _ _).surjective
 
-end GC.Seifert.TorusPresentation
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.TorusPresentation

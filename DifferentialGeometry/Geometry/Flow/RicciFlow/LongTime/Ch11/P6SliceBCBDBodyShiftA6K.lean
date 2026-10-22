@@ -1,16 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SliceBCBDBodyAnchorA6K
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SliceBCBDShiftGG9S
 
-/-!
-# body 帧 anchor 的 ∀n 平移孪生（O-CH11-KERNB-A6 / W7 G3b，`_A6K`）
-
-G9SHIFT G1 `sliceBCBD_kernel_fresh_sep_noProtC_alignedG_ev_G9S` 逐字孪生（平移引理复用
-`eventually_of_shift_G9S` 与 A2B G1 `hsepT_hsep4_ev_of_sepRho_A2B`），只做：FRESH / `hwinF` / `hgate`
-换 body `κd hκd hvolK`（平移后 `hvolK` 经 `hsh.eventually`），`hdσ` 改 eventually（并入平移阈值 N，
-取代原 `hTκ` 的位置）；下层调用换 G3a `sliceBCBD_kernel_body_sep_alignedG_A6K`。结论逐字。
-生成：`build-logs/scratch/O-CH11-KERNB-A6/gen/gen3b.py`。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -18,19 +8,17 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 namespace ObservedHistory
 
-/-- **body 帧 G9″ 平移孪生（`_A6K`）**：`sliceBCBD_kernel_fresh_sep_noProtC_alignedG_ev_G9S` 逐字，
-FRESH / `hwinF` / `hgate` 换 body `hκd hvolK`，`hdσ` 取 eventually。 -/
 theorem sliceBCBD_kernel_body_sep_alignedG_ev_A6K
     {ε C1' C2' : ℝ} {Ctime' : ℝ≥0} (hεcone : ε ≤ coneAccuracy) (hC20 : 0 ≤ C2')
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {θ₀ : ℝ} (hθ₀ : 0 < θ₀)
@@ -74,7 +62,7 @@ theorem sliceBCBD_kernel_body_sep_alignedG_ev_A6K
         (Kh n).HasSpatialCanonicalTimeControl ε C1' C2' Ctime' v z)
     (hwin : ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, (aSeed n : ℝ) ≤ σ n - T / R n)
     {r : ℝ} (hr : 0 < r)
-    (hsmall : ∀ n, GC.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) r)
+    (hsmall : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) r)
     (hclock : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - r ^ 2)
     (a₀ : ℕ → ℝ) (ha₀ : ∀ n, 0 ≤ a₀ n)
     (hpin : ∀ n (s : Icc (0 : ℝ) (Kh n).horizon)
@@ -213,4 +201,4 @@ theorem sliceBCBD_kernel_body_sep_alignedG_ev_A6K
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

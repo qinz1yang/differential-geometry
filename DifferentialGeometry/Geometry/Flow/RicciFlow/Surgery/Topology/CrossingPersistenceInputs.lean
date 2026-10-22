@@ -7,7 +7,7 @@ open Set Filter
 open scoped NNReal
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -104,4 +104,4 @@ theorem RetainedCoreHistory.CapWindowPoint.exists_standard_comparison_anchor
   exact ⟨j, hl, A, b, x, hA, hage.trans (mul_le_mul_of_nonneg_right hθ
     (inv_nonneg.mpr ((records j).static b).neck.scale_pos.le)), by linarith⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

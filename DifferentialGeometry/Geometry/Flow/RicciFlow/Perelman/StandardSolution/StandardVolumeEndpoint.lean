@@ -15,11 +15,11 @@ open Bundle Filter Function MeasureTheory Set Manifold DifferentialGeometry
 open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Perelman
 open scoped ContDiff ENNReal Manifold Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 
@@ -35,7 +35,7 @@ private def standardVolumeIdentity : PartialDiffeomorph (𝓡 3) (𝓡 3) E3 E3 
 
 private theorem standardVolume_modelHaar
     (S : PartialStandardSolution) (T : ℝ) (x : E3) (tau : ℝ) :
-    DifferentialGeometry.PDE.RicciFlow.redVolume S.toSolutionOn T x tau =
+    DifferentialGeometry.RicciFlow.redVolume S.toSolutionOn T x tau =
       ∫⁻ y : E3,
         ENNReal.ofReal (paramDensity (S.metric (T - tau)) standardVolumeIdentity y) *
           ENNReal.ofReal (redDensity S.toSolutionOn T x y tau)
@@ -43,7 +43,7 @@ private theorem standardVolume_modelHaar
   have h := riemVol_param_lint (S.metric (T - tau)) standardVolumeIdentity
     (fun y : E3 ↦ ENNReal.ofReal (redDensity S.toSolutionOn T x y tau))
     (B := univ) MeasurableSet.univ (subset_refl _)
-  unfold DifferentialGeometry.PDE.RicciFlow.redVolume
+  unfold DifferentialGeometry.RicciFlow.redVolume
   rw [show S.toSolutionOn.base.metric (T - tau) = S.metric (T - tau) from rfl]
   simpa only [standardVolumeIdentity, PartialEquiv.refl_coe, image_id, id_eq,
     Measure.restrict_univ] using h
@@ -123,8 +123,8 @@ theorem PartialStandardSolution.redVolume_initial_le_liminf
     (hTpos : 0 < T) (x : E3) (tau : ℕ → ℝ)
     (htau : ∀ n, 0 < tau n ∧ tau n < T)
     (hlim : Tendsto tau atTop (𝓝 T)) :
-    DifferentialGeometry.PDE.RicciFlow.redVolume S.toSolutionOn T x T ≤
-      liminf (fun n ↦ DifferentialGeometry.PDE.RicciFlow.redVolume
+    DifferentialGeometry.RicciFlow.redVolume S.toSolutionOn T x T ≤
+      liminf (fun n ↦ DifferentialGeometry.RicciFlow.redVolume
         S.toSolutionOn T x (tau n)) atTop := by
   have hTlife := ((mem_lifetimeInterval_carrier S.lifetime S.lifetime_pos T).mp hT).2
   have hcarrier : Icc (0 : ℝ) T ⊆ S.domain :=
@@ -175,13 +175,13 @@ theorem PartialStandardSolution.redVolume_initial_le_liminf
       (mul_le_mul (le_rfl : ENNReal.ofReal (paramDensity (S.metric 0) standardVolumeIdentity y) ≤ _)
         hweight (by positivity) (by positivity)).trans hmul
   calc
-    DifferentialGeometry.PDE.RicciFlow.redVolume S.toSolutionOn T x T =
+    DifferentialGeometry.RicciFlow.redVolume S.toSolutionOn T x T =
         ∫⁻ y : E3, F T y ∂modelHaar (E := E3) := standardVolume_modelHaar S T x T
     _ ≤ ∫⁻ y : E3, liminf (fun n ↦ F (tau n) y) atTop ∂modelHaar (E := E3) :=
       lintegral_mono hpoint
     _ ≤ liminf (fun n ↦ ∫⁻ y : E3, F (tau n) y ∂modelHaar (E := E3)) atTop :=
       lintegral_liminf_le hmeas
-    _ = liminf (fun n ↦ DifferentialGeometry.PDE.RicciFlow.redVolume
+    _ = liminf (fun n ↦ DifferentialGeometry.RicciFlow.redVolume
         S.toSolutionOn T x (tau n)) atTop := by
       congr 1
       funext n
@@ -190,8 +190,8 @@ theorem PartialStandardSolution.redVolume_initial_le_liminf
 theorem PartialStandardSolution.redVolume_initial_le
     (S : PartialStandardSolution) (T : ℝ) (hT : T ∈ S.domain)
     (x : E3) (tau : ℝ) (htau : 0 < tau) (htauT : tau < T) :
-    DifferentialGeometry.PDE.RicciFlow.redVolume S.toSolutionOn T x T ≤
-      DifferentialGeometry.PDE.RicciFlow.redVolume S.toSolutionOn T x tau := by
+    DifferentialGeometry.RicciFlow.redVolume S.toSolutionOn T x T ≤
+      DifferentialGeometry.RicciFlow.redVolume S.toSolutionOn T x tau := by
   let : NeZero (Module.finrank ℝ E3) := ⟨by simp⟩
   have hTpos : 0 < T := htau.trans htauT
   have hTlife := ((mem_lifetimeInterval_carrier S.lifetime S.lifetime_pos T).mp hT).2
@@ -224,8 +224,8 @@ theorem PartialStandardSolution.redVolume_initial_le
       (tendsto_const_nhds.sub (tendsto_const_nhds.mul
         (tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ))))
   have hanti (n : ℕ) :
-      DifferentialGeometry.PDE.RicciFlow.redVolume S.toSolutionOn T x (u n) ≤
-        DifferentialGeometry.PDE.RicciFlow.redVolume S.toSolutionOn T x tau :=
+      DifferentialGeometry.RicciFlow.redVolume S.toSolutionOn T x (u n) ≤
+        DifferentialGeometry.RicciFlow.redVolume S.toSolutionOn T x tau :=
     redVolume_anti_of_rm (I := 𝓡 3) S.toSolutionOn S.isSolutionOn T
       (S.complete T hT) x hRm htau (hu n).1
       (standardVolume_regular_slab S T hT (u n) (hu n).2)
@@ -235,7 +235,7 @@ theorem PartialStandardSolution.redVolume_initial_le
 theorem PartialStandardSolution.redVolume_initial_le_one
     (S : PartialStandardSolution) (T : ℝ) (hT : T ∈ S.domain)
     (hTpos : 0 < T) (x : E3) :
-    DifferentialGeometry.PDE.RicciFlow.redVolume S.toSolutionOn T x T ≤ 1 := by
+    DifferentialGeometry.RicciFlow.redVolume S.toSolutionOn T x T ≤ 1 := by
   let : NeZero (Module.finrank ℝ E3) := ⟨by simp⟩
   have hTlife := ((mem_lifetimeInterval_carrier S.lifetime S.lifetime_pos T).mp hT).2
   obtain ⟨K, _hK, hbound⟩ := S.curvature_bound T hTpos.le hTlife
@@ -258,6 +258,6 @@ theorem PartialStandardSolution.redVolume_initial_le_one
       (S.complete T hT) x hRm (T / 2) hhalfpos
       (standardVolume_regular_slab S T hT (T / 2) hhalfT))
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end

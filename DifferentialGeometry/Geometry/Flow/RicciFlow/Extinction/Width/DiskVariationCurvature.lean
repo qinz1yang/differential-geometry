@@ -289,7 +289,7 @@ theorem diskMapMetricVariationDensity_eq_neg_sectionalDensity_and_half_scalar_mu
     hconf.1 hconf.2]
   rw [diskMapSectionalDensity, diskMapConformalCoefficient]
 
-open DifferentialGeometry.PDE.RicciFlow (SolutionOn IsSolutionOn metricDerivAt) in
+open DifferentialGeometry.RicciFlow (SolutionOn IsSolutionOn metricDerivAt) in
 theorem diskMapMetricVariationDensity_eq_neg_ricciTrace_of_isSolutionOn
     {D : RealTimeInterval} (S : SolutionOn (I := 𝓘(ℝ, E)) (M := M) D)
     (hS : IsSolutionOn (I := 𝓘(ℝ, E)) S)

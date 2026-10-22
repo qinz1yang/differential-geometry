@@ -3,7 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Restriction
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Set DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff
@@ -60,4 +60,4 @@ theorem isSolutionOn_parabolicClosedWindow {D : RealTimeInterval}
     simp only [neg_div, zero_div] at hlo hhi
     constructor <;> linarith
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

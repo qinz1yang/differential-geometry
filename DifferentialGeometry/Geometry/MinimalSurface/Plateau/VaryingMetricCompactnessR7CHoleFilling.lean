@@ -4,17 +4,6 @@ import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.BoundaryS
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.OpenTargetAdaptersADP
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ExistenceReduction
 
-/-!
-# R7C L4：内部 hole-filling（每个 Morrey 盘、常数只依赖 completion buffer）
-
-`(W, Ĝ)` 为 `C` 的 completion buffer（HR，`Ĝ = G` 于 `O ⊆ W`）。对任何度量 `g` 满足 `g ≤ 2Ĝ` 于 `W`、
-`G ≤ 2g` 于 `O`，以及任何像在 `O` 里、trace 为 smooth embedded loop `Γ` 的 `(M, g)`-Morrey 盘 `u`：
-若环形区域 `{r ≤ |z − b| ≤ 2r}` 上 `G`-能量 `< ε₀`，则 `E_G(u, B̄_r(b)) ≤ K · E_G(u, 环)`，
-`ε₀, K` 只依赖 `(W, Ĝ)`（树内 `exists_uniform_local_replacement_energy_comparison` 的常数）。
-证明：树内半径选取 + HR 替换得 `Ĝ`-competitor `v`（`B̄_ρ(b)` 外 = `u`），再用 R7C 局部
-quasi-minimality（`local_quasi_minimality_R7C`）比较——**无 defect 项**，所以对一切尺度、一切 `n` 成立。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -29,7 +18,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
 omit [FiniteDimensional ℝ E] in
-/-- 在闭集 `R` 外相同的两盘，`D \ R` 上的能量积分相同（R7C 辅助）。 -/
 theorem setIntegral_diskMapEnergyDensity_diff_eq_R7C {N : Type*} [TopologicalSpace N]
     [ChartedSpace E N] [IsManifold 𝓘(ℝ, E) ∞ N] (g : SmoothRiemannianMetric 𝓘(ℝ, E) N)
     {u v : C(closedDisk, N)}
@@ -50,8 +38,6 @@ theorem setIntegral_diskMapEnergyDensity_diff_eq_R7C {N : Type*} [TopologicalSpa
   rw [heq.mfderiv_eq, heq.eq_of_nhds]
   rfl
 
-/-- lift 到 completion buffer 后能量密度不变（R7C）：`u` 像在 `O`、`Ĝ = G` 于 `O` ⇒
-`e_Ĝ(u') = e_G(u)` 逐点（`u'` 为 `u` 的 `W`-lift）。 -/
 theorem diskMapEnergyDensity_lift_eq_R7C [T2Space M] {G : SmoothRiemannianMetric 𝓘(ℝ, E) M}
     (W : Opens M) (Ghat : SmoothRiemannianMetric 𝓘(ℝ, E) W) {O : Set M}
     (hagree : ∀ x : W, (x : M) ∈ O → Ghat.inner x = G.inner x)
@@ -69,7 +55,6 @@ theorem diskMapEnergyDensity_lift_eq_R7C [T2Space M] {G : SmoothRiemannianMetric
   rw [hagree _ hzO]
   rfl
 
-/-- **L4 内部 hole-filling**（R7C）：见文件头。常数 `ε₀, K` 只依赖 `(W, Ĝ)`。 -/
 theorem interior_hole_filling_R7C [T3Space M] {G : SmoothRiemannianMetric 𝓘(ℝ, E) M}
     (W : Opens M) (Ghat : SmoothRiemannianMetric 𝓘(ℝ, E) W) {O : Set M}
     (hHR : HomogeneouslyRegularMetric Ghat) (hOW : O ⊆ (W : Set M))
@@ -100,7 +85,6 @@ theorem interior_hole_filling_R7C [T3Space M] {G : SmoothRiemannianMetric 𝓘(�
     hu.conformal hu.harmonic σ htr
   obtain ⟨V, hV, _⟩ := smoothDiskExtension_liftToOpen_ADP hQ huW
   obtain ⟨L, hL⟩ := hV.lipschitz Ghat
-  -- `Γ` 的 `W`-lift
   have hΓW : ∀ θ, Γ θ ∈ (W : Set M) := by
     intro θ
     obtain ⟨θ', hθ'⟩ := IsWeaklyMonotoneOnce.surjective hσ θ
@@ -116,7 +100,6 @@ theorem interior_hole_filling_R7C [T3Space M] {G : SmoothRiemannianMetric 𝓘(�
   have hdens : ∀ z, diskMapEnergyDensity Ghat (diskExtension u') z =
       diskMapEnergyDensity G (diskExtension u) z :=
     diskMapEnergyDensity_lift_eq_R7C W Ghat hagree huO u' hu'
-  -- 半径选取
   obtain ⟨ρ, hρ, hint, hS⟩ := exists_radius_circle_energy_le_annular_disk_energy_at Ghat
     (diskExtension_riemannian_lipschitz Ghat hL) b hr (by linarith : r < 2 * r)
   have hρ0 : 0 < ρ := hr.trans_le hρ.1
@@ -137,7 +120,6 @@ theorem interior_hole_filling_R7C [T3Space M] {G : SmoothRiemannianMetric 𝓘(�
     rw [mul_div_cancel₀ _ (by positivity)] at h8
     exact hS.trans_lt h8
   obtain ⟨v, hv, hvtr, hvout, _, hvE⟩ := hrep Γ' u' hu'mem b ρ hρ0 hρb hint hS8
-  -- `v` 的 `M`-trace 类仍是 `Γ`
   have hvΓ : DiskWeakJordanTrace Γ
       ((ContinuousMap.mk Subtype.val continuous_subtype_val).comp v) := by
     refine ⟨σ, hσ, ?_⟩
@@ -162,7 +144,6 @@ theorem interior_hole_filling_R7C [T3Space M] {G : SmoothRiemannianMetric 𝓘(�
   have hqm := local_quasi_minimality_R7C W Ghat hup hlo (fun x hx => hagree x hx) hu huO u' hu'
     v hvΓ hvL hR hout
   rw [inter_eq_right.mpr hRD] at hqm
-  -- `∫_R e_Ĝ(v) ≤ Ct · S`
   have hiu' : IntegrableOn (diskMapEnergyDensity Ghat (diskExtension u')) (closedBall (0 : ℂ) 1) :=
     integrable_diskMapEnergyDensity Ghat hL
   have hiv : IntegrableOn (diskMapEnergyDensity Ghat (diskExtension v)) (closedBall (0 : ℂ) 1) :=
@@ -175,7 +156,6 @@ theorem interior_hole_filling_R7C [T3Space M] {G : SmoothRiemannianMetric 𝓘(�
       (∫ z in R, diskMapEnergyDensity Ghat (diskExtension u') z) + Ct * S at hvE
     unfold riemannianDiskEnergy at hvE
     linarith
-  -- 汇总
   have hmono : (∫ z in closedBall b r, diskMapEnergyDensity G (diskExtension u) z) ≤
       ∫ z in R, diskMapEnergyDensity G (diskExtension u) z := by
     have hiG : IntegrableOn (diskMapEnergyDensity G (diskExtension u)) R :=

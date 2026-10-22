@@ -2,22 +2,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.External.Recor
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffRecordEventExtension
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreHistoryPrefixTransport
 
-/-!
-# Deep backward necks: history-level transports (C12X, S16 round 3, O-C12X-S16K G1c)
-
-Deep analogues (`IncomingBackwardNeckDeep_C12X`, depth factor `θ`) of the history-level
-operations on backward necks used when record families are moved between histories:
-
-* `IncomingBackwardNeckDeep_C12X.ofInitialEmbedding_C12X` (initial embedding of histories,
-  ST/CutoffRecordEventExtension) and `appendEvent_C12X` (old events after appending an event);
-* `IncomingBackwardNeckDeep_C12X.ofPrefix_C12X` (history prefix, ST/RetainedCoreHistoryPrefix);
-* `RecordHypFar_C12X.prefixRecords_C12X`: the route β′ record hypothesis passes to the prefix
-  record family `H.prefixRecords k records` (needed by the class `strongControl` preparer, which
-  works on `V.prefixAt (Fin.last _)`).
-
-Each deep transport extends the depth-one transport (`toIncomingBackwardNeck`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -25,7 +9,7 @@ noncomputable section
 open Manifold Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -35,7 +19,6 @@ open private castStageMap castStageMap_smooth crossing_transport metric_transpor
 open private RetainedCoreHistory.incomingBackwardNeckOfPrefix from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreHistoryPrefix
 
-/-- Deep analogue of `IncomingBackwardNeck.ofInitialEmbedding`. -/
 def IncomingBackwardNeckDeep_C12X.ofInitialEmbedding_C12X
     {H J : ObservedHistory.{u}} (hcount : H.eventCount ≤ J.eventCount)
     (htime : ∀ j : Fin (H.eventCount + 1),
@@ -119,7 +102,6 @@ def IncomingBackwardNeckDeep_C12X.ofInitialEmbedding_C12X
     exact (D.deep_metric_on_slab j₀ hj ha₀ v hv hlo₀ hhi₀ x V W).trans
       (congrArg ((r ^ 2)⁻¹ * ·) hmetric.symm)
 
-/-- Deep analogue of `IncomingBackwardNeck.appendEvent` (an old event after appending). -/
 def IncomingBackwardNeckDeep_C12X.appendEvent_C12X
     {Q : OrientedThreeStage.{u}} (H : RetainedCoreHistory.{u}) {s : ℝ}
     (hs : H.time (Fin.last H.eventCount) < s)
@@ -141,8 +123,6 @@ def IncomingBackwardNeckDeep_C12X.appendEvent_C12X
   rw [H.extendCoreEventFamily_toMetricCutCapEvent]
   exact H.toHistory.appendEvent_event_castSucc_heq hs E.toMetricCutCapEvent hinit j
 
-/-- Deep analogue of the prefix transport of backward necks
-(`RetainedCoreHistory.incomingBackwardNeckOfPrefix`). -/
 def IncomingBackwardNeckDeep_C12X.ofPrefix_C12X (H : RetainedCoreHistory.{u})
     (k : Fin (H.eventCount + 1))
     {i : Fin (H.prefixAt k).eventCount} {δ r θ : ℝ} {m : ℕ}
@@ -168,7 +148,6 @@ def IncomingBackwardNeckDeep_C12X.ofPrefix_C12X (H : RetainedCoreHistory.{u})
   deep_closeness := D.deep_closeness
   deep_metric_smooth := D.deep_metric_smooth
 
-/-- The route β′ record hypothesis passes to the prefix record family. -/
 theorem RecordHypFar_C12X.prefixRecords_C12X {θ : ℝ} {H : RetainedCoreHistory.{u}}
     {p : CutoffParameters}
     {records : ∀ i : Fin H.eventCount, GeometricCutoffRecord H.toHistory i p}
@@ -178,6 +157,6 @@ theorem RecordHypFar_C12X.prefixRecords_C12X {θ : ℝ} {H : RetainedCoreHistory
   obtain ⟨D⟩ := h.1 (Fin.castLE (Nat.le_of_lt_succ k.isLt) i) α
   exact ⟨IncomingBackwardNeckDeep_C12X.ofPrefix_C12X H k D⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end

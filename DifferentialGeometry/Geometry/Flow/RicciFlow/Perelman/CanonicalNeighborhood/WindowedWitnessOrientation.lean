@@ -6,10 +6,10 @@ noncomputable section
 open Set
 open DifferentialGeometry.CheegerGromovCompactness (PointedFlowData)
 open DifferentialGeometry.Geometry.Curvature (RealTimeInterval)
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold Topology ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 section Orientation
 
@@ -118,4 +118,4 @@ theorem WindowedModelWitness.exists_toRestrictOpen_orientation
 
 end WitnessGeometry
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

@@ -5,10 +5,9 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Soliton.Solution
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.MetricComparison
 import DifferentialGeometry.Geometry.Curvature.Bounds.ScalarNorm
 
-
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Soliton
+namespace DifferentialGeometry.RicciFlow.Soliton
 
 open Bundle Filter Set
 open DifferentialGeometry.Geometry
@@ -146,4 +145,4 @@ theorem metricScalarAt_eq_zero_of_gradientRicciSoliton_slice
   exact (scalar_abs_le_rm (S.base.metric (q + (T - r))) y).trans
     (mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt (hcurv _ htime y)) (sq_nonneg _))
 
-end DifferentialGeometry.PDE.RicciFlow.Soliton
+end DifferentialGeometry.RicciFlow.Soliton

@@ -92,8 +92,6 @@ theorem IsWeakEvolutionSolution.exists_lp_weak_hessian_equation_fixed_density
             (σ p * H k l p)) * φ p ∂ν) := by
   intro μ ν ρ σ r A
   classical
-  -- Only the Hessian tensor `H`, the third-order tensor `K`, the source `S`,
-  -- and their weak-derivative/symmetry conjuncts are needed below.
   have hex := hu.exists_lp_weak_hessian_equation hXcont hacont α hΩ hΩc hΩs hXsmooth
       ht₀ ht₁ ht₀₁ hΩ₀ hΩ₀Ω
   obtain ⟨_, H, _, hbase⟩ := hex

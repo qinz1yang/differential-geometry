@@ -1,13 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.ProductMetric
 import DifferentialGeometry.Geometry.Metric.Isometry.FiniteManifoldRegularity
 
-/-!
-# The same whole splitting diffeomorphism at the final finite order
-
-The actual product metric is the original map's pullback. The native metric bootstrap upgrades
-both directions without changing the zero factor, its atlas, or the splitting equivalence.
--/
-
 set_option autoImplicit false
 
 noncomputable section

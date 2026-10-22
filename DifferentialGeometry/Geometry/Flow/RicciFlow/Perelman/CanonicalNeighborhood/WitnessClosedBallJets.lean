@@ -1,19 +1,18 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WitnessSpatialBuffer
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.OpenTensorJets
+import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.OpenTensorJets
 import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricContinuity
-
 
 set_option autoImplicit false
 noncomputable section
 open Set Filter Bundle Manifold
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -104,7 +103,6 @@ theorem tensor02CovDerivNormWith_eq_on_closure
     (Real.continuous_sqrt.comp (normSq0S_cont gnorm (tensor02CovDeriv A gcov a)))
     (Real.continuous_sqrt.comp (normSq0S_cont gnorm (tensor02CovDeriv B gcov a)))
 
-
 theorem tensor02CovDerivNormWith_eq_on_riemannianClosedBall
     [I.Boundaryless] [NeZero (Module.finrank ℝ E)] [T2Space (TangentBundle I M)]
     (g : SmoothRiemannianMetric I M) (hg : RiemannianMetricComplete g)
@@ -121,6 +119,6 @@ theorem tensor02CovDerivNormWith_eq_on_riemannianClosedBall
       change riemannianEDistOf (I := I) g p x ≤ ENNReal.ofReal R
       exact hx.le)) a
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 end

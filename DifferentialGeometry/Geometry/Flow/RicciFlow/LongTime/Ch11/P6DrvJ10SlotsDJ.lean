@@ -2,22 +2,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6DrvJ10AdaptD
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6KRouteNoJ10CeilP6JG
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6J10DepthExtendCXJP
 
-/-!
-# DRV-J10F G2：driver K 帧 `hsurvive` ∧ `hextend` ⇐ J10 帧 producer（`_DJ`）
-
-`drvSlots_K_of_J10_DJ`（PROVISIONAL[J10 帧 producer 前提包 = CXJP `crossingDepthHI_extend_noJ10_CXJP` 的
-binder 块逐字]）：同一 B5 核族 + J10WIRE (B) 族 + `hsepX` / `hfinX` 一次付三个 producer——
-* `hceilQ` ⇐ J10GEN `hceilQ_of_firstExit_sep_P6JG`（∀ Q 形，(B) 族 + `hsepX`，与 CXJP 同一族）；
-* E 帧 `hsurvive` ⇐ J10CORE `hsurvive_noJ10_P6JC`（`Cball := Q`、`Q_b := max (max Q Cg) 1`、
-  `sideCond_noJ10_P6JG`）；
-* E 帧 `hextend` ⇐ CXJP（`Cext := Ctime′·max(Cg,1)`）经 `hextend_lower_P6JG` 升到同一
-  `Cst := Cext + Ctime′·max(Cg,1)`；
-* 两槽经 G1 `hsurvive_K_of_eventPrefix_DJ` / `hextend_K_of_eventPrefix_DJ` 回 K 帧
-  （`Hs n = (K n).eventPrefix (j n) (tK n)`、`ts ≍ σ`、`ys ≍ yK`）。
-结论 = DrvResE_DW 的 `∃ Cst, hsurvive ∧ hextend` 两合取逐字（`Kh n = (K n).toHistory`）。无 `hqR`。
-生成器 `build-logs/scratch/DRVJ10F/gen/g2.py`（CXJP binder 块 `P6J10DepthExtendCXJP.lean:47–136` 逐字）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -25,17 +9,16 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 namespace ObservedHistory
 
-/-- **G2（`_DJ`，PROVISIONAL[CXJP binder 块]）**：见文件头。 -/
 theorem drvSlots_K_of_J10_DJ
     {Ctime : ℝ≥0} {phi : ℝ → ℝ}
     (hphi : Perelman.AdmissiblePinchingFunction phi)
@@ -105,7 +88,7 @@ theorem drvSlots_K_of_J10_DJ
         (Hs n).HasSpatialCanonicalTimeControl eps C1' C2' Ctime' v z)
     (hwin : ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, (aSeed n : ℝ) ≤ ts n - T / R n)
     {r : ℝ} (hC2 : 0 ≤ C2') (hr : 0 < r)
-    (hsmall : ∀ n, GC.LongTime.hasSmallParabolicCurvature (Hs n) (Tn n) (pT n) r)
+    (hsmall : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Hs n) (Tn n) (pT n) r)
     (hclock : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - r ^ 2)
     (a₀X : ℕ → ℝ) (ha₀X : ∀ n, 0 ≤ a₀X n)
     (hpinX : ∀ n (τ : Icc (0 : ℝ) (Hs n).horizon) (x : ((Hs n).stageAt τ).Carrier),
@@ -177,4 +160,4 @@ theorem drvSlots_K_of_J10_DJ
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

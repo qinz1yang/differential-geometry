@@ -4,40 +4,21 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BundleO
 import DifferentialGeometry.Topology.Manifold.InteriorBoundary
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Product
 
-/-!
-# The double cusp has curvature derivatives bounded uniformly in the torus scale (BDRY-INST)
-
-Review 54 §4 (level 2) needs ONE derivative-control function for the whole family
-`doubleCuspMetric a`, `a > 0`. Shrinking the flat torus does not change the local geometry:
-the chart `Φ_a (r, x, y) = (r, cexp (x / a), cexp (y / a))` pulls `doubleCuspRealMetric a` back
-to `dr² + e^{2φ(r)} (dx² + dy²)` for EVERY `a` (`doubleCuspScaleChart_pullback_INST`). Hence the
-curvature derivative norms of all `doubleCuspRealMetric a` take the values of those of
-`doubleCuspRealMetric 1`; on the carrier they are transported through the interior coordinate and
-extended to the boundary by continuity.
-
-* `doubleCuspRealMetric_derivative_eq_INST`: the norm of `doubleCuspRealMetric a` at `Φ_a q`
-  equals the norm of `doubleCuspRealMetric 1` at `Φ_1 q`;
-* `exists_doubleCuspMetric_derivative_bound_INST`: one bound `B` for all orders `k ≤ K`, all
-  scales `a > 0` and all points of the compact carrier.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Topology.Manifold
-open GC.Endpoint GC.Seifert GC.GraphManifold Set
+open DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold Set
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 universe u
 
-/-- The model of the scale chart domain `ℝ × (ℝ × ℝ)`. -/
 abbrev scaleChartModel_INST := 𝓘(ℝ, ℝ).prod (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ))
 
-/-- The circle chart at torus scale `a`: `t ↦ cexp (t / a)`. -/
 def circleScale_INST (a t : ℝ) : Circle := AnnulusStraightening.cexp (a⁻¹ * t)
 
 theorem isLocalDiffeomorph_circleScale_INST {a : ℝ} (ha : a ≠ 0) :
@@ -64,7 +45,6 @@ theorem mfderiv_circleScale_INST (a t u : ℝ) :
   rw [h.mfderiv]
   rfl
 
-/-- The flat circle metric in the covering coordinate `cexp`: unit speed. -/
 theorem standardCuspCircleMetric_inner_cexp_INST (s u u' : ℝ) :
     standardCuspCircleMetric.inner (AnnulusStraightening.cexp s)
       (mfderiv 𝓘(ℝ, ℝ) (𝓡 1) AnnulusStraightening.cexp s u)
@@ -85,8 +65,7 @@ theorem standardCuspCircleMetric_inner_cexp_INST (s u u' : ℝ) :
   rw [standardCuspCircleMetric, Diffeomorph.pullbackMetricCross_inner, h2, h2, h3]
   exact AddCircle.flatMetric_inner_mfderiv_coe s u u'
 
-/-- The scale chart `Φ_a (r, x, y) = (r, cexp (x / a), cexp (y / a))`. -/
-def doubleCuspScaleChart_INST (a : ℝ) : ℝ × (ℝ × ℝ) → ℝ × Torus :=
+def doubleCuspScaleChart_INST (a : ℝ) : ℝ × (ℝ × ℝ) → ℝ × Topology.Torus :=
   Prod.map id (Prod.map (circleScale_INST a) (circleScale_INST a))
 
 theorem isLocalDiffeomorph_doubleCuspScaleChart_INST {a : ℝ} (ha : a ≠ 0) :
@@ -95,7 +74,6 @@ theorem isLocalDiffeomorph_doubleCuspScaleChart_INST {a : ℝ} (ha : a ≠ 0) :
   (Diffeomorph.refl 𝓘(ℝ, ℝ) ℝ ∞).isLocalDiffeomorph.prodMap
     ((isLocalDiffeomorph_circleScale_INST ha).prodMap (isLocalDiffeomorph_circleScale_INST ha))
 
-/-- `Φ_a` pulls `doubleCuspRealMetric a` back to `dr² + e^{2φ(r)} (dx² + dy²)`. -/
 theorem doubleCuspRealMetric_inner_scaleChart_INST (a : ℝ) (ha : 0 < a) (q : ℝ × (ℝ × ℝ))
     (v w : ℝ × (ℝ × ℝ)) :
     (doubleCuspRealMetric a ha).inner (doubleCuspScaleChart_INST a q)
@@ -138,7 +116,6 @@ theorem doubleCuspRealMetric_inner_scaleChart_INST (a : ℝ) (ha : 0 < a) (q : �
   congr 1
   field_simp [ha.ne']
 
-/-- The pullback of `doubleCuspRealMetric a` by `Φ_a` does not depend on the torus scale `a`. -/
 theorem doubleCuspScaleChart_pullback_INST (a : ℝ) (ha : 0 < a) :
     localPullMetric (doubleCuspRealMetric a ha) (doubleCuspScaleChart_INST a)
         (isLocalDiffeomorph_doubleCuspScaleChart_INST ha.ne') =
@@ -150,8 +127,6 @@ theorem doubleCuspScaleChart_pullback_INST (a : ℝ) (ha : 0 < a) :
   exact (doubleCuspRealMetric_inner_scaleChart_INST a ha q v w).trans
     (doubleCuspRealMetric_inner_scaleChart_INST 1 one_pos q v w).symm
 
-/-- The curvature derivative norms of `doubleCuspRealMetric a` at `Φ_a q` are those of
-`doubleCuspRealMetric 1` at `Φ_1 q`. -/
 theorem doubleCuspRealMetric_derivative_eq_INST (a : ℝ) (ha : 0 < a) (k : ℕ)
     (q : ℝ × (ℝ × ℝ)) :
     curvatureDerivativeNorm (doubleCuspRealMetric a ha) k (doubleCuspScaleChart_INST a q) =
@@ -163,14 +138,12 @@ theorem doubleCuspRealMetric_derivative_eq_INST (a : ℝ) (ha : 0 < a) (k : ℕ)
       (isLocalDiffeomorph_doubleCuspScaleChart_INST one_ne_zero),
     doubleCuspScaleChart_pullback_INST]
 
-/-- One bound for the curvature derivative norms of every `doubleCuspRealMetric a`, `a > 0`,
-orders `k ≤ K`, on the heights `[0, 240]`. -/
 theorem exists_doubleCuspRealMetric_derivative_bound_INST (K : ℕ) :
-    ∃ B : ℝ, 0 ≤ B ∧ ∀ (a : ℝ) (ha : 0 < a) (k : ℕ), k ≤ K → ∀ p : ℝ × Torus,
+    ∃ B : ℝ, 0 ≤ B ∧ ∀ (a : ℝ) (ha : 0 < a) (k : ℕ), k ≤ K → ∀ p : ℝ × Topology.Torus,
       p.1 ∈ Icc (0 : ℝ) 240 → curvatureDerivativeNorm (doubleCuspRealMetric a ha) k p ≤ B := by
-  have hS : IsCompact (Icc (0 : ℝ) 240 ×ˢ (univ : Set Torus)) :=
+  have hS : IsCompact (Icc (0 : ℝ) 240 ×ˢ (univ : Set Topology.Torus)) :=
     isCompact_Icc.prod isCompact_univ
-  have hbound : ∀ k : ℕ, ∃ C : ℝ, ∀ p ∈ Icc (0 : ℝ) 240 ×ˢ (univ : Set Torus),
+  have hbound : ∀ k : ℕ, ∃ C : ℝ, ∀ p ∈ Icc (0 : ℝ) 240 ×ˢ (univ : Set Topology.Torus),
       curvatureDerivativeNorm (doubleCuspRealMetric 1 one_pos) k p ≤ C := by
     intro k
     obtain ⟨C, hC⟩ := hS.bddAbove_image
@@ -222,8 +195,6 @@ theorem doubleCuspInterior_metric_eq_INST (a : ℝ) (ha : 0 < a) :
     doubleCuspInteriorCoordinate_derivative_INST, doubleCuspInteriorCoordinate_derivative_INST]
   rfl
 
-/-- At interior points the curvature derivative norms of the carrier metric are those of the
-real warped metric at the physical coordinate. -/
 theorem doubleCuspMetric_derivative_interior_INST (a : ℝ) (ha : 0 < a) (k : ℕ)
     (p : productSet.{u} 2) (hp : p ∈ (𝓡∂ 3).interior (productSet.{u} 2)) :
     curvatureDerivativeNorm (doubleCuspMetric.{u} a ha) k p =
@@ -247,9 +218,6 @@ theorem doubleCuspCoordinate_height_mem_INST (p : productSet.{u} 2) :
   obtain ⟨h0, h1⟩ := (torusMonodromyPolarDiffeomorph.{u} p).2.property
   constructor <;> nlinarith
 
-/-- **The a-uniform derivative bound.** One constant `B` bounds the curvature derivative norms of
-orders `k ≤ K` of every double cusp metric `doubleCuspMetric a`, `a > 0`, at every point of the
-compact carrier (boundary included). -/
 theorem exists_doubleCuspMetric_derivative_bound_INST (K : ℕ) :
     ∃ B : ℝ, 0 ≤ B ∧ ∀ (a : ℝ) (ha : 0 < a) (k : ℕ), k ≤ K → ∀ p : productSet.{u} 2,
       curvatureDerivativeNorm (doubleCuspMetric.{u} a ha) k p ≤ B := by

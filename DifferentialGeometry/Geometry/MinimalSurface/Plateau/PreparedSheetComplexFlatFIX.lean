@@ -3,25 +3,6 @@ import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PreparedSheetComplex
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PreparedSheetComplexBipyramidFIX
 import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.SingularCell
 
-/-!
-# S-MY-FIX G3：平坦标准盘的 prepared witness `flatDisk_prepared_FIX`（R9 model fixture，非空性证据）
-
-`E = M = ℝ³`，平坦标准盘 `f z = (Re z, Im z, 0)`（`flatDisk_FIX`），`F = flat`。`IsPreparedSheetComplex_FIX`
-的 22 个字段对下列**显式**数据全部证明（无未证目标，standard axioms only）：
-
-* `T = triComplex_FIX`（三角形 `Δ` 的 cone 剖分），`α = radialGrid_FIX`（径向 gauge 映射），
-* `A = bipyramid_FIX`（`K_flat` 的 suspension），`φ = flatAffine_FIX`，`h = bipyramidRealization_FIX`。
-
-**碰撞集为空**：`F = flat` 单射，所以 (S6) `collision_subcomplex`（`S = ∅`）、(S7) `tangency_vertices`、
-(S8) `nodal` 三个字段是**空真**的；这个 fixture 只验证 (S1)–(S5) 非空。带横截碰撞的非空性
-（例如两个横截平盘拼成的 immersed 盘 = fixture-2）等 R-MY3 裁决，**这里不做**。
-
-consumers（statement 级对齐；R10 / R11 / R12 的合同仍只在 scratch、不在树里）：
-* `flatDisk_nbhd_data_FIX`：R10.1 `IsRelRegularNbhd` 的 `Nb = h(|A|)` 部分对 witness 实例化；
-* `flatDisk_complexity_zero_FIX`：R11 / R12 总装里的 complexity
-  `|vertexCollisionPairs T (diskExtension f ∘ α)| = 0`（总装归纳的起点 `n = 0`）。
--/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -33,7 +14,6 @@ namespace DifferentialGeometry.Geometry
 
 theorem norm_diskBoundary_FIX (θ : loopCircle) : ‖((diskBoundary θ : closedDisk) : ℂ)‖ = 1 :=
   Circle.norm_coe (AddCircle.toCircle θ)
-/-- **R9 model fixture**：平坦标准盘的 prepared witness。 -/
 theorem flatDisk_prepared_FIX :
     IsPreparedSheetComplex_FIX (E := E3_FIX) flatDisk_FIX (⇑flatCLM_FIX) triComplex_FIX
       radialGrid_FIX 3 bipyramid_FIX (⇑flatAffine_FIX) bipyramidRealization_FIX where
@@ -78,13 +58,9 @@ theorem flatDisk_prepared_FIX :
   tangency_vertices := fun _ _ _ _ hzw hF => absurd (flatCLM_injective_FIX hF) hzw
   nodal := fun _ _ _ _ hzw hF => absurd (flatCLM_injective_FIX hF) hzw
 
-
-/-- `triComplex_FIX` 是有限复形（给 `vertexCollisionPairs` 的 `[Finite K.faces]` 用）。 -/
 instance finite_triComplex_faces_FIX : Finite triComplex_FIX.faces :=
   triComplex_faces_finite_FIX.to_subtype
 
-/-- **consumer（R10.1 对齐）**：`flatDisk_prepared_FIX` 的 thickening 数据 = R10.1 `IsRelRegularNbhd`
-的 `Nb = h(|A|)` 部分。 -/
 theorem flatDisk_nbhd_data_FIX :
     (∃ (N' : ℕ) (Ab : _root_.Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin N')))
       (hb : EuclideanSpace ℝ (Fin N') → E3_FIX), Ab.faces.Finite ∧
@@ -96,8 +72,6 @@ theorem flatDisk_nbhd_data_FIX :
       flatDisk_FIX z ∈ interior (bipyramidRealization_FIX '' bipyramid_FIX.space)) :=
   flatDisk_prepared_FIX.nbhd_data
 
-/-- **consumer（R11 / R12 对齐）**：fixture 的 complexity `P_T(f, α)` 为空（`f ∘ α` 在 `T` 的顶点上单射），
-所以总装的归纳从 `n = 0` 起步。 -/
 theorem flatDisk_complexity_zero_FIX :
     (vertexCollisionPairs triComplex_FIX
       (diskExtension flatDisk_FIX ∘ radialGrid_FIX)).card = 0 := by

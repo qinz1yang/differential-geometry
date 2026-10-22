@@ -2,7 +2,7 @@ import DifferentialGeometry.Geometry.Curvature.Metric.LeviCivita
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Integral.Connection
@@ -42,5 +42,4 @@ theorem metricRm04At_inner (g : SmoothRiemannianMetric I M) (x : M)
         (I := I) g (metricCov (I := I) g) (metricCov_smooth (I := I) g) x from rfl, h]
   exact g.symm x W _
 
-
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

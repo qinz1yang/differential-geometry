@@ -7,10 +7,10 @@ noncomputable section
 open Set Filter Bundle Matrix
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman
 open DifferentialGeometry.Tensor.Coordinates (chartModelBasis)
 
 open private mem_regularizedStage_Icc mem_regularizedStage_Ioo eq_of_mem_Ioo_of_mem_Icc
@@ -221,4 +221,4 @@ theorem continuousWithinAt_historyReducedJacobianAlong {B₀ : ℝ}
   filter_upwards [Ioc_mem_nhdsLE (show v₀ < w by linarith)] with v' hv'
   exact hsplit v' hv'
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

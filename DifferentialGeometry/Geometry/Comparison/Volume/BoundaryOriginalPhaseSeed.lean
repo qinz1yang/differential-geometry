@@ -1,11 +1,6 @@
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPoleFlowFamily
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorLift
 
-/-!
-A jointly smooth original interior phase family constructs actual smooth native flow seeds.
-Each seed is the time tangent of its genuine interior-atlas lift, with the original base point.
--/
-
 set_option autoImplicit false
 
 noncomputable section

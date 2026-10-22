@@ -144,7 +144,6 @@ theorem exists_injOn_exp_smul_zero_set_and_fderiv_neg
     rw [hv, map_add, map_smul, smul_eq_mul]
     exact hnegative μ hμ₁ p ⟨hp, hz⟩
 
-
 theorem exists_injOn_exp_smul_zero_set
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {F : E × ℝ → ℝ} (hF : ContDiff ℝ 1 F)
@@ -215,7 +214,6 @@ private theorem vertical_radial_fderiv_add_mul
         rw [hmin.fderiv_eq_zero, zero_apply, mul_zero]
     rw [hproduct, add_zero]
     exact hboundary p.1 hp.1 hfzero
-
 
 theorem exists_injOn_exp_smul_add_mul_zero_set
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -292,8 +290,6 @@ theorem exists_contDiffOn_exp_smul_zero_set_graph
   rw [← hgraph]
   ext p
   simp only [mem_ofPred_eq, mem_inter_iff, W, A, Function.comp_apply, and_assoc]
-
-
 
 theorem exists_contDiffOn_exp_smul_add_mul_zero_set_graph
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]

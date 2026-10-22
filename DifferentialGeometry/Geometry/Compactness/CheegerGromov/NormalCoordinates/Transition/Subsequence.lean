@@ -1,9 +1,8 @@
 import DifferentialGeometry.Analysis.Calculus.MapConvergence.SmoothInverseOn
-
-
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.Bounds
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Transition.Overlap
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalCoordinates.TransitionBounds
+
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false

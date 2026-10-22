@@ -94,7 +94,7 @@ theorem curvatureRadius_pos (g : SmoothRiemannianMetric I M) (p : M) :
         normSq0S (I := I) g p 4 (metricRm04 (I := I) (M := M) g p) + 1 := by
       simp only [Set.mem_ofPred_eq, metricRm04_apply] at hqU
       exact hqU.le
-    have hsec := DifferentialGeometry.PDE.RicciFlow.sectionalBoundedBelowAt_neg_sqrt_of_normSq0S_le
+    have hsec := DifferentialGeometry.RicciFlow.sectionalBoundedBelowAt_neg_sqrt_of_normSq0S_le
       (I := I) g q hqC
     exact hsec.mono (by linarith)
   calc (0 : ℝ≥0∞) < ENNReal.ofReal r := ENNReal.ofReal_pos.mpr hrpos
@@ -173,13 +173,13 @@ theorem curvatureDerivativesControlled_mono_threshold
   intro p w r hw₂ hwc hr hrR hv k hk q hq
   exact h p w r (hw.trans hw₂) hwc hr hrR hv k hk q hq
 
-theorem volumeCollapsedAtCurvatureScale_of_curvatureRadius_eq_top {W : GC.Endpoint.CompactCarrier.{u}} (g : SmoothRiemannianMetric W.model W.Carrier)
+theorem volumeCollapsedAtCurvatureScale_of_curvatureRadius_eq_top {W : DifferentialGeometry.Topology.ThreeManifold.CompactCarrier.{u}} (g : SmoothRiemannianMetric W.model W.Carrier)
     (w : ℝ) (p : W.Carrier) (h : curvatureRadius g p = ⊤) :
     volumeCollapsedAtCurvatureScale g w p := by
   intro r _ hr
   exact False.elim (ENNReal.ofReal_ne_top (h.symm.trans hr).symm)
 
-theorem curvatureDerivativesControlled_mono_control {W : GC.Endpoint.CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier}
+theorem curvatureDerivativesControlled_mono_control {W : DifferentialGeometry.Topology.ThreeManifold.CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier}
     {K : ℕ} {A A' : ℝ → ℝ} {w₀ : ℝ}
     (hAA' : ∀ w, A w ≤ A' w) (h : curvatureDerivativesControlled g K A w₀) :
     curvatureDerivativesControlled g K A' w₀ := by
@@ -187,14 +187,14 @@ theorem curvatureDerivativesControlled_mono_control {W : GC.Endpoint.CompactCarr
   exact (h p w r hw hwupper hr hR hvol k hk q hq).trans
     (mul_le_mul_of_nonneg_right (hAA' w) (inv_nonneg.mpr (pow_nonneg hr.le _)))
 
-theorem curvatureDerivativesControlled_anti_order {W : GC.Endpoint.CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier}
+theorem curvatureDerivativesControlled_anti_order {W : DifferentialGeometry.Topology.ThreeManifold.CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier}
     {K K' : ℕ} {A : ℝ → ℝ} {w₀ : ℝ}
     (hKK' : K' ≤ K) (h : curvatureDerivativesControlled g K A w₀) :
     curvatureDerivativesControlled g K' A w₀ := by
   intro p w r hw hwupper hr hR hvol k hk q hq
   exact h p w r hw hwupper hr hR hvol k (hk.trans hKK') q hq
 
-theorem volumeCollapsedAtCurvatureScale_iff_toReal {W : GC.Endpoint.CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier}
+theorem volumeCollapsedAtCurvatureScale_iff_toReal {W : DifferentialGeometry.Topology.ThreeManifold.CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier}
     {w : ℝ} {p : W.Carrier} (hfinite : curvatureRadius g p ≠ ⊤) :
     volumeCollapsedAtCurvatureScale g w p ↔
       ballVolume g p (curvatureRadius g p).toReal ≤

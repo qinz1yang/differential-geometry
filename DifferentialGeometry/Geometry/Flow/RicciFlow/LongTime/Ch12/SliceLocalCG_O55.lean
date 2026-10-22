@@ -3,22 +3,6 @@ import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergen
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Background
 import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
 
-/-!
-# CH12-O55, group 1: slice-form local Cheeger–Gromov extraction (`[FROZEN] CH12-O55 SliceLocalCG`)
-
-Generic over a sequence of smooth 3-manifolds `(M n, g n, y n)` with scales `Q n > 0`
-(for slices: `M n = (s n).stage.Carrier`, `g n = (s n).metric`, `Q n = R(y n)`).
-On the rescaled metrics `gs n = Q n • g n`, inputs are: compact closed balls of radius `< Rb`,
-curvature-derivative bounds (`hjets`, the slice Shi bounds) and the inner volume test.
-Output: an incomplete pointed limit `(LM, gL, x₀)` of radius `Rb` with explicit approximating
-maps `φ k`, smooth on an exhausting family `src k` (`[FROZEN v2] CH12-O56 φ-clause`),
-capture of the rescaled balls, the `(1 ± ε)` metric comparison and scalar convergence.
-
-Proof: the generic engine
-`exists_pointed_convergence_with_uniform_metric_bounds_on_base_components`
-(the core behind O3 / O23) + `pointedScalar_uniform_on_compact_of_canonical_domains`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -27,10 +11,10 @@ open Set Filter
 open DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -38,7 +22,6 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact
 
-/-- **Slice-form local Cheeger–Gromov extraction** (`[FROZEN] CH12-O55 SliceLocalCG`). -/
 theorem sliceLocalCG_O55 (M : ℕ → Type u) [∀ n, TopologicalSpace (M n)]
     [∀ n, ChartedSpace ThreeSpace (M n)] [∀ n, IsManifold ThreeModel ∞ (M n)]
     [∀ n, SigmaCompactSpace (M n)] [∀ n, T2Space (M n)]
@@ -135,7 +118,7 @@ theorem sliceLocalCG_O55 (M : ℕ → Type u) [∀ n, TopologicalSpace (M n)]
       (F'.partialDiffeomorph k).toPartialEquiv.right_inv hwt⟩
   · intro K hK ε hε
     obtain ⟨k0, hk0⟩ :=
-    DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.pointedScalar_uniform_on_compact_of_canonical_domains C hdomain K hK ε hε
+    DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.pointedScalar_uniform_on_compact_of_canonical_domains C hdomain K hK ε hε
     refine eventually_atTop.mpr ⟨k0, fun k hk x hx => ?_⟩
     have h := (hk0 k hk).2 x hx
     change |metricScalarAt (scaleMetric (Q (f k)) (hQ (f k)) (g (f k))) (F'.map k x) -
@@ -143,6 +126,6 @@ theorem sliceLocalCG_O55 (M : ℕ → Type u) [∀ n, TopologicalSpace (M n)]
     rw [metricScalarAt_scaleMetric] at h
     rwa [div_eq_inv_mul]
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime
 
 end

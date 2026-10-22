@@ -13,6 +13,7 @@ import DifferentialGeometry.Geometry.Comparison.Distance.Calabi
 import DifferentialGeometry.Geometry.Comparison.HalfSquaredDistance.Basic
 import DifferentialGeometry.Geometry.Comparison.HalfSquaredDistance.Gradient
 import DifferentialGeometry.Geometry.Exponential.Smoothness.AtZero.IntrinsicDerivative
+
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
@@ -2017,7 +2018,6 @@ private lemma intrinsicJacobi_smul
       = c⁻¹ • (mfderiv 𝓘(ℝ, ℝ) I G 0) 1
   rw [smul_apply, ContinuousLinearMap.id_apply]
   exact ContinuousLinearMap.map_smul (mfderiv 𝓘(ℝ, ℝ) I G 0) c⁻¹ (1 : ℝ)
-
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in

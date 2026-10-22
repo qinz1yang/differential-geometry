@@ -8,10 +8,10 @@ noncomputable section
 open Set Manifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.RetainedCoreHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 universe u
 
@@ -82,4 +82,4 @@ theorem hasStrongNeckAt_of_product_chart {ε ε₁ C1 C2 qcan : ℝ} (hε : ε �
   exact ⟨s, G, hvs, hG, H.historyStrongNeck_of_product_chart _ G hε
     (hbefore p v ⟨hev, hvs⟩ hq) h hdim O V Φ hcapture heta hsmall hclose⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.RetainedCoreHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory

@@ -22,8 +22,6 @@ private theorem displacement_eq_zero_of_dist_lt
     simpa only [add_sub_cancel_left, hn, ← dist_eq_norm] using hθ
   rw [← hsd, hδ, hlocal (s + d) habs, sub_self]
 
-/-- A Lipschitz radial width suffices: no differentiability at the origin is
-used by the bi-Lipschitz area change of variables. -/
 theorem exists_relative_phase_radius
     {ρ : ℝ → ℝ} {δ : loopCircle → ℝ}
     (hδ : ∀ t : ℝ, δ (t : loopCircle) = ρ t - t)
@@ -98,8 +96,6 @@ end DifferentialGeometry.Geometry
 
 namespace DifferentialGeometry.Analysis
 
-/-- Pasting across a continuous scalar level preserves a common Lipschitz
-constant on a convex source. The level set need not be a round circle. -/
 theorem lipschitzOnWith_of_scalar_pieces
     {V Q : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [PseudoEMetricSpace Q]
     {f : V → Q} {S : Set V} {a : V → ℝ} {r : ℝ} {K : ℝ≥0}

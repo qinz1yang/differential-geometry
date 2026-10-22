@@ -9,11 +9,11 @@ noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u v
 
@@ -115,7 +115,7 @@ theorem WindowedModelWitness.tendsto_composed_inverse_arm_distance_sub
     metricDistance (L.S.base.metric 0) (y i) (z i)) = _
   rw [hi.2.2.1, hi.2.2.2, neg_sub]
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 end
 
 end
@@ -125,12 +125,12 @@ noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Comparison.Toponogov
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -302,7 +302,7 @@ theorem WindowedModelWitness.exists_composed_original_arm_rays
     exact (hdist _ _).trans (((hiso j).dist_eq r s).trans (NNReal.dist_eq r s))
   · simpa only [hdist] using hang
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 end
 
 end

@@ -9,7 +9,7 @@ noncomputable section
 
 open Set
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private def middleBandIntervalInclusion : Ioo (-1 : ℝ) 1 → Icc (-2 : ℝ) 2 :=
   fun t => ⟨t.1, by constructor <;> linarith [t.2.1, t.2.2]⟩
@@ -101,7 +101,7 @@ theorem middleSphereCollar_mem_negativeTube (a : T.Index) (hopen : IsOpen (T.rem
 
 end TubeSystem
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end
 
@@ -109,7 +109,7 @@ noncomputable section
 
 open Set
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.TubeSystem
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.TubeSystem
 
 variable {M : Type*} [TopologicalSpace M] (T : TubeSystem M)
     (hopen : ∀ a, IsOpen (T.removedBand a))
@@ -143,14 +143,14 @@ theorem puncturedCore_eq_compl_iUnion_middleSphereCollar_zero_range :
   simp_rw [T.middleSphereCollar_zero_range]
   rfl
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.TubeSystem
+end DifferentialGeometry.RicciFlow.Surgery.Topology.TubeSystem
 
 end
 
 noncomputable section
 
 open Set
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 namespace TubeSystem
 variable {M : Type*} [TopologicalSpace M] (T : TubeSystem M)
 
@@ -196,7 +196,7 @@ theorem isConnected_negativeTube (a : T.Index) : IsConnected (T.negativeTube a) 
   rw [← hrange]
   exact isConnected_range hf
 end TubeSystem
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end
 
@@ -204,7 +204,7 @@ noncomputable section
 
 open Set
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -265,7 +265,7 @@ theorem middleSphereSeparation_of_isOpen_removedBand
 
 end TubeSystem
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end
 
@@ -273,7 +273,7 @@ noncomputable section
 
 open Set
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.TubeSystem
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.TubeSystem
 
 variable {M : Type*} [TopologicalSpace M] [T2Space M]
     [LocallyPathConnectedSpace M] [SimplyConnectedSpace M] (T : TubeSystem M)
@@ -304,6 +304,6 @@ theorem componentwiseSimplyConnected_of_isOpen_removedBand
   exact (DifferentialGeometry.Topology.simplyConnectedSpace_connectedComponentIn_iff x.2).mp
     (T.simplyConnectedSpace_connectedComponentIn_puncturedCore hopen x.2)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.TubeSystem
+end DifferentialGeometry.RicciFlow.Surgery.Topology.TubeSystem
 
 end

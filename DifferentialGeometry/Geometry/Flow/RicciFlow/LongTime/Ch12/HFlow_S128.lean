@@ -5,25 +5,18 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.PathDrift_S101
 
 set_option autoImplicit false
 
-/-! # CH12-S128 G2b: `hflow_S128 (hpatch) (hdrift) : hSW'` — assembly of the same-window distance statement
-
-new half: `newside_closed_S123` (`w s := f j s p`, flow-line lifted at every `s` of the closed window `j`, `f j t p = x t`) +
-`edist_image_curve_S101` along the `E_j`-segment (`d_r(x r, f j r p) ≤ 2 η_j ≤ L/16`);
-old half: `OLD_of_drift_S128` (`hpatch` supplies the `hold` data; the single remaining input is `hdrift`, the model-drift
-lemma along a flow-line).  `hSW'` = `hSW` of `hdist_S123` with the extra hypothesis `δ ≤ L i' / 4` (consumed by `hdist_S128`). -/
-
 noncomputable section
 open Set Filter Topology DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Tensor.RSTensor
-open Manifold GC.LongTime DifferentialGeometry.CheegerGromovCompactness
+open Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff ENNReal
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 theorem hflow_S128 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (wstar a : ℝ)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (wstar a : ℝ)
     (old : ℕ) (Hold : Fin old → FiniteVolumeHyperbolicModel.{u}) (sold : Fin old → ℝ)
     (mold : ∀ i (t : ℝ), sold i ≤ t → (Hold i).Carrier → (postStage F.observation t).Carrier)
     (Rold : Fin old → ℝ) (H : FiniteVolumeHyperbolicModel.{u}) (S : LatePointSequence_S13 F)
@@ -204,4 +197,4 @@ theorem hflow_S128 {P : OrientedThreeStage.{u}} {g : P.Metric}
         rw [← ENNReal.ofReal_add (by have := hL i'; positivity) (by have := hL i'; positivity)]
         congr 1; ring
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

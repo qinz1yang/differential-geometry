@@ -1,11 +1,6 @@
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryOriginalPhaseMatching
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPhaseJacobiVariation
 
-/-!
-Actual native phase Jacobi fields map to the original family's angular derivative.
-All angular directions share one actual ray seed and one original/native matching interval.
--/
-
 set_option autoImplicit false
 
 noncomputable section

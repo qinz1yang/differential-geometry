@@ -100,7 +100,6 @@ private theorem unit_intrinsic_dist_le_abs
   have h := ENNReal.toReal_mono ENNReal.ofReal_ne_top hbound
   rwa [ENNReal.toReal_ofReal (abs_nonneg _)] at h
 
-
 theorem cosh_distance_upper_support_of_sectional_lower_bound_on_minimizing_lens
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
     (p q : M) (u : TangentSpace I q) (hu : g.inner q u u = 1)

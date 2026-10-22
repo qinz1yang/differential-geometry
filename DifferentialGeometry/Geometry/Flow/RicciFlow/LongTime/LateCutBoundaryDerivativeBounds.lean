@@ -7,24 +7,24 @@ set_option autoImplicit false
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.Geometry.Hyperbolic GC.Endpoint Set
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold Set
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
 theorem LateCutFamily.exists_eventual_collar_localization
     {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {K : ℕ}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
     {slices : ℕ → RegularSlice F.observation} (L : LateCutFamily F K slices) :
     ∃ N : ℕ, ∀ j, N ≤ j → ∀ C i, L.thin j C i →
       ∀ p : ((L.decomposition j C).component i).Carrier,
         distanceToBoundary ((L.decomposition j C).component i) (L.metric j C i) p ≤
           ENNReal.ofReal 10 →
         ∃ (B : NearlyCuspidalBoundary ((L.decomposition j C).component i)
-            (L.metric j C i) (K + 4) (1 / 10000)) (a : Fin B.count) (y : Torus),
+            (L.metric j C i) (K + 4) (1 / 10000)) (a : Fin B.count) (y : Topology.Torus),
           (B.collar a).toFun (y, halfZero) ∈
             ((L.decomposition j C).component i).model.boundary
               ((L.decomposition j C).component i).Carrier ∧
@@ -57,11 +57,9 @@ theorem LateCutFamily.exists_eventual_collar_localization
       change riemannianEDistOf (L.metric j C i) p q ≤ ENNReal.ofReal r
       exact le_of_lt hq)⟩
 
-/-- The actual arbitrary late-cut family has a single eventual boundary-near
-whole-ball derivative bound, uniform over all its thin pieces and orders. -/
 theorem LateCutFamily.exists_eventual_nearBoundary_derivative_bound
     {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {K : ℕ}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
     {slices : ℕ → RegularSlice F.observation} (L : LateCutFamily F K slices) :
     ∃ A : ℝ, 0 < A ∧ ∃ N : ℕ, ∀ j, N ≤ j → ∀ C i, L.thin j C i →
       ∀ p : ((L.decomposition j C).component i).Carrier,
@@ -82,4 +80,4 @@ theorem LateCutFamily.exists_eventual_nearBoundary_derivative_bound
       change riemannianEDistOf (L.metric j C i) p q ≤ ENNReal.ofReal r
       exact le_of_lt hq)
 
-end GC.LongTime
+end DifferentialGeometry.RicciFlow.LongTime

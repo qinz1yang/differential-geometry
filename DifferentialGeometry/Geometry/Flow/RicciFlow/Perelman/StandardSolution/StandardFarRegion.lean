@@ -14,14 +14,14 @@ noncomputable section
 open Set Filter Function Manifold
 open scoped Manifold ContDiff Topology ENNReal InnerProductSpace
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Neck
-open DifferentialGeometry.Geometry.Metric DifferentialGeometry.PDE.RicciFlow.StandardCap
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.Geometry.Metric DifferentialGeometry.RicciFlow.StandardCap
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev S2 := Metric.sphere (0 : E3) 1
@@ -494,4 +494,4 @@ theorem StandardSolution.exists_far_radial_spatialNeck
     (hR2).trans (mul_le_mul_of_nonneg_right (by linarith) (sq_nonneg _))
   exact (hbad m ⟨c, hc, hc1, nk, hnk⟩ hB).not_ge hC
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

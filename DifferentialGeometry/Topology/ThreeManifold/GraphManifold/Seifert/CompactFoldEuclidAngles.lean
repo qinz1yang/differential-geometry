@@ -1,29 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidBridges
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldConeCorner
 
-/-!
-# Angles of the flat bridges along circles about the vertices
-
-Lane CF, tier 2, curvature `0` (design `docs/geometrization/handoffs/
-20261004-design-cf-compact-triangle-fold.md`, §4). The circle about `c` through `z` is
-`circ c z t = c + (z - c) e^{it}`. Along it the distance to `c` is constant, and the distances to
-the other vertices and the side functions have explicit derivatives
-(`hasDerivAt_norm_curve`, `hasDerivAt_wallSide_*_curve`, and the inner-product identities
-`inner_circ_*`): for instance along a circle about `v₁` the distance to `v₃ = 0` has derivative
-`sin θ₂ · wallSide 1 / ‖z‖`.
-
-The angles of the bridges about the centres of the target are written with A4's `halfArg` (bridge
-point on the positive side of the centre) and `negHalfArg` (negative side): about `+3/2` the
-angles `angleOneAtOne` (of `bridgeOne`, `0` on wall 1) and `angleTwoAtOne` (of `bridgeTwo`, `π` on
-wall 2); about `-3/2` the angles `angleTwoAtTwo` (`0` on wall 2) and `angleZeroAtTwo` (`π` on
-wall 0); about `0` the angles `angleOneAtThree` (`0` on wall 1) and `angleZeroAtThree` (`π` on
-wall 0). By A4's derivative formula for a `twoCircle` along a curve on which its first radius
-is constant (`hasDerivAt_halfArg_twoCircle'`), the angles about `±3/2` strictly increase along
-the circles about `v₁`, `v₂` in the direction of increasing `t` (from the first wall of the
-sector towards the second), and the angles about `0` strictly decrease along the circles about
-`v₃ = 0` (from wall 0 towards wall 1): `exists_hasDerivAt_angleOneAtOne` and its five siblings.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -31,7 +8,7 @@ noncomputable section
 open Complex Filter
 open scoped ComplexConjugate ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 def circ (c z : ℂ) (t : ℝ) : ℂ := c + (z - c) * exp ((t : ℂ) * I)
 
@@ -187,7 +164,6 @@ theorem vertexTwo_re' : σ.vertexTwo.re = Real.sin σ.θ₁ := by
 theorem vertexTwo_im' : σ.vertexTwo.im = 0 := by
   simp only [vertexTwo, ofReal_im]
 
-
 theorem inner_circOne_zero (z : ℂ) :
     z.re * ((z - σ.vertexOne) * I).re + z.im * ((z - σ.vertexOne) * I).im =
       Real.sin σ.θ₂ * σ.wallSide 1 z := by
@@ -233,7 +209,6 @@ theorem inner_circThree_one (z : ℂ) :
   rw [wallSide_one_apply]
   simp only [mul_re, mul_im, sub_re, sub_im, I_re, I_im, σ.vertexOne_re', σ.vertexOne_im']
   ring
-
 
 theorem hasDerivAt_norm_circ_sub (c z q : ℂ) (h : z ≠ q) :
     HasDerivAt (fun t => ‖circ c z t - q‖)
@@ -337,7 +312,6 @@ def angleOneAtThree (z : ℂ) : ℝ :=
 
 def angleZeroAtThree (z : ℂ) : ℝ :=
   negHalfArg (σ.modThree z) (σ.bridgeZero z).re (σ.bridgeZero z).im
-
 
 theorem contDiffAt_modOne {z : ℂ} (h : z ≠ σ.vertexOne) : ContDiffAt ℝ ∞ σ.modOne z :=
   contDiffAt_const.add (contDiffAt_const.mul (σ.contDiffAt_canon_zero h))
@@ -448,7 +422,6 @@ theorem exists_hasDerivAt_angleOneAtOne {z : ℂ} (hz : z ∈ σ.domOne)
       have := div_pos this (by norm_num : (0 : ℝ) < 3 / 2)
       linarith
     linarith
-
 
 theorem norm_sub_vertexOne_eq_rotTwo (z : ℂ) :
     ‖z - σ.vertexOne‖ = ‖(Real.sin σ.θ₃ : ℂ) - σ.rotTwo z‖ := by
@@ -719,7 +692,6 @@ theorem exists_hasDerivAt_angleOneAtThree {z : ℂ} (hz : z ∈ σ.domOne)
     have := div_pos this (by norm_num : (0 : ℝ) < 3 / 2)
     linarith
 
-
 theorem contDiffAt_re_comp {f : ℂ → ℂ} {z : ℂ} (hf : ContDiffAt ℝ ∞ f z) :
     ContDiffAt ℝ ∞ (fun u => (f u).re) z := reCLM.contDiff.contDiffAt.comp z hf
 
@@ -858,7 +830,6 @@ theorem bridgeZero_eq_polar_three {z : ℂ} (hz : z ∈ σ.domZero)
   rw [ofReal_re, sub_zero] at hsq
   exact eq_of_polar_zero (negHalfArg_polar (σ.modThree_pos hz.2.2) hpos hsq)
 
-
 theorem halfArg_mem_Ico {S R J : ℝ} (hSR : 0 < S + R) (hJ : 0 ≤ J) :
     0 ≤ halfArg S R J ∧ halfArg S R J < Real.pi := by
   unfold halfArg
@@ -956,11 +927,9 @@ theorem angleOneAtThree_le_angleZeroAtThree {z : ℂ} (hz1 : z ∈ σ.domOne) (h
     positivity
   exact halfArg_le_negHalfArg (σ.modThree_pos hz1.2.2) hpos1 hpos0 hn1 hn0 hI1 hI0 hre
 
-
 def psiOne (z : ℂ) : ℝ := discAngle (σ.rotOne z)
 
 def psiTwo (z : ℂ) : ℝ := discAngle (σ.rotTwo z)
-
 
 theorem ne_zero_of_norm_add_re_pos {w : ℂ} (h : 0 < ‖w‖ + w.re) : w ≠ 0 := by
   rintro rfl
@@ -1127,4 +1096,4 @@ theorem angleZeroAtThree_refl_zero (z : ℂ) :
 
 end EuclidShape
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

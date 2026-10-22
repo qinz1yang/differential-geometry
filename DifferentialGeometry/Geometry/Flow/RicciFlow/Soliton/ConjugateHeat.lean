@@ -13,7 +13,7 @@ noncomputable section
 open Bundle Manifold Set MeasureTheory
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Soliton
+namespace DifferentialGeometry.RicciFlow.Soliton
 
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Connection
@@ -414,4 +414,4 @@ theorem canonicalConjugateHeatDensity_volumeMeasure
     (canonicalFlowDiffeomorph (I := I) g f 1 h.1 h.2.1
       (canonicalFlowParameter 1 t)).symm.continuous.measurable.aemeasurable]
 
-end DifferentialGeometry.PDE.RicciFlow.Soliton
+end DifferentialGeometry.RicciFlow.Soliton

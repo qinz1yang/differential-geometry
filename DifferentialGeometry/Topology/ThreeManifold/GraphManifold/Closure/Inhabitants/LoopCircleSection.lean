@@ -1,17 +1,12 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopBundle
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopRegion
 
-/-!
-The true global first-circle section is smooth and projects to every actual base point.
-Both prescribed corner charts recover the same original rim point with angle one.
--/
-
 set_option autoImplicit false
 noncomputable section
-open Set Function Metric Manifold DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint
-open GC.GraphManifold
+open Set Function Metric Manifold DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 def loopCircleSection (z : loopCircleBase) : SphereCarrier.{0} :=
   (loopCircleBundle.symm (z, 1)).val
@@ -42,4 +37,4 @@ theorem loopCircleSection_rim (b : Bool) {v : ℝ × ℝ} (hv : v ∈ rimBox 2) 
   exact (congrArg loopCircleCoordinates (he.trans (congrArg (fun w => (w, 1)) hb.symm))).symm.trans
     (loopCircleCoordinates.right_inv (loopRegionRim_domain b 1 v hv))
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

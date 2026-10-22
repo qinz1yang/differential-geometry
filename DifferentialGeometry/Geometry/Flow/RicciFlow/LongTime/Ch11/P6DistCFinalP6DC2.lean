@@ -2,33 +2,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Dist.HdistCond
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6ClosedResidualCondP6CD
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SepTnP6SN
 
-/-!
-# final slab 条件形 `hdistC`（HDISTC 的 final 孪生；O-CH11-HDISTC2，后缀 `_P6DC2`）
-
-event 侧 S-CH11-HDISTC：`hdistC_of_traced_C11G3`（G0）把 K 层 traced region 搬到 E 层
-`Hs := K.eventPrefix j t`，经 P6CE `exists_hscal_of_isTracedRegion_P6E` + P6PFX uniform kernel
-`hdist_rel_pointwise_radius_uniform_C11G2`（`Hs` 泛型）+ E → K 搬运；`hdistC_of_traced_anySeed_C11G3`（G2）
-再用 `earlier_seed_small_on_half_depth_C11G3` 把 K0 种子从 `Tn` 回推到 `σ`。
-
-**final 孪生的关键观察**：eventPrefix 截断在 event 侧只有一个作用——把 uniform kernel 要的 (SEP)
-（窗口 `σ − T/R < time e.succ` 内**全部** event 的 scale 下界）限到 `i < j`（event `j` 及以后的 scale
-没有供给）。final 位置 `time last < t < horizon` 时，(SEP) 前提本身已对**全部** `i` 给出
-（hdistC_final.txt 改动 (2)），所以 E 层直接取 `Hs := Kh = (K n).toHistory`，不需要 final 截断 history，
-也不需要 K ↔ E 的 traced / 种子 / records 搬运（全部是恒等）。于是：
-* `hdistC_of_traced_final_P6DC2`（G0 孪生）：traced region `(2D, T, Kc)` 沿 `φ` ⇒
-  `ℓ₀ := min 1 (D e^{-9KcT})` ⇒ `hscal`（P6CE，`Hs := Kh ∘ φ`）⇒ uniform kernel 在子列 `K ∘ φ` 上取值；
-* **`hdistC_final_P6DC2`**（G1 主定理）：陈述 = `build-logs/scratch/O-CH11-FINCOND/hdistC_final.txt` 逐字
-  （只把占位名 `hdistC_of_traced_anySeed_final_P6HC` 换成本名；生成器 `build-logs/scratch/O-CH11-HDISTC2/g1.py`
-  断言）；证明 = G2 `hdistC_of_traced_anySeed_C11G3` 逐字重放（半深度回推 + `hwin / hlate` 由 `R r² → ∞` 推出）。
-  final 位置参数 `_htl / _htK` 与 `σ ≤ t` 保留为合同位置参数，证明不消费（见上）。
-* traced-conditional（D-9）：结论只在 driver 给出 traced region 的子列 `φ`、有限深度 `T / R` 上取值，
-  **不**升级为无条件 TR；无 PROVISIONAL binder。
-
-G2 consumer（`hgapJF_cond` / `hgapJF8_cond` 的 `hdistC` 合取项，余量 `L/4`、`r := 1`、尾移位）见
-`hdistC_of_sep_pin_final_P6DC2`（`hdistC_of_sep_pin_P6CK` 的 final 孪生）；(SEP) 前提的 at-Tn 核 final 孪生
-`sepWK_of_smallAtTn_final_P6DC2`（供 SEP′ / hnomId owner）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -36,15 +9,13 @@ noncomputable section
 open Set Filter Manifold
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- **G0 final 孪生（`_P6DC2`）**：`hdistC_of_traced_C11G3` 去掉 event 位置与 `Tn ≤ t`，(SEP) 对全部
-event；E 层 = `Kh` 本身（无截断）。traced region `(2D, T, Kc)` 沿 `φ` eventually ⇒ 相对 hdist `(D, T)`。 -/
 theorem hdistC_of_traced_final_P6DC2 :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
     ∀ (K : ℕ → RetainedCoreHistory.{u}),
@@ -56,7 +27,7 @@ theorem hdistC_of_traced_final_P6DC2 :
       (seedTrace : ∀ n, BackwardPointTrace (Kh n) ((Kh n).activeStage (aSeed n))
         ((Kh n).activeStage (Tn n)) ((Kh n).activeStage_mono (haT n)) (pT n)),
       (∀ᶠ n in atTop, 0 < R n) → Tendsto L atTop atTop →
-      (∀ n, GC.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) (r n)) →
+      (∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) (r n)) →
       (∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - r n ^ 2) →
       Tendsto (fun n => R n * r n ^ 2) atTop atTop →
       ∀ {a₀ : ℝ}, 0 ≤ a₀ →
@@ -117,11 +88,6 @@ theorem hdistC_of_traced_final_P6DC2 :
     (fun C hC' => hφt.eventually (hsepWK T hT C hC')) (hφt.eventually (hT₀ T hT))
   exact Filter.eventually_map.mpr hmain
 
-/-- **final slab 条件形 `hdistC`（G1 主定理，`_P6DC2`）**：陈述 = `hdistC_final.txt` 逐字（HDISTC
-`hdistC_of_traced_anySeed_C11G3` 的 final 孪生：event 位置 → `time last < t < horizon`；(SEP) 对全部 `i`）。
-证明 = G2 逐字重放：半深度回推 `earlier_seed_small_on_half_depth_C11G3`（新半径 `r/100`、新时钟
-`a' = σ − (r/100)²`、新 trace 逐点相等）+ G0 final 孪生 `hdistC_of_traced_final_P6DC2`；`hwin / hlate` 由
-`R r² → ∞` 推出。final 位置 `_htl / _htK` 与 `σ ≤ t` 不被消费（E 层 = `Kh`，无截断）。 -/
 theorem hdistC_final_P6DC2 :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
     ∀ (K : ℕ → RetainedCoreHistory.{u}) (t : ℕ → ℝ)
@@ -137,7 +103,7 @@ theorem hdistC_final_P6DC2 :
       (∀ n, (σ n : ℝ) ≤ t n) →
       (∀ n, (Tn n : ℝ) - r n ^ 2 / 2 ≤ (σ n : ℝ)) → (∀ n, 2 * r n ^ 2 < (Tn n : ℝ)) →
       (∀ᶠ n in atTop, 0 < R n) → Tendsto L atTop atTop →
-      (∀ n, GC.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) (r n)) →
+      (∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) (r n)) →
       (∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - r n ^ 2) →
       Tendsto (fun n => R n * r n ^ 2) atTop atTop →
       ∀ {a₀ : ℝ}, 0 ≤ a₀ →
@@ -178,7 +144,7 @@ theorem hdistC_final_P6DC2 :
     hsmallK hclockK hRr a₀ ha₀ hpinK q T₀ recordsK hcanK hacc0 hm hDm hsepWK hT₀ φ hφ D T Kc hD hT
     hKc htr
   have hφt : Tendsto φ atTop atTop := hφ.tendsto_atTop
-  have hshift := fun n => GC.LongTime.Ch11.earlier_seed_small_on_half_depth_C11G3 (haT n) (pT n)
+  have hshift := fun n => DifferentialGeometry.RicciFlow.LongTime.earlier_seed_small_on_half_depth_C11G3 (haT n) (pT n)
     (r n) (htime n) (hclockK n) (hsmallK n) (seedTrace n) (σ n) (has n) (hsT n) (hhalf n)
   choose a' haa' hav' tr' hclk' hsm' hR2' hpt' using hshift
   have hRr' : Tendsto (fun n => R n * (r n / 100) ^ 2) atTop atTop := by
@@ -214,72 +180,6 @@ theorem hdistC_final_P6DC2 :
   rw [hpt' n v hav'' hvs, hpt' n (σ n) (hav' n) le_rfl] at h
   exact h
 
-/-- **G1 consumer（P6ANCH2 条件形接口，final 位置）**：`hdistC_final_P6DC2` 的结论（`Kh := toHistory`，
-原 `aSeed` / 原 `seedTrace`）逐字就是 `hwitC_hderivC_of_hdistC_P6M2` 的 `hdistC` binder（event 侧
-`hdistC_of_traced_anySeed_C11G3` 的 consumer 的 final 孪生：`(j, hjt, htj)` → `(t, htl, htK)`，
-(SEP) 无 `i < j`）。 -/
-example {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
-    (K : ℕ → RetainedCoreHistory.{u}) (t : ℕ → ℝ)
-    (htl : ∀ n, (K n).time (Fin.last (K n).eventCount) < t n) (htK : ∀ n, t n < (K n).horizon)
-    (Kh : ℕ → ObservedHistory.{u}) (hKh : Kh = fun n => (K n).toHistory)
-    (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
-    (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
-    (p : ∀ n, ((Kh n).stageAt (Tn n)).Carrier)
-    (seedTrace : ∀ n, BackwardPointTrace (Kh n) ((Kh n).activeStage (aSeed n))
-      ((Kh n).activeStage (Tn n)) ((Kh n).activeStage_mono (haT n)) (p n))
-    (y : ∀ n, ((Kh n).stageAt (σ n)).Carrier) (R r L : ℕ → ℝ) (hR : ∀ n, 0 < R n)
-    (hL : Tendsto L atTop atTop)
-    (hgood : ∀ n, ∀ (v : Icc (0 : ℝ) (Kh n).horizon) (hav : aSeed n ≤ v) (hvs : v ≤ σ n),
-      (σ n : ℝ) - L n ^ 2 / R n ≤ (v : ℝ) →
-      ∀ z : ((Kh n).stageAt v).Carrier,
-        riemannianEDistOf ((Kh n).stageMetric ((Kh n).activeStage v) v)
-            ((seedTrace n).point ((Kh n).activeStage v) ((Kh n).activeStage_mono hav)
-              ((Kh n).activeStage_mono (hvs.trans (hsT n)))) z ≤
-          riemannianEDistOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n))
-              ((seedTrace n).point ((Kh n).activeStage (σ n)) ((Kh n).activeStage_mono (has n))
-                ((Kh n).activeStage_mono (hsT n))) (y n) +
-            ENNReal.ofReal (L n / Real.sqrt (R n)) →
-        4 * R n ≤ metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage v) v) z →
-        (Kh n).HasSpatialCanonicalTimeControl eps C1' C2' Ctime' v z)
-    (hwin : ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, (aSeed n : ℝ) ≤ σ n - T / R n)
-    (hσt : ∀ n, ((σ n : Icc (0 : ℝ) (Kh n).horizon) : ℝ) ≤ t n)
-    (hhalf : ∀ n, ((Tn n : Icc (0 : ℝ) (Kh n).horizon) : ℝ) - r n ^ 2 / 2 ≤ (σ n : ℝ))
-    (htime : ∀ n, 2 * r n ^ 2 < ((Tn n : Icc (0 : ℝ) (Kh n).horizon) : ℝ))
-    (hsmall : ∀ n, GC.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (p n) (r n))
-    (hclock : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - r n ^ 2)
-    (hRr : Tendsto (fun n => R n * r n ^ 2) atTop atTop) {a₀ : ℝ} (ha₀ : 0 ≤ a₀)
-    (hpin : ∀ n (τ' : Icc (0 : ℝ) (Kh n).horizon) (x : ((Kh n).stageAt τ').Carrier),
-      InFixedHamiltonIveyRegion ((Kh n).stageMetric ((Kh n).activeStage τ') τ') (a₀ + τ') x)
-    (q : ℕ → CutoffParameters) (T₀ : ℕ → ℝ)
-    (recordsK : ∀ n (i : Fin (K n).eventCount), T₀ n ≤ (K n).time i.succ →
-      GeometricCutoffRecord (K n).toHistory i (q n)) :
-    ∃ ε₀ : ℝ, 0 < ε₀ ∧
-      ((∀ n (i : Fin (K n).eventCount) (hi : T₀ n ≤ (K n).time i.succ) b,
-        ((recordsK n i hi).static b).hasCanonicalWindow) →
-      (∀ n, (q n).modelAccuracy ≤ ε₀) → (∀ n, 2 ≤ (q n).modelOrder) →
-      (∀ n, StandardCap.transitionEnd + 10 < (q n).modelRadius) →
-      (∀ T : ℝ, 0 < T → ∀ C : ℝ, 0 ≤ C → ∀ᶠ n in atTop,
-        ∀ (i : Fin (K n).eventCount) (hi : T₀ n ≤ (K n).time i.succ) b,
-          (σ n : ℝ) - T / R n < (K n).time i.succ →
-          2 * max (3 / (r n / 100) ^ 2) (C * R n) < ((recordsK n i hi).static b).neck.scale) →
-      (∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, T₀ n ≤ (σ n : ℝ) - T / R n) → True) := by
-  subst hKh
-  obtain ⟨ε₀, hε₀, hC⟩ := hdistC_final_P6DC2.{u}
-  refine ⟨ε₀, hε₀, fun hcan hacc hord hrad hsep hT₀ => ?_⟩
-  have _hwit := ObservedHistory.hwitC_hderivC_of_hdistC_P6M2 (eps := eps) (C1' := C1')
-    (C2' := C2') (Ctime' := Ctime') (fun n => (K n).toHistory) Tn aSeed σ haT hsT has p seedTrace y
-    R L hR hL hgood hwin
-    (hC K t htl htK σ y R r L Tn aSeed haT hsT has p seedTrace hσt hhalf htime
-      (Filter.Eventually.of_forall hR) hL hsmall hclock hRr ha₀ hpin q T₀ recordsK hcan hacc hord
-      hrad hsep hT₀)
-  trivial
-
-/-- **G2 consumer（`hdistC_of_sep_pin_P6CK` 的 final 孪生，`_P6DC2`）**：
-`hgapJF_cond / hgapJF8_cond` 的 `hdistC` 合取项（余量 `L/4`）⇐ G1 `hdistC_final_P6DC2` 在
-`L := L/4`、`σ = t`（`hσt := le_of_eq`）处 + **尾移位**（精度 `≤ 1/(n+1)`、半径 `n + 1 ≤ modelRadius`
-只在尾部 `≥ N` 达到 `ε₀` / `transitionEnd + 10`：整列平移 `n ↦ n + N`，子列
-`φ ↦ (m ↦ φ (m + N) − N)`，`eventually_map_shift_P6CD` 来回）。event 位置 `(j, hjt, htj)` 换成
-final 位置 `(htl, htK)`；(SEP) `hsepWK` 对全部 event（无 `i < j`），新半径 `r/100` 阈值。 -/
 theorem hdistC_of_sep_pin_final_P6DC2 {K : ℕ → RetainedCoreHistory.{u}} {t : ℕ → ℝ}
     (htl : ∀ n, (K n).time (Fin.last (K n).eventCount) < t n)
     (htK : ∀ n, t n < (K n).horizon)
@@ -297,7 +197,7 @@ theorem hdistC_of_sep_pin_final_P6DC2 {K : ℕ → RetainedCoreHistory.{u}} {t :
     (r L : ℕ → ℝ) (hL : Tendsto L atTop atTop)
     (hroom : ∀ n, (Tn n : ℝ) - r n ^ 2 / 2 ≤ σ n - L n ^ 2 / R n)
     (htime : ∀ n, 2 * r n ^ 2 < (Tn n : ℝ))
-    (hsmall : ∀ n, GC.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) (r n))
+    (hsmall : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) (r n))
     (hclock : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - r n ^ 2)
     (hRr : Tendsto (fun n => R n * r n ^ 2) atTop atTop)
     {p : ℕ → CutoffParameters} {T₀ : ℕ → ℝ}
@@ -367,10 +267,6 @@ theorem hdistC_of_sep_pin_final_P6DC2 {K : ℕ → RetainedCoreHistory.{u}} {t :
   refine (eventually_map_shift_P6CD N hφ).2 ?_
   exact key
 
-/-- **(SEP) at-Tn 核的 final 孪生（`sepWK_of_smallAtTn_P6SN` → `_P6DC2`；供 SEP′ / hnomId owner）**：
-final 位置 `time last < t ≤ Tn` 下，**全部** event 的 `time i.succ ≤ time last < t ≤ Tn`（event 版用
-`i < j`），其余逐字：(DLT) `hδ` + late records 小性 `hsm`（`Tn` 窗口 `[Tn/2, Tn]`）+ prefix ceiling `hsel4`
-⇒ `hdistC_final_P6DC2` / `hdistC_of_sep_pin_final_P6DC2` 的 (SEP) 前提（新半径 `r/100` 阈值）。 -/
 theorem sepWK_of_smallAtTn_final_P6DC2 {K : ℕ → RetainedCoreHistory.{u}} {T₀ : ℕ → ℝ}
     {p : ℕ → CutoffParameters}
     (recordsK : ∀ n (i : Fin (K n).eventCount), T₀ n ≤ (K n).time i.succ →
@@ -463,5 +359,4 @@ theorem sepWK_of_smallAtTn_final_P6DC2 {K : ℕ → RetainedCoreHistory.{u}} {T�
     _ < (2 * rn ^ 2)⁻¹ := hlt
     _ ≤ ((recordsK n i hi).static b).neck.scale := hS
 
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

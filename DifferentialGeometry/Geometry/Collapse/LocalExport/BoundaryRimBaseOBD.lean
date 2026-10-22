@@ -2,20 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeCutFactsOB
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCutCoverOBD
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageRimBaseJN74
 
-/-!
-# The rim base of the produced stages (lane S-BD2c)
-
-Lane O-BD1 (by S-BD2c, suffix `_OBD`), group G11a (hlift, `JunctionRimFacts74`, the part that does
-not depend on the slim pieces): for ANY produced `P : BoundaryStageGeometry74b zc` and ANY edge /
-circle cut facts `F`, `G`:
-
-* `rim_whole_fibre_OBD`: over every point of `C₂` the rim `{f₂ = ι c, T = 4Δ}` is a whole `f₀`-fibre
-  `f₀⁻¹(ι b)` with `b ∈ C₁` (`geom.diskRim` (F1), the rim point of the disk chart, `geom.pieces`:
-  `P_e ∩ R_c = V_e`);
-* `exists_rimBase_OBD`: the map `rimBase` with `rim c = fibre (rimBase c)` on `cbase`
-  (`exists_rimBase_JN74` of the Closure kit with `ψ = id`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -23,10 +9,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Analysis DifferentialGeometry.Topology GC.GraphManifold
-  GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -63,9 +49,6 @@ variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
   (P : BoundaryStageGeometry74b zc)
 
 include C in
-/-- **The rim over a point of `C₂` is a whole circle fibre** (EDP06): the points of the level
-`T = 4Δ` of the fibre `f₂ = ι c` are the fibre `f₀⁻¹(ι b)` for a point `b ∈ C₁` of the circle
-base. -/
 theorem rim_whole_fibre_OBD (geom : BoundaryGeometricExports74b C.toChain dec)
     (c : P.cut.edgeBaseOpen) (hc : c.1 ∈ P.cut.C₂) :
     ∃ b : P.cut.circleBaseOpen, {y | C.toChain.stageMap 1 y = P.ιedge c.1 ∧
@@ -89,7 +72,6 @@ theorem rim_whole_fibre_OBD (geom : BoundaryGeometricExports74b C.toChain dec)
   let b₀ : P.circle.Base := P.circle.proj ⟨p, hpar⟩
   have hb₀ : P.ιcircle b₀ = C.toChain.stageMap 0 p :=
     P.circle_ident.proj_eq ⟨p, hpar⟩
-  -- the point lies in `P_e`, hence in `V_e = P_e ∩ R_c`, hence `b₀ ∈ C₁`
   have h1 : P.ιedge c.1 ∈ C.toChain.stageMap 1 '' dec.slim.edgePiece :=
     (congrArg (fun s => P.ιedge c.1 ∈ s) P.cut_C₂).mp ⟨c.1, hc, rfl⟩
   have hpe : p ∈ dec.slim.edgePiece :=
@@ -134,8 +116,6 @@ theorem rim_whole_fibre_OBD (geom : BoundaryGeometricExports74b C.toChain dec)
     exact ⟨hyR.1.2, hyR.2.trans hlev.symm⟩
 
 include C in
-/-- **The rim base** (`rimBase`, `rim_fibre` of `JunctionRimFacts74`): a map from the edge base to
-the circle base with `rim c = fibre (rimBase c)` for `c ∈ C₂`. -/
 theorem exists_rimBase_OBD (geom : BoundaryGeometricExports74b C.toChain dec)
     (F : EdgeCutFacts74 P.stageGeometry P.cut) (G : CircleCutFacts74 P.stageGeometry P.cut) :
     ∃ rimBase : (edgeBundle74 P.stageGeometry P.cut F).Base →

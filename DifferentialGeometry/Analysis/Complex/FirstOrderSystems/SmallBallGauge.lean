@@ -35,8 +35,6 @@ private theorem holderWith_half_of_norm_sub_le
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V]
   [CompleteSpace V]
 
-/-- A locally `C¹` coefficient gives a unit integral gauge on a buffered smaller disk.
-The Hölder estimate and ambient integral representative use the same constructed gauge. -/
 theorem exists_small_ball_unit_integral_gauge
     {s : Set ℂ} (hs : IsOpen s) {a : ℂ} (ha : a ∈ s)
     (A : ℂ → V →L[ℂ] V) (hA : ContDiffOn ℝ 1 A s) :

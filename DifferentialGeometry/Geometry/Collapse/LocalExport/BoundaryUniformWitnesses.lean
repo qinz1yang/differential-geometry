@@ -1,24 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPairData
 import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.LPA02UniformWitnesses
 
-/-!
-# LC88 / BCP04, packet P3b: LPA02's uniform joint zero witnesses on the completion (BDRY-3, G12)
-
-Review 45 §4.2 (LPA02 row, "keep the SAME joint witness"): the closed row
-`lpa02_uniform_joint_zero_witnesses` read on the completed interiors `((W n)°, d_ĝ, ĝ)` (cut height
-`4`) of a boundary counterexample sequence, at ELIGIBLE pairs only: centres `p` with `D(p) > 5`
-and radii `0 < r ≤ 2 r_p^g(w')` of the ORIGINAL first volume scale (`w' = w / (2(1 + 2Λ⁻¹)³)`).
-For fixed `ε, δ', e, T` there are `V ≥ T`, one cone error `δ < δ'` and a tail on which every
-eligible pair has a scale `s ∈ [T, V]` with ONE model, cone and smooth `Ns`, the original buffer
-`sec_ĝ ≥ -(1/60)²(sr)⁻²` on `B(p, 400 s r)`, a Kleiner–Lott `δ`-map at the scale `s r`, LC67's
-radial function with LC31's cutoff, and `B(p, ρ' s r) ≃ Ns` for `ρ' ∈ [1/5, 2]`.
-
-Proof: the LC58 kernel on the eligible pairs; its sequential hypothesis is the closed proof with
-the boundary first paragraph `lpa02_normalized_sequence_hypotheses_boundary_BDRY2` (G11) and the
-complete σ-compact LFR49 core on `X j := (W (a j))°`; the buffer comes from BSA06 at the pair
-(`bsa06_pair_BDRY2`) through `completion_pair_data_BDRY2` once `n > 3200 V` (late `n` after `V`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -28,7 +10,7 @@ open scoped Manifold ContDiff ENNReal Topology NNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-open DifferentialGeometry GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Operator
@@ -36,7 +18,7 @@ open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Analysis.Calculus
 open DifferentialGeometry.Geometry.Comparison.Toponogov
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
@@ -47,9 +29,6 @@ attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "I3" => 𝓘(ℝ, EuclideanSpace ℝ (Fin 3))
 
-/-- **The original buffer at an eligible pair of the completion.** On the tail `3 ≤ n`,
-`n⁻¹ ≤ w'`, at `p` with `D(p) > 5` and `0 < r ≤ 2 r_p(w')`, every scale `0 < s` with `3200 s < n`
-has `sec_ĝ ≥ -(1/60)²(sr)⁻²` on the `d_ĝ`-ball `B(p, 400 s r)`. -/
 theorem completion_original_buffer_BDRY3 :
     ∃ δStar > 0, ∀ (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier]
       (g : SmoothRiemannianMetric W.model W.Carrier) (K : ℕ) (δ : ℝ),
@@ -97,12 +76,6 @@ theorem completion_original_buffer_BDRY3 :
   rw [hid, neg_mul, neg_le_neg_iff]
   exact mul_le_mul_of_nonneg_right hsq (sq_nonneg _)
 
-/-- **LPA02 (row) on the completed interiors (P3b, frozen in sheet-BDRY-2 §P3).** The closed
-`lpa02_uniform_joint_zero_witnesses` with the sources `((W n)°, d_ĝ, ĝ)` of a boundary
-counterexample sequence (completions `ĝ = g°` on `{D ≥ 4}`, complete) and the ELIGIBLE pairs
-`D(p) > 5`, `0 < r ≤ 2 r_p^g(w')`: there are `V ≥ T`, `0 < δ < δ'` and a tail on which every
-eligible pair has a scale `s ∈ [T, V]` with the closed witness clauses read on
-`((W n)°, d_ĝ, ĝ)`. -/
 theorem lpa02_uniform_joint_zero_witnesses_boundary_BDRY2 :
     ∃ δStar > 0, ∀ (K : ℕ), 10 ≤ K → ∀ (A : ℝ → ℝ),
       (∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) →
@@ -204,7 +177,6 @@ theorem lpa02_uniform_joint_zero_witnesses_boundary_BDRY2 :
     calc w / (2 * (1 + 2 * Λ⁻¹) ^ 3) ≤ w := div_le_self hw.le h2
       _ < euclideanThreeUnitBallVolume := hwc
   obtain ⟨δ, hδ0, hδ1', hδδ', hδr⟩ := exists_coneError_below_thresholds hε hδ'
-  -- the LC58 kernel on the eligible pairs `(p, r)`
   obtain ⟨V, hTV, α₀, hGC⟩ := exists_uniform_scale_interval_of_eventual_witnesses
     (X := fun n => {pr : (W n).pieceInterior ⊤ × ℝ //
       ENNReal.ofReal 5 < distanceToBoundary (W n) (g n) pr.1 ∧ 0 < pr.2 ∧
@@ -238,12 +210,10 @@ theorem lpa02_uniform_joint_zero_witnesses_boundary_BDRY2 :
                 Ψ.source = Metric.ball y.1.1 (ρ' * (s * y.1.2)) ∧ Ψ.target = univ) T
     (by
       intro a ha z
-      -- LPA02, first paragraph, on the completed interiors (G11)
       obtain ⟨hmetric', hv0, hvol', hcurv', hη, hL, hsec'⟩ :=
         hseqH K (by omega) A hA hw'0 hw'c hδ₀ (hδ₀S.trans (min_le_left _ _)) W g B hcoll hder ĝ
           heq a ha (fun j => (z j).1.1) (fun j => (z j).2.1) (fun j => (z j).1.2)
           (fun j => (z j).2.2.1) (fun j => (z j).2.2.2)
-      -- LFR49 (T0′) on the rescaled complete σ-compact sources
       obtain ⟨k, hk, N, mN, cN, hMN, G, q, hprop, hconn, hRiem, hsecG, hGH, _, _, _, -, -, Ns,
           tNs, cNs, hNs, hhom, R₃, h3⟩ :=
         @lfr49_finite_model_ball_type_all_scales K hK 1 _ one_pos hv0
@@ -256,10 +226,8 @@ theorem lpa02_uniform_joint_zero_witnesses_boundary_BDRY2 :
           (fun j => connectedSpace_pieceInterior_top_BDRY1 (W (a j)))
           (fun j => normalizedCenterMetric (ĝ (a j)) ((z j).1.2) (z j).2.2.1) hmetric'
           (fun j => (z j).1.1) hvol' hcurv' _ _ hη hL hsec'
-      -- LFR59: the cone of the SAME model, with its properness
       obtain ⟨C, mC, o, ⟨Hc⟩, hCp, -, -, hcone⟩ :=
         exists_finite_cone_package_of_limit (by omega : 3 ≤ K) G hRiem hsecG q
-      -- the model clauses: four-point comparison and segments
       let instRB_BDRY3 : RiemannianBundle (fun x : N => TangentSpace I3 x) :=
         ⟨G.toRiemannianMetric⟩
       have instRM_BDRY3 : IsRiemannianManifold I3 N := hRiem
@@ -277,7 +245,6 @@ theorem lpa02_uniform_joint_zero_witnesses_boundary_BDRY2 :
         fun x y => Metric.exists_metric_segment_of_approximate_midpoints
           (DifferentialGeometry.Geometry.FiniteComparison.approximate_midpoints_finite G hn
             hGnorm) x y
-      -- LFR49 step 1 along `k`, in the `scaleMetric` form of LC57
       obtain ⟨Hb, hHb, hsecM⟩ := @exists_curvature_scale_along_of_eventual
         (fun j => (W (a j)).pieceInterior ⊤)
         (fun j => (instM_BDRY3 (a j)).rescale ((z j).1.2)⁻¹ (inv_pos.mpr (z j).2.2.1))
@@ -292,7 +259,6 @@ theorem lpa02_uniform_joint_zero_witnesses_boundary_BDRY2 :
         intro j y hy
         rw [← normalizedCenterMetric_eq_scaleMetric]
         exact hsecM j y hy
-      -- LC57 (1): Kleiner–Lott maps at every large scale
       obtain ⟨R₀, hR₀, hall⟩ := exists_scale_eventually_normalized_cone_radial_witnesses
         (M := fun j => (W (a (k j))).pieceInterior ⊤) (fun j => ĝ (a (k j)))
         (fun j => inducedMetricSpace_hmetric (ĝ (a (k j))))
@@ -336,10 +302,6 @@ theorem lpa02_uniform_joint_zero_witnesses_boundary_BDRY2 :
     exists_buffered_radial_cutoff_at_scale (ĝ n) (inducedMetricSpace_hmetric (ĝ n))
       (mul_pos hs hr) φ Hc hbuf' hε hε1 hδr he he1, h3⟩
 
-/-- **Consumer: the witnesses at an original scale function.** On the tail of P3b, for EVERY scale
-`ρ` on `W_n` below `2 r_p(w')` (the LC02 upper bound of T2's scale), every centre `p ∈ U₀ = {D > 5}`
-has a scale `s ∈ [T, V]` with the original buffer on `B_ĝ(p, 400 s ρ(p))` and a Kleiner–Lott
-`δ`-map of `((W n)°, (s ρ(p))⁻¹ d_ĝ, p)` to a radial cone. -/
 theorem lpa02_witnesses_at_scale_boundary_BDRY3 :
     ∃ δStar > 0, ∀ (K : ℕ), 10 ≤ K → ∀ (A : ℝ → ℝ),
       (∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) →

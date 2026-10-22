@@ -8,25 +8,6 @@ import DifferentialGeometry.Geometry.Measure.Area.PiecewiseAffineCellsAREA
 import DifferentialGeometry.Geometry.Measure.Area.PiecewiseLipschitzAREA
 import Mathlib.Analysis.Convex.Measure
 
-/-!
-# S-MY-AREA G4：piecewise area adapter 对 `IsPreparedSheetComplex_FIX` / `flatDisk_prepared_FIX` 的实例化
-
-把 G1–G3 接到 R9 的 prepared 数据上（`α` 只有单向 Lipschitz，2-面去顶点后 `C^∞` 且 `fderivWithin` 单射）：
-
-* `exists_nhds_lower_bound_of_hasStrictFDerivAt_AREA`：`α` 在 `x` 处严格可微且导数单射 ⇒ `x` 的邻域上有下界
-  `edist y z ≤ L * edist (α y) (α z)`（G1 的 `hloc`）。
-* `preparedOpenFaces_AREA T`：`U = ⋃_{3-face s} (interior (hull s) \\ s)`，开集（有限集零测、闭）。
-* `prepared_area_precomp_AREA`：对任意 prepared 数据（只用 `alpha_bij / alpha_lip /
-  alpha_smooth / alpha_rank`）：
-  `A(u ∘ α, U) = A(u, α '' U)`，`u` 全局 Riemannian-Lipschitz。**没有**用 `α` 的全局左逆。
-* `prepared_area_precomp_space_AREA`：若 `T` 是纯 2 维（每个面含于某个 3-face），则
-  `A(u ∘ α, |T|) = A(u, D̄)`（`T.space ∖ U` 是有限个 3-face 的边界与顶点，零测；`α '' |T| = D̄`）。
-* `flatDisk_pure_AREA` / `flatDisk_area_precomp_AREA`：对 `flatDisk_prepared_FIX` 的实例化。
-* `cap_area_multiplicity_AREA`：10.3 形状 —— cap `a = u ∘ α' ∘ Λ`（`Λ` 在有限个开 cells 上 affine 且映入 `|T|`，
-  `α'` 是 `α|_{|T|}` 的 Lipschitz 延拓），`A(a) = ∑_σ m_σ · A(u, α '' τ_σ)`，`τ_σ` 是 3-face `σ` 的开内部（去顶点）。
-  两个 cap 各用一次即得 `A(a₊) + A(a₋) = ∑_σ (m₊,σ + m₋,σ) A_σ`（`cap_area_pair_AREA`）。
--/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -38,9 +19,6 @@ namespace DifferentialGeometry.Geometry
 
 section Analysis
 
-/-- `α` 在 `x` 处严格可微、导数单射 ⇒ `x` 的邻域 `W` 与常数 `L` 使 `edist y z ≤ L * edist (α y) (α z)`
-（`y z ∈ W`）。证明：导数的反 Lipschitz 常数 `K`，取 `ε = 1 / (2K)`，严格可微给 `W` 使
-`‖α y - α z - α'(y - z)‖ ≤ ε ‖y - z‖`，于是 `‖y - z‖ ≤ 2K ‖α y - α z‖`。 -/
 theorem exists_nhds_lower_bound_of_hasStrictFDerivAt_AREA {α : ℂ → ℂ} {f' : ℂ →L[ℝ] ℂ} {x : ℂ}
     (hα : HasStrictFDerivAt α f' x) (hinj : Function.Injective f') :
     ∃ W ∈ 𝓝 x, ∃ L : ℝ≥0, ∀ y ∈ W, ∀ z ∈ W,
@@ -83,10 +61,8 @@ section Prepared
 
 universe u
 
-/-- 3-face `s` 的开内部去掉顶点：`interior (convexHull s) \ s`（`α` 在其上 `C^∞` 且导数可逆）。 -/
 def openFace_AREA (s : Finset ℂ) : Set ℂ := interior (convexHull ℝ (s : Set ℂ)) \ (s : Set ℂ)
 
-/-- prepared 复形所有 3-face 的开内部（去顶点）之并：G1 的 `U`。 -/
 def preparedOpenFaces_AREA (T : _root_.Geometry.SimplicialComplex ℝ ℂ) : Set ℂ :=
   ⋃ s ∈ {s : Finset ℂ | s ∈ T.faces ∧ s.card = 3}, openFace_AREA s
 
@@ -119,8 +95,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type u} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
 omit [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] in
-/-- prepared 数据在 3-face 的开内部（去顶点）里每点有邻域下界（G1 的 `hloc`）：
-`alpha_smooth` 给 `ContDiffAt`，`alpha_rank` 给 `fderiv` 单射。 -/
 theorem prepared_localBiLip_AREA {f : C(closedDisk, M)} {F : ℂ → M}
     {T : _root_.Geometry.SimplicialComplex ℝ ℂ} {α : ℂ → ℂ} {N : ℕ}
     {A : _root_.Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin N))}
@@ -141,9 +115,6 @@ theorem prepared_localBiLip_AREA {f : C(closedDisk, M)} {F : ℂ → M}
 
 variable [T3Space M]
 
-/-- **G4a**（G1 对 prepared 数据的实例化）：开集 `U ⊆ ⋃ 3-face 开内部` 上
-`A(u ∘ α, U) = A(u, α '' U)`；`u` 全局 Riemannian-Lipschitz。只用 `alpha_bij / alpha_lip /
-alpha_smooth / alpha_rank`，**没有**用 `α` 的全局左逆（顶点处 `α` 退化）。 -/
 theorem prepared_area_precomp_of_subset_AREA (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {f : C(closedDisk, M)} {F : ℂ → M}
     {T : _root_.Geometry.SimplicialComplex ℝ ℂ} {α : ℂ → ℂ} {N : ℕ}
@@ -160,7 +131,6 @@ theorem prepared_area_precomp_of_subset_AREA (g : SmoothRiemannianMetric 𝓘(�
     ((isBounded_space_AREA hprep.faces_finite).subset hUS) (hK.mono hUS)
     (hprep.alpha_bij.injOn.mono hUS) fun x hx => prepared_localBiLip_AREA hprep (hUF hx)
 
-/-- **G4a'**：`U = ⋃ 3-face 开内部` 整体。 -/
 theorem prepared_area_precomp_AREA (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {f : C(closedDisk, M)} {F : ℂ → M}
     {T : _root_.Geometry.SimplicialComplex ℝ ℂ} {α : ℂ → ℂ} {N : ℕ}
@@ -173,7 +143,6 @@ theorem prepared_area_precomp_AREA (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
       riemannianArea g u (α '' preparedOpenFaces_AREA T) :=
   prepared_area_precomp_of_subset_AREA g hprep hu (isOpen_preparedOpenFaces_AREA T) subset_rfl
 
-/-- `T` 纯 2 维（每个面含于某个 3-face）⇒ `|T|` 去掉 3-face 开内部后零测（有限个 3-face 的边界与顶点）。 -/
 theorem volume_space_diff_openFaces_AREA {T : _root_.Geometry.SimplicialComplex ℝ ℂ}
     (hfin : T.faces.Finite) (hpure : ∀ s ∈ T.faces, ∃ s' ∈ T.faces, s'.card = 3 ∧ s ⊆ s') :
     volume (T.space \ preparedOpenFaces_AREA T) = 0 := by
@@ -197,8 +166,6 @@ theorem volume_space_diff_openFaces_AREA {T : _root_.Geometry.SimplicialComplex 
   exact measure_union_null (s.finite_toSet.measure_zero _)
     (Convex.addHaar_frontier volume (convex_convexHull ℝ (s : Set ℂ)))
 
-/-- **G4b**（`A(f ∘ α)` 的换元）：`T` 纯 2 维时 `A(u ∘ α, |T|) = A(u, D̄)`。
-取 `u = diskExtension f` 即 `A(f ∘ α) = A(f)`（`α` 把 `|T|` 双射到 `D̄`，例外集零测）。 -/
 theorem prepared_area_precomp_space_AREA (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {f : C(closedDisk, M)} {F : ℂ → M}
     {T : _root_.Geometry.SimplicialComplex ℝ ℂ} {α : ℂ → ℂ} {N : ℕ}
@@ -227,8 +194,6 @@ universe v
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type v} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M] [T3Space M]
 
-/-- 闭凸块（10.3 的 `IsPiecewiseAffineIntoComplex` 给出的闭凸片）的内部之并 a.e. 等于并本身
-（凸集的边界零测），所以 G2 的开 cells 取 `interior (q i)` 即可。 -/
 theorem iUnion_interior_ae_eq_of_convex_AREA {ι : Type*} [Finite ι] (q : ι → Set ℂ)
     (hqc : ∀ i, Convex ℝ (q i)) : (⋃ i, interior (q i)) =ᵐ[volume] ⋃ i, q i := by
   refine EventuallyLE.antisymm
@@ -240,11 +205,6 @@ theorem iUnion_interior_ae_eq_of_convex_AREA {ι : Type*} [Finite ι] (q : ι �
   · exact (measure_iUnion_null_iff.mpr fun i => Convex.addHaar_frontier volume (hqc i))
 
 open scoped Classical in
-/-- **G4c**（10.3 形状：cap 面积的 multiplicity 恒等式）。cap `a = u ∘ α' ∘ Λ`：`α'` 是 `α|_{|T|}` 的
-全局 Lipschitz 延拓，`Λ` 在有限个开 cells `s i`（a.e. disjoint、并集 a.e. 为 `P`）上是 affine map
-`Aff i · + b i`，映入 `|T|`；每个满秩 cell 的像 a.e. 等于某个 3-face `face (σ i)` 的开内部。则
-`A(a) = ∑_k m_k * A(u, α '' τ_k)`，`m_k` 是满秩且 `σ i = k` 的 cell 个数；`τ_k` 是 `face k` 的开内部。
-低秩 cell 贡献 0；全程没有用 `α` 的全局左逆。 -/
 theorem cap_area_multiplicity_AREA (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {f : C(closedDisk, M)} {F : ℂ → M}
     {T : _root_.Geometry.SimplicialComplex ℝ ℂ} {α : ℂ → ℂ} {N : ℕ}
@@ -288,8 +248,6 @@ theorem cap_area_multiplicity_AREA (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     simp only [Function.comp_apply]
     rw [hαα' (openFace_subset_space_AREA (hface k).1 hz)]
 
-/-- **10.3 的和恒等式**：两个 cap（各自的 cells / `Λ±`，共用同一族 3-face）满足
-`A(a₊) + A(a₋) = ∑_k (m₊,k + m₋,k) * A(u, α '' τ_k)`。 -/
 theorem cap_area_pair_AREA (Xp Xm : ℝ) {κ : Type*} [Fintype κ] (mp mm a : κ → ℝ)
     (hp : Xp = ∑ k, mp k * a k) (hm : Xm = ∑ k, mm k * a k) :
     Xp + Xm = ∑ k, (mp k + mm k) * a k := by
@@ -297,9 +255,6 @@ theorem cap_area_pair_AREA (Xp Xm : ℝ) {κ : Type*} [Fintype κ] (mp mm a : κ
   exact Finset.sum_congr rfl fun k _ => (add_mul _ _ _).symm
 
 open scoped Classical in
-/-- **10.3 的面积恒等式（R12 `hcaps` 的 `riemannianDiskArea` 形）**：cap `a : D̄ → M`，
-`a z = u (α' (Λ z))`，`Λ` 在覆盖 `D̄` 的有限开 cells 上 affine 并映入 `|T|`（满秩 cell 的像 a.e. 等于
-某个 3-face 的开内部）⇒ `riemannianDiskArea g a = ∑_k m_k * A(u, α '' τ_k)`。 -/
 theorem cap_diskArea_multiplicity_AREA (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {f : C(closedDisk, M)} {F : ℂ → M}
     {T : _root_.Geometry.SimplicialComplex ℝ ℂ} {α : ℂ → ℂ} {N : ℕ}
@@ -336,7 +291,6 @@ theorem zero_notMem_triVerts_AREA : (0 : ℂ) ∉ triVerts_FIX := by
     triV3_FIX, Complex.ext_iff, Complex.zero_re, Complex.zero_im]
   norm_num
 
-/-- `triComplex_FIX` 是纯 2 维的：每个面含于某个 3-face（`{0} ∪ 一条边`）。 -/
 theorem triComplex_pure_AREA :
     ∀ s ∈ triComplex_FIX.faces, ∃ s' ∈ triComplex_FIX.faces, s'.card = 3 ∧ s ⊆ s' := by
   classical
@@ -366,9 +320,6 @@ theorem triComplex_pure_AREA :
     exact ⟨s', hs', hc', by rw [h]; simpa using hss'⟩
   · exact aux σ hσ.1 (hcard σ hσ)
 
-/-- **G4d**（`flatDisk_prepared_FIX` 的 `α = radialGrid_FIX` 实例化 G1）：
-对任意全局 Riemannian-Lipschitz `u`，`A(u ∘ α, |T|) = A(u, D̄)`——`α` 在原点（cone 顶点）处退化、
-逆不 Lipschitz，但面积换元仍成立。 -/
 theorem flatDisk_area_precomp_AREA (g : SmoothRiemannianMetric 𝓘(ℝ, E3_FIX) E3_FIX)
     {u : ℂ → E3_FIX} {C : ℝ≥0}
     (hu : ∀ x y, riemannianEDistOf g (u x) (u y) ≤ (C : ℝ≥0∞) * edist x y) :
@@ -376,7 +327,6 @@ theorem flatDisk_area_precomp_AREA (g : SmoothRiemannianMetric 𝓘(ℝ, E3_FIX)
       riemannianArea g u (closedBall 0 1) :=
   prepared_area_precomp_space_AREA g flatDisk_prepared_FIX triComplex_pure_AREA hu
 
-/-- **consumer**：平坦标准盘 `F = flatCLM_FIX`（标准欧氏度量）：`A(F ∘ α, |T|) = A(F, D̄)`。 -/
 theorem flatDisk_euclidean_area_precomp_AREA :
     riemannianArea (standardEuclideanMetric E3_FIX) (⇑flatCLM_FIX ∘ radialGrid_FIX)
         triComplex_FIX.space =
@@ -396,9 +346,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-/-- **G3 的 consumer**（cap 的 global Lipschitz，10.3 的 `Lip g ap`）：`a : D̄ → M` 在有限个闭凸块
-`q i ⊆ D̄`（覆盖 `D̄`）上等于 `V ∘ (Aff i · + b i)`（`V` 全局 Riemannian-Lipschitz），`C * ‖Aff i‖ ≤ K` ⇒
-`a` 在整个闭盘上 `K`-Lipschitz。`Λ` 跨 sheet 的跳变不出现：只要求每块上的**复合**是 affine 的 `V`-像。 -/
 theorem cap_lipschitz_AREA (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {V : ℂ → M} {C : ℝ≥0}
     (hV : ∀ x y, riemannianEDistOf g (V x) (V y) ≤ (C : ℝ≥0∞) * edist x y)

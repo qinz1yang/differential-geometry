@@ -6,9 +6,7 @@ import Mathlib.Analysis.Normed.Operator.Extend
 
 open DifferentialGeometry.TensorMetric (tensorInnerPointwise)
 
-
 noncomputable section
-
 
 open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal BigOperators Matrix
@@ -58,7 +56,6 @@ private lemma tensorL2Inner_covGrad_self_eq_dirichlet
   exact (tensorCovDerivPointwiseInner_eq_tensorInnerPointwise_grad
     (I := I) (M := M) g r s S S x).symm
 
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
 private lemma covGrad_l2NormSq_le_h1NormSq
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
@@ -83,7 +80,6 @@ private lemma covGrad_l2NormSq_le_h1NormSq
     tensorL2Inner_nonneg (I := I) (M := M) g r s S.toCcTensor.toFun
   linarith
 
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
 private lemma covGrad_l2Norm_le_h1Norm
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
@@ -93,7 +89,6 @@ private lemma covGrad_l2Norm_le_h1Norm
   have h_sq := covGrad_l2NormSq_le_h1NormSq (I := I) (M := M) g r s S
   have h_rhs_nn : 0 ≤ ‖S‖ := norm_nonneg _
   exact (abs_le_of_sq_le_sq' h_sq h_rhs_nn).2
-
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
 private lemma covGrad_l2Norm_le_one_mul_h1Norm
@@ -136,7 +131,6 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
     covGradL2Lin (I := I) (M := M) g r s w =
       ((covGrad (I := I) (M := M) g r s w.toCcTensor :
         SmoothCcTensor g r (s + 1)) : TensorL2 r (s + 1) g) := rfl
-
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
 private lemma covGradL2Lin_norm_le
@@ -215,14 +209,12 @@ theorem tensorCovGradL2Compl_smoothToTensorH1Compl_eq_coe
   rw [tensorCovGradL2Compl_smoothToTensorH1Compl (I := I) (M := M) g r s w,
     tensorCovGradL2_apply]
 
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
 theorem tensorCovGradL2_opNorm_le_one
     (g : SmoothRiemannianMetric I M) (r s : ℕ) :
     ‖tensorCovGradL2 (I := I) (M := M) g r s‖ ≤ 1 :=
   LinearMap.mkContinuous_norm_le (covGradL2Lin (I := I) (M := M) g r s)
     zero_le_one (fun w => covGradL2Lin_norm_le (I := I) (M := M) g r s w)
-
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
 theorem tensorCovGradL2Compl_apply_norm_le
@@ -256,7 +248,6 @@ theorem tensorCovGradL2Compl_apply_norm_le
   exact (denseRange_smoothToTensorH1Compl (I := I) (M := M) g r s).induction_on
     x h_closed h_dense
 
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
 theorem tensorCovGradL2Compl_opNorm_le_one
     (g : SmoothRiemannianMetric I M) (r s : ℕ) :
@@ -265,7 +256,6 @@ theorem tensorCovGradL2Compl_opNorm_le_one
     (fun x => by
       rw [one_mul]
       exact tensorCovGradL2Compl_apply_norm_le (I := I) (M := M) g r s x)
-
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
 theorem tensorCovGradL2_inner_smooth

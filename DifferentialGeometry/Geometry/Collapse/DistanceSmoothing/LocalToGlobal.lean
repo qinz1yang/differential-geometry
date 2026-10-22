@@ -3,17 +3,6 @@ import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
 import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Smoothness
 import DifferentialGeometry.Topology.FiberBundle.Separation
 
-/-!
-# Local-to-global Lipschitz bounds (LC28, tier T2, globalisation step)
-
-* `continuous_of_locally_lipschitz`, `lipschitzWith_of_locally_of_segments`: in a pseudometric space
-  in which any two points are joined by a curve `c` with `dist (c s) (c t) ≤ dist x y · (t - s)`,
-  a function that is `L`-Lipschitz on a neighbourhood of every point is globally `L`-Lipschitz.
-* `exists_riemannian_segment`: on a complete Riemannian manifold (instance block of the soul
-  toolkit) every two points are joined by such a curve (a minimizing intrinsic geodesic).
-* `lipschitzWith_of_locally_riemannian`: the combination on a Riemannian manifold.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -30,7 +19,6 @@ section Metric
 
 variable {X : Type*} [PseudoMetricSpace X]
 
-/-- A function that is `L`-Lipschitz on a neighbourhood of every point is continuous. -/
 theorem continuous_of_locally_lipschitz {h : X → ℝ} {L : ℝ≥0}
     (hloc : ∀ x, ∃ V ∈ 𝓝 x, ∀ y ∈ V, ∀ y' ∈ V, |h y - h y'| ≤ L * dist y y') :
     Continuous h := by
@@ -50,7 +38,6 @@ theorem continuous_of_locally_lipschitz {h : X → ℝ} {L : ℝ≥0}
     _ < (L + 1) * (ε / (L + 1)) := mul_lt_mul_of_pos_left hyx (by positivity)
     _ = ε := by field_simp
 
-/-- Local-to-global Lipschitz bound along segments. -/
 theorem lipschitzWith_of_locally_of_segments
     (hseg : ∀ x y : X, ∃ c : ℝ → X, Continuous c ∧ c 0 = x ∧ c 1 = y ∧
       ∀ s t, s ≤ t → dist (c s) (c t) ≤ dist x y * (t - s))
@@ -111,8 +98,6 @@ theorem riemannianEDist_toReal_eq_dist_of_isRiemannian (p q : M) :
     (riemannianEDist I p q).toReal = dist p q := by
   rw [← IsRiemannianManifold.out (I := I), edist_dist, ENNReal.toReal_ofReal dist_nonneg]
 
-/-- On a complete Riemannian manifold every two points are joined by a minimizing intrinsic
-geodesic `c` with `c 0 = x`, `c 1 = y` and `dist (c s) (c t) ≤ dist x y · (t - s)`. -/
 theorem exists_riemannian_segment (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm g)
     (x y : M) :
     ∃ c : ℝ → M, Continuous c ∧ c 0 = x ∧ c 1 = y ∧
@@ -130,14 +115,12 @@ theorem exists_riemannian_segment (g : SmoothRiemannianMetric I M) (hEnorm : IsM
   exact (ENNReal.ofReal_le_ofReal_iff
     (mul_nonneg dist_nonneg (sub_nonneg.mpr hst))).mp h
 
-/-- Local-to-global Lipschitz bound on a complete Riemannian manifold. -/
 theorem lipschitzWith_of_locally_riemannian (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm g) {h : M → ℝ} {L : ℝ≥0}
     (hloc : ∀ x, ∃ V ∈ 𝓝 x, ∀ y ∈ V, ∀ y' ∈ V, |h y - h y'| ≤ L * dist y y') :
     LipschitzWith L h :=
   lipschitzWith_of_locally_of_segments (exists_riemannian_segment g hEnorm) hloc
 
-/-- A complete Riemannian manifold with a nonempty carrier is connected (finite distances). -/
 theorem connectedSpace_of_riemannian (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm g)
     [Nonempty M] : ConnectedSpace M := by
   obtain ⟨x₀⟩ := ‹Nonempty M›

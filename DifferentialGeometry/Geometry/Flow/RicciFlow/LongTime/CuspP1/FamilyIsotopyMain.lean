@@ -1,14 +1,10 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.FamilyIsotopyFlow
 
-/-!
-# CP1-D5: isotopy extension for a smooth family of embeddings of a compact set (main theorem)
--/
-
 set_option autoImplicit false
 open scoped Manifold ContDiff Topology
 open Set Function Filter Bundle
 noncomputable section
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 theorem exists_thickening_Icc_subset_CPD5 {J : Set ℝ} (hJ : IsOpen J) {a b : ℝ} (hab : a ≤ b)
     (hJab : Icc a b ⊆ J) : ∃ δ : ℝ, 0 < δ ∧ Icc (a - 2 * δ) (b + 2 * δ) ⊆ J := by
@@ -27,7 +23,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-/-- **Isotopy extension for a smooth family of embeddings of a compact set.** -/
 theorem exists_ambient_isotopy_of_smooth_family_CPD5 [T2Space M] [SigmaCompactSpace M]
     {F : ℝ × N → M} {J : Set ℝ} {U : Set N} (hJ : IsOpen J) (hU : IsOpen U)
     {K : Set N} (hK : IsCompact K) (hKU : K ⊆ U) {a b : ℝ} (hab : a ≤ b)
@@ -48,7 +43,6 @@ theorem exists_ambient_isotopy_of_smooth_family_CPD5 [T2Space M] [SigmaCompactSp
     W hCc hWsm hWsupp hWF
   exact ⟨Φ, C, hCc, h1, h2, h3, h4, h5⟩
 
-/-- the homeomorphisms of an isotopy -/
 def isotopyHomeo_CPD5 {M : Type*} [TopologicalSpace M] (Φ : ℝ → ℝ → M → M)
     (hc : Continuous fun q : (ℝ × ℝ) × M => Φ q.1.1 q.1.2 q.2)
     (hself : ∀ s y, Φ s s y = y) (hcoc : ∀ s t u y, Φ t u (Φ s t y) = Φ s u y) (s t : ℝ) :
@@ -65,4 +59,4 @@ def isotopyHomeo_CPD5 {M : Type*} [TopologicalSpace M] (Φ : ℝ → ℝ → M �
     (hself : ∀ s y, Φ s s y = y) (hcoc : ∀ s t u y, Φ t u (Φ s t y) = Φ s u y) (s t : ℝ) (y : M) :
     isotopyHomeo_CPD5 Φ hc hself hcoc s t y = Φ s t y := rfl
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

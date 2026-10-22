@@ -63,7 +63,7 @@ private theorem metricCovDeriv_conformalMetric
 theorem connectionDifference_conformalMetricOfContDiff
     (g : SmoothRiemannianMetric I M) (F : M → ℝ) (hF : ContMDiff I 𝓘(ℝ) ∞ F)
     (x : M) (u v : TangentSpace I x) :
-    PDE.DeTurck.connectionDifference (conformalMetricOfContDiff g F hF) g x u v =
+    RicciFlow.DeTurck.connectionDifference (conformalMetricOfContDiff g F hF) g x u v =
       mvfderiv I F x v • u + mvfderiv I F x u • v -
         g.inner x u v • gradFun g F x := by
   apply DifferentialGeometry.Geometry.Connection.SmoothRiemannianMetric.eq_of_inner_eq
@@ -85,7 +85,7 @@ theorem connectionDifference_conformalMetricOfContDiff
     add_apply, smul_apply, smul_eq_mul, inner_gradFun] at hk ⊢
   rw [g.symm x v u] at hk
   change Real.exp (2 * F x) *
-    g.inner x (PDE.DeTurck.connectionDifference (conformalMetricOfContDiff g F hF) g x u v) w =
+    g.inner x (RicciFlow.DeTurck.connectionDifference (conformalMetricOfContDiff g F hF) g x u v) w =
       mvfderiv I F x v * (Real.exp (2 * F x) * g.inner x u w) +
         mvfderiv I F x u * (Real.exp (2 * F x) * g.inner x v w) -
           g.inner x u v * (Real.exp (2 * F x) * mvfderiv I F x w)
@@ -101,7 +101,7 @@ theorem leviCivita_conformalMetricOfContDiff
         (mvfderiv I F x v • Y x + mvfderiv I F x (Y x) • v -
           g.inner x (Y x) v • gradFun g F x) := by
   have h := connectionDifference_conformalMetricOfContDiff g F hF x (Y x) v
-  rw [PDE.DeTurck.connectionDifference_apply _ _ hY v] at h
+  rw [RicciFlow.DeTurck.connectionDifference_apply _ _ hY v] at h
   exact (sub_eq_iff_eq_add.mp h).trans (add_comm _ _)
 
 end DifferentialGeometry.Geometry.Connection

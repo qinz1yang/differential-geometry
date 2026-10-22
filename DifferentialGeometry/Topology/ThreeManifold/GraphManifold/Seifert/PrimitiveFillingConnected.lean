@@ -1,21 +1,13 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PrimitiveFillingData
 
-/-!
-# Connectivity of an actual primitive filling
-
-Every filling solid meets the host along its actual seam in the reconstructed carrier. The
-finite union of these connected images is the whole carrier. Connectivity therefore follows
-from the filling presentation, without a separate connectedness hypothesis on the output.
--/
-
 set_option autoImplicit false
 noncomputable section
 open Set
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 universe u
 
-namespace GC.Seifert.PrimitiveFillingPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.PrimitiveFillingPresentation
 
 variable {W : CompactCarrier.{u}} {n r : ℕ} (B : PrimitiveFillingPresentation W n r)
 
@@ -90,4 +82,4 @@ theorem connectedSpace : ConnectedSpace W.Carrier := by
   exact isPreconnected_iUnion ⟨z, mem_iInter.mpr fun i => Or.inl hz⟩ fun i =>
     (hI none).isPreconnected.union' (hmeet i) (hI i).isPreconnected
 
-end GC.Seifert.PrimitiveFillingPresentation
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.PrimitiveFillingPresentation

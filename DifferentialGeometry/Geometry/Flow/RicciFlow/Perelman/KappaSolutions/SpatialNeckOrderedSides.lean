@@ -9,7 +9,7 @@ noncomputable section
 open Manifold Set Topology
 open scoped Manifold ContDiff _root_.Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 private local instance orderedSidesSphereDimension :
     Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
@@ -90,7 +90,6 @@ theorem continuous_curve_crosses_slice (s : ℝ) (hs : |s| < epsilon⁻¹ + 1)
       ⟨γ a, ⟨a, ⟨le_rfl, hab⟩, rfl⟩, ha⟩
   exact Set.disjoint_left.mp hBU (hleft ⟨b, ⟨hab, le_rfl⟩, rfl⟩) hb
 
-
 theorem closure_lower_eq_compl_upper (s : ℝ) (hs : |s| < epsilon⁻¹ + 1) :
     closure (D.lower s) = (D.upper s)ᶜ := by
   classical
@@ -107,12 +106,10 @@ theorem closure_lower_eq_compl_upper (s : ℝ) (hs : |s| < epsilon⁻¹ + 1) :
     x ∉ D.upper s
   tauto
 
-
 theorem marked_mem_lower (s : ℝ) (hs : |s| < epsilon⁻¹ + 1) (hspos : 0 < s) :
     p ∈ D.lower s := by
   have hmem := D.negative s hs (spatialNeckCentralPoint epsilon W.epsilon_pos yStar) hspos
   rwa [W.marked] at hmem
-
 
 theorem marked_mem_upper (s : ℝ) (hs : |s| < epsilon⁻¹ + 1) (hsneg : s < 0) :
     p ∈ D.upper s := by
@@ -290,7 +287,6 @@ theorem exists_ordered_compact_end_sides [I.Boundaryless] [ConnectedSpace N] [No
   exact ⟨W', hchoice, hsphere, hcore, himage,
     side_data_of_oriented W' ρ hρ hdisjoint B hB hBop hBc hfront hn⟩
 
-
 theorem exists_ordered_compact_end_sides_of_homotopic_disjoint [I.Boundaryless]
     [ConnectedSpace N] [LocallyConnectedSpace N] [NoncompactSpace N]
     {h : SmoothRiemannianMetric I N} {yStar : SpatialNeckSphere}
@@ -314,4 +310,4 @@ theorem exists_ordered_compact_end_sides_of_homotopic_disjoint [I.Boundaryless]
 
 end SpatialNeckWitness
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

@@ -2,35 +2,23 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6ClosureSlice
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6AnchorKappaP6M
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BoundedCurvatureAtDistanceSliceTerminal2Window_P6M
 
-/-!
-# P6 收口：`hanchor0` 也消去（G1w + `Pre841` κ 经桥给窗口 `hnc`；O-CH11-P6ANCH，后缀 `_P6M`）
-
-`false_of_selection_eventSlab_slice_P6M`（G2 consumer）的基点 anchor `hanchor0` 由 G1w
-`hanchor0_of_closure_data_window_P6M`（SLT 窗口版序列形）给出：其窗口 `hnc` ⇐ `Pre841` 的 trace-local κ
-（G0 `exists_tracedKappa_of_kseq_P6D2`，`ρ := ρnc`、`κ := d.kappa`）经 `hnc_window_of_tracedKappa_P6M`
-（单点 trace + G3 桥）；`hρ` ⇐ `hradii`。剩下 SLT 的 U 侧只有终端 witness `hWA`（半径索引）与窗口梯度界
-`hgradA`（阈值 `2·qcan`），其余前提逐字同 G2 consumer。
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal Topology ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
 namespace ObservedHistory
 
-/-- **P6 收口（`hanchor0` 消去）**：`hanchor0` ⇐ G1w（SLT 窗口版）+ `Pre841` κ（窗口 `hnc`）+ U 侧
-`hWA` / `hgradA`；其余同 `false_of_selection_eventSlab_slice_P6M`。 -/
 theorem false_of_selection_eventSlab_anchor_P6M :
     ∃ η₃ Cup Lc : ℝ, 0 < η₃ ∧ 0 < Cup ∧ 0 < Lc ∧
     ∃ epsW : ℝ, 0 < epsW ∧ ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW →
@@ -93,7 +81,7 @@ theorem false_of_selection_eventSlab_anchor_P6M :
       (R : ℕ → ℝ) → (hσ : ∀ n, (σ n : ℝ) = t n) → (hyG : ∀ n, HEq (y n) (yG n)) →
       (hRn : ∀ n, R n = ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n)) →
       {r₀ : ℝ} → (hr₀ : 0 < r₀) → (hRpos : ∀ n, 0 < R n) →
-      (d : GC.LongTime.Ch11.Pre841Data_C11K Kh σ y R hRpos) →
+      (d : DifferentialGeometry.RicciFlow.LongTime.Pre841Data_C11K Kh σ y R hRpos) →
       (hctrl : ∀ᶠ n in atTop,
         (Kh n).isParabolicallyRmControlledBall (σ n) (y n) (r₀ / Real.sqrt (R n))) →
       {Phi : ℝ → ℝ} → (hPhi : Perelman.AdmissiblePinchingFunction Phi) →
@@ -207,4 +195,4 @@ theorem false_of_selection_eventSlab_anchor_P6M :
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

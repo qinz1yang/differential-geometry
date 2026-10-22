@@ -6,10 +6,10 @@ set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Topology GC.Geometry
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry
 open scoped Real
 
-namespace GC.Geometry.QuaternionPrismX127R3
+namespace DifferentialGeometry.Geometry.QuaternionPrismX127R3
 
 local notation "QH" => Quaternion ℝ
 local notation "UQ" => unitary (Quaternion ℝ)
@@ -348,4 +348,4 @@ private instance instHomRangeFinite_X127 (n : ℕ) [NeZero n] :
 def spaceForm_X127 (n : ℕ) [NeZero n] : SphericalSpaceFormGroup :=
   quaternionLeftSpaceForm (hom_X127 n).range
 
-end GC.Geometry.QuaternionPrismX127R3
+end DifferentialGeometry.Geometry.QuaternionPrismX127R3

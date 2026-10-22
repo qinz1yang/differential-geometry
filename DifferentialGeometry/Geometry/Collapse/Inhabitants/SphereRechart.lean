@@ -1,11 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.CarrierRechart
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyL1Standard
 
-/-!
-The genuine sphere-cylinder has a transported three-dimensional atlas and whole smooth
-identification, providing a carrier rechart beyond the flat linear example.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -33,11 +28,11 @@ theorem sphereCylinderRechartDiffeomorph_slice
       (sphereCylinderRechartDiffeomorph (z, t)).point.2 = t := ⟨rfl, rfl⟩
 
 theorem sphereCylinderRechart_poles_ne :
-    sphereCylinderRechartDiffeomorph (GC.GraphManifold.Assembly.northPole, 0) ≠
-      sphereCylinderRechartDiffeomorph (GC.GraphManifold.Assembly.southPole, 0) := by
+    sphereCylinderRechartDiffeomorph (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.northPole, 0) ≠
+      sphereCylinderRechartDiffeomorph (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.southPole, 0) := by
   intro he
   have hp := congrArg (fun q : sphereCylinder => (q.1.val : EuclideanSpace ℝ (Fin 3)) 2)
     (sphereCylinderRechartDiffeomorph.injective he)
-  norm_num [GC.GraphManifold.Assembly.northPole, GC.GraphManifold.Assembly.southPole] at hp
+  norm_num [DifferentialGeometry.Topology.ThreeManifold.GraphManifold.northPole, DifferentialGeometry.Topology.ThreeManifold.GraphManifold.southPole] at hp
 
 end DifferentialGeometry.Geometry.Collapse

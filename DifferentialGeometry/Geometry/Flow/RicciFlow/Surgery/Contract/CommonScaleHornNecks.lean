@@ -8,7 +8,7 @@ open Set Function TopologicalSpace Manifold
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.TerminalCorePresentation
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.TerminalCorePresentation
 
 universe u
 
@@ -85,4 +85,4 @@ theorem exists_scale_threshold_neck_family_in_horns
   exact ⟨by change -(δ₀ c e)⁻¹ ≤ q.val.2; linarith [q.property.1],
     by change q.val.2 ≤ (δ₀ c e)⁻¹; linarith [q.property.2]⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.TerminalCorePresentation
+end DifferentialGeometry.RicciFlow.Surgery.Topology.TerminalCorePresentation

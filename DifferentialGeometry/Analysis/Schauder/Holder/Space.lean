@@ -2,7 +2,6 @@ import DifferentialGeometry.Analysis.Schauder.Holder.Basic
 
 noncomputable section
 
-
 open Set
 open scoped NNReal
 

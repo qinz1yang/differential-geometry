@@ -4,20 +4,6 @@ import Mathlib.LinearAlgebra.Basis.VectorSpace
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Topology.UniformSpace.UniformConvergence
 
-/-!
-# S-MY-R7A G1 bis：chart `C⁰` 度量收敛（`MetricTendstoCInftyOn_MYD3` 的 `k = 0`）⇒ 相对一致收敛 `hrel`
-
-O-MY-R7C 的接口请求（1）：R6b 给出的 `Gₙ → G` 是 chart 形（`e ∈ maximalAtlas`、紧 `C' ⊆ e.target ∩
-e.symm⁻¹' B`、逐 `ξ η` 的系数 `iteratedFDeriv` 一致收敛）；G1 / G4 / G5 / G2 用的是 chart-free 的
-`hrel : ∀ ε > 0, ∀ᶠ n, ∀ x ∈ B, ∀ v, |Gₙ(v,v) − G(v,v)| ≤ ε G(v,v)`。本文件证 chart 形 ⇒ `hrel`。
-
-证明：每点 `x ∈ B` 取 `chartAt E x`、紧集 `C'ₓ = closedBall ∩ e.symm⁻¹' B`、开邻域 `Vₓ`；`B` 紧给有限子覆盖；
-单个 chart 上：`G` 的二次型 `y, ξ ↦ G(D_y ξ, D_y ξ)` 联合连续（`continuousOn_chart_quadratic_R7A`）且
-`D_y` 单射 ⇒ 紧集 `C'ₓ × S` 上有正下界 `λ ‖ξ‖²`（`exists_pos_quadratic_lower_R7A`）；`E` 有限维：
-沿基底展开 `Φ(ξ,ξ) = Σ aᵢ aⱼ Φ(bᵢ,bⱼ)`（`bilinear_expand_R7A`）⇒ 只要基底对 `(bᵢ,bⱼ)` 的系数一致小，
-二次型一致小（`bilinear_bound_R7A`）；`D_y` 满射（`bijective_mfderiv_chart_symm_R7A`）把任意切向量写成 `D_y ξ`。
--/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -30,7 +16,6 @@ namespace DifferentialGeometry.Geometry
 variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-/-- 有限维空间上的双线性型沿基底展开：`Φ ξ ξ = Σᵢ Σⱼ aᵢ aⱼ Φ(bᵢ, bⱼ)`。 -/
 theorem bilinear_expand_R7A (Φ : E →ₗ[ℝ] E →ₗ[ℝ] ℝ) (ξ : E) :
     Φ ξ ξ = ∑ i, ∑ j, (Module.finBasis ℝ E).repr ξ i * (Module.finBasis ℝ E).repr ξ j *
       Φ (Module.finBasis ℝ E i) (Module.finBasis ℝ E j) := by
@@ -43,7 +28,6 @@ theorem bilinear_expand_R7A (Φ : E →ₗ[ℝ] E →ₗ[ℝ] ℝ) (ξ : E) :
   refine Finset.sum_congr rfl fun j _ => ?_
   ring
 
-/-- 双线性型在基底对上有界 `δ` ⇒ 二次型有界 `δ K² ‖ξ‖²`。 -/
 theorem bilinear_bound_R7A : ∃ K : ℝ, 0 ≤ K ∧ ∀ (Φ : E →ₗ[ℝ] E →ₗ[ℝ] ℝ) (δ : ℝ), 0 ≤ δ →
     (∀ i j, |Φ (Module.finBasis ℝ E i) (Module.finBasis ℝ E j)| ≤ δ) →
     ∀ ξ : E, |Φ ξ ξ| ≤ δ * K ^ 2 * ‖ξ‖ ^ 2 := by
@@ -75,9 +59,7 @@ theorem bilinear_bound_R7A : ∃ K : ℝ, 0 ≤ K ∧ ∀ (Φ : E →ₗ[ℝ] E 
         exact mul_le_mul_of_nonneg_right (pow_le_pow_left₀ h0 hsum 2) hδ
     _ = δ * (∑ i, ‖A i‖) ^ 2 * ‖ξ‖ ^ 2 := by ring
 
-
 omit [FiniteDimensional ℝ E] in
-/-- 任意 maximal-atlas chart 的 `symm` 的切映射在 `(y, ξ)` 上联合连续。 -/
 theorem continuousOn_chart_symm_derivative_R7A {e : OpenPartialHomeomorph M E}
     (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, E) ∞ M) :
     ContinuousOn (fun q : E × E =>
@@ -100,7 +82,6 @@ theorem continuousOn_chart_symm_derivative_R7A {e : OpenPartialHomeomorph M E}
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 omit [FiniteDimensional ℝ E] in
-/-- chart 内度量二次型 `(y, ξ) ↦ g(D_y ξ, D_y ξ)` 联合连续。 -/
 theorem continuousOn_chart_quadratic_R7A (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {e : OpenPartialHomeomorph M E} (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, E) ∞ M) :
     ContinuousOn (fun q : E × E => g.inner (e.symm q.1)
@@ -112,7 +93,6 @@ theorem continuousOn_chart_quadratic_R7A (g : SmoothRiemannianMetric 𝓘(ℝ, E
   exact hv.inner_bundle hv
 
 omit [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] in
-/-- chart 的 `symm` 在 `e.target` 内的切映射双射。 -/
 theorem bijective_mfderiv_chart_symm_R7A {e : OpenPartialHomeomorph M E}
     (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, E) ∞ M) {y : E} (hy : y ∈ e.target) :
     Function.Bijective (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) e.symm y) := by
@@ -130,7 +110,6 @@ theorem bijective_mfderiv_chart_symm_R7A {e : OpenPartialHomeomorph M E}
   rw [← hL]
   exact L.bijective
 
-/-- chart 内度量二次型在紧集 `C' ⊆ e.target` 上有统一正下界 `λ ‖ξ‖²`（紧性 + 正定 + 齐次）。 -/
 theorem exists_pos_quadratic_lower_R7A (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {e : OpenPartialHomeomorph M E} (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, E) ∞ M)
     {C' : Set E} (hC' : IsCompact C') (hCt : C' ⊆ e.target) :
@@ -145,7 +124,6 @@ theorem exists_pos_quadratic_lower_R7A (g : SmoothRiemannianMetric 𝓘(ℝ, E) 
     have hne : mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) e.symm y ξ ≠ 0 := fun h0 =>
       hξ (hinj (h0.trans ((mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) e.symm y).map_zero).symm))
     exact g.pos _ _ hne
-  -- 齐次性
   have hhom : ∀ y ξ (c : ℝ), q (y, c • ξ) = c ^ 2 * q (y, ξ) := by
     intro y ξ c
     have hD : mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) e.symm y (c • ξ) =
@@ -193,7 +171,6 @@ theorem exists_pos_quadratic_lower_R7A (g : SmoothRiemannianMetric 𝓘(ℝ, E) 
       exact hq0 y 0
     · exact absurd ⟨(y, ‖ξ‖⁻¹ • ξ), hy, hsph ξ hξ⟩ hK
 
-/-- 两个度量在 chart 内差的双线性型 `(ξ, η) ↦ H(D ξ, D η) − H'(D ξ, D η)`。 -/
 def chartMetricDiff_R7A (H H' : SmoothRiemannianMetric 𝓘(ℝ, E) M) (e : OpenPartialHomeomorph M E)
     (y : E) : E →ₗ[ℝ] E →ₗ[ℝ] ℝ :=
   LinearMap.mk₂ ℝ (fun ξ η : E => H.inner (e.symm y) (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) e.symm y ξ)
@@ -230,8 +207,6 @@ theorem chartMetricDiff_apply_R7A (H H' : SmoothRiemannianMetric 𝓘(ℝ, E) M)
       H'.inner (e.symm y) (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) e.symm y ξ)
         (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) e.symm y η) := rfl
 
-/-- **chart 内相对估计**：`Gₙ → G` 在 chart 内的二次型系数（固定 `ξ, η`）于紧集 `C'` 上一致收敛 ⇒
-相对一致收敛 `|Gₙ(Dξ, Dξ) − G(Dξ, Dξ)| ≤ ε G(Dξ, Dξ)`（对所有 `ξ`、`y ∈ C'`，`n` 充分大）。 -/
 theorem chart_relative_estimate_R7A (G : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (Gn : ℕ → SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {e : OpenPartialHomeomorph M E} (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, E) ∞ M)
@@ -284,7 +259,6 @@ theorem chart_relative_estimate_R7A (G : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     _ ≤ _ := mul_le_mul_of_nonneg_left (hlow y hy ξ) hε.le
 
 omit [FiniteDimensional ℝ E] in
-/-- `iteratedFDeriv ℝ 0` 的一致收敛 ⇒ 值的一致收敛（定义域 `E`，值域 `ℝ`）。 -/
 theorem tendstoUniformlyOn_of_iteratedFDeriv_zero_gen_R7A {g : ℕ → E → ℝ} {g₀ : E → ℝ}
     {S : Set E}
     (h : TendstoUniformlyOn (fun n => iteratedFDeriv ℝ 0 (g n)) (iteratedFDeriv ℝ 0 g₀)
@@ -295,8 +269,6 @@ theorem tendstoUniformlyOn_of_iteratedFDeriv_zero_gen_R7A {g : ℕ → E → ℝ
   simpa only [iteratedFDeriv_zero_eq_comp, Function.comp_def,
     LinearIsometryEquiv.apply_symm_apply] using h1
 
-/-- **G1 bis**（hGn ⇒ hrel）：`Gₙ → G` 于紧集 `B`（chart 内二次型系数逐 `ξ, η` 一致收敛，
-`MetricTendstoCInftyOn_MYD3` 的 `k = 0` 部分）⇒ chart-free 的相对一致收敛。 -/
 theorem relative_metric_tendsto_of_chart_tendsto_R7A [T2Space M]
     {G : SmoothRiemannianMetric 𝓘(ℝ, E) M} {Gn : ℕ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
     {B : Set M} (hB : IsCompact B)
@@ -310,7 +282,6 @@ theorem relative_metric_tendsto_of_chart_tendsto_R7A [T2Space M]
     {ε : ℝ} (hε : 0 < ε) :
     ∀ᶠ n in atTop, ∀ x ∈ B, ∀ v : TangentSpace 𝓘(ℝ, E) x,
       |(Gn n).inner x v v - G.inner x v v| ≤ ε * G.inner x v v := by
-  -- 每点 `x ∈ B` 的 chart `chartAt E x`、紧集 `C'ₓ` 与开邻域 `Vₓ`
   have hex : ∀ x : M, ∃ r : ℝ, 0 < r ∧
       Metric.closedBall (chartAt E x x) r ⊆ (chartAt E x).target := by
     intro x
@@ -332,7 +303,6 @@ theorem relative_metric_tendsto_of_chart_tendsto_R7A [T2Space M]
         Metric.isClosed_closedBall hB.isClosed
     exact (isCompact_closedBall _ _).of_isClosed_subset hcl inter_subset_left
   obtain ⟨t, htB, hcover⟩ := hB.elim_nhds_subcover V (fun x _ => hV x)
-  -- 每个 chart 上的相对估计
   have hchart : ∀ x ∈ t, ∀ᶠ n in atTop, ∀ y ∈ C x,
       ∀ v : TangentSpace 𝓘(ℝ, E) ((chartAt E x).symm y),
       |(Gn n).inner ((chartAt E x).symm y) v v - G.inner ((chartAt E x).symm y) v v| ≤
@@ -361,7 +331,6 @@ theorem relative_metric_tendsto_of_chart_tendsto_R7A [T2Space M]
   rw [(chartAt E x).left_inv hxV.1] at h
   exact h v
 
-/-- **G1 bis consumer**：chart 形度量收敛 ⇒ `A_{Gₙ}(q) → A_G(q)`（G1b 的 chart 形前提版）。 -/
 theorem area_tendsto_of_chart_metric_tendsto_R7A [T2Space M]
     {G : SmoothRiemannianMetric 𝓘(ℝ, E) M} {Gn : ℕ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
     {B : Set M} (hB : IsCompact B)

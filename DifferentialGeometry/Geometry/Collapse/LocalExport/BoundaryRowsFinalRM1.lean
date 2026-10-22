@@ -11,25 +11,6 @@ import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterChainEReadyRNUM
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyFC42SequenceBindings
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryGraphThresholdFinalRM1
 
-/-!
-# The chapter-14 boundary row statements, closed (lane S-RIM81, G7)
-
-Four row statements of the boundary chain, each from accepted terms and the `_RM1` rim theorems
-(review 81 B⁺), with only register numerics as inputs:
-
-* `BoundaryGaf02ChainE.bcf02_pieces_final_RM1`: the frozen eight-conjunct conclusion of
-  `bcf02_pieces_BCF02` together with `CircleBaseCornersV32 Kc`, over `(WF, Z, Kc, er)`, the
-  eighteen register premises of the row, `γ ≤ 3/4` and the circle-base register block `rd`;
-* `BoundaryGaf02ChainE.bcf03_face_partition_final_RM1`: the frozen two-conjunct
-  `bcf03_face_partition_BCF03` with every atomic input produced;
-* `BoundaryGaf02ChainE.boundary_rawGraphPresentation_V32_A4_RM1`: the labelled raw graph
-  presentation on the same carrier (rows of the actual decomposition and
-  `exists_rawGraphPresentation_of_rows_BCF04`);
-* `boundary_sequence_binding_final_RM1`: the per-sequence binding (one `δ*`, one tail `N`, a
-  certificate with the rim-product clause and the labelled external boundary for every late
-  member), with only `K ≥ 10` and `A` positive on `(0, ω₃)`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -37,10 +18,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Analysis DifferentialGeometry.Topology GC.GraphManifold
-  GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -70,9 +51,6 @@ namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-/-- **BCF02 pieces, the whole row** (the frozen `bcf02_pieces_BCF02` conclusion, with `hγ34`, and
-the circle-base corner model `CircleBaseCornersV32`): the eight frozen conjuncts and the V32 corners
-from the register numerics and the interface objects `(WF, Z, Kc, er)` only. -/
 theorem bcf02_pieces_final_RM1 {Bs : BoundaryGaf02BasesV2 C.toChain}
     (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) (Z : BoundaryActualZeroDomains_BIFc C.toChain Bs)
     {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
@@ -100,8 +78,6 @@ theorem bcf02_pieces_final_RM1 {Bs : BoundaryGaf02BasesV2 C.toChain}
       hLΛ hμΔ, Kc.isCompact_remainder_BC2, Kc.M₂_eq_edgePiece_union_remainder_BC2, h1, h2, h3, h4,
       h5⟩, C.circleBaseCornersV32_G6C WF Z hrd hrd4 hrdc hprem hθ Kc er h1 h4 h2.subset hcl⟩
 
-/-- **BCF03, the whole row** (the frozen `bcf03_face_partition_BCF03` conclusion on `(Kc, er)`):
-every atomic input (`hX1`, `hV`, `hF`, `hsat`) is produced. -/
 theorem bcf03_face_partition_final_RM1 {Bs : BoundaryGaf02BasesV2 C.toChain}
     (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) (Z : BoundaryActualZeroDomains_BIFc C.toChain Bs)
     {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
@@ -134,9 +110,6 @@ theorem bcf03_face_partition_final_RM1 {Bs : BoundaryGaf02BasesV2 C.toChain}
     (Kc.remainder_saturated_actual_RM1 WF Z hX1)
 
 include C in
-/-- **The labelled raw graph presentation on the SAME carrier** (separated branch), from the
-register numerics only: rows of the actual decomposition (`_RM1` head) and
-`exists_rawGraphPresentation_of_rows_BCF04`. -/
 theorem boundary_rawGraphPresentation_V32_A4_RM1
     (hβ2 : β 2 ≤ 1 / 10000000) (hγ : γ ≤ 1 / 2) (hd : γ + β 2 < 1 / 10) (hK : 5 ≤ K)
     (hn : 32 * (1000000 * Δ) ≤ (n : ℝ)) (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8)
@@ -162,9 +135,6 @@ theorem boundary_rawGraphPresentation_V32_A4_RM1
 
 end BoundaryGaf02ChainE
 
-/-- **The per-sequence binding** (one `δStar`, one tail `N` per standing sequence; every late
-member has a certificate with the rim-product clause on its SAME carrier with the labelled external
-boundary), with NO non-register input: only `K ≥ 10` and `A` positive on `(0, ω₃)`. -/
 theorem boundary_sequence_binding_final_RM1 (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) :
     ∃ δStar : ℝ, 0 < δStar ∧

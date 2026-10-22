@@ -10,7 +10,7 @@ open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Topology
 open scoped Manifold ContDiff _root_.Topology NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 theorem spatialNeckControlEpsilon_lt_inverse_five_pi :
     spatialNeckControlEpsilon < (5 * Real.pi)⁻¹ := by
@@ -59,4 +59,4 @@ theorem busemann_level_diameter_and_proper
 
 end SpatialNeckWitness
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

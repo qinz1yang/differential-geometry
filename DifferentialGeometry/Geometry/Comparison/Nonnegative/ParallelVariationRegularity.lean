@@ -24,8 +24,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-
-
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
   [SigmaCompactSpace M] [ConnectedSpace M] in
 theorem contMDiffWithinAt_smul_section
@@ -120,8 +118,6 @@ variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
-
-
 omit [ConnectedSpace M] in
 theorem contMDiffOn_parallelShift (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g) (y : M) (u : TangentSpace I y)
@@ -155,8 +151,6 @@ theorem hasParallelVariationC1 (g : SmoothRiemannianMetric I M)
   refine ⟨1, one_pos, fun y _ u _ ξ hξ h _ _ => ?_⟩
   exact (contMDiffOn_parallelShift (I := I) g hEnorm y u ξ hL hξ h).of_le
     (by exact_mod_cast le_top)
-
-
 
 omit [ConnectedSpace M] in
 theorem exists_smooth_isParallelPerpUnitField (g : SmoothRiemannianMetric I M)

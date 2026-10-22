@@ -2,12 +2,6 @@ import DifferentialGeometry.Geometry.Exponential.Flat.LatticeHolonomyMatrices
 import DifferentialGeometry.Geometry.Exponential.Flat.CentralDeckAxis
 import Mathlib.Analysis.InnerProductSpace.Trace
 
-/-!
-An actual free affine motion has a nonzero fixed displacement direction. An orthonormal
-basis extending its normalization bounds the linear trace between minus one and three.
-The same actual translation lattice makes this trace one of five integral values.
--/
-
 set_option autoImplicit false
 
 noncomputable section

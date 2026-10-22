@@ -17,25 +17,13 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryWholeSupportCo
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryReplacementStrictBCF2K
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortBlockBudgets
 
-/-!
-# Boundary port (lane B-PORT-A): ActualZeroRawAlignmentApplications (circle-stage closure)
-
-GENERATED from `DifferentialGeometry/Geometry/Fibration/ActualZeroRawAlignmentApplications.lean` by
-`build-logs/scratch/B-PORT-A/gen_circle.py` (engine `portlib2.py`), then hand-patched by
-lane O-PORT-A (`(Λz' := 0)`; the closed consumer example dropped). Closed family → boundary family
-(`LocalPacketsOnB` /
-`LocalPacketsOnBF`, complete σ-compact carrier, regional `…On` families, ACTIVE edge `edgeB`); every
-ported declaration `x` ↦ `x_BAUGP` (namespaced `T.m` ↦ `TOn.m_BAUGP`). Substitution table and
-failure points: `build-logs/resume/state-B-PORT-A.md`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -49,7 +37,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-- The model metrics of `LocalChartPacketsZ`, as a named local instance. -/
 local instance instMetricNZ''_ZERO_BAUGP {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompleteSpace X] [SigmaCompactSpace X] {g : SmoothRiemannianMetric
         𝓘(ℝ, E3) X}
@@ -60,7 +47,6 @@ local instance instMetricNZ''_ZERO_BAUGP {X : Type} [MetricSpace X] [ChartedSpac
         ζ Λz U₁ U₂ Ue₁ Ue₂) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPacketsZ`, as a named local instance. -/
 local instance instChartedNZ''_ZERO_BAUGP {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompleteSpace X] [SigmaCompactSpace X] {g : SmoothRiemannianMetric
         𝓘(ℝ, E3) X}
@@ -71,7 +57,6 @@ local instance instChartedNZ''_ZERO_BAUGP {X : Type} [MetricSpace X] [ChartedSpa
         ζ Λz U₁ U₂ Ue₁ Ue₂) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPacketsZ`, as a named local instance. -/
 local instance instMetricCZ''_ZERO_BAUGP {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompleteSpace X] [SigmaCompactSpace X] {g : SmoothRiemannianMetric
         𝓘(ℝ, E3) X}
@@ -82,13 +67,6 @@ local instance instMetricCZ''_ZERO_BAUGP {X : Type} [MetricSpace X] [ChartedSpac
         ζ Λz U₁ U₂ Ue₁ Ue₂) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- **TCP02 (TR0) on the actual packets (supplier).** For a target error `E₀` and the exclusion
-quality `ν` (`3ν ≤ β₃ < 1`) there are an early `σ` and a zero quality bound `η₁` (independent of
-`Δ`) such that, with `3β₂ ≤ σ`, `β₁ ≤ η₁`, `σ⁻¹ ≤ Lmax` and the zero ranges (`T ≥ 1600L`,
-`e < 1/40`, `LΛ < 10⁻⁵`): at every circle centre `i` whose `D_i = B(i, 10ρ(i))` meets the support
-of the zero ball at `p₀ = k`, there is a unit row `A₀ : ℝ² → ℝ¹` with
-`‖ρ(i)⁻¹ (d(p₀, x) − d(p₀, i)) − A₀ u_i(x)‖ < E₀` on `B(i, 1000ρ(i))`
-(`u_i = circleRaw_KA3_BAUGP`). -/
 theorem tcp02_zero_supplier_ZERO_BAUGP {E₀ ν : ℝ} (hE : 0 < E₀) (hν : 0 < ν) (hν1 : ν < 1) :
     ∃ σ : ℝ, 0 < σ ∧ σ ≤ 1 / 1000 ∧ ∃ η₁ : ℝ, 0 < η₁ ∧
     ∀ {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
@@ -136,6 +114,5 @@ theorem tcp02_zero_supplier_ZERO_BAUGP {E₀ ν : ℝ} (hE : 0 < E₀) (hν : 0 
   rw [hz, sub_zero] at hmain
   rw [circleRaw_KA3_eq_BAUGP P' hi, single_zero_eq_toLp_const_ZERO]
   exact hmain
-
 
 end DifferentialGeometry.Geometry.Collapse

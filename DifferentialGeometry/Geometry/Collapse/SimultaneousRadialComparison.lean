@@ -1,13 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.SimultaneousAnnularStrainers
 import DifferentialGeometry.Geometry.Collapse.OriginalRadialSplitting
 
-/-!
-# Joint original radial comparison
-
-One outward point is chosen before every scale. The splitting map retains the original
-radial function, and all prefixes of that point are calibrated against its actual coordinate.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -28,7 +21,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 theorem exists_simultaneous_original_radial_comparison {σ β : ℝ}
     (hσ : 0 < σ) (hσone : σ < 1) (hβ : 0 < β) (hβone : β < 1) :

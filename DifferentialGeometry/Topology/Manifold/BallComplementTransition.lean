@@ -93,7 +93,6 @@ def puncturedBallChartTransition (a : A) (b : B)
   C.partialDiffeomorphOfAmbient D (ballChartTransition c d a b) x₀ y₀
     (fun _ hx => ballChartTransition_complement_iff c hc d hd a b hx)
 
-
 theorem puncturedBallChartTransition_isLocalDiffeomorphAt
     (a : A) (b : B)
     (x₀ : ↥((⋃ a, (c a).chart '' ball (0 : EuclideanSpace ℝ (Fin (n + 1))) 1)ᶜ))

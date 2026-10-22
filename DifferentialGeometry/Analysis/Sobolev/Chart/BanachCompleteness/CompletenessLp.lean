@@ -7,7 +7,6 @@ import DifferentialGeometry.Analysis.Sobolev.Manifold.Embedding.Basic
 import Mathlib.MeasureTheory.Function.LpSpace.Complete
 import Mathlib.Topology.UniformSpace.UniformEmbedding
 
-
 noncomputable section
 
 open MeasureTheory Set Filter Topology Bundle Manifold

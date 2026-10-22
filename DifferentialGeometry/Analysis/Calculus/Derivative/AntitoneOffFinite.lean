@@ -5,7 +5,7 @@ set_option autoImplicit false
 open Set Filter
 open scoped Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 private theorem le_of_deriv_nonpos_Icc {f : ℝ → ℝ} {a b : ℝ} (hab : a ≤ b)
     (hd : ∀ x ∈ Ioo a b, ∃ d ≤ 0, HasDerivAt f d x)
@@ -87,4 +87,4 @@ theorem le_of_hasDerivAt_nonpos_off_finite {f : ℝ → ℝ} {S : Set ℝ} (hS :
         hdy.continuousAt.continuousWithinAt hb
     linarith
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

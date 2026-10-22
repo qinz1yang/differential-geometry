@@ -11,7 +11,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle Filter Set DifferentialGeometry.Tensor0SBundle
 open scoped _root_.Manifold ContDiff _root_.Topology Bundle
@@ -83,8 +83,6 @@ variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 variable [IsManifold I ∞ M] [IsManifold I 1 M]
 variable [SigmaCompactSpace M] [T2Space M]
-
-
 
 def nablaRmSupWeight
     {D : RealTimeInterval}
@@ -162,8 +160,6 @@ theorem exists_mem_Icc_nablaRmSupWeight_le
   have h2 : 2 * Real.sqrt t ≤ 2 * Real.sqrt T := by linarith
   exact mul_le_mul_of_nonneg_right h2 (Real.sqrt_nonneg _)
 
-
-
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [SigmaCompactSpace M] in
 theorem nablaRmTimeIntegral_le_nablaRmSupWeight_of_bddAbove
     {D : RealTimeInterval}
@@ -204,8 +200,6 @@ theorem nablaRmTimeIntegral_le_nablaRmSupWeight
     exact hcont.sqrt
   exact nablaRmTimeIntegral_le_nablaRmSupWeight_of_bddAbove (I := I) S ht x hbdd hint
 
-
-
 omit [NeZero (Module.finrank Real E)] [SigmaCompactSpace M] [I.Boundaryless]
   [IsManifold I 1 M] [T2Space M] in
 theorem InitialConnectionDifferenceBound.mono
@@ -240,8 +234,6 @@ theorem InitialDistanceFlowLaplacianBound.mono
   have h1 : Cconn * Theta₁ t x ≤ Cconn * Theta₂ t x :=
     mul_le_mul_of_nonneg_left (hle t ht x) hCconn
   linarith
-
-
 
 omit [NeZero (Module.finrank Real E)] [SigmaCompactSpace M] [I.Boundaryless] in
 theorem initialConnectionDifferenceBound_nablaRmSupWeight_of_nablaRmTimeIntegral
@@ -337,8 +329,6 @@ theorem initialDistanceFlowLaplacianBoundOn_of_solution_nablaRmSupWeight
   initialDistanceFlowLaplacianBoundOn_of_solution (I := I) S hS hT hslab hreg
     hcurv hr₁ hCconn
     (fun t _ y => nablaRmSupWeight_nonneg (I := I) S t y) hdiff p
-
-
 
 section Regular
 
@@ -477,6 +467,6 @@ end CutoffProduction
 
 end Regular
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end

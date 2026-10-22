@@ -4,10 +4,6 @@ import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
 import DifferentialGeometry.Topology.Diffeomorph.Flow
 import Mathlib.Analysis.Calculus.Deriv.Mul
 
-/- Scratch only. The original disk measure is already handled by worker07.
-This is the missing prescribed-frame bridge: the frame is selected from the
-central metric before any scalar test, and is constant in variation time. -/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -69,10 +65,6 @@ private theorem tangentTwoJacobian_induced_complex_basis
       B (P 1) (P Complex.I) ^ 2)
   rw [hLP]
 
-/-- The prescribed frame is orthonormal for the original induced metric and
-is held fixed for every flow time. Consequently the original density and its
-actual second derivative have exactly one original-density factor. This
-theorem makes no frame choice and has no scalar-test or Hessian hypothesis. -/
 theorem compactSupportFlow_density_eq_mul_fixed_frame [T2Space M]
     (N : TopologicalSpace.Opens ℂ) (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (U : ℂ → M)

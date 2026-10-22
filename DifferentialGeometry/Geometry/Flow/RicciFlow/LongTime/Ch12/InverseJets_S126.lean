@@ -1,32 +1,15 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.InverseSetup_S126
 import Mathlib.Analysis.Calculus.ContDiff.Bounds
 
-/-!
-# CH12-S126 G2: jets of the local inverse of `id + u` (`[FROZEN] CH12-O58 R-E`)
-
-`inverse_jets_S126` (statement = `[FROZEN] CH12-O58 R-E` verbatim): `V W ⊆ E` open, `u` smooth on
-`V` with `id + u` `1/2`-approximating `id`, `Φ` a right inverse of `id + u` on `W` with values in
-`V`.  Then `Φ` is `C^∞` on `W` and, for every `k` and `ε > 0`, there is `η > 0` (depending only on
-`k, ε, E`) such that `‖D^j u‖ ≤ η` on `V` (`j ≤ k`) forces `‖D^j (Φ - id)‖ < ε` on `W` (`j ≤ k`).
-
-Route (no compactness, no `Ring.inverse`): `Φ - id =: v` satisfies `Dv = -B - Dv ∘ B` with
-`B = Du ∘ Φ`, `‖B‖ ≤ 1/2` (chain rule on `Φ ∘ (id + u) = id`), so
-`D^n (Dv) = -D^n B - D^n (Dv ∘ B)`; Leibniz (`compL`) plus absorption of the top term
-(`‖B‖ ≤ 1/2`) bounds `D^{n+1} v` by jets of `B` and lower jets of `v`; jets of `B = Du ∘ Φ` by
-`norm_iteratedFDerivWithin_comp_le` with the small outer constant `η`. The estimate is linear in
-`η` (`jets_aux_S126`), whence the `ε`/`η` form.
--/
-
 set_option autoImplicit false
 
 open Set Filter Topology
 open scoped ContDiff NNReal Nat
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- jets of the identity map: `‖D^i id‖ ≤ 1` for `i ≥ 1`. -/
 theorem norm_iteratedFDeriv_id_le_S126 (i : ℕ) (hi : 1 ≤ i) (x : E) :
     ‖iteratedFDeriv ℝ i (fun y : E => y) x‖ ≤ 1 := by
   obtain ⟨m, rfl⟩ : ∃ m, i = m + 1 := ⟨i - 1, by omega⟩
@@ -39,8 +22,6 @@ theorem norm_iteratedFDeriv_id_le_S126 (i : ℕ) (hi : 1 ≤ i) (x : E) :
     rw [h, iteratedFDeriv_const_of_ne (by omega)]
     simp
 
-/-- The first-order fixed-point inequality: if `Dv = -B - Dv ∘ B` on an open `W` and `‖B x‖ ≤ 1/2`
-then the `(n+1)`-st jet of `v` is controlled by jets of `B` and the lower jets of `v`. -/
 theorem jets_fixedpoint_S126 {W : Set E} (hW : IsOpen W) {v : E → E} {B : E → E →L[ℝ] E}
     (hv : ContDiffOn ℝ ∞ v W) (hB : ContDiffOn ℝ ∞ B W)
     (hF : ∀ z ∈ W, fderiv ℝ v z = -B z - (fderiv ℝ v z).comp (B z))
@@ -90,7 +71,6 @@ theorem jets_fixedpoint_S126 {W : Set E} (hW : IsOpen W) {v : E → E} {B : E �
   have h5 := norm_nonneg (iteratedFDeriv ℝ (n + 1) v x)
   linarith
 
-/-- Jets of `(Du) ∘ Φ`: Faà di Bruno with the small factor `η` on the outer jets. -/
 theorem jets_comp_fderiv_S126 {u Φ : E → E} {V W : Set E} (hV : IsOpen V) (hW : IsOpen W)
     (hu : ContDiffOn ℝ ∞ u V) (hΦc : ContDiffOn ℝ ∞ Φ W) (hmaps : ∀ x ∈ W, Φ x ∈ V)
     {x : E} (hx : x ∈ W) (l : ℕ) {η Dφ : ℝ}
@@ -111,7 +91,6 @@ theorem jets_comp_fderiv_S126 {u Φ : E → E} {V W : Set E} (hV : IsOpen V) (hW
   rw [iteratedFDerivWithin_of_isOpen l hW hx] at this
   exact this
 
-/-- The algebraic relation `Dv = -B - Dv ∘ B` for `v = Φ - id`, `B = Du ∘ Φ`. -/
 theorem fderiv_sub_id_eq_S126 {Φ : E → E} {B : E →L[ℝ] E} {x : E}
     (hΦd : DifferentiableAt ℝ Φ x) (hcomp : (fderiv ℝ Φ x).comp (1 + B) = 1) :
     fderiv ℝ (fun z => Φ z - z) x =
@@ -125,7 +104,6 @@ theorem fderiv_sub_id_eq_S126 {Φ : E → E} {B : E →L[ℝ] E} {x : E}
   rw [h2]
   abel
 
-/-- `‖D^i Φ‖ ≤ ‖D^i (Φ - id)‖ + 1` for `i ≥ 1`. -/
 theorem norm_iteratedFDeriv_le_sub_id_S126 {Φ : E → E} {x : E} (hΦ : ContDiffAt ℝ ∞ Φ x)
     (i : ℕ) (hi : 1 ≤ i) :
     ‖iteratedFDeriv ℝ i Φ x‖ ≤ ‖iteratedFDeriv ℝ i (fun z => Φ z - z) x‖ + 1 := by
@@ -139,7 +117,6 @@ theorem norm_iteratedFDeriv_le_sub_id_S126 {Φ : E → E} {x : E} (hΦ : ContDif
   rw [h2]
   exact (norm_add_le _ _).trans (by linarith [norm_iteratedFDeriv_id_le_S126 i hi x])
 
-/-- Real-number bookkeeping for the product of two small jets. -/
 theorem term_bound_S126 {c b ch K m η : ℝ} (hb0 : 0 ≤ b) (hch : 0 ≤ ch)
     (hK : 0 ≤ K) (hm : 0 ≤ m) (hη0 : 0 ≤ η) (hη1 : η ≤ 1) (hc : c ≤ K * η) (hb : b ≤ m * η) :
     ch * c * b ≤ η * (ch * (K * m)) := by
@@ -147,8 +124,6 @@ theorem term_bound_S126 {c b ch K m η : ℝ} (hb0 : 0 ≤ b) (hch : 0 ≤ ch)
     _ = (η * (ch * (K * m))) * η := by ring
     _ ≤ η * (ch * (K * m)) := mul_le_of_le_one_right (by positivity) hη1
 
-/-- Linear jet estimate for `Φ - id` by induction on the order: `‖D^j (Φ - id)‖ ≤ K_n · η`
-whenever the jets of `u` of order `≤ n` are `≤ η ≤ 1`. -/
 theorem jets_aux_S126 [CompleteSpace E] (n : ℕ) :
     ∃ K : ℝ, 0 ≤ K ∧ ∀ (u Φ : E → E) (V W : Set E), IsOpen V → IsOpen W → ContDiffOn ℝ ∞ u V →
       ApproximatesLinearOn (fun y => y + u y)
@@ -231,8 +206,6 @@ theorem jets_aux_S126 [CompleteSpace E] (n : ℕ) :
       have hfp' := hfp
       nlinarith [mul_nonneg hR0 hη0, mul_nonneg hK0 hη0]
 
-/-- **`[FROZEN] CH12-O58 R-E`** (verbatim): smoothness and `C^k`-smallness of the local inverse
-of `id + u`. -/
 theorem inverse_jets_S126 {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
     (k : ℕ) (ε : ℝ) (hε : 0 < ε) :
     ∃ η : ℝ, 0 < η ∧ ∀ (u Φ : E → E) (V W : Set E), IsOpen V → IsOpen W →
@@ -259,5 +232,4 @@ theorem inverse_jets_S126 {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
           rw [this]; exact hpos.le
   linarith
 
-end GC.LongTime.Ch12
-
+end DifferentialGeometry.RicciFlow.LongTime

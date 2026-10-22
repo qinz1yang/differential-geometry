@@ -1,28 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.CapWindowAgeBoundLate_P6LL
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6NotKResidualP6R2
 
-/-!
-# (CWS) 的统一 `η`：标准解统一标量下界 + diagonal 参数（S-CH11-SEPTN G3，后缀 `_P6SN`）
-
-`hnotK_of_capWindowScalar_P6R2` 的 (CWS) binder `hcws`：late cap-window 点（`‖x‖ < n + 2`，年龄
-`≤ (1 − 1/(n+2))/scale`）在 `t n` 的标量下界 `η·scale ≤ R(t n, z)`，`η` 对 `n`、窗口半径、年龄一致。
-
-**结论：统一正标量下界存在，`η = c` 与 `n` 无关；与 `n` 相关的只是"标准解近似精度"，用 diagonal 参数处理。**
-* 树内标准解：`exists_standard_scalar_lower_bound`（`c₀ / (1 − t) ≤ R`，对所有 `S x t ∈ [0,1)`）
-  ⇒ `exists_scalar_lower_bound_of_cap_window_trace_late_P6LL`：**`c = c₀/2` 对 `Θ` 一致**，结论
-  `c·scale ≤ (1 − scale·age)·R(t, z)`（`Θ` 只进入存在的常数 `Cbirth(Θ)`、`R(Θ,D)`、`m₀(Θ,D)`、`ζ₀(Θ,D)`、
-  `δ₀(Θ,D)`——标准解 `[0, Θ]` 上 `C²` 比较的精度，`Θ → 1` 时可以任意差）。
-* `age·scale ≤ Θₙ < 1` 且 `R > 0` ⇒ `(1 − scale·age)·R ≤ R` ⇒ `c·scale ≤ R`
-  （`scalar_ge_of_age_factor_P6SN`）。
-* **diagonal 选取**（`cws_uniform_of_diagonal_P6SN`）：`Θₙ := 1 − 1/(n+2)`、`D := n+1` 代入树内引理，
-  `choose` 出只依赖 `(C = Ctime, n)` 的序列 `Cb Rn m₀ ζ δ₀`（**先于任何 K 数据**）；K 数据供给端须满足
-  `accuracy ≤ ζ n`、`Rn n ≤ modelRadius`、`m₀ n ≤ modelOrder`、`late delta ≤ δ₀ n`、
-  `max (Q n) 1 ≤ Cb n·scale`（出生尺度）。序列再与 `1/(n+1)`、`n+1`、`n+2`、`1/(n+1)²` 取 min / max，
-  使 diagonal 条件蕴含主形 `hacc / hrad / hord / hδF / hscaleK`（`hscaleK_of_diag_P6SN`）。
-* consumer `hnotK_of_diagonal_cws_P6SN`：diagonal 包 + (SEP′) `hsep`（`η := c`）⇒ closed 主形 `hnotK`
-  （经 `hnotK_of_capWindowScalar_P6R2`）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -32,11 +10,10 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold NNReal Topology ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- `c·q ≤ (1 − q·age)·R` 且 `0 ≤ age`、`q·age < 1`、`c, q > 0` ⇒ `c·q ≤ R`。 -/
 theorem scalar_ge_of_age_factor_P6SN {c q age R : ℝ} (hc : 0 < c) (hq : 0 < q)
     (hage0 : 0 ≤ age) (hage1 : q * age < 1) (h : c * q ≤ (1 - q * age) * R) : c * q ≤ R := by
   have h1 : 0 < 1 - q * age := by linarith
@@ -48,16 +25,11 @@ theorem scalar_ge_of_age_factor_P6SN {c q age R : ℝ} (hc : 0 < c) (hq : 0 < q)
   have hqa : 0 ≤ q * age := mul_nonneg hq.le hage0
   nlinarith [mul_nonneg hqa hR.le]
 
-/-- `qcan` 放大（阈值变大）保持 `DerivativeBoundBefore`。 -/
 theorem derivativeBoundBefore_mono_qcan_P6SN {P : OrientedThreeStage.{u}} {a s : ℝ}
     (G : P.IncomingSlab a s) {Ctime : ℝ≥0} {q q' t₀ : ℝ} (hq : q ≤ q')
     (h : G.DerivativeBoundBefore Ctime q t₀) : G.DerivativeBoundBefore Ctime q' t₀ :=
   fun y t ht hR => h y t ht (lt_of_le_of_lt hq hR)
 
-/-- **(CWS) 统一 `η` 的 diagonal 版（`_P6SN`）**：`c > 0`（标准解统一标量下界 `c₀/2`，与 `n` 无关），
-对每个 `C = Ctime` 存在只依赖 `(C, n)` 的序列 `Cb Rn m₀ ζ δ₀`（`Θₙ = 1 − 1/(n+2)`、`D = n+1`）：K 数据
-若满足 diagonal 精度条件，则 `hcws`（`η := c`）逐字成立。序列同时蕴含主形 `hacc / hrad / hord / hδF /
-hscaleK` 的强度。 -/
 theorem cws_uniform_of_diagonal_P6SN :
     ∃ c : ℝ, 0 < c ∧ ∀ C : ℝ≥0, ∃ (Cb Rn ζ δ₀ : ℕ → ℝ) (m₀ : ℕ → ℕ),
       (∀ n, 0 < Cb n ∧ Cb n ≤ 1 / ((n : ℝ) + 1) ^ 2) ∧
@@ -141,9 +113,6 @@ theorem cws_uniform_of_diagonal_P6SN :
   exact scalar_ge_of_age_factor_P6SN hc hq hage0
     (lt_of_le_of_lt hqage (hθ1 n)) hmain
 
-
-/-- diagonal 出生尺度 `max Q 1 ≤ Cb·S`（`Cb ≤ 1/(n+1)²`，`S > 0`）蕴含主形 `hscaleK`：
-`(n+1)·max (n+1) Q ≤ S`。 -/
 theorem hscaleK_of_diag_P6SN {Cb Q S : ℝ} {n : ℕ} (hCb : Cb ≤ 1 / ((n : ℝ) + 1) ^ 2)
     (hS : 0 < S) (h : max Q 1 ≤ Cb * S) : ((n : ℝ) + 1) * max ((n : ℝ) + 1) Q ≤ S := by
   have hn : (1 : ℝ) ≤ (n : ℝ) + 1 := by linarith [(Nat.cast_nonneg n : (0 : ℝ) ≤ n)]
@@ -164,9 +133,6 @@ theorem hscaleK_of_diag_P6SN {Cb Q S : ℝ} {n : ℕ} (hCb : Cb ≤ 1 / ((n : �
     _ = ((n : ℝ) + 1) ^ 2 * max Q 1 := by ring
     _ ≤ S := h2
 
-/-- **consumer：diagonal 包 + (SEP′) ⇒ closed 主形 `hnotK`（`_P6SN`）**：`hnotK_of_capWindowScalar_P6R2` 的
-(CWS) `hcws` 由 `cws_uniform_of_diagonal_P6SN`（`η := c`）供给；只剩 (SEP′) `hsep`（`η = c`）与 diagonal
-参数条件。 -/
 theorem hnotK_of_diagonal_cws_P6SN :
     ∃ c : ℝ, 0 < c ∧ ∀ C : ℝ≥0, ∃ (Cb Rn ζ δ₀ : ℕ → ℝ) (m₀ : ℕ → ℕ),
       (∀ n, 0 < Cb n ∧ Cb n ≤ 1 / ((n : ℝ) + 1) ^ 2) ∧
@@ -214,16 +180,4 @@ theorem hnotK_of_diagonal_cws_P6SN :
   exact RetainedCoreHistory.hnotK_of_capWindowScalar_P6R2 recordsK hRn'
     (hdiag hjt htj recordsF hHI hcanK hδF hacc hrad hord hslabK hbirth hbirthA) hsep
 
-/-- consumer（`hscaleK_of_diag_P6SN`）：diagonal 出生尺度条件 ⇒ 主形 `hscaleK`（`(n+1)·max (n+1) (Q n) ≤
-scale`）。 -/
-example {K : ℕ → RetainedCoreHistory.{u}} {T₀ Q : ℕ → ℝ} {p : ℕ → CutoffParameters}
-    {recordsK : ∀ n (i : Fin (K n).eventCount), T₀ n ≤ (K n).time i.succ →
-      GeometricCutoffRecord (K n).toHistory i (p n)} {Cb : ℕ → ℝ}
-    (hCb : ∀ n : ℕ, Cb n ≤ 1 / ((n : ℝ) + 1) ^ 2)
-    (hbirth : ∀ n i hi b, max (Q n) 1 ≤ Cb n * ((recordsK n i hi).static b).neck.scale) :
-    ∀ (n : ℕ) i hi b, ((n : ℝ) + 1) * max ((n : ℝ) + 1) (Q n) ≤
-      ((recordsK n i hi).static b).neck.scale :=
-  fun n i hi b => hscaleK_of_diag_P6SN (hCb n) ((recordsK n i hi).static b).neck.scale_pos
-    (hbirth n i hi b)
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

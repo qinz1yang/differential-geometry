@@ -10,18 +10,14 @@ noncomputable section
 open Set Function Relation
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 abbrev ThreeBall := Metric.closedBall (0 : ThreeSpace) 1
-
 
 def sphereToThreeBall : C(Sphere 2, ThreeBall) :=
   ⟨fun x => ⟨x.1, le_of_eq x.2⟩, continuous_subtype_val.subtype_mk _⟩
 
-
 abbrev TubeDomain := Sphere 2 × Icc (-2 : ℝ) 2
-
 
 structure TubeSystem (M : Type*) [TopologicalSpace M] where
 
@@ -38,20 +34,15 @@ namespace TubeSystem
 
 variable {M : Type*} [TopologicalSpace M] (T : TubeSystem M)
 
-
 def removedBand (a : T.Index) : Set M :=
   T.tube a '' {z : TubeDomain | (-1 : ℝ) < z.2.1 ∧ z.2.1 < 1}
 
-
 def core : Set M := (⋃ a, T.removedBand a)ᶜ
-
 
 abbrev Boundary := T.Index × Bool
 
-
 def boundaryLevel (b : Bool) : Icc (-2 : ℝ) 2 :=
   if b then ⟨1, by norm_num⟩ else ⟨-1, by norm_num⟩
-
 
 def boundarySphere (b : T.Boundary) : C(Sphere 2, M) :=
   (T.tube b.1).comp ⟨fun y => (y, boundaryLevel b.2), continuous_id.prodMk continuous_const⟩
@@ -71,7 +62,6 @@ theorem boundarySphere_mem_core (b : T.Boundary) (y : Sphere 2) :
   rcases b with ⟨b, side⟩
   cases side <;> simp [boundaryLevel] at hcoord <;> rcases hz with ⟨hlo, hhi⟩ <;> linarith
 
-
 def coreBoundarySphere (b : T.Boundary) : C(Sphere 2, T.core) :=
   ⟨fun y => ⟨T.boundarySphere b y, T.boundarySphere_mem_core b y⟩,
     (T.boundarySphere b).continuous.subtype_mk _⟩
@@ -81,10 +71,8 @@ theorem core_eq_univ_of_isEmpty [IsEmpty T.Index] : T.core = univ := by
 
 end TubeSystem
 
-
 abbrev ComponentCarrier {X : Type*} [TopologicalSpace X] (c : ConnectedComponents X) :=
   {x : X // ConnectedComponents.mk x = c}
-
 
 structure Capping {M : Type*} [TopologicalSpace M] (T : TubeSystem M)
     (N : Type*) [TopologicalSpace N] where
@@ -106,7 +94,6 @@ namespace Capping
 
 variable {M N : Type*} [TopologicalSpace M] [TopologicalSpace N]
     {T : TubeSystem M} (K : Capping T N)
-
 
 def componentMap : ConnectedComponents T.core → ConnectedComponents N :=
   K.coreInclusion.continuous.connectedComponentsMap
@@ -354,11 +341,9 @@ theorem rfs_cap_component_bijection [CompactSpace T.core] [LocallyConnectedSpace
     exact ⟨ConnectedComponents.mk z, by
       simpa only [componentMap, Continuous.connectedComponentsMap_mk] using hsame.symm⟩
 
-
 def componentEquiv [CompactSpace T.core] [LocallyConnectedSpace T.core] [T2Space N] :
     ConnectedComponents T.core ≃ ConnectedComponents N :=
   Equiv.ofBijective K.componentMap K.rfs_cap_component_bijection
-
 
 theorem component_meets_core [CompactSpace T.core] [LocallyConnectedSpace T.core] [T2Space N]
     (c : ConnectedComponents N) :
@@ -381,24 +366,19 @@ namespace CutCapTopology
 variable {M Q D N : Type*} [TopologicalSpace M] [TopologicalSpace Q]
     [TopologicalSpace D] [TopologicalSpace N] (E : CutCapTopology M Q D N)
 
-
 def retainedCore : Set E.tubes.core :=
   {x | ∃ q : Q, E.presentation (E.capping.coreInclusion x) = Sum.inl q}
 
-
 def cappedChild (c : ConnectedComponents Q) : ConnectedComponents N :=
   (E.presentation.symm.continuous.comp continuous_inl).connectedComponentsMap c
-
 
 def childCore [CompactSpace E.tubes.core] [LocallyConnectedSpace E.tubes.core] [T2Space N]
     (c : ConnectedComponents Q) : ConnectedComponents E.tubes.core :=
   E.capping.componentEquiv.symm (E.cappedChild c)
 
-
 def childParent [CompactSpace E.tubes.core] [LocallyConnectedSpace E.tubes.core] [T2Space N]
     (c : ConnectedComponents Q) : ConnectedComponents M :=
   continuous_subtype_val.connectedComponentsMap (E.childCore c)
-
 
 theorem childCore_unique [CompactSpace E.tubes.core] [LocallyConnectedSpace E.tubes.core]
     [T2Space N] (c : ConnectedComponents Q) :
@@ -430,4 +410,4 @@ theorem childCore_subset_retainedCore [CompactSpace E.tubes.core]
   exact ⟨q', hq'.symm⟩
 end CutCapTopology
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

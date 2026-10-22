@@ -9,7 +9,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle
 open DifferentialGeometry.Tensor.Coordinates
@@ -291,7 +291,6 @@ theorem hamiltonMOrigin_pullback_components_hasDerivWithinAt_of_ricci_ode
   rw [show clock.elapsed = clock.time - clock.origin from rfl, ← hlap] at hderiv
   exact hderiv
 
-
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
 variable {V : M → Type*} [∀ x, NormedAddCommGroup (V x)] [∀ x, NormedSpace ℝ (V x)]
   [TopologicalSpace (TotalSpace F V)] [FiberBundle F V] [VectorBundle ℝ F V]
@@ -410,4 +409,4 @@ theorem hamiltonMOrigin_pullback_components_hasDerivWithinAt_laplacian_of_ricci_
   rw [← hslots] at hd
   exact hd
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

@@ -1,7 +1,6 @@
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Morrey.Basic
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.ChainRule.CompChainRuleK
 
-
 noncomputable section
 
 open MeasureTheory Set Filter Topology Metric Function

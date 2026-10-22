@@ -6,9 +6,9 @@ noncomputable section
 open Set Filter
 open scoped Topology Manifold
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+open DifferentialGeometry.RicciFlow.Extinction.Families
 
 universe u
 
@@ -89,7 +89,6 @@ theorem extinctAbove_neg_one_empty (P : OrientedThreeStage.{u}) [hP : IsEmpty P.
     rw [extinctionTime_empty P g]
     norm_num⟩
 
-
 end ObservationTower
 
 theorem hasControlledExtinctionWithin_of_tower_extinctionTime
@@ -110,4 +109,4 @@ theorem hasControlledExtinctionWithin_of_tower_extinctionTime
     (ObservationTower.extinctBy_of_extinctAbove T.toObservationTower
       (T.toObservationTower.extinctAbove_extinctionTime hne))
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

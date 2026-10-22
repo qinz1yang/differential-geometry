@@ -2,58 +2,14 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusMa
 import DifferentialGeometry.Topology.Manifold.RelativeCollarIsotopy
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.IsotopyExtension
 
-/-!
-# Torus mapping classes: circle normal forms
-
-Chapter 6, packet K08, lane MC1 of the `TorusMappingClassLinear` programme
-(`docs/geometrization/handoffs/20261004-survey-torus-mapping-class.md`, corrected by review 12,
-§4.6). Everything is stated for `TDiff` with `torusMatrix φ = 1`.
-
-(1) Set-wise to point-wise (`exists_isotopic_fixed_alpha`). If `φ (z, 1) ∈ α` for all `z`, the
-lift shows that `z ↦ (φ (z, 1)).1` is onto, so `Θ (u, v) = ((φ⁻¹ (u, 1)).1, v)` is a torus
-diffeomorphism; it preserves the first coordinate fibres and has matrix `1`, hence is isotopic to
-the identity by the easy layer of MC0, and `φ.trans Θ` fixes `α` pointwise. A vertical band
-`|x| < δ` on which `φ` is the identity is kept.
-
-(2) One chart step (`exists_isotopic_chart_correction`). Given a lift `Φ` of `φ`, a set `S` on
-which `Φ = id`, a compact `K ⊆ S` on which `(1 - t) id + t DΦ` is injective for `t ∈ [0, 1]`, and
-an open box `Q ⊇ K` on which `torusCover` is injective, the tree lemma
-`Diffeomorph.exists_contDiff_compact_isotopy_eqOn_of_injective_convex_combination` gives a
-compactly supported isotopy `D` of `ℝ²`, supported in `Q`, equal to the straight line from `id`
-to `Φ` near `K` and fixing `S` pointwise for all times; it is transported to the torus through the
-partial diffeomorphism `torusCover|Q` (`PartialDiffeomorph.exists_isotopy_extension_of_isCompact`).
-The result `ψ = φ ∘ Θ₁⁻¹` is the identity near `torusCover K`, and fixes every `φ`-fixed point all
-of whose `Q`-preimages lie in `S`: this is how a later correction keeps the identity
-neighbourhood produced by an earlier one (it is put into `S`, with the buffer `|y| < 1/4`
-guaranteeing that its preimages in `Q` are the translates already in `S`).
-
-(3) Normal derivative (`exists_lift_of_fixed_alpha`). If `φ` fixes `α` pointwise, the lift with
-`Φ 0 = 0` fixes `ℝ × 0` pointwise, commutes with `ℤ²`, and `∂_y Φ₂ > 0` on `ℝ × 0`: the sign is
-constant, and a negative sign would give, by the intermediate value theorem between `0⁺` and
-`Φ (0, 1) = (0, 1)`, a second preimage of a point of `ℝ × 0`. Hence the convex combinations of
-`id` and `DΦ` are injective along `ℝ × 0`.
-
-(4) Identity near `α` (`exists_isotopic_eqOn_nhds_alpha_of_fixed`): two chart steps, centred at
-`0` (box `(-1/2, 1/2)²`, `K = [-3/10, 3/10] × 0`) and at `1/2` (box `(0, 1) × (-1/2, 1/2)`,
-`K = [1/5, 4/5] × 0`), the second keeping a box `B₁ = (-3/10 - ε, 3/10 + ε) × (-ε, ε)`,
-`ε ≤ 1/4`, produced by the first; a vertical band is kept throughout. With (1) this gives the
-frozen `exists_isotopic_eqOn_nhds_alpha`.
-
-(5) Relative version for `β` (`exists_isotopic_eqOn_nhds_axes_of_beta`): if `φ` is the identity on
-an open `U ⊇ α` and maps `β` into `β`, then `φ` is isotopic to a `ψ` that is the identity on an
-open `V ⊇ α ∪ β`. A band `|y| < ε` inside `U` is found by compactness; conjugating by the swap
-`swapTDiff` turns it into a vertical band and `β` into `α`, and (1) and (4) keep that band fixed
-pointwise while making the map the identity near `α`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 open Set
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 open AnnulusStraightening
 
@@ -675,4 +631,4 @@ theorem exists_isotopic_eqOn_nhds_axes_of_beta (φ : TDiff) (h : torusMatrix φ 
       rw [swapTDiff_torusCover, hband₂ (p.2, p.1) (by rw [abs_lt]; exact hp.2)]
       rfl
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

@@ -1,16 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimBaseCuspDescentOBD
 
-/-!
-# BCG07 clause 07.g3, assembled (lane O-BD2b)
-
-Lane O-BD1 (by O-BD2b, suffix `_OBD`), consumer of G3c / G3d: the whole clause 07.g3 at a cusp
-frontier point of the slim base domain, in the shape of review 77 (D77-6):
-**`BoundaryGaf02ChainE.bcg07_clause_g3_OBD`** — if the cusp front `H_b` meets `X₃`, then `H_b` is
-the whole slim fibre over ONE `y₀ ∈ B₃`; the descended cusp function `h_b` (`h_b ∘ f₃ =
-u_b/v_b − 40`) vanishes at `y₀`; near `y₀` the slim base domain is `{0 ≤ φ_b}` (`φ_b ∘ f₃ =
-u_b − 40 v_b`); and along the ACTUAL base chart `σ` at `y₀` the derivative of `h_b ∘ σ` is non-zero.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -18,10 +7,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Analysis DifferentialGeometry.Topology GC.GraphManifold
-  GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -49,7 +38,6 @@ namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-/-- **BCG07 07.g3, assembled** (A4 data `Bs`, `WF` v2b; the zero domains `Z`; E4b premises). -/
 theorem bcg07_clause_g3_OBD {Bs : BoundaryGaf02BasesV2 C.toChain}
     (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) (Z : BoundaryActualZeroDomains_BIFc C.toChain Bs)
     {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)

@@ -1,36 +1,21 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.L862Base_O34
 
-/-!
-# CH12-O37 G3: the base+step contract `hBS` of `hG2c_of_baseStep_O34` from Sublemma 86.3 and a
-uniform Sublemma 86.6
-
-`hBS_O37 Hp hsub86N hSTEP` chooses the common constants of `[FROZEN v4] CH12-O34` in the lead's
-order ε → θ → (C) → K → κ → τ₁, τ₂ → Λ → b → T: `ε` from `hsub86N` (= `hsub86N_S74_shape`,
-`[FROZEN v2] CH12-S63`), then each constant of the uniform step `hSTEP` (`[FROZEN] CH12-O37`,
-every later constant may depend on the earlier ones, monotone in the direction used here) is
-combined with the matching constant of `hsub86N` by `max`/`min`; `b` also meets the O34 budget
-`b ≤ 1/(2(Λ+τ₁+τ₂+1))` and `T ≥ 2Λ·neck(0)²`. BASE is `base_of_hsub86N_O34`, STEP is `hSTEP` at
-these constants. `hG2c_O37` feeds the result to `hG2c_of_baseStep_O34`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
+  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
   DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Riemannian
   DifferentialGeometry.Geometry.Riemannian.VolumeComparison DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- The base+step contract `hBS` (`[FROZEN v4] CH12-O34`, verbatim) from Sublemma 86.3 in the
-restricted tower form (`hsub86N`) and Sublemma 86.6 in uniform-constant form (`hSTEP`). -/
 theorem hBS_O37 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     (hsub86N :
     ∃ ε C₁ K τ₁ τ₂ Λ T κ₀ : ℝ, 0 < ε ∧ ε ≤ 1 / 2 ∧ 1 ≤ C₁ ∧ 0 < K ∧ 0 < τ₁ ∧ 0 < τ₂ ∧
       τ₁ + τ₂ ≤ Λ ∧ 0 < T ∧ 0 < κ₀ ∧
@@ -255,10 +240,8 @@ theorem hBS_O37 {P : OrientedThreeStage.{u}} {g : P.Metric}
       hsub,
     hS T hTT₆⟩
 
-/-- `hG2c` in κ-cert form (`[FROZEN v3] CH12-O28`, the `hG2c` binder of `A13_of_supplies_S78`)
-from `hsub86N` and the uniform Sublemma 86.6 `hSTEP`. -/
 theorem hG2c_O37 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     (hsub86N :
     ∃ ε C₁ K τ₁ τ₂ Λ T κ₀ : ℝ, 0 < ε ∧ ε ≤ 1 / 2 ∧ 1 ≤ C₁ ∧ 0 < K ∧ 0 < τ₁ ∧ 0 < τ₂ ∧
       τ₁ + τ₂ ≤ Λ ∧ 0 < T ∧ 0 < κ₀ ∧
@@ -381,4 +364,4 @@ theorem hG2c_O37 {P : OrientedThreeStage.{u}} {g : P.Metric}
               (κ₀ * r0) (τ₂ * r0 ^ 2) (K * (r0 ^ 2)⁻¹) :=
   hG2c_of_baseStep_O34 Hp (hBS_O37 Hp hsub86N hSTEP)
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

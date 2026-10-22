@@ -12,9 +12,9 @@ open Set
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -186,7 +186,6 @@ theorem metricDistance_ge_of_separating_slices {g : SmoothRiemannianMetric I3 M}
   obtain ⟨-, h⟩ := key m (by omega) le_rfl (c m) (hmem m him le_rfl)
   rw [chain_dist_self, sub_zero] at h
   exact h
-
 
 omit [SigmaCompactSpace M] in
 theorem SpatialNeck.metricDistance_center_axial_bounds {g : SmoothRiemannianMetric I3 M}
@@ -497,12 +496,12 @@ theorem exists_minimizingArms_of_strongNeckNecklace {J : RealTimeInterval}
   exists_minimizingArms_of_neckNecklace hg hL hLeps hLD c (fun k => (nk k).toSpatialNeck) hi₀
     hstep hscalar hsep hlow hhigh
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 universe u
 
@@ -568,4 +567,4 @@ theorem exists_strongNeck_threshold_of_neckNecklace
       nlinarith
     linarith
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab

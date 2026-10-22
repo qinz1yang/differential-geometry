@@ -82,7 +82,6 @@ theorem exists_uniform_chart_coefficients_translate_diffQuot_bound
   · intro i
     exact hbound (Sum.inr (Sum.inr i)) t ht k s hs z hz
 
-
 omit [T2Space M] [SigmaCompactSpace M] in
 open MeasureTheory in
 open scoped ENNReal in
@@ -101,6 +100,5 @@ theorem weightedInvGramOnEuclid_family_fderiv_memLp_top
   have hc := (weightedInvGramOnEuclid_family_fderiv_contDiffOn hG hJ α hU Subset.rfl i j).clm_apply (contDiffOn_const (c := EuclideanSpace.single k 1))
   exact (hc.continuousOn.mono (prod_mono Subset.rfl hΩs)).memLp_top_of_subset_isCompact (hJc.prod hΩc) (hJc.measurableSet.prod hΩ)
       (prod_mono Subset.rfl subset_closure)
-
 
 end DifferentialGeometry.Analysis.Laplacian.MetricExtension

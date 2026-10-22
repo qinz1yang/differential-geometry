@@ -1,30 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldDisc
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldProfile
 
-/-!
-# The triangles of the cone fold
-
-Lane A4, tier 1 (design `docs/geometrization/handoffs/20261004-design-a4-cone-fold.md`, §2).
-A `ConeShape` is a pair of angles `θ₁ ∈ (0, π/2]`, `θ₂ ∈ [0, π/2]` with `θ₁ + θ₂ < π`; for the
-orders of the filled block, `θ₁ = π/p₁` and `θ₂ = π/p₂` (`θ₂ = 0` for a free port, i.e. a cusp).
-With `W = (cos θ₁ + cos θ₂)/4` and `c = cos θ₂ / 4` the triangle is
-`{0 ≤ x ≤ W, |z - c| ≥ 1/4}` in the upper half-plane, with walls `x = 0`, `x = W` and the circle
-`|z - c| = 1/4`, vertices `v₁ = W + i sin θ₁/4 = c + e^{iθ₁}/4` (angle `θ₁`),
-`v₂ = i sin θ₂/4 = c + e^{i(π - θ₂)}/4` (angle `θ₂`; the cusp `0` when `θ₂ = 0`) and the cusp `∞`.
-The case `θ₁ = θ₂ = 0` excluded, `θ₁ = π/p, θ₂ = 0` is the `(p, ⊤, ⊤)` shape and
-`(θ₁, θ₂) → (0, 0)` would be K16f's ideal triangle.
-
-The wall reflections `refl i` are involutions of the upper half-plane fixing their walls and
-reversing the side functions `wallSide i`. In the disc coordinate at `v₁` the reflection in
-`x = W` is `ω ↦ ω̄` and the reflection in the circle is `ω ↦ e^{2iθ₁} ω̄`; at `v₂` the reflection in
-`x = 0` is `ω ↦ ω̄` and the circle gives `e^{2i(π - θ₂)}`. The side functions are, up to positive
-factors, the imaginary parts of the disc coordinate and of its rotation by `e^{-iθ₁}`.
-The constant `constK = (1 + cos θ₁)(1 + cos θ₂)/16` is the product of the virtual heights on the
-circle wall: `|v₁|²` for the cusp (`constK_eq_normSq`), and `Im v₁ Im v₂ (1 + t)/(1 - t)` with
-`t = cos((θ₁+θ₂)/2)/cos((θ₁-θ₂)/2) = |coneDisc v₁ v₂|` for two cones (`constK_eq_cones`,
-`coneDisc_vertexOne_vertexTwo`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -32,7 +8,7 @@ noncomputable section
 open Complex
 open scoped ComplexConjugate
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 structure ConeShape where
   θ₁ : ℝ
@@ -409,4 +385,4 @@ theorem constK_eq_cones (h : 0 < σ.θ₂) :
 
 end ConeShape
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

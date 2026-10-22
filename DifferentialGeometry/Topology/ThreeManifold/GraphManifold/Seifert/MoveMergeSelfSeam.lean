@@ -1,25 +1,15 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveMergeProduct
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.EmbeddedPieces
 
-/-!
-# Reconstructing a self-seam after a single filling
-
-The two original pieces have exactly the filling seam and one host self-seam. Identifying only
-that filling seam leaves the two sides of the self-seam as distinct boundary tori. Their original
-matching may be any orientation-reversing torus diffeomorphism. The reconstruction uses a single
-piece and a single seam, and a bare annulus product identification supplies elementarity after
-recollaring. The original admitted merge declarations are never used.
--/
-
 set_option autoImplicit false
 
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert.ElementaryPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
 
 variable {Q : ConnectedClosedOrientedManifold.{u} 3}
   (E : ElementaryPresentation (NoCuts.carrier Q))
@@ -211,7 +201,7 @@ def selfSeamCutSystem (B : PlanarBase.{u} 2)
     change E.toTorus.seam k (t, s) = fillingProductFold E j
       (fillingProductCollar E j
         (E.selfSeamPortEquiv j b h k hl hr (finTwoEquiv.symm true))
-          (t, halfPoint (-s) (neg_nonneg.2 hs)))
+          (t, halfSpacePoint (-s) (neg_nonneg.2 hs)))
     rw [show E.selfSeamPortEquiv j b h k hl hr (finTwoEquiv.symm true) =
       E.mergeSelfSeamBoundarySide j b h k hl hr true by simp [selfSeamPortEquiv]]
     rw [fillingProductFold_collar E j _ (by
@@ -222,7 +212,7 @@ def selfSeamCutSystem (B : PlanarBase.{u} 2)
     change E.toTorus.seam k (t, s) = fillingProductFold E j
       (fillingProductCollar E j
         (E.selfSeamPortEquiv j b h k hl hr (finTwoEquiv.symm false))
-          (E.toTorus.pairing.matching k t, halfPoint s hs))
+          (E.toTorus.pairing.matching k t, halfSpacePoint s hs))
     rw [show E.selfSeamPortEquiv j b h k hl hr (finTwoEquiv.symm false) =
       E.mergeSelfSeamBoundarySide j b h k hl hr false by simp [selfSeamPortEquiv]]
     rw [fillingProductFold_collar E j _ (by exact hlt)]
@@ -305,4 +295,4 @@ theorem exists_complexity_one_of_selfSeam_redundant
     E'.complexity = E.complexity - 1 := by rw [hE', hcount, hc]
     _ = 1 := by rw [hcount, hc]
 
-end GC.Seifert.ElementaryPresentation
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation

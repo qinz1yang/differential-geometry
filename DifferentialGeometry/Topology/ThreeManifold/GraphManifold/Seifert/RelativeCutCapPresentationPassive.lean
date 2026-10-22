@@ -1,24 +1,14 @@
-import
-DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeCutCapPresentationData
-import
-DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeCutCapPresentationProfiles
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeCutCapPresentationData
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeCutCapPresentationProfiles
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitSphere
-
-/-!
-# Passive hyperbolic profiles and complete seam counts
-
-The old hyperbolic geometry is transported from its actual piece interior to the compact
-component carrier. The surviving-seam equivalence counts all capped components together and
-keeps the deleted seam separate from the protected subset.
--/
 
 set_option autoImplicit false
 noncomputable section
-open Set Function GC.Topology
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open Set Function DifferentialGeometry.Topology
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 universe u
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 theorem relativeCapComponentHyperbolicProfile {W : CompactCarrier.{u}}
     (T : TorusPresentation W) (i : Fin T.components.count)
@@ -124,4 +114,4 @@ theorem controlledCapPresentation_nonseparating_count
 
 end SingleTube
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

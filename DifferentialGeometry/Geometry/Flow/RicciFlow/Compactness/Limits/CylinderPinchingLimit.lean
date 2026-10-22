@@ -12,13 +12,13 @@ import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Res
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open Set Filter Bundle
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.PDE.RicciFlow.Perelman
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 private local instance : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp⟩
@@ -102,8 +102,8 @@ private theorem ricci_nonnegative_and_complete_of_terminal_roundCylinder
   let _ : IsManifold NeckCylinderModel 2 NeckCylinder := inferInstance
   have hcompleteR : RiemannianMetricComplete roundCylinderMetric := by
     rw [roundCylinderMetric_eq_geometry]
-    simpa only [PDE.RicciFlow.shrinkingCylinderMetric_zero] using
-      (PDE.RicciFlow.shrinkingCylinderMetric_complete (E := ThreeSpace) 0)
+    simpa only [DifferentialGeometry.RicciFlow.shrinkingCylinderMetric_zero] using
+      (DifferentialGeometry.RicciFlow.shrinkingCylinderMetric_complete (E := ThreeSpace) 0)
   have hRic : ∀ t ∈ Icc a b, ∀ x : NeckCylinder,
       ∀ v : TangentSpace NeckCylinderModel x, 0 ≤ ricciTensor (G t) x v v := by
     intro t ht x v
@@ -242,7 +242,6 @@ theorem normSq_rm_le_of_neck_metric_limits
   rw [normSq0S_restrictOpen_apply, hrm] at hR
   exact hR
 
-
 theorem exists_global_complete_nonnegative_neck_limit_of_curvature_bound
     (hδ : ∀ n, 0 < δ n) (hδlim : Tendsto δ atTop (𝓝 0))
     {D : RealTimeInterval}
@@ -304,5 +303,4 @@ theorem exists_global_complete_nonnegative_neck_limit_of_curvature_bound
     normSq_rm_le_of_neck_metric_limits (δ := δ) (D := D) (a := a) (b := b) (C := C)
       hcover S N rho hrho G hconv hnonneg hbound, hconv⟩
 
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

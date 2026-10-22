@@ -6,9 +6,9 @@ noncomputable section
 open Set Manifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold I3 ∞ M]
@@ -39,4 +39,4 @@ theorem SpatialNeck.closed_unit_band_subset_interior_of_frontier_level_two
   have hh : b = z.2 := congrArg Prod.snd he
   rcases hb with rfl | rfl <;> linarith [hz.2.1, hz.2.2]
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

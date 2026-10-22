@@ -187,7 +187,6 @@ theorem pullbackMetricCoefficients_eventuallyEq_of_eventuallyEq
 
 end DifferentialGeometry.Geometry
 
-
 end
 
 section
@@ -220,6 +219,5 @@ theorem pullbackMetricCoefficients_convergence_congr_eventually_germ
   · exact fun _ _ => Filter.EventuallyEq.rfl
 
 end DifferentialGeometry.Geometry
-
 
 end

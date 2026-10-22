@@ -6,30 +6,18 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.PatchCore_S61
 
 set_option autoImplicit false
 
-/-!
-# CH12-S132 / G3b (K-level): the `Ico` lift datum on `[t, 2t]` from `Weak (η/2)` on the whole window
-
-`ico_datum_S132` : given `WeakAt_S85 K j0 J B (η/2) s` for every `s ∈ [t, 2t]` (`B = ball (2R)`, `J` smooth,
-`ckErr_0 < δ'` at `t`) there is ONE lift datum `(last, a ≤ t, 2t < b, stages, φ)` of `J` with
-the ckErr clause (`< ε`), the vector-defect clause (`≤ η₀`) for every `r ∈ [t, 2t]`, and the scalar clause at
-`t` (the `hneg` input of `hlift_Ioo_core_S89`).  The per-`r` clauses are proved for an arbitrary index `j` with
-`actS_S70 K r = j` (so that `subst` removes the `clamp`), then specialised to `K.activeStage r`.
--/
-
 noncomputable section
 
 open Set Filter Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
+  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
   DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
-  DifferentialGeometry.Geometry.Riemannian GC.LongTime
+  DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff Topology
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- ckErr (`< ε`) and defect (`≤ η₀`) at one time `r ∈ [t, 2t]` for the restriction of the `2t`-lift `φ`
-to the stage `j` with `actS_S70 K r = j`. -/
 theorem ck_def_at_S132 (H : FiniteVolumeHyperbolicModel.{u}) (K : ObservedHistory.{u})
     (j0 : Fin (K.eventCount + 1)) (J : H.Carrier → (K.stage j0).Carrier)
     {R t η η₀ ε₁ δ' ε : ℝ} (ht0 : 0 < t) (hj0 : actS_S70 K t = j0) (hη0 : 0 ≤ η)
@@ -151,4 +139,4 @@ theorem ico_datum_S132 (H : FiniteVolumeHyperbolicModel.{u}) (K : ObservedHistor
     intro V
     exact (hboot t ⟨le_rfl, by linarith⟩).2 le_rfl p hp (J p) hself V
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

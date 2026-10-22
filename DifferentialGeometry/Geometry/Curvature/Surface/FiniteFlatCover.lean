@@ -5,13 +5,6 @@ import DifferentialGeometry.Geometry.Exponential.FiniteMetric.HopfRinow
 import DifferentialGeometry.Geometry.Metric.LocalIsometryCovering
 import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.ManifoldDerivative
 
-/-!
-# Euclidean covers of complete finite flat surfaces
-
-The finite transverse Jacobi equation gives a globally Euclidean Fermi map. Completeness of its
-Euclidean domain gives actual path lifts and the covering property without upgrading the metric.
--/
-
 set_option autoImplicit false
 
 noncomputable section

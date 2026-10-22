@@ -1,29 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SliceBCBDSlabsCaseP6SB2
 
-/-!
-# 先验供给槽改前缀形：G8″ `hslabs_of_sepRho_prefixDt_P6SB3`（O-CH11-SLICE-BCBD3 G1，后缀 `_P6SB3`）
-
-SLICE-BCBD2 G8 / G9 的先验供给槽 `EventSlabsDerivative Ctime′ (max (n+1) (ρs n (t n))⁻²) (Fin.last)`
-阈值取 `t_n`、
-范围却到 `Fin.last`：`ρ` 反单调 ⇒ `t_n` 之后的 slab 不被 `TimeDerivativeSupply_C11E` 覆盖（KSLABK 天花板事实），
-该槽不是先验供给。G8 证明只在 `< t_n` 的时刻用导数界，故改为**前缀形**（HNOT G5 `prefixDt_rescale_seq_P6HN` 结论形，
-KTRUNC 截断形同向）：
-* `BackwardPointTrace.inv_max_scalar_sub_le_of_time_local_strict_P6SB3` /
-  `…scalar_gt_of_time_local_strict_P6SB3`：
-  SLICE-BCBD2 G7 的严格端点孪生（导数界只要 `v < t`）；
-* `RetainedCoreHistory.hbound_of_prefixDt_P6SB3`：前缀 Dt ⇒ 严格端点逐点界；
-* `RetainedCoreHistory.scalar_gt_of_prefixDt_P6SB3`：情形 (B) 排除（前缀形）；
-* **`ObservedHistory.hslabs_of_sepRho_prefixDt_P6SB3`**（G8″）：结论 = G5 `hslabs` 槽逐字；前提 = G8 去
-`hslabK`、
-  加 `hpre1 / hpre2`（前缀形，阈值 `max (n+1) (ρs n (t n))⁻²`）。
-`ρs` 换算：tower 帧 `K n = (F.tower.history (ind n)).rescale_P6N (c n)`、`ρ := q.neckRadius` 时取
-`ρs n s := ρ (c n * s) / √(c n)`，则 `(ρs n s)⁻² = c n · (ρ (c n * s))⁻²` = HNOT G5 的 K 帧阈值 `Qp
-n`（`s = t n`）；
-`max (n+1) Qp ≥ Qp` ⇒ HNOT 前缀 Dt 经阈值单调（`derivativeBoundBefore_mono_qcan_P6SN`）付 `hpre1 /
-hpre2`（G3 example）。
-生成器 `build-logs/scratch/O-CH11-SLICE-BCBD3/gen/gen1.py`。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -31,20 +7,17 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 namespace BackwardPointTrace
 
-/-- **严格端点版（`_P6SB3`，PROVED）**：SLICE-BCBD2 G7 同名引理的孪生，导数界只在 `v < t`（不含端点）
-且 `{R > M}` 上要求（TimeLocal 证明本来只用开区间内部）；`|(max M R(v))⁻¹ − (max M R(t, y))⁻¹| ≤ C·(t − v)`（跨
-surgery，crossing 处标量相等）。 -/
 theorem inv_max_scalar_sub_le_of_time_local_strict_P6SB3
     {H : ObservedHistory.{u}} {a t : Icc (0 : ℝ) H.horizon} (hat : a ≤ t)
     {y : (H.stageAt t).Carrier}
@@ -191,9 +164,6 @@ theorem inv_max_scalar_sub_le_of_time_local_strict_P6SB3
         abs_of_nonneg (sub_nonneg.mpr (show (v : ℝ) ≤ t from hvt))] using hh
   exact hrec
 
-/-- **trace 上的标量下界，严格端点版（`_P6SB3`，PROVED）**：导数界只在 `v < t`、`{R > M}` 上要求；端点
-`R(t, y) > 2M` 且 `Ctime·R(t, y)·(t − a) ≤ 1/2` ⇒ 整段 `[a, t]` 上 trace 点 `R > M`（实际
-`(max M R(v))⁻¹ ≤ (3/2)/R(t, y)`）。 -/
 theorem scalar_gt_of_time_local_strict_P6SB3
     {H : ObservedHistory.{u}} {a t : Icc (0 : ℝ) H.horizon} (hat : a ≤ t)
     {y : (H.stageAt t).Carrier}
@@ -250,10 +220,6 @@ end BackwardPointTrace
 
 namespace RetainedCoreHistory
 
-/-- **前缀 Dt ⇒ TimeLocal 严格端点型逐点导数界（`_P6SB3`，PROVED）**：`σ` 在 slab `j`（`activeStage σ = j⁻`），
-前缀形供给 `EventSlabsDerivative C q j⁻` + `(event j).incoming.DerivativeBoundBefore C q σ` ⇒ 沿 `[a,
-σ]` 的 trace
-上 `v < σ`、`q < R` 处 `|∂R| ≤ C·R²`。 -/
 theorem hbound_of_prefixDt_P6SB3 (K : RetainedCoreHistory.{u}) {C : ℝ≥0} {q : ℝ}
     (j : Fin K.eventCount) (σ : Icc (0 : ℝ) K.toHistory.horizon)
     (hact : K.toHistory.activeStage σ = j.castSucc)
@@ -311,9 +277,6 @@ theorem hbound_of_prefixDt_P6SB3 (K : RetainedCoreHistory.{u}) {C : ℝ≥0} {q 
     · exact hD _ v ⟨htm, hvσ⟩ hqm
   exact hgen _ he _ _ htv hq
 
-/-- **情形 (B) 排除，前缀形供给（`_P6SB3`，PROVED）**：前缀 Dt（`EventSlabsDerivative C Q j⁻` + 当前 slab 到 `σ`）+ 端点
-`R(σ, z) > 2Q` +
-`Ctime·R(σ, z)·(σ − v′) ≤ 1/2` ⇒ prefix trace 点 `R(v′, x) > Q`。 -/
 theorem scalar_gt_of_prefixDt_P6SB3 (K : RetainedCoreHistory.{u}) {C : ℝ≥0} {Q : ℝ}
     (hQ : 0 < Q) (j : Fin K.eventCount) (hpre1 : K.EventSlabsDerivative C Q j.castSucc)
     (σ : Icc (0 : ℝ) K.toHistory.horizon)
@@ -348,13 +311,6 @@ end RetainedCoreHistory
 
 namespace ObservedHistory
 
-/-- **G8″：G5 `hslabs` 槽 ⇐ (SEP-ρ⁺) + 前缀形先验供给（`_P6SB3`，PROVISIONAL[(SEP-ρ⁺)、前缀 Dt]）**：
-SLICE-BCBD2 G8 的孪生，先验供给槽由全 `Fin.last` 形换成**前缀形**（`EventSlabsDerivative … (j n)⁻` + 当前 slab 到
-`t n`；= HNOT G5 `prefixDt_rescale_seq_P6HN` 结论形，阈值 `max (n+1) (ρs n (t n))⁻²`，`ρs n s := ρ(c
-n·s)/√(c n)` 时
-`ρs⁻² = c·ρ(c·s)⁻²` 即 HNOT 的 `Qp`）。结论 = SLTPROD G1 `hslabsLoc_cstar_of_hgood_P6SP` 结论逐字（= G5 内
-`hslabs`
-类型）。三情形 (A)/(B)/(C) 见模块注释；前提无 `hprotC`，X-records 族只留 `hOldX`。 -/
 theorem hslabs_of_sepRho_prefixDt_P6SB3 {eps C1' C2' : ℝ}
     {Ctime' : ℝ≥0} {Cg : ℝ}
     (hC2 : 0 ≤ C2') (hCg : 1 ≤ Cg) {K : ℕ → RetainedCoreHistory.{u}}
@@ -387,7 +343,7 @@ theorem hslabs_of_sepRho_prefixDt_P6SB3 {eps C1' C2' : ℝ}
           z →
         (K n).toHistory.HasSpatialCanonicalTimeControl eps C1' C2' Ctime' v z)
     {r : ℝ} (hr : 0 < r)
-    (hsmall : ∀ n, GC.LongTime.hasSmallParabolicCurvature (K n).toHistory (Tn n) (pT n) r)
+    (hsmall : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (K n).toHistory (Tn n) (pT n) r)
     (hclock : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - r ^ 2)
     (a₀ : ℕ → ℝ) (ha₀ : ∀ n, 0 ≤ a₀ n)
     (hpin : ∀ n (s : Icc (0 : ℝ) (K n).toHistory.horizon)
@@ -514,7 +470,7 @@ theorem hslabs_of_sepRho_prefixDt_P6SB3 {eps C1' C2' : ℝ}
   by_cases hA : max ((n : ℝ) + 1) (ρs n (t n) ^ 2)⁻¹ <
       (((K n).prefixAt (j n).castSucc).toHistory.event i).incoming.flow.scalar v
         (Btr.point i.castSucc hf (Fin.le_last _))
-  · -- (A) 天花板以上：先验供给逐点
+  ·
     have hilt : (Fin.castLE (Nat.le_of_lt_succ (j n).castSucc.isLt) i).castSucc <
         (j n).castSucc := by
       rw [Fin.lt_def]
@@ -523,7 +479,7 @@ theorem hslabs_of_sepRho_prefixDt_P6SB3 {eps C1' C2' : ℝ}
   · push Not at hA
     by_cases hB : 2 * max ((n : ℝ) + 1) (ρs n (t n) ^ 2)⁻¹ <
         ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) z
-    · -- (B) 不可能：trace 下界
+    ·
       exfalso
       have hRz : (t n - v) * ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) z ≤
           1 / (2 * max (Ctime' : ℝ) 1) :=
@@ -545,7 +501,7 @@ theorem hslabs_of_sepRho_prefixDt_P6SB3 {eps C1' C2' : ℝ}
       have hgt := (K n).scalar_gt_of_prefixDt_P6SB3 hQ0 (j n) (hpre1 n) (σ n) hpre2σ hact i first hf
         z Btr v' hv.1 hv.2 hvs (by rw [hσ n]; exact hB) htime
       exact absurd hgt (not_lt.mpr hA)
-    · -- (C) 天花板以下：CXJD stay（保护由 guarded producer + (SEP-ρ⁺) 付）+ hgood
+    ·
       push Not at hB
       obtain ⟨Qb, hQbdef⟩ : ∃ Qb : ℝ, Qb = max (max
           (((K n).toHistory.event (j n)).incoming.flow.scalar (t n) z / R n) Cg) 1 := ⟨_, rfl⟩
@@ -621,4 +577,4 @@ theorem hslabs_of_sepRho_prefixDt_P6SB3 {eps C1' C2' : ℝ}
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

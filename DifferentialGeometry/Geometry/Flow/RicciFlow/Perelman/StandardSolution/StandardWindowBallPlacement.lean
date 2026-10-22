@@ -12,11 +12,11 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (I3)
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (I3)
 
 private theorem norm_le_of_edist_le {Λ c L : ℝ} (hΛ : 1 ≤ Λ) (hc : 1 ≤ c) (hL : 0 ≤ L)
     (g : SmoothRiemannianMetric I3 (EuclideanSpace ℝ (Fin 3)))
@@ -147,4 +147,4 @@ theorem StandardSolution.exists_window_ball_placement {Θ : ℝ} (hΘ : Θ < 1) 
     exact isCompact_closedBall _ _
   exact hK.of_isClosed_subset (Geometry.Metric.isClosed_riemannianClosedBallOf _ _ _) hplace
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

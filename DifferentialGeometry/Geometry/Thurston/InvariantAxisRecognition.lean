@@ -1,21 +1,14 @@
 import DifferentialGeometry.Geometry.Exponential.Flat.InvariantAxisCoordinate
 import DifferentialGeometry.Geometry.Thurston.CyclicFibre
 
-/-!
-A free oriented cocompact affine three-dimensional deck action with a common nonzero fixed
-vector yields a raw presentation of its original covered manifold. Its integer coordinate,
-primitive character and whole embedded torus fibre are constructed from the actual group.
-The rotation group need not be presented as cyclic, and no fibre or Raw object is supplied.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-open Set Module Function DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint Manifold
+open Set Module Function DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold Manifold
 open scoped Manifold ContDiff
 
-namespace GC.GraphManifold.FlatTorus
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FlatTorus
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 open DifferentialGeometry.Geometry.FlatSurface
@@ -63,7 +56,7 @@ theorem rawGraphPresentation_of_invariantAxisDeck (Q : ConnectedClosedOrientedMa
   obtain ⟨F, f, hF, hdF, he, hr, hvalue⟩ :=
     exists_torusFibre_of_primitiveDeckCoordinate Q G p hp hs hrel (a • ell)
       honto hscaled hinc hprimitive hzero c hplane
-  exact Assembly.exists_rawGraphPresentation_of_torusBundle (NoCuts.carrier Q)
+  exact GraphManifold.exists_rawGraphPresentation_of_torusBundle (NoCuts.carrier Q)
     (closedCarrier_boundary_eq_empty Q) F hF hdF f he hr
 
-end GC.GraphManifold.FlatTorus
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FlatTorus

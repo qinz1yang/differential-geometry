@@ -9,44 +9,16 @@ import DifferentialGeometry.Topology.Manifold.Interval.Tangent
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BaseMorseBicollar
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BaseMorseExistence
 
-/-!
-# Collar pieces of old ports
-
-Chapter 6, lane MD5, tier T3 of the P1 Morse-decomposition plan
-(`docs/geometrization/handoffs/20261003-survey-p1-morse-decomposition.md`, §3, errata after
-review 8). Main result `exists_oldPortCollarPiece`: for a half collar `c₀` of a boundary torus
-inside `U` and a lifted level-0 bicollar of the same component, the component of
-`{f ∘ π ≤ level 0}` through the torus is a smooth embedded `T² × [0, level 0]`, equal to `c₀`
-near the torus and to the lifted bicollar flow near the level. It is the time-reparametrised
-flow of a field equal to the collar normal near the torus, to the lifted generator near the
-level, and with positive rate of `f ∘ π` in between (`exists_portPiece`); the range is the
-component by an open–closed argument (`range_eq_connectedComponentIn`).
-
-Boundary correspondence of a circle fibration: a point of the total space is a boundary point
-exactly when its projection is one
-(`CircleFibration.isBoundaryPoint_iff`), read off from a bundle chart `π⁻¹ N ≃ N × S¹` and the
-boundaryless circle factor. Hence `u = f ∘ π` vanishes exactly on the boundary of the total space
-(`BaseMorseData.f_projection_eq_zero_iff`), and a lifted level bicollar raises `u` affinely,
-`u (Φ̃ r x) = u x + κ r` on the band `|s| < width` (`LiftedBicollar.f_projection_flow`). The
-projection is a submersion (`CircleFibration.surjective_mfderiv_projection'`, from the chart), so
-`du ≠ 0` wherever `f ∘ π ≤ level 0` (`BaseMorseData.mfderiv_f_projection_ne_zero`), in particular
-on the boundary. Strictly inward normal derivative: for a half collar `c₀` of a boundary torus and
-a function `r ≥ 0` on the collar, vanishing on the torus, with `dr ≠ 0` there, the derivative of
-`r ∘ c₀` in the normal direction `halfCollarNormal` is positive (`pos_mfderiv_halfCollarNormal`:
-`d(r ∘ c₀)` kills the torus directions, is nonzero because `c₀` is a local diffeomorphism, and is
-`≥ 0` on the normal by Fermat on the half space).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 open Set
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 variable {C : CompactCarrier.{u}} {U : TopologicalSpace.Opens C.Carrier}
 
@@ -499,7 +471,7 @@ theorem exists_collarWidth {E' H' X : Type*} [NormedAddCommGroup E']
     (e : PartialDiffeomorph halfCollarModel I (Torus × EuclideanHalfSpace 1) X ∞)
     (hsrc : e.source = halfCollarSource) {P : Torus × EuclideanHalfSpace 1 → Prop}
     (hP : IsOpen {q | q ∈ e.source ∧ P q}) (h0 : ∀ t, P (t, halfZero)) :
-    ∃ a > 0, a < 1 ∧ ∀ t s (hs : 0 ≤ s), s ≤ a → P (t, halfPoint s hs) := by
+    ∃ a > 0, a < 1 ∧ ∀ t s (hs : 0 ≤ s), s ≤ a → P (t, halfSpacePoint s hs) := by
   have hzero : ∀ t : Torus, (t, halfZero) ∈ e.source := fun t => by
     rw [hsrc]
     change (0 : ℝ) < 1
@@ -517,15 +489,15 @@ theorem exists_collarWidth {E' H' X : Type*} [NormedAddCommGroup E']
     exact Manifold.halfSpaceOneHomeomorph.symm.continuous.comp
       ((continuous_const.max continuous_id).subtype_mk _)
   have h00 : Manifold.halfSpaceOneLift 0 = halfZero := by
-    rw [← GC.GraphManifold.halfPoint_eq_halfSpaceOneLift 0 le_rfl]
+    rw [← DifferentialGeometry.Topology.ThreeManifold.GraphManifold.halfPoint_eq_halfSpaceOneLift 0 le_rfl]
     rfl
   have hmem : (fun s : ℝ => Manifold.halfSpaceOneLift s) ⁻¹' v₁ ∈ 𝓝 (0 : ℝ) :=
     hcont.continuousAt.preimage_mem_nhds (by rw [h00]; exact hv₁.mem_nhds (hz rfl))
   obtain ⟨ε, hε, hball⟩ := Metric.mem_nhds_iff.mp hmem
   refine ⟨min (ε / 2) (1 / 2), lt_min (by positivity) (by norm_num),
     lt_of_le_of_lt (min_le_right _ _) (by norm_num), fun t s hs hsa => ?_⟩
-  have hsv : halfPoint s hs ∈ v₁ := by
-    rw [GC.GraphManifold.halfPoint_eq_halfSpaceOneLift]
+  have hsv : halfSpacePoint s hs ∈ v₁ := by
+    rw [DifferentialGeometry.Topology.ThreeManifold.GraphManifold.halfPoint_eq_halfSpaceOneLift]
     apply hball
     rw [Metric.mem_ball, Real.dist_eq, sub_zero, abs_of_nonneg hs]
     linarith [min_le_left (ε / 2) (1 / 2)]
@@ -755,10 +727,10 @@ theorem portBump_apply {a M : ℝ} {q : Torus × EuclideanHalfSpace 1} (hq : q �
 
 theorem isCompact_portStrip (hsrc : e.source = halfCollarSource) {α β : ℝ} (hα : 0 ≤ α)
     (hβ : β < 1) :
-    IsCompact (range fun q : Torus × Icc α β => e (q.1, halfPoint q.2.1 (hα.trans q.2.2.1))) := by
+    IsCompact (range fun q : Torus × Icc α β => e (q.1, halfSpacePoint q.2.1 (hα.trans q.2.2.1))) := by
   apply isCompact_range
   have hcont : Continuous fun q : Torus × Icc α β =>
-      ((q.1, halfPoint q.2.1 (hα.trans q.2.2.1)) : Torus × EuclideanHalfSpace 1) := by
+      ((q.1, halfSpacePoint q.2.1 (hα.trans q.2.2.1)) : Torus × EuclideanHalfSpace 1) := by
     refine continuous_fst.prodMk (Continuous.subtype_mk ?_ _)
     exact (PiLp.continuous_toLp 2 _).comp (continuous_pi fun i =>
       continuous_subtype_val.comp continuous_snd)
@@ -769,7 +741,7 @@ theorem isCompact_portStrip (hsrc : e.source = halfCollarSource) {α β : ℝ} (
 
 theorem portBump_eq_zero_of_not_mem {a M : ℝ} (ha : 0 < a) {x : U}
     (hx : x ∉ range fun q : Torus × Icc (a / 2) (M * a + a / 2) =>
-      e (q.1, halfPoint q.2.1 ((by positivity : (0 : ℝ) ≤ a / 2).trans q.2.2.1))) :
+      e (q.1, halfSpacePoint q.2.1 ((by positivity : (0 : ℝ) ≤ a / 2).trans q.2.2.1))) :
     portBump e a M x = 0 := by
   unfold portBump
   split_ifs with hxt
@@ -782,9 +754,9 @@ theorem portBump_eq_zero_of_not_mem {a M : ℝ} (ha : 0 < a) {x : U}
     exfalso
     apply hx
     refine ⟨((e.symm x).1, ⟨s, h1.le, h2.le⟩), ?_⟩
-    change e ((e.symm x).1, halfPoint s _) = x
-    rw [show ((e.symm x).1, halfPoint s ((by positivity : (0 : ℝ) ≤ a / 2).trans h1.le)) =
-      e.symm x from Prod.ext rfl (GC.GraphManifold.halfPoint_coord_eq _)]
+    change e ((e.symm x).1, halfSpacePoint s _) = x
+    rw [show ((e.symm x).1, halfSpacePoint s ((by positivity : (0 : ℝ) ≤ a / 2).trans h1.le)) =
+      e.symm x from Prod.ext rfl (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.halfPoint_coord_eq _)]
     exact e.right_inv hxt
   · rfl
 
@@ -803,7 +775,7 @@ theorem contMDiff_portBump (hsrc : e.source = halfCollarSource) {a M : ℝ} (ha 
     rw [ite_eq_left hy]
   · have hK := (isCompact_portStrip e hsrc (by positivity : (0 : ℝ) ≤ a / 2) hMa).isClosed
     have hxK : x ∉ range fun q : Torus × Icc (a / 2) (M * a + a / 2) =>
-        e (q.1, halfPoint q.2.1 ((by positivity : (0 : ℝ) ≤ a / 2).trans q.2.2.1)) := by
+        e (q.1, halfSpacePoint q.2.1 ((by positivity : (0 : ℝ) ≤ a / 2).trans q.2.2.1)) := by
       rintro ⟨q, rfl⟩
       apply hx
       apply e.map_source
@@ -842,7 +814,7 @@ theorem contMDiff_portField (hsrc : e.source = halfCollarSource) {a M : ℝ} (ha
       exact (hb x).smul_section hW
     · have hK := (isCompact_portStrip e hsrc (by positivity : (0 : ℝ) ≤ a / 2) hMa).isClosed
       have hxK : x ∉ range fun q : Torus × Icc (a / 2) (M * a + a / 2) =>
-          e (q.1, halfPoint q.2.1 ((by positivity : (0 : ℝ) ≤ a / 2).trans q.2.2.1)) := by
+          e (q.1, halfSpacePoint q.2.1 ((by positivity : (0 : ℝ) ≤ a / 2).trans q.2.2.1)) := by
         rintro ⟨q, rfl⟩
         apply hx
         apply e.map_source
@@ -1099,7 +1071,7 @@ variable {C : CompactCarrier.{u}} {U : TopologicalSpace.Opens C.Carrier}
   (F : CircleFibration C U) (D : BaseMorseData F.base)
 
 theorem halfSpaceOneLift_zero : Manifold.halfSpaceOneLift 0 = halfZero := by
-  rw [← GC.GraphManifold.halfPoint_eq_halfSpaceOneLift 0 le_rfl]
+  rw [← DifferentialGeometry.Topology.ThreeManifold.GraphManifold.halfPoint_eq_halfSpaceOneLift 0 le_rfl]
   rfl
 
 theorem portHeight_collar_zero
@@ -1151,7 +1123,7 @@ theorem exists_portCollarWidth (hsrc : e.source = halfCollarSource)
   refine ⟨min a₀ (ℓ / 4), lt_min ha₀ (by positivity), lt_of_le_of_lt (min_le_left _ _) ha₀1,
     lt_of_le_of_lt (min_le_right _ _) (by linarith), fun t s hs hsa => ?_⟩
   have h := hP t s hs (hsa.trans (min_le_left _ _))
-  rw [GC.GraphManifold.halfPoint_eq_halfSpaceOneLift s hs] at h
+  rw [DifferentialGeometry.Topology.ThreeManifold.GraphManifold.halfPoint_eq_halfSpaceOneLift s hs] at h
   exact h
 
 theorem exists_portSeparation (hsrc : e.source = halfCollarSource)
@@ -1185,7 +1157,7 @@ theorem exists_portSeparation (hsrc : e.source = halfCollarSource)
       exact hpos)
   refine ⟨a', ha', fun t s hs hsa => ?_⟩
   have h := hP t s hs hsa
-  rw [GC.GraphManifold.halfPoint_eq_halfSpaceOneLift s hs] at h
+  rw [DifferentialGeometry.Topology.ThreeManifold.GraphManifold.halfPoint_eq_halfSpaceOneLift s hs] at h
   exact h
 
 end CollarConstants
@@ -1427,8 +1399,8 @@ theorem exists_of_portBump_ne_zero {a M : ℝ} (ha : 0 < a) {x : U} (hx : portBu
     refine ⟨(e.symm x).1, s, h1, h2, ?_⟩
     have h3 : ((e.symm x).1, Manifold.halfSpaceOneLift s) = e.symm x := by
       refine Prod.ext rfl ?_
-      rw [← GC.GraphManifold.halfPoint_eq_halfSpaceOneLift s (by linarith)]
-      exact GC.GraphManifold.halfPoint_coord_eq _
+      rw [← DifferentialGeometry.Topology.ThreeManifold.GraphManifold.halfPoint_eq_halfSpaceOneLift s (by linarith)]
+      exact DifferentialGeometry.Topology.ThreeManifold.GraphManifold.halfPoint_coord_eq _
     rw [h3]
     exact (e.right_inv hxt).symm
   · exact absurd rfl hx
@@ -1620,7 +1592,7 @@ theorem portVectorField_eq_liftGenerator (hc : c.source = {p | -1 < p.2 ∧ p.2 
 theorem portVectorField_eq_zero (ha : 0 < a) (hμ : 0 < μ) (hw : 0 < w)
     (hμℓ : μ / 2 ≤ D.level 0 - D.κ * w) {x : U}
     (h1 : x ∉ range fun q : Torus × Icc (a / 2) (M * a + a / 2) =>
-      e (q.1, halfPoint q.2.1 ((by positivity : (0 : ℝ) ≤ a / 2).trans q.2.2.1)))
+      e (q.1, halfSpacePoint q.2.1 ((by positivity : (0 : ℝ) ≤ a / 2).trans q.2.2.1)))
     (h2 : portHeight F D x ∉ Icc (μ / 2) (D.level 0 + D.κ * w)) :
     portVectorField e F D L a M μ ν w V₀ x = 0 := by
   have hχ := portBump_eq_zero_of_not_mem e ha h1
@@ -1638,7 +1610,7 @@ theorem tsupport_portVectorField (hsrc : e.source = halfCollarSource) (ha : 0 < 
     IsCompact (tsupport (portVectorField e F D L a M μ ν w V₀)) ∧
       ∀ x ∈ tsupport (portVectorField e F D L a M μ ν w V₀), C.model.IsInteriorPoint x := by
   set K₁ := range fun q : Torus × Icc (a / 2) (M * a + a / 2) =>
-    e (q.1, halfPoint q.2.1 ((by positivity : (0 : ℝ) ≤ a / 2).trans q.2.2.1)) with hK₁
+    e (q.1, halfSpacePoint q.2.1 ((by positivity : (0 : ℝ) ≤ a / 2).trans q.2.2.1)) with hK₁
   set K₂ := {x : U | portHeight F D x ∈ Icc (μ / 2) (D.level 0 + D.κ * w)} with hK₂
   have hc₁ : IsCompact K₁ := isCompact_portStrip e hsrc (by positivity) hMa
   have hc₂ : IsCompact K₂ := isCompact_portHeight F D _ _
@@ -1652,7 +1624,7 @@ theorem tsupport_portVectorField (hsrc : e.source = halfCollarSource) (ha : 0 < 
   apply isInteriorPoint_of_portHeight_pos F D
   rcases hsub hx with ⟨q, rfl⟩ | h
   · have h1 := hpos q.1 q.2.1 q.2.2.1 q.2.2.2
-    rw [← GC.GraphManifold.halfPoint_eq_halfSpaceOneLift] at h1
+    rw [← DifferentialGeometry.Topology.ThreeManifold.GraphManifold.halfPoint_eq_halfSpaceOneLift] at h1
     exact h1
   · have h1 : μ / 2 ≤ portHeight F D x := h.1
     linarith
@@ -2458,8 +2430,8 @@ theorem exists_open_portPieceMap_low (hsrc : e.source = halfCollarSource) (ha₁
     rw [portPieceMap_of_lt e A a₁ (q := (r.1, ⟨r.2.val 0, hr0, (le_of_lt hr).trans ha₁ℓ⟩)) hr]
     have h1 : (r.1, Manifold.halfSpaceOneLift (r.2.val 0)) = r := by
       refine Prod.ext rfl ?_
-      rw [← GC.GraphManifold.halfPoint_eq_halfSpaceOneLift _ hr0]
-      exact GC.GraphManifold.halfPoint_coord_eq _
+      rw [← DifferentialGeometry.Topology.ThreeManifold.GraphManifold.halfPoint_eq_halfSpaceOneLift _ hr0]
+      exact DifferentialGeometry.Topology.ThreeManifold.GraphManifold.halfPoint_coord_eq _
     rw [h1]
 
 theorem finrank_torusLine :
@@ -2989,7 +2961,7 @@ theorem exists_oldPortCollarPiece (F : CircleFibration C U) (D : BaseMorseData F
       (∀ q, Function.Bijective
         (mfderiv (torusModel.prod (𝓡∂ 1)) C.model (fun q => (K q).val) q)) ∧
       range (fun q => (K q).val) = collarRegion F D c₀ ∧
-      (∀ p s, s.1 < δ → (K (p, s)).val = c₀ (p, halfPoint s.1 s.2.1)) ∧
+      (∀ p s, s.1 < δ → (K (p, s)).val = c₀ (p, halfSpacePoint s.1 s.2.1)) ∧
       ∀ p s, D.level 0 - δ < s.1 → K (p, s) = L.flow (s.1 - D.level 0) (K (p, topPoint D)) := by
   haveI : IsManifold C.model 1 U := inferInstance
   set e := portCollar c₀ hsrc hown with he
@@ -3125,8 +3097,8 @@ theorem exists_oldPortCollarPiece (F : CircleFibration C U) (D : BaseMorseData F
   · have hs1 : s.1 < 1 / 2 := lt_of_lt_of_le hs (min_le_right _ _)
     rw [h5 p s (lt_of_lt_of_le hs (min_le_left _ _)),
       heval _ (by rw [hsrc]; change max s.1 0 < 1; exact max_lt (by linarith) one_pos),
-      GC.GraphManifold.halfPoint_eq_halfSpaceOneLift]
+      DifferentialGeometry.Topology.ThreeManifold.GraphManifold.halfPoint_eq_halfSpaceOneLift]
 
 end OldPortCollarPiece
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

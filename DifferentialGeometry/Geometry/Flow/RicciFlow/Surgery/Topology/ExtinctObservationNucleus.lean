@@ -13,7 +13,7 @@ noncomputable section
 open Bundle Manifold Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -161,4 +161,4 @@ theorem HasExtinctObservationNucleus.exists_eventCount_pos {P : OrientedThreeSta
   obtain ⟨H, A, _, _, _, hempty⟩ := h
   exact ⟨H, A, @ObservedHistory.eventCount_pos_of_final_empty H A.initial_nonempty hempty⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -13,7 +13,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-
 lemma speedSq_eventuallyEq (g : SmoothRiemannianMetric I M)
     {d f : ℝ × ℝ → M} {p : ℝ × ℝ} (h : d =ᶠ[𝓝 p] f) :
     (fun q : ℝ × ℝ => speedSq (I := I) g (Function.curry d) q.1 q.2) =ᶠ[𝓝 p]
@@ -27,7 +26,6 @@ lemma speedSq_eventuallyEq (g : SmoothRiemannianMetric I M)
       (mfderiv 𝓘(ℝ, ℝ) I (fun t => d (q.1, t)) q.2 1) = _
   rw [hq.eq_of_nhds, hv]
   rfl
-
 
 lemma energyDensities_eventuallyEq (g : SmoothRiemannianMetric I M)
     {d f : ℝ × ℝ → M} {p : ℝ × ℝ} (h : d =ᶠ[𝓝 p] f) :

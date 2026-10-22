@@ -2,20 +2,11 @@ import Mathlib.MeasureTheory.Measure.Basic
 
 set_option autoImplicit false
 
-/-!
-# HG09: finite-family volume budget (CH12-O15 G2)
-
-Blueprint `lem:hyp-finite-volume-budget` (HG09): if `k` pairwise disjoint measurable sets each
-carry measure at least `v/2 > 0` and the total measure is at most `V`, then `k ≤ 2V/v`.
-Used by H4 (HPI05 termination) with `μ` the normalized slice volume at one common late time.
--/
-
 open MeasureTheory
 open scoped ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-/-- HG09, extended-real form: `#s · v ≤ V`. -/
 theorem hg09_card_mul_le_O15 {X : Type*} [MeasurableSpace X] (μ : Measure X) {ι : Type*}
     (s : Finset ι) (A : ι → Set X) (v V : ℝ≥0∞) (hA : ∀ i ∈ s, MeasurableSet (A i))
     (hdisj : (s : Set ι).PairwiseDisjoint A) (hv : ∀ i ∈ s, v ≤ μ (A i))
@@ -27,7 +18,6 @@ theorem hg09_card_mul_le_O15 {X : Type*} [MeasurableSpace X] (μ : Measure X) {�
     _ ≤ μ Set.univ := measure_mono (Set.subset_univ _)
     _ ≤ V := hV
 
-/-- HG09, real form used by HPI05: at most `2V/v` selections. -/
 theorem hg09_card_le_O15 {X : Type*} [MeasurableSpace X] (μ : Measure X) {ι : Type*}
     (s : Finset ι) (A : ι → Set X) {v V : ℝ} (hv0 : 0 < v) (hV0 : 0 ≤ V)
     (hA : ∀ i ∈ s, MeasurableSet (A i)) (hdisj : (s : Set ι).PairwiseDisjoint A)
@@ -40,4 +30,4 @@ theorem hg09_card_le_O15 {X : Type*} [MeasurableSpace X] (μ : Measure X) {ι : 
     ENNReal.ofReal_le_ofReal_iff hV0] at h
   rw [le_div_iff₀ hv0]
   nlinarith
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

@@ -5,18 +5,17 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborho
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ScalarLaplacianJet
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.TerminalSlope
 
-
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Set
 open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
 open CanonicalNeighborhood CanonicalNeighborhood.FiniteHorn
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped _root_.DifferentialGeometry.Manifold ContDiff
 
 universe u
@@ -42,7 +41,6 @@ private local instance scalarDifferentialC2 {D : RealTimeInterval}
     (F : PointedFlowData.{u, 0, 0} (I := I3) D) : IsManifold I3 2 F.M :=
   IsManifold.of_le (n := ∞) (by decide)
 
-
 private theorem rpow_mixedCurvatureWeight_zero_zero (R : ℝ) :
     R ^ mixedCurvatureWeight 0 0 = R := by
   have hw : mixedCurvatureWeight 0 0 = 1 := by
@@ -61,14 +59,12 @@ private theorem rpow_mixedCurvatureWeight_two_zero (R : ℝ) :
     simp only [mixedCurvatureWeight]; norm_num
   rw [hw, Real.rpow_natCast]
 
-
 def scalarDifferentialConstant (C₀ C₁ C₂ : ℝ) : ℝ :=
   max 1 (max (9 * C₁) (729 * C₂ + 162 * C₀ ^ 2))
 
 theorem one_le_scalarDifferentialConstant (C₀ C₁ C₂ : ℝ) :
     1 ≤ scalarDifferentialConstant C₀ C₁ C₂ :=
   le_max_left _ _
-
 
 theorem abs_scalarDifferential_le_of_universal {C₁ : ℝ}
     (h10 : UniversalMixedJetBound.{u} 1 0 C₁) (kappa : ℝ)
@@ -98,7 +94,6 @@ theorem abs_scalarDifferential_le_of_universal {C₁ : ℝ}
           (mul_le_mul_of_nonneg_left hbound (by norm_num)) hv
     _ = 9 * C₁ * F.S.scalar t x * Real.sqrt (F.S.scalar t x) *
           Real.sqrt ((F.S.base.metric t).inner x v v) := by ring
-
 
 theorem abs_deriv_scalar_le_of_universal {C₀ C₂ : ℝ}
     (h00 : UniversalMixedJetBound.{u} 0 0 C₀) (h20 : UniversalMixedJetBound.{u} 2 0 C₂)
@@ -167,7 +162,6 @@ theorem abs_deriv_scalar_le_of_universal {C₀ C₂ : ℝ}
       exact add_le_add hlap (mul_le_mul_of_nonneg_left hric' (by norm_num))
     _ = (729 * C₂ + 162 * C₀ ^ 2) * F.S.scalar t x ^ 2 := by ring
 
-
 theorem abs_derivWithin_scalar_Iic_le_of_universal {C₀ C₂ B : ℝ}
     (h00 : UniversalMixedJetBound.{u} 0 0 C₀) (h20 : UniversalMixedJetBound.{u} 2 0 C₂)
     (hB : 729 * C₂ + 162 * C₀ ^ 2 ≤ B) (hB0 : 0 ≤ B) (kappa : ℝ)
@@ -202,7 +196,6 @@ theorem abs_derivWithin_scalar_Iic_le_of_universal {C₀ C₂ B : ℝ}
       _ ≤ B * F.S.scalar 0 x ^ 2 := mul_le_mul_of_nonneg_left hsq hB0
   exact abs_derivWithin_Iic_le_of_interior_bound (fun s : ℝ => F.S.scalar s x)
     (a := -1) (b := 0) (by norm_num) (mul_nonneg hB0 (sq_nonneg _)) hcont hdiff hbound
-
 
 theorem exists_universal_scalarDifferentialBounds {C₀ C₁ C₂ : ℝ}
     (h00 : UniversalMixedJetBound.{u} 0 0 C₀) (h10 : UniversalMixedJetBound.{u} 1 0 C₁)
@@ -253,7 +246,6 @@ theorem exists_universal_scalarDifferentialBounds {C₀ C₁ C₂ : ℝ}
       exact le_trans (le_abs_self _)
         (abs_derivWithin_scalar_Iic_le_of_universal h00 h20 hηtime hη0 kappa F hF x)
 
-
 theorem ancientKappa_scalar_scale_comparison_of_universal {C₀ C₁ C₂ : ℝ}
     (h00 : UniversalMixedJetBound.{u} 0 0 C₀) (h10 : UniversalMixedJetBound.{u} 1 0 C₁)
     (h20 : UniversalMixedJetBound.{u} 2 0 C₂) :
@@ -272,6 +264,6 @@ theorem ancientKappa_scalar_scale_comparison_of_universal {C₀ C₁ C₂ : ℝ}
   intro kappa F hF
   exact ancientKappa_scalar_scale_comparison F hF hη (hb kappa F hF)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

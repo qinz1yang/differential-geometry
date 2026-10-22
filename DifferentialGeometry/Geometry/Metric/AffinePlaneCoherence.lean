@@ -6,7 +6,7 @@ set_option autoImplicit false
 noncomputable section
 open Set Metric
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 section
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
@@ -140,9 +140,9 @@ theorem normal_offset_and_projection_gap_le_of_large_affine_hausdorffEDist
   exact htangent
 
 end
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 section
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
@@ -175,4 +175,4 @@ theorem norm_starProjection_sub_le_of_local_affine_hausdorffEDist
   rwa [heq, norm_sub_rev] at hp
 
 end
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

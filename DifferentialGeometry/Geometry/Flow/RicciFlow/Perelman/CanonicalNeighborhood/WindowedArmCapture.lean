@@ -7,12 +7,12 @@ noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
@@ -137,4 +137,4 @@ theorem WindowedModelWitness.eventually_composed_minimizingArm_prefix_capture
     (congrArg Psi.symm (a.start.trans hbase.symm)).trans (Psi.left_inv' hp)
   exact ⟨hcont, hzero, hcaptured⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

@@ -3,23 +3,15 @@ import DifferentialGeometry.Geometry.Metric.Scaling
 
 set_option autoImplicit false
 
-/-!
-# CH12-S50 / P1: right-endpoint C^2 time continuity of the normalized family
-
-For a `MetricSmoothUpTo` family `G` on `Icc a (a+ε0)` over a compact stage, the normalized metrics
-`t⁻¹ • G t` converge to `a⁻¹ • G a` in `metricDerivNorm j` (j ≤ 2), uniformly in space, as `t ↓ a`.
--/
-
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Riemannian
 open Bundle Manifold Set Filter
 open scoped Manifold ContDiff Topology
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-/-- the time-dependent normalization `t⁻¹ • G t` (junk value `G t` for `t ≤ 0`). -/
 def normFamily_S50 (Q : OrientedThreeStage.{u}) (G : ℝ → Q.Metric) (t : ℝ) : Q.Metric :=
   if h : 0 < t then scaleMetric t⁻¹ (inv_pos.mpr h) (G t) else G t
 
@@ -83,4 +75,4 @@ theorem exists_small_derivNorm_S50 (Q : OrientedThreeStage.{u}) (G : ℝ → Q.M
     linarith [mem_Ioi.mp hu]⟩
   exact (hsub h1 j (Finset.mem_range.mpr (by omega)) x (mem_univ x)).le
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

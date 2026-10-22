@@ -1,30 +1,6 @@
 import DifferentialGeometry.Geometry.Comparison.Volume.CompleteSupportMeetingMultiplicitySol
 import DifferentialGeometry.Geometry.Comparison.RadialHessianLowerBound
 
-/-!
-# FC08 on a complete Riemannian manifold: count and ratio clauses together
-
-Blueprint `master207B.tex`, FC08 (`lem:fibration-ball-packing`, lines 448–490) and the paragraph
-"A bound chosen before Δ" (lines 492–532).
-
-* `fc08_ratio_mem_Icc` (metric step): a support `S ⊆ closedBall c (C ρ c)` meeting
-  `ball p (R ρ p)`, with `ρ > 0` `Λ`-Lipschitz and `Λ max R C ≤ 1/4`, has `ρ c / ρ p ∈ [1/2, 2]`.
-* `fc08_row`: the row on an actual complete Riemannian manifold (any dimension `n`, Ricci lower
-  bound `(n - 1)·(-(κ/r_j)²)` on the WHOLE enlarged ball for the meeting indices): the number of
-  supports meeting `D = B(p, R r)` is at most `V_κ(H)/V_κ(a)` (`H = 4(R + 2C + a)`, the tree's
-  `modelVolume`) AND every meeting index has `r_j / r ∈ [1/2, 2]`. `fc08_row_three` is the literal
-  three-dimensional form with `Ric ≥ -2 κ² r_j⁻² g`.
-* `fc08_count_of_sectional`: the "bound chosen before Δ" paragraph bound to a sectional-curvature
-  buffer (the form in which LC05 / LC09 deliver curvature): if every meeting centre has sectional
-  curvature `≥ -(Q r_j)⁻²` on `B(p_j, Q r_j)` with `Q ≥ H = 4(10 + 2C₀Δ + Δ/3)` and `Q ≥ Δ`, then
-  the number of supports meeting `B(p, 10 r)` is at most `V₁(4(10 + 2C₀ + 1/3)) / V₁(1/3)`, a
-  constant independent of `Δ`. The suppliers are Codex X81 Sol's complete-manifold multiplicity
-  theorems.
-
-Strengthenings: `R, C ≥ 0` instead of `> 0`; any dimension; the Ricci bound only for the meeting
-indices (exactly the row's `J`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -36,7 +12,6 @@ namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 
 open _root_.Metric
 
-/-- FC08's ratio clause (metric step): a support meeting the reference ball has comparable scale. -/
 theorem fc08_ratio_mem_Icc {X : Type*} [PseudoMetricSpace X] {ρ : X → ℝ} {Λ : NNReal}
     (hρ : LipschitzWith Λ ρ) (hρpos : ∀ x, 0 < ρ x) {R C : ℝ}
     (hbudget : (Λ : ℝ) * max R C ≤ 1 / 4) {c p : X} {S : Set X}
@@ -85,9 +60,6 @@ variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
   [SigmaCompactSpace M] [CompleteSpace M]
 
-/-- FC08 (`lem:fibration-ball-packing`) on an actual complete Riemannian manifold: the count of
-the supports meeting `D = B(p, R ρ(p))` is at most `V_κ(H) / V_κ(a)`, `H = 4(R + 2C + a)`, and every
-meeting index has `ρ(p_j)/ρ(p) ∈ [1/2, 2]`. -/
 theorem fc08_row (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
     {ι : Type*} (J : Finset ι) (c : ι → M) (S : ι → Set M) {ρ : M → ℝ} {Λ : NNReal}
     (hρ : LipschitzWith Λ ρ) (hρpos : ∀ x, 0 < ρ x) {R C a κ : ℝ} (hR : 0 ≤ R) (hC : 0 ≤ C)
@@ -105,7 +77,6 @@ theorem fc08_row (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I
       ha hκ hbudget hS hdisj p hRic,
     fun j hj hmeet => fc08_ratio_mem_Icc hρ hρpos hbudget (hS j hj) hmeet⟩
 
-/-- FC08 verbatim in dimension three: `Ric ≥ -2 κ² r_j⁻² g` on the whole enlarged ball. -/
 theorem fc08_row_three (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
     (hdim : Module.finrank ℝ E = 3)
     {ι : Type*} (J : Finset ι) (c : ι → M) (S : ι → Set M) {ρ : M → ℝ} {Λ : NNReal}
@@ -129,10 +100,6 @@ theorem fc08_row_three (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (
     exact hRic j hj hmeet)
   rwa [hdim] at h
 
-/-- "A bound chosen before Δ" (FC08, lines 492–532) from a sectional-curvature buffer: a family with
-cores `B(p_j, Δ r_j / 3)`, supports in `B̄(p_j, C₀ Δ r_j)`, and sectional curvature
-`≥ -(Q r_j)⁻²` on `B(p_j, Q r_j)` for the meeting indices, where `Q ≥ 4(10 + 2C₀Δ + Δ/3)` and
-`Q ≥ Δ`; then at most `V₁(4(10 + 2C₀ + 1/3)) / V₁(1/3)` supports meet `B(p, 10 r)`. -/
 theorem fc08_count_of_sectional (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) g)
     {ι : Type*} (J : Finset ι) (c : ι → M) (S : ι → Set M) {ρ : M → ℝ} {Λ : NNReal}

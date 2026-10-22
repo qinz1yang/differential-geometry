@@ -1,22 +1,18 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedSideDataGerm
 import DifferentialGeometry.Topology.Manifold.InverseFunction.ContDiffOn
 
-/-!
-Actual normal profiles and native bounded host collars for the fibre-plug solid models.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold GC.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
 open DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 def boundedPlugCapProfile (r : ℝ) : ℝ :=
   r - (2 - r) * (1 - seamCut (r - 1))
@@ -118,9 +114,9 @@ def boundedPlugCapProfileDiffeomorph : ℝ ≃ₘ⟮𝓘(ℝ), 𝓘(ℝ)⟯ ℝ 
 theorem boundedPlugCapProfileDiffeomorph_apply (r : ℝ) :
     boundedPlugCapProfileDiffeomorph r = boundedPlugCapProfile r := rfl
 
-end GC.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-namespace GC.Seifert.ElementaryPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
 
 variable {W : CompactCarrier.{u}} (E : ElementaryPresentation W)
   {j : Fin E.toTorus.pairing.count} {b : Bool} (h : E.IsSplitSeam j b)
@@ -132,15 +128,15 @@ theorem boundedModelHostPoint_collar (l : Fin 3) (θ ν : Circle) {s : ℝ}
     (hs : 0 ≤ s) (hs1 : s < 1) (hδ : s < (E.splitData h).δ) :
     E.boundedModelHostPoint h (planarCollarFormula 3 l ((θ : ℂ), s)) ν =
       E.toTorus.sideCollar (E.standardPort (E.hostPiece j b) h.2.1 l).val
-        ((θ, ν), halfPoint s hs) := by
-  have hp : ((θ, ν), halfPoint s hs) ∈ halfCollarSource := hs1
+        ((θ, ν), halfSpacePoint s hs) := by
+  have hp : ((θ, ν), halfSpacePoint s hs) ∈ halfCollarSource := hs1
   have e1 := TorusPresentation.pieceCollar_apply E.toTorus (E.hostPiece j b)
     (E.standardPort (E.hostPiece j b) h.2.1 l) hp
-  have e2 := (E.splitData h).hH l ((θ, ν), halfPoint s hs) hp hδ
+  have e2 := (E.splitData h).hH l ((θ, ν), halfSpacePoint s hs) hp hδ
   rw [← e1, e2]
   change ((E.splitData h).ΘH
     (clampPants (planarCollarFormula 3 l ((θ : ℂ), s)), ν)).val =
-    ((E.splitData h).ΘH (pantsPlanarBase.{u}.collar l (θ, halfPoint s hs), ν)).val
+    ((E.splitData h).ΘH (pantsPlanarBase.{u}.collar l (θ, halfSpacePoint s hs), ν)).val
   rw [pantsCollar_eq l hs hs1]
 
 theorem boundedModelHostPoint_holonomy (l : Fin 3) (k e : ℤ)
@@ -151,7 +147,7 @@ theorem boundedModelHostPoint_holonomy (l : Fin 3) (k e : ℤ)
       (germHol k e he p).2) =
       E.toTorus.cutMap (E.toTorus.sideCollar
         (E.standardPort (E.hostPiece j b) h.2.1 l).val
-        (germHol k e he p, halfPoint s hs)) := by
+        (germHol k e he p, halfSpacePoint s hs)) := by
   rw [E.boundedModelHostPoint_collar h l _ _ hs hs1 hδ]
 
 theorem boundedSolidHolonomy_meridian (k e : ℤ) (he : e = 1 ∨ e = -1) (a : Circle) :
@@ -169,4 +165,4 @@ theorem boundedSolidHolonomy_canonical (p : Torus) :
   rw [germHol_apply]
   simp
 
-end GC.Seifert.ElementaryPresentation
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation

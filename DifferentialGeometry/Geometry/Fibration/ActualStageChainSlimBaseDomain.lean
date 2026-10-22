@@ -1,32 +1,12 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainZeroBaseDomains
 
-/-!
-# ZSP04: `D₃ = K₃ ∩ C₃` is a compact smooth one-dimensional domain (arcs and loops)
-
-Lane C14-ZSP35d. Blueprint `master207B.tex`, ZSP04 (B:6541–6544: "`D₃` is a compact one-manifold
-with boundary"; B:6577–6582: "no isolated endpoint or double boundary constraint occurs"), on the
-closed slim atlas of G10 and the shared kernel of lane B-BCF134 (half charts, `HalfChart_BCF`,
-`exists_smoothCompactOneDomain_BCF`).
-
-* generic: `halfChartRestrict_ZSP35` (a half chart of `T` restricted by an open `O` with
-  `O ∩ Bs ⊆ A` is a half chart of `T ∩ A`); `exists_sign_halfline_ZSP35` (a `C¹` function with a
-  simple zero is, after a sign `σ = ±1`, nonnegative exactly on a half line near the zero).
-* `Gaf02ChainEJA.exists_face_halfChart_ZSP35`: at a face point `y ∈ F₃ ∩ int_{Bs} T` the set
-  `T ∩ C₃` has a half chart (read through the simple zero of the descended `b_k`).
-* `Gaf02ChainEJA.zsp04_D3_ZSP35` (final family): compact smooth one-dimensional domains
-  `K₃, D₃ ⊆ Bs` (finitely many smooth regular arcs and loops each) with `D₃ = K₃ ∩ C₃`, (SK)
-  (slab image and `F₃` in `int K₃`), `∂K₃ ∩ F₃ = ∅`, and `∂D₃ = (∂K₃ ∩ int C₃) ⊔ (int K₃ ∩ F₃)`.
-
-Consumer: `zsp04_D3_C14Z_ZSP35`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -46,8 +26,6 @@ section Generic
 
 variable {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
 
-/-- **Restricting a half chart**: a half chart `d` of `T`, cut down by an open `Oc` with
-`Oc ∩ Bs ⊆ A`, is a half chart of `T ∩ A` (open set `d.O ∩ Oc`). -/
 def halfChartRestrict_ZSP35 {Bs T A : Set H}
     (d : DifferentialGeometry.Topology.HalfChart_BCF Bs T) {Oc : Set H} (hOc : IsOpen Oc)
     (hOcA : Oc ∩ Bs ⊆ A) : DifferentialGeometry.Topology.HalfChart_BCF Bs (T ∩ A) :=
@@ -77,9 +55,6 @@ theorem halfChartRestrict_O_ZSP35 {Bs T A : Set H}
 
 end Generic
 
-/-- **A simple zero is a sign change onto a half line**: if `g` is `C¹` on an open `U ∋ t₀`,
-`g t₀ = 0` and `g'(t₀) ≠ 0`, there are `σ = ±1` and `δ > 0` with `(t₀ − δ, t₀ + δ) ⊆ U` and, for
-`|t| < δ`, `g(t₀ + σt) ≥ 0 ⟺ t ≥ 0`. -/
 theorem exists_sign_halfline_ZSP35 {g : ℝ → ℝ} {t₀ : ℝ} {U : Set ℝ} (hU : IsOpen U)
     (ht₀ : t₀ ∈ U) (hg : ContDiffOn ℝ 1 g U) (h0 : g t₀ = 0) (hne : deriv g t₀ ≠ 0) :
     ∃ σ δ : ℝ, σ * σ = 1 ∧ 0 < δ ∧ Ioo (t₀ - δ) (t₀ + δ) ⊆ U ∧
@@ -87,7 +62,7 @@ theorem exists_sign_halfline_ZSP35 {g : ℝ → ℝ} {t₀ : ℝ} {U : Set ℝ} 
   have hdc : ContinuousOn (deriv g) U := hg.continuousOn_deriv_of_isOpen hU le_rfl
   have hgc : ContinuousOn g U := hg.continuousOn
   rcases lt_or_gt_of_ne hne with hneg | hpos
-  · -- negative derivative: `σ = -1`
+  ·
     have hset : U ∩ deriv g ⁻¹' Iio 0 ∈ 𝓝 t₀ :=
       (hdc.isOpen_inter_preimage hU isOpen_Iio).mem_nhds ⟨ht₀, hneg⟩
     obtain ⟨δ, hδ, hball⟩ := Metric.mem_nhds_iff.mp hset
@@ -140,9 +115,6 @@ variable {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3} {cadj : ℝ}
   {P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
     T V vs ζ Λz oM}
 
-/-- **A half chart of `T ∩ C₃` at a face point** (B:6577–6582): if `y ∈ F₃` lies in the relative
-interior of `T ⊆ Bs`, then `T ∩ C₃` has a half chart whose open set contains `y` (the slim chart
-read with the sign of the descended `b_k`'s derivative). -/
 theorem exists_face_halfChart_ZSP35
     (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
     (hεr : εr < 1 / 2) {Tb : Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))}
@@ -162,7 +134,6 @@ theorem exists_face_halfChart_ZSP35
   set t₀ := C.toChain.gaf07SlimCoord_GAFC i q with ht₀
   have hψq : C.slimParam_ZSP35 i t₀ = C.slimMap_ZSP35 q := (hloc q hY).2
   have hψs := (C.slimParam_spec_ZSP35 i).1
-  -- the open parameter set where everything is defined and smooth
   set U : Set ℝ := C.slimAtlas_ZSP35.dom i ∩ C.slimParam_ZSP35 i ⁻¹'
     (G ∩ OT ∩ N ∩ {w | (w (.inr (.inr (.inr (.inl k))))).snd ≠ 0}) with hU
   have hvopen : IsOpen {w : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) |
@@ -193,7 +164,6 @@ theorem exists_face_halfChart_ZSP35
     rw [hψq] at this
     exact this.1
   have ht₀U : t₀ ∈ U := ⟨hdom, by rw [mem_preimage, hψq]; exact ⟨⟨⟨hqG, hyOT⟩, hqN⟩, hvq⟩⟩
-  -- the descended function is smooth on `U`
   have hsm : ContDiffOn ℝ 1 (fun t => zspBaseFun_ZSP35
       P.toLocalChartPacketsC14D.toLocalChartPacketsC14 k (C.slimParam_ZSP35 i t)) U := by
     intro t ht
@@ -264,10 +234,6 @@ theorem exists_face_halfChart_ZSP35
     rw [← hψq, hc]
     exact ⟨by linarith only [hδ'], by linarith only [hδ']⟩
 
-/-- **ZSP04: `K₃` and `D₃ = K₃ ∩ C₃` as compact smooth one-dimensional domains** (B:6531–6582,
-D74-9): there are `K₃, D₃ : SmoothCompactOneDomain_BCF Bs` (finitely many smooth regular arcs and
-loops each) with `D₃ = K₃ ∩ C₃`, (SK) `f(⋃ slabs) ∪ F₃ ⊆ int_{Bs} K₃`, `∂K₃ ∩ F₃ = ∅`, `D₃`
-regular, and `∂D₃ = (∂K₃ ∩ int C₃) ⊔ (int K₃ ∩ F₃)` (`F₃ = ∂C₃`). -/
 theorem zsp04_D3_ZSP35
     (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
     (hεr : εr < 1 / 2) :
@@ -299,13 +265,11 @@ theorem zsp04_D3_ZSP35
       (union_subset C.slimSlabImage_subset_slimBs_ZSP35 hFB) hFfin
       (C.zsp03_slim_regular_ZSP35 hεr) (hfront.trans subset_union_right)
   set Tb := ⋃ r, C.slimAtlas_ZSP35.param (c' r) '' Icc (a r) (b' r) with hTb
-  -- half charts of `K₃ = Tb`
   have hch : ∀ y : Tb, ∃ d : DifferentialGeometry.Topology.HalfChart_BCF C.slimBs_ZSP35 Tb,
       (y : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) ∈ d.O := fun y =>
     C.slimAtlas_ZSP35.exists_halfChart_of_cover_BCF (fun r => ⟨(hab r).1, (hab r).2.1⟩) hgen y.2
   choose ch hch using hch
   obtain ⟨K₃, hK₃⟩ := DifferentialGeometry.Topology.exists_smoothCompactOneDomain_BCF ⟨ch, hch⟩ hcpt
-  -- `∂Tb ∩ F₃ = ∅`
   have hKF : Disjoint (Tb \ Subtype.val '' interior (Subtype.val ⁻¹' Tb : Set C.slimBs_ZSP35))
       C.slimFacePoints_ZSP35 := by
     rw [Set.disjoint_left]
@@ -322,7 +286,6 @@ theorem zsp04_D3_ZSP35
       rcases hend with rfl | rfl
       · exact (hab r).2.2.1 hyF
       · exact (hab r).2.2.2 hyF
-  -- half charts of `D₃ = Tb ∩ C₃`
   have hch' : ∀ y : ↥(Tb ∩ C.slimC3_ZSP35),
       ∃ d : DifferentialGeometry.Topology.HalfChart_BCF C.slimBs_ZSP35 (Tb ∩ C.slimC3_ZSP35),
         (y : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) ∈ d.O := by
@@ -352,9 +315,6 @@ theorem zsp04_D3_ZSP35
 
 end Gaf02ChainEJA
 
-/-- **Consumer: `D₃` on the final family** — compact smooth one-dimensional domains `K₃ ⊇ D₃`
-(arcs and loops) with `D₃ = K₃ ∩ C₃`, the slab image in `int K₃`, and the boundary of `D₃` split
-into the free ends `∂K₃ ∩ int C₃` and the shared zero-face points `int K₃ ∩ F₃`. -/
 theorem zsp04_D3_C14Z_ZSP35 {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3} {cadj : ℝ}
     {P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM}

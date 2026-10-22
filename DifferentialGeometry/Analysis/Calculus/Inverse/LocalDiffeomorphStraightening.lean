@@ -213,5 +213,4 @@ theorem exists_diffeomorph_eq_endpoint_germs
   rw [D.continuous.continuousOn.image_Icc_of_monotoneOn hab.le (hm.monotone.monotoneOn _),
     hg₀.self_of_nhds.trans hfa, hg₁.self_of_nhds.trans hfb]
 
-
 end DifferentialGeometry.Analysis

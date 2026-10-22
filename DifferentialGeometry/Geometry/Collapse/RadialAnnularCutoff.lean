@@ -3,21 +3,6 @@ import DifferentialGeometry.Geometry.Operator.Gradient.Basic
 import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
 import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
 
-/-!
-# LC31: the compact annular cutoff of a radial function (unconditional tier)
-
-Blueprint 207A, LC31 (`thm:collapse-eventual-radial-cutoff`, A:21294–21348). Given a radial
-function `η` with the LC30 output properties used by the blueprint's second paragraph (continuous,
-smooth on an open set containing `η⁻¹[1/5, 9/10]`, `|η - d_p| < e`, `‖∇η‖ ≤ 1 + ε` on that
-band), the composition `ζ = Φ ∘ η` with the scalar cutoff `Φ` of `AnnularCutoff.lean` is globally
-smooth, valued in `[0, 1]`, equal to one where `3/10 ≤ η ≤ 4/5`, supported in
-`{1/5 - e < d_p < 9/10 + e}` (compactly, on a proper space), and `‖∇ζ‖ ≤ L_Φ (1 + ε)`.
-
-The eventual choice of the scale `r_p^0` and the curvature transfer of LC31's first paragraph need
-the standing sequence (LC24); the radial function itself needs LC28 through LC30. This file is the
-part that is independent of both.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -32,9 +17,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-/-- LC31, unconditional tier: `ζ = Φ ∘ η` is smooth, `[0,1]`-valued, one on
-`η⁻¹[3/10, 4/5]`, topologically supported in `{1/5 - e < d_p < 9/10 + e}`, and
-`‖∇ζ‖_g ≤ L (1 + ε)` everywhere, where `L` bounds `|Φ'|`. -/
 theorem annularCutoff_comp_radial {φ : ℝ → ℝ} (hφ : ContDiff ℝ ∞ φ)
     (hrange : ∀ t, φ t ∈ Icc (0 : ℝ) 1) (hone : ∀ t, t ≤ 0 → φ t = 1)
     (hzero : ∀ t, 1 ≤ t → φ t = 0) (g : SmoothRiemannianMetric I M) (p : M) {η : M → ℝ}
@@ -53,7 +35,6 @@ theorem annularCutoff_comp_radial {φ : ℝ → ℝ} (hφ : ContDiff ℝ ∞ φ)
       (gradFun g (fun x => annularCutoff φ (η x)) q)) ≤ L * (1 + ε) := by
   have hΦ := annularCutoff_contDiff hφ
   have hclosed : IsClosed (η ⁻¹' Icc (1 / 5 : ℝ) (9 / 10)) := isClosed_Icc.preimage hηc
-  -- off the band, `ζ` vanishes on a neighbourhood
   have hlocal (x : M) (hx : η x ∉ Icc (1 / 5 : ℝ) (9 / 10)) :
       (fun y => annularCutoff φ (η y)) =ᶠ[𝓝 x] fun _ => (0 : ℝ) := by
     filter_upwards [hclosed.isOpen_compl.mem_nhds hx] with y hy
@@ -90,7 +71,6 @@ theorem annularCutoff_comp_radial {φ : ℝ → ℝ} (hφ : ContDiff ℝ ∞ φ)
       simp only [map_zero, Real.sqrt_zero]
       positivity
 
-/-- LC31: on a proper space the cutoff `ζ = Φ ∘ η` has compact support. -/
 theorem hasCompactSupport_annularCutoff_comp_radial [ProperSpace M] {φ : ℝ → ℝ}
     (hzero : ∀ t, 1 ≤ t → φ t = 0) (p : M) {η : M → ℝ} {e : ℝ}
     (hclose : ∀ x, |η x - dist x p| < e) :

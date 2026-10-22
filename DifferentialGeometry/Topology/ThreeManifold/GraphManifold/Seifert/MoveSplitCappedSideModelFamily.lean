@@ -1,20 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSideModelNested
 
-/-!
-# The nested circle family of a capped side
-
-Lane N2d, side model, step 3 (the explicit family). In the host chart `w = hostInv l z` of the
-seam circle `l`, the solid torus of `V` is the annulus `vRadius l 3 ≤ |w| ≤ vRadius l 0` swept by
-the meridian discs (`vRadius l ρ = hostRadius l (2 (ρ - 3) / 3)` for `ρ ≥ 2`, compactified to a
-finite outer radius: `(21 - ρ) / 6` for `l = 0`, `6 / ρ` blended into `7 - ρ` for `l = 1, 2`).
-The side `t` of the split sphere is parametrized by the circles `sideFamily l t ρ`: for
-`ρ ≤ 2` the circles `|w| = vRadius l (2 ρ)` about `0`, for `ρ ≥ 5/2` the images under `hostInv l`
-of the collar circles of `sidePort l t` at collar depth `2 (3 - ρ) / 3`, parametrized through the
-angle `ū`, and a smooth interpolation of centres, radii, rotations and real Blaschke factors in
-between. The family is strictly nested on `[0, 3]` and the radii, centres, Blaschke parameters
-are smooth on `(1, 4)`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -22,9 +7,9 @@ open Set Function Metric Filter
 open DifferentialGeometry DifferentialGeometry.Topology
 open scoped Manifold ContDiff Topology
 
-namespace GC.Seifert.SplitTube
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.SplitTube
 
-open GC.GraphManifold
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 def vBlend (ρ : ℝ) : ℝ := Real.smoothTransition (ρ - 1)
 
@@ -902,4 +887,4 @@ theorem sideData_point_collar (l : Fin 3) (t : Bool) {u : Circle} {ρ : ℝ} (h 
 
 end Data
 
-end GC.Seifert.SplitTube
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.SplitTube

@@ -1,22 +1,12 @@
 import DifferentialGeometry.Geometry.Fibration.FoundationBufferedCutoffs
 
-/-!
-# Consumer of FC30: the cutoff value moves by a fixed amount between `𝓔⁰` and the stage input
-
-`fc30_stage_shift_FCF`: on the final closed family, for stage inputs `f₁` (edge stage) and `f₂`
-(slim stage) quantitatively close to `𝓔⁰` (CFS31's contract), the cutoffs `ψ₂`, `ψ₃` change by at
-most `b_cut · (4κ/5)` between `𝓔⁰ p` and `f_j p` — the mean value inequality along the segment
-`[𝓔⁰ p, f_j p]`, fed by FC30's open smoothness domain and its derivative bound `b_cut/ρ(p)` on the
-whole segment (`fc30_row_FCF`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -39,7 +29,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3}
 
-/-- A mean value bound along a segment from a pointwise derivative bound on the segment. -/
 theorem norm_sub_le_of_segment_fderiv_le_FCF {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] {ψ : F → ℝ} {a z : F} {C : ℝ}
     (hd : ∀ t ∈ Icc (0 : ℝ) 1, DifferentiableAt ℝ ψ ((1 - t) • a + t • z))
@@ -56,9 +45,6 @@ theorem norm_sub_le_of_segment_fderiv_le_FCF {F : Type*} [NormedAddCommGroup F]
     obtain ⟨t, ht, rfl⟩ := hx
     exact hb t ht
 
-/-- **Consumer of FC30**: for stage inputs `f₁`, `f₂` with CFS31's contract (edge resp. slim), the
-cutoff values satisfy `|ψ₂(f₁ p) − ψ₂(𝓔⁰ p)| ≤ b_cut · 4κ/5` and `|ψ₃(f₂ p) − ψ₃(𝓔⁰ p)| ≤
-b_cut · 4κ/5` at every point (mean value inequality along `[𝓔⁰ p, f_j p]`). -/
 theorem fc30_stage_shift_FCF
     (P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM)

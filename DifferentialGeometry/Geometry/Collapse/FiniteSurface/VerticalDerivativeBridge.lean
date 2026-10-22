@@ -3,25 +3,6 @@ import DifferentialGeometry.Geometry.Collapse.EdgeModelDirectionTransfer
 import DifferentialGeometry.Geometry.Comparison.AdaptedStabilityRiemannian
 import DifferentialGeometry.Geometry.Collapse.EdgeTangentialPinning
 
-/-!
-# LFR18 → LFR20 step 2 / (LFR28.3): the vertical derivative of a rank-one coordinate
-
-Blueprint LFR20 step 2 (master207A:26437–26457) and (LFR28.3) (A:27338–27349); statement frozen by
-lane F8-NEW2 (sheet-F8-NEW2.md §3). For LFR14-shaped data, a metric product structure `Φ`, the
-vertical field `V` of LFR18 (`hVdir`, `hVcont`), source coordinates `η i` that are globally
-`(1 + σ)`-Lipschitz and satisfy LFR19's all-direction estimate (LFR19.1) against coordinates `U i`
-with `U i ∘ j i → t` uniformly on compact sets:
-
-* `eventually_one_sub_lt_mvfderiv_vertical` (**bridge**): `D(η_i ∘ j_i)(V) > 1 - σ - ε` eventually,
-  uniformly on `C`.
-
-Route, by contradiction: along a bad sequence choose ANY source minimizing direction `w_k` to the
-shifted point; LC50′ (compact endpoint) makes `d j⁻¹ w_k → V`, hence `|d j (V - d j⁻¹ w_k)|_{g} → 0`
-(`tendsto_pullback_inner_of_tendsto`); the Lipschitz bound turns this into
-`Dη(d j V) ≥ Dη(w_k) - o(1)`, LFR19.1 gives `Dη(w_k) > Q_k - σ`, and the quotient `Q_k → 1` by the
-uniform coordinate convergence and the distortion clause.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -64,8 +45,6 @@ private theorem abs_mvfderiv_le_of_lipschitzWith_aux (g : SmoothRiemannianMetric
 
 end Bundle
 
-/-- **Lipschitz functions have bounded differentials** (T0's convention: the smooth metric carries
-the distance of `M'`, no bundle instances): `|df(X)| ≤ L |X|_g`. -/
 theorem abs_mvfderiv_le_of_lipschitzWith_riemannianEDistOf (g : SmoothRiemannianMetric I M')
     (hmetric : ∀ a b : M', riemannianEDistOf g a b = ENNReal.ofReal (dist a b)) {f : M' → ℝ} {L : ℝ}
     (hL : 0 ≤ L) (hf : LipschitzWith (Real.toNNReal L) f) {z : M'}
@@ -91,10 +70,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M' : Type*} [MetricSpace M'] [ChartedSpace H M'] [IsManifold I ∞ M'] [CompleteSpace M']
 
 omit [IsManifold I ∞ N] in
-/-- **Per-index comparison.** For a partial diffeomorphism `j : N → M'` (order `≥ 1`), a
-`L`-Lipschitz function `f` on `M'` (differentiable at `j z`), a vector `a ∈ T_z N` and any
-`w ∈ T_{j z} M'` with inverse lift `u = d j⁻¹ w`:
-`df(w) - L |d j (a - u)|_g ≤ d(f ∘ j)(a)`. -/
 theorem sub_le_mvfderiv_comp_of_lipschitzWith (g : SmoothRiemannianMetric I M')
     (hmetric : ∀ a b : M', riemannianEDistOf g a b = ENNReal.ofReal (dist a b))
     {K : ℕ} (hK : 1 ≤ K) (j : PartialDiffeomorph I I N M' K) {z : N} (hz : z ∈ j.source)
@@ -123,7 +98,6 @@ theorem sub_le_mvfderiv_comp_of_lipschitzWith (g : SmoothRiemannianMetric I M')
 
 end PerIndex
 
-/-- Uniform convergence on `s` gives convergence along sequences in `s` and indices `σ k → ∞`. -/
 theorem tendsto_sub_of_tendstoUniformlyOn {α : Type*} {F : ℕ → α → ℝ} {f : α → ℝ} {s : Set α}
     (hF : TendstoUniformlyOn F f atTop s) {σ : ℕ → ℕ} (hσ : Tendsto σ atTop atTop) {z : ℕ → α}
     (hz : ∀ k, z k ∈ s) : Tendsto (fun k => F (σ k) (z k) - f (z k)) atTop (𝓝 0) := by
@@ -144,9 +118,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : ℕ → Type*} [∀ i, MetricSpace (M i)] [∀ i, ChartedSpace H (M i)]
   [∀ i, IsManifold I ∞ (M i)]
 
-/-- **Uniform metric comparison on compact sets.** For LFR14-shaped data (exhaustion and `C⁰`
-convergence of the pulled-back chart coefficients), eventually `|d j_i X|²_{g_i} ≤ (1 + ε) |X|²_G`
-for all `x ∈ C` and `X ∈ T_x N`. -/
 theorem eventually_pullback_inner_le_of_isCompact {r : ℕ∞} (hr : 1 ≤ r)
     (G : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : N → Type _))
     (g : ∀ i, SmoothRiemannianMetric I (M i)) {K : ℕ} (hK : 1 ≤ K)
@@ -223,10 +194,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [∀ i, IsManifold I ∞ (M i)]
   [ProperSpace N] [RiemannianBundle (fun x : N => TangentSpace I x)] [IsRiemannianManifold I N]
 
-/-- **LFR18 → LFR20 step 2 / (LFR28.3) bridge.** LFR18's vertical field `V` (`hVdir`, `hVcont`), source
-coordinates `η i` that are globally `(1 + σ)`-Lipschitz, differentiable along `j i (C)` and satisfy
-LFR19's all-direction estimate (LFR19.1) against coordinates `U i` with `U i ∘ j i → t` uniformly on
-compact sets give `D(η_i ∘ j_i)(V) ≥ 1 - σ - o(1)` uniformly on `C`. -/
 theorem eventually_one_sub_lt_mvfderiv_vertical [∀ i, CompleteSpace (M i)]
     {r : ℕ∞} (hr : 2 ≤ r)
     (G : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : N → Type _))
@@ -310,7 +277,6 @@ theorem eventually_one_sub_lt_mvfderiv_vertical [∀ i, CompleteSpace (M i)]
   have hψφ : StrictMono (fun k => ψ (φ k)) := hψ.comp hφ
   have hT3 := tendsto_pullback_inner_of_tendsto hr1 G g hK1 j hexh hconv hψφ.tendsto_atTop hd hd
   simp only [sub_self, map_zero] at hT3
-  -- the quotient tends to one
   have hshC : IsCompact (sh '' C) := hC.image hshc
   obtain ⟨R, hR⟩ := (hC.union hshC).isBounded.subset_ball q
   have hU1 := tendsto_sub_of_tendstoUniformlyOn (hU C hC) hψφ.tendsto_atTop
@@ -340,7 +306,6 @@ theorem eventually_one_sub_lt_mvfderiv_vertical [∀ i, CompleteSpace (M i)]
     rwa [hdsh, ← Real.dist_eq] at h
   have hQ := hnum.div hden hℓ.ne'
   rw [div_self hℓ.ne'] at hQ
-  -- the error term
   have hE := ((Real.continuous_sqrt.tendsto 0).comp hT3).const_mul (1 + σ)
   rw [Real.sqrt_zero, mul_zero] at hE
   have hlimL := (hQ.sub_const σ).sub hE
@@ -359,10 +324,6 @@ theorem eventually_one_sub_lt_mvfderiv_vertical [∀ i, CompleteSpace (M i)]
     exact sub_le_sub (by linarith [h19k.1]) (le_of_eq rfl)
   linarith
 
-/-- **(LFR20.1) and (LFR28.3) in norm form.** Under the hypotheses of the bridge, the differential of
-`f_i = η_i ∘ j_i` is close to the covector `dt = G(V, ·)` of the vertical field:
-`‖d f_i − dt‖_G ≤ √(4σ + σ²) + ε` eventually, uniformly on `C` (polarization with the Riesz vector
-of `d f_i` in `(T_x N, G)`; a bound, not convergence to zero, for fixed `σ`). -/
 theorem eventually_abs_mvfderiv_sub_inner_vertical_le [∀ i, CompleteSpace (M i)]
     {r : ℕ∞} (hr : 2 ≤ r)
     (G : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : N → Type _))
@@ -418,7 +379,6 @@ theorem eventually_abs_mvfderiv_sub_inner_vertical_le [∀ i, CompleteSpace (M i
     exact (ENNReal.ofReal_eq_ofReal_iff (norm_nonneg _) (Real.sqrt_nonneg _)).mp h
   have hGnn : ∀ Y : TangentSpace I x, 0 ≤ G.inner x Y Y := fun Y =>
     DifferentialGeometry.Geometry.Collapse.finite_inner_self_nonneg G x Y
-  -- the differential is bounded by `1 + σ + δ`
   have hVunit : G.inner x (V x) (V x) = 1 := by
     have h : V x ∈ G.finiteMinimizingDirectionsTo
         {Φ.symm (WithLp.toLp 2 ((Φ x).fst + ℓ, (Φ x).snd))} x := by
@@ -452,7 +412,6 @@ theorem eventually_abs_mvfderiv_sub_inner_vertical_le [∀ i, CompleteSpace (M i
       _ = (1 + σ + δ) * Real.sqrt (G.inner x Y Y) := by
           rw [hρ]
           field_simp
-  -- the bundle inner product of `T_x N` is `G`
   have hinner : ∀ Y Z : TangentSpace I x, inner ℝ Y Z = G.inner x Y Z := fun Y Z => by
     rw [real_inner_eq_norm_add_mul_self_sub_norm_mul_self_sub_norm_mul_self_div_two, hnorm, hnorm,
       hnorm, Real.mul_self_sqrt (hGnn _), Real.mul_self_sqrt (hGnn _), Real.mul_self_sqrt (hGnn _),
@@ -491,7 +450,6 @@ theorem eventually_abs_mvfderiv_sub_inner_vertical_le [∀ i, CompleteSpace (M i
   rw [hdiff, ← hnorm]
   calc |inner ℝ (A - V x) X| ≤ ‖A - V x‖ * ‖X‖ := abs_real_inner_le_norm _ _
     _ ≤ (Real.sqrt (4 * σ + σ ^ 2) + ε) * ‖X‖ := mul_le_mul_of_nonneg_right hsqrt (norm_nonneg _)
-
 
 end Bridge
 

@@ -6,9 +6,7 @@ import Mathlib.Topology.VectorBundle.Riemannian
 import Mathlib.Topology.Order.Compact
 import Mathlib.Topology.Separation.Basic
 
-
 noncomputable section
-
 
 open Bundle Set IsManifold ContinuousLinearMap Filter
 open scoped Manifold Topology Bundle ContDiff BigOperators

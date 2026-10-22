@@ -2,26 +2,16 @@ import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorN
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.RmNormFromEigenvalues
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.PinchingDatum
 
-/-!
-# CH12-O22 G2 (b3): Hamilton–Ivey pinching and a scalar upper bound control `|Rm|`
-
-Pointwise and at metric level (KL Sub86.3, step "HI ⇒ |Rm|"): in dimension three the scalar
-curvature is twice the sum of the ordered sectional curvatures (the curvature operator
-eigenvalues `k₀ ≥ k₁ ≥ k₂`); a lower bound `k₂ ≥ -L` and `R ≤ Rb` give `|kᵢ| ≤ Rb/2 + 2L`, hence
-`|Rm| ≤ 2√3 (Rb/2 + 2L)`.  With an admissible pinching function `Phi` and `R ≤ M`, `M ≥ 1`, one
-has `Phi R ≤ Phi M ≤ Phi 1 · M`, so `|Rm| ≤ √3 (1 + 4 Phi 1) M`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Curvature.DimensionThree
-  DifferentialGeometry.Tensor0SBundle DifferentialGeometry.PDE.RicciFlow
-  DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+  DifferentialGeometry.Tensor0SBundle DifferentialGeometry.RicciFlow
+  DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [CompleteSpace E]
@@ -29,7 +19,6 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [IsManifold I 1 M] [IsManifold I 2 M] [IsManifold I 3 M] [T2Space M]
 
-/-- Metric-level form of `R = 2 Σ kᵢ` (ordered sectional curvatures in an orthonormal basis). -/
 theorem metricScalarAt_eq_two_mul_sum_orderedSectional_O22
     (g : SmoothRiemannianMetric I M) (x : M)
     (basis : Module.Basis (Fin 3) ℝ (TangentSpace I x))
@@ -43,7 +32,6 @@ theorem metricScalarAt_eq_two_mul_sum_orderedSectional_O22
     ← curvatureOperatorMatrixAt_trace_eq_sectionalSum,
     curvatureOperatorMatrixAt_trace_eq_sum_orderedSectionalCurvaturesAt]
 
-/-- (b3), linear form: curvature operator `≥ -L` and `R ≤ Rb` give `|Rm| ≤ 2√3 (Rb/2 + 2L)`. -/
 theorem sqrt_normSq_le_of_lowerBound_O22
     (g : SmoothRiemannianMetric I M) (x : M)
     (hdim : Module.finrank ℝ (TangentSpace I x) = 3) {L Rb : ℝ} (hL : 0 ≤ L) (hRb : 0 ≤ Rb)
@@ -69,8 +57,6 @@ theorem sqrt_normSq_le_of_lowerBound_O22
     constructor <;> linarith
   exact sqrt_normSq0S_le_of_abs_orderedSectionalCurvaturesAt_le (I := I) g x basis horth A hub
 
-/-- (b3), pinching form: admissible `Phi`, curvature operator `≥ -Phi R`, `R ≤ M`, `1 ≤ M`
-give `|Rm| ≤ √3 (1 + 4 Phi 1) M`. -/
 theorem sqrt_normSq_le_of_pinching_O22 {Phi : ℝ → ℝ}
     (hPhi : Perelman.AdmissiblePinchingFunction Phi)
     (g : SmoothRiemannianMetric I M) (x : M)
@@ -101,4 +87,4 @@ theorem sqrt_normSq_le_of_pinching_O22 {Phi : ℝ → ℝ}
       ≤ 2 * Real.sqrt 3 * (Mb / 2 + 2 * (Phi 1 * Mb)) := h
     _ = Real.sqrt 3 * (1 + 4 * Phi 1) * Mb := by ring
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

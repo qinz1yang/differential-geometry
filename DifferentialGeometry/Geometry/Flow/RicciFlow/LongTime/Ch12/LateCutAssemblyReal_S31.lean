@@ -5,24 +5,22 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.CutMetricMain_
 set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Curvature
-open GC.Endpoint GC.GraphManifold DifferentialGeometry.Geometry.Hyperbolic Set
-open GC.Topology GC.LongTime
+open DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Geometry.Hyperbolic Set
+open DifferentialGeometry.Topology DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff ENNReal
 universe u
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem ceil_le_time_S31 {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+theorem ceil_le_time_S31 {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     {K : ℕ} (B : BufferedPersistentCores F K) (slices : ℕ → RegularSlice F.observation)
     (htimes : ∀ j : ℕ, (j : ℝ) < (slices j).time) (j : ℕ) (hj : ⌈B.start⌉₊ ≤ j) :
     B.start ≤ (slices j).time :=
   ((Nat.le_ceil B.start).trans (by exact_mod_cast hj)).trans (htimes j).le
 
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
-
-/-- Transport of a family of decompositions of the components along an equality of stages. -/
 def transportDec_S31 {P' Q : OrientedThreeStage.{u}} (h : P' = Q)
     (G : ∀ C : ConnectedComponents P'.Carrier,
       TorusDecomposition (P'.toClosedOrientedManifold.component C)) :
@@ -30,8 +28,6 @@ def transportDec_S31 {P' Q : OrientedThreeStage.{u}} (h : P' = Q)
   Eq.rec (motive := fun Q _ => ∀ C : ConnectedComponents Q.Carrier,
     TorusDecomposition (Q.toClosedOrientedManifold.component C)) G h
 
-/-- The real cut of every slice (the `S28` cut of the late slices transported to `(slices j).stage`;
-the empty-family cut for early `j`). -/
 def realDec_S31 {K : ℕ} (B : BufferedPersistentCores F (K + 4))
     (base : ∀ i : Fin B.count, HyperbolicTruncation (B.model i)) (level : ℕ → ℝ)
     (two_le : ∀ j, 2 ≤ level j) (slices : ℕ → RegularSlice F.observation)
@@ -49,8 +45,6 @@ def realDec_S31 {K : ℕ} (B : BufferedPersistentCores F (K + 4))
   else fun C => (cutAlongTori_C2a_S12 ((slices j).stage.toClosedOrientedManifold.component C)
     (emptyFamily_S24 _)).choose
 
-
-/-- Early/late equation: for late `j` the real cut is the transported `sliceDec_S28`. -/
 theorem realDec_eq_S31 {K : ℕ} (B : BufferedPersistentCores F (K + 4))
     (base : ∀ i : Fin B.count, HyperbolicTruncation (B.model i)) (level : ℕ → ℝ)
     (two_le : ∀ j, 2 ≤ level j) (slices : ℕ → RegularSlice F.observation)
@@ -66,8 +60,6 @@ theorem realDec_eq_S31 {K : ℕ} (B : BufferedPersistentCores F (K + 4))
   unfold realDec_S31
   simp only [hj, ↓reduceDIte]
 
-/-- Stage-transported port/seam equation for a decomposition family equal to the transported real
-cut (the `subst` pattern of `sliceDecomp_S24`). -/
 theorem sliceDecompReal_S31 {K : ℕ} {cores : PersistentHyperbolicCores F K} {t : ℝ}
     (D : TruncatedCutData_IF4 cores t) (ht : cores.start ≤ t) (Q : OrientedThreeStage.{u})
     (h : postStage F.observation t = Q)
@@ -84,7 +76,6 @@ theorem sliceDecompReal_S31 {K : ℕ} {cores : PersistentHyperbolicCores F K} {t
   obtain ⟨port, hport⟩ := sliceTorusDecomposition_S31 D ht
   exact ⟨port, fun C b x => (hport C b x).symm⟩
 
-/-- The domain condition of S28 for the truncation data of a buffered family. -/
 theorem hdom_ofBuffered_S31 {K : ℕ} (B : BufferedPersistentCores F (K + 4))
     (base : ∀ i : Fin B.count, HyperbolicTruncation (B.model i)) (level : ℕ → ℝ)
     (two_le : ∀ j, 2 ≤ level j) (slices : ℕ → RegularSlice F.observation)
@@ -104,8 +95,6 @@ theorem hdom_ofBuffered_S31 {K : ℕ} (B : BufferedPersistentCores F (K + 4))
   (hcore j hj i).trans (B.toCores.advertised_ball i (slices j).time
     (ceil_le_time_S31 B slices htimes j hj))
 
-/-- The block dichotomy of the real cut, on the slice stage `Q` (after `subst`: the post-stage
-statement `block_core_or_complement_S31`). -/
 theorem realBlock_dichotomy_S31 {K : ℕ} {cores : PersistentHyperbolicCores F K} {t : ℝ}
     (D : TruncatedCutData_IF4 cores t) (ht : cores.start ≤ t)
     (hdom : ∀ i, range (D.truncation i).inclusion ⊆ (cores.domain i t : Set (cores.model i).Carrier))
@@ -143,12 +132,8 @@ theorem realBlock_dichotomy_S31 {K : ℕ} {cores : PersistentHyperbolicCores F K
       exact h1.symm.trans h2
   · exact Or.inr ⟨c, hd⟩
 
-/-- **A09 assembly on the real cut (S31).**  Conclusion verbatim `exists_late_cut_family`.  No `hmetric`
-(the metric is `cutMetric_S25`), no core-block hypothesis (`block_core_or_complement_S31` +
-`hyperbolicAlternative_of_truncation_CX1`); only the thin side for the non-core blocks of the real cut
-`realDec_S31` is an input. -/
 theorem exists_late_cut_family_assembly_S31 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (K : ℕ) (_hK : lateDerivativeOrder ≤ K) (δ : ℝ → ℝ)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ) (_hK : lateDerivativeOrder ≤ K) (δ : ℝ → ℝ)
     (_hadm : hasAnalyticAdmissibility F δ)
     (_hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
     (slices : ℕ → RegularSlice F.observation)
@@ -165,7 +150,6 @@ theorem exists_late_cut_family_assembly_S31 {P : OrientedThreeStage.{u}} {g : P.
       Set.range (trunc_S24 B base level two_le j i).inclusion ⊆
         riemannianBallOf (B.model i).metric (B.model i).basepoint
           (B.accuracy (slices j).time)⁻¹)
-    -- thin side: the blocks of the real cut that avoid every core
     (thin : ∀ j (C : ConnectedComponents (slices j).stage.Carrier),
       Fin (realDec_S31 B base level two_le slices htimes hball j C).components.count → Prop)
     (hfin : ∀ j, ⌈B.start⌉₊ ≤ j → ∀ C i, thin j C i → ∀ p,
@@ -289,4 +273,4 @@ theorem exists_late_cut_family_assembly_S31 {P : OrientedThreeStage.{u}} {g : P.
             (realDec_S31 B base level two_le slices htimes hball j C) i)
           _ K w i (fun h => hnc h.2.2) e
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

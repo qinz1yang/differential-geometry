@@ -1,22 +1,6 @@
 import DifferentialGeometry.Geometry.Comparison.Volume.AllCentreSeedVolume
 import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusCircleMultiplicity
 
-/-!
-# CH12-O3, group 2: the local volume test from the `w`-volume test of a test ball
-
-`local_volume_of_volume_test_O3`: on a closed three-manifold, the test-ball hypotheses of the
-whole-ball target (`sec ≥ -r⁻²` on `B(p, r)` and `vol B(p, r) ≥ w r³`) give, for every centre
-`y ∈ B(p, r/8)`, exactly the local terminal volume premise of
-`exists_scalar_bound_at_distance_local_O3` at scale `ρ = r/8`:
-`∀ z, d(y, z) < r/8 → ∀ b ∈ (0, r/8], vol B(z, b) ≥ κ b³`, with `κ = κ(w)` chosen before the
-manifold and the radius.
-
-Proof: relative Bishop–Gromov at `p` (`localBishopGromov_cross_of_compact_three`) gives a seed
-`vol B(p, r/4) ≥ w₁ (r/4)³`; then the all-centre lemma `FILL910.A13_all_centre_volume_of_seed_explicit`
-(buffer `B(p, 3r/4)`), and the scale-free bounds `V_{-r⁻²}(b) ≥ ω₃ b³`,
-`V_{-r⁻²}(c r) = r³ V_{-1}(c)`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -25,14 +9,13 @@ open Set
 open DifferentialGeometry DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- The model volume `V_{-r⁻²}(c r) = r³ V_{-1}(c)`. -/
 theorem modelVolume_scale_O3 {r : ℝ} (hr : 0 < r) (c : ℝ) :
     modelVolume (-(r ^ 2)⁻¹) 3 (r * c) = r ^ 3 * modelVolume (-((1 : ℝ) ^ 2)) 3 c := by
   have h := modelVolume_neg_sq_scale 1 r c 3 zero_le_one hr (by norm_num)
@@ -45,8 +28,6 @@ theorem modelVolume_neg_one_pos_O3 {c : ℝ} (hc : 0 < c) :
   lt_of_lt_of_le (by have := euclideanUnitBallVolume_pos 3; positivity)
     (euclid_le_modelVolume_neg_sq_three_FXC1 zero_le_one hc.le)
 
-/-- **G2.** The `w`-volume test of a test ball supplies the local terminal volume premise of the
-local KL70.2 kernel at scale `r/8` about every centre of `B(p, r/8)`, with `κ = κ(w)`. -/
 theorem local_volume_of_volume_test_O3 (w : ℝ) (hw : 0 < w) :
     ∃ κ : ℝ, 0 < κ ∧
       ∀ (X : Type u) [TopologicalSpace X] [ChartedSpace ThreeSpace X]
@@ -70,7 +51,6 @@ theorem local_volume_of_volume_test_O3 (w : ℝ) (hw : 0 < w) :
   refine ⟨w₁ * euclideanUnitBallVolume 3 / (64 * V1 (1 / 2)), by positivity, ?_⟩
   intro X _ _ _ _ _ g p r hr hsec hvol y hy z hz b hb hbr
   have hΛ : (0 : ℝ) ≤ (r ^ 2)⁻¹ := by positivity
-  -- the seed `vol B(p, r/4) ≥ w₁ (r/4)³`
   have hcross := FILL910.localBishopGromov_cross_of_compact_three g p hΛ
     (by positivity : (0 : ℝ) < r / 4) (by linarith : r / 4 ≤ r) hsec
   have hVr4 : modelVolume (-(r ^ 2)⁻¹) 3 (r / 4) = r ^ 3 * V1 (1 / 4) := by
@@ -98,7 +78,6 @@ theorem local_volume_of_volume_test_O3 (w : ℝ) (hw : 0 < w) :
         _ = _ := rfl
     exact (ENNReal.mul_le_mul_iff_right (ENNReal.ofReal_pos.mpr (by positivity)).ne'
       ENNReal.ofReal_ne_top).mp hkey
-  -- all centres of `B̄(p, r/4)`
   obtain ⟨-, hall⟩ := FILL910.A13_all_centre_volume_of_seed_explicit.{u}
     (r₀ := r / 4) (w := w₁) (Λ := (r ^ 2)⁻¹) (R := r / 4) (a := b)
     (by positivity) hw₁pos hΛ le_rfl hb (by linarith)
@@ -117,7 +96,6 @@ theorem local_volume_of_volume_test_O3 (w : ℝ) (hw : 0 < w) :
       _ = ENNReal.ofReal (r / 4) := by
           rw [← ENNReal.ofReal_add (by positivity) (by positivity)]; ring_nf
   have hmain := hall X g p hseed hsec' z hzp
-  -- the constant is uniform in `b` and `r`
   have hVb : euclideanUnitBallVolume 3 * b ^ 3 ≤ modelVolume (-(r ^ 2)⁻¹) 3 b := by
     have h := euclid_le_modelVolume_neg_sq_three_FXC1 (q := 1 / r) (by positivity) hb.le
     have hq : (1 / r) ^ 2 = (r ^ 2)⁻¹ := by field_simp
@@ -146,4 +124,4 @@ theorem local_volume_of_volume_test_O3 (w : ℝ) (hw : 0 < w) :
   refine hfinal.trans (le_of_eq ?_)
   field_simp
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

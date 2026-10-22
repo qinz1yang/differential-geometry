@@ -2,22 +2,17 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.SphereC
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryOwnership
 import DifferentialGeometry.Topology.Manifold.ConnectedInterior
 
-/-!
-Actual sphere capping preserves the finite connected component cover. Each ball is assigned by its
-actual attaching sphere, and the resulting clopen pieces have connected intrinsic interiors.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Topology TopologicalSpace
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.MixedBoundaryCertificate
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.MixedBoundaryCertificate
 
 variable {C : CompactCarrier.{u}} (B : MixedBoundaryCertificate C) (D : C.Components)
 
@@ -273,4 +268,4 @@ theorem exists_sphereCapComponents :
   ⟨B.sphereCapComponents D, rfl, B.sphereCapComponents_core_mem D,
     B.sphereCapComponents_cap_mem D⟩
 
-end GC.GraphManifold.MixedBoundaryCertificate
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.MixedBoundaryCertificate

@@ -2,20 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeRestrictio
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroSelectedCoresConsumerZQ
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLandingExitsOBDf
 
-/-!
-# The boundary V32 / A4 full heads with the stage lift PRODUCED (lane S-BD2f, `_OBDf`), G12
-
-`boundary_strongCertificate_V32_A4_HP` (S-HEADPLUG) still took the stage lift `hlift`. After
-`exists_landingExits_OBDf` (the lift as a theorem on a decomposition with its exports) the
-binder `hlift` is replaced by the explicit input `hint` (obstruction O1: the edge parent of every
-V2b decomposition with exports lies in the interior `W°`); the numerics `hεr`, `hrd hrd4 hrdc hprem
-hθ` were already inputs. Argument plumbing only; no new named `Prop`.
-
-* `boundary_rows_of_actual_decomposition74_V32_OBDf`, `boundary_graphPresentation_V32_A4_OBDf`,
-  `boundary_strongCertificate_V32_A4_OBDf`: the three heads of `_HP` with `hlift` removed; the
-  non-register inputs are `hrim` and `hint`, nothing else.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -23,10 +9,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Analysis DifferentialGeometry.Topology GC.GraphManifold
-  GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -54,11 +40,6 @@ namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-/-- **The frozen v3.2 rows head with the decomposition and its exports PRODUCED**: the register
-numerics, the three rim inclusions `hV ∧ hF ∧ hsat` (`hrim`) and the input `hint` give a
-decomposition `dec` with its V32 exports and linked rows on packet-labelled tori. The exports rows
-`hG4 / hG6 / hG6c / hG7 / hdisk` of `boundary_strongCertificate_V32_A4_ZQ` are plugged in by
-`exists_boundaryGeometricExports74V32_A4_rim3_BG4`. -/
 theorem boundary_rows_of_actual_decomposition74_V32_OBDf
     (hβ2 : β 2 ≤ 1 / 10000000) (hγ : γ ≤ 1 / 2) (hd : γ + β 2 < 1 / 10) (hK : 5 ≤ K)
     (hn : 32 * (1000000 * Δ) ≤ (n : ℝ)) (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8)
@@ -99,9 +80,6 @@ theorem boundary_rows_of_actual_decomposition74_V32_OBDf
         hrdc hprem hθ)
   exact ⟨dec, geom, Et, hEt, Rw, L⟩
 
-/-- **G8 (separated branch) with the decomposition and its exports PRODUCED**: the certificate
-with the rim-product clause on tori with the packet's labels; the non-register inputs are `hrim`
-and `hint`. -/
 theorem boundary_graphPresentation_V32_A4_OBDf
     (hβ2 : β 2 ≤ 1 / 10000000) (hγ : γ ≤ 1 / 2) (hd : γ + β 2 < 1 / 10) (hK : 5 ≤ K)
     (hn : 32 * (1000000 * Δ) ≤ (n : ℝ)) (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8)
@@ -136,11 +114,6 @@ theorem boundary_graphPresentation_V32_A4_OBDf
     hs hσL hbη h3b hbH hLΛ hμΔ h3βc hγ0 hrim hint
   exact boundary_graphPresentation_of_rows_BCF04 S Rw hEt
 
-/-- **§R final shape on V2b / V32 with every exports row plugged in**: the decomposition with its
-V32 exports, the packet-labelled tori, the linked rows and the strong certificate on the SAME
-rows. Inputs: the register numerics, the rim inclusions `hrim` (`hV ∧ hF ∧ hsat` over every v2b
-decomposition) and the input `hint`; nothing else (`boundary_strongCertificate_V32_A4_ZQ`
-with `hG4 / hG6 / hG6c / hG7 / hdisk` produced). -/
 theorem boundary_strongCertificate_V32_A4_OBDf
     (hβ2 : β 2 ≤ 1 / 10000000) (hγ : γ ≤ 1 / 2) (hd : γ + β 2 < 1 / 10) (hK : 5 ≤ K)
     (hn : 32 * (1000000 * Δ) ≤ (n : ℝ)) (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8)

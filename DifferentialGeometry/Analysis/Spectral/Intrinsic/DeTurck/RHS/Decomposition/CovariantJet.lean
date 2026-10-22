@@ -10,14 +10,13 @@ open Bundle Manifold Set DifferentialGeometry.Tensor0SBundle
 open scoped BigOperators Manifold ContDiff
 
 namespace DifferentialGeometry
-namespace PDE
 namespace RicciFlow
 namespace IntrinsicSpectral
 
 open DifferentialGeometry.Integral.Connection
 open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.PDE.DeTurck.RicciLinearization
+open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
 open DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients
 open DifferentialGeometry.Analysis.Spectral
@@ -144,7 +143,7 @@ theorem rhsSlope_decomposition
   have hCoeff :
       DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients.ricciDeTurckRemainderZeroOrderCoefficient
           (I := I) (M := M) g g_bg T 0 hδ hδZ s =
-        DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral.DeTurckCoefficients.ricciDeTurckRemainderZeroOrderCoefficient
+        DifferentialGeometry.RicciFlow.IntrinsicSpectral.DeTurckCoefficients.ricciDeTurckRemainderZeroOrderCoefficient
           (I := I) (M := M) g g_bg T 0 hδ hδZ s := rfl
   rw [hCoeff]
   rw [rhsLow0_decomposition (I := I) (M := M) g g_bg T hT hδ_lt hδ hδZ
@@ -158,7 +157,6 @@ theorem rhsSlope_decomposition
 
 end IntrinsicSpectral
 end RicciFlow
-end PDE
 end DifferentialGeometry
 
 end

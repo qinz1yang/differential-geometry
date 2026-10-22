@@ -8,7 +8,7 @@ open Set Filter
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 
@@ -57,8 +57,8 @@ theorem exists_standard_scalar_level_radius_escape_of_not_bounded
     hq, hinner, hdisty, hblowy⟩
 
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
@@ -125,5 +125,4 @@ theorem exists_standard_scalar_bound_at_bounded_distance (A D : ℝ) (hD : 0 ≤
     congr 2
     ring
 
-
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

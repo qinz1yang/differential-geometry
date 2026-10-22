@@ -9,11 +9,9 @@ open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovC
 open DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 universe u
 
-/-- An actual controlled terminal ball supplies normalized spatial jets,
-uniformly before the history, normalization scale and terminal point are chosen. -/
 private theorem exists_normalized_terminal_jets_of_controlled_test_ball
     (b : ℝ) (hb : 0 < b) :
     ∃ D : ℕ → ℝ, (∀ m, 0 ≤ D m) ∧
@@ -92,4 +90,4 @@ private theorem exists_normalized_terminal_jets_of_controlled_test_ball
   intro m
   exact (hshi m).trans (le_max_right 0 (B m))
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

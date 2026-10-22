@@ -4,29 +4,6 @@ import DifferentialGeometry.Geometry.Comparison.FiniteMetric.MinimizingDirection
 import DifferentialGeometry.Geometry.Geodesic.Naturality.PullbackChartGeodesic
 import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Curvature
 
-/-!
-# LC50′: minimizing directions converge to a minimizing direction of a finite-order limit
-
-Finite-order twin of X84's LC50 (`exists_subseq_inward_direction_limit`,
-BufferedMinimizingLimit.lean), for LFR14-shaped data: a `C^{r+1}` metric `G` (`1 ≤ r`) on a proper
-manifold `N` carrying its distance, complete smooth `(M i, g i)` carrying their distances, partial
-diffeomorphisms `j i : N → M i` of order `K ≥ 2` with exhausting sources, `C¹` convergence of the
-pulled-back chart coefficients in every extended chart, distance distortion tending to zero on
-balls around `q`, and coverage of the balls around `j i q`.
-
-Route (chart by chart, sheet-LC50P.md): the inverse images of the unit minimizing directions are
-bounded in one tangent chart at a limit base point (`exists_subseq_tendsto_inverse_unit_finite`);
-the lifted geodesics solve the chart equations of the actual pulled-back coefficients
-(`hasDerivAt_chart_inverseLift`), whose sprays converge (`tendstoUniformlyOn_metricSpray_pullback`),
-so they converge to the `G`-geodesic (`finite_curve_tendsto_on_Icc`); the endpoint is identified by
-the distortion clause (`finite_inverseLift_endpoint`), and the limit is a segment by the triangle
-inequality (`dist_expMap_smul_eq_of_endpoint`).
-
-* `exists_subseq_minimizing_direction_limit_finite` (**LC50′, moving endpoints**).
-* `exists_subseq_inward_direction_limit_finite` (fixed endpoint, X84's shape).
-* `exists_subseq_minimizing_direction_limit_finite_of_isCompact` (endpoints in a compact set).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -77,8 +54,6 @@ section Approximants
 
 variable {M' : Type*} [MetricSpace M'] [ChartedSpace H M'] [IsManifold I ∞ M']
 
-/-- Lipschitz bound for the radial geodesics of a smooth metric on a complete manifold carrying
-its Riemannian distance (`hmetric`, the convention of T0's approximants: no bundle instances). -/
 theorem dist_expMap_smul_le_of_riemannianEDistOf [CompleteSpace M']
     (g : SmoothRiemannianMetric I M')
     (hmetric : ∀ a b : M', riemannianEDistOf g a b = ENNReal.ofReal (dist a b))
@@ -93,7 +68,6 @@ theorem dist_expMap_smul_le_of_riemannianEDistOf [CompleteSpace M']
     _ _ ⊤ g hRB hRM _ le_top (isMetricNorm_of_riemannianBundle g) _ v s t
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ N] [IsManifold I ∞ M'] in
-/-- `d j (d j⁻¹ w) = w` at a point of the source. -/
 theorem mfderiv_apply_mfderiv_symm_of_mem_source {K : ℕ} (hK : 1 ≤ K)
     (j : PartialDiffeomorph I I N M' K) {y : N} (hy : y ∈ j.source) (w : TangentSpace I (j y)) :
     mfderiv I I (j : N → M') y (mfderiv I I (j.symm : M' → N) (j y) w) = w := by
@@ -114,8 +88,6 @@ theorem mfderiv_apply_mfderiv_symm_of_mem_source {K : ℕ} (hK : 1 ≤ K)
   exact h1
 
 omit [FiniteDimensional ℝ E] in
-/-- The chart reading of the inverse image of a vector, measured by the pulled-back coefficients
-of `j` in the chart at `x₀`, is the length of the vector. -/
 theorem pullbackMetricCoefficients_extChartAt_inverse (g : SmoothRiemannianMetric I M')
     {K : ℕ} (hK : 1 ≤ K) (j : PartialDiffeomorph I I N M' K) (x₀ : N) {y : N}
     (hy : y ∈ (extChartAt I x₀).source) (hyj : y ∈ j.source) (w : TangentSpace I (j y)) :
@@ -143,9 +115,6 @@ theorem pullbackMetricCoefficients_extChartAt_inverse (g : SmoothRiemannianMetri
 
 end Approximants
 
-/-- **Unit compactness in one tangent chart.** The inverse images `d(j i)⁻¹ (w i)` of
-`g i`-unit vectors over a compact set of base points have, after extraction, a limit in `TN`,
-and it is `G`-unit. Only the `C⁰` part of the coefficient convergence is used. -/
 theorem exists_subseq_tendsto_inverse_unit_finite {r : ℕ∞} (hr : 1 ≤ r)
     (G : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : N → Type _))
     (g : ∀ i, SmoothRiemannianMetric I (M i)) {K : ℕ} (hK : 1 ≤ K)
@@ -177,7 +146,6 @@ theorem exists_subseq_tendsto_inverse_unit_finite {r : ℕ∞} (hr : 1 ≤ r)
   obtain ⟨ρ, hρ, hρsub⟩ := Metric.nhds_basis_closedBall.mem_iff.mp htgt
   have hL : IsCompact (closedBall z₀ ρ) := isCompact_closedBall z₀ ρ
   have hconvL := hconv xInf (closedBall z₀ ρ) hL hρsub
-  -- eventual facts along `σ₁`
   have hxsrc : ∀ᶠ i in atTop, x (σ₁ i) ∈ ψ.source :=
     hx₁ ((isOpen_extChartAt_source xInf).mem_nhds (mem_extChartAt_source xInf))
   have hzlim : Tendsto (fun i => ψ (x (σ₁ i))) atTop (𝓝 z₀) :=
@@ -187,7 +155,6 @@ theorem exists_subseq_tendsto_inverse_unit_finite {r : ℕ∞} (hr : 1 ≤ r)
   have hjsrc : ∀ᶠ i in atTop, x (σ₁ i) ∈ (j (σ₁ i)).source := by
     filter_upwards [hσ₁.tendsto_atTop.eventually (hexh C hC)] with i hi
     exact hi (hx (σ₁ i))
-  -- the coefficients at the moving point converge to the limit coefficients at `z₀`
   have hccont : ContinuousAt c z₀ :=
     ((contDiffOn_chartCoeff G (minimizingLimit_two_le hr) xInf).continuousOn).continuousAt htgt
   have hBlim : Tendsto (fun i => b (σ₁ i) (ψ (x (σ₁ i)))) atTop (𝓝 (c z₀)) := by
@@ -200,7 +167,6 @@ theorem exists_subseq_tendsto_inverse_unit_finite {r : ℕ∞} (hr : 1 ≤ r)
     rw [mapDerivNorm, norm_iteratedFDeriv_zero] at h0
     rw [Real.dist_eq, sub_zero, abs_of_nonneg dist_nonneg, dist_eq_norm, norm_sub_rev]
     exact h0.trans_lt (half_lt_self hε)
-  -- unit identity and the bound on the chart readings
   have hunitζ : ∀ᶠ i in atTop, b (σ₁ i) (ψ (x (σ₁ i))) (ζ (σ₁ i)) (ζ (σ₁ i)) = 1 := by
     filter_upwards [hxsrc, hjsrc] with i hi hij
     rw [← hunit (σ₁ i)]
@@ -230,7 +196,6 @@ theorem exists_subseq_tendsto_inverse_unit_finite {r : ℕ∞} (hr : 1 ≤ r)
     have hsq' : ‖u‖ * ‖u‖ ≤ 2 / κ := by
       rw [le_div_iff₀ hκ]; linarith only [hsq]
     nlinarith only [hsq', sq_nonneg (‖u‖ - 1 / 2)]
-  -- the tangent-chart readings and their extraction
   set v₀ : TangentBundle I N := ⟨xInf, 0⟩ with hv₀
   let e := (DifferentialGeometry.PartialDiffeomorph.extChartAt I.tangent ∞ v₀).toOpenPartialHomeomorph
   have heSource (p : TangentBundle I N) : p ∈ e.source ↔ p.proj ∈ (chartAt H xInf).source := by
@@ -280,7 +245,6 @@ theorem exists_subseq_tendsto_inverse_unit_finite {r : ℕ∞} (hr : 1 ≤ r)
     have h1 := ((FiberBundle.continuous_proj E (TangentSpace I)).tendsto v).comp hvlim
     exact tendsto_nhds_unique h1 (hx₁.comp hσ₂t)
   refine ⟨v, hvproj ▸ hxInfC, ?_, σ₁ ∘ σ₂, hσ₁.comp hσ₂, hvlim⟩
-  -- the limit is `G`-unit
   have hve : e v = θ := e.right_inv hθt
   have hvsrc : v ∈ e.source := e.map_target hθt
   have hvchart : v.proj ∈ (chartAt H xInf).source := (heSource v).mp hvsrc
@@ -308,9 +272,6 @@ variable [ProperSpace N] [RiemannianBundle (fun x : N => TangentSpace I x)]
   [IsRiemannianManifold I N]
 
 omit [ProperSpace N] in
-/-- **Segments by the triangle inequality.** For a complete `C^{r+1}` metric (`1 ≤ r`) carrying the
-distance and a `G`-unit `u` with `d(x, exp_x(ℓ u)) = ℓ`, the radial geodesic is a segment on
-`[0, ℓ]`. -/
 theorem dist_expMap_smul_eq_of_endpoint [CompleteSpace N] {r : ℕ∞} (hr : 1 ≤ r)
     (G : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : N → Type _))
     (hGnorm : ∀ (x : N) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (G.inner x w w)))
@@ -367,11 +328,6 @@ private theorem minimizingLimit_continuousAt_of_chart
   filter_upwards [hev] with s hs
   exact e.left_inv hs
 
-/-- **Endpoint identification.** Along a sequence, the inverse lifts `d(j i)⁻¹ (w i)` of minimizing
-unit directions from `j i (x i)` to `j i (y i)` converge to `v`, and `y i → yInf`. Then the
-`G`-geodesic of `v` reaches `yInf` at time `d(v.proj, yInf)`. The lifted geodesics are confined by
-the coverage clause, converge to the `G`-geodesic chart by chart, and the distortion clause moves
-the endpoint from the time `d(j i (x i), j i (y i))` to the limit time. -/
 theorem finite_inverseLift_endpoint [∀ i, CompleteSpace (M i)] {r : ℕ∞} (hr : 1 ≤ r)
     (G : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : N → Type _))
     (hGnorm : ∀ (x : N) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (G.inner x w w)))
@@ -411,7 +367,6 @@ theorem finite_inverseLift_endpoint [∀ i, CompleteSpace (M i)] {r : ℕ∞} (h
     dsimp only [bR]
     linarith only [hTnonneg]
   have hbRpos : 0 < bR := hR₀pos.trans_le hR₀bR
-  -- the geodesics of the approximants
   have hdomM : ∀ i, (g i).geodesicFlowDomain = univ := fun i =>
     geodesicFlowDomain_eq_univ_of_riemannianEDistOf (g i) (hmetric i)
   have hmemM : ∀ i (p : TangentBundle I (M i)) (t : ℝ), (p, t) ∈ (g i).geodesicFlowDomain :=
@@ -435,7 +390,6 @@ theorem finite_inverseLift_endpoint [∀ i, CompleteSpace (M i)] {r : ℕ∞} (h
     have h := (hw i).2
     rw [Metric.infDist_singleton] at h
     exact h
-  -- eventual facts
   have hxball : ∀ᶠ i in atTop, x i ∈ ball q R₀ := hxlim (isOpen_ball.mem_nhds (by
     rw [mem_ball, dist_comm]
     linarith only [hR₀, dist_nonneg (x := q) (y := yInf)]))
@@ -448,7 +402,6 @@ theorem finite_inverseLift_endpoint [∀ i, CompleteSpace (M i)] {r : ℕ∞} (h
         dsimp only [bR]
         linarith only))))))
   have hshift_le (i : ℕ) : i₀ ≤ i + i₀ := Nat.le_add_left i₀ i
-  -- confinement of the approximant geodesics
   have hin : ∀ i, i₀ ≤ i → ∀ t ∈ Icc 0 T,
       (V i t).proj ∈ (j i).target ∧ (j i).symm (V i t).proj ∈ ball q bR := by
     intro i hi t ht
@@ -470,7 +423,6 @@ theorem finite_inverseLift_endpoint [∀ i, CompleteSpace (M i)] {r : ℕ∞} (h
     refine ⟨hzeq ▸ (j i).map_source hzs, ?_⟩
     rw [← hzeq]
     exact (congrArg (· ∈ ball q bR) ((j i).left_inv hzs)).mpr hz
-  -- the shifted inverse lifts
   set Γ : ℕ → ℝ → TangentBundle I N := fun i t =>
     ⟨(j (i + i₀)).symm (V (i + i₀) t).proj, mfderiv I I ((j (i + i₀)).symm : M (i + i₀) → N)
       (V (i + i₀) t).proj (V (i + i₀) t).snd⟩ with hΓ
@@ -537,7 +489,6 @@ theorem finite_inverseLift_endpoint [∀ i, CompleteSpace (M i)] {r : ℕ∞} (h
   have hexpG : G.expMap (⟨v.proj, ℓ • v.snd⟩ : TangentBundle I N) = (G.geodesicFlow v ℓ).proj :=
     G.expMap_smul_eq_proj_geodesicFlow hr v.proj v.snd ℓ
     (Set.eq_univ_iff_forall.mp hdomG (v, ℓ))
-  -- the approximant endpoint times converge to the limit time
   have hℓlim : Tendsto ℓs atTop (𝓝 ℓ) := by
     have hd0 : Tendsto (fun i => ℓs i - dist (x i) (y i)) atTop (𝓝 0) := by
       rw [Metric.tendsto_nhds]
@@ -547,7 +498,6 @@ theorem finite_inverseLift_endpoint [∀ i, CompleteSpace (M i)] {r : ℕ∞} (h
       exact hi (x i) hxi (y i) hyi
     have h := hd0.add (hxlim.dist hy)
     simpa only [sub_add_cancel, zero_add] using h
-  -- the lifted points at the limit time converge to `yInf`
   have hgoal : Tendsto (fun i => (Γ i ℓ).proj) atTop (𝓝 yInf) := by
     refine (hy.comp hshift).congr_dist ?_
     set err : ℕ → ℝ := fun i => |dist (j (i + i₀) (Γ i ℓ).proj) (j (i + i₀) (y (i + i₀))) -
@@ -585,11 +535,6 @@ theorem finite_inverseLift_endpoint [∀ i, CompleteSpace (M i)] {r : ℕ∞} (h
   rw [hexpG]
   exact tendsto_nhds_unique hbase hgoal
 
-/-- **LC50′ (moving endpoints), finite-order limit.** LFR14-shaped data (`G` of class `C^{r+1}`,
-`1 ≤ r`; `j i` of order `K ≥ 2`; `C¹` chart convergence). For base points `x i` in a compact `C`,
-endpoints `y i → yInf`, and minimizing `g i`-unit directions `w i` from `j i (x i)` to
-`j i (y i)`, a subsequence of the inverse lifts `d(j i)⁻¹ (w i)` converges in `TN` to a minimizing
-`G`-direction `v` from `v.proj ∈ C` to `yInf`, whose radial geodesic is a segment. -/
 theorem exists_subseq_minimizing_direction_limit_finite [∀ i, CompleteSpace (M i)] {r : ℕ∞}
     (hr : 1 ≤ r)
     (G : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : N → Type _))
@@ -636,7 +581,6 @@ theorem exists_subseq_minimizing_direction_limit_finite [∀ i, CompleteSpace (M
   · intro s hs t ht
     exact dist_expMap_smul_eq_of_endpoint hr G hGnorm hvunit (by rw [hend]) hs ht
 
-/-- **LC50′, fixed endpoint** (X84's shape; `n = q` gives the base point `p_i = j_i q` of LFR49). -/
 theorem exists_subseq_inward_direction_limit_finite [∀ i, CompleteSpace (M i)] {r : ℕ∞}
     (hr : 1 ≤ r)
     (G : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : N → Type _))
@@ -668,9 +612,6 @@ theorem exists_subseq_inward_direction_limit_finite [∀ i, CompleteSpace (M i)]
   exists_subseq_minimizing_direction_limit_finite hr G hGnorm g hmetric hK q j hexh hconv hdist
     hcover hC x hx (fun _ => n) tendsto_const_nhds w hw
 
-/-- **LC50′ with endpoints in a compact set** (the LFR18/LFR26 convenience form): after
-extraction the endpoints converge to some `yInf ∈ D` and the inverse lifts to a minimizing
-`G`-direction towards `yInf`. -/
 theorem exists_subseq_minimizing_direction_limit_finite_of_isCompact [∀ i, CompleteSpace (M i)]
     {r : ℕ∞} (hr : 1 ≤ r)
     (G : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : N → Type _))

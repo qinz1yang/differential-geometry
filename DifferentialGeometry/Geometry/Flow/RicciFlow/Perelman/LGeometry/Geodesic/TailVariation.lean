@@ -7,7 +7,7 @@ section
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle Filter Set
 open scoped ContDiff Manifold _root_.Topology
@@ -107,7 +107,7 @@ theorem exists_lRegularizedGeodesic_smooth_tail
     exact (ha (hca hr)).2.2.1
   · exact (congrArg Prod.fst (heq hr)).symm
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end
 
@@ -117,7 +117,7 @@ section
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle Filter Set
 open scoped ContDiff Manifold _root_.Topology
@@ -170,7 +170,7 @@ theorem exists_global_lRegularizedGeodesic_smooth_tail
     rw [hlocalb.mfderiv_eq]
     exact hvel
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end
 
@@ -180,7 +180,7 @@ section
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Filter Set
 open DifferentialGeometry.Geometry.Curvature
@@ -241,7 +241,7 @@ theorem exists_lRegularizedGeodesic_tail_variation
     rw [(hcenter b hbmem).mfderiv_eq]
     exact hgammaVel
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end
 

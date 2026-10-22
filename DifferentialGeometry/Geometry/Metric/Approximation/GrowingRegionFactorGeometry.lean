@@ -6,7 +6,7 @@ set_option autoImplicit false
 open Set Metric Real Filter
 open scoped Topology
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 
@@ -70,4 +70,4 @@ theorem PointedGHConverges.exists_line_factor_of_growing_local_geometry [ProperS
       eventual_fourPointComparison_of_growing_local_geometry p hcurves hκ hρ hdim hlocal hR))
     (h.exists_metric_segment_of_source_curves hcurves) hγ
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

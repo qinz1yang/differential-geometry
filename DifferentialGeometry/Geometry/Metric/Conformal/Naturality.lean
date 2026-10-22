@@ -24,12 +24,12 @@ theorem isConformalVectorField_pullbackMetric_iff
   rw [isConformalVectorField_iff_lieDerivMetric,
     isConformalVectorField_iff_lieDerivMetric]
   have hnatural (x : M) (v w : TangentSpace I x) :
-      PDE.DeTurck.lieDerivMetric (Diffeomorph.pullbackMetric g Φ) X x v w =
-        PDE.DeTurck.lieDerivMetric g
+      RicciFlow.DeTurck.lieDerivMetric (Diffeomorph.pullbackMetric g Φ) X x v w =
+        RicciFlow.DeTurck.lieDerivMetric g
           ⟨Diffeomorph.pushforward Φ X,
             Diffeomorph.pushforward_contMDiff Φ X.contMDiff⟩
           (Φ x) (mfderiv I I Φ x v) (mfderiv I I Φ x w) :=
-    PDE.RicciFlow.Pullback.lie_derivative_metric_pullback_natural_under_diffeomorphism_pointwise
+    DifferentialGeometry.RicciFlow.Pullback.lie_derivative_metric_pullback_natural_under_diffeomorphism_pointwise
       g Φ X X.contMDiff (Diffeomorph.pushforward_contMDiff Φ X.contMDiff) x v w
   constructor
   · rintro ⟨φ, hφ⟩
@@ -38,7 +38,7 @@ theorem isConformalVectorField_pullbackMetric_iff
     obtain ⟨x, rfl⟩ := Φ.surjective y
     obtain ⟨v, rfl⟩ := (Φ.mfderivToContinuousLinearEquiv (by simp) x).surjective v
     obtain ⟨w, rfl⟩ := (Φ.mfderivToContinuousLinearEquiv (by simp) x).surjective w
-    change PDE.DeTurck.lieDerivMetric g _
+    change RicciFlow.DeTurck.lieDerivMetric g _
       (Φ x) (mfderiv I I Φ x v) (mfderiv I I Φ x w) = _
     rw [← hnatural, hφ, Diffeomorph.pullbackMetric_inner]
     change φ x * g.inner (Φ x) (mfderiv I I Φ x v) (mfderiv I I Φ x w) =

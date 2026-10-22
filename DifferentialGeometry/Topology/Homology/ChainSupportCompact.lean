@@ -4,8 +4,6 @@ import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ModuleH
 import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SubdivisionNaturality
 import Mathlib.Topology.Compactness.Compact
 
-
-
 noncomputable section
 
 open Set
@@ -15,8 +13,6 @@ universe u
 namespace DifferentialGeometry.Topology
 
 variable {X : Type u} [TopologicalSpace X]
-
-
 
 theorem exists_isCompact_subset_integralSingularChainsIn (n : ℕ) (A : Set X)
     {c : (integralSingularChains X).X n} (hc : c ∈ integralSingularChainsIn n A) :
@@ -33,8 +29,6 @@ theorem exists_isCompact_subset_integralSingularChainsIn (n : ℕ) (A : Set X)
     intro σ hσ x hx
     exact Set.mem_iUnion₂.mpr ⟨σ, Finsupp.mem_support_iff.mpr hσ, hx⟩
 
-
-
 theorem exists_isCompact_integralSingularChainsIn (n : ℕ)
     (c : (integralSingularChains X).X n) :
     ∃ K : Set X, IsCompact K ∧ c ∈ integralSingularChainsIn n K := by
@@ -44,8 +38,6 @@ theorem exists_isCompact_integralSingularChainsIn (n : ℕ)
   obtain ⟨K, hK, -, hcK⟩ :=
     exists_isCompact_subset_integralSingularChainsIn n (univ : Set X) hc
   exact ⟨K, hK, hcK⟩
-
-
 
 theorem exists_isCompact_integralSingularHomologyMap_eq (n : ℕ)
     (α : integralSingularHomology (n + 1) X) :
@@ -75,8 +67,6 @@ theorem exists_isCompact_integralSingularHomologyMap_eq (n : ℕ)
       ⟨c', hdc''⟩).trans
     ((congrArg (moduleHomologyClass ((integralSingularChains X).sc (n + 1)))
       (Subtype.ext hc')).trans hc)
-
-
 
 theorem integralSingularHomology_succ_subsingleton_of_forall_isCompact_subset (n : ℕ)
     (h : ∀ K : Set X, IsCompact K →

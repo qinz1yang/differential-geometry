@@ -8,7 +8,7 @@ noncomputable section
 open Bundle Manifold Set Filter
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -176,4 +176,4 @@ end SmoothCutCapTransition
 
 end OrientedThreeStage
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

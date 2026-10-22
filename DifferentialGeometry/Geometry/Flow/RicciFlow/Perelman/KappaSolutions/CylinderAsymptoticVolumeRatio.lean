@@ -9,7 +9,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Set MeasureTheory
 open DifferentialGeometry.Geometry
@@ -217,6 +217,6 @@ theorem cylinderCover_asymptoticVolumeRatio_eq_zero
   simpa only [bot_eq_zero, zero_add] using
     (asymptoticVolumeRatio_le_ratio g p hr).trans hratio
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

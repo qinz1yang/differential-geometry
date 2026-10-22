@@ -2,40 +2,13 @@ import DifferentialGeometry.Geometry.Fibration.ActualSlimDerivativeComparison
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsValueZeroApplications
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsZeroApplications
 
-/-!
-# SGP03, the zero coordinate: binding LC73's adapted test and LC67's difference-Lipschitz bound
-
-Blueprint `master207B.tex`, SGP03 (`lem:fibration-slim-actual-affine-comparison`, B:4507–4513 and
-the last paragraph of its proof, B:4579–4600), on the merged final family
-`P : LocalChartPacketsRVZ … vs ζ Λz` (slim value tolerance `vs` and LC73's zero shell clauses on the
-SAME family). Units: `L = 10⁶Δ`, `D_i = B(i, .95Lρ(i))`, `R₀` the radius of the zero ball at
-`p₀ = k`, `s₀ = R₀/ρ(i)`, `η₀` its ORIGINAL radial function, `U₀ = s₀η₀`, `λ₀(a) = a₀a + U₀(p_i)`.
-
-* `intrinsicGeodesic_zero_chain_SGP3`: the minimizing segment of the normalization `R⁻²g` is also
-  the one of LC73's twice rescaled tensor `λ²(R⁻²g)` (with LC73's own instances).
-* `LocalChartPacketsZ.zero_adapted_phys_SGP3`: LC73's field `zero_adapted` at basepoint `x` with the
-  ratio `λ = R₀/ρ(x)`, in physical form — the radial function is `(1 + ζ)R₀⁻¹`-Lipschitz on
-  `B(x, ρ(x))`, and its long derivative test `|R₀ d⁻¹ dη₀(v) − (d(p₀, y) − d(p₀, x))/d| < ζ` along
-  a minimizing `v` (`g(v, v) = d²`, `d = d(x, y) ∈ (ρ(x), ρ(x)/ζ)`).
-* `sgp03_zero_derivative_SGP3`: at one `x ∈ D_i`, `|s₀ dη₀(w) − a₀ dη_i(w)| ≤ θ√(ρ(i)⁻² g(w, w))`
-  (the SAME reference lift with sign `a₀`, the SAME minimizing segment, the saturation step).
-* `sgp03_zero_value_SGP3`: at one `x ∈ D_i`, `|U₀(x) − λ₀(η_i(x))| < εr·.95L + E + vs`.
-* `sgp03_zero_row`: the zero analogue of (SC) on ALL of `D_i`, with SGP02's (R0), on every actual
-  RVZ family.
-
-Parameter bounds (SB) as row hypotheses: `0 < σs, ζ < θ²/10⁶`, `ζ < 1/(100L)`, `vs < θ/100`,
-`E < θ²/10⁶`, and `εr < θ/(100L)` on the family's radial difference-Lipschitz constant `εr` (the
-final producer outputs only `∃ εr < 1/4`; the requested cap is register item R4 of external
-review 48, lane C14-FAM).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Analysis
 
@@ -53,9 +26,6 @@ section Geodesic
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X]
 
-/-- **LC73's twice rescaled geodesics are those of `R⁻²g`.** If `v` reaches `y` along the
-intrinsic geodesics of the normalization `(R⁻¹d, R⁻²g)` (velocity `c v`, time `t`, `c t = 1`), it
-does so along those of LC73's tensor `λ²(R⁻²g)` with LC73's instances (`(R⁻¹d)` rescaled by `λ`). -/
 theorem intrinsicGeodesic_zero_chain_SGP3 (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
     (hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)) {R : ℝ}
     (hR : 0 < R) {lam : ℝ} (hlam : 0 < lam) {x y : X} {v : TangentSpace 𝓘(ℝ, E3) x}
@@ -104,8 +74,6 @@ end Geodesic
 
 section Arithmetic
 
-/-- SGP03, zero chart: `s₀ dη₀(w) ≥ 1 − (ζ + (3δ + 2E)/D)` on the normalized vector, from LC73's
-test `|F − W/d| < ζ`, the raw alignment `|ρ_i⁻¹W − A| < 2E` and the reference lift `A > D + δ`. -/
 theorem sgp03_lower_zero_SGP3 {F W A d ρi r ζ δ E D : ℝ} (hρi : 0 < ρi) (hD : 0 < D)
     (hr1 : D < r) (hr2 : r < D + 4 * δ) (hdr : d = ρi * r) (hT : |F - W / d| < ζ)
     (hRA : |ρi⁻¹ * W - A| < 2 * E) (hV : D + δ < A) : 1 - (ζ + (3 * δ + 2 * E) / D) ≤ F := by
@@ -117,8 +85,6 @@ theorem sgp03_lower_zero_SGP3 {F W A d ρi r ζ δ E D : ℝ} (hρi : 0 < ρi) (
   have he : ρi⁻¹ * W / r = W / d := by rw [hdr]; field_simp
   linarith [(abs_lt.mp hT).1]
 
-/-- SGP03, zero chart: the lift distance `d = ρ_i r` lies in LC73's tested range
-`ρ(x) < d < ρ(x)/ζ` when `.99ρ_i < ρ(x) < 1.01ρ_i`, `10L − 2δ < r < 10L + 2δ`, `ζ < 1/(100L)`. -/
 theorem sgp03_zero_range_SGP3 {L δ ζ ρi ρx r d : ℝ} (hL : 1000000 ≤ L) (hδ1 : δ < 1)
     (hζ : 0 < ζ) (hζL : ζ < 1 / (100 * L)) (hρi : 0 < ρi)
     (hx1 : 99 / 100 * ρi < ρx) (hx2 : ρx < 101 / 100 * ρi) (hr1 : 10 * L - 2 * δ < r)
@@ -135,8 +101,6 @@ theorem sgp03_zero_range_SGP3 {L δ ζ ρi ρx r d : ℝ} (hL : 1000000 ≤ L) (
     have h2 : ρi * (11 * L) < ζ⁻¹ * ρx := by nlinarith
     linarith
 
-/-- The scale ratio on `D_i`: `|ρ(x) − ρ(i)| ≤ Λ d(x, i)`, `d(x, i) < .95Lρ(i)`, `LΛ < 10⁻⁵` give
-`.99ρ(i) < ρ(x) < 1.01ρ(i)`. -/
 theorem sgp03_rho_ratio_SGP3 {ρx ρi Λ dxi L : ℝ} (hρi : 0 < ρi) (hΛ : 0 ≤ Λ)
     (hlip : |ρx - ρi| ≤ Λ * dxi) (hd : dxi < 95 / 100 * L * ρi)
     (hLΛ : L * Λ < 1 / 100000) : 99 / 100 * ρi < ρx ∧ ρx < 101 / 100 * ρi := by
@@ -147,8 +111,6 @@ theorem sgp03_rho_ratio_SGP3 {ρx ρi Λ dxi L : ℝ} (hρi : 0 < ρi) (hΛ : 0 
   have h4 := abs_le.mp hlip
   constructor <;> nlinarith
 
-/-- SGP03's zero value budget: `εr t + E + vs < θ` for `0 ≤ t < L`, `εr < θ/(100L)`,
-`E, vs < θ/100`. -/
 theorem sgp03_zero_budget_SGP3 {εr t L θ E vs : ℝ} (hθ : 0 < θ) (hL : 0 < L) (ht0 : 0 ≤ t)
     (ht : t < L) (hεr : εr < θ / (100 * L)) (hE : E < θ / 100) (hvs : vs < θ / 100) :
     εr * t + E + vs < θ := by
@@ -172,29 +134,21 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V ζ Λz : ℝ}
 
-/-- The model metrics of `LocalChartPacketsZ`, as a named local instance. -/
 local instance instMetricNZ_SGP3
     (P : LocalChartPacketsZ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
       ζ Λz) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPacketsZ`, as a named local instance. -/
 local instance instChartedNZ_SGP3
     (P : LocalChartPacketsZ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
       ζ Λz) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPacketsZ`, as a named local instance. -/
 local instance instMetricCZ_SGP3
     (P : LocalChartPacketsZ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
       ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- **LC73's adapted coordinate at `x`, in physical form.** At a point `x` of the closed shell of
-the zero ball at `k` with `Λz ≤ R₀/ρ(x)`, the field `zero_adapted` with the ratio `λ = R₀/ρ(x)`
-gives: the original radial function `η₀` is `(1 + ζ)R₀⁻¹`-Lipschitz on `B(x, ρ(x))`, and for every
-`y` with `ρ(x) < d = d(x, y) < ρ(x)/ζ` and every minimizing initial velocity `v` (`g(v, v) = d²`, as
-produced by `exists_rescaled_minimizing_SGP2`): `|R₀ d⁻¹ dη₀(v) − (d(k, y) − d(k, x))/d| < ζ`. -/
 theorem LocalChartPacketsZ.zero_adapted_phys_SGP3
     (P : LocalChartPacketsZ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
       ζ Λz)
@@ -325,11 +279,6 @@ theorem LocalChartPacketsZ.zero_adapted_phys_SGP3
     rw [he] at ht'
     exact ht'
 
-/-- **SGP03, zero coordinate, derivatives, at one point.** Under (SB), SGP02's (R0) sign `a₀` at the
-zero ball `k` meeting `D_i`, and LC73's inputs at `x ∈ D_i` (closed shell, `Λz ≤ R₀/ρ(x)`,
-`.99ρ(i) < ρ(x) < 1.01ρ(i)`): `|s₀ dη₀(w) − a₀ dη_i(w)| ≤ θ√(ρ(i)⁻² g(w, w))`, `s₀ = R₀/ρ(i)`
-(the reference lift with sign `a₀`, ONE minimizing segment, LC73's all-direction test at `x`, the
-original slim test at `i`, and the saturation step). -/
 theorem sgp03_zero_derivative_SGP3
     (P : LocalChartPacketsZ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
       ζ Λz)
@@ -370,7 +319,6 @@ theorem sgp03_zero_derivative_SGP3
   have hD : 0 < 10 * (1000000 * Δ) - 2 * δr := by linarith only [hL6, hδ1]
   have hrpos : 0 < r := hD.trans hr1
   have hdeq : d = ρ i * r := by rw [hr]; field_simp
-  -- the original slim test at `i` along the minimizing segment
   have hxLi : x ∈ ball i (10 ^ 6 * Δ * ρ i) := by
     rw [h106]
     refine ball_subset_ball ?_ hxi
@@ -387,13 +335,11 @@ theorem sgp03_zero_derivative_SGP3
     exact sgp03_num_far_SGP2 hL6 hδ1 hri (by linarith only [hri]) hr1
   have Ti := (P.slim.centre i hi).test_phys_SGP2 hxLi hyLi hxyi hvv (hgeo (ρ i) hri)
   rw [← hd, ← hr] at Ti
-  -- LC73's test at `x` along the SAME segment
   obtain ⟨hy1, hy2⟩ := sgp03_zero_range_SGP3 hL6 hδ1 hζ hζL hri hρx1 hρx2 hr1 hr2 hdeq
   rw [hd] at hy1 hy2
   have Tz := hZtest y hy1 hy2 v hvv hgeo
   rw [← hd] at Tz
   clear hZtest hgeo
-  -- (R0) at `x` and `y`
   have hRx := hal x (ball_subset_ball
     (mul_mul_le_mul_mul_SGP2 (by norm_num) hLpos.le hri.le) hxi)
   have hRy := hal y (ball_subset_ball
@@ -413,7 +359,6 @@ theorem sgp03_zero_derivative_SGP3
           |(ρ i)⁻¹ * (dist k x - dist k i) - a₀ * uix| := abs_sub _ _
       _ < E + E := add_lt_add hRy hRx
       _ = 2 * E := by ring
-  -- the saturation step in the normalized form `ρ(i)⁻² g` at `x`
   obtain ⟨ε, hεdef, hε0, hσε, hε1, hεθ⟩ : ∃ ε : ℝ,
       ε = max σs ζ + (3 * δr + 2 * E) / (10 * (1000000 * Δ) - 2 * δr) ∧ 0 ≤ ε ∧
         max σs ζ ≤ ε ∧ ε ≤ 1 / 2 ∧ 2 * ε + 12 * Real.sqrt ε ≤ θ :=
@@ -505,10 +450,6 @@ theorem sgp03_zero_derivative_SGP3
       (2 * ε + 12 * Real.sqrt ε) * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w) := key
   exact key'.trans (mul_le_mul_of_nonneg_right hεθ (Real.sqrt_nonneg _))
 
-/-- **SGP03, zero coordinate, values, at one point** (LC67's GLOBAL difference-Lipschitz bound of
-the radial function, SGP02's (R0) and LFR19's slim value tolerance): at `x ∈ B(i, 10⁶Δρ(i))`,
-`|U₀(x) − λ₀(η_i(x))| < εr ρ(i)⁻¹ d(i, x) + E + vs` (`U₀ = s₀η₀`, `λ₀(a) = a₀a + U₀(p_i)`; the error
-is NOT the uncentred radial value error times `s₀`). -/
 theorem sgp03_zero_value_SGP3
     (P : LocalChartPacketsZ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
       ζ Λz)
@@ -550,7 +491,6 @@ theorem sgp03_zero_value_SGP3
   obtain ⟨η, hηe⟩ : ∃ η, (P.zero.zero k hk).radial = η := ⟨_, rfl⟩
   rw [hRe, hηe] at hd2 ⊢
   rw [hRe] at hR
-  -- the first error: `s₀` times the radial difference-Lipschitz bound
   have hA : |R / ρ i * (η x - η i) - (ρ i)⁻¹ * (dist k x - dist k i)| ≤
       εr * ((ρ i)⁻¹ * dist x i) := by
     have he : R / ρ i * (η x - η i) - (ρ i)⁻¹ * (dist k x - dist k i) =
@@ -578,7 +518,6 @@ end Zero
 
 section Row
 
-/-- The model metrics of `LocalChartPacketsRVZ`, as a named local instance. -/
 local instance instMetricNRVZ_SGP3 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -588,7 +527,6 @@ local instance instMetricNRVZ_SGP3 {X : Type} [MetricSpace X] [ChartedSpace E3 X
       V vs ζ Λz) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPacketsRVZ`, as a named local instance. -/
 local instance instChartedNRVZ_SGP3 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -598,7 +536,6 @@ local instance instChartedNRVZ_SGP3 {X : Type} [MetricSpace X] [ChartedSpace E3 
       V vs ζ Λz) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPacketsRVZ`, as a named local instance. -/
 local instance instMetricCRVZ_SGP3 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -608,15 +545,6 @@ local instance instMetricCRVZ_SGP3 {X : Type} [MetricSpace X] [ChartedSpace E3 X
       V vs ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- **SGP03, the zero coordinate, on the actual merged family.** For `Δ ≥ 1`, the exclusion
-quality `β₂`, `0 < θ < 1` and `0 < E < θ²/10⁶` there are a curvature radius `Lc` and a raw quality
-`η₀` such that for EVERY actual `P : LocalChartPacketsRVZ … vs ζ Λz` with `β 2 = β₂`, `β 1 ≤ η₀`,
-`Lc ≤ Lmax`, `10⁶ΔΛ < 10⁻⁵`, `e < 1/40`, `T ≥ 1600L`, `20Λz ≤ T` and the (SB) budgets
-`0 < σs, ζ < θ²/10⁶`, `ζ < 1/(100L)`, `vs < θ/100`, `εr < θ/(100L)`: at every slim centre `i` whose
-`D_i` meets the support of the zero ball at `p₀ = k`, ONE sign `a₀ = ±1` has SGP02's (R0) on
-`B(i, 30Lρ(i))` and, on ALL of `D_i`, the derivative bound `|s₀ dη₀(w) − a₀ dη_i(w)| ≤
-θ√(ρ(i)⁻² g(w, w))` and the value bound `|U₀ − λ₀(η_i)| < θ` (`s₀ = R₀/ρ(i)`, `U₀ = s₀η₀`,
-`λ₀(a) = a₀a + U₀(p_i)`). -/
 theorem sgp03_zero_row {Δ β₂ θ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1) (hθ : 0 < θ)
     (hθ1 : θ < 1) (hE : 0 < E) (hEθ : E < θ ^ 2 / 10 ^ 6) :
     ∃ Lc η₀ : ℝ, 0 < Lc ∧ 0 < η₀ ∧

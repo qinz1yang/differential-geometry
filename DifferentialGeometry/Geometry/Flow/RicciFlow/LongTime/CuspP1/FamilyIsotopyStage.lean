@@ -1,20 +1,11 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.FamilyIsotopyMain
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.FamilyIsotopyTransfer
 
-/-!
-# CP1-D5: the ambient-homeomorphism interface for CP1-D4
-
-A jointly smooth family `F` of embeddings of (a neighbourhood of) a compact set `K` into a fixed
-manifold `P`, together with open embeddings `ιₛ : P → Yₛ`, `ιₜ : P → Yₜ` into the ambient spaces
-at two times and a homeomorphism `e : Yₛ ≃ₜ Yₜ` compatible with them, gives a homeomorphism
-`Φ : Yₛ ≃ₜ Yₜ` carrying `fₛ x = ιₛ (F (s, x))` to `fₜ x = ιₜ (F (t, x))` for `x ∈ K`.
--/
-
 set_option autoImplicit false
 open scoped Manifold ContDiff Topology
 open Set Function
 noncomputable section
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -43,4 +34,4 @@ theorem exists_ambient_homeo_of_smooth_family_CPD5 [T2Space P] [SigmaCompactSpac
   rw [hfs x hx, hψ', he, hft x hx]
   exact congrArg ιt (hmap s hs t ht x hx)
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

@@ -1,33 +1,13 @@
 import DifferentialGeometry.Geometry.Fibration.ActualEdgeBufferCollar
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14Staged
 
-/-!
-# EDP03's clauses free of the final map, assembled on the final family
-
-Lane C14-EDP3. Blueprint `master207B.tex`, EDP03 (`lem:fibration-edge-original-buffer-and-height`,
-B:6837–6947), external review 53 §2.3 / §5 (derived lemmas on existing fields, no new field).
-
-* `edp03_efree_C14` (on `LocalChartPacketsC14`, at an edge centre `j`, physical units,
-  `η = η_j`, `t = Fs/ρ`, `H₀ = Δψ(t/Δ)`, `Y = {p ∈ B(j, 100Δρ(j)) : |η| < 5Δ, t < 5Δ}`):
-  `Y ⊆ B(j, 8Δρ(j))`; `η`, `H₀` smooth on `Y`; `t` smooth at the points of `Y` with `t ≥ Δ/10`;
-  `dη > .99` on a `ρ(j)⁻²g`-unit vector; a compact `Q ⊆ Y` with (EBuf) in its interior; the
-  constant-core identities `t ≤ 2Δ ⇒ H₀ ≤ 2Δ`, `t ≥ 2Δ ⇒ H₀ = t`; and on the collar
-  `3.9Δ < t < 4.1Δ`: the scale ratio, `H₀ =ᶠ t`, `D(η, H₀) = D(η, t)`, `D(η, t)` onto, and the
-  co-norm `> (1 − (γc + βc))/(ρ(p)/ρ(j)) > .9` for `ρ(j)⁻²g`.
-* `c14_edp03_params_EDP3`: every numerical condition of `edp03_efree_C14` is a built-in guarantee
-  of the staged prefix `C14PreSplit`, each at its own stage (no new request).
-* `edp03_efree_staged_EDP3`: the same conclusion for a family with the parameters of an admissible
-  staged prefix `P : C14PreFinal` (the prefix of `exists_c14d_staged_assignment`), with NO numerical
-  hypothesis.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology NNReal
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -39,10 +19,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-- **The staged prefix carries every numerical condition of EDP03's E-free clauses**: `1 ≤ Δ`
-(stage 4), `μ, τ ≤ 10⁻⁸`, `σc ≤ 1/1000` (stage 5), `100ΔΛ ≤ 10⁻⁸` (stage 6),
-`b · 1000Δ ≤ 1` (stage 8 from `b < s/10⁵`, `s < b'/10⁵`, `b' < 1/(10⁶Δ)`), and the collar
-qualities `0 < γc ≤ 1/100`, `βc ≤ 10⁻⁵` (stage 2). -/
 theorem c14_edp03_params_EDP3 (P : C14PreSplit) :
     1 ≤ P.Δ ∧ P.μ ≤ 1 / 10 ^ 8 ∧ P.τ ≤ 1 / 10 ^ 8 ∧ 100 * P.Δ * P.Λ ≤ 1 / 10 ^ 8 ∧
       P.σc ≤ 1 / 1000 ∧ P.b * (1000 * P.Δ) ≤ 1 ∧ 0 < P.γc ∧ P.γc ≤ 1 / 100 ∧
@@ -78,7 +54,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
 
-/-- **EDP03's E-free clauses on the final family** (B:6837–6947): see the module docstring. -/
 theorem edp03_efree_C14
     (L : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz)
@@ -126,9 +101,6 @@ theorem edp03_efree_C14
       change 0 < inner ℝ (mvfderiv 𝓘(ℝ, E3) (edgeReferenceCoordinates ![η, t]) p W) ξ
       linarith⟩
 
-/-- **EDP03's E-free clauses for an admissible staged prefix** (no numerical hypothesis): for a
-family with the parameters of `P : C14PreFinal` (as produced by `exists_c14d_staged_assignment`),
-the conclusion of `edp03_efree_C14` holds at every edge centre. -/
 theorem edp03_efree_staged_EDP3 (P : C14PreFinal)
     (L : LocalChartPacketsC14 X g hmetric ρ hρ P.Λ β P.Δ σs K P.σc P.μ P.b s b' s' ε P.γc P.βc
       Lmax P.τ γ δ εr e T V vs ζ Λz)

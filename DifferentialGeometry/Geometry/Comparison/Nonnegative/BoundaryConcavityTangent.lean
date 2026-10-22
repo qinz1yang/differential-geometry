@@ -28,11 +28,9 @@ private theorem tangent_hinge_perp_aux {D a b t : ℝ} (ha : 0 < a) (hb : 0 < b)
   nlinarith [mul_pos (mul_pos ha hb) ht, mul_self_le_mul_self ha.le hge,
     mul_le_mul_of_nonneg_left hba hb.le]
 
-
 private theorem tangent_hinge_pyth_aux {h a b K : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (hK : K ≤ 0)
     (hhinge : h ^ 2 ≤ a ^ 2 + b ^ 2 - 2 * a * b * -K) : h ^ 2 ≤ a ^ 2 + b ^ 2 := by
   nlinarith [mul_nonneg ha hb]
-
 
 private theorem tangent_hinge_foot_lower_aux {a h c b : ℝ} (ha : 0 < a)
     (h1 : b ^ 2 ≤ a ^ 2 + h ^ 2 - 2 * a * h * c) (h2 : h ^ 2 ≤ a ^ 2 + b ^ 2) :
@@ -155,7 +153,6 @@ private theorem tangent_exists_unit_direction_to_boundary
   rw [hdist, huz]
   exact hz
 
-
 private theorem tangent_hinge_dist_sq
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
     (hsec : ∀ y : M, metricRm04At (I := I) g y ∈
@@ -236,8 +233,6 @@ private theorem tangent_exists_radial_dist_radius
   rw [expMapIntrinsic_def, intrinsicGeodesic_smul] at h
   rw [← tangent_toReal_eq_dist (I := I), h, ENNReal.toReal_ofReal hδ0]
 
-
-
 omit [ConnectedSpace M] in
 private theorem tangent_mem_sliceTangent_of_minimizing
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
@@ -269,8 +264,6 @@ private theorem tangent_mem_sliceTangent_of_minimizing
     hs.1.le hs.2.le).2
   rw [Metric.infDist_zero_of_mem hsB] at h
   linarith [hs.2]
-
-
 
 private theorem tangent_infDist_step_of_inner_nonpos
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)

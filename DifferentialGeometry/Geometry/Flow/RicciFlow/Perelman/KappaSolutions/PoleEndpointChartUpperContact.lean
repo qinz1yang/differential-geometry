@@ -1,7 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointPulledUpperSupport
 import DifferentialGeometry.Geometry.Operator.Laplacian.ChartLineSupport
 
-
 noncomputable section
 
 namespace DifferentialGeometry.CheegerGromovCompactness
@@ -11,8 +10,8 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.PDE.RicciFlow.Perelman
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open DifferentialGeometry.Tensor0SBundle
 open scoped ContDiff _root_.Manifold _root_.Topology
 

@@ -5,14 +5,6 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Analysis.Calculus.Deriv.Prod
 import Mathlib.Algebra.Order.ToIntervalMod
 
-/-!
-# R3a-ω（`_R3AW`）F4a：极坐标 `2k` 条根弧（纯实变量）
-
-`W(r, θ)` 在 `|r| < ε` 光滑、`θ` 方向 `2π` 周期，`W(0, θ) = c sin (k (θ - θ₀))`（`c ≠ 0`）：
-对每个 `m < 2k` 有光滑根弧 `ϑ_m(r)`（`ϑ_m(0) = θ₀ + mπ/k`），其零点非退化，彼此在 `2π` 同余意义下分离，
-且 `0 ≤ r < ρ₁` 内 `W(r, ·)` 的零点（模 `2π`）恰是这 `2k` 条弧。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -22,7 +14,6 @@ open scoped Topology ContDiff
 
 namespace DifferentialGeometry.Analysis
 
-/-- 极坐标 blow-up `W(r, θ)` 的 `0` 层是 `c sin (k (θ - θ₀))`（`c ≠ 0`）时的 `2k` 条根弧数据（纯实变量）。 -/
 theorem polar_root_arcs_R3AW {W : ℝ × ℝ → ℝ} {ε : ℝ} (hε : 0 < ε)
     (hW : ContDiffOn ℝ ∞ W {q : ℝ × ℝ | |q.1| < ε})
     (hper : ∀ r : ℝ, |r| < ε → Function.Periodic (fun θ => W (r, θ)) (2 * Real.pi))
@@ -74,7 +65,6 @@ theorem polar_root_arcs_R3AW {W : ℝ × ℝ → ℝ} {ε : ℝ} (hε : 0 < ε)
   have hloc := fun m : Fin (2 * k) =>
     exists_simple_root_arc_R3AW hε hW (hzero_m m) (hderiv_m m) hη
   choose η' hη'pos hη'le δ hδpos hδε ϑ hϑ0 hϑC hϑprop huniq using hloc
-  -- 紧致覆盖
   set a₀ : ℝ := θ₀ - Real.pi / (2 * k) with ha₀
   have hp2 : (0 : ℝ) < 2 * Real.pi := by positivity
   let O' : Set ℝ := ⋃ m : Fin (2 * k), Metric.ball (θm m) (η' m)

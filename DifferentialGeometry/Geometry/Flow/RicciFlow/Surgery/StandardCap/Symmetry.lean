@@ -9,7 +9,7 @@ noncomputable section
 open Bundle Manifold MeasureTheory DifferentialGeometry
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.StandardCap
 
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 
@@ -62,4 +62,4 @@ theorem edist_linearIsometryEquiv (f : E3 ≃ₗᵢ[ℝ] E3) (x y : E3) :
   apply le_antisymm (edist_linearIsometryEquiv_le f x y)
   simpa only [f.symm_apply_apply] using edist_linearIsometryEquiv_le f.symm (f x) (f y)
 
-end DifferentialGeometry.PDE.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.StandardCap

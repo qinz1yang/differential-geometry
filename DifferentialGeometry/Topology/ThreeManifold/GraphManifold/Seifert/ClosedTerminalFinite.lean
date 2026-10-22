@@ -1,28 +1,14 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTerminalFiniteHost
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTerminalFiniteBase
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTerminalFiniteSlopeData
-import
-DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTerminalFiniteCentral
-
-/-!
-# Finiteness of the actual closed triangle block fundamental group
-
-The original product host generates the fundamental group after the three actual fillings.
-Its native pants boundaries give the simultaneous relation and the section generators, while
-its original fibre is central and each actual meridian imposes the specified slope relation.
-The spherical triangle quotient, Euler abelianization and Schur argument prove finiteness of
-this actual group. A final basepoint change gives the frozen closed-carrier endpoint.
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTerminalFiniteHost
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTerminalFiniteBase
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTerminalFiniteSlopeData
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTerminalFiniteCentral
 
 set_option autoImplicit false
 noncomputable section
-open Set DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open Set DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Topology ContinuousMap unitInterval
 universe u
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 namespace SeifertBlock
 variable {W : CompactCarrier.{u}} {d : SeifertData} (B : SeifertBlock W d)
 
@@ -34,7 +20,7 @@ theorem exists_finite_fundamentalGroup_of_closed_three_cones (hclosed : d.ports 
   let hk := d.closedThreeCones_kind hclosed hcones
   obtain ⟨b, β, hgen, hboundary⟩ :=
     B.product.base.exists_closedTriangleBoundaryGeneratorsOfKind hk
-  let a := fun j => GC.Topology.markedMap
+  let a := fun j => DifferentialGeometry.Topology.markedMap
     (B.product.base.boundaryCircle (Fin.cast hk.symm j)) 1 (β j)
       (FundamentalGroup.fromPath ⟦circleLoop⟧)
   let p₀ := B.product.closedTriangleBaseSlice b
@@ -54,7 +40,7 @@ theorem exists_finite_fundamentalGroup_of_closed_three_cones (hclosed : d.ports 
     intro j
     let m := closedConeFillingEquiv (d := d) hclosed hcones (e j)
     have hr : ∀ γ : Path b (B.product.base.boundaryCircle (B.port (.inr m)) 1),
-        h (GC.Topology.markedMap (B.product.base.boundaryCircle (B.port (.inr m))) 1 γ
+        h (DifferentialGeometry.Topology.markedMap (B.product.base.boundaryCircle (B.port (.inr m))) 1 γ
           (FundamentalGroup.fromPath ⟦circleLoop⟧)) ^ (d.fillingSlope m).1 *
             z ^ (d.fillingSlope m).2 = 1 := fun γ => B.filledBaseSlice_fibre_relation b m γ
     dsimp only [m, e] at hr
@@ -81,4 +67,4 @@ theorem closedTriangle_finite_fundamentalGroup
   exact Finite.of_surjective (fundamentalGroupChangeBasepoint γ)
     (fundamentalGroupChangeBasepoint γ).surjective
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

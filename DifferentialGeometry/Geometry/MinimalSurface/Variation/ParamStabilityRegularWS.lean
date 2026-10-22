@@ -5,15 +5,6 @@ import DifferentialGeometry.Geometry.MinimalSurface.Curvature.DiskJacobiPotentia
 import DifferentialGeometry.Geometry.Measure.Area.InducedVolume
 import DifferentialGeometry.Geometry.Metric.Coordinates.InnerExpansion
 
-/-!
-# S-W-STAB G2：Morrey attainer 在 regular part 上的 stability inequality
-
-`ParamNormalSecondDensityWS` 的逐点公式 + 最小曲面性质（`hmean`）+ Gauss 型代数
-（`normal_jacobi_coefficient_eq_scalar_gauss_of_zero_mean_curvature_complex`）给出
-`d²/dt² dens(F_t)(z) = dens(U)(z) · (|∇φ|² − φ²(Ric(ν,ν) + |II|²))`；
-再按 `NormalSecondIntegral` 的方式把 `∫_K` 换成 `∫_N ⋯ dμ_{gN}`，与 G1 的 `0 ≤ ∫_K ∂_t² dens` 合并。
--/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -36,8 +27,6 @@ private local instance (N : TopologicalSpace.Opens ℂ) : SigmaCompactSpace N :=
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M] [T2Space M]
 
-/-- 逐点 Jacobi 形：`d²/dt² dens(F_t)(z) = dens(U)(z) · (|∇φ|² − φ²(C + S))`，
-`C = Σ_i ⟨R(ν,P_i)P_i,ν⟩`（= `Ric(ν,ν)`），`S = |II|²`。 -/
 theorem deriv2_areaDensity_eq_jacobi_WS (hdim : Module.finrank ℝ E = 3)
     (N : TopologicalSpace.Opens ℂ) (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (U : ℂ → M)
     (hU : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ (fun q : N => U q))
@@ -181,7 +170,6 @@ private theorem contMDiff_tangent_smul_WS2 :
   exact (e.linear ℝ hy).map_smul y.1 y.2.snd
 
 omit [FiniteDimensional ℝ E] [T2Space M] in
-/-- 任何满足 `Wsec q = φ q • ν q`（`q ∈ N`）的截面 `Wsec` 在 `N` 上光滑（作为 `TM` 值映射）。 -/
 theorem contMDiffOn_normalSection_WS (N : TopologicalSpace.Opens ℂ) (U : ℂ → M)
     (ν : ∀ q : N, TangentSpace 𝓘(ℝ, E) (U q))
     (hν : ContMDiff 𝓘(ℝ, ℂ) (𝓘(ℝ, E).tangent) ∞
@@ -214,11 +202,6 @@ private theorem gradFun_eq_zero_of_notMem_tsupport_WS {N : TopologicalSpace.Open
   rw [gradFun_def, hd]
   exact map_zero _
 
-/-- **G2 `stability_inequality_regular_WS`.**  Morrey attainer `u` 在光滑竞争者类里面积极小，
-`N ⊆` 开单位盘是 `U` 的 regular part（immersion），`ν` 光滑单位法向（显式参数），`hmean` 是 `N` 上
-平均曲率为 0（显式参数；Morrey disk 由 harmonic + conformal 得到）。则对所有 `φ ∈ C_c^∞(N)`：
-`∫_N (|∇φ|² − φ²(Ric(ν,ν) + |II|²)) dμ_{gN} ≥ 0`
-（`Ric(ν,ν) = Σ_i⟨R(ν,P_i)P_i,ν⟩`，`P_i = dU(b_i)`）。 -/
 theorem stability_inequality_regular_WS (hdim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (W : Set M) (γ : freeLoop M)
     {u : C(closedDisk, M)} {U : ℂ → M} (hExt : SmoothDiskExtension (E := E) u U)

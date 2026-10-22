@@ -22,11 +22,11 @@ open Bornology Bundle Filter Function Set
 open DifferentialGeometry
 open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Perelman
 open scoped ContDiff Manifold Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 variable {E H M : Type*}
   [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -278,7 +278,7 @@ theorem lInj_isOpen_of_rm
   rw [hEq] at hm
   exact hm
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end
 
@@ -286,10 +286,10 @@ set_option autoImplicit false
 noncomputable section
 open Set Filter Bornology
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 variable {E H M : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [NeZero (Module.finrank ℝ E)] [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -482,7 +482,7 @@ theorem exists_open_lMinDomain_of_compact_action_sublevel
     (eventually_mem_lMinDomain_of_compact_action_sublevel S hS T x hmin hρ hρσ hscalar K hK hU hconf hA)
   exact ⟨V, hVopen, hZV, hVsub⟩
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end
 
@@ -490,10 +490,10 @@ set_option autoImplicit false
 noncomputable section
 open Set MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 variable {E H M : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [NeZero (Module.finrank ℝ E)] [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -544,16 +544,16 @@ theorem exists_open_lMinDomain_of_action_lt_frontier_barrier
     simpa only [threshold, sub_zero, mul_assoc, pow_succ] using hgap
   exact (not_lt_of_ge hthreshold) (hαact.trans_lt hA)
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end
 
 noncomputable section
 open Set Filter Bornology
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 variable {E H M : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
  [NeZero (Module.finrank ℝ E)] [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
  [PseudoMetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M] {D : RealTimeInterval}
@@ -662,15 +662,15 @@ theorem eventually_unique_lMinimizingVector_of_compact_action_sublevel
   rw [← hΦeq hnW, ← hΦeq hnV]
   exact hWend (φ n)
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 end
 
 noncomputable section
 open Set Filter Bundle
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 variable {E H M : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
  [NeZero (Module.finrank ℝ E)] [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
  [PseudoMetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M] {D : RealTimeInterval}
@@ -719,5 +719,5 @@ theorem isOpen_setOf_unique_nonconjugate_minimizer_of_compact_action_sublevel
     hact.eventually (Iio_mem_nhds hZ.2.2.2.2)] with W hW hWnc hWU hWA
   exact ⟨hW.1, hW.2, hWnc, hWU, hWA⟩
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 end

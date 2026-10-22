@@ -1,30 +1,7 @@
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainSequenceHeadFCW
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainFc44
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyFC42SequenceBindings
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyFC42SequenceBindings
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GFinalClosed
-
-/-!
-# PBR02 certificate part, PBR03 threshold and FC44 closed binding on the same-source head
-
-Lane S-FC-WRAP5 (suffix `_FCW`), group G16. Review 78 Q12 (D78-12): the consumers of
-`StaticRegisterV4CertificateFCW` (`pbr02_certificate_FCW`, `closedSeq_of_rows_FCW`,
-`pbr03_threshold_FCW`) took a global `hrows` over ALL `T R`; the head of
-`closed_rows_sequence_head_of_rowsAt_FCW` instead produces ONE strategy, ONE register-indexed
-parameter record with the common late tail `n ≥ R.later.tail`, and at every member and base point a
-source with the FDC facts and rows linked at `D_R`. The consumers `_atDR_FCW` take the LOCAL layer
-`hrowsAt` only (`ClosedFdcFacts74 D_R → ∃ Rw, ClosedRowsLinkAtU74 S B D_R Rw`), choose `x₀` from the
-nonempty `M.X` AFTER `n` and forget `∃ Rw, link` to the rows `Rw` only at the final call of
-`exists_strongCertificate_of_rows_GFIN`. They return and consume the actual `n` (not
-`R.later.tail`).
-
-* `pbr02_certificate_atDR_FCW`: PBR02 in full (static fields, FC42 form (b)) on the head.
-* `closedSeq_atDR_FCW`: the per-sequence closed binding (tail `n`).
-* `pbr03_threshold_atDR_FCW`: PBR03 (closed threshold, nonnegative branch included).
-* `fc44_closed_binding_atDR_FCW`: FC44's closed binding: the stage part of
-  `fc44_closed_binding_RGC` at the head's strategy (only `T.Nb`, `T.cw` are read) and, at every
-  register, the head's member part (every consumer reads the SAME assignment).
--/
 
 set_option autoImplicit false
 
@@ -32,10 +9,10 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry GC.Endpoint GC.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Analysis
 open DifferentialGeometry.Geometry.Curvature
-open GC.GraphManifold GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -44,11 +21,6 @@ universe u
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-
-/-- **PBR02, certificate part, on the same-source head** (B:10257–10275): the static data of
-`pbr02_staticEZ_RGC` AND, at every register on every member from the common tail `n ≥ R.later.tail`
-on, a closed strong certificate `Dc` (rim-product clause) and, by FC42 form (b), a raw graph
-presentation or a closed auxiliary `sec ≥ 0` metric. Only the local layer `hrowsAt` is assumed. -/
 theorem pbr02_certificate_atDR_FCW (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ x, 0 < x → 0 < A x) (Wseq : ℕ → CompactCarrier.{u})
     (gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier)
@@ -90,9 +62,6 @@ theorem pbr02_certificate_atDR_FCW (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
   exact ⟨M, hM, ⟨x₀⟩, fun y => (hS y).imp fun S' h => h.1, D.toClosed.toClosedCertificate,
     D.toClosed.rimProduct, D.raw_or_aux_nonneg (Wseq m)⟩
 
-/-- **The per-sequence closed binding on the same-source head**: on every closed standing sequence
-there is a tail `n` (the head's actual `n_good`) on which every member has a closed strong
-certificate (the `closedSeq` input of the common static threshold). -/
 theorem closedSeq_atDR_FCW (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ x, 0 < x → 0 < A x)
     (hrowsAt : ∀ (T : ClosedThresholdsV4 (earlyDataSharedV4 K))
@@ -115,10 +84,6 @@ theorem closedSeq_atDR_FCW (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
   obtain ⟨-, -, -, -, Dc, hDc, -⟩ := ht m hm
   exact ⟨Dc, hDc⟩
 
-/-- **PBR03, the closed static threshold, on the same-source head** (B:10277–10333, the
-nonnegative branch included, form (b)): there is `w₀ < ω₃` such that every closed connected member
-with finite curvature scales at volume ratio `w₀` and the whole-ball derivative bounds is a graph
-manifold (raw presentation) or carries a closed auxiliary `sec ≥ 0` metric. -/
 theorem pbr03_threshold_atDR_FCW (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ x, 0 < x → 0 < A x)
     (hrowsAt : ∀ (T : ClosedThresholdsV4 (earlyDataSharedV4 K))
@@ -141,13 +106,6 @@ theorem pbr03_threshold_atDR_FCW (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     fun W _ _ _ D hp =>
       exists_rawGraphPresentation_or_aux_nonneg_of_certificate_of_rimProduct W D hp
 
-/-- **FC44's closed binding on the same-source head** (B:9998–10024, B:10336): ONE strategy `T`
-(the head's), the register inhabited, the validity record, and at EVERY register `R` the stage part
-of `fc44_closed_binding_RGC` (the chain's numbers are `R`'s stage values chosen first, PR10's `C_ρ`
-dominates every constant, `C_ρ Δ Λ < 10⁻⁶`; read from `T.Nb`, `T.cw` only) together with the head's
-member part at the SAME `ε_r, δ, Λ_z` and the common tail `n ≥ R.later.tail`: on every member the
-model with its identification and, at every base point, the source with its FDC facts and rows at
-`D_R`. -/
 theorem fc44_closed_binding_atDR_FCW (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ x, 0 < x → 0 < A x) (Wseq : ℕ → CompactCarrier.{u})
     (gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier)

@@ -7,7 +7,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle Filter Set
 open scoped ContDiff Manifold Topology
@@ -698,6 +698,6 @@ theorem exists_lRegularizedExt
   refine ⟨alpha, halpha, fun s hs ↦ hsolOpen s ?_⟩
   exact ⟨by linarith [hs.1], by linarith [hs.2]⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end

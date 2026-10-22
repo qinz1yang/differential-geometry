@@ -1,19 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRowsA4V2bOBD
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroSelectedCoresZQ
 
-/-!
-# The 74b heads with the Z1 cores produced (lane S-ZQ, suffix `_ZQ`), group G1
-
-`BoundarySupply.zeroSelectedCores_ZQ` (BoundaryZeroSelectedCoresZQ) removes the input `Q` from the
-older V2b / `74b` heads as well (the V32 heads are in BoundaryZeroSelectedCoresConsumerZQ):
-
-* `exists_zeroCuspExit74b_ZQ`, `boundary_rows_of_actual_decomposition74b_ZQ`,
-  `boundary_strongCertificate_of_actual_decomposition74b_ZQ` (BoundaryRowsHeadV2bOBD);
-* `caaMember_of_actual_decomposition74b_ZQ` (BoundaryCaaMemberV2bOBD);
-* `boundary_strongCertificate_A4_ZQ`, `caaMember_A4_ZQ` (BoundaryRowsA4V2bOBD; the CAA02 / BBR03
-  member conclusion with A4 produced).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -21,10 +8,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Analysis DifferentialGeometry.Topology GC.GraphManifold
-  GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -48,8 +35,6 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
 
-/-- **The CAA02 / BBR03 member conclusion from the boundary landing, Z1 cores produced**
-(`caaMember_of_actual_decomposition74b_OBD` without `Q`). -/
 theorem BoundaryGaf02ChainE.caaMember_of_actual_decomposition74b_ZQ
     (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
     (dec : BoundaryActualDecompositionV2b C.toChain)
@@ -70,8 +55,6 @@ namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-/-- **The zero / cusp exit of the boundary landing, Z1 cores produced**
-(`exists_zeroCuspExit74b_OBD` without `Q`). -/
 theorem exists_zeroCuspExit74b_ZQ (dec : BoundaryActualDecompositionV2b C.toChain)
     {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
     (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
@@ -81,8 +64,6 @@ theorem exists_zeroCuspExit74b_ZQ (dec : BoundaryActualDecompositionV2b C.toChai
   obtain ⟨Et, cc, hEt, hcc⟩ := C.exists_cuspExit_OBD hrd hrd4 hrdc hprem hθ
   exact ⟨⟨Et, hEt, zero, ⟨σ, fun k => ⟨(hz k).1, (hz k).2.1⟩⟩, cc, hcc⟩⟩
 
-/-- **BD2 head on v2b, Z1 cores produced** (`boundary_rows_of_actual_decomposition74b_OBD`
-without `Q`; the stage lift `hlift` is the remaining input). -/
 theorem boundary_rows_of_actual_decomposition74b_ZQ
     (dec : BoundaryActualDecompositionV2b C.toChain)
     (geom : BoundaryGeometricExports74b C.toChain dec)
@@ -99,8 +80,6 @@ theorem boundary_rows_of_actual_decomposition74b_ZQ
   obtain ⟨X, -⟩ := hlift zc
   exact boundary_rows_of_actual_decomposition74b_of_exits_OBD C.toChain dec geom X
 
-/-- **§R final shape, head form, Z1 cores produced**
-(`boundary_strongCertificate_of_actual_decomposition74b_OBD` without `Q`). -/
 theorem boundary_strongCertificate_of_actual_decomposition74b_ZQ
     (dec : BoundaryActualDecompositionV2b C.toChain)
     (geom : BoundaryGeometricExports74b C.toChain dec)
@@ -118,8 +97,6 @@ theorem boundary_strongCertificate_of_actual_decomposition74b_ZQ
     C.boundary_rows_of_actual_decomposition74b_ZQ dec geom hrd hrd4 hrdc hprem hθ hlift
   exact ⟨Et, hEt, Rw, L, exists_strongCertificate_of_rows_GFIN Rw⟩
 
-/-- **§R final shape with A4 and the Z1 cores produced** (`boundary_strongCertificate_A4_OBD`
-without `Q`; remaining inputs: the exports rows `hG4 / hG6 / hG6c / hG7 / hdisk` and `hlift`). -/
 theorem boundary_strongCertificate_A4_ZQ
     (hβ2 : β 2 ≤ 1 / 10000000) (hγ : γ ≤ 1 / 2) (hd : γ + β 2 < 1 / 10) (hK : 5 ≤ K)
     (hn : 32 * (1000000 * Δ) ≤ (n : ℝ)) (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8)
@@ -178,8 +155,6 @@ theorem boundary_strongCertificate_A4_ZQ
   exact ⟨dec, geom, C.boundary_strongCertificate_of_actual_decomposition74b_ZQ dec geom hrd hrd4
     hrdc hprem hθ (hlift dec)⟩
 
-/-- **The CAA02 / BBR03 member conclusion with A4 and the Z1 cores produced**
-(`caaMember_A4_OBD` without `Q`). -/
 theorem caaMember_A4_ZQ
     (hβ2 : β 2 ≤ 1 / 10000000) (hγ : γ ≤ 1 / 2) (hd : γ + β 2 < 1 / 10) (hK : 5 ≤ K)
     (hn : 32 * (1000000 * Δ) ≤ (n : ℝ)) (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8)

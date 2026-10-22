@@ -3,25 +3,14 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SepRhoPlusFi
 
 set_option autoImplicit false
 
-/-!
-# Recent supply 实际生产 SEPseq / Actual scale separation from recent supply
-
-`RecentCutoffSupply_C11S` 对任意 real query time 成立，只要求 birth 属于 `[t/2,t]`，
-没有 query horizon 条件。`young_cap_birth_late_P6EV` 同时支付该窗口和晚期 recenter。
-固定 m 后选 K 和 eta，实际得到原 SEPseq 的双天花板；完全不消费 haccuracy。
-
-所有阈值只依赖实际 fixed F/q/records 和 m，在选择 sequence indices 前已经存在。
-SCRS⁺ consumer 仅解包一次，canonical windows、recent 和 late birth 使用同一份 records。
--/
-
 noncomputable section
 
 open Set Filter
-open DifferentialGeometry DifferentialGeometry.PDE.RicciFlow GC.GeneralFlow
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped NNReal Topology
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -42,9 +31,8 @@ private theorem ceiling_absorption_CXW (q : CutoffParameters)
       _ ≤ max N (N ^ 2 * q.neckRadius 0 ^ 2) := le_max_right _ _
   · exact mul_le_mul_of_nonneg_right (le_max_left _ _) (inv_nonneg.mpr (sq_nonneg _))
 
-/-- 固定 m 的全部 young queries 都满足分离 / Uniform separation for each fixed m. -/
 theorem sepRhoPlus_young_of_recent_CXW {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (q : CutoffParameters) (records : CutoffRecords_C11S F q)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters) (records : CutoffRecords_C11S F q)
     (hcan : ∀ n i b, ((records n i).static b).hasCanonicalWindow)
     (heps : q.modelAccuracy ≤ 1 / 2) (hanti : AntitoneOn q.neckRadius (Ici 0))
     (hlim : Tendsto q.delta atTop (𝓝 0)) (hrecent : RecentCutoffSupply_C11S records) :
@@ -94,9 +82,8 @@ theorem sepRhoPlus_young_of_recent_CXW {P : OrientedThreeStage.{u}} {g : P.Metri
     (q.neckRadius_pos t ht0) hrec hbudget
   exact (ceiling_absorption_CXW q hanti ht0 hN.le).trans hs
 
-/-- 原 SEPseq 全量词形 / Full original sequence shape, with arbitrary observation indices. -/
 theorem sepSeq_of_recent_CXW {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (q : CutoffParameters) (records : CutoffRecords_C11S F q)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters) (records : CutoffRecords_C11S F q)
     (hcan : ∀ n i b, ((records n i).static b).hasCanonicalWindow)
     (heps : q.modelAccuracy ≤ 1 / 2) (hanti : AntitoneOn q.neckRadius (Ici 0))
     (hlim : Tendsto q.delta atTop (𝓝 0)) (hrecent : RecentCutoffSupply_C11S records) :
@@ -114,12 +101,11 @@ theorem sepSeq_of_recent_CXW {P : OrientedThreeStage.{u}} {g : P.Metric}
   filter_upwards [ht.eventually_ge_atTop T] with k hk i b hupper hage
   exact hT (ν k) i b (t k) hk hupper hage
 
-/-- SCRS⁺ 同一次选择给出全部供给 / One SCRS⁺ witness supplies actual SEPseq. -/
 theorem sepSeq_of_scrsPlus_CXW {pB : CutoffParameters} {Γ : ClosedBirthConstants}
     {P : OrientedThreeStage.{u}} {g : P.Metric} {Cdist : ℝ≥0} {cMax Dstar εReserve : ℝ}
     {T : BlockTower_C11W pB Γ P g Cdist cMax Dstar εReserve}
     (h : SameConstructionRetentionSupplyPlus_C11GT6 T) (heps : pB.modelAccuracy ≤ 1 / 2) :
-    ∃ (F : GC.Interface.RawSurgery P g) (q : CutoffParameters)
+    ∃ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters)
       (records : CutoffRecords_C11S F q),
       F.tower = T.toChain.tower ∧
       (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A T.toChain).delta t ∧
@@ -140,4 +126,4 @@ theorem sepSeq_of_scrsPlus_CXW {pB : CutoffParameters} {Γ : ClosedBirthConstant
   exact ⟨F, q, records, hsame.1, hsame.2.1, hsame.2.2.2.2.2.2,
     sepSeq_of_recent_CXW F q records hcaps.1 hqeps hprof.2.1 hprof.2.2 hcaps.2.1⟩
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

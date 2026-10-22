@@ -7,10 +7,10 @@ set_option autoImplicit false
 noncomputable section
 
 open Set
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -85,4 +85,4 @@ theorem RetainedCoreHistory.exists_crossing_bad_point_terminal
     obtain ⟨y, t, hat, ht0, htη, -, hR, ⟨hθ, hcwp⟩, hbad⟩ := hnot
     exact ⟨y, t, hat, ht0, htη, hR, hθ, hcwp, hbad⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

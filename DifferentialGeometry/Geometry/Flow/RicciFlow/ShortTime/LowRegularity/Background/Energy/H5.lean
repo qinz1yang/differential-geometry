@@ -6,7 +6,7 @@ noncomputable section
 open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal NNReal InnerProductSpace
 
-namespace DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 open DifferentialGeometry.Analysis
 open DifferentialGeometry.Integral.L2
@@ -794,6 +794,6 @@ theorem exists_galerkin_energy_five_bound_parameters_background (hDim : Module.f
     exists_galerkin_energy_five_bound_of_three_four_bounds_parameters_raw_background (I := I) (M := M) hDim g₀ g_bg
   exact ⟨Ctop₄, Kr2, Kr1, Kcap, hCtop₄, hKr2, hKr1, hKcap, hord⟩
 
-end DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 end

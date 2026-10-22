@@ -11,11 +11,11 @@ noncomputable section
 
 open Set Filter
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -427,4 +427,4 @@ theorem RetainedCoreHistory.eventually_terminal_scalar_bound_at_distance_of_chai
       (x n)) continuous_const) fun w hw => hn w ?_
   exact lt_of_le_of_lt hw ((ENNReal.ofReal_lt_ofReal_iff (by positivity)).mpr hlt)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

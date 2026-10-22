@@ -4,11 +4,11 @@ set_option autoImplicit false
 noncomputable section
 open scoped Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped _root_.Manifold ContDiff ENNReal
 
 universe u
@@ -97,4 +97,4 @@ theorem standardRmNormSq3_roundCylinder_scalar_one :
   rw [standardRmNormSq3_diag]
   norm_num [rmSecNormSq3, sec12Ric3, sec13Ric3, sec23Ric3]
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

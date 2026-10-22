@@ -1,13 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.FieldBandSmooth
 
-/-!
-# Consumer of the smooth LC33 product: the row's normalizations
-
-`radialBand_gradient_diffeomorph_height` reads off LC33's normalizations `η (F (x, u)) = u` and
-`F (x, 1) = x` for the diffeomorphism of manifolds with boundary
-`F : η⁻¹(1) × [1/8, 3] ≅ η⁻¹[1/8, 3]` of `radialBand_gradient_diffeomorph`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -32,7 +24,6 @@ variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
-/-- LC33's normalizations for the smooth product: `η ∘ F = pr₂` and `F (·, 1) = id`. -/
 theorem radialBand_gradient_diffeomorph_height {m : ℕ} (hdim : Module.finrank ℝ E = m + 1)
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g) {p : M}
     {η : M → ℝ} {ε : ℝ≥0} {e : ℝ} (hε1 : (ε : ℝ) < 1) (he : e < 1 / 40)

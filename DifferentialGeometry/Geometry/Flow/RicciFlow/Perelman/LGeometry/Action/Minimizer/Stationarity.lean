@@ -4,7 +4,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle Filter MeasureTheory Set
 open scoped ContDiff Manifold Topology
@@ -53,6 +53,6 @@ theorem lRegularizedAction_stationary_of_isLocalMin
   simp only [hva, hvb, map_zero, zero_apply, zero_sub] at hzero
   linarith
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end

@@ -18,10 +18,10 @@ open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 open scoped ContDiff Manifold Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman
 
 variable {E H M : Type*}
   [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -317,4 +317,4 @@ theorem lActBranch_trace_le_of_rm
     (by simpa only [Real.sq_sqrt hsigma.le] using hRm)
     x (lExp S T x Z sigma)
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

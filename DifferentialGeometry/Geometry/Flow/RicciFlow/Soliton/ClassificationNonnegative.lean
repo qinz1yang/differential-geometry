@@ -269,7 +269,6 @@ theorem normalizedGradientRicciSoliton_isometry_classification_of_nonnegative_of
   · exact Or.inl ⟨hs, hc⟩
   · exact Or.inr ⟨hc, hs⟩
 
-
 theorem normalizedGradientRicciSoliton_isometry_classification_of_nonnegative_of_nonvanishing_top_form
     {g : SmoothRiemannianMetric I M} {f : C^∞⟮I, M; ℝ⟯}
     (h : normalizedGradientRicciSoliton (I := I) g f)
@@ -335,7 +334,5 @@ theorem normalizedGradientRicciSoliton_isometry_classification_of_nonnegative_of
       ⟨hsphere.mp hs, fun hh => hg (hgaussian.mpr hh), fun hh => hc (hcylinder.mpr hh)⟩)
   · exact Or.inr (Or.inr
       ⟨hcylinder.mp hc, fun hh => hg (hgaussian.mpr hh), fun hh => hs (hsphere.mpr hh)⟩)
-
-
 
 end DifferentialGeometry.Geometry

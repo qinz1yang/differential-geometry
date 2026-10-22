@@ -1,9 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.SmallFields
 import DifferentialGeometry.Geometry.Collapse.LocalExport.ZeroModelBall
-/-!
-The complete selected radial specification returns to the original source along its small model.
-The same function and selected metric control the gradient and cutoff clauses.
--/
+
 set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Manifold Set Bundle
@@ -25,7 +22,7 @@ theorem smallModel_radial_spec_back
     LipschitzWith (Real.toNNReal (1 + ε)) radial ∧
       (∃ O : Set S.Carrier, IsOpen O ∧
         {x : S.Carrier | lo ≤ dist x center ∧ dist x center ≤ hi} ⊆ O ∧
-       
+
         ContMDiffOn I3 𝓘(ℝ, ℝ) ∞ radial O) ∧
       (∀ x, |radial x - Metric.infDist x {center}| < e) ∧
       (∀ x, x ∉ {x : S.Carrier | 1 / 20 < dist x center ∧ dist x center < 20} →
@@ -109,7 +106,7 @@ theorem smallModel_radial_spec_back
     LipschitzWith (Real.toNNReal (1 + ε)) radial ∧
       (∃ O : Set S.Carrier, IsOpen O ∧
         {x : S.Carrier | lo ≤ dist x center ∧ dist x center ≤ hi} ⊆ O ∧
-       
+
         ContMDiffOn I3 𝓘(ℝ, ℝ) ∞ radial O) ∧
       (∀ x, |radial x - Metric.infDist x {center}| < e) ∧
       (∀ x, x ∉ {x : S.Carrier | 1 / 20 < dist x center ∧ dist x center < 20} →

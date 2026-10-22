@@ -3,7 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborho
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Set CanonicalNeighborhood
 open DifferentialGeometry.CheegerGromovCompactness
@@ -51,4 +51,4 @@ theorem exists_ancientKappa_riemannianEDist_sub_le
   · intro r hr z
     exact (hR r (hr.2.trans ht) z).2
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

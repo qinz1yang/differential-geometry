@@ -12,7 +12,7 @@ noncomputable section
 open Bundle Filter Set
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian.AlongCurve (chartCurve)
@@ -190,12 +190,12 @@ theorem mfderivWithin_Iic_eq_of_eqOn_comp {f : M → N} {γ : ℝ → M} {α : �
 
 end OneSided
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman
 
 universe u
 variable {H : ObservedHistory.{u}}
@@ -794,4 +794,4 @@ end Minimizer
 
 end LWindow
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

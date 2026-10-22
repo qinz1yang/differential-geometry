@@ -2,11 +2,6 @@ import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPhasePhysicalFram
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorAtlasMetric
 import DifferentialGeometry.Geometry.Metric.Comparison.CurveLength
 
-/-!
-Actual phase rays with an original boundary pole have only positive physical existence times.
-Whole positive birth and native maximal interval connectivity yield positive downclosure.
--/
-
 set_option autoImplicit false
 
 noncomputable section

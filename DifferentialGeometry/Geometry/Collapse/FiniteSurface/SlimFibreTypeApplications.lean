@@ -1,13 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimFibreType
 
-/-!
-# Consumer: the zero fibre inherits compactness and connectedness from the factor
-
-`compactSpace_connectedSpace_zeroLevel_of_splitting`: under the hypotheses of
-`nonempty_homeomorph_zeroLevel_of_splitting`, the ENTIRE zero level `{y ∈ S | η y = 0}` is compact,
-and connected whenever the zero factor of `N` is connected (LFR20 step 4: "this gives connectedness").
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -27,7 +19,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [RiemannianBundle (fun x : N => TangentSpace I x)] [IsRiemannianManifold I N]
   [CompleteSpace N] {r : ℕ∞} {W : Type*} [MetricSpace W]
 
-/-- **Consumer.** The zero level is compact, and connected if the zero factor is. -/
 theorem compactSpace_connectedSpace_zeroLevel_of_splitting [CompactSpace W]
     (G : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : N → Type _))
     (hr : 2 ≤ r)

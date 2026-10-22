@@ -8,7 +8,6 @@ noncomputable section
 namespace DifferentialGeometry
 namespace Tensor0SBundle
 
-
 open scoped Manifold ContDiff BigOperators
 open Bundle
 

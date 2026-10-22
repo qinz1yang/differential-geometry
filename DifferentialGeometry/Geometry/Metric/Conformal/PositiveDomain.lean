@@ -28,8 +28,6 @@ private theorem contMDiff_neg_log_on_positive_domain {δ : M → ℝ}
       hd.contMDiffAt
   exact hlog.neg
 
-/-- The actual conformal metric on the positive domain of the original
-smooth defining function. No metric or metric-existence premise is used. -/
 def canonicalPositiveDomainMetric (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {δ : M → ℝ} (hδ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ δ)
     (U : TopologicalSpace.Opens M) (hU : ∀ x : M, x ∈ U ↔ 0 < δ x) :
@@ -38,8 +36,6 @@ def canonicalPositiveDomainMetric (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (fun x : U => -Real.log (δ (x : M)))
     (contMDiff_neg_log_on_positive_domain hδ U hU)
 
-/-- Its inner product is exactly the prescribed `δ⁻²` multiple of the
-restriction of the same original metric. -/
 theorem canonicalPositiveDomainMetric_inner
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {δ : M → ℝ}
     (hδ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ δ)
@@ -51,9 +47,6 @@ theorem canonicalPositiveDomainMetric_inner
   simp only [two_mul, Real.exp_add, Real.exp_neg,
     Real.exp_log ((hU x).1 x.property), pow_two]
 
-/-- On an open region where the defining function equals one, the constructed
-metric and the restricted original metric have equal inner-product germs.
-The set where `δ = 1` is not assumed to be open. -/
 theorem canonicalPositiveDomainMetric_inner_eventuallyEq
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {δ : M → ℝ}
     (hδ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ δ)
@@ -71,9 +64,6 @@ variable [SecondCountableTopology M]
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-/-- The explicitly constructed metric is simultaneously complete and
-homogeneously regular. Both conclusions concern the same `δ`, domain, and
-original metric; the positive domain may be empty or disconnected. -/
 theorem canonicalPositiveDomainMetric_complete_homogeneous
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {δ : M → ℝ}
     (hδ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ δ)

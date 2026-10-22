@@ -5,7 +5,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle
 open DifferentialGeometry.Geometry
@@ -88,6 +88,6 @@ theorem normalizedShrinkerMass_alternative_values_ne :
   have hpos : (0 : ℝ) < Real.exp (-1) := Real.exp_pos _
   linarith
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

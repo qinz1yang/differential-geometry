@@ -6,40 +6,23 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SeedsKL84Glue_
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.KcoreA2Inputs_O45
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.ObservedComparison
 
-/-!
-# CH12-O63 G2: `hSTEP866 v3` from the two production contracts (`[FROZEN] CH12-O63`)
-
-`step866_v3_of_contracts_O63 Hp hSeed hU : hSTEP866 v3` (`[FROZEN v3] CH12-O57`, text = hSTEP
-binder of `hBS_O57`), with `hSeed` = `child_to_seedStrip866` and `hU` = `hUnscathed866`
-(`[FROZEN] CH12-O57 G2`, binder types of `frozen_seedStrip_O57` / `frozen_hU_O57`, verbatim).
-Inside the STEP: `depth_reach_O63` at `w := (1-ε)ω₃` with the extension step `hExt` built from
-the bottom volume → `child_select_O57` (θ) → Child IH at `(a, y, θ r)` → `hSeed` (child radius
-`θ r`) → `hU` (`σ := σ_c θ`, `ℓ := ℓ_c θ²`); final depth `τ₀ᴼ (σ_f r)²`, `σ_f := τ'/2`; then the
-S111 tail (`enlarged_rm_kl82_O42` + `traced_region_S111`) on radius `σ_f r`.
-Constants (v3 order): `τ₆ := min (c_O σ_f²/4) (σ_f²/(64(B_O+16)))`, `K₆ := B_O/σ_f²`,
-`κ₆ := σ_f/4`, `C₆ := C₀`, `Λ₆ := τ₁+τ₂+2`, `b₆ := min b₀ (min (1/2) (ρ_O/2))`,
-`T₆ := max T₀ (2 T_O)`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
+  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
   DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Riemannian
   DifferentialGeometry.Geometry.Riemannian.VolumeComparison DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open scoped NNReal Manifold ContDiff
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- **G2** (`[FROZEN] CH12-O63`): Sublemma 86.6 in the v3 constant order from the two production
-contracts of the hG2c leaf. -/
 theorem step866_v3_of_contracts_O63 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     (hSeed : ∀ ε K κ τ₁ τ₂ : ℝ, 0 < ε → ε ≤ 1 / 2 → 0 < K → 0 < κ → 0 < τ₁ → 0 < τ₂ →
       ∃ σ ℓ wst : ℝ, 0 < σ ∧ σ ≤ 1 ∧ 0 < ℓ ∧ ℓ ≤ τ₁ ∧ 0 < wst ∧
       ∀ s : RegularSlice F.observation, let N := sliceTowerHistory_CX2 s;
@@ -258,7 +241,6 @@ theorem step866_v3_of_contracts_O63 {P : OrientedThreeStage.{u}} {g : P.Metric}
     hreach (sliceTowerHistory_CX2 s) F.observation.eventTimes Phi u hPhi
       (fun v hv => hpinch s v ((Subtype.coe_le_coe.mpr hv).trans hus)) hfin hreg.2 x r c hr hc hru
       hsec hvolr hvol4 (fun a hau X hrega hlow hfamA hsecA hvolb => by
-        -- KL83.1 selection at the bottom, the Child IH, the seed strip and the extension
         obtain ⟨y, hy, hchild⟩ := hsel (sliceTowerHistory_CX2 s) a
           (X.point ((sliceTowerHistory_CX2 s).activeStage a) le_rfl
             ((sliceTowerHistory_CX2 s).activeStage_mono hau)) r hr (hsecA a le_rfl hau) hvolb
@@ -305,7 +287,6 @@ theorem step866_v3_of_contracts_O63 {P : OrientedThreeStage.{u}} {g : P.Metric}
             ⟨a', ha', Y, by rw [ha'eq]; ring, fun w haw hwa => by
               rw [mul_assoc σc θ r]; exact hY w haw hwa⟩
         exact ⟨ae, haa, Z, hae, hfam', hsec'⟩) (τ₀ * (τ' / 2) ^ 2) (by positivity) hdf
-  -- the S111 tail on the sub-family of radius `σ_f r`, `σ_f := τ'/2`
   have hσr : τ' / 2 * r ≤ r := mul_le_of_le_one_left hr.le hσ1
   have hr0 : 0 < τ' / 2 * r := mul_pos hσ hr
   have ha0 : (a : ℝ) = u - τ₀ * (τ' / 2 * r) ^ 2 := by rw [ha]; ring
@@ -382,4 +363,4 @@ theorem step866_v3_of_contracts_O63 {P : OrientedThreeStage.{u}} {g : P.Metric}
   exact traced_region_S111 (sliceTowerHistory_CX2 s) hau X hr0 hB₀ (by positivity)
     (mul_pos hκ hr) hκr4 hδs hKb hac hSF hrm w (haa'.trans haw) hwu hwcond
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

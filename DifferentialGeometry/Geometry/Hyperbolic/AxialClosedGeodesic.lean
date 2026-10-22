@@ -146,7 +146,6 @@ private theorem projection_projective_smul
     (proj_normalizedUniversalCoverDeckRepresentation
       g hg (-1 / 4) quarter_negative x₀ hsec i δ (Hyperboloid.hUpperIsometryEquiv 3 z))
 
-
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem exists_periodic_geodesic_of_mem_axial_thinRegion

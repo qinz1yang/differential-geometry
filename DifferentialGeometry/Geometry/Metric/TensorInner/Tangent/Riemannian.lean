@@ -6,7 +6,6 @@ import Mathlib.Geometry.Manifold.VectorBundle.Tangent
 import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
 import Mathlib.Topology.VectorBundle.Riemannian
 
-
 noncomputable section
 
 open Bundle Set IsManifold ContinuousLinearMap
@@ -47,7 +46,6 @@ end Tensor
 end DifferentialGeometry
 
 namespace TangentBundle
-
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]

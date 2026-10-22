@@ -3,7 +3,7 @@ import DifferentialGeometry.Geometry.Curve.VelocityFamily
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.Congruence
 
 noncomputable section
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 open Set Bundle Filter
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff _root_.Topology
@@ -257,6 +257,6 @@ theorem exists_lRegularizedGeodesicFamily_extension_to_boundary
       exact (show β (a0, r) = η (a0, r) from ite_eq_right hrO).trans
         ((hηcenter ⟨hrC.1, hrC.2⟩).trans (hτγ ⟨hrC.2.1.le, hr.2.2⟩))
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end

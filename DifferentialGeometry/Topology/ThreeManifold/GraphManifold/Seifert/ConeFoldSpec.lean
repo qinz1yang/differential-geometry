@@ -1,28 +1,12 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldApex
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldOuterProfile
 
-/-!
-# The frozen output of the cone-fold packet (interface of tiers T3 and T5)
-
-`ConeShape.FoldData σ` packages the two-dimensional reflection fold of the triangle
-`σ.triangle` onto `σ.basePlus`, the upper half of the base of the filled block: an open
-`U ⊇ σ.triangle` inside the upper half-plane, a map `f` smooth on `U` with positive Jacobian off
-the apices, reflection-stable open neighbourhoods `V i` of the walls on which `f ∘ σ.refl i =
-conj ∘ f`, the bijection `σ.triangle → σ.basePlus`, the branched apex germs `coneApexOne` and
-`coneApexTwo`, and the cusp control used by the descent: the modulus `‖f z‖` equals the outer
-profile `outerProfile σ.constK Y₁ Y₂ (Im z)` high in the cusp `∞`, and `‖f z + 3/2‖` equals
-`coneProfile σ.constK (cuspZeroHeight z)` deep in the cusp at `0` (one-cone shapes). The walls
-are `foldWall i = {z ∈ σ.triangle | σ.wallSide i z = 0}`. Consequences recorded here: the walls
-map into the real axis, every real value of `basePlus` is attained only on a wall, and
-`√σ.constK ≤ 1/2`.
--/
-
 set_option autoImplicit false
 noncomputable section
 open Complex Set Filter Topology
 open scoped ContDiff ComplexConjugate
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace ConeShape
 
@@ -126,4 +110,4 @@ end FoldData
 
 end ConeShape
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

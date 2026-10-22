@@ -69,9 +69,6 @@ private theorem smooth_chart_gradient
   apply Complex.ext <;> simp [Function.comp_def,
     Complex.equivRealProdCLM_symm_apply, div_eq_mul_inv]
 
-/-- Two distinct regular preimages with the same tangent plane admit disjoint
-graph germs for the original metric leading projection. Unlike the branch-local
-graph supplier, these preimages need not lie near one source base point. -/
 theorem chartLeadingPlaneProjection_exists_tangent_collision_germs
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (hd3 : Module.finrank ℝ E = 3)

@@ -9,11 +9,11 @@ set_option autoImplicit false
 noncomputable section
 open scoped Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
 open Bundle Filter Set
 open scoped _root_.Manifold ContDiff ENNReal
@@ -213,4 +213,4 @@ theorem terminalLimitBallInjectivity_of_curvatureAndNoncollapse
   exact hasInjRadiusAt_of_injOn_expMap F x₀ (mul_pos hiota hrho_pos)
     (hinj F.M F.metric hrmc x₀ rho hrho_pos (fun y hy => hBctrl y hy) hvol)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

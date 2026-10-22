@@ -4,44 +4,17 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PersistentHyperboli
 
 set_option autoImplicit false
 
-/-! # H2's actual-flow formula and the `static_patches` producer interface
-
-The discrete maps are explicit H3 inputs, with their actual time-dependent
-post-stage codomains. The formula below is defined before any history lift is
-chosen. A local history supplies fixed-codomain static representatives, their
-exact transition relation, and their projection to these actual maps. The
-producer proves joint smoothness, agreement, and the *physical* speed field.
-
-Remaining history statement (not an admitted declaration): for every
-`start ≤ t₀` and `p₀ ∈ sourceSlice_CX5 Ω t₀`, produce the local data quantified
-in `persistentModelPatch_of_dyadic_lifts_CX5` below: `n, first, last, ordered,
-a, b, U, A, φ`, with the stage bounds, the `hraw` HEq identifications and the
-exact `hjoin` relation in the same backward-survivor carrier. The maps `φ`
-must be static representatives on the *whole source box*, only for indices
-whose dyadic windows meet `(a,b)`; a finite history is never asked to cover
-an infinite future tail. Source
-boxes themselves are supplied by `exists_sourceBox_CX5`; their existence
-does not prove survival. The physical differential comparison `hmetric` is
-the transported H3 normalized pullback bound (`physical_bound_of_normalized_CX5`).
-No `PersistentModelPatch`, smoothed-map speed bound, or `static_patches` field
-is an input. Producing these actual history lifts from H3 unscathed-window
-data remains a separate 250--450 line estimate, including tower casts and
-common surviving source neighbourhoods at event crossings.
--/
-
 noncomputable section
 open Set Filter Topology DifferentialGeometry
 open DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
 
-/-- The explicit discrete H3 maps have the correct actual post-stage codomain.
-The start-time proof is not used to choose a different point or map. -/
 def smoothedPhysicalMap_CX5 (H : FiniteVolumeHyperbolicModel.{u}) (T : ℝ) (hT : 0 < T) (θ : ℝ → ℝ)
     (f : (j : ℕ) → (t : ℝ) → t ∈ Icc (dyadicTime_CX5 T j) (dyadicTime_CX5 T (j + 1)) →
       H.Carrier → (postStage F.observation t).Carrier)
@@ -51,9 +24,6 @@ def smoothedPhysicalMap_CX5 (H : FiniteVolumeHyperbolicModel.{u}) (T : ℝ) (hT 
   f j t ⟨(dyadicIndex_mem_CX5 hT ht).1, (dyadicIndex_mem_CX5 hT ht).2.le⟩
     (E j (θ (t / dyadicTime_CX5 T j), p))
 
-/-- Exact local producer for CH12-R1 section 5.3. All history and H3 inputs are
-visible; smoothness and the squared physical speed of the resulting patch are
-proved from the formula rather than supplied as final-field assumptions. -/
 theorem persistentModelPatch_of_dyadic_lifts_CX5
     (H : FiniteVolumeHyperbolicModel.{u}) {T start : ℝ} (hT : 0 < T) (hTstart : T ≤ start)
     (α θ : ℝ → ℝ) (B : ℝ) (hB : 0 ≤ B)
@@ -168,4 +138,4 @@ theorem persistentModelPatch_of_dyadic_lifts_CX5
     exact (energy_eq_of_eventuallyEq_CX5 (history.stageMetric (history.activeStage t) t)
       heq (1, 0)).trans_lt hspeed
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

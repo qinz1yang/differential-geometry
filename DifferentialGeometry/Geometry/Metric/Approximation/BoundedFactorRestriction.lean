@@ -7,7 +7,7 @@ set_option autoImplicit false
 
 open Set Metric
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 variable {Z E X Y : Type*} [MetricSpace Z] [MetricSpace E] [MetricSpace X] [MetricSpace Y]
 
@@ -111,7 +111,6 @@ theorem exists_restricted_factor_approximation
   · exact diam_le_of_forall_dist_le_of_nonempty ⟨q, mem_univ q⟩
       (fun x _ x' _ => hpair x x')
 
-
 theorem exists_factor_approximation_of_bounded_target
     {p : Z} {u : E} {x₀ : X} {y₀ : Y} {b η Δ : ℝ}
     (f : KleinerLottApprox p (WithLp.toLp 2 (u, x₀)) b)
@@ -134,4 +133,4 @@ theorem exists_factor_approximation_of_bounded_target
     (by linarith) (by linarith) (by linarith) hη
   exact ⟨F, hfst, hsnd, hbound, by linarith⟩
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

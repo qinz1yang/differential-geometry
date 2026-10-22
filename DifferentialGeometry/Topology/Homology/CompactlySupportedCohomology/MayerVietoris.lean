@@ -243,7 +243,6 @@ private theorem compact_support_inclusion_sum_zero_on_union (n : ℕ) (U V : Set
       (hV.preimage continuous_subtype_val) K
       (hK.trans inter_subset_right) α, add_neg_cancel]
 
-
 end DifferentialGeometry.Topology
 
 end
@@ -717,7 +716,6 @@ theorem integralCompactlySupportedMayerVietorisConnecting_natural
       hKCD hK (union_subset_union hA hB) α
   rw [← hre]
   exact connecting_natural_representative n U V U' V' hU hV hU' hV' hUU' hVV' C D hA hB β
-
 
 end DifferentialGeometry.Topology
 end

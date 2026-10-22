@@ -6,10 +6,10 @@ noncomputable section
 open Filter Set
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W] [IsManifold I3 ∞ W]
@@ -151,7 +151,7 @@ theorem AnnularConvergence.exists_rescaled_annular_capture_bounds
     obtain ⟨y, w, hyw, hnear⟩ := hi.2.2.1 x hx
     exact ⟨y, w, hyw, hnear, hbound y w hyw⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 end
 
@@ -162,10 +162,10 @@ noncomputable section
 open Filter Set
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W] [IsManifold I3 ∞ W]
@@ -187,8 +187,7 @@ theorem exists_tendsto_curvature_radial_scale
   exact ⟨rho, Real.sqrt q, hrho, Real.sqrt_pos.mpr (hc.trans_le hq.1),
     Real.sqrt_le_sqrt hq.2, Real.continuous_sqrt.continuousAt.tendsto.comp hlim⟩
 
-
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 end
 

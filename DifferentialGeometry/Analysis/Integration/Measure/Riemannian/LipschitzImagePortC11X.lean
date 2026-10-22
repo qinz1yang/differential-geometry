@@ -10,9 +10,6 @@ import DifferentialGeometry.Topology.SigmaCompactOpen
 import DifferentialGeometry.Topology.LocallyLipschitzOperations
 import Mathlib.Topology.Compactness.Lindelof
 
-/-! A locally nonexpanding map does not increase Riemannian volume on compact sets.
-The metrics in the distance hypothesis are the metrics defining both measures. -/
-
 noncomputable section
 
 open Bundle Filter Manifold MeasureTheory Set
@@ -249,8 +246,6 @@ private theorem exists_open_volume_image_le
   rw [hΨF x hx, hΨF y hy]
   exact hshort (Φ x) (hV₁V₀ hx.2.1.1) (Φ y) (hV₁V₀ hy.2.1.1)
 
-/-- A continuous map that is locally nonexpanding for the two actual Riemannian distances
-does not increase volume on a compact source set. No injectivity is required. -/
 theorem riemannianVolumeMeasure_image_le_of_locally_nonexpanding
     (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric J N)
     (f : C(M, N)) {K : Set M} (hK : IsCompact K)

@@ -1,21 +1,15 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.RawBoundaryAssembly
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.RawClosedBoundaryGluing
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.BoundaryReversalFoldTransport
-
-/-!
-Two actual boundary gluings retain their same quotient maps and raw witnesses.
-The second gluing shrinks both sides by the first width, preserving the physical normal coordinate.
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.BoundaryReversalFoldTransport
 
 set_option autoImplicit false
 noncomputable section
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold GC.Seifert
-open GC.Endpoint.CompactCarrier
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry.Topology.ThreeManifold.CompactCarrier
 open scoped Manifold ContDiff Topology
 universe u
-namespace GC.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 private theorem doubleExternal_collar {N : CompactCarrier.{u}} {n : ℕ} (E : BoundaryTori N n)
     (hn : n = 1) (i : Fin 1) (p : Torus × EuclideanHalfSpace 1) :
@@ -99,4 +93,4 @@ theorem exists_plugDoubleBoundaryAssembly
   refine ⟨hcomponents, hpairing, hn, e1, hr2, hsquare1, hp, ?_⟩
   exact ⟨δ2, hδ2, hδ21, Q, T2, hcut2, hcomp2, hpair2, hzero, hraw, e2, hsquare2⟩
 
-end GC.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

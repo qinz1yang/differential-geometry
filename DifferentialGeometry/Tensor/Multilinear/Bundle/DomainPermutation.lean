@@ -2,10 +2,10 @@
 Authors: Jack McCarthy (pattern), extended for slot permutation of smooth sections
 -/
 import DifferentialGeometry.Tensor.Multilinear.Bundle.TensorProduct
+
 open DifferentialGeometry.Tensor.Multilinear
 
 noncomputable section
-
 
 open Bundle Set
 open scoped Manifold Topology Bundle ContDiff BigOperators

@@ -202,7 +202,6 @@ theorem metricDirichletEnergy_affine_variation_zero
   unfold metricDirichletEnergy
   simp only [DeGiorgi.weakGradientColumn_componentAffineVariationWitness, zero_smul, add_zero]
 
-
 theorem hasDerivAt_metricDirichletEnergy_affine_variation
     (hΩ : IsOpen Ω) (hu : ∀ i, DeGiorgi.MemW1pWitness 2 (fun x => u x i) Ω)
     {A : (EuclideanSpace ℝ (Fin n)) → (EuclideanSpace ℝ (Fin n)) →L[ℝ]
@@ -311,7 +310,6 @@ theorem integral_metric_energy_variation_eq_zero_of_eventually_energy_le
     metricDirichletEnergy A (DeGiorgi.componentAffineVariationWitness hΩ hu hφ hφs 0) ≤
       metricDirichletEnergy A (DeGiorgi.componentAffineVariationWitness hΩ hu hφ hφs t)
   rwa [metricDirichletEnergy_affine_variation_zero hΩ hu A hφ hφs]
-
 
 end SobolevCoordinates
 

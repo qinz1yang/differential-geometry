@@ -1,27 +1,15 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ExteriorDiskComparisons
 import DifferentialGeometry.Geometry.MinimalSurface.ExteriorDiskComparisonK8
 
-/-!
-# IMS08 kernel，G4：`hasExteriorDiskComparisonsAfter` 由显式 transport data 得到（S-A14-KERNEL）
-
-对每个 `t₀ ≥ T`、`ε > 0`，存在 `δ > 0`，使 `T ≤ t`、`|t - t₀| < δ` 时有一对 smooth 映射
-`φ : (postStage O t₀).Carrier → (postStage O t).Carrier` 与反向 `ψ`，各满足 G1 + G2 的逐点性质
-（相对 `W t₀ / W t`、`γ t₀ / γ t`，metric 常数 `exp ε`）。结论即
-`hasExteriorDiskComparisonsAfter O W T γ`（定义见 `ExteriorDiskComparisons.lean`）。
-Consumer：`continuousOn_exteriorDiskArea_of_transport_K8`，把结论喂给
-`continuousOn_exteriorDiskArea_of_local_comparisons`。
-运输数据用显式函数 + 性质参数，不打包新 structure；O-IFACE 冻结形状后另文件 `example` 对齐。
--/
-
 set_option autoImplicit false
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Topology
 open DifferentialGeometry.Geometry.MinimalSurface DifferentialGeometry.Geometry
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology Set
+open DifferentialGeometry.RicciFlow.Surgery.Topology Set
 open scoped Manifold ContDiff
 
-namespace GC.LongTime
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -57,7 +45,6 @@ variable {P : OrientedThreeStage.{u}} {g : P.Metric}
 
 include htransport
 
-/-- G4 主定理：显式 transport data ⇒ `hasExteriorDiskComparisonsAfter`。 -/
 theorem hasExteriorDiskComparisonsAfter_of_transport_K8 :
     hasExteriorDiskComparisonsAfter O W T γ := by
   intro t₀ ht₀ ε hε
@@ -67,7 +54,6 @@ theorem hasExteriorDiskComparisonsAfter_of_transport_K8 :
     t₀ ht₀ ε δ (fun t ht h => (hd t ht h).1) (fun t ht h => (hd t ht h).2) t ht hdist
   simpa only [exteriorDiskArea_eq O W T γ t₀ ht₀, exteriorDiskArea_eq O W T γ t ht] using h
 
-/-- Consumer：minimizers 存在 + 显式 transport data ⇒ `exteriorDiskArea` 在 `Ici T` 上连续。 -/
 theorem continuousOn_exteriorDiskArea_of_transport_K8
     (hmin : hasExteriorDiskMinimizersAfter O W T γ) :
     ContinuousOn (exteriorDiskArea O W T γ) (Ici T) :=
@@ -76,6 +62,6 @@ theorem continuousOn_exteriorDiskArea_of_transport_K8
 
 end Transport
 
-end GC.LongTime
+end DifferentialGeometry.RicciFlow.LongTime
 
 end

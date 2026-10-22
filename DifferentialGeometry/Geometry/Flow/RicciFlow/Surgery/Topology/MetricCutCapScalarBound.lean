@@ -10,9 +10,9 @@ open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open DifferentialGeometry.PDE.RicciFlow.StandardCap
+open DifferentialGeometry.RicciFlow.StandardCap
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev IC := (𝓡 2).prod 𝓘(ℝ)
 private local instance {B : ℝ} {hB : 0 < B} : ChartedSpace E3 (InsertionQuotient hB) :=
@@ -91,4 +91,4 @@ theorem MetricCutCapEvent.scalar_le_of_finiteFullPreparedMetric
   exact finiteFullPreparedMetric_scalar_le_of_neck_scale_bound I hδ f hf hdisj hs U g R hRet
     c hc x₀ order d₀ hOriginal hrec d hmap hside w hw hC hratio K Qmax hQmax hin hscale q
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

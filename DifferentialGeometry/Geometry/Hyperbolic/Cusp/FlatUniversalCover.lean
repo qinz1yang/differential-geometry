@@ -12,14 +12,14 @@ import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 set_option autoImplicit false
 noncomputable section
 
-open DifferentialGeometry GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Hyperbolic.HyperbolicCusp
 
-theorem torus_rm04_eq_zero (C : HyperbolicCusp) (p : Torus)
+theorem torus_rm04_eq_zero (C : HyperbolicCusp) (p : Topology.Torus)
     (X Y Z W : TangentSpace torusModel p) :
     metricRm04StandardAt C.torusMetric p X Y Z W = 0 := by
   let B := fun X Y Z W : TangentSpace torusModel p =>
@@ -35,7 +35,7 @@ theorem torus_rm04_eq_zero (C : HyperbolicCusp) (p : Torus)
         rw [C.torus_flat, neg_zero]
   exact hB.zero_of_diag hdiag X Y Z W
 
-theorem torus_riemannOp_eq_zero (C : HyperbolicCusp) (p : Torus)
+theorem torus_riemannOp_eq_zero (C : HyperbolicCusp) (p : Topology.Torus)
     (X Y Z : TangentSpace torusModel p) :
     riemannOp (LeviCivita C.torusMetric) p X Y Z = 0 := by
   let W := riemannOp (LeviCivita C.torusMetric) p X Y Z

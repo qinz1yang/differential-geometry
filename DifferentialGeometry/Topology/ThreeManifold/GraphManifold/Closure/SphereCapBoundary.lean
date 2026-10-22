@@ -2,22 +2,18 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.SphereC
 import DifferentialGeometry.Topology.Manifold.ClosedCellInterior
 import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
 
-/-!
-The exact retained torus collars and intrinsic boundary of the actual spherical capping quotient.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Topology TopologicalSpace Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
 open DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.MixedBoundaryCertificate
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.MixedBoundaryCertificate
 
 local instance sphereCapBoundaryBallCharts :
     ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) := Handle.closedCellChartedSpaceSucc 2
@@ -192,4 +188,4 @@ theorem sphereCapQuotient_boundary :
     have hh := B.sphereCapRetainedCollar_zero_boundary hA i t
     rwa [B.sphereCapRetainedCollar_apply hA i (zero_mem_halfCollarSource t)] at hh
 
-end GC.GraphManifold.MixedBoundaryCertificate
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.MixedBoundaryCertificate

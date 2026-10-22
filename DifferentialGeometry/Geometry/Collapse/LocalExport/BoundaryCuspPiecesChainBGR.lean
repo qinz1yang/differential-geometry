@@ -1,33 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspPieceBGR
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspFnDataBGR
 
-/-!
-# BD0 on the enhanced chain: the cusp pieces of the SAME product (S-BCG-ROWS2 G26)
-
-`CuspCores.piece / product` and the model faces (draft 74 §3.2, D74-16) from BCG06's labelled
-product of the core of the enhanced chain and its SMOOTH EMBEDDING into `W` (E4c, lane O-CROSS).
-E4c is the explicit hypothesis `hE` in the form
-
-`∃ cs : ChartedSpace (𝓡∂ 3) C_b, IsManifold ∧ ContMDiff val ∧ (∂ C_b = ∂_bW ∪ H_b) ∧
-  ∃ D : T² × [0,1] ≅ C_b, (ends onto ∂_bW / H_b) ∧ IsSmoothEmbedding (val ∘ D)`
-
-(the clauses of `BoundaryCuspCoreComponent_BCG6K.labelled_smooth_product` on the SAME `cs`, `D` plus
-the embedding).
-
-* **`cuspPiece_of_same_product_BGR`**: for one component, a `PieceEmbedding W` with
-  `range = C_b`, `product` the labelled diffeomorphism, its two ends onto `∂_bW` and `H_b`, and the
-  two model boundary faces = the two end slices (generic part: `BoundaryCuspPieceBGR`);
-* **`cuspCoresData_of_same_product_BGR`**: all components at once, with pairwise disjoint pieces,
-  `cuspFn / near` from `cuspFnData_BGR`, and the assembly `∀ Et, (the three port-collar
-  compatibilities) → Nonempty (CuspCores W Et)`: the OTHER fields of `CuspCores` (`ports`,
-  `internal_eq`, `near_eq`, the six model-face fields, `disjoint`, `fn_*`) are PROVED here.
-
-OBSTRUCTION recorded in the block: the port collar `Et.collar b` (a `PartialDiffeomorph`) and its
-three compatibilities (`external_end`, `collar_owned`, `collar_closure_off`) need a smooth
-half-collar kernel for the embedding (open image + smooth inverse of `T² × [0,1/2) → W`), which is
-NOT part of E4c (an immersion statement).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -35,10 +8,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Analysis DifferentialGeometry.Topology GC.GraphManifold
-  GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -67,7 +40,6 @@ namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-/-- **One cusp piece from the same product** (E4c for the component `i` as the hypothesis `hE`). -/
 theorem cuspPiece_of_same_product_BGR {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
     (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
@@ -113,11 +85,6 @@ theorem cuspPiece_of_same_product_BGR {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 /
   · exact range_end_of_product_BGR D _ hcompSub (fun p => by rw [h0 p, iccEnd_false_val_BGR])
   · exact range_end_of_product_BGR D _ hfrontSub (fun p => by rw [h1 p, iccEnd_true_val_BGR])
 
-/-- **BD0 skeleton, all components** (E4c as the hypothesis `hE`): pieces and products of the SAME
-cores, the end identifications, pairwise disjointness, and `CuspCores` for every port collar `Et`
-compatible with the product (`external_end`, `collar_owned`, `collar_closure_off`): `ports`,
-`disjoint`, `cuspFn / near` (with `internal_eq`, `near_eq`) and the six model-face fields are
-proved. -/
 theorem cuspCoresData_of_same_product_BGR {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
     (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)

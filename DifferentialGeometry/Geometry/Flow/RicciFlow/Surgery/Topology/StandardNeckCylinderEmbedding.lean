@@ -18,10 +18,9 @@ open scoped Manifold ContDiff Topology Interval
 
 open DifferentialGeometry.Topology.Manifold
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private local instance : Fact ((-2 : ℝ) < 2) := ⟨by norm_num⟩
-
 
 private abbrev satCylModel := (𝓡 2).prod 𝓘(ℝ)
 
@@ -605,7 +604,6 @@ private theorem isSmoothEmbedding_cylinderHeight :
     linarith
   · simp
 
-
 private theorem abs_satCylPoint_param (p : Sphere 2 × ℝ) : |cylinderHeight p.2| < 1 :=
   abs_cylinderHeight_lt_one p.2
 
@@ -652,5 +650,4 @@ theorem standardNeckCutCapInputs_cylinderEmbedding :
   ⟨cylinderExtensionMap, isSmoothEmbedding_cylinderExtensionMap,
     fun z => cylinderExtensionMap_apply_tube z⟩
 
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

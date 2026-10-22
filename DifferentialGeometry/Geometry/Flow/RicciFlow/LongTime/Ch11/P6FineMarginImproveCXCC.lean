@@ -1,17 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6CapMarginCXCC
 
-/-!
-# CX-CAPCORE G2：改善定理孪生——余项只剩 whole-component（后缀 `_CXCC`）
-
-`fineGood_implies_fineMarginGood_P6ST4` 的孪生：neck 型（STAB4 G1′）+ cap 型（本车道 G1
-`exists_hasMargins_of_cap_CXCC`）都创造 margins，余项只剩 whole-component（positive / round，
-`domain = connectedComponent x`，归 OPEN-C，不碰）。常数：`13000 η ≤ η' < 1/11`、
-`max C1 9 + √C2 ≤ C1'`、`1200 C2 ≤ C2'`、`m ≤ 1/20`、`m ≤ 1/(10 C1 √C2)`。
-* `fineGood_implies_fineMarginGood_CXCC`：Good ⇒ FineMarginGood ∨ whole-component witness；
-* `whole_of_not_fineMarginGood_CXCC`（逆否）：margin 层坏 ⇒ finer 层每个 witness 都是 whole-component；
-* event 层 `MetricCutCapEvent.frequently_whole_of_not_witness_CXCC`。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -19,17 +7,16 @@ noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
   [T2Space M] [SigmaCompactSpace M] {g : SmoothRiemannianMetric I3 M} {x : M}
 
-/-- cap witness ⇒ `(η', C1', C2', m)`-FineMarginGood（常数放大到 `C1' ≥ C1 + √C2`、`C2' ≥ 1200 C2`）。 -/
 theorem fineMarginGood_of_cap_CXCC {η η' C1 C2 C1' C2' m : ℝ} (hη : 13000 * η ≤ η')
     (hη' : η' < 1 / 11) (hC1 : C1 + Real.sqrt C2 ≤ C1') (hC2 : 1200 * C2 ≤ C2')
     (hm : m ≤ 1 / (10 * C1 * Real.sqrt C2)) (W : SpatialCanonicalWitness g η C1 C2 x)
@@ -38,8 +25,6 @@ theorem fineMarginGood_of_cap_CXCC {η η' C1 C2 C1' C2' m : ℝ} (hη : 13000 *
   obtain ⟨W₁, hW₁, hM₁, -⟩ := exists_hasMargins_of_cap_CXCC hη hη' W hW hcap hm
   exact ⟨W₁.enlargeConstants hC1 hC2, hW₁.enlarge_constants hC1 hC2, hM₁.enlarge_constants hC1 hC2⟩
 
-/-- **改善定理孪生**：`(η, C1, C2)`-Good ⇒ `(η', C1', C2', m)`-FineMarginGood，或存在 whole-component
-型 `(η, C1, C2)`-witness（`domain = connectedComponent x`）。cap 支已由 core-collar 延伸闭合。 -/
 theorem fineGood_implies_fineMarginGood_CXCC {η η' C1 C2 C1' C2' m : ℝ}
     (hη : 13000 * η ≤ η') (hη' : η' < 1 / 11) (hC1 : max C1 9 + Real.sqrt C2 ≤ C1')
     (hC2 : 1200 * C2 ≤ C2') (hm : m ≤ 1 / 20) (hm' : m ≤ 1 / (10 * C1 * Real.sqrt C2))
@@ -63,8 +48,6 @@ theorem fineGood_implies_fineMarginGood_CXCC {η η' C1 C2 C1' C2' m : ℝ}
   | positive whole data sec => exact Or.inr ⟨W, hW, whole⟩
   | round whole data => exact Or.inr ⟨W, hW, whole⟩
 
-/-- **逆否**：`¬FineMarginGood(η', C1', C2', m)` ⇒ finer 层 `(η, C1, C2)` 的每个（带 neck tube chart 的）
-witness 都是 whole-component 型。 -/
 theorem whole_of_not_fineMarginGood_CXCC {η η' C1 C2 C1' C2' m : ℝ}
     (hη : 13000 * η ≤ η') (hη' : η' < 1 / 11) (hC1 : max C1 9 + Real.sqrt C2 ≤ C1')
     (hC2 : 1200 * C2 ≤ C2') (hm : m ≤ 1 / 20) (hm' : m ≤ 1 / (10 * C1 * Real.sqrt C2))
@@ -83,9 +66,9 @@ theorem whole_of_not_fineMarginGood_CXCC {η η' C1 C2 C1' C2' m : ℝ}
   | positive whole data sec => exact whole
   | round whole data => exact whole
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.Geometry.Curvature
 open Perelman.CanonicalNeighborhood.FiniteHorn
@@ -97,9 +80,6 @@ namespace MetricCutCapEvent
 variable {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : MetricCutCapEvent P Q a s}
   {p : P.Carrier} {q : Q.Carrier} {ηfine ηout C1' C2 m : ℝ} {k : ℕ}
 
-/-- **event 层 consumer**：STAB2 footprint 层 `D`（`C1'`、`C2`、`m`）+ 目标层 `¬witness` ⇒ frequently 在
-`(v n, p)` 处每个 finer `(η, C1, C2f)`-witness（带 neck tube chart）都是 whole-component 型
-（`13000 η ≤ ηfine`、`max C1 9 + √C2f ≤ C1'`、`1200 C2f ≤ C2`、`m ≤ min (1/20) (1/(10 C1 √C2f))`）。 -/
 theorem frequently_whole_of_not_witness_CXCC (D : E.BufferedFootprintData_P6ST2 p q ηout C1' C2 m k)
     (hle : ηfine ≤ neckModelTolerance (ηout / 2)) {η C1 C2f : ℝ} (hη : 13000 * η ≤ ηfine)
     (hC1 : max C1 9 + Real.sqrt C2f ≤ C1') (hC2 : 1200 * C2f ≤ C2) (hm : m ≤ 1 / 20)
@@ -117,4 +97,4 @@ theorem frequently_whole_of_not_witness_CXCC (D : E.BufferedFootprintData_P6ST2 
 
 end MetricCutCapEvent
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

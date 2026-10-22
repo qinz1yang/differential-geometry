@@ -8,11 +8,11 @@ set_option autoImplicit false
 noncomputable section
 open scoped Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Tensor0SBundle MeasureTheory
 open scoped _root_.Manifold ContDiff ENNReal
 
@@ -118,7 +118,6 @@ structure CylinderReference where
         (show ThreeSpace from mfderiv I2 I3 (fun z : Sphere 2 => (z : ThreeSpace)) y.1 v.1)
         (show ThreeSpace from mfderiv I2 I3 (fun z : Sphere 2 => (z : ThreeSpace)) y.1 w.1) + v.2 * w.2
 
-
 structure StrongNeck {D : RealTimeInterval} (S : SolutionOn (I := I3) (M := M) D)
     (eps : ℝ) (x : M) (t : ℝ) where
   eps_pos : 0 < eps
@@ -134,8 +133,6 @@ structure StrongNeck {D : RealTimeInterval} (S : SolutionOn (I := I3) (M := M) D
     (rescaledMetric S t (S.scalar t x) Q_pos) map
     (Set.univ ×ˢ Set.Ioo (-eps⁻¹) eps⁻¹) (Set.Icc (-1) 0)
     (⌈eps⁻¹⌉₊) eps
-
-
 
 structure LocalNeck {D : RealTimeInterval} (S : SolutionOn (I := I3) (M := M) D)
     (eps : ℝ) (x : M) (t : ℝ) (U : Set M) where
@@ -181,7 +178,6 @@ structure OrderedNeckChain {D : RealTimeInterval}
       0 < fderiv ℝ (fun a : ℝ =>
         ((necks j).map.symm ((necks i).map (z.1, a))).2) z.2 1
 
-
 structure LocalCap {D : RealTimeInterval} (S : SolutionOn (I := I3) (M := M) D)
     (eps : ℝ) (x : M) (t : ℝ) (U : Set M) where
   core : CompactDomain M
@@ -202,12 +198,10 @@ structure LocalCap {D : RealTimeInterval} (S : SolutionOn (I := I3) (M := M) D)
   coreBoundaryMap : Sphere 2 → M
   core_boundary_eq : ∀ z, coreBoundaryMap z = tubeMap (z, 0)
 
-
 def SecLower (g : SmoothRiemannianMetric I3 M) (c : ℝ) (U : Set M) : Prop :=
   ∀ x ∈ U, ∀ v w : TangentSpace I3 x,
     c * (g.inner x v v * g.inner x w w - (g.inner x v w) ^ 2) ≤
       metricRm04At g x (fun i : Fin 4 => ![v, w, w, v] i)
-
 
 inductive PositiveComponent (U : Set M) : Type (u + 1)
   | sphere (F : PartialDiffeomorph (𝓡 3) I3 (Sphere 3) M ∞)
@@ -247,7 +241,6 @@ structure RoundComponent {D : RealTimeInterval} (S : SolutionOn (I := I3) (M := 
     S.scalar t x * (S.base.metric t).inner (map z)
         (mfderiv I3 I3 map z v) (mfderiv I3 I3 map z v) ≤ 2 * metric.inner z v v
 
-
 inductive CanonicalAlternative {D : RealTimeInterval}
     (S : SolutionOn (I := I3) (M := M) D) (eps C : ℝ) (x : M) (t : ℝ) (U : Set M)
     : Type (u + 1)
@@ -261,7 +254,6 @@ inductive CanonicalAlternative {D : RealTimeInterval}
       CanonicalAlternative S eps C x t U
   | round (whole : U = connectedComponent x) (data : RoundComponent S eps x t U) :
       CanonicalAlternative S eps C x t U
-
 
 def CanonicalAlternative.requiresVolume {D : RealTimeInterval}
     {S : SolutionOn (I := I3) (M := M) D} {eps C : ℝ} {x : M} {t : ℝ} {U : Set M} :
@@ -298,4 +290,4 @@ structure CanonicalWitness {D : RealTimeInterval}
 abbrev ConeChart (g : SmoothRiemannianMetric I3 M) (U : Set M) :=
   DifferentialGeometry.Geometry.Riemannian.ConeChart.{u, 0, 0, u} 2 g U
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

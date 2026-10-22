@@ -1,14 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.CirclePacketRow
 
-/-!
-# Consumer of the LFR07 row form
-
-`lfr07_enclosures_and_cutoff_of_residual`: at accuracy `γ = 1/20`, one threshold `β₀` gives, on every
-complete Riemannian manifold with a sufficiently accurate splitting and the supplied residual
-estimate, a single `η` whose zero set lies in `B(q, 2)` and a smooth compactly supported cutoff equal
-to one on `{|η| ≤ 8}` (read off `lfr07_exists_circle_packet_of_residual`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -16,7 +7,7 @@ noncomputable section
 open Set Function Metric Bundle Manifold
 open scoped ContDiff Manifold Topology
 open DifferentialGeometry.Geometry.Riemannian
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -27,8 +18,6 @@ universe uE uH u w
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-/-- The LFR07 row form at `γ = 1/20`: the zero set of the produced `η` lies in `B(q, 2)` and there is
-a smooth compactly supported cutoff, equal to one where `|η| ≤ 8`, supported in `B(q, 200)`. -/
 theorem lfr07_enclosures_and_cutoff_of_residual :
     ∃ β₀ : ℝ, 0 < β₀ ∧
       ∀ (E : Type uE) [NormedAddCommGroup E] [NormedSpace ℝ E]

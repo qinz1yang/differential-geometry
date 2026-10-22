@@ -3,7 +3,6 @@ import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Analysis.Calculus.FDeriv.Mul
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 
-
 set_option autoImplicit false
 noncomputable section
 
@@ -21,7 +20,6 @@ private def operatorTraceCLM : (E →L[ℝ] E) →L[ℝ] ℝ :=
 private theorem operatorTraceCLM_apply (A : E →L[ℝ] E) :
     operatorTraceCLM A = LinearMap.trace ℝ E A.toLinearMap := rfl
 
-
 theorem continuousWithinAt_rankOneKernelProjection
     {T : Type*} [TopologicalSpace T] {J : Set T} {b : T}
     {A : T → (E →L[ℝ] E)} (hA : ContinuousWithinAt A J b)
@@ -34,7 +32,6 @@ theorem continuousWithinAt_rankOneKernelProjection
   exact continuousWithinAt_const.sub ((htrace.inv₀ hτ).smul hA)
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
-
 
 theorem fderiv_rankOneKernelProjection_apply
     {A : F → (E →L[ℝ] E)} {x : F} (hA : DifferentiableAt ℝ A x)
@@ -54,7 +51,6 @@ theorem fderiv_rankOneKernelProjection_apply
     ContinuousLinearMap.comp_apply, ContinuousLinearMap.toSpanSingleton_apply,
     operatorTraceCLM_apply, smul_eq_mul]
   module
-
 
 theorem continuousWithinAt_fderiv_rankOneKernelProjection
     [FiniteDimensional ℝ F]

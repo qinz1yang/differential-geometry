@@ -3,21 +3,6 @@ import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Hessian
 import DifferentialGeometry.Geometry.Operator.Gradient.NormSquared
 import Mathlib.Analysis.Calculus.BumpFunction.Basic
 
-/-!
-# O-MY-R7E G3-a：collar 的 level 向量场 `X = −β(ρ) ∇ρ / |∇ρ|²`
-
-R7-E 的 collar level projection（R-MY3 确认的 inward level flow）所用的向量场。给定光滑 `ρ`、
-collar `[lo, hi]` 上 `dρ ≠ 0`、`{ρ ≤ hi + η}` 紧，取 `ε > 0` 使 band `[lo − 2ε, hi + 2ε]` 上仍
-`|∇ρ|² > 0`（`exists_regular_band_R7E`），bump `β`（`[lo − ε, hi + ε]` 上 `= 1`，支撑在
-`[lo − 2ε, hi + 2ε]`），令 `X = φ • ∇ρ`，`φ = −β(ρ) / |∇ρ|²`。性质（`exists_collar_field_R7E`）：
-
-* `X` 是紧支撑光滑截面；
-* 处处 `dρ(X) = −β(ρ) ∈ [−1, 0]`，band `[lo − ε, hi + ε]` 上 `dρ(X) = −1`（level flow）；
-* `X ∥ ∇ρ`：`dρ(w) = 0 ⇒ G(X, w) = 0`；
-* Lie 导数（Cartan + Leibniz + `hessFun_eq_cov_grad`）：band 上对 `w ∈ ker dρ`，
-  `L_X G(w, w) = −2 Hess ρ(w, w) / |∇ρ|²`——这就是 R-MY3 的 `d/ds |J_s|² = −2 Hess ρ(J_s, J_s)/|∇ρ|²`。
--/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -30,7 +15,6 @@ namespace DifferentialGeometry.Geometry
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {N : Type*} [TopologicalSpace N] [ChartedSpace E N] [IsManifold 𝓘(ℝ, E) ∞ N]
 
-/-- 实轴上的 collar profile `β`：`[lo − ε, hi + ε]` 上 `= 1`，支撑在 `[lo − 2ε, hi + 2ε]`。 -/
 def collarProfile_R7E (lo hi ε : ℝ) (hlohi : lo ≤ hi) (hε : 0 < ε) :
     ContDiffBump ((lo + hi) / 2 : ℝ) :=
   ⟨(hi - lo) / 2 + ε, (hi - lo) / 2 + 2 * ε, by linarith, by linarith⟩
@@ -49,8 +33,6 @@ theorem collarProfile_tsupport_R7E {lo hi ε : ℝ} (hlohi : lo ≤ hi) (hε : 0
     at hs
   constructor <;> linarith [hs.1, hs.2]
 
-/-- regular band：`[lo, hi]` 上 `dρ ≠ 0`、`{ρ ≤ hi + η}` 紧 ⇒ 存在 `ε`（`2ε ≤ η`）使
-`[lo − 2ε, hi + 2ε]` 上 `|∇ρ|² > 0`。 -/
 theorem exists_regular_band_R7E (G : SmoothRiemannianMetric 𝓘(ℝ, E) N)
     {ρ : N → ℝ} (hρ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ ρ) {lo hi η : ℝ} (hlohi : lo ≤ hi)
     (hη : 0 < η) (hcpt : IsCompact {x | ρ x ≤ hi + η})
@@ -95,7 +77,6 @@ theorem exists_regular_band_R7E (G : SmoothRiemannianMetric 𝓘(ℝ, E) N)
         · rw [min_eq_right h, max_eq_right hlohi]; linarith
     exact hsub hmem ⟨x, hxC, rfl⟩
 
-/-- 系数 `φ = −β(ρ) / |∇ρ|²` 光滑：`β ∘ ρ` 的支撑落在 `|∇ρ|² > 0` 处。 -/
 theorem contMDiff_collarCoeff_R7E (G : SmoothRiemannianMetric 𝓘(ℝ, E) N)
     {ρ : N → ℝ} (hρ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ ρ) {β : ℝ → ℝ} (hβ : ContDiff ℝ ∞ β)
     (hsupp : ∀ x, ρ x ∈ tsupport β → 0 < normGradSqFun G ρ x) :
@@ -111,9 +92,6 @@ theorem contMDiff_collarCoeff_R7E (G : SmoothRiemannianMetric 𝓘(ℝ, E) N)
     rw [image_eq_zero_of_notMem_tsupport hy]
     simp
 
-
-
-/-- collar 向量场 `X = φ • ∇ρ`，`φ = −β(ρ) / |∇ρ|²`（紧支撑光滑截面）。 -/
 def collarField_R7E (G : SmoothRiemannianMetric 𝓘(ℝ, E) N)
     {ρ : N → ℝ} (hρ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ ρ) {β : ℝ → ℝ} (hβ : ContDiff ℝ ∞ β)
     (hsupp : ∀ x, ρ x ∈ tsupport β → 0 < normGradSqFun G ρ x) :
@@ -139,7 +117,6 @@ theorem beta_eq_zero_of_normGradSq_eq_zero_R7E {G : SmoothRiemannianMetric 𝓘(
   rw [hx] at h
   exact lt_irrefl _ h
 
-/-- `dρ(X) = −β(ρ)`（处处）。 -/
 theorem mfderiv_collarField_R7E (x : N) :
     mfderiv 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ρ x (collarField_R7E G hρ hβ hsupp x) = -β (ρ x) := by
   rw [collarField_apply_R7E, map_smul, ← inner_gradFun G ρ x (gradFun G ρ x)]
@@ -149,7 +126,6 @@ theorem mfderiv_collarField_R7E (x : N) :
     simp
   · field_simp
 
-/-- `X ∥ ∇ρ`：`G(X, w) = φ · G(∇ρ, w)`；特别地 `dρ(w) = 0 ⇒ G(X, w) = 0`。 -/
 theorem inner_collarField_R7E (x : N) (w : TangentSpace 𝓘(ℝ, E) x) :
     G.inner x (collarField_R7E G hρ hβ hsupp x) w =
       (-β (ρ x) / normGradSqFun G ρ x) * G.inner x (gradFun G ρ x) w := by
@@ -173,13 +149,11 @@ theorem tsupport_collarField_subset_R7E :
   rw [image_eq_zero_of_notMem_tsupport hxs]
   simp
 
-/-- Lie 导数（Cartan + Leibniz + `hessFun_eq_cov_grad`）：对 `w ∈ ker dρ`，
-`L_X G(w, w) = 2 φ Hess ρ(w, w)`，`φ = −β(ρ) / |∇ρ|²`。 -/
 theorem lieDerivMetric_collarField_R7E [T2Space N] (x : N) (w : TangentSpace 𝓘(ℝ, E) x)
     (hw : mfderiv 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ρ x w = 0) :
-    PDE.DeTurck.lieDerivMetric G (collarField_R7E G hρ hβ hsupp) x w w =
+    RicciFlow.DeTurck.lieDerivMetric G (collarField_R7E G hρ hβ hsupp) x w w =
       2 * ((-β (ρ x) / normGradSqFun G ρ x) * hessFun G ρ x w w) := by
-  rw [PDE.RicciFlow.Pullback.cartan_formula_for_lie_deriv_metric]
+  rw [DifferentialGeometry.RicciFlow.Pullback.cartan_formula_for_lie_deriv_metric]
   set φ : N → ℝ := fun y => -β (ρ y) / normGradSqFun G ρ y with hφ
   have hgrad : MDifferentiableAt 𝓘(ℝ, E) (𝓘(ℝ, E).prod 𝓘(ℝ, E))
       (fun y : N => TotalSpace.mk' E y (gradFun G ρ y)) x :=

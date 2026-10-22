@@ -1,18 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimChart
 
-/-!
-# Producers and a consumer of the LC85 slim chart
-
-* `SlimChart.ofCoordinate`: every coordinate with LFR19's displayed estimates, for a splitting with
-  `diam Y ≤ 10³Δ` and `β ≤ 10⁻⁸Δ⁻¹`, is a slim chart (LFR20 items 2 and 4 except the fibre type);
-* `exists_slimChart` (LC85's producer from LFR19 + LFR20, threshold form): for `Δ ≥ 1`,
-  `0 < σ ≤ 1/100` there is `β₀ > 0` such that every complete pointed manifold with
-  `sec ≥ -β²` on `B(p, β⁻¹)` and every normalized `(1, β)`-splitting with `diam Y ≤ 10³Δ`,
-  `β < β₀`, carries a slim chart;
-* consumer `SlimChart.isCompact_zeroLevel`: the ENTIRE zero level `{x ∈ B(p, L) | η x = 0}` is
-  compact and nonempty, and lies in `B(p, 0.91L)`; the cutoff is one on it.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -22,7 +9,7 @@ open scoped Topology ContDiff Manifold
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -41,7 +28,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
-/-- **LFR20 → LC85.** A coordinate with LFR19's displayed estimates is a slim chart. -/
 def SlimChart.ofCoordinate (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm g)
     {Δ σ β : ℝ} (hΔ : 1 ≤ Δ) (hσ : 0 < σ) (hσ1 : σ ≤ 1 / 100) (hβΔ : β * (10 ^ 8 * Δ) ≤ 1)
     {Y : Type*} [MetricSpace Y] {p : M} {y₀ : Y}
@@ -102,10 +88,6 @@ end Producer
 
 universe uE uH u v
 
-/-- **LC85's producer (LFR19 + LFR20, threshold form).** For `Δ ≥ 1`, `0 < σ ≤ 1/100` there is
-`β₀ > 0` such that, for `β < β₀`, every complete pointed smooth manifold with `sec ≥ -β²` on
-`B(p, β⁻¹)` and every normalized `(1, β)`-splitting with factor of diameter `≤ 10³Δ` carries a
-slim chart. (LFR20's noncollapse and derivative hypotheses are not needed for these clauses.) -/
 theorem exists_slimChart {Δ σ : ℝ} (hΔ : 1 ≤ Δ) (hσ : 0 < σ) (hσ1 : σ ≤ 1 / 100) :
     ∃ β₀ : ℝ, 0 < β₀ ∧
       ∀ β : ℝ, 0 < β → β < β₀ →
@@ -147,8 +129,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
-/-- **Consumer.** The ENTIRE zero level of a slim chart in `B(p, L)` is compact, nonempty, lies
-in `B(p, 0.91L)`, and the cutoff equals one on it. -/
 theorem SlimChart.isCompact_zeroLevel {g : SmoothRiemannianMetric I M} {hEnorm : IsMetricNorm g}
     {Δ σ : ℝ} (hΔ : 0 < Δ) {Y : Type*} [MetricSpace Y] {p : M} {y₀ : Y} {β : ℝ}
     {α : KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), y₀)) β} (c : SlimChart g hEnorm Δ σ α) :

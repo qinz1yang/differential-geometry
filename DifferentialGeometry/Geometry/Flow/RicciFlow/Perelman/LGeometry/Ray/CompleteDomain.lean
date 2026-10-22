@@ -2,10 +2,9 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Ray.Range
 import DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.MetricComparison
 
-
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle Set
 open DifferentialGeometry.Geometry.Curvature
@@ -150,4 +149,4 @@ theorem mem_lRegularizedDomain_of_complete_of_scalar_gradient_bound
     simpa only [SolutionOn.ricciAt, SolutionFamily.ricciAt,
       metricRicciAt_apply_eq_ricciTensor] using hric (T - q ^ 2) (hclock q hq) y v
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

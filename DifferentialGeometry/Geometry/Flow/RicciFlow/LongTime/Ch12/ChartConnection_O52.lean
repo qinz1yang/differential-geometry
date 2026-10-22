@@ -2,33 +2,17 @@ import DifferentialGeometry.Analysis.Calculus.MapConvergence.Derivative
 import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 
-/-!
-# CH12-O52 G1b: the Euclidean chart connection identity
-
-For a coefficient field `P : F → (F →L F →L ℝ)` and a `C²` map `Ψ : E → F`, the pulled-back
-coefficient field is `G̃ x = pullbackForm (P (Ψ x), DΨ x)`, `G̃ x a b = P (Ψ x) (DΨ x a) (DΨ x b)`.
-
-* `fderiv_pullbackForm_comp_O52`: `DG̃(e)(a,b) = DP(Me)(Ma,Mb) + P(D²Ψ(e,a), Mb) + P(Ma, D²Ψ(e,b))`.
-* `koszul_pullback_O52` (first kind): `Kos(DG̃)(a,b,c) = Kos(DP)(Ma,Mb,Mc) + 2 P(D²Ψ(a,b), Mc)`,
-  where `Kos T a b c = T a b c + T b a c - T c a b` (`koszul_O52`).
-* `secondDeriv_eq_O52` (solved form, `E = F` finite dimensional, `G̃ y` invertible):
-  `D²Ψ(a,b) = M (G̃ y)⁻¹ (½ (Kos(DG̃) a b - M^*(Kos(DP)(Ma,Mb))))`.
-
-This is step b2 of the single-model core `L1` (`[FROZEN] CH12-O26`, `[FROZEN] CH12-O52 G1`).
--/
-
 set_option autoImplicit false
 
 open Set
 open scoped ContDiff
 open DifferentialGeometry.CheegerGromovCompactness
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- Koszul combination of a trilinear form: `koszul_O52 T a b c = T a b c + T b a c - T c a b`. -/
 noncomputable def koszul_O52 (T : E →L[ℝ] E →L[ℝ] E →L[ℝ] ℝ) : E →L[ℝ] E →L[ℝ] E →L[ℝ] ℝ :=
   T + T.flip -
     (ContinuousLinearMap.flipₗᵢ ℝ E E ℝ).toContinuousLinearEquiv.toContinuousLinearMap.comp T.flip
@@ -37,7 +21,6 @@ theorem koszul_O52_apply (T : E →L[ℝ] E →L[ℝ] E →L[ℝ] ℝ) (a b c : 
     koszul_O52 T a b c = T a b c + T b a c - T c a b := by
   simp [koszul_O52]
 
-/-- Derivative of the pulled-back coefficient field. -/
 theorem fderiv_pullbackForm_comp_O52 {P : F → F →L[ℝ] F →L[ℝ] ℝ} {Ψ : E → F} {y : E}
     (hP : DifferentiableAt ℝ P (Ψ y)) (hΨ : ContDiffAt ℝ 2 Ψ y) (e a b : E) :
     fderiv ℝ (fun x => pullbackForm (P (Ψ x), fderiv ℝ Ψ x)) y e a b =
@@ -52,7 +35,6 @@ theorem fderiv_pullbackForm_comp_O52 {P : F → F →L[ℝ] F →L[ℝ] ℝ} {Ψ
   have hGd : DifferentiableAt ℝ (fun x => pullbackForm (P (Ψ x), fderiv ℝ Ψ x)) y :=
     ((pullbackForm.contDiff (E := E) (F := F)).differentiable (by simp) _).comp y
       (hc.differentiableAt.prodMk hMd)
-  -- evaluation at `(a, b)` commutes with `fderiv`
   have h1 : HasFDerivAt (fun x => pullbackForm (P (Ψ x), fderiv ℝ Ψ x) a)
       ((fderiv ℝ (fun x => pullbackForm (P (Ψ x), fderiv ℝ Ψ x)) y).flip a) y := by
     have := hGd.hasFDerivAt.clm_apply (hasFDerivAt_const a y)
@@ -65,7 +47,6 @@ theorem fderiv_pullbackForm_comp_O52 {P : F → F →L[ℝ] F →L[ℝ] ℝ} {Ψ
     convert this using 1
     ext e'
     simp
-  -- direct product rule
   have hMa : HasFDerivAt (fun x => fderiv ℝ Ψ x a) ((fderiv ℝ (fderiv ℝ Ψ) y).flip a) y := by
     have := hMd.hasFDerivAt.clm_apply (hasFDerivAt_const a y)
     convert this using 1
@@ -83,7 +64,6 @@ theorem fderiv_pullbackForm_comp_O52 {P : F → F →L[ℝ] F →L[ℝ] ℝ} {Ψ
   rw [h4]
   ring
 
-/-- **Chart connection identity (first kind).** -/
 theorem koszul_pullback_O52 {P : F → F →L[ℝ] F →L[ℝ] ℝ} {Ψ : E → F} {y : E}
     (hP : DifferentiableAt ℝ P (Ψ y)) (hΨ : ContDiffAt ℝ 2 Ψ y)
     (hsym : ∀ v w, P (Ψ y) v w = P (Ψ y) w v) (a b c : E) :
@@ -97,7 +77,6 @@ theorem koszul_pullback_O52 {P : F → F →L[ℝ] F →L[ℝ] ℝ} {Ψ : E → 
     hsym (fderiv ℝ (fderiv ℝ Ψ) y a c) (fderiv ℝ Ψ y b)]
   ring
 
-/-- **Solved form**: the second derivative of `Ψ` is determined by `(G̃, DG̃, DP ∘ Ψ, DΨ)`. -/
 theorem secondDeriv_eq_O52 [FiniteDimensional ℝ E] {P : E → E →L[ℝ] E →L[ℝ] ℝ} {Ψ : E → E}
     {y : E} (hP : DifferentiableAt ℝ P (Ψ y)) (hΨ : ContDiffAt ℝ 2 Ψ y)
     (hsym : ∀ v w, P (Ψ y) v w = P (Ψ y) w v)
@@ -144,4 +123,4 @@ theorem secondDeriv_eq_O52 [FiniteDimensional ℝ E] {P : E → E →L[ℝ] E �
     fderiv ℝ (fderiv ℝ Ψ) y a b) (fun c => by simp [key c])
   exact (sub_eq_zero.1 h).symm
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

@@ -1,22 +1,6 @@
 import DifferentialGeometry.Geometry.Fibration.ActualFirstGraphBlocks
 import DifferentialGeometry.Geometry.Fibration.ActualRawAlignment
 
-/-!
-# TCP05: the actual blocks of `R_i⁻¹𝓔⁰` near a point of `D_i` and their (TG) errors
-
-Blueprint `master207B.tex`, TCP05 (B:5537–5594), on `P : LocalChartPackets`, `F = 𝓔⁰`
-(`cgpGlobalMap`). Near a point `x` of a circle reference ball, each listed block of `F` is a fixed
-`C²` map of actual inputs: a circle block `ρ(j)(ψ(η_j) η_j, ψ(η_j))` is
-`R • scaledCutoffBlock s_j ψ (s_j η_j)` (`s_j = ρ(j)/R`); a slim block is
-`R • blockLift (sgpModelBlock (10⁵Δ) s_j (s_j η_j))`; a zero block is
-`R • blockLift (zeroModelBlock s₀ (s₀ η₀))`. With TCP03's `C¹` comparison of the inputs, the generic
-`tg_block_pointwise_KA6` bounds the block errors.
-
-* `cgpGlobalMap_circle_eq_KA6`, `tg_circle_tag_KA6`: listed circle blocks.
-* `norm_mvfderiv_circleCoord_le_KA6`: `‖dη_i(w)‖ ≤ 2|w|` on `B(i, 200R)` (`|w|` of `R⁻²g`).
-* `tg_own_tag_KA6`: the own block on `{|η_i| ≤ 8}`: no error (the bump plateau).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -26,7 +10,7 @@ open scoped ContDiff Manifold Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-open DifferentialGeometry.Analysis DifferentialGeometry.Analysis.Calculus GC.MetricGeometry
+open DifferentialGeometry.Analysis DifferentialGeometry.Analysis.Calculus DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
@@ -37,14 +21,11 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-- The scalar action on a block `ℓ²(ℝ² × ℝ)` is continuous (given directly: the instance search
-for it times out). -/
 local instance instContinuousSMulPlaneBlock_KA6T : ContinuousSMul ℝ (WithLp 2 (ℝ² × ℝ)) :=
   IsBoundedSMul.continuousSMul
 
 section Profiles
 
-/-- The `C²` bounds `50(P + 1)` of a circle model block `scaledCutoffBlock s ψ`, `s ∈ [1/2, 2]`. -/
 theorem circle_scaledBlock_bounds_KA6 {s : ℝ} (hs : s ∈ Icc (1 / 2 : ℝ) 2) (y : ℝ²) :
     ‖fderiv ℝ (scaledCutoffBlock s (circleCutoffBump_LC87 : ℝ² → ℝ)) y‖ ≤
         50 * (tcpProfileBound + 1) ∧
@@ -72,25 +53,21 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
 
-/-- The model metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricN_TCP05_KA6
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPackets`, as a named local instance. -/
 local instance instChartedN_TCP05_KA6
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricC_TCP05_KA6
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- The circle coordinate has `‖dη_i(w)‖ ≤ 2|w|` on `B(i, 200R)` (`|w|` of `R⁻²g`). -/
 theorem norm_mvfderiv_circleCoord_le_KA6
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     {i : X} (hi : i ∈ P.circle.centres) {x : X} (hx : x ∈ ball i (200 * ρ i))
@@ -109,8 +86,6 @@ theorem norm_mvfderiv_circleCoord_le_KA6
   calc _ ≤ 2 / ρ i * Real.sqrt (g.inner x w w) := h
     _ = 2 * ((ρ i)⁻¹ * Real.sqrt (g.inner x w w)) := by ring
 
-/-- A circle block of `𝓔⁰` where its cutoff is `ψ ∘ η_j`:
-`R • scaledCutoffBlock s_j ψ (s_j η_j)`. -/
 theorem cgpGlobalMap_circle_eq_KA6
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (j : P.circle.finite_centres.toFinset) {R : ℝ} (hR : 0 < R) {y : X}
@@ -137,9 +112,6 @@ theorem cgpGlobalMap_circle_eq_KA6
     fun c u t => rfl
   rw [hy, scaledCutoffBlock, hinv, hsm, smul_smul, smul_smul, e1, e2]
 
-/-- **(TG) for a listed circle block** at a point `x` of `B(j, 200ρ(j)) ∩ B(i, 200R)`: from
-TCP03's comparison `‖s_jη_j − Aη_i − c‖ ≤ ε`, `‖s_j dη_j − A dη_i‖ ≤ ε|·|` (`‖A‖ ≤ 1`,
-`s_j ∈ [1/2, 2]`) against the model block `scaledCutoffBlock s_j ψ (A a + c)`. -/
 theorem tg_circle_tag_KA6
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     {i : X} (hi : i ∈ P.circle.centres) (j : P.circle.finite_centres.toFinset) {x : X}
@@ -197,7 +169,6 @@ theorem tg_circle_tag_KA6
           mul_le_mul hA h2 (norm_nonneg _) zero_le_one
       _ = 2 * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w) := one_mul _
 
-/-- A scalar block `(ρ_j φ e₀η, ρ_j φ)` of `𝓔⁰` as `R • blockLift (φ s_jη, s_jφ)`, `s_j = ρ_j/R`. -/
 theorem scalar_block_eq_KA6 (R ρj φ η : ℝ) (hR : R ≠ 0) :
     (WithLp.toLp 2 ((ρj * φ) • planeAxis η, ρj * φ) : WithLp 2 (ℝ² × ℝ)) =
       R • blockLift_KC3 (WithLp.toLp 2 (φ * (ρj / R * η), ρj / R * φ)) := by
@@ -210,8 +181,6 @@ theorem scalar_block_eq_KA6 (R ρj φ η : ℝ) (hR : R ≠ 0) :
   simp only [smul_smul, WithLp.toLp_fst, WithLp.toLp_snd]
   rw [e1, e2]
 
-/-- A slim block of `𝓔⁰` where its cutoff is `f(η_j/(10⁵Δ))`:
-`R • blockLift (sgpModelBlock (10⁵Δ) s_j (s_j η_j))`. -/
 theorem cgpGlobalMap_slim_eq_KA6
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (j : P.slim.finite_centres.toFinset) {R : ℝ} (hR : 0 < R) (hΔ : 0 < Δ) {y : X}
@@ -229,7 +198,6 @@ theorem cgpGlobalMap_slim_eq_KA6
     field_simp
   rw [hy, sgpModelBlock_apply, hq, scalar_block_eq_KA6 R _ _ η hR.ne']
 
-/-- A zero block of `𝓔⁰`: `R • blockLift (zeroModelBlock s₀ (s₀ η₀))`, `s₀ = R₀/R`. -/
 theorem cgpGlobalMap_zero_eq_KA6
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (k : P.zero.finite_centres.toFinset) {R : ℝ} (hR : 0 < R) (y : X) :
@@ -249,9 +217,6 @@ theorem cgpGlobalMap_zero_eq_KA6
   rw [zeroModelBlock_apply, hq, scalar_block_eq_KA6 R _ _ η hR.ne']
 
 omit [CompactSpace X] [IsManifold 𝓘(ℝ, E3) ∞ X] in
-/-- **(TG) for a lifted scalar block** (slim or zero): an actual block
-`f = R • blockLift (W (s_j η_j))` near `x` against the model block `blockLift (W (A₁ a + c))`, from
-`|s_jη_j − A₁η_i − c| ≤ ε`, `|s_j dη_j − A₁ dη_i| ≤ εν`, `‖A₁‖ ≤ 1`, `‖dη_i‖ ≤ 2ν`. -/
 theorem tg_scalar_tag_KA6 {W : ℝ → WithLp 2 (ℝ × ℝ)} (hW : ContDiff ℝ 2 W) {B : ℝ}
     (h1 : ∀ y, ‖fderiv ℝ W y‖ ≤ B) (h2 : ∀ y, ‖fderiv ℝ (fderiv ℝ W) y‖ ≤ B)
     {f : X → WithLp 2 (ℝ² × ℝ)} {ηs : X → ℝ} {ηi : X → ℝ²} {x : X} {R sj : ℝ} (hR : R ≠ 0)

@@ -9,7 +9,7 @@ open Set Filter Manifold MeasureTheory DifferentialGeometry DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 private local instance : MeasurableSpace E3 := borel E3
@@ -64,7 +64,6 @@ theorem standard_uniform_exterior_volume_comparison
   simpa only [Measure.restrict_apply_univ, Measure.smul_apply, smul_eq_mul,
     finrank_euclideanSpace, Fintype.card_fin, Λ] using hmeas
 
-
 theorem exists_standard_uniform_fixed_ball_volume_lower
     {T : ℝ} (hT : 0 < T) (hT1 : T < 1)
     (hTLife : ENNReal.ofReal T ≤ uniformStandardLifetime) :
@@ -95,4 +94,4 @@ theorem exists_standard_uniform_fixed_ball_volume_lower
   exact (ENNReal.div_le_iff (ENNReal.ofReal_pos.mpr hΛ).ne' ENNReal.ofReal_ne_top).mpr
     (by simpa only [mul_comm] using hmul)
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

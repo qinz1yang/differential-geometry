@@ -3,9 +3,7 @@ import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation.In
 open DifferentialGeometry.SmoothRiemannianMetric
   (abs_metric_inner_le_sqrt_metric_quadratic)
 
-
 noncomputable section
-
 
 open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal BigOperators
@@ -14,7 +12,6 @@ namespace DifferentialGeometry.Analysis.Sobolev.TensorHilbert
 
 open DifferentialGeometry.Analysis.Laplacian
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
-
 
 variable
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

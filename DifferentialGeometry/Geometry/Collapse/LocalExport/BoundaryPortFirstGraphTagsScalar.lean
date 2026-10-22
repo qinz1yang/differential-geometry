@@ -20,17 +20,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeight
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryWholeSupportCount
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryReplacementStrictBCF2K
 
-/-!
-# Boundary port (lane B-PORT-A): ActualFirstGraphTagsScalar (circle-stage closure)
-
-GENERATED from `DifferentialGeometry/Geometry/Fibration/ActualFirstGraphTagsScalar.lean` by
-`build-logs/scratch/B-PORT-A/gen_circle.py` (engine `portlib2.py`); do
-not edit by hand, re-run the script. Closed family → boundary family (`LocalPacketsOnB` /
-`LocalPacketsOnBF`, complete σ-compact carrier, regional `…On` families, ACTIVE edge `edgeB`); every
-ported declaration `x` ↦ `x_BAUGP` (namespaced `T.m` ↦ `TOn.m_BAUGP`). Substitution table and
-failure points: `build-logs/resume/state-B-PORT-A.md`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -40,7 +29,7 @@ open scoped ContDiff Manifold Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-open DifferentialGeometry.Analysis DifferentialGeometry.Analysis.Calculus GC.MetricGeometry
+open DifferentialGeometry.Analysis DifferentialGeometry.Analysis.Calculus DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
@@ -51,8 +40,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-- The scalar action on a block `ℓ²(ℝ² × ℝ)` is continuous (given directly: the instance search
-for it times out). -/
 local instance instContinuousSMulPlaneBlock_KA7S_BAUGP : ContinuousSMul ℝ (WithLp 2 (ℝ² × ℝ)) :=
   IsBoundedSMul.continuousSMul
 
@@ -71,8 +58,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   [∀ a, MetricSpace (C a)] {o : ∀ a, C a} {δ εr e T V : ℝ}
   {Lmax τ γ vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
 
-/-- **An unlisted block**: if `x` is outside the closed support of the cutoff of the tag `t`, the
-block of `𝓔⁰` vanishes at `x` and has zero derivative there. -/
 theorem tg_unlisted_tag_KA7_BAUGP
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
@@ -87,7 +72,6 @@ theorem tg_unlisted_tag_KA7_BAUGP
   rw [blockMap_apply, image_eq_zero_of_notMem_tsupport hx, mul_zero, zero_smul]
   rfl
 
-/-- The scale block of `𝓔⁰` is `(0, ρ)`. -/
 theorem cgpGlobalMap_scale_eq_KA7_BAUGP
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
@@ -96,9 +80,6 @@ theorem cgpGlobalMap_scale_eq_KA7_BAUGP
   change WithLp.toLp 2 ((ρ y * 1) • (0 : ℝ²), ρ y * 1) = _
   rw [smul_zero, mul_one]
 
-/-- **The scale block at a point of `D_i`** (`ρ` smooth and `Λ`-Lipschitz): value error
-`|ρ(x)/R − 1| ≤ 10Λ` against the constant `(0, 1)`, and derivative `R⁻¹|dρ(w)| ≤ Λ|w|` (`|w|` of
-`R⁻²g`, `R = ρ(i)`). -/
 theorem tg_scale_tag_KA7_BAUGP
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
@@ -163,30 +144,24 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
   {vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
 
-/-- The model metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricN_TCP05_KA7_BAUGP
     (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPackets`, as a named local instance. -/
 local instance instChartedN_TCP05_KA7_BAUGP
     (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricC_TCP05_KA7_BAUGP
     (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- **The own block** at a point `x ∈ B(i, 200R)` with `|η_i(x)| ≤ 8`: `R⁻¹𝓔⁰(x)` has own block
-exactly `(η_i(x), 1)`, and its derivative along `w` is the derivative of `a ↦ (a, 1)` along
-`dη_i(w)` (no error). -/
 theorem tg_own_tag_KA7_BAUGP
     (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
@@ -229,6 +204,5 @@ theorem tg_own_tag_KA7_BAUGP
     rw [smul_smul, inv_mul_cancel₀ hri.ne', one_smul, hG, fderiv_scaledCutoffBlock_one_eq_KA7 h8]
 
 end Own
-
 
 end DifferentialGeometry.Geometry.Collapse

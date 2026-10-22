@@ -7,9 +7,9 @@ open Set Function TopologicalSpace Manifold
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Topology.ThreeManifold.Surgery
 open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Manifold
-open DifferentialGeometry.PDE.RicciFlow.StandardCap DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.RicciFlow.StandardCap DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff Topology ENNReal NNReal
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 private local instance {P : OrientedThreeStage.{u}} {a s : ℝ}
     (G : P.IncomingSlab a s) : SigmaCompactSpace G.terminalRegularOpen :=
@@ -37,7 +37,6 @@ private theorem incoming_terminal_and_poincareStandardDiscarded_of_retainedEvent
     ((H.coreEvent i).transition.boundaryFrameReversing ↔ E.transition.boundaryFrameReversing)
   rw [heq]
   exact ⟨HEq.rfl, HEq.rfl, Iff.rfl, Iff.rfl⟩
-
 
 theorem exists_neckRadius_horn_cutoff_history_extension_with_poincareStandardDiscarded :
     ∃ (fixed : StaticCapScaffold) (recenterConstant : ℝ),
@@ -400,9 +399,7 @@ theorem exists_neckRadius_horn_cutoff_history_extension_with_canonical_windows_a
   · rw [hpρ]
     exact (hρle D.endTime (D.startTime_nonneg.trans D.startTime_lt_endTime.le)).trans hρseed
 
-
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
-
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 private theorem cap_neck_chart_mono_tolerances
     {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
@@ -775,7 +772,6 @@ theorem exists_horn_cutoff_with_volume_decrease_and_standard_discard_of_canonica
     ⟨Record, hRecordDelta, hRecordOrder, hRecordNeck, hRecordScale, hRecordWindows,
       hstdE, hstdK, hcarry⟩, hvol, hcap⟩
 
-
 theorem exists_horn_cutoff_with_volume_decrease_and_standard_discard_of_spatial_neighborhoods
     (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric)
     (Dtrace Dbig r tol : ℝ) (Ctime : ℝ≥0)
@@ -965,4 +961,4 @@ theorem exists_horn_cutoff_with_volume_decrease_and_standard_discard_of_spatial_
     ⟨Record, hRecordDelta, hRecordOrder, hRecordNeck, hRecordScale, hRecordWindows⟩,
     hstdE, hstdK, hvol, hcap⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

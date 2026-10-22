@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.Parabolic.HarmonicMapHeatFlow.Energy
-open DifferentialGeometry.PDE.RicciFlow
+
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
@@ -7,7 +8,7 @@ noncomputable section
 open Bundle Manifold Set DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Pullback
+namespace DifferentialGeometry.RicciFlow.Pullback
 
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 
@@ -148,6 +149,6 @@ theorem harmonicMapFlowSpectralTangent_contMDiff
   intro u hu
   exact (hslice u hu).contMDiff_tangentMap (by norm_num)
 
-end DifferentialGeometry.PDE.RicciFlow.Pullback
+end DifferentialGeometry.RicciFlow.Pullback
 
 end

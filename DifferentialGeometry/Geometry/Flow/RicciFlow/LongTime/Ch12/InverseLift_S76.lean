@@ -1,14 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.CkErrDef_O19
 import DifferentialGeometry.Topology.Embedding.Lift
 
-/-!
-# CH12-S76 G2a: smoothness of `invFunOn φ U' ∘ f` on an open set
-
-If `φ|U'` is a smooth embedding and `f p ∈ φ '' U'` for `p` in an open `V` on which `f` is smooth,
-then `p ↦ invFunOn φ U' (f p)` is smooth on `V`, takes values in `U'`, and `φ` of it is `f`
-(`IsSmoothEmbedding.lift`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -16,11 +8,10 @@ noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic Set Manifold
 open scoped Manifold ContDiff
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- **`invFunOn` lift.** -/
 theorem invFunOn_lift_S76 (H H' : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
     [TopologicalSpace N] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N]
     (U' : TopologicalSpace.Opens H'.Carrier) (f : H.Carrier → N) (φ : H'.Carrier → N)
@@ -67,4 +58,4 @@ theorem invFunOn_lift_S76 (H H' : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
     · rw [hk]; exact hq
     · rw [hk]; exact hφ.comp_lift hrg ⟨p, hp⟩
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

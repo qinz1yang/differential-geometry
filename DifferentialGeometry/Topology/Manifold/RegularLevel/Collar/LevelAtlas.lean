@@ -141,7 +141,6 @@ def levelChartedSpace {f : M → ℝ} {a : ℝ}
   mem_chart_source x := (levelCoordinates_spec I hf hr x).1
   chart_mem_atlas x := ⟨x, rfl⟩
 
-
 theorem levelIsManifold {f : M → ℝ} {a : ℝ}
     (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     (hr : ∀ x, f x = a → mfderiv I 𝓘(ℝ, ℝ) f x ≠ 0) :

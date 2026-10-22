@@ -1,13 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenBallDiffeomorph
 
-/-!
-# Consumer of LC60 (smooth open-distance-ball comparison)
-
-`exists_open_distance_ball_diffeomorph_symm` reads LC60 from the side of the ball: the inverse
-`J⁻¹ : B(p, ρ) → int {η ≤ ρ}` also moves points by less than `3e / (1 - ε)`, and it is the
-identity on the smaller ball `B(p, ρ - 3e)`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -31,8 +23,6 @@ variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
-/-- **Consumer of LC60.** The inverse of the LC60 diffeomorphism, defined on the open distance
-ball `B(p, ρ)`, has displacement `< 3e / (1 - ε)` and is the identity on `B(p, ρ - 3e)`. -/
 theorem exists_open_distance_ball_diffeomorph_symm {m : ℕ} (hdim : Module.finrank ℝ E = m + 1)
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g) {p : M}
     {η : M → ℝ} {ε : ℝ≥0} {e : ℝ} (hε : (ε : ℝ) < 1 / 4) (he : e < 1 / 40)

@@ -8,11 +8,11 @@ import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.Riemannian
 set_option autoImplicit false
 noncomputable section
 open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.RicciFlow
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Operator
 open scoped Manifold ContDiff
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [CompleteSpace E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
@@ -98,4 +98,4 @@ theorem exists_uniform_closed_initial_metric_bounds {D : RealTimeInterval}
   choose C hC hbound using hb
   exact ⟨C, hC, fun S hS hgram hequiv hShi N t ht x =>
     hbound N S ⟨hS, hgram, hequiv, hShi⟩ t ht x⟩
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

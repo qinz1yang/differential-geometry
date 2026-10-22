@@ -1,27 +1,6 @@
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShaveOpenCore
 import DifferentialGeometry.Geometry.Comparison.FiniteMetric.FirstVariation
 
-/-!
-# S-SHAVE, R1(ii): supporting half spaces at a nearest boundary point (finite metric)
-
-Lane CMS-B (review `review-finite-soul.md` §4 R1(ii)). The smooth template
-(`Nonnegative/BoundaryShift.lean:439–447`) ASSUMES `HasSupportingHalfSpaces`; here the corresponding
-fact is PROVED, for a complete metric `g` of class `C^{r+1}` (`2 ≤ r`, `hnorm`), with no curvature
-and no dimension hypothesis.
-
-`IsTotallyConvexFinite.expMap_notMem_interior_of_foot`: let `C` be totally convex, `y ∈ C` with
-`l = d(y, ∂C) > 0`, and `u` a unit vector at `y` with `p = π φ_l(y, u) ∈ ∂C` (a nearest boundary
-point, reached with arrival velocity `v_p`). Then `exp_p ξ ∉ int C` for every `ξ` with
-`g_p(ξ, v_p) ≥ 0` (any length).
-
-Proof (the review's independent first-variation argument): if `exp_p ξ ∈ int C`, the perturbation
-`ξ' = ξ + ε v_p` still lands in `int C` and has `g_p(ξ', v_p) > 0`; by the first variation (CM3,
-`S = {y}`, minimizing direction `-v_p`) a short backward displacement `exp_p (-t ξ')` enters
-`ball y l ⊆ int C`; the geodesic arc `s ↦ exp_p (s ξ')`, `s ∈ [-t, 1]`, lies in `C` by total
-convexity and has both ends in `int C`, so R1(i) puts its point `p` (at `s = 0`) in `int C`,
-contradicting `p ∈ ∂C`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -42,7 +21,6 @@ attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddC
 
 variable {r : ℕ∞}
 
-/-- Reversal of the geodesic flow: the flow from `-v` at time `t` is the flow from `v` at `-t`. -/
 theorem proj_geodesicFlow_neg_snd
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -56,7 +34,6 @@ theorem proj_geodesicFlow_neg_snd
   change (g.geodesicFlow P (-1 * t)).proj = _
   rw [neg_one_mul]
 
-/-- The flow from an intermediate time: `φ_{t+s}(P) = φ_s(φ_t(P))` (complete metric). -/
 theorem geodesicFlow_add_of_complete
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -67,9 +44,6 @@ theorem geodesicFlow_add_of_complete
   exact g.geodesicFlow_add (one_le_two.trans hr) (by rw [hD]; exact mem_univ _)
     (by rw [hD]; exact mem_univ _)
 
-/-- **R1(ii): supporting half spaces at a nearest boundary point** (proved, not assumed). If `y ∈ C`,
-`l = d(y, ∂C) > 0` and the unit geodesic from `y` in direction `u` reaches `∂C` at time `l` in
-`P = φ_l(y, u)`, then `exp_{π P} ξ ∉ int C` whenever `g(ξ, P.snd) ≥ 0`. -/
 theorem IsTotallyConvexFinite.expMap_notMem_interior_of_foot [NeZero (Module.finrank ℝ E)]
     {g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _)}
     (hr : 2 ≤ r)
@@ -89,11 +63,9 @@ theorem IsTotallyConvexFinite.expMap_notMem_interior_of_foot [NeZero (Module.fin
   set l := infDist y (frontier C) with hldef
   set P := g.geodesicFlow (⟨y, u⟩ : TangentBundle I M) l with hP
   intro hint
-  -- the arrival velocity is a unit vector
   have hvp1 : g.inner P.proj P.snd P.snd = 1 := by
     rw [hP, g.inner_geodesicFlow_eq hr1 _ l (hmem _)]
     exact hu
-  -- `d(π P, y) = l`
   have hpy : dist y P.proj ≤ l := by
     have h := g.dist_proj_geodesicFlow_le hr1 hnorm (p := (⟨y, u⟩ : TangentBundle I M)) (s := 0)
       (t := l) (fun τ _ => hmem _)
@@ -107,7 +79,6 @@ theorem IsTotallyConvexFinite.expMap_notMem_interior_of_foot [NeZero (Module.fin
     intro h
     rw [h, dist_self] at hdist
     exact (ne_of_gt hl) hdist.symm
-  -- perturbation of `ξ` towards `v_p`
   set vp : E := P.snd with hvp
   have hcontξ : Continuous (fun w : E => g.expMap (⟨P.proj, w⟩ : TangentBundle I M)) :=
     (g.continuous_expMap_of_completeSpace hr hnorm).comp
@@ -132,7 +103,6 @@ theorem IsTotallyConvexFinite.expMap_notMem_interior_of_foot [NeZero (Module.fin
       rw [hξ', h1, h2, add_apply, smul_apply, smul_eq_mul]
     rw [h, hvp1]
     linarith
-  -- first variation towards `y` along `-ξ'`
   set X : E := (-1 : ℝ) • ξ' with hX
   set γ : ℝ → M := fun s => (g.geodesicFlow (⟨P.proj, X⟩ : TangentBundle I M) s).proj with hγ
   have hγ0 : γ 0 = P.proj := by
@@ -179,7 +149,6 @@ theorem IsTotallyConvexFinite.expMap_notMem_interior_of_foot [NeZero (Module.fin
       have := mul_pos ht₁pos' hξ'pos
       nlinarith
     linarith
-  -- the arc through `p`
   set Q : TangentBundle I M := ⟨P.proj, ξ'⟩ with hQ
   have hQback : (g.geodesicFlow Q (-t₁)).proj ∈ interior C := by
     have h : γ t₁ = (g.geodesicFlow Q (-t₁)).proj := proj_geodesicFlow_neg_snd g hr hnorm Q t₁

@@ -4,7 +4,7 @@ import DifferentialGeometry.Geometry.Metric.TensorInner.Estimates.CovariantSlotN
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Curvature
@@ -167,4 +167,4 @@ theorem forward_uniqueness_weighted_cutoff_energy_uniform_bound_on_Ioo
     20 * (∫ x, η x ^ 2 * q x * d x ∂μ)
   linarith only [he, hi]
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

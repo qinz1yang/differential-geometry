@@ -4,22 +4,17 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ExteriorDiskFlow
 
 set_option autoImplicit false
 
-/-! CH12-O27 G3 (part c) — **R4 at regular times**: `Done` + per-model S4 fields ⇒ the frozen O21
-COV clause (radius `w'⁻¹`) for every late regular slice.  `cover_regular_of_done_O27` (radius `N`)
-+ `hpi07_thick_transfer_O27` (radius `w'⁻¹`), thickness moved across `sliceCast_CX4`. -/
-
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology Set Filter
-open Manifold GC.LongTime
+open DifferentialGeometry.RicciFlow.Surgery.Topology Set Filter
+open Manifold DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff ENNReal Topology
 universe u
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-/-- Thickness at a post-stage point is thickness of its slice cast. -/
 theorem thick_cast_of_post_O27 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) {Q : OrientedThreeStage.{u}} (t : ℝ)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) {Q : OrientedThreeStage.{u}} (t : ℝ)
     (h : postStage F.observation t = Q) (m : Q.Metric) (hm : HEq (postMetric F.observation t) m)
     (hp : 0 < t⁻¹) (p : (postStage F.observation t).Carrier) (w r : ℝ)
     (hcr : curvatureRadius (scaleMetric t⁻¹ hp (postMetric F.observation t)) p = ENNReal.ofReal r)
@@ -33,9 +28,8 @@ theorem thick_cast_of_post_O27 {P : OrientedThreeStage.{u}} {g : P.Metric}
   obtain rfl := eq_of_heq hm
   exact ⟨hcr, hth⟩
 
-/-- **R4, regular times.** -/
 theorem cover_regular_O27 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (K count : ℕ)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K count : ℕ)
     (model : Fin count → FiniteVolumeHyperbolicModel.{u}) (Tr : ∀ i, HyperbolicTruncation (model i))
     (start : Fin count → ℝ) (α : Fin count → ℝ → ℝ)
     (Ω : ∀ i, TopologicalSpace.Opens (ℝ × (model i).Carrier))
@@ -103,4 +97,4 @@ theorem cover_regular_O27 {P : OrientedThreeStage.{u}} {g : P.Metric}
     w' (hw.trans_le hww') (hw'0.trans (hw0le i)) y (riemannianBallOf_mono _ _ hαN.le hy) r hr hcr hth,
     rfl⟩
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

@@ -1,20 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.HUVSlabGood_P6L3
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Kappa.KappaRegionalCenterC11Q4
 
-/-!
-# U 侧（hUV）的单点生产：区域 κ（seed 中心）+ 三角 / 窗口算术（O-CH11-P6ANCH3 G2，后缀 `_P6L3`）
-
-* `seed_triangle_P6L3`：`d(O, w) ≤ d_σ + L/(2√R)`、`d(w, x) < Rad/√R(w)`、`R ≤ R(w)`、
-  `2 max(Rad, 0) ≤ L` ⇒ `d(O, x) ≤ d_σ + L/√R`（witness 项：slice 时刻 `v` 本身不需要 closure）；
-* `window_P6L3`：`v ≥ σ + σ₁/R`、`τ ≥ v − B/R(w)`、`max(B, 0) − σ₁ + 1 ≤ X ≤ L` ⇒ `σ − X/R ≤ τ` 且
-  `σ − L²/R ≤ τ`（`hgood` / `hwin` 的时间窗口）；
-* **`regionalKappa_of_closure_P6L3`**（R-C11-5 D-8）：KAPPA3 `regionalKappa_of_window_center_C11Q4` 的
-  逐 history 结论形（`hκR`，`RegionalKappa_C11Q3` 展开体，ObservedHistory 形）在**中心 `c := O_j`**
-  （种子 trace 点本身）、`ρU := d_σ.toReal + (L+1)/√R` 上取值：`hUc` ⇐ seed closure
-  `d_τ(O_j, x) ≤ d_σ + L/√R`（`< ρU`），`hdistV` ⇐ `d(O, O) = 0` + `d_σ + (L+1)/√R ≤ A r`。
-  即 `U ⊆ B_τ(O_τ, A r)` 直接由 seed closure 给出（D-8 的"U 经 hdistV 放进 B(O_v, A₊r)"取 `c = O`）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -22,15 +8,14 @@ noncomputable section
 open Set Function Filter
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 universe u
 
-/-- seed 距离的三角形传递（`_P6L3`）。 -/
 theorem seed_triangle_P6L3 (H : ObservedHistory.{u}) (j : Fin H.eventCount) (v : ℝ)
     (O w x : (H.stage j.castSucc).Carrier) (dσ : ℝ≥0∞) {L Rad R Rw : ℝ} (hR : 0 < R)
     (hRw : R ≤ Rw) (hL0 : 0 ≤ L) (hRad : 2 * max Rad 0 ≤ L)
@@ -61,7 +46,6 @@ theorem seed_triangle_P6L3 (H : ObservedHistory.{u}) (j : Fin H.eventCount) (v :
     _ ≤ dσ + ENNReal.ofReal (L / Real.sqrt R) :=
         add_le_add le_rfl (ENNReal.ofReal_le_ofReal h2)
 
-/-- 时间窗口算术（`_P6L3`）：`max(B, 0) − σ₁ + 1 ≤ X`。 -/
 theorem window_P6L3 {σ v τ R Rw B σ₁ X L : ℝ} (hR : 0 < R) (hRw : R ≤ Rw)
     (hv : σ + σ₁ / R ≤ v) (hτ : v - B / Rw ≤ τ) (hX : max B 0 - σ₁ + 1 ≤ X) (hX1 : 1 ≤ X)
     (hL : X ≤ L) : σ - X / R ≤ τ ∧ σ - L ^ 2 / R ≤ τ := by
@@ -79,9 +63,6 @@ theorem window_P6L3 {σ v τ R Rw B σ₁ X L : ℝ} (hR : 0 < R) (hRw : R ≤ R
   have : X / R ≤ L ^ 2 / R := div_le_div_of_nonneg_right hL2 hR.le
   linarith
 
-/-- **区域 κ ⇐ seed closure（`_P6L3`，D-8 中心取 `c := O_j`）**：KAPPA3 逐 history 结论形 `hκR`（seed
-`(Tn, pT, r)`、`A := Aκ`、`ρ`；结论 = `RegionalKappa_C11Q3` 的展开体，`H = K.toHistory` 时定义等同）+
-`[a, t]` 上 `U` 的 seed closure + `d_σ + (L+1)/√R ≤ Aκ r` ⇒ 区域 κ（展开体）。 -/
 theorem regionalKappa_of_closure_P6L3 (H : ObservedHistory.{u})
     {Tn aSeed σ : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ Tn) (hsT : σ ≤ Tn)
     (has : aSeed ≤ σ) {pT : (H.stageAt Tn).Carrier}
@@ -160,4 +141,4 @@ theorem regionalKappa_of_closure_P6L3 (H : ObservedHistory.{u})
     rw [hO, riemannianEDistOf_self, zero_add, hρU]
     exact hdσ
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

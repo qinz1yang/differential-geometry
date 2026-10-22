@@ -6,10 +6,10 @@ set_option autoImplicit false
 noncomputable section
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -54,4 +54,4 @@ def metricComparisonOnRefl (g : ℝ → SmoothRiemannianMetric I3 M)
   rw [hid]
   exact metricComparisonOnSelf g U times order heps
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

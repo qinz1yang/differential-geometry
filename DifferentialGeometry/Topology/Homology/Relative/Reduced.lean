@@ -10,26 +10,21 @@ universe u
 namespace DifferentialGeometry.Homology
 variable (X : TopCat.{u}) (s : Set X) {k : Type u} [Ring k] (R : ModuleCat.{u} k)
 
-
 def augmentedRelativeChainComplex : ChainComplex (ModuleCat.{u} k) ℕ :=
   (relativeChainComplex X s R).augment (0 : (relativeChainComplex X s R).X 0 ⟶ 0) (by simp)
-
 
 def augmentedRelativeProjection :
     augmentedSingularChainComplex R X ⟶ augmentedRelativeChainComplex X s R :=
   DifferentialGeometry.ChainComplex.augmentMap (d_singularAugmentation R X) (by simp)
     (relativeProjection X s R) (0 : R ⟶ 0) (by simp)
 
-
 @[simp]
 theorem augmentedRelativeProjection_f_zero :
     (augmentedRelativeProjection X s R).f 0 = (0 : R ⟶ 0) := rfl
 
-
 @[simp]
 theorem augmentedRelativeProjection_f_succ (n : ℕ) :
     (augmentedRelativeProjection X s R).f (n + 1) = (relativeProjection X s R).f n := rfl
-
 
 abbrev augmentedRelativeShortComplex : ShortComplex (ChainComplex (ModuleCat.{u} k) ℕ) :=
   ShortComplex.mk
@@ -42,7 +37,6 @@ abbrev augmentedRelativeShortComplex : ShortComplex (ChainComplex (ModuleCat.{u}
       | zero => change 𝟙 R ≫ (0 : R ⟶ 0) = 0; simp
       | succ n =>
         exact congrArg (fun f => f.f n) (relativeInclusion_projection X s R))
-
 
 theorem augmentedRelativeShortExact : (augmentedRelativeShortComplex X s R).ShortExact := by
   rw [HomologicalComplex.shortExact_iff_degreewise_shortExact]
@@ -67,7 +61,6 @@ private def relativePositiveShortComplexIso (n : ℕ) :
       (relativeChainComplex X s R).d _ _ ≫ 𝟙 _; simp)
     (by change 𝟙 _ ≫ (relativeChainComplex X s R).d _ _ =
       (relativeChainComplex X s R).d _ _ ≫ 𝟙 _; simp)
-
 
 def augmentedRelativeHomologySuccIso (n : ℕ) :
     (augmentedRelativeChainComplex X s R).homology (n + 2) ≅

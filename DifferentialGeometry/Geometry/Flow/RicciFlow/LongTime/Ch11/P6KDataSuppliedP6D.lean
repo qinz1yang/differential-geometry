@@ -1,50 +1,23 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6ClosureNoRtP6S
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6KDataSupplyP6D
 
-/-!
-# P6 收口主形：K 层数据前提 (a) 的树内供给版（S-CH11-P6DATA G3，后缀 `_P6D`）
-
-`false_of_selection_eventSlab_Kdata_ctrl_noRt_P6S`（P6ANCH2 G1 `hctrl` + P6BND G2 `hRt` 均已去掉）
-的 (a) 组 binder `hinit hrecK hqcan hpar hscaleK hθcap hpinchK0 hslabK hqR hnotK` 与隐式
-`{phi hphi D θcap qcan p recordsK}` 换成更原始的数据（`P6KDataSupplyP6D` 的 adapter 逐项 discharge）：
-
-* `hinit` ⇐ `hinitK`（full-history 的 initial identification，
-  `nonempty_initialIdentification_prefixAt_P6D`）；
-  `p / recordsK / hrecK` ⇐ `hcanon : hasCanonicalCutoffRecords`（choose）；
-* `qcan n := max (n+1) (Q n)`、`θcap n := 1 − 1/(n+2)`、`D n := n+1`（`exists_params_P6D`）：
-  `hqcan` / `hθcap` 及 `hpar` 里的 `n+1 ≤ D n` 消失；`hpar` 余下四条明文事实 `hacc hrad hord hδ`；
-* `hscaleK` ⇐ `hscaleK_of_family_P6D`（`hΛδ`、`hρ`：`ρb n > 0` 且 `(n+1)·qcan n·2ρb n² ≤ 1`）；
-* `phi / hpinchK0` ⇐ `exists_phi_eventSlabsPinched_P6D`（Hamilton–Ivey，`phi` 只依赖 `P₀ g₀`）；
-* `hslabK` 只需在阈值 `Q n` 处给（`eventSlabsDerivative_mono_P6D` 抬到 `qcan n`）；chain 的
-  `TimeDerivativeControl_C11W` 经 `eventSlabsDerivative_of_timeDerivativeControl_P6D`；
-* 留作 binder（归 P6ANCH2 selection）：`hqR`（`max (n+1) (Q n) < R n`）与 `hnotK`（records 通用形：
-  对任意满足 `IsCanonicalCutoffRecordFamily` 的 records，坏点不是 cap-window 点；`D n`、`θcap n` 取上面
-  的最弱值——`CapWindowPoint` 对 `Dcap`、`θcap` 单调，故这是最弱的 `hnotK`）。
-
-**未供给（显式 binder，精确缺口见 DELIVERIES 块）**：`hacc hrad hord hδ`（全体 events 的 records family 的
-参数界）+ `hcanon` + `hρ`：narrow tuple 的 `F.tower.history n` 对这些**不成立**（early events 的
-`q.delta (time i.succ) > 1/(n+1)`、model window 被 `pBase` 钉死），需要 late-records 形主形
-（`*_late_P6N` 内核已带 `T₀`）+ ch12 P5L 供给，或 K n 取 late tail。
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal Topology ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
 namespace ObservedHistory
 
-/-- **P6 收口主形，K 层数据前提 (a) 树内供给版**：见文件头。 -/
 theorem false_of_selection_eventSlab_Kdata_supplied_P6D :
     ∃ η₃ Cup Lc : ℝ, 0 < η₃ ∧ 0 < Cup ∧ 0 < Lc ∧
     ∃ epsW : ℝ, 0 < epsW ∧ ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW →
@@ -77,7 +50,7 @@ theorem false_of_selection_eventSlab_Kdata_supplied_P6D :
       (R : ℕ → ℝ) → (hσ : ∀ n, (σ n : ℝ) = t n) → (hyG : ∀ n, HEq (y n) (yG n)) →
       (hRn : ∀ n, R n = ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n)) →
       (hRpos : ∀ n, 0 < R n) →
-      (d : GC.LongTime.Ch11.Pre841Data_C11K Kh σ y R hRpos) →
+      (d : DifferentialGeometry.RicciFlow.LongTime.Pre841Data_C11K Kh σ y R hRpos) →
       (Tn aSeed : ∀ n, Icc (0 : ℝ) (Kh n).horizon) → (haT : ∀ n, aSeed n ≤ Tn n) →
       (hsT : ∀ n, σ n ≤ Tn n) → (has : ∀ n, aSeed n ≤ σ n) →
       (pT : ∀ n, ((Kh n).stageAt (Tn n)).Carrier) →
@@ -181,4 +154,4 @@ theorem false_of_selection_eventSlab_Kdata_supplied_P6D :
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

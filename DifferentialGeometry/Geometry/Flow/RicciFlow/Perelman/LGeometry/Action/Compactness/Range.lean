@@ -6,7 +6,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle MeasureTheory Set
 open scoped ENNReal Manifold ContDiff Topology
@@ -157,4 +157,4 @@ theorem lRegularizedRanges_compact
     exact mul_le_mul_of_nonneg_right htime (Real.sqrt_nonneg B)
   exact hdist.trans (ENNReal.ofReal_le_ofReal hradius)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

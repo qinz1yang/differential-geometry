@@ -13,9 +13,6 @@ open scoped ContDiff
 
 namespace DifferentialGeometry.Analysis
 
-/-- Precomposing the supplied principal chart by the inverse dilation gives a
-chart for the original coefficient. The two-dimensional determinant and the
-bilinear principal expression acquire the same positive factor. -/
 theorem rescale_principal_chart
     (A : ℂ → Matrix (Fin 2) (Fin 2) ℝ) {ρ R : ℝ} (hρ : 0 < ρ) (hR : 0 < R)
     (e : OpenPartialHomeomorph ℂ ℂ)

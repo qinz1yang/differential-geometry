@@ -3,7 +3,6 @@ import DifferentialGeometry.Geometry.Geodesic.Local.Existence
 import DifferentialGeometry.Geometry.Geodesic.Equation.ProjectionDerivative
 import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.MFDerivAlongCurve
 
-
 noncomputable section
 
 open Bundle Manifold Set

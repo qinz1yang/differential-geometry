@@ -1,21 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BoundedCurvatureAtDistanceCone4_P6L
 
-/-!
-# L6-B：`BoundedCurvatureAtDistanceCone:686 / :880` 的局部化（`_P6L`）
-
-原 `RetainedCoreHistory.exists_local_backward_limit_with_comparison_at_final_slab_end`（Cone:686）与
-`RetainedCoreHistory.final_slab_punctured_cone_end_exclusion`（Cone:880）。共同改动：
-* 区域 `U : ∀ i, Set (last stage).Carrier` 放 `hderiv` 前；`hderiv` footprint 形（trace 名 `B`）、
-  `hfinal` / `hW` 限于 `U i`、`htested` 中心 `HEq` 于 `U i` 中点（同 Cone:365_P6L / TL:47_P6L）。
-* 中心成员关系（rev1a C2.3）：`hW` / Cone:365 的球都以 `y m = F (k m) (xW m)` 为中心。新增
-  xW 链的 unit-ball 前提：Cone:686 用 `hxWU : ∀ m n, m ≤ n → B_{Q(f n)·L}(F.map n (xW m), 1) ⊆ U (f n)`
-  （同 TC:182 的 `htrace` 形；`k` 严格单调 ⇒ `m ≤ k m`）；`Q(f(k m)) ≤ Q₂ m` ⇒
-  `B_{Q₂·L}(y m, 1) ⊆ B_{Q·L}(y m, 1)` 给 Cone:365_P6L 的 `hU`，球心给 Cone:603_P6L 的 `hyU`。
-  Cone:880 用 eventually 形（结论内、`hQW` 后），证明内按 TC:380 的 `ψ` 重标号转成 `∀ m n` 形。
-  由 `Rad` 形 `hU` + 极限半径 `d(base, xW m) < rho`、`rho + 2 ≤ Rad` 推 eventually 形的桥见 G3。
-私有 Cone:69/79 复制为 `_P6L`；其余证明体照抄；结论逐字。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -25,9 +9,9 @@ open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 universe u
 
@@ -84,7 +68,6 @@ private theorem isCompact_closedBall_of_lt_dist_puncture_P6L {W : Type*} [Metric
   exact ((UniformSpace.Completion.isUniformInducing_coe W).isInducing.isCompact_preimage_iff
     hKr).mpr hKc
 
-/-- 尺度单调：`a ≤ b` ⇒ `B_{b·g}(p, r) ⊆ B_{a·g}(p, r)`（`edistOf_scale`）。 -/
 private theorem riemannianBallOf_scaleMetric_subset_of_le_P6L {N : Type*} [TopologicalSpace N]
     [ChartedSpace ThreeSpace N] [IsManifold ThreeModel ∞ N]
     (g : SmoothRiemannianMetric ThreeModel N) {a b : ℝ} (ha : 0 < a) (hb : 0 < b) (hab : a ≤ b)
@@ -97,8 +80,6 @@ private theorem riemannianBallOf_scaleMetric_subset_of_le_P6L {N : Type*} [Topol
   refine lt_of_le_of_lt ?_ hz'
   gcongr
 
-/-- **`_P6L`**：原 `RetainedCoreHistory.exists_local_backward_limit_with_comparison_at_final_slab_end`
-（Cone:686）。改动见文件头（`U`、footprint `hderiv`、`hxWU`）。结论逐字。 -/
 theorem RetainedCoreHistory.exists_local_backward_limit_with_comparison_at_final_slab_end_P6L
     (H : ℕ → RetainedCoreHistory.{u}) (time : ℕ → ℝ)
     (A : ∀ i, ((H i).stage (Fin.last (H i).eventCount)).ClosedSlab
@@ -319,8 +300,6 @@ theorem RetainedCoreHistory.exists_local_backward_limit_with_comparison_at_final
     hratio.comp hj.tendsto_atTop, P₂, V, hp, hpath, tau, htau, g, hgb, hsol, hnonneg, hbase₂, C,
     hcenter, r, hr, hcpt, hcap, hdist⟩
 
-/-- **`_P6L`**：原 `RetainedCoreHistory.final_slab_punctured_cone_end_exclusion`（Cone:880）。
-改动见文件头（`U`、footprint `hderiv`；结论内 eventually 形 xW unit-ball 前提）。结论逐字。 -/
 theorem RetainedCoreHistory.final_slab_punctured_cone_end_exclusion_P6L
     (H : ℕ → RetainedCoreHistory.{u}) (time : ℕ → ℝ)
     (A : ∀ i, ((H i).stage (Fin.last (H i).eventCount)).ClosedSlab
@@ -603,40 +582,10 @@ theorem RetainedCoreHistory.final_slab_punctured_cone_end_exclusion_P6L
     rw [hdistH, hdistP] at h
     exact h
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open Set
 
-/-- consumer：原 Cone:686 由 `_P6L` 版（`U i = univ`）推出。 -/
-example :
-    type_of%
-      @RetainedCoreHistory.exists_local_backward_limit_with_comparison_at_final_slab_end.{0} := by
-  intro H time A hinit hs Ctime q hq hderiv hfinal x hQ hqQ hqlim θ₀ hθ₀ hwindow Phi hPhi hpinch
-    hpinchFinal κ σ₀ σ hκ hσ₀ hσQ htested eps C1 C2 hW f hf Pl F M hcanonical W xW R₀ hR₀ hQW
-    hQWlim hcompactW
-  exact RetainedCoreHistory.exists_local_backward_limit_with_comparison_at_final_slab_end_P6L
-    H time A hinit hs Ctime q hq (fun _ => univ) (fun i j _ _ _ _ _ t ht h => hderiv i j _ t ht h)
-    (fun i y _ => hfinal i y) x hQ hqQ hqlim hθ₀ hwindow hPhi hpinch hpinchFinal σ hκ hσ₀ hσQ
-    (by
-      intro i t ht hts B' tm _ _ y _
-      exact htested i t ht hts y)
-    (fun i y _ => hW i y) hf Pl F M hcanonical W xW hR₀ hQW hQWlim hcompactW
-    (fun _ _ _ _ _ => mem_univ _)
-
-/-- consumer：原 Cone:880 由 `_P6L` 版（`U i = univ`）推出。 -/
-example : type_of% @RetainedCoreHistory.final_slab_punctured_cone_end_exclusion.{0} := by
-  intro H time A hinit hs Ctime q hq hderiv hfinal x hQ hqQ hqlim θ₀ hθ₀ hwindow Phi hPhi hpinch
-    hpinchFinal κ σ₀ σ hκ hσ₀ hσQ htested eps C1 C2 hW f hf Pl F M hcanonical W hWc instPath
-    instPseudo instMetric qW delta hdelta hK hcover hcone xW hx hQW
-  exact RetainedCoreHistory.final_slab_punctured_cone_end_exclusion_P6L
-    H time A hinit hs Ctime q hq (fun _ => univ) (fun i j _ _ _ _ _ t ht h => hderiv i j _ t ht h)
-    (fun i y _ => hfinal i y) x hQ hqQ hqlim hθ₀ hwindow hPhi hpinch hpinchFinal σ hκ hσ₀ hσQ
-    (by
-      intro i t ht hts B' tm _ _ y _
-      exact htested i t ht hts y)
-    (fun i y _ => hW i y) hf Pl F M hcanonical W hWc qW delta hdelta hK hcover hcone xW hx hQW
-    (fun _ => Eventually.of_forall fun _ _ _ => mem_univ _)
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -228,7 +228,6 @@ end ModelShear
 
 end Manifold
 
-
 namespace Manifold
 
 section MainTheorem
@@ -392,7 +391,7 @@ end MainTheorem
 
 end Manifold
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem isSmoothEmbedding_middleSphereSlice :
     IsSmoothEmbedding (𝓡 2) ((𝓡 2).prod (𝓡∂ 1)) ∞ middleSphereSlice := by
@@ -415,4 +414,4 @@ theorem isSmoothEmbedding_tube_middleSphereSlice_of_isSmoothEmbedding_tube (a : 
 
 end TubeSystem
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

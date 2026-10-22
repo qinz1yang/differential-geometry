@@ -133,7 +133,6 @@ theorem exists_subsequence_radius_escape
   · apply tendsto_atTop_mono (fun n => (hy n).2.2.le)
     exact tendsto_natCast_atTop_atTop (R := ℝ)
 
-
 theorem tendsto_radius_of_inner_bounds_of_escape
     {M : ℕ → Type*} (d : ∀ n, M n → ℝ≥0∞) (f : ∀ n, M n → ℝ)
     {R : ℝ}
@@ -160,6 +159,5 @@ theorem tendsto_radius_of_inner_bounds_of_escape
   · intro b hb
     filter_upwards [hdist.eventually_lt_const hb] with n hn
     exact (ENNReal.toReal_mono (hfinite n) (hupper n)).trans_lt hn
-
 
 end DifferentialGeometry.Analysis

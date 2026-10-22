@@ -4,7 +4,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Mixe
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle _root_.Manifold Filter Set
 open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Curvature
@@ -20,7 +20,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 private local instance ordinaryMetricC1 : IsManifold I 1 M :=
   IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide)
-
 
 theorem closedWindow_metric_time_jet_component_eq_polynomial
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
@@ -38,4 +37,4 @@ theorem closedWindow_metric_time_jet_component_eq_polynomial
     S hS hac hcb hcarrier hregular ht x basis q slots
 
 end Ancient
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

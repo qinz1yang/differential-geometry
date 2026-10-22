@@ -600,7 +600,6 @@ private theorem exists_contDiff_tsupport_subset_eventuallyEq_one
     filter_upwards [this] with y hy
     simpa only [Function.comp_def, Pi.one_apply] using hy
 
-
 theorem borel_halfLine_extend_param [FiniteDimensional ℝ E] [CompleteSpace F]
     (g : ℝ → E → F) (K : Set E) (z₀ : E) (hz₀ : z₀ ∈ interior K)
     (hg : ContDiffOn ℝ ∞ (Function.uncurry g) ((Set.Ici (0 : ℝ)) ×ˢ K)) :
@@ -959,7 +958,6 @@ private theorem prodMatch_intervalCutoff (T : ℝ) (hT : 0 < T) (Φ : ℝ × E �
     · show intervalCutoff T (0:ℝ) • h ((0:ℝ), w) = h ((0:ℝ), w)
       rw [intervalCutoff_eq_one T hT (by positivity), one_smul]
   exact iteratedFDerivWithin_prod_match hV hΦ.contDiffOn hĥsmooth htjet n hz
-
 
 private theorem interval_ftaylorSeries_contDiffOn
     (T : ℝ) (hT : 0 < T) {V : Set E} (hVopen : IsOpen V)

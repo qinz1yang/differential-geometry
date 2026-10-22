@@ -7,7 +7,7 @@ noncomputable section
 open Set Filter
 open scoped Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private theorem exists_radius_of_not_eventually_bounded
     {M : ℕ → Type*} (d : ∀ n, M n → ℝ≥0∞) (f : ∀ n, M n → ℝ)
@@ -128,10 +128,9 @@ private theorem exists_subsequence_radius_escape
   · apply tendsto_atTop_mono (fun n => (hy n).2.2.le)
     exact tendsto_natCast_atTop_atTop (R := ℝ)
 
-
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (CanonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (CanonicalWitness)
 open scoped _root_.Manifold ContDiff NNReal
 
 universe u
@@ -161,7 +160,6 @@ private theorem tendsto_radius_of_inner_bounds_of_escape
   · intro b hb
     filter_upwards [hdist.eventually_lt_const hb] with n hn
     exact (ENNReal.toReal_mono (hfinite n) (hupper n)).trans_lt hn
-
 
 theorem exists_terminal_scalar_escape_radius_of_derivative_bounds
     (P : ℕ → OrientedThreeStage.{u}) (a s : ℕ → ℝ)
@@ -247,7 +245,6 @@ theorem exists_terminal_scalar_escape_radius_of_derivative_bounds
   · intro y hy
     exact (div_le_iff₀ (hQ n)).mp (hbound y hy)
 
-
 theorem exists_terminal_scalar_escape_radius
     (P : ℕ → OrientedThreeStage.{u}) (a s : ℕ → ℝ)
     (G : ∀ n, (P n).IncomingSlab (a n) (s n))
@@ -282,7 +279,6 @@ theorem exists_terminal_scalar_escape_radius
   exact exists_terminal_scalar_escape_radius_of_derivative_bounds P a s G L x Q hQ C q hqQ
     (fun n z t ht hz v => (hcanonical n z t ht hz).some.gradient v) (fun _ => C)
     (fun n z t ht hz => (hcanonical n z t ht hz).some.time_derivative) hx hfail
-
 
 private local instance {P : OrientedThreeStage.{u}} {a s : ℝ}
     (G : P.IncomingSlab a s) : SigmaCompactSpace G.terminalRegularOpen :=
@@ -351,7 +347,6 @@ private theorem exists_terminal_scalar_level_minimizers
       (g n) (f n) (hf n) (hK n) (p n) (z n) (hpA n) (hzA n) (hfin n)
   exact ⟨A, y, gamma, fun _ => rfl, hlevel, hfiniteY, hle,
     fun n => ⟨hzero n, hend n, hsmooth n, hbelow n, hbound n, hdist n⟩⟩
-
 
 theorem exists_terminal_minimizing_segments_at_scalar_escape_radius
     (P : ℕ → OrientedThreeStage.{u}) (a s : ℕ → ℝ)
@@ -459,4 +454,4 @@ theorem exists_terminal_minimizing_segments_at_scalar_escape_radius
   · exact fun n => (hsegments n).2.2.2.2.1
   · exact fun n => (hsegments n).2.2.2.2.2
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

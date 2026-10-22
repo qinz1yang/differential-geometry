@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Metric.Isometry.FiniteJetBounds
 
-
 set_option autoImplicit false
 
 namespace DifferentialGeometry.CheegerGromovCompactness.MetricIsometry

@@ -6,7 +6,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -367,6 +367,6 @@ theorem christoffel_symbol_in_frame_eq_solution_metric_connection
 
 end SolutionBridge
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end

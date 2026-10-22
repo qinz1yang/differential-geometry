@@ -8,29 +8,6 @@ import DifferentialGeometry.Analysis.Calculus.MapConvergence.Composition
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Basic
 import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 
-/-!
-# LFR14, clause T2: the curvature sign passes to the finite limit
-
-Blueprint LFR14 (master207A.tex:25869), last paragraph of the proof (A:26085–26090): "curvature
-is a continuous expression in the metric, its inverse, and its first two derivatives ... the
-additional expanding-ball lower sectional bound therefore passes to `g`".
-
-* `coefficientRm04_lower_of_isLocalDiffeomorphAt`: along any `C^k` (`k ≥ 3`) local
-  diffeomorphism `φ : E → M` into a smooth Riemannian manifold whose sectional curvature is
-  `≥ κ` on an open set containing `φ w`, the coefficient numerator of `φ^* h` at `w` is
-  `≥ κ · Gram`. (Smooth chart: `coefficientRm04_lower_bound_of_sectionalBoundedBelowAt`; change
-  of coordinates: `coefficientRm04_lower_bound_of_pullback`.)
-* `sectionalCurvature_nonneg_of_finite_comparison`: the frozen statement T2 of
-  `build-logs/scratch/D-LFR14/Target.lean`, without the instance
-  `[∀ i, SigmaCompactSpace (X i)]`, which the argument does not use. The verbatim frozen
-  statement is recorded as an `example` at the end of the file.
-* Consumer `sectionalCurvature_nonneg_of_finite_comparison_of_nonneg`: sources with
-  `sec ≥ 0` everywhere.
-
-Pattern: `coefficientRm04_nonneg_of_normal_chart_limit`
-(Geometry/Compactness/CheegerGromov/Limit/FiniteMetricCurvatureSign.lean).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -51,10 +28,6 @@ section Kernel
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M] [T2Space M]
 
-/-- **Lower curvature bound along a finite-order local diffeomorphism.** If `φ : E → M` is a `C^k`
-local diffeomorphism (`3 ≤ k`) at every point of an open `U₀ ∋ w` and the smooth metric `h` has
-`sec ≥ κ` on an open `O ∋ φ w`, then the coefficient numerator of `φ^* h` at `w` is
-`≥ κ · Gram`. -/
 theorem coefficientRm04_lower_of_isLocalDiffeomorphAt
     (h : SmoothRiemannianMetric 𝓘(ℝ, E) M) {k : ℕ} (hk : 3 ≤ k) {φ : E → M}
     {U₀ : Set E} (hU₀ : IsOpen U₀)
@@ -123,10 +96,6 @@ theorem coefficientRm04_lower_of_isLocalDiffeomorphAt
 
 end Kernel
 
-/-- **T2 — LFR14 curvature-sign clause, kernel form.** It consumes only output clauses of T0/T1
-(stated for the already extracted sequence): `C²` chart convergence (`3 ≤ K`), pointedness,
-exhaustion and distortion, plus `sec_{gᵢ} ≥ -εᵢ` on `B(pᵢ,Lᵢ)` with `εᵢ → 0`, `Lᵢ → ∞`.
-(Frozen statement without the unused `SigmaCompactSpace` instances.) -/
 theorem sectionalCurvature_nonneg_of_finite_comparison
     {n K : ℕ} (hK : 3 ≤ K)
     {X : ℕ → Type u} [∀ i, MetricSpace (X i)]
@@ -191,7 +160,6 @@ theorem sectionalCurvature_nonneg_of_finite_comparison
       v ≠ 0 → 0 < chartCoeff G x₀ y v v := by
     intro y hy v hv
     exact (mem_singleton_iff.mp hy).symm ▸ chartCoeff_pos G x₀ hwt hv
-  -- the lower bound at `w`, for the unshifted sequence
   have hlow₀ : ∀ᶠ i in atTop, ∀ a b : EuclideanSpace ℝ (Fin n),
       -ε i * (pullbackMetricCoefficients (g i) ((j i : N → X i) ∘ e.symm) w a a *
           pullbackMetricCoefficients (g i) ((j i : N → X i) ∘ e.symm) w b b -
@@ -249,8 +217,6 @@ theorem sectionalCurvature_nonneg_of_finite_comparison
     isOpen_ball hwD hB hb hconvB hpos (hε.comp (tendsto_add_atTop_nat k₁)) hlow w
     (mem_singleton w) V W
 
-/-- Consumer: sources of nonnegative sectional curvature everywhere give a limit metric of
-nonnegative sectional curvature. -/
 theorem sectionalCurvature_nonneg_of_finite_comparison_of_nonneg
     {n K : ℕ} (hK : 3 ≤ K)
     {X : ℕ → Type u} [∀ i, MetricSpace (X i)]
@@ -284,40 +250,5 @@ theorem sectionalCurvature_nonneg_of_finite_comparison_of_nonneg
     (fun i y _ => by
       rw [neg_zero]
       exact hsec i y)
-
-/-- The verbatim frozen statement T2 (`Target.lean`), with the `SigmaCompactSpace` instances. -/
-example
-    {n K : ℕ} (hK : 3 ≤ K)
-    {X : ℕ → Type u} [∀ i, MetricSpace (X i)]
-    [∀ i, ChartedSpace (EuclideanSpace ℝ (Fin n)) (X i)]
-    [∀ i, IsManifold 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ (X i)]
-    [∀ i, SigmaCompactSpace (X i)]
-    (g : ∀ i, SmoothRiemannianMetric 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) (X i))
-    (hmetric : ∀ i a b, riemannianEDistOf (g i) a b = ENNReal.ofReal (dist a b))
-    (p : ∀ i, X i)
-    {N : Type*} [MetricSpace N] [ChartedSpace (EuclideanSpace ℝ (Fin n)) N]
-    [IsManifold 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ N]
-    (G : ContMDiffRiemannianMetric 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ((K - 1 : ℕ) : ℕ∞ω)
-      (EuclideanSpace ℝ (Fin n)) (TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) : N → Type _))
-    (q : N)
-    (j : ∀ i, PartialDiffeomorph 𝓘(ℝ, EuclideanSpace ℝ (Fin n))
-      𝓘(ℝ, EuclideanSpace ℝ (Fin n)) N (X i) K)
-    (hbase : ∀ i, q ∈ (j i).source ∧ j i q = p i)
-    (hexh : ∀ C : Set N, IsCompact C → ∀ᶠ i in atTop, C ⊆ (j i).source)
-    (hconv : ∀ (x : N) (L : Set (EuclideanSpace ℝ (Fin n))), IsCompact L →
-      L ⊆ (extChartAt 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) x).target →
-      MapCPConvergenceOn L (K - 1)
-        (fun i => pullbackMetricCoefficients (g i)
-          ((j i : N → X i) ∘ (extChartAt 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) x).symm))
-        (chartCoeff G x))
-    (hdist : ∀ R ε : ℝ, 0 < ε → ∀ᶠ i in atTop, ∀ x ∈ ball q R, ∀ y ∈ ball q R,
-      |dist (j i x) (j i y) - dist x y| < ε)
-    {ε L : ℕ → ℝ} (hε : Tendsto ε atTop (𝓝 0)) (hL : Tendsto L atTop atTop)
-    (hsec : ∀ i, ∀ y ∈ riemannianBallOf (g i) (p i) (L i),
-      SectionalBoundedBelowAt (g i) y (-ε i)) :
-    ∀ (x : N) (v w : TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) x),
-      0 ≤ G.sectionalCurvature x v w :=
-  sectionalCurvature_nonneg_of_finite_comparison hK g hmetric p G q j hbase hexh hconv hdist hε hL
-    hsec
 
 end DifferentialGeometry.CheegerGromovCompactness

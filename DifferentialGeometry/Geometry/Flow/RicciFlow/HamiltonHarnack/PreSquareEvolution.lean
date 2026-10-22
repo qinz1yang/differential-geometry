@@ -6,7 +6,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open scoped BigOperators
 
@@ -1667,4 +1667,4 @@ theorem hamiltonBlockRawProduct_eq_pre_square
     _ = hamiltonBlockPreSquare K P M U W :=
       (hamiltonBlockPreSquare_eq_split K P M U W).symm
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

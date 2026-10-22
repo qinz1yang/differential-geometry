@@ -18,11 +18,11 @@ set_option autoImplicit false
 noncomputable section
 open scoped Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open Filter Set
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped _root_.Manifold ContDiff ENNReal
 
 universe u
@@ -161,8 +161,6 @@ theorem exists_source_curvature_bound_before_time_of_scalar_le
       linarith
     exact (hci s hwi (L.maps.partialDiffeomorph (B.subseq i) x) hsource).2 t ht y hy
 
-
-
 theorem exists_source_curvature_bound_before_time_of_model_curvature_bound
     {kappa sigma : ℝ} {Phi : ℝ → ℝ}
     (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} I3 kappa)
@@ -196,17 +194,17 @@ theorem exists_source_curvature_bound_before_time_of_model_curvature_bound
   obtain ⟨radius, depth, C₀, hradius, hdepth, hC₀, hbound⟩ := hflow eps heps hle A
   exact ⟨radius, depth, C₀, hradius, hdepth, hC₀, hbound X L J B s hs hscalar⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 end
 
 set_option autoImplicit false
 noncomputable section
 open scoped Topology
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open Filter Set
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped _root_.Manifold ContDiff ENNReal
 universe u
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
@@ -346,16 +344,16 @@ theorem exists_local_pullback_solutions_before_time_of_model_curvature_bound
   obtain ⟨width, hw, hwidth⟩ := hflow eps heps hle A
   exact ⟨width, hw, hwidth X L J B s hs hscalar⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 end
 
 set_option autoImplicit false
 noncomputable section
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open Set Filter
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped _root_.Manifold ContDiff _root_.Topology
 universe u
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
@@ -408,17 +406,17 @@ theorem NormalizedSequence.secLower_zero_of_slice_convergence
     fin_cases i <;> simp [vec4]
   simpa only [SecLower, zero_mul, metricRm04StandardAt_apply, hvec] using hmain x v w
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 end
 
 set_option autoImplicit false
 noncomputable section
 open scoped Topology
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open Filter Set
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped _root_.Manifold ContDiff ENNReal
 universe u
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
@@ -710,7 +708,7 @@ theorem exists_complete_nonnegative_backward_metric_limit_before_time_of_model_c
   obtain ⟨width, hw, hwidth⟩ := hflow eps heps hle A
   exact ⟨width, hw, hwidth X L J B s hs hscalar⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 end
 
@@ -719,10 +717,10 @@ noncomputable section
 open Filter Set
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -969,6 +967,6 @@ theorem exists_convergent_backward_flow_before_time_of_model_curvature_bound
   obtain ⟨width, hw, hwidth⟩ := hflow eps heps hle A
   exact ⟨width, hw, hwidth X L J B s hs hscalar⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 end

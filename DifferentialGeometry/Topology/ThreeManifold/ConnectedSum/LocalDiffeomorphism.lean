@@ -54,7 +54,6 @@ theorem unitVecFun_rad (p : K) : unitVecFun (rad p) = p.1 := by
 
 section Collar
 
-
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace csModel M] [IsManifold (𝓡 3) ∞ M]
   [T2Space M]
   {N : Type*} [TopologicalSpace N] [ChartedSpace csModel N] [IsManifold (𝓡 3) ∞ N]
@@ -669,8 +668,6 @@ theorem collarMap_isLocalDiffeomorph (hseam : seamChartX c d aD.toHomeomorph ∈
     exact collarMap_collarInv c d aD q hq
   · rw [← seamChartX_source]
     exact (seamChartX c d aD.toHomeomorph).open_source
-
-
 
 end Collar
 

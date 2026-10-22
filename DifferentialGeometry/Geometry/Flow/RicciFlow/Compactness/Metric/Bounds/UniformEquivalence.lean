@@ -1,7 +1,7 @@
 import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEquivalence
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Bounds.AllTimes
 
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
@@ -24,8 +24,8 @@ variable [T2Space M] [IsManifold I ∞ M] [SigmaCompactSpace M]
 omit [SigmaCompactSpace M] in
 theorem ricciFlow_metric_hasDerivAt
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : DifferentialGeometry.PDE.RicciFlow.SolutionOn (I := I) (M := M) D)
-    (hS : DifferentialGeometry.PDE.RicciFlow.IsSolutionOn (I := I) S)
+    (S : DifferentialGeometry.RicciFlow.SolutionOn (I := I) (M := M) D)
+    (hS : DifferentialGeometry.RicciFlow.IsSolutionOn (I := I) S)
     {t : Real} (ht : t ∈ D.regular) (x : M) (v : TangentSpace I x) :
     HasDerivAt
       (fun s : Real => (S.family.metric s).inner x v v)
@@ -37,8 +37,8 @@ theorem ricciFlow_metric_hasDerivAt
 omit [SigmaCompactSpace M] in
 theorem ricci_directional_quotient_interval_integrable_of_solution
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : DifferentialGeometry.PDE.RicciFlow.SolutionOn (I := I) (M := M) D)
-    (hS : DifferentialGeometry.PDE.RicciFlow.IsSolutionOn (I := I) S)
+    (S : DifferentialGeometry.RicciFlow.SolutionOn (I := I) (M := M) D)
+    (hS : DifferentialGeometry.RicciFlow.IsSolutionOn (I := I) S)
     (x : M) (v : TangentSpace I x) (hv : v ≠ 0) (t0 t : Real)
     (hsub : Set.uIcc t0 t ⊆ D.carrier) :
     IntervalIntegrable
@@ -67,7 +67,7 @@ theorem ricci_directional_quotient_interval_integrable_of_solution
     rw [show (fun _i : Fin 2 => v) = DifferentialGeometry.Geometry.Curvature.vec2 (I := I) v v
       from by
       funext i; fin_cases i <;> rfl]
-    simp [DifferentialGeometry.PDE.RicciFlow.SolutionOn.ricciAt]
+    simp [DifferentialGeometry.RicciFlow.SolutionOn.ricciAt]
   have hden : ContinuousOn (fun s : Real => (S.family.metric s).inner x v v) (Set.uIcc t0 t) := by
     rw [continuousOn_iff_continuous_domRestrict]
     have hev :=
@@ -90,8 +90,8 @@ variable [SigmaCompactSpace M]
 omit [SigmaCompactSpace M] in
 theorem metricLogDerivativeInput_of_solutions
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : Nat -> DifferentialGeometry.PDE.RicciFlow.SolutionOn (I := I) (M := M) D)
-    (hS : forall i : Nat, DifferentialGeometry.PDE.RicciFlow.IsSolutionOn (I := I) (S i))
+    (S : Nat -> DifferentialGeometry.RicciFlow.SolutionOn (I := I) (M := M) D)
+    (hS : forall i : Nat, DifferentialGeometry.RicciFlow.IsSolutionOn (I := I) (S i))
     (K : Set M) (β ψ t0 A : Real)
     (hwin : Set.Icc β ψ ⊆ D.regular)
     (hA : 0 <= A)
@@ -120,8 +120,8 @@ theorem metricLogDerivativeInput_of_solutions
 omit [SigmaCompactSpace M] in
 theorem metric_uniform_equivalent_on_window_of_solutions_of_interval_integrable
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : Nat -> DifferentialGeometry.PDE.RicciFlow.SolutionOn (I := I) (M := M) D)
-    (hS : forall i : Nat, DifferentialGeometry.PDE.RicciFlow.IsSolutionOn (I := I) (S i))
+    (S : Nat -> DifferentialGeometry.RicciFlow.SolutionOn (I := I) (M := M) D)
+    (hS : forall i : Nat, DifferentialGeometry.RicciFlow.IsSolutionOn (I := I) (S i))
     (K : Set M) (β ψ t0 C A : Real)
     (gRef : SmoothRiemannianMetric I M)
     (hwin : Set.Icc β ψ ⊆ D.regular)
@@ -157,8 +157,8 @@ omit [SigmaCompactSpace M] in
 theorem metric_uniform_equivalent_on_window_of_solutions
     [hSigma : SigmaCompactSpace M]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : Nat -> DifferentialGeometry.PDE.RicciFlow.SolutionOn (I := I) (M := M) D)
-    (hS : forall i : Nat, DifferentialGeometry.PDE.RicciFlow.IsSolutionOn (I := I) (S i))
+    (S : Nat -> DifferentialGeometry.RicciFlow.SolutionOn (I := I) (M := M) D)
+    (hS : forall i : Nat, DifferentialGeometry.RicciFlow.IsSolutionOn (I := I) (S i))
     (K : Set M) (β ψ t0 C A : Real)
     (gRef : SmoothRiemannianMetric I M)
     (hwin : Set.Icc β ψ ⊆ D.regular)

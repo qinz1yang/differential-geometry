@@ -1,27 +1,16 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyL1ModelCycle
 
-/-!
-# Chapter-14 assembly, item L1, group G3a: the set-level fields of the model cycle
-
-How the pieces of the model cycle meet in `S³`: a neck meets the balls exactly on its ball side
-(`modelNeck_mem_range_ball_iff`) and the handles exactly on its handle side
-(`modelNeck_mem_range_handle_iff`), meets no other piece (`modelNeck_pieces`); balls and handles
-are pairwise disjoint, and a handle meets the balls exactly in its two end disks
-(`modelHandle_ball_inter`). The comparisons are made on heights modulo the period (window
-lemma) and, at equal heights, on radii (strict radial monotonicity).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
 open scoped ContDiff Topology Manifold
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 local instance diskChartsS_ASML1d : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
@@ -42,7 +31,6 @@ theorem eq_zero_of_shift {len : ℕ} (hlen : 0 < len) {x y : ℝ} {m : ℤ}
     nlinarith
   exact Int.abs_lt_one_iff.mp (by exact_mod_cast h2)
 
-/-- The ball `j` read from the zone `k` one step below. -/
 theorem modelBall_finRotate {len : ℕ} (hlen : 0 < len)
     (k : Fin len) (x : ClosedCell 3) :
     modelBall.{u} len ε (finRotate len k) x = modelSphere.{u} len
@@ -55,9 +43,6 @@ theorem modelBall_finRotate {len : ℕ} (hlen : 0 < len)
     modelBase k + 4 + -(ballCoord (x : EuclideanSpace ℝ (Fin 3))).2 by ring, sub_eq_add_neg]
   exact modelBase_finRotate hlen k _ _
 
-/-! ## Necks and balls -/
-
-/-- The sphere bound of a ball point at a height `|h| ≥ 1/4`. -/
 theorem norm_ballMap_fst_le_sphere (hε : 0 < ε) (hε' : ε ≤ 1 / 8) (c : ℝ) (x : ClosedCell 3)
     (hh : 1 / 4 ≤ |(ballCoord (x : EuclideanSpace ℝ (Fin 3))).2|) :
     ∃ s₀, 0 ≤ s₀ ∧ capCos s₀ = |(ballCoord (x : EuclideanSpace ℝ (Fin 3))).2| ∧
@@ -82,7 +67,6 @@ theorem modelNeck_mem_range_ball_iff (hlen : 0 < len) (hε : 0 < ε) (hε' : ε 
     have hBr := ballMap_range hε hε' (modelBase k) x
     have hu := neck_height_mem hε hε' hq
     have hcos := capCos_neck_bounds (s := ‖q.1‖) (norm_nonneg _) (by linarith [hq.1])
-    -- the ball point read from the zone `k`
     have hxB : ∃ d : ℝ, modelSphere.{u} len (B.1, B.2 + d) = modelSphere.{u} len P ∧
         (b = false → d = 0) ∧ (b = true → d = 4) := by
       cases b
@@ -105,7 +89,6 @@ theorem modelNeck_mem_range_ball_iff (hlen : 0 < len) (hε : 0 < ε) (hε' : ε 
     set h := (ballCoord (x : EuclideanSpace ℝ (Fin 3))).2
     have hh1 : |h| ≤ 1 := (abs_ballCoord_snd_le _).trans x.2
     have hh1' := abs_le.mp hh1
-    -- the height of the ball point
     have hheight : |h| = (1 + q.2) * capCos ‖q.1‖ := by
       cases b
       · rw [hd0 rfl] at hm
@@ -146,8 +129,6 @@ theorem modelNeck_mem_range_ball_iff (hlen : 0 < len) (hε : 0 < ε) (hε' : ε 
     obtain ⟨x, hx, hxq⟩ := exists_capRegion_capMap_eq hε hε' b hq hq0
     exact ⟨x, by rw [modelBall_cap hlen hε hε' k b x hx, hxq]⟩
 
-/-! ## Necks and handles -/
-
 theorem modelNeck_mem_range_handle_iff (hlen : 0 < len) (hε : 0 < ε) (hε' : ε ≤ 1 / 8)
     (k : Fin len) (b : Bool) {q : ModelSpace} (hq : q ∈ neckDomain ε) :
     modelNeck.{u} hlen hε hε' k b q ∈ range (modelHandle.{u} len ε k) ↔
@@ -176,8 +157,6 @@ theorem modelNeck_mem_range_handle_iff (hlen : 0 < len) (hε : 0 < ε) (hε' : �
       rw [modelNeck_apply, neckFlip_true]
       rfl
 
-/-! ## Heights of the balls and handles -/
-
 theorem modelHandle_height (hε : 0 < ε) (hε' : ε ≤ 1 / 8) (k : Fin len)
     (q : ClosedCell 2 × Icc (0 : ℝ) 1) :
     ‖(zoneChartMap ε (modelBase k) (handleInclusion q)).1‖ < 13 / 10 ∧
@@ -191,7 +170,6 @@ theorem modelHandle_height (hε : 0 < ε) (hε' : ε ≤ 1 / 8) (k : Fin len)
   rw [zoneChartMap_apply]
   rfl
 
-/-- The pieces met by a neck target are the labelled ball and handle. -/
 theorem modelNeck_pieces (hlen : 0 < len) (hε : 0 < ε) (hε' : ε ≤ 1 / 8) (k : Fin len)
     (b : Bool) :
     (modelNeck.{u} hlen hε hε' k b).target ∩
@@ -245,8 +223,6 @@ theorem modelNeck_pieces (hlen : 0 < len) (hε : 0 < ε) (hε' : ε ≤ 1 / 8) (
     subst this
     exact ⟨q', hq'⟩
 
-/-! ## Disjoint balls and handles -/
-
 theorem modelBall_disjoint (hlen : 0 < len) (hε : 0 < ε) (hε' : ε ≤ 1 / 8) :
     Pairwise fun j j' : Fin len => Disjoint (range (modelBall.{u} len ε j))
       (range (modelBall.{u} len ε j')) := by
@@ -285,8 +261,6 @@ theorem modelHandle_disjoint (hlen : 0 < len) (hε : 0 < ε) (hε' : ε ≤ 1 / 
     (y := zoneHeight ‖(q'.1 : ModelPlane)‖ (q'.2 : ℝ))
     (by push_cast; linarith) (by rw [abs_lt]; constructor <;> linarith)
   exact fin_eq_of_int_eq hwin
-
-/-! ## Handles and balls -/
 
 theorem handleEnd_mem_neckDomain_of_end (hε : 0 < ε) (b : Bool) {q : ClosedCell 2 × Icc (0 : ℝ) 1}
     (hq : q.2 = iccEnd b) : handleEnd b q ∈ neckDomain ε ∧ (handleEnd b q).2 = 0 := by
@@ -440,4 +414,4 @@ theorem modelHandle_ball_inter (hlen : 0 < len) (hε : 0 < ε) (hε' : ε ≤ 1 
         exact this
       · exact hp.elim
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

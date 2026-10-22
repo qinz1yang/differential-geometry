@@ -8,7 +8,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open Bundle DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Tensor.RSTensor
@@ -51,4 +51,4 @@ theorem goodPointBoundsOn_of_modelBound [I.Boundaryless] {kappa : ℝ}
   goodPointBoundsOn_of_modelCurvatureBound I (by positivity) hmod
     witnessSourceBallCapture (localShiUniformConstant I) scalarLaplacianCurvatureJetBound
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

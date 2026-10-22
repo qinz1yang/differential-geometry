@@ -5,31 +5,22 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6CeilingC11GT
 
 set_option autoImplicit false
 
-/-!
-# CX-SPINE G21：任意 prepared chain 的 guarded seed first-exit 消费
-
-同一 S/F 上实际选择 records，支付 model/old/windows、统一 HI 及固定种子尺度的 late scale gap。
-用户 q 只用于 terminal nr guard；不假定其 model 字段等于实际 params。
-C1/C2 固定为标准 C1P6/C2P6；仅中心 Good、局部梯度、traces 与短窗数值预算仍待生产。
--/
-
 noncomputable section
 
 open Set DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open GC.GeneralFlow
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery
 open scoped Manifold ContDiff ENNReal NNReal
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- 任意 S 的实际 geometry 支付 G20：外部仅保留同窗 analytic 数据和 trace 输入。 -/
 theorem exists_prepared_seed_firstExit_CXSP (P : OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
       ∀ {pBase : CutoffParameters} {Γ : ClosedBirthConstants}
-        (S : PreparedSpatialChain pBase Γ P g) (F : GC.Interface.RawSurgery P g)
+        (S : PreparedSpatialChain pBase Γ P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
         (q : CutoffParameters), F.tower = S.tower →
         (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
           q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
@@ -122,4 +113,4 @@ theorem exists_prepared_seed_firstExit_CXSP (P : OrientedThreeStage.{u}) (g : P.
   · intro _v _hav _hvt _hstay w _haw _hwt _hvw _hwtlt _hage z _hz
     exact hHI F n (records n) w z
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

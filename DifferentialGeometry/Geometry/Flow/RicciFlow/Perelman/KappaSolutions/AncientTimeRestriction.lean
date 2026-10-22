@@ -3,7 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborho
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
 
@@ -37,4 +37,4 @@ theorem IsAncientKappaSolution.timeRestrict
     obtain ⟨t, ht, x, hx⟩ := hF.notFlat
     exact ⟨t, hcarrier.symm.subset ht, x, hx⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

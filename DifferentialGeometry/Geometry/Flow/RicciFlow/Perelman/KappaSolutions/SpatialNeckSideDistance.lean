@@ -9,7 +9,7 @@ open Bundle Manifold Set
 open DifferentialGeometry.Geometry.Riemannian
 open scoped Manifold ContDiff _root_.Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -96,4 +96,4 @@ theorem inward_center_distance_lower (hEnorm : IsMetricNorm (I := I) h)
 
 end SpatialNeckSideData
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

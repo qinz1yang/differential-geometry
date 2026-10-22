@@ -3,9 +3,7 @@ import DifferentialGeometry.Geometry.Metric.Pullback.Basic
 import DifferentialGeometry.Geometry.Curvature.Riemann.Basic.Sections
 import Mathlib.Geometry.Manifold.VectorField.LieBracket
 
-
 open DifferentialGeometry.Geometry.Curvature
-
 
 set_option autoImplicit false
 
@@ -85,7 +83,6 @@ omit [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)]
     pushFwdField (I := I) Phi X (Phi x) =
       mfderiv I I (Phi : M -> N) x (X x) :=
   mpullback_symm_apply (I := I) Phi X x
-
 
 noncomputable def pushFwdSection
     [IsManifold I 1 M] [IsManifold I 1 N]
@@ -210,7 +207,6 @@ private theorem inner_bracket_pullback_pushFwd
   rw [mpullback_symm_apply]
   rw [Diffeomorph.pullbackMetric_inner]
   rw [pushFwdSection_apply_at_image]
-
 
 omit [NeZero (Module.finrank ℝ E)] in
 private theorem koszulScalar_pullback_pushFwd

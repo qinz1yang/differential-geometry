@@ -3,36 +3,16 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedSp
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativePieceAssembly
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ContractClosed
 
-/-!
-# The native pieces, sides and seams of a mixed split
-
-Lane MS, tier MS4 (design `handoffs/20261004-design-ms-mixed-split.md` §3.3). Fix side data `D`
-and capping conditions `hC` of a split seam `j` on side `b` of a mixed stage `σ`, and the fixed
-presentation `capTorus D hC = σ.fixedCapPresentation (capReparam D) δ₂` (`MixedSplitFixed`). Its
-cut system of kind `.withBoundary` (`capCut`, Lane BA's `cutSystemOfKind`) supplies the passive
-pieces: every old piece other than the solid torus `V` and the host `H` with its actual compact
-component carrier and the half collars of the fixed presentation. The capped manifold receives
-these pieces through the core (`capMap`, `SplitTube.coreMap K` after the cut map), and the two
-capped solid tori of `D` over the regular model `cutModelPiece 1` of the round disc.
-
-The sides of the surviving seams `c ≠ j` are those of the fixed presentation on passive pieces
-and the unique port of a capped solid torus on a host port (`capSide`, as lane N2c's
-`cappedSide`); `recover` reads them back as sides of the old presentation, so `capSide` is a
-bijection onto the ports (`capSide_bijective`). The seam charts are the fixed seams read through
-the core (`capSeam`), exact on the passive sides (`capSeam_neg`, `capSeam_pos`, from the cut
-system) and on the host ports through `solid_collar_eq_fixed`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert.RelativeNormalization.MixedStage
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization.MixedStage
 
 variable {Q : ConnectedClosedOrientedManifold.{u} 3} {σ : MixedStage Q}
   {j : Fin σ.toTorus.pairing.count} {b : Bool} {h : σ.IsSplitSeam j b} {S : σ.SplitData h}
@@ -229,4 +209,4 @@ theorem capCollar_boundary_exhausted : ∀ i, CarrierModel.withBoundary.model.bo
       exact (congrArg Prod.fst (discTheta.symm_apply_apply
         ((discPlanarBase.{u} 1).collar 0 (p.1, halfZero), p.2))).symm
 
-end GC.Seifert.RelativeNormalization.MixedStage
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization.MixedStage

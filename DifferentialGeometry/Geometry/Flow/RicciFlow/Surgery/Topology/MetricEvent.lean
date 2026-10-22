@@ -12,7 +12,7 @@ open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Topology (ClosedOrientedManifold SphericalCutCapTransition)
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery
+namespace DifferentialGeometry.RicciFlow.Surgery
 
 universe u
 
@@ -118,4 +118,4 @@ theorem unchanged_isEmpty_of_isEmpty {M Q : ClosedOrientedManifold.{u} 3} {a s :
 
 end MetricCutCapEvent
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery
+end DifferentialGeometry.RicciFlow.Surgery

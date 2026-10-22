@@ -9,7 +9,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle Filter Function MeasureTheory Set intervalIntegral
 open scoped ContDiff Manifold Topology
@@ -438,6 +438,6 @@ theorem lChartAction_momentum_eq_of_pair_minimality_of_spatial_derivatives
   rw [hu0d ⟨(hL 0).le, le_rfl⟩, hu1d ⟨le_rfl, (hL 1).le⟩]
   simpa only [hend, add_zero, hnode'] using hinner
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end

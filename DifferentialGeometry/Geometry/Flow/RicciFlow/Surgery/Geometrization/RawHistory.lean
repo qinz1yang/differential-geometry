@@ -4,9 +4,9 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Geometrization.Obser
 set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open GC.Interface
-namespace GC.Endpoint
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery
+namespace DifferentialGeometry.Topology.ThreeManifold
 universe u
 
 theorem componentsGeometrize_history (H : ObservedHistory.{u})
@@ -21,7 +21,7 @@ theorem componentsGeometrize_history (H : ObservedHistory.{u})
   | last => exact final
   | cast i ih =>
     exact componentsGeometrize_of_cutCap
-      (DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.SphericalCutCapTransition.ofSmoothCutCapTransition
+      (DifferentialGeometry.RicciFlow.Surgery.Topology.SphericalCutCapTransition.ofSmoothCutCapTransition
         (H.event i).transition (completion i)) ih (discarded i) (cycles i)
 
 theorem geometrizes_of_smooth_history (M : ConnectedClosedOrientedManifold.{u} 3)
@@ -79,7 +79,7 @@ theorem geometrizes_of_raw_standard_late
       (OrientedThreeStage.ofClosedOrientedManifold M.toClosedOrientedManifold) g)
     (standard : StandardFactorEndpoints.{u}) (late : LateComponentSupply F.observation) :
     Geometrizes M := by
-  rcases GC.Surgery.marked_late_or_empty_prefixes F.observation with
+  rcases DifferentialGeometry.RicciFlow.Surgery.marked_late_or_empty_prefixes F.observation with
     ⟨a, ha, _, _, hempty, _⟩ | hlate
   · exact geometrizes_of_raw_terminal M F standard a ha (hempty a ha le_rfl)
   · obtain ⟨B, hB⟩ := late
@@ -87,4 +87,4 @@ theorem geometrizes_of_raw_standard_late
     exact geometrizes_of_raw_observation M F standard t ht.le
       (hB t ht hBt hregular hslab hnonempty)
 
-end GC.Endpoint
+end DifferentialGeometry.Topology.ThreeManifold

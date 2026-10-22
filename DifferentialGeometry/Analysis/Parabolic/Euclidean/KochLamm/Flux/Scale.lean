@@ -2,7 +2,6 @@ import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Flux.Kernel
 
 noncomputable section
 
-
 open MeasureTheory Real
 open scoped RealInnerProductSpace
 

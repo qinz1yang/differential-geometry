@@ -3,31 +3,13 @@ import DifferentialGeometry.Geometry.Fibration.ActualStagePackageApplications
 import DifferentialGeometry.Geometry.Fibration.ActualStageSmoothApplications
 import DifferentialGeometry.Geometry.Fibration.ActualStageTwoThreeStepApplications
 
-/-!
-# GAF02 CORE, stage by stage: the actual adjustment chain `g₁, g₂, E` on abstract stage data
-
-Blueprint `master207B.tex`, GAF02 (B:5797) first paragraph and proof ("execute the three stages in
-increasing order"). Each stage `st` is given by a selection `sel`, planes `plane x ≤ Q_st` with the
-small-marker rule (PP) and the stage test's normal-error clause, and a nearest map `a` with the
-per-stage conclusions of GAF01's nearest-map row (smoothness on `Ω`, value / derivative bounds `Ξ`,
-GAF03 locality); the stage projection is `P = π_{Q_st} ∘ a` and `Ψ = adjustmentMap Q_st P ψ` with
-CFS31's cutoffs `ψ₁` (source), `ψ₂` (edge, CFS23), `ψ₃` (slim, CFS22). The numbers `c₀ < c₁ < c₂`
-satisfy exactly GAF01's CHOICE inequalities used (`E + a < c`, derivative budget `< c`, `c ≤ 4κ/5`,
-`c ≤ 3Σ_next/10`, `c ≤ 1/512`), with the prior errors `E = H = c_{j−1}`.
-
-* `gaf02_core_stageOne_GAF8`: `g₁ = Ψ₁ ∘ 𝓔⁰` smooth, `‖g₁ − 𝓔⁰‖ < c₀ρ`, derivative error, small
-  markers vanish at `g₁`, (AM0) on `[𝓔⁰ p, g₁ p]`.
-* `gaf02_core_stageTwo_GAF8`: the same for `g₂ = Ψ₂ ∘ g₁` with `c₁` ((ZM) at `g₁` from the prefix).
-* `gaf02_core_stageThree_GAF8`: the same for `E = Ψ₃ ∘ g₂` with `c₂` ((ZM) at `g₂` from the prefix).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -44,27 +26,21 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
 
-/-- The model metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricN_GAF8k
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPackets`, as a named local instance. -/
 local instance instChartedN_GAF8k
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricC_GAF8k
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- **GAF02 CORE, stage one** on abstract stage data: `g₁ = Ψ₁ ∘ 𝓔⁰` is smooth,
-`‖g₁ − 𝓔⁰‖ < c₀ρ`, `‖dg₁ − d𝓔⁰‖ ≤ ((5/3)Ξ₀Σ₀·b·L + Ξ₀L + e₀)√g`, small markers vanish at `g₁`, and
-(AM0) holds on `[𝓔⁰ p, g₁ p]`. -/
 theorem gaf02_core_stageOne_GAF8
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
@@ -167,10 +143,6 @@ theorem gaf02_core_stageOne_GAF8
   exact ⟨hone.1, fun p => (hone.2.1 p).trans_lt (mul_lt_mul_of_pos_right hv₁ (hρ p)), hone.2.2,
     hzm.1, hzm.2⟩
 
-/-- **GAF02 CORE, stage two** on abstract stage data: `g₂ = Ψ₂ ∘ g₁` is smooth,
-`‖g₂ − 𝓔⁰‖ < c₁ρ`, `‖dg₂ − d𝓔⁰‖ ≤ (a·b·(L + c₀) + Ξ₁(L + c₀) + e₁ + 2c₀)√g` with
-`a = (5/3)Ξ₁Σ₁ + (1 + Ξ₁)c₀`, small markers vanish at `g₂`, and (AM0) holds on `[𝓔⁰ p, g₂ p]`;
-the zero-marker input at `g₁` comes from the stage-one prefix. -/
 theorem gaf02_core_stageTwo_GAF8
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
@@ -380,10 +352,6 @@ theorem gaf02_core_stageTwo_GAF8
   · simpa only [Function.comp_apply] using hz.2.1
   · simpa only [Function.comp_apply] using hz.2.2
 
-/-- **GAF02 CORE, stage three** on abstract stage data: `E = Ψ₃ ∘ g₂` is smooth,
-`‖E − 𝓔⁰‖ < c₂ρ`, `‖dE − d𝓔⁰‖ ≤ (a·b·(L + c₁) + Ξ₂(L + c₁) + e₂ + 2c₁)√g` with
-`a = (5/3)Ξ₂Σ₂ + (1 + Ξ₂)c₁`, small markers vanish at `E`, and (AM0) holds on `[𝓔⁰ p, E p]`;
-the zero-marker input at `g₂` comes from the two-stage prefix. -/
 theorem gaf02_core_stageThree_GAF8
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
@@ -679,12 +647,6 @@ theorem gaf02_core_stageThree_GAF8
   · simpa only [Function.comp_apply] using hz.2.2.1 q a ha
   · simpa only [Function.comp_apply] using hz'
 
-/-- **GAF02 CORE kernel** (the analytic adjustment chain on abstract stage data): with
-`P_j = π_{Q_j} ∘ a_j`, `Ψ_j = adjustmentMap Q_j P_j ψ_j`, `g₁ = Ψ₁ ∘ 𝓔⁰`, `g₂ = Ψ₂ ∘ g₁`,
-`E = Ψ₃ ∘ g₂`: every stage output is smooth; the cumulative value errors are `< c_jρ` and the
-derivative errors `≤ H√g` with `H < c_j` (strict, from GAF01's strict CHOICE inequalities); every
-retained marker with `ρ(c_a) < ρ/16` vanishes at every stage; (AM0) holds at `g₁`, `g₂`, `E` and on
-the segment from `𝓔⁰ p` to `E p`. -/
 theorem gaf02_core_kernel_GAF8
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)

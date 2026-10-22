@@ -4,57 +4,27 @@ import DifferentialGeometry.Topology.ClosedBall.UnitDisk
 import DifferentialGeometry.Topology.Manifold.ClosedBall
 import DifferentialGeometry.Topology.Surface.Recognition.DiskFaceRecognition
 
-/-!
-# The FC39 certificate: the per-vertex boundary partition and the FC40 inputs
-
-Structural lemmas on the face fields of `DecompositionCertificate W E` (`AssemblyCertificate.lean`, V2
-review item 3, D4):
-
-* **Faces partition the vertex boundaries.** `boundaryImage_eq_iUnion_face`, `face_subset_boundaryImage`;
-  faces are compact (`isCompact_face`, from `faceModel`), end disks and arcs are compact, loops are
-  closed; end disks, arcs and loops lie in their owner face.
-* **Endpoint bijection.** `arcEndEquiv j : Bool ≃ {hb // handleArc hb.1 hb.2 = j}`: every arc has
-  exactly two handle ends.
-* **FC40 input shape on a partitioned face `f`.** With `Y := face f`, the disks
-  `FaceEnd f = {hb // handleFace hb.1 hb.2 = f}` (`faceDisk`), the strata
-  `FaceStratum f = arcs of f ⊕ loops of f` (`faceStratumSet`) and the side map `faceSide` (the arc
-  through the rim of the disk), the hypotheses of `Surface.disk_face_count_torus`
-  (`Surface/Recognition/DiskFaceRecognition.lean:180`; wrapped by `Connected/DiskFaceDegree.lean:38–66`)
-  are proved from the fields: closedness, nonemptiness, cover, disjointness, `hDB`, the degree `hdeg`
-  (2 for an arc, 0 for a loop: the endpoint bijection), `hdisk` (the end-disk parametrization from
-  `endDisk_rim`, through the adapter `Disk 2 ≃ ClosedCell 2`) and `hann` (from `arcAnnulus_end`).
-  The degree is fed directly: the `DiskFaceDegree` wrappers ask for an equivalence with the boundary of
-  a compact `𝓡∂ 1` manifold per stratum, and the tree has no `𝓡∂ 1` model of the circle for loops.
-* **Consumer (FC40 on a torus face).** A partitioned face homeomorphic to `T²` contains no handle end
-  and exactly one stratum (`card_faceStratum_eq_one_and_card_faceEnd_eq_zero`); it has no arc, and
-  it is one whole loop face (`exists_loop_eq_face_of_torus`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 local instance diskChartsFaces_ASMCERT : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
 
-/-- The rim of the closed disk is its unit circle. -/
 theorem diskRim_eq : diskRim = {x : ClosedCell 2 | ‖x.val‖ = 1} :=
   DifferentialGeometry.Topology.Manifold.closedCell_boundary_eq_sphere 1
 
-/-- The adapter between the two closed unit disks of the tree (`Disk 2` of FC40, `ClosedCell 2` of
-the handles). -/
 def diskToCell (x : Disk 2) : ClosedCell 2 :=
   ⟨x.1, mem_closedBall_zero_iff.1 x.2⟩
 
-/-- The inverse adapter. -/
 def cellToDisk (x : ClosedCell 2) : Disk 2 :=
   ⟨x.1, mem_closedBall_zero_iff.2 x.2⟩
 
@@ -91,8 +61,6 @@ end EdgeHandle
 namespace DecompositionCertificate
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} (D : DecompositionCertificate W E)
-
-/-! ## Faces partition the vertex boundaries -/
 
 theorem boundaryImage_eq_iUnion_face (k : Fin D.vertexCount) :
     (D.vertex k).boundaryImage = ⋃ (f : Fin D.faceCount) (_ : D.faceOwner f = k), D.face f :=
@@ -140,13 +108,10 @@ theorem loopFace_subset_face (j : Fin D.loopFaceCount) :
   exact subset_union_of_subset_right
     (subset_iUnion₂ (s := fun j' (_ : D.loopOwner j' = D.loopOwner j) => D.loopFace j') j rfl) _
 
-/-! ## The endpoint bijection -/
-
 theorem handleFace_arcEnd (j : Fin D.arcFaceCount) (e : Bool) :
     D.handleFace (D.arcEnd j e).1 (D.arcEnd j e).2 = D.arcOwner j :=
   (D.handleArc_owner _ _).symm.trans (congrArg D.arcOwner (D.arcEnd_arc j e))
 
-/-- **Endpoint bijection.** The two ends of arc `j` are exactly the handle ends whose rim lies on it. -/
 def arcEndEquiv (j : Fin D.arcFaceCount) :
     Bool ≃ {hb : Fin D.handleCount × Bool // D.handleArc hb.1 hb.2 = j} :=
   Equiv.ofBijective (fun e => ⟨D.arcEnd j e, D.arcEnd_arc j e⟩)
@@ -160,26 +125,19 @@ theorem arcEndEquiv_apply (j : Fin D.arcFaceCount) (e : Bool) :
     (D.arcEndEquiv j e : Fin D.handleCount × Bool) = D.arcEnd j e :=
   rfl
 
-/-! ## The FC40 input shape on one face -/
-
-/-- The handle ends whose end disk lies in face `f`: the disks of FC40. -/
 abbrev FaceEnd (f : Fin D.faceCount) : Type :=
   {hb : Fin D.handleCount × Bool // D.handleFace hb.1 hb.2 = f}
 
-/-- The circle-region strata of face `f`, its arcs and its loops: the bundle components of FC40. -/
 abbrev FaceStratum (f : Fin D.faceCount) : Type :=
   {j : Fin D.arcFaceCount // D.arcOwner j = f} ⊕ {j : Fin D.loopFaceCount // D.loopOwner j = f}
 
-/-- The end disk of a handle end, inside its face. -/
 def faceDisk (f : Fin D.faceCount) (i : D.FaceEnd f) : Set (D.face f) :=
   Subtype.val ⁻¹' (D.handle i.1.1).endDisk i.1.2
 
-/-- An arc or loop face, inside its owner face. -/
 def faceStratumSet (f : Fin D.faceCount) : D.FaceStratum f → Set (D.face f)
   | .inl j => Subtype.val ⁻¹' D.arcFace j.1
   | .inr j => Subtype.val ⁻¹' D.loopFace j.1
 
-/-- The stratum met by an end disk: the arc through its rim. -/
 def faceSide (f : Fin D.faceCount) (i : D.FaceEnd f) : D.FaceStratum f :=
   .inl ⟨D.handleArc i.1.1 i.1.2, (D.handleArc_owner _ _).trans i.2⟩
 
@@ -200,7 +158,6 @@ theorem faceStratumSet_nonempty (f : Fin D.faceCount) (j : D.FaceStratum f) :
   · obtain ⟨x, hx⟩ := D.loopFace_nonempty j
     exact ⟨⟨x, hj ▸ D.loopFace_subset_face j hx⟩, hx⟩
 
-/-- FC40 `hcover`: the end disks and the strata cover a partitioned face. -/
 theorem iUnion_faceDisk_union_iUnion_faceStratumSet {f : Fin D.faceCount}
     (hf : D.faceKind f = .partitioned) :
     (⋃ i, D.faceDisk f i) ∪ (⋃ j, D.faceStratumSet f j) = univ := by
@@ -212,12 +169,10 @@ theorem iUnion_faceDisk_union_iUnion_faceStratumSet {f : Fin D.faceCount}
   · exact Or.inr (mem_iUnion.2 ⟨.inl ⟨j, hj⟩, hy⟩)
   · exact Or.inr (mem_iUnion.2 ⟨.inr ⟨j, hj⟩, hy⟩)
 
-/-- FC40 `hDD`. -/
 theorem pairwise_disjoint_faceDisk (f : Fin D.faceCount) :
     Pairwise (Disjoint on D.faceDisk f) := fun i i' hii' =>
   (D.endDisk_disjoint i.1.1 i.1.2 i'.1.1 i'.1.2 fun h => hii' (Subtype.ext h)).preimage _
 
-/-- FC40 `hBB`. -/
 theorem pairwise_disjoint_faceStratumSet (f : Fin D.faceCount) :
     Pairwise (Disjoint on D.faceStratumSet f) := by
   rintro (j | j) (j' | j') hjj'
@@ -226,7 +181,6 @@ theorem pairwise_disjoint_faceStratumSet (f : Fin D.faceCount) :
   · exact (D.arc_loop_disjoint j'.1 j.1).symm.preimage _
   · exact (D.loopFace_disjoint fun h => hjj' (congrArg Sum.inr (Subtype.ext h))).preimage _
 
-/-- FC40 `hDB`: an end disk meets only the arc through its rim. -/
 theorem faceSide_eq_of_nonempty (f : Fin D.faceCount) (i : D.FaceEnd f) (j : D.FaceStratum f)
     (hij : (D.faceDisk f i ∩ D.faceStratumSet f j).Nonempty) : D.faceSide f i = j := by
   obtain ⟨y, hyD, hyB⟩ := hij
@@ -254,7 +208,6 @@ theorem card_filter_faceSide_inr (f : Fin D.faceCount)
     (Finset.univ.filter fun i => D.faceSide f i = .inr j).card = 0 :=
   Finset.card_eq_zero.2 (Finset.filter_eq_empty_iff.2 fun _ _ h => Sum.inl_ne_inr h)
 
-/-- FC40 `hdeg`: every stratum has `0` (loop) or `2` (arc) disks. -/
 theorem card_filter_faceSide (f : Fin D.faceCount) (j : D.FaceStratum f) :
     (Finset.univ.filter fun i => D.faceSide f i = j).card = 0 ∨
       (Finset.univ.filter fun i => D.faceSide f i = j).card = 2 := by
@@ -262,7 +215,6 @@ theorem card_filter_faceSide (f : Fin D.faceCount) (j : D.FaceStratum f) :
   · exact Or.inr (D.card_filter_faceSide_inl f j)
   · exact Or.inl (D.card_filter_faceSide_inr f j)
 
-/-- FC40 `hdisk`: the end disk parametrization, with the rim–stratum equality from `endDisk_rim`. -/
 theorem exists_disk_param (f : Fin D.faceCount) (i : D.FaceEnd f) :
     ∃ g : Disk 2 → D.face f, Continuous g ∧ Injective g ∧ range g = D.faceDisk f i ∧
       g '' diskSphere 2 = D.faceDisk f i ∩ D.faceStratumSet f (D.faceSide f i) := by
@@ -294,7 +246,6 @@ theorem exists_disk_param (f : Fin D.faceCount) (i : D.FaceEnd f) :
       obtain ⟨c, hc, hcy⟩ := hy
       refine ⟨cellToDisk c, mem_diskSphere_iff_diskToCell_mem_diskRim.2 hc, Subtype.ext hcy⟩
 
-/-- FC40 `hann`: the annulus parametrization of an arc with its two end circles. -/
 theorem exists_annulus_param (f : Fin D.faceCount) (j : D.FaceStratum f)
     (hj : (Finset.univ.filter fun i => D.faceSide f i = j).card = 2) :
     ∃ a : Metric.sphere (0 : EuclideanSpace ℝ (Fin 2)) 1 × Icc (0 : ℝ) 1 → D.face f,
@@ -343,9 +294,6 @@ theorem exists_annulus_param (f : Fin D.faceCount) (j : D.FaceStratum f)
       congr 1
       exact Set.ext fun q => Subtype.ext_iff
 
-/-! ## The consumer: FC40 on a torus face -/
-
-/-- **FC40 on a partitioned torus face.** It contains no handle end and exactly one stratum. -/
 theorem card_faceStratum_eq_one_and_card_faceEnd_eq_zero {f : Fin D.faceCount}
     (hf : D.faceKind f = .partitioned) (φ : D.face f ≃ₜ Circle × Circle) :
     Fintype.card (D.FaceStratum f) = 1 ∧ Fintype.card (D.FaceEnd f) = 0 :=
@@ -355,18 +303,15 @@ theorem card_faceStratum_eq_one_and_card_faceEnd_eq_zero {f : Fin D.faceCount}
     (D.pairwise_disjoint_faceStratumSet f) (D.faceSide f) (D.faceSide_eq_of_nonempty f)
     (D.card_filter_faceSide f) (D.exists_disk_param f) (D.exists_annulus_param f)
 
-/-- A partitioned torus face contains no handle end disk. -/
 theorem handleFace_ne_of_torus {f : Fin D.faceCount} (hf : D.faceKind f = .partitioned)
     (φ : D.face f ≃ₜ Circle × Circle) (h : Fin D.handleCount) (b : Bool) : D.handleFace h b ≠ f :=
   fun hhb => (Fintype.card_eq_zero_iff.1
     (D.card_faceStratum_eq_one_and_card_faceEnd_eq_zero hf φ).2).false ⟨(h, b), hhb⟩
 
-/-- A partitioned torus face has no arc. -/
 theorem arcOwner_ne_of_torus {f : Fin D.faceCount} (hf : D.faceKind f = .partitioned)
     (φ : D.face f ≃ₜ Circle × Circle) (j : Fin D.arcFaceCount) : D.arcOwner j ≠ f := fun hj =>
   D.handleFace_ne_of_torus hf φ _ _ ((D.handleFace_arcEnd j false).trans hj)
 
-/-- **A partitioned torus face is one whole loop face.** -/
 theorem exists_loop_eq_face_of_torus {f : Fin D.faceCount} (hf : D.faceKind f = .partitioned)
     (φ : D.face f ≃ₜ Circle × Circle) :
     ∃ j : Fin D.loopFaceCount, D.loopOwner j = f ∧ D.face f = D.loopFace j ∧
@@ -390,4 +335,4 @@ theorem exists_loop_eq_face_of_torus {f : Fin D.faceCount} (hf : D.faceKind f = 
 
 end DecompositionCertificate
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

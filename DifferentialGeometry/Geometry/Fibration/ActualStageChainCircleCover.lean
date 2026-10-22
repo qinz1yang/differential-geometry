@@ -2,33 +2,13 @@ import DifferentialGeometry.Geometry.Fibration.ActualStageChainEGaf07Circle
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeRemainder
 import DifferentialGeometry.Geometry.Fibration.ActualEdgeCollarCircle
 
-/-!
-# FDC03's coverage with the circle base: every point is zero, slim, in `X₁`, or in `int X₂°`
-
-Blueprint `master207B.tex`, FDC03 (B:7322–7335): "Consequently every point of `M₃` is two-stratum.
-LPA06's ORIGINAL circle cover has `|η_a| < 2` at such a point, and GAF07 puts it in `X₁`." On the
-chain with GAF01's (JA) (`Gaf02ChainEJA`, lane C14-GAF-C), with BASES' `W₁ = C.finalBase_BAS 0` and
-GAF07's ratio set `R₁ = gaf07CircleRatio_G47` (`X₁ = (π₁E)⁻¹(W₁ ∩ R₁)`).
-
-* `LocalChartPackets.circle_coord_lt_of_ball_FDC`: on a circle covering ball `B(a, 2ρ_a)` the
-  circle coordinate has `‖η_a‖ < 2(1 + γ)` (the circle adapted packet is `(1 + γ)`-Lipschitz; the
-  argument of `LocalChartPackets.circle_chart_of_two_EDP6`, here from ball membership).
-* `Gaf02ChainEJA.circle_ball_mem_X₁_FDC` (`0 ≤ γ ≤ 3/4`): a point of `B(a, 2ρ_a)` has
-  `π₁E(x) ∈ W₁ ∩ R₁` (`final_mem_circleBase_GAFC` + `gaf07_circle_first_inclusion_G47`).
-* `Gaf02ChainEJA.fdc03_cover_FDC` (`σc ≤ 1/2`, `0 ≤ γ ≤ 3/4`): every point is zero-stratum, in a
-  slim ball `B(j, 2Δρ_j)`, in `X₁`, or in the interior of the edge candidate `X₂°`.
-
-NOT here: `int Z` (ZSP02) and `int_{M₁}M^slim` (GAF07 + (SK)) — the exclusion of the zero and
-slim alternatives for points of `M₂`; the circle-bundle structure of `M₃` (GAF07, EDP06).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -50,7 +30,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
 
-/-- **The circle coordinate on a covering ball**: `x ∈ B(a, 2ρ_a)` gives `‖η_a(x)‖ < 2(1 + γ)`. -/
 theorem LocalChartPackets.circle_coord_lt_of_ball_FDC
     (L : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hγ : 0 ≤ γ) (a : L.toLocalChartFamily.circle.finite_centres.toFinset) {x : X}
@@ -89,8 +68,6 @@ variable {vs ζ Λz : ℝ}
   {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
     εr e T V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ} {cadj : ℝ}
 
-/-- **A circle covering ball lies in `X₁`** (FDC03, B:7334–7335): `x ∈ B(a, 2ρ_a)` gives
-`π₁E(x) ∈ W₁ ∩ R₁` (`0 ≤ γ ≤ 3/4`, so `‖η_a(x)‖ < 3.5`). -/
 theorem circle_ball_mem_X₁_FDC (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj) (hγ : 0 ≤ γ)
     (hγ1 : γ ≤ 3 / 4) (a : P.toLocalChartFamily.circle.finite_centres.toFinset) {x : X}
     (hx : x ∈ ball a.1 (2 * ρ a.1)) :
@@ -105,8 +82,6 @@ theorem circle_ball_mem_X₁_FDC (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj) (
   exact ⟨(C.toGaf02ChainE.final_mem_circleBase_GAFC a hY).1,
     C.toChain.gaf07_circle_first_inclusion_G47 C.c_two_lt a hx200 (by linarith)⟩
 
-/-- **FDC03's coverage** (B:7322–7335): every point is zero-stratum, in a slim ball
-`B(j, 2Δρ_j)`, in `X₁ = (π₁E)⁻¹(W₁ ∩ R₁)`, or in the interior of the edge candidate `X₂°`. -/
 theorem fdc03_cover_FDC (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj) (hσc : σc ≤ 1 / 2)
     (hγ : 0 ≤ γ) (hγ1 : γ ≤ 3 / 4) (x : X) :
     x ∈ scaledSplittingStratum.{0, 0} ρ hρ β 0 ∨

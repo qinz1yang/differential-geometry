@@ -1,17 +1,5 @@
 import DifferentialGeometry.Topology.Surface.Recognition.DiskFaceCountRow
 
-/-!
-# Consumers of the FC40 row (`fc40_row_RWS`)
-
-Lane S-ROWS-FIN (suffix `_SRF`). Blueprint `master207B.tex`, FC40 (B:7457–7463).
-
-* `fc40_sphere_two_disks_SRF`: on a sphere face the FC40 data have exactly two disks `h i`, `h j`
-  (`i ≠ j`, every disk is `h i` or `h j`), and `Y = h i (D²) ∪ h j (D²) ∪ B` — the form in which
-  BCF03's sphere branch (the two end disks of one handle, the circle-bundle piece between them)
-  consumes the row.
-* `fc40_card_dichotomy_SRF`: on a face that is `S²` or `T²` the number of disks is `0` or `2`.
--/
-
 set_option autoImplicit false
 
 open Set Function Topology
@@ -24,9 +12,6 @@ open DifferentialGeometry.Topology
 variable {Y ι C : Type*} [TopologicalSpace Y] [Fintype ι] [TopologicalSpace C] [T2Space C]
   [ChartedSpace (EuclideanHalfSpace 1) C] [IsManifold (𝓡∂ 1) ∞ C]
 
-/-- **Consumer (sphere branch)**: under the data of `fc40_row_RWS` on `Y ≃ₜ S²` there are exactly
-two disks `h i`, `h j`, and `Y` is the union of these two disks and the circle-bundle surface
-`B`. -/
 theorem fc40_sphere_two_disks_SRF (φ : Y ≃ₜ SphereTwo) (h : ι → Disk 2 → Y)
     (hh : ∀ i, Continuous (h i)) (hinj : ∀ i, Injective (h i))
     (hdisj : Pairwise (Disjoint on fun i => range (h i)))
@@ -59,8 +44,6 @@ theorem fc40_sphere_two_disks_SRF (φ : Y ≃ₜ SphereTwo) (h : ι → Disk 2 �
   rw [← hU]
   exact hcover
 
-/-- **Consumer (both branches)**: on a face homeomorphic to `S²` or to `T²`, FC40 leaves exactly
-the counts `d = 2` and `d = 0`. -/
 theorem fc40_card_dichotomy_SRF (h : ι → Disk 2 → Y)
     (hh : ∀ i, Continuous (h i)) (hinj : ∀ i, Injective (h i))
     (hdisj : Pairwise (Disjoint on fun i => range (h i)))

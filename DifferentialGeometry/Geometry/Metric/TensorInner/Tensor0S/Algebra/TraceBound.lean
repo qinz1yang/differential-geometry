@@ -109,5 +109,4 @@ theorem traceNormSq_le (g : SmoothRiemannianMetric I M) (x : M)
 
 end Trace
 
-
 end DifferentialGeometry.TensorMetric

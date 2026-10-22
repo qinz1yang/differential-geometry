@@ -9,7 +9,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Manifold Set
 open DifferentialGeometry.Geometry.Curvature
@@ -21,16 +21,13 @@ universe u uE uH
 private local instance spatialNeckSphereDimension :
     Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 
-
 def spatialNeckBuffer (epsilon : ℝ) : TopologicalSpace.Opens SpatialNeckCylinder :=
   ⟨{x | -epsilon⁻¹ - 1 < x.2 ∧ x.2 < epsilon⁻¹ + 1},
     (isOpen_lt continuous_const continuous_snd).inter
       (isOpen_lt continuous_snd continuous_const)⟩
 
-
 def spatialNeckClosedCore (epsilon : ℝ) : Set (spatialNeckBuffer epsilon) :=
   {x | -epsilon⁻¹ ≤ x.1.2 ∧ x.1.2 ≤ epsilon⁻¹}
-
 
 def spatialNeckCentralDomain (epsilon : ℝ) : Set (spatialNeckBuffer epsilon) :=
   {x | x.1.2 = 0}
@@ -126,15 +123,11 @@ namespace SpatialNeckWitness
 variable {h : SmoothRiemannianMetric I N} {yStar : SpatialNeckSphere}
   {p : N} {epsilon : ℝ} (W : SpatialNeckWitness h yStar p epsilon)
 
-
 def image : Set N := Set.range W.embedding
-
 
 def core : Set N := W.embedding '' spatialNeckClosedCore epsilon
 
-
 def centralSphere : Set N := W.embedding '' spatialNeckCentralDomain epsilon
-
 
 def centralMap (y : SpatialNeckSphere) : N :=
   W.embedding (spatialNeckCentralPoint epsilon W.epsilon_pos y)
@@ -212,6 +205,6 @@ theorem metricDerivNorm_lt (a : ℕ) (ha : a ≤ Nat.ceil epsilon⁻¹)
 
 end SpatialNeckWitness
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

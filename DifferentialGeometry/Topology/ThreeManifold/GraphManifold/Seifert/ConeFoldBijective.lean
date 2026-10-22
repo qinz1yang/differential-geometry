@@ -1,26 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldSpec
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsFoldTopology
 
-/-!
-# Bijectivity of the cone fold from local data
-
-Lane A4Q (design `docs/geometrization/handoffs/20261004-design-a4-cone-fold.md`, §8 and erratum
-item 8). For a `ConeShape` `σ` the target is `basePlus = {‖u‖ < 3, 0 ≤ Im u}`, with the hole
-`‖u + 3/2‖ > 1/2` removed when `v₂` is the cusp `0` (`θ₂ = 0`). `bijOn_of_local` turns the local
-facts of the concrete fold (smoothness on an open set containing the closed triangle, positive
-Jacobian off the vertices, real values exactly on the walls, injectivity, the one-sided wall
-images, the vertex values and the cusp limits) into `Set.BijOn f σ.triangle σ.basePlus` by
-K16f's open–closed argument: `f` of the open triangle is open (inverse function theorem), hence
-lies in `{Im > 0}`; it is closed in the preconnected open upper target because the cusp limits
-confine the preimage of a neighbourhood to the compact truncation `{Im z ≤ Y, δ ≤ ‖z‖}` of the
-triangle and the walls have real image (`isPreconnected_upperDisc`, `isCompact_truncation`,
-`closure_image_inter_subset`); the real segments are reached by the intermediate value theorem
-along the three walls (`exists_wallOne_eq`, `exists_wallZero_eq`, `exists_wallTwo_eq`). No apex
-germ and no monotonicity along the walls is needed; the vertices lie on the walls and never
-enter the interior argument. `im_eq_zero_of_wall_identities` derives the wall reality from the
-frozen reflection identities.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -28,7 +8,7 @@ noncomputable section
 open Complex
 open scoped ComplexConjugate ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 def upperDisc (S : Set ℂ) : Set ℂ := {u | ‖u‖ < 3 ∧ 0 < u.im ∧ ∀ c ∈ S, 1 / 2 < ‖u - c‖}
 
@@ -938,4 +918,4 @@ theorem bijOn_of_local' {U : Set ℂ} {f : ℂ → ℂ} (hU : IsOpen U) (hTU : �
 
 end ConeShape
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

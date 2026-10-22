@@ -2,24 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeBufferSupp
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeRimSurjective
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesEdgeParentData
 
-/-!
-# O-WF G6b (part 1): EDP04's whole time trace on the boundary chain
-
-For the homotopy `h_θ = (1 − θ)η_j + θ(g − a)`, `T_θ = (1 − θ)H₀ + θ(T − δ)` (`θ ∈ [0, 1]`,
-`0 ≤ δ ≤ Δ/10` the shift of the level `4Δ + δ`,
-`g = λ_j ∘ E`, `T = A/s`; level `0`, so that time `0` is the ORIGINAL ZERO fibre and time `1`
-the adjusted fibre `{g = a}`), on the original source `Y_j`:
-
-* `edge_height_band_numbers_OWF`, `edge_trace_numbers_OWF`: the pure-real cores.
-* `BoundaryGaf02ChainE.edge_height_band_OWF` (EDP03's (EH) and the low band on `W°`):
-  `t ≤ 2Δ ⟹ T < 2Δ + 10⁻³` and `t ≥ 2Δ ⟹ |T − t| < 10⁻³`.
-* `BoundaryGaf02ChainE.edge_value_close_OWF`: `|g − η_j| ≤ 1/400` on the cutoff plateau.
-* `BoundaryGaf02ChainE.edge_trace_OWF`: on the trace (`h_θ = 0`, `T_θ ≤ 4Δ`, `|a| < 4.05Δ`):
-  `|η_j| < 4.1Δ`, `t < 4.2Δ`, and on its rim (`T_θ = 4Δ`) `3.8Δ < t < 4.2Δ`.
-
-Register premises: `c₃ < 10⁻⁵`, `C_ρΛΔ < 10⁻⁶` (N76-9).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -27,8 +9,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -43,9 +25,6 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
   connectedSpace_interior_BDRY2
 
-/-- **The height band, pure-real core**: with `|s − ρ| ≤ κρ`, `|A − A_F| < c₃ρ`, `A_F ≤ P`
-(`= P` once `t = P/ρ ≥ .3Δ`), `t < 6Δ`, `κΔ < 10⁻⁶`, `c₃ < 10⁻⁵`: `t ≤ 2Δ ⟹ A/s < 2Δ + 10⁻³`
-and `t ≥ 2Δ ⟹ |A/s − t| < 10⁻³`. -/
 theorem edge_height_band_numbers_OWF {ρq P A s AF c₃ κ Δ : ℝ} (hρq : 0 < ρq)
     (hs : |s - ρq| ≤ κ * ρq) (hAerr : |A - AF| < c₃ * ρq) (hAP : AF ≤ P)
     (hAFeq : 3 / 10 * Δ ≤ P / ρq → AF = P) (ht6 : P / ρq < 6 * Δ) (hΔ : 1 ≤ Δ)
@@ -90,8 +69,6 @@ theorem edge_height_band_numbers_OWF {ρq P A s AF c₃ κ Δ : ℝ} (hρq : 0 <
       mul_le_mul_of_nonneg_left hsl (by norm_num)
     nlinarith
 
-/-- **The trace, pure-real core** (see the module docstring), at the shifted level `4Δ + δ`,
-`0 ≤ δ ≤ Δ/10` (`T_θ = (1 − θ)H₀ + θ(T − δ)`). -/
 theorem edge_trace_numbers_OWF {Δ θ η g a H T t δ : ℝ} (hΔ : 1 ≤ Δ) (hθ : θ ∈ Icc (0 : ℝ) 1)
     (hδ0 : 0 ≤ δ) (hδ : δ ≤ Δ / 10) (hgη : |g - η| ≤ 1 / 400) (ha : |a| < 81 / 20 * Δ)
     (hlow : t ≤ 2 * Δ → T < 2 * Δ + 1 / 1000) (hhigh : 2 * Δ ≤ t → |T - t| < 1 / 1000)
@@ -160,7 +137,6 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
   (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
 include C in
-/-- **EDP03's (EH) and the low band on `W°`** (see the module docstring). -/
 theorem edge_height_band_OWF (hc : c 2 < 1 / 100000)
     (hC : 100 * (bder + 1) * (1 + bcut + cw 0 / Sg 0) * Λ * Δ < 1 / 1000000)
     (j : S.EdgeIdx_BAUGD) {q : W.pieceInterior ⊤}
@@ -196,7 +172,6 @@ theorem edge_height_band_OWF (hc : c 2 < 1 / 100000)
   exact h
 
 include C in
-/-- **`g` is close to `η_j` on the cutoff plateau**: `|λ_j(E q) − η_j(q)| ≤ 1/400`. -/
 theorem edge_value_close_OWF (j : S.EdgeIdx_BAUGD) {q : W.pieceInterior ⊤}
     (hd : letI := inducedMetricSpace S.completion.metric; dist q j.1 < 100 * Δ * S.rho j.1)
     (hη : |S.edgeEta_BIF j.1 q| < 8 * Δ) (ht : S.edgeHeightRaw q ≤ 8 * Δ) :
@@ -219,7 +194,6 @@ theorem edge_value_close_OWF (j : S.EdgeIdx_BAUGD) {q : W.pieceInterior ⊤}
     _ = 1 / 400 := by field_simp
 
 include C in
-/-- **EDP04's whole time trace on `W°`** (see the module docstring). -/
 theorem edge_trace_OWF (hc : c 2 < 1 / 100000)
     (hC : 100 * (bder + 1) * (1 + bcut + cw 0 / Sg 0) * Λ * Δ < 1 / 1000000)
     (j : S.EdgeIdx_BAUGD) {a θ δ : ℝ} (ha : |a| < 81 / 20 * Δ) (hθ : θ ∈ Icc (0 : ℝ) 1)

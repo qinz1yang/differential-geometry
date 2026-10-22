@@ -20,9 +20,9 @@ noncomputable section
 open Set Manifold
 open scoped Manifold ContDiff NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u v
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
@@ -722,7 +722,6 @@ private theorem NeckFrontierState.exists_step_at_of_neck_preserving_incident_com
     obtain ⟨z, hzF, hzC⟩ := hincident
     exact ⟨z, (congrFun hsphere k).symm ▸ hzF,
       closure_mono (connectedComponentIn_mono a (interior_mono hST)) hzC⟩
-
 
 private theorem NeckFrontierState.exists_step_at_of_neck
     (S : NeckFrontierState g eps ι) (i : ι) (hi : i ∈ S.alive)
@@ -2042,4 +2041,4 @@ theorem exists_spatial_neck_saved_end_decomposition_tolerance :
   · rw [hindices]
     exact hfull
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

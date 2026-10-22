@@ -1,33 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypPreFold
 
-/-!
-# The layout of the hyperbolic compact fold: a small core above the contact point
-
-Lane CF-H3, tier 3 (design `docs/geometrization/handoffs/
-20261004-design-cf-compact-triangle-fold.md`, §5, curvature `-1`, with review 23 §6:
-shape-dependent parameters). The contact chart `pChart z = mob τ₂ (rotTwo z)` is a disc
-automorphism sending the incircle contact point `P₁₂` of wall 2 to `0`, `v₂` to `-τ₂`, `v₁` to `τ₁`
-and wall 2 to the real diameter (`rotTwo_eq_mob_pChart`, `hd_zero_eq_pChart`,
-`hd_one_eq_pChart`); the lens coordinate is `2 Im Z/(1 - |Z|²)` in it (`lensCoord_eq_pChart`).
-
-The corner regions `canon j < -e` are hyperbolic discs; in the chart their complements are
-`(X ∓ e)(cX ∓ N) + cY² ≥ 0` with explicit `c, N` (`hyp_gap_bound`), so a point of the triangle
-outside both corner regions at height `Y` has `|X| ≤ e + 4Y²/(τⱼ(1 - τⱼ²))`: the sector condition
-at the vertex excludes the far side of the corner disc. All parameters are proportional to
-`layoutScale = min (τₘ cₘ sₘ, τ₃)` with `τₘ = min τⱼ`, `cₘ = min (1 - τⱼ²)`, `sₘ = min sin θⱼ`
-(`hypLayout`): lens `β = μ/64`, switch top `β' = μ/32`, corner shrink `e = μ/1024`, inner germ
-and blend `τₘ/4 < τₘ/3 < τₘ/2`, outer germ and blend `b₃/4 < b₃/2 < b₃ = min (τ₃/2, 1/5)`.
-
-The core is the hyperbolic disc `‖mob (hypCoreCenter σ) z‖ < hypCoreRadius σ = 6u` with margin
-`hypCoreMargin σ = u`, `u = coreUnit σ = μ/1024`, centred at `pChartInv (12u·i)`, i.e. the
-pseudo-hyperbolic disc about `12u·i` in the chart (`norm_mob_hypCoreCenter`). The switch window
-`{canon j ≥ -e, β ≤ lensCoord ≤ β'} ∩ T` lies in the shrunk core (`window_mem_core`), and every
-point of `T` outside both corner regions below the switch top is within `|X| ≤ 2u`, `Y ≤ 16u`
-(`pChart_small`). The core with its margin lies in the open triangle
-(`mem_openTriangle_of_core`), and the core is far from the germ discs and the wall strips
-(`core_separation`). The parameter facts consumed by the wall stage are `hypLayout_params`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -35,7 +7,7 @@ noncomputable section
 open Complex Set Filter
 open scoped ComplexConjugate ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace HypFold
 
@@ -1270,4 +1242,4 @@ end Hyp
 
 end HypFold
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

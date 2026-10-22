@@ -6,12 +6,10 @@ open Metric Set
 noncomputable section
 namespace DifferentialGeometry.LocalDegree
 
-
 def euclideanNegativeProductField {d : ℕ}
     (F : EuclideanSpace ℝ (Fin (d + 1)) → EuclideanSpace ℝ (Fin (d + 1)))
     (y : EuclideanSpace ℝ (Fin ((d + 1) + 1))) : EuclideanSpace ℝ (Fin ((d + 1) + 1)) :=
   (EuclideanProductEquator d).reflection (euclideanProductField F y)
-
 
 @[simp]
 theorem euclideanNegativeProductField_point {d : ℕ}
@@ -36,7 +34,6 @@ private theorem IsolatingRadius.reflection_comp {E : Type*}
   continuousOn := K.reflection.continuous.comp_continuousOn h.continuousOn
   zero_iff y hy := K.reflection.map_eq_zero_iff.trans (h.zero_iff y hy)
 
-
 theorem IsolatingRadius.euclideanNegativeProduct {d : ℕ}
     {F : EuclideanSpace ℝ (Fin (d + 1)) → EuclideanSpace ℝ (Fin (d + 1))}
     {x : EuclideanSpace ℝ (Fin ((d + 1) + 1))} {R : ℝ}
@@ -44,14 +41,12 @@ theorem IsolatingRadius.euclideanNegativeProduct {d : ℕ}
     IsolatingRadius (euclideanNegativeProductField F) x R :=
   h.reflection_comp (EuclideanProductEquator d)
 
-
 theorem isolatedZero_euclideanNegativeProduct_at {d : ℕ}
     {F : EuclideanSpace ℝ (Fin (d + 1)) → EuclideanSpace ℝ (Fin (d + 1))}
     {x : EuclideanSpace ℝ (Fin (d + 1))} (h : isolatedZero F x) :
     isolatedZero (euclideanNegativeProductField F) (euclideanProductPoint d x 0) := by
   obtain ⟨R, hR⟩ := isolatedZero_euclideanProduct_at h
   exact ⟨R, hR.euclideanNegativeProduct⟩
-
 
 theorem sphereMap_euclideanNegativeProduct {d : ℕ}
     {F : EuclideanSpace ℝ (Fin (d + 1)) → EuclideanSpace ℝ (Fin (d + 1))}
@@ -72,7 +67,6 @@ theorem sphereMap_euclideanNegativeProduct {d : ℕ}
     (EuclideanProductEquator d).reflection
       (sphereMap (euclideanProductField F) x R h.continuousOn h.nonzero r v).val
   rw [sphereMap_apply, LinearIsometryEquiv.norm_map, map_smul]
-
 
 theorem euclideanLocalDegree_negativeProduct {d : ℕ}
     {F : EuclideanSpace ℝ (Fin (d + 1)) → EuclideanSpace ℝ (Fin (d + 1))}

@@ -1,28 +1,18 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageCornerRankPrimJN74
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageFaceModelOBDe
 
-/-!
-# Cusp-aware `CornerRank74` and `CornerDescended74` from the primitives
-
-Lane O-BD1 (by S-BD2e), G11c (suffix `_OBDe`). The cusp-aware copy of
-`cornerRankDescended_of_prim_JN74` (the closed kit's `[IsEmpty (Fin n)]` is dropped; the face
-model is `exists_faceModel_OBDe` and the removal property is stated for the neighbour faces, `hKR
-: neighbourSet F ∩ slimSet ⊆ relInt_{M₁} slimSet`; the cover facts `cov` give the disjointness of
-zero domains and cusp cores).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
 
@@ -30,7 +20,6 @@ namespace StageCutRows74
 
 variable {A : SmoothStageGeometry74 W E} {D : StageCutChoice74 A} {R : StageCutRows74 A D}
 
-/-- **`CornerRank74` and `CornerDescended74` at an endpoint from the EDP05 primitives.** -/
 theorem cornerRankDescended_of_prim_OBDe {F : JunctionFaceFacts74 A D R}
     {G : JunctionRimFacts74 A D R}
     (cov : CutCoverFacts74 A D)
@@ -142,4 +131,4 @@ theorem cornerRankDescended_of_prim_OBDe {F : JunctionFaceFacts74 A D R}
 
 end StageCutRows74
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

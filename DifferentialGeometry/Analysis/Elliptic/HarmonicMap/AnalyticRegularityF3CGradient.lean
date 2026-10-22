@@ -1,20 +1,5 @@
 import DifferentialGeometry.Analysis.Elliptic.Euclidean.InteriorGradient
 
-/-!
-# F3-c (c1)：pointwise 内部 gradient 估计（O-MY-F3C G2，后缀 `_F3C`）
-
-`f : V → F`（`V` 有限维内积空间，`F` 任意完备空间）在 `ball c ρ` 上 `C²`，`‖f‖ ≤ M`、`‖Δ f‖ ≤ B` ⇒
-`‖fderiv ℝ f c‖ ≤ gradConst_F3C V * (M / ρ + ρ * B)`。常数只依赖 `V`（`heatC1 V`、cutoff profile、
-`finrank V`），与 `F` 无关——对 tensor 值的 `D^k v` 使用时与阶数 / 分量数无关（D-R-MY3-22）。
-
-证明两步：
-1. cutoff 局部式（树里 heat-kernel 全局估计 `norm_fderiv_le_of_laplacian_bound` + `ballCutoff`）：
-   `‖Df(c)‖ ≤ D/4 + P·M/R + Q·R·B`，`D` = `ball c R` 上 `‖Df‖` 的界（heat 时间 `√t = σR` 取定）；
-2. weighted-max 吸收：`(R − |x − c|)‖Df x‖` 在 `closedBall c R` 的最大点 `q` 上用第 1 步（半径
-   `(R − |q − c|)/2`，那里 `‖Df‖ ≤ 2‖Df q‖`），`D/4` 项被吸收。
-第 1 步照树里 `InteriorGradient.lean` 的 private 引理重写（不能跨文件用 private）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -92,7 +77,6 @@ variable {V F : Type*}
   [MeasurableSpace V] [BorelSpace V]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
 
-/-- cutoff 局部式（树 `InteriorGradient` 的 private 引理照写）。 -/
 private theorem norm_fderiv_center_le_cutoff_F3C
     {f : V → F} {c : V} {R t M D B : ℝ} (hR : 0 < R) (ht : 0 < t)
     (hf : ContDiffOn ℝ 2 f (ball c R))
@@ -179,12 +163,10 @@ private theorem ballCutoffFDeriv2Bound_quarter_F3C {R : ℝ} (hR : R ≠ 0) :
   field_simp
   ring
 
-/-- 局部式里与 heat 时间无关的系数 `P V = 128 a² k + n`（`a = heatC1 V + 1`，`k = derivBound + 1`）。 -/
 def gradCoeffP_F3C (V : Type*) [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V] : ℝ :=
   128 * (heatC1 V + 1) ^ 2 * (CutoffProfile.derivBound + 1) + Module.finrank ℝ V
 
-/-- **G2 的常数** `gradConst_F3C V = 8 P V + 1`。 -/
 def gradConst_F3C (V : Type*) [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V] : ℝ :=
   8 * gradCoeffP_F3C V + 1
@@ -199,7 +181,6 @@ theorem one_le_gradConst_F3C : 1 ≤ gradConst_F3C V := by
   unfold gradConst_F3C
   linarith [gradCoeffP_F3C_nonneg (V := V)]
 
-/-- 纯实数不等式：heat 时间 `√t = σR`，`σ = (128 a k)⁻¹`。 -/
 private theorem cutoff_arith_F3C {C₁ k n M D B R : ℝ} (hC₁ : 0 ≤ C₁) (hk : 0 ≤ k) (hn : 0 ≤ n)
     (hM : 0 ≤ M) (hD : 0 ≤ D) (hB : 0 ≤ B) (hR : 0 < R) :
     ((128 * (C₁ + 1) * (k + 1))⁻¹ * R)⁻¹ * C₁ * M +
@@ -269,7 +250,6 @@ private theorem cutoff_arith_F3C {C₁ k n M D B R : ℝ} (hC₁ : 0 ≤ C₁) (
   rw [hsum]
   linarith
 
-/-- 局部式（第 1 步）：`‖Df(c)‖ ≤ D/4 + P·M/R + R·B`。 -/
 private theorem norm_fderiv_center_le_F3C
     {f : V → F} {c : V} {R M D B : ℝ} (hR : 0 < R)
     (hf : ContDiffOn ℝ 2 f (ball c R))
@@ -296,8 +276,6 @@ private theorem norm_fderiv_center_le_F3C
   unfold gradCoeffP_F3C
   convert harith using 2
 
-/-- **(c1) pointwise 内部 gradient 估计**：`ball c ρ` 上 `C²`、`‖f‖ ≤ M`、`‖Δ f‖ ≤ B` ⇒
-`‖fderiv ℝ f c‖ ≤ gradConst_F3C V * (M / ρ + ρ * B)`；`F` 任意完备空间。 -/
 theorem norm_fderiv_le_gradConst_F3C
     {f : V → F} {c : V} {ρ M B : ℝ} (hρ : 0 < ρ)
     (hf : ContDiffOn ℝ 2 f (ball c ρ))
@@ -363,13 +341,3 @@ theorem norm_fderiv_le_gradConst_F3C
   nlinarith
 
 end DifferentialGeometry.Analysis.Elliptic.HarmonicMap
-
-/-! ## consumer（G2）：tensor 值（`k` 阶多重线性映射值）函数，常数 `gradConst_F3C ℂ` 与 `k` 无关 -/
-
-example (k : ℕ) {f : ℂ → ContinuousMultilinearMap ℝ (fun _ : Fin k => ℂ) ℝ} {c : ℂ}
-    {ρ M B : ℝ} (hρ : 0 < ρ) (hf : ContDiffOn ℝ 2 f (Metric.ball c ρ))
-    (hM : ∀ x ∈ Metric.ball c ρ, ‖f x‖ ≤ M)
-    (hB : ∀ x ∈ Metric.ball c ρ, ‖Laplacian.laplacian f x‖ ≤ B) :
-    ‖fderiv ℝ f c‖ ≤ DifferentialGeometry.Analysis.Elliptic.HarmonicMap.gradConst_F3C ℂ *
-      (M / ρ + ρ * B) :=
-  DifferentialGeometry.Analysis.Elliptic.HarmonicMap.norm_fderiv_le_gradConst_F3C hρ hf hM hB

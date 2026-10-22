@@ -11,7 +11,6 @@ namespace DifferentialGeometry.Analysis.Parabolic
 
 noncomputable section
 
-
 open Set
 open scoped Manifold ContDiff
 

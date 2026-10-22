@@ -1,37 +1,23 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6TracedDepthLateP6LT
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6ControlledBallP6M2
 
-/-!
-# late-records 主形的 prefix 层：`hctrl` 与 K-route 收口（O-CH11-P6LATE G2，后缀 `_P6LT`）
-
-* `exists_hctrl_late_P6LT`：`exists_hctrl_of_anchor0_P6M2`（P6ANCH2 G1）的副本，survival 换成
-  `hsurvive_of_extendAt_late_P6LT`；
-* `false_of_selection_eventSlab_late_prefix_P6LT`：`false_of_selection_eventSlab_P6M`（G5c K-route）
-  的副本，
-  `htraced` 换成 `exists_subseq_htraced_extendAt_late_P6LT`。
-两者的 prefix 形数据前提块（`H n = (K n).prefixAt (j n).castSucc`）换 late 形：late `records`、`hcan`、
-`hscale`、`hnot`（late 展开形）、`hT₀`；hybrid full family `recordsF` + `hδF`；`hinit` → 时刻 0 HI
-`a₀`；`p₀` 去掉。证明其余逐字（private 小引理照抄，后缀 `_P6LT`）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal Topology ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
 namespace ObservedHistory
 
-/-- 标量按 stage 指标搬运（`m = m'`、度量 `g = stageMetric m v`、`HEq` 点）。 -/
 private theorem scalar_congr_P6LT (H : ObservedHistory.{u}) {m m' : Fin (H.eventCount + 1)}
     (hm : m = m') (v : ℝ) (g : (H.stage m).Metric) (hg : g = H.stageMetric m v)
     (p : (H.stage m).Carrier) (p' : (H.stage m').Carrier) (hp : HEq p p') :
@@ -41,7 +27,6 @@ private theorem scalar_congr_P6LT (H : ObservedHistory.{u}) {m m' : Fin (H.event
   obtain rfl := eq_of_heq hp
   rfl
 
-/-- 基点标量：E（`K.eventPrefix j T`）层 = K 层（同实时刻、`HEq` 点）。 -/
 private theorem scalar_eq_of_eventPrefix_P6LT (K : RetainedCoreHistory.{u}) (j : Fin K.eventCount)
     {T : ℝ} (hjT : K.time j.castSucc < T) (hTj : T < K.time j.succ)
     (τ : Icc (0 : ℝ) (K.eventPrefix j T hjT hTj).toHistory.horizon)
@@ -60,8 +45,6 @@ private theorem scalar_eq_of_eventPrefix_P6LT (K : RetainedCoreHistory.{u}) (j :
   rw [hττ]
   exact scalar_congr_P6LT K.toHistory hidx τ' _ hmet p p' hp
 
-/-- **`_P6LT`（`hctrl` ⇐ 基点 anchor，late records）**：`exists_hctrl_of_anchor0_P6M2` 的副本，
-survival 换成 `hsurvive_of_extendAt_late_P6LT`；prefix 形数据前提块换 late 形。 -/
 theorem exists_hctrl_late_P6LT
     {Ctime : ℝ≥0} {phi : ℝ → ℝ}
     (hphi : Perelman.AdmissiblePinchingFunction phi)
@@ -121,7 +104,6 @@ theorem exists_hctrl_late_P6LT
     ∃ r₀ : ℝ, 0 < r₀ ∧ ∀ r : ℝ, 0 < r → r ≤ r₀ → ∀ᶠ n in atTop,
       (Kh n).isParabolicallyRmControlledBall (σ n) (y n) (r / Real.sqrt (R n)) := by
   subst hKh
-  -- E 层（`Hs n = (K n).eventPrefix (j n) (t n)`）的基点对象（同 K-route）
   let Hs : ℕ → ObservedHistory.{u} := fun n =>
     ((K n).eventPrefix (j n) (t n) (hjt n) (htj n)).toHistory
   let ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon := fun n =>
@@ -135,14 +117,12 @@ theorem exists_hctrl_late_P6LT
     cast (congrArg (fun m => ((K n).stage m).Carrier) (hidx n)).symm (y n)
   have hysK : ∀ n, HEq (ys n) (y n) := fun n => cast_heq _ _
   have hys : ∀ n, HEq (ys n) (yG n) := fun n => (hysK n).trans (hyG n)
-  -- 1. anchor 搬到 E 层（`A = 1`）
   obtain ⟨Q, hQ, hball⟩ := hanchor0_of_extendAt_P6D2
     (H := fun n => (K n).prefixAt (j n).castSucc)
     (G := fun n => ((K n).toHistory.event (j n)).incoming)
     (s := fun n => (K n).time (j n).succ) (y := yG)
     (fun n => (K n).prefixAt_time_last _) (fun n => (K n).event_initial (j n)) hjt htj hanchor0
     Hs ts ys R rfl HEq.rfl hys hRn 1 one_pos
-  -- 2. survival：E 层 traced region
   have hC0 : (0 : ℝ) ≤ 4 * (Ctime : ℝ) * Q := by
     have := Ctime.coe_nonneg
     have : (0 : ℝ) ≤ Q := by linarith
@@ -158,7 +138,6 @@ theorem exists_hctrl_late_P6LT
     (fun n => (K n).prefixAt_time_last _) (fun n => (K n).event_initial (j n)) hcan hδF hqcan hpar
     hscale hθcap hpinch hslab hjt htj hderG hqR hnot hT₀ hRt Hs ts ys R rfl HEq.rfl hys hRn
     1 _ Q one_pos hT hQ hstep
-  -- 3. 受控球半径
   have hm : 0 < min 1 (min (1 / (4 * (Ctime : ℝ) * Q + 1)) (1 / (K₀ + 1))) := by
     have : 0 < 1 / (K₀ + 1) := by positivity
     exact lt_min one_pos (lt_min hT this)
@@ -176,8 +155,6 @@ theorem exists_hctrl_late_P6LT
   exact (K n).isParabolicallyRmControlledBall_of_eventPrefix_P6M (j n) (hjt n) (htj n) (ts n)
     (σ n) (hσ' n) (ys n) (y n) (hysK n) hE
 
-/-- **`_P6LT`（K-route 收口，late records，prefix 形数据）**：`false_of_selection_eventSlab_P6M` 的副本，
-`htraced` 换成 `exists_subseq_htraced_extendAt_late_P6LT`。 -/
 theorem false_of_selection_eventSlab_late_prefix_P6LT :
     ∃ epsW : ℝ, 0 < epsW ∧ ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW →
     ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} →
@@ -331,7 +308,6 @@ theorem false_of_selection_eventSlab_late_prefix_P6LT :
     w hr₀ hw hseed κ hκ ρnc hradii hkappa Phi hPhi hpinchK C1s C2s Cs Cq Ctr qs qd hqs hqd hwit
     hderivK hbcad hsel
   subst hKh
-  -- E 层（`Hs n = (K n).eventPrefix (j n) (t n)`）的基点对象
   let Hs : ℕ → ObservedHistory.{u} := fun n =>
     ((K n).eventPrefix (j n) (t n) (hjt n) (htj n)).toHistory
   let ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon := fun n =>
@@ -347,7 +323,6 @@ theorem false_of_selection_eventSlab_late_prefix_P6LT :
   have hys : ∀ n, HEq (ys n) (yG n) := fun n => (hysK n).trans (hyG n)
   have hHs' : ∀ n, Hs n = ((K n).eventPrefix (j n) (t n) (hjt n) (htj n)).toHistory :=
     fun _ => rfl
-  -- 1. P6D2 G3 在 E 上给 htraced（E 层 trace-local 前提由 G3 桥从 K 层拉回）
   obtain ⟨ψ, hψ, hall⟩ := exists_subseq_htraced_extendAt_late_P6LT
     (H := fun n => (K n).prefixAt (j n).castSucc)
     (G := fun n => ((K n).toHistory.event (j n)).incoming)
@@ -359,10 +334,8 @@ theorem false_of_selection_eventSlab_late_prefix_P6LT :
     (hkappa_seq_of_eventPrefix_P6M hHs' hσ' hysK hkappa) hε hεX hεN hqs
     (hwit_seq_of_eventPrefix_P6M hHs' hσ' hysK hwit)
     (hbcad_seq_of_eventPrefix_P6M hHs' hσ' hysK hbcad)
-  -- 2. htraced 回 K
   have hallK : ∀ T : ℝ, 0 < T → DepthExtendable (fun n => (K n).toHistory) σ y R ψ T :=
     fun T hT => depthExtendable_of_eventPrefix_P6M hHs' hσ' hysK (hall T hT)
-  -- 3. P6D G2 直接在 K 上
   have hR : ∀ n, 0 < R n := fun n => by
     rw [hRn n]
     exact (lt_of_lt_of_le (by positivity) (hqcan n)).trans (hqR n)
@@ -386,10 +359,9 @@ theorem false_of_selection_eventSlab_late_prefix_P6LT :
     (fun D T hD hT => hψ.tendsto_atTop.eventually (hpinchK D T hD hT)) (fun m => hqs (ψ m))
     (fun m => hqd (ψ m)) (fun D T hD hT => hψ.tendsto_atTop.eventually (hwit D T hD hT))
     (fun D T hD hT => hψ.tendsto_atTop.eventually (hderivK D T hD hT))
-  -- 4. AD-good
   exact false_of_not_good_of_eventually_good_P6L hC1 hC2 hCt (fun m => (K (ψ m)).toHistory)
     (fun m => σ (ψ m)) (fun m => y (ψ m)) (fun m => hsel (ψ m)) ⟨ψ', hψ', hev⟩
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

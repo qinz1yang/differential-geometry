@@ -41,9 +41,6 @@ private theorem parabolic_negative_one {ζ : ℂ} (hζ : ‖ζ‖ = 1) (hζ1 : �
     field_simp [hr]
     ring
 
-/-- A smooth bi-Lipschitz circle reparametrization with prescribed images of `1` and `-1`.
-The total functions are rational ambient extensions; their smoothness is asserted at circle
-points, where their denominators do not vanish. -/
 theorem exists_circle_straightening {ζ : ℂ} (hζ : ‖ζ‖ = 1) (hζ1 : ζ ≠ 1) :
     let t : ℝ := -ζ.im / (2 * (1 - ζ.re))
     ∃ (h hInv : ℂ → ℂ) (K : ℝ≥0),

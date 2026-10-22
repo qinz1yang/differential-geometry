@@ -1,42 +1,13 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainGaf04
 import DifferentialGeometry.Geometry.Fibration.ActualSegmentLocalization
 
-/-!
-# GAF05 on the chain object: exact markers on the ORIGINAL threshold-6 source plateaux
-
-Blueprint `master207B.tex`, GAF05 (`prop:fibration-exact-interior-markers`, B:5971–6006), second
-paragraph of the proof: "For an original threshold-`6` source point, `x = π_jF(p)` again meets
-GAF04. The preceding perturbed input is in `B(x, r_x)` by GAF02/CFS16. Its actual cutoff equals
-one, so the stage output is `P_j` of that input. GAF03 gives marker `R_i`, and later stages retain
-it." Review 66, D66-8: GAF05 is a consumer of the chain `C` and of the same-plane (FM\*)
-certificate (the stage's enhanced planes `A`, `x₀`, `C.sel st = A.rsel x₀`, `C.plane st = A.plane` —
-the fields of `Gaf02ChainE`), exactly as GAF04 (`ActualStageChainGaf04.lean`).
-
-For a marked chart `i` of stage `st` and an ORIGINAL threshold-`6` plateau point `p` of `i`
-(`‖η_i‖ < 6`; `|η_i| < 6Δ` and `t < 6Δ`; `|η_i| < 6·10⁵Δ`):
-
-* the actual cutoff is one at the stage input `g_st p` (`g₀ = 𝓔⁰`) and the projected input lies in
-  the tube ball `B(π_st𝓔⁰ p, Σ_stρ(sel(π_st𝓔⁰ p)))`;
-* the stage output `g_{st+1} p` has marker EXACTLY `R_i`, and so does the final image `C.E p`
-  (later stages keep the earlier family blocks, `C.keeps_earlier_family_blocks`).
-
-`Gaf02Chain.gaf05_first_plateau_G47`, `gaf05_edge_plateau_G47`, `gaf05_slim_plateau_G47`; helper
-`marker_stageQ_G47` (`v_i ∘ π_{Q_st} = v_i` for a retained tag). Consumer
-`gaf05_final_family_plateau_G47` (a chain on `LocalChartPacketsC14Z` bound to its three enhanced
-planes: the FINAL image has marker `R_i` on all three plateaux).
-
-NOT here (needs `Gaf02Bases`, lane C14-BASES): GAF05's first paragraph — `v_i ≡ R_i` on the CGP07
-marked patches `V_i⁰` and their later images `V_i ⊂ W_j`, and `u_i/R_i : V_i → B(0, 5.5ℓ_i)` a
-diffeomorphism (interface recorded in `build-logs/resume/state-C14-GAF47.md`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -61,7 +32,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   [∀ a, MetricSpace (C a)] {o : ∀ a, C a}
 
 open Classical in
-/-- A block marker of a tag retained by the stage target `Q_st` is unchanged by `π_{Q_st}`. -/
 theorem marker_stageQ_G47 (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) {st : Fin 3} {t : CGPTag L Z}
     (ht : t ∈ gafStageTags L Z st) (y : BlockSpace (fun _ : CGPTag L Z => ℝ²)) :
@@ -72,11 +42,6 @@ theorem marker_stageQ_G47 (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs 
 
 namespace Gaf02Chain
 
-/-- **GAF05 on the chain, circle (first) stage, plateau `p ∈ B(c_i, 200ρ(c_i))`, `‖η_i(p)‖ < 6`**
-(B:5998–6005), a consumer of the
-chain and of the same-plane (FM\*) certificate (`C.sel 0 = A.rsel x₀`, `C.plane 0 = A.plane`):
-the actual cutoff is one at the stage input, the projected input lies in the tube ball
-`B(π𝓔⁰ p, Σρ(sel(π𝓔⁰ p)))`, and the stage output (and the final image) has marker EXACTLY `R_i`. -/
 theorem gaf05_first_plateau_G47 {vs ζ Λz : ℝ}
     {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
@@ -134,11 +99,6 @@ theorem gaf05_first_plateau_G47 {vs ζ Λz : ℝ}
   rw [blockMarkerCLM_apply, hk, ← blockMarkerCLM_apply]
   exact h1
 
-/-- **GAF05 on the chain, edge stage, plateau `p ∈ B(c_i, 100Δρ(c_i))`, `|η_i(p)| < 6Δ`,
-`t(p) < 6Δ`** (B:5998–6005), a consumer of the
-chain and of the same-plane (FM\*) certificate (`C.sel 1 = A.rsel x₀`, `C.plane 1 = A.plane`):
-the actual cutoff is one at the stage input, the projected input lies in the tube ball
-`B(π𝓔⁰ p, Σρ(sel(π𝓔⁰ p)))`, and the stage output (and the final image) has marker EXACTLY `R_i`. -/
 theorem gaf05_edge_plateau_G47 {vs ζ Λz : ℝ}
     {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
@@ -216,11 +176,6 @@ theorem gaf05_edge_plateau_G47 {vs ζ Λz : ℝ}
     rw [blockMarkerCLM_apply, hk, ← blockMarkerCLM_apply]
     exact h1
 
-/-- **GAF05 on the chain, slim stage, plateau `p ∈ B(c_i, 10⁶Δρ(c_i))`, `|η_i(p)| < 6·10⁵Δ`**
-(B:5998–6005), a consumer of the
-chain and of the same-plane (FM\*) certificate (`C.sel 2 = A.rsel x₀`, `C.plane 2 = A.plane`):
-the actual cutoff is one at the stage input, the projected input lies in the tube ball
-`B(π𝓔⁰ p, Σρ(sel(π𝓔⁰ p)))`, and the stage output (and the final image) has marker EXACTLY `R_i`. -/
 theorem gaf05_slim_plateau_G47 {vs ζ Λz : ℝ}
     {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
@@ -265,13 +220,8 @@ theorem gaf05_slim_plateau_G47 {vs ζ Λz : ℝ}
       (by rw [hJQ]; exact hv) (Or.inl hψ)
   refine ⟨hψ, hxb', h1⟩
 
-
 end Gaf02Chain
 
-/-- **Consumer: GAF05's source-plateau clause for a chain on the final family**
-`LocalChartPacketsC14Z` bound to its three enhanced stage planes (the data of `Gaf02ChainE`): on
-every ORIGINAL threshold-`6` plateau (circle `‖η_i‖ < 6`, edge `|η_i| < 6Δ` with `t < 6Δ`, slim
-`|η_i| < 6·10⁵Δ`) the FINAL image `C.E p` has marker exactly `R_i`. -/
 theorem gaf05_final_family_plateau_G47 {vs ζ Λz : ℝ} {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3}
     {P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}

@@ -7,12 +7,12 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter Bundle Manifold MeasureTheory DifferentialGeometry
-  DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+  DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
   DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
   DifferentialGeometry.Geometry.Riemannian
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -20,7 +20,6 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeModel ∞ M] [T2Space M]
 
 omit [T2Space M] in
-/-- The real and extended-nonnegative length conventions agree. -/
 theorem pathLength_eq_ofReal_arcLength_CX2 (g : SmoothRiemannianMetric ThreeModel M)
     {γ : ℝ → M} (hγ : ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 γ) :
     metricPathELength g γ 0 1 = ENNReal.ofReal (Variation.arcLength g γ 0 1) := by
@@ -31,8 +30,6 @@ theorem pathLength_eq_ofReal_arcLength_CX2 (g : SmoothRiemannianMetric ThreeMode
     ((Geodesic.speedSqrt_integrableOn_Icc_of_C1 g zero_le_one hγ.contMDiffOn).mono_set Ioo_subset_Icc_self)
     (ae_of_all _ (fun _ => Real.sqrt_nonneg _))).symm
 
-/-- Continuity of the length of a fixed smooth path needs no compactness or
-completeness of the ambient manifold. -/
 theorem continuousOn_pathLength_CX2 {D : RealTimeInterval}
     (S : SolutionOn (I := ThreeModel) (M := M) D) (hS : IsSolutionOn S)
     {a b : ℝ} (hcarrier : Icc a b ⊆ D.carrier) {γ : ℝ → M}
@@ -48,7 +45,6 @@ theorem continuousOn_pathLength_CX2 {D : RealTimeInterval}
     (fun t _ => pathLength_eq_ofReal_arcLength_CX2 (S.base.metric t) hγ)
 
 omit [T2Space M] in
-/-- Quadratic comparison along the path, on an arbitrary three-manifold. -/
 theorem pathLength_quad_CX2 (g h : SmoothRiemannianMetric ThreeModel M)
     (γ : ℝ → M) {L : ℝ} (hL : 0 ≤ L)
     (hquad : ∀ z ∈ Ioo (0 : ℝ) 1, ∀ v : TangentSpace ThreeModel (γ z),
@@ -62,8 +58,6 @@ theorem pathLength_quad_CX2 (g h : SmoothRiemannianMetric ThreeModel M)
   rw [Real.sqrt_mul (sq_nonneg L), Real.sqrt_sq hL] at hroot
   simpa only [ENNReal.ofReal_mul hL] using ENNReal.ofReal_le_ofReal hroot
 
-/-- The exponential length comparison retains the actual elapsed time, so
-its factors multiply correctly when several surgery stages are traversed. -/
 theorem pathLength_exp_CX2 {D : RealTimeInterval}
     (S : SolutionOn (I := ThreeModel) (M := M) D) (hS : IsSolutionOn S)
     {a b K v w : ℝ} (hK : 0 ≤ K) (hcarrier : Icc a b ⊆ D.carrier)
@@ -85,8 +79,6 @@ theorem pathLength_exp_CX2 {D : RealTimeInterval}
     ring
   rwa [heq] at hm
 
-/-- First exit formulated with length rather than ambient distance. This
-also applies to the noncompact regular open of a terminal limit metric. -/
 theorem pathLength_first_exit_CX2 {D : RealTimeInterval}
     (S : SolutionOn (I := ThreeModel) (M := M) D) (hS : IsSolutionOn S)
     {a b K ℓ R : ℝ} (hab : a ≤ b) (hK : 0 ≤ K) (hℓ : 0 ≤ ℓ)
@@ -136,4 +128,4 @@ theorem pathLength_first_exit_CX2 {D : RealTimeInterval}
     (fun v hv => hRm v hv (hstay v hv)) ht ⟨hab, le_rfl⟩
   simpa only [abs_of_nonpos (sub_nonpos.mpr ht.2), neg_sub] using hb
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

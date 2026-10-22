@@ -1,34 +1,15 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyL1NecksProfiles
 
-/-!
-# Chapter-14 assembly, item L1, G3b / T1′: the profiles of the necks
-
-Lane ASM-L1e, group B′. Consumers of `AssemblyL1NecksProfiles`, in the form the necks use them.
-
-* `exists_rimCompression`: the radial rim-coordinate compression `f` (identity on `[-3/4, 3/4]`,
-  values in `(-1, 1)`), from `exists_compression_profile`.
-* `exists_heightCompression`: the height compression `g` (identity on `[0, 3/4]`, values in
-  `(-η, Y)`), from `exists_compression_profile`.
-* `handleDiskMap A P z = A (P (‖z‖²) • z)`: the disk coordinate of the handle side of a neck, for
-  the profile `P` of `exists_handleRadialProfile`: smooth, injective on the closed unit disk, of
-  bijective differential there, mapping the open (closed) disk into itself, and equal to
-  `(ρ (8 (‖z‖ - 1)) / ‖z‖) • A z` near the rim (`radialMap`, `bijective_fderiv_radialMap`,
-  `radialMap_injOn`).
-* `neckRounding_compress_nonpos_iff`: the rounded side of the neck read through the compressions
-  (`standardRimRounding_comp_nonpos_iff`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Real
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-/-- The rim-coordinate compression. -/
 theorem exists_rimCompression :
     ∃ f : ℝ → ℝ, ContDiff ℝ ∞ f ∧ StrictMono f ∧ (∀ x, 0 < deriv f x) ∧
       (∀ x ∈ Icc (-3 / 4 : ℝ) (3 / 4), f x = x) ∧ ∀ x, -1 < f x ∧ f x < 1 := by
@@ -39,7 +20,6 @@ theorem exists_rimCompression :
   obtain ⟨h1, h2⟩ := hfb x
   constructor <;> linarith
 
-/-- The height compression. -/
 theorem exists_heightCompression {η Y : ℝ} (hη : 0 < η) (hY : 3 / 4 < Y) :
     ∃ g : ℝ → ℝ, ContDiff ℝ ∞ g ∧ StrictMono g ∧ (∀ y, 0 < deriv g y) ∧
       (∀ y ∈ Icc (0 : ℝ) (3 / 4), g y = y) ∧ ∀ y, -η < g y ∧ g y < Y := by
@@ -52,7 +32,6 @@ theorem exists_heightCompression {η Y : ℝ} (hη : 0 < η) (hY : 3 / 4 < Y) :
   have := min_le_right η (Y - 3 / 4)
   constructor <;> linarith
 
-/-- The disk coordinate of the handle side of a neck. -/
 def handleDiskMap (A : EuclideanSpace ℝ (Fin 2) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 2)) (P : ℝ → ℝ)
     (z : EuclideanSpace ℝ (Fin 2)) : EuclideanSpace ℝ (Fin 2) :=
   A (P (‖z‖ ^ 2) • z)
@@ -129,7 +108,6 @@ theorem handleDiskMap_eq_of_mul {ρ : ℝ → ℝ} {z : EuclideanSpace ℝ (Fin 
 
 end HandleDisk
 
-/-- The rounded side of a neck at scale `1/8`, read through the compressions `f` and `g`. -/
 theorem neckRounding_compress_nonpos_iff {f g : ℝ → ℝ} (hf : StrictMono f) (hg : StrictMono g)
     (hf0 : ∀ x ∈ Icc (0 : ℝ) (3 / 4), f x = x) (hg0 : ∀ y ∈ Icc (0 : ℝ) (3 / 4), g y = y)
     {q : EuclideanSpace ℝ (Fin 2) × ℝ} :
@@ -140,4 +118,4 @@ theorem neckRounding_compress_nonpos_iff {f g : ℝ → ℝ} (hf : StrictMono f)
   have h2 : q.2 / (1 / 8 : ℝ) = 8 * q.2 := by ring
   rw [h1, h2]
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

@@ -1,19 +1,6 @@
 import DifferentialGeometry.Geometry.Metric.Distance.Boundary
 import DifferentialGeometry.Topology.Manifold.CollarReparametrization
 
-/-!
-# CX-CAPCORE G1：collar-push 工具（后缀 `_CXCC`）
-
-core-collar 延伸需要的两件通用工具：
-* `riemannianEDistOf_add_le_of_frontier_CXCC`（**frontier split**）：`p ∈ A`（`A` closed）、`y ∉ A`，
-  若每个 `q ∈ frontier A` 都有 `r ≤ d(p, q)` 且 `c ≤ d(q, y)`，则 `r + c ≤ d(p, y)`
-  （近最短 path 的 first exit，同 `riemannianEDistOf_closedBall_subset_of_le_frontier_distance` 机制）。
-* `exists_collar_translation_isotopy_CXCC`（**collar translation**）：树内
-  `PartialDiffeomorph.exists_collar_reparametrization_isotopy` 的 `Icc` 版——在 product chart
-  `e : N × ℝ → M` 的 band `univ ×ˢ Ioo l u` 内把整段 `Icc a b` 平移 `σ`（`b + σ < u`），
-  得到 `M` 的 global diffeomorphism family，chart 内为 `(θ, t) ↦ (θ, φ t)`，band 外为恒等。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -27,7 +14,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-/-- **frontier split**：`p ∈ A`、`y ∉ A`（`A` closed），frontier 上的两侧下界相加给 `d(p, y)` 下界。 -/
 theorem riemannianEDistOf_add_le_of_frontier_CXCC
     (g : SmoothRiemannianMetric I M) {A : Set M} (hA : IsClosed A) {p y : M}
     (hp : p ∈ A) (hy : y ∉ A) {r c : ℝ≥0∞}
@@ -67,9 +53,6 @@ variable {E F H G M N : Type*}
   [TopologicalSpace M] [ChartedSpace H M] [T2Space M]
   [TopologicalSpace N] [ChartedSpace G N] [CompactSpace N]
 
-/-- **collar translation**：band `univ ×ˢ Ioo l u ⊆ e.source` 内把 `Icc a b` 平移 `σ ≥ 0`
-（`l < a`、`b + σ < u`）。chart 内 `F s (e z) = e (z.1, φ s z.2)`，`φ s` 在 `Icc a b` 上是 `+ s σ`、
-导数处处为正、band 外为恒等；`F s` 在某紧集 `K ⊆ e '' band` 外为恒等。 -/
 theorem exists_collar_translation_isotopy_CXCC
     (e : PartialDiffeomorph (J.prod 𝓘(ℝ)) I (N × ℝ) M ∞)
     {l u a b σ : ℝ} (hla : l < a) (hσ : 0 ≤ σ) (hbu : b + σ < u)

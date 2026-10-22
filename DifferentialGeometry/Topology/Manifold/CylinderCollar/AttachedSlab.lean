@@ -103,7 +103,6 @@ theorem exists_smoothTwoSidedCollar_of_attached_slab
         linarith
     simpa only [neg_neg] using (hside z.1 (-z.2.val) hn).2
 
-
 theorem exists_smoothTwoSidedCollar_of_half_cylinder_first_slab
     [CompactSpace N] [PreconnectedSpace N]
     (P : _root_.PartialDiffeomorph (I.prod 𝓘(ℝ)) J (N × ℝ) M ∞)

@@ -1,7 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Convergence
-
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.Equation
-open DifferentialGeometry.PDE.RicciFlow
+
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false

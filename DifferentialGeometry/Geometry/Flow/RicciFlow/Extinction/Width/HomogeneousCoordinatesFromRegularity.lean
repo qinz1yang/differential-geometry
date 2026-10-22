@@ -9,7 +9,7 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry
 
-open DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+open DifferentialGeometry.RicciFlow.Extinction.Width
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]

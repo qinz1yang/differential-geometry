@@ -1,13 +1,6 @@
 import DifferentialGeometry.Topology.Ehresmann.LoopBundleBCF
 import DifferentialGeometry.Topology.Manifold.AddCircle.Circle
 
-/-!
-# Consumer of the loop-bundle kernels (lane S-BCF03b)
-
-The trivial circle bundle `Prod.fst : S¹ × S¹ → S¹` over the loop `id : S¹ → S¹` (chart `id`) has
-the continuous open projection of `circle_base`, and its total space is preconnected.
--/
-
 set_option autoImplicit false
 
 open Set Function Topology

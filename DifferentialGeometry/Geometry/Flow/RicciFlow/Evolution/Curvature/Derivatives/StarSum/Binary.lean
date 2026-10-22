@@ -2,8 +2,9 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivati
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Frame.Invariant
 import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.Algebra.ProductLeibniz
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.CurvatureEvolution
+
 open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
@@ -12,7 +13,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Tensor.Coordinates DifferentialGeometry.Integral.Measure
@@ -38,7 +39,6 @@ private theorem stMetricCompat
   simpa [SolutionFamily.connection, SolutionOn.family_metric] using
     DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric_isMetricCompatible
       (I := I) (S.base.metric t)
-
 
 def starProd (S : SolutionOn (I := I) (M := M) D) (t : Real) (a b : ℕ) :
     (r : ℕ) → Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
@@ -73,7 +73,6 @@ theorem mtIter_add (g : SmoothRiemannianMetric I M) {s : ℕ} (τ : ℕ) :
       rw [metricTraceFirstTwoField_add, ih]
       rfl
 
-
 def starBaseField
     (S : SolutionOn (I := I) (M := M) D) (t : Real) (k a b r : ℕ)
     (σ : Fin (((4 + a) + (4 + b)) + 2 * r) ≃ Fin ((4 + k) + 2 * (2 + r))) :
@@ -81,7 +80,6 @@ def starBaseField
       (n := (∞ : WithTop ℕ∞)) (4 + k) :=
   mtIter (I := I) (S.family.metric t) (2 + r)
     (Tensor0SField.domDomCongr (𝕜 := Real) (E := E) (I := I) (∞ : WithTop ℕ∞) σ (starProd (I := I) S t a b r))
-
 
 inductive StarSum2 (S : SolutionOn (I := I) (M := M) D) (t : Real) :
     (k : ℕ) → Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
@@ -101,7 +99,6 @@ inductive StarSum2 (S : SolutionOn (I := I) (M := M) D) (t : Real) :
   | base (k a b r : ℕ)
       (σ : Fin (((4 + a) + (4 + b)) + 2 * r) ≃ Fin ((4 + k) + 2 * (2 + r))) :
       StarSum2 S t k (starBaseField (I := I) S t k a b r σ)
-
 
 inductive StarSum2Cost (Idx : Type*) [Fintype Idx]
     (S : SolutionOn (I := I) (M := M) D) (t : Real) :
@@ -189,7 +186,6 @@ theorem starSum2_sum {S : SolutionOn (I := I) (M := M) D} {t : Real} {k : ℕ}
       exact StarSum2.add (h a (Finset.mem_insert_self a s))
         (ih (fun q hq => h q (Finset.mem_insert_of_mem hq)))
 
-
 omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
 theorem starSum2Cost_sum {Idx : Type*} [Fintype Idx]
@@ -208,7 +204,6 @@ theorem starSum2Cost_sum {Idx : Type*} [Fintype Idx]
       rw [Finset.sum_insert ha, Finset.sum_insert ha]
       exact StarSum2Cost.add (h a (Finset.mem_insert_self a s))
         (ih (fun q hq => h q (Finset.mem_insert_of_mem hq)))
-
 
 def stNabla (S : SolutionOn (I := I) (M := M) D) (t : Real) {k : ℕ}
     (T : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
@@ -274,7 +269,6 @@ theorem stNabla_smul
   totalNabla0SRealizes_unique (I := I) (stNabla_realizes (I := I) S t (c • A))
     ((stNabla_realizes (I := I) S t A).smul c)
 
-
 omit [Module.Finite ℝ E] in
 omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
@@ -315,7 +309,6 @@ theorem starProdNabla
         Tensor0SField.domDomCongr_trans, Tensor0SField.domDomCongr_trans] at hp
       exact ⟨_, _, hp⟩
 
-
 omit [I.Boundaryless] [CompleteSpace E] in
 omit [SigmaCompactSpace M] in
 theorem stNablaMtIter
@@ -354,7 +347,6 @@ theorem stNablaMtIter
               (traceNablaShuffle (s + 2 * τ)) nablaA),
           Tensor0SField.domDomCongr_trans] at h2
       exact ⟨_, h2⟩
-
 
 omit [I.Boundaryless] in
 omit [Module.Finite ℝ E] in
@@ -410,7 +402,6 @@ theorem StarSum2.nabla
       exact StarSum2.add (StarSum2.base _ (a + 1) b r σL)
         (StarSum2.base _ a (b + 1) r σR)
 
-
 omit [I.Boundaryless] in
 omit [Module.Finite ℝ E] in
 omit [SigmaCompactSpace M] in
@@ -441,7 +432,6 @@ theorem StarSum2Cost.nabla
             _ (a + 1) b r σL)
           (StarSum2Cost.base (I := I) (Idx := Idx) (S := S) (t := t)
             _ a (b + 1) r σR))
-
 
 def stNormSq (S : SolutionOn (I := I) (M := M) D) (t : Real) (j : ℕ) (x : M)
     {Idx : Type*} [Fintype Idx]
@@ -474,7 +464,6 @@ private theorem mtInputBasis {x : M} {Idx : Type*} {s' : ℕ}
   funext q
   simp only [metricTraceInput_apply]
   split_ifs <;> rfl
-
 
 omit [Module.Finite ℝ E] in
 omit [I.Boundaryless] [IsManifold I 2 M] [CompleteSpace E]
@@ -510,7 +499,6 @@ private theorem mtfOrthoBd
   rw [hmt]
   exact hX _
 
-
 omit [Module.Finite ℝ E] in
 omit [I.Boundaryless] [IsManifold I 2 M] [CompleteSpace E]
     [SigmaCompactSpace M] [T2Space M] in
@@ -544,7 +532,6 @@ private theorem mtIterOrthoBd
         (fun mm' => mtfOrthoBd (I := I) g basis horth (s' := s' + 2 * τ) X c h1 mm') mm
       refine le_trans h2 (le_of_eq ?_)
       ring
-
 
 omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
@@ -598,7 +585,6 @@ private theorem starProdBd {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
           (basis (mm (Fin.natAdd (((4 + a) + (4 + b)) + 2 * r) (1 : Fin 2))))| ≤ 1
       rw [horth]
       split_ifs <;> simp
-
 
 omit [Module.Finite ℝ E] in
 omit [I.Boundaryless] in
@@ -674,7 +660,6 @@ theorem StarSum2Cost.bound
         exact hs
       exact le_trans htop (mul_le_mul_of_nonneg_left hsingle (by positivity))
 
-
 omit [Module.Finite ℝ E] in
 omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
@@ -697,7 +682,6 @@ theorem StarSum2.bound
                 Real.sqrt (stNormSq (I := I) S t (k - j) x basis) := by
   obtain ⟨C, hC⟩ := StarSum2.cost (I := I) (Idx := Idx) hT
   exact ⟨C, StarSum2Cost.nonneg hC, StarSum2Cost.bound hC⟩
-
 
 omit [Module.Finite ℝ E] in
 omit [I.Boundaryless] [IsManifold I 2 M] [CompleteSpace E]
@@ -724,7 +708,6 @@ private theorem mtfDiag
   unfold metricTrace0S2InBasis
   rw [sumIdentityDiag (fun i j => (X x)
     (metricTraceInput (I := I) (basis i) (basis j) (fun q => basis (mm q))))]
-
 
 omit [Module.Finite ℝ E] in
 omit [I.Boundaryless] in
@@ -755,7 +738,6 @@ theorem starBase_comp_eq
   refine Finset.sum_congr rfl fun j _ => ?_
   obtain ⟨mIdx, hmIdx⟩ := mtInputBasis (I := I) basis j j m
   rw [hmIdx, mtfDiag (I := I) (S.family.metric t) basis horth A mIdx, ← hmIdx]
-
 
 omit [Module.Finite ℝ E] in
 omit [I.Boundaryless] in
@@ -803,7 +785,6 @@ theorem starBaseProd_eq
 
 def btPermE : Fin (((4 + 0) + (4 + 0)) + 2 * 0) ≃ Fin ((4 + 0) + 2 * (2 + 0)) :=
   Equiv.ofBijective ![4, 0, 5, 2, 6, 1, 7, 3] (by decide)
-
 
 omit [Module.Finite ℝ E] in
 omit [I.Boundaryless] in
@@ -860,7 +841,6 @@ def σD3 : Fin (((4 + 0) + (4 + 0)) + 2 * 0) ≃ Fin ((4 + 0) + 2 * (2 + 0)) :=
 def σD4 : Fin (((4 + 0) + (4 + 0)) + 2 * 0) ≃ Fin ((4 + 0) + 2 * (2 + 0)) :=
   Equiv.ofBijective ![7, 0, 2, 1, 4, 5, 6, 3] (by decide)
 
-
 def e0Field (S : SolutionOn (I := I) (M := M) D) (t : Real) :
     Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) (4 + 0) :=
@@ -889,7 +869,6 @@ theorem e0Field_mem (S : SolutionOn (I := I) (M := M) D) (t : Real) :
   · exact StarSum2.base 0 0 0 0 σD3
   · exact StarSum2.base 0 0 0 0 σD4
 
-
 omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
 theorem e0Field_cost (S : SolutionOn (I := I) (M := M) D) (t : Real) :
@@ -911,7 +890,6 @@ theorem e0Field_cost (S : SolutionOn (I := I) (M := M) D) (t : Real) :
 section ComponentIdentity
 
 open DifferentialGeometry.Dim3Reaction
-
 
 omit [Module.Finite ℝ E] in
 omit [I.Boundaryless] in
@@ -1137,7 +1115,6 @@ theorem drStar4
 
 end TermIdentities
 
-
 omit [Module.Finite ℝ E] in
 omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
@@ -1251,4 +1228,4 @@ theorem residualStarSum_zero
     (fun i j => S.ricciAt (t : Real) x (vec2 (I := I) (basis i) (basis j))) (fun i j => rfl) htr I0]
   exact hbase x basis horth I0
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

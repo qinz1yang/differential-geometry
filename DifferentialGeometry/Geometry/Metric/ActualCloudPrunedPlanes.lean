@@ -1,22 +1,12 @@
 import Mathlib.Analysis.InnerProductSpace.Projection.Submodule
 
-/-! CFS27 (master207B, B:3618): pruning identically zero blocks before choosing the auxiliary planes.
-
-For a reference chart `a`, `K_a` is the orthogonal projection deleting every block `V i` with `R i ≤ R a / 2`.
-* (PR) at any preimage `q` with `3 R_a / 4 ≤ ρ q` (the reference domain `U_a`, by CFS26's (AS)), every deleted block
-  of the original map vanishes and `K_a (F' q) = F' q`;
-* (PP) the plane `range (K_a ∘ T)` of the pruned graph lies in the orthogonal complement of every deleted block;
-* value / `C¹` comparison errors and upper derivative bounds do not increase; the retained reference coordinate keeps
-  the graph identity, so rank is controlled by the retained identity component (not by projecting a plane). -/
-
 set_option autoImplicit false
 noncomputable section
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 variable {H A : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
 
-/-- `K_a`: orthogonal projection deleting every block `V i` with `R i ≤ R a / 2` (CFS27). -/
 def actualCloudPrunedProjection (V : A → Submodule ℝ H) (R : A → ℝ) (a : A) : H →L[ℝ] H :=
   (⨆ (i : A) (_ : R i ≤ R a / 2), V i)ᗮ.starProjection
 
@@ -24,7 +14,6 @@ theorem actualCloudPrunedProjection_norm_le (V : A → Submodule ℝ H) (R : A �
     ‖actualCloudPrunedProjection V R a‖ ≤ 1 :=
   Submodule.starProjection_norm_le _
 
-/-- Every output of `K_a` is orthogonal to every deleted block. -/
 theorem actualCloudPrunedProjection_apply_mem_orthogonal (V : A → Submodule ℝ H) (R : A → ℝ)
     (a i : A) (hi : R i ≤ R a / 2) (y : H) :
     actualCloudPrunedProjection V R a y ∈ (V i)ᗮ := by
@@ -32,7 +21,6 @@ theorem actualCloudPrunedProjection_apply_mem_orthogonal (V : A → Submodule �
     le_iSup₂_of_le (f := fun (j : A) (_ : R j ≤ R a / 2) => V j) i hi le_rfl
   exact Submodule.orthogonal_le hle (Submodule.starProjection_apply_mem _ y)
 
-/-- A vector orthogonal to every deleted block is fixed by `K_a`. -/
 theorem actualCloudPrunedProjection_apply_eq_self (V : A → Submodule ℝ H) (R : A → ℝ) (a : A)
     {y : H} (hy : ∀ i, R i ≤ R a / 2 → (V i).starProjection y = 0) :
     actualCloudPrunedProjection V R a y = y := by
@@ -45,7 +33,6 @@ theorem actualCloudPrunedProjection_apply_eq_self (V : A → Submodule ℝ H) (R
   · rw [iSup_neg hi, Submodule.bot_orthogonal_eq_top]
     exact Submodule.mem_top
 
-/-- The retained identity component: a coordinate map killing every deleted block is unchanged by `K_a`. -/
 theorem actualCloudPrunedProjection_retained_identity {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] (V : A → Submodule ℝ H) (R : A → ℝ) (a : A) (Qc : H →L[ℝ] F)
     (hQc : ∀ i, R i ≤ R a / 2 → ∀ v ∈ V i, Qc v = 0) :
@@ -62,8 +49,6 @@ theorem actualCloudPrunedProjection_retained_identity {F : Type*} [NormedAddComm
   rw [map_sub, sub_eq_zero] at h0
   exact h0.symm
 
-/-- CFS27: (PR) at a reference-domain preimage, deleted blocks vanish at the image and on the (PP) plane, and the
-value comparison with the pruned graph does not increase. -/
 theorem actualCloud_pruned_model_plane {M E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (F' : M → H) (ρ : M → ℝ) (V : A → Submodule ℝ H) (marker : A → H → ℝ) (R : A → ℝ)
     (hnonneg : ∀ i q, 0 ≤ marker i (F' q))
@@ -95,8 +80,6 @@ theorem actualCloud_pruned_model_plane {M E : Type*} [NormedAddCommGroup E] [Nor
           mul_le_mul_of_nonneg_right (actualCloudPrunedProjection_norm_le V R a) (norm_nonneg _)
       _ = ‖F' q - y‖ := one_mul _
 
-/-- CFS27: the `C¹` comparison error with the pruned graph and its upper derivative bound do not increase, given
-(PR) for the derivative (`K_a ∘ D = D`). -/
 theorem actualCloudPrunedProjection_error_le {E G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup G] [NormedSpace ℝ G]
     (V : A → Submodule ℝ H) (R : A → ℝ) (a : A) (D : E →L[ℝ] H)
@@ -115,4 +98,4 @@ theorem actualCloudPrunedProjection_error_le {E G : Type*} [NormedAddCommGroup E
   · exact (ContinuousLinearMap.opNorm_comp_le _ _).trans
       ((mul_le_mul_of_nonneg_right hK (norm_nonneg _)).trans_eq (one_mul _))
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.Sobolev.Hs.HeatSemigroup.Extension
 import DifferentialGeometry.Analysis.Sobolev.Hs.Density.FiniteSupport
+
 open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section

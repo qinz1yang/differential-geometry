@@ -6,7 +6,7 @@ noncomputable section
 open CategoryTheory CategoryTheory.Limits AlgebraicTopology Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.Topology
 
@@ -39,14 +39,14 @@ def ClosedThreeManifoldFundamentalClassFrontier : Prop :=
   ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold ThreeModel ∞ M] (o : TangentOrientationSection M), localClassTransport o
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open Lean in
 run_cmd do
   let allowed : List Name := [``propext, ``Classical.choice, ``Quot.sound]
-  for n in [``DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.PuncturedThreeManifoldTopHomologyVanishing,
-      ``DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.exists_unique_fundamentalClass_of_puncturedVanishing_of_localClassTransport,
-      ``DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ClosedThreeManifoldFundamentalClassFrontier] do
+  for n in [``DifferentialGeometry.RicciFlow.Surgery.Topology.PuncturedThreeManifoldTopHomologyVanishing,
+      ``DifferentialGeometry.RicciFlow.Surgery.Topology.exists_unique_fundamentalClass_of_puncturedVanishing_of_localClassTransport,
+      ``DifferentialGeometry.RicciFlow.Surgery.Topology.ClosedThreeManifoldFundamentalClassFrontier] do
     let axs ← Lean.collectAxioms n
     unless axs.all (fun a => allowed.contains a) do
       throwError "unexpected axioms for {n}: {axs}"

@@ -1,15 +1,5 @@
 import DifferentialGeometry.Geometry.Comparison.Volume.AllCentreSeedVolume
 
-/-!
-# Consumer of A13: the `hvol` shape of the local flow-limit theorem
-
-`exists_pointed_local_flow_limits_of_local_solutions` (`RF/Compactness/Limits/LocalPointedFlowLimit.lean`)
-takes `hvol : ∀ r R, 0 < r → r < R → ∀ C ≥ 0, ∃ a κ, 0 < a ∧ 0 < κ ∧ r + a ≤ R ∧ a⁴ C² ≤ 1 ∧ …`.
-Following the review (§8): choose a small positive radius `a` with `r + a ≤ R` and `a⁴ C² ≤ 1`,
-then apply A13 on the comparison ball of radius `max r r₀`.  The curvature buffer is an input,
-per radius (`Λ ρ` on `B(p, 3ρ)`); `a` and `κ` are chosen before the manifold.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -22,10 +12,8 @@ namespace FILL910
 universe u
 
 open DifferentialGeometry DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
-/-- The `hvol` shape from a seed volume and per-radius sectional buffers, uniformly over closed
-three-manifolds. -/
 theorem exists_hvol_shape_of_seed {r₀ w : ℝ} (hr₀ : 0 < r₀) (hw : 0 < w) (Λ : ℝ → ℝ)
     (hΛ : ∀ ρ, 0 ≤ Λ ρ) :
     ∀ r R' : ℝ, 0 < r → r < R' → ∀ C : ℝ, 0 ≤ C →

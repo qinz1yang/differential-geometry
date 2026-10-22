@@ -182,7 +182,6 @@ theorem realProjectiveThreeAffineBall_complement_eq_cylinder_image
     exact (realProjectiveThreeCylinderMap_not_mem_affineBall_iff hL p).mpr
       (abs_le.mpr hp.2)
 
-
 end DifferentialGeometry
 
 end

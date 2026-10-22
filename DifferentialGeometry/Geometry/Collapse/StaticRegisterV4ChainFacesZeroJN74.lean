@@ -1,27 +1,16 @@
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainSlimKeyJN74
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainFaceRemovalJN74
 
-/-!
-# Draft 74, the zero faces of the face facts at `D_R`: points of `∂Z` and zero model faces
-
-Lane S-JUNCTIONS (by S-JUNCTIONS5), G30 (suffix `_JN74`). For the zero exit of `D_R`:
-
-* `exists_zeroFace_of_frontier_JN74`: a point of `∂Z` (chain) maps to a point of a model boundary
-  component `Fm` of some zero piece `i`;
-* `frontier_of_zeroFace_JN74`: conversely a point of a zero model face is the image of a point
-  of `∂Z`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry GC.Endpoint GC.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Analysis
 open DifferentialGeometry.Topology
-open GC.GraphManifold GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -38,7 +27,6 @@ section At
 
 variable (S : ClosedChainEZRowsSource_RGC K R M δ εr Λz)
 
-/-- **`∂Z = ⋃_k ∂Z_k`** (the zero domains are closed and pairwise disjoint). -/
 theorem frontier_zeroUnion_eq_JN74 (hεr : εr < 1 / 2) :
     frontier S.chain.zeroUnion_ZSP35 = ⋃ k : S.ZeroIdx74, frontier (S.zeroDom74 k) := by
   have hcl : ∀ k : S.ZeroIdx74, IsClosed (S.zeroDom74 k) := fun k =>
@@ -46,8 +34,6 @@ theorem frontier_zeroUnion_eq_JN74 (hεr : εr < 1 / 2) :
   exact (frontier_disjoint_iUnion_ZSP35 (fun k : S.ZeroIdx74 => S.zeroDom74 k) hcl
     (fun k k' hkk => S.chain.toGaf02ChainE.zsp02_disjoint_ZSP35 hεr hkk)).2
 
-/-- **A point of `∂Z` lies in a zero model face**: for the zero exit `zero` there are a zero piece
-`i` and a model boundary component `Fm` of it with `ψ x ∈ (piece i).map '' Fm`. -/
 theorem exists_zeroFace_of_frontier_JN74 (hεr : εr < 1 / 2) (zero : ZSP02SmoothExit74 S)
     {x : M.X}
     (hx : x ∈ frontier S.chain.zeroUnion_ZSP35) :
@@ -66,7 +52,6 @@ theorem exists_zeroFace_of_frontier_JN74 (hεr : εr < 1 / 2) (zero : ZSP02Smoot
   obtain ⟨p, hp, hpx⟩ := hxb
   exact ⟨σ.symm k, ActualComponent.of hp, p, mem_connectedComponentIn hp, hpx⟩
 
-/-- **A point of a zero model face is the image of a point of `∂Z`**. -/
 theorem frontier_of_zeroFace_JN74 (hεr : εr < 1 / 2) (zero : ZSP02SmoothExit74 S)
     (i : Fin zero.rows.count) (Fm : ModelBoundaryFace (zero.rows.piece i)) {x : M.X}
     (hx : M.ψ x ∈ (zero.rows.piece i).map '' Fm.1) :

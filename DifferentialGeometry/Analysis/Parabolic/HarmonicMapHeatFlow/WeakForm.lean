@@ -19,7 +19,7 @@ open DifferentialGeometry.TensorMetric (tensorInnerPointwise tensorInnerPointwis
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.Analysis.Parabolic
+open DifferentialGeometry.RicciFlow DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
@@ -29,7 +29,7 @@ noncomputable section
 open Bundle Manifold MeasureTheory Set DifferentialGeometry.Tensor0SBundle
 open scoped ENNReal Manifold Topology ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Pullback
+namespace DifferentialGeometry.RicciFlow.Pullback
 
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 open DifferentialGeometry.Analysis.Sobolev.TensorHilbert
@@ -1558,6 +1558,6 @@ theorem harmonicMapFlowEdge_coercive
     (fun y v w => by rw [metricDifference_symVal]; ring)
     (δ := (1 / 4 : ℝ)) (by norm_num) (by norm_num) (hop t ht) u
 
-end DifferentialGeometry.PDE.RicciFlow.Pullback
+end DifferentialGeometry.RicciFlow.Pullback
 
 end

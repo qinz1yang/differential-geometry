@@ -5,7 +5,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Manifold Set
 open DifferentialGeometry.Geometry.Curvature
@@ -90,6 +90,6 @@ theorem timeZero_busemann_factor_finrank_two
   rw [hdim] at h
   exact Nat.add_right_cancel h
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

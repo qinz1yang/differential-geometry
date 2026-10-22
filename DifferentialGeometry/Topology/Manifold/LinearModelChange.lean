@@ -1,16 +1,6 @@
 import DifferentialGeometry.Topology.Manifold.ModelTransport
 import Mathlib.Geometry.Manifold.Diffeomorph
 
-/-!
-# Changing the model vector space of a manifold along a linear equivalence
-
-`LinearModelChange X L` is the type `X` with its charts composed with a continuous linear
-equivalence `L : E ≃L[ℝ] F` of model spaces. It is a `C^n` manifold modelled on `𝓘(ℝ, F)` whenever
-`X` is one modelled on `𝓘(ℝ, E)` (`LinearModelChange.isManifold`), and the identity is a `C^n`
-diffeomorphism between the two structures (`LinearModelChange.diffeomorph`). Used to read the
-`Fin k → ℝ`-modelled regular-zero atlas as a `EuclideanSpace ℝ (Fin k)`-modelled one.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -23,7 +13,6 @@ namespace DifferentialGeometry.Manifold
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F]
   [NormedSpace ℝ F]
 
-/-- The type `X` with its model space changed along `L`. -/
 @[nolint unusedArguments]
 def LinearModelChange (X : Type*) (_L : E ≃L[ℝ] F) : Type _ := X
 
@@ -31,10 +20,8 @@ namespace LinearModelChange
 
 variable {X : Type*} (L : E ≃L[ℝ] F)
 
-/-- The identity, as a map to the original structure. -/
 def toBase : LinearModelChange X L → X := id
 
-/-- The identity, as a map from the original structure. -/
 def ofBase : X → LinearModelChange X L := id
 
 theorem toBase_ofBase (x : X) : toBase L (ofBase L x) = x := rfl
@@ -61,7 +48,6 @@ instance instConnectedSpaceLinearModelChange [ConnectedSpace X] :
     ConnectedSpace (LinearModelChange X L) :=
   ‹ConnectedSpace X›
 
-/-- The identity homeomorphism. -/
 def homeomorph : LinearModelChange X L ≃ₜ X := Homeomorph.refl X
 
 theorem coe_homeomorph : (homeomorph L : LinearModelChange X L → X) = toBase L := rfl
@@ -76,7 +62,6 @@ instance instChartedSpaceLinearModelChange : ChartedSpace F (LinearModelChange X
 theorem chartAt_linearModelChange (x : LinearModelChange X L) :
     chartAt F x = (chartAt E (toBase L x)).trans L.toHomeomorph.toOpenPartialHomeomorph := rfl
 
-/-- **The model change is a `C^n` manifold.** -/
 theorem isManifold {n : ℕ∞ω} [IsManifold 𝓘(ℝ, E) n X] :
     IsManifold 𝓘(ℝ, F) n (LinearModelChange X L) := by
   apply isManifold_of_contDiffOn
@@ -143,7 +128,6 @@ theorem contMDiff_ofBase :
   rw [L.symm_apply_apply]
   exact (c.left_inv hz).symm
 
-/-- **The identity is a `C^n` diffeomorphism** between the changed and the original structure. -/
 def diffeomorph :
     letI := isManifold L (X := X) (n := n)
     Diffeomorph 𝓘(ℝ, F) 𝓘(ℝ, E) (LinearModelChange X L) X n :=

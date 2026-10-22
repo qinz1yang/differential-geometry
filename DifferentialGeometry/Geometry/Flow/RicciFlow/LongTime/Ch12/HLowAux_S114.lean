@@ -6,21 +6,14 @@ import DifferentialGeometry.Geometry.Comparison.OpenEmbeddingBallCapture
 
 set_option autoImplicit false
 
-/-! # CH12-S114 G1a: auxiliary lemmas for the HLOW producer.
-
-* `exists_curvatureRadius_real_S114`: lower sectional bound `-(c²)⁻¹` on `B(x, c)` and a plane violating `-1/8`
-  at `x` give a real `r ∈ [c, √8]` with `curvatureRadius g x = ofReal r`.
-* `exists_uniform_ball_volume_S114`: for a finite-volume hyperbolic model `H`, `R, ρ`, there is `v > 0` with
-  `ofReal v ≤ vol_H(B(y, ρ))` for all `y ∈ B(base, R)` (compact closed ball + finite cover). -/
-
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
 open Set Filter
-open Manifold GC.LongTime DifferentialGeometry.Topology.Manifold
+open Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff ENNReal Topology
 universe u
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 section CurvRadius
 
@@ -129,4 +122,4 @@ theorem exists_uniform_ball_volume_S114 (H : FiniteVolumeHyperbolicModel.{u}) (R
     _ = ENNReal.ofReal ρ := by
         rw [← ENNReal.ofReal_add (by positivity) (by positivity)]; congr 1; ring
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

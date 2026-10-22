@@ -47,7 +47,7 @@ theorem fundamentalGroupChangeBasepoint_naturality (f : C(X, Y))
 
 end DifferentialGeometry.Topology
 
-namespace GC.Topology
+namespace DifferentialGeometry.Topology
 
 open DifferentialGeometry.Topology
 
@@ -100,4 +100,4 @@ theorem common_core_homotopic_kernel {T : Type*} [TopologicalSpace T]
   rw [composite_kernel a jm t hm, composite_kernel b jp t hp]
   exact homotopic_kernel a b H t
 
-end GC.Topology
+end DifferentialGeometry.Topology

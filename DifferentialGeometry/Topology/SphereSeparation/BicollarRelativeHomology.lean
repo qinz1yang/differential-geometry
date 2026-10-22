@@ -17,11 +17,9 @@ private theorem bicollar_finTwo_eq_zero_or_one (i : Fin 2) :
   refine Fin.cases (Or.inl rfl) (fun j ↦ ?_) i
   exact Fin.cases (Or.inr rfl) (fun k ↦ Fin.elim0 k) j
 
-
 def centralSliceComplementLower {a : ℝ} (ha : 0 < a) :
     Set ((zeroSliceDomain ha)ᶜ : Set (SphereTwo × AxialInterval a)) :=
   {x | x.1.2 < axialZero ha}
-
 
 def centralSliceComplementUpper {a : ℝ} (ha : 0 < a) :
     Set ((zeroSliceDomain ha)ᶜ : Set (SphereTwo × AxialInterval a)) :=
@@ -179,7 +177,6 @@ theorem centralSliceComplement_reducedSingularH0_iso_int
     (TopCat.of ((zeroSliceDomain ha)ᶜ :
       Set (SphereTwo × AxialInterval a)))
     (centralSliceComplementComponentsEquivFinTwo ha)
-
 
 theorem axialInterval_contractibleSpace {a : ℝ} (ha : 0 < a) :
     ContractibleSpace (AxialInterval a) := by

@@ -1,16 +1,10 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopHandleRimInverse
-
-/-!
-The original handle radial and time cutoffs have compact support inside its genuine wide chart.
-The closed pullback to the whole actual base permits a smooth constant outer extension.
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopHandleRimInverse
 
 set_option autoImplicit false
 noncomputable section
-open Set Metric Manifold DifferentialGeometry DifferentialGeometry.Topology GC.GraphManifold
+open Set Metric Manifold DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 private theorem handleSupport_source :
     (closedBall (0 : ModelPlane) (5 / 4) ×ˢ Set.Icc (-3 / 16 : ℝ) (19 / 16)) ⊆
@@ -54,4 +48,4 @@ theorem loopHandleInverse_outside {z : loopCircleBase} (hz : z ∉ loopHandleBas
   · exact ⟨mem_closedBall_zero_iff.mpr hn.1.le, hn.2.1.le, hn.2.2.le⟩
   · exact loopActualHandleChart.right_inv ht
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

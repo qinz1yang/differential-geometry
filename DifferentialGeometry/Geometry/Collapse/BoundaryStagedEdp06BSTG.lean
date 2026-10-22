@@ -2,26 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.BoundaryStagedRequestsBSTG
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeCollarBFR
 import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeCollarConorm
 
-/-!
-# EDP06's collar step through the staged boundary assignment (lane BSTG, consumer)
-
-Consumer of `exists_bdry_staged_assignment_BSTG` (pattern: lane C14-STG's
-`exists_c14d_staged_edp06_STG`). EDP06's collar → circle step on the boundary family needs the
-parameter facts `3βc ≤ β 2 < 1`, `0 ≤ γ`, `Δ ≥ 1` (its no-three input is the field `rank_le_two`
-of `LocalPacketsOnBFR`, lane BCG-5); the staged boundary assignment provides them at its ONE prefix,
-and on the same tail every member carries T3B_IDX2's per-member conclusion
-`BoundaryPacketsOutBFR_BQ`, whose family `F : LocalPacketsOnBFR … P.Λ P.β P.Δ …` is an instance of
-the universally quantified family below.
-
-* `exists_bdry_staged_edp06_BSTG`: for every boundary request record, ONE admissible prefix with
-  `3βc ≤ β 2`, `w < ω₃/4`, `vs < ϑ₃/4` such that on every boundary sequence every late member
-  satisfies `BoundaryPacketsOutBFR_BQ` at the prefix's parameters and EVERY family
-  `LocalPacketsOnBFR` at these parameters (on `(W n)°` with T3B_IDX2's level sets) has: every point
-  of EDP06's band at a revised edge centre (`d(x, j) < 100Δρ(j)`, `|η_j(x)| < 4.01Δ`,
-  `|F_s(x)/ρ(x) − 4Δ| < h ≤ 1/1000`) is two-stratum, lies in `{D > 10}` and in a circle chart with
-  `‖η_a(x)‖ < 2(1 + γ)`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -29,10 +9,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Analysis.Calculus
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Riemannian.Geodesic
@@ -49,13 +29,6 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
   connectedSpace_interior_BDRY2
 
-/-- **EDP06's collar → circle step through ONE staged boundary assignment** (lane BSTG): there is
-`δStar > 0` such that for the early tolerances `t`, every `ϑ₃ > 0` and every boundary request
-record `Rq` there is ONE admissible prefix `P` meeting `Rq`'s interior requests with `3βc ≤ β 2`,
-`w < ω₃/4`, `vs < ϑ₃/4` such that on every boundary sequence (BBR03's ratios, `δ₀ ≤ δStar`), with
-the outputs `V ≥ T`, `δ < δ'`, every late member satisfies T3B_IDX2's per-member conclusion at the
-prefix's parameters, and every family `LocalPacketsOnBFR` at these parameters (in particular the
-member's own family) has EDP06's collar step at every revised edge centre. -/
 theorem exists_bdry_staged_edp06_BSTG (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) :
     ∃ δStar : ℝ, 0 < δStar ∧ ∀ (t : C14Tol) (ϑ₃ : ℝ), 0 < ϑ₃ → ∀ Rq : C14BdryStagedRequestsBSTG,

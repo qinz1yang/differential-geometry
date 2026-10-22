@@ -18,7 +18,7 @@ open DifferentialGeometry.Analysis.Measure
 open DifferentialGeometry.Integral.Measure
 open scoped ContDiff _root_.Manifold ENNReal Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open CanonicalNeighborhood
 
@@ -93,7 +93,7 @@ theorem ancient_redDensity_tail_le_of_redLength_le
   exact lintegral_exp_neg_le_gaussianTail_of_quadratic_lower_bound
     g hcomplete hRic q hdecay (Real.exp_nonneg _) hlower N
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end
 
@@ -109,7 +109,7 @@ open DifferentialGeometry.Analysis.Measure
 open DifferentialGeometry.Integral.Measure
 open scoped ContDiff _root_.Manifold ENNReal Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open CanonicalNeighborhood
 
@@ -191,7 +191,7 @@ theorem exists_uniform_ancient_redDensity_tail_bound
     ((volume : Measure (EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))).toSphere univ *
       ENNReal.ofReal ((Module.finrank ℝ E : ℝ)⁻¹)))
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end
 
@@ -208,7 +208,7 @@ open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
 open scoped ContDiff _root_.Manifold ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open CanonicalNeighborhood
 
@@ -272,7 +272,7 @@ theorem exists_uniform_ancient_redDensity_closedBall_compl_bound
       (ENNReal.ofReal_le_ofReal hsmall'.le))
   exact (lintegral_mono_set hsubset).trans_lt (hN F hF p q htau hq)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end
 
@@ -284,7 +284,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open MeasureTheory Set
 open CanonicalNeighborhood
@@ -384,7 +384,7 @@ theorem ancient_redDensityMeasure_isFiniteMeasure
   rw [redDensityMeasure_univ]
   exact (hbound F hF p p ⟨le_rfl, le_rfl⟩ le_rfl).trans_lt hC
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end
 

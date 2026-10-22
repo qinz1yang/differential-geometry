@@ -5,17 +5,6 @@ import Mathlib.Analysis.Calculus.Deriv.Inverse
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts
 import Mathlib.Topology.Order.IntermediateValue
 
-/-!
-# 弧长重参数化（O-W-GEO-MIN G1，后缀 `_GM`）
-
-Hopf–Rinow 的输出按 `ĝ`-弧长参数化；S-W-GEO 的 `harc` 要 `g_Σ`-弧长参数化。这里给两件工具：
-
-* `exists_reparam_GM`：`w` 光滑、`w ≥ c₀ > 0` ⇒ `σ(t) = ∫₀ᵗ w` 是 `ℝ` 的光滑自同胚，逆 `τ` 光滑，
-  `σ′ = w`、`τ′ = 1 / w ∘ τ`、`σ 0 = 0`、两者严格单调；
-* `weightedLength_comp_GM`：加权长度 `∫ ρ(η)‖η′‖` 在重参数化 `η ∘ σ` 下不变（换元
-  `intervalIntegral.integral_comp_mul_deriv'`）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -25,7 +14,6 @@ open scoped Topology ContDiff Interval
 
 namespace DifferentialGeometry.Geometry
 
-/-- 光滑正权 `w ≥ c₀ > 0` 的原函数 `σ` 与其逆 `τ`：都光滑、严格单调，`σ′ = w`，`τ′ = (w ∘ τ)⁻¹`。 -/
 theorem exists_reparam_GM {w : ℝ → ℝ} (hw : ContDiff ℝ ∞ w) {c₀ : ℝ} (hc₀ : 0 < c₀)
     (hwc : ∀ t, c₀ ≤ w t) :
     ∃ σ τ : ℝ → ℝ, ContDiff ℝ ∞ σ ∧ ContDiff ℝ ∞ τ ∧ (∀ t, σ (τ t) = t) ∧
@@ -67,7 +55,6 @@ theorem exists_reparam_GM {w : ℝ → ℝ} (hw : ContDiff ℝ ∞ w) {c₀ : �
   refine HasDerivAt.of_local_left_inverse e.symm.toHomeomorph.continuous.continuousAt
     (hder _) (hc₀.trans_le (hwc _)).ne' (Eventually.of_forall hστ)
 
-/-- 加权长度在重参数化下不变：`∫ₐᵇ ρ(η(σ t)) ‖(η ∘ σ)′ t‖ dt = ∫_{σ a}^{σ b} ρ(η)‖η′‖`。 -/
 theorem weightedLength_comp_GM {Ω : Set ℂ} {ρ : ℂ → ℝ} (hρ : ContinuousOn ρ Ω)
     {σ w : ℝ → ℝ} (hσ : ∀ t, HasDerivAt σ (w t) t) (hw : Continuous w) (hwpos : ∀ t, 0 < w t)
     {η : ℝ → ℂ} (hη : ContDiff ℝ 1 η) {a b : ℝ} (hab : a ≤ b)

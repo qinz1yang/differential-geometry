@@ -6,14 +6,14 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Set Filter
 open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
 open CanonicalNeighborhood CanonicalNeighborhood.FiniteHorn
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped _root_.DifferentialGeometry.Manifold ContDiff _root_.Topology
 
 universe u
@@ -344,16 +344,16 @@ theorem not_forall_derivWithin_inter_Iic_eq :
 
 end Bridge
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 universe u
 
 open Set
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped _root_.DifferentialGeometry.Manifold ContDiff _root_.Topology ENNReal
 
 theorem high_curvature_derivatives_of_mixedCurvatureNorm_bound (a b : ℕ)
@@ -367,7 +367,7 @@ theorem high_curvature_derivatives_of_mixedCurvatureNorm_bound (a b : ℕ)
           ∀ y ∈ riemannianBallOf (I := I3) (S.base.metric t) x
               (eta / Real.sqrt (S.scalar t x)),
             0 < S.scalar t y ∧
-              DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.mixedCurvatureNorm
+              DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.mixedCurvatureNorm
                   S a b t y ≤
                 C * Real.rpow (S.scalar t y) (1 + (a : ℝ) / 2 + b)) :
     ∃ C eta : ℝ, 0 < C ∧ 0 < eta ∧
@@ -389,12 +389,12 @@ theorem high_curvature_derivatives_of_mixedCurvatureNorm_bound (a b : ℕ)
   refine ⟨Q0, hQ0, fun J x t ht hQ y hy => ?_⟩
   obtain ⟨hpos, hnorm⟩ := hmain x t ht hQ y hy
   have hbridge : J.norm a b t y =
-      DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.mixedCurvatureNorm
+      DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.mixedCurvatureNorm
         S a b t y :=
-    DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.mixedCurvatureJet_norm_eq_mixedCurvatureNorm_of_regular
+    DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.mixedCurvatureJet_norm_eq_mixedCurvatureNorm_of_regular
       S hS J a b y (by simpa only [RealTimeInterval.closedOpen] using ht)
   exact ⟨hpos, by rw [hbridge]; exact hnorm⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 end

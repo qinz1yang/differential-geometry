@@ -1,23 +1,5 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryHypPatches
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatSectors
-
-/-!
-# Angle domains in the vertex discs of a hyperbolic closed triangle fold
-
-Lane B3c (design `docs/geometrization/handoffs/20261004-design-b3c-hyperbolic-rows.md`, §3; the
-hyperbolic analogue of B3's `ClosedTriangleGeometryFlatSectors`). On the unit disc the side
-functions are positive multiples of the imaginary parts of CF's rotated Möbius coordinates
-(`HypFold.rotOne_im_mul_normSq`, `HypFold.rotOne_rot_im_mul_normSq`,
-`HypFold.wallSide_two_eq_rotTwo`, `HypFold.rotTwo_rot_im_mul_normSq`,
-`HypFold.wallSide_one_eq_neg_im`), so the signs of the two walls through a vertex give the sector of
-its coordinate (`im_rotOne_pos`, …). Hence the main set meets each vertex disc only in the good
-sector of that vertex, where the apex angle lies in `(-π/2, 3π/2)`: `-θ₁/2 < arg rotOne < 3θ₁/2` in
-`discOne` (`sector_one`), the same for `rotTwo` in `discTwo` (`sector_two`) and for `z` in
-`discThree` (`sector_three`); the patches give the wedges of their definitions or are excluded by
-their image conditions (`re_f_of_mem_discOne`, `re_f_of_mem_discTwo`, `norm_f_of_mem_discThree`).
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryHypPatches
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatSectors
 
 set_option autoImplicit false
 
@@ -26,7 +8,7 @@ noncomputable section
 open Set Complex
 open scoped ComplexConjugate ContDiff
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace ClosedTriangle
 
@@ -201,4 +183,4 @@ end Hyp
 
 end ClosedTriangle
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

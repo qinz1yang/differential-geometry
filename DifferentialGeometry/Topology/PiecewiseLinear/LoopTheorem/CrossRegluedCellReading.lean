@@ -258,7 +258,6 @@ private theorem nonempty_plCrossSeamReading_of_adjacent_pages
       hJ₁ hJJ.symm hinj₂ hinj₁ hsurj₂ hsurj₁ huniq himage hsurj htube hfront hbd h₂α h₂γ
       h₁γ h₁α)
 
-
 theorem exists_plCrossSeamReading_of_isCrossRegluedCell
     {M : Type u} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [T2Space M]
     {D : SingularTwoCell M} {BdM B U : Set M} {hD : NormalSingularCellData D BdM B}

@@ -1,16 +1,5 @@
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.RelativeInteriorLocal
 
-/-!
-# Consumers of the local S3-SLICE results (lane CMS3-SLICE, group G2)
-
-* `maxSliceLocusOfOrder_local_package`: for a nonempty totally convex `C` of a complete finite-order
-  metric (`2 ≤ r`), the relative interior is nonempty, a totally geodesic `C^r` slice of the relative
-  dimension, and relatively open (`C ∩ O`);
-* `top_slices_eq_near_finite`: two top-dimensional slices of `C` through a point agree near it;
-* `exists_slice_succ_of_not_relOpen`: a slice of `C` that is not relatively open near one of its points
-  forces a slice of one more dimension (the cone step read contrapositively).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -31,7 +20,6 @@ attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddC
 
 variable {r : ℕ∞}
 
-/-- The local package of S3-SLICE for a nonempty totally convex set. -/
 theorem maxSliceLocusOfOrder_local_package
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -47,8 +35,6 @@ theorem maxSliceLocusOfOrder_local_package
     isTotallyGeodesicFinite_maxSliceLocusOfOrder g hr hnorm hC,
     exists_isOpen_inter_eq_maxSliceLocusOfOrder g hr hnorm hC⟩
 
-/-- **Local uniqueness of top slices.** Two top-dimensional slices of the totally convex `C` through
-`x` agree near `x`. -/
 theorem top_slices_eq_near_finite
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -68,8 +54,6 @@ theorem top_slices_eq_near_finite
     rw [inter_assoc, ← hE₂, ← inter_assoc]
   rw [e₁, e₂]
 
-/-- **Cone step, contrapositive form.** If a `d`-slice `N ⊆ C` is not relatively open in `C` at
-`p ∈ N`, then `C` contains a nonempty `(d + 1)`-slice. -/
 theorem exists_slice_succ_of_not_relOpen
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)

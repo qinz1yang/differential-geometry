@@ -1,16 +1,15 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornGeometry
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CanonicalRadialReserve
 
-
 set_option autoImplicit false
 noncomputable section
 open Set
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -19,12 +18,10 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   {D : RealTimeInterval} {S : SolutionOn (I := I3) (M := M) D}
   {eps C1 C2 : ℝ} {x : M} {t : ℝ}
 
-
 theorem CanonicalWitness.one_le_comparison_constant
     (W : CanonicalWitness S eps C1 C2 x t) : 1 ≤ C2 :=
   one_le_of_le_mul_right₀ W.Q_pos
     (W.scalar_bounds x (interior_subset W.center_inside)).2
-
 
 theorem CanonicalWitness.alternative_eq_neck_or_cap_of_mul_scalar_lt {y : M}
     (W : CanonicalWitness S eps C1 C2 x t) (hy : y ∈ connectedComponent x)
@@ -49,7 +46,6 @@ theorem CanonicalWitness.alternative_eq_neck_or_cap_of_mul_scalar_lt {y : M}
   | cap data deep => exact Or.inr ⟨data, deep, rfl⟩
   | positive whole data hsec => exact (hproper whole).elim
   | round whole data => exact (hproper whole).elim
-
 
 theorem CanonicalWitness.strict_curvature_volume_reserves
     (W : CanonicalWitness S eps C1 C2 x t) :
@@ -118,7 +114,6 @@ theorem SecLower.mono {g : SmoothRiemannianMetric I3 M} {a b : ℝ} {U : Set M}
   intro y hy v w
   exact (mul_le_mul_of_nonneg_right hab (sectional_area_nonneg g y v w)).trans (h y hy v w)
 
-
 def CanonicalAlternative.monoConstant {C C' : ℝ} {U : Set M}
     (A : CanonicalAlternative S eps C x t U) (hC : 0 < C) (hCC : C ≤ C')
     (hQ : 0 ≤ S.scalar t x) : CanonicalAlternative S eps C' x t U := by
@@ -136,7 +131,6 @@ omit [T2Space M] [SigmaCompactSpace M] in
     (hC : 0 < C) (hCC : C ≤ C') (hQ : 0 ≤ S.scalar t x) :
     (A.monoConstant hC hCC hQ).requiresVolume = A.requiresVolume := by
   cases A <;> rfl
-
 
 def CanonicalWitness.enlargeConstants (W : CanonicalWitness S eps C1 C2 x t)
     {C1' C2' : ℝ} (h1 : C1 ≤ C1') (h2 : C2 ≤ C2') :
@@ -176,12 +170,10 @@ def CanonicalWitness.enlargeConstants (W : CanonicalWitness S eps C1 C2 x t)
       (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right h2 W.Q_pos.le)
         (Real.sqrt_nonneg _)) (Real.sqrt_nonneg _))
 
-
 @[simp] theorem CanonicalWitness.enlarge_constants_domain
     (W : CanonicalWitness S eps C1 C2 x t) {C1' C2' : ℝ}
     (h1 : C1 ≤ C1') (h2 : C2 ≤ C2') :
     (W.enlargeConstants h1 h2).domain = W.domain := rfl
-
 
 @[simp] theorem CanonicalWitness.enlarge_constants_requiresVolume
     (W : CanonicalWitness S eps C1 C2 x t) {C1' C2' : ℝ}
@@ -189,7 +181,6 @@ def CanonicalWitness.enlargeConstants (W : CanonicalWitness S eps C1 C2 x t)
     (W.enlargeConstants h1 h2).alternative.requiresVolume = W.alternative.requiresVolume := by
   exact CanonicalAlternative.mono_constant_requiresVolume W.alternative
     (zero_lt_one.trans_le W.one_le_comparison_constant) h2 W.Q_pos.le
-
 
 theorem CanonicalWitness.exists_strict_reserve_witness
     (W : CanonicalWitness S eps C1 C2 x t) :
@@ -218,6 +209,6 @@ theorem CanonicalWitness.exists_strict_reserve_witness
   apply hvolume
   simpa only [W', CanonicalWitness.enlarge_constants_requiresVolume] using hv
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 end

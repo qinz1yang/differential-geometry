@@ -4,26 +4,6 @@ import DifferentialGeometry.Geometry.Curvature.Riemann.FiniteMetricBounded
 import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Completeness
 import DifferentialGeometry.Geometry.Metric.Path.Speed
 
-/-!
-# S-SHIFT2: the transverse shift bound in dimension two
-
-For a complete `C^(r+1)` metric, `r ≥ 3`, with `sec ≥ 0` on a surface, and a point `x`, `L > 0`, there is
-`ρ > 0` such that for every unit geodesic `γ` starting within `ρ` of `x` and every continuous unit normal
-`ξ` along it, the shifted curves `t ↦ exp_{γ t}(h ξ t)`, `0 ≤ h < ρ`, are `1`-Lipschitz on `[0, L]`
-(`dist_transverse_shift_le_dim_two`, the finite form of the smooth `HasParallelShiftBound`).
-
-Route: the transverse speed `G = |∂ₜα|²` of `α(t, h) = exp_{γ t}(h ξ t)` has `√G(t, ·)` solving
-`j'' = -K j`, `j(0) = 1`, `j'(0) = 0` (`transverseShift_jacobi`, `deriv_sqrt_transverseSpeedSq_zero`)
-with `0 ≤ K ≤ Λ`, `Λ` a bound of `|sec|` on the compact ball `closedBall x (L + 2)`; the scalar
-comparison `DifferentialGeometry.Analysis.scalarJacobi_mem_Icc` gives `G ≤ 1` for `Λ ρ² ≤ 1`, uniformly
-in the geodesic and the normal; a curve of speed `≤ 1` is `1`-Lipschitz.
-
-Deviation from the frozen interface (a strengthening): the hypotheses on `ξ` are only required on
-`Ioo (-1) (L + 1)` (`dist_transverse_shift_le_dim_two_of_Ioo`); the frozen name carries the verbatim
-`∀ t` form; the hypothesis `0 < L` is not needed (dropped, `L` explicit); the unused instance arguments `[NeZero (finrank ℝ E)]`, `[SigmaCompactSpace M]` of the
-interface block are dropped (the verbatim statement is an `example` in the consumer file).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -42,8 +22,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 variable {r : ℕ∞}
   (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
 
-/-- **The transverse speed is at most one** on `[0, ρ)` when `Λ ρ² ≤ 1` and `0 ≤ K ≤ Λ` along the
-`h`-line. -/
 theorem transverseSpeedSq_le_one (hr : 3 ≤ r) (hdim : Module.finrank ℝ E = 2)
     (hdom : g.geodesicFlowDomain = univ) (p : TangentBundle I M)
     (hp : g.inner p.proj p.snd p.snd = 1) {ξ : ℝ → E} {J : Set ℝ} (hJ : IsOpen J)
@@ -93,7 +71,6 @@ variable {r : ℕ∞}
   (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
 
 omit [CompleteSpace M] in
-/-- A shifted curve whose transverse speed is at most one is `1`-Lipschitz. -/
 theorem dist_transverseShift_le (hr : 1 ≤ r)
     (hnorm : ∀ (x : M) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w)))
     (hdom : g.geodesicFlowDomain = univ) (p : TangentBundle I M) {ξ : ℝ → E} {J : Set ℝ}
@@ -136,7 +113,6 @@ theorem dist_transverseShift_le (hr : 1 ≤ r)
     exact key t₂ ht₂ t₁ ht₁ hle
 
 omit [CompleteSpace M] in
-/-- The shifted points stay in a fixed ball: `d(x, α(t, h)) ≤ d(x, γ 0) + t + h`. -/
 theorem dist_transverseShift_le_add (hr : 1 ≤ r)
     (hnorm : ∀ (x : M) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w)))
     (hdom : g.geodesicFlowDomain = univ) (x : M) (p : TangentBundle I M)
@@ -161,7 +137,6 @@ theorem dist_transverseShift_le_add (hr : 1 ≤ r)
         dist_triangle4 _ _ _ _
     _ ≤ dist x p.proj + t + h := by linarith
 
-/-- **S-SHIFT2, strengthened form** (hypotheses on `ξ` only on `Ioo (-1) (L + 1)`). -/
 theorem dist_transverse_shift_le_dim_two_of_Ioo (hr : 3 ≤ r)
     (hnorm : ∀ (x : M) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w)))
     (hsec : ∀ y : M, ∀ w₁ w₂ : TangentSpace I y, 0 ≤ g.sectionalCurvature y w₁ w₂)
@@ -221,10 +196,6 @@ theorem dist_transverse_shift_le_dim_two_of_Ioo (hr : 3 ≤ r)
   rw [e1, e2]
   exact hdist
 
-/-- **S-SHIFT2** (frozen interface `dist_transverse_shift_le_dim_two`, design §4.2): in dimension
-two, for a complete `C^(r+1)` metric with `sec ≥ 0`, `r ≥ 3`, the curves `t ↦ exp_{γ t}(h ξ t)` are
-`1`-Lipschitz on `[0, L]` for `0 ≤ h < ρ`, uniformly for unit geodesics starting near `x` and continuous
-unit normals `ξ`. -/
 theorem dist_transverse_shift_le_dim_two (hr : 3 ≤ r)
     (hnorm : ∀ (x : M) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w)))
     (hsec : ∀ y : M, ∀ w₁ w₂ : TangentSpace I y, 0 ≤ g.sectionalCurvature y w₁ w₂)

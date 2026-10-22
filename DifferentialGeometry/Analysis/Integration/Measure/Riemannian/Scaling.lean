@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Metric.Scaling
 import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Invariance
+
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false

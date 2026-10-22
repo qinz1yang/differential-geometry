@@ -12,7 +12,6 @@ universe u v
 
 namespace DifferentialGeometry.Algebra.Group
 
-
 abbrev optionFreeProductFactor {ι : Type u} (G : ι → Type v) (H : Type v) :
     Option ι → Type v
   | none => H
@@ -23,7 +22,6 @@ instance optionFreeProductFactorGroup {ι : Type u}
     (i : Option ι) : Group (optionFreeProductFactor G H i) := by
   cases i <;> simp only [optionFreeProductFactor] <;> infer_instance
 
-
 def coprodIOptionToCoprod {ι : Type u}
     (G : ι → Type v) (H : Type v) [∀ i, Group (G i)] [Group H] :
     Monoid.CoprodI (optionFreeProductFactor G H) →*
@@ -32,7 +30,6 @@ def coprodIOptionToCoprod {ι : Type u}
     | none => Monoid.Coprod.inr
     | some i => Monoid.Coprod.inl.comp
         (Monoid.CoprodI.of (M := G) (i := i))
-
 
 def coprodToCoprodIOption {ι : Type u}
     (G : ι → Type v) (H : Type v) [∀ i, Group (G i)] [Group H] :

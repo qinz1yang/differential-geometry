@@ -3,8 +3,6 @@ import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ConformalSecondParti
 import DifferentialGeometry.Geometry.Metric.OrthogonalPlaneNormal
 import DifferentialGeometry.Geometry.Curvature.SectionalContraction
 
-
-
 noncomputable section
 
 open Set Function Bundle Manifold DifferentialGeometry Filter
@@ -19,16 +17,10 @@ open DifferentialGeometry.Geometry.Riemannian
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-
-
 def diskMapNormalPartial (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (U : ℂ → M) (z v w : ℂ) : TangentSpace 𝓘(ℝ, E) (U z) :=
   orthogonalPlaneNormal g (U z) (diskMapPartial U z 1) (diskMapPartial U z Complex.I)
     (diskMapCovariantPartial g U z v w)
-
-
-
-
 
 theorem diskMap_gauss_identity [T2Space M]
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {U : ℂ → M} {s : Set ℂ}
@@ -68,8 +60,6 @@ theorem diskMap_gauss_identity [T2Space M]
   field_simp
   ring
 
-
-
 theorem diskMap_curvature_density_le [T2Space M]
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {U : ℂ → M} {s : Set ℂ}
     (hs : IsOpen s) (hU : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ U s)
@@ -85,8 +75,6 @@ theorem diskMap_curvature_density_le [T2Space M]
       g.inner (U z) (diskMapNormalPartial g U z v w) (diskMapNormalPartial g U z v w) :=
     (g.toRiemannianMetric.toCore (U z)).re_inner_nonneg (diskMapNormalPartial g U z v w)
   exact sub_le_self _ (div_nonneg (add_nonneg (hnonneg 1 1) (hnonneg Complex.I 1)) ha.le)
-
-
 
 theorem DiskMapConformalAt.sectional_mul_coefficient [T2Space M]
     {g : SmoothRiemannianMetric 𝓘(ℝ, E) M} {U : ℂ → M} {z : ℂ}
@@ -104,8 +92,6 @@ theorem DiskMapConformalAt.sectional_mul_coefficient [T2Space M]
       diskMapConformalCoefficient g U z = _ / diskMapConformalCoefficient g U z
     field_simp
     ring
-
-
 
 theorem diskMap_curvature_density_le_sectional [T2Space M]
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {U : ℂ → M} {s : Set ℂ}

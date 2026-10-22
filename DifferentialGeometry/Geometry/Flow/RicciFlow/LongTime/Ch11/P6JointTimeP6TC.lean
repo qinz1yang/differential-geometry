@@ -1,24 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6LateTimeCoreP6TC
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6JointFinalP6CK
 
-/-!
-# 联合主形冻结合同的时间版孪生：`canonicalLateTimeCore_of_jointD_P6CK`（O-CH11-P6TIME G2b）
-
-R-C11-14 D-2 的 ch8 侧后果（G0 = (a)）：`canonicalLateCore_of_jointD_P6CK` 的反证在 `hgapJ` / `hrestP` 里针对的
-已是完整 Good（坏点谓词 `hsel = ¬HSCTC`；`hrestP` 的 `¬∃W` 支由 `exists_strictMono_interior_or_boundary_P6S`
-从 `hsel` 推出）。唯一的空间投影在 normalized-prefix 的坏点抽取，已由
-`canonicalLateTimeCore_of_normalized_prefix_P6TC`（G2a）去掉。
-* `canonicalLateTimeCore_of_jointWN_P6TC`（内部）：`canonicalLateCore_of_jointWN_P6CK` 原文照抄，结论换
-  `CanonicalLateTimeCore_P6X F ε C1 C2 Ctime`，最后一步 refine 换 G2a；
-* **`canonicalLateTimeCore_of_jointD_P6CK`**：**binder 与 `canonicalLateCore_of_jointD_P6CK` 逐字相同**
-  （`∃ c₀ Cb Rn ζ δ₀ m₀` 前缀、`epsW`、`C`、`hanti hcan hder Ctime₀ T₀ Qt`、`hgapJ`、`hrestP`），结论换时间版；
-  证明照抄，只把内部调用换成上一条。块状态随 jointD：`hgapJ` / `hrestP` 仍是显式 binder（PROVISIONAL）。
-* `example`：时间版 ⇒ 原冻结合同 `canonicalLateCore_of_jointD_P6CK` 的整个类型（经投影
-  `canonicalLateCore_of_timeCore_P6TC`），即 Lean 层面核对 binder 一致。
-陈述由 build-logs/scratch/O-CH11-P6TIME/mk_g2.py 从 `P6JointFinalP6CK.lean`（sha256 9b3a1f13e50521c6…）
-L296–738、L743–1179 逐字抽取 + 定点替换生成（文本核对：build-logs/scratch/O-CH11-P6TIME/check_binders.py）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -27,29 +9,27 @@ open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
 namespace ObservedHistory
 
-/-- **联合主形内部形的时间版（`_P6TC`）**：`canonicalLateCore_of_jointWN_P6CK` 照抄，结论换
-`CanonicalLateTimeCore_P6X`（不做空间投影）。供 `canonicalLateTimeCore_of_jointD_P6CK` 用。 -/
 theorem canonicalLateTimeCore_of_jointWN_P6TC :
     ∃ epsW : ℝ, 0 < epsW ∧ ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW →
     ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} → ε ≤ coneAccuracy →
     ∃ C : ℝ, 1 ≤ C ∧ ∀ {C1 C2 : ℝ} {Ctime : ℝ≥0}, C ≤ C1 → C ≤ C2 → C.toNNReal ≤ Ctime →
-      ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+      ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
         {q : CutoffParameters},
       AntitoneOn q.neckRadius (Ici 0) →
-      GC.LongTime.Ch11.HistoryCanonicalSupply_C11S F q.neckRadius ε C1 C2 →
-      GC.LongTime.Ch11.TimeDerivativeSupply_C11E F q.neckRadius Ctime →
+      DifferentialGeometry.RicciFlow.LongTime.HistoryCanonicalSupply_C11S F q.neckRadius ε C1 C2 →
+      DifferentialGeometry.RicciFlow.LongTime.TimeDerivativeSupply_C11E F q.neckRadius Ctime →
       ∀ (Ctime₀ : ℝ≥0) (T₀ Qt : ℕ → ℝ), Monotone T₀ → Monotone Qt →
       (hgapJN : ∀ A : ℝ, 1 < A → ∀ (ind : ℕ → ℕ),
         let Ho : ℕ → RetainedCoreHistory.{u} := fun k => F.tower.history (ind k)
@@ -57,7 +37,7 @@ theorem canonicalLateTimeCore_of_jointWN_P6TC :
           (pTo : ∀ k, ((Ho k).toHistory.stageAt (Tno k)).Carrier) (r : ℕ → ℝ)
           (hr : ∀ k, 0 < r k), (∀ k : ℕ, (k : ℝ) + 1 ≤ (Tno k : ℝ)) →
           (∀ k, 2 * r k ^ 2 < (Tno k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
           (∀ k, ENNReal.ofReal (A⁻¹ * r k ^ 3) ≤ ballVolume ((Ho k).toHistory.stageMetric
             ((Ho k).toHistory.activeStage (Tno k)) (Tno k)) (pTo k) (r k)) →
         let c : ℕ → ℝ := fun k => r k ^ 2
@@ -69,7 +49,7 @@ theorem canonicalLateTimeCore_of_jointWN_P6TC :
           (Ho k).castRescale_P6X (hc k) (Tno k) (pTo k)
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
           (∀ k, T₀ k ≤ c k * (aSeed k : ℝ)) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
@@ -253,7 +233,7 @@ theorem canonicalLateTimeCore_of_jointWN_P6TC :
           (pTo : ∀ k, ((Ho k).toHistory.stageAt (Tno k)).Carrier) (r : ℕ → ℝ)
           (hr : ∀ k, 0 < r k), (∀ k : ℕ, (k : ℝ) + 1 ≤ (Tno k : ℝ)) →
           (∀ k, 2 * r k ^ 2 < (Tno k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
           (∀ k, ENNReal.ofReal (A⁻¹ * r k ^ 3) ≤ ballVolume ((Ho k).toHistory.stageMetric
             ((Ho k).toHistory.activeStage (Tno k)) (Tno k)) (pTo k) (r k)) →
         let c : ℕ → ℝ := fun k => r k ^ 2
@@ -265,7 +245,7 @@ theorem canonicalLateTimeCore_of_jointWN_P6TC :
           (Ho k).castRescale_P6X (hc k) (Tno k) (pTo k)
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
           (∀ k, T₀ k ≤ c k * (aSeed k : ℝ)) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
@@ -306,7 +286,7 @@ theorem canonicalLateTimeCore_of_jointWN_P6TC :
           (∀ k, ¬ ∃ W : SpatialCanonicalWitness
             ((Kh k).stageMetric ((Kh k).activeStage (σ k)) (σ k))
             ε C1 C2 (y k), W.capTubeHasNeckChart ε)) → False) →
-      GC.LongTime.Ch11.CanonicalLateTimeCore_P6X F ε C1 C2 Ctime := by
+      DifferentialGeometry.RicciFlow.LongTime.CanonicalLateTimeCore_P6X F ε C1 C2 Ctime := by
   obtain ⟨epsW, hepsW, hB⟩ := false_of_selected_eventInterior_lateHI_cond_kappaOnly_notK_P6CK.{u}
   refine ⟨epsW, hepsW, fun ε hε hsmall' hεW hεX hεN hεcone => ?_⟩
   obtain ⟨C, hC, hB'⟩ := hB ε hε hsmall' hεW hεX hεN hεcone
@@ -318,7 +298,7 @@ theorem canonicalLateTimeCore_of_jointWN_P6TC :
             (pTo : ∀ k, ((Ho k).toHistory.stageAt (Tno k)).Carrier) (r : ℕ → ℝ)
             (hr : ∀ k, 0 < r k), (∀ k : ℕ, (k : ℝ) + 1 ≤ (Tno k : ℝ)) →
             (∀ k, 2 * r k ^ 2 < (Tno k : ℝ)) →
-            (∀ k, GC.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
+            (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
             (∀ k, ENNReal.ofReal (A⁻¹ * r k ^ 3) ≤ ballVolume ((Ho k).toHistory.stageMetric
               ((Ho k).toHistory.activeStage (Tno k)) (Tno k)) (pTo k) (r k)) →
           let c : ℕ → ℝ := fun k => r k ^ 2
@@ -330,7 +310,7 @@ theorem canonicalLateTimeCore_of_jointWN_P6TC :
             (Ho k).castRescale_P6X (hc k) (Tno k) (pTo k)
           ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
             (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-            (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+            (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
             (∀ k, T₀ k ≤ c k * (aSeed k : ℝ)) →
           ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
               ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
@@ -387,7 +367,6 @@ theorem canonicalLateTimeCore_of_jointWN_P6TC :
     obtain ⟨hHI', hcanK', hδF', hscaleK', hbirthA', hpinch', hslab'⟩ :=
       hK Ho c hc Ctime₀ Qs T₀g p pF recordsK a₀ recordsF
         ha₀ hHI hcanK hδF hscaleK hbirthA hslabK
-    -- κ-only C2：迟窗 pinching（`aP = 1`）⇐ G3 `hpin_rescale_P6X3`（年龄 `0 + v`）+ `1 ≤ aSeed ≤ σ − T/R`
     have hpinL : ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop,
         ∀ (v : Icc (0 : ℝ) (Kh n).horizon), v ≤ σ n → (σ n : ℝ) - T / R n ≤ v →
         ∀ x : ((Kh n).stageAt v).Carrier, ∃ a : ℝ, 1 ≤ a ∧
@@ -432,7 +411,7 @@ theorem canonicalLateTimeCore_of_jointWN_P6TC :
     · exact ht.trans_eq (congrArg (fun z => (1 - 1 / ((n : ℝ) + 2)) * z⁻¹)
         (((recordsK n i hi').static b).rescale_P6M_scale (c n) (hc n)))
   clear hB hB' hgap
-  refine GC.LongTime.Ch11.canonicalLateTimeCore_of_normalized_prefix_P6TC hanti hcan hder T₀ Qt
+  refine DifferentialGeometry.RicciFlow.LongTime.canonicalLateTimeCore_of_normalized_prefix_P6TC hanti hcan hder T₀ Qt
     ?_
   intro A hA ind Ho Tno pTo r hr hlate htime hsmallo hvolo c hc K Kh Tn pT aSeed haT hclock h1
     hsm hT₀l seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hroomT hradii
@@ -448,9 +427,9 @@ theorem canonicalLateTimeCore_of_jointWN_P6TC :
     intro φ hφ hcls
     have hφt := hφ.tendsto_atTop
     have hlate' : ∀ k : ℕ, (k : ℝ) + 1 ≤ (Tno (φ k) : ℝ) := fun k =>
-      (GC.LongTime.Ch11.natCast_succ_le_of_strictMono_P6X hφ k).trans (hlate (φ k))
+      (DifferentialGeometry.RicciFlow.LongTime.natCast_succ_le_of_strictMono_P6X hφ k).trans (hlate (φ k))
     have hRr' : ∀ k : ℕ, (k : ℝ) + 1 ≤ R (φ k) := fun k =>
-      (GC.LongTime.Ch11.natCast_succ_le_of_strictMono_P6X hφ k).trans (hRr (φ k))
+      (DifferentialGeometry.RicciFlow.LongTime.natCast_succ_le_of_strictMono_P6X hφ k).trans (hRr (φ k))
     have hT₀l' : ∀ k, T₀ k ≤ c (φ k) * (aSeed (φ k) : ℝ) := fun k =>
       (hT₀m (hφ.id_le k)).trans (hT₀l (φ k))
     have hQR' : ∀ k, Qt k < R (φ k) := fun k => (hQm (hφ.id_le k)).trans_lt (hQR (φ k))
@@ -487,8 +466,6 @@ theorem canonicalLateTimeCore_of_jointWN_P6TC :
   · exact key ψ hψ (Or.inr (Or.inl hfin))
   · exact key ψ hψ (Or.inr (Or.inr hbd))
 
-/-- **联合主形冻结合同的时间版（binder 与 `canonicalLateCore_of_jointD_P6CK` 逐字相同）**：结论
-`CanonicalLateTimeCore_P6X F ε C1 C2 Ctime`。 -/
 theorem canonicalLateTimeCore_of_jointD_P6CK :
     ∃ c₀ : ℝ, 0 < c₀ ∧ ∃ (Cb Rn ζ δ₀ : ℝ≥0 → ℕ → ℝ) (m₀ : ℝ≥0 → ℕ → ℕ),
     (∀ (C : ℝ≥0) (n : ℕ), 0 < Cb C n ∧ Cb C n ≤ 1 / ((n : ℝ) + 1) ^ 2) ∧
@@ -498,11 +475,11 @@ theorem canonicalLateTimeCore_of_jointD_P6CK :
     ∃ epsW : ℝ, 0 < epsW ∧ ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW →
     ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} → ε ≤ coneAccuracy →
     ∃ C : ℝ, 1 ≤ C ∧ ∀ {C1 C2 : ℝ} {Ctime : ℝ≥0}, C ≤ C1 → C ≤ C2 → C.toNNReal ≤ Ctime →
-      ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+      ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
         {q : CutoffParameters},
       AntitoneOn q.neckRadius (Ici 0) →
-      GC.LongTime.Ch11.HistoryCanonicalSupply_C11S F q.neckRadius ε C1 C2 →
-      GC.LongTime.Ch11.TimeDerivativeSupply_C11E F q.neckRadius Ctime →
+      DifferentialGeometry.RicciFlow.LongTime.HistoryCanonicalSupply_C11S F q.neckRadius ε C1 C2 →
+      DifferentialGeometry.RicciFlow.LongTime.TimeDerivativeSupply_C11E F q.neckRadius Ctime →
       ∀ (Ctime₀ : ℝ≥0) (T₀ Qt : ℕ → ℝ), Monotone T₀ → Monotone Qt →
       (hgapJ : ∀ A : ℝ, 1 < A → ∀ (ind : ℕ → ℕ),
         let Ho : ℕ → RetainedCoreHistory.{u} := fun k => F.tower.history (ind k)
@@ -510,7 +487,7 @@ theorem canonicalLateTimeCore_of_jointD_P6CK :
           (pTo : ∀ k, ((Ho k).toHistory.stageAt (Tno k)).Carrier) (r : ℕ → ℝ)
           (hr : ∀ k, 0 < r k), (∀ k : ℕ, (k : ℝ) + 1 ≤ (Tno k : ℝ)) →
           (∀ k, 2 * r k ^ 2 < (Tno k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
           (∀ k, ENNReal.ofReal (A⁻¹ * r k ^ 3) ≤ ballVolume ((Ho k).toHistory.stageMetric
             ((Ho k).toHistory.activeStage (Tno k)) (Tno k)) (pTo k) (r k)) →
         let c : ℕ → ℝ := fun k => r k ^ 2
@@ -522,7 +499,7 @@ theorem canonicalLateTimeCore_of_jointD_P6CK :
           (Ho k).castRescale_P6X (hc k) (Tno k) (pTo k)
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
           (∀ k, T₀ k ≤ c k * (aSeed k : ℝ)) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
@@ -693,7 +670,7 @@ theorem canonicalLateTimeCore_of_jointD_P6CK :
           (pTo : ∀ k, ((Ho k).toHistory.stageAt (Tno k)).Carrier) (r : ℕ → ℝ)
           (hr : ∀ k, 0 < r k), (∀ k : ℕ, (k : ℝ) + 1 ≤ (Tno k : ℝ)) →
           (∀ k, 2 * r k ^ 2 < (Tno k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
           (∀ k, ENNReal.ofReal (A⁻¹ * r k ^ 3) ≤ ballVolume ((Ho k).toHistory.stageMetric
             ((Ho k).toHistory.activeStage (Tno k)) (Tno k)) (pTo k) (r k)) →
         let c : ℕ → ℝ := fun k => r k ^ 2
@@ -705,7 +682,7 @@ theorem canonicalLateTimeCore_of_jointD_P6CK :
           (Ho k).castRescale_P6X (hc k) (Tno k) (pTo k)
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
           (∀ k, T₀ k ≤ c k * (aSeed k : ℝ)) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
@@ -746,7 +723,7 @@ theorem canonicalLateTimeCore_of_jointD_P6CK :
           (∀ k, ¬ ∃ W : SpatialCanonicalWitness
             ((Kh k).stageMetric ((Kh k).activeStage (σ k)) (σ k))
             ε C1 C2 (y k), W.capTubeHasNeckChart ε)) → False) →
-      GC.LongTime.Ch11.CanonicalLateTimeCore_P6X F ε C1 C2 Ctime := by
+      DifferentialGeometry.RicciFlow.LongTime.CanonicalLateTimeCore_P6X F ε C1 C2 Ctime := by
   obtain ⟨c₀, hc₀, hall⟩ := hnotK_of_diagonal_cws_P6SN.{u}
   choose Cb Rn ζ δ₀ m₀ hCb hζ hδ₀ hRn hm₀ hdiag using hall
   refine ⟨c₀, hc₀, Cb, Rn, ζ, δ₀, m₀, hCb, hζ, hδ₀, hRn, hm₀, ?_⟩
@@ -928,18 +905,6 @@ theorem canonicalLateTimeCore_of_jointD_P6CK :
   refine hnotKo n ⟨i, hi, hl, A', b, x, hA', hx, ?_⟩
   exact time_conv_P6CK (hc n) ((recordsK n i ((hT₀g_ge n).trans hi)).static b).neck.scale_pos ht
 
-/-- 时间版 ⇒ 原冻结合同（整个类型；`hgapJ` / `hrestP` 原样传入，故 binder 在 Lean 层逐一定义等同）。 -/
-example : type_of% @canonicalLateCore_of_jointD_P6CK.{u} := by
-  obtain ⟨c₀, hc₀, Cb, Rn, ζ, δ₀, m₀, h1, h2, h3, h4, h5, epsW, hepsW, hB⟩ :=
-    canonicalLateTimeCore_of_jointD_P6CK.{u}
-  refine ⟨c₀, hc₀, Cb, Rn, ζ, δ₀, m₀, h1, h2, h3, h4, h5, epsW, hepsW,
-    fun ε hε a b c d e => ?_⟩
-  obtain ⟨C, hC, hB'⟩ := hB ε hε a b c d e
-  refine ⟨C, hC, fun {C1 C2 Ctime} hC1 hC2 hCt => ?_⟩
-  intro P g F q hanti hcan hder Ctime₀ T₀ Qt hT hQ hgap hrest
-  exact GC.LongTime.Ch11.canonicalLateCore_of_timeCore_P6TC
-    (hB' hC1 hC2 hCt hanti hcan hder Ctime₀ T₀ Qt hT hQ hgap hrest)
-
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

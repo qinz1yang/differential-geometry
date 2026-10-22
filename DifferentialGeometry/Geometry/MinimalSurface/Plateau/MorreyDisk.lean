@@ -3,13 +3,6 @@ import DifferentialGeometry.Topology.LoopSpace.WeaklyMonotone
 import DifferentialGeometry.Geometry.Measure.Area.SpanningCompetitors
 import DifferentialGeometry.Analysis.Integration.Measure.UniformIntegrability
 
-
-
-
-
-
-
-
 noncomputable section
 
 open Bundle Manifold DifferentialGeometry MeasureTheory Set ContinuousMap
@@ -21,24 +14,14 @@ namespace DifferentialGeometry.Geometry
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-
-
-
 structure IsSmoothEmbeddedLoop (γ : freeLoop M) : Prop where
   smooth : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, E) ∞ (fun t : ℝ => γ (t : loopCircle))
   embedding : Topology.IsEmbedding γ
   immersed : ∀ t : ℝ,
     mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) (fun s : ℝ => γ (s : loopCircle)) t 1 ≠ 0
 
-
-
 def DiskWeakJordanTrace (γ : freeLoop M) (u : C(closedDisk, M)) : Prop :=
   ∃ σ : C(loopCircle, loopCircle), IsWeaklyMonotoneOnce σ ∧ diskTrace u = γ.comp σ
-
-
-
-
-
 
 structure IsMorreyDisk (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (γ : freeLoop M) (u : C(closedDisk, M)) : Prop where
@@ -53,8 +36,6 @@ structure IsMorreyDisk (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
         riemannianDiskArea g u ≤ riemannianDiskArea g v
   minimizesSmooth : ∀ v : C(closedDisk, M), DiskSmoothUpToBoundary (E := E) v → diskTrace v = γ →
     riemannianDiskArea g u ≤ riemannianDiskArea g v
-
-
 
 theorem IsMorreyDisk.integrableArea {g : SmoothRiemannianMetric 𝓘(ℝ, E) M}
     {γ : freeLoop M} {u : C(closedDisk, M)} (h : IsMorreyDisk g γ u) :

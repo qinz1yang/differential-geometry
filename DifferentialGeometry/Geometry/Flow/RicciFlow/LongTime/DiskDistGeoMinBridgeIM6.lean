@@ -2,24 +2,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DiskConformalLength
 import DifferentialGeometry.Geometry.MinimalSurface.Variation.DiskMetricVariation
 import DifferentialGeometry.Geometry.Metric.Family.Stationary
 
-/-!
-# `d_q` ↔ O-W-GEO-MIN 的实值 d-接口（O-W-IMS06 G4，c3 收缩准备，后缀 `_IM6`）
-
-O-W-GEO-MIN G1 `exists_minimizing_path_to_sphere_GM` 以实值 `d : ℂ → ℝ`、`ContinuousOn d Ω`、
-`hseg : segment ℝ x y ⊆ Ω → d y ≤ d x + ∫ t in 0..1, √(lam (x + t•(y−x))) * ‖y − x‖`、`d p = 0`、
-`IsCompact {z | z ∈ Ω ∧ d z ≤ r}` 进入（其 DELIVERIES 块注明 "toReal 桥接留给 IMS05′ 组装"）。
-本文件对 `d := (diskEDist_NK g q z₀ ·).toReal`、`Ω = ball 0 1`、`lam = diskConformalFactor_IM6 g q`
-给出全部桥接：
-
-* `contDiffOn_diskConformalFactor_IM6`：`lam` 在开盘上 `C^∞`（`contDiffOn_metricFamilyDiskPairing`
-  对常值族）；`diskConformalFactor_pos_IM6`：`mfderiv` 单射处 `lam > 0`（K16b）。
-* `diskEDist_ne_top_IM6`、`continuousOn_diskEDist_toReal_IM6`：开盘内有限、`toReal` 连续
-  （S-W-NECK 的局部 Lipschitz 界 `exists_diskEDist_le_NK`）。
-* `diskEDist_toReal_le_add_IM6`：实值 `hseg`（G1 的 `ℝ≥0∞` 形 + `ofReal_integral_eq_lintegral_ofReal`）。
-* `ims05_radius_bound_of_realDist_IM6`：GEO-MIN 实值形的 IMS05′（显式前提 `hGM`，O-W-GEO-MIN G3 +
-  S-W-EIG + S-W-STAB 合成）⇒ S-W-NECK G4 的 `hIMS05`（`σ` 版）。
--/
-
 set_option autoImplicit false
 noncomputable section
 open Set MeasureTheory Filter Manifold
@@ -27,12 +9,11 @@ open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Top
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff ENNReal NNReal Topology
 
-namespace GC.LongTime
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-/-- `lam = g(∂₁U, ∂₁U)` 在开盘上光滑。 -/
 theorem contDiffOn_diskConformalFactor_IM6 [FiniteDimensional ℝ E]
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {q : C(closedDisk, M)}
     (hq : DiskSmoothInterior (E := E) q) :
@@ -49,7 +30,6 @@ theorem contDiffOn_diskConformalFactor_IM6 [FiniteDimensional ℝ E]
   refine h2.congr fun z _ => ?_
   rfl
 
-/-- `mfderiv` 单射处共形因子为正。 -/
 theorem diskConformalFactor_pos_IM6 (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {q : C(closedDisk, M)} {z : ℂ}
     (hinj : Function.Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (diskExtension q) z)) :
@@ -57,7 +37,6 @@ theorem diskConformalFactor_pos_IM6 (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
   refine g.pos _ _ fun h => (one_ne_zero : (1 : ℂ) ≠ 0) (hinj ?_)
   exact h.trans (map_zero (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (diskExtension q) z)).symm
 
-/-- 开盘内两点的 `d_q` 有限（线段在 `closedBall 0 (max ‖z₀‖ ‖z‖) ⊆ ball 0 1` 内）。 -/
 theorem diskEDist_ne_top_IM6 (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {q : C(closedDisk, M)}
     (hq : DiskSmoothInterior (E := E) q) {z₀ z : ℂ} (h₀ : z₀ ∈ Metric.ball (0 : ℂ) 1)
     (hz : z ∈ Metric.ball (0 : ℂ) 1) : diskEDist_NK g q z₀ z ≠ ⊤ := by
@@ -67,7 +46,6 @@ theorem diskEDist_ne_top_IM6 (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {q : C(
     (hC z₀ (mem_closedBall_zero_iff.mpr (le_max_left _ _)) z
       (mem_closedBall_zero_iff.mpr (le_max_right _ _)))
 
-/-- 局部 Lipschitz：`closedBall z ρ ⊆ ball 0 1` 内 `|d p − d z| ≤ C ‖p − z‖`（`d = toReal ∘ d_q z₀`）。 -/
 theorem exists_abs_toReal_sub_le_IM6 (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {q : C(closedDisk, M)} (hq : DiskSmoothInterior (E := E) q) {z₀ z : ℂ}
     (h₀ : z₀ ∈ Metric.ball (0 : ℂ) 1) {ρ : ℝ} (hρ : 0 ≤ ρ)
@@ -96,7 +74,6 @@ theorem exists_abs_toReal_sub_le_IM6 (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
   rw [abs_le]
   constructor <;> linarith
 
-/-- `d = toReal ∘ d_q z₀` 在开盘上连续。 -/
 theorem continuousOn_diskEDist_toReal_IM6 (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {q : C(closedDisk, M)} (hq : DiskSmoothInterior (E := E) q) {z₀ : ℂ}
     (h₀ : z₀ ∈ Metric.ball (0 : ℂ) 1) :
@@ -121,8 +98,6 @@ theorem continuousOn_diskEDist_toReal_IM6 (g : SmoothRiemannianMetric 𝓘(ℝ, 
     _ < (C + 1) * (η / (C + 1)) := mul_lt_mul_of_pos_left hp2 (by linarith)
     _ = η := by field_simp
 
-/-- 实值 `hseg`（O-W-GEO-MIN 的 d-接口逐字）：`segment ℝ x y ⊆ ball` ⇒
-`d y ≤ d x + ∫ t in 0..1, √(lam (x + t•(y−x))) * ‖y − x‖`。 -/
 theorem diskEDist_toReal_le_add_IM6 [FiniteDimensional ℝ E]
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {q : C(closedDisk, M)}
     (hq : DiskSmoothInterior (E := E) q)
@@ -160,9 +135,6 @@ theorem diskEDist_toReal_le_add_IM6 [FiniteDimensional ℝ E]
   have h' := ENNReal.toReal_mono (ENNReal.add_ne_top.mpr ⟨hfx, ENNReal.ofReal_ne_top⟩) hle
   rwa [ENNReal.toReal_add hfx ENNReal.ofReal_ne_top, ENNReal.toReal_ofReal hIn] at h'
 
-/-- **c3 的 GEO-MIN 实值形**：`hGM`（O-W-GEO-MIN 的 d-接口逐字：`d z₀ = 0`、`ContinuousOn d Ω`、
-`hseg`、`{z ∈ Ω | d z ≤ r}` 紧、球上邻域 `R ≥ σ` ⇒ `r ≤ 2π√(2/(3σ))`；`Ω = ball 0 1`）⇒
-S-W-NECK G4 的 `hIMS05`（`σ` 版，`d_q = diskEDist_NK g q z₀`）。`d := toReal ∘ d_q z₀`。 -/
 theorem ims05_radius_bound_of_realDist_IM6 [FiniteDimensional ℝ E]
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {q : C(closedDisk, M)}
     (hq : DiskSmoothInterior (E := E) q)
@@ -198,4 +170,4 @@ theorem ims05_radius_bound_of_realDist_IM6 [FiniteDimensional ℝ E]
   rw [diskEDist_self_NK g q h₀]
   rfl
 
-end GC.LongTime
+end DifferentialGeometry.RicciFlow.LongTime

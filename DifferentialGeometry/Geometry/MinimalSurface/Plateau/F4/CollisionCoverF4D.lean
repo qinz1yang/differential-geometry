@@ -1,25 +1,5 @@
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.F4.OutputF4D
 
-/-!
-# O-MY-F4D G1：平面路线 (i)——collar + 紧性 ⇒ 碰撞集紧且被有限个 nodal chart 覆盖（`_F4D`）
-
-* `collisionSet_subset_closedBall_F4D` / `collision_set_compact_F4D`：S4 `collar`（`μ < 1`）⇒ 源碰撞集落在
-  `closedBall 0 μ`，其闭包紧、远离 `∂D`（`⊆ ball 0 1`）。只用 `ext` 的第一分量 `F = f` on `D̄`。
-* `uniform_sep_of_locallyInjOn_F4D`：逐点局部单射 + 紧 ⇒ 一致分离 `hsep`（Lebesgue number）。
-* `isCompact_collisionPairs_F4D` / `isClosed_collisionSet_F4D` / `isCompact_collisionSet_F4D`：
-  `F` 在 `D̄` 上连续 + 一致分离 ⇒ 碰撞对集 `Σ_F`（`collisionPairs_F4D`）紧，碰撞集闭、紧。
-* `locallyInjOn_of_closedDisk_immersion_F4D`：S4 `ext` + `rank`（闭盘 immersion）⇒ 逐点局部单射
-  （chart 里严格可微 + 单射导数的 antilipschitz 估计 `locallyInjOn_of_hasStrictFDerivAt_F4D`）。
-* **`collisionPairs_compact_F4D`（D-R-AN1-1 精确形）**：`ext` + `rank` + `collar` ⇒ `Σ_F` 紧、
-  避开对角线、两投影 `⊆ closedBall 0 μ`（`μ < 1`）；局部单射版 `collisionPairs_compact_of_locallyInjOn_F4D`。
-* `fiber_finite_F4D`：同一 `hsep` ⇒ 每个纤维 `F⁻¹(F z) ∩ D̄` 有限（多 partner 情形的有限性，D-R-MY4-12）。
-* `exists_finite_nodal_cover_F4D`：紧 `K ⊆ collisionSet`、`collisionSet ⊆ D°` + S8 pairwise nodal
-  （S-MY-F4A G4 的输出形 `∀ z w ∈ D°, z ≠ w → F z = F w → IsCollisionNodal_FIX2 F z w`）⇒ 有限个
-  碰撞对 `(zᵢ, wᵢ)` 与 chart 半径 `ρᵢ`（`IsCollisionNodalAt_F4D`）使 `K ⊆ ⋃ ball zᵢ ρᵢ`。
-* consumer `IsPreparedSheetComplex_FIX2.collisionSet_nodal_cover_F4D`：24 字段 prepared 数据（无额外前提）⇒
-  整个碰撞集紧、`⊆ D°`、有限 nodal cover。
--/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -32,13 +12,10 @@ namespace DifferentialGeometry.Geometry
 
 universe u
 
-/-! ## (a) collar ⇒ 碰撞集闭包紧、远离 `∂D` -/
-
 section Collar
 
 variable {M : Type u}
 
-/-- collar（`μ` 外 `f` 单射）⇒ 源碰撞集 `⊆ closedBall 0 μ`。 -/
 theorem collisionSet_subset_closedBall_F4D {f : closedDisk → M} {F : ℂ → M}
     (hF : ∀ z : closedDisk, F z = f z) {μ : ℝ}
     (hμ : ∀ z w : closedDisk, μ < ‖(z : ℂ)‖ → f z = f w → z = w) :
@@ -56,8 +33,6 @@ section Ext
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace E M]
 
-/-- **(a) `collision_set_compact_F4D`**：S4 的 `ext` + `collar` ⇒ 存在 `μ < 1`，源碰撞集的闭包紧、
-`⊆ closedBall 0 μ`（因而 `⊆ D°`，远离 `∂D`）。 -/
 theorem collision_set_compact_F4D {f : C(closedDisk, M)} {F : ℂ → M}
     (hext : SmoothDiskExtension (E := E) f F)
     (hcollar : ∃ μ : ℝ, μ < 1 ∧ ∀ z w : closedDisk, μ < ‖(z : ℂ)‖ → f z = f w → z = w) :
@@ -71,7 +46,6 @@ theorem collision_set_compact_F4D {f : C(closedDisk, M)} {F : ℂ → M}
   exact ⟨μ, hμ1, (isCompact_closedBall 0 μ).of_isClosed_subset isClosed_closure hsub, hsub,
     hsub.trans (Metric.closedBall_subset_ball hμ1)⟩
 
-/-- 推论：碰撞集本身 `⊆ D°`（S8 的 `z, w ∈ ball 0 1` 前件对每个碰撞对成立）。 -/
 theorem collisionSet_subset_ball_F4D {f : C(closedDisk, M)} {F : ℂ → M}
     (hext : SmoothDiskExtension (E := E) f F)
     (hcollar : ∃ μ : ℝ, μ < 1 ∧ ∀ z w : closedDisk, μ < ‖(z : ℂ)‖ → f z = f w → z = w) :
@@ -81,11 +55,8 @@ theorem collisionSet_subset_ball_F4D {f : C(closedDisk, M)} {F : ℂ → M}
 
 end Ext
 
-/-! ## (a′) 一致分离 ⇒ 碰撞集闭、紧，纤维有限 -/
-
 section Separation
 
-/-- 碰撞对集 `Σ_F = {(z, w) | z, w ∈ D̄, z ≠ w, F z = F w}`（D-R-AN1-1 的 `Σ_f`）。 -/
 def collisionPairs_F4D {M : Type u} (F : ℂ → M) : Set (ℂ × ℂ) :=
   {p | p.1 ∈ Metric.closedBall (0 : ℂ) 1 ∧ p.2 ∈ Metric.closedBall (0 : ℂ) 1 ∧ p.1 ≠ p.2 ∧
     F p.1 = F p.2}
@@ -93,9 +64,6 @@ def collisionPairs_F4D {M : Type u} (F : ℂ → M) : Set (ℂ × ℂ) :=
 variable {M : Type u} [TopologicalSpace M]
 
 omit [TopologicalSpace M] in
-/-- 局部单射 ⇒ 一致分离（Lebesgue number）：紧 `K` 上每点有邻域使 `F` 单射 ⇒ 存在 `δ > 0`，
-`K` 中距离 `< δ` 的两点若同像则相等。闭盘 immersion 的逐点局部单射见下文
-`locallyInjOn_of_closedDisk_immersion_F4D`。 -/
 theorem uniform_sep_of_locallyInjOn_F4D {F : ℂ → M} {K : Set ℂ} (hK : IsCompact K)
     (hloc : ∀ z ∈ K, ∃ U ∈ 𝓝 z, InjOn F U) :
     ∃ δ > 0, ∀ z ∈ K, ∀ w ∈ K, dist z w < δ → F z = F w → z = w := by
@@ -110,7 +78,6 @@ theorem uniform_sep_of_locallyInjOn_F4D {F : ℂ → M} {K : Set ℂ} (hK : IsCo
   exact hinj i i.2 hzU hwU hF
 
 omit [TopologicalSpace M] in
-/-- `Σ_F` 的第一投影 = 源碰撞集。 -/
 theorem fst_image_collisionPairs_F4D {F : ℂ → M} :
     Prod.fst '' collisionPairs_F4D F = collisionSet_F4D F := by
   ext z
@@ -121,7 +88,6 @@ theorem fst_image_collisionPairs_F4D {F : ℂ → M} :
     exact ⟨(z, w), ⟨hz, hw, Ne.symm hwz, hF.symm⟩, rfl⟩
 
 omit [TopologicalSpace M] in
-/-- `Σ_F` 的第二投影 = 源碰撞集（对称）。 -/
 theorem snd_image_collisionPairs_F4D {F : ℂ → M} :
     Prod.snd '' collisionPairs_F4D F = collisionSet_F4D F := by
   ext w
@@ -131,8 +97,6 @@ theorem snd_image_collisionPairs_F4D {F : ℂ → M} :
   · rintro ⟨hw, z, hz, hzw, hF⟩
     exact ⟨(z, w), ⟨hz, hw, hzw, hF⟩, rfl⟩
 
-/-- 一致分离 + `D̄` 上连续 + `T2` ⇒ 碰撞对集 `Σ_F` 紧：它等于闭集
-`{(z, w) ∈ D̄ × D̄ | δ ≤ dist z w ∧ F z = F w}`。 -/
 theorem isCompact_collisionPairs_F4D [T2Space M] {F : ℂ → M}
     (hFc : ContinuousOn F (Metric.closedBall (0 : ℂ) 1)) {δ : ℝ} (hδ : 0 < δ)
     (hsep : ∀ z ∈ Metric.closedBall (0 : ℂ) 1, ∀ w ∈ Metric.closedBall (0 : ℂ) 1,
@@ -168,7 +132,6 @@ theorem isCompact_collisionPairs_F4D [T2Space M] {F : ℂ → M}
   exact ((isCompact_closedBall (0 : ℂ) 1).prod (isCompact_closedBall (0 : ℂ) 1)).of_isClosed_subset
     hclosed fun p hp => hp.1.1
 
-/-- 一致分离 + `D̄` 上连续 + `T2` ⇒ 源碰撞集闭（`Σ_F` 紧集的第一投影）。 -/
 theorem isClosed_collisionSet_F4D [T2Space M] {F : ℂ → M}
     (hFc : ContinuousOn F (Metric.closedBall (0 : ℂ) 1)) {δ : ℝ} (hδ : 0 < δ)
     (hsep : ∀ z ∈ Metric.closedBall (0 : ℂ) 1, ∀ w ∈ Metric.closedBall (0 : ℂ) 1,
@@ -177,7 +140,6 @@ theorem isClosed_collisionSet_F4D [T2Space M] {F : ℂ → M}
   rw [← fst_image_collisionPairs_F4D]
   exact ((isCompact_collisionPairs_F4D hFc hδ hsep).image continuous_fst).isClosed
 
-/-- 一致分离 ⇒ 源碰撞集紧。 -/
 theorem isCompact_collisionSet_F4D [T2Space M] {F : ℂ → M}
     (hFc : ContinuousOn F (Metric.closedBall (0 : ℂ) 1)) {δ : ℝ} (hδ : 0 < δ)
     (hsep : ∀ z ∈ Metric.closedBall (0 : ℂ) 1, ∀ w ∈ Metric.closedBall (0 : ℂ) 1,
@@ -187,7 +149,6 @@ theorem isCompact_collisionSet_F4D [T2Space M] {F : ℂ → M}
     fun _ hz => hz.1
 
 omit [TopologicalSpace M] in
-/-- 一致分离 ⇒ 每个纤维 `{w ∈ D̄ | F w = F z}` 有限（`δ/2`-球有限覆盖，每个球至多一个纤维点）。 -/
 theorem fiber_finite_F4D {F : ℂ → M} {δ : ℝ} (hδ : 0 < δ)
     (hsep : ∀ z ∈ Metric.closedBall (0 : ℂ) 1, ∀ w ∈ Metric.closedBall (0 : ℂ) 1,
       dist z w < δ → F z = F w → z = w) (z : ℂ) :
@@ -213,11 +174,8 @@ theorem fiber_finite_F4D {F : ℂ → M} {δ : ℝ} (hδ : 0 < δ)
 
 end Separation
 
-/-! ## (a″) 闭盘 immersion ⇒ 逐点局部单射（chart 里的反函数定理估计） -/
-
 section Immersion
 
-/-- 导数单射的严格可微映射 `ℂ → V` 局部单射：antilipschitz 常数 `K` 与逼近常数 `(2K)⁻¹` 比较。 -/
 theorem locallyInjOn_of_hasStrictFDerivAt_F4D {V : Type*} [NormedAddCommGroup V]
     [NormedSpace ℝ V] {g : ℂ → V} {L : ℂ →L[ℝ] V} {z : ℂ}
     (hg : HasStrictFDerivAt g L z) (hL : Function.Injective L) : ∃ U ∈ 𝓝 z, InjOn g U := by
@@ -243,8 +201,6 @@ theorem locallyInjOn_of_hasStrictFDerivAt_F4D {V : Type*} [NormedAddCommGroup V]
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace E M]
 
-/-- **`locallyInjOn_of_closedDisk_immersion_F4D`**：S4 `ext` + `rank`（闭盘 immersion）⇒ 闭盘上每点有邻域使
-`F` 单射（在 `F z` 的 chart 里 `e ∘ F` 严格可微、导数 = `mfderiv` 单射）。 -/
 theorem locallyInjOn_of_closedDisk_immersion_F4D {f : C(closedDisk, M)} {F : ℂ → M}
     (hext : SmoothDiskExtension (E := E) f F)
     (hrank : ∀ z ∈ Metric.closedBall (0 : ℂ) 1,
@@ -274,16 +230,11 @@ theorem locallyInjOn_of_closedDisk_immersion_F4D {f : C(closedDisk, M)} {F : ℂ
 
 end Immersion
 
-/-! ## (b) 有限 nodal cover -/
-
 section Cover
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace E M]
 
-/-- **(b) `exists_finite_nodal_cover_F4D`**：紧 `K ⊆ collisionSet`、`collisionSet ⊆ D°`，
-S8 pairwise nodal（S-MY-F4A 输出形，显式前提）⇒ 有限个碰撞对 `p = (z, w)`（`z ∈ K`、`w` 也是碰撞点）及半径 `ρ p`，
-每个满足 `IsCollisionNodalAt_F4D F z w (ρ p)`，且 `K ⊆ ⋃ₚ ball z (ρ p)`。 -/
 theorem exists_finite_nodal_cover_F4D {F : ℂ → M} {K : Set ℂ} (hK : IsCompact K)
     (hKC : K ⊆ collisionSet_F4D F) (hCb : collisionSet_F4D F ⊆ Metric.ball (0 : ℂ) 1)
     (hnodal : ∀ z ∈ Metric.ball (0 : ℂ) 1, ∀ w ∈ Metric.ball (0 : ℂ) 1, z ≠ w → F z = F w →
@@ -313,15 +264,11 @@ theorem exists_finite_nodal_cover_F4D {F : ℂ → M} {K : Set ℂ} (hK : IsComp
 
 end Cover
 
-/-! ## consumer：prepared 数据 + 一致分离 ⇒ 整个碰撞集的有限 nodal cover -/
-
 section Consumer
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace E M]
 
-/-- 局部单射版：S4 `ext` + `collar` + 闭盘逐点局部单射 ⇒ 碰撞对集 `Σ_F` 紧、避开对角线
-（`δ ≤ dist z w`）、两个投影都 `⊆ closedBall 0 μ`（`μ < 1`）。 -/
 theorem collisionPairs_compact_of_locallyInjOn_F4D [T2Space M] {f : C(closedDisk, M)} {F : ℂ → M}
     (hext : SmoothDiskExtension (E := E) f F)
     (hcollar : ∃ μ : ℝ, μ < 1 ∧ ∀ z w : closedDisk, μ < ‖(z : ℂ)‖ → f z = f w → z = w)
@@ -344,8 +291,6 @@ theorem collisionPairs_compact_of_locallyInjOn_F4D [T2Space M] {f : C(closedDisk
   · rw [snd_image_collisionPairs_F4D]
     exact hsub
 
-/-- **D-R-AN1-1 精确形（G1(a)）**：S4 `ext` + `collar` + **闭盘 immersion**（`rank`）⇒ 碰撞对集 `Σ_F` 紧、
-避开对角线（`δ ≤ dist z w`）、两个投影都 `⊆ closedBall 0 μ`（`μ < 1`，即 `D̄_μ ⋐ D`）。 -/
 theorem collisionPairs_compact_F4D [T2Space M] {f : C(closedDisk, M)} {F : ℂ → M}
     (hext : SmoothDiskExtension (E := E) f F)
     (hrank : ∀ z ∈ Metric.closedBall (0 : ℂ) 1,
@@ -358,8 +303,6 @@ theorem collisionPairs_compact_F4D [T2Space M] {f : C(closedDisk, M)} {F : ℂ �
   collisionPairs_compact_of_locallyInjOn_F4D hext hcollar
     (locallyInjOn_of_closedDisk_immersion_F4D hext hrank)
 
-/-- consumer：24 字段 prepared（S4 `ext`/`rank`/`collar` + S8 `nodal`）⇒ 碰撞集紧、`⊆ D°`、
-被有限个 nodal chart 覆盖（无额外前提）。 -/
 theorem IsPreparedSheetComplex_FIX2.collisionSet_nodal_cover_F4D [T2Space M]
     {f : C(closedDisk, M)} {F : ℂ → M} {T : _root_.Geometry.SimplicialComplex ℝ ℂ} {α : ℂ → ℂ}
     {N : ℕ} {A : _root_.Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin N))}

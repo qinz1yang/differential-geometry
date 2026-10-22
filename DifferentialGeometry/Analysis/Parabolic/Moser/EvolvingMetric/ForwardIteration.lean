@@ -2,7 +2,6 @@ import DifferentialGeometry.Analysis.Parabolic.Moser.EvolvingMetric.ReverseHolde
 import DifferentialGeometry.Analysis.Parabolic.Moser.FixedMetric.ForwardIteration
 import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.CompactVolumeEquivalence
 
-
 set_option autoImplicit false
 
 noncomputable section

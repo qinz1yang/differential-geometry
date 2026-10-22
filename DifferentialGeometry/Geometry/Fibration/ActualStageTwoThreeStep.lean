@@ -1,33 +1,13 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageOneStep
 import DifferentialGeometry.Geometry.Fibration.ActualStageCutoffs
 
-/-!
-# GAF02's second and third stage steps on the actual data
-
-Blueprint `master207B.tex`, GAF02 (B:5797), stages two and three: `Ψ₂ = adjustmentMap Q₂ P₂ ψ₂`
-after a map `f` (the stage-one output) with CFS23's edge cutoff `ψ₂ = gafStageTwoCutoff`, and
-`Ψ₃ = adjustmentMap Q₃ P₃ ψ₃` with CFS22's slim cutoff `ψ₃ = gafStageThreeCutoff`. The preceding
-map carries GAF01's prior errors (`‖f − 𝓔⁰‖ ≤ Eρ`, `‖df − d𝓔⁰‖ ≤ H₀√g`, `E ≤ 3Σ/10`,
-`E ≤ 4κ/5`) and CFS31's zero-marker input (ZM) for the stage's family — exactly the inputs of
-`gaf02_stageTwo_cutoff` / `gaf02_stageThree_cutoff`; the assembly proves (ZM) at the actual stage
-outputs by CFS29/CFS30 (`actualCloud_stage_output_supplies_cutoff_contract`).
-
-* `normal_error_of_unit_GAF6`: a normal-error clause on the unit sphere of a positive definite
-  form in units of `c > 0` (the edge test's form, strict) gives `‖(I − Π)Dv‖ ≤ e√(B v v)`.
-* `gafStage_projMap_mvfderiv_GAF6`: `d(π_{Q_st} 𝓔⁰) = π_{Q_st} d𝓔⁰`.
-* `gaf02_stageTwo_step_GAF6`, `gaf02_stageThree_step_GAF6`: for every `p`,
-  `‖Ψ(f p) − 𝓔⁰ p‖ ≤ (E + a)ρ(p)` with `a = (5/3)ΞΣ + (1 + Ξ)E`, `Ψ` is differentiable at `f p`,
-  and `‖d(Ψ ∘ f)_p w − d𝓔⁰_p w‖ ≤ (a·b·(L + H₀) + Ξ(L + H₀) + e + 2H₀)√g(w, w)`
-  (`b = gafCutoffConstant`, `L = gafDerivativeBound`): GAF01's stage budget.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -38,9 +18,6 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-/-- The normal error of a unit-sphere clause in units of a scale `c > 0`: if
-`‖c·Dw − Π_W(c·Dw)‖ < e` for every `w` with `c²B(w, w) = 1` and `B` is positive definite, then
-`‖(I − Π_W)Dv‖ ≤ e√(B(v, v))` for every `v`. -/
 theorem normal_error_of_unit_GAF6 {H T : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
     [AddCommGroup T] [Module ℝ T] [TopologicalSpace T] (W : Submodule ℝ H)
     [W.HasOrthogonalProjection] (D : T →L[ℝ] H) (B : T →L[ℝ] T →L[ℝ] ℝ)
@@ -83,7 +60,6 @@ variable (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s
   (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V)
 
 open Classical in
-/-- `d(π_{Q_st} 𝓔⁰) = π_{Q_st} d𝓔⁰` where `𝓔⁰` is differentiable. -/
 theorem gafStage_projMap_mvfderiv_GAF6 (st : Fin 3) {p : X}
     (hF : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : CGPTag L Z => ℝ²))
       (cgpGlobalMap L Z) p) (w : TangentSpace 𝓘(ℝ, E3) p) :
@@ -95,7 +71,6 @@ theorem gafStage_projMap_mvfderiv_GAF6 (st : Fin 3) {p : X}
   rw [hfun]
   exact mvfderiv_clm_comp hF _ w
 
-/-- Stage two's normal error from the edge test's unit-sphere clause. -/
 theorem gafStage_two_normal_GAF6
     (hF : ∀ p, MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : CGPTag L Z => ℝ²))
       (cgpGlobalMap L Z) p)
@@ -156,7 +131,6 @@ theorem gafStage_two_normal_GAF6
     linarith
   exact h2.le
 
-/-- Stage three's normal error from the slim test's rank clause. -/
 theorem gafStage_three_normal_GAF6
     (hF : ∀ p, MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : CGPTag L Z => ℝ²))
       (cgpGlobalMap L Z) p)
@@ -192,26 +166,21 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
 
-/-- The model metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricN_GAF6s
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPackets`, as a named local instance. -/
 local instance instChartedN_GAF6s
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricC_GAF6s
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- Stage two's cutoff at the preceding map: the closed support localizes `π_{Q₂}𝓔⁰(p)` into the
-edge cloud, and on it `ψ₂` is differentiable at `f p` with `‖Dψ₂(f p)‖ ≤ b_cut/ρ(p)`. -/
 theorem gaf02_stageTwo_cutoff_point_GAF6
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
@@ -241,8 +210,6 @@ theorem gaf02_stageTwo_cutoff_point_GAF6
       ⟨j, hj, by rw [norm_planeAxis]; exact hη, ht⟩
   · exact (hcut.1.contDiffAt (hopen.mem_nhds hseg.1)).differentiableAt (by simp)
 
-/-- Stage three's cutoff at the preceding map: the closed support localizes `π_{Q₃}𝓔⁰(p)` into
-the slim cloud, `ψ₃` is differentiable, and `‖Dψ₃(f p)‖ ≤ b_cut/ρ(p)`. -/
 theorem gaf02_stageThree_cutoff_point_GAF6
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
@@ -269,12 +236,6 @@ theorem gaf02_stageThree_cutoff_point_GAF6
   exact gafStage_core_two_GAF5 P.toLocalChartFamily P.zero p
     ⟨j, hj, by rw [norm_planeAxis]; exact hη⟩
 
-/-- **GAF02's second stage step on the actual data.** After a map `f` with GAF01's prior errors
-(`E ≤ 3Σ/10`, `E ≤ 4κ/5`, `H₀`) and CFS31's (ZM) for the edge family, with CFS23's edge cutoff
-`ψ₂`, a stage projection `P₂` with CFS14 (3)'s bounds `Ξ` on the edge cloud and the edge test's
-normal-error clause: for every `p`, `‖Ψ₂(f p) − 𝓔⁰ p‖ ≤ (E + a)ρ(p)`, `Ψ₂` is differentiable at
-`f p`, and `‖d(Ψ₂ ∘ f)_p w − d𝓔⁰_p w‖ ≤ (a·b·(L + H₀) + Ξ(L + H₀) + e + 2H₀)√g(w, w)`,
-`a = (5/3)ΞΣ + (1 + Ξ)E`. -/
 theorem gaf02_stageTwo_step_GAF6
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
@@ -355,10 +316,6 @@ theorem gaf02_stageTwo_step_GAF6
       f p hpt.1 (hprior p) (hf p) (fun _ => hpt.2) (fun w => Real.sqrt (g.inner p w w))
       (fun w => Real.sqrt_nonneg _) (hder.2 p) hnormal (hpriorD p)
 
-/-- **GAF02's third stage step on the actual data.** After a map `f` with GAF01's prior errors
-and CFS31's (ZM) for the slim family, with CFS22's slim cutoff `ψ₃`, a stage projection `P₃` with
-CFS14 (3)'s bounds `Ξ` on the slim cloud and the slim test's rank clause: the bounds of
-`gaf02_stageTwo_step_GAF6` for `Ψ₃`. -/
 theorem gaf02_stageThree_step_GAF6
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)

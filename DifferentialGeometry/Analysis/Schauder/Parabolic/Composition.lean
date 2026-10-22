@@ -1,6 +1,5 @@
 import DifferentialGeometry.Analysis.Schauder.Holder.CompactRegularity
 
-
 noncomputable section
 
 open Set

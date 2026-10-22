@@ -1,13 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesLocalizationCircle
 
-/-!
-# A4 / G11 (lane S-BASES-PORT2), group G3a (part 3): marker route, slim stage
-
-`slim_final_loc_BBP` (whole-preimage localization of the final map `f₂`) and
-`slim_orig_piece_BBP` (original points lie in the piece); the stage-projection transfer
-`marker_stageProj_own_BBP`. See `LE/BoundaryBasesLocalization.lean`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -15,10 +7,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Analysis
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open scoped ENNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -45,7 +37,6 @@ namespace BoundarySupplyCore
 variable (S : BoundarySupplyCore K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
   ζ Λz W g δn n B oM)
 
-/-- The slim chart coordinate of the clean value: `κ_j(F_∂ q) = ζ_j(q) · η_j(q)`. -/
 theorem slimKappa_boundaryOriginalMap_BBP (j : S.SlimIdx_BAUGD) (q : W.pieceInterior ⊤) :
     S.slimKappa_BBP j (S.boundaryOriginalMap q.val) =
       S.slimCutoffW_BAUGP2 j q.val * S.slimEta_BIF j.1 q := by
@@ -68,7 +59,6 @@ section Stage
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ
   Λz θ W g δn n B oM}
 
-/-- A stage projection keeps the marker of a chart of its own stage. -/
 theorem marker_stageProj_own_BBP (m : S.MarkerIdx_BAUGC)
     (y : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)) :
     S.markerCLM_BAUGC m ((actualSlotsV2_BAUGD S).stageProj (S.markerStage_BAUGC m) y) =
@@ -97,8 +87,6 @@ private theorem slim_ratioPiece_transfer_BBP {H : Type*} [NormedAddCommGroup H]
   simpa only [hm, hk] using hy
 
 include C in
-/-- **Slim: whole-preimage localization** of the final map: `f₂(p)` in the ratio piece of chart
-`j` puts `p` in the chart domain `B(j, 10⁶Δρ_j)` with `|η_j| < 4.01 · 10⁵Δ`. -/
 theorem slim_final_loc_BBP (j : S.SlimIdx_BAUGD) {p : W.Carrier}
     (hp : C.toChain.stageMap 2 p ∈ ratioPiece_BBP (S.slimKappa_BBP j) (S.slimMarker_BAUGD j)
       (S.rho j.1) (10 ^ 5 * Δ)) :
@@ -142,7 +130,6 @@ theorem slim_final_loc_BBP (j : S.SlimIdx_BAUGD) {p : W.Carrier}
   exact S.mem_ball_of_mem_tsupport_slim_BAUGP2 hΔ j (subset_tsupport _ hpos.ne')
 
 include C in
-/-- **Slim: original points lie in the piece**. -/
 theorem slim_orig_piece_BBP (j : S.SlimIdx_BAUGD) {q : W.pieceInterior ⊤}
     (hq : letI := inducedMetricSpace S.completion.metric;
       dist q j.1 < 1000000 * Δ * S.rho j.1)

@@ -14,14 +14,12 @@ namespace DifferentialGeometry.ShortComplex
 
 variable {k : Type u} [Field k] (S : CategoryTheory.ShortComplex (ModuleCat.{v} k))
 
-
 theorem finiteDimensional_homology [FiniteDimensional k S.X₂] :
     FiniteDimensional k S.homology := by
   have : FiniteDimensional k S.moduleCatLeftHomologyData.H := by
     change FiniteDimensional k (LinearMap.ker S.g.hom ⧸ LinearMap.range S.moduleCatToCycles)
     infer_instance
   exact S.moduleCatHomologyIso.symm.toLinearEquiv.finiteDimensional
-
 
 theorem finrank_eq_homology_add_range [FiniteDimensional k S.X₂] :
     Module.finrank k S.X₂ = Module.finrank k S.homology +
@@ -54,7 +52,6 @@ private theorem finrank_range_eq_zero {A B : ModuleCat.{v} k} {f : A ⟶ B} (hf 
     rw [LinearMap.range_zero]
     infer_instance
   exact Module.finrank_zero_of_subsingleton
-
 
 theorem finiteDimensional_homology {ι : Type*} {c : ComplexShape ι}
     (K : _root_.HomologicalComplex (ModuleCat.{v} k) c) (i : ι)

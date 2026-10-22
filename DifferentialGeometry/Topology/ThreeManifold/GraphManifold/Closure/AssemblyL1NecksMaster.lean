@@ -2,55 +2,18 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Assembl
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyL1NecksCharts
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyCycleBallVertex
 
-/-!
-# Chapter-14 assembly, item L1, G3b / T1′: the master bicollar of a rim (E2b)
-
-Lane ASM-L1m (statement frozen in `build-logs/scratch/ASM-L1e2/Targets.lean`, lane ASM-L1e2).
-
-The master bicollar `masterMap` of rim `(k, b)` of a ball–handle cycle reads, on
-`ℝ² × ℝ ∋ (z, s)`,
-* the rim chart in polar coordinates, radial coordinate compressed by `f`, for `‖z‖ > 59/64`;
-* the handle in product coordinates `(handleDiskMap A P z, endCoord b (σ s))` for `‖z‖ ≤ 59/64`,
-  `s > 0`;
-* the ball chart composed with a ball-side collar `G` for `‖z‖ ≤ 59/64`, `s ≤ 0`.
-
-**E2b** `BallHandleCycle.exists_masterDomain`: on `masterDomain η' Y` (radius `1 + 9/32`, heights
-`(-η', Y)`) for a small `η'`, the master map is an injective local diffeomorphism, the ball side is
-`s ≤ 0`, the handle side is `s ≥ 0, ‖z‖ ≤ 1` (in product form), the ball side lies in a given
-open neighbourhood `O` of the rim slice, and `s > 0, ‖z‖ > 1` is the open quadrant of the rim
-chart.
-
-Proof. The three forms are local diffeomorphisms (`isLocalDiffeomorphAt_rimForm_master`: polar
-coordinates `planePolar` and `isLocalDiffeomorphAt_rimCoord`;
-`EdgeHandle.isLocalDiffeomorphAt_handleRead_master` composed with
-`isLocalDiffeomorphAt_handleProfile_master`: the handle read
-`(w, t) ↦ H.map (diskClamp w, projIcc t)` at interior points, via the immersion criterion for the
-inclusion `ClosedCell 2 × Icc 0 1 → ℝ² × ℝ` and the inverse function theorem at an interior point
-of `W`; `isLocalDiffeomorphAt_ballForm_master`) and agree on overlaps (`heq`/`hPρ`, `hGχ`, `hGH`),
-so `masterMap` is a local diffeomorphism at every height in `(-min η 1, Y)`
-(`BallHandleCycle.isLocalDiffeomorphAt_masterMap`). It is injective on all heights `[0, Y)`
-(handle form and rim form are injective, separated by membership in the handle). On the compact
-slice `closedBall 0 (1 + 9/32) × {0}` it is injective and maps into the rim slice `⊆ O`; by
-`Set.InjOn.exists_isOpen_superset` and a thickening, both hold on a slab `|s| < δ`. Heights
-`s ≤ 0` go into the ball, heights `s > 0` into no ball, which separates the two sides.
-
-Overlap with the collar (E2a, lane ASM-L1e3): `EdgeHandle.isLocalDiffeomorphAt_handleRead_master`
-is the handle-read local diffeomorphism promised by the collar route; it is stated here with the
-suffix `_master`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
   Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 local instance ballCharts_ASML1m : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 2
@@ -71,7 +34,6 @@ local instance diskChartsSucc_ASML1m :
 local instance diskSmoothSucc_ASML1m : IsManifold (𝓡∂ (1 + 1)) ∞ (ClosedCell (1 + 1)) :=
   DifferentialGeometry.Topology.Handle.closedCellIsManifold 1
 
-/-- `diskClamp` is smooth at points of the open disk. -/
 theorem contMDiffAt_diskClamp_master {w : EuclideanSpace ℝ (Fin 2)} (hw : ‖w‖ < 1) :
     ContMDiffAt 𝓘(ℝ, EuclideanSpace ℝ (Fin 2)) (𝓡∂ 2) ∞ diskClamp w := by
   have hev : (Subtype.val ∘ diskClamp : EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 2))
@@ -90,7 +52,6 @@ theorem contMDiffAt_projIcc_master {t : ℝ} (ht : t ∈ Ioo (0 : ℝ) 1) :
     ContMDiffAt 𝓘(ℝ, ℝ) (𝓡∂ 1) ∞ (projIcc (0 : ℝ) 1 zero_le_one) t :=
   contMDiffOn_projIcc.contMDiffAt (Icc_mem_nhds ht.1 ht.2)
 
-/-- The handle read in product coordinates: `(w, t) ↦ (diskClamp w, projIcc t)`. -/
 def handleRead_master (p : EuclideanSpace ℝ (Fin 2) × ℝ) : ClosedCell 2 × Icc (0 : ℝ) 1 :=
   (diskClamp p.1, projIcc (0 : ℝ) 1 zero_le_one p.2)
 
@@ -158,8 +119,6 @@ theorem EdgeHandle.isLocalDiffeomorphAt_handleRead_master {W : CompactCarrier.{u
     exact (H.mfderiv_bijective _).comp (bijective_mfderiv_handleRead_master hp1 hp2)
   · exact H.interior ⟨_, rfl⟩
 
-/-! ## The three local forms -/
-
 theorem contDiff_endCoord_comp_master {σ : ℝ → ℝ} (hσ : ContDiff ℝ ∞ σ) (b : Bool) :
     ContDiff ℝ ∞ (fun s => endCoord b (σ s)) := by
   cases b
@@ -182,9 +141,6 @@ theorem bijective_smulRight_one_master {c : ℝ} (hc : c ≠ 0) :
   · have h2 : w / c * c = w := div_mul_cancel₀ w hc
     simpa using h2
 
-/-- The handle side of a neck in product coordinates, `(z, s) ↦ (handleDiskMap A P z,
-endCoord b (σ s))`, is a local diffeomorphism of `ℝ² × ℝ` on the closed unit disk times the
-heights where `σ' ≠ 0`. -/
 theorem isLocalDiffeomorphAt_handleProfile_master
     (A : EuclideanSpace ℝ (Fin 2) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 2)) {P σ : ℝ → ℝ}
     (hP : ContDiff ℝ ∞ P) (hPpos : ∀ s, 0 ≤ s → s ≤ 1 → 0 < P s)
@@ -205,8 +161,6 @@ theorem isLocalDiffeomorphAt_handleProfile_master
     (g := ⇑((1 : ℝ →L[ℝ] ℝ).smulRight c))).mpr
       ⟨bijective_fderiv_handleDiskMap A hP hPpos hPmono hq, bijective_smulRight_one_master hc0⟩
 
-/-- The rim side: `(z, s) ↦ χ (planeUnit z, (f (8 (‖z‖ - 1)), s))` is a local diffeomorphism off
-the axis. -/
 theorem isLocalDiffeomorphAt_rimForm_master {W : CompactCarrier.{u}}
     (χ : PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ × ℝ)) W.model (Circle × (ℝ × ℝ)) W.Carrier ∞)
     {f : ℝ → ℝ} (hf : ContDiff ℝ ∞ f) (hfd : ∀ x, 0 < deriv f x)
@@ -218,7 +172,6 @@ theorem isLocalDiffeomorphAt_rimForm_master {W : CompactCarrier.{u}}
   ((planePolar.isLocalDiffeomorphAt _ _ _ hq).comp
     _ _ (isLocalDiffeomorphAt_rimCoord hf hfd _)).comp _ _ (χ.isLocalDiffeomorphAt _ _ _ hχ)
 
-/-- The ball side: `Bh ∘ G` is a local diffeomorphism on the collar domain. -/
 theorem isLocalDiffeomorphAt_ballForm_master {W : CompactCarrier.{u}}
     (Bh : PartialDiffeomorph (𝓡 3) W.model (EuclideanSpace ℝ (Fin 3)) W.Carrier ∞) {η : ℝ}
     {G : EuclideanSpace ℝ (Fin 2) × ℝ → EuclideanSpace ℝ (Fin 3)}
@@ -228,8 +181,6 @@ theorem isLocalDiffeomorphAt_ballForm_master {W : CompactCarrier.{u}}
     IsLocalDiffeomorphAt 𝓘(ℝ, EuclideanSpace ℝ (Fin 2) × ℝ) W.model ∞ (Bh ∘ G) q :=
   (isLocalDiffeomorphAt_of_contDiffOn_of_bijective (isOpen_collarDomain η) hq hG
     (hGd q hq)).comp _ _ (Bh.isLocalDiffeomorphAt _ _ _ (hGsrc q hq))
-
-/-! ## Scalar facts -/
 
 theorem strictMonoOn_Ico_master {σ : ℝ → ℝ} {a : ℝ} (hσ : ContDiff ℝ ∞ σ)
     (hσd : ∀ y ∈ Ico 0 a, 0 < deriv σ y) : StrictMonoOn σ (Ico 0 a) :=
@@ -259,11 +210,6 @@ theorem iccEnd_val_eq_endCoord_master (b : Bool) :
     ((iccEnd b : Icc (0 : ℝ) 1) : ℝ) = endCoord b 0 := by
   cases b <;> simp [iccEnd, endCoord]
 
-/-! ## The master bicollar -/
-
-/-- The master bicollar of a rim: the rim chart in polar coordinates (radial coordinate
-compressed by `f`) near the rim, the handle in product coordinates on the handle side, the ball
-chart composed with the collar on the ball side. -/
 def masterMap {W : CompactCarrier.{u}}
     (χ : PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ × ℝ)) W.model (Circle × (ℝ × ℝ)) W.Carrier ∞)
     (H : EdgeHandle W) (b : Bool)
@@ -276,7 +222,6 @@ def masterMap {W : CompactCarrier.{u}}
     H.map (diskClamp (handleDiskMap A P q.1), Set.projIcc 0 1 zero_le_one (endCoord b (σ q.2)))
   else Bh (G q)
 
-/-- The domain of the master bicollar. -/
 def masterDomain (η Y : ℝ) : Set (EuclideanSpace ℝ (Fin 2) × ℝ) :=
   {q | ‖q.1‖ < 1 + 9 / 32 ∧ -η < q.2 ∧ q.2 < Y}
 
@@ -305,9 +250,6 @@ theorem masterMap_of_nonpos (hq : ‖q.1‖ ≤ 59 / 64) (hs : q.2 ≤ 0) :
 
 end MasterMap
 
-/-! ## Agreement of the three forms -/
-
-/-- On the outer handle annulus the rim chart is the handle read through `handleDiskMap`. -/
 theorem BallHandleCycle.rimForm_eq_handle_master {W : CompactCarrier.{u}} (C : BallHandleCycle W)
     (k : Fin C.len) (b : Bool) {a : ℝ} (ha : 3 / 4 < a)
     (A : EuclideanSpace ℝ (Fin 2) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 2)) {ρ σ : ℝ → ℝ}
@@ -329,7 +271,6 @@ theorem BallHandleCycle.rimForm_eq_handle_master {W : CompactCarrier.{u}} (C : B
   rw [hw, handleDiskMap_eq_of_mul A hz0 (hPρ ‖z‖ hz1 hz2), planeOfCircle_planeUnit hz0, map_smul,
     smul_smul, div_eq_mul_inv]
 
-/-- **Clause 8 (product form on the handle side).** -/
 theorem BallHandleCycle.masterMap_eq_handle {W : CompactCarrier.{u}} (C : BallHandleCycle W)
     (k : Fin C.len) (b : Bool) {a : ℝ} (ha : 3 / 4 < a)
     (A : EuclideanSpace ℝ (Fin 2) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 2))
@@ -371,7 +312,6 @@ theorem BallHandleCycle.masterMap_eq_handle {W : CompactCarrier.{u}} (C : BallHa
       rw [← hs, abs_zero]
       exact hη
 
-/-- On the collar domain the master map is the ball chart composed with the collar. -/
 theorem BallHandleCycle.masterMap_eq_ballForm {W : CompactCarrier.{u}} (C : BallHandleCycle W)
     (k : Fin C.len) (b : Bool) {a : ℝ}
     (A : EuclideanSpace ℝ (Fin 2) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 2))
@@ -404,9 +344,6 @@ theorem BallHandleCycle.masterMap_eq_ballForm {W : CompactCarrier.{u}} (C : Ball
           (endCoord_mem_Icc_master b hσs.1 hσs.2.le))
     · rw [masterMap_of_nonpos _ _ _ _ _ _ _ _ _ hz' (not_lt.mp hs)]
 
-/-! ## The master map is a local diffeomorphism -/
-
-/-- **The master map is a local diffeomorphism** at every height in `(-η, a) ∩ (-2, a)`. -/
 theorem BallHandleCycle.isLocalDiffeomorphAt_masterMap {W : CompactCarrier.{u}}
     (C : BallHandleCycle W) (k : Fin C.len) (b : Bool) {a : ℝ} (ha : 3 / 4 < a) (ha' : a ≤ 2)
     (A : EuclideanSpace ℝ (Fin 2) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 2))
@@ -435,7 +372,7 @@ theorem BallHandleCycle.isLocalDiffeomorphAt_masterMap {W : CompactCarrier.{u}}
     IsLocalDiffeomorphAt 𝓘(ℝ, EuclideanSpace ℝ (Fin 2) × ℝ) W.model ∞
       (masterMap (C.rimChart k b) (C.handle k) b Bh G A P σ f) q := by
   by_cases hz : 59 / 64 < ‖q.1‖
-  · -- the rim form
+  ·
     have hq0 : q.1 ≠ 0 := by
       intro h
       rw [h, norm_zero] at hz
@@ -451,7 +388,7 @@ theorem BallHandleCycle.isLocalDiffeomorphAt_masterMap {W : CompactCarrier.{u}}
     exact masterMap_of_lt _ _ _ _ _ _ _ _ _ hq'
   · have hz' : ‖q.1‖ ≤ 59 / 64 := not_lt.mp hz
     by_cases hs : 0 < q.2
-    · -- the handle form
+    ·
       have hσs : σ q.2 ∈ Ioo (0 : ℝ) 1 := by
         refine ⟨?_, hσ1 q.2 ⟨hs.le, hqa⟩⟩
         have := strictMonoOn_Ico_master hσ hσd (⟨le_rfl, by linarith⟩ : (0 : ℝ) ∈ Ico 0 a)
@@ -476,7 +413,7 @@ theorem BallHandleCycle.isLocalDiffeomorphAt_masterMap {W : CompactCarrier.{u}}
       · exact diskClamp_val (norm_handleDiskMap_le_one A hP hP1 hPpos hPmono hq'.1.le)
       · exact congrArg Subtype.val (projIcc_of_mem zero_le_one
           (endCoord_mem_Icc_master b hσs'.1 hσs'.2.le))
-    · -- the ball form
+    ·
       have hq : q ∈ collarDomain η :=
         ⟨by linarith, abs_lt.mpr ⟨hqη, by linarith [not_lt.mp hs]⟩⟩
       refine DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq ?_
@@ -486,9 +423,6 @@ theorem BallHandleCycle.isLocalDiffeomorphAt_masterMap {W : CompactCarrier.{u}}
       exact C.masterMap_eq_ballForm k b A hσ hσ0 hσd hσ1 hP hP1 hPpos hPmono hfid Bh G hGH hGχ
         hq'.1 hq'.2
 
-/-! ## Injectivity of the rim and handle forms; membership -/
-
-/-- The rim form is injective off the axis. -/
 theorem rimForm_injective_master {W : CompactCarrier.{u}}
     (χ : PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ × ℝ)) W.model (Circle × (ℝ × ℝ)) W.Carrier ∞)
     {f : ℝ → ℝ} (hf : StrictMono f) {q q' : EuclideanSpace ℝ (Fin 2) × ℝ} (hq : q.1 ≠ 0)
@@ -505,7 +439,6 @@ theorem rimForm_injective_master {W : CompactCarrier.{u}}
   refine Prod.ext ?_ hy
   rw [← norm_smul_planeOfCircle_planeUnit hq, ← norm_smul_planeOfCircle_planeUnit hq', hn, hθ]
 
-/-- The handle form is injective on the closed unit disk times `[0, a)`. -/
 theorem handleForm_injective_master {W : CompactCarrier.{u}} (H : EdgeHandle W)
     (A : EuclideanSpace ℝ (Fin 2) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 2)) {P σ : ℝ → ℝ}
     (hP : ContDiff ℝ ∞ P) (hPpos : ∀ s, 0 ≤ s → s ≤ 1 → 0 < P s)
@@ -528,7 +461,6 @@ theorem handleForm_injective_master {W : CompactCarrier.{u}} (H : EdgeHandle W)
     apply endCoord_injective_master b
     rw [← ht, ← ht', htt]
 
-/-- A handle point at a height strictly between `0` and `1` lies in no ball. -/
 theorem BallHandleCycle.handle_not_mem_ball_master {W : CompactCarrier.{u}}
     (C : BallHandleCycle W) (k j : Fin C.len) (w : ClosedCell 2) {t : Icc (0 : ℝ) 1}
     (ht0 : 0 < (t : ℝ)) (ht1 : (t : ℝ) < 1) :
@@ -556,7 +488,6 @@ theorem BallHandleCycle.handle_not_mem_ball_master {W : CompactCarrier.{u}}
     · exact hend true hx
     · exact hx
 
-/-- The end disk `b` of handle `k` lies in the ball at that end. -/
 theorem BallHandleCycle.endDisk_subset_range_rimBall_master {W : CompactCarrier.{u}}
     (C : BallHandleCycle W) (k : Fin C.len) (b : Bool) :
     (C.handle k).endDisk b ⊆ range (C.ball (rimBall C.len k b)).map := by
@@ -564,7 +495,6 @@ theorem BallHandleCycle.endDisk_subset_range_rimBall_master {W : CompactCarrier.
   · exact (C.start_face k).trans (image_subset_range _ _)
   · exact (C.end_face k).trans (image_subset_range _ _)
 
-/-- A point of the open unit ball of a ball chart is not on the boundary sphere of the ball. -/
 theorem ballChart_not_mem_boundary_master {W : CompactCarrier.{u}} (B : PieceEmbedding W)
     (e : B.Piece ≃ₘ⟮𝓡∂ 3, 𝓡∂ 3⟯ ClosedCell 3)
     (Bh : PartialDiffeomorph (𝓡 3) W.model (EuclideanSpace ℝ (Fin 3)) W.Carrier ∞)
@@ -580,7 +510,6 @@ theorem ballChart_not_mem_boundary_master {W : CompactCarrier.{u}} (B : PieceEmb
   rw [← h] at hy
   linarith
 
-/-- A point of the closed unit ball of a ball chart lies in the ball. -/
 theorem ballChart_mem_range_master {W : CompactCarrier.{u}} (B : PieceEmbedding W)
     (e : B.Piece ≃ₘ⟮𝓡∂ 3, 𝓡∂ 3⟯ ClosedCell 3)
     (Bh : PartialDiffeomorph (𝓡 3) W.model (EuclideanSpace ℝ (Fin 3)) W.Carrier ∞)
@@ -588,9 +517,6 @@ theorem ballChart_mem_range_master {W : CompactCarrier.{u}} (B : PieceEmbedding 
     (hy : ‖y‖ ≤ 1) : Bh y ∈ range B.map :=
   ⟨e.symm ⟨y, hy⟩, (hBhball ⟨y, hy⟩).symm⟩
 
-/-! ## E2b -/
-
-/-- **E2b (master bicollar of a rim).** -/
 theorem BallHandleCycle.exists_masterDomain {W : CompactCarrier.{u}} (C : BallHandleCycle W)
     (k : Fin C.len) (b : Bool) {a : ℝ} (ha : 3 / 4 < a) (ha' : a ≤ 2)
     (A : EuclideanSpace ℝ (Fin 2) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 2))
@@ -634,7 +560,6 @@ theorem BallHandleCycle.exists_masterDomain {W : CompactCarrier.{u}} (C : BallHa
       (∀ q ∈ masterDomain η' Y, 0 ≤ q.2 → ‖q.1‖ ≤ 1 → ∀ (w : ClosedCell 2) (t : Icc (0 : ℝ) 1),
         (w : EuclideanSpace ℝ (Fin 2)) = handleDiskMap A P q.1 →
         (t : ℝ) = endCoord b (σ q.2) → M q = (C.handle k).map (w, t)) := by
-  -- scalar facts
   have ha0 : 0 < a := by linarith only [ha]
   have hfmono : StrictMono f := strictMono_of_deriv_pos hfd
   have hf0 : f 0 = 0 := hfid 0 ⟨by norm_num, by norm_num⟩
@@ -644,7 +569,6 @@ theorem BallHandleCycle.exists_masterDomain {W : CompactCarrier.{u}} (C : BallHa
   have hη₀η : η₀ ≤ η := min_le_left η 1
   have hη₀1 : η₀ ≤ 1 := min_le_right η 1
   set M := masterMap (C.rimChart k b) (C.handle k) b Bh G A P σ f
-  -- the three forms
   have hMχ : ∀ q : EuclideanSpace ℝ (Fin 2) × ℝ, 59 / 64 < ‖q.1‖ →
       M q = C.rimChart k b (planeUnit q.1, (f (8 * (‖q.1‖ - 1)), q.2)) :=
     fun q hz => masterMap_of_lt _ _ _ _ _ _ _ _ _ hz
@@ -690,13 +614,11 @@ theorem BallHandleCycle.exists_masterDomain {W : CompactCarrier.{u}} (C : BallHa
     obtain ⟨h3, h4⟩ := hfb (8 * (‖q.1‖ - 1))
     exact ⟨abs_lt.mpr ⟨by linarith only [h3], by linarith only [h4]⟩,
       abs_lt.mpr ⟨h1, h2⟩⟩
-  -- local diffeomorphism
   have hLD : ∀ q : EuclideanSpace ℝ (Fin 2) × ℝ, -η₀ < q.2 → q.2 < Y →
       IsLocalDiffeomorphAt 𝓘(ℝ, EuclideanSpace ℝ (Fin 2) × ℝ) W.model ∞ M q :=
     fun q h1 h2 => C.isLocalDiffeomorphAt_masterMap k b ha ha' A hσ hσ0 hσd hσ1 heq hP hP1 hPpos
       hPmono hPρ hf hfd hfid hfb Bh hη G hG hGsrc hGd hGH hGχ
       (lt_of_le_of_lt (neg_le_neg hη₀η) h1) (by linarith only [hη₀1, h1]) (h2.trans hYa)
-  -- membership
   have hball_nonpos : ∀ q : EuclideanSpace ℝ (Fin 2) × ℝ, -η₀ < q.2 → q.2 ≤ 0 →
       M q ∈ range (C.ball (rimBall C.len k b)).map := by
     intro q h1 h2
@@ -776,7 +698,6 @@ theorem BallHandleCycle.exists_masterDomain {W : CompactCarrier.{u}} (C : BallHa
     have hs := hsrc q (by linarith only [h1]) ((h2.trans hYa).trans_le ha')
     exact ⟨C.mem_target_of_mem_source hs,
       C.rim_quadrant k b _ hs (hfpos _ (by linarith only [h3])) h1⟩
-  -- injectivity on the nonnegative side
   have hinj_nonneg : ∀ q q' : EuclideanSpace ℝ (Fin 2) × ℝ, 0 ≤ q.2 → q.2 < Y → 0 ≤ q'.2 →
       q'.2 < Y → M q = M q' → q = q' := by
     intro q q' h0 h1 h0' h1' hMqq
@@ -796,7 +717,6 @@ theorem BallHandleCycle.exists_masterDomain {W : CompactCarrier.{u}} (C : BallHa
       exact rimForm_injective_master (C.rimChart k b) hfmono (hnz q hz1) (hnz q' hz1')
         (hsrc q (by linarith only [h0]) ((h1.trans hYa).trans_le ha'))
         (hsrc q' (by linarith only [h0']) ((h1'.trans hYa).trans_le ha')) hMqq
-  -- the compact slice `K₀` at height `0`
   set R : ℝ := 1 + 9 / 32
   set K₀ : Set (EuclideanSpace ℝ (Fin 2) × ℝ) :=
     Metric.closedBall (0 : EuclideanSpace ℝ (Fin 2)) R ×ˢ ({0} : Set ℝ)
@@ -821,7 +741,6 @@ theorem BallHandleCycle.exists_masterDomain {W : CompactCarrier.{u}} (C : BallHa
       exact ⟨(planeUnit q.1, (f (8 * (‖q.1‖ - 1)), q.2)),
         ⟨mem_univ _, ⟨(hfpos _ (by linarith only [hz1])).le, (hfb _).2.le⟩,
           show q.2 ∈ ({0} : Set ℝ) from hq2⟩, rfl⟩
-  -- an open neighbourhood of `K₀` on which `M` is injective and maps into `O`
   set V : Set (EuclideanSpace ℝ (Fin 2) × ℝ) := {q | -η₀ < q.2 ∧ q.2 < Y}
   have hVo : IsOpen V :=
     (isOpen_lt continuous_const continuous_snd).inter (isOpen_lt continuous_snd continuous_const)
@@ -846,7 +765,6 @@ theorem BallHandleCycle.exists_masterDomain {W : CompactCarrier.{u}} (C : BallHa
     refine ⟨(q.1, 0), ⟨mem_closedBall_zero_iff.mpr hq1, rfl⟩, ?_⟩
     rw [Prod.dist_eq, dist_self, Real.dist_eq, sub_zero]
     exact max_lt hδ hq2
-  -- the width
   have hdom : ∀ q ∈ masterDomain (min η₀ δ) Y,
       -η₀ < q.2 ∧ q.2 < Y ∧ ‖q.1‖ < R ∧ (q.2 ≤ 0 → |q.2| < δ) := by
     intro q hq
@@ -890,4 +808,4 @@ theorem BallHandleCycle.exists_masterDomain {W : CompactCarrier.{u}} (C : BallHa
     obtain ⟨-, h2, -, -⟩ := hdom q hq
     exact hMH q hs (h2.trans hYa) hz w t hw ht
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

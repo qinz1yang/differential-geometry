@@ -6,10 +6,10 @@ set_option autoImplicit false
 open Set
 open scoped BigOperators Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold I3 ∞ M] [T2Space M] {g : SmoothRiemannianMetric I3 M}
@@ -72,4 +72,4 @@ theorem scalar_le_mul_pow_of_neck_region_growth
     scalar_le_mul_prod_of_neck_region_growth W A (fun _ => eps) p nk
       hnext hcenter hcontrolled hinitial
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

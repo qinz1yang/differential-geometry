@@ -6,7 +6,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Set Filter
 open DifferentialGeometry.Analysis.ODE
@@ -147,4 +147,4 @@ theorem exists_uhlenbeckFrame_of_finrank
     exact solutionUhlenbeckIota_identity_initial_gram
       (I := I) (M := M) hT S hS basisAt₀ horth0 t ht x a b
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

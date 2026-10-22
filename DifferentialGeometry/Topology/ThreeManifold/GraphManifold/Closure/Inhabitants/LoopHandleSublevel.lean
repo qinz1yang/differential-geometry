@@ -1,18 +1,12 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopArcSublevel
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopVerticalBase
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopArcSublevel
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopVerticalBase
 
-/-!
-Every whole actual handle rim fibre lies in the SAME compact circle-region base and region.
-Actual first-circle normalization retains the original closed handle and excludes ball interiors.
--/
 set_option autoImplicit false
 noncomputable section
 open Set Function Metric Manifold DifferentialGeometry DifferentialGeometry.Topology
-open GC.GraphManifold
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 private theorem handleSublevel_section_range (y : ClosedCell 2 × Set.Icc (0 : ℝ) 1)
     (hd : (standardLoopBallHandleCycle.handle ⟨0, standardLoopBallHandleCycle.len_pos⟩).map y
@@ -113,4 +107,4 @@ theorem loopHandle_vertical_region (t : Set.Icc (0 : ℝ) 1) :
   rw [ht]
   exact loopHandleBase_cornerBase t
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

@@ -7,7 +7,7 @@ import Mathlib.Geometry.Manifold.MFDeriv.Basic
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Pullback
+namespace DifferentialGeometry.RicciFlow.Pullback
 
 open Bundle
 open scoped Manifold Topology ContDiff
@@ -215,4 +215,4 @@ theorem pullback_metric_chain_rule_of_slots_total
     (pullback_eval_form_total_hasDerivAt g_fam Φ_fam t x v w B' a' b' G' A' B''
       hB ha hb hG' hA' hB_val)
 
-end DifferentialGeometry.PDE.RicciFlow.Pullback
+end DifferentialGeometry.RicciFlow.Pullback

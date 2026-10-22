@@ -2,22 +2,13 @@ import DifferentialGeometry.Geometry.Metric.ActualCloudPrunedPlanes
 import DifferentialGeometry.Geometry.Metric.RetainedMarkerLocality
 import DifferentialGeometry.Geometry.Metric.LargeCloudAffineMarkerLocality
 
-/-! CFS28 (master207B, B:3686): with the plane rule (PP) of CFS27 and `Σ ≤ 1/(640 b)`, EVERY selected centre `u` whose
-closed `80 b r(u)` ball meets the core ball `B(x, 8 b r(x))` has `J_i u = 0` and `L_u ⊆ ker J_i` for every retained
-block with `R_i < ρ(p)/16` — whatever preimages were chosen for the radius at `u`, the model at `u`, and the core.
-
-Binding to CFS24 on the literal large-cloud construction: these are exactly the contributor hypotheses of
-`large_cloud_affine_marker_locality` (weights `w`, spectral projector `Q`, section `η`) with `K = V i`, `c = 0`, so
-every zero of `η` near the affine approximant of the core has zero `i` block. -/
-
 set_option autoImplicit false
 noncomputable section
 open Set Metric DifferentialGeometry.Analysis
 open scoped BigOperators
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
-/-- CFS28 (AL): every contributing centre and its pruned (PP) plane are orthogonal to each small block. -/
 theorem actualCloud_contributor_marker_locality
     {M H E A : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
     [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -55,8 +46,6 @@ theorem actualCloud_contributor_marker_locality
   rintro w ⟨t, rfl⟩
   exact actualCloudPrunedProjection_apply_mem_orthogonal V R (ref u) i hlt.le (Tm u t)
 
-/-- CFS28 → CFS24 on the literal large-cloud section: with radii `σ ρ(select ·)` and the pruned (PP) planes, every
-zero of `η` near the affine approximant of the core point `x = F' p` has zero block `i` whenever `R_i < ρ(p)/16`. -/
 theorem actualCloud_zero_set_small_marker_locality
     {M H E A : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
     [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -104,4 +93,4 @@ theorem actualCloud_zero_set_small_marker_locality
   have hloc := large_cloud_affine_marker_locality I hI r P hε hε1 hr x htube (V i) 0 hcontrib
   exact hloc.2.2 z hz y hy hyval
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

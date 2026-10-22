@@ -8,7 +8,7 @@ open Set Bundle Manifold MeasureTheory DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff ENNReal
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -50,7 +50,7 @@ theorem volume_and_connector_action_bound_of_backward_ball
         (S.base.metric s).inner (id x) (mfderiv I I (@id M) x v) (mfderiv I I (@id M) x w) := by
     rw [mfderiv_id]
     rfl
-  have hvol := PDE.RicciFlow.riemannianVolumeMeasure_preimage_ge_of_curvature_bound
+  have hvol := DifferentialGeometry.RicciFlow.riemannianVolumeMeasure_preimage_ge_of_curvature_bound
     S hS (S.base.metric s) id (Diffeomorph.refl I M ∞).isLocalDiffeomorph Function.injective_id
     hK hcarrier hregular hRm hmetric V hV.measurableSet (by simp)
     (show s-r^2 ∈ Icc u s from ⟨hroom, sub_le_self _ (sq_nonneg r)⟩)
@@ -67,7 +67,7 @@ theorem volume_and_connector_action_bound_of_backward_ball
     exact exists_lRegularizedAction_le_of_backward_ball S hS hK hus hcarrier hregular hRm p q hr
       hq hcompact hroom hsT hE
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end
 
@@ -76,7 +76,7 @@ open Set Function Bundle Manifold MeasureTheory DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff ENNReal
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 universe u
 variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -131,4 +131,4 @@ theorem exists_volume_and_connector_action_bound_of_terminal_map
     S hS hK hus hcarrier hregular hRm p hr hsourcecompact hroom hvolS
   exact ⟨p,hp,hV,himage,hvol,hconnect⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

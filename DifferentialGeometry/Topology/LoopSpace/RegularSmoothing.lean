@@ -4,15 +4,6 @@ import DifferentialGeometry.Topology.LoopSpace.SmoothingSuperposition
 import DifferentialGeometry.Topology.LoopSpace.ManifoldSmoothing
 import DifferentialGeometry.Geometry.Metric.NeighborhoodRetraction
 
-
-
-
-
-
-
-
-
-
 noncomputable section
 
 open Set Function ContinuousMap Manifold Metric
@@ -143,9 +134,6 @@ theorem exists_uniform_regular_retracted_loop_homotopy (e : M → F)
       hp.map (hcont.comp (continuous_id.prodMk continuous_const))
     rw [hzero] at hj
     exact FreeLoop.nullhomotopic_of_homotopic ((FreeLoop.homotopic_iff_joined _ _).mpr hj) hk
-
-
-
 
 theorem exists_uniform_regular_loop_homotopy (e : M → F)
     (he : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, F) ∞ e) (hemb : _root_.Topology.IsEmbedding e)

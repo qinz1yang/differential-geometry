@@ -1,25 +1,6 @@
 import DifferentialGeometry.Topology.Ehresmann.SideBoundaryInterval
 import DifferentialGeometry.Analysis.Calculus.Cutoff.SymmetricCutoff
 
-/-!
-# Side-boundary transport and trivialization preserving the side function
-
-Additions to `SideBoundaryInterval.lean` (frozen, untouched) for the LFR28 rim-product clause
-(lane ASM-L1b): the flow of `exists_sideBoundary_transport` lifts the base field
-`(ζ(P) κ(χ_r ∘ B), 0)` through `Q = (P, χ_r ∘ B)`, so it preserves `χ_r ∘ B` everywhere; `χ_r` is
-strictly monotone on `[-r/2, r/2]`, hence the flow preserves `B` itself on `{|B| < r/2}`.
-
-* `sideProfile_monotone`, `sideProfile_strictMonoOn`, `eq_of_sideProfile_eq`: `χ_r` is monotone,
-  and strictly monotone on `[-r/2, r/2]` (from the existing
-  `DifferentialGeometry.Analysis.smoothTransition_strictMonoOn`).
-* `exists_sideBoundary_transport_preserving`: the transport, exporting the invariance of `χ_r ∘ B`
-  and translating `P` already on `{B ≥ -r/4}` (profile plateau `[χ_r(-r/4), 1/2]`).
-* `exists_sideBoundary_interval_trivialization_preserving`: the interval trivialization `Θ`, with
-  moreover `B (Θ (x, t)) = B x` for `B x < r'` (some `r' > 0`), and its underlying flow `D` on an
-  open `U` containing the fibre exported: `Θ (x, t) = D t x`, `P (D t z) = t` for `P z = 0`,
-  `B z ≥ -r'` (also on the far side of `{B = 0}`), `B (D t z) = B z` for `|B z| < r'`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -59,7 +40,6 @@ theorem sideProfile_strictMonoOn {r : ℝ} (hr : 0 < r) :
       linarith)
   linarith
 
-/-- Equal profiles at two points, one of them in the band `|u| < r/2`, force equality. -/
 theorem eq_of_sideProfile_eq {r : ℝ} (hr : 0 < r) {u v : ℝ} (hu : |u| < r / 2)
     (h : sideProfile r v = sideProfile r u) : v = u := by
   have hlt : sideProfile r u < 1 / 2 := by
@@ -92,10 +72,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
 
-/-- **Side-boundary transport preserving the side function.** The hypotheses of
-`exists_sideBoundary_transport`; the flow `D` (built in the same way, with the profile plateau
-`[χ_r(-r/4), 1/2]` instead of `[0, 1/2]`) moreover preserves `χ_r ∘ B` everywhere and translates
-`P` on `{B ≥ -r/4} ∩ P⁻¹[a₀, b₀]`. -/
 theorem exists_sideBoundary_transport_preserving {P B : M → ℝ}
     (hP : ContMDiff I 𝓘(ℝ, ℝ) ∞ P) (hB : ContMDiff I 𝓘(ℝ, ℝ) ∞ B)
     {a₁ a₀ b₀ b₁ r : ℝ} (ha : a₁ < a₀) (hab : a₀ ≤ b₀) (hb : b₀ < b₁) (hr : 0 < r)
@@ -178,7 +154,6 @@ theorem exists_sideBoundary_transport_preserving {P B : M → ℝ}
       exact hw
     rw [Metric.mem_closedBall, Real.dist_eq, abs_le] at h
     constructor <;> linarith [h.1, h.2]
-  -- the base field on `ℝ × ℝ`
   let Z : (y : ℝ × ℝ) → TangentSpace 𝓘(ℝ, ℝ × ℝ) y := fun y => (ζ y.1 * κ y.2, (0 : ℝ))
   have hZs : ContMDiff 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, ℝ × ℝ).tangent ∞
       (fun y ↦ (⟨y, Z y⟩ : TangentBundle 𝓘(ℝ, ℝ × ℝ) (ℝ × ℝ))) :=
@@ -198,7 +173,6 @@ theorem exists_sideBoundary_transport_preserving {P B : M → ℝ}
   have hZc : IsCompact (tsupport Z) :=
     (ζb.hasCompactSupport.isCompact.prod κb.hasCompactSupport.isCompact).of_isClosed_subset
       (isClosed_tsupport Z) hZsupp
-  -- the map `Q = (P, χ ∘ B)`
   let Q : M → ℝ × ℝ := fun x => (P x, χ (B x))
   have hχB : ContMDiff I 𝓘(ℝ, ℝ) ∞ (fun x => χ (B x)) := hχ.contMDiff.comp hB
   have hQ : ContMDiff I 𝓘(ℝ, ℝ × ℝ) ∞ Q := hP.prodMk_space hχB
@@ -213,7 +187,6 @@ theorem exists_sideBoundary_transport_preserving {P B : M → ℝ}
     intro x v
     rw [mfderiv_apply_snd_of_prodSpace (hQd x) v]
     exact mvfderiv_comp_real (hBd x) ((hχ.differentiable (by simp)) (B x)) v
-  -- where the base field can be nonzero
   have hfar : ∀ x, Q x ∈ tsupport Z → P x ∈ Icc a₁ b₁ ∧ -(r / 2) < B x := by
     intro x hx
     obtain ⟨h1, h2⟩ := hZsupp hx
@@ -223,7 +196,6 @@ theorem exists_sideBoundary_transport_preserving {P B : M → ℝ}
     change (c₀ - 1 / 2) / 2 ≤ sideProfile r (B x) at h3
     rw [sideProfile_of_le hr (not_lt.mp hcon)] at h3
     linarith
-  -- local lifts
   have Hloc : ∀ x₀ : M, ∃ U ∈ 𝓝 x₀, ∃ Xloc : (x : M) → TangentSpace I x,
       ContMDiffOn I I.tangent ∞ (fun x : M ↦ (⟨x, Xloc x⟩ : TangentBundle I M)) U ∧
       (∀ x ∈ U, mfderiv I 𝓘(ℝ, ℝ × ℝ) Q x (Xloc x) = Z (Q x)) ∧
@@ -332,7 +304,6 @@ theorem exists_sideBoundary_transport_preserving {P B : M → ℝ}
     rw [hfl]
     ring
 
-
 end Core
 
 section Trivialization
@@ -343,19 +314,6 @@ variable {E H Y : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
 
 open DifferentialGeometry.Manifold.RegularLevel
 
-/-- **Proper submersions with a side boundary are trivial over intervals, preserving `B` near the
-side boundary.** The conclusion of `exists_sideBoundary_interval_trivialization`, and moreover:
-for some `r' > 0`, `B (Θ (x, t)) = B x` whenever `B x < r'`; `Θ` is the restriction of a smooth
-flow `D` of diffeomorphisms of an open `U ⊇ F₀` (`Θ (x, t) = D t x`) which translates `P` on
-`{P = 0, B ≥ -r'}` (also beyond the side boundary) and preserves `B` on `{|B| < r'}`.
-
-The original statement: Let `P` be a
-submersion on `Ω = {a < P < b, B ≥ 0}`, also on its side boundary (`(P, B)` a submersion along
-`{B = 0}`), and proper on `{B ≥ 0}` over `(a, b)`. For `0 ∈ (a₀, b₀)`, `[a₀, b₀] ⊂ (a, b)`, the
-fibre `F₀ = {P = 0, B ≥ 0}` (lane SUB-BDY's manifold-with-boundary structure) gives a smooth
-injective map `Θ : F₀ × (a₀, b₀) → Y` over the identity of `(a₀, b₀)`, equal to the inclusion on
-`F₀ × {0}`, whose image is `{a₀ < P < b₀, B ≥ 0}` and whose inverse is `y ↦ (R y, P y)` for a map
-`R` smooth on an open neighbourhood of that set. -/
 theorem exists_sideBoundary_interval_trivialization_preserving {d : ℕ}
     (hdim : Module.finrank ℝ E = d + 1 + Module.finrank ℝ ℝ)
     {P B : Y → ℝ} (hP : ContMDiff I 𝓘(ℝ, ℝ) ∞ P) (hB : ContMDiff I 𝓘(ℝ, ℝ) ∞ B) {a b : ℝ}
@@ -500,7 +458,6 @@ theorem exists_sideBoundary_interval_trivialization_preserving {d : ℕ}
         Subtype.ext hRy
       rw [hi, hDapp, neg_add_cancel, hD0]
       rfl
-
 
 end Trivialization
 

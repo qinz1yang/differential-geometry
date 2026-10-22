@@ -8,10 +8,10 @@ noncomputable section
 
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (I3)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (I3)
 
 universe u v
 
@@ -91,4 +91,4 @@ theorem abs_mfderiv_metricScalarAt_localPullMetric_scaleMetric_le
         linear_combination (-(C * metricScalarAt g (f z) * Real.sqrt (metricScalarAt g (f z)) *
           Real.sqrt (g.inner (f z) (mfderiv I3 I3 f z v) (mfderiv I3 I3 f z v))) * q⁻¹) * hsq
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

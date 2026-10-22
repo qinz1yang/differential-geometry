@@ -4,7 +4,7 @@ import DifferentialGeometry.Geometry.Curvature.Bounds.RicciUpper
 
 set_option autoImplicit false
 noncomputable section
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
 open scoped _root_.Manifold ContDiff
@@ -81,7 +81,7 @@ theorem ancientModel_metric_zero_le
   intro x v
   exact ancientModel_metric_inner_antitoneOn L hL x v hs (by simp) hs
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 end
 
@@ -89,7 +89,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Curvature
@@ -132,13 +132,13 @@ theorem IsAncientKappaSolution.metric_inner_antitoneOn
     hRic x v
   exact hanti ⟨le_rfl, hst⟩ ⟨hst, le_rfl⟩ hst
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 end
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
@@ -165,6 +165,6 @@ theorem IsAncientKappaSolution.metric_inner_le
     (F.S.base.metric t).inner x v v ≤ (F.S.base.metric s).inner x v v := by
   exact (hF.metric_inner_antitoneOn F x v) (hst.trans ht) ht hst
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 end

@@ -1,20 +1,16 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.ShortMeridianRetractP
 
-/-!
-# CP1-A3 (G2): null-homotopy transfer from the exterior region to the deeper exterior region
--/
-
 set_option autoImplicit false
 noncomputable section
-open Set Function Filter Manifold GC.Endpoint DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Topology.Manifold
+open Set Function Filter Manifold DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Topology
 open scoped Manifold ContDiff Topology
 universe u
-namespace GC.LongTime.CuspP1
-open GC.LongTime
+namespace DifferentialGeometry.RicciFlow.LongTime
+open DifferentialGeometry.RicciFlow.LongTime
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g} {K : ℕ}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
   {cores : PersistentHyperbolicCores F K}
 
 theorem slide_mem_CPA3 (E : PersistentCuspExterior cores) {b : ℝ} (hb : 2 ≤ b) {t : ℝ}
@@ -36,9 +32,6 @@ theorem slide_mem_CPA3 (E : PersistentCuspExterior cores) {b : ℝ} (hb : 2 ≤ 
   refine (mem_region_image_iff_CPA3 E (start_le_of_deep_CPA3 E hb ht) i hD).mpr ?_
   exact (not_mem_interior_image_iff_CPA3 (E.truncation i) _).mpr (mem_iUnion.mpr ⟨q, _, rfl⟩)
 
-/-- **Null-homotopy transfer.** If the exterior-region loop `φ ∘ u` of the torus at the old cusp
-torus is null-homotopic in the region of `E`, then the corresponding loop at the deeper torus is
-null-homotopic in the region of the deepening. -/
 theorem nullhomotopic_transfer_CPA3 (E : PersistentCuspExterior cores) {b : ℝ} (hb : 2 ≤ b)
     {t : ℝ} (ht : (deepExteriorOf_CPA2 E hb).start ≤ t) (i : Fin cores.count)
     (q : Fin (E.truncation i).count)
@@ -53,7 +46,6 @@ theorem nullhomotopic_transfer_CPA3 (E : PersistentCuspExterior cores) {b : ℝ}
   have hc := hc_of_deep_CPA3 E hb ht
   have hmc : ContinuousOn (cores.map i t hc) (cores.domain i t : Set (cores.model i).Carrier) :=
     continuousOn_map_CPA3 i t hc
-  -- the sliding map
   let S : unitInterval × Torus → (cores.model i).Carrier := fun y =>
     (E.truncation i).cuspMap q (y.2, halfSpaceOneLift ((y.1 : ℝ) * b))
   have hSc : Continuous S := by
@@ -103,4 +95,4 @@ theorem nullhomotopic_transfer_CPA3 (E : PersistentCuspExterior cores) {b : ℝ}
       retrMap_comp_inclMap_CPA3, ContinuousMap.id_comp]
   rwa [hid] at this
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

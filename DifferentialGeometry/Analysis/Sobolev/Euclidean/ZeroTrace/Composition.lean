@@ -19,7 +19,6 @@ namespace DeGiorgi
 variable {d : ℕ} [NeZero d]
 local notation "E" => EuclideanSpace ℝ (Fin d)
 
-
 private theorem norm_gradLp_compSmoothBounded_le
     {Ω : Set E} (hΩ : IsOpen Ω) {u : E → ℝ} (hu : MemW1pWitness 2 u Ω)
     (Φ : ℝ → ℝ) (hΦ : ContDiff ℝ ∞ Φ) (hΦ0 : Φ 0 = 0)

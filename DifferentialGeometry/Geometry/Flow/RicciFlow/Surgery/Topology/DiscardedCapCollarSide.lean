@@ -8,7 +8,7 @@ noncomputable section
 open Set Function
 open DifferentialGeometry.Topology.ThreeManifold.Surgery
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.GeometricCutoffRecord
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord
 
 universe u
 
@@ -87,4 +87,4 @@ theorem exists_pos_negative_half_collar_mem_discardedCap
     · simpa only [hdb] using hd
     · exact (hnot (Or.inr (mem_iUnion.mpr ⟨⟨d, hdb⟩, hd⟩))).elim
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.GeometricCutoffRecord
+end DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord

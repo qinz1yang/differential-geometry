@@ -10,11 +10,11 @@ noncomputable section
 open Filter Set Bundle Manifold
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (CanonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (CanonicalWitness)
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 
 universe u
 
@@ -42,7 +42,6 @@ theorem TerminalLimitMetric.eventually_riemannianEDistOf_lt
   filter_upwards [h] with t ht
   exact (riemannianEDistOf_le_restrictOpen (G.flow.base.metric t)
     G.terminalRegularOpen x y).trans_lt ht
-
 
 theorem TerminalLimitMetric.scalar_le_on_small_ball_of_gradient_bound_on_time_window
     {P : OrientedThreeStage.{u}} {a s c : ℝ} {G : P.IncomingSlab a s}
@@ -91,7 +90,6 @@ theorem TerminalLimitMetric.scalar_le_on_small_ball_of_gradient_bound_on_time_wi
   have hh := scalar_le_on_ball_of_gradient_bound G.flow C.coe_nonneg htwoQ hgrad hb.le hd.le
   change G.flow.scalar t y.val ≤ 6 * Q
   simpa only [show (3 : ℝ) * (2 * Q) = 6 * Q by ring] using hh
-
 
 theorem TerminalLimitMetric.isCompact_small_ball_of_gradient_bound_on_time_window
     {P : OrientedThreeStage.{u}} {a s c : ℝ} {G : P.IncomingSlab a s}
@@ -170,7 +168,6 @@ theorem TerminalLimitMetric.scalar_le_on_small_ball_of_canonical
   exact L.scalar_le_on_small_ball_of_gradient_bound C hQ hqQ
     (fun z t ht hz v => (hcanonical z t ht hz).some.gradient v) x hx y hy
 
-
 theorem TerminalLimitMetric.isCompact_small_ball_of_canonical
     {P : OrientedThreeStage.{u}} {a s : ℝ} {G : P.IncomingSlab a s}
     (L : G.TerminalLimitMetric) {eps C1 q Q : ℝ} (C : ℝ≥0)
@@ -184,4 +181,4 @@ theorem TerminalLimitMetric.isCompact_small_ball_of_canonical
     (fun z t ht hz v => (hcanonical z t ht hz).some.gradient v)
     (fun z t ht hz => (hcanonical z t ht hz).some.time_derivative) x hx
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab

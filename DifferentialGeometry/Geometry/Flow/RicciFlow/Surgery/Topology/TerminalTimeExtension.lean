@@ -17,7 +17,7 @@ open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Tensor.Multilinear
 open DifferentialGeometry.Tensor.Coordinates
 open scoped Manifold ContDiff Topology BigOperators
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 
 universe u
 variable {P : OrientedThreeStage.{u}} {a s : ℝ} {G : P.IncomingSlab a s}
@@ -79,7 +79,6 @@ private theorem terminal_chartJet_error_lt {C ε : ℝ} (hC : 0 ≤ C) (hε : 0 
       _ = ε / 2 * (2 * (C + 1) * ((r : ℝ) + 1)) := by ring
   exact hprod.trans_lt (half_lt_self hε)
 
-
 theorem TerminalLimitMetric.chartGram_jets_tendsto_terminal
     (L : G.TerminalLimitMetric) (p x : G.terminalRegularOpen)
     (hxchart : x ∈ (chartAt ThreeSpace p).source) :
@@ -139,7 +138,6 @@ theorem TerminalLimitMetric.chartGram_jets_tendsto_terminal
     L.metric z hzK i j).trans (mul_le_mul_of_nonneg_left hsum hC)
   simpa only [hzy] using h.trans_lt hsmall
 
-
 theorem TerminalLimitMetric.chartGram_jets_continuousOn_closed
     (L : G.TerminalLimitMetric) {b : ℝ} (hab : a ≤ b)
     (p : G.terminalRegularOpen) (r : ℕ)
@@ -191,7 +189,6 @@ theorem TerminalLimitMetric.chartGram_jets_continuousOn_closed
     filter_upwards [nhdsWithin_le_nhds (continuous_fst.continuousAt.preimage_mem_nhds
       (Iio_mem_nhds htreg.2))] with q hq
     rw [L.extendedMetric_before hq]
-
 
 theorem TerminalLimitMetric.extendedMetric_hasDerivAt
     (L : G.TerminalLimitMetric) {t : ℝ} (ht : t ∈ Ioo a s)
@@ -260,7 +257,6 @@ theorem TerminalLimitMetric.extendedMetric_jointContMDiffOn
     chartGramMatrix (L.extendedMetric q.1) p
       ((extChartAt ThreeModel p).symm (extChartAt ThreeModel p q.2)) i j
   rw [(extChartAt ThreeModel p).left_inv (hsource hq.2)]
-
 
 theorem TerminalLimitMetric.chartGram_timeJets_contDiffOn_closed
     (L : G.TerminalLimitMetric) {b : ℝ} (hab : a ≤ b) (hbs : b < s)
@@ -412,7 +408,6 @@ private theorem exists_metric_timeJet_field
   funext s
   simp only [chartGramOnE, chartGramMatrix_apply, (extChartAt ThreeModel p).left_inv hxs]
 
-
 theorem TerminalLimitMetric.exists_time_derivative_fields
     (L : G.TerminalLimitMetric) {c : ℝ} (hac : a ≤ c) (hcb : c < s) :
     ∃ B : ℕ → ℝ → Tensor0SField (I := ThreeModel) (M := G.terminalRegularOpen) (n := ∞) 2,
@@ -446,5 +441,4 @@ theorem TerminalLimitMetric.exists_time_derivative_fields
   exact (hd.congr_deriv (hB (q + 1) t ht x).symm).congr_of_eventuallyEq
     (Filter.eventuallyEq_of_mem self_mem_nhdsWithin fun s hs => hB q s hs x) (hB q t ht x)
 
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab

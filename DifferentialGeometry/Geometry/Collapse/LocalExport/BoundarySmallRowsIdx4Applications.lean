@@ -3,22 +3,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroProducerV2
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroTransportApplicationsIdx
 import DifferentialGeometry.Geometry.Collapse.StaticCounterexamples
 
-/-!
-# The four index-shifted small consumers at BBR03's counterexample sequence (lane BDRY-IDX4)
-
-Non-vacuity of `bsa04_standing_eventually_IDX4`, `bsa06_scaled_ball_interior_eventually_IDX4`,
-`eventually_zero_shell_rank_scale_boundary_BZ1_IDX4` and
-`eventually_zero_shell_coordinate_original_BZ1_IDX4`: the accepted forms take sequences at `δ_n`
-for ALL `n`, an EMPTY hypothesis (`isEmpty_boundarySequence_ratio_IDX`); the restated forms take
-sequences at `δ_{n+1}`, the TYPE produced by BBR03's framework
-`exists_boundary_counterexample_sequence_of_no_threshold` (`StaticCounterexamples.lean`,
-B:10624–10625). Each is applied there without an adapter.
-
-* `bsa04_standing_eventually_bbr03_IDX4`, `bsa06_scaled_ball_interior_eventually_bbr03_IDX4`;
-* `eventually_zero_shell_rank_scale_boundary_bbr03_IDX4`,
-  `eventually_zero_shell_coordinate_original_bbr03_IDX4`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -28,19 +12,14 @@ open scoped Manifold ContDiff ENNReal Topology NNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-open DifferentialGeometry GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Hyperbolic
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 universe u
 
-/-- **BSA04.a consumer at BBR03's counterexample sequence (non-vacuity of
-`bsa04_standing_eventually_IDX4`).** For `0 < δ₀ ≤ δStar`, `K ≥ 2` and every certificate `Good`
-without a nonempty-boundary threshold, a counterexample sequence at the ratios `δ_{n+1}`
-(collapsed, derivative-controlled, no member satisfying `Good`) with the standing inequality at
-every point on a tail. -/
 theorem bsa04_standing_eventually_bbr03_IDX4 :
     ∃ δStar > 0, ∀ {δ₀ : ℝ}, 0 < δ₀ → δ₀ ≤ δStar → ∀ (K : ℕ), 2 ≤ K → ∀ (A : ℝ → ℝ)
       (Good : ∀ (W : CompactCarrier.{u}) (g : SmoothRiemannianMetric W.model W.Carrier) (w : ℝ),
@@ -67,12 +46,6 @@ theorem bsa04_standing_eventually_bbr03_IDX4 :
   exact ⟨W, hW, g, B, fun n => (hseq n).1, fun n => (hseq n).2.1, fun n => (hseq n).2.2,
     hP hδ₀ hδ₀S K hK A W g B (fun n => (hseq n).1) (fun n => (hseq n).2.1)⟩
 
-/-- **BSA06 consumer at BBR03's counterexample sequence (non-vacuity of
-`bsa06_scaled_ball_interior_eventually_IDX4`).** For `0 < δ₀ ≤ δStar`, `K ≥ 2`, `A > 0` and every
-certificate `Good` without a nonempty-boundary threshold, a counterexample sequence at the ratios
-`δ_{n+1}` (collapsed, derivative-controlled, no member satisfying `Good`) on which, for every
-buffer `b`, the scaled balls `B(p, b ρ_n(p))` at centers with `d > 10` lie in the interior on one
-tail. -/
 theorem bsa06_scaled_ball_interior_eventually_bbr03_IDX4 :
     ∃ δStar > 0, ∀ {δ₀ : ℝ}, 0 < δ₀ → δ₀ ≤ δStar → ∀ (K : ℕ), 2 ≤ K → ∀ (A : ℝ → ℝ),
       (∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) →
@@ -112,11 +85,6 @@ attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "I3" => 𝓘(ℝ, EuclideanSpace ℝ (Fin 3))
 
-/-- **The zero-shell rank / scale consumer at BBR03's counterexample sequence (non-vacuity of
-`eventually_zero_shell_rank_scale_boundary_BZ1_IDX4`).** Same prefix; for `0 < δ₀ ≤ δStar` and every
-certificate `Good` without a nonempty-boundary threshold, a connected counterexample sequence at
-the ratios `δ_{n+1}` (collapsed, derivative-controlled, no member satisfying `Good`) on which, for
-every choice of completions `ĝ_n`, the zero-shell rank and scale clauses hold on one tail. -/
 theorem eventually_zero_shell_rank_scale_boundary_bbr03_IDX4 :
     ∃ δStar > 0, ∀ (K : ℕ), 10 ≤ K → ∀ (A : ℝ → ℝ),
       (∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) →
@@ -173,12 +141,6 @@ theorem eventually_zero_shell_rank_scale_boundary_bbr03_IDX4 :
   exact ⟨W, hW, g, B, fun n => (hseq n).1, fun n => (hseq n).2.1, fun n => (hseq n).2.2,
     hP hT hTΛ he he1 hΛ hw hwc hδ₀ hδ₀S W g B (fun n => (hseq n).1) (fun n => (hseq n).2.1)⟩
 
-/-- **The original-coordinate consumer at BBR03's counterexample sequence (non-vacuity of
-`eventually_zero_shell_coordinate_original_BZ1_IDX4`).** Same prefix; for `0 < δ₀ ≤ δStar` and
-every certificate `Good` without a nonempty-boundary threshold, a connected counterexample sequence
-at the ratios `δ_{n+1}` (collapsed, derivative-controlled, no member satisfying `Good`) on which,
-for every choice of completions `ĝ_n`, the original-metric shell coordinate and the enlarged
-curvature hold on one tail. -/
 theorem eventually_zero_shell_coordinate_original_bbr03_IDX4 :
     ∃ δStar > 0, ∀ (K : ℕ), 10 ≤ K → ∀ (A : ℝ → ℝ),
       (∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) →

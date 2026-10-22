@@ -2,24 +2,6 @@ import Mathlib.Analysis.Calculus.ContDiff.Comp
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
 
-/-!
-# Regularity bootstrap for second-order identities of connection type (LFR11, kernel K1)
-
-Let `f : E → F` be `C²` on an open set `U` and satisfy
-`D²f z (v, w) = Df z (A z v w) - B (f z) (Df z v, Df z w)` on `U`, with `A` of class `C^m` on `U`
-and `B` of class `C^m` on a set containing `f '' U`. Then `f` is `C^{m+2}` on `U`
-(`contDiffOn_of_fderiv_fderiv_eq`, and `contDiffOn_of_fderiv_fderiv_eq_enat` for `m : ℕ∞`).
-
-Two instances are used for blueprint LFR11 (A:25566–25672):
-* `B = 0`, `F = ℝ`: a function whose chart Hessian is `Df ∘ Γ` (a parallel differential) is
-  `C^{K+1}` when `Γ` is `C^{K-1}` (the 1-form form of the parallel bootstrap);
-* the Levi-Civita transformation formula for a `C²` isometry between `C^K` metrics
-  (Matveev–Troyanov (2.4)), which then becomes `C^{K+1}`.
-
-The induction raises `Df` one order at a time: if `f ∈ C^{k+2}` and `k + 1 ≤ m`, the right-hand
-side is `C^{k+1}`, hence `D(Df) ∈ C^{k+1}`, `Df ∈ C^{k+2}` and `f ∈ C^{k+3}`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -32,7 +14,6 @@ namespace DifferentialGeometry.Analysis
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F]
   [NormedSpace ℝ F]
 
-/-- The bilinear map `(v, w) ↦ L (A v w) - B (L v) (L w)`. -/
 def connectionRHS (L : E →L[ℝ] F) (A : E →L[ℝ] E →L[ℝ] E) (B : F →L[ℝ] F →L[ℝ] F) :
     E →L[ℝ] E →L[ℝ] F :=
   (ContinuousLinearMap.compL ℝ E E F L).comp A -
@@ -54,8 +35,6 @@ theorem contDiffOn_connectionRHS {X : Type*} [NormedAddCommGroup X] [NormedSpace
   · exact (((ContinuousLinearMap.compL ℝ E F F).flip).contDiff.comp_contDiffOn hL).clm_comp
       (hB.clm_comp hL)
 
-/-- **Kernel K1 (connection bootstrap).** A `C²` solution of
-`D²f z (v, w) = Df z (A z v w) - B (f z) (Df z v) (Df z w)` with `C^m` coefficients is `C^{m+2}`. -/
 theorem contDiffOn_of_fderiv_fderiv_eq {U : Set E} (hU : IsOpen U) {V : Set F} {f : E → F}
     {m : ℕ} {A : E → E →L[ℝ] E →L[ℝ] E} {B : F → F →L[ℝ] F →L[ℝ] F}
     (hf : ContDiffOn ℝ 2 f U) (hfV : MapsTo f U V) (hA : ContDiffOn ℝ m A U)
@@ -99,8 +78,6 @@ theorem contDiffOn_of_fderiv_fderiv_eq {U : Set E} (hU : IsOpen U) {V : Set F} {
       exact absurd h (by simp)
   exact key m le_rfl
 
-/-- **Kernel K1, `ℕ∞` form.** With coefficients of class `C^m`, `m : ℕ∞`, the solution is
-`C^{m+2}` (smooth for `m = ∞`). -/
 theorem contDiffOn_of_fderiv_fderiv_eq_enat {U : Set E} (hU : IsOpen U) {V : Set F} {f : E → F}
     {m : ℕ∞} {A : E → E →L[ℝ] E →L[ℝ] E} {B : F → F →L[ℝ] F →L[ℝ] F}
     (hf : ContDiffOn ℝ 2 f U) (hfV : MapsTo f U V) (hA : ContDiffOn ℝ m A U)

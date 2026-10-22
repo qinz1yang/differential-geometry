@@ -1,4 +1,5 @@
 import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.RicciDeTurck.Remainder.Coefficient.L2JetMoser
+
 open DifferentialGeometry.Analysis.Sobolev
 
 set_option autoImplicit false
@@ -12,14 +13,14 @@ open scoped ENNReal NNReal BigOperators Manifold ContDiff
 
 namespace DifferentialGeometry.Analysis.Sobolev
 
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
 open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
   (linearizedRicciOrderZeroBaseCoeff linearizedRicciFirstOrderBaseCoeff)
 open DifferentialGeometry.Analysis.Spectral.DeTurck
-open DifferentialGeometry.PDE.DeTurck.RicciLinearization (metricPerturbationPath)
+open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization (metricPerturbationPath)
 
 private lemma norm_sq_le_two_sub {X : Type*} [SeminormedAddCommGroup X] (x y : X) :
     ‖x‖ ^ 2 ≤ 2 * ‖x - y‖ ^ 2 + 2 * ‖y‖ ^ 2 := by

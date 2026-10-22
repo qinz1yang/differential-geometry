@@ -5,7 +5,7 @@ open Bundle Manifold Set MeasureTheory
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -235,4 +235,4 @@ def curveShorteningRegularityInputMono
     K.product lambda hlambda hlambda_one T hT hTb J hJ c hc (le_trans hlen hL) (le_trans hcurv hΘ)
       tstar ht r hr hrR hlenr harc m x t htJ hlt hle
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening

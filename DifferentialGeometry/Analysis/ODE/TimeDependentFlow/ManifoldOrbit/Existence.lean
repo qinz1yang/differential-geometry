@@ -2,8 +2,8 @@ import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothDependence.Mani
 import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothInSpace.ChartOperator.ConventionBridge
 import DifferentialGeometry.Analysis.ODE.Existence.ForwardVariationalFromZero
 import Mathlib.Geometry.Manifold.IntegralCurve.Basic
-open DifferentialGeometry.Geometry.Curvature
 
+open DifferentialGeometry.Geometry.Curvature
 
 open Set Function Filter Metric Bundle
 open scoped Topology NNReal ContDiff Manifold

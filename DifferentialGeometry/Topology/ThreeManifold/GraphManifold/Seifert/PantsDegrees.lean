@@ -1,54 +1,15 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledGoodness
 
-/-!
-# Degrees on the pants and goodness of one-filling blocks
-
-Chapter 6, packet K10c.
-
-Torus maps. Paths in a topological group satisfy the interchange law, so π₁ of a pointwise
-product of maps is the product of the translated π₁ maps (`fundamentalGroup_map_mul`). On the
-torus, K02's `torusAut` is homotopy invariant (`torusAut_eq_of_homotopy'`), translations act
-trivially, and hence `torusMapMatrix` is additive in pointwise products (`torusMapMatrix_mul`),
-vanishes on constants and satisfies `torusMapMatrix_zpow`. The coordinate maps `torusFst`
-(`(s, w) ↦ (s, 1)`) and `torusSwap` have matrices `!![1, 0; 0, 0]` and `!![0, 1; 1, 0]`.
-
-Circle degree. `circleDegree u` is the `(0, 0)` entry of the matrix of `(s, w) ↦ (u s, 1)`, whose
-matrix is `!![circleDegree u, 0; 0, 0]`. It is additive (`circleDegree_mul`, `circleDegree_inv`),
-`1` on the identity, `0` on constants and invariant along a family `I × S¹ → S¹`
-(`circleDegree_eq_of_family`).
-
-Pants. For any `PlanarBase k`, read through its embedding onto the round model,
-`boundaryRetraction j` (K10) has degree `1` on circle `j`. For a hole `j`, the retraction (the
-conjugated angle about the hole centre) has degree `-1` on the outer circle (the family
-`conj (3t - s c)`, `planarOuterFamily`) and `0` on another hole at distance `> 1`
-(`d + s t / 2`, `planarHoleFamily`). The collars orient the outer circle counterclockwise and the
-holes clockwise, which gives these signs. An angle map about the origin is not defined on the
-pants (the origin lies in `planarModel 3`), and none is needed. For `k = 3`,
-`pantsTransverse f` (the other hole's retraction if `f` is a hole, the quotient of the two hole
-retractions if `f` is the outer circle) has degree `0` exactly on circle `f`
-(`circleDegree_pantsTransverse`).
-
-Theta maps. On a product-fibred piece, `solidTheta e = (fibre, 1)^e` and
-`productTheta f p q = (r_f, 1)^{-q} · (fibre, 1)^p · (1, v_f)` (`r_f` the retraction, `v_f` the
-transverse map). On port `a` their matrices are `!![0, e; 0, 0]` and
-`!![-q deg(r_f ∘ ι_a), p; deg(v_f ∘ ι_a), 0]`. With `e = p M₁₁ - q M₀₁` (`M` the matrix of the
-filling's matching, first column `±(p, q)`), K10b's seam condition holds. The determinant on a
-free port is `-p deg(v_f ∘ ι_a) ≠ 0`, since `p > 0`. Hence `isGoodBlock_of_one_filling`: every
-Seifert block over a pants base with one filling is good, whatever the filling, and
-`isGoodBlock_of_fillingCount_le_one`: `FilledBlockGoodness` holds for at most one filling. Two
-fillings (`D²(p₁, p₂)`) remain open.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 open Set Multiplicative
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology ComplexConjugate unitInterval
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 section BasepointChange
 
@@ -115,8 +76,8 @@ theorem torusAut_eq_of_homotopy' {f g : C(Torus, Torus)} (H : f.Homotopy g) :
     torusAut_eq g ((PathConnectedSpace.somePath torusBase (f torusBase)).trans
       (H.evalAt torusBase))]
   ext a
-  have h := congrArg (fun φ => φ a) (GC.Topology.homotopy_track f g H torusBase)
-  simp only [GC.Topology.markedMap, MonoidHom.comp_apply, MulEquiv.coe_toMonoidHom] at h ⊢
+  have h := congrArg (fun φ => φ a) (DifferentialGeometry.Topology.homotopy_track f g H torusBase)
+  simp only [DifferentialGeometry.Topology.markedMap, MonoidHom.comp_apply, MulEquiv.coe_toMonoidHom] at h ⊢
   rw [← h, changeBasepoint_trans]
 
 theorem torusMapMatrix_eq_of_homotopy {f g : C(Torus, Torus)} (H : f.Homotopy g) :
@@ -146,8 +107,8 @@ theorem torusAut_mul_apply (F G : C(Torus, Torus)) (a : FundamentalGroup Torus t
       MonoidHom.id_comp]
   rw [hF, hG, torusAut_eq (F * G) β, torusAut_eq ((mulRightMap _).comp F) β,
     torusAut_eq ((mulLeftMap _).comp G) β]
-  simp only [GC.Topology.markedMap, MonoidHom.comp_apply, MulEquiv.coe_toMonoidHom,
-    GC.Topology.fundamentalGroup_map_comp]
+  simp only [DifferentialGeometry.Topology.markedMap, MonoidHom.comp_apply, MulEquiv.coe_toMonoidHom,
+    DifferentialGeometry.Topology.fundamentalGroup_map_comp]
   rw [fundamentalGroup_map_mul, map_mul]
   rfl
 
@@ -176,7 +137,7 @@ theorem torusMapMatrix_const (c : Torus) : torusMapMatrix (ContinuousMap.const T
   obtain ⟨g, rfl⟩ := exists_toAdd_torusCoordinates v
   rw [torusMapMatrix_mulVec, Matrix.zero_mulVec,
     torusAut_eq _ (PathConnectedSpace.somePath torusBase c)]
-  simp only [GC.Topology.markedMap, MonoidHom.comp_apply, fundamentalGroup_map_const, map_one,
+  simp only [DifferentialGeometry.Topology.markedMap, MonoidHom.comp_apply, fundamentalGroup_map_const, map_one,
     toAdd_one]
 
 theorem torusMapMatrix_one : torusMapMatrix (1 : C(Torus, Torus)) = 0 :=
@@ -589,4 +550,4 @@ theorem isGoodBlock_of_fillingCount_le_one (B : SeifertBlock W d) (hports : 0 < 
 
 end SeifertBlock
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

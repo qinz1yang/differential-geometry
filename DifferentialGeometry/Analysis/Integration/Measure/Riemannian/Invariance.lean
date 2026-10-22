@@ -10,7 +10,6 @@ import Mathlib.Geometry.Manifold.VectorBundle.Tangent
 import Mathlib.LinearAlgebra.Matrix.ToLin
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 
-
 noncomputable section
 
 open Bundle Manifold Set MeasureTheory
@@ -19,7 +18,6 @@ open scoped Manifold Topology ContDiff ENNReal Matrix
 namespace DifferentialGeometry
 namespace Integral
 namespace Measure
-
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]

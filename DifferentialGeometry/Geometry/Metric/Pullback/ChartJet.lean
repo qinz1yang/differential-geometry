@@ -2,15 +2,6 @@ import DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.MetricCom
 import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
 import DifferentialGeometry.Geometry.Metric.Pullback.Local
 
-/-!
-# Chart representatives of pulled-back metrics at interior points
-
-At an intrinsic interior point of the source (the source may have boundary), the chart
-representative of the pull-back inner product `F^* g` at `y` is the chart representative of `g`
-at `φ y` evaluated on `Dφ y`, where `φ` is `F` written in the two charts. The chart
-representative of a smooth metric is smooth on the chart target.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -32,8 +23,6 @@ variable {EN HN N E H M : Type*}
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-/-- The chart-frame derivative identity at a point whose chart image is interior to the model
-range (the source model may have boundary). -/
 theorem trivToE_mfderiv_trivFromE_of_mem_interior
     {f : N → M} (a p : N) (b : M)
     (hp : p ∈ (chartAt HN a).source) (hpi : extChartAt IN a p ∈ interior (range IN))
@@ -78,9 +67,6 @@ theorem trivToE_mfderiv_trivFromE_of_mem_interior
           (extChartAt IN a p) v)) at hchainE
   exact hchainE.symm
 
-/-- **Chart formula of a pull-back.** At `y` in the chart target at `x₀`, interior to the model
-range, the chart representative of `F^* g` is `g`'s chart representative at `b`, evaluated at
-`φ y` on `Dφ y`, where `φ z = extChartAt b (F ((extChartAt x₀).symm z))`. -/
 theorem localPullInner_trivFromE_eq_chartMetricBilin (g : SmoothRiemannianMetric I M)
     (F : N → M) (x₀ : N) (b : M) {y : EN} (hy : y ∈ (extChartAt IN x₀).target)
     (hyi : y ∈ interior (range IN))
@@ -109,7 +95,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-/-- The chart representative of a smooth metric is smooth on the chart target. -/
 theorem contDiffOn_chartMetricBilin_target (g : SmoothRiemannianMetric I M) (a : M) :
     ContDiffOn ℝ ∞ (chartMetricBilin g a) (extChartAt I a).target := by
   apply contDiffOn_clm_apply.mpr
@@ -132,8 +117,6 @@ theorem contDiffOn_chartMetricBilin_target (g : SmoothRiemannianMetric I M) (a :
     exact ((Operator.chartGramOnE_contDiffOn g a i j).mul contDiffOn_const).mul contDiffOn_const
   exact hs.congr (fun z _ => hEq z)
 
-/-- At an intrinsic interior point, the chart representative of a smooth metric is smooth at the
-chart image. -/
 theorem contDiffAt_chartMetricBilin_of_isInteriorPoint (g : SmoothRiemannianMetric I M)
     {a : M} (ha : I.IsInteriorPoint a) :
     ContDiffAt ℝ ∞ (chartMetricBilin g a) (extChartAt I a a) :=

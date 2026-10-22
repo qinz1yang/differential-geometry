@@ -6,9 +6,9 @@ noncomputable section
 open Set Manifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem SpatialNeck.exists_outward_graph_orientation
     {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
@@ -53,4 +53,4 @@ theorem SpatialNeck.exists_outward_graph_orientation
       change nk.map (nk.center, -t) ∉ W
       simpa only [hzero, zero_sub] using hh
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

@@ -1,35 +1,17 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySublevelPieces
 
-/-!
-# Chapter-14 assembly, bridges B1-interior and B1-complement
-
-The defining function `f` lives only on an open set `U ⊆ int W`, where its level `{f = c}` is
-regular, and the sublevel `K = {x ∈ U | f x ≤ c}` is compact. A smooth cutoff `χ` equal to `1`
-near `K` and to `0` near `W \ U` gives the global function `F = χ f + (1 − χ)(c + 1)`, smooth on `W`,
-equal to `f` near `K`, with `{F ≤ c} = K`, `{F < c} = {x ∈ U | f x < c}` and `{F = c} = {x ∈ U | f x = c}`
-(`exists_regular_extension_of_interior_sublevel`). B1-relative
-(`exists_pieces_of_regular_sublevel`) applied to `F` gives B1-interior, and applied to `2c − F` gives
-B1-complement: the closed complement `W \ {x ∈ U | f x < c}`, whose boundary is `∂W ∪ {f = c}`.
-
-Both are the frozen statements of the assembly design
-(`docs/geometrization/chapter14/design-fc39-fc42-assembly-20261004.md`, §4 row §2).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Filter
-open DifferentialGeometry GC.Endpoint Manifold
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-/-- **The cutoff extension.** A defining function on an open subset of the interior with a regular
-level and a compact sublevel extends, near the sublevel, to a smooth function on all of `W` with
-the same sublevel, strict sublevel and level. -/
 theorem exists_regular_extension_of_interior_sublevel (W : CompactCarrier.{u})
     (U : TopologicalSpace.Opens W.Carrier) (hU : (U : Set W.Carrier) ⊆ W.interior)
     (f : W.Carrier → ℝ) (c : ℝ) (hf : ContMDiffOn W.model 𝓘(ℝ, ℝ) ∞ f U)
@@ -101,9 +83,6 @@ theorem exists_regular_extension_of_interior_sublevel (W : CompactCarrier.{u})
       rw [hFeqK x hxU hfx.le]
       exact hfx
 
-/-- **B1-interior (regular domain inside an open set of the interior).** The defining function
-lives only on `U ⊆ W.interior` and the sublevel `{x ∈ U | f x ≤ c}` is compact. Reduced to
-B1-relative by a cutoff, or proved directly on the boundaryless open submanifold `U`. -/
 theorem exists_pieces_of_interior_sublevel (W : CompactCarrier.{u})
     (U : TopologicalSpace.Opens W.Carrier) (hU : (U : Set W.Carrier) ⊆ W.interior)
     (f : W.Carrier → ℝ) (c : ℝ) (hf : ContMDiffOn W.model 𝓘(ℝ, ℝ) ∞ f U)
@@ -135,9 +114,6 @@ theorem exists_pieces_of_interior_sublevel (W : CompactCarrier.{u})
     · intro hc
       exact Or.inr ((heq _).mpr ⟨(hmem k q).1, hc⟩)
 
-/-- **B1-complement.** The closed complement `W \ {x ∈ U | f x < c}` of a B1-interior domain is a
-B1-relative domain: same components statement, boundary `∂W ∪ {f = c}`. Used for the complement
-of the rounded circle region (the ball–handle side of the common rounding). -/
 theorem exists_pieces_of_interior_superlevel (W : CompactCarrier.{u})
     (U : TopologicalSpace.Opens W.Carrier) (hU : (U : Set W.Carrier) ⊆ W.interior)
     (f : W.Carrier → ℝ) (c : ℝ) (hf : ContMDiffOn W.model 𝓘(ℝ, ℝ) ∞ f U)
@@ -176,4 +152,4 @@ theorem exists_pieces_of_interior_superlevel (W : CompactCarrier.{u})
   · intro k q
     rw [hbd k q, hGeq, heq]
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

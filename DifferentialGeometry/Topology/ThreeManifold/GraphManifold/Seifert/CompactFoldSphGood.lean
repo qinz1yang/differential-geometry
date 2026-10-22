@@ -1,28 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphValid
 
-/-!
-# The open pieces of the spherical fold and the good set
-
-Lane CF-S3, tier 3, curvature `+4` (design `docs/geometrization/handoffs/
-20261004-design-cf-compact-triangle-fold.md`, §5, review 23 §6.1: a gluing certificate made of
-open sets on which the fold is given by one smooth formula with positive Jacobian).
-
-The three bridges are polar maps about `3/2`, `3/2`, `-3/2` with a modulus
-`3/2 + κ T(‖sphMoeb v ·‖)` depending on the chordal distance to one vertex only, so the polar
-Jacobian formula along the Möbius circles `sphCirc v z` gives positive Jacobians
-(`det_polar_sph_bridge`, `det_fderiv_sphBridgeOne_pos`, `det_fderiv_sphBridgeTwo_pos`,
-`det_fderiv_sphBridgeZero_pos`).
-
-Nine open pieces carry one formula each (`sphPieceApexOne`, …, `sphPieceJunctionTwo`). Each piece
-contains the chart conditions of the coordinates it uses and the strict negations of the earlier
-branches of `sphPreFold` that must not fire, so `sphPreFold` equals the formula on the piece
-(`sphPreFold_eq_*`); the formula is smooth there with positive Jacobian off `v₁, v₂`
-(`sphGood_*`). The angle orders of the corners come from the signs of the real parts of the bridge
-points relative to the centre (`halfArg_lt_negHalfArg_of_re`). The union `sphGoodSet` is open and
-`sphPreFold` is smooth on it with positive Jacobian off `v₁, v₂` (`sphGood_sphPreFold`,
-`contDiffAt_sphPreFold_of_good`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -30,7 +7,7 @@ noncomputable section
 open Complex Set Filter
 open scoped ComplexConjugate ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 theorem det_polar_sph_bridge {c τ : ℝ} {a z : ℂ} {Θ : ℂ → ℝ} {g : ℂ → ℂ} (hτ : 0 ≤ τ)
     (ha : 1 + conj a * z ≠ 0) (hne : sphMoeb a z ≠ 0)
@@ -769,4 +746,4 @@ end Spherical
 
 end CompactShape
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

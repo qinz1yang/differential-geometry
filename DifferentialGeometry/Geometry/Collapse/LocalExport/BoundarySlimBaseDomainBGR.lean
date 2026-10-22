@@ -1,18 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimDomainFrontierBCF
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroFaceSaturatedApplicationsBGR
 
-/-!
-# The relative frontier of `D₃` without the standard face parametrization (S-BCG-ROWS2 G29)
-
-B-BCF134's `relFrontier_slimBaseDomain_subset_BCF` takes the structure
-`Z : BoundaryActualZeroDomains_BIFc` but uses only its field `face_saturated`. With G25's
-`face_saturated_actual_BGR` (from the analytic half of the actual zero domains and the connected
-whole fibres) the statement holds on the enhanced chain from `Bs`, `WF` and E4's premises:
-
-* **`relFrontier_slimBaseDomain_of_chain_BGR`**: `D₃ ∖ int_{B₃} D₃ ⊆ f₃(∂M₁ ∩ X₃)` (BCF01 G1a
-  input).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -20,8 +8,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -50,8 +38,6 @@ namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-/-- **`D₃ ∖ int_{B₃} D₃ ⊆ f₃(∂M₁ ∩ X₃)` on the enhanced chain** (properness of `f₃|X₃` and the
-saturation of `M₁`, `face_saturated_actual_BGR`; premises `hεr : εr < 1/2` of ZSP02 and E4's). -/
 theorem relFrontier_slimBaseDomain_of_chain_BGR {Bs : BoundaryGaf02BasesV2 C.toChain}
     (WF : BoundaryWholeFiberSpecV2 C.toChain Bs) (hεr : εr < 1 / 2) {rd : ℝ} (hrd : 0 < rd)
     (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)

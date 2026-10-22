@@ -2,42 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.BoundaryPacketsOutBFRZSeqBSTD1
 import DifferentialGeometry.Geometry.Collapse.BoundaryRegister
 import DifferentialGeometry.Geometry.Fibration.ActualWholeSupportCount
 
-/-!
-# The boundary producer's early thresholds as top-level definitions (lane BSTG-D1, D61-11 D1)
-
-Dispositions of task 61, D61-11 (draft §7.2): the per-sequence assignment
-`exists_boundarySequenceAssignment (early) (S)` takes the early choices as an INPUT, so every
-legal early choice must have a continuation. In the boundary staged adapter of lane BSTG
-(`exists_bdry_staged_assignment_BSTG`) the early prefix is an OUTPUT, and its prefix record
-`C14PreFinal` stores the producer's threshold outputs (`β₀ σ₀ Δ₀ …`) only with inequality facts.
-Here the threshold outputs of the boundary producer (T3B on `LocalPacketsOnBFRZ` per member at the
-counterexample index `n + 1`, `lc88_boundary_packets_BFRZ_out_succ_BSTD1`) are exported as
-top-level Skolem data, by the `choose` / `dite` pattern of `exists_closed_realization_C14D_VAL6`
-(each threshold a function of the parameters BEFORE it, guarded by the producer's conditions):
-
-* `BdryParamsCollar_BSTD1 ⊂ … ⊂ BdryParamsZero_BSTD1 ⊂ BoundaryEarlyParams_BSTD1`: the producer's
-  parameters, one structure per binder group (`γ βc γc | β₂ Δ | σc ε μ τ s b' s' | σ Λ | w |
-  b σs vs | β ζ cap | T e`); a threshold reads only the structure BEFORE it (quantifier order
-  by type).
-* `BoundaryProducerThresholds_BSTD1`: `δStar a₂ β₀ σ₀ Δ₀ τ₀ bc₀ a₀ b₁ w₀ bd₀ b₀ εr δ' Λz` as such
-  functions, with positivity and the producer's own output facts (`β₀ ≤ a₂`, `εr < 1/4`,
-  `εr < cap`).
-* `BoundaryEarlyOver_BSTD1 Θ`: the parameters with EXACTLY the producer's conditions read against
-  `Θ`, the early boundary layer (D61-11 D4: `ϑ : Fin 3 → ℝ` (`ϑ₁ = ϑ 0`, `ϑ = min_j ϑ_j`), the stage
-  constant `c₃ ≥ 0`, the profile constant `P_* ≥ 1`, the whole-list count `N ≥ N_TCP + 1`
-  (`tcp01SupportBound`, lane C14-COUNT; never the number of boundary components)) and the boundary
-  caps of lane BSTG (`w < ω₃/4`, `vs < ϑ₃/4`). No field states a continuation.
-* `BoundaryStandingSequence_BSTD1 K A δStar`: one standing sequence of BBR03 (ratios `δ_{n+1}`,
-  `0 < δ₀ ≤ δStar`, connected universe-`0` carriers, nearly cuspidal boundary, volume collapse,
-  derivative control with `A`).
-* `exists_bdryThresholds_BSTD1`: there are thresholds `Θ` such that EVERY early choice over `Θ` and
-  EVERY standing sequence with `δ₀ ≤ Θ.δStar` have T3B-BFRZ's continuation (`V ≥ T`, `δ < δ'`, then
-  for all `Lmax, βd, εN > 0` the per-member conclusion on a tail).
-* `bdryThresholds_BSTD1 K hK A hA` (top-level `Classical.choose`), `BoundaryEarlyChoices_BSTD1`
-  (early choices over it) and `bdry_early_continuation_BSTD1` (the continuation for every legal
-  early choice: `early` is an input).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -45,10 +9,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Analysis.Calculus
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Riemannian.Geodesic
@@ -58,20 +22,15 @@ namespace DifferentialGeometry.Geometry.Collapse
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-/-! ### The producer's parameters, one structure per binder group -/
-
-/-- The parameters of the binder groups `γ | βc γc`. -/
 structure BdryParamsCollar_BSTD1 where
   γ : ℝ
   βc : ℝ
   γc : ℝ
 
-/-- … then `β₂ Δ`. -/
 structure BdryParamsScale_BSTD1 extends BdryParamsCollar_BSTD1 where
   β₂ : ℝ
   Δ : ℝ
 
-/-- … then `σc ε μ τ s b' s'`. -/
 structure BdryParamsEdge_BSTD1 extends BdryParamsScale_BSTD1 where
   σc : ℝ
   ε : ℝ
@@ -81,38 +40,27 @@ structure BdryParamsEdge_BSTD1 extends BdryParamsScale_BSTD1 where
   b' : ℝ
   s' : ℝ
 
-/-- … then `σ Λ`. -/
 structure BdryParamsLip_BSTD1 extends BdryParamsEdge_BSTD1 where
   σ : ℝ
   Λ : ℝ
 
-/-- … then `w`. -/
 structure BdryParamsVol_BSTD1 extends BdryParamsLip_BSTD1 where
   w : ℝ
 
-/-- … then `b σs vs`. -/
 structure BdryParamsSlim_BSTD1 extends BdryParamsVol_BSTD1 where
   b : ℝ
   σs : ℝ
   vs : ℝ
 
-/-- … then `β ζ cap`. -/
 structure BdryParamsZero_BSTD1 extends BdryParamsSlim_BSTD1 where
   β : ℕ → ℝ
   ζ : ℝ
   cap : ℝ
 
-/-- **All parameters of the boundary producer before the sequence** (the last group `T e`). -/
 structure BoundaryEarlyParams_BSTD1 extends BdryParamsZero_BSTD1 where
   T : ℝ
   e : ℝ
 
-/-! ### The exported thresholds -/
-
-/-- **The boundary producer's threshold outputs as functions** (D61-11 D1): each output is a
-function of the parameters before it (`β₀(γ)`, `σ₀, Δ₀ (γ βc γc)`, `τ₀, bc₀ (… β₂ Δ)`,
-`a₀, b₁ (… s')`, `w₀ (… Λ)`, `bd₀ (… w)`, `b₀ (… vs)`, `εr, δ', Λz (… cap)`), with the producer's
-own facts about its outputs. -/
 structure BoundaryProducerThresholds_BSTD1 where
   δStar : ℝ
   a₂ : ℝ
@@ -148,12 +96,6 @@ structure BoundaryProducerThresholds_BSTD1 where
   DP_pos : ∀ p, 0 < DP p
   LZ_pos : ∀ p, 0 < LZ p
 
-/-! ### Early choices over the thresholds -/
-
-/-- **An early choice over the thresholds `Θ`** (D61-11 D1 + D4): the producer's parameters with
-EXACTLY the producer's conditions, each read against `Θ` at the parameters before it; the early
-boundary layer `ϑ` (three positive tolerances; `ϑ₁ = ϑ 0`, `ϑ₃ = ϑ 2`), `c₃ ≥ 0`, `P_* ≥ 1`,
-`N ≥ N_TCP + 1`; and the boundary caps `w < ω₃/4`, `vs < ϑ₃/4`. -/
 structure BoundaryEarlyOver_BSTD1 (Θ : BoundaryProducerThresholds_BSTD1) extends
     BoundaryEarlyParams_BSTD1 where
   γ_pos : 0 < γ
@@ -222,16 +164,12 @@ structure BoundaryEarlyOver_BSTD1 (Θ : BoundaryProducerThresholds_BSTD1) extend
   T_ge : 20 * Θ.LZ toBdryParamsZero_BSTD1 ≤ T
   e_pos : 0 < e
   e_lt : e < 1 / 40
-  /-- D4: the three boundary tolerances `ϑ₁, ϑ₂, ϑ₃` (BR11). -/
   ϑ : Fin 3 → ℝ
   ϑ_pos : ∀ j, 0 < ϑ j
-  /-- D4: the stage constant `c₃` (BRegPhysical's `ε_∂ = 20 c₃ r_∂`). -/
   c₃ : ℝ
   c₃_nonneg : 0 ≤ c₃
-  /-- D4: the profile constant `P_*` (BCG.0). -/
   Pstar : ℝ
   one_le_Pstar : 1 ≤ Pstar
-  /-- D4: the augmented whole-list count `N_int + 1` (never the number of boundary components). -/
   N : ℕ
   N_ge : tcp01SupportBound + 1 ≤ N
   w_lt_cap : w < boundaryVolumeCap
@@ -241,16 +179,12 @@ namespace BoundaryEarlyOver_BSTD1
 
 variable {Θ : BoundaryProducerThresholds_BSTD1}
 
-/-- The producer's radial output `εr` at the early choice. -/
 def εr (E : BoundaryEarlyOver_BSTD1 Θ) : ℝ := Θ.ER E.toBdryParamsZero_BSTD1
 
-/-- The producer's cone-error bound `δ'` at the early choice. -/
 def δ' (E : BoundaryEarlyOver_BSTD1 Θ) : ℝ := Θ.DP E.toBdryParamsZero_BSTD1
 
-/-- The producer's zero-scale output `Λz` at the early choice. -/
 def Λz (E : BoundaryEarlyOver_BSTD1 Θ) : ℝ := Θ.LZ E.toBdryParamsZero_BSTD1
 
-/-- `ϑ = min_j ϑ_j` (BRegPhysical). -/
 def ϑmin (E : BoundaryEarlyOver_BSTD1 Θ) : ℝ := min (E.ϑ 0) (min (E.ϑ 1) (E.ϑ 2))
 
 theorem ϑmin_pos (E : BoundaryEarlyOver_BSTD1 Θ) : 0 < E.ϑmin :=
@@ -269,12 +203,6 @@ theorem Δ_pos (E : BoundaryEarlyOver_BSTD1 Θ) : 0 < E.Δ := by
 
 end BoundaryEarlyOver_BSTD1
 
-/-! ### One standing sequence -/
-
-/-- **One standing sequence of BBR03** at the ratios
-`δ_{n+1} = boundaryCounterexampleRatio δ₀ (n+1)` with `0 < δ₀ ≤ δStar`: connected universe-`0`
-carriers with nearly cuspidal boundary, volume collapse and derivative control with `A` (the
-boundary producer's standing hypotheses). -/
 structure BoundaryStandingSequence_BSTD1 (K : ℕ) (A : ℝ → ℝ) (δStar : ℝ) where
   δ₀ : ℝ
   δ₀_pos : 0 < δ₀
@@ -288,9 +216,6 @@ structure BoundaryStandingSequence_BSTD1 (K : ℕ) (A : ℝ → ℝ) (δStar : �
 
 attribute [local instance] BoundaryStandingSequence_BSTD1.conn
 
-/-! ### The Skolem export -/
-
-/-- A guarded choice satisfies every property that both branches satisfy. -/
 theorem dite_mem_BSTD1 {P : Prop} [Decidable P] {f : P → ℝ} {c : ℝ} (R : ℝ → Prop)
     (hf : ∀ h, R (f h)) (hc : R c) : R (if h : P then f h else c) := by
   by_cases h : P
@@ -299,11 +224,6 @@ theorem dite_mem_BSTD1 {P : Prop} [Decidable P] {f : P → ℝ} {c : ℝ} (R : �
   · rw [dite_eq_right h]
     exact hc
 
-/-- **The boundary producer's thresholds, exported** (D61-11 D1; the `choose` / `dite` pattern of
-`exists_closed_realization_C14D_VAL6`): there are thresholds `Θ` such that for EVERY early choice
-`E` over `Θ` and EVERY standing sequence `S` with `δ₀ ≤ Θ.δStar` the producer's continuation holds:
-`V ≥ T`, `δ < δ'`, and for all `Lmax, βd, εN > 0` every late member carries T3B-BFRZ's per-member
-conclusion at the ratio `δ_{n+1}`, the BCP04.a index `n + 1` and exactly `E`'s parameters. -/
 theorem exists_bdryThresholds_BSTD1 (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) :
     ∃ Θ : BoundaryProducerThresholds_BSTD1, ∀ (E : BoundaryEarlyOver_BSTD1 Θ)
@@ -315,7 +235,6 @@ theorem exists_bdryThresholds_BSTD1 (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
           Lmax E.τ E.γ δ E.εr E.e E.T V E.vs E.ζ E.Λz βd εN := by
   classical
   obtain ⟨δStar, hδStar, a₂, ha₂, hP⟩ := lc88_boundary_packets_BFRZ_out_succ_BSTD1 K hK A hA
-  -- `β₀ (γ)`
   let C1 : ℝ → Prop := fun γ => 0 < γ ∧ γ < 1 / 10
   have hP1 : ∀ (γ : ℝ) (hc : C1 γ), _ := fun γ hc => hP γ hc.1 hc.2
   have hS1 := fun (γ : ℝ) (hc : C1 γ) => Classical.choose_spec (hP1 γ hc)
@@ -324,7 +243,6 @@ theorem exists_bdryThresholds_BSTD1 (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
   have hβ₀a := fun (γ : ℝ) (hc : C1 γ) => (hS1 γ hc).2.1
   have hP := fun (γ : ℝ) (hc : C1 γ) => (hS1 γ hc).2.2
   let B0 : ℝ → ℝ := fun γ => if hc : C1 γ then β₀ γ hc else a₂
-  -- `σ₀, Δ₀ (γ βc γc)`
   let C2 : BdryParamsCollar_BSTD1 → Prop := fun p =>
     C1 p.γ ∧ (0 < p.βc ∧ p.βc < p.γc / 1000 ∧ 0 < p.γc ∧ p.γc < 1 / 100)
   have hP2 : ∀ (p : BdryParamsCollar_BSTD1) (hc : C2 p), _ := fun p hc =>
@@ -341,7 +259,6 @@ theorem exists_bdryThresholds_BSTD1 (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
   have hP := fun (p : BdryParamsCollar_BSTD1) (hc : C2 p) => (hS2c p hc).2
   let S0 : BdryParamsCollar_BSTD1 → ℝ := fun p => if hc : C2 p then σ₀ p hc else 1
   let D0 : BdryParamsCollar_BSTD1 → ℝ := fun p => if hc : C2 p then Δ₀ p hc else 1
-  -- `τ₀, bc₀ (… β₂ Δ)`
   let C3 : BdryParamsScale_BSTD1 → Prop := fun p =>
     C2 p.toBdryParamsCollar_BSTD1 ∧ (0 < p.β₂ ∧ p.β₂ ≤ B0 p.γ ∧ p.β₂ < 1 / 100 ∧
       100 / p.β₂ < p.Δ ∧ D0 p.toBdryParamsCollar_BSTD1 ≤ p.Δ)
@@ -361,7 +278,6 @@ theorem exists_bdryThresholds_BSTD1 (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
   have hP := fun (p : BdryParamsScale_BSTD1) (hc : C3 p) => (hS3c p hc).2
   let T0 : BdryParamsScale_BSTD1 → ℝ := fun p => if hc : C3 p then τ₀ p hc else 1
   let BC : BdryParamsScale_BSTD1 → ℝ := fun p => if hc : C3 p then bc₀ p hc else 1
-  -- `a₀, b₁ (… σc ε μ τ s b' s')`
   let C4 : BdryParamsEdge_BSTD1 → Prop := fun p =>
     C3 p.toBdryParamsScale_BSTD1 ∧
     (0 < p.σc ∧ p.σc ≤ S0 p.toBdryParamsCollar_BSTD1 ∧ p.σc < 1 ∧ 0 < p.ε ∧ p.ε < 1 / 100 ∧
@@ -388,7 +304,6 @@ theorem exists_bdryThresholds_BSTD1 (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
   have hP := fun (p : BdryParamsEdge_BSTD1) (hc : C4 p) => (hS4b p hc).2.2
   let A0 : BdryParamsEdge_BSTD1 → ℝ := fun p => if hc : C4 p then a₀ p hc else 1
   let B1 : BdryParamsEdge_BSTD1 → ℝ := fun p => if hc : C4 p then b₁ p hc else 1
-  -- `w₀ (… σ Λ)`
   let C5 : BdryParamsLip_BSTD1 → Prop := fun p =>
     C4 p.toBdryParamsEdge_BSTD1 ∧
     (0 < p.σ ∧ p.σ ≤ a₂ ∧ p.σ ≤ threeSplittingExclusionThreshold.{0, 0} ∧
@@ -406,7 +321,6 @@ theorem exists_bdryThresholds_BSTD1 (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
   have hw₀ := fun (p : BdryParamsLip_BSTD1) (hc : C5 p) => (hS5 p hc).1
   have hP := fun (p : BdryParamsLip_BSTD1) (hc : C5 p) => (hS5 p hc).2
   let W0 : BdryParamsLip_BSTD1 → ℝ := fun p => if hc : C5 p then w₀ p hc else 1
-  -- `bd₀ (… w)`
   let C6 : BdryParamsVol_BSTD1 → Prop := fun p =>
     C5 p.toBdryParamsLip_BSTD1 ∧
     (0 < p.w ∧ p.w < W0 p.toBdryParamsLip_BSTD1 ∧ p.w < 4 * Real.pi / 3)
@@ -418,7 +332,6 @@ theorem exists_bdryThresholds_BSTD1 (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
   have hbd₀ := fun (p : BdryParamsVol_BSTD1) (hc : C6 p) => (hS6 p hc).1
   have hP := fun (p : BdryParamsVol_BSTD1) (hc : C6 p) => (hS6 p hc).2
   let BD : BdryParamsVol_BSTD1 → ℝ := fun p => if hc : C6 p then bd₀ p hc else 1
-  -- `b₀ (… b σs vs)`
   let C7 : BdryParamsSlim_BSTD1 → Prop := fun p =>
     C6 p.toBdryParamsVol_BSTD1 ∧
     (0 < p.b ∧ p.b < p.s / 100000 ∧ p.b < BC p.toBdryParamsScale_BSTD1 ∧
@@ -435,7 +348,6 @@ theorem exists_bdryThresholds_BSTD1 (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
   have hb₀ := fun (p : BdryParamsSlim_BSTD1) (hc : C7 p) => (hS7 p hc).1
   have hP := fun (p : BdryParamsSlim_BSTD1) (hc : C7 p) => (hS7 p hc).2
   let BZ : BdryParamsSlim_BSTD1 → ℝ := fun p => if hc : C7 p then b₀ p hc else 1
-  -- `εr, δ', Λz (… β ζ cap)`
   let C8 : BdryParamsZero_BSTD1 → Prop := fun p =>
     C7 p.toBdryParamsSlim_BSTD1 ∧
     (p.β 2 = p.β₂ ∧ 0 < p.β 1 ∧ p.β 1 < BZ p.toBdryParamsSlim_BSTD1 ∧ p.β 1 < 1 ∧
@@ -463,7 +375,6 @@ theorem exists_bdryThresholds_BSTD1 (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     if hc : C8 p then εr p hc else if 0 < p.cap then min (1 / 8) (p.cap / 2) else 1 / 8
   let DP : BdryParamsZero_BSTD1 → ℝ := fun p => if hc : C8 p then δ' p hc else 1
   let LZ : BdryParamsZero_BSTD1 → ℝ := fun p => if hc : C8 p then Λ' p hc else 1
-  -- the exported thresholds and their facts
   have hnum8pos : (0 : ℝ) < 1 / 8 := by norm_num
   have hnum8lt : (1 : ℝ) / 8 < 1 / 4 := by norm_num
   have hERpos : ∀ p, 0 < ER p := fun p => by
@@ -496,7 +407,6 @@ theorem exists_bdryThresholds_BSTD1 (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     hERpos, hERlt, hERcap,
     fun p => dite_mem_BSTD1 (fun x => 0 < x) (hδ' p) one_pos,
     fun p => dite_mem_BSTD1 (fun x => 0 < x) (hΛ' p) one_pos⟩, fun E S => ?_⟩
-  -- the producer's conditions at `E`, stage by stage
   have hc1 : C1 E.γ := ⟨E.γ_pos, E.γ_lt⟩
   have hc2 : C2 E.toBdryParamsCollar_BSTD1 := ⟨hc1, E.βc_pos, E.βc_lt, E.γc_pos, E.γc_lt⟩
   have hc3 : C3 E.toBdryParamsScale_BSTD1 := ⟨hc2, E.β₂_pos, E.β₂_le, E.β₂_lt, E.Δ_gt, E.Δ_ge⟩
@@ -524,22 +434,15 @@ theorem exists_bdryThresholds_BSTD1 (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
   refine ⟨V, hTV, δ, hδ, hδδ'.trans_eq eDP.symm, fun Lmax hLmax βd εN hβd hεN => ?_⟩
   simpa only [eER, eΛz] using hev Lmax hLmax βd εN hβd hεN
 
-/-- **The exported boundary thresholds** (top-level Skolem data of the boundary producer). -/
 def bdryThresholds_BSTD1 (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) :
     BoundaryProducerThresholds_BSTD1 :=
   Classical.choose (exists_bdryThresholds_BSTD1 K hK A hA)
 
-/-- **The early choices of the boundary sequence assignment** (D61-11's `BoundaryEarlyChoices K A`):
-the early choices over the exported thresholds. -/
 abbrev BoundaryEarlyChoices_BSTD1 (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) : Type :=
   BoundaryEarlyOver_BSTD1 (bdryThresholds_BSTD1 K hK A hA)
 
-/-- **Every legal early choice has the producer's continuation** (D61-11 D1: `early` is an input):
-for every early choice `E` and every standing sequence `S` with `δ₀ ≤ δStar` (the exported
-`δStar`), the outputs `V ≥ T`, `δ < δ'`, then for all `Lmax, βd, εN > 0` T3B-BFRZ's per-member
-conclusion on a tail, at exactly `E`'s parameters, the ratio `δ_{n+1}` and the index `n + 1`. -/
 theorem bdry_early_continuation_BSTD1 {K : ℕ} {hK : 10 ≤ K} {A : ℝ → ℝ}
     {hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w}
     (E : BoundaryEarlyChoices_BSTD1 K hK A hA)

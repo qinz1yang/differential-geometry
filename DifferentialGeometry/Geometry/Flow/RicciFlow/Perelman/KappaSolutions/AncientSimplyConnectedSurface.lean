@@ -3,7 +3,7 @@ import DifferentialGeometry.Topology.Covering.SimplyConnectedCover
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle
 open DifferentialGeometry.Geometry
@@ -69,6 +69,6 @@ theorem ancientKappaSurface_simplyConnected_fixed_round_diffeomorph
   intro t ht x v w
   exact hmetric t ht x v w
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

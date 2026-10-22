@@ -5,10 +5,10 @@ import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsomet
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped _root_.Manifold ContDiff
 
 universe u
@@ -60,4 +60,4 @@ def MetricComparisonOn.ofMapMetricApproximation
       simpa only [ContMDiffSection.coe_zero, Pi.zero_apply, normSq0S, inner0S,
         MetricFiberData.inner, map_zero, Real.sqrt_zero] using D.eps_pos.le
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

@@ -7,11 +7,11 @@ noncomputable section
 
 open Set
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted PointedFlowData.smooth
   PointedFlowData.t2 PointedFlowData.sigmaCompact
@@ -41,9 +41,9 @@ theorem OrientedWitness.ofComponentTimeShift
     OrientedThreeStage.componentOrientation, TangentSpace] at hpres ⊢
   convert! hpres using 1
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 
 universe u
 variable {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s)
@@ -152,7 +152,6 @@ theorem exists_uniform_canonical_constants_with_cap_neck_charts
   exact ⟨B.canonicalWitnessMono B.tolerance_lt.le hsmall,
     hB.mono_eps B.tolerance_lt.le hsmall⟩
 
-
 theorem exists_all_point_canonical_neighborhoods_with_cap_neck_charts :
     ∃ epsCan : ℝ, 0 < epsCan ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsCan →
       ∃ C1 C2 Q : ℝ, 1 ≤ C1 ∧ 1 ≤ C2 ∧ 0 < Q ∧
@@ -223,4 +222,4 @@ theorem exists_component_canonical_neighborhoods_with_cap_neck_charts
 
 end
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab

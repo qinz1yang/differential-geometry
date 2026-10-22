@@ -3,12 +3,6 @@ import DifferentialGeometry.Topology.Homotopy.CollapseMaps
 import DifferentialGeometry.Topology.Homotopy.BasedMappingSpace
 import Mathlib.Topology.Compactification.OnePoint.Sphere
 
-
-
-
-
-
-
 noncomputable section
 
 open Set Function ContinuousMap
@@ -17,8 +11,6 @@ open scoped Topology
 namespace DifferentialGeometry.Topology
 
 variable {N X : Type*} [TopologicalSpace X]
-
-
 
 def genLoopCollapseConstantHomeomorph (x : X) :
     GenLoop N X x ≃ₜ collapseConstantMaps (cubeInterior N) x where
@@ -31,15 +23,11 @@ def genLoopCollapseConstantHomeomorph (x : X) :
   continuous_toFun := continuous_subtype_val.subtype_mk _
   continuous_invFun := continuous_subtype_val.subtype_mk _
 
-
-
 def genLoopCompactificationHomeomorph [Finite N] [Nonempty N] (x : X) :
     GenLoop N X x ≃ₜ basedOnePointMaps (cubeInterior N) x :=
   (genLoopCollapseConstantHomeomorph x).trans
     (collapseMapsHomeomorph (cubeInterior N) (isOpen_cubeInterior N)
       (cubeInterior_compl_nonempty N) x)
-
-
 
 def cubeInteriorSphereHomeomorph (n : ℕ) :
     OnePoint (cubeInterior (Fin (n + 1))) ≃ₜ
@@ -47,11 +35,8 @@ def cubeInteriorSphereHomeomorph (n : ℕ) :
   (euclideanCubeInteriorHomeomorph (Fin (n + 1))).symm.onePointCongr.trans
     (onePointEquivSphereOfFinrankEq (V := Fin (n + 1) → ℝ) (ι := Fin (n + 2)) (by simp))
 
-
 def cubeSphereBasepoint (n : ℕ) : Metric.sphere (0 : EuclideanSpace ℝ (Fin (n + 2))) 1 :=
   cubeInteriorSphereHomeomorph n OnePoint.infty
-
-
 
 def genLoopSphereHomeomorph (n : ℕ) (x : X) :
     GenLoop (Fin (n + 1)) X x ≃ₜ basedMappingSpace (cubeSphereBasepoint n) x :=
@@ -59,8 +44,6 @@ def genLoopSphereHomeomorph (n : ℕ) (x : X) :
     (basedMappingSpaceDomainHomeomorph (cubeInteriorSphereHomeomorph n).symm
       (cubeSphereBasepoint n) OnePoint.infty
       ((cubeInteriorSphereHomeomorph n).symm_apply_apply OnePoint.infty) x)
-
-
 
 theorem genLoopSphereHomeomorph_homotopic_iff (n : ℕ) (x : X)
     (p q : GenLoop (Fin (n + 1)) X x) :

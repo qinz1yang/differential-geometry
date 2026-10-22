@@ -29,7 +29,6 @@ private theorem punctureReflection_measurePreserving :
   rw [Measure.volume_eq_prod ℝ ℝ]
   exact (MeasurePreserving.id volume).prod (Measure.measurePreserving_neg volume)
 
-
 private theorem puncture_integral_eq_zero_prod
     {β : ℝ × ℝ → ℝ × ℝ} {D : ℝ × ℝ → ℝ}
     (hβ : Continuous β) (hβc : HasCompactSupport β)
@@ -99,7 +98,6 @@ private theorem puncture_integral_eq_zero_prod
   rw [hupper, hlower'] at hsum
   linarith
 
-
 private theorem puncture_integral_eq_zero_euclidean
     {a : EuclideanSpace ℝ (Fin 2)}
     {β : EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 2)}
@@ -158,8 +156,6 @@ namespace DeGiorgi
 
 open DifferentialGeometry.Analysis
 
-/-- A continuous planar flux with continuous classical divergence off one point has that
-same weak divergence across the point. No derivative at the removed point is required. -/
 theorem hasWeakDiv_of_continuous_divergence_off_point
     {Ω : Set (EuclideanSpace ℝ (Fin 2))} {a : EuclideanSpace ℝ (Fin 2)}
     {f : EuclideanSpace ℝ (Fin 2) → ℝ}
@@ -241,7 +237,6 @@ theorem hasWeakDiv_of_continuous_divergence_off_point
   rw [hright]
   linarith
 
-/-- Filling one point preserves the actual weak divergence of a continuous planar flux. -/
 theorem HasWeakDiv.of_remove_singleton
     {Ω : Set (EuclideanSpace ℝ (Fin 2))} {a : EuclideanSpace ℝ (Fin 2)}
     {f : EuclideanSpace ℝ (Fin 2) → ℝ}
@@ -254,9 +249,6 @@ theorem HasWeakDiv.of_remove_singleton
   exact (h.eqOn_sum_fderiv (hΩ.sdiff isClosed_singleton) (hf.mono sdiff_subset)
     (fun i => (contDiff_piLp_apply (p := 2) (i := i)).comp_contDiffOn hFD) ⟨hx, hxa⟩).symm
 
-/-- The standard complex coordinates preserve the actual two flux components when filling a
-puncture. The divergence hypothesis is the literal `1`, `I` derivative sum, so no measure or
-normalization factor enters the Euclidean weak equation. -/
 theorem hasWeakDiv_of_complex_divergence_off_point
     {Ω : Set ℂ} {a : ℂ} {f : ℂ → ℝ} {P : ℂ → EuclideanSpace ℝ (Fin 2)}
     (hΩ : IsOpen Ω) (hf : ContinuousOn f Ω) (hP : ContinuousOn P Ω)

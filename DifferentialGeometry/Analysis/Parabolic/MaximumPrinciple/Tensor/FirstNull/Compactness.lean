@@ -1,11 +1,12 @@
 import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.FirstNull.Basic
-open DifferentialGeometry.PDE.RicciFlow
+
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
 open DifferentialGeometry.Geometry.Operator
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 noncomputable section
 
@@ -317,7 +318,6 @@ theorem of_section_timeSlab
 
 end TensorFirstNullCompactnessOn
 
-
 end
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

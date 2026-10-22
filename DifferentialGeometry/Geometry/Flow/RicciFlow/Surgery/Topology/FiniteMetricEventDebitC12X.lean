@@ -1,18 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.RecenteredStaticFamilyC12X
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FiniteMetricEventDebit
 
-/-!
-# Finite metric cut-cap event factory with an explicit recentering constant (C12X)
-
-Parallel versions of `exists_uniform_metricCutCapEvent_volume_bound` (FiniteMetricEventVolume) and
-`exists_uniform_metricCutCapEvent_volume_debit_with_recenter_data` (FiniteMetricEventDebit, with
-its private cap-precision helper): the recentering constant `c`, a threshold `δrec` and the
-recentering property at every order `k ≥ 2` (the body of `exists_fixed_offset_recentering`) are
-explicit arguments, and the threshold additionally satisfies `δ₀ ≤ δrec`.  A caller that obtains
-`c` from `exists_fixed_offset_recentering` can therefore recenter a higher-order datum with the same
-constant as the factory's cap data.  Step 2 of the S10 window-order parametrization.
--/
-
 open private output_curvature_of_metric_eq from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FiniteMetricCutCapCurvature
 open private tube_system_eq_of_trace_heq volume_add_real_card_debit_le from
@@ -24,10 +12,10 @@ open Set Function TopologicalSpace Manifold MeasureTheory Filter
 open DifferentialGeometry DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Topology.ThreeManifold.Surgery DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Manifold DifferentialGeometry.PDE.RicciFlow.StandardCap
+open DifferentialGeometry.Manifold DifferentialGeometry.RicciFlow.StandardCap
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff ENNReal Topology
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u v
 private instance : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
 attribute [local instance] threeBallChartedSpace threeBall_isManifold
@@ -514,6 +502,4 @@ theorem exists_uniform_metricCutCapEvent_volume_debit_with_recenter_data_C12X
   rw [← P.ofSmoothOrientation_smoothOrientation]
   exact hmake P.smoothOrientation
 
-
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -10,7 +10,7 @@ open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 open Surgery.Topology
 
@@ -174,4 +174,4 @@ theorem curveShorteningUniformLocalDependence_iff_familyExtension
   · intro hdep N e
     exact curveShorteningLoopFamilyExtension_of_uniformLocalDependence B had e hdep
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening

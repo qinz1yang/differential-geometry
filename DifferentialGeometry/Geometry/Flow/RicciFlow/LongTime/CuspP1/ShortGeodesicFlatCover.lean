@@ -11,7 +11,7 @@ open scoped Manifold ContDiff Topology
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Riemannian
   DifferentialGeometry.Geometry.Riemannian.Exponential
   DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 section Generic
 
@@ -28,8 +28,6 @@ variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 variable [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
 
-/-- `exp_p` of a compact flat orientable surface is a periodic cover with an explicit lattice
-(same as `exists_periodic_cover_of_flat`, but remembering that the cover is `exp_p`). -/
 theorem exists_exp_lattice_of_flat_CPA2 (hdim : Module.finrank ℝ E = 2) [CompactSpace M]
     [ConnectedSpace M] (o : DifferentialGeometry.ManifoldOrientation I M 2)
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
@@ -94,4 +92,4 @@ theorem exists_exp_lattice_of_flat_CPA2 (hdim : Module.finrank ℝ E = 2) [Compa
 
 end Generic
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

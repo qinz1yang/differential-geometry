@@ -11,12 +11,12 @@ noncomputable section
 open Set Bundle Manifold DifferentialGeometry
 open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.RicciFlow.Perelman
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow
 open scoped ContDiff Manifold Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 
@@ -222,6 +222,6 @@ theorem standard_minimizer_action_bounds
       _ ≤ A := hA z hEndBall
   exact ⟨hreg, A, hA0, hA, hAnyAct⟩
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end

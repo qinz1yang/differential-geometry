@@ -167,7 +167,6 @@ theorem exists_flowStrip (X : LevelField I f) {γ : ℝ → M} (hγ : ContMDiff 
       exact ⟨hp1, hp1'⟩
   exact ⟨δ, hδ, fun y hy => himmU y (hbox hy), hinjU.mono hbox⟩
 
-
 theorem exists_flowStrip_zero_iff (X : LevelField I f) {γ : ℝ → M} (hγ : Continuous γ)
     {t₀ t₁ : ℝ} {s : ℕ} {G : M → EuclideanSpace ℝ (Fin s)} {O : Set M} (hO : IsOpen O)
     (hγO : ∀ t ∈ Icc t₀ t₁, γ t ∈ O)
@@ -262,7 +261,6 @@ theorem exists_flowStrip_zero_iff (X : LevelField I f) {γ : ℝ → M} (hγ : C
   · rintro rfl
     rw [hΦ0]; exact hG0 t ht
 
-
 theorem exists_reparamFlowStrip (X : LevelField I f) {γ : ℝ → M}
     (hγ : ContMDiff 𝓘(ℝ, ℝ) I ∞ γ) {t₀ t₁ : ℝ} (ht : t₀ ≤ t₁) (hinj : InjOn γ (Icc t₀ t₁))
     (hind : ∀ t ∈ Icc t₀ t₁,
@@ -341,7 +339,6 @@ theorem exists_reparamFlowStrip (X : LevelField I f) {γ : ℝ → M}
     refine ⟨?_, ?_⟩
     · simpa [hgdef] using hy.2.1
     · simpa [hgdef] using hy.2.2
-
 
 end DifferentialGeometry.Topology
 end

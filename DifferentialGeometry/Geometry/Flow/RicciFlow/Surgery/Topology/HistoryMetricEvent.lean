@@ -10,7 +10,7 @@ open Set
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
 open scoped ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -183,10 +183,9 @@ theorem exists_extension_after_metricCutCapEvent_preserving_debit
   exact compact_debit_preservation_of_heq hP.symm hQ.symm ha.symm hs.symm
     (E.toRetainedCoreEvent hOld) (K.coreEvent i) hE v F hF hdebit hcurvature hscalar
 
-
 end RetainedCoreHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end
 
@@ -196,7 +195,7 @@ open Set
 open DifferentialGeometry.Integral.Measure
 open scoped ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -268,4 +267,4 @@ theorem RetainedCoreHistory.appendEvent_compact_volume_debit
     rw [H.appendEvent_coreEvent_last]
     exact compact_volume_debit_transport _ _ _ _ _ v hE
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -1,47 +1,23 @@
 import DifferentialGeometry.Topology.Manifold.RegularLevel.HalfSpaceSliceImmersion
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyCertificateParts
 
-/-!
-# FC39 GROUP G arcs (A3): the trace of one defining function is a compact one-manifold
-
-Lane FC39-G-ARC (external draft 58 §四 A3, disposition D58-5). For a circle region `R` and a
-defining index `i`, the UNROUNDED trace
-
-  `R.traceSet_GARC i = {c ∈ R.cornerBase | R.defining i c = 0}`
-
-is a compact smooth one-manifold with boundary (modelled on `EuclideanHalfSpace 1`), smoothly
-embedded in the base, whose INTRINSIC boundary is the set of its points where a second defining
-function vanishes (`R.traceBd_GARC i`) — not the ambient frontier.
-
-* `CircleRegion.exists_traceChart_GARC` — a slice chart at every point of the trace, with positive
-  first coordinate on its whole source: one active function (`defining_regular`, the other ones
-  negative near the point) or a double zero (`defining_independent`, `depth_le_two`: the third
-  ones negative near the point);
-* `CircleRegion.traceChartedSpace_GARC`, `traceIsManifold_GARC`, `traceCompactSpace_GARC`;
-* `CircleRegion.trace_isBoundaryPoint_iff_GARC` — boundary point ⇔ second zero;
-* `CircleRegion.trace_val_isSmoothEmbedding_GARC` — the inclusion is a smooth embedding into the
-  base (the immersion is `slice_isImmersionOfComplement_val_GARC`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-open Set Function Filter Manifold Topology GC.Endpoint
+open Set Function Filter Manifold Topology DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Manifold.RegularLevel
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 variable {W : CompactCarrier.{u}} (R : CircleRegion W) (i : Fin R.definingCount)
 
-/-- The unrounded trace of the defining function `i` in the cornered base. -/
 def CircleRegion.traceSet_GARC : Set R.Base :=
   {c | c ∈ R.cornerBase ∧ R.defining i c = 0}
 
-/-- A point of the base where a defining function other than `i` vanishes. -/
 def CircleRegion.traceBd_GARC (c : R.Base) : Prop :=
   ∃ l, l ≠ i ∧ R.defining l c = 0
 
@@ -62,7 +38,6 @@ theorem CircleRegion.defining_nonpos_GARC {c : R.Base} (hc : c ∈ R.cornerBase)
   rw [R.cornerBase_eq] at hc
   exact hc l
 
-/-- A nonzero continuous linear functional is onto. -/
 theorem surjective_of_ne_zero_GARC {V : Type*} [AddCommGroup V] [Module ℝ V] [TopologicalSpace V]
     (L : V →L[ℝ] ℝ) (h : L ≠ 0) : Surjective L := by
   obtain ⟨v, hv⟩ : ∃ v, L v ≠ 0 := by
@@ -73,14 +48,11 @@ theorem surjective_of_ne_zero_GARC {V : Type*} [AddCommGroup V] [Module ℝ V] [
   rw [map_smul, smul_eq_mul]
   field_simp
 
-/-- The differential of a defining function at a zero is onto `ℝ`. -/
 theorem CircleRegion.defining_mfderiv_surjective_GARC {l : Fin R.definingCount} {c : R.Base}
     (hc : R.defining l c = 0) :
     Surjective (mfderiv (𝓡 2) 𝓘(ℝ, ℝ) (R.defining l) c) :=
   surjective_of_ne_zero_GARC _ (R.defining_regular l c hc)
 
-/-- Restriction of a slice chart to an open set around `x` on which the first coordinate is
-positive. -/
 theorem exists_restrict_sliceChart_pos_GARC {M : Type*} [TopologicalSpace M]
     [ChartedSpace (EuclideanSpace ℝ (Fin 2)) M]
     (Φ : PartialDiffeomorph (𝓡 2) ((𝓡∂ 1).prod 𝓘(ℝ, ℝ)) M (EuclideanHalfSpace 1 × ℝ) ∞)
@@ -97,7 +69,6 @@ theorem exists_restrict_sliceChart_pos_GARC {M : Type*} [TopologicalSpace M]
   refine ⟨DifferentialGeometry.Topology.PartialDiffeomorph.restrict Φ _ (hV.inter hU),
     ⟨hxΦ, ⟨hxΦ, hx0⟩, hxU⟩, fun y hy => ⟨hy.1, hy.2.2⟩, fun y => rfl, fun y hy => hy.2.1.2⟩
 
-/-- The open set where the defining functions outside `S` are negative. -/
 theorem CircleRegion.isOpen_others_neg_GARC (S : Finset (Fin R.definingCount)) :
     IsOpen {y : R.Base | ∀ l, l ∉ S → R.defining l y < 0} := by
   have : {y : R.Base | ∀ l, l ∉ S → R.defining l y < 0} =
@@ -108,8 +79,6 @@ theorem CircleRegion.isOpen_others_neg_GARC (S : Finset (Fin R.definingCount)) :
   exact isOpen_biInter_finset fun l _ =>
     isOpen_lt (R.defining_continuous_GARC l) continuous_const
 
-/-- **A slice chart at every point of the trace** with positive first coordinate on its whole
-source; height `0` at a simple zero, height `1` at a double zero. -/
 theorem CircleRegion.exists_traceChart_GARC (x : R.Base) (hx : x ∈ R.traceSet_GARC i) :
     ∃ p : PartialDiffeomorph (𝓡 2) ((𝓡∂ 1).prod 𝓘(ℝ, ℝ)) R.Base
         (EuclideanHalfSpace 1 × ℝ) ∞ × ℝ,
@@ -121,7 +90,7 @@ theorem CircleRegion.exists_traceChart_GARC (x : R.Base) (hx : x ∈ R.traceSet_
   have hdim : Module.finrank ℝ (EuclideanSpace ℝ (Fin 2)) = 0 + 1 + Module.finrank ℝ ℝ := by
     simp
   by_cases hbd : R.traceBd_GARC i x
-  · -- double zero: `Ψ = defining i`, `B = -defining l`
+  ·
     obtain ⟨l, hli, hlx⟩ := hbd
     have hreg : Surjective (mfderiv (𝓡 2) 𝓘(ℝ, ℝ × ℝ)
         (fun y => (R.defining i y, -R.defining l y)) x) := by
@@ -185,7 +154,7 @@ theorem CircleRegion.exists_traceChart_GARC (x : R.Base) (hx : x ∈ R.traceSet_
     · change (Ψ x).1.1 0 = 1 ↔ _
       rw [hΨeq, hΦx]
       exact iff_of_true rfl ⟨l, hli, hlx⟩
-  · -- simple zero: `Ψ = defining i`, `B = 1`
+  ·
     obtain ⟨Φ, hxΦ, hΦpos, hΦ⟩ := exists_sliceChart_of_pos (d := 0) hdim (R.defining_smooth i)
       (contMDiff_const (c := (1 : ℝ))) hint one_pos (R.defining_mfderiv_surjective_GARC hx.2)
     let U : Set R.Base := {y | ∀ l', l' ∉ ({i} : Finset _) → R.defining l' y < 0}
@@ -212,7 +181,6 @@ theorem CircleRegion.exists_traceChart_GARC (x : R.Base) (hx : x ∈ R.traceSet_
     · change (Ψ x).1.1 0 = 0 ↔ _
       exact iff_of_false (hΨpos x hxΨ).ne' hbd
 
-/-- The slice-chart hypothesis of `sliceChartedSpace` for the trace. -/
 theorem CircleRegion.traceHP_GARC :
     ∀ x, x ∈ R.traceSet_GARC i →
       ∃ p : PartialDiffeomorph (𝓡 2) ((𝓡∂ (0 + 1)).prod 𝓘(ℝ, ℝ)) R.Base
@@ -222,7 +190,6 @@ theorem CircleRegion.traceHP_GARC :
         ((p.1 x).1.1 0 = p.2 ↔ R.traceBd_GARC i x) := fun x hx =>
   (R.exists_traceChart_GARC i x hx).imp fun _ hp => ⟨hp.1, hp.2.1, hp.2.2.1, hp.2.2.2.1⟩
 
-/-- **The trace as a smooth one-manifold with boundary.** -/
 instance CircleRegion.traceChartedSpace_GARC :
     ChartedSpace (EuclideanHalfSpace 1) (R.traceSet_GARC i) :=
   sliceChartedSpace (fun c => c ∈ R.traceSet_GARC i) (R.traceBd_GARC i) (R.traceHP_GARC i)
@@ -233,14 +200,11 @@ instance CircleRegion.traceIsManifold_GARC : IsManifold (𝓡∂ 1) ∞ (R.trace
 instance CircleRegion.traceCompactSpace_GARC : CompactSpace (R.traceSet_GARC i) :=
   isCompact_iff_compactSpace.mp (R.isCompact_traceSet_GARC i)
 
-/-- **The intrinsic boundary of the trace** is the set of its points where a second defining
-function vanishes. -/
 theorem CircleRegion.trace_isBoundaryPoint_iff_GARC {R : CircleRegion W} {i : Fin R.definingCount}
     {x : R.traceSet_GARC i} :
     (𝓡∂ 1).IsBoundaryPoint x ↔ R.traceBd_GARC i x.1 :=
   slice_isBoundaryPoint_iff (R.traceHP_GARC i)
 
-/-- **The inclusion of the trace is a smooth embedding into the base.** -/
 theorem CircleRegion.trace_val_isSmoothEmbedding_GARC :
     IsSmoothEmbedding (𝓡∂ 1) (𝓡 2) ∞ (Subtype.val : R.traceSet_GARC i → R.Base) := by
   have hrank : Module.finrank ℝ (EuclideanSpace ℝ (Fin (0 + 1)) × ℝ) =
@@ -256,4 +220,4 @@ theorem CircleRegion.trace_val_isSmoothEmbedding_GARC :
     R.traceChartedSpace_GARC i
   exact ⟨himm.isImmersion, IsEmbedding.subtypeVal⟩
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

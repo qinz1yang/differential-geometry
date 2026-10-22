@@ -4,24 +4,17 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HliftBridgeV2_
 
 set_option autoImplicit false
 
-/-! # CH12-S72 G3: `hone_S72` = `hone_S4_S72` + EP (escape persistence, binder) — [FROZEN] CH12-S72 NEWESC-fin
-
-`hone_S72`'s conclusion is [FROZEN] CH12-O21 G0 with the NEWESC conjunct weakened to the finitely many old
-radii `Rold i` (lead ruling): `∀ i : Fin old, ∃ T, ∀ t ≥ T, map t basepoint ∉ mold i t '' B(Rold i)`.
-Inputs: `hLTF04`, `hEndSfam` (hEnd-S, [FROZEN] CH12-O32, quantified over the data `old … H S Φ`) and
-`hEP` (escape persistence, new content, lane S83): once `S.point i` escapes (ESC, `i ≥ J0`), the explicit
-dyadic physical map started at slice `i` (`smoothedPhysicalMap_CX5`) escapes `B(Rold i')` for large `t`. -/
 noncomputable section
 open Set Filter Topology DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Tensor.RSTensor
-open Manifold GC.LongTime DifferentialGeometry.CheegerGromovCompactness
+open Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff ENNReal
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-theorem hone_S72 {P : OrientedThreeStage.{u}} {g : P.Metric} (F : GC.Interface.RawSurgery P g)
+theorem hone_S72 {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (K : ℕ) (wstar a : ℝ)
     (hLTF04 : ∀ (H' : FiniteVolumeHyperbolicModel.{u}) (R' ε' : ℝ) (k' : ℕ), 0 < R' → 0 < ε' →
       ∃ δ' T : ℝ, 0 < δ' ∧ 0 < T ∧ ∀ (t : ℝ) (_ht0 : 0 < t) (_htT : T ≤ t)
@@ -272,4 +265,4 @@ theorem hone_S72 {P : OrientedThreeStage.{u}} {g : P.Metric} (F : GC.Interface.R
   obtain ⟨T', hT'⟩ := hEPc i'
   exact ⟨T', fun t hn hi ht => by rw [hmap t hn]; exact hT' t (hTs.trans hn) hi ht⟩
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

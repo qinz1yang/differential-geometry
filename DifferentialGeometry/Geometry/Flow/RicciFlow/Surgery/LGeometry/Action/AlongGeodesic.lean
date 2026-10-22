@@ -8,10 +8,10 @@ noncomputable section
 open Set Filter MeasureTheory
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman
 
 open private mem_regularizedStage_Icc mem_regularizedStage_Ioo eq_of_mem_Ioo_of_mem_Icc
   LWindow.mem_range_of_mem_Icc from
@@ -385,4 +385,4 @@ theorem regularizedExtendedAction_historyLCurve_eq_historyLAction_of_mem {B : â„
   Â· filter_upwards [ae_restrict_mem measurableSet_Ioo] with t ht
     exact hfloor j.val _ (H.mapsTo_regularizedStage_Ioo T 0 v j.val ht) _
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

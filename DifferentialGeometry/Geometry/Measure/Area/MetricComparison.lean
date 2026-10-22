@@ -1,7 +1,5 @@
 import DifferentialGeometry.Geometry.Measure.Area.ManifoldLipschitz
 
-
-
 noncomputable section
 
 open Bundle Manifold DifferentialGeometry Set MeasureTheory Filter
@@ -12,8 +10,6 @@ namespace DifferentialGeometry.Geometry
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
-
-
 
 theorem integrableOn_riemannianAreaDensity_of_metric_upper
     (g h : SmoothRiemannianMetric 𝓘(ℝ, E) M) {u : ℂ → M} (hu : Continuous u)
@@ -26,7 +22,6 @@ theorem integrableOn_riemannianAreaDensity_of_metric_upper
     exact riemannianAreaDensity_metric_upper g h hc hgh u z)
 
 variable [T3Space M]
-
 
 theorem riemannianArea_metric_bounds
     (g h : SmoothRiemannianMetric 𝓘(ℝ, E) M) {u : ℂ → M} {C : ℝ≥0}

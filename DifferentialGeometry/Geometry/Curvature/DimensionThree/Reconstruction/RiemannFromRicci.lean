@@ -9,6 +9,7 @@ import DifferentialGeometry.Geometry.Curvature.Components.RicciIdentity
 import DifferentialGeometry.Geometry.Connection.LeviCivita.Curvature.Identities
 import DifferentialGeometry.Geometry.Connection.LeviCivita.Curvature.Sections
 import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetric
+
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
@@ -27,7 +28,6 @@ variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable {x : M}
 
-
 def OrthonormalBasisAt
     (g : SmoothRiemannianMetric I M) (x : M)
     (basis : Module.Basis (Fin 3) Real (TangentSpace I x)) : Prop :=
@@ -38,7 +38,6 @@ def standardRmCompAt
     (Rm04 : Tensor04At (I := I) (M := M) x)
     (i j k l : Fin 3) : Real :=
   rm04CompAt (I := I) basis Rm04 i j k l
-
 
 def RicciSymAt
     (Ric : Tensor02At (I := I) (M := M) x) : Prop :=
@@ -148,7 +147,6 @@ private theorem vec2_update_one {x : M}
       vec2 (I := I) X Y' := by
   funext a
   fin_cases a <;> simp [DifferentialGeometry.Geometry.Curvature.vec2, Function.update]
-
 
 omit [FiniteDimensional ℝ E] in
 theorem ricciSym_of_basis
@@ -308,11 +306,9 @@ theorem ricciSym_of_basis
   rw [hL, hR, hsym j i]
   ring
 
-
 def RicciNonnegAt
     (Ric : Tensor02At (I := I) (M := M) x) : Prop :=
   forall X : TangentSpace I x, 0 <= Ric (vec2 X X)
-
 
 def ricciCovAt
     (Ric : Tensor02At (I := I) (M := M) x)
@@ -389,7 +385,6 @@ private theorem ricciCovAt_smul
     funext i
     fin_cases i <;> simp [m, DifferentialGeometry.Geometry.Curvature.vec2, Function.update]
   simpa [ricciCovAt, hleft, hX] using hmap
-
 
 def ricciEndAt
     (g : SmoothRiemannianMetric I M)
@@ -775,7 +770,6 @@ theorem rm04_firstTrace_einstein3_at
   rw [hRm]
   ring
 
-
 theorem rm04Standard_ein3_at
     {g : SmoothRiemannianMetric I M}
     {Ric : Tensor02At (I := I) (M := M) x}
@@ -795,7 +789,6 @@ theorem rm04Standard_ein3_at
         (g.inner x X X * g.inner x Y Y -
           g.inner x X Y * g.inner x X Y) :=
   rm04_firstTrace_einstein3_at (I := I) horth hcurv hRic hScalar hEin X Y
-
 
 theorem rm04Comp_displayedRiemannFromRicci3D_frame
     {g : SmoothRiemannianMetric I M}

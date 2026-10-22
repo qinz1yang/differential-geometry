@@ -1,15 +1,16 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NormalizedEscapeLimit
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NormalizedSegmentNecks
+
 set_option autoImplicit false
 noncomputable section
 
 open Filter Set
 open scoped Topology Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Riemannian.Geodesic
 
 universe u
@@ -171,5 +172,5 @@ theorem exists_terminal_pointed_limit_with_missing_endpoint_and_necks
   intro tau hR
   exact (pow_le_pow_left₀ hA (le_max_left A B) 2).trans (hquant tau hR)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 end

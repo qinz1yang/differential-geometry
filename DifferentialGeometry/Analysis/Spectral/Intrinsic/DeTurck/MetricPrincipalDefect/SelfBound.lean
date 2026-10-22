@@ -16,14 +16,14 @@ set_option backward.isDefEq.respectTransparency false
 open Bundle Manifold Set DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff BigOperators
 
-namespace DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 open DifferentialGeometry.Integral.Connection
 open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
 open DifferentialGeometry.Analysis.Spectral.DeTurck
-open DifferentialGeometry.PDE.DeTurck.RicciLinearization
+open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Sobolev
@@ -353,6 +353,6 @@ theorem phiSelf_grid
   linarith [hAB, hRR, hmid, hout, hAbound, hBbound, hRbound, hPbound,
     selfTraceC_nonneg (E := E) i]
 
-end DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 end

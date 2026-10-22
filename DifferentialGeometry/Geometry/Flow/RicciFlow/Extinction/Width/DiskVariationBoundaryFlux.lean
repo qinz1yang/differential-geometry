@@ -114,7 +114,7 @@ theorem euclideanMetric_inwardConormal_id_orthogonal (z : ℂ) :
 
 end DifferentialGeometry.Geometry
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+namespace DifferentialGeometry.RicciFlow.Extinction.Width
 
 open CurveShortening
 
@@ -274,4 +274,4 @@ theorem SmoothDisk.boundaryFlux_sub_integral_boundaryCurvatureDensity_le_areaErr
     (fun x hx => SmoothDisk.boundaryFluxDensity_sub_boundaryCurvatureDensity_le
       u g gamma sigma htrace hU V x (hconf x hx))
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+end DifferentialGeometry.RicciFlow.Extinction.Width

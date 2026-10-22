@@ -8,7 +8,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Filter _root_.Manifold Set
 open DifferentialGeometry.Geometry.Curvature
@@ -124,6 +124,6 @@ theorem KLim.three_terminal_bddAbove_of_positive
     ((hQescape.comp hshift.tendsto_atTop).comp hphi.tendsto_atTop).comp htail.tendsto_atTop
   exact not_tendsto_scalar_spatialNeck_centers W hEnorm le_rfl hsec hdiverges
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

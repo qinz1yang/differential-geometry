@@ -2,7 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Anci
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Set CanonicalNeighborhood
 open DifferentialGeometry.CheegerGromovCompactness
@@ -54,4 +54,4 @@ theorem exists_ancientKappa_metric_inner_le_exp_mul_sq
   exact Real.exp_le_exp.mpr
     (mul_le_mul_of_nonneg_left hgap (mul_nonneg (by norm_num) hK))
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

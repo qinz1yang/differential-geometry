@@ -2,7 +2,7 @@ import DifferentialGeometry.Geometry.Metric.Approximation.SplittingRank
 import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottIsometryTransport
 
 set_option autoImplicit false
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 universe u v
 variable {X : Type u} [MetricSpace X] {p : X} {ε : ℝ}
@@ -53,4 +53,4 @@ theorem splittingRank_one_real_model_and_no_plane {β : ℕ → ℝ} {N : ℕ}
   rintro ⟨F⟩
   exact hno 2 (by decide) hN (hasEuclideanSplitting_two_of_plane_approximation F)
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

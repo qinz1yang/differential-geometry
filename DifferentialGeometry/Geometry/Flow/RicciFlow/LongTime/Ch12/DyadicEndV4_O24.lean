@@ -8,20 +8,16 @@ open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology Set
-open Manifold GC.LongTime
+open DifferentialGeometry.RicciFlow.Surgery.Topology Set
+open Manifold DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff ENNReal
 
 universe u
 
-namespace GC.LongTime.Ch12
-
-/-! CH12-O24 G1: S8 v4 (`[FROZEN v4] CH12-O20/O24`) from the window contract `hLTF04`
-(S45 `[FROZEN v2]`) and the endpoint contract `hEnd` (v4), i.e. the composite of
-`hstep_of_window_v4_O24` and `hpi03_discrete_of_step_v4_O24`. -/
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 theorem hpi03_discrete_of_end_v4_O24 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) (wstar a : ℝ)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) (wstar a : ℝ)
     (hLTF04 : ∀ (H' : FiniteVolumeHyperbolicModel.{u}) (R' ε' : ℝ) (k' : ℕ), 0 < R' → 0 < ε' →
       ∃ δ' T : ℝ, 0 < δ' ∧ 0 < T ∧ ∀ (t : ℝ) (_ht0 : 0 < t) (_htT : T ≤ t)
         (U : TopologicalSpace.Opens H'.Carrier)
@@ -153,4 +149,4 @@ theorem hpi03_discrete_of_end_v4_O24 {P : OrientedThreeStage.{u}} {g : P.Metric}
           (f j t ht (E j (μ, y))) r)  :=
   hpi03_discrete_of_step_v4_O24 F H wstar a (hstep_of_window_v4_O24 F H wstar a hLTF04 hEnd)
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

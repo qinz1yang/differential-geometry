@@ -2,25 +2,6 @@ import DifferentialGeometry.Geometry.Geodesic.ConformalPlane.MinimizingPathSpher
 import DifferentialGeometry.Geometry.Curvature.WeightedLengthVariationGE
 import DifferentialGeometry.Geometry.Curvature.ConformalGeodesicStabilityMinGE
 
-/-!
-# IMS05′ (5)：极小路径的第二变分非负（O-W-GEO-MIN G2，后缀 `_GM`）
-
-G1（`exists_minimizing_path_to_sphere_GM`）给出的曲线 `c`（`ĝ = (u √lam)²|dz|²` 下到内蕴球面
-`S_r` 的极小路径）在固定端点 `C¹` 变分 `c + εX`（`X(0) = X(L) = 0`）下：
-
-* `second_variation_nonneg_of_minimizing_GM`（`c` 如 G1 的局部形状：`V` 开、`c [0,L] ⊆ V`、`V` 内
-  `ĝ`-长度极小）：存在窗口 `ε₀ > 0`，`|ε| ≤ ε₀` 时 `c + εX` 留在 `V`（`ĝ` 未改动、远离 `∂Ω`）且
-  `ℓ_ĝ(c) ≤ ℓ_ĝ(c + εX)`；`ε ↦ ℓ_ĝ(c + εX)` 在 `0` 取局部极小；一阶变分 `= 0`、**二阶变分 `≥ 0`**
-  （显式被积函数，来自 S-W-GEO G2 的 `weightedLength_variation_GE`，`W = V`）。
-* `variation_mem_ball_GM`（首次碰面 / 内部性）：`X` 在 `[a, L]`（`a < L`）上为零 ⇒ 小 `|ε|` 时
-  `c + εX` 在 `[0, L)` 上仍留在开内蕴球 `{z ∈ Ω | d z < r}` 里，终点仍是 `c L ∈ S_r`。
-* `index_form_nonneg_of_sphere_GM`：G1 存在定理 + S-W-GEO `index_form_of_minimizing_GE` ⇒ 极小路径存在
-  且指标形式 `∫ (φ′²/ê − K̂ ê φ²) ≥ 0`（`ê = u√lam(c)‖c′‖`，`K̂ = −ρ⁻²Δ log ρ`）对所有 `C¹₀` 的 `φ`。
-
-「二阶导 = 指标形式」的计算归 S-W-GEO（`ConformalIndexFormGE`），本文件只做极小性 ⇒ `≥ 0` 的接线、
-变分窗口与首次碰面的保持。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -30,9 +11,6 @@ open scoped Topology ContDiff
 
 namespace DifferentialGeometry.Geometry
 
-/-- **G2 主定理**：`c` 在 `V` 内同端点 `C¹` 曲线中 `ĝ`-长度极小（G1 的局部形状）⇒ 对每个 `C¹`
-固定端点变分 `c + εX`：窗口内 `c + εX ⊆ V` 且 `ℓ_ĝ(c) ≤ ℓ_ĝ(c + εX)`、`ε = 0` 为局部极小、
-一阶变分 `= 0`、二阶变分 `≥ 0`。`ρ = u √lam`（`hρ`）。 -/
 theorem second_variation_nonneg_of_minimizing_GM {u lam ρ : ℂ → ℝ} {V : Set ℂ} (hV : IsOpen V)
     (hρ : ∀ z, ρ z = u z * Real.sqrt (lam z)) (hu : ContDiffOn ℝ 2 u V)
     (hlam : ContDiffOn ℝ 2 lam V) (hlam0 : ∀ z ∈ V, 0 < lam z)
@@ -76,8 +54,6 @@ theorem second_variation_nonneg_of_minimizing_GM {u lam ρ : ℂ → ℝ} {V : S
   filter_upwards [hnhds] with ε hε
   simpa only [zero_smul, add_zero] using (hwinmin ε hε).2
 
-/-- **首次碰面的保持**：`c` 在 `[0, L)` 上留在开内蕴球 `{z ∈ Ω | d z < r}`，`X` 在 `[a, L]`（`a < L`）
-上为零 ⇒ 小 `|ε|` 时 `c + εX` 在 `[0, L)` 上仍在开球内（变分不碰 `S_r`、不碰 `∂Ω`），终点不动。 -/
 theorem variation_mem_ball_GM {Ω : Set ℂ} (hΩ : IsOpen Ω) {d : ℂ → ℝ} (hd : ContinuousOn d Ω)
     {r : ℝ} {c X : ℝ → ℂ} {L a : ℝ} (haL : a < L) (hc : ContDiff ℝ 1 c)
     (hX : ContDiff ℝ 1 X) (hreg : ∀ s ∈ Icc 0 a, deriv c s ≠ 0)
@@ -94,8 +70,6 @@ theorem variation_mem_ball_GM {Ω : Set ℂ} (hΩ : IsOpen Ω) {d : ℂ → ℝ}
       exact hball s hs
   · rw [hXa L ⟨haL.le, le_rfl⟩, smul_zero, add_zero]
 
-/-- **G1 + S-W-GEO G2**：内蕴球面的极小路径存在，且其指标形式非负（`u √lam` 形式），
-即 `index_form_of_minimizing_GE` 的结论；同时给出 G1 的全部几何结论。 -/
 theorem index_form_nonneg_of_sphere_GM {Ω : Set ℂ} (hΩ : IsOpen Ω) {lam u d : ℂ → ℝ}
     (hlam : ContDiffOn ℝ ∞ lam Ω) (hu : ContDiffOn ℝ ∞ u Ω)
     (hlam0 : ∀ z ∈ Ω, 0 < lam z) (hu0 : ∀ z ∈ Ω, 0 < u z) (hd : ContinuousOn d Ω)

@@ -2,20 +2,6 @@ import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.UniformConv
 import DifferentialGeometry.Geometry.Curvature.Riemann.FiniteMetric
 import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Speed
 
-/-!
-# The sectional curvature of a finite-order metric is bounded on compact sets
-
-* `exists_abs_coefficientSectional_le` (kernel): for a `C²` symmetric positive coefficient field `c`
-  on an open set `U` and a compact `L ⊆ U`, `|coefficientSectional c y v w| ≤ Λ` on `L`, for ALL pairs
-  `(v, w)` (the degenerate pairs give `0`). Route: orthogonalize the pair inside its span
-  (`coefficientSectional_eq_of_span_eq`), bound the numerator by `C |v|² |w|²`
-  (`exists_eventually_abs_coefficientRm04_le` for the constant sequence) and the denominator from
-  below by uniform coercivity.
-* `exists_abs_sectionalCurvature_le_of_isCompact` (binding): the same for
-  `Bundle.ContMDiffRiemannianMetric.sectionalCurvature` of a `C^(r+1)` metric, `2 ≤ r`, on a compact
-  subset of the manifold (finite cover by chart balls, `IsCompact.induction_on`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -27,7 +13,6 @@ namespace DifferentialGeometry.Analysis
 
 open DifferentialGeometry.CheegerGromovCompactness (MapCPConvergenceOn mapDerivNorm)
 
-/-- A constant sequence converges to its value in every `C^p` sense. -/
 theorem mapCPConvergenceOn_const {V F : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
     [NormedAddCommGroup F] [NormedSpace ℝ F] (K : Set V) (p : ℕ) (c : V → F) :
     MapCPConvergenceOn K p (fun _ => c) c := by
@@ -39,8 +24,6 @@ theorem mapCPConvergenceOn_const {V F : Type*} [NormedAddCommGroup V] [NormedSpa
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
 
-/-- **Kernel.** The coefficient sectional curvature of a `C²` positive symmetric field is bounded on
-a compact subset of its domain, uniformly in the pair. -/
 theorem exists_abs_coefficientSectional_le {U L : Set E} {c : E → E →L[ℝ] E →L[ℝ] ℝ}
     (hU : IsOpen U) (hL : IsCompact L) (hLU : L ⊆ U) (hc : ContDiffOn ℝ 2 c U)
     (hsymm : ∀ y ∈ U, ∀ u v, c y u v = c y v u) (hpos : ∀ y ∈ U, ∀ v, v ≠ 0 → 0 < c y v v) :
@@ -140,7 +123,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Finit
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-/-- **Sectional curvature is bounded on compact sets** (finite-order metric, `2 ≤ r`). -/
 theorem exists_abs_sectionalCurvature_le_of_isCompact {r : ℕ∞}
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r) {K : Set M} (hK : IsCompact K) :

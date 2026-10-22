@@ -2,30 +2,13 @@ import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeCornersEFE
 import DifferentialGeometry.Topology.Manifold.SubmersionOpenMap
 import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
 
-/-!
-# EDP05 / FDC03: a regular horizontal-vertical corner is a limit of points of `M₂` above the rim
-
-Lane S-FC-WRAP3, group G11 (suffix `_FCW`). Blueprint `master207B.tex`, EDP05 (B:7040–7090) and
-FDC03 (B:7341–7344): "for a point of `M^edge` the relative interior in (Last) is characterized by
-`T < 4Δ`". Away from `∂M₂` this is `height_lt_of_mem_interior_EFC`; at the horizontal faces it
-needs EDP05's face charts. This module is the face case:
-
-* `exists_nonneg_gt_near_FCW` (kernel, boundaryless model): if `(dF, dT)` is onto `ℝ²` at `x` and
-  `F x ≥ 0`, every neighbourhood of `x` contains `y` with `F y ≥ 0` and `T y > T x`
-  (a submersion maps neighbourhoods to neighbourhoods);
-* `Gaf02ChainEJA.edge_corner_exit_FCW` (binding): at a point `x ∈ ∂M₂` of the edge source with
-  `T x = 4Δ`, every neighbourhood of `x` contains a point of `M₂` of the edge source with
-  `T > 4Δ` (EDP05's descended defining function `F = hh ∘ π₂E` with `M₂ = {F ≥ 0}` over
-  `{π₂E ∈ N}` and `edge_corner_independence_EFE`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Topology DifferentialGeometry.Topology.Ehresmann
 
@@ -45,9 +28,6 @@ attribute [local instance] closedCellChartedSpaceSucc closedCellIsManifold
 attribute [local instance] LocalChartPackets.instMetricN LocalChartPackets.instChartedN
   LocalChartPackets.instMetricC
 
-/-- **A regular corner point is a limit of points with `0 ≤ F` and larger `T`** (generic,
-boundaryless model): if `(dF, dT)` is onto `ℝ²` at `x` and `F x ≥ 0`, every neighbourhood of `x`
-contains `y` with `F y ≥ 0` and `T y > T x`. -/
 theorem exists_nonneg_gt_near_FCW {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
     [TopologicalSpace M] [ChartedSpace H M] {F T : M → ℝ} {x : M}
@@ -76,7 +56,6 @@ theorem exists_nonneg_gt_near_FCW {E H M : Type*} [NormedAddCommGroup E] [Normed
   have h2 : T y = T x + t := congrArg Prod.snd hy
   exact ⟨y, hyO, by rw [h1]; linarith [htp], by rw [h2]; linarith [htp]⟩
 
-
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
   {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -92,8 +71,6 @@ variable {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3} {cadj : ℝ}
   {P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
     T V vs ζ Λz oM}
 
-/-- **A corner point of `∂M₂` at the rim is a limit of points of `M₂` above the rim** (see the
-module docstring). -/
 theorem edge_corner_exit_FCW
     (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
     (A : SmoothStageBasesOn74 C.toChain) (hεr : εr < 1 / 2) (hΔ2 : 2 ≤ Δ)

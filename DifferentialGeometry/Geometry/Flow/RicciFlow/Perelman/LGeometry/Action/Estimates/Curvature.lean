@@ -11,7 +11,7 @@ open Set MeasureTheory
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -48,8 +48,6 @@ theorem lRegularizedAction_ge_riemannianEDistOf_sq_div_add_constant_of_interior_
     apply (div_le_iff₀ (by linarith : 0 < 2 * (b - a))).mpr
     nlinarith [mul_le_mul_of_nonneg_left hd hc]
   exact (add_le_add hdist le_rfl).trans hcoerc
-
-
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
@@ -89,7 +87,7 @@ theorem lRegularizedAction_ge_of_endpoint_separation_of_interior_bounds
     (by linarith : 0 ≤ 2 * (b - a))
   exact (sub_le_sub_right hratio _).trans (by simpa only [neg_mul, sub_eq_add_neg] using hh)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end
 
@@ -97,7 +95,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle MeasureTheory Set
 open scoped ENNReal Manifold ContDiff Topology
@@ -320,9 +318,9 @@ theorem lRegularizedRanges_of_rm
   · exact hLag
   · exact hact
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Set MeasureTheory
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
@@ -351,7 +349,6 @@ theorem lRegularizedAction_ge_riemannianEDistOf_sq_div_add_constant
   exact lRegularizedAction_ge_riemannianEDistOf_sq_div_add_constant_of_interior_bounds S T α hab hc g hα
     (fun s hs => hmetric s (Ioo_subset_Icc_self hs))
     (fun s hs => hpotential s (Ioo_subset_Icc_self hs)) hLag
-
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
@@ -383,7 +380,6 @@ theorem lRegularizedAction_ge_riemannianEDistOf_sq_div_sub_scalar_bound [T2Space
     S T α hab hc g hα.contMDiffOn hmetric hpotential hLag
   simpa only [neg_mul, sub_eq_add_neg] using hh
 
-
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem lRegularizedAction_ge_of_endpoint_separation [T2Space M]
@@ -412,10 +408,9 @@ theorem lRegularizedAction_ge_of_endpoint_separation [T2Space M]
     (lRegularizedAction_ge_riemannianEDistOf_sq_div_sub_scalar_bound S hS T α ha hab hc hK g hα
       htime hmetric hscalar)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
-
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Set MeasureTheory
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
@@ -484,4 +479,4 @@ theorem lRegularizedAction_ge_of_initial_segment_separation [T2Space M]
   dsimp only [C] at hsum
   nlinarith
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

@@ -12,7 +12,6 @@ set_option autoImplicit false
 
 noncomputable section
 
-
 namespace DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
 
 open Bundle Filter Manifold Set

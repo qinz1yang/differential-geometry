@@ -7,7 +7,7 @@ noncomputable section
 open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+namespace DifferentialGeometry.RicciFlow.Extinction.Width
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -110,4 +110,4 @@ theorem smooth_exact_disk_density_stdModel_of_smoothDiskDensity
 
 end StandardModel
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+end DifferentialGeometry.RicciFlow.Extinction.Width

@@ -1,25 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimBaseCuspEquationOBD
 
-/-!
-# BCF02 G4, group G2: the signed face function of ONE label (lane S-BCF02-G4)
-
-A purely topological gluing lemma, used once per label of the relative edge restriction
-(`BoundaryRelativeEdgeRestrictionV2`, frozen target G4, TB32:529).
-
-**`exists_signed_function_BG4`.** Let `f : W → H` be continuous and proper on `X` over `B = f(X)`
-(`H` a metric space). Let `R` be open and `P` a set with `R ∪ P` closed, `R ∩ P = ∅`, and suppose
-every whole fibre `X ∩ f⁻¹{y}` lies in `R`, in `P` or in `(R ∪ P)ᶜ`. Suppose near `P ∩ X`, on an
-open `O`, a function `d : W → ℝ` with sign `d < 0 ⟺ R`, `d = 0 ⟺ P` is the pull back `a ∘ f` of a
-function `a : H → ℝ` continuous on an open `Ω ∋ f(O ∩ X)`. Then there is `h : H → ℝ`, continuous
-on `B`, negative exactly on the base points whose fibre lies in `R`, zero exactly where it lies in
-`P`, positive exactly where it lies in `(R ∪ P)ᶜ`, and equal to `a` on a whole open neighbourhood
-in `H` of every base point whose fibre lies in `P`.
-
-(Urysohn in the metric space `B`: `h = χ a + (1 - χ) ε` with `ε = -1, 0, 1` the locally constant
-sign and `χ = 1` near the zero fibres; outside `B` the function is `a`, so that it is smooth on an
-open subset of `H` around each zero.)
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -32,7 +12,6 @@ section SignedFunction
 
 variable {W H : Type*} [TopologicalSpace W] [MetricSpace H]
 
-/-- **The signed face function of one label** (see the module docstring). -/
 theorem exists_signed_function_BG4 {X : Set W} {f : W → H} {B : Set H}
     (hcont : ContinuousOn f X) (himg : f '' X = B)
     (hproper : ∀ K ⊆ B, IsCompact K → IsCompact (X ∩ f ⁻¹' K))
@@ -53,7 +32,6 @@ theorem exists_signed_function_BG4 {X : Set W} {f : W → H} {B : Set H}
     obtain ⟨p, hp, rfl⟩ := hy
     exact ⟨p, hp, rfl⟩
   have hRP' : IsOpen (R ∪ P)ᶜ := hRP.isOpen_compl
-  -- openness (in `B`) of the fibre-sign sets, by the tube lemma
   have hNeg : ∀ y₀ ∈ B, X ∩ f ⁻¹' {y₀} ⊆ R → ∃ V : Set H, IsOpen V ∧ y₀ ∈ V ∧
       ∀ y ∈ B, y ∈ V → X ∩ f ⁻¹' {y} ⊆ R := by
     intro y₀ hy₀ hfib
@@ -71,7 +49,6 @@ theorem exists_signed_function_BG4 {X : Set W} {f : W → H} {B : Set H}
     intro y₀ hy₀ hfib
     exact exists_open_fibre_subset_of_proper_OBD hcont himg hproper hO hy₀
       (fun q hq => hPO ⟨hfib hq, hq.1⟩)
-  -- the three fibre classes are exclusive
   have hexc1 : ∀ y ∈ B, X ∩ f ⁻¹' {y} ⊆ R → ¬ X ∩ f ⁻¹' {y} ⊆ P := by
     intro y hy h1 h2
     obtain ⟨p, hp⟩ := hne y hy
@@ -84,7 +61,6 @@ theorem exists_signed_function_BG4 {X : Set W} {f : W → H} {B : Set H}
     intro y hy h1 h2
     obtain ⟨p, hp⟩ := hne y hy
     exact h2 hp (Or.inr (h1 hp))
-  -- the zero fibres and a tube around them
   choose! V hVo hyV hVsub using hPhi
   let Nset : Set H := ⋃ y₀ ∈ {y | y ∈ B ∧ X ∩ f ⁻¹' {y} ⊆ P}, V y₀
   have hNsetO : IsOpen Nset := isOpen_biUnion fun y₀ hy₀ => hVo y₀ hy₀.1 hy₀.2
@@ -97,7 +73,6 @@ theorem exists_signed_function_BG4 {X : Set W} {f : W → H} {B : Set H}
     obtain ⟨p, hp⟩ := hne y hy
     have := hΩO p ⟨hNsetF y hy hyN p hp, hp.1⟩
     rwa [show f p = y from hp.2] at this
-  -- sign of `a` on the tube
   have haneg : ∀ y ∈ B, y ∈ Nset → X ∩ f ⁻¹' {y} ⊆ R → a y < 0 := by
     intro y hy hyN hfib
     obtain ⟨p, hp⟩ := hne y hy
@@ -127,7 +102,6 @@ theorem exists_signed_function_BG4 {X : Set W} {f : W → H} {B : Set H}
     have h3 : ¬ d p < 0 := fun h => h1 ((hneg p ⟨hpO, hp.1⟩).2 h)
     have h4 : d p ≠ 0 := fun h => h2 ((hzero p ⟨hpO, hp.1⟩).2 h)
     exact lt_of_le_of_ne (not_lt.mp h3) (Ne.symm h4)
-  -- work in the metric space `B`
   let FY : ↥B → Set W := fun y => X ∩ f ⁻¹' {(y : H)}
   have hFneg : ∀ y : ↥B, FY y ⊆ R → ¬ FY y ⊆ P := fun y => hexc1 y.1 y.2
   let NegY : Set ↥B := {y | FY y ⊆ R}
@@ -170,7 +144,6 @@ theorem exists_signed_function_BG4 {X : Set W} {f : W → H} {B : Set H}
   obtain ⟨u₂, hu₂, hPu₂, hcu₂⟩ := normal_exists_closure_subset hPhiY hu₁ hPu₁
   obtain ⟨χ, hχ0, hχ1, hχI⟩ := exists_continuous_zero_one_of_isClosed hu₁.isClosed_compl
     isClosed_closure (Set.disjoint_left.mpr fun y hy hy' => hy (hcu₂ hy'))
-  -- the sign function
   let ε : ↥B → ℝ := fun y => if FY y ⊆ R then -1 else if FY y ⊆ P then 0 else 1
   let hY : ↥B → ℝ := fun y => χ y * a y + (1 - χ y) * ε y
   have hεneg : ∀ y ∈ NegY, ε y = -1 := fun y hy => by

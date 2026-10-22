@@ -10,7 +10,7 @@ noncomputable section
 open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal NNReal InnerProductSpace
 
-namespace DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.L2
@@ -310,6 +310,6 @@ theorem exists_uniform_background_lowRegularity_solution_with_galerkin_energy_fo
       _hderiv, hE3, hE4, hE5⟩ := hsolve g hEq hjet
   exact ⟨u, gforce, fseq, Φ3, Φ4, Φ5, hsolveAt, hconv, hE3, hE4, hE5⟩
 
-end DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 end

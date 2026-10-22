@@ -4,14 +4,6 @@ import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskLocality
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ConformalDisk
 import DifferentialGeometry.Topology.LoopSpace.ManifoldComponent
 
-
-
-
-
-
-
-
-
 noncomputable section
 
 open Bundle Manifold DifferentialGeometry Set Filter ContinuousMap
@@ -50,8 +42,6 @@ theorem isSmoothEmbeddedLoop_open_inclusion_iff (N : TopologicalSpace.Opens M)
     rw [hd t]
     exact h.immersed t
 
-
-
 theorem SmoothDiskExtension.exists_open_corestriction_differential
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (N : TopologicalSpace.Opens M) [T2Space N]
     {u : C(closedDisk, N)} {U : ℂ → M}
@@ -75,9 +65,6 @@ theorem SmoothDiskExtension.exists_open_corestriction_differential
       (diskMapTension_congr_of_eventuallyEq g (heq z hz))
 
 variable [T2Space M]
-
-
-
 
 theorem IsConformalMinimizingDisk.corestrict_component
     {g : SmoothRiemannianMetric 𝓘(ℝ, E) M} {γ : freeLoop M}
@@ -105,9 +92,6 @@ theorem IsConformalMinimizingDisk.corestrict_component
     have hmin := h.minimizesSmooth (ι.comp v) hvM htM
     rw [riemannianDiskArea_restrictOpen, riemannianDiskArea_restrictOpen]
     exact hmin
-
-
-
 
 theorem IsConformalMinimizingDisk.component_inclusion
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (γ : freeLoop M)

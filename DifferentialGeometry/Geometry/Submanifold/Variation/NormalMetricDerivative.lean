@@ -14,8 +14,6 @@ variable {A E : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M]
   [IsManifold 𝓘(ℝ, E) ∞ M]
 
-/-- A normal velocity differentiates the actual induced metric by twice the negative
-normal pairing with the second covariant source derivative. -/
 theorem hasDerivAt_gramCoefficient_of_normal_velocity
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {F : ℝ × A → M} {V : Set (ℝ × A)} (hV : IsOpen V)

@@ -9,7 +9,7 @@ open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Analysis.Parabolic
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -26,9 +26,9 @@ private theorem ProductCurve.ds_neg (c : ProductCurve M) (g : ℝ → SmoothRiem
     ring
   simp only [ProductCurve.ds, h, deriv_const_sub, zero_sub, mul_neg]
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -47,9 +47,9 @@ private theorem initialMinAngle_pos (c : ProductCurve M) (g : ℝ → SmoothRiem
     le_csInf ⟨_, x₀, hx₀, rfl⟩ (by rintro y ⟨x, hx, rfl⟩; exact hmin hx)
   exact lt_of_lt_of_le (hramp.2 x₀ a (mem_singleton a)) hle
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -114,9 +114,9 @@ private theorem exp_mul_deriv_nonpos_of_isLocalMax (c : ProductCurve M)
     mul_le_mul_of_nonneg_left hfbound hepos.le
   linarith [h1]
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -167,9 +167,9 @@ structure RampCurvatureEvolution (B : RicciBackground (I := I) (M := M) D a b) (
         (B.C + B.B₀) *
           (c.curvature B.family.metric lambda x t / c.angle B.family.metric lambda x t)
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -348,4 +348,4 @@ theorem RampCurvatureInput.of_evolution (B : RicciBackground (I := I) (M := M) D
     exact le_trans hkq (le_trans hqbound
       (mul_le_mul_of_nonneg_left (le_add_of_nonneg_right hadd) (Real.exp_pos _).le))
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening

@@ -6,10 +6,10 @@ noncomputable section
 
 open Set Filter
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
   (SpatialCanonicalWitness SpatialCanonicalAlternative)
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.RetainedCoreHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory
 
 universe u
 
@@ -232,4 +232,4 @@ theorem exists_isTracedRegion_of_forall_neckAlternative_of_depth_induction
   filter_upwards [claim ⌈T * (10 * Qup)⌉₊ A hA, hRpos] with n hn hRn
   exact hn.mono_depth (by positivity) (div_le_div_of_nonneg_right hm hRn.le)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.RetainedCoreHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory

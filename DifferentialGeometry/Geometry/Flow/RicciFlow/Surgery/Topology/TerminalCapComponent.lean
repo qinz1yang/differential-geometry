@@ -9,10 +9,10 @@ section
 
 open Set Manifold
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.GeometricCutoffRecord
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord
 
 universe u
 variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffParameters}
@@ -41,9 +41,9 @@ theorem exists_protected_anchor_outside_of_scalar_gt
   have hwy : w = y := Subtype.ext heq
   exact (hscalar y (hwy ▸ hw)).not_ge hlow
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.GeometricCutoffRecord
+end DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.MetricCutCapEvent
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.MetricCutCapEvent
 
 universe u
 variable {P Q : OrientedThreeStage.{u}} {a s : ℝ} (E : MetricCutCapEvent P Q a s)
@@ -69,7 +69,7 @@ theorem exists_capCore_in_cutCore_of_terminal_cap_boundary_capture
       (fun side => hinterior ▸ hinside side)
   exact ⟨b, K, hK, hinterior.symm ▸ hKU, hfront, hcore⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.MetricCutCapEvent
+end DifferentialGeometry.RicciFlow.Surgery.Topology.MetricCutCapEvent
 
 end
 
@@ -77,10 +77,10 @@ section
 
 open Set Manifold
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.GeometricCutoffRecord
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord
 
 universe u
 variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffParameters}
@@ -125,6 +125,6 @@ theorem exists_discarded_capCore_component_of_terminal_cap_boundary_capture
     exact hyz
   exact hyout (hKU hyK)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.GeometricCutoffRecord
+end DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord
 
 end

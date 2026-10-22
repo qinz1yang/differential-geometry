@@ -2,7 +2,7 @@ import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottConvergence
 
 set_option autoImplicit false
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 open Set Filter Metric
 open scoped Topology
@@ -55,4 +55,4 @@ theorem pointedGHConverges_iff_of_kleinerLott_sequence {ε : ℕ → ℝ}
   exact ⟨fun h => pointed_convergence_of_eventually_approximate_models h hreverse,
     fun h => pointed_convergence_of_eventually_approximate_models h hpairs⟩
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

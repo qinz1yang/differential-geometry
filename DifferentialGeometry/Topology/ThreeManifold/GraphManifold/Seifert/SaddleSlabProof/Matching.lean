@@ -1,18 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabProof.Inverse
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabProof.CircleArc
 
-/-!
-# Matching the lower levels of two one-saddle strips
-
-Lane RG03c. `mfderiv_arc_ne_zero`: the attaching arcs `t ↦ arc D σ t` are immersed, being a
-flow diffeomorphism after a chart after the curve `footPt`. In the setting of
-`OneSaddleSlabUniqueness` the lower level `f ⁻¹' {a}` has exactly two components, the ones of
-`arc D 1 0` and `arc D (-1) 0`; on each we read the arcs in a circle parametrisation and match
-them by `exists_addCircle_diffeo_arc`. This gives `exists_levelMatching`: maps `h`, `h'` between
-the lower levels, inverse to each other, with `h (arc D σ t) = arc D' σ t` for `t² ≤ 2 ε`, and
-with `h ∘ π_a` smooth within the slab at the points of `lowDomain D`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -22,7 +10,7 @@ open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Topology DifferentialGeometry.Topology.Morse
 open DifferentialGeometry.Topology.Morse.CellAttachment (morseNorm morseNormalForm)
 
-namespace GC.Seifert.SaddleSlabProof
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.SaddleSlabProof
 
 theorem injective_mfderiv_of_leftInverse {E F H G X Y : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F] [TopologicalSpace H]
@@ -400,4 +388,4 @@ theorem exists_levelMatching (D : GradientLikeStrip I f a b {p})
     · exact contMDiffWithinAt_branch D' hf' hrm' hab' hreg' hι₂ k₂.symm hinvκ₂ hf₂' hs₂ hh'2
         hx hz2
 
-end GC.Seifert.SaddleSlabProof
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.SaddleSlabProof

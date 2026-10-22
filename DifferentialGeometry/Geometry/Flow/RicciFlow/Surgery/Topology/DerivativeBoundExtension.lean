@@ -11,7 +11,7 @@ open Set Filter
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
 open scoped Manifold ContDiff Topology NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 
 universe u
 
@@ -260,4 +260,4 @@ theorem exists_derivative_gradientBoundBefore_extend {Ctime Cgrad : ℝ≥0} {q 
   · exact G.derivativeBoundBefore_mono (by linarith [min_le_left η₁ η₂]) h₁
   · exact G.gradientBoundBefore_mono (by linarith [min_le_right η₁ η₂]) h₂
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab

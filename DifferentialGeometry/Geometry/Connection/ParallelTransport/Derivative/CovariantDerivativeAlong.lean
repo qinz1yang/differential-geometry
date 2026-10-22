@@ -602,7 +602,6 @@ theorem contDiffAt_chartRepAtBase {n : ℕ∞} {γ : ℝ → M}
     exact e.continuousLinearMapAt_apply_of_mem ℝ hs (V s)
   exact hread.contDiffAt.congr_of_eventuallyEq heq
 
-
 omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] in
 lemma chartRepAtBase_foot (γ : ℝ → M) (V : ∀ t, TangentSpace I (γ t)) (t : ℝ) :
     chartRepAtBase (I := I) (γ t) γ V = chartRepAt (I := I) γ V t := rfl
@@ -1188,7 +1187,6 @@ end Geometry
 end DifferentialGeometry
 
 end
-
 
 open Bundle Filter Set
 open scoped Manifold ContDiff Topology

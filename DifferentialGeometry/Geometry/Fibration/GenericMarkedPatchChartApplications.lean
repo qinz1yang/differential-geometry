@@ -1,21 +1,6 @@
 import DifferentialGeometry.Geometry.Fibration.GenericMarkedPatchChart
 import DifferentialGeometry.Analysis.InnerProductSpace.RetainedCoordinateOrthogonalGraphApplications
 
-/-!
-# Consumer of the naive CGP07 chain (G2 of lane C14-BASES-PRE)
-
-Concrete data in `ℂ`: zero set `Z = {Im = 1}`, vector coordinate `u = Re`, marker `v = Im`,
-`R = ℓ = 1`; the stage map is the real shift `f z = z + 1/200` of the source map `F' = id`
-(cumulative error `c = 1/200`, scale `ρ ≡ 1`), the inner section `s b = b + i` (values `u = b`,
-marker `v = 1`), threshold-6 domain `B⁶ = Z`; the local graph at every target is the zero graph
-over the real axis based at `i`, on the ball of radius `6`. The Brouwer step is used with a
-non-trivial shift. The assembly gives: `Re : V ≅ B(0, 5.5)` as sets, every point of `V` is a
-shifted point of `B⁶`, a smooth inverse, compact preimages. `cgp07_one_sheet_horizontalLine_BPRE`
-runs the primitive-data form: rough graph `Φ b = b + i` (`Ω = 1`), centers `x_a = a + i`, the
-zero graph over the real axis at each center, the trivial (MW) witness `y = w`, (OS) with
-`e = ε = 0`, `Σ = 1`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -54,8 +39,6 @@ theorem horizontalLine_graph_eq_BPRE :
     change (Complex.I + ((t : ℂ) + 0)).im = 1
     simp [im_eq_zero_of_mem_realAxis_BPRE t.property]
 
-/-- **G2 consumer.** The naive CGP07 chain on the horizontal line `Im = 1` of `ℂ` with the shifted
-stage map `z ↦ z + 1/200`. -/
 theorem cgp07_horizontalLine_chart_BPRE :
     BijOn ((1 : ℝ)⁻¹ • Complex.reCLM)
         (markedPatch_BPRE {z : ℂ | z.im = 1} Complex.reCLM Complex.imCLM 1 1)
@@ -140,7 +123,6 @@ theorem re_lower_bound_realAxis_BPRE : ∀ v' ∈ realAxis_BPRE, 1 * ‖v'‖ �
   rw [one_mul, hv, Complex.norm_real]
   simp
 
-/-- **G2 consumer (primitive-data CGP07).** -/
 theorem cgp07_one_sheet_horizontalLine_BPRE :
     BijOn ((1 : ℝ)⁻¹ • Complex.reCLM)
         (markedPatch_BPRE {z : ℂ | z.im = 1} Complex.reCLM Complex.imCLM 1 1)

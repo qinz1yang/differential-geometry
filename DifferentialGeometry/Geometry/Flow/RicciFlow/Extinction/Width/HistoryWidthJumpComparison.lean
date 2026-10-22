@@ -8,7 +8,7 @@ universe u
 open Bundle Manifold Set Filter MeasureTheory CategoryTheory
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+namespace DifferentialGeometry.RicciFlow.Extinction.Width
 
 open Surgery.Topology
 
@@ -80,4 +80,4 @@ theorem historyWidth_event_jump_of_childComparison (H : ObservedHistory.{u})
     rw [chain.parent_eq i]
   exact h₁.trans (h₂.trans_eq (liminf_congr heq))
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+end DifferentialGeometry.RicciFlow.Extinction.Width

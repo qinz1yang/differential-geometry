@@ -32,7 +32,6 @@ theorem IsForwardInvariantForODEOn.mono {f : ℝ → E → E} {C : Set E} {J K :
     IsForwardInvariantForODEOn f C K :=
   fun a b hab hsub γ hγ hinit => h a b hab (hsub.trans hKJ) γ hγ hinit
 
-
 theorem HasDerivAt.mem_posTangentConeAt_of_eventually_mem_right
     {γ : ℝ → E} {t : ℝ} {v : E} {C : Set E}
     (hγ : HasDerivAt γ v t) (hC : ∀ᶠ h in 𝓝[>] (0 : ℝ), γ (t + h) ∈ C) :
@@ -138,7 +137,6 @@ theorem IsForwardInvariantForODE.vectorFieldTangentTo_of_exists_isIntegralCurveA
     hC t (t + ε / 2) (by linarith) γ hγIcc (hγt.symm ▸ hx)
   simpa [hγt] using
     IsIntegralCurveOn.mem_posTangentConeAt_of_mapsTo_Icc hγIcc (by linarith) hmap
-
 
 theorem IsForwardInvariantForODE.vectorFieldTangentTo_of_exists_isIntegralCurve
     {f : ℝ → E → E} {C : Set E} (hC : IsForwardInvariantForODE f C)

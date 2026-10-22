@@ -370,7 +370,6 @@ theorem isParallelSet_associatedSet [FiniteDimensional ℝ W] [IG.Boundaryless]
   exact ρ.isParallelSet_associatedSet_of_localSections I IG IP hρ A hA e₀ he₀ hx₀ hP
     form.toFun form.apply_smul form.apply_fundamental form.contMDiff.continuous hclosed hconvex hC
 
-
 theorem isParallelClosedConvexFamily_associatedSet {Q : Type*} [IG.Boundaryless]
     [IsManifold I 1 B] [IsManifold IP 1 (TotalSpace G P)] [ContMDiffMul IG 1 G]
     [FiniteDimensional ℝ W]

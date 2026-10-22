@@ -12,7 +12,7 @@ open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M] [BoundarylessManifold I M]
@@ -34,11 +34,11 @@ theorem ricci_ode_parabolic_scaling
   exact hd.congr_deriv (by
     simp only [ricciSharp_scaleMetric, smul_apply, map_smul, smul_smul, mul_comm])
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 open scoped Bundle RealInnerProductSpace
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
@@ -101,9 +101,9 @@ theorem exists_uhlenbeck_parabolic_scaling
   · intro s hs x v w
     rw [heq, heq, scaleMetric_inner_inv_sqrt_smul, hmetric _ hs]
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -149,9 +149,9 @@ theorem traceNormalizedCurvatureSelfAdjoint_pullback_hasDerivWithinAt_parabolic_
     exact hQ r
   · exact hQ s
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -162,7 +162,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [∀ x, NormedAddCommGroup (V x)] [∀ x, InnerProductSpace ℝ (V x)]
   [FiberBundle F V] [VectorBundle ℝ F V] [ContMDiffVectorBundle ∞ F V I]
   [IsContMDiffRiemannianBundle I ∞ F V]
-
 
 variable [∀ y, FiniteDimensional ℝ (V y)]
 
@@ -196,8 +195,6 @@ private local instance selfAdjointFiberBundle :
     FiberBundle (Fin (exteriorSelfAdjoint (I := I) (F := F) (V := V)).rank → ℝ)
       (fun y => (exteriorSelfAdjoint (I := I) (F := F) (V := V)).fiber y) :=
   (exteriorSelfAdjoint (I := I) (F := F) (V := V)).fiberBundle
-
-
 
 private local instance exteriorFiberGroup (y : M) : NormedAddCommGroup (⋀[ℝ]^2 (V y)) := inferInstance
 
@@ -394,4 +391,4 @@ theorem traceNormalizedCurvatureSelfAdjoint_pullback_evolution_parabolic_scaling
     rw [hscale, hscale, scaleMetric_inner_inv_sqrt_smul, hmetric]
   exact metric_evolution_scale g τ c hc ι κ J s hι hκ hscale hmetric hκmetric x
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

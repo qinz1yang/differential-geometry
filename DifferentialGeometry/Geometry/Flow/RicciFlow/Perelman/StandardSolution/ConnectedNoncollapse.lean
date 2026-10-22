@@ -10,12 +10,12 @@ noncomputable section
 open Bundle Set MeasureTheory DifferentialGeometry
 open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Perelman
 open DifferentialGeometry.Geometry.Riemannian
 open scoped ContDiff ENNReal Manifold Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 def boundedGeometryNoncollapseEpsilon (n : ℕ) (H K c : ℝ) : ℝ :=
   min (originalRayLocalizationEpsilon n / 2)
@@ -205,11 +205,11 @@ theorem fixed_terminal_ball_noncollapsed_connected
     change riemannianEDistOf (I := I) (S.base.metric T) B.center
       (lRegularizedCurve S T B.center Z s) < ENNReal.ofReal r
     exact hloc.2.trans_le (ENNReal.ofReal_le_ofReal (by linarith only [hr] : r / 3 ≤ r))
-  have hinitial : ENNReal.ofReal nu ≤ DifferentialGeometry.PDE.RicciFlow.redVolume S T B.center T :=
+  have hinitial : ENNReal.ofReal nu ≤ DifferentialGeometry.RicciFlow.redVolume S T B.center T :=
     initial_reducedVolume_lower_connected H K c hH hK hc S hS T hT hTH
       hg0 hcarrier hregular ⟨Q, hQ⟩ hinit hInj B.center
-  have htransfer : DifferentialGeometry.PDE.RicciFlow.redVolume S T B.center T ≤
-      DifferentialGeometry.PDE.RicciFlow.redVolume S T B.center tau :=
+  have htransfer : DifferentialGeometry.RicciFlow.redVolume S T B.center T ≤
+      DifferentialGeometry.RicciFlow.redVolume S T B.center tau :=
     redVolume_initial_le_of_bounded_rm_on_nonnegative_carrier S hS T hgT B.center
       hnonneg hcarrier hregular ⟨Q, hQ⟩ tau htau htauT
   have hsplit := redVolume_fixed_terminal_ball_split S hS time hgT B
@@ -266,6 +266,6 @@ theorem fixed_terminal_ball_noncollapsed_connected
     _ ≤ ENNReal.ofReal B.volume.toReal := ENNReal.ofReal_le_ofReal hmass
     _ ≤ B.volume := ENNReal.ofReal_toReal_le
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end

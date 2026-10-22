@@ -1,18 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleCornersProducerG6C
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBCF03RowBCF
 
-/-!
-# BCF03 G30 without the input `hG6c` (lane S-BCF03d, G1)
-
-`BoundaryGaf02ChainE.bcf03_face_partition_of_rows_BCF` (S-BCF03c, G30) takes the explicit input
-`hG6c : CircleBaseCornersV32 Kc`. Lane O-G6C produced that record
-(`circleBaseCornersV32_G6C`, from `hrem`, `hsat`, `hRP`, i.e. conjuncts 1, 2 (`⊆`) and 4 of the
-row's own `hG6`, and `hPe` = `Kc.isClosed_edgePiece_BCF`, the closedness of `P_e`).
-
-* **`BoundaryGaf02ChainE.bcf03_face_partition_of_rows_noG6c_BC3d`**: the whole BCF03 row, with
-  every input of G30 except `hG6c`. Pure composition.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -20,8 +8,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -50,8 +38,6 @@ namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-/-- **BCF03 G7, the whole row without the input `hG6c`** (G30 with the circle-corner record
-produced by `circleBaseCornersV32_G6C` from `hG6` and the closedness of `P_e`). -/
 theorem bcf03_face_partition_of_rows_noG6c_BC3d {Bs : BoundaryGaf02BasesV2 C.toChain}
     (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) (Z : BoundaryActualZeroDomains_BIFc C.toChain Bs)
     {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)

@@ -2,7 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.Cont
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open MeasureTheory Set
 open DifferentialGeometry.Geometry.Curvature
@@ -224,4 +224,4 @@ theorem lRegularizedAction_mul_le_add_of_metric_antitone
   rw [← mul_assoc, hcoeff]
   ring
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

@@ -1,25 +1,20 @@
 import DifferentialGeometry.Geometry.Thurston.SphericalProductRawRecognition
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.CircleFibrationUniverseLift
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.CircleFibrationUniverseLift
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.RawConnectedSumConsumers
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.NormalizeTerminalSplit
 
-/-!
-The unit translation quotient feeds a fixed connected sum, and the lens fibration keeps its map.
--/
-
 set_option autoImplicit false
 
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff
 
-namespace GC.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 universe u
 
 theorem nonempty_rawConnectedSum_of_unitCylinderPresentation
     (Q : ConnectedClosedOrientedManifold.{u} 3)
-    (pr : GC.Geometry.SphericalProduct.CylinderQuotientPresentation
+    (pr : DifferentialGeometry.Geometry.SphericalProduct.CylinderQuotientPresentation
       (Subgroup.zpowers ((1 : EuclideanSpace ℝ (Fin 3) ≃ₗᵢ[ℝ]
         EuclideanSpace ℝ (Fin 3)), AffineIsometryEquiv.vaddConst ℝ (1 : ℝ))) Q.Carrier) :
     Nonempty (RawGraphPresentation (NoCuts.carrier
@@ -45,4 +40,4 @@ theorem antipodalLensFibration_lift_projection
           (RawUniverseLift.openDown antipodalLensRaw.cutCarrier
             (antipodalLensRaw.components.piece antipodalLensFirst) x)) := rfl
 
-end GC.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

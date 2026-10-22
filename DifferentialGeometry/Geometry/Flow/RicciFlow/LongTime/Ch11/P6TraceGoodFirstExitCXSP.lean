@@ -3,24 +3,15 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6TraceDistanc
 
 set_option autoImplicit false
 
-/-!
-# CX-SPINE G19：实际 Good 后缀支付保护后消费整史 first-exit
-
-cap accuracy 在 history 之前选取；对同一 trace pair 逐一调用实际 scalar-to-protection。
-结论含全部闭窗时刻，包括 candidate birth 与终端 birth。此处不新增顶层 hspine 前提；
-局部 consumer 的 full Good、record scale gap、trace 和 Ricci 输入仍列明。
--/
-
 noncomputable section
 
 open Set DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff ENNReal NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.BackwardPointTrace
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.BackwardPointTrace
 
 universe u
 
-/-- 以实际 Good 和 scale gap 消去 G18 endpoint-protection binder 的 first-exit consumer。 -/
 theorem exists_pair_firstExit_of_good_ricci_CXSP :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
       ∀ {H : ObservedHistory.{u}} {a t : Icc (0 : ℝ) H.horizon} (hat : a ≤ t)
@@ -95,4 +86,4 @@ theorem exists_pair_firstExit_of_good_ricci_CXSP :
     intro w haw hwt hvw hwtlt hR
     exact hgood v hav hvt hstay w haw hwt hvw hwtlt _ (Or.inr rfl) hR
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.BackwardPointTrace
+end DifferentialGeometry.RicciFlow.Surgery.Topology.BackwardPointTrace

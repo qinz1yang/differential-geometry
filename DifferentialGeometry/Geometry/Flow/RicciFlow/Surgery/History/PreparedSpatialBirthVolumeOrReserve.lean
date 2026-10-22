@@ -1,50 +1,19 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialBirthPhysicalRequests
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialBirthPhysicalRequestsPortC11P
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialPhysicalVolumeOrReserve
-
-/-!
-# S-CH11-FIX11 patched-at-path `PreparedSpatialBirthVolumeOrReserve`
-
-来源：donor `PreparedSpatialBirthVolumeOrReserve.lean`（Jui-Hui `chapter11-astra` @ `a73e4bdbfd`）。
-donor 文本在本树 elaboration 失败；下游模块对本路径 `open private … from`，
-所以修补文本就放在原路径（patched-at-path）。只有 elaboration 层面修补
-（no statement / definition / proof idea altered；不加 `set_option`）：
-* 陈述里 `volume`（×4）、`SpatialCanonicalWitness`（×2）、`normalizedDatum`（×4）
-  unknown identifier（statement 级；`autoImplicit false`）→ header 补 `open MeasureTheory`
-  （并入首行）、`open DifferentialGeometry.Geometry.Neck`、
-  `open …Perelman.CanonicalNeighborhood.FiniteHorn`（与 FIX12 给
-  `PreparedSpatialPhysicalVolumeOrReserve` 补的同一批；donor 自带的
-  `open DifferentialGeometry.Integral.Measure` 不够解析 `volume`）；
-* `open private
-  GC.GeneralFlow.prepared_spatial_closed_physical_request_chains_with_window_scale_bound
-  from …` 的 `GC.GeneralFlow.` 前缀在本树不生效（后文无前缀引用报 "Unknown identifier"）
-  → 去掉前缀；
-* `hObservation` 里 `unfold ObservationTower.observe; rw [Nat.ceil_natCast]; rfl`：motive 不
-  type correct（`atIndex _a ↑n ⋯ ⋯` 的证明项依赖 `_a`）→
-  `simp only [ObservationTower.observe, Nat.ceil_natCast]; rfl`（同 FIX12 对
-  `PreparedSpatialPhysicalVolumeOrReserve` 的修法）；
-* **heartbeat 例外（lead 04:0x ruling A；04:3x 批第一条上限 600000）**：两条整条（陈述 + 证明）
-  约 700 / 600 行的声明，陈述不可拆（donor 陈述原样），逐声明加
-  `set_option maxHeartbeats N in`（不整文件）。实测：
-  `closed_pole_volume_or_reserve_with_saved_window_scale_bound` 在 400000 / 450000 / 500000
-  超限，600000 通过（800000、1000000 亦通过）→ 取 600000；
-  `exists_surgery_with_physical_requests_and_test_volume_or_reserve_at_closed_poles` 在
-  200000 超限、400000 通过 → 取 400000；
-* 12 个陈述 / 中间 binder（`hf` / `hl` / `hle` / `hstart`）不被引用 → 加 `_` 前缀。
--/
 
 set_option autoImplicit false
 noncomputable section
-open Set Filter MeasureTheory DifferentialGeometry DifferentialGeometry.PDE.RicciFlow
+open Set Filter MeasureTheory DifferentialGeometry DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.RicciFlow.Perelman
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Neck
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff NNReal ENNReal Topology BigOperators
 
-namespace GC.GeneralFlow
+namespace DifferentialGeometry.RicciFlow.Surgery
 universe u
 
 private local instance : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
@@ -61,7 +30,6 @@ open private prepared_spatial_closed_physical_request_chains_with_window_scale_b
   DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialPhysicalPolicyReserveQuality
 
 set_option maxHeartbeats 600000 in
--- heartbeat exception 600000 (measured 400000/450000/500000 fail, 600000 pass), lead 04:3x
 private theorem closed_pole_volume_or_reserve_with_saved_window_scale_bound
     (Dstar : ℝ) (hDstar : StandardCap.transitionEnd < Dstar) :
     ∃ εcap cBG : ℝ, 0 < εcap ∧ 0 < cBG ∧
@@ -93,7 +61,7 @@ private theorem closed_pole_volume_or_reserve_with_saved_window_scale_bound
       (∀ (Aact Ebound rTerm qDeriv ρ : ℝ),
     0 ≤ Ebound → 0 < rTerm → 0 < qDeriv → 0 < ρ →
   let req := request Aact Ebound rTerm qDeriv ρ
-  ∀ {P Q : OrientedThreeStage.{u}} {a s : ℝ} (event : MetricCutCapEvent P Q a s)
+  ∀ {P Q : OrientedThreeStage.{u}} {a s : ℝ} (event : Topology.MetricCutCapEvent P Q a s)
     {fixed : StaticCapScaffold} {Dbig ζ : ℝ} {m : ℕ},
     req.2.1 ≤ Dbig → req.2.2.1 ≤ m → ζ ≤ req.1 →
     ∀ {b : event.RetainedBoundaryIndex}
@@ -308,7 +276,7 @@ private theorem closed_pole_volume_or_reserve_with_saved_window_scale_bound
     let mcut : ℕ → ℕ := fun n => (preparedSpatialPhysicalQualityRequest request n (rNext n)).2.2.1
     ∃ W : ∀ n, PreparedSpatialStepRetention (S.state n) (S.state (n + 1))
       (S.accuracy n) (1 / ((n : ℝ) + 2)) (εcut n) (Dcut n) (mcut n),
-    ∃ (F : GC.Interface.RawSurgery P g) (q : CutoffParameters) (κ : ℝ → ℝ)
+    ∃ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters) (κ : ℝ → ℝ)
       (records : ∀ n, ∀ i : Fin (F.tower.history n).eventCount,
         GeometricCutoffRecord (F.tower.history n).toHistory i q),
       (
@@ -606,7 +574,7 @@ private theorem closed_pole_volume_or_reserve_with_saved_window_scale_bound
            c ^ 2 / M < T - (S.state j).shift) ∧
           ∀ (A : ℝ), 0 < A →
           ∀ (p x : (H.stageAt T).Carrier),
-            GC.LongTime.hasSmallParabolicCurvature H T p r →
+            DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature H T p r →
             ENNReal.ofReal (A⁻¹ * r ^ 3) ≤
               riemannianVolumeMeasure ThreeModel (H.stageAt T).Carrier
                 (H.stageMetric (H.activeStage T) T)
@@ -791,7 +759,7 @@ private theorem closed_pole_volume_or_reserve_with_saved_window_scale_bound
   let xR := cast_point hstage.symm x
   have hpR : HEq pR p := cast_point_heq hstage.symm p
   have hxR : HEq xR x := cast_point_heq hstage.symm x
-  have hseedR : GC.LongTime.hasSmallParabolicCurvature (H.restrict u) tR pR r :=
+  have hseedR : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (H.restrict u) tR pR r :=
     restricted_small_parabolic_curvature H u tR pR p hpR hseed
   have htestR : (H.restrict u).isParabolicallyRmControlledBall tR xR ρ :=
     restricted_controlled_ball H u tR xR x hxR htest
@@ -826,7 +794,6 @@ private theorem closed_pole_volume_or_reserve_with_saved_window_scale_bound
     · simpa only [hVolumeX ρ, hVolumeX ρ'] using hratio
 
 set_option maxHeartbeats 400000 in
--- heartbeat exception 400000 (200000 fails, 400000 passes), lead 04:0x ruling A
 theorem exists_surgery_with_physical_requests_and_test_volume_or_reserve_at_closed_poles
     (Dstar : ℝ) (hDstar : StandardCap.transitionEnd < Dstar) :
     ∃ εcap cBG : ℝ, 0 < εcap ∧ 0 < cBG ∧
@@ -1058,7 +1025,7 @@ theorem exists_surgery_with_physical_requests_and_test_volume_or_reserve_at_clos
     let mcut : ℕ → ℕ := fun n => (preparedSpatialPhysicalQualityRequest request n (rNext n)).2.2.1
     ∃ W : ∀ n, PreparedSpatialStepRetention (S.state n) (S.state (n + 1))
       (S.accuracy n) (1 / ((n : ℝ) + 2)) (εcut n) (Dcut n) (mcut n),
-    ∃ (F : GC.Interface.RawSurgery P g) (q : CutoffParameters) (κ : ℝ → ℝ)
+    ∃ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters) (κ : ℝ → ℝ)
       (records : ∀ n, ∀ i : Fin (F.tower.history n).eventCount,
         GeometricCutoffRecord (F.tower.history n).toHistory i q),
       (
@@ -1356,7 +1323,7 @@ theorem exists_surgery_with_physical_requests_and_test_volume_or_reserve_at_clos
            c ^ 2 / M < T - (S.state j).shift) ∧
           ∀ (A : ℝ), 0 < A →
           ∀ (p x : (H.stageAt T).Carrier),
-            GC.LongTime.hasSmallParabolicCurvature H T p r →
+            DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature H T p r →
             ENNReal.ofReal (A⁻¹ * r ^ 3) ≤
               riemannianVolumeMeasure ThreeModel (H.stageAt T).Carrier
                 (H.stageMetric (H.activeStage T) T)
@@ -1431,4 +1398,4 @@ theorem exists_surgery_with_physical_requests_and_test_volume_or_reserve_at_clos
   intro h
   exact ⟨h.1, h.2.2.2⟩
 
-end GC.GeneralFlow
+end DifferentialGeometry.RicciFlow.Surgery

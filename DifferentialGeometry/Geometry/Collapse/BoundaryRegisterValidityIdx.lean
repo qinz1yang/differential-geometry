@@ -1,18 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterValidity
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollapsePacketIdx
 
-/-!
-# T3's per-member conclusion on the index-shifted boundary sequence (lane BDRY-IDX4)
-
-The accepted verbatim check `lc88_boundaryPacketsOut_VAL` (`BoundaryRegisterValidity.lean`) is T3
-with its per-member conclusion written as `BoundaryPacketsOut`; like T3 it takes the boundary
-sequence at `δ_n` for ALL `n`, an EMPTY hypothesis (`δ_0 = 0`; lane FC39-BQ,
-`isEmpty_boundarySequence_ratio_IDX`). `lc88_boundaryPacketsOut_VAL_IDX4` is the same statement on
-sequences at `δ_{n+1}` (BBR03's sequence, `exists_boundary_counterexample_sequence_of_no_threshold`)
-with `BoundaryPacketsOut … (δ_{n+1}) (B n) …`; proof: lane BDRY-IDX's T3
-`lc88_boundary_collapse_packet_BDRY1_IDX` itself.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -20,10 +8,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Analysis.Calculus
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Riemannian.Geodesic
@@ -37,9 +25,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-- **Consumer (verbatim check), index-shifted (lane BDRY-IDX4)**: T3 on the sequence at `δ_{n+1}`
-(BBR03's sequence; `lc88_boundary_collapse_packet_BDRY1_IDX`) with its per-member conclusion written
-as `BoundaryPacketsOut` at the member's ratio `δ_{n+1}`. -/
 theorem lc88_boundaryPacketsOut_VAL_IDX4
     {σs : ℝ} (hσs : 0 < σs) (hσs1 : σs ≤ 1 / 100) (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) :

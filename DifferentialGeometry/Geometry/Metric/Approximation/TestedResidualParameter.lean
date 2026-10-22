@@ -7,7 +7,7 @@ open Set Filter Metric
 open scoped Topology
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 universe u v w
 
@@ -75,4 +75,4 @@ theorem exists_tested_residual_parameter_of_nonnegative_models {n : ℕ} (hn : 1
   obtain ⟨i, hi⟩ := (hsmall S r hr).exists
   exact hfail (α (ψ i)) (hi (x (α (ψ i))) (hx (α (ψ i))))
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

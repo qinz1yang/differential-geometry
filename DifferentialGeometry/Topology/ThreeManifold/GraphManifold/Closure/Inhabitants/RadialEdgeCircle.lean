@@ -1,5 +1,4 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.RadialTorusEdge
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.RadialTorusEdge
 import DifferentialGeometry.Topology.Manifold.ProductSectionEmbedding
 import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingDiffeomorph
 import DifferentialGeometry.Topology.Manifold.BoundaryTangentFlow.CircleRotation
@@ -9,12 +8,12 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
-open GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 open Manifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold.Assembly.FC39P0.X135Radial
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X135Radial
 
 local instance edgeCircleCellCharts_X135 :
     ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) := Handle.closedCellChartedSpaceSucc 1
@@ -62,7 +61,7 @@ def radialEdgeFibre (x : ClosedCell 2) : radialEdgeSet := edgeClosedCellProduct 
 
 def radialEdgeFromClosed :
     closedSolidTorusCarrier.Carrier ≃ₘ⟮𝓡∂ 3, 𝓡∂ 3⟯ radialEdgeSet :=
-  GC.Seifert.solidTorusClosedSolidTorus.{0}.symm.trans
+  DifferentialGeometry.Topology.ThreeManifold.Seifert.solidTorusClosedSolidTorus.{0}.symm.trans
     (solidTorusDiscCircle.trans edgeProduct)
 
 theorem radialEdgeFibre_embedding :
@@ -73,9 +72,9 @@ theorem radialEdgeFibre_embedding :
   have hfun : radialEdgeFibre =
       radialEdgeFromClosed ∘ closedSolidTorusMeridianDisk 1 := by
     funext x
-    change edgeProductMap (GC.Seifert.unitDiscClosedCell.{0}.symm x, 1) =
+    change edgeProductMap (DifferentialGeometry.Topology.ThreeManifold.Seifert.unitDiscClosedCell.{0}.symm x, 1) =
       edgeProductMap (solidTorusDiscCircle
-        (solidTorusDiscCircle.symm (GC.Seifert.unitDiscClosedCell.{0}.symm x, 1)))
+        (solidTorusDiscCircle.symm (DifferentialGeometry.Topology.ThreeManifold.Seifert.unitDiscClosedCell.{0}.symm x, 1)))
     rw [solidTorusDiscCircle.apply_symm_apply]
   rw [← hfun] at he
   exact he
@@ -89,15 +88,15 @@ theorem radialEdgeFibre_range : range radialEdgeFibre = radialEdgeProjection ⁻
   constructor
   · rintro ⟨x, rfl⟩
     change radialEdgeProjection
-      (edgeProductMap (GC.Seifert.unitDiscClosedCell.{0}.symm x, 1)) = 1
+      (edgeProductMap (DifferentialGeometry.Topology.ThreeManifold.Seifert.unitDiscClosedCell.{0}.symm x, 1)) = 1
     rw [radialEdgeProjection_product]
   · intro hp
     have hphase : (edgeProductInverse p).2 = 1 := hp
-    refine ⟨GC.Seifert.unitDiscClosedCell.{0} (edgeProductInverse p).1, ?_⟩
+    refine ⟨DifferentialGeometry.Topology.ThreeManifold.Seifert.unitDiscClosedCell.{0} (edgeProductInverse p).1, ?_⟩
     change edgeProductMap
-      (GC.Seifert.unitDiscClosedCell.{0}.symm
-        (GC.Seifert.unitDiscClosedCell.{0} (edgeProductInverse p).1), 1) = p
-    rw [GC.Seifert.unitDiscClosedCell.symm_apply_apply, ← hphase]
+      (DifferentialGeometry.Topology.ThreeManifold.Seifert.unitDiscClosedCell.{0}.symm
+        (DifferentialGeometry.Topology.ThreeManifold.Seifert.unitDiscClosedCell.{0} (edgeProductInverse p).1), 1) = p
+    rw [DifferentialGeometry.Topology.ThreeManifold.Seifert.unitDiscClosedCell.symm_apply_apply, ← hphase]
     exact edgeProduct_right p
 
 theorem radialEdge_boundary_iff {p : radialEdgeSet} :
@@ -155,7 +154,7 @@ theorem radialEdgeRotation_derivative (p : radialEdgeSet) :
   exact (mul_ne_zero Complex.I_ne_zero (Circle.coe_ne_zero _))
     (hrotation.symm.trans (map_zero _))
 
-def radialEdgeCircle : Assembly.EdgeCirclePiece carrier where
+def radialEdgeCircle : GraphManifold.EdgeCirclePiece carrier where
   piece := radialEdgePiece
   proj := radialEdgeProjection
   proj_smooth := radialEdgeProjection_smooth
@@ -174,4 +173,4 @@ def radialEdgeCircle : Assembly.EdgeCirclePiece carrier where
         (show cliffordHeight q.val - (-(3 / 4 : ℝ)) ≤ 0 from q.property)).trans_lt
           (by norm_num))
 
-end GC.GraphManifold.Assembly.FC39P0.X135Radial
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X135Radial

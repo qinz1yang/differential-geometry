@@ -1,15 +1,5 @@
 import DifferentialGeometry.Geometry.Comparison.Volume.EnlargedBallPackingRow
 
-/-!
-# Consumers of the FC08 row
-
-* `fc08_two_stratum_row`: FC08 with the two-stratum parameters `R = 10`, `a = 1/3`, `C = 10`,
-  `κ = 1` (blueprint line 494).
-* `fc08_edge_count_of_sectional`: the edge family (`C₀ = 100`) with the explicit buffer radius
-  `Q = 4(10 + 200Δ + Δ/3)`; the count is bounded by a constant independent of `Δ`.
-* `fc08_ratio_example`: the ratio clause on `ℝ` with a constant scale (nonvacuity).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -21,7 +11,6 @@ namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 
 open _root_.Metric
 
-/-- The ratio clause on `ℝ` with the constant scale `1`. -/
 theorem fc08_ratio_example :
     (fun _ : ℝ => (1 : ℝ)) 0 / (fun _ : ℝ => (1 : ℝ)) 5 ∈ Icc (1 / 2 : ℝ) 2 := by
   refine fc08_ratio_mem_Icc (X := ℝ) (ρ := fun _ : ℝ => (1 : ℝ)) (Λ := 0) (R := 10) (C := 10)
@@ -50,7 +39,6 @@ variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
   [SigmaCompactSpace M] [CompleteSpace M]
 
-/-- FC08 with the two-stratum parameters `R = 10`, `a = 1/3`, `C = 10`, `κ = 1`. -/
 theorem fc08_two_stratum_row (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
     {ι : Type*} (J : Finset ι) (c : ι → M) (S : ι → Set M) {ρ : M → ℝ} {Λ : NNReal}
     (hρ : LipschitzWith Λ ρ) (hρpos : ∀ x, 0 < ρ x) (hΛ : (Λ : ℝ) * 10 ≤ 1 / 4)
@@ -66,8 +54,6 @@ theorem fc08_two_stratum_row (g : SmoothRiemannianMetric I M) (hEnorm : IsMetric
   fc08_row g hEnorm J c S hρ hρpos (by norm_num) (by norm_num) (by norm_num) zero_le_one
     (by simpa using hΛ) hS hdisj p hRic
 
-/-- The edge family (`C₀ = 100`, cores `Δ r_j / 3`) under a sectional buffer of radius
-`Q = 4(10 + 200Δ + Δ/3)`: the count is bounded independently of `Δ`. -/
 theorem fc08_edge_count_of_sectional (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) g)
     {ι : Type*} (J : Finset ι) (c : ι → M) (S : ι → Set M) {ρ : M → ℝ} {Λ : NNReal}

@@ -7,11 +7,11 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open Set Filter
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped _root_.DifferentialGeometry.Manifold ContDiff _root_.Topology
 
 universe u
@@ -172,4 +172,4 @@ theorem _root_.DifferentialGeometry.CheegerGromovCompactness.MetricCompactLimit.
   rw [KappaSolutions.pointed_srcMetric_inner_eq_pullback]
   exact (Real.dist_eq _ _ ▸ hN i hi)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

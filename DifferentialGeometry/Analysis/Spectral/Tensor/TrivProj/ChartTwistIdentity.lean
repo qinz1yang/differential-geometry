@@ -6,11 +6,10 @@ import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Bundle.SectionR
 import DifferentialGeometry.Tensor.Multilinear.Bundle.Defs
 import Mathlib.Topology.VectorBundle.Hom
 import Mathlib.Topology.VectorBundle.Basic
+
 open DifferentialGeometry.Geometry.Curvature
 
-
 noncomputable section
-
 
 open Bundle Set IsManifold ContinuousLinearMap
 open scoped Manifold Topology Bundle ContDiff BigOperators

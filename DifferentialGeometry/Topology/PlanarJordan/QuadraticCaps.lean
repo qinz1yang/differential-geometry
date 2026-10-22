@@ -6,7 +6,6 @@ open Set Metric
 
 namespace DifferentialGeometry.Topology.PlanarJordan
 
-
 theorem image_closedBall_eq_of_image_quadratic_level_eq
     {M : Type*} (f : M → Schoenflies.Plane × ℝ)
     (A₀ A₁ : (Schoenflies.Plane × ℝ) ≃ₜ (Schoenflies.Plane × ℝ))

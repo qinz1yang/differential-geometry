@@ -4,23 +4,13 @@ import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Maps
 import DifferentialGeometry.Topology.Manifold.HalfLine
 import DifferentialGeometry.Topology.Manifold.ULift
 
-/-!
-# The standard solid torus
-
-The solid torus is realised inside the standard three-sphere as the regular sublevel set
-`{‖z₁‖² ≤ ‖z₂‖²}` of the Clifford height. We record its structure as a compact oriented
-three-manifold with boundary, the half collar of its boundary torus, the closed unit disc as a
-compact surface with boundary, and the global trivialisation of the circle fibration
-`(z₁, z₂) ↦ √2 z₁` over the disc.
--/
-
 set_option autoImplicit false
 noncomputable section
 open Set Function Metric
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 universe u
 
 attribute [local instance] fact_finrank_euclideanSpace_four finrank_real_complex_fact'
@@ -133,19 +123,19 @@ theorem solidTorusCollarMap_val (q : Torus × EuclideanHalfSpace 1) :
 
 def solidTorusCollarInv (p : solidTorusSet.{u}) : Torus × EuclideanHalfSpace 1 :=
   ((unitOf (sphereFirst p.val), unitOf (sphereSecond p.val)),
-    halfPoint (-cliffordHeight p.val) (neg_nonneg.mpr p.2))
+    halfSpacePoint (-cliffordHeight p.val) (neg_nonneg.mpr p.2))
 
 theorem halfPoint_eq_halfSpaceOneLift (s : ℝ) (hs : 0 ≤ s) :
-    halfPoint s hs = Manifold.halfSpaceOneLift s := by
+    halfSpacePoint s hs = Manifold.halfSpaceOneLift s := by
   apply Subtype.ext
   ext i
   rw [Subsingleton.elim i 0]
   change s = max s 0
   exact (max_eq_left hs).symm
 
-theorem halfPoint_val_zero (s : ℝ) (hs : 0 ≤ s) : (halfPoint s hs).val 0 = s := rfl
+theorem halfPoint_val_zero (s : ℝ) (hs : 0 ≤ s) : (halfSpacePoint s hs).val 0 = s := rfl
 
-theorem halfPoint_coord_eq (h : EuclideanHalfSpace 1) : halfPoint (h.val 0) h.2 = h := by
+theorem halfPoint_coord_eq (h : EuclideanHalfSpace 1) : halfSpacePoint (h.val 0) h.2 = h := by
   apply Subtype.ext
   ext i
   rw [Subsingleton.elim i 0]
@@ -178,7 +168,7 @@ def solidTorusCollar :
     refine Prod.ext (Prod.ext ?_ ?_) ?_
     · exact unitOf_smul (seamFirst_pos (by linarith)) v
     · exact unitOf_smul (seamSecond_pos (by linarith)) w
-    · change halfPoint (-cliffordHeight (cliffordSeamMap ((v, w), -h.val 0))) _ = h
+    · change halfSpacePoint (-cliffordHeight (cliffordSeamMap ((v, w), -h.val 0))) _ = h
       simp only [cliffordHeight_cliffordSeamMap,
         seamClamp_of_mem (by linarith : (-1 : ℝ) ≤ -h.val 0) (by linarith : -h.val 0 ≤ 1),
         neg_neg]
@@ -188,7 +178,7 @@ def solidTorusCollar :
     have hmem : p.val ∈ cliffordSeamTarget := ⟨hp, sphereSecond_ne_zero_of_mem p.2⟩
     apply Subtype.ext
     change cliffordSeamMap ((unitOf (sphereFirst p.val), unitOf (sphereSecond p.val)),
-      -(halfPoint (-cliffordHeight p.val) _).val 0) = p.val
+      -(halfSpacePoint (-cliffordHeight p.val) _).val 0) = p.val
     rw [halfPoint_val_zero, neg_neg]
     exact cliffordSeam.right_inv hmem
   open_source := isOpen_lt
@@ -217,9 +207,9 @@ def solidTorusCollar :
       exact (contMDiffOn_unitOf.contMDiffAt (isOpen_ne.mem_nhds
         (sphereSecond_ne_zero_of_mem p.2))).comp p (contMDiff_sphereSecond.comp hval p)
     have hheight : ContMDiff (𝓡∂ 3) (𝓡∂ 1) ∞
-        (fun p : solidTorusSet.{u} => halfPoint (-cliffordHeight p.val) (neg_nonneg.mpr p.2)) := by
+        (fun p : solidTorusSet.{u} => halfSpacePoint (-cliffordHeight p.val) (neg_nonneg.mpr p.2)) := by
       have heq : (fun p : solidTorusSet.{u} =>
-          halfPoint (-cliffordHeight p.val) (neg_nonneg.mpr p.2)) =
+          halfSpacePoint (-cliffordHeight p.val) (neg_nonneg.mpr p.2)) =
           fun p => Manifold.halfSpaceOneLift (-cliffordHeight p.val) := by
         funext p
         exact halfPoint_eq_halfSpaceOneLift _ _
@@ -429,4 +419,4 @@ def solidTorusTopDiffeomorph :
 def solidTorusFibration : CircleFibration solidTorusCarrier.{u} ⊤ :=
   CircleFibration.ofProductDiffeomorph unitDiscSurface solidTorusTopDiffeomorph
 
-end GC.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

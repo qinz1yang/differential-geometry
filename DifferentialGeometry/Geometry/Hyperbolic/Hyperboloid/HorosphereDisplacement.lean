@@ -299,7 +299,6 @@ theorem exists_bound_time_sub_inner_of_small_displacement
       starRingEnd_apply, star_trivial, one_mul] using hheight
   rwa [heighteq] at hbound
 
-
 theorem exists_bound_time_sub_space_zero_of_small_displacement
     (Γ : Subgroup (Hyperboloid E₃ ≃ᵢ Hyperboloid E₃)) [DiscreteTopology Γ]
     (hfree : ∀ γ : Γ, γ ≠ 1 → ∀ x, (γ : Hyperboloid E₃ ≃ᵢ Hyperboloid E₃) x ≠ x)

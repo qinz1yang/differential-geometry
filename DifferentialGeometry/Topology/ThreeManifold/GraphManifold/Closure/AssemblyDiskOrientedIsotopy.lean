@@ -6,30 +6,6 @@ import DifferentialGeometry.Topology.Circle.Extension
 import Mathlib.Analysis.Complex.OperatorNorm
 import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 
-/-!
-# Chapter-14 assembly, D2S1 input (b): orientation-preserving disk diffeomorphisms are isotopic to the identity
-
-Frozen statement: `build-logs/scratch/ASM-D2S1/D2S1Inputs.lean`
-(`exists_diskIsotopy_from_refl_of_preservesOrientation`), combined from (b1) (rim) and (b2) + SM-D.
-
-Route. Let `μ` be a diffeomorphism of the closed disk. It maps the rim to the rim (boundary points
-are preserved by local diffeomorphisms); its rim map `Q` is a diffeomorphism of the circle, and the
-conjugate of `Q` on `ℝ/ℤ` has a periodic increasing lift `F` with `Q (e^{2πit}) = e^{±2πi F t}`
-(`AddCircle/DiffeomorphLift.lean`).
-* Positive sign (`exists_diskIsotopy_from_refl_of_rim_lift`): the tree's compactly supported ambient
-  isotopy `Φ` of the plane that drags the unit circle along `(1 − s) t + s F t`
-  (`Embedding/PeriodicCurveIsotopy.lean`) preserves the closed unit ball for `s ∈ [0, 1]` (it maps the
-  circle onto itself and fixes `0`), so it restricts to an isotopy `R` of disk diffeomorphisms
-  (`closedCellDiffeomorph`) from the identity to a diffeomorphism `R₁` that agrees with `μ` on the
-  rim. Then `R₁⁻¹ ∘ μ` fixes the rim and is isotopic to the identity by (b2) + SM-D
-  (`exists_diskIsotopy_refl_rel_rim_of_fix_rim`, lane D2S1-RIM). The isotopy of `μ` is
-  `R_t ∘ L_t` with both factors flattened near the ends.
-* Negative sign: then `ρ ∘ μ` (`ρ` the reflection `z ↦ z̄`) has a positive rim lift, so it is
-  isotopic to the identity and preserves every orientation (`IsotopyOrientationModel.lean`); hence
-  `ρ` would preserve the orientation `o`. But `ρ` fixes the centre with `det dρ = −1`, which
-  contradicts the fixed-point determinant criterion (group G1).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -38,7 +14,7 @@ open Set Function Metric
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.Manifold Manifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 local instance diskChartsOriented_D2S1C : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
@@ -55,9 +31,6 @@ local notation "𝔸" => Complex.orthonormalBasisOneI.repr
 local instance closedCellPreconnectedOriented_D2S1C : PreconnectedSpace (ClosedCell 2) :=
   closedCell_two_preconnectedSpace
 
-/-! ## Small lemmas -/
-
-/-- A continuous map of `ℝ` commuting with `+1` is surjective. -/
 theorem surjective_of_continuous_of_map_add_one {h : ℝ → ℝ} (hc : Continuous h)
     (hp : ∀ x, h (x + 1) = h x + 1) : Surjective h := by
   intro y
@@ -106,9 +79,6 @@ theorem norm_le_one_iff_of_image_closedBall {Ψ : ℂ → ℂ} (hΨ : Injective 
     rw [h] at hmem
     exact mem_closedBall_zero_iff.mp hmem
 
-/-! ## The rim of the disk as the circle -/
-
-/-- The point of the rim with complex coordinate `z`. -/
 def circleRimPoint (z : Circle) : ClosedCell 2 :=
   ⟨𝔸 (z : ℂ), by rw [LinearIsometryEquiv.norm_map, Circle.norm_coe]⟩
 
@@ -135,7 +105,6 @@ theorem contMDiff_circleRimPoint : ContMDiff (𝓡 1) (𝓡∂ 2) ∞ circleRimP
   apply (ContMDiff.iff_comp_isImmersion (isSmoothEmbedding_closedCell_inclusion 1).isImmersion).mpr
   exact ⟨h.continuous.subtype_mk _, h⟩
 
-/-- The rim map of a disk diffeomorphism, as a map of the circle. -/
 def diskRimCircleMap (μ : ClosedCell 2 ≃ₘ⟮𝓡∂ 2, 𝓡∂ 2⟯ ClosedCell 2) (z : Circle) : Circle :=
   ⟨(𝔸).symm (μ (circleRimPoint z)).val, mem_sphere_zero_iff_norm.mpr (by
     rw [LinearIsometryEquiv.norm_map]
@@ -172,7 +141,6 @@ theorem contMDiff_diskRimCircleMap (μ : ClosedCell 2 ≃ₘ⟮𝓡∂ 2, 𝓡�
   apply (ContMDiff.iff_comp_isImmersion hemb.isImmersion).mpr
   exact ⟨h.continuous.subtype_mk _, h⟩
 
-/-- The rim map as a diffeomorphism of the circle. -/
 def diskRimDiffeomorph (μ : ClosedCell 2 ≃ₘ⟮𝓡∂ 2, 𝓡∂ 2⟯ ClosedCell 2) :
     Circle ≃ₘ⟮𝓡 1, 𝓡 1⟯ Circle where
   toFun := diskRimCircleMap μ
@@ -191,9 +159,6 @@ theorem diskRimDiffeomorph_val (μ : ClosedCell 2 ≃ₘ⟮𝓡∂ 2, 𝓡∂ 2�
   change (μ (circleRimPoint z)).val = (circleRimPoint (diskRimCircleMap μ z)).val
   rw [circleRimPoint_diskRimCircleMap]
 
-/-! ## The positive case: an isotopy from the identity -/
-
-/-- The circle curve `θ ↦ e^{2πiθ}` of the plane, a smooth embedding of `ℝ/ℤ`. -/
 theorem isSmoothEmbedding_addCircle_plane :
     Manifold.IsSmoothEmbedding 𝓘(ℝ, ℝ) 𝓘(ℝ, ℂ) ∞
       (fun θ : AddCircle (1 : ℝ) => ((AddCircle.diffeomorphCircle θ : Circle) : ℂ)) := by
@@ -203,8 +168,6 @@ theorem isSmoothEmbedding_addCircle_plane :
       AddCircle.diffeomorphCircle.isLocalDiffeomorph AddCircle.diffeomorphCircle.injective
   exact (isSmoothEmbedding_coe_sphere (E := ℂ) (n := 1)).comp_of_boundarylessManifold hA (by simp)
 
-/-- A disk diffeomorphism whose rim map has a positive periodic lift is smoothly isotopic to the
-identity (constant near the ends, inverses jointly smooth). -/
 theorem exists_diskIsotopy_from_refl_of_rim_lift
     (μ : ClosedCell 2 ≃ₘ⟮𝓡∂ 2, 𝓡∂ 2⟯ ClosedCell 2) {F : ℝ → ℝ} (hF : ContDiff ℝ ∞ F)
     (hper : ∀ t, F (t + 1) = F t + 1) (hpos : ∀ t, 0 < deriv F t)
@@ -223,7 +186,6 @@ theorem exists_diskIsotopy_from_refl_of_rim_lift
       (show range f ⊆ ({0} : Set ℂ)ᶜ from by
         rintro _ ⟨θ, rfl⟩
         exact ne_zero_of_mem_unit_sphere (C θ))
-  -- every `Φ s`, `s ∈ [0, 1]`, preserves the closed unit ball
   have hΦzero : ∀ s, Φ s 0 = 0 := fun s => (hfix s).1 (fun hz => hKc hz rfl)
   have hrangef : range f = sphere (0 : ℂ) 1 := by
     ext w
@@ -254,7 +216,6 @@ theorem exists_diskIsotopy_from_refl_of_rim_lift
       change Φ s (f (x : AddCircle (1 : ℝ))) = f (y : AddCircle (1 : ℝ))
       rw [htrack s hs x]
       exact congrArg (fun r : ℝ => f (r : AddCircle (1 : ℝ))) hx
-  -- the flattening parameter
   let τ : ℝ → ℝ := fun t => Real.smoothTransition (3 * t - 1)
   have hτmem : ∀ t, τ t ∈ Icc (0 : ℝ) 1 :=
     fun t => ⟨Real.smoothTransition.nonneg _, Real.smoothTransition.le_one _⟩
@@ -264,7 +225,6 @@ theorem exists_diskIsotopy_from_refl_of_rim_lift
     fun t ht => Real.smoothTransition.one_of_one_le (by linarith)
   have hτs : ContDiff ℝ ∞ τ :=
     Real.smoothTransition.contDiff.comp ((contDiff_const.mul contDiff_id).sub contDiff_const)
-  -- the plane isotopy in the coordinates `ℝ²`, and its restriction to the disk
   let A := (𝔸).toContinuousLinearEquiv.toDiffeomorph
   let D : ℝ → (EuclideanSpace ℝ (Fin 2) ≃ₘ⟮𝓡 2, 𝓡 2⟯ EuclideanSpace ℝ (Fin 2)) :=
     fun s => (A.symm.trans (Φ s)).trans A
@@ -313,7 +273,6 @@ theorem exists_diskIsotopy_from_refl_of_rim_lift
     apply Subtype.ext
     rw [hRval, hτlo t ht, hΦ0]
     exact LinearIsometryEquiv.apply_symm_apply _ _
-  -- the end diffeomorphism agrees with `μ` on the rim
   let R₁ := R 1
   have hRhi : ∀ t x, 2 / 3 ≤ t → R t x = R₁ x := by
     intro t x ht
@@ -331,14 +290,12 @@ theorem exists_diskIsotopy_from_refl_of_rim_lift
     have h := htrack 1 ⟨zero_le_one, le_rfl⟩ t
     simp only [sub_self, zero_mul, one_mul, zero_add] at h
     exact congrArg 𝔸 h
-  -- `R₁⁻¹ ∘ μ` fixes the rim
   let μ' : ClosedCell 2 ≃ₘ⟮𝓡∂ 2, 𝓡∂ 2⟯ ClosedCell 2 := μ.trans R₁.symm
   have hμ'rim : ∀ x ∈ diskRim, μ' x = x := by
     intro x hx
     change R₁.symm (μ x) = x
     rw [← hR₁rim x hx, Diffeomorph.symm_apply_apply]
   obtain ⟨L, hL, hLi, hL0, hL1, -⟩ := exists_diskIsotopy_refl_rel_rim_of_fix_rim μ' hμ'rim
-  -- flatten `L` (from the identity to `μ'`) and compose with `R`
   let L' : ℝ → (ClosedCell 2 ≃ₘ⟮𝓡∂ 2, 𝓡∂ 2⟯ ClosedCell 2) := fun t => L (1 - τ t)
   have hflip : ContMDiff ((𝓡∂ 2).prod 𝓘(ℝ, ℝ)) ((𝓡∂ 2).prod 𝓘(ℝ, ℝ)) ∞
       (fun x : ClosedCell 2 × ℝ => (x.1, 1 - τ x.2)) :=
@@ -365,9 +322,6 @@ theorem exists_diskIsotopy_from_refl_of_rim_lift
     change R₁ (R₁.symm (μ x)) = μ x
     exact R₁.apply_symm_apply (μ x)
 
-/-! ## The reflection of the disk reverses orientation -/
-
-/-- The reflection `z ↦ z̄` of the plane, in the coordinates `ℝ²`. -/
 def planeReflection : EuclideanSpace ℝ (Fin 2) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 2) :=
   ((𝔸).symm.trans Complex.conjLIE).trans 𝔸
 
@@ -394,7 +348,6 @@ theorem det_planeReflection :
     LinearMap.ext fun _ => rfl
   rw [h, LinearMap.det_conj, Complex.det_conjLIE]
 
-/-- The reflection of the closed disk. -/
 def closedDiskConjReflection : ClosedCell 2 ≃ₘ⟮𝓡∂ 2, 𝓡∂ 2⟯ ClosedCell 2 :=
   closedCellDiffeomorph planeReflection.toContinuousLinearEquiv.toDiffeomorph
     planeReflection_closedBall
@@ -459,10 +412,6 @@ theorem closedDiskConjReflection_not_preservesOrientation (o : ManifoldOrientati
   rw [det_mfderiv_closedDiskConjReflection_center] at hpos
   norm_num at hpos
 
-/-! ## D2S1 input (b) -/
-
-/-- **D2S1 input (b)**: every orientation-preserving diffeomorphism of the disk is smoothly isotopic
-to the identity (constant near the ends, inverses jointly smooth). -/
 theorem exists_diskIsotopy_from_refl_of_preservesOrientation
     (o : ManifoldOrientation (𝓡∂ 2) (ClosedCell 2) 2)
     (μ : ClosedCell 2 ≃ₘ⟮𝓡∂ 2, 𝓡∂ 2⟯ ClosedCell 2) (hμ : μ.preservesOrientation o o) :
@@ -511,4 +460,4 @@ theorem exists_diskIsotopy_from_refl_of_preservesOrientation
     exact Diffeomorph.preservesOrientation_trans (Diffeomorph.preservesOrientation_symm hμ)
       (hK1eq ▸ hK1)
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

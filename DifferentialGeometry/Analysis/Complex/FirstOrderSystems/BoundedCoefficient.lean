@@ -12,8 +12,6 @@ open Set MeasureTheory
 
 namespace DifferentialGeometry.Analysis
 
-/-- A rank-one complex-linear coefficient using a coordinate of maximal norm.
-The inverse is totalized at zero. No continuity of this coefficient is asserted. -/
 def pairRankOneCoefficient (x w : ℂ × ℂ) : (ℂ × ℂ) →L[ℂ] (ℂ × ℂ) :=
   if ‖x.2‖ ≤ ‖x.1‖ then
     x.1⁻¹ • (ContinuousLinearMap.fst ℂ ℂ ℂ).smulRight w
@@ -25,7 +23,6 @@ theorem pairRankOneCoefficient_zero (w : ℂ × ℂ) :
     pairRankOneCoefficient 0 w = 0 := by
   simp [pairRankOneCoefficient]
 
-/-- The differential inequality supplies the needed compatibility at every zero. -/
 theorem pairRankOneCoefficient_apply {x w : ℂ × ℂ} {C : ℝ}
     (hbound : ‖w‖ ≤ C * ‖x‖) : pairRankOneCoefficient x w x = w := by
   by_cases hx : x = 0
@@ -44,8 +41,6 @@ theorem pairRankOneCoefficient_apply {x w : ℂ × ℂ} {C : ℝ}
         exact h (by simp [hz])
       simp [pairRankOneCoefficient, h, smul_smul, hx₂]
 
-/-- The max norm on the literal product `ℂ × ℂ` gives the same bound as the
-differential inequality, including at the zero vector. -/
 theorem norm_pairRankOneCoefficient_le {x w : ℂ × ℂ} {C : ℝ}
     (hC : 0 ≤ C) (hbound : ‖w‖ ≤ C * ‖x‖) :
     ‖pairRankOneCoefficient x w‖ ≤ C := by
@@ -71,7 +66,6 @@ theorem norm_pairRankOneCoefficient_le {x w : ℂ × ℂ} {C : ℝ}
       exact (div_le_iff₀ (norm_pos_iff.mpr hx₂)).mpr
         (by simpa [Prod.norm_def, max_eq_right (le_of_not_ge h)] using hbound)
 
-/-- The dominant-coordinate selector and the total inverse are measurable. -/
 theorem measurable_pairRankOneCoefficient {α : Type*} [MeasurableSpace α]
     {ξ w : α → ℂ × ℂ} (hξ : Measurable ξ) (hw : Measurable w) :
     Measurable (fun z => pairRankOneCoefficient (ξ z) (w z)) := by
@@ -84,8 +78,6 @@ theorem measurable_pairRankOneCoefficient {α : Type*} [MeasurableSpace α]
     (hξ.fst.inv.smul (L₁.measurable.comp hw))
     (hξ.snd.inv.smul (L₂.measurable.comp hw))
 
-/-- An actual pointwise differential inequality yields a bounded measurable
-complex-linear system on any measurable domain, without deleting the zero set. -/
 theorem exists_measurable_pair_coefficient {α : Type*} [MeasurableSpace α]
     {ξ w : α → ℂ × ℂ} (hξ : Measurable ξ) (hw : Measurable w)
     {C : ℝ} (hC : 0 ≤ C) (hbound : ∀ z, ‖w z‖ ≤ C * ‖ξ z‖) :
@@ -96,8 +88,6 @@ theorem exists_measurable_pair_coefficient {α : Type*} [MeasurableSpace α]
     fun z => pairRankOneCoefficient_apply (hbound z),
     fun z => norm_pairRankOneCoefficient_le hC (hbound z)⟩
 
-/-- Local measurable data admit a globally bounded measurable coefficient by
-extension by zero. The equation holds at every point of the specified domain. -/
 theorem exists_measurable_pair_coefficient_on {α : Type*} [MeasurableSpace α]
     {s : Set α} (hs : MeasurableSet s) {ξ w : α → ℂ × ℂ}
     (hξ : Measurable (fun z : s => ξ z)) (hw : Measurable (fun z : s => w z))
@@ -134,9 +124,6 @@ theorem exists_measurable_pair_coefficient_on {α : Type*} [MeasurableSpace α]
   · intro z hz
     simp [A, hz]
 
-/-- A `C¹` pair satisfying the differential inequality on an open set admits a
-bounded measurable complex-linear coefficient there. Its extension by zero is
-globally measurable; the equation is pointwise, including zeros of the pair. -/
 theorem exists_measurable_pair_dbar_coefficient
     {s : Set ℂ} (hs : IsOpen s) {ξ : ℂ → ℂ × ℂ}
     (hξ : ContDiffOn ℝ 1 ξ s) {C : ℝ} (hC : 0 ≤ C)

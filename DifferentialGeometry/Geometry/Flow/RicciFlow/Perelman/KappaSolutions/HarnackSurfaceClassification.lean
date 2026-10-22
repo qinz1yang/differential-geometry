@@ -5,7 +5,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle
 open DifferentialGeometry.Geometry
@@ -53,6 +53,6 @@ theorem KLim.surface_bounded_and_classified
   exact ⟨hK.surface_exists_global_curvature_bound hdim, hA,
     ancientKappaSurface_two_dimensional_classification F hA hdim⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

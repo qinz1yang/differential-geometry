@@ -6,11 +6,10 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborho
 import DifferentialGeometry.Analysis.Calculus.MapConvergence.UniformParameter
 import DifferentialGeometry.Topology.LocallyUniformConvergence
 
-
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Filter Set
 open scoped _root_.Manifold ContDiff _root_.Topology
@@ -31,7 +30,6 @@ private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 private local instance uniformOrdinaryC1 : IsManifold I 1 M :=
   IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide)
-
 
 theorem solution_chartGram_mapCInf_of_closed_time_sequence {D : RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
@@ -342,4 +340,4 @@ theorem chartChristoffel_locally_uniform_of_metric_convergence
   exact hh.trans_lt (half_lt_self hepsilon)
 
 end Geometry
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

@@ -1,20 +1,12 @@
 import DifferentialGeometry.Geometry.Fibration.ActualRetainedMarkerCloud
 
-/-!
-# Consumers of FC26/CFS07 on the actual `𝓔⁰`
-
-* `cfs07_off_zero_stratum`: on `LocalChartPackets` (FC07's parameter ranges, `0 ≤ σ_s ≤ 1/100`), any
-  two points outside the zero stratum whose images under `𝓔⁰` are within `L'·max(Σρ)` (`L'Σ ≤ 1/5`)
-  have scales in ratio `[3/5, 5/3]`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -31,25 +23,21 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
 
-/-- The model metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricNM_C14KA2
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPackets`, as a named local instance. -/
 local instance instChartedNM_C14KA2
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricCM_C14KA2
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- CFS07 off the zero stratum, on `LocalChartPackets`. -/
 theorem cfs07_off_zero_stratum
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hσs : 0 ≤ σs)

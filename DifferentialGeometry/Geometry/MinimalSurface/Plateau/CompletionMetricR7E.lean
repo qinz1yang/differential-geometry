@@ -4,22 +4,6 @@ import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ProfileConfinement
 import DifferentialGeometry.Geometry.Operator.Restriction
 import DifferentialGeometry.Geometry.Operator.HessianAlgebra
 
-/-!
-# O-MY-R7E G2：`K°` 上的 completion metric `Ĝ`（complete + homogeneously regular + germ 相等 + barrier）
-
-`Ĝ := canonicalPositiveDomainMetric G δ_K K°`，`δ_K = 1_K · cutoff(δ, ρ + b + δ)`
-（`CollarTopologyR7E` 证光滑、
-`{δ_K > 0} = K°`），即 `Ĝ = δ_K⁻² G` 在 `K°` 上；同一个度量就是树里 `profileMetric (G|K°) δ (ρ + b + δ)`。
-
-`exists_completion_metric_R7E` 的四个结论：
-1. `RiemannianMetricComplete Ĝ`、2. `HomogeneouslyRegularMetric Ĝ`（树里 [V]
-   `canonicalPositiveDomainMetric_complete_homogeneous`，`dim = 3`）；
-3. **germ**（R-MY3 (3) jets）：`ρ < −b − δ/2` 处 `Ĝ.inner = (G|K°).inner` 在邻域上（`cutoff = 1`）；
-4. **barrier confinement**（R-MY3 (2) 选 barrier 方案）：`Ĝ`-Morrey 盘、光滑嵌入 `Γ`、`ρ ∘ Γ ≤ −b − δ` ⇒
-   `ρ ∘ u ≤ −b − δ` 且 `Ĝ = G|K°` 在每个 `u z` 的邻域上（树里 [V] `IsMorreyDisk.profile_confinement`，
-   其 `hbase`/`hcontact` 由 collar 严格凸给出）。
--/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -33,7 +17,6 @@ namespace DifferentialGeometry.Geometry
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {N : Type*} [TopologicalSpace N] [ChartedSpace E N] [IsManifold 𝓘(ℝ, E) ∞ N] [T2Space N]
 
-/-- 平移后的 `ρ'` 在 `K°` 上对 `G|K°` 的 Hessian = `ρ` 对 `G` 的 Hessian。 -/
 theorem hessFun_restrictOpen_shift_R7E (G : SmoothRiemannianMetric 𝓘(ℝ, E) N)
     {ρ : N → ℝ} (hρ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ ρ) (c₀ : ℝ) (Ko : TopologicalSpace.Opens N)
     (x : Ko) (v : TangentSpace 𝓘(ℝ, E) x) :
@@ -50,7 +33,6 @@ theorem hessFun_restrictOpen_shift_R7E (G : SmoothRiemannianMetric 𝓘(ℝ, E) 
   rw [hfun, hessFun_add_const G f (-c₀) (x : N) v v]
   rfl
 
-/-- **G2**（R-MY3 定稿）：`K°` 上的 completion metric，见文件头。 -/
 theorem exists_completion_metric_R7E [T3Space N] [SecondCountableTopology N]
     (hdim : Module.finrank ℝ E = 3) (G : SmoothRiemannianMetric 𝓘(ℝ, E) N)
     {ρ : N → ℝ} (hρ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ ρ) {b δ η : ℝ} (hδ : 0 < δ) (hη : 0 < η)
@@ -99,7 +81,6 @@ theorem exists_completion_metric_R7E [T3Space N] [SecondCountableTopology N]
     rho_lt_of_mem_interior_R7E X hXc hρ hdρ hβeq hahi.le hhib.le hKρ (by rw [← hKo]; exact x.2)
   have hδKx : ∀ x : Ko, δK x = cutoff δ (ρ x - (-b - δ)) := fun x =>
     indicator_of_mem (interior_subset (by rw [← hKo]; exact x.2)) _
-  -- `Ĝ` 就是 profile metric
   let ρ' : Ko → ℝ := fun y => ρ y - (-b - δ)
   have hρ' : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ ρ' :=
     (hρ.comp contMDiff_subtype_val).sub contMDiff_const

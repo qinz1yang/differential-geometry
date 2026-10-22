@@ -5,7 +5,7 @@ import Mathlib.Topology.MetricSpace.Algebra
 
 set_option autoImplicit false
 noncomputable section
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open Filter Set
 open DifferentialGeometry.CheegerGromovCompactness CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff NNReal _root_.Topology
@@ -89,9 +89,9 @@ theorem exists_reducedLength_limit_of_backward_slice_convergence
     rw [hsqrt, hsqrt]
     exact hgLip x y
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open Filter Set
 open DifferentialGeometry.CheegerGromovCompactness CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff _root_.Topology
@@ -139,4 +139,4 @@ theorem exists_backward_slice_reducedLength_limit
   · intro i
     exact href (psi i)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

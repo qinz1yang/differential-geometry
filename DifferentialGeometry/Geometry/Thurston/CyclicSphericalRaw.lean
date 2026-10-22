@@ -2,27 +2,22 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.LensLift
 import DifferentialGeometry.Geometry.Thurston.ElementaryModels
 import DifferentialGeometry.Topology.ThreeManifold.SphericalSpaceFormOrientationClosure
 
-/-!
-Concrete orthogonal conjugates of the standard lens actions have actual lifted spherical metrics
-and Raw presentations. This family transport does not assume a cyclic classification theorem.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Topology
-open GC.Geometry GC.Endpoint GC.Seifert
+open DifferentialGeometry.Geometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
 open scoped Manifold ContDiff
 
 universe u
 
-namespace GC.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 attribute [local instance] uliftChartedSpace isManifold_ulift
 
 def sphericalGroupLiftStructure (G : SphericalSpaceFormGroup) :
-    GC.Geometry.GeometricStructure (𝓡 3) G.manifold.ulift.{0, u}.Carrier where
+    DifferentialGeometry.Geometry.GeometricStructure (𝓡 3) G.manifold.ulift.{0, u}.Carrier where
   model := .spherical
   metric := Diffeomorph.pullbackMetricCross
     (sphericalMetric (sphericalSpaceFormQuotientModelOfSphericalSpaceFormGroup G))
@@ -77,4 +72,4 @@ theorem rawGraphPresentation_of_sphericalSpaceForm_lensConjugate :
 
 end Lens
 
-end GC.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

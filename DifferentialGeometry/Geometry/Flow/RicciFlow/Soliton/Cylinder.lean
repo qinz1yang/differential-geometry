@@ -9,7 +9,7 @@ noncomputable section
 
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Soliton
+namespace DifferentialGeometry.RicciFlow.Soliton
 open DifferentialGeometry.Geometry
 
 variable {k d : Nat}
@@ -46,4 +46,4 @@ theorem canonicalMetric_roundCylinder (hk : 2 ≤ k)
   simp only [one_mul] at hs
   exact congrArg (fun q => q.prod (euclideanMetric (E := EuclideanSpace Real (Fin d)))) hs
 
-end DifferentialGeometry.PDE.RicciFlow.Soliton
+end DifferentialGeometry.RicciFlow.Soliton

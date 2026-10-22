@@ -7,7 +7,7 @@ set_option autoImplicit false
 open Set Metric
 open scoped NNReal
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 variable {X C : Type*} [MetricSpace X] [MetricSpace C] {p q : X} {o : C} {δ : ℝ}
 
@@ -95,4 +95,4 @@ theorem KleinerLottApprox.exists_outward_point_on_annulus
   nlinarith [mul_le_mul_of_nonneg_left hq.2 φ.error_pos.le,
     mul_pos φ.error_pos hbpos]
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

@@ -1,32 +1,13 @@
 import DifferentialGeometry.Geometry.Collapse.SelectedZeroModelBalls
 import DifferentialGeometry.Geometry.Collapse.SelectedZeroPacketsOriginalBuffer
 
-/-!
-# LC80 items 1–4 at ONE selection: LCP04 with the LC58 model balls (consumer)
-
-Master207A, LC80 (A:24719) and LCP04 (A:30123). For a sequence of closed connected Riemannian
-three-manifolds `(M^α, g^α)` with a continuous positive scale `ρ_α` satisfying LC58's sequential
-hypothesis (models complete, connected, `sec ≥ 0`, with proper LC21 cones), the fixed-index data
-of `exists_uniform_scale_zero_model_data` are chosen pointwise (`r p = s p ρ_α(p)`, model `b p`,
-the LC67 radial function `η p`) BEFORE the selection, and LCP04
-(`exists_selected_zero_packets_of_original_buffer`) is applied to exactly these families. One finite
-selection `J` then carries, with the SAME radius, model, cone and radial function at each index:
-LC80 item 1 (disjoint balls meeting the zero stratum, tenth-radius cover), item 3 (shell splitting,
-original radial coordinate, adapted coordinate from `η i`), item 4 (one end of `N_{b i}`), and
-item 2: a Kleiner–Lott map at `r i` to `C_{b i}`, the radial function `η i` with all LC30 clauses,
-the buffered window and LC31's cutoff, and the core/interior identification
-`B(i, ρ' r i) ≃ N_{b i}` for every `ρ' ∈ [1/5, 2]`.
-LCP04's constants `ε, δ', Λ'` are fixed first; then the cone error `δ < δ'`, the lower ratio
-`T = 20 Λ'`, the upper ratio `V` and `α₀` (LC80's parameter order).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Bundle Manifold Set Real Filter Metric
 open scoped Topology ContDiff Manifold NNReal ENNReal
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 open DifferentialGeometry
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
@@ -46,14 +27,6 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   {H : Type} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-/-- **LC80 items 1–4 at one selection (LCP04 with the LC58 model balls).** Under LC58's
-sequential hypothesis for closed connected Riemannian three-manifolds `(M^α, g^α)`: LCP04's
-constants `ε, Λ'`, a cone error `δ`, ratios `20 Λ' = T ≤ V` and `α₀` such that for `α > α₀` there
-are radii `r ∈ [T ρ_α, V ρ_α]`, models `b`, radial functions `η` (all fixed before the selection)
-and ONE finite selection `J` with LCP04's conclusions (LC80 items 1, 3, 4) and, at every `i ∈ J`,
-LC80 item 2: a Kleiner–Lott `δ`-map of `(M, r_i⁻¹ d, i)` to `(C_{b i}, o_{b i})`, `η i` with all
-LC30 clauses, smooth near `{3/40 ≤ r_i⁻¹ d ≤ 11}`, LC31's cutoff, and `B(i, ρ' r_i) ≃ N_{b i}` for
-every `ρ' ∈ [1/5, 2]`. -/
 theorem exists_selected_zero_packets_with_model_balls (hE : Module.finrank ℝ E = 3)
     {β : ℕ → ℝ} (hβ : 0 < β 1) (hβone : β 1 < 1) {ζ : ℝ} (hβζ : β 1 < ζ) (hζone : ζ < 1)
     {M : ℕ → Type} [∀ α, TopologicalSpace (M α)] [∀ α, ChartedSpace H (M α)]

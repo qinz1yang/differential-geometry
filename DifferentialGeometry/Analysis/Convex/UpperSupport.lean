@@ -20,7 +20,6 @@ theorem concaveOn_of_upper_support {D : Set ℝ} {f : ℝ → ℝ}
   · exact hupper.mono fun y hy => neg_le_neg hy
   · simpa only [deriv.neg', deriv.fun_neg, neg_nonneg] using hsecond
 
-
 private theorem second_deriv_sub {f g : ℝ → ℝ} {x : ℝ}
     (hf : ContDiffAt ℝ 2 f x) (hg : ContDiffAt ℝ 2 g x) :
     deriv (deriv (fun t => f t - g t)) x =

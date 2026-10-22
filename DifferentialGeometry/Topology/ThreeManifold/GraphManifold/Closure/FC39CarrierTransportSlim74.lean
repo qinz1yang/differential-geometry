@@ -1,59 +1,41 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39CarrierTransportCusp74
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39CarrierTransportCircle74
 
-/-!
-# Draft 74, D74-6: transport of the slim pieces (closes the "pieces / bundles" half)
-
-Lane C14-REG-CHAIN (by C14-REG-CHAINc), G22. `SlimPiecesV2.mapCarrier74 e S :
-SlimPiecesV2 W₁ (Z.mapCarrier74 e) (C.mapCarrier74 e)`: pieces `e ∘ (piece j).map`, models by the
-tree's `SlimModel.ofMap` (interval / circle branches kept: the circle branch `overCircle` and its
-monodromy are untouched), ends / end faces / end kinds read through the end equivalence
-`slimEndOfMap74` (interval models stay interval models, `slimModelIsInterval_mapCarrier74`, with
-the same end slices, `slimModelEnd_mapCarrier74`; `SlimModel.mapCarrier74` = the tree's `ofMap`),
-end defining functions `endFn ∘ e⁻¹` on `e(endNear)`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold TopologicalSpace
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 variable {W₀ W₁ : CompactCarrier.{u}} {n : ℕ}
 
-/-- A slim model of a piece, carried to the transported piece (the tree's `SlimModel.ofMap`). -/
-def _root_.GC.GraphManifold.Assembly.SlimModel.mapCarrier74
+def _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SlimModel.mapCarrier74
     (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.model⟯ W₁.Carrier)
     {P : PieceEmbedding W₀} (m : SlimModel P) : SlimModel (P.mapCarrier74 e) :=
   m.ofMap
 
-/-- The transported slim model keeps the interval / circle shape. -/
 theorem slimModelIsInterval_mapCarrier74 (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.model⟯ W₁.Carrier)
     {P : PieceEmbedding W₀} {m : SlimModel P} :
     slimModelIsInterval (m.mapCarrier74 e) ↔ slimModelIsInterval m := by
   cases m <;> exact Iff.rfl
 
-/-- The transported slim model keeps the end slices. -/
 theorem slimModelEnd_mapCarrier74 (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.model⟯ W₁.Carrier)
     {P : PieceEmbedding W₀} (m : SlimModel P) (b : Bool) :
     slimModelEnd (m.mapCarrier74 e) b = slimModelEnd m b := by
   cases m <;> rfl
 
-/-- The ends of the transported slim models are the ends of the original ones. -/
 def slimEndOfMap74 (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.model⟯ W₁.Carrier) {count : ℕ}
     {piece : Fin count → PieceEmbedding W₀} (model : ∀ j, SlimModel (piece j))
     (x : SlimEnd (fun j => (model j).mapCarrier74 e)) : SlimEnd model :=
   ⟨x.1, (slimModelIsInterval_mapCarrier74 e (m := model x.1.1)).mp x.2⟩
 
-/-- **The slim pieces transported along `e`** (onto the transported zero domains and cusp
-cores). -/
 def SlimPiecesV2.mapCarrier74 (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.model⟯ W₁.Carrier)
     {E : BoundaryTori W₀ n} {Z : ZeroDomains W₀} {C : CuspCores W₀ E} (S : SlimPiecesV2 W₀ Z C) :
     SlimPiecesV2 W₁ (Z.mapCarrier74 e) (C.mapCarrier74 e) where
@@ -116,11 +98,10 @@ def SlimPiecesV2.mapCarrier74 (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.model�
     rw [range_comp, image_inter (f := (e : W₀.Carrier → W₁.Carrier)) e.injective]
     rfl
 
-/-- The transported slim union is the image of the slim union (`M^slim_W = e(M^slim)`). -/
 theorem SlimPiecesV2.mapCarrier74_union (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.model⟯ W₁.Carrier)
     {E : BoundaryTori W₀ n} {Z : ZeroDomains W₀} {C : CuspCores W₀ E} (S : SlimPiecesV2 W₀ Z C) :
     (S.mapCarrier74 e).union = e '' S.union := by
   rw [SlimPiecesV2.union, SlimPiecesV2.union, image_iUnion]
   exact iUnion_congr fun j => PieceEmbedding.range_mapCarrier74 e (S.piece j)
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

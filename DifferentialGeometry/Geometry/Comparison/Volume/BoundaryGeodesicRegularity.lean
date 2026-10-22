@@ -1,11 +1,6 @@
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInwardGeodesic
 import DifferentialGeometry.External.TauCeti.Geometry.Manifold.IntegralCurve.Basic
 
-/-!
-Local ambient geodesics are smooth without requiring a globally defined geodesic flow.
-The coordinate ODE gains each finite derivative on a suitable open time neighborhood.
--/
-
 set_option autoImplicit false
 
 noncomputable section

@@ -2,27 +2,19 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ThickScaleLowe
 
 set_option autoImplicit false
 
-/-!
-# CH12-S37 / G1: Q1-scale (main theorem)
--/
-
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Tensor0SBundle
-open GC.LongTime Set Filter
+open DifferentialGeometry.RicciFlow.LongTime Set Filter
 open scoped Manifold ContDiff ENNReal Topology
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-/-- **Q1-scale.**  For every `w > 0` there is `a_w > 0` and a time `T` such that on every regular
-slice after `T`, a point whose curvature radius `ρ` (for the normalised metric) is finite and
-whose `ρ`-ball has volume `≥ w ρ³` has `ρ ≥ a_w`.  Inputs: the zero-order part of W1 (inline
-hypothesis) and the Hamilton–Ivey pinching of the profile. -/
 theorem thick_scale_lower_bound_S37 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ) (K : ℕ)
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ) (K : ℕ)
     (hW1 : ∃ (b T C : ℝ → ℝ), (∀ w : ℝ, 0 < w → 0 < b w) ∧ (∀ w, 0 < C w) ∧
       ∀ w : ℝ, 0 < w → ∀ s : RegularSlice F.observation, T w ≤ s.time →
       ∀ (p : s.stage.Carrier) (r : ℝ), 0 < r → r ≤ b w →
@@ -40,7 +32,6 @@ theorem thick_scale_lower_bound_S37 {P : OrientedThreeStage.{u}} {g : P.Metric}
         ENNReal.ofReal (w * ρ ^ 3) ≤ ballVolume s.normalizedMetric p ρ → a ≤ ρ := by
   obtain ⟨b, T0, C, hb, hC, hmain⟩ := hW1
   intro w hw
-  -- the threshold `L` and the scale `a`
   set L : ℝ := 3 + 9 * (C w + 1) with hL
   have hCw := hC w
   have hL3 : 3 ≤ L := by rw [hL]; nlinarith
@@ -54,14 +45,12 @@ theorem thick_scale_lower_bound_S37 {P : OrientedThreeStage.{u}} {g : P.Metric}
   have hρ1 : ρ < 1 := by
     refine hρe.trans_le ?_
     rw [Real.exp_le_one_iff]; linarith
-  -- zero-order curvature bound on the open ball
   have hnorm := hmain w hw s hs p ρ hρ hρb
     (exists_negative_plane_of_curvatureRadius_S37 s.stage s.normalizedMetric p hρ hcr)
     (sec_lower_on_ball_of_curvatureRadius_S37 s.stage s.normalizedMetric p hρ hcr) hvol 0
     (Nat.zero_le K)
   set M0 : ℝ := C w * (ρ ^ (0 + 2))⁻¹ with hM0
   have hcont := continuous_curvatureDerivativeNorm s.normalizedMetric 0
-  -- the closed ball lies in the open set `{|Rm| < M0 + 1}`
   have hUopen : IsOpen {y | curvatureDerivativeNorm s.normalizedMetric 0 y < M0 + 1} :=
     isOpen_lt hcont continuous_const
   have hclosed : closure (riemannianBallOf s.normalizedMetric p ρ) ⊆
@@ -75,7 +64,6 @@ theorem thick_scale_lower_bound_S37 {P : OrientedThreeStage.{u}} {g : P.Metric}
     linarith
   obtain ⟨r', hρr', hr'sub⟩ := exists_gt_ball_subset_of_closedBall_subset_S37 s.stage
     s.normalizedMetric p hρ hUopen hsubU
-  -- Hamilton–Ivey: sec ≥ -ρ⁻²/2 on the larger ball
   have hρ2 : 0 < ρ ^ 2 := pow_pos hρ 2
   have hρinv : 0 < (ρ ^ 2)⁻¹ := inv_pos.mpr hρ2
   have hρinv1 : 1 ≤ (ρ ^ 2)⁻¹ := by
@@ -120,7 +108,6 @@ theorem thick_scale_lower_bound_S37 {P : OrientedThreeStage.{u}} {g : P.Metric}
       have hgap : 9 * (C w + 1) < Real.log (ρ ^ 2)⁻¹ - 3 := by rw [hL] at hlogL; linarith
       nlinarith [mul_lt_mul_of_pos_left hgap hρinv]
     linarith
-  -- the curvature radius is then larger than `ρ`
   set r'' : ℝ := min r' (7 / 5 * ρ) with hr''
   have hr''pos : 0 < r'' := lt_min (hρ.trans hρr') (by linarith)
   have hr''ρ : ρ < r'' := lt_min hρr' (by linarith)
@@ -146,4 +133,4 @@ theorem thick_scale_lower_bound_S37 {P : OrientedThreeStage.{u}} {g : P.Metric}
   have := (ENNReal.ofReal_le_ofReal_iff hρ.le).mp hle
   linarith
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

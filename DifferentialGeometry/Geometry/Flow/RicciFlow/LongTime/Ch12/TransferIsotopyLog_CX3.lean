@@ -2,18 +2,11 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.TransferIsotop
 
 set_option autoImplicit false
 
-/-!
-# CH12-CX3: one smooth logarithm on a neighborhood of the diagonal
-
-The minimizing-vector choice is made before the map `Φ`.  Near the diagonal it
-agrees with every minimizing section supplied by `exists_transfer_section_S15`.
--/
-
 noncomputable section
 open scoped Manifold ContDiff Topology ENNReal
 open Set Function Bundle Filter Metric
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 open DifferentialGeometry DifferentialGeometry.Geometry.Riemannian
   DifferentialGeometry.Geometry.Riemannian.Exponential
 
@@ -30,8 +23,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 variable (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm g)
 
-/-- A total choice of minimizing logarithm; values outside finite-distance pairs
-are zero and are never used in the smooth-diagonal statements. -/
 def transferLog_CX3 (z : M × M) : TangentBundle I M :=
   ⟨z.1, if h : Manifold.riemannianEDist I z.1 z.2 ≠ ⊤ then
     Classical.choose (hopf_rinow_expMapIntrinsic_surjective_minimizing_of_ne_top g hEnorm z.1 z.2 h)
@@ -59,8 +50,6 @@ theorem transferLog_zero_CX3 (p : M) :
 
 variable [LocallyCompactSpace M]
 
-/-- On an open neighborhood of the entire diagonal, the logarithm is smooth and
-is the unique minimizing inverse.  This uniqueness identifies the S15 witness. -/
 theorem exists_transferLog_domain_CX3 :
     ∃ N : Set (M × M), IsOpen N ∧ (∀ p : M, (p, p) ∈ N) ∧
       ContMDiffOn (I.prod I) I.tangent ∞ (transferLog_CX3 g hEnorm) N ∧
@@ -120,4 +109,4 @@ theorem exists_transferLog_domain_CX3 :
         rw [hlen]; exact (ENNReal.lt_ofReal_iff_toReal_lt hfin).mp hp.2)
     exact (hagree p z hp).1.trans ((B p).inv_eq_of_exp hs hexp)
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

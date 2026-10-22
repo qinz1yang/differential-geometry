@@ -4,28 +4,19 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HamiltonIve
 import DifferentialGeometry.Geometry.Comparison.SectionalLowerBoundScaling
 import DifferentialGeometry.Geometry.Curvature.Bounds.SectionalNorm
 
-/-!
-# CH12-S20 / C2 `hcurv`, group HI: Hamilton–Ivey conversion at a regular slice
-
-A normalised scalar-curvature upper bound `R(t⁻¹ g(t)) ≤ K` at a point `y` of a regular slice
-gives `sec(t⁻¹ g(t)) ≥ -C(K)` at `y`, with `C(K)` independent of the slice, the time, the point
-and the history (profile pinching with `a = pinchingShift + t`).
--/
-
 set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Tensor0SBundle
-open GC.LongTime Set Filter
+open DifferentialGeometry.RicciFlow.LongTime Set Filter
 open scoped Manifold ContDiff ENNReal Topology
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-/-- The profile pinching transfers from `postMetric` to the metric of a regular slice. -/
 theorem slice_inFixedHamiltonIveyRegion_S20 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ} (H : AnalyticSurgeryProfile F δ)
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (H : AnalyticSurgeryProfile F δ)
     (s : RegularSlice F.observation) (y : s.stage.Carrier) :
     InFixedHamiltonIveyRegion s.metric (H.pinchingShift + s.time) y := by
   have key : ∀ (Y : OrientedThreeStage.{u}) (hY : postStage F.observation s.time = Y)
@@ -39,10 +30,8 @@ theorem slice_inFixedHamiltonIveyRegion_S20 {P : OrientedThreeStage.{u}} {g : P.
   exact key s.stage (postStage_regularSlice F.observation s) s.metric
     (postMetric_regularSlice F.observation s) y
 
-/-- **HI.**  Normalised scalar upper bound `≤ K` gives normalised sectional lower bound
-`-C(K)`, `C(K) = 2√3 (max K 0 / 2 + max K (e⁴))`. -/
 theorem sec_lower_of_normScalar_le_S20 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ} (H : AnalyticSurgeryProfile F δ)
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (H : AnalyticSurgeryProfile F δ)
     (s : RegularSlice F.observation) (y : s.stage.Carrier) {K : ℝ}
     (hK : metricScalarAt s.normalizedMetric y ≤ K) :
     SectionalBoundedBelowAt s.normalizedMetric y
@@ -81,10 +70,8 @@ theorem sec_lower_of_normScalar_le_S20 {P : OrientedThreeStage.{u}} {g : P.Metri
   rw [heq] at this
   exact this
 
-/-- Reduction: `hcurv` from a normalised scalar upper bound on fixed normalised balls about a
-seeded centre. -/
 theorem hcurv_of_scalar_upper_S20 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ} (H : AnalyticSurgeryProfile F δ)
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (H : AnalyticSurgeryProfile F δ)
     (hscal : ∀ a v L : ℝ, 0 < a → 0 < v → 0 < L → ∃ K : ℝ,
       ∀ S : LatePointSequence_S13 F,
         (∀ j, HasNormalizedSeed_S13 (S.slices j) (S.point j) a v) →
@@ -104,4 +91,4 @@ theorem hcurv_of_scalar_upper_S20 {P : OrientedThreeStage.{u}} {g : P.Metric}
     refine (hK S hS).mono fun j hj y hy => ?_
     exact sec_lower_of_normScalar_le_S20 H (S.slices j) y (hj y hy)
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

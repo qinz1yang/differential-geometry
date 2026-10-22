@@ -1,36 +1,16 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPantsGeometryMap
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockGeometryEuclideanUnfilled
 
-/-!
-# Regression of the chart fold: the unfilled pants block
-
-Lane A5 (design `docs/geometrization/handoffs/20261004-design-a5-filled-pants-assembly.md`, §5,
-first regression, with the errata after review 21). The fold engine `GeometricStructure.ofFold`
-is run through the product chart of arbitrary charts `C` of a block with `d.k = 3` and no filling,
-on `N = ⊤ ⊆ ModelCoordinates`, with `G = coreFoldMap F` for K16f's core fold `F` (the hypotheses of
-`pantsQuotientDiffeo_of_core`). The fold `C.foldThroughProduct ⊤ G _` is a local diffeomorphism
-(`isLocalDiffeomorph_foldThroughProduct`), its same-image pairs are related by the pants group and
-the fibre translations (`metricFiberCompatible_foldThroughProduct`), and it is onto because the
-product chart covers the interior. Completeness does not use an exhaustion function (review 21
-§7.4: three cusps would need three terms): the fold factors through `PantsQuotient` by a bijective
-local diffeomorphism `Φ`, so the fold metric is the pullback of `pantsQuotientGeometry.metric`
-along `Φ⁻¹` (uniqueness of descended metrics) and is complete. The result
-`unfilledCoreInteriorGeometryOfCharts` has model `.hyperbolicProduct` by `rfl`, as does route Q's
-`unfilledPantsBlockGeometry`; `SeifertBlock.exists_unfilledCoreInteriorGeometry` runs it with
-K16f's fold `exists_foldCore` on `B.unfilledCharts`. The hypothesis `hk : d.k = 3` is never
-substituted: only membership in `planarOpen d.k` is transported.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 open Set UpperHalfPlane
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold GC.Geometry
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Geometry
 open scoped Manifold ContDiff Topology ComplexConjugate
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 theorem planarOpen_three_iff (u : ℂ) : u ∈ planarOpen 3 ↔ planarFunction 3 u < 0 := by
   constructor
@@ -306,4 +286,4 @@ theorem unfilledCoreInteriorGeometry_model_eq_routeQ (C : SeifertBlockCharts W d
       (unfilledPantsBlockGeometry C h0 hk).model :=
   rfl
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

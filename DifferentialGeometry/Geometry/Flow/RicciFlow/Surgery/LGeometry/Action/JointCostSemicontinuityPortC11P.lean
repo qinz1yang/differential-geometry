@@ -1,22 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.ClockTransfer
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.ClockTransferPortC11P
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.EndpointSemicontinuity
-
-/-!
-# S-CH11-FIX4 `PortC11P` port
-
-Module `Surgery.LGeometry.Action.JointCostSemicontinuity`.
-
-Source: donor file of the same relative path in the chapter-11 branch (ch11 HEAD a73e4bdbfd).
-Verbatim it does not elaborate against this tree (3 errors, all the same cause).  `ClockTransfer`
-is now a shim over `ClockTransferPortC11P`, and private declarations are mangled in the port
-module, so an `open private .. from ..ClockTransfer` finds nothing.  Two repairs:
-* `open private ObservedHistory.eventually_regularizedC1ActionValues_transfer_clock_on_sublevel
-  from ..ClockTransferPortC11P` (module name of the port; declaration name written
-  `ObservedHistory.foo`).
-* the use site `htransfer := ..` also writes `ObservedHistory.foo`.
-No statement, definition or proof idea is altered.  The module
-`Surgery.LGeometry.Action.JointCostSemicontinuity` is a shim re-exporting this file.
--/
 
 set_option autoImplicit false
 noncomputable section
@@ -25,7 +8,7 @@ open Set Filter MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology BigOperators
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 open private ObservedHistory.eventually_regularizedC1ActionValues_transfer_clock_on_sublevel from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.ClockTransferPortC11P
@@ -34,9 +17,6 @@ open private exists_regularizedC1Action_lt_of_regularizedCost_le from
 
 universe u
 
-/-- Joint lower semicontinuity of the original action cost on one true open
-first slab. The actual history, pole, scalar-cost parameter and event nodes stay
-fixed. Infinite costs, including unreachable endpoints, are retained. -/
 theorem lowerSemicontinuousOn_regularizedCost_clock_past_endpoint
     (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
     (T B a b : ℝ) (ha : 0 < a) (hab : a ≤ b)
@@ -107,4 +87,4 @@ theorem lowerSemicontinuousOn_regularizedCost_clock_past_endpoint
       WithTop.coe_lt_coe.mpr (by linarith)
     exact (not_lt_of_ge (hcostv.trans hupper'.le)) hyfixed
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

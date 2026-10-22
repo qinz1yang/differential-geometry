@@ -2,39 +2,18 @@ import DifferentialGeometry.Geometry.Metric.Family.LocalEquivalence
 import DifferentialGeometry.Geometry.Metric.QuadraticBounds.Unit
 import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 
-/-!
-# window 上的一致 `e^ε` 比较（O-W-ASSEMBLY G3，剩余义务 c1，后缀 `_WA`）
-
-紧流形 `M` 上的连续度量族 `G`（`MetricFamilySmoothOn D G`）与参数族 `f : ℝ × M → M`
-（在 `J ×ˢ univ` 上 joint `C^∞`，`J` 有 unique differentiability，`f (t₀, ·) = id`）：
-`s → t₀`（在 `J` 内）时
-`e^{-ε} G t₀ (w, w) ≤ G s (d f_s w, d f_s w) ≤ e^ε G t₀ (w, w)`，对所有 `p`、`w` 一致。
-
-* `continuousOn_tangentMap_family_WA`：`(σ, v) ↦ (f_σ x, d f_σ v)` 在 `J ×ˢ univ` 上连续——
-  `ContMDiffOn.continuousOn_tangentMapWithin` + `equivTangentBundleProd.symm` + 链式法则
-  （同 S-A14-SURGERY `continuous_tangentMap_family_SG` 的思路，这里只要 `ContMDiffOn`，允许
-  `J = Ico t₀ b` 这类半开区间）。
-* `eventually_comparison_of_window_WA`：上述两侧比较，`∀ᶠ s in 𝓝[J] t₀`；证明 = 单位切丛
-  `MetricUnitTangent (G t₀)` 紧（`metricUnitOn_compact`）+ tube lemma，与
-  `eventually_metric_comparison_on_compact`（tracked）同一模式。
-
-用途：`J = I ∩ D.regular`（regular 时刻 window，开）给 `hcmp`；`J = Ico t₀ b`（STATIC G7 的右侧
-window）给 event 时刻 HT-R 的度量字段。
--/
-
 set_option autoImplicit false
 noncomputable section
 
 open Set Filter Manifold Bundle DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
-/-- `ContMDiffOn` 的参数族的切映射在 `J ×ˢ univ` 上联合连续。 -/
 theorem continuousOn_tangentMap_family_WA [IsManifold I ∞ M] (f : ℝ × M → M) {J : Set ℝ}
     (hJ : UniqueDiffOn ℝ J) (hf : ContMDiffOn (𝓘(ℝ, ℝ).prod I) I ∞ f (J ×ˢ univ)) :
     ContinuousOn (fun p : ℝ × TangentBundle I M =>
@@ -73,8 +52,6 @@ theorem continuousOn_tangentMap_family_WA [IsManifold I ∞ M] (f : ℝ × M →
 
 variable [FiniteDimensional ℝ E] [IsManifold I ∞ M] [IsManifold I 1 M] [T2Space M]
 
-/-- **c1**：紧流形上，连续度量族 + joint `C^∞`、`f (t₀, ·) = id` 的参数族 ⇒ `s → t₀`（在 `J` 内）时
-`f_s^* G s` 与 `G t₀` 双向 `e^ε` 一致接近。 -/
 theorem eventually_comparison_of_window_WA [CompactSpace M]
     (G : ℝ → SmoothRiemannianMetric I M) (D : RealTimeInterval) (hG : MetricFamilySmoothOn D G)
     {J : Set ℝ} (hJ : UniqueDiffOn ℝ J) (hJD : J ⊆ D.carrier) {t₀ : ℝ} (ht₀ : t₀ ∈ J)
@@ -169,4 +146,4 @@ theorem eventually_comparison_of_window_WA [CompactSpace M]
   rw [← mul_assoc, hexp, one_mul] at this
   exact this.le
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

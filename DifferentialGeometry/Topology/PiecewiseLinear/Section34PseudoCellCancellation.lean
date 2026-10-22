@@ -146,5 +146,4 @@ theorem IsPLBall.exists_relative_second_disk_cancellation_of_pseudo_cell
     · intro hx
       exact ⟨hx.1.1, x, hx.2, hfix' (hgerm x hx).self_of_nhds⟩
 
-
 end DifferentialGeometry.Topology.PiecewiseLinear

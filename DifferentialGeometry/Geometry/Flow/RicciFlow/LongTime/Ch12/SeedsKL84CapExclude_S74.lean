@@ -1,25 +1,13 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventCapCapture
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.MetricCutCapScalarLower
 
-/-!
-# CH12-S74 G2 (b1'), cap exclusion for a single output point
-
-An output point `q` of event `j` is either a regular-crossing image or a static-cap point
-(`exists_regularCrossing_or_exists_cap`).  Cap points have output scalar
-`≥ (R.static b).neck.scale / 2 ≥ (nominalRadius²)⁻¹ / 4` (record `scale_eq`, recentering comparison
-`recenter_scale_comparison` with `recenterConstant * delta ≤ 1/2`).  Hence a point with scalar
-`< C₁² / (4 r0²)` and `C₁ * nominalRadius ≤ r0` has a regular-crossing preimage.  The input
-`hscale` (cap scalar `≥ neck.scale / 2`) is the shape used in all `*_O3L` lemmas
-(MicroGlueLateRecords.lean:421); it is NOT a field of the record.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-open Set DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
+open Set DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -78,4 +66,4 @@ theorem exists_regularCrossing_of_scalar_lt_S74 {H : ObservedHistory.{u}} {j : F
   · exact h
   · exact absurd (cap_scalar_ge_of_nominal_S74 R hC₁ hr0 hscale hrc hnom b z) (not_le.mpr hq)
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

@@ -2,35 +2,6 @@ import DifferentialGeometry.Topology.Embedding.CrossModelLinearOCX
 import Mathlib.Analysis.InnerProductSpace.Projection.Reflection
 import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
 
-/-!
-# Cross-model immersions, part 2: codomain charts into the half-space (lane O-CROSS, G1)
-
-Immersions into a manifold `N` modelled on `𝓡∂ n` whose normal form is known only in a
-VECTOR chart `β : N ⊇ U ≅ V ⊆ ℝⁿ` (a partial diffeomorphism `(𝓡∂ n) → 𝓘(ℝ, ℝⁿ)`, e.g. a chart of a
-boundaryless-modelled manifold transported by a diffeomorphism, or a half-space chart restricted to
-the open half-space). Mathlib's normal form `ψ ∘ f ∘ φ⁻¹ = equiv ∘ (·, 0)` needs a half-space chart
-`ψ`; when `β ∘ f ∘ φ⁻¹ = equiv (·, 0) + t` we
-
-1. recentre the source chart by a translation `s` of its model that preserves `range I`
-   (`modelAffineDiffeomorph_OCX` with `Λ = id`) so that `w = equiv (φ x + s, 0) ≠ 0`, absorbing
-   `t` and `equiv (s, 0)` into `β`;
-2. compose `β` with the Householder reflection `R` sending `w` to `‖w‖ e₀`
-   (`halfSpaceReflection_OCX`, Mathlib's `reflection_sub`) and with the open half-space chart
-   `openHalfSpace_OCX` (`{z | 0 < z 0} ≅ {q | 0 < q 0}`), restricted to where `(R β)₀ > 0`.
-
-Main results:
-* `isImmersionAtOfComplement_halfSpace_of_vectorChart_OCX` (linear normal form, `w ≠ 0`);
-* `isImmersionAtOfComplement_halfSpace_of_affine_OCX` (affine normal form, a nonzero
-  range-preserving translation `s₀` of the source model);
-* HARD direction `IsImmersion.diffeomorph_comp_toHalfSpace_OCX`: an immersion into an
-  `𝓘(ℝ, ℝⁿ)`-manifold followed by a diffeomorphism onto an `𝓡∂ n`-manifold;
-* EASY direction `IsImmersion.diffeomorph_comp_fromHalfSpace_OCX`: an immersion into an
-  `𝓡∂ n`-manifold followed by a diffeomorphism onto an `𝓘(ℝ, ℝⁿ)`-manifold (the half-space chart
-  restricted to the open half-space; every point is interior by Mathlib's invariance of the
-  interior under local diffeomorphisms);
-* smooth-embedding forms, and the boundary translation `halfSpaceBoundaryShift_OCX` of `𝓡∂ (d+2)`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -45,7 +16,6 @@ section Affine
 variable {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [NormedAddCommGroup W]
   [NormedSpace ℝ W]
 
-/-- The affine diffeomorphism `v ↦ L v + t` of normed spaces. -/
 def affineDiffeomorph_OCX (L : V ≃L[ℝ] W) (t : W) : Diffeomorph 𝓘(ℝ, V) 𝓘(ℝ, W) V W ∞ where
   toFun v := L v + t
   invFun w := L.symm (w - t)
@@ -63,8 +33,6 @@ section HalfSpace
 
 variable (n : ℕ) [NeZero n]
 
-/-- The open half-space `{z | 0 < z 0}` of `ℝⁿ` as a partial diffeomorphism onto the open part
-`{q | 0 < q 0}` of the model half-space. -/
 def openHalfSpace_OCX :
     PartialDiffeomorph 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) (𝓡∂ n) (EuclideanSpace ℝ (Fin n))
       (EuclideanHalfSpace n) ∞ where
@@ -90,7 +58,6 @@ def openHalfSpace_OCX :
     exact le_of_lt (show (0 : ℝ) < z 0 from hz))
   contMDiffOn_invFun := (𝓡∂ n).contMDiff.contMDiffOn
 
-/-- The Householder reflection sending `w` to `‖w‖ e₀`. -/
 def halfSpaceReflection_OCX (w : EuclideanSpace ℝ (Fin n)) :
     EuclideanSpace ℝ (Fin n) ≃L[ℝ] EuclideanSpace ℝ (Fin n) :=
   (Submodule.reflection (ℝ ∙ (w - ‖w‖ • EuclideanSpace.single 0 1))ᗮ).toContinuousLinearEquiv
@@ -108,8 +75,6 @@ theorem halfSpaceReflection_OCX_self_pos {w : EuclideanSpace ℝ (Fin n)} (hw : 
   rw [halfSpaceReflection_OCX_self]
   simpa using norm_pos_iff.mpr hw
 
-/-- An interior point of an `𝓡∂ n`-manifold has positive first coordinate in every chart of
-the maximal atlas. -/
 theorem chart_pos_of_isInteriorPoint_OCX {N : Type*} [TopologicalSpace N]
     [ChartedSpace (EuclideanHalfSpace n) N]
     {B : OpenPartialHomeomorph N (EuclideanHalfSpace n)}
@@ -133,9 +98,6 @@ variable {n : ℕ} [NeZero n]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   {N : Type*} [TopologicalSpace N] [ChartedSpace (EuclideanHalfSpace n) N]
 
-/-- **Vector-chart kernel** (linear normal form): if in a source chart `φ` and a vector chart `β`
-of `N` the map reads `u ↦ equiv (u, 0)` and `equiv (φ x, 0) ≠ 0`, then `f` is an immersion at `x`
-into the half-space-modelled `N`. -/
 theorem isImmersionAtOfComplement_halfSpace_of_vectorChart_OCX
     [IsManifold (𝓡∂ n) ∞ N] {f : M → N} {x : M}
     (φ : OpenPartialHomeomorph M H) (hφ : φ ∈ IsManifold.maximalAtlas I ∞ M)
@@ -169,7 +131,6 @@ theorem isImmersionAtOfComplement_halfSpace_of_vectorChart_OCX
   have hfxψ : f x ∈ ψ.source := by
     rw [hψsrc, hfx]
     exact ⟨hsrc hx, halfSpaceReflection_OCX_self_pos hne⟩
-  -- continuity of `f` on the source chart
   have hβf : ∀ y ∈ φ.source, β (f y) = eq (φ.extend I y, 0) := by
     intro y hy
     have h := hwr _ ((φ.extend I).map_source (by rwa [φ.extend_source]))
@@ -218,8 +179,6 @@ theorem isImmersionAtOfComplement_halfSpace_of_vectorChart_OCX
     rw [hψapp _ hu1s.2]
     exact congrArg R (hwr u hut)
 
-/-- **Recentred vector-chart kernel** (affine normal form, a given range-preserving translation
-`s` of the source model with `equiv (φ x + s, 0) ≠ 0`). -/
 theorem isImmersionAtOfComplement_halfSpace_of_shift_OCX
     [IsManifold I ∞ M] [IsManifold (𝓡∂ n) ∞ N] (s : E)
     (hsI : ∀ v, (ContinuousLinearEquiv.refl ℝ E) v + s ∈ range I ↔ v ∈ range I)
@@ -290,8 +249,6 @@ theorem isImmersionAtOfComplement_halfSpace_of_shift_OCX
   · rw [hext]
     exact hne
 
-/-- **Affine vector-chart kernel**: a nonzero translation `s₀` of the source model preserving
-`range I` suffices to recentre; the normal form may carry any translation `t`. -/
 theorem isImmersionAtOfComplement_halfSpace_of_affine_OCX
     [IsManifold I ∞ M] [IsManifold (𝓡∂ n) ∞ N] (s₀ : E) (hs₀ : s₀ ≠ 0)
     (hs₀I : ∀ v, v + s₀ ∈ range I ↔ v ∈ range I) {f : M → N} {x : M}
@@ -330,9 +287,6 @@ variable {n : ℕ} [NeZero n]
   {N₀ : Type*} [TopologicalSpace N₀] [ChartedSpace (EuclideanSpace ℝ (Fin n)) N₀]
   {N : Type*} [TopologicalSpace N] [ChartedSpace (EuclideanHalfSpace n) N]
 
-/-- **HARD direction**: an immersion into a manifold modelled on `𝓘(ℝ, ℝⁿ)` followed by a
-diffeomorphism onto a manifold modelled on `𝓡∂ n` is an immersion (the source model needs one
-nonzero range-preserving translation `s₀`, e.g. a boundary direction of `𝓡∂ (d + 2)`). -/
 theorem IsImmersion.diffeomorph_comp_toHalfSpace_OCX [IsManifold I ∞ M]
     [IsManifold (𝓡∂ n) ∞ N]
     (s₀ : E) (hs₀ : s₀ ≠ 0) (hs₀I : ∀ v, v + s₀ ∈ range I ↔ v ∈ range I) {f : M → N₀}
@@ -357,8 +311,6 @@ theorem IsImmersion.diffeomorph_comp_toHalfSpace_OCX [IsManifold I ∞ M]
     rw [e.symm_apply_apply, add_zero]
     exact h.writtenInCharts hu
 
-/-- **EASY direction**: an immersion into a manifold modelled on `𝓡∂ n` followed by a
-diffeomorphism onto a manifold modelled on `𝓘(ℝ, ℝⁿ)` is an immersion. -/
 theorem IsImmersion.diffeomorph_comp_fromHalfSpace_OCX
     [IsManifold 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ N₀] {f : M → N}
     (hf : IsImmersion I (𝓡∂ n) ∞ f)
@@ -412,7 +364,6 @@ theorem IsImmersion.diffeomorph_comp_fromHalfSpace_OCX
     rw [e.symm_apply_apply]
     exact h.writtenInCharts hut
 
-/-- Smooth-embedding form of the HARD direction. -/
 theorem IsSmoothEmbedding.diffeomorph_comp_toHalfSpace_OCX [IsManifold I ∞ M]
     [IsManifold (𝓡∂ n) ∞ N]
     (s₀ : E) (hs₀ : s₀ ≠ 0) (hs₀I : ∀ v, v + s₀ ∈ range I ↔ v ∈ range I) {f : M → N₀}
@@ -422,7 +373,6 @@ theorem IsSmoothEmbedding.diffeomorph_comp_toHalfSpace_OCX [IsManifold I ∞ M]
   ⟨hf.isImmersion.diffeomorph_comp_toHalfSpace_OCX s₀ hs₀ hs₀I e,
     e.toHomeomorph.isEmbedding.comp hf.isEmbedding⟩
 
-/-- Smooth-embedding form of the EASY direction. -/
 theorem IsSmoothEmbedding.diffeomorph_comp_fromHalfSpace_OCX
     [IsManifold 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ N₀] {f : M → N}
     (hf : IsSmoothEmbedding I (𝓡∂ n) ∞ f)
@@ -435,7 +385,6 @@ end Directions
 
 section Shifts
 
-/-- The boundary direction `e₁` of `𝓡∂ (d + 2)`. -/
 def halfSpaceBoundaryShift_OCX (d : ℕ) : EuclideanSpace ℝ (Fin (d + 2)) :=
   EuclideanSpace.single 1 1
 
@@ -449,12 +398,10 @@ theorem halfSpaceBoundaryShift_OCX_range {d : ℕ} {v : EuclideanSpace ℝ (Fin 
   rw [range_modelWithCornersEuclideanHalfSpace]
   simp [halfSpaceBoundaryShift_OCX]
 
-/-- Any nonzero translation preserves the range of a boundaryless self model. -/
 theorem modelWithCornersSelf_shift_range_OCX {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] (s : E) {v : E} : v + s ∈ range 𝓘(ℝ, E) ↔ v ∈ range 𝓘(ℝ, E) := by
   simp
 
-/-- A range-preserving translation of the first factor of a product model. -/
 theorem prod_shift_range_OCX {E H E' H' : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [TopologicalSpace H] [NormedAddCommGroup E'] [NormedSpace ℝ E'] [TopologicalSpace H']
     {I : ModelWithCorners ℝ E H} {I' : ModelWithCorners ℝ E' H'} {s : E}

@@ -11,16 +11,13 @@ noncomputable section
 open Set Manifold TopologicalSpace DifferentialGeometry
   DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
   DifferentialGeometry.Geometry.Metric DifferentialGeometry.CheegerGromovCompactness
-  DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+  DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- O11's slab estimate on one component of a possibly disconnected manifold.
-Distance continuity is derived from the solution and completeness, rather than
-left as a new hypothesis of the history argument. -/
 theorem dist_le_of_ricci_inv_time_component_CX11
     {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
@@ -80,4 +77,4 @@ theorem dist_le_of_ricci_inv_time_component_CX11
     (fun v hv => hcomp v ⟨hv.1.le, hv.2⟩) xU yU hcR hRic'
   simpa only [hd] using hh
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

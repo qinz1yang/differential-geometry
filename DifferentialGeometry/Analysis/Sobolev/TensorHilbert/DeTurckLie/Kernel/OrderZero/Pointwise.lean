@@ -18,7 +18,7 @@ open scoped ENNReal NNReal BigOperators Manifold ContDiff
 
 namespace DifferentialGeometry.Analysis.Sobolev
 
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
@@ -61,12 +61,12 @@ private theorem connectionDifferenceCovDerivOp_sqrt_le_of_bounds
         Cbg * Real.sqrt (g₀.inner x v v) * Real.sqrt (g₀.inner x w w) *
           Real.sqrt (g₀.inner x u u))
     (hconn_g1 : ∀ u v : TangentSpace I x,
-      Real.sqrt (g₀.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x u v)
-        (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x u v)) ≤
+      Real.sqrt (g₀.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x u v)
+        (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x u v)) ≤
       CaB * (Real.sqrt (g₀.inner x u u) * Real.sqrt (g₀.inner x v v)))
     (hconn_gbg : ∀ u v : TangentSpace I x,
-      Real.sqrt (g₀.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g_bg x u v)
-        (PDE.DeTurck.connectionDifference (I := I) g₁ g_bg x u v)) ≤
+      Real.sqrt (g₀.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g_bg x u v)
+        (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g_bg x u v)) ≤
       (CaB + Cc) * (Real.sqrt (g₀.inner x u u) * Real.sqrt (g₀.inner x v v)))
     (hpinch : ∀ a' : Fin (Module.finrank ℝ E),
       Real.sqrt (g₀.inner x (smoothOrthoFrame (I := I) g₁ x a' x)
@@ -94,12 +94,12 @@ private theorem connectionDifferenceCovDerivOp_sqrt_le_of_bounds
     (smoothExtensionTangent (I := I) x v0)
     (smoothExtensionTangent (I := I) x Bb)
     (smoothExtensionTangent (I := I) x Ba) x with hA2
-  set Q1 : TangentSpace I x := PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
-    (PDE.DeTurck.connectionDifference (I := I) g₁ g_bg x Ba Bb) v0 with hQ1
-  set Q2 : TangentSpace I x := PDE.DeTurck.connectionDifference (I := I) g₁ g_bg x
-    (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x Ba v0) Bb with hQ2
-  set Q3 : TangentSpace I x := PDE.DeTurck.connectionDifference (I := I) g₁ g_bg x Ba
-    (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x Bb v0) with hQ3
+  set Q1 : TangentSpace I x := RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
+    (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g_bg x Ba Bb) v0 with hQ1
+  set Q2 : TangentSpace I x := RicciFlow.DeTurck.connectionDifference (I := I) g₁ g_bg x
+    (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x Ba v0) Bb with hQ2
+  set Q3 : TangentSpace I x := RicciFlow.DeTurck.connectionDifference (I := I) g₁ g_bg x Ba
+    (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x Bb v0) with hQ3
   have t1 := sqrt_metric_inner_sub_le (I := I) (M := M) g₀ x (A1 - A2 + Q1 - Q2) Q3
   have t2 := sqrt_metric_inner_sub_le (I := I) (M := M) g₀ x (A1 - A2 + Q1) Q2
   have t3 := sqrt_metric_inner_add_le (I := I) (M := M) g₀ x (A1 - A2) Q1
@@ -132,8 +132,8 @@ private theorem connectionDifferenceCovDerivOp_sqrt_le_of_bounds
           refine le_trans h2 ?_
           exact mul_le_mul_of_nonneg_left hBa_le (by positivity)
       _ = Cbg * (κ * κ) := by ring
-  have hin_bg : Real.sqrt (g₀.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g_bg x Ba Bb)
-      (PDE.DeTurck.connectionDifference (I := I) g₁ g_bg x Ba Bb)) ≤ (CaB + Cc) * (κ * κ) := by
+  have hin_bg : Real.sqrt (g₀.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g_bg x Ba Bb)
+      (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g_bg x Ba Bb)) ≤ (CaB + Cc) * (κ * κ) := by
     refine le_trans (hconn_gbg Ba Bb) ?_
     have hmul : Real.sqrt (g₀.inner x Ba Ba) * Real.sqrt (g₀.inner x Bb Bb) ≤ κ * κ := by
       have h1 : Real.sqrt (g₀.inner x Ba Ba) * Real.sqrt (g₀.inner x Bb Bb) ≤
@@ -142,41 +142,41 @@ private theorem connectionDifferenceCovDerivOp_sqrt_le_of_bounds
       exact mul_le_mul_of_nonneg_left hBb_le hκ_nn
     exact mul_le_mul_of_nonneg_left hmul (add_nonneg hCaB_nn hCc_nn)
   have hQ1_le : Real.sqrt (g₀.inner x Q1 Q1) ≤ CaB * ((CaB + Cc) * (κ * κ)) := by
-    have h := hconn_g1 (PDE.DeTurck.connectionDifference (I := I) g₁ g_bg x Ba Bb) v0
+    have h := hconn_g1 (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g_bg x Ba Bb) v0
     rw [hv0_sqrt, mul_one] at h
     exact le_trans h (mul_le_mul_of_nonneg_left hin_bg hCaB_nn)
-  have hin2 : Real.sqrt (g₀.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x Ba v0)
-      (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x Ba v0)) ≤ CaB * κ := by
+  have hin2 : Real.sqrt (g₀.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x Ba v0)
+      (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x Ba v0)) ≤ CaB * κ := by
     have h := hconn_g1 Ba v0
     rw [hv0_sqrt, mul_one] at h
     exact le_trans h (mul_le_mul_of_nonneg_left hBa_le hCaB_nn)
   have hQ2_le : Real.sqrt (g₀.inner x Q2 Q2) ≤ (CaB + Cc) * (CaB * (κ * κ)) := by
-    have h := hconn_gbg (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x Ba v0) Bb
+    have h := hconn_gbg (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x Ba v0) Bb
     refine le_trans h ?_
-    have hmul : Real.sqrt (g₀.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x Ba v0)
-          (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x Ba v0)) * Real.sqrt (g₀.inner x Bb Bb) ≤
+    have hmul : Real.sqrt (g₀.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x Ba v0)
+          (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x Ba v0)) * Real.sqrt (g₀.inner x Bb Bb) ≤
         (CaB * κ) * κ := by
       have h1 := mul_le_mul_of_nonneg_right hin2 hBb_nn
       exact le_trans h1 (mul_le_mul_of_nonneg_left hBb_le (by positivity))
     refine le_trans (mul_le_mul_of_nonneg_left hmul (add_nonneg hCaB_nn hCc_nn)) ?_
     apply le_of_eq
     ring
-  have hin3 : Real.sqrt (g₀.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x Bb v0)
-      (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x Bb v0)) ≤ CaB * κ := by
+  have hin3 : Real.sqrt (g₀.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x Bb v0)
+      (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x Bb v0)) ≤ CaB * κ := by
     have h := hconn_g1 Bb v0
     rw [hv0_sqrt, mul_one] at h
     exact le_trans h (mul_le_mul_of_nonneg_left hBb_le hCaB_nn)
   have hQ3_le : Real.sqrt (g₀.inner x Q3 Q3) ≤ (CaB + Cc) * (CaB * (κ * κ)) := by
-    have h := hconn_gbg Ba (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x Bb v0)
+    have h := hconn_gbg Ba (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x Bb v0)
     refine le_trans h ?_
     have hmul : Real.sqrt (g₀.inner x Ba Ba) *
-        Real.sqrt (g₀.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x Bb v0)
-          (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x Bb v0)) ≤ κ * (CaB * κ) := by
+        Real.sqrt (g₀.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x Bb v0)
+          (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x Bb v0)) ≤ κ * (CaB * κ) := by
       have h1 : Real.sqrt (g₀.inner x Ba Ba) *
-          Real.sqrt (g₀.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x Bb v0)
-            (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x Bb v0)) ≤
-          κ * Real.sqrt (g₀.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x Bb v0)
-            (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x Bb v0)) :=
+          Real.sqrt (g₀.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x Bb v0)
+            (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x Bb v0)) ≤
+          κ * Real.sqrt (g₀.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x Bb v0)
+            (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x Bb v0)) :=
         mul_le_mul_of_nonneg_right hBa_le (Real.sqrt_nonneg _)
       exact le_trans h1 (mul_le_mul_of_nonneg_left hin3 hκ_nn)
     refine le_trans (mul_le_mul_of_nonneg_left hmul (add_nonneg hCaB_nn hCc_nn)) ?_
@@ -411,12 +411,12 @@ private theorem connectionDifference_sqrt_le_of_firstCovGrad_norm_le
     (Ca0 N1 B CaB : ℝ) (hCa0_nn : 0 ≤ Ca0) (hN1_le : N1 ≤ B)
     (hCaB_def : CaB = Ca0 * B)
     (hbase : ∀ u v : TangentSpace I x,
-      Real.sqrt (g₀.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x u v)
-        (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x u v)) ≤
+      Real.sqrt (g₀.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x u v)
+        (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x u v)) ≤
       Ca0 * N1 * Real.sqrt (g₀.inner x u u) * Real.sqrt (g₀.inner x v v)) :
     ∀ u v : TangentSpace I x,
-      Real.sqrt (g₀.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x u v)
-        (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x u v)) ≤
+      Real.sqrt (g₀.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x u v)
+        (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x u v)) ≤
       CaB * (Real.sqrt (g₀.inner x u u) * Real.sqrt (g₀.inner x v v)) := by
   intro u v
   refine le_trans (hbase u v) ?_
@@ -435,28 +435,28 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M]
 private theorem connectionDifference_background_sqrt_le
     (g₀ g₁ g_bg : SmoothRiemannianMetric I M) (x : M) (CaB Cc : ℝ)
     (hconn_g1 : ∀ u v : TangentSpace I x,
-      Real.sqrt (g₀.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x u v)
-        (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x u v)) ≤
+      Real.sqrt (g₀.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x u v)
+        (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x u v)) ≤
       CaB * (Real.sqrt (g₀.inner x u u) * Real.sqrt (g₀.inner x v v)))
     (hfixed : ∀ u v : TangentSpace I x,
-      Real.sqrt (g₀.inner x (PDE.DeTurck.connectionDifference (I := I) g_bg g₀ x u v)
-        (PDE.DeTurck.connectionDifference (I := I) g_bg g₀ x u v)) ≤
+      Real.sqrt (g₀.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g_bg g₀ x u v)
+        (RicciFlow.DeTurck.connectionDifference (I := I) g_bg g₀ x u v)) ≤
       Cc * Real.sqrt (g₀.inner x u u) * Real.sqrt (g₀.inner x v v)) :
     ∀ u v : TangentSpace I x,
-      Real.sqrt (g₀.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g_bg x u v)
-        (PDE.DeTurck.connectionDifference (I := I) g₁ g_bg x u v)) ≤
+      Real.sqrt (g₀.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g_bg x u v)
+        (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g_bg x u v)) ≤
       (CaB + Cc) * (Real.sqrt (g₀.inner x u u) * Real.sqrt (g₀.inner x v v)) := by
   intro u v
-  have hcocy : PDE.DeTurck.connectionDifference (I := I) g₁ g_bg x u v =
-      PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x u v -
-        PDE.DeTurck.connectionDifference (I := I) g_bg g₀ x u v :=
+  have hcocy : RicciFlow.DeTurck.connectionDifference (I := I) g₁ g_bg x u v =
+      RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x u v -
+        RicciFlow.DeTurck.connectionDifference (I := I) g_bg g₀ x u v :=
     eq_sub_of_add_eq (connectionDifference_cocycle (I := I) g₁ g_bg g₀ x u v)
   rw [hcocy]
   refine le_trans (sqrt_metric_inner_sub_le (I := I) (M := M) g₀ x _ _) ?_
-  calc Real.sqrt (g₀.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x u v)
-          (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x u v))
-        + Real.sqrt (g₀.inner x (PDE.DeTurck.connectionDifference (I := I) g_bg g₀ x u v)
-          (PDE.DeTurck.connectionDifference (I := I) g_bg g₀ x u v))
+  calc Real.sqrt (g₀.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x u v)
+          (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x u v))
+        + Real.sqrt (g₀.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g_bg g₀ x u v)
+          (RicciFlow.DeTurck.connectionDifference (I := I) g_bg g₀ x u v))
       ≤ CaB * (Real.sqrt (g₀.inner x u u) * Real.sqrt (g₀.inner x v v))
         + Cc * Real.sqrt (g₀.inner x u u) * Real.sqrt (g₀.inner x v v) :=
           add_le_add (hconn_g1 u v) (hfixed u v)
@@ -536,14 +536,14 @@ theorem deTurckLieConnectionDifferenceDerivCoeffField_fiberNormSq_le_of_scalar_b
         Cbg * Real.sqrt (g₀.inner x v v) * Real.sqrt (g₀.inner x w w) *
           Real.sqrt (g₀.inner x u u))
     (hbase : ∀ u v : TangentSpace I x,
-      Real.sqrt (g₀.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x u v)
-        (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x u v)) ≤
+      Real.sqrt (g₀.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x u v)
+        (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x u v)) ≤
       Ca0 * tensorRSRiemannianNorm (I := I) (M := M) g₀ 0 3 x
           ((iteratedCovGrad (I := I) g₀ 0 2 1 P).toSection x) *
         Real.sqrt (g₀.inner x u u) * Real.sqrt (g₀.inner x v v))
     (hfixed : ∀ u v : TangentSpace I x,
-      Real.sqrt (g₀.inner x (PDE.DeTurck.connectionDifference (I := I) g_bg g₀ x u v)
-        (PDE.DeTurck.connectionDifference (I := I) g_bg g₀ x u v)) ≤
+      Real.sqrt (g₀.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g_bg g₀ x u v)
+        (RicciFlow.DeTurck.connectionDifference (I := I) g_bg g₀ x u v)) ≤
       Cc * Real.sqrt (g₀.inner x u u) * Real.sqrt (g₀.inner x v v))
     (hCq_nn : 0 ≤ Cq) (hCbg_nn : 0 ≤ Cbg) (hCc_nn : 0 ≤ Cc)
     (hCa0_nn : 0 ≤ Ca0) (hCaB_nn : 0 ≤ CaB)
@@ -563,8 +563,8 @@ theorem deTurckLieConnectionDifferenceDerivCoeffField_fiberNormSq_le_of_scalar_b
     rw [← hN1_def] at h
     exact h
   have hbase' : ∀ u v : TangentSpace I x,
-      Real.sqrt (g₀.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x u v)
-        (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x u v)) ≤
+      Real.sqrt (g₀.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x u v)
+        (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x u v)) ≤
       Ca0 * N1 * Real.sqrt (g₀.inner x u u) * Real.sqrt (g₀.inner x v v) := by
     intro u v
     rw [hN1_def]

@@ -10,7 +10,7 @@ noncomputable section
 open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff BigOperators RealInnerProductSpace
 
-namespace DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq)
 open DifferentialGeometry.CheegerGromovCompactness
@@ -32,7 +32,7 @@ open DifferentialGeometry.Analysis.Spectral
    slotExtend smoothCcToTensorHs_add_two_norm_eq_oneMinusConnLap)
 open DifferentialGeometry.Analysis.Spectral.CurvatureCoefficientDifferenceJetTower
   (covGrad_slotExtend_toSection_rsDomDomCongr_b)
-open DifferentialGeometry.PDE.DeTurck.RicciLinearization
+open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -579,7 +579,7 @@ theorem mixed_derivative_action_h1_uniform_bound
                   (0 : SmoothCcTensor g 0 2)) delta),
             ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ ≤ rho →
             ∀ {a : ℝ}, a ∈ Set.Icc (0 : ℝ) 1 →
-            let gm := DifferentialGeometry.PDE.DeTurck.RicciLinearization.metricPerturbationPath
+            let gm := DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization.metricPerturbationPath
               (I := I) g T 0 hdelta hdeltaZ a
             let B : SmoothCcTensor g 4 2 :=
               lieDecomposition2 (I := I) (M := M) g T hdelta hdeltaZ a +
@@ -633,7 +633,7 @@ theorem mixed_derivative_action_h1_uniform_bound
   refine ⟨G, hG, ?_⟩
   intro T hTsymm delta hdelta_le hdelta0 hdelta hdeltaZ hT2 a ha
   let gm : SmoothRiemannianMetric I M :=
-    DifferentialGeometry.PDE.DeTurck.RicciLinearization.metricPerturbationPath
+    DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization.metricPerturbationPath
       (I := I) g T 0 hdelta hdeltaZ a
   let B : SmoothCcTensor g 4 2 :=
     lieDecomposition2 (I := I) (M := M) g T hdelta hdeltaZ a +
@@ -759,7 +759,7 @@ theorem mixed_derivative_action_pairing_h5_uniform_bound
                   (0 : SmoothCcTensor g 0 2)) delta),
             ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ ≤ rho →
             ∀ {a : ℝ}, a ∈ Set.Icc (0 : ℝ) 1 →
-            let gm := DifferentialGeometry.PDE.DeTurck.RicciLinearization.metricPerturbationPath
+            let gm := DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization.metricPerturbationPath
               (I := I) g T 0 hdelta hdeltaZ a
             let B : SmoothCcTensor g 4 2 :=
               lieDecomposition2 (I := I) (M := M) g T hdelta hdeltaZ a +
@@ -807,7 +807,7 @@ theorem mixed_derivative_action_pairing_h5_uniform_bound
   refine ⟨2 * G, mul_nonneg (by norm_num) hG, ?_⟩
   intro T hTsymm delta hdelta_le hdelta0 hdelta hdeltaZ hT2 a ha
   let gm : SmoothRiemannianMetric I M :=
-    DifferentialGeometry.PDE.DeTurck.RicciLinearization.metricPerturbationPath
+    DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization.metricPerturbationPath
       (I := I) g T 0 hdelta hdeltaZ a
   let B : SmoothCcTensor g 4 2 :=
     lieDecomposition2 (I := I) (M := M) g T hdelta hdeltaZ a +
@@ -853,6 +853,6 @@ theorem mixed_derivative_action_pairing_h5_uniform_bound
   dsimp only [P20, P11L, P11R, Tr, HT, B, gm, y, q, z] at hp hscaled ⊢
   nlinarith
 
-end DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 end

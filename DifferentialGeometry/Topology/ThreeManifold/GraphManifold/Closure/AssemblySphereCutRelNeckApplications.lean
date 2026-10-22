@@ -1,29 +1,18 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySphereCutRelNeck
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySeams
 
-/-!
-# Consumer of the neck profile: the reparametrised seam collar
-
-`SphereSeam.neckCollar S h`: the signed collar of a sphere seam with its normal coordinate
-reparametrised by a diffeomorphism `h` of the line, `(z, s) ↦ S.collar (z, h s)`, as a partial
-diffeomorphism with source `h⁻¹ (-1, 1)` and the same target. The placed fibre plug is mapped onto
-the neck of `W` through it, with `h` the neck profile of `exists_neckProfile`
-(`exists_neckCollar`: both shell germs are realised by one partial diffeomorphism).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-/-- The seam collar with its normal coordinate reparametrised by `h`. -/
 def SphereSeam.neckCollar {W : CompactCarrier.{u}} (S : SphereSeam W)
     (h : ℝ ≃ₘ⟮𝓘(ℝ, ℝ), 𝓘(ℝ, ℝ)⟯ ℝ) :
     PartialDiffeomorph sphereSignedCollarModel W.model (ClosureSphere.{u} × ℝ) W.Carrier ∞ :=
@@ -49,10 +38,6 @@ theorem neckCollar_target : (S.neckCollar h).target = S.collar.target := by
 
 end SphereSeam
 
-/-- **Neck collar with two shell germs.** For positive slopes, a gap condition and offsets of
-opposite signs, there is one partial diffeomorphism onto the seam collar which is
-`(z, s) ↦ S.collar (z, c₀ + m₀ s)` for `s ≥ a` and `(z, s) ↦ S.collar (z, c₁ + m₁ s)` for `s ≤ -a`,
-wherever these heights are in `(-1, 1)`. -/
 theorem exists_neckCollar {W : CompactCarrier.{u}} (S : SphereSeam W) {a m₀ m₁ c₀ c₁ : ℝ}
     (ha : 0 < a) (hm₀ : 0 < m₀) (hm₁ : 0 < m₁) (hc₀ : 0 ≤ c₀) (hc₁ : c₁ ≤ 0)
     (hgap : |m₀ - m₁| * a ≤ c₀ - c₁) :
@@ -85,4 +70,4 @@ theorem exists_neckCollar {W : CompactCarrier.{u}} (S : SphereSeam W) {a m₀ m�
       rw [he]
       nlinarith
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

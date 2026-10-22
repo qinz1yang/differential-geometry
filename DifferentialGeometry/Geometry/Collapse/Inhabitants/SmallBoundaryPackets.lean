@@ -11,18 +11,13 @@ import DifferentialGeometry.Geometry.Collapse.Inhabitants.DoubleCuspInterior
 import DifferentialGeometry.Geometry.Collapse.Inhabitants.SmallBoundaryGeometry
 import DifferentialGeometry.Geometry.Collapse.Inhabitants.BoundaryComponentCount
 
-/-!
-The actual compact double-cusp metric supplies small-threshold boundary packets on both ends.
-The volume test uses a genuine interior curvature floor and the total volume of that same metric.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-open Set MeasureTheory DifferentialGeometry GC.Endpoint
+open Set MeasureTheory DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Geometry.Collapse
-open GC.Seifert
+open DifferentialGeometry.Topology.ThreeManifold.Seifert
 open scoped ENNReal Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -71,10 +66,10 @@ private theorem smallBoundary_scale (D V R w : ℝ) (hD : 0 ≤ D) (hV : 0 ≤ V
   nlinarith
 
 private theorem smallBoundary_torus_bound :
-    ∃ D : ℝ, 0 < D ∧ ∀ x y : Torus,
+    ∃ D : ℝ, 0 < D ∧ ∀ x y : Topology.Torus,
       riemannianEDistOf standardCuspTorusMetric x y ≤ ENNReal.ofReal D := by
   obtain ⟨D, hD, hd⟩ := exists_uniform_riemannianEDistOf_bound_of_compact_preconnected
-    standardCuspTorusMetric (ContinuousMap.id Torus) (1, 1)
+    standardCuspTorusMetric (ContinuousMap.id Topology.Torus) (1, 1)
   refine ⟨D + D + 1, by linarith, ?_⟩
   intro x y
   have hy : riemannianEDistOf standardCuspTorusMetric (1, 1) y ≤ ENNReal.ofReal D := by
@@ -133,7 +128,7 @@ private theorem smallBoundary_volume (a : ℝ) (ha : 0 < a) :
     simp only [doubleCuspWarp, one_mul]
     rfl
   have h := Integral.Measure.volume_warped_fiber_scale_pullback
-    (I := 𝓡∂ 3) (J := torusModel) (M := productSet.{u} 2) (N := Torus)
+    (I := 𝓡∂ 3) (J := torusModel) (M := productSet.{u} 2) (N := Topology.Torus)
     (by simp : Module.finrank ℝ
       (EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)) = 2)
     (by simp : Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 3)

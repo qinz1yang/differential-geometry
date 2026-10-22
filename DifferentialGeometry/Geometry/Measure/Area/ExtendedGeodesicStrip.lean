@@ -2,8 +2,6 @@ import DifferentialGeometry.Geometry.Measure.Area.GeodesicStripLipschitz
 import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Strip
 import DifferentialGeometry.Geometry.Measure.Area.ManifoldLipschitz
 
-
-
 noncomputable section
 
 open Bundle Manifold Set DifferentialGeometry Filter MeasureTheory
@@ -15,8 +13,6 @@ namespace DifferentialGeometry.Geometry
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
   [CompactSpace M] [T3Space M]
-
-
 
 def extendedGeodesicStrip (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (γ₀ γ₁ : ℝ → M) : ℂ → M :=
   geodesicStrip g γ₀ γ₁ ∘ stripClamp
@@ -33,8 +29,6 @@ theorem extendedGeodesicStrip_density_eq (g : SmoothRiemannianMetric 𝓘(ℝ, E
   apply riemannianAreaDensity_congr
   filter_upwards [stripClamp_eventually_eq_id hz] with w hw
   exact congrArg (geodesicStrip g γ₀ γ₁) hw
-
-
 
 theorem exists_extendedGeodesicStrip_lipschitz_radius [Nonempty M] [PreconnectedSpace M]
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) :
@@ -56,8 +50,6 @@ theorem exists_extendedGeodesicStrip_lipschitz_radius [Nonempty M] [Preconnected
     gcongr
     exact hC z w
   simpa only [ENNReal.coe_mul, mul_assoc] using h
-
-
 
 theorem integrable_extendedGeodesicStrip_density
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {γ₀ γ₁ : ℝ → M} {K : ℝ≥0}

@@ -2,7 +2,6 @@ import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.Regularity.IntegralCu
 import Mathlib.Geometry.Manifold.IntegralCurve.ExistUnique
 import Mathlib.Analysis.ODE.Gronwall
 
-
 namespace DifferentialGeometry.Analysis.ODE
 
 open Set Function Manifold Bundle Filter

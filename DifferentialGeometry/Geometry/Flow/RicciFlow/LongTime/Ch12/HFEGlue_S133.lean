@@ -2,32 +2,22 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HTSAssembly_S1
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.TracedFamily_S130
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HFEVol_S127
 
-/-!
-# CH12-S133, group 2: `hFEcore_of_trace_S133` (G2 glue of the hFE-core split `[FROZEN] CH12-S130`)
-
-`hFEcore_of_trace_S133 Hp hFront hshift hTrace : hcore` -- `hcore` = the `hcore` binder of `hFE_of_core_S127`, verbatim.
-The glue is `hTS_S113` without seeds: constants `r := θ'ρ/40`, `τ_G := 1600 τ₂` (so `τ_G r² = τ₂(θ'ρ)²`),
-`τ_B := 1600 (τ₁+τ₂)` (barrier depth, `τ_B r² = (τ₁+τ₂)(θ'ρ)²`), `K := 1600 K'`.  `traced_family_of_trace_S130` on the tower
-history for the centre trace `X` over `[a₀, top]` of `hTrace` (the G3 statement, frozen in DELIVERIES
-`[FROZEN] CH12-S133 hTrace`), the barrier from `hbarP_S113` + `hbar_tower_of_prefix_S106` (`hshift` = `[FROZEN v4] CH12-S130 hshift`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-  DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+  DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
+  DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
   DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
   DifferentialGeometry.Geometry.Riemannian
 open scoped Manifold ContDiff ENNReal NNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ}
 
 private theorem hFEcore_exp_lt_two_S133 {x : ℝ} (hx0 : 0 < x) (hx1 : x ≤ 1 / 4) :
     Real.exp x < 2 := by
@@ -63,7 +53,7 @@ private theorem hFEcore_inv_sq_S133 (x k : ℝ) :
   ring
 
 theorem hFEcore_of_trace_S133
-    (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
+    (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (hFront : ∀ (θ Dcap : ℝ), StandardCap.transitionEnd + 3 < Dcap → ∃ (Tf εFr : ℝ), 0 < εFr ∧
       ∀ s : RegularSlice F.observation, Tf ≤ s.time → ∀ T₀ : ℝ, Tf ≤ T₀ → T₀ ≤ s.time →
       ∀ (pp : CutoffParameters)
@@ -219,7 +209,6 @@ theorem hFEcore_of_trace_S133
                       (s.history.activeStage_mono hut))
                     (θ' * ρ / 40) (τ₂ * (θ' * ρ) ^ 2) (K * ((θ' * ρ) ^ 2)⁻¹)) := by
   intro w hw Λ hΛ θ Dcap C0 hθ hC0 hDcap
-  -- small numeral facts, proved once in the small initial context
   have hposHalf : (0 : ℝ) < 1 / 2 := by norm_num
   have hpos34 : (0 : ℝ) < 3 / 4 := by norm_num
   have hpos2 : (0 : ℝ) < 2 := by norm_num
@@ -235,7 +224,6 @@ theorem hFEcore_of_trace_S133
   clear hFront hshift hTrace
   have hte := StandardCap.transitionEnd_pos
   have hD3 : 3 < Dcap := by linarith only [hte, hDcap]
-  -- the common small depth τs
   set τs : ℝ := min τ₀ (min (c₀ * θ) (1 / 2) / (28800 * K'))
   have hτs : 0 < τs :=
     lt_min hτ₀ (div_pos (lt_min (mul_pos hc₀ hθ) hposHalf)
@@ -288,7 +276,6 @@ theorem hFEcore_of_trace_S133
     have h3 : Hp.parameters.neckRadius 0 ≤ R := le_max_left _ _
     linarith only [h0, h2, h3]
   clear hmic
-  -- constants
   set τG : ℝ := 1600 * τs with hτG
   set τB : ℝ := 1600 * (τs + τs) with hτB
   have hτGpos : 0 < τG := by rw [hτG]; exact mul_pos hpos1600 hτs
@@ -306,11 +293,9 @@ theorem hFEcore_of_trace_S133
     exact hFEcore_exp_lt_two_S133 hx0 hx1
   have hτr : τB * (θ' * ρ / 40) ^ 2 ≤ θ := by
     exact hFEcore_depth_le_S133 hτs hθ' hθ'1 hρ hRpos hρR hθ'9
-  -- the centre trace `X` over `[a₀, top]` with the Rm bound (first-exit, G3)
   obtain ⟨a₀, hat, X, ha₀, hbound⟩ := hTr' s hsTFt T₀ hTFt₀ hT₀b pp records h1 h2 h3 h4 hmr hacc₅ hord
     hlink p ρ hρ hρbF hev hnn hsec hvol hRb q hq hnc θ' hθ' hθ'T q' hq'
   clear hTr'
-  -- endpoint identification
   have hqe : restrictPoint_CX2 (sliceTowerHistory_CX2 s) (sliceTowerTime_CX2 s) (sliceTop_S8 s) q' = q :=
     eq_of_heq ((restrictPoint_heq_CX2 (sliceTowerHistory_CX2 s) (sliceTowerTime_CX2 s)
       (sliceTop_S8 s) q').trans hq')
@@ -322,16 +307,6 @@ theorem hFEcore_of_trace_S133
   let z := restrictPoint_CX2 (sliceTowerHistory_CX2 s) (sliceTowerTime_CX2 s) (sliceTop_S8 s) q'
   have hshift' := hHs s hsTH T₀ hTH₀ hT₀b pp records h1 h2 h3 h4 hmr hacc₄ hord hlink p ρ hρ hρbH hev hnn hsec
     hvol hRb z hq hnc θ' hθ' hθ'H τB hτBpos hτB9
-  -- Elaboration note (S133).  The original proof eta-expanded the `hshift` argument
-  -- of `hbarP_S113` and introduced the negated existential as a separate `have`.
-  -- Here `hshift'` is the same function obtained by applying `hHs` to the fixed
-  -- parameters, and the negated existential is passed directly to `hbarP_S113`.
-  -- This avoids two separate large type ascriptions.  The remaining arithmetic
-  -- and trace obligations are unchanged; only the presentation of the two
-  -- function arguments is factored through `hshift'`.  In particular, `z` is the
-  -- endpoint used by both the barrier theorem and the negated-existential
-  -- argument, so the same witness is shared rather than reconstructed.  The
-  -- mathematical content, the geometric witnesses and the statement are unchanged.
   have hbarP := hbarP_S113 s (T₀ := T₀) (θ := θ) (Dc := Dcap - 1) (r := θ' * ρ / 40)
     (τ := τB) (K := K') (c₀ := c₀) records
     z hT₀b hτr hr hτBpos hc₀ hτK hDc hacc₁ hFr'
@@ -347,7 +322,6 @@ theorem hFEcore_of_trace_S133
   have hbound' := seed_trace_ball_bound_of_restriction_CX2 (sliceTowerHistory_CX2 s)
     (sliceTowerTime_CX2 s) (hat := hat) X (R := 20 * (θ' * ρ / 40)) hbound
   clear hbound
-  -- restrict the trace to `[a', top]`, `a' = s.time - τs (θ'ρ)²`
   have ha₀0 := a₀.property.1
   have hdepth : 0 ≤ τs * (θ' * ρ) ^ 2 := mul_nonneg hτs.le (sq_nonneg (θ' * ρ))
   have hdepth' : 0 < τs * (θ' * ρ) ^ 2 := mul_pos hτs (pow_pos (mul_pos hθ' hρ) 2)
@@ -394,11 +368,6 @@ theorem hFEcore_of_trace_S133
     hτGpos hr hK' hexpG (traceAtOfRestriction_CX2 H cut (hat := hat) X) hbound'
     (fun i hf hl U hU => hbarT i hf hl (hevent i hf hl) U hU) ru hau' hut'
   clear hbound' hbarT hevent
-  -- The equality is consumed only by the final rewrite; infer its type from the
-  -- proof term rather than restating the large dependent point expression.  The
-  -- final traced-region proposition is exposed with `change` instead of a `key`
-  -- local definition, so the same dependent type is not stored twice; no
-  -- hypothesis, witness, bound or geometric term is changed.
   have hpt :=
     eq_of_heq ((traceAtOfRestriction_point_heq_CX2 H cut (hat := hat) X u ha₀u hut).trans
       (restrictPoint_heq_CX2 H cut u (X.point (s.history.activeStage u)
@@ -414,4 +383,4 @@ theorem hFEcore_of_trace_S133
   · rw [hτG]; ring
   · exact hFEcore_inv_sq_S133 (θ' * ρ) K'
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

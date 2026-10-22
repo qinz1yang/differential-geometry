@@ -1,41 +1,13 @@
 import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.InnerCollarHeight
 import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarHeightApproximation
 
-/-!
-# The closed inner collar cut by a level of the smoothed height is `T² × [a, 90]` (F-e, E6)
-
-Row E6 (BCP01.c, blueprint 207B:8146–8153) for a cusp embedding `e : CuspEmbedding W g K δ X`
-with `K ≥ 1`, `ζ = z ∘ e⁻¹` the collar height.
-
-* `CuspEmbedding.exists_innerCollar_height` (E6(i)): for every `ε > 0` there are a smooth `η`
-  satisfying the Z contract on `2 ≤ z ≤ 98` (as in `exists_smooth_height_C2`) and a smooth `F` on
-  `W` with `F = a` on `X`, `F = η` on `2 ≤ z ≤ 95`, regular on `{F ≤ 90}`, with
-  `∂W ∩ {F ≤ 90} ⊆ X` and `{F ≤ 90} = e {z ≤ 2 ∨ (z ≤ 98 ∧ η ≤ 90)}`.
-* `CuspEmbedding.exists_innerCollar_diffeomorph_torus_Icc` (E6): this inner collar is a compact
-  smooth manifold with boundary `X ∪ {F = 90}`, diffeomorphic as a pair to
-  `(T² × [a, 90], T² × {a})` with `F` the second coordinate (E6 kernel
-  `CuspEmbedding.exists_sublevel_diffeomorph_torus_Icc`).
-
-Construction of `F` (no smoothing of `z` is needed: every ingredient is smooth on `W`):
-`ρ`, `V` a defining function of `∂W` and an inward field with `dρ(V) = 1` near `∂W`
-(`CompactCarrier.exists_boundary_definingFunction`); `dz(V) ≥ m > 0` on a uniform collar
-`z ≤ s₀` inside that neighbourhood (`mfderiv_height_pos_of_mem`, `exists_collar_subset`);
-`ρ ≥ 2τ₂` on `s₀ ≤ z ≤ 98`, `ρ < τ₁` on `z ≤ σ`; `η` the `C²` approximation of `ζ` on
-`σ ≤ z ≤ 98` (`exists_smooth_approx_C2_on_compact`) with `|dη(V) - dz(V)| < m`;
-`F_mid = η + φ(ρ) (ρ - c - η)` (`φ = 1` below `τ₁`, `0` above `τ₂`), regular along `V` on the
-transition (`mfderiv_cutoffBlend_pos`); `F = F_mid + Θ (94 - F_mid)`, `Θ = (1 - φ(ρ)) ψ(η)` on
-`e (z < 98)`, `F = 94` elsewhere — the two pieces agree on `97.5 < z < 98`, and `e (z < 98)` is
-open including height `0` (B-5a's `CuspEmbedding.isOpen_image`, built on
-`CuspEmbedding.image_mem_nhds_of_height_zero`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Filter Bundle
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold
   DifferentialGeometry.Topology.Manifold DifferentialGeometry.Geometry.Connection
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -56,15 +28,10 @@ theorem cusp_eq_halfZero_of_height_eq_zero {p : CuspHalfSpace} (hp : p.2.val 0 =
   apply Subtype.ext
   ext i
   fin_cases i
-  simp [halfSpaceOneLift_val_zero, halfZero, halfPoint]
+  simp [halfSpaceOneLift_val_zero, halfZero, halfSpacePoint]
 
-
-/-! ### The cutoffs and the height function of the inner collar -/
-
-/-- The lower cutoff of the inner collar: `1` below `τ₁`, `0` above `τ₂`. -/
 def innerCollarCutoff (τ₁ τ₂ t : ℝ) : ℝ := Real.smoothTransition ((τ₂ - t) / (τ₂ - τ₁))
 
-/-- The upper cutoff of the inner collar: `0` below `96`, `1` above `97`. -/
 def innerCollarTopCutoff (t : ℝ) : ℝ := Real.smoothTransition (t - 96)
 
 theorem innerCollarCutoff_of_le {τ₁ τ₂ t : ℝ} (h : τ₁ < τ₂) (ht : t ≤ τ₁) :
@@ -104,12 +71,9 @@ section Generic
 
 variable {M : Type*}
 
-/-- The blend of `η` with `ρ - c` through the lower cutoff of `ρ`. -/
 def innerCollarBlend (ρ η : M → ℝ) (τ₁ τ₂ c : ℝ) (y : M) : ℝ :=
   η y + innerCollarCutoff τ₁ τ₂ (ρ y) * (ρ y - c - η y)
 
-/-- The height function of the inner collar: on `O` the blend, pushed to `94` by the upper
-cutoff; `94` off `O`. -/
 def innerCollarLevelFun (O : Set M) (ρ η : M → ℝ) (τ₁ τ₂ c : ℝ) (y : M) : ℝ :=
   open Classical in
   if y ∈ O then innerCollarBlend ρ η τ₁ τ₂ c y +
@@ -148,8 +112,6 @@ theorem innerCollarLevelFun_of_mem_of_top (hy : y ∈ O) (h0 : innerCollarCutoff
   ring
 
 end Generic
-
-/-! ### The inner collar height on a cusp collar -/
 
 section Cusp
 
@@ -271,8 +233,6 @@ theorem contMDiff_innerCollarLevelFun (hρ : ContMDiff W.model 𝓘(ℝ, ℝ) �
 
 end Cusp
 
-/-- Bounds in `g`-norms at `e p` for `η - ζ` give the Z-contract bounds in `H`-norms, with the
-constant multiplied by `1 + |δ|`. -/
 theorem CuspEmbedding.height_bounds_of_inner_bounds (e : CuspEmbedding W g K δ X)
     {η : W.Carrier → ℝ} (hη : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ η) {ε' : ℝ} (hε' : 0 < ε')
     {p : CuspHalfSpace} (hp : p ∈ cuspDomain)
@@ -360,7 +320,6 @@ theorem CuspEmbedding.height_bounds_of_inner_bounds (e : CuspEmbedding W g K δ 
           Real.sqrt (e.cusp.metric.inner p w w) := by ring
       _ = _ := by rw [hcc]
 
-/-- The analytic data of the inner collar (inputs of E6(i)). -/
 theorem CuspEmbedding.exists_innerCollar_data (e : CuspEmbedding W g K δ X) (hK : 1 ≤ K)
     {ε : ℝ} (hε : 0 < ε) :
     ∃ (ρ η : W.Carrier → ℝ) (V : (y : W.Carrier) → TangentSpace W.model y)
@@ -396,7 +355,7 @@ theorem CuspEmbedding.exists_innerCollar_data (e : CuspEmbedding W g K δ X) (hK
     (e.contMDiffOn_height.contMDiffAt
       (e.isOpen_image_cuspDomain.mem_nhds (mem_image_of_mem _ hp))).mdifferentiableAt
         one_ne_zero
-  obtain ⟨t₀⟩ := (inferInstance : Nonempty Torus)
+  obtain ⟨t₀⟩ := (inferInstance : Nonempty Topology.Torus)
   have h0dom : ((t₀, halfZero) : CuspHalfSpace) ∈ cuspDomain := by
     change (0 : ℝ) < cuspDepth
     norm_num [cuspDepth]
@@ -408,7 +367,6 @@ theorem CuspEmbedding.exists_innerCollar_data (e : CuspEmbedding W g K δ X) (hK
       change (0 : ℝ) < cuspDepth
       norm_num [cuspDepth])).mpr rfl
   have hX0 : e.toFun (t₀, halfZero) ∈ X := (Set.ext_iff.mp e.boundary_image _).mp ⟨t₀, rfl⟩
-  -- the defining function and the inward field
   obtain ⟨ρ, O, hO, hρ, hρ0, hρiff, hBO, V, hV, hρV, hVin⟩ :=
     CompactCarrier.exists_boundary_definingFunction W ⟨_, hXb _ hX0⟩
   set Gz : W.Carrier → ℝ := fun y => (show ℝ from mfderiv W.model 𝓘(ℝ, ℝ) ζ y (V y)) with hGz
@@ -424,7 +382,6 @@ theorem CuspEmbedding.exists_innerCollar_data (e : CuspEmbedding W g K δ X) (hK
     obtain ⟨t, rfl⟩ := hx
     exact mem_image_of_mem _ (by change (0 : ℝ) < cuspDepth; norm_num [cuspDepth])
   obtain ⟨s₀, hs₀, hs₀1, hs₀Ω⟩ := e.exists_collar_subset hΩ₀o hXΩ₀
-  -- a lower bound for `dz(V)` on the collar `z ≤ s₀`
   set A₀ : Set W.Carrier := e.toFun '' {p : CuspHalfSpace | 0 ≤ p.2.val 0 ∧ p.2.val 0 ≤ s₀}
     with hA₀
   have hA₀c : IsCompact A₀ := e.isCompact_image_band (by norm_num [cuspDepth]; linarith only [hs₀1])
@@ -438,14 +395,12 @@ theorem CuspEmbedding.exists_innerCollar_data (e : CuspEmbedding W g K δ X) (hK
     exact (hs₀Ω p hp.2).2.2
   have hGzm : ∀ p : CuspHalfSpace, p.2.val 0 ≤ s₀ → m ≤ Gz (e.toFun p) := fun p hp =>
     hmin ⟨p, ⟨p.2.2, hp⟩, rfl⟩
-  -- bounds for `|V|_g` and `ρ`
   obtain ⟨Cv, hCv⟩ := exists_sqrt_inner_le_of_contMDiff g hV
   have hCv0 : 0 ≤ Cv := (Real.sqrt_nonneg _).trans (hCv (e.toFun (t₀, halfZero)))
   obtain ⟨Cρ, hCρ⟩ := isCompact_univ.exists_bound_of_continuousOn hρ.continuous.continuousOn
   have hρle : ∀ y, ρ y ≤ Cρ := fun y =>
     (le_abs_self _).trans ((Real.norm_eq_abs _).symm.trans_le (hCρ y (mem_univ y)))
   set c : ℝ := Cρ + 2 with hc
-  -- `ρ` is bounded below on the band `s₀ ≤ z ≤ 98`
   have hlift : ∀ s : ℝ, 0 ≤ s → (halfSpaceOneLift s).1 0 = s := fun s hs => by
     rw [halfSpaceOneLift_val_zero, max_eq_left hs]
   set A₁ : Set W.Carrier := e.toFun '' {p : CuspHalfSpace | s₀ ≤ p.2.val 0 ∧ p.2.val 0 ≤ 98}
@@ -470,7 +425,6 @@ theorem CuspEmbedding.exists_innerCollar_data (e : CuspEmbedding W g K δ X) (hK
   set τ₁ : ℝ := mρ / 4 with hτ₁
   have hτ₁₂ : τ₁ < τ₂ := by rw [hτ₁, hτ₂]; linarith only [hmρ]
   have hτ₁0 : 0 < τ₁ := by rw [hτ₁]; positivity
-  -- a collar on which `ρ < τ₁`
   obtain ⟨σ₀, hσ₀, -, hσ₀ρ⟩ := e.exists_collar_subset (O := {y | ρ y < τ₁})
     (isOpen_lt hρ.continuous continuous_const) (fun x hx => by
       change ρ x < τ₁
@@ -481,7 +435,6 @@ theorem CuspEmbedding.exists_innerCollar_data (e : CuspEmbedding W g K δ X) (hK
   have hσs₀ : σ < s₀ := (min_le_right _ _).trans_lt (half_lt_self hs₀)
   have hσρ : ∀ p : CuspHalfSpace, p.2.val 0 ≤ σ → ρ (e.toFun p) < τ₁ := fun p hp =>
     hσ₀ρ p (hp.trans (min_le_left _ _))
-  -- the approximation parameter
   set μ : ℝ := min (min (1 / 2) ε) (m / (2 * (1 + Cv))) with hμ
   have hμ0 : 0 < μ := lt_min (lt_min (by norm_num) hε) (by positivity)
   have hδ1 : 1 ≤ 1 + |δ| := by linarith only [abs_nonneg δ]
@@ -499,7 +452,6 @@ theorem CuspEmbedding.exists_innerCollar_data (e : CuspEmbedding W g K δ X) (hK
       rw [div_mul_eq_mul_div, div_lt_iff₀ (by positivity)]
       nlinarith only [hm0, hCv0]
     exact h2.trans_lt h3
-  -- `η`: the `C²` approximation of `ζ` on `σ ≤ z ≤ 98`
   set S₁ : Set CuspHalfSpace := {p | σ / 2 < p.2.val 0 ∧ p.2.val 0 < 99} with hS₁
   have hS₁d : S₁ ⊆ cuspDomain := fun p hp => by
     change p.2.val 0 < cuspDepth
@@ -551,7 +503,6 @@ theorem CuspEmbedding.exists_innerCollar_data (e : CuspEmbedding W g K δ X) (hK
     change _ = _ + ((show ℝ from mfderiv W.model 𝓘(ℝ, ℝ) η (e.toFun p) X) -
       (show ℝ from mfderiv W.model 𝓘(ℝ, ℝ) ζ (e.toFun p) X))
     ring
-  -- `dη(V) > 0` on the transition collar
   have hηV : ∀ p : CuspHalfSpace, σ ≤ p.2.val 0 → p.2.val 0 ≤ s₀ →
       0 < (show ℝ from mfderiv W.model 𝓘(ℝ, ℝ) η (e.toFun p) (V (e.toFun p))) := by
     intro p h1 h2
@@ -564,7 +515,6 @@ theorem CuspEmbedding.exists_innerCollar_data (e : CuspEmbedding W g K δ X) (hK
     have habs := neg_abs_le (mvfderiv W.model (fun y => η y - ζ y) (e.toFun p) (V (e.toFun p)))
     change 0 < Gz (e.toFun p) + _
     linarith only [hb, hGp, hV', habs, hε'm]
-  -- `η` is regular on `σ ≤ z ≤ 98` (vertical direction)
   have hηreg : ∀ p : CuspHalfSpace, σ ≤ p.2.val 0 → p.2.val 0 ≤ 98 →
       mfderiv W.model 𝓘(ℝ, ℝ) η (e.toFun p) ≠ 0 := by
     intro p h1 h2 h0
@@ -601,9 +551,6 @@ theorem CuspEmbedding.exists_innerCollar_data (e : CuspEmbedding W g K δ X) (hK
     fun y => by rw [hc]; linarith only [hρle y], hηz, fun p hp => hρV _ (hs₀Ω p hp).1, hηV,
     hηreg, hηb⟩
 
-/-- **E6(i).** A smooth height `F` with exact level `X`, regular on the sublevel `{F ≤ 90}`,
-which is the inner collar cut by the level `η = 90` of a `C²` smoothing `η` of the height (`η`
-satisfies the Z contract on `2 ≤ z ≤ 98`). -/
 theorem CuspEmbedding.exists_innerCollar_height (e : CuspEmbedding W g K δ X) (hK : 1 ≤ K)
     {ε : ℝ} (hε : 0 < ε) :
     ∃ (η F : W.Carrier → ℝ) (a : ℝ), a < 90 ∧ ContMDiff W.model 𝓘(ℝ, ℝ) ∞ η ∧
@@ -684,7 +631,7 @@ theorem CuspEmbedding.exists_innerCollar_height (e : CuspEmbedding W g K δ X) (
     · by_contra h95
       have hη1 := (abs_lt.mp (hηz p (by linarith) h98)).1
       linarith
-  obtain ⟨t₀⟩ := (inferInstance : Nonempty Torus)
+  obtain ⟨t₀⟩ := (inferInstance : Nonempty Topology.Torus)
   have hX0 : e.toFun (t₀, halfZero) ∈ X := (Set.ext_iff.mp e.boundary_image _).mp ⟨t₀, rfl⟩
   refine ⟨η, F, -c, ?_, hη, hFs, fun p hp h2 h98 => ?_, fun x hx => ?_, fun p h2 h95 =>
     hmid p (by linarith) h95, hchar, fun x hx => ?_, ?_, fun x hx hFx => ?_⟩
@@ -704,7 +651,7 @@ theorem CuspEmbedding.exists_innerCollar_height (e : CuspEmbedding W g K δ X) (
       innerCollarBlend_of_cutoff_one (innerCollarCutoff_of_le hτ
         (hρσ _ (by rw [hzt]; exact hσ.le)).le),
       hρX _ ((Set.ext_iff.mp e.boundary_image _).mp ⟨t, rfl⟩), zero_sub]
-  · -- regularity
+  ·
     obtain ⟨p, hp95, rfl⟩ := hlow x hx
     have hxO : e.toFun p ∈ e.toFun '' {p : CuspHalfSpace | p.2.val 0 < 98} := hO p (by linarith)
     have hN : F =ᶠ[𝓝 (e.toFun p)] innerCollarBlend ρ η τ₁ τ₂ c := by
@@ -724,7 +671,7 @@ theorem CuspEmbedding.exists_innerCollar_height (e : CuspEmbedding W g K δ X) (
       · rw [innerCollarTopCutoff_of_le (le_of_lt h), mul_zero]
     intro h0
     rcases le_or_gt (p.2.val 0) σ with h | h
-    · -- near the boundary: `F` is `ρ - c`
+    ·
       have hρd : MDifferentiableAt W.model 𝓘(ℝ, ℝ) ρ (e.toFun p) :=
         (hρ _).mdifferentiableAt (by simp)
       have hloc : innerCollarBlend ρ η τ₁ τ₂ c =ᶠ[𝓝 (e.toFun p)] fun y => ρ y - c := by
@@ -741,7 +688,7 @@ theorem CuspEmbedding.exists_innerCollar_height (e : CuspEmbedding W g K δ X) (
       rw [sub_zero, h1] at h2
       norm_num at h2
     · rcases le_or_gt (p.2.val 0) s₀ with h' | h'
-      · -- the transition: the blend increases along `V`
+      ·
         have hbd : MDifferentiableAt W.model 𝓘(ℝ, ℝ) (innerCollarBlend ρ η τ₁ τ₂ c)
             (e.toFun p) :=
           ((hη _).add ((((contDiff_innerCollarCutoff τ₁ τ₂).contMDiff.comp hρ) _).mul
@@ -764,7 +711,7 @@ theorem CuspEmbedding.exists_innerCollar_height (e : CuspEmbedding W g K δ X) (
           hd.symm
         rw [hz] at hpos
         exact lt_irrefl _ hpos
-      · -- the middle: `F` is `η`
+      ·
         have hloc : innerCollarBlend ρ η τ₁ τ₂ c =ᶠ[𝓝 (e.toFun p)] η := by
           filter_upwards [(isOpen_lt continuous_const hρ.continuous).mem_nhds
             (hρs₀ p h'.le (by linarith))] with y hy
@@ -773,7 +720,7 @@ theorem CuspEmbedding.exists_innerCollar_height (e : CuspEmbedding W g K δ X) (
           (hN.trans hloc)).mfderiv
         rw [h0] at hd
         exact hηreg p h.le (by linarith) hd.symm
-  · -- a point of the level `90`, on a vertical
+  ·
     have hlift : ∀ s : ℝ, 0 ≤ s → (halfSpaceOneLift s).1 0 = s := fun s hs => by
       rw [halfSpaceOneLift_val_zero, max_eq_left hs]
     set f : ℝ → ℝ := fun s => F (e.toFun (t₀, halfSpaceOneLift s)) with hf
@@ -807,15 +754,12 @@ theorem CuspEmbedding.exists_innerCollar_height (e : CuspEmbedding W g K δ X) (
     obtain ⟨s, -, hs⟩ := intermediate_value_Icc (by norm_num : (3 : ℝ) ≤ 95) hfc
       ⟨hf3.le, hf95.le⟩
     exact ⟨_, hs⟩
-  · -- boundary points of the sublevel lie on `X`
+  ·
     obtain ⟨p, hp95, rfl⟩ := hlow x hFx
     have hp0 := (e.boundary_preimage (hdom p (by linarith))).mp hx
     rw [cusp_eq_halfZero_of_height_eq_zero hp0]
     exact (Set.ext_iff.mp e.boundary_image _).mp ⟨p.1, rfl⟩
 
-/-- **E6 (BCP01.c).** The inner collar cut by the level `90` of the smoothed height is a compact
-smooth manifold with boundary `X ∪ {F = 90}`, diffeomorphic as a pair to
-`(T² × [a, 90], T² × {a})`. -/
 theorem CuspEmbedding.exists_innerCollar_diffeomorph_torus_Icc (e : CuspEmbedding W g K δ X)
     (hK : 1 ≤ K) {ε : ℝ} (hε : 0 < ε) :
     ∃ (η F : W.Carrier → ℝ) (a : ℝ) (har : a < 90), ContMDiff W.model 𝓘(ℝ, ℝ) ∞ η ∧
@@ -843,7 +787,7 @@ theorem CuspEmbedding.exists_innerCollar_diffeomorph_torus_Icc (e : CuspEmbeddin
         (∀ y : {x : W.Carrier // F x ≤ 90}, (𝓡∂ 3).IsBoundaryPoint y ↔
           (y.1 ∈ X ∨ F y.1 = 90)) ∧
         haveI : Fact (a < 90) := ⟨har⟩
-        ∃ D : Diffeomorph (torusModel.prod (𝓡∂ 1)) (𝓡∂ 3) (Torus × Icc a 90)
+        ∃ D : Diffeomorph (torusModel.prod (𝓡∂ 1)) (𝓡∂ 3) (Topology.Torus × Icc a 90)
             {x : W.Carrier // F x ≤ 90} ∞,
           (∀ p, F (D p).1 = p.2.1) ∧ ∀ p, (D p).1 ∈ X ↔ p.2.1 = a := by
   obtain ⟨η, F, a, har, hη, hF, hZ, hXa, hmid, hchar, hreg, hr, hbd⟩ :=

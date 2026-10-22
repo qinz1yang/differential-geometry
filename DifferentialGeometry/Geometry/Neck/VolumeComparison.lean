@@ -116,7 +116,6 @@ theorem volume_controlled_image_ge (d : normalizedDatum g x₀ δ k)
   rw [hscale, mul_assoc]
   exact mul_le_mul' le_rfl hb
 
-
 theorem volume_image_ge (d : normalizedDatum g x₀ δ k)
     {S : Set (bufferedCylinder δ)} (hS : MeasurableSet S) (hcontrol : S ⊆ controlledCylinder δ) :
     ENNReal.ofReal ((metricScalarAt g x₀) ^ (-3 / 2 : ℝ)) *

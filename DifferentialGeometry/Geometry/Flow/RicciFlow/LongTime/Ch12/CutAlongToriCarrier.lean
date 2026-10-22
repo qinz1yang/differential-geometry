@@ -7,15 +7,14 @@ import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
 
 set_option autoImplicit false
 noncomputable section
-open Set Function Manifold GC.Endpoint DifferentialGeometry DifferentialGeometry.Topology
+open Set Function Manifold DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry DifferentialGeometry.Topology
   DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff
 universe u
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 abbrev E3 := EuclideanSpace ℝ (Fin 3)
 
-/-- A chart of a 3-manifold around `x ∈ W` (`W` open) with image in the open half space `x₀ > 0`. -/
 theorem exists_positive_chart_C2a {N : Type*} [TopologicalSpace N] [ChartedSpace E3 N]
     [IsManifold (𝓡 3) ∞ N] {W : Set N} (hW : IsOpen W) {x : N} (hx : x ∈ W) :
     ∃ φ : PartialDiffeomorph (𝓡 3) (𝓡 3) N E3 ∞,
@@ -54,16 +53,12 @@ section Sets
 
 variable {N : Type*} [TopologicalSpace N] [ChartedSpace E3 N] (F : CollaredTorusFamily_C2a N)
 
-/-- The open tube `σ_i (T² × (-1/2, 1/2))` removed by the cut. -/
 def tubeOpen_C2a (i : Fin F.count) : Set N := F.collar i '' (univ ×ˢ Ioo (-1/2 : ℝ) (1/2))
 
-/-- The closed tube `σ_i (T² × [-1/2, 1/2])`. -/
 def tubeClosed_C2a (i : Fin F.count) : Set N := F.collar i '' (univ ×ˢ Icc (-1/2 : ℝ) (1/2))
 
-/-- The cut region `K = N ∖ ⋃ tubes`. -/
 def cutSet_C2a : Set N := (⋃ i, tubeOpen_C2a F i)ᶜ
 
-/-- The part of `K` away from the cut tori. -/
 def cutInt_C2a : Set N := (⋃ i, tubeClosed_C2a F i)ᶜ
 
 variable {F}
@@ -108,7 +103,6 @@ theorem tubeClosed_subset_target_C2a (i : Fin F.count) : tubeClosed_C2a F i ⊆ 
   rintro _ ⟨p, hp, rfl⟩
   exact (F.collar i).map_source (by rw [F.source_eq]; exact Icc_subset_collar_C2a hp)
 
-/-- A point of a collar lies in the `i`-th open tube iff `|s| < 1/2`. -/
 theorem collar_mem_tubeOpen_iff_C2a (i : Fin F.count) {p : Torus × ℝ} (hp : p ∈ signedCollarSource) :
     F.collar i p ∈ tubeOpen_C2a F i ↔ -1/2 < p.2 ∧ p.2 < 1/2 := by
   constructor
@@ -129,7 +123,6 @@ theorem collar_not_mem_tube_other_C2a {i j : Fin F.count} (hij : j ≠ i) {y : N
     exact (F.collar j).map_source (by rw [F.source_eq]; exact Ioo_subset_collar_C2a hq)
   exact (Set.disjoint_left.mp (F.disjoint hij.symm)) hy this
 
-/-- A point of the cut region outside `cutInt` is a point `σ_i(p)` with `|p.2| = 1/2`. -/
 theorem exists_boundary_param_C2a {x : N} (hx : x ∈ cutSet_C2a F) (hx' : x ∉ cutInt_C2a F) :
     ∃ (i : Fin F.count) (p : Torus × ℝ), p ∈ signedCollarSource ∧ F.collar i p = x ∧
       (p.2 = 1/2 ∨ p.2 = -1/2) := by
@@ -147,7 +140,6 @@ theorem exists_boundary_param_C2a {x : N} (hx : x ∈ cutSet_C2a F) (hx' : x ∉
   rw [collar_mem_tubeOpen_iff_C2a i (Icc_subset_collar_C2a ⟨trivial, h1, h2⟩)]
   exact ⟨lt_of_le_of_ne h1 (Ne.symm hne.2), lt_of_le_of_ne h2 hne.1⟩
 
-/-- A collar point with `1/2 ≤ |s| < 1` lies in the cut region. -/
 theorem collar_mem_cutSet_C2a (i : Fin F.count) {p : Torus × ℝ} (hp : p ∈ signedCollarSource)
     (h : 1/2 ≤ |p.2|) : F.collar i p ∈ cutSet_C2a F := by
   simp only [cutSet_C2a, mem_compl_iff, mem_iUnion, not_exists]
@@ -205,7 +197,6 @@ def coordDiffeo_C2a : Diffeomorph ((modelWithCornersSelf ℝ (E1 × E1)).prod �
     rw [← modelWithCornersSelf_prod, chartedSpaceSelf_prod]
     exact coordEquiv_C2a.symm.contDiff.contMDiff
 
-/-- The affine height diffeomorphism `s ↦ ε s - 1/2` of the line (`ε = ±1`). -/
 def heightAffine_C2a (ε : ℝ) (hε : ε = 1 ∨ ε = -1) : Diffeomorph 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ℝ ℝ ∞ where
   toFun s := ε * s - 1/2
   invFun r := ε * (r + 1/2)
@@ -220,8 +211,6 @@ variable {N : Type*} [TopologicalSpace N] [ChartedSpace E3 N] [IsManifold (𝓡 
   (F : CollaredTorusFamily_C2a N)
 
 omit [IsManifold (𝓡 3) ∞ N] in
-/-- Chart at the cut torus `σ_i(t0, ε/2)` whose first coordinate is `ε s - 1/2`, with `K`
-exactly `{x₀ ≥ 0}` inside its source. -/
 theorem exists_boundary_chart_C2a (i : Fin F.count) (ε : ℝ) (hε : ε = 1 ∨ ε = -1) (t0 : Torus) :
     ∃ φ : PartialDiffeomorph (𝓡 3) (𝓡 3) N E3 ∞,
       F.collar i (t0, ε/2) ∈ φ.source ∧
@@ -289,8 +278,6 @@ theorem exists_boundary_chart_C2a (i : Fin F.count) (ε : ℝ) (hε : ε = 1 ∨
     change ε * (ε / 2) - 1/2 = 0
     rcases hε with rfl | rfl <;> norm_num
 
-/-- Every point of the cut region has a chart in which the region is `{x₀ ≥ 0}`; the point is a
-boundary point of the region iff it lies on a cut torus. -/
 theorem exists_cut_chart_C2a [T2Space N] (x : N) (hx : x ∈ cutSet_C2a F) :
     ∃ φ : PartialDiffeomorph (𝓡 3) (𝓡 3) N E3 ∞,
       x ∈ φ.source ∧ (∀ y ∈ φ.source, y ∈ cutSet_C2a F ↔ 0 ≤ φ y 0) ∧
@@ -316,7 +303,6 @@ section Atlas
 variable {N : Type*} [TopologicalSpace N] [ChartedSpace E3 N] [IsManifold (𝓡 3) ∞ N] [T2Space N]
   (F : CollaredTorusFamily_C2a N)
 
-/-- The smooth boundary atlas of the cut region `N ∖ ⋃ tubes`. -/
 def cutAtlas_C2a : SmoothBoundaryAtlas (𝓡 3) 3 (cutSet_C2a F) where
   ambientChart x := Classical.choose (exists_cut_chart_C2a F x.1 x.2)
   mem_source x := (Classical.choose_spec (exists_cut_chart_C2a F x.1 x.2)).1
@@ -336,8 +322,6 @@ section Carrier
 
 variable {M : ConnectedClosedOrientedManifold.{u} 3} (F : CollaredTorusFamily_C2a M.Carrier)
 
-/-- **S1: the cut carrier.** `K = M ∖ ⋃ σ_i(T² × (-1/2,1/2))` as a compact oriented 3-manifold with
-boundary. -/
 def cutCarrier_C2a : CompactCarrier.{u} :=
   letI : SecondCountableTopology M.Carrier :=
     ChartedSpace.secondCountable_of_sigmaCompact (EuclideanSpace ℝ (Fin 3)) M.Carrier
@@ -349,7 +333,6 @@ def cutCarrier_C2a : CompactCarrier.{u} :=
     secondCountable := inferInstance
     orientation := (cutAtlas_C2a F).orientation M.orientation }
 
-/-- The inclusion of the cut carrier into `M`. -/
 def cutIncl_C2a : (cutCarrier_C2a F).Carrier → M.Carrier := Subtype.val
 
 theorem cutCarrier_kind_C2a : (cutCarrier_C2a F).kind = .withBoundary := rfl
@@ -373,7 +356,6 @@ theorem cutIncl_oriented_C2a (x : (cutCarrier_C2a F).Carrier) :
   ⟨(cutAtlas_C2a F).inclusionDifferentialEquiv x, rfl,
     (cutAtlas_C2a F).orientation_map_inclusion M.orientation x⟩
 
-/-- Boundary points of the cut carrier are exactly the points on the cut tori. -/
 theorem cutIncl_boundary_C2a (x : (cutCarrier_C2a F).Carrier) :
     x ∈ (cutCarrier_C2a F).model.boundary (cutCarrier_C2a F).Carrier ↔ x.1 ∉ cutInt_C2a F :=
   ((cutAtlas_C2a F).isBoundaryPoint_iff x).trans (cutAtlas_zero_iff_C2a F x)
@@ -395,4 +377,4 @@ theorem cutIncl_boundary_iff_C2a (x : (cutCarrier_C2a F).Carrier) :
 
 end Carrier
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

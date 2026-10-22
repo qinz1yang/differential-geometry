@@ -2,28 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleLevelCha
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageLocalSheet
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalSheetTopology
 
-/-!
-# O-WF G2c: the whole circle fibre is the adjusted level; no merging at the circle stage
-
-On `C : BoundaryGaf02ChainE DP …` with the BASES core sources `X₀ = C.baseSource_BBP 0` and bases
-`B₀ = C.baseSet_BBP 0` (lane S-BASES-PORT2):
-
-* `exists_active_of_source_OWF`: a source point forces an ACTIVE stage slot;
-* `norm_kappa_lt_four_of_piece_OWF` (arithmetic): a final value in a ratio piece at distance
-  `≤ R/400` from a clean value of marker `Rζ`, `ζ ≤ 1`, has `‖κ y‖ < 4ℓ`;
-* `circle_native_const_OWF`: the native map `f₀⁰` is CONSTANT on every whole adjusted level
-  `L_a = {q ∈ Y_j | κ_j(f₀ q) = a}`, `‖a‖ < 4` (connectedness `circle_level_connected_OWF` +
-  the local one-sheet `circle_localInverse_OWF` + `eqOn_of_isPreconnected_of_locInjOn_OWF`);
-* **`circle_fibre_eq_level_OWF`**: for `y ∈ B₀` in the ratio piece of chart `j`, the WHOLE fibre
-  `{q ∈ W° | q ∈ X₀, f₀ q = y}` EQUALS `L_{κ_j y}`, and it is connected
-  (`isConnected_circle_fibre_OWF`) — closed twin `gaf07_circle_whole_fibre_GAFC`, here without
-  the global CGP07 chart;
-* **`circle_later_isEmbedding_OWF`**: `Θ₀` is a topological embedding of the native base
-  `f₀⁰(X₀)` (the `hemb` clause of G11 at `st = 0`; `isEmbedding_of_proper_factor_OWF`).
-
-Register premises: `c₂ < 1/1000`, `β₂ ≤ 10⁻⁷`, `γ ≤ 1/2`, `γ + β₂ < 1/10`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -31,9 +9,9 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open scoped ENNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -49,8 +27,6 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
   connectedSpace_interior_BDRY2
 
-/-- **A ratio-piece value has `‖κ y‖ < 4ℓ`**: `y` in the ratio piece, within `R/400` of a clean
-value `z` with marker `v z = Rζ`, `ζ ≤ 1` (`‖v‖ ≤ 1`). -/
 theorem norm_kappa_lt_four_of_piece_OWF {H F : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
     [NormedAddCommGroup F] [NormedSpace ℝ F] {κ : H →L[ℝ] F} {v : H →L[ℝ] ℝ} {R ℓ ζ : ℝ}
     (hR : 0 < R) (hℓ : 0 ≤ ℓ) (hv1 : ‖v‖ ≤ 1) {y z : H} (hyz : ‖y - z‖ ≤ R / 400)
@@ -84,11 +60,9 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
   (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-/-- The native stage maps are continuous on `W`. -/
 theorem continuous_native_OWF (st : Fin 3) : Continuous (C.toChain.nativeStageMap_BIFc st) :=
   ((actualSlotsV2_BAUGD S).stageProj st).continuous.comp (C.stage_smooth_BAUGD st.succ).continuous
 
-/-- **A source point forces an active slot** (an inactive slot has an empty stage core). -/
 theorem exists_active_of_source_OWF (st : Fin 3) {p : W.Carrier}
     (hp : p ∈ C.baseSource_BBP st) :
     ∃ O : Cfs15StageOutput (gafStageDim st) Kj (Ξ st) (cw st)
@@ -113,8 +87,6 @@ theorem exists_active_of_source_OWF (st : Fin 3) {p : W.Carrier}
       exact (Set.eq_empty_iff_forall_notMem.mp hc) q hmem
 
 include C in
-/-- A point whose final circle value lies in the ratio piece of chart `j` is (the value of) a point
-of `Y_j`. -/
 theorem circle_mem_Y_of_piece_OWF (j : S.CircleIdx_BAUGD) {p : W.Carrier}
     (hp : C.toChain.stageMap 0 p ∈
       ratioPiece_BBP (S.circleKappa_BBP j) (S.circleMarker_BAUGD j) (S.rho j.1) 1) :
@@ -123,7 +95,6 @@ theorem circle_mem_Y_of_piece_OWF (j : S.CircleIdx_BAUGD) {p : W.Carrier}
   exact ⟨q, hq, hd, by linarith⟩
 
 include C in
-/-- A final circle value in the ratio piece of chart `j` has `‖κ_j y‖ < 4`. -/
 theorem circle_norm_kappa_lt_OWF (j : S.CircleIdx_BAUGD) {p : W.Carrier}
     (hp : C.toChain.stageMap 0 p ∈
       ratioPiece_BBP (S.circleKappa_BBP j) (S.circleMarker_BAUGD j) (S.rho j.1) 1) :
@@ -141,7 +112,6 @@ theorem circle_norm_kappa_lt_OWF (j : S.CircleIdx_BAUGD) {p : W.Carrier}
   rw [hE]
   linarith
 
-/-- **The native map is constant on a whole adjusted circle level** (see the module docstring). -/
 theorem circle_native_const_OWF (hc : c 2 < 1 / 1000) (hβ : β 2 ≤ 1 / 10000000)
     (hγ : γ ≤ 1 / 2) (hd : γ + β 2 < 1 / 10)
     (O : Cfs15StageOutput (gafStageDim 0) Kj (Ξ 0) (cw 0)
@@ -168,7 +138,6 @@ theorem circle_native_const_OWF (hc : c 2 < 1 / 1000) (hβ : β 2 ≤ 1 / 100000
     exact ⟨V, hV, hmem, fun w hw w' hw' heq =>
       (hl w hw).2.symm.trans ((congrArg ζ heq).trans (hl w' hw').2)⟩
 
-/-- **The whole circle fibre is the whole adjusted level** (see the module docstring). -/
 theorem circle_fibre_eq_level_OWF (hc : c 2 < 1 / 1000) (hβ : β 2 ≤ 1 / 10000000)
     (hγ : γ ≤ 1 / 2) (hd : γ + β 2 < 1 / 10) (j : S.CircleIdx_BAUGD)
     {y : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)}
@@ -208,7 +177,6 @@ theorem circle_fibre_eq_level_OWF (hc : c 2 < 1 / 1000) (hβ : β 2 ≤ 1 / 1000
     rw [hxy, ← hfp₀]
     exact hp₀.1
 
-/-- **The whole circle fibre is connected**. -/
 theorem isConnected_circle_fibre_OWF (hc : c 2 < 1 / 1000) (hβ : β 2 ≤ 1 / 10000000)
     (hγ : γ ≤ 1 / 2) (hd : γ + β 2 < 1 / 10) (j : S.CircleIdx_BAUGD)
     {y : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)}
@@ -225,7 +193,6 @@ theorem isConnected_circle_fibre_OWF (hc : c 2 < 1 / 1000) (hβ : β 2 ≤ 1 / 1
   rw [hfp₀] at ha
   exact C.circle_level_connected_OWF hc hβ hd j ha
 
-/-- **No merging at the circle stage**: `Θ₀` is a topological embedding of `f₀⁰(X₀)`. -/
 theorem circle_later_isEmbedding_OWF (hc : c 2 < 1 / 1000) (hβ : β 2 ≤ 1 / 10000000)
     (hγ : γ ≤ 1 / 2) (hd : γ + β 2 < 1 / 10) :
     Topology.IsEmbedding (fun x : C.toChain.nativeStageMap_BIFc 0 '' C.baseSource_BBP 0 =>

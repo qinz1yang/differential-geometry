@@ -3,20 +3,13 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.NearIso_S128
 
 set_option autoImplicit false
 
-/-! # CH12-S145 G2b: continuity method and `hdrift_S145`
-
-`P(s) := ∃ x, mold s x = w s ∧ d_h(q', x) ≤ 2 α_r log (t/s)` on `[r, t]`: `P(t)` (`x = q'`), open step
-(`open_step_S145`), closed step (`closed_step_S145`); `backward_induction_S145` gives `P(r)`, and
-`nearIso_S128` (up part) turns `d_h(q', x) ≤ 2 α_r log 2` into `d_r(mold r q', mold r x) < ε`.
-`hdrift_S145` is the `hdrift` binder of `hflow_S128`, verbatim. -/
-
 noncomputable section
 open Set Filter Topology DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Collapse
-open Manifold GC.LongTime GC.LongTime.Ch12 GC.LongTime.CuspP1
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Collapse
+open Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 theorem backward_induction_S145 (r t : ℝ) (hrt : r ≤ t) (S : Set ℝ) (ht : t ∈ S)
@@ -68,8 +61,7 @@ theorem ball_add_S145 (Hold : FiniteVolumeHyperbolicModel.{u}) (Rold : ℝ) {q' 
       _ = ENNReal.ofReal (Rold + 1 / 2) := (ENNReal.ofReal_add hR0.le (by norm_num)).symm
   exact lt_of_le_of_lt h1 (lt_of_lt_of_le h2 h3)
 
-
-theorem hdrift_one_S145 {P : OrientedThreeStage.{u}} {g : P.Metric} (F : GC.Interface.RawSurgery P g)
+theorem hdrift_one_S145 {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (Hold : FiniteVolumeHyperbolicModel.{u}) (start : ℝ) (hstart : 0 < start) (K : ℕ)
     (mold : ∀ t : ℝ, start ≤ t → Hold.Carrier → (postStage F.observation t).Carrier)
     (α : ℝ → ℝ) (Ω : TopologicalSpace.Opens (ℝ × Hold.Carrier))
@@ -142,7 +134,6 @@ theorem hdrift_one_S145 {P : OrientedThreeStage.{u}} {g : P.Metric} (F : GC.Inte
       _ < 1 / 2 := by linarith only [hαr14]
   have hρ0 : 0 ≤ ρ := by positivity
   have hρR := ball_add_S145 Hold Rold hq' hρ12.le
-  -- the continuity-method predicate
   let S : Set ℝ := {s | ∃ (hs : s ∈ Icc r t) (x : Hold.Carrier),
     mold s (hri.trans hs.1) x = w s (hW hs) ∧
     riemannianEDistOf Hold.metric q' x ≤ ENNReal.ofReal (2 * α r * Real.log (t / s))}
@@ -259,7 +250,7 @@ theorem hdrift_one_S145 {P : OrientedThreeStage.{u}} {g : P.Metric} (F : GC.Inte
         have := mul_le_mul hsq hρle hρ0 (by norm_num)
         linarith only [this, hεα]
 
-theorem hdrift_S145 {P : OrientedThreeStage.{u}} {g : P.Metric} (F : GC.Interface.RawSurgery P g)
+theorem hdrift_S145 {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (old : ℕ) (Hold : Fin old → FiniteVolumeHyperbolicModel.{u}) (sold : Fin old → ℝ)
     (mold : ∀ i (t : ℝ), sold i ≤ t → (Hold i).Carrier → (postStage F.observation t).Carrier)
     (Rold : Fin old → ℝ) :
@@ -300,4 +291,4 @@ theorem hdrift_S145 {P : OrientedThreeStage.{u}} {g : P.Metric} (F : GC.Interfac
   exact hdrift_one_S145 F (Hold i') (sold i') hs K (mold i') α Ω hαpos hanti hαlim hsm hemb hball hck hpat
     (Rold i') ε hε
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

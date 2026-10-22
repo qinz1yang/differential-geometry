@@ -1,16 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesChartRecord
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesCoreConsumer
 
-/-!
-# A4 / G11 (lane S-BASES-PORT2), group G3c (part 2): inhabitant and consumer of the record
-
-* `BoundaryGaf02ChainE.chartSpec_of_isEmpty_BBP`: over empty chart families the record is
-  inhabited (all sets are empty);
-* `BoundaryGaf02ChainE.exists_basesV2_of_chartSpec_BBP`: the record, the core's register premises
-  and G12's numeric premises assemble `BoundaryGaf02BasesV2 C.toChain` (core `basesCore_BBP`,
-  split `laterSplit_basesCore_BBP`, parent `edgeParent_of_basesCore_BBP`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -18,10 +8,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Analysis
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open scoped ENNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -52,7 +42,6 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
   (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
 include C in
-/-- **Inhabitant of the record**: over empty chart families (hence empty bases) it holds. -/
 theorem chartSpec_of_isEmpty_BBP [IsEmpty S.CircleIdx_BAUGD] [IsEmpty S.EdgeIdx_BAUGD]
     [IsEmpty S.SlimIdx_BAUGD] :
     ∃ (σc : S.CircleIdx_BAUGD → ℝ² →
@@ -111,8 +100,6 @@ theorem chartSpec_of_isEmpty_BBP [IsEmpty S.CircleIdx_BAUGD] [IsEmpty S.EdgeIdx_
       edgeParent_sub := (le_of_eq hU).trans (Set.empty_subset _) }
 
 include C in
-/-- **Consumer (the A4 assembly of the BASES exit)**: the record, the core's register premises and
-G12's numeric premises give `BoundaryGaf02BasesV2 C.toChain`. -/
 theorem exists_basesV2_of_chartSpec_BBP (hβ2 : β 2 ≤ 1 / 10000000) (hγ : γ ≤ 1 / 2)
     (hσ : σc ≤ 1 / 4) (hb : b ≤ 1 / (1000 * Δ)) (hc : c 2 < 1 / 100000)
     (hC : 100 * (bder + 1) * (1 + bcut + cw 0 / Sg 0) * Λ * Δ < 1 / 1000000)

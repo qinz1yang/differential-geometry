@@ -15,7 +15,6 @@ variable {H M X : Type*} [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace
   mem_chart_source x := by simp
   chart_mem_atlas x := ⟨chartAt H (h x), chart_mem_atlas H (h x), rfl⟩
 
-
 @[simp] theorem chartAt_pullback (h : X ≃ₜ M) (x : X) :
     let _ := pullbackChartedSpace (H := H) h
     chartAt H x = h.toOpenPartialHomeomorph.trans (chartAt H (h x)) := rfl
@@ -43,13 +42,11 @@ instance instHasGroupoidPullback (h : X ≃ₜ M) (G : StructureGroupoid H) [Has
 variable {𝕜 E : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   {I : ModelWithCorners 𝕜 E H} {n : ℕ∞ω} [IsManifold I n M]
 
-
 instance instIsManifoldPullback (h : X ≃ₜ M) :
     let _ := pullbackChartedSpace (H := H) h
     IsManifold I n X := by
   let _ := pullbackChartedSpace (H := H) h
   exact IsManifold.mk' I n X
-
 
 theorem contMDiff_pullback (h : X ≃ₜ M) :
     let _ := pullbackChartedSpace (H := H) h
@@ -64,7 +61,6 @@ theorem contMDiff_pullback (h : X ≃ₜ M) :
     simp [extChartAt, OpenPartialHomeomorph.extend, Function.comp_def]
   · ext z
     simp [extChartAt, OpenPartialHomeomorph.extend, Function.comp_def]
-
 
 theorem contMDiff_symm_pullback (h : X ≃ₜ M) :
     let _ := pullbackChartedSpace (H := H) h

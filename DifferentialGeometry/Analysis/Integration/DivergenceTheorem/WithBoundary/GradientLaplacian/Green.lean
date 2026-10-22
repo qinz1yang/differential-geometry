@@ -8,7 +8,6 @@ import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Properties
 import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import DifferentialGeometry.Geometry.Operator.Gradient.Basic
 
-
 noncomputable section
 
 open Bundle Manifold Set MeasureTheory

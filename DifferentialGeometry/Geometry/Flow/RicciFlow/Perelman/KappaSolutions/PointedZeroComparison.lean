@@ -2,11 +2,10 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Poin
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PointedUniformMetricTime
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornGeometry
 
-
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Filter Set DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
@@ -22,7 +21,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 private local instance zeroComparisonC1 : IsManifold I 1 M :=
   IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide)
-
 
 theorem metric_error_norm_le_of_quadratic_control
     (g h : SmoothRiemannianMetric I M) (x : M) {δ : ℝ} (hδ : 0 ≤ δ)
@@ -64,7 +62,7 @@ end Quadratic
 section Pointed
 
 open CanonicalNeighborhood CanonicalNeighborhood.FiniteHorn
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -77,7 +75,6 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 private local instance zeroComparisonFlowC1 {D : RealTimeInterval}
     (F : PointedFlowData.{u, 0, 0} (I := I3) D) : IsManifold I3 1 F.M :=
   IsManifold.of_le (I := I3) (M := F.M) (n := ∞) (by decide)
-
 
 theorem eventually_pointed_zero_order_comparison
     {X : PointedFlowSeq.{u, 0, 0} (I := I3)}
@@ -183,4 +180,4 @@ theorem eventually_pointed_zero_order_comparison
 
 end Pointed
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

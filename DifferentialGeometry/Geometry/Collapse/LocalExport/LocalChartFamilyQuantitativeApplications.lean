@@ -1,16 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyQuantitativeProducer
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyApplications
 
-/-!
-# Consumers of `LocalChartFamilyQ`: the cutoff formulas at physical scale
-
-* `LocalChartFamilyQ.slim_cutoff_apply`: the slim cutoff at a centre `j` is
-  `φ(η_j/(10⁵Δ))` on the PHYSICAL ball `B(j, 10⁶Δρ(j))` and zero outside it
-  (`φ = slimCutoffProfile_LC87`, `η_j = SlimCentre.coord`).
-* `LocalChartFamilyQ.circle_cutoff_apply`: the circle cutoff at `j` is `ψ_{8,9}(η_j)` on the physical
-  ball `B(j, 200ρ(j))` and zero outside it (`ψ_{8,9} = circleCutoffBump_LC87`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -18,7 +8,7 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -39,7 +29,6 @@ variable {X : Type u} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax : ℝ}
 
-/-- **The slim cutoff formula at physical scale.** -/
 theorem slim_cutoff_apply
     (L : LocalChartFamilyQ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax)
     {j : X} (hj : j ∈ L.slim.centres) (x : X) :
@@ -61,7 +50,6 @@ theorem slim_cutoff_apply
   · have hx' : ¬ dist x j < 10 ^ 6 * Δ * ρ j := fun h => hx (hmem.mp h)
     simp only [Set.mem_ofPred_eq, hx, hx', ↓reduceIte]
 
-/-- **The circle cutoff formula at physical scale.** -/
 theorem circle_cutoff_apply
     (L : LocalChartFamilyQ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax)
     {j : X} (hj : j ∈ L.circle.centres) (x : X) :

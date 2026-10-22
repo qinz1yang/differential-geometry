@@ -7,11 +7,11 @@ noncomputable section
 open Filter Set
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {N M : Type*} [TopologicalSpace N] [ChartedSpace ThreeSpace N]
   [IsManifold I3 ∞ N] [T2Space N] [SigmaCompactSpace N]
@@ -104,7 +104,6 @@ private theorem nonempty_metricComparisonOn_glue
     · exact C₁.close p q hpq t ⟨ht.1, htc.trans hcs.le⟩ y hy
     · exact C₂.close p q hpq t ⟨(hac.trans (lt_of_not_ge htc)).le, ht.2⟩ y hy
 
-
 private theorem nonempty_metricComparisonOn_congr_reference
     {h h' : ℝ → SmoothRiemannianMetric I3 N}
     {g : ℝ → SmoothRiemannianMetric I3 M} {F : N → M}
@@ -146,8 +145,6 @@ private theorem nonempty_metricComparisonOn_congr_reference
   · intro a b hab s hs y hy
     rw [hj b s hs, heq hs]
     exact C.close a b hab s hs y hy
-
-
 
 universe u
 
@@ -303,7 +300,6 @@ private theorem backwardExtension_of_overlapping_flow
       exact hTnonneg t ⟨ht.1, htc.trans hcs.le⟩
     · rw [hgB ⟨(hac.trans (lt_of_not_ge htc)).le, ht.2⟩]
       exact B.nonnegative t ⟨(hac.trans (lt_of_not_ge htc)).le, ht.2⟩
-
 
 theorem exists_backwardExtension_before_left_endpoint_of_model_curvature_bound
     {kappa sigma : ℝ} {Phi : ℝ → ℝ}
@@ -506,7 +502,7 @@ theorem exists_backwardExtension_before_time_of_uniform_scalar_bound
   have hlow := hlower d hd
   linarith
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 end
 
@@ -515,10 +511,10 @@ noncomputable section
 open Filter Set
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -665,6 +661,6 @@ theorem exists_cofinal_backwardExtensions_of_scalar_bounds
   intro n t ht
   exact (seq n).2.2.choose_spec.2.2 t ht
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 end

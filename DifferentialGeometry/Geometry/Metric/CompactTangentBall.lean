@@ -1,8 +1,6 @@
 import DifferentialGeometry.Geometry.Metric.TangentScaling
 import DifferentialGeometry.Geometry.Metric.QuadraticBounds.Unit
 
-
-
 noncomputable section
 
 open Bundle Manifold Set DifferentialGeometry
@@ -16,7 +14,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [CompactSpace M] [T2Space M]
 
 set_option backward.isDefEq.respectTransparency false in
-
 
 theorem isCompact_metric_tangent_closedBall (g : SmoothRiemannianMetric I M) (R : ℝ) :
     IsCompact {p : TangentBundle I M | Real.sqrt (g.inner p.proj p.2 p.2) ≤ R} := by

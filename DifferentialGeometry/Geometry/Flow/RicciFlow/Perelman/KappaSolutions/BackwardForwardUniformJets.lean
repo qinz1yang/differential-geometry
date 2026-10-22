@@ -1,13 +1,11 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.BackwardForwardNeck
 
-
 set_option autoImplicit false
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Filter Set
 open scoped _root_.Topology
-
 
 theorem backwardForward_time_error_le (a s : ℝ) (hs : s ∈ Icc (-1 : ℝ) 0) :
     |(1 - s / a) - (1 - s)| ≤ |a⁻¹ - 1| := by
@@ -19,12 +17,10 @@ theorem backwardForward_time_error_le (a s : ℝ) (hs : s ∈ Icc (-1 : ℝ) 0) 
   exact (mul_le_mul_of_nonneg_right hsabs (abs_nonneg (a⁻¹ - 1))).trans_eq
     (one_mul _)
 
-
 theorem backwardForward_jet_coefficient_tendsto
     {a : ℕ → ℝ} (ha : Tendsto a atTop (𝓝 (1 : ℝ))) (q : ℕ) :
     Tendsto (fun i => a i * (-(a i)⁻¹) ^ q) atTop (𝓝 ((-1 : ℝ) ^ q)) := by
   simpa only [inv_one, one_mul] using ha.mul ((ha.inv₀ one_ne_zero).neg.pow q)
-
 
 theorem backwardForward_weighted_jet_convergence
     {α : Type*} (F : ℕ → ℝ → α → ℝ) (F₀ : ℝ → α → ℝ) (w : α → ℝ)
@@ -104,4 +100,4 @@ theorem backwardForward_weighted_jet_convergence
     _ = (epsilon / 2 + (2 * B * |(a i)⁻¹ - 1| + B * |c i - c₀|)) * w x := by ring
     _ ≤ epsilon * w x := mul_le_mul_of_nonneg_right (by linarith) (hw x)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

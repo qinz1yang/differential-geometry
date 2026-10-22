@@ -1,36 +1,19 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurvatureAtDistanceLimit
 import DifferentialGeometry.Geometry.Measure.BallComparison
 
-/-!
-# CH12-O3, group 1a: the volume leaf of the KL70.2 kernel with a LOCAL terminal volume test
-
-In the kernel `ST/BoundedCurvatureAtDistanceBoundedThreshold.lean:900` the noncollapsing hypothesis
-`TerminalNoncollapsedBefore κ ρ t` is only consumed by the two volume leaves
-(`BoundedCurvatureAtDistanceLimit.lean:32`, `BoundedCurvatureAtDistanceCone.lean:108`).  Their output
-is a lower volume bound, at the terminal time, of normalized balls centred in a normalized ball about
-the blow-up centre `x n`.
-
-Here that output is produced from a *terminal-time, spatially local* hypothesis:
-`vol B(z, b) ≥ κ b³` for every `z` with `d(x n, z) < σ n` and every `b ≤ σ n`, where
-`σ n · √Q n → ∞`.  No earlier time and no global noncollapsing are used.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter
 open DifferentialGeometry DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- One-index form: a local terminal volume test at physical scale `σ` gives the normalized volume
-lower bound at every centre of the normalized closed ball of radius `r`, at normalized radius `a`,
-as soon as `r < σ √Q` and `a ≤ σ √Q`. -/
 theorem scaled_ball_volume_of_local_O3 {M : Type*} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
     (g : SmoothRiemannianMetric ThreeModel M) (x y : M) {Q σ κ r a : ℝ} (hQ : 0 < Q)
@@ -43,7 +26,6 @@ theorem scaled_ball_volume_of_local_O3 {M : Type*} [TopologicalSpace M]
       riemannianVolumeMeasure ThreeModel M (scaleMetric Q hQ g)
         (riemannianBallOf (scaleMetric Q hQ g) y a) := by
   have hsq : 0 < Real.sqrt Q := Real.sqrt_pos.mpr hQ
-  -- the physical distance from `x` to `y`
   have hyd : riemannianEDistOf g x y < ENNReal.ofReal σ := by
     have hy' : riemannianEDistOf (scaleMetric Q hQ g) x y ≤ ENNReal.ofReal r := hy
     rw [DifferentialGeometry.edistOf_scale] at hy'
@@ -71,9 +53,6 @@ theorem scaled_ball_volume_of_local_O3 {M : Type*} [TopologicalSpace M]
     exact bot_le
   · simpa only [ENNReal.ofReal_mul hκ.le, ENNReal.ofReal_pow ha.le] using hscaled
 
-/-- Sequence form, in exactly the shape of the `hvol` input of
-`ObservedHistory.exists_terminal_pointed_convergence_of_buffered_backward_traces`
-(`TracedTerminalCompactness.lean:170`), without its `R < rho` restriction. -/
 theorem normalized_inner_ball_volume_local_O3 {M : ℕ → Type u} [∀ n, TopologicalSpace (M n)]
     [∀ n, ChartedSpace ThreeSpace (M n)] [∀ n, IsManifold ThreeModel ∞ (M n)]
     [∀ n, T2Space (M n)] [∀ n, SigmaCompactSpace (M n)]
@@ -109,4 +88,4 @@ theorem normalized_inner_ball_volume_local_O3 {M : ℕ → Type u} [∀ n, Topol
   exact scaled_ball_volume_of_local_O3 (g n) (x n) y (zero_lt_one.trans_le (hQ n)) ha
     (hrR.trans hn) (by linarith) hy hlocn
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

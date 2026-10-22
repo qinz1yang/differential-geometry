@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapRadial
 import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapHeight
 import DifferentialGeometry.Geometry.Metric.Approximation.PlaneReferenceChart
 import DifferentialGeometry.Geometry.Metric.Scaling.RescaleComposition
+
 set_option autoImplicit false
 noncomputable section
 open Bundle Set Function Manifold Metric
@@ -22,7 +23,7 @@ attribute [local instance] capExampleSigma capExampleMetricSpace capExampleEDist
   capExampleRiemannian capExampleContinuous capExampleComplete capExampleProper capExampleDimension
   capSurfaceSigma capSurfaceMetricSpace capSurfaceEDist capSurfaceDist
   capSurfaceUniform capSurfaceEMetric capSurfacePseudo
-open DifferentialGeometry.PDE.RicciFlow.StandardCap
+open DifferentialGeometry.RicciFlow.StandardCap
 namespace DifferentialGeometry.Geometry.Collapse.EdgeCapPlane
 
 def physicalRadius (z : E2) : ℝ := capExampleEpsilon * ‖z‖
@@ -74,7 +75,6 @@ theorem physicalPlane_nonexpanding (x y : E3) :
       sq_abs (physicalRadius a.2 - physicalRadius b.2)]
   linarith
 
-
 theorem physicalRadius_ray (θ : AddCircle (1 : ℝ)) (r : ℝ) (hr : 0 ≤ r) :
     physicalRadius (capRayPoint θ r) = r := by
   rw [physicalRadius, capRayPoint_norm θ r hr]
@@ -93,7 +93,6 @@ theorem planeRay_distance (θ : AddCircle (1 : ℝ)) (a b : ℝ × ℝ)
   rw [planeRay, planeRay, physical_distance_formula,
     capRayPoint_distance θ a.2 b.2 ha hb, realPlane_distance, sq_abs]
 
-
 theorem planeRay_fibre_distance (θ η : AddCircle (1 : ℝ)) (a : ℝ × ℝ)
     (hend : transitionEnd ≤ capExampleEpsilon⁻¹ * a.2) :
     dist (planeRay θ a) (planeRay η a) ≤ 1 / 10000 := by
@@ -111,7 +110,6 @@ theorem planeRay_distance_upper (θ η : AddCircle (1 : ℝ)) (a b : ℝ × ℝ)
   have h := dist_triangle (planeRay θ a) (planeRay θ b) (planeRay η b)
   rw [planeRay_distance θ a b ha hb] at h
   exact h.trans (add_le_add le_rfl (planeRay_fibre_distance θ η b hend))
-
 
 theorem physical_positive_ray (x : E3)
     (hx : (capProductCoordinates.symm x).2 ≠ 0) :
@@ -135,7 +133,6 @@ theorem physicalPlane_distortion_rays (θ η : AddCircle (1 : ℝ)) (a b : ℝ �
   rw [abs_of_nonpos (sub_nonpos.mpr hl)]
   linarith
 
-
 theorem physicalPlane_ball_cover_ray (θ : AddCircle (1 : ℝ)) (a : ℝ × ℝ)
     (ha : 0 ≤ a.2) (R : ℝ) (y : WithLp 2 (ℝ × ℝ))
     (hy : 0 ≤ (WithLp.ofLp y).2)
@@ -145,7 +142,6 @@ theorem physicalPlane_ball_cover_ray (θ : AddCircle (1 : ℝ)) (a : ℝ × ℝ)
   · rw [Metric.mem_ball, planeRay_distance θ (WithLp.ofLp y) a hy ha]
     simpa only [WithLp.toLp_ofLp, physicalPlane_ray θ a ha] using hball
   · rw [physicalPlane_ray θ (WithLp.ofLp y) hy, WithLp.toLp_ofLp]
-
 
 theorem physicalPlane_ball_cover (θ : AddCircle (1 : ℝ)) (a : ℝ × ℝ)
     (ha : 0 ≤ a.2) (R : ℝ) (hR : R ≤ a.2) (y : WithLp 2 (ℝ × ℝ))
@@ -159,7 +155,6 @@ theorem physicalPlane_ball_cover (θ : AddCircle (1 : ℝ)) (a : ℝ × ℝ)
     linarith
   exact physicalPlane_ball_cover_ray θ a ha R y hy
     (by simpa only [physicalPlane_ray θ a ha] using hball)
-
 
 theorem physicalPlane_distortion (x y : E3)
     (hx : (capProductCoordinates.symm x).2 ≠ 0)
@@ -176,7 +171,6 @@ theorem physicalPlane_distortion (x y : E3)
   rw [hr] at hend
   rw [hxa, hyb]
   exact physicalPlane_distortion_rays θ η a b ha.le hb.le hend
-
 
 def axisRadius (x : E3) : ℝ := physicalRadius (capProductCoordinates.symm x).2
 
@@ -213,7 +207,6 @@ theorem physicalPlane_ball_distortion (x : E3) (R : ℝ)
   apply (le_inv_mul_iff₀ capExampleEpsilon_pos).mpr
   exact hzb.le
 
-
 def centredPlane (x y : E3) : WithLp 2 (ℝ × ℝ) := physicalPlane y - physicalPlane x
 
 theorem centredPlane_ball_cover (x : E3) (R : ℝ) (hR : 0 < R)
@@ -232,10 +225,9 @@ theorem centredPlane_ball_cover (x : E3) (R : ℝ) (hR : 0 < R)
   refine ⟨z, hxa ▸ hz, ?_⟩
   rw [centredPlane, he, add_sub_cancel_left]
 
-
 noncomputable def actualPlaneKL (x : E3)
     (hx : 100 + capExampleEpsilon * transitionEnd < axisRadius x) :
-    GC.MetricGeometry.KleinerLottApprox x (0 : WithLp 2 (ℝ × ℝ)) (1 / 100) := by
+    DifferentialGeometry.MetricGeometry.KleinerLottApprox x (0 : WithLp 2 (ℝ × ℝ)) (1 / 100) := by
   refine ⟨by norm_num, by norm_num, centredPlane x, ?_, ?_, ?_⟩
   · exact sub_self _
   · intro y hy z hz
@@ -262,26 +254,25 @@ noncomputable def actualPlaneKL (x : E3)
     rw [Metric.infDist_zero_of_mem hm]
     norm_num
 
-
 theorem planeComparison_local (p x y : E3) (Δ : ℝ) (hΔ : 1 ≤ Δ)
     (hx : x ∈ Metric.ball p (100 * Δ)) (hy : y ∈ Metric.ball x 100) :
-    GC.MetricGeometry.planeComparisonMap physicalPlane p x Δ 1 y = centredPlane x y := by
+    DifferentialGeometry.MetricGeometry.planeComparisonMap physicalPlane p x Δ 1 y = centredPlane x y := by
   have hm : y ∈ Metric.ball p (200 * Δ) := by
     have ht := dist_triangle y x p
     change dist x p < 100 * Δ at hx
     change dist y x < 100 at hy
     change dist y p < 200 * Δ
     linarith
-  rw [GC.MetricGeometry.planeComparisonMap_of_mem hm, inv_one, one_smul]
+  rw [DifferentialGeometry.MetricGeometry.planeComparisonMap_of_mem hm, inv_one, one_smul]
   rfl
 
 noncomputable def actualPlaneComparisonKL (p x : E3) (Δ : ℝ) (hΔ : 1 ≤ Δ)
     (hxball : x ∈ Metric.ball p (100 * Δ))
     (hx : 100 + capExampleEpsilon * transitionEnd < axisRadius x) :
-    GC.MetricGeometry.KleinerLottApprox x (0 : WithLp 2 (ℝ × ℝ)) (1 / 100) := by
+    DifferentialGeometry.MetricGeometry.KleinerLottApprox x (0 : WithLp 2 (ℝ × ℝ)) (1 / 100) := by
   let K := actualPlaneKL x hx
   refine ⟨by norm_num, by norm_num,
-    GC.MetricGeometry.planeComparisonMap physicalPlane p x Δ 1, ?_, ?_, ?_⟩
+    DifferentialGeometry.MetricGeometry.planeComparisonMap physicalPlane p x Δ 1, ?_, ?_, ?_⟩
   · rw [planeComparison_local p x x Δ hΔ hxball (by simp)]
     exact K.basepoint
   · intro y hy z hz
@@ -299,7 +290,7 @@ noncomputable def actualPlaneComparisonKL (p x : E3) (Δ : ℝ) (hΔ : 1 ≤ Δ)
       norm_num at hv
       linarith
     obtain ⟨z, hz, he⟩ := centredPlane_ball_cover x 100 (by norm_num) hrad v hv'
-    have hm : v ∈ (GC.MetricGeometry.planeComparisonMap physicalPlane p x Δ 1) ''
+    have hm : v ∈ (DifferentialGeometry.MetricGeometry.planeComparisonMap physicalPlane p x Δ 1) ''
         Metric.ball x (1 / 100 : ℝ)⁻¹ := by
       refine ⟨z, ?_, ?_⟩
       · norm_num
@@ -308,7 +299,6 @@ noncomputable def actualPlaneComparisonKL (p x : E3) (Δ : ℝ) (hΔ : 1 ≤ Δ)
         exact he
     rw [Metric.infDist_zero_of_mem hm]
     norm_num
-
 
 theorem axisRadius_infDist (x : E3) : axisRadius x = Metric.infDist x capThreeAxis := by
   exact (capExample_axis_infDist x).symm
@@ -329,15 +319,14 @@ theorem internal_collar_margin (x : E3) (hx : capExampleDelta / 10 ≤ capExampl
 noncomputable def capCollarPlaneKL (p x : E3)
     (hxball : x ∈ Metric.ball p (100 * capExampleDelta))
     (hx : capExampleDelta / 10 ≤ capExampleF x) :
-    GC.MetricGeometry.KleinerLottApprox x (0 : WithLp 2 (ℝ × ℝ)) (1 / 100) :=
+    DifferentialGeometry.MetricGeometry.KleinerLottApprox x (0 : WithLp 2 (ℝ × ℝ)) (1 / 100) :=
   actualPlaneComparisonKL p x capExampleDelta
     (by linarith [capExampleDelta_large]) hxball (internal_collar_margin x hx)
-
 
 noncomputable def capCollarPlaneKL_native (p x : E3)
     (hxball : x ∈ Metric.ball p (100 * capExampleDelta))
     (hx : capExampleDelta / 10 ≤ capExampleF x) :
-    @GC.MetricGeometry.KleinerLottApprox E3 (WithLp 2 (ℝ × ℝ))
+    @DifferentialGeometry.MetricGeometry.KleinerLottApprox E3 (WithLp 2 (ℝ × ℝ))
       (capExampleMetricSpace.rescale (1 : ℝ)⁻¹ (by norm_num)) inferInstance
       x (WithLp.toLp 2 ((0 : ℝ), (0 : ℝ))) (1 / 100) := by
   have hm : capExampleMetricSpace.rescale (1 : ℝ)⁻¹ (by norm_num) =
@@ -346,23 +335,21 @@ noncomputable def capCollarPlaneKL_native (p x : E3)
   rw [hm]
   exact capCollarPlaneKL p x hxball hx
 
-
 theorem exists_capCollarPlaneKL_native (p x : E3)
     (hxball : x ∈ Metric.ball p (100 * capExampleDelta))
     (hx : capExampleDelta / 10 ≤ capExampleF x) :
-    ∃ Φ : @GC.MetricGeometry.KleinerLottApprox E3 (WithLp 2 (ℝ × ℝ))
+    ∃ Φ : @DifferentialGeometry.MetricGeometry.KleinerLottApprox E3 (WithLp 2 (ℝ × ℝ))
       (capExampleMetricSpace.rescale (1 : ℝ)⁻¹ (by norm_num)) inferInstance
       x (WithLp.toLp 2 ((0 : ℝ), (0 : ℝ))) (1 / 100),
-    ∀ y : E3, @GC.MetricGeometry.KleinerLottApprox.toFun E3 (WithLp 2 (ℝ × ℝ))
+    ∀ y : E3, @DifferentialGeometry.MetricGeometry.KleinerLottApprox.toFun E3 (WithLp 2 (ℝ × ℝ))
       (capExampleMetricSpace.rescale (1 : ℝ)⁻¹ (by norm_num)) inferInstance
       x (WithLp.toLp 2 ((0 : ℝ), (0 : ℝ))) (1 / 100) Φ y =
-      GC.MetricGeometry.planeComparisonMap physicalPlane p x capExampleDelta 1 y := by
+      DifferentialGeometry.MetricGeometry.planeComparisonMap physicalPlane p x capExampleDelta 1 y := by
   have hm : capExampleMetricSpace.rescale (1 : ℝ)⁻¹ (by norm_num) =
       capExampleMetricSpace := by
     simpa using MetricSpace.rescale_one capExampleMetricSpace
   rw [hm]
   exact ⟨capCollarPlaneKL p x hxball hx, fun _ => rfl⟩
-
 
 theorem capF_ray (θ : AddCircle (1 : ℝ)) (a : ℝ × ℝ)
     (ha : 0 ≤ a.2) (hend : 9 * capExampleEpsilon ≤ a.2) :
@@ -382,7 +369,7 @@ theorem realCollarPoint_height : capExampleF realCollarPoint = capExampleDelta /
     (by linarith [capExampleDelta_height_error])
 
 theorem realCollarPoint_nativeKL :
-    Nonempty (@GC.MetricGeometry.KleinerLottApprox E3 (WithLp 2 (ℝ × ℝ))
+    Nonempty (@DifferentialGeometry.MetricGeometry.KleinerLottApprox E3 (WithLp 2 (ℝ × ℝ))
       (capExampleMetricSpace.rescale (1 : ℝ)⁻¹ (by norm_num)) inferInstance
       realCollarPoint (WithLp.toLp 2 ((0 : ℝ), (0 : ℝ))) (1 / 100)) := by
   have hd : 0 < capExampleDelta := by linarith [capExampleDelta_large]

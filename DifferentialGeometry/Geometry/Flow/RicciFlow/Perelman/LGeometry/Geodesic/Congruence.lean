@@ -3,7 +3,7 @@ import DifferentialGeometry.Geometry.Exponential.Variation.Jacobi
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle Filter Set
 open scoped ContDiff Manifold _root_.Topology
@@ -51,14 +51,13 @@ theorem IsLRegularizedGeodesicOn.congr_of_eventuallyEq
   · exact h.2.2.1.congr_of_eventuallyEq hrep
   · rw [hacc, h.2.2.2, heq.eq_of_nhds, hvel.self_of_nhds]
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end
 
-
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Set Bundle
 open DifferentialGeometry.Geometry.Curvature
@@ -122,4 +121,4 @@ theorem mem_lRegularizedDomain_and_curve_eq_of_metric_eqOn
   exact (lRegularizedCurve_eqOn S₂ hS₂ T hKI hKIconn h0KI hβ hsKI).trans
     (lRegularizedCurve_of_mem hs).symm
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

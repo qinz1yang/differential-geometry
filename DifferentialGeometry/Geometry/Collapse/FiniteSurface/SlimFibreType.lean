@@ -1,17 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimFibreGraphApplications
 
-/-!
-# LFR20 step 4 on an exact splitting: the zero fibre is homeomorphic to the factor
-
-`nonempty_homeomorph_zeroLevel_of_splitting`: let `N` be a complete finite-order Riemannian manifold
-with an exact splitting `Φ : N ≃ᵢ ℓ²(ℝ × W)`, `W` compact, and LFR18's vertical field `V`. Let
-`J : N → X` (the comparison embedding `j_i`) be continuous and injective on the cylinder
-`C = {|t| ≤ b}`, and `η : X → ℝ` continuous with, on `C`: `η ∘ J` differentiable,
-`d(η ∘ J)(V) > 0` (LFR20.1), `|η ∘ J - t| < c ≤ b`. If the cylinder's interior zeros lie in `S` and
-every zero of `η` in `S` is `J` of a cylinder point (LFR20.2 + LFR14's coverage), then
-`{y ∈ S | η y = 0}` is homeomorphic to the zero factor `{x ∈ N | t(x) = 0}`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -34,7 +22,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 omit [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   [I.Boundaryless] [IsManifold I ∞ N] [RiemannianBundle (fun x : N => TangentSpace I x)]
   [IsRiemannianManifold I N] [CompleteSpace N] in
-/-- The zero factor of an exact splitting with compact factor is compact. -/
 theorem isCompact_splitting_zeroFactor [CompactSpace W] (Φ : N ≃ᵢ WithLp 2 (ℝ × W)) :
     IsCompact {x : N | (Φ x).fst = 0} := by
   have hc : Continuous fun w : W => Φ.symm (toLp 2 ((0 : ℝ), w)) :=
@@ -56,8 +43,6 @@ theorem isCompact_splitting_zeroFactor [CompactSpace W] (Φ : N ≃ᵢ WithLp 2 
   rw [heq]
   exact isCompact_range hc
 
-/-- **LFR20 step 4 on an exact splitting.** The zero level of `η` in `S` is homeomorphic to the
-zero factor of `N`. -/
 theorem nonempty_homeomorph_zeroLevel_of_splitting [CompactSpace W]
     (G : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : N → Type _))
     (hr : 2 ≤ r)

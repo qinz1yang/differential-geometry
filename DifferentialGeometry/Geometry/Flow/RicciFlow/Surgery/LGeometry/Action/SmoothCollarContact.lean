@@ -4,11 +4,11 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 open Set Filter _root_.MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman
 open scoped _root_.Manifold ContDiff _root_.Topology BigOperators Interval
 
 universe u
@@ -38,9 +38,6 @@ private theorem weighted_integral_eq_stage_of_eqOn
       2 * r ^ 2 * metricScalarAt (H.stageMetric j (T - r ^ 2)) (gamma r))
   rw [hmetric r hr, hvel, hev.self_of_nhds]
 
-/-- The original action partitions into a genuine prefix, ordinary pieces,
-collar pieces, and the past tail. The prefix is retained without a zero-length
-hypothesis. -/
 private theorem sum_stage_action_eq_prefix_add_collar_action
     (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
     {T v : ℝ} (hv : 0 ≤ v)
@@ -134,10 +131,6 @@ private theorem sum_stage_action_eq_prefix_add_collar_action
       rw [ho, hn]
       exact (hseam i).symm
 
-/-- The central ordinary, survivor, and tail curves have exactly the original
-history action, including the original prefix before the first collar cut.
-The survivor action is obtained from its actual pullback metrics and projections.
-No cost equality, minimum, or contact identity is an input. -/
 theorem smooth_collar_action_eq_sum_stage_action
     (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
     {T v : ℝ} (hv : 0 ≤ v)
@@ -257,4 +250,4 @@ theorem smooth_collar_action_eq_sum_stage_action
   exact (H.sum_stage_action_eq_prefix_add_collar_action first last hle hv hupper hpast
     lo hi gamma hbounds hInt W DS SS survivor hseam).symm
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

@@ -1,25 +1,12 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSideModelGermSmooth
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedCollarAdapter
-
-/-!
-# The capped solid tori of the split sphere (ledger item N4, proved)
-
-Lane N2f, side model, step 8. For a side `t` choose the ball chart and the cap filling `SideCap`
-(`nonempty_sideCap`). The two solid tori `germSolid` with the ports `sidePort`, the holonomy
-`sideHol`, the collar germ `η = 1/3` and the collar width `δ* = 1` form a `SideDataGerm`
-(`sideDataGerm`); the radius-three disc compression of the collar adapter turns it into
-`SideData` for every collar height `0 < δ₂ ≤ δ₀`. This proves the statement of the ledger item
-`exists_sideData` of `MoveSplitCappedSideModel` (`exists_sideData_proved`), with the same binders.
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSideModelGermSmooth
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedCollarAdapter
 
 set_option autoImplicit false
 
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-namespace GC.Seifert.ElementaryPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
 
 open SplitTube
 
@@ -60,4 +47,4 @@ theorem exists_sideData_proved (hlin : E.IsLinearSeam j)
   exact exists_sideData_of_collarGerm
     (sideDataGerm fun t => Classical.choice (E.nonempty_sideCap h hlin K t))
 
-end GC.Seifert.ElementaryPresentation
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation

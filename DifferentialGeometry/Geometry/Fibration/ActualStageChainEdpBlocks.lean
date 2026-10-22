@@ -1,46 +1,13 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageChain
 import DifferentialGeometry.Geometry.Fibration.ActualFreezeScale
 
-/-!
-# EDP02–EDP03 on the chain object: the final edge quantities against the original ones
-
-Lane C14-EDP-E. Blueprint `master207B.tex`, EDP02 (`lem:fibration-actual-edge-height-localization`,
-B:6748–6835) and EDP03 (`lem:fibration-edge-original-buffer-and-height`, B:6837–6947), the clauses
-that read the FINAL map `E` of GAF02 CORE. Everything is stated on ONE chain
-`C : Gaf02Chain P Kj Ξ Γ S eg c cw` (lane C14-GAF8b; reusable through `Gaf02ChainE.toChain`), with
-its own `E = C.E` and `s = C.scale`; no map is chosen again.
-
-Conventions. `A = u_{E'}(E)` is the scalar coordinate of the `E'` block on FC01's axis,
-`A p = proj₀ (gafHeightVector (E p))`; at `𝓔⁰` it is the original weak-edge vector
-`A⁰ = ρ z₀ t = z₀ P` (`P = edge.smoothing`, `t = P/ρ`, `z₀ = cgpEdgeMarker`).
-`u_j = proj₀ ∘ gafEdgeVector j`, `g_j = u_j(E)/R_j`, `R_j = ρ(j)`; at `𝓔⁰`, `u_j = R_j ζ_j η_j`.
-`T = A/s`. Blueprint `c₃` is the chain's `c 2` (`‖E − 𝓔⁰‖ < c₃ρ`, derivative budget `H < c₃`).
-
-* E-free block facts: `globalMap_heightAxis_EDPE` (`A⁰ = z₀P`), `globalMap_edgeAxis_EDPE`
-  (`u_j(𝓔⁰) = R_jζ_jη_j`), `edge_cutoff_eq_one_EDPE` (`ζ_j = 1` on `{|η_j| < 8Δ, t ≤ 8Δ}` in the
-  chart ball), `edgeMarker_eq_one_EDPE` (`z₀ = 1` there on `.3Δ ≤ t`), `isOpen_edgeBand_EDPE`,
-  `scale_ratio_ball_EDPE` (`|ρ/R_j − 1| ≤ 100ΔΛ`).
-* On the chain: `Gaf02Chain.accuracy_order_EDPE` (`0 < c₁ < c₂ < c₃`), `globalMap_smooth_EDPE`,
-  `final_smooth_EDPE` (`A`, `s > 0`, `T`, every `g_j` smooth on `X`), `heightAxis_value_EDPE`
-  ((AE) value: `|A − z₀P| < c₃ρ`, `A < P + c₃ρ`), `edgeAxis_value_EDPE` ((ETan) value:
-  `|g_j − η_j| < c₃ρ/R_j ≤ 5c₃/4` on the threshold-8 part), `final_derivative_EDPE` ((AE) and
-  (ETan) derivatives with ONE budget `H < c₃`; `dA⁰ = dP` on the OPEN band `.3Δ < t < 8Δ`),
-  `low_branch_EDPE` (`t ≤ 3.5Δ ⇒ T < 4Δ`, `t < .3Δ ⇒ T < .31Δ`, and the vertical set of (ED)
-  `{t ≤ .35Δ} ∪ {s > 0, T ≤ 4Δ} = {T ≤ 4Δ}` on all of `X`).
-
-Deviation: the (AE) DERIVATIVE clause is stated on the open band `.3Δ < t` (where `z₀ ≡ 1` near the
-point); at the single level `t = .3Δ` only the value clause is given. Not here (sheet
-`state-C14-EDP-E.md`): GAF05's coordinate patch and exact marker, EDP02's (ELoc) and base
-membership, CGP08's `Θ₂`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -98,7 +65,6 @@ theorem norm_proj_blockVector_le_EDPE {κ : Type*} [Fintype κ] (t : κ)
   rw [Real.norm_eq_abs] at h1
   nlinarith [norm_nonneg y, norm_nonneg (blockVectorCLM (V := fun _ : κ => ℝ²) t)]
 
-
 section
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -132,7 +98,6 @@ private theorem abs_inv_mul_sub_le_EDPE {r a b Hd q : ℝ} (hr : 0 < r)
   rw [heq, abs_mul, abs_of_pos (inv_pos.mpr hr)]
   exact (mul_le_mul_of_nonneg_left h (inv_pos.mpr hr).le).trans_eq (mul_left_comm _ _ _)
 
-
 section Family
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
@@ -141,25 +106,21 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
 
-/-- The model metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricN_EDPE
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPackets`, as a named local instance. -/
 local instance instChartedN_EDPE
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricC_EDPE
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- The `E'` block of `𝓔⁰` on FC01's axis: `A⁰ = ρ z₀ t = z₀ P`. -/
 theorem globalMap_heightAxis_EDPE
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (p : X) :
@@ -172,7 +133,6 @@ theorem globalMap_heightAxis_EDPE
   have := hρ p
   field_simp
 
-/-- The edge block of `𝓔⁰` on FC01's axis: `u_j(𝓔⁰) = R_j ζ_j η_j`. -/
 theorem globalMap_edgeAxis_EDPE
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (j : P.edge.finite_centres.toFinset) (p : X) :
@@ -182,7 +142,6 @@ theorem globalMap_edgeAxis_EDPE
   rw [(gafEdge_block_GAF2 P.toLocalChartFamily P.zero j p).1, map_smul, proj_planeAxis_EDPE,
     smul_eq_mul]
 
-/-- On the threshold-8 part of the chart ball the actual edge cutoff is one. -/
 theorem edge_cutoff_eq_one_EDPE
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΔ : 0 < Δ) {j : X} (hj : j ∈ P.edge.centres) {p : X} (hp : p ∈ ball j (100 * Δ * ρ j))
@@ -195,7 +154,6 @@ theorem edge_cutoff_eq_one_EDPE
     linarith
   rw [h0, sub_zero]
 
-/-- On the band `.3Δ ≤ t ≤ 8Δ` of the threshold-8 part of the chart ball the `E'` marker is one. -/
 theorem edgeMarker_eq_one_EDPE
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΔ : 0 < Δ) {j : X} (hj : j ∈ P.edge.centres) {p : X} (hp : p ∈ ball j (100 * Δ * ρ j))
@@ -225,7 +183,6 @@ theorem edgeMarker_eq_one_EDPE
   rw [cgpEdgeMarker, hH, one_mul]
   exact cfsRamp_eq_one (fun y hy => lc87EdgeTransition_eq_one hy) (by norm_num) hsum
 
-/-- The open bands `{p ∈ B(j, 100Δρ(j)) : |η_j| < a, a' < t < c'}` of the chart ball. -/
 theorem isOpen_edgeBand_EDPE
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     {j : X} (hj : j ∈ P.edge.centres) (a a' c' : ℝ) :
@@ -240,8 +197,6 @@ theorem isOpen_edgeBand_EDPE
   simp only [mem_ofPred_eq, mem_inter_iff, mem_preimage, mem_Ioo, abs_lt]
   tauto
 
-
-/-- The scale ratio on the chart ball: `|ρ(p)/ρ(j) − 1| ≤ 100ΔΛ`. -/
 theorem scale_ratio_ball_EDPE
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) {j p : X} (hp : p ∈ ball j (100 * Δ * ρ j)) :
@@ -267,25 +222,21 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V}
   {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-/-- The model metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricN_EDPE'
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPackets`, as a named local instance. -/
 local instance instChartedN_EDPE'
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricC_EDPE'
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- The chain's cumulative accuracies are ordered and positive: `0 < c₁ < c₂ < c₃`. -/
 theorem accuracy_order_EDPE (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
     0 < c 0 ∧ c 0 < c 1 ∧ c 1 < c 2 := by
   obtain ⟨hnum, hv₁, -, -, -, -, hv₂, -, -, -, -, hv₃, -, -⟩ := C.numbers
@@ -305,9 +256,6 @@ theorem accuracy_order_EDPE (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
     linarith
   exact ⟨h0, h1, h2⟩
 
-/-- **Smoothness of the final quantities** (EDP03: `g_i`, `T` smooth; EDP02: `s > 0`): the `E'`
-axis coordinate `A = u_{E'}(E)`, the scale `s = ℓ_ρ(E)`, the height `T = A/s` and every edge
-coordinate `g_j = u_j(E)/R_j` are smooth on all of `X`, and `s > 0`. -/
 theorem final_smooth_EDPE (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
     ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ (fun p => EuclideanSpace.proj (0 : Fin 2)
       (gafHeightVector P.toLocalChartFamily P.zero (C.E p))) ∧
@@ -329,9 +277,6 @@ theorem final_smooth_EDPE (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
   exact (((EuclideanSpace.proj (0 : Fin 2)).comp
     (gafEdgeVector P.toLocalChartFamily P.zero j)).contDiff.contMDiff.comp hE).div_const _
 
-
-/-- **(AE), value, everywhere**: `|A − z₀ P| < c₃ρ` for `A = u_{E'}(E)` (`A⁰ = z₀ P` is the
-original weak-edge vector), hence `A < P + c₃ρ`. -/
 theorem heightAxis_value_EDPE (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (p : X) :
     |EuclideanSpace.proj (0 : Fin 2) (gafHeightVector P.toLocalChartFamily P.zero (C.E p)) -
         cgpEdgeMarker P.toLocalChartFamily p * P.edge.smoothing p| < c 2 * ρ p ∧
@@ -352,8 +297,6 @@ theorem heightAxis_value_EDPE (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (p : X) :
   have := (abs_lt.mp h1).2
   linarith
 
-/-- **(ETan), value, everywhere**: `|u_j(E) − R_jζ_jη_j| < c₃ρ`; on the threshold-8 part of the
-chart ball (`ζ_j = 1`), `|g_j − η_j| < c₃ρ/R_j ≤ 5c₃/4` for `g_j = u_j(E)/R_j`. -/
 theorem edgeAxis_value_EDPE (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
     (j : P.edge.finite_centres.toFinset) (p : X) :
     |EuclideanSpace.proj (0 : Fin 2) (gafEdgeVector P.toLocalChartFamily P.zero j (C.E p)) -
@@ -398,8 +341,6 @@ theorem edgeAxis_value_EDPE (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
   have := mul_le_mul_of_nonneg_left hq1 hc2
   linarith
 
-
-/-- `𝓔⁰` is smooth (CGP01 with the packet margin, from the chain's packet hypotheses). -/
 theorem globalMap_smooth_EDPE (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
     ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) ∞
       (cgpGlobalMap P.toLocalChartFamily P.zero) := by
@@ -407,12 +348,6 @@ theorem globalMap_smooth_EDPE (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
   have hΔΛ : 100 * Δ * Λ ≤ 1 / 100 := by nlinarith [mul_nonneg (by linarith : (0 : ℝ) ≤ Δ) hΛ]
   exact cgp01_rowE P.toLocalChartFamilyE P.zero hΛ (by linarith) hμ hτ hΔΛ (by linarith)
 
-/-- **(AE) and (ETan), derivatives** (EDP03, B:6857–6860 and the proof's normalized (AE)): ONE
-budget `H < c₃` (GAF02 CORE's) with `|dA(W) − dA⁰(W)| ≤ H|W|_g` and
-`|du_j(E)(W) − du_j(𝓔⁰)(W)| ≤ H|W|_g` everywhere (`A⁰ = z₀P`, `u_j(𝓔⁰) = R_jζ_jη_j`); on the open
-band `{p ∈ B(j, 100Δρ(j)) : |η_j| < 8Δ, .3Δ < t < 8Δ}`, `|dA(W) − dP(W)| ≤ H|W|_g`; on the open
-threshold-8 part `{|η_j| < 8Δ, t < 8Δ}` of the chart ball, `|dg_j(W) − dη_j(W)| ≤ H √(R_j⁻²g(W,W))`
-for `g_j = u_j(E)/R_j`. -/
 theorem final_derivative_EDPE (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
     ∃ Hd : ℝ, Hd < c 2 ∧
       (∀ p (W : TangentSpace 𝓘(ℝ, E3) p),
@@ -508,11 +443,6 @@ theorem final_derivative_EDPE (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
     exact abs_inv_mul_sub_le_EDPE (hρ j.1) (by
       simpa only [FunLike.coe_smul, Pi.smul_apply, smul_eq_mul] using h1)
 
-
-/-- **(EZ)-free low branch** (EDP02, B:6781–6782 and B:6828–6834): `T < 4Δ` wherever
-`t ≤ 3.5Δ` (in particular on the low branch `t ≤ .35Δ`), `T < .31Δ` wherever `t < .3Δ`, and the
-vertical set of (ED) is `{t ≤ .35Δ} ∪ {s > 0, T ≤ 4Δ} = {T ≤ 4Δ}` on ALL of `X` (only `A < P + c₃ρ`,
-`|s − ρ| < c₁ρ`, `c₁ < c₃ < 10⁻⁵` and `Δ ≥ 1` are used; no base membership). -/
 theorem low_branch_EDPE (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 100000) :
     (∀ p, P.edge.smoothing p / ρ p ≤ 7 / 2 * Δ →
       EuclideanSpace.proj (0 : Fin 2) (gafHeightVector P.toLocalChartFamily P.zero (C.E p)) /

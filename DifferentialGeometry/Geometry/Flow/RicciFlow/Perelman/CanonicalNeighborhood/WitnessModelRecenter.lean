@@ -1,19 +1,18 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WitnessSpatialBuffer
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CurvatureNormalization
 
-
 set_option autoImplicit false
 
 noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 section Metric
 
@@ -22,7 +21,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [T2Space (TangentBundle I M)] [SigmaCompactSpace M]
-
 
 theorem eventually_scaled_closedBall_subset
     (g : SmoothRiemannianMetric I M) (hcomplete : RiemannianMetricComplete g)
@@ -72,7 +70,6 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
 private local instance witnessRecenterC1 : IsManifold I3 1 M :=
   IsManifold.of_le (I := I3) (M := M) (n := ∞) (by decide)
 
-
 theorem WindowedModelWitness.eventually_recentered_model
     {eps kappa : ℝ} {x : M} {t : ℝ} (W : WindowedModelWitness eps kappa S x t) :
     ∀ᶠ z in 𝓝 W.model.basepoint, ∃ hQ : 0 < W.model.S.scalar 0 z,
@@ -105,7 +102,6 @@ theorem WindowedModelWitness.eventually_recentered_model
     (rescaledMetric W.model.S 0 (W.model.S.scalar 0 z) hQ 0) z
     (modelRadius eps + 1) ⊆ W.embedding.source
   simpa only [rescaledMetric, parabolicTime_zero] using hball
-
 
 theorem WindowedModelWitness.eventually_recentered_model_at_source [T2Space M]
     {eps kappa : ℝ} {x : M} {t : ℝ} (W : WindowedModelWitness eps kappa S x t) :
@@ -140,6 +136,6 @@ theorem WindowedModelWitness.eventually_recentered_model_at_source [T2Space M]
   obtain ⟨hQ, hancient, hscalar, hball⟩ := hy
   exact ⟨hpos, hQ, hancient, hscalar, W.embedding.right_inv' hyt, hball⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 end

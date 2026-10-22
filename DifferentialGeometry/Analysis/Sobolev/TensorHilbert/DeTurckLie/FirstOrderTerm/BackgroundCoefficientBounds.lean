@@ -22,7 +22,6 @@ open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
-
 open MeasureTheory Set Filter Topology Bundle Manifold DifferentialGeometry.Tensor0SBundle
     ContinuousLinearMap
 open DifferentialGeometry.TensorMultilinear
@@ -30,14 +29,14 @@ open scoped ENNReal NNReal BigOperators Manifold ContDiff
 
 namespace DifferentialGeometry.Analysis.Sobolev
 
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.Analysis.Sobolev
+open DifferentialGeometry.RicciFlow DifferentialGeometry.Analysis.Sobolev
     DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
 open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Analysis.Spectral.DeTurck
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.PDE.DeTurck.RicciLinearization (metricPerturbationPath convexPerturbation
+open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization (metricPerturbationPath convexPerturbation
   convexPerturbation_gFibreOpBound metricPerturbationPath_inner_of_mem Icc_subset_metricPerturbationPathDomain)
 open DifferentialGeometry.Analysis.Sobolev.TensorHilbert (g0FlatCLM metricComparisonEndomorphism
   metricComparisonEndomorphism_apply metricComparisonEndomorphism_eq_diff_add_id metricComparisonDifferenceEndomorphism
@@ -84,7 +83,7 @@ lemma lieFirstOrder_kappa_unitModel_apply (g₀ g₁ g_bg : SmoothRiemannianMetr
     (m : Fin 3 → E) :
     unitModel (I := I) (M := M) g₀ 3 (deTurckLieFirstOrderBackgroundLoweredConnectionDifference (I := I) (M := M) g₀ g₁ g_bg) x m =
       g₁.inner x
-        (PDE.DeTurck.connectionDifference (I := I) g_bg g₁ x
+        (RicciFlow.DeTurck.connectionDifference (I := I) g_bg g₁ x
           ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 0))
           ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 1)))
         ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 2)) := by
@@ -106,7 +105,7 @@ private lemma lieFirstOrder_connectionDifferenceLowered_unitModel_apply (g₀ g�
     (x : M) (m : Fin 3 → E) :
     unitModel (I := I) (M := M) g₀ 3 (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁) x m =
       g₀.inner x
-        (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
+        (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
           ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 0))
           ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 1)))
         ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 2)) := by
@@ -127,7 +126,7 @@ private lemma lieFirstOrder_LowFix_unitModel_apply (g₀ g_bg : SmoothRiemannian
     (m : Fin 3 → E) :
     unitModel (I := I) (M := M) g₀ 3 (lieFirstOrderLowFix (I := I) (M := M) g₀ g_bg) x m =
       g₀.inner x
-        (PDE.DeTurck.connectionDifference (I := I) g₀ g_bg x
+        (RicciFlow.DeTurck.connectionDifference (I := I) g₀ g_bg x
           ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 0))
           ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 1)))
         ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 2)) := by
@@ -150,7 +149,7 @@ private lemma lieFirstOrder_PbLow_unitModel_apply (g₀ : SmoothRiemannianMetric
     (m : Fin 3 → E) :
     unitModel (I := I) (M := M) g₀ 3 (lieFirstOrderPbLow (I := I) (M := M) g₀ P gA gB) x m =
       ccTensorBilinSymm (I := I) g₀ P x
-        (PDE.DeTurck.connectionDifference (I := I) gA gB x
+        (RicciFlow.DeTurck.connectionDifference (I := I) gA gB x
           ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 0))
           ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 1)))
         ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 2)) := by
@@ -204,11 +203,11 @@ omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 omit [SigmaCompactSpace M] in
 private lemma lieFirstOrder_connectionDifference_self_zero (gA : SmoothRiemannianMetric I M) (x : M)
     (u v : TangentSpace I x) :
-    PDE.DeTurck.connectionDifference (I := I) gA gA x u v = 0 := by
-  have h := PDE.DeTurck.connectionDifference_cocycle (I := I) gA gA gA x u v
-  have h2 : PDE.DeTurck.connectionDifference (I := I) gA gA x u v +
-      PDE.DeTurck.connectionDifference (I := I) gA gA x u v =
-      PDE.DeTurck.connectionDifference (I := I) gA gA x u v + 0 := by
+    RicciFlow.DeTurck.connectionDifference (I := I) gA gA x u v = 0 := by
+  have h := RicciFlow.DeTurck.connectionDifference_cocycle (I := I) gA gA gA x u v
+  have h2 : RicciFlow.DeTurck.connectionDifference (I := I) gA gA x u v +
+      RicciFlow.DeTurck.connectionDifference (I := I) gA gA x u v =
+      RicciFlow.DeTurck.connectionDifference (I := I) gA gA x u v + 0 := by
     rw [add_zero]
     exact h.symm
   exact add_left_cancel h2
@@ -218,9 +217,9 @@ omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 omit [SigmaCompactSpace M] in
 lemma lieFirstOrder_connectionDifference_antisymm (gA gB : SmoothRiemannianMetric I M) (x : M)
     (u v : TangentSpace I x) :
-    PDE.DeTurck.connectionDifference (I := I) gA gB x u v =
-      -PDE.DeTurck.connectionDifference (I := I) gB gA x u v := by
-  have h := PDE.DeTurck.connectionDifference_cocycle (I := I) gB gA gA x u v
+    RicciFlow.DeTurck.connectionDifference (I := I) gA gB x u v =
+      -RicciFlow.DeTurck.connectionDifference (I := I) gB gA x u v := by
+  have h := RicciFlow.DeTurck.connectionDifference_cocycle (I := I) gB gA gA x u v
   rw [lieFirstOrder_connectionDifference_self_zero (I := I) (M := M) gA x u v] at h
   exact eq_neg_of_add_eq_zero_left h.symm
 
@@ -244,7 +243,7 @@ private lemma metricConnectionDifferenceLoweredCoefficient_unitModel_apply
     unitModel (I := I) (M := M) g₀ 3
         (metricConnectionDifferenceLoweredCoefficient (I := I) (M := M) g₀ g₁ g_bg) x m =
       g₁.inner x
-        (PDE.DeTurck.connectionDifference (I := I) g₁ g_bg x
+        (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g_bg x
           ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 0))
           ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 1)))
         ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 2)) := by
@@ -305,21 +304,21 @@ private theorem lieFirstOrder_kappa_add_decomp (g₀ g₁ g_bg : SmoothRiemannia
   rw [lieFirstOrder_unitModel_sub (I := I) (M := M) g₀ 3 S (S + S) x m,
     lieFirstOrder_unitModel_add (I := I) (M := M) g₀ 3 S S x m]
   have hSval : unitModel (I := I) (M := M) g₀ 3 S x m =
-      g₀.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
+      g₀.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
           ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 0))
           ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 1)))
         ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 2)) +
-        g₀.inner x (PDE.DeTurck.connectionDifference (I := I) g₀ g_bg x
+        g₀.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₀ g_bg x
           ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 0))
           ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 1)))
         ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 2)) +
         ccTensorBilinSymm (I := I) g₀ P x
-          (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
+          (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
             ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 0))
             ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 1)))
           ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 2)) +
         ccTensorBilinSymm (I := I) g₀ P x
-          (PDE.DeTurck.connectionDifference (I := I) g₀ g_bg x
+          (RicciFlow.DeTurck.connectionDifference (I := I) g₀ g_bg x
             ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 0))
             ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 1)))
           ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 2)) := by
@@ -333,39 +332,39 @@ private theorem lieFirstOrder_kappa_add_decomp (g₀ g₁ g_bg : SmoothRiemannia
       lieFirstOrder_PbLow_unitModel_apply (I := I) (M := M) g₀ P g₀ g_bg x m]
   have hκval : unitModel (I := I) (M := M) g₀ 3
       (deTurckLieFirstOrderBackgroundLoweredConnectionDifference (I := I) (M := M) g₀ g₁ g_bg) x m =
-      -(g₀.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
+      -(g₀.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
           ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 0))
           ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 1)))
         ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 2)) +
-        g₀.inner x (PDE.DeTurck.connectionDifference (I := I) g₀ g_bg x
+        g₀.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₀ g_bg x
           ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 0))
           ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 1)))
         ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 2)) +
         ccTensorBilinSymm (I := I) g₀ P x
-          (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
+          (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
             ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 0))
             ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 1)))
           ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 2)) +
         ccTensorBilinSymm (I := I) g₀ P x
-          (PDE.DeTurck.connectionDifference (I := I) g₀ g_bg x
+          (RicciFlow.DeTurck.connectionDifference (I := I) g₀ g_bg x
             ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 0))
             ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 1)))
           ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 2))) := by
     rw [lieFirstOrder_kappa_unitModel_apply (I := I) (M := M) g₀ g₁ g_bg x m]
-    rw [htie x (PDE.DeTurck.connectionDifference (I := I) g_bg g₁ x
+    rw [htie x (RicciFlow.DeTurck.connectionDifference (I := I) g_bg g₁ x
       ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 0))
       ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 1)))
       ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 2))]
-    have hbg1 : PDE.DeTurck.connectionDifference (I := I) g_bg g₁ x
+    have hbg1 : RicciFlow.DeTurck.connectionDifference (I := I) g_bg g₁ x
         ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 0))
         ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 1)) =
-        -(PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
+        -(RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
             ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 0))
             ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 1)) +
-          PDE.DeTurck.connectionDifference (I := I) g₀ g_bg x
+          RicciFlow.DeTurck.connectionDifference (I := I) g₀ g_bg x
             ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 0))
             ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 1))) := by
-      rw [PDE.DeTurck.connectionDifference_cocycle (I := I) g₀ g_bg g₁ x
+      rw [RicciFlow.DeTurck.connectionDifference_cocycle (I := I) g₀ g_bg g₁ x
         ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 0))
         ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 1))]
       rw [lieFirstOrder_connectionDifference_antisymm (I := I) (M := M) g_bg g₀ x
@@ -426,18 +425,18 @@ private lemma lieFirstOrder_connectionDifferenceSection_eq_raise_lowered (g₀ g
   have hLHS : Tensor0SSpace.eval
       ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 2 I x from
         connectionDifferenceFib (I := I) g₁ g₀ x) om) YZ =
-      g₀.inner x u (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (YZ 0) (YZ 1)) := by
+      g₀.inner x u (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (YZ 0) (YZ 1)) := by
     rw [Tensor0SSpace.eval_eq, connectionDifferenceFib_apply_eval]
-    rw [show om (fun _ : Fin 1 => PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (YZ 0) (YZ 1)) =
+    rw [show om (fun _ : Fin 1 => RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (YZ 0) (YZ 1)) =
         cotangentToDual (I := I) (x := x) om
-          (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (YZ 0) (YZ 1)) from
+          (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (YZ 0) (YZ 1)) from
       (cotangentToDual_apply (I := I) om _).symm]
     rw [show cotangentToDual (I := I) (x := x) om
-          (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (YZ 0) (YZ 1)) =
+          (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (YZ 0) (YZ 1)) =
         cotangentToDualLinear (I := I) (x := x) om
-          (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (YZ 0) (YZ 1)) from rfl]
+          (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (YZ 0) (YZ 1)) from rfl]
     rw [← inverseMetricSharpFib_inner (I := I) g₀ x om
-      (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (YZ 0) (YZ 1)), ← hu]
+      (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (YZ 0) (YZ 1)), ← hu]
   have hRHS : Tensor0SSpace.eval
       ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 2 I x from
         cometricRaiseSlot0Fib (I := I) g₀ 1 x D) om) YZ =
@@ -488,7 +487,7 @@ private lemma lieFirstOrder_connectionDifferenceSection_eq_raise_lowered (g₀ g
       tangentSpaceModelContinuousLinearEquiv (I := I) x u]]
   simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
     Matrix.cons_val_two, Matrix.tail_cons, ContinuousLinearEquiv.symm_apply_apply]
-  rw [g₀.symm x u (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (YZ 0) (YZ 1))]
+  rw [g₀.symm x u (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (YZ 0) (YZ 1))]
 
 omit [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -549,7 +548,7 @@ private theorem lieFirstOrder_pbLow_raise_eq (g₀ : SmoothRiemannianMetric I M)
       ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 2 I x from
         cometricRaiseSlot0Fib (I := I) g₀ 1 x D) om) YZ =
       ccTensorBilinSymm (I := I) g₀ P x
-        (PDE.DeTurck.connectionDifference (I := I) gA gB x (YZ 0) (YZ 1)) u := by
+        (RicciFlow.DeTurck.connectionDifference (I := I) gA gB x (YZ 0) (YZ 1)) u := by
     rw [Tensor0SSpace.eval_eq, cometricRaiseSlot0Fib_clm_apply (I := I) g₀ 1 x D om]
     rw [show (Tensor0SBundle.interiorProduct (𝕜 := ℝ) (I := I) (1 + 1) x
             (inverseMetricSharpFib (I := I) g₀ x om) D YZ : ℝ) =
@@ -595,7 +594,7 @@ private theorem lieFirstOrder_pbLow_raise_eq (g₀ : SmoothRiemannianMetric I M)
           (cometricRaiseSlot0Field (I := I) (M := M) g₀ 0
             (ccTensor02Symm (I := I) (M := M) g₀ P)).toSection x)) om) YZ =
       ccTensorBilinSymm (I := I) g₀ P x u
-        (PDE.DeTurck.connectionDifference (I := I) gA gB x (YZ 0) (YZ 1)) := by
+        (RicciFlow.DeTurck.connectionDifference (I := I) gA gB x (YZ 0) (YZ 1)) := by
     rw [Tensor0SSpace.eval_eq]
     rw [ContinuousLinearMap.comp_apply]
     rw [show (show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 2 I x from Ψc.toSection x) =
@@ -606,11 +605,11 @@ private theorem lieFirstOrder_pbLow_raise_eq (g₀ : SmoothRiemannianMetric I M)
       (show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 1 I x from
         (cometricRaiseSlot0Field (I := I) (M := M) g₀ 0
           (ccTensor02Symm (I := I) (M := M) g₀ P)).toSection x) om with hom'
-    rw [show om' (fun _ : Fin 1 => PDE.DeTurck.connectionDifference (I := I) gA gB x (YZ 0) (YZ 1)) =
+    rw [show om' (fun _ : Fin 1 => RicciFlow.DeTurck.connectionDifference (I := I) gA gB x (YZ 0) (YZ 1)) =
         Tensor0SSpace.toModel om'
           (fun _ : Fin 1 =>
             tangentSpaceModelContinuousLinearEquiv (I := I) x
-              (PDE.DeTurck.connectionDifference (I := I) gA gB x (YZ 0) (YZ 1))) from by
+              (RicciFlow.DeTurck.connectionDifference (I := I) gA gB x (YZ 0) (YZ 1))) from by
       rw [Tensor0SSpace.toModel_apply_tangent, Tensor0SSpace.eval_eq]]
     rw [hom']
     rw [show (show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 1 I x from
@@ -624,7 +623,7 @@ private theorem lieFirstOrder_pbLow_raise_eq (g₀ : SmoothRiemannianMetric I M)
     rw [cometricRaiseSlot0Fib_clm_apply (I := I) g₀ 0 x _ om]
     rw [lieFirstOrder_interior_product_toModel_eval (I := I) (M := M) 1 x
       (inverseMetricSharpFib (I := I) g₀ x om) _
-      (fun _ : Fin 1 => PDE.DeTurck.connectionDifference (I := I) gA gB x (YZ 0) (YZ 1))]
+      (fun _ : Fin 1 => RicciFlow.DeTurck.connectionDifference (I := I) gA gB x (YZ 0) (YZ 1))]
     rw [← hu]
     rw [show Tensor0SSpace.toModel
           ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from
@@ -632,23 +631,23 @@ private theorem lieFirstOrder_pbLow_raise_eq (g₀ : SmoothRiemannianMetric I M)
             (unitTensor (I := I) (M := M) x))
           (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x u)
             (fun _ => tangentSpaceModelContinuousLinearEquiv (I := I) x
-              (PDE.DeTurck.connectionDifference (I := I) gA gB x (YZ 0) (YZ 1)))) =
+              (RicciFlow.DeTurck.connectionDifference (I := I) gA gB x (YZ 0) (YZ 1)))) =
         unitModel (I := I) (M := M) g₀ 2 (ccTensor02Symm (I := I) (M := M) g₀ P) x
           ![tangentSpaceModelContinuousLinearEquiv (I := I) x u,
             tangentSpaceModelContinuousLinearEquiv (I := I) x
-              (PDE.DeTurck.connectionDifference (I := I) gA gB x (YZ 0) (YZ 1))] from by
+              (RicciFlow.DeTurck.connectionDifference (I := I) gA gB x (YZ 0) (YZ 1))] from by
       rw [unitModel]; congr 1; funext k; fin_cases k <;> rfl]
     have hunit := unitModel_eq_ccTensorBilin_local (I := I) (M := M) g₀
       (ccTensor02Symm (I := I) (M := M) g₀ P) x u
-      (PDE.DeTurck.connectionDifference (I := I) gA gB x (YZ 0) (YZ 1))
+      (RicciFlow.DeTurck.connectionDifference (I := I) gA gB x (YZ 0) (YZ 1))
     change unitModel (I := I) (M := M) g₀ 2
         (ccTensor02Symm (I := I) (M := M) g₀ P) x
         ![tangentSpaceModelContinuousLinearEquiv (I := I) x u,
           tangentSpaceModelContinuousLinearEquiv (I := I) x
-            (PDE.DeTurck.connectionDifference (I := I) gA gB x (YZ 0) (YZ 1))] = _ at hunit
+            (RicciFlow.DeTurck.connectionDifference (I := I) gA gB x (YZ 0) (YZ 1))] = _ at hunit
     rw [hunit]
     rw [smoothCcTensorBilinForm_ccTensor02Symm (I := I) (M := M) g₀ P x u
-      (PDE.DeTurck.connectionDifference (I := I) gA gB x (YZ 0) (YZ 1))]
+      (RicciFlow.DeTurck.connectionDifference (I := I) gA gB x (YZ 0) (YZ 1))]
   change Tensor0SSpace.eval
       ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 2 I x from
         cometricRaiseSlot0Fib (I := I) g₀ 1 x D) om) YZ =
@@ -659,7 +658,7 @@ private theorem lieFirstOrder_pbLow_raise_eq (g₀ : SmoothRiemannianMetric I M)
             (ccTensor02Symm (I := I) (M := M) g₀ P)).toSection x)) om) YZ
   rw [hLHS, hRHS]
   exact (ccTensorBilinSymm_symm (I := I) g₀ P x u
-    (PDE.DeTurck.connectionDifference (I := I) gA gB x (YZ 0) (YZ 1))).symm
+    (RicciFlow.DeTurck.connectionDifference (I := I) gA gB x (YZ 0) (YZ 1))).symm
 
 omit [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in

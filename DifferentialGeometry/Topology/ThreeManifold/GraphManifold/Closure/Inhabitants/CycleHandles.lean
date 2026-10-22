@@ -7,20 +7,15 @@ import DifferentialGeometry.Topology.Manifold.InverseFunction
 import DifferentialGeometry.Topology.Manifold.ClosedCellOrientation
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
 
-/-!
-Two opposite polar disk handles in the genuine stereographic shell use the strictly increasing
-radius interpolation. Their local coordinates extend across every corner of the compact source.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Manifold DifferentialGeometry DifferentialGeometry.Topology
-open DifferentialGeometry.Topology.Manifold GC.Endpoint
+open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Topology.ThreeManifold
 open scoped ContDiff Manifold Topology InnerProductSpace
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 attribute [local instance] Handle.closedCellChartedSpaceSucc Handle.closedCellIsManifold
 
@@ -197,7 +192,6 @@ def cycleS3Handle (b : Bool) : EdgeHandle (NoCuts.carrier standardThreeSphereLif
     exact Prod.ext (Subtype.ext (congrArg Prod.fst h)) (Subtype.ext (congrArg Prod.snd h))
   interior := by intro x hx; exact BoundarylessManifold.isInteriorPoint
 
-
 private theorem cycleHandleAngle_apply (b : Bool) (x : E2) :
     cycleHandleAngle b x =
       if b then -(Handle.stereoChart northPole).symm x else
@@ -252,5 +246,4 @@ theorem cycleS3Handle_disjoint : Disjoint (range (cycleS3Handle false).map)
   rw [inner_neg_left] at hinner
   linarith [cycleHandleAngle_negative p.1, cycleHandleAngle_negative q.1]
 
-
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

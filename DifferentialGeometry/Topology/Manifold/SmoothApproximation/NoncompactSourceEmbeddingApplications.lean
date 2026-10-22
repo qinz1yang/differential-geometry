@@ -1,13 +1,5 @@
 import DifferentialGeometry.Topology.Manifold.SmoothApproximation.NoncompactSourceEmbedding
 
-/-!
-# Consumer of the smooth partial-diffeomorphism upgrade (LFR48 T2)
-
-`exists_pointed_smooth_partialDiffeomorph_near_Icc`: a `C²` diffeomorphism of the NONCOMPACT line
-is approximated near `[0, 1]` by maps fixing the value at `0`, converging uniformly near `[0, 1]`,
-which are eventually SMOOTH partial diffeomorphisms on one fixed open neighbourhood of `[0, 1]`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -17,8 +9,6 @@ open scoped Manifold Topology ContDiff
 
 namespace DifferentialGeometry.Topology.Manifold.SmoothApproximation
 
-/-- Pointed smooth partial diffeomorphisms near `[0, 1]` approximating a `C²` diffeomorphism of
-`ℝ`. -/
 theorem exists_pointed_smooth_partialDiffeomorph_near_Icc
     (f : Diffeomorph 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ℝ ℝ ((2 : ℕ) : ℕ∞ω)) :
     ∃ O : Set ℝ, IsOpen O ∧ Icc (0 : ℝ) 1 ⊆ O ∧ ∃ fs : ℕ → ℝ → ℝ,

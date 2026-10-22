@@ -1,7 +1,5 @@
 import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Pullback
-
 import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.Cross
-
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -602,7 +600,6 @@ theorem ricciNormSq_cross
       (Diffeomorph.pullbackMetricCross (I := I) (J := J) g Phi) x)
     (metricRicci (I := J) g (Phi x))
     (metricRicci_cross (I := I) (J := J) g Phi x)
-
 
 section
 

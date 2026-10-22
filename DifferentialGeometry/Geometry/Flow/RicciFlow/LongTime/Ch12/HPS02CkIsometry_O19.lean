@@ -1,14 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.CkErrDef_O19
 
-/-!
-# CH12-O19 G2: `hps02_Ck_isometry_O19` (H3, S1 v2)
-
-From the frozen team rigidity shape `hHG06` (sheet S0) and the two-model HPS01 shape `hHPS01`
-(frozen in `[FROZEN] CH12-O19`; staged binder until HPS01 is proved), the C^k-isometry statement
-S1 v2 whose output is the `Φ` input of `transfer_isotopy_of_Ck_close_CX3`, in both directions
-(`e.symm ∘ f` and `invFunOn f U ∘ e`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -17,11 +8,11 @@ open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology Set
-open Manifold GC.LongTime GC.LongTime.Ch12
+open DifferentialGeometry.RicciFlow.Surgery.Topology Set
+open Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -37,8 +28,6 @@ theorem ball_subset_closedBall_O19 (H : FiniteVolumeHyperbolicModel.{u}) (o : H.
   intro y hy
   exact hy.le.trans (ENNReal.ofReal_le_ofReal h)
 
-/-- **HPS02 (S1 v2).**  `hHG06` = sheet S0 verbatim; `hHPS01` = the two-model HPS01 shape of
-`[FROZEN] CH12-O19`.  Conclusion = O15's `[FROZEN v2]` S1v2 verbatim (with `ckErr_O19`). -/
 theorem hps02_Ck_isometry_O19
     (hHG06 : ∀ (H : FiniteVolumeHyperbolicModel.{u}) (o : H.Carrier) (η : ℝ), 0 < η →
       ∃ ξ : ℝ, 0 < ξ ∧ ∃ n : ℕ, ξ = 1 / ((n : ℝ) + 1) ∧ η⁻¹ < ξ⁻¹ ∧
@@ -130,4 +119,4 @@ theorem hps02_Ck_isometry_O19
     hOR.trans ((riemannianBallOf_mono H.metric o (by linarith)).trans (hball2.trans hU))
   exact ⟨e, he, he', hiso, he'.comp_contMDiffOn (hf.mono hOU), h1, h2, h3, h4, h5, h6⟩
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

@@ -4,7 +4,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle Filter Set
 open scoped ContDiff Manifold Topology
@@ -159,7 +159,7 @@ theorem lRegularizedAction_minimizer_differentiable_and_acceleration_eq_on_inter
             lRegularizedAction_minimizer_acceleration_eq_on_chart_piece_interior (I := I) S hS T a b t ht ht0 htlast p
               gamma hgamma u hsrc hrep hreg hmin i s hsopen⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end
 section
@@ -168,7 +168,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle Filter Set
 open scoped ContDiff Manifold Topology
@@ -187,7 +187,6 @@ variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [PseudoMetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [CompactSpace M]
 variable {D : RealTimeInterval}
-
 
 omit [CompactSpace M] in
 theorem lRegularizedAction_minimizer_differentiable_and_acceleration_eq_on_interior_of_spatial_derivatives
@@ -286,7 +285,7 @@ theorem lRegularizedAction_minimizer_differentiable_and_acceleration_eq_on_inter
             lRegularizedAction_minimizer_acceleration_eq_on_chart_piece_interior_of_spatial_derivatives (I := I) S hS T a b t ht ht0 htlast p
               gamma hgamma u hsrc hrep J hJ htime hreg hGramFd hScalFd hmin i s hsopen⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end
 

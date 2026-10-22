@@ -1,28 +1,17 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SeedsKL84Glue_O12
 
-/-!
-# CH12-S96, group 1: the seed family from KL82.1 and a traced family at the centre
-
-The hG2-glue core of `hG2_of_kl82_v3_O22` (CH12-O22) factored out of its slice/ball-selection frame:
-for ANY observed history `H`, time `top`, centre `y` with a backward traced family `X` (radius `r0/40`,
-the shape of `hG2c v2`) and volume `w ρ'³` at the top for `ρ' ≤ r0`, KL82.1 (`hKL82`) at every `v` of a
-window `[top - c r0², top]` yields the per-time seeds of `traced_of_seeds_*`
-(small parabolic curvature at scale `a r0`, volume `c₁ (a r0)³`, and the trace of `y`).
-Constants `a = σκ`, `c = κ² m`, `c₁` depend only on `w`, `K τ₁ τ₂` and `hKL82`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
+  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
   DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Riemannian
   DifferentialGeometry.Geometry.Riemannian.VolumeComparison DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -251,4 +240,4 @@ theorem seeds_core_S96
       have h3 : 0 ≤ (σ * κ * r0) ^ 3 := by positivity
       linarith only [mul_le_mul_of_nonneg_right hc₁sd h3]
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

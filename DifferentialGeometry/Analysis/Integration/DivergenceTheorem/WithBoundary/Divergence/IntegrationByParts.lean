@@ -13,7 +13,6 @@ import Mathlib.MeasureTheory.Integral.Bochner.Set
 import Mathlib.MeasureTheory.Function.LocallyIntegrable
 import Mathlib.Topology.Algebra.Support
 
-
 noncomputable section
 
 open Bundle Manifold Set MeasureTheory
@@ -364,7 +363,6 @@ private lemma tsupport_mul_subset_left (f h : M → ℝ) :
     by_contra hne'
     exact hne (subset_tsupport _ hne')
   exact hx (by rw [hf_zero, zero_mul])
-
 
 theorem integral_tangentSectionAction_mul_add_eq_neg_with_boundary
     [T2Space M] [SigmaCompactSpace M]

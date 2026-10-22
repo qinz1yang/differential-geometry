@@ -2,20 +2,6 @@ import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenDiskBundle
 
-/-!
-# A smooth orthonormal frame trivializes a Riemannian vector bundle isometrically (LFR51)
-
-Frozen blueprint master207A, lemma `lem:collapse-oriented-finite-soul-types` (LFR51, lines
-29309–29378): the trivial rows of (LFR51.1) are "smooth bundle identifications … after matching the
-fiber norms". Foundations review §1.2: the trivializations must be the actual norm-preserving ones.
-
-* `exists_normPreserving_trivialization_of_orthonormal`: `k` smooth sections that are orthonormal
-  in every fibre of a smooth Riemannian vector bundle with `k`-dimensional model fibre give a smooth
-  diffeomorphism `B × ℝᵏ → V`, `(b, x) ↦ Σ xᵢ sᵢ(b)`, which is a linear isometry on every fibre.
-* `exists_normPreserving_trivialization_of_subsingleton`: over a one-point (or empty) base every
-  smooth Riemannian vector bundle is isometrically trivial (the point row `{*} | ℝ³ | D³`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -36,14 +22,11 @@ variable {EB F : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB]
 
 omit [FiniteDimensional ℝ F] [ContMDiffVectorBundle ∞ F V IB]
   [IsContMDiffRiemannianBundle IB ∞ F V] in
-/-- Every fibre has the dimension of the model fibre. -/
 theorem finrank_fiber_eq (b : B) : Module.finrank ℝ (V b) = Module.finrank ℝ F :=
   ((trivializationAt F V b).continuousLinearEquivAt ℝ b
     (FiberBundle.mem_baseSet_trivializationAt' b)).toLinearEquiv.finrank_eq
 
 omit [ContMDiffVectorBundle ∞ F V IB] [IsContMDiffRiemannianBundle IB ∞ F V] in
-/-- An orthonormal family of `finrank F` vectors in a fibre is an orthonormal basis: every vector
-is the sum of its coefficients. -/
 theorem sum_inner_smul_eq_of_orthonormal {k : ℕ} (hk : Module.finrank ℝ F = k) {b : B}
     {s : Fin k → V b} (hon : Orthonormal ℝ s) (v : V b) :
     ∑ i, ⟪s i, v⟫_ℝ • s i = v := by
@@ -59,8 +42,6 @@ theorem sum_inner_smul_eq_of_orthonormal {k : ℕ} (hk : Module.finrank ℝ F = 
 
 omit [FiniteDimensional ℝ F] [ContMDiffVectorBundle ∞ F V IB]
   [IsContMDiffRiemannianBundle IB ∞ F V] in
-/-- Linear combinations of smooth sections with smooth coefficients along a smooth base map are
-smooth. -/
 theorem contMDiff_sum_smul_along {EM : Type*} [NormedAddCommGroup EM] [NormedSpace ℝ EM]
     {HM : Type*} [TopologicalSpace HM] {IM : ModelWithCorners ℝ EM HM}
     {M : Type*} [TopologicalSpace M] [ChartedSpace HM M] {k : ℕ} {β : M → B}
@@ -94,10 +75,6 @@ theorem contMDiff_sum_smul_along {EM : Type*} [NormedAddCommGroup EM] [NormedSpa
   simp only [map_smul]
 
 omit [ContMDiffVectorBundle ∞ F V IB] in
-/-- **LFR51, isometric trivialization from an orthonormal frame.** `k` smooth sections, orthonormal
-in every fibre of a smooth Riemannian bundle with `k`-dimensional model fibre, give a smooth
-diffeomorphism from the trivial bundle `B × ℝᵏ` onto the bundle, `(b, x) ↦ Σ xᵢ sᵢ(b)`; it preserves
-the fibre norms. -/
 theorem exists_normPreserving_trivialization_of_orthonormal {k : ℕ}
     (hk : Module.finrank ℝ F = k) (s : Fin k → (b : B) → V b)
     (hs : ∀ i, ContMDiff IB (IB.prod 𝓘(ℝ, F)) ∞ (fun b => (⟨b, s i b⟩ : TotalSpace F V)))
@@ -169,8 +146,6 @@ theorem exists_normPreserving_trivialization_of_orthonormal {k : ℕ}
   exact (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).mp hsq
 
 omit [ContMDiffVectorBundle ∞ F V IB] in
-/-- **LFR51, the point row.** Over a base with at most one point every smooth Riemannian vector
-bundle with `k`-dimensional model fibre is isometrically and smoothly trivial. -/
 theorem exists_normPreserving_trivialization_of_subsingleton [Subsingleton B] {k : ℕ}
     (hk : Module.finrank ℝ F = k) :
     ∃ Φ : Diffeomorph (IB.prod 𝓘(ℝ, EuclideanSpace ℝ (Fin k))) (IB.prod 𝓘(ℝ, F))

@@ -1,27 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeDiskKernelOED
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryProductChartLocal
 
-/-!
-# The edge disk chart `SmoothDiskChartAt_BIFc` from a local record (lane O-EDGEDISK, G1b)
-
-Step f of the edge disk route (S-BAUG-D2 handover §3): the M-level packaging of the N-level
-kernel `exists_diskChart_of_sideBoundary_trivialization_OED` into
-`SmoothDiskChartAt_BIFc IM 1 f T a X B y`, in the shape of lane O-WF's
-`smoothProductChartAt_of_localRecord_OWF` (local record `(κ, σ₀, Dset)` of one marked chart,
-open pieces `Mk`, `Pi`, the interior manifold `N` with an embedding `ι : N → M`). The edge
-source is NOT open: `X = Xo ∩ {T ≤ a}` with `ι⁻¹ Xo` open; the side function of the kernel is
-`a - T ∘ ι`, and the submersion hypothesis on the rim is asked for `(κ ∘ f ∘ ι, T ∘ ι)`.
-
-* `surjective_mfderiv_pair_const_sub_OED`: if `d(g, t)` is onto, so is `d(g, a - t)`;
-* **`smoothDiskChartAt_of_localRecord_OED`**: the edge disk chart at `y`;
-* `isSmoothEmbedding_comp_diskChart_of_boundaryless_OED`: the cross-model composition argument
-  `hιc` for a boundaryless target model.
-
-The composition of the disk chart with `ι` is the explicit argument `hιc` (handover §3 f): for a
-target manifold with boundary (`W.Carrier`, ι the inclusion of `W°`) it comes from lane O-CROSS's
-half-space tools; for a boundaryless target it is discharged below.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -51,7 +30,6 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensiona
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ N] [T2Space N]
   [LocallyCompactSpace N] [SecondCountableTopology N] in
-/-- If `(g, t)` is a submersion at `x`, so is `(g, a - t)`. -/
 theorem surjective_mfderiv_pair_const_sub_OED {g : N → ℝ¹} {t : N → ℝ} {x : N} (a : ℝ)
     (hg : MDifferentiableAt I 𝓘(ℝ, ℝ¹) g x) (ht : MDifferentiableAt I 𝓘(ℝ, ℝ) t x)
     (hs : Surjective (mfderiv I 𝓘(ℝ, ℝ¹ × ℝ) (fun z => (g z, t z)) x)) :
@@ -77,9 +55,6 @@ theorem surjective_mfderiv_pair_const_sub_OED {g : N → ℝ¹} {t : N → ℝ} 
   rw [hv, add_zero]
   exact Prod.ext rfl (neg_neg _)
 
-
-/-- **The edge disk chart from the local record of one marked chart** (see the module
-docstring). -/
 theorem smoothDiskChartAt_of_localRecord_OED (hdim : Module.finrank ℝ E = 1 + 1 + 1)
     (ι : N → M) (hιe : IsEmbedding ι)
     (hιc : ∀ Φ : ℝ¹ × ClosedCell 2 → N, IsSmoothEmbedding ((𝓡 1).prod (𝓡∂ 2)) I ∞ Φ →
@@ -230,10 +205,6 @@ theorem smoothDiskChartAt_of_localRecord_OED (hdim : Module.finrank ℝ E = 1 + 
     exact eq_comm
 
 omit [T2Space N] [LocallyCompactSpace N] [SecondCountableTopology N] in
-/-- The cross-model composition argument `hιc` of `smoothDiskChartAt_of_localRecord_OED` for a
-BOUNDARYLESS target model `IM` (composition through the boundaryless middle manifold `N`). For a
-target with boundary (e.g. `W.Carrier` with ι the inclusion of `W°`) it is supplied by lane
-O-CROSS's half-space tools (`IsSmoothEmbedding.diffeomorph_comp_toHalfSpace_OCX`). -/
 theorem isSmoothEmbedding_comp_diskChart_of_boundaryless_OED [FiniteDimensional ℝ EM]
     [IM.Boundaryless] {ι : N → M} (hι : IsSmoothEmbedding I IM ∞ ι)
     (Φ : ℝ¹ × ClosedCell 2 → N) (hΦ : IsSmoothEmbedding ((𝓡 1).prod (𝓡∂ 2)) I ∞ Φ) :

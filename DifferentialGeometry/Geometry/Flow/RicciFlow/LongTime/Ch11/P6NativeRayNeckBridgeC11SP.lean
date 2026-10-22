@@ -2,29 +2,15 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6NativeRayNec
 
 set_option autoImplicit false
 
-/-!
-# G3：跨 tower 号的 slice ↔ tower 桥（O-CH11-NATIVE-RAYNECK，后缀 `_C11SP`）
-
-补树内缺的 API：沿 `ObservedHistory.SamePresentation` 运输 `isTracedRegion`。
-* `regularCrossing_of_samePresentation_C11SP`：`MetricCutCapEvent.SamePresentation` 保持
-  RegularCrossing（只依赖 `old` / `oldCharts` / `oldOutput`；`oldSmooth` 是 Prop）。
-* `terminal_normSq_of_samePresentation_C11SP`：terminal metric 的 `Rm` 范数在同一点不变。
-* `isTracedRegion_of_samePresentation_C11SP`：history 级运输（结构拆开后 time / stage / initialMetric
-  逐个 subst，事件只用 SamePresentation，stageMetric 只用 `metric_heq` 在 `stageDomain` 上）。
-* `sliceTowerTraceAt_C11SP`（**PROVED**）：G1 合同 `SliceTowerTraceAt_C11SP` 对任意 tower 号成立
-  （`⌈t⌉` 号 G1 → `ObservationTower.integer_restrict` → restrict API）。G1 的 repair target 由此关闭。
--/
-
 noncomputable section
 
-open Set DifferentialGeometry DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open Set DifferentialGeometry DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- `MetricCutCapEvent.SamePresentation` 保持 RegularCrossing（只依赖 `old` / charts / `oldOutput`）。 -/
 theorem regularCrossing_of_samePresentation_C11SP
     {P Q P' Q' : OrientedThreeStage.{u}} {a s a' s' : ℝ}
     {E : MetricCutCapEvent P Q a s} {F : MetricCutCapEvent P' Q' a' s'}
@@ -45,7 +31,6 @@ theorem regularCrossing_of_samePresentation_C11SP
   cases hout
   exact h
 
-/-- terminal metric 的 `Rm` 范数在 SamePresentation 下不变（同一物理点）。 -/
 theorem terminal_normSq_of_samePresentation_C11SP
     {P Q P' Q' : OrientedThreeStage.{u}} {a s a' s' : ℝ}
     {E : MetricCutCapEvent P Q a s} {F : MetricCutCapEvent P' Q' a' s'}
@@ -69,7 +54,6 @@ theorem terminal_normSq_of_samePresentation_C11SP
   cases hmet
   rfl
 
-/-- **跨 `ObservedHistory.SamePresentation` 运输 traced region**（树内缺的 API）。 -/
 theorem isTracedRegion_of_samePresentation_C11SP {H K : ObservedHistory.{u}}
     (R : H.SamePresentation K) (t : Icc (0 : ℝ) H.horizon) (t' : Icc (0 : ℝ) K.horizon)
     (htt : (t : ℝ) = t') (p : (H.stageAt t).Carrier) (p' : (K.stageAt t').Carrier)
@@ -92,13 +76,13 @@ theorem isTracedRegion_of_samePresentation_C11SP {H K : ObservedHistory.{u}}
   subst hpp
   obtain ⟨hρ, hτ, a, hat, ha, htr⟩ := h
   refine ⟨hρ, hτ, a, hat, ha, fun x hx => ?_⟩
-  have hx' := (Ch12.metricBall_heq_CX2 rfl (hm _ t.1 (ObservedHistory.activeStage_mem _ t))
+  have hx' := (LongTime.metricBall_heq_CX2 rfl (hm _ t.1 (ObservedHistory.activeStage_mem _ t))
     HEq.rfl HEq.rfl ρ).mpr hx
   obtain ⟨A, hA⟩ := htr x hx'
   refine ⟨BackwardPointTrace.mk A.point A.endpoint_eq (fun i hf hl =>
       regularCrossing_of_samePresentation_C11SP (he i) HEq.rfl HEq.rfl (A.crossing i hf hl)),
     fun s has hst => ?_, fun i hf hl => ?_⟩
-  · exact (le_of_eq (Ch12.rmNormSq_heq_CX2 rfl (hm _ s.1 (ObservedHistory.activeStage_mem _ s))
+  · exact (le_of_eq (LongTime.rmNormSq_heq_CX2 rfl (hm _ s.1 (ObservedHistory.activeStage_mem _ s))
       HEq.rfl).symm).trans (hA.1 s has hst)
   · exact (le_of_eq (terminal_normSq_of_samePresentation_C11SP (he i)
       ⟨A.point i.castSucc hf (i.castSucc_lt_succ.le.trans hl),
@@ -107,9 +91,7 @@ theorem isTracedRegion_of_samePresentation_C11SP {H K : ObservedHistory.{u}}
 
 variable {P : OrientedThreeStage.{u}} {g : P.Metric}
 
-/-- **G3（PROVED）**：G1 精确桥合同对**任意** tower 号 `k`（`t ≤ k` 自动给 `⌈s.time⌉ ≤ k`）成立：
-`⌈t⌉` 号（G1）→ `integer_restrict` 的 SamePresentation 运输 → restrict API。 -/
-theorem sliceTowerTraceAt_C11SP (F : GC.Interface.RawSurgery P g)
+theorem sliceTowerTraceAt_C11SP (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (s : RegularSlice F.observation) (k : ℕ)
     (t : Icc (0 : ℝ) (F.tower.history k).toHistory.horizon) (ht : (t : ℝ) = s.time) :
     SliceTowerTraceAt_C11SP F s k t := by
@@ -142,19 +124,18 @@ theorem sliceTowerTraceAt_C11SP (F : GC.Interface.RawSurgery P g)
       cast (congrArg OrientedThreeStage.Carrier hZ2) yc
     have hyu : HEq yu yc := cast_heq _ _
     have hu_tr := isTracedRegion_of_samePresentation_C11SP R1.symm tc tu rfl yc yu hyu.symm hc_tr
-    have hk_tr := (Ch12.isTracedRegion_restrict_iff_CX2 Hk u tu yu ρ τ K).mp hu_tr
-    have hy : Ch12.restrictPoint_CX2 Hk u tu yu = y :=
-      eq_of_heq ((Ch12.restrictPoint_heq_CX2 Hk u tu yu).trans (hyu.trans (hyc.trans hxy)))
+    have hk_tr := (LongTime.isTracedRegion_restrict_iff_CX2 Hk u tu yu ρ τ K).mp hu_tr
+    have hy : LongTime.restrictPoint_CX2 Hk u tu yu = y :=
+      eq_of_heq ((LongTime.restrictPoint_heq_CX2 Hk u tu yu).trans (hyu.trans (hyc.trans hxy)))
     rw [hy] at hk_tr
     exact hk_tr
 
-/-- consumer：G2 的 `hbr` 退为"`t` 是 RegularSlice 时刻"（桥对任意 tower 号由本 G3 支付）。 -/
-theorem sliceTowerTraceAt_seq_C11SP (F : GC.Interface.RawSurgery P g) (idx : ℕ → ℕ)
+theorem sliceTowerTraceAt_seq_C11SP (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (idx : ℕ → ℕ)
     (t : ∀ i, Icc (0 : ℝ) (F.tower.history (idx i)).toHistory.horizon)
     (sl : ℕ → RegularSlice F.observation) (hsl : ∀ i, (sl i).time = (t i : ℝ)) :
     ∀ i, SliceTowerTraceAt_C11SP F (sl i) (idx i) (t i) :=
   fun i => sliceTowerTraceAt_C11SP F (sl i) (idx i) (t i) (hsl i).symm
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime
 
 end

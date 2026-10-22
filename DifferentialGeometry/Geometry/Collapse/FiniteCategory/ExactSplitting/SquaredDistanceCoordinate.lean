@@ -1,20 +1,6 @@
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SquaredDistanceChart
 import DifferentialGeometry.Geometry.Metric.SplittingCoordinate
 
-/-!
-# LFR11, step S1: the Euclidean coordinate of an exact splitting is `C²`
-
-Blueprint LFR11 (A:25566–25672), first paragraph of the proof. For a finite metric `g` of class
-`C^{r+1}` (`2 ≤ r`) whose length distance is the ambient distance, and a distance isometry
-`e : M ≃ᵢ F ×₂ Y` with `F` a real inner-product space, every coordinate `x ↦ ⟪(e x).fst, v⟫` is
-`C²` (`contMDiff_inner_fst`; chart form `exists_contDiffOn_inner_fst_chart`).
-
-Route: with `a_± = e⁻¹(u₀ ± s v, y₀)`, `⟪(e x).fst - u₀, v⟫ = (d(x,a₋)² - d(x,a₊)²)/(4s)`
-(`GC.MetricGeometry.inner_fst_sub_eq_sq_dist_sub`), and the squared distance is `C²` near the
-diagonal in charts (`FiniteSoul.exists_contDiffOn_sq_dist_chart`). Choosing `s` small puts
-`(κ x₀, κ a_±)` in that neighbourhood. `C²` is all that the later bootstrap needs.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -33,8 +19,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
   {r : ℕ∞} {F Y : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [MetricSpace Y]
 
-/-- **LFR11 S1, chart form.** In the chart at `x₀`, `y ↦ ⟪(e (κ⁻¹ y)).fst, v⟫` is `C²` on an open
-neighbourhood of `κ x₀` inside the chart target. -/
 theorem exists_contDiffOn_inner_fst_chart
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -49,7 +33,6 @@ theorem exists_contDiffOn_inner_fst_chart
   have hex₀ : toLp 2 (u₀, y₀) = e x₀ := by
     apply (WithLp.equiv 2 _).injective
     rfl
-  -- the auxiliary points as continuous functions of `s`
   set aP : ℝ → M := fun s => e.symm (toLp 2 (u₀ + s • v, y₀)) with haP
   set aM : ℝ → M := fun s => e.symm (toLp 2 (u₀ - s • v, y₀)) with haM
   have haP0 : aP 0 = x₀ := by simp [haP, hex₀]
@@ -60,7 +43,6 @@ theorem exists_contDiffOn_inner_fst_chart
   have hcM : Continuous aM := e.symm.continuous.comp
     ((WithLp.prod_continuous_toLp 2 F Y).comp
       ((continuous_const.sub (continuous_id.smul continuous_const)).prodMk continuous_const))
-  -- the good set of parameters
   have hgood : ∀ a : ℝ → M, Continuous a → a 0 = x₀ →
       ∀ᶠ s in 𝓝 (0 : ℝ), a s ∈ κ.source ∧ ((κ x₀, κ (a s)) : E × E) ∈ U₀ := by
     intro a ha ha0
@@ -91,7 +73,7 @@ theorem exists_contDiffOn_inner_fst_chart
       (fun y => inner ℝ u₀ v + (Q (y, κ (aM s)) - Q (y, κ (aP s))) / (4 * s)) U :=
     contDiffOn_const.add ((hQM.sub hQP).div_const _)
   refine hrhs.congr fun y _ => ?_
-  have hid := GC.MetricGeometry.inner_fst_sub_eq_sq_dist_sub e (κ.symm y) u₀ y₀ v hs
+  have hid := DifferentialGeometry.MetricGeometry.inner_fst_sub_eq_sq_dist_sub e (κ.symm y) u₀ y₀ v hs
   rw [inner_sub_left] at hid
   have hP : κ.symm (κ (aP s)) = aP s := κ.left_inv hPs
   have hM : κ.symm (κ (aM s)) = aM s := κ.left_inv hMs
@@ -101,7 +83,6 @@ theorem exists_contDiffOn_inner_fst_chart
   rw [← hid]
   ring
 
-/-- **LFR11 S1.** Every coordinate `x ↦ ⟪(e x).fst, v⟫` of an exact splitting is `C²`. -/
 theorem contMDiff_inner_fst
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)

@@ -9,7 +9,6 @@ import DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.UniformDi
 import DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.UniformDiffQuotBoundFromDomain.SolutionDifferenceQuotient
 import DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.UniformDiffQuotBoundFromDomain.TestFunction
 
-
 noncomputable section
 
 open Bundle Manifold Set MeasureTheory Filter Topology Function
@@ -193,7 +192,6 @@ private theorem exists_smooth_metric_extension_with_density
     change extendedDensity (I := I) g α χ y = densityOnEuclid (I := I) g α y
     exact extendedDensity_eq_density_of_chi_one (I := I) g α (hχ_one y hy)
   exact ⟨B, h_agree_a, h_agree_c⟩
-
 
 theorem uniform_diffQuot_weakPartial_bound_quantitative
     [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
@@ -1210,7 +1208,6 @@ theorem uniform_diffQuot_weakPartial_bound_quantitative
           ((volume : Measure EuclN).restrict (closure Ω'))).toReal ^ 2
       = Sw + Su + Sf from by rw [hSw_def, hSu_def, hSf_def]]
   exact h_g_g_bd
-
 
 theorem uniform_diffQuot_weakPartial_bound
     [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] [CompactSpace M]

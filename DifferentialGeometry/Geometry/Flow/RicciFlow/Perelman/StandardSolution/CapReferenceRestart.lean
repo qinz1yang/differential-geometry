@@ -13,12 +13,12 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Convergen
 set_option autoImplicit false
 noncomputable section
 open Set Bundle Manifold TopologicalSpace DifferentialGeometry DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Integral.Measure DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.PDE.RicciFlow.StandardCap DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.RicciFlow.StandardCap DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology ENNReal BigOperators
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev E4 := EuclideanSpace ℝ (Fin 4)
 private abbrev S3 := Metric.sphere (0 : E4) 1
@@ -30,24 +30,24 @@ private local instance (U : Opens E3) : SigmaCompactSpace U :=
 private theorem intrinsic_bound_on_ambient (k : ℕ) (ell B A : ℝ)
     (hA : ∀ (U : Opens E3) (g : SmoothRiemannianMetric (𝓡 3) U) (q : U),
       (∀ v : TangentSpace (𝓡 3) q,
-        ell * (DifferentialGeometry.PDE.RicciFlow.StandardCap.metric.restrictOpen U).inner q v v ≤ g.inner q v v) →
+        ell * (DifferentialGeometry.RicciFlow.StandardCap.metric.restrictOpen U).inner q v v ≤ g.inner q v v) →
       (∀ j ≤ k + 2, metricDerivNorm j g
-        (DifferentialGeometry.PDE.RicciFlow.StandardCap.metric.restrictOpen U)
-        (DifferentialGeometry.PDE.RicciFlow.StandardCap.metric.restrictOpen U) q ≤ B) →
+        (DifferentialGeometry.RicciFlow.StandardCap.metric.restrictOpen U)
+        (DifferentialGeometry.RicciFlow.StandardCap.metric.restrictOpen U) q ≤ B) →
       Real.sqrt (normSq0S g q (4 + k) (iterCov g 4 (metricRm04 g) k q)) ≤ A)
     (g : SmoothRiemannianMetric (𝓡 3) E3)
     (hlow : ∀ (x : E3) (v : TangentSpace (𝓡 3) x),
-      ell * DifferentialGeometry.PDE.RicciFlow.StandardCap.metric.inner x v v ≤ g.inner x v v)
+      ell * DifferentialGeometry.RicciFlow.StandardCap.metric.inner x v v ≤ g.inner x v v)
     (hb : ∀ j ≤ k + 2, ∀ x : E3, metricDerivNorm j g
-      DifferentialGeometry.PDE.RicciFlow.StandardCap.metric DifferentialGeometry.PDE.RicciFlow.StandardCap.metric x ≤ B)
+      DifferentialGeometry.RicciFlow.StandardCap.metric DifferentialGeometry.RicciFlow.StandardCap.metric x ≤ B)
     (x : E3) :
     Real.sqrt (normSq0S g x (4 + k) (iterCov g 4 (metricRm04 g) k x)) ≤ A := by
   let U : Opens E3 := ⊤
   let q : U := ⟨x, mem_univ x⟩
   have hh := hA U (g.restrictOpen U) q
     (fun v => hlow x v)
-    (fun j hj => (metricDerivNorm_restrictOpen g DifferentialGeometry.PDE.RicciFlow.StandardCap.metric
-      DifferentialGeometry.PDE.RicciFlow.StandardCap.metric U j q).le.trans (hb j hj x))
+    (fun j hj => (metricDerivNorm_restrictOpen g DifferentialGeometry.RicciFlow.StandardCap.metric
+      DifferentialGeometry.RicciFlow.StandardCap.metric U j q).le.trans (hb j hj x))
   have he := normSq_iterCov_metricRm04_of_metric_isometry_on_open
     (g.restrictOpen U) g (⊤ : Opens U) (Subtype.val : U → E3)
     (contMDiff_subtype_val.contMDiffOn)
@@ -62,9 +62,9 @@ theorem exists_uniform_compact_truncation_curvature_bounds
     ∃ A : ℕ → ℝ, (∀ k, 0 < A k) ∧
       ∀ g : SmoothRiemannianMetric (𝓡 3) E3,
       (∀ (x : E3) (v : TangentSpace (𝓡 3) x),
-        ell * DifferentialGeometry.PDE.RicciFlow.StandardCap.metric.inner x v v ≤ g.inner x v v) →
+        ell * DifferentialGeometry.RicciFlow.StandardCap.metric.inner x v v ≤ g.inner x v v) →
       (∀ k : ℕ, ∀ x : E3, metricDerivNorm k g
-        DifferentialGeometry.PDE.RicciFlow.StandardCap.metric DifferentialGeometry.PDE.RicciFlow.StandardCap.metric x ≤ C k) →
+        DifferentialGeometry.RicciFlow.StandardCap.metric DifferentialGeometry.RicciFlow.StandardCap.metric x ≤ C k) →
       ∀ (north : S3) (R : ℝ) (hR : max transitionEnd 2 + 2 ≤ R),
         transitionEnd + 4 ≤ R → ∀ k : ℕ, ∀ x : S3,
           Real.sqrt (normSq0S (compactDoubleTruncationMetric north R hR g) x (4 + k)
@@ -85,18 +85,18 @@ theorem exists_uniform_compact_truncation_curvature_bounds
   intro g hlower hjets north R hR hlarge
   have hRtwo : 2 < R := by linarith [le_max_right transitionEnd 2]
   have hinput (N j : ℕ) (hjN : j ≤ N) (x : E3) :
-      metricDerivNorm j g DifferentialGeometry.PDE.RicciFlow.StandardCap.metric
-        DifferentialGeometry.PDE.RicciFlow.StandardCap.metric x ≤ Q N := by
+      metricDerivNorm j g DifferentialGeometry.RicciFlow.StandardCap.metric
+        DifferentialGeometry.RicciFlow.StandardCap.metric x ≤ Q N := by
     exact (hjets j x).trans
       (Finset.single_le_sum (s := Finset.range (N + 1)) (a := j) (f := C)
         (fun i _ => hC i) (Finset.mem_range.mpr (by omega)))
   have htruncLower (x : E3) (v : TangentSpace (𝓡 3) x) :
-      ell' * DifferentialGeometry.PDE.RicciFlow.StandardCap.metric.inner x v v ≤
+      ell' * DifferentialGeometry.RicciFlow.StandardCap.metric.inner x v v ≤
         (metricTruncation g R hRtwo).inner x v v :=
     metricTruncation_lower g R hRtwo ell hlower x v
   have hb (N j : ℕ) (hjN : j ≤ N) (x : E3) :
       metricDerivNorm j (metricTruncation g R hRtwo)
-        DifferentialGeometry.PDE.RicciFlow.StandardCap.metric DifferentialGeometry.PDE.RicciFlow.StandardCap.metric x ≤ D N :=
+        DifferentialGeometry.RicciFlow.StandardCap.metric DifferentialGeometry.RicciFlow.StandardCap.metric x ≤ D N :=
     hκbound N g R hRtwo hlarge (Q N) (hQ N) (hinput N) j hjN x
   have hcurv (k : ℕ) (x : E3) :
       Real.sqrt (normSq0S (metricTruncation g R hRtwo) x (4 + k)
@@ -130,9 +130,9 @@ theorem exists_uniform_complete_cap_reference_core_restarts
       (∀ N, 0 ≤ CZ N) ∧ (∀ N, 0 ≤ LZ N) ∧
       ∀ g : SmoothRiemannianMetric (𝓡 3) E3,
       (∀ (x : E3) (v : TangentSpace (𝓡 3) x),
-        ell * DifferentialGeometry.PDE.RicciFlow.StandardCap.metric.inner x v v ≤ g.inner x v v) →
+        ell * DifferentialGeometry.RicciFlow.StandardCap.metric.inner x v v ≤ g.inner x v v) →
       (∀ k : ℕ, ∀ x : E3, metricDerivNorm k g
-        DifferentialGeometry.PDE.RicciFlow.StandardCap.metric DifferentialGeometry.PDE.RicciFlow.StandardCap.metric x ≤ C k) →
+        DifferentialGeometry.RicciFlow.StandardCap.metric DifferentialGeometry.RicciFlow.StandardCap.metric x ≤ C k) →
       ∀ north : S3,
         ∃ Z : ℕ → SolutionOn (I := 𝓡 3) (M := S3) (RealTimeInterval.closed 0 τ hτ.le),
         ∃ hZ : ∀ j, IsSolutionOn (Z j),
@@ -209,7 +209,7 @@ theorem exists_uniform_complete_cap_reference_core_restarts
   refine ⟨τ, hτ, B, hB, ΛZ, hΛZ, CZ, LZ, hCZ, hLZ, ?_⟩
   intro g hlower hjets north
   have hcomplete : RiemannianMetricComplete g :=
-    RiemannianMetricComplete.of_lower DifferentialGeometry.PDE.RicciFlow.StandardCap.metric_complete hell hlower
+    RiemannianMetricComplete.of_lower DifferentialGeometry.RicciFlow.StandardCap.metric_complete hell hlower
   choose Z hZ hflowProps using fun j : ℕ =>
     hflow (compactDoubleTruncationMetric north (compactCapApproximationRadius (j + 2))
       (compactCapApproximationRadius_large (j + 2)) g)
@@ -263,4 +263,4 @@ theorem exists_uniform_complete_cap_reference_core_restarts
     have hthree := sqrt_normSq_metricRm04_le_ricci_three (co.gInf t) x
       (by change Module.finrank ℝ E3 = 3; exact finrank_euclideanSpace_fin)
     nlinarith only [hsqrt, hthree]
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

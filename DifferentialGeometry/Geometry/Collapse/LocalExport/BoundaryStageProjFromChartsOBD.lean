@@ -2,21 +2,6 @@ import DifferentialGeometry.Topology.Manifold.SmoothChartBaseManifoldOBD
 import DifferentialGeometry.Topology.Manifold.OpenSubtype
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.RowsLinkOfStageSrc74
 
-/-!
-# A smooth stage over `W` from embedded parametrizations of the base (lane S-BD2, suffix `_OBD`)
-
-Stage lift kernel (boundary landing, `hlift`). Let `f : W → H` be smooth on an open `X ⊆ W°` into a
-finite-dimensional normed space, mapping `X` into `B ⊆ H`, with `rank df = k` on `X`, and let `B`
-have at every point a smooth embedded `k`-parametrization onto a relatively open piece (the
-`SmoothProductChartAt_BIFc` base data). Then `B` is a smooth `k`-manifold
-    (`SmoothChartBaseManifoldOBD`)
-and `f|X : X → B` is a smooth submersion: a `StageProj74 W k` with parent `X` whose base is the
-subtype `B`, embedded in `H` by `ι = Subtype.val`, in the form `StageIdentSrc_LND74`.
-
-* **`exists_stageProj_of_charts_OBD`**: `∃ Q : StageProj74 W k, ∃ ι, StageIdentSrc_LND74 Q f ι X ∧
-  range ι = B`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -24,11 +9,10 @@ noncomputable section
 open Set Function Metric Manifold Topology
 open scoped ContDiff Manifold Topology
 open DifferentialGeometry DifferentialGeometry.Topology.Manifold
-open GC.Endpoint GC.GraphManifold GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-/-- **A stage over `W` from embedded parametrizations of the base.** -/
 theorem exists_stageProj_of_charts_OBD {W : CompactCarrier.{0}} {k : ℕ}
     {H : Type} [NormedAddCommGroup H] [NormedSpace ℝ H] [FiniteDimensional ℝ H]
     (f : W.Carrier → H) {X : Set W.Carrier} (hX : IsOpen X) (hXi : X ⊆ (W.interior : Set W.Carrier))

@@ -1,10 +1,9 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedVolume.Rigidity.ExponentialCoverage
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedLength.FinitePoleSpacetimeRegularity
 
-
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle Set
 open DifferentialGeometry.Geometry.Curvature
@@ -39,4 +38,4 @@ theorem redLength_joint_contMDiffOn_of_redVolume_eq_one
     exact mem_univ y
   exact hy
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

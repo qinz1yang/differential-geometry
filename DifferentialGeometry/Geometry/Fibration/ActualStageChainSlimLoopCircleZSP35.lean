@@ -1,33 +1,15 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainSlimBundleEFE
 import DifferentialGeometry.Topology.Ehresmann.LoopCircleSubmersionZSP35
 
-/-!
-# ZSP04, closed side: the circle branch of the slim bundle (S1) on the chain
-
-Lane S-ZSP04, group G18 (draft 74 D74-10 / S1, ZSP04 B:6531–6595: "on a circle component it gives
-the actual surface mapping torus"). Kernel: `Topology/Ehresmann/LoopCircleSubmersionZSP35.lean`
-(`exists_loop_circle_submersion_ZSP35`). The model is the tree's `SlimModel.overCircle`: a smooth
-submersion `p` to `S¹` with an actual embedded standard surface as the fibre over `1` on a piece
-without boundary (monodromy kept; no product is asserted).
-
-* `Gaf02ChainEJA.slim_loop_circle_ZSP35` (final family, `K ≥ 5`): for ANY smooth compact
-  one-dimensional domain `D` of the slim base `Bs` and every loop `j` of `D`, the preimage
-  `O_j = f₃⁻¹(range (loop j))` is open and compact in `M`, and there is `p : M → S¹` smooth on
-  `O_j` with onto differential, recording the base position (`p x = e^{2π i t} ↔ f₃ x = loop j t`),
-  whose fibre over `1` is the range of a standard `ClosureSphere` or `Torus` whole fibre.
-
-Consumer: `slim_loop_circle_C14Z_ZSP35`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
-open GC.GraphManifold GC.Endpoint
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Topology DifferentialGeometry.Topology.Ehresmann
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -58,10 +40,6 @@ variable {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3} {cadj : ℝ}
   {P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
     T V vs ζ Λz oM}
 
-/-- **The slim circle branch (S1) on the final family**: over every loop `j` of a smooth compact
-one-dimensional domain `D ⊆ Bs`, the whole preimage `O_j = f₃⁻¹(range (loop j))` is open and
-compact, and a circle-valued map `p`, smooth with onto differential on `O_j`, records the position
-over the loop; the fibre over `1` is a standard whole `S²` or `T²`. -/
 theorem slim_loop_circle_ZSP35
     (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
     (hK : 5 ≤ K) (D : SmoothCompactOneDomain_BCF C.slimBs_ZSP35) (j : Fin D.l) :
@@ -113,9 +91,6 @@ end Gaf02ChainEJA
 
 section Consumer
 
-/-- **Consumer: the circle branch over the loops of ZSP04's `D₃`** on the final family: for the
-`K₃, D₃ = K₃ ∩ C₃` of `zsp04_D3_ZSP35`, over every loop `j` of `D₃` the whole preimage is an open
-compact set carrying a circle-valued map, smooth with onto differential. -/
 theorem slim_loop_circle_C14Z_ZSP35 {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3} {cadj : ℝ}
     {P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM}

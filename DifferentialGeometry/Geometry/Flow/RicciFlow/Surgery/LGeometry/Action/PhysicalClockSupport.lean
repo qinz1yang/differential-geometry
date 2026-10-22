@@ -1,4 +1,12 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.CostDefs
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryRestriction
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.Defs
+import DifferentialGeometry.Analysis.Calculus.Manifold.AbsolutelyContinuous
+import DifferentialGeometry.Analysis.Integration.Integral.LowerBounded
+import Mathlib.Analysis.SpecialFunctions.Sqrt
+import Mathlib.Algebra.BigOperators.WithTop
+import DifferentialGeometry.Topology.Order.InfimumAddition
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.AbsoluteContinuity
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.Basic
 import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
 import DifferentialGeometry.Geometry.Operator.Gradient.Regularity
 
@@ -9,15 +17,12 @@ open Set Filter
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman
 open scoped Manifold ContDiff Topology BigOperators
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 universe u
 
-/-- Convert the same original-history clock support to physical time. The
-original endpoint velocity is retained; its speed term cancels against the
-trace term without a free-endpoint minimum or a zero-velocity premise. -/
 theorem physical_clock_support_of_same_history_jets
     (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
     (T Bfloor : ℝ) {v : ℝ} (hv : 0 < v)
@@ -161,4 +166,4 @@ theorem physical_clock_support_of_same_history_jets
   refine ⟨hOmega, hqOmega, hA, hvalue, hnear, ?_, hgrad, hderiv, hlap, hheat⟩
   simpa only [hroot] using hcost
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

@@ -15,7 +15,7 @@ import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SectionalCurvature
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Set
 open DifferentialGeometry.Geometry.Curvature
@@ -266,10 +266,9 @@ private theorem closed_past_product_morse
     exact DimensionThree.metricScalarAt_pos_of_mem_nonnegativeCone_of_curvatureOperator_rank_one
       hdim _ _ (hcone t ht _) (hrank t ht _)
 
+end DifferentialGeometry.RicciFlow
 
-end DifferentialGeometry.PDE.RicciFlow
-
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 open Set Geometry.Curvature Topology.Morse
 open scoped _root_.Manifold ContDiff
 universe uE uH uM
@@ -355,4 +354,4 @@ theorem exists_positive_surface_global_product_on_closed_past_of_curvatureOperat
       Diffeomorph.pullbackMetricCross_refl]
     rfl
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

@@ -21,7 +21,7 @@ open DifferentialGeometry.TensorMetric
 open DifferentialGeometry.Tensor.RicciIdentity
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.Analysis.Spectral
+open DifferentialGeometry.RicciFlow DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
@@ -31,12 +31,12 @@ noncomputable section
 open Bundle Filter MeasureTheory Set
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
-namespace DifferentialGeometry.PDE.RicciFlow.Entropy
+namespace DifferentialGeometry.RicciFlow.Entropy
 
 open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.PDE.RicciFlow.Evolution.Volume
+open DifferentialGeometry.RicciFlow.Evolution.Volume
 
 open DifferentialGeometry.Integral.DivergenceTheorem
 open DifferentialGeometry.Integral.L2
@@ -2141,4 +2141,4 @@ theorem gallim_unit_pos
       intro s hs
       exact (hmass s hs).trans hmass0
 
-end DifferentialGeometry.PDE.RicciFlow.Entropy
+end DifferentialGeometry.RicciFlow.Entropy

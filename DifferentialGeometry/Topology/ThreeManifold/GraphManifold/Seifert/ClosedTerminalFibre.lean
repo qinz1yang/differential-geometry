@@ -1,38 +1,15 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TerminalUnionPrimeTwo
 
-/-!
-# The fibre of a closed block is central
-
-Chapter 5 plan P5, closed-block fibre centrality. A Seifert block has at most three fillings
-(`fillingCount ≤ k ≤ 3`), and neither the zero/one-filling case
-(`exists_fibreClass_commute_of_fillingCount_le_one`) nor the two-filling case
-(`exists_fibreClass_commute_of_fillingCount_eq_two`) uses a free port. The new case is three
-fillings, one more level of the nested van Kampen argument of the two-filling case.
-
-Three fillings `m₀, m₁, m₂` with left regions `Lᵢ` (solid torus side) and right regions `Rᵢ`.
-The middle region `R₀ ∩ R₁ ∩ R₂` is the product piece with three seam collars
-(`isPathConnected_middle₃`), and three nested collar shrinks retract it π₁-bijectively onto the
-product piece (`exists_bijective_middleRetraction₃`). The fibre is then central in
-`R₁ ∩ R₂ = L₀ ∪ (R₀ ∩ R₁ ∩ R₂)`, in `R₂ = L₁ ∪ (R₁ ∩ R₂)` and in the block `L₂ ∪ R₂`
-(`commute_of_cover` three times, moving the base point along the product piece in between;
-`exists_fibreClass_commute_of_fillingCount_eq_three`). Hence every block over a closed carrier
-has a central fibre class (`exists_closedFibreClass_commute`).
-
-The data `(3, 1), (3, 1), (3, -2)` give a closed block with three cones and
-`orbChi = 0 = euler` (`exists_closedData_orbChi_eq_zero_euler_eq_zero`): the nonpositive branch
-of P5 cannot rely on a nonzero Euler number.
--/
-
 set_option autoImplicit false
 
 noncomputable section
-open Set CategoryTheory DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint
-open GC.GraphManifold DifferentialGeometry.Topology.VanKampen
+open Set CategoryTheory DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.VanKampen
 open scoped Topology ContinuousMap unitInterval
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace SeifertBlock
 
@@ -314,10 +291,10 @@ private theorem exists_fibreClass_commute_of_three_fillings
   have hid : Function.Bijective (FundamentalGroup.map (f'.comp ιV₀) p₀) := by
     rw [hcomp]
     exact bijective_map_homeomorph (Homeomorph.refl _) p₀
-  rw [GC.Topology.fundamentalGroup_map_comp, MonoidHom.coe_comp] at hid
+  rw [DifferentialGeometry.Topology.fundamentalGroup_map_comp, MonoidHom.coe_comp] at hid
   have hf' : Function.Bijective (FundamentalGroup.map f' (ιV₀ p₀)) := by
     change Function.Bijective (FundamentalGroup.map (fM.comp ⟨eM, eM.continuous⟩) (ιV₀ p₀))
-    rw [GC.Topology.fundamentalGroup_map_comp, MonoidHom.coe_comp]
+    rw [DifferentialGeometry.Topology.fundamentalGroup_map_comp, MonoidHom.coe_comp]
     exact (hfMb _).comp (bijective_map_homeomorph eM _)
   have hιV₀ : Function.Bijective (FundamentalGroup.map ιV₀ p₀) :=
     (Function.Bijective.of_comp_iff' hf' _).mp hid
@@ -386,7 +363,7 @@ private theorem exists_fibreClass_commute_of_three_fillings
         G.rightRegion (B.seam m₂)), ↥(Subtype.val ⁻¹' (G.rightRegion (B.seam m₁) ∩
           G.rightRegion (B.seam m₂)) : Set (G.rightRegion (B.seam m₂))))) _
         (bijective_map_homeomorph e₁ _).2 _ hcen₀ g
-      rwa [← MonoidHom.comp_apply, ← GC.Topology.fundamentalGroup_map_comp] at h)
+      rwa [← MonoidHom.comp_apply, ← DifferentialGeometry.Topology.fundamentalGroup_map_comp] at h)
     (fun θ => Or.inr (hloop m₁ _ θ))
   have hcen₁ := commute_iff_of_conj _ _ _ (turnLoop_naturality B.product.turn
     ((subsetToAmbient _).comp ιV₁) (PathConnectedSpace.somePath p₁ p₂)) hinner₁
@@ -447,4 +424,4 @@ theorem exists_closedData_orbChi_eq_zero_euler_eq_zero :
   · norm_num [SeifertData.orbChi]
   · norm_num [SeifertData.euler]
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

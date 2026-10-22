@@ -4,7 +4,7 @@ import DifferentialGeometry.Geometry.Metric.Approximation.PointedConvergence
 open Set Filter Metric
 open scoped Topology
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 variable {A : ℕ → Type*} [∀ i, MetricSpace (A i)]
 variable {Y ι : Type*} [MetricSpace Y] [ProperSpace Y] [Finite ι]
@@ -60,7 +60,7 @@ theorem PointedGHConverges.exists_calibrated_lines_of_opposite_radial_isometries
     (fun i => h.eventually_approx (hepos i) (her i))
   let f (i : ℕ) : PointedBallApprox (o (β i)) p (r i) (e i) := Classical.choice (hf i)
   obtain ⟨Q, hQLip, hQbase, hQalign, hQcal, γ, φ, hγ, hγ0, hφ, hcontrol⟩ :=
-    GC.MetricGeometry.exists_calibrated_lines_of_opposite_radial_isometries f hr hezero
+    DifferentialGeometry.MetricGeometry.exists_calibrated_lines_of_opposite_radial_isometries f hr hezero
       (fun i => aPlus (β i)) (fun i => aMinus (β i)) (fun i j => hLpos (β i) j)
       (fun j => (hL j).comp hβ.tendsto_atTop)
       (fun i j => qPlus (β i) j) (fun i j => qMinus (β i) j)
@@ -76,4 +76,4 @@ theorem PointedGHConverges.exists_calibrated_lines_of_opposite_radial_isometries
     (fun i j => hQalign (φ i) j), (fun i j => hQcal (φ i) j), γ, hγ, hγ0, ?_⟩
   exact hcontrol
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

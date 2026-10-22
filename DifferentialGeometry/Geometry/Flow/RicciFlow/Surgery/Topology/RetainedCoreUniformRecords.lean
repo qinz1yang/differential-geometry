@@ -10,7 +10,7 @@ open Set Filter
 open Bundle Manifold
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+namespace DifferentialGeometry.RicciFlow.Extinction.Families
 
 def UpperRightDiniSlopeBound (W : ℝ → ℝ) (c t : ℝ) : Prop :=
   ∃ m : ℝ, -3 / (4 * (t + c)) ≤ m ∧
@@ -21,7 +21,7 @@ theorem upperRightDiniLE_of_slopeBound {W : ℝ → ℝ} {c t : ℝ} (hc : 0 < c
     (hWt : 0 ≤ W t) (h : UpperRightDiniSlopeBound W c t) :
     UpperRightDiniLE W t (-2 * Real.pi + 3 * W t / (4 * (t + c))) := by
   obtain ⟨m, hm, hbound⟩ := h
-  exact DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.upperRightDiniLE_of_incrementBound
+  exact DifferentialGeometry.RicciFlow.Surgery.Topology.upperRightDiniLE_of_incrementBound
     hc ht (Filter.EventuallyEq.refl (𝓝[>] t) W) rfl hWt hm hbound
 
 theorem upperRightDiniSlopeBound_linearWeight {H : ℝ} {c t : ℝ} (hc : 0 < c)
@@ -61,11 +61,11 @@ theorem scalarComparisonHypotheses_of_slopeBound {c H : ℝ} {E : Set ℝ} {W : 
   dini := fun t ht htE =>
     upperRightDiniLE_of_slopeBound hc ht.1 (hnonneg t ⟨ht.1, ht.2.le⟩) (hslope t ht htE)
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+end DifferentialGeometry.RicciFlow.Extinction.Families
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+open DifferentialGeometry.RicciFlow.Extinction.Families
 
 universe u
 
@@ -165,14 +165,14 @@ theorem ObservationTower.uniformRecordsAbove_empty (P : OrientedThreeStage.{u})
       exact @ObservationTower.empty_absorbing P g
         ((RetainedCoreObservationTower.empty P g).toObservationTower) 0 b le_rfl hb.le hb.le h0)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery
+namespace DifferentialGeometry.RicciFlow.Surgery
 
 universe u
 
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Extinction.Families
 
 theorem hasCoreCompatibleObservationTower_of_retainedCoreTower_uniformRecordsAbove
     (M : DifferentialGeometry.Topology.ConnectedClosedOrientedManifold.{u} 3)
@@ -230,4 +230,4 @@ theorem hasExtinctObservationTower_of_retainedCoreTower_isEmpty_above_threshold
   hasExtinctObservationTower_of_retainedCoreTower_uniformRecordsAbove M g T hbfr hctrl
     (T.toObservationTower.uniformRecordsAbove_iff_isEmpty_above_threshold.mpr h)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery
+end DifferentialGeometry.RicciFlow.Surgery

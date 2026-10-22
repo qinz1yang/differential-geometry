@@ -30,4 +30,3 @@ theorem toTopology_eq_of_locally_dist_eq {X : Type*} (m m' : PseudoMetricSpace X
     exact hy'.trans_le (min_le_left _ _)
 
 end PseudoMetricSpace
-

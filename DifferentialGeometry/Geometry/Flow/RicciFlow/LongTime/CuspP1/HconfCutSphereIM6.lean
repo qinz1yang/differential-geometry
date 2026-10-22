@@ -3,36 +3,22 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.SurgerySepWi
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.SurgeryNeckSG
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SurvivorConfinementIM6
 
-/-!
-# `hconfT` ⇐ 切割球面上的 IMS06′ + 边界环在存活侧（O-W-IMS06 G13，后缀 `_IM6`）
-
-把 G12 的 `hconfT`（tight window 上的公共紧控制）用 S-A14-SURGERY-2 G3′ 的真定理展开：
-`window_event_stages_SG2`（⇒ `Fs = i.castSucc`、`Ls = i.succ`）+ `exists_window_separation_SG2`
-（`pr.records N i`，`hcol` 由 `exists_late_collar_SG pr hdec`）给与 `s` 无关的紧 `KD` 与每个 `s` 的 `U V`；
-c5 的拓扑核心 `range_subset_of_separation_IM6`（G2）。剩余显式前提只有两条（均对晚期 `s`、每个 `_HC2` 盘）：
-* `hcut`：IMS06′ 在切割球面上——盘不碰 `e_s '' Σ_b`（`Σ_b = neckSlab (pr.records N i) b {50}`，
-  原 neck 坐标 `z = ±51`）；产出 = c3（G9）+ NECK G4 + band（中心 z_s = 50）+ G8 缩放；
-* `hγ`：`γ_s` 在 `range ι_s` 里且不碰 `e_s '' N_b`（`N_b = neckSlab … (Icc 0 50)`）；产出 = G10（`hneg`
-  + `N_b` 上 `R ≥ 0`）+ cusp collar ⊆ survivor domain。
--/
-
 set_option autoImplicit false
 noncomputable section
 
 open Set Function Filter Manifold
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.MinimalSurface
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology GC.Endpoint GC.LongTime
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff Topology
 
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g} {K : ℕ}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
   {cores : PersistentHyperbolicCores F K}
 
-/-- **G13 主定理**：`hcut` + `hγ`（+ `pr`、`hdec`）⇒ G12 的 `hconfT`。 -/
 theorem hconfT_of_cut_sphere_IM6 {δ : ℝ → ℝ} (pr : AnalyticSurgeryProfile F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
     (M : PrescribedCuspMeridianTop_CPQ cores)
@@ -145,11 +131,4 @@ theorem hconfT_of_cut_sphere_IM6 {δ : ℝ → ℝ} (pr : AnalyticSurgeryProfile
       neckSlab_SG2 (pr.records N i) b {50}})
     (fun x hx => hsep x fun b hb => hx ⟨b, hb⟩) (fun ζ ⟨b, hb⟩ => hS b ζ hb) hζ₀).trans hUK
 
-/-- consumer：G13 ⇒ G12 ⇒ G3：O-W-ASSEMBLY 的 `hleftE` ⇐ `hcut` + `hγ`（+ `pr`、`hdec`）。 -/
-example {δ : ℝ → ℝ} (pr : AnalyticSurgeryProfile F δ)
-    (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
-    (M : PrescribedCuspMeridianTop_CPQ cores) :=
-  fun hcut hγ => ht_left_at_event_IM6 M
-    (hpkt_of_tight_window_IM6 M (hconfT_of_cut_sphere_IM6 pr hdec M hcut hγ))
-
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

@@ -3,24 +3,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBcg07RowBGR
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryV2bConsumersBGR
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryFrontierM1BGR
 
-/-!
-# BCG07 07.g3, second half: the slim base domain near a cusp frontier point (lane O-BD2b)
-
-Lane O-BD1 (by O-BD2b, suffix `_OBD`), group G3c. Blueprint BCG07 g3: `D₃ = f₃(M₁ ∩ X₃)` has
-smooth boundary "whose cusp equation is `u_b/v_b − 40 = 0`". With the base cusp function
-`φ_b = J_b¹ − 40 J_b²` of G3b (`φ_b ∘ f₃ = u_b − 40 v_b`, base differential `≠ 0`):
-
-* `exists_open_fibre_subset_of_proper_OBD` (generic tube lemma): for a proper restriction
-  `f|U : U → B` and an open `N` containing the whole fibre over `y₀ ∈ B`, some open `O ∋ y₀` has
-  all its `U`-fibres inside `N` (from `isClosed_relImage_of_proper_BGR`);
-* `relImage_iff_of_local_sublevel_OBD` (generic): the local sublevel description of `M`;
-* **`BoundaryGaf02ChainE.slimBaseDomain_cuspEquation_OBD`** (A4 data `Bs`, `WF` v2b; the zero
-  domains `Z`; E4b premises): if the cusp front `H_b` meets `X₃`, then `H_b` is the whole slim
-  fibre over ONE point `y₀ ∈ B₃` with `φ_b y₀ = 0`, and on an open `O ∋ y₀`,
-  `D₃ ∩ O = {y ∈ B₃ ∩ O | 0 ≤ φ_b y}` — `D₃` is cut out near `y₀` by the cusp equation, whose
-  base differential is nonzero (G3b `cuspBase_differential_ne_zero_OBD`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -28,10 +10,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Analysis DifferentialGeometry.Topology GC.GraphManifold
-  GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -49,9 +31,6 @@ section Generic
 
 variable {X Y : Type*} [TopologicalSpace X]
 
-/-- **Tube lemma for a proper restriction**: if `f|U : U → B` is proper (compact preimages of
-compact subsets of `B = f(U)`) and the whole fibre over `y₀ ∈ B` lies in the open `N`, then some
-open `O ∋ y₀` has every `U`-fibre over `O` inside `N`. -/
 theorem exists_open_fibre_subset_of_proper_OBD [MetricSpace Y] {f : X → Y} {U : Set X}
     {Bs : Set Y} (hcont : ContinuousOn f U) (himg : f '' U = Bs)
     (hproper : ∀ Kc ⊆ Bs, IsCompact Kc → IsCompact (U ∩ f ⁻¹' Kc)) {N : Set X} (hN : IsOpen N)
@@ -71,10 +50,6 @@ theorem exists_open_fibre_subset_of_proper_OBD [MetricSpace Y] {f : X → Y} {U 
     rw [← hteq] at hmem
     exact hqO hmem
 
-/-- **The local sublevel description of a relative image**: if near the fibres over `O` the set
-`M = (int(A ∪ C))ᶜ` is described by `C ∩ N = {F ≤ 0}`, the level `{F = 0}` lies in `M`, the
-fibres over `O` lie in `N \ A`, and `F = φ ∘ f`, then over `O` the relative image `f(M ∩ U)` is
-`{0 ≤ φ}`. -/
 theorem relImage_iff_of_local_sublevel_OBD {f : X → Y} {U : Set X} {Bs : Set Y}
     (himg : f '' U = Bs) {A Cs M N : Set X} (hM : M = (interior (A ∪ Cs))ᶜ) (hN : IsOpen N)
     {F : X → ℝ} {φ : Y → ℝ} (hF : ContinuousOn F N) (hpb : ∀ q, φ (f q) = F q)
@@ -126,7 +101,6 @@ namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-/-- The removed set split at the cusp `i`: `⋃ Z_k ∪ C_∂ = (⋃ Z_k ∪ ⋃_{j ≠ i} C_j) ∪ C_i`. -/
 theorem removed_split_OBD (i : Fin S.packet.cusp.count) :
     (⋃ k, C.toChain.actualZeroDomain_BIFc k) ∪ C.toChain.cuspCores_BIF =
       ((⋃ k, C.toChain.actualZeroDomain_BIFc k) ∪ ⋃ (j) (_ : j ≠ i), C.toChain.cuspCore_BIF j) ∪
@@ -144,7 +118,6 @@ theorem removed_split_OBD (i : Fin S.packet.cusp.count) :
     · exact Or.inr ⟨j, hj⟩
     · exact Or.inr ⟨i, h⟩
 
-/-- The cusp front avoids the other removed sets: the zero domains and the other cores (E4b). -/
 theorem cuspFront_subset_sep_OBD {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
     (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
@@ -168,7 +141,6 @@ theorem cuspFront_subset_sep_OBD {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 1000
     obtain ⟨hji, hxj⟩ := mem_iUnion.mp hj
     exact disjoint_left.mp (hspec.pairwise_disjoint i j (Ne.symm hji)) hxC hxj
 
-/-- The removed set without the core `i` is closed. -/
 theorem isClosed_removed_sep_OBD {Bs : BoundaryGaf02BasesV2 C.toChain}
     (Z : BoundaryActualZeroDomains_BIFc C.toChain Bs) {rd : ℝ} (hrd : 0 < rd)
     (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
@@ -181,7 +153,6 @@ theorem isClosed_removed_sep_OBD {Bs : BoundaryGaf02BasesV2 C.toChain}
     (isClosed_iUnion_of_finite fun j => isClosed_iUnion_of_finite fun _ =>
       (hspec.compact_core j).isClosed)
 
-/-- The cusp front lies in `M₁` (it lies in `∂M₁`, and `M₁` is closed). -/
 theorem cuspFront_subset_M₁_OBD {Bs : BoundaryGaf02BasesV2 C.toChain}
     (Z : BoundaryActualZeroDomains_BIFc C.toChain Bs) {rd : ℝ} (hrd : 0 < rd)
     (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
@@ -195,10 +166,6 @@ theorem cuspFront_subset_M₁_OBD {Bs : BoundaryGaf02BasesV2 C.toChain}
   have hcl : IsClosed C.toChain.M₁_BIFc := isOpen_interior.isClosed_compl
   exact hcl.frontier_subset hfr
 
-/-- **BCG07 07.g3, the slim base domain near a cusp frontier point** (A4 data `Bs`, `WF` v2b; the
-zero domains `Z`; E4b premises): if the cusp front `H_b` meets `X₃`, it is the whole slim fibre
-over ONE `y₀ ∈ B₃` with `φ_b y₀ = 0`, and on an open `O ∋ y₀` the slim base domain is cut out by
-the cusp equation: `D₃ ∩ O = {y ∈ B₃ ∩ O | 0 ≤ φ_b y}`. -/
 theorem slimBaseDomain_cuspEquation_OBD {Bs : BoundaryGaf02BasesV2 C.toChain}
     (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) (Z : BoundaryActualZeroDomains_BIFc C.toChain Bs)
     {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)

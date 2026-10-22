@@ -3,20 +3,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HsepBridgeHS
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6DrvJ10HelpJP
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Dist.PrefixTransportC11G2
 
-/-!
-# FSUP W2-B'：final 截断帧 `E` 的 records / HI / `hfinX` / `hsepT` / final slab 导数界（`_FS`）
-
-`P6DrvResJ10JP` 的 `eventPrefix` 件的 final 孪生：
-* `finalE_FS`（abbrev）：`E := ((K.prefixAt last).extendAt … finalSlab …)`；
-* `finalPrefixRecords_FS`：K 的 late records ⇒ `E` 的 late records（`geometricCutoffRecordOfPrefix` 后
-  `GeometricCutoffRecord.extendHorizon`，同 `eventPrefixRecords_C11G2`）；`static` 逐点相等 / `hcan`；
-* `inFixedHI_final_FS`：K 层 Pre841 native HI 形 ⇒ E 的同形；
-* `hfinX_final_FS`：K 层基点到 seed 的 edist 有限 ⇒ E 帧同形；
-* `hsepT_final_FS`：K 帧 `hsep`（T0K 供给）⇒ E 帧 `hsepT`；
-* `finalSlab_derivativeBound_FS`：final slab 的导数界常数 / 阈值 / 终点搬运。
-PROVED，无新前提。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -27,7 +13,7 @@ open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -35,14 +21,11 @@ namespace RetainedCoreHistory
 
 variable (K : RetainedCoreHistory.{u})
 
-/-- final 截断 history `E`（时刻 `T ∈ (time last, horizon)`）。 -/
 abbrev finalE_FS (hfin : K.time (Fin.last K.eventCount) < K.horizon) {T : ℝ}
     (hT : K.time (Fin.last K.eventCount) < T) (hTs : T < K.horizon) : RetainedCoreHistory.{u} :=
   (K.prefixAt (Fin.last K.eventCount)).extendAt (K.prefixAt_time_last _)
     ((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl) (K.final_initial hfin) hT hTs
 
-/-- **record adapter（final，`_FS`）**：K 的 `GeometricCutoffRecord`（事件 `castLE e`）⇒ `E` 的 record
-（事件 `e`）。 -/
 def finalPrefixRecord_FS (hfin : K.time (Fin.last K.eventCount) < K.horizon) {T : ℝ}
     (hT : K.time (Fin.last K.eventCount) < T) (hTs : T < K.horizon) {p : CutoffParameters}
     (e : Fin (K.finalE_FS hfin hT hTs).toHistory.eventCount)
@@ -53,7 +36,6 @@ def finalPrefixRecord_FS (hfin : K.time (Fin.last K.eventCount) < K.horizon) {T 
     (((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl).closedPrefix T hT hTs)
     (K.final_initial hfin) (K.geometricCutoffRecordOfPrefix (Fin.last K.eventCount) R)
 
-/-- **late records 沿 final 截断帧（`_FS`）**。 -/
 def finalPrefixRecords_FS (hfin : K.time (Fin.last K.eventCount) < K.horizon) {T : ℝ}
     (hT : K.time (Fin.last K.eventCount) < T) (hTs : T < K.horizon) {p : CutoffParameters}
     {T₀ : ℝ}
@@ -64,7 +46,6 @@ def finalPrefixRecords_FS (hfin : K.time (Fin.last K.eventCount) < K.horizon) {T
   fun e he => K.finalPrefixRecord_FS hfin hT hTs e
     (records (Fin.castLE (Nat.le_of_lt_succ (Fin.last K.eventCount).isLt) e) he)
 
-/-- `hcan` 沿 final 截断帧原样。 -/
 theorem finalPrefixRecords_hcan_FS (hfin : K.time (Fin.last K.eventCount) < K.horizon) {T : ℝ}
     (hT : K.time (Fin.last K.eventCount) < T) (hTs : T < K.horizon) {p : CutoffParameters}
     {T₀ : ℝ}
@@ -75,7 +56,6 @@ theorem finalPrefixRecords_hcan_FS (hfin : K.time (Fin.last K.eventCount) < K.ho
       (((K.finalPrefixRecords_FS hfin hT hTs records) e he).static b).hasCanonicalWindow :=
   fun e he b => hcan (Fin.castLE (Nat.le_of_lt_succ (Fin.last K.eventCount).isLt) e) he b
 
-/-- **G1：pinching 沿 final 截断帧（`_FS`）**：K 层 Pre841 native 形 ⇒ `E` 的同形（对所有 `τ ≤ T`）。 -/
 theorem inFixedHI_final_FS (hfin : K.time (Fin.last K.eventCount) < K.horizon) {T : ℝ}
     (hT : K.time (Fin.last K.eventCount) < T) (hTs : T < K.horizon) {a₀ : ℝ}
     (hpin : ∀ (τ' : Icc (0 : ℝ) K.toHistory.horizon) (x : (K.toHistory.stageAt τ').Carrier),
@@ -98,7 +78,6 @@ theorem inFixedHI_final_FS (hfin : K.time (Fin.last K.eventCount) < K.horizon) {
   rw [hmv]
   exact h
 
-/-- **`hfinX` 搬运（final，`_FS`，PROVED）**：K 层基点到 seed 点的 edist 有限 ⇒ E 帧（`Tn^E = τ`）同形有限。 -/
 theorem hfinX_final_FS (hfin : K.time (Fin.last K.eventCount) < K.horizon) {T : ℝ}
     (hT : K.time (Fin.last K.eventCount) < T) (hTs : T < K.horizon)
     (E : ObservedHistory.{u}) (hE : E = (K.finalE_FS hfin hT hTs).toHistory)
@@ -147,8 +126,6 @@ theorem hfinX_final_FS (hfin : K.time (Fin.last K.eventCount) < K.horizon) {T : 
       ((K.finalE_FS hfin hT hTs).toHistory.activeStage_mono hsTE)) yE) hττ
   exact fun h => hfinK (e2.symm.trans (e3.symm.trans h))
 
-/-- final slab 的导数界：`(Ctime, Q, 截断终点 min horizon Tmax)` ⇒ `(2 Ctime, 2 q)` 于 `T`
-（`Q ≤ q`，`0 ≤ q`，`T ≤ horizon`，`T ≤ Tmax`）。 -/
 theorem finalSlab_derivativeBound_FS (hfin : K.time (Fin.last K.eventCount) < K.horizon)
     {Ctime : ℝ≥0} {Q q T Tmax : ℝ} (hq : Q ≤ q) (hq0 : 0 ≤ q) (hT : T ≤ K.horizon)
     (hTm : T ≤ Tmax)
@@ -165,8 +142,6 @@ end RetainedCoreHistory
 
 namespace ObservedHistory
 
-/-- **`hsepT` 桥（final，`_FS`，PROVED）**：K 帧 `hsep`（窗口内事件 `2·max(3/(1/100)², C·R) < scale`）⇒
-E 帧 `hsepT`（`2·max(3/r², C·R) < scale`，records 取 `finalPrefixRecords_FS`）。 -/
 theorem hsepT_final_FS {r : ℝ} (hr : 0 < r)
     (K : ℕ → RetainedCoreHistory.{u}) (tK : ℕ → ℝ)
     (htl : ∀ n, (K n).time (Fin.last (K n).eventCount) < tK n) (htK : ∀ n, tK n < (K n).horizon)
@@ -203,4 +178,4 @@ theorem hsepT_final_FS {r : ℝ} (hr : 0 < r)
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

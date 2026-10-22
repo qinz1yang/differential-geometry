@@ -22,7 +22,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-
 theorem laplacian_exp_mul_sub_one
     (g : SmoothRiemannianMetric I M) {ρ : M → ℝ}
     (hρ : ContMDiff I 𝓘(ℝ, ℝ) ∞ ρ) (a : ℝ) (x : M) :

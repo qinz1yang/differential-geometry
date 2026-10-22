@@ -3,20 +3,6 @@ import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.Calculus.Deriv.Comp
 
-/-!
-# Second derivatives in the second slot along a second-order curve (S-CVX calculus kernel)
-
-For `Q : E × E → ℝ` of class `C²` on an open set `U`:
-
-* `secondSlotDeriv Q z = D_b Q(z.1, ·)(z.2)` and `secondSlotDeriv2 Q z = D²_b Q(z.1, ·)(z.2)`;
-* `continuousAt_secondSlotDeriv`, `continuousAt_secondSlotDeriv2`: both are continuous on `U`
-  (joint regularity, `ContDiffAt.fderiv` twice);
-* `hasDerivAt_comp_secondSlot`, `hasDerivAt_secondSlotDeriv_comp`: along a curve `Z` with
-  `Z' = V(Z)` and `(V w).1 = w.2` (a second-order ODE written as a first-order one),
-  `t ↦ Q(a, (Z t).1)` has derivative `D_b Q (Z t).2` and that derivative has derivative
-  `D²_b Q((Z t).2, (Z t).2) + D_b Q((V (Z t)).2)`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -28,11 +14,9 @@ namespace DifferentialGeometry.Geometry.FiniteSoul
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- The derivative of `Q` in its second slot. -/
 def secondSlotDeriv (Q : E × E → ℝ) (z : E × E) : E →L[ℝ] ℝ :=
   fderiv ℝ (fun b => Q (z.1, b)) z.2
 
-/-- The second derivative of `Q` in its second slot. -/
 def secondSlotDeriv2 (Q : E × E → ℝ) (z : E × E) : E →L[ℝ] E →L[ℝ] ℝ :=
   fderiv ℝ (fun b => fderiv ℝ (fun b' => Q (z.1, b')) b) z.2
 
@@ -63,7 +47,6 @@ theorem continuousAt_secondSlotDeriv2 {Q : E × E → ℝ} {U : Set (E × E)} (h
       (z, z.2) := hf'
   exact (ContDiffAt.fderiv (m := 0) (g := Prod.snd) hf contDiffAt_snd (by norm_num)).continuousAt
 
-/-- First derivative along the curve. -/
 theorem hasDerivAt_comp_secondSlot {Q : E × E → ℝ} {a : E} {Z : ℝ → E × E} {Z' : E × E} {t : ℝ}
     (hQ : ContDiffAt ℝ 2 Q (a, (Z t).1)) (hZ : HasDerivAt Z Z' t) (hZ1 : Z'.1 = (Z t).2) :
     HasDerivAt (fun s => Q (a, (Z s).1)) (secondSlotDeriv Q (a, (Z t).1) (Z t).2) t := by
@@ -77,7 +60,6 @@ theorem hasDerivAt_comp_secondSlot {Q : E × E → ℝ} {a : E} {Z : ℝ → E �
   rw [hZ1] at h
   exact h
 
-/-- Second derivative along the curve. -/
 theorem hasDerivAt_secondSlotDeriv_comp {Q : E × E → ℝ} {a : E} {Z : ℝ → E × E} {Z' : E × E}
     {t : ℝ} (hQ : ContDiffAt ℝ 2 Q (a, (Z t).1)) (hZ : HasDerivAt Z Z' t)
     (hZ1 : Z'.1 = (Z t).2) :

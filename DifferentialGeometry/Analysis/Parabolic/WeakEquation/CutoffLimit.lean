@@ -1,7 +1,6 @@
 import DifferentialGeometry.Analysis.Parabolic.WeakEquation.ProductTest
 import DifferentialGeometry.Analysis.Integration.Integral.WeightedCutoffMass
 
-
 noncomputable section
 
 namespace DifferentialGeometry.Geometry.Operator

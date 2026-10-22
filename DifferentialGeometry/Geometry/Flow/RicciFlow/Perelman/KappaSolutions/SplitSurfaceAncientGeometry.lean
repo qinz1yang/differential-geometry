@@ -9,13 +9,13 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian.Topology
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Tensor0SBundle
 open scoped _root_.Manifold ContDiff BigOperators
 
@@ -168,6 +168,6 @@ theorem splitSurface_ancient_geometry {kappa : ℝ}
   · exact pointedFlowNotFlat_of_scalar_ne_zero (I := 𝓡 2) G (by simp) G.basepoint
       (ne_of_gt (hpositive 0 le_rfl G.basepoint))
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

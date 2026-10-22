@@ -1,17 +1,4 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatSectors
-
-/-!
-# The flat triangle is covered by the main set and the vertex discs
-
-Lane B3 (design `docs/geometrization/handoffs/20261004-design-b3-closed-triangle-assembly.md`,
-§1 condition S4 and §3, with review 27's certificate). Every point of the triangle other than the
-outer vertex lies in the main set or in one of the three vertex discs
-(`triangle_diff_subset_cover`): interior points are in the open triangle, wall points close to a
-vertex are in its disc (the patch margin is below `rⱼ sin θⱼ`), the other wall points are in the
-patch of their wall (wall images, wedges on the walls; `mem_cover_of_wallOne`,
-`mem_cover_of_wallZero`, `mem_cover_of_wallTwo`).
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatSectors
 
 set_option autoImplicit false
 
@@ -19,7 +6,7 @@ noncomputable section
 open Set Complex Filter
 open scoped ComplexConjugate ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace ClosedTriangle
 
@@ -234,4 +221,4 @@ theorem triangle_diff_subset_cover :
 
 end ClosedTriangle
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

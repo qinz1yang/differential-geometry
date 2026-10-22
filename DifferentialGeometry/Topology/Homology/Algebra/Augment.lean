@@ -11,7 +11,6 @@ variable {C : Type*} [Category* C] [Abelian C]
   {ε : K.X 0 ⟶ A} {η : L.X 0 ⟶ B} {θ : M.X 0 ⟶ D}
   (hε : K.d 1 0 ≫ ε = 0) (hη : L.d 1 0 ≫ η = 0)
 
-
 def augmentMap (f : K ⟶ L) (a : A ⟶ B) (w : f.f 0 ≫ η = ε ≫ a) :
     K.augment ε hε ⟶ L.augment η hη where
   f
@@ -26,17 +25,14 @@ def augmentMap (f : K ⟶ L) (a : A ⟶ B) (w : f.f 0 ≫ η = ε ≫ a) :
       · simp [ChainComplex.augment]
     simpa only [ChainComplex.augment_d_succ_succ] using! f.comm i j
 
-
 @[simp]
 theorem augmentMap_f_zero (f : K ⟶ L) (a : A ⟶ B)
     (w : f.f 0 ≫ η = ε ≫ a) : (augmentMap hε hη f a w).f 0 = a := rfl
-
 
 @[simp]
 theorem augmentMap_f_succ (f : K ⟶ L) (a : A ⟶ B)
     (w : f.f 0 ≫ η = ε ≫ a) (n : ℕ) :
     (augmentMap hε hη f a w).f (n + 1) = f.f n := rfl
-
 
 @[simp]
 theorem augmentMap_id :
@@ -44,7 +40,6 @@ theorem augmentMap_id :
   apply HomologicalComplex.Hom.ext
   funext n
   cases n <;> rfl
-
 
 theorem augmentMap_comp (hθ : M.d 1 0 ≫ θ = 0)
     (f : K ⟶ L) (g : L ⟶ M) (a : A ⟶ B) (b : B ⟶ D)

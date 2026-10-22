@@ -2,22 +2,6 @@ import DifferentialGeometry.Analysis.ODE.GeodesicLimits.DerivativeLimit
 import DifferentialGeometry.Analysis.Calculus.Compactness.ArzelaAscoli
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 
-/-!
-# CM4.a: `C¹` subsequential limits of geodesic-type curves under uniform coefficient convergence
-
-Chart kernel of the geodesic-limit package (lane CM-L; D-FOUND's CM4.a, design item G5; blueprint
-LC50, A:22511, and LFR18, A:26261, "Arzela–Ascoli on chart intervals" step).
-
-Let `Γ i, ΓInf : F → F →L F →L F` with `Γ i → ΓInf` uniformly on a compact `K` and `ΓInf` continuous
-on `K`. Curves `γ i` in `K` on `[0,T]` with `γ i' = γ' i`, `(γ' i)' = -Γ i (γ i) (γ' i, γ' i)` and
-`‖γ' i‖ ≤ L` have a subsequence converging in `C¹` (uniformly with the velocities) on `[0,T]` to a
-solution of the limit equation, one-sided derivatives at the endpoints included.
-
-No bound on the `Γ i` for small `i` and no Lipschitz bound on any `Γ` is used: the acceleration bound
-holds for a tail, and the limit equation is passed through uniform convergence of the accelerations.
-The interface statement's hypothesis `0 < T` is dropped (unused; for `T < 0` the claim is vacuous).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -27,7 +11,6 @@ open scoped NNReal
 
 namespace DifferentialGeometry.Analysis.ODE.GeodesicLimits
 
-/-- Uniform convergence of pairs, same filter and same domain (metric form). -/
 theorem tendstoUniformlyOn_prodMk {α β β' ι : Type*} [PseudoMetricSpace β]
     [PseudoMetricSpace β'] {p : Filter ι} {F : ι → α → β} {f : α → β} {G : ι → α → β'}
     {g : α → β'} {s : Set α} (hF : TendstoUniformlyOn F f p s) (hG : TendstoUniformlyOn G g p s) :
@@ -38,7 +21,6 @@ theorem tendstoUniformlyOn_prodMk {α β β' ι : Type*} [PseudoMetricSpace β]
   rw [Prod.dist_eq]
   exact max_lt (hi x hx) (hi' x hx)
 
-/-- **CM4.a.** Moving-coefficient geodesic limit (Arzelà–Ascoli on position and velocity). -/
 theorem exists_C1_subseq_limit_of_christoffel_tendsto
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
     {K : Set F} (hK : IsCompact K) (Γ : ℕ → F → F →L[ℝ] F →L[ℝ] F)
@@ -55,7 +37,6 @@ theorem exists_C1_subseq_limit_of_christoffel_tendsto
       TendstoUniformlyOn (fun i => γ' (φ i)) c' atTop (Icc 0 T) ∧
       ∀ t ∈ Icc 0 T, c t ∈ K ∧ HasDerivWithinAt c (c' t) (Icc 0 T) t ∧
         HasDerivWithinAt c' (-(ΓInf (c t) (c' t) (c' t))) (Icc 0 T) t := by
-  -- bounds on the coefficients: `ΓInf` on `K`, and `Γ i` for a tail
   obtain ⟨B, hB⟩ := hK.exists_bound_of_continuousOn (f := ΓInf) hΓInf
   have hconvM : ∀ ε > 0, ∀ᶠ n in atTop, ∀ x ∈ K, dist (ΓInf x) (Γ n x) < ε :=
     (Metric.tendstoUniformlyOn_iff (F := Γ) (f := ΓInf) (p := atTop) (s := K)).mp hconv
@@ -83,7 +64,6 @@ theorem exists_C1_subseq_limit_of_christoffel_tendsto
           mul_le_mul_of_nonneg_right ((Γ i (γ i t)).le_opNorm _) hv0
       _ ≤ (B + 1) * L * L :=
           mul_le_mul (mul_le_mul hΓ hv hv0 (hn.trans hΓ)) hv hv0 hBL
-  -- Lipschitz bounds on `[0,T]`
   have hlipγ : ∀ i, ∀ s ∈ Icc 0 T, ∀ t ∈ Icc 0 T, ‖γ i s - γ i t‖ ≤ L * ‖s - t‖ :=
     fun i s hs t ht =>
       (convex_Icc 0 T).norm_image_sub_le_of_norm_hasDerivWithin_le (hvel i) (hbound i) ht hs
@@ -95,7 +75,6 @@ theorem exists_C1_subseq_limit_of_christoffel_tendsto
     fun i t ht => (hvel i t ht).continuousWithinAt
   have hcontγ' : ∀ i, ContinuousOn (γ' i) (Icc 0 T) :=
     fun i t ht => (hacc i t ht).continuousWithinAt
-  -- the shifted sequence of continuous maps `[0,T] → F × F`
   let f : ℕ → C(Icc (0 : ℝ) T, F × F) := fun n =>
     ⟨(Icc (0 : ℝ) T).domRestrict (fun t => (γ (n + N) t, γ' (n + N) t)),
       ((hcontγ (n + N)).prodMk (hcontγ' (n + N))).domRestrict⟩
@@ -119,7 +98,6 @@ theorem exists_C1_subseq_limit_of_christoffel_tendsto
     (LipschitzWith.uniformEquicontinuous _ Lip hLip).equicontinuous
   obtain ⟨φ₀, G, hφ₀, hG⟩ := DifferentialGeometry.Analysis.arzela_subseq_compact
     (K ×ˢ closedBall (0 : F) L) (hK.prod (isCompact_closedBall 0 L)) f hval hequi
-  -- the limit curves
   let c : ℝ → F := fun t => if h : t ∈ Icc (0 : ℝ) T then (G ⟨t, h⟩).1 else 0
   let c' : ℝ → F := fun t => if h : t ∈ Icc (0 : ℝ) T then (G ⟨t, h⟩).2 else 0
   let φ : ℕ → ℕ := fun n => φ₀ n + N
@@ -152,7 +130,6 @@ theorem exists_C1_subseq_limit_of_christoffel_tendsto
     hconvγ.continuousOn (Eventually.of_forall fun i => hcontγ (φ i)).frequently
   have hc'_cont : ContinuousOn c' (Icc 0 T) :=
     hconvγ'.continuousOn (Eventually.of_forall fun i => hcontγ' (φ i)).frequently
-  -- uniform convergence of the coefficients along the curves
   have hcoefM : ∀ ε > 0, ∀ᶠ i in atTop, ∀ t ∈ Icc 0 T,
       dist (ΓInf (c t)) (Γ (φ i) (γ (φ i) t)) < ε := by
     have h1 := hconvγ.comp_continuousOn_of_isCompact (Ψ := ΓInf) hK

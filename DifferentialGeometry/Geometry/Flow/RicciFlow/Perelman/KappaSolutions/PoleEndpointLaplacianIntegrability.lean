@@ -213,8 +213,8 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.PDE.RicciFlow.Perelman
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open scoped ContDiff _root_.Manifold BigOperators
 
 universe u uE uH

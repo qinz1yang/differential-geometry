@@ -1,19 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SliceBCBDAdaptA2B
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SliceLateCgFinalLocalP6SD
 
-/-!
-# F7 的 `hclosC / hclosCF` 换成登记合同 `HU_P6M5 / HU_final_P6M6`（O-CH11-BCBD-A2 G2，后缀 `_A2B`）
-
-`hbcadC_final_of_HU_sepRho_A2B`：SLICEDICH F7 `hbcadC_final_of_hclosC_sepRho_P6SD` 的陈述逐字（生成器从 F7 源
-:1179–1457 切片），只做两处替换：
-* 删 `hclosC`（:1283–1313）/ `hclosCF`（:1337–1372），
-  加 `hU : ∀ B, HU_P6M5 …`、`hUF : ∀ B, HU_final_P6M6 …`；
-* Hamilton–Ivey 偏移 `aP : ℕ → ℝ` 收成常数 `a₀P`（P6M4 / P6M6 的 `hpin` 形；HINIT 实例 `aP := 0`）。
-证明 = F7 ∘ G1 §3。结论（`∀ A Dd, ∃ C, ∀ φ σ′ Dw T K, …`）不变：`C(A, Dd)` 在 `σ′ / Dw / T / K` 之前，
-A2③ 深度溢出（U 侧 `[v − Bw/R(v,w), v]` 越出 traced 窗底 `(T + σ′)/R`）只在 `HU_P6M5 / HU_final_P6M6` 内，
-二者无 traced-region 前提、本文件不证。生成器 `build-logs/scratch/O-CH11-BCBD-A2/gen/gen2.py`。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -21,16 +8,13 @@ noncomputable section
 open Set Function Filter
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- **F7 ⇐ `HU_P6M5` + `HU_final_P6M6`（`_A2B`，PROVISIONAL[`HU_P6M5`, `HU_final_P6M6`, `hstaySlCF`,
-`hslabK / hderF`（全形，待截断孪生）, `hscaleK`, `hdistQC`, CXJD 族, kernel 切片输入]）**：F7 陈述逐字，
-`hclosC / hclosCF` 两个 binder 换成登记合同（G1 §3）。 -/
 theorem ObservedHistory.hbcadC_final_of_HU_sepRho_A2B
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime' : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {Cg : ℝ} (hCg : 1 ≤ Cg)
@@ -209,7 +193,7 @@ theorem ObservedHistory.hbcadC_final_of_HU_sepRho_A2B
                   ((Kh n).activeStage_mono (hsT n))) (y n) +
               ENNReal.ofReal (L n / Real.sqrt (R n)))
     {rX : ℝ} (hrX : 0 < rX)
-    (hsmall : ∀ n, GC.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) rX)
+    (hsmall : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) rX)
     (hclock : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - rX ^ 2)
     {a₀P : ℝ} (ha₀P : 0 ≤ a₀P)
     (hpin : ∀ n (s : Icc (0 : ℝ) (Kh n).horizon) (x : ((Kh n).stageAt s).Carrier),
@@ -266,4 +250,4 @@ theorem ObservedHistory.hbcadC_final_of_HU_sepRho_A2B
     (aP := fun _ => a₀P) (haP := fun _ => ha₀P) (hpin := hpin) (hRa := hRa) (T₀X := T₀X)
     (hT₀X := hT₀X) (hOldX := hOldX) (hdfin := hdfin)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

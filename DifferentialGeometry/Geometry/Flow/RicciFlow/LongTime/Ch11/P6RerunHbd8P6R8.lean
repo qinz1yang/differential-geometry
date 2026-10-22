@@ -2,20 +2,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6RerunEvent8P
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6RerunFinal8P6R8
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HrestPlusAssembleP6HB
 
-/-!
-# `hbd_P6HB` 的 `hrerunE8` / `hrerunF8` 两槽填入（O-CH11-RERUN8 G3，后缀 `_P6R8`）
-
-* **`hbd8_P6R8`**：结论 = HREST2 `hbd_P6HB` 的结论（`hbd` 槽逐字）；binder = `hbd_P6HB` 的 binder，其中
-  `hrerunE8` / `hrerunF8` 由 G1 `hrerunE8_P6R8` / G2 `hrerunF8_P6R8` 证掉，换成数据 binder **`hgapSS8`** /
-  **`hgapF8`**，并加常数前提（Good 区 `ε` 的精度条件、`0 ≤ C2`；坏点 `0 < η₁ < 1/11`、
-  `p6CoarseC_C11GT6 η₁ ≤ C1₁, C2₁`、`(·).toNNReal ≤ Ctime₁`）。两槽在 `exact` 处不经任何转换（类型逐字；
-  生成器 build-logs/scratch/O-CH11-RERUN8/gen4.py 断言 `hbd_P6HB`、`…_plus_hbd_P6HB` 的两个 binder 文本与冻结
-  合同 `P6HbdLateP6HB` 相同）。
-* 文末 `example`：在 HREST2 G4 `canonicalLateCore_of_normalizedS_plus_hbd_P6HB` 里直接用 G1 / G2 喂这两槽
-  （`epsW` 另取 `≤ choose ancientWitness_decoupled_P6P`）。全 assembled 陈述（plus 版 + `hgapSS8` / `hgapF8`
-  展开）在默认 heartbeat 下超时（`synthesize pending MVars`），故以 `example` 对接，不新立定理。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -23,22 +9,21 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
-open GC.LongTime.Ch11 (p6CoarseC_C11GT6)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.LongTime (p6CoarseC_C11GT6)
 
 namespace ObservedHistory
 
-/-- **`hbd` 槽 ⇐ HREST2 binder，`hrerunE8` / `hrerunF8` 已证（`_P6R8`）**：见文件头。 -/
 theorem hbd8_P6R8 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     {C1f C2f m η₁ C1₁ C2₁ : ℝ} {kk : ℕ} {Ctime₁ : ℝ≥0}
     (hη : 0 < η₁ ∧ η₁ < 1 / 11) (hε : 0 < ε)
     (hεW : ε ≤ Classical.choose ancientWitness_decoupled_P6P.{u})
@@ -140,7 +125,7 @@ theorem hbd8_P6R8 {P : OrientedThreeStage.{u}} {g : P.Metric}
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
@@ -201,7 +186,7 @@ theorem hbd8_P6R8 {P : OrientedThreeStage.{u}} {g : P.Metric}
           (σ n : ℝ) - (K n).time i.succ ≤
             (1 - 1 / ((n : ℝ) + 2)) * (c n * ((recordsK n i hi).static b).neck.scale)⁻¹) →
         (Kh n).HasSpatialCanonicalTimeControl η₁ C1₁ C2₁ Ctime₁ (σ n) (y n)) ∧
-          Nonempty (GC.LongTime.Ch11.Pre841Data_C11K Kh σ y R hRpos) ∧
+          Nonempty (DifferentialGeometry.RicciFlow.LongTime.Pre841Data_C11K Kh σ y R hRpos) ∧
           (∀ D T : ℝ, 0 < D → 0 < T → ∀ᶠ n in atTop,
         ∀ x ∈ riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n)) (y n)
             (D / Real.sqrt (R n)),
@@ -385,7 +370,7 @@ theorem hbd8_P6R8 {P : OrientedThreeStage.{u}} {g : P.Metric}
           (σ n : ℝ) - (K n).time i.succ ≤
             (1 - 1 / ((n : ℝ) + 2)) * (((recordsK n i hi).static b).neck.scale)⁻¹) →
         (Kh n).HasSpatialCanonicalTimeControl η₁ C1₁ C2₁ Ctime₁ (σ n) (y n)) ∧
-          Nonempty (GC.LongTime.Ch11.Pre841Data_C11K Kh σ y R hRpos) ∧
+          Nonempty (DifferentialGeometry.RicciFlow.LongTime.Pre841Data_C11K Kh σ y R hRpos) ∧
           (∀ D T : ℝ, 0 < D → 0 < T → ∀ᶠ n in atTop,
         ∀ x ∈ riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n)) (y n)
             (D / Real.sqrt (R n)),
@@ -525,7 +510,7 @@ theorem hbd8_P6R8 {P : OrientedThreeStage.{u}} {g : P.Metric}
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
@@ -561,23 +546,6 @@ theorem hbd8_P6R8 {P : OrientedThreeStage.{u}} {g : P.Metric}
     (@hrerunF8_P6R8 η₁ hη ε hε hεW hεX hεN hεcone C1₁ C2₁ Ctime₁ hK1 hK2 hKt C1 C2 Ctime
       hC2' P g F hgapF8)
 
-/-- consumer（G3）：HREST2 G4 plus 组装 `canonicalLateCore_of_normalizedS_plus_hbd_P6HB` 的 `hrerunE8` /
-`hrerunF8` 两槽由 G1 / G2 直接填（其余 binder 原样透传；类型逐字，无转换）。 -/
-example := fun {P : OrientedThreeStage.{0}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
-    {q : CutoffParameters} {C1 C2 : ℝ} {Ctime : ℝ≥0} {C1f C2f m η₁ C1₁ C2₁ : ℝ} {kk : ℕ}
-    {Ctime₁ : ℝ≥0} (ε : ℝ) (hε : 0 < ε) (hsm : ε < 1 / 11) hεW
-    (hεW' : ε ≤ Classical.choose ancientWitness_decoupled_P6P.{0}) hεX hεN hεc hC1 hC2 hCt
-    (hC2' : 0 ≤ C2) hanti hcan hder hgapSS hgapF (hη : 0 < η₁ ∧ η₁ < 1 / 11) hK1 hK2 hKt hcapWL
-    hfoot htrans hseedFP hcen hgapSS8 hlocH hgapF8 =>
-  (canonicalLateCore_of_normalizedS_plus_hbd_P6HB.{0}.choose_spec.2 ε hε hsm hεW hεX hεN
-    hεc).choose_spec.2 (C1 := C1) (C2 := C2) (Ctime := Ctime) hC1 hC2 hCt (P := P) (g := g)
-    (F := F) (q := q) hanti hcan hder hgapSS hgapF (C1f := C1f) (C2f := C2f) (m := m) (η₁ := η₁)
-    (C1₁ := C1₁) (C2₁ := C2₁) (kk := kk) (Ctime₁ := Ctime₁) hcapWL hfoot htrans hseedFP hcen
-    (hrerunE8_P6R8 (F := F) (C1 := C1) (Ctime := Ctime) hη hε hεW' hεX hεN hεc hK1 hK2 hKt hC2'
-      hgapSS8) hlocH
-    (hrerunF8_P6R8 (F := F) (C1 := C1) (Ctime := Ctime) hη hε hεW' hεX hεN hεc hK1 hK2 hKt hC2'
-      hgapF8)
-
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

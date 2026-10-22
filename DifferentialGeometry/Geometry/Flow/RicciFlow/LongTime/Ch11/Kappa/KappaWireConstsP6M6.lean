@@ -1,26 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Kappa.KappaWireC11KW
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.SmallVol.Pre841E2EFwdC11FR
 
-/-!
-# KWIRE ADP-1 的常数导出 + GAPTOP6 GAP-2 槽（S-CH11-HSCALU2 G3，后缀 `_P6M6`）
-
-GAPTOP6 repair (c)：`blockData_of_certifiedTower_C11KW`（`Kappa/KappaWireC11KW`）的结论 `∃ N, …` 没有导出
-`N` 的常数 `(epsilon, C1, C2)`（也没有导出 `N.params.modelAccuracy`），所以 same-tower Pre841
-`pre841Data_of_certifiedTower_fwd_C11GT6` 的 GAP-2 前提
-`N.params.modelAccuracy ≤ epsilon0_C11FR N.epsilon N.C1 N.C2 P` 无法 discharge。
-`N := nativeDataOfSupplies_C11KD F q records Γ.epsilon (chainC1_C11KD Γ) (chainC2_C11KD Γ)
-Γ.Ctime …`，
-`N.params = q`，故这些量其实是**定义等式**，只是被存在量词吞掉。
-
-* **`blockData_consts_of_certifiedTower_P6M6`**：KWIRE ADP-1 证明体逐字（不改 tracked，新定理），结论多一组
-  合取项 `N.epsilon = Γ.epsilon ∧ N.C1 = chainC1_C11KD Γ ∧ N.C2 = chainC2_C11KD Γ ∧ N.Ctime = Γ.Ctime ∧
-  N.params.{fixed, modelRadius, modelOrder, modelAccuracy, recenterConstant} = pB.{…}`。
-* `gap2_of_consts_P6M6`：常数等式 + 与 `N` 无关的 `pB.modelAccuracy ≤ epsilon0_C11FR Γ.epsilon … P`
-  ⇒ GAP-2 前提。
-* **`pre841Data_of_certifiedTower_fwd_gap2_P6M6`**（consumer，GAPTOP6 GAP-2 槽）：同 GT6 的 same-tower 集成，
-  GAP-2 前提换成 `hacc₀`（与 `N` 无关）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -29,28 +9,21 @@ open Set Filter DifferentialGeometry MeasureTheory
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
-open GC.GeneralFlow
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery
 open scoped Manifold ContDiff ENNReal NNReal Topology
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- **certified tower ⇒ 块数据 + 常数导出（`_P6M6`）**：`blockData_of_certifiedTower_C11KW` 的证明体逐字，
-结论只多一组合取项：`N` 的常数
-`N.epsilon = Γ.epsilon`、`N.C1 = chainC1_C11KD Γ`、`N.C2 = chainC2_C11KD Γ`、`N.Ctime = Γ.Ctime`
-（`nativeDataOfSupplies_C11KD` 的字段，`rfl`）与 `N.params` 的静态字段 =
-`pB` 的（`hStatic`：`fixed / modelRadius / modelOrder / modelAccuracy / recenterConstant`）。
-KWIRE 原定理的 `∃ N` 把 `N.epsilon / C1 / C2 / params.modelAccuracy` 藏起来，GAPTOP6 same-tower 的 GAP-2 前提
-`N.params.modelAccuracy ≤ epsilon0_C11FR N.epsilon N.C1 N.C2 P` 因此无法在不依赖 `N` 的数据上 discharge。 -/
 theorem blockData_consts_of_certifiedTower_P6M6 {pB : CutoffParameters} {Γ : ClosedBirthConstants}
     {P : OrientedThreeStage.{u}} {g : P.Metric} {Cdist : ℝ≥0} {εReserve : ℝ}
     (T : BlockTower_C11W pB Γ P g Cdist 1 (capWindowRadius_C11E + 1) εReserve)
     (hcert : ∀ j, BudgetCertificate_C11GT2 pB.recenterConstant Γ.Ctime j (T.block j)
       (T.lookahead j) (T.request j)) :
-    ∃ (F : GC.Interface.RawSurgery P g) (_ : F.tower = T.toChain.tower)
+    ∃ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (_ : F.tower = T.toChain.tower)
       (N : Pre841NativeData_C11K (fun n => (F.tower.history n).toHistory))
       (rad Df εf cap : ℕ → ℝ) (mf : ℕ → ℕ),
       (N.epsilon = Γ.epsilon ∧ N.C1 = chainC1_C11KD Γ ∧ N.C2 = chainC2_C11KD Γ ∧
@@ -194,10 +167,6 @@ theorem blockData_consts_of_certifiedTower_P6M6 {pB : CutoffParameters} {Γ : Cl
     exact ⟨a1.trans (W m).fine_radius, a2.trans (W m).fine_order, (W m).fine_accuracy.trans a3,
       hcap0.trans a4⟩
 
-/-- **GAP-2 槽（`_P6M6`）**：`N` 的常数等式（`blockData_consts_of_certifiedTower_P6M6` 导出）+ 与 `N` 无关的
-`pB.modelAccuracy ≤ epsilon0_C11FR Γ.epsilon (chainC1_C11KD Γ) (chainC2_C11KD Γ) P` ⇒
-GAPTOP6 `pre841Data_of_certifiedTower_fwd_C11GT6` 的 GAP-2 前提
-`N.params.modelAccuracy ≤ epsilon0_C11FR N.epsilon N.C1 N.C2 P`。 -/
 theorem gap2_of_consts_P6M6 {P : OrientedThreeStage.{u}} {H : ℕ → ObservedHistory.{u}}
     {pB : CutoffParameters} {Γ : ClosedBirthConstants} (N : Pre841NativeData_C11K H)
     (hε : N.epsilon = Γ.epsilon) (hC1 : N.C1 = chainC1_C11KD Γ) (hC2 : N.C2 = chainC2_C11KD Γ)
@@ -207,16 +176,12 @@ theorem gap2_of_consts_P6M6 {P : OrientedThreeStage.{u}} {H : ℕ → ObservedHi
   rw [hε, hC1, hC2, hacc]
   exact h
 
-/-- **same-tower Pre841，GAP-2 已 discharge（`_P6M6`）**：`pre841Data_of_certifiedTower_fwd_C11GT6` 逐字，
-只把 `∃ N` 内部的 GAP-2 前提 `N.params.modelAccuracy ≤ epsilon0_C11FR N.epsilon N.C1 N.C2 P` 换成与 `N` 无关的
-`hacc₀ : pB.modelAccuracy ≤ epsilon0_C11FR Γ.epsilon (chainC1_C11KD Γ) (chainC2_C11KD Γ) P`
-（GAPTOP6 D-3：reserve 取含 `epsilon0_C11FR` 的正最小值后再选 `pBase` 与 tower）。 -/
 theorem pre841Data_of_certifiedTower_fwd_gap2_P6M6 {pB : CutoffParameters}
     {Γ : ClosedBirthConstants} {P : OrientedThreeStage.{u}} {g : P.Metric} {Cdist : ℝ≥0}
     {εReserve : ℝ} (T : BlockTower_C11W pB Γ P g Cdist 1 (capWindowRadius_C11E + 1) εReserve)
     (hcert : ∀ j, BudgetCertificate_C11GT2 pB.recenterConstant Γ.Ctime j (T.block j)
       (T.lookahead j) (T.request j))
-    (F : GC.Interface.RawSurgery P g) (hF : F.tower = T.toChain.tower)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (hF : F.tower = T.toChain.tower)
     (hacc₀ : pB.modelAccuracy ≤
       epsilon0_C11FR Γ.epsilon (chainC1_C11KD Γ) (chainC2_C11KD Γ) P) :
     ∃ N : Pre841NativeData_C11K (fun n => (F.tower.history n).toHistory),
@@ -278,4 +243,4 @@ theorem pre841Data_of_certifiedTower_fwd_gap2_P6M6 {pB : CutoffParameters}
     (gap2_of_consts_P6M6 N hconst.1 hconst.2.1 hconst.2.2.1 hconst.2.2.2.2.2.2.2.1 hacc₀) ind t p r
     hlate htime hsmall hvol aSeed haT hclock seedTrace s hst y R hR hradii hwin hdist hratio
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

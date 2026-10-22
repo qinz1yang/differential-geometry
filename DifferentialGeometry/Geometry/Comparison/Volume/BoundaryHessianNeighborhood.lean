@@ -1,11 +1,6 @@
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryDefiningHessian
 import DifferentialGeometry.Tensor.BilinearForm.Coordinates
 
-/-!
-An actual smooth ambient covariant Hessian negative definite at a point stays negative
-definite on a neighborhood, using smooth dual covariant derivatives and tensor charts.
--/
-
 set_option autoImplicit false
 
 noncomputable section

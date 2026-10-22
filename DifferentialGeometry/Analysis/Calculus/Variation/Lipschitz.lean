@@ -1,13 +1,6 @@
 import Mathlib.Analysis.BoundedVariation
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
 
-
-
-
-
-
-
-
 noncomputable section
 
 open Set MeasureTheory
@@ -27,7 +20,6 @@ theorem eVariationOn_Icc_le_of_lipschitz (hf : LipschitzWith C f) (a b : ℝ) :
 theorem eVariationOn_Icc_ne_top_of_lipschitz (hf : LipschitzWith C f) (a b : ℝ) :
     eVariationOn f (Icc a b) ≠ ⊤ :=
   ne_top_of_le_ne_top (by finiteness) (eVariationOn_Icc_le_of_lipschitz hf a b)
-
 
 theorem lipschitz_variationOnFromTo (hf : LipschitzWith C f) (a : ℝ) :
     LipschitzWith C (variationOnFromTo f univ a) := by
@@ -82,8 +74,6 @@ theorem dist_le_variationOnFromTo_dist (hf : LipschitzWith C f) (a x y : ℝ) :
   rw [variationOnFromTo.eq_of_le f univ hxy, univ_inter, ENNReal.abs_toReal]
   exact BoundedVariationOn.dist_le (eVariationOn_Icc_ne_top_of_lipschitz hf y x)
     ⟨hxy, le_rfl⟩ ⟨le_rfl, hxy⟩
-
-
 
 theorem deriv_variationOnFromTo_nonneg (hf : LipschitzWith C f) (a x : ℝ) :
     0 ≤ deriv (variationOnFromTo f univ a) x := by

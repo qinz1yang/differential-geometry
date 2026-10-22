@@ -3,11 +3,6 @@ import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
 import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 
-/-!
-A compact smooth scalar flow gives a strictly increasing radial compression. It fixes radii at
-most one and solves the exact affine contraction toward radius three on the whole outer half disc.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -16,7 +11,7 @@ open Set Metric Real
 open DifferentialGeometry
 open scoped Manifold ContDiff
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 private def collarCompressionBump : ContDiffBump (3 : ℝ) :=
   ⟨3, 4, by norm_num, by norm_num⟩
@@ -96,4 +91,4 @@ theorem exists_scalarCollarCompression {k : ℝ} (hk : 0 < k) (hk1 : k ≤ 1) :
     (fun s hs => (hg s hs).hasDerivWithinAt) (by simp [hzero, g])
   exact (heq ⟨ht, le_rfl⟩).trans (by dsimp [g]; rw [hkexp])
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

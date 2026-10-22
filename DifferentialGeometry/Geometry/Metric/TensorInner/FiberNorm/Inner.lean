@@ -7,7 +7,6 @@ import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Logic.Equiv.Fin.Basic
 import Mathlib.Data.Fin.Tuple.Basic
 
-
 noncomputable section
 
 open Bundle Manifold Set

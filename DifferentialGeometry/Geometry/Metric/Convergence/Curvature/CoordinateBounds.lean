@@ -379,5 +379,4 @@ theorem exists_abs_chartRicciTensor_le
   convert h using 1
   ring
 
-
 end DifferentialGeometry.Geometry.Curvature

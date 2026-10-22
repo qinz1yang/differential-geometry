@@ -1,8 +1,6 @@
 import DifferentialGeometry.Topology.LoopSpace.RegularRepresentatives
 import DifferentialGeometry.Topology.LoopSpace.FamilySphere
 
-
-
 noncomputable section
 
 open Set Function ContinuousMap Manifold DifferentialGeometry
@@ -14,11 +12,9 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M]
 
-
 abbrev regularSphereFamily (e : M → F) (he : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, F) 1 e) :=
   @ContinuousMap familySphere (regularContractibleLoop E M) inferInstance
     (regularContractibleLoopTopology e he)
-
 
 def regularSphereFamilyInclusion (e : M → F)
     (he : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, F) 1 e) (hemb : _root_.Topology.IsEmbedding e)
@@ -27,7 +23,6 @@ def regularSphereFamilyInclusion (e : M → F)
   (⟨regularContractibleLoopInclusion, continuous_regularContractibleLoopInclusion e he hemb⟩ :
     C(regularContractibleLoop E M, contractibleLoop M)).comp Γ
 
-
 def regularFamilyRepresentatives (e : M → F)
     (he : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, F) 1 e) (hemb : _root_.Topology.IsEmbedding e)
     (ξ : loopFamilyClass M) : Set (regularSphereFamily e he) :=
@@ -35,8 +30,6 @@ def regularFamilyRepresentatives (e : M → F)
 
 variable [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M]
   [CompactSpace M] [T3Space M] [Nonempty M]
-
-
 
 theorem regularFamilyRepresentatives_nonempty
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {n : ℕ}

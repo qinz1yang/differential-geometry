@@ -38,7 +38,7 @@ theorem subsingleton_integralSingularHomology_succ_of_isCompact_subset_contracti
 
 end DifferentialGeometry.Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.Topology
 
@@ -191,4 +191,4 @@ theorem not_surjective_absoluteToRelative_threeSpace_compl_origin :
   refine integralEuclideanLocalTopGenerator_ne_zero ThreeSpace 1 (by simp) (0 : ThreeSpace) ?_
   rw [← ha, hsub.allEq a 0, map_zero]
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

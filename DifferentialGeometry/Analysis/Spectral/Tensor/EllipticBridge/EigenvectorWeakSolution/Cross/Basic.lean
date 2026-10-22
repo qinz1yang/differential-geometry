@@ -2,6 +2,7 @@ import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorW
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.AbstractChartPullCutoff
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Bridge.Cross
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.L2
+
 open DifferentialGeometry.TensorMetric
   (gramMatrixAt
     gramMatrixAt_inv_isHermitian
@@ -9,9 +10,7 @@ open DifferentialGeometry.TensorMetric
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
-
 noncomputable section
-
 
 open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal NNReal BigOperators Matrix

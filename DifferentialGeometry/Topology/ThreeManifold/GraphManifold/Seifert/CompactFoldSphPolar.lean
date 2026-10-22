@@ -1,24 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphAngles
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidAngles
 
-/-!
-# Polar forms of the spherical bridges and the vertex angles
-
-Lane CF-S, tier 2, curvature `+4` (design `docs/geometrization/handoffs/
-20261004-design-cf-compact-triangle-fold.md`, §4). The profiles, moduli and bridge angles are smooth
-on the bridge domains (`contDiffAt_sphCanon_*`, `contDiffAt_sphAngle*`), and each bridge is the
-polar point `c + R e^{iΘ}` about the centres of its two circles (`sphBridgeOne_eq_polar_one`, …).
-On the closed upper half plane the bridge angles about a common centre are ordered
-(`sphAngleOneAtOne_le_sphAngleTwoAtOne`, …).
-
-The vertex angles are the arguments of the rotated disc coordinates, `sphPsiOne = arg rotOne`,
-`sphPsiTwo = arg rotTwo`, `arg z` at `v₃`, in A4's `discAngle` form. They have derivative `1` along
-the circles about their vertex (`hasDerivAt_sphPsiOne_sphCirc`, …), and the reflections act on them
-as on the sectors: `ψ ↦ -ψ` across the first wall and `ψ ↦ 2θ - ψ` across the second
-(`sphPsiOne_refl_one`, `sphPsiOne_refl_two`, …). The bridge angles change by `Θ ↦ -Θ` or
-`Θ ↦ 2π - Θ` under the reflection of their wall (`sphAngleOneAtOne_refl_one`, …).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -26,7 +8,7 @@ noncomputable section
 open Complex Set Filter
 open scoped ComplexConjugate ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace CompactShape
 
@@ -392,4 +374,4 @@ end Spherical
 
 end CompactShape
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

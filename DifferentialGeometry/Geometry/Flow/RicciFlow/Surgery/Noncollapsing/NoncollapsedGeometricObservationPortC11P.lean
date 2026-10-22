@@ -1,31 +1,16 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.GeometricObservationExtension
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.RegularObservationNoncollapse
 
-/-!
-# S-CH11-FIX8 port of astra `NoncollapsedGeometricObservation`（`PortC11P`）
-
-来源：donor `NoncollapsedGeometricObservation.lean`（Jui-Hui `chapter11-astra` @ `a73e4bdbfd`）。
-donor 文本在本树 elaboration 失败（2 个 error）。本 port 只有 elaboration 层面修补
-（no statement / definition / proof idea altered）：
-* `hδnew` / `hρnew`：`simpa only [htime] using hδ (Fin.last H.eventCount)` 的 simp 之后两个类型只差
-  `htime` 的改写位置；`rw [htime] at h` 又找不到模式（`h` 里 appendEvent 的证明项与 `htime` 不同形）。
-  改为先把 `h` 用 `have h' : <显式类型> := h`（defeq 转型）再 `rw [htime] at h'; exact h'`。
-* 一处陈述里未引用的 binder `(A : InitialIdentification P g H.toHistory)`（`∀ (H …)` 内）改成 `_A`
-  （alpha-重命名，同一命题；消 unused-variable warning）。
-
-原路径 `NoncollapsedGeometricObservation` 是只 import 本文件的 re-export shim。
--/
-
 set_option autoImplicit false
 noncomputable section
 
-namespace GC.GeneralFlow
+namespace DifferentialGeometry.RicciFlow.Surgery
 
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open Set MeasureTheory
-open scoped Manifold ContDiff ENNReal NNReal
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open Set _root_.MeasureTheory
+open scoped _root_.Manifold ContDiff ENNReal NNReal
 
 universe u
 
@@ -207,9 +192,6 @@ private theorem joint_observation_step
     hδnew, hρnew, hwinNew, hfamily, hOld, hNewNominal, hNewDelta, hNewOrder, hNewNeck,
     hNewStatic, hbfr, hctrl, hdebit⟩
 
-/-- Construct a fresh observation meeting prescribed positive cutoff and model
-quality budgets. The same selected family supplies noncollapse through the
-closed endpoint. All requested bounds precede the parameters and volume debit. -/
 theorem exists_noncollapsed_geometric_observation_with_quality
     (P : OrientedThreeStage.{u}) (g : P.Metric) (B : ℝ) (hB : 0 < B)
     (δcut ρcut εcut Dcut : ℝ) (mcut : ℕ)
@@ -313,8 +295,6 @@ theorem exists_noncollapsed_geometric_observation_with_quality
       history_control_extend J hcontrol hJB G hG, hclass',
       hnc K A' p records' le_rfl hclass', hdebit⟩
 
-/-- Construct one actual finite observation with its selected canonical cutoff
-family, event control, compact volume debits and closed-endpoint noncollapse. -/
 theorem exists_noncollapsed_geometric_observation
     (P : OrientedThreeStage.{u}) (g : P.Metric) (B : ℝ) (hB : 0 < B) :
     ∃ (p₀ : CutoffParameters) (δbound ρbound ε κ v : ℝ),
@@ -338,4 +318,4 @@ theorem exists_noncollapsed_geometric_observation
       1 1 1 1 0 one_pos one_pos one_pos one_pos
   exact ⟨p₀, δbound, ρbound, ε, κ, v, hδ, hρ, hε, hε', hκ, hv, hK⟩
 
-end GC.GeneralFlow
+end DifferentialGeometry.RicciFlow.Surgery

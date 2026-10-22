@@ -15,9 +15,6 @@ open scoped Bundle Manifold ContDiff Topology NNReal
 
 namespace DifferentialGeometry.Geometry
 
-/-- A positive defining function on a relatively compact open set yields a
-proper logarithmic exhaustion. The ambient superlevels are closed and stay
-inside the original positive domain. -/
 theorem isCompact_neg_log_sublevel
     {M : Type*} [TopologicalSpace M] {δ : M → ℝ} (hδ : Continuous δ)
     (U : TopologicalSpace.Opens M) (hU : ∀ x : M, x ∈ U ↔ 0 < δ x)
@@ -46,9 +43,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-/-- The actual metric `δ⁻² g` on a relatively compact positive domain is
-complete for its Riemannian extended distance. The domain may be disconnected
-or empty, and no regular-level assumption is imposed on `δ`. -/
 theorem riemannianMetricComplete_positive_domain
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {δ : M → ℝ}
     (hδ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ δ)

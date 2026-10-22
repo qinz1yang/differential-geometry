@@ -1,21 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6FineMarginImproveCXCC
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6RoundTransferP6SF
 
-/-!
-# CX-HTRANS G1：`htrans` 的 event 层组装（类型鸽笼 + 四型 transfer，后缀 `_CXHT`）
-
-`htrans` 槽（`P6HbdLateP6HB2`）的 event 层证明：footprint 数据 `D` + 目标层 `¬witness (ε, C1, C2)` ⇒
-frequently `(D.v n, p)` 无 `(η₁, C1₁, C2₁)` witness（带 neck tube chart）。常数全部参数化（数值前提，
-非 binder），D-15′ 赋值留给最后一个文件。
-
-* `alt_posOrRound_of_not_fineMarginGood_CXHT`（逐点）：margin 层坏 ⇒ finer 层每个带 chart 的 witness
-  的 alternative 是 positive 或 round（neck：G1′；cap：`fineMarginGood_of_cap_CXCC`）。
-* `htrans_event_CXHT`：类型鸽笼 —— 若 eventually 有 witness，则 frequently 有 positive ∨ round 型；
-  round frequently → `wholeComponent_round_transfer_P6SF`；否则 frequently positive，取子列后用
-  `wholeComponent_positive_transfer_P6ST4`（eventually 版，子列 `v ∘ φ ↑ s`）。
-* 唯一 binder：`htube`（`comp(p)` 与 cut tubes 不交；PROVISIONAL，owner = STAB3/OPEN-C）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -23,18 +8,16 @@ noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
   [T2Space M] [SigmaCompactSpace M] {g : SmoothRiemannianMetric I3 M} {x : M}
 
-/-- **逐点类型分类**：finer 层 `(η₁, C1₁, C2₁)` witness（带 chart）若不产生 `(η', C1', C2', m)`
-margin witness，则其 alternative 是 positive 或 round。 -/
 theorem alt_posOrRound_of_not_fineMarginGood_CXHT {η₁ η' C1₁ C2₁ C1' C2' m : ℝ}
     (hη : 13000 * η₁ ≤ η') (hη' : η' < 1 / 11) (hC1 : max C1₁ 9 + Real.sqrt C2₁ ≤ C1')
     (hC2 : 1200 * C2₁ ≤ C2') (hm : m ≤ 1 / 20) (hm' : m ≤ 1 / (10 * C1₁ * Real.sqrt C2₁))
@@ -53,9 +36,9 @@ theorem alt_posOrRound_of_not_fineMarginGood_CXHT {η₁ η' C1₁ C2₁ C1' C2'
   | positive whole data sec => exact Or.inl ⟨whole, data, sec, rfl⟩
   | round whole data => exact Or.inr ⟨whole, data, rfl⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.Geometry.Curvature
 open Perelman.CanonicalNeighborhood.FiniteHorn
@@ -67,12 +50,6 @@ namespace MetricCutCapEvent
 variable {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : MetricCutCapEvent P Q a s}
   {p : P.Carrier} {q : Q.Carrier}
 
-/-- **`htrans` event 层（类型鸽笼 + 四型 transfer）**：`RegularCrossing p q` + `htube` + footprint 数据
-`D`（`ε, C1f, C2f, m, kk`）+ 目标层 `¬ witness (ε, C1, C2)` ⇒ frequently `(D.v n, p)` 无
-`(η₁, C1₁, C2₁)` witness。数值前提：`13000 η₁ ≤ neckModelTolerance (ε/2)`、
-`η₁ ≤ backgroundJetSmallness ThreeSpace ⌈ε⁻¹⌉₊`、
-`max C1₁ 9 + √C2₁ ≤ C1f`、`1200 C2₁ ≤ C2f`、`m ≤ min (1/20) (1/(10 C1₁ √C2₁))`、
-`2 C1f ≤ C1`、`1000 C2f ≤ C2`。 -/
 theorem htrans_event_CXHT (hcross : E.RegularCrossing p q)
     (htube : ∀ i, Disjoint (connectedComponent p)
       (Set.range (E.transition.trace.tubes.tube i)))
@@ -127,4 +104,4 @@ theorem htrans_event_CXHT (hcross : E.RegularCrossing p q)
 
 end MetricCutCapEvent
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

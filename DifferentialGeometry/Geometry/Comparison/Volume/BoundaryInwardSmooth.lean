@@ -1,11 +1,6 @@
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInwardTransfer
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorLift
 
-/-!
-A strictly inward chart velocity constructs a smooth original-metric launch in the true interior.
-The launch retains its actual chart derivative at the boundary and its original base point.
--/
-
 set_option autoImplicit false
 
 noncomputable section

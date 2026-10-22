@@ -1,14 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRemovalOBDe
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageFaceDisjointOBDe
 
-/-!
-# Consumer of the removal property (lane S-BD2e, suffix `_OBDe`), group G11e
-
-For ANY rows `R` over the produced stages: the field g7 `shared_removed` of `JunctionFaceFacts74`
-(`shared_removed_OBDe` with `hKR_OBDe`) and the pairwise disjointness of the residual faces
-(`residualSet_disjoint_OBDe`, needing only the cover facts and `hNew`: the new ends lie in `M₂`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -16,10 +8,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Analysis DifferentialGeometry.Topology GC.GraphManifold
-  GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -53,15 +45,12 @@ variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
   (P : BoundaryStageGeometry74b zc) (R : StageCutRows74 P.stageGeometry P.cut)
 
 include C in
-/-- **g7 `shared_removed` on the rows over the produced stages.** -/
 theorem shared_removed_rows_OBDe (geom : BoundaryGeometricExports74b C.toChain dec) :
     ∀ σ : ActualSharedFace R.slimPieces, R.slimPieces.endSet σ.1 ⊆
       relInt (regionM1 P.stageGeometry.zero P.stageGeometry.cusp) P.cut.slimSet :=
   shared_removed_OBDe R (C.hKR_OBDe geom P)
 
 include C in
-/-- **Distinct residual faces of the rows over the produced stages are disjoint** (given that the
-new ends lie in `M₂`, field g6 `⊇`). -/
 theorem residualSet_disjoint_rows_OBDe (geom : BoundaryGeometricExports74b C.toChain dec)
     (cov : CutCoverFacts74 P.stageGeometry P.cut)
     (hNew : ∀ e : R.slimPieces.NewEnd, R.slimPieces.endSet e.1 ⊆ P.cut.M₂)

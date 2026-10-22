@@ -5,25 +5,22 @@ import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Connected
 
 set_option autoImplicit false
 
-/-! # CH12-S36: `hinj` of CX6 and the final S13 extraction predicate -/
-
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open GC.LongTime Set Filter
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.LongTime Set Filter
 open scoped Manifold ContDiff ENNReal Topology
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ}
 
 attribute [local instance] PointedRiemannianManifold.topology
   PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
   PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
   PointedRiemannianManifold.t2TangentBundle
 
-/-- Ball seeds for a given seed scale `(a, v)` supplied by Q1-scale (tail form). -/
 theorem eventualBallSeedsAt_S36 (Hp : AnalyticSurgeryProfile F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
     (hneg : EventuallyNegativeScalar_S13 F)
@@ -45,8 +42,6 @@ theorem eventualBallSeedsAt_S36 (Hp : AnalyticSurgeryProfile F δ)
   obtain ⟨k, rfl⟩ : ∃ k, n = k + N := ⟨n - N, by omega⟩
   exact hM k (by omega)
 
-/-- **hinj** of CX6 for `w`-thick sequences, from LTF03, W2 and Q1-scale (seed form), via the
-Cheeger–Gromov–Taylor volume/curvature injectivity radius estimate. -/
 theorem hinj_of_supplies_S36
     (Hp : AnalyticSurgeryProfile F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
@@ -55,7 +50,7 @@ theorem hinj_of_supplies_S36
       SeedHyperbolicOnFixedBallsSeq_S13 Hp hdec hneg S a v R)
     (hW2 : ∀ w : ℝ, 0 < w → ∃ T Λ b τ C : ℝ, 0 < T ∧ 1 ≤ Λ ∧ 0 < b ∧ 0 < τ ∧ 0 < C ∧
       τ * b ^ 2 < 1 / 2 ∧
-      ∀ s : GC.LongTime.RegularSlice F.observation, T ≤ s.time →
+      ∀ s : DifferentialGeometry.RicciFlow.LongTime.RegularSlice F.observation, T ≤ s.time →
       ∀ (p : (s.history.stageAt (sliceTop_S8 s)).Carrier) (r : ℝ), 0 < r →
         r ≤ b * Real.sqrt s.time →
         (∀ q ∈ riemannianBallOf (s.history.stageMetric (s.history.activeStage (sliceTop_S8 s))
@@ -129,4 +124,4 @@ theorem hinj_of_supplies_S36
   exact (hasInjRadiusAt_restrictOpen_iff X U mem_connectedComponent isClosed_connectedComponent
     hXc y ι).mpr (hinjX y.1 hlt)
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

@@ -18,10 +18,6 @@ open scoped Topology ContDiff
 
 namespace DifferentialGeometry.Analysis
 
-/-- A compactly supported stress field need only be continuous at the seam.
-Its interior divergence is supplied by an actual continuous extension `D`.
-The boundary flux identity is proved by truncating at positive heights and
-passing to the seam; no derivative regularity at the seam is assumed. -/
 theorem integral_divergence_eq_neg_boundary_of_continuous_extension
     (β : ℝ × ℝ → ℝ × ℝ) (D : ℝ × ℝ → ℝ)
     (hβ : ContinuousOn β (univ ×ˢ Ici 0))

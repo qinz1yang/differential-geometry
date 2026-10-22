@@ -47,7 +47,6 @@ open DifferentialGeometry.Analysis.Sobolev.NirenbergEuclidean
 
 local notation "V" => EuclideanSpace ℝ (Fin 2)
 
-
 section General
 
 variable {d : ℕ} [NeZero d]

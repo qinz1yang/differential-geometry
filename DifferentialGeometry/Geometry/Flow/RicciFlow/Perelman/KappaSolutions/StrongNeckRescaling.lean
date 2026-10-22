@@ -1,11 +1,10 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.StrongNeck
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CurvatureNormalization
 
-
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle _root_.Manifold Set
 open DifferentialGeometry.Geometry.Curvature
@@ -43,7 +42,6 @@ theorem strongNeckNormalizedMetric_curvatureNormalizedSolution
   rw [scaleMetric_inner]
   rfl
 
-
 def StrongNeckWitness.ofCurvatureNormalization
     (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
     (hcarrier : D.carrier = Iic (0 : ℝ))
@@ -71,7 +69,6 @@ def StrongNeckWitness.ofCurvatureNormalization
   jet_succ := W.jet_succ
   closeness := W.closeness
 
-
 theorem isStrongNeckCenter_of_curvatureNormalizedSolution
     (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
     (hcarrier : D.carrier = Iic (0 : ℝ))
@@ -82,4 +79,4 @@ theorem isStrongNeckCenter_of_curvatureNormalizedSolution
   obtain ⟨W⟩ := hneck
   exact ⟨W.ofCurvatureNormalization S hS hcarrier yStar p t ht hQ⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

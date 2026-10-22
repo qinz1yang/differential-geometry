@@ -1,12 +1,5 @@
 import DifferentialGeometry.Topology.Ehresmann.CircleChartDifferentialBCF
 
-/-!
-# Consumer of `surjective_base_differential_BCF`: the trivial circle chart (lane S-BCF03)
-
-`M = ℝ² × S¹` with its product model, `φ = id`, one face function `F = x₀ ∘ fst` (`Ψ = x₀`): the
-differential of `F` is onto (it is the first coordinate), and so is the base differential of `Ψ`.
--/
-
 set_option autoImplicit false
 
 open Set Function Manifold

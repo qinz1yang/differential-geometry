@@ -1,13 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HrestStageGateP6F4
 
-/-!
-# HP3 stage gate 孪生的天花板透传（O-CH11-HCEILT G4 链 1/3，后缀 `_HCT`）
-
-`hbd_stage_jointPrefix_gate_P6F4` 逐字；`hfootE″` 槽 → `hfootE‴`：gate 块后加
-`hceil : ∀ k, R k ≤ ((q.rescale_P6N (c k) (hc k)).neckRadius (Tn k) ^ 2)⁻¹`（槽形收窄，义务变弱，§0.2/§0.3），
-在调用处由 joint prefix `hQρ` 逐字实付。生成器 build-logs/scratch/O-CH11-HCEILT/gen/genC123.py。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -15,11 +7,11 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -27,10 +19,8 @@ open Perelman.CanonicalNeighborhood.FiniteHorn
 
 namespace ObservedHistory
 
-/-- **HP3 stage gate 孪生（`_HCT`，PROVISIONAL：binder 同 HP3 stage）**：结论逐字；`hfootE` 槽 →
-`hfootE″`；`Aseed := A`，`hseedVol`、`2 < Tn`、nr 兼容、top gate 全部由 joint prefix 实付。 -/
 theorem hbd_stage_jointPrefix_gate_HCT {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {q : CutoffParameters} {T₀ Qt : ℕ → ℝ}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {T₀ Qt : ℕ → ℝ}
     {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     {C1f C2f m η₁ C1₁ C2₁ : ℝ} {kk : ℕ} {Ctime₁ : ℝ≥0}
     (hcapWL : ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
@@ -50,7 +40,7 @@ theorem hbd_stage_jointPrefix_gate_HCT {P : OrientedThreeStage.{u}} {g : P.Metri
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
@@ -98,7 +88,7 @@ theorem hbd_stage_jointPrefix_gate_HCT {P : OrientedThreeStage.{u}} {g : P.Metri
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
           (∀ k, ENNReal.ofReal (Aseed⁻¹ * 1 ^ 3) ≤
             riemannianVolumeMeasure ThreeModel ((Kh k).stageAt (Tn k)).Carrier
               ((Kh k).stageMetric ((Kh k).activeStage (Tn k)) (Tn k))
@@ -151,7 +141,7 @@ theorem hbd_stage_jointPrefix_gate_HCT {P : OrientedThreeStage.{u}} {g : P.Metri
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
@@ -194,7 +184,7 @@ theorem hbd_stage_jointPrefix_gate_HCT {P : OrientedThreeStage.{u}} {g : P.Metri
         (pTo : ∀ k, ((Ho k).toHistory.stageAt (Tno k)).Carrier) (r : ℕ → ℝ)
         (hr : ∀ k, 0 < r k), (∀ k : ℕ, (k : ℝ) + 1 ≤ (Tno k : ℝ)) →
         (∀ k, 2 * r k ^ 2 < (Tno k : ℝ)) →
-        (∀ k, GC.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
+        (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
         (∀ k, ENNReal.ofReal (A⁻¹ * r k ^ 3) ≤ ballVolume ((Ho k).toHistory.stageMetric
           ((Ho k).toHistory.activeStage (Tno k)) (Tno k)) (pTo k) (r k)) →
       let c : ℕ → ℝ := fun k => r k ^ 2
@@ -206,7 +196,7 @@ theorem hbd_stage_jointPrefix_gate_HCT {P : OrientedThreeStage.{u}} {g : P.Metri
         (Ho k).castRescale_P6X (hc k) (Tno k) (pTo k)
       ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
         (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-        (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+        (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         (∀ k, T₀ k ≤ c k * (aSeed k : ℝ)) →
       ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
           ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
@@ -247,7 +237,7 @@ theorem hbd_stage_jointPrefix_gate_HCT {P : OrientedThreeStage.{u}} {g : P.Metri
         (σ k : ℝ) < (Kh k).time j.succ) →
         (∀ k : ℕ, (k : ℝ) + 1 < R k) →
       False)
-    (hcan₁ : GC.LongTime.Ch11.HistoryCanonicalSupply_C11S F q.neckRadius η₁ C1₁ C2₁)
+    (hcan₁ : DifferentialGeometry.RicciFlow.LongTime.HistoryCanonicalSupply_C11S F q.neckRadius η₁ C1₁ C2₁)
     (hanti : AntitoneOn q.neckRadius (Ici 0)) (hT₀m : Monotone T₀) :
     ∀ A : ℝ, 1 < A → ∀ (ind : ℕ → ℕ),
     let Ho : ℕ → RetainedCoreHistory.{u} := fun k => F.tower.history (ind k)
@@ -255,7 +245,7 @@ theorem hbd_stage_jointPrefix_gate_HCT {P : OrientedThreeStage.{u}} {g : P.Metri
       (pTo : ∀ k, ((Ho k).toHistory.stageAt (Tno k)).Carrier) (r : ℕ → ℝ)
       (hr : ∀ k, 0 < r k), (∀ k : ℕ, (k : ℝ) + 1 ≤ (Tno k : ℝ)) →
       (∀ k, 2 * r k ^ 2 < (Tno k : ℝ)) →
-      (∀ k, GC.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
+      (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
       (∀ k, ENNReal.ofReal (A⁻¹ * r k ^ 3) ≤ ballVolume ((Ho k).toHistory.stageMetric
         ((Ho k).toHistory.activeStage (Tno k)) (Tno k)) (pTo k) (r k)) →
     let c : ℕ → ℝ := fun k => r k ^ 2
@@ -267,7 +257,7 @@ theorem hbd_stage_jointPrefix_gate_HCT {P : OrientedThreeStage.{u}} {g : P.Metri
       (Ho k).castRescale_P6X (hc k) (Tno k) (pTo k)
     ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
       (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-      (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+      (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
       (∀ k, T₀ k ≤ c k * (aSeed k : ℝ)) →
     ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
         ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
@@ -362,4 +352,4 @@ theorem hbd_stage_jointPrefix_gate_HCT {P : OrientedThreeStage.{u}} {g : P.Metri
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

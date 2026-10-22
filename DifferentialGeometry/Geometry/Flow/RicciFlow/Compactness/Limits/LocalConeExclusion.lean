@@ -12,14 +12,13 @@ noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Geometry.Curvature CheegerGromovCompactness
 open Perelman Perelman.CanonicalNeighborhood.FiniteHorn
 open Surgery.Topology
 
 universe u
-
 
 attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
@@ -195,7 +194,6 @@ theorem pointed_local_flow_on_rescaled_end_exclusion
     intro z hz y hy
     simpa only [hdistScaled] using hn z hz y hy
 
-
 theorem pointed_source_flow_rescaled_cone_exclusion_of_local_comparison
     {X : PointedRiemannianSeq.{u, 0, 0} I3} {P : PointedRiemannianManifold.{u, 0, 0} I3}
     {f : ℕ → ℕ} (F : PointedRiemannianConvergenceMaps X P f) (C : MetricConvergenceData F)
@@ -340,8 +338,6 @@ theorem pointed_source_flow_rescaled_cone_exclusion_of_local_comparison
       metricDistance (g 0) a b| < eta at hh
     rwa [hdistScaled,hdist0] at hh
 
-
-
 theorem pointed_source_flow_rescaled_cone_exclusion_of_curvature_bound
     {X : PointedRiemannianSeq.{u, 0, 0} I3} {P : PointedRiemannianManifold.{u, 0, 0} I3}
     {f : ℕ → ℕ} (F : PointedRiemannianConvergenceMaps X P f) (C : MetricConvergenceData F)
@@ -414,9 +410,6 @@ theorem pointed_source_flow_rescaled_cone_exclusion_of_curvature_bound
       (pow_nonneg (Real.sqrt_nonneg (tau/4)) m)
   intro n t ht z hz
   exact hbound n m t ht z
-
-
-
 
 theorem pointed_local_pullback_flow_rescaled_cone_exclusion
     {X : PointedRiemannianSeq.{u, 0, 0} I3} {P : PointedRiemannianManifold.{u, 0, 0} I3}
@@ -676,4 +669,4 @@ theorem source_flow_rescaled_cone_exclusion_of_curvature_and_volume_lower_bounds
     (fun n => hcapture (f n))
     (fun eta heta => hf.tendsto_atTop.eventually (hBconv eta heta))
     (hf.tendsto_atTop.eventually hcenter)
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

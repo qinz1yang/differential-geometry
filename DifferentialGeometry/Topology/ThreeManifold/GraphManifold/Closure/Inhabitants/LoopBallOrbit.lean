@@ -1,18 +1,11 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopBallDefining
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopBallLatitude
-
-/-!
-The genuine first-circle action preserves the original ball chart radial coordinate.
-The actual global circle section therefore recovers the same ball defining radius.
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopBallDefining
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopBallLatitude
 
 set_option autoImplicit false
 noncomputable section
-open Set Metric Manifold DifferentialGeometry DifferentialGeometry.Topology GC.GraphManifold
+open Set Metric Manifold DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 private theorem ballOrbit_chart (x : EuclideanSpace ℝ (Fin 3)) :
     loopActualBallChart x = modelSphere.{0} 1 (ballMap (1 / 16) 0 x) := by
@@ -138,4 +131,4 @@ theorem loopBallRotation_inverse_norm {x : EuclideanSpace ℝ (Fin 3)}
   change loopActualBallChart.symm (loopActualBallChart (loopBallRotation x 1)) = _ at hh
   rw [hh, loopBallRotation_norm]
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

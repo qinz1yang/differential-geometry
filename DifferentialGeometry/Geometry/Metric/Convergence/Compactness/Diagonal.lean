@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Metric.Convergence.Compactness.Components
-
 import DifferentialGeometry.Geometry.Metric.Construction.SmoothMetricFromCoefficients
+
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
@@ -85,7 +85,7 @@ section Realization
 open scoped Manifold ContDiff Topology
 open Bundle DifferentialGeometry.Tensor0SBundle DifferentialGeometry.TensorLieDeriv
 
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E] [CompleteSpace E]

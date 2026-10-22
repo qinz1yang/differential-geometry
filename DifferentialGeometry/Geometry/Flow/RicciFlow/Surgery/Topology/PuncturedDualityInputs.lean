@@ -5,7 +5,7 @@ noncomputable section
 open CategoryTheory CategoryTheory.Limits AlgebraicTopology Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.Topology
 
@@ -56,4 +56,4 @@ theorem not_subsingleton_integralSingularHomology_two_punctured_threeSpace :
   not_subsingleton_integralSingularHomology_two_punctured_of_finrank_eq_three ThreeSpace
     (by simp)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

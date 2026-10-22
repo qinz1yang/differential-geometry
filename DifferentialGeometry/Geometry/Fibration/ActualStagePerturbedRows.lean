@@ -2,32 +2,13 @@ import DifferentialGeometry.Geometry.Fibration.ActualStageStepApplications
 import DifferentialGeometry.Geometry.Fibration.ActualStageSmooth
 import DifferentialGeometry.Geometry.Metric.Cfs15StageOutput
 
-/-!
-# CFS17 on the actual stage clouds: projection estimates at a perturbed input (whole row)
-
-Blueprint `master207B.tex`, CFS17 (`lem:fibration-perturbed-projection-estimate`, B:2944–3003).
-The original cloud is the actual stage cloud `S_st = π_st𝓔⁰(A_st)` (`F = 𝓔⁰ = cgpGlobalMap`), the
-radius `Σρ(sel x)` for any selection of preimages, `B = 5/3`; "CFS14 with accuracy `ε`" is a native
-output `O : Cfs15StageOutput` on that cloud (its nearest map `P_j = O.ambient`); the adjustment is
-`Ψ = adjustmentMap Q_st P_j ψ` (FC31's formula, `0 ≤ ψ ≤ 1`) and `g = Ψ ∘ f`.
-
-* `cfs17_rank_CFSA` (generic, the rank clause): if `x = π_Q F(p) ∈ S`, the prior errors hold at `p`,
-  `Π_x π_Q dF_p` is bounded below by `μ` (in the weight `N`, definite on `V`) on a subspace `V` of
-  dimension `k`, and `ε(L₀ + H₀) + H₀ < μ`, then `π_Q f(p) ∈ Ω` and the derivative of
-  `P_j ∘ π_Q ∘ f` at `p` is ONTO the tangent space `T W` of the native zero set at
-  `P_j(π_Q f(p))`, which has dimension `k`.
-* `cfs17_row_CFSA` (CFS17 on the actual stage clouds): value `|g − F| ≤ (E + a)ρ`,
-  `a = (5/3)εΣ + (1 + ε)E`, derivative `‖dg − dF‖ ≤ ab(L₀ + H₀) + ε(L₀ + H₀) + ν + 2H₀` (pointwise
-  along every tangent vector, weight `N`), and at a plateau point `ψ(f p) = 1` the rank clause.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Filter
 open scoped ContDiff Manifold Topology
-open GC.MetricGeometry DifferentialGeometry.Analysis
+open DifferentialGeometry.MetricGeometry DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -37,9 +18,7 @@ variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDim
   {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] {G : Type*} [TopologicalSpace G]
   {I : ModelWithCorners ℝ E' G} {M : Type*} [TopologicalSpace M] [ChartedSpace G M]
 
-/-- The range of the derivative of a native output's ambient nearest map at a point of `Ω` is the
-tangent space of the zero set at its nearest point, of dimension `k`. -/
-theorem _root_.GC.MetricGeometry.Cfs15StageOutput.range_fderiv_ambient_CFSA {k K : ℕ} {ε cw : ℝ} {S T : Set H}
+theorem _root_.DifferentialGeometry.MetricGeometry.Cfs15StageOutput.range_fderiv_ambient_CFSA {k K : ℕ} {ε cw : ℝ} {S T : Set H}
     {r : H → ℝ} {P : H → Submodule ℝ H} (O : Cfs15StageOutput k K ε cw S T r P) {y : H}
     (hy : y ∈ cfs15Omega_C15 S r) :
     let _ := O.cs
@@ -69,11 +48,6 @@ theorem _root_.GC.MetricGeometry.Cfs15StageOutput.range_fderiv_ambient_CFSA {k K
     calc _ = Module.finrank ℝ (Fin k → ℝ) := LinearMap.finrank_range_of_inj hAinj
       _ = k := by simp
 
-/-- **CFS17's rank clause** (generic). Let `x = π_Q F(p) ∈ S`, `E ≤ 3Σ/10`, `|f p − F p| ≤ Eρ(p)`,
-`|df w| ≤ |dF w| + H₀N(w)` with `|dF w| ≤ L₀N(w)`, and let `Π_x π_Q dF_p` be bounded below by `μ`
-on a subspace `V` of dimension `k` on which the weight `N` is definite. If
-`ε(L₀ + H₀) + H₀ < μ`, then `y = π_Q f(p) ∈ Ω` and the derivative of `P_j ∘ π_Q ∘ f` at `p`
-(`P_j = O.ambient`) has range EQUAL to the `k`-dimensional tangent space of `W` at `P_j(y)`. -/
 theorem cfs17_rank_CFSA (Q : Submodule ℝ H) [Q.HasOrthogonalProjection] {k K : ℕ} {ε cw : ℝ}
     {S T : Set H} (sel : H → M) (ρ : M → ℝ) {sg : ℝ} {plane : H → Submodule ℝ H}
     (O : Cfs15StageOutput k K ε cw S T (fun x => sg * ρ (sel x)) plane)
@@ -117,11 +91,9 @@ theorem cfs17_rank_CFSA (Q : Submodule ℝ H) [Q.HasOrthogonalProjection] {k K :
   set Bm := mvfderiv I (fun q => O.ambient (Q.starProjection (f q))) p with hBm
   set Da := fderiv ℝ O.ambient (Q.starProjection (f p)) with hDa
   set Pxp := (plane (Q.starProjection (F p))).starProjection with hPxp
-  -- `range Bm ≤ range Da`
   have hle : LinearMap.range Bm.toLinearMap ≤ LinearMap.range Da.toLinearMap := by
     rintro _ ⟨w, rfl⟩
     exact ⟨Q.starProjection (mvfderiv I f p w), (hchain w).symm⟩
-  -- injectivity on `V`
   have hinj : ∀ v ∈ V, Bm v = 0 → v = 0 := by
     intro v hv hBv
     by_contra hne
@@ -155,7 +127,6 @@ theorem cfs17_rank_CFSA (Q : Submodule ℝ H) [Q.HasOrthogonalProjection] {k K :
     have hgapN : (ε * (L₀ + H₀) + H₀) * Nw v < μ * Nw v := mul_lt_mul_of_pos_right hgap hpos
     have hexp : (ε * (L₀ + H₀) + H₀) * Nw v = ε * ((L₀ + H₀) * Nw v) + H₀ * Nw v := by ring
     linarith
-  -- `finrank (range Bm) ≥ k`
   have hdom : Function.Injective (Bm.toLinearMap.domRestrict V) := by
     rw [← LinearMap.ker_eq_bot, LinearMap.ker_eq_bot']
     intro v hv
@@ -190,15 +161,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
 variable (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
   (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V)
 
-/-- **CFS17 on the actual stage clouds** (B:2944). Original cloud `S_st` of `F = 𝓔⁰`, radius
-`Σρ(sel x)` (any selection), `B = 5/3`; CFS14 at accuracy `ε` is a native output `O` (nearest map
-`P = O.ambient`); `Ψ = adjustmentMap Q_st P ψ` with `0 ≤ ψ ≤ 1`, `g = Ψ ∘ f`. At an original point
-`p` with `|f p − F p| ≤ Eρ(p)`, `E ≤ 3Σ/10`, `|dF w| ≤ L₀N(w)`, `|df w − dF w| ≤ H₀N(w)`, and — on the
-closed support of `ψ` along `f` — `π_Q F(p) ∈ S_st`, `‖dψ‖ ≤ b/ρ(p)`, `‖(I − Π_x)π_Q dF w‖ ≤ νN(w)`:
-`|g p − F p| ≤ (E + a)ρ(p)` with `a = (5/3)εΣ + (1 + ε)E`, and
-`|dg w − dF w| ≤ (ab(L₀ + H₀) + ε(L₀ + H₀) + ν + 2H₀)N(w)`. At a plateau point `ψ(f p) = 1`, if
-`Π_x π_Q dF_p` has lower bound `μ` on a `k_st`-dimensional `V` (weight definite on `V`) and
-`ε(L₀ + H₀) + H₀ < μ`, then `d(P ∘ π_Q ∘ f)_p` is onto the tangent space of `W` at `P(π_Q f(p))`. -/
 theorem cfs17_row_CFSA (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4)
     (st : Fin 3) (sel : BlockSpace (fun _ : CGPTag L Z => ℝ²) → X)
     (hsel : ∀ x ∈ gafCloudEnlarged L Z st, cgpProjMap L Z (gafStageTags L Z st) (sel x) = x)
@@ -264,8 +226,6 @@ theorem cfs17_row_CFSA (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hsmall : Λ * (1000000
     (hloc hsupp) (gafCloud_preimage_ratio_two_GAF5 L Z hΔ hΛ hsmall st sel hsel) hprior hf Nw
     hfirst hpriorD Vs hV hVpos hVlow hgap
 
-/-- **Consumer: the first adjustment** (`f = F = 𝓔⁰`, `E = H₀ = 0`): the stage map moves the original
-point by at most `(5/3)εΣρ(p)` (CFS17's value bound with no preceding error). -/
 theorem cfs17_unperturbed_value_CFSA (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
     (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4) (st : Fin 3)
     (sel : BlockSpace (fun _ : CGPTag L Z => ℝ²) → X)

@@ -2,25 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryFrontierM1BGR
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroCoreSatBGR
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroIsolationChainBGR
 
-/-!
-# BCG07 F4d / F3 `face_saturated`: `M₁ ∩ X_st` is saturated, on the v2 bases (S-BCG-ROWS2 G25)
-
-Blueprint BCG07 (B:9471; proof B:9565–9585): every `π_j` retains the WHOLE physical boundary block,
-a whole fibre meeting a face is wholly in that frontier, and the connected-fibre argument of ZSP03
-applies to both sorts of disjoint internal face: a fibre avoiding all frontiers cannot lie on both
-sides, so the complement restriction is saturated.
-
-This is the field `face_saturated` of `BoundaryActualZeroDomains_BIFc` (and F4d of
-`TargetsBoundary-v3.1`), proved WITHOUT the standard face parametrization `face_param`: it needs
-only the analytic half `BoundaryZeroDefining_BIFc` (G22), the connected whole circle / slim fibres
-of the v2 bases (`BoundaryWholeFiberSpecV2`), and the premises of E4 (BCG06).
-
-* **`face_saturated_actual_BGR`**: the field `face_saturated` verbatim;
-* **`M₁_saturated_of_defining_BGR`**: F4d verbatim
-  (`M₁ ∩ X_st = X_st ∩ f_st⁻¹ (f_st '' (M₁ ∩ X_st))` for `st ≠ 1`) from the analytic half only;
-* `isPreconnected_circleFibre_BGR`, `isPreconnected_fibre_V2_BGR` (circle and slim whole fibres).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -28,8 +9,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -57,13 +38,11 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {Ξ Sg eg c cw : Fin 3 → ℝ} {bcut bder κ : ℝ}
   {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ} {Bs : BoundaryGaf02BasesV2 C}
 
-/-- **Whole circle fibres are preconnected** (`≃ₜ S¹`). -/
 theorem isPreconnected_circleFibre_BGR (WF : BoundaryWholeFiberSpecV2 C Bs) {y : _}
     (hy : y ∈ Bs.base 0) : IsPreconnected (Bs.fibre 0 y) := by
   obtain ⟨e⟩ := WF.circle_fibre_BIFc y hy
   exact isPreconnected_of_homeomorph_BGR e
 
-/-- **The whole circle and slim fibres of the v2 bases are preconnected.** -/
 theorem isPreconnected_fibre_V2_BGR (WF : BoundaryWholeFiberSpecV2 C Bs) {st : Fin 3}
     (hst : st ≠ 1) {y : _} (hy : y ∈ Bs.base st) : IsPreconnected (Bs.fibre st y) := by
   fin_cases st
@@ -87,11 +66,6 @@ namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-/-- **`face_saturated`** (BCG07 F4d, the field of `BoundaryActualZeroDomains_BIFc`, verbatim): a
-point of the saturated frontier carrier `⋃ faces ∪ ⋃ fronts` has its whole `f_st`-fibre in the
-carrier (`π_j` retains the whole zero and boundary blocks), the carrier is disjoint from the
-interior of `⋃ Z_k ∪ C_∂`, and the circle / slim fibres are connected (ZSP03). Premises: the
-analytic half `Zd` of the actual zero domains (ZSP02, G22) and E4's `r_∂` block with `θ < 1/100`. -/
 theorem face_saturated_actual_BGR {Bs : BoundaryGaf02BasesV2 C.toChain}
     (WF : BoundaryWholeFiberSpecV2 C.toChain Bs) (Zd : BoundaryZeroDefining_BIFc C.toChain)
     {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
@@ -144,8 +118,6 @@ theorem face_saturated_actual_BGR {Bs : BoundaryGaf02BasesV2 C.toChain}
     rw [hf] at hj ⊢
     exact C.toChain.cuspFront_saturated_BIF st i hj hxr
 
-/-- **F4d `M₁_saturated`** (frozen v3.1 statement verbatim) from the analytic half only: for
-`st ≠ 1`, `M₁ ∩ X_st` is the whole `f_st`-preimage of its image in `X_st`. -/
 theorem M₁_saturated_of_defining_BGR {Bs : BoundaryGaf02BasesV2 C.toChain}
     (WF : BoundaryWholeFiberSpecV2 C.toChain Bs) (Zd : BoundaryZeroDefining_BIFc C.toChain)
     {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)

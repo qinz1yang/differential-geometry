@@ -3,20 +3,6 @@ import DifferentialGeometry.Geometry.Collapse.SublevelCore.ProperSublevel
 import DifferentialGeometry.Geometry.Operator.Gradient.Regularity
 import DifferentialGeometry.Geometry.Metric.CurveSpeed
 
-/-!
-# LC33: normalized gradient product on the band
-
-Blueprint LC33 (master207A:21422), constants `a = 1/8`, `b = 3`, base level `Σ = η⁻¹(1)`.
-
-* Kernel (metric spaces), `le_sub_dist_of_lipschitz_level_curve`: if `η - d_p` is
-  `ε`-Lipschitz and a curve `γ` with `η (γ u) = u` moves at most `L (t - s)` between times
-  `s ≤ t`, then `d_p(γ t) - d_p(γ s) ≥ (1 - ε L)(t - s)`. With `L = (1-ε)⁻¹` this is the blueprint
-  track estimate with `c_ε = (1 - 2ε)/(1 - ε)`.
-* Binding (PC Riemannian setting), `radialBand_gradient_product`: LC46 applied to `Y = ∇η`
-  gives the product `η⁻¹(1) × [1/8, 3] ≃ K` along the flow of `X = ∇η / |∇η|²`, with speed
-  `|X| ≤ (1-ε)⁻¹` on the band and the track estimate along every coordinate curve.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -26,7 +12,6 @@ open scoped Manifold ContDiff Topology NNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-/-- LC33 kernel: the track estimate along a curve transverse to the levels. -/
 theorem le_sub_dist_of_lipschitz_level_curve {X : Type*} [PseudoMetricSpace X] {p : X}
     {η : X → ℝ} {ε : ℝ≥0} (hlip : LipschitzWith ε (fun x => η x - dist p x)) {γ : ℝ → X}
     {L s t : ℝ} (hγ : dist (γ s) (γ t) ≤ L * (t - s)) (hs : η (γ s) = s)
@@ -52,10 +37,6 @@ variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
-/-- LC33, binding form. The flow `Φ` of a compactly supported extension of
-`X = ∇η / |∇η|²` gives product coordinates `η⁻¹(1) × [1/8, 3] ≃ η⁻¹[1/8, 3]`,
-`(x, u) ↦ Φ (u - 1) x`; along the band its velocity is `X`, of `g`-length at most `(1-ε)⁻¹`,
-and the distance from `p` grows at least at rate `(1 - 2ε)/(1 - ε)` along each coordinate curve. -/
 theorem radialBand_gradient_product (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g) {p : M} {η : M → ℝ} {ε : ℝ≥0} {e : ℝ}
     (hε1 : (ε : ℝ) < 1) (he : e < 1 / 40) (hclose : ∀ x, |η x - dist p x| < e)

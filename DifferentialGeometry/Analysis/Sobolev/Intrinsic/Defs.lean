@@ -17,8 +17,8 @@ import Mathlib.MeasureTheory.Function.LpSpace.Basic
 import Mathlib.MeasureTheory.Function.LocallyIntegrable
 import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import Mathlib.MeasureTheory.Integral.Bochner.Set
-open DifferentialGeometry.Geometry.Operator
 
+open DifferentialGeometry.Geometry.Operator
 
 noncomputable section
 

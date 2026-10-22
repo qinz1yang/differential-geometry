@@ -9,16 +9,15 @@ noncomputable section
 
 open Set Filter
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 namespace RetainedCoreHistory
-
 
 private theorem nonempty_backwardPointTrace_of_chain_of_not_capWindowPoint_aux
     (H : RetainedCoreHistory.{u}) {p : CutoffParameters}
@@ -348,4 +347,4 @@ theorem OrientedThreeStage.ClosedSlab.exists_rebase_chain {P : OrientedThreeStag
       rw [← hNcdef] at h
       linarith
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

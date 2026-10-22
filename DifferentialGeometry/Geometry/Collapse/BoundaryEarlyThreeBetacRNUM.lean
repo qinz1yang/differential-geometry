@@ -1,36 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.BoundaryEarlyWithChoiceBSTD2
 
-/-!
-# The reservation `3 β_c ≤ β₂` carried through the three BSTD2 producers (lane S-REG-NUM3, G9)
-
-Review 77 (D77-4, D77-13): F1 (`rim_mem_source_zero_OF1`, BCG07) needs `3 β_c ≤ β₂`, and it must be
-bound at a LEGAL dependency node, not "true for large index". The three producers of the early
-choice behave as follows.
-
-* `exists_boundaryEarlyOver_staged_BSTD2` (BoundaryEarlyStagedGenericBSTD2): conjunct 9
-  `3 * P.βc ≤ P.β 2` of the staged prefix `P` (HAS it).
-* `exists_boundaryEarlyOverX_staged_layer_BSTD2` (same file): DROPS it
-  (`obtain ⟨E, hEϑ, -, -, -, P, -, hM', -, hEP⟩`), and so do the XBA and the stored-choice
-  producers built on it.
-
-The binding node is stage 3 of the staged prefix: stage 2 (`c14_stage_collar_STG`) chooses
-`β_c ≤ c14β₂Value_STG Rq g / 3`, where the value is the explicit function
-`min(β₀, min(r, min(10⁻⁷, γ_T/20)))` of data fixed BEFORE `β_c` (`β₀(γ)`, `γ_T`, and the early `β₂`
-request read at the prefix with `γ_c`); stage 3 (`c14_stage_excl_STG`) then sets `β₂` EXACTLY to
-that value. So `β_c` is bound after the quantities that determine `β₂` and the inequality is
-`h3βc` at the node `β₂`. No reordering of the dependency chain is needed: the order is
-chain numbers ≺ first thresholds (`γ`, `β_c γ_c`) ≺ `β₂` (a reserved value) ≺ `Δ` ≺ ... .
-
-This module re-exports the conjunct through the three producers (new copies of the proofs with the
-extra conjunct; the old theorems are untouched):
-
-* `exists_boundaryEarlyOverX_staged_layer_three_RNUM`;
-* `exists_boundaryEarlyOverXBA_staged_three_RNUM`;
-* `exists_boundaryEarlyWithChoice_of_three_RNUM` (stored CHOICE, any `Rq`) and
-  `exists_boundaryEarlyWithChoice_three_RNUM` (the layer `θ = min(1/200, ϑ₀)`), both with the
-  conclusion `3 * EW.early.βc ≤ EW.early.β₂`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -43,9 +12,6 @@ namespace DifferentialGeometry.Geometry.Collapse
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-/-- **The extended staged early choice with the reservation**
-(`exists_boundaryEarlyOverX_staged_layer_BSTD2` with the dropped conjunct `3 β_c ≤ β 2` of the
-staged prefix re-exported). -/
 theorem exists_boundaryEarlyOverX_staged_layer_three_RNUM (Θ : BoundaryProducerThresholds_BSTD1)
     (χ : BoundaryChainThresholds_BSTD2) {θ₀ : ℝ} (hθ₀ : 0 < θ₀) (hθ₀1 : θ₀ < 1 / 100)
     (hθ₀ϑ : θ₀ ≤ χ.ϑ₀) (Rq : C14StagedRequestsSTG) :
@@ -103,7 +69,6 @@ theorem exists_boundaryEarlyOverX_staged_layer_three_RNUM (Θ : BoundaryProducer
   have he2 := χ.eg_pos 2
   have hθs := χ.θs_pos P.β₂ P.Δ
   have hθt := χ.θt_pos
-  -- the requests met by `P`, unfolded
   have hγ : P.γ ≤ χ.γ₀ := hM.γ_le
   have hγc : P.γc ≤ χ.γ₀ := hM.γc_le
   have hβc : P.βc ≤ χ.ηc := hM.βc_le
@@ -127,7 +92,6 @@ theorem exists_boundaryEarlyOverX_staged_layer_three_RNUM (Θ : BoundaryProducer
   have hβ₁ : P.β 1 ≤ min (χ.η₁ P.β₂ P.Δ) (min (χ.η₀₁ P.β₂ P.Δ) (χ.η₀₂ P.β₂ P.Δ)) := hM.β₁_le
   have hcap : P.cap ≤ min (χ.θt / 100) (min (χ.eg 1 / (20 * egpGraphConst) /
       (100 * (1000000 * P.Δ))) (χ.θs P.β₂ P.Δ / (100 * (1000000 * P.Δ)))) := hM.cap_le
-  -- the products `μΔ` and `CΔΛ`
   have hμΔ1 : P.μ * P.Δ ≤ 1 / 100000 := by
     have h := mul_le_mul_of_nonneg_right (hμ.trans (min_le_left _ _)) hΔ0.le
     have e : 1 / (100000 * P.Δ) * P.Δ = 1 / 100000 := by
@@ -250,9 +214,6 @@ theorem exists_boundaryEarlyOverX_staged_layer_three_RNUM (Θ : BoundaryProducer
               rw [hϑ0, hϑ1, hϑ2, hϑmin]
               exact hθ₀ϑ }, hEϑ, P, hMR, h3, hEP⟩
 
-/-- **The combined staged early choice with the reservation**
-(`exists_boundaryEarlyOverXBA_staged_BSTD2` with the conjunct `3 β_c ≤ β 2` of the staged
-prefix). -/
 theorem exists_boundaryEarlyOverXBA_staged_three_RNUM (Θ : BoundaryProducerThresholdsBA_BSTD2)
     {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1 / 100)
     (hν : 3 * ν ≤ threeSplittingExclusionThreshold.{0, 0}) (χ : BoundaryChainThresholds_BSTD2)
@@ -278,7 +239,6 @@ theorem exists_boundaryEarlyOverXBA_staged_three_RNUM (Θ : BoundaryProducerThre
       C14PreScale.toBdryParamsScale_BSTD2 P.toC14PreScale :=
     congrArg (fun q : BoundaryEarlyParams_BSTD1 => q.toBdryParamsScale_BSTD1) hEP
   have hΔ : 0 < P.Δ := by linarith only [P.Δ_gt6]
-  -- the requests met by `P`, unfolded
   have hγ : P.γ ≤ θ ^ 2 / 10000000 := hM.γ_le
   have hβ₂ : P.β₂ ≤ min (Θ.σC / 3) (θ ^ 2 / 10000000) := hM.β₂_le
   have hσc : P.σc ≤ θ ^ 2 / 10000000 := hM.σc_le
@@ -351,8 +311,6 @@ theorem exists_boundaryEarlyOverXBA_staged_three_RNUM (Θ : BoundaryProducerThre
   rw [hEϑ]
   simp only [min_self]
 
-/-- **The stored-CHOICE early choice with `3 β_c ≤ β₂`** (`exists_boundaryEarlyWithChoice_of_BSTD2`
-with the staged reservation re-exported): the early choice's own `β_c` and `β₂`. -/
 theorem exists_boundaryEarlyWithChoice_of_three_RNUM (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) {Ch : Type}
     (egOf : Ch → Fin 3 → ℝ) (c : Ch) (χ : BoundaryChainThresholds_BSTD2) (heg : χ.eg = egOf c)
@@ -371,8 +329,6 @@ theorem exists_boundaryEarlyWithChoice_of_three_RNUM (K : ℕ) (hK : 10 ≤ K) (
   rw [eβc, eβ₂, ← P.β_two]
   exact h3
 
-/-- **The stored-CHOICE early choice with `3 β_c ≤ β₂` for every choice and CHI record** (the layer
-`θ = min(1/200, ϑ₀)`, `ν_BA = min(ν, 1/(2·10⁶))` of `exists_boundaryEarlyWithChoice_BSTD2`). -/
 theorem exists_boundaryEarlyWithChoice_three_RNUM (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) {Ch : Type}
     (egOf : Ch → Fin 3 → ℝ) (c : Ch) (χ : BoundaryChainThresholds_BSTD2) (heg : χ.eg = egOf c) :

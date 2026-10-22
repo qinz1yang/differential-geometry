@@ -1,25 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.SimultaneousCircleProduction
 
-/-!
-# LFR07 as a row: the circle packet from a supplied residual-factor estimate
-
-Blueprint 207A, LFR07 (`cor:collapse-rank-two-circle-packet`, A:25322–25357): retain LC83's tested
-residual-factor estimate, choose the SAME splitting accurate enough for LFR06 after the fixed
-rescaling; then the rank-two coordinates, both LC83 enclosures, the proper trivial circle bundle over
-`B(0, 100)` and its smooth cutoff all exist.
-
-* `lfr07_exists_circle_packet_of_residual`: the row with the residual estimate SUPPLIED, as the
-  blueprint words it. It composes the rank-two coordinate producer
-  `exists_large_ball_rankTwo_coordinate_parameters` (LFR06 after the fixed `201` rescaling) with the
-  packet kernel `circlePacket_of_rank_two_coordinates` and the circle fibre identification
-  `circleFiber_local_model_circle`, all on the same `η`. The accuracy `γ` of `η` against the
-  `ℝ²`-coordinate of the splitting is arbitrary in `(0, 1/10)`; triviality is over every `B(0, R)`,
-  `R < 100` (LC83's form).
-
-The stronger producer `exists_early_simultaneous_circle_packet_parameters` (Codex X77) derives the
-residual estimate from the collapsed model instead of assuming it.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -29,7 +9,7 @@ open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann
 open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry.Riemannian
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -40,13 +20,6 @@ universe uE uH u w
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-/-- **LFR07 (row form, residual estimate supplied).** For every accuracy `0 < γ < 1/10` there is
-`β₀ > 0` such that: on a complete Riemannian manifold `(M, g)` with a pointed `β`-approximation
-`F : (M, q) → ℝ² × Y`, `β ≤ β₀`, curvature `≥ -β²` on `B(q, β⁻¹)`, and the tested residual estimate
-`d((F x).snd, a) < 1` on `B(q, 200)`, there is a smooth rank-two `2`-Lipschitz `η` with `η q = 0` and
-`|η - (F ·).fst| < γ` on `B(q, 200)`, both LC83 enclosures hold, `η` gives the proper trivial circle
-packet over `B(0, 100)` (circle fibres in dimension three), and `Φ_{8,9}(|η|)` is a smooth compactly
-supported cutoff. -/
 theorem lfr07_exists_circle_packet_of_residual {γ : ℝ} (hγ : 0 < γ) (hγone : γ < 1 / 10) :
     ∃ β₀ : ℝ, 0 < β₀ ∧ β₀ ≤ 1 / 1000 ∧
       ∀ (E : Type uE) [NormedAddCommGroup E] [NormedSpace ℝ E]

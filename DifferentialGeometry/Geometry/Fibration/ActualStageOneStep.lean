@@ -2,29 +2,13 @@ import DifferentialGeometry.Geometry.Fibration.ActualStageStepApplications
 import DifferentialGeometry.Geometry.Fibration.ActualStageOneCutoff
 import DifferentialGeometry.Geometry.Fibration.ActualAdjustmentChoiceApplications
 
-/-!
-# GAF02's first stage step on the actual `𝓔⁰`
-
-Blueprint `master207B.tex`, GAF02 (B:5797) stage one: `Ψ₁ = adjustmentMap Q₁ P₁ ψ₁` after
-`F = 𝓔⁰` (prior errors `0`), with CFS31's source cutoff `ψ₁` (`gaf02_stageOne_sourceCutoff`), a
-stage projection `P₁` with CFS14 (3)'s bounds on the first cloud, and the first test's normal-error
-rank clause (FC27 / TCP06):
-
-* `normal_error_of_rank_GAF5`: the rank clause's normal error in units of a scale `c > 0`
-  (`‖c·Dv − Π(c·Dv)‖ ≤ e√(c²n)`) gives `‖(I − Π)Dv‖ ≤ e√n`.
-* `gafStageQ_zero_starProjection_GAF5`: `π_{Q₁} = id`.
-* `gaf02_stageOne_step_GAF5`: for every `p`, `‖Ψ₁(F p) − F p‖ ≤ (5/3)ΞΣρ(p)`, `Ψ₁` is
-  differentiable at `F p`, and `‖d(Ψ₁ ∘ F)_p w − dF_p w‖ ≤ ((5/3)ΞΣ b L + ΞL + e)√g(w, w)`
-  (`b = gafCutoffConstant`, `L = gafDerivativeBound`): GAF01's stage-one budget with `E = H = 0`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -35,8 +19,6 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-/-- The normal error of a rank clause in units of a scale `c > 0`: from
-`‖c·Dv − Π_W(c·Dv)‖ ≤ e√(c²n)`, `‖(I − Π_W)Dv‖ ≤ e√n`. -/
 theorem normal_error_of_rank_GAF5 {H T : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
     [AddCommGroup T] [Module ℝ T] [TopologicalSpace T] (W : Submodule ℝ H)
     [W.HasOrthogonalProjection] (D : T →L[ℝ] H) {c : ℝ} (hc : 0 < c) (v : T) {eg n : ℝ}
@@ -71,7 +53,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
 variable (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
   (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V)
 
-/-- The first stage target projection is the identity. -/
 theorem gafStageQ_zero_starProjection_GAF5 :
     (gafStageQ L Z 0).starProjection = ContinuousLinearMap.id ℝ _ := by
   classical
@@ -91,26 +72,21 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
 
-/-- The model metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricN_GAF5s
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPackets`, as a named local instance. -/
 local instance instChartedN_GAF5s
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricC_GAF5s
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- Stage one's localization: the closed support of the source cutoff at `𝓔⁰ p` puts
-`π_{Q₁}𝓔⁰(p)` into the first cloud. -/
 theorem gaf02_stageOne_loc_GAF5
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
@@ -125,7 +101,6 @@ theorem gaf02_stageOne_loc_GAF5
   obtain ⟨j, hj, hη⟩ := hcut.2.2.2.1 p hp
   exact gafStage_core_zero_GAF5 P.toLocalChartFamily P.zero p ⟨j, hj, by linarith⟩
 
-/-- Stage one's normal error from the first test's rank clause (`π_{Q₁} = id`). -/
 theorem gaf02_stageOne_normal_GAF5
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (plane : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →
@@ -154,11 +129,6 @@ theorem gaf02_stageOne_normal_GAF5
   refine Exists.elim (hrank _ hx) (fun i hi => ?_)
   exact normal_error_of_rank_GAF5 _ _ (inv_pos.mpr (hρ i.1)) w (hi p rfl w)
 
-/-- **GAF02's first stage step on the actual `𝓔⁰`.** With CFS31's source cutoff `ψ₁`, a stage
-projection `P₁` with CFS14 (3)'s value/derivative bounds `Ξ` on every `B(x, Σρ(sel x))`,
-`x ∈ S₁`, and the first test's normal-error clause with error `e`: for every `p`,
-`‖Ψ₁(𝓔⁰ p) − 𝓔⁰ p‖ ≤ (5/3)ΞΣρ(p)`, `Ψ₁` is differentiable at `𝓔⁰ p`, and
-`‖d(Ψ₁ ∘ 𝓔⁰)_p w − d𝓔⁰_p w‖ ≤ ((5/3)ΞΣ·b·L + ΞL + e)√g(w, w)`. -/
 theorem gaf02_stageOne_step_GAF5
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)

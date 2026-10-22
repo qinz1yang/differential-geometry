@@ -1,7 +1,6 @@
 import DifferentialGeometry.Topology.PartialHomeomorph.CompactNeighborhood
 import Mathlib.Geometry.Manifold.IsManifold.ExtChartAt
 
-
 open Set
 open scoped Manifold
 

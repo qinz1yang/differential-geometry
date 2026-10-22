@@ -6,7 +6,7 @@ noncomputable section
 open Bundle Manifold Set Topology
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -207,4 +207,4 @@ def SmoothCutCapCompletion.ofSphericalCappingCompletion
     SmoothCutCapCompletion.retained_complement_of_sphericalCappingCompletion X h
   presentation_positive := X.presentation_positive_toSurgery
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

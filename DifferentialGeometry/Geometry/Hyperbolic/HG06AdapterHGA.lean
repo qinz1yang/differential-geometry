@@ -1,29 +1,5 @@
 import DifferentialGeometry.Geometry.Hyperbolic.HG06AdapterBasicHGA
 
-/-!
-# HG06 → ch12 消费形状的 adapter：主定理（S-HG-ADAPT G4，后缀 `_HGA`）
-
-输入 = donor `hyperbolic_stability_of_cusp_count_le`（裸 `(M, g)`，`endCount M ≤ endCount N`，
-**一对** `∃ ξ n`，结论 `sSup (dist (e p) (f p)) < η`，`isMetricApproximationOnBall` 假设，
-`e : M ≃ᵢ N`）。输出 = ch12 消费的形状：
-
-* `hg06_S0_HGA`（= ch12 `hps02_Ck_isometry_O19` 的 `hHG06` binder，sheet S0，`ckErr_O19` 换成
-  `ckErr_HGA`）：固定 `ξ = 1/(n+1)`，hypothesis `ckErr < ξ/3`（`k ≤ n+1`，闭球 `ξ⁻¹`），
-  结论 `e : H ≃ H'` 光滑、逆光滑、保度量，`riemannianEDistOf H'.metric (e p) (f p) < ofReal η`
-  逐点（`sSup` → 逐点经紧性给出 `BddAbove`）。
-* `hg06_S0_endCount_HGA`：同上但 cusp 数假设写成 `endCount H.Carrier ≤ endCount H'.Carrier`
-  （不要 HG03 的 `HyperbolicTruncation`）。
-* `hg06_allSmallDelta_endCount_HGA` / `hg06_adapter_HGA`：D-R3-19 的 all-small-δ 形状，
-  `δ₀ ≤ min {ξ/2, 1/(2N), ξ/(2 max(1, S_N))}`，`N = n+1`，`S_N = Σ_{a ≤ N} 1/a!`；
-  阈值只依赖 `(H, o, η)`，**不**依赖 `k`（固定阶量词 `∀ m η, 0 < η → ∃ threshold`）；
-  `∀ δ ≤ δ₀, ∀ k ≥ ⌈δ⁻¹⌉`，近似半径 `δ⁻¹`、阶 `k`、误差 `δ`。
-
-范数换算（D-R3-19 "norm comparison constants"）：donor 的 `metricCkErrorOn` 是加权和
-`Σ_{a ≤ N} (a!)⁻¹ sup |∇^a err|`，`metricDerivNorm` 与 ch12 `ckErr` 逐点相等（树里的
-`metricDerivNorm_eq_raw_on_open`），所以唯一的常数是 `S_N`；`S_N < e < 3` 给 S0 的 `ξ/3`；
-`S_N ≥ 2` 给 `δ ≤ ξ/(2 max(1,S_N)) ≤ ξ/4 < ξ/3`，所以 all-small-δ 由 S0 推出。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -39,8 +15,6 @@ universe u v
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-/-- **`sSup` → 逐点。** donor 结论 `sSup (dist (a p) (f p)) < η`（`a : H ≃ᵢ H'`）经紧性（`BddAbove`）
-和 G3 变成 ch12 的逐点 `riemannianEDistOf` 估计，同时给出光滑保度量同构。 -/
 theorem hg06_pointwise_of_sSup_HGA
     (H : FiniteVolumeHyperbolicModel.{u}) (H' : FiniteVolumeHyperbolicModel.{v})
     (o : H.Carrier) {η : ℝ} (hη : 0 < η)
@@ -100,8 +74,6 @@ theorem hg06_pointwise_of_sSup_HGA
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-/-- **ch12 `hHG06`（sheet S0）的 `endCount` 形式。** donor 的单对 `∃ ξ n`，`ξ/3` 吸收加权和的换算
-常数，cusp 数假设 `endCount H.Carrier ≤ endCount H'.Carrier`（不用 HG03 截断）。 -/
 theorem hg06_S0_endCount_HGA :
     ∀ (H : FiniteVolumeHyperbolicModel.{u}) (o : H.Carrier) (η : ℝ), 0 < η →
       ∃ ξ : ℝ, 0 < ξ ∧ ∃ n : ℕ, ξ = 1 / ((n : ℝ) + 1) ∧ η⁻¹ < ξ⁻¹ ∧
@@ -143,8 +115,6 @@ theorem hg06_S0_endCount_HGA :
     riemannianClosedBallOf_mono H.metric o hr.le
   exact hg06_pointwise_of_sSup_HGA H H' o hη U f (hηξ.trans hball) hcm ⟨a, ha⟩
 
-/-- **ch12 `hHG06`（sheet S0）逐字形状**（Tr / Tr′ 形式）：cusp 数假设 `Tr.count ≤ Tr'.count`
-经 `Tr.count = endCount`（G1）化为 `endCount` 形式。 -/
 theorem hg06_S0_HGA :
     ∀ (H : FiniteVolumeHyperbolicModel.{u}) (o : H.Carrier) (η : ℝ), 0 < η →
       ∃ ξ : ℝ, 0 < ξ ∧ ∃ n : ℕ, ξ = 1 / ((n : ℝ) + 1) ∧ η⁻¹ < ξ⁻¹ ∧
@@ -166,7 +136,6 @@ theorem hg06_S0_HGA :
   exact ⟨ξ, hξ, n, hn, hr, fun H' Tr Tr' hcount =>
     h H' ((truncation_count_le_iff_endCount_le_HGA Tr Tr').1 hcount)⟩
 
-/-- `S_N = Σ_{a ≤ N} 1/a! ≥ 2`（`N = n+1 ≥ 1`）：D-R3-19 公式第三项 `≤ ξ/4`。 -/
 theorem two_le_sum_inv_factorial_HGA (n : ℕ) :
     2 ≤ ∑ a ∈ Finset.range (n + 1 + 1), ((a.factorial : ℝ))⁻¹ := by
   rw [Finset.sum_range_succ', Finset.sum_range_succ']
@@ -178,9 +147,6 @@ theorem two_le_sum_inv_factorial_HGA (n : ℕ) :
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-/-- **D-R3-19 all-small-δ adapter（显式阈值，`endCount` 形式）。** `N = n + 1`，
-`S_N = Σ_{a ≤ N} 1/a!`，阈值 `δ ≤ min {ξ/2, 1/(2N), ξ/(2 max(1, S_N))}`；`ξ, n` 只依赖
-`(H, o, η)`，`k` 自由（`⌈δ⁻¹⌉ ≤ k`）。近似半径 `δ⁻¹`、阶 `k`、误差 `δ`（ch12 `ckErr` 最大型范数）。 -/
 theorem hg06_allSmallDelta_endCount_HGA :
     ∀ (H : FiniteVolumeHyperbolicModel.{u}) (o : H.Carrier) (η : ℝ), 0 < η →
       ∃ ξ : ℝ, 0 < ξ ∧ ∃ n : ℕ, ξ = 1 / ((n : ℝ) + 1) ∧ η⁻¹ < ξ⁻¹ ∧
@@ -217,7 +183,6 @@ theorem hg06_allSmallDelta_endCount_HGA :
     refine lt_of_le_of_lt hδ3 ?_
     rw [div_lt_div_iff₀ (by positivity) (by norm_num)]
     nlinarith
-  -- 阶：`n + 1 ≤ 2 (n+1) ≤ δ⁻¹ ≤ ⌈δ⁻¹⌉ ≤ k`
   have hnk : n + 1 ≤ k := by
     have h1 : 2 * ((n : ℝ) + 1) ≤ δ⁻¹ := by
       rw [le_inv_comm₀ (by positivity) hδ]
@@ -226,15 +191,12 @@ theorem hg06_allSmallDelta_endCount_HGA :
       (by linarith : (n : ℝ) + 1 ≤ 2 * ((n : ℝ) + 1)).trans
         (h1.trans ((Nat.le_ceil _).trans (by exact_mod_cast hk)))
     exact_mod_cast h2
-  -- 半径：`ξ⁻¹ ≤ δ⁻¹`
   have hrad : riemannianClosedBallOf H.metric o ξ⁻¹ ⊆ riemannianClosedBallOf H.metric o δ⁻¹ :=
     riemannianClosedBallOf_mono H.metric o (inv_anti₀ hδ (hδ1.trans (by linarith)))
   refine h H' hends U f (hrad.trans hball) hcm hemb ?_
   intro j hj p hp
   exact (herr j (hj.trans hnk) p (hrad hp)).trans hδξ3
 
-/-- **D-R3-19 all-small-δ adapter（`∃ δ₀` 形式，`endCount`）。** 阈值 `δ₀` 只依赖 `(H, o, η)`，
-不依赖 `k`（HPS02 固定阶量词 `∀ m η, 0 < η → ∃ threshold`；不是一个 `δ₀` 管所有 `k`）。 -/
 theorem hg06_adapter_endCount_HGA :
     ∀ (H : FiniteVolumeHyperbolicModel.{u}) (o : H.Carrier) (η : ℝ), 0 < η →
       ∃ δ₀ : ℝ, 0 < δ₀ ∧ ∀ (H' : FiniteVolumeHyperbolicModel.{v}),
@@ -262,8 +224,6 @@ theorem hg06_adapter_endCount_HGA :
   intro H' hends δ k hδ hδδ₀ hk
   exact h H' hends δ k hδ hδδ₀ hk
 
-/-- **D-R3-19 all-small-δ adapter（`∃ δ₀` 形式，`HyperbolicTruncation` 形式）。**
-cusp 数假设 `Tr.count ≤ Tr'.count`（ch12 `hHG06` 的 `Tr Tr'` 约定）。 -/
 theorem hg06_adapter_HGA :
     ∀ (H : FiniteVolumeHyperbolicModel.{u}) (o : H.Carrier) (η : ℝ), 0 < η →
       ∃ δ₀ : ℝ, 0 < δ₀ ∧ ∀ (H' : FiniteVolumeHyperbolicModel.{v}) (Tr : HyperbolicTruncation H)

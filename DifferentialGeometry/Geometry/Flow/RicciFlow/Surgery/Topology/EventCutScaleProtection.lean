@@ -12,7 +12,7 @@ open Set Manifold Filter
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {p : CutoffParameters}
 
@@ -201,14 +201,14 @@ theorem GeometricCutoffRecord.exists_survivor_chart_of_scalar_upper_bound
   · intro y v w
     exact (H.event i).survivor_chart_metric_inner F hmetric φ hφ.contMDiff hsource y v w
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 noncomputable section
 open Set Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff ENNReal
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 theorem exists_cutoff_cap_separation_tolerance_of_subset
     {C D c : ℝ} (hC : 0 < C) (hD : 0 ≤ D) (hc : 0 < c) :
@@ -345,7 +345,7 @@ theorem exists_cutoff_cap_protection_tolerance
   exact hprotect H i parameters R hOld hδ epsb pb boundary hb s hs K K Subset.rfl hK hconn
     hKi hfront q hq hscalar hboundary hdiam
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end
 
@@ -353,10 +353,10 @@ set_option autoImplicit false
 noncomputable section
 open Set Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u v w z
 
 theorem exists_cutoff_cap_survivor_chart_tolerance_of_subset
@@ -472,16 +472,15 @@ theorem exists_cutoff_cap_survivor_chart_tolerance
   exact hchart H i parameters R hOld hδ epsb pb boundary hb s hs K K Subset.rfl hK hconn
     hKi hfront q hq hscalar hboundary hdiam
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 noncomputable section
 open Set Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -606,7 +605,6 @@ theorem exists_cutoff_protection_tolerance_of_ricci_lower_bound
   obtain ⟨j, hj⟩ := mem_iUnion.mp hm
   exact Set.disjoint_left.mp (hdis j) (mem_image_of_mem Subtype.val hw) hj
 
-
 section
 
 variable {P Q : OrientedThreeStage.{u}} {a s : ℝ}
@@ -662,9 +660,7 @@ theorem MetricCutCapEvent.exists_survivor_partialDiffeomorph_or_discarded_of_isP
       obtain ⟨w, _, hw, _⟩ := E.exists_oldTerminal_eq_of_mem_interior_retained hOld x hxold
       exact (hc ⟨x, hx, E.oldOutput w, hw⟩).elim
 
-
 end
-
 
 theorem exists_cutoff_cap_survivor_partialDiffeomorph_or_discarded_tolerance
     {C D c : ℝ} (hC : 0 < C) (hD : 0 ≤ D) (hc : 0 < c) :
@@ -720,7 +716,6 @@ theorem exists_cutoff_cap_survivor_partialDiffeomorph_or_discarded_tolerance
   intro hm
   obtain ⟨j, hj⟩ := mem_iUnion.mp hm
   exact Set.disjoint_left.mp (hdis j) (mem_image_of_mem Subtype.val hz) hj
-
 
 private theorem ceil_le_of_two_floor_add_four_le (r : ℝ) {n : ℕ}
     (h : 2 * ⌊r⌋₊ + 4 ≤ n) : ⌈r⌉₊ ≤ n := by
@@ -816,4 +811,4 @@ theorem exists_cutoff_cap_survivor_partialDiffeomorph_or_discarded_tolerance_of_
   exact E.exists_survivor_partialDiffeomorph_or_discarded_of_isPreconnected hOld hK
     (E.subset_interior_core_of_disjoint_closedBands hdis)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -1,18 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCertificatesIdx
 import DifferentialGeometry.Geometry.Collapse.StaticCounterexamples
 
-/-!
-# The requested T3 with the cusp certificates at BBR03's counterexample sequence (lane BDRY-IDX2)
-
-Non-vacuous use of `lc88_boundary_collapse_packet_cusp_BCUSP1_IDX2`: its sequence hypothesis (ratio
-`boundaryCounterexampleRatio δ₀ (n + 1)`) is the TYPE produced by BBR03's framework
-`exists_boundary_counterexample_sequence_of_no_threshold` (universe `0`).
-`lc88_boundary_collapse_packet_cusp_of_no_threshold_IDX2` instantiates it there: under the same
-prefix, for every `δ₀ ≤ δ_*`, every certificate `Good` without a nonempty-boundary threshold yields
-BBR03's counterexample sequence (no member satisfies `Good`) carrying the whole requested-T3 tail
-with the cusp certificates B3–B5 on ONE packet.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -20,10 +8,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Analysis.Calculus
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Riemannian.Geodesic
 
@@ -39,9 +27,6 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
   connectedSpace_interior_BDRY2
 
-/-- **The requested T3 with the cusp certificates at BBR03's sequence** (lane BDRY-IDX2): the
-statement of `lc88_boundary_collapse_packet_cusp_BCUSP1_IDX2` with the sequence replaced by the one
-BBR03 produces for a certificate `Good` without a nonempty-boundary threshold. -/
 theorem lc88_boundary_collapse_packet_cusp_of_no_threshold_IDX2
     {σs : ℝ} (hσs : 0 < σs) (hσs1 : σs ≤ 1 / 100) (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) :
@@ -111,7 +96,7 @@ theorem lc88_boundary_collapse_packet_cusp_of_no_threshold_IDX2
               letI := (inducedMetricSpace (P.cusp.collar i).cusp.torusMetric).rescale
                 ((ρ ((P.cusp.collar i).toFun q₀))⁻¹ * Real.exp (-(q₀.2.val 0) / 2))
                 (mul_pos (inv_pos.mpr (hρpos _)) (Real.exp_pos _));
-              ∃ t₀ : Torus, t₀ = q₀.1 ∧ ∃ f : KleinerLottApprox ((P.cusp.collar i).toFun q₀)
+              ∃ t₀ : Topology.Torus, t₀ = q₀.1 ∧ ∃ f : KleinerLottApprox ((P.cusp.collar i).toFun q₀)
                   (WithLp.toLp 2 ((0 : ℝ), t₀)) βd,
                 (∀ x, (f.toFun x).fst = (P.height i x - P.height i ((P.cusp.collar i).toFun q₀)) /
                   ρ ((P.cusp.collar i).toFun q₀)) ∧
@@ -194,7 +179,7 @@ theorem lc88_boundary_collapse_packet_cusp_of_no_threshold_IDX2
                 Subtype.val '' Metric.ball z (F.zero.zero z hz).radius =
                   riemannianBallOf (g n) z.val (F.zero.zero z hz).radius) ∧
               ((∃ (i j : Fin P.cusp.count), i ≠ j ∧
-                ∃ D : Diffeomorph (torusModel.prod (𝓡∂ 1)) (W n).model (Torus × Icc (0 : ℝ) 1)
+                ∃ D : Diffeomorph (torusModel.prod (𝓡∂ 1)) (W n).model (Topology.Torus × Icc (0 : ℝ) 1)
                   (W n).Carrier ∞,
                   (∀ p, D p ∈ P.cusp.component i ↔ p.2.1 = 0) ∧
                     ∀ p, D p ∈ P.cusp.component j ↔ p.2.1 = 1) ∨
@@ -235,7 +220,6 @@ theorem lc88_boundary_collapse_packet_cusp_of_no_threshold_IDX2
     And.imp_right (And.imp_right (And.imp_right (And.imp_right
       (fun hR T hT hTΛ e he he1 Lmax hLmax δ₀ hδ₀ hδ₀S Good h => ?_)))))))
     (hR β hβ2 hβ1 hβ1b hβ11 hβ3 ζ hζ1 hζ2 βd εN hβd hεN)
-  -- BBR03's counterexample sequence (universe `0`) at the ratios `δ_{n+1}` for THIS `δ₀`
   obtain ⟨W, hW, g, B, hB⟩ :=
     exists_boundary_counterexample_sequence_of_no_threshold.{0} K A hδ₀ Good h
   let _ : ∀ n, ConnectedSpace (W n).Carrier := hW

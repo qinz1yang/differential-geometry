@@ -1,15 +1,6 @@
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalParamBundle
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulBaseApplications
 
-/-!
-# Consumers of the `Ê` binding (lane CMS3-CARRIER, group G2b)
-
-* `exists_soulNormalBundle_surface`: for a compact nonempty two-dimensional `C^r` soul in dimension
-  three, CMS3-FLOW's BASE-2 carrier `Ŝ` (W-SUB) carries the smoothed normal line bundle `Ê` with a map
-  `ιE` satisfying exactly the `ι`-hypotheses of LFR46 (`exists_finite_normalFlowMap`) over the base
-  map `b : Ŝ → M`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -32,8 +23,6 @@ attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddC
 
 variable {r : ℕ∞}
 
-/-- **The smoothed normal line bundle of a two-dimensional soul**, over W-SUB's smooth carrier,
-bound to the LFR46 hypotheses. -/
 theorem exists_soulNormalBundle_surface [NeZero (Module.finrank ℝ E)]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)

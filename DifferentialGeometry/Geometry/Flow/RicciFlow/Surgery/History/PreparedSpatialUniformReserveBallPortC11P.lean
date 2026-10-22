@@ -1,34 +1,18 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialReservePhysicalInputs
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialReserveBall
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialUniformPinching
-
-/-!
-# S-CH11-FIX9 port of astra `PreparedSpatialUniformReserveBall`（`PortC11P`）
-
-来源：donor `PreparedSpatialUniformReserveBall.lean`（Jui-Hui `chapter11-astra` @ `a73e4bdbfd`）。
-donor 文本在本树 elaboration 通过（overlay verbatim OK），但有 12 条 `unusedVariables` warning
-（陈述里的 hypothesis binder 只在 `intro` 里引用）。本 port 只把这 12 个 binder 名加 `_` 前缀
-（陈述 / 定义 / 证明思路不变，binder 名不改变陈述；不加 `set_option`）：
-`hLR hshift hoffset hshift_nonneg hmodelRadius hmodelAccuracy hmodelOrder hclassScale hfit htop
-hRle hback`。
-
-原路径 `PreparedSpatialUniformReserveBall` 是只 import 本文件的 re-export shim。
--/
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialReserveBallPortC11P
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialUniformPinchingPortC11P
 
 set_option autoImplicit false
 noncomputable section
-open Set DifferentialGeometry DifferentialGeometry.PDE.RicciFlow
+open Set DifferentialGeometry DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff NNReal Topology
 
-namespace GC.GeneralFlow
+namespace DifferentialGeometry.RicciFlow.Surgery
 universe u
 
-/-- Choose pinching from the original metric and one numerical reserve margin
-before every native state and fine extension. The actual ball uses the retained
-class quality, records and metric of that same old native history. -/
 theorem exists_same_native_reserve_ball_control_of_retained_class_quality
     (Dstar : ℝ) (hDstar : StandardCap.transitionEnd < Dstar) :
     ∃ εcap : ℝ, 0 < εcap ∧
@@ -150,4 +134,4 @@ theorem exists_same_native_reserve_ball_control_of_retained_class_quality
     t htop hlast y hRle hback hgradScale htimeScale hpinchScale
     (fun i _ b' => W.static_scale_gt_sixteen_own_threshold_of_class_bound hclassScale i b')
 
-end GC.GeneralFlow
+end DifferentialGeometry.RicciFlow.Surgery

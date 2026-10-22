@@ -163,7 +163,6 @@ theorem toBoundedGeometryNormalChartData_phaseK
       phaseKOf CB hCB R :=
   Subtype.ext rfl
 
-
 noncomputable def stageScale
     {hd : InjectivityRadiusDecay (I := I) X}
     (d : SeqBallNormalChartData (I := I) X hd)

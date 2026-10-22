@@ -1,29 +1,6 @@
 import DifferentialGeometry.Analysis.Calculus.Derivative.Curve
 import Mathlib.Topology.Maps.Proper.CompactlyGenerated
 
-/-!
-# LC45 (partial): disk cores, exhaustion and the normal-flow coordinate
-
-Blueprint LC45 (master207A:22169). Delivered here:
-
-* `sublevel_subset_interior_sublevel`, `iUnion_interior_sublevel`,
-  `exists_subset_interior_sublevel`, `isCompact_sublevel_of_isProperMap`: for a continuous
-  proper radius function `u` the cores `D_T = {u ≤ T}` are compact, nested
-  (`D_T ⊆ int D_{T'}` for `T < T'`) and exhaust (every compact set lies in `int D_T` for large `T`).
-* `mfderiv_ne_zero_of_curve`: a function with nonzero derivative along one curve has nonzero
-  differential (applied to `Q = |v|²` along the fibre scaling `s ↦ (1+s) v`, derivative `2Q > 0`:
-  every positive level of `Q` is regular).
-* `mvfderiv_eq_one_of_translating`, `mvfderiv_eq_one_of_ray_flow`: the flow clause. If the
-  retained flow `φ` translates the radius along rays, `e(q, r v) = φ_{r-ℓ}(e(q, ℓ v))` for unit
-  `v` and `r > ℓ`, then `du(V) = 1` on `{u > ℓ}` for its generator `V`; hence `V` is strictly
-  outward transverse to every `∂D_T`, `T > ℓ`, with defining function `u - T`.
-
-Not delivered (reported in the lane sheet): properness of the fibre norm of a general smooth
-vector bundle over a compact base (finite trivializing cover with a uniform eigenvalue bound)
-and the explicit diffeomorphism `D_T ≅ D(E)`; the tree has no generic disk-bundle compactness
-lemma (PC's `NormalBundleCompactness` covers only radius neighbourhoods of the soul).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -75,8 +52,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {N : Type*} [TopologicalSpace N] [ChartedSpace H N]
 
-/-- A function whose derivative along one curve through `x` is nonzero has nonzero
-differential at `x`. -/
 theorem mfderiv_ne_zero_of_curve {Q : N → ℝ} {x : N} (hQ : MDifferentiableAt I 𝓘(ℝ, ℝ) Q x)
     {γ : ℝ → N} (hγ0 : γ 0 = x) (hγ : MDifferentiableAt 𝓘(ℝ, ℝ) I γ 0) {D : ℝ}
     (hD : HasDerivAt (fun s => Q (γ s)) D 0) (hD0 : D ≠ 0) : mfderiv I 𝓘(ℝ, ℝ) Q x ≠ 0 := by
@@ -86,8 +61,6 @@ theorem mfderiv_ne_zero_of_curve {Q : N → ℝ} {x : N} (hQ : MDifferentiableAt
   rw [h] at hcomp
   exact hD0 (hD.unique hcomp)
 
-/-- The derivative of `u` along the generator of a flow that translates `u` at unit speed is
-one. -/
 theorem mvfderiv_eq_one_of_translating {u : N → ℝ} {x : N}
     (hu : MDifferentiableAt I 𝓘(ℝ, ℝ) u x) {γ : ℝ → N} {V : TangentSpace I x}
     (hγ0 : γ 0 = x) (hγ : HasMFDerivAt 𝓘(ℝ, ℝ) I γ 0 ((1 : ℝ →L[ℝ] ℝ).smulRight V))
@@ -107,10 +80,6 @@ theorem mvfderiv_eq_one_of_translating {u : N → ℝ} {x : N}
   rw [← hc]
   exact heq
 
-/-- LC45, flow clause. `e` maps a fibre model `B` (for instance the normal bundle) to `N`,
-`nE` is the fibre norm, `sc r v` the fibre scaling, `u` the radius on `N` (`u ∘ e = nE`), and
-the retained flow satisfies the ray identity `e(r v) = φ_{r-ℓ}(e(ℓ v))` for unit `v` and
-`r > ℓ`. Then the generator `V` of `φ` has `du(V) = 1` on `{u > ℓ}`. -/
 theorem mvfderiv_eq_one_of_ray_flow {B : Type*} {e : B → N} {nE : B → ℝ} {sc : ℝ → B → B}
     {u : N → ℝ} (hue : ∀ w, u (e w) = nE w)
     (hsc : ∀ v, nE v = 1 → ∀ r, 0 ≤ r → nE (sc r v) = r)

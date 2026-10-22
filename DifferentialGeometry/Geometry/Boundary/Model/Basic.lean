@@ -8,7 +8,6 @@ import Mathlib.MeasureTheory.Measure.Haar.OfBasis
 import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
 import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 
-
 noncomputable section
 
 open Set Function Topology

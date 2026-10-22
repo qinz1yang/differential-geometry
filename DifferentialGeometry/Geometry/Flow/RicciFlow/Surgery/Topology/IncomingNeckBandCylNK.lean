@@ -5,19 +5,6 @@ import DifferentialGeometry.Geometry.Metric.Convergence.Metric.TensorError
 import DifferentialGeometry.Geometry.Curvature.ScalarPerturbation
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.ShrinkingCylinder
 
-/-!
-# Route W, c4：`IncomingBackwardNeck` 的圆柱侧 band 估计（S-W-NECK G5，后缀 `_NK`，第 2 部分）
-
-`IncomingBackwardNeck.metric v`（`v ∈ [-1, 0]`，surgery 前 `s = τ₀ + r² v` 的 slice 经 neck chart 拉回、
-`(r²)⁻¹` 归一化）由 `parabolic_closeness`（`b = 0`，`a ≤ 2 ≤ k`）与收缩圆柱 `g_cyl(v)` 的
-`C²` 距离 `≤ η < δ`（`derivNorm_le_NK`，经
-`tensor02CovDerivNormWith_metricTensorField_sub_eq_metricDerivNorm`）。
-`g_cyl(v)` 的 Ricci 算子范数 `≤ 1/2`（`v ≤ 0`；`Ric = g_{S²}`），所以一般的标量扰动定理
-`abs_scalar_curvature_sub_le_of_small_metric_derivatives` 给 `|R − (1−v)⁻¹| ≤ 3·(721η)/(1−η)`：
-`δ ≤ 1/40000`、`v ∈ [-1/2, 0]` 时 `R ≥ 2/3 − 0.06 ≥ 3/5`（`band_cyl_NK`，比 `1/2` 有余量）；
-`(dz)² ≤ g_cyl(v)(w,w) ≤ g/(1-η) ≤ 2g`。
--/
-
 set_option autoImplicit false
 noncomputable section
 open Set Manifold Filter
@@ -26,7 +13,7 @@ open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private local instance : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp [ThreeSpace]⟩
 
@@ -35,24 +22,23 @@ universe u
 variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {δ : ℝ} {k : ℕ}
   {neck : NormalizedNeck (H.event i).terminal.metric δ k} {r : ℝ}
 
-/-- 圆柱侧：`v ∈ [-1, 0]` 的 backward metric 与收缩圆柱 `g_cyl(v)` 的 `C^m`（`m ≤ 2`）距离 `≤ η < δ`。 -/
 theorem IncomingBackwardNeck.derivNorm_le_NK (B : IncomingBackwardNeck H i neck r)
     (hk : 2 ≤ k) :
     ∃ η : ℝ, η < δ ∧ ∀ v : ℝ, v ∈ Icc (-1 : ℝ) 0 → ∀ x ∈ neckClosedTest δ, ∀ m : ℕ, m ≤ 2 →
       metricDerivNorm m (B.metric v)
-        ((PDE.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) v).restrictOpen
+        ((DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) v).restrictOpen
           (neckBuffer δ))
-        ((PDE.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) v).restrictOpen
+        ((DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) v).restrictOpen
           (neckBuffer δ)) x ≤ η := by
   obtain ⟨η, hη, hbound⟩ := B.parabolic_closeness
   refine ⟨η, hη, fun v hv x hx m hm => ?_⟩
   have h := hbound m 0 (by omega) ⟨v, hv⟩ x hx
   have hv1 : v < 1 := hv.2.trans_lt zero_lt_one
   have hgc : shrinkingCylinderMetric ⟨v, hv1⟩ =
-      PDE.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) v :=
+      DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) v :=
     shrinkingCylinderMetric_eq_flow ⟨v, hv1⟩
   have hD : B.timeDifferenceJet 0 ⟨v, hv⟩ = metricTensorField (B.metric v) -
-      metricTensorField ((PDE.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) v).restrictOpen
+      metricTensorField ((DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) v).restrictOpen
         (neckBuffer δ)) := by
     ext y w
     rw [B.timeDifferenceJet_eq]
@@ -62,8 +48,8 @@ theorem IncomingBackwardNeck.derivNorm_le_NK (B : IncomingBackwardNeck H i neck 
   rw [cylinderTensorCovDeriv_eq_tensor02CovDeriv, hD] at h
   rw [hgc] at h
   have h2 := tensor02CovDerivNormWith_metricTensorField_sub_eq_metricDerivNorm (B.metric v)
-    ((PDE.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) v).restrictOpen (neckBuffer δ))
-    ((PDE.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) v).restrictOpen (neckBuffer δ))
+    ((DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) v).restrictOpen (neckBuffer δ))
+    ((DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) v).restrictOpen (neckBuffer δ))
     m x
   rw [← h2]
   exact h
@@ -79,10 +65,9 @@ theorem real_aux_NK (a b W U p : ℝ) (hb : 0 ≤ b) (hW : 2 * a ≤ W) (hU : 2 
     have hmul : 0 < (4 * U - W) * U := mul_pos (by linarith only [hn]) hpos
     nlinarith only [h4, hmul]
 
-/-- 收缩圆柱（限制到 `neckBuffer δ`）的 Ricci 算子范数 `≤ 1/2`（`v ≤ 0`）。 -/
 theorem ricciSharp_shrinkingCylinder_norm_le_NK {δ v : ℝ} (hv : v ≤ 0) (x : neckBuffer δ)
     (w : TangentSpace NeckCylinderModel x) :
-    let gRef := (PDE.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) v).restrictOpen
+    let gRef := (DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) v).restrictOpen
       (neckBuffer δ)
     Real.sqrt (gRef.inner x (ricciSharp gRef x w) (ricciSharp gRef x w)) ≤
       (1 / 2 : ℝ) * Real.sqrt (gRef.inner x w w) := by
@@ -93,13 +78,13 @@ theorem ricciSharp_shrinkingCylinder_norm_le_NK {δ v : ℝ} (hv : v ≤ 0) (x :
       (Geometry.roundMetric (E := ThreeSpace) (n := 2)).inner x.1.1 w.1 u.1 := by
     rw [hu, inner_ricciSharp]
     have h1 := Curvature.ricciTensor_restrictOpen
-      (PDE.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) v) (neckBuffer δ) x w
+      (DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) v) (neckBuffer δ) x w
       (ricciSharp gRef x w)
     rw [mfderiv_subtype_val_apply, mfderiv_subtype_val_apply] at h1
-    exact h1.trans (PDE.RicciFlow.ricciTensor_shrinkingCylinderMetric v x.1 w _)
+    exact h1.trans (DifferentialGeometry.RicciFlow.ricciTensor_shrinkingCylinderMetric v x.1 w _)
   have hinner : ∀ y : TangentSpace NeckCylinderModel x, gRef.inner x y y =
       2 * (1 - v) * (Geometry.roundMetric (E := ThreeSpace) (n := 2)).inner x.1.1 y.1 y.1 +
-        y.2 * y.2 := fun y => PDE.RicciFlow.shrinkingCylinderMetric_inner hv1 x.1 y y
+        y.2 * y.2 := fun y => DifferentialGeometry.RicciFlow.shrinkingCylinderMetric_inner hv1 x.1 y y
   have hcs := SmoothRiemannianMetric.metric_inner_cauchy_schwarz_sq
     (Geometry.roundMetric (E := ThreeSpace) (n := 2)) x.1.1 w.1 u.1
   have ha := metric_inner_self_nonneg (Geometry.roundMetric (E := ThreeSpace) (n := 2))
@@ -124,8 +109,6 @@ theorem ricciSharp_shrinkingCylinder_norm_le_NK {δ v : ℝ} (hv : v ≤ 0) (x :
   rw [mul_pow, Real.sq_sqrt hW0]
   linarith only [hle]
 
-/-- 圆柱侧的 band 估计（带余量）：`v ∈ [-1/2, 0]` 的 backward metric 在 `|z| ≤ δ⁻¹` 上
-`R ≥ 3/5`、`(dz w)² ≤ 2 g(w,w)`。 -/
 theorem IncomingBackwardNeck.band_cyl_NK (B : IncomingBackwardNeck H i neck r) (hk : 2 ≤ k)
     (hδ : δ ≤ 1 / 40000) :
     ∀ v : ℝ, v ∈ Icc (-1 / 2 : ℝ) 0 → ∀ x : neckBuffer δ, x ∈ neckClosedTest δ →
@@ -137,7 +120,7 @@ theorem IncomingBackwardNeck.band_cyl_NK (B : IncomingBackwardNeck H i neck r) (
   intro v hv x hx
   have hv' : v ∈ Icc (-1 : ℝ) 0 := ⟨by linarith only [hv.1], hv.2⟩
   have hv1 : v < 1 := hv.2.trans_lt zero_lt_one
-  set gRef := (PDE.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) v).restrictOpen
+  set gRef := (DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) v).restrictOpen
     (neckBuffer δ) with hgRef
   have hsmall : ∀ m : ℕ, m ≤ 2 → metricDerivNorm m (B.metric v) gRef gRef x ≤ η :=
     fun m hm => hbound v hv' x hx m hm
@@ -150,7 +133,7 @@ theorem IncomingBackwardNeck.band_cyl_NK (B : IncomingBackwardNeck H i neck r) (
     rw [hdim] at h
     have hR : metricScalarAt gRef x = (1 - v)⁻¹ := by
       rw [hgRef, metricScalarAt_restrictOpen]
-      exact PDE.RicciFlow.shrinkingCylinderMetric_scalar hv1 x.1
+      exact DifferentialGeometry.RicciFlow.shrinkingCylinderMetric_scalar hv1 x.1
     rw [hR] at h
     have h23 : (2 : ℝ) / 3 ≤ (1 - v)⁻¹ := by
       rw [le_inv_comm₀ (by norm_num) (sub_pos.mpr hv1)]
@@ -172,7 +155,7 @@ theorem IncomingBackwardNeck.band_cyl_NK (B : IncomingBackwardNeck H i neck r) (
       Real.sq_sqrt hB'] at hsq
     have hinner : gRef.inner x w w =
         2 * (1 - v) * (Geometry.roundMetric (E := ThreeSpace) (n := 2)).inner x.1.1 w.1 w.1 +
-          w.2 * w.2 := PDE.RicciFlow.shrinkingCylinderMetric_inner hv1 x.1 w w
+          w.2 * w.2 := DifferentialGeometry.RicciFlow.shrinkingCylinderMetric_inner hv1 x.1 w w
     have hround := metric_inner_self_nonneg (Geometry.roundMetric (E := ThreeSpace) (n := 2))
       x.1.1 w.1
     have hlow : w.2 ^ 2 ≤ gRef.inner x w w := by
@@ -183,4 +166,4 @@ theorem IncomingBackwardNeck.band_cyl_NK (B : IncomingBackwardNeck H i neck r) (
     rw [mfderiv_height_apply_NK]
     linarith only [hlow, hhalf]
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

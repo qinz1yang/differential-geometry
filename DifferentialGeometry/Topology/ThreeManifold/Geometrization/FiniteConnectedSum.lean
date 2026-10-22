@@ -5,7 +5,7 @@ set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology
 open scoped Manifold ContDiff
-namespace GC.Endpoint
+namespace DifferentialGeometry.Topology.ThreeManifold
 universe u
 
 def GeometrizationCertificate.connectedSum
@@ -78,4 +78,4 @@ theorem geometrizes_of_markedFactors
   obtain ⟨f⟩ := reconstruction
   exact geometrizes_of_orientedDiffeomorph f (geometrizes_finiteConnectedSum L geometry)
 
-end GC.Endpoint
+end DifferentialGeometry.Topology.ThreeManifold

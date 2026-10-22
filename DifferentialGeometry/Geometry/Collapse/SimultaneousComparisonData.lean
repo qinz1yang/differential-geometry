@@ -3,11 +3,6 @@ import DifferentialGeometry.Geometry.Comparison.EqualLegAngleDefect
 import DifferentialGeometry.Topology.MetricSpace.EqualRadiusEndpoints
 import DifferentialGeometry.Geometry.Metric.Approximation.TestedResidualParameter
 
-/-!
-Actual shortened arms retain their original triangle excess, and the tested circle residual
-threshold is chosen before all model, source and approximation data.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -138,7 +133,7 @@ theorem simultaneous_edge_model_angle_bound {κ Δ τ a b c : ℝ}
 
 end DifferentialGeometry.Geometry.Collapse
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 universe u v w
 
@@ -156,4 +151,4 @@ theorem exists_simultaneous_circle_residual_threshold :
           ∀ x : Z, dist x z ≤ 201 → dist (F.toFun x).snd a < 1 :=
   exists_tested_residual_parameter_of_nonnegative_models (by norm_num) 201 1 zero_lt_one
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

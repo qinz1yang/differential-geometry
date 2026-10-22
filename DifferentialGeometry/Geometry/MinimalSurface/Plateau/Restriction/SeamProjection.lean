@@ -13,10 +13,6 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]
   [IsManifold 𝓘(ℝ, E) ∞ M]
 
-/-- The original Morrey disk supplies a normalized original-metric projection
-and graph splitting for the actual reflected seam chart. Conformality is used
-only for the original smooth extension inside the disk. The derivative of the
-arbitrary seam chart is handled by the chain rule, not by a conformality claim. -/
 theorem IMS03Embeddedness.actual_morrey_seam_projection_and_split
     {g : SmoothRiemannianMetric 𝓘(ℝ, E) M} {γ : freeLoop M}
     {u : C(closedDisk, M)} (hu : IsMorreyDisk g γ u)

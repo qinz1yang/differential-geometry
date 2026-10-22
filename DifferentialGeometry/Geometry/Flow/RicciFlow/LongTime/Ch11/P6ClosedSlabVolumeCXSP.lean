@@ -5,24 +5,16 @@ import DifferentialGeometry.Analysis.Integration.Measure.OpenSubtypeBall
 
 set_option autoImplicit false
 
-/-!
-# CX-SPINE G12：closed slab 上的全中心 terminal volume
-
-在原 compact stage 的 scaled endpoint metric 使用 G11，再按真实 restriction 搬运。
-canonical witness 与同分支 scalar gap 都在原 stage；常数先于 slab、scale 和所有测试点。
-这里只支付 compactness 的 volume 槽，不生产 moving footprint 或 trace survival。
--/
-
 noncomputable section
 
 open Set DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -52,7 +44,6 @@ private theorem scaled_endpoint_edist_CXSP {P : OrientedThreeStage.{u}} {b s : �
   rw [A.terminalRegularRegion_eq_univ P]
   exact isClosed_univ
 
-/-- closed slab 的 scaled terminal-open 球与原 stage 球有完全相同的 volume。 -/
 theorem scaled_endpoint_ball_volume_CXSP {P : OrientedThreeStage.{u}} {b s : ℝ}
     (A : P.ClosedSlab b s) (Q : ℝ) (hQ : 0 < Q)
     (x : (A.restrictIncoming le_rfl A.lt le_rfl).terminalRegularOpen) (r : ℝ) :
@@ -66,7 +57,6 @@ theorem scaled_endpoint_ball_volume_CXSP {P : OrientedThreeStage.{u}} {b s : ℝ
   rw [A.terminalRegularRegion_eq_univ P]
   exact isClosed_univ
 
-/-- 未缩放 canonical base 与 terminal 曲率界生产 G3 所需的全部内球中心 volume。 -/
 theorem exists_closed_slab_inner_volume_CXSP (ε C1 C2 : ℝ) {S R J C : ℝ}
     (hS : 0 ≤ S) (hSR : S < R) (hJ : 0 ≤ J) (hC : 0 ≤ C) :
     ∃ a κ : ℝ, 0 < a ∧ 0 < κ ∧ S + a ≤ R ∧ a ^ 4 * C ^ 2 ≤ 1 ∧
@@ -114,10 +104,10 @@ theorem exists_closed_slab_inner_volume_CXSP (ε C1 C2 : ℝ) {S R J C : ℝ}
       exact hz
     have h := hRm ⟨z, hzU⟩ hzR
     rw [scaled_endpoint_restrict_CXSP,
-      DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.rmNormSq_restrictOpen]
+      DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.rmNormSq_restrictOpen]
       at h
     exact h
   · change riemannianEDistOf _ p x ≤ ENNReal.ofReal S at hx
     rwa [scaled_endpoint_edist_CXSP] at hx
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

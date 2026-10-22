@@ -70,7 +70,6 @@ theorem l2ProductBall_snd (hR : 0 < R) (e : ball q R ≃ᵢ ball z R)
     ((e.l2ProductBall hR he u) x).val.snd =
       (e ⟨x.val.snd, (WithLp.dist_snd_le x.val (WithLp.toLp 2 (u, q))).trans_lt x.property⟩).val := rfl
 
-
 theorem l2ProductBall_basepoint (hR : 0 < R) (e : ball q R ≃ᵢ ball z R)
     (he : (e ⟨q, mem_ball_self hR⟩).val = z) (u : E) :
     ((e.l2ProductBall hR he u) ⟨WithLp.toLp 2 (u, q), mem_ball_self hR⟩).val =

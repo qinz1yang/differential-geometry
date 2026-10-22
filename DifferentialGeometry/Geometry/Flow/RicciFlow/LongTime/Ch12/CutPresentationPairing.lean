@@ -3,11 +3,11 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.LensGluing
 
 set_option autoImplicit false
 noncomputable section
-open Set Function Manifold GC.Endpoint DifferentialGeometry DifferentialGeometry.Topology
+open Set Function Manifold DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry DifferentialGeometry.Topology
   DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff
 universe u
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 variable {M : ConnectedClosedOrientedManifold.{u} 3} (F : CollaredTorusFamily_C2a M.Carrier)
 
@@ -48,8 +48,7 @@ theorem rmapK_rightCollar_S12 (i : Fin F.count) {y : Torus × EuclideanHalfSpace
   change F.collar i (y.1, rho_S12 (sideParam_S12 1 (y.2.val 0))) = _
   rw [this, rho_psi_S12]
 
-/-- **The torus pairing of the cut** (reversing proved from the stretch map). -/
-def cutPairing_S12 : GC.GraphManifold.TorusPairing (cutCarrier_C2a F) where
+def cutPairing_S12 : DifferentialGeometry.Topology.ThreeManifold.GraphManifold.TorusPairing (cutCarrier_C2a F) where
   count := F.count
   gluing := (cutGluing_C2a F).gluing
   leftParam := (cutGluing_C2a F).leftParam
@@ -65,7 +64,7 @@ def cutPairing_S12 : GC.GraphManifold.TorusPairing (cutCarrier_C2a F) where
   right_zero := fun i t => by
     rw [sideCollar_zero_S12]; rfl
   reversing := fun i =>
-    GC.GraphManifold.reversesBoundaryOrientation_of_seam (contMDiff_rmapK_S12 F)
+    DifferentialGeometry.Topology.ThreeManifold.GraphManifold.reversesBoundaryOrientation_of_seam (contMDiff_rmapK_S12 F)
       (rmapK_mfderiv_bijective_S12 F) M.orientation (rmapK_oriented_S12 F)
       (l := sideCollar_S12 F i hL_C2a) (r := sideCollar_S12 F i hR_C2a)
       (sideCollar_source_S12 F i hL_C2a) (sideCollar_source_S12 F i hR_C2a)
@@ -73,4 +72,4 @@ def cutPairing_S12 : GC.GraphManifold.TorusPairing (cutCarrier_C2a F) where
       (fun y hy => rmapK_leftCollar_S12 F i hy)
       (fun y hy => rmapK_rightCollar_S12 F i hy)
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

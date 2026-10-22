@@ -1,11 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceFactor
 
-/-!
-The actual surface factor of an exact line splitting needs no compact residual factor.
-The same zero slice, finite atlas, induced metric, and product diffeomorphism are retained.
-Compactness and a diameter bound enter only the separate compact consumer.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -73,7 +67,6 @@ theorem surfaceFactor_of_exactSplitting_noncompact [connectedN : ConnectedSpace 
     inferInstance, hs.2.1, hs.2.2.2.2.2.2.1, hs.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2 hsec,
     hs.2.2.2.2.2.2.2.2.2.2.1, hs.2.2.2.2.2.2.2.2.2.2.2.1,
     hs.2.2.2.2.2.2.2.2.2.2.2.2.2.1⟩
-
 
 theorem compactSurfaceFactor_from_noncompact [connectedN : ConnectedSpace N]
     [compactW : CompactSpace W]

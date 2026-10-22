@@ -1,23 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRegionalEdgeDisk
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsDiskApplications
 
-/-!
-# Consumers of the regional edge kernel with disk packets and sections (lane BE-1)
-
-* `EdgeFamilyOn.zeroFibre_disk_section_BE1`: at a centre `j` of a regional edge family, the
-  disk clause and the section clause of `exists_regional_edgeDiskFamily_BE1` (for the family's own
-  chart, normalized at `j`) give together: the whole zero fibre
-  `{y ∈ B(j, 100Δ) : η_j y = 0, H y ≤ 4Δ}` of the chart is homeomorphic to the closed disk, compact
-  and connected (LFR33's fibre, from the disk packet), and every value `a ∈ (−8.5Δ, 8.5Δ)` of `η_j` is
-  taken in `B(j, 10Δ)` at a point of height `H ≤ 4Δ` (from the section: `t < Δ/100 ≤ 4Δ`); in
-  particular the zero fibre contains the section point over `0`.
-* `exists_two_regional_edgeDiskFamilies_BE1` (review 51, P2): the regional edge kernel's threshold
-  chain unfolded ONCE and the kernel called TWICE at the carrier/region level, for two region pairs
-  `(U₁, U₂)` and `(V₁, V₂)` on the same carrier with the same scale (the boundary instances are
-  `U₁ = {D > 10}`, `U₂ = {D ≥ 20}` and `V₁ = {D > 20}`, `V₂ = {D ≥ 35}`, lane BCG-2): two edge
-  families, and on EACH returned family the consequence above at every centre.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -26,7 +9,7 @@ open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology NNReal
 open DifferentialGeometry.Topology
 open DifferentialGeometry.Geometry.Riemannian
-open GC.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
+open DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Analysis
@@ -40,11 +23,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-- **The disk fibre and the section of the same chart.** At a centre `j` of a regional edge
-family, the disk clause and the section clause of `exists_regional_edgeDiskFamily_BE1` give: the zero
-fibre of the family's chart (normalized at `j`, height on the family's smoothing) is a closed disk,
-compact and connected, and every value `a ∈ (−8.5Δ, 8.5Δ)` of the chart coordinate is taken in
-`B(j, 10Δ)` at a point of height `≤ 4Δ`. -/
 theorem EdgeFamilyOn.zeroFibre_disk_section_BE1 {X : Type} [mX : MetricSpace X]
     [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X] [CompleteSpace X] [SigmaCompactSpace X]
     {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -125,11 +103,6 @@ theorem EdgeFamilyOn.zeroFibre_disk_section_BE1 {X : Type} [mX : MetricSpace X]
     rw [edgeRowHeight_le_iff hΔ]
     exact h2.le.trans (by linarith)
 
-/-- **Review 51, P2: the regional edge kernel unfolded once, called twice.** One threshold chain
-(that of `exists_regional_edgeDiskFamily_BE1`), then the carrier, the scale, `β`, `σ`, and TWO
-region pairs `(U₁, U₂)`, `(V₁, V₂)` with their own hypotheses: two regional edge families, and on
-each returned family, at every centre, the disk fibre and the section of the family's own chart
-(`EdgeFamilyOn.zeroFibre_disk_section_BE1`). -/
 theorem exists_two_regional_edgeDiskFamilies_BE1 {βc γc : ℝ} (hβc : 0 < βc)
     (hβγ : βc < γc / 1000) (hγc : 0 < γc) (hγc1 : γc < 1 / 100) (K : ℕ) (hK : 5 ≤ K) :
     ∃ σ₀ : ℝ, 0 < σ₀ ∧ ∃ Δ₀ : ℝ, 0 < Δ₀ ∧
@@ -246,10 +219,8 @@ theorem exists_two_regional_edgeDiskFamilies_BE1 {βc γc : ℝ} (hβc : 0 < βc
   refine ⟨b₀, hb₀, fun X mX _ _ _ _ _ _ g hmetric o ρ hρpos hρsm hρlip β hβ2 hβ1 σ hσa₀
     U₁ U₂ Kc hKc hU₁ hU₂ hmargin hmodel hsecκ hsecb hsecM hvol hder
     V₁ V₂ Kv hKv hV₁ hV₂ hmarginV hmodelV hsecκV hsecbV hsecMV hvolV hderV => ?_⟩
-  -- first call: the region pair `(U₁, U₂)`
   obtain ⟨F, -, hdisk, hsec⟩ := h X g hmetric o ρ hρpos hρsm hρlip β hβ2 hβ1 hσa₀ U₁ U₂ Kc hKc
     hU₁ hU₂ hmargin hmodel hsecκ hsecb hsecM hvol hder
-  -- second call: the region pair `(V₁, V₂)`, same thresholds, same carrier and scale
   obtain ⟨Fe, -, hdiskV, hsecV⟩ := h X g hmetric o ρ hρpos hρsm hρlip β hβ2 hβ1 hσa₀ V₁ V₂ Kv hKv
     hV₁ hV₂ hmarginV hmodelV hsecκV hsecbV hsecMV hvolV hderV
   refine ⟨F, Fe, fun j hj => ?_, fun j hj => ?_⟩

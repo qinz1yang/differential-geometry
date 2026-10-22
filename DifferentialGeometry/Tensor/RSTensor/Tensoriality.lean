@@ -27,7 +27,6 @@ import Mathlib.Geometry.Manifold.VectorBundle.Tensoriality
 
 noncomputable section
 
-
 open scoped Manifold Topology ContDiff
 
 namespace DifferentialGeometry

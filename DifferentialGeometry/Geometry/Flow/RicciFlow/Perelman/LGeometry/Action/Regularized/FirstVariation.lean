@@ -6,7 +6,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle Filter Set
 open scoped Manifold ContDiff Topology
@@ -754,4 +754,4 @@ theorem lRegularizedAction_first_variation
   apply hact.congr_deriv
   simpa only [B, pair, Eul] using hrawEq
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

@@ -9,7 +9,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle
 open scoped _root_.Manifold ContDiff
@@ -125,11 +125,11 @@ theorem lLength_pullback_cross
 
 end CrossModel
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open DifferentialGeometry.Geometry.Curvature
 open scoped _root_.Manifold ContDiff
@@ -235,6 +235,6 @@ theorem lCost_pullback
       rw [heq]
       exact hact
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end

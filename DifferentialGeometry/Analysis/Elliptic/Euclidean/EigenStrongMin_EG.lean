@@ -3,15 +3,6 @@ import DifferentialGeometry.Analysis.Elliptic.Euclidean.LaplaceCoefficient
 import DifferentialGeometry.External.DeGiorgi.StrongMinimum
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Laplacian
 
-/-!
-# Strong minimum principle in the plane via a lift to `ℝ³` (S-W-EIG, G2)
-
-For `v ≥ 0` of class `C²` on a connected open `Ω ⊂ ℝ²` with `Δv = c v`, `c ≤ M`: if `v` vanishes
-at a point of `Ω` then `v ≡ 0`.  The De Giorgi weak Harnack machinery in the tree needs `d ≥ 3`; the
-lift `(x,y,z) ↦ v(x,y) cos (k z)`, `k² ≥ M`, is a nonnegative `C²` superharmonic function on a slab
-in `ℝ³`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -24,7 +15,6 @@ namespace DifferentialGeometry.Analysis.Sobolev.Euclidean
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-/-- Projection of `ℝ³` onto its first two coordinates. -/
 def projL_EG : E3 →L[ℝ] E2 :=
   (EuclideanSpace.equiv (Fin 2) ℝ).symm.toContinuousLinearMap.comp
     (ContinuousLinearMap.pi fun i : Fin 2 => EuclideanSpace.proj (Fin.castSucc i))
@@ -40,7 +30,6 @@ theorem projL_single_two_EG : projL_EG (EuclideanSpace.single (2 : Fin 3) (1 : �
   ext j
   fin_cases j <;> simp [projL_apply_EG]
 
-/-- The cosine factor of the lift. -/
 def cosFac_EG (k : ℝ) (p : E3) : ℝ := Real.cos (k * p 2)
 
 theorem hasFDerivAt_cosFac_EG (k : ℝ) (z : E3) :
@@ -58,7 +47,6 @@ theorem hasFDerivAt_cosFac_EG (k : ℝ) (z : E3) :
   rw [h3]
   exact h2
 
-/-- The lift `p ↦ v(π p) cos (k p₂)` of a planar function to `ℝ³`. -/
 def lift_EG (v : E2 → ℝ) (k : ℝ) (p : E3) : ℝ := v (projL_EG p) * Real.cos (k * p 2)
 
 theorem fderiv_lift_apply_EG {v : E2 → ℝ} {k : ℝ} {z : E3}
@@ -165,7 +153,6 @@ theorem laplacian_lift_EG {Ω : Set E2} (hΩ : IsOpen Ω) {v : E2 → ℝ} (hv :
   simp [projL_single_zero_EG, projL_single_one_EG, projL_single_two_EG]
   ring
 
-/-- The inclusion `ℝ² → ℝ³`, `y ↦ (y₀, y₁, 0)`. -/
 def incl_EG (y : E2) : E3 := WithLp.toLp 2 ![y 0, y 1, 0]
 
 theorem projL_incl_EG (y : E2) : projL_EG (incl_EG y) = y := by

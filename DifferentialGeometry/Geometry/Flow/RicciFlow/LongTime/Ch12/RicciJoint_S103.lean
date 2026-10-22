@@ -4,32 +4,21 @@ import DifferentialGeometry.Geometry.Metric.Family.QuadraticBounds
 
 set_option autoImplicit false
 
-/-!
-# CH12-S103 / G1: joint continuity of `(r, z, V) ↦ Ric_{g_r}(V,V)` and `g_r(V,V)` on a stage
-
-`slab_ricci_inner_jointCont_S103` : for a solution `S` on a time interval `D` with `IsSolutionOn S` and a
-sub-time-set `J ⊆ D.carrier`, the maps `(r, ξ) ↦ Ric_{g_r}(ξ,ξ)` and `(r, ξ) ↦ g_r(ξ,ξ)` are continuous on
-`J × TangentBundle` (from `ricciCont` / `smoothMetric`, via `tensor0SFamily_quadCont`).
-`ricci_jointly_continuous_S103` : the same for the stage metrics `K.stageMetric j` of an observed history,
-for `J ⊆ stageDomain j` with `J < horizon` (the constant final stage with `horizon ≤ time last` has no
-such `J ≠ ∅`).
--/
-
 noncomputable section
 
 open Set Filter Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
+  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
-  DifferentialGeometry.Geometry.Riemannian GC.LongTime
+  DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff Topology
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
 theorem slab_ricci_inner_jointCont_S103 {P : OrientedThreeStage.{u}} {D : RealTimeInterval}
-    {S : DifferentialGeometry.PDE.RicciFlow.SolutionOn (I := ThreeModel) (M := P.Carrier) D}
-    (hS : DifferentialGeometry.PDE.RicciFlow.IsSolutionOn S) {J : Set ℝ} (hJ : J ⊆ D.carrier) :
+    {S : DifferentialGeometry.RicciFlow.SolutionOn (I := ThreeModel) (M := P.Carrier) D}
+    (hS : DifferentialGeometry.RicciFlow.IsSolutionOn S) {J : Set ℝ} (hJ : J ⊆ D.carrier) :
     Continuous (fun q : {r : ℝ // r ∈ J} × TangentBundle ThreeModel P.Carrier =>
       ricciTensor (S.base.metric q.1.1) q.2.proj q.2.2 q.2.2) ∧
     Continuous (fun q : {r : ℝ // r ∈ J} × TangentBundle ThreeModel P.Carrier =>
@@ -51,8 +40,6 @@ theorem slab_ricci_inner_jointCont_S103 {P : OrientedThreeStage.{u}} {D : RealTi
   · exact metricTimeBundleQuad_cont_of_metricFamilySmoothOn (I := ThreeModel) (M := P.Carrier)
       (D := D) (K := J) _ hS.smoothMetric hJ
 
-/-- **G1** (joint continuity on a stage).  For `J ⊆ stageDomain j` with `J < horizon`,
-`(r, ξ) ↦ Ric_{g_r}(ξ, ξ)` and `(r, ξ) ↦ g_r(ξ, ξ)` are continuous on `J × TangentBundle`. -/
 theorem ricci_jointly_continuous_S103 (K : ObservedHistory.{u}) (j : Fin (K.eventCount + 1))
     {J : Set ℝ} (hJ : J ⊆ K.stageDomain j) (hlt : ∀ r ∈ J, r < K.horizon) :
     Continuous (fun q : {r : ℝ // r ∈ J} × TangentBundle ThreeModel (K.stage j).Carrier =>
@@ -87,4 +74,4 @@ theorem ricci_jointly_continuous_S103 (K : ObservedHistory.{u}) (j : Fin (K.even
     exact slab_ricci_inner_jointCont_S103 (K.event i).incoming.equation (J := J)
       (fun r hr => by rw [hdom] at hJ; exact hJ hr)
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

@@ -6,7 +6,7 @@ set_option autoImplicit false
 
 open Set Metric
 
-namespace GC.MetricGeometry.KleinerLottApprox
+namespace DifferentialGeometry.MetricGeometry.KleinerLottApprox
 
 variable {X : Type*} [mX : MetricSpace X] {p : X} {C : ℝ} {q : Icc (0 : ℝ) C} {ε δ c : ℝ}
 
@@ -162,4 +162,4 @@ theorem exists_strong_edge_interval_model (f : KleinerLottApprox p q ε) (a : X)
   let : MetricSpace X := mX.rescale c hc0
   exact ⟨hD, g, hDlarge, g.basepoint, hg⟩
 
-end GC.MetricGeometry.KleinerLottApprox
+end DifferentialGeometry.MetricGeometry.KleinerLottApprox

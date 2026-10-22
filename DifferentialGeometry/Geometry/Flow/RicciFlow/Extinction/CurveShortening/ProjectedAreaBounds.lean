@@ -6,7 +6,7 @@ open Bundle Manifold Set MeasureTheory
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 open Surgery.Topology
 
@@ -192,4 +192,4 @@ theorem rfs_csf_projection_upper_control (B : RicciBackground (I := I) (M := M) 
         ring
   exact ⟨hpart1, hpart2⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening

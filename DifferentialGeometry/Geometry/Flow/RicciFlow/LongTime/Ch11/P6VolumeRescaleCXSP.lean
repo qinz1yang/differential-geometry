@@ -1,16 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6NormalizeP6X
 import DifferentialGeometry.Geometry.Collapse.ScaleInvariance
 
-/-!
-# CX-SPINE G5: ball-volume lower bounds on the actual rescaled history
-
-The same coefficient `κ` controls the ball of radius `r` at the original time
-and the ball of radius `r / sqrt c` at `rescaleTime_P6X`, with center transported
-by `castRescale_P6X`. The proof uses the actual stage metric rescaling and the
-active-stage/point equalities, followed by `le_ballVolume_scaleMetric_iff`.
-There is no positivity assumption on `r` or `κ`, and no new noncollapsing supply.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -19,12 +9,10 @@ open Set DifferentialGeometry
 open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.RetainedCoreHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory
 
 universe u
 
-/-- The lower ball-volume bound is equivalent at the actual corresponding times
-and centers of a history and its parabolic rescaling, with the same coefficient. -/
 theorem le_ballVolume_castRescale_iff_CXSP {H : RetainedCoreHistory.{u}}
     {c : ℝ} (hc : 0 < c) {v : Icc (0 : ℝ) H.toHistory.horizon}
     {p : (H.toHistory.stageAt v).Carrier} {κ r : ℝ} :
@@ -55,4 +43,4 @@ theorem le_ballVolume_castRescale_iff_CXSP {H : RetainedCoreHistory.{u}}
       ballVolume (H.toHistory.stageMetric j v) z r)
     (H.activeStage_rescaleTime_P6X hc v) (H.heq_castRescale_P6X hc v p)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.RetainedCoreHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory

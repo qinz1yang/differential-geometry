@@ -2,19 +2,6 @@ import DifferentialGeometry.Geometry.Fibration.GenericLaterTransport
 import DifferentialGeometry.Geometry.Fibration.GenericMarkedPatchChartApplications
 import DifferentialGeometry.Geometry.Metric.UniformCutoffConsumer
 
-/-!
-# Consumers of the naive CGP08 layer (G3 of lane C14-BASES-PRE)
-
-* `cgp08_stage_two_slimCutoff_BPRE`: the stage-two assembly with the tree's ACTUAL third-stage
-  cutoff, CFS22/CFS25's slim cutoff `cfsUniformAxisCutoff χ ℓ R u v` with slim blocks that are
-  `Q₂`-coordinates; its `π₂`-invariance is `cfsUniformAxisCutoff_comp_of_factor`, and CFS18's
-  smoothness of `Ψ₃` at a point `y` transfers to `π₂ y`.
-* `cgp08_stage_two_complex_BPRE`: concrete data in `ℂ`: `Q₂ = ℂ`, `Q₃ = ℝ`, `P₃ = 0`, cutoff
-  `1` (so `Ψ₃ z = i Im z`), the edge patch on the imaginary axis with `u = v = Im`: `Θ₂` is
-  injective on `V₂⁰`, and (RF) holds on the carrier for the identity source map.
-* `cgp08_stage_one_complex_BPRE`: `Q₂ = ℝ`, `Q₃ = 0`, `P₂ = 0`: `Θ₁` is injective on the same patch.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -24,11 +11,8 @@ open scoped ContDiff
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-open DifferentialGeometry.Analysis GC.MetricGeometry
+open DifferentialGeometry.Analysis DifferentialGeometry.MetricGeometry
 
-/-- **G3 consumer (actual slim cutoff).** The stage-two CGP08 assembly with the third-stage cutoff
-`cfsUniformAxisCutoff χ ℓ Rs us vs` of the tree, whose slim blocks are `Q₂`-coordinates; plus the
-smoothness transfer `Ψ₃` smooth at `y` ⇒ smooth at `π₂ y`. -/
 theorem cgp08_stage_two_slimCutoff_BPRE {H E : Type*} [NormedAddCommGroup H]
     [InnerProductSpace ℝ H] [NormedAddCommGroup E] [NormedSpace ℝ E] {M ι : Type*}
     {I : Type*} [Fintype I] {Es : I → Type*} [∀ i, NormedAddCommGroup (Es i)]
@@ -49,12 +33,11 @@ theorem cgp08_stage_two_slimCutoff_BPRE {H E : Type*} [NormedAddCommGroup H]
         (Q₂.starProjection y) := by
   have hψ : ∀ z, cfsUniformAxisCutoff χ ℓs Rs us vs (Q₂.starProjection z) =
       cfsUniformAxisCutoff χ ℓs Rs us vs z := fun z =>
-    congrFun (GC.MetricGeometry.cfsUniformAxisCutoff_comp_of_factor χ ℓs Rs us vs
+    congrFun (DifferentialGeometry.MetricGeometry.cfsUniformAxisCutoff_comp_of_factor χ ℓs Rs us vs
       Q₂.starProjection hus hvs) z
   obtain ⟨h1, h2, -, -, -⟩ := cgp08_stage_two_BPRE Q₂ Q₃ h32 hP₃ hψ g₂ univ Z u v R ℓ hu hv hinj
   exact ⟨h1, h2, fun y hy => contDiffAt_adjustmentMap_starProjection_BPRE Q₂ Q₃ h32 P₃ hψ hy⟩
 
-/-- The imaginary axis of `ℂ`. -/
 abbrev imaginaryAxis_BPRE : Set ℂ := {z : ℂ | z.re = 0}
 
 theorem injOn_im_imaginaryAxis_BPRE (R ℓ : ℝ) :
@@ -68,9 +51,6 @@ theorem injOn_im_imaginaryAxis_BPRE (R ℓ : ℝ) :
 theorem im_kills_realAxis_BPRE : ∀ q ∈ realAxis_BPRE, Complex.imCLM q = 0 := fun _ hq =>
   im_eq_zero_of_mem_realAxis_BPRE hq
 
-/-- **G3 consumer (concrete, stage two).** `Q₂ = ℂ`, `Q₃ = ℝ`, `P₃ = 0`, cutoff `1`, edge patch on
-the imaginary axis with `u = v = Im`, `R = ℓ = 1`, source map the identity: `Θ₂` is injective on
-the patch and the final fibre over `Θ₂ w₀` on the carrier is the stage fibre over `w₀`. -/
 theorem cgp08_stage_two_complex_BPRE :
     InjOn (adjustmentMap realAxis_BPRE (fun _ => 0) (fun _ => 1))
       (⋃ _k : Unit, markedPatch_BPRE imaginaryAxis_BPRE Complex.imCLM Complex.imCLM 1 1) ∧
@@ -92,8 +72,6 @@ theorem cgp08_stage_two_complex_BPRE :
     (fun _ => injOn_im_imaginaryAxis_BPRE 1 1)
   exact ⟨h2, h4⟩
 
-/-- **G3 consumer (concrete, stage one).** `Q₂ = ℝ ⊆ ℂ`, `Q₃ = 0`, `P₂ = P₃ = 0`, cutoffs `1`:
-`Θ₁ = Ψ₃ ∘ Ψ₂` is injective on the imaginary-axis patch, and `Im ∘ E = Im` for `E = Θ₁ ∘ id`. -/
 theorem cgp08_stage_one_complex_BPRE :
     InjOn (fun w => adjustmentMap (⊥ : Submodule ℝ ℂ) (fun _ => 0) (fun _ => 1)
         (adjustmentMap realAxis_BPRE (fun _ => 0) (fun _ => 1) w))
@@ -108,8 +86,6 @@ theorem cgp08_stage_one_complex_BPRE :
     (fun _ => injOn_im_imaginaryAxis_BPRE 1 1)
   exact ⟨h1, fun p => h4 () p⟩
 
-/-- **G3 consumer (threshold 5).** The point `i` (full marker `Im = 1`, `|η| = 1 < 5`, zero error)
-lies in the imaginary-axis patch. -/
 theorem I_mem_markedPatch_BPRE :
     Complex.I ∈ markedPatch_BPRE imaginaryAxis_BPRE Complex.imCLM Complex.imCLM 1 1 :=
   mem_markedPatch_of_full_marker_BPRE (M := ℂ) imaginaryAxis_BPRE Complex.imCLM

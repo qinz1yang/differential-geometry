@@ -12,7 +12,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
-
 lemma exists_interval_margin {L : ℝ} (hL : 0 ≤ L) {U : Set ℝ}
     (hU : IsOpen U) (hsub : Icc 0 L ⊆ U) :
     ∃ δ : ℝ, 0 < δ ∧ Icc (-δ) (L + δ) ⊆ U := by

@@ -1,7 +1,6 @@
 import DifferentialGeometry.Analysis.Calculus.Derivative.QuadraticDeviation
 import DifferentialGeometry.Analysis.Calculus.UpperSupport.QuadraticPerturbation
 
-
 noncomputable section
 
 open Filter Set

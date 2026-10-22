@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Formula
 import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Defs
 import DifferentialGeometry.Geometry.Connection.LeviCivita.Characterization.Torsion
 import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
+
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 
@@ -32,7 +33,6 @@ def LeviCivitaConnectionUniqueOnSmooth
               MDiffAt (T% Y) x ->
                 forall v : TangentSpace I x,
                   cov Y x v = cov' Y x v
-
 
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem leviCivita_inner_eq_half_koszul
@@ -209,7 +209,6 @@ theorem leviCivita_apply_eq_of_smooth
   rw [hZx] at hleft hright
   exact hleft.trans hright.symm
 
-
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem leviCivita_apply_eq_of_smooth_direction
     {cov cov' : CovariantDerivative I E (TangentSpace I : M -> Type _)}
@@ -230,7 +229,6 @@ theorem leviCivita_apply_eq_of_smooth_direction
     rw [tangentConstAt_self]
   rw [hXx] at h
   exact h
-
 
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem leviCivitaConnectionUniqueOnSmooth

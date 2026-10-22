@@ -10,7 +10,7 @@ open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -45,4 +45,4 @@ theorem exists_ricci_bound_on_distance_ball_on_compact
   rw [← hquad]
   exact hbound t ht y hyL v
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

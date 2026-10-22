@@ -6,10 +6,10 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Tensor0SBundle
 
 universe u
@@ -166,4 +166,4 @@ def modelComparisonRefl (g : ℝ → SmoothRiemannianMetric I3 M) (p : M) {eps :
                jet_succ_future := by intro b s hs y v; simp [C] })
     (fun y _ => Set.mem_univ y) rfl (fun y _ => ⟨y, Set.mem_univ y, rfl⟩)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

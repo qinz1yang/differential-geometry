@@ -7,7 +7,6 @@ import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Prod
 import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalIterCov
 import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Metric
 
-
 noncomputable section
 open Bundle Manifold Set
 open scoped Manifold ContDiff Topology
@@ -15,13 +14,12 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [CompleteSpace E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-
 
 def coverVerticalUnit (lambda : ℝ) (p : M × ℝ) : TangentSpace (I.prod 𝓘(ℝ, ℝ)) p :=
   (0, lambda⁻¹)
@@ -31,7 +29,6 @@ theorem ProductCurve.verticalUnit_eq_coverVerticalUnit (c : ProductCurve M)
     (lambda x t : ℝ) :
     c.verticalUnit (I := I) lambda x t = coverVerticalUnit (I := I) lambda (c.coverLift x t) :=
   rfl
-
 
 omit [CompleteSpace E] in
 theorem coverVerticalUnit_unit [T2Space M] (g : SmoothRiemannianMetric I M)
@@ -43,9 +40,9 @@ theorem coverVerticalUnit_unit [T2Space M] (g : SmoothRiemannianMetric I M)
   simp only [map_zero, zero_add]
   field_simp [ne_of_gt hlambda]
 
-private def verticalOrbit (q : M × DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.Circle)
-    (s : ℝ) : M × DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.Circle :=
-  (q.1, q.2 + (s : DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.Circle))
+private def verticalOrbit (q : M × DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)
+    (s : ℝ) : M × DifferentialGeometry.RicciFlow.Surgery.Topology.Circle :=
+  (q.1, q.2 + (s : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle))
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] in
 private theorem coverVerticalUnit_eq_orbit_derivative (A : QuotientProductAtlas I M)
@@ -90,7 +87,6 @@ theorem nablaKRm04Field_eq_iterCov {D : RealTimeInterval}
     (F : SolutionOn (I := I) (M := M) D) (t : ℝ) (m : ℕ) :
     nablaKRm04Field F t m = iterCov (F.base.metric t) 4 (metricRm04 (F.base.metric t)) m := by
   simpa only [SolutionFamily.rm04] using nablaKRm_eq_iterCov F t m
-
 
 private theorem scaleEuclideanLine_bilinear_coercive (c : ℝ) (hc : 0 < c) :
     IsCoercive (c • (innerSL ℝ : ℝ →L[ℝ] ℝ →L[ℝ] ℝ)) := by
@@ -247,7 +243,6 @@ theorem exists_quotientVerticalUnit (lambda : ℝ) :
   refine ⟨fun q => mfderiv 𝓘(ℝ, ℝ) (I.prod 𝓘(ℝ, ℝ)) (verticalOrbit q) 0
     (lambda⁻¹ : ℝ), ?_⟩
   exact coverVerticalUnit_eq_orbit_derivative A lambda
-
 
 def quotientVerticalUnit (lambda : ℝ) :
     letI := A.charts
@@ -595,7 +590,6 @@ theorem coverProduct_iterCov_ricci_apply [I.Boundaryless] (g : SmoothRiemannianM
     (g := g) (h := scaleEuclidean lambda hlambda)
     (scaleEuclidean_ricci_flat lambda hlambda) m p v
 
-
 omit [SigmaCompactSpace M] in
 theorem coverProduct_iterCov_rm04_mixed [I.Boundaryless] (g : SmoothRiemannianMetric I M)
     (lambda : ℝ) (hlambda : 0 < lambda) (m : ℕ) (p : M × ℝ)
@@ -605,7 +599,6 @@ theorem coverProduct_iterCov_rm04_mixed [I.Boundaryless] (g : SmoothRiemannianMe
       (metricRm04 (coverProductMetric g lambda hlambda)) m p v = 0 := by
   rw [coverProduct_iterCov_rm04_apply]
   exact (iterCov g 4 (metricRm04 g) m p.1).map_coord_zero i hi
-
 
 omit [SigmaCompactSpace M] in
 theorem coverProduct_iterCov_ricci_mixed [I.Boundaryless] (g : SmoothRiemannianMetric I M)
@@ -675,7 +668,6 @@ theorem quotientProduct_iterCov_rm04_apply [I.Boundaryless] (g : SmoothRiemannia
   rw [coverProduct_iterCov_rm04_apply (I := I) g lambda hlambda m p] at hmain
   exact hmain.symm
 
-
 omit [SigmaCompactSpace M] in
 theorem quotientProduct_iterCov_ricci_apply [I.Boundaryless] (g : SmoothRiemannianMetric I M)
     (lambda : ℝ) (hlambda : 0 < lambda) (m : ℕ) (p : M × ℝ)
@@ -711,7 +703,6 @@ theorem quotientProduct_iterCov_ricci_apply [I.Boundaryless] (g : SmoothRiemanni
   rw [quotientProductMetric_localPull] at hmain
   rw [coverProduct_iterCov_ricci_apply (I := I) g lambda hlambda m p] at hmain
   exact hmain.symm
-
 
 omit [SigmaCompactSpace M] in
 theorem quotientProduct_iterCov_normSq [I.Boundaryless] (g : SmoothRiemannianMetric I M)
@@ -773,4 +764,4 @@ theorem quotientProduct_iterCov_normSq [I.Boundaryless] (g : SmoothRiemannianMet
 
 end QuotientCurvature
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening

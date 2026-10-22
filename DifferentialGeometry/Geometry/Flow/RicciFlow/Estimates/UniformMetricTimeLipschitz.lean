@@ -11,7 +11,7 @@ open Set Filter Bundle Manifold DifferentialGeometry DifferentialGeometry.Tensor
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff BigOperators Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 universe u
 
@@ -456,4 +456,4 @@ theorem exists_metricDerivNorm_terminal_reference_time_lipschitz_of_curvature_je
         push_cast
         ring
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

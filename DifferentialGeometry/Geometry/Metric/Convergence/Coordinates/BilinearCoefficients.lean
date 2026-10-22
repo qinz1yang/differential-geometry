@@ -4,14 +4,6 @@ import DifferentialGeometry.Analysis.Calculus.MapConvergence.FiniteOrder
 import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Arity
 import DifferentialGeometry.Geometry.Metric.Euclidean
 
-/-!
-# Actual chart bilinear coefficients from covariant metric convergence
-
-Finite-order convergence of the original metric tensors gives finite-order convergence of the
-bilinear coefficient fields used by the chart geodesic equation. The embedding identity keeps the
-same chart and actual map in the pullback square.
--/
-
 set_option autoImplicit false
 
 noncomputable section

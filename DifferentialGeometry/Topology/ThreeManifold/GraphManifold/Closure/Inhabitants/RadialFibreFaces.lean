@@ -1,12 +1,11 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.RadialRimBase
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.RadialRimBase
 
 set_option autoImplicit false
 noncomputable section
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
-namespace GC.GraphManifold.Assembly.FC39P0.X135Radial
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X135Radial
 local instance carrierCharts_FibreFacesX135 :
     ChartedSpace (EuclideanHalfSpace 3) carrier.Carrier := by
   change ChartedSpace (EuclideanHalfSpace 3) solidTorusSet.{0}
@@ -117,4 +116,4 @@ theorem radial_fibre_face_iff {l : Fin 2} {b : radialCircleBase} :
     rw [radial_fibre_vertical_iff]
     constructor <;> intro h <;> linarith only [h]
 
-end GC.GraphManifold.Assembly.FC39P0.X135Radial
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X135Radial

@@ -1,13 +1,5 @@
 import DifferentialGeometry.Geometry.Exponential.Flat.MetricDeckIsometries
 
-/-!
-# Isometric deck coordinates for an actual flat exponential cover
-
-The original tangent metric provides orthonormal coordinates for the exponential covering.
-Its proved pullback metric identity then produces isometries for every actual deck map. No
-isometric action, lattice, or group classification is assumed.
--/
-
 set_option autoImplicit false
 
 noncomputable section

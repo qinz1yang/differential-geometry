@@ -355,7 +355,6 @@ end Riemannian
 end Geometry
 end DifferentialGeometry
 
-
 namespace DifferentialGeometry.Geometry.Riemannian.Variation
 
 open CovariantDerivativeAlong
@@ -375,6 +374,5 @@ theorem parallelTransportSectionOnIcc_mdifferentiableAt [I.Boundaryless]
   sectionAlongCurve_mdifferentiableAt_totalSpace γ _
     (hγ.mdifferentiable (by norm_num) t)
     (parallelTransportSectionOnIcc_differentiableAt g γ hγ hL v₀ ht)
-
 
 end DifferentialGeometry.Geometry.Riemannian.Variation

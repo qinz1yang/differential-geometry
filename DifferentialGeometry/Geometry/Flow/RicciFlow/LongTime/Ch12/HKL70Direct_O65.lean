@@ -2,34 +2,20 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HtraceU_O56
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.MicroGlueTracedLocal
 import DifferentialGeometry.Geometry.Metric.RestrictionDistance
 
-/-!
-# CH12-O65, group 1: hKL70 by the direct route (F1) — chain traces + local volume test ⇒ KL70
-
-`[FROZEN] CH12-O65 G1` (lead ruling: F1 direct route; F2 → (a), `hloc` an explicit binder).
-* `sliceBound_U_O65`: along non-`capPtU_O56` centres with `1 ≤ R(y i)`, the chain traces of
-  `htrace_U_O56` (its `D n → ∞` construction, ending in the chain-trace binder instead of
-  `traced_buffer_of_chain_traces`) feed the tree theorem
-  `exists_normalized_scalar_bound_of_chain_traces_local_O3` at `x i := y i`: the normalized
-  scalar is bounded on every normalized ball.
-* `hKL70_direct_O65`: the hKL70 U-form (`hKL70_U_O56`'s conclusion verbatim) from `hloc`
-  (`[FROZEN] CH12-O65 hloc`): tail shift to `1 ≤ R(y n)`, `sliceBound_U_O65` at radius `ρ + 1`,
-  contradiction with `R(z n)/R(y n) → ∞` and `z n ∈ B(y n, (ρ + 1)/√R(y n))`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Topology
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian Set Filter Topology
 open DifferentialGeometry.Integral.Measure DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Perelman
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff ENNReal NNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -38,13 +24,10 @@ private local instance {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingS
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {δ : ℝ → ℝ}
 
-/-- **Normalized scalar bound along non-`capPtU` centres** (F1 (a)–(b)): chain traces from
-`¬ capPtU_O56` (proof of `htrace_U_O56` / `htrace_core_O56`) and the local volume test give the
-conclusion of `exists_normalized_scalar_bound_of_chain_traces_local_O3` at `x i := y i`. -/
-theorem sliceBound_U_O65 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
+theorem sliceBound_U_O65 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (hKcap :
       ∀ A : ℝ, 0 < A → ∃ Q _T θ : ℝ, 1 ≤ Q ∧ 0 < θ ∧ ∀ Dcap : ℝ, StandardCap.transitionEnd < Dcap →
         ∃ T' : ℝ, ∀ s : RegularSlice F.observation, T' ≤ s.time → ∀ T₀ : ℝ, T' ≤ T₀ → T₀ ≤ s.time →
@@ -164,7 +147,6 @@ theorem sliceBound_U_O65 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
     (fun i j => (hphi (s i)).1 j) (fun i => (hphi (s i)).2.2) σ hκ hσlim hloc heps
     (fun i w hw => sliceSlab_canonical_O3 Hp (s i) w hw) htime (Kc := 1) (lam := 0) le_rfl hθ
     D hD ?_
-  -- the chain-trace binder: `htrace_core_O56`'s `?_` with `hlev` inlined (`htrace_U_O56`, n := i)
   intro i N pp δ' M τ hp0 hδ hch hb hKc hM1 hτ0 hτt hC h4' hDi k hk w hw
   rw [zero_div, zero_add] at hDi
   have hX : 0 ≤ Real.sqrt (8 * M) *
@@ -227,9 +209,7 @@ theorem sliceBound_U_O65 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
   · rw [zero_add]
     exact hDi
 
-/-- **hKL70 by the direct route** (`[FROZEN] CH12-O65 G1`): the hKL70 U-form from the local volume
-test `hloc` (`[FROZEN] CH12-O65 hloc`, an explicit binder by lead ruling F2 → (a)). -/
-theorem hKL70_direct_O65 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
+theorem hKL70_direct_O65 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (hKcap :
       ∀ A : ℝ, 0 < A → ∃ Q _T θ : ℝ, 1 ≤ Q ∧ 0 < θ ∧ ∀ Dcap : ℝ, StandardCap.transitionEnd < Dcap →
         ∃ T' : ℝ, ∀ s : RegularSlice F.observation, T' ≤ s.time → ∀ T₀ : ℝ, T' ≤ T₀ → T₀ ≤ s.time →
@@ -366,7 +346,6 @@ theorem hKL70_direct_O65 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
       False := by
   intro A hA s y z ρ h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12
   obtain ⟨κ, σ, hκ, hσlim, hloc'⟩ := hloc A hA s y z ρ h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12
-  -- tail shift: `1 ≤ R(y n)` for `n ≥ N`
   obtain ⟨N, hN⟩ := (h3.eventually_ge_atTop 1).exists_forall_of_atTop
   have hsh : Tendsto (fun n : ℕ => n + N) atTop atTop := tendsto_add_atTop_nat N
   have hQ : ∀ i, 1 ≤ (sliceSlabR_O3 F (s (i + N))).flow.scalar (s (i + N)).time (y (i + N)) :=
@@ -406,4 +385,4 @@ theorem hKL70_direct_O65 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
     (congrArg (· / metricScalarAt (s (i + N)).metric (y (i + N))) hsc.symm).trans_le hm
   exact (not_lt_of_ge hz) hgt
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

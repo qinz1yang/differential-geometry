@@ -14,7 +14,7 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle Filter Set
 open DifferentialGeometry.Analysis.Parabolic
@@ -1045,6 +1045,6 @@ theorem exists_scaled_distance_support_of_ricci_bound
 
 end DistanceBarrier
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end

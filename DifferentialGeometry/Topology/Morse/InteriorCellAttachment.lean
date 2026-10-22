@@ -14,7 +14,6 @@ variable {m : ℕ} {E H M : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace H M]
   (I : ModelWithCorners ℝ E H) [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
 
-
 theorem one_critical_point_cell_attachment_of_interiorSublevel
     (e : E ≃L[ℝ] MorseModel (m + 1))
     (f : M → ℝ) (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (p : M) (k : ℕ) (hk : k ≤ m + 1)

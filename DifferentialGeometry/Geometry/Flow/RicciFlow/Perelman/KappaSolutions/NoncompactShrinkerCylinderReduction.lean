@@ -10,7 +10,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle
 open DifferentialGeometry
@@ -114,7 +114,6 @@ private theorem roundTwoSphereShrinkerMetric_eq (h2 : 0 < (2 : ℝ)) :
   simp only [roundTwoSphereShrinkerMetric, roundSphereShrinkerMetric, scaleMetric_inner,
     roundSphereShrinkerRadius_two, Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2)]
 
-
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -123,7 +122,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [LocallyPathConnectedSpace M] [SemilocallySimplyConnectedSpace M] [Inhabited M]
 
 private local instance w5dManifoldOne : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
-
 
 def NoncompactShrinkerCylinderClassification
     (g : SmoothRiemannianMetric I M) (f : C^∞⟮I, M; ℝ⟯) (sigma : ℝ) : Prop :=
@@ -206,7 +204,6 @@ private theorem mem_orbit_cylinderDiagonalGroup_iff {a b : Cylinder} :
       exact MulAction.mem_orbit_self b
     · rw [h]
       exact ⟨cylinderDiagonalGroupGenerator, cylinderDiagonalGroupGenerator_smul b⟩
-
 
 omit [NoncompactSpace M] in
 set_option backward.isDefEq.respectTransparency false in
@@ -431,7 +428,6 @@ theorem complete_noncompact_three_shrinker_universal_cover_fibres_of_classificat
             DifferentialGeometry.Geometry.cylinderDiagonal_apply]
           ring
 
-
 omit [NoncompactSpace M] in
 theorem cylinderQuotientModels_of_classification
     (g : SmoothRiemannianMetric I M) (f : C^∞⟮I, M; ℝ⟯)
@@ -459,7 +455,6 @@ theorem cylinderQuotientModels_of_classification
         (Psi.apply_symm_apply _)⟩
   exact ⟨Psi, cylinderQuotientModels_of_fibres _ hlocal hcover hsurj hfibres⟩
 
-
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

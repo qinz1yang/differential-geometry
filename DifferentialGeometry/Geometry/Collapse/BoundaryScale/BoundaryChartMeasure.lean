@@ -2,13 +2,6 @@ import DifferentialGeometry.Geometry.Metric.EuclideanChart
 import DifferentialGeometry.Analysis.Integration.Measure.Chart.HaarBasis
 import DifferentialGeometry.Analysis.Integration.Measure.Chart.MeasureComparison
 
-/-!
-# Haar normalization in an actual metric chart
-
-The metric-normalized chart sends its centre density times model Haar measure to
-Euclidean volume. The identity uses the actual tangent metric and its chart basis.
--/
-
 set_option autoImplicit false
 
 noncomputable section

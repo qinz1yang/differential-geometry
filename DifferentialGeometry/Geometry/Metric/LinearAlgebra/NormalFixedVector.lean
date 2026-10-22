@@ -16,7 +16,6 @@ lemma map_mem_normal (A : E ≃ₗᵢ[ℝ] E) {u : E} (hu : A u = u)
   rw [← hu, A.inner_map_map]
   exact hv
 
-
 def normalIsometry (A : E ≃ₗᵢ[ℝ] E) {u : E} (hu : A u = u) :
     (ℝ ∙ u)ᗮ ≃ₗᵢ[ℝ] (ℝ ∙ u)ᗮ where
   toFun v := ⟨A v, map_mem_normal A hu v.property⟩
@@ -32,7 +31,6 @@ omit [FiniteDimensional ℝ E] in
 @[simp]
 lemma normalIsometry_apply (A : E ≃ₗᵢ[ℝ] E) {u : E} (hu : A u = u)
     (v : (ℝ ∙ u)ᗮ) : (normalIsometry A hu v : E) = A v := rfl
-
 
 theorem det_normalIsometry (A : E ≃ₗᵢ[ℝ] E) {u : E} (hu : A u = u) :
     (normalIsometry A hu).toLinearMap.det = A.toLinearMap.det := by
@@ -62,7 +60,6 @@ theorem finrank_normal {u : E} (hu : u ≠ 0) :
   rw [finrank_span_singleton hu] at h
   omega
 
-
 theorem exists_unit_normal_fixed_vector (A : E ≃ₗᵢ[ℝ] E) {u : E}
     (hu : u ≠ 0) (hfix : A u = u)
     (hdet : A.toLinearMap.det ≠ (-1 : ℝ) ^ (Module.finrank ℝ E - 1)) :
@@ -74,7 +71,6 @@ theorem exists_unit_normal_fixed_vector (A : E ≃ₗᵢ[ℝ] E) {u : E}
   refine ⟨v, hv, ?_, congrArg Subtype.val hAv⟩
   exact mem_orthogonal_singleton_iff_inner_right.mp v.property
 
-
 theorem exists_unit_normal_fixed_vector_of_even (A : E ≃ₗᵢ[ℝ] E) {u : E}
     (hu : u ≠ 0) (hfix : A u = u) (hn : 2 ≤ Module.finrank ℝ E)
     (heven : Even (Module.finrank ℝ E)) (hdet : A.toLinearMap.det = 1) :
@@ -83,7 +79,6 @@ theorem exists_unit_normal_fixed_vector_of_even (A : E ≃ₗᵢ[ℝ] E) {u : E}
   have hp := (Nat.Even.sub_odd (by omega : 1 ≤ Module.finrank ℝ E) heven odd_one).neg_one_pow (α := ℝ)
   rw [hdet, hp]
   norm_num
-
 
 theorem exists_unit_normal_fixed_vector_of_odd (A : E ≃ₗᵢ[ℝ] E) {u : E}
     (hu : u ≠ 0) (hfix : A u = u)

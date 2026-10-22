@@ -2,25 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.StrongEdgeRiemannian
 import DifferentialGeometry.Geometry.Collapse.RescaledLimits.KL618Tail
 import DifferentialGeometry.Geometry.Metric.Approximation.PrescribedLowDimensionalModel
 
-/-!
-# LFR39 and LFR44 on a tail of a standing sequence (model hypothesis discharged by LC09)
-
-Blueprint 207A, LFR39 (`lem:collapse-prescribed-low-dimensional-model`, A:28354–28391) and LFR44
-(`thm:collapse-strong-edge-density-cover`, A:28614–28752, "Its source application is LC08–LC09,
-using LC15, and the sufficiently late uniform-in-center curvature tail"). LC09
-(`exists_kl618_metric_model_tail`) supplies, on a tail of a standing sequence of closed Riemannian
-three-manifolds and at every scale within LC02's bounds, a KL `σ`-map to a complete proper geodesic
-nonnegative model of dimension `≤ 2`. Here `σ` is the collapsed-model tolerance of the row, chosen
-before every later quality:
-
-* `exists_kl618_prescribed_one_dimensional_model_tail` (LFR39): every actual `(1,β)`-splitting with
-  `β ≤ a₀` becomes an actual `(1,e)`-splitting onto a one-dimensional model, with the SAME first
-  coordinate;
-* `exists_strong_edge_cover_tail` (LFR44): a finite strong-edge family covering the nonslim rank-one
-  stratum and the weak points of item 2. The tail does not depend on the strong quality `βE`: the
-  rank-one threshold is a function `b₀ βE` fixed before the sequence.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -29,7 +10,7 @@ open Bundle Manifold Set Metric Filter
 open scoped Manifold ContDiff ENNReal Topology
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Comparison.Toponogov
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -41,7 +22,6 @@ universe u w w'
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-/-- **LFR39 on a tail of a standing sequence.** -/
 theorem exists_kl618_prescribed_one_dimensional_model_tail (hdim : Module.finrank ℝ E = 3)
     {e Λ₀ : ℝ} (he : 0 < e) (heone : e < 1) (hΛ₀ : 0 < Λ₀) :
     ∃ a₀ : ℝ, 0 < a₀ ∧ a₀ < e / 10 ∧ ∃ w₀ : ℝ, 0 < w₀ ∧
@@ -78,13 +58,6 @@ theorem exists_kl618_prescribed_one_dimensional_model_tail (hdim : Module.finran
   exact hker (X i) p Y y (Metric.arbitrarily_short_curves_of_metric_segments hsegY) hdimY hcompY
     Z z a₀ β le_rfl hβ f F
 
-/-- **LFR44 on a tail of a standing sequence of closed Riemannian three-manifolds.** The
-collapsed-model tolerance `a₀` is fixed from `Δ, β₂, s`; the rank-one threshold is a function
-`b₀ βE` of the strong quality; LC09's tail (for a scale `ρ` within LC02's bounds at every point) does
-not depend on `βE`. On that tail, for every strong quality, every `Λ`-Lipschitz LC02 scale and every
-pair of weak qualities `< 10⁻⁸`, there is a finite family of strong edges (own scale) with pairwise
-disjoint `B(q_i, Δρ(q_i)/3)`, whose `Δρ(q_i)`-balls cover all strong edges and whose
-`2Δρ(q_i)`-balls cover every nonslim rank-one point and every weak edge within `10Δρ(p)` of one. -/
 theorem exists_strong_edge_cover_tail (hdim : Module.finrank ℝ E = 3)
     {Δ β₂ s Λ₀ : ℝ} (hβ₂ : 0 < β₂) (hβ₂small : β₂ < 1 / 100) (hΔ : 100 / β₂ < Δ)
     (hs : 0 < s) (hssmall : s < 1 / 100) (hΛ₀ : 0 < Λ₀) :

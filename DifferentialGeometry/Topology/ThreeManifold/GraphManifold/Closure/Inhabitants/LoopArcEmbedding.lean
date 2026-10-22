@@ -1,19 +1,13 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopArcSmooth
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopArcSmooth
 import DifferentialGeometry.Topology.Manifold.Interval.Immersion
 import DifferentialGeometry.Topology.Manifold.PartialChartEmbedding
 
-/-!
-The actual original ball base arc is a genuine smooth embedding through both endpoints.
-Phase recovery gives injective native differentials for the interval boundary model.
--/
-
 set_option autoImplicit false
 noncomputable section
-open Set Function Metric Manifold DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint
-open GC.GraphManifold
+open Set Function Metric Manifold DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 private def arcRecover (z : EuclideanSpace ℝ (Fin 2)) : ℝ :=
   (3 / 5 - Complex.arg (modelPlaneComplex z) / modelAngleScale 1) / (6 / 5)
@@ -96,4 +90,4 @@ theorem loopBallArcBase_embedding : IsSmoothEmbedding (𝓡∂ 1) (𝓡 2) ∞ l
   rw [hf] at he
   exact he
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

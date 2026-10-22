@@ -74,10 +74,6 @@ private theorem equalAreaFold_conormal_eq
   have h := congrArg₂ Q hvalue hderiv
   simpa only [Q, inwardConormalWithin, gramWithin, densityWithin, partialWithin] using! h
 
-/-- The two regular local sheets of an equal-area, equal-trace Lipschitz competitor
-have opposite metric conormals on a nontrivial seam arc. Both sheets are actual
-reparametrizations of the supplied harmonic conformal maps. Only the original
-Morrey disk's minimum is used, for the same metric throughout. -/
 theorem IsMorreyDisk.equal_area_two_sheet_conormal_sum_eq_zero_on_arc
     {G : SmoothRiemannianMetric 𝓘(ℝ, E) M} {γ : freeLoop M} {q : C(closedDisk, M)}
     (hq : IsMorreyDisk G γ q) (F : C(closedDisk, M)) {L : ℝ≥0}

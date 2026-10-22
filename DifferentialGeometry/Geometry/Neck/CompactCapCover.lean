@@ -12,8 +12,8 @@ open Set Manifold
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
@@ -81,7 +81,6 @@ private theorem static_cap_frontier_nested_or_cover
   · exact Or.inr ⟨K, hKcap, hinter.trans hfront.symm, hKfront.trans hfront.symm,
       (isClopen_iff_frontier_eq_empty.mpr hfrontempty).eq_univ
         (old.nonempty_carrier.mono subset_union_left)⟩
-
 
 theorem exists_compact_spatial_neck_cap_cover_alternatives_tolerance :
     ∃ eta : ℝ, 0 < eta ∧ ∀ eps : ℝ, eps ≤ eta →
@@ -166,4 +165,4 @@ theorem exists_compact_spatial_neck_cap_cover_alternatives_tolerance :
     (fun n => out (T n)) (fun _ => mem_univ _) (fun n => (T n).region) hmono
     (fun n => by rw [hT]; exact hband (T n)) (fun n => hfresh (T n))
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

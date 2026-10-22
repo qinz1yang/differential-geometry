@@ -1,14 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.EndpointDiskBand
 
-/-!
-# Consumers of LFR22 and LFR23
-
-* `nonempty_homeomorph_disk_closedBall_of_endpoint`: under LFR23's hypotheses the closed balls
-  `B̄(z₀, a)`, `a ∈ [1, 9]`, are homeomorphic to the closed unit disk, by a homeomorphism carrying
-  the boundary circle onto the level `{r = a}`;
-* `finiteSurface_noncompact_plane_or_cylinder`: LFR22's noncompact clause on the model `𝓡 2`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -29,7 +20,6 @@ variable {Z : Type*} [MetricSpace Z] [ChartedSpace E2 Z] [IsManifold (𝓡 2) �
   [RiemannianBundle (fun x : Z => TangentSpace (𝓡 2) x)] [IsRiemannianManifold (𝓡 2) Z]
   [CompleteSpace Z] [ConnectedSpace Z]
 
-/-- **Consumer (LFR23).** The closed balls of radius `a ∈ [1, 9]` are closed disks. -/
 theorem nonempty_homeomorph_disk_closedBall_of_endpoint (o : ManifoldOrientation (𝓡 2) Z 2)
     {r : ℕ∞}
     (k : ContMDiffRiemannianMetric (𝓡 2) ((r : ℕ∞ω) + 1) E2 (TangentSpace (𝓡 2) : Z → Type _))
@@ -50,7 +40,6 @@ theorem nonempty_homeomorph_disk_closedBall_of_endpoint (o : ManifoldOrientation
   rw [← hbd]
   exact ⟨x, hx, rfl⟩
 
-/-- **Consumer (LFR22, noncompact clause).** -/
 theorem finiteSurface_noncompact_plane_or_cylinder [NoncompactSpace Z]
     (o : ManifoldOrientation (𝓡 2) Z 2) {r : ℕ∞}
     (k : ContMDiffRiemannianMetric (𝓡 2) ((r : ℕ∞ω) + 1) E2 (TangentSpace (𝓡 2) : Z → Type _))

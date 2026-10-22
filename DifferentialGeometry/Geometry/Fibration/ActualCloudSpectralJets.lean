@@ -1,39 +1,13 @@
 import DifferentialGeometry.Geometry.Fibration.ActualCloudLargeCover
 import DifferentialGeometry.Geometry.Metric.LargeCloudSpectralJets
 
-/-!
-# CFS12 on FC07's first cloud
-
-Blueprint `master207B.tex`, CFS12 (`lem:fibration-cloud-large-spectral`, B:2513–2535) with the
-standing hypotheses of CFS11 (B:2425–2449), bound to the actual first cloud `S₁ = 𝓔⁰(A₁)`,
-`S̃₁ = 𝓔⁰(Ã₁)` of `ActualCloudPackets` with FC04's exact radius `r₁ = Σ x_ρ` (`k = 2`,
-`B = 5/3`), in the same way as `cfs11_first_cloud`: boundedness, the radius bounds and (MCb) at
-the buffer `128b` are discharged from the compact carrier, CGP01's continuity and FC04
-(`fc04_first_cloud_scale`).
-
-* `first_cloud_spectral_inputs_GAFS2`: the standing inputs (`S₁ ⊆ S̃₁`, total boundedness, radius
-  bounds, (MCb) with `B = 5/3` at any buffer `L'` with `L'Σ ≤ 1/5`) on `LocalChartPackets`.
-* `cfs12_first_cloud_GAFS2`: constants `C_m` depending only on `b` (and `k = 2`, `B = 5/3`) such
-  that on every `LocalChartPackets` with two-dimensional planes and the (CS) tests on `S₁` at
-  quality `δ` with `δ((80B + 31)b + 2) < 1`, CFS11's greedy selection carries CFS12's
-  normalized cutoff weights `w_i = φ_i / Σ_j φ_j` (`φ_i = ballCutoff` at `40br_i`) with
-  `Σ_i ‖D^j w_i‖ ≤ C_m / r^j` on every reference ball `B(x, 8br_x)` (`x ∈ S₁`) and
-  `B(x_i, 30br_i)` (selected `x_i`) (kernel `exists_uniform_large_cloud_spectral_projection_jets`).
-  The kernel's projector clauses (rank and (LS) for `Q`) are not restated here: on `BlockSpace`
-  their instance unification exceeds the heartbeat budget; they are not needed downstream (EDP01
-  uses the weights only).
-
-This selection is CFS12's own; the weights of the stage-one smoothing of GAF02 (the selection of
-CFS15 inside GAF01) are treated in `ActualStageMean.lean`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology NNReal
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -46,7 +20,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-- The model metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricNSJ_GAFS2 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -56,7 +29,6 @@ local instance instMetricNSJ_GAFS2 {X : Type} [MetricSpace X] [ChartedSpace E3 X
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPackets`, as a named local instance. -/
 local instance instChartedNSJ_GAFS2 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -66,7 +38,6 @@ local instance instChartedNSJ_GAFS2 {X : Type} [MetricSpace X] [ChartedSpace E3 
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricCSJ_GAFS2 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -84,9 +55,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
 
-/-- CFS11/CFS12's standing inputs on FC07's first cloud (`LocalChartPackets`): `S₁ ⊆ S̃₁`, `S₁`
-totally bounded, FC04's radius bounded above and away from zero on `S₁`, and (MCb) with `B = 5/3` at
-the buffer `L'` (`L'Σ ≤ 1/5`) on `S₁`. -/
 theorem first_cloud_spectral_inputs_GAFS2
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
@@ -126,11 +94,6 @@ theorem first_cloud_spectral_inputs_GAFS2
 
 end Inputs
 
-/-- **CFS12's weights on FC07's first cloud** (`LocalChartPackets`): constants `C_m` depending only
-on `b` such that for `S₁ = 𝓔⁰(A₁) ⊆ S̃₁ = 𝓔⁰(Ã₁)`, FC04's radius `r₁ = Σ x_ρ` (`0 < Σ`,
-`128bΣ ≤ 1/5`), two-dimensional planes and the (CS) tests on `S₁` at quality `δ` with
-`δ((80·5/3 + 31)b + 2) < 1`: CFS11's selection and the weight bounds `Σ_i ‖D^j w_i‖ ≤ C_m / r^j`
-on every reference ball. -/
 theorem cfs12_first_cloud_GAFS2 (bb : ℝ) (hbb : 1 ≤ bb) :
     ∃ C : ℕ → ℝ≥0,
       ∀ (X : Type) [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]

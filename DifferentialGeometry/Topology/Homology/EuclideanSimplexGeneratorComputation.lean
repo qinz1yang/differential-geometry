@@ -9,7 +9,7 @@ namespace DifferentialGeometry.Topology
 
 universe u
 
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 def liftedTetrahedronFace (i : Fin 4) : C(Convexity.StdSimplex ℝ (Fin 3), Convexity.StdSimplex ℝ (Fin 4)) :=
   ⟨Convexity.StdSimplex.map (SimplexCategory.δ i).toOrderHom,

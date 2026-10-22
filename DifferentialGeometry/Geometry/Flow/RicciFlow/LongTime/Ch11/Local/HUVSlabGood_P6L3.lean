@@ -1,20 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BoundedCurvatureAtDistanceAnchorOpen_P6L2
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalTimeControlPointSelection
 
-/-!
-# U 侧（hUV）的单点生产：selection `hgood` ⇒ slab 内 witness / 梯度（O-CH11-P6ANCH3 G2，后缀 `_P6L3`）
-
-条件形 `hUVC`（`P6SliceDichotomyCondP6M3`）的 witness / 梯度两项都在 incoming slab 形
-（`(H.event j).incoming.flow.base.metric τ`、stage `j.castSucc` 的点）上陈述；selection 的 `hgood` 在
-history 形（`H.stageMetric (H.activeStage v) v`、`stageAt v` 的点）上。本文件做单点对齐：
-* `activeStage_eq_of_slab_P6L3`：开 slab 时刻的 `activeStage`；
-* `witness_of_stage_P6L3`：witness 从 `stageMetric m` 搬到 incoming（`m = j.castSucc`，`HEq`）；
-* **`witness_of_hgood_slab_P6L3`**：slab `j` 内时刻 `τ`、seed 点 `O_j` 的距离 `≤ d_σ + L/√R`、`4R ≤ R(τ, x)`
-  ⇒ incoming 形 witness（`hgood` 在 `τ` 的 Icc 提升上取值）；
-* **`gradient_of_hgood_slab_P6L3`**：同前提 ⇒ `|dR(τ, x)| ≤ C2' R^{3/2}|ξ|`（witness `gradient` 字段，
-  `Cgrad := C2'.toNNReal`）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -22,17 +8,16 @@ noncomputable section
 open Set Function Filter
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
 universe u
 
 namespace ObservedHistory
 
-/-- 开 slab 时刻的 `activeStage`（`_P6L3`）。 -/
 theorem activeStage_eq_of_slab_P6L3 (H : ObservedHistory.{u}) (j : Fin H.eventCount)
     (τ : Icc (0 : ℝ) H.horizon) (h1 : H.time j.castSucc ≤ τ) (h2 : (τ : ℝ) < H.time j.succ) :
     H.activeStage τ = j.castSucc :=
@@ -40,7 +25,6 @@ theorem activeStage_eq_of_slab_P6L3 (H : ObservedHistory.{u}) (j : Fin H.eventCo
     simpa only [ObservedHistory.stageDomain, Fin.lastCases_castSucc] using
       (show (τ : ℝ) ∈ Ico (H.time j.castSucc) (H.time j.succ) from ⟨h1, h2⟩))
 
-/-- witness `stageMetric m` → incoming（`m = j.castSucc`，`_P6L3`）。 -/
 theorem witness_of_stage_P6L3 (H : ObservedHistory.{u}) (j : Fin H.eventCount)
     {m : Fin (H.eventCount + 1)} (hm : m = j.castSucc) (τ : ℝ) {eps C1 C2 : ℝ}
     (xm : (H.stage m).Carrier) (x : (H.stage j.castSucc).Carrier) (hx : HEq xm x)
@@ -53,8 +37,6 @@ theorem witness_of_stage_P6L3 (H : ObservedHistory.{u}) (j : Fin H.eventCount)
   rw [ObservedHistory.stageMetric_castSucc_apply] at h
   exact h
 
-/-- **selection `hgood` ⇒ slab 内 witness（`_P6L3`）**：slab `j` 内时刻 `τ`（`aSeed ≤ τ ≤ σ`、
-`σ − L²/R ≤ τ`）、`d_τ(O_j, x) ≤ d_σ(O_σ, y) + L/√R`、`4R ≤ R(τ, x)` ⇒ incoming 形 witness。 -/
 theorem witness_of_hgood_slab_P6L3 {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
     (H : ObservedHistory.{u}) {Tn aSeed σ : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ Tn)
     (hsT : σ ≤ Tn) (has : aSeed ≤ σ) {pT : (H.stageAt Tn).Carrier}
@@ -108,8 +90,6 @@ theorem witness_of_hgood_slab_P6L3 {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
     hR.trans_eq (scalar_stage_eq_P6L2 j hact τ xm x hxm).symm
   exact H.witness_of_stage_P6L3 j hact τ xm x hxm (hgood τI hav hvs hLτ xm hdm hRm).1
 
-/-- **selection `hgood` ⇒ slab 内梯度界（`_P6L3`）**：`witness_of_hgood_slab_P6L3` + witness `gradient`
-字段（`Cgrad := C2'.toNNReal`，`0 ≤ C2'`）。 -/
 theorem gradient_of_hgood_slab_P6L3 {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} (hC2 : 0 ≤ C2')
     (H : ObservedHistory.{u}) {Tn aSeed σ : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ Tn)
     (hsT : σ ≤ Tn) (has : aSeed ≤ σ) {pT : (H.stageAt Tn).Carrier}
@@ -150,4 +130,4 @@ theorem gradient_of_hgood_slab_P6L3 {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} (hC2 
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

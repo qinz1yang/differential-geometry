@@ -3,18 +3,6 @@ import Mathlib.Geometry.Manifold.SmoothEmbedding
 import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
 import Mathlib.Geometry.Manifold.Instances.Real
 
-/-!
-# The side function of an arc end through a product chart (lane O-G6C, G2l)
-
-`slimEnd_side_of_chart_G6C`: for a map `f : M → H` with a smooth product chart `φ : ℝ¹ × F → M`
-over a smooth immersed curve `σ` of the base (`f ∘ φ = σ ∘ fst`, `range φ = X ∩ f⁻¹(range σ)`),
-an arc `γ` of the base starting at `a = σ 0` and a set `K` equal to the arc near `a`, the affine
-function `χ = c · ℓ(· − a)` of `exists_side_function_G6C` satisfies, besides `K = {χ ≥ 0}` and
-`χ = 0 ↔ · = a` on the base near `a`:
-* every point `p ∈ X` over `a` is a limit of points `q ∈ X` with `f q` near `a` and `χ (f q) < 0`;
-* `d(χ ∘ f)_p ≠ 0` at every point `p ∈ X` over `a` where `f` is differentiable.
--/
-
 set_option autoImplicit false
 
 open Set Function Topology Filter Manifold
@@ -30,7 +18,6 @@ variable {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
   {EM HM M : Type*} [NormedAddCommGroup EM] [NormedSpace ℝ EM] [TopologicalSpace HM]
   {I : ModelWithCorners ℝ EM HM} [TopologicalSpace M] [ChartedSpace HM M]
 
-/-- **The side function of an arc end through a product chart.** -/
 theorem slimEnd_side_of_chart_G6C {f : M → H} {X : Set M} {B O K N₀ : Set H} {a : H}
     {σ : EuclideanSpace ℝ (Fin 1) → H} {φ : EuclideanSpace ℝ (Fin 1) × F → M}
     (hσ0 : σ 0 = a) (hσs : ContDiff ℝ ∞ σ) (hσe : IsEmbedding σ)
@@ -52,7 +39,6 @@ theorem slimEnd_side_of_chart_G6C {f : M → H} {X : Set M} {B O K N₀ : Set H}
   set χ : H → ℝ := fun x => c * ℓ (x - a) with hχdef
   have hχs : ContDiff ℝ ∞ χ := contDiff_const.mul (ℓ.contDiff.comp (contDiff_id.sub contDiff_const))
   have hc2 : c * c = 1 := by rcases hc with rfl | rfl <;> norm_num
-  -- a point of `X` over `a` is `φ (0, z₀)`
   have hover : ∀ p ∈ X, f p = a → ∃ z₀, φ (0, z₀) = p := by
     intro p hp hpa
     have hpr : p ∈ range φ := by
@@ -63,7 +49,7 @@ theorem slimEnd_side_of_chart_G6C {f : M → H} {X : Set M} {B O K N₀ : Set H}
     exact ⟨z₀, by rw [hx₀]⟩
   have hφc : Continuous φ := hφ.isEmbedding.continuous
   refine ⟨χ, hχs, by simp [hχdef], N, hN, haN, hKN, hzero, ?_, ?_⟩
-  · -- points on the outer side
+  ·
     intro p hp hpa V hV
     obtain ⟨z₀, rfl⟩ := hover p hp hpa
     have hκc : Continuous fun t : ℝ => φ (e (-c * t), z₀) :=
@@ -95,7 +81,7 @@ theorem slimEnd_side_of_chart_G6C {f : M → H} {X : Set M} {B O K N₀ : Set H}
       have : c * (-c * t) = -(c * c) * t := by ring
       rw [this, hc2]
       linarith
-  · -- regularity through the chart curve
+  ·
     intro p hp hpa hfd h0
     obtain ⟨z₀, rfl⟩ := hover p hp hpa
     have hχd : MDifferentiableAt I 𝓘(ℝ, ℝ) (fun q => χ (f q)) (φ (0, z₀)) :=

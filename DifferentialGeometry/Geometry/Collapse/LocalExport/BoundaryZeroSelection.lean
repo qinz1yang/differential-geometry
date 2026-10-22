@@ -1,25 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.ZeroStratumRiemannian
 import DifferentialGeometry.Geometry.Collapse.InducedVolumeComparison
 
-/-!
-# LC88 / BCP04, packet P3c: the zero selection on a compact candidate envelope (BDRY-3)
-
-Review 45 §3.3 (one shared regionalised kernel): LC64 / LC66 / LC77 without `CompactSpace`. The
-closed kernels use compactness only for (a) total boundedness of the candidate centres and the
-two-sided bounds of the radii (LC64), (b) completeness and properness of the carrier (segments,
-four-point comparison) and (c) finite volume (Hausdorff dimension). Here:
-* `exists_finite_maximal_ball_cover_of_envelope_BDRY3`: LC64 with the candidate centres (every `v`
-  whose ball meets `Z`) inside a totally bounded envelope `S` and global radius bounds;
-* `exists_zero_stratum_small_core_cover_envelope_BDRY3`: LC66 (metric) for any subset `Z` of the
-  zero stratum with a totally bounded candidate envelope;
-* complete-carrier inputs for `inducedMetricSpace g`: segments, Hausdorff dimension (σ-compact
-  carrier) and four-point comparison levels;
-* `exists_selected_zero_family_envelope_BDRY3` (consumer): LC66 + LC77 on a complete connected
-  Riemannian three-manifold — one selection `J` (finite, disjoint, balls meeting `Z`) such that the
-  original buffer, the models and the Kleiner–Lott maps at the selected centres give the tenth-ball
-  cover of `Z` and at most one end of every model.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -28,7 +9,7 @@ open Bundle Manifold Set Metric MeasureTheory
 open scoped Manifold ContDiff ENNReal Topology
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Comparison.Toponogov
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -39,11 +20,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 universe u v
 
-/-! ### Metric kernels with a candidate envelope -/
-
-/-- **LC64 on a candidate envelope.** The maximal-candidate selection of
-`Metric.exists_finite_maximal_ball_cover_of_bounded_radii` when only the candidate centres (every
-`v` whose `r(v)`-ball meets `Z`) lie in a totally bounded set `S`. -/
 theorem exists_finite_maximal_ball_cover_of_envelope_BDRY3 {X : Type*} [MetricSpace X]
     {S : Set X} (htot : TotallyBounded S) (Z : Set X) (r : X → ℝ)
     (hS : ∀ v, (ball v (r v) ∩ Z).Nonempty → v ∈ S)
@@ -73,10 +49,6 @@ theorem exists_finite_maximal_ball_cover_of_envelope_BDRY3 {X : Type*} [MetricSp
     obtain ⟨i, hi, _, _, _, hsub⟩ := hcover v ⟨hvZ, hmax⟩
     exact mem_iUnion₂.mpr ⟨i, hi, hsub hzball⟩
 
-/-- **LC66 (metric kernel) on a candidate envelope.** For ANY subset `Z` of the LC16 zero stratum
-whose candidate centres lie in a totally bounded set: one LC64 selection `I` (finite, disjoint
-balls meeting `Z`, LC62's scale ratio on the ten-radius balls) such that the LC65 data at the
-selected centres give the tenth-radius cover of `Z`. -/
 theorem exists_zero_stratum_small_core_cover_envelope_BDRY3 {β : ℕ → ℝ} (hβ : 0 < β 1)
     (hβone : β 1 < 1) :
     ∃ δ' Λ' : ℝ, 0 < δ' ∧ 0 < Λ' ∧
@@ -188,8 +160,6 @@ theorem exists_zero_stratum_small_core_cover_envelope_BDRY3 {β : ℕ → ℝ} (
   intro i hi z hz hshellz
   exact hrank i hi z hshellz.1 hshellz.2 (hZ hz)
 
-/-! ### Complete-carrier inputs for `inducedMetricSpace g` -/
-
 section Inputs
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -198,7 +168,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T3Space M]
   [SigmaCompactSpace M] [ConnectedSpace M]
 
-/-- Minimizing segments for the distance of a complete metric `g`. -/
 theorem inducedMetricSpace_segments_of_complete_BDRY3 {g : SmoothRiemannianMetric I M}
     (hg : RiemannianMetricComplete (I := I) g) :
     letI := inducedMetricSpace g
@@ -214,8 +183,6 @@ theorem inducedMetricSpace_segments_of_complete_BDRY3 {g : SmoothRiemannianMetri
         g (inducedMetricSpace_hmetric g) a b hη)) x y
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-/-- A σ-compact connected smooth Riemannian manifold, with the distance of its metric, has
-Hausdorff dimension at most the dimension of its model (compact pieces have finite volume). -/
 theorem dimH_univ_le_finrank_of_sigmaCompact_BDRY3 (g : SmoothRiemannianMetric I M) :
     letI := inducedMetricSpace g
     dimH (univ : Set M) ≤ Module.finrank ℝ E := by
@@ -246,8 +213,6 @@ theorem dimH_univ_le_finrank_of_sigmaCompact_BDRY3 (g : SmoothRiemannianMetric I
   exact iSup_le hK
 
 omit [SigmaCompactSpace M] in
-/-- Four-point comparison at every curvature `-K`, `K ≥ κ`, on the ball of radius `R` of a complete
-metric, from `sec ≥ -κ` on the ball of radius `8R`. -/
 theorem inducedMetricSpace_fourPointComparison_levels_of_complete_BDRY3
     [SigmaCompactSpace M] {g : SmoothRiemannianMetric I M}
     (hg : RiemannianMetricComplete (I := I) g) (o : M) {κ R : ℝ} (hκ : 0 ≤ κ)
@@ -265,20 +230,12 @@ theorem inducedMetricSpace_fourPointComparison_levels_of_complete_BDRY3
 
 end Inputs
 
-/-! ### LC66 + LC77 on a complete carrier -/
-
 section Selection
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-/-- **The zero selection on a complete carrier (consumer).** On a complete connected Riemannian
-three-manifold, for a subset `Z` of the zero stratum with a totally bounded candidate envelope:
-one LC64 selection `J` (finite, disjoint balls meeting `Z`) such that the ORIGINAL buffer
-`sec_g ≥ -(1/60)² r(i)⁻²` on `B_g(i, 400 r(i))`, the models (four-point comparison `0`, segments,
-cone maps from every blow-down) and the actual Kleiner–Lott maps at the selected centres give
-LC66's tenth-radius cover of `Z` and LC77's end count of the SAME models. -/
 theorem exists_selected_zero_family_envelope_BDRY3 (hE : Module.finrank ℝ E = 3)
     {β : ℕ → ℝ} (hβ : 0 < β 1) (hβone : β 1 < 1) :
     ∃ δ' Λ' : ℝ, 0 < δ' ∧ 0 < Λ' ∧

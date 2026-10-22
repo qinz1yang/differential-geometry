@@ -5,11 +5,11 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 open Set Filter _root_.MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman
 open scoped _root_.Manifold ContDiff _root_.Topology BigOperators Interval
 
 universe u
@@ -437,9 +437,6 @@ theorem extend_stage_family_by_zero_pole_stage
       rw [hbj]
       rfl)
 
-/-- An AC stage family with its actual old-output witnesses is an admissible
-competitor for the same history. The scalar floor is global on each actual stage
-domain; integrability identifies its extended action with its finite action. -/
 private theorem regularizedCost_le_sum_action_of_ac_stage_family
     (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
     {T v : ℝ} (hv : 0 ≤ v)
@@ -477,8 +474,6 @@ private theorem regularizedCost_le_sum_action_of_ac_stage_family
         (delta j r))
   exact (H.regularizedCost_le_of_competitor first last hle T B 0 v _ _ hmember).trans_eq hfull
 
-/-- Assemble the actual AC collar pieces before taking the history cost
-infimum. The bound is the action of those same pieces and collar flows. -/
 theorem regularizedCost_le_collar_piece_action
     (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
     {T v : ℝ} (hv : 0 ≤ v)
@@ -544,9 +539,6 @@ theorem regularizedCost_le_collar_piece_action
   rw [hstart, hend] at hcost
   exact hcost.trans_eq (congrArg (fun A : ℝ => (A : WithTop ℝ)) haction)
 
-/-- Attach the original zero-clock event node to an assembled older competitor.
-The node is the actual old/output witness; no regular crossing at clock zero is
-required, and the added pole stage contributes zero action. -/
 theorem regularizedCost_le_of_zero_pole_stage_extension
     (H : ObservedHistory.{u}) (first : Fin (H.eventCount + 1)) (i : Fin H.eventCount)
     (hf : first ≤ i.castSucc) (v : ℝ) (hv : 0 ≤ v)
@@ -596,4 +588,4 @@ theorem regularizedCost_le_of_zero_pole_stage_extension
   rw [hbetaStart, hbetaEnd] at hcost
   exact hcost.trans_eq (congrArg (fun A : ℝ => (A : WithTop ℝ)) haction)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

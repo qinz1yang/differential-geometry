@@ -60,7 +60,6 @@ theorem graphBand_image_inter_closed_of_frontier_eq_union
     · exact ⟨(q, a q), ⟨le_rfl, (hab q).le⟩, rfl⟩
     · exact ⟨(q, b q), ⟨(hab q).le, le_rfl⟩, rfl⟩
 
-
 theorem graphBand_image_inter_closed_of_frontier_eq
     (T : OpenPartialHomeomorph (X × ℝ) Y)
     (a b : X → ℝ) (ha : Continuous a) (hb : Continuous b) (hab : ∀ q, a q < b q)

@@ -38,7 +38,6 @@ private theorem HarmonicOnNhd.integral_polar_circle
   have h := congrArg (fun v : F => (2 * Real.pi) • v) hmean
   simpa only [smul_smul, mul_inv_cancel₀ (by positivity : 2 * Real.pi ≠ 0), one_smul] using h
 
-
 theorem HarmonicOnNhd.integral_radial_smul
     {f : ℂ → F} {x : ℂ} {R : ℝ}
     (hf : HarmonicOnNhd f (Metric.closedBall x R))

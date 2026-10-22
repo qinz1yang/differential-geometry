@@ -1,18 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6ClosedHICondP6CD
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SelectedLateHIP6X2
 
-/-!
-# P6SEL3 hclos 链入口换接：event 内部类的条件化（O-CH11-P6COND G2b，后缀 `_P6CD`）
-
-`false_of_selected_eventInterior_lateHI_cond_P6CD`：P6SEL3 hclos 链（`eventBranch_lateHI_P6X2` →
-`hPN_of_pureClass_lateHI_P6X2` → `canonicalLateCore_of_lateHI_P6X2` →
-`canonicalLateCore_of_normalized_full_P6X3` → `canonicalLateCore_of_normalized_hclos_P6X3` /
-`s15_of_normalized_hclos_P6X3`）唯一直接消费 closed 主形的入口（`P6SelectedLateHIP6X2`）的条件化版。
-文件末 `example`：新形推出旧入口（方向核）。上层四层的 gap 元组
-`hdistQ` 分量逐字换成 `hdistC ∧ hdistW` 即可沿用本定理（剩余接线见 DELIVERIES G2 块）。
-由 build-logs/scratch/O-CH11-P6COND/mk_g2b3.py 从 tracked 文本生成。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -20,19 +8,17 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
 namespace ObservedHistory
 
-/-- **event 内部类，条件化（`_P6CD`）**：P6SEL2 G1a `false_of_selected_eventInterior_lateHI_P6X2` 的 binder
-逐字，`hdistQ` → `hdistC`（HDISTC 形）+ `hdistW`（(TR₀)）；证明改调条件化 lateHI closed 主形。 -/
 theorem false_of_selected_eventInterior_lateHI_cond_P6CD :
     ∃ epsW : ℝ, 0 < epsW ∧ ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW →
     ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} → ε ≤ coneAccuracy →
@@ -80,7 +66,7 @@ theorem false_of_selected_eventInterior_lateHI_cond_P6CD :
           (σ n : ℝ) - (K n).time i.succ ≤
             (1 - 1 / ((n : ℝ) + 2)) * (((recordsK n i hi).static b).neck.scale)⁻¹) →
         (Kh n).HasSpatialCanonicalTimeControl ε C1' C2' Ctime' (σ n) (y n)) →
-      (d : GC.LongTime.Ch11.Pre841Data_C11K Kh σ y R hRpos) →
+      (d : DifferentialGeometry.RicciFlow.LongTime.Pre841Data_C11K Kh σ y R hRpos) →
       (Tn aSeed : ∀ n, Icc (0 : ℝ) (Kh n).horizon) → (haT : ∀ n, aSeed n ≤ Tn n) →
       (hsT : ∀ n, σ n ≤ Tn n) → (has : ∀ n, aSeed n ≤ σ n) →
       (hT₀a : ∀ n, T₀ n ≤ (aSeed n : ℝ)) →
@@ -229,27 +215,6 @@ theorem false_of_selected_eventInterior_lateHI_cond_P6CD :
     hRpos d hT₀ Tn aSeed haT hsT has pT seedTrace L hL Cg hCg hgood hwin hdistC hdistW hκ r ρV hρV
     hroom hdistσ hκR hclosG hsel
 
-/-- consumer（方向核）：旧入口 `false_of_selected_eventInterior_lateHI_P6X2` ⇐ 新入口（`hdistQ` ⇒
-`hdistC`、`hdistW`）。 -/
-example : type_of% @false_of_selected_eventInterior_lateHI_P6X2.{u} := by
-  obtain ⟨epsW, hepsW, hB⟩ := false_of_selected_eventInterior_lateHI_cond_P6CD.{u}
-  refine ⟨epsW, hepsW, fun ε hε hsmall hεW hεX hεN hεcone => ?_⟩
-  obtain ⟨C, hC, hB'⟩ := hB ε hε hsmall hεW hεX hεN hεcone
-  refine ⟨C, hC, fun {C1' C2' Ctime'} hC1 hC2 hCt => ?_⟩
-  intro Ctime phi hphi K Q T₀ p pF recordsK recordsF a₀ hHI hcanK hδF hacc hrad hord hscaleK
-    hbirthA hpinchK0 hslabK Kh hKh σ y hpos R hRdef hRpos hRlt hQR hcwpL d Tn aSeed haT hsT has
-    hT₀a pT seedTrace L hL Cg hCg hgood hwin hdistQ κ Aκ hκ r ρV hρV hroom hdistσ hκR hclosG hsel
-  exact hB' hC1 hC2 hCt hphi recordsF hHI hcanK hδF hacc hrad hord hscaleK hbirthA hpinchK0 hslabK
-    Kh hKh σ y hpos R hRdef hRpos hRlt hQR hcwpL d Tn aSeed haT hsT has hT₀a pT seedTrace L hL Cg
-    hCg hgood hwin
-    (fun φ hφ D T _ hD hT _ _ => (hdistQ D T hD hT).filter_mono hφ.tendsto_atTop)
-    (fun D T hD hT => by
-      filter_upwards [hdistQ D T hD hT, hL.eventually_ge_atTop 0] with n hn hL0
-      intro x hx v hav hvs hvT _ tr
-      refine (hn x hx v hav hvs hvT tr).trans (add_le_add le_rfl (ENNReal.ofReal_le_ofReal ?_))
-      exact div_le_div_of_nonneg_right (by linarith) (Real.sqrt_nonneg _))
-    hκ r ρV hρV hroom hdistσ hκR hclosG hsel
-
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

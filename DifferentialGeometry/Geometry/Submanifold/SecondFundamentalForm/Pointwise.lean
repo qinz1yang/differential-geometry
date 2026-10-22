@@ -780,7 +780,6 @@ theorem hasVanishingSecondFundamentalForm_id
       h.normalSpaceAt x := Subtype.property _
   exact (Submodule.eq_bot_iff (h.normalSpaceAt x)).mp hbot _ hmem
 
-
 omit [NeZero (Module.finrank ℝ EN)] [NeZero (Module.finrank ℝ E)]
     [I.Boundaryless] in
 theorem covariantAcceleration_chartCoord_of_contMDiffAt
@@ -978,7 +977,6 @@ theorem hasVanishingSecondFundamentalFormAlongCurves.covariantAcceleration_comp_
   rw [secondFundamentalFormAmbientAt_diagonal_along_curve_of_contMDiffAt
     gN gM gamma t (hiota.contMDiffAt.of_le (by decide : (2 : ℕ∞ω) ≤ ∞)) hgamma] at hz
   exact sub_eq_zero.mp hz
-
 
 end PointwiseGaussDefect
 

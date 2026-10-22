@@ -3,11 +3,12 @@ import DifferentialGeometry.Analysis.Integration.EntropyMix
 import DifferentialGeometry.Analysis.Integration.L2.Basic
 import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
 import Mathlib.Analysis.SpecificLimits.Basic
+
 open DifferentialGeometry.Geometry.Operator
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.PDE.RicciFlow.Entropy
+namespace DifferentialGeometry.RicciFlow.Entropy
 
 noncomputable section
 
@@ -508,4 +509,4 @@ theorem exists_pos_wform
 
 end
 
-end DifferentialGeometry.PDE.RicciFlow.Entropy
+end DifferentialGeometry.RicciFlow.Entropy

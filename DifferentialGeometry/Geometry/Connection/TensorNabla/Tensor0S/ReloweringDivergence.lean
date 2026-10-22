@@ -6,7 +6,7 @@ noncomputable section
 namespace DifferentialGeometry.Geometry.Connection
 
 open Bundle DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.RicciFlow DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor.RSTensor
 open DifferentialGeometry.TensorMetric (reLower reLowerPair)
 open scoped Manifold ContDiff

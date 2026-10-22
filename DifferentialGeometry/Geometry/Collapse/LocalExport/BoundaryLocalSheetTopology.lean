@@ -4,29 +4,12 @@ import Mathlib.Topology.MetricSpace.Basic
 import Mathlib.Topology.Sequences
 import Mathlib.Topology.Compactness.CompactlyGeneratedSpace
 
-/-!
-# O-WF G1c: two topological kernels of the local one-sheet route
-
-* `eqOn_of_isPreconnected_of_locInjOn_OWF` (local constancy): a map `h` continuous on a
-  preconnected set `L`, with values in a set `Z` on which a coordinate `κ` is LOCALLY injective
-  around every `h x` (`InjOn κ (Z ∩ V)`, `V` open), and `κ ∘ h` constant on `L`, is constant on
-  `L`. (Used with `h = f_st⁰`, `L` the whole adjusted level, `Z` the native zero set: the native
-  map is constant on each adjusted level, so the final map is too.)
-* `isEmbedding_of_proper_factor_OWF` (no merging as an embedding): if `f = Θ ∘ f₀` on `X`, `f₀`
-  continuous on `X`, `Θ` continuous on `f₀(X)`, `f|X` proper over the compact subsets of
-  `B = Θ(f₀(X))` (metric target) and `f₀` is constant on the fibres of `f|X`, then `Θ` restricted
-  to `f₀(X)` is a topological embedding. Route: `f|X : X → B` is proper (Hausdorff, sequential
-  target), hence closed, hence a quotient map; the inverse `B → f₀(X)` is continuous because its
-  composite with `f|X` is `f₀|X`; a continuous left inverse makes `Θ|` an embedding.
--/
-
 set_option autoImplicit false
 
 open Set Function Filter Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-/-- **Local constancy on a preconnected set** (see the module docstring). -/
 theorem eqOn_of_isPreconnected_of_locInjOn_OWF {α Y Z : Type*} [TopologicalSpace α]
     [TopologicalSpace Y] {L : Set α} (hL : IsPreconnected L) {h : α → Y} (hh : ContinuousOn h L)
     {Zs : Set Y} (hZ : ∀ x ∈ L, h x ∈ Zs) (κ : Y → Z) {c : Z} (hκ : ∀ x ∈ L, κ (h x) = c)
@@ -45,7 +28,6 @@ theorem eqOn_of_isPreconnected_of_locInjOn_OWF {α Y Z : Type*} [TopologicalSpac
   intro x hx x' hx'
   exact hlc.apply_eq_of_preconnectedSpace ⟨x, hx⟩ ⟨x', hx'⟩
 
-/-- **No merging as a topological embedding** (see the module docstring). -/
 theorem isEmbedding_of_proper_factor_OWF {M Y' Y : Type*} [TopologicalSpace M]
     [TopologicalSpace Y'] [MetricSpace Y] {X : Set M} {f₀ : M → Y'} {Θ : Y' → Y}
     (hf₀ : ContinuousOn f₀ X) (hΘ : ContinuousOn Θ (f₀ '' X))

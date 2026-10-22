@@ -1,34 +1,23 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SelectionCoeffP6M3
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6ClosureLateP6LT
 
-/-!
-# late 主形的 `hgood` 阈值系数参数化（O-CH11-P6ANCH3 G5，后缀 `_P6M3`）
-
-`false_of_selection_eventSlab_late_Cg_P6M3`：P6LT 冻结主形 `false_of_selection_eventSlab_late_P6LT` 的副本，
-只改 `hgood` 的阈值 `4 * R n` → `Cg * R n`（新 binder `Cg`、`hCg : 2 ≤ Cg`，紧接 `hgood` 之前）；其余 binder
-逐字。证明 = 冻结主形证明，selection 三引理换 `_Cg_P6M3` 版（`P6SelectionCoeffP6M3`），SLT anchor 的
-`(Cq, q) := (Cg, Cg·R)`（`2·qcan ≤ Cg·R` ⇐ `qcan < R`、`2 ≤ Cg`），K-route 收口的 `Cs = Cq := Cg`、
-`qs = qd := Cg·R`。用途：P6BND2 左移重跑给 `8R` 阈值（`Cg := 8`）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal Topology ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
 namespace ObservedHistory
 
-/-- **late 主形，`hgood` 阈值 `Cg·R`（`2 ≤ Cg`）**（`_P6M3`）：见文件头。 -/
 theorem false_of_selection_eventSlab_late_Cg_P6M3 :
     ∃ epsW : ℝ, 0 < epsW ∧ ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW →
     ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} → ε ≤ coneAccuracy →
@@ -70,7 +59,7 @@ theorem false_of_selection_eventSlab_late_Cg_P6M3 :
       (R : ℕ → ℝ) → (hσ : ∀ n, (σ n : ℝ) = t n) → (hyG : ∀ n, HEq (y n) (yG n)) →
       (hRn : ∀ n, R n = ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n)) →
       (hRpos : ∀ n, 0 < R n) →
-      (d : GC.LongTime.Ch11.Pre841Data_C11K Kh σ y R hRpos) →
+      (d : DifferentialGeometry.RicciFlow.LongTime.Pre841Data_C11K Kh σ y R hRpos) →
       (hT₀ : ∀ B : ℝ, ∀ᶠ n in atTop, T₀ n ≤ (σ n : ℝ) - B / R n) →
       (Tn aSeed : ∀ n, Icc (0 : ℝ) (Kh n).horizon) → (haT : ∀ n, aSeed n ≤ Tn n) →
       (hsT : ∀ n, σ n ≤ Tn n) → (has : ∀ n, aSeed n ≤ σ n) →
@@ -137,7 +126,6 @@ theorem false_of_selection_eventSlab_late_Cg_P6M3 :
     pT seedTrace L hL Cg hCg hgood hwin hdist hbcad hsel
   have hRt := tendsto_scalar_mul_time_of_window_P6LS hσ hRn hRpos hwin
   obtain ⟨qcan, θcap, D, hqc, hθ, hD, hqcan, hQq, hθcap, hDn⟩ := exists_params_P6D Q
-  -- K 层 → prefix 形
   have hpar : ∀ n : ℕ, (p n).modelAccuracy ≤ 1 / ((n : ℝ) + 1) ∧ (n : ℝ) + 1 ≤ D n ∧
       D n ≤ (p n).modelRadius ∧ n + 2 ≤ (p n).modelOrder ∧
       (1 : ℝ) / ((n : ℝ) + 1) ≤ 1 / ((n : ℝ) + 1) :=
@@ -206,7 +194,6 @@ theorem false_of_selection_eventSlab_late_Cg_P6M3 :
       T₀ n ≤ ((K n).prefixAt (j n).castSucc).time i.succ →
       (pF n).delta (((K n).prefixAt (j n).castSucc).time i.succ) ≤ 1 / ((n : ℝ) + 1) :=
     fun n i hi => hδF n (Fin.castLE (Nat.le_of_lt_succ (j n).castSucc.isLt) i) hi
-  -- selection / `Pre841` 侧（同 G1y / G4b / G5c）
   have hk := exists_tracedKappa_of_kseq_P6D2 d.volume_ge
   obtain ⟨ρnc, hradii, hkappa⟩ := hk
   obtain ⟨Phi, hPhi, hpinchK⟩ := exists_tracedPinching_of_pre841_P6M d
@@ -255,10 +242,6 @@ theorem false_of_selection_eventSlab_late_Cg_P6M3 :
     (qd := fun n => Cg * R n)
     (fun _ => le_rfl) (fun _ => le_rfl) hwit hderivK hbcad hsel
 
-/-- consumer：`Cg := 8`（P6BND2 左移重跑的阈值）实例的常数层。 -/
-example : ∃ epsW : ℝ, 0 < epsW :=
-  false_of_selection_eventSlab_late_Cg_P6M3.{0}.imp fun _ h => h.1
-
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

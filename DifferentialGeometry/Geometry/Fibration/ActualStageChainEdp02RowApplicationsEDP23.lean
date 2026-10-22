@@ -1,33 +1,13 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdp02RowEDP23
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeBaseExactApplicationsEDP23
 
-/-!
-# Consumers of EDP02's row on the final closed family
-
-Blueprint `master207B.tex`, EDP02 (B:6748–6835); the row is `Gaf02ChainE.edp02_row_EDP23`
-(group G2 of lane S-EDP02-03). Each consumer states, as its conclusion, the row instantiated at
-the chain in question (`type_of% (Gaf02ChainE.edp02_row_EDP23 …)`; it elaborates to the full
-conjunction of the row — no named `Prop`).
-
-* `edp02_row_C14Z_EDP23`: for a chain on the `LocalChartPacketsC14` projection of a packet of the
-  FINAL family `LocalChartPacketsC14Z` (D71-3).
-* `eventually_edp02_row_rowsSourceZ_EDP23` (tail form): on every closed standing sequence, at the
-  strategy of `exists_closedChainEZRowsSource_RGC`, every register has, on a tail of members
-  (`∀ᶠ m in atTop`), a nonempty model on which, for every base point, the closed rows' source `S`
-  satisfies the whole row (`Δ ≥ 2` read off `Δ > 10⁶` of the register).
-* `exists_edp02_row_dihedralTiny_EDP23`: ALL premises hold at once on the dihedral final-family
-  fixture (`Δ = 1200`). KNOWN ACCEPTANCE GAP (D71-7 / D70-8): the fixture's circle, edge and slim
-  families are EMPTY, so `W₂ = ∅`, `B₂ = X₂ = ∅` and every clause of the row is vacuously true
-  there (the clause about the final fibre is an implication with a false premise).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry GC.Endpoint GC.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -39,8 +19,6 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-/-- **EDP02's row on the final closed family** (D71-3): for every packet of
-`LocalChartPacketsC14Z` and every enhanced chain on its `LocalChartPacketsC14` projection. -/
 theorem edp02_row_C14Z_EDP23 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -53,10 +31,6 @@ theorem edp02_row_C14Z_EDP23 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     (hΔ : 2 ≤ Δ) : type_of% (Ĉ.edp02_row_EDP23 hΔ) :=
   Ĉ.edp02_row_EDP23 hΔ
 
-/-- **EDP02's row at the closed rows' source of every register, on a tail** (final family C14Z):
-at the strategy of `exists_closedChainEZRowsSource_RGC`, every register has `ε_r, δ, Λ_z` such that
-for all large members `m` there is a nonempty model on which, for every base point `x₀`, the rows'
-source `S` with `S.chain.x₀ = x₀` satisfies the whole EDP02 row. -/
 theorem eventually_edp02_row_rowsSourceZ_EDP23 (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ x, 0 < x → 0 < A x) (Wseq : ℕ → CompactCarrier.{u})
     (gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier)
@@ -81,10 +55,6 @@ section Dihedral
 
 attribute [local instance] dihedralTinyMetricSpace_CHI
 
-/-- **All premises of EDP02's row hold at once** on the dihedral final-family fixture
-(`Δ = 1200`): a chain with (JA) exists there and the row holds for it. The fixture's circle, edge
-and slim families are EMPTY (stated), so the clauses are vacuous on it — the known acceptance gap
-(D71-7, D70-8). -/
 theorem exists_edp02_row_dihedralTiny_EDP23 (Kj : ℕ) :
     ∃ (Ξ Γ S eg c cw : Fin 3 → ℝ) (β₂ γc Lmax σs ζ : ℝ) (h : β₂ ≤ 1 / 4)
       (C : Gaf02ChainEJA

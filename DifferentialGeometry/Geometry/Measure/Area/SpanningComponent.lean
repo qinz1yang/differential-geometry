@@ -3,13 +3,6 @@ import DifferentialGeometry.Geometry.Metric.Restriction
 import DifferentialGeometry.Geometry.Measure.Area.OpenTarget
 import DifferentialGeometry.Geometry.Measure.Area.SpanningCompetitors
 
-
-
-
-
-
-
-
 noncomputable section
 
 open Set Bundle Manifold DifferentialGeometry ContinuousMap
@@ -33,8 +26,6 @@ theorem spanningDiskCompetitor_open_inclusion
   refine ⟨?_, L, fun z w => (riemannianEDistOf_le_restrictOpen g U (u z) (u w)).trans (hL z w)⟩
   ext θ
   exact congrArg Subtype.val (congrArg (fun f : freeLoop U => f θ) ht)
-
-
 
 theorem spanningDiskCompetitors_nonempty_of_compact
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {γ : freeLoop M} {L : ℝ≥0}

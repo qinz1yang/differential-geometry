@@ -1,22 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimArcsBCF
 import DifferentialGeometry.Topology.Manifold.OneManifold.GenericEndpointsInline
 
-/-!
-# BCF01 G1b without the named `Prop` `GenericEndpoints_BCF` (lane S-BCF134c, suffix `_BCF`)
-
-`BoundarySlimArcsBCF.lean` (G10) proves the arc decomposition of a chart-interval `K₃` through the
-named `Prop` `GraphAtlas1_BCF.GenericEndpoints_BCF` (`genericEndpoints_BCF`, then
-`exists_halfChart_of_cover_BCF`). This file gives the same two theorems from the inline form of the
-endpoint conditions (S-CLEAN G2, `exists_halfChart_of_cover_inline_SCL`), the two conditions being
-read off `ends_distinct` directly. The old module no longer has a consumer here.
-
-* `BoundarySlimChartIntervals_BIFc.endpoints_inline_BCF`: `ends_distinct` ⟹ the two inline
-  conditions;
-* `BoundarySlimChartIntervals_BIFc.exists_arcs_inline_BCF`: the arc decomposition of `Ki.K₃`
-  (finitely many smooth regular disjoint arcs, no loops — G0);
-* `exists_compactSlimChoiceV2_of_intervals_inline_BCF01`: G1b, strengthened to `Kc.K₃ = Ki.K₃`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -24,8 +8,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -55,8 +39,6 @@ namespace BoundarySlimChartIntervals_BIFc
 variable {Bs : BoundaryGaf02BasesV2 C} {ι : Type*} {At : GraphAtlas1_BCF ι (Bs.base 2)}
   (Ki : BoundarySlimChartIntervals_BIFc Bs At)
 
-/-- **The two endpoint conditions, inline**: the pairwise distinct endpoints of a chart-interval
-`K₃` (`ends_distinct`) give distinct ends of each interval and no shared end of two intervals. -/
 theorem endpoints_inline_BCF :
     (∀ r, At.param (Ki.chart r) (Ki.lo r) ≠ At.param (Ki.chart r) (Ki.hi r)) ∧
       ∀ r s, r ≠ s → ∀ p ∈ ({At.param (Ki.chart r) (Ki.lo r), At.param (Ki.chart r) (Ki.hi r)} :
@@ -79,9 +61,6 @@ theorem endpoints_inline_BCF :
     have := @hinj (r, x) (s, y) (hx.symm.trans hy)
     exact hrs (congrArg Prod.fst this)
 
-/-- **The arc decomposition of a chart-interval `K₃`** on the boundary route (inline endpoint
-conditions): finitely many smooth regular pairwise disjoint arcs in `B₃` whose union is exactly
-`Ki.K₃`; the shared kernel's loops are excluded by G0. -/
 theorem exists_arcs_inline_BCF (WF : BoundaryWholeFiberSpecV2 C Bs) :
     ∃ Dm : SmoothCompactOneDomain_BCF (Bs.base 2), Dm.carrier = Ki.K₃ ∧ Dm.l = 0 ∧
       (⋃ k, Dm.arc k '' Icc 0 1) = Ki.K₃ := by
@@ -110,9 +89,6 @@ theorem exists_arcs_inline_BCF (WF : BoundaryWholeFiberSpecV2 C Bs) :
 
 end BoundarySlimChartIntervals_BIFc
 
-/-- **G1b BCF01 (text v3), strengthened, without the named `Prop`**: a chart-interval `K₃` is the
-union of finitely many disjoint smooth arcs of a compact slim choice with the SAME `K₃`, hence the
-same slim piece. -/
 theorem exists_compactSlimChoiceV2_of_intervals_inline_BCF01 {Bs : BoundaryGaf02BasesV2 C}
     (WF : BoundaryWholeFiberSpecV2 C Bs) {ι : Type*} {At : GraphAtlas1_BCF ι (Bs.base 2)}
     (Ki : BoundarySlimChartIntervals_BIFc Bs At) :

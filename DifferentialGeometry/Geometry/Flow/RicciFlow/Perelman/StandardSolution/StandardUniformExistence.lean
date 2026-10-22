@@ -7,7 +7,7 @@ noncomputable section
 open Set Manifold DifferentialGeometry DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff ENNReal
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev E4 := EuclideanSpace ℝ (Fin 4)
 private abbrev S3 := Metric.sphere (0 : E4) 1
@@ -58,4 +58,4 @@ theorem uniformStandardLifetime_pos : 0 < uniformStandardLifetime :=
 theorem standard_solution_existence :
     Nonempty StandardSolution ∧ 0 < uniformStandardLifetime :=
   ⟨standard_solution_nonempty, uniformStandardLifetime_pos⟩
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

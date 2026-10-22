@@ -1,27 +1,18 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageLocalFacesHorizJN74
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageFaceModelOBDe
 
-/-!
-# Cusp-aware `local_faces` at a horizontal point
-
-Lane O-BD1 (by S-BD2e), G11c (suffix `_OBDe`). The cusp-aware copy of `localFaces_horizontal_JN74`
-(the closed kit's `[IsEmpty (Fin n)]` is dropped; the face model is `exists_faceModel_OBDe` and
-the removal property is stated for the neighbour faces, `hKR : neighbourSet F ∩ slimSet ⊆
-relInt_{M₁} slimSet`; the cover facts `cov` give the disjointness of zero domains and cusp cores).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
 
@@ -29,8 +20,6 @@ namespace StageCutRows74
 
 variable {A : SmoothStageGeometry74 W E} {D : StageCutChoice74 A} (R : StageCutRows74 A D)
 
-/-- **`local_faces` at a horizontal point: the fibre of `c` lies in a residual face and misses
-`M^edge`.** -/
 theorem localFaces_horizontal_OBDe (F : JunctionFaceFacts74 A D R)
     (cov : CutCoverFacts74 A D)
     (hKR : ∀ F : NeighbourFace A.zero A.cusp, neighbourSet F ∩ D.slimSet ⊆
@@ -88,7 +77,6 @@ theorem localFaces_horizontal_OBDe (F : JunctionFaceFacts74 A D R)
       (x : W.Carrier) ∈ interior P ∧ (x : W.Carrier) ∉ D.edgeSet := fun x hx => hVsub hx
   have hP : ∀ x : R.circle.domain, R.circle.proj x ∈ V → (x : W.Carrier) ∈ P := fun x hx =>
     interior_subset (hO x hx).1
-  -- descent of the face function
   have hf : ContMDiffOn W.model 𝓘(ℝ, ℝ) ∞ (R.slimPieces.residualFn Fl)
       (R.circle.tube (Vo : Set R.circle.Base)) := by
     refine (R.slimPieces.residualFn_contMDiffOn_JN74 Fl).mono ?_
@@ -100,7 +88,6 @@ theorem localFaces_horizontal_OBDe (F : JunctionFaceFacts74 A D R)
     hconstH x y (hP x hx).1 (hP y (by rw [hxy]; exact hx)).1 hxy
   obtain ⟨hb, hbsm, hbdesc⟩ := exists_descended_of_fibreConst_JN74 R.circle Vo
     (R.slimPieces.residualFn Fl) hf hconst
-  -- the sign model on the tube
   have hsign : ∀ x : R.circle.domain, R.circle.proj x ∈ V →
       ((x : W.Carrier) ∈ D.M₃ ↔ 0 ≤ R.slimPieces.residualFn Fl x) := by
     intro x hx
@@ -125,7 +112,6 @@ theorem localFaces_horizontal_OBDe (F : JunctionFaceFacts74 A D R)
       have hxb : R.circle.proj x = b := hx
       have hxV : R.circle.proj x ∈ V := by rw [hxb]; exact hbV
       exact (hsign x hxV).2 (by rw [hbdesc x hxV, hxb]; exact h0)
-  -- the value and the differential at the centre
   have hbc : hb c = 0 := by
     obtain ⟨x', hx'c, rfl⟩ := hx₀
     have hxb : R.circle.proj x' = c := hx'c
@@ -156,7 +142,6 @@ theorem localFaces_horizontal_OBDe (F : JunctionFaceFacts74 A D R)
     have hpV : R.circle.proj p ∈ V := by rw [hpb]; exact hcV
     have := key p hpV (hpx ▸ hx₀F)
     rwa [hpb] at this
-  -- the face clause
   have hface : {c'' | c'' ∈ Vo ∧ c'' ∈ R.circle.cbase ∧ (fun b => -hb b) c'' = 0} =
       {c'' | c'' ∈ Vo ∧ c'' ∈ R.circle.cbase ∧
         R.circle.fibre c'' ⊆ circleFaceSet R.slimPieces R.edge (.horizontal Fl)} := by
@@ -193,4 +178,4 @@ theorem localFaces_horizontal_OBDe (F : JunctionFaceFacts74 A D R)
 
 end StageCutRows74
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

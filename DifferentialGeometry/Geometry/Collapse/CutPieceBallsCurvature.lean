@@ -4,50 +4,11 @@ import DifferentialGeometry.Geometry.Curvature.Metric.DerivativeNormBridge
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.LocalPullback
 import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalCross
 
-/-!
-# Cut pieces: curvature and curvature scale below the boundary distance (A7 CPI, T4)
-
-Let `h` be the metric induced on the piece `W = D.component i` by `g`
-(`isInducedCutMetric g D i h`). On the interior `W°` of the piece the cut-piece map is an
-injective local isometry (T2), so every pointwise curvature quantity of `h` at an interior point
-equals the corresponding quantity of `g` at the image point:
-
-* `curvatureDerivativeNorm_cutPieceMap_of_mem_interior` / `curvatureDerivativeNorm_cutPieceMap_of_mem_ball`
-  (plan T4, on the ball `B_h(p, r)` with `r ≤ d_h(p, ∂W)`): `|∇^k Rm_h|(q) = |∇^k Rm_g|(Φ q)`;
-* `metricRm04StandardAt_cutPieceMap_of_mem_interior` and
-  `sectionalBoundedBelowAt_cutPieceMap_iff_of_mem_interior`: the curvature tensor and the
-  sectional lower bounds correspond.
-
-With T3 (balls below the boundary distance correspond), the admissible radii of the curvature
-scale agree below the boundary distance (`curvatureAdmissible_cutPieceMap_iff`), and since both
-admissible sets are downward closed,
-
-* `min_curvatureRadius_cutPieceMap` (plan T4):
-  `min (R_h p) (d_h(p, ∂W)) = min (R_g (Φ p)) (d_h(p, ∂W))`;
-* consequences: equal curvature scales as soon as one of them is below the boundary distance
-  (`curvatureRadius_cutPieceMap_eq_of_lt`, `…_of_lt'`), the same strict radius tests
-  (`ofReal_lt_curvatureRadius_cutPieceMap_iff`), equal ball volumes
-  (`ballVolume_cutPieceMap_of_le`), and the same volume-collapse test at the curvature scale
-  (`volumeCollapsedAtCurvatureScale_cutPieceMap_iff`).
-
-Proof of the pointwise identities. With `ι : W° → W` the open inclusion and
-`Φ° = cutPieceMap D i ∘ ι : W° → M` (both local diffeomorphisms, T2), the pulled-back metrics
-`ι^* h` and `Φ°^* g` on `W°` coincide (`localPullMetric_subtype_val_eq_cutPiece`, from the chain
-rule and `isInducedCutMetric`). The naturality of the curvature derivative norms
-(`CheegerGromovCompactness.curvDerivNorm_localPullMetric`,
-`Geometry/Curvature/CurvatureOperator/Derivatives/LocalPullback.lean:62`) and of the curvature
-tensor (`Curvature.metricRm04StandardAt_localPullMetric`,
-`Geometry/Curvature/Naturality/Pullback/LocalCross.lean:34`) along `ι` and along `Φ°` give the
-identities; lane A4's bridge `curvatureDerivativeNorm_eq_curvDerivNorm`
-(`Geometry/Curvature/Metric/DerivativeNormBridge.lean`) converts the norms. Boundary points of the
-piece are never used: no finite-order boundary-chart transport is needed.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Topology
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
 open Set
 open scoped Manifold ContDiff ENNReal Topology
@@ -56,15 +17,12 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 universe u
 
-/-! ## Downward closed admissible radii -/
-
 section Admissible
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {X : Type*} [TopologicalSpace X] [ChartedSpace H X] [IsManifold I ∞ X]
 
-/-- The radii admissible for the curvature scale are downward closed. -/
 theorem curvatureAdmissible_anti (g : SmoothRiemannianMetric I X) (p : X) {r s : ℝ}
     (hs : 0 < s) (hsr : s ≤ r)
     (hP : ∀ q ∈ riemannianBallOf g p r, SectionalBoundedBelowAt g q (-(r ^ 2)⁻¹)) :
@@ -73,8 +31,6 @@ theorem curvatureAdmissible_anti (g : SmoothRiemannianMetric I X) (p : X) {r s :
   refine (hP q (riemannianBallOf_mono g p hsr hq)).mono ?_
   exact neg_le_neg (inv_anti₀ (pow_pos hs 2) (pow_le_pow_left₀ hs.le hsr 2))
 
-/-- Truncated suprema over downward closed sets of radii that agree below `d` agree after
-truncation at `d` (one inequality). -/
 theorem min_iSup_ofReal_le_of_agree {P Q : ℝ → Prop} {d : ℝ≥0∞}
     (hP : ∀ r s : ℝ, 0 < s → s ≤ r → P r → P s)
     (hPQ : ∀ r : ℝ, 0 < r → ENNReal.ofReal r ≤ d → P r → Q r) :
@@ -99,13 +55,10 @@ theorem min_iSup_ofReal_le_of_agree {P Q : ℝ → Prop} {d : ℝ≥0∞}
 
 end Admissible
 
-/-! ## T4 for cut pieces -/
-
 section CutPiece
 
 variable {M : ConnectedClosedOrientedManifold.{u} 3}
 
-/-- The derivative of the cut-piece map on the interior is that of the cut-piece map. -/
 theorem mfderiv_cutPieceInteriorMap_apply (D : TorusDecomposition M) (i : Fin D.components.count)
     (z : (D.component i).interior) (v : TangentSpace (D.component i).model z) :
     mfderiv (D.component i).model (𝓡 3) (cutPieceInteriorMap D i) z v =
@@ -118,8 +71,6 @@ theorem mfderiv_cutPieceInteriorMap_apply (D : TorusDecomposition M) (i : Fin D.
   change mfderiv (D.component i).model (𝓡 3) (cutPieceMap D i ∘ Subtype.val) z v = _
   rw [mfderiv_comp_apply z hΦ hι, mfderiv_subtype_val_apply]
 
-/-- On the interior of the piece, the restriction of `h` and the pull-back of `g` by the
-cut-piece map are the same metric. -/
 theorem localPullMetric_subtype_val_eq_cutPiece (g : SmoothRiemannianMetric (𝓡 3) M.Carrier)
     (D : TorusDecomposition M) (i : Fin D.components.count)
     (h : SmoothRiemannianMetric (D.component i).model (D.component i).Carrier)
@@ -133,8 +84,6 @@ theorem localPullMetric_subtype_val_eq_cutPiece (g : SmoothRiemannianMetric (�
     mfderiv_cutPieceInteriorMap_apply, mfderiv_subtype_val_apply, mfderiv_subtype_val_apply]
   exact hind z.val v w
 
-/-- T4 (pointwise). At an interior point of the piece, the norms of the covariant derivatives of
-the curvature of `h` and of `g` at the image point agree. -/
 theorem curvatureDerivativeNorm_cutPieceMap_of_mem_interior
     (g : SmoothRiemannianMetric (𝓡 3) M.Carrier)
     (D : TorusDecomposition M) (i : Fin D.components.count)
@@ -151,8 +100,6 @@ theorem curvatureDerivativeNorm_cutPieceMap_of_mem_interior
   rw [localPullMetric_subtype_val_eq_cutPiece g D i h hind] at h1
   exact h1.symm.trans h2
 
-/-- T4 (plan statement). On the intrinsic ball of radius at most the boundary distance, the
-norms of the covariant derivatives of the curvature of `h` and of `g` agree. -/
 theorem curvatureDerivativeNorm_cutPieceMap_of_mem_ball (g : SmoothRiemannianMetric (𝓡 3) M.Carrier)
     (D : TorusDecomposition M) (i : Fin D.components.count)
     (h : SmoothRiemannianMetric (D.component i).model (D.component i).Carrier)
@@ -163,8 +110,6 @@ theorem curvatureDerivativeNorm_cutPieceMap_of_mem_ball (g : SmoothRiemannianMet
   curvatureDerivativeNorm_cutPieceMap_of_mem_interior g D i h hind k
     (riemannianBallOf_subset_interior (D.component i) h hd hq)
 
-/-- At an interior point of the piece the curvature tensor of `h` is the pull-back of that of
-`g` (stated at a point of the interior subtype). -/
 theorem metricRm04StandardAt_cutPieceMap_interior
     (g : SmoothRiemannianMetric (𝓡 3) M.Carrier)
     (D : TorusDecomposition M) (i : Fin D.components.count)
@@ -187,8 +132,6 @@ theorem metricRm04StandardAt_cutPieceMap_interior
   simp only [mfderiv_cutPieceInteriorMap_apply] at h2
   exact h1.symm.trans h2
 
-/-- At an interior point of the piece the curvature tensor of `h` is the pull-back of that of
-`g`. -/
 theorem metricRm04StandardAt_cutPieceMap_of_mem_interior
     (g : SmoothRiemannianMetric (𝓡 3) M.Carrier)
     (D : TorusDecomposition M) (i : Fin D.components.count)
@@ -203,8 +146,6 @@ theorem metricRm04StandardAt_cutPieceMap_of_mem_interior
         (mfderiv (D.component i).model (𝓡 3) (cutPieceMap D i) q T) :=
   metricRm04StandardAt_cutPieceMap_interior g D i h hind ⟨q, hq⟩ X Y Z T
 
-/-- At an interior point of the piece, `h` and `g` (at the image point) satisfy the same
-sectional lower bounds. -/
 theorem sectionalBoundedBelowAt_cutPieceMap_iff_of_mem_interior
     (g : SmoothRiemannianMetric (𝓡 3) M.Carrier) {D : TorusDecomposition M}
     {i : Fin D.components.count}
@@ -228,8 +169,6 @@ theorem sectionalBoundedBelowAt_cutPieceMap_iff_of_mem_interior
       metricRm04StandardAt_cutPieceMap_of_mem_interior g D i h hind hq]
     exact hs _ _
 
-/-- Below the boundary distance, a radius is admissible for the curvature scale of `h` at `p`
-iff it is admissible for that of `g` at the image point (any curvature level `κ`). -/
 theorem curvatureAdmissible_cutPieceMap_iff (g : SmoothRiemannianMetric (𝓡 3) M.Carrier)
     {D : TorusDecomposition M} {i : Fin D.components.count}
     (h : SmoothRiemannianMetric (D.component i).model (D.component i).Carrier)
@@ -241,8 +180,6 @@ theorem curvatureAdmissible_cutPieceMap_iff (g : SmoothRiemannianMetric (𝓡 3)
   exact forall₂_congr fun q hq => sectionalBoundedBelowAt_cutPieceMap_iff_of_mem_interior g h hind
     (riemannianBallOf_subset_interior (D.component i) h hd hq)
 
-/-- T4 (plan statement). Truncated at the boundary distance, the curvature scales of `h` at `p`
-and of `g` at the image point agree. -/
 theorem min_curvatureRadius_cutPieceMap (g : SmoothRiemannianMetric (𝓡 3) M.Carrier)
     (D : TorusDecomposition M) (i : Fin D.components.count)
     (h : SmoothRiemannianMetric (D.component i).model (D.component i).Carrier)
@@ -264,8 +201,6 @@ theorem min_curvatureRadius_cutPieceMap (g : SmoothRiemannianMetric (𝓡 3) M.C
       (fun _ _ hs hsr hP => curvatureAdmissible_anti g _ hs hsr hP)
       (fun _ _ hrd => (curvatureAdmissible_cutPieceMap_iff g h hind hrd).mpr)
 
-/-- If the curvature scale of `h` at `p` is below the boundary distance, it is the curvature
-scale of `g` at the image point. -/
 theorem curvatureRadius_cutPieceMap_eq_of_lt (g : SmoothRiemannianMetric (𝓡 3) M.Carrier)
     (D : TorusDecomposition M) (i : Fin D.components.count)
     (h : SmoothRiemannianMetric (D.component i).model (D.component i).Carrier)
@@ -281,8 +216,6 @@ theorem curvatureRadius_cutPieceMap_eq_of_lt (g : SmoothRiemannianMetric (𝓡 3
   · rw [min_eq_right hle] at hmin
     exact absurd hmin hlt.ne
 
-/-- If the curvature scale of `g` at the image of `p` is below the boundary distance of `p`, it
-is the curvature scale of `h` at `p`. -/
 theorem curvatureRadius_cutPieceMap_eq_of_lt' (g : SmoothRiemannianMetric (𝓡 3) M.Carrier)
     (D : TorusDecomposition M) (i : Fin D.components.count)
     (h : SmoothRiemannianMetric (D.component i).model (D.component i).Carrier)
@@ -297,8 +230,6 @@ theorem curvatureRadius_cutPieceMap_eq_of_lt' (g : SmoothRiemannianMetric (𝓡 
   · rw [min_eq_right hle] at hmin
     exact absurd hmin.symm hlt.ne
 
-/-- Strictly below the boundary distance, the strict radius tests against the two curvature
-scales agree. -/
 theorem ofReal_lt_curvatureRadius_cutPieceMap_iff (g : SmoothRiemannianMetric (𝓡 3) M.Carrier)
     {D : TorusDecomposition M} {i : Fin D.components.count}
     (h : SmoothRiemannianMetric (D.component i).model (D.component i).Carrier)
@@ -319,7 +250,6 @@ theorem ofReal_lt_curvatureRadius_cutPieceMap_iff (g : SmoothRiemannianMetric (�
       hmin.symm ▸ lt_min hr hd
     exact (lt_min_iff.mp h1).1
 
-/-- Below the boundary distance, the intrinsic and the ambient ball have the same volume. -/
 theorem ballVolume_cutPieceMap_of_le (g : SmoothRiemannianMetric (𝓡 3) M.Carrier)
     (D : TorusDecomposition M) (i : Fin D.components.count)
     (h : SmoothRiemannianMetric (D.component i).model (D.component i).Carrier)
@@ -328,8 +258,6 @@ theorem ballVolume_cutPieceMap_of_le (g : SmoothRiemannianMetric (𝓡 3) M.Carr
     ballVolume h p r = ballVolume g (cutPieceMap D i p) r :=
   riemannianVolumeMeasure_cutPieceMap_riemannianBallOf g D i h hind hd
 
-/-- If the curvature scale of `h` at `p` is below the boundary distance, the volume-collapse
-test at the curvature scale reads the same for `h` at `p` and for `g` at the image point. -/
 theorem volumeCollapsedAtCurvatureScale_cutPieceMap_iff
     (g : SmoothRiemannianMetric (𝓡 3) M.Carrier) {D : TorusDecomposition M}
     {i : Fin D.components.count}

@@ -2,12 +2,6 @@ import Mathlib.Analysis.Calculus.ContDiff.Convolution
 import Mathlib.MeasureTheory.Measure.Haar.Unique
 import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
 
-
-
-
-
-
-
 noncomputable section
 
 open MeasureTheory Set
@@ -16,8 +10,6 @@ open scoped Topology ContDiff Convolution
 namespace DifferentialGeometry.Analysis
 
 variable {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
-
-
 
 theorem contDiffOn_planeIntegral_of_compact_support {n : ℕ∞}
     {f : P → ℂ → ℝ} {S : Set P} {K : Set ℂ} (hS : IsOpen S) (hK : IsCompact K)

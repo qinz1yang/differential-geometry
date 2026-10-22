@@ -35,7 +35,6 @@ theorem integralRelativeHomology_generator_bijective_iff_of_isOpenEmbedding
   rw [← hcomp]
   exact (hlocal.of_comp_iff' (fun z : ℤ => z • a)).symm
 
-
 theorem compact_homology_family_local_generator_iff_of_isOpenEmbedding
     {X Y : Type u} [TopologicalSpace X] [TopologicalSpace Y] [T1Space Y]
     (n : ℕ) (f : C(X, Y)) (hf : _root_.Topology.IsOpenEmbedding f) (p : X)

@@ -459,7 +459,6 @@ theorem PrePolygon.exists_normalized_finite_compact_vertex_rounding
   · exact P.regular_frontier_of_finite_replacement hD'.isClosed U K H
       (fun i => (hU i).1) (fun i => (hU i).2.1) hK hKU hH hreg hlocal hout
 
-
 theorem PrePolygon.exists_finite_compact_vertex_rounding
     {m : ℕ} (P : PrePolygon m) (O : ZMod (m + 3) → Set Plane)
     (hO : ∀ i, IsOpen (O i)) (hiO : ∀ i, P.vertex i ∈ O i) :
@@ -4034,7 +4033,6 @@ open Set Metric
 open scoped ContDiff Manifold
 
 namespace Schoenflies
-
 
 theorem PrePolygon.exists_local_corner_replacement_isotopy_of_two_edge_free_triangle
     {m : ℕ} (P : PrePolygon m)

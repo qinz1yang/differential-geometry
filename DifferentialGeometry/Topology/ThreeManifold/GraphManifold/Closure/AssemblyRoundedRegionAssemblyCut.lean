@@ -1,37 +1,17 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyRoundedRegionAssemblyBoundaryApplications
 
-/-!
-# FC42 packet T4b, part 1: a regular cut from injective pieces
-
-`exists_regularCutData_of_pieceEmbeddings` assembles a `RegularCutData W E` (B3 input) from
-set-level data on finitely many INJECTIVE pieces:
-
-* the pieces cover `W`;
-* two-sided torus seams with pairwise disjoint collars, and for each seam side `b` a piece meeting
-  the collar exactly in the closed side-`b` half collar (B2-side gives the lift);
-* for each port a piece containing its collar target (B2 for ports gives the external lift);
-* the model boundary of each piece lies on the zero tori of the seams it is a side of and on the
-  ports it owns;
-* two different pieces meet only on seam zero tori; the ports are the whole boundary of `W` and
-  their collars avoid the seam collars.
-
-The index types are arbitrary finite types; the lifts are chosen after reindexing by `Fin`, so no
-transport of lifts along index equalities is needed.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-/-- **A regular cut from injective pieces.** -/
 theorem exists_regularCutData_of_pieceEmbeddings {W : CompactCarrier.{u}} [Nonempty W.Carrier]
     {n : ℕ} (E : BoundaryTori W n) {ι σ : Type*} [Finite ι] [Finite σ]
     (Q : ι → PieceEmbedding W) (hcov : ⋃ j, range (Q j).map = univ)
@@ -56,7 +36,7 @@ theorem exists_regularCutData_of_pieceEmbeddings {W : CompactCarrier.{u}} [Nonem
       (Torus × EuclideanHalfSpace 1) (Q (eι.symm (eι (side (eσ.symm c) b)))).Piece ∞,
       L.source = halfCollarSource ∧ (∀ t, (𝓡∂ 3).IsBoundaryPoint (L (t, halfZero))) ∧
       ∀ t s (hs : 0 ≤ s), s < 1 →
-        (Q (eι.symm (eι (side (eσ.symm c) b)))).map (L (t, halfPoint s hs)) =
+        (Q (eι.symm (eι (side (eσ.symm c) b)))).map (L (t, halfSpacePoint s hs)) =
           (S (eσ.symm c)).collar (t, if b then -s else s) := by
     intro c b
     obtain ⟨L, hsrc, -, hbdL, heq⟩ := exists_halfCollar_of_torusSeam_of_range (S (eσ.symm c))
@@ -142,4 +122,4 @@ theorem exists_regularCutData_of_pieceEmbeddings {W : CompactCarrier.{u}} [Nonem
       rw [Equiv.symm_apply_apply]
       exact ht.symm
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

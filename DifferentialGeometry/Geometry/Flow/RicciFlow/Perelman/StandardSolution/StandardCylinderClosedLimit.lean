@@ -10,12 +10,12 @@ noncomputable section
 
 open Set Filter Function Bundle Manifold DifferentialGeometry
 open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.RicciFlow
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Geometry.Metric DifferentialGeometry.PDE.RicciFlow.StandardCap
+open DifferentialGeometry.Geometry.Metric DifferentialGeometry.RicciFlow.StandardCap
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 private local instance : TopologicalSpace cylinderPointedReference.M := cylinderPointedReference.topology
@@ -131,4 +131,4 @@ theorem exists_standard_cylinder_closed_limit (τ : ℝ) (hτ : 0 < τ)
     exact ⟨hkg'.trans (bf.grow_subset (co.φ k)),
       fun t ht => hkc k ((le_max_left kc kg).trans hk) t ht⟩
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

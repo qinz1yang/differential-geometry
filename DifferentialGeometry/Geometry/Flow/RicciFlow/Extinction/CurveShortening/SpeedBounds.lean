@@ -10,7 +10,7 @@ noncomputable section
 open Bundle Manifold Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -74,7 +74,7 @@ theorem exists_inv_speed_sq_bounds (c : CurveMap M) (g : ℝ → SmoothRiemannia
 
 end CurveMap
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 end
 
@@ -85,7 +85,7 @@ section
 open Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -147,6 +147,6 @@ theorem exists_speed_bounds_of_curvature_le_Ico
 
 end CurveMap
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 end

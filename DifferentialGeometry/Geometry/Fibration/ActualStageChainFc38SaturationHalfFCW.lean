@@ -1,33 +1,14 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainFc38SaturationFCW
 
-/-!
-# FDC03: saturation of the remainder with ONE half of EDP05's relative-interior characterization
-
-Lane S-FC-WRAP2, group G6b (suffix `_FCW`; a strengthening of `fdc03_saturation_FCW` of group G6,
-which is left untouched). Blueprint `master207B.tex`, FDC03 (B:7285–7365): "for a point of
-`M^edge` the relative interior in (Last) is characterized by `T < 4Δ`" (EDP05's charts). Of the two
-inclusions of `int_{M₂} A = M₂ ∩ X₂°` only ONE needs the charts:
-
-* (free) `M₂ ∩ X₂° ⊆ int_{M₂} A`: `X₂°` is OPEN (`isOpen_edgeCandidate_FDC`) and `M₂ ∩ X₂° ⊆ A`;
-* (EDP05) `int_{M₂} A ⊆ X₂°`: a relative interior point of the edge piece has `T < 4Δ` (and a
-  witnessing index) — at `T = 4Δ` the edge piece is not a neighbourhood in `M₂` (the vertical
-  face; at a meeting with a horizontal face: the independence of `d(b ∘ f₂)` and `dT`).
-
-`Gaf02ChainEJA.fdc03_saturation_half_FCW`: for ZSP04's `K₃` and the actual pieces, from the
-explicit (hint') `int_{M₂} A ⊆ X₂°` and (hsat) EDP06's saturation of `M₂ ∩ X₁`:
-`M₃ = (π₁E)⁻¹(C₁) ∩ X₁`, `C₁ = π₁E(M₃) ⊆ B₁`.
--/
-
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
-open GC.Endpoint
+open DifferentialGeometry.Topology.ThreeManifold
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -51,8 +32,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
 
 namespace Gaf02ChainEJA
 
-/-- **FDC03's saturation of the remainder with the half-characterization** (see the module
-docstring). -/
 theorem fdc03_saturation_half_FCW {cadj : ℝ}
     {P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM}

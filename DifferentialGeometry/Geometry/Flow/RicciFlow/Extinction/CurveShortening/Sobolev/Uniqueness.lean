@@ -17,7 +17,6 @@ open private
 from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.InitialState
 
-
 open private
   coordinateMultiplication
   DifferentialGeometry.Analysis.Parabolic.coordinateMultiplication
@@ -51,34 +50,34 @@ open private
   circleFirstJet
   DifferentialGeometry.Analysis.Parabolic.circleFirstJet
   ambientSobolev
-  DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.SmoothImmersion.ambientSobolev
+  DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.ambientSobolev
   scalarH1ToContinuous_ambientSobolev
-  DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.SmoothImmersion.scalarH1ToContinuous_ambientSobolev
+  DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.scalarH1ToContinuous_ambientSobolev
   tensorHsCongrL_ccTensorToHs
-  DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.SmoothImmersion.tensorHsCongrL_ccTensorToHs
+  DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.tensorHsCongrL_ccTensorToHs
   ScalarVectorTimeCoefficients
-  DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.SmoothImmersion.ScalarVectorTimeCoefficients
+  DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.ScalarVectorTimeCoefficients
   ambientCoefficients
-  DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.SmoothImmersion.ambientCoefficients
+  DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.ambientCoefficients
   initial_diffusion_coefficients
-  DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.SmoothImmersion.initial_diffusion_coefficients
+  DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.initial_diffusion_coefficients
   ambientCoefficients_eval_of_eq_circleFirstJet
-  DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.SmoothImmersion.ambientCoefficients_eval_of_eq_circleFirstJet from
+  DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.ambientCoefficients_eval_of_eq_circleFirstJet from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.InitialState
 
 open private
   scalarVectorTimeCoefficients_rhs_continuousOn
-  DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.SmoothImmersion.scalarVectorTimeCoefficients_rhs_continuousOn from
+  DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.scalarVectorTimeCoefficients_rhs_continuousOn from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.SpatialRegularity
 
 open private
   fixedAmbientSobolev
-  DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.SmoothImmersion.fixedAmbientSobolev from
+  DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.fixedAmbientSobolev from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.ReferenceSolutions
 
 open private
   exists_continuousOn_fixedAmbientSobolev_curve_with_initial
-  DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.SmoothImmersion.exists_continuousOn_fixedAmbientSobolev_curve_with_initial from
+  DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.exists_continuousOn_fixedAmbientSobolev_curve_with_initial from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.CurveRepresentation
 
 section
@@ -87,7 +86,7 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.SmoothImmersion
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
 
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Parabolic
@@ -337,7 +336,7 @@ private theorem ambient_rhs_eval_of_curve_state :
   have h := ambient_rhs_eval_of_h3_state c₀ g ht₀ he hr hEU hleft β hG t ht W hJW x
   simpa only [hF, congrFun hF x] using h
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.SmoothImmersion
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
 
 end
 end
@@ -348,7 +347,7 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.SmoothImmersion
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
 
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Parabolic
@@ -457,7 +456,7 @@ private theorem ambient_rhs_eval_of_curve_state_projected_at :
           (WithLp.toLp 2 y) = y := rfl
   simpa only [hto, alpha, reaction] using hproj
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.SmoothImmersion
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
 
 end
 end
@@ -467,7 +466,7 @@ noncomputable section
 open MeasureTheory Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.SmoothImmersion
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
 
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Parabolic
@@ -517,8 +516,6 @@ private theorem hasDerivWithinAt_displacement_of_chart_rhs
   intro s hs
   rw [map_sub, map_sub, ContinuousMap.sub_apply, hWeval s hs]
   rfl
-
-
 
 omit [TopologicalSpace M] [T2Space M] in
 private theorem exists_strongPair_of_observed_curve
@@ -570,7 +567,7 @@ private theorem exists_strongPair_of_observed_curve
   refine ⟨u, field, force, ?_, hrep, hfield, hforce, hcons, hpde⟩
   simpa only [hzero, sub_self, map_zero] using htrace
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.SmoothImmersion
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
 
 end
 end
@@ -581,7 +578,7 @@ noncomputable section
 open MeasureTheory Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.SmoothImmersion
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
 
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Parabolic
@@ -697,7 +694,7 @@ private theorem exists_strongPair_of_parametric_curve
   exact exists_strongPair_of_observed_curve c e.map g₀ P L hT f₀ W V R
     hWcont hV hWzero hWeval hgeom hR
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.SmoothImmersion
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
 
 end
 end
@@ -1369,7 +1366,7 @@ noncomputable section
 open MeasureTheory Filter Set
 open scoped Manifold ContDiff NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.SmoothImmersion
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
 
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Parabolic
@@ -1551,7 +1548,7 @@ private theorem continuous_state_local_uniqueness_of_coefficients
       u₁ u₂ field₁ field₂ force₁ force₂ htrace₁ htrace₂
       hfield₁ hfield₂ hforce₁outer hforce₂outer hlink₁' hlink₂' hpde₁' hpde₂'
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.SmoothImmersion
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
 
 end
 end
@@ -1562,7 +1559,7 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.SmoothImmersion
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
 
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Sobolev
@@ -1601,7 +1598,7 @@ private theorem curve_eq_on_of_displacement_eq
   rw [heval₁ t ht z, heval₂ t ht z] at hw
   exact PiLp.ext fun i => congrFun hw i
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.SmoothImmersion
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
 
 end
 end
@@ -1612,7 +1609,7 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.CurveMap
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -1643,8 +1640,7 @@ private theorem parametric_equation_mono
   rw [hc0, add_zero] at hv
   exact hv.trans (heq x t (hsub ht))
 
-
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.CurveMap
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
 
 end
 end
@@ -1655,7 +1651,7 @@ noncomputable section
 open MeasureTheory Filter Set
 open scoped Manifold ContDiff NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.SmoothImmersion
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
 
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Parabolic
@@ -1759,7 +1755,7 @@ private theorem local_uniqueness_of_parametric_curve_and_observed_pair
     (hrep₁.mono hδsub) (hrep₂.mono hδsub)
     (fun t ht => hW₁eval t (hδsub ht)) (fun t ht => hW₂eval t (hδsub ht)) huEq
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.SmoothImmersion
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
 end
 end
 
@@ -1769,7 +1765,7 @@ noncomputable section
 open MeasureTheory Filter Set
 open scoped Manifold ContDiff NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.SmoothImmersion
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
 
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Parabolic
@@ -1841,7 +1837,7 @@ private theorem local_uniqueness_of_small_parametric_curves
   exact hnext hT hTC hT1 hc₂ hi₂ hinit₂ heq₂ hsmall₂ W₁ hW₁ hW₁0 hW₁eval
     u₁ field₁ force₁ htrace₁ hrep₁ hfield₁ hforce₁ hlink₁ hpde₁
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.SmoothImmersion
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
 end
 end
 
@@ -1851,7 +1847,7 @@ noncomputable section
 open MeasureTheory Filter Set
 open scoped Manifold ContDiff NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.SmoothImmersion
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
 
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Parabolic
@@ -1941,7 +1937,7 @@ private theorem exists_initial_interval_eq_of_parametric_curves_of_retraction
     (CurveMap.parametric_equation_mono g hc₂ heq₂ hS hST) hsmall₁ hsmall₂
   exact ⟨δ, hδ, hδS.trans hST, heqδ⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.SmoothImmersion
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
 end
 
 end

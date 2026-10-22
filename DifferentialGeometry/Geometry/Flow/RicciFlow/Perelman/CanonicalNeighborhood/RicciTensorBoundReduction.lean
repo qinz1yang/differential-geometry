@@ -10,10 +10,10 @@ set_option autoImplicit false
 noncomputable section
 open scoped Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Tensor0SBundle
 open scoped _root_.DifferentialGeometry.Manifold ContDiff ENNReal
 
@@ -188,7 +188,7 @@ theorem terminalDerivativeBoundProducer_of_uniformScalarBoundProducer_and_ricciN
     (terminalRicciTensorBoundShell_of_scalarUpperBoundShell_and_ricciNonnegativeShell
       (terminalWindowScalarUpperBoundShell_of_uniformScalarBoundProducer hscl) hric)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 namespace DifferentialGeometry.Geometry.Curvature
 
@@ -225,7 +225,7 @@ theorem pairwise_nonneg_iff_two_smallest_sum_nonneg {a b c : ℝ} (hab : a ≤ b
 
 end DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open DifferentialGeometry.Geometry.Curvature
 open CanonicalNeighborhood
@@ -267,4 +267,4 @@ theorem pointedFlowSeq_ricciAt_nonnegative_of_kLim
       0 ≤ (X.term i).S.ricciAt t x (vec2 v v) :=
   fun i => KLim.ricciAt_nonnegative (X.term i) (hK i)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

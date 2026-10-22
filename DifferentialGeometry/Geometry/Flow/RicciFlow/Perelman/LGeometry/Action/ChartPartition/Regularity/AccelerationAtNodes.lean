@@ -8,7 +8,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle Filter Set
 open scoped ContDiff Manifold Topology
@@ -210,7 +210,7 @@ theorem lRegularizedAction_minimizer_acceleration_eq_at_partition_nodes
   exact hphaseE.trans (by
     rw [hcurve.self_of_nhds, hvelEq.self_of_nhds])
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end
 section
@@ -219,7 +219,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle Filter Set
 open scoped ContDiff Manifold Topology
@@ -429,7 +429,7 @@ theorem lRegularizedAction_minimizer_acceleration_eq_at_partition_nodes_of_spati
   exact hphaseE.trans (by
     rw [hcurve.self_of_nhds, hvelEq.self_of_nhds])
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end
 

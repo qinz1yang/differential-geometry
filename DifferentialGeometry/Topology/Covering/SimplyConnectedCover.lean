@@ -46,7 +46,6 @@ noncomputable def homeomorphOfSimplyConnected [ConnectedSpace X]
       continuous_toFun := hf.continuous
       continuous_invFun := g.continuous }
 
-
 @[simp] theorem homeomorphOfSimplyConnected_apply [ConnectedSpace X]
     (hf : IsCoveringMap f) (x : X) :
     hf.homeomorphOfSimplyConnected x = f x := rfl

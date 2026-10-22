@@ -1,10 +1,5 @@
 import DifferentialGeometry.Topology.Maps.CompactFullPreimage
 
-/-! GAF07 (master207B, B:6049): the point-set parts of the proper whole circle/slim bundles.
-The restriction of a global continuous map on a compact carrier to the FULL preimage of a base
-set is proper (X63's CompactFullPreimage) and onto when every base point has a preimage; WHOLE
-fibres agree under an injective later factorization and under an injective base coordinate. -/
-
 set_option autoImplicit false
 open Set Function
 
@@ -19,8 +14,6 @@ theorem isProperMap_and_surjective_restrictPreimage_of_compact {M H : Type*}
   obtain ⟨x, rfl⟩ := hA hy
   exact ⟨⟨x, hy⟩, rfl⟩
 
-/-- Whole stage fibre = whole final fibre: `g = Θ ∘ f` wherever `f` lands in `V`, `Θ` is injective
-on `V`, and every final preimage of `Θ y` has stage image in `V` (GAF06 + CGP08). -/
 theorem preimage_singleton_eq_of_injOn_factor {M Y Z : Type*} (f : M → Y) (g : M → Z)
     (Θ : Y → Z) (V : Set Y) (hinj : InjOn Θ V) (hfac : ∀ p, f p ∈ V → g p = Θ (f p))
     {y : Y} (hy : y ∈ V) (hloc : ∀ p, g p = Θ y → f p ∈ V) :
@@ -29,9 +22,6 @@ theorem preimage_singleton_eq_of_injOn_factor {M Y Z : Type*} (f : M → Y) (g :
     (fun hp => hinj (hloc p hp) hy ((hfac p (hloc p hp)).symm.trans hp))
     (fun hp => hp ▸ hfac p (hp ▸ hy))
 
-/-- Whole final fibre = level set of the coordinate family on the original chart: every preimage
-of `w` lies in `Y`, `g` maps `Y` into the marked patch `V`, and the coordinate `κ` is injective on
-`V` (GAF05). -/
 theorem preimage_singleton_eq_inter_coordinate {M Z A : Type*} (g : M → Z) (κ : Z → A)
     (Y : Set M) (V : Set Z) (hinj : InjOn κ V) {w : Z} (hw : w ∈ V)
     (hYV : ∀ p ∈ Y, g p ∈ V) (hloc : ∀ p, g p = w → p ∈ Y) :

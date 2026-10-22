@@ -3,11 +3,6 @@ import DifferentialGeometry.Geometry.Metric.CurveEnergy
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorAtlasMetric
 import DifferentialGeometry.Geometry.Metric.Comparison.CurveLength
 
-/-!
-Actual original endpoint distance and unit speed imply minimum against every native competitor.
-True-interior inclusion preserves the competitors' lengths; no native minimum is assumed.
--/
-
 set_option autoImplicit false
 
 noncomputable section

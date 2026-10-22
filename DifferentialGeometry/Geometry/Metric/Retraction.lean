@@ -188,7 +188,6 @@ theorem retractionMetric_inner_map
   change g.inner p v w + (euclideanMetric (E := F)).inner 0 0 0 = g.inner p v w
   rw [map_zero, add_zero]
 
-
 theorem retractionMetric_inner_comp
     {E' H' N : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
     [TopologicalSpace H'] {J : ModelWithCorners ℝ E' H'}

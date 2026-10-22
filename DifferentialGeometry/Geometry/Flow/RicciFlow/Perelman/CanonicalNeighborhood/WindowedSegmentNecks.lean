@@ -9,11 +9,11 @@ noncomputable section
 open Bundle Filter Set
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -180,7 +180,6 @@ theorem WindowedModelWitness.almost_isometric_inverse_segment
     W.buffered_ball (by change riemannianEDistOf _ _ _ ≤ _; rw [riemannianEDistOf_self]; exact bot_le)
   exact (congrArg (fun z => W.embedding.symm z)
     (hcenter.trans W.base_map.symm)).trans (W.embedding.left_inv' hbaseSource)
-
 
 theorem exists_windowed_strongNeck_near_minimizing_segment (kappa B : ℝ)
     (hB : 0 ≤ B)
@@ -383,5 +382,5 @@ theorem exists_eventually_windowed_strongNeck_near_scalar_blowup_endpoint (kappa
   · simpa only [sub_zero, Function.comp_def] using hlefti.le
   · exact hrighti.le
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 end

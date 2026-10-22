@@ -7,6 +7,7 @@ import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.Exp
 import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.MetricComparison
 import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.Product
 import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Calculus.CovariantDerivative
+
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false

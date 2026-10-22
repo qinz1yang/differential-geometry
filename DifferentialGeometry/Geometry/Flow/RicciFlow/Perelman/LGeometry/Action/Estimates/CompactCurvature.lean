@@ -8,7 +8,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle Set
 open scoped Manifold ContDiff Topology
@@ -146,4 +146,4 @@ theorem lRicci_bound
   rw [hv]
   simpa only [G, A, quad02] using hbound t ht x v
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

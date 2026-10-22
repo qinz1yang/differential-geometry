@@ -10,17 +10,17 @@ import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothInSpace.Covaria
 import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothDependence.GlobalClosedManifold
 import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.VariationalEquation.FlatPairing
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.GaugeRecovery.BasepointMotion
+
 open DifferentialGeometry.Geometry.Curvature
 
-
 open DifferentialGeometry.Geometry.Connection
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle
 open scoped Manifold ContDiff NNReal ENNReal Topology BigOperators
 open DifferentialGeometry.Analysis.ODE
-open DifferentialGeometry.PDE.DeTurck
-open DifferentialGeometry.PDE.RicciFlow.Pullback
+open DifferentialGeometry.RicciFlow.DeTurck
+open DifferentialGeometry.RicciFlow.Pullback
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
 
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
@@ -252,7 +252,7 @@ theorem evalFormTwoVar_diag_hasDerivWithinAt_deTurckRicciRHS_chainRule
   let _ := hΦ_orbit; let _ := hΦ
   have h_push_moving := h_geom t ht x v w
   obtain ⟨Q', hQ'⟩ := h_joint t ht x v w
-  exact DifferentialGeometry.PDE.RicciFlow.Pullback.deTurck_pullback_h_total_eval
+  exact DifferentialGeometry.RicciFlow.Pullback.deTurck_pullback_h_total_eval
     (I := I) g_bg g_DT T hDT_deriv Φ_fam t ⟨ht.1.le, ht.2⟩ x v w h_push_moving hQ'
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

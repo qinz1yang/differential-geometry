@@ -8,10 +8,10 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u v
 
@@ -45,7 +45,6 @@ private theorem SpatialNeck.exists_signed_germ_of_segment
   refine ⟨ν, hν, ?_, ?_⟩
   · simpa only [hTsymm] using hsign
   · simpa only [hTvalue] using hgerm
-
 
 theorem exists_spatial_neck_half_collar_cover_tolerance :
     ∃ eta : ℝ, 0 < eta ∧
@@ -147,5 +146,4 @@ theorem exists_spatial_neck_half_collar_cover_tolerance :
   refine ⟨z, ⟨hpos, ?_⟩, by simpa only [γ, mul_one] using hzγ⟩
   rcases hν with rfl | rfl <;> linarith [hz.2.1, hz.2.2]
 
-
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

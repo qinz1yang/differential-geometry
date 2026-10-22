@@ -7,7 +7,7 @@ noncomputable section
 open Bundle Manifold Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -160,4 +160,4 @@ theorem threeBall_isInteriorPoint_zero : (𝓡∂ 3).IsInteriorPoint (0 : ThreeB
   rw [hy1, norm_zero] at hy2
   exact absurd hy2.symm (by norm_num)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -5,7 +5,6 @@ import Mathlib.MeasureTheory.Function.LpSpace.Complete
 import Mathlib.MeasureTheory.Function.StronglyMeasurable.Lemmas
 import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
 
-
 noncomputable section
 
 open Bundle Manifold Set MeasureTheory Filter Function

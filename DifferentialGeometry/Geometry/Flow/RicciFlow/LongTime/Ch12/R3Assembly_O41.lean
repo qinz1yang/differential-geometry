@@ -6,30 +6,17 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HlimEvent_O33
 
 set_option autoImplicit false
 
-/-! # CH12-O41: R3 assembly (G1d) and the THINd discharge at the hone-fin' call site (G1e).
-
-* `old_thin_O41` (G1e): THINd of [FROZEN v3] CH12-S72 NEWESC-fin for an old family carrying the hfam
-  conjuncts, for every `Rold ≥ R0` (pointwise).  Proof: contrapositive of `hpi07_thick_transfer_O27`
-  (w' := min wstar w0_i): an old point of B(1/α_i t) outside B(1/w') is w'-thin, hence wstar-thin; the
-  annulus B(Rold) \ B(Rold - 1) lies there once `R0 i = 1/w' + 1` and `α_i t < 1/Rold i`.
-* `exists_disjoint_family_of_steps_O41` (G1d): the R3 conclusion ([FROZEN v2] CH12-O33 G1) from the
-  per-instance hone-fin' (v3 text, a := 1), `hDold` (HDd for old families with the hfam conjuncts), and
-  the two frozen step inputs `hstep` (G1b DISJ step) and `hvolw` (G1c volume witness), via
-  `hpi05_select_O21` with `Y := Σ H, Σ start, (ℝ → ℝ) × Opens × map`.
-* `hfam_O41`: `hfam_O33 … hR3 (cover_event_O33 F K)` with `hR3 := exists_disjoint_family_of_steps_O41`. -/
-
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology Set MeasureTheory
-open Manifold GC.LongTime DifferentialGeometry.CheegerGromovCompactness Function
+open DifferentialGeometry.RicciFlow.Surgery.Topology Set MeasureTheory
+open Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.CheegerGromovCompactness Function
 open scoped Manifold ContDiff ENNReal
 universe u
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-/-- G1e: THINd ([FROZEN v3] CH12-S72) for an old family with the hfam conjuncts, for all `Rold ≥ R0`. -/
 theorem old_thin_O41 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (K : ℕ)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ)
     (hHG03 : ∀ H : FiniteVolumeHyperbolicModel.{u}, Nonempty (HyperbolicTruncation H))
     (wstar : ℝ) (hw : 0 < wstar)
     (count : ℕ) (model : Fin count → FiniteVolumeHyperbolicModel.{u})
@@ -92,9 +79,8 @@ theorem old_thin_O41 {P : OrientedThreeStage.{u}} {g : P.Metric}
   have hle2 : (w' i)⁻¹ ≤ Rold i - 1 := by linarith [hRi i]
   exact hq.2 (riemannianBallOf_mono _ _ hle2 hmem)
 
-/-- G1d: R3 from hone-fin' (v3, a := 1), HDd for old families, and the frozen steps G1b / G1c. -/
 theorem exists_disjoint_family_of_steps_O41 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (K : ℕ)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ)
     {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
     (hneg : EventuallyNegativeScalar_S13 F)
@@ -536,10 +522,8 @@ theorem exists_disjoint_family_of_steps_O41 {P : OrientedThreeStage.{u}} {g : P.
     fun i => (hg.1 i).2.2.2.2.2.2.1, fun i => (hg.1 i).2.2.2.2.2.2.2.1, fun i => (hg.1 i).2.2.2.2.2.2.2.2.1,
     disj n fam hg, hDn⟩
 
-/-- `hfam_O41`: the `hfam` binder of `exists_bufferedCores_v2_O21` (= conclusion of `hfam_O33`) from the R3 inputs
-of `exists_disjoint_family_of_steps_O41` (with `hextract` under `∀ hneg`) and `cover_event_O33`. -/
 theorem hfam_O41 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (K : ℕ)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ)
     {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
     (hHG03 : ∀ H : FiniteVolumeHyperbolicModel.{u}, Nonempty (HyperbolicTruncation H))
@@ -856,4 +840,4 @@ theorem hfam_O41 {P : OrientedThreeStage.{u}} {g : P.Metric}
   hfam_O33 F K hHG03 (fun hneg => exists_disjoint_family_of_steps_O41 F K Hp hdec hneg hHG03 hone hDold
     (hextract hneg) hstep hvolw) (cover_event_O33 F K)
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

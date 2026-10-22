@@ -6,12 +6,12 @@ set_option autoImplicit false
 noncomputable section
 open scoped Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped _root_.Manifold ContDiff ENNReal
 
 universe u
@@ -91,7 +91,6 @@ theorem curvatureEscapeRealization_of_boundedAtDistance
   obtain ⟨e, he, hb⟩ := h
   exact ⟨e, he, fun eps hp hle X hf => absurd (hb eps hp hle X) hf⟩
 
-
 theorem FiniteControlledRadius.eventually_escape_window
     {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     {X : NormalizedSequence.{u} eps kappa sigma Phi}
@@ -115,7 +114,6 @@ theorem FiniteControlledRadius.exists_source_index_after
       |metricDistance ((X.term i).S.base.metric 0) (X.term i).basepoint (h.points i) - h.radius| < eta ∧
         C < (X.term i).S.scalar 0 (h.points i) := by
   exact Filter.eventually_atTop.mp (h.eventually_escape_window heta)
-
 
 theorem FiniteControlledRadius.exists_strictMono_source_escape
     {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
@@ -147,5 +145,4 @@ theorem FiniteControlledRadius.exists_strictMono_source_escape
       exact le_max_left _ _
   exact hN k (I k) hI
 
-
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

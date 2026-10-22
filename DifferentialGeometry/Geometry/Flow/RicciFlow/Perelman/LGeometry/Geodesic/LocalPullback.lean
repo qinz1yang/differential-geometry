@@ -8,7 +8,7 @@ open Set Filter
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff _root_.Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 variable {E F H G M N : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -43,12 +43,12 @@ theorem lRegularizedCurve_eqOn_comp_of_localPullMetric
   refine ⟨fun r hr => ⟨f ∘ α, K, hK, hconn, hzero, hr, hmap⟩, ?_⟩
   exact lRegularizedCurve_eqOn Q hQ T hK hconn hzero hmap
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end
 
 noncomputable section
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 open Set Filter
 open DifferentialGeometry.Geometry.Curvature
 open scoped _root_.Manifold ContDiff _root_.Topology
@@ -89,4 +89,4 @@ theorem lRegularizedGeodesicFamily_eqOn_of_localPullMetric
     (hα a ha) (hpos a ha) hphase
   exact heq ⟨hr, hr⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

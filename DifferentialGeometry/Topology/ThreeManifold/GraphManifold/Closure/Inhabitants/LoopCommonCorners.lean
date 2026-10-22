@@ -1,18 +1,11 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopCapGeometry
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopHandleRegular
-
-/-!
-Common zeros of the actual global ball and nonempty handle functions are the true rim centers.
-The original handle incidence and actual first-circle section exclude remote intersections.
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopCapGeometry
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopHandleRegular
 
 set_option autoImplicit false
 noncomputable section
-open Set Metric Manifold DifferentialGeometry DifferentialGeometry.Topology GC.GraphManifold
+open Set Metric Manifold DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 private local instance commonCornerRank2 :
     Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 2)) = 2) := ⟨by simp⟩
@@ -173,4 +166,4 @@ theorem loopHandleBall_common_center (z : loopCircleBase)
   rw [loopCircleSection_projection, loopRegionRim_projection b 1 (0, 0) hzero] at hproj
   exact ⟨b, hproj⟩
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

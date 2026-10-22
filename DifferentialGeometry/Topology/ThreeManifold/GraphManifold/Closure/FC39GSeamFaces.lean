@@ -1,45 +1,18 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GSeamFacesSeams
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GSeamFacesDisjoint
 
-/-!
-# FC39 GROUP G, target `stub_exists_seams_faces` (lane FC39-G-SF): the joint seam–face layers
-
-The frozen target `T:289–299` (`docs/geometrization/chapter14/evidence/fc39-p0/Targets.lean.txt`),
-proved as a general theorem on the contract (external review 56, D56-1; dispositions D58-6: the
-safe neighbourhoods `N = safe.shared` are GIVEN first, seams and faces are built JOINTLY from them).
-Step G9 of the lane sheet (`build-logs/resume/sheet-FC39-G-SF.md`):
-
-* ONE index set drives both layers: the face catalogue `Catalogue_GSF V` (every actual model
-  boundary face of every vertex, `FC39GSeamFacesBase.lean`), finite with sphere / torus face models
-  (`FC39GSeamFacesBoundary.lean`); the sphere (torus) seams are indexed by the sphere- (torus-)
-  shaped shared faces, and the two sides of the seam `c` ARE the catalogue entries
-  `sEntry_GSF c b` / `tEntry_GSF c b`; the kind of an entry is read off this identification
-  (`kindOf_GSF`);
-* `seamLayer_GSF` — the seams of `FC39GSeamFacesSeams.lean` inside the given `N σ`, sides the slim
-  owner (`false`, positive collar side) and the neighbour (`true`, negative side), every torus side a
-  vertex;
-* `faceLayer_GSF` — the catalogue, exhausting every vertex boundary, faces disjoint except the two
-  sides of one seam (`catImage_disjoint_GSF`, `FC39GSeamFacesDisjoint.lean`), external faces the
-  boundary tori, seam faces the zero slices of the collars;
-* `seamFacesLink_GSF` — the joint link with the side parametrizations of
-  `FC39GSeamFacesParams.lean` (each side map is the zero slice of the collar);
-* `exists_seams_faces_GSF` — **the frozen statement**, strengthened: the circle restriction link
-  `clink` is not read (the circle region only enters the type of `SeamLayer`; every torus side is a
-  vertex), so it is dropped; the verbatim form is the `example` at the end.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
 
@@ -49,13 +22,9 @@ variable (Rw : FC39RowsV2 W E) (V : VertexLayer W) (vlink : VertexModelLink Rw V
   (O : PortLayer W E V) (olink : PortModelLink Rw vlink O)
   (N : Rw.SharedFace → TopologicalSpace.Opens W.Carrier) (hN : SharedSafe Rw N)
 
-/-! ## Seams -/
-
-/-- The seam of a sphere-shaped shared face. -/
 def sSeam_GSF (τ : Rw.SphereShared_GSF) : SphereSeam W :=
   Classical.choose (Rw.exists_sphereSeam_GSF N hN τ.1 τ.2)
 
-/-- Its zero section. -/
 def sParam_GSF (τ : Rw.SphereShared_GSF) : ClosureSphere.{u} → W.Carrier :=
   Classical.choose (Classical.choose_spec (Rw.exists_sphereSeam_GSF N hN τ.1 τ.2))
 
@@ -70,11 +39,9 @@ theorem sSeam_spec_GSF (τ : Rw.SphereShared_GSF) :
       closure (sSeam_GSF Rw N hN τ).collar.target ⊆ (N τ.1 : Set W.Carrier) :=
   Classical.choose_spec (Classical.choose_spec (Rw.exists_sphereSeam_GSF N hN τ.1 τ.2))
 
-/-- The seam of a torus-shaped shared face. -/
 def tSeam_GSF (τ : Rw.TorusShared_GSF) : TorusSeam W :=
   Classical.choose (Rw.exists_torusSeam_GSF N hN τ.1 τ.2)
 
-/-- Its zero section. -/
 def tParam_GSF (τ : Rw.TorusShared_GSF) : Torus → W.Carrier :=
   Classical.choose (Classical.choose_spec (Rw.exists_torusSeam_GSF N hN τ.1 τ.2))
 
@@ -97,7 +64,6 @@ theorem torusSide_ne_GSF (c d : Fin Rw.torusCount_GSF) (hcd : c ≠ d) :
     (Rw.torusEquiv_GSF c).1 ≠ (Rw.torusEquiv_GSF d).1 := fun h =>
   hcd ((Rw.torusEquiv_GSF).injective (Subtype.ext h))
 
-/-- **The seam layer.** -/
 def seamLayer_GSF (circ : CircleRegion W) : SeamLayer W V circ where
   torusSeamCount := Rw.torusCount_GSF
   torusSeam c := tSeam_GSF Rw N hN (Rw.torusEquiv_GSF c)
@@ -132,9 +98,6 @@ def seamLayer_GSF (circ : CircleRegion W) : SeamLayer W V circ where
       ((subset_closure.trans (sSeam_spec_GSF Rw N hN _).2.2.2.2.2).trans subset_closure)
       ((subset_closure.trans (tSeam_spec_GSF Rw N hN _).2.2.2.2.2).trans subset_closure)
 
-/-! ## Faces -/
-
-/-- **The face layer.** -/
 def faceLayer_GSF (circ : CircleRegion W) :
     FaceLayer W E V (seamLayer_GSF Rw V vlink N hN circ) O where
   faceCount := Nat.card (Catalogue_GSF V)
@@ -196,8 +159,6 @@ def faceLayer_GSF (circ : CircleRegion W) :
       rfl,
     (kindOf_sphereSeam_iff_GSF (Rw := Rw) (V := V) (vlink := vlink) (O := O) (olink := olink)).2 (Equiv.apply_symm_apply _ _)⟩
 
-/-! ## Side parametrizations and the joint link -/
-
 theorem exists_sSideParam_GSF (c : Fin Rw.sphereCount_GSF) (b : Bool) :
     ∃ ψ : ClosureSphere.{u} →
         (V.vertex (sideVertex_GSF Rw V vlink (Rw.sphereEquiv_GSF c).1 b)).piece.Piece,
@@ -221,7 +182,6 @@ theorem exists_tSideParam_GSF (c : Fin Rw.torusCount_GSF) (b : Bool) :
     (hs.2.2.1 ▸ Rw.sharedSet_subset_interior_GSF _)
   exact ⟨ψ, h1, h2, fun t => (h3 t).trans (hs.2.1 t).symm⟩
 
-/-- **The joint seam–face link.** -/
 def seamFacesLink_GSF (circ : CircleRegion W) :
     SeamFacesLink Rw V vlink O (seamLayer_GSF Rw V vlink N hN circ)
       (faceLayer_GSF Rw V vlink O olink N hN circ) N where
@@ -278,9 +238,6 @@ def seamFacesLink_GSF (circ : CircleRegion W) :
 
 end Assembly
 
-/-- **GROUP G, `stub_exists_seams_faces` (frozen statement `T:289–299`), strengthened**: the
-circle restriction link is not read (dropped). Seams and faces are built jointly from the given
-safe neighbourhoods `N`. -/
 theorem exists_seams_faces_GSF (Rw : FC39RowsV2 W E)
     (V : VertexLayer W) (vlink : VertexModelLink Rw V)
     (circ : CircleRegion W)
@@ -293,16 +250,4 @@ theorem exists_seams_faces_GSF (Rw : FC39RowsV2 W E)
   ⟨seamLayer_GSF Rw V vlink N hN circ, faceLayer_GSF Rw V vlink O olink N hN circ,
     ⟨seamFacesLink_GSF Rw V vlink O olink N hN circ⟩⟩
 
-/-- The frozen statement `stub_exists_seams_faces` verbatim (with the unused `clink`). -/
-example (Rw : FC39RowsV2 W E)
-    (V : VertexLayer W) (vlink : VertexModelLink Rw V)
-    (circ : CircleRegion W) (_clink : CircleRestrictionLink Rw.circle circ)
-    (O : PortLayer W E V) (olink : PortModelLink Rw vlink O)
-    (N : Rw.SharedFace → TopologicalSpace.Opens W.Carrier)
-    (hN : SharedSafe Rw N) :
-    ∃ S : SeamLayer W V circ,
-    ∃ F : FaceLayer W E V S O,
-      Nonempty (SeamFacesLink Rw V vlink O S F N) :=
-  exists_seams_faces_GSF Rw V vlink circ O olink N hN
-
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

@@ -7,7 +7,7 @@ noncomputable section
 
 open Set Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 private theorem bicollar_noncentral_mem_compl
     {A M : Type*} (φ : A × ℝ → M) (hφ : Function.Injective φ)
@@ -241,4 +241,4 @@ theorem bicollar_slice_complement_components_of_homotopic_disjoint
   · intro y z hz
     simpa only [ψ, sub_add_cancel] using hpos y (z - c) (sub_pos.mpr hz)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

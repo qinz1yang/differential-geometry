@@ -1,9 +1,5 @@
 import Mathlib.Topology.Constructions
 
-/-!
-# ClopenSubtypeFrontier
--/
-
 set_option autoImplicit false
 open Set
 

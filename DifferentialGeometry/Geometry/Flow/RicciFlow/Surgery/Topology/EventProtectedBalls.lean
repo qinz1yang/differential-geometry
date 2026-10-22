@@ -12,7 +12,7 @@ open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Riemannian
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.MetricCutCapEvent
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.MetricCutCapEvent
 
 universe u
 
@@ -178,7 +178,7 @@ theorem volume_ball_lower_bound_of_regularCrossing
   rw [E.riemannianVolumeMeasure_ball_eq_of_regularCrossing p q hcross hr hrR hcpt hprotected]
   exact hvolume
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.MetricCutCapEvent
+end DifferentialGeometry.RicciFlow.Surgery.Topology.MetricCutCapEvent
 
 end
 
@@ -221,10 +221,9 @@ private theorem inner_symm_of_partialDiffeomorph_inner
   rw [hd v, hd w] at hh
   exact (congrArg (fun z : N => h.inner z v w) hright).symm.trans hh.symm
 
-
 end DifferentialGeometry.PartialDiffeomorph
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.MetricCutCapEvent
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.MetricCutCapEvent
 
 universe u
 
@@ -259,7 +258,6 @@ private theorem output_regularCrossing_ball_subset_target
     exact hxG
   have heq : F x = y := E.regularCrossing_right_unique (hFcross x hxs) hx
   exact heq ▸ F.map_source hxs
-
 
 private theorem volume_ball_eq_of_output_regularCrossing_buffer
     (p : E.incoming.terminalRegularOpen) (q : Q.Carrier)
@@ -302,7 +300,6 @@ private theorem volume_ball_eq_of_output_regularCrossing_buffer
   · intro y hy
     exact htarget (hy.le.trans (ENNReal.ofReal_le_ofReal hrR.le))
 
-
 theorem riemannianVolumeMeasure_ball_eq_of_regularCrossing_of_output_buffer
     (p : E.incoming.terminalRegularOpen) (q : Q.Carrier)
     (hcross : E.RegularCrossing p.val q) {R r : ℝ} (hr : 0 < r) (hrR : r < R)
@@ -327,7 +324,6 @@ theorem volume_ball_lower_bound_of_regularCrossing_of_output_buffer
   rw [E.riemannianVolumeMeasure_ball_eq_of_regularCrossing_of_output_buffer p q hcross hr hrR hprotected]
   exact hvolume
 
-
 theorem exists_terminal_ball_volume_eq_of_output_buffer
     (q : Q.Carrier) {R : ℝ}
     (hprotected : riemannianClosedBallOf E.outputMetric q R ⊆ interior (range E.oldOutput)) :
@@ -345,8 +341,6 @@ theorem exists_terminal_ball_volume_eq_of_output_buffer
   refine ⟨p, hp, ?_⟩
   intro r hr hrR
   exact E.riemannianVolumeMeasure_ball_eq_of_regularCrossing_of_output_buffer p q hp hr hrR hprotected
-
-
 
 theorem isCompact_terminal_closedBall_of_regularCrossing_of_output_buffer
     (p : E.incoming.terminalRegularOpen) (q : Q.Carrier)
@@ -394,4 +388,4 @@ theorem exists_terminal_ball_compact_volume_eq_of_output_buffer
   exact ⟨p, hp, (fun r hr hrR =>
     E.isCompact_terminal_closedBall_of_regularCrossing_of_output_buffer p q hp hr hrR hprotected), hvolume⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.MetricCutCapEvent
+end DifferentialGeometry.RicciFlow.Surgery.Topology.MetricCutCapEvent

@@ -2,22 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleFaceSatu
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeParentAssembly
 import DifferentialGeometry.Topology.Manifold.BoundaryExtrema
 
-/-!
-# G6c, pure vertical configuration: the local description along one whole fibre (O-G6C, G2e)
-
-At a point `y` of the actual circle base whose whole fibre lies in the vertical face `V_e` and in
-no horizontal face, the datum `hloc` holds with `φ = 4Δ − τ`, `τ = heightCoord / scaleMarker` on
-the ambient base space (`τ ∘ f₁ = T`):
-
-* `not_isBoundaryPoint_of_mem_source_G6C` (sources lie in `{D > 5}`);
-* `BoundaryGaf02ChainE.mvfderiv_heightRatio_ne_zero_G6C`: `dT ≠ 0` on `U₂^amb ∩ {T = 4Δ}`
-  (`rank d(f₂, T) = 2`, `rank df₂ = 1`);
-* `circleHeight_G6C`, `contDiffOn_circleHeight_G6C`, `BoundaryGaf02ChainE.circleHeight_comp_G6C`;
-* **`BoundaryGaf02ChainE.verticalOnly_localData_G6C`** (`R_c = {T ≥ 4Δ}` near the fibre: below the
-  rim a point lies in `int_{M₂} P_e`; on the rim `T` is not locally maximal since `dT ≠ 0` at an
-  interior point).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -25,8 +9,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -53,7 +37,6 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
 
-/-- **Points of the sources are interior points of `W`** (`D > 5` on the sources). -/
 theorem not_isBoundaryPoint_of_mem_source_G6C {Kj : ℕ} {Ξ Sg eg c cw : Fin 3 → ℝ}
     {bcut bder κ : ℝ} {Φ : BoundaryInteriorSlots_BIF S} {D : BoundaryAugmentedData S Φ}
     {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ} {Bs : BoundaryGaf02BasesV2 C}
@@ -66,7 +49,6 @@ theorem not_isBoundaryPoint_of_mem_source_G6C {Kj : ℕ} {Ξ Sg eg c cw : Fin 3 
   rw [riemannianEDistOf_self] at hle
   exact ENNReal.not_lt_zero (h5.trans_le hle)
 
-/-- `rank (A, 0) = rank A`. -/
 theorem finrank_range_prod_zero_G6C {V F : Type*} [TopologicalSpace V] [AddCommGroup V]
     [Module ℝ V] [NormedAddCommGroup F] [NormedSpace ℝ F] (A : V →L[ℝ] F) :
     Module.finrank ℝ (LinearMap.range ((A.prod (0 : V →L[ℝ] ℝ) : V →L[ℝ] F × ℝ) :
@@ -79,11 +61,9 @@ theorem finrank_range_prod_zero_G6C {V F : Type*} [TopologicalSpace V] [AddCommG
     (LinearMap.range (A : V →ₗ[ℝ] F))).finrank_eq.symm
 
 variable (S) in
-/-- The descended height ratio `τ = heightCoord / scaleMarker` on the ambient base space. -/
 def circleHeight_G6C (x : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)) : ℝ :=
   S.heightCoord_BIF x / S.scaleMarker_BIF x
 
-/-- `τ` is smooth where the scale marker does not vanish. -/
 theorem contDiffOn_circleHeight_G6C :
     ContDiffOn ℝ ∞ (circleHeight_G6C S) {x | S.scaleMarker_BIF x ≠ 0} :=
   (((EuclideanSpace.proj (0 : Fin 2)).comp
@@ -95,13 +75,11 @@ namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-/-- Through `f₁ = E`, `τ ∘ f₁ = T`. -/
 theorem circleHeight_comp_G6C (p : W.Carrier) :
     circleHeight_G6C S (C.toChain.stageMap 0 p) = C.toChain.heightRatio p := by
   rw [C.toChain.stageMap_zero_eq_E_OF1]
   rfl
 
-/-- **`dT ≠ 0` on the rim of the edge parent** (`rank d(f₂, T) = 2` and `rank df₂ = 1`). -/
 theorem mvfderiv_heightRatio_ne_zero_G6C {Bs : BoundaryGaf02BasesV2 C.toChain} {p : W.Carrier}
     (hp : p ∈ Bs.edgeParent) (hT : C.toChain.heightRatio p = 4 * Δ) :
     mvfderiv W.model C.toChain.heightRatio p ≠ 0 := by
@@ -130,7 +108,6 @@ theorem mvfderiv_heightRatio_ne_zero_G6C {Bs : BoundaryGaf02BasesV2 C.toChain} {
   have := h2.symm.trans (hc.trans ((finrank_range_prod_zero_G6C _).trans h1))
   norm_num at this
 
-/-- **The local description in the pure vertical configuration.** -/
 theorem verticalOnly_localData_G6C {Bs : BoundaryGaf02BasesV2 C.toChain}
     (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) {Kc : BoundaryCompactSlimChoiceV2 Bs}
     (er : BoundaryRelativeEdgeRestrictionV2 Kc)

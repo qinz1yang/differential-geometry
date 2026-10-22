@@ -9,10 +9,10 @@ set_option autoImplicit false
 noncomputable section
 open Set Function Bundle Manifold TopologicalSpace DifferentialGeometry
 open DifferentialGeometry.Geometry DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Geometry.Neck DifferentialGeometry.PDE.RicciFlow.StandardCap
+open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Geometry.Neck DifferentialGeometry.RicciFlow.StandardCap
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev C := Metric.sphere (0 : E3) 1 × ℝ
@@ -149,7 +149,7 @@ private theorem cylinderReferenceInitialMap_mfderiv (O : E3 ≃ₗᵢ[ℝ] E3) (
 theorem cylinderReferenceInitialMap_metric_inner (O : E3 ≃ₗᵢ[ℝ] E3) (a L : ℝ)
     (hfit : transitionEnd + L ≤ a) (q : Q)
     (hq : q ∈ cylinderReferenceOpenCylinder L) (v w : TangentSpace (𝓡 3) q) :
-    DifferentialGeometry.PDE.RicciFlow.StandardCap.metric.inner (cylinderReferenceInitialMap O a L hfit q)
+    DifferentialGeometry.RicciFlow.StandardCap.metric.inner (cylinderReferenceInitialMap O a L hfit q)
       (mfderiv (𝓡 3) (𝓡 3) (cylinderReferenceInitialMap O a L hfit) q v)
       (mfderiv (𝓡 3) (𝓡 3) (cylinderReferenceInitialMap O a L hfit) q w) =
         cylinderReferenceMetric.inner q v w := by
@@ -167,7 +167,7 @@ theorem cylinderReferenceInitialMap_metric_inner (O : E3 ≃ₗᵢ[ℝ] E3) (a L
         (mfderiv IC (𝓡 3) (initialPolarDiffeomorph O a) p dw : E3)) :=
     Prod.ext (cylinderReferenceInitialMap_apply O a L hfit q) (Prod.ext hv hw)
   have hs := congrArg (fun z : E3 × E3 × E3 =>
-    DifferentialGeometry.PDE.RicciFlow.StandardCap.metric.inner z.1 z.2.1 z.2.2) htup
+    DifferentialGeometry.RicciFlow.StandardCap.metric.inner z.1 z.2.1 z.2.2) htup
   have hi := initialPolarDiffeomorph_metric_inner O a p
     (by dsimp only [p]; linarith [hq.1]) dv dw
   exact hs.trans (hi.trans (cylinderReferenceMetric_inner q v w).symm)
@@ -179,7 +179,7 @@ theorem cylinderReferenceInitialMap_pullback (O : E3 ≃ₗᵢ[ℝ] E3) (a L : �
     let hU : (U : Set Q) ⊆ Ψ.source :=
       (cylinderReferenceInitialMap_source O a L hfit).symm.subset
     let V : Opens E3 := ⟨Ψ '' (U : Set Q), image_opens_isOpen Ψ hU⟩
-    Diffeomorph.pullbackMetric (DifferentialGeometry.PDE.RicciFlow.StandardCap.metric.restrictOpen V)
+    Diffeomorph.pullbackMetric (DifferentialGeometry.RicciFlow.StandardCap.metric.restrictOpen V)
       (PartialDiffeomorph.toOpensDiffeo Ψ hU) = cylinderReferenceMetric.restrictOpen U := by
   let Ψ := cylinderReferenceInitialMap O a L hfit
   let U : Opens Q := cylinderReferenceOpenCylinder L
@@ -187,7 +187,7 @@ theorem cylinderReferenceInitialMap_pullback (O : E3 ≃ₗᵢ[ℝ] E3) (a L : �
     (cylinderReferenceInitialMap_source O a L hfit).symm.subset
   let V : Opens E3 := ⟨Ψ '' (U : Set Q), image_opens_isOpen Ψ hU⟩
   let e : U ≃ₘ⟮𝓡 3, 𝓡 3⟯ V := PartialDiffeomorph.toOpensDiffeo Ψ hU
-  have h : Diffeomorph.pullbackMetric (DifferentialGeometry.PDE.RicciFlow.StandardCap.metric.restrictOpen V)
+  have h : Diffeomorph.pullbackMetric (DifferentialGeometry.RicciFlow.StandardCap.metric.restrictOpen V)
       e = cylinderReferenceMetric.restrictOpen U := by
     apply SmoothRiemannianMetric.ext_inner
     intro q v w
@@ -198,10 +198,10 @@ theorem cylinderReferenceInitialMap_pullback (O : E3 ≃ₗᵢ[ℝ] E3) (a L : �
         mfderiv (𝓡 3) (𝓡 3) Ψ q.val w :=
       PartialDiffeomorph.mfderiv_toOpensDiffeo Ψ hU q w
     have hs := congrArg₂ (fun u z : E3 =>
-      DifferentialGeometry.PDE.RicciFlow.StandardCap.metric.inner (Ψ q.val) u z) hv hw
+      DifferentialGeometry.RicciFlow.StandardCap.metric.inner (Ψ q.val) u z) hv hw
     have hi := cylinderReferenceInitialMap_metric_inner O a L hfit q.val q.property v w
     have hp := Diffeomorph.pullbackMetric_inner
-      (DifferentialGeometry.PDE.RicciFlow.StandardCap.metric.restrictOpen V) e q v w
+      (DifferentialGeometry.RicciFlow.StandardCap.metric.restrictOpen V) e q v w
     exact hp.trans (hs.trans hi)
   exact h
 
@@ -215,7 +215,7 @@ theorem cylinderReferenceInitialMap_image (O : E3 ≃ₗᵢ[ℝ] E3) (a L : ℝ)
 
 theorem cylinderReferenceInitialMap_pointed_of_distance (x : E3) (L : ℝ) (hL : 0 < L)
     (hx : transitionEnd + L ≤
-      (riemannianEDistOf DifferentialGeometry.PDE.RicciFlow.StandardCap.metric 0 x).toReal) :
+      (riemannianEDistOf DifferentialGeometry.RicciFlow.StandardCap.metric 0 x).toReal) :
     ∃ hfit : transitionEnd + L ≤ ‖x‖,
       cylinderPointedReference.basepoint ∈
         (cylinderReferenceInitialMap (pointedInitialRotation x) ‖x‖ L hfit).source ∧
@@ -233,6 +233,6 @@ theorem cylinderReferenceInitialMap_pointed_of_distance (x : E3) (L : ℝ) (hL :
     rw [cylinderReferenceCopy.equiv.symm_apply_apply]
     exact pointedInitialRotation_center x
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end

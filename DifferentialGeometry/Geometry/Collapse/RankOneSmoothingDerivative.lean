@@ -2,14 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.LocalizedDistanc
 import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.CalibratedCoray
 import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Smoothness
 
-/-!
-# First-order control of localized distance smoothing
-
-A smooth upper support of the distance and the global Lipschitz bound on the
-smoothing error give differential control along both signs of a unit geodesic.
-No differentiability of the distance at a cut point is required.
--/
-
 set_option autoImplicit false
 
 noncomputable section

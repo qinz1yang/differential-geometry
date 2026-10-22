@@ -1,62 +1,15 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveAbsorb
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPants
 
-/-!
-# The merge move M1 of the (S⁺) normalization
-
-Lane N1, for `MoveMerge` of `Seifert/Normalize.lean`: a solid torus `V = seamPiece j b` on a
-seam `j` whose host `H = hostPiece j b` has kind `k ≥ 2`, at filling distance `1`.
-
-Tier 1 (slopes and model). The host coordinates of the meridian of `V` form a section slope
-`(1, q)` exactly when the distance is `1` (`Merge.exists_eq_sectionSlope`,
-`IsMergeSeam.exists_mergeSlope_eq`). The fibre shear `fibreShear m = !![1, 0; m, 1]` fixes the
-fibre, moves `(1, q)` to `(1, q + m)` and is the matrix of the fibre-preserving torus twist
-`fibreTwist m (u, v) = (u, u ^ m v)`; the host fibre is a longitude of `V`
-(`IsMergeSeam.delta_solidFibreSlope`). The model is K06c at `p = 1`, `a = 0`
-(`sectionFilling q`): `mergeModel q` is an elementary presentation (pants and solid torus) with
-a merge seam, its filled carrier is the product of the filled base with the circle
-(`filledSet_sectionFilling`: the cone point does not depend on the fibre), and the pants enters
-this product by `(ζ, λ) ↦ (ζ, unitOf (ζ - 3/2) ^ q λ)` (`modelProduct_coneLift`). So the
-remaining ports keep their tori and fibres, but their sections change by fibre twists of total
-degree `q` (the relative Euler number): the port data are unchanged only up to reparametrizing
-the ports, which is why tier 3 retwists.
-
-Tier 2 (surgery). If the host has no self-seam (`HostSelfSeamFree`), `j` is the only seam
-inside `seamPair j` (`IsMergeSeam.eq_of_internal`), and P2a's `contract` along it, with the side
-conditions of `Seifert/MoveAbsorb.lean`, is `mergeContraction`: one seam fewer
-(`mergeContraction_pairing_count`), one piece fewer, the seams other than `j` with the same
-charts and matchings (`mergeSeamEquiv`, `mergeContraction_seam`, `mergeContraction_matching`),
-and a merged piece `mergeLast` owning `k - 1` sides (`mergeContraction_card_ownedSide_last`).
-
-Tier 3. `TorusPresentation.retwist σL σR` reparametrizes the seam sides by torus
-diffeomorphisms: parameters and collars are precomposed, matchings conjugated, seam charts
-precomposed on the left side, and the boundary reversal is transported by
-`Merge.reverses_twist`. A `TwistedProductPiece` is a `ProductFibredPiece` up to such a
-reparametrization of its ports and becomes one after retwisting (`toProduct`). The product
-pieces off the merged piece survive the contraction (`ProductFibredPiece.contractTransport`,
-through `contractPieceDiffeomorph` and `contractOwnedSideEquiv`) and the retwist
-(`retwistOther`). So a twisted product structure over `Pₖ₋₁` on the merged piece gives an
-elementary presentation with one seam fewer (`exists_of_twistedProductPiece`). If the host has
-a self-seam, `V ∪ H` meets no crossing seam, so it is the whole closed carrier: two pieces,
-`k = 3` and two seams (`components_count_of_selfSeam`, `complexity_of_selfSeam`).
-
-Two local lemmas are left as `sorry`. `exists_twistedProductPiece_merge`: filling `Pₖ × S¹`
-along a section slope gives a product over `Pₖ₋₁` keeping the other collars up to torus
-reparametrization; its proof uses that torus diffeomorphisms are isotopic to linear ones (the
-input `TorusMappingClassLinear` of K08) and collar uniqueness. `exists_complexity_one_of_selfSeam`:
-the two-piece self-seam configuration is a torus bundle, an annulus piece glued to itself.
-`moveMerge` derives `MoveMerge` from them.
--/
-
 set_option autoImplicit false
 
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace Merge
 
@@ -529,7 +482,7 @@ def retwist : TorusPresentation W where
     have h := T.seam_positive k (σL k t) s hs hs1
     change T.seam k (σL k t, s) = T.reconstruction (T.pairing.quotientMap
       (T.pairing.rightCollar k (σR k ((σR k).symm (T.pairing.matching k (σL k t))),
-        halfPoint s hs)))
+        halfSpacePoint s hs)))
     rw [Diffeomorph.apply_symm_apply]
     exact h
   seam_negative k t s hs hs1 := T.seam_negative k (σL k t) s hs hs1
@@ -1111,4 +1064,4 @@ variable {Q : ConnectedClosedOrientedManifold.{u} 3}
 
 end ElementaryPresentation
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

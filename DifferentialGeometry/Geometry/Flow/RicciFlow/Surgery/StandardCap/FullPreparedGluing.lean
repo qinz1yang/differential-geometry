@@ -7,7 +7,7 @@ noncomputable section
 open Set Function TopologicalSpace Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Metric DifferentialGeometry.Topology.ThreeManifold.Surgery DifferentialGeometry.Topology.Manifold.Attachment
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.StandardCap
 private abbrev FullGE3 := EuclideanSpace ℝ (Fin 3)
 private abbrev FullGIC := (𝓡 2).prod 𝓘(ℝ)
 private local instance {B : ℝ} {hB : 0 < B} : ChartedSpace FullGE3 (InsertionQuotient hB) :=
@@ -99,4 +99,4 @@ theorem finiteFullPreparedMetric_original_inner (p : coreInteriorDomain f)
     (fun b => (c * precision b.1)⁻¹) (fun b => (preparedFullCapWidth_bounds c (precision b.1) hc (hδ b.1)).1)
     x₀ order d₀ hOriginal hrec d hmap hside w
     (fun b => (preparedFullCapWidth_bounds c (precision b.val.1) hc (hδ b.val.1)).2.le) (fun _ => le_rfl) p hp v z
-end DifferentialGeometry.PDE.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.StandardCap

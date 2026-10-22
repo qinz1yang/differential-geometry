@@ -12,10 +12,10 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Tensor0SBundle
 open KappaSolutions
 
@@ -68,7 +68,6 @@ theorem exists_windowedModelWitness_normalized_mixedCurvatureNorm_bound
     (mixedCurvatureTensor F p q 0 x) hcomp (windowedShiConstant K) (fun j _ => hjet j)
   exact hb.trans (le_add_of_nonneg_left zero_le_one)
 
-
 theorem exists_windowedModelWitness_mixedCurvatureNorm_bound
     (K : ℝ) (hK : 0 ≤ K) (p q : ℕ) :
     ∃ C : ℝ, 0 < C ∧
@@ -100,7 +99,7 @@ theorem exists_windowedModelWitness_mixedCurvatureNorm_bound
   rw [← mul_assoc, hcancel, one_mul] at hmul
   simpa only [mul_comm] using hmul
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 end
 
@@ -109,10 +108,10 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Tensor0SBundle
 open KappaSolutions
 
@@ -213,7 +212,7 @@ theorem exists_windowedModelWitness_mixedCurvatureNorm_bound_on_inner_ball
   rw [← mul_assoc, hcancel, one_mul] at hmul
   simpa only [mul_comm] using hmul
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 end
 
@@ -222,10 +221,10 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open KappaSolutions
 
 universe u
@@ -267,7 +266,7 @@ theorem exists_windowedModelWitness_mixedCurvatureNorm_bound_on_terminal_ball
   have hyinner := (W.terminal_ball_isCompact_subset_inner_ball hS heps hK hregular hmodel).2 hynorm
   exact hbound hS W heps hregular ht hmodel y hyinner
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 end
 
@@ -276,10 +275,10 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open KappaSolutions
 
 universe u
@@ -351,6 +350,6 @@ theorem exists_windowedModelWitness_scalar_weighted_mixedCurvatureNorm_bound
   exact scalar_weighted_bound_of_normalized_scalar_lower_bound C (S.scalar t x)
     (S.scalar t y) (mixedCurvatureNorm S p q t y) w hC.le W.scalar_pos hs hw hb
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 end

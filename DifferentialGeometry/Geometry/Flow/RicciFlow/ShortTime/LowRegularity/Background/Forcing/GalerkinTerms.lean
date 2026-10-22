@@ -5,7 +5,7 @@ noncomputable section
 open Bundle Manifold MeasureTheory Set
 open scoped Manifold Topology ContDiff ENNReal NNReal InnerProductSpace
 
-namespace DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq)
 
@@ -306,6 +306,6 @@ theorem galerkinForceTermBackground (g₀ g_bg : SmoothRiemannianMetric I M)
   · rw [ite_eq_left hi, ite_eq_left hi, hval, TensorHs.add_coeff]
   · rw [ite_eq_right hi, ite_eq_right hi]
 
-end DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 end

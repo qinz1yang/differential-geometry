@@ -86,7 +86,6 @@ theorem exists_local_homeomorph_pow_of_analytic
   intro z hz
   exact hUp z ((OpenPartialHomeomorph.restr_source' e U hU.1) ▸ hz).2
 
-
 theorem exists_local_homeomorph_pow_of_analytic_deriv_eq_zero
     {f : ℂ → ℂ} {p : ℂ} (hf : AnalyticAt ℂ f p)
     (hnon : ¬ ∀ᶠ z in 𝓝 p, f z = f p) (hcrit : deriv f p = 0) :

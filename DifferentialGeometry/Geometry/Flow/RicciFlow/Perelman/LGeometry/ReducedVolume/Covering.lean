@@ -8,7 +8,7 @@ noncomputable section
 open Set Filter MeasureTheory
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Integral.Measure
@@ -74,4 +74,4 @@ theorem exists_redVolume_covering_lower_bound_of_compact
   rw [← ENNReal.ofReal_mul (Real.exp_nonneg _)]
   exact ENNReal.ofReal_le_ofReal (hpoint y)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

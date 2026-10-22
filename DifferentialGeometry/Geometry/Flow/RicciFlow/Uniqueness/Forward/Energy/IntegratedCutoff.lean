@@ -6,7 +6,7 @@ import DifferentialGeometry.Geometry.Metric.TensorInner.Estimates.CovariantSlotN
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Analysis DifferentialGeometry.Analysis.ODE
@@ -205,4 +205,4 @@ theorem forward_uniqueness_energy_sub_le_integral_of_uniform_bounds
   · filter_upwards [ae_restrict_mem measurableSet_Icc] with t ht
     exact hrto t (hsubinterval ht)
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

@@ -3,29 +3,19 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6MovingGoodCo
 
 set_option autoImplicit false
 
-/-!
-# CX-SPINE G7：移动种子球 Good 直接喂单 slab 首次接触
-
-退出预算 B，小球半径 ℓ，Good 供给半径 ρ≥B+2ℓ。
-将 Good 中的真实时间导数与 witness 梯度投到 incoming flow，三角不等式
-支付所有 2ℓ 球的供给域，再调用 G6 实际首次接触消费者。
-保持单 slab 与终端相对曲率界假设；没有用全窗 footprint 作前提。
--/
-
 noncomputable section
 
 open Set DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- 移动种子球内的完整 Good 供给实际推出单 slab 短窗不出界。 -/
 theorem ObservedHistory.seed_firstExit_of_moving_good_CXSP (H : ObservedHistory.{u})
     {Tn aSeed : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ Tn)
     {pT : (H.stageAt Tn).Carrier} {r : ℝ}
-    (hsmall : GC.LongTime.hasSmallParabolicCurvature H Tn pT r)
+    (hsmall : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature H Tn pT r)
     (hclock : (aSeed : ℝ) = (Tn : ℝ) - r ^ 2)
     (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage Tn)
       (H.activeStage_mono haT) pT)
@@ -79,4 +69,4 @@ theorem ObservedHistory.seed_firstExit_of_moving_good_CXSP (H : ObservedHistory.
       (riemannianEDistOf_triangle _ _ x z).trans_lt ((ENNReal.add_lt_add hd hz).trans_le hsum)
     simpa only [Real.coe_toNNReal _ hC2] using (hcontrols u hu z hball hR).2 ξ
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

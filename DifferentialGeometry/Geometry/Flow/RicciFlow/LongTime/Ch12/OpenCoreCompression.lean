@@ -7,10 +7,10 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Filter Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.Topology.Manifold DifferentialGeometry.Geometry.Hyperbolic GC.Endpoint
+  DifferentialGeometry.Topology.Manifold DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -37,7 +37,6 @@ theorem compressPair_local_CX1 :
   (Diffeomorph.refl torusModel Torus ∞).isLocalDiffeomorph.prodMap
     (compressHeight_local_CX1 E.radius_pos)
 
-/-- Compress one whole end into its negative collar and fix the complement. -/
 def endCompression_CX1 (x : H.Carrier) : H.Carrier :=
   open Classical in
   if x ∈ E.chart.target then E.chart (compressPair_CX1 E (E.chart.symm x)) else x
@@ -138,4 +137,4 @@ theorem cusp_range_subset_chart_CX1 : range (T.cuspMap i) ⊆ E.chart.target := 
     exact max_eq_left q.2.property
   exact he ▸ E.chart.map_source hs
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

@@ -5,10 +5,10 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedVo
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.IsAncientKappaSolution
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.IsAncientKappaSolution
 
 open Filter Set
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions (intrinsicReducedVolume)
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions (intrinsicReducedVolume)
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Tensor0SBundle
@@ -45,9 +45,9 @@ theorem reducedVolume_antitone_of_regular_base
   have hslab : Icc (T - tau₂) T ⊆ D.regular := by
     intro t ht
     simpa only [hF.regular_eq, mem_Iio] using ht.2.trans_lt hTneg
-  exact DifferentialGeometry.PDE.RicciFlow.Perelman.redVolume_anti_of_rm
+  exact DifferentialGeometry.RicciFlow.Perelman.redVolume_anti_of_rm
     (I := I) (D := D) F.S F.isSolution T hcomplete p
     (fun sigma _ hreg => ⟨K, fun t ht x => hK t (D.regular_subset (hreg ht)) x⟩)
     h₁ h₁₂ hslab
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.IsAncientKappaSolution
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.IsAncientKappaSolution

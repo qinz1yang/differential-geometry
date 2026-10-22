@@ -1,6 +1,4 @@
 import Mathlib.Topology.Order.Compact
-
-
 import Mathlib.Topology.Sequences
 import Mathlib.Topology.UniformSpace.Real
 import Lean.Elab.Tactic.Omega

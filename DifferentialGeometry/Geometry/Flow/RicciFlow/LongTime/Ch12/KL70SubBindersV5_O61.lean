@@ -1,30 +1,19 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.KL70SubBindersV4_O56
 
-/-!
-# CH12-O61, group 1: hKL v5 — the v4 composition on the tail-shifted sequence
-
-`[FROZEN] CH12-O61 G1`.  `hNoEscPos_of_ABC_v5_O61` has the conclusion of `hNoEscPos_of_ABC_v4_O56`
-(the `hKL` input of `hKL70_U_O56`).  Changes of the slots (lead rulings O56-2 (a), O59/O64):
-* `hA2` is `[FROZEN v2] CH12-O64 hA2` (the v4 slot with the cap premise `¬ capPtU_O56`);
-* `hE` is `[FROZEN v2] CH12-O61 hE` (the v4 slot with the premise `∀ n, 1 ≤ R(y n)`).
-The proof chooses `N` with `1 ≤ R(y n)` for `n ≥ N`, applies `hA1` / `hA2` / `hE` to the sequence
-shifted by `N` (all premises of the hKL statement are tail-stable) and closes with `hC2_O53`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Topology
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian Set Filter Topology
 open DifferentialGeometry.Integral.Measure DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Perelman
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff ENNReal NNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -37,11 +26,10 @@ private local instance {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingS
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {δ : ℝ → ℝ}
 
-/-- **hKL v5**: hA1, hA2 v2 and hE v2 on the tail-shifted sequence; composition with `hC2_O53`. -/
-theorem hNoEscPos_of_ABC_v5_O61 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
+theorem hNoEscPos_of_ABC_v5_O61 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (hKcap :
       ∀ A : ℝ, 0 < A → ∃ Q _T θ : ℝ, 1 ≤ Q ∧ 0 < θ ∧ ∀ Dcap : ℝ, StandardCap.transitionEnd < Dcap →
         ∃ T' : ℝ, ∀ s : RegularSlice F.observation, T' ≤ s.time → ∀ T₀ : ℝ, T' ≤ T₀ → T₀ ≤ s.time →
@@ -306,4 +294,4 @@ theorem hNoEscPos_of_ABC_v5_O61 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
     (by norm_num) (by norm_num) heps hrho f hf r hr hrlim Pl Fc Mc hcan hradial hcompact hcapture
     hlower zz hfinite hdist hhigh hQlim σ hκ hσlim hloc htrace
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

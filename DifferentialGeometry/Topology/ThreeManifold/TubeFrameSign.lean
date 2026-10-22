@@ -71,7 +71,6 @@ theorem continuous_intervalVector (r : ℝ) :
 
 end DifferentialGeometry.Topology.SphericalTubeSystem
 
-
 namespace DifferentialGeometry.Topology.SphericalTubeSystem
 universe u
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
@@ -143,7 +142,6 @@ theorem continuous_tubeFrame (a : T.Index) (z : S2)
     (continuous_normalFirstModelBasis z b i)
   exact h.congr (fun _ => rfl)
 
-
 theorem tubeFrame_orientation_eq_iff (a : T.Index) (z : S2)
     (b : Basis (Fin 2) ℝ (TangentSpace (𝓡 2) z)) (t t' : Interval) :
     (T.tubeFrame a z b t).orientation = M.orientation.orientation (T.tube a (z, t)) ↔
@@ -156,7 +154,6 @@ theorem tubeFrame_orientation_eq_iff (a : T.Index) (z : S2)
     M.orientation.orientation
     (DifferentialGeometry.Topology.Manifold.isCompatibleOrientation_of_manifoldOrientation M.orientation)
     (T.tubeFrame a z b) (T.continuous_tubeFrame a z b) t t'
-
 
 def boundaryFrame (a : T.Index) (z : S2)
     (b : Basis (Fin 2) ℝ (TangentSpace (𝓡 2) z)) (side : Bool) :
@@ -226,8 +223,6 @@ theorem boundaryFrame_orientation_opposite (a : T.Index) (z : S2)
         M.orientation.orientation (T.tube a (z, boundaryLevel true))
       rw [h, neg_neg]
 
-
-
 theorem boundaryFrame_zero (a : T.Index) (z : S2)
     (b : Basis (Fin 2) ℝ (TangentSpace (𝓡 2) z)) (side : Bool) :
     T.boundaryFrame a z b side 0 = T.outwardVector (a, side) z := by
@@ -239,7 +234,6 @@ theorem boundaryFrame_zero (a : T.Index) (z : S2)
       (Prod.ext rfl (one_smul ℝ (EuclideanSpace.single 0 (1 : ℝ))))
   · exact congrArg (mfderiv CI (𝓡 3) (T.tube a) (z, boundaryLevel true))
       (Prod.ext rfl (neg_one_smul ℝ (EuclideanSpace.single 0 (1 : ℝ))))
-
 
 theorem boundaryFrame_succ (a : T.Index) (z : S2)
     (b : Basis (Fin 2) ℝ (TangentSpace (𝓡 2) z)) (side : Bool) (i : Fin 2) :

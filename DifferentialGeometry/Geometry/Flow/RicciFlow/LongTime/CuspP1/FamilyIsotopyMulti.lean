@@ -1,18 +1,10 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.FamilyIsotopyStage
 
-/-!
-# CP1-D5: isotopy extension for finitely many families with pairwise disjoint images
-
-For a finite family of jointly smooth families of embeddings `F i : ℝ × N i → M` of compact sets
-`K i`, such that for each time the images `F i (t, K i)` are pairwise disjoint, one ambient
-isotopy carries all of them simultaneously (needed for the several cores of CP1-D4).
--/
-
 set_option autoImplicit false
 open scoped Manifold ContDiff Topology
 open Set Function Filter Bundle DifferentialGeometry.Analysis.ODE
 noncomputable section
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -125,7 +117,6 @@ theorem exists_field_multi_CPD5 [T2Space M] [SigmaCompactSpace M]
       exact (hLT j hL).2 (Set.mem_iUnion.mpr ⟨⟨i, Ne.symm hji⟩, hq⟩)
     · exact fun h => absurd (Finset.mem_univ i) h
 
-/-- **Isotopy extension for finitely many smooth families with pairwise disjoint images.** -/
 theorem exists_ambient_isotopy_of_smooth_families_CPD5 [T2Space M] [SigmaCompactSpace M]
     {F : ∀ i, ℝ × N i → M} {J : Set ℝ} {U : ∀ i, Set (N i)} (hJ : IsOpen J)
     (hU : ∀ i, IsOpen (U i))
@@ -154,7 +145,6 @@ theorem exists_ambient_isotopy_of_smooth_families_CPD5 [T2Space M] [SigmaCompact
       (fun s hs => hWF i s hs x hx) τ) s t
   simpa [timeReparam_eq_self_CPD5 hδ hs, timeReparam_eq_self_CPD5 hδ ht] using this.symm
 
-/-- **Interface for CP1-D4, finitely many cores simultaneously.** -/
 theorem exists_ambient_homeo_of_smooth_families_CPD5 [T2Space M] [SigmaCompactSpace M]
     {F : ∀ i, ℝ × N i → M} {J : Set ℝ} {U : ∀ i, Set (N i)} (hJ : IsOpen J)
     (hU : ∀ i, IsOpen (U i))
@@ -180,4 +170,4 @@ theorem exists_ambient_homeo_of_smooth_families_CPD5 [T2Space M] [SigmaCompactSp
   rw [hfs i x hx, hψ', he, hft i x hx]
   exact congrArg ιt (hmap i s hs t ht x hx)
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

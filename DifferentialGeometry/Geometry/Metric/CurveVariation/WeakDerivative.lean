@@ -53,5 +53,4 @@ theorem riemannianCurveVariation_comp_le_of_ae_mfderiv [FiniteDimensional ℝ E]
     ← riemannianCurveVariation_eq_eVariationOn g γ a b] at hmain
   exact hmain
 
-
 end DifferentialGeometry.Geometry

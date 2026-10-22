@@ -1,27 +1,5 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySphLayout
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySphLayout
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphWalls
-
-/-!
-# The vertex discs of a spherical closed triangle fold
-
-Lane B3d2 (design `docs/geometrization/handoffs/20261004-design-b3d-spherical-row.md`, §5, with
-review 32 §6.1; the spherical analogue of B3c's `ClosedTriangleGeometryHypDiscs`). For a
-spherical datum `K` (triangle `σ` in the stereographic chart, `v₃ = 0`, `v₂ = t₂ > 0`,
-`v₁ = t₁ e^{iθ₃}`, `0 < tⱼ ≤ 1`) the margin `μ = min (t₁ sin θ₃, t₂ sin θ₃, t₂ sin θ₂)` bounds
-the side functions of the walls opposite the vertices from below at the vertices, and the radii
-`radOne`, `radTwo`, `radThree` are at most `ρ₀ = μ/16`, the apex radii of `D` and `1/2`.
-The vertex discs are CF's apex discs with their denominator condition (`discOneR`, `discTwoR`
-of the interface `SphLayout`). With `w = discV v z` one has `(z - v)(1 - v̄ w) = w (1 + |v|²)`,
-so for `‖v‖ ≤ 1`, `‖w‖ ≤ 1/2` the point lies within `4 ‖w‖` of `v` (`norm_sub_le_four`): the
-inner discs lie in Euclidean discs of radius `μ/4`. This gives the margins `3μ/4 < Im z` on the
-disc of `v₁`, `3μ/4 < w₁` on the disc of `v₂`, `3μ/4 < w₂` on the disc of `0`, the positivity of
-`Re (1 + v̄ⱼ z)` on the inner discs (slit plane), the nonvanishing of the recentring
-denominators, the pairwise disjointness of the discs and of the mirror disc of `v₁`. Finally a
-point of a vertex disc whose rotated coordinate lies in the closed sector `[0, θⱼ]` is in the
-triangle (`discOne_sector`, …), and conversely triangle points of a disc lie in the closed
-sector (`triangle_sector_one`, …).
--/
 
 set_option autoImplicit false
 
@@ -30,7 +8,7 @@ noncomputable section
 open Set Complex
 open scoped ComplexConjugate
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace ClosedTriangle
 
@@ -553,4 +531,4 @@ end Sph
 
 end ClosedTriangle
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

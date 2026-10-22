@@ -1,26 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.LPA05SublevelTypeClause
 
-/-!
-# LPA05's sublevel-type clause on ONE zero-model family (kernel, lane C14-FAM-Z)
-
-External review 53, §4.1 (A-Z): the final families must keep, for the SAME zero family, the types
-of the actual radial sublevels `{η_c ≤ a}`, `a ∈ [1/5, 2]` (LFR54 on the actual selected sublevels,
-blueprint 207A, LPA05 A:30548). `lpa05_selected_sublevel_types_withCarrier` proves them inside its
-own existential; here the classification step is isolated as a statement about ONE zero-model
-family, so that a producer which keeps the carrier data at its own joint zero selection can apply
-it to the family it returns.
-
-* `zero_sublevel_types_of_carrier_FAMZ`: for an oriented compact three-manifold `M` with an aligned
-  metric, a zero-model family `Z` whose models `N b` are proper, each with a core coordinate
-  `u b : N b → ℝ` and LPA02's classification (compact model with a `C^{K-1}` metric of `sec ≥ 0`
-  and `u b = 0`, or `u b` the fibre radius of a soul bundle over a point, a circle or a closed
-  surface with `sec ≥ 0`), and the carrier of every actual sublevel `{η_c ≤ a}` onto a core
-  `{u ≤ T₀}`: every such sublevel is `CompactModelSublevel ∨ PointSoulCoreSublevel ∨
-  CircleSoulCoreSublevel ∨ ProjectiveSoulCoreSublevel ∨ KleinSoulCoreSublevel`. The proof is the
-  case analysis of `lpa05_selected_sublevel_types_withCarrier` (LFR53 on the compact model, LFR54
-  rows on the disc cores, the source orientation pulled back to the soul bundle, LC77's one end).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -44,12 +23,6 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "I3" => 𝓘(ℝ, EuclideanSpace ℝ (Fin 3))
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 
-/-- **The sublevel types of ONE zero-model family from its carrier data.** On an oriented compact
-three-manifold with an aligned metric, a zero-model family whose proper models carry LPA02's core
-coordinate `u` with its classification, and whose actual sublevels `{η_c ≤ a}`, `a ∈ [1/5, 2]`,
-are carried onto cores `{u ≤ T₀}`, has every such sublevel of one of LFR54's types: the whole
-source with LFR53's compact type, or a disc core `ClosedCell 3`, `solidTorusCarrier`,
-`ℝP³ ∖ (open ball)` or `D(o(K))`, boundary onto boundary. -/
 theorem zero_sublevel_types_of_carrier_FAMZ
     {M : Type} [mM : MetricSpace M] [ChartedSpace E3 M] [IsManifold I3 ∞ M]
     {gM : SmoothRiemannianMetric I3 M}
@@ -114,7 +87,7 @@ theorem zero_sublevel_types_of_carrier_FAMZ
       ⟨F, i1, i2, i3, V', j1, j2, j3, j4, j5, j6, j7, D, hF2, hu⟩ |
       ⟨B, k1, k2, k3, k4, k5, k6, F, i1, i2, i3, V', j1, j2, j3, j4, j5, j6, j7, D, hF1, hu, nB,
         hnB, kB, hkB⟩
-  · -- compact model: the sublevel is the whole source
+  ·
     left
     obtain ⟨hlip, -, -, -, -, -, hc0, -⟩ := (Z.zero c hc).radial_spec
     have hηc : Continuous (Z.zero c hc).radial :=
@@ -149,11 +122,11 @@ theorem zero_sublevel_types_of_carrier_FAMZ
       rw [← Ψ.toPartialEquiv.image_source_eq_target]
       rw [hsrc, huniv]
     have instCpt_FAMZ : CompactSpace (N (Z.zero c hc).model) := hcpt
-    let Φ := DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.globalDiffeomorphOfUniv Ψ
+    let Φ := DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.globalDiffeomorphOfUniv Ψ
       (hsrc.trans hunivA) htgt
     exact ⟨hunivA, hcpt, ⟨Φ⟩, exists_compactNonnegativeType_of_diffeomorph oM Φ
       (by exact_mod_cast (show 2 ≤ K - 1 by omega)) Gc hGc⟩
-  · -- point soul
+  ·
     right; left
     have hd : Module.finrank ℝ ((Fin 0 → ℝ) × F) = 2 + 1 := by
       rw [Module.finrank_prod, Module.finrank_fin_fun, hF3]
@@ -166,7 +139,7 @@ theorem zero_sublevel_types_of_carrier_FAMZ
         (B := Fin 0 → ℝ) hd (Module.finrank_fin_fun ℝ) D T₀ hT₀
     exact ⟨F, i1, i2, i3, V', j1, j2, j3, j4, j5, j6, j7, D, hd, T₀, hT₀, Ψ, hΨs, hΨi', Φ, hΦ1,
       hΦ2⟩
-  · -- circle soul
+  ·
     right; right; left
     have hd : Module.finrank ℝ (ℝ × F) = 2 + 1 := finrank_real_prod_eq_three hF2
     have hΨi' : Ψ '' {x | (Z.zero c hc).radial x ≤ ρ'} = {y | ‖(D.symm y).2‖ ≤ T₀} := by
@@ -179,7 +152,7 @@ theorem zero_sublevel_types_of_carrier_FAMZ
       (ZeroModel.lfr54_classified_finite_zero_packet.{0, 0, 0, 0, 0, 0, 0, 0, 0}).2.1
         hF2 oV D T₀ hT₀
     exact ⟨F, i1, i2, i3, V', j1, j2, j3, j4, j5, j6, j7, D, hd, T₀, hT₀, Ψ, hΨs, hΨi', Φ, hΦ⟩
-  · -- surface soul
+  ·
     right; right; right
     have hd : Module.finrank ℝ (E2 × F) = 2 + 1 := by
       rw [Module.finrank_prod, finrank_euclideanSpace_fin, hF1]

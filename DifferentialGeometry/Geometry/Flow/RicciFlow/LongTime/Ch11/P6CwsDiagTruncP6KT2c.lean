@@ -1,15 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6CwsUniformP6SN
 
-/-!
-# diagonal (CWS) / hnotK 的截断孪生（O-CH11-KTRUNC2c，后缀 `_P6KT2c`）
-
-`cws_uniform_of_diagonal_P6SN`（P6CwsUniformP6SN:61）与 `hnotK_of_diagonal_cws_P6SN`（:170）只用
-`j' < j n` 的 slab（终点 `time j'.succ`）和当前 slab 到 `t n` 的导数界。截断孪生：hslabK 换成
-KTRUNC1 / KTRUNC2 截断形（终点 `min (time j.succ) (tK n)`，`tK` 与 `Q T₀` 同层隐式），并加
-`(∀ n, t n ≤ tK n)`。RerunEvent8 V（P6RerunEvent8NoJ10P6JB:566）的截断孪生需要它（hgapJ8 J9 截断后
-无全形 hslabK）。生成器 `build-logs/scratch/O-CH11-KTRUNC2c/gen/gen_cws.py`。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -19,13 +9,10 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold NNReal Topology ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- **`cws_uniform_of_diagonal_P6SN` 的截断孪生（`_P6KT2c`，PROVED）**：hslabK 换截断形
-`DerivativeBoundBefore … (min (time j.succ) (tK n))`，其后加 `(∀ n, t n ≤ tK n)`；证明只改 `hder` / `hcur`
-两处（`j' < j n` 的 slab 终点 `time j'.succ ≤ time (j n).castSucc < t n ≤ tK n`；当前 slab 到 `t n ≤ min`）。 -/
 theorem cws_uniform_of_diagonal_T_P6KT2c :
     ∃ c : ℝ, 0 < c ∧ ∀ C : ℝ≥0, ∃ (Cb Rn ζ δ₀ : ℕ → ℝ) (m₀ : ℕ → ℕ),
       (∀ n, 0 < Cb n ∧ Cb n ≤ 1 / ((n : ℝ) + 1) ^ 2) ∧
@@ -114,9 +101,6 @@ theorem cws_uniform_of_diagonal_T_P6KT2c :
   exact scalar_ge_of_age_factor_P6SN hc hq hage0
     (lt_of_le_of_lt hqage (hθ1 n)) hmain
 
-/-- **`hnotK_of_diagonal_cws_P6SN` 的截断孪生（`_P6KT2c`，PROVED）**：同上两处陈述改动；证明逐字
-（diagonal 包换 `cws_uniform_of_diagonal_T_P6KT2c`）。RerunEvent8 V 截断孪生经 `t := c·σ`、`tK := Tno`
-（`c·σ ≤ Tno` = 证明内 `htTO`）消费。 -/
 theorem hnotK_of_diagonal_cws_T_P6KT2c :
     ∃ c : ℝ, 0 < c ∧ ∀ C : ℝ≥0, ∃ (Cb Rn ζ δ₀ : ℕ → ℝ) (m₀ : ℕ → ℕ),
       (∀ n, 0 < Cb n ∧ Cb n ≤ 1 / ((n : ℝ) + 1) ^ 2) ∧
@@ -168,4 +152,4 @@ theorem hnotK_of_diagonal_cws_T_P6KT2c :
     (hdiag hjt htj recordsF hHI hcanK hδF hacc hrad hord hslabK htK hbirth
       hbirthA) hsep
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

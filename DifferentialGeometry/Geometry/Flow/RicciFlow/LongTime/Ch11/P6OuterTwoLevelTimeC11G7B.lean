@@ -1,16 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6OuterTwoLevelC11G7B
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6CoarseJointTimeC11G7B
 
-/-!
-# 两级 outer wrapper 的时间版（hP6b‴ 输出形；O-CH11-GAPTOP7B G1b，后缀 `_C11G7B`）
-
-`outerTwoLevel_C11G7B`（G1）的时间版：陈述与证明逐字，结论换
-`CanonicalLateTimeCore_P6X F ε C1 C2 Ctime`、底层换 `canonicalLateTimeCore_of_jointD_coarse_C11G7B`。
-在 `Ctime := C_t*(Γ)`（`p6Ctime_C11G7B Γ`）处即 hP6b‴ 的输出常数 `(Γ.ε, C1P6 std Γ, C2P6 std Γ, C_t*(Γ))`
-（consumer）；binder `hgapJ hrestP` 仍与 CXOU2 G2′ 逐字（PROVISIONAL）。生成：gen_g1b.py，源
-`P6OuterTwoLevelC11G7B.lean`。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -19,19 +9,18 @@ open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
 namespace ObservedHistory
 
-/-- **两级 outer wrapper（时间版）**：见文件头。 -/
 theorem outerTwoLevelTime_C11G7B :
     ∃ c₀ : ℝ, 0 < c₀ ∧ ∃ (Cb Rn ζ δ₀ : ℝ≥0 → ℕ → ℝ) (m₀ : ℝ≥0 → ℕ → ℕ),
     (∀ (C : ℝ≥0) (n : ℕ), 0 < Cb C n ∧ Cb C n ≤ 1 / ((n : ℝ) + 1) ^ 2) ∧
@@ -40,19 +29,19 @@ theorem outerTwoLevelTime_C11G7B :
     (∀ (C : ℝ≥0) (n : ℕ), (n : ℝ) + 1 ≤ Rn C n) ∧ (∀ (C : ℝ≥0) (n : ℕ), n + 2 ≤ m₀ C n) ∧
     ∀ (ε : ℝ)
       {P : OrientedThreeStage.{u}} {g : P.Metric} {pB : CutoffParameters}
-      {Γ Γf : GC.GeneralFlow.ClosedBirthConstants} {Cdist : ℝ≥0} {cMax Dstar εReserve : ℝ}
-      (Tw : GC.LongTime.Ch11.BlockTower_C11W pB Γf P g Cdist cMax Dstar εReserve),
-      GC.LongTime.Ch11.SameConstructionRetentionSupplyPlus_C11GT6 Tw →
-      GC.LongTime.Ch11.FineOf_C11G2.{u} Γf Γ → Γ.epsilon = ε →
-      Γ.epsilon ≤ εStrong_C12X.{u} → Γ.epsilon ≤ GC.LongTime.Ch11.epsW_CXOU2.{u} →
-      ∀ {F : GC.Interface.RawSurgery P g} {q : CutoffParameters},
+      {Γ Γf : DifferentialGeometry.RicciFlow.Surgery.ClosedBirthConstants} {Cdist : ℝ≥0} {cMax Dstar εReserve : ℝ}
+      (Tw : DifferentialGeometry.RicciFlow.LongTime.BlockTower_C11W pB Γf P g Cdist cMax Dstar εReserve),
+      DifferentialGeometry.RicciFlow.LongTime.SameConstructionRetentionSupplyPlus_C11GT6 Tw →
+      DifferentialGeometry.RicciFlow.LongTime.FineOf_C11G2.{u} Γf Γ → Γ.epsilon = ε →
+      Γ.epsilon ≤ εStrong_C12X.{u} → Γ.epsilon ≤ DifferentialGeometry.RicciFlow.LongTime.epsW_CXOU2.{u} →
+      ∀ {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters},
       F.tower = Tw.toChain.tower →
-      (∀ t : ℝ, 0 ≤ t → q.delta t = (GC.LongTime.Ch11.chainDiagonal_C11A Tw.toChain).delta t ∧
-        q.neckRadius t = (GC.LongTime.Ch11.chainDiagonal_C11A Tw.toChain).neckRadius t) →
+      (∀ t : ℝ, 0 ≤ t → q.delta t = (DifferentialGeometry.RicciFlow.LongTime.chainDiagonal_C11A Tw.toChain).delta t ∧
+        q.neckRadius t = (DifferentialGeometry.RicciFlow.LongTime.chainDiagonal_C11A Tw.toChain).neckRadius t) →
       ∀ {C1 C2 : ℝ} {Ctime : ℝ≥0},
-      C1 = GC.LongTime.Ch11.C1P6_C11GT6.{u} GC.LongTime.Ch11.p6X1std_C11GT6.{u} Γ →
-      C2 = GC.LongTime.Ch11.C2P6_C11GT6.{u} GC.LongTime.Ch11.p6X2std_C11GT6.{u} Γ →
-      Γ.Ctime ≤ Ctime → (GC.LongTime.Ch11.p6CoarseC_C11GT6.{u} ε).toNNReal ≤ Ctime →
+      C1 = DifferentialGeometry.RicciFlow.LongTime.C1P6_C11GT6.{u} DifferentialGeometry.RicciFlow.LongTime.p6X1std_C11GT6.{u} Γ →
+      C2 = DifferentialGeometry.RicciFlow.LongTime.C2P6_C11GT6.{u} DifferentialGeometry.RicciFlow.LongTime.p6X2std_C11GT6.{u} Γ →
+      Γ.Ctime ≤ Ctime → (DifferentialGeometry.RicciFlow.LongTime.p6CoarseC_C11GT6.{u} ε).toNNReal ≤ Ctime →
       ∀ (Ctime₀ : ℝ≥0) (T₀ Qt : ℕ → ℝ), Monotone T₀ → Monotone Qt →
       (hgapJ : ∀ A : ℝ, 1 < A → ∀ (ind : ℕ → ℕ),
         let Ho : ℕ → RetainedCoreHistory.{u} := fun k => F.tower.history (ind k)
@@ -60,7 +49,7 @@ theorem outerTwoLevelTime_C11G7B :
           (pTo : ∀ k, ((Ho k).toHistory.stageAt (Tno k)).Carrier) (r : ℕ → ℝ)
           (hr : ∀ k, 0 < r k), (∀ k : ℕ, (k : ℝ) + 1 ≤ (Tno k : ℝ)) →
           (∀ k, 2 * r k ^ 2 < (Tno k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
           (∀ k, ENNReal.ofReal (A⁻¹ * r k ^ 3) ≤ ballVolume ((Ho k).toHistory.stageMetric
             ((Ho k).toHistory.activeStage (Tno k)) (Tno k)) (pTo k) (r k)) →
         let c : ℕ → ℝ := fun k => r k ^ 2
@@ -72,7 +61,7 @@ theorem outerTwoLevelTime_C11G7B :
           (Ho k).castRescale_P6X (hc k) (Tno k) (pTo k)
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
           (∀ k, T₀ k ≤ c k * (aSeed k : ℝ)) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
@@ -243,7 +232,7 @@ theorem outerTwoLevelTime_C11G7B :
           (pTo : ∀ k, ((Ho k).toHistory.stageAt (Tno k)).Carrier) (r : ℕ → ℝ)
           (hr : ∀ k, 0 < r k), (∀ k : ℕ, (k : ℝ) + 1 ≤ (Tno k : ℝ)) →
           (∀ k, 2 * r k ^ 2 < (Tno k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
           (∀ k, ENNReal.ofReal (A⁻¹ * r k ^ 3) ≤ ballVolume ((Ho k).toHistory.stageMetric
             ((Ho k).toHistory.activeStage (Tno k)) (Tno k)) (pTo k) (r k)) →
         let c : ℕ → ℝ := fun k => r k ^ 2
@@ -255,7 +244,7 @@ theorem outerTwoLevelTime_C11G7B :
           (Ho k).castRescale_P6X (hc k) (Tno k) (pTo k)
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
           (∀ k, T₀ k ≤ c k * (aSeed k : ℝ)) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
@@ -296,7 +285,7 @@ theorem outerTwoLevelTime_C11G7B :
           (∀ k, ¬ ∃ W : SpatialCanonicalWitness
             ((Kh k).stageMetric ((Kh k).activeStage (σ k)) (σ k))
             ε C1 C2 (y k), W.capTubeHasNeckChart ε)) → False) →
-      GC.LongTime.Ch11.CanonicalLateTimeCore_P6X F ε C1 C2 Ctime := by
+      DifferentialGeometry.RicciFlow.LongTime.CanonicalLateTimeCore_P6X F ε C1 C2 Ctime := by
   obtain ⟨c₀, hc₀, Cb, Rn, ζ, δ₀, m₀, hCb, hζ, hδ₀, hRn, hm₀, -, hB⟩ :=
     canonicalLateTimeCore_of_jointD_coarse_C11G7B.{u}
   refine ⟨c₀, hc₀, Cb, Rn, ζ, δ₀, m₀, hCb, hζ, hδ₀, hRn, hm₀, ?_⟩
@@ -307,30 +296,15 @@ theorem outerTwoLevelTime_C11G7B :
   intro hC2e
   subst hC2e
   intro hCt hCco Ctime₀ T₀ Qt hT₀m hQm hgap hrest
-  obtain ⟨-, hε1, hεW, hw, hn, hc⟩ := GC.LongTime.Ch11.joint_gates_of_closedBirth_CXOU2.{u} hs hW
+  obtain ⟨-, hε1, hεW, hw, hn, hc⟩ := DifferentialGeometry.RicciFlow.LongTime.joint_gates_of_closedBirth_CXOU2.{u} hs hW
   obtain ⟨-, hB'⟩ := hB Γ.epsilon Γ.epsilon_pos hε1 hεW hw hn hc
-  obtain ⟨hanti, hcan, -, hder⟩ := GC.LongTime.Ch11.outerSupply_twoLevel_C11G2 hS hfine F q hF hq
-    (GC.LongTime.Ch11.C1ceil_le_C1P6_C11GT6 GC.LongTime.Ch11.p6X1std_C11GT6.{u} Γ)
-    (GC.LongTime.Ch11.C2ceil_le_C2P6_C11GT6 GC.LongTime.Ch11.p6X2std_C11GT6.{u} Γ) hCt
-  exact hB' (GC.LongTime.Ch11.coarse_le_C1P6std_C11GT6.{u} Γ)
-    (GC.LongTime.Ch11.coarse_le_C2P6std_C11GT6.{u} Γ) hCco hanti hcan hder Ctime₀ T₀ Qt hT₀m hQm
+  obtain ⟨hanti, hcan, -, hder⟩ := DifferentialGeometry.RicciFlow.LongTime.outerSupply_twoLevel_C11G2 hS hfine F q hF hq
+    (DifferentialGeometry.RicciFlow.LongTime.C1ceil_le_C1P6_C11GT6 DifferentialGeometry.RicciFlow.LongTime.p6X1std_C11GT6.{u} Γ)
+    (DifferentialGeometry.RicciFlow.LongTime.C2ceil_le_C2P6_C11GT6 DifferentialGeometry.RicciFlow.LongTime.p6X2std_C11GT6.{u} Γ) hCt
+  exact hB' (DifferentialGeometry.RicciFlow.LongTime.coarse_le_C1P6std_C11GT6.{u} Γ)
+    (DifferentialGeometry.RicciFlow.LongTime.coarse_le_C2P6std_C11GT6.{u} Γ) hCco hanti hcan hder Ctime₀ T₀ Qt hT₀m hQm
     hgap hrest
-
-/-- consumer：时间版 wrapper 在 `Ctime := C_t*(Γ)` 处投影回 G1 的空间版（同 `hgapJ hrestP`）——类型对齐。 -/
-example : True := by
-  obtain ⟨_c₀, -, _Cb, _Rn, _ζ, _δ₀, _m₀, -, -, -, -, -, hW⟩ := outerTwoLevelTime_C11G7B.{0}
-  have _h := fun {P : OrientedThreeStage.{0}} {g : P.Metric} {pB : CutoffParameters}
-      {Γ Γf : GC.GeneralFlow.ClosedBirthConstants} {Cdist : ℝ≥0} {cMax Dstar εReserve : ℝ}
-      (Tw : GC.LongTime.Ch11.BlockTower_C11W pB Γf P g Cdist cMax Dstar εReserve) hS hfine hs hW'
-      {F : GC.Interface.RawSurgery P g} {q : CutoffParameters} hF hq Ctime₀ T₀ Qt hT₀m hQm hgap
-      hrest =>
-    GC.LongTime.Ch11.canonicalLateCore_of_timeCore_P6TC
-      (hW Γ.epsilon Tw hS hfine rfl hs hW' (F := F) (q := q) hF hq
-        (Ctime := GC.LongTime.Ch11.p6Ctime_C11G7B.{0} Γ) rfl rfl
-        (GC.LongTime.Ch11.p6Ctime_bounds_C11G7B.{0} Γ).1
-        (GC.LongTime.Ch11.p6Ctime_bounds_C11G7B.{0} Γ).2 Ctime₀ T₀ Qt hT₀m hQm hgap hrest)
-  trivial
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

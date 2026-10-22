@@ -10,7 +10,7 @@ open Bundle Manifold
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.ProductCurve
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.ProductCurve
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -111,4 +111,4 @@ theorem cover_iteratedDs_contMDiff (c : ProductCurve M)
     simp only [iteratedDs, Function.iterate_succ_apply']
     exact c.cover_Ds_contMDiff g lambda hlambda hc hi (c.iteratedDs g lambda m V) t ht ih
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.ProductCurve
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.ProductCurve

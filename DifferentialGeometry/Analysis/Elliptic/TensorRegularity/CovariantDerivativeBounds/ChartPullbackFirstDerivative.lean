@@ -1,13 +1,12 @@
 import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.CovariantDerivativeBounds.SlotCorrection.FirstDerivative
 import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.CovariantDerivativeBounds.IntrinsicFirstDerivative
 import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.CovariantDerivativeBounds.ChartPullbackFormula
+
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
-
 noncomputable section
-
 
 open Bundle Manifold Set IsManifold ContinuousLinearMap Filter
 open scoped Manifold Topology Bundle ContDiff BigOperators
@@ -38,10 +37,6 @@ private lemma reprT_contDiffOn_goodSet
       (tensorRSChartESectionRepr (I := I) r s α
           (fun y : M => T.toSection y) ∘ (extChartAt I α).symm)
       ((extChartAt I α) '' chartLeviCivitaGoodSet (I := I) α) := by
-  -- This proposition is already proved, verbatim, by the public lemma
-  -- `R_contDiffOn_goodSet` in the imported module SlotCorrection/FirstDerivative.lean
-  -- (same binders, same statement, same proof argument). Reuse that compiled proof
-  -- instead of re-elaborating the identical argument here.
   exact R_contDiffOn_goodSet (I := I) (M := M) g r s α T
 
 omit [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in

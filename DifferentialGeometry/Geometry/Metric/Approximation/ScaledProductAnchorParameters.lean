@@ -1,28 +1,15 @@
 import DifferentialGeometry.Geometry.Metric.Approximation.ProductAnchorParameters
 import DifferentialGeometry.Geometry.Metric.Approximation.RealProductRescaling
 
-/-!
-# Long product anchors at an arbitrary scale (metric part of LFR19)
-
-The unit-scale anchor calculation `exists_uniform_product_anchor_parameters` (LC78, metric part)
-is transported to scale `L > 0`: the source and the factor are rescaled by `L⁻¹`
-(`KleinerLottApprox.recenterRescaleRealProduct`), the real coordinate becomes `u / L`, and the
-comparison cosines in curvature `-ν²` of the rescaled sides are the comparison cosines in
-curvature `-(ν / L)²` of the original sides. The anchors are produced here: they are lifts of
-`(± s L, y₀)` through the supplied approximation.
--/
-
 set_option autoImplicit false
 
 open Set Metric
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 universe u v
 
-/-- Comparison cosines are invariant under a common rescaling of the sides and the inverse
-rescaling of the curvature parameter. -/
 theorem hyperbolicComparisonCosine_mul_sides (k c a b d : ℝ) :
     hyperbolicComparisonCosine k (c * a) (c * b) (c * d) =
       hyperbolicComparisonCosine (k * c) a b d := by
@@ -58,11 +45,6 @@ private theorem scaled_parameter_bounds {L β : ℝ} (hL : 0 < L) (hβ : 0 < β)
     rw [h1, hLL]
     nlinarith [mul_nonneg hβ.le (mul_pos hLi hLi).le]
 
-/-- **Long product anchors at scale `L`** (metric part of LFR19). For `R ≥ 1` and `ε > 0` there
-are `s` and `β₀` such that every normalized `(1, β)`-splitting with `β < β₀` has lifts
-`a₊, a₋` of `(± s L, y₀)` satisfying the value estimate on `B(q, R L)` with error `ε L` and the
-comparison-cosine estimates, in curvature `-k²` for a `k ≥ β` with `512 (s + R + 1) L < k⁻¹`,
-for every tested pair at distance at least `L`. -/
 theorem exists_scaled_product_anchor_parameters {L R ε : ℝ} (hL : 0 < L) (hR : 1 ≤ R)
     (hε : 0 < ε) :
     ∃ s > 2 * R + 10, ∃ β₀ > 0, ∀ β : ℝ, 0 < β → β < β₀ →
@@ -173,4 +155,4 @@ theorem exists_scaled_product_anchor_parameters {L R ε : ℝ} (hL : 0 < L) (hR 
     rw [neg_div, hratio, ← neg_div, hdX, hdX, hdX, hyperbolicComparisonCosine_mul_sides] at hm
     exact ⟨hp, hm⟩
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

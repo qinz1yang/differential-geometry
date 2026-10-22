@@ -4,7 +4,6 @@ import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Topology.Algebra.MetricSpace.Lipschitz
 import Mathlib.Topology.Algebra.Support
 
-
 noncomputable section
 
 open Filter MeasureTheory Set

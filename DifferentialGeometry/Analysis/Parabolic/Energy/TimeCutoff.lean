@@ -689,7 +689,6 @@ theorem weight_mul_norm_sq_energy_inequality
   rw [intervalIntegral.integral_add hleft_int hdiss_int, ← hidentity] at hmono
   exact hmono
 
-
 section
 
 open scoped ENNReal NNReal

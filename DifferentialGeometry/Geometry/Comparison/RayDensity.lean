@@ -2,33 +2,6 @@ import DifferentialGeometry.Geometry.Comparison.RayChord
 import DifferentialGeometry.Geometry.Metric.Ray
 import DifferentialGeometry.Topology.MetricSpace.SegmentConcatenation
 
-/-!
-# Density of rays and uniform chord convergence under nonnegative four-point comparison
-
-Tier T2 ("RayDensity") of the Tits-cone producer of chapter 13: steps I5–I7 of the design
-`docs/geometrization/chapter13/design-tits-cone-20261004.md` (§2, frozen interface §4), the metric
-form of the blueprint's LFR56 (uniform distance limits) and of the "long hinge" step of LFR58
-(`docs/geometrization/blueprint/master207A.tex:29719–29926`, hinge at 29827–29840).
-
-A ray from `q` is a map `γ : ℝ≥0 → Y` with `Isometry γ ∧ γ 0 = q`, written inline. `Y` is proper,
-satisfies `fourPointComparison 0 univ`, and (for I5) has segments. Compactness of closed balls is the
-only compactness used: no precompactness of the blow-downs, no dimension bound.
-
-* I7 `isClosed_rayUnion`: the union of the rays from `q` is closed (any proper metric space).
-* I5 `exists_ray_near`: every far point `x` lies within `η |qx|` of the point at radius `|qx|` of
-  some ray. Proof by contradiction: unit segments to bad points cluster to a ray
-  (`exists_isometry_mapClusterPt_of_dist_min`), and I1 applied at the actual long length `|qx|` gives
-  `|x γ(|qx|)| ≤ |qx| · |c(1) γ(1)|`.
-* I6 `exists_uniform_rayChord`: the chord quotients `d(γ t, σ t) / t` converge to `rayChordLimit`
-  uniformly over all pairs of rays: a finite net of ray points at radius `1` controls every larger
-  radius because the quotient is antitone (I2).
-* `exists_uniform_dist_le_of_ray`: the error budget of the design (consequence of I6), in
-  multiplied-out form: `d(γ s, σ u) ≤ √((s - u)² + s u ρ∞²) + ω R` uniformly for all rays and all
-  `s, u ≤ S R`, once `R` is large. Together with T1's
-  `sub_sq_add_mul_rayChordLimit_sq_le_dist_sq` this is uniform convergence of the cosine law on
-  bounded radii.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -36,15 +9,12 @@ noncomputable section
 open Set Filter Metric
 open scoped NNReal Topology
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 
 variable {Y : Type*} [MetricSpace Y]
 
-/-! ## I7: the ray union is closed -/
-
-/-- I7: the union of the rays from `q` is closed. -/
 theorem isClosed_rayUnion [ProperSpace Y] (q : Y) :
     IsClosed {x : Y | ∃ γ : ℝ≥0 → Y, (Isometry γ ∧ γ 0 = q) ∧ x ∈ range γ} := by
   refine isClosed_of_closure_subset fun x hx => ?_
@@ -84,9 +54,6 @@ theorem isClosed_rayUnion [ProperSpace Y] (q : Y) :
     _ ≤ dist (u n) x + dist (u n) x := by rw [h1, ht n]; linarith
     _ ≤ ε := by linarith
 
-/-! ## I5: density of rays -/
-
-/-- I5: every far point is relatively close to a ray from `q` (vacuous for bounded `Y`). -/
 theorem exists_ray_near (hcomp : fourPointComparison 0 (univ : Set Y)) [ProperSpace Y]
     (hsegments : ∀ a b : Y, ∃ f : Icc (0 : ℝ) 1 → Y, Continuous f ∧
       f ⟨0, by norm_num⟩ = a ∧ f ⟨1, by norm_num⟩ = b ∧
@@ -118,7 +85,6 @@ theorem exists_ray_near (hcomp : fourPointComparison 0 (univ : Set Y)) [ProperSp
     rfl
   obtain ⟨γ, hγ0, hγ, hclus⟩ := DifferentialGeometry.Geometry.exists_isometry_mapClusterPt_of_dist_min
     q σ L hL hzero hdist
-  -- some segment passes close to `γ 1` at radius `1`
   have hnear : ∃ n, dist (σ n 1) (γ 1) < η := by
     by_contra hno
     push Not at hno
@@ -138,7 +104,6 @@ theorem exists_ray_near (hcomp : fourPointComparison 0 (univ : Set Y)) [ProperSp
   have hL1' : (1 : ℝ≥0) ≤ L n := by
     change ((1 : ℝ≥0) : ℝ) ≤ Lr
     simpa using hL1
-  -- the point at radius `1` on the segment and its distances
   have hz0 : dist q (σ n 1) = 1 := by
     rw [← hzero n, hdist, min_eq_left (zero_le : (0 : ℝ≥0) ≤ L n), min_eq_left hL1', NNReal.dist_eq]
     simp
@@ -151,16 +116,13 @@ theorem exists_ray_near (hcomp : fourPointComparison 0 (univ : Set Y)) [ProperSp
     change |(1 : ℝ) - Lr| = Lr - 1
     rw [abs_of_nonpos (by linarith)]
     ring
-  -- I1 along the segment, at fraction `1 / Lr`
   have hfrac : 1 / Lr ∈ Icc (0 : ℝ) 1 :=
     ⟨by positivity, (div_le_one hLpos).mpr hL1⟩
   have hK1 := radialConeKernel_le_mul_of_segment hcomp (γ 1) hfrac (q := q) (b := x n)
     (z := σ n 1) (by rw [hz0, ← hLr]; field_simp)
     (by rw [hz1, ← hLr]; field_simp)
-  -- I1 along the ray, from radius `1` to radius `Lr`
   have hK2 := mul_radialConeKernel_le_of_ray hcomp ⟨hγ, hγ0⟩ (x n) hL1'
   rw [radialConeKernel_comm q (γ 1) (x n)] at hK2
-  -- expand the kernels
   have hd1 : dist q (γ 1) = 1 := by rw [dist_of_ray ⟨hγ, hγ0⟩]; simp
   have hdL : dist q (γ (L n)) = Lr := dist_of_ray ⟨hγ, hγ0⟩ (L n)
   have hLn : ((L n : ℝ≥0) : ℝ) = Lr := rfl
@@ -173,7 +135,6 @@ theorem exists_ray_near (hcomp : fourPointComparison 0 (univ : Set Y)) [ProperSp
   set d1 := dist (σ n 1) (γ 1) with hd1def
   set dL := dist (x n) (γ (L n)) with hdLdef
   set K := (Lr ^ 2 + 1 ^ 2 - dist (x n) (γ 1) ^ 2) / 2 with hKdef
-  -- `Lr² K(z, γ 1) ≤ Lr K(x, γ 1) ≤ K(x, γ Lr)`
   have hA : Lr * ((1 ^ 2 + 1 ^ 2 - d1 ^ 2) / 2) ≤ K := by
     have := mul_le_mul_of_nonneg_left hK1 hLpos.le
     rwa [← mul_assoc, mul_one_div_cancel hLpos.ne', one_mul] at this
@@ -188,21 +149,16 @@ theorem exists_ray_near (hcomp : fourPointComparison 0 (univ : Set Y)) [ProperSp
   have hlt := lt_of_pow_lt_pow_left₀ 2 (by positivity) hsq
   linarith
 
-/-! ## I6: uniform convergence of the chord quotients -/
-
-/-- I6: chords converge to their limit uniformly over all pairs of rays from `q`. -/
 theorem exists_uniform_rayChord (hcomp : fourPointComparison 0 (univ : Set Y)) [ProperSpace Y]
     (q : Y) {η : ℝ} (hη : 0 < η) :
     ∃ T : ℝ≥0, 0 < T ∧ ∀ t : ℝ≥0, T ≤ t → ∀ γ σ : ℝ≥0 → Y, (Isometry γ ∧ γ 0 = q) →
       (Isometry σ ∧ σ 0 = q) → dist (γ t) (σ t) / (t : ℝ) ≤ rayChordLimit γ σ + η := by
-  -- the points at radius `1` of the rays form a totally bounded set
   let S₁ : Set Y := {y | ∃ γ : ℝ≥0 → Y, (Isometry γ ∧ γ 0 = q) ∧ γ 1 = y}
   have hsub : S₁ ⊆ closedBall q 1 := by
     rintro _ ⟨γ, hγ, rfl⟩
     rw [mem_closedBall, dist_comm, dist_of_ray hγ, NNReal.coe_one]
   have htb : TotallyBounded S₁ := (isCompact_closedBall q 1).totallyBounded.subset hsub
   obtain ⟨N, hNS, hNfin, hcover⟩ := finite_approx_of_totallyBounded htb (η / 5) (by positivity)
-  -- a chosen ray through each point of `S₁`
   have hpick : ∀ y : Y, ∃ γ : ℝ≥0 → Y, y ∈ S₁ → (Isometry γ ∧ γ 0 = q) ∧ γ 1 = y := by
     intro y
     by_cases hy : y ∈ S₁
@@ -210,7 +166,6 @@ theorem exists_uniform_rayChord (hcomp : fourPointComparison 0 (univ : Set Y)) [
       exact ⟨γ, fun _ => ⟨hγ, h1⟩⟩
     · exact ⟨fun _ => q, fun h => absurd h hy⟩
   choose pick hpick using hpick
-  -- convergence on the finitely many pairs of chosen rays
   have hev : ∀ᶠ t : ℝ≥0 in atTop, ∀ y ∈ N, ∀ y' ∈ N,
       dist (pick y t) (pick y' t) / (t : ℝ) ≤ rayChordLimit (pick y) (pick y') + η / 5 := by
     rw [eventually_all_finite hNfin]
@@ -223,7 +178,6 @@ theorem exists_uniform_rayChord (hcomp : fourPointComparison 0 (univ : Set Y)) [
   refine ⟨max T₀ 1, lt_max_of_lt_right one_pos, fun t ht γ σ hγ hσ => ?_⟩
   have ht1 : (1 : ℝ≥0) ≤ t := (le_max_right _ _).trans ht
   have htpos : (0 : ℝ≥0) < t := one_pos.trans_le ht1
-  -- net points near `γ 1` and `σ 1`
   obtain ⟨y, hy, hγy⟩ := mem_iUnion₂.mp (hcover (show γ 1 ∈ S₁ from ⟨γ, hγ, rfl⟩))
   obtain ⟨y', hy', hσy⟩ := mem_iUnion₂.mp (hcover (show σ 1 ∈ S₁ from ⟨σ, hσ, rfl⟩))
   obtain ⟨hγ', hγ'1⟩ := hpick y (hNS hy)
@@ -231,7 +185,6 @@ theorem exists_uniform_rayChord (hcomp : fourPointComparison 0 (univ : Set Y)) [
   have hC := hT₀ t ((le_max_left _ _).trans ht) y hy y' hy'
   rw [mem_ball, ← hγ'1] at hγy
   rw [mem_ball, ← hσ'1] at hσy
-  -- I2: closeness at radius `1` persists at every radius `t ≥ 1`
   have hA : dist (γ t) (pick y t) / (t : ℝ) < η / 5 := by
     have h := antitoneOn_dist_div_of_ray hcomp hγ hγ' (Set.mem_Ioi.mpr (one_pos : (0 : ℝ≥0) < 1))
       (show t ∈ Ioi 0 from htpos) ht1
@@ -243,7 +196,6 @@ theorem exists_uniform_rayChord (hcomp : fourPointComparison 0 (univ : Set Y)) [
     simp only [NNReal.coe_one, div_one] at h
     rw [dist_comm (pick y' 1)] at h
     exact h.trans_lt hσy
-  -- and for the limit chords
   have hD1 : rayChordLimit (pick y) γ < η / 5 := by
     have h := rayChordLimit_le (pick y) γ (one_pos : (0 : ℝ≥0) < 1)
     rw [NNReal.coe_one, div_one, dist_comm] at h
@@ -260,11 +212,6 @@ theorem exists_uniform_rayChord (hcomp : fourPointComparison 0 (univ : Set Y)) [
     exact div_le_div_of_nonneg_right (dist_triangle4 _ _ _ _) (NNReal.coe_nonneg t)
   linarith
 
-/-! ## The error budget: uniform cosine law on bounded radii -/
-
-/-- The error budget of the Tits-cone design (consequence of I6), multiplied out: for every
-`ω > 0` and every bound `S`, once `R` is large, every two points `γ s`, `σ u` on rays from `q` with
-`s, u ≤ S R` satisfy `d(γ s, σ u) ≤ √((s - u)² + s u ρ∞²) + ω R`. -/
 theorem exists_uniform_dist_le_of_ray (hcomp : fourPointComparison 0 (univ : Set Y))
     [ProperSpace Y] (q : Y) {ω : ℝ} (hω : 0 < ω) (S : ℝ) :
     ∃ R₀ : ℝ, 0 < R₀ ∧ ∀ R : ℝ, R₀ ≤ R → ∀ γ σ : ℝ≥0 → Y, (Isometry γ ∧ γ 0 = q) →
@@ -303,7 +250,7 @@ theorem exists_uniform_dist_le_of_ray (hcomp : fourPointComparison 0 (univ : Set
     calc dist (γ s) (σ u) ≤ dist (γ s) q + dist q (σ u) := dist_triangle _ _ _
       _ = s + u := by rw [dist_comm, dist_of_ray hγ, dist_of_ray hσ]
   by_cases hsmall : (s : ℝ) < θ * R ∨ (u : ℝ) < θ * R
-  · -- a short radius: the trivial bound `s + u` already suffices
+  ·
     have h1 : (u : ℝ) - s ≤ D := by
       have h := le_abs_self ((u : ℝ) - s)
       rw [abs_sub_comm] at h
@@ -311,7 +258,7 @@ theorem exists_uniform_dist_le_of_ray (hcomp : fourPointComparison 0 (univ : Set
     have h2 : (s : ℝ) - u ≤ D := (le_abs_self _).trans hDabs
     have hθR : θ * R = ω * R / 2 := by rw [hθ]; ring
     rcases hsmall with hs' | hu' <;> linarith
-  · -- both radii are long: compare with the chord at radius `θ R ≥ T` (I6)
+  ·
     push Not at hsmall
     obtain ⟨hs', hu'⟩ := hsmall
     let m : ℝ≥0 := ⟨θ * R, by positivity⟩
@@ -345,4 +292,4 @@ theorem exists_uniform_dist_le_of_ray (hcomp : fourPointComparison 0 (univ : Set
     have h3 : dist (γ s) (σ u) ^ 2 ≤ (D + ω * R) ^ 2 := by nlinarith
     exact (sq_le_sq₀ dist_nonneg (by positivity)).mp h3
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

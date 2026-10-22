@@ -2,32 +2,6 @@ import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing
 import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.LocallyFiniteGluing
 import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.CurvatureLevel
 
-/-!
-# Smooth approximants of a finite-regularity metric on a σ-compact manifold (CM5.a)
-
-Lane CM-A, package CM5.a of the D-FOUND design (`docs/geometrization/chapter13/
-design-finite-surface-foundations-20261004.md` §C1, §D1): the non-compact form of B7's A1–A3
-(`exists_smooth_metric_approximation`, `exists_smooth_approximants_of_sectional_nonneg`).
-
-Construction. Every point `p` has a chart ball `U p` whose closure in the chart is compact; a
-smooth partition of unity `ρ` subordinate to these balls is locally finite, and each
-`K i = φ_i (tsupport ρ_i)` is compact. In each chart B7's mollified coefficients converge in `C²`
-on `K i`; they are reindexed chart by chart so that the `k`-th one is uniformly
-`1/(k+2)`-close to the limit RELATIVE to the chart coercivity constant. The `finsum` gluing
-(`exists_smoothMetric_glued_finsum`) then gives smooth metrics with
-
-* `(1 - 1/(k+2))² g ≤ gSeq k ≤ (1 + 1/(k+2))² g` everywhere (convex combination of relative
-  errors);
-* `C²` convergence of the chart coefficients on every compact subset of every chart target (on a
-  compact set only finitely many partition functions are nonzero);
-* hence, by `eventually_sectionalBoundedBelowAt_of_chartCoeff_tendsto`, `sec(gSeq k) ≥ κ - ε`
-  eventually on every compact set on which `sec_g ≥ κ`.
-
-## Main declarations
-* `exists_smooth_approximants_sigmaCompact_chart`: bilipschitz bounds and chart `C²` convergence.
-* `exists_smooth_approximants_sigmaCompact`: the frozen CM5.a statement.
--/
-
 set_option autoImplicit false
 
 open Bundle Manifold Set Filter Function
@@ -42,10 +16,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
-/-- **CM5.a, chart form.** On a σ-compact manifold with a boundaryless model, a `C^n` metric `g`,
-`2 ≤ n`, is the limit of smooth metrics `gSeq k` that are `(1 ± 1/(k+2))`-bilipschitz to `g`
-everywhere and whose chart coefficients converge in `C²` to those of `g` on every compact subset
-of every chart target. -/
 theorem exists_smooth_approximants_sigmaCompact_chart {n : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) (hn : (2 : ℕ∞ω) ≤ n) :
     ∃ gSeq : ℕ → SmoothRiemannianMetric I M,
@@ -55,7 +25,6 @@ theorem exists_smooth_approximants_sigmaCompact_chart {n : ℕ∞ω}
       ∀ (q : M) (L : Set E), IsCompact L → L ⊆ (extChartAt I q).target →
         MapCPConvergenceOn L 2 (fun k => chartCoeff (gSeq k) q) (chartCoeff g q) := by
   classical
-  -- chart balls with compact closure in the chart
   have hr : ∀ x : M, ∃ r : ℝ, 0 < r ∧
       Metric.closedBall (extChartAt I x x) r ⊆ (extChartAt I x).target := by
     intro x
@@ -89,7 +58,6 @@ theorem exists_smooth_approximants_sigmaCompact_chart {n : ℕ∞ω}
     fun i => contDiffOn_chartCoeff g hn i
   have hb2 : ∀ i, ContDiffOn ℝ ((2 : ℕ) : ℕ∞) (chartCoeff g i) (extChartAt I i).target :=
     fun i => (hb i).of_le (by norm_num)
-  -- chart coercivity constants
   have hbounds : ∀ i, ∃ C : ℝ, 1 ≤ C ∧ ∃ W : Set E, IsOpen W ∧ K i ⊆ W ∧
       closure W ⊆ (extChartAt I i).target ∧ ∀ z ∈ closure W,
         ∀ v : E, C⁻¹ * ‖v‖ ^ 2 ≤ chartCoeff g i z v v ∧
@@ -101,7 +69,6 @@ theorem exists_smooth_approximants_sigmaCompact_chart {n : ℕ∞ω}
     exact ⟨C, hC, W, hWo, hKW, hWt, hCW⟩
   choose C hC W hWo hKW hWt hCW using hbounds
   have hCpos : ∀ i, 0 < C i := fun i => zero_lt_one.trans_le (hC i)
-  -- chartwise mollification (B7)
   have happrox : ∀ i, ∃ G : ℕ → E → E →L[ℝ] E →L[ℝ] ℝ,
       (∀ k, ContDiff ℝ ∞ (G k)) ∧ (∀ k y v w, G k y v w = G k y w v) ∧
       (∀ k y v, (C i)⁻¹ * ‖v‖ ^ 2 ≤ G k y v v ∧ G k y v v ≤ C i * ‖v‖ ^ 2) ∧
@@ -117,7 +84,6 @@ theorem exists_smooth_approximants_sigmaCompact_chart {n : ℕ∞ω}
     mapCPConvergenceOn_of_tendstoUniformlyOn (isOpen_extChartAt_target _) (hKt i)
       (fun k => (hG₀s i k).contDiffOn.of_le (by exact_mod_cast le_top)) (hb2 i)
       (fun j hj => hG₀conv i j hj)
-  -- chartwise reindexing to a relative `C⁰` precision `1/(k+2)`
   have hidx : ∀ i (k : ℕ), ∃ m : ℕ, k ≤ m ∧ ∀ y ∈ K i,
       dist (chartCoeff g i y) (G₀ i m y) < 1 / ((k : ℝ) + 2) / C i := by
     intro i k
@@ -130,7 +96,6 @@ theorem exists_smooth_approximants_sigmaCompact_chart {n : ℕ∞ω}
   let G : M → ℕ → E → E →L[ℝ] E →L[ℝ] ℝ := fun i k => G₀ i (N i k)
   have hGconv : ∀ i, MapCPConvergenceOn (K i) 2 (G i) (chartCoeff g i) := fun i =>
     (hG₀conv' i).comp_tendsto_atTop (tendsto_atTop_mono (hNk i) tendsto_id)
-  -- gluing
   have hglue : ∀ k : ℕ, ∃ h : SmoothRiemannianMetric I M, ∀ x (v w : TangentSpace I x),
       h.inner x v w = ∑ᶠ i, ρ i x * G i k (extChartAt I i x)
         (mfderiv I 𝓘(ℝ, E) (extChartAt I i) x v)
@@ -143,7 +108,7 @@ theorem exists_smooth_approximants_sigmaCompact_chart {n : ℕ∞ω}
   have hfin : ∀ x : M, (support fun i => ρ i x).Finite := fun x =>
     (ρ.locallyFinite.point_finite x).subset fun i hi => hi
   refine ⟨gSeq, ?_, ?_⟩
-  · -- bilipschitz bounds
+  ·
     intro k x w
     set η : ℝ := 1 / ((k : ℝ) + 2) with hη
     have hη0 : 0 < η := by positivity
@@ -225,7 +190,7 @@ theorem exists_smooth_approximants_sigmaCompact_chart {n : ℕ∞ω}
       nlinarith only [mul_nonneg hη0.le (sub_nonneg.mpr hη1)]
     · refine hup.trans (mul_le_mul_of_nonneg_right ?_ hgnn)
       nlinarith only [hη0, sq_nonneg η]
-  · -- chart `C²` convergence on compact subsets of chart targets
+  ·
     intro q L hL hLt
     obtain ⟨L', hL'c, hLL', hL't⟩ := exists_compact_between hL (isOpen_extChartAt_target q) hLt
     have hS : IsCompact ((extChartAt I q).symm '' L') :=
@@ -277,10 +242,6 @@ theorem exists_smooth_approximants_sigmaCompact_chart {n : ℕ∞ω}
       (fun i _ => (contDiffOn_transitionTerm i q (ρ i).contMDiff (hρs i) (hb2 i)).mono hVt)).congr
       hVo hLL' hglued hlimit
 
-/-- **CM5.a (frozen form).** On a σ-compact manifold with a boundaryless model, a `C^n` metric
-`g`, `2 ≤ n`, is approximated by smooth metrics that are `(1 ± 1/(k+2))`-bilipschitz to `g`
-everywhere and whose sectional curvature is eventually `≥ κ - ε` on every compact set `C` on which
-the finite-order sectional curvature of `g` is `≥ κ`. -/
 theorem exists_smooth_approximants_sigmaCompact {n : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) (hn : (2 : ℕ∞ω) ≤ n) :
     ∃ gSeq : ℕ → SmoothRiemannianMetric I M,

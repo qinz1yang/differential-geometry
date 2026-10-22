@@ -2,24 +2,16 @@ import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainEdgeSetEqOCL
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainCoverAtOCL
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainSlimM2DomainZSP35
 
-/-!
-# Draft 74, the chain-level slim / zero facts at `D_R` used by the face facts
-
-Lane S-JUNCTIONS (by S-JUNCTIONS5), G30 (suffix `_JN74`). The facts of `slim_piece_facts_ZSP35` and
-`slimPiece_spec_ZSP35` at the produced cut choice `D_R` in the form the face facts need, together
-with the relative boundary of `D₃` as the set of arc end values.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry GC.Endpoint GC.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Analysis
 open DifferentialGeometry.Topology
-open GC.GraphManifold GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -38,13 +30,11 @@ variable (S : ClosedChainEZRowsSource_RGC K R M δ εr Λz) (B : ClosedBases74 S
   (hT : ClosedStrategyBelowV4 T (closedStrategyCompleteV4C (earlyDataSharedV4 K)))
   (hεr : εr < 1 / 2)
 
-/-- **The slim piece of `D_R` is the `f₃`-preimage of `D₃`**. -/
 theorem slimPiece_eq_preimage_JN74 :
     S.chain.slimPiece_ZSP35 (S.goodCut_OCL B hT hεr).K₃.carrier =
       S.chain.slimMap_ZSP35 ⁻¹' (S.goodCut_OCL B hT hεr).D₃.carrier :=
   ((S.goodCut_OCL B hT hεr).slimSet_eq).symm
 
-/-- **The slim piece meets `∂Z` in `f₃⁻¹(K₃ ∩ F₃)`, and `∂(slim piece) = f₃⁻¹(∂D₃)`**. -/
 theorem slimPiece_frontier_facts_JN74 :
     S.chain.slimPiece_ZSP35 (S.goodCut_OCL B hT hεr).K₃.carrier ∩
         frontier S.chain.zeroUnion_ZSP35 =
@@ -59,7 +49,6 @@ theorem slimPiece_frontier_facts_JN74 :
     (S.goodCut_OCL B hT hεr).K₃_faces (S.goodCut_D₃_reg_OCL B hT hεr)
   exact ⟨h.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2⟩
 
-/-- **The relative boundary of a compact smooth one-domain is the set of its arc end values.** -/
 theorem relFrontier_iff_arcEnd_JN74 {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
     {Bs : Set H} {D : SmoothCompactOneDomain_BCF Bs} {y : H} :
     y ∈ D.carrier \ Subtype.val '' interior (Subtype.val ⁻¹' D.carrier : Set Bs) ↔
@@ -77,8 +66,6 @@ theorem relFrontier_iff_arcEnd_JN74 {H : Type*} [NormedAddCommGroup H] [NormedSp
     · exact Or.inl (by simp [iccEnd])
     · exact Or.inr (by simp [iccEnd])
 
-/-- **The frontier of `M₂` and the slim piece's part of it at `D_R`**:
-`∂M₂ = (∂M₁ ∖ slim piece) ∪ (∂ slim piece ∖ ∂M₁)` and `slim piece ∩ M₂ = ∂ slim piece ∖ ∂M₁`. -/
 theorem M₂_frontier_facts_JN74 :
     frontier (S.goodCut_OCL B hT hεr).M₂ =
       (frontier (interior S.chain.zeroUnion_ZSP35)ᶜ \
@@ -99,14 +86,11 @@ theorem M₂_frontier_facts_JN74 :
   obtain ⟨-, -, hfr, -, hsm, -⟩ := hM
   exact ⟨hfr, hsm⟩
 
-/-- `∂M₁ ⊆ ∂Z` and `∂Z ⊆ ∂M₁` (`M₁ = (int Z)ᶜ`). -/
 theorem frontier_M₁_eq_zero_JN74 (hεr : εr < 1 / 2) :
     frontier (interior S.chain.zeroUnion_ZSP35)ᶜ = frontier S.chain.zeroUnion_ZSP35 :=
   Subset.antisymm (by rw [frontier_compl]; exact frontier_interior_subset)
     (S.chain.slim_zero_domain_ZSP35 hεr).2
 
-/-- **A point of the slim piece on `∂Z` lies over a face point, which is an arc end value of
-`D₃`** (`f₃ x ∈ K₃ ∩ F₃`, `K₃_faces`, `goodCut_D₃_bdry_OCL`). -/
 theorem facePoint_arcEnd_JN74 {x : M.X}
     (hxS : x ∈ S.chain.slimPiece_ZSP35 (S.goodCut_OCL B hT hεr).K₃.carrier)
     (hxZ : x ∈ frontier S.chain.zeroUnion_ZSP35) :
@@ -133,7 +117,6 @@ theorem facePoint_arcEnd_JN74 {x : M.X}
   obtain ⟨k, b, hkb⟩ := (relFrontier_iff_arcEnd_JN74 (D := S.chain.slimD₃_OCL hεr)).1 hb
   exact ⟨k, b, hkb, hF⟩
 
-/-- **A point of `∂(slim piece)` lies over an arc end value of `D₃`**. -/
 theorem frontier_slim_arcEnd_JN74 {x : M.X}
     (hx : x ∈ frontier (S.chain.slimPiece_ZSP35 (S.goodCut_OCL B hT hεr).K₃.carrier)) :
     ∃ (k : Fin (S.chain.slimD₃_OCL hεr).m) (b : Bool),
@@ -141,7 +124,6 @@ theorem frontier_slim_arcEnd_JN74 {x : M.X}
   rw [(S.slimPiece_frontier_facts_JN74 B hT hεr).2] at hx
   exact (relFrontier_iff_arcEnd_JN74 (D := S.chain.slimD₃_OCL hεr)).1 hx
 
-/-- **A point over an arc end value of `D₃` lies on `∂(slim piece)` and in the slim piece**. -/
 theorem mem_frontier_slim_of_arcEnd_JN74 {x : M.X} (k : Fin (S.chain.slimD₃_OCL hεr).m)
     (b : Bool)
     (hx : S.chain.slimMap_ZSP35 x = (S.chain.slimD₃_OCL hεr).arc k (iccEnd b)) :
@@ -154,7 +136,6 @@ theorem mem_frontier_slim_of_arcEnd_JN74 {x : M.X} (k : Fin (S.chain.slimD₃_OC
   · have h2 : x ∈ S.chain.slimMap_ZSP35 ⁻¹' (S.goodCut_OCL B hT hεr).D₃.carrier := hb.1
     exact (S.slimPiece_eq_preimage_JN74 B hT hεr).symm ▸ h2
 
-/-- **A point of the slim piece on `∂M₁` lies over a face point**. -/
 theorem facePoint_of_frontier_slim_JN74 {x : M.X}
     (hxS : x ∈ S.chain.slimPiece_ZSP35 (S.goodCut_OCL B hT hεr).K₃.carrier)
     (hxM : x ∈ frontier (interior S.chain.zeroUnion_ZSP35)ᶜ) :

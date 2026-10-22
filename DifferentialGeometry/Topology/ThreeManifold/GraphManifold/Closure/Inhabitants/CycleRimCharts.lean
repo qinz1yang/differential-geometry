@@ -1,20 +1,15 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.CycleNecks
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.CycleIncidence
 
-/-!
-The four full-circle ambient rim charts are the genuine compositions of the polar rim with
-the separated stereographic necks, with the true inner and antipodal outer vertex inequalities.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Manifold DifferentialGeometry DifferentialGeometry.Topology
-open DifferentialGeometry.Topology.Manifold GC.Endpoint GC.GraphManifold.Assembly
+open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff InnerProductSpace
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 attribute [local instance] Handle.closedCellChartedSpaceSucc Handle.closedCellIsManifold
 
@@ -376,4 +371,4 @@ theorem cycleRimChart_quadrant {b e : Bool} {p : Circle × (ℝ × ℝ)}
       subst a
       exact cycleRimChart_other_handle hp ha
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

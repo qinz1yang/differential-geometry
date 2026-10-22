@@ -1,19 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.LPA05SublevelTypeClause
 
-/-!
-# LPA05's sublevel types: the typed sublevels are compact (consumer)
-
-* `isCompact_of_partialDiffeomorph_image`: a set inside the source of a partial diffeomorphism
-  whose image is compact is compact.
-* `isCompact_of_sublevel_types`: a set of a compact source with one of the five types of
-  `lpa05_selected_sublevel_types_withCarrier` (the whole source, or carried onto a disc core of a
-  soul bundle over `Fin 0 → ℝ`, `AddCircle 1` or a compact surface) is compact.
-* `lpa05_selected_sublevels_typed_and_compact`: in LPA05's selection, every actual sublevel
-  `{η_c ≤ ρ}`, `ρ ∈ [1/5, 2]`, of every selected zero-model ball is compact AND has one of LFR54's
-  types (the compact model with LFR53's type of the oriented source; `D³`; `S¹ × D²`;
-  `ℝP³ ∖ int D³`; `D(o(K))`), on the same selection.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -34,8 +20,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "I3" => 𝓘(ℝ, EuclideanSpace ℝ (Fin 3))
 
-/-- **Compact images pull back along partial diffeomorphisms.** A set `A ⊆ dom Ψ` whose image
-`Ψ '' A` is compact is compact (it is the image of `Ψ '' A` under the continuous inverse). -/
 theorem isCompact_of_partialDiffeomorph_image {M N : Type*} [TopologicalSpace M]
     [ChartedSpace E3 M] [TopologicalSpace N] [ChartedSpace E3 N]
     (Ψ : PartialDiffeomorph I3 I3 M N ∞) {A : Set M} (hA : A ⊆ Ψ.source)
@@ -48,9 +32,6 @@ theorem isCompact_of_partialDiffeomorph_image {M N : Type*} [TopologicalSpace M]
   rw [← hsymm]
   exact hK.image_of_continuousOn (Ψ.symm.contMDiffOn.continuousOn.mono htgt)
 
-/-- **The five sublevel types are compact.** In a compact source, a set that is the whole source
-or is carried by an ambient partial diffeomorphism onto a disc core of a soul bundle over
-`Fin 0 → ℝ`, `AddCircle 1` or a compact surface is compact. -/
 theorem isCompact_of_sublevel_types {M : Type} [TopologicalSpace M] [ChartedSpace E3 M]
     [IsManifold I3 ∞ M] [CompactSpace M] {oM : ManifoldOrientation I3 M 3} {Nc : Type}
     [TopologicalSpace Nc] [ChartedSpace E3 Nc] {A : Set M}
@@ -69,9 +50,6 @@ theorem isCompact_of_sublevel_types {M : Type} [TopologicalSpace M] [ChartedSpac
   · exact isCompact_of_partialDiffeomorph_image Ψ hAs (hΨA ▸ isCompact_discCore D T₀)
   · exact isCompact_of_partialDiffeomorph_image Ψ hAs (hΨA ▸ isCompact_discCore D T₀)
 
-/-- **The selected sublevels are typed and compact.** In LPA05's selection with the carrier and
-the compact metric, for oriented sources, every actual sublevel `{η_c ≤ ρ}`, `ρ ∈ [1/5, 2]`, of
-every selected zero-model ball is compact and has one of LFR54's types. -/
 theorem lpa05_selected_sublevels_typed_and_compact
     {β : ℕ → ℝ} (hβ : 0 < β 1) (hβone : β 1 < 1) {ζ : ℝ} (hβζ : β 1 < ζ) (hζone : ζ < 1) :
     ∃ ε δ' Λ' : ℝ, 0 < ε ∧ ε < 1 / 4 ∧ 0 < δ' ∧ 0 < Λ' ∧

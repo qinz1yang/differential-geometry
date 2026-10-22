@@ -6,7 +6,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Curvature.DimensionThree
@@ -183,4 +183,4 @@ theorem hamilton_ivey_negative_ratio_tendsto_zero
         l (𝓝 0) := hratio.inv_tendsto_atTop
     simpa only [inv_div] using hinv
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

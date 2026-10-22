@@ -4,11 +4,10 @@ import DifferentialGeometry.Geometry.Connection.LeviCivita.Defs
 import DifferentialGeometry.Geometry.Metric.DeTurck.ConnectionDifference.Basic
 import DifferentialGeometry.Geometry.Connection.TensorNabla.Connection.Endomorphism
 
-
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open DifferentialGeometry.Tensor.Coordinates
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
@@ -25,7 +24,6 @@ private abbrev CylinderModel := SphereModel × ℝ
 
 private local instance cylinderConnectionSphereDimension :
     Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
-
 
 theorem shrinkingCylinder_chartChristoffelContraction (s : ℝ) (hs : s < 1)
     (p : SpatialNeckCylinder) (y : CylinderModel)
@@ -70,7 +68,6 @@ theorem shrinkingCylinder_chartChristoffelContraction (s : ℝ) (hs : s < 1)
       rw [shrinkingCylinder_chartGramBilin_in_coordinates s hs p y hy]
       simp only [lineProductMetricForm_apply, zero_mul, add_zero]
 
-
 theorem shrinkingCylinder_chartChristoffel_eq (s t : ℝ) (hs : s < 1) (ht : t < 1)
     (p : SpatialNeckCylinder) (y : CylinderModel)
     (hy : y ∈ (extChartAt SpatialNeckCylinderModel p).target)
@@ -88,7 +85,6 @@ theorem shrinkingCylinder_chartChristoffel_eq (s t : ℝ) (hs : s < 1) (ht : t <
     Module.Basis.repr_self_apply, mul_ite, mul_one, mul_zero,
     Finset.sum_ite_eq, Finset.sum_ite_eq', Finset.mem_univ, ite_true,
     Module.Basis.repr_sum_self] using hcoord
-
 
 theorem shrinkingCylinder_leviCivita_apply_eq (s t : ℝ) (hs : s < 1) (ht : t < 1)
     (x : SpatialNeckCylinder)
@@ -116,10 +112,9 @@ theorem shrinkingCylinder_leviCivita_apply_eq (s t : ℝ) (hs : s < 1) (ht : t <
         hcorrection]
     _ = _ := (LeviCivita_chart_apply (scalarOneShrinkingCylinderMetric t ht) x hx hsigma v).symm
 
-
 theorem shrinkingCylinder_connectionDifference_eq_zero
     (s t : ℝ) (hs : s < 1) (ht : t < 1) :
-    DifferentialGeometry.PDE.DeTurck.connectionDifference
+    DifferentialGeometry.RicciFlow.DeTurck.connectionDifference
       (scalarOneShrinkingCylinderMetric s hs) (scalarOneShrinkingCylinderMetric t ht) = 0 := by
   classical
   funext x
@@ -130,16 +125,15 @@ theorem shrinkingCylinder_connectionDifference_eq_zero
   obtain ⟨sigma, hsigma⟩ := ContMDiffSection.exists_eq_at
     (I := SpatialNeckCylinderModel) (n := (⊤ : ℕ∞))
     (F := CylinderModel) (V := (TangentSpace SpatialNeckCylinderModel : SpatialNeckCylinder → Type _)) x w
-  have hdiff := DifferentialGeometry.PDE.DeTurck.connectionDifference_apply
+  have hdiff := DifferentialGeometry.RicciFlow.DeTurck.connectionDifference_apply
     (scalarOneShrinkingCylinderMetric s hs) (scalarOneShrinkingCylinderMetric t ht)
     sigma.mdifferentiableAt v
   have heq := shrinkingCylinder_leviCivita_apply_eq s t hs ht x (fun y => sigma y)
     sigma.mdifferentiableAt v
-  have hzero : DifferentialGeometry.PDE.DeTurck.connectionDifference
+  have hzero : DifferentialGeometry.RicciFlow.DeTurck.connectionDifference
       (scalarOneShrinkingCylinderMetric s hs) (scalarOneShrinkingCylinderMetric t ht)
         x (sigma x) v = 0 := hdiff.trans (sub_eq_zero.mpr heq)
   simpa only [hsigma, Pi.zero_apply, zero_apply] using hzero
-
 
 theorem shrinkingCylinder_connectionEndomorphism_eq
     (s t : ℝ) (hs : s < 1) (ht : t < 1) (p : SpatialNeckCylinder) (y : CylinderModel) :
@@ -166,4 +160,4 @@ theorem shrinkingCylinder_connectionEndomorphism_eq
   · rw [DifferentialGeometry.TensorLieDeriv.connectionEndomorphismInChartL_apply_of_notMem _ p hy,
       DifferentialGeometry.TensorLieDeriv.connectionEndomorphismInChartL_apply_of_notMem _ p hy]
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

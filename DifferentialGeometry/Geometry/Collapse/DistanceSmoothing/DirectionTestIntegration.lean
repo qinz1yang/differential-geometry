@@ -2,18 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.RankOneSmoothingDerivative
 import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.ChartDistanceDini
 import DifferentialGeometry.Analysis.Calculus.DistanceSmoothing.SeminormMollification
 
-/-!
-# Integrating a minimizing-direction test along a curve (the Riemannian step of FC16)
-
-Let `η` be differentiable along a curve `c` of speed at most one avoiding `q`, and suppose that
-at every point of the curve EVERY minimizing unit direction `w` toward `q` satisfies
-`|dη(X) - g(w, X)| ≤ K |X|`. Then `η + d_q` changes by at most `K` times the parameter length.
-
-Only the UPPER first variation of the distance is used: the smooth upper support
-`infDist_upper_support_of_isClosed` at each point of the curve, once along the curve and once
-along its reversal. No differentiability of the distance (and no Rademacher theorem) is used.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -41,8 +29,6 @@ variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
-/-- The local step: at a point of the curve, `η + d_q` is dominated near the point by a
-function differentiable at the point with derivative of absolute value at most `K`. -/
 private theorem local_direction_test_step (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm g) {q : M} {η : M → ℝ} {c : ℝ → M} {t K : ℝ}
     (hc : MDifferentiableAt 𝓘(ℝ, ℝ) I c t)
@@ -93,10 +79,6 @@ private theorem increment_lt_of_hasDerivAt {ψ : ℝ → ℝ} {D c t : ℝ}
   rw [slope_def_field, div_lt_iff₀ hpos] at hs
   exact hs
 
-/-- **Integration of a minimizing-direction test (the Riemannian step of FC16).** Along a curve
-of speed at most one on `[a, b]` avoiding `q`, if EVERY minimizing unit direction `w` toward `q`
-at every point satisfies `|dη(X) - g(w, X)| ≤ K |X|_g`, then `η + d_q` changes by at most
-`K (b - a)`. -/
 theorem abs_sub_le_of_minimizingDirection_test (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm g) {q : M} {η : M → ℝ} {c : ℝ → M} {a b K : ℝ} (hab : a ≤ b)
     (hc : ∀ t ∈ Icc a b, MDifferentiableAt 𝓘(ℝ, ℝ) I c t)

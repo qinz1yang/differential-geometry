@@ -4,6 +4,7 @@ Modified by: Ziyang Qin
 -/
 import DifferentialGeometry.Tensor.Product.Pretrivialization
 import DifferentialGeometry.Tensor.Product.Fiber
+
 open DifferentialGeometry.Tensor.Product
 
 open scoped Topology
@@ -30,7 +31,6 @@ variable [TopologicalSpace B]
 
 section
 section TensorFiberTopology
-
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
 variable {B : Type*} [TopologicalSpace B]
@@ -373,7 +373,6 @@ theorem tensorProduct_trivializationAt_baseSet (x₀ : B) :
 end Bundle.TensorProduct
 
 end
-
 
 open scoped Manifold
 

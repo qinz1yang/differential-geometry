@@ -5,26 +5,17 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.PersistSame_O3
 
 set_option autoImplicit false
 
-/-! CH12-O33 G2 (R4e) — event-time cover by the same-point persistence route (lead ruling).
-At an event time `a`: S38 right family `(Q, G)`; the point `q` stays `(w'/2)`-thick at the same
-point for `t ↓ a` (`hpersist_same_O33`); every such `t` near `a` is regular (S38 gap), so the
-regular cover (`cover_regular_of_done_O27` at `w/2`) puts `q` in some core image; a fixed index
-occurs for arbitrarily small `t - a` (`exists_frequent_index_O33`); the right-limit pull-back
-`hlim` ([FROZEN] CH12-O33 G2 addendum) gives `q` in the image at time `a`; the radius `w'⁻¹`
-follows from `hpi07_thick_transfer_O27` at time `a`. -/
-
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology Set
-open Manifold GC.LongTime
+open DifferentialGeometry.RicciFlow.Surgery.Topology Set
+open Manifold DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff ENNReal
 universe u
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-/-- Thickness in a family metric on the stage `Q` of a regular slice, read in the slice. -/
 theorem thick_slice_of_family_O33 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (s : RegularSlice F.observation) {Q : OrientedThreeStage.{u}}
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (s : RegularSlice F.observation) {Q : OrientedThreeStage.{u}}
     (hst : s.stage = Q) (m : Q.Metric) (hm : HEq s.metric m) (q : Q.Carrier) (w ρ : ℝ)
     (hc : curvatureRadius (scaleMetric s.time⁻¹ (inv_pos.mpr s.positive) m) q = ENNReal.ofReal ρ)
     (hv : ENNReal.ofReal (w * ρ ^ 3) ≤
@@ -38,9 +29,8 @@ theorem thick_slice_of_family_O33 {P : OrientedThreeStage.{u}} {g : P.Metric}
   obtain rfl := eq_of_heq hm
   exact ⟨hc, hv⟩
 
-/-- `sliceCast` equation, transported to the common stage `Q`. -/
 theorem cast_eq_of_sliceCast_O33 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (s : RegularSlice F.observation) {Q : OrientedThreeStage.{u}}
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (s : RegularSlice F.observation) {Q : OrientedThreeStage.{u}}
     (hst : s.stage = Q) (x : (postStage F.observation s.time).Carrier) (q : Q.Carrier)
     (h : sliceCast_CX4 s x =
       cast (congrArg (fun Q : OrientedThreeStage.{u} => Q.Carrier) hst.symm) q) :
@@ -50,7 +40,6 @@ theorem cast_eq_of_sliceCast_O33 {P : OrientedThreeStage.{u}} {g : P.Metric}
   unfold sliceCast_CX4 at h
   simpa using h
 
-/-- Finite pigeonhole for a property monotone in `δ`. -/
 theorem exists_frequent_index_O33 {n : ℕ} (Pr : Fin n → ℝ → Prop)
     (hmono : ∀ i δ δ', δ ≤ δ' → Pr i δ → Pr i δ')
     (h : ∀ δ : ℝ, 0 < δ → ∃ i, Pr i δ) : ∃ i, ∀ δ : ℝ, 0 < δ → Pr i δ := by
@@ -67,10 +56,8 @@ theorem exists_frequent_index_O33 {n : ℕ} (Pr : Fin n → ℝ → Prop)
   obtain ⟨i, hi⟩ := h ((1 + ∑ i, (δ i)⁻¹)⁻¹) (inv_pos.mpr (by linarith))
   exact hP i (hmono i _ (δ i) (hmle i) hi)
 
-/-- **R4e, event times** ([FROZEN] CH12-O33 G2 conclusion), from the regular-time data and the
-right-limit pull-back `hlim` ([FROZEN] CH12-O33 G2 addendum). -/
 theorem cover_event_of_lim_O33 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (K count : ℕ)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K count : ℕ)
     (model : Fin count → FiniteVolumeHyperbolicModel.{u}) (Tr : ∀ i, HyperbolicTruncation (model i))
     (start : Fin count → ℝ) (α : Fin count → ℝ → ℝ)
     (Ω : ∀ i, TopologicalSpace.Opens (ℝ × (model i).Carrier))
@@ -128,7 +115,6 @@ theorem cover_event_of_lim_O33 {P : OrientedThreeStage.{u}} {g : P.Metric}
     (by linarith [abs_nonneg (Tg i), abs_nonneg (Td i), hTi i])
   have hw'pos : 0 < w' := hw.trans_le hww'
   have hT₀a : T₀ ≤ a := (le_max_left _ _).trans hT
-  -- the right family at the event time `a`
   obtain ⟨Q, G, ε0, hε0, hsm, hQ, hpost, hslices⟩ := exists_smooth_right_family_S38 F.observation hev
   obtain ⟨hcrq, hthq⟩ := thick_cast_of_post_O27 F a hQ (G a) hpost (inv_pos.mpr ha0) p w' r hcr hth
   obtain ⟨q, hq⟩ : ∃ q : Q.Carrier,
@@ -136,7 +122,6 @@ theorem cover_event_of_lim_O33 {P : OrientedThreeStage.{u}} {g : P.Metric}
   rw [← hq] at hcrq hthq
   obtain ⟨ε1, hε1, hpers⟩ := hpersist_same_O33 Q G a ε0 ha0 hε0 hsm w' hw'pos q r hr hcrq hthq
   obtain ⟨ε2, hε2, -, hgap⟩ := exists_eventFree_gap_S38 F.observation (te := a)
-  -- for every `δ > 0`, `q` lies in a core image at some regular time in `(a, a + δ]`
   have hfreq : ∀ δ : ℝ, 0 < δ → ∃ i, ∃ (t : ℝ) (ht : start i ≤ t)
       (hQt : postStage F.observation t = Q), a < t ∧ t ≤ a + δ ∧
         ∃ y ∈ riemannianBallOf (model i).metric (model i).basepoint N,
@@ -179,4 +164,4 @@ theorem cover_event_of_lim_O33 {P : OrientedThreeStage.{u}} {g : P.Metric}
       (by linarith [abs_nonneg (Td i), abs_nonneg (start i), hTi i])) w' hw'pos
     (hw'0.trans (hw0le i)) y (riemannianBallOf_mono _ _ (by linarith) hy) r hr hcr hth
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

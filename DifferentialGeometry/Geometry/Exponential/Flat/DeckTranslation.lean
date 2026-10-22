@@ -5,21 +5,6 @@ import DifferentialGeometry.Topology.Manifold.SmoothOrientationPullback
 import DifferentialGeometry.Topology.Manifold.SmoothOrientationCompatible
 import Mathlib.Analysis.InnerProductSpace.PiL2
 
-/-!
-# SF4(b), core: the deck group of a flat orientable surface consists of translations
-
-* `smoothOrientation_model_apply_eq`: a smooth orientation of a model vector space is constant.
-* `det_mfderiv_pos_of_comp_eq`: if `F : E → M` is a smooth map with bijective differentials into an
-  oriented manifold and `γ : E → E` satisfies `F ∘ γ = F`, then `γ` preserves orientation.
-* `flat_deck_apply_eq_add`: for a complete flat orientable surface, every deck transformation of
-  `exp_p` (the tree's `coveringDeckGroup`) is a translation `z ↦ z + c`.
-
-Route: a deck map is smooth with derivative a `g_p`-isometry (RadialFlat); conjugated by a
-`g_p`-orthonormal coordinate map it is an affine isometry of the Euclidean plane (mean value and
-Mazur–Ulam); it is fixed-point free (free deck action) and orientation preserving (pull-back of the
-orientation of `M` is constant on the plane), hence a translation.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -33,7 +18,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M]
 
-/-- A smooth orientation of a (connected) model vector space is constant. -/
 theorem smoothOrientation_model_apply_eq (O : SmoothOrientation 𝓘(ℝ, E) E) (z w : E) :
     O.val z = O.val w := by
   have h := O.property 0
@@ -51,8 +35,6 @@ theorem smoothOrientation_model_apply_eq (O : SmoothOrientation 𝓘(ℝ, E) E) 
   have hι : Continuous ι := continuous_id.subtype_mk _
   exact (h.comp_continuous hι).apply_eq_of_preconnectedSpace z w
 
-/-- A self-map of the model space commuting with a smooth map with bijective differentials into an
-oriented manifold preserves orientation. -/
 theorem det_mfderiv_pos_of_comp_eq {F : E → M} (hF : ContMDiff 𝓘(ℝ, E) I ∞ F)
     (hbij : ∀ z, Bijective (mfderiv 𝓘(ℝ, E) I F z)) (oM : SmoothOrientation I M)
     {γ : E → E} (hγ : MDifferentiable 𝓘(ℝ, E) 𝓘(ℝ, E) γ) (hγF : ∀ z, F (γ z) = F z) (z : E) :
@@ -121,7 +103,6 @@ variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 variable [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
 
-/-- A deck transformation of a flat `exp_p` has `g_p`-isometric derivative. -/
 theorem flat_deck_inner_mfderiv (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g)
     (hR : ∀ x (X Y Z : TangentSpace I x), riemannOp (LeviCivita (I := I) g) x X Y Z = 0)
@@ -154,8 +135,6 @@ theorem flat_deck_inner_mfderiv (g : SmoothRiemannianMetric I M)
   refine (hflat (γ • x) _ _).trans ((key _ _ _ _ _ _ hbase (hchain v) (hchain w)).trans
     (hflat x v w).symm)
 
-/-- SF4(b) core: on a complete flat orientable surface every deck transformation of `exp_p` is a
-translation. -/
 theorem flat_deck_apply_eq_add (hdim : Module.finrank ℝ E = 2) [ConnectedSpace M]
     (o : DifferentialGeometry.ManifoldOrientation I M 2)
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
@@ -175,7 +154,6 @@ theorem flat_deck_apply_eq_add (hdim : Module.finrank ℝ E = 2) [ConnectedSpace
     exact L.bijective
   let o' : DifferentialGeometry.ManifoldOrientation I M (Module.finrank ℝ E) := hdim ▸ o
   let oM : SmoothOrientation I M := smoothOrientationOfManifoldOrientation I o'
-  -- the deck map and its inverse
   let Γ : E → E := fun y => γ • y
   let Γi : E → E := fun y => γ⁻¹ • y
   have hΓ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, E) ∞ Γ := coveringDeckGroup_contMDiff hloc γ
@@ -197,7 +175,6 @@ theorem flat_deck_apply_eq_add (hdim : Module.finrank ℝ E = 2) [ConnectedSpace
     rw [← sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _), ← real_inner_self_eq_norm_sq,
       ← real_inner_self_eq_norm_sq]
     exact h
-  -- orthonormal coordinates for g_p
   let e := (stdOrthonormalBasis ℝ (TangentSpace I p)).repr
   let T := EuclideanSpace ℝ (Fin (Module.finrank ℝ (TangentSpace I p)))
   let eL : E ≃ₗ[ℝ] T := e.toLinearEquiv
@@ -234,7 +211,6 @@ theorem flat_deck_apply_eq_add (hdim : Module.finrank ℝ E = 2) [ConnectedSpace
   have hφsn : ∀ y v, ‖fderiv ℝ φ.symm y v‖ ≤ ‖v‖ := fun y v => by
     rw [show fderiv ℝ φ.symm y = _ from (hφderiv Γi hΓid y).fderiv, hnorm' γ⁻¹ y v]
   obtain ⟨A, hA⟩ := exists_affineIsometryEquiv_of_fderiv_norm_le φ hφd hφn hφsd hφsn
-  -- linear part of A = conjugate of DΓ
   set L := A.linearIsometryEquiv
   have hAfd : ∀ y, HasFDerivAt (⇑A) ((L : T ≃L[ℝ] T) : T →L[ℝ] T) y := by
     intro y

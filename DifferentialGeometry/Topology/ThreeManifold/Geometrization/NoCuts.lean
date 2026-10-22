@@ -6,7 +6,7 @@ set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology
 open scoped Manifold ContDiff Topology
-namespace GC.Endpoint
+namespace DifferentialGeometry.Topology.ThreeManifold
 universe u
 
 namespace NoCuts
@@ -131,7 +131,7 @@ def assembly : SmoothAssembly (boundary P) := by
     change d.val.symm x.val = (boundary P).quotientMap x.val
     rw [quotientMap_eq_reconstruction_symm]
 
-def geometricDecomposition (G : GC.Geometry.GeometricStructure (𝓡 3) P.Carrier) :
+def geometricDecomposition (G : DifferentialGeometry.Geometry.GeometricStructure (𝓡 3) P.Carrier) :
     GeometricDecomposition P where
   carrier := carrier P
   components := components P
@@ -150,7 +150,7 @@ def geometricDecomposition (G : GC.Geometry.GeometricStructure (𝓡 3) P.Carrie
           ((carrier P).pieceInterior ⊤).isOpen)
     exact (carrier P).interiorGeometryOfOriginal ⊤
       (G.pullback (pieceInteriorDiffeomorph P) :
-        GC.Geometry.GeometricStructure (𝓡 3) ((carrier P).pieceInterior ⊤))
+        DifferentialGeometry.Geometry.GeometricStructure (𝓡 3) ((carrier P).pieceInterior ⊤))
 
 end NoCuts
-end GC.Endpoint
+end DifferentialGeometry.Topology.ThreeManifold

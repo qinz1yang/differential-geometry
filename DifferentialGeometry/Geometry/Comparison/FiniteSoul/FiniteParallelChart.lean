@@ -4,23 +4,6 @@ import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.Coefficient
 import DifferentialGeometry.Geometry.Geodesic.Equation.MetricSprayFiniteRegularity
 import DifferentialGeometry.Geometry.Metric.Pullback.FiniteCoefficients
 
-/-!
-# Finite-order parallel transport: the chart toolkit (lane CMS3-PT, group G1)
-
-* `extChartAt_tangent_zero_snd_eq_mfderiv`: the fibre coordinate of the tangent chart at `⟨q, 0⟩` is
-  `dφ_q`.
-* `chartCoeffFinite_transition`, `contDiffOn_chartCoeffFinite`, `isCoercive_chartCoeffFinite`: the chart
-  coefficients pull back along chart transitions, are `C^{r+1}` and coercive (public versions of private
-  lemmas of `Curvature/Riemann/FiniteMetric.lean`).
-* `fderiv_fderiv_chartTransition`: the polarized chart naturality of `raisedKoszulOp`
-  (the chart instance of `Analysis.fderiv_fderiv_eq_raisedKoszulOp_of_pullback`).
-* `hasDerivWithinAt_fderiv_apply_of_pullback`: Euclidean transfer of the parallel ODE along a `C²`
-  change of coordinates.
-* `raisedKoszulOp_add_raisedKoszulOp_flip`: metric compatibility of the Koszul operator.
-* `eqOn_Icc_of_hasDerivWithinAt_linear`: uniqueness for linear ODEs on `Icc` (Grönwall).
-* geodesic chart equations and the transfer of the parallel ODE to every chart.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -36,9 +19,6 @@ section Euclidean
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- **Uniqueness for a linear ODE on `Icc`** (derivatives within `Icc`): two solutions of
-`Y' = A t Y` that agree at one time agree everywhere. Grönwall, through Mathlib's
-`ODE_solution_unique_of_mem_Icc_right/_left`. -/
 theorem eqOn_Icc_of_hasDerivWithinAt_linear {A : ℝ → E →L[ℝ] E} {K : ℝ≥0} {α β t₀ : ℝ}
     (hA : ∀ t ∈ Icc α β, ‖A t‖ ≤ K) {Y₁ Y₂ : ℝ → E}
     (hY₁c : ContinuousOn Y₁ (Icc α β)) (hY₂c : ContinuousOn Y₂ (Icc α β))
@@ -74,7 +54,6 @@ theorem eqOn_Icc_of_hasDerivWithinAt_linear {A : ℝ → E →L[ℝ] E} {K : ℝ
   · exact hleft ⟨ht.1, h⟩
   · exact hright ⟨h, ht.2⟩
 
-/-- The derivative of a field of symmetric bilinear forms is symmetric in the last two slots. -/
 theorem fderiv_apply_symm_of_eventually {b : E → E →L[ℝ] E →L[ℝ] ℝ} {y : E}
     (hb : DifferentiableAt ℝ b y) (hsymm : ∀ᶠ z in 𝓝 y, ∀ u v : E, b z u v = b z v u)
     (a u v : E) : fderiv ℝ b y a u v = fderiv ℝ b y a v u := by
@@ -103,8 +82,6 @@ local instance bilinNormedGroupPT : NormedAddCommGroup (E →L[ℝ] E →L[ℝ] 
 local instance bilinNormedSpacePT : NormedSpace ℝ (E →L[ℝ] E →L[ℝ] ℝ) :=
   ContinuousLinearMap.toNormedSpace
 
-/-- **Metric compatibility of the Koszul operator.** For a symmetric coercive `B` and a `D` symmetric in
-its last two slots, `B (Γ u v) w + B v (Γ u w) = D u v w`, `Γ = raisedKoszulOp B D`. -/
 theorem raisedKoszulOp_add_raisedKoszulOp_flip {B : E →L[ℝ] E →L[ℝ] ℝ} (hB : IsCoercive B)
     (hBsymm : ∀ u v : E, B u v = B v u) (D : E →L[ℝ] E →L[ℝ] E →L[ℝ] ℝ)
     (hDsymm : ∀ a u v : E, D a u v = D a v u) (u v w : E) :
@@ -114,8 +91,6 @@ theorem raisedKoszulOp_add_raisedKoszulOp_flip {B : E →L[ℝ] E →L[ℝ] ℝ}
     MetricKoszul.koszul_cov_apply, hDsymm u w v]
   ring
 
-/-- **Euclidean transfer of the parallel ODE** along a `C²` change of coordinates `Φ` with `b = Φ^* c`:
-if `W' = −Γ_b(x', W)` at `t` (within `s`), then `(dΦ_x W)' = −Γ_c((Φ x)', dΦ_x W)`. -/
 theorem hasDerivWithinAt_fderiv_apply_of_pullback {U V : Set E} (hU : IsOpen U) (hV : IsOpen V)
     {b c : E → E →L[ℝ] E →L[ℝ] ℝ} {Φ : E → E}
     (hc : ContDiffOn ℝ 1 c V) (hcsymm : ∀ z ∈ V, ∀ u v : E, c z u v = c z v u)
@@ -141,7 +116,6 @@ theorem hasDerivWithinAt_fderiv_apply_of_pullback {U V : Set E} (hU : IsOpen U) 
 
 end Euclidean
 
-
 section Chart
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -149,7 +123,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] in
-/-- The fibre coordinate of the tangent chart at `⟨q, 0⟩` is the derivative of the chart at `q`. -/
 theorem extChartAt_tangent_zero_snd_eq_mfderiv (q : M) {x : M} (hx : x ∈ (chartAt H q).source)
     (v : E) :
     (extChartAt I.tangent (⟨q, 0⟩ : TangentBundle I M) (⟨x, v⟩ : TangentBundle I M)).2 =
@@ -159,7 +132,6 @@ theorem extChartAt_tangent_zero_snd_eq_mfderiv (q : M) {x : M} (hx : x ∈ (char
   rfl
 
 omit [FiniteDimensional ℝ E] in
-/-- `d(φ_q⁻¹) ∘ dφ_q = id` at a point of the chart source. -/
 theorem mfderiv_extChartAt_symm_apply_mfderiv {q x : M} (hx : x ∈ (chartAt H q).source) (v : E) :
     (mfderiv 𝓘(ℝ, E) I (extChartAt I q).symm (extChartAt I q x)
       (mfderiv I 𝓘(ℝ, E) (extChartAt I q) x v) : E) = v := by
@@ -169,7 +141,6 @@ theorem mfderiv_extChartAt_symm_apply_mfderiv {q x : M} (hx : x ∈ (chartAt H q
   exact congrArg (fun L : TangentSpace I x →L[ℝ] TangentSpace I x => L v) h
 
 omit [FiniteDimensional ℝ E] in
-/-- `dφ_q ∘ d(φ_q⁻¹) = id` at a point of the chart target. -/
 theorem mfderiv_extChartAt_apply_mfderiv_symm {q : M} {y : E} (hy : y ∈ (extChartAt I q).target)
     (w : E) :
     (mfderiv I 𝓘(ℝ, E) (extChartAt I q) ((extChartAt I q).symm y)
@@ -179,7 +150,6 @@ theorem mfderiv_extChartAt_apply_mfderiv_symm {q : M} {y : E} (hy : y ∈ (extCh
   exact congrArg (fun L : E →L[ℝ] E => L w) h
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
-/-- The source of a chart transition is open. -/
 theorem isOpen_transition_source (q₁ q₂ : M) :
     IsOpen ((extChartAt I q₁).symm ≫ extChartAt I q₂).source := by
   rw [PartialEquiv.trans_source, PartialEquiv.symm_source]
@@ -197,14 +167,12 @@ theorem mem_transition_source {q₁ q₂ x : M} (h₁ : x ∈ (chartAt H q₁).s
   exact h₂
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] in
-/-- The chart transition is smooth on its source. -/
 theorem contDiffOn_transition (q₁ q₂ : M) {m : ℕ∞} :
     ContDiffOn ℝ m (extChartAt I q₂ ∘ (extChartAt I q₁).symm)
       ((extChartAt I q₁).symm ≫ extChartAt I q₂).source :=
   (contDiffOn_ext_coord_change (I := I) (n := ∞) q₂ q₁).of_le (by exact_mod_cast le_top)
 
 omit [FiniteDimensional ℝ E] in
-/-- **Chart transition of the tangent chart:** `dφ_{q₂} = dT ∘ dφ_{q₁}`, `T = φ_{q₂} ∘ φ_{q₁}⁻¹`. -/
 theorem mfderiv_extChartAt_eq_fderiv_transition {q₁ q₂ x : M} (h₁ : x ∈ (chartAt H q₁).source)
     (h₂ : x ∈ (chartAt H q₂).source) (v : E) :
     (mfderiv I 𝓘(ℝ, E) (extChartAt I q₂) x v : E) =
@@ -225,7 +193,6 @@ theorem mfderiv_extChartAt_eq_fderiv_transition {q₁ q₂ x : M} (h₁ : x ∈ 
   exact congrArg (fun L : TangentSpace I x →L[ℝ] E => L v) hcomp
 
 omit [FiniteDimensional ℝ E] in
-/-- The derivative of a chart transition is `dφ_{q₂} ∘ d(φ_{q₁}⁻¹)`. -/
 theorem fderiv_transition_apply {q₁ q₂ : M} {y : E}
     (hy : y ∈ ((extChartAt I q₁).symm ≫ extChartAt I q₂).source) (w : E) :
     fderiv ℝ (extChartAt I q₂ ∘ (extChartAt I q₁).symm) y w =
@@ -242,7 +209,6 @@ theorem fderiv_transition_apply {q₁ q₂ : M} {y : E}
     mfderiv_extChartAt_apply_mfderiv_symm hy.1, hy']
 
 omit [FiniteDimensional ℝ E] in
-/-- The derivative of a chart transition is invertible on its source. -/
 theorem isInvertible_fderiv_transition {q₁ q₂ : M} {y : E}
     (hy : y ∈ ((extChartAt I q₁).symm ≫ extChartAt I q₂).source) :
     (fderiv ℝ (extChartAt I q₂ ∘ (extChartAt I q₁).symm) y).IsInvertible := by
@@ -261,7 +227,6 @@ theorem isInvertible_fderiv_transition {q₁ q₂ : M} {y : E}
   exact hA.comp hB
 
 omit [FiniteDimensional ℝ E] in
-/-- The metric read in the chart at `q`. -/
 theorem inner_eq_chartCoeffFinite {n : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) {q x : M}
     (hx : x ∈ (chartAt H q).source) (v w : E) :
@@ -277,7 +242,6 @@ theorem inner_eq_chartCoeffFinite {n : ℕ∞ω}
   rw [mfderiv_extChartAt_symm_apply_mfderiv hx, mfderiv_extChartAt_symm_apply_mfderiv hx, hl]
 
 omit [FiniteDimensional ℝ E] in
-/-- **Chart transition of the coefficients:** `b_{q₁} = T^* b_{q₂}`. -/
 theorem chartCoeffFinite_transition {n : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) {q₁ q₂ : M} {y : E}
     (hy : y ∈ ((extChartAt I q₁).symm ≫ extChartAt I q₂).source) (u v : E) :
@@ -296,7 +260,6 @@ theorem chartCoeffFinite_transition {n : ℕ∞ω}
     _ = _ := inner_eq_chartCoeffFinite g h₂ _ _
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] in
-/-- The chart coefficients are symmetric. -/
 theorem chartCoeffFinite_symm {n : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) (q : M) (y u v : E) :
     chartCoeffFinite g q y u v = chartCoeffFinite g q y v u := by
@@ -306,7 +269,6 @@ theorem chartCoeffFinite_symm {n : ℕ∞ω}
       (mfderiv 𝓘(ℝ, E) I (extChartAt I q).symm y u)
   exact g.symm _ _ _
 
-/-- The chart coefficients are coercive on the chart target. -/
 theorem isCoercive_chartCoeffFinite {n : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) {q : M} {y : E}
     (hy : y ∈ (extChartAt I q).target) : IsCoercive (chartCoeffFinite g q y) := by
@@ -323,7 +285,6 @@ theorem isCoercive_chartCoeffFinite {n : ℕ∞ω}
     (map_zero _)
 
 omit [FiniteDimensional ℝ E] in
-/-- The chart coefficients of a `C^n` metric are `C^m` on the chart target (`m ≤ n`). -/
 theorem contDiffOn_chartCoeffFinite {n m : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) (hmn : m ≤ n)
     (hm : m + 1 ≤ ((⊤ : ℕ∞) : ℕ∞ω)) (q : M) :
@@ -341,8 +302,6 @@ local instance bilinNormedSpacePTc : NormedSpace ℝ (E →L[ℝ] E →L[ℝ] �
   ContinuousLinearMap.toNormedSpace
 
 omit [I.Boundaryless] in
-/-- The Christoffel operator of `g` in the extended chart at `q`: `Γ_q y = raisedKoszulOp (b y) (db y)`,
-`b = chartCoeffFinite g q` (first slot = velocity, `IsParallelAlongFinite` reads `V' = −Γ_q(c', V)`). -/
 def chartChristoffelFinite {n : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) (q : M) (y : E) :
     E →L[ℝ] E →L[ℝ] E :=
@@ -366,7 +325,6 @@ local instance bilinNormedGroupPTg : NormedAddCommGroup (E →L[ℝ] E →L[ℝ]
 local instance bilinNormedSpacePTg : NormedSpace ℝ (E →L[ℝ] E →L[ℝ] ℝ) :=
   ContinuousLinearMap.toNormedSpace
 
-/-- A geodesic defined for all times is continuous in `TM`. -/
 theorem continuous_geodesicFlow_of_forall_mem (hr : 1 ≤ r)
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     {p : TangentBundle I M} (hdom : ∀ t : ℝ, (p, t) ∈ g.geodesicFlowDomain) :
@@ -379,7 +337,6 @@ theorem continuous_geodesicFlow_of_forall_mem (hr : 1 ≤ r)
     ((hin t).of_le (by exact_mod_cast le_top))).continuousAt
 
 omit [I.Boundaryless] [T2Space M] in
-/-- The chart velocity of a geodesic is the chart image of its velocity. -/
 theorem extChartAt_tangent_geodesicFlow_snd_eq
     {n : ℕ∞ω} (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _))
     (p : TangentBundle I M) (t : ℝ) {q : M}
@@ -388,7 +345,6 @@ theorem extChartAt_tangent_geodesicFlow_snd_eq
       mfderiv I 𝓘(ℝ, E) (extChartAt I q) (g.geodesicFlow p t).proj (g.geodesicFlow p t).snd :=
   extChartAt_tangent_zero_snd_eq_mfderiv q hq _
 
-/-- **Geodesic chart equation, first order:** the chart curve has derivative the chart velocity. -/
 theorem hasDerivAt_extChartAt_geodesicFlow (hr : 1 ≤ r)
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     {p : TangentBundle I M} {t : ℝ} (ht : (p, t) ∈ g.geodesicFlowDomain) {q : M}
@@ -404,7 +360,6 @@ theorem hasDerivAt_extChartAt_geodesicFlow (hr : 1 ≤ r)
   rw [hfun] at h1
   exact h1
 
-/-- **Geodesic chart equation, second order:** `u' = −Γ_q(x)(u, u)` for the chart velocity `u`. -/
 theorem hasDerivAt_extChartAt_tangent_geodesicFlow (hr : 1 ≤ r)
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     {p : TangentBundle I M} {t : ℝ} (ht : (p, t) ∈ g.geodesicFlowDomain) {q : M}
@@ -427,14 +382,11 @@ theorem hasDerivAt_extChartAt_tangent_geodesicFlow (hr : 1 ≤ r)
   exact h2
 
 omit [I.Boundaryless] [T2Space M] in
-/-- On a subsingleton every field is parallel. -/
 theorem isParallelAlongFinite_of_subsingleton {n : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) (c : ℝ → M) (V : ℝ → E)
     {s : Set ℝ} (hs : s.Subsingleton) : IsParallelAlongFinite g c V s :=
   fun _ _ _ _ => HasFDerivWithinAt.of_subsingleton hs
 
-/-- **Frozen form = velocity form** along a geodesic, on a set with unique derivatives: the
-`derivWithin` of the chart curve is the chart velocity. -/
 theorem isParallelAlongFinite_geodesicFlow_iff (hr : 1 ≤ r)
     {g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _)}
     {p : TangentBundle I M} {s : Set ℝ} (hdom : ∀ t ∈ s, (p, t) ∈ g.geodesicFlowDomain)
@@ -452,7 +404,6 @@ theorem isParallelAlongFinite_geodesicFlow_iff (hr : 1 ≤ r)
     (hs t ht)]
   rfl
 
-/-- **Transfer of the parallel ODE between charts** along a geodesic defined for all times. -/
 theorem hasDerivWithinAt_chart_of_chart (hr : 1 ≤ r)
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     {p : TangentBundle I M} (hdom : ∀ t : ℝ, (p, t) ∈ g.geodesicFlowDomain) {V : ℝ → E}
@@ -538,8 +489,6 @@ theorem hasDerivWithinAt_chart_of_chart (hr : 1 ≤ r)
   filter_upwards [nhdsWithin_le_nhds hev] with τ hτ
   exact hW τ hτ.1 hτ.2
 
-/-- **One chart per time suffices:** if at every time of `s` the parallel ODE holds in SOME chart, it
-holds in every chart, i.e. the field is parallel (sets with unique derivatives). -/
 theorem isParallelAlongFinite_of_forall_exists_chart (hr : 1 ≤ r)
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     {p : TangentBundle I M} (hdom : ∀ t : ℝ, (p, t) ∈ g.geodesicFlowDomain) {V : ℝ → E}

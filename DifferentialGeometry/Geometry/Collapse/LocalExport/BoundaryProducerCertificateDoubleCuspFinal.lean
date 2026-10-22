@@ -1,15 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortCircleTableFinal
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryProducerCertificateDoubleCusp
 
-/-!
-# The DP certificate on the double cusps (BAUG-C, group G8c'; D76-2 acceptance instance)
-
-`exists_boundaryDP_doubleCusp_BAUGC`: `exists_boundaryDP_doubleCusp_of_circlePort_BAUGC` (G8c)
-applied to the delivered circle port theorem `port_circle_interior_table_BAUGP`: on every tail
-member of the double-cusp standing sequence all the producer premises hold at once on a supply of
-the register's parameters, and the separated branch carries the augmented data at `(Γ, Σ, eg)`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -17,8 +8,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -36,7 +27,6 @@ attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
 
 attribute [local instance] BoundaryStandingSequence_BSTD1.conn
 
-/-- **The DP certificate on the double cusps** (acceptance instance of D76-2). -/
 theorem exists_boundaryDP_doubleCusp_BAUGC
     (K : ℕ) (hK : 10 ≤ K) {ν : ℝ} {Γ Sg eg : Fin 3 → ℝ} (hΓ : ∀ j, 0 < Γ j) (hΓ1 : ∀ j, Γ j < 1)
     (hsg : ∀ j, 0 < Sg j) (hsgΓ : ∀ j, Sg j < Γ j / 250)

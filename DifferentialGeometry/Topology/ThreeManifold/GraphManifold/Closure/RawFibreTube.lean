@@ -1,22 +1,16 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.RegularFibreOpenSaturatedTube
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.RegularFibreOpenSaturatedTube
 import DifferentialGeometry.Topology.Manifold.OpenSubtypeDiffeomorph
-
-/-!
-Actual regular-fibre charts in the cut carrier transport through its intrinsic interior
-reconstruction to the same ambient carrier, retaining sources and literal quotient-image equations.
--/
 
 set_option autoImplicit false
 
 noncomputable section
 
-open Set DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert
+open Set DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.RawGraphPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RawGraphPresentation
 
 variable {W : CompactCarrier.{u}} (G : RawGraphPresentation W)
 variable (φ : PartialDiffeomorph (𝓘(ℝ, ℂ).prod (𝓡 1)) G.cutCarrier.model
@@ -188,4 +182,4 @@ theorem exists_rawSaturatedFibreTube (i : Fin G.components.count) :
       (congrArg (fun S : Set G.cutCarrier.Carrier =>
         (G.reconstruction ∘ G.pairing.quotientMap) '' S) hopen)
 
-end GC.GraphManifold.RawGraphPresentation
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RawGraphPresentation

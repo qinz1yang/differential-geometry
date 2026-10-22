@@ -137,7 +137,6 @@ theorem exists_half_collar_retraction
     · change f x ∈ K
       simpa only [f, ite_eq_right hxH] using hx
 
-
 private theorem exists_finite_retraction
     {ι M : Type*} [TopologicalSpace M] (s : Finset ι)
     (V : Set M) (U K : ι → Set M) (f : ι → M → M)

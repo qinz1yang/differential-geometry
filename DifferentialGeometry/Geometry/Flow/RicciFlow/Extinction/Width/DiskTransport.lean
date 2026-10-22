@@ -5,7 +5,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.PlateauBrid
 noncomputable section
 open Bundle Manifold Set MeasureTheory
 open scoped Manifold ContDiff Topology ENNReal NNReal
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+namespace DifferentialGeometry.RicciFlow.Extinction.Width
 open Surgery.Topology
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -37,4 +37,4 @@ theorem exists_spanning_disk_of_postcomposeDiffeomorph
   funext z
   exact Φ.symm_apply_apply (v.map z)
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+end DifferentialGeometry.RicciFlow.Extinction.Width

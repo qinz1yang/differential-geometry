@@ -12,7 +12,7 @@ noncomputable section
 open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+namespace DifferentialGeometry.RicciFlow.Extinction.Families
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -287,7 +287,7 @@ theorem initialRamp_const_totalCurvature_eq_zero (g : SmoothRiemannianMetric I Q
     rw [initialRamp_const_curvature_eq_zero (I := I) g q hlambda x t, zero_mul]
   rw [hzero, intervalIntegral.integral_zero]
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+end DifferentialGeometry.RicciFlow.Extinction.Families
 
 end
 
@@ -301,7 +301,7 @@ open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
 open DifferentialGeometry.Geometry.Riemannian
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+namespace DifferentialGeometry.RicciFlow.Extinction.Families
 
 open CurveShortening
 
@@ -501,7 +501,7 @@ theorem initialRamp_curvature_mul_speed_of_reparam_geodesic
   congr 1
   ring
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+end DifferentialGeometry.RicciFlow.Extinction.Families
 
 end
 
@@ -513,7 +513,7 @@ noncomputable section
 open Bundle Manifold Set Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+namespace DifferentialGeometry.RicciFlow.Extinction.Families
 
 open CurveShortening
 
@@ -595,7 +595,7 @@ theorem initialRamp_flatPolygon_curvature_mul_speed
   rw [hfun] at h
   exact h
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+end DifferentialGeometry.RicciFlow.Extinction.Families
 
 end
 
@@ -608,7 +608,7 @@ noncomputable section
 open Bundle Manifold Set MeasureTheory
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+namespace DifferentialGeometry.RicciFlow.Extinction.Families
 
 open Surgery.Topology Width CurveShortening
 
@@ -675,7 +675,6 @@ private theorem initialRamp_flatPolygon_totalCurvature_le_of_integrand
       simpa only [Int.cast_natCast] using hpiece
     _ = (N : ℝ) * Real.pi := by simp
 
-
 theorem initialRamp_flatPolygon_totalCurvature_le [T2Space Q] [I.Boundaryless]
     (g : SmoothRiemannianMetric I Q) (P : FlatteningProfile) {N : ℕ} (hN : 0 < N)
     (γ : Surgery.Topology.Circle → Q)
@@ -692,7 +691,7 @@ theorem initialRamp_flatPolygon_totalCurvature_le [T2Space Q] [I.Boundaryless]
     (by exact_mod_cast hi) (hseg i (Int.natCast_nonneg i) (by exact_mod_cast hi))
     hlambda hx 0
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+end DifferentialGeometry.RicciFlow.Extinction.Families
 
 end
 

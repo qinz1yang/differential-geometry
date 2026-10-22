@@ -1,15 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryWholeFibreConnected
 
-/-!
-# G17 kernel (e): a compiled consumer on the model circle bundle (S-BAUG-D2)
-
-`modelCircleBundle_adjusted_level_BAUGD`: `connected_adjusted_level_of_isotopy_BAUGD` and
-`exists_embedding_adjusted_level_BAUGD` on `ℝ² × S¹` with `η = g = fst` (`U = univ`, `ℓ = 1`,
-`a = 0`, `c = 0`, the right inverse `inl`, the gauge `ν = ‖·‖`): the adjusted level `{0} × S¹` is
-connected, and it is the image of a smooth embedding of `S¹` whenever the original one is
-(the two hypotheses of the kernels — right inverse, compact trace, closeness — are satisfiable).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -21,8 +11,6 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-/-- **The model circle bundle through the FC34 kernels**: with `η = g = fst : ℝ² × S¹ → ℝ²` the
-whole adjusted level over `0` is connected and a smooth circle. -/
 theorem modelCircleBundle_adjusted_level_BAUGD :
     IsConnected {y : ℝ² × Circle | y ∈ (univ : Set (ℝ² × Circle)) ∧
       (Prod.fst : ℝ² × Circle → ℝ²) y = 0} ∧

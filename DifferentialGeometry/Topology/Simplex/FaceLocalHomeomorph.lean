@@ -119,7 +119,6 @@ theorem faceOpenPartialHomeomorph_target (i : Fin (n + 2)) :
     (faceOpenPartialHomeomorph i).target =
       {p | ∀ j : Fin (n + 1), 0 < p.val.val (i.succAbove j)} := rfl
 
-
 def liftedFaceToBoundary (i : Fin (n + 2)) :
     C(ULift.{u} (coordinateSet ℝ (Fin (n + 1))), ULift.{u} (boundary (Fin (n + 2)))) :=
   ⟨fun p => ULift.up (faceToBoundary i p.down),

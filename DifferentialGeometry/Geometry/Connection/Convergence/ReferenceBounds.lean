@@ -29,9 +29,9 @@ private theorem connection_difference_sub_reference
   have hpair (g₁ g₂ : SmoothRiemannianMetric I M) :
       CovariantDerivative.difference (metricCov g₁) (metricCov g₂) x u w =
         (metricCov g₁).toFun Y x w - (metricCov g₂).toFun Y x w := by
-    have hh := DifferentialGeometry.PDE.DeTurck.connectionDifference_apply
+    have hh := DifferentialGeometry.RicciFlow.DeTurck.connectionDifference_apply
       (I := I) g₁ g₂ hYdiff w
-    simpa only [DifferentialGeometry.PDE.DeTurck.connectionDifference,
+    simpa only [DifferentialGeometry.RicciFlow.DeTurck.connectionDifference,
       metricCov, LeviCivita, hY] using hh
   rw [hpair, hpair, hpair]
   abel

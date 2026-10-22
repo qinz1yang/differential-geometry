@@ -1,23 +1,12 @@
 import DifferentialGeometry.Geometry.Fibration.ActualZeroMeetingClauses
 
-/-!
-# LC73's inputs on the reference balls of SGP01, TCP01 and EGP02
-
-Consumer of `zero_meeting_clauses_ZERO`: if a zero support of `P.zero` meets a reference ball, every
-point `x` of the ball lies in LC73's CLOSED shell `r/10 ≤ d(k, x) ≤ 10r` and has `Λz ≤ r/ρ(x)`
-for every LC73 ratio threshold with `20Λz ≤ T` — exactly the hypotheses under which LC73's
-adapted coordinate is produced at `x` (the zero blocks of SGP03, TCP03 and EGP04: "LC73 at EVERY
-`x ∈ D_i`", B:5431). Instances at the three reference balls: slim `B(i, .95Lρ(i))` (SGP01),
-circle `B(i, 10ρ(i))` (TCP01), edge `B(i, 20Δρ(i))` (EGP02), `L = 10⁶Δ`, `T ≥ 1600L`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology NNReal
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -35,27 +24,21 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
 
-/-- The model metrics of `LocalChartPacketsR`, as a named local instance. -/
 local instance instMetricN'_ZERO
     (P : LocalChartPacketsR X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPacketsR`, as a named local instance. -/
 local instance instChartedN'_ZERO
     (P : LocalChartPacketsR X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPacketsR`, as a named local instance. -/
 local instance instMetricC'_ZERO
     (P : LocalChartPacketsR X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- **LC73's inputs on a met reference ball**: a zero support of `P.zero` meeting `B(p, ℓρ(p))`
-(`2ℓ/T + 2ℓΛ ≤ 1/40`) puts every point of the ball in LC73's closed shell, with
-`Λz ≤ r/ρ(x)` for every ratio threshold `20Λz ≤ T`. -/
 theorem zero_lc73_inputs_ZERO
     (P : LocalChartPacketsR X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (he : e < 1 / 40) (hT : 0 < T) (p : X) {ℓ : ℝ} (hℓ : 0 < ℓ)
@@ -70,7 +53,6 @@ theorem zero_lc73_inputs_ZERO
     (zero_meeting_clauses_ZERO P hΛ he hT p hℓ hsmall).2 k hk hmeet |>.1 x hx
   exact ⟨h3, h4, by linarith⟩
 
-/-- LC73's inputs on SGP01's slim reference ball `D_i = B(i, .95Lρ(i))`. -/
 theorem sgp01_zero_lc73_inputs_ZERO
     (P : LocalChartPacketsR X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (he : e < 1 / 40)
@@ -83,7 +65,6 @@ theorem sgp01_zero_lc73_inputs_ZERO
   obtain ⟨hT0, hℓ, hsmall⟩ := sgp01_zero_smallness_ZERO hΔ hLΛ hT
   exact zero_lc73_inputs_ZERO P hΛ he hT0 i hℓ hsmall hΛz hk hmeet
 
-/-- LC73's inputs on TCP01's circle reference ball `D_i = B(i, 10ρ(i))`. -/
 theorem tcp01_zero_lc73_inputs_ZERO
     (P : LocalChartPacketsR X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (he : e < 1 / 40)
@@ -102,7 +83,6 @@ theorem tcp01_zero_lc73_inputs_ZERO
     linarith
   exact zero_lc73_inputs_ZERO P hΛ he hT0 i (by norm_num) hsmall hΛz hk hmeet
 
-/-- LC73's inputs on EGP02's edge reference ball `D_i = B(i, 20Δρ(i))`. -/
 theorem egp02_zero_lc73_inputs_ZERO
     (P : LocalChartPacketsR X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (he : e < 1 / 40)

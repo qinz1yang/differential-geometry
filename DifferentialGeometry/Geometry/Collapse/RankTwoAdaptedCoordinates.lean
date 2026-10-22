@@ -3,13 +3,6 @@ import DifferentialGeometry.Geometry.Collapse.RankTwoCoordinateKernel
 import DifferentialGeometry.Geometry.Collapse.EdgeScaledSmoothing
 import DifferentialGeometry.Analysis.Integration.Measure.EuclideanPlane
 
-/-!
-# Smooth adapted coordinates for an actual rank-two splitting
-
-The same two splitting coordinates choose source-ball anchors. Their genuine
-minimizing directions control both smoothed gradients and the mixed Gram matrix.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -22,7 +15,7 @@ open DifferentialGeometry.Geometry.Topology
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Analysis.Calculus
 open DifferentialGeometry.Analysis
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 
 namespace DifferentialGeometry.Geometry.Collapse

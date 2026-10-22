@@ -15,7 +15,7 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -138,7 +138,6 @@ private theorem metric_transport
   cases eq_of_heq hE
   rfl
 
-
 namespace ObservedHistory
 
 variable {E F M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -224,9 +223,7 @@ private theorem prospective_final_metric_inner
   rw [hd]
   rfl
 
-
 end ObservedHistory
-
 
 private theorem first_le_stage_of_time_lt
     {H : ObservedHistory.{u}} {first : Fin (H.eventCount + 1)} {a : ℝ}
@@ -274,7 +271,6 @@ private theorem solution_metric_smooth_on_neckBuffer
       (by norm_num : (-1 : ℝ) < 0) hg p
   exact ⟨U, hU, hp, hUb, univ, isOpen_univ, mem_univ t, A, hA,
     fun s hs x hx v w => hEq s hs.2 x hx v w⟩
-
 
 theorem NormalizedNeck.exists_incomingBackwardNeck_appendEvent
     (H : ObservedHistory.{u}) (first : Fin (H.eventCount + 1))
@@ -471,4 +467,4 @@ theorem NormalizedNeck.exists_incomingBackwardNeck_appendEvent
       exact hm.trans (congrArg (N.scale * ·) hc.symm)
   · exact solution_metric_smooth_on_neckBuffer hθ S hS
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

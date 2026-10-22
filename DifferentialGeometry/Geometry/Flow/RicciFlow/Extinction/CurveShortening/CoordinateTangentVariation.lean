@@ -10,7 +10,7 @@ open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
 open DifferentialGeometry.Geometry.Riemannian.AlongCurve
 open DifferentialGeometry.Geometry.Riemannian.Geodesic
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.ProductCurve
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.ProductCurve
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -140,4 +140,4 @@ theorem integral_norm_deriv_normalize_physical_unitTangent_le (c : ProductCurve 
   rw [hcov, hspeed] at h
   exact h
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.ProductCurve
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.ProductCurve

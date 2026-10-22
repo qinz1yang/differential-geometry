@@ -1,26 +1,12 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryReplacementWitnessBCF2K
 
-/-!
-# Consumer: BCF02's strict replacement, steps one to three, on the final boundary family
-
-`LocalPacketsOnBFRZ.bcf02_steps_one_three_BCF2K` composes the two groups of lane BCF2-K on ONE final
-boundary family over `(W°, d_ĝ)` (regions `{D > 10}`, `{D ≥ 20}`, `{D > 20}`, `{D ≥ 35}`), with
-BCP04.a at the index `n`: for a revised edge centre `i` and `q ∈ U_i` with `|η_i(q)| ≤ 4.01Δ`,
-`t(q) ≤ 4.01Δ`, `D(q) ≥ 35`, outside every selected zero ball `B(z, .38R_z)` and every selected slim
-region `{d(q, k) < 9Δρ_k, |η_k(q)| < 10Δ}` (the original-coordinate consequences of `q ∈ M₂`):
-EDP03's enclosure gives `d(q, i) < 6Δρ_i`; step one makes `p_i` a nonslim one-stratum point; steps
-two and three give the weak witness `q'`, the strong witness `a` with `D(a) > 70/3`, and a centre
-`j` of the SAME `edgeB` with `d(a, j) < Δρ_j`. No membership of `q` in the open edge base is
-assumed.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal NNReal
-open DifferentialGeometry GC.Endpoint GC.MetricGeometry DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Riemannian
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -34,9 +20,6 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
   connectedSpace_interior_BDRY2
 
-
-/-- **BCF02's strict replacement, steps one to three, on the final boundary family** (see the
-module docstring). -/
 theorem LocalPacketsOnBFRZ.bcf02_steps_one_three_BCF2K (W : CompactCarrier.{0})
     [ConnectedSpace W.Carrier] (g : SmoothRiemannianMetric W.model W.Carrier)
     (ĝ : SmoothRiemannianMetric (𝓡 3) (W.pieceInterior ⊤))

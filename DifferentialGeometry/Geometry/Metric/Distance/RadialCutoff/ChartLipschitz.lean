@@ -1,7 +1,6 @@
 import DifferentialGeometry.Geometry.Metric.ChartLipschitz.Intrinsic
 import DifferentialGeometry.Geometry.Metric.Distance.RadialCutoff
 
-
 noncomputable section
 
 namespace DifferentialGeometry.Geometry.Riemannian

@@ -5,34 +5,21 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegio
 import DifferentialGeometry.Geometry.Comparison.Volume.InteriorBallLowerBound
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.SectionalFromCurvatureBound
 
-/-!
-# P6 / L5：seed shift（O-CH11-P6B G1，后缀 `_P6B`）
-
-KL 84.1 的种子 `(p, t, r)`（`hasSmallParabolicCurvature H t p r` + `vol B(p,r) ≥ w r³`）沿种子
-trace 搬到更早时刻：对任意 `v ∈ [t − r²/2, t]`，种子 trace 点 `O_v` 周围 `(O_v, v, r/100)` 仍是
-种子，体积系数 `w·e⁻⁵⁷/512`（`earlier_seed_on_half_depth_P6B`）。这就是把 KL 84.1(a)（局部
-κ(A)，在种子时刻成立）推到 point selection 的 backward 窗 `v ≤ s` 所需的唯一几何步骤。
-
-证明用 `P6SeedTraceP6B` 的覆盖引理（common flow + ball capture）与沿 trace 体积下界；思路参照
-astra `LT/ParabolicSeedVolume`、`LT/ParabolicSeedRecenter`（依赖 B1 FAIL 模块，只当 reference）。
--/
-
 set_option autoImplicit false
 noncomputable section
 
 open Set DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
 private local instance : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp⟩
 
-/-- 种子 ⇒ traced region（半径 `r`、深度 `r²`、`|Rm| ≤ r⁻²`）。 -/
 theorem isTracedRegion_of_hasSmallParabolicCurvature_P6B
     {H : ObservedHistory.{u}} {t : Icc (0 : ℝ) H.horizon}
     {p : (H.stageAt t).Carrier} {r : ℝ}
@@ -52,8 +39,6 @@ theorem isTracedRegion_of_hasSmallParabolicCurvature_P6B
   exact (inv_le_inv₀ (sq_pos_of_pos hscaled) (sq_pos_of_pos hr)).mpr
     (pow_le_pow_left₀ hr.le hrr 2)
 
-/-- 种子时刻的近中心体积：`y ∈ B(p, r/4)`、`0 < s ≤ r/2` ⇒ `vol B(y, s) ≥ (w e⁻³/512) s³`
-（种子球上 `sec ≥ −r⁻²` + Bishop–Gromov）。 -/
 theorem volume_lower_of_nearby_center_P6B
     {H : ObservedHistory.{u}} {t : Icc (0 : ℝ) H.horizon}
     {p : (H.stageAt t).Carrier} {r w : ℝ}
@@ -83,8 +68,6 @@ theorem volume_lower_of_nearby_center_P6B
   norm_num only [hdim, Nat.reduceSub, Nat.cast_ofNat] at hvolume'
   exact hvolume'
 
-/-- 种子近中心点的更早 trace 存在，且沿每条这样的 trace 有一致体积系数 `w e⁻⁵⁷/512`
-（尺度 `≤ r/2`，时刻 `v ≥ t − r²`）。 -/
 theorem volume_lower_along_nearby_trace_P6B
     {H : ObservedHistory.{u}} {t : Icc (0 : ℝ) H.horizon}
     {p : (H.stageAt t).Carrier} {r w : ℝ}
@@ -155,9 +138,6 @@ theorem volume_lower_along_nearby_trace_P6B
   simpa only [ballVolume, ENNReal.ofReal_mul' (pow_nonneg hs.le 3),
     ENNReal.ofReal_pow hs.le] using hearlier
 
-/-- **seed shift**（L5 的几何核心）：种子 `(p, t, r)`（`A > 1`）在任意 `v ∈ [t − r²/2, t]` 给出以
-种子 trace 点 `O_v` 为中心、半径 `R = r/100` 的种子：`hasSmallParabolicCurvature H v O_v R`、
-`vol B(O_v, R) ≥ (A⁻¹ e⁻⁵⁷/512) R³`，且 `2R² < v`。 -/
 theorem earlier_seed_on_half_depth_P6B
     {H : ObservedHistory.{u}} {T aSeed : Icc (0 : ℝ) H.horizon}
     (haT : aSeed ≤ T) (p : (H.stageAt T).Carrier) (r A : ℝ)
@@ -279,4 +259,4 @@ theorem earlier_seed_on_half_depth_P6B
   · dsimp only [R]
     nlinarith [sq_nonneg r]
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

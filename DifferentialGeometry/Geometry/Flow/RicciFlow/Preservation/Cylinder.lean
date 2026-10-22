@@ -12,7 +12,7 @@ open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Geometry.Rieman
 open DifferentialGeometry.Geometry.Metric
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
@@ -108,4 +108,4 @@ theorem covariantDerivative_gradFun_height_eq_zero_of_initial_cylinder
     exact hharmonic t ht y
   · exact hRic t ht x _
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

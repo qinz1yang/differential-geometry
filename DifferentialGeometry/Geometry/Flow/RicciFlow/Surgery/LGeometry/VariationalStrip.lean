@@ -12,7 +12,7 @@ noncomputable section
 open Bundle Manifold Set Filter
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry (SmoothRiemannianMetric)
 
@@ -36,7 +36,7 @@ namespace VariationalStrip
 
 noncomputable def reducedLength {H : ObservedHistory.{u}} (S : VariationalStrip H) (u : ℝ)
     (x : (H.stage 0).Carrier) : ℝ :=
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.reducedLength
+  DifferentialGeometry.RicciFlow.Surgery.Topology.reducedLength
     S.metricAt S.finish S.admissible S.pole (S.finish - u) x
 
 end VariationalStrip
@@ -78,4 +78,4 @@ def isJacobianInput : Prop :=
           reducedVolume S.metricAt S.poleTime S.admissible S.pole (S.poleTime - s) V ≤
             ENNReal.ofReal (modul v)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

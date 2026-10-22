@@ -5,7 +5,7 @@ import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.LieHig
 import DifferentialGeometry.Geometry.Curvature.Metric.LeviCivita
 
 open DifferentialGeometry.Geometry.Connection.Realization DifferentialGeometry.Tensor.Multilinear
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -24,7 +24,7 @@ open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.PDE.DeTurck.RicciLinearization
+open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
 open DifferentialGeometry.Integral.DivergenceTheorem
 open DifferentialGeometry.Analysis.Laplacian.TensorRegularity
 
@@ -44,10 +44,10 @@ namespace LieCorrectionZeroFiberOperators
 noncomputable def lieCorrectionZeroNEndo
     (g₀ g₁ g_bg : SmoothRiemannianMetric I M) (x : M) :
     TangentSpace I x →L[ℝ] TangentSpace I x :=
-  PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
-      ((PDE.DeTurck.deTurckVF (I := I) g₁ g₀ : Π b : M, TangentSpace I b) x)
-    - PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
-      ((PDE.DeTurck.deTurckVF (I := I) g₁ g_bg : Π b : M, TangentSpace I b) x)
+  RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
+      ((RicciFlow.DeTurck.deTurckVF (I := I) g₁ g₀ : Π b : M, TangentSpace I b) x)
+    - RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
+      ((RicciFlow.DeTurck.deTurckVF (I := I) g₁ g_bg : Π b : M, TangentSpace I b) x)
     - deTurckVectorFieldCovariantDerivativeEndomorphism (I := I) g₁ g₀ x
 
 omit [CompactSpace M] [I.Boundaryless] in
@@ -62,19 +62,19 @@ theorem lieCorrectionZeroNEndo_homSection_contMDiff
   have hBV : ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] E)) ∞
       (fun x : M => TotalSpace.mk' (E →L[ℝ] E)
         (E := fun z : M => TangentSpace I z →L[ℝ] TangentSpace I z) x
-        (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
-          ((PDE.DeTurck.deTurckVF (I := I) g₁ g₀ : Π b : M, TangentSpace I b) x))) :=
+        (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
+          ((RicciFlow.DeTurck.deTurckVF (I := I) g₁ g₀ : Π b : M, TangentSpace I b) x))) :=
     ContMDiff.clm_bundle_apply (b := id)
       (connectionDifferenceOp_homSection_contMDiff (I := I) g₁ g₀)
-      (PDE.DeTurck.deTurckVF (I := I) g₁ g₀).contMDiff
+      (RicciFlow.DeTurck.deTurckVF (I := I) g₁ g₀).contMDiff
   have hBW : ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] E)) ∞
       (fun x : M => TotalSpace.mk' (E →L[ℝ] E)
         (E := fun z : M => TangentSpace I z →L[ℝ] TangentSpace I z) x
-        (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
-          ((PDE.DeTurck.deTurckVF (I := I) g₁ g_bg : Π b : M, TangentSpace I b) x))) :=
+        (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
+          ((RicciFlow.DeTurck.deTurckVF (I := I) g₁ g_bg : Π b : M, TangentSpace I b) x))) :=
     ContMDiff.clm_bundle_apply (b := id)
       (connectionDifferenceOp_homSection_contMDiff (I := I) g₁ g₀)
-      (PDE.DeTurck.deTurckVF (I := I) g₁ g_bg).contMDiff
+      (RicciFlow.DeTurck.deTurckVF (I := I) g₁ g_bg).contMDiff
   have hW := deTurckVectorFieldCovariantDerivativeEndomorphism_homSection_contMDiff (I := I) g₁ g₀
   exact (hBV.sub_section hBW).sub_section hW
 
@@ -148,7 +148,7 @@ noncomputable def lieCorrectionZeroVBFib
     ((DifferentialGeometry.Tensor0SBundle.Tensor0SSpace.rightProductContinuousLinearMap (I := I) (p := 1) (q := 3) x
         (metricConnectionDifferenceLoweredFib (I := I) g₁ g₁ g₀ x)).comp
       (Tensor0SBundle.interiorProduct (𝕜 := ℝ) (I := I) 1 x
-        ((PDE.DeTurck.deTurckVF (I := I) g₁ g₀ : Π b : M, TangentSpace I b) x))))
+        ((RicciFlow.DeTurck.deTurckVF (I := I) g₁ g₀ : Π b : M, TangentSpace I b) x))))
 
 def lieCorrectionZeroMixedConnectionPermutationCycleZeroOneFour : Equiv.Perm (Fin 5) :=
   ⟨![1, 4, 2, 3, 0], ![4, 0, 2, 3, 1], by decide, by decide⟩
@@ -364,18 +364,18 @@ theorem lieCorrectionZeroVBFib_contMDiff
       (fun x : M => TotalSpace.mk' (Tensor0SModel 1 ℝ E)
         (E := fun z : M => Tensor0SSpace 1 I z) x
         (Tensor0SBundle.interiorProduct (𝕜 := ℝ) (I := I) 1 x
-          ((PDE.DeTurck.deTurckVF (I := I) g₁ g₀ : Π b : M, TangentSpace I b) x) (Y x))) :=
+          ((RicciFlow.DeTurck.deTurckVF (I := I) g₁ g₀ : Π b : M, TangentSpace I b) x) (Y x))) :=
     (Tensor0SBundle.contractTensor0SField (𝕜 := ℝ) (I := I) (n := (∞ : WithTop ℕ∞)) 1 Y
-      (PDE.DeTurck.deTurckVF (I := I) g₁ g₀)).contMDiff
+      (RicciFlow.DeTurck.deTurckVF (I := I) g₁ g₀)).contMDiff
   have hprod := lieCorrectionZero_prod_section_contMDiff (I := I) (p := 1) (q := 3)
     (fun x => Tensor0SBundle.interiorProduct (𝕜 := ℝ) (I := I) 1 x
-      ((PDE.DeTurck.deTurckVF (I := I) g₁ g₀ : Π b : M, TangentSpace I b) x) (Y x))
+      ((RicciFlow.DeTurck.deTurckVF (I := I) g₁ g₀ : Π b : M, TangentSpace I b) x) (Y x))
     (fun x => metricConnectionDifferenceLoweredFib (I := I) g₁ g₁ g₀ x)
     hip (metricConnectionDifferenceLoweredFib_contMDiff (I := I) g₁ g₁ g₀)
   have htr := lieCorrectionZeroTraceStep_section_contMDiff (I := I) g₁ 2 lieCorrectionZeroVectorBundleTracePermutation
     (fun x => DifferentialGeometry.Tensor0SBundle.Tensor0SSpace.rightProductContinuousLinearMap (I := I) x (metricConnectionDifferenceLoweredFib (I := I) g₁ g₁ g₀ x)
       (Tensor0SBundle.interiorProduct (𝕜 := ℝ) (I := I) 1 x
-        ((PDE.DeTurck.deTurckVF (I := I) g₁ g₀ : Π b : M, TangentSpace I b) x) (Y x)))
+        ((RicciFlow.DeTurck.deTurckVF (I := I) g₁ g₀ : Π b : M, TangentSpace I b) x) (Y x)))
     hprod
   have hsmul : ContMDiff I (I.prod 𝓘(ℝ, Tensor0SModel 2 ℝ E)) ∞
       (fun x : M => TotalSpace.mk' (Tensor0SModel 2 ℝ E)
@@ -383,7 +383,7 @@ theorem lieCorrectionZeroVBFib_contMDiff
         ((2 : ℝ) • lieCorrectionZeroTraceStep (I := I) g₁ 2 lieCorrectionZeroVectorBundleTracePermutation x
           (DifferentialGeometry.Tensor0SBundle.Tensor0SSpace.rightProductContinuousLinearMap (I := I) x (metricConnectionDifferenceLoweredFib (I := I) g₁ g₁ g₀ x)
             (Tensor0SBundle.interiorProduct (𝕜 := ℝ) (I := I) 1 x
-              ((PDE.DeTurck.deTurckVF (I := I) g₁ g₀ : Π b : M, TangentSpace I b) x) (Y x))))) :=
+              ((RicciFlow.DeTurck.deTurckVF (I := I) g₁ g₀ : Π b : M, TangentSpace I b) x) (Y x))))) :=
     ContMDiff.smul_section contMDiff_const htr
   refine hsmul.congr (fun x => ?_)
   refine congrArg (fun t => TotalSpace.mk' (Tensor0SModel 2 ℝ E)

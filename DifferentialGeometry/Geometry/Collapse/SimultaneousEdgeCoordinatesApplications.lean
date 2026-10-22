@@ -1,16 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.SimultaneousEdgeCoordinates
 
-/-!
-# Consumer: the actual edge disk domain with cutoff one at every strong-edge centre
-
-From `eventually_simultaneous_local_cover_with_edge_coordinates`: on ONE tail and scale, the
-selected strong-edge family `Je` (which covers every strong edge within `Δρ(j)`) carries ONE
-smoothing `F`, and at every centre an ACTUAL tangential coordinate `f` with `f(p) = 0` whose edge disk
-domain contains the normalized ball `B(p, 3Δ)` and whose product cutoff equals one there
-(A:30610–30612: "It covers every nonslim one-stratum point by a `3Δρ_i`-ball inside the ACTUAL
-closed-disk domain and cutoff plateau").
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -21,7 +10,7 @@ open DifferentialGeometry.Topology.Ehresmann
 open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
-open GC.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
+open DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Topology
@@ -41,7 +30,6 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-/-- **The actual edge disk domain on LPA04's tail.** See the module docstring. -/
 theorem eventually_edge_disk_domain_with_coordinate (hdim : Module.finrank ℝ E = 3) :
     ∃ a₂ : ℝ, 0 < a₂ ∧ ∀ γ : ℝ, 0 < γ → γ < 1 / 10 → ∃ β₀ : ℝ, 0 < β₀ ∧ β₀ ≤ a₂ ∧
       ∀ βc γc : ℝ, 0 < βc → βc < γc / 1000 → 0 < γc → γc < 1 / 100 →

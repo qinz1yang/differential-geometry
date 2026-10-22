@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.RawSurgery.Basic
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.RawSurgery
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalCapWindows
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.LinkedCanonicalWindowC12X
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryNoncollapse.Basic
@@ -6,12 +6,12 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryNonc
 set_option autoImplicit false
 noncomputable section
 
-open Set DifferentialGeometry.PDE.RicciFlow
+open Set DifferentialGeometry.RicciFlow
 open scoped ENNReal
 
-namespace GC.GeneralFlow
+namespace DifferentialGeometry.RicciFlow.Surgery
 
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -102,4 +102,4 @@ theorem all_parameter_values_of_successors
     obtain ⟨hd, hr, hp⟩ := hnext n t htn
     exact ⟨hd.trans ih.1, hr.trans ih.2.1, hp.trans ih.2.2⟩
 
-end GC.GeneralFlow
+end DifferentialGeometry.RicciFlow.Surgery

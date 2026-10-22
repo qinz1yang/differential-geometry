@@ -1,37 +1,14 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySphTube
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatLifts
-
-/-!
-# The model lifts of a spherical closed triangle fold and their apex identities
-
-Lane B3d (design `docs/geometrization/handoffs/20261004-design-b3d-spherical-row.md`, §4–§5, with
-review 32 §6). A `SphDatum` collects a spherical shape `σ`, a fold datum `D` on it, the twists and
-Bézout columns `(qⱼ, aⱼ, bⱼ)` of the three cones (cone `3` at the outer hole), a nonzero signed
-fibre step `ℓ` with `2π = n ℓ` (`n ∈ ℤ`) and the closing equation `ℓ e = θ₁ + θ₂ + θ₃ - π`.
-On `ModelCoordinates` (`z = planeOf x` the stereographic coordinate of the Hopf base, `t = x 2`):
-* the base lift `liftP x = (f z, e(t/ℓ) e^{-iΘ(z, f z)})` with the spherical phase `Θ`
-  (`SphPhaseData.theta`) and its mirror `liftM = conjPair ∘ liftP ∘ reflectMap c₀`,
-  `c₀ = ℓ (k₁ + k₂)`;
-* the tube coordinates `tubeOne x = (rotOne z e(a₁ s₁), e(p₁ s₁))`, `tubeTwo`, and
-  `tubeThree x = (e^{iπ/p₃} z e(a₃ s₃), e(p₃ s₃))`, with ONE convention `sⱼ = t/ℓ + βⱼ z`,
-  `β₁ = -ψ₁/ℓ - (k₂ φ_{-3/2}(apexOne) - π e)/2π`, `β₂ = -ψ₂/ℓ - k₁ φ_{3/2}(apexTwo)/2π`,
-  `β₃ = k₃ + e/2` (`ψ_v = psiS v`; the gauge enters once).
-In the good sector of each vertex the base lift is the seam model of the tube coordinates
-(`liftP_eq_seamFwd_tubeOne`, `liftP_eq_seamFwd_tubeTwo`, `liftP_eq_outerFwd_tubeThree`), and the
-inner tube coordinates are the spherical tube maps of `SphTube` (`tubeOne_eq_sphTube`,
-`tubeTwo_eq_sphTube`).
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySphTube
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatLifts
 
 set_option autoImplicit false
 
 noncomputable section
 open Set Complex
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold GC.Geometry
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Geometry
 open scoped Topology ComplexConjugate ContDiff Manifold
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace ClosedTriangle
 
@@ -647,4 +624,4 @@ end Sph
 
 end ClosedTriangle
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

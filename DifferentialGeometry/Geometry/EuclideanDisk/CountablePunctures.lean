@@ -10,8 +10,6 @@ open Set Metric
 
 namespace DifferentialGeometry.Geometry
 
-/-- Deleting a countable set from the open complex unit disk leaves a connected
-set. The deleted points may accumulate at the boundary. -/
 theorem isConnected_openDisk_diff_countable {S : Set ℂ} (hS : S.Countable) :
     IsConnected (ball (0 : ℂ) 1 \ S) := by
   let e : ℂ ≃ₜ ball (0 : ℂ) 1 := Homeomorph.unitBall

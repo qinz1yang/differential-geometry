@@ -5,6 +5,7 @@ import DifferentialGeometry.Geometry.Connection.ChartBridge.Curvature.BasisIdent
 import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.EntryDerivatives
 import DifferentialGeometry.Analysis.Calculus.SmoothExtension.JetGluing.Parametric
 import DifferentialGeometry.Analysis.Calculus.TimeJet.Evolution
+
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 

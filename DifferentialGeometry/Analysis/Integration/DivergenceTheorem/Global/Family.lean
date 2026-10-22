@@ -6,7 +6,6 @@ import DifferentialGeometry.Geometry.Operator.Gradient.Basic
 import DifferentialGeometry.Geometry.Operator.Laplacian.Basic
 import DifferentialGeometry.Analysis.Integration.Measure.Family.Basic
 
-
 noncomputable section
 
 open Bundle Manifold Set MeasureTheory

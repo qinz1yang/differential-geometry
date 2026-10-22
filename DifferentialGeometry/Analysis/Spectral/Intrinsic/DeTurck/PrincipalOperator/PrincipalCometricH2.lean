@@ -6,7 +6,7 @@ noncomputable section
 open Bundle Manifold
 open scoped Manifold Topology ContDiff BigOperators
 
-namespace DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Integral.Connection
@@ -70,6 +70,6 @@ theorem principalCometricOperatorH2_apply_smoothCore
     secondCovariantDerivativeApplication_ccTensorToHs (I := I) (M := M) hDim g₀ 2 2
       (deTurckPrincipalCometricCoeff (I := I) (M := M) g₀ g₁) U
 
-end DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 end

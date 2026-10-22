@@ -19,7 +19,7 @@ open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
 open DifferentialGeometry.Geometry.Riemannian.MFDerivAlongCurve
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.CurveMap
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -54,7 +54,6 @@ theorem velocity_eq_parametric_acceleration_of_chart
   have h := congrArg ((trivializationAt E (TangentSpace I) β).symmL ℝ (c.lift x t)) hvel
   simpa only [trivToE, (trivializationAt E (TangentSpace I) β).symmL_continuousLinearMapAt hb] using h
 
-
 theorem velocity_eq_parametric_acceleration_of_chart_of_contMDiffAt
     {g : ℝ → SmoothRiemannianMetric I M} {c : CurveMap M} {J : Set ℝ}
     (β : M) (x t : ℝ)
@@ -80,10 +79,7 @@ theorem velocity_eq_parametric_acceleration_of_chart_of_contMDiffAt
   have h := congrArg ((trivializationAt E (TangentSpace I) β).symmL ℝ (c.lift x t)) hvel
   simpa only [trivToE, (trivializationAt E (TangentSpace I) β).symmL_continuousLinearMapAt hb] using h
 
-
-
-
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.CurveMap
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
 
 end
 
@@ -93,7 +89,7 @@ open scoped Manifold ContDiff
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.CurveMap
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
 
 variable {E F H K M N : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -226,7 +222,6 @@ theorem exists_parabolic_curve_of_retraction
   apply velocity_eq_parametric_acceleration_of_comp he hg hII hc ht (hJ t ht)
   exact velocity_eq_parametric_acceleration_of_eqOn hagree ht (hpde x t ht)
 
-
 theorem velocity_eq_parametric_acceleration_of_comp_of_contMDiffAt [I.Boundaryless]
     {g : ℝ → SmoothRiemannianMetric I M} {g' : ℝ → SmoothRiemannianMetric I' N}
     {e : M → N} (he : ContMDiff I I' ∞ e)
@@ -259,10 +254,7 @@ theorem velocity_eq_parametric_acceleration_of_comp_of_contMDiffAt [I.Boundaryle
     ← velocity_comp he htime hJ]
   exact heq
 
-
-
-
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.CurveMap
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
 
 end
 
@@ -273,7 +265,7 @@ open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.CurveMap
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
 
 variable {E F H M : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -362,9 +354,9 @@ theorem exists_parabolic_curve_of_classical_retraction_equation
     hd hJ (fun z t ht => by rw [hdu _ _ ht]; exact hrange z t ht) hdeq
   exact ⟨c, hc, fun z t ht => (hce z t ht).trans (hdu z t ht), hcpde⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.CurveMap
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 variable {E F H M : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -401,7 +393,7 @@ theorem curveShorteningParabolicGaugeLocalExistence_of_classical_retraction_equa
   apply (show Function.LeftInverse r e from hleft).injective
   exact (hcu z t₀ ⟨le_rfl, by linarith⟩).trans (hinit z)
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 end
 
@@ -410,7 +402,7 @@ noncomputable section
 open Set Manifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature
@@ -590,14 +582,14 @@ theorem CurveMap.exists_parabolic_curve_on_short_interval_of_classical_retractio
   · intro x t ht
     exact (hpde x t (hsub ht)).mono hsub
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 noncomputable section
 
 open Set Manifold
 open scoped Manifold ContDiff NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature
@@ -672,7 +664,6 @@ theorem periodic_mem_range_of_retraction_equation_of_firstJet_mem
     change a _ • _ + a _ • _ = a _ • (_ + _)
     exact (smul_add _ _ _).symm
 
-
 theorem CurveMap.exists_parabolic_curve_of_classical_retraction_equation_of_firstJet_mem
     (g : ℝ → SmoothRiemannianMetric I M) {D : RealTimeInterval}
     (hg : MetricFamilySmoothOn D g)
@@ -725,7 +716,7 @@ theorem CurveMap.exists_parabolic_curve_of_classical_retraction_equation_of_firs
     | H x => exact hrange x t ht
   · exact hpde
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 end
 
@@ -737,7 +728,7 @@ open Set Manifold
 open scoped Manifold ContDiff
 open DifferentialGeometry.Geometry.Riemannian
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.CurveMap
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
 
 variable {E F H M : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -815,7 +806,7 @@ theorem iteratedDeriv_retraction_chartDiffusionCoefficient_timeShift_eq_speed_in
     (retraction_chartDiffusionCoefficient_timeShift_eq_speed_inv_sq
       g σ he hr hEU hleft β c d t hc hcd)
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.CurveMap
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
 
 end
 
@@ -825,7 +816,7 @@ open Set Manifold
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Riemannian
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.CurveMap
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
 
 variable {E F H M : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -893,6 +884,6 @@ theorem continuousOn_mixed_gaugeCoefficient_of_retraction_chartDiffusionCoeffici
   have h := iteratedDerivWithin_congr (n := k) heq hq.2.1
   simpa only [iteratedDerivWithin_const_mul_field, Pi.mul_apply] using h
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.CurveMap
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
 
 end

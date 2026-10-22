@@ -1,14 +1,6 @@
 import DifferentialGeometry.Geometry.Measure.Area.ManifoldDensity
 import DifferentialGeometry.Tensor.LinearAlgebra.ComplexDeterminant
 
-
-
-
-
-
-
-
-
 noncomputable section
 
 open Bundle Manifold DifferentialGeometry
@@ -31,7 +23,6 @@ theorem twoJacobian_changeOfFrame (v w : V) (a b c d : ℝ) :
       rw [real_inner_comm w v]
       ring
     _ = _ := by rw [Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq_eq_abs]
-
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -59,7 +50,6 @@ theorem tangentTwoJacobian_comp_complex (g : SmoothRiemannianMetric I M) {x : M}
   simp only [ContinuousLinearMap.coe_coe, mul_comm]
 
 set_option backward.isDefEq.respectTransparency false in
-
 
 theorem riemannianAreaDensity_precomp (g : SmoothRiemannianMetric I M)
     {u : ℂ → M} {φ : ℂ → ℂ} {z : ℂ}

@@ -1,23 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapWindowSliceComparison
 
-/-!
-# standard comparison 与 G2p 的 late-records + hybrid 形（O-CH11-P6LATE G1，后缀 `_P6LL`）
-
-`CapWindowStandardComparison:20`（`exists_standard_comparison_of_cap_window_trace`）与
-`CapWindowSliceComparison:17`（G2p `exists_capWindow_embedding_standard_close`）的局部化副本：
-
-* records 改 late 形 `records : ∀ i, T₀ ≤ H.time i.succ → GeometricCutoffRecord H.toHistory i p`，
-  `hcan` / birth 比较同形；原证明只在 cap event `j`（加 `hj : T₀ ≤ H.time j.succ`）上用
-  `records j` / `hcanonical j`；`p₀` 去掉，`R ≤ p.modelRadius`、`m₀ ≤ p.modelOrder`、
-  `p.modelAccuracy ≤ ζ₀` 直接加在 `p` 上；
-* **hybrid**：`StandardCap/WindowPersistence:1029` 的 `parameters records` 形参要**全体** events 的
-  records，但只用 `(records i).delta c ≤ δ₀`（`j.succ ≤ i.castSucc`、`i.succ ≤ k`，全是 late event）
-  且与 cap witness `w` 独立 ⇒ 换成另给的 full family `recordsF`（参数 `pF`，固定窗口即可）+ late delta 界
-  `∀ i, T₀ ≤ H.time i.succ → pF.delta (H.time i.succ) ≤ δbound`；
-* G2p 的 `CapWindowPoint` 前提 / 结论里的 record 指标换成 late 展开形（`∃ j (hj : T₀ ≤ …) …`）。
-其余证明逐字。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -28,14 +10,12 @@ open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry
 open DifferentialGeometry.Tensor.Coordinates
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.RetainedCoreHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory
 
 universe u
 
 private local instance : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
 
-/-- **`_P6LL`（standard comparison，late records + hybrid）**：`CapWindowStandardComparison:20` 的
-副本，records late、WindowPersistence 吃 full family `recordsF`（只用其 late delta 界）。 -/
 theorem exists_standard_comparison_of_cap_window_trace_late_P6LL
     (Θ : ℝ) (C : ℝ≥0) (hΘ : 0 < Θ) (hΘ1 : Θ < 1) :
     ∃ P Creset Cbirth : ℝ, 0 < P ∧ 0 < Creset ∧ 0 < Cbirth ∧
@@ -191,8 +171,6 @@ theorem exists_standard_comparison_of_cap_window_trace_late_P6LL
     Sc.window Sc.window_smooth q qcan a₀ hq hqcan hbirth haq hmetric pF recordsF hHI hlow
     hdeltas hslabs hfinal htime ⟨x.val, hxD⟩ y A hanchor'
 
-/-- **`_P6LL`（G2p，late records + hybrid）**：`CapWindowSliceComparison:17` 的副本，底座换成
-`exists_standard_comparison_of_cap_window_trace_late_P6LL`；`CapWindowPoint` 用 late 展开形。 -/
 theorem exists_capWindow_embedding_standard_close_late_P6LL (C : ℝ≥0) :
     ∃ Cbirth : ℝ, 0 < Cbirth ∧
     ∀ (Dw D₂ ε : ℝ), 0 < Dw → Dw < D₂ → 0 < ε →
@@ -274,4 +252,4 @@ theorem exists_capWindow_embedding_standard_close_late_P6LL (C : ℝ≥0) :
   have h := (hclose T hTmem).2 m hm u
   rwa [hST] at h
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.RetainedCoreHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory

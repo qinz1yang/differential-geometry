@@ -1,24 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6GuardWireKSWP6GW
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6ShallowPointPickC11PT
 
-/-!
-# GUARDWIRE G3b：PICKT1 中心邻域合同 (2)(3) 的 guarded 副本（O-CH11-GUARDWIRE，后缀 `_P6GW`）
-
-* `PickedCenterNeighborhoodGuarded_P6GW`：PICKT1 合同逐字，(2) 梯度 / (3) κ 加 guard；弱化
-  `PickedCenterNeighborhood_C11PT.guarded_P6GW`（旧 ⇒ 新）。
-* `kswHUGuarded_of_pickedCenter_P6GW`：guarded 合同逐点付 guarded KSW `hU`（PROVED）。
-* `ObservedHistory.hsliceR_lateHI_core_pickedCenter_guarded_P6GW`：T1 核心形，`hK` ⇐
-`kswGuarded_P6GW`（无 binder），
-  合同族换 guarded 形。结论 = PICKT1 `hsliceR_lateHI_core_pickedCenter_C11PT` 逐字。
-**guarded 合同的 producer（PICKSEL neighborhood guarded 版）**：(1) witness ⇐ hgood + hdl（PICKSEL 已
-PROVED）；
-(2) 梯度 ⇐ hgood + WSBASE `pickedCenterWindowSeed_guardKX_C11WB`（guard 点 seed localization，PROVED，替
-`hWS`）；
-(3) κ ⇐ FRESH supply + `hdσ` + footprint `pickedCenterFootprint_twoScale_C11WB`（guard 后缀 ⊆ 点自身窗，替
-`hRic`）。
-见 state G3 段（DESIGN：PICKSEL 证明体改接点逐条列出）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -26,19 +8,17 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
 section GuardedPickT1
 
-/-- **guarded 中心邻域合同（`_P6GW`）**：PICKT1 `PickedCenterNeighborhood_C11PT` 逐字，(2) 梯度 / (3) κ 的求值点
-加 KSWEXIT guard `GuardKX_C11KX (R(v, ·)) qthr Ct v v′ x`（WSBASE G3 §2c）。(1) witness 不变。 -/
 def PickedCenterNeighborhoodGuarded_P6GW (Dw Dc Tc θ Rn qthr ρ κ ε C1 C2 : ℝ) (Ct Cgrad : ℝ≥0)
     (K : RetainedCoreHistory.{u}) (σ : Icc (0 : ℝ) K.toHistory.horizon)
     (y : (K.toHistory.stageAt σ).Carrier) : Prop :=
@@ -72,7 +52,6 @@ def PickedCenterNeighborhoodGuarded_P6GW (Dw Dc Tc θ Rn qthr ρ κ ε C1 C2 : �
             (K.toHistory.stageMetric (K.toHistory.activeStage τ) τ)
             (riemannianBallOf (K.toHistory.stageMetric (K.toHistory.activeStage τ) τ) zz b))
 
-/-- **弱化 / inhabitant（`_P6GW`，PROVED）**：未 guard 的中心邻域合同 ⇒ guarded（丢 guard）。 -/
 theorem PickedCenterNeighborhood_C11PT.guarded_P6GW {Dw Dc Tc θ Rn qthr ρ κ ε C1 C2 : ℝ}
     (Ct : ℝ≥0) {Cgrad : ℝ≥0} {K : RetainedCoreHistory.{u}} {σ : Icc (0 : ℝ) K.toHistory.horizon}
     {y : (K.toHistory.stageAt σ).Carrier}
@@ -83,8 +62,6 @@ theorem PickedCenterNeighborhood_C11PT.guarded_P6GW {Dw Dc Tc θ Rn qthr ρ κ �
   exact ⟨h1, fun v' hv' hw hq _ ξ => h2 v' hv' hw hq ξ,
     fun τ t1 t2 t3 t4 _ zz hzz b hb hbρ hc => h3 τ t1 t2 t3 t4 zz hzz b hb hbρ hc⟩
 
-/-- **guarded 合同逐点付 guarded KSW `hU`（`_P6GW`，PROVED）**：`kswHU_of_pickedCenter_C11PT` 的孪生（guard
-只透传）；证明体逐字。 -/
 theorem kswHUGuarded_of_pickedCenter_P6GW {Dw Dd Rad Tc θ₀ Rn Cg ρ κ ε C1 C2 : ℝ}
     {Ct Cgrad : ℝ≥0}
     {K : RetainedCoreHistory.{u}} {σ : Icc (0 : ℝ) K.toHistory.horizon}
@@ -169,11 +146,6 @@ theorem kswHUGuarded_of_pickedCenter_P6GW {Dw Dd Rad Tc θ₀ Rn Cg ρ κ ε C1 
       (hPC j' v hv1 hv2 hvT hvσ x₁ hx₁ hjσ tr z (hsub z hz)).2.2 τ (by linarith) hτ2 hτ3 hτ4 hg
         zz hzz b hb hbρ hctl⟩
 
-/-- **G3 T1 核心形 ⇐ guarded 中心邻域合同（`_P6GW`，PROVISIONAL[合同族 `hPC` guarded 形]）**：PICKT1
-`hsliceR_lateHI_core_pickedCenter_C11PT` 的孪生：`hK` 由 `kswGuarded_P6GW`（无 binder，KSWEXIT guarded
-ShortSLT）付，
-中心邻域合同换 `PickedCenterNeighborhoodGuarded_P6GW`（(2)(3) 只在 guard 点，guard 常数 = `Ctime`、阈值 `Cg·R_n`）。
-新增 `θ₀ ≤ 1/2`（K-SW CWP 年龄条件，原版经 `ksw_pos_C11KS2` 的单调性吸收）。结论逐字。 -/
 theorem ObservedHistory.hsliceR_lateHI_core_pickedCenter_guarded_P6GW
     {θ₀ : ℝ} (hθ₀ : 0 < θ₀) (hθ₀2 : θ₀ ≤ 1 / 2)
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
@@ -302,16 +274,4 @@ theorem ObservedHistory.hsliceR_lateHI_core_pickedCenter_guarded_P6GW
 
 end GuardedPickT1
 
-/-- consumer（G3b，`_P6GW`）：PICKT1 `hsliceR_lateHI_core_pickedCenter_C11PT` 的合同族（未 guard）经弱化即喂 guarded
-核心形——guarded 链严格覆盖原链，且 `hK` 无 binder。 -/
-example {Dw Dc Tc θ Rn qthr ρ κ ε C1 C2 : ℝ} (Ct : ℝ≥0) {Cgrad : ℝ≥0}
-    {K : RetainedCoreHistory.{u}} {σ : Icc (0 : ℝ) K.toHistory.horizon}
-    {y : (K.toHistory.stageAt σ).Carrier}
-    (h : PickedCenterNeighborhood_C11PT Dw Dc Tc θ Rn qthr ρ κ ε C1 C2 Cgrad K σ y) :
-    PickedCenterNeighborhoodGuarded_P6GW Dw Dc Tc θ Rn qthr ρ κ ε C1 C2 Ct Cgrad K σ y :=
-  h.guarded_P6GW Ct
-
-/-- consumer（G3b，`_P6GW`）：guarded T1 核心形。 -/
-example := @ObservedHistory.hsliceR_lateHI_core_pickedCenter_guarded_P6GW.{u}
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

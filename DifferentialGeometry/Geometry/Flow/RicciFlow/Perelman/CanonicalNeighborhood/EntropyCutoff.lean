@@ -15,7 +15,7 @@ noncomputable section
 open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold Topology ContDiff ENNReal NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.L2
@@ -56,7 +56,6 @@ private lemma energy_integrable (g : SmoothRiemannianMetric I M)
     Integrable (fun x => g.inner x (G x) (G x)) (riemannianVolumeMeasure I M g) :=
   hG.integrable_sq.congr (Eventually.of_forall fun x =>
     Real.sq_sqrt (metric_inner_self_nonneg g x (G x)))
-
 
 theorem exists_entropy_cutoff (g : SmoothRiemannianMetric I M) (x : M)
     {r : ℝ} (hr : 0 < r) :
@@ -107,7 +106,6 @@ theorem exists_entropy_cutoff (g : SmoothRiemannianMetric I M) (x : M)
       by_contra hz
       exact hy (hηsupp hz)
     exact gradFun_eq_zero_of_nonneg_of_eq_zero g (fun z => (hηrange z).1) hz
-
 
 theorem exists_normalized_cutoff_wform (g : SmoothRiemannianMetric I M) (x : M)
     {r D b : ℝ} (hr : 0 < r) (hD : 1 ≤ D)
@@ -272,4 +270,4 @@ theorem exists_normalized_cutoff_wform (g : SmoothRiemannianMetric I M) (x : M)
       36 * D + b + Real.log (μ U).toReal
   linarith only [hgradbound, hscalarbound, hentropy]
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

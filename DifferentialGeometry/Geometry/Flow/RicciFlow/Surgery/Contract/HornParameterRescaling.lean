@@ -9,7 +9,7 @@ open Set Function TopologicalSpace Manifold
 open DifferentialGeometry.Topology
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.TerminalCorePresentation
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.TerminalCorePresentation
 
 universe u
 variable {D : OneStepIncoming.{u}} {eps Lambda : ℝ}
@@ -217,4 +217,4 @@ def restrictHornCollars (P : TerminalCorePresentation D eps Lambda)
     (hle : ∀ c e, r c e ≤ (P.hornCollar c e).radius) (c) (e : P.hornIndex c) :
     ((P.restrictHornCollars r hr hle).hornCollar c e).radius = r c e := rfl
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.TerminalCorePresentation
+end DifferentialGeometry.RicciFlow.Surgery.Topology.TerminalCorePresentation

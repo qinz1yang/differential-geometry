@@ -6,15 +6,12 @@ namespace DifferentialGeometry.Geometry.Curvature
 
 open scoped BigOperators
 
-
 def delta3 (i j : Fin 3) : Real :=
   if i = j then 1 else 0
-
 
 def standardRicci3 (R : Fin 3 -> Fin 3 -> Fin 3 -> Fin 3 -> Real)
     (i j : Fin 3) : Real :=
   R 0 i 0 j + R 1 i 1 j + R 2 i 2 j
-
 
 def standardScalar3 (R : Fin 3 -> Fin 3 -> Fin 3 -> Fin 3 -> Real) : Real :=
   standardRicci3 R 0 0 + standardRicci3 R 1 1 + standardRicci3 R 2 2
@@ -38,7 +35,6 @@ def displayedRiemannFromRicciRhs3
     + standardRicci3 R j k * delta3 i l
     - (1 / 2 : Real) * standardScalar3 R *
         (delta3 i l * delta3 j k - delta3 j l * delta3 i k)
-
 
 def standardRiemannFromRicciResidual3
     (R : Fin 3 -> Fin 3 -> Fin 3 -> Fin 3 -> Real)

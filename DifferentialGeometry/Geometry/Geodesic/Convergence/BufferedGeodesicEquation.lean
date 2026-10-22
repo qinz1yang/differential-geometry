@@ -1,14 +1,6 @@
 import DifferentialGeometry.Geometry.Geodesic.Convergence.BufferedMinimizingLift
 import DifferentialGeometry.Geometry.Geodesic.Naturality.LocalIsometry.Germ
 
-/-!
-# The original inverse lift satisfies the actual pullback geodesic equation
-
-The inverse local-isometry identity follows from the same partial diffeomorphism's right inverse.
-Buffered minimizing segments therefore satisfy the source equation throughout their interval,
-without a complete source metric or a separate lifted-geodesic hypothesis.
--/
-
 set_option autoImplicit false
 
 noncomputable section

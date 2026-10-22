@@ -109,5 +109,4 @@ theorem exists_compact_isotopy_realizing_exp_germ
       (fun x t _ ↦ hderiv x t) r hr
   exact ⟨D, hD, hDi, hD0, by simpa only [one_smul] using hDg, hDfix⟩
 
-
 end DifferentialGeometry.Analysis

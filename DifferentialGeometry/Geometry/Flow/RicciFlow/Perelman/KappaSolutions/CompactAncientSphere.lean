@@ -6,12 +6,12 @@ set_option autoImplicit false
 noncomputable section
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Curvature
 open CanonicalNeighborhood CanonicalNeighborhood.FiniteHorn
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -52,4 +52,4 @@ theorem nonempty_diffeomorph_sphere_of_compact_ordinary_cylinder
     (one_half_lt_asymptoticReducedVolume_of_ordinary_cylinder F.S b p P g f d
       hmetric hpotential hmass)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

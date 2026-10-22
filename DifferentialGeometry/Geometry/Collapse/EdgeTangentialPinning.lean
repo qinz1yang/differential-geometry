@@ -3,30 +3,6 @@ import DifferentialGeometry.Geometry.Collapse.LongTestValuesRiemannian
 import DifferentialGeometry.Geometry.Comparison.AdaptedStabilityRiemannian
 import DifferentialGeometry.Geometry.Metric.Approximation.EndpointProductLifts
 
-/-!
-# LFR36.2, tangential half: the LFR19 coordinate is pinned to every anchor direction
-
-Blueprint 207A, LFR36 (`lem:collapse-edge-prescribed-gradient-pinning`, A:28073–28208), first
-inequality of (LFR36.2), in the original metric. Let `f` satisfy the conclusions of LFR19 with
-`L = 100Δ`, `T = 1000Δ` and quality `σ` for an actual normalized `(1, b)`-splitting `α = (u, v)`.
-At a point `y ∈ B(p, 16Δ)`, let `a` be a point with `Δ/80 ≤ d(y, a) ≤ 40Δ` whose coordinate
-slope is almost one: `(1 - θ) d(y, a) ≤ u(a) - u(y)` (for the LFR35 anchor `a₁₊` this is the
-chart estimate `D/r → 1` of the blueprint's proof). Then for EVERY minimizing unit direction `v`
-from `y` to `a`, `‖∇f(y) - v‖ ≤ ι`, written in the covector form
-`|df_y(X) - g(v, X)| ≤ ι |X|_g`.
-
-Route (the blueprint's, with one change): `f` is pinned to the direction `w₊` of a long lift `l₊`
-of `(u(y) + 200Δ, v(y))` by the LFR19 test and the Riesz step; `w₊` and `v` are compared through
-the scale-`Δ/100` product anchor at `y` (`exists_scaled_product_anchor_directions` for the
-splitting recentred at `y`), whose direction pairs with every tested direction like the
-coordinate slope. The blueprint compares `l₋` with `a₁₊` directly by a product computation; the
-anchor route needs the curvature bound of LFR19 itself (`sec ≥ -b²` on `B(p, b⁻¹)`, which holds
-whenever `f` is an LFR19 output) instead of the bound on `B(p, 10000Δ)` only.
-
-The own-scale form in `g_x = q⁻² g` follows from this one by the factor `q`
-(`abs_scaled_mvfderiv_sub_inner_le`): the error grows by `|q - 1|`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -37,12 +13,10 @@ open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Geometry.Topology
 open DifferentialGeometry.Geometry.Comparison.Toponogov
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-/-- Recentring a normalized `(1, b)`-splitting at a nearby point `y`: the real coordinate is
-translated by `u(y)`, the factor point becomes `v(y)`. -/
 theorem exists_recentered_product_approx {X Y : Type*} [MetricSpace X] [MetricSpace Y]
     {p : X} {y₀ : Y} {b δ : ℝ} (α : KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), y₀)) b)
     (y : X) (hbδ : 3 * b ≤ δ) (hδ : δ < 1) (hdom : dist y p + δ⁻¹ + 2 * b ≤ b⁻¹) :
@@ -104,8 +78,6 @@ variable [RiemannianBundle (fun x : M => TangentSpace I x)]
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
   [SigmaCompactSpace M] in
-/-- Two `g`-unit vectors with `g(U, W) ≥ 1 - c` pair with every vector alike up to
-`√(2c) |X|_g`. -/
 theorem abs_inner_sub_inner_le_of_inner_ge (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) g) {y : M} {U W : TangentSpace I y} {c : ℝ}
     (hU : g.inner y U U = 1) (hW : g.inner y W W = 1) (hc : 1 - c ≤ g.inner y U W)
@@ -124,7 +96,6 @@ theorem abs_inner_sub_inner_le_of_inner_ge (g : SmoothRiemannianMetric I M)
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
   [SigmaCompactSpace M] in
-/-- A bound on unit vectors gives the covector bound `|df(X)| ≤ h |X|_g`. -/
 theorem abs_mvfderiv_le_mul_sqrt_of_unit (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) g) {f : M → ℝ} {y : M} {h : ℝ}
     (hunit : ∀ w : TangentSpace I y, g.inner y w w = 1 → |mvfderiv (I := I) f y w| ≤ h)
@@ -150,7 +121,6 @@ theorem abs_mvfderiv_le_mul_sqrt_of_unit (g : SmoothRiemannianMetric I M)
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
   [SigmaCompactSpace M] in
-/-- The own-scale form: multiplying the differential by `q` costs `|q - 1|`. -/
 theorem abs_scaled_mvfderiv_sub_inner_le (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) g) {f : M → ℝ}
     {y : M} {v : TangentSpace I y} {q ι : ℝ} (hq : 0 ≤ q) (hv : g.inner y v v = 1)
@@ -184,14 +154,6 @@ private theorem sqrt_le_third {A ι : ℝ} (hι : 0 < ι) (hA : A ≤ ι ^ 2 / 9
 
 universe uE uH u v
 
-/-- **LFR36.2, tangential half (original metric).** For every `ι > 0` there is `σ₀ > 0` and, for
-every `Δ > 0`, a `b₀ > 0` such that the following holds for `0 ≤ σ ≤ σ₀`, `θ ≤ σ₀`,
-`0 < b < b₀`. Let `α = (u, v)` be an actual normalized `(1, b)`-splitting of a complete smooth
-pointed manifold with `sec ≥ -b²` on `B(p, b⁻¹)`, and let `f` be `(1 + σ)`-Lipschitz with the
-LFR19 test (LFR19.1) for `L = 100Δ`, `T = 1000Δ`, quality `σ`. If `f` is differentiable at
-`y ∈ B(p, 16Δ)` and `a` satisfies `Δ/80 ≤ d(y, a) ≤ 40Δ` and
-`(1 - θ) d(y, a) ≤ u(a) - u(y)`, then for EVERY minimizing unit direction `v` from `y` to `a`,
-`|df_y(X) - g(v, X)| ≤ ι |X|_g` for all `X`, i.e. `‖∇f(y) - v‖ ≤ ι`. -/
 theorem exists_edge_tangential_pinning {ι : ℝ} (hι : 0 < ι) :
     ∃ σ₀ : ℝ, 0 < σ₀ ∧ ∀ Δ : ℝ, 0 < Δ → ∃ b₀ : ℝ, 0 < b₀ ∧
       ∀ σ θ b : ℝ, 0 ≤ σ → σ ≤ σ₀ → θ ≤ σ₀ → 0 < b → b < b₀ →
@@ -252,12 +214,10 @@ theorem exists_edge_tangential_pinning {ι : ℝ} (hι : 0 < ι) :
     rw [← IsRiemannianManifold.out, edist_dist, ENNReal.toReal_ofReal dist_nonneg]
   have hyp : dist y p < 16 * Δ := hy
   have hyball : y ∈ ball p b⁻¹ := mem_ball.mpr (by linarith only [hyp, hbinv, hΔ])
-  -- the splitting at `y`
   have hrad := (abs_le.mp (α.radial_error y hyball)).2
   have hfy0 := WithLp.dist_fst_le (α.toFun y) (WithLp.toLp 2 ((0 : ℝ), y₀))
   have hsy0 := WithLp.dist_snd_le (α.toFun y) (WithLp.toLp 2 ((0 : ℝ), y₀))
   simp only [WithLp.toLp_fst, WithLp.toLp_snd, Real.dist_eq, sub_zero] at hfy0 hsy0
-  -- the long lift `l₊` of `(u(y) + 200Δ, v(y))`
   set T₀ : ℝ := 200 * Δ with hT₀
   have hT₀pos : 0 < T₀ := by positivity
   have hbuffer : |(α.toFun y).fst + T₀| + dist (α.toFun y).snd y₀ + 3 * b < b⁻¹ := by
@@ -303,7 +263,6 @@ theorem exists_edge_tangential_pinning {ι : ℝ} (hι : 0 < ι) :
     have hup : dist y l < T₀ + 3 * b := by linarith only [(abs_lt.mp hyl).2]
     linarith only [hul, hebT, mul_le_mul_of_nonneg_left hup.le heb1,
       mul_nonneg hb.le heb0]
-  -- the LFR19 test toward `l₊` and the Riesz step
   obtain ⟨wP, hwP, hwPl⟩ := exists_unit_intrinsic_vector_of_pos_distance g hEnorm y l
     (by rw [hd]; exact hdyl)
   rw [hd] at hwPl
@@ -321,7 +280,6 @@ theorem exists_edge_tangential_pinning {ι : ℝ} (hι : 0 < ι) :
   have hR := abs_sub_le_of_direction_saturation g hEnorm (α := σ) (ε := σ + eb)
     (by linarith only [hσ, heb0]) (by linarith only [hσ, heb0])
     (abs_mvfderiv_le_mul_sqrt_of_unit g hEnorm hunit) hwP hsatP X
-  -- the scale-`Δ/100` product anchor at `y`
   have h4 : (4 * b)⁻¹ = b⁻¹ / 4 := by rw [mul_inv]; ring
   obtain ⟨α', hα'⟩ := exists_recentered_product_approx α y (δ := 4 * b)
     (by linarith only [hb]) (by linarith only [hbone])
@@ -365,7 +323,6 @@ theorem exists_edge_tangential_pinning {ι : ℝ} (hι : 0 < ι) :
     linarith only [htUl.1, hslope]
   have h2 := abs_inner_sub_inner_le_of_inner_ge g hEnorm hwP hU hUw X
   have h3 := abs_inner_sub_inner_le_of_inner_ge g hEnorm hU hv hUv X
-  -- the numerical choice
   have hε₁ : σ + eb ≤ η₀ / 2 := by linarith only [hσ₀, hebη]
   have hk1 : Real.sqrt (4 * (σ + eb) + (σ + eb) ^ 2) ≤ ι / 3 := by
     apply sqrt_le_third hι

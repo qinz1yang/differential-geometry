@@ -1,21 +1,14 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.BoundaryGluingSeamCoordinates
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.NestedBoundarySphereTransport
-
-/-!
-The same two boundary gluings retain exact physical half coordinates in the final carrier.
-The second physical collar has the product of both actual normal widths on each side.
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.BoundaryGluingSeamCoordinates
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.NestedBoundarySphereTransport
 
 set_option autoImplicit false
 noncomputable section
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold GC.Seifert
-open GC.Endpoint.CompactCarrier
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry.Topology.ThreeManifold.CompactCarrier
 open scoped Manifold ContDiff Topology
 universe u
-namespace GC.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 variable (N K1 : CompactCarrier.{u}) (hN : N.kind = .withBoundary)
   (hK1 : K1.kind = .withBoundary) [ConnectedSpace N.Carrier] [ConnectedSpace K1.Carrier]
@@ -78,9 +71,9 @@ theorem doubleBoundaryLeftSeamChart_apply (p : Torus × ℝ) (hp : p ∈ signedC
     (doubleLeftIndex_val N K1 hN hK1 T2.cutCarrier T2.components hcut2 hcomp2) (T1.seam j1 p)
   exact he.trans (congrArg T2.cutMap hv)
 
-end GC.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-namespace GC.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 variable (K0 W K1 : CompactCarrier.{u})
   (hK0 : K0.kind = .withBoundary) (hW : W.kind = .withBoundary)
   (hK1 : K1.kind = .withBoundary)
@@ -110,7 +103,7 @@ variable (K0 W K1 : CompactCarrier.{u})
     (boundaryPortPairing N K1 hN hK1 EN (Γ1.shrink hδ1 hδ11) f1.symm hr2).shrink hδ2 hδ21)
 
 private theorem doubleDepth_halfPoint {s : ℝ} (hs : 0 ≤ s) :
-    halfSpaceScale hδ1 (halfPoint (s / δ1) (div_nonneg hs hδ1.le)) = halfPoint s hs := by
+    halfSpaceScale hδ1 (halfSpacePoint (s / δ1) (div_nonneg hs hδ1.le)) = halfSpacePoint s hs := by
   apply Subtype.ext
   ext i
   have hi : i = 0 := Subsingleton.elim i 0
@@ -128,16 +121,16 @@ theorem exists_doubleBoundaryTorusCoordinates :
       qL.source = signedCollarSource ∧ qR.source = signedCollarSource ∧
       (∀ (t : Torus) (s : ℝ) (hs : 0 ≤ s), s < δ1 →
         qL (t, -(s / δ1)) = T2.cutMap (hcut2.symm ▸ Sum.inl
-          (T1.cutMap (hcut1.symm ▸ Sum.inl (Γ0.collar 0 (t, halfPoint s hs)))))) ∧
+          (T1.cutMap (hcut1.symm ▸ Sum.inl (Γ0.collar 0 (t, halfSpacePoint s hs)))))) ∧
       (∀ (t : Torus) (s : ℝ) (hs : 0 ≤ s), s < δ1 →
         qL (t, s / δ1) = T2.cutMap (hcut2.symm ▸ Sum.inl
-          (T1.cutMap (hcut1.symm ▸ Sum.inr (EW.collar 0 (f0 t, halfPoint s hs)))))) ∧
+          (T1.cutMap (hcut1.symm ▸ Sum.inr (EW.collar 0 (f0 t, halfSpacePoint s hs)))))) ∧
       (∀ (t : Torus) (s : ℝ) (hs : 0 ≤ s), s < δ1 * δ2 →
         qR (t, -(s / (δ1 * δ2))) =
-          T2.cutMap (hcut2.symm ▸ Sum.inr (Γ1.collar 0 (t, halfPoint s hs)))) ∧
+          T2.cutMap (hcut2.symm ▸ Sum.inr (Γ1.collar 0 (t, halfSpacePoint s hs)))) ∧
       ∀ (t : Torus) (s : ℝ) (hs : 0 ≤ s), s < δ1 * δ2 →
         qR (t, s / (δ1 * δ2)) = T2.cutMap (hcut2.symm ▸ Sum.inl
-          (T1.cutMap (hcut1.symm ▸ Sum.inr (EW.collar 1 (f1 t, halfPoint s hs))))) := by
+          (T1.cutMap (hcut1.symm ▸ Sum.inr (EW.collar 1 (f1 t, halfSpacePoint s hs))))) := by
   obtain ⟨j1, hm1, hL1, hR1⟩ := exists_boundaryGluingSeamCoordinates K0 W hK0 hW
     Γ0 EW f0 hr0 hδ1 hδ11 T1 hcut1 hpair1
   obtain ⟨j2, hm2, hL2, hR2⟩ := exists_boundaryGluingSeamCoordinates N K1 hN hK1
@@ -168,7 +161,7 @@ theorem exists_doubleBoundaryTorusCoordinates :
   · intro t s hs hlt
     have hd0 : 0 ≤ s / δ1 := div_nonneg hs hδ1.le
     have hd2 : s / δ1 < δ2 := (div_lt_iff₀ hδ1).mpr (by rw [mul_comm]; exact hlt)
-    have hp : (f1 t, halfPoint (s / δ1) hd0) ∈ halfCollarSource := by
+    have hp : (f1 t, halfSpacePoint (s / δ1) hd0) ∈ halfCollarSource := by
       change s / δ1 < 1
       exact hd2.trans_le hδ21
     simp only [seamFlipChart_apply]
@@ -176,4 +169,4 @@ theorem exists_doubleBoundaryTorusCoordinates :
     rw [← div_div, hL2 (f1 t) (s / δ1) hd0 hd2, hport _ hp,
       doubleDepth_halfPoint hδ1 hs]
 
-end GC.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

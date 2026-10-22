@@ -24,7 +24,6 @@ theorem MapCInfConvergenceOnCompacts.congr_eventually_locally
 
 end DifferentialGeometry.CheegerGromovCompactness
 
-
 end
 
 section
@@ -57,6 +56,5 @@ theorem MapCInfConvergenceOnCompacts.congr_eventually_germ
   exact hk0 k ((Nat.le_max_left k0 N).trans hk) r hr z hz
 
 end DifferentialGeometry.CheegerGromovCompactness
-
 
 end

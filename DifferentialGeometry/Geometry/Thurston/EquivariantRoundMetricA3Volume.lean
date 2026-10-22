@@ -1,32 +1,18 @@
 import DifferentialGeometry.Geometry.Thurston.EquivariantRoundMetricA3Flow
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.FiniteTime
 
-/-!
-# Ball volumes and entropy for the U1 curvature bound
-
-Chapter 7, packet P8, surface lemma U1, route (a), lane a3.
-
-* `surfaceFlow_exists_ball_volume_lower`: Perelman's no-local-collapsing theorem
-  (`no_local_collapsing`) for a Ricci flow on `[0, T)` on a compact connected surface: for a fixed
-  scale `ρ` there is `κ > 0` such that a `g(t)`-ball of radius `r ≤ ρ` has area at least `κ r²` as
-  soon as `r² ≤ t` and `r⁴ |Rm|² ≤ 1` on the backward window `[t - r², t]`.
-* `surfaceEntropy_ge_of_ball`: if `R > 0` and `R ≥ c` on a measurable set `B` with `c · Area ≥ 1`,
-  then Hamilton's entropy `∫ R log (R Area)` is at least `c log (c Area) μ(B) - 1`, from
-  `R log (R A) ≥ (R A - 1) / A` off `B`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Perelman
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open DifferentialGeometry.Integral.Measure
 open MeasureTheory Filter Topology Set DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.Geometry
+namespace DifferentialGeometry.Geometry
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -114,4 +100,4 @@ theorem surfaceEntropy_ge_of_ball (g : SmoothRiemannianMetric I M)
   rw [← hφval]
   exact hmono
 
-end GC.Geometry
+end DifferentialGeometry.Geometry

@@ -1,54 +1,16 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6KappaBridgeMarginP6B2
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.EarlierGoodTraceLocal_P6N
 
-/-!
-# P6 距离线 G1：合同冻结（O-CH11-DIST，后缀 `_C11D`）
-
-外审 R-C11-2 D-5 / D-7 / D-8
-（`docs/geometrization/chapter8/out/dispositions-R-C11-2-p6-w1-open-items.md`）的距离链
-`严格内部曲率界 → 端点球与保护条件 → 光滑积分 (D3) + surgery 无捷径 (D4) → (D1) → 固定 A_*`
-在 `ObservedHistory` 层的**纯逻辑装配**。(D3) / (D4) 在这里是显式前提（stage 级的 inline ∀-陈述，
-不打包成新 `Prop`）；G2 / G3 用树内引理生产它们：
-
-* (D3) 积分形 = 树内 `riemannianEDistOf_le_add_of_endpoint_ricci_on_interval`
-  （`Estimates/Distance/FixedEndpoints.lean:30`，Perelman I.8.3(b)，`m = 3`：两端 `ℓ`-球 `Ric ≤ (3/ℓ²) g`
-  ⇒ `d_a ≤ d_b + (8/ℓ)(b − a)`）——G2 adapter 到 stage slab，`ℓ ≍ Q^{-1/2}` ⇒ 速率 `Λ = c √Q`。
-* (D4) = 树内 `MetricCutCapEvent.oldTerminal_edist_le_of_outside_canonical_cap_windows`
-  （`ST/EventCapNoShortcut.lean:846`：端点在 canonical cap window 内区外 ⇒ `d_term ≤ d_out`）
-  + terminal 极限（`t ↑ τ` 时 `d_t ≤ d_term + o(1)`）——G3。
-
-本文件的声明（`H : ObservedHistory`）：
-1. `edist_le_of_stage_bounds_C11D`：抽象链——两族 stage 点 `P_k, Q_k`；末 stage 的光滑前提 `hsmooth`
-   （(D3) 形）+ 每个 event 的跨越前提 `hevent`（`d_{k}(t) ≤ d_{k+1}(τ) + Λ(τ − t)`，
-   = (D3) 到 `τ⁻` + (D4)）⇒ `d_i(v) ≤ d_j(s) + Λ(s − v)`。
-2. `le_add_of_smooth_of_terminal_approx_C11D`：`hevent` 的 ENNReal 极限装配——(D3) 在 `[t, t']`（`t' < τ`）
-   + terminal 逼近（`∀ δ > 0, ∃ t' ∈ [t, τ), d(t') ≤ X + δ`）⇒ `d(t) ≤ X + Λ(τ − t)`
-   （`X = d_out`，由 (D4)）。
-3. `edist_trace_le_of_stage_bounds_C11D`：链对 seed trace 与 `x` 的 backward trace 的特化。
-4. **`hdist_rel_of_stage_bounds_C11D`（主目标，相对形）**：输出恰是 P6CON L9
-   `hasSpatialCanonicalTimeControl_on_window_traces_P6N` 的 `hdist`：
-   `d_v(seed(v), x_v) ≤ d_s(O, y) + L/√Q`；
-   数值条件 `Rad/√Q + Λ θ/Q ≤ L/√Q`（`Λ = c√Q` 时即 `Rad + c θ ≤ L`，`L → ∞` 免费）。
-5. `hD1_of_stage_bounds_C11D`（绝对形 (D1)，序列层）：中心界 `y_n ∈ B_{s_n}(O_n, A₀ r_n)`（selection 输出
-   `(A + 1) r`）+ 速率 `Λ_n = c_{D,T} √R_n` ⇒ `d < A₀ r_n + (D + c T)/√R_n`，即 P6B2
-   `hdist_fixed_of_D1_P6B2` 的 `hD1` 形（`C = D + c T`）。
-6. `hdist_fixed_of_stage_bounds_C11D`（`GC.LongTime.Ch11`，F 层）：5 + `hdist_fixed_of_D1_P6B2` ⇒ 固定
-   `A_* = A₀ + 1` 的 `hdist`（= `tracedKappa_of_window_margin_P6B2` 的 `hdist`）。
-
-相对形 vs 绝对形（P6CON G4 发现，lead 02:2x 补充）：D-5 的绝对形**推不出**相对形；两者都由 1–3 的同一条链
-给出——相对形不需要中心界，绝对形 = 相对形 + 中心界。consumer：文件末 `example`（4 ⇒ L9）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped NNReal Topology Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -56,14 +18,6 @@ namespace ObservedHistory
 
 variable (H : ObservedHistory.{u})
 
-/-! ## 1. 抽象链（stage 点族） -/
-
-/-- **抽象距离链（`_C11D`）**：stage 下标 `i ≤ j`、两族 stage 点 `P_k, Q_k`（`i ≤ k ≤ j`）、速率 `Λ ≥ 0`、
-窗口 `[v, s]`（`time i ≤ v`、`v` 早于 `i` 的下一个 event、`time j ≤ s`）。前提：
-* `hsmooth`（末 stage `j` 的 (D3) 积分形）：`t ∈ [max(v, time j), s]` ⇒ `d_{j,t} ≤ d_{j,s} + Λ(s − t)`；
-* `hevent`（event `e`，`i ≤ e⁻`、`e⁺ ≤ j`；= (D3) 到 `τ⁻` + (D4) 无捷径）：
-  `t ∈ [max(v, time e⁻), time e⁺)` ⇒ `d_{e⁻,t} ≤ d_{e⁺, time e⁺} + Λ(time e⁺ − t)`。
-结论：`d_{i,v}(P_i, Q_i) ≤ d_{j,s}(P_j, Q_j) + Λ(s − v)`。证明：对 `j − k` 归纳，逐 event 叠加。 -/
 theorem edist_le_of_stage_bounds_C11D {i j : Fin (H.eventCount + 1)} (hij : i ≤ j)
     (P Q : ∀ k : Fin (H.eventCount + 1), i ≤ k → k ≤ j → (H.stage k).Carrier)
     {v s Λ : ℝ} (hΛ : 0 ≤ Λ) (hiv : H.time i ≤ v)
@@ -127,11 +81,6 @@ theorem edist_le_of_stage_bounds_C11D {i j : Fin (H.eventCount + 1)} (hij : i �
           ring
   exact key _ i le_rfl hij rfl v le_rfl hiv hvs hvi
 
-/-! ## 2. `hevent` 的极限装配（(D3) 到 `τ⁻` + terminal 逼近） -/
-
-/-- **(D3) + terminal 逼近 ⇒ event 跨越界（`_C11D`）**：`f(t') = d_{t'}(p, q)`（pre stage）。若
-(D3) 对每个 `t' ∈ [t, τ)` 给 `f t ≤ f t' + Λ(t' − t)`，且 terminal 逼近对每个 `δ > 0` 给某
-`t' ∈ [t, τ)` 使 `f t' ≤ X + δ`（G3：`X = d_term ≤ d_out`，(D4)），则 `f t ≤ X + Λ(τ − t)`。 -/
 theorem le_add_of_smooth_of_terminal_approx_C11D {f : ℝ → ℝ≥0∞} {X : ℝ≥0∞} {t τ Λ : ℝ}
     (hΛ : 0 ≤ Λ)
     (hsm : ∀ t' ∈ Ico t τ, f t ≤ f t' + ENNReal.ofReal (Λ * (t' - t)))
@@ -147,11 +96,6 @@ theorem le_add_of_smooth_of_terminal_approx_C11D {f : ℝ → ℝ≥0∞} {X : �
       rw [ENNReal.ofReal_coe_nnreal]
       ring
 
-/-! ## 3. trace 特化 -/
-
-/-- **trace 形的距离链（`_C11D`）**：seed trace（`aSeed → T`）与 `x` 的 backward trace（`v → s`）在窗口
-`[v, s]` 的每个 stage 上的点；`hsmooth`（末 stage (D3)）+ `hevent`（每个 event 的 (D3)+(D4) 跨越）⇒
-`d_v(seed(v), x_v) ≤ d_s(seed(s), x) + Λ(s − v)`。 -/
 theorem edist_trace_le_of_stage_bounds_C11D
     {T aSeed s v : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ T) (hsT : s ≤ T) (hav : aSeed ≤ v)
     (hvs : v ≤ s) {p : (H.stageAt T).Carrier}
@@ -209,13 +153,6 @@ theorem edist_trace_le_of_stage_bounds_C11D
     (fun e he1 he2 t h1 h2 h3 => hevent e _ _ he1 he2 t h1 h2 h3)
   rwa [tr.endpoint_eq] at hchain
 
-/-! ## 4. 主目标：相对形 `hdist`（P6CON L9 的前提形） -/
-
-/-- **相对形 `hdist`（`_C11D`，主目标）**：`U = B_s(y, Rad/√Q)`、窗口 `[s − θ/Q, s]`、速率 `Λ`
-（`Λ = c√Q`：`ℓ ≍ Q^{-1/2}`）。前提 = 每个 `x ∈ U` 的末 stage (D3) `hsmooth` 与每条窗口 trace 的
-event 跨越 `hevent`（(D3)+(D4)）+ 数值 `Rad/√Q + Λ θ/Q ≤ L/√Q`。结论**逐字**是
-`hasSpatialCanonicalTimeControl_on_window_traces_P6N` 的 `hdist`：
-`d_v(seed(v), x_v) ≤ d_s(O, y) + L/√Q`（`O = seed(s)`）。不需中心界。 -/
 theorem hdist_rel_of_stage_bounds_C11D
     {T aSeed s : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ T) (hsT : s ≤ T) (has : aSeed ≤ s)
     {p : (H.stageAt T).Carrier}
@@ -284,13 +221,6 @@ theorem hdist_rel_of_stage_bounds_C11D
 
 end ObservedHistory
 
-/-! ## 5. 绝对形 (D1)（序列层，P6B2 `hD1` 形） -/
-
-/-- **绝对形 (D1)（`_C11D`）**：历史序列 `Hs n`、seed trace（`aSeed n → t n`）、坏点 `(s n, y n)`、
-尺度 `R n > 0`。前提：中心界 `hcenter`（`y_n ∈ B_{s_n}(O_n, A₀ r_n)`；selection 给 `A₀ = A + 1`）；
-速率 `hrate`：对每个 `D, T > 0` 有 `c = c_{D,T} ≥ 0`，eventually 对 `U_n = B(y_n, D/√R_n)` 与窗口
-`[s_n − T/R_n, s_n]` 成立末 stage (D3) 与 event 跨越（速率 `Λ_n = c √R_n`）。结论 = P6B2
-`hdist_fixed_of_D1_P6B2` 的 `hD1`：`d_v(O_v, x_v) < A₀ r_n + C/√R_n`，`C = D + c T`。 -/
 theorem hD1_of_stage_bounds_C11D (Hs : ℕ → ObservedHistory.{u}) {A₀ : ℝ}
     (t : ∀ n, Icc (0 : ℝ) (Hs n).horizon) (p : ∀ n, ((Hs n).stageAt (t n)).Carrier) (r : ℕ → ℝ)
     (aSeed : ∀ n, Icc (0 : ℝ) (Hs n).horizon) (haT : ∀ n, aSeed n ≤ t n)
@@ -391,21 +321,16 @@ theorem hD1_of_stage_bounds_C11D (Hs : ℕ → ObservedHistory.{u}) {A₀ : ℝ}
         rw [add_div]
         linarith
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
-/-! ## 6. 固定 `A_*`（F 层，P6B bridge 出口） -/
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-namespace GC.LongTime.Ch11
-
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- **固定 `A_*` 的 `hdist`（`_C11D`，P6B bridge 出口）**：`hD1_of_stage_bounds_C11D` + P6B2
-`hdist_fixed_of_D1_P6B2`（`Q r² → ∞`）⇒ `A_* = A₀ + 1`、与 `D, T` 无关的 `hdist`，逐字是
-`tracedKappa_of_window_margin_P6B2` 的 `hdist`（`Astar := A₀ + 1`）。 -/
 theorem hdist_fixed_of_stage_bounds_C11D {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {A₀ : ℝ} (ind : ℕ → ℕ)
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {A₀ : ℝ} (ind : ℕ → ℕ)
     (t : ∀ n, Icc (0 : ℝ) (F.tower.history (ind n)).toHistory.horizon)
     (p : ∀ n, ((F.tower.history (ind n)).toHistory.stageAt (t n)).Carrier) (r : ℕ → ℝ)
     (hr : ∀ n, 0 < r n)
@@ -492,68 +417,12 @@ theorem hdist_fixed_of_stage_bounds_C11D {P : OrientedThreeStage.{u}} {g : P.Met
     (hD1_of_stage_bounds_C11D (fun n => (F.tower.history (ind n)).toHistory) t p r aSeed haT
       seedTrace s hst has y R hR hcenter hrate)
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 
 variable (H : ObservedHistory.{u})
 
-/-- **consumer（G1）**：相对形 `hdist_rel_of_stage_bounds_C11D` 的输出直接喂 P6CON L9
-`hasSpatialCanonicalTimeControl_on_window_traces_P6N`：selection 末项 `hgood` + 窗口 (D3)/(D4) 链 ⇒
-窗口 trace 点（`R ≥ 4Q`）全 Good（`hdist` 前提由本文件生产，不再是黑箱）。 -/
-example {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
-    {T aSeed s : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ T) (hsT : s ≤ T) (has : aSeed ≤ s)
-    {p : (H.stageAt T).Carrier}
-    (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage T)
-      (H.activeStage_mono haT) p)
-    (y : (H.stageAt s).Carrier) {Q L θ Rad Λ : ℝ} (hQ : 0 < Q) (hΛ : 0 ≤ Λ)
-    (hgood : ∀ (v : Icc (0 : ℝ) H.horizon) (hav : aSeed ≤ v) (hvs : v ≤ s),
-      (s : ℝ) - L ^ 2 / Q ≤ (v : ℝ) →
-      ∀ z : (H.stageAt v).Carrier,
-        riemannianEDistOf (H.stageMetric (H.activeStage v) v)
-            (seedTrace.point (H.activeStage v) (H.activeStage_mono hav)
-              (H.activeStage_mono (hvs.trans hsT))) z ≤
-          riemannianEDistOf (H.stageMetric (H.activeStage s) s)
-              (seedTrace.point (H.activeStage s) (H.activeStage_mono has)
-                (H.activeStage_mono hsT)) y +
-            ENNReal.ofReal (L / Real.sqrt Q) →
-        4 * Q ≤ metricScalarAt (H.stageMetric (H.activeStage v) v) z →
-        H.HasSpatialCanonicalTimeControl eps C1' C2' Ctime' v z)
-    (hθ : θ ≤ L ^ 2) (hwin : (aSeed : ℝ) ≤ s - θ / Q)
-    (hnum : Rad / Real.sqrt Q + Λ * (θ / Q) ≤ L / Real.sqrt Q)
-    (hsmooth : ∀ x ∈ riemannianBallOf (H.stageMetric (H.activeStage s) s) y (Rad / Real.sqrt Q),
-      ∀ t : ℝ, (s : ℝ) - θ / Q ≤ t → H.time (H.activeStage s) ≤ t → t ≤ s →
-      riemannianEDistOf (H.stageMetric (H.activeStage s) t)
-          (seedTrace.point (H.activeStage s) (H.activeStage_mono has) (H.activeStage_mono hsT))
-          x ≤
-        riemannianEDistOf (H.stageMetric (H.activeStage s) s)
-            (seedTrace.point (H.activeStage s) (H.activeStage_mono has) (H.activeStage_mono hsT))
-            x +
-          ENNReal.ofReal (Λ * ((s : ℝ) - t)))
-    (hevent : ∀ x ∈ riemannianBallOf (H.stageMetric (H.activeStage s) s) y (Rad / Real.sqrt Q),
-      ∀ (v : Icc (0 : ℝ) H.horizon) (_hav : aSeed ≤ v) (hvs : v ≤ s), (s : ℝ) - θ / Q ≤ v →
-      ∀ tr : BackwardPointTrace H (H.activeStage v) (H.activeStage s) (H.activeStage_mono hvs) x,
-      ∀ (e : Fin H.eventCount) (h1 : H.activeStage aSeed ≤ e.castSucc)
-        (h2 : e.succ ≤ H.activeStage T) (h3 : H.activeStage v ≤ e.castSucc)
-        (h4 : e.succ ≤ H.activeStage s) (t : ℝ),
-        (v : ℝ) ≤ t → H.time e.castSucc ≤ t → t < H.time e.succ →
-      riemannianEDistOf (H.stageMetric e.castSucc t)
-          (seedTrace.point e.castSucc h1 (e.castSucc_lt_succ.le.trans h2))
-          (tr.point e.castSucc h3 (e.castSucc_lt_succ.le.trans h4)) ≤
-        riemannianEDistOf (H.stageMetric e.succ (H.time e.succ))
-            (seedTrace.point e.succ (h1.trans e.castSucc_lt_succ.le) h2)
-            (tr.point e.succ (h3.trans e.castSucc_lt_succ.le) h4) +
-          ENNReal.ofReal (Λ * (H.time e.succ - t))) :
-    ∀ x ∈ riemannianBallOf (H.stageMetric (H.activeStage s) s) y (Rad / Real.sqrt Q),
-      ∀ (v : Icc (0 : ℝ) H.horizon) (hvs : v ≤ s), (s : ℝ) - θ / Q ≤ v →
-      ∀ tr : BackwardPointTrace H (H.activeStage v) (H.activeStage s) (H.activeStage_mono hvs) x,
-        4 * Q ≤ metricScalarAt (H.stageMetric (H.activeStage v) v)
-          (tr.point (H.activeStage v) le_rfl (H.activeStage_mono hvs)) →
-        H.HasSpatialCanonicalTimeControl eps C1' C2' Ctime' v
-          (tr.point (H.activeStage v) le_rfl (H.activeStage_mono hvs)) :=
-  H.hasSpatialCanonicalTimeControl_on_window_traces_P6N haT hsT has seedTrace y hQ hgood hθ hwin
-    (H.hdist_rel_of_stage_bounds_C11D haT hsT has seedTrace y hΛ hnum hsmooth hevent)
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

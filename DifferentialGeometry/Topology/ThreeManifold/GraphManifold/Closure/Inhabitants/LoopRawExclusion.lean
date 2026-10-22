@@ -1,21 +1,13 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopRawRim
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopRawSublevel
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopPieceInteriors
-
-/-!
-The genuine global common sublevels avoid the interior of the whole original ball-handle union.
-True closed pieces, strict interior signs, and actual common rim centers give the exclusion.
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopRawRim
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopRawSublevel
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopPieceInteriors
 
 set_option autoImplicit false
 noncomputable section
 open Set Function Metric Manifold DifferentialGeometry DifferentialGeometry.Topology
-open GC.GraphManifold
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 private local instance rawExclusion_diskCharts : ChartedSpace (EuclideanHalfSpace 2)
     (ClosedCell 2) := DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
@@ -92,4 +84,4 @@ theorem loopRawPieces_sublevel_notInterior {z : loopCircleBase}
     have hhi := interior_union_inter_interior_compl_left_subset ⟨hpu,hic⟩
     exact (not_lt_of_ge hh) (loopHandleDefining_handleInterior hhi)
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

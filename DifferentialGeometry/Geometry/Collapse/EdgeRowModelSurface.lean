@@ -2,26 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.FiniteSurface.EdgeCoreGlobalSmooth
 import DifferentialGeometry.Geometry.Collapse.EdgeModelGradientClauseApplications
 import DifferentialGeometry.Geometry.Collapse.EdgeRowModelChart
 
-/-!
-# LFR28 row, model side, stage 2: the model surface data on the rescaled carrier
-
-Blueprint 207A, LFR28 (A:27223), proof step 1 ("Use the construction in LFR24's proof: LFR02 gives
-a model smoothing `G` of `r` with GLOBAL value error `μΔ` and gradient error `10⁻⁸` on its collar.
-Use the SAME profile to put `H_N = Δψ(G/Δ)`. Its whole `4Δ` sublevel is the compact smooth disk
-there.") on the carrier `S` of the limit's surface factor, rescaled by `Δ⁻¹`.
-
-* `edgeRowModelSurface_of_rescaled` (kernel, the ambient metric is the rescaled one): LFR24 with the
-  global smoothing exported and the UNIFORM threshold (`finiteSurface_edge_model_core_global_uniform`)
-  for an endpoint model `q` of error `δ ≤ εm²/24000000`, together with what the vector conditions of
-  `edgeRowSlab_disk_bundle_of_estimates` need near the level `h = 4`: the model identity
-  `dG_N(dΘ(a, Y)) = Δ dh(Y)` for `G_N = Δ F ∘ (Θ⁻¹ ·).2` and a `κ`-unit direction `Y` with
-  `Δ dh(Y) ≥ 1/2` (where `κΔ = Δ⁻² κ`); the compact window `[-Δ/100, Δ/100] × {h ≤ 4.01}`.
-* `edgeRowModelSurface` (binding, original metric on `S`): R2 (`exists_rescaled_carrier_metric`), the
-  kernel on `(S, Δ⁻¹ d, κΔ)` with the endpoint model `q = e_W ∘ ψ / Δ` of I7(a)'s unit form, and B7
-  (`edgeModel_gradient_clause_of_rescaled_carrier`): the model gradient clause `hGgrad` of (LFR28.4)
-  for `G_N` and the global value error `|G_N - r| < μΔ` of (LFR28.5).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -42,7 +22,6 @@ local notation "E2" => EuclideanSpace ℝ (Fin 2)
 open DifferentialGeometry.Topology.Handle in
 attribute [local instance] closedCellChartedSpaceSucc closedCellIsManifold
 
-/-- `h = ψ ∘ F ≥ 39/10` forces `F ≥ 39/10` and `h = F` (the profile is `≤ 2` below `2`). -/
 theorem le_of_le_edgeModelCore {Z : Type*} {F : Z → ℝ} {x : Z} {c : ℝ} (hc : 2 < c)
     (hx : c ≤ edgeModelCore F x) : c ≤ F x := by
   by_cases hF : F x ≤ 2
@@ -54,7 +33,6 @@ theorem le_of_le_edgeModelCore {Z : Type*} {F : Z → ℝ} {x : Z} {c : ℝ} (hc
     change c ≤ edgeSublevelProfile (F x) at hx
     linarith
 
-/-- **LFR28 row, model side (kernel, rescaled carrier).** -/
 theorem edgeRowModelSurface_of_rescaled
     {S : Type} [MetricSpace S] [ChartedSpace E2 S] [IsManifold (𝓡 2) ∞ S]
     [RiemannianBundle (fun x : S => TangentSpace (𝓡 2) x)] [IsRiemannianManifold (𝓡 2) S]
@@ -100,7 +78,6 @@ theorem edgeRowModelSurface_of_rescaled
       hqnn hqdist hqdense μ hμ hμ1
   obtain ⟨-, -, -, b, hb, hbr, -⟩ := hsub 4 ⟨by norm_num, by norm_num⟩
   obtain ⟨hcpt, -⟩ := hsub (401 / 100) ⟨by norm_num, by norm_num⟩
-  -- `h ≥ 39/10` puts the point on the collar `r ≥ 2.1`
   have hcollar : ∀ s : S, 39 / 10 ≤ h s → 21 / 10 ≤ dist s s₀ := by
     intro s hs
     rw [hhdef] at hs
@@ -145,10 +122,6 @@ theorem edgeRowModelSurface_of_rescaled
       have := (abs_le.mp hgv).2
       linarith
 
-/-- **LFR28 row, model side (binding).** R2 + the kernel on the rescaled carrier with the endpoint
-model `q = e_W ∘ ψ / Δ` (I7(a), unit form) + B7: the model data of the vector conditions on
-`(S, Δ⁻¹ d)`, the model gradient clause `hGgrad` of (LFR28.4) and the global value error of
-`G_N = Δ F ∘ (Θ⁻¹ ·).2` (the input `hG` of (LFR28.5)). -/
 theorem edgeRowModelSurface {N W S : Type} [MetricSpace N] [ChartedSpace E3 N]
     [IsManifold 𝓘(ℝ, E3) ∞ N] [CompleteSpace N]
     [RiemannianBundle (fun x : N => TangentSpace 𝓘(ℝ, E3) x)] [IsRiemannianManifold 𝓘(ℝ, E3) N]

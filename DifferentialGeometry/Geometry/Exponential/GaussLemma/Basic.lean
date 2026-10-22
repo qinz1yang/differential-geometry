@@ -18,7 +18,6 @@ import DifferentialGeometry.Geometry.Exponential.GaussLemma.Pullback
 import DifferentialGeometry.Analysis.Calculus.Seminorm.Radial
 import Mathlib.Geometry.Manifold.Riemannian.PathELength
 
-
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Analysis.Calculus
@@ -56,7 +55,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 variable [RiemannianBundle (fun (x : M) ↦ TangentSpace I x)]
 
 section LengthBookkeeping
-
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] in
 theorem subArc_of_minimizer_is_minimizer
@@ -135,7 +133,6 @@ end LengthBookkeeping
 section RadialUniqueMinimizer
 
 variable [I.Boundaryless] [CompleteSpace E] [T2Space (TangentBundle I M)]
-
 
 omit [NeZero (Module.finrank ℝ E)] in
 private theorem radialDist_endpoint_le_pathELength
@@ -1441,7 +1438,6 @@ section LocalRadialIdentification
 
 variable [I.Boundaryless] [CompleteSpace E] [T2Space (TangentBundle I M)]
 
-
 omit [RiemannianBundle (fun x : M => TangentSpace I x)] [NeZero (Module.finrank ℝ E)] in
 private lemma radialCurve_contMDiffOn_Icc
     (g : SmoothRiemannianMetric I M) (p : M) (a : E)
@@ -1741,7 +1737,6 @@ theorem local_radial_identification_of_minimizer
     have hs' : t₀ + s ∈ Set.Icc t₀ (t₀ + δ) := ⟨by linarith [hs.1], by linarith [hs.2]⟩
     have := hφ_eq (t₀ + s) hs'
     rw [hq_def]; exact this
-
 
 omit [RiemannianBundle (fun x : M => TangentSpace I x)] in
 omit [I.Boundaryless] [CompleteSpace E] [T2Space (TangentBundle I M)] in

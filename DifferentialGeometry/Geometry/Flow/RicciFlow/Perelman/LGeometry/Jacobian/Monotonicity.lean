@@ -5,7 +5,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle Filter Set
 open scoped Manifold ContDiff _root_.Topology
@@ -463,4 +463,4 @@ theorem lReducedJacobian_anti
       exact lReducedJacobian_deriv_le0 S hS T x (hrpos r hrI) (hZr r hrI))
   exact hanti ⟨le_rfl, h12⟩ ⟨h12, le_rfl⟩ h12
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

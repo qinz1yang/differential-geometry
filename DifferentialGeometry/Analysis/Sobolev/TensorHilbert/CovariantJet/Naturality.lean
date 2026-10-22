@@ -9,7 +9,6 @@ open DifferentialGeometry.TensorMetric
 
 noncomputable section
 
-
 open Bundle Manifold MeasureTheory DifferentialGeometry.Tensor0SBundle
 open scoped BigOperators Manifold ContDiff
 

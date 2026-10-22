@@ -6,7 +6,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Potential.Gradient
 noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology NNReal
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open DifferentialGeometry.CheegerGromovCompactness CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -142,4 +142,4 @@ theorem exists_ancient_perelmanDensity_gradient_le_linear_distance
       _ = _ := by ring
   exact hg.trans (mul_le_mul_of_nonneg_right (hdiv.trans hq') (sq_nonneg u))
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

@@ -8,7 +8,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle Filter Function Set
 open scoped ContDiff Manifold Topology
@@ -597,4 +597,4 @@ theorem lRegularizedIndex_piecewise_nonneg
       Y1 Y1 c b hEq1 hEq1] at hnonneg
   linarith
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

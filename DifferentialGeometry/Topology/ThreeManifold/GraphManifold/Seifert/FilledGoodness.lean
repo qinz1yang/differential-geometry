@@ -1,57 +1,17 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TwoSolidTori
 import Mathlib.GroupTheory.FreeGroup.Basic
 
-/-!
-# Free ports of a block with one filling
-
-Chapter 6, packet K10b: the one-filling case of `FilledBlockGoodness`.
-
-Algebra. `FilledBlockGroup p q r s` is the `Monoid.PushoutI` over `Bool`, the shape of K09's
-`seamVanKampen`, of the solid-torus group `ℤ` (`false`) and `F(a, b) × ℤ` (`true`, `h` the
-generator of `ℤ`) over the seam group `ℤ × ℤ` (meridian, longitude): `filledBlockEdge` sends the
-meridian to `1`, resp. `a^p h^q`, and the longitude to the generator, resp. `a^r h^s`; so it is
-`⟨a, b, h | h central, a^p h^q⟩`. Instead of normal forms in `ℤ/p ∗ ℤ` the ports are detected
-abelianly: `filledBlockAbelianization` (`a ↦ (-q, 0)`, `b ↦ (0, 1)`, `h ↦ (p, 0)`, the solid
-generator `↦ (ps - qr, 0)`) is well defined (`filledBlockDetect_comp`), and the free port
-`filledBlockPort w : (m, n) ↦ (w^m, h^n)` composed with it is `(m, n) ↦ (α m + p n, β m)`, `β` the
-`b`-exponent of `w` (`bExponent`). Hence `filledBlockPort_injective` for `p ≠ 0` and `β ≠ 0`,
-in particular for `w = b` and `w = ab` (`filledBlockPort_b_injective`,
-`filledBlockPort_ab_injective`); `p ≥ 2` is not needed. `injective_pushoutI_of_comp` is the
-general detection principle.
-
-Topology. `exists_hom_of_openCover`: homomorphisms out of the π₁ of two open sets agreeing on the
-intersection extend to π₁ of the union (`fundamentalGroupEquivAmalgamatedProduct`, then
-`Monoid.PushoutI.lift`); `exists_seamHom` is the seam version, compatibility tested on the seam
-torus. `injective_map_comp_of_hom` moves injectivity through such an extension at any basepoint.
-For one separating seam with distinct sides, each piece lies in its region once `W` is connected
-(`pieceImage_left_subset_leftRegion`, via `compl_seamSurface_eq`), so the region retractions of
-`TwoSolidTori.lean` exist without its hypothesis `externalCount = 0`
-(`exists_leftRegionRetraction`, `regionEquivPiece_of_connectedSpace`). Torus maps are compared by
-K02's `torusMapMatrix`: equal matrices give equal `torusAut`, nonzero determinant gives
-π₁-injectivity at every basepoint (`injective_map_of_det_ne_zero`). `injective_of_torusMaps`: if
-maps `ΘL`, `ΘR` from the two pieces to the torus satisfy the seam condition
-`M(ΘL ∘ leftPort) = M(ΘR ∘ rightPort ∘ matching)`, every torus map `g` into the right piece with
-`det M(ΘR ∘ g) ≠ 0` stays π₁-injective in `W`.
-
-A Seifert block with one filling is connected (`connectedSpace_of_fillingCount_eq_one`), and
-`isGoodBlock_of_fillingCount_eq_one` reduces its goodness to two piece maps `ΘS`, `ΘP` with
-`M(ΘS ∘ solid port) = M(ΘP ∘ filled port) · torusMatrix(matching)` and `det M(ΘP ∘ free port) ≠ 0`.
-The maps themselves (`ΘS = (fibre^{det}, 1)`, `ΘP = (r_f^{-q} · fibre^p, v)`, `r_f` the boundary
-retraction of the filled circle, `v` an angle map trivial on it) and their matrices are not
-constructed here; they need the degree calculus of circle maps.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 open Set Multiplicative
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open DifferentialGeometry.Topology.VanKampen
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 section Detection
 variable {ι : Type*} {G : ι → Type*} {H : Type*} [∀ i, Monoid (G i)] [Monoid H]
@@ -222,7 +182,7 @@ theorem injective_map_comp_of_hom {Y T : Type*} [TopologicalSpace Y] [Topologica
       ((FundamentalGroup.fundamentalGroupMulEquivOfPath γ).symm.toMonoidHom.comp
         (FundamentalGroup.map g t)))) :
     Function.Injective (FundamentalGroup.map (i.comp g) t) := by
-  rw [GC.Topology.fundamentalGroup_map_comp]
+  rw [DifferentialGeometry.Topology.fundamentalGroup_map_comp]
   intro a b hab
   apply hinj
   have key : ∀ c, fY ((FundamentalGroup.fundamentalGroupMulEquivOfPath γ).symm c) =
@@ -230,7 +190,7 @@ theorem injective_map_comp_of_hom {Y T : Type*} [TopologicalSpace Y] [Topologica
         (FundamentalGroup.map i (g t) c)) := by
     intro c
     obtain ⟨c, rfl⟩ := (FundamentalGroup.fundamentalGroupMulEquivOfPath γ).surjective c
-    rw [GC.Topology.fundamentalGroup_map_mulEquivOfPath, MulEquiv.symm_apply_apply,
+    rw [DifferentialGeometry.Topology.fundamentalGroup_map_mulEquivOfPath, MulEquiv.symm_apply_apply,
       MulEquiv.symm_apply_apply, ← hF]
     rfl
   simp only [MonoidHom.comp_apply, MulEquiv.coe_toMonoidHom] at hab ⊢
@@ -261,15 +221,15 @@ theorem injective_torusAut_of_det_ne_zero {f : C(Torus, Torus)}
 
 theorem injective_map_of_det_ne_zero {f : C(Torus, Torus)} (h : (torusMapMatrix f).det ≠ 0)
     (x : Torus) : Function.Injective (FundamentalGroup.map f x) := by
-  rw [← GC.Topology.injective_fundamentalGroup_map_iff f torusBase x,
-    ← GC.Topology.markedMap_injective_iff f torusBase (PathConnectedSpace.somePath _ _)]
+  rw [← DifferentialGeometry.Topology.injective_fundamentalGroup_map_iff f torusBase x,
+    ← DifferentialGeometry.Topology.markedMap_injective_iff f torusBase (PathConnectedSpace.somePath _ _)]
   exact injective_torusAut_of_det_ne_zero h
 
 theorem markedMap_comp_map {X Y Z : Type*} [TopologicalSpace X] [TopologicalSpace Y]
     [TopologicalSpace Z] (f : C(X, Y)) (g : C(Y, Z)) (x : X) {z : Z} (β : Path z (g (f x))) :
-    (GC.Topology.markedMap g (f x) β).comp (FundamentalGroup.map f x) =
-      GC.Topology.markedMap (g.comp f) x β := by
-  rw [GC.Topology.markedMap, GC.Topology.markedMap, GC.Topology.fundamentalGroup_map_comp,
+    (DifferentialGeometry.Topology.markedMap g (f x) β).comp (FundamentalGroup.map f x) =
+      DifferentialGeometry.Topology.markedMap (g.comp f) x β := by
+  rw [DifferentialGeometry.Topology.markedMap, DifferentialGeometry.Topology.markedMap, DifferentialGeometry.Topology.fundamentalGroup_map_comp,
     MonoidHom.comp_assoc]
 
 end TorusMatrix
@@ -389,12 +349,12 @@ theorem exists_seamHom [ConnectedSpace W.Carrier] (h : G.IsSeparating j) (t : To
   have h1 : FundamentalGroup.map (interToLeft (G.leftRegion j) (G.rightRegion j)) x
       (FundamentalGroup.map (G.seamTorusIn j _ hinter.ge) t c) =
         FundamentalGroup.map (G.seamTorusToLeft j) t c :=
-    (congrArg (fun φ => φ c) (GC.Topology.fundamentalGroup_map_comp
+    (congrArg (fun φ => φ c) (DifferentialGeometry.Topology.fundamentalGroup_map_comp
       (G.seamTorusIn j _ hinter.ge) (interToLeft (G.leftRegion j) (G.rightRegion j)) t)).symm
   have h2 : FundamentalGroup.map (interToRight (G.leftRegion j) (G.rightRegion j)) x
       (FundamentalGroup.map (G.seamTorusIn j _ hinter.ge) t c) =
         FundamentalGroup.map (G.seamTorusToRight j) t c :=
-    (congrArg (fun φ => φ c) (GC.Topology.fundamentalGroup_map_comp
+    (congrArg (fun φ => φ c) (DifferentialGeometry.Topology.fundamentalGroup_map_comp
       (G.seamTorusIn j _ hinter.ge) (interToRight (G.leftRegion j) (G.rightRegion j)) t)).symm
   change fL (FundamentalGroup.map (interToLeft (G.leftRegion j) (G.rightRegion j)) x
       (FundamentalGroup.map (G.seamTorusIn j _ hinter.ge) t c)) =
@@ -418,9 +378,9 @@ theorem injective_of_torusMaps [ConnectedSpace W.Carrier] (hc : G.pairing.count 
   have hsep := G.isSeparating_of_count_eq_one j hc hLR
   obtain ⟨fU, -, hfU⟩ := G.exists_leftRegionRetraction j hc hLR
   obtain ⟨fV, -, hfV⟩ := G.exists_rightRegionRetraction j hc hLR
-  let fL := GC.Topology.markedMap (ΘL.comp fU) (G.seamTorusToLeft j torusBase)
+  let fL := DifferentialGeometry.Topology.markedMap (ΘL.comp fU) (G.seamTorusToLeft j torusBase)
     (PathConnectedSpace.somePath torusBase _)
-  let fR := GC.Topology.markedMap (ΘR.comp fV) (G.seamTorusToRight j torusBase)
+  let fR := DifferentialGeometry.Topology.markedMap (ΘR.comp fV) (G.seamTorusToRight j torusBase)
     (PathConnectedSpace.somePath torusBase _)
   have hL : fL.comp (FundamentalGroup.map (G.seamTorusToLeft j) torusBase) =
       torusAut (ΘL.comp (G.leftPortTorus j)) := by
@@ -453,7 +413,7 @@ theorem injective_of_torusMaps [ConnectedSpace W.Carrier] (hc : G.pairing.count 
         (FundamentalGroup.map (ΘR.comp fV) (g' x) c) := by
     intro c
     obtain ⟨c, rfl⟩ := (FundamentalGroup.fundamentalGroupMulEquivOfPath γ).surjective c
-    rw [GC.Topology.fundamentalGroup_map_mulEquivOfPath, MulEquiv.symm_apply_apply,
+    rw [DifferentialGeometry.Topology.fundamentalGroup_map_mulEquivOfPath, MulEquiv.symm_apply_apply,
       MulEquiv.symm_apply_apply]
   simp only [MonoidHom.comp_apply, MulEquiv.coe_toMonoidHom] at hab
   change (fundamentalGroupChangeBasepoint _) (FundamentalGroup.map (ΘR.comp fV) _ _) =
@@ -462,7 +422,7 @@ theorem injective_of_torusMaps [ConnectedSpace W.Carrier] (hc : G.pairing.count 
   have hab' := (FundamentalGroup.fundamentalGroupMulEquivOfPath _).symm.injective
     ((fundamentalGroupChangeBasepoint _).injective hab)
   apply hinj
-  rw [GC.Topology.fundamentalGroup_map_comp, MonoidHom.comp_apply, MonoidHom.comp_apply]
+  rw [DifferentialGeometry.Topology.fundamentalGroup_map_comp, MonoidHom.comp_apply, MonoidHom.comp_apply]
   exact hab'
 
 theorem injective_of_torusMaps_of_eq [ConnectedSpace W.Carrier] (hc : G.pairing.count = 1)
@@ -569,4 +529,4 @@ theorem isGoodBlock_of_fillingCount_eq_one (B : SeifertBlock W d) (hd : d.fillin
 
 end SeifertBlock
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

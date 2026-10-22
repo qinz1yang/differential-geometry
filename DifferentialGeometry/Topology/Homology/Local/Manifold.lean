@@ -14,7 +14,6 @@ variable {n : ℕ} {H M : Type} [TopologicalSpace H] [TopologicalSpace M]
   (x : M) (hx : I.IsInteriorPoint x)
 include hx
 
-
 theorem finiteHomologyType_localManifold_interior :
     DifferentialGeometry.HomologicalComplex.finiteHomologyType
       (relativeChainComplex (TopCat.of M) ({x}ᶜ : Set M) (ModuleCat.of k k)) := by
@@ -23,7 +22,6 @@ theorem finiteHomologyType_localManifold_interior :
   exact (finiteHomologyType_chart_iff (X := TopCat.of M)
     (Y := TopCat.of (EuclideanSpace ℝ (Fin n))) e x he k).mpr
       (finiteHomologyType_localEuclidean_at k n (e x))
-
 
 theorem relativeEulerChar_localManifold_interior :
     relativeEulerChar (TopCat.of M) ({x}ᶜ : Set M) k = (-1 : ℤ) ^ n := by
@@ -47,7 +45,6 @@ theorem chartAt_boundary_normal_eq_zero :
     frontier_range_modelWithCornersEuclideanHalfSpace] at hx
   exact hx.symm
 
-
 theorem finiteHomologyType_localManifold_boundary :
     DifferentialGeometry.HomologicalComplex.finiteHomologyType
       (relativeChainComplex (TopCat.of M) ({x}ᶜ : Set M) (ModuleCat.of k k)) := by
@@ -57,7 +54,6 @@ theorem finiteHomologyType_localManifold_boundary :
     (Y := TopCat.of (EuclideanHalfSpace n)) (chartAt (EuclideanHalfSpace n) x) x
       (mem_chart_source _ x) k).mpr
     (finiteHomologyType_localHalfSpace _ k (chartAt_boundary_normal_eq_zero x hx))
-
 
 theorem relativeEulerChar_localManifold_boundary :
     relativeEulerChar (TopCat.of M) ({x}ᶜ : Set M) k = 0 := by

@@ -14,7 +14,7 @@ noncomputable section
 open Bundle Manifold Set DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff BigOperators RealInnerProductSpace
 
-namespace DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq)
 open DifferentialGeometry.CheegerGromovCompactness
@@ -553,6 +553,6 @@ theorem low1_pair_h5_uniform
       have hDP := mul_le_mul_of_nonneg_left hP2 (sq_nonneg D)
       nlinarith [inv_nonneg.mpr heta.le, hDP]
 
-end DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 end

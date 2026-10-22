@@ -1,37 +1,17 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0Base
 
-/-!
-# FC39 GROUP G, lane FC39-G-SAFE: saturated tubes of the raw circle bundle
-
-Steps S1 / S6 of the lane sheet (`build-logs/resume/sheet-FC39-G-SAFE.md`; external draft task 58
-§一 S1, S6). For `R : CircleBundle W` (`FC39P0Base.lean`), using only the fields `neighborhood`,
-`mem_neighborhood`, `trivialization`, `projection_trivialization`:
-
-* `trivInv_GSAFE` — the inverse trivialization at `c` as a continuous map
-  `R.neighborhood c × Circle → W`, with `trivInv_mem_fibre_GSAFE` and the surjectivity onto tubes
-  `tube_eq_image_GSAFE` (a base set inside the trivialization neighbourhood);
-* `fibre_nonempty_GSAFE` — every whole fibre is nonempty;
-* `isCompact_tube_GSAFE` — the saturated tube of a COMPACT base set is compact (finitely many
-  trivialization neighbourhoods; not "the preimage of a compact set is compact");
-* `exists_tube_closure_subset_GSAFE` — **ambient-closure shrinking**: if the whole fibre over `c`
-  lies in an open `O ⊆ W`, then inside any open base neighbourhood `V₀ ∋ c` there is an open
-  `V ∋ c` whose tube has its closure IN `W` inside `O ∩ tube V₀` (the closure is controlled by the
-  compact image of a compact base neighbourhood times the circle);
-* `tube_mono_GSAFE`, `tube_disjoint_GSAFE`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 variable {W : CompactCarrier.{u}}
 
@@ -50,7 +30,6 @@ theorem tube_disjoint_GSAFE {V V' : Set R.Base} (h : Disjoint V V') :
   subst hxy
   exact Set.disjoint_left.1 h hx hy
 
-/-- The inverse trivialization at `c`, as a map into `W`. -/
 def trivInv_GSAFE (c : R.Base) : R.neighborhood c × Circle → W.Carrier :=
   fun p => ((R.trivialization c).symm p).1.1
 
@@ -64,8 +43,6 @@ theorem trivInv_mem_fibre_GSAFE (c : R.Base) (p : R.neighborhood c × Circle) :
   rw [Diffeomorph.apply_symm_apply] at h
   exact h.symm
 
-/-- Every point of the domain over the trivialization neighbourhood is a value of the inverse
-trivialization, with the first coordinate its projection. -/
 theorem exists_trivInv_eq_GSAFE (c : R.Base) (y : R.domain) (hy : R.proj y ∈ R.neighborhood c) :
     ∃ p : R.neighborhood c × Circle, (p.1 : R.Base) = R.proj y ∧ R.trivInv_GSAFE c p = y := by
   let z : TopologicalSpace.Opens.comap R.proj (R.neighborhood c) := ⟨y, hy⟩
@@ -90,7 +67,6 @@ theorem tube_eq_image_GSAFE (c : R.Base) {K : Set R.Base} (hK : K ⊆ R.neighbor
     rw [hy]
     exact hp
 
-/-- Every whole fibre of the circle bundle is nonempty. -/
 theorem fibre_nonempty_GSAFE (c : R.Base) : (R.fibre c).Nonempty :=
   ⟨_, R.trivInv_mem_fibre_GSAFE c (⟨c, R.mem_neighborhood c⟩, 1)⟩
 
@@ -102,7 +78,6 @@ theorem isCompact_tube_of_subset_GSAFE (c : R.Base) {K : Set R.Base} (hKc : IsCo
     inter_eq_left.2 hK]
   exact hKc
 
-/-- **The saturated tube of a compact base set is compact.** -/
 theorem isCompact_tube_GSAFE {K : Set R.Base} (hK : IsCompact K) : IsCompact (R.tube K) := by
   have : LocallyCompactSpace R.Base :=
     ChartedSpace.locallyCompactSpace (EuclideanSpace ℝ (Fin 2)) R.Base
@@ -123,9 +98,6 @@ theorem isCompact_tube_GSAFE {K : Set R.Base} (hK : IsCompact K) : IsCompact (R.
     R.isCompact_tube_of_subset_GSAFE c (hK.inter_right (hLc c (htK c hc)).isClosed)
       (inter_subset_right.trans (hLN c (htK c hc)))
 
-/-- **Ambient-closure shrinking of saturated tubes.** If the whole fibre over `c` lies in the open
-set `O` of `W`, then inside every open base neighbourhood `V₀` of `c` there is an open `V ∋ c`
-whose tube has its closure in `W` contained in `O ∩ tube V₀`. -/
 theorem exists_tube_closure_subset_GSAFE (c : R.Base) {O : Set W.Carrier} (hO : IsOpen O)
     (hcO : R.fibre c ⊆ O) {V₀ : Set R.Base} (hV₀ : IsOpen V₀) (hc : c ∈ V₀) :
     ∃ V : Set R.Base, IsOpen V ∧ c ∈ V ∧ V ⊆ V₀ ∧ closure (R.tube V) ⊆ O ∩ R.tube V₀ := by
@@ -165,4 +137,4 @@ theorem exists_tube_closure_subset_GSAFE (c : R.Base) {O : Set W.Carrier} (hO : 
 
 end CircleBundle
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

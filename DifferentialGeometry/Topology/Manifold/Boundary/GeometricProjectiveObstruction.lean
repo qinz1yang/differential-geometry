@@ -13,7 +13,6 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
   (hboundary : e '' ((Subtype.val : K.space → E) ⁻¹' L.space) = (𝓡∂ 3).boundary M)
 include hLK e hboundary
 
-
 theorem not_boundary_homeomorphic_projectivePlane_of_geometric_pair :
     ¬Nonempty (((𝓡∂ 3).boundary M) ≃ₜ
       Projectivization ℝ (EuclideanSpace ℝ (Fin 3))) := by

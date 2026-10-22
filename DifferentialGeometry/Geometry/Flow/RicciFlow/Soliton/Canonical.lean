@@ -17,15 +17,15 @@ noncomputable section
 open Bundle Manifold Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Soliton
+namespace DifferentialGeometry.RicciFlow.Soliton
 
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Analysis.ODE
-open DifferentialGeometry.PDE.DeTurck (lieDerivMetric lieDerivMetric_smul_vectorField)
-open DifferentialGeometry.PDE.RicciFlow.Pullback
+open DifferentialGeometry.RicciFlow.DeTurck (lieDerivMetric lieDerivMetric_smul_vectorField)
+open DifferentialGeometry.RicciFlow.Pullback
   (cartan_formula_for_lie_deriv_metric
     lie_derivative_metric_pullback_natural_under_diffeomorphism_pointwise)
 
@@ -882,7 +882,7 @@ theorem canonicalMetric_normGradSqFun
     dsimp [tau]
     exact mem_canonicalTimeDomain_iff.mp ht
   rw [normGradSqFun_def, normGradSqFun_def]
-  have hgrad := DifferentialGeometry.PDE.RicciFlow.gradientFun_pullback
+  have hgrad := DifferentialGeometry.RicciFlow.gradientFun_pullback
     (I := I) (M := M) (N := M) (g := scaleMetric (I := I) tau hτ g)
     Phi (f : M → Real) x ((f.contMDiff (Phi x)).mdifferentiableAt (by simp))
   have hgrad' :
@@ -1028,7 +1028,7 @@ theorem canonicalMetric_metricRm04
   let _ : IsManifold I 1 M :=
     IsManifold.of_le (I := I) (M := M) (n := ∞)
       (by decide : (1 : WithTop ℕ∞) ≤ ∞)
-  rw [canonicalMetric, DifferentialGeometry.PDE.RicciFlow.metricRm04_pullback_eval]
+  rw [canonicalMetric, DifferentialGeometry.RicciFlow.metricRm04_pullback_eval]
   rw [metricRm_scale]
   rfl
 
@@ -1399,4 +1399,4 @@ theorem selfSimilarRicciFlow_slice_gradientRicciSoliton
     _ = (-(deriv c t) / (2 * c t)) * (g t).inner x v w := hs
     _ = ((-deriv c t / c t) / 2) * (g t).inner x v w := by ring
 
-end DifferentialGeometry.PDE.RicciFlow.Soliton
+end DifferentialGeometry.RicciFlow.Soliton

@@ -22,7 +22,7 @@ theorem StandardModelCopy.compactSpace (c : StandardModelCopy I M F) [CompactSpa
 
 end DifferentialGeometry.Geometry.Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+namespace DifferentialGeometry.RicciFlow.Extinction.Width
 
 open Surgery.Topology CurveShortening
 
@@ -275,7 +275,7 @@ theorem rfs_plateau_upper_comparison_of_minimizingSmoothDisk_of_density_of_openI
       hdensity)
     Phi T hTopen hTsub hPhi hid hboundary
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+end DifferentialGeometry.RicciFlow.Extinction.Width
 
 end
 
@@ -285,7 +285,7 @@ noncomputable section
 open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold ContDiff Topology ENNReal NNReal
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+namespace DifferentialGeometry.RicciFlow.Extinction.Width
 open Surgery.Topology CurveShortening
 
 theorem rfs_plateau_upper_comparison
@@ -357,8 +357,7 @@ theorem rfs_plateau_upper_comparison
     W t₀ ht₀ gamma hgamma hemb himm hctr u sigma htrace hconformal hharmonic hmin'
     Phi hPhi hid hboundary hint hflux hderiv
 
-
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+end DifferentialGeometry.RicciFlow.Extinction.Width
 
 end
 

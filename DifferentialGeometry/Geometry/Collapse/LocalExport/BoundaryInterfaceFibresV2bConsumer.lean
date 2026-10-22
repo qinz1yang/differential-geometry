@@ -1,14 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceFibresV2b
 
-/-!
-# Consumer of the whole-fibre layer v2b (lane O-WF, G0)
-
-`BoundaryWholeFiberSpecV2b.fibre_types_OWF`: the three derived fibre exits of a v2b layer in one
-statement (circle `S¹`, slim `S²` OR `T²`, edge disk with the rim at `T = 4Δ`), and the source
-buffer `{D > 5}`; `BoundaryWholeFiberSpecV2b.toV2_toV2b_OWF`: v2b → v2 → v2b under `{D > 10}`
-recovers the same source buffer.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -16,8 +7,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -47,7 +38,6 @@ namespace BoundaryWholeFiberSpecV2b
 
 variable {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ} {Bs : BoundaryGaf02BasesV2 C}
 
-/-- **The fibre types of a v2b layer** (one statement) and its source buffer `{D > 5}`. -/
 theorem fibre_types_OWF (WF : BoundaryWholeFiberSpecV2b C Bs) :
     (∀ y ∈ Bs.base 0, Nonempty (Bs.fibre 0 y ≃ₜ Circle)) ∧
       (∀ y ∈ Bs.base 2, Nonempty (Bs.fibre 2 y ≃ₜ Metric.sphere (0 : E3) 1) ∨
@@ -58,8 +48,6 @@ theorem fibre_types_OWF (WF : BoundaryWholeFiberSpecV2b C Bs) :
       ∀ st, Bs.source st ⊆ {p | ENNReal.ofReal 5 < distanceToBoundary W g p} :=
   ⟨WF.circle_fibre_OWF, WF.slim_fibre_OWF, WF.edge_fibre_OWF, WF.source_buffered⟩
 
-/-- **Round trip** v2b → v2 → v2b under `{D > 10}`: the v2 exits hold and the buffer `{D > 5}` is
-recovered. -/
 theorem toV2_toV2b_OWF (WF : BoundaryWholeFiberSpecV2b C Bs)
     (h10 : ∀ st, Bs.source st ⊆ {p | ENNReal.ofReal 10 < distanceToBoundary W g p}) :
     (∀ y ∈ Bs.base 0, Nonempty (Bs.fibre 0 y ≃ₜ Circle)) ∧

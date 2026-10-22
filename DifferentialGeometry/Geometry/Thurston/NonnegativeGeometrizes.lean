@@ -5,28 +5,6 @@ import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardClassificatio
 import DifferentialGeometry.Compat.Ch567.Topology.ThreeManifold.PoincareStandard
 import DifferentialGeometry.Compat.Ch567.Topology.ThreeManifold.PoincareStandardClassification
 
-/-!
-# Closed nonnegatively curved `3`-manifolds geometrize
-
-Chapter 7, survey packet P6: the closed `sec ≥ 0` branch of the endpoint goes straight to
-`Geometrizes` through the standard certificates instead of a raw graph presentation.
-
-* `FlatStructurePrime` is the named input (packet P7) that a closed oriented `3`-manifold
-  with a Euclidean structure is prime; `geometrizes_of_euclideanStructure` then uses the
-  zero-cut prime certificate whose single piece carries the given structure.
-* `ClosedNonnegativeClassification` is the statement of the admitted
-  `GC.Geometry.closed_nonnegative_sectional_classification`, recorded as a named input so this
-  module depends on no admitted declaration. It is stated for a `CompactCarrier` with empty
-  boundary; the closed carrier `NoCuts.carrier P` of `P` is the bridge
-  (`exists_geometricStructure_of_nonnegative`). Splitting on the model gives
-  `geometrizes_of_nonnegative_of_classification`; the `S² × ℝ` case consumes
-  `SphericalProductStandardConnectedSum`.
-* `ClosedNonnegativeTrichotomy` is the diffeomorphism-type form: a spherical space form,
-  `S² × S¹` with either orientation, `RP³ # RP³`, or a Euclidean structure. In this form
-  `geometrizes_of_nonnegative_of_trichotomy` needs only `FlatStructurePrime` and the standard
-  certificates, not the `S² × ℝ` classification.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -35,17 +13,17 @@ open DifferentialGeometry DifferentialGeometry.Topology
 open DifferentialGeometry.Geometry.Riemannian
 open scoped Manifold ContDiff
 
-namespace GC.Endpoint
+namespace DifferentialGeometry.Topology.ThreeManifold
 
 universe u
 
 def FlatStructurePrime : Prop :=
   ∀ P : ConnectedClosedOrientedManifold.{u} 3,
-    ∀ g : GC.Geometry.GeometricStructure (𝓡 3) P.Carrier, g.model = .euclidean → IsPrime P
+    ∀ g : DifferentialGeometry.Geometry.GeometricStructure (𝓡 3) P.Carrier, g.model = .euclidean → IsPrime P
 
 theorem geometrizes_of_euclideanStructure (hF : FlatStructurePrime.{u})
     (P : ConnectedClosedOrientedManifold.{u} 3)
-    (g : GC.Geometry.GeometricStructure (𝓡 3) P.Carrier) (hg : g.model = .euclidean) :
+    (g : DifferentialGeometry.Geometry.GeometricStructure (𝓡 3) P.Carrier) (hg : g.model = .euclidean) :
     Geometrizes P :=
   ⟨primeGeometricCertificate P (hF P g hg) g⟩
 
@@ -53,7 +31,7 @@ def ClosedNonnegativeClassification : Prop :=
   ∀ (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
     (g : SmoothRiemannianMetric W.model W.Carrier),
     W.model.boundary W.Carrier = ∅ → SectionalBoundedBelow g 0 →
-      ∃ G : GC.Geometry.GeometricStructure W.model W.Carrier,
+      ∃ G : DifferentialGeometry.Geometry.GeometricStructure W.model W.Carrier,
         G.model = .spherical ∨ G.model = .sphericalProduct ∨ G.model = .euclidean
 
 theorem NoCuts.carrier_boundary_eq_empty (P : ConnectedClosedOrientedManifold.{u} 3) :
@@ -63,7 +41,7 @@ theorem NoCuts.carrier_boundary_eq_empty (P : ConnectedClosedOrientedManifold.{u
 theorem exists_geometricStructure_of_nonnegative (hC : ClosedNonnegativeClassification.{u})
     (P : ConnectedClosedOrientedManifold.{u} 3) (g : SmoothRiemannianMetric (𝓡 3) P.Carrier)
     (hsec : SectionalBoundedBelow g 0) :
-    ∃ G : GC.Geometry.GeometricStructure (𝓡 3) P.Carrier,
+    ∃ G : DifferentialGeometry.Geometry.GeometricStructure (𝓡 3) P.Carrier,
       G.model = .spherical ∨ G.model = .sphericalProduct ∨ G.model = .euclidean :=
   hC (NoCuts.carrier P) g (NoCuts.carrier_boundary_eq_empty P) hsec
 
@@ -91,7 +69,7 @@ def ClosedNonnegativeTrichotomy : Prop :=
           SphericalSpaceFormGroup.antipodal.manifold.toClosedOrientedManifold) ∧
         Nonempty (ClosedOrientedManifold.OrientedDiffeomorph P.toClosedOrientedManifold
           (connectedSum A B).toClosedOrientedManifold)) ∨
-      ∃ G : GC.Geometry.GeometricStructure (𝓡 3) P.Carrier, G.model = .euclidean
+      ∃ G : DifferentialGeometry.Geometry.GeometricStructure (𝓡 3) P.Carrier, G.model = .euclidean
 
 theorem geometrizes_of_nonnegative_of_trichotomy (hT : ClosedNonnegativeTrichotomy.{u})
     (hF : FlatStructurePrime.{u}) (P : ConnectedClosedOrientedManifold.{u} 3)
@@ -109,4 +87,4 @@ theorem geometrizes_of_nonnegative_of_trichotomy (hT : ClosedNonnegativeTrichoto
     exact geometrizes_of_isPoincareStandard P (isStandardConnectedSum_of_diffeomorph e.1 hAB)
   · exact geometrizes_of_euclideanStructure hF P G hG
 
-end GC.Endpoint
+end DifferentialGeometry.Topology.ThreeManifold

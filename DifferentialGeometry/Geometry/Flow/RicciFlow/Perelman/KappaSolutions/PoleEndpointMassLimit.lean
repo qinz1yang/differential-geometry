@@ -7,7 +7,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Anci
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Filter Set MeasureTheory CanonicalNeighborhood
 open DifferentialGeometry.CheegerGromovCompactness
@@ -168,7 +168,6 @@ private theorem asymptoticReducedVolume_pole_eq_of_ancient
       b hb.le tau q hsigma i p
   exact tendsto_nhds_unique (hscaledENN.congr' heq) hmass0
 
-
 private theorem asymptoticReducedVolume_eq_terminal_of_nonflat_pole
     (hdim : 2 ≤ Module.finrank ℝ E) {kappa : ℝ}
     (hF : IsAncientKappaSolution kappa F) {b : ℝ} (hb : b < 0)
@@ -211,4 +210,4 @@ theorem asymptoticReducedVolume_eq_terminal_of_negative
   obtain ⟨x, hx⟩ := hF.exists_rmNormSq_ne_zero_at_of_negative hb
   exact asymptoticReducedVolume_eq_terminal_of_nonflat_pole F hdim hF hb x hx p
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

@@ -15,10 +15,10 @@ noncomputable section
 open Set Manifold
 open scoped Manifold ContDiff Topology ENNReal ContinuousMap
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology (ThreeSpace Sphere)
+open DifferentialGeometry.RicciFlow.Surgery.Topology (ThreeSpace Sphere)
 open TopologicalSpace (Opens)
 
 universe u
@@ -188,4 +188,4 @@ theorem SpatialNeck.simplyConnectedSpace_of_line_of_scaleMetric [ConnectedSpace 
     rw [edistOf_scale, hline, ← ENNReal.ofReal_mul hsc.le, ← sub_div, abs_div,
       abs_of_pos hsc, mul_div_cancel₀ _ hsc.ne']
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

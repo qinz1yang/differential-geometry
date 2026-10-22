@@ -1,32 +1,21 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.L862EnlargeTower_O37
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SeedsKL82ClaimMain_O36
 
-/-!
-# CH12-O42 G1a: K-independent seeds from `kl82_1_O36`
-
-`seeds_from_kl82_O42` builds the KL84.1(c) seed (`hasSmallParabolicCurvature` at scale `α r0`
-plus a volume lower bound `c₁ (α r0)³`) directly from the hypotheses of `kl82_1_O36`.
-The constants `τ₀ α c c₁` depend on `w` only: the a-priori trace bound `K` enters only the
-trace hypothesis of `kl82_1_O36`, whose constants do not depend on it (lead ruling (1) of the
-O42 brief; replaces `seeds_of_traced_family_CX12`, whose `α` depends on `K`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
+  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
   DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Riemannian
   DifferentialGeometry.Geometry.Riemannian.VolumeComparison DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.PDE.RicciFlow
-open GC.LongTime
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.LongTime
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- Arithmetic of the seed scale: `(α r)² ≤ r²/σ²` when `α σ = 1/8`. -/
 private theorem seed_depth_O42 {α σ r : ℝ} (hσ : 0 < σ) (h : α * σ = 1 / 8) :
     (α * r) ^ 2 ≤ r ^ 2 / σ ^ 2 := by
   have e : (α * r) ^ 2 = (α * σ) ^ 2 * (r ^ 2 / σ ^ 2) := by field_simp
@@ -34,7 +23,6 @@ private theorem seed_depth_O42 {α σ r : ℝ} (hσ : 0 < σ) (h : α * σ = 1 /
   rw [e, h]
   linarith only [hX]
 
-/-- Arithmetic of the seed bound: `8√3 (σ/r)² ≤ ((√3 α r)²)⁻¹` when `α σ = 1/8`. -/
 private theorem seed_bound_O42 {α σ r : ℝ} (hσ : 0 < σ) (hr : 0 < r) (h : α * σ = 1 / 8) :
     8 * Real.sqrt 3 * (σ / r) ^ 2 ≤ ((Real.sqrt 3 * (α * r)) ^ 2)⁻¹ := by
   have e : (Real.sqrt 3 * (α * r)) ^ 2 = 3 * (α * σ) ^ 2 * (r / σ) ^ 2 := by
@@ -46,7 +34,6 @@ private theorem seed_bound_O42 {α σ r : ℝ} (hσ : 0 < σ) (hr : 0 < r) (h : 
     rw [Real.sqrt_le_left (by norm_num)]; norm_num
   exact mul_le_mul_of_nonneg_right (by linarith only [h3]) (sq_nonneg _)
 
-/-- KL84.1(c) seeds with constants depending on `w` only, from the premises of `kl82_1_O36`. -/
 theorem seeds_from_kl82_O42 {w : ℝ} (hw : 0 < w) :
     ∃ τ₀ α c c₁ : ℝ, 0 < τ₀ ∧ τ₀ ≤ 1 ∧ 0 < α ∧ 0 < c ∧ c ≤ τ₀ ∧ 0 < c₁ ∧
       ∀ (H : ObservedHistory.{u}) (top : Icc (0 : ℝ) H.horizon) (x0 : (H.stageAt top).Carrier)
@@ -102,10 +89,9 @@ theorem seeds_from_kl82_O42 {w : ℝ} (hw : 0 < w) :
     have : α ≤ 1 / 4 := by
       rw [hαdef, div_le_div_iff₀ (by positivity) (by norm_num)]; linarith only [hσ1]
     nlinarith only [this, hr0]
-  -- the kl82 output on the full window `[a, top]`
   obtain ⟨hscal, -⟩ := hkl H top x0 r0 τ₀ K a hat X hPhi hpin hr0 hτ₀ le_rfl ha hSF hsec hvol
   constructor
-  · -- hasSmall via `kl82_blowup_traced_O36` at `ts = v`, `Q = (σ / r0)²`, `T = 1`, `Aa = α σ`
+  ·
     obtain ⟨Q, hQdef⟩ : ∃ Q : ℝ, Q = (σ / r0) ^ 2 := ⟨_, rfl⟩
     have hσr : 0 < σ / r0 := by positivity
     have hQ : 0 < Q := by rw [hQdef]; positivity
@@ -182,7 +168,7 @@ theorem seeds_from_kl82_O42 {w : ℝ} (hw : 0 < w) :
     · rw [hTQ]; exact seed_depth_O42 hσ hασ
     · have hK0 := seed_bound_O42 (r := r0) hσ hr0 hασ
       rwa [← hQdef] at hK0
-  · -- volume at `v`
+  ·
     have hsecr : ∀ q ∈ riemannianBallOf (H.stageMetric (H.activeStage v) v)
         (X.point (H.activeStage v) (H.activeStage_mono hav) (H.activeStage_mono hvt)) (r0 / 4),
         SectionalBoundedBelowAt (H.stageMetric (H.activeStage v) v) q (-((r0 / 4) ^ 2)⁻¹) := by
@@ -226,4 +212,4 @@ theorem seeds_from_kl82_O42 {w : ℝ} (hw : 0 < w) :
       refine (ENNReal.ofReal_le_ofReal (le_of_eq ?_)).trans hv'
       ring
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

@@ -454,7 +454,6 @@ private theorem suspension_level_equation
     rfl
   rw [hd, hw₁, hw₂']
 
-
 private theorem familyChartRep_coefficient_contMDiffOn
     {I : ModelWithCorners ℝ (MorseModel (m + 1)) H} [I.Boundaryless]
     [IsManifold I (↑(⊤ : ℕ∞) : WithTop ℕ∞) M] (F : M → ℝ → ℝ)
@@ -1850,7 +1849,6 @@ theorem exists_unitSpeedFamilyVectorField_on_compact
     have hle1 : (∑ᶠ x : K, (ρ x y : ℝ)) ≤ 1 := ρ.sum_le_one y
     constructor <;> linarith
 
-
 private lemma snd_range_of_deriv_unit
     {s : ℝ → ℝ} (hs : DifferentiableOn ℝ s Set.univ) (hs0 : s 0 = 0)
     (hs' : ∀ t : ℝ, t ∈ Set.Icc 0 1 → deriv s t ∈ Set.Icc 0 1) :
@@ -1891,7 +1889,6 @@ private lemma snd_range_of_deriv_unit
     have hg0 : s 0 - 0 = 0 := by rw [hs0]; norm_num
     linarith
   exact ⟨hlo, le_trans hup hu.2⟩
-
 
 private lemma sublevel_const_of_deriv_eq_zero_below
     {f : ℝ → ℝ} (hf : DifferentiableOn ℝ f Set.univ) {L : ℝ} (_hL : 0 < L)
@@ -3276,7 +3273,6 @@ theorem exists_relDiffeomorph_sublevel_of_regularFamily
     exact (ne_of_lt hy) hzero'
   refine ⟨Φ, Ψ, hΦsm, hΨsm, hDfixprop, hsub_fwd, hsub_back, hbnd_fwd, hbnd_back,
     hstrict_fwd, hstrict_back, hinv_fwd, hinv_back⟩
-
 
 theorem regularFamilySliceSmooth
     (I : ModelWithCorners ℝ (MorseModel (m + 1)) H)

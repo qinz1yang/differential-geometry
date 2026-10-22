@@ -1,12 +1,5 @@
 import DifferentialGeometry.Topology.Manifold.OneManifold.HalfChartComponentsBCF
 
-/-!
-# Consumer of `exists_components_of_halfCharts_BCF`: the segment `[0, 1] ⊆ ℝ` (lane S-BCF03)
-
-Two half charts of `T = [0, 1]` (the coordinates `t` and `1 - t`, base `ℝ`) cover `T`; the
-hypotheses of the component theorem hold, so `[0, 1]` is a finite disjoint union of arcs and loops.
--/
-
 set_option autoImplicit false
 
 open Set Function Topology
@@ -15,7 +8,6 @@ noncomputable section
 
 namespace DifferentialGeometry.Topology
 
-/-- The left half chart `t`. -/
 def segmentLeftChart_BCF : HalfChart_BCF (univ : Set ℝ) (Icc (0 : ℝ) 1) where
   L := ContinuousLinearMap.id ℝ ℝ
   κ := 0
@@ -39,7 +31,6 @@ def segmentLeftChart_BCF : HalfChart_BCF (univ : Set ℝ) (Icc (0 : ℝ) 1) wher
     · rintro ⟨t, ⟨ht, ht0⟩, rfl⟩
       exact ⟨⟨ht0, by have : t < 3 / 4 := ht; change t ≤ 1; linarith only [this]⟩, ht⟩
 
-/-- The right half chart `1 - t`. -/
 def segmentRightChart_BCF : HalfChart_BCF (univ : Set ℝ) (Icc (0 : ℝ) 1) where
   L := -ContinuousLinearMap.id ℝ ℝ
   κ := 1

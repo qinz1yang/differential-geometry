@@ -5,10 +5,10 @@ set_option autoImplicit false
 noncomputable section
 open Set Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Neck
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.StandardCap
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [Fact (Module.finrank ℝ E = 3)]
@@ -69,4 +69,4 @@ theorem CanonicalStaticInsertionWitness.profile_properties
   intro z hz
   exact w.profile_derivWithin_mem_Icc ⟨hz.1.le, hz.2⟩
 
-end DifferentialGeometry.PDE.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.StandardCap

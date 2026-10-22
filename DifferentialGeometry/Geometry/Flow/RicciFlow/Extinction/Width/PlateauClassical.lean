@@ -14,13 +14,12 @@ noncomputable section
 open Bundle Manifold Set MeasureTheory
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry
-open DifferentialGeometry.PDE.RicciFlow.Extinction
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+open DifferentialGeometry.RicciFlow.Extinction
+namespace DifferentialGeometry.RicciFlow.Extinction.Width
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {Q : Type*} [TopologicalSpace Q] [ChartedSpace H Q] [IsManifold I ∞ Q]
-
 
 def closedCube (n : ℕ) : Set (EuclideanSpace ℝ (Fin n)) :=
   {y | ∀ i, |y i| ≤ 1}
@@ -246,7 +245,6 @@ theorem compact_homogeneous_regularity
       rw [hiter]
       exact hCb (Φ p) i j y (hcube hy)
 
-
 omit [CompleteSpace E] in
 theorem finite_lipschitz_spanning_disk [I.Boundaryless] [T2Space Q] [CompactSpace Q]
     (g : SmoothRiemannianMetric I Q) (gamma : Width.RegularLoop I Q)
@@ -397,7 +395,6 @@ private theorem image_in_component {A Q : Type*} [TopologicalSpace A]
   exact (isPreconnected_range f.continuous).subset_connectedComponent
     (mem_range_self a) (mem_range_self x)
 
-
 private theorem component_topology {Q : Type*} [TopologicalSpace Q]
     [LocallyConnectedSpace Q] [CompactSpace Q]
     (gamma : ContinuousFreeLoop Q) (hctr : IsContractibleLoop gamma) :
@@ -508,4 +505,4 @@ theorem plateau_component_disk_geometry
     exact ⟨Width.differential_subtypeVal U v u hmap,
       Width.conformal_subtypeVal g U v u hmap, Width.harmonic_subtypeVal g U v u hmap⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+end DifferentialGeometry.RicciFlow.Extinction.Width

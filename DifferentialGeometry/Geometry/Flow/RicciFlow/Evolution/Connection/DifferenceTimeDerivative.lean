@@ -4,7 +4,7 @@ import DifferentialGeometry.Geometry.Metric.DeTurck.ConnectionDifference.Basic
 import DifferentialGeometry.Geometry.Operator.Gradient.Basic
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Connection.VariationInvariant
 
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
@@ -15,7 +15,7 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle Filter Set DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff Topology Bundle BigOperators
@@ -48,8 +48,6 @@ private theorem vec3_update_two {y : M} (p q r z : TangentSpace I y) :
     Function.update (vec3 (I := I) p q r) 2 z = vec3 (I := I) p q z := by
   funext a
   fin_cases a <;> simp [vec3, Function.update]
-
-
 
 omit [FiniteDimensional Real E] [NeZero (Module.finrank Real E)] [I.Boundaryless]
   [IsManifold I 1 M] [SigmaCompactSpace M] [T2Space M] in
@@ -275,8 +273,6 @@ private theorem abs_inner_le_of_gram_close {Idx : Type} [Fintype Idx]
     (fun a b => gs.inner x (bas a) (bas b) - gr.inner x (bas a) (bas b))
     hsplit hclose k
 
-
-
 private theorem hasDerivWithinAt_zero_of_vanishing_product
     {K : Set Real} {s : Real} {a c : Real → Real} {c' : Real}
     (ha0 : a s = 0) (hc0 : c s = 0)
@@ -294,8 +290,6 @@ private theorem hasDerivWithinAt_zero_of_vanishing_product
   refine hmul.congr fun r => ?_
   rw [slope_def_field, slope_def_field, ha0, hc0]
   ring
-
-
 
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [IsManifold I 1 M]
   [SigmaCompactSpace M] [T2Space M] in
@@ -472,7 +466,6 @@ private theorem hasDerivWithinAt_initialMetric_pairing
     rw [add_zero, ← hkey Z]
   exact (hsum.congr (fun r _ => hdecomp r) (hdecomp s)).congr_deriv hval
 
-
 private theorem hasDerivWithinAt_finsum {J : Type} [Fintype J]
     {K : Set Real} {s : Real} (f : J → Real → Real) (f' : J → Real)
     (h : ∀ i, HasDerivWithinAt (f i) (f' i) K s) :
@@ -484,15 +477,12 @@ private theorem hasDerivWithinAt_finsum {J : Type} [Fintype J]
   have hh := HasDerivWithinAt.sum (u := (Finset.univ : Finset J)) (fun i _ => h i)
   rwa [hfun] at hh
 
-
 private theorem sum3_neg_sub_add {Idx : Type} [Fintype Idx]
     (F G Hh : Idx → Idx → Idx → Real) :
     (∑ j, ∑ i, ∑ l, (-(F j i l) - G j i l + Hh j i l))
       = -(∑ j, ∑ i, ∑ l, F j i l) - (∑ j, ∑ i, ∑ l, G j i l)
         + ∑ j, ∑ i, ∑ l, Hh j i l := by
   simp only [Finset.sum_add_distrib, Finset.sum_sub_distrib, Finset.sum_neg_distrib]
-
-
 
 omit [FiniteDimensional Real E] [NeZero (Module.finrank Real E)] [I.Boundaryless]
   [IsManifold I ∞ M] [SigmaCompactSpace M] [T2Space M] in
@@ -553,8 +543,6 @@ private theorem tensor3_expand_slot2 {Idx : Type} [Fintype Idx] {x : M}
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [T.map_update_smul, vec3_update_two]
   simp
-
-
 
 omit [NeZero (Module.finrank Real E)] [SigmaCompactSpace M] in
 theorem hasDerivWithinAt_connectionDifference_pairing
@@ -649,11 +637,11 @@ theorem hasDerivWithinAt_connectionDifference_pairing
     intro r i j
     have hfj : MDiffAt (T% (frame j)) x :=
       (hframe.contMDiffAt hUopen hxe j).mdifferentiableAt one_ne_zero
-    have h1 := DifferentialGeometry.PDE.DeTurck.connectionDifference_apply (I := I)
+    have h1 := DifferentialGeometry.RicciFlow.DeTurck.connectionDifference_apply (I := I)
       (S.base.metric r) (S.base.metric 0) hfj (frame i x)
-    have h2 := DifferentialGeometry.PDE.DeTurck.connectionDifference_apply (I := I)
+    have h2 := DifferentialGeometry.RicciFlow.DeTurck.connectionDifference_apply (I := I)
       (S.base.metric s) (S.base.metric 0) hfj (frame i x)
-    simp only [DifferentialGeometry.PDE.DeTurck.connectionDifference] at h1 h2
+    simp only [DifferentialGeometry.RicciFlow.DeTurck.connectionDifference] at h1 h2
     simp only [hDiff, hbasval]
     rw [h1, h2]
     simp only [connectionDiffVectorInFrame, SolutionOn.family_connection]
@@ -823,8 +811,6 @@ theorem hasDerivWithinAt_connectionDifference_pairing
     · simp [hV]
   exact hfinal.mono hK
 
-
-
 omit [NeZero (Module.finrank Real E)] [SigmaCompactSpace M] in
 theorem connectionDifferenceTimeDerivativeOn_connectionVariationSpeed
     {D : RealTimeInterval}
@@ -876,7 +862,7 @@ theorem connectionDifferenceTimeIntegralOn_connectionVariationSpeed
     (connectionDifferenceTimeDerivativeOn_connectionVariationSpeed
       (I := I) S hS hregular) hcont
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end
 
@@ -884,7 +870,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection
 open scoped Manifold ContDiff Topology
@@ -949,7 +935,7 @@ theorem connectionDifferenceTimeIntegralOn_of_initial_continuity
       (LeviCivita (I := I) (S.base.metric 0))
       (LeviCivita (I := I) (S.base.metric 0)) x u w = 0 := by
     have h := congrFun
-      (DifferentialGeometry.PDE.DeTurck.connectionDifference_self
+      (DifferentialGeometry.RicciFlow.DeTurck.connectionDifference_self
         (I := I) (S.base.metric 0)) x
     exact congrArg (fun A : TangentSpace I x →L[ℝ]
       TangentSpace I x →L[ℝ] TangentSpace I x => A u w) h
@@ -957,6 +943,6 @@ theorem connectionDifferenceTimeIntegralOn_of_initial_continuity
     ht.1.le hcont hright hint
   simpa only [hzero, map_zero, zero_apply, sub_zero] using hftc.symm
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end

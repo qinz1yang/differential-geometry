@@ -9,7 +9,7 @@ import DifferentialGeometry.Geometry.Hyperbolic.Horospherical.ShiftedModelFrame
 set_option autoImplicit false
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Hyperbolic.HyperbolicTruncation
@@ -21,7 +21,7 @@ local notation "E₃" => EuclideanSpace ℝ (Fin 3)
 variable {H : FiniteVolumeHyperbolicModel}
 
 theorem positiveMap_mfderiv_injective (Tr : HyperbolicTruncation H) (i : Fin Tr.count)
-    {q : V₂ → Torus} (hq : ContMDiff 𝓘(ℝ, V₂) torusModel ∞ q)
+    {q : V₂ → Topology.Torus} (hq : ContMDiff 𝓘(ℝ, V₂) torusModel ∞ q)
     (hqmetric : ∀ z v w, (Tr.cusp i).torusMetric.inner (q z)
       (mfderiv 𝓘(ℝ, V₂) torusModel q z v) (mfderiv 𝓘(ℝ, V₂) torusModel q z w) =
         v 0 * w 0 + v 1 * w 1)
@@ -50,7 +50,7 @@ theorem positiveMap_mfderiv_injective (Tr : HyperbolicTruncation H) (i : Fin Tr.
   · exact h₂
 
 def positiveMapTangentEquiv (Tr : HyperbolicTruncation H) (i : Fin Tr.count)
-    {q : V₂ → Torus} (hq : ContMDiff 𝓘(ℝ, V₂) torusModel ∞ q)
+    {q : V₂ → Topology.Torus} (hq : ContMDiff 𝓘(ℝ, V₂) torusModel ∞ q)
     (hqmetric : ∀ z v w, (Tr.cusp i).torusMetric.inner (q z)
       (mfderiv 𝓘(ℝ, V₂) torusModel q z v) (mfderiv 𝓘(ℝ, V₂) torusModel q z w) =
         v 0 * w 0 + v 1 * w 1)
@@ -64,7 +64,7 @@ def positiveMapTangentEquiv (Tr : HyperbolicTruncation H) (i : Fin Tr.count)
     (LinearMap.ker_eq_bot.mpr hi) (LinearMap.range_eq_top.mpr hs)
 
 theorem positiveMapTangentEquiv_apply (Tr : HyperbolicTruncation H) (i : Fin Tr.count)
-    {q : V₂ → Torus} (hq : ContMDiff 𝓘(ℝ, V₂) torusModel ∞ q)
+    {q : V₂ → Topology.Torus} (hq : ContMDiff 𝓘(ℝ, V₂) torusModel ∞ q)
     (hqmetric : ∀ z v w, (Tr.cusp i).torusMetric.inner (q z)
       (mfderiv 𝓘(ℝ, V₂) torusModel q z v) (mfderiv 𝓘(ℝ, V₂) torusModel q z w) =
         v 0 * w 0 + v 1 * w 1)
@@ -73,7 +73,7 @@ theorem positiveMapTangentEquiv_apply (Tr : HyperbolicTruncation H) (i : Fin Tr.
       mfderiv 𝓘(ℝ, V₃) (𝓡 3) (positiveMap Tr i q) x v := rfl
 
 theorem positiveMap_isLocalDiffeomorph (Tr : HyperbolicTruncation H) (i : Fin Tr.count)
-    {q : V₂ → Torus} (hq : ContMDiff 𝓘(ℝ, V₂) torusModel ∞ q)
+    {q : V₂ → Topology.Torus} (hq : ContMDiff 𝓘(ℝ, V₂) torusModel ∞ q)
     (hqmetric : ∀ z v w, (Tr.cusp i).torusMetric.inner (q z)
       (mfderiv 𝓘(ℝ, V₂) torusModel q z v) (mfderiv 𝓘(ℝ, V₂) torusModel q z w) =
         v 0 * w 0 + v 1 * w 1) :
@@ -90,7 +90,7 @@ theorem positiveMap_isLocalDiffeomorph (Tr : HyperbolicTruncation H) (i : Fin Tr
 
 theorem exists_cover_projection_with_positiveMap (Tr : HyperbolicTruncation H)
     (i : Fin Tr.count) :
-    ∃ q : V₂ → Torus,
+    ∃ q : V₂ → Topology.Torus,
       IsCoveringMap q ∧ Function.Surjective q ∧
       IsLocalDiffeomorph 𝓘(ℝ, V₂) torusModel ∞ q ∧
       (∀ z v w, (Tr.cusp i).torusMetric.inner (q z)
@@ -103,7 +103,7 @@ theorem exists_cover_projection_with_positiveMap (Tr : HyperbolicTruncation H)
     positiveMap_isLocalDiffeomorph Tr i hlocal.contMDiff hmetric⟩
 
 def comparisonFrame (Tr : HyperbolicTruncation H) (i : Fin Tr.count)
-    {q : V₂ → Torus} (hq : ContMDiff 𝓘(ℝ, V₂) torusModel ∞ q)
+    {q : V₂ → Topology.Torus} (hq : ContMDiff 𝓘(ℝ, V₂) torusModel ∞ q)
     (hqmetric : ∀ z v w, (Tr.cusp i).torusMetric.inner (q z)
       (mfderiv 𝓘(ℝ, V₂) torusModel q z v) (mfderiv 𝓘(ℝ, V₂) torusModel q z w) =
         v 0 * w 0 + v 1 * w 1)
@@ -113,7 +113,7 @@ def comparisonFrame (Tr : HyperbolicTruncation H) (i : Fin Tr.count)
     (positiveMapTangentEquiv Tr i hq hqmetric x)
 
 theorem comparisonFrame_comp_model_derivative (Tr : HyperbolicTruncation H)
-    (i : Fin Tr.count) {q : V₂ → Torus}
+    (i : Fin Tr.count) {q : V₂ → Topology.Torus}
     (hq : ContMDiff 𝓘(ℝ, V₂) torusModel ∞ q)
     (hqmetric : ∀ z v w, (Tr.cusp i).torusMetric.inner (q z)
       (mfderiv 𝓘(ℝ, V₂) torusModel q z v) (mfderiv 𝓘(ℝ, V₂) torusModel q z w) =
@@ -129,7 +129,7 @@ theorem comparisonFrame_comp_model_derivative (Tr : HyperbolicTruncation H)
   rfl
 
 theorem comparisonFrame_metric (Tr : HyperbolicTruncation H) (i : Fin Tr.count)
-    {q : V₂ → Torus} (hq : ContMDiff 𝓘(ℝ, V₂) torusModel ∞ q)
+    {q : V₂ → Topology.Torus} (hq : ContMDiff 𝓘(ℝ, V₂) torusModel ∞ q)
     (hqmetric : ∀ z v w, (Tr.cusp i).torusMetric.inner (q z)
       (mfderiv 𝓘(ℝ, V₂) torusModel q z v) (mfderiv 𝓘(ℝ, V₂) torusModel q z w) =
         v 0 * w 0 + v 1 * w 1)
@@ -156,7 +156,7 @@ def basePoint (r₀ : ℝ) (hr₀ : 0 < r₀) : positiveDepth :=
   ⟨![r₀, 0, 0], hr₀⟩
 
 theorem comparisonFrame_base_metric (Tr : HyperbolicTruncation H) (i : Fin Tr.count)
-    {q : V₂ → Torus} (hq : ContMDiff 𝓘(ℝ, V₂) torusModel ∞ q)
+    {q : V₂ → Topology.Torus} (hq : ContMDiff 𝓘(ℝ, V₂) torusModel ∞ q)
     (hqmetric : ∀ z v w, (Tr.cusp i).torusMetric.inner (q z)
       (mfderiv 𝓘(ℝ, V₂) torusModel q z v) (mfderiv 𝓘(ℝ, V₂) torusModel q z w) =
         v 0 * w 0 + v 1 * w 1)

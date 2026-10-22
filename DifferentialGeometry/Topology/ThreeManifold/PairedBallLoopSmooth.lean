@@ -372,7 +372,6 @@ variable (a : BoundaryAttachment)
   (hR : ∀ (v : {v // v ≠ endpoint s false}) (x : PuncturedFactor N endpoint chart v.val),
     H (Quot.mk _ ⟨v.val, x⟩) = Sum.inr ⟨v, x⟩)
 
-
 variable [Finite E]
 
 include hb hH hR in

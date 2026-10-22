@@ -1,25 +1,13 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleLevelDeriv
 
-/-!
-# G17 circle level (c): GAF07's two coordinate clauses together (S-BAUG-D2)
-
-`circle_final_coordinates_BAUGD` (closed twin `Gaf02ChainEJA.gaf07_coordinates_GAFC`, circle part):
-on a chain with `c₂ < 1/1000`, at every point `q` of the circle chart `j`'s original
-threshold-`6` plateau (which contains `Y_j`), the adjusted coordinate `g_j = κ_j ∘ f₀` is
-`1/800`-close to `η_j` AND `‖Dg_j(u) − Dη_j(u)‖ ≤ H ρ_j⁻¹ |u|_ĝ` with one `0 ≤ H < 1/1000`.
-These are the closeness and derivative hypotheses (`hgη`, `hDg`, with `c = H`) of the FC34 kernels
-`connected_adjusted_level_of_isotopy_BAUGD` / `exists_embedding_adjusted_level_BAUGD` for the circle
-stage; the right inverse and the compact trace are the remaining ones.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open scoped ENNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -50,8 +38,6 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
   (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
 include C in
-/-- **GAF07's coordinate clauses on the boundary chain, circle stage** (consumer of
-`circle_final_value_close_BAUGD` and `circle_final_deriv_close_BAUGD`). -/
 theorem circle_final_coordinates_BAUGD (hc : c 2 < 1 / 1000) :
     ∃ H : ℝ, 0 ≤ H ∧ H < 1 / 1000 ∧ ∀ (j : S.CircleIdx_BAUGD) {q : W.pieceInterior ⊤},
       (letI := inducedMetricSpace S.completion.metric; dist q j.1 < 200 * S.rho j.1) →

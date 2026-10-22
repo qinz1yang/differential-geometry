@@ -4,6 +4,7 @@ import DifferentialGeometry.Geometry.Curvature.Coordinates.ScalarTrace
 import DifferentialGeometry.Geometry.Connection.ChartBridge.Curvature.BasisIdentityOffCenter
 import DifferentialGeometry.Analysis.Calculus.PartialDerivative.Parameter
 import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.JointSmoothness
+
 noncomputable section
 
 open Bundle Set
@@ -55,7 +56,7 @@ theorem chartScalar_contDiffOn_of_contMDiffOn
       rw [chartLeviCivitaGoodSet_eq_extChartAt_source]
       exact (extChartAt I p).map_target (interior_subset hy)
     change metricScalarAt (g t) ((extChartAt I p).symm y) = _
-    rw [DifferentialGeometry.PDE.RicciFlow.metricScalar_chartTrace_eq (g t) p hx]
+    rw [DifferentialGeometry.RicciFlow.metricScalar_chartTrace_eq (g t) p hx]
     simp only [(extChartAt I p).right_inv (interior_subset hy)]
     refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
     congr 1

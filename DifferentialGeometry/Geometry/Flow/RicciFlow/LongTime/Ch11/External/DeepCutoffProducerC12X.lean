@@ -4,28 +4,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.External.DeepP
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.External.DeepTransportC12X
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.External.DeepRecordC12X
 
-/-!
-# Deep record certificate at the Poincaré layer (C12X, S16 round 3 G2c, O-C12X-S16L G1b)
-
-The record backward necks of the main chain are a *premise* of the Horn record construction
-(CT/HornCutoffRecord); the caller CT/PoincareHornCutoffRecordOfFineCutNecksDistanceC11X discharges
-it with the depth-one producer of CT/PreparedHistoryCutoff (`…:156`, private) and the record-neck
-transfer (`…:38`, private).  This file gives the deep twins (depth factor `θ`, `1 < θ < 3/2`, main
-instance `θ = 5/4`), built on the S16K producer and transports:
-
-* `nonempty_incomingBackwardNeckDeep_record_of_selected_restrictions_C12X` (twin of `…:38`):
-  `oriented ∘ rotatedDatum` of the deep neck of the restricted selected neck;
-* `nonempty_selected_restriction_retained_appendDeep_C12X` (twin of `…:117`): from the observed
-  append to the retained-core append (`ofInitialEmbedding_C12X`);
-* `exists_uniform_selected_neck_retained_append_backwardDeep_C12X` (twin of `…:156`): same
-  hypotheses and quantifier order, conclusion `IncomingBackwardNeckDeep_C12X … θ`; its
-  `toIncomingBackwardNeck` is the depth-one neck of the original;
-* `GeometricCutoffRecord.deepNecks_of_selected_restrictions_C12X`: the Horn record
-  (`HEq G.neck Nrecord`, neck scale `Q`) has deep cut necks (`G.DeepNecks_C12X θ`).
-
-No tracked file is changed; the private helpers are reused via `open private`.
--/
-
 open private exists_selected_neck_of_event_heq NormalizedNeck.lowerOrder_oriented_rotatedDatum from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.PreparedHistoryCutoff
 
@@ -36,7 +14,7 @@ open Set Manifold
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Neck
 open scoped Manifold ContDiff NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -49,8 +27,6 @@ private local instance deepCutoffSigmaCompact_C12X :
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (Geometry.isSigmaCompact_of_isOpen ThreeModel (H.event i).incoming.terminalRegularOpen.isOpen)
 
-/-- Deep twin of the record-neck transfer of CT/PreparedHistoryCutoff: record necks
-`(oriented ∘ rotatedDatum ∘ lowerOrder ∘ monoDelta)` of the selected necks are deep. -/
 theorem nonempty_incomingBackwardNeckDeep_record_of_selected_restrictions_C12X
     {δ r θ : ℝ} {m n : ℕ} {eps : Fin n → ℝ} {order : Fin n → ℕ}
     (O : ∀ j, NormalizedNeck (H.event i).terminal.metric (eps j) (order j))
@@ -76,9 +52,6 @@ theorem nonempty_incomingBackwardNeckDeep_record_of_selected_restrictions_C12X
   exact ⟨IncomingBackwardNeckDeep_C12X.oriented_C12X _
     (B.rotatedDatum_C12X (rotation (e.symm j)) (hmark (e.symm j)) (side (e.symm j)))⟩
 
-/-- The record of the Horn construction has deep cut necks once the restricted selected necks
-carry deep backward necks at radius `√Q⁻¹` (`Nrecord` and the record identified by `HEq`, neck
-scale `Q`). -/
 theorem GeometricCutoffRecord.deepNecks_of_selected_restrictions_C12X {p : CutoffParameters}
     {θ δ Q : ℝ} {m n : ℕ} {eps : Fin n → ℝ} {order : Fin n → ℕ}
     (O : ∀ j, NormalizedNeck (H.event i).terminal.metric (eps j) (order j))
@@ -111,8 +84,6 @@ private local instance deepCutoffSlabSigmaCompact_C12X {P : OrientedThreeStage.{
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)
 
-/-- Deep twin of the retained-append step of CT/PreparedHistoryCutoff: a deep backward neck on the
-observed append becomes one on the retained-core append. -/
 theorem nonempty_selected_restriction_retained_appendDeep_C12X
     {Q : OrientedThreeStage.{u}} (H : RetainedCoreHistory.{u}) {s : ℝ}
     (E : MetricCutCapEvent (H.stage (Fin.last H.eventCount)) Q
@@ -159,9 +130,6 @@ theorem nonempty_selected_restriction_retained_appendDeep_C12X
   rw [hscale] at B'
   exact ⟨B'⟩
 
-/-- **Deep twin of the uniform retained-append producer** (CT/PreparedHistoryCutoff `…:156`,
-private).  Same hypotheses and quantifier order; for `1 < θ < 3/2` the restricted selected neck
-carries a deep backward neck of depth factor `θ` on the retained-core append. -/
 theorem exists_uniform_selected_neck_retained_append_backwardDeep_C12X
     (D r tol a₀ : ℝ) (Ctime : ℝ≥0) (ha₀ : 0 < a₀)
     (htol : 0 < tol) (htolsmall : tol ≤ 1 / 1000)
@@ -253,6 +221,6 @@ theorem exists_uniform_selected_neck_retained_append_backwardDeep_C12X
 
 end Append
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end

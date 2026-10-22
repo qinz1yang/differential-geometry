@@ -2,24 +2,15 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6TraceLeftWin
 
 set_option autoImplicit false
 
-/-!
-# CX-SPINE G18：已有 trace pair 的整史首次退出
-
-输入是尚未退出的整个开后缀上的定量距离估计；不是把最终 footprint 当作前提。
-由尚未退出的后缀提供当前 birth 的保护，实际 crossings 支付其左延拓，同一 stage 的 closed endpoint 支付其余点。
-本定理不生产条件距离估计、endpoint protection 或 trace 存在性。
--/
-
 noncomputable section
 
 open Set DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.BackwardPointTrace
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.BackwardPointTrace
 
 universe u
 
-/-- 跨全部实际 stages 的首次退出：开后缀距离估计和 protected crossings 给整窗定量界。 -/
 theorem pair_distance_of_unexited_suffix_CXSP
     {H : ObservedHistory.{u}} {a t : Icc (0 : ℝ) H.horizon} (hat : a ≤ t)
     {p q : (H.stageAt t).Carrier}
@@ -140,4 +131,4 @@ theorem pair_distance_of_unexited_suffix_CXSP
     rw [← hDval w haw hwt]
     exact hstay w ⟨haw, hwt⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.BackwardPointTrace
+end DifferentialGeometry.RicciFlow.Surgery.Topology.BackwardPointTrace

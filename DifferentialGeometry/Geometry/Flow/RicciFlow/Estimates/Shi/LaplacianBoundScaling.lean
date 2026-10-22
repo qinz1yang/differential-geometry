@@ -4,7 +4,7 @@ import DifferentialGeometry.Geometry.Operator.Scaling
 import DifferentialGeometry.Geometry.Operator.Gradient.Regularity
 import Mathlib.Basic.Real.Pointwise
 
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
@@ -89,12 +89,10 @@ theorem laplacian_scaleMetric_const_smul_of_contMDiffOn
 
 end DifferentialGeometry.Geometry.Operator
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle Filter Set
 open scoped _root_.Manifold ContDiff BigOperators Bundle _root_.Topology Pointwise
-
-
 
 theorem sSup_image_const_mul {c : Real} (hc : 0 ≤ c) (A : Set Real) :
     sSup ((fun a : Real => c * a) '' A) = c * sSup A := by
@@ -193,8 +191,6 @@ theorem nablaRmSupWeight_curvatureScaleSolution
   field_simp
 
 end SupWeight
-
-
 
 section LaplacianBound
 
@@ -354,8 +350,6 @@ theorem initialDistanceFlowLaplacianBound_curvatureScaleSolution
 
 end LaplacianBound
 
-
-
 section Corollary
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -441,6 +435,6 @@ theorem shi_local_all_orders_curvature_scale_of_flowLaplacianInput
 
 end Corollary
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end

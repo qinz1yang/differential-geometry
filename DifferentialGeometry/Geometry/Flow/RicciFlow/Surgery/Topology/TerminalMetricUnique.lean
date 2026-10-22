@@ -5,7 +5,7 @@ noncomputable section
 open Bundle Manifold Set
 open scoped Manifold ContDiff BigOperators
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -82,4 +82,4 @@ theorem terminalLimitMetric_unique (g h : G.TerminalLimitMetric) : g.metric = h.
 
 end OrientedThreeStage.IncomingSlab
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

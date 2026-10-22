@@ -2,31 +2,6 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Compact
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidBijective
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldGenericWalls
 
-/-!
-# Bijectivity of the spherical compact fold from local data
-
-Lane CF-S3w, tier 3, curvature `+1` (design `docs/geometrization/handoffs/
-20261004-design-cf-compact-triangle-fold.md`, §6). Templates: `CompactFoldEuclidBijective`,
-`CompactFoldHypBijective`. Every declaration carries `sph`.
-
-`sphBijOn_of_local` turns the local facts of a fold `F` of a spherical triangle (smooth on an
-open set containing `T \ {0}` with nonzero Jacobian off `v₁, v₂`, real on the walls, injective,
-`F(T \ {0}) ⊆ basePlusSeven`, `F(v₁) = 3/2`, `F(v₂) = -3/2`, the outer germ on `T` near `v₃ = 0`)
-into `BijOn F (T \ {0}) basePlusSeven`: the image of the open triangle is open, hence in the open
-upper half disc, and closed there (the outer germ confines the relevant preimages to the compact
-`T ∩ {‖z‖ ≥ δ}`); the real segments come from the intermediate value theorem along the walls.
-In the stereographic chart `T` is convex (walls 0, 1 are lines through `0`, the side function of
-wall 2 is concave: `wallSide_two_segment_sph`), so walls 0, 1 are the segments `[0, v₂]`,
-`[0, v₁]`. Wall 2 is a circular arc there; it is run as the straight segment `[0, t₁₂]` of the
-chart `ζ = rotTwo z`, pulled back by `sphChartTwo` (`sphWallTwoPath`).
-
-For the fold of `exists_sphFoldCore` the hypotheses are derived (`sphFold_bijOn`): the walls lie
-outside the core (`far_core_of_wall_sph`), where `F = sphPreFold`, which is real on the walls
-(`im_sphPreFold_of_wall`, from the reflection identities of `CompactFoldSphWalls`), takes the
-values `±3/2` at `v₁, v₂` and is the outer germ near `0`. `exists_sphFoldCore_bijOn` packages the
-core replacement with its bijectivity.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -34,7 +9,7 @@ noncomputable section
 open Complex Filter Set Metric
 open scoped ComplexConjugate ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace CompactShape
 
@@ -508,4 +483,4 @@ end Spherical
 
 end CompactShape
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

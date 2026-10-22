@@ -208,7 +208,6 @@ theorem MDifferentiable.clm_bundle_comp
         (fun x => V₁ x →L[𝕜] V₃ x))) :=
   fun p => (hψ p).clm_bundle_comp (hφ p)
 
-
 variable {U₁ : M → Type*} [TopologicalSpace (TotalSpace F₁ U₁)]
   [∀ x, SeminormedAddCommGroup (U₁ x)] [∀ x, NormedSpace 𝕜 (U₁ x)]
   [FiberBundle F₁ U₁] [VectorBundle 𝕜 F₁ U₁]

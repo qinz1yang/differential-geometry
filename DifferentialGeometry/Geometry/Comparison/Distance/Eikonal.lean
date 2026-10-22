@@ -1,7 +1,6 @@
 import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.BusemannDifferentiability
 import DifferentialGeometry.Geometry.Comparison.Distance.LocalSmoothness
 
-
 noncomputable section
 
 open Bundle Filter Manifold Set

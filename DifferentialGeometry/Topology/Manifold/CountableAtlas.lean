@@ -2,7 +2,6 @@ import Mathlib.Geometry.Manifold.ChartedSpace
 
 namespace DifferentialGeometry.Topology.Manifold
 
-
 theorem secondCountableTopology_of_compact {E M : Type*} [TopologicalSpace E]
     [TopologicalSpace M] [ChartedSpace E M] [SecondCountableTopology E] [CompactSpace M] :
     SecondCountableTopology M := by

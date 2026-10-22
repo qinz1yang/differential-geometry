@@ -1,39 +1,19 @@
 import DifferentialGeometry.Geometry.Thurston.EquivariantRoundMetricA3
 import DifferentialGeometry.Geometry.Thurston.EquivariantRoundMetricA4Packing
 
-/-!
-# Diameter and lower scalar curvature bound for a positively curved surface flow
-
-Chapter 7, packet P8, surface lemma U1, route (a), lane a4 (review 17 §4.5). For a Ricci flow on
-`[0, T)` on a compact connected surface with positive initial scalar curvature, with
-`C₀ = ∫ R dμ`, `A₀ = Area` at time `0` and `T* = A₀ / C₀`; no maximality is assumed.
-
-* `surfaceFlow_scalar_ge_of_initial`: a lower bound of `R(0, ·)` persists, by the ODE comparison
-  for the heat-potential supersolution `R` (`∂ₜ R = Δ R + R²`) with a constant barrier.
-* `surfaceFlow_normalized_diam_le`: for `T* / 2 ≤ t`, `d_{g(t)} ≤ D √(T* - t)`. With
-  `r² = ε (T* - t)`, the upper bound `R ≤ C / (2 (T* - t))` of
-  `surfaceFlow_normalized_scalar_upper` on the backward window `[t - r², t]` gives
-  `r⁴ |Rm|² ≤ 1`, so non-collapsing bounds the area of `r`-balls below by `κ r²`, while
-  `Area (g t) = C₀ (T* - t)`; `riemannianEDistOf_toReal_lt_of_ball_volume` concludes.
-* `surfaceFlow_normalized_scalar_lower`: `R(t, x) · 2 (T* - t) ≥ c > 0`. For `t ≥ 3 T* / 4` put
-  `t₁ = 2 t - T*`; at a maximum point `x₁` of `R(t₁, ·)` the mean value gives
-  `R(t₁, x₁) · 2 (T* - t₁) ≥ 2`, and Harnack from `(t₁, x₁)` with origin `t₁ / 2` and the diameter
-  bound at `t₁` reach every `(t, y)`. Earlier times use `R ≥ min R(0, ·)` and `T* - t ≥ T* / 4`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Analysis.Parabolic
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Perelman
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open DifferentialGeometry.Integral.Measure DifferentialGeometry.Tensor0SBundle
 open MeasureTheory Filter Topology Set
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.Geometry
+namespace DifferentialGeometry.Geometry
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -275,4 +255,4 @@ theorem surfaceFlow_normalized_scalar_lower (hdim : Module.finrank ℝ E = 2)
     _ = 1 / 3 * Real.exp (-(D ^ 2 / 2)) * S.scalar t₁ x₁ * (2 * (Tst - t)) := by ring
     _ ≤ S.scalar t x * (2 * (Tst - t)) := mul_le_mul_of_nonneg_right hmain h2
 
-end GC.Geometry
+end DifferentialGeometry.Geometry

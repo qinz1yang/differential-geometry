@@ -1,29 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypCircle
 
-/-!
-# Angles of the hyperbolic bridges along circles about the vertices
-
-Lane CF-H, tier 2 (design
-`docs/geometrization/handoffs/20261004-design-cf-compact-triangle-fold.md`, §4, curvature `-1`).
-As in the flat case the angles of the bridges about the centres of the target are A4's `halfArg`
-(bridge point on the positive side of the centre) and `negHalfArg` (negative side): about `+3/2`
-`angleOneAtOne` (`0` on wall 1) and `angleTwoAtOne` (`π` on wall 2), about `-3/2` `angleTwoAtTwo`
-(`0` on wall 2) and `angleZeroAtTwo` (`π` on wall 0), about `0` `angleOneAtThree` (`0` on wall 1)
-and `angleZeroAtThree` (`π` on wall 0).
-
-Along the hyperbolic circle `hcirc vⱼ z` the modulus of the vertex `vⱼ` is constant
-(`canon_hcirc`), and the canonical coordinate of another vertex has derivative
-`Im(e^{-iα} φ(z)) · c` with `c > 0`, where `φ` is the rotated disc coordinate at `vⱼ` and
-`s e^{iα}` the position of the other vertex in it (`exists_hasDerivAt_canon_hcirc`). The side
-function of a bridge is a positive multiple of `Im(e^{-iα} φ)` (`wallSide_one_eq_g`,
-`wallSide_zero_eq_g`, `sideTwo_eq_g`), and a `twoCircle` is unchanged when its side function is
-divided and its cofactor multiplied by the square of a positive factor (`twoCircle_rescale`), so
-each angle is A4's angle of a `twoCircle` whose side function rotates rigidly along the circle.
-With A4's derivative formula (`hasDerivAt_halfArg_curve`) the angles about `±3/2` strictly
-increase and the angles about `0` strictly decrease along these circles, including at the walls
-(`exists_hasDerivAt_angleOneAtOne` and its five siblings).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -31,7 +7,7 @@ noncomputable section
 open Complex Set Filter
 open scoped ComplexConjugate ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace HypFold
 
@@ -806,4 +782,4 @@ end Hyp
 
 end HypFold
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

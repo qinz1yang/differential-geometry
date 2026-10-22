@@ -6,29 +6,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegio
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionTimeZeroScalarBound
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionMaximalDepth
 
-/-!
-# O-CH11-FIX3 port of astra `BirthTimeZeroBound`（`PortC11P`）
-
-来源：donor `DifferentialGeometry/Geometry/Flow/RicciFlow/Surgery/Topology/BirthTimeZeroBound.lean`
-（Jui-Hui `chapter11-astra` @ `a73e4bdbfd`）。donor 文本在本树 elaboration 失败（EXT1 / EXT2 记为
-REF）：`IsOrderedRing ?m` stuck ×3、`generalize` result not type correct ×2，修掉后暴露 1 处
-implicit 参数无法推断。
-
-本 port 的修补（全部 elaboration 层面；no statement / definition / proof idea altered）：
-* import：`BoundedCurvatureAtDistanceAfterEvent` → `BoundedCurvatureAtDistanceAfterEventC11X`
-  （EXT2 extension，donor 新增的 `…_of_birth_metric_comparison` 等在那里；同 EXT1 的 port）；
-* 三处 `linarith` / `nlinarith` 的 hint `Nat.cast_nonneg n` → `Nat.cast_nonneg (α := ℝ) n`
-  （无 expected type 时目标类型是 metavariable，`IsOrderedRing ?m` 卡住）；
-* 两处 `revert …` 之后、`generalize H.toHistory.activeStage v = k` 之前加
-  `dsimp only [ObservedHistory.stageAt]`（`z : (stageAt v).Carrier` 里的 `activeStage v`
-  藏在 abbrev 里，`generalize` 的 kabstract 看不到，抽象后不 type correct）；
-* `exists_birth_persistence_inputs_eventually` 的调用补 `(ρb := ρb)`（该 private 定理的
-  implicit `ρb` 不出现在陈述里，调用处无法推断；传入 section 自己的 `ρb`）。
-
-遗留 donor warning（SOFT）：l.57 binder `ρb` 未被引用（改名或删除会改陈述，保留）。
-原路径 `BirthTimeZeroBound` 是只 import 本文件的 re-export shim。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -37,7 +14,7 @@ open Set Filter
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric
 open scoped Manifold ContDiff NNReal Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -57,8 +34,6 @@ private theorem eventually_one_div_nat_add_one_le {c : ℝ} (hc : 0 < c) :
   rw [div_le_iff₀ hc] at hn
   linarith
 
-/-- At a stage birth there is no outgoing open time interval on which a
-derivative hypothesis has to be supplied. Incoming intervals are unaffected. -/
 theorem derivativeBound_inputs_at_birth (H : RetainedCoreHistory.{u})
     {t : Icc (0 : ℝ) H.toHistory.horizon}
     (hbirth : H.time (H.toHistory.activeStage t) = (t : ℝ)) (Ctime : ℝ≥0) (q : ℝ) :
@@ -161,9 +136,6 @@ private theorem birth_scalar_pos (n : ℕ) (hq : (n : ℝ) + 1 ≤ q n ∧ q n <
     0 < R n := (lt_of_lt_of_le (by positivity) hq.1).trans hq.2
 
 include hεcone hκ hρ hphi hrec hq hRscalar hbirth hne hRt hpar hθcap hpinch hslabs hnc hnot in
-/-- The actual post-event metric supplies the starting ball estimate. This
-uses incoming estimates and noncollapse on this history, with its original
-cutoff records; it does not replace the history or the postmetric. -/
 theorem eventually_scalar_le_on_normalized_ball_at_birth (A : ℝ) (hA : 0 < A) :
     ∃ Q : ℝ, 1 ≤ Q ∧ ∀ᶠ n in atTop,
       ∀ z ∈ riemannianBallOf
@@ -233,9 +205,6 @@ theorem eventually_scalar_le_on_normalized_ball_at_birth (A : ℝ) (hA : 0 < A) 
     exact hc.mono (hDcap.trans (hpar n).2.1) hθn
 
 include hphi hinit hrec hq hbirth hRt hpar hscale hθcap hpinch hlast hnot in
-/-- A scalar bound on the birth ball gives a traced region for a short
-backward depth. The required last-slab hypothesis refers to an actual later
-observation of this same history; it is not automatic at a terminal birth. -/
 theorem exists_eventually_isTracedRegion_at_birth_of_scalar_le_on_ball
     (hder : ∀ n, (H n).EventSlabsDerivative Ctime (q n) ((H n).toHistory.activeStage (t n)))
     {A T Q : ℝ}
@@ -305,8 +274,6 @@ theorem exists_eventually_isTracedRegion_at_birth_of_scalar_le_on_ball
 
 include hεcone hκ hρ hphi hinit hrec hq hRscalar hbirth hne hRt hpar hscale hθcap hpinch
   hlast hslabs hnc hnot in
-/-- Each radius has its own positive normalized backward depth. No common
-depth is inferred from the radius-dependent initial scalar bounds. -/
 theorem exists_depth_schedule_isTracedRegion_at_birth :
     ∃ τs : ℕ → ℝ, (∀ k, 0 < τs k) ∧ (∀ k, τs k ≤ 1 / 8) ∧
       ∀ k : ℕ, ∃ K₀ : ℝ, 0 ≤ K₀ ∧ ∀ᶠ n in atTop,
@@ -400,10 +367,6 @@ private theorem curvatureOperatorLowerBoundAt_before_of_eventSlabsPinched
 
 include hεcone hκ hρ hphi hinit hrec hq hRscalar hbirth hne hRt hpar hscale hθcap hpinch
   hlast hslabs hnc hnot in
-/-- The existing depth-schedule compactness theorem upgrades the actual birth
-ball bounds to a single scalar constant on every normalized radius along a
-subsequence. Prior canonical witnesses are used only at strictly earlier
-regular times. The rescaled time gap is exactly zero. -/
 theorem exists_subseq_scalar_le_on_normalized_balls_at_birth
     (hε : 0 < ε) (hεX : ε ≤ crossingNeckAccuracy.{u}) (σ : ℕ → ℕ) (hσ : StrictMono σ) :
     ∃ ψ : ℕ → ℕ, StrictMono ψ ∧ ∃ C₀ : ℝ, 1 ≤ C₀ ∧ ∀ A : ℝ, 0 < A → ∀ᶠ i in atTop,
@@ -439,9 +402,6 @@ theorem exists_subseq_scalar_le_on_normalized_balls_at_birth
 
 include hεcone hκ hρ hphi hinit hrec hq hRscalar hbirth hne hRt hpar hscale hθcap hpinch
   hlast hslabs hnc hnot in
-/-- A uniform positive depth follows only after the depth-schedule compactness
-upgrade. This is the birth analogue of the initial positive-depth input to
-the maximal-depth argument; it does not assert arbitrary backward depth. -/
 theorem exists_subseq_depthExtendable_pos_at_birth
     (hε : 0 < ε) (hεX : ε ≤ crossingNeckAccuracy.{u}) (σ : ℕ → ℕ) (hσ : StrictMono σ) :
     ∃ ψ : ℕ → ℕ, StrictMono ψ ∧ ∃ T₀ : ℝ, 0 < T₀ ∧
@@ -474,10 +434,6 @@ theorem exists_subseq_depthExtendable_pos_at_birth
     (mul_le_mul_of_nonneg_right (le_max_left _ _) hR0.le)
 
 include hinit hq hbirth hne records in
-/-- The common original metric supplies a positive lower bound on every
-nonzero surgery birth, before any history or fine cutoff accuracy is chosen.
-Hence diverging normalization scales also diverge after multiplication by the
-actual birth times. Only the singular endpoints of the actual records are used. -/
 theorem tendsto_scale_mul_birth_time_atTop_of_initialIdentification :
     Tendsto (fun n => R n * (t n : ℝ)) atTop atTop := by
   obtain ⟨a, ha, htime⟩ :=
@@ -500,9 +456,6 @@ theorem tendsto_scale_mul_birth_time_atTop_of_initialIdentification :
 
 include hεcone hκ hρ hphi hinit hrec hq hRscalar hbirth hne hpar hscale hθcap hpinch
   hlast hslabs hnc hnot in
-/-- Actual initial identification and singular cutoff records discharge the
-birth-time divergence premise of the positive-depth construction. The other
-physical history, cutoff-quality and later-observation hypotheses are retained. -/
 theorem exists_subseq_depthExtendable_pos_at_birth_of_initialIdentification
     (hε : 0 < ε) (hεX : ε ≤ crossingNeckAccuracy.{u}) (σ : ℕ → ℕ) (hσ : StrictMono σ) :
     ∃ ψ : ℕ → ℕ, StrictMono ψ ∧ ∃ T₀ : ℝ, 0 < T₀ ∧
@@ -515,4 +468,4 @@ theorem exists_subseq_depthExtendable_pos_at_birth_of_initialIdentification
 
 end RetainedCoreHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

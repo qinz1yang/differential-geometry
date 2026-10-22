@@ -2,34 +2,16 @@ import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainEdgeFactsAtOC
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeCompactDomainEFE
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainSlimPieceFaces
 
-/-!
-# Draft 74 CL0, G6a: the regularity of `D₃` of `D_R` and FDC02's set equality at `D_R`
-
-Lane O-CL1 (`_OCL`), group G6a. On the produced cut choice `D_R = S.goodCut_OCL B hT hεr`:
-
-* **`goodCut_D₃_reg_OCL`** (`D₃ ⊆ closure (relint D₃)`) and **`goodCut_D₃_bdry_OCL`**
-  (`D₃ \ relint D₃ = (∂K₃ ∩ int C₃) ∪ (int K₃ ∩ F₃)`): the two regularity inputs of lane
-  S-EDP-FDC3's E1 lemmas, which the chosen `K₃, D₃` of `D_R` (a `Classical.choose` of
-  `zsp0405_row_ZSP35`) do not carry as conjuncts. `reg` from the slim piece
-  (`f₃(int M^slim) ⊆ relint D₃` because `∂M^slim = f₃⁻¹(∂D₃)`, and `M^slim = cl int M^slim`);
-  `bdry` by set algebra from `∂C₃ = F₃` (`zsp03_slim_boundary_eq_ZSP35`) and the `K₃` contract;
-* **`goodCut_edge_saturated_OCL`**: the WHOLE low part `{q₁ = q₁ x', A/s ≤ 4Δ}` of the fibre
-  through a point `x'` of `M^edge` lies in `M₂` (EDP04's whole disk is connected; if it meets
-  `∂M₂` it lies in `M₂` by S-EDP-FDC3's `edgeDisk_face_saturated_EFE`);
-* **`goodCut_edgeSet_eq_OCL`**: FDC02's set equality at `D_R`,
-  `M^edge = U₂ ∩ (q₁⁻¹(C₂) ∩ {A/s ≤ 4Δ})` — the `edgeSet_eq` field of the edge exit.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry GC.Endpoint GC.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Analysis
 open DifferentialGeometry.Topology
-open GC.GraphManifold GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -39,26 +21,22 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 open DifferentialGeometry.Topology.Handle in
 attribute [local instance] closedCellChartedSpaceSucc closedCellIsManifold
 
-/-- The closed disk is preconnected. -/
 theorem closedCell_two_preconnectedSpace_OCL : PreconnectedSpace (ClosedCell 2) := by
   have hconv : Convex ℝ ({x : EuclideanSpace ℝ (Fin 2) | ‖x‖ ≤ 1} : Set _) := by
     simpa only [Metric.closedBall, dist_zero_right] using
       (convex_closedBall (0 : EuclideanSpace ℝ (Fin 2)) (1 : ℝ))
   exact Subtype.preconnectedSpace hconv.isPreconnected
 
-/-- Relative interiors in a subtype commute with intersections. -/
 theorem relInt_inter_OCL {Y : Type*} [TopologicalSpace Y] {Bs : Set Y} (K C : Set Y) :
     Subtype.val '' interior (Subtype.val ⁻¹' (K ∩ C) : Set Bs) =
       Subtype.val '' interior (Subtype.val ⁻¹' K : Set Bs) ∩
         Subtype.val '' interior (Subtype.val ⁻¹' C : Set Bs) := by
   rw [preimage_inter, interior_inter, image_inter Subtype.val_injective]
 
-/-- A relative interior lies in the set. -/
 theorem relInt_subset_OCL {Y : Type*} [TopologicalSpace Y] {Bs : Set Y} (K : Set Y) :
     Subtype.val '' interior (Subtype.val ⁻¹' K : Set Bs) ⊆ K := by
   rintro _ ⟨b, hb, rfl⟩
   exact interior_subset (s := Subtype.val ⁻¹' K) hb
-
 
 private theorem regular_image_from_frontier_OCL {X Y : Type*}
     [TopologicalSpace X] [TopologicalSpace Y] {Bs : Set Y} {D : Set Y}
@@ -132,7 +110,6 @@ variable {K : ℕ} {T : ClosedThresholdsV4 (earlyDataSharedV4 K)}
   {R : ClosedRegisterV4 (earlyDataSharedV4 K) T} {W : CompactCarrier.{0}}
   {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
 
-/-- The slim stage map `f₃` is continuous on `X`. -/
 theorem continuous_slimMap_OCL (S : ClosedChainEZRowsSource_RGC K R M δ εr Λz) :
     Continuous S.chain.slimMap_ZSP35 :=
   (gafStageQ S.F.family.toLocalChartPacketsC14.toLocalChartFamily
@@ -145,7 +122,6 @@ variable (S : ClosedChainEZRowsSource_RGC K R M δ εr Λz) (B : ClosedBases74 S
   (hT : ClosedStrategyBelowV4 T (closedStrategyCompleteV4C (earlyDataSharedV4 K)))
   (hεr : εr < 1 / 2)
 
-/-- **`D₃` of `D_R` is regular**: `D₃ ⊆ closure (relint D₃)` (from the slim piece). -/
 theorem goodCut_D₃_reg_OCL :
     (S.goodCut_OCL B hT hεr).D₃.carrier ⊆ closure (Subtype.val '' interior
       (Subtype.val ⁻¹' (S.goodCut_OCL B hT hεr).D₃.carrier : Set S.chain.slimBs_ZSP35)) := by
@@ -153,8 +129,6 @@ theorem goodCut_D₃_reg_OCL :
   exact regular_image_from_frontier_OCL S.continuous_slimMap_OCL
     h.2.2.2.1 h.2.2.2.2.2.2.1 h.2.2.2.2.2.2.2.1 h.2.2.2.2.2.2.2.2.2.2.1
 
-/-- **The relative boundary of `D₃` of `D_R`**:
-`D₃ \ relint D₃ = (∂K₃ ∩ int C₃) ∪ (int K₃ ∩ F₃)`. -/
 theorem goodCut_D₃_bdry_OCL :
     (S.goodCut_OCL B hT hεr).D₃.carrier \ Subtype.val '' interior
         (Subtype.val ⁻¹' (S.goodCut_OCL B hT hεr).D₃.carrier : Set S.chain.slimBs_ZSP35) =
@@ -172,8 +146,6 @@ theorem goodCut_D₃_bdry_OCL :
     (relInt_inter_boundary_OCL h.1 h.2
       (fun _ hy => (S.goodCut_OCL B hT hεr).K₃_req (Or.inr hy)))
 
-/-- **The whole low part of the fibre through a point of `M^edge` lies in `M₂`** (EDP04's whole
-disk is connected; S-EDP-FDC3's E1 face saturation `edgeDisk_face_saturated_EFE`). -/
 theorem goodCut_edge_saturated_OCL (hNb : T.Nb = maxNb_V4C) (hcw : T.cw = maxCw_V4C)
     {x x' : M.X} (hx' : x' ∈ (S.goodCut_OCL B hT hεr).edgeSet)
     (hq : S.chain.toGaf02ChainE.cutQ_R74 1 x = S.chain.toGaf02ChainE.cutQ_R74 1 x')
@@ -210,8 +182,6 @@ theorem goodCut_edge_saturated_OCL (hNb : T.Nb = maxNb_V4C) (hcw : T.cw = maxCw_
   exact range_subset_of_frontier_saturation_OCL hφ.isEmbedding.continuous
     hsub hsat hx's hx'.1 hxs
 
-/-- **FDC02's set equality at `D_R`** (the `edgeSet_eq` field of the edge exit):
-`M^edge = U₂ ∩ (q₁⁻¹(C₂) ∩ {A/s ≤ 4Δ})`. -/
 theorem goodCut_edgeSet_eq_OCL (hNb : T.Nb = maxNb_V4C) (hcw : T.cw = maxCw_V4C) :
     (S.goodCut_OCL B hT hεr).edgeSet =
       gafStageDomain5_BAS S.F.family.toLocalChartPacketsC14.toLocalChartPackets 1 ∩

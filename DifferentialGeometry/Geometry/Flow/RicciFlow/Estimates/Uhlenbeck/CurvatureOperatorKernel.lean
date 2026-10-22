@@ -8,7 +8,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Set
 open DifferentialGeometry.Geometry.Connection
@@ -244,4 +244,4 @@ theorem exists_uhlenbeck_curvatureOperatorKernel_intertwining
     exact _root_.CovariantDerivative.pullbackParallelTransportContinuousAlternatingMap_intertwining
       phi (S.family.metric t) gamma hgamma hab
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

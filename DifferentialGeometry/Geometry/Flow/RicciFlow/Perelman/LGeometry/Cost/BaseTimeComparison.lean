@@ -8,7 +8,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Anci
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Set MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
@@ -95,7 +95,7 @@ private theorem lCost_le_sqrt_mul_lRegularizedAction_add
   have htailEnd : tail s1 = alpha c := by
     dsimp only [tail]
     rw [show s1 ^ 2 - d = c ^ 2 by rw [hs1sq, add_sub_cancel_right], Real.sqrt_sq hc.le]
-  have hjoin := DifferentialGeometry.PDE.RicciFlow.lCost_le_join_on_carrier_of_bounded_rm
+  have hjoin := DifferentialGeometry.RicciFlow.lCost_le_join_on_carrier_of_bounded_rm
     S hS 0 s1 hs0 hs01 prefixCurve tail hprefix.contMDiffOn htail hnode
     (by intro s _; rw [hcarrier]; exact sub_nonpos.mpr (sq_nonneg s))
     (by
@@ -188,9 +188,9 @@ theorem lCost_le_sqrt_mul_lCost_add_of_metric_antitone
   have hstrict := (lt_div_iff₀ hfactor).mp hsmall
   nlinarith [hupper, hstrict]
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Set CanonicalNeighborhood
 open DifferentialGeometry.CheegerGromovCompactness
@@ -245,4 +245,4 @@ theorem exists_ancientKappa_lCost_terminal_le_sqrt_mul_add
   exact lCost_le_sqrt_mul_lCost_add_of_metric_antitone F.S F.isSolution hF.carrier_eq
     hmetric hR ⟨K, hK⟩ hd ha htau p q
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

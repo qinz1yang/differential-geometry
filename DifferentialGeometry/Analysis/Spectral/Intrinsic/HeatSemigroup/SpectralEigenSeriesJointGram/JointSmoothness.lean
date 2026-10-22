@@ -19,13 +19,13 @@ import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.Projection
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.SpectralEigenSeriesJointGram.SobolevWeightSummability
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.SpectralEigenSeriesJointGram.RawComponentJetBounds
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.SpectralEigenSeriesJointGram.EigenChartIncrementMajorant
+
 open DifferentialGeometry.Analysis.Calculus DifferentialGeometry.Analysis.Sobolev.CSupTensor
     DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev.SmoothCcTensorHs
-    DifferentialGeometry.PDE.RicciFlow
+    DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
-
 
 noncomputable section
 

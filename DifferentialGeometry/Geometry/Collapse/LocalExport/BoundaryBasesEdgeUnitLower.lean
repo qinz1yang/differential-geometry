@@ -1,22 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeChartTests
 import DifferentialGeometry.Geometry.Fibration.ActualEdgeConstantComparison
 
-/-!
-# A4 / G11 (lane S-BASES-PORT), group G1c (part 1): the derivative lower bound of the edge chart
-
-The edge chart (`EdgeChart`, LC84) has no `derivative` clause (the slim chart has LFR20.1).
-This file derives it from `EdgeChart.test` and the split coverage, as the circle Gram lemma
-`circleAdapted_gram_lower_BBP` does for the circle chart:
-
-* `EdgeFamilyOn.lift_BBP`: the raw-axis lift of `x` by `t ≥ 0` (family form of the undelivered
-  `edge_lift_KA4_BAUGP`, from the delivered `exists_edge_split_KC2_BAUGP` and the generic
-  `kl_lift_KA4`);
-* **`EdgeFamilyOn.unit_lower_BBP`**: at every `x ∈ B(j, 100Δρ(j))` there is a unit vector `v` of
-  `ρ(j)⁻²g` with `1 − (σ_c + b) ≤ dη_j(v)` (long test toward the lift at distance `≈ 200Δρ(j)`,
-  Hopf–Rinow direction `exists_minimizing_direction_KC2_BAUGP`, scalar step
-  `long_test_scalar_KA4`). Register premises: `1 ≤ Δ`, `0 < b ≤ 1/(1000Δ)`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -24,7 +8,7 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -45,9 +29,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p}
   {β : ℕ → ℝ} {Δ σc μ b s b' s' ε γc βc : ℝ} {U₁ U₂ : Set X}
 
-/-- The edge chart's own raw-axis lift (family form of `edge_lift_KA4_BAUGP`): for
-`d(x, j) < R_x ρ(j)` and `t ≥ 0` with `R_x + t + 2b ≤ b⁻¹`, some `y` has
-`|ρ(j)⁻¹ d(x, y) − t| ≤ 3b`, `|u_j(y) − u_j(x) − t| < 2b` and `ρ(j)⁻¹ d(y, j) < R_x + t + 4b`. -/
 theorem EdgeFamilyOn.lift_BBP (F : EdgeFamilyOn X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc U₁ U₂)
     {j : X} (hj : j ∈ F.centres) {x : X} {Rx t : ℝ} (hx : dist x j < Rx * ρ j)
     (ht : 0 ≤ t) (hroom : Rx + t + 2 * b ≤ b⁻¹) :
@@ -75,13 +56,6 @@ theorem EdgeFamilyOn.lift_BBP (F : EdgeFamilyOn X g hmetric ρ hρ β Δ σc μ 
   rw [he, PiLp.norm_single, Real.norm_eq_abs] at h2
   exact h2
 
-
-/-- **The lower derivative bound of the edge coordinate** (the missing `derivative` clause of the
-edge chart; edge twin of `circleAdapted_gram_lower_BBP` / LFR20.1): at every `x ∈ B(j, 100Δρ(j))`
-there is a unit vector `v` of `ρ(j)⁻²g` with `1 − (σ_c + b) ≤ dη_j(v)`. The long test of
-`EdgeChart.test` toward the raw-axis lift `y` of `x` at distance `≈ 200Δρ(j)`
-(`EdgeFamilyOn.lift_BBP`, a Hopf–Rinow minimizing direction), and the scalar step
-`long_test_scalar_KA4`. Register premises: `1 ≤ Δ`, `0 < b ≤ 1/(1000Δ)`. -/
 theorem EdgeFamilyOn.unit_lower_BBP
     (F : EdgeFamilyOn X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc U₁ U₂)
     (hΔ : 1 ≤ Δ) (hb0 : 0 < b) (hb : b ≤ 1 / (1000 * Δ)) {j : X} (hj : j ∈ F.centres) {x : X}

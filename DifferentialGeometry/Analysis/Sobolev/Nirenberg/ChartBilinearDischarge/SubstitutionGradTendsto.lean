@@ -1,6 +1,5 @@
 import DifferentialGeometry.Analysis.Sobolev.Nirenberg.ChartBilinearDischarge.SubstitutionSmoothApprox
 
-
 noncomputable section
 
 open Bundle Manifold Set MeasureTheory Filter Topology Function

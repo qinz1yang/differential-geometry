@@ -9,7 +9,7 @@ open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor.Coordinates
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
@@ -123,4 +123,4 @@ theorem exists_uniform_normalized_incoming_chart_step_of_standard_metric_close
     H.exists_normalized_backwardSurvivorIncoming_chart_solution first last hle G L hinit
       Xi hXi J hbirth' q hq g0 hzero⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

@@ -1,25 +1,15 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainFc38RowHalfFCW
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeRimFibreEFE
 
-/-!
-# Consumer of the FC38 row candidate v3 (G6b): whole circles through the remainder
-
-Lane S-FC-WRAP2, group G6b. `fc38_saturated_circle_half_FCW`: on the final family, for ZSP04's `K₃`
-and the actual pieces, under the two explicit hypotheses of `fdc03_saturation_half_FCW` (EDP05's
-converse inclusion `int_{M₂} A ⊆ X₂°`, EDP06's saturation), every point of the remainder
-`M₃ = M^{2-stratum}` lies on a smooth embedded circle (a WHOLE fibre of `π₁E`, GAF07 /
-`circleFibre_circle_EFE`) that is contained in `M₃` (the saturation of FDC03).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
-open GC.Endpoint
+open DifferentialGeometry.Topology.ThreeManifold
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -43,7 +33,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
 
 namespace Gaf02ChainEJA
 
-/-- **Whole circles through the remainder** (see the module docstring). -/
 theorem fc38_saturated_circle_half_FCW {cadj : ℝ}
     {P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM}

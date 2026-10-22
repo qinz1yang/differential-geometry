@@ -121,7 +121,6 @@ theorem norm_sub_quadratic_le_of_ae_norm_fderiv_sub_le
   rw [add_sub_cancel, hattain] at h
   simpa only [norm_algebraMap', norm_norm] using h
 
-
 theorem lipschitzOnWith_of_ae_norm_fderiv_le
     {s : Set E} (hs : IsOpen s) (hconv : Convex ℝ s) (hf : LipschitzOnWith L f s)
     (hD : ∀ᵐ x ∂μ.restrict s, ‖fderiv ℝ f x‖ ≤ C) : LipschitzOnWith C f s := by

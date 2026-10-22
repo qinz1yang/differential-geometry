@@ -11,7 +11,7 @@ open Bundle Manifold
 open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 namespace ProductCurve
 
@@ -294,4 +294,4 @@ theorem physicalLift_iteratedDs_curvature_normSq (c : ProductCurve M)
 
 end ProductCurve
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening

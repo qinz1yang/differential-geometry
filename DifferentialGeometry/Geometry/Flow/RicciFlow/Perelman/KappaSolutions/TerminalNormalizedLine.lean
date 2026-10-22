@@ -8,7 +8,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Filter
 open DifferentialGeometry.Geometry.Curvature
@@ -179,6 +179,6 @@ theorem exists_null_plane_of_terminalCurvatureNormalizedFlowSeq_limit
   exact exists_null_plane_of_nonnegative_sectional_intrinsic_line L.metric
     ⟨MetricComplete.complete L hcomplete⟩ hdim hsec hline q
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

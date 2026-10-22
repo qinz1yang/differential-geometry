@@ -8,7 +8,7 @@ open Bundle Manifold Set MeasureTheory
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+namespace DifferentialGeometry.RicciFlow.Extinction.Width
 
 open CurveShortening
 
@@ -154,4 +154,4 @@ theorem SmoothDisk.boundaryCurvatureDensity_eq_diskMapTraceBoundaryDensity
   rw [diskMapTraceBoundaryDensity, ← hz, hpoint, hcurve, hφ, hspeed, ← hinward]
   ring
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+end DifferentialGeometry.RicciFlow.Extinction.Width

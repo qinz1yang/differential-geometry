@@ -1,21 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.P2AdapterImportedTop_HC2
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.P2AdapterCompetitorHCOpen
 
-/-!
-# S-MIRRORS G4 (`_HC2`): `exists_eventual_confined_morrey_disk_HC2`, free of placeholder proofs
-
-`PrescribedCuspMeridianTop_CPQ.exists_eventual_confined_morrey_disk_P2A_HC2`
-(`P2AdapterImportedTop_HC2.lean`) with its two explicit parameters discharged:
-* `hloop := fun t ht => M.transported_isSmoothEmbeddedLoop_P2A t ht` (P2A-13, `P2AdapterOwnLoop`);
-* `hcomp := M.competitors_nonempty_HC` (S-HCOMP G2, from `fills` and the compact-range
-  rel-boundary smooth approximation of G1).
-
-The conclusion is verbatim that of `exists_eventual_confined_morrey_disk_HC2`
-(`P2AdapterImportedMorreyHC.lean`).  This module is the copy of that file whose chain uses the real
-IMS03 theorems (`P2AdapterReal{1,2,3}_HC2`) instead of the placeholder mirrors of
-`P2AdapterImportedLemmas`, so the axioms are `propext`, `Classical.choice`, `Quot.sound` only.
--/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -23,20 +8,17 @@ open Bundle Filter Manifold Set TopologicalSpace
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Geometry.MinimalSurface
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology GC.Endpoint GC.LongTime
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.RicciFlow.LongTime
 open DifferentialGeometry.Geometry.Hyperbolic
 open scoped Manifold ContDiff Topology
 
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g} {K : ℕ}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
   {cores : PersistentHyperbolicCores F K}
 
-/-- Top version of IMS03 `PrescribedCuspMeridian.exists_eventual_confined_morrey_disk`
-(`CuspProfileDisk.lean:21` @ 981d9a8cd) with no extra hypotheses: the smooth embedded loop and the
-competitor non-emptiness are produced from `fills`. -/
 theorem PrescribedCuspMeridianTop_CPQ.exists_eventual_confined_morrey_disk_HC2
     (M : PrescribedCuspMeridianTop_CPQ cores) (tmin : ℝ) :
     ∃ a : ℝ, ∃ ha : 0 < a, ∃ T₀ : ℝ, ∃ h₀ : M.exterior.start ≤ T₀,
@@ -76,13 +58,6 @@ theorem PrescribedCuspMeridianTop_CPQ.exists_eventual_confined_morrey_disk_HC2
   exact M.exists_eventual_confined_morrey_disk_P2A_HC2 tmin
     (fun t ht => M.transported_isSmoothEmbeddedLoop_P2A t ht) M.competitors_nonempty_HC
 
-/-- Type-alignment check: the exact type of `hcomp` is that of `competitors_nonempty_HC`, so the
-`_P2A_HC2` theorem applies verbatim with `hloop` and `hcomp` supplied by P2A-13 and S-HCOMP. -/
-example (M : PrescribedCuspMeridianTop_CPQ cores) (tmin : ℝ) :=
-  M.exists_eventual_confined_morrey_disk_P2A_HC2 tmin
-    (fun t ht => M.transported_isSmoothEmbeddedLoop_P2A t ht) M.competitors_nonempty_HC
-
-/-- Consumer of G4: eventually there is a continuous closed disk inside the exterior region. -/
 theorem PrescribedCuspMeridianTop_CPQ.exists_eventual_disk_in_region_HC2
     (M : PrescribedCuspMeridianTop_CPQ cores) (tmin : ℝ) :
     ∃ T₀ : ℝ, ∃ _ : M.exterior.start ≤ T₀, tmin ≤ T₀ ∧ ∀ (t : ℝ) (_ : T₀ ≤ t),
@@ -93,4 +68,4 @@ theorem PrescribedCuspMeridianTop_CPQ.exists_eventual_disk_in_region_HC2
   obtain ⟨_, _, _, _, _, γU, q, _, _, _, hrange, _⟩ := h T₀ le_rfl t ht
   exact ⟨_, hrange⟩
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

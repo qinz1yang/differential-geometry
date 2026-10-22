@@ -12,7 +12,6 @@ open scoped Bundle Manifold ContDiff RealInnerProductSpace BigOperators
 
 namespace CovariantDerivative
 
-
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
@@ -71,7 +70,6 @@ open DifferentialGeometry.HomConnectionGen DifferentialGeometry.Geometry.Connect
 open scoped Bundle Manifold ContDiff RealInnerProductSpace BigOperators
 
 namespace CovariantDerivative
-
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}

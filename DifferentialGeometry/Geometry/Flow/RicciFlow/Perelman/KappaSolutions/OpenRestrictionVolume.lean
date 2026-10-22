@@ -8,7 +8,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Manifold Set MeasureTheory TopologicalSpace
 open DifferentialGeometry.Integral.Measure
@@ -290,6 +290,6 @@ theorem map_riemannianVolumeMeasure_restrictOpen
   rw [riemannianVolumeMeasure_restrictOpen_eq_comap,
     U.isOpenEmbedding'.measurableEmbedding.map_comap, Subtype.range_coe]
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

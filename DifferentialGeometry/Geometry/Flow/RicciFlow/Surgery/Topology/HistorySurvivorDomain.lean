@@ -9,7 +9,7 @@ open Set Filter Manifold TopologicalSpace
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -59,14 +59,13 @@ theorem point_eq_of_point_first_eq
     A.point j hf hj₁ = B.point j hf hj₂ :=
   (A.restrictLast hf hj₁).endpoint_eq_of_point_first_eq (B.restrictLast hf hj₂) hfirst
 
-
 end
 
 end BackwardPointTrace
 
 namespace ObservedHistory
 
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 variable (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
 
@@ -120,7 +119,6 @@ theorem backwardSurvivorMap_eq_of_initial_eq
       H.backwardSurvivorMap first last₂ h₂ j hf hj₂ y :=
   (Classical.choice x.property).point_eq_of_point_first_eq
     (Classical.choice y.property) hfirst j hf hj₁ hj₂
-
 
 end
 
@@ -210,13 +208,11 @@ theorem subset_backwardSurvivorDomain_iff {F : Set (H.stage last).Carrier} :
     F ⊆ H.backwardSurvivorDomain first last hle ↔
       ∀ x ∈ F, Nonempty (BackwardPointTrace H first last hle x) := Iff.rfl
 
-
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
-
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 variable (H : ObservedHistory.{u}) {first next last : Fin (H.eventCount + 1)}
@@ -261,4 +257,4 @@ theorem backwardSurvivorDomain_inclusion_isLocalDiffeomorph :
   rw [mfderiv_opens_incl]
   exact Function.injective_id
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

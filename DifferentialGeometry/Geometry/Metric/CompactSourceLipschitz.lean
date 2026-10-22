@@ -2,8 +2,6 @@ import DifferentialGeometry.Geometry.Metric.ConvexSourceLipschitz
 import DifferentialGeometry.Topology.Connected.FiniteEDistance
 import Mathlib.Topology.Algebra.MetricSpace.Lipschitz
 
-
-
 noncomputable section
 
 open Bundle Manifold Set DifferentialGeometry Filter Metric
@@ -14,8 +12,6 @@ namespace DifferentialGeometry.Geometry
 variable {E V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
-
-
 
 theorem exists_local_source_riemannian_lipschitz
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {f : V → M} {U : Set V}

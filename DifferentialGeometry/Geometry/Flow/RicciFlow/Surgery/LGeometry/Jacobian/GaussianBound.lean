@@ -7,7 +7,7 @@ noncomputable section
 
 open Set
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 open DifferentialGeometry.Geometry.Curvature (metricScalarAt)
 
@@ -67,4 +67,4 @@ theorem historyReducedJacobian_le_gaussian {hle : first ≤ last}
     first_le_of_mem_stageDomain hv'.le hv'v (isHistoryLGeodesicOn_historyLCurve Z).1 hk
   exact (historyReducedJacobian_le_of_le hfloor hfk hkl hv' hv'v hk Z hZ).trans (hG _)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

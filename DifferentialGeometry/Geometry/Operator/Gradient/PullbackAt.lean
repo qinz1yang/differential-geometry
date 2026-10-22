@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Operator.GradientPullback
 
-
 namespace DifferentialGeometry.Geometry.Operator
 
 open scoped Manifold ContDiff

@@ -1,12 +1,5 @@
 import DifferentialGeometry.Geometry.Metric.ShortGeodesicBounds
 
-
-
-
-
-
-
-
 noncomputable section
 
 open Bundle Manifold Set DifferentialGeometry
@@ -23,7 +16,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-
 def metricShortGeodesic (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) : M → M → ℝ → M :=
   letI : RiemannianBundle (TangentSpace 𝓘(ℝ, E) : M → Type _) := ⟨g.toRiemannianMetric⟩
   letI : IsContinuousRiemannianBundle E (TangentSpace 𝓘(ℝ, E) : M → Type _) :=
@@ -32,8 +24,6 @@ def metricShortGeodesic (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) : M → M �
   let hg : IsMetricNorm (I := 𝓘(ℝ, E)) (M := M) g :=
     fun x v => tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := 𝓘(ℝ, E)) g x v
   shortGeodesic g hg
-
-
 
 theorem metricShortGeodesic_spec (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) :
     (∀ x y, metricShortGeodesic g x y 0 = x) ∧

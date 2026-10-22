@@ -9,7 +9,7 @@ open DifferentialGeometry.Geometry.Riemannian.Variation
 open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
 open scoped Manifold ContDiff Topology BigOperators
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 variable {E H M N : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -68,7 +68,6 @@ private theorem second_variation_pair_of_local_isometry
     covDerivAlong h (fun u => f (η u r))
       (fun u => lVelocity (I := I) (fun v => f (η v r)) u) 0 at hnat
   rw [hcov, ← hnat, hpoint, htime, hmetric, localPullMetric_inner]
-
 
 theorem hasDerivAt_deriv_sum_lRegularizedAction_of_local_isometries
     {n : ℕ} (M : Fin (n + 1) → Type*)
@@ -164,6 +163,6 @@ theorem hasDerivAt_deriv_sum_lRegularizedAction_of_local_isometries
       (pair 0 (t 0) + ∑ i : Fin n, pair i.succ (t i.succ.castSucc)) = _
   abel
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end

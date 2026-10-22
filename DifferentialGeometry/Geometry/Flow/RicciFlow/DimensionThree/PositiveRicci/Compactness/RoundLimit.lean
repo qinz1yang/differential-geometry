@@ -2,7 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.PositiveRicci
 import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.PositiveRicci.LimitRoundness
 import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.SpaceForm
 
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.CheegerGromovCompactness
@@ -16,7 +16,6 @@ noncomputable section
 universe u uE uH
 
 namespace DifferentialGeometry
-namespace PDE
 namespace RicciFlow
 namespace HamiltonPositiveRicci
 
@@ -188,22 +187,22 @@ theorem tracefree_ricci_decay_at_zero_of_smooth_cgh
             (L.sourceTerm (L.cghSubseq k)).sigmaCompact
           letI : T2Space (L.sourceTerm (L.cghSubseq k)).M :=
             (L.sourceTerm (L.cghSubseq k)).t2
-          DifferentialGeometry.PDE.RicciFlow.traceFreeRicciNormSq
+          DifferentialGeometry.RicciFlow.traceFreeRicciNormSq
             (L.sourceTerm (L.cghSubseq k)).S.scalar
-            (DifferentialGeometry.PDE.RicciFlow.ricciNorm (I := I)
+            (DifferentialGeometry.RicciFlow.ricciNorm (I := I)
               (L.sourceTerm (L.cghSubseq k)).S) 0 x)
         (fun _t x =>
-          DifferentialGeometry.PDE.RicciFlow.traceFreeRicciNormSq
+          DifferentialGeometry.RicciFlow.traceFreeRicciNormSq
             L.S.scalar
-            (DifferentialGeometry.PDE.RicciFlow.ricciNorm (I := I) L.S)
+            (DifferentialGeometry.RicciFlow.ricciNorm (I := I) L.S)
             0 x) := by
     intro _t _ht x
     have hsc := L.cgh.scalar_converges 0 h0 x
     have hric := L.cgh.ricciNorm_converges 0 h0 x
     simpa only [
-      DifferentialGeometry.PDE.RicciFlow.traceFreeRicciNormSq,
-      DifferentialGeometry.PDE.RicciFlow.traceFreeRicciNormSqOf,
-      DifferentialGeometry.PDE.RicciFlow.traceFreeRicciNormSqAtOf] using
+      DifferentialGeometry.RicciFlow.traceFreeRicciNormSq,
+      DifferentialGeometry.RicciFlow.traceFreeRicciNormSqOf,
+      DifferentialGeometry.RicciFlow.traceFreeRicciNormSqAtOf] using
       hric.sub ((hsc.pow 2).div_const 3)
   have hdecay :=
     hamilton_rescaled_pinching_error_tendsto_zero (I := I) h0omega P hD Q hsel L
@@ -232,26 +231,26 @@ theorem tracefree_ricci_decay_at_zero_of_smooth_cgh
         let : T2Space (L.sourceTerm i).M :=
           (L.sourceTerm i).t2
         have hcross :
-            DifferentialGeometry.PDE.RicciFlow.traceFreeRicciNormSq
+            DifferentialGeometry.RicciFlow.traceFreeRicciNormSq
                 (L.sourceTerm i).S.scalar
-                (DifferentialGeometry.PDE.RicciFlow.ricciNorm (I := I)
+                (DifferentialGeometry.RicciFlow.ricciNorm (I := I)
                   (L.sourceTerm i).S)
                 0 (L.cgh.spatial.maps.map k x) =
-              DifferentialGeometry.PDE.RicciFlow.traceFreeRicciNormSq
+              DifferentialGeometry.RicciFlow.traceFreeRicciNormSq
                 (hamiltonRescaledSolution (I := I) P Q hsel (L.origIndex i)).scalar
-                (DifferentialGeometry.PDE.RicciFlow.ricciNorm (I := I)
+                (DifferentialGeometry.RicciFlow.ricciNorm (I := I)
                 (hamiltonRescaledSolution (I := I) P Q hsel (L.origIndex i)))
                 0
                 (L.sourceToOrig i (L.cgh.spatial.maps.map k x)) := by
           simp only [
-            DifferentialGeometry.PDE.RicciFlow.traceFreeRicciNormSq,
-            DifferentialGeometry.PDE.RicciFlow.traceFreeRicciNormSqOf,
-            DifferentialGeometry.PDE.RicciFlow.ricciNorm,
-            DifferentialGeometry.PDE.RicciFlow.SolutionOn.scalar,
-            DifferentialGeometry.PDE.RicciFlow.SolutionOn.ricci,
-            DifferentialGeometry.PDE.RicciFlow.SolutionOn.family_metric,
-            DifferentialGeometry.PDE.RicciFlow.SolutionFamily.scalar,
-            DifferentialGeometry.PDE.RicciFlow.SolutionFamily.ricci]
+            DifferentialGeometry.RicciFlow.traceFreeRicciNormSq,
+            DifferentialGeometry.RicciFlow.traceFreeRicciNormSqOf,
+            DifferentialGeometry.RicciFlow.ricciNorm,
+            DifferentialGeometry.RicciFlow.SolutionOn.scalar,
+            DifferentialGeometry.RicciFlow.SolutionOn.ricci,
+            DifferentialGeometry.RicciFlow.SolutionOn.family_metric,
+            DifferentialGeometry.RicciFlow.SolutionFamily.scalar,
+            DifferentialGeometry.RicciFlow.SolutionFamily.ricci]
           rw [hreal.metric_eq i 0 h0]
           exact
             trace_free_ricci_norm_sq_cross (I := I) (J := I)
@@ -417,8 +416,6 @@ theorem constant_positive_sectional_curvature_of_smooth_cgh
   simpa only [admitsConstantPositiveSectionalCurvature] using
     (limit_to_orig (I := I) (M := M) hM h0h hconn hround)
 
-
 end HamiltonPositiveRicci
 end RicciFlow
-end PDE
 end DifferentialGeometry

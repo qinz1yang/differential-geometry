@@ -1,14 +1,5 @@
 import DifferentialGeometry.Topology.Manifold.OneManifold.HalfChart
 
-/-!
-# A boundary function on a compact one-manifold with boundary
-
-For a compact one-manifold `M` modelled on `EuclideanHalfSpace 1`, the boundary is finite
-(`finite_boundary`), and `bdryFn : M → [0, 1]` is a continuous function vanishing exactly on the
-boundary which, near each boundary point `p`, equals the chart coordinate of `chartAt p` divided
-by a positive constant `bdryRadius p` (`bdryNbhd`, `bdryFn_eq_on_bdryNbhd`).
--/
-
 set_option autoImplicit false
 
 open Set
@@ -20,7 +11,6 @@ namespace DifferentialGeometry.Topology.Manifold.OneManifold
 
 variable {M : Type*} [TopologicalSpace M]
 
-/-- The real coordinate of a chart of a one-manifold with boundary. -/
 def chartCoord (e : OpenPartialHomeomorph M (EuclideanHalfSpace 1)) (x : M) : ℝ := (e x).val 0
 
 theorem chartCoord_nonneg (e : OpenPartialHomeomorph M (EuclideanHalfSpace 1)) (x : M) :
@@ -70,7 +60,6 @@ theorem finite_boundary [CompactSpace M] : ((𝓡∂ 1).boundary M).Finite := by
   · rintro rfl
     exact ⟨mem_chart_source _ x, hp⟩
 
-/-- The boundary points of `M`, as a type. -/
 abbrev Bdry (M : Type*) [TopologicalSpace M] [ChartedSpace (EuclideanHalfSpace 1) M] :=
   ↥((𝓡∂ 1).boundary M)
 
@@ -88,7 +77,6 @@ theorem exists_bdryRadius (p : Bdry M) :
   rw [Metric.mem_ball, Real.dist_eq, sub_zero, abs_of_nonneg ht0]
   linarith
 
-/-- The collar radius at a boundary point. -/
 def bdryRadius (p : Bdry M) : ℝ := (exists_bdryRadius p).choose
 
 theorem bdryRadius_pos (p : Bdry M) : 0 < bdryRadius p := (exists_bdryRadius p).choose_spec.1
@@ -97,7 +85,6 @@ theorem halfPt_mem_target_of_le (p : Bdry M) {t : ℝ} (ht0 : 0 ≤ t) (ht : t �
     halfPt t ∈ (chartAt (EuclideanHalfSpace 1) p.1).target :=
   (exists_bdryRadius p).choose_spec.2 t ht0 ht
 
-/-- The closed collar `[0, r]` at a boundary point. -/
 def bdryCollar (p : Bdry M) : Set M :=
   (chartAt (EuclideanHalfSpace 1) p.1).symm '' (halfPt '' Icc 0 (bdryRadius p))
 
@@ -122,7 +109,6 @@ theorem mem_bdryCollar_of_chartCoord_le (p : Bdry M) {x : M}
     rw [halfPt_chartCoord, (chartAt _ p.1).left_inv hx]⟩
 
 open scoped Classical in
-/-- The factor of `bdryFn` attached to one boundary point. -/
 def bdryFactor (p : Bdry M) (x : M) : ℝ :=
   if x ∈ (chartAt (EuclideanHalfSpace 1) p.1).source then
     min (chartCoord (chartAt (EuclideanHalfSpace 1) p.1) x / bdryRadius p) 1
@@ -191,7 +177,6 @@ theorem bdryFactor_eq_zero_iff {p : Bdry M} {x : M} :
     rw [chartCoord_self_of_boundary p.2, zero_div, min_eq_left zero_le_one]
 
 open scoped Classical in
-/-- A continuous function `M → [0, 1]` vanishing exactly on the boundary. -/
 def bdryFn [CompactSpace M] (x : M) : ℝ :=
   @Finset.prod _ _ _ (@Finset.univ _ (Fintype.ofFinite (Bdry M))) fun p => bdryFactor p x
 
@@ -223,8 +208,6 @@ theorem bdryFn_pos_iff {x : M} : 0 < bdryFn x ↔ x ∉ (𝓡∂ 1).boundary M :
   rw [← bdryFn_eq_zero_iff, lt_iff_le_and_ne]
   exact ⟨fun h => fun h' => h.2 h'.symm, fun h => ⟨bdryFn_nonneg _, fun h' => h h'.symm⟩⟩
 
-/-- An open neighbourhood of a boundary point on which `bdryFn` is the scaled chart
-coordinate. -/
 def bdryNbhd (p : Bdry M) : Set M :=
   ((chartAt (EuclideanHalfSpace 1) p.1).source ∩
       chartCoord (chartAt (EuclideanHalfSpace 1) p.1) ⁻¹' Iio (bdryRadius p)) ∩

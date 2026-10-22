@@ -1,18 +1,11 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopBallOrbit
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopHandleOrbit
-
-/-!
-The padded time-end caps of the original nonempty handle lie strictly inside the same ball.
-Their actual global ball defining function is positive, excluding remote common zeros.
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopBallOrbit
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopHandleOrbit
 
 set_option autoImplicit false
 noncomputable section
-open Set Metric Manifold DifferentialGeometry DifferentialGeometry.Topology GC.GraphManifold
+open Set Metric Manifold DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 private local instance capGeometryRank :
     Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
@@ -123,4 +116,4 @@ theorem loopCapGhost_ballDefining (b : Bool) {q : ModelSpace} (hs : ‖q.1‖ �
   rw [loopCapInverse_norm b q (by linarith only [ht.1])]
   linarith only [ht.2]
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

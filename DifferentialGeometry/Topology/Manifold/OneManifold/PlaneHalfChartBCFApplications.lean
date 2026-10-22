@@ -1,12 +1,5 @@
 import DifferentialGeometry.Topology.Manifold.OneManifold.PlaneHalfChartBCF
 
-/-!
-# Consumer of the plane half chart lemmas: the axes of the plane (lane S-BCF03)
-
-`σ = id : ℝ² → ℝ²`, `u = x₀`, `w = x₁`: the closed ray `{x₀ = 0, x₁ ≤ 0}` has a corner half chart at
-`0` (coordinate `0`) and the axis `{x₀ = 0}` an interior half chart (positive coordinate).
--/
-
 set_option autoImplicit false
 
 open Set Function

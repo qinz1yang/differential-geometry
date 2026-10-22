@@ -38,12 +38,6 @@ private theorem replacement_fold_conormal_congr
   have h := congrArg₂ Q (heq hz) (replacement_fold_mfderivWithin_congr heq hz)
   simpa only [Q, inwardConormalWithin, gramWithin, densityWithin, partialWithin] using! h
 
-/-- An equal-area replacement filling cannot form a regular nonzero seam fold
-with the unchanged part of the original Morrey disk. The synchronized filling
-may differ from the harmonic conformal alternative disk: its actual interior
-sheet must agree locally with a smooth invertible reparameterization of that
-alternative. The pasted disk and its fixed-trace strict competitor are
-constructed, and only the original disk's minimum is used. -/
 theorem IsMorreyDisk.sourceChart_replacement_conormal_sum_eq_zero
     {g : SmoothRiemannianMetric 𝓘(ℝ, E) M} {γ : freeLoop M} {u : C(closedDisk, M)}
     (hu : IsMorreyDisk g γ u) (d qAlt : C(closedDisk, M)) {L C : ℝ≥0}

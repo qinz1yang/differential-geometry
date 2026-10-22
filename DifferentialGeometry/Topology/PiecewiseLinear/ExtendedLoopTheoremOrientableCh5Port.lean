@@ -1,12 +1,5 @@
 import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.Moise252Producer
 
-/-!
-Ch5 port (P0-PORT): the ch5 workbench (baseline b0f2c40, `LoopTheorem/TwoSidedSurface.lean`)
-states the interior-surface Loop Theorem directly as `exists_compressing_disk_of_twoSided_surface`.
-dg-ch15 packages the same statement as the `Prop` `Moise264Orientable` with producer
-`moise264Orientable`. This file exposes the ch5 name, proved from the dg-ch15 producer.
--/
-
 open Set Topology
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear

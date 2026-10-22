@@ -5,10 +5,10 @@ set_option autoImplicit false
 noncomputable section
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold I3 ∞ M]
@@ -42,4 +42,4 @@ theorem MetricComparisonOn.jet_succ_eq_derivWithin
     c.jet (b + 1) s x = derivWithin (fun a => c.jet b a x) times s :=
   ((c.hasDerivWithinAt_jet hs hx hdiff).derivWithin hunique).symm
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

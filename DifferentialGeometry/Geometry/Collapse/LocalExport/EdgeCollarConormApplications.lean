@@ -1,21 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeCollarConorm
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14
 
-/-!
-# The collar co-norm on the edge charts of the final family (EDP03 / EDP04 / EDP06)
-
-Lane C14-EDP6 (review 50 item B; blueprint 207B EDP03 B:6862–6865, B:6938–6946).
-
-* `EdgeFamily.collar_conorm_EDP6`: for the edge chart at an edge centre `j` (the ANCHOR, normalized
-  there: metric `ρ(j)⁻² g = R_j⁻² g`, scale `ρ/ρ(j)`, smoothing `F/ρ(j)`), on the chart's collar
-  band (`x ∈ B(j, 100Δ)` normalized, `|η_j(x)| ≤ 10Δ`, `Δ/10 ≤ t(x) ≤ 10Δ`, `t = F/ρ`): the ratio
-  `ρ(x)/ρ(j)` lies in `[99/100, 101/100]`, and at every `y ∈ B(x, 100ρ(x)/ρ(j))` every unit
-  `ξ ∈ ℝ²` has an `R_j⁻² g`-unit `W` with
-  `⟪DJ(y) W, ξ⟫ > (1 − (γc + βc))/(ρ(x)/ρ(j)) > 9/10`, `J = (η_j, F/ρ)` (the SAME pair).
-* `edp03_collar_conorm_C14` (consumer, on `LocalChartPacketsC14`): EDP03's ".9" on its collar
-  `|η_j| < 5Δ`, `3.9Δ < t < 4.1Δ`, at the point itself, and the surjectivity of `DJ(x)`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -23,7 +8,7 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology NNReal
 open DifferentialGeometry.Geometry.Riemannian
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -39,10 +24,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {β : ℕ → ℝ} {Δ σc μ b s b' s' ε γc βc : ℝ}
 
-/-- **The collar co-norm of an LC87 edge chart at the anchor scale** (review 50 B1–B3): anchor `j`,
-metric `ρ(j)⁻² g`, explicit ratio `ρ(x)/ρ(j) ∈ [99/100, 101/100]`, point set = the chart's collar
-band; at every `y ∈ B(x, 100ρ(x)/ρ(j))` the surjective co-norm of `DJ(y)` exceeds
-`(1 − (γc + βc))/(ρ(x)/ρ(j)) > 9/10`. -/
 theorem EdgeFamily.collar_conorm_EDP6
     (Fe : EdgeFamily X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc) (hγc : 0 < γc)
     (hγc1 : γc ≤ 1 / 100) (hβc1 : βc ≤ 1 / 100000) {j : X} (hj : j ∈ Fe.centres) :
@@ -86,10 +67,6 @@ theorem EdgeFamily.collar_conorm_EDP6
 
 variable {Λ : ℝ} {Δ σs : ℝ} {K : ℕ} {Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
 
-/-- **EDP03's collar co-norm on the final family** (consumer): at an edge centre `j` of
-`LocalChartPacketsC14` and a point `x` of EDP03's collar (`x ∈ B(j, 100Δ)` normalized,
-`|η_j(x)| < 5Δ`, `3.9Δ < t(x) < 4.1Δ`), `DJ(x)` is onto and every unit `ξ` has an `R_j⁻² g`-unit `W`
-with `⟪DJ(x) W, ξ⟫ > 9/10` (blueprint B:6862–6865). -/
 theorem edp03_collar_conorm_C14
     (L : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz) (hγc : 0 < γc) (hγc1 : γc ≤ 1 / 100) (hβc1 : βc ≤ 1 / 100000) (hΔ : 0 < Δ)

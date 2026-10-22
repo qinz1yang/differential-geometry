@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Curvature.Components.RicciTrace
-open DifferentialGeometry.Geometry.Curvature
 
+open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
@@ -88,7 +88,6 @@ theorem ricciFirstTraceAt_of_frame
   intro i j
   simpa [RicciTensorRealizesRm04FirstTraceInFrame, IsLocalFrameOn.toBasisAt_coe]
     using hRic x i j
-
 
 omit [DecidableEq Idx] in
 theorem ricciComp_eq_firstTrace_rm04_frame

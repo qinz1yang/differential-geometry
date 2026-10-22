@@ -7,7 +7,7 @@ import DifferentialGeometry.Analysis.Integration.Measure.VolumeDensityContinuity
 noncomputable section
 open Set Filter MeasureTheory
 open scoped Manifold ContDiff Topology NNReal
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open DifferentialGeometry.CheegerGromovCompactness CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure Entropy
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -62,4 +62,4 @@ theorem integrable_ancient_perelmanDensity
   rw [← hmass]
   exact ancient_reducedVolume_le_one F hF le_rfl p htau
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

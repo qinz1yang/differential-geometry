@@ -5,7 +5,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Filter
 open DifferentialGeometry.Geometry.Curvature
@@ -175,7 +175,6 @@ private theorem curvDerivNorm_on_window_of_two_le_finrank
     have hbound := hb.trans (div_le_self hnum hdenom)
     simpa only [K, R, ρ, hconst, sub_neg_eq_add, zero_add] using hbound
 
-
 theorem exists_eventually_curvDerivNorm_le_on_window_of_local_curvature_bound
     (X : PointedFlowSeq.{u, uE, uH} (I := I))
     (hD : X.D = ancientTimeInterval)
@@ -214,6 +213,6 @@ theorem exists_eventually_curvDerivNorm_le_on_window_of_local_curvature_bound
       ((X.term i).S.base.metric t) hE p x]
   · exact curvDerivNorm_on_window_of_two_le_finrank X hD hcomplete (by omega) hlocal hlower
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

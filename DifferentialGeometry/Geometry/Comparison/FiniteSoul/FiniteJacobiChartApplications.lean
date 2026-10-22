@@ -1,17 +1,5 @@
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteJacobiChart
 
-/-!
-# The finite Jacobi equation of a chart geodesic variation (consumer of `FiniteJacobiChart`)
-
-`hasDerivAt_jacobi_pairing_of_geodesic_family`: for a `C²` two-parameter family `(Y, V)` of chart
-geodesics in `h` for `C²` symmetric coercive coefficients `b` (`∂ₕY = V`, `∂ₕV = −Γ(Y)(V, V)`), and a
-field `W` parallel along `h ↦ Y(t₀, h)`, the variation field `J = ∂ₜY(t₀, ·)` satisfies
-`(b(J, W))' = b(D_h J, W)` and `(b(D_h J, W))' = −Rm04(J, V, V, W)`, where `D_h J = ∂ₜV + Γ(V, J)`.
-This is the per-chart identity used by the general-dimension transverse shift (lane CMS3-SHIFT, G3).
-
-`coefficientRm04_jacobi_matrix_symm`: the frame matrix `Rm04(e_k, u, u, e_i)` is symmetric.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -35,7 +23,6 @@ local instance bilinNormedGroup_CMS3SHIFTa : NormedAddCommGroup (E →L[ℝ] E �
 local instance bilinNormedSpace_CMS3SHIFTa : NormedSpace ℝ (E →L[ℝ] E →L[ℝ] ℝ) :=
   ContinuousLinearMap.toNormedSpace
 
-/-- **Jacobi pairing of a chart geodesic variation.** -/
 theorem hasDerivAt_jacobi_pairing_of_geodesic_family {b : E → E →L[ℝ] E →L[ℝ] ℝ}
     {Y V : ℝ × ℝ → E} {W : ℝ → E} {t₀ h₀ : ℝ}
     (hb : ContDiffAt ℝ 2 b (Y (t₀, h₀)))
@@ -63,7 +50,6 @@ theorem hasDerivAt_jacobi_pairing_of_geodesic_family {b : E → E →L[ℝ] E �
     (K := fun s => fderiv ℝ V (t₀, s) ((1 : ℝ), (0 : ℝ))) hb hsymm hco hgY.self_of_nhds
     hgV.self_of_nhds hJ hK hW
 
-/-- The frame matrix of the Jacobi operator is symmetric (consumer of the pair symmetry). -/
 theorem coefficientRm04_jacobi_matrix_symm {b : E → E →L[ℝ] E →L[ℝ] ℝ} {x : E}
     (hb : ContDiffAt ℝ 2 b x) (hsymm : ∀ᶠ y in 𝓝 x, ∀ u v : E, b y u v = b y v u)
     (hco : IsCoercive (b x)) {n : ℕ} (e : Fin n → E) (u : E) (i k : Fin n) :

@@ -2,20 +2,11 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SeedArithmet
 
 set_option autoImplicit false
 
-/-!
-# CX-SPINE G4：时间归一化到2时的真实种子尺度恒等式
-
-时间除以 c=t/2，标量乘以 c。原半种子窗变为 [2-r²/t,2]，其归一深度恒为 H/2；
-安全 κ测试半径 r/200 同时除以 √c，所以与新标量平方根的乘积仍为 √H/200。
-坏种子 r≤√t/(n+1) 使新曲率趋无穷，未假设原尺度 Hr⁻² 趋无穷。
--/
-
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 open Filter
 open scoped Topology
 
-/-- 半种子窗归一化后严格落在时间1之后，深度与种子归一曲率的乘积为 H/2。 -/
 theorem seed_half_window_time_normalization_CXSP {t r : ℝ}
     (hr : 0 < r) (htime : 2 * r ^ 2 < t) (H : ℝ) :
     1 < (t - r ^ 2 / 2) / (t / 2) ∧
@@ -32,7 +23,6 @@ theorem seed_half_window_time_normalization_CXSP {t r : ℝ}
   field_simp
   ring
 
-/-- r≤√t/N 在时间归一化后给新标量下界 H*N²/2。 -/
 theorem seed_time_scaled_curvature_lower_CXSP {H t r N : ℝ}
     (hH : 0 < H) (ht : 0 ≤ t) (hr : 0 < r) (hN : 0 < N)
     (hsmall : r ≤ Real.sqrt t / N) :
@@ -45,7 +35,6 @@ theorem seed_time_scaled_curvature_lower_CXSP {H t r N : ℝ}
   have h := mul_le_mul_of_nonneg_left hsq (half_pos hH).le
   nlinarith
 
-/-- 同一坏种子族的新曲率与新曲率乘终端时间都趋无穷，且逐项至少1。 -/
 theorem seed_time_scaled_curvature_family_CXSP {H : ℝ} (hH : 2 ≤ H)
     (t r : ℕ → ℝ) (ht : ∀ n, 0 ≤ t n) (hr : ∀ n, 0 < r n)
     (hsmall : ∀ n, r n ≤ Real.sqrt (t n) / ((n : ℝ) + 1)) :
@@ -74,7 +63,6 @@ theorem seed_time_scaled_curvature_family_CXSP {H : ℝ} (hH : 2 ≤ H)
   have h := mul_le_mul_of_nonneg_left hN (half_pos hH0).le
   nlinarith [hlinear n]
 
-/-- κ测试半径和新曲率同时重标度，归一测试尺度保持固定正值 √H/200。 -/
 theorem seed_time_normalized_kappa_scale_CXSP {H t r : ℝ}
     (hH : 0 < H) (ht : 0 < t) (hr : 0 < r) :
     (r / 200 / Real.sqrt (t / 2)) *
@@ -82,4 +70,4 @@ theorem seed_time_normalized_kappa_scale_CXSP {H t r : ℝ}
   rw [Real.sqrt_mul (half_pos ht).le, sqrt_seed_scale_CXSP hH hr]
   field_simp [(Real.sqrt_pos.mpr (half_pos ht)).ne', hr.ne']
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

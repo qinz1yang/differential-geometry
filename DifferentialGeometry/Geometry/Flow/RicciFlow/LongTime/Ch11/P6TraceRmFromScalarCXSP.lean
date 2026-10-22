@@ -5,29 +5,19 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Dist.EndpointC
 
 set_option autoImplicit false
 
-/-!
-# CX-SPINE：原 history 的 scalar/HI 界支付实际 trace 的完整 Rm 控制
-
-第一叶把 active-stage 闭窗界搬到每次实际 crossing
-的 incoming terminal face；第二叶用同一 history 的 Hamilton--Ivey 数据与 trace scalar
-界支付第一叶。不索取 Good、时间导数、regular-age 或 ratio 上界。
-birth/horizon 保留。
--/
-
 noncomputable section
 
 open Set DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.BackwardPointTrace
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.BackwardPointTrace
 
 universe u
 
 variable {H : ObservedHistory.{u}} {a t : Icc (0 : ℝ) H.horizon} {hat : a ≤ t}
   {x : (H.stageAt t).Carrier}
 
-/-- actual crossing 的 terminal Rm 与 post-birth Rm 相等，闭窗 active 界已足够。 -/
 theorem isRmBoundedBy_of_active_time_CXSP
     (B : BackwardPointTrace H (H.activeStage a) (H.activeStage t)
       (H.activeStage_mono hat) x) {K : ℝ}
@@ -73,7 +63,6 @@ theorem isRmBoundedBy_of_active_time_CXSP
   rw [hcross, H.event_output i]
   exact hpost
 
-/-- 同一原 history 的 HI 与 trace scalar 界给完整 Rm bound，含 terminal faces。 -/
 theorem isRmBoundedBy_of_scalar_and_HI_CXSP
     (B : BackwardPointTrace H (H.activeStage a) (H.activeStage t)
       (H.activeStage_mono hat) x)
@@ -101,6 +90,6 @@ theorem isRmBoundedBy_of_scalar_and_HI_CXSP
     ha₀ hv hQ hQv hc (hHI v _) (hscalar v hav hvt)
   exact (Real.sqrt_le_iff.mp hb).2
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.BackwardPointTrace
+end DifferentialGeometry.RicciFlow.Surgery.Topology.BackwardPointTrace
 
 end

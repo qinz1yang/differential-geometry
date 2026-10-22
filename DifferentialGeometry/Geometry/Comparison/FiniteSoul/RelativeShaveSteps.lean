@@ -1,26 +1,6 @@
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.RelativeShaveExit
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShaveGeneralSteps
 
-/-!
-# REL kernel, step (iv): the hinge upper support in the ambient metric (CMS3-REL, G1)
-
-Lane CMS3-REL, sub-lemma SL4 of `build-logs/resume/sheet-CMS3-REL.md`. Setting: a complete metric `g`
-of class `C^{r+1}` (`2 ≤ r`, `hnorm`) with `sec ≥ 0`, a closed totally convex `C`, relative interior
-`Z`, relative boundary `B`, and the relative orthogonal shift `hshiftZ` (the conclusion of A1-rel
-`exists_relative_orthogonal_shift_of_transverseShift` at every point of `Z`).
-
-* `infDist_relBoundaryOfOrder_step_of_shift`: at `x ∈ Z`, for a unit `u ∈ T_x Z` reaching `B` at time
-  `d(x, B)` and any unit `e ∈ T_x Z`, `d(exp_x (h e), B) ≤ d(x, B) - h g_x(u, e)` for small `h > 0`.
-  The proof is CMS3-SHAVE's `ShaveGeneralSteps.lean` with `∂C → B`, `int C → Z` and the tangency
-  bookkeeping: `w = n⁻¹ (e - c u) ∈ T_x Z` (a submodule); the nearest point `τ₀` of the foot segment to
-  `z = exp_x (h e)` lies in `Z`, `z ∈ Z` (relative ball), the segment `τ₀ → z` lies in `C` hence its
-  direction is tangent; the hinges (`dist_sq_le_hinge_finite`, `inner_eq_zero_of_isLocalMin_dist`) are
-  ambient.
-* `exists_upper_support_infDist_relBoundaryOfOrder_of_shift`: the linear upper support of
-  `t ↦ d(γ_p t, B)` at an interior parameter `s` with `γ_p s ∈ Z` (the velocity is tangent by relative
-  openness, SLICE (6)).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -41,7 +21,6 @@ attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddC
 
 variable {r : ℕ∞}
 
-/-- The initial direction of a radial arc from a point of `Z` to a point of `C` is tangent to `Z`. -/
 theorem mem_sliceTangent_of_expMap_mem
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -61,8 +40,6 @@ theorem mem_sliceTangent_of_expMap_mem
     (fun s => by rw [hD]; exact mem_univ _)
     (by filter_upwards [Ioo_mem_nhdsGT hd] with s hs using hZ s ⟨hs.1.le, hs.2⟩)
 
-/-- The velocity at an interior parameter of a geodesic arc of `C`, at a point of `Z`, is tangent to
-`Z` (relative openness). -/
 theorem snd_mem_sliceTangent_of_mem_maxSliceLocusOfOrder
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -94,7 +71,6 @@ theorem snd_mem_sliceTangent_of_mem_maxSliceLocusOfOrder
     rw [hUeq]; exact ⟨hτU, hτC⟩
   exact h.2
 
-/-- **The relative step, case `g_x(u, e) ≤ 0`.** -/
 theorem infDist_relBoundaryOfOrder_step_of_inner_nonpos [NeZero (Module.finrank ℝ E)]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -201,7 +177,6 @@ theorem infDist_relBoundaryOfOrder_step_of_inner_nonpos [NeZero (Module.finrank 
     refine hfinal.trans ((add_le_add hshiftb hdle).trans (le_of_eq ?_))
     ring
 
-/-- **The relative step, case `g_x(u, e) > 0`** (four hinges and one relative orthogonal shift). -/
 theorem infDist_relBoundaryOfOrder_step_of_inner_pos [NeZero (Module.finrank ℝ E)]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -264,7 +239,6 @@ theorem infDist_relBoundaryOfOrder_step_of_inner_pos [NeZero (Module.finrank ℝ
   have hhρ₁ : h < ρ₁ := lt_of_lt_of_le hhδ ((min_le_left _ _).trans (min_le_right _ _))
   have hhl : h < l / 4 := lt_of_lt_of_le hhδ (min_le_right _ _)
   have hxz : dist x (g.expMap (⟨x, h • e⟩ : TangentBundle I M)) = h := hrad e he h ⟨hh0.le, hhρ₁⟩
-  -- `z = exp_x (h e)` lies in `Z` (relative ball)
   have hzZ : g.expMap (⟨x, h • e⟩ : TangentBundle I M) ∈ Z := by
     have hheT : (h • e : E) ∈ sliceTangent I Z x := (sliceTangent I Z x).smul_mem h heT
     refine expMap_mem_maxSliceLocusOfOrder_of_lt_infDist g hr hnorm hCcl hconv hx hheT ?_
@@ -320,7 +294,7 @@ theorem infDist_relBoundaryOfOrder_step_of_inner_pos [NeZero (Module.finrank ℝ
     have ht₀h : t₀ = h := by rw [← hxt₀, ← hzeq]; exact hxz
     rw [hzeq, hψt₀, ht₀h]
     nlinarith
-  · -- the velocity of the segment at `t₀`
+  ·
     have hPproj : (g.geodesicFlow (⟨x, u⟩ : TangentBundle I M) t₀).proj = τ₀ :=
       (g.expMap_smul_eq_proj_geodesicFlow hr1 x u t₀ (by rw [hD]; exact mem_univ _)).symm
     obtain ⟨V, hVdef⟩ : ∃ V : E, V = (g.geodesicFlow (⟨x, u⟩ : TangentBundle I M) t₀).snd :=
@@ -348,7 +322,6 @@ theorem infDist_relBoundaryOfOrder_step_of_inner_pos [NeZero (Module.finrank ℝ
         (by positivity) ?_
       rw [hfwd, hflowx]
       exact maxSliceLocusOfOrder_subset (hsegZ _ ⟨by linarith, by linarith⟩)
-    -- the back leg to `x`
     have hback : g.expMap (⟨τ₀, t₀ • ((-1 : ℝ) • V)⟩ : TangentBundle I M) = x := by
       have hv : (t₀ • ((-1 : ℝ) • V) : E) = (-t₀) • V := by rw [smul_smul, mul_neg_one]
       calc g.expMap (⟨τ₀, t₀ • ((-1 : ℝ) • V)⟩ : TangentBundle I M)
@@ -360,7 +333,6 @@ theorem infDist_relBoundaryOfOrder_step_of_inner_pos [NeZero (Module.finrank ℝ
       rw [shaveInner_smul_left, shaveInner_smul_right, hVu]; norm_num
     have hminback : dist τ₀ (g.expMap (⟨τ₀, t₀ • ((-1 : ℝ) • V)⟩ : TangentBundle I M)) = t₀ := by
       rw [hback, dist_comm]; exact hxt₀
-    -- the segment from `τ₀` to `z`
     obtain ⟨W, hW, -, hWend⟩ := g.exists_unit_segment_expMap hr hnorm τ₀ z
     have hτ₀z : dist τ₀ z = rr := by rw [hrrdef, dist_comm]
     have hWend' : g.expMap (⟨τ₀, rr • W⟩ : TangentBundle I M) = z := by
@@ -381,7 +353,6 @@ theorem infDist_relBoundaryOfOrder_step_of_inner_pos [NeZero (Module.finrank ℝ
       exact h5
     have hperp : g.inner τ₀ W V = 0 :=
       inner_eq_zero_of_isLocalMin_dist g hr hnorm hsec hVu hW hrrpos hminW hloc
-    -- hinge at `τ₀`: Pythagoras
     have hinge2 : dist x z ^ 2 ≤ t₀ ^ 2 + rr ^ 2 - 2 * t₀ * rr * g.inner τ₀ ((-1 : ℝ) • V) W := by
       have h4 := dist_sq_le_hinge_finite g hr hnorm hsec τ₀ ht₀pos hrrpos hnegV hW hminback hminW
       rwa [hback, hWend'] at h4
@@ -389,12 +360,10 @@ theorem infDist_relBoundaryOfOrder_step_of_inner_pos [NeZero (Module.finrank ℝ
       rw [shaveInner_smul_left, shaveInner_symm g τ₀ V W, hperp, mul_zero]
     rw [hVW, hxz] at hinge2
     have hpyth : h ^ 2 ≤ t₀ ^ 2 + rr ^ 2 := by linarith
-    -- hinge at `x`
     have hinge1 : dist τ₀ z ^ 2 ≤ t₀ ^ 2 + h ^ 2 - 2 * t₀ * h * c :=
       dist_sq_le_hinge_finite g hr hnorm hsec x ht₀pos hh0 hu he hxt₀ hxz
     rw [hτ₀z] at hinge1
     have ht₀ge : h * c ≤ t₀ := shave_hinge_foot_aux ht₀pos hinge1 hpyth
-    -- the relative orthogonal shift at `τ₀`
     have hfoot₀ : g.expMap (⟨τ₀, infDist τ₀ B • V⟩ : TangentBundle I M) ∈ B := by
       rw [hψt₀, hfwd (l - t₀), show t₀ + (l - t₀) = l by ring]
       exact hfoot
@@ -404,8 +373,6 @@ theorem infDist_relBoundaryOfOrder_step_of_inner_pos [NeZero (Module.finrank ℝ
     rw [hWend', hψt₀] at hsh
     linarith
 
-/-- **The relative step (SL4)**: the exact linear upper support of `d(·, B)` at `x ∈ Z` along any unit
-`e ∈ T_x Z`, with slope `-g_x(u, e)` for a unit tangent direction `u` to a nearest point of `B`. -/
 theorem infDist_relBoundaryOfOrder_step_of_shift [NeZero (Module.finrank ℝ E)]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -435,8 +402,6 @@ theorem infDist_relBoundaryOfOrder_step_of_shift [NeZero (Module.finrank ℝ E)]
   · exact infDist_relBoundaryOfOrder_step_of_inner_pos g hr hnorm hsec hCcl hconv hshiftZ hx hu
       hfoot he heT hc
 
-/-- **Linear upper support of `d(γ_p ·, B)`** at an interior parameter `s` with `γ_p s ∈ Z` (any
-dimension, from the relative orthogonal shift). -/
 theorem exists_upper_support_infDist_relBoundaryOfOrder_of_shift [NeZero (Module.finrank ℝ E)]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)

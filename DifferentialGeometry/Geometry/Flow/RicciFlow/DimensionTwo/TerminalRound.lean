@@ -9,7 +9,7 @@ open DifferentialGeometry.Analysis.Parabolic DifferentialGeometry.Geometry.Curva
 open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Integral.DivergenceTheorem
 open scoped Manifold ContDiff
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -77,9 +77,9 @@ theorem surface_scalar_eq_profile_of_terminal_constant
   intro t ht x
   exact sub_eq_zero.mp (hz t ht x)
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -130,4 +130,4 @@ theorem surface_metric_eq_scale_of_terminal_scalar_constant
   simp only [sub_self,mul_zero,add_zero,div_one] at heq
   exact (div_eq_iff (hden t ht.2).ne').mp heq |>.trans (mul_comm _ _)
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

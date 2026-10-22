@@ -29,7 +29,7 @@ end FiniteCutCapTrace
 
 end DifferentialGeometry.Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -92,13 +92,13 @@ theorem hasPoincareStandardDiscarded_of_componentwiseStandardFactor
 
 end RetainedCoreObservationTower
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery
+namespace DifferentialGeometry.RicciFlow.Surgery
 
 universe u
 
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 namespace FiniteSurgeryHistory
 
@@ -120,4 +120,4 @@ theorem poincareControlled_of_componentwiseStandardFactor (H : FiniteSurgeryHist
 
 end FiniteSurgeryHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery
+end DifferentialGeometry.RicciFlow.Surgery

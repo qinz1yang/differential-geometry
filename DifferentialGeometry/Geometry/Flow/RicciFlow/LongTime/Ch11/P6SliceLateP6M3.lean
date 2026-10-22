@@ -1,21 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SliceDichotomyCondP6M3
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.SliceDichotomyLate_P6L3
 
-/-!
-# 窗口切片二分的 late-records 序列层：CWP 分支换 P6LATE（O-CH11-P6ANCH3 G3，后缀 `_P6M3`）
-
-P6ANCH2 HANDOVER 第 3 项：G3 `hsliceR`（P6M2）/ G1 `hsliceRC`（P6M3）的 K 层数据换成 **P6LATE 主形
-`false_of_selection_eventSlab_late_P6LT` 的 late 形**（binder 名逐字：`T₀ recordsK hcanK recordsF hδF hacc
-hrad hord hscaleK hpinchK0 hslabK (Q n) ha₀ hHI hT₀`；`hqR` 取 `max (n+1) (Q n) ≤ R n`），单切片换
-`slice_dichotomy_late_P6L3`（CWP 分支 = `exists_capWindow_embedding_standard_close_late_P6LL`）。
-* **`hsliceR_late_core_P6M3`**：任意 filter `l ≤ atTop` 上的核心形（`hdist` / near-trace `hUV` 都在 `l` 上
-  给），一次证明两用；`qcan := max (n+1) (Q n)`（slab 导数阈值单调）、`δbound := 1/(n+1)`、
-  `T₀ ≤ v − Bw/R` ⇐ `hT₀ (Bw − σ₁)`、`R σ → ∞` ⇐ `hwin`（不再要 `hRt`）；
-* `hsliceRC_late_of_slice_data_P6M3`：条件形（`l := map φ atTop`；结论 = G1 `hsliceRC` 逐字）；
-* `hsliceR_late_of_slice_data_P6M3`：全局形（`l := atTop`；结论 = P6M2 `hsliceR` 逐字；U 侧用全局
-  near-trace `hUVG`，比 P6M2 `hUV` 弱）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -23,17 +8,15 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
-/-- **late 切片二分核心形（任意 filter，`_P6M3`）**：P6LT late K 层数据 + `a₀` ⇒ 对每个 `l ≤ atTop`，
-`l` 上的 `hdist`（余量 `L/4`，深度 `−σ₁`）+ near-trace U 侧 ⇒ `l` 上的开 slab 切片二分。 -/
 theorem ObservedHistory.hsliceR_late_core_P6M3
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {η₃ Lc : ℝ}
@@ -309,7 +292,6 @@ theorem ObservedHistory.hsliceR_late_core_P6M3
   rw [← add_div]
   exact div_le_div_of_nonneg_right (by linarith only [e9]) hsq.le
 
-/-- **条件形 late `hsliceRC`（`_P6M3`）**：核心形取 `l := map φ atTop`；结论 = G1 `hsliceRC` 逐字。 -/
 theorem ObservedHistory.hsliceRC_late_of_slice_data_P6M3
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {η₃ Lc : ℝ}
@@ -462,8 +444,6 @@ theorem ObservedHistory.hsliceRC_late_of_slice_data_P6M3
   rw [sub_eq_add_neg, ← neg_div]
   linarith
 
-/-- **全局形 late `hsliceR`（`_P6M3`）**：核心形取 `l := atTop`；结论 = P6M2 `hsliceR` 逐字（供
-`hbcad_of_slice_dichotomy_open_P6L2`）。 -/
 theorem ObservedHistory.hsliceR_late_of_slice_data_P6M3
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {η₃ Lc : ℝ}
@@ -608,4 +588,4 @@ theorem ObservedHistory.hsliceR_late_of_slice_data_P6M3
   rw [neg_div, sub_neg_eq_add]
   exact hv
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -2,11 +2,6 @@ import DifferentialGeometry.Geometry.Operator.Product
 import DifferentialGeometry.Geometry.Metric.Euclidean
 import DifferentialGeometry.Geometry.Connection.LeviCivita.Christoffel.Euclidean
 
-/-!
-Physical continuous linear coordinates on the Euclidean factor have zero Hessian for
-its actual product Riemannian metric, independently of the second factor's geometry.
--/
-
 set_option autoImplicit false
 
 noncomputable section

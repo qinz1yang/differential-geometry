@@ -4,42 +4,11 @@ import DifferentialGeometry.Topology.Ehresmann.Interval
 import DifferentialGeometry.Topology.Morse.NormalForm.Manifold
 import DifferentialGeometry.Topology.Morse.Rearrangement.NegDual
 
-/-!
-# One-saddle slabs and planar pieces
-
-Packet RG03b. Tier 1, no critical point: `circleIccAnnulus` identifies `S¹ × [0, 1]` with the
-K06b annulus `planarSet 2` by `(t, s) ↦ (1/2 + 5 s / 2) t`, so the inner circle (collar `1`) is
-`s = 0` and the outer one (collar `0`) is `s = 1`. Let `M` be compact with smooth boundary and `g`
-a function on it without critical points whose boundary lies in `g ⁻¹' {a, b}`. The trivialization
-`exists_boundary_interval_trivialization` together with a parametrisation of the level `a` by the
-circle gives `exists_annulus_diffeomorph_of_regularSlab`: the slab is the annulus, `g` is affine
-in the radius, collar `1` lies on level `a` and collar `0` on level `b`. For a connected slab
-the circle parametrisation follows from `CircleClassification` (a compact connected
-boundaryless one-manifold is a circle), a named Prop that records this missing
-classification. For a function `f` on a boundaryless surface with regular values `a < b`, the
-set `slabSet f a b = {(f - a) (f - b) ≤ 0} = f ⁻¹' Icc a b` is a surface with boundary
-(`slabAtlas`, the regular sublevel atlas) whose boundary is `f ⁻¹' {a, b}`; for it,
-`exists_annulus_of_surfaceSlab` is tier 1.
-
-Tier 2: `exists_saddleChart_two` is the Morse lemma at an index-one critical point of a surface,
-`f (Φ y) = f p + (y₁² - y₀²) / 2` on a ball.
-
-Tier 3, conditional: `OneSaddleSlabUniqueness` is a named Prop. It asserts the following for any
-two compact connected slabs between regular levels, each containing a single critical point
-(nondegenerate, of index one) and each with a disconnected lower level: they are diffeomorphic by
-a map sending the lower level to the lower level and the upper level to the upper level. Apply it
-with the model `pantsHeight` of `SaddleSlab.lean`, whose lower level is the pair of hole circles
-and whose slab is `planarSet 3` up to the identity (`pantsSlabDiffeomorph`). This gives
-`exists_planarBase_of_saddleSlab`: the slab is `pantsPlanarBase`, with collars `1, 2` on level `a`
-and collar `0` on level `b`. `exists_planarBase_of_saddleSlab_upper` is the reverse incidence
-(two upper circles), obtained through `-f`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 open Set Metric Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Geometry.Boundary
 open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
 open DifferentialGeometry.Topology.Morse DifferentialGeometry.Topology.Morse.CellAttachment
@@ -47,7 +16,7 @@ open scoped Manifold ContDiff Topology
 
 universe w uE uH uM uN uN'
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 def annulusRadius (s : ℝ) : ℝ := 1 / 2 + 5 / 2 * s
 
@@ -163,7 +132,6 @@ theorem annulusLevel_collar_one (t : Circle) :
   norm_num at hn
   rw [hn]
   norm_num
-
 
 def CircleClassification : Prop :=
   ∀ (E : Type uE) (H : Type uH) (F : Type uM) [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -594,4 +562,4 @@ theorem exists_saddleChart_two {H M : Type*} [TopologicalSpace H] [TopologicalSp
   simp [morseNormalForm, negIdx, posIdx]
   ring
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

@@ -2,11 +2,6 @@ import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryFlowJacobiDerivat
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPhaseJacobiLinearFrame
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPoleFlowFamily
 
-/-!
-The actual pole-family velocity derivative has zero initial value and identity covariant jet.
-The same linear derivative yields smooth Jacobi directions on every existing pole-ray time.
--/
-
 set_option autoImplicit false
 
 noncomputable section

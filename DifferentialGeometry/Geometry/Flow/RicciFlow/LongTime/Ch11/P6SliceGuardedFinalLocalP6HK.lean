@@ -1,17 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SliceGuardedLocalP6HK
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SliceDichotomyFinalLocalP6SD
 
-/-!
-# 切片二分 final 支局部孪生（单切片层）的 U 侧 guard 版（A1 续 HARNACK N4-d，后缀 `_P6HK`）
-
-SLICEDICH G4a F1 / F3（`slice_scalar_bound_of_not_capWindowPoint_window_local_both_P6SD` /
-`slice_dichotomy_late_Cg_window_local_both_P6SD`）逐字，event 与 final 两合取项的 U 侧梯度 / κ / D2 加 c⋆ guard
-（同 N4-a）；kernel 换 `hWBlocStarG_of_shortSLT_guarded_P6HK`；κ 的 extendHorizon 形逐个 `T` 在
-`U ∩ {guard(T, ·)}` 上调 `tested_noncollapse_eventPrefix_P6M` /
-  `tested_noncollapse_final_P6M`。PROVED，无 binder。
-生成器 `build-logs/scratch/O-CH11-HARNACK/gen2/g3a.py`。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -19,16 +8,15 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- **F1 guard 版（`_P6HK`，PROVED）**：F1 逐字 + U 侧 c⋆ guard（event / final 两项）。 -/
 theorem RetainedCoreHistory.slice_scalar_bound_of_not_capWindowPoint_window_local_bothG_P6HK
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) (κ C1 C2 : ℝ) (hκ : 0 < κ) (Ctime Cgrad : ℝ≥0)
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) (A : ℝ) (hA : 0 < A)
@@ -252,7 +240,6 @@ theorem RetainedCoreHistory.slice_scalar_bound_of_not_capWindowPoint_window_loca
       (K.prefixAt_time_last _)
     exact hncT T hT hTs hTt le_rfl z ⟨hz, hg⟩
 
-/-- **F3 guard 版（`_P6HK`，PROVED）**：F3 逐字 + U 侧 c⋆ guard（event / final 两项）。 -/
 theorem RetainedCoreHistory.slice_dichotomy_late_Cg_window_local_bothG_P6HK
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) (κ C1 C2 : ℝ) (hκ : 0 < κ) (Ctime Cgrad : ℝ≥0) (Cg : ℝ)
     (hCg : 0 < Cg) {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {η₃ Lc : ℝ}
@@ -593,4 +580,4 @@ theorem RetainedCoreHistory.slice_dichotomy_late_Cg_window_local_bothG_P6HK
         (hacc.trans (min_le_right _ _)) recordsF δb hdelta hδ qcan a₀ hq0 hHI hlow hbirth
         hfin _ rfl hslab v hv1 hv2 hder w hcw
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

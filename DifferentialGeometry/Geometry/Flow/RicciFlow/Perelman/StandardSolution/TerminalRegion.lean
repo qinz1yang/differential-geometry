@@ -7,7 +7,7 @@ open Set Function TopologicalSpace Filter DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Metric
 open scoped Manifold ContDiff Topology ENNReal
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
@@ -69,4 +69,4 @@ theorem isTerminalLimitMetric_const (g : SmoothRiemannianMetric I M) (a s : ℝ)
   intro K _ j
   simpa only [metricDerivENormSupOn_self] using
     (tendsto_const_nhds : Tendsto (fun _ : ℝ => (0 : ℝ≥0∞)) (𝓝[<] s) (𝓝 0))
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

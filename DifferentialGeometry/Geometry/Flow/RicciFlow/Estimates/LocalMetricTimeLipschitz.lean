@@ -9,7 +9,7 @@ open Set TopologicalSpace
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 universe u
 
@@ -71,4 +71,4 @@ theorem exists_metricDerivNorm_time_lipschitz_of_curvature_bound_on_open
   have h := hG (fun t => (g t).restrictOpen U) hSU hjets σ hσ σ' hσ' ⟨x, hx⟩ a ha
   rwa [metricDerivNorm_restrictOpen] at h
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

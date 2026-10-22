@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching.Quotient.Evolution
 import DifferentialGeometry.Tensor.RSTensor.Algebra.Product
-open DifferentialGeometry.PDE.RicciFlow
+
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 
@@ -8,7 +9,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open scoped Manifold ContDiff BigOperators
 open DifferentialGeometry.Tensor0SBundle
@@ -1029,4 +1030,4 @@ theorem pinch_quotient_evolution_of_tensor_sections
     (hinv t x) (hmc t) (hRicNabla t) (hdu t) (hricNorm t)
     (hnormDiff t x) (hscalarDiff t x) (hgradScalarSq t x)
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

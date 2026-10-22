@@ -91,7 +91,6 @@ private theorem chain_limit_inner_upper_of_approximation
   exact pullback_metric_inner_upper (chainComp Ψ j (φ k - j)) U (hU (φ k - j))
     hUK (g j) (g (j + (φ k - j))) D.forward x v
 
-
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem exists_pointed_convergence_within_radius_and_radial_bound
@@ -332,7 +331,6 @@ theorem exists_pointed_convergence_within_radius_and_radial_bound
       (fun x => by
         simpa only [chain_pullback_zero] using hN n hn 0 0 le_rfl x)
     with_unfolding_all exact hb
-
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in

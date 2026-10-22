@@ -1,13 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleCornerDiskPlaneG6C
 
-/-!
-# Consumer of the edge-disk plane (lane O-G6C, G2i)
-
-`BoundaryGaf02ChainE.surjective_zeroDefFn_height_of_disk_G6C`: at a rim point `p ∈ X₂ ∩ {T = 4Δ}`
-whose WHOLE edge disk lies in the zero face `k`, `(d defFn_k, dT)` is onto `ℝ²` (corner
-independence for zero faces, from `rank d(f₂, T) = 2`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -15,8 +7,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -45,7 +37,6 @@ namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-/-- **Zero-face corner independence from the whole edge disk.** -/
 theorem surjective_zeroDefFn_height_of_disk_G6C {Bs : BoundaryGaf02BasesV2 C.toChain}
     (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) (Z : BoundaryActualZeroDomains_BIFc C.toChain Bs)
     (k : S.ZeroIdx_BAUGC) {p : W.Carrier} (hp : p ∈ Bs.source 1)

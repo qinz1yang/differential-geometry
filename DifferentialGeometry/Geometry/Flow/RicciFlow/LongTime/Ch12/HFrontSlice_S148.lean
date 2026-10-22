@@ -1,33 +1,22 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HDist_S108
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HTSAssembly_S113
 
-/-!
-# CH12-S148: slice adapter for `hFront` (`hFront_of_collar_S95` + `rfcB_S108`)
-
-`hFront_S148 Hp hRFCa` is the `hFront` binder of `hTS_S113` / `hFEcore_S138` / `hFE_S138` (S95 text on the records of
-the slice history, `Dc := Dcap - 1`), with RFC-b discharged by `rfcB_S108` (collar distance `hdist` built in) and
-RFC-a the single remaining input, a ch11 record clause (`[FROZEN] CH12-S105 RFC-a`, slice-quantified; see
-`[FROZEN] CH12-S148 hFront`).  The record premises of RFC-b (`hlink`, `hacc`, `hDc`, `hD`) are all inside the binder:
-`hlink` is a hypothesis of the binder, `hacc` from `εFr := 3/4`, `hDc` from `transitionEnd + 3 < Dcap`, `hD` from
-`32 (Dcap + 1) + 2 ≤ modelRadius`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+  DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
   DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
 open scoped Manifold ContDiff ENNReal NNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ}
 
-theorem hFront_S148 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
+theorem hFront_S148 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (hRFCa : ∀ (s : RegularSlice F.observation) (pp : CutoffParameters),
       pp.delta = Hp.parameters.delta → pp.neckRadius = Hp.parameters.neckRadius →
       pp.fixed = Hp.parameters.fixed → pp.recenterConstant = Hp.parameters.recenterConstant →
@@ -66,4 +55,4 @@ theorem hFront_S148 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
     (hRFCa s pp h1 h2 h3 h4 hD hacc hord j (records j hj) (hlink j hj))
     (fun b cc hcc => rfcB_S108 (records j hj) b (hlink j hj b) hacc (by linarith) hD cc hcc)
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

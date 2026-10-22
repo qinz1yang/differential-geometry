@@ -5,9 +5,9 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.In
 set_option autoImplicit false
 noncomputable section
 open Set Manifold DifferentialGeometry
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.RicciFlow
 open scoped Manifold ContDiff Topology ENNReal
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 def lifetimeInterval (T : ℝ≥0∞) (hT : 0 < T) : RealTimeInterval :=
   if htop : T = ⊤ then RealTimeInterval.closedInfinite 0
@@ -110,4 +110,4 @@ theorem initial_metric_derivative_lifetime (T : ℝ≥0∞) (hT : 0 < T)
       ⟨ht.1, (ENNReal.ofReal_le_ofReal ht.2.le).trans_lt hbT⟩
   exact initial_metric_derivative hb (S.timeRestrict (RealTimeInterval.closedOpen 0 b hb))
     (isSolutionOn_timeRestrict hS hcar hreg) x v w
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

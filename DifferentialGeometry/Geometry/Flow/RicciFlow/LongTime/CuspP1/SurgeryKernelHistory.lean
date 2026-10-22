@@ -3,17 +3,13 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.StageTranspo
 
 set_option autoImplicit false
 
-/-!
-# CP1-D2 (G4): surgery times in the history, stage versus slice, and the global kernel statement
--/
-
 noncomputable section
-open Set Manifold DifferentialGeometry DifferentialGeometry.Topology GC.Topology
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology GC.Surgery GC.LongTime
+open Set Manifold DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.RicciFlow.Surgery DifferentialGeometry.RicciFlow.LongTime
 open DifferentialGeometry.Geometry.Hyperbolic
 open scoped Manifold ContDiff
 
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u v
 
@@ -23,7 +19,6 @@ variable (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : 
   {X : Type v} [TopologicalSpace X] [PreconnectedSpace X]
   (q : C(X, H.backwardSurvivorDomain first last hle)) (x : X)
 
-/-- one surgery event: the kernel of the survivor map is unchanged from stage `i` to `i+1` -/
 theorem kernel_survivor_step_CPD2 (i : Fin H.eventCount) (hf : first ≤ i.castSucc)
     (hl : i.succ ≤ last) :
     (FundamentalGroup.map ((survivorCM H first last hle i.castSucc hf
@@ -34,7 +29,6 @@ theorem kernel_survivor_step_CPD2 (i : Fin H.eventCount) (hf : first ≤ i.castS
   intro y
   exact H.backwardSurvivorMap_crossing first last hle i hf hl (q y)
 
-/-- the kernel of the survivor map is the same at all stages of `[first, last]` -/
 theorem kernel_survivor_indep_CPD2 (j j' : Fin (H.eventCount + 1)) (hj : first ≤ j) (hjl : j ≤ last)
     (hj' : first ≤ j') (hjl' : j' ≤ last) :
     (FundamentalGroup.map ((survivorCM H first last hle j hj hjl).comp q) x).ker =
@@ -70,7 +64,6 @@ end Survivor
 
 section StageSlice
 
-/-- identification of carriers along an equality of stages -/
 def carrierHomeo_CPD2 {A B : OrientedThreeStage.{u}} (h : A = B) : A.Carrier ≃ₜ B.Carrier := by
   subst h
   exact Homeomorph.refl _
@@ -86,8 +79,6 @@ theorem carrierHomeo_eq_of_heq_CPD2 {A B : OrientedThreeStage.{u}} (h : A = B) (
 
 variable {P : OrientedThreeStage.{u}} {g : P.Metric}
 
-/-- (gap 1 of CP1-D) The stage active at time `t` in the `n`-th history is the actual slice
-`postStage t` of the observation tower. -/
 theorem observe_stage_last_eq_CPD2 (T : ObservationTower P g) (n : ℕ) (b : ℝ) (hb : 0 ≤ b)
     (hbn : b ≤ (n : ℝ)) :
     (T.observe b hb).stage (Fin.last (T.observe b hb).eventCount) =
@@ -113,19 +104,16 @@ end StageSlice
 
 section Patch
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {H : FiniteVolumeHyperbolicModel.{u}} {T₀ : ℝ} {α : ℝ → ℝ}
   {domain : ℝ → TopologicalSpace.Opens H.Carrier}
   {f : (t : ℝ) → T₀ ≤ t → H.Carrier → (postStage F.observation t).Carrier}
   {t₀ : ℝ} {x₀ : H.Carrier} {X : Type v} [TopologicalSpace X]
 
-/-- the time `τ ∈ (a, b)` as a point of the horizon interval of the patch history -/
 def patchTime_CPD2 (p : PersistentModelPatch F H T₀ α domain f t₀ x₀) {τ : ℝ}
     (hτ : τ ∈ Ioo p.a p.b) : Icc (0 : ℝ) (F.tower.history p.n).horizon :=
   ⟨τ, p.a_nonneg.trans hτ.1.le, hτ.2.le.trans p.horizon⟩
 
-/-- On the patch window, the actual map into the slice `postStage τ` is the survivor map of the
-active stage composed with the patch family and the stage/slice identification. -/
 theorem patch_map_eq_CPD2 (p : PersistentModelPatch F H T₀ α domain f t₀ x₀)
     (ι : C(X, H.Carrier)) (hι : ∀ y, ι y ∈ p.neighborhood)
     (m : ∀ t : ℝ, T₀ ≤ t → C(X, (postStage F.observation t).Carrier))
@@ -151,8 +139,6 @@ theorem patch_map_eq_CPD2 (p : PersistentModelPatch F H T₀ α domain f t₀ x�
   rw [patchTorusMap_apply p ι hι hτ y]
   exact p.agrees (patchTime_CPD2 p hτ) hτ hT (ι y) (hι y)
 
-/-- IMS01 on a patch window, with surgery times allowed: the kernel of `π₁ X → π₁ (M_t)`
-induced by the actual cores `f t` is independent of `t ∈ (a, b)` (`t ≥ T₀`). -/
 theorem patch_kernel_const_across_events_CPD2 [PreconnectedSpace X]
     (p : PersistentModelPatch F H T₀ α domain f t₀ x₀)
     (ι : C(X, H.Carrier)) (hι : ∀ y, ι y ∈ p.neighborhood)
@@ -180,9 +166,6 @@ theorem patch_kernel_const_across_events_CPD2 [PreconnectedSpace X]
     (p.stages (patchTime_CPD2 p hs) hs).2 (p.stages (patchTime_CPD2 p ht) ht).1
     (p.stages (patchTime_CPD2 p ht) ht).2
 
-/-- IMS01 on the whole half-line `[T₀, ∞)`: smooth segments (patch windows) and the finitely many
-surgery times inside them.  The explicit hypothesis `hpatch` asks for a patch around every time
-whose neighbourhood contains the compact image of the marked space `ι`. -/
 theorem kernel_const_Ici_CPD2 [PreconnectedSpace X] (ι : C(X, H.Carrier))
     (m : ∀ t : ℝ, T₀ ≤ t → C(X, (postStage F.observation t).Carrier))
     (hm : ∀ t (hT : T₀ ≤ t) y, m t hT y = f t hT (ι y))
@@ -204,4 +187,4 @@ theorem kernel_const_Ici_CPD2 [PreconnectedSpace X] (ι : C(X, H.Carrier))
 
 end Patch
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

@@ -1,24 +1,6 @@
 import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
 import DifferentialGeometry.Geometry.Comparison.Volume.RicciScaleMultiplicity
 
-/-!
-# Consumer of the induced metric: the Ricci-scale cover on an actual manifold
-
-`exists_finite_scale_cover_of_ricci_bound` (`Geometry/Comparison/Volume/RicciScaleMultiplicity.lean`)
-is stated for a manifold that already carries a `MetricSpace` structure together with
-`RiemannianBundle`, `IsRiemannianManifold` and `IsContinuousRiemannianBundle` instances and the
-compatibility `IsMetricNorm g`. Here its whole instance block is discharged on a compact connected
-boundaryless manifold with its given topology and an arbitrary smooth Riemannian metric `g`, using
-only `inducedMetricSpace g` and the bundle `⟨g.toRiemannianMetric⟩`.
-
-* `exists_finite_scale_cover_of_ricci_bound_induced`: the cover, with the Lipschitz and Ricci
-  hypotheses phrased through `riemannianEDistOf g` / `riemannianBallOf g`, conclusion in the
-  metric balls of `inducedMetricSpace g`.
-* `exists_finite_scale_cover_of_ricci_bound_riemannianBallOf`: the same with every ball a `g`-ball,
-  so that no metric structure appears in the statement.
-* `exists_finite_uniform_cover_of_ricci_bound`: the constant-scale special case.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -38,8 +20,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-/-- `exists_finite_scale_cover_of_ricci_bound` on a compact connected boundaryless manifold with an
-arbitrary smooth metric `g`, for the metric induced by `g`. -/
 theorem exists_finite_scale_cover_of_ricci_bound_induced
     (g : SmoothRiemannianMetric I M) (S : Set M) {ρ : M → ℝ} {Λ : ℝ≥0} {Δ C q : ℝ}
     (hρ : ∀ p p' : M, |ρ p - ρ p'| ≤ Λ * (riemannianEDistOf (I := I) g p p').toReal)
@@ -70,8 +50,6 @@ theorem exists_finite_scale_cover_of_ricci_bound_induced
   exact exists_finite_scale_cover_of_ricci_bound g hEnorm S hLip hρpos hΔ hC hq hselection
     hoverlap hRic'
 
-/-- The cover of `exists_finite_scale_cover_of_ricci_bound_induced` with every ball a `g`-ball:
-no metric structure occurs in the statement. -/
 theorem exists_finite_scale_cover_of_ricci_bound_riemannianBallOf
     (g : SmoothRiemannianMetric I M) (S : Set M) {ρ : M → ℝ} {Λ : ℝ≥0} {Δ C q : ℝ}
     (hρ : ∀ p p' : M, |ρ p - ρ p'| ≤ Λ * (riemannianEDistOf (I := I) g p p').toReal)
@@ -92,9 +70,6 @@ theorem exists_finite_scale_cover_of_ricci_bound_riemannianBallOf
   simp only [inducedMetricSpace_ball g] at h
   exact h
 
-/-- Constant scale: on a compact connected boundaryless manifold with `Ric ≥ -(n-1) q² / R²`,
-finitely many `g`-balls of radius `Δ R` centred in `S` cover `S` up to doubling, their thirds are
-disjoint, and every point lies in at most the model-volume ratio of the balls of radius `C R`. -/
 theorem exists_finite_uniform_cover_of_ricci_bound
     (g : SmoothRiemannianMetric I M) (S : Set M) {R Δ C q : ℝ} (hR : 0 < R)
     (hΔ : 0 < Δ) (hC : 0 ≤ C) (hq : 0 ≤ q)

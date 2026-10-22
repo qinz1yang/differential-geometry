@@ -4,35 +4,24 @@ import DifferentialGeometry.Geometry.Curvature.Bounds.RiemannTensorOperator
 
 set_option autoImplicit false
 
-/-! # CH12-O81 G3 (part B): universal single-time curvature window and volume upper bound.
-
-* `hLow1_single_O81`: `sec ≥ -1` on `B(φ y, 1)` with the UNIVERSAL radius `c₀ = 1`
-  (`cusp_sectional_pinching_of_small_metric_derivatives`: `ε ≤ 1/4000`, `|Rm_h| ≤ 1`, `sec_h = -1/4`
-  ⇒ `sec ≥ -1/2`), replacing the model-dependent constant of `hLow_single_O81`.
-* `ball_subset_image_single_O81`, `image_volume_upper_single_O81`, `ballVolume_upper_single_O81`:
-  single-time copies of `bufferedMap_ball_subset_image / image_volume_le / ballVolume_le_O27`.
-* `thick_core_single_O81`: the real curvature radius `r ∈ [1, √8]` at `φ y` with
-  `(2/3) vol_H B(y, 1/2) ≤ vol B(φ y, r) ≤ 2 vol_H B(y, 4)`. -/
-
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology Set Filter
-open Manifold GC.LongTime DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry.RicciFlow.Surgery.Topology Set Filter
+open Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff ENNReal Topology
 universe u
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 section Single
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {Hm : FiniteVolumeHyperbolicModel.{u}} {s δ : ℝ} {U : TopologicalSpace.Opens Hm.Carrier}
   {φ : Hm.Carrier → (postStage F.observation s).Carrier}
 
-/-- Universal single-time `hLow` (`c₀ = 1`). -/
 theorem hLow1_single_O81 (hs : 0 < s) (hsm : ContMDiffOn (𝓡 3) (𝓡 3) ∞ φ U)
     (hf : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ (fun x : U => φ x) ∧
       Function.Injective (fun x : U => φ x))
@@ -202,7 +191,7 @@ theorem image_volume_upper_single_O81 (hs : 0 < s) (hsm : ContMDiffOn (𝓡 3) (
     have hδ' : (1 + δ) ≤ 5 / 4 := by linarith
     calc _ ≤ (1 + δ) * Hm.metric.inner x.val v v := hup
       _ ≤ _ := mul_le_mul_of_nonneg_right hδ' hnn
-  have hle := DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.riemannianVolumeMeasure_le_on
+  have hle := DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.riemannianVolumeMeasure_le_on
     (Hm.metric.restrictOpen U) gp hSclosed.measurableSet (by norm_num : (0 : ℝ) < 5 / 4) hcomp
   rw [hS2] at hle
   refine hle.trans (mul_le_mul' ?_ le_rfl)
@@ -250,7 +239,6 @@ theorem ballVolume_upper_single_O81 (hs : 0 < s) (hsm : ContMDiffOn (𝓡 3) (�
     _ ≤ _ := hvol
     _ ≤ _ := mul_le_mul' le_rfl (MeasureTheory.measure_mono hclosed)
 
-/-- Real curvature radius `r ∈ [1, √8]` at `φ y` and the two-sided volume window. -/
 theorem thick_core_single_O81 (hs : 0 < s) (hsm : ContMDiffOn (𝓡 3) (𝓡 3) ∞ φ U)
     (hf : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ (fun x : U => φ x) ∧
       Function.Injective (fun x : U => φ x))
@@ -282,4 +270,4 @@ theorem thick_core_single_O81 (hs : 0 < s) (hsm : ContMDiffOn (𝓡 3) (𝓡 3) 
 
 end Single
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

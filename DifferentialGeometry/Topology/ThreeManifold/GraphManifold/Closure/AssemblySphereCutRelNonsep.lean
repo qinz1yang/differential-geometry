@@ -1,38 +1,17 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySphereCutRelSeamCutApplications
 
-/-!
-# Chapter-14 assembly, relative COMPARE G6′ NONSEP: the non-separating assembly
-
-Lane ASM-L2e3, group G6′ (frozen statement: ASM-L2e `Targets.lean`, theorem G6, plus the
-disjointness of the two closed unit tubes, which the placement adapter `exists_nonseparatingPlacement`
-supplies). With one capped component, the double drill of that component (a connected Raw carrier
-embedded off both open unit tubes, with its two radial ports), the placed plug piece of G4 and the
-fold of G1 give a raw presentation of `W`: the generic tube cut
-(`SphereCutCapped.exists_rawGraphPresentation_of_tubeCut`) with `k = 2` tubes, `m = 1` drilled
-carrier over the trivial partition, both tubes owned by it (a two-piece `RegularCutData`).
-
-Deviations from the frozen G6 text (decided by main, 2026-10-04): the added hypothesis `hφd`
-(disjoint closed unit tubes; without it the two tubes may share their open unit tube, a degenerate
-configuration the assembly A3 never produces); the unused hypotheses `[ConnectedSpace W.Carrier]`
-and `hν1 : ν ≤ 1` are dropped. The frozen G6 text itself is not needed for A3 (superseded by G6′).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-/-- **G6′.** The non-separating assembly: the double drill of the one capped component (a connected
-Raw carrier embedded off both open unit tubes, with its two radial ports), the placed plug piece of
-G4 and the fold of G1 give a raw presentation of `W` (a two-piece `RegularCutData`), once the two
-closed unit tubes are disjoint. -/
 theorem exists_rawGraphPresentation_of_nonseparatingPlacement_of_disjoint (W : CompactCarrier.{u})
     {S : SphereSeam W} {n : ℕ} {E : BoundaryTori W n}
     (X : SphereCutCapped W S E)
@@ -95,4 +74,4 @@ theorem exists_rawGraphPresentation_of_nonseparatingPlacement_of_disjoint (W : C
     (fun _ => η) (fun _ => hη) (fun _ => hηb) (fun _ => by rw [hηr, compl_eq_univ_sdiff])
     (fun _ => 0) Γ hΓs hΓ (fun _ => hLb.subset) P hPR Pc e hν lift hls hl hPb.subset hPi hPr hcap'
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

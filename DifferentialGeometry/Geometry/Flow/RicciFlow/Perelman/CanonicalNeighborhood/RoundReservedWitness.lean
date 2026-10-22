@@ -1,17 +1,18 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ReservedCanonical
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.RoundImageVolume
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowedRoundCanonical
+
 set_option autoImplicit false
 noncomputable section
 open Set MeasureTheory
 open scoped Manifold ContDiff ENNReal
-namespace GC.GeneralFlow
+namespace DifferentialGeometry.RicciFlow.Surgery
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
@@ -71,4 +72,4 @@ theorem exists_roundWindow_ball_bound {ε κ : ℝ}
   obtain ⟨V⟩ := hprod W hδ hS hreg hround
   exact hball V r hr hcurv
 
-end GC.GeneralFlow
+end DifferentialGeometry.RicciFlow.Surgery

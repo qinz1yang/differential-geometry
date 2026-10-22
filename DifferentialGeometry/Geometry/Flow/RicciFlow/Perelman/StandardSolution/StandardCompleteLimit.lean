@@ -15,11 +15,11 @@ set_option autoImplicit false
 noncomputable section
 open Set Filter Manifold
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
@@ -171,7 +171,7 @@ theorem exists_standard_complete_terminal_limit_of_bounded_scalar_on_balls
   exact standard_complete_pointed_limit_scalar_bounded S time point htau htime
     P.limit P.subseq P.maps P.convergence.metrics hcanonical P.limit_complete hconnected
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 end
 
 set_option autoImplicit false
@@ -180,7 +180,7 @@ open Set Filter Manifold
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
@@ -283,5 +283,5 @@ theorem StandardSolution.not_exists_complete_bounded_terminal_limit
     hext S.val (by simpa only [ENNReal.ofReal_one] using S.lifetime_eq_one) hcurv
   exact (not_lt_of_ge (S.property Q hSQ).1) hstrict
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 end

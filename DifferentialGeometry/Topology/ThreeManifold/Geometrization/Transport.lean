@@ -2,9 +2,9 @@ import DifferentialGeometry.Topology.ThreeManifold.TorusCut.Decomposition
 
 set_option autoImplicit false
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Topology GC.Topology
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology
 open scoped Manifold ContDiff
-namespace GC.Endpoint
+namespace DifferentialGeometry.Topology.ThreeManifold
 universe u
 
 theorem SmoothAssembly.Incompressible.toPiece
@@ -42,4 +42,4 @@ def GeometricDecomposition.transport
   right_owned := D.right_owned
   geometry := D.geometry
 
-end GC.Endpoint
+end DifferentialGeometry.Topology.ThreeManifold

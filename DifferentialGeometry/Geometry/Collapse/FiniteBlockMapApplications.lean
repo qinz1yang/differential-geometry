@@ -1,14 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.FiniteBlockMap
 import DifferentialGeometry.Geometry.Collapse.BlockMapDerivative
 
-/-!
-# Consumers of FC01–FC04
-
-The scale block `(0, ρ)` together with an `E'` block whose cutoff vanishes identically: FC01 makes
-the map smooth for a smooth scale, FC02 bounds its derivative by `√2 Λ`, FC04 reads off the exact
-scale. A single block with a full marker recovers its coordinate from image distance (FC03).
--/
-
 set_option autoImplicit false
 
 open Set
@@ -18,7 +10,6 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- The scale block and an empty `E'` block. -/
 noncomputable def scaleBlockMap (ρ : E → ℝ) : E → BlockSpace (fun _ : Fin 2 => ℝ) :=
   blockMap (fun _ => ρ) (fun i _ => if i = 0 then 1 else 0) (fun _ _ => 0)
 

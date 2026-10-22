@@ -2,20 +2,13 @@ import DifferentialGeometry.Topology.Diffeomorph.Flow
 import Mathlib.Geometry.Manifold.PartitionOfUnity
 import Mathlib.Topology.MetricSpace.Thickening
 
-/-!
-# Pushing a parabolic lens below its straight side
-
-A compactly supported vertical flow on `ℝ × ℝ` that moves the parabola `u = 1 - v ^ 2` strictly
-below the line `u = 0`, supported in a prescribed neighbourhood of the lens it bounds.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 open Set
 open scoped Manifold ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 private theorem isCompact_lens :
     IsCompact {z : ℝ × ℝ | 0 ≤ z.1 ∧ z.1 ≤ 1 - z.2 ^ 2} := by
@@ -129,4 +122,4 @@ theorem exists_lens_push {W : Set (ℝ × ℝ)} (hW : IsOpen W)
     have hτ := sq_nonneg τ
     linarith
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

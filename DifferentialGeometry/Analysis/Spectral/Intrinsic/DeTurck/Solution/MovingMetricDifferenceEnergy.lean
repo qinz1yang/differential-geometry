@@ -18,7 +18,8 @@ import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetr
 import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricDeriv
 import DifferentialGeometry.Geometry.Metric.QuadraticBounds.FiniteArrayNorm
 import DifferentialGeometry.Geometry.Metric.QuadraticBounds.TimeSlab
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.Analysis.Spectral
+
+open DifferentialGeometry.RicciFlow DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator

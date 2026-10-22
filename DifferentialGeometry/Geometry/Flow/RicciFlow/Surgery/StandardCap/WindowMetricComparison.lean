@@ -7,9 +7,9 @@ open Set Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.Tensor0SBundle
 
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff
-namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.StandardCap
 
 theorem exists_uniform_window_flow_inner_bounds_of_local_curvature (K : ℝ) :
     ∃ τ : ℝ, 0 < τ ∧
@@ -81,4 +81,4 @@ theorem exists_uniform_window_flow_inner_bounds_of_local_curvature (K : ℝ) :
       _ ≤ 4*metric.inner x.val v v :=
         mul_le_mul_of_nonneg_right (by norm_num : (3:ℝ) ≤ 4) hn
 
-end DifferentialGeometry.PDE.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.StandardCap

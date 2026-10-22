@@ -8,7 +8,7 @@ open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -65,4 +65,4 @@ theorem exists_local_product_of_curvatureOperatorImage_rank_eq_one_at_later_time
     L.exists_local_product_of_rank_eq_one (S.family.metric t) hLrank hLparallel x
   exact ⟨X x, hLfiber x ▸ hmem x hx, hunit x hx, hproduct⟩
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

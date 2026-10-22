@@ -179,7 +179,6 @@ theorem abs_metricRm04_sub_le_of_small_metric_derivatives
     _ ≤ eps * (360 * P + N RG) * N z := by gcongr; linarith
     _ = _ := by dsimp only [P, N, RG]; ring
 
-
 theorem metricRm04_difference_norm_le_of_metricDerivNorm_le
     (g h : SmoothRiemannianMetric I M) (x : M) {delta : ℝ}
     (hdelta : delta ≤ 1 / 2)

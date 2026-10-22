@@ -6,7 +6,6 @@ open Set Topology
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
-
 theorem IsAnnulusOn.ends_isCompact {M : Type*} [TopologicalSpace M] {A A₀ A₁ : Set M}
     (hA : IsAnnulusOn A A₀ A₁) : IsCompact A₀ ∧ IsCompact A₁ := by
   obtain ⟨φ, rfl, rfl⟩ := hA
@@ -32,7 +31,6 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {Sp Tp : Section34EdgeIndex 𝒦 𝒦' → Set M₂} {cnt : Section34EdgeIndex 𝒦 𝒦' → ℕ}
   {Pg : Section34EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
   {G : Section34VertexIndex 𝒦 𝒦' → M₁ → M₂}
-
 
 theorem exists_section34_contact_support
     (hprep : Section34VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁

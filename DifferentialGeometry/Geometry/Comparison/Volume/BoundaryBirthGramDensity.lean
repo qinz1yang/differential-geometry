@@ -7,11 +7,6 @@ import DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality.Var
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorMetric
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
 
-/-!
-Actual original chart metric and angular tangent transport identify birth Gram matrices and density.
-The theorem retains arbitrary genuine birth geometry, allowing the same global phase seeds.
--/
-
 set_option autoImplicit false
 
 noncomputable section

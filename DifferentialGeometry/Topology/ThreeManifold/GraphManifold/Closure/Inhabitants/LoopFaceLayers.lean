@@ -1,16 +1,11 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopBaseLayers
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopBaseLayers
 
-/-!
-The SAME two WHOLE native faces and both original handle ends supply the actual face and rim layers.
-The entire genuine rimBox has the original vertex, handle and circle-region sign partitions.
--/
 set_option autoImplicit false
 noncomputable section
 open Set Function Metric Manifold DifferentialGeometry DifferentialGeometry.Topology
-open GC.GraphManifold GC.Endpoint
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff Topology
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open FC39P0
 
 private def loopFaceLayerIndex : Fin standardLoopBallHandleCycle.len :=
@@ -151,4 +146,4 @@ theorem loopProtectionLayer : ProtectionLayer (NoCuts.carrier standardThreeSpher
   sphereSeam_region_disjoint := fun c => c.elim0
   sphereSeam_handle_disjoint := fun c => c.elim0
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

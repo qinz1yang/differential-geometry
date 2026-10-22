@@ -1,19 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HbdLateP6HB2
 
-/-!
-# hbd 的 (S) 支 rev3：冻结槽 `hfoot` 收窄为 selected-family eventual 形 `hfootE`（O-CH11-SFPFIX2，`_P6HB3`）
-
-HFOOT G0（`state-O-CH11-HFOOT.md`）：冻结槽 `hfoot` 对任意 `nn cc i σ y` 量化，结论含 `Q_pos : 0 < R⁺(q)`，
-一般 `F` 上不可填（surgery 不碰远离 neck 的非正曲率区）。lead 18:5x 裁定：`hfoot` 收窄为 **`hfootE`**
-（与 `hcenE` 同模式：`hcenE` 的全部序列前提 + 显式 `i k` ⇒ `∀ᶠ k`，对实际 crossing 对给 footprint 数据；文本
-`build-logs/scratch/O-CH11-HFOOT/hfootE.txt` 逐字，所抄前提用 `^ (2 : ℕ)` 拼写，elaborated term 与 `^ 2` 相同）。
-* **`stage_localizedBad_trans_P6HB3`**（G1，PROVED 相对 binder）：下层取当点 `hfootK`；证明 = rev2 下层。
-* **`hbd_stage_late_P6HB3`**（G2，PROVISIONAL）：结论 = `hstage` 槽逐字；
-  binder `hcapWL htrans hcenE hfootE hrerunE8`，除 `hfootE` 外与 `hbd_stage_late_P6HB2` 逐字相同。
-* **`hfootE_of_hfoot_P6HB3`**（G5 桥，PROVED）：旧 `hfoot` ⇒ `hfootE`（rev3 不强于 rev2）。
-陈述由 build-logs/scratch/O-CH11-SFPFIX2/gen_late3.py 从 `P6HbdLateP6HB2.lean` 源文本生成（逐字抽取 + 定点替换）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -21,11 +7,11 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -35,10 +21,6 @@ namespace GeometricCutoffRecord
 
 variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {pp : CutoffParameters}
 
-/-- **(S) 的局部化（单 history，transfer 版，当点 `hfootK`）**：rev3 的下层。陈述同
-`stage_localizedBad_trans_P6HB2`，只把 footprint binder 写成**当点**形 `hfootK`（对本 history 的实际 crossing 对
-`(p', q)`，`HEq y q`，给 `Nonempty (BufferedFootprintData_P6ST2 …)`），并按 rev3 binder 次序放在 `htrans hcenK`
-之后；高层 `hbd_stage_late_P6HB3` 由 `hfootE` 的 `∀ᶠ k` 分量逐 `k` 供给。证明 = rev2 下层（无新数学）。 -/
 theorem stage_localizedBad_trans_P6HB3 (Rc : GeometricCutoffRecord H i pp)
     {ε C1 C2 C1f C2f m η₁ C1₁ C2₁ : ℝ} {kk : ℕ} {Ctime : ℝ≥0}
     (hcapW : ∀ (b : (H.event i).RetainedBoundaryIndex) (x : ThreeBall),
@@ -92,15 +74,8 @@ end GeometricCutoffRecord
 
 namespace ObservedHistory
 
-/-- **(S) 支（`hstage` 槽），rev3：`hfoot` → `hfootE`**：结论 = `hstage` 槽逐字（同 `hbd_stage_late_P6HB2`）；
-binder `hcapWL htrans hcenE hfootE hrerunE8`（五个），`hcapWL htrans hcenE hrerunE8` 与 rev2 逐字相同。
-**`hfootE`**（lead 18:5x 裁定，`build-logs/scratch/O-CH11-HFOOT/hfootE.txt` 逐字）= `hcenE` 的全部序列前提 +
-显式 stage 指标 `i k`（`σ k = time (i k).succ`）⇒ `∀ᶠ k`，对实际 crossing 对 `(p', q)`（`HEq (y k) q`）给
-`Nonempty (BufferedFootprintData_P6ST2 p' q ε C1f C2f m kk)`。证明照 rev2：`hfootE` 的 `∀ᶠ k` 与 `hcapWL`、
-`hcenE` 同进 `filter_upwards`，尾部 `N` 由 `rerun_data_of_localized_ev_P6HB` 吸收；逐 `k` 交下层
-`stage_localizedBad_trans_P6HB3`（当点 `hfootK`）。 -/
 theorem hbd_stage_late_P6HB3 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     {C1f C2f m η₁ C1₁ C2₁ : ℝ} {kk : ℕ} {Ctime₁ : ℝ≥0}
     (hcapWL : ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
       let Kh : ℕ → ObservedHistory.{u} := fun k =>
@@ -128,7 +103,7 @@ theorem hbd_stage_late_P6HB3 {P : OrientedThreeStage.{u}} {g : P.Metric}
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
@@ -176,7 +151,7 @@ theorem hbd_stage_late_P6HB3 {P : OrientedThreeStage.{u}} {g : P.Metric}
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
@@ -215,7 +190,7 @@ theorem hbd_stage_late_P6HB3 {P : OrientedThreeStage.{u}} {g : P.Metric}
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
@@ -250,7 +225,7 @@ theorem hbd_stage_late_P6HB3 {P : OrientedThreeStage.{u}} {g : P.Metric}
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
@@ -337,11 +312,8 @@ theorem hbd_stage_late_P6HB3 {P : OrientedThreeStage.{u}} {g : P.Metric}
     hgood' hwin2 hwin3 hroom' hradii'
     (fun k => ⟨i (φ k), (hlt k).1, (hlt k).2.trans_eq (hi (φ k))⟩) hR'r
 
-/-- **桥（G5，PROVED）**：旧冻结槽 `hfoot`（对任意 `nn cc i σ y` 量化）⇒ 新槽 `hfootE`（selected family 上
-`∀ᶠ k`）。逐 `k` 实例化旧槽（`σ k = time (i k).succ`、`hsel k`），`∀ᶠ k` 由 `Eventually.of_forall`；即旧 binder 是
-`hfootE` 的较强充分条件，rev3 不比 rev2 强（consumer 见审计）。 -/
 theorem hfootE_of_hfoot_P6HB3 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     {C1f C2f m : ℝ} {kk : ℕ}
     (hfoot : ∀ (nn : ℕ) (cc : ℝ) (hcc : 0 < cc),
       let H : ObservedHistory.{u} := ((F.tower.history nn).rescale_P6N cc hcc).toHistory
@@ -357,7 +329,7 @@ theorem hfootE_of_hfoot_P6HB3 {P : OrientedThreeStage.{u}} {g : P.Metric}
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
@@ -394,4 +366,4 @@ theorem hfootE_of_hfoot_P6HB3 {P : OrientedThreeStage.{u}} {g : P.Metric}
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

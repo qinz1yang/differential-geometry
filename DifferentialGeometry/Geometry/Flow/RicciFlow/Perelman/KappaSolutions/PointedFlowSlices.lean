@@ -28,16 +28,13 @@ def atTime (Phi : PointedCGHMaps (I := I) X (L.atTime (I := I) 0) phi) (t : ℝ)
     (Phi : PointedCGHMaps (I := I) X (L.atTime (I := I) 0) phi) (t : ℝ) (k : ℕ) :
     (Phi.atTime (L := L) t).partialDiffeomorph k = Phi.partialDiffeomorph k := rfl
 
-
 @[simp] theorem atTime_source
     (Phi : PointedCGHMaps (I := I) X (L.atTime (I := I) 0) phi) (t : ℝ) (k : ℕ) :
     (Phi.atTime (L := L) t).source k = Phi.source k := rfl
 
-
 @[simp] theorem atTime_target
     (Phi : PointedCGHMaps (I := I) X (L.atTime (I := I) 0) phi) (t : ℝ) (k : ℕ) :
     (Phi.atTime (L := L) t).target k = Phi.target k := rfl
-
 
 @[simp] theorem atTime_map
     (Phi : PointedCGHMaps (I := I) X (L.atTime (I := I) 0) phi) (t : ℝ) (k : ℕ) :

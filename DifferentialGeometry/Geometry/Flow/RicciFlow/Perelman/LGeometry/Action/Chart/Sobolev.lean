@@ -9,7 +9,7 @@ noncomputable section
 open Bundle Filter Function MeasureTheory Set
 open scoped Manifold ContDiff Interval Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Geometry.Curvature
@@ -123,7 +123,7 @@ theorem exists_timeH1_extChartAt_of_intervalIntegrable_lRegularizedLagrangian
     hchart (continuousOn_const.sub ((continuousOn_const.add continuousOn_id).pow 2))
     (fun r hr ↦ hreg _ (hmaps hr)) hInt
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end
 
@@ -132,7 +132,7 @@ noncomputable section
 open Bundle Filter Function MeasureTheory Set
 open scoped Manifold ContDiff Interval Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Geometry.Curvature
@@ -239,4 +239,4 @@ theorem exists_timeH1_extChartAt_of_absolutelyContinuousOnInterval
     (continuousOn_const.sub ((continuousOn_const.add continuousOn_id).pow 2))
     (fun r hr ↦ hreg _ (hmaps hr)) hInt
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

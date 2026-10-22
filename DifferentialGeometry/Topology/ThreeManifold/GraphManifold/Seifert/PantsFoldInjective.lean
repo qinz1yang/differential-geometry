@@ -1,24 +1,12 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsFoldLocal
 
-/-!
-# Image and injectivity of the K16f fold outside the core disc
-
-Packet K16f, tier 2. `foldMap` maps the closed ideal triangle `triangleSet` into the closed upper
-half `pantsPlus` of the open pants (`foldMap_mem_pantsPlus`) and its interior into the open
-upper half (`foldMap_im_pos`). On `foldOuter`, the triangle minus the open disc of radius
-`12/125` about `foldCenter`, it is injective (`foldMap_injOn`): the four branches have images
-separated by the moduli `‖u ∓ 3/2‖` and `‖u‖` (`foldOuter_cases`; for `cornerInf` this uses
-`middle_box_inside`, in `cornerInf_bounds`), and each branch formula is injective
-(`cornerZero_injOn`, `bridgeTwo_injOn`, `cornerInf_injOn`; `cornerHalf` by the mirror).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open scoped ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 theorem conj_three_halves : (starRingEnd ℂ) (3 / 2 : ℂ) = 3 / 2 := by
   rw [show (3 / 2 : ℂ) = ((3 / 2 : ℝ) : ℂ) by push_cast; ring, Complex.conj_ofReal]
@@ -437,4 +425,4 @@ theorem foldMap_injOn : Set.InjOn foldMap foldOuter := by
   · exact cornerInf_injOn ⟨hy, hz.1.2.1, hz.1.2.2.1⟩ ⟨hy', hz'.1.2.1, hz'.1.2.2.1⟩
       (d1.symm.trans d1')
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

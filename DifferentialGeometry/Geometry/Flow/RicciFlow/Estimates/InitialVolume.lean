@@ -10,7 +10,7 @@ open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -80,4 +80,4 @@ theorem exists_uniform_initial_ball_volume_lower_bound
     linarith
   exact (mul_le_mul_of_nonneg_right (ENNReal.ofReal_le_ofReal hκ) (by positivity)).trans hvol
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

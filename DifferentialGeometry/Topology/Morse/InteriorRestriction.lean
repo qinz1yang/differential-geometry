@@ -11,14 +11,12 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H M : Type} [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace H M]
   (I : ModelWithCorners ℝ E H)
 
-
 theorem isCriticalPointAt_openRestriction {U : TopologicalSpace.Opens M} {f : M → ℝ}
     (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (x : U) (hx : I.IsInteriorPoint (x : M)) :
     IsCriticalPointAt I (fun y : U => f y) x ↔ IsCriticalPointAt I f (x : M) := by
   change (show E →L[ℝ] ℝ from mfderiv I 𝓘(ℝ, ℝ) (fun y : U => f y) x) = 0 ↔
     (show E →L[ℝ] ℝ from mfderiv I 𝓘(ℝ, ℝ) f (x : M)) = 0
   erw [DifferentialGeometry.Manifold.mfderiv_openRestriction I hf x hx]
-
 
 theorem chartHessianAt_openRestriction (U : TopologicalSpace.Opens M) (f : M → ℝ) (x : U) :
     chartHessianAt (fun y => f (((extChartAt I x).symm y : U) : M)) (extChartAt I x x) =
@@ -34,7 +32,6 @@ theorem chartHessianAt_openRestriction (U : TopologicalSpace.Opens M) (f : M →
   rw [← h]
   rfl
 
-
 theorem isNondegenerateCriticalPointAt_openRestriction
     {U : TopologicalSpace.Opens M} {f : M → ℝ}
     (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (x : U) (hx : I.IsInteriorPoint (x : M)) :
@@ -45,7 +42,6 @@ theorem isNondegenerateCriticalPointAt_openRestriction
 
 variable [IsManifold I ∞ M] [BoundarylessManifold I M]
 
-
 theorem isCriticalPointAt_interiorAtlas {f : M → ℝ}
     (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (x : M) :
     let _ := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := M)
@@ -55,13 +51,11 @@ theorem isCriticalPointAt_interiorAtlas {f : M → ℝ}
     (show E →L[ℝ] ℝ from mfderiv I 𝓘(ℝ, ℝ) f x) = 0
   erw [DifferentialGeometry.Manifold.mfderiv_interiorAtlas I hf x]
 
-
 theorem chartHessianAt_interiorAtlas (f : M → ℝ) (x : M) :
     let _ := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := M)
     chartHessianAt (fun y => f ((extChartAt 𝓘(ℝ, E) x).symm y))
       (extChartAt 𝓘(ℝ, E) x x) =
       chartHessianAt (fun y => f ((extChartAt I x).symm y)) (extChartAt I x x) := rfl
-
 
 theorem isNondegenerateCriticalPointAt_interiorAtlas {f : M → ℝ}
     (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (x : M) :

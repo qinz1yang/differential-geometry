@@ -11,10 +11,10 @@ open DifferentialGeometry DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Topology.ThreeManifold.Surgery
 open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Manifold
-open DifferentialGeometry.PDE.RicciFlow.StandardCap
+open DifferentialGeometry.RicciFlow.StandardCap
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -172,4 +172,4 @@ theorem exists_uniform_metricCutCapEvent_curvature_preserving :
       G.terminalRegularOpen L.metric R hRet c hc x₀ (fun _ => m + 6)
       d₀ hOriginal hrec d hmap hside w hw L₀ hL₀ hin x
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

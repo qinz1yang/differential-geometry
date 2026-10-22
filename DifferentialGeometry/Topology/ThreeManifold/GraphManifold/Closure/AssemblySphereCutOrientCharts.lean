@@ -3,52 +3,30 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Assembl
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Piece
 import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Collar
 
-/-!
-# Chapter-14 assembly, L2 COMPARE A6-b, part 2: shell ball charts of the closed component models
-
-Lane ASM-L2d. For the cut-and-capped data `X` of a sphere seam and a component decomposition `DQ`
-of the capped carrier whose components have empty boundary:
-
-* `SphereCutCapped.shellChart`, `shellBase`, `shellSlope`: a choice of the A6-a shell ball chart
-  (`RelativeSphereCapping.exists_shellBallChart`) of each cut sphere `j : Fin 2`, with its facts;
-* `cap_mem_spherePiece`, `shellChart_image_subset`: the cap and the shell chart of the cut sphere
-  `j` lie in the component `spherePiece` of `j`;
-* `componentModel`: the closed oriented model (B0) of a component;
-* `componentBallChart`: the shell chart, restricted to the component of `0` of its source and
-  corestricted to its component, as a ball chart of the closed model (`componentBallChart_val`:
-  same values on the closed ball of radius `2`);
-* `mem_chart_image_ball_iff`, `mem_chart_image_closedBall_iff`, `boundaryMap_val`,
-  `radialMap_val`: for any ball chart `β` of the closed model with the values of the shell chart
-  precomposed with a linear isometry, its punctured part, its interior, its boundary sphere and its
-  radial collar, read in the capped carrier.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-/-- The closed oriented model (B0) of a component with empty boundary. -/
 abbrev componentModel (Q : CompactCarrier.{u}) (DQ : Q.Components)
-    (hQ : ∀ i, (GC.Topology.componentCarrier Q DQ i).model.boundary
-      (GC.Topology.componentCarrier Q DQ i).Carrier = ∅) (p : Fin DQ.count) :
+    (hQ : ∀ i, (DifferentialGeometry.Topology.componentCarrier Q DQ i).model.boundary
+      (DifferentialGeometry.Topology.componentCarrier Q DQ i).Carrier = ∅) (p : Fin DQ.count) :
     ConnectedClosedOrientedManifold.{u} 3 :=
-  @boundaryEmptyClosedModel (GC.Topology.componentCarrier Q DQ p) (hQ p) (DQ.connected p)
+  @boundaryEmptyClosedModel (DifferentialGeometry.Topology.componentCarrier Q DQ p) (hQ p) (DQ.connected p)
 
 namespace SphereCutCapped
 
 variable {W : CompactCarrier.{u}} {S : SphereSeam W} {n : ℕ} {E : BoundaryTori W n}
   (X : SphereCutCapped W S E)
 
-/-- A6-a for the cut sphere `j`. -/
 theorem exists_shell (j : Fin 2) :
     ∃ (c : PartialDiffeomorph (𝓡 3) X.Q.model (EuclideanSpace ℝ (Fin 3)) X.Q.Carrier ∞)
       (s₀ μ : ℝ) (hs₀ : 0 < s₀) (hμ : 0 < μ), s₀ + μ < 1 ∧
@@ -56,22 +34,19 @@ theorem exists_shell (j : Fin 2) :
       (∀ (z : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) (r : ℝ) (hr : 1 ≤ r), r ≤ 2 →
         c (r • (z : EuclideanSpace ℝ (Fin 3))) =
           X.capping.core (X.B.sphere (Fin.cast X.h2.symm j) (ULift.up z,
-            halfPoint (s₀ + μ * (r - 1))
+            halfSpacePoint (s₀ + μ * (r - 1))
               (add_nonneg hs₀.le (mul_nonneg hμ.le (sub_nonneg.mpr hr)))))) ∧
       c '' Metric.ball 0 1 =
         range (X.capping.cap (Fin.cast X.h2.symm j)) ∪
           X.capping.core '' (X.B.sphere (Fin.cast X.h2.symm j) '' {p | p.2.val 0 < s₀}) :=
   RelativeSphereCapping.exists_shellBallChart X.capping (Fin.cast X.h2.symm j)
 
-/-- The chosen shell ball chart (A6-a) of the cut sphere `j`. -/
 def shellChart (j : Fin 2) :
     PartialDiffeomorph (𝓡 3) X.Q.model (EuclideanSpace ℝ (Fin 3)) X.Q.Carrier ∞ :=
   (X.exists_shell j).choose
 
-/-- The base height of the shell of the chosen shell chart. -/
 def shellBase (j : Fin 2) : ℝ := (X.exists_shell j).choose_spec.choose
 
-/-- The height slope of the shell of the chosen shell chart. -/
 def shellSlope (j : Fin 2) : ℝ := (X.exists_shell j).choose_spec.choose_spec.choose
 
 theorem shellBase_pos (j : Fin 2) : 0 < X.shellBase j :=
@@ -96,7 +71,6 @@ theorem shellChart_image_ball (j : Fin 2) :
         X.capping.core '' (X.B.sphere (Fin.cast X.h2.symm j) '' {p | p.2.val 0 < X.shellBase j}) :=
   (X.exists_shell j).choose_spec.choose_spec.choose_spec.choose_spec.choose_spec.2.2.2.2
 
-/-- The shell of the chosen chart is the cut collar at heights `s₀ + μ (r - 1)`. -/
 theorem shellChart_smul (j : Fin 2) (z : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)
     {r : ℝ} (hr : 1 ≤ r) (hr2 : r ≤ 2) :
     X.shellChart j (r • (z : EuclideanSpace ℝ (Fin 3))) =
@@ -113,7 +87,6 @@ theorem shellChart_smul (j : Fin 2) (z : Metric.sphere (0 : EuclideanSpace ℝ (
 
 variable (DQ : X.Q.Components)
 
-/-- The cap of the cut sphere `i` lies in its component. -/
 theorem cap_mem_spherePiece (i : Fin X.B.sphereCount) (y : ClosedCell 3) :
     X.capping.cap i y ∈ DQ.piece (X.spherePiece DQ i) := by
   have := closureSphere_connectedSpace.{u}
@@ -127,8 +100,6 @@ theorem cap_mem_spherePiece (i : Fin X.B.sphereCount) (y : ClosedCell 3) :
   exact hconn.isPreconnected.subset_isClopen (isClopen_componentsPiece DQ _)
     ⟨_, ⟨_, rfl⟩, h₀⟩ ⟨y, rfl⟩
 
-/-- The shell chart of the cut sphere `j`, on the closed ball of radius `2`, lies in the component
-of `j`. -/
 theorem shellChart_image_subset (j : Fin 2) :
     X.shellChart j '' Metric.closedBall 0 2 ⊆
       DQ.piece (X.spherePiece DQ (Fin.cast X.h2.symm j)) := by
@@ -146,7 +117,6 @@ theorem shellChart_image_subset (j : Fin 2) :
   · rw [hxe]
     exact X.cap_mem_spherePiece DQ _ y
 
-/-- The component of `0` in the source of the shell chart. -/
 def shellCore (j : Fin 2) : Set (EuclideanSpace ℝ (Fin 3)) :=
   connectedComponentIn (X.shellChart j).source 0
 
@@ -171,7 +141,6 @@ theorem shellChart_image_shellCore_subset (j : Fin 2) :
     ⟨X.shellChart j 0, ⟨0, X.closedBall_subset_shellCore j h0, rfl⟩,
       X.shellChart_image_subset DQ j ⟨0, h0, rfl⟩⟩
 
-/-- The shell chart restricted to the component of `0` of its source. -/
 def shellChartCore (j : Fin 2) :
     PartialDiffeomorph (𝓡 3) X.Q.model (EuclideanSpace ℝ (Fin 3)) X.Q.Carrier ∞ :=
   DifferentialGeometry.Topology.PartialDiffeomorph.restrict (X.shellChart j) (X.shellCore j)
@@ -191,14 +160,11 @@ theorem shellChartCore_target_subset (j : Fin 2) :
   rw [X.shellChartCore_source] at h
   exact h
 
-
-/-- The shell chart restricted to the component of `0` of its source, corestricted to the
-component of the cut sphere `j`. -/
 def componentShellChart (j : Fin 2) :
     PartialDiffeomorph (𝓡 3)
-      (GC.Topology.componentCarrier X.Q DQ (X.spherePiece DQ (Fin.cast X.h2.symm j))).model
+      (DifferentialGeometry.Topology.componentCarrier X.Q DQ (X.spherePiece DQ (Fin.cast X.h2.symm j))).model
       (EuclideanSpace ℝ (Fin 3))
-      (GC.Topology.componentCarrier X.Q DQ (X.spherePiece DQ (Fin.cast X.h2.symm j))).Carrier ∞ :=
+      (DifferentialGeometry.Topology.componentCarrier X.Q DQ (X.spherePiece DQ (Fin.cast X.h2.symm j))).Carrier ∞ :=
   codRestrictOpens (X.shellChartCore j) (DQ.piece (X.spherePiece DQ (Fin.cast X.h2.symm j)))
     ⟨⟨X.shellChart j 0, X.shellChart_image_subset DQ j
       ⟨0, Metric.mem_closedBall_self (by norm_num), rfl⟩⟩⟩
@@ -217,18 +183,17 @@ theorem componentShellChart_val (j : Fin 2) {x : EuclideanSpace ℝ (Fin 3)}
   rw [X.shellChartCore_source]
   exact hx
 
-variable (hQ : ∀ i, (GC.Topology.componentCarrier X.Q DQ i).model.boundary
-  (GC.Topology.componentCarrier X.Q DQ i).Carrier = ∅)
+variable (hQ : ∀ i, (DifferentialGeometry.Topology.componentCarrier X.Q DQ i).model.boundary
+  (DifferentialGeometry.Topology.componentCarrier X.Q DQ i).Carrier = ∅)
 
-/-- **The shell ball chart of the closed model of the component of the cut sphere `j`.** -/
 def componentBallChart (j : Fin 2) :
     BallChart 3 (𝓡 3)
       (componentModel X.Q DQ hQ (X.spherePiece DQ (Fin.cast X.h2.symm j))).Carrier where
   chart :=
-    letI := boundaryEmptyChartedSpace (GC.Topology.componentCarrier X.Q DQ
+    letI := boundaryEmptyChartedSpace (DifferentialGeometry.Topology.componentCarrier X.Q DQ
       (X.spherePiece DQ (Fin.cast X.h2.symm j))) (hQ _)
     (X.componentShellChart DQ j).trans
-      (boundaryEmptyDiffeomorph (GC.Topology.componentCarrier X.Q DQ
+      (boundaryEmptyDiffeomorph (DifferentialGeometry.Topology.componentCarrier X.Q DQ
         (X.spherePiece DQ (Fin.cast X.h2.symm j))) (hQ _)).toPartialDiffeomorph
   closedBall_subset_source := by
     intro x hx
@@ -261,8 +226,6 @@ variable (hβ : ∀ x ∈ Metric.closedBall 0 2,
   (Subtype.val (β.chart x) : X.Q.Carrier) = X.shellChart j (A x))
 include hβ
 
-/-- A point of the closed model is in the open unit ball of `β` iff it is in that of the shell
-chart. -/
 theorem mem_chart_image_ball_iff_of_isometry {r : ℝ} (hr : r ≤ 2)
     {x : (componentModel X.Q DQ hQ (X.spherePiece DQ (Fin.cast X.h2.symm j))).Carrier} :
     x ∈ β.chart '' Metric.ball 0 r ↔
@@ -312,4 +275,4 @@ end Generic
 
 end SphereCutCapped
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

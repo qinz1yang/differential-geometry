@@ -13,7 +13,7 @@ open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Conne
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Analysis.Parabolic
 open scoped Manifold ContDiff Topology ENNReal
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompleteSpace E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -109,7 +109,6 @@ theorem exists_uniform_shiFixedCutoff_of_complete_bounded_curvature
     exact ⟨low.toCutoffLowerSupport (le_max_left _ _)
       (hbound.trans (le_max_right _ _)) hchi0⟩
   exact ⟨fc, fun _ x hx => idc.chi_eq_one x hx, idc.support_subset_ball⟩
-
 
 omit [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   [SigmaCompactSpace M] in
@@ -286,4 +285,4 @@ theorem exists_uniform_initial_curvature_derivative_bound_on_ball
     have hp : c^(2+k) ≤ c^(2+N) := pow_le_pow_right₀ hc1 (by omega)
     exact hmul.trans (mul_le_mul_of_nonneg_right hp (zero_le_one.trans hB))
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

@@ -124,7 +124,6 @@ structure SmoothQuotient where
     (local_diffeomorph.mfderivToContinuousLinearEquiv (by simp) x).toLinearEquiv
     ((sphereOrientation 3 (by decide)).orientation x) = orientation.orientation (G.projection x)
 
-
 private abbrev SphereThree : Type := sphere (0 : EuclideanSpace ℝ (Fin 4)) 1
 
 private noncomputable instance quotientChartedSpaceAux :
@@ -174,7 +173,6 @@ private theorem quotientSection_projection {q : G.Orbit} {y : G.Orbit}
     G.projection (quotientSection G q y) = y :=
   IsLocalHomeomorph.apply_localInverseAt_of_mem (projection_localHomeo_aux G) hy
 
-
 private theorem quotientSection_chart_eq {q y : G.Orbit} :
     (chartAt (EuclideanSpace ℝ (Fin 3)) q) y =
       (chartAt (EuclideanSpace ℝ (Fin 3)) (quotientRep G q)) (quotientSection G q y) := by
@@ -212,7 +210,6 @@ private theorem quotientSection_mdifferentiableAt {q y : G.Orbit}
     MDifferentiableAt (𝓡 3) (𝓡 3) (quotientSection G q) y :=
   (quotientSection_contMDiffAt G hy).mdifferentiableAt (by simp)
 
-
 private theorem quotient_tangent_trivialization {q y : G.Orbit}
     (hy : y ∈ (chartAt (EuclideanSpace ℝ (Fin 3)) q).source)
     (hb : quotientSection G q y ∈ (chartAt (EuclideanSpace ℝ (Fin 3)) (quotientRep G q)).source)
@@ -234,7 +231,6 @@ private theorem quotient_tangent_trivialization {q y : G.Orbit}
   rw [heq]
   exact mfderiv_comp_apply y (mdifferentiableAt_extChartAt hb)
     (quotientSection_mdifferentiableAt G hy) v
-
 
 private theorem orientation_map_trans' {A B C : Type*} [AddCommGroup A] [Module ℝ A]
     [AddCommGroup B] [Module ℝ B] [AddCommGroup C] [Module ℝ C]
@@ -288,7 +284,6 @@ private theorem pushforwardOrientation_action (γ : G.group) (x : SphereThree) :
     (projectionDerivEquiv G (Geometry.sphereDiffeo (n := 3) γ.val x)) (sphereOrientationField x)]
   rw [projectionDerivEquiv_action G γ x, pushforwardOrientation]
   rfl
-
 
 private noncomputable instance sphereThreeConnectedSpace : ConnectedSpace SphereThree :=
   isConnected_iff_connectedSpace.mp
@@ -523,7 +518,6 @@ theorem exists_smooth_quotient : Nonempty G.SmoothQuotient := by
     positive := fun x => by
       rw [hO]
       exact (quotientOrientationField_projection G x).symm }⟩
-
 
 def smoothQuotient : G.SmoothQuotient := Classical.choice G.exists_smooth_quotient
 

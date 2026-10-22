@@ -235,8 +235,6 @@ theorem carrierEquivInl_apply_coe (C : BoundaryComponent I M)
   rw [carrierEquivInl, Homeomorph.trans_apply]
   exact (carrierHomeomorphInl_symm_apply_coe (I := I) (N := N) C _).trans h2
 
-
-
 noncomputable def carrierHomeomorphInr (C : BoundaryComponent I N) :
     ↥(BoundaryComponent.carrier C) ≃ₜ
       ↥((Sum.inr : N → M ⊕ N) '' BoundaryComponent.carrier C) :=
@@ -277,7 +275,6 @@ theorem carrierEquivInr_apply_coe (C : BoundaryComponent I N)
     simp [Homeomorph.setCongr]
   rw [carrierEquivInr, Homeomorph.trans_apply]
   exact (carrierHomeomorphInr_symm_apply_coe (I := I) (M := M) C _).trans h2
-
 
 structure BinaryCollaredGluing (I : ModelWithCorners ℝ E H) (M : Type u) (N : Type v)
     [TopologicalSpace M] [ChartedSpace H M] [TopologicalSpace N] [ChartedSpace H N] where
@@ -362,7 +359,6 @@ def toCollaredGluing (G : BinaryCollaredGluing I M N) : CollaredGluing I (M ⊕ 
   attaching _ := (carrierEquivInl (I := I) (N := N) G.left).trans
     (G.attaching.trans (carrierEquivInr (I := I) (M := M) G.right).symm)
 
-
 theorem blocks_ne (G : BinaryCollaredGluing I M N) :
     BoundaryComponent.sumInl (I := I) (N := N) G.left ≠
       BoundaryComponent.sumInr (I := I) (M := M) G.right :=
@@ -403,7 +399,6 @@ theorem exists_ungluedChart_or_seamChart (G : BinaryCollaredGluing I M N) [IsMan
             = Quotient.mk'' (s₁ := G.toCollaredGluing.toBoundaryGluing.setoid) x := by
   have hman : IsManifold I 1 (M ⊕ N) := IsManifold.disjointUnion
   exact G.toCollaredGluing.exists_ungluedChart_or_seamChart x
-
 
 def ofCollaredGluing (G : CollaredGluing I M (Fin 1)) : BinaryCollaredGluing I M M where
   left := G.left 0

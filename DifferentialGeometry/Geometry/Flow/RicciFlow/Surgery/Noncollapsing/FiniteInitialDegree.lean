@@ -1,10 +1,11 @@
 import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.FiniteFreeFactors
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.CompletedHistoryDegree
+
 set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry.Topology
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-namespace GC.GeneralFlow
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery
 universe u
 
 theorem initial_component_card_bound (P : OrientedThreeStage.{u}) :
@@ -21,7 +22,7 @@ theorem initial_component_card_bound (P : OrientedThreeStage.{u}) :
   intro p
   let c := ConnectedComponents.mk (show M.Carrier from p)
   let y : (M.component c).Carrier := ⟨p, rfl⟩
-  let e := (GC.Surgery.componentFundamentalGroupEquiv M c y).symm.trans
+  let e := (DifferentialGeometry.RicciFlow.Surgery.componentFundamentalGroupEquiv M c y).symm.trans
     (FundamentalGroup.fundamentalGroupMulEquivOfPathConnected y (x c))
   have he : Nat.card (FundamentalGroup P.Carrier p) = d c := Nat.card_congr e.toEquiv
   rw [he]
@@ -35,7 +36,7 @@ theorem initial_freeFactorBound_of_finite_groups (P : OrientedThreeStage.{u})
   refine ⟨N, hN, ?_⟩
   intro p G hG hfinite hfactor
   let := hf p
-  exact (GC.Group.finite_freeFactor_card_le hfactor).trans (hb p)
+  exact (DifferentialGeometry.GroupTheory.finite_freeFactor_card_le hfactor).trans (hb p)
 
 theorem uniformHistoryDegree_of_finite_initial_groups
     (P : OrientedThreeStage.{u}) (g : P.Metric)
@@ -57,4 +58,4 @@ theorem general_strong_canonical_of_finite_initial_groups
   general_strong_canonical_of_history_degree P g
     (uniformHistoryDegree_of_finite_initial_groups P g hf hc)
 
-end GC.GeneralFlow
+end DifferentialGeometry.RicciFlow.Surgery

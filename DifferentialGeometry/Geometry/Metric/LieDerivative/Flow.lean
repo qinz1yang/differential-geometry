@@ -21,7 +21,7 @@ variable {M : Type uM} [TopologicalSpace M] [ChartedSpace H M]
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Riemannian.AlongCurve
 open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.PDE.DeTurck
+open DifferentialGeometry.RicciFlow.DeTurck
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M]
   [BoundarylessManifold I M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
@@ -210,7 +210,7 @@ theorem flow_metric_pairing_hasDerivWithinAt_of_neg_velocity
           (mfderiv I I (Φ_fam t : M → M) x v)
           (mfderiv I I (Φ_fam t : M → M) x w) := by
     rw [hAval, hBval,
-      DifferentialGeometry.PDE.RicciFlow.Pullback.cartan_formula_for_lie_deriv_metric]
+      DifferentialGeometry.RicciFlow.Pullback.cartan_formula_for_lie_deriv_metric]
     ring
   have hmc' : HasDerivAt (fun s : ℝ => g.inner (γ s) (V s) (W s))
       (-lieDerivMetric (I := I) g (X t) ((Φ_fam t : M → M) x)

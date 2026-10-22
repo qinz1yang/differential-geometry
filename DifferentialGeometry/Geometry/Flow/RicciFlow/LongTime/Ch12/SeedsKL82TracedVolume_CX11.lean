@@ -9,18 +9,14 @@ noncomputable section
 open Set Manifold MeasureTheory TopologicalSpace DifferentialGeometry
   DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
   DifferentialGeometry.Integral.Measure
-  DifferentialGeometry.PDE.RicciFlow
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+  DifferentialGeometry.RicciFlow
+  DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- Backward volume transfer for an actual traced set, including surgery events.
-The set on the right consists precisely of the initial points of the history's
-backward traces. The proof uses the existing common smooth flow on the top ball;
-injective local isometries identify its measures with the stage measures. -/
 theorem traced_set_volume_CX11
     (H : ObservedHistory.{u}) {a t : Icc (0 : ℝ) H.horizon} (hat : a < t)
     (p : (H.stageAt t).Carrier) {ρ K k : ℝ} (hρ : 0 < ρ)
@@ -119,8 +115,6 @@ theorem traced_set_volume_CX11
   rw [hvolt, hvola, himt, hima] at hvol
   exact hvol
 
-/-- The coefficient in the traced-set comparison for the KL82 sectional lower
-bound is `6 / r0²`, independently of the upper trace bound `K`. -/
 theorem traced_set_volume_of_sec_CX11
     (H : ObservedHistory.{u}) {a t : Icc (0 : ℝ) H.horizon} (hat : a < t)
     (p : (H.stageAt t).Carrier) {ρ K r0 : ℝ} (hρ : 0 < ρ)
@@ -152,4 +146,4 @@ theorem traced_set_volume_of_sec_CX11
   congr 2
   ring
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

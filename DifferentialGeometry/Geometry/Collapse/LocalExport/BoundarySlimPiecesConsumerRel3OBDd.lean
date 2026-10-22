@@ -1,20 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimEndsRel3OBDd
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.EdgeComponentModelsEIMExits
 
-/-!
-# Consumer of the boundary slim pieces (lane S-BD2d2, `_OBDd`), group G10f
-
-**`BoundaryGaf02ChainE.exists_slim_edgeModels_OBDd`**: the two fields `slim` and `edgeModels` of
-`BoundaryLandingExits74b` at once, in their field shapes `SlimCutPieces74 P.stageGeometry P.cut` and
-`EdgeComponentModels (edgeBundle74 P.stageGeometry P.cut F)` (`F : EdgeCutFacts74` of the edge
-facts `edgeCutFacts_OBD`), with the `rel3` end data exposed on the slim pieces:
-
-* every end `e` of the slim pieces is the whole slim fibre `X₃ ∩ f₃⁻¹{y}` of some base point
-  `y ∈ B₃`, and `e` is a new end iff `y` is not a face point `f₃(∂M₁ ∩ X₃)`;
-* every new end has its defining function `x ↦ e (f₃ x)` with `e` smooth on an open set `Ne` of the
-  ambient base space containing `f₃(endNear)`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -22,10 +8,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Analysis DifferentialGeometry.Topology GC.GraphManifold
-  GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -55,7 +41,6 @@ namespace BoundaryGaf02ChainE
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
 include C in
-/-- **The `slim` and `edgeModels` fields of `BoundaryLandingExits74b`**, with the `rel3` end data. -/
 theorem exists_slim_edgeModels_OBDd (dec : BoundaryActualDecompositionV2b C.toChain)
     (zc : BoundaryZeroCuspExit74b C.toChain dec) (P : BoundaryStageGeometry74b zc)
     (hεr : εr < 1 / 2) {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)

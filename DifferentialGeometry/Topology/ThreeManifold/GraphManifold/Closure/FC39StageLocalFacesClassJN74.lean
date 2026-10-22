@@ -1,30 +1,18 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageLocalFacesVertJN74
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageLocalFacesHorizJN74
 
-/-!
-# Draft 74, `local_faces`, step 6: the classification of the frontier points of `C₁`
-
-Lane S-JUNCTIONS (by S-JUNCTIONS4), G25 part 1 (suffix `_JN74`). On any rows `R`, from the face
-facts `F` (g3, g4), `rim_fibre`, `edge_region` and `edgeSet ⊆ M₂`: every `c ∈ ∂C₁` is of exactly the
-types of the three local lemmas.
-
-* `frontier_classification_JN74`: `c = rimBase c'` with `c' ∈ C₂ ∖ ∂C₂` (vertical, G23), or
-  `c = rimBase e` for an endpoint `e` (corner), or the whole fibre of `c` meets a residual face and
-  misses `M^edge` (horizontal, G24).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} {A : SmoothStageGeometry74 W E}
   {D : StageCutChoice74 A}
@@ -33,7 +21,6 @@ namespace StageCutRows74
 
 variable (R : StageCutRows74 A D)
 
-/-- **A vertical point of the fibre of `c` makes `c` a rim base point.** -/
 theorem exists_rimBase_of_mem_vertical_JN74 (rimBase : R.edge.Base → R.circle.Base)
     (hrim : ∀ c ∈ R.edge.cbase, R.edge.rim c = R.circle.fibre (rimBase c))
     {c : R.circle.Base} {x : W.Carrier} (hxc : x ∈ R.circle.fibre c) (hxv : x ∈ R.edge.vertical) :
@@ -47,7 +34,6 @@ theorem exists_rimBase_of_mem_vertical_JN74 (rimBase : R.edge.Base → R.circle.
   subst hy
   exact ⟨R.edge.proj z, hz1, hy₁.symm.trans hy₂⟩
 
-/-- **The classification of the frontier points of `C₁`.** -/
 theorem frontier_classification_JN74 (F : JunctionFaceFacts74 A D R)
     (rimBase : R.edge.Base → R.circle.Base)
     (hrim : ∀ c ∈ R.edge.cbase, R.edge.rim c = R.circle.fibre (rimBase c))
@@ -67,7 +53,7 @@ theorem frontier_classification_JN74 (F : JunctionFaceFacts74 A D R)
   obtain ⟨x, hxc, hxi⟩ := R.exists_frontier_fibre_point_JN74 hc
   have hxM3 : x ∈ D.M₃ := hfibM hxc
   by_cases hfr : x ∈ frontier D.M₂
-  · -- the point is on a residual face
+  ·
     have hbd : x ∈ R.slimPieces.boundaryM2 := by rw [← F.frontier_M2]; exact hfr
     obtain ⟨Fl, hFl⟩ := mem_iUnion.1 hbd
     by_cases hnoE : ∀ y ∈ R.circle.fibre c, y ∉ D.edgeSet
@@ -82,7 +68,7 @@ theorem frontier_classification_JN74 (F : JunctionFaceFacts74 A D R)
         have hxr : x ∈ R.edge.rim c' := by rw [hrim c' hc', ← hcc']; exact hxc
         have hxint := R.rim_subset_interior_M₂_JN74 F hsub hc' hnf x hxr
         exact hfr.2 hxint
-  · -- the point is in the interior of `M₂` and in the vertical face
+  ·
     have hxM2 : x ∈ interior D.M₂ := by
       by_contra h
       exact hfr ⟨subset_closure hxM3.1, h⟩
@@ -101,4 +87,4 @@ theorem frontier_classification_JN74 (F : JunctionFaceFacts74 A D R)
 
 end StageCutRows74
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

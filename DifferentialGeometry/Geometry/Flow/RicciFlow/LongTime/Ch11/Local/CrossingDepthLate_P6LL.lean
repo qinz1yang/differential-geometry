@@ -1,15 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CrossingDepthExtension
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.CrossingTracedLate_P6LL
 
-/-!
-# `hextend`（`CrossingDepthExtension:16`）的 late-records + hybrid 形（O-CH11-P6LATE G1 (2)，`_P6LL`）
-
-`depthExtendable_add_of_windowAnchorBound` 的局部化副本：数据前提只经 (1)
-`exists_eventually_isTracedRegion_extendAt_of_scalar_le_along_traces` 被消费，换成 (1) 的 `_late_P6LL`
-版；数据前提块同 (1)（late records / `hcan` / `hscale` / `hnot` 展开形 / `hT₀`，full family
-`recordsF` + `hδF`，时刻 0 HI `a₀` 代替 `hinit`，`p₀` 去掉）。证明其余逐字。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -18,7 +9,7 @@ open Set Filter
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open scoped NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -96,7 +87,6 @@ private theorem crossingDepthLate_scalar_of_rm
     (hsc.trans (mul_le_mul_of_nonneg_left
       ((Real.sqrt_le_sqrt hnorm).trans (Real.sqrt_sq hB).le) (by positivity)))
 
-/-- **`_P6LL`（(2)：`hextend`，late records + hybrid）**：`CrossingDepthExtension:16` 的副本。 -/
 theorem depthExtendable_add_of_windowAnchorBound_late_P6LL
     {Ctime : ℝ≥0} {phi : ℝ → ℝ}
     (hphi : Perelman.AdmissiblePinchingFunction phi)
@@ -236,4 +226,4 @@ theorem depthExtendable_add_of_windowAnchorBound_late_P6LL
       (hanchor.trans hanchorprop) htime v hwv hva'.le
     exact hstep.trans hstepprop
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

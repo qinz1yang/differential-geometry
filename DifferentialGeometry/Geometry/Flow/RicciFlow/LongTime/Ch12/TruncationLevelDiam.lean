@@ -3,18 +3,16 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.HoroballFlat
 
 set_option autoImplicit false
 noncomputable section
-open Set Function Manifold GC.Endpoint DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.Topology.Manifold DifferentialGeometry.Geometry.Hyperbolic GC.LongTime.CuspP1
+open Set Function Manifold DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry DifferentialGeometry.Topology
+  DifferentialGeometry.Topology.Manifold DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff
 universe u
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 variable {H : FiniteVolumeHyperbolicModel.{u}}
 
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
 
-/-- A flat cusp cross-section has a finite path-diameter constant `D_q`: any two points are
-joined by a smooth curve of `q`-speed `≤ D_q`. -/
 theorem exists_connecting_path_bound_C1 (C : HyperbolicCusp) :
     ∃ D : ℝ, 0 ≤ D ∧ ∀ x y : Torus, ∃ c : ℝ → Torus,
       ContMDiff 𝓘(ℝ, ℝ) torusModel ∞ c ∧ c 0 = x ∧ c 1 = y ∧
@@ -65,10 +63,6 @@ theorem exists_connecting_path_bound_C1 (C : HyperbolicCusp) :
   have h0 := norm_nonneg (b - a)
   nlinarith
 
-/-- **(3) Intrinsic diameter of the level-`S` slices, explicit.** With `D_q` from
-`exists_connecting_path_bound_C1` (depends only on the original cross-section metric `q`), any two
-points of the slice at depth `z ≥ 0` are joined in `H` by a smooth curve of speed
-`≤ e^{-(S+z)/2} D_q ≤ e^{-S/2} D_q`. -/
 theorem truncationAtLevel_slice_diam_C1 (T : HyperbolicTruncation H) {S : ℝ} (hS : 2 ≤ S)
     (i : Fin T.count) :
     ∃ D : ℝ, 0 ≤ D ∧ ∀ (x y : Torus) {z : ℝ}, 0 ≤ z →
@@ -82,4 +76,4 @@ theorem truncationAtLevel_slice_diam_C1 (T : HyperbolicTruncation H) {S : ℝ} (
   obtain ⟨c, hc, h0, h1, hs⟩ := hD x y
   exact truncationAtLevel_slice_connect_C1 T hS i x y c hc h0 h1 hs hz
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

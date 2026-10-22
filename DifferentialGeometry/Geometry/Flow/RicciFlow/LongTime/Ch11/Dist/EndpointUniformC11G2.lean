@@ -1,15 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Dist.EndpointPointwiseC11G2
 
-/-!
-# uniform `ε₀`：半径参数化 `hgeom` / 逐点 `hgeom` / 逐点相对 `hdist`（S-CH11-P6PFX G5，`_C11G2`）
-
-`ε₀`（`exists_hprot_window_C11G` 给的端点保护精度）**与半径参数 `ℓ₀` 无关**：`ℓ₀` 只进 `hscal` 的球半径与
-输出半径 `ℓ = ℓ₀/√K`（`K` 只依赖 `hscal` 的常数 `C_{D,T}`），不进任何阈值。所以 `∃ ε₀, ∀ ℓ₀ ∈ (0,1]` 的
-重排成立：本文件把 `…_radius_C11G2` / `…_pointwise_…` / eventPrefix 层定理的量词序改成
-`∃ ε₀ > 0, ∀ ℓ₀, 0 < ℓ₀ → ℓ₀ ≤ 1 → …`（证明同原，只是 `ℓ₀` 移到 `ε₀` 之后；消费端 (α) 路线里 `ℓ₀` 随
-`(D, T, K)` 变，要的正是这个形）。（`hdist` / `hrate` 型定理的 `ε₀ := min ε₀' (1/2)` 同样与 `ℓ₀` 无关。）
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -17,14 +7,13 @@ noncomputable section
 open Set Filter Manifold
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- **uniform `ε₀`（G4 全 `(D,T)` 版）**：`∃ ε₀, ∀ ℓ₀ ∈ (0,1], …`；`ε₀` 与 `ℓ₀` 无关。 -/
 theorem exists_hgeom_of_K0_pinching_radius_uniform_C11G2 :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
     ∀ (ℓ₀ : ℝ), 0 < ℓ₀ → ℓ₀ ≤ 1 →
@@ -35,7 +24,7 @@ theorem exists_hgeom_of_K0_pinching_radius_uniform_C11G2 :
         ((Hs n).activeStage (t n)) ((Hs n).activeStage_mono (haT n)) (p n))
       (s : ∀ n, Icc (0 : ℝ) (Hs n).horizon) (hst : ∀ n, s n ≤ t n) (has : ∀ n, aSeed n ≤ s n)
       (y : ∀ n, ((Hs n).stageAt (s n)).Carrier) (R r : ℕ → ℝ), (∀ᶠ n in atTop, 0 < R n) →
-      (∀ n, GC.LongTime.hasSmallParabolicCurvature (Hs n) (t n) (p n) (r n)) →
+      (∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Hs n) (t n) (p n) (r n)) →
       (∀ n, (aSeed n : ℝ) = (t n : ℝ) - r n ^ 2) →
       Tendsto (fun n => R n * r n ^ 2) atTop atTop →
       (∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, (aSeed n : ℝ) ≤ (s n : ℝ) - T / R n) →
@@ -158,7 +147,6 @@ theorem exists_hgeom_of_K0_pinching_radius_uniform_C11G2 :
   exact ⟨hi, hP (Hs n) (haT n) (hsmall n) (hclock n) (seedTrace n) (y n) (records n) (hcan n)
     (hacc0 n) (hm n) (hDm n) hsep hslab, hiii⟩
 
-/-- **uniform `ε₀`（逐点 `hgeom`）**：`∃ ε₀, ∀ ℓ₀ ∈ (0,1], ∀ D T, …`。 -/
 theorem exists_hgeom_pointwise_radius_uniform_C11G2 :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
     ∀ (ℓ₀ : ℝ), 0 < ℓ₀ → ℓ₀ ≤ 1 →
@@ -169,7 +157,7 @@ theorem exists_hgeom_pointwise_radius_uniform_C11G2 :
         ((Hs n).activeStage (t n)) ((Hs n).activeStage_mono (haT n)) (p n))
       (s : ∀ n, Icc (0 : ℝ) (Hs n).horizon) (hst : ∀ n, s n ≤ t n) (has : ∀ n, aSeed n ≤ s n)
       (y : ∀ n, ((Hs n).stageAt (s n)).Carrier) (R r : ℕ → ℝ), (∀ᶠ n in atTop, 0 < R n) →
-      (∀ n, GC.LongTime.hasSmallParabolicCurvature (Hs n) (t n) (p n) (r n)) →
+      (∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Hs n) (t n) (p n) (r n)) →
       (∀ n, (aSeed n : ℝ) = (t n : ℝ) - r n ^ 2) →
       Tendsto (fun n => R n * r n ^ 2) atTop atTop →
       ∀ {a₀ : ℝ}, 0 ≤ a₀ →
@@ -294,7 +282,6 @@ theorem exists_hgeom_pointwise_radius_uniform_C11G2 :
   exact ⟨hi, hP (Hs n) (haT n) (hsmall n) (hclock n) (seedTrace n) (y n) (records n) (hcan n)
     (hacc0 n) (hm n) (hDm n) hsep hslab, hiii⟩
 
-/-- **uniform `ε₀`（端到端逐点相对 `hdist`）**：`∃ ε₀, ∀ ℓ₀ ∈ (0,1], ∀ D T, …`。 -/
 theorem hdist_rel_pointwise_radius_uniform_C11G2 :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
     ∀ (ℓ₀ : ℝ), 0 < ℓ₀ → ℓ₀ ≤ 1 →
@@ -306,7 +293,7 @@ theorem hdist_rel_pointwise_radius_uniform_C11G2 :
       (s : ∀ n, Icc (0 : ℝ) (Hs n).horizon) (hst : ∀ n, s n ≤ t n) (has : ∀ n, aSeed n ≤ s n)
       (y : ∀ n, ((Hs n).stageAt (s n)).Carrier) (R r L : ℕ → ℝ), (∀ᶠ n in atTop, 0 < R n) →
       Tendsto L atTop atTop →
-      (∀ n, GC.LongTime.hasSmallParabolicCurvature (Hs n) (t n) (p n) (r n)) →
+      (∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Hs n) (t n) (p n) (r n)) →
       (∀ n, (aSeed n : ℝ) = (t n : ℝ) - r n ^ 2) →
       Tendsto (fun n => R n * r n ^ 2) atTop atTop →
       ∀ {a₀ : ℝ}, 0 ≤ a₀ →
@@ -393,22 +380,4 @@ theorem hdist_rel_pointwise_radius_uniform_C11G2 :
   exact (Hs n).hdist_rel_of_stage_bounds_C11D (haT n) (hst n) (has n) (seedTrace n) (y n) hΛ hnum
     hsm hevt
 
-/-- **consumer**：uniform ⇒ 原（`ℓ₀` 在 `∃ ε₀` 之前）形，`type_of%` 对齐。 -/
-example (ℓ₀ : ℝ) (hℓ₀ : 0 < ℓ₀ ∧ ℓ₀ ≤ 1) :
-    type_of% (exists_hgeom_of_K0_pinching_radius_C11G2.{u} ℓ₀ hℓ₀) := by
-  obtain ⟨ε₀, hε₀, h⟩ := exists_hgeom_of_K0_pinching_radius_uniform_C11G2.{u}
-  exact ⟨ε₀, hε₀, h ℓ₀ hℓ₀.1 hℓ₀.2⟩
-
-/-- **consumer**：uniform ⇒ 原（`ℓ₀` 在 `∃ ε₀` 之前）形，`type_of%` 对齐。 -/
-example (ℓ₀ : ℝ) (hℓ₀ : 0 < ℓ₀ ∧ ℓ₀ ≤ 1) :
-    type_of% (exists_hgeom_pointwise_radius_C11G2.{u} ℓ₀ hℓ₀) := by
-  obtain ⟨ε₀, hε₀, h⟩ := exists_hgeom_pointwise_radius_uniform_C11G2.{u}
-  exact ⟨ε₀, hε₀, h ℓ₀ hℓ₀.1 hℓ₀.2⟩
-
-/-- **consumer**：uniform ⇒ 原（`ℓ₀` 在 `∃ ε₀` 之前）形，`type_of%` 对齐。 -/
-example (ℓ₀ : ℝ) (hℓ₀ : 0 < ℓ₀ ∧ ℓ₀ ≤ 1) :
-    type_of% (hdist_rel_pointwise_radius_C11G2.{u} ℓ₀ hℓ₀) := by
-  obtain ⟨ε₀, hε₀, h⟩ := hdist_rel_pointwise_radius_uniform_C11G2.{u}
-  exact ⟨ε₀, hε₀, h ℓ₀ hℓ₀.1 hℓ₀.2⟩
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -1,14 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryHorizontalFaceBCF
 
-/-!
-# Consumer of P1 / P3: `A_Y = Y ∩ H_e` is a union of whole horizontal fibres (lane S-BCF134c)
-
-`BoundaryGaf02ChainE.component_inter_horizontalFace_eq_BCF`: for a connected component `Y` of
-`∂M₂`, `Y ∩ H_e` is the union of the WHOLE edge fibres over the horizontal face values `y` whose
-fibre meets `Y` — the set-level content of BCF03.a ("`A_Y` is a finite disjoint union of whole
-horizontal disks"; finiteness and the disk parametrizations are the remaining pieces P2, P5).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -16,8 +7,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -46,9 +37,6 @@ namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-/-- **`A_Y` is a union of whole horizontal fibres** (set level): the part of a component `Y` of
-`∂M₂` in the horizontal face is the union of the whole edge fibres over the horizontal face values
-whose fibre meets `Y`. -/
 theorem component_inter_horizontalFace_eq_BCF {Bs : BoundaryGaf02BasesV2 C.toChain}
     (WF : BoundaryWholeFiberSpecV2 C.toChain Bs) (Z : BoundaryActualZeroDomains_BIFc C.toChain Bs)
     {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)

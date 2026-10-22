@@ -2,27 +2,17 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Assembl
 import DifferentialGeometry.Topology.Manifold.ClosedCellOrientation
 import Mathlib.Geometry.Manifold.Instances.Icc
 
-/-!
-# Chapter-14 assembly, item L1, group G3a: the pieces of the model cycle as maps into `S³`
-
-The necks, balls and handles of the model cycle (`modelNeck`, `modelBall`, `modelHandle`) with
-their charts (`modelBallChart`, `modelHandleChart`), and the fields of the cycle normal form that
-follow from the formulas alone: smoothness, bijective differentials, injectivity, the cap and end
-identities (`modelBall_cap`, `modelHandle_end`), the rounded union in the necks
-(`modelNeck_mem_solidTorusSet_iff`) and the disjointness of the neck targets.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
 open scoped ContDiff Topology Manifold
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 local instance ballChartsM_ASML1d : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 2
@@ -36,29 +26,22 @@ local instance diskChartsM_ASML1d : ChartedSpace (EuclideanHalfSpace 2) (ClosedC
 local instance diskSmoothM_ASML1d : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellIsManifold 1
 
-/-- The charts of the closed 2-cell indexed as `ClosedCell (1 + 1)`. -/
 local instance diskChartsSuccM_ASML1d :
     ChartedSpace (EuclideanHalfSpace (1 + 1)) (ClosedCell (1 + 1)) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
 
-/-- The smooth structure of the closed 2-cell indexed as `ClosedCell (1 + 1)`. -/
 local instance diskSmoothSuccM_ASML1d : IsManifold (𝓡∂ (1 + 1)) ∞ (ClosedCell (1 + 1)) :=
   DifferentialGeometry.Topology.Handle.closedCellIsManifold 1
 
-/-- The charts of the closed 3-cell indexed as `ClosedCell (2 + 1)`. -/
 local instance ballChartsSuccM_ASML1d :
     ChartedSpace (EuclideanHalfSpace (2 + 1)) (ClosedCell (2 + 1)) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 2
 
-/-- The charts of the closed 3-cell with model indexed as `2 + 1`. -/
 local instance ballChartsMixM_ASML1d : ChartedSpace (EuclideanHalfSpace (2 + 1)) (ClosedCell 3) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 2
 
 variable {len : ℕ} {ε : ℝ}
 
-/-! ## The charts -/
-
-/-- The neck `(k, b)` of the model cycle. -/
 def modelNeck (hlen : 0 < len) (hε : 0 < ε) (hε' : ε ≤ 1 / 8) (k : Fin len) (b : Bool) :
     PartialDiffeomorph 𝓘(ℝ, ModelSpace) (𝓡 3) ModelSpace SphereCarrier.{u} ∞ :=
   zoneChart.{u} hε hε' hlen (modelBase k) (neckFlip b).toHomeomorph
@@ -84,7 +67,6 @@ theorem modelNeck_apply (hlen : 0 < len) (hε : 0 < ε) (hε' : ε ≤ 1 / 8) (k
     (fun x => (neckFlip b).isLocalDiffeomorph x) (isOpen_modelNeckDomain ε)
     (neckFlip_mapsTo hε hε' b)).2.2 q
 
-/-- The handle chart `k` of the model cycle. -/
 def modelHandleChart (hlen : 0 < len) (hε : 0 < ε) (hε' : ε ≤ 1 / 8) (k : Fin len) :
     PartialDiffeomorph 𝓘(ℝ, ModelSpace) (𝓡 3) ModelSpace SphereCarrier.{u} ∞ :=
   zoneChart.{u} hε hε' hlen (modelBase k) modelId.toHomeomorph
@@ -100,7 +82,6 @@ theorem modelHandleChart_apply (hlen : 0 < len) (hε : 0 < ε) (hε' : ε ≤ 1 
   congrFun (zoneChart_spec.{u} hε hε' hlen (modelBase k) modelId.toHomeomorph
     (fun x => modelId.isLocalDiffeomorph x) isOpen_zoneDomain (mapsTo_id _)).2.2 y
 
-/-- The ball chart `k` of the model cycle. -/
 def modelBallChart (hlen : 0 < len) (hε : 0 < ε) (hε' : ε ≤ 1 / 8) (k : Fin len) :
     PartialDiffeomorph (𝓡 3) (𝓡 3) (EuclideanSpace ℝ (Fin 3)) SphereCarrier.{u} ∞ :=
   ballChart'.{u} hε hε' hlen (modelBase k)
@@ -114,13 +95,9 @@ theorem modelBallChart_apply (hlen : 0 < len) (hε : 0 < ε) (hε' : ε ≤ 1 / 
     modelBallChart.{u} hlen hε hε' k x = ballSphere.{u} len ε (modelBase k) x :=
   congrFun (ballChart'_spec.{u} hε hε' hlen (modelBase k)).2.2 x
 
-/-! ## The balls and the handles -/
-
-/-- The ball `k` of the model cycle. -/
 def modelBall (len : ℕ) (ε : ℝ) (k : Fin len) (x : ClosedCell 3) : SphereCarrier.{u} :=
   ballSphere.{u} len ε (modelBase k) (x : EuclideanSpace ℝ (Fin 3))
 
-/-- The handle `k` of the model cycle. -/
 def modelHandle (len : ℕ) (ε : ℝ) (k : Fin len) (q : ClosedCell 2 × Icc (0 : ℝ) 1) :
     SphereCarrier.{u} :=
   zoneSphere.{u} len ε (modelBase k) ((q.1 : ModelPlane), (q.2 : ℝ))
@@ -169,7 +146,6 @@ theorem modelBall_injective (hlen : 0 < len) (hε : 0 < ε) (hε' : ε ≤ 1 / 8
   Subtype.ext (ballSphere_injOn hε hε' hlen (modelBase k) (closedCell_mem_ball x)
     (closedCell_mem_ball x') h)
 
-/-- The inclusion of the handle model into the model space. -/
 def handleInclusion (q : ClosedCell 2 × Icc (0 : ℝ) 1) : ModelSpace :=
   ((q.1 : ModelPlane), (q.2 : ℝ))
 
@@ -239,8 +215,6 @@ theorem modelHandle_injective (hlen : 0 < len) (hε : 0 < ε) (hε' : ε ≤ 1 /
   handleInclusion_injective (zoneSphere_injOn hε hε' hlen (modelBase k)
     (handleInclusion_mem_zoneDomain q) (handleInclusion_mem_zoneDomain q') h)
 
-/-! ## Heights in `S³` -/
-
 theorem modelSphere_eq_shift {len : ℕ} (hlen : 0 < len) {p p' : ModelSpace}
     (hp : ‖p.1‖ < 13 / 10) (hp' : ‖p'.1‖ < 13 / 10)
     (h : modelSphere.{u} len p = modelSphere.{u} len p') :
@@ -299,8 +273,6 @@ theorem modelBase_finRotate {len : ℕ} (hlen : 0 < len) (k : Fin len) (x : Mode
     ring
   rw [hm', show modelBase k + 4 + 4 * len * m + v = (modelBase k + 4 + v) + 4 * len * m by ring]
   exact modelSphere_add_period hlen (x, modelBase k + 4 + v) m
-
-/-! ## The cap and end identities -/
 
 theorem inner_capPole_false (x : EuclideanSpace ℝ (Fin 3)) :
     inner ℝ x ((capPole false : sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :
@@ -376,8 +348,6 @@ theorem modelHandle_end (hlen : 0 < len) (hε : 0 < ε) (hε' : ε ≤ 1 / 8) (k
     simp only [handleEnd, endCoord, ↓reduceIte, sub_sub_cancel]
     rfl
 
-/-! ## The rounded union in the necks -/
-
 theorem modelNeck_fst_norm (hε : 0 < ε) (hε' : ε ≤ 1 / 8) (k : Fin len)
     (b : Bool) {q : ModelSpace} (hq : q ∈ neckDomain ε) :
     ‖(zoneChartMap ε (modelBase k) (neckFlip b q)).1‖ = neckRadius ε ‖q.1‖ q.2 := by
@@ -392,9 +362,6 @@ theorem modelNeck_mem_solidTorusSet_iff (hlen : 0 < len) (hε : 0 < ε) (hε' : 
     (by nlinarith [norm_nonneg (zoneChartMap ε (modelBase k) (neckFlip b q)).1]),
     modelNeck_fst_norm hε hε' k b hq, neckRounding_nonpos_iff hε]
 
-/-! ## Disjoint neck targets -/
-
-/-- The height of the neck `(k, b)` above the base of the zone `k`. -/
 theorem modelNeck_height (hε : 0 < ε) (hε' : ε ≤ 1 / 8) (c : ℝ) (b : Bool) {q : ModelSpace}
     (hq : q ∈ neckDomain ε) :
     ∃ x : ℝ, (zoneChartMap ε c (neckFlip b q)).2 = c + x ∧
@@ -445,4 +412,4 @@ theorem modelNeck_disjoint (hlen : 0 < len) (hε : 0 < ε) (hε' : ε ≤ 1 / 8)
   · have := hxt rfl; have := hxf' rfl; linarith
   · rfl
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

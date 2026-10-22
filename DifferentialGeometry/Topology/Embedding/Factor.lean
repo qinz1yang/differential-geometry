@@ -48,7 +48,6 @@ theorem IsSmoothEmbedding.fst_of_snd_eq_const
   have hh : IsSmoothEmbedding I 𝓘(𝕜, F × V) n (j ∘ p) := heq ▸ h
   exact hh.of_comp hn hp hj
 
-
 theorem IsImmersion.isOpen_preimage_range_of_range_subset
     {e : M → Q} (he : IsImmersion I K n e) (hg : IsSmoothEmbedding J K n g)
     (hn : n ≠ 0) (hdim : Module.finrank 𝕜 E = Module.finrank 𝕜 F)

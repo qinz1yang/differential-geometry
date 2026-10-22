@@ -87,10 +87,6 @@ private theorem fold_gram_density_eq_ambient_divergence
     ambientPartialWithin, hw, sourceSectionCovariantDerivative_ambient g hzU Y hY,
     riemannianAreaDensity, diskMapPartial]
 
-/-- The actual area derivative of a folded disk patch is the sum of its two
-ambient divergence integrals. The lower sheet is the literal reflected
-restriction of the same disk. Smoothness is required only on the open halves,
-so no differentiability across the fold is assumed. -/
 theorem hasDerivAt_riemannianArea_isotopy_of_fold
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (u : C(closedDisk, M))
     {L : ℝ≥0} (huLip : ∀ z w, riemannianEDistOf g (u z) (u w) ≤

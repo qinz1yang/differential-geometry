@@ -8,7 +8,6 @@ import Mathlib.Analysis.SpecialFunctions.Integrability.Basic
 import Mathlib.MeasureTheory.Covering.DensityTheorem
 import Mathlib.MeasureTheory.Integral.Average
 
-
 noncomputable section
 
 open MeasureTheory Set Filter Topology Metric Function
@@ -21,7 +20,6 @@ namespace EuclideanMorrey
 variable {d : ℕ} [NeZero d]
 
 local notation "E" => EuclideanSpace ℝ (Fin d)
-
 
 def meanLebesgueOnBall (B : Set E) (u : E → ℝ) : ℝ :=
   ⨍ z in B, u z ∂(volume : Measure E)

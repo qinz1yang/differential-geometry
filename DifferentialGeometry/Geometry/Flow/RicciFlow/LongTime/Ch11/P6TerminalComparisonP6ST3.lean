@@ -11,29 +11,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CrossingSca
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SurvivorChartMetric
 import DifferentialGeometry.Topology.Manifold.CurveTransversality
 
-/-!
-# S-c P-C / P-S：terminal `C^k` 收敛 ⇒ `MetricComparisonOn`（O-CH11-STAB3 G1，后缀 `_P6ST3`）
-
-STAB2 合同 `BufferedFootprintData_P6ST2` 的 `comparison` / `scalar_tendsto` / `gradient_tendsto`
-三个字段的 producer。
-
-* **P-C**（`eventually_comparison_of_terminal_P6ST3`）：`TerminalMetricConverges`
-  （`metricDerivNorm j (g t|Ω) ḡ ḡ`，以 terminal limit `ḡ` 为参照）+ 紧集 `K ⊆ J.source ∩ Ω` 上的
-  survivor 等距 `J*g⁺ = ḡ`（`hiso`）⇒ 对任意阶 `k`、任意 `δ > 0`，`t → s⁻` eventually 有
-  `MetricComparisonOn (g t) g⁺ J U {0} k δ`（`g t`-参照）。证明三步：
-  (i) 树内 reference change `metric_deriv_norm_reference_change_le`（`ḡ` 参照 → `g t|Ω` 参照）；
-  (ii) `J*g⁺` 的全局延拓 `G`（`exists_smooth_riemannian_metric_eq_pullback_on_compact`），
-  在开集 `U ⊆ K` 上 `G|Ω = ḡ`，局部性 `metricDerivNorm_eq_of_metric_eventuallyEq`；
-  (iii) `metricDerivNorm_restrictOpen` 回到 `P.Carrier`，再 `MapMetricApproximationOn.ofMetricDerivNorm`
-  + `MetricComparisonOn.ofMapMetricApproximation`。
-  序列版 `comparison_seq_of_terminal_P6ST3` 正是合同字段形（`v n ∈ (a, s)`，`v n → s`）。
-* **P-S**（点态，`RegularCrossing p q`）：`scalar_tendsto_of_regularCrossing_P6ST3`
-  （`R_{g(v n)}(p) → R⁺(q)`，树内 `tendsto_metricScalarAt` + `RegularCrossing.scalar_eq`）与
-  `gradient_tendsto_of_regularCrossing_P6ST3`（取 `u := dF⁻¹_q w`，`F` = survivor；
-  `tendsto_scalar_differential` + `tendsto_inner` + 等距）。
-* consumer `BufferedFootprintData_P6ST2.ofTerminal_P6ST3`：合同结构由上述 producer 填三个字段。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -41,10 +18,10 @@ noncomputable section
 open Set Filter TopologicalSpace
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -52,7 +29,6 @@ namespace OrientedThreeStage.IncomingSlab
 
 variable {P : OrientedThreeStage.{u}} {a s : ℝ}
 
-/-- `dR` 在 `restrictOpen Ω` 下不变（树内同名引理是 private，重证）。 -/
 theorem scalar_differential_restrictOpen_P6ST3 (G : P.IncomingSlab a s) (g : P.Metric)
     (x : G.terminalRegularOpen) (v : TangentSpace ThreeModel x) :
     (show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ)
@@ -74,14 +50,10 @@ namespace MetricCutCapEvent
 
 variable {P Q : OrientedThreeStage.{u}} {a s : ℝ}
 
-/-- `v n ∈ (a, s)`、`v n → s` ⇒ `v → s⁻`（`𝓝[<] s`）。 -/
 theorem tendsto_nhdsLT_of_slab_P6ST3 {v : ℕ → ℝ} (hv : ∀ n, v n ∈ Ioo a s)
     (hvt : Tendsto v atTop (𝓝 s)) : Tendsto v atTop (𝓝[<] s) :=
   tendsto_nhdsWithin_iff.mpr ⟨hvt, Eventually.of_forall fun n => (hv n).2⟩
 
-/-- **P-C（`P.Carrier` 层）**：terminal `C^k` 收敛 + 紧集 `K`（`U ⊆ K ⊆ J.source`，`K ⊆ Ω`）上的 survivor 等距
-`J*g⁺ = ḡ` ⇒ 对任意阶 `k` 与 `δ > 0`，`t → s⁻` eventually `MetricComparisonOn (g t) g⁺ J U {0} k δ`
-（`g t`-联络与范数）。 -/
 theorem eventually_comparison_of_terminal_P6ST3 (E : MetricCutCapEvent P Q a s)
     (J : PartialDiffeomorph ThreeModel ThreeModel P.Carrier Q.Carrier ∞)
     (U : Opens P.Carrier) {K : Set P.Carrier} (hK : IsCompact K)
@@ -161,7 +133,6 @@ theorem eventually_comparison_of_terminal_P6ST3 (E : MetricCutCapEvent P Q a s)
   exact ⟨(MetricComparisonOn.ofMapMetricApproximation D {0}).mono subset_rfl le_rfl
     (min_le_left _ _)⟩
 
-/-- **P-C 序列版（合同字段形）**：`v n ∈ (a, s)`、`v n → s` ⇒ `comparison` 字段。 -/
 theorem comparison_seq_of_terminal_P6ST3 (E : MetricCutCapEvent P Q a s)
     (J : PartialDiffeomorph ThreeModel ThreeModel P.Carrier Q.Carrier ∞)
     (U : Opens P.Carrier) {K : Set P.Carrier} (hK : IsCompact K)
@@ -178,7 +149,6 @@ theorem comparison_seq_of_terminal_P6ST3 (E : MetricCutCapEvent P Q a s)
   (tendsto_nhdsLT_of_slab_P6ST3 hv hvt).eventually
     (E.eventually_comparison_of_terminal_P6ST3 J U hK hUK hKJ hKΩ hiso k hδ)
 
-/-- **P-S scalar（合同 `scalar_tendsto` 字段）**：`RegularCrossing p q` ⇒ `R_{g(v n)}(p) → R⁺(q)`。 -/
 theorem scalar_tendsto_of_regularCrossing_P6ST3 (E : MetricCutCapEvent P Q a s)
     {p : P.Carrier} {q : Q.Carrier} (hcross : E.RegularCrossing p q) {v : ℕ → ℝ}
     (hv : ∀ n, v n ∈ Ioo a s) (hvt : Tendsto v atTop (𝓝 s)) :
@@ -189,9 +159,6 @@ theorem scalar_tendsto_of_regularCrossing_P6ST3 (E : MetricCutCapEvent P Q a s)
   rw [RegularCrossing.scalar_eq E (p := ⟨p, hp⟩) hcross] at h
   exact h.comp (tendsto_nhdsLT_of_slab_P6ST3 hv hvt)
 
-/-- **P-S gradient（合同 `gradient_tendsto` 字段）**：`RegularCrossing p q` ⇒ 对每个 `w ∈ T_q`，取
-`u := dF⁻¹_q w`（`F` = survivor partial diffeomorph），`dR_{g(v n)}(p) u → dR⁺(q) w` 且
-`|u|²_{g(v n)} → |w|²_{g⁺}`。 -/
 theorem gradient_tendsto_of_regularCrossing_P6ST3 (E : MetricCutCapEvent P Q a s)
     {p : P.Carrier} {q : Q.Carrier} (hcross : E.RegularCrossing p q) {v : ℕ → ℝ}
     (hv : ∀ n, v n ∈ Ioo a s) (hvt : Tendsto v atTop (𝓝 s)) :
@@ -242,9 +209,6 @@ theorem gradient_tendsto_of_regularCrossing_P6ST3 (E : MetricCutCapEvent P Q a s
     rw [hinner] at h2
     exact h2.comp (tendsto_nhdsLT_of_slab_P6ST3 hv hvt)
 
-/-- **consumer**：P-C / P-S 生产 STAB2 合同 `BufferedFootprintData_P6ST2` 的 `comparison`、
-`scalar_tendsto`、`gradient_tendsto` 三个字段；剩余输入 = 合同的数值字段、`J`（G2 由 survivor
-构造）与 `footprint`（G3）。 -/
 def BufferedFootprintData_P6ST2.ofTerminal_P6ST3 {E : MetricCutCapEvent P Q a s} {p : P.Carrier}
     {q : Q.Carrier} {ηout C1 C2 m : ℝ} {k : ℕ} (hη : ηout < 1 / 11) (hC1 : 1 ≤ C1) (hC2 : 1 ≤ C2)
     (hm0 : 0 < m) (hm1 : m ≤ 1 / 2) (hk : max 2 ⌈ηout⁻¹⌉₊ ≤ k) (hcross : E.RegularCrossing p q)
@@ -284,4 +248,4 @@ def BufferedFootprintData_P6ST2.ofTerminal_P6ST3 {E : MetricCutCapEvent P Q a s}
 
 end MetricCutCapEvent
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

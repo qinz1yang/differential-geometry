@@ -2,18 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.RadialFunction
 import DifferentialGeometry.Geometry.Collapse.AnnularAdaptedCoordinates
 import DifferentialGeometry.Geometry.Collapse.RiemannianConeScale
 
-/-!
-# LC30 at a prescribed scale `R`
-
-`exists_radialFunction_of_kleinerLottApprox` (LC30) is stated at unit scale for the PC Riemannian
-setting. This adapter applies it to the normalized manifold `(M, R⁻¹ d, R⁻² g)`: the metric space
-`m.rescale R⁻¹`, the bundle metric `radialScaledBundle g R⁻¹` and its Riemannian-manifold instance
-`radialScaledManifold` (the pattern of `selected_center_adapted_coordinate_of_original_buffer`). The
-inputs are the ORIGINAL ones: a Kleiner–Lott map of `(M, R⁻¹ d, p)`, and the curvature buffer
-`sec_g ≥ -(1/60)² R⁻²` on `B_g(p, 400 R)`; the conclusion is LC30's verbatim, for the normalized
-data. It is the scale-`R` radial-function input of LC55 and LC57 (master207A, A:22905, A:23106).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -22,7 +10,7 @@ open Bundle Manifold Set Real
 open scoped Topology ContDiff Manifold
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Operator
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -35,9 +23,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [m : MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [SigmaCompactSpace M]
   [hM : CompleteSpace M]
 
-/-- **LC30 at scale `R`.** From a Kleiner–Lott `δ`-map of `(M, R⁻¹ d, p)` to a radial cone and the
-original buffer `sec_g ≥ -(1/60)² R⁻²` on `B_g(p, 400 R)`, the normalized manifold
-`(M, R⁻¹ d, R⁻² g)` carries an LC30 radial function with all of LC30's clauses. -/
 theorem exists_radialFunction_of_kleinerLottApprox_at_scale (g : SmoothRiemannianMetric I M)
     (hmetric : ∀ a b, riemannianEDistOf g a b = ENNReal.ofReal (dist a b))
     {p : M} {R : ℝ} (hR : 0 < R) {C : Type*} [MetricSpace C] {o : C} {δ ε e : ℝ}

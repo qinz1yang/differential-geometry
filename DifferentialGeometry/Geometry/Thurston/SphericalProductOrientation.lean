@@ -10,32 +10,16 @@ import Mathlib.Geometry.Euclidean.Inversion.Calculus
 import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
 import Mathlib.Analysis.InnerProductSpace.Adjoint
 
-/-!
-# Product isometries commuting with a local diffeomorphism into an oriented manifold
-
-Chapter 7, packet P8b. If `f : S² × ℝ → M` is a local diffeomorphism into an oriented
-`3`-manifold and `f ∘ cylinderAct γ = f`, then `γ = (A, b)` preserves orientation:
-`det A = lineSign b` (`det_eq_lineSign_of_comp_eq`).
-
-The cylinder is identified with `ℝ³ ∖ {0}` by `(x, t) ↦ eᵗ x`
-(`sphereProdRealDiffeomorphPunctured`), where `cylinderAct γ` becomes `x ↦ e^c A x` if `b` is a
-translation and `x ↦ e^c A (x / |x|²)` if `b` is a reflection. Whether `f` carries the standard
-orientation of `ℝ³` to the orientation of `M` is locally constant
-(`IsLocalDiffeomorph.orientation_agreement_isLocallyConstant`), hence constant on the connected
-punctured space, so the conjugated map has positive Jacobian; at a unit vector its derivative is
-`e^c A`, respectively `e^c A` composed with a reflection.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open scoped Manifold ContDiff
 
-namespace GC.Geometry.SphericalProduct
+namespace DifferentialGeometry.Geometry.SphericalProduct
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "CI" => SpatialNeckCylinderModel
@@ -296,4 +280,4 @@ theorem det_eq_lineSign_of_comp_eq (o : ManifoldOrientation (𝓡 3) M 3) (γ : 
 
 end Orientation
 
-end GC.Geometry.SphericalProduct
+end DifferentialGeometry.Geometry.SphericalProduct

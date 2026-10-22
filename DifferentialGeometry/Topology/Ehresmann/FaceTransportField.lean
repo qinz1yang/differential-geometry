@@ -16,7 +16,6 @@ variable {E F H Y : Type*}
   [TopologicalSpace Y] [ChartedSpace H Y] [IsManifold I ∞ Y]
   [T2Space Y] [SigmaCompactSpace Y]
 
-/-- One compactly supported spatial field satisfies the total h and face equations together. -/
 theorem exists_compactSupport_faceTransportField
     (h : Y × ℝ → F) (T : Y × ℝ → ℝ)
     (hh : ContMDiff (I.prod 𝓘(ℝ)) 𝓘(ℝ, F) ∞ h)

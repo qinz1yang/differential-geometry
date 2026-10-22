@@ -1,30 +1,13 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeRimRelIntJN74
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageCornerRegularJN74
 
-/-!
-# Draft 74, FDC03 at the horizontal faces: `M₃ ∩ ∂M₂ = ∂M₂ ∖ relInt_{∂M₂}(horizontal disks)`
-
-Lane S-JUNCTIONS (by S-JUNCTIONS3), G12 (suffix `_JN74`). The field `region_boundary` of the face
-facts, on the actual chain and from FDC03's relative-interior removal (review 78 D78-8: not from
-rank two alone, not from a corner record that presupposes the faces). With
-`H = ∂M₂ ∩ {x ∈ source | T x ≤ 4Δ}` (the horizontal disks, `edge_frontier_H_EFE`):
-
-* `exists_frontier_point_above_JN74` (the key step): a rim point `x ∈ H` (`T x = 4Δ`) is a limit of
-  points of `∂M₂` with `T > 4Δ` (the pair `(T − 4Δ, F)` is a submersion at `x`, so it reaches
-  `(r, 0)`; there `dF ≠ 0` (`db ≠ 0` near the endpoint, `d f₂` onto), so the point is a limit of
-  `{F < 0}`, i.e. lies in `∂M₂`);
-* `mem_relInt_frontier_iff_JN74`: `x ∈ relInt_{∂M₂} H ↔ x ∈ H ∧ T x < 4Δ`;
-* **`frontier_inter_cutM3_JN74`**: `∂M₂ ∩ M₃ = ∂M₂ ∖ relInt_{∂M₂} H`
-  (with `mem_relInt_iff_JN74`: `int_{M₂} M^edge = M^edge ∩ {T < 4Δ}`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Topology DifferentialGeometry.Topology.Ehresmann
 
@@ -59,7 +42,6 @@ variable {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3} {cadj : ℝ}
   {P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
     T V vs ζ Λz oM}
 
-/-- **A rim point of the horizontal disks is a limit of points of `∂M₂` above the level.** -/
 theorem exists_frontier_point_above_JN74
     (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
     (A : SmoothStageBasesOn74 C.toChain)
@@ -140,8 +122,6 @@ theorem exists_frontier_point_above_JN74
     mem_closure_compl_of_mem_closure_neg_JN74 hW hpN hdef hcl
   exact ⟨p₁.1, hpO, mem_frontier_of_mem_closure_compl_JN74 hpM hclM, hpT, p₁.2⟩
 where
-  /-- A `C^∞` submersion to `ℝ²` through `(c, 0)` meets the level
-  `{second coordinate = 0, first coordinate > c}` in every neighborhood. -/
   exists_above_level_of_submersion_JN74
       {T F : X → ℝ} {x : X} {c : ℝ} {A : Set X}
       (hT : ContMDiffAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ T x)
@@ -169,8 +149,6 @@ where
     · have h1 : T z - c = r / 2 := congrArg Prod.fst hzΨ
       exact sub_pos.mp (h1.symm ▸ half_pos hr)
     · exact congrArg Prod.snd hzΨ
-  /-- If `z` is a limit of points where `F < 0`, and near `z` the set `s` is
-  `{F ≥ 0}`, then `z` is a limit of points outside `s`. -/
   mem_closure_compl_of_mem_closure_neg_JN74 {s W : Set X} {F : X → ℝ} {z : X}
       (hW : IsOpen W) (hzW : z ∈ W)
       (hdef : ∀ y : X, y ∈ W → (y ∈ s ↔ 0 ≤ F y))
@@ -180,15 +158,11 @@ where
     rintro y ⟨hy1, hy2⟩ hyS
     have h1 := (hdef y hy2).mp hyS
     exact absurd hy1 (not_lt.mpr h1)
-  /-- A point of `s` that is also a limit of points outside `s` lies in `frontier s`. -/
   mem_frontier_of_mem_closure_compl_JN74 {s : Set X} {z : X}
       (hz : z ∈ s) (hcl : z ∈ closure sᶜ) : z ∈ frontier s := by
     refine ⟨subset_closure hz, ?_⟩
     rw [interior_eq_compl_closure_compl]
     exact not_not.mpr hcl
-  /-- A nonzero descended derivative composed with a surjective edge projection is a
-  nonzero ambient derivative: `dF = d base ∘ d proj` at `p`, `d proj` is onto, and
-  `d base ≠ 0` force `dF ≠ 0`. -/
   mfderiv_ne_zero_of_comp_eq_of_surjective_JN74
       (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
       [ChartedSpace (EuclideanSpace ℝ (Fin 1)) C.edgeBaseOpens_EFE]
@@ -208,15 +182,11 @@ where
     obtain ⟨v, rfl⟩ := hsurj w
     exact congrArg (fun L => L v) h0
 
-
-/-- **The horizontal disks of the chain**: `H = ∂M₂ ∩ {x ∈ source | T x ≤ 4Δ}`
-(`= f₂⁻¹(∂C₂) ∩ {T ≤ 4Δ}` by `edge_frontier_H_EFE`). -/
 abbrev edgeHorizontalDisks_JN74
     (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
     (K₃ : SmoothCompactOneDomain_BCF C.slimBs_ZSP35) : Set X :=
   frontier (edgeM2_EFE C K₃) ∩ Subtype.val '' {x : C.edgeSource_EFE | C.edgeHeight_EFE x ≤ 4 * Δ}
 
-/-- **`relInt_{∂M₂}(H) = H ∩ {T < 4Δ}`**. -/
 theorem mem_relInt_frontier_iff_JN74
     {C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj}
     (A : SmoothStageBasesOn74 C.toChain)
@@ -265,7 +235,6 @@ theorem mem_relInt_frontier_iff_JN74
       have hzle : C.edgeHeight_EFE ⟨z, hzsrc⟩ ≤ 4 * Δ := le_of_lt hzlt
       exact ⟨hzF, ⟨z, hzsrc⟩, hzle, rfl⟩
 
-/-- **FDC03's `region_boundary` on the actual chain**: `∂M₂ ∩ M₃ = ∂M₂ ∖ relInt_{∂M₂}(H)`. -/
 theorem frontier_inter_cutM3_JN74
     (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
     (A : SmoothStageBasesOn74 C.toChain)

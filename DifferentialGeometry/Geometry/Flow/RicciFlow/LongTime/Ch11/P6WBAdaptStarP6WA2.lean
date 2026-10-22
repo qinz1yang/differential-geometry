@@ -1,25 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6WBAdaptLocalP6WA2
 
-/-!
-# 固定 `c*` 收窄版（star）：`hWBlocStar` + SLT 核 / anchor star 孪生（O-CH11-WBADAPT G3，后缀 `_P6WA2`）
-
-R-C11-19 Q4 "可收窄"：SLTLOCAL 的前 slab 局部合同 `hslabsLoc` 要求**每个固定 `c`**（`∀ Rad B c, ∀ᶠ n`），而一次
-小时间 ODE 估计只覆盖受限制的 `c`。G1 的适配实际只用 `c* := 1/(2·max(Ctime, 1))`，故可另作消费者孪生，
-只要求这个固定 `c*`。**两种要求分开写，不混写**：
-* `hWBlocStar_of_shortSLT_guarded_P6WA2`（PROVED）：陈述 = `hWBloc` 类型把 `∃ … c` 去掉、guard 右端固定为
-  `1 / (2 * max (Ctime : ℝ) 1)`（与 SLTPROD `hslabsLoc_cstar_of_hgood_P6SP` 的 `c⋆` 写法逐字一致）
-  （生成器 `build-logs/scratch/O-CH11-WBADAPT/gen3.py` 从 `hWBloc` 文本逐处断言替换）；证明同 G1。
-* `RetainedCoreHistory.eventually_scalar_bound_at_distance_window_local_star_P6WA2`（**PROVED**）：
-  SLT 核局部孪生，前 slab 输入
-  `hslabsLocStar : ∀ Rad B, ∀ᶠ n, … (t n − v)·max (q n) (R(t n, z)) ≤ c* → …`（`c*` 只依赖 `Ctime`）。
-* `RetainedCoreHistory.hanchor0_lateW_local_star_P6WA2` /
-  `ObservedHistory.hanchor0_eventSlab_local_star_P6WA2`（**PROVISIONAL[`hslabsLocStar`]**）：
-  anchor 两层 star 孪生（kernel 帧 `c* = 1/(2·max(Ctime', 1))`）。
-  producer 只需在固定深度 `c*/max(Cg·R, R(z))` 内给导数。
-* consumer：star 孪生 ⇒ G2 的 `∀ c` 孪生（`hslabsLoc Rad B c*` 特化），即 star 的前提弱于 `∀ c` 版。
-**不生产** `hslabsLocStar`；不声称 J10 已去。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -27,21 +7,18 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- `c⋆` 两种写法：`ℝ≥0` 内取 max 再 coe（G1 适配内部）= `ℝ` 内取 max（star 陈述 / SLTPROD）。 -/
 theorem coe_max_one_P6WA2 (C : ℝ≥0) : ((max C 1 : ℝ≥0) : ℝ) = max (C : ℝ) 1 := by
   rw [NNReal.coe_max, NNReal.coe_one]
 
-/-- **`hWBlocStar` ⇐ guarded ShortSLT（`_P6WA2`，PROVED，无 binder）**：`hWBloc` 类型去掉存在量词 `c`，
-前 slab guard 右端固定为 `c* = 1/(2·max(Ctime, 1))`。参数同 G1：`Ĉt := max Ctime 1`、`Bw := θ`。 -/
 theorem hWBlocStar_of_shortSLT_guarded_P6WA2 :
     ∀ (ε : ℝ), ε ≤ coneAccuracy → ∀ (κ C1 C2 : ℝ), 0 < κ → ∀ (Ctime Cgrad : ℝ≥0)
       (phi : ℝ → ℝ), Perelman.AdmissiblePinchingFunction phi → ∀ (A : ℝ), 0 < A →
@@ -135,10 +112,6 @@ theorem hWBlocStar_of_shortSLT_guarded_P6WA2 :
   · intro T hT hTs hTt hTw _ _ z hz _
     exact hnc T hT hTs hTt hTw z hz
 
-/-- **SLT 核局部孪生，固定 `c*`（`_P6WA2`，PROVED）**：`…_window_local_P6SL` 去掉 `hWBloc`，前 slab 输入
-`hslabsLoc`（`∀ c`）收窄为 `hslabsLocStar`（只在 `c* = 1/(2·max(Ctime, 1))`）；
-由 `hWBlocStar_of_shortSLT_guarded_P6WA2` 支付。证明 = SLTLOCAL 原证明逐字
-（只换 obtain 来源与 `hslabsLoc Rad Bw c ↦ hslabsLocStar Rad Bw`）。 -/
 theorem RetainedCoreHistory.eventually_scalar_bound_at_distance_window_local_star_P6WA2
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {Cq θ₀ : ℝ} (hθ₀ : 0 < θ₀)
@@ -248,8 +221,6 @@ theorem RetainedCoreHistory.eventually_scalar_bound_at_distance_window_local_sta
   exact mul_le_mul_of_nonneg_right (hθ n)
     (inv_nonneg.mpr ((records n j hT).static b).neck.scale_pos.le)
 
-/-- **anchor 局部孪生，固定 `c*`（`_P6WA2`，PROVISIONAL[`hslabsLocStar`]）**：`hanchor0_lateW_local_P6SL` 去掉
-`hWBloc`，`hslabsLoc` 收窄为 `hslabsLocStar`；证明逐字（核调用换 star 版）。 -/
 theorem RetainedCoreHistory.hanchor0_lateW_local_star_P6WA2
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi)
@@ -376,9 +347,6 @@ theorem RetainedCoreHistory.hanchor0_lateW_local_star_P6WA2
 
 namespace ObservedHistory
 
-/-- **anchor 处的实际切换（kernel 帧），固定 `c*`（`_P6WA2`，PROVISIONAL[`hslabsLocStar`]）**：
-`hanchor0_eventSlab_local_P6SL` 去掉 `hWBloc`，唯一非 kernel 前提收窄为 `hslabsLocStar`（K 帧 `q := Cg·R`，
-`c* = 1/(2·max(Ctime', 1))`）；证明逐字（lateW 调用换 star 版）。 -/
 theorem hanchor0_eventSlab_local_star_P6WA2
     {ε C1' C2' : ℝ} {Ctime' : ℝ≥0} (hεcone : ε ≤ coneAccuracy) (hC20 : 0 ≤ C2')
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi)
@@ -530,26 +498,4 @@ theorem hanchor0_eventSlab_local_star_P6WA2
 
 end ObservedHistory
 
-/-- consumer（G3）：star 核孪生 ⇒ G2 的 `∀ c` 核孪生（`hslabsLoc` 特化到 `c*`）——star 前提更弱。 -/
-example :
-    type_of% @RetainedCoreHistory.eventually_scalar_bound_at_distance_window_local_P6WA2.{u} := by
-  intro ε hεle κ C1 C2 hκ Ctime Cgrad phi hphi Cq θ₀ hθ₀ H hend s G hG t ht hts y q ρ hq hqy hR hRt
-    p T₀ hT₀ records hcan hradius horder haccuracy hW hslabsLoc hder hgrad hpinch hpinchG hnc hρ D θ
-    hD hθ hnot
-  exact @RetainedCoreHistory.eventually_scalar_bound_at_distance_window_local_star_P6WA2.{u} ε hεle
-    κ C1 C2 hκ Ctime Cgrad phi hphi Cq θ₀ hθ₀ H hend s G hG t ht hts y q ρ hq hqy hR hRt p T₀ hT₀
-    records hcan hradius horder haccuracy hW (fun Rad B => hslabsLoc Rad B _) hder hgrad hpinch
-    hpinchG hnc hρ D θ hD hθ hnot
-
-/-- consumer（G3）：kernel 帧 star anchor ⇒ G2 的 `∀ c` anchor 孪生。 -/
-example :
-    type_of% @ObservedHistory.hanchor0_eventSlab_local_P6WA2.{u} := by
-  intro ε C1' C2' Ctime' hεcone hC20 phi hphi K j t hjt htj D θcap T₀ p δb records yG hcan hpar
-    hθcap hpinch hnot hT₀ hRt Kh hKh σ hσ y hyG R hRpos hRn hRlt κd hκd hvolK Tn aSeed haT hsT has
-    pT seedTrace L hL Cg hCg hgood hwin hdistW hslabsLoc
-  exact @ObservedHistory.hanchor0_eventSlab_local_star_P6WA2.{u} ε C1' C2' Ctime' hεcone hC20 phi
-    hphi K j t hjt htj D θcap T₀ p δb records yG hcan hpar hθcap hpinch hnot hT₀ hRt Kh hKh σ hσ y
-    hyG R hRpos hRn hRlt κd hκd hvolK Tn aSeed haT hsT has pT seedTrace L hL Cg hCg hgood hwin
-    hdistW (fun Rad B => hslabsLoc Rad B _)
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

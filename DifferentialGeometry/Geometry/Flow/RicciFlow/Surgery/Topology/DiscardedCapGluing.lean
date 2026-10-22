@@ -6,7 +6,7 @@ noncomputable section
 
 open Set Function
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.CutCapTopology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.CutCapTopology
 
 variable {M Q D N Y : Type*} [TopologicalSpace M] [TopologicalSpace Q]
   [TopologicalSpace D] [TopologicalSpace N] [TopologicalSpace Y]
@@ -139,9 +139,9 @@ theorem exists_unique_continuousMap_discarded_of_compact_core
     isCompact_iff_compactSpace.mp E.isClopen_retainedCore.isOpen.isClosed_compl.isCompact
   exact E.exists_unique_continuousMap_discarded_of_boundary_eq fCore fCap hboundary
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.CutCapTopology
+end DifferentialGeometry.RicciFlow.Surgery.Topology.CutCapTopology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.CutCapTopology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.CutCapTopology
 
 variable {M Q D N Y : Type*} [TopologicalSpace M] [TopologicalSpace Q]
   [TopologicalSpace D] [TopologicalSpace N] [TopologicalSpace Y]
@@ -204,4 +204,4 @@ theorem discardedDesc_surjective_of_cover
   · obtain ⟨b, x, rfl⟩ := mem_iUnion.mp hy
     exact ⟨E.discardedCap b.1 b.2 x, E.discardedDesc_cap fCore fCap hboundary b x⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.CutCapTopology
+end DifferentialGeometry.RicciFlow.Surgery.Topology.CutCapTopology

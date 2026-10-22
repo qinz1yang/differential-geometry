@@ -6,7 +6,7 @@ noncomputable section
 open Set Filter Topology DifferentialGeometry
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.StandardCap
 
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 
@@ -97,4 +97,4 @@ theorem metricTruncation_complete (g : SmoothRiemannianMetric (𝓡 3) E3)
   RiemannianMetricComplete.of_lower metric_complete (lt_min hell zero_lt_one)
     (metricTruncation_lower g R hR ell hlower)
 
-end DifferentialGeometry.PDE.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.StandardCap

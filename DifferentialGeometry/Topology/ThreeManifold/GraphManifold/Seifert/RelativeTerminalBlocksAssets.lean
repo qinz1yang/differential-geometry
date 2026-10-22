@@ -1,26 +1,17 @@
-import
-DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeTerminalBlocksKept
-import
-DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeTerminalBlocksTransfer
-
-/-!
-# Composition and interior restriction of actual piece transfers
-
-Full compact transfers compose with their exact half collars. Their interior restrictions
-transport geometries without changing the model or replacing the compact carrier.
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeTerminalBlocksKept
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeTerminalBlocksTransfer
 
 set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
-open GC.Topology (componentCarrier)
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry.Topology (componentCarrier)
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert.PieceTransfer
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.PieceTransfer
 
 variable {W V Z : CompactCarrier.{u}} {T : TorusPresentation W} {U : TorusPresentation V}
   {R : TorusPresentation Z} {i : Fin T.components.count} {j : Fin U.components.count}
@@ -63,4 +54,4 @@ theorem relativeGeometry_model (τ : PieceTransfer T i U j)
       (M := U.cutCarrier.pieceInterior (U.components.piece j))
     (τ.relativeGeometry g).model = g.model := rfl
 
-end GC.Seifert.PieceTransfer
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.PieceTransfer

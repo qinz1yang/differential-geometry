@@ -1,24 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6TracedDepthP6D2
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.AdapterGood_P6L
 
-/-!
-# P6 收口（条件形）：selection 的 `¬Good` 序列与 L7 任意深度 + L8 恢复矛盾（O-CH11-P6D2 G4）
-
-后缀 `_P6D2`。把 G3 consumer `exists_eventually_hasSpatialCanonicalTimeControl_extendAt_P6D2`（htraced
-子列喂 P6D G2：坏点子列 eventually **完整** `HasSpatialCanonicalTimeControl ε C C C.toNNReal`）与 P6A3
-的 AD-good `false_of_not_good_of_eventually_good_P6L` 接起来：常数预选 `C ≤ C1'`、`C ≤ C2'`、
-`C.toNNReal ≤ Ctime'`（D-9.2），则 `RetainedCoreHistory` + `extendAt` 坏点序列不能处处
-`¬ HasSpatialCanonicalTimeControl ε C1' C2' Ctime'`。
-
-**这是 P6 反证的收口型检查**；仍是条件定理，条件 = 数据前提（records / pinching / slab 导数 /
-`¬ CapWindowPoint` / `hRt`）+ 基点 anchor `hanchor0` + trace-local `hseed` / `hkappa` / `hwit` /
-`hbcad`。
-把 point selection（`ST/CanonicalTimeControlPointSelection:55`）的坏点喂进来还缺（精确陈述见
-`build-logs/resume/state-O-CH11-P6D2.md` 的 L9–L11 段）：selection 的 Good 区 ⇒ `hwit`（需距离
-confinement `hdist`，R-C11-2 D-5）、`hanchor0`（`SLT:249_P6L`）、`hbcad`（更早时刻的 BCAD），以及
-slice ↔ `RetainedCoreHistory` 终端 incoming slab 的桥（P6A3 G5 注 (b)）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -27,16 +9,14 @@ open Set Filter
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold NNReal Topology ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
 namespace ObservedHistory
 
-/-- **P6 收口（条件形）**：预选常数下，`extendAt` 坏点序列处处 `¬Good(ε, C1', C2', Ctime')` 与
-G3（L7 任意深度 htraced）+ P6D G2（L8 恢复）矛盾。 -/
 theorem false_of_not_good_extendAt_P6D2 :
     ∃ epsW : ℝ, 0 < epsW ∧ ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW →
     ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} →
@@ -148,4 +128,4 @@ theorem false_of_not_good_extendAt_P6D2 :
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

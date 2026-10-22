@@ -11,10 +11,10 @@ open Set Bundle Manifold Filter DifferentialGeometry DifferentialGeometry.Tensor
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Analysis
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.Integral.DivergenceTheorem
+open DifferentialGeometry.RicciFlow DifferentialGeometry.Integral.DivergenceTheorem
 open DifferentialGeometry.Analysis
 open scoped Manifold ContDiff BigOperators Topology
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
 private theorem pi_jet_continuous {E F A : Type*}
@@ -150,4 +150,4 @@ theorem contMDiffOn_and_equation_Icc_of_spatial_jets
   have hgram := closed_metric_gram g α β hab hjets hpde
   exact ⟨hgram, equation_closed g α β hab hgram hpde⟩
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

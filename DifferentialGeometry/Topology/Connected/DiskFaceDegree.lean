@@ -2,8 +2,6 @@ import DifferentialGeometry.Topology.Manifold.OneManifold.BoundaryCount
 import DifferentialGeometry.Topology.Surface.Recognition.DiskFaceRecognition
 import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.Decomposition
 
-/-! # Disk incidence degree from actual one-manifold boundaries -/
-
 set_option autoImplicit false
 
 open Set Function Metric

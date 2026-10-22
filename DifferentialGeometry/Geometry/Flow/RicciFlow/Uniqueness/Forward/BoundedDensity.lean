@@ -6,7 +6,7 @@ import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.MetricCompar
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Analysis DifferentialGeometry.Analysis.ODE
@@ -131,4 +131,4 @@ theorem forward_unique_on_Ioo_of_uniform_bounds_of_bounded_density_tendsto_zero 
         (sq_nonneg _)).trans_eq (mul_comm _ _)
   · exact Eventually.of_forall hzero
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

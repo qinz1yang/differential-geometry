@@ -1,27 +1,17 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.SolidTorusEdgeBaseSTR
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.SolidTorusEdgeBaseSTR
 import DifferentialGeometry.Topology.Manifold.Interval.Immersion
-
-/-!
-# S-SOLIDTORUS2 (suffix `_STR`), G2 part 5: the edge bundle of the rows and its component models
-
-`edgeBundle_STR Z = edgeBundle74 A D F` is the actual restriction of the edge stage to
-`edgeBaseOpen = ⊤`. Its closed base `C₂ = {0 ≤ t ≤ 1}` has ONE interval component and no circle
-component; `edgeComponentModels_STR Z : EdgeComponentModels (edgeBundle_STR Z)` registers it: the
-interval parametrization `t ↦ t`, the two endpoints `t = 0, 1` and the whole `D² × [0, 1]` handle.
--/
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold.Assembly.FC39P0.SolidTorusSTR
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.SolidTorusSTR
 
-open GC.GraphManifold.Assembly.FC39P0.SolidTorusSTI GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.SolidTorusSTI DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 local instance carrierCharts_ModelsSTR : ChartedSpace (EuclideanHalfSpace 3) Wc.Carrier := by
   change ChartedSpace (EuclideanHalfSpace 3) solidTorusSet.{0}
@@ -36,7 +26,6 @@ attribute [local instance] DifferentialGeometry.Topology.Handle.closedCellCharte
 
 variable (Z : ZeroDomains Wc)
 
-/-- **The edge bundle of the rows**: the actual restriction of the edge stage to `⊤`. -/
 abbrev edgeBundle_STR : EdgeBundle Wc :=
   edgeBundle74 (stageGeometry_STR Z) (cutChoice_STR Z) (edgeFacts_STR Z)
 
@@ -80,21 +69,16 @@ theorem rim_eq_STR (c : Base1_STR) :
     fin_cases i
     simp
 
-
-/-! ## The one interval component -/
-
 theorem isPreconnected_cbase_STR :
     IsPreconnected (Subtype.val ⁻¹' edgeC2_STR : Set Base1_STR) := by
   rw [cbase_eq_STR]
   exact coordHomeo_STR.isPreconnected_preimage.mpr isPreconnected_Icc
 
-/-- The point `t = 0` of the edge base. -/
 def cbasePoint_STR : Base1_STR := ⟨EuclideanSpace.single (0 : Fin 1) 0, trivial⟩
 
 theorem cbasePoint_mem_STR : cbasePoint_STR ∈ (Subtype.val ⁻¹' edgeC2_STR : Set Base1_STR) := by
   exact ⟨le_refl (0 : ℝ), zero_le_one⟩
 
-/-- The unique component of `C₂`. -/
 def cbaseComp_STR : ActualComponent (Subtype.val ⁻¹' edgeC2_STR : Set Base1_STR) :=
   ActualComponent.of cbasePoint_mem_STR
 
@@ -109,7 +93,6 @@ theorem actualComponent_eq_STR (C : ActualComponent (Subtype.val ⁻¹' edgeC2_S
   rw [hC, cbaseComp_val_STR]
   exact isPreconnected_cbase_STR.connectedComponentIn hx
 
-/-- The component equivalence of the models. -/
 def componentEquiv_STR :
     (Fin 1 ⊕ Fin 0) ≃ ActualComponent (Subtype.val ⁻¹' edgeC2_STR : Set Base1_STR) where
   toFun _ := cbaseComp_STR
@@ -120,7 +103,6 @@ def componentEquiv_STR :
     · exact j.elim0
   right_inv C := (actualComponent_eq_STR C).symm
 
-/-- The interval parametrization `t ↦ (t)` of the closed edge base. -/
 def intervalBase_STR (t : Icc (0 : ℝ) 1) : Base1_STR :=
   ⟨EuclideanSpace.single (0 : Fin 1) t.val, trivial⟩
 
@@ -145,7 +127,6 @@ theorem intervalBase_range_STR :
     fin_cases i
     simp
 
-
 theorem eq_single_STR (v : EuclideanSpace ℝ (Fin 1)) :
     v = EuclideanSpace.single (0 : Fin 1) (v 0) := by
   ext i
@@ -157,7 +138,6 @@ theorem endpoint_mem_frontier_STR (b : Bool) :
   rw [frontier_cbase_STR]
   cases b <;> simp [intervalBase_STR, iccEnd]
 
-/-- The two endpoints of the edge base. -/
 def endpointEquiv_STR : (Fin 1 × Bool) ≃
     {c : Base1_STR // c ∈ frontier (Subtype.val ⁻¹' edgeC2_STR : Set Base1_STR)} where
   toFun p := ⟨intervalBase_STR (iccEnd p.2), endpoint_mem_frontier_STR p.2⟩
@@ -185,7 +165,6 @@ def endpointEquiv_STR : (Fin 1 × Bool) ≃
     · rw [decide_eq_true h1, eq_single_STR c.val, h1]
       simp [iccEnd]
 
-
 theorem wholeComponent_eq_STR :
     (edgeBundle_STR Z).wholeComponent cbaseComp_STR = handleSet_STR := by
   ext y
@@ -207,8 +186,6 @@ theorem wholeComponent_eq_STR :
     rw [edgeProj_eq_single_STR hy]
     exact ht
 
-/-- **The component models of the edge bundle**: one interval component `[0, 1]`, no circle
-component. -/
 def edgeComponentModels_STR : EdgeComponentModels (edgeBundle_STR Z) where
   intervalCount := 1
   circleCount := 0
@@ -253,4 +230,4 @@ def edgeComponentModels_STR : EdgeComponentModels (edgeBundle_STR Z) where
   circleTriv_disk j := j.elim0
   circleTriv_rim j := j.elim0
 
-end GC.GraphManifold.Assembly.FC39P0.SolidTorusSTR
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.SolidTorusSTR

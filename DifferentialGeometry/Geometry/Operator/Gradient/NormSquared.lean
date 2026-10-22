@@ -3,7 +3,6 @@ import DifferentialGeometry.Geometry.Curvature.Riemann.Defs
 import DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.Riemannian
 import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
 
-
 noncomputable section
 
 open DifferentialGeometry.Integral.DivergenceTheorem

@@ -9,7 +9,7 @@ open Set Filter
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -70,4 +70,4 @@ theorem continuous_product_solution_family_of_initial_agreement
       (curveShorteningLocalUniqueness_of_compact Bhat.toSmoothMetricWindow)
   exact continuous_productCurve_of_continuous_map A e (uniqueDiffOn_Icc B.lt) solutions hmap
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening

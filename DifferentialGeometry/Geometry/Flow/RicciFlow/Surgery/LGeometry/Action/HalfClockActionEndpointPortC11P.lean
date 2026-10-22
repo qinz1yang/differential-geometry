@@ -1,36 +1,17 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.PhysicalWeightedStageAttainment
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.ClosedEventWeightedMinimum
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.DistinctPoleWeightedTemporalSupport
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ParabolicSeedVolume
-
-/-!
-# S-CH11-FIX9 port of astra `HalfClockActionEndpoint`（`PortC11P`）
-
-来源：donor `HalfClockActionEndpoint.lean`（Jui-Hui `chapter11-astra` @ `a73e4bdbfd`）。
-donor 文本在本树 elaboration 失败。本 port 只有 elaboration 层面修补（no statement / definition /
-proof idea altered；不加 `set_option`）：
-* `hMstage`：`simp only [Mweight, tracedPhysicalWeightedMinimum, dite_eq_left hseedHalf]` 之后剩
-  `sInf (range … (H.activeStage ⟨↑t - b ^ 2, _⟩) …) = sInf (range … first …)`（`first` 是 let）
-  → 补 `rfl`；
-* `hl` / `hevent` / `hendclock` 的 `simpa only [hi] using …`（`hi : first = i.succ`，`first` 是 let，
-  simp 不展开）→ `rw [← hi]; exact …`；
-* `hev`：`(Ioi_mem_nhds hb).and …` 的 `Ioi 0 ∈ 𝓝 b` 不能用 `.and` 的点记号 → 先 `have h0 : ∀ᶠ w in 𝓝 b,
-  0 < w := Ioi_mem_nhds hb` 再 `h0.and …`。
-* `hexponent` 的 `field_simp [hr.ne', hsqrt.ne'] <;> ring`：`field_simp` 已关掉目标，`ring` 永不执行 →
-  删去；`hcut` 的 `field_simp [hr.ne'] <;> ring`（`<;>` 触发 unnecessarySeqFocus）→ 换行 `ring`。
-
-原路径 `HalfClockActionEndpoint` 是只 import 本文件的 re-export shim。
--/
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.PhysicalWeightedStageAttainmentPortC11P
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.ClosedEventWeightedMinimumPortC11P
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.DistinctPoleWeightedTemporalSupportPortC11P
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ParabolicSeedVolumePortC11P
 
 set_option autoImplicit false
 noncomputable section
 
 open Set Filter
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 universe u
 
 theorem exists_half_clock_action_endpoint_and_seed_volume_of_traced_bound
@@ -41,7 +22,7 @@ theorem exists_half_clock_action_endpoint_and_seed_volume_of_traced_bound
     (hscalar : ∀ y, -3 / a₀ ≤ metricScalarAt (H.initialMetric 0) y)
     (t : Icc (0 : ℝ) H.horizon) (p x : (H.stageAt t).Carrier)
     (r A : ℝ) (hA : 0 < A) (hT : 2 * r ^ 2 < t.val)
-    (hseed : GC.LongTime.hasSmallParabolicCurvature H t p r)
+    (hseed : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature H t p r)
     (hvolume : ENNReal.ofReal (A⁻¹ * r ^ 3) ≤
       DifferentialGeometry.Geometry.Collapse.ballVolume (H.stageMetric (H.activeStage t) t) p r)
     (aSeed : Icc (0 : ℝ) H.horizon) (hSeedTime : aSeed ≤ t)
@@ -233,10 +214,10 @@ theorem exists_half_clock_action_endpoint_and_seed_volume_of_traced_bound
     rw [riemannianEDistOf_self]
     exact ENNReal.ofReal_pos.mpr (by positivity)
   have hv : t.val - r ^ 2 ≤ a.val := by rw [← hSeedClock]; exact has
-  have htraceVolume := (GC.LongTime.hasSmallParabolicCurvature.volume_lower_along_nearby_trace
+  have htraceVolume := (DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature.volume_lower_along_nearby_trace
     hseed hvolume hy a hat hv).2
     (seedTrace.restrictFirst (H.activeStage_mono has) hle)
   refine ⟨q, L, action, hq, hL, hLbound, hnear, hactionMem, hactionLt, hcoefficient, ?_⟩
   exact htraceVolume
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

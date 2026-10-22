@@ -1,7 +1,6 @@
 import DifferentialGeometry.Analysis.Calculus.CutoffAdjustment
 import DifferentialGeometry.Analysis.Calculus.AdjustmentProjections
 import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
-
 import DifferentialGeometry.Analysis.InnerProductSpace.PrunedGraphRank
 import DifferentialGeometry.Analysis.InnerProductSpace.FiniteNormalReduction
 
@@ -19,7 +18,6 @@ variable {V E H : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
   [NormedAddCommGroup H] [InnerProductSpace ℝ H]
   [FiniteDimensional ℝ V] [FiniteDimensional ℝ E]
 
-/-- The actual graph identity produces the lower margin of its actual differential. -/
 theorem finite_packet_actual_graph_rank (Φ : E → H) (Q : H →L[ℝ] E)
     (hQ : ‖Q‖ ≤ 1) (hgraph : ∀ u, Q (Φ u) = u)
     (η : V → E) (f : V → H) (x : V)
@@ -46,7 +44,6 @@ theorem finite_packet_actual_graph_rank (Φ : E → H) (Q : H →L[ℝ] E)
   exact ContinuousLinearMap.projected_range_surjective_of_approximation _ _ _ ha he hl
     hlower hT hL herror
 
-/-- Actual pruning identities are differentiated; derivative commutation is not assumed. -/
 theorem finite_packet_actual_pruned_rank (Φ : E → H) (K : H →L[ℝ] H)
     (Q : H →L[ℝ] E) (hK : ‖K‖ ≤ 1) (hQ : ‖Q‖ ≤ 1)
     (hgraph : ∀ u, Q (K (Φ u)) = u)
@@ -75,7 +72,6 @@ theorem finite_packet_actual_pruned_rank (Φ : E → H) (K : H →L[ℝ] H)
   exact ContinuousLinearMap.pruned_graph_range_surjective_of_approximation _ _ _ _ _
     hK hQ hQT hKD ha he hl hT hL herror
 
-/-- Actual positive weights are normalized before the finite normal reduction. -/
 theorem finite_packet_normalized_normal_reduction [FiniteDimensional ℝ H]
     {A : Type*} (S : Finset A) (hS : S.Nonempty) (L : A → Submodule ℝ H)
     (x : A → H) (w : A → ℝ) (hw : ∀ i ∈ S, 0 < w i)
@@ -96,7 +92,6 @@ theorem finite_packet_normalized_normal_reduction [FiniteDimensional ℝ H]
     (fun i => w i / ∑ j ∈ S, w j) hnorm hdim (Ici (1 / 2 : ℝ)) (by norm_num) z
 
 omit [FiniteDimensional ℝ V] [FiniteDimensional ℝ E] in
-/-- The literal adjustment retains its complementary projection and only enlarges fibres. -/
 theorem finite_packet_adjustment_ledger {Z : Type*}
     [NormedAddCommGroup Z] [NormedSpace ℝ Z]
     (K : H →L[ℝ] Z) (J : E →L[ℝ] H) (hKJ : K.comp J = 0)

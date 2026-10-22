@@ -4,17 +4,15 @@ import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactne
 
 set_option autoImplicit false
 
-/-! # CH12-CX6: canonical convergence survives isometric change of the limit carrier -/
-
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open Set Filter TopologicalSpace
 open scoped Manifold ContDiff Topology
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 attribute [local instance] PointedRiemannianManifold.topology
@@ -124,4 +122,4 @@ theorem exists_canonical_subseq_convergence_CX6
       exact (hn₀ n hn).2)
   exact ⟨C', hC'⟩
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

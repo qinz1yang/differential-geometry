@@ -1,20 +1,15 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.LensLift
 
-/-!
-The actual L(2,1) quotient equals projective three-space with its orientation, and the lifted
-lens presentation gives the explicit two-solid-torus Raw data on that projective model.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
 open scoped Manifold ContDiff
 
 universe u
 
-namespace GC.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 theorem lensSpaceLift_two_one_eq :
     lensSpaceLift.{u} 2 1 isCoprime_one_right = projectiveThreeSpaceLift.{u} := by
@@ -60,7 +55,6 @@ theorem projectiveThreeSpaceLensRawGraphPresentation_matching_eq :
       linearTorusDiffeomorph (lensMatrixUnit 2 1 isCoprime_one_right) := by
   rfl
 
-
 theorem nonempty_rawGraphPresentation_projectiveThreeSpaceLift_lens :
     Nonempty (RawGraphPresentation (NoCuts.carrier projectiveThreeSpaceLift.{u})) := by
   exact ⟨projectiveThreeSpaceLensRawGraphPresentation.{u}⟩
@@ -76,6 +70,4 @@ theorem exists_rawGraphPresentation_of_projectiveThreeSpaceLift_diffeomorph
   obtain ⟨hc₀, hp₀, he₀⟩ := projectiveThreeSpaceLensRawGraphPresentation_counts.{u}
   exact ⟨G, hc.trans hc₀, hp.trans hp₀, he.trans he₀⟩
 
-
-
-end GC.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

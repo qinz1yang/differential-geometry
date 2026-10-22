@@ -4,8 +4,6 @@ import DifferentialGeometry.Topology.Ehresmann.CircleFibreTransport
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import DifferentialGeometry.Geometry.Metric.PolarCoordinates
 
-/-! Actual angular and positive-radius cap maps with the genuine cylindrical metric. -/
-
 set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Riemannian
@@ -127,7 +125,7 @@ theorem capAngle_round_pullback (q : AddCircle (1 : ℝ))
   have hflat := AddCircle.flatMetric_inner_mfderiv_coe t ar br
   exact hl.trans (congrArg (fun r : ℝ => (2 * Real.pi) ^ 2 * r) hflat.symm)
 
-open DifferentialGeometry.PDE.RicciFlow.StandardCap
+open DifferentialGeometry.RicciFlow.StandardCap
 theorem cap_plane_polar_inner {e : E2} (he : ‖e‖ = 1) {v w : E2}
     (hv : ⟪e, v⟫_ℝ = 0) (hw : ⟪e, w⟫_ℝ = 0) {r : ℝ} (hr : 0 < r) (s t : ℝ) :
     surfaceMetric.inner (r • e) (s • e + r • v) (t • e + r • w) =

@@ -27,7 +27,6 @@ variable {M' : Type u} [TopologicalSpace M'] [ChartedSpace H M'] [IsManifold I �
   [T2Space M'] [T2Space (TangentBundle I M')] [SigmaCompactSpace M']
   [ConnectedSpace M'] [T3Space M']
 
-
 def MapMetricApproximationOn.ofBounds
     {N' : Type u} [TopologicalSpace N'] [ChartedSpace H N'] [IsManifold I ∞ N']
     (K : Set M') (eps : ℝ) (p : ℕ) (F : M' → N')

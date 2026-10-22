@@ -1,24 +1,6 @@
 import DifferentialGeometry.Analysis.ODE.GeodesicLimits.MetricChristoffel
 import DifferentialGeometry.Geometry.Geodesic.Naturality.MetricSpray
 
-/-!
-# LC50 binding kernel: chart geodesics of actual pullback metrics converge in `C¹`
-
-Blueprint LC50 (A:22511), chart step: the lifts `j_i⁻¹ ∘ σ_i` of source geodesics `σ_i` are geodesics of
-the ACTUAL pullbacks `h_i = j_i^* g_i`; in a chart of `N` their coefficient fields `b i` converge in `C¹`
-to those of `g`, so the lifts converge in `C¹` to the `g`-geodesic with the limit initial data.
-
-Chart data, for each `i`: a chart of `M_i` with coefficient field `c i` of `g_i` on `V i`, and the
-transition `ψ i : V i → U` (`= chart_N ∘ j_i⁻¹ ∘ chart_{M_i}⁻¹`). The ACTUAL-pullback relation is
-`c i = (ψ i)^* (b i)` (`hpull`), which is the chain rule for `mfderiv` applied to
-`j_i ∘ chart_N⁻¹ ∘ ψ i = chart_{M_i}⁻¹`; no inverse function theorem is needed.
-
-* `hasDerivWithinAt_pushforward_geodesic`: the image under `ψ` of a `c`-geodesic (in phase form) is a
-  `b`-geodesic, where `c = ψ^* b` (from the tree's `isIntegralCurveOn_tangent_lift_geodesic` and
-  `fderiv_fderiv_eq_raisedKoszulOp_of_pullback`).
-* `tendstoUniformlyOn_of_pullback_geodesics`: CM4.c for these pushed-forward source geodesics.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -31,7 +13,6 @@ namespace DifferentialGeometry.Analysis.ODE.GeodesicLimits
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
   [ContinuousDualEquiv F]
 
-/-- The `ψ`-image of a geodesic of `c = ψ^* b` is a geodesic of `b` (phase form, within `s`). -/
 theorem hasDerivWithinAt_pushforward_geodesic {U V : Set F} (hU : IsOpen U) (hV : IsOpen V)
     {b c : F → F →L[ℝ] F →L[ℝ] ℝ} {ψ : F → F}
     (hb : ContDiffOn ℝ 1 b U) (hbsymm : ∀ y ∈ U, ∀ u v : F, b y u v = b y v u)
@@ -65,13 +46,6 @@ theorem hasDerivWithinAt_pushforward_geodesic {U V : Set F} (hU : IsOpen U) (hV 
     (p := (ψ (x t), fderiv ℝ ψ (x t) (x' t)))).comp_hasDerivWithinAt t h
   exact ⟨h1, h2⟩
 
-/-- **LC50 binding kernel (chart form).** Let `b i` (the chart coefficients of the actual pullbacks
-`j_i^* g_i`) be `C¹`, symmetric and coercive on an open `U`, converging in `C¹` on compact subsets of
-`U` to a `C²` coercive field `bInf` (the chart coefficients of `g`). For each `i` let `c i = (ψ i)^* (b i)`
-on `V i` (the chart coefficients of `g_i`) and let `(x i, x' i)` be a `c i`-geodesic on `[t₀, t₁]`
-(a source geodesic in a chart of `M_i`). If the pushed-forward initial data converge to those of a
-`bInf`-geodesic `(cInf, cInf')` in `U`, then the pushed-forward curves and their velocities converge
-uniformly on `[t₀, t₁]` to `cInf` and `cInf'` (the whole sequence). -/
 theorem tendstoUniformlyOn_of_pullback_geodesics {U : Set F} (hU : IsOpen U)
     (b : ℕ → F → F →L[ℝ] F →L[ℝ] ℝ) (bInf : F → F →L[ℝ] F →L[ℝ] ℝ)
     (hb : ∀ i, ContDiffOn ℝ 1 (b i) U) (hbsymm : ∀ i, ∀ y ∈ U, ∀ u v : F, b i y u v = b i y v u)

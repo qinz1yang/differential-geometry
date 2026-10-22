@@ -1,30 +1,13 @@
 import DifferentialGeometry.Geometry.Fibration.ActualSlimRawAlignment
 import DifferentialGeometry.Geometry.Fibration.ActualZeroMeetingClauses
 
-/-!
-# SGP01: the actual slim comparison list (the whole row)
-
-Blueprint `master207B.tex`, SGP01 (`lem:fibration-slim-comparison-list`, B:4353–4408), on the final
-family with LC62's local comparison `P : LocalChartPacketsR`, `L = 10⁶Δ`, `ℓ = 10⁵Δ`,
-`D_i = B(i, .95Lρ(i))`, `J_i = sgpSlimList P.slim i` (C14-SGP's list: slim centres whose CLOSED
-cutoff support meets `D_i`):
-
-* `SlimCentre.dist_lt_of_abs_coord_le_ZERO`: LFR20.2 (the slim chart's `enclosure`) in physical
-  form: `|η_j| ≤ 905·10³Δ` on `B(j, Lρ(j))` puts the point in `B(j, .91Lρ(j))`.
-* `sgpSlimList_ncard_le_ZERO`: `|J_i| ≤ N_*`, `N_* = egp02SlimCount` (LC87's numerical slim
-  multiplicity constant, chosen before `Δ` and noncollapse): every listed centre has `i` within
-  `2·10⁶Δρ(j)` (meeting point, `.91L`-support, `.99 < s_j`).
-* `sgp01_row`: `i ∈ J_i`, `|J_i| ≤ N_*`, (SL), the zero clauses (`sgp01_zero_clauses`, C14-ZERO
-  G1) and the plateau `{|η_i| ≤ 8ℓ} ⊂ B(i, .91Lρ(i)) ⊂ D_i` (strictly inside `D_i`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology NNReal
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -42,26 +25,21 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
 
-/-- The model metrics of `LocalChartPacketsR`, as a named local instance. -/
 local instance instMetricNS_ZERO
     (P : LocalChartPacketsR X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPacketsR`, as a named local instance. -/
 local instance instChartedNS_ZERO
     (P : LocalChartPacketsR X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPacketsR`, as a named local instance. -/
 local instance instMetricCS_ZERO
     (P : LocalChartPacketsR X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- **LFR20.2 in physical form**: at a slim centre `j`, a point of `B(j, Lρ(j))` with
-`|η_j| ≤ 905·10³Δ` lies in `B(j, .91Lρ(j))`. -/
 theorem SlimCentre.dist_lt_of_abs_coord_le_ZERO {β₁ : ℝ} {j : X}
     (c : SlimCentre X g hmetric ρ hρ β₁ Δ σs K j) {x : X} (hx : x ∈ ball j (10 ^ 6 * Δ * ρ j))
     (hη : |c.coord x| ≤ 905 * 10 ^ 3 * Δ) : dist x j < 91 / 100 * (10 ^ 6 * Δ) * ρ j := by
@@ -83,9 +61,6 @@ theorem SlimCentre.dist_lt_of_abs_coord_le_ZERO {β₁ : ℝ} {j : X}
   change @dist X mX.toDist x j < 91 / 100 * (10 ^ 6 * Δ) * ρ j
   linarith
 
-/-- **SGP01, the count**: `|J_i| ≤ N_*` with the numerical `N_* = egp02SlimCount` (LC87's slim
-multiplicity constant). A listed centre `j` has its closed support within `.91Lρ(j)` of `j` and
-`.99 < ρ(j)/ρ(i)`, so `d(i, j) < .95Lρ(i) + .91Lρ(j) < 2Lρ(j)`. -/
 theorem sgpSlimList_ncard_le_ZERO
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc) (hΔ : 0 < Δ)
     (hΛ : 0 ≤ Λ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (i : X) :
@@ -116,12 +91,6 @@ theorem sgpSlimList_ncard_le_ZERO
   have hS := Set.ncard_le_ncard hsub (L.slim.finite_centres.inter_of_left _)
   exact (Nat.cast_le.mpr hS).trans (L.slim.multiplicity i)
 
-/-- **SGP01** (`lem:fibration-slim-comparison-list`) on `LocalChartPacketsR`, at a slim centre `i`
-(`L = 10⁶Δ`, `ℓ = 10⁵Δ`, `D_i = B(i, .95Lρ(i))`, `LΛ < 10⁻⁵`, `T ≥ 1600L`, `e < 1/40`,
-`0 ≤ σs ≤ 1/100`): `i ∈ J_i`; `|J_i| ≤ N_*`; (SL) `.99 < s_j < 1.01`, `d(i, j) < 2Lρ(i)`; at most
-one zero support meets `D_i`, and a meeting one has `R₀/R_i ≥ T/20` and the whole `D_i` inside its
-buffered shell `3R₀/20 < d(k, ·) < 19R₀/20`; every point of the original set `{|η_i| ≤ 8ℓ}` (in the
-coordinate domain `B(i, Lρ(i))`) lies in `B(i, .91Lρ(i))`, strictly inside `D_i`. -/
 theorem sgp01_row
     (P : LocalChartPacketsR X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (he : e < 1 / 40)

@@ -1,25 +1,12 @@
 import DifferentialGeometry.Geometry.Thurston.ScrewLift
 
-/-!
-# Screws and fibre translations of the flat connection models in plane coordinates
-
-Lane B3 (design `docs/geometrization/handoffs/20261004-design-b3-closed-triangle-assembly.md`,
-§2.1). For the two connection models with flat base (`E³` and `Nil`, connection curvature `c`),
-X14's recentering is affine, `recentre v x = x + v + (0, 0, -c (v × x)/2)` with
-`v × x = v₀ x₁ - v₁ x₀` (`recentre_flat_apply`), so the clockwise screw about the fibre over `v`
-is, in the plane coordinate `z = x₀ + i x₁`, `z ↦ v + e^{-2πi/p} (z - v)` with fibre component
-`t ↦ t - ℓ q/p - c (v × (e^{-2πi/p} (z - v) - (z - v)))/2` (`planeOf_screwAt_flat`,
-`screwAt_flat_two`). Fibre translations are isometries of every cone profile
-(`fibreTranslation_isometry`) and act by `t ↦ t + s` (`fibreTranslation_apply'`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 open DifferentialGeometry
 open scoped Manifold ContDiff
 
-namespace GC.Geometry
+namespace DifferentialGeometry.Geometry
 
 def planeCrossC (v w : ℂ) : ℝ := v.re * w.im - v.im * w.re
 
@@ -144,4 +131,4 @@ theorem fibreTranslation_two (s : ℝ) (x : ModelCoordinates) :
   rw [fibreTranslation_apply']
   simp [fibreShift]
 
-end GC.Geometry
+end DifferentialGeometry.Geometry

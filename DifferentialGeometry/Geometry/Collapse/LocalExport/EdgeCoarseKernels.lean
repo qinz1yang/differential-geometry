@@ -2,24 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.StrongEdgeFullCollarCover
 import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeChart
 import DifferentialGeometry.Geometry.Collapse.RankOneValueCoordinates
 
-/-!
-# The strong-edge charts with their recorded coarse-border composite (review-42 packet (iv))
-
-LFR44 (`exists_strong_edge_full_collar_cover`, F7) builds at every strong edge centre `p` the plane
-comparison map `Qn = ρ(p)⁻¹ Q_p` from LFR32's physical coarse-border chart `Q_p` (the composite of
-the centre's strong maps, `exists_physical_coarse_border_chart_with_splitting`), with
-`(Qn z)₁ = (F_p z)₁` for the recorded splitting `F_p`, but its statement keeps only that identity.
-Chapter 14 (FC17/FC18(ii), FC12 edge half, EGP02, EDP03) needs the coarse-border clauses of the SAME
-`Qn` at normalized scale, so that the chart coordinate satisfies `|η_p − Qn₁| < μΔ ≤ Δ/100`.
-
-* `normalized_coarse_border_LC87`: LFR32's physical clauses of `Q` (tolerance `τΔρ(p)` on
-  `B(p, 200Δρ(p))`) are the normalized clauses of `ρ(p)⁻¹ Q` (tolerance `τΔ` on `B(p, 200Δ)` of
-  `ρ(p)⁻¹ d`).
-* `exists_strong_edge_full_collar_cover_Q`: LFR44 (same proof) with these clauses of `Qn` recorded.
-* `exists_edgeCharts_of_strong_edge_family_Q`: `exists_edgeCharts_of_strong_edge_family` (same
-  proof) with the clauses recorded for the chart's own `Qn`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -30,13 +12,12 @@ open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Topology
-open GC.MetricGeometry DifferentialGeometry.Analysis
+open DifferentialGeometry.MetricGeometry DifferentialGeometry.Analysis
 
 universe u w uE uH uM
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-/-- **LFR32's clauses at normalized scale.** -/
 theorem normalized_coarse_border_LC87 {M : Type*} [m : MetricSpace M] {p : M} {r Δ τ : ℝ}
     {A : Set M} (Q : M → WithLp 2 (ℝ × ℝ)) (hr : 0 < r) (h0 : Q p = 0)
     (hdist : ∀ x ∈ ball p (200 * (Δ * r)), ∀ y ∈ ball p (200 * (Δ * r)),
@@ -290,7 +271,6 @@ theorem exists_strong_edge_full_collar_cover_Q {β γ : ℝ} (hβ : 0 < β) (hβ
         ∀ z ∈ ball p (200 * Δ), (Q p z).fst = ρ p * (Fp.toFun z).fst := fun z _ => hrel z
     exact (hcent p hp).2 Y q Fp hsecbR hQα f hfs hfL hfval htest x hx hfx hη hη'
 
-/-- **LC84 items 1–3 with the recorded coarse-border composite** (see the module docstring). -/
 theorem exists_edgeCharts_of_strong_edge_family_Q {β γ : ℝ} (hβ : 0 < β) (hβγ : β < γ / 1000)
     (hγ : 0 < γ) (hγ1 : γ < 1 / 100) :
     ∃ σ₀ : ℝ, 0 < σ₀ ∧ ∃ Δ₀ : ℝ, 0 < Δ₀ ∧ ∀ Δ : ℝ, Δ₀ ≤ Δ → 1 ≤ Δ →

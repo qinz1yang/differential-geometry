@@ -1,23 +1,13 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageFirstTestPP
 import DifferentialGeometry.Geometry.Fibration.ActualStageNearApplications
 
-/-!
-# CFS31's `hnear` on the actual first stage (consumer of the first-cloud test with (PP))
-
-* `gaf02_first_stage_hnear_GAF5`: GAF01's stage nearest maps (`gaf01_row_nearest_GAF3`) with the
-  first-cloud planes of `fc27_first_test_pp_GAF5` give the first stage projection
-  `P₁ = π_{Q₁} ∘ a` with all of `stage_projection_of_nearest_GAF3`'s properties AND CFS31's `hnear`
-  at stage one (`gafStage_hnear_GAF4` at `st = 0`). Together with `gaf02_slim_stage_hnear_GAF4`
-  (stage three) and the edge test with (PP), `hnear` is now available at all three stages.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -30,7 +20,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-- The model metrics of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instMetricNC14_GAF5c {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -40,7 +29,6 @@ local instance instMetricNC14_GAF5c {X : Type} [MetricSpace X] [ChartedSpace E3 
       V vs ζ Λz) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instChartedNC14_GAF5c {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -50,7 +38,6 @@ local instance instChartedNC14_GAF5c {X : Type} [MetricSpace X] [ChartedSpace E3
       V vs ζ Λz) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instMetricCC14_GAF5c {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -60,15 +47,6 @@ local instance instMetricCC14_GAF5c {X : Type} [MetricSpace X] [ChartedSpace E3 
       V vs ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- **Consumer: GAF02's first stage projection with CFS31's `hnear`.** With GAF01's moduli `θ, Ξ`
-(with nearest maps): for every `0 < Γ < min(1, θ₁)`, (TP) `0 < Σ < min(Γ/200, Γ³/(100C))` with
-`Σ ≤ Ξ₁(Γ)/640`, `0 < e < min(1/100, ΓΣ/100)`, there are TCP06's thresholds such that on the final
-family with TCP06's hypotheses (verbatim), for every selection of preimages over `S̃₁` there are
-planes (FC27's first test with (PP), inside `Q₁`) and a stage projection `P₁` with values in `Q₁`,
-smooth on `Ω = ⋃_{x ∈ S₁} B(x, r_x)`, with `‖P₁ z − (x + Π_x(z − x))‖ ≤ Ξr_x`,
-`‖DP₁(z) − Π_x‖ ≤ Ξ` on every `B(x, r_x)`, the adjustment's value step, and CFS31's `hnear`: for
-every `x ∈ S₁`, `z ∈ B(x, r_x)`, preimage `q` of `x` and retained marker with `ρ(c_a) < ρ(q)/16`,
-the marker `v_a(P₁ z)` vanishes. -/
 theorem gaf02_first_stage_hnear_GAF5 (Kj : ℕ) {ν : ℝ} (hν : 0 < ν) (hν1 : ν < 1) :
     ∃ (θ : Fin 3 → ℝ) (Ξ : Fin 3 → ℝ → ℝ), 0 < θ 0 ∧
       ∀ Γ sg eg : ℝ, 0 < Γ → Γ < 1 → Γ < θ 0 → 0 < sg → sg < Γ / 200 →

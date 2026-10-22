@@ -1,17 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SliceBCBDGuardKernelA2B
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SliceBCBDGuardSupplyA2B
 
-/-!
-# G9″ 孪生：切片 BCBD 主定理不再要 `hdistW`（O-CH11-BCBD-A2 G6，后缀 `_A2B`）
-
-lead 裁定 (c)。SLICE-BCBD3 G5″ / G9″（P6SliceBCBDAlignedP6SB3 :68 / :260）逐字孪生
-（生成器 `gen/gen6.py` 断言替换），只做：删 `hdistW` binder；kernel 换 G4 guarded 核
-`hanchor0_lateW_local_starG_theta_ev_A2B`；hder / hgrad / hnc 换 G5 guarded producer，
-其 `hdistWG` 由 `hdistWStar_of_firstExit_A2B`（同 slab c⋆ stay，⇐ hgood + CXJD 族，均为 G9″ 原有前提）付。
-结论逐字。PROVISIONAL[G9″ 原清单去掉 `hdistW`：hgood、CXJD 族、FRESH、kernel 帧、`hsepT / hsep4`、
-(SEP-ρ⁺)、前缀 Dt]。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -19,16 +8,15 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- **G5″ guarded 孪生（`_A2B`）**：G5″ 逐字，删 `hdistW`。 -/
 theorem ObservedHistory.sliceBCBD_kernel_fresh_theta_ev_noProtC_alignedG_A2B
     {ε C1' C2' : ℝ} {Ctime' : ℝ≥0} (hεcone : ε ≤ coneAccuracy) (hC20 : 0 ≤ C2')
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {θ₀ : ℝ} (hθ₀ : 0 < θ₀)
@@ -81,7 +69,7 @@ theorem ObservedHistory.sliceBCBD_kernel_fresh_theta_ev_noProtC_alignedG_A2B
         (Kh n).HasSpatialCanonicalTimeControl ε C1' C2' Ctime' v z)
     (hwin : ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, (aSeed n : ℝ) ≤ σ n - T / R n)
     {r : ℝ} (hr : 0 < r)
-    (hsmall : ∀ n, GC.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) r)
+    (hsmall : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) r)
     (hclock : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - r ^ 2)
     (a₀ : ℕ → ℝ) (ha₀ : ∀ n, 0 ≤ a₀ n)
     (hpin : ∀ n (s : Icc (0 : ℝ) (Kh n).horizon)
@@ -207,7 +195,6 @@ theorem ObservedHistory.sliceBCBD_kernel_fresh_theta_ev_noProtC_alignedG_A2B
     (fun n => Cg * R n) hCg0 hqC
     hslabs hder hW hgrad hnc hρ
 
-/-- **G9″ guarded 孪生（`_A2B`）**：G9″ 逐字，删 `hdistW`；结论 = 验收终点形逐字。 -/
 theorem ObservedHistory.sliceBCBD_kernel_fresh_sep_noProtC_alignedG_A2B
     {ε C1' C2' : ℝ} {Ctime' : ℝ≥0} (hεcone : ε ≤ coneAccuracy) (hC20 : 0 ≤ C2')
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {θ₀ : ℝ} (hθ₀ : 0 < θ₀)
@@ -251,7 +238,7 @@ theorem ObservedHistory.sliceBCBD_kernel_fresh_sep_noProtC_alignedG_A2B
         (Kh n).HasSpatialCanonicalTimeControl ε C1' C2' Ctime' v z)
     (hwin : ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, (aSeed n : ℝ) ≤ σ n - T / R n)
     {r : ℝ} (hr : 0 < r)
-    (hsmall : ∀ n, GC.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) r)
+    (hsmall : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) r)
     (hclock : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - r ^ 2)
     (a₀ : ℕ → ℝ) (ha₀ : ∀ n, 0 ≤ a₀ n)
     (hpin : ∀ n (s : Icc (0 : ℝ) (Kh n).horizon)
@@ -351,4 +338,4 @@ theorem ObservedHistory.sliceBCBD_kernel_fresh_sep_noProtC_alignedG_A2B
     (hgate := hgate) (ρs := ρs) (hsepρ := hsepρ) (hpre1 := hpre1)
     (hpre2 := hpre2)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

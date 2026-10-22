@@ -11,22 +11,6 @@ import Mathlib.Topology.Instances.AddCircle.Defs
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
-/-!
-# Circle diffeomorphisms with a prescribed arc
-
-Lane RG03c. `contDiff_periodize`: a smooth function supported in `(v, v + 1)` becomes a smooth
-`1`-periodic function `s ↦ φ (v + fract (s - v))`. `exists_periodic_lift_eq`: an increasing
-smooth `g` on a neighbourhood of `[u₀, u₁]` with `u₁ - u₀ < 1` and `g u₁ - g u₀ < 1` agrees on
-`[u₀, u₁]` with a smooth `G` of positive derivative and `G (t + 1) = G t + 1`. Its derivative is
-`λ g' + (1 - λ) μ` periodised, for a bump `λ` equal to `1` on `[u₀, u₁]` and the constant `μ > 0`
-that makes the integral over a period equal to `1`. `exists_addCircle_diffeo_comp_eqOn` matches
-two increasing lifts `b`, `b'` (`k ↑(b t) = ↑(b' t)` on `[u₀, u₁]`) after extending them to
-increasing diffeomorphisms of `ℝ`. `exists_addCircle_diffeo_arc`: two smooth immersed arcs
-`β, β' : (-T, T) → ℝ/ℤ`, injective, are matched on `[-T₁, T₁]` by a diffeomorphism `k` of the
-circle, `k ∘ β = β'`; the arcs are lifted through the covering `ℝ → ℝ/ℤ` and reversed by
-`addCircleNeg` when they decrease.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -34,7 +18,7 @@ noncomputable section
 open Set Filter
 open scoped ContDiff Topology Manifold
 
-namespace GC.Seifert.SaddleSlabProof
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.SaddleSlabProof
 
 def periodize (v : ℝ) (φ : ℝ → ℝ) (s : ℝ) : ℝ := φ (v + Int.fract (s - v))
 
@@ -781,4 +765,4 @@ theorem exists_addCircle_diffeo_arc {β β' : ℝ → AddCircle (1 : ℝ)} {T₁
   change e'.symm (k₁ (e (β t))) = β' t
   rw [← hlift t (hIcc ht), hk₁ t ht, hlift' t (hIcc ht), Diffeomorph.symm_apply_apply]
 
-end GC.Seifert.SaddleSlabProof
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.SaddleSlabProof

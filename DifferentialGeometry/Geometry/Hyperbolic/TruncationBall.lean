@@ -9,7 +9,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Set Manifold Filter GC.Endpoint
+open Set Manifold Filter DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.Hyperbolic.HyperbolicTruncation
@@ -165,7 +165,7 @@ theorem isCompact_image_cusp_band {H : FiniteVolumeHyperbolicModel.{u}}
   have hhalf : IsCompact {t : EuclideanHalfSpace 1 | t.val 0 ∈ Icc a b} :=
     hheight.isCompact_preimage isCompact_Icc
   have hband : IsCompact {q : CuspHalfSpace | q.2.val 0 ∈ Icc a b} := by
-    convert (isCompact_univ : IsCompact (univ : Set Torus)).prod hhalf using 1
+    convert (isCompact_univ : IsCompact (univ : Set Topology.Torus)).prod hhalf using 1
     ext q
     simp
   exact hband.image (Tr.cuspEmbedding i).contMDiff.continuous
@@ -226,7 +226,7 @@ theorem volume_riemannianBallOf_cuspMap_le {H : FiniteVolumeHyperbolicModel.{u}}
     {r : ℝ} (hr : 0 < r) (hrs : r < p.2.val 0) :
     Integral.Measure.riemannianVolumeMeasure (𝓡 3) H.Carrier H.metric
         (riemannianBallOf H.metric (Tr.cuspMap i p) r) ≤
-      Integral.Measure.riemannianVolumeMeasure torusModel Torus
+      Integral.Measure.riemannianVolumeMeasure torusModel Topology.Torus
         (Tr.cusp i).torusMetric univ *
           ENNReal.ofReal (Real.exp (r - p.2.val 0)) := by
   have h := MeasureTheory.measure_mono (μ :=

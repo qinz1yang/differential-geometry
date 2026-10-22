@@ -48,24 +48,13 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeight
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryWholeSupportCount
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryReplacementStrictBCF2K
 
-/-!
-# Boundary port (lane B-PORT-A): ActualStageFirstPlanes (circle-stage closure)
-
-GENERATED from `DifferentialGeometry/Geometry/Fibration/ActualStageFirstPlanes.lean` by
-`build-logs/scratch/B-PORT-A/gen_circle.py` (engine `portlib2.py`); do
-not edit by hand, re-run the script. Closed family → boundary family (`LocalPacketsOnB` /
-`LocalPacketsOnBF`, complete σ-compact carrier, regional `…On` families, ACTIVE edge `edgeB`); every
-ported declaration `x` ↦ `x_BAUGP` (namespaced `T.m` ↦ `TOn.m_BAUGP`). Substitution table and
-failure points: `build-logs/resume/state-B-PORT-A.md`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -78,8 +67,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-
-/-- The model metrics of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instMetricNC14_PLNf_BAUGP {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompleteSpace X] [SigmaCompactSpace X] {g : SmoothRiemannianMetric
         𝓘(ℝ, E3) X}
@@ -90,7 +77,6 @@ local instance instMetricNC14_PLNf_BAUGP {X : Type} [MetricSpace X] [ChartedSpac
         ζ Λz U₁ U₂ Ue₁ Ue₂) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instChartedNC14_PLNf_BAUGP {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompleteSpace X] [SigmaCompactSpace X] {g : SmoothRiemannianMetric
         𝓘(ℝ, E3) X}
@@ -101,7 +87,6 @@ local instance instChartedNC14_PLNf_BAUGP {X : Type} [MetricSpace X] [ChartedSpa
         ζ Λz U₁ U₂ Ue₁ Ue₂) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instMetricCC14_PLNf_BAUGP {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompleteSpace X] [SigmaCompactSpace X] {g : SmoothRiemannianMetric
         𝓘(ℝ, E3) X}
@@ -122,13 +107,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {U₁ U₂ Ue₁ Ue₂ : Set X}
 
 open Classical in
-/-- **TCP05 with CFS27's pruning on an EXPLICIT model** (`tcp05_pruned_scale_GAF5` without the
-existential: the pruned model is `K_j ∘ Φ`, `K_j = π_{keep(ρ(j))}`). For `Φ` smooth with own block
-`(a, 1)` at `j`, `‖DΦ‖, ‖D²Φ‖ ≤ C`, (TG) on `B(j, 200ρ(j)) ∩ {‖η_j‖ ≤ 8}` and zero scale
-derivative: `K_j ∘ Φ` is smooth, has the own block, the same bounds and (TG) (`tcpTG_PLN_BAUGP`),
-its
-derivative is annihilated by the marker of every block with `ρ(c_a) ≤ ρ(j)/2`, and its scale
-derivative is zero. -/
 theorem tcp05_pruned_explicit_PLN_BAUGP
     (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         ζ Λz U₁ U₂ Ue₁ Ue₂)
@@ -207,8 +185,6 @@ theorem tcp05_pruned_explicit_PLN_BAUGP
       rfl
     · rfl
 
-/-- Helper for `tcp06_explicit_point_PLN_BAUGP` (finrank): the corresponding conjunct of the
-statement, separated so the main declaration's elaboration stays small. -/
 private theorem tcp06_explicit_point_aux_finrank_BAUGP
     (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         ζ Λz U₁ U₂ Ue₁ Ue₂)
@@ -241,9 +217,6 @@ private theorem tcp06_explicit_point_aux_finrank_BAUGP
     (fun a => (hb a).2) hΓ hΓ1 hsg hsgΓ hC hsgC heg hegΓ (fun y hy hyη => (hTG y hy hyη).1) hp hηp
   exact hpoint.1
 
-
-/-- Helper for `tcp06_explicit_point_PLN_BAUGP` (hausdorff): the corresponding conjunct of the
-statement, separated so the main declaration's elaboration stays small. -/
 private theorem tcp06_explicit_point_aux_hausdorff_BAUGP
     (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         ζ Λz U₁ U₂ Ue₁ Ue₂)
@@ -284,9 +257,6 @@ private theorem tcp06_explicit_point_aux_hausdorff_BAUGP
     (fun a => (hb a).2) hΓ hΓ1 hsg hsgΓ hC hsgC heg hegΓ (fun y hy hyη => (hTG y hy hyη).1) hp hηp
   exact hpoint.2
 
-
-/-- Helper for `tcp06_explicit_point_PLN_BAUGP` (normal): the corresponding conjunct of the
-statement, derived from the block rank lemma so the main declaration's elaboration stays small. -/
 private theorem tcp06_explicit_point_aux_normal_BAUGP
     (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         ζ Λz U₁ U₂ Ue₁ Ue₂)
@@ -342,9 +312,6 @@ private theorem tcp06_explicit_point_aux_normal_BAUGP
       (fderiv ℝ Φ (cgpCircleCoord_BAUGP P.toLocalPacketsOnB j.1 hj p)) hTlow
       ((fun a => (hb a).1) _) hlow hup hD hde heC
 
-
-/-- Helper for `tcp06_explicit_point_PLN_BAUGP` (scale): the corresponding conjunct of the
-statement, separated so the main declaration's elaboration stays small. -/
 private theorem tcp06_explicit_point_aux_scale_BAUGP
     (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         ζ Λz U₁ U₂ Ue₁ Ue₂)
@@ -379,9 +346,6 @@ private theorem tcp06_explicit_point_aux_scale_BAUGP
   rw [LinearMap.mem_ker]
   exact hscale _ u
 
-
-/-- Helper for `tcp06_explicit_point_PLN_BAUGP` (marker): the corresponding conjunct of the
-statement, separated so the main declaration's elaboration stays small. -/
 private theorem tcp06_explicit_point_aux_marker_BAUGP
     (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         ζ Λz U₁ U₂ Ue₁ Ue₂)
@@ -429,13 +393,6 @@ private theorem tcp06_explicit_point_aux_marker_BAUGP
   rw [LinearMap.mem_ker]
   exact hprune a hsa _ u
 
-
-/-- **TCP06 at one circle centre, with (PP), plane named** (`tcp06_centre_pps_GAF5` with the
-witness `W = im DΦ(η_j p)` explicit and the rank in the units of `j` itself,
-`tcpNormalSpec_PLN_BAUGP`):
-for a model `Φ` with own block, `C²` bounds, (TG), pruned small markers and zero scale derivative,
-and a core witness `p` of `j` with `x = 𝓔⁰(p)`: `dim W = 2`, the (CS) test at FC04's radius, the
-rank clauses at every preimage, `W ≤ ker v_scale`, and (PP). -/
 theorem tcp06_explicit_point_PLN_BAUGP
     (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         ζ Λz U₁ U₂ Ue₁ Ue₂)
@@ -499,11 +456,7 @@ theorem tcp06_explicit_point_PLN_BAUGP
     tcp06_explicit_point_aux_scale_BAUGP P hΛ hΛ200 hβ hγβ Γ sg eg hΓ hΓ1 hsg hsgΓ hsgC heg heg1 hegΓ j Φ hsm hown hb hTG hprune hscale p hp hηp x hpx,
     tcp06_explicit_point_aux_marker_BAUGP P hΛ hΛ200 hβ hγβ Γ sg eg hΓ hΓ1 hsg hsgΓ hsgC heg heg1 hegΓ j Φ hsm hown hb hTG hprune hscale p hp hηp x hpx⟩
 
-
 open Classical in
-/-- **The stage-`0` witness from TCP05's table**: with TCP06's numbers (`Λ·200 ≤ 1/4`,
-`β₂ ≤ 10⁻⁷`, `γ + β₂ ≤ 1/10`), (TP) and TCP05's table at every circle centre (the conclusion of
-`tcp05_row_table_PLN_BAUGP`), the enhanced stage-`0` plane witness exists. -/
 theorem firstStagePlanes_of_table_PLN_BAUGP
     (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         ζ Λz U₁ U₂ Ue₁ Ue₂)
@@ -545,7 +498,6 @@ theorem firstStagePlanes_of_table_PLN_BAUGP
     fun a => (Set.Finite.mem_toFinset _).mp a.2
   choose Acf ccf A1f c1f Bτf cτf hspec using
     (fun a : P.toLocalPacketsOnB.circle.finite_centres.toFinset => hTab a.1 (hm a))
-  -- the model table and its pruning at every reference
   let model : P.toLocalPacketsOnB.circle.finite_centres.toFinset → ℝ² →
       BlockSpace (fun _ : CGPTag_BAUGP P.toLocalPacketsOnB P.zero => ℝ²) :=
     fun a => tcpModelGraph_BAUGP P.toLocalPacketsOnB P.zero a.1
@@ -559,7 +511,6 @@ theorem firstStagePlanes_of_table_PLN_BAUGP
       (hspec a).1
       (hspec a).2
       (fun u h => tcpModelGraph_scale_fderiv_GAFS_BAUGP _ _ _ _ _ _ _ _ _ _ _ u h)
-  -- the model preimages and references over `S₁`
   have hpt : ∀ x : gafCloud_BAUGP P.toLocalPacketsOnB P.zero 0,
       ∃ (p : X) (j : P.toLocalPacketsOnB.circle.finite_centres.toFinset),
         p ∈ ball j.1 (200 * ρ j.1) ∧ ‖cgpCircleCoord_BAUGP P.toLocalPacketsOnB j.1 (hm j) p‖ ≤ 7 ∧
@@ -596,7 +547,6 @@ theorem firstStagePlanes_of_table_PLN_BAUGP
             :
           ℝ² →ₗ[ℝ] BlockSpace (fun _ : CGPTag_BAUGP P.toLocalPacketsOnB P.zero => ℝ²)) := fun x hx
               => D.plane_of_mem hx
-  -- the witness point of a cloud point
   have hFx : ∀ x (hx : x ∈ gafCloud_BAUGP P.toLocalPacketsOnB P.zero 0),
       cgpGlobalMap_BAUGP P.toLocalPacketsOnB P.zero (pre ⟨x, hx⟩) = x := fun x hx => by
     rw [← cgpProjMap_univ_GAF_BAUGP P.toLocalPacketsOnB P.zero]
@@ -652,15 +602,15 @@ theorem firstStagePlanes_of_table_PLN_BAUGP
             normal := fun x hx q hq => ?_
             scale_zero := fun x hx => ?_
             small_pp := fun x hx q hq a ha => ?_ }⟩
-  · -- TCP06's rank at every preimage
+  ·
     change tcpNormalSpec_PLN_BAUGP P eg (D.plane x) (D.ref ⟨x, hx⟩).1 q
     rw [hDpl x hx]
     exact (hpoint x hx).2.2.1 q hq
-  · -- EDP01's scale clause
+  ·
     change D.plane x ≤ _
     rw [hDpl x hx]
     exact (hpoint x hx).2.2.2.1
-  · -- (PP)
+  ·
     have hq' : cgpGlobalMap_BAUGP P.toLocalPacketsOnB P.zero q = x := by
       rw [← cgpProjMap_univ_GAF_BAUGP P.toLocalPacketsOnB P.zero]
       exact hq
@@ -668,12 +618,6 @@ theorem firstStagePlanes_of_table_PLN_BAUGP
     rw [hDpl x hx]
     exact (hpoint x hx).2.2.2.2 q hq' a ha
 
-
-/-- **The enhanced stage-`0` plane witness exists** (FC27 first cloud with TCP05's table, review
-60's TCP05 / TCP06 / FC27 packages): for (TP) `0 < Γ < 1`, `0 < Σ < min(Γ/200, Γ³/(100C))`,
-`0 < e < min(1/100, ΓΣ/100)` and the exclusion quality `ν` there are the thresholds of
-`fc27_first_test_pps_GAF5` (verbatim, `Δ ≥ 1200`) such that every actual `LocalChartPacketsC14`
-satisfying them carries a `FirstStagePlanes_PLN_BAUGP P Γ Σ e`. -/
 theorem exists_firstStagePlanes_PLN_BAUGP {ν Γ sg eg : ℝ} (hΓ : 0 < Γ) (hΓ1 : Γ < 1) (hsg : 0 < sg)
     (hsgΓ : sg < Γ / 200) (hsgC : sg < Γ ^ 3 / (100 * tcpGraphConst)) (heg : 0 < eg)
     (heg1 : eg < 1 / 100) (hegΓ : eg < Γ * sg / 100) (hν : 0 < ν) (hν1 : ν < 1) :
@@ -718,6 +662,5 @@ theorem exists_firstStagePlanes_PLN_BAUGP {ν Γ sg eg : ℝ} (hΓ : 0 < Γ) (h�
     hΓ hΓ1 hsg hsgΓ hsgC heg heg1 hegΓ hTCP
 
 end C14
-
 
 end DifferentialGeometry.Geometry.Collapse

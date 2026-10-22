@@ -6,7 +6,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
@@ -20,7 +20,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {G : Type*} [TopologicalSpace G] {J : ModelWithCorners ℝ F G}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   {N : Type*} [TopologicalSpace N] [ChartedSpace G N] [IsManifold J ∞ N] [T2Space N]
-
 
 local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
@@ -120,7 +119,6 @@ private theorem normSq0S_pullbackMetricCross_eval
     DifferentialGeometry.Tensor0SBundle.component0S_apply, hT]
   exact congrArg T (funext fun q => (hbasis'_apply (slots q)).symm)
 
-
 theorem curvDerivNorm_pullbackMetricCross
     (g : SmoothRiemannianMetric J N) (Phi : M ≃ₘ⟮I, J⟯ N) (m : ℕ) (x : M) :
     curvDerivNorm (I := I) m (Diffeomorph.pullbackMetricCross g Phi) x =
@@ -138,6 +136,6 @@ theorem curvDerivNorm_pullbackMetricCross
 
 end CrossDiffeomorphism
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

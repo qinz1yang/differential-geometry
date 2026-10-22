@@ -5,15 +5,14 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
+  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
   DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- One cumulative length budget, indexed by physical time. -/
 def pathBudget_CX2 (B r t v : ℝ) : ℝ := 3 * r * Real.exp (9 * B * (t - v))
 
 theorem pathBudget_pos_CX2 (B t v : ℝ) {r : ℝ} (hr : 0 < r) :
@@ -48,7 +47,6 @@ theorem time_lt_of_activeStage_lt_CX2 (H : ObservedHistory.{u})
   by_contra h
   exact (not_le_of_gt hj) (H.le_activeStage v j (le_of_not_gt h))
 
-/-- Reindex a scalar curvature norm at an equal physical stage. -/
 theorem trace_rmNormSq_at_stage_CX2 (H : ObservedHistory.{u})
     {first last : Fin (H.eventCount + 1)} {hle : first ≤ last} {x : (H.stage last).Carrier}
     (A : BackwardPointTrace H first last hle x) {j k : Fin (H.eventCount + 1)}
@@ -60,7 +58,6 @@ theorem trace_rmNormSq_at_stage_CX2 (H : ObservedHistory.{u})
   subst k
   rfl
 
-/-- Prepending one crossing leaves every later physical point unchanged. -/
 theorem prepend_point_tail_CX2 (H : ObservedHistory.{u}) {i : Fin H.eventCount}
     {last : Fin (H.eventCount + 1)} {hle : i.succ ≤ last} {x : (H.stage last).Carrier}
     (A : BackwardPointTrace H i.succ last hle x) (p : (H.stage i.castSucc).Carrier)
@@ -70,7 +67,6 @@ theorem prepend_point_tail_CX2 (H : ObservedHistory.{u}) {i : Fin H.eventCount}
   have hne : j ≠ i.castSucc := ne_of_gt (i.castSucc_lt_succ.trans_le hj)
   simp only [BackwardPointTrace.prepend, dite_eq_right hne]
 
-/-- The moving-ball hypothesis can be used at the fixed carrier of a slab. -/
 theorem seed_ball_bound_at_stage_CX2 (H : ObservedHistory.{u})
     {a t : Icc (0 : ℝ) H.horizon} {hat : a ≤ t} {y : (H.stageAt t).Carrier}
     (Y : BackwardPointTrace H (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat) y)
@@ -89,4 +85,4 @@ theorem seed_ball_bound_at_stage_CX2 (H : ObservedHistory.{u})
   subst j
   exact hbound v hav hvt q hq
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

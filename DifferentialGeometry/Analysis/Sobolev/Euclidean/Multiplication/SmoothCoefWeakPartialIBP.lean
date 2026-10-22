@@ -2,7 +2,6 @@ import DifferentialGeometry.Analysis.Sobolev.Euclidean.Density
 import DifferentialGeometry.Analysis.Calculus.ContDiff.Support
 import DifferentialGeometry.External.DeGiorgi.SobolevSpace.WeakDerivatives
 
-
 noncomputable section
 
 open MeasureTheory Set Filter Topology

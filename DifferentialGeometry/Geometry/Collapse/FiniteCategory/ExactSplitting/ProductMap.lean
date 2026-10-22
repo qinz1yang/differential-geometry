@@ -4,13 +4,6 @@ import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.Spli
 import DifferentialGeometry.Geometry.Metric.Isometry.FiniteRegularity
 import DifferentialGeometry.Geometry.Metric.Distance.FiniteDifferential
 
-/-!
-# The actual finite-order splitting product map
-
-The original splitting isometry defines the whole map. Its exponential formula uses the
-actual linear frame and the same zero-fibre atlas, without choosing another metric splitting.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -31,7 +24,6 @@ def splittingProductEquiv (e : M ≃ᵢ WithLp 2 (F × Y)) :
     (F × {x : M // (e x).fst = 0}) ≃ M :=
   (WithLp.equiv 2 _).symm.trans (splittingFactorProductEquiv e).toEquiv
 
-
 omit [InnerProductSpace ℝ F] in
 theorem splittingProductEquiv_symm_fst (e : M ≃ᵢ WithLp 2 (F × Y)) (x : M) :
     ((splittingProductEquiv e).symm x).1 = (e x).fst := rfl
@@ -49,7 +41,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
   [CompleteSpace M] {r : ℕ∞}
   [FiniteDimensional ℝ F] [NeZero (Module.finrank ℝ E)]
-
 
 theorem splittingProductMap_eq_expMap
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))

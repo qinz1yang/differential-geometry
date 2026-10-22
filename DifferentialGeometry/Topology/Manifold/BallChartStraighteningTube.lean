@@ -7,7 +7,7 @@ open Bundle Manifold Set Metric Filter Topology
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Topology (BallChart)
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -323,4 +323,4 @@ theorem exists_orientedBallEmbedding_ballChartCenterTubeWithin :
       nlinarith [hv.2]
     linarith
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

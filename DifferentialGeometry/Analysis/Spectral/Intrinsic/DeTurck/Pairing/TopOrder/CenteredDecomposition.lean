@@ -5,7 +5,6 @@ import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.Commutation.Op
 
 noncomputable section
 
-
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Elliptic
@@ -14,12 +13,12 @@ open DifferentialGeometry.Geometry.Connection
 open Bundle Manifold Set DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff RealInnerProductSpace BigOperators
 
-namespace DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 open DifferentialGeometry.Integral.Connection
 open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.PDE.DeTurck.RicciLinearization
+open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
 
 variable
@@ -338,6 +337,6 @@ theorem ricciDeTurck_remainder_centered_operator_decomposition
             rw [oneMinusConn_add (I := I) (M := M) g 0 2]
             module
 
-end DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 end

@@ -9,7 +9,7 @@ noncomputable section
 
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -20,6 +20,6 @@ theorem canonical_neighborhoods_through_surgery (P₀ : OrientedThreeStage.{u})
     (pinchingThroughSurgery P₀ g₀) (noncollapsing_through_surgery P₀ g₀)
     (canonical_neighborhood_continuation P₀ g₀) (spatial_canonical_continuation P₀ g₀)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end

@@ -5,24 +5,6 @@ import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.FlowLemmas
 import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.SpeedBound
 import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Completeness
 
-/-!
-# LFR55 along every geodesic of a finite metric
-
-For a complete finite-regularity metric `g : C^{r+1}` (`2 ≤ r`) with `sec_g ≥ 0` whose length
-distance is the ambient distance (`hnorm`):
-
-* `isometric_proj_geodesicFlow_near`: every unit-speed geodesic `t ↦ π(Φ_t P)` is an isometric
-  segment near each time (one uniform normal-chart radius, CM1.d, over a compact piece of the
-  orbit);
-* `convexOn_sq_sub_sq_dist_geodesicFlow_finite` (**LFR55**): `t ↦ t² - d(q, π(Φ_t P))²` is convex
-  on `ℝ` for every unit `P` and every `q` — no minimality of the geodesic is assumed. Local
-  convexity (CM-A2's `convexOn_sq_sub_sq_dist_finite` on the short isometric pieces) is
-  globalized by `convexOn_of_locally`;
-* the exponential forms for an ARBITRARY initial vector `u` (speed `|u|_{g_o}`):
-  `t ↦ g_o(u,u) t² - d(q, exp_o (t u))²` is convex on `ℝ`
-  (`convexOn_inner_mul_sq_sub_sq_dist_expMap_finite`), and the same for the flow of any `P`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -45,7 +27,6 @@ attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddC
 
 variable {r : ℕ∞}
 
-/-- A unit-speed geodesic of a complete finite metric is an isometric segment near every time. -/
 theorem isometric_proj_geodesicFlow_near
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -105,9 +86,6 @@ theorem isometric_proj_geodesicFlow_near
 
 variable [SigmaCompactSpace M]
 
-/-- **LFR55, along every unit-speed geodesic.** For a complete finite metric (`C^{r+1}`,
-`2 ≤ r`) with `sec ≥ 0`, `t ↦ t² - d(q, π(Φ_t P))²` is convex on `ℝ` for every unit `P` and every
-`q`; the geodesic need not be minimizing. -/
 theorem convexOn_sq_sub_sq_dist_geodesicFlow_finite [NeZero (Module.finrank ℝ E)]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -122,8 +100,6 @@ theorem convexOn_sq_sub_sq_dist_geodesicFlow_finite [NeZero (Module.finrank ℝ 
   exact convexOn_sq_sub_sq_dist_finite g (one_le_two.trans hr) hnorm hsec (convex_Icc _ _)
     (σ := fun τ => (g.geodesicFlow P τ).proj) hiso q
 
-/-- **LFR55, exponential form for an arbitrary initial vector**: `t ↦ g_o(u,u) t² - d(q, exp_o (t u))²`
-is convex on `ℝ` (for unit `u` this is `t² - d(q, exp_o (t u))²`; for `u = 0` it is constant). -/
 theorem convexOn_inner_mul_sq_sub_sq_dist_expMap_finite [NeZero (Module.finrank ℝ E)]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -135,7 +111,7 @@ theorem convexOn_inner_mul_sq_sub_sq_dist_expMap_finite [NeZero (Module.finrank 
   have hr1 : 1 ≤ r := one_le_two.trans hr
   have hD : g.geodesicFlowDomain = univ := g.geodesicFlowDomain_eq_univ hr hnorm
   rcases eq_or_ne u 0 with hu0 | hu0
-  · -- `u = 0`: the function is constant
+  ·
     have hi : g.inner o u u = 0 := by
       obtain ⟨B, hB⟩ : ∃ B : E →L[ℝ] E →L[ℝ] ℝ, B = g.inner o := ⟨_, rfl⟩
       have h : B u u = 0 := by rw [hu0]; simp
@@ -175,8 +151,6 @@ theorem convexOn_inner_mul_sq_sub_sq_dist_expMap_finite [NeZero (Module.finrank 
     (congrArg g.expMap hpt).trans hexp
   rw [key, mul_pow, hc, Real.sq_sqrt hpos.le]
 
-/-- **LFR55, unit exponential form**: for a unit `u`, `t ↦ t² - d(q, exp_o (t u))²` is convex
-on `ℝ`. -/
 theorem convexOn_sq_sub_sq_dist_expMap_univ_finite [NeZero (Module.finrank ℝ E)]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -188,8 +162,6 @@ theorem convexOn_sq_sub_sq_dist_expMap_univ_finite [NeZero (Module.finrank ℝ E
   simp only [hu, one_mul] at h
   exact h
 
-/-- **LFR55 along the geodesic flow of an arbitrary vector** `P` (speed `|P|_g`):
-`t ↦ g(P,P) t² - d(q, π(Φ_t P))²` is convex on `ℝ`. -/
 theorem convexOn_inner_mul_sq_sub_sq_dist_geodesicFlow_finite [NeZero (Module.finrank ℝ E)]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)

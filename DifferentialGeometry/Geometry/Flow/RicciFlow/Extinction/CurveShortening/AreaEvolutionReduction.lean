@@ -9,7 +9,7 @@ open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 open Surgery.Topology
 
@@ -265,4 +265,4 @@ theorem not_loopFamilyWindowComparison_of_static_family
     not_rfs_csf_embedded_area_of_static_family B γ hγ hctr hstatic hfixed hErr hS
       (rfs_csf_embedded_area_of_window B γ hγ hi hctr hwindow)
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening

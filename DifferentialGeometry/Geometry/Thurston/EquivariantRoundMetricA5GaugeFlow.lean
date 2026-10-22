@@ -1,36 +1,17 @@
 import DifferentialGeometry.Geometry.Thurston.EquivariantRoundMetricA5Gauge
 
-/-!
-# The gradient gauge of the potential on a terminal interval
-
-Chapter 7, packet P8, surface lemma U1, route (a), step a5.2 (potential gauge, design D18 (iv)).
-
-* `surfaceFlow_exists_gradient_flow_window_open`: for `0 < t₀ < t₁ < T` the flow of
-  `∇_{g(t)} f(t)` with `Φ t₀ = id` on an open interval `(lo, hi) ∋ t₀, t₁` inside `(0, T)`, with
-  velocity at every time of `(lo, hi)` (also at `t₀`) and diffeomorphic slices on `[t₀, hi)`: the
-  field is cut off past `[t₀ / 2, t₁]` (`interior_field_global_cutoff_extension`) and integrated by
-  `global_flow_with_reverse_on_closed_interval_of_closed_manifold` after a time shift.
-* `gradient_flow_window_eq`: two such flows agree on the intersection of their intervals, by
-  `integral_curves_eqOn_of_jointC1` from the interior time `t₀`.
-* `surfaceFlow_exists_gradient_flow`: gluing the windows `[t₀, T - (T - t₀) / (n + 2)]` gives one
-  family of diffeomorphisms `ψ` on `[t₀, T)` with `ψ t₀ = id`, jointly smooth on `(t₀, T) × M`, with
-  velocity `∇_{g(t)} f(t)` on `(t₀, T)` and a one-sided derivative at `t₀`.
-* `surfaceFlow_exists_potential_gauge`: design D18 (iv), the statement frozen in the design, adding
-  `surfaceFlow_pullback_normalized_hasDerivAt` for `T* = A₀ / C₀`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.Analysis.ODE
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow DifferentialGeometry.Analysis.ODE
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open Bundle Filter Topology Set
 open scoped Manifold ContDiff
 
-namespace GC.Geometry
+namespace DifferentialGeometry.Geometry
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -305,4 +286,4 @@ theorem surfaceFlow_exists_potential_gauge [NeZero (Module.finrank ℝ E)] [Conn
   exact ⟨ψ, hψ0, hψsm, hψc, hψv, surfaceFlow_pullback_normalized_hasDerivAt hdim S hS f hTT hfeq
     ht₀.1 le_rfl ψ hψsm hψv⟩
 
-end GC.Geometry
+end DifferentialGeometry.Geometry

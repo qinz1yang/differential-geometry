@@ -5,7 +5,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle Set
 open scoped ContDiff Manifold Topology
@@ -183,6 +183,6 @@ theorem lCost_zero_lip
     lCost_zero_no_curve (I := I) S T x
       ((extChartAt I p).symm r) b hb (hnoBall r hr)]
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end

@@ -8,9 +8,9 @@ noncomputable section
 open Set Manifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Curvature
 
 universe u
@@ -55,4 +55,4 @@ theorem exists_cap_or_positive_or_round_canonicalWitness_tolerance_of_simply_con
   | positive whole data sec => exact Or.inr (Or.inl ⟨whole, data, sec, rfl⟩)
   | round whole data => exact Or.inr (Or.inr ⟨whole, data, rfl⟩)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

@@ -5,7 +5,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Filter Set _root_.MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
@@ -177,6 +177,6 @@ theorem pointed_limit_traceHarnack
   rw [metricRicciAt_apply_eq_ricciTensor]
   linarith
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

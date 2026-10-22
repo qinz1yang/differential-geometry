@@ -6,7 +6,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle Set
 open scoped Manifold ContDiff Topology Pointwise
@@ -635,4 +635,4 @@ theorem lExp_parabolic
   simpa only [lExp, Real.sqrt_mul hR.le tau] using
     lRegularizedCurve_parabolic (I := I) S hS t0 R hR ht0 T x Z (Real.sqrt tau)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

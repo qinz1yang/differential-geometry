@@ -1,14 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.A13bLimitCurvature
 
-/-!
-# A13b with the limit curvature bound (consumer of G4)
-
-`FILL910.A13b_limit_curvature_bound` calls A13b and the G4 transfer
-`curvDerivNormSq_zero_le_of_local_flow_limit` with the bound `K k ^ 2` of output (i): the local limit
-flows `Gloc k` on the balls `V k = B_P(basepoint, (k + 1)/2)` satisfy `|Rm|² ≤ (K k)²` on
-`[-(τ k / 2), 0]` (erratum E7; `K k` has no sign, so the bound reads `|Rm| ≤ |K k|`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -21,16 +12,13 @@ namespace FILL910
 universe u
 
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.CheegerGromovCompactness
 
 attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact
 
-/-- A13b + G4: under the inputs of A13b, a subsequence of the scaled stages converges to a complete
-connected pointed limit `P`; the balls `V k = B_P(basepoint, (k + 1)/2)` carry compatible Ricci flows
-`Gloc k` on `[-(τ k / 2), 0]` with time-0 metric the limit metric and `|Rm|² ≤ (K k)²`. -/
 theorem A13b_limit_curvature_bound
     (H : ℕ → ObservedHistory.{u}) (t : ∀ n, Icc (0 : ℝ) (H n).horizon)
     (y : ∀ n, ((H n).stageAt (t n)).Carrier) (lam : ℕ → ℝ) (hlam : ∀ n, 0 < lam n)

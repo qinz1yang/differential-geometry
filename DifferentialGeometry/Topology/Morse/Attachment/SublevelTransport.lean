@@ -1,7 +1,6 @@
 import DifferentialGeometry.Topology.Morse.Attachment.ManifoldHandle
 import DifferentialGeometry.Topology.Morse.RegularLevel.Isotopy
 
-
 namespace DifferentialGeometry.Topology.Morse
 
 open Manifold Set ManifoldCellAttachment
@@ -526,7 +525,6 @@ private theorem regularFamily_f_sublevel_of_uniqueCritical
       simp only [hlevel_one]
       exact sub_nonpos.mpr hy)
 
-
 theorem exists_sublevel_diffeomorph_regularLevels_of_uniqueCriticalPoint
     {m : ℕ} {H : Type} [TopologicalSpace H] {M : Type}
     [TopologicalSpace M] [ChartedSpace H M] [T2Space M] [SigmaCompactSpace M]
@@ -625,7 +623,6 @@ theorem exists_sublevel_diffeomorph_regularLevels_of_uniqueCriticalPoint
   · intro hy
     dsimp [d, e, invFun]
     exact (hDfix x hx_global).2
-
 
 private theorem morseHandleAdjunction_diffeomorph_upperSublevel_engine
     {m k : ℕ} (hk : k ≤ m + 1)

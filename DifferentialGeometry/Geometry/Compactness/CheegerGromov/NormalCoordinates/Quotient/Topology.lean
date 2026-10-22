@@ -147,7 +147,6 @@ variable
       (fun k => ((c a.1.1 k).toNormalBallChart (g k) (hEnorm k) (x a.1.1 k) hρ).transition
         ((c a.1.2 k).toNormalBallChart (g k) (hEnorm k) (x a.1.2 k) hρ)) (J a))
 
-
 def IntrinsicBallChart.finiteBufferedTransitionGlueData : TopCat.GlueData.{uE} :=
   IntrinsicBallChart.bufferedTransitionGlueData g hEnorm
     (fun i : ULift.{uE} (Fin (N + 1)) => x i.down) hρ
@@ -307,7 +306,6 @@ variable
     (hconv : ∀ a, CheegerGromovCompactness.MapCInfConvergenceOnCompacts (Metric.ball (0 : E) (ρ / 2))
       (fun k => ((c a.1.1 k).toNormalBallChart (g k) (hEnorm k) (x a.1.1 k) hρ).transition
         ((c a.1.2 k).toNormalBallChart (g k) (hEnorm k) (x a.1.2 k) hρ)) (J a))
-
 
 theorem IntrinsicBallChart.finiteBufferedTransitionGlueData_t2Space :
     T2Space (IntrinsicBallChart.finiteBufferedTransitionGlueData g hEnorm x hρ c near hclass J hcont hconv).toGlueData.glued := by

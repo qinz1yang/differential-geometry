@@ -8,10 +8,10 @@ noncomputable section
 open Set Filter Matrix
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman
 open DifferentialGeometry.Tensor.Coordinates (chartModelBasis)
 
 universe u
@@ -126,4 +126,4 @@ theorem exists_seam_window_tendsto_historyLJacobianDensity (hv : 0 < v)
     tendsto_historyLJacobianDensity_seam (hlo := hlo) (hhi := hhi) (Z₀ := Z₀) hV hZ₀V hVdom hK
       hKW hβ hgeo hrep hwK⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

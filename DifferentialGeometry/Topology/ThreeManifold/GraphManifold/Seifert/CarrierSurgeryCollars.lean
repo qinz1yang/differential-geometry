@@ -1,23 +1,18 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CollarGermAdapter
 import DifferentialGeometry.Topology.Manifold.CollarFamily
 
-/-!
-Uniform disjoint half collars for abstract torus surgery. Compact disjoint zero sections admit
-one common positive shrink width, including collars retained at the external boundary.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Topology
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff
 
 universe u v
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 private theorem surgeryContinuousHalfLift : Continuous halfSpaceOneLift := by
   have he : halfSpaceOneLift = fun t : ℝ =>
@@ -105,11 +100,11 @@ theorem exists_disjoint_shrunk_halfCollars (C : CompactCarrier.{u})
     exact (shrinkHalfCollar hδ (c i)).right_inv' hy
   exact ⟨δ, hδ, hδ1, fun i j hij => (hpair hij).mono (hsub i) (hsub j)⟩
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert
 
-namespace GC.GraphManifold.TorusPairing
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.TorusPairing
 
-open GC.Seifert
+open DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 variable {C : CompactCarrier.{u}}
 
@@ -229,7 +224,7 @@ theorem exists_disjoint_surgeryBoundaryCollars (P : TorusPairing C) {n : ℕ}
     ∃ (δ : ℝ) (hδ : 0 < δ), δ ≤ 1 ∧ Pairwise fun i j =>
       Disjoint (shrinkHalfCollar hδ (P.surgeryBoundaryCollar E i)).target
         (shrinkHalfCollar hδ (P.surgeryBoundaryCollar E j)).target := by
-  apply GC.Seifert.exists_disjoint_shrunk_halfCollars C (P.surgeryBoundaryCollar E)
+  apply DifferentialGeometry.Topology.ThreeManifold.Seifert.exists_disjoint_shrunk_halfCollars C (P.surgeryBoundaryCollar E)
     (P.surgeryBoundaryCollar_source E)
   intro i j hij
   cases i with
@@ -247,4 +242,4 @@ theorem exists_disjoint_surgeryBoundaryCollars (P : TorusPairing C) {n : ℕ}
       exact (E.disjoint (fun h => hij (congrArg Sum.inr h))).mono
         (surgeryExternal_zero_target E a) (surgeryExternal_zero_target E b)
 
-end GC.GraphManifold.TorusPairing
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.TorusPairing

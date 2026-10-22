@@ -1,21 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SliceBCBDP6SB
 
-/-!
-# 切片 BCBD：kernel 的 CWP 年龄参数化（O-CH11-SLICE-BCBD G3，后缀 `_P6SB`）
-
-G2 `sliceBCBD_kernel_fresh_P6SB` 剩余的 surgery 避让 `hnotK` 要求年龄 `≤ (1 − 1/(n+2))/scale`（`→ 1/scale`）。
-kernel `RetainedCoreHistory.hanchor0_lateW_local_star_P6WA2` 内部只用 `θcap ≥ 1/2`，再往里
-`eventually_scalar_bound_at_distance_window_local_star_P6WA2` 对任意 `θ₀ > 0` 成立（guarded ShortSLT 对任意
-`θ > 0` PROVED）。本文件把这一常数参数化：
-* `RetainedCoreHistory.hanchor0_lateW_local_star_theta_P6SB`：kernel 孪生，任意 `θ₀ > 0`；
-* **`ObservedHistory.sliceBCBD_kernel_fresh_theta_P6SB`**：G2 孪生，`hnotK` 只要年龄 `≤ θ₀/scale`；
-* `hnotK_theta_mono_P6SB` / `half_le_P6SB` + consumer `example`：θ 版 ⇒ G2（`θ₀ = 1/2`）。
-意义：surgery 避让只需在**任意小的固定年龄**内成立。小年龄下 (CWS) 的 J10-free 路线（c⋆ guard 覆盖
-`(t − v)·Cg·R ≤ θ₀·Cg·R/scale`，配 (SEP′)）见 state HANDOVER；本文件不证它。
-生成器 `build-logs/scratch/O-CH11-SLICE-BCBD/gen/gen3.py`（WBADAPT `P6WBAdaptStarP6WA2` 与本车道 G2
-文本切片，assert 替换）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -23,19 +7,15 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- **anchor 局部孪生，任意 CWP 年龄 `θ₀ > 0`（`_P6SB`，PROVED ⇐ 槽）**：
-`RetainedCoreHistory.hanchor0_lateW_local_star_P6WA2` 逐字，只把内部固定的 `θ₀ = 1/2`（及 `hθcap` 的
-`1 − 1/(n+2)` 下界）换成参数 `θ₀ > 0`；guarded ShortSLT 对任意 `θ > 0` 成立（`shortSLT_guarded_C11KX`）。
-`hnot` 只需年龄 `≤ θcap/scale`、`θcap ≥ θ₀`。 -/
 theorem RetainedCoreHistory.hanchor0_lateW_local_star_theta_P6SB
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {θ₀ : ℝ} (hθ₀ : 0 < θ₀)
@@ -155,7 +135,6 @@ theorem RetainedCoreHistory.hanchor0_lateW_local_star_theta_P6SB
   refine (hn z hz).trans (mul_le_mul_of_nonneg_right (le_max_left _ _) ?_)
   exact (hRpos n).le
 
-/-- `hnotK` 对年龄上界单调（`θ₁ ≤ θ₂` ⇒ `θ₂` 形蕴含 `θ₁` 形）。 -/
 theorem hnotK_theta_mono_P6SB {K : ℕ → RetainedCoreHistory.{u}} {j : ∀ n, Fin (K n).eventCount}
     {t T₀ : ℕ → ℝ} {p : ℕ → CutoffParameters}
     {recordsK : ∀ n (i : Fin (K n).eventCount), T₀ n ≤ (K n).time i.succ →
@@ -181,7 +160,6 @@ theorem hnotK_theta_mono_P6SB {K : ℕ → RetainedCoreHistory.{u}} {j : ∀ n, 
   exact hnotK n ⟨i, hi, hl, A, b, x, h1, h2, h3.trans (mul_le_mul_of_nonneg_right (hθ n)
     (inv_nonneg.mpr ((recordsK n i hi).static b).neck.scale_pos.le))⟩
 
-/-- `1/2 ≤ 1 − 1/(n+2)`。 -/
 theorem half_le_P6SB :
     ∀ n : ℕ, (fun _ : ℕ => (1 : ℝ) / 2) n ≤ (fun n : ℕ => 1 - 1 / ((n : ℝ) + 2)) n := by
   intro n
@@ -192,9 +170,6 @@ theorem half_le_P6SB :
 
 namespace ObservedHistory
 
-/-- **切片 BCBD，任意 CWP 年龄 `θ₀`（`_P6SB`）**：`sliceBCBD_kernel_fresh_P6SB` 逐字，只把 kernel 帧
-`hnotK` 的年龄上界 `(1 − 1/(n+2))/scale` 换成 `θ₀/scale`（`θ₀ > 0` 任取，越小 `hnotK` 越弱）。结论 = G3d
-结论逐字。PROVISIONAL[同 G2；`hnotK` 只要年龄 `≤ θ₀/scale`]。 -/
 theorem sliceBCBD_kernel_fresh_theta_P6SB
     {ε C1' C2' : ℝ} {Ctime' : ℝ≥0} (hεcone : ε ≤ coneAccuracy) (hC20 : 0 ≤ C2')
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {θ₀ : ℝ} (hθ₀ : 0 < θ₀)
@@ -263,7 +238,7 @@ theorem sliceBCBD_kernel_fresh_theta_P6SB
                 ((Kh n).activeStage_mono (hsT n))) (y n) +
             ENNReal.ofReal (L n / Real.sqrt (R n)))
     {r : ℝ} (hr : 0 < r)
-    (hsmall : ∀ n, GC.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) r)
+    (hsmall : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) r)
     (hclock : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - r ^ 2)
     (a₀ : ℕ → ℝ) (ha₀ : ∀ n, 0 ≤ a₀ n)
     (hpin : ∀ n (s : Icc (0 : ℝ) (Kh n).horizon)
@@ -411,24 +386,4 @@ theorem sliceBCBD_kernel_fresh_theta_P6SB
 
 end ObservedHistory
 
-/-- consumer：θ 版（`θ₀ = 1/2`）⇒ G2 主定理（`hnotK` 年龄单调）。 -/
-example : type_of% @ObservedHistory.sliceBCBD_kernel_fresh_P6SB.{u} := by
-  intro ε C1' C2' Ctime' hεcone hC20 phi hphi K j t hjt htj T₀ p recordsK yG hcanK hacc hrad hord
-    hpinchK0 hnotK Kh hKh σ hσ y hyG R hRpos hRn hRlt hT₀ Tn aSeed haT hsT has pT seedTrace L hL Cg
-    hCg hgood hwin hdistW r hr hsmall hclock a₀ ha₀ hpin hRa qX T₀X hT₀X recordsX hOldX hcanX haccX
-    hDmX hprotC hdσ nr Aκ κ Tκ hκ hWK hTκ htimeS hvolS hnrS hwinF hgate
-  exact ObservedHistory.sliceBCBD_kernel_fresh_theta_P6SB (θ₀ := (1 : ℝ) / 2) (hθ₀ := by norm_num)
-    (hεcone := hεcone) (hC20 := hC20) (hphi := hphi) (hjt := hjt) (htj := htj) (hcanK := hcanK)
-    (hacc := hacc) (hrad := hrad) (hord := hord) (hpinchK0 := hpinchK0)
-    (hnotK := hnotK_theta_mono_P6SB (θ₁ := fun _ => (1 : ℝ) / 2)
-      (θ₂ := fun n => 1 - 1 / ((n : ℝ) + 2)) half_le_P6SB hnotK)
-    (Kh := Kh) (hKh := hKh) (σ := σ) (hσ := hσ) (y := y) (hyG := hyG) (R := R) (hRpos := hRpos)
-    (hRn := hRn) (hRlt := hRlt) (hT₀ := hT₀) (Tn := Tn) (aSeed := aSeed) (haT := haT) (hsT := hsT)
-    (has := has) (pT := pT) (seedTrace := seedTrace) (L := L) (hL := hL) (hCg := hCg)
-    (hgood := hgood) (hwin := hwin) (hdistW := hdistW) (hr := hr) (hsmall := hsmall)
-    (hclock := hclock) (a₀ := a₀) (ha₀ := ha₀) (hpin := hpin) (hRa := hRa) (qX := qX) (T₀X := T₀X)
-    (hT₀X := hT₀X) (recordsX := recordsX) (hOldX := hOldX) (hcanX := hcanX) (haccX := haccX)
-    (hDmX := hDmX) (hprotC := hprotC) (hdσ := hdσ) (hκ := hκ) (hWK := hWK) (hTκ := hTκ)
-    (htimeS := htimeS) (hvolS := hvolS) (hnrS := hnrS) (hwinF := hwinF) (hgate := hgate)
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

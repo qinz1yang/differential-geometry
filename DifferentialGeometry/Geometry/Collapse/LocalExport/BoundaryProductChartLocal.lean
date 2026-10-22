@@ -1,21 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryProductChartCircle
 
-/-!
-# O-WF G2d: whole-fibre product charts from a LOCAL record (centred twins of S-BAUG-D2's G17)
-
-S-BAUG-D2's record kernels (`baseChart_of_record_BAUGD`, `smoothProductChartAt_of_record_BAUGD`,
-`smoothProductChartAt_circle_of_record_BAUGD`) ask the chart inverse `σ₀` of the base on a ball
-CENTRED AT `0`, i.e. a global one-sheet record of the marked chart (CGP07). The local route of
-lane O-WF only has, at each base point `y`, a smooth local inverse of the chart coordinate `κ` on
-a small open set `Dset ∋ κ y`. These twins replace `ball 0 r` by an arbitrary OPEN set
-`Dset ⊆ ℝᵏ` (proofs verbatim otherwise):
-
-* `exists_radius_baseChart_OWF`, `baseChart_of_localRecord_OWF`;
-* **`smoothProductChartAt_of_localRecord_OWF`** (standard fibre embedding `ψ` supplied);
-* **`smoothProductChartAt_circle_of_localRecord_OWF`** (circle stage: `ψ` from the connected
-  compact whole fibre).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -29,8 +13,6 @@ open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manif
 
 section Base
 
-/-- **A radius for the chart at `y`**: a ball around `b₀` inside the open set `Dset` on which
-`σ₀` stays in `O'`. -/
 theorem exists_radius_baseChart_OWF {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
     {k : ℕ} (σ₀ : EuclideanSpace ℝ (Fin k) → H) (O' : Set H) (hO' : IsOpen O')
     {Dset : Set (EuclideanSpace ℝ (Fin k))} (hD : IsOpen Dset)
@@ -45,8 +27,6 @@ theorem exists_radius_baseChart_OWF {H : Type*} [NormedAddCommGroup H] [NormedSp
     (hD.mem_nhds hb₀))
   exact ⟨ε, hε, fun b hb' => (hball hb').2, fun b hb' => (hball hb').1⟩
 
-/-- **A base chart from the record of one marked chart** (see the module docstring), at any radius
-`ε` for which `ball (κ y) ε ⊆ ball 0 r` and `σ₀` stays in `O'` on the ball. -/
 theorem baseChart_of_localRecord_OWF {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
     {k : ℕ} (κ : H →L[ℝ] EuclideanSpace ℝ (Fin k)) (σ₀ : EuclideanSpace ℝ (Fin k) → H)
     (Wb Mk O' : Set H) {Dset : Set (EuclideanSpace ℝ (Fin k))}
@@ -74,12 +54,12 @@ theorem baseChart_of_localRecord_OWF {H : Type*} [NormedAddCommGroup H] [NormedS
   have hσsm : ContDiff ℝ ∞ (σ₀ ∘ e) :=
     contDiffOn_univ.mp (ha.comp (hesm.contDiffOn (s := univ)) (fun x _ => hsub (heb x)))
   refine ⟨by rw [he0, hσy], hσsm, ?_, ?_, fun x => hκσ x, ?_⟩
-  · -- embedding: `κ ∘ (σ₀ ∘ e) = e` is an embedding
+  ·
     refine IsEmbedding.of_comp hσsm.continuous κ.continuous ?_
     have : (⇑κ ∘ σ₀ ∘ ⇑e) = ⇑e := funext hκσ
     rw [this]
     exact hemb
-  · -- injective differential: `κ ∘ D(σ₀ ∘ e) = De` and `De` is injective
+  ·
     intro x u v huv
     have hdσ : DifferentiableAt ℝ (σ₀ ∘ e) x := (hσsm.differentiable (by simp)) x
     have hcomp : HasFDerivAt (κ ∘ (σ₀ ∘ e)) (κ.comp (fderiv ℝ (σ₀ ∘ e) x)) x :=
@@ -90,7 +70,7 @@ theorem baseChart_of_localRecord_OWF {H : Type*} [NormedAddCommGroup H] [NormedS
     apply hde x
     rw [h1]
     exact congrArg κ huv
-  · -- range
+  ·
     ext w
     constructor
     · rintro ⟨x, rfl⟩
@@ -121,9 +101,6 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensiona
   {M : Type} [TopologicalSpace M] [ChartedSpace HM M] [IsManifold IM ∞ M]
   {H : Type} [NormedAddCommGroup H] [NormedSpace ℝ H]
 
-/-- **A smooth product chart over a marked base piece from the record of one chart** (see the
-module docstring). `Pi` is the open piece of the stage in which the active region lives (the ratio
-piece of the chart): the submersion hypothesis `hreg` is asked only over `Mk ∩ Pi`. -/
 theorem smoothProductChartAt_of_localRecord_OWF {k : ℕ} (hk : 0 < k)
     (hdim : k < Module.finrank ℝ E)
     {EF : Type} [NormedAddCommGroup EF] [NormedSpace ℝ EF] [FiniteDimensional ℝ EF]
@@ -157,13 +134,11 @@ theorem smoothProductChartAt_of_localRecord_OWF {k : ℕ} (hk : 0 < k)
   let R : Set N := {x | ι x ∈ X ∧ f (ι x) ∈ Mk ∩ Pi ∧ g x ∈ ball (κ y) ε}
   have hR : IsOpen R :=
     hXopen.inter (((hMk.inter hPi).preimage hfι).inter (isOpen_ball.preimage hg.continuous))
-  -- on `R` the stage map is recovered from the coordinate
   have hpoint : ∀ x ∈ R, f (ι x) = σ₀ (g x) := by
     intro x hx
     have hfB : f (ι x) ∈ B := himg ▸ mem_image_of_mem f hx.1
     rw [hB] at hfB
     exact (hc _ ⟨hfB.1, hx.2.1.1⟩).2.symm
-  -- the points over the ball `ball (κ y) ε` in the base
   have hσB : ∀ b ∈ ball (κ y) ε, σ₀ b ∈ B ∧ σ₀ b ∈ Mk ∩ Pi := by
     intro b hb'
     have h := hb b (hsub hb')
@@ -221,7 +196,6 @@ theorem smoothProductChartAt_of_localRecord_OWF {k : ℕ} (hk : 0 < k)
   obtain ⟨h0, hσsm, hσemb, hσinj, hκσ, hσrange⟩ := baseChart_of_localRecord_OWF κ σ₀ Wb Mk
     (O' ∩ Pi) ha hb hc hy' hε' (hball.trans hsub) (fun b hb' => hO b (hball hb'))
   set c := OpenPartialHomeomorph.univBall (κ y) ε' with hcdef
-  -- the composite `ι ∘ Φ` is a smooth embedding into `M`
   have hnt : Nontrivial (EuclideanSpace ℝ (Fin k) × EF) := by
     have : Nontrivial (EuclideanSpace ℝ (Fin k)) :=
       Module.nontrivial_of_finrank_pos (R := ℝ) (by rw [finrank_euclideanSpace_fin]; exact hk)
@@ -247,7 +221,7 @@ theorem smoothProductChartAt_of_localRecord_OWF {k : ℕ} (hk : 0 < k)
     ext w
     simp only [mem_inter_iff, mem_preimage]
     tauto
-  · -- the whole preimage of the base piece is the image of the chart
+  ·
     have hrange : range (ι ∘ Φ) = ι '' (R ∩ g ⁻¹' ball (κ y) ε') := by
       rw [← hΦrange, range_comp]
     rw [hrange, hσrange]
@@ -264,10 +238,6 @@ theorem smoothProductChartAt_of_localRecord_OWF {k : ℕ} (hk : 0 < k)
     change f (ι (Φ (x, z))) = σ₀ (c x)
     rw [hpoint _ (hΦR _), hΦg x z]
 
-/-- **The circle-stage whole-fibre chart from the record of one chart** (see the module
-docstring): `SmoothProductChartAt_BIFc IM (𝓡 1) (F := Circle) k f X B y`. The hypotheses are those
-of `smoothProductChartAt_of_record_BAUGD`, with the standard fibre embedding `ψ` replaced by the
-connectedness of the whole fibre `{x | ι x ∈ X ∧ f (ι x) = y}` and `dim N = k + 1`. -/
 theorem smoothProductChartAt_circle_of_localRecord_OWF {k : ℕ} (hk : 0 < k)
     (hdimE : Module.finrank ℝ E = k + 1)
     (ι : N → M) (hι : IsSmoothEmbedding I IM ∞ ι) (hιint : ∀ x, IM.IsInteriorPoint (ι x))

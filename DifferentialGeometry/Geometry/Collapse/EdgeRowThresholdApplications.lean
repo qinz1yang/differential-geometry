@@ -1,15 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.EdgeRowThreshold
 
-/-!
-# Consumer of the LFR28 row in threshold form
-
-`edgeSourceSlab_fibre_homeomorph_closedCell_threshold`: under the hypotheses of
-`edgeSourceSlab_disk_bundle_threshold` (same parameter order, same threshold `b₀`), the ENTIRE
-source fibre `{y ∈ B(p, 100Δ) : f y = 0, H y ≤ 4Δ}`, as a subspace of `M`, is homeomorphic to the
-closed disk `ClosedCell 2`, compact and connected (the topological fibre clause of LC84's edge
-disk packet).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -28,7 +18,7 @@ open DifferentialGeometry.Geometry.Riemannian.Geodesic
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Integral.Measure
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
@@ -42,7 +32,6 @@ local instance nezero_finrank_euclidean_three_thrapp_LFR28ROW2 :
     NeZero (Module.finrank ℝ E3) :=
   ⟨by rw [finrank_euclideanSpace_fin]; decide⟩
 
-/-- **Concrete consumer (threshold form).** -/
 theorem edgeSourceSlab_fibre_homeomorph_closedCell_threshold {Δ σ ε μ τ : ℝ} {Λ : ℝ≥0} (hΔ : 1 ≤ Δ)
     (hσ : 0 < σ) (hσ1 : σ ≤ 1 / 10 ^ 10) (hε : 0 ≤ ε) (hε1 : ε ≤ 1 / 10 ^ 8) (hμ : 0 < μ)
     (hμ1 : μ ≤ 1 / 10 ^ 8) (hτ : 0 < τ) (hτ1 : τ ≤ 1 / 10 ^ 30)

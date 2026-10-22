@@ -7,7 +7,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle _root_.Manifold Set MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
@@ -262,6 +262,6 @@ theorem finite_ascr_positive_avr
       (normalizedBallVolumeRatio_antitoneOn g hcomplete hRic p hr houter hrout)
   exact ⟨ha, hbound, hL, hL.trans_le hbound⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

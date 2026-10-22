@@ -1,21 +1,13 @@
 import DifferentialGeometry.Geometry.Fibration.ActualEdgeConstantComparison
 import DifferentialGeometry.Geometry.Fibration.ActualConstantComparisonApplications
 
-/-!
-# Consumer of TCP03 (edge blocks): the strict `C¹` form with the native operator norm
-
-* `tcp03_edge_c1_lt`: TCP03's literal `‖s_j η_j − λ_j η_i‖_{C¹(D_i)} < θ` for every listed edge
-  chart (rank one as `t e₀`): value `< θ` and `‖s_j Dη_j e₀ − A_j Dη_i‖ < θ` in the operator norm
-  of `ρ(i)⁻² g`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -28,9 +20,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-- **TCP03 (edge blocks), literal `C¹` form**: for every listed edge chart `j` at a circle centre
-`i`, one coisometry `A_j : ℝ² → ℝ¹` with `|s_j η_j e₀ − λ_j(η_i)| < θ` on `D_i` and
-`‖s_j Dη_j e₀ − A_j Dη_i‖ < θ` in the operator norm of `ρ(i)⁻² g`. -/
 theorem tcp03_edge_c1_lt {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν : 0 < ν) (hν1 : ν < 1) :
     ∃ σ : ℝ, 0 < σ ∧ σ ≤ 1 / 1000 ∧ ∃ γ₀ : ℝ, 0 < γ₀ ∧ ∀ Δ : ℝ, 3 ≤ Δ → ∃ η₁ : ℝ, 0 < η₁ ∧
     ∀ {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]

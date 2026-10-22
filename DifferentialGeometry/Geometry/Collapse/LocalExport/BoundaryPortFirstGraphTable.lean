@@ -36,17 +36,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeight
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryWholeSupportCount
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryReplacementStrictBCF2K
 
-/-!
-# Boundary port (lane B-PORT-A): ActualFirstGraphTable (circle-stage closure)
-
-GENERATED from `DifferentialGeometry/Geometry/Fibration/ActualFirstGraphTable.lean` by
-`build-logs/scratch/B-PORT-A/gen_circle.py` (engine `portlib2.py`); do
-not edit by hand, re-run the script. Closed family → boundary family (`LocalPacketsOnB` /
-`LocalPacketsOnBF`, complete σ-compact carrier, regional `…On` families, ACTIVE edge `edgeB`); every
-ported declaration `x` ↦ `x_BAUGP` (namespaced `T.m` ↦ `TOn.m_BAUGP`). Substitution table and
-failure points: `build-logs/resume/state-B-PORT-A.md`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -56,7 +45,7 @@ open scoped ContDiff Manifold Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-open DifferentialGeometry.Analysis DifferentialGeometry.Analysis.Calculus GC.MetricGeometry
+open DifferentialGeometry.Analysis DifferentialGeometry.Analysis.Calculus DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
@@ -68,8 +57,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-- The scalar action on a block `ℓ²(ℝ² × ℝ)` is continuous (given directly: the instance search
-for it times out). -/
 local instance instContinuousSMulPlaneBlock_PLNg_BAUGP : ContinuousSMul ℝ (WithLp 2 (ℝ² × ℝ)) :=
   IsBoundedSMul.continuousSMul
 
@@ -82,21 +69,18 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
   {vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
 
-/-- The model metrics of `LocalChartPacketsR`, as a named local instance. -/
 local instance instMetricNR_PLNg_BAUGP
     (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         ζ Λz U₁ U₂ Ue₁ Ue₂)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPacketsR`, as a named local instance. -/
 local instance instChartedNR_PLNg_BAUGP
     (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         ζ Λz U₁ U₂ Ue₁ Ue₂)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPacketsR`, as a named local instance. -/
 local instance instMetricCR_PLNg_BAUGP
     (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         ζ Λz U₁ U₂ Ue₁ Ue₂)
@@ -104,15 +88,6 @@ local instance instMetricCR_PLNg_BAUGP
   P.instMetricC a
 
 open Classical in
-/-- **TCP05 at one circle reference `i`, with the scale clause** (on `LocalChartPacketsR`; a copy of
-`tcp05_centre_KA7` exposing that the model graph `tcpModelGraph_BAUGP …` has a constant scale
-block):
-from TCP03's (TC) clauses
-for the listed circle / slim / edge / zero charts (one coisometry each, accuracy `θ/2`) and
-TCP04's conclusion at `i`, with FC07's ranges, `θ ≤ e/(100C²)` and `1000CΔΛ < e`, there is a
-smooth `Φ_i : ℝ² → H` with own block `(a, 1)`, `‖DΦ_i‖, ‖D²Φ_i‖ ≤ C` and (TG) on
-`{|η_i| ≤ 8} ∩ B(i, 200R_i)`: `‖R⁻¹F − Φ_iη_i‖ < e`, `‖R⁻¹dF(w) − DΦ_i dη_i(w)‖ ≤ e|w|`; and
-`DΦ_i(a)h` has zero scale block. -/
 theorem tcp05_centre_table_PLN_BAUGP
     (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         ζ Λz U₁ U₂ Ue₁ Ue₂)
@@ -333,7 +308,7 @@ theorem tcp05_centre_table_PLN_BAUGP
       refine ⟨hpt.1.trans_lt hlt, fun w => (hpt.2 w).trans ?_⟩
       rw [← mul_assoc]
       exact mul_le_mul_of_nonneg_right hlt.le (Real.sqrt_nonneg _)
-    · -- listed circle blocks
+    ·
       have hm := hClist j hji hjS
       have hj := (Set.Finite.mem_toFinset _).mp j.2
       have hrow := hAcf j.1 hj hm
@@ -347,7 +322,7 @@ theorem tcp05_centre_table_PLN_BAUGP
         DifferentialGeometry.Geometry.Fibration.norm_coisometry_le_one (Acf j.1) hco,
         (hTC x hx).1,
         (hTC x hx).2⟩
-    · -- listed slim blocks
+    ·
       have hm := (mem_tcpListedTags_KA7_BAUGP (i := i)).mp hjS
       have hj := (Set.Finite.mem_toFinset _).mp j.2
       have hrow := hAsf j.1 hj hm
@@ -364,7 +339,7 @@ theorem tcp05_centre_table_PLN_BAUGP
         norm_proj_comp_le_KA7 (Asf j.1)
           (DifferentialGeometry.Geometry.Fibration.norm_coisometry_le_one (Asf j.1) hco),
         slim_conv_KA7 _ _ (hTC x hx).1, fun w => deriv_conv_KA7 _ _ ((hTC x hx).2 w)⟩
-    · -- the zero block
+    ·
       have hm := (mem_tcpListedTags_KA7_BAUGP (i := i)).mp hkS
       have hk := (Set.Finite.mem_toFinset _).mp k.2
       have hrow := hAzf k.1 hk hm
@@ -378,7 +353,7 @@ theorem tcp05_centre_table_PLN_BAUGP
       have h := (hTC x hx).2 w
       rw [norm_single_sub_eq_KA5] at h
       exact h
-    · -- the listed edge coordinates
+    ·
       have hm := (mem_tcpListedEdges_KA7_BAUGP (i := i)).mp k.2
       have hjc := (Set.Finite.mem_toFinset _).mp k.1.2
       have hrow := hAef k.1.1 hjc hm
@@ -392,7 +367,7 @@ theorem tcp05_centre_table_PLN_BAUGP
         (edge_conv_KA7 hr.1 _ _ (hTC x hx).1).trans (by linarith only [hθ0']), fun w => ?_⟩
       refine (edge_deriv_conv_KA7 hr.1 _ _ ((hTC x hx).2 w)).trans (le_of_eq ?_)
       ring
-    · -- the height input
+    ·
       have hheight := hτx x hx
       have h1 := hheight.1
       have h2 := hheight.2.1
@@ -403,7 +378,6 @@ theorem tcp05_centre_table_PLN_BAUGP
 
 end Centre
 
-/-- The model metrics of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instMetricNC14_PLNr_BAUGP {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompleteSpace X] [SigmaCompactSpace X] {g : SmoothRiemannianMetric
         𝓘(ℝ, E3) X}
@@ -414,7 +388,6 @@ local instance instMetricNC14_PLNr_BAUGP {X : Type} [MetricSpace X] [ChartedSpac
         ζ Λz U₁ U₂ Ue₁ Ue₂) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instChartedNC14_PLNr_BAUGP {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompleteSpace X] [SigmaCompactSpace X] {g : SmoothRiemannianMetric
         𝓘(ℝ, E3) X}
@@ -425,7 +398,6 @@ local instance instChartedNC14_PLNr_BAUGP {X : Type} [MetricSpace X] [ChartedSpa
         ζ Λz U₁ U₂ Ue₁ Ue₂) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instMetricCC14_PLNr_BAUGP {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompleteSpace X] [SigmaCompactSpace X] {g : SmoothRiemannianMetric
         𝓘(ℝ, E3) X}
@@ -436,14 +408,6 @@ local instance instMetricCC14_PLNr_BAUGP {X : Type} [MetricSpace X] [ChartedSpac
         ζ Λz U₁ U₂ Ue₁ Ue₂) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- **TCP05 with the scale clause** (`thm:fibration-actual-first-graph`, B:5518; `tcp05_row` with
-the additional conclusion that `DΦ_i` has zero scale block) on `LocalChartPacketsC14`: for an early
-`0 < e < 1/100` (and the exclusion quality `ν`, `3ν ≤ β₃ < 1`) there are early `σ`, `η₂`, `γ₀`,
-`η_c` and `θ < 1` (all before `Δ`) and for every `Δ ≥ 1200` a later `η₁`, such that with FC07's
-ranges, TCP03's and TCP04's quality bounds at `θ` and `1000CΔΛ < e`, at every circle centre `i`
-there is a smooth `Φ_i : ℝ² → H` with own block `(a, 1)`, `‖DΦ_i‖, ‖D²Φ_i‖ ≤ C` (`C =
-tcpGraphConst`, fixed before `Δ`) and (TG) on `{|η_i| ≤ 8} ∩ B(i, 200R_i)`:
-`‖R_i⁻¹F − Φ_iη_i‖ < e` and `‖R_i⁻¹dF(w) − DΦ_i dη_i(w)‖ ≤ e|w|` (`|w|` of `R_i⁻²g`). -/
 theorem tcp05_row_table_PLN_BAUGP {eg ν : ℝ} (heg : 0 < eg) (heg1 : eg < 1 / 100) (hν : 0 < ν)
     (hν1 : ν < 1) :
     ∃ σ : ℝ, 0 < σ ∧ σ ≤ 1 / 1000 ∧ ∃ η₂ γ₀ ηc θ : ℝ, 0 < η₂ ∧ 0 < γ₀ ∧ 0 < ηc ∧ 0 < θ ∧
@@ -559,6 +523,5 @@ theorem tcp05_row_table_PLN_BAUGP {eg ν : ℝ} (heg : 0 < eg) (heg1 : eg < 1 / 
       obtain ⟨A, hA, -, hTC⟩ := hZrow k hk hm
       exact ⟨A, hA, hTC⟩)
     hH
-
 
 end DifferentialGeometry.Geometry.Collapse

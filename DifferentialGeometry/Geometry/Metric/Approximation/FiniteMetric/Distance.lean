@@ -2,29 +2,6 @@ import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
 import DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
 import DifferentialGeometry.Topology.FiberBundle.Separation
 
-/-!
-# Distances of smooth approximants of a finite-regularity metric
-
-Lane CM-A (package CM5 of the D-FOUND design, `docs/geometrization/chapter13/
-design-finite-surface-foundations-20261004.md` §C1). The distance of a finite-regularity metric
-`g` is the length distance of the ambient Riemannian bundle (`IsRiemannianManifold I M`) whose
-norm is the `g`-norm (`hnorm`, the inline finite form of `IsMetricNorm`); it is defined for
-continuous metrics. A smooth metric `h` with `c₁² g ≤ h ≤ c₂² g` pointwise has length distance
-`riemannianEDistOf h` between `c₁ d` and `c₂ d`.
-
-For such an `h` the extended metric `inducedEMetricSpace h` has the given topology definitionally,
-so with the finiteness of its distance it is a metric space structure `m` on `M` to which the
-smooth comparison kernels apply (`ChartedSpace`, `IsManifold`, `SigmaCompactSpace` transfer by
-definitional equality). It is complete when the ambient distance is, and then closed balls of the
-ambient distance are compact (Hopf–Rinow for `h`).
-
-## Main declarations
-* `riemannianEDistOf_le_ofReal_mul_edist`, `ofReal_mul_edist_le_riemannianEDistOf`: the
-  two-sided distance comparison.
-* `riemannianMetricComplete_of_bilipschitz`: completeness of the approximant.
-* `properSpace_of_bilipschitz_smooth`: the ambient distance is proper.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -42,8 +19,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
 
-/-- **Upper distance comparison.** If `h ≤ c² g` pointwise, the length distance of the smooth
-metric `h` is at most `c` times the length distance of `g`. -/
 theorem riemannianEDistOf_le_ofReal_mul_edist {n : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _))
     (hnorm : ∀ (x : M) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w)))
@@ -68,8 +43,6 @@ theorem riemannianEDistOf_le_ofReal_mul_edist {n : ℕ∞ω}
     _ = c * Real.sqrt (g.inner (γ t) (mfderiv% γ t 1) (mfderiv% γ t 1)) := by
         rw [Real.sqrt_mul (sq_nonneg c), Real.sqrt_sq hc.le]
 
-/-- **Lower distance comparison.** If `c² g ≤ h` pointwise, the length distance of the smooth
-metric `h` is at least `c` times the length distance of `g`. -/
 theorem ofReal_mul_edist_le_riemannianEDistOf {n : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _))
     (hnorm : ∀ (x : M) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w)))
@@ -94,8 +67,6 @@ theorem ofReal_mul_edist_le_riemannianEDistOf {n : ℕ∞ω}
     _ ≤ Real.sqrt (h.inner (γ t) (mfderiv% γ t 1) (mfderiv% γ t 1)) :=
         Real.sqrt_le_sqrt (hlow _ _)
 
-/-- A pseudo-extended-metric structure `m₂` with the topology of a complete one `m₁` and with
-`edist₁ ≤ K · edist₂` is complete. -/
 theorem completeSpace_of_edist_le_mul {X : Type*} (m₁ m₂ : PseudoEMetricSpace X)
     (h₁ : @CompleteSpace X m₁.toUniformSpace)
     (htop : m₂.toUniformSpace.toTopologicalSpace = m₁.toUniformSpace.toTopologicalSpace)
@@ -112,7 +83,6 @@ theorem completeSpace_of_edist_le_mul {X : Type*} (m₁ m₂ : PseudoEMetricSpac
   rw [htop]
   exact hx
 
-/-- The length distance of a smooth metric `h ≤ c² g` is finite. -/
 theorem riemannianEDistOf_ne_top_of_le {n : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _))
     (hnorm : ∀ (x : M) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w)))
@@ -122,8 +92,6 @@ theorem riemannianEDistOf_ne_top_of_le {n : ℕ∞ω}
   ne_top_of_le_ne_top (ENNReal.mul_ne_top ENNReal.ofReal_ne_top (edist_ne_top x y))
     (riemannianEDistOf_le_ofReal_mul_edist g hnorm h hc hup x y)
 
-/-- **Completeness of an approximant.** If the ambient distance is complete and `c² g ≤ h`, the
-length distance of `h` is complete. -/
 theorem completeSpace_inducedEMetricSpace_of_le [CompleteSpace M] {n : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _))
     (hnorm : ∀ (x : M) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w)))
@@ -142,9 +110,6 @@ theorem completeSpace_inducedEMetricSpace_of_le [CompleteSpace M] {n : ℕ∞ω}
           ENNReal.ofReal_one, one_mul]
     _ ≤ ENNReal.ofReal c⁻¹ * riemannianEDistOf (I := I) h a b := by gcongr
 
-/-- **Properness.** If the ambient distance is complete and `c₁² g ≤ h ≤ c₂² g` for a smooth
-metric `h`, the ambient distance is proper: its closed balls lie in closed `h`-balls, which are
-compact by Hopf–Rinow for the complete smooth metric `h`. -/
 theorem properSpace_of_bilipschitz_smooth [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
     [I.Boundaryless] [SigmaCompactSpace M] [CompleteSpace M] {n : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _))

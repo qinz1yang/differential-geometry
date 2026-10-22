@@ -1,15 +1,11 @@
 import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LogarithmicPotential.Distribution
 
-
-
 noncomputable section
 
 open Set MeasureTheory Filter InnerProductSpace
 open scoped Topology ContDiff
 
 namespace DifferentialGeometry.Analysis
-
-
 
 theorem integral_complexDivergence_closedBall {F G : ℂ → ℝ}
     (hF : ContDiff ℝ 1 F) (hG : ContDiff ℝ 1 G) {R : ℝ} (hR : 0 < R) :
@@ -58,7 +54,6 @@ theorem integral_complexDivergence_closedBall {F G : ℂ → ℝ}
   have he := tendsto_nhds_unique hlim hgreen
   rw [hset] at he
   simpa only [B, intervalIntegral.integral_const_mul] using he
-
 
 theorem integral_laplacian_closedBall {f : ℂ → ℝ} (hf : ContDiff ℝ 2 f)
     {R : ℝ} (hR : 0 < R) :

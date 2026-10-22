@@ -237,7 +237,6 @@ theorem exists_lipschitz_subseq_limit_of_eventually_lipschitzOn_closedBall
   intro x hx
   exact (heq (sigma n) (Metric.closedBall_subset_closedBall hn (hR hx))).symm
 
-
 theorem exists_lipschitz_subseq_limit_on_Ico
     {Y : Type*} [EMetricSpace Y] (f : ℕ → ℝ → Y) {rho : ℝ} {K : ℝ≥0}
     (τ : ℕ → ℝ) (hτ : ∀ n, 0 ≤ τ n) (hτρ : Tendsto τ atTop (𝓝 rho))

@@ -2,17 +2,10 @@ import Mathlib.Analysis.Normed.Operator.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 
-/-! GAF06 (master207B, B:6008) whole-preimage localization along the global segment, and the
-numerical steps of GAF07 (B:6049): no extra base points, the first inclusion, and the level bound.
-
-The data are the original block map `F` (FC01: block `(R ζ η, R ζ)`, zero extension), the adjusted
-map `E`, the vector/marker projections `u, v` of one retained block, the cutoff `ζ`, the coordinate
-`η` and the scale `ρ`. The inputs are GAF02's (AM0) on the segment, CFS26's (AS) and (AE). -/
-
 set_option autoImplicit false
 open Set
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 variable {M H V : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
   [NormedAddCommGroup V] [NormedSpace ℝ V]
@@ -30,8 +23,6 @@ theorem norm_segment_sub_le (x y : H) {τ : ℝ} (hτ : τ ∈ Icc (0 : ℝ) 1) 
   rw [h, norm_smul, Real.norm_eq_abs, abs_of_nonneg hτ.1]
   exact mul_le_of_le_one_left (norm_nonneg _) hτ.2
 
-/-- GAF06: a point of the segment `H_τ = (1-τ)F + τE` with marker above `.9R` and ratio at most
-`4ℓ` comes from a source point with positive original cutoff and `|η| < 4.01 ℓ`. -/
 theorem norm_coordinate_lt_of_ratio_on_segment
     (F E : M → H) (u : H →L[ℝ] V) (v : H →L[ℝ] ℝ) (hu : ‖u‖ ≤ 1) (hv : ‖v‖ ≤ 1)
     (ζ ρ : M → ℝ) (η : M → V) {R ℓ c₃ : ℝ} (hR : 0 < R) (hℓ : 1 ≤ ℓ)
@@ -89,8 +80,6 @@ theorem norm_coordinate_lt_of_ratio_on_segment
   have h3 : 0 < (4 * ℓ + 1) * (R / 800 - e) := mul_pos (by linarith) (by linarith)
   nlinarith
 
-/-- GAF07, no extra base points: an adjusted point with marker above `.9R` has marker below
-`(1 + 1/800) R`, and the ratio threshold `4ℓ` puts its vector in the `5.5 ℓ R` ball. -/
 theorem marker_lt_and_norm_lt_of_marker_gt
     (F E : M → H) (u : H →L[ℝ] V) (v : H →L[ℝ] ℝ) (hv : ‖v‖ ≤ 1)
     (ζ ρ : M → ℝ) (η : M → V) {R ℓ c₃ : ℝ} (hR : 0 < R) (hℓ : 1 ≤ ℓ)
@@ -127,8 +116,6 @@ theorem marker_lt_and_norm_lt_of_marker_gt
     mul_le_mul_of_nonneg_left hvlt.le (by linarith)
   nlinarith
 
-/-- GAF07, first inclusion: at a full-marker source point with `|η| ≤ 3.5 ℓ` whose adjusted image
-has exact marker `R` (GAF05), the adjusted ratio is below `4ℓ`. -/
 theorem norm_lt_four_mul_of_full_marker
     (F E : M → H) (u : H →L[ℝ] V) (hu : ‖u‖ ≤ 1)
     (ζ ρ : M → ℝ) (η : M → V) {R ℓ c₃ : ℝ} (hR : 0 < R) (hℓ : 1 ≤ ℓ)
@@ -152,7 +139,6 @@ theorem norm_lt_four_mul_of_full_marker
     nlinarith
   nlinarith [norm_sub_norm_le (u (E p)) (u (F p))]
 
-/-- GAF07, level bound for the straight-line family `h_τ = (1-τ) η + τ g`. -/
 theorem norm_lt_of_level_of_straight_line {a η g : V} {τ ℓ : ℝ} (hτ : τ ∈ Icc (0 : ℝ) 1)
     (hℓ : 1 ≤ ℓ) (ha : ‖a‖ < 4 * ℓ) (hg : ‖g - η‖ < 1 / 800)
     (hlevel : (1 - τ) • η + τ • g = a) : ‖η‖ < 401 / 100 * ℓ := by
@@ -166,4 +152,4 @@ theorem norm_lt_of_level_of_straight_line {a η g : V} {τ ℓ : ℝ} (hτ : τ 
   rw [← hsplit] at this
   linarith
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

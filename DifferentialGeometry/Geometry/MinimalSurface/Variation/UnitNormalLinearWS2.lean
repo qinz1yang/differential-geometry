@@ -3,18 +3,6 @@ import Mathlib.LinearAlgebra.Orientation
 import Mathlib.LinearAlgebra.Dimension.Finrank
 import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 
-/-!
-# S-W-STAB-2 G2a：三维定向空间里 "正向单位法向" 的唯一性与存在性（纯线性代数）
-
-`T` 三维实向量空间，`B` 正定对称双线性型（取 `g_x`），`a, b` 线性无关，`o` 一个定向。
-`n` 是 `B`-单位法向（`B n a = B n b = 0`，`B n n = 1`）。则
-
-* `![a, b, n]` 线性无关（`linearIndependent_frame_WS2`）；
-* 单位法向恰为 `±n`（`unit_normal_eq_pm_WS2`）；
-* `![a, b, -n]` 的定向 = `-![a, b, n]` 的定向，所以 `n` 与 `-n` 中恰一个与 `o` 同向
-  （`posNormal_or_neg_WS2`、`posNormal_unique_WS2`）。
--/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -44,7 +32,6 @@ theorem linearIndependent_frame_WS2 (B : T →ₗ[ℝ] T →ₗ[ℝ] ℝ) {a b n
   · exact h01 1
   · exact h2
 
-/-- 三个线性无关向量（`finrank = 3`）给出的基。 -/
 def frameBasis_WS2 (hdim : Module.finrank ℝ T = 3) {a b n : T}
     (h : LinearIndependent ℝ ![a, b, n]) : Module.Basis (Fin 3) ℝ T :=
   basisOfLinearIndependentOfCardEqFinrank h (by rw [Fintype.card_fin, hdim])
@@ -54,7 +41,6 @@ theorem frameBasis_apply_WS2 (hdim : Module.finrank ℝ T = 3) {a b n : T}
     frameBasis_WS2 hdim h i = ![a, b, n] i := by
   simp [frameBasis_WS2]
 
-/-- 单位法向只有 `±n`。 -/
 theorem unit_normal_eq_pm_WS2 (hdim : Module.finrank ℝ T = 3) (B : T →ₗ[ℝ] T →ₗ[ℝ] ℝ)
     (hs : ∀ u v, B u v = B v u) (hp : ∀ u, u ≠ 0 → 0 < B u u) {a b n n' : T}
     (hab : LinearIndependent ℝ ![a, b]) (hna : B n a = 0) (hnb : B n b = 0)
@@ -97,7 +83,6 @@ theorem unit_normal_eq_pm_WS2 (hdim : Module.finrank ℝ T = 3) (B : T →ₗ[�
   · right
     rw [hn'eq, h, neg_one_smul]
 
-/-- `![a, b, -n]` 的基的定向是 `![a, b, n]` 的基的定向的相反。 -/
 theorem frameBasis_neg_orientation_WS2 (hdim : Module.finrank ℝ T = 3) {a b n : T}
     (h : LinearIndependent ℝ ![a, b, n]) (h' : LinearIndependent ℝ ![a, b, -n]) :
     (frameBasis_WS2 hdim h').orientation = -(frameBasis_WS2 hdim h).orientation := by
@@ -111,7 +96,6 @@ theorem frameBasis_neg_orientation_WS2 (hdim : Module.finrank ℝ T = 3) {a b n 
   · simp [Module.Basis.unitsSMul_apply, frameBasis_apply_WS2]
   · simp [Module.Basis.unitsSMul_apply, frameBasis_apply_WS2]
 
-/-- 与 `o` 同向：`![a, b, m]` 线性无关且其基的定向等于 `o`。 -/
 theorem posNormal_or_neg_WS2 (hdim : Module.finrank ℝ T = 3) (B : T →ₗ[ℝ] T →ₗ[ℝ] ℝ)
     (o : Orientation ℝ T (Fin 3)) {a b n : T}
     (hab : LinearIndependent ℝ ![a, b]) (hna : B n a = 0) (hnb : B n b = 0)
@@ -126,7 +110,6 @@ theorem posNormal_or_neg_WS2 (hdim : Module.finrank ℝ T = 3) (B : T →ₗ[ℝ
   · refine Or.inr ⟨hfr', ?_⟩
     rw [frameBasis_neg_orientation_WS2 hdim hfr hfr', h]
 
-/-- 与 `o` 同向的单位法向至多一个。 -/
 theorem posNormal_unique_WS2 (hdim : Module.finrank ℝ T = 3) (B : T →ₗ[ℝ] T →ₗ[ℝ] ℝ)
     (hs : ∀ u v, B u v = B v u) (hp : ∀ u, u ≠ 0 → 0 < B u u)
     (o : Orientation ℝ T (Fin 3)) {a b n n' : T}

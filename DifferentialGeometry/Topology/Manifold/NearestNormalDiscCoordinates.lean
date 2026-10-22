@@ -1,13 +1,11 @@
 import DifferentialGeometry.Topology.Manifold.NearestPointStationarity
 import Mathlib.Topology.Homeomorph.Lemmas
 
-/-! Exact residual-coordinate images and uniform quarter-core buffers for the same nearest map. -/
-
 set_option autoImplicit false
 noncomputable section
 open Set Metric Topology
 open scoped ContDiff Manifold
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 variable {H : Type*} [NormedAddCommGroup H]
 
@@ -117,4 +115,4 @@ theorem mem_originalNearestCore_of_quarterBase (S : Set H) (r : H → ℝ) (Z : 
   rw [mem_ball, dist_eq_norm, heq]
   exact (norm_add_le _ _).trans_lt (by linarith)
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

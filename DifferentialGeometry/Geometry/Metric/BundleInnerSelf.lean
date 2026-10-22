@@ -3,19 +3,6 @@ import Mathlib.Geometry.Manifold.Algebra.LieGroup
 import Mathlib.Geometry.Manifold.Algebra.Structures
 import DifferentialGeometry.Bundle.ContinuousLinearMapSection.PointwiseSmoothness
 
-/-!
-# Riemannian bundles from a smooth squared fibre norm
-
-Let `V` be a topological vector bundle over a `C^n` manifold whose fibres carry inner products
-(no smoothness of the bundle itself is needed). If the squared fibre norm
-`z ↦ ⟪z, z⟫` is a smooth function on the total space, then the fibrewise inner products form a
-smooth Riemannian structure, `IsContMDiffRiemannianBundle`. In a local trivialization `e` the
-coordinate bilinear form at `b` is `(v, w) ↦ ⟪e⁻¹_b v, e⁻¹_b w⟫`, which by polarization is a
-combination of the squared norm along the smooth local sections `b ↦ e⁻¹_b u`.
-
-Mathlib provides the converse direction (`ContMDiffWithinAt.inner_bundle`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -33,8 +20,6 @@ variable {EB : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB]
   [∀ b, InnerProductSpace ℝ (V b)] [FiberBundle F V] [VectorBundle ℝ F V]
 
 omit [FiniteDimensional ℝ F] in
-/-- A local trivialization's inverse applied to a fixed model vector is a smooth local section
-near the base point of the trivialization. -/
 theorem contMDiffAt_trivializationAt_symmL_section (b₀ : B) (u : F) :
     ContMDiffAt IB (IB.prod 𝓘(ℝ, F)) n
       (fun b => TotalSpace.mk' F b ((trivializationAt F V b₀).symmL ℝ b u)) b₀ := by
@@ -46,7 +31,6 @@ theorem contMDiffAt_trivializationAt_symmL_section (b₀ : B) (u : F) :
   rw [← Trivialization.continuousLinearMapAt_apply_of_mem ℝ e hb]
   exact e.continuousLinearMapAt_symmL hb u
 
-/-- **Smooth Riemannian structure from a smooth squared fibre norm.** -/
 theorem isContMDiffRiemannianBundle_of_contMDiff_inner_self
     (h : ContMDiff (IB.prod 𝓘(ℝ, F)) 𝓘(ℝ, ℝ) n
       (fun z : TotalSpace F V => inner ℝ z.2 z.2)) :
@@ -76,7 +60,6 @@ theorem isContMDiffRiemannianBundle_of_contMDiff_inner_self
   rw [hsymm v, hsymm w]
   ring
 
-/-- **Smooth Riemannian structure from a smooth squared fibre norm**, norm form. -/
 theorem isContMDiffRiemannianBundle_of_contMDiff_norm_sq
     (h : ContMDiff (IB.prod 𝓘(ℝ, F)) 𝓘(ℝ, ℝ) n (fun z : TotalSpace F V => ‖z.2‖ ^ 2)) :
     IsContMDiffRiemannianBundle IB n F V :=

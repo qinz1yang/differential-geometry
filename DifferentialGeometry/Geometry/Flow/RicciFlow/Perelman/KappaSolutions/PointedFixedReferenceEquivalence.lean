@@ -1,11 +1,10 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PointedMetricTimeControl
 
-
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Filter Set
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
@@ -35,7 +34,6 @@ private local instance fixedReferenceMetricCharted
     (P : PointedRiemannianManifold.{u, uE, uH} (I := I)) : ChartedSpace H P.M := P.charted
 private local instance fixedReferenceMetricSmooth
     (P : PointedRiemannianManifold.{u, uE, uH} (I := I)) : IsManifold I ∞ P.M := P.smooth
-
 
 theorem exists_pointed_fixed_reference_equivalence
     {X : PointedFlowSeq.{u, uE, uH} (I := I)}
@@ -111,4 +109,4 @@ theorem exists_pointed_fixed_reference_equivalence
   · change _ ≤ (2 * H0) * _
     nlinarith
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

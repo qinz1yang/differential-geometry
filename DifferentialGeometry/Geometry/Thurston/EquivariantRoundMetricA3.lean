@@ -1,39 +1,18 @@
 import DifferentialGeometry.Geometry.Thurston.EquivariantRoundMetricA3Ode
 import DifferentialGeometry.Geometry.Thurston.EquivariantRoundMetricA3Volume
 
-/-!
-# The normalized scalar curvature of a positively curved surface flow is bounded
-
-Chapter 7, packet P8, surface lemma U1, route (a), lane a3 (review 17 §4.3, backward window).
-For a Ricci flow on `[0, T)` on a compact connected surface with positive initial scalar curvature,
-with `C₀ = ∫ R dμ`, `A₀ = Area` at time `0` and `T* = A₀ / C₀`,
-`surfaceFlow_normalized_scalar_upper` bounds `R(t, x) · 2 (T* - t)` uniformly. No maximality of the
-flow is assumed.
-
-At a time `t` with `Q = max R(t, ·)`, `Q t ≥ 1` and `Q ≥ 1/4`, put `a = t - 1 / (4Q)`, `o = t / 2`
-(`surfaceFlow_area_bound_main`):
-* same-point Harnack gives `R ≤ 2Q` on `[a, t]`;
-* the ODE comparison gives `q = max R(a, ·) ≥ (4/5) Q` at a point `x_a`;
-* with `r = 1 / (2 √Q)` the window `[t - r², t]` is `[a, t]` and `r⁴ |Rm|² ≤ 1/4`, so
-  non-collapsing gives `Area_{g(t)} B_{g(t)}(x_a, r) ≥ κ r²`;
-* distances shrink by at most `e^{1/4}` from `a` to `t`, so Harnack from `(a, x_a)` gives
-  `R(t, ·) ≥ b Q` on that ball, `b = (2/5) exp (-e^{1/2} / 4)`;
-* the entropy lower bound at the same time `t` and monotonicity give `Q · Area(g t) ≤ K`.
-The remaining cases (`t ≤ T / 2`, `Q t < 1`, `Q < 1/4`) are bounded directly.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Perelman
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open DifferentialGeometry.Integral.Measure DifferentialGeometry.Tensor0SBundle
 open MeasureTheory Filter Topology Set
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.Geometry
+namespace DifferentialGeometry.Geometry
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -325,4 +304,4 @@ theorem surfaceFlow_normalized_scalar_upper (hdim : Module.finrank ℝ E = 2)
     linarith
   linarith
 
-end GC.Geometry
+end DifferentialGeometry.Geometry

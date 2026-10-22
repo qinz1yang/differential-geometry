@@ -2,25 +2,6 @@ import DifferentialGeometry.Geometry.MinimalSurface.MorreyLeastAreaSmoothAT
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDiskCriterion
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskMetricLocality_GB
 
-/-!
-# O-MY-R7E G1：minimality transport（completion metric `Ĝ` → 原度量 `G`）
-
-R7-E（D-R-MY2-11，R-MY3 定稿）：`u` 对 completion metric `Ĝ` 是 Morrey 盘、像落在 `Ĝ = G` 的 core `C₀`；
-若每个 `G`-Lipschitz、trace 类 `Γ` 的 competitor `v` 都有一个 `Ĝ`-Lipschitz、同 trace 类、像在 `C₀`、
-`A_G(w) ≤ A_G(v)` 的替身 `w`（G3 的 collar level projection 给 `w = r_c ∘ v`），则
-
-`A_G(u) = A_Ĝ(u) ≤ A_Ĝ(w) = A_G(w) ≤ A_G(v)`。
-
-两个等号用 `riemannianDiskArea_congr_inner_AT`（面积只依赖度量在 range 上的取值）。
-
-* `minimality_transport_of_completion_R7E`：上面的链（scratch `MYD3/R06R07.lean:127` 的 [PF] 合同，
-  把 `r ∘ v` 推广成存在量词 `w`，见 R-MY3 对 G3 的 generic level 偏差）。
-* `minimality_transport_of_retraction_R7E`：scratch 原形（单个 `r : C(M, M)`）作推论。
-* `isMorreyDisk_of_completion_R7E`：R-MY3 (3) jets——`Ĝ = G` 在每个 `u z` 的**邻域**上（germ），
-  加上上面的 transport 假设 ⇒ `u` 是**原** `G` 的 Morrey 盘（smoothInterior / conformal / harmonic /
-  finiteEnergy / trace 逐项搬运，minimality 用 transport 链）。
--/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -33,9 +14,6 @@ namespace DifferentialGeometry.Geometry
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-/-- **G1**（R7-E-3，[PF]）：minimality transport。`u` 是 `Ĝ`-Morrey 盘、像在 `C₀`、`Ĝ = G` on `C₀`，
-每个 `G`-Lipschitz 同 trace 类 competitor `v` 有像在 `C₀` 的 `Ĝ`-Lipschitz 同 trace 类替身 `w`，
-`A_G(w) ≤ A_G(v)` ⇒ `A_G(u) ≤ A_G(v)`。 -/
 theorem minimality_transport_of_completion_R7E (G Ghat : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {C₀ : Set M} (hagree : ∀ x ∈ C₀, Ghat.inner x = G.inner x) {Γ : freeLoop M}
     {u : C(closedDisk, M)} (hu : IsMorreyDisk Ghat Γ u) (huC : Set.range u ⊆ C₀)
@@ -57,7 +35,6 @@ theorem minimality_transport_of_completion_R7E (G Ghat : SmoothRiemannianMetric 
     _ = riemannianDiskArea G w := h2
     _ ≤ riemannianDiskArea G v := hwA
 
-/-- scratch 原形（`MYD3/R06R07.lean:127`）：单个 retraction `r` 的版本，作为 G1 的推论。 -/
 theorem minimality_transport_of_retraction_R7E (G Ghat : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {C₀ : Set M} (hagree : ∀ x ∈ C₀, Ghat.inner x = G.inner x) {Γ : freeLoop M}
     {u : C(closedDisk, M)} (hu : IsMorreyDisk Ghat Γ u) (huC : Set.range u ⊆ C₀)
@@ -74,9 +51,6 @@ theorem minimality_transport_of_retraction_R7E (G Ghat : SmoothRiemannianMetric 
   minimality_transport_of_completion_R7E G Ghat hagree hu huC
     (fun v hv hvL => ⟨r.comp v, hr v hv hvL⟩)
 
-/-- **G1 + jets**（R-MY3 (3)）：`Ĝ = G` 在每个 `u z` 的邻域上（germ）+ transport 假设 ⇒ `u` 是原 `G`
-的 Morrey 盘。conformal / energy 只用 `u z` 处的度量，harmonic 用 `u z` 邻域上的度量
-（`diskMapTension_congr_of_metric_eventuallyEq_GB`）。 -/
 theorem isMorreyDisk_of_completion_R7E (G Ghat : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {C₀ : Set M} (hagree : ∀ x ∈ C₀, Ghat.inner x = G.inner x) {Γ : freeLoop M}
     {u : C(closedDisk, M)} (hu : IsMorreyDisk Ghat Γ u) (huC : Set.range u ⊆ C₀)

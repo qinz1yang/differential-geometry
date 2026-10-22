@@ -5,39 +5,14 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SphereInstances
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FactorInheritance
 import DifferentialGeometry.Topology.Manifold.OpenSubtype
 
-/-!
-# Admission (b), graph branch without tori
-
-Lane K17b (chapter 6 design v2, §1 (b), "Zero tori": `.graph`: transport, then
-`GM/Refinement.lean:41`). With `D.boundary.count = 0` K17's carrier diffeomorphism onto `M`
-preserves orientation (`carrierDiffeomorphOfCountEqZero_preservesOrientation`, K17's open item):
-its value is `D.reconstruction` after the quotient map (`carrierDiffeomorphOfCountEqZero_apply`),
-so its differential is that of `D.reconstruction ∘ D.boundary.quotientMap`, which carries the
-carrier orientation to the orientation of `M` (`quotient_oriented` of the assembly, then the
-oriented reconstruction). The only piece of `D` is the whole carrier, and the inclusion of the
-piece followed by that diffeomorphism is an orientation-preserving diffeomorphism of the
-component carrier onto `M` (`componentDiffeomorphOfCountEqZero`, by the same computation through
-`mfderiv_restrict_open`). A raw presentation of the piece is therefore a raw presentation of
-`NoCuts.carrier M` (`rawGraphPresentationOfCountEqZero`).
-
-From there the branch is exactly the closed case of the frozen interface: `M` geometrizes as soon
-as every closed oriented manifold with a raw presentation does
-(`geometrizes_of_zeroCut_graph`), which holds under the existing named inputs of chapters 5 and 6:
-`GraphPrimeStructure` (the interface (S)) and K07's `SeifertRefinement`,
-`ClosedTriangleBlockGeometry`, `GoodBlockUnionGeometry`
-(`geometrizes_of_rawGraphPresentation_of_inputs`), or with (S) replaced by its reduction
-`RawPresentationFactorInheritance`
-(`geometrizes_of_rawGraphPresentation_of_factorInheritance_of_inputs`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Topology GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.Topology.TorusDecomposition
+namespace DifferentialGeometry.Topology.TorusDecomposition
 
 universe u
 
@@ -153,9 +128,9 @@ def rawGraphPresentationOfCountEqZero (h : D.boundary.count = 0) (i : Fin D.comp
   G.transport (D.componentDiffeomorphOfCountEqZero h i)
     (D.componentDiffeomorphOfCountEqZero_preservesOrientation h i)
 
-end GC.Topology.TorusDecomposition
+end DifferentialGeometry.Topology.TorusDecomposition
 
-namespace GC.Endpoint
+namespace DifferentialGeometry.Topology.ThreeManifold
 
 universe u
 
@@ -168,17 +143,17 @@ theorem geometrizes_of_zeroCut_graph
   hgraph M (D.rawGraphPresentationOfCountEqZero h i G)
 
 theorem geometrizes_of_rawGraphPresentation_of_inputs (hP : GraphPrimeStructure.{u})
-    (hS : GC.Seifert.SeifertRefinement.{u}) (hT : GC.Seifert.ClosedTriangleBlockGeometry.{u})
-    (hU : GC.Seifert.GoodBlockUnionGeometry.{u}) (N : ConnectedClosedOrientedManifold.{u} 3)
+    (hS : DifferentialGeometry.Topology.ThreeManifold.Seifert.SeifertRefinement.{u}) (hT : DifferentialGeometry.Topology.ThreeManifold.Seifert.ClosedTriangleBlockGeometry.{u})
+    (hU : DifferentialGeometry.Topology.ThreeManifold.Seifert.GoodBlockUnionGeometry.{u}) (N : ConnectedClosedOrientedManifold.{u} 3)
     (G : RawGraphPresentation (NoCuts.carrier N)) : Geometrizes N :=
   geometrizes_of_rawGraphPresentation_of_graphPrimeStructure hP
-    (GC.Seifert.exists_geometric_decomposition_of_prime_rawGraphPresentation_of_inputs hS hT hU)
+    (DifferentialGeometry.Topology.ThreeManifold.Seifert.exists_geometric_decomposition_of_prime_rawGraphPresentation_of_inputs hS hT hU)
     N G
 
 theorem geometrizes_of_rawGraphPresentation_of_factorInheritance_of_inputs
-    (hF : RawPresentationFactorInheritance.{u}) (hS : GC.Seifert.SeifertRefinement.{u})
-    (hT : GC.Seifert.ClosedTriangleBlockGeometry.{u})
-    (hU : GC.Seifert.GoodBlockUnionGeometry.{u}) (N : ConnectedClosedOrientedManifold.{u} 3)
+    (hF : RawPresentationFactorInheritance.{u}) (hS : DifferentialGeometry.Topology.ThreeManifold.Seifert.SeifertRefinement.{u})
+    (hT : DifferentialGeometry.Topology.ThreeManifold.Seifert.ClosedTriangleBlockGeometry.{u})
+    (hU : DifferentialGeometry.Topology.ThreeManifold.Seifert.GoodBlockUnionGeometry.{u}) (N : ConnectedClosedOrientedManifold.{u} 3)
     (G : RawGraphPresentation (NoCuts.carrier N)) : Geometrizes N :=
   geometrizes_of_rawGraphPresentation_of_inputs (graphPrimeStructure_of_factorInheritance hF)
     hS hT hU N G
@@ -190,4 +165,4 @@ theorem exists_prime_geometric_decomposition_of_geometrizes
   obtain ⟨C⟩ := hM
   exact ⟨C.primeData, fun j => ⟨C.geometricFactors j⟩⟩
 
-end GC.Endpoint
+end DifferentialGeometry.Topology.ThreeManifold

@@ -5,7 +5,7 @@ set_option autoImplicit false
 
 open Set Filter MeasureTheory
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 universe u v w
 variable {X : ℕ → Type u} {Y : Type v} {Z : Type w}
@@ -69,4 +69,4 @@ theorem PointedGHConverges.dimH_real_factor_le (h : PointedGHConverges p q)
   exact e.dimH_real_factor_le hn (e.symm (WithLp.toLp 2 (0, z))) z
     (by simp) (h.exists_polynomial_nets_at hcover _)
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

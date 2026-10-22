@@ -91,7 +91,6 @@ private theorem parabolic_lens_geometry {a A B : ℝ} (ha : a < A) (hB : 0 < B) 
               abs_of_pos (half_pos hε), max_eq_left (half_pos hε).le]
             linarith
 
-
 theorem interior_parabolic_lens {a A B : ℝ} (ha : a < A) (hB : 0 < B) :
     interior {z : ℝ × ℝ | a ≤ z.1 ∧ z.1 ≤ A - B * z.2 ^ 2} =
       {z | a < z.1 ∧ z.1 < A - B * z.2 ^ 2} := by
@@ -183,7 +182,6 @@ private theorem exists_parabolic_lens_corner_band
     have hsq : z.1 ^ 2 ≤ 1 := by nlinarith [mul_nonneg (show 0 ≤ z.1 + 1 by linarith) (show 0 ≤ 1 - z.1 by linarith)]
     exact ⟨by linarith, by nlinarith⟩
 
-
 private theorem exists_regular_defining_function_parabolic_lens
     (L : (ℝ × ℝ) ≃L[ℝ] Schoenflies.Plane) {a A B : ℝ} (ha : a < A) (hB : 0 < B)
     {q : Schoenflies.Plane}
@@ -265,7 +263,6 @@ private theorem exists_regular_defining_function_parabolic_lens
       have hv := congrArg (fun D : Schoenflies.Plane →L[ℝ] ℝ => D (L (1, 0))) he
       rw [show fderiv ℝ g (L p) = _ from hd.fderiv] at hv
       simp [h₀] at hv
-
 
 theorem exists_diffeomorph_eqOn_neighborhood_of_parabolic_lens
     {a A B : ℝ} (ha : a < A) (hB : 0 < B)

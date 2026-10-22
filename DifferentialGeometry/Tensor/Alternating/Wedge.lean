@@ -19,7 +19,6 @@ import DifferentialGeometry.Tensor.Alternating.Shuffle.Placement
 
 noncomputable section
 
-
 namespace ContinuousAlternatingMap
 
 section wedge
@@ -1575,7 +1574,6 @@ theorem uncurryFin_wedge_productL_precompL_eq_domDomCongr
     _ = domDomCongr Fin.finAddFlipAssoc (wedgeProduct (uncurryFin g') h f) v := by
       rw [wedge_product_uncurryFin_apply, wedge_product_def, uncurryFinAdd,
         ContinuousAlternatingMap.domDomCongr_apply]
-
 
 private def placementSummand (g : M [⋀^Fin m]→L[𝕜] 𝕜) (h : M [⋀^Fin n]→L[𝕜] 𝕜)
     (l : M [⋀^Fin p]→L[𝕜] 𝕜) (P : Equiv.Perm.ThreeShuffle m n p) (w : Fin (m + n + p) → M) : 𝕜 :=

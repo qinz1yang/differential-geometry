@@ -3,30 +3,17 @@ import DifferentialGeometry.Geometry.Operator.Laplacian.TimeDerivative
 import DifferentialGeometry.Geometry.Operator.Laplacian.LeviCivitaIdentification
 import DifferentialGeometry.Geometry.Curvature.DimensionTwo.RicciScalar
 
-/-!
-# The time derivative of the Laplacian along a surface Ricci flow
-
-Chapter 7, packet P8, surface lemma U1, route (a), step a5.2 (i) (potential gauge, design D18,
-errata "route change for (i)").
-
-Along a Ricci flow `∂ₜ g = -2 Ric = -R g` of surfaces, for a function family `u` jointly smooth on
-`(0, T) × M` with time derivative `uₜ` at `t`:
-* `surfaceFlow_ΔG_hasDerivAt`: `∂ₜ (Δ_{g(t)} u) = Δ_{g(t)} uₜ + R Δ_{g(t)} u`, from
-  `laplacian_leviCivita_hasDerivAt_of_ricci_deriv` (`c = -2`), `Ric = (R / 2) g` and the trace
-  form of the Laplacian.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.RicciFlow
 open Bundle Filter Topology Set
 open scoped Manifold ContDiff
 
-namespace GC.Geometry
+namespace DifferentialGeometry.Geometry
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -96,6 +83,6 @@ theorem surfaceFlow_ΔG_hasDerivAt (hdim : Module.finrank ℝ E = 2)
   rw [hR, hl]
   ring
 
-end GC.Geometry
+end DifferentialGeometry.Geometry
 
 end

@@ -3,7 +3,7 @@ import Mathlib.Topology.MetricSpace.Isometry
 
 set_option autoImplicit false
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 universe u v
 variable {X : Type u} {Y : Type v} [MetricSpace X] [MetricSpace Y]
@@ -62,4 +62,4 @@ def ofIsometryEquiv (e : X ≃ᵢ Y) (p : X) (hε : 0 < ε) (hεR : ε < R) :
     simpa using hε
 
 end PointedBallApprox
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

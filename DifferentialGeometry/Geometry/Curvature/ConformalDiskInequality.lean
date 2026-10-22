@@ -1,8 +1,6 @@
 import DifferentialGeometry.Geometry.Curvature.DiskCurvatureInequality
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ConformalDiskNonconstant
 
-
-
 noncomputable section
 
 open Set Function Bundle Manifold DifferentialGeometry MeasureTheory
@@ -14,11 +12,6 @@ namespace DifferentialGeometry.Geometry
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
   [CompactSpace M] [T2Space M]
-
-
-
-
-
 
 theorem IsConformalMinimizingDisk.exists_curvature_inequality
     {g : SmoothRiemannianMetric 𝓘(ℝ, E) M} {γ : freeLoop M}

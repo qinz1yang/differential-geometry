@@ -8,7 +8,7 @@ open DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 
 universe u
 variable {P : OrientedThreeStage.{u}} {a s : ℝ} {G : P.IncomingSlab a s}
@@ -26,7 +26,6 @@ private local instance : IsManifold ThreeModel 1 G.terminalRegularOpen :=
 
 private local instance (W : TopologicalSpace.Opens G.terminalRegularOpen) : IsManifold ThreeModel 1 W :=
   IsManifold.of_le (n := ∞) (by decide)
-
 
 theorem TerminalLimitMetric.extendedMetric_restrictOpen_jointContMDiffOn
     (L : G.TerminalLimitMetric) (W : TopologicalSpace.Opens G.terminalRegularOpen)
@@ -99,8 +98,7 @@ theorem TerminalLimitMetric.extendedMetric_restrictOpen_hasDerivWithinAt
   exact metric_inner_hasDerivWithinAt_on_closed_interval (L.closedSolution W hcs.le)
     (L.closedSolution_isSolutionOn W hac hcs) hcs Subset.rfl Subset.rfl ht x v w
 
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 
 end
 
@@ -108,10 +106,10 @@ noncomputable section
 
 open Set Bundle
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 
 universe u
 variable {P : OrientedThreeStage.{u}} {a s : ℝ} {G : P.IncomingSlab a s}
@@ -135,6 +133,6 @@ theorem TerminalLimitMetric.closedSolution_scalarOnE_spatial_fderiv_continuousOn
   exact (L.closedSolution W hcs.le).scalarOnE_spatial_fderiv_continuousOn_of_joint_metric
     (Icc c s) (L.extendedMetric_restrictOpen_jointContMDiffOn W hac hcs) p
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 
 end

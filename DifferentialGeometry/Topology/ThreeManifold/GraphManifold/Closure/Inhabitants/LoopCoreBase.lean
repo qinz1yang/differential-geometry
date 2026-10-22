@@ -1,16 +1,11 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopBallFace
 
-/-!
-The deep core torus is exactly the complete circle-fibre family over its genuine embedded base loop.
-The true base loop belongs to the compact cornered base and to the common rounding zero set.
--/
-
 set_option autoImplicit false
 noncomputable section
-open Set Function Metric Manifold DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint
-open GC.GraphManifold
+open Set Function Metric Manifold DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 private def coreBaseRadius : ℝ := Real.sqrt (1 / 8)
 
@@ -141,4 +136,4 @@ theorem loopComplementFace_nonempty : loopComplementFace.Nonempty := by
   rw [← loopComplementFaceMap_range]
   exact Set.range_nonempty _
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

@@ -1,8 +1,6 @@
 import DifferentialGeometry.Topology.Manifold.OrientationCoverComponents
 import DifferentialGeometry.Topology.Manifold.CoveringDiffeomorph
 
-
-
 noncomputable section
 open Set Bundle Manifold
 open scoped Manifold ContDiff

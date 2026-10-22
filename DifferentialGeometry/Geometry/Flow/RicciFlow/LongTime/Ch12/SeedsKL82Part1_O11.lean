@@ -1,33 +1,18 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SeedsKL84BlowupCore_O9
 
-/-!
-# CH12-O11, Group G2: KL 82.1(1) from the `(t − a)⁻¹` claim (C)
-
-The continuity/blow-up argument of Kleiner–Lott Cor. 45.13 / Lemma 82.1 (Perelman I.11.6(b))
-proves the claim (C) of `[FROZEN v2] CH12-O11 kl82_1`:
-
-  `R(q, v) ≤ C₀ r0⁻² + B₀ (v − a)⁻¹` for `a < v ≤ top`, `q ∈ B_{g_v}(X(v), 3 r0 / 8)`.
-
-On the last three quarters of the window, `v − a ≥ τ r0² / 4`, so with `τ ≤ 1` this gives
-part (1) of `kl82_1_O11` (the scalar bound `K₀ τ⁻¹ r0⁻²` on the quarter balls) with
-`K₀ = C₀ + 4 B₀`.  This file is that reduction, in the exact binder shapes of the frozen v2
-statement.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- **G2.** Part (1) of `kl82_1_O11` from the claim (C). -/
 theorem kl82_1_part1_of_claim_O11 (H : ObservedHistory.{u})
     {top a : Icc (0 : ℝ) H.horizon} (hat : a ≤ top) {x0 : (H.stageAt top).Carrier}
     (X : BackwardPointTrace H (H.activeStage a) (H.activeStage top) (H.activeStage_mono hat) x0)
@@ -69,4 +54,4 @@ theorem kl82_1_part1_of_claim_O11 (H : ObservedHistory.{u})
     _ ≤ C₀ * τ⁻¹ * (r0 ^ 2)⁻¹ + 4 * B₀ * τ⁻¹ * (r0 ^ 2)⁻¹ := add_le_add h1 h2
     _ = (C₀ + 4 * B₀) * τ⁻¹ * (r0 ^ 2)⁻¹ := by ring
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

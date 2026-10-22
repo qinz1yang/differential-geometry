@@ -1,16 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BoundedCurvatureAtDistanceBoundedThreshold_P6L
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.TerminalScalarRayWindow_P6WB
 
-/-!
-# P6WIN-B G1：`BoundedThreshold:98`（ray-with-necks）的时间窗形（`_P6WB`）
-
-P6CON G2b 窗口 spine 的 B 段（hgradient 链）：`BT:98_P6L` 的 `hgradient` 只传给 `TSR:490` ⇒ 改传
-`TSR:490` 窗口形（`TerminalScalarRayWindow_P6WB`）：`U` 后加 `c : ℕ → ℝ`、`hc : ∀ i, c i < s i`（F6），
-`hgradient` 加 guard `c i ≤ t →`。`hW`（只在终端时刻 `s i` 与 segment 点求值）、`Rad`、`hU`、结论逐字。
-私有引理（`BT` 的 inner-ball scalar bound）复制为 `_P6WB`。
-consumer：`BT:98_P6L`（全 slab 形）⇐ 窗口形取 `c i = a i`。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -20,9 +10,9 @@ open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 universe u
 
@@ -85,9 +75,6 @@ private theorem eventually_scalar_le_on_inner_ball_of_pointed_convergence_P6WB
   rw [heq] at h
   exact (le_abs_self _).trans h
 
-/-- **`_P6WB`（`BT:98` 窗口形）**：`BT:98_P6L` 的 `hgradient` 只在窗口 `[c i, s i)` 内要
-（guard `c i ≤ t`，窗口起点 `c i < s i` 在 `U` 之后给出；只传给 `TSR:490` 窗口形）。
-`hW`（终端时刻 `s i`）、`Rad`、`hU`、其余前提、结论、证明体逐字。 -/
 theorem exists_isometric_ray_with_spatialNecks_of_bounded_threshold_window_P6WB
     (P : ℕ → OrientedThreeStage.{u}) (a s : ℕ → ℝ) (A : ∀ i, (P i).ClosedSlab (a i) (s i))
     (Cgrad : ℝ≥0) (q : ℕ → ℝ) (U : ∀ i, Set (P i).Carrier)
@@ -305,10 +292,4 @@ theorem exists_isometric_ray_with_spatialNecks_of_bounded_threshold_window_P6WB
       (lt_of_le_of_lt (min_le_right _ _) (by linarith only [halpha1])) heps hτpos hn hmin'
       (hW _ _ hUmem hq) hleft hright
 
-/-- consumer：`BT:98_P6L`（全 slab `hgradient`）⇐ 窗口形（`c i = a i`）。 -/
-example : type_of% @exists_isometric_ray_with_spatialNecks_of_bounded_threshold_P6L.{0} :=
-  fun P a s A Cgrad q U hgradient =>
-    exists_isometric_ray_with_spatialNecks_of_bounded_threshold_window_P6WB P a s A Cgrad q U
-      a (fun i => (A i).lt) (fun i y hy t ht _ => hgradient i y hy t ht)
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

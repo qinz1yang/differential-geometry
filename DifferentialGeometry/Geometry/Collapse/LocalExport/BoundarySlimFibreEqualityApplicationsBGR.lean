@@ -1,12 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimFibreEqualityBGR
 
-/-!
-# Consumer of F5 / F5z: `f₃(∂M₁ ∩ X₃)` is finite (lane S-BCG-ROWS)
-
-`frontier_M₁_image_finite_BGR`: F4c (`∂M₁ = ⋃ (ZF)_k ∪ ⋃ H_b`) with F5 / F5z gives finitely many
-base values — input (a) of BCF01's G1a (`exists_slimChartIntervals_BCF01`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -14,8 +7,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -45,9 +38,6 @@ namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-/-- **`f₃(∂M₁ ∩ X₃)` is finite** (F4c + F5 + F5z: each of the finitely many zero faces and cusp
-fronts meeting `X₃` is one whole slim fibre, so it has ONE `f₃`-value) — the input (a) of BCF01's
-G1a. -/
 theorem frontier_M₁_image_finite_BGR {Bs : BoundaryGaf02BasesV2 C.toChain}
     (WF : BoundaryWholeFiberSpecV2 C.toChain Bs) (Z : BoundaryActualZeroDomains_BIFc C.toChain Bs)
     {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)

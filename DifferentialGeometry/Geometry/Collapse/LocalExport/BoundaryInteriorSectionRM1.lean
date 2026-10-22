@@ -1,23 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeParentAssembly
 
-/-!
-# Local sections of submersions at interior points of a manifold with boundary (lane S-RIM81, G2a)
-
-The coordinate input of external review 81 (b) (`hV`, `hF`): near an INTERIOR point `p` of `W`, a
-map `f : W → F` (`F` finite dimensional) with surjective differential at `p` has a continuous local
-section `s` over an open neighbourhood `V` of `f p`, with `s y` in any prescribed neighbourhood of
-`p` and `f (s y) = y`. (The tree's `exists_localSection_of_mfderiv_surjective` is for boundaryless
-models; here the chart `extChartAt` at an interior point and the implicit function theorem are
-used.)
-
-* `exists_section_of_surjective_fderiv_RM1`: the Euclidean statement (strict derivative, implicit
-  function);
-* `exists_section_of_surjective_mvfderiv_RM1`: the manifold statement at an interior point;
-* `exists_section_of_ne_zero_mvfderiv_RM1`: a real function with `dt ≠ 0`;
-* `exists_section_of_surjective_pair_RM1`: a pair `(u, t)` of real functions with `(du, dt)` onto
-  `ℝ²`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -27,9 +9,6 @@ open scoped ContDiff Manifold Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-/-- **Euclidean local section** (implicit function theorem): `g` of class `C¹` at `x` with
-surjective derivative has a continuous right inverse `s` on an open `V ∋ g x`, with values in any
-neighbourhood `N` of `x`. -/
 theorem exists_section_of_surjective_fderiv_RM1 {E F : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [CompleteSpace E] [NormedAddCommGroup F] [NormedSpace ℝ F]
     [FiniteDimensional ℝ F] {g : E → F} {x : E} (hg : ContDiffAt ℝ 1 g x)
@@ -66,7 +45,6 @@ variable {E F HM M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Complete
   [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F] [TopologicalSpace HM]
   {I : ModelWithCorners ℝ E HM} [TopologicalSpace M] [ChartedSpace HM M]
 
-/-- **Local section of a submersion at an interior point of a manifold with boundary.** -/
 theorem exists_section_of_surjective_mvfderiv_RM1 {f : M → F} {p : M} (hp : I.IsInteriorPoint p)
     (hf : ContMDiffAt I 𝓘(ℝ, F) 1 f p) (hs : Surjective (mvfderiv I f p)) {N : Set M}
     (hN : N ∈ 𝓝 p) :
@@ -95,7 +73,6 @@ theorem exists_section_of_surjective_mvfderiv_RM1 {f : M → F} {p : M} (hp : I.
   · exact (continuousOn_extChartAt_symm p).comp hsc fun y hy => (hspec y hy).1.1
   · exact ⟨(hspec y hy).1.2, (hspec y hy).2⟩
 
-/-- **Local section of a real function with `dt ≠ 0`** at an interior point. -/
 theorem exists_section_of_ne_zero_mvfderiv_RM1 {t : M → ℝ} {p : M} (hp : I.IsInteriorPoint p)
     (ht : ContMDiffAt I 𝓘(ℝ, ℝ) 1 t p) (hne : mvfderiv I t p ≠ 0) {N : Set M} (hN : N ∈ 𝓝 p) :
     ∃ V : Set ℝ, IsOpen V ∧ t p ∈ V ∧ ∃ s : ℝ → M, ContinuousOn s V ∧
@@ -110,8 +87,6 @@ theorem exists_section_of_ne_zero_mvfderiv_RM1 {t : M → ℝ} {p : M} (hp : I.I
   change y / mvfderiv I t p v * mvfderiv I t p v = y
   field_simp
 
-/-- **Local section of a pair `(u, t)` of real functions** with `(du, dt)` onto `ℝ²` at an
-interior point. -/
 theorem exists_section_of_surjective_pair_RM1 {u t : M → ℝ} {p : M} (hp : I.IsInteriorPoint p)
     (hu : ContMDiffAt I 𝓘(ℝ, ℝ) 1 u p) (ht : ContMDiffAt I 𝓘(ℝ, ℝ) 1 t p)
     (hs : Surjective fun v : TangentSpace I p => (mvfderiv I u p v, mvfderiv I t p v))

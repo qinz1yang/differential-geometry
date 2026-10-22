@@ -7,7 +7,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 section normedSpaceCompatibility
 
@@ -612,13 +612,13 @@ theorem lK_ray_energy
 
 end normedSpaceCompatibility
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 noncomputable section
 open Set MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -653,5 +653,5 @@ theorem integral_lHamSq_eq_boundary_of_geodesic
   dsimp only [lRegularizedAction]
   linarith only [hFTC]
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 end

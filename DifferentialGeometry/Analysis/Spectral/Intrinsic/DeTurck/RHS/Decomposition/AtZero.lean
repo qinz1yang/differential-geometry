@@ -4,7 +4,6 @@ import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.RHS.
 
 noncomputable section
 
-
 open Bundle Manifold DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Spectral
@@ -14,7 +13,6 @@ open DifferentialGeometry.Geometry.Connection
 open scoped BigOperators Manifold ContDiff
 
 namespace DifferentialGeometry
-namespace PDE
 namespace RicciFlow
 namespace IntrinsicSpectral
 
@@ -23,7 +21,7 @@ open DifferentialGeometry.Integral.Connection
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
 open DifferentialGeometry.Analysis.Spectral.DeTurck
-open DifferentialGeometry.PDE.DeTurck.RicciLinearization
+open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -285,7 +283,6 @@ theorem rhsLow0_decomposition
 
 end IntrinsicSpectral
 end RicciFlow
-end PDE
 end DifferentialGeometry
 
 end

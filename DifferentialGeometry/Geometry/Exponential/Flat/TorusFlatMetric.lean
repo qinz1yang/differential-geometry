@@ -2,17 +2,9 @@ import DifferentialGeometry.Geometry.Exponential.Flat.EuclideanTorusQuotient
 import DifferentialGeometry.Geometry.Thurston.Descent
 import DifferentialGeometry.Geometry.Metric.DistancePullback
 
-/-!
-# The actual flat metric on the lattice torus
-
-The original flat metric pulls back along the same finite torus covering. Genuine inverse
-sheets pull back its Euclidean model charts. Every finite deck map preserves this metric,
-and therefore its induced Riemannian distance, without a rectangular lattice assumption.
--/
-
 set_option autoImplicit false
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Topology GC.Geometry GC.GraphManifold.FlatTorus
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FlatTorus
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.FlatSurface

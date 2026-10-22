@@ -1,23 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.ZeroModel.SphereInvolutionApplications
 import DifferentialGeometry.Geometry.Collapse.ZeroModel.FlatTorusInvolution
 
-/-!
-# Q0: the equivariant classification of the unit sphere bundle
-
-Lane LFR54-Q0. The frozen statement Q0 of `build-logs/scratch/F7-LFR51/QuotInputs.lean`, verbatim
-(`exists_antipodal_or_klein_unit_map`): for a smooth Riemannian line bundle `V` over a closed
-surface `B` with a `C^n` metric of `K ≥ 0` (`n ≥ 2`), an oriented total space and a preconnected
-unit sphere bundle, the unit sphere bundle with `v ↦ -v` is equivariantly `(S², -1)` or
-`(T², (x, y) ↦ (x + ½, -y))`, through a smooth bijective unit map whose projection is a local
-diffeomorphism.
-
-Proof: `S(V)` with the covering atlas of `proj` (G2, `RankOneQuotient.UnitSphereCover`), oriented
-by the total space with `τ = -1` orientation reversing; SF1 + SF2 on the base pulled back give a
-smooth `τ`-invariant metric which is flat or of positive scalar curvature (G2,
-`exists_unitSphere_metric`). Positive case: G4 (`exists_antipodal_unit_map_or_flat_unitSphere`).
-Flat case: G3 (`exists_klein_diffeomorph_of_flat_involution`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -42,7 +25,6 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimension
   [FiberBundle F V] [VectorBundle ℝ F V] [ContMDiffVectorBundle ∞ F V (𝓡 2)]
   [IsContMDiffRiemannianBundle (𝓡 2) ∞ F V]
 
-/-- **Q0 (equivariant classification of the unit sphere bundle)**, the frozen statement verbatim. -/
 theorem exists_antipodal_or_klein_unit_map [CompactSpace B] [ConnectedSpace B] [T2Space B]
     (hd : Module.finrank ℝ (E2 × F) = 2 + 1)
     (oN : DifferentialGeometry.Topology.Manifold.SmoothOrientation ((𝓡 2).prod 𝓘(ℝ, F)) (TotalSpace F V))

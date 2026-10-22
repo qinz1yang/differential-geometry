@@ -1,7 +1,7 @@
 import DifferentialGeometry.Analysis.Parabolic.DeTurckLinearization.PrincipalSymbol.Remainder
 import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.Symbol.Formula
-open DifferentialGeometry.Geometry.Operator
 
+open DifferentialGeometry.Geometry.Operator
 
 noncomputable section
 
@@ -9,13 +9,12 @@ open Set Function
 open scoped Topology ContDiff Matrix Manifold
 
 namespace DifferentialGeometry
-namespace PDE
-namespace DeTurck
+namespace RicciFlow.DeTurck
 namespace DeTurckLinearization
 
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.PDE.DeTurck.RicciLinearization
+open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -56,7 +55,6 @@ lemma sum_chartGram_mul_chartInvGram_self (g : SmoothRiemannianMetric I M) (x : 
 end GramBridge
 
 section SymbolComponent
-
 
 def deTurckCorrectionSymbolComp (g : SmoothRiemannianMetric I M) (x : M) (ξ : E)
     (t : TangentSpace I x →ₗ[ℝ] TangentSpace I x →ₗ[ℝ] ℝ)
@@ -533,6 +531,5 @@ theorem deTurckCorrectionSymbolComp_symm (g : SmoothRiemannianMetric I M) (x : M
 end Symmetry
 
 end DeTurckLinearization
-end DeTurck
-end PDE
+end RicciFlow.DeTurck
 end DifferentialGeometry

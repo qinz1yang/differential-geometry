@@ -7,7 +7,7 @@ open Set Bundle Manifold Filter
 open scoped Manifold ContDiff ENNReal Topology
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Comparison.Toponogov
 

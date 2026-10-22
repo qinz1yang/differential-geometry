@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.InjectivityRadius.Local
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ModelWitness
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.LocalCGTInjectivity
+import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.InjectivityRadius.LocalVolume
 import DifferentialGeometry.Geometry.Metric.ConnectedComponentDistance
 import DifferentialGeometry.Geometry.Measure.OpenSubtypeVolume
 import DifferentialGeometry.Geometry.Curvature.RicciRestriction
@@ -12,7 +12,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Parab
 import DifferentialGeometry.Geometry.Curvature.Metric.Defs
 import Mathlib.Data.EReal.Basic
 import DifferentialGeometry.Geometry.Exponential.NormalCoordinates.Framed
-
 import DifferentialGeometry.Analysis.Sobolev.Intrinsic.SmoothEntropyNormalization
 import DifferentialGeometry.Analysis.Sobolev.Intrinsic.WeakGradientUnique
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.EntropyCutoff
@@ -22,7 +21,7 @@ set_option autoImplicit false
 noncomputable section
 open scoped Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature MeasureTheory
 open DifferentialGeometry.Integral.Measure
@@ -46,7 +45,6 @@ structure EntropyTest (g : SmoothRiemannianMetric I M) where
     (riemannianVolumeMeasure I M g)
   nonnegative : ∀ᵐ x ∂(riemannianVolumeMeasure I M g), 0 ≤ value x
   normalized : (∫ x, value x ^ 2 ∂(riemannianVolumeMeasure I M g)) = 1
-
 
 def entropyValue (g : SmoothRiemannianMetric I M) (tau : ℝ) (w : EntropyTest g) : ℝ :=
   (∫ x, 4 * tau * g.inner x (w.gradient x) (w.gradient x) +
@@ -102,7 +100,7 @@ private lemma exists_entropyTest_approx [I.Boundaryless] [Nonempty M]
       (DifferentialGeometry.Analysis.Sobolev.Equivalence.memLp_g_norm_gradFun_smooth
         (I := I) (M := M) g 2 hv)
   obtain ⟨v', hv', hv'pos, hv'mass, hbound'⟩ :=
-    DifferentialGeometry.PDE.RicciFlow.Entropy.exists_pos_wform (I := I) (M := M) g
+    DifferentialGeometry.RicciFlow.Entropy.exists_pos_wform (I := I) (M := M) g
       hv hmass hvgradi hRc (C := 0) (tau := tau) (δ := eps / 2) htau.le
       (by linarith : 0 < eps / 2)
   have hv'2 : MemLp v' 2 (riemannianVolumeMeasure I M g) :=
@@ -219,17 +217,17 @@ theorem entropyValue_eq_wFunctional [I.Boundaryless]
     (g : SmoothRiemannianMetric I M) {tau : ℝ} (htau : 0 < tau) (w : EntropyTest g)
     (hw : ContMDiff I 𝓘(ℝ, ℝ) ∞ w.value) (hwpos : ∀ x, 0 < w.value x) :
     entropyValue g tau w =
-      DifferentialGeometry.PDE.RicciFlow.Entropy.wFunctional
+      DifferentialGeometry.RicciFlow.Entropy.wFunctional
         (riemannianVolumeMeasure I M g) (Module.finrank ℝ E) tau
         (fun x => metricScalarAt (I := I) (M := M) g x)
         (fun x => g.inner x
           (DifferentialGeometry.Geometry.Operator.gradFun g
-            (DifferentialGeometry.PDE.RicciFlow.Entropy.perelmanPotential
+            (DifferentialGeometry.RicciFlow.Entropy.perelmanPotential
               (Module.finrank ℝ E) tau (fun y => w.value y * w.value y)) x)
           (DifferentialGeometry.Geometry.Operator.gradFun g
-            (DifferentialGeometry.PDE.RicciFlow.Entropy.perelmanPotential
+            (DifferentialGeometry.RicciFlow.Entropy.perelmanPotential
               (Module.finrank ℝ E) tau (fun y => w.value y * w.value y)) x))
-        (DifferentialGeometry.PDE.RicciFlow.Entropy.perelmanPotential
+        (DifferentialGeometry.RicciFlow.Entropy.perelmanPotential
           (Module.finrank ℝ E) tau (fun y => w.value y * w.value y)) := by
   classical
   let : IsFiniteMeasure (riemannianVolumeMeasure I M g) :=
@@ -242,7 +240,7 @@ theorem entropyValue_eq_wFunctional [I.Boundaryless]
   have hvpos : ∀ x : M, 0 < v x := hwpos
   have hRc : Continuous R := by
     simpa only [R] using (metricScalar_smooth (I := I) (M := M) g).continuous
-  have hSq := DifferentialGeometry.PDE.RicciFlow.Entropy.w_square_form
+  have hSq := DifferentialGeometry.RicciFlow.Entropy.w_square_form
     μ g n htau R hv hvpos
   simp only [DifferentialGeometry.Geometry.Connection.gradient_eq_gradFun] at hSq
   have hae : (fun x : M => (w.gradient x : TangentSpace I x)) =ᵐ[μ]
@@ -271,7 +269,7 @@ theorem entropyValue_eq_wFunctional [I.Boundaryless]
         (DifferentialGeometry.Geometry.Operator.gradFun g v x) +
       tau * R x * (v x * v x) - (v x * v x) * Real.log (v x * v x)
   let c : ℝ := Real.log
-    (DifferentialGeometry.PDE.RicciFlow.Entropy.perelmanDensityPrefactor n tau) - (n : ℝ)
+    (DifferentialGeometry.RicciFlow.Entropy.perelmanDensityPrefactor n tau) - (n : ℝ)
   have henergy : Continuous (fun x => g.inner x
       (DifferentialGeometry.Geometry.Operator.gradFun g v x)
       (DifferentialGeometry.Geometry.Operator.gradFun g v x)) := by
@@ -311,7 +309,7 @@ theorem entropyValue_eq_wFunctional [I.Boundaryless]
       (∫ x, I₂ x ∂μ) + c := by
     rw [integral_add hI₂int (hvvint.const_mul c), integral_const_mul, hvvmass, mul_one]
   have hc : c = -(n : ℝ) / 2 * Real.log (4 * Real.pi * tau) - (n : ℝ) := by
-    have hpref := DifferentialGeometry.PDE.RicciFlow.Entropy.log_prefactor n htau
+    have hpref := DifferentialGeometry.RicciFlow.Entropy.log_prefactor n htau
     dsimp only [c]
     rw [hpref]
   have hent : entropyValue g tau w =
@@ -356,7 +354,7 @@ theorem exists_muSmooth_step [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
         muSmooth (S.base.metric s) (theta + t - s) ≤ muSmooth (S.base.metric t) theta := by
   classical
   obtain ⟨rho0, hrho0, _hrho0one, hspan⟩ :=
-    DifferentialGeometry.PDE.RicciFlow.Entropy.gallim_span (I := I) (M := M) S hS hab
+    DifferentialGeometry.RicciFlow.Entropy.gallim_span (I := I) (M := M) S hS hab
   let r : ℝ := min rho0 (a - a₀)
   have hr : 0 < r := lt_min hrho0 (sub_pos.mpr ha₀a)
   have hr_rho : r ≤ rho0 := min_le_left _ _
@@ -386,8 +384,8 @@ theorem exists_muSmooth_step [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
     hspan ⟨t, hab ⟨ha₀a.le.trans ht.1, ht.2⟩⟩
       ⟨ha₀a.le.trans ht.1, ht.2⟩ r hr hr_rho hleft u0
   let G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) ℝ :=
-    DifferentialGeometry.PDE.RicciFlow.Entropy.reverseFamily
-      (DifferentialGeometry.PDE.RicciFlow.flowG (I := I) S) t
+    DifferentialGeometry.RicciFlow.Entropy.reverseFamily
+      (DifferentialGeometry.RicciFlow.flowG (I := I) S) t
   let u : ℝ → M → ℝ := fun z x =>
     DifferentialGeometry.Analysis.Spectral.scalarSpecSum (I := I) (M := M)
       (S.family.metric t) (fun i z => ulim z i) z x
@@ -400,7 +398,7 @@ theorem exists_muSmooth_step [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
     rw [sub_zero]
   have hposPath : ∀ z ∈ Set.Icc (0 : ℝ) r, ∀ x : M, 0 < u z x := by
     simpa only [u] using
-      DifferentialGeometry.PDE.RicciFlow.Entropy.gallim_pos_on (I := I) (M := M)
+      DifferentialGeometry.RicciFlow.Entropy.gallim_pos_on (I := I) (M := M)
         S hS hab ⟨t, hab ⟨ha₀a.le.trans ht.1, ht.2⟩⟩
         ⟨ha₀a.le.trans ht.1, ht.2⟩ hr hleft hlim hpot hinit
   have href : ∀ z ∈ Set.Icc (0 : ℝ) r, t - z ∈ D.regular := by
@@ -409,14 +407,14 @@ theorem exists_muSmooth_step [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
     constructor
     · linarith [hz.2, hleft]
     · linarith [hz.1, ht.2]
-  have hmassPath := DifferentialGeometry.PDE.RicciFlow.Entropy.heatpot_mass_on
+  have hmassPath := DifferentialGeometry.RicciFlow.Entropy.heatpot_mass_on
     (I := I) (M := M) S hS ⟨t, hab ⟨ha₀a.le.trans ht.1, ht.2⟩⟩ hr hpot href
   have hqIcc : t - s ∈ Set.Icc (0 : ℝ) r := ⟨hqle, hqlt.le⟩
   have hqIco : t - s ∈ Set.Ico (0 : ℝ) r := ⟨hqle, hqlt⟩
   have hu0eval : u 0 = DifferentialGeometry.Tensor0SBundle.TensorRSField.scalar0
       (n := (∞ : WithTop ℕ∞)) u0.toSection := by
     simpa only [u] using
-      DifferentialGeometry.PDE.RicciFlow.Entropy.galerkinLim_initial (I := I) (M := M) hlim
+      DifferentialGeometry.RicciFlow.Entropy.galerkinLim_initial (I := I) (M := M) hlim
   have hvol0 : DifferentialGeometry.Integral.Measure.volumeMeasureFamily (I := I) (M := M) G 0
       = DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure (I := I) (M := M)
         (S.base.metric t) := by
@@ -522,13 +520,13 @@ theorem exists_muSmooth_step [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
     have h : u 0 = (fun x => w.value x * w.value x) := by
       rw [hu0eval, hu0]
     exact h
-  have hW := DifferentialGeometry.PDE.RicciFlow.Entropy.gallim_w_lt
+  have hW := DifferentialGeometry.RicciFlow.Entropy.gallim_w_lt
     (I := I) (M := M) hS hr hlim hpot href htheta hposPath (t - s) hqIco
-  have hWflow : DifferentialGeometry.PDE.RicciFlow.Entropy.flowW (I := I) (M := M) S s
+  have hWflow : DifferentialGeometry.RicciFlow.Entropy.flowW (I := I) (M := M) S s
         (theta + (t - s)) (u (t - s)) ≤
-      DifferentialGeometry.PDE.RicciFlow.Entropy.flowW (I := I) (M := M) S t theta
+      DifferentialGeometry.RicciFlow.Entropy.flowW (I := I) (M := M) S t theta
         (fun x => w.value x * w.value x) := by
-    dsimp only [DifferentialGeometry.PDE.RicciFlow.Entropy.flowW, u]
+    dsimp only [DifferentialGeometry.RicciFlow.Entropy.flowW, u]
     have hts : t - (t - s) = s := by ring
     simpa only [G, hGq, hG0, hts, hu0fun,
       DifferentialGeometry.Integral.Measure.volumeMeasureFamily,
@@ -537,21 +535,21 @@ theorem exists_muSmooth_step [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
       add_zero, sub_zero] using hW
   have htau : theta + t - s = theta + (t - s) := by ring
   have hleft_eq : (entropyValue (S.base.metric s) (theta + t - s) ws : EReal) =
-      (DifferentialGeometry.PDE.RicciFlow.Entropy.flowW (I := I) (M := M) S s
+      (DifferentialGeometry.RicciFlow.Entropy.flowW (I := I) (M := M) S s
         (theta + (t - s)) (u (t - s)) : EReal) := by
     rw [htau]
     rw [entropyValue_eq_wFunctional (I := I) (M := M) (S.base.metric s)
       (by linarith : (0 : ℝ) < theta + (t - s)) ws hsqrtDiff
       (fun x => Real.sqrt_pos.mpr (hposq x))]
-    dsimp only [DifferentialGeometry.PDE.RicciFlow.Entropy.flowW]
+    dsimp only [DifferentialGeometry.RicciFlow.Entropy.flowW]
     simp only [hdensityq, hscalarS,
       DifferentialGeometry.Geometry.Connection.gradient_eq_gradFun,
       SolutionOn.family_metric]
-  have hright_eq : (DifferentialGeometry.PDE.RicciFlow.Entropy.flowW (I := I) (M := M) S t
+  have hright_eq : (DifferentialGeometry.RicciFlow.Entropy.flowW (I := I) (M := M) S t
         theta (fun x => w.value x * w.value x) : EReal) =
       (entropyValue (S.base.metric t) theta w : EReal) := by
     rw [entropyValue_eq_wFunctional (I := I) (M := M) (S.base.metric t) htheta w hw hwpos]
-    dsimp only [DifferentialGeometry.PDE.RicciFlow.Entropy.flowW]
+    dsimp only [DifferentialGeometry.RicciFlow.Entropy.flowW]
     simp only [hscalarT, DifferentialGeometry.Geometry.Connection.gradient_eq_gradFun,
       SolutionOn.family_metric]
   have hmule : muSmooth (S.base.metric s) (theta + t - s) ≤
@@ -668,7 +666,6 @@ theorem mu_monotone [I.Boundaryless] {D : RealTimeInterval}
   have : NeZero (Module.finrank ℝ E) := ⟨by omega⟩
   exact mu_monotone_of_regular (I := I) (M := M) S hS hle hreg htau
 
-
 theorem mu_compact_scale_lower [I.Boundaryless]
     (g : SmoothRiemannianMetric I M) (hdim : Module.finrank ℝ E = 3)
     {a b : ℝ} (ha : 0 < a) (hab : a ≤ b) :
@@ -682,7 +679,7 @@ theorem mu_compact_scale_lower [I.Boundaryless]
   have hRcont : Continuous R := by
     simpa only [R] using (metricScalar_smooth (I := I) (M := M) g).continuous
   obtain ⟨B, hB⟩ :=
-    DifferentialGeometry.PDE.RicciFlow.Entropy.w_fixed_lower (I := I) (M := M) g hdim b
+    DifferentialGeometry.RicciFlow.Entropy.w_fixed_lower (I := I) (M := M) g hdim b
   refine ⟨B, ?_⟩
   intro tau htau
   obtain ⟨htau0, htb⟩ := (Set.Icc_subset_Ioc_iff hab).mpr ⟨ha, le_rfl⟩ htau
@@ -694,19 +691,19 @@ theorem mu_compact_scale_lower [I.Boundaryless]
   have hvpos : ∀ x : M, 0 < v x := hwpos
   have hmass : (∫ x, v x ^ 2 ∂(riemannianVolumeMeasure I M g)) = 1 := by
     simpa only [v] using w.normalized
-  have hWlb : B ≤ DifferentialGeometry.PDE.RicciFlow.Entropy.wFunctional
+  have hWlb : B ≤ DifferentialGeometry.RicciFlow.Entropy.wFunctional
       (riemannianVolumeMeasure I M g) 3 tau R
       (fun x => g.inner x
         (DifferentialGeometry.Geometry.Operator.gradientFun g
-          (DifferentialGeometry.PDE.RicciFlow.Entropy.perelmanPotential 3 tau
+          (DifferentialGeometry.RicciFlow.Entropy.perelmanPotential 3 tau
             (fun y => v y * v y)) x)
         (DifferentialGeometry.Geometry.Operator.gradientFun g
-          (DifferentialGeometry.PDE.RicciFlow.Entropy.perelmanPotential 3 tau
+          (DifferentialGeometry.RicciFlow.Entropy.perelmanPotential 3 tau
             (fun y => v y * v y)) x))
-      (DifferentialGeometry.PDE.RicciFlow.Entropy.perelmanPotential 3 tau
+      (DifferentialGeometry.RicciFlow.Entropy.perelmanPotential 3 tau
         (fun y => v y * v y)) :=
     hB ⟨htau0, htb⟩ hv hvpos hmass
-  have hSq := DifferentialGeometry.PDE.RicciFlow.Entropy.w_square_form
+  have hSq := DifferentialGeometry.RicciFlow.Entropy.w_square_form
     (riemannianVolumeMeasure I M g) g 3 htau0 R hv hvpos
   simp only [DifferentialGeometry.Geometry.Connection.gradient_eq_gradFun] at hSq
   have hae : (fun x : M => (w.gradient x : TangentSpace I x)) =ᵐ[riemannianVolumeMeasure I M g]
@@ -738,7 +735,7 @@ theorem mu_compact_scale_lower [I.Boundaryless]
         (DifferentialGeometry.Geometry.Operator.gradFun g v x) +
       tau * R x * (v x * v x) - (v x * v x) * Real.log (v x * v x)
   let c : ℝ := Real.log
-    (DifferentialGeometry.PDE.RicciFlow.Entropy.perelmanDensityPrefactor 3 tau) - (3 : ℕ)
+    (DifferentialGeometry.RicciFlow.Entropy.perelmanDensityPrefactor 3 tau) - (3 : ℕ)
   have henergy : Continuous (fun x => g.inner x
       (DifferentialGeometry.Geometry.Operator.gradFun g v x)
       (DifferentialGeometry.Geometry.Operator.gradFun g v x)) := by
@@ -776,7 +773,7 @@ theorem mu_compact_scale_lower [I.Boundaryless]
       (∫ x, I₂ x ∂(riemannianVolumeMeasure I M g)) + c := by
     rw [integral_add hI₂int (hvvint.const_mul c), integral_const_mul, hvvmass, mul_one]
   have hc : c = -((3 : ℝ) / 2 * Real.log (4 * Real.pi * tau)) - 3 := by
-    have hpref := DifferentialGeometry.PDE.RicciFlow.Entropy.log_prefactor 3 htau0
+    have hpref := DifferentialGeometry.RicciFlow.Entropy.log_prefactor 3 htau0
     dsimp only [c]
     rw [hpref]
     norm_num
@@ -791,8 +788,6 @@ theorem mu_compact_scale_lower [I.Boundaryless]
     ring
   rw [hkey]
   exact hWlb.trans (le_of_eq (hSq.trans hI₂add))
-
-
 
 def cutoffEntropyConstant (n : ℕ) (D b : ℝ) : ℝ :=
   36 * D + b + D / Real.exp 1 - (n : ℝ) / 2 * Real.log (4 * Real.pi) - n
@@ -858,7 +853,6 @@ theorem cutoff_entropy_doubling [I.Boundaryless]
     rw [hE, hlogV, hlog4, hconst]
     linarith only [hbound, hDe]
   exact EReal.coe_le_coe hkey
-
 
 section LocalEntropyVolume
 
@@ -968,7 +962,7 @@ theorem strong_scalar_no_local_collapsing [I.Boundaryless] [ConnectedSpace M]
     (hS : IsSolutionOn S) (hdim : Module.finrank ℝ E = 3)
     {rho : ℝ} (hrho : 0 < rho) : StrongScalarNoLocalCollapsing S rho := by
   have : NeZero (Module.finrank ℝ E) := ⟨by rw [hdim]; norm_num⟩
-  exact DifferentialGeometry.PDE.RicciFlow.Perelman.strongScalarNoLocalCollapsing_three
+  exact DifferentialGeometry.RicciFlow.Perelman.strongScalarNoLocalCollapsing_three
     hT S hS hdim hrho
 
 theorem spatial_no_local_collapsing [I.Boundaryless] [ConnectedSpace M]
@@ -977,10 +971,8 @@ theorem spatial_no_local_collapsing [I.Boundaryless] [ConnectedSpace M]
     (hS : IsSolutionOn S) (hdim : Module.finrank ℝ E = 3)
     {rho : ℝ} (hrho : 0 < rho) : SpatialNoLocalCollapsing S rho := by
   have : NeZero (Module.finrank ℝ E) := ⟨by rw [hdim]; norm_num⟩
-  exact DifferentialGeometry.PDE.RicciFlow.Perelman.spatialNoLocalCollapsing_three
+  exact DifferentialGeometry.RicciFlow.Perelman.spatialNoLocalCollapsing_three
     hT S hS hdim hrho
-
-
 
 omit [CompleteSpace E] in
 theorem parabolic_noncollapse_of_spatial {D : RealTimeInterval}
@@ -988,4 +980,4 @@ theorem parabolic_noncollapse_of_spatial {D : RealTimeInterval}
     (h : SpatialNoLocalCollapsing S rho) : ParabolicNoLocalCollapsing S rho :=
   parabolicNoLocalCollapsing_of_spatial h
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Operator.Hessian.Basic
 
-
 noncomputable section
 
 open Bundle Manifold Set MeasureTheory

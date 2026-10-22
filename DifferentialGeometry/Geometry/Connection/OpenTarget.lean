@@ -1,14 +1,6 @@
 import DifferentialGeometry.Geometry.Geodesic.Naturality.OpenSubtype
 import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 
-
-
-
-
-
-
-
-
 open Bundle Manifold DifferentialGeometry Set Filter
 open DifferentialGeometry.Geometry.Riemannian
 open AlongCurve CovariantDerivativeAlong Geodesic
@@ -42,9 +34,6 @@ private theorem tangent_symm_trivialization_open
   rw [TangentBundle.symmL_trivializationAt_eq_core (mem_chart_source H a),
     TangentBundle.symmL_trivializationAt_eq_core (mem_chart_source H (a : M)),
     tangentCoordChange_opens a a a (mem_chart_source H (a : M))]
-
-
-
 
 theorem covDerivAlong_restrictOpen
     (g : SmoothRiemannianMetric I M) (U : TopologicalSpace.Opens M) [T2Space U]

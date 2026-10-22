@@ -9,7 +9,7 @@ open Set Function Bundle Manifold TopologicalSpace DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Neck
 open scoped Manifold ContDiff
-namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.StandardCap
 universe u v w
 
 theorem exists_uniform_recentered_static_preparation :
@@ -56,4 +56,4 @@ theorem exists_uniform_recentered_static_preparation :
   let d' := drec.lowerOrder (show m + 4 ≤ m + 6 by omega)
   obtain ⟨out, hout⟩ := hinsert (c * δ) (mul_pos hcpos hδ) hδiSmall g (d.offsetPoint hσ) d'
   exact ⟨hfit, d', hmap, hside, hratio, out, hout⟩
-end DifferentialGeometry.PDE.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.StandardCap

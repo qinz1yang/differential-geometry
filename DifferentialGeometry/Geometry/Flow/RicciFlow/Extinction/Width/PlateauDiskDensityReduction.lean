@@ -11,7 +11,7 @@ open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold ContDiff Topology NNReal ENNReal
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+namespace DifferentialGeometry.RicciFlow.Extinction.Width
 
 open Surgery.Topology
 
@@ -160,9 +160,9 @@ theorem not_plateauDiskDensityAreaUpperApproximation_chordLengthLoop :
 
 end
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+end DifferentialGeometry.RicciFlow.Extinction.Width
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 open Surgery.Topology
 
@@ -293,4 +293,4 @@ theorem curveShorteningLeastAreaAttainment_of_areaUpperApproximation
 
 end
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening

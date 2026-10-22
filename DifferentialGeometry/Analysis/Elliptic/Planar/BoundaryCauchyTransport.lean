@@ -38,10 +38,6 @@ private theorem secondJet_comp_zero
     simp only [add_apply, ContinuousLinearMap.comp_apply, ContinuousLinearMap.compL_apply,
       ContinuousLinearMap.flip_apply, hd0, hdd0, zero_apply, add_zero]
 
-/-- Transport the actual one-sided original scalar equation and its derived
-vanishing seam jets through the supplied isothermal coordinate map. The new
-side is its literal image, so a curved isothermal seam is retained. No equation
-is asserted on the opposite side and the coordinate map is never reselected. -/
 theorem planarScalarOperator_isothermal_cauchy_data
     (A : ℂ → Matrix (Fin 2) (Fin 2) ℝ) (beta : ℂ → Fin 2 → ℝ) (c w : ℂ → ℝ)
     (e : OpenPartialHomeomorph ℂ ℂ) (lam : ℂ → ℝ)
@@ -141,10 +137,6 @@ theorem planarScalarOperator_isothermal_cauchy_data
   exact planarGradientSection_firstJet_zero_of_secondJet_zero
     ((hv.contDiffAt (e.open_target.mem_nhds hy.1)).of_le (by simp)) hw0 hv0 hvv0
 
-/-- Transport a regular curved original frontier and its derived second jets
-through the same isothermal map. Both the projected original side and its
-isothermal image are literal supplied sets; no straight-seam hypothesis or
-opposite-side equation is used. -/
 theorem planarScalarOperator_isothermal_cauchy_data_on_regular_side
     (A : ℂ → Matrix (Fin 2) (Fin 2) ℝ) (beta : ℂ → Fin 2 → ℝ) (c w : ℂ → ℝ)
     (e : OpenPartialHomeomorph ℂ ℂ) (lam : ℂ → ℝ)

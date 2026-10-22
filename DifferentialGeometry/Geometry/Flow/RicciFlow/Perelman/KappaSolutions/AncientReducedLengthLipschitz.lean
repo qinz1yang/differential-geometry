@@ -6,7 +6,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Potential.Lipschit
 noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology NNReal
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open DifferentialGeometry.CheegerGromovCompactness CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Curvature
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -148,4 +148,4 @@ theorem ancient_perelmanDensity_locallyLipschitzOn_in_chart
     (ancient_redLength_locallyLipschitzOn_in_chart F hF p alpha)
     (fun _ hz => hz.1) (Module.finrank ℝ E)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

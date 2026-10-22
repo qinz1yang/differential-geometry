@@ -5,6 +5,7 @@ import DifferentialGeometry.Analysis.Sobolev.Embedding.CovariantDerivative.Cm
 import DifferentialGeometry.Analysis.Integration.L2.Tensor.FiberNormBounds
 import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.IntegrationByParts.Divergence
 import DifferentialGeometry.Analysis.Sobolev.GagliardoNirenberg.FiberNorm.Basic
+
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq
   riemannianFiberNormSq_nonneg
   riemannianFiberNormSq_sum_le_card_mul)
@@ -1526,7 +1527,6 @@ private theorem exists_iteratedCovGrad_l2NormSq_le_spectralModeMass_succ_add_low
           _ ≤ TOPg + (Cstep * Csob ^ 2 + Cih) * HNu ^ 2 := by nlinarith [hIH_H, hStep_sq]
       exact hgoal
 
-
 theorem cc_dirichlet_gap
     (g₀ : SmoothRiemannianMetric I M) (s n : ℕ) :
     ∃ Cgap : ℝ, 0 ≤ Cgap ∧
@@ -1554,7 +1554,6 @@ theorem cc_dirichlet_gap
         have hMn_nn : 0 ≤ C * ‖ccTensorToHs (I := I) (M := M) g₀ s ((n : ℕ) : ℝ) u‖ ^ 2 :=
           mul_nonneg hC_nn (sq_nonneg _)
         linarith [hmass]
-
 
 theorem exists_iteratedCovGrad_l2NormSq_le_smoothCcToTensorHs_succ_add_lower
     (g₀ : SmoothRiemannianMetric I M) (n : ℕ) :

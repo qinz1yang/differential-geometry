@@ -60,7 +60,6 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]
   [IsManifold 𝓘(ℝ, E) ∞ M]
 
--- Exact private proof reused from PairedReplacementFoldLocalRank, lines 27–56.
 private theorem exists_open_original_rank_neighborhood
     {Q : ℂ → M} (hQ : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ Q (Metric.ball 0 1))
     {a : ℂ} (ha : a ∈ Metric.ball (0 : ℂ) 1)
@@ -92,9 +91,6 @@ private theorem exists_open_original_rank_neighborhood
     rw [DifferentialGeometry.mfderiv_restrict_open] at hd
     exact hd
 
-/-- One common affine buffer stays in the original regular neighborhoods on
-both sheets and in the original interior along the slit. The point-rank inputs
-are discharged at the selected actual seam before this theorem is applied. -/
 theorem exists_branch_slit_regular_buffer
     {Q : ℂ → M}
     (hQ : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ Q (Metric.ball 0 1))

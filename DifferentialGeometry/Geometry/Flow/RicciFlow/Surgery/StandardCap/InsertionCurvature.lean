@@ -9,7 +9,7 @@ open Set TopologicalSpace DifferentialGeometry DifferentialGeometry.CheegerGromo
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff ENNReal
-namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.StandardCap
 
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev IC := (𝓡 2).prod 𝓘(ℝ)
@@ -53,4 +53,4 @@ theorem exists_insertedMetric_core_sectionalCurvature_pos (A : ℝ) (hA : 0 < A)
     field_simp
   exact hs.trans_eq he
 
-end DifferentialGeometry.PDE.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.StandardCap

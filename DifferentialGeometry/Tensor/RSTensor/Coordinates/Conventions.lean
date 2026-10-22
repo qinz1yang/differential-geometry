@@ -81,7 +81,6 @@ noncomputable section
 namespace DifferentialGeometry
 namespace Tensor0SBundle
 
-
 open Bundle Module
 open scoped Manifold ContDiff Topology BigOperators
 

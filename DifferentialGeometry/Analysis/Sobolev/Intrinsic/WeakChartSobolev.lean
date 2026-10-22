@@ -25,7 +25,6 @@ private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-
 theorem MemW1pIntrinsicLp.memWkpChart [CompactSpace M] [T2Space M] [I.Boundaryless]
     {g : SmoothRiemannianMetric I M} {p : ℝ≥0∞} (hp : 1 ≤ p)
     {u : M → ℝ} (hu : MemW1pIntrinsicLp g p u) :

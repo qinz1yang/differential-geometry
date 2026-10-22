@@ -21,9 +21,6 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]
   [IsManifold 𝓘(ℝ, E) ∞ M]
 
-
-/-- Rank at the original seam point gives an open regular neighborhood, also
-on the outside of the selected patch. -/
 private theorem exists_open_original_rank_neighborhood
     {Q : ℂ → M} (hQ : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ Q (Metric.ball 0 1))
     {a : ℂ} (ha : a ∈ Metric.ball (0 : ℂ) 1)
@@ -162,7 +159,6 @@ private theorem paired_fold_restrict_target_property
   rintro z ⟨hzψ, hzB⟩
   exact Eq.mp (congrArg P (ψ.toPartialEquiv.right_inv hzψ)) (hP (ψ.symm z) hzB)
 
-
 omit [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] [T3Space M] in
 private theorem paired_fold_injective_within_congr {F G : ℂ → M} {H : Set ℂ}
     (heq : EqOn F G H) {z : ℂ} (hz : z ∈ H)
@@ -190,12 +186,6 @@ private theorem paired_fold_conormal_sum_ne_zero_congr
   exact fun hF => hG ((congrArg₂ (fun a b : E => a + b)
     (paired_fold_conormal_congr g heq₁ hz) (paired_fold_conormal_congr g heq₂ hz)).symm.trans hF)
 
-
-/-- On the same Morrey minimizer, the genuine paired source disks cannot be
-transverse at their matched marked point if the original disk derivative is
-injective at just those two source points. The full C¹ paired disks and their
-whole boundary matching remain fixed; only the smooth Cayley buffer shrinks
-inside the two open regular neighborhoods. -/
 theorem IsMorreyDisk.not_transverse_of_paired_source_disks_smooth_near_of_injective_at
     {g : SmoothRiemannianMetric 𝓘(ℝ, E) M} {γ : freeLoop M} {u : C(closedDisk, M)}
     (hu : IsMorreyDisk g γ u) {Uext : ℂ → M} (hUext : SmoothDiskExtension (E := E) u Uext)

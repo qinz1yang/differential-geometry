@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Metric.Approximation.PointedBallApproximation
 
-namespace GC.MetricGeometry.PointedBallApprox
+namespace DifferentialGeometry.MetricGeometry.PointedBallApprox
 
 universe u v w
 variable {X : Type u} {Y : Type v} {L : Type w}
@@ -53,4 +53,4 @@ noncomputable def ofPairedNets (x : L → X) (y : L → Y) (o : L)
     dsimp only [u] at hlabelu
     linarith
 
-end GC.MetricGeometry.PointedBallApprox
+end DifferentialGeometry.MetricGeometry.PointedBallApprox

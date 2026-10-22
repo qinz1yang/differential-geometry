@@ -1,13 +1,6 @@
 import DifferentialGeometry.Geometry.Metric.Distance.FiniteDifferential
 import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.SplittingFrameExamples
 
-/-!
-# Differential of an actual local L² metric decomposition
-
-An exact local squared-distance identity gives the sum of the ambient metric pairings and the
-ordinary vector-space pairing. The proof uses genuine finite normal-chart distance limits.
--/
-
 set_option autoImplicit false
 noncomputable section
 open Bundle Filter Set Metric

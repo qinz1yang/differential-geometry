@@ -3,29 +3,6 @@ import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.BoundaryT
 import DifferentialGeometry.Topology.Maps.CollisionPairs
 import DifferentialGeometry.Topology.Maps.FiniteFiberNeighborhoods
 
-/-!
-# S-MY-R1：外审 Lemma R1（`trim_with_singleton_collar_and_compact_collision_relation`）
-
-对一般 Morrey disk `q : C(closedDisk, M)`（`IsMorreyDisk g γ q`）+ `SmoothDiskExtension q Q`
-+ 闭盘 rank（`Q` 在整个 `closedBall 0 1` 上 `mfderiv` 单射）；**不用 analytic**。
-
-* G1 `SmoothDiskExtension.exists_singleton_collar_MR1`：`∃ ρ₀ ∈ (0,1)`，`‖z‖ > ρ₀` 的 `z`
-  fiber 为 singleton（W8 `exists_singleton_regular_collar` 的 adapter，取 `max r₀ (1/2)` 使 `ρ₀ > 0`）。
-* G2 `trimmed_disk_MR1`：`ρ₀ < r < 1` 时 `q_r = affineSubdisk q 0 r` 的 trace 是
-  smooth embedded loop（`exists_regular_concentric_restrictions` adapter），且
-  `q_r '' {‖z‖ < 1} ∩ q_r '' {‖z‖ = 1} = ∅`（由 G1 collar 直接推出）。
-* G3 `SmoothDiskExtension.collision_separation_MR1`：`∃ ε > 0`，同 fiber 的不同点 `x ≠ y` 相距
-  `≥ ε`（"collision sources 两两相距 ≥ ε" 的含义：**互相碰撞**的两个源点；不是说 collision 集是
-  离散的）。证明用 compact collision relation `isCompact_orderedCollisionPairs`。
-* G4 `SmoothDiskExtension.fiber_card_le_MR1`：`∃ m, ∀ p, (q ⁻¹' {p}).Finite ∧ ncard ≤ m`
-  （G3 的 ε 分离 + `closedDisk` 全有界 ⇒ `ε/2` 有限覆盖，每个 ball 至多一点）。
-* `lemma_R1_MR1`：四条合在一起的 Lemma R1 版本，从 `hseparate`（内部不碰边界曲线）
-  推出 MY-1 的 boundary singleton 前提。
-
-注意：只给 compact collision relation + 一致有限重数，**不**声称 collision 集是有限图、
-不声称源/像的 collision 投影可同时三角剖分。
--/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -35,15 +12,11 @@ open scoped Topology ContDiff Manifold NNReal ENNReal
 
 namespace DifferentialGeometry.Geometry
 
-/-! ## Part A：抽象拓扑（紧致 metric 源 + 局部单射 ⇒ ε 分离 + 一致 fiber 基数界） -/
-
 section Abstract
 
 variable {X Y : Type*} [MetricSpace X] [CompactSpace X] [TopologicalSpace Y] [T2Space Y]
   {f : X → Y}
 
-/-- 连续局部单射 `f` 的 collision pairs 是紧集（W8 `isCompact_orderedCollisionPairs`），
-`dist` 在其上取到最小值；该最小值给统一分离 `ε > 0`。 -/
 theorem exists_collision_separation_MR1 (hf : Continuous f) (hloc : IsLocallyInjective f) :
     ∃ ε : ℝ, 0 < ε ∧ ∀ x y : X, x ≠ y → f x = f y → ε ≤ dist x y := by
   have hK := isCompact_orderedCollisionPairs f hf hloc
@@ -57,7 +30,6 @@ theorem exists_collision_separation_MR1 (hf : Continuous f) (hloc : IsLocallyInj
     refine ⟨dist z.1 z.2, dist_pos.mpr hz.1, fun x y hxy hfxy => ?_⟩
     exact hmin (show (x, y) ∈ orderedCollisionPairs f from ⟨hxy, hfxy⟩)
 
-/-- 连续局部单射 `f` 在紧致 metric 源上：每个 fiber 有限，且基数有一致上界 `m`。 -/
 theorem exists_fiber_card_le_MR1 (hf : Continuous f) (hloc : IsLocallyInjective f) :
     ∃ m : ℕ, ∀ p : Y, (f ⁻¹' {p}).Finite ∧ (f ⁻¹' {p}).ncard ≤ m := by
   obtain ⟨ε, hε, hsep⟩ := exists_collision_separation_MR1 hf hloc
@@ -80,13 +52,10 @@ theorem exists_fiber_card_le_MR1 (hf : Continuous f) (hloc : IsLocallyInjective 
 
 end Abstract
 
-/-! ## Part B：闭盘 rank ⇒ `q` 局部单射 -/
-
 variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]
   [IsManifold 𝓘(ℝ, E) ∞ M]
 
--- 逐字拷自 `Embeddedness/BoundaryCollar.lean`（W8 里是 `private`，不能直接调用），仅改名。
 private theorem exists_injective_regular_neighborhood_MR1
     {Q : ℂ → M} {N : Set ℂ} (hN : IsOpen N)
     (hQ : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ Q N)
@@ -138,8 +107,6 @@ private theorem exists_injective_regular_neighborhood_MR1
     rw [DifferentialGeometry.mfderiv_restrict_open] at hd
     exact hd
 
-/-- 闭盘 rank（`Q` 在 `closedBall 0 1` 的每一点 `mfderiv` 单射）⇒ `q` 是局部单射：每个
-`x : closedDisk` 有开邻域使 `q` 在其上单射。不对盘内 collision 作任何断言。 -/
 theorem SmoothDiskExtension.isLocallyInjective_MR1 {q : C(closedDisk, M)} {Q : ℂ → M}
     (hQ : SmoothDiskExtension (E := E) q Q)
     (hrank : ∀ z ∈ Metric.closedBall (0 : ℂ) 1,
@@ -155,7 +122,6 @@ theorem SmoothDiskExtension.isLocallyInjective_MR1 {q : C(closedDisk, M)} {Q : �
   apply hQV hz hw
   exact (hQ.1 z).trans (hzw.trans (hQ.1 w).symm)
 
-/-- G3 的紧性部分：**compact collision relation**（只是紧集，不是图/不是有限）。 -/
 theorem SmoothDiskExtension.isCompact_collision_relation_MR1 [T2Space M]
     {q : C(closedDisk, M)} {Q : ℂ → M}
     (hQ : SmoothDiskExtension (E := E) q Q)
@@ -164,11 +130,6 @@ theorem SmoothDiskExtension.isCompact_collision_relation_MR1 [T2Space M]
     IsCompact (orderedCollisionPairs q) :=
   isCompact_orderedCollisionPairs q q.continuous (hQ.isLocallyInjective_MR1 hrank)
 
-/-! ## G1：singleton collar -/
-
-/-- **G1**（MR1）：boundary singleton fibers（MY-1 前提）+ 闭盘 rank ⇒ 存在 `ρ₀ ∈ (0,1)`，
-`‖z‖ > ρ₀` 的点的 fiber 是 singleton：`‖z‖ > ρ₀ → q z = q w → z = w`。W8
-`exists_singleton_regular_collar` 的 adapter。 -/
 theorem SmoothDiskExtension.exists_singleton_collar_MR1 [T2Space M]
     {q : C(closedDisk, M)} {Q : ℂ → M}
     (hQ : SmoothDiskExtension (E := E) q Q)
@@ -183,8 +144,6 @@ theorem SmoothDiskExtension.exists_singleton_collar_MR1 [T2Space M]
     max_lt hr₀1 one_half_lt_one, fun z w hz hzw => ?_⟩
   exact ((hcollar z ((le_max_left _ _).trans_lt hz)).1 w hzw.symm).symm
 
-/-- MY-1 的 boundary singleton 前提由「内部不碰边界曲线」+ boundary rank + weak Jordan trace
-推出（W8 `boundary_fiber_eq` 的改写，思路同 IMS03 `Restriction/Collar`，但不依赖它）。 -/
 theorem SmoothDiskExtension.boundary_singleton_MR1
     {γ : freeLoop M} {q : C(closedDisk, M)} {Q : ℂ → M}
     (hQ : SmoothDiskExtension (E := E) q Q)
@@ -204,9 +163,6 @@ theorem SmoothDiskExtension.boundary_singleton_MR1
     simpa only [AddCircle.homeomorphCircle_apply] using! hc
   exact (hboundary θ w (hw.trans (congrArg q hb).symm)).trans hb
 
-/-! ## G2：trimmed disk -/
-
-/-- `z ↦ r • z`，`closedDisk → closedDisk`（`0 ≤ r ≤ 1`）；`q_r z = q (scaleDisk r z)`。 -/
 def scaleDisk_MR1 (r : ℝ) (hr0 : 0 ≤ r) (hr1 : r ≤ 1) (z : closedDisk) : closedDisk :=
   ⟨r • (z : ℂ), by
     rw [Metric.mem_closedBall, dist_zero_right, norm_smul, Real.norm_eq_abs, abs_of_nonneg hr0]
@@ -214,18 +170,12 @@ def scaleDisk_MR1 (r : ℝ) (hr0 : 0 ≤ r) (hr1 : r ≤ 1) (z : closedDisk) : c
       simpa only [Metric.mem_closedBall, dist_zero_right] using z.property
     exact (mul_le_of_le_one_right hr0 hz).trans hr1⟩
 
-/-- `affineSubdisk q 0 r` 就是 `z ↦ q (r • z)`。 -/
 theorem affineSubdisk_zero_eq_MR1 {q : C(closedDisk, M)} {r : ℝ} (hr0 : 0 ≤ r) (hr1 : r ≤ 1)
     (z : closedDisk) : affineSubdisk q 0 r z = q (scaleDisk_MR1 r hr0 hr1 z) := by
   change diskExtension q (0 + r • (z : ℂ)) = _
   rw [zero_add]
   exact diskExtension_coe q (scaleDisk_MR1 r hr0 hr1 z)
 
-/-- **G2**（MR1）：`q_r := affineSubdisk q 0 r`（`= fun z => q (r • z)`），`ρ₀ < r < 1`：
-(a) `diskTrace q_r` 是 smooth embedded loop，且 `q_r` 仍是同一 metric 下的 Morrey disk，
-trimmed boundary 的 fiber 是 singleton（`q w = trace θ → w = r • ∂θ`）；
-(b) 内部像与边界像不交：`q_r '' {‖z‖ < 1} ∩ q_r '' {‖z‖ = 1} = ∅`。
-`ρ₀` 同时满足 G1 的 collar。 -/
 theorem trimmed_disk_MR1 [T3Space M]
     {g : SmoothRiemannianMetric 𝓘(ℝ, E) M} {γ : freeLoop M}
     {q : C(closedDisk, M)} (hq : IsMorreyDisk g γ q)
@@ -267,10 +217,6 @@ theorem trimmed_disk_MR1 [T3Space M]
   rw [← hwz', show ‖(w : ℂ)‖ = 1 from hw] at hlt
   exact lt_irrefl _ hlt
 
-/-! ## G3 / G4：collision 的统一 ε 分离与一致 fiber 基数界 -/
-
-/-- **G3**（MR1）：闭盘 rank ⇒ `∃ ε > 0`，互相碰撞的不同源点 `x ≠ y`（`q x = q y`）
-相距 `≥ ε`。不假设 / 不推出 collision 集离散或有限。 -/
 theorem SmoothDiskExtension.collision_separation_MR1 [T2Space M]
     {q : C(closedDisk, M)} {Q : ℂ → M}
     (hQ : SmoothDiskExtension (E := E) q Q)
@@ -279,7 +225,6 @@ theorem SmoothDiskExtension.collision_separation_MR1 [T2Space M]
     ∃ ε : ℝ, 0 < ε ∧ ∀ x y : closedDisk, x ≠ y → q x = q y → ε ≤ dist (x : ℂ) (y : ℂ) :=
   exists_collision_separation_MR1 q.continuous (hQ.isLocallyInjective_MR1 hrank)
 
-/-- **G4**（MR1）：闭盘 rank ⇒ 每个 fiber `q ⁻¹' {p}` 有限且基数 `≤ m`（`m` 与 `p` 无关）。 -/
 theorem SmoothDiskExtension.fiber_card_le_MR1 [T2Space M]
     {q : C(closedDisk, M)} {Q : ℂ → M}
     (hQ : SmoothDiskExtension (E := E) q Q)
@@ -288,12 +233,6 @@ theorem SmoothDiskExtension.fiber_card_le_MR1 [T2Space M]
     ∃ m : ℕ, ∀ p : M, (q ⁻¹' {p}).Finite ∧ (q ⁻¹' {p}).ncard ≤ m :=
   exists_fiber_card_le_MR1 q.continuous (hQ.isLocallyInjective_MR1 hrank)
 
-/-! ## Lemma R1（G1–G4 合并版） -/
-
-/-- **外审 Lemma R1**：对 Morrey disk `q`（smooth embedded boundary loop `γ`，内部不碰 `γ`），
-smooth extension `Q` 与闭盘 rank：存在 `ρ₀ ∈ (0,1)`、`ε > 0`、`m`，使 G1–G4 全部成立。
-只产生 compact collision relation（`isCompact_collision_relation_MR1`）与有限重数，
-**不**是有限图。 -/
 theorem lemma_R1_MR1 [T3Space M]
     {g : SmoothRiemannianMetric 𝓘(ℝ, E) M} {γ : freeLoop M}
     {q : C(closedDisk, M)} (hq : IsMorreyDisk g γ q) (hγ : IsSmoothEmbeddedLoop (E := E) γ)

@@ -1,18 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SliceGuardedLocalP6HK
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SliceLateCgLocalP6SD
 
-/-!
-# 切片二分局部孪生序列层的 U 侧 guard 版（A1 续 HARNACK N4-b，后缀 `_P6HK`）
-
-SLICEDICH G2 的 L3 / L4 / L5（`hsliceR_lateHI_core_local_P6SD` /
-`hsliceRC_lateHI_of_slice_data_local_P6SD` / `hbcadC_lateHI_of_slice_data_local_P6SD`）逐字，
-切片层换 `slice_dichotomy_late_Cg_window_localG_P6HK`，U 侧块 `hUl` / `hUVC` 的梯度 / κ / D2 合取加 c⋆ guard
-  `(v − v′)·max(Cg·R n, R(v, x)) ≤ 1/(2·max(Ctime, 1))`
-（与 D1 合取同形）；U 侧块中心 `w` 的 seed 预算由 `L/2` 收紧为 `L/4 + Dd`（core 本来就从 `hdl`（`L/4`）+ `Dd` 得到，
-N4-c 的逐点 point-anchor 需要这个余量）。证明体逐字（U 侧块原样透传）。全部 PROVED，无 binder。
-生成器 `build-logs/scratch/O-CH11-HARNACK/gen2/g2b.py`。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -21,14 +9,14 @@ open Set Function Filter
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
 private theorem slice_core_add_ofReal_div (d : ENNReal) {a b r : ℝ}
     (ha : 0 ≤ a / r) (hb : 0 ≤ b / r) :
@@ -36,11 +24,6 @@ private theorem slice_core_add_ofReal_div (d : ENNReal) {a b r : ℝ}
       d + ENNReal.ofReal ((a + b) / r) := by
   rw [add_assoc, ← ENNReal.ofReal_add ha hb, ← add_div]
 
-/-- **L3 late 切片二分核心形局部孪生（`_P6SD`，PROVED）**：`hsliceR_lateHI_core_P6S3`（P6S3:36）逐字，
-改动：`hqR : max(n+1, Q n) ≤ R n` → `hRn1 : n+1 ≤ R n`（只用于 `R → ∞`；`Q n ≤ R n` 退出）；单切片换
-L2 `slice_dichotomy_local`（不再要 `qcan ≤ Cg·R n`）；U 侧 `hUl` 多 D2（同 slab Dt）/ D1（前 slab trace Dt，
-full-history trace 形，guard `c⋆`）两合取，证明里 D1 经 `Fin.castLE` + `backwardPointTraceOfPrefix` 转成
-L2 的 prefixAt 形。`hslabK`（阈值 `Q n`）只经 `qcan := max(n+1, Q n)` 喂 CWP 支（与 `R n` 无关）。 -/
 theorem ObservedHistory.hsliceR_lateHI_core_localG_P6HK
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi)
@@ -347,8 +330,6 @@ theorem ObservedHistory.hsliceR_lateHI_core_localG_P6HK
       (Fin.le_def.mpr (Fin.le_def.mp hf)) (Fin.lt_def.mpr i.isLt) z hz
       ((K n).backwardPointTraceOfPrefix j'.castSucc Btr) v' hv' hBv' hg hR⟩
 
-/-- **L4 条件形 late `hsliceRC` 局部孪生（`_P6SD`，PROVED）**：`hsliceRC_lateHI_of_slice_data_P6S3`
-（P6S3:308）逐字，`hqR` → `hRn1`，`hUVC` 多 D2 / D1 两合取，核心换 L3。 -/
 theorem ObservedHistory.hsliceRC_lateHI_of_slice_data_localG_P6HK
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi)
@@ -537,8 +518,6 @@ theorem ObservedHistory.hsliceRC_lateHI_of_slice_data_localG_P6HK
   rw [sub_eq_add_neg, ← neg_div]
   exact (add_le_add le_rfl h1).trans hv
 
-/-- **L5 条件形 `hbcadC` ⇐ late 数据，局部孪生（`_P6SD`，PROVED）**：`hbcadC_lateHI_of_slice_data_P6S3`
-（P6BcadLateCgP6S3:35）逐字，`hqR` → `hRn1`（`1 ≤ R n` ⇐ `n + 1 ≤ R n`），`hUVC` 多 D2 / D1，切片换 L4。 -/
 theorem ObservedHistory.hbcadC_lateHI_of_slice_data_localG_P6HK
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {Cg : ℝ} (hCg : 1 ≤ Cg)
@@ -711,4 +690,4 @@ theorem ObservedHistory.hbcadC_lateHI_of_slice_data_localG_P6HK
     exact (htj n).trans_le ((K n).toHistory.time_strictMono.monotone (Fin.le_last _))
   exact hrestB.2.2.2 Kh σ y R hRpos hR1 hlast hsl
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

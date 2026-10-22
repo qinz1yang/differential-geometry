@@ -1,26 +1,12 @@
 import DifferentialGeometry.Geometry.Collapse.FixtureC2.SphereLoopStageSlim
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainPiecesFD4
 
-/-!
-# ZSP04's full row on a NON-EMPTY `K₃`: the slim piece through a slim centre (S-FIXTURE-C2d, G9)
-
-`Gaf02ChainEJA.slim_pieces_nonempty_FXC2`: for a chain `C` over a closed family `P` (all packet
-parameters free) with a slim centre `j` and an empty zero family, ZSP04's admissible pair
-`K₃, D₃` (`zsp04_D3_ZSP35`, the five properties) carries ALL clauses of the full row
-(`slim_pieces_FD4`, quoted by `type_of%`: `zsp04_full_row_ZSP35` clause by clause and the
-decomposition of `M^slim = f₃⁻¹(D₃)` into the compact pieces over the arcs and loops of `D₃`), AND
-is non-empty: the centre `j` lies in the slim piece (the plateau point of its slab), its image lies
-in `K₃`, and `D₃` has at least one arc or loop (`0 < D₃.m + D₃.l`). On the dihedral fixture the
-same row is an empty-truth test (`zsp04_full_row_dihedralTiny_ZSP35`); the C2 packet is the first
-family on which the row, with the bundle clauses over the arcs and loops, is not vacuous.
--/
-
 set_option autoImplicit false
 noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Riemannian
-  GC.MetricGeometry DifferentialGeometry.Analysis GC.GraphManifold GC.Endpoint
+  DifferentialGeometry.MetricGeometry DifferentialGeometry.Analysis DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold
   DifferentialGeometry.Topology DifferentialGeometry.Topology.Ehresmann
 open DifferentialGeometry.Geometry.Collapse
 
@@ -49,7 +35,6 @@ variable {cadj : ℝ}
   {P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
     T V vs ζ Λz oM}
 
-/-- **The slim piece through a slim centre** (see the module docstring). -/
 theorem slim_pieces_nonempty_FXC2
     (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
     (hεr : εr < 1 / 2) (hK : 5 ≤ K) (hΔ : 0 < Δ) {j : X} (hj : j ∈ P.slim.centres)

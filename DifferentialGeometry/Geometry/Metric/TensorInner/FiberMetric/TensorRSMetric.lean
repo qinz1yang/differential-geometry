@@ -1,12 +1,10 @@
 import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetric
 import Mathlib.LinearAlgebra.Trace
 
-
 namespace DifferentialGeometry
 namespace Tensor0SBundle
 
 noncomputable section
-
 
 open scoped Manifold ContDiff
 

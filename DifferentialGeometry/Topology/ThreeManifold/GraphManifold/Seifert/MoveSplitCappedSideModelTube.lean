@@ -1,28 +1,17 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSideModelInj
 
-/-!
-# The tube inside the lift
-
-Lane N2d, side model, step 4 (tube). On the polar part of the model the strip level of the point
-`R u` (`R ≥ 2`) is `h` exactly when `u = exp (± hostTheta h)` (`eq_exp_of_level`,
-`stripLevel_exp`); on the annulus part the model point is the strip point of its own level. Hence
-every point of the tube at a level `|h| < 3` is the lift of a model point of level `h`
-(`exists_liftMap_eq_tubeMap`), and conversely every model point of level `|h| < 3` lifts to a
-point of the tube at level `h` (`exists_tubeMap_eq_liftMap`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 open Set Function Metric Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
 local notation "S2" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 
-namespace GC.Seifert.SplitTube
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.SplitTube
 
 theorem circleSign_port_nonpos (l : Fin 3) (t : Bool) {w : ℂ} (hw : l.val ≠ 0 → w ≠ 0)
     (h : ‖w - (sideData l t).famC 3‖ ≤ (sideData l t).famR 3) :
@@ -346,9 +335,9 @@ theorem tubeMap_of_pos' {p : S2} (h : ℝ) (hp : 0 < seamHeight (heightOf p)) :
 
 end SplitCharts
 
-end GC.Seifert.SplitTube
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.SplitTube
 
-namespace GC.Seifert.ElementaryPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
 
 open SplitTube
 
@@ -608,4 +597,4 @@ theorem exists_liftMap_eq_tubeMap (t : Bool) (p : S2) {lv : ℝ} (hlv : |lv| < 3
 
 end Lift
 
-end GC.Seifert.ElementaryPresentation
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation

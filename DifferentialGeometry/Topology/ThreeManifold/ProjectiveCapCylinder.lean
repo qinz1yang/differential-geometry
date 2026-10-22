@@ -83,7 +83,6 @@ private theorem outerRightBoundary_val_of_scaled (a : BoundaryAttachment) (z : S
     (outerRightBoundary c a z).val.val = b (a.val z).val :=
   outerLeftBoundary_val_of_scaled c b hchart (a.val z)
 
-
 end ScaledCaps
 
 private theorem standard_of_marked_ball_complements
@@ -500,7 +499,6 @@ private theorem frontier_ball_complement_image
   Manifold.image_sphere_eq_frontier_of_ball_complement b F hb
     (compact_ball_complement b hb) hF
 
-
 theorem isPoincareStandard_of_projective_ball_complement_cover
     {Z₀ Z₁ P : Type u}
     [TopologicalSpace Z₀] [ChartedSpace E3 Z₀] [IsManifold (𝓡 3) ∞ Z₀]
@@ -621,6 +619,5 @@ theorem isPoincareStandard_of_projective_ball_complement_cover
   exact isPoincareStandard_of_projective_ball_complements_cylinder_cover
     p₀ p₁ hp₀ hp₁ hsurj₀ hsurj₁ hfibers₀ hfibers₁ bR b₁ hbR hb₁ F₀ F₁ T
     hFR hF₁ hTs hdis hc₀ hc₁ hcov hbd₀ hbd₁
-
 
 end DifferentialGeometry.Topology

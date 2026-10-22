@@ -1,27 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SepTnP6SN
 
-/-!
-# (SEP′) 常数核对：SLICE-BCBD `hsepT / hsep4` ↔ SEPTN `hsep`（η 形）（O-CH11-SLICE-BCBD2 G4，后缀 `_P6SB2`）
-
-三处名为 "(SEP′)" 的陈述**不是同一个**：
-* SLICE-BCBD G6/G7/G8 `hsepT`：年轻窗口 `t − tᵢ ≤ θ₀/s` ⇒ `θ₀·R ≤ c⋆/Qb′·s`；常数
-  `c⋆ = 1/(2·max(Ctime′,1))`、`Qb′ = max(max 1 Cg) 1`、`θ₀ > 0`。
-* SLICE-BCBD G7/G8 `hsep4`：同一窗口 ⇒ `4·Qb′·R < s`。
-* SEPTN `hnotK_of_diagonal_cws_P6SN` 的 `hsep` 与 `sepK_eventually_of_smallAtTn_P6SN`：
-  窗口 `t − tᵢ ≤ 1/s` ⇒ `R < η·s`；前者 `η` = 标准解常数 `c`（存在量词给出，不可调），后者对每个 `η > 0` eventually 成立。
-* NATIVE-SEP `sep_of_records_C11SP`（SEP′）：cap window ∌ 后继 regular crossing 点；常数 `Csep`、
-  `δ₁ = 1/(8√(5Csep)(D+1) + 40000 + 2Rc)`、`16Bθ ≤ 1`——不同对象，与上三者无常数关系。
-结论：SB 两条与 SN 的 η 形只差常数与窗口（`θ₀ ≤ 1` 时 SB 年轻窗口 ⊆ SN 窗口）：
-* `sepSB_of_sepSN_real_P6SB2`（PROVED，纯实数）：`θ₀ ∈ (0, 1]`、`4·Qb′·η ≤ 1`、`θ₀·η ≤ c⋆/Qb′` ⇒ 单个 cap 的
-  SN 结论推出 SB 两条；
-* `sepSB_ev_of_sepSN_P6SB2`（PROVED）：SN 的 ∀η eventually 形 ⇒ SB `hsepT ∧ hsep4` 的 eventually 形
-  （`η := min (1/(4Qb′)) (c⋆/(Qb′θ₀))`）；
-* consumer：SEPTN producer `sepK_eventually_of_smallAtTn_P6SN` ⇒ eventually 的 `hsepT ∧ hsep4`。
-注意：SB 主定理（G7 / G8）把 `hsepT / hsep4` 写成 `∀ n`；SN producer 只给 eventually。kernel diagonal 前提
-（`hacc ≤ 1/(n+1)`、`hrad2`、`hord`、`hRlt`）对平移 `n ↦ n + N` 单调，故以 `hsepK_forall_of_eventually_P6SN`
-同法平移数据即可（本文件不做平移孪生）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -31,13 +9,10 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold NNReal Topology ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- **单 cap 常数换算（`_P6SB2`，PROVED，纯实数）**：`θ₀ ∈ (0, 1]`、`4·Qb·η ≤ 1`、`θ₀·η ≤ cs/Qb`；SB 年轻
-（`age ≤ θ₀/s`）⇒ SN 年轻（`age ≤ 1/s`）⇒ `R < η·s` ⇒ SB `hsepT`（`θ₀·R ≤ cs/Qb·s`）与 `hsep4`
-（`2·(2·(Qb·R)) < s`）。 -/
 theorem sepSB_of_sepSN_real_P6SB2 {θ₀ η R s Qb cs age : ℝ} (hθ₀ : 0 < θ₀) (hθ1 : θ₀ ≤ 1)
     (hs : 0 < s) (hQb : 0 < Qb) (hη4 : 4 * Qb * η ≤ 1) (hηT : θ₀ * η ≤ cs / Qb)
     (hage : age ≤ θ₀ * s⁻¹) (hSN : age ≤ s⁻¹ → R < η * s) :
@@ -57,8 +32,6 @@ theorem sepSB_of_sepSN_real_P6SB2 {θ₀ η R s Qb cs age : ℝ} (hθ₀ : 0 < �
       linarith [show 4 * Qb * (η * s) = 4 * Qb * η * s by ring]
     linarith
 
-/-- **SN ∀η eventually 形 ⇒ SB `hsepT ∧ hsep4` eventually 形（`_P6SB2`，PROVED）**：
-`η := min (1/(4Qb′)) (c⋆/(Qb′·θ₀))`，`Qb′ = max (max 1 Cg) 1`，`c⋆ = 1/(2·max(Ctime′,1))`。 -/
 theorem sepSB_ev_of_sepSN_P6SB2 {K : ℕ → RetainedCoreHistory.{u}}
     {j : ∀ n, Fin (K n).eventCount} {T₀ : ℕ → ℝ} {p : ℕ → CutoffParameters}
     {recordsK : ∀ n (i : Fin (K n).eventCount), T₀ n ≤ (K n).time i.succ →
@@ -97,8 +70,6 @@ theorem sepSB_ev_of_sepSN_P6SB2 {K : ℕ → RetainedCoreHistory.{u}}
   exact sepSB_of_sepSN_real_P6SB2 hθ₀ hθ1 ((recordsK n i hi).static b).neck.scale_pos hQb hη4
     hηT hage (hn i hi b hl)
 
-/-- **consumer（`_P6SB2`）**：SEPTN producer `sepK_eventually_of_smallAtTn_P6SN`（∀ `η > 0`）⇒ SB 主定理
-`hsepT ∧ hsep4` 的 eventually 形（`θ₀ ∈ (0, 1]`）。 -/
 theorem sepSB_ev_of_smallAtTn_P6SB2 {K : ℕ → RetainedCoreHistory.{u}}
     {j : ∀ n, Fin (K n).eventCount} {T₀ Q : ℕ → ℝ} {p : ℕ → CutoffParameters}
     {recordsK : ∀ n (i : Fin (K n).eventCount), T₀ n ≤ (K n).time i.succ →
@@ -126,4 +97,4 @@ theorem sepSB_ev_of_smallAtTn_P6SB2 {K : ℕ → RetainedCoreHistory.{u}}
   sepSB_ev_of_sepSN_P6SB2 hθ₀ hθ1 fun _ hη =>
     sepK_eventually_of_smallAtTn_P6SN hjt htT hhalf htime hRpos hsel4 hTn0 hscaleK hδ hsm hη
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

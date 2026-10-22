@@ -2,39 +2,6 @@ import DifferentialGeometry.Analysis.Calculus.SparseOrthogonalBlockApplicationsS
 import Mathlib.Algebra.Module.Submodule.Union
 import Mathlib.Analysis.Calculus.Deriv.Inverse
 
-/-!
-# FC24 as a row: a dimension-independent graph modulus
-
-Blueprint `master207B.tex`, FC24 (`lem:fibration-graph-modulus`, B:1546–1565): "On a convex
-Euclidean domain let a model be a finite orthogonal sum of blocks `b_j ∘ ℓ_j`, where `ℓ_j` is
-affine, `‖Dℓ_j‖ ≤ L_j`, and `‖Db_j‖ ≤ A_j`, `‖D²b_j‖ ≤ B_j` globally. Suppose at most `N` blocks
-have nonzero derivatives at each point and `A_jL_j ≤ A`, `B_jL_j² ≤ B`. Then its derivative and
-Hessian norms are at most `√N A` and `√N B`, respectively. Its derivative is `√N B`-Lipschitz on
-every contained line segment."
-
-The Codex X81 kernels (`X81Sol.orthogonalBlocks_active_derivative_modulus`,
-`Fibration.finite_packet_sparse_actual_modulus`) need an active set outside of which the FIRST AND
-SECOND derivatives vanish (or the blocks are locally zero). The row only counts blocks with nonzero
-FIRST derivative. On an OPEN domain this suffices:
-
-* `card_first_or_second_ne_zero_le_RFC`: if at every point of an open `D` at most `N` of the `C²`
-  blocks have nonzero derivative, then at every `x ∈ D` at most `N` blocks have nonzero first OR
-  second derivative. Proof: the kernels of the nonzero Hessians are proper subspaces, so one
-  direction `v` avoids all of them (`Submodule.exists_forall_notMem_of_forall_ne_top`); along
-  `x + tv`, `t ≠ 0` small, every such block has nonzero derivative (`HasDerivAt.eventually_ne`),
-  and so does every block with `Df_j(x) ≠ 0` (continuity).
-* `affine_comp_derivative_bounds_RFC`: `‖D(b ∘ ℓ)‖ ≤ A_bL`, `‖D²(b ∘ ℓ)‖ ≤ B_bL²` for
-  `ℓ = M(·) + c`, `‖M‖ ≤ L`.
-* `fc24_kernel_RFC` (blocks with global bounds) and the ROW `fc24_row_RFC` (blocks `b_j ∘ ℓ_j`).
-
-The row is stated on an OPEN convex domain. Remark (why "domain" must be read as open): on a
-convex set with empty interior the statement fails — on the segment `{x₂ = 0} ⊂ ℝ²` the blocks
-`b_j(t) = t²/2` composed with `ℓ_j(x) = x₂` have zero derivative everywhere on the segment (so
-`N = 0` blocks count), while the Hessian of the orthogonal sum of `m ≥ 1` such blocks has norm
-`√m > 0 = √N B`. Strengthening: `E` any real normed space.
-Consumer: `fc24_row_unit_RFC` (all blocks share one profile bound and `‖M_j‖ ≤ 1`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -49,21 +16,16 @@ variable {E ι : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Fintype ι]
   {F : ι → Type*} [∀ i, NormedAddCommGroup (F i)] [∀ i, NormedSpace ℝ (F i)]
 
 open Classical in
-/-- **The first-derivative count controls the first-or-second-derivative count on an open set.**
-If at every point of the open set `D` at most `N` of the `C²` maps `f_i` have nonzero derivative,
-then at every `x ∈ D` at most `N` of them have nonzero first or second derivative. -/
 theorem card_first_or_second_ne_zero_le_RFC {f : ∀ i, E → F i} (hf : ∀ i, ContDiff ℝ 2 (f i))
     {D : Set E} (hD : IsOpen D) {N : ℕ}
     (hN : ∀ y ∈ D, (Finset.univ.filter (fun i => fderiv ℝ (f i) y ≠ 0)).card ≤ N)
     {x : E} (hx : x ∈ D) :
     (Finset.univ.filter (fun i => fderiv ℝ (f i) x ≠ 0 ∨
       fderiv ℝ (fderiv ℝ (f i)) x ≠ 0)).card ≤ N := by
-  -- abbreviations for the two derivatives at `x`, used throughout the proof
   let D1 : ∀ i, E →L[ℝ] F i := fun i => fderiv ℝ (f i) x
   let D2 : ∀ i, E →L[ℝ] (E →L[ℝ] F i) := fun i => fderiv ℝ (fderiv ℝ (f i)) x
   change (Finset.univ.filter (fun i => D1 i ≠ 0 ∨ D2 i ≠ 0)).card ≤ N
   set s := Finset.univ.filter (fun i => D1 i ≠ 0 ∨ D2 i ≠ 0)
-  -- one direction `v` on which every nonzero Hessian is nonzero
   let J := {i : ι // D2 i ≠ 0}
   let p : J → Submodule ℝ E := fun i => LinearMap.ker (D2 i.1 : E →ₗ[ℝ] (E →L[ℝ] F i.1))
   have hp : ∀ i, p i ≠ ⊤ := by
@@ -105,9 +67,6 @@ variable {E ι : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Fintype ι]
   {F : ι → Type*} [∀ i, NormedAddCommGroup (F i)] [∀ i, InnerProductSpace ℝ (F i)]
 
 open Classical in
-/-- **FC24 kernel** (blocks with global bounds): on an open convex `D`, `C²` blocks `f_i` with
-`‖Df_i‖ ≤ A`, `‖D²f_i‖ ≤ B` and at most `N` blocks with nonzero derivative at each point: the
-orthogonal sum has `‖DΦ‖ ≤ √N A`, `‖D²Φ‖ ≤ √N B` on `D`, and `DΦ` is `√N B`-Lipschitz on `D`. -/
 theorem fc24_kernel_RFC {f : ∀ i, E → F i} (hf : ∀ i, ContDiff ℝ 2 (f i)) {D : Set E}
     (hDo : IsOpen D) (hDc : Convex ℝ D) {N : ℕ}
     (hN : ∀ y ∈ D, (Finset.univ.filter (fun i => fderiv ℝ (f i) y ≠ 0)).card ≤ N)
@@ -136,8 +95,6 @@ section Affine
 variable {E W G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup W]
   [NormedSpace ℝ W] [NormedAddCommGroup G] [NormedSpace ℝ G]
 
-/-- **Derivative bounds of a block composed with an affine map** `ℓ = M(·) + c`, `‖M‖ ≤ L`:
-`‖D(b ∘ ℓ)‖ ≤ A_b L` and `‖D²(b ∘ ℓ)‖ ≤ B_b L²` from global bounds `‖Db‖ ≤ A_b`, `‖D²b‖ ≤ B_b`. -/
 theorem affine_comp_derivative_bounds_RFC (b : W → G) (hb : ContDiff ℝ 2 b) (M : E →L[ℝ] W)
     (c : W) {Ab Bb L : ℝ} (hA : ∀ z, ‖fderiv ℝ b z‖ ≤ Ab)
     (hB : ∀ z, ‖fderiv ℝ (fderiv ℝ b) z‖ ≤ Bb) (hM : ‖M‖ ≤ L) (y : E) :
@@ -188,12 +145,6 @@ variable {E ι : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Fintype ι]
   [∀ i, NormedAddCommGroup (F i)] [∀ i, InnerProductSpace ℝ (F i)]
 
 open Classical in
-/-- **FC24** (`lem:fibration-graph-modulus`, B:1546). On an open convex domain `D`, let the model
-be the orthogonal sum of the blocks `b_j ∘ ℓ_j`, `ℓ_j = M_j(·) + c_j` affine with `‖M_j‖ ≤ L_j`,
-`b_j` of class `C²` with `‖Db_j‖ ≤ A_j`, `‖D²b_j‖ ≤ B_j` globally, `A_jL_j ≤ A`, `B_jL_j² ≤ B`
-(`A, B ≥ 0`), and suppose at most `N` blocks have nonzero derivative at each point of `D`. Then
-on `D` the derivative and Hessian norms of the model are at most `√N A` and `√N B`, and its
-derivative is `√N B`-Lipschitz on `D` (on every segment, `D` being convex). -/
 theorem fc24_row_RFC (b : ∀ i, W i → F i) (M : ∀ i, E →L[ℝ] W i) (c : ∀ i, W i)
     {Ab Bb L : ι → ℝ} {A B : ℝ} {N : ℕ} {D : Set E}
     (hb : ∀ i, ContDiff ℝ 2 (b i)) (hAb : ∀ i z, ‖fderiv ℝ (b i) z‖ ≤ Ab i)
@@ -219,9 +170,6 @@ theorem fc24_row_RFC (b : ∀ i, W i → F i) (M : ∀ i, E →L[ℝ] W i) (c : 
       (hM i) y).2).trans (hBL i))
 
 open Classical in
-/-- **Consumer**: FC24 when every block has the same profile bounds `A_b, B_b ≥ 0` and its
-affine part has `‖M_j‖ ≤ 1` (`L_j = 1`): the model's derivative and Hessian are at most
-`√N A_b` and `√N B_b` on `D`. -/
 theorem fc24_row_unit_RFC (b : ∀ i, W i → F i) (M : ∀ i, E →L[ℝ] W i) (c : ∀ i, W i)
     {Ab Bb : ℝ} {N : ℕ} {D : Set E} (hb : ∀ i, ContDiff ℝ 2 (b i))
     (hAb : ∀ i z, ‖fderiv ℝ (b i) z‖ ≤ Ab) (hBb : ∀ i z, ‖fderiv ℝ (fderiv ℝ (b i)) z‖ ≤ Bb)

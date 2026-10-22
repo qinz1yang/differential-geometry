@@ -12,37 +12,17 @@ import DifferentialGeometry.Topology.Manifold.Homeomorph.Transport
 import Mathlib.Topology.Instances.Shrink
 import DifferentialGeometry.Topology.Manifold.OneManifold.CircleClassification
 
-/-!
-# Existence of Morse data on the base surface
-
-Lane MD1 of the P1 Morse-decomposition plan, the tiers after T0 (`Seifert/BaseMorse.lean`).
-
-* `circleClassification`: the named Prop `CircleClassification`, from lane CC's classification of
-  compact connected one-manifolds.
-* `exists_unitField_of_isCompact`: a smooth vector field `V` with `df V = 1` on a compact set of
-  interior regular points of `f`; the unit-speed field of the boundaryless interior, extended by
-  zero.
-* `exists_baseMorseData_of_small`: for a surface in `Type`, an excellent Morse function (the
-  boundary defining function of `MO/BoundaryExcellent`, or a positive excellent Morse function on
-  a closed surface), levels `a < c₁ - ε < c₁ + ε < ⋯` around the critical values, discs of the
-  extrema from the quadratic charts of the interior, and the field.
-* `exists_baseMorseData`: any universe, through `Shrink.{0}` with the pulled-back atlas; chart
-  expressions agree definitionally, so Hessians and indices transfer unchanged.
-* `BaseMorseData.exists_level_zero_eq`: lowering `level 0` to any `a ∈ (0, level 0)` with the same
-  function and critical points, by inserting a new bottom level.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 open Set Metric Function Bundle
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open DifferentialGeometry.Topology.Morse
 open scoped Manifold ContDiff Topology
 
 universe u uE uH uM
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 theorem circleClassification : CircleClassification.{uE, uH, uM} := by
   intro E H F _ _ _ _ _ _ J _ _ _ _ _ hdim
@@ -616,7 +596,6 @@ private theorem exists_excellent (B : CompactSurface.{0}) :
     exact iff_of_false (hgpos x (mem_univ x)).ne'
       (((𝓡 2).isInteriorPoint_iff_not_isBoundaryPoint x).mp (hint x))
 
-
 theorem exists_baseMorseData_of_small (B : CompactSurface.{0}) : Nonempty (BaseMorseData B) := by
   obtain ⟨r, hr, hnn, hzero, hcrit, hfin, hinj⟩ := exists_excellent B
   exact exists_baseMorseData_of_morse hr hnn hzero hcrit hfin hinj
@@ -904,4 +883,4 @@ theorem exists_level_zero_eq (D : BaseMorseData B) {a : ℝ} (ha : 0 < a) (haD :
 
 end BaseMorseData
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

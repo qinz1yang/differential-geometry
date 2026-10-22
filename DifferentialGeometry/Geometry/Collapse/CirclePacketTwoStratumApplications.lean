@@ -1,15 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.CirclePacketTwoStratum
 
-/-!
-# Consumer: the circle cutoff family of LPA06 on the two-stratum
-
-Blueprint `master207A.tex`, LPA06 (A:30586–30640), circle family only: the circle cutoffs form
-an indexed finite family whose cutoffs equal one on the physical covering balls `B(j, 2ρ_j)`,
-have closed supports in the physical balls `B(j, 200ρ_j)`, and whose SUPPORT multiplicity is at
-most the numerical constant `V₋(6·10⁶ + 2/3) / V₋(1/3)` (curvature `-(1/(2·10⁶))²`), fixed before
-`Δ` and `w′`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -17,7 +7,7 @@ noncomputable section
 open Set Function Metric Manifold Filter
 open scoped ContDiff Manifold Topology
 open DifferentialGeometry.Geometry.Riemannian
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -28,7 +18,6 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-/-- **The circle cutoff family on the two-stratum, with its support multiplicity.** -/
 theorem eventually_circle_cutoff_family_two_stratum (hdim : Module.finrank ℝ E = 3) :
     ∃ a₂ : ℝ, 0 < a₂ ∧ ∀ γ : ℝ, 0 < γ → γ < 1 / 10 → ∃ β₀ : ℝ, 0 < β₀ ∧ β₀ ≤ a₂ ∧
       ∀ β : ℕ → ℝ, 0 < β 2 → β 2 ≤ β₀ → ∀ σ : ℝ, 0 < σ → σ < 1 → σ ≤ a₂ →

@@ -56,7 +56,7 @@ theorem FlowMetricConvergenceData.exists_eventually_local_edist_map_map_le_on_co
     FlowMetricConvergenceData.exists_eventually_metricUniformEquivalentOn
       Phi R bf hsrc htgt co hK hL hlimit
   have hevent := co.strictMono.tendsto_atTop.eventually
-    (DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.eventually_gSeqExt_eq_pullback
+    (DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.eventually_gSeqExt_eq_pullback
       Phi R bf hsrc htgt K hK)
   refine ⟨Real.sqrt (2 * L), Real.sqrt_nonneg _, ?_⟩
   filter_upwards [eventually_ge_atTop N, hevent] with k hk hmetric

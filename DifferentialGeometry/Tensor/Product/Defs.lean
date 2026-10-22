@@ -3,7 +3,6 @@ Authors: Yuan Liao, Jack McCarthy
 -/
 import DifferentialGeometry.Tensor.Product.HomEquiv
 import DifferentialGeometry.Tensor.RSTensor.Defs
-
 import DifferentialGeometry.Tensor.Alternating.Curry
 
 open scoped Topology TensorProduct

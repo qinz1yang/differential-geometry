@@ -1,28 +1,13 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageSmooth
 import DifferentialGeometry.Geometry.Fibration.ActualStageNearMarkers
 
-/-!
-# GAF02's stage projections from the nearest maps (CFS31's `P_k = π_{Q_k} ∘ a_k`)
-
-Blueprint `master207B.tex`, GAF02 (B:5797) with FC33's `P_j = π_{Q_j} ∘ p`: for a nearest map `a`
-on an actual stage cloud with the conclusions of `gaf01_row_nearest_mean_GAFS2` (smooth on
-`Ω = ⋃_{x ∈ S_st} B(x, Σρ(sel x))`, CFS14 (3)'s value/derivative bounds `Ξ`, GAF03's locality) and
-planes inside `Q_st` with the small-marker rule (PP), the projected map
-`P = π_{Q_st} ∘ a` (`gafStage_package_GAF6`):
-
-* takes values in `Q_st` (CFS31's `hPst`),
-* is smooth at every point of every ball `B(x, Σρ(sel x))` (CFS18's input),
-* keeps the value/derivative bounds (the stage step's `hPst`, `hPd`),
-* satisfies CFS31's `hnear` (via `gafStage_hnear_GAF4`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -39,28 +24,21 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
 
-/-- The model metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricN_GAF6p
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPackets`, as a named local instance. -/
 local instance instChartedN_GAF6p
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricC_GAF6p
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- **The stage projection package** `P = π_{Q_st} ∘ a` of a nearest map `a` with the conclusions
-of `gaf01_row_nearest_mean_GAFS2` (smoothness on `Ω`, value/derivative bounds, GAF03 locality) and
-planes in `Q_st` with (PP): `P` is `Q_st`-valued, smooth on every ball, keeps the bounds, and
-satisfies CFS31's `hnear`. -/
 theorem gafStage_package_GAF6
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (st : Fin 3)

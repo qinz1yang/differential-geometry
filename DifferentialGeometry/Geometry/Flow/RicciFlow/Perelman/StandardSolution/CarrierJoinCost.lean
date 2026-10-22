@@ -12,11 +12,11 @@ noncomputable section
 open Bundle Set MeasureTheory DifferentialGeometry
 open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Perelman
 open scoped ContDiff Manifold Topology Interval
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 section ActionLower
 
@@ -134,6 +134,6 @@ theorem lCost_le_join_on_carrier_of_bounded_rm
 
 end CostJoin
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end

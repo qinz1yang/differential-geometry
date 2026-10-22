@@ -1,28 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphTriangle
 
-/-!
-# Canonical radii and the profile functions of the spherical compact fold
-
-Lane CF-S, tier 1, curvature `+4` (design `docs/geometrization/handoffs/
-20261004-design-cf-compact-triangle-fold.md`, §2). In the stereographic chart the half-distance
-tangent `tan (d(a, b)/2)` is `‖sphMoeb a b‖`, and it satisfies the strict triangle inequality
-`‖sphMoeb a b‖ < ‖a‖ ⊕ ‖b‖` with `x ⊕ y = (x + y)/(1 - x y)` unless the two directions are opposite
-(`norm_sphMoeb_lt_oplus`). Applied at the three vertices it gives the strict triangle inequalities
-of the half sides `aᵢⱼ = arctan tᵢⱼ ∈ (0, π/4]`, so the half canonical radii
-`sphHalfRad j = (aⱼᵢ + aⱼₖ - aᵢₖ)/2` lie in `(0, π/4)` and their tangents `sphTau j ∈ (0, 1)`
-satisfy `τᵢ ⊕ τⱼ = tᵢⱼ` (`sphTau_oplus_*`).
-
-The profile functions are `sphCanon j = (ϖⱼ - τⱼ)/(1 + ϖⱼ τⱼ) = tan ((dⱼ - rⱼ)/2)` with
-`ϖⱼ = sphDist j` the chordal distance to the vertex (`‖rotOne‖`, `‖rotTwo‖`, `‖z‖`). They lie in
-`(-1, 1)` on the triangle (`sphCanon_mem`). The sum of two of them factorises as
-`(1 - τᵢτⱼ) β / ((1 + ϖᵢτᵢ)(1 + ϖⱼτⱼ))` with `β = ϖᵢ + ϖⱼ - tᵢⱼ (1 - ϖᵢ ϖⱼ)` (`canon_add_aux_sph`),
-and in the rotated disc coordinate `ζ` at `vᵢ` with `vⱼ` at `t = tᵢⱼ > 0` one has
-`β = (Im ζ)² · sphPairQ t ζ` (`pair_identity_sph`), with an explicit cofactor positive off the two
-vertices of the wall (`pairQ_pos_sph`). The three instances are `sphCanon_add_zero` (wall 0, `ζ =
-z`),
-`sphCanon_add_one` (wall 1, `ζ = e^{-iθ₃} z`) and `sphCanon_add_two` (wall 2, `ζ = rotTwo z`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -30,7 +7,7 @@ noncomputable section
 open Complex Set
 open scoped ComplexConjugate
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 theorem conj_mul_re_eq_sph (a b : ℂ) : (conj a * b).re = a.re * b.re + a.im * b.im := by
   simp only [mul_re, conj_re, conj_im]
@@ -191,7 +168,6 @@ theorem pair_wall_sph {t : ℝ} {ζ : ℂ} (ht : 0 < t) (hY : ζ.im = 0) (hX0 : 
   field_simp
   ring
 
-
 theorem tan_oplus_aux_sph {x y t : ℝ} (hx0 : 0 < x) (hx : x < Real.pi / 4) (hy0 : 0 < y)
     (hy : y < Real.pi / 4) (hxy : x + y = Real.arctan t) :
     Real.tan x + Real.tan y = t * (1 - Real.tan x * Real.tan y) := by
@@ -212,7 +188,6 @@ theorem tan_oplus_aux_sph {x y t : ℝ} (hx0 : 0 < x) (hx : x < Real.pi / 4) (hy
   have e' := Real.arctan_injective e
   rw [div_eq_iff (by linarith)] at e'
   exact e'
-
 
 theorem sphMoeb_ofReal (t x : ℝ) : sphMoeb t x = (((x - t) / (1 + t * x) : ℝ) : ℂ) := by
   rw [sphMoeb, Complex.conj_ofReal]
@@ -545,7 +520,6 @@ theorem sphCanon_add_two {z : ℂ} (h1 : 1 + conj σ.vertexOne * z ≠ 0)
     (one_add_sphDist_mul_pos hs 1 z).ne' (one_add_sphDist_mul_pos hs 0 z).ne', hd0, hd1,
     pair_identity_sph h3 h4 h5]
 
-
 theorem re_le_of_wall_zero_sph {z : ℂ} (hz : z ∈ σ.triangle) (hY : z.im = 0) :
     z.re ≤ σ.sphTTwoThree := by
   have hs2 := (sector_two_sph hs hz).1
@@ -669,7 +643,6 @@ theorem conditions_two_sph {z : ℂ} (hz : z ∈ σ.triangle) (h1 : z ≠ σ.ver
     (rotTwo_ne_zero_sph hs hz2 h2) (rotTwo_ne_tOneTwo_sph hs hz2 h1) fun hY => re_le_of_wall_two_sph
         hs hz hY
 
-
 theorem sphCanon_add_zero_wall {z : ℂ} (hz : z ∈ σ.triangle) (hw : σ.wallSide 0 z = 0) :
     σ.sphCanon 2 z + σ.sphCanon 1 z = 0 := by
   have hd1 : σ.sphDist 1 z = ‖sphMoeb σ.sphTTwoThree z‖ := by
@@ -742,4 +715,4 @@ end Spherical
 
 end CompactShape
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

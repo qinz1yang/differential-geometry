@@ -1,40 +1,17 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyCycleVerticalApplications
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyFC42Models
 
-/-!
-# FC42 packet H1 (part b): global incidence and disjointness; corrected B9, B10, B11
-
-Lane ASM-CYC2, review 40 §4.3–§4.5 (frozen statements:
-`build-logs/scratch/ASM-CYC2/H1Targets.lean`).
-
-* `handle_point_cases`: a handle point is model-interior, vertical (rim × open interval), an
-  end-disk point off the rim, or a corner (rim × end).
-* `false_of_handle_mem_piece`: no full-rank piece whose interior avoids the interiors of the handle,
-  the circle region and the two end vertices passes through a handle point (interior: density;
-  vertical: vertical propagation + no third piece; end disk: no third piece; corner: the full rim
-  chart).
-* **Global statements:** `handle_images_disjoint`, `handle_image_disjoint_edgeCircle`, the
-  incidence formula `handle_inter_vertex_image`, `ball_image_disjoint_vertex_image`,
-  `ball_image_disjoint_edgeCircle`, `ball_image_subset_interior`.
-* **Corrected dry stubs of FC42** (`build-logs/scratch/ASM-V3/FC42Dry.lean`): B11
-  `cycle_handle_disjoint` (same hypotheses as the dry stub), B9 `cycle_handle_ball_inter` (with the
-  builder hypotheses `hbinj`, `hv`, `hends`), B10 `cycle_ball_disjoint` (with `hpart`) and its
-  builder form `cycle_ball_disjoint_of_hends`.
-
-The ball statements use lane ASM-CYC3's `Vertex.IsBall` and `face_eq_boundaryImage_of_isBall`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 local instance ballChartsH1b_ASMCYC2 : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 2
@@ -48,7 +25,6 @@ local instance diskChartsH1b_ASMCYC2 : ChartedSpace (EuclideanHalfSpace 2) (Clos
 local instance diskSmoothH1b_ASMCYC2 : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellIsManifold 1
 
-/-- **The four kinds of handle points.** -/
 theorem handle_point_cases (p : ClosedCell 2 × Icc (0 : ℝ) 1) :
     ((𝓡∂ 2).prod (𝓡∂ 1)).IsInteriorPoint p ∨
       (p.1 ∈ diskRim ∧ 0 < (p.2 : ℝ) ∧ (p.2 : ℝ) < 1) ∨
@@ -78,12 +54,10 @@ namespace DecompositionCertificate
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} (D : DecompositionCertificate W E)
 
-/-- The rim circle of a handle end lies in that end disk. -/
 theorem handle_rim_mem_endDisk (h : Fin D.handleCount) (b : Bool) (x : ClosedCell 2) :
     (D.handle h).map (x, iccEnd b) ∈ (D.handle h).endDisk b :=
   ⟨x, rfl⟩
 
-/-- End disks lie in the model-boundary image, hence the image, of their end vertex. -/
 theorem endDisk_subset_image (h : Fin D.handleCount) (b : Bool) :
     (D.handle h).endDisk b ⊆ (D.vertex (D.handleEnd h b)).image := by
   intro z hz
@@ -99,7 +73,6 @@ variable {E' H' M' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [Finite
   [TopologicalSpace H'] {I : ModelWithCorners ℝ E' H'} [TopologicalSpace M'] [ChartedSpace H' M']
   [IsManifold I ∞ M'] {F : M' → W.Carrier}
 
-/-- **No foreign piece through a handle point.** -/
 theorem false_of_handle_mem_piece (hdim : Module.finrank ℝ E' = 3)
     (hF : ContMDiff I W.model ∞ F) (hbij : ∀ q, Bijective (mfderiv I W.model F q))
     (h : Fin D.handleCount) (p : ClosedCell 2 × Icc (0 : ℝ) 1)
@@ -128,9 +101,6 @@ theorem false_of_handle_mem_piece (hdim : Module.finrank ℝ E' = 3)
 
 end Piece
 
-/-! ## Handles -/
-
-/-- **H1, closed handle images are disjoint** (review 40 §4.3). -/
 theorem handle_images_disjoint :
     Pairwise fun h h' => Disjoint (range (D.handle h).map) (range (D.handle h').map) := by
   intro h h' hne
@@ -140,7 +110,6 @@ theorem handle_images_disjoint :
     (D.handle h').mfderiv_bijective h p hz (D.handle_disjoint hne) (D.circ_handle_disjoint h')
     (fun b => D.vertex_handle_disjoint _ h')
 
-/-- **H1.** Handles meet no edge circle piece. -/
 theorem handle_image_disjoint_edgeCircle (h : Fin D.handleCount) (e : Fin D.edgeCircleCount) :
     Disjoint (range (D.handle h).map) (range (D.edgeCircle e).piece.map) := by
   rw [Set.disjoint_left]
@@ -149,7 +118,6 @@ theorem handle_image_disjoint_edgeCircle (h : Fin D.handleCount) (e : Fin D.edge
     (D.edgeCircle e).piece.mfderiv_bijective h p hz (D.edgeCircle_handle_disjoint e h).symm
     (D.circ_edgeCircle_disjoint e) (fun b => (D.edgeCircle_vertex_disjoint e _).symm)
 
-/-- **H1, global handle–vertex incidence** (review 40 §4.4). -/
 theorem handle_inter_vertex_image (h : Fin D.handleCount) (v : Fin D.vertexCount) :
     range (D.handle h).map ∩ (D.vertex v).image =
       ⋃ (b : Bool) (_ : D.handleEnd h b = v), (D.handle h).endDisk b := by
@@ -196,9 +164,6 @@ theorem handle_inter_vertex_image (h : Fin D.handleCount) (v : Fin D.vertexCount
     · rw [← hb]
       exact D.endDisk_subset_image h b hzb
 
-/-! ## Balls -/
-
-/-- A point of a vertex image off its ambient interior is in its model-boundary image. -/
 theorem mem_boundaryImage_of_not_mem_interior {v : Vertex W} {z : W.Carrier} (hz : z ∈ v.image)
     (hzi : z ∉ interior v.image) : z ∈ v.boundaryImage := by
   rw [Vertex.image_eq_range_piece] at hz hzi
@@ -207,7 +172,6 @@ theorem mem_boundaryImage_of_not_mem_interior {v : Vertex W} {z : W.Carrier} (hz
   · exact (hzi (v.piece.toPieceFold.map_mem_interior_range hm)).elim
   · exact ⟨m, ((𝓡∂ 3).isBoundaryPoint_iff_not_isInteriorPoint m).mpr hm, rfl⟩
 
-/-- A common point of two distinct vertices is in neither ambient interior. -/
 theorem not_mem_interior_of_mem_two {k k' : Fin D.vertexCount} (hkk' : k ≠ k') {z : W.Carrier}
     (hz' : z ∈ (D.vertex k').image) :
     z ∉ interior (D.vertex k).image := by
@@ -218,8 +182,6 @@ theorem not_mem_interior_of_mem_two {k k' : Fin D.vertexCount} (hkk' : k ≠ k')
   rw [← Vertex.image_eq_range_piece] at hw2
   exact Set.disjoint_left.mp (D.vertex_disjoint hkk') hw1 hw2
 
-/-- **H1 (for ASM-CYC3).** A ball vertex owning a partitioned face has closed image disjoint from
-the image of ANY other vertex. -/
 theorem ball_image_disjoint_vertex_image {k : Fin D.vertexCount} (hk : (D.vertex k).IsBall)
     (hpart : ∃ f, D.faceOwner f = k ∧ D.faceKind f = .partitioned) {k' : Fin D.vertexCount}
     (hkk' : k ≠ k') : Disjoint (D.vertex k).image (D.vertex k').image := by
@@ -239,8 +201,6 @@ theorem ball_image_disjoint_vertex_image {k : Fin D.vertexCount} (hk : (D.vertex
     (fun c b hc => by rw [hfk] at hc; cases hc.1)
   exact Set.disjoint_left.mp hdisj hzB hzf'
 
-/-- The face of a ball owning a partitioned face: its whole boundary image is end disks, arcs and
-loops; a point of it is either on an end disk or in the circle region. -/
 theorem mem_endDisk_or_region_of_partitioned {f : Fin D.faceCount}
     (hfk : D.faceKind f = .partitioned) {z : W.Carrier} (hz : z ∈ D.face f) :
     (∃ h b, z ∈ (D.handle h).endDisk b) ∨ z ∈ D.circ.region := by
@@ -265,7 +225,6 @@ theorem mem_endDisk_or_region_of_partitioned {f : Fin D.faceCount}
       exact Or.inr hl
     exact this.2
 
-/-- **H1 (for ASM-CYC3).** A ball vertex owning a partitioned face meets no edge circle piece. -/
 theorem ball_image_disjoint_edgeCircle {k : Fin D.vertexCount} (hk : (D.vertex k).IsBall)
     (hpart : ∃ f, D.faceOwner f = k ∧ D.faceKind f = .partitioned) (e : Fin D.edgeCircleCount) :
     Disjoint (D.vertex k).image (range (D.edgeCircle e).piece.map) := by
@@ -300,9 +259,6 @@ theorem ball_image_disjoint_edgeCircle {k : Fin D.vertexCount} (hk : (D.vertex k
     · obtain ⟨x, -, rfl⟩ := hrim
       exact Set.disjoint_left.mp (D.handle_image_disjoint_edgeCircle h e) ⟨_, rfl⟩ hze
 
-/-- **H1 (for the L1 lanes).** The image of a ball vertex owning a partitioned face lies in the
-interior of `W` (its whole boundary is that face: end disks in handles, arcs and loops in the circle
-region). -/
 theorem ball_image_subset_interior {k : Fin D.vertexCount} (hk : (D.vertex k).IsBall)
     (hpart : ∃ f, D.faceOwner f = k ∧ D.faceKind f = .partitioned) :
     (D.vertex k).image ⊆ (W.interior : Set W.Carrier) := by
@@ -323,12 +279,8 @@ theorem ball_image_subset_interior {k : Fin D.vertexCount} (hk : (D.vertex k).Is
 
 end DecompositionCertificate
 
-/-! ## Corrected B11, B9, B10 -/
-
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
 
-/-- **Corrected B11** (dry `dry_cycle_handle_disjoint`, same hypotheses; `dry_orient` is the built
-`EdgeHandle.orient`). -/
 theorem cycle_handle_disjoint (D : DecompositionCertificate W E) (len : ℕ)
     (handleIdx : Fin len → Fin D.handleCount) (hinj : Injective handleIdx) (σ : Fin len → Bool) :
     Pairwise fun k k' => Disjoint (range ((D.handle (handleIdx k)).orient (σ k)).map)
@@ -337,9 +289,6 @@ theorem cycle_handle_disjoint (D : DecompositionCertificate W E) (len : ℕ)
   rw [EdgeHandle.orient_range, EdgeHandle.orient_range]
   exact D.handle_images_disjoint fun he => hkk' (hinj he)
 
-/-- **Corrected B9** (dry `dry_cycle_handle_ball_inter` was false for arbitrary `P`): with the
-builder hypotheses `hbinj`, `hv`, `hends` of `dry_cycleOfCertificate`. For `len = 1` both end
-disks lie on the same ball and both terms of the union are present. -/
 theorem cycle_handle_ball_inter (D : DecompositionCertificate W E) (len : ℕ)
     (ballIdx : Fin len → Fin D.vertexCount) (hbinj : Injective ballIdx)
     (P : Fin len → PieceEmbedding W) (eB : ∀ k, (P k).Piece ≃ₘ⟮𝓡∂ 3, 𝓡∂ 3⟯ ClosedCell 3)
@@ -385,8 +334,6 @@ theorem cycle_handle_ball_inter (D : DecompositionCertificate W E) (len : ℕ)
       · exact ⟨xor true (σ k), (hcond true).mpr (by simp [hj]), hz⟩
       · exact hz.elim
 
-/-- **Corrected B10** (dry `dry_cycle_ball_disjoint` is false under V4: two hemispheres of `S³`):
-with `hpart`, each ball owns a partitioned face. -/
 theorem cycle_ball_disjoint (D : DecompositionCertificate W E) (len : ℕ)
     (ballIdx : Fin len → Fin D.vertexCount) (hinj : Injective ballIdx)
     (P : Fin len → PieceEmbedding W) (eB : ∀ k, (P k).Piece ≃ₘ⟮𝓡∂ 3, 𝓡∂ 3⟯ ClosedCell 3)
@@ -399,7 +346,6 @@ theorem cycle_ball_disjoint (D : DecompositionCertificate W E) (len : ℕ)
   exact D.ball_image_disjoint_vertex_image ⟨P k, eB k, hv k⟩ (hpart k)
     fun he => hkk' (hinj he)
 
-/-- **Corrected B10, builder form:** `hpart` produced from `hends` and `handleFace_kind`. -/
 theorem cycle_ball_disjoint_of_hends (D : DecompositionCertificate W E) (len : ℕ)
     (ballIdx : Fin len → Fin D.vertexCount) (hinj : Injective ballIdx)
     (P : Fin len → PieceEmbedding W) (eB : ∀ k, (P k).Piece ≃ₘ⟮𝓡∂ 3, 𝓡∂ 3⟯ ClosedCell 3)
@@ -412,4 +358,4 @@ theorem cycle_ball_disjoint_of_hends (D : DecompositionCertificate W E) (len : �
       by rw [D.handleFace_owner, hends k false, rimBall_false],
       D.handleFace_kind _ _⟩
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

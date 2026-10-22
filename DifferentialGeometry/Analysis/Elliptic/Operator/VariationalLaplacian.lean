@@ -1,7 +1,6 @@
 import DifferentialGeometry.Analysis.Elliptic.Operator.SmoothBridge
 import DifferentialGeometry.Analysis.Elliptic.Operator.SmoothDenseLp
 
-
 noncomputable section
 
 open Bundle Manifold MeasureTheory Set Filter

@@ -1,16 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.FiniteClosedCoreType
 
-/-!
-# The actual sublevels are disc cores (consumer of the closed LC38)
-
-`exists_scale_eventually_sublevel_onto_disc_core`: in carrier coordinates, for every scale
-`R ≥ R₀`, one tail has, for every admissible radial function `η` of `(M_i, R⁻¹ d)` and every
-`ρ ∈ [1/5, 2]`, a radius `T > 0` and an ambient partial diffeomorphism carrying the actual sublevel
-`{η ≤ ρ}` onto the disc core `D_T = {‖(D⁻¹ x).2‖ ≤ T}`; in particular `{η ≤ ρ}` is compact. This is
-the form in which the zero-model identifications of the disc cores (LFR54 pieces, stated on
-`D_T` with `discCoreChartedSpace`) reach the source sublevels.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -25,7 +14,7 @@ open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.MetricSmoothing
 open DifferentialGeometry.Manifold
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
@@ -39,11 +28,6 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [rmM : ∀ i, IsRiemannianManifold I (M i)] [hMc : ∀ i, CompleteSpace (M i)]
   [crM : ∀ i, IsContinuousRiemannianBundle E (fun x : M i => TangentSpace I x)]
 
-/-- **The actual sublevels are disc cores.** In the setting of
-`exists_scale_eventually_closed_disc_core_type_finite`: for every `R ≥ R₀` one tail has, for every
-admissible radial function `η` of `(M_i, R⁻¹ d)` and every `ρ ∈ [1/5, 2]`, some `T > 0` and an
-ambient partial diffeomorphism carrying `{η ≤ ρ}` onto the disc core `D_T`; the sublevel is
-compact. -/
 theorem exists_scale_eventually_sublevel_onto_disc_core
     {N : Type} [mN : MetricSpace N] [ChartedSpace H N] [IsManifold I ∞ N] [pN : ProperSpace N]
     [RiemannianBundle (fun x : N => TangentSpace I x)] [IsRiemannianManifold I N]
@@ -96,7 +80,6 @@ theorem exists_scale_eventually_sublevel_onto_disc_core
   filter_upwards [hfin] with i hi η eη heη hηc ρ hρ
   obtain ⟨Ψ, hΨs, hΨi⟩ := hi η eη heη hηc ρ hρ (((ℓ + 1) + T₁) / 2) ⟨by linarith, by linarith⟩
   refine ⟨((ℓ + 1) + T₁) / 2, by linarith, Ψ, hΨs, hΨi, ?_⟩
-  -- compactness: the inverse of `Ψ` maps the compact disc core onto the sublevel
   have hcpt : IsCompact {x : N | ‖(D.symm x).2‖ ≤ ((ℓ + 1) + T₁) / 2} :=
     (bundle_disc_core_data D).2.1 _
   have htgt : {x : N | ‖(D.symm x).2‖ ≤ ((ℓ + 1) + T₁) / 2} ⊆ Ψ.target := by

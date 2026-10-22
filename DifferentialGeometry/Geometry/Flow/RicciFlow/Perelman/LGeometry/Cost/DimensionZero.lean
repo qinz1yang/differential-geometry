@@ -3,7 +3,7 @@ import DifferentialGeometry.Geometry.Curvature.Bounds.ScalarNorm
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle Set
 open DifferentialGeometry.Geometry.Curvature
@@ -58,4 +58,4 @@ theorem lCost_eq_zero_of_finrank_eq_zero
     rw [hEq, csInf_singleton]
   · rw [Set.not_nonempty_iff_eq_empty.mp hA, Real.sInf_empty]
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

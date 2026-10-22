@@ -1,18 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SurgeryNoShortcutBufferC11SP
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.Metric
 
-/-!
-# O-CH11-SPINE-A2 G6：(D4′) 的 `hpush` ⇐ 不同 cap window 不相交（`_C11SP`）
-
-G5 `oldTerminal_edist_le_mul_of_buffer_C11SP` 的 `hpush`（buffer 端点 → 受保护点）由 cap window 的
-**径向推出**付清，`Cp = 22`：模型径向路径 `ρ(t)·e`（`ρ = a + (1 − cos πt)/2 · (R* − a)`，
-`R* = transitionEnd + 10 + min 1 ((D − transitionEnd − 10)/2)`），长度用 `actual_window_quad_bounds`
-（`scale·g_out ≤ (3/2)·g_cap`）+ `StandardCap.metric_inner_unit_radial`（模型径向单位长）；
-路径落在 `interior (range oldOutput)` 由 `exceptional_mem_inner_window` + window 单射 + `hdisj`。
-剩下的 binder 只有 `hdisj`：不同 cap 的 window 像不与他 cap 的内窗 `‖z‖ ≤ transitionEnd + 10` 相交
-（树内未找到；repair target = StandardCap / EventCap 线的 cap 间分离）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -22,7 +10,7 @@ open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geo
 open DifferentialGeometry.Geometry.Metric
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open private exceptional_mem_inner_window actual_window_quad_bounds from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventCapNoShortcut
@@ -33,7 +21,6 @@ namespace MetricCutCapEvent
 
 variable {P Q : OrientedThreeStage.{u}} {a s : ℝ}
 
-/-- 径向参数的导数。 -/
 theorem hasDerivAt_radialParam_C11SP (A R t : ℝ) :
     HasDerivAt (fun t : ℝ => A + (1 - Real.cos (Real.pi * t)) / 2 * (R - A))
       (Real.pi * Real.sin (Real.pi * t) / 2 * (R - A)) t := by
@@ -44,7 +31,6 @@ theorem hasDerivAt_radialParam_C11SP (A R t : ℝ) :
   convert h2 using 1
   ring
 
-/-- **G6（PROVISIONAL[hdisj]）**：G5 的 `hpush`（`Cp = 22`）由 cap window 径向推出给出。 -/
 theorem hpush_of_disjoint_windows_C11SP (E : MetricCutCapEvent P Q a s)
     {fixed : StaticCapScaffold} {D ε : ℝ} {m : ℕ}
     (S : ∀ b : E.RetainedBoundaryIndex, E.PresentedStaticCap fixed D m ε b)
@@ -149,7 +135,7 @@ theorem hpush_of_disjoint_windows_C11SP (E : MetricCutCapEvent P Q a s)
     · exact hdisj b₀ b (Ne.symm hb) (η 1) z hz (hzeq.trans hu').symm
   · change (S b₀).window (η 0) = E.oldOutput u
     rw [hη0, hxu]
-  · -- 长度
+  ·
     have hscale := (S b₀).neck.scale_pos
     have hspeed (t : ℝ) : riemannianCurveSpeed E.outputMetric γ t ≤
         22 / Real.sqrt (S b₀).neck.scale := by
@@ -249,8 +235,6 @@ end MetricCutCapEvent
 
 namespace ObservedHistory
 
-/-- **G6 history 层（PROVISIONAL[hdisj, hshort]）**：G5 `surgery_no_shortcut_buffer_C11SP` 的 `hpush`
-由 `hpush_of_disjoint_windows_C11SP`（`Cp = 22`）付清。 -/
 theorem surgery_no_shortcut_buffer_disjoint_C11SP (H : ObservedHistory.{u}) (e : Fin H.eventCount)
     {fixed : StaticCapScaffold} {Dc εc : ℝ} {mc : ℕ}
     (S : ∀ b : (H.event e).RetainedBoundaryIndex,
@@ -298,4 +282,4 @@ theorem surgery_no_shortcut_buffer_disjoint_C11SP (H : ObservedHistory.{u}) (e :
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -8,7 +8,7 @@ open Set
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor0SBundle
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -110,4 +110,4 @@ theorem eventCount_le_of_output_scalar_upper_bound
     (fun i => hreset i.castSucc)
 
 end ObservedHistory
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

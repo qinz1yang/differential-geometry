@@ -9,10 +9,8 @@ variable {C : Type*} [Category* C] [Abelian C] {ι : Type*} {c : ComplexShape ι
   {A K B L : _root_.HomologicalComplex C c}
   (i : A ⟶ K) (j : B ⟶ L)
 
-
 abbrev cokernelSequence : ShortComplex (_root_.HomologicalComplex C c) :=
   ShortComplex.mk i (cokernel.π i) (cokernel.condition i)
-
 
 theorem cokernelSequence_shortExact [Mono i] : (cokernelSequence i).ShortExact where
   exact := ShortComplex.exact_of_g_is_cokernel _ (cokernelIsCokernel i)

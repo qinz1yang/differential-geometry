@@ -1,19 +1,12 @@
 import DifferentialGeometry.Geometry.Fibration.ActualEdgeAffineComparison
 
-/-!
-# Consumers of EGP04's edge tier on the actual family
-
-* `egp04_edge_at_centre`: on the same thresholds, (EC) at the reference centre itself, where the
-  translation is `c_j = s_j u_j(p_i)`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Metric
 open scoped Manifold ContDiff
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -22,7 +15,6 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-/-- **Consumer of `egp04_edge`**: (EC) at the reference centre `p_i ∈ D_i`. -/
 theorem egp04_edge_at_centre {Δ β₂ θ : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂)
     (hβ₂1 : β₂ < 1 / 1000000) (hθ : 0 < θ) (hθ1 : θ < 1) :
     ∃ Lc η₀ : ℝ, 0 < Lc ∧ 0 < η₀ ∧

@@ -2,21 +2,13 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HoneFin_S72
 
 set_option autoImplicit false
 
-/-! # CH12-S83 G1: abstract core of escape persistence
-
-* `no_reentry_dyadic_S83`: a track `x t` that is outside the "outer old core" `C1 t` at the start time `T`, whose
-  membership in `C1` forces membership in the "inner old core" `C0` (thin barrier, `hband`), and such that
-  membership in `C0` at a later time `t ∈ [r, 2r]` forces membership in `C1` at the earlier time `r` (slow drift,
-  `hdrift`), stays outside `C1` for all `t ≥ T` (induction over dyadic windows).
-* `thick_thin_false_S83`: a point cannot be both `wstar`-thick and `wstar`-thin at the same scale.
-* `anchor_escape_S83`: at `T = t_i` the explicit dyadic map sends the basepoint to `S.point i` (anchor, `θ = 0` near 1). -/
 noncomputable section
 open Set Filter Topology DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
-open Manifold GC.LongTime DifferentialGeometry.CheegerGromovCompactness
+open Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff ENNReal
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u v
 
 theorem no_reentry_dyadic_S83 {X : ℝ → Type v} (T : ℝ) (hT : 0 < T)
@@ -55,7 +47,7 @@ theorem thick_thin_false_S83 {α : Type*} (cr : α → ENNReal) (vol : α → �
   obtain ⟨r, hr, hcr, hv⟩ := hk
   exact absurd (hn r hr hcr) (not_lt.mpr hv)
 
-theorem anchor_escape_S83 {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+theorem anchor_escape_S83 {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     (S : LatePointSequence_S13 F) (H : FiniteVolumeHyperbolicModel.{u})
     (Φ : PointedRiemannianConvergenceMaps S.pointedSeq (modelPointed_S13 H) id) (i : ℕ)
     (hT : 0 < (S.slices i).time) (θ : ℝ → ℝ) (hθ0 : ∀ s, s ≤ 7 / 4 → θ s = 0)
@@ -97,4 +89,4 @@ theorem anchor_escape_S83 {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.In
     exact eq_of_heq ((cast_heq _ _).trans ((h2.trans h3).trans (heq_of_eq h4)))
   exact gen _ hj _
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

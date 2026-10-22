@@ -1,32 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.EdgeInterpolationTransversality
 import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.PacketBundle
 
-/-!
-# LFR28.1: the source edge slab is a trivial bundle with the model fibre, boundary `H = e`
-
-Blueprint 207A, LFR28 (`thm:collapse-finite-source-edge-packet`, A:27223), statement (LFR28.1) and
-proof step 4, last paragraph (A:27421–27435), in abstract form. Data: a model manifold `M` with a
-smooth model map `u₀ = (t, H_N)`, a source manifold `Y` with a smooth source map `u = (f, H)`, an
-actual `C^r` model-to-source diffeomorphism `j` defined on all of `M`, and the interpolation
-`F_s = (1 - s) u₀ + s (u ∘ j)` of `EdgeInterpolationTransversality` with the vector hypotheses
-(LFR28.3)/(LFR28.4) on the model windows of every level `|c| < b` and the value hypothesis
-(LFR28.5). With the source slab in the image of `j` and the source slab proper over `(-b, b)`:
-
-* `edgeInterp_model_regular`, `edgeInterp_model_regular_boundary`: the model fibre
-  `{u₀.1 = 0, u₀.2 ≤ e}` is a regular sublevel (lane SUB-BDY's manifold with boundary);
-* `edgeInterp_source_regular`, `edgeInterp_source_regular_boundary`: `f` is a submersion on the
-  source slab and `(f, H)` on its side boundary `{H = e}`, at EVERY level of `(-b, b)` (through `j`);
-* `edgeInterp_disk_bundle` (**LFR28.1, abstract**): the model fibre and the source fibre
-  `{f = 0, H ≤ e}` are smoothly diffeomorphic (LFR03 + LFR04 through W-2c's
-  `lfr05_bundle_trivial_over_interval`); `f` restricted to `{a₀ < f < b₀, H ≤ e}` is trivial with
-  that fibre (smooth injective `Θ` over the identity, onto, smooth inverse data); the boundary
-  points of the source fibre are exactly those with `H = e`.
-
-In LFR28, `e = 4Δ`, `H = Δψ(η/Δ)` (so `H ≤ 4Δ ⇔ η ≤ 4Δ` and `H = η` near the level, LFR27), and the
-model fibre is LFR24's disk `D_4`; identifying the model fibre with the closed disk is the
-remaining model-side input (recorded in the sheet).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -46,8 +20,6 @@ section Kernels
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] in
-/-- The first component of a map to `ℝ × ℝ` is a submersion where its differential takes a vector
-to a nonzero first coordinate. -/
 theorem surjective_mfderiv_fst_of_apply {v : M → ℝ × ℝ} {x : M}
     {A : TangentSpace I x →L[ℝ] ℝ × ℝ} (hv : HasMFDerivAt I 𝓘(ℝ, ℝ × ℝ) v x A)
     (X : TangentSpace I x) (hX : (A X).1 ≠ 0) :
@@ -67,8 +39,6 @@ theorem surjective_mfderiv_fst_of_apply {v : M → ℝ × ℝ} {x : M}
   field_simp
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] in
-/-- The pair `(v.1, e - v.2)` is a submersion where the differential of `v` has a nonsingular
-two-by-two minor on two vectors. -/
 theorem surjective_mfderiv_fst_sub_snd_of_apply {v : M → ℝ × ℝ} {x : M} {e : ℝ}
     {A : TangentSpace I x →L[ℝ] ℝ × ℝ} (hv : HasMFDerivAt I 𝓘(ℝ, ℝ × ℝ) v x A)
     (X₁ X₂ : TangentSpace I x) (hdet : (A X₁).1 * (A X₂).2 - (A X₂).1 * (A X₁).2 ≠ 0) :
@@ -104,8 +74,6 @@ theorem surjective_mfderiv_fst_sub_snd_of_apply {v : M → ℝ × ℝ} {x : M} {
     ring
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] in
-/-- Determinant of the near-model two-by-two matrix (the source end `s = 1` of
-`edgeInterp_surjective_pair`). -/
 theorem det_ne_zero_of_near_model {p₁ p₂ q₁ q₂ : ℝ × ℝ} (h11 : p₁.1 = 1) (h12 : p₂.1 = 0)
     (h22 : 1 / 2 ≤ p₂.2) (k11 : |q₁.1 - 1| ≤ 1 / 1000) (k12 : |q₂.1| ≤ 1 / 1000)
     (k21 : |q₁.2| ≤ 1 / 1000) (k22 : |q₂.2 - p₂.2| ≤ 1 / 1000) :
@@ -129,7 +97,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   {Y : Type*} [TopologicalSpace Y] [ChartedSpace H Y] [IsManifold I ∞ Y]
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M] [IsManifold I ∞ Y] in
-/-- **The model fibre is a regular sublevel** (interior part). -/
 theorem edgeInterp_model_regular {r : ℕ} (j : PartialDiffeomorph I I M Y r) {u₀ : M → ℝ × ℝ}
     (hu₀ : ContMDiff I 𝓘(ℝ, ℝ × ℝ) ∞ u₀) {u : Y → ℝ × ℝ} {b e δ : ℝ} (hb : 0 < b)
     (hval : ∀ x, |(u (j x)).1 - (u₀ x).1| ≤ δ ∧ |(u (j x)).2 - (u₀ x).2| ≤ δ)
@@ -145,7 +112,6 @@ theorem edgeInterp_model_regular {r : ℕ} (j : PartialDiffeomorph I I M Y r) {u
   exact surjective_mfderiv_fst_of_apply ((hu₀ x).mdifferentiableAt (by simp)).hasMFDerivAt X hX'
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M] [IsManifold I ∞ Y] in
-/-- **The model fibre is a regular sublevel** (side boundary part). -/
 theorem edgeInterp_model_regular_boundary {r : ℕ} (j : PartialDiffeomorph I I M Y r)
     {u₀ : M → ℝ × ℝ} (hu₀ : ContMDiff I 𝓘(ℝ, ℝ × ℝ) ∞ u₀) {u : Y → ℝ × ℝ} {b e δ : ℝ}
     (hb : 0 < b) (hval : ∀ x, |(u (j x)).1 - (u₀ x).1| ≤ δ ∧ |(u (j x)).2 - (u₀ x).2| ≤ δ)
@@ -171,7 +137,6 @@ theorem edgeInterp_model_regular_boundary {r : ℕ} (j : PartialDiffeomorph I I 
     X₁ X₂ hdet
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M] [IsManifold I ∞ Y] in
-/-- **The source slab is regular at every level of `(-b, b)`** (interior part), through `j`. -/
 theorem edgeInterp_source_regular {r : ℕ} (hr : 1 ≤ r) (j : PartialDiffeomorph I I M Y r)
     (hj : j.source = univ) {u₀ : M → ℝ × ℝ} {u : Y → ℝ × ℝ}
     (hu : ContMDiff I 𝓘(ℝ, ℝ × ℝ) ∞ u) {b e δ : ℝ}
@@ -207,8 +172,6 @@ theorem edgeInterp_source_regular {r : ℕ} (hr : 1 ≤ r) (j : PartialDiffeomor
   rwa [hjy] at h
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M] [IsManifold I ∞ Y] in
-/-- **The source slab is regular at every level of `(-b, b)`** (side boundary `H = e`), through
-`j`. -/
 theorem edgeInterp_source_regular_boundary {r : ℕ} (hr : 1 ≤ r) (j : PartialDiffeomorph I I M Y r)
     (hj : j.source = univ) {u₀ : M → ℝ × ℝ} {u : Y → ℝ × ℝ}
     (hu : ContMDiff I 𝓘(ℝ, ℝ × ℝ) ∞ u) {b e δ : ℝ}
@@ -248,7 +211,6 @@ theorem edgeInterp_source_regular_boundary {r : ℕ} (hr : 1 ≤ r) (j : Partial
   have h := surjective_mfderiv_of_surjective_mfderiv_comp hr j hx hg hs
   rwa [hjy] at h
 
-/-- Regular sublevel structures defined by equal functions give diffeomorphic sublevels. -/
 theorem nonempty_diffeomorph_regularSublevel_of_eq {d : ℕ}
     (hdim : Module.finrank ℝ E = d + 1 + Module.finrank ℝ ℝ)
     {Ψ Ψ' B B' : M → ℝ} (hΨ : ContMDiff I 𝓘(ℝ, ℝ) ∞ Ψ) (hB : ContMDiff I 𝓘(ℝ, ℝ) ∞ B)
@@ -277,17 +239,6 @@ variable {M : Type} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   {Y : Type} [TopologicalSpace Y] [ChartedSpace H Y] [IsManifold I ∞ Y]
   [T2Space Y] [SigmaCompactSpace Y]
 
-/-- **LFR28.1 (abstract form): the source slab is a trivial bundle whose fibre is the model fibre,
-with boundary exactly `H = e`.** Model `u₀ = (t, H_N)` on `M`, source `u = (f, H)` on `Y`, an actual
-`C^r` diffeomorphism `j` (`3 ≤ r`) defined on all of `M`; values `|u ∘ j - u₀| ≤ δ`; on the model
-windows of all levels `|c| < b` the vector hypotheses of `exists_edgeInterp_fibre_isotopy`; the level-0
-window inside a compact `Q`; the source slab `{|f| < b, H ≤ e}` inside the image of `j`, and proper
-over `(-b, b)`. Then for `-b < a₀ < 0 < b₀ < b`:
-1. the model fibre `{t = 0, H_N ≤ e}` and the source fibre `{f = 0, H ≤ e}` (regular sublevels) are
-   smoothly diffeomorphic;
-2. `f` on `{a₀ < f < b₀, H ≤ e}` is trivial with that fibre: a smooth injective `Θ` over the
-   identity of `(a₀, b₀)`, equal to the inclusion over `0`, onto, with smooth inverse data `R`;
-3. the boundary points of the source fibre are exactly its points with `H = e`. -/
 theorem edgeInterp_disk_bundle {r : ℕ} (hr : 3 ≤ r) {d : ℕ}
     (hdim : Module.finrank ℝ E = d + 1 + Module.finrank ℝ ℝ)
     (j : PartialDiffeomorph I I M Y r) (hj : j.source = univ)

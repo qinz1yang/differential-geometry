@@ -74,7 +74,7 @@ theorem not_forall_nonempty_linearEquiv_compactSupportZeroCocycles_int_of_compac
 
 end DifferentialGeometry.Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.Topology
 
@@ -222,7 +222,7 @@ theorem exists_unique_fundamentalClass_of_punctured_noncompactPoincareDuality
     ((closedThreeManifoldPuncturedVanishing_iff_noncompactPoincareDuality x₀).mpr
       ⟨hpd₂, hpd₃⟩) htransport
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open Lean in
 run_cmd do
@@ -247,7 +247,7 @@ run_cmd do
       "nonempty_linearEquiv_int_of_noncompactPoincareDualityThreeZero_of_injective_homologyMap",
       "exists_unique_fundamentalClass_of_punctured_noncompactPoincareDuality"]
   for p in [(`DifferentialGeometry.Topology, topologyDecls),
-      (`DifferentialGeometry.PDE.RicciFlow.Surgery.Topology, surgeryDecls)] do
+      (`DifferentialGeometry.RicciFlow.Surgery.Topology, surgeryDecls)] do
     for s in p.2 do
       let n := p.1.str s
       let axs ← Lean.collectAxioms n

@@ -2,21 +2,6 @@ import DifferentialGeometry.Geometry.Metric.Cfs15StageOutputBlendBLOC
 import DifferentialGeometry.Geometry.Metric.Cfs15StageOutputLocalityBLOCApplications
 import DifferentialGeometry.Analysis.Calculus.Cutoff.Ball
 
-/-!
-# Consumers of the BCG04 / BCG05 blend step: explicit three-stage chains
-
-The stage `Ψ z = z + ψ z • (a z − z)` with `Q = ⊤`, the ambient nearest map `a` of a flat stage
-output and the smooth cutoff `ψ = ballCutoff x₀ (1/4) (1/2)` (closed support inside `B(x₀, 1)`,
-`x₀` the centre of the cloud). Three successive stages `g₁ = Ψ u`, `g₂ = Ψ g₁`, `g₃ = Ψ g₂`:
-
-* `flat_chain3_kernel_BLOC`: on the flat cloud in `L ≤ ker J`, `J u = 0` gives
-  `J g₁ = J g₂ = J g₃ = 0` exactly and `J ≡ 0` on the segment `[u, g₃]`;
-* `affineFlat_chain3_scalar_BLOC`: on the translated flat cloud with `L ≤ ker v`, `v q = 1`,
-  `v u = 1` gives `v g₁ = v g₂ = v g₃ = 1` and `v ≡ 1` on `[u, g₃]`;
-* explicit `ℝ²` instances on the first axis (`plane_chain3_kernel_BLOC`, input `t e₀`) and on the
-  line `e₁ + ℝ e₀` (`plane_chain3_scalar_BLOC`, input `e₁ + t e₀`), second coordinate.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -24,16 +9,14 @@ noncomputable section
 open Set Metric
 open DifferentialGeometry.Analysis
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
 
-/-- The explicit stage map: `Q = ⊤`, smoothing map `a`, cutoff `ballCutoff x₀ (1/4) (1/2)`. -/
 def explicitStage_BLOC (a : H → H) (x₀ : H) : H → H :=
   adjustmentMap (⊤ : Submodule ℝ H) (fun y => (⊤ : Submodule ℝ H).starProjection (a y))
     (ballCutoff x₀ (1 / 4) (1 / 2))
 
-/-- The closed support of the explicit cutoff lies in `B(x₀, 1)`. -/
 theorem explicitStage_tsupport_BLOC (x₀ z : H) (hz : z ∈ tsupport (ballCutoff x₀ (1 / 4) (1 / 2))) :
     (⊤ : Submodule ℝ H).starProjection z ∈ ball x₀ 1 := by
   rw [Submodule.starProjection_eq_self_iff.mpr Submodule.mem_top]
@@ -48,9 +31,6 @@ theorem top_orthogonal_le_ker_BLOC {F : Type*} [NormedAddCommGroup F] [NormedSpa
   rw [Submodule.top_orthogonal_eq_bot]
   exact bot_le
 
-/-- **Three explicit stages on the flat cloud keep `J = 0` exactly** (BCG04's induction): for the
-flat output on `L ∩ B̄(0, 1)` with `L ≤ ker J` and an input with `J u = 0`, the three stage outputs
-and the whole segment `[u, g₃]` lie in `ker J`. -/
 theorem flat_chain3_kernel_BLOC [FiniteDimensional ℝ H] {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {k K : ℕ}
     {ε cw : ℝ} (L : Submodule ℝ H)
     (O : Cfs15StageOutput k K ε cw ((L : Set H) ∩ closedBall 0 1) (L : Set H) (fun _ => 1)
@@ -75,9 +55,6 @@ theorem flat_chain3_kernel_BLOC [FiniteDimensional ℝ H] {F : Type*} [NormedAdd
     (hst u) (hst _) (hst _)
   exact ⟨h.1, h.2.1, h.2.2, segment_level_BLOC J hu h.2.2⟩
 
-/-- **Three explicit stages on the translated flat cloud keep the scalar marker `= 1`** (BCG05's
-induction): `L ≤ ker v`, `v q = 1`, `v u = 1` give `v g₁ = v g₂ = v g₃ = 1` and `v ≡ 1` on
-`[u, g₃]`. -/
 theorem affineFlat_chain3_scalar_BLOC [FiniteDimensional ℝ H] {k K : ℕ} {ε cw : ℝ} (L : Submodule ℝ H) (q : H)
     (O : Cfs15StageOutput k K ε cw ((AffineSubspace.mk' q L : Set H) ∩ closedBall q 1)
       (AffineSubspace.mk' q L : Set H) (fun _ => 1) (fun _ => L)) (v : H →L[ℝ] ℝ)
@@ -110,8 +87,6 @@ theorem affineFlat_chain3_scalar_BLOC [FiniteDimensional ℝ H] {k K : ℕ} {ε 
     (hst u) (hst _) (hst _)
   exact ⟨h.1, h.2.1, h.2.2, segment_level_BLOC v hu h.2.2⟩
 
-/-- **Explicit `ℝ²` chain (BCG04 form).** The flat output on the first axis: for every input
-`t e₀`, the second coordinates of `g₁, g₂, g₃` vanish exactly. -/
 theorem plane_chain3_kernel_BLOC (K : ℕ) (ε : ℝ) (hε : 0 < ε) (hεsmall : ε ≤ 1 / 10) :
     ∃ cw : ℝ, 0 ≤ cw ∧ ∃ O : Cfs15StageOutput 1 K ε cw
         ((planeAxisZero_BLOC : Set (EuclideanSpace ℝ (Fin 2))) ∩ closedBall 0 1)
@@ -133,8 +108,6 @@ theorem plane_chain3_kernel_BLOC (K : ℕ) (ε : ℝ) (hε : 0 < ε) (hεsmall :
     planeAxisZero_le_ker_BLOC (t • EuclideanSpace.single (0 : Fin 2) (1 : ℝ)) (by simp)
   exact ⟨h'.1, h'.2.1, h'.2.2.1⟩
 
-/-- **Explicit `ℝ²` chain (BCG05 form).** The translated flat output on the line `e₁ + ℝ e₀`: for
-every input `e₁ + t e₀`, the second coordinates of `g₁, g₂, g₃` are exactly `1`. -/
 theorem plane_chain3_scalar_BLOC (K : ℕ) (ε : ℝ) (hε : 0 < ε) (hεsmall : ε ≤ 1 / 10) :
     ∃ cw : ℝ, 0 ≤ cw ∧ ∃ O : Cfs15StageOutput 1 K ε cw
         ((AffineSubspace.mk' (EuclideanSpace.single (1 : Fin 2) (1 : ℝ)) planeAxisZero_BLOC :
@@ -168,4 +141,4 @@ theorem plane_chain3_scalar_BLOC (K : ℕ) (ε : ℝ) (hε : 0 < ε) (hεsmall :
     (by simp)
   exact ⟨h'.1, h'.2.1, h'.2.2.1⟩
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

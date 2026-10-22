@@ -14,7 +14,7 @@ open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -270,4 +270,4 @@ theorem exists_noncollapsedBefore_of_regularTimes :
   exact (ENNReal.mul_le_mul_iff_left (ENNReal.ofReal_pos.mpr he).ne'
     ENNReal.ofReal_ne_top).mp hchain
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

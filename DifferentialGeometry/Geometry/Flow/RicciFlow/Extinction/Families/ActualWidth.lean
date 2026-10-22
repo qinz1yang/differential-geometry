@@ -12,7 +12,7 @@ open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+namespace DifferentialGeometry.RicciFlow.Extinction.Families
 open Surgery.Topology CurveShortening
 section CanonicalSlab
 
@@ -72,7 +72,7 @@ theorem incoming_component_solution (G : P.IncomingSlab a b)
     (c : ConnectedComponents P.Carrier) :
     ∃ F : SolutionOn (I := ThreeModel) (M := (P.component c).Carrier)
         (RealTimeInterval.closedOpen a b G.lt),
-      DifferentialGeometry.PDE.RicciFlow.IsSolutionOn F ∧
+      DifferentialGeometry.RicciFlow.IsSolutionOn F ∧
       (∀ t ∈ Ico a b, F.base.metric t = P.componentMetric (G.flow.base.metric t) c) ∧
       (∀ t ∈ Ico a b, ∀ x : (P.component c).Carrier,
         F.base.scalar t x = G.flow.base.scalar t x.1) ∧
@@ -106,7 +106,7 @@ theorem component_covDerivAlong (g : P.Metric) (c : ConnectedComponents P.Carrie
 
 private theorem componentHalfScalar_continuousOn {D : RealTimeInterval}
     (F : SolutionOn (I := ThreeModel) (M := P.Carrier) D)
-    (hF : DifferentialGeometry.PDE.RicciFlow.IsSolutionOn F)
+    (hF : DifferentialGeometry.RicciFlow.IsSolutionOn F)
     (c : ConnectedComponents P.Carrier) :
     ContinuousOn (componentHalfScalar P F.base c) D.carrier := by
   have hraw : ContinuousOn (fun p : ℝ × P.Carrier => F.base.scalar p.1 p.2)
@@ -416,7 +416,6 @@ theorem closed_component_smooth_width (G : P.ClosedSlab a b)
         (Width.componentWidth_nonneg P (G.flow.base.metric v) c hSC)
     exact ⟨mul_pos (mul_pos (by norm_num) Real.pi_pos) hpositive, by linarith⟩
 
-
 theorem history_component_initial_width (H : ObservedHistory.{u}) (i : Fin H.eventCount)
     (c : ConnectedComponents (H.stage i.castSucc).Carrier)
     (hSC : SimplyConnectedSpace ((H.stage i.castSucc).component c).Carrier) :
@@ -495,4 +494,4 @@ theorem rfs_actual_smooth_width (H : ObservedHistory.{u}) :
   · intro hfinal c hSC
     rw [H.final_initial]
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+end DifferentialGeometry.RicciFlow.Extinction.Families

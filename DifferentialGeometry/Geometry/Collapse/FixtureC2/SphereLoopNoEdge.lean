@@ -3,24 +3,11 @@ import DifferentialGeometry.Geometry.Collapse.FixtureC1.NoEdgeOfSplitting
 import DifferentialGeometry.Geometry.Metric.Approximation.EdgePoint
 import DifferentialGeometry.Geometry.Metric.L2Product
 
-/-!
-# A point with a thin line splitting is not a strong edge point (S-FIXTURE-C2b, K2, G2 file 6)
-
-`isEdgePoint p Δ b s` gives a `b`-approximation `F` of `X` near `p` by `ℝ ×₂ Y` and an
-`s`-approximation `G` of `Y` near `q` by `[0, C]`, `C > 200 Δ`, `q ↦ 0`. The map
-`π(x) = (F(x).fst, G(F(x).snd))` has additive distortion `≤ b + s` on `B(p, 6)`
-(the argument of `NoEdgeOfSplitting`) and covers the points `(-3, 0)`, `(3, 0)`, `(0, 4)` of the
-half plane `ℝ × [0, C]` up to `4 b + 6 s`. Their preimages are three points of `B(p, 6)` at
-mutual distances `6, 5, 5` up to `9/100`; if `X` also has a Kleiner-Lott approximation by
-`ℝ ×₂ Z` with `δ + D ≤ 1/100`, `diam Z ≤ D` (a thin line at `p`), the three-point exclusion
-`not_small_factor_of_three_points_SMR` (`s' = 11/2`, `κ = 59/100`) is violated.
--/
-
 set_option autoImplicit false
 
 open Set Metric
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 universe u v w
 
@@ -51,8 +38,6 @@ theorem abs_sqrt_sub_le_FXC2 (A B A' B' : ℝ) :
   rw [abs_sub_comm A' A, abs_sub_comm B' B] at h2
   constructor <;> linarith
 
-/-- **A point with a thin line splitting is not a strong edge point** (`b + s ≤ 1/100`,
-`δ + D ≤ 1/100`, `1 ≤ Δ`). -/
 theorem not_isEdgePoint_of_thin_line_FXC2 {X : Type u} [mX : MetricSpace X] {p : X}
     {Δ b s δ D : ℝ} (hΔ : 1 ≤ Δ) (hbs : b + s ≤ 1 / 100) (hδD : δ + D ≤ 1 / 100)
     (hthin : ∃ (Z : Type w) (mZ : MetricSpace Z) (z : Z), letI := mZ
@@ -73,7 +58,6 @@ theorem not_isEdgePoint_of_thin_line_FXC2 {X : Type u} [mX : MetricSpace X] {p :
   have hδinv : 100 ≤ δ⁻¹ := (le_inv_comm₀ (by norm_num) hδ0).mpr (by simpa using hδ1)
   have hC4 : 4 ≤ C := by linarith
   let g : X → ℝ := fun x => ((G.toFun (F.toFun x).snd : Icc (0 : ℝ) C) : ℝ)
-  -- the second component of the image of a point near `p` lies in the domain of `G`
   have hnear : ∀ x : X, dist x p < 6 → dist (F.toFun x).snd q < s⁻¹ := by
     intro x hx
     have hxb : x ∈ ball p b⁻¹ := by
@@ -84,7 +68,6 @@ theorem not_isEdgePoint_of_thin_line_FXC2 {X : Type u} [mX : MetricSpace X] {p :
     simp only [WithLp.toLp_snd] at h1
     rw [abs_le] at h2
     linarith [h2.2]
-  -- additive distortion of the projection to the half plane on `B(p, 6)`
   have hπ : ∀ x y : X, dist x p < 6 → dist y p < 6 →
       |dist x y - √(((F.toFun x).fst - (F.toFun y).fst) ^ 2 + (g x - g y) ^ 2)| ≤ b + s := by
     intro x y hx hy
@@ -118,7 +101,6 @@ theorem not_isEdgePoint_of_thin_line_FXC2 {X : Type u} [mX : MetricSpace X] {p :
       (√(((F.toFun x).fst - (F.toFun y).fst) ^ 2 + (g x - g y) ^ 2))
     rw [abs_sub_comm (dist x y) (dist (F.toFun x) (F.toFun y))] at h6
     linarith
-  -- preimages of the targets
   have hpt : ∀ u₁ u₂ : ℝ, |u₁| ≤ 3 → 0 ≤ u₂ → u₂ ≤ 4 → ∃ x : X, dist x p < 6 ∧
       |(F.toFun x).fst - u₁| < 2 * b ∧ |g x - u₂| < 2 * b + 3 * s := by
     intro u₁ u₂ hu₁ hu₂0 hu₂4
@@ -189,7 +171,6 @@ theorem not_isEdgePoint_of_thin_line_FXC2 {X : Type u} [mX : MetricSpace X] {p :
       have h5 := abs_sub_le (g x) ((G.toFun w : Icc (0 : ℝ) C) : ℝ) u₂
       rw [abs_sub_comm ((G.toFun w : Icc (0 : ℝ) C) : ℝ) u₂] at h5
       linarith
-  -- three points of the half plane at mutual distance `6, 5, 5`
   obtain ⟨x₁, hx₁p, hx₁a, hx₁g⟩ := hpt (-3) 0 (by norm_num) le_rfl (by norm_num)
   obtain ⟨x₂, hx₂p, hx₂a, hx₂g⟩ := hpt 3 0 (by norm_num) le_rfl (by norm_num)
   obtain ⟨x₃, hx₃p, hx₃a, hx₃g⟩ := hpt 0 4 (by norm_num) (by norm_num) le_rfl
@@ -254,4 +235,4 @@ theorem not_isEdgePoint_of_thin_line_FXC2 {X : Type u} [mX : MetricSpace X] {p :
         Metric.diam_le_of_forall_dist_le hD0 (fun a _ b _ => hZ a b)
       linarith
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

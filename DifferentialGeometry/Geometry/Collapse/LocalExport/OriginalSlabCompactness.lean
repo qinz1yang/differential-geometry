@@ -1,31 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.CircleChart
 import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimChart
 
-/-!
-# Compactness of the WHOLE original circle and slim slabs (abstract charts)
-
-Lane C14-FIBRE-PRE, class-(b) derived lemma of dispositions-task53 ("compactness of the whole
-original circle / slim slabs"); review 53 §2.1, GAF07 row: "原始闭 `4.01ℓ` slab 的紧致性及位于 `5ℓ`
-域内的余量". Blueprint GAF07 (B:6049–6170): "The SAME compact set
-`Q_i = {p in the original chart : |η_i(p)| ≤ 4.01ℓ_i} ⋐ Y_i` contains ALL these inverse images,
-with a strict interior buffer. Its compactness follows from the original proper circle bundle of
-LFR07 or the whole proper slim bundle of LFR20."
-
-Compactness comes from the charts' PROPER restrictions (no compact or proper ambient space is
-assumed); the enclosure from LC83 / LFR20.2; the coordinate maps the closed slab ONTO the closed
-ball (LC83's surjective restriction, LFR20's `surjective`).
-
-* `CircleChart.isCompact_closedSlab_FPRE`, `CircleChart.closedSlab_subset_ball_FPRE`,
-  `CircleChart.coord_image_closedSlab_FPRE`: `{x ∈ B(p, 200) | ‖η x‖ ≤ a}`, `a < 100`, is compact,
-  lies in `B(p, 102)`, and `η` maps it onto `B̄(0, a)`.
-* `SlimChart.isCompact_closedSlab_FPRE`, `SlimChart.closedSlab_subset_ball_FPRE`,
-  `SlimChart.coord_image_closedSlab_FPRE`: `{x ∈ B(p, L) | |η x| ≤ a}`, `a < 905·10³Δ`, is compact,
-  lies in `B(p, .91L)`, and `η` maps it onto `[-a, a]`.
-* `CircleChart.gaf07_slab_buffer_FPRE` (`ℓ = 1`), `SlimChart.gaf07_slab_buffer_FPRE`
-  (`ℓ = 10⁵Δ`): GAF07's `Q = {|η| ≤ 4.01ℓ}` is compact, contained in the open `Y = {|η| < 5ℓ}` of
-  the chart, with a uniform metric buffer (`cthickening δ Q ⊆ Y`, `δ > 0`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -36,7 +11,7 @@ open scoped ContDiff Manifold Topology
 namespace DifferentialGeometry.Geometry.Collapse
 
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
@@ -48,8 +23,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 namespace CircleChart
 
-/-- **The whole closed circle slab is compact** (LC83's proper restriction): for `a < 100`,
-`{x ∈ B(p, 200) | ‖η x‖ ≤ a}` is compact. -/
 theorem isCompact_closedSlab_FPRE (c : CircleChart I M) {a : ℝ} (ha : a < 100) :
     IsCompact {x | x ∈ ball c.center 200 ∧ ‖c.coord x‖ ≤ a} := by
   set f := diskPreimageMap (ball c.center 200) isOpen_ball c.coord
@@ -83,13 +56,10 @@ theorem isCompact_closedSlab_FPRE (c : CircleChart I M) {a : ℝ} (ha : a < 100)
   rw [← heq]
   exact (c.isProperMap.isCompact_preimage hK).image continuous_subtype_val
 
-/-- The whole closed circle slab (`a < 100`) lies in `B(p, 102)` (LC83's enclosure). -/
 theorem closedSlab_subset_ball_FPRE (c : CircleChart I M) {a : ℝ} (ha : a < 100) :
     {x | x ∈ ball c.center 200 ∧ ‖c.coord x‖ ≤ a} ⊆ ball c.center 102 :=
   fun x hx => c.enclosure x hx.1 (hx.2.trans_lt ha)
 
-/-- The circle coordinate maps the whole closed slab ONTO `B̄(0, a)` (`a < 100`; LC83's surjective
-restriction). -/
 theorem coord_image_closedSlab_FPRE (c : CircleChart I M) {a : ℝ} (ha : a < 100) :
     c.coord '' {x | x ∈ ball c.center 200 ∧ ‖c.coord x‖ ≤ a} = closedBall 0 a := by
   ext w
@@ -103,9 +73,6 @@ theorem coord_image_closedSlab_FPRE (c : CircleChart I M) {a : ℝ} (ha : a < 10
     have hu' : c.coord u.1 = w := congrArg Subtype.val hu
     exact ⟨u.1, ⟨u.2.1, by rw [hu']; exact hw⟩, hu'⟩
 
-/-- **GAF07's circle slab buffer** (`ℓ = 1`): `Q = {x ∈ B(p, 200) | ‖η x‖ ≤ 4.01}` is compact and
-lies in `B(p, 102)`, `Y = {x ∈ B(p, 200) | ‖η x‖ < 5}` is open, `Q ⊆ Y`, and some closed
-`δ`-thickening of `Q`, `δ > 0`, still lies in `Y`. -/
 theorem gaf07_slab_buffer_FPRE (c : CircleChart I M) :
     IsCompact {x | x ∈ ball c.center 200 ∧ ‖c.coord x‖ ≤ 401 / 100} ∧
       {x | x ∈ ball c.center 200 ∧ ‖c.coord x‖ ≤ 401 / 100} ⊆ ball c.center 102 ∧
@@ -142,8 +109,6 @@ variable [RiemannianBundle (fun x : M => TangentSpace I x)]
 
 namespace SlimChart
 
-/-- **The whole closed slim slab is compact** (LFR20's proper restriction): for `a < 905·10³Δ`,
-`{x ∈ B(p, L) | |η x| ≤ a}` is compact. -/
 theorem isCompact_closedSlab_FPRE (c : SlimChart g hEnorm Δ σ α) {a : ℝ}
     (ha : a < 905 * 10 ^ 3 * Δ) :
     IsCompact {x | x ∈ ball p (10 ^ 6 * Δ) ∧ |c.coord x| ≤ a} := by
@@ -176,14 +141,11 @@ theorem isCompact_closedSlab_FPRE (c : SlimChart g hEnorm Δ σ α) {a : ℝ}
   rw [← heq]
   exact (c.isProperMap.isCompact_preimage hK).image continuous_subtype_val
 
-/-- The whole closed slim slab (`a ≤ 905·10³Δ`) lies in `B(p, .91L)` (LFR20.2). -/
 theorem closedSlab_subset_ball_FPRE (c : SlimChart g hEnorm Δ σ α) {a : ℝ}
     (ha : a ≤ 905 * 10 ^ 3 * Δ) :
     {x | x ∈ ball p (10 ^ 6 * Δ) ∧ |c.coord x| ≤ a} ⊆ ball p (91 / 100 * (10 ^ 6 * Δ)) :=
   fun x hx => c.enclosure x hx.1 (hx.2.trans ha)
 
-/-- The slim coordinate maps the whole closed slab ONTO `[-a, a]` (`a ≤ 905·10³Δ`; LFR20's
-`surjective`). -/
 theorem coord_image_closedSlab_FPRE (c : SlimChart g hEnorm Δ σ α) {a : ℝ}
     (ha : a ≤ 905 * 10 ^ 3 * Δ) :
     c.coord '' {x | x ∈ ball p (10 ^ 6 * Δ) ∧ |c.coord x| ≤ a} = Icc (-a) a := by
@@ -195,9 +157,6 @@ theorem coord_image_closedSlab_FPRE (c : SlimChart g hEnorm Δ σ α) {a : ℝ}
     obtain ⟨x, hx, hxt⟩ := c.surjective ⟨by linarith [ht.1], ht.2.trans ha⟩
     exact ⟨x, ⟨hx, by rw [hxt]; exact abs_le.mpr ht⟩, hxt⟩
 
-/-- **GAF07's slim slab buffer** (`ℓ = 10⁵Δ`, `0 < Δ`): `Q = {x ∈ B(p, L) | |η x| ≤ 4.01ℓ}` is
-compact and lies in `B(p, .91L)`, `Y = {x ∈ B(p, L) | |η x| < 5ℓ}` is open, `Q ⊆ Y`, and some closed
-`δ`-thickening of `Q`, `δ > 0`, still lies in `Y`. -/
 theorem gaf07_slab_buffer_FPRE (c : SlimChart g hEnorm Δ σ α) (hΔ : 0 < Δ) :
     IsCompact {x | x ∈ ball p (10 ^ 6 * Δ) ∧ |c.coord x| ≤ 401 / 100 * (10 ^ 5 * Δ)} ∧
       {x | x ∈ ball p (10 ^ 6 * Δ) ∧ |c.coord x| ≤ 401 / 100 * (10 ^ 5 * Δ)} ⊆

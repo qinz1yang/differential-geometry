@@ -5,24 +5,15 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveMer
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ContractAlongPresentation
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CliffordBlocks
 
-/-!
-# The carrier of a single distance-one filling
-
-Only the filling seam is identified. Every other internal seam remains as two boundary tori.
-The carrier and its smooth fold use the completed selected-quotient local geometry, independently
-of a full contraction constructor. The forward fibre-coordinate change belongs to the host;
-its filling degree is negative and its other boundary degrees have the opposite total.
--/
-
 set_option autoImplicit false
 
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert.ElementaryPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
 
 variable {Q : ConnectedClosedOrientedManifold.{u} 3}
 
@@ -41,7 +32,6 @@ def fillingProductCarrier (E : ElementaryPresentation (NoCuts.carrier Q))
     (j : Fin E.toTorus.pairing.count) : CompactCarrier.{u} :=
   E.toTorus.restrictAlongCarrier (E.toTorus.seamPair j) {j} (fillingProduct_internal E j)
     (TorusPresentation.externalPiece_not_mem_of_closed _ _)
-
 
 instance fillingProductCarrier_charts (E : ElementaryPresentation (NoCuts.carrier Q))
     (j : Fin E.toTorus.pairing.count) :
@@ -213,9 +203,9 @@ theorem fillingSolidBasisChange_meridian (n : ℤ) (t : Circle) :
     fillingSolidBasisChange n (fillingDiscBoundary t, 1) = (fillingDiscBoundary t, 1) := by
   rw [fillingSolidBasisChange_boundary, one_zpow, one_mul]
 
-end GC.Seifert.ElementaryPresentation
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 open Set
 open DifferentialGeometry.Topology.Manifold
@@ -469,9 +459,9 @@ theorem exists_solidExtension_of_meridianStabilizer
   rw [← fillingSolidDiscCircle_boundary, solidTorusDiscCircle.symm_apply_apply, hΘ]
   exact fillingSolidDiscCircle_boundary (f (t, v)).1 (f (t, v)).2
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert
 
-namespace GC.Seifert.ElementaryPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
 
 def cappingBaseSet : Set PlaneLift.{u} :=
   {z | ConeFilling.filledFunction z.down ≤ 0}
@@ -1259,9 +1249,9 @@ theorem cappingOuter_boundary_identity (t : Circle) :
     field_simp
   rw [he, inv_div]
 
-end GC.Seifert.ElementaryPresentation
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
 
-namespace GC.Seifert.ElementaryPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
 
 def outerCappingRing : Set ℂ :=
   {w | ‖w‖ ≤ 2 ∧ 2 / 35 ≤ ‖w + (12 / 35 : ℂ)‖}
@@ -1603,9 +1593,9 @@ theorem outerCapping_cover (y : outerCappingBaseSet.{u}) :
     · apply Subtype.ext
       exact ULift.ext he.symm
 
-end GC.Seifert.ElementaryPresentation
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
 
-namespace GC.Seifert.ElementaryPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
 
 theorem outerCapping_overlap (z x : ℂ) (hz : z ∈ planarModel 3) (hx : ‖x‖ ≤ 1)
     (he : (z - (3 / 2 : ℂ))⁻¹ = x / (3 - (3 / 2 : ℂ) * x)) :
@@ -1640,9 +1630,9 @@ theorem outerCapping_overlap (z x : ℂ) (hz : z ∈ planarModel 3) (hx : ‖x�
   rw [hx1, one_mul] at hn
   linarith
 
-end GC.Seifert.ElementaryPresentation
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
 
-namespace GC.Seifert.ElementaryPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
 
 theorem outerCappingFunction_nonpos_iff_radius (z : ℂ) :
     outerCappingFunction z ≤ 0 ↔
@@ -2136,4 +2126,4 @@ theorem outerCappingProduct_cover (q : ℤ) (y : outerCappingProductSet.{u}) :
     rw [hx, mul_inv_cancel_left]
     exact outerCappingProductDiffeomorph.apply_symm_apply y
 
-end GC.Seifert.ElementaryPresentation
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation

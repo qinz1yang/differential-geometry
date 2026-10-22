@@ -1,38 +1,16 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryHypSurj
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatMoves
-
-/-!
-# The generator moves of a hyperbolic closed triangle fold
-
-Lane B3c (design `docs/geometrization/handoffs/20261004-design-b3c-hyperbolic-rows.md`, §3–4; the
-hyperbolic analogue of B3's `ClosedTriangleGeometryFlatMoves`, one proof for both rows). For the
-fold `F = hypMap` on `N = hypDomain` and the model metric, the local composite relation
-`FoldRel` holds between a point and its image under each generator move, on an open piece where
-the move preserves `F`:
-* the deck translations `h^n = fibreTranslation (n ℓ)` on all of `N` (`foldRel_deck`);
-* the screws `S₁`, `S₂`, `S₃` on the discs about `v₁`, `v₂`, `0` (`foldRel_screwOne`, …): in the
-  Möbius coordinates the screws rotate by `e^{-2πi/p}` (`HypDatum.rotOne_screwOne`) and the
-  adapted fibre coordinate `sⱼ` drops by `kⱼ` (the gauge terms cancel by the screw contract), which
-  the Bézout identity absorbs (`tube_rot`);
-* `S₃` on the disc about `v₁` (it carries the disc to its mirror, where `F = F ∘ S₃⁻¹` by
-  definition) and on the wall-1 patch (wall rule `HypPhase.theta_wallOne`, gauge oddness `ψ₁ ∘ r₁`);
-* `S₂⁻¹` on the wall-2 patch: its base action is `conj ∘ r₂` (`hb_screwTwo_symm`, by injectivity
-  of `rotTwo` on the disc) and the wall rule is `HypPhase.theta_wallTwo` with the real period
-  identity of the datum (`liftM_screwTwo_symm`).
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryHypSurj
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatMoves
 
 set_option autoImplicit false
 
 noncomputable section
 open Set Complex
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold GC.Geometry
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Geometry
 open scoped Topology ComplexConjugate ContDiff Manifold
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace ClosedTriangle
 
@@ -432,4 +410,4 @@ end Hyp
 
 end ClosedTriangle
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

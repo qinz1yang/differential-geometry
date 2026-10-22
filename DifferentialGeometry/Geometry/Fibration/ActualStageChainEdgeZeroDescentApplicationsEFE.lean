@@ -1,22 +1,12 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeZeroDescentEFE
 
-/-!
-# Consumer of EDP05's zero-face descent (G4a): the final closed family
-
-Lane S-EDP-FDC2, group G4. On the final closed family `LocalChartPacketsC14Z`, for a chain with
-(JA) (`Gaf02ChainEJA`, whose `toGaf02ChainE` carries the zero-domain facts), a closed slim base set
-and a zero-face point `q` with `f₃ q` outside it, `edge_zero_face_M2_local_EFE` describes
-`M₂ = M₁ ∖ int_{M₁} M^slim` over a neighbourhood of `π₂E q` by the descended zero ratio, and
-`edge_zero_fibre_subset_M2_EFE` puts the whole `π₂E`-fibre inside `∂Z_k ∩ M₂`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -34,9 +24,6 @@ variable {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3
 
 namespace Gaf02ChainEJA
 
-/-- **EDP05's zero-face descent on the final closed family**: the descended defining identity of
-the actual `M₂` along a zero face, over a neighbourhood of the whole `π₂E`-fibre, and the face
-saturation of the fibre. -/
 theorem edge_zero_face_M2_local_C14Z_EFE {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3}
     (PZ : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM) {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ} {cadj : ℝ}

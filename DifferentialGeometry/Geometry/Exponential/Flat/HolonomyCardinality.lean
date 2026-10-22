@@ -1,11 +1,5 @@
 import DifferentialGeometry.Geometry.Exponential.Flat.UnitPoleOrbitData
 
-/-!
-The actual pole signatures restrict the cardinal of a whole free oriented lattice holonomy
-group to one, two, three, four, six, eight, twelve or twenty-four. The finite orbit equations
-and stabilizer orders are constructed internally; no group-cardinality classification is assumed.
--/
-
 set_option autoImplicit false
 
 noncomputable section

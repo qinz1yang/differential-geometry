@@ -5,7 +5,7 @@ noncomputable section
 open Bundle Manifold Set MeasureTheory
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+namespace DifferentialGeometry.RicciFlow.Extinction.Width
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -55,4 +55,4 @@ theorem isSignedWeaklyMonotoneTrace_of_weaklyMonotoneCircleMap {u : Disk → Q}
   ⟨σ.lift, σ.smooth_lift.continuous, Or.inl ⟨σ.monotone_lift, σ.increment⟩,
     fun t => by simpa only [σ.lift_eq t] using htrace (t : Surgery.Topology.Circle)⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+end DifferentialGeometry.RicciFlow.Extinction.Width

@@ -2,21 +2,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.SmallVol.Pre84
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Kappa.KappaBlockDataBridgeC11ND
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Kappa.KappaNrDoublingC11ND
 
-/-!
-# κ 线端到端：`hnrDoubling` 换成 astra 块半径比（S-CH11-DOUBLE G2 consumer，后缀 `_C11ND`）
-
-SMALLVOL5 终点 `exists_pre841Data_of_retention_seedScale_C11V5` 的变体：显式前提
-`hnrDoubling : ∃ C T₀, ∀ τ ≥ T₀, nr(3τ/4) ≤ C·nr τ` **消去**，换成块半径比
-
-  `∃ C' k₀, ∀ j ≥ k₀, rad j ≤ C' * rad (j + 1)`（`rad j = (TW.block j).radius`，
-  `rad (j+1) = ℓ_j.rNext`；即 `rNext ≥ 上一块半径 / C'`），
-
-并把 `rad` 与 `N.params.neckRadius` 的联系 `∀ k, N.params.neckRadius (3^k) = rad (k+1)` 作为结论
-交出（来自 `exists_blockData_nrBridge_C11ND`）。链：块比 ⇒（桥）`nr` 块比 ⇒（`nrDoubling_of_blockRatio_three_C11ND`，
-`nr` 单调正）`hnrDoubling` ⇒ V5 端到端。剩下的唯一 astra 侧缺口 = `hrat`（BlockStep 不含 `rNext` 下界，见
-`KappaBlockRadiusC11ND` 文件头）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -25,15 +10,14 @@ open Set Filter DifferentialGeometry MeasureTheory
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open GC.GeneralFlow
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery
 open scoped Manifold ContDiff ENNReal NNReal Topology
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- **tower 版 G1 + G2 合成**：lookahead 下界 + `nr` 单调正 ⇒ 逐字 `hnrDoubling`。 -/
 theorem nrDoubling_of_lookahead_C11ND {pBase : CutoffParameters} {C : ClosedBirthConstants}
     {P : OrientedThreeStage.{u}} {g : P.Metric} {Cdist : ℝ≥0} {cMax Dstar εReserve : ℝ}
     (T : BlockTower_C11W pBase C P g Cdist cMax Dstar εReserve) (q : CutoffParameters)
@@ -45,10 +29,9 @@ theorem nrDoubling_of_lookahead_C11ND {pBase : CutoffParameters} {C : ClosedBirt
     ∃ C' T₀ : ℝ, ∀ t : ℝ, T₀ ≤ t → q.neckRadius (3 * t / 4) ≤ C' * q.neckRadius t :=
   nrDoubling_of_blockRatio_three_C11ND hanti hpos (nrBlockRatio_of_lookahead_C11ND T q hobs hlook)
 
-/-- **κ 线端到端（块半径比版）**：`hnrDoubling` 消去，换成 `rad j ≤ C' · rad (j+1)`。 -/
 theorem exists_pre841Data_of_retention_blockRadius_C11ND (P : OrientedThreeStage.{u})
     (g : P.Metric) :
-    ∃ (F : GC.Interface.RawSurgery P g)
+    ∃ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
       (N : Pre841NativeData_C11K (fun n => (F.tower.history n).toHistory)) (rad : ℕ → ℝ),
       (∀ k : ℕ, N.params.neckRadius ((3 : ℝ) ^ k) = rad (k + 1)) ∧
       ((∃ C' : ℝ, ∃ k₀ : ℕ, ∀ j : ℕ, k₀ ≤ j → rad j ≤ C' * rad (j + 1)) →
@@ -115,4 +98,4 @@ theorem exists_pre841Data_of_retention_blockRadius_C11ND (P : OrientedThreeStage
     (nrDoubling_of_blockRatio_three_C11ND N.radius_antitone
       (fun τ hτ => N.params.neckRadius_pos τ hτ) hratio) hRle
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

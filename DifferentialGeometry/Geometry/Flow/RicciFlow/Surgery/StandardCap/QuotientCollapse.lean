@@ -6,7 +6,7 @@ noncomputable section
 open Set Function Bundle Manifold TopologicalSpace Filter DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Topology
 open DifferentialGeometry.Topology.Manifold.Attachment DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Metric DifferentialGeometry.PDE.RicciFlow.StandardCap
+open DifferentialGeometry.Geometry.Metric DifferentialGeometry.RicciFlow.StandardCap
 open scoped Manifold ContDiff Topology ENNReal NNReal
 namespace DifferentialGeometry.Geometry.Neck.normalizedDatum
 

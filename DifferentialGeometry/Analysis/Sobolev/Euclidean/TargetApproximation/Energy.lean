@@ -340,7 +340,6 @@ namespace DifferentialGeometry.Analysis.Sobolev.Euclidean
 
 local notation "E" => EuclideanSpace ℝ (Fin 2)
 
-
 private theorem plane_repr_direction (j : Fin 2) :
     Complex.orthonormalBasisOneI.repr (Complex.orthonormalBasisOneI j) =
       EuclideanSpace.single j (1 : ℝ) :=

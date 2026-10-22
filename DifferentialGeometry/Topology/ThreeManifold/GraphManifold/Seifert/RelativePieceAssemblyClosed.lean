@@ -1,36 +1,16 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativePieceAssembly
 import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Tangent
 
-/-!
-# Relative piece assembly with closed pieces
-
-Packet BA of the X38 survey, the general case of the frozen `exists_piecewisePresentation`
-(review 20 §6.3: zero-port closed components must be handled, not assumed away).
-
-If the cut carrier of `T` has kind `.withBoundary`, `exists_piecewisePresentation_of_withBoundary`
-applies. Otherwise `T` has no seam and no external torus, its pieces are closed and own no side
-(`isEmpty_ownedSide_of_kind_ne`), and the local presentations may have either kind. The common
-kind is then `.withBoundary`: a local presentation of kind `.withBoundary` is used as it is, and a
-local presentation of kind `.closed` has no seam, so its closed component is represented by itself
-with a half-space atlas. That atlas (`univBoundaryAtlas`) is a `SmoothBoundaryAtlas` of `univ` in
-a boundaryless manifold modelled on `ℝ³`: at `x` the extended chart, restricted to
-`{v | v 0 > φ x 0 - 1}` and translated by `(φ x 0 - 1) e₀` (`shiftedChart`), takes values in
-`{v | 0 < v 0}`, so every point is an interior point (`univBoundaryAtlas_isInteriorPoint`). With
-it, `closedCutSystem` is the one-piece cut system of kind `.withBoundary` of a connected closed
-carrier (no seams, no external tori; smooth inclusion with bijective differential by the atlas,
-read through `recastCarrier`), and `LocalCutSystem.ofClosed` is its local system.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 section ShiftedAtlas
 
@@ -214,7 +194,7 @@ end LocalCutSystem
 end TorusPresentation
 
 theorem exists_piecewisePresentation {W : CompactCarrier.{u}} (T : TorusPresentation W)
-    (R : ∀ i, TorusPresentation (GC.Topology.componentCarrier T.cutCarrier T.components i))
+    (R : ∀ i, TorusPresentation (DifferentialGeometry.Topology.componentCarrier T.cutCarrier T.components i))
     (port : ∀ i, Fin (R i).externalCount ≃ T.OwnedSide i)
     (hcollar : ∀ i j p, p ∈ halfCollarSource →
       ((R i).external.collar j p).val = T.pieceCollar i (port i j) p) :
@@ -236,4 +216,4 @@ theorem exists_piecewisePresentation {W : CompactCarrier.{u}} (T : TorusPresenta
     · exact TorusPresentation.LocalCutSystem.ofClosed hT (R i)
         ((R i).pairing_count_eq_zero_of_kind_ne h)
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

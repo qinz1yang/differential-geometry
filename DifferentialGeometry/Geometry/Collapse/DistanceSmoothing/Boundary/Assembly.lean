@@ -2,21 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.Boundary.LocalAp
 import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
 import Mathlib.Geometry.Manifold.PartitionOfUnity
 
-/-!
-# Lipschitz smoothing on a compact manifold with corners (foundation F-d, global part)
-
-`exists_contMDiff_edist_lipschitz_approx` (F-d.3): on a compact manifold with corners, a function
-which is `K`-Lipschitz for the `g`-length distance has, for every `η > 0`, a smooth (up to the
-boundary) `η`-close approximation which is `(K + η)`-Lipschitz for the same distance.
-
-The local smoothings of `exists_local_lipschitz_approximation_of_corners` are glued by a smooth
-partition of unity. The globalisation uses no geodesics and no connectedness: the neighbourhoods on
-which the local two-point estimates hold do not depend on the approximation error, so their
-Lebesgue number `r₀` (for the extended `g`-distance) is fixed first; pairs at distance `< r₀` lie in
-one such neighbourhood, and for pairs at distance `≥ r₀` the approximation error `2η'` is absorbed
-into `(η / 2) · d`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -33,8 +18,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-/-- F-d.3: Lipschitz smoothing up to the boundary on a compact manifold with corners, for the
-extended `g`-length distance. -/
 theorem exists_contMDiff_edist_lipschitz_approx [T2Space M] [CompactSpace M]
     (g : SmoothRiemannianMetric I M) {f : M → ℝ} {K : ℝ≥0}
     (hf : ∀ x y, ENNReal.ofReal |f x - f y| ≤ K * riemannianEDistOf g x y)
@@ -43,7 +26,6 @@ theorem exists_contMDiff_edist_lipschitz_approx [T2Space M] [CompactSpace M]
       ∀ x y, ENNReal.ofReal |F x - F y| ≤ ENNReal.ofReal (K + η) * riemannianEDistOf g x y := by
   classical
   have hK0 : (0 : ℝ) ≤ K := K.coe_nonneg
-  -- the local Lipschitz constant `La = K κ² ≤ K + η / 2`
   set c : ℝ := η / (2 * (K + 1)) with hc
   have hc0 : 0 < c := by positivity
   set κ : ℝ := Real.sqrt (1 + c) with hκ
@@ -59,7 +41,6 @@ theorem exists_contMDiff_edist_lipschitz_approx [T2Space M] [CompactSpace M]
       nlinarith
     rw [hLa, hκsq]
     nlinarith
-  -- local smoothings and a subordinate partition of unity
   choose V hVo hbV happ using fun b => exists_local_lipschitz_approximation_of_corners g hf hκ1 b
   obtain ⟨t, -, ht⟩ := isCompact_univ.elim_nhds_subcover V (fun b _ => (hVo b).mem_nhds (hbV b))
   let ι := {b : M // b ∈ t}
@@ -72,14 +53,12 @@ theorem exists_contMDiff_edist_lipschitz_approx [T2Space M] [CompactSpace M]
   have hsum1 : ∀ x, ∑ i, ψ i x = 1 := fun x => by
     rw [← finsum_eq_sum_of_fintype]; exact ψ.sum_eq_one (mem_univ x)
   have hmemW : ∀ i x, x ∈ tsupport (ψ i) → x ∈ W i := fun i x hx => hψ i hx
-  -- uniform local Lipschitz constants of the partition functions
   have hKψ : ∀ i : ι, ∃ C : ℝ≥0, ∀ b : M, ∃ O ∈ 𝓝 b, ∀ x ∈ O, ∀ y ∈ O,
       ENNReal.ofReal |ψ i x - ψ i y| ≤ C * riemannianEDistOf g x y := fun i =>
     exists_uniform_local_lipschitz_of_contMDiff g ((ψ i).contMDiff.of_le (mod_cast le_top))
   choose Kψ O hO hOlip using hKψ
   set Ks : ℝ := ∑ i, (Kψ i : ℝ) with hKs
   have hKs0 : 0 ≤ Ks := Finset.sum_nonneg fun i _ => (Kψ i).coe_nonneg
-  -- the good neighbourhoods, independent of the approximation error
   let G : M → Set M := fun x =>
     ((⋂ i, (if x ∈ tsupport (ψ i) then W i else (tsupport (ψ i))ᶜ)) ∩ ⋂ i, O i x) ∩
       {y | riemannianEDistOf g x y < 1}
@@ -101,7 +80,6 @@ theorem exists_contMDiff_edist_lipschitz_approx [T2Space M] [CompactSpace M]
     · simpa only [hx, ite_true] using hyi
     · simp only [hx, ite_false] at hyi
       exact image_eq_zero_of_notMem_tsupport hyi
-  -- the Lebesgue number of the good neighbourhoods
   obtain ⟨r₀, hr₀, hleb⟩ : ∃ r₀ > 0, ∀ x : M, ∃ z : M,
       {y | riemannianEDistOf g y x < r₀} ⊆ G z := by
     let := inducedEMetricSpace g
@@ -114,7 +92,6 @@ theorem exists_contMDiff_edist_lipschitz_approx [T2Space M] [CompactSpace M]
   have hr₁r₀ : ENNReal.ofReal r₁ ≤ r₀ := by
     rw [hr₁, ENNReal.ofReal_toReal (ne_top_of_le_ne_top ENNReal.one_ne_top (min_le_right _ _))]
     exact min_le_left _ _
-  -- the approximation error
   set η' : ℝ := min (η / 2) (min (η / 2 / (Ks + 1)) (η * r₁ / 4)) with hη'
   have hη'0 : 0 < η' := lt_min (by positivity) (lt_min (by positivity) (by positivity))
   have hη'η : η' < η := (min_le_left _ _).trans_lt (by linarith)
@@ -151,7 +128,7 @@ theorem exists_contMDiff_edist_lipschitz_approx [T2Space M] [CompactSpace M]
     simp only [F, finsum_eq_sum_of_fintype, smul_eq_mul]
   intro x y
   by_cases hxy : riemannianEDistOf g x y < r₀
-  · -- near pairs: the local estimates in one good neighbourhood
+  ·
     obtain ⟨z, hz⟩ := hleb x
     have hxz : x ∈ G z := hz (by
       change riemannianEDistOf g x x < r₀
@@ -222,7 +199,7 @@ theorem exists_contMDiff_edist_lipschitz_approx [T2Space M] [CompactSpace M]
           ENNReal.ofReal_le_ofReal hbound
       _ = ENNReal.ofReal (K + η) * riemannianEDistOf g x y := by
           rw [hDeq, ENNReal.ofReal_mul (by positivity)]
-  · -- far pairs: the approximation error is absorbed by the distance
+  ·
     rw [not_lt] at hxy
     by_cases hfin : riemannianEDistOf g x y = ⊤
     · rw [hfin, ENNReal.mul_top (by simp only [ne_eq, ENNReal.ofReal_eq_zero, not_le]; positivity)]

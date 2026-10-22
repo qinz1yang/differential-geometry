@@ -88,7 +88,6 @@ theorem localBishopGromov_cross [ConnectedSpace M] [CompleteSpace M]
     modelVolume_cross_endpoint_of_ricciBoundedBelowOn
       (I := I) g hEnorm p hs hsR hconj hRicR
 
-
 theorem localBishopGromov_ratio [ConnectedSpace M] [CompleteSpace M]
     (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g)

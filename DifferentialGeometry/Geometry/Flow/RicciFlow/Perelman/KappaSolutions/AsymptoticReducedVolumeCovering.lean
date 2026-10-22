@@ -12,7 +12,7 @@ section
 open Set Filter MeasureTheory
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Integral.Measure
@@ -76,7 +76,7 @@ theorem natCast_mul_asymptoticReducedVolume_le_one_of_compact_covering
   have hr2 : 1 < r ^ 2 := by nlinarith
   simpa only [Real.sqrt_sq hr0] using hforall (r ^ 2) hr2
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end
 
@@ -85,7 +85,7 @@ section
 open Set
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -127,6 +127,6 @@ theorem covering_injective_of_one_half_lt_asymptoticReducedVolume
     exact_mod_cast hk
   exact Set.encard_le_one_iff.mp hsmall y z rfl hyz.symm
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end

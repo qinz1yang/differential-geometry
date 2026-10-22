@@ -1,36 +1,13 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeBase
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEReplacementApplications
 
-/-!
-# Consumers: FDC01 in full and FDC02's compact witnessed edge piece inside `M₂ ∩ X₂`
-
-Blueprint `master207B.tex`, FDC01 (B:7157–7243) and FDC02 (B:7246–7283), for an enhanced chain
-`Ĉ : Gaf02ChainE` on the final closed family `LocalChartPacketsC14Z` (projection
-`P.toLocalChartPacketsC14D.toLocalChartPacketsC14`; `Gaf02ChainEJA` projects to it), with
-`W₂ = Ĉ.toChain.finalBase_BAS 1` (BASES) and `B₂`, `X₂` of EDP02's (ED) written out.
-
-* `eventually_fdc01_C14Z_FDC` (LC20's tail, LC02's window) — FDC01: for `q ∈ U_i`,
-  `|η_i(q)| ≤ 4.01Δ`, `t(q) ≤ 4.01Δ`, outside every selected `.38`-zero ball and slim region (the
-  original-coordinate consequences of `q ∈ M₂`, ZSP02 / GAF07), `p_i` is a nonslim one-stratum
-  point and a selected `k ∈ J_e(i)` has `|η_k(q)| < 2Δ`, `ζ_k(q) = 1`, `v_k(π₂E q) = R_k`,
-  `|u_k(π₂E q)|/R_k < 3Δ` (Repl), and `π₂E(q) ∈ W₂` with `v_k(π₂E q) > .9R_k`,
-  `|u_k(π₂E q)| < 4Δ v_k(π₂E q)` (so `π₂E(q) ∈ B₂`). No hypothesis `q ∈ X₂`, `π₂E(q) ∈ B₂`.
-* `eventually_fdc02_C14Z_FDC` — FDC02: for every closed `M₂` outside those balls and regions, the
-  witnessed edge piece `S = M₂ ∩ V ∩ {x | ∃ k, v_k(E x) = R_k, |u_k(E x)| < 4ΔR_k}` is compact, lies
-  in `M₂ ∩ X₂` (`X₂ = (π₂E)⁻¹(B₂) ∩ V`), and its base `π₂E(S)` is compact.
-
-NOT here: `M₂ ∩ X₂ ⊆ S`, i.e. the exact marker `v_i = R_i` on every `B₂`-patch (EDP02's "each
-indicated patch has `v_i = R_i`" = GAF05's patch clause on `W₂`, lanes C14-GAF47 / BASES); the
-actual `M₂` (ZSP02, GAF07); `C₂`'s smooth structure (EDP05, FC34).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -46,11 +23,6 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] LocalChartPackets.instMetricN LocalChartPackets.instChartedN
   LocalChartPackets.instMetricC
 
-/-- **FDC01 on the final closed family** (LC20's tail, LC02's window): for an enhanced chain `Ĉ`,
-`q ∈ U_i`, `|η_i(q)| ≤ 4.01Δ`, `t(q) ≤ 4.01Δ`, outside the selected `.38`-zero balls and slim
-regions: `p_i` is a nonslim one-stratum point, and a selected `k ∈ J_e(i)` satisfies (Repl)
-(`|η_k(q)| < 2Δ`, `ζ_k(q) = 1`, `v_k(π₂E q) = R_k`, `|u_k(π₂E q)|/R_k < 3Δ`) and
-`π₂E(q) ∈ W₂ ∩ {v_k > .9R_k, |u_k| < 4Δ v_k} ⊆ B₂`. -/
 theorem eventually_fdc01_C14Z_FDC {Δ β₂ Λ₀ : ℝ} (hΔ : 100 ≤ Δ)
     (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1 / 1000000) (hΛ₀ : 0 < Λ₀) :
     ∃ Lc η₀ : ℝ, 0 < Lc ∧ 0 < η₀ ∧ ∃ w₀ : ℝ, 0 < w₀ ∧
@@ -142,11 +114,6 @@ private theorem fdc02_compact_pointwise_image {X Z : Type*}
     IsCompact A ∧ (∀ x ∈ A, Q x) ∧ IsCompact (f '' A) :=
   ⟨hA, hQ, hA.image hf⟩
 
-/-- **FDC02 on the final closed family** (LC20's tail): for an enhanced chain `Ĉ` and every
-closed `M₂` outside the selected `.38`-zero balls and slim regions, the witnessed edge piece
-`S = M₂ ∩ V ∩ {x | ∃ k, v_k(E x) = R_k, |u_k(E x)| < 4ΔR_k}` is compact, every point of it is in
-`M₂ ∩ X₂` (`π₂E(x) ∈ W₂`, `v_k(π₂E x) > .9R_k`, `|u_k(π₂E x)| < 4Δ v_k(π₂E x)`, `x ∈ V`), and its
-base `π₂E(S)` is compact. -/
 theorem eventually_fdc02_C14Z_FDC {Δ β₂ Λ₀ : ℝ} (hΔ : 100 ≤ Δ)
     (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1 / 1000000) (hΛ₀ : 0 < Λ₀) :
     ∃ Lc η₀ : ℝ, 0 < Lc ∧ 0 < η₀ ∧ ∃ w₀ : ℝ, 0 < w₀ ∧

@@ -1,37 +1,7 @@
-import DifferentialGeometry.Analysis.Calculus.UpperSupport.WithTop
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.PhysicalWeightedStageAttainment
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.EventLocalWeightedTemporalSupport
+import DifferentialGeometry.Analysis.Calculus.UpperSupport.WithTopPortC11P
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.PhysicalWeightedStageAttainmentPortC11P
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.EventLocalWeightedTemporalSupportPortC11P
 import DifferentialGeometry.Topology.Order.Semicontinuity
-
-/-!
-# S-CH11-FIX11 patched-at-path `DistinctPoleWeightedStagePropagation`
-
-来源：donor `DistinctPoleWeightedStagePropagation.lean`（Jui-Hui `chapter11-astra` @ `a73e4bdbfd`）。
-donor 文本在本树 elaboration 失败；下游模块对本路径 `open private … from`，
-所以修补文本就放在原路径（patched-at-path）。只有 elaboration 层面修补
-（no statement / definition / proof idea altered；不加 `set_option`）：
-* `open private lowerSemicontinuous_variable_positive_affine_map from
-  …PhysicalWeightedSemicontinuity` → `…PhysicalWeightedSemicontinuityPortC11P`
-  （原路径已是 port + shim，private 名住在 PortC11P）；
-* 陈述里的 `ℝ≥0`（`Cderiv`）需要 `open scoped NNReal`（donor 漏开，`LE Type / OfNat Type 0` ×5）→
-  在已有的 `open scoped` 行补上 `NNReal`；
-* `hStageLsc w hw bound (by rw [← hMstage w hw]; exact hbound)` / `hElsc … (by rw [hEcoe …] …)`：
-  `by` 的目标是 β-redex `(fun x1 x2 ↦ … > x2) w bound`，`rw` 找不到 `Mstage w` / `E w` → 先
-  `change bound < Mstage w` / `change (bound : WithTop ℝ) < E w`；
-* `hElsc`：`convert hh using 1; funext w; …` 的 `funext` 不适用（convert 已逐点化）→ 显式函数等式
-  `hfun : (fun w : Icc a b => E w.val) = fun w => WithTop.map (… + 0) (M w.val)`，`change` +
-  `rw [hfun]; exact hh`；
-* `hEsupport`：`rw [hfirst] at hs` "motive is not type correct"（`hs` 里 `seedTrace.point first ⋯ hle`
-  的证明项类型含 `H.activeStage aw`）→ 先让 `aw` 不依赖 `first`（`aw` 的 `Icc` 证明改用
-  `aSeed.property.1.trans hsw`），再 `subst hfirst`，`hs := hSupport aw … rfl hpast` 直接匹配，
-  删去 `rw [hfirst] at hs` 与 `simpa only [hfirst] using hpast`；
-* `mul_le_mul_right … |>.mp`（本树 `mul_le_mul_right` 是单调性引理）→ `le_of_mul_le_mul_right ?_ (mul_pos …)`；
-* calc 第一步 `rw [Real.exp_add]; ring`：`rw` 实例化到 LHS 的 `exp (a + b)`，RHS 的
-  `exp ((a + b) + c)` 没拆 → 显式
-  `Real.exp_add (C * w ^ 2 / r ^ 2 + 32 * w / r) (-C / 2 - 32 / Real.sqrt 2)`；
-* 末尾 `field_simp` 已关目标，多余的 `ring` "No goals"（坑 xiii）→ 删；
-* 8 个陈述 binder `hf` / `hl` / `hb` 不被引用 → `_hf` / `_hl` / `_hb`。
--/
 
 set_option autoImplicit false
 noncomputable section
@@ -39,10 +9,10 @@ noncomputable section
 open Set Filter MeasureTheory
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman
 open scoped Manifold ContDiff Topology BigOperators NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 
@@ -395,8 +365,6 @@ private theorem weighted_infimum_antitone_on_fixed_regular_stage
     have haws : aSeed ≤ aw := hsw
     have hfirst : H.activeStage aw = first :=
       (H.mem_stageDomain_iff aw first).mp (H.mem_stageDomain_of_mem_Ioo hpast)
-    -- `aw` no longer depends on `first`, so the receiving callback can be moved by `subst`
-    -- (its carrier, metric, trace point and every node binder move together).
     clear hStageLsc hStageNonneg hMin hMstage hMvalue hglobalValue hclock Mstage
     subst hfirst
     have hs := hSupport aw haws hawt w hw0 (hhalf w hwab) rfl hpast
@@ -472,7 +440,6 @@ private theorem weighted_infimum_antitone_on_fixed_regular_stage
   · intro w hw
     obtain ⟨q, hvalue, hmin⟩ := hMin w hw
     exact ⟨q, (hMstage w hw).trans hvalue, hmin⟩
-
 
 theorem distinct_pole_weighted_infimum_antitone_on_regular_stage_at_closed_poles
     (a₀ c : ℝ) (Cderiv : ℝ≥0) (ha₀ : 0 < a₀)
@@ -1126,4 +1093,4 @@ theorem distinct_pole_initial_minimum_receives_pole_stage_continuation
     simpa only [← mul_assoc, hcancel, one_mul] using hmul
   simpa only [mul_comm] using hm
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

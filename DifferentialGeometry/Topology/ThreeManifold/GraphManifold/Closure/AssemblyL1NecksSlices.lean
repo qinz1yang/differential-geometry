@@ -1,45 +1,21 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyL1StandardFacts
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CliffordCoordinates
 
-/-!
-# Chapter-14 assembly, item L1, G3b / T1′: the rim slices and the separated end heights
-
-Lane ASM-L1e (the necks of a ball–handle cycle, T1′ of `build-logs/scratch/ASM-L1b/Shortcut.lean`).
-
-* `BallHandleCycle.rimSlice k b`: the end disk `b` of handle `k` together with the outer rim annulus
-  `rimChart k b (θ, x, 0)`, `0 ≤ x ≤ 1`, on the boundary of the ball. It is the image of the level
-  `τ = 0` of the neck of rim `(k, b)`. The slices are compact (`isCompact_rimSlice`) and pairwise
-  disjoint (`disjoint_rimSlice`: different handles are disjoint, the two end disks of one handle
-  are disjoint, an end disk meets the rim chart of the other end of its handle nowhere by
-  `rim_handle` and `rim_label`, and rim chart targets are disjoint).
-* `exists_pairwise_disjoint_open_nhds`: finitely many pairwise disjoint compact sets in a Hausdorff
-  space have pairwise disjoint open neighbourhoods.
-* `BallHandleCycle.rimHeight_lt` (E1): when both rims of a handle are products in the handle's
-  coordinates with height profiles `σ₀` (end `false`) and `σ₁` (end `true`), the two product
-  heights are separated, `σ₀ y₀ < 1 - σ₁ y₁` on `[0, a₀) × [0, a₁)`: otherwise, by the
-  intermediate value theorem, `σ₀ u = 1 - σ₁ v` for some product heights `u, v`, and the two rim
-  charts would meet at the corresponding handle point (`rim_disjoint`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 local instance diskCharts_ASML1e : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
 
-/-! ## The rim slices -/
-
-/-- The slice of rim `(k, b)`: the end disk and the outer rim annulus `0 ≤ x ≤ 1` on the ball's
-boundary (the image of the level `τ = 0` of the neck). -/
 def BallHandleCycle.rimSlice {W : CompactCarrier.{u}} (C : BallHandleCycle W) (k : Fin C.len)
     (b : Bool) : Set W.Carrier :=
   (C.handle k).endDisk b ∪ C.rimChart k b '' (univ ×ˢ (Icc (0 : ℝ) 1 ×ˢ {(0 : ℝ)}))
@@ -70,7 +46,6 @@ theorem BallHandleCycle.isCompact_rimSlice {W : CompactCarrier.{u}} (C : BallHan
       (isCompact_univ.prod (isCompact_Icc.prod isCompact_singleton)) ?_
     exact (C.rimChart k b).toOpenPartialHomeomorph.continuousOn.mono (C.rimAnnulus_subset_source k b)
 
-/-- An end disk meets the rim annulus of a different rim nowhere. -/
 theorem BallHandleCycle.endDisk_disjoint_rimAnnulus {W : CompactCarrier.{u}}
     (C : BallHandleCycle W) {k k' : Fin C.len} {b b' : Bool} (h : (k, b) ≠ (k', b')) :
     Disjoint ((C.handle k).endDisk b)
@@ -114,8 +89,6 @@ theorem BallHandleCycle.disjoint_rimSlice {W : CompactCarrier.{u}} (C : BallHand
       (C.mem_target_of_mem_source (C.rimAnnulus_subset_source k b hp))
       (hpp' ▸ C.mem_target_of_mem_source (C.rimAnnulus_subset_source k' b' hp'))
 
-/-- Finitely many pairwise disjoint compact sets of a Hausdorff space have pairwise disjoint open
-neighbourhoods. -/
 theorem exists_pairwise_disjoint_open_nhds {X ι : Type*} [TopologicalSpace X] [T2Space X]
     [Finite ι] {K : ι → Set X} (hK : ∀ i, IsCompact (K i)) (hd : Pairwise (Disjoint on K)) :
     ∃ O : ι → Set X, (∀ i, IsOpen (O i)) ∧ (∀ i, K i ⊆ O i) ∧ Pairwise (Disjoint on O) := by
@@ -136,10 +109,6 @@ theorem exists_pairwise_disjoint_open_nhds {X ι : Type*} [TopologicalSpace X] [
     · exact (iInter_subset _ j).trans ((iInter_subset _ (Ne.symm hij)).trans inter_subset_left)
     · exact (iInter_subset _ i).trans ((iInter_subset _ hij).trans inter_subset_right)
 
-/-! ## E1: separated end heights -/
-
-/-- A smooth function with positive derivative on `[0, a)` is nonnegative there if it vanishes
-at `0`. -/
 theorem nonneg_of_deriv_pos_Ico {σ : ℝ → ℝ} {a : ℝ} (hσ : ContDiff ℝ ∞ σ) (hσ0 : σ 0 = 0)
     (hσd : ∀ y ∈ Ico 0 a, 0 < deriv σ y) {y : ℝ} (hy : y ∈ Ico 0 a) : 0 ≤ σ y := by
   have hmono : StrictMonoOn σ (Icc 0 y) := by
@@ -150,7 +119,6 @@ theorem nonneg_of_deriv_pos_Ico {σ : ℝ → ℝ} {a : ℝ} (hσ : ContDiff ℝ
   rw [← hσ0]
   exact hmono.monotoneOn ⟨le_rfl, hy.1⟩ ⟨hy.1, le_rfl⟩ hy.1
 
-/-- The circle point of a unit vector of the plane. -/
 theorem exists_planeOfCircle_eq {v : EuclideanSpace ℝ (Fin 2)} (hv : ‖v‖ = 1) :
     ∃ θ : Circle, planeOfCircle θ = v := by
   refine ⟨unitOf (Complex.orthonormalBasisOneI.repr.symm v), ?_⟩
@@ -165,7 +133,6 @@ theorem exists_planeOfCircle_eq {v : EuclideanSpace ℝ (Fin 2)} (hv : ‖v‖ =
 theorem norm_planeOfCircle_eq_one (θ : Circle) : ‖planeOfCircle θ‖ = 1 := by
   rw [planeOfCircle, LinearIsometryEquiv.norm_map, Circle.norm_coe]
 
-/-- **E1.** The product heights of the two rims of one handle are separated. -/
 theorem BallHandleCycle.rimHeight_lt {W : CompactCarrier.{u}} (C : BallHandleCycle W)
     (k : Fin C.len) {a₀ a₁ : ℝ} (ha₀ : 3 / 4 < a₀) (ha₀' : a₀ ≤ 2) (ha₁ : 3 / 4 < a₁)
     (ha₁' : a₁ ≤ 2)
@@ -183,7 +150,6 @@ theorem BallHandleCycle.rimHeight_lt {W : CompactCarrier.{u}} (C : BallHandleCyc
       (t : ℝ) = endCoord true (σ₁ y) → C.rimChart k true (θ, (x, y)) = (C.handle k).map (w, t))
     {y₀ y₁ : ℝ} (hy₀ : y₀ ∈ Ico 0 a₀) (hy₁ : y₁ ∈ Ico 0 a₁) : σ₀ y₀ < 1 - σ₁ y₁ := by
   by_contra hcon
-  -- the intermediate value theorem along the segment `s ↦ (s y₀, s y₁)`
   let h : ℝ → ℝ := fun s => σ₀ (s * y₀) + σ₁ (s * y₁)
   have hh : ContinuousOn h (Icc 0 1) :=
     ((hσ₀.continuous.comp (continuous_id.mul continuous_const)).add
@@ -203,7 +169,6 @@ theorem BallHandleCycle.rimHeight_lt {W : CompactCarrier.{u}} (C : BallHandleCyc
   have huv : σ₀ u + σ₁ v = 1 := hs1
   have hu0 := nonneg_of_deriv_pos_Ico hσ₀ hσ₀0 hσ₀d hu
   have hv0 := nonneg_of_deriv_pos_Ico hσ₁ hσ₁0 hσ₁d hv
-  -- the common handle point
   let θ₀ : Circle := 1
   have hw₀ : ‖A₀ (planeOfCircle θ₀)‖ = 1 := by
     rw [LinearIsometryEquiv.norm_map, norm_planeOfCircle_eq_one]
@@ -229,4 +194,4 @@ theorem BallHandleCycle.rimHeight_lt {W : CompactCarrier.{u}} (C : BallHandleCyc
   rw [hz₁] at hT₁
   exact Set.disjoint_left.mp (C.rim_disjoint k false k true (by simp)) hT₀ hT₁
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

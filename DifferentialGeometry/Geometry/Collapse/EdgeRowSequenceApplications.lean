@@ -1,17 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.EdgeRowSequence
 
-/-!
-# Consumers of the LFR28 row in sequence form
-
-* `slabFibreHomeomorph`: the fibre `{f = 0, H ≤ c}` of an open `O ⊆ B` that contains every fibre
-  point of `B`, read as a subtype of `O` (the regular-sublevel carrier of Row-A), is homeomorphic to
-  the same fibre read as a subtype of the ambient space, cut by `B`.
-* `eventually_edgeSourceSlab_fibre_homeomorph_closedCell` (**concrete consumer**): along the
-  sequence of `eventually_edgeSourceSlab_disk_bundle`, eventually the ENTIRE source fibre
-  `{y ∈ B(p_i, 100Δ) : f_i y = 0, H_i y ≤ 4Δ}` is homeomorphic to the closed disk `ClosedCell 2`,
-  compact and connected (the topological `fibre_disk` clause of the intended edge disk packet).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -29,7 +17,7 @@ open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Geodesic
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Geometry.Operator
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
@@ -42,8 +30,6 @@ attribute [local instance] Handle.closedCellChartedSpaceSucc Handle.closedCellIs
 local instance nezero_finrank_euclidean_three_app_LFR28ROW2 : NeZero (Module.finrank ℝ E3) :=
   ⟨by rw [finrank_euclideanSpace_fin]; decide⟩
 
-/-- The fibre `{f = 0, H ≤ c}` of `O` (subtype of `O`) is the fibre of `B` (subtype of `X`) when
-`O ⊆ B` and every fibre point of `B` lies in `O`. -/
 def slabFibreHomeomorph {X : Type*} [TopologicalSpace X] (O : TopologicalSpace.Opens X)
     {B : Set X} {f H : X → ℝ} {c : ℝ} (hOB : (O : Set X) ⊆ B)
     (hBO : ∀ y ∈ B, f y = 0 → H y ≤ c → y ∈ O) :
@@ -55,8 +41,6 @@ def slabFibreHomeomorph {X : Type*} [TopologicalSpace X] (O : TopologicalSpace.O
   continuous_toFun := (continuous_subtype_val.comp continuous_subtype_val).subtype_mk _
   continuous_invFun := (continuous_subtype_val.subtype_mk _).subtype_mk _
 
-/-- **Concrete consumer.** Eventually the entire source fibre `{f_i = 0, H_i ≤ 4Δ}` of
-`B(p_i, 100Δ)` is homeomorphic to `ClosedCell 2`, compact and connected. -/
 theorem eventually_edgeSourceSlab_fibre_homeomorph_closedCell
     {N : Type} [MetricSpace N] [ChartedSpace E3 N] [IsManifold 𝓘(ℝ, E3) ∞ N] [ProperSpace N]
     [ConnectedSpace N]

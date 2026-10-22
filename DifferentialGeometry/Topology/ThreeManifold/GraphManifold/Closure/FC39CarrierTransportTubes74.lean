@@ -1,38 +1,22 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39CarrierTransportJunctions74
 
-/-!
-# Draft 74, D74-6: transport of the labelled corner tubes along ONE carrier diffeomorphism
-
-Lane C14-REG-CHAIN (by S-REG-CHAIN), G23 (tube package of `FC39RowsV2.transport74`). For the
-junctions `J.mapCarrier74 e hk` of the transported rows:
-
-* **`LabelledCornerTubes.mapCarrier74 e hk T`**: the same base neighbourhoods `V_e`, the same
-  charts `κ_e` of the circle base (the base is unchanged), the same descended equations `b_e`;
-  the tubes are the `e`-images (`CircleBundle.mapCarrier74_tube`), the equations
-  `κ_e¹ ∘ proj = T − 4Δ` and `κ_e² ∘ proj = h_{horizontal e}` hold on the WHOLE transported tube
-  (the projection and the height are read through `e⁻¹`, the defining function of the face is
-  `h ∘ e⁻¹`), the three labelled side equalities are the `e`-images of the original ones.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold TopologicalSpace
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 attribute [local instance] diskChartsBase_FC39P0
 
 variable {W₀ W₁ : CompactCarrier.{u}} {n : ℕ}
 
-/-- **The labelled corner tubes transported along `e`** (carriers of the same kind; D74-6,
-tube package). -/
 def LabelledCornerTubes.mapCarrier74 (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.model⟯ W₁.Carrier)
     (hk : W₀.kind = W₁.kind) {E : BoundaryTori W₀ n} {Z : ZeroDomains W₀} {C : CuspCores W₀ E}
     {S : SlimPiecesV2 W₀ Z C} {P : EdgeBundle W₀} {R : CircleBundle W₀}
@@ -78,4 +62,4 @@ def LabelledCornerTubes.mapCarrier74 (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁
     rw [CircleBundle.mapCarrier74_region, mem_image_iff_symm_R74]
     exact Iff.rfl
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

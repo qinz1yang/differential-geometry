@@ -2,45 +2,20 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.External.P5Lin
 
 set_option autoImplicit false
 
-/-!
-# P5L 供给的 nominal 追踪版（S-CH11-NOMID G1b，后缀 `_P6NI`）
-
-`exists_rewindowed_linked_record_C12X` / `lateLinkedRecordsSupply_of_astra_C12X` / `…_of_outer_C12X`
-（ch12 External，已跟踪）的结论是 `∃ R'` / `LateLinkedRecordsSupply_C11E F q`，late record 与底 record 的
-关系不可见。lead R-C11-8 裁定：两套 records 的 `CutoffParameters` 不同（`q.withModelWindow D m ζ` vs `q`）
-时必须**证** reparameterization 保留实际 neck / window，不能仅凭"同一 event"。
-证明里
-`R' = { R with static := …, recenter_… := …, order_lower := … }` 不动 tube 数据，且
-`restrictCanonicalWindow` 保留 `neck / inclusion / cap`（只缩 window）。所以追踪版重证，结论多一个
-**reparameterization 合取**（inline，不是具名 Prop）：
-`R'.nominalRadius = R.nominalRadius ∧ R'.delta = R.delta ∧ R'.order = R.order ∧
-(∀ α, HEq (R'.neck α) (R.neck α)) ∧ (∀ b, scale 同) ∧ cap 嵌入同`：
-* `exists_rewindowed_linked_record_nominal_P6NI`：单 event（`hraw` 比原版多 `raw.neck.scale`、cap 嵌入
-  两项，outer 的 `hblockOuter` 已含）；
-* `lateLinkedRecordsSupplyNom_of_astra_P6NI` / `…_of_outer_P6NI`：`hP5L` 的 `∃ records'` 多合取
-  `∀ i hi, reparam (records' i hi) (records n i)`（`records` = 底 records 族，参数 `q`）；
-  即 `exists_lateKdata_of_P5L_antitone_nominal_P6NI` 的 `hP5L` binder（`K n := F.tower.history n`）。
-私有引理 `p5l_recenter_transport` / `p5l_order_transport`（原文件 private）原样重证为 `_P6NI` 私有副本。
-由 build-logs/scratch/S-CH11-NOMID/mk_c.py 从 ch12 External 两个文件逐段取证明体生成。
--/
-
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Neck
 open Set
 open scoped Manifold ContDiff
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
 private local instance : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
 
-/-- 分量级搬运：tube 数据 `(δ, o, N)` 与 static neck `SN` 从 transition `X`（terminal `U, h`）
-搬到 `X'`（`U', h'`）：static scale，以及 recenter 的 mark / delta / scale comparison / chart /
-in-buffer。 -/
 private theorem p5l_recenter_transport_P6NI
     {P P' Q Q' D₀ N₀ D₁ N₁ : OrientedThreeStage.{u}}
     (hP : P = P') (hQ : Q = Q') (hD : D₀ = D₁) (hN : N₀ = N₁)
@@ -89,7 +64,6 @@ private theorem p5l_recenter_transport_P6NI
   cases hSN
   exact ⟨rfl, id, id, id, id, id⟩
 
-/-- 分量级搬运：tube order 的下界。 -/
 private theorem p5l_order_transport_P6NI
     {P P' Q Q' D₀ N₀ D₁ N₁ : OrientedThreeStage.{u}}
     (hP : P = P') (hQ : Q = Q') (hD : D₀ = D₁) (hN : N₀ = N₁)
@@ -101,16 +75,11 @@ private theorem p5l_order_transport_P6NI
   cases ho
   exact hc
 
-/-- **单 event 核心**：tower event `j` 上的 record `R` + native fine record `FR`（平移后与 `j`
-同 presentation，tube 数据 `HEq`）+ tower 上与 `FR.static` 同几何的 raw caps + `FR` 的 linked
-windows ⇒ 同一 tower event 上参数 `q.withModelWindow D m ζ` 的 record，每个 static linked，且是 `R` 的
-**reparameterization**（`_P6NI`：`nominalRadius / delta / order / neck` 全同，static neck 的 scale 与
-cap 嵌入同 `R.static`——`{ R with … }` 不动 tube 数据，`restrictCanonicalWindow` 只缩 window）。 -/
 theorem exists_rewindowed_linked_record_nominal_P6NI {H K : RetainedCoreHistory.{u}}
     {j : Fin H.eventCount} {i : Fin K.eventCount} {c : ℝ} {q fp : CutoffParameters}
     (R : GeometricCutoffRecord H.toHistory j q) (FR : GeometricCutoffRecord K.toHistory i fp)
     (hsame : MetricCutCapEvent.SamePresentation
-      (GC.GeneralFlow.translate_retained_event (K.coreEvent i) c).toMetricCutCapEvent
+      (DifferentialGeometry.RicciFlow.Surgery.translate_retained_event (K.coreEvent i) c).toMetricCutCapEvent
       (H.toHistory.event j))
     (hδ : HEq R.delta FR.delta) (ho : HEq R.order FR.order) (hN : HEq R.neck FR.neck)
     (hfixed : fp.fixed = q.fixed) (hrc : fp.recenterConstant = q.recenterConstant)
@@ -172,16 +141,12 @@ theorem exists_rewindowed_linked_record_nominal_P6NI {H K : RetainedCoreHistory.
     (linkedCanonicalWindow_of_terminal_heq_C12X hP hU hh hfixed (FR.static (bf b')) (raw b')
       (hcan b') (hrd b') (ht b').1 (hrw b') (hlink (bf b')))
 
-/-- **S14 P5Linked 供给**：astra 链 + retention + outer 子句的子合取 + 共尾 fine 窗口 + 晚期 fine
-linked windows ⇒ `LateLinkedRecordsSupply_C11E F q` 的 reparameterization 追踪版（`_P6NI`：每个 late
-record 是底 record `records n i` 的 reparameterization——tube 数据、static neck scale、cap 嵌入同）。
-`hblock` 的 raw 子句比原版多 `raw.neck.scale = …`、cap 嵌入两项（outer 的 `hblockOuter` 已含）。 -/
 theorem lateLinkedRecordsSupplyNom_of_astra_P6NI {pBase : CutoffParameters}
-    {C : GC.GeneralFlow.ClosedBirthConstants} {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (S : GC.GeneralFlow.PreparedSpatialChain pBase C P g) {εcut Dcut : ℕ → ℝ} {mcut : ℕ → ℕ}
-    (W : ∀ n, GC.GeneralFlow.PreparedSpatialStepRetention (S.state n) (S.state (n + 1))
+    {C : DifferentialGeometry.RicciFlow.Surgery.ClosedBirthConstants} {P : OrientedThreeStage.{u}} {g : P.Metric}
+    (S : DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialChain pBase C P g) {εcut Dcut : ℕ → ℝ} {mcut : ℕ → ℕ}
+    (W : ∀ n, DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialStepRetention (S.state n) (S.state (n + 1))
       (S.accuracy n) (1 / ((n : ℝ) + 2)) (εcut n) (Dcut n) (mcut n))
-    (F : GC.Interface.RawSurgery P g) (q : CutoffParameters)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters)
     (records : ∀ n, ∀ i : Fin (F.tower.history n).eventCount,
       GeometricCutoffRecord (F.tower.history n).toHistory i q)
     (hfixed : q.fixed = pBase.fixed) (hrc : q.recenterConstant = pBase.recenterConstant)
@@ -199,7 +164,7 @@ theorem lateLinkedRecordsSupplyNom_of_astra_P6NI {pBase : CutoffParameters}
           (S.state (m + 1)).native.time i.succ + (S.state (m + 1)).shift ∧
         (F.tower.history n).time j.succ ≤ (3 : ℝ) ^ m ∧
         MetricCutCapEvent.SamePresentation
-          (GC.GeneralFlow.translate_retained_event ((S.state (m + 1)).native.coreEvent i)
+          (DifferentialGeometry.RicciFlow.Surgery.translate_retained_event ((S.state (m + 1)).native.coreEvent i)
             (S.state (m + 1)).shift).toMetricCutCapEvent
           ((F.tower.history n).toHistory.event j) ∧
         ∀ b' : ((F.tower.history n).toHistory.event j).RetainedBoundaryIndex,
@@ -290,19 +255,15 @@ theorem lateLinkedRecordsSupplyNom_of_astra_P6NI {pBase : CutoffParameters}
 
 section Outer
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Neck GC.GeneralFlow
-open scoped Manifold ContDiff
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Neck DifferentialGeometry.RicciFlow.Surgery
+open scoped _root_.Manifold ContDiff
 
-/-- **adapter（reparameterization 追踪版，`_P6NI`）**：同 `lateLinkedRecordsSupplyNom_of_astra_P6NI`，
-`hmi / hblock` 换成 outer tuple
-（`SH/PreparedSpatialPhysicalVolumeEvent:65` 的结论）里 m-i 子句（l.375–397）与 block 子句
-（l.410–470）的全文（只重排换行）；outer 的消费者直接喂两个合取项。 -/
 theorem lateLinkedRecordsSupplyNom_of_outer_P6NI {pBase : CutoffParameters}
     {C : ClosedBirthConstants} {P : OrientedThreeStage.{u}} {g : P.Metric}
     (S : PreparedSpatialChain pBase C P g) {εcut Dcut : ℕ → ℝ} {mcut : ℕ → ℕ}
     (W : ∀ n, PreparedSpatialStepRetention (S.state n) (S.state (n + 1))
       (S.accuracy n) (1 / ((n : ℝ) + 2)) (εcut n) (Dcut n) (mcut n))
-    (F : GC.Interface.RawSurgery P g) (q : CutoffParameters)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters)
     (records : ∀ n, ∀ i : Fin (F.tower.history n).eventCount,
       GeometricCutoffRecord (F.tower.history n).toHistory i q)
     (hfixed : q.fixed = pBase.fixed) (hrc : q.recenterConstant = pBase.recenterConstant)
@@ -441,4 +402,4 @@ theorem lateLinkedRecordsSupplyNom_of_outer_P6NI {pBase : CutoffParameters}
 
 end Outer
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

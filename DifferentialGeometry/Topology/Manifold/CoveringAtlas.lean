@@ -2,8 +2,6 @@ import Mathlib.Geometry.Manifold.ContMDiff.Atlas
 import Mathlib.Topology.Covering.Basic
 import Mathlib.Geometry.Manifold.LocalDiffeomorph
 
-
-
 noncomputable section
 open Set Function Manifold
 open scoped Manifold ContDiff
@@ -13,25 +11,20 @@ variable {E H M C : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace H M]
   [TopologicalSpace C] {p : C → M} (hp : IsLocalHomeomorph p)
 
-
 def coveringChart (x : C) : OpenPartialHomeomorph C H :=
   (hp.localInverseAt x).symm.trans (chartAt H (p x))
-
 
 theorem coveringChart_apply (x y : C) : coveringChart (H := H) hp x y = chartAt H (p x) (p y) := by
   simp [coveringChart, OpenPartialHomeomorph.trans_apply]
 
-
 theorem mem_coveringChart_source (x : C) : x ∈ (coveringChart (H := H) hp x).source := by
   simp [coveringChart]
-
 
 theorem coveringChart_symm_projects (x : C) {y : H} (hy : y ∈ (coveringChart (H := H) hp x).target) :
     p ((coveringChart (H := H) hp x).symm y) = (chartAt H (p x)).symm y := by
   change p (hp.localInverseAt x ((chartAt H (p x)).symm y)) = _
   apply hp.apply_localInverseAt_of_mem
   exact hy.2
-
 
 theorem coveringChart_transition_source (a b : C) :
     ((coveringChart (H := H) hp a).symm.trans (coveringChart (H := H) hp b)).source ⊆
@@ -46,7 +39,6 @@ theorem coveringChart_transition_source (a b : C) :
   rw [← coveringChart_symm_projects (H := H) hp a ha]
   exact hb
 
-
 theorem coveringChart_transition_eqOn (a b : C) :
     EqOn ((chartAt H (p a)).symm.trans (chartAt H (p b)))
       ((coveringChart (H := H) hp a).symm.trans (coveringChart (H := H) hp b))
@@ -56,7 +48,6 @@ theorem coveringChart_transition_eqOn (a b : C) :
     coveringChart (H := H) hp b ((coveringChart (H := H) hp a).symm y)
   rw [coveringChart_apply, coveringChart_symm_projects (H := H) hp a hy.1]
 
-
 @[instance_reducible]
 def coveringChartedSpace : ChartedSpace H C where
   atlas := range (coveringChart (H := H) hp)
@@ -65,7 +56,6 @@ def coveringChartedSpace : ChartedSpace H C where
   chart_mem_atlas x := mem_range_self x
 
 variable (I : ModelWithCorners ℝ E H) [IsManifold I ∞ M]
-
 
 theorem covering_isManifold :
     @IsManifold ℝ _ E _ _ H _ I ∞ C _ (coveringChartedSpace (H := H) hp) := by
@@ -81,7 +71,6 @@ theorem covering_isManifold :
   rwa [OpenPartialHomeomorph.restr_eq_of_source_subset
     (((coveringChart (H := H) hp a).symm.trans (coveringChart (H := H) hp b)).open_source.interior_eq ▸
       (Subset.refl _))] at h
-
 
 theorem covering_projection_contMDiff :
     letI := coveringChartedSpace (H := H) hp
@@ -104,7 +93,6 @@ theorem covering_projection_contMDiff :
     simpa only [OpenPartialHomeomorph.symm_symm, IsLocalHomeomorph.localInverseAt_symm,
       Set.mem_preimage] using hw.2)).symm
 
-
 theorem covering_lift_contMDiffAt {A : Type*} [TopologicalSpace A] [ChartedSpace H A]
     {f : A → C} {x : A} (hf : ContinuousAt f x)
     (hpf : ContMDiffAt I I ∞ (p ∘ f) x) :
@@ -126,7 +114,6 @@ theorem covering_lift_contMDiffAt {A : Type*} [TopologicalSpace A] [ChartedSpace
   rw [← coveringChart_apply (H := H) hp (f x) (f y)]
   exact ((coveringChart hp (f x)).left_inv hy).symm
 
-
 theorem covering_sheetInverse_contMDiff (e : OpenPartialHomeomorph C M)
     (he : EqOn p e e.source) :
     letI := coveringChartedSpace (H := H) hp
@@ -140,7 +127,6 @@ theorem covering_sheetInverse_contMDiff (e : OpenPartialHomeomorph C M)
   change p (e.symm z) = z
   rw [he (e.map_target hz), e.right_inv hz]
 
-
 theorem covering_section_contMDiff (s : C(M, C)) (hs : Function.RightInverse s p) :
     letI := coveringChartedSpace (H := H) hp
     ContMDiff I I ∞ s := by
@@ -148,7 +134,6 @@ theorem covering_section_contMDiff (s : C(M, C)) (hs : Function.RightInverse s p
   intro x
   apply covering_lift_contMDiffAt hp I s.continuous.continuousAt
   exact contMDiffAt_id.congr_of_eventuallyEq (Filter.Eventually.of_forall hs)
-
 
 theorem covering_section_locally_inverse (s : C(M, C)) (hs : Function.RightInverse s p) (x : M) :
     ∃ U : Set M, IsOpen U ∧ x ∈ U ∧ U ⊆ (hp.localInverseAt (s x)).source ∧

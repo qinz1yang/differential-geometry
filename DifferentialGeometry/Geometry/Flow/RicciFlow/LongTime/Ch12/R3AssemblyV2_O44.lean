@@ -2,25 +2,17 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HstepV2_O44
 
 set_option autoImplicit false
 
-/-! # CH12-O44 G3: R3 assembly v2 ([FROZEN] CH12-O44).
-
-* `exists_disjoint_family_of_steps_O44`: text of `exists_disjoint_family_of_steps_O41` with the hstep
-  binder at [FROZEN v2] (INV2 with β) and `Single` carrying INV2 instead of INV1.
-* `hfam_O44`: text of `hfam_O41` with the `hstep` binder replaced by HLOW;
-  `hstep := hstep_O44 F K hHG03 HLOW`. -/
-
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology Set MeasureTheory
-open Manifold GC.LongTime DifferentialGeometry.CheegerGromovCompactness Function
+open DifferentialGeometry.RicciFlow.Surgery.Topology Set MeasureTheory
+open Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.CheegerGromovCompactness Function
 open scoped Manifold ContDiff ENNReal
 universe u
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-/-- G3: R3 from hone-fin' (v3, a := 1), HDd for old families, hstep v2 (INV2) and hvolw. -/
 theorem exists_disjoint_family_of_steps_O44 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (K : ℕ)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ)
     {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
     (hneg : EventuallyNegativeScalar_S13 F)
@@ -500,9 +492,8 @@ theorem exists_disjoint_family_of_steps_O44 {P : OrientedThreeStage.{u}} {g : P.
     h9.2.2.2.2.2.1, h9.2.2.2.2.2.2.1, h9.2.2.2.2.2.2.2.1, h9.2.2.2.2.2.2.2.2,
     disj n fam hg, hDn⟩
 
-/-- `hfam_O44`: `hfam_O41` with `hstep` discharged by `hstep_O44` (inputs hHG03, HLOW). -/
 theorem hfam_O44 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (K : ℕ)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ)
     {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
     (hHG03 : ∀ H : FiniteVolumeHyperbolicModel.{u}, Nonempty (HyperbolicTruncation H))
@@ -769,4 +760,4 @@ theorem hfam_O44 {P : OrientedThreeStage.{u}} {g : P.Metric}
   hfam_O33 F K hHG03 (fun hneg => exists_disjoint_family_of_steps_O44 F K Hp hdec hneg hHG03 hone hDold
     (hextract hneg) (hstep_O44 F K hHG03 HLOW) hvolw) (cover_event_O33 F K)
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

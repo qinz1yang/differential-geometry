@@ -2,8 +2,7 @@ import DifferentialGeometry.Geometry.Metric.Approximation.SmallErrorKleinerLott
 
 set_option autoImplicit false
 
-
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 variable {Aᵢ A Bᵢ B E : Type*} [MetricSpace Aᵢ] [MetricSpace A]
 variable [MetricSpace Bᵢ] [MetricSpace B] [MetricSpace E]
@@ -70,4 +69,4 @@ theorem exists_factor_transfer_kleinerLott_approximation {τ : ℝ}
   intro x
   simpa only [F.toKleinerLottOfSmallError_apply hτ hτone hR herror x.val x.property] using hF x
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

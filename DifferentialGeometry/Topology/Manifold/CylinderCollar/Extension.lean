@@ -77,7 +77,6 @@ theorem exists_supported_diffeomorph_eq_on_compact_cylinder_collar_of_germ
     rw [(hHfix 0 q hnAK).1, hGfixi hnK₀, id_eq, hCfixi hnK]
     rfl
 
-
 theorem exists_supported_diffeomorph_eq_on_compact_cylinder_collar
     (A : PartialDiffeomorph SphereCylinderModel SphereCylinderModel SphereCylinder SphereCylinder ∞)
     {r R l u : ℝ} (hr : 0 < r) (hrR : r < R) (hlR : l < -R) (hRu : R < u)

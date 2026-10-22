@@ -2,26 +2,9 @@ import DifferentialGeometry.Geometry.Comparison.Volume.BishopGromovBoundaryBuffe
 import DifferentialGeometry.Geometry.Comparison.Volume.FirstCrossingScale
 import DifferentialGeometry.Geometry.Collapse.BoundaryScale.FirstScaleGeneral
 
-/-!
-# First volume scales at interior centres of a compact carrier (BSA03, interior centres)
-
-On a compact carrier `W` (possibly with boundary) and a centre `p` with `0 < d(p, ∂W)`, the first
-volume scale `r_p(w)` is positive and attained exactly, for every `0 < w < ω₃ = 4π/3`
-(`firstVolumeScale_spec_of_distanceToBoundary_pos`); this is BSA03.a (blueprint 207B, B:7764) at
-interior centres, listed as provable but not done by lane W4-BSA. Boundary centres need the
-half-ball asymptotics F-c.
-
-Route (lane B2's complete extension, `BishopGromovBoundaryBuffer.lean`): on the open ball
-`U = B(p, ρ)`, `ρ ≤ d(p, ∂W)`, with the interior atlas, a complete metric `g'` agrees with `g` near
-`B̄(p, ρ/2)`; the inverse inclusion is isometric there and carries the small balls and their
-volumes (`ballVolume_eq_of_isometricOn`); on the complete boundaryless `(U, g')` the sharp
-small-ball estimate `exists_ballVolume_euclidean_ratio` applies. The generic transfer is
-`exists_ballVolume_gt_cube_of_isometricOn`.
--/
-
 set_option autoImplicit false
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Geometry.Curvature GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open Bundle Manifold MeasureTheory Set
@@ -43,9 +26,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace G M] [IsManifold J ∞ M] [T2Space M]
   [SigmaCompactSpace M] [ConnectedSpace M]
 
-/-- Small balls are above every subcritical cubic barrier, transported along a partial
-diffeomorphism `Φ : N ⇀ M`, isometric on its source, from a compact manifold `N` (any model)
-into a complete connected three-dimensional manifold with boundaryless model. -/
 theorem exists_ballVolume_gt_cube_of_isometricOn
     (h : SmoothRiemannianMetric I N) (g : SmoothRiemannianMetric J M)
     (hg : RiemannianMetricComplete (I := J) g) (hdim : Module.finrank ℝ F = 3)
@@ -109,8 +89,6 @@ section Carrier
 
 variable (W : CompactCarrier.{u}) (g : SmoothRiemannianMetric W.model W.Carrier)
 
-/-- At a centre with positive distance to the boundary, small balls of a compact carrier are above
-every subcritical cubic barrier `w r³`, `0 < w < 4π/3`. -/
 theorem exists_ballVolume_gt_cube_of_distanceToBoundary_pos (p : W.Carrier)
     (hd : 0 < distanceToBoundary W g p) {w : ℝ} (hw : 0 < w) (hwc : w < 4 * Real.pi / 3) :
     ∃ a > 0, ∀ r, 0 < r → r ≤ a → w * r ^ 3 < (ballVolume g p r).toReal := by
@@ -122,7 +100,6 @@ theorem exists_ballVolume_gt_cube_of_distanceToBoundary_pos (p : W.Carrier)
   have hRρ : R < ρ := half_lt_self hρ
   have hRρ' : ENNReal.ofReal R < ENNReal.ofReal ρ :=
     (ENNReal.ofReal_lt_ofReal_iff hρ).mpr hRρ
-  -- the open set `U = B(p, ρ)` in the interior
   let U : TopologicalSpace.Opens W.Carrier :=
     ⟨riemannianBallOf g p ρ, isOpen_lt (continuous_riemannianEDist g p) continuous_const⟩
   have hUint : (U : Set W.Carrier) ⊆ W.model.interior W.Carrier :=
@@ -171,9 +148,6 @@ theorem exists_ballVolume_gt_cube_of_distanceToBoundary_pos (p : W.Carrier)
   exact exists_ballVolume_gt_cube_of_isometricOn g g' hg' finrank_euclideanSpace_fin Ψ.symm
     hmetric p hR hball hw hwc
 
-/-- BSA03.a at interior centres: on a compact carrier, at a centre with `0 < d(p, ∂W)`, the first
-volume scale `r_p(w)` is positive for `0 < w < 4π/3`, attained exactly, and strictly below the
-volume at every smaller radius. -/
 theorem firstVolumeScale_spec_of_distanceToBoundary_pos (p : W.Carrier)
     (hd : 0 < distanceToBoundary W g p) {w : ℝ} (hw : 0 < w) (hwc : w < 4 * Real.pi / 3) :
     0 < firstVolumeScale g p w ∧
@@ -186,8 +160,6 @@ theorem firstVolumeScale_spec_of_distanceToBoundary_pos (p : W.Carrier)
     ⟨(Integral.Measure.riemannianVolumeMeasure (I := W.model) (M := W.Carrier) g univ).toReal,
       fun r _ => ballVolume_toReal_le_total g p r⟩
 
-/-- BSA03.a positivity at interior centres, in the units of the static hypotheses
-(`w < euclideanThreeUnitBallVolume`). -/
 theorem firstVolumeScale_pos_of_distanceToBoundary_pos (p : W.Carrier)
     (hd : 0 < distanceToBoundary W g p) {w : ℝ} (hw : 0 < w)
     (hwc : w < euclideanThreeUnitBallVolume) : 0 < firstVolumeScale g p w :=

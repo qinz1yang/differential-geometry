@@ -1,7 +1,5 @@
 import DifferentialGeometry.Topology.Homotopy.Adjunction
 
-
-
 noncomputable section
 
 open Set Function ContinuousMap
@@ -10,8 +8,6 @@ open scoped Topology
 namespace DifferentialGeometry.Topology
 
 variable {N X : Type*} [TopologicalSpace X] [DecidableEq N]
-
-
 
 def genLoopFundamentalGroupMulEquiv (x : X) :
     FundamentalGroup (GenLoop N X x) GenLoop.const ≃* HomotopyGroup (Fin 1 ⊕ N) X x :=

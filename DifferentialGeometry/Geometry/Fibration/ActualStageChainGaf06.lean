@@ -3,34 +3,13 @@ import DifferentialGeometry.Geometry.Fibration.ActualSegmentLocalization
 import DifferentialGeometry.Geometry.Fibration.ActualFullMarkerContributors
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14ZeroTypes
 
-/-!
-# GAF06 on the chain object: whole-preimage localization along `[𝓔⁰, C.E]`
-
-Blueprint `master207B.tex`, GAF06 (`lem:fibration-whole-ratio-preimage-localization`,
-B:6008–6047); external draft 59 §5 ("GAF06 reads `C.E`, the global segment, segment (AM0), the
-strict final error and the original block formula; this route does not need BASES"). Everything is
-about ONE chain `C : Gaf02Chain P …`: `H_τ = (1 − τ)𝓔⁰ + τ C.E`, its (AM0) is `C.segment_am0`, its
-error is `C.stage_error_lt` (`|C.E − 𝓔⁰| < c₃ρ`), with GAF01's (JA) clause `c₃ = c 2 < 1/1000` on
-the chain's own parameter (blueprint: `δ = (5/4)c₃ < 1/800`).
-
-* `Gaf02Chain.segment_am0_param_G47`: (AM0) at `H_τ p`, `τ ∈ [0, 1]`.
-* `Gaf02Chain.gaf06_G47`: for EVERY retained index `i` (circle, slim, edge), every `ℓ ≥ 1`, every
-  `p` and `τ`: (RP) `v_i(H_τ p) > .9R_i`, `|u_i(H_τ p)| ≤ 4ℓ v_i(H_τ p)` ⇒ the original cutoff is
-  positive, `p` lies in the chart domain (the coordinate is defined) and `|η_i(p)| < 4.01ℓ`.
-* `Gaf02Chain.gaf06_circle_G47` (`ℓ = 1`), `Gaf02Chain.gaf06_slim_G47` (`ℓ = 10⁵Δ`): the original
-  cutoff is ONE. `Gaf02Chain.gaf06_edge_G47` (`ℓ = Δ`): positive cutoff and the TANGENTIAL bound
-  `|η_i| < 4.01Δ` only (no height claim, blueprint B:6022–6023).
-* Consumer `gaf06_final_family_G47`: the three chart cases for a chain on the final family
-  `LocalChartPacketsC14Z` (projection `toLocalChartPackets`), at the end point `τ = 1` (`H₁ = C.E`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -56,13 +35,11 @@ variable {P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' 
     T V}
   {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-/-- The packet range `Λ · 10⁶Δ ≤ 1/4` read off the chain's packet hypotheses. -/
 theorem small_range_G47 (C : Gaf02Chain P Kj Ξ Γ S eg c cw) : Λ * (1000000 * Δ) ≤ 1 / 4 := by
   obtain ⟨-, -, -, -, hLΛ, -⟩ := C.std
   have h' : Λ * (1000000 * Δ) = 1000000 * Δ * Λ := by ring
   linarith
 
-/-- **(AM0) at the points `H_τ p = (1 − τ)𝓔⁰ p + τ C.E p`** of the chain's global segment. -/
 theorem segment_am0_param_G47 (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
     (i : CGPMarkerIndex P.toLocalChartFamily) :
     ∀ p, ∀ t ∈ Icc (0 : ℝ) 1, cgpMarkerCutoff P.toLocalChartFamily i p = 0 →
@@ -73,10 +50,6 @@ theorem segment_am0_param_G47 (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
   intro p t ht hp
   exact C.segment_am0 i p hp _ ⟨1 - t, t, by linarith [ht.2], ht.1, by ring, rfl⟩
 
-/-- **GAF06 on the chain object** (B:6008): with GAF01's `c₃ = c 2 < 1/1000`, for EVERY retained
-index `i`, every `ℓ ≥ 1`, every `p` and every `τ ∈ [0, 1]`, (RP) at `H_τ p = (1 − τ)𝓔⁰ p + τ C.E p`
-(`v_i > .9R_i`, `|u_i| ≤ 4ℓ v_i`) forces a positive original cutoff, `p` in the chart domain (the
-original coordinate is defined) and `|η_i(p)| < 4.01ℓ`. -/
 theorem gaf06_G47 (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 1000) {ℓ : ℝ} (hℓ : 1 ≤ ℓ)
     (i : CGPMarkerIndex P.toLocalChartFamily) :
     ∀ p, ∀ t ∈ Icc (0 : ℝ) 1,
@@ -103,8 +76,6 @@ theorem gaf06_G47 (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 1000) {�
     hratio
   exact ⟨hpos, cgpMarkerCutoff_ne_zero P.toLocalChartFamily hΔ0 i p hpos.ne', hη⟩
 
-/-- **GAF06, circle charts, on the chain** (`ℓ = 1`): (RP) at `H_τ p` puts `p` in
-`B(c_j, 200ρ(c_j))` with `‖η_j(p)‖ < 4.01`, and the original circle cutoff is ONE. -/
 theorem gaf06_circle_G47 (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 1000)
     (j : P.circle.finite_centres.toFinset) :
     ∀ p, ∀ t ∈ Icc (0 : ℝ) 1,
@@ -127,8 +98,6 @@ theorem gaf06_circle_G47 (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 1
   exact ⟨hp, hη', circle_cutoff_eq_one_of_coord_le_GAF P.toLocalChartFamilyQ P.zero j hp
     (by linarith)⟩
 
-/-- **GAF06, slim charts, on the chain** (`ℓ = 10⁵Δ`): (RP) at `H_τ p` puts `p` in
-`B(c_j, 10⁶Δρ(c_j))` with `|η_j(p)| < 4.01·10⁵Δ`, and the original slim cutoff is ONE. -/
 theorem gaf06_slim_G47 (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 1000)
     (j : P.slim.finite_centres.toFinset) :
     ∀ p, ∀ t ∈ Icc (0 : ℝ) 1,
@@ -157,9 +126,6 @@ theorem gaf06_slim_G47 (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 100
     norm_num
   · nlinarith
 
-/-- **GAF06, edge charts, on the chain** (`ℓ = Δ`): (RP) at `H_τ p` gives a positive original edge
-cutoff, `p ∈ B(c_j, 100Δρ(c_j))` and the TANGENTIAL bound `|η_j(p)| < 4.01Δ`; no height bound is
-claimed (blueprint B:6022–6023). -/
 theorem gaf06_edge_G47 (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 1000)
     (j : P.edge.finite_centres.toFinset) :
     ∀ p, ∀ t ∈ Icc (0 : ℝ) 1,
@@ -183,10 +149,6 @@ theorem gaf06_edge_G47 (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 100
 
 end Gaf02Chain
 
-/-- **Consumer: GAF06 for a chain on the final family** `LocalChartPacketsC14Z` (through its
-projection `toLocalChartPackets`), at the end point `τ = 1` of the segment (`H₁ = C.E`): (RP) at
-`C.E p` for a circle / slim index makes the original cutoff one, for an edge index gives the
-tangential bound. -/
 theorem gaf06_final_family_G47 {vs ζ Λz : ℝ} {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3}
     {P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}

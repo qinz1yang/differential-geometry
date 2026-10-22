@@ -3,8 +3,6 @@ import DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
 import DifferentialGeometry.Geometry.Metric.LocalChartDistance
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.ContDiff
 
-
-
 noncomputable section
 
 open Bundle Manifold DifferentialGeometry Filter Set MeasureTheory
@@ -96,7 +94,6 @@ private theorem edist_comp_le_metric_path_length_of_contMDiffOn
     (fun t ht => hbound (γ t) (hγU ⟨ht.1.le, ht.2.le⟩))
   rw [restrict_Ioo_eq_restrict_Icc, ENNReal.ofReal_coe_nnreal] at h
   exact h
-
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in

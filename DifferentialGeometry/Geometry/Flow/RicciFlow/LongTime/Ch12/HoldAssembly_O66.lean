@@ -2,29 +2,22 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HoldRig_O66
 
 set_option autoImplicit false
 
-/-! # CH12-O66 G3: `hold_O66` and the hEndSfam v3 producer
-
-`hold_O66`: the `hold` binder of `hanchor_O60` (`[FROZEN] CH12-O60` text verbatim) from the OLD-GOOD
-premise of `[FROZEN v3] CH12-O66 hEndSfam` + `holdRig_O66`.  `hEndSfam_v3_O66`: the v3 family
-(`fun old Hold sold mold Rold H S Φ C hcan hgo hW hESC hMIN => hEnd_O54 … (hanchor_O60 … (hold_O66 …)
-(hNewLimF …))`); residual binders hHG03/hHG06/hHPS01 (top level), hPRrev, hthickWF, hNewLimF (O68). -/
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology Set
-open Manifold GC.LongTime DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.RicciFlow.Surgery.Topology Set
+open Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.CheegerGromovCompactness
 open TopologicalSpace Filter
 open scoped Manifold ContDiff ENNReal Topology
 
 universe u
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-/-- G3: `hold` of `hanchor_O60` (FrozenO60 text verbatim). -/
 theorem hold_O66 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u})
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u})
     (old : ℕ) (Hold : Fin old → FiniteVolumeHyperbolicModel.{u}) (sold : Fin old → ℝ)
     (mold : ∀ i (t : ℝ), sold i ≤ t → (Hold i).Carrier → (postStage F.observation t).Carrier)
     (hHG06 : ∀ (H : FiniteVolumeHyperbolicModel.{u}) (o : H.Carrier) (η : ℝ), 0 < η →
@@ -89,12 +82,8 @@ theorem hold_O66 {P : OrientedThreeStage.{u}} {g : P.Metric}
   exact ⟨α, hαpos, hα0, hgood,
     holdRig_O66 F H old Hold sold mold hHG06 hPRrev α hαpos hα0 hgood⟩
 
-/-- G3: `[FROZEN v3] CH12-O66 hEndSfam` producer: v3 = v2 (HoneFin_S72 l.76-142) with the OLD-GOOD
-premise inserted after `hcan`.  Residual binders: hHG03/hHG06/hHPS01 (top level), `hPRrev`
-(new, this freeze), `hthickWF` (hEnd_O54's hthickW, ∀ H), `hNewLimF` (`[FROZEN] CH12-O60` hNewLim, ∀
-old data and H; producer O68). -/
 theorem hEndSfam_v3_O66 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (wstar a : ℝ)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (wstar a : ℝ)
     (hHG03 : ∀ H : FiniteVolumeHyperbolicModel.{u}, Nonempty (HyperbolicTruncation H))
     (hHG06 : ∀ (H : FiniteVolumeHyperbolicModel.{u}) (o : H.Carrier) (η : ℝ), 0 < η →
       ∃ ξ : ℝ, 0 < ξ ∧ ∃ n : ℕ, ξ = 1 / ((n : ℝ) + 1) ∧ η⁻¹ < ξ⁻¹ ∧
@@ -274,4 +263,4 @@ theorem hEndSfam_v3_O66 {P : OrientedThreeStage.{u}} {g : P.Metric}
     (hanchor_O60 F H wstar old Hold sold mold hHG03 hHG06 hMIN
       (hold_O66 F H old Hold sold mold hHG06 hPRrev hgo) (hNewLimF old Hold sold mold H))
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

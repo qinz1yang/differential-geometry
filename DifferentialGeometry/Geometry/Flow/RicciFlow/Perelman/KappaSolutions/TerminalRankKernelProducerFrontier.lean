@@ -1,12 +1,11 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.TerminalRankKernelFrontier
 import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorRankRigidity
 
-
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Curvature.DimensionThree
@@ -31,19 +30,15 @@ local instance terminalProducerC1 : IsManifold I 1 F.M :=
 local instance terminalProducerT2 : T2Space F.M := F.t2
 local instance terminalProducerSigma : SigmaCompactSpace F.M := F.sigmaCompact
 
-
 local instance terminalProducerInhabited : Inhabited F.M := ⟨F.basepoint⟩
-
 
 local instance terminalProducerLocallyPathConnected : LocallyPathConnectedSpace F.M := by
   let _ : LocallyPathConnectedSpace H :=
     I.toHomeomorph.isOpenEmbedding.locallyPathConnectedSpace
   exact ChartedSpace.locallyPathConnectedSpace H F.M
 
-
 local instance terminalProducerSemilocallySimplyConnected : SemilocallySimplyConnectedSpace F.M :=
   manifold_semilocallySimplyConnectedSpace (I := I) (M := F.M)
-
 
 def KLimTerminalKernelAnnihilation (F : PointedFlowData.{u, uE, uH} (I := I) D) : Prop :=
   ∀ x : F.M, ∀ a : TangentSpace I x [⋀^Fin 2]→L[ℝ] ℝ,
@@ -51,14 +46,12 @@ def KLimTerminalKernelAnnihilation (F : PointedFlowData.{u, uE, uH} (I := I) D) 
       DimensionThree.curvatureOperatorReactionEndomorphism3
         (terminalCurvatureEndomorphismAt (I := I) F x).toLinearMap a = 0
 
-
 omit [I.Boundaryless] in
 theorem terminalCurvatureRankAt_ne_two_of_terminalKernelAnnihilation
     {kappa : ℝ} (hann : KLimTerminalKernelAnnihilation (I := I) F)
     (hK : KLim (I := I) kappa F) (hdim : Module.finrank ℝ E = 3) :
     ∀ x : F.M, terminalCurvatureRankAt (I := I) F x ≠ 2 :=
   terminalCurvatureRankAt_ne_two_of_kernelAnnihilation F hK hdim hann
-
 
 theorem terminalNullPlaneSplitting_of_terminalKernelAnnihilation {kappa : ℝ}
     (hann : KLimTerminalKernelAnnihilation (I := I) F)
@@ -69,7 +62,6 @@ theorem terminalNullPlaneSplitting_of_terminalKernelAnnihilation {kappa : ℝ}
     TerminalNullPlaneSplitting (I := I) F :=
   terminalNullPlaneSplitting_of_terminalRankFrontier F hK hdim
     (terminalCurvatureRankAt_ne_two_of_terminalKernelAnnihilation F hann hK hdim) hG3 hsplit
-
 
 theorem klim_terminal_curvature_trichotomy_of_terminalKernelAnnihilation {kappa : ℝ}
     (hann : KLimTerminalKernelAnnihilation (I := I) F)
@@ -82,7 +74,6 @@ theorem klim_terminal_curvature_trichotomy_of_terminalKernelAnnihilation {kappa 
       Nonempty (TerminalSurfaceProduct (I := I) (F.S.base.metric 0)) :=
   klim_terminal_curvature_trichotomy_of_nullPlaneSplitting F
     (terminalNullPlaneSplitting_of_terminalKernelAnnihilation F hann hK hdim hG3 hsplit) hK hdim
-
 
 theorem posSemidef_rank_two_kernel_not_annihilated :
     ∃ A : Matrix (Fin 3) (Fin 3) ℝ, A.PosSemidef ∧ A.rank = 2 ∧
@@ -109,7 +100,6 @@ theorem posSemidef_rank_two_kernel_not_annihilated :
       decide
     exact curvatureOperator_rank_two_reaction_annihilation_impossible hA hrank hann
 
-
 theorem exists_posSemidef_rank_zero_kernel_annihilated :
     ∃ A : Matrix (Fin 3) (Fin 3) ℝ, A.PosSemidef ∧ A.rank = 0 ∧
       (∀ v : Fin 3 → ℝ, Matrix.mulVec A v = 0 →
@@ -118,7 +108,6 @@ theorem exists_posSemidef_rank_zero_kernel_annihilated :
   intro v _
   simp [curvatureOperatorReaction3]
 
-
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

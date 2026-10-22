@@ -1,39 +1,18 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySphPairs
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySphCover
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySphPairs
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySphCover
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphFoldData
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryHypAssembly
-
-/-!
-# The geometry of a spherical closed triangle block
-
-Lane B3d (design `docs/geometrization/handoffs/20261004-design-b3d-spherical-row.md`, §0, §2, §6,
-with review 32). For charts `C` of a closed triangle block with `orbChi > 0`, a fold datum `D` on
-the spherical triangle `C.closedSphShape` and a base layout `L`, the chart-level fold
-`sphFoldMap` is `2π`-periodic in the Hopf fibre, a local diffeomorphism on `sphBase L`, onto the
-interior of the block, and same-image points are related by isometries of the round sphere
-(`foldRel_of_sphFoldMap_eq`); it therefore descends to the round three-sphere and the round metric
-descends to a complete spherical geometry on the closed block (`sphGeometry`), whose model is
-`closedTable ⟨d, hc⟩` (`closedTriangleSphGeometry_model`). With CF-S2's spherical fold
-(`CompactShape.exists_foldData_spherical`) and B3d2's layout (`exists_sphLayout`) every closed
-triangle block with `orbChi > 0` has the one-piece geometric decomposition
-(`closedTriangleBlockGeometry_sph`, the spherical binder of
-`closedTriangleBlockGeometry_of_curved`), and with B3c's hyperbolic-base rows and B3b's flat rows the frozen interface holds
-(`closedTriangleBlockGeometry`).
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryHypAssembly
 
 set_option autoImplicit false
 
 noncomputable section
 open Set Complex
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold GC.Geometry
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Geometry
 open scoped Topology ComplexConjugate ContDiff Manifold
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace ClosedTriangle
 
@@ -108,4 +87,4 @@ theorem closedTriangleBlockGeometry : ClosedTriangleBlockGeometry.{u} :=
 
 end ClosedTriangle
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

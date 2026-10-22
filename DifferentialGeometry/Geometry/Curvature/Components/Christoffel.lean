@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Curvature.Components.LocalFrame
-open DifferentialGeometry.Geometry.Curvature
 
+open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
@@ -29,13 +29,11 @@ def christoffelCoordAt
   christoffelSymbolInFrame cov (coordinateFrameAt (I := I) x₀)
     (coordinateFrameAt_isLocalFrame_one (I := I) x₀) x₀ i j k
 
-
 def christoffelCoordFun
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
     (x₀ : M) (i j k : CoordinateIdx (𝕜 := Real) E) (x : M) : Real :=
   christoffelSymbolInFrame cov (coordinateFrameAt (I := I) x₀)
     (coordinateFrameAt_isLocalFrame_one (I := I) x₀) x i j k
-
 
 def christoffelCoordDerivAt
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
@@ -92,7 +90,6 @@ def ConnectionCurvatureCoordAt
         ∑ m : CoordinateIdx (𝕜 := Real) E,
           christoffelCurvCoeffAt (I := I) cov x₀ i k j m •
             coordinateFrameAt (I := I) x₀ m x₀
-
 
 omit [FiniteDimensional ℝ E] in
 private theorem covariantDerivative_finset_sum
@@ -246,7 +243,6 @@ private theorem covariantDerivative_coordFrame_coeff
     refine Finset.sum_congr rfl fun a _ => ?_
     simp [z, christoffelCoordAt, frame]
   rw [hdiag, hconn]
-
 
 private theorem coordinateFrame_covariantDeriv_contMDiffAt
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))

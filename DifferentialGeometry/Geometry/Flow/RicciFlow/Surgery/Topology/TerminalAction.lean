@@ -22,10 +22,10 @@ noncomputable section
 
 open Set Filter Manifold MeasureTheory
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman
 open scoped Manifold ContDiff Topology Interval
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 
 universe u
 variable {P : OrientedThreeStage.{u}} {a s : ℝ} {G : P.IncomingSlab a s}
@@ -143,17 +143,17 @@ theorem TerminalLimitMetric.exists_absolutelyContinuous_closedSolution_collar
   · intro hint
     exact (intervalIntegrable_congr_ae hlag').mpr (hint.mono_set hsub)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 
 end
 
 noncomputable section
 open Set Filter Manifold MeasureTheory
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman
 open scoped Manifold ContDiff Topology Interval
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 
 universe u
 variable {P : OrientedThreeStage.{u}} {a s : ℝ} {G : P.IncomingSlab a s}
@@ -270,7 +270,7 @@ theorem TerminalLimitMetric.exists_contMDiff_action_lt_of_terminal_curve
     rw [haction, hact₁] at hη₁act
     linarith
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 
 end
 
@@ -278,10 +278,10 @@ noncomputable section
 
 open Set
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 
 universe u
 variable {P : OrientedThreeStage.{u}} {a s : ℝ} {G : P.IncomingSlab a s}
@@ -317,16 +317,16 @@ theorem TerminalLimitMetric.exists_lRegularizedMinC1_of_compact_action_sublevel
     (L.closedSolution_scalarOnE_spatial_fderiv_continuousOn W hac hcs)
     x y α₀ hα₀ hstart hend Q hQ hconf
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 
 end
 
 noncomputable section
 open Set Filter Bundle Manifold MeasureTheory
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman
 open scoped Manifold ContDiff Topology ENNReal
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 universe u
 variable {P : OrientedThreeStage.{u}} {a s : ℝ} {G : P.IncomingSlab a s}
 
@@ -469,7 +469,7 @@ theorem TerminalLimitMetric.exists_uniform_initial_interval_mapsTo_compact_of_ac
   have hshort : C * (2 * (e - r₀)) ≤ 2 * C * δ := by nlinarith
   nlinarith [mul_pos hC hδ]
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 
 end
 
@@ -477,9 +477,9 @@ noncomputable section
 open Set Filter Bundle Manifold MeasureTheory
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman
 open scoped Manifold ContDiff Topology ENNReal
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 universe u
 variable {P : OrientedThreeStage.{u}} {a s : ℝ} {G : P.IncomingSlab a s}
 
@@ -570,7 +570,6 @@ theorem TerminalLimitMetric.exists_uniform_curveEnergy_bound_of_action_le
   apply (le_div_iff₀ hμ).mpr
   nlinarith [le_max_left (A + 2 * B * vmax ^ 3) 0]
 
-
 theorem TerminalLimitMetric.exists_tendsto_subseq_of_action_le
     (L : G.TerminalLimitMetric) (K₀ : Set G.terminalRegularOpen) (hK₀ : IsCompact K₀)
     {T r₀ b A B : ℝ} (hr₀ : 0 ≤ r₀) (hrb : r₀ < b)
@@ -597,17 +596,17 @@ theorem TerminalLimitMetric.exists_tendsto_subseq_of_action_le
   exact (hK₀.image continuous_subtype_val).isClosed.mem_of_tendsto
     (hconv.tendsto_at ⟨r₀, le_rfl, hrb.le⟩) (Eventually.of_forall fun n => hstart (φ n))
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 
 end
 
 noncomputable section
 open Set Filter Manifold MeasureTheory
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open scoped Manifold ContDiff Topology Interval
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 universe u
 variable {P : OrientedThreeStage.{u}} {a s : ℝ} {G : P.IncomingSlab a s}
 
@@ -772,17 +771,17 @@ theorem TerminalLimitMetric.exists_initial_lift_chartH1_action_le_liminf
   rw [hactγ] at hlsc
   simpa only [haction] using hlsc
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 
 end
 
 noncomputable section
 open Set Filter Manifold MeasureTheory
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open scoped Manifold ContDiff Topology Interval
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 universe u
 variable {P : OrientedThreeStage.{u}} {a s : ℝ} {G : P.IncomingSlab a s}
 
@@ -966,17 +965,17 @@ theorem TerminalLimitMetric.exists_split_chartH1_action_le_liminf
   rw [hwholelim.liminf_eq, ← lRegularizedAction_add G.flow T γ' r₀ d b hinthead' hinttail]
   exact add_le_add hheadbound htailbound
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 
 end
 
 noncomputable section
 open Set Filter Manifold MeasureTheory
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open scoped Manifold ContDiff Topology Interval
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 universe u
 variable {P : OrientedThreeStage.{u}} {a s : ℝ} {G : P.IncomingSlab a s}
 
@@ -1035,7 +1034,7 @@ theorem TerminalLimitMetric.absolutelyContinuousOnInterval_action_le_liminf_of_t
   have hAC := Manifold.absolutelyContinuousOnInterval_piecewise_Iic hAC₀ hAC₁ hd.1.le hd.2.le rfl
   exact ⟨by simpa only [Set.piecewise_same] using hAC, hintγ, χ, hχ, hlsc⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 
 end
 
@@ -1043,10 +1042,10 @@ noncomputable section
 open Set Filter Bundle Manifold MeasureTheory
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 
 universe u
 variable {P : OrientedThreeStage.{u}} {a s : ℝ} {G : P.IncomingSlab a s}
@@ -1222,7 +1221,6 @@ private theorem exists_uniform_incoming_tail_energy_bound
   exact (henergy α href hinttail htailAction).trans
     ((le_max_left _ 0).trans (le_add_of_nonneg_right zero_le_one))
 
-
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem TerminalLimitMetric.exists_uniform_terminal_collar_of_action_le
@@ -1325,8 +1323,7 @@ theorem TerminalLimitMetric.exists_subsequence_tendsto_of_action_le
     apply hQ.isClosed.mem_of_tendsto (hconv.tendsto_at t)
     exact Eventually.of_forall fun n => (hbounds (φ n)).1 ⟨t.property.1, ht⟩
 
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 
 end
 
@@ -1334,11 +1331,11 @@ noncomputable section
 
 open Set Filter Manifold MeasureTheory TopologicalSpace
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open scoped Manifold ContDiff Topology Interval
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 
 private theorem exists_open_subtype_lifts_of_tendstoUniformlyOn
     {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -1511,18 +1508,18 @@ theorem TerminalLimitMetric.exists_subsequence_action_liminf_of_tendsto_on_termi
   refine ⟨hγAC, (intervalIntegrable_congr_ae hlag').mp hint, χ, hχ, ?_⟩
   simpa only [haction, hseqAction] using hlsc
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 
 end
 
 noncomputable section
 open Set Filter Manifold MeasureTheory TopologicalSpace
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open scoped Manifold ContDiff Topology Interval
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 
 private theorem exists_split_action_subsequence
     (f p q : ℕ → ℝ) (A cp cq ell : ℝ)
@@ -1543,9 +1540,9 @@ private theorem exists_split_action_subsequence
     simp only [Function.comp_apply]
     linarith only [hsplit (phi n)]
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 
 universe uLimit
 variable {P : OrientedThreeStage.{uLimit}} {a s : ℝ} {G : P.IncomingSlab a s}
@@ -1680,9 +1677,9 @@ theorem TerminalLimitMetric.exists_subsequence_action_le_of_tendsto_action
   · have hadd := lRegularizedAction_add G.flow T gamma u d v hIntPre hIntTail
     linarith only [hadd, hboundPre, hboundTail]
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 
 universe u
 variable {P : OrientedThreeStage.{u}} {a s : ℝ} {G : P.IncomingSlab a s}
@@ -1757,10 +1754,9 @@ theorem TerminalLimitMetric.exists_lRegularizedAction_minimizer
     (hbetaV.trans hdeltaV) hbetaInt
   linarith only [hgap, hgammaAct, hbetaLower, hbetaAct]
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 
 end
-
 
 noncomputable section
 
@@ -1768,10 +1764,10 @@ open Set Filter Manifold MeasureTheory Bundle
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman
 open scoped Manifold ContDiff Topology Interval
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 
 universe uIncomingC1
 variable {P : OrientedThreeStage.{uIncomingC1}} {a s : ℝ} {G : P.IncomingSlab a s}
@@ -1856,6 +1852,6 @@ theorem TerminalLimitMetric.exists_contMDiffOn_one_collar_of_action_minimal
       (contMDiff_subtype_val.comp_contMDiffOn hηC1)
   exact ⟨d, hd, hprojC1.congr hproj.symm⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 
 end

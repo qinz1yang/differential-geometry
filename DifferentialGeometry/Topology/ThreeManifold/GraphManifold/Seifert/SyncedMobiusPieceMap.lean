@@ -2,33 +2,16 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SyncedM
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SyncedMobiusPieceChart
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SyncedMobiusPieceModel
 
-/-!
-# The Möbius circle bundle onto the preimage of an embedded Möbius piece
-
-Lane MD5b, step (2) of `exists_syncedMobiusPiece`. A `PieceData F M` bundles the data of the
-frozen hypothesis `hMD5`: a Möbius base `M` smoothly embedded by `ι` in the interior of the base of
-`F`, with a bicollar `c` of its boundary circle. Over `K = range ι` the fibration restricts
-(`total`, `fib`, base identified with `M.surface` by `baseDiffeo`), and the twisted chart of the
-restriction with smooth local left inverses (`circleBundlesOverPlanarBases_mobius_localInv`) gives
-`Ψ : (S¹ × I) × S¹ → U`, two-to-one along `mobiusDeck`. The model chart of
-`mobiusBundleSet` (`MobiusModelChart.chart`) has the same identifications, so
-`χ₀ = Ψ ∘ chart⁻¹` is well defined (`modelSection` is any section of `chart`); locally it is `Ψ`
-composed with a smooth local section, hence smooth with bijective differential, and it is an
-injective map onto `π⁻¹ K` taking exactly the boundary torus to `π⁻¹ (c (S¹ × 0))`
-(`mem_zero_iff`). Its inverse `χinv` is smooth along smooth maps into `π⁻¹ K`
-(`contMDiffOn_χinv`): near a point it is the model chart composed with a local left inverse of `Ψ`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 open Set Function Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace MobiusPiece
 
@@ -50,7 +33,7 @@ structure PieceData (F : CircleFibration C U) (M : MobiusBase.{u}) where
   hc : c.source = {p | -1 < p.2 ∧ p.2 < 1}
   b : Bool
   σ : Circle ≃ₘ⟮𝓡 1, 𝓡 1⟯ Circle
-  hcol : ∀ t s (hs : 0 ≤ s), s < 1 → ι (M.collar (t, halfPoint s hs)) = c (σ t, if b then s else -s)
+  hcol : ∀ t s (hs : 0 ≤ s), s < 1 → ι (M.collar (t, halfSpacePoint s hs)) = c (σ t, if b then s else -s)
   hint : ∀ q, (SurfaceModel.model F.base.kind).IsInteriorPoint (ι q)
 
 namespace PieceData
@@ -368,4 +351,4 @@ end PieceData
 
 end MobiusPiece
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

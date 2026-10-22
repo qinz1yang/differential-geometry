@@ -5,7 +5,7 @@ import Mathlib.Tactic.FieldSimp
 
 set_option autoImplicit false
 open Set Metric
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 variable {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
 
@@ -78,4 +78,4 @@ theorem hausdorffDist_truncated_range_le {E : Type*}
     rw [dist_comm (x + T (t • v)) y] at hh
     linarith
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

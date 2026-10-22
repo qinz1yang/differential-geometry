@@ -1,17 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BoundedCurvatureAtDistanceCone2_P6L
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BoundedCurvatureAtDistanceConeWindow_P6WA
 
-/-!
-# L6-B 第 2 层窗口版：`BoundedCurvatureAtDistanceCone:258`（`Cone2:46` in `_P6L`，`_P6WA`）
-
-P6WIN 接口约定：同 `BoundedCurvatureAtDistanceConeWindow_P6WA`：`U` 后加 `(c : ℕ → ℝ)`、
-`hQc : Tendsto (fun n => Q n * (s n - c n)) atTop atTop`，`hderiv` / `hfinal` / `htested` guard
-`c n ≤ t →`，pinching 取 `Ico … ∩ Ici (c n)`；两个下层（`Cone:108`、`TTC:226`）换窗口版，
-`(c, hQc)` 原样传。结论逐字。consumer：`_P6L` 由窗口版推回。
--/
-
 set_option autoImplicit false
-
 
 noncomputable section
 
@@ -20,9 +10,9 @@ open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 universe u v
 
@@ -40,10 +30,6 @@ private local instance pointedLimitRegular (L : PointedRiemannianManifold.{u, 0,
   let _ : LocallyCompactSpace L.M := ChartedSpace.locallyCompactSpace ThreeSpace L.M
   infer_instance
 
-/-- **`_window_P6WA`**：`_P6L` 的时间窗版；原
-`RetainedCoreHistory.exists_normalized_terminal_pointed_convergence_of_scaled_tests`
-（`Cone:258`）。改动同 `Cone:108` 窗口版：`U` 后加 `c`、`hQc`；guard `c n ≤ t`，pinching 取
-`Ici (c n)`。结论逐字。 -/
 theorem
     RetainedCoreHistory.exists_normalized_terminal_pointed_convergence_of_scaled_tests_window_P6WA
     (Phi : ℝ → ℝ) (hPhi : Perelman.AdmissiblePinchingFunction Phi) {C : ℝ≥0}
@@ -164,19 +150,4 @@ theorem
       exact ne_of_gt (zero_lt_one.trans_le (hQ (f n))))
   exact ⟨f, hf, r, hr, hrlim, P, F, M, hbase, hM, hradial, hcompactP, hcapture, hbounds⟩
 
-/-- consumer：`_P6L`（`Cone:258`）由窗口版丢 guard 推出。 -/
-example : type_of%
-    @RetainedCoreHistory.exists_normalized_terminal_pointed_convergence_of_scaled_tests_P6L.{u}
-    := by
-  intro Phi hPhi C H s G L hinit hs x q Q hscale hq hqQ hQ U hderiv hfinal hpinch hpinchFinal rho
-    hrho hU hbuffer κ σ₀ σ hκ hσ₀ hσQ htested
-  obtain ⟨c, -, hQc⟩ := exists_window_start_P6WA s Q (fun n => zero_lt_one.trans_le (hQ n))
-  exact
-    RetainedCoreHistory.exists_normalized_terminal_pointed_convergence_of_scaled_tests_window_P6WA
-    Phi hPhi H s G L hinit hs x q Q hscale hq hqQ hQ U c hQc
-    (fun n j first hf z hz A t ht _ => hderiv n j first hf z hz A t ht)
-    (fun n y hy t ht _ => hfinal n y hy t ht) (fun n j t ht x => hpinch n j t ht.1 x)
-    (fun n t ht x => hpinchFinal n t ht.1 x) hrho hU hbuffer σ hκ hσ₀ hσQ
-    (fun n t ht hts _ => htested n t ht hts)
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

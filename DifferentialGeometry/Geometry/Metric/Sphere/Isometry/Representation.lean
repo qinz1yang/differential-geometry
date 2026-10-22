@@ -6,7 +6,6 @@ import Mathlib.Analysis.Normed.Module.Connected
 
 open DifferentialGeometry.Geometry.Curvature
 
-
 noncomputable section
 
 open Bundle Manifold Metric Module Set

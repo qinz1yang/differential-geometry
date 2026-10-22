@@ -380,5 +380,4 @@ theorem exists_isOpen_contDiffOn_graph_of_isCompact
     · rintro ⟨hpW, hpg⟩
       exact ⟨hpW, (hgraph.symm.subset ⟨hpW.2.1, hpg⟩).2⟩
 
-
 end DifferentialGeometry.Topology

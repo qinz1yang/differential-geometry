@@ -1,43 +1,21 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6BandP6X
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.AdapterAgeObject_P6N
 
-/-!
-# D-17 seed normalization：种子尺度重标度 + 在重标度 history 上重跑 selection（O-CH11-P6SEL G4，后缀 `_P6X`）
-
-R-C11-5 D-17：(b) 的反例只给 `R(x) r² → ∞`，不给 `R → ∞`；主形要 `n+1 < R`。本文件在 **selection 之前**
-把每个坏种子的 history 抛物重标度 `c := r²`（`RetainedCoreHistory.rescale_P6N`：时间 `÷ c`、度量 `c⁻¹ g`、
-`R ↦ c R`、距离 `÷ √c`），于是 `r̃ = 1`、`R̃(x̃) = R(x) r² ≥ k+1`，在重标度 history 上重跑 G1 selection，
-得到的坏点 `R̃ ≥ R̃(x̃) ≥ k+1`——**不再有 `R` 有界类**。
-
-* 基本搬运：`rescaleTime_P6X` / `unscaleTime_P6X`、`activeStage_rescaleTime_P6X`（树内
-  `rescale_activeStage`）、`scalar_rescale_P6X`（`R̃ = c·R(c·)`）、`edist_rescale_P6X`（`√c⁻¹`）、
-  `exists_witness_scale_iff_P6X`（witness 经 `scaleMetric` 双向）、`derivWithin_rescale_iff_P6X`
-  （`∂R̃ = c²·∂R`，`Ctime` 不变）、`carrier_transfer_P6X`（stage 指标相等时的 HEq 搬运）；
-* 供给搬运：`canonical_rescale_P6X`（S5 ⇒ 重标度 history 的 selector `hcanonical`，`ρ̃ = q.rescale_P6N c`）、
-  `derivative_rescale_P6X`（S11 stage 形 ⇒ 重标度 `hderivative`）、`neckRadius_rescale_antitone_P6X`；
-* 种子搬运：`trace_transfer_P6X`、`seed_rescale_P6X`（种子点 / 坏点 / 球 / 标量 / 无 witness）；
-* **`lateCoreAt_of_normalized_P6X`** / **`canonicalLateCore_of_normalized_P6X`**：S5 + S11 + 缺口 `hPN`
-  （重标度 history 上的 selected 坏序列反证，`k+1 ≤ R̃`、`1 ≤ ãSeed`）⇒ (b)。
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal Topology ContDiff ENNReal Pointwise
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
-/-! ## 基本搬运 -/
-
-/-- stage 指标相等时，依赖 carrier 的命题沿 HEq 搬运。 -/
 theorem carrier_transfer_P6X {n : ℕ} {S : Fin n → OrientedThreeStage.{u}}
     {Pr : ∀ j, (S j).Carrier → Prop} {j j' : Fin n} (h : j = j') {z : (S j).Carrier}
     {z' : (S j').Carrier} (hz : HEq z z') : Pr j z ↔ Pr j' z' := by
@@ -45,7 +23,6 @@ theorem carrier_transfer_P6X {n : ℕ} {S : Fin n → OrientedThreeStage.{u}}
   obtain rfl := eq_of_heq hz
   exact Iff.rfl
 
-/-- 两点版。 -/
 theorem carrier_transfer2_P6X {n : ℕ} {S : Fin n → OrientedThreeStage.{u}}
     {Pr : ∀ j, (S j).Carrier → (S j).Carrier → Prop} {j j' : Fin n} (h : j = j')
     {z w : (S j).Carrier} {z' w' : (S j').Carrier} (hz : HEq z z') (hw : HEq w w') :
@@ -55,7 +32,6 @@ theorem carrier_transfer2_P6X {n : ℕ} {S : Fin n → OrientedThreeStage.{u}}
   obtain rfl := eq_of_heq hw
   exact Iff.rfl
 
-/-- witness 经 `scaleMetric c⁻¹` 双向（`scaleMetric c (scaleMetric c⁻¹ g) = g`）。 -/
 theorem exists_witness_scale_iff_P6X {P : OrientedThreeStage.{u}} {g : P.Metric} {c : ℝ}
     (hc : 0 < c) {z : P.Carrier} {eps C1 C2 : ℝ} :
     (∃ W : SpatialCanonicalWitness (scaleMetric c⁻¹ (inv_pos.mpr hc) g) eps C1 C2 z,
@@ -71,7 +47,6 @@ theorem exists_witness_scale_iff_P6X {P : OrientedThreeStage.{u}} {g : P.Metric}
   · rintro ⟨W, hW⟩
     exact ⟨W.scaleMetric c⁻¹ (inv_pos.mpr hc), hW.scaleMetric c⁻¹ (inv_pos.mpr hc)⟩
 
-/-- 值版：stage 指标相等时，依赖 carrier 的量沿 HEq 相等。 -/
 theorem carrier_congr_P6X {n : ℕ} {S : Fin n → OrientedThreeStage.{u}} {α : Type*}
     (f : ∀ j, (S j).Carrier → (S j).Carrier → α) {j j' : Fin n} (h : j = j')
     {z w : (S j).Carrier} {z' w' : (S j').Carrier} (hz : HEq z z') (hw : HEq w w') :
@@ -81,7 +56,6 @@ theorem carrier_congr_P6X {n : ℕ} {S : Fin n → OrientedThreeStage.{u}} {α :
   obtain rfl := eq_of_heq hw
   rfl
 
-/-- trace 沿首末指标相等与端点 HEq 搬运。 -/
 def trace_transfer_P6X {Hh : ObservedHistory.{u}} {f l f' l' : Fin (Hh.eventCount + 1)}
     (hf : f = f') (hl : l = l') {hle : f ≤ l} {hle' : f' ≤ l'} {x : (Hh.stage l).Carrier}
     {x' : (Hh.stage l').Carrier} (hx : HEq x x') (A : BackwardPointTrace Hh f l hle x) :
@@ -95,12 +69,10 @@ namespace RetainedCoreHistory
 
 variable (H : RetainedCoreHistory.{u}) {c : ℝ} (hc : 0 < c)
 
-/-- 原时刻 → 重标度时刻（`t ↦ t/c`）。 -/
 def rescaleTime_P6X (v : Icc (0 : ℝ) H.toHistory.horizon) :
     Icc (0 : ℝ) (H.rescale_P6N c hc).toHistory.horizon :=
   ⟨(v : ℝ) / c, div_nonneg v.2.1 hc.le, (div_le_div_iff_of_pos_right hc).mpr v.2.2⟩
 
-/-- 重标度时刻 → 原时刻（`t̃ ↦ c t̃`）。 -/
 def unscaleTime_P6X (v : Icc (0 : ℝ) (H.rescale_P6N c hc).toHistory.horizon) :
     Icc (0 : ℝ) H.toHistory.horizon :=
   ⟨c * (v : ℝ), mul_nonneg hc.le v.2.1, by
@@ -126,7 +98,6 @@ theorem rescale_unscaleTime_P6X (v : Icc (0 : ℝ) (H.rescale_P6N c hc).toHistor
     change c * (v : ℝ) / c = v
     field_simp)
 
-/-- 重标度不改 `activeStage`（树内 `rescale_activeStage`）。 -/
 theorem activeStage_rescaleTime_P6X (v : Icc (0 : ℝ) H.toHistory.horizon) :
     (H.rescale_P6N c hc).toHistory.activeStage (H.rescaleTime_P6X hc v) =
       H.toHistory.activeStage v :=
@@ -138,14 +109,12 @@ theorem activeStage_unscale_P6X (v : Icc (0 : ℝ) (H.rescale_P6N c hc).toHistor
   have h := H.activeStage_rescaleTime_P6X hc (H.unscaleTime_P6X hc v)
   rwa [H.rescale_unscaleTime_P6X hc v] at h
 
-/-- `R̃(t, z) = c · R(c t, z)`。 -/
 theorem scalar_rescale_P6X (j : Fin (H.eventCount + 1)) (t : ℝ) (z : (H.stage j).Carrier) :
     metricScalarAt ((H.rescale_P6N c hc).toHistory.stageMetric j t) z =
       c * metricScalarAt (H.toHistory.stageMetric j (c * t)) z := by
   rw [H.rescale_P6N_stageMetric c hc]
   exact (metricScalarAt_scaleMetric _ _ _ _).trans (congrArg (· * _) (inv_inv c))
 
-/-- 距离 `÷ √c`。 -/
 theorem edist_rescale_P6X (j : Fin (H.eventCount + 1)) (t : ℝ) (x y : (H.stage j).Carrier) :
     riemannianEDistOf ((H.rescale_P6N c hc).toHistory.stageMetric j t) x y =
       ENNReal.ofReal (Real.sqrt c⁻¹) *
@@ -154,7 +123,6 @@ theorem edist_rescale_P6X (j : Fin (H.eventCount + 1)) (t : ℝ) (x y : (H.stage
   exact edistOf_scale _ _ _ _ _
 
 variable {H} in
-/-- witness：重标度 stage 度量 ⇔ 原 stage 度量（同指标、同点）。 -/
 theorem witness_rescale_iff_P6X {j : Fin (H.eventCount + 1)} {t : ℝ} {z : (H.stage j).Carrier}
     {eps C1 C2 : ℝ} :
     (∃ W : SpatialCanonicalWitness ((H.rescale_P6N c hc).toHistory.stageMetric j t) eps C1 C2 z,
@@ -165,7 +133,6 @@ theorem witness_rescale_iff_P6X {j : Fin (H.eventCount + 1)} {t : ℝ} {z : (H.s
   exact exists_witness_scale_iff_P6X hc
 
 variable {H} in
-/-- 时间导数：`∂R̃(t) = c² ∂R(c t)`，`Ctime` 不变。 -/
 theorem derivWithin_rescale_iff_P6X {j : Fin (H.eventCount + 1)} {t : ℝ}
     {z : (H.stage j).Carrier} {Ctime : ℝ≥0} :
     |derivWithin (fun s => metricScalarAt ((H.rescale_P6N c hc).toHistory.stageMetric j s) z)
@@ -190,9 +157,6 @@ theorem derivWithin_rescale_iff_P6X {j : Fin (H.eventCount + 1)} {t : ℝ}
     show (Ctime : ℝ) * (c * Rz) ^ 2 = c ^ 2 * (Ctime * Rz ^ 2) by ring]
   exact mul_le_mul_iff_of_pos_left hc2
 
-/-! ## 供给搬运（selector 的 `hcanonical` / `hderivative`） -/
-
-/-- 重标度后 neck 半径 `ρ̃(t) = ρ(c t)/√c` 仍 antitone。 -/
 theorem neckRadius_rescale_antitone_P6X {q : CutoffParameters}
     (hanti : AntitoneOn q.neckRadius (Ici 0)) :
     AntitoneOn (q.rescale_P6N c hc).neckRadius (Ici 0) := by
@@ -203,13 +167,11 @@ theorem neckRadius_rescale_antitone_P6X {q : CutoffParameters}
   exact div_le_div_of_nonneg_right (hanti ha' hb' (mul_le_mul_of_nonneg_left hab hc.le))
     (Real.sqrt_nonneg c)
 
-/-- `(ρ̃(t)²)⁻¹ = c · (ρ(c t)²)⁻¹`。 -/
 theorem neckRadius_rescale_inv_sq_P6X (q : CutoffParameters) (t : ℝ) :
     ((q.rescale_P6N c hc).neckRadius t ^ 2)⁻¹ = c * (q.neckRadius (c * t) ^ 2)⁻¹ := by
   change ((q.neckRadius (c * t) / Real.sqrt c) ^ 2)⁻¹ = _
   rw [div_pow, Real.sq_sqrt hc.le, inv_div, div_eq_mul_inv]
 
-/-- **S5 形 canonical 供给 ⇒ 重标度 history 的 selector `hcanonical`**（阈值 `ρ̃ = q.rescale_P6N c`）。 -/
 theorem canonical_rescale_P6X {q : CutoffParameters} {eps C1 C2 : ℝ}
     (hcan : ∀ (v : Icc (0 : ℝ) H.toHistory.horizon) (z : (H.toHistory.stageAt v).Carrier),
       (q.neckRadius v ^ 2)⁻¹ <
@@ -238,7 +200,6 @@ theorem canonical_rescale_P6X {q : CutoffParameters} {eps C1 C2 : ℝ}
     (Pr := fun j z => ∃ W : SpatialCanonicalWitness (H.toHistory.stageMetric j (c * v)) eps C1 C2 z,
       W.capTubeHasNeckChart eps) hj hz).mpr (hcan (H.unscaleTime_P6X hc v) _ hR2)
 
-/-- **S11 stage 形 ⇒ 重标度 history 的 selector `hderivative`**（`Ctime` 不变）。 -/
 theorem derivative_rescale_P6X {q : CutoffParameters} {Ctime : ℝ≥0}
     (hder : ∀ (v : Icc (0 : ℝ) H.toHistory.horizon) (z : (H.toHistory.stageAt v).Carrier),
       H.toHistory.time (H.toHistory.activeStage v) < (v : ℝ) → (v : ℝ) < H.toHistory.horizon →
@@ -285,8 +246,6 @@ theorem derivative_rescale_P6X {q : CutoffParameters} {Ctime : ℝ≥0}
         (Iic (c * v)) (c * v)| ≤ Ctime * metricScalarAt (H.toHistory.stageMetric j (c * v)) z ^ 2)
     hj hz).mpr (hder (H.unscaleTime_P6X hc v) _ hlo' hhi' hR2)
 
-/-! ## 种子搬运 -/
-
 theorem rescaleTime_mono_P6X {a T : Icc (0 : ℝ) H.toHistory.horizon} (h : a ≤ T) :
     H.rescaleTime_P6X hc a ≤ H.rescaleTime_P6X hc T := by
   change (a : ℝ) / c ≤ (T : ℝ) / c
@@ -298,7 +257,6 @@ theorem mul_rescaleTime_P6X (v : Icc (0 : ℝ) H.toHistory.horizon) :
   change c * ((v : ℝ) / c) = v
   field_simp
 
-/-- 原 stage 点 → 重标度 stage 点（同一 carrier，沿 `activeStage` 等式 cast）。 -/
 def castRescale_P6X (v : Icc (0 : ℝ) H.toHistory.horizon) (z : (H.toHistory.stageAt v).Carrier) :
     ((H.rescale_P6N c hc).toHistory.stageAt (H.rescaleTime_P6X hc v)).Carrier :=
   cast (congrArg (fun j => (H.stage j).Carrier) (H.activeStage_rescaleTime_P6X hc v).symm) z
@@ -307,7 +265,6 @@ theorem heq_castRescale_P6X (v : Icc (0 : ℝ) H.toHistory.horizon)
     (z : (H.toHistory.stageAt v).Carrier) : HEq (H.castRescale_P6X hc v z) z :=
   cast_heq _ _
 
-/-- 标量：`R̃(ṽ, z̃) = c · R(v, z)`。 -/
 theorem scalar_castRescale_P6X (v : Icc (0 : ℝ) H.toHistory.horizon)
     (z : (H.toHistory.stageAt v).Carrier) :
     metricScalarAt ((H.rescale_P6N c hc).toHistory.stageMetric
@@ -321,7 +278,6 @@ theorem scalar_castRescale_P6X (v : Icc (0 : ℝ) H.toHistory.horizon)
     (H.activeStage_rescaleTime_P6X hc v) (H.heq_castRescale_P6X hc v z)
     (H.heq_castRescale_P6X hc v z)
 
-/-- 距离：`d̃(p̃, x̃) = √c⁻¹ · d(p, x)`。 -/
 theorem edist_castRescale_P6X (v : Icc (0 : ℝ) H.toHistory.horizon)
     (p x : (H.toHistory.stageAt v).Carrier) :
     riemannianEDistOf ((H.rescale_P6N c hc).toHistory.stageMetric
@@ -337,7 +293,6 @@ theorem edist_castRescale_P6X (v : Icc (0 : ℝ) H.toHistory.horizon)
     (H.activeStage_rescaleTime_P6X hc v) (H.heq_castRescale_P6X hc v p)
     (H.heq_castRescale_P6X hc v x)
 
-/-- 球：`x ∈ B(p, ρ)` ⇒ `x̃ ∈ B̃(p̃, ρ/√c)`。 -/
 theorem ball_castRescale_P6X (v : Icc (0 : ℝ) H.toHistory.horizon)
     (p x : (H.toHistory.stageAt v).Carrier) {ρ : ℝ}
     (hx : x ∈ riemannianBallOf (H.toHistory.stageMetric (H.toHistory.activeStage v) v) p ρ) :
@@ -360,7 +315,6 @@ theorem ball_castRescale_P6X (v : Icc (0 : ℝ) H.toHistory.horizon)
   have hm := ENNReal.mul_lt_mul_left (ENNReal.ofReal_pos.mpr hs).ne' ENNReal.ofReal_ne_top hx'
   rwa [mul_comm, mul_comm (ENNReal.ofReal ρ)] at hm
 
-/-- 无 witness 的坏点重标度后仍无 witness。 -/
 theorem noWitness_castRescale_P6X (v : Icc (0 : ℝ) H.toHistory.horizon)
     (x : (H.toHistory.stageAt v).Carrier) {eps C1 C2 : ℝ}
     (h : ¬ ∃ W : SpatialCanonicalWitness (H.toHistory.stageMetric (H.toHistory.activeStage v) v)
@@ -378,7 +332,6 @@ theorem noWitness_castRescale_P6X (v : Icc (0 : ℝ) H.toHistory.horizon)
       W.capTubeHasNeckChart eps)
     (H.activeStage_rescaleTime_P6X hc v) (H.heq_castRescale_P6X hc v x)).mp h1)
 
-/-- 种子 trace 重标度。 -/
 def seedTrace_rescale_P6X {a T : Icc (0 : ℝ) H.toHistory.horizon} (haT : a ≤ T)
     {p : (H.toHistory.stageAt T).Carrier}
     (A : BackwardPointTrace H.toHistory (H.toHistory.activeStage a) (H.toHistory.activeStage T)
@@ -395,21 +348,18 @@ def seedTrace_rescale_P6X {a T : Icc (0 : ℝ) H.toHistory.horizon} (haT : a ≤
 
 end RetainedCoreHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Geometry.Collapse
 
-/-- **(b) 于单个 `A > 0` ⇐ S5 + S11 + 规范化 selected 反证 `hPN`**：`¬(b)(A)` 对 `K₁ = T = k+1` 取坏种子，
-每个种子 history 以 `c := r²` 重标度（`r̃ = 1`、`R̃(x̃) = R(x) r² ≥ k+1`），在重标度 history 上跑 G1 selection，
-输出喂 `hPN`（`k+1 ≤ R̃`、`1 ≤ ãSeed`、`k+1 ≤ c·T̃`）。 -/
 theorem lateCoreAt_of_normalized_P6X {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     (hanti : AntitoneOn q.neckRadius (Ici 0))
     (hcan : HistoryCanonicalSupply_C11S F q.neckRadius ε C1 C2)
     (hder : TimeDerivativeSupply_C11E F q.neckRadius Ctime)
@@ -551,9 +501,8 @@ theorem lateCoreAt_of_normalized_P6X {P : OrientedThreeStage.{u}} {g : P.Metric}
   rw [le_sub_iff_add_le, le_div_iff₀ (hc k)]
   linarith [htime k]
 
-/-- **(b) 最小合同 ⇐ S5 + S11 + 规范化 selected 反证 `hPN`**（`hPN` 与 `A` 无关）。 -/
 theorem canonicalLateCore_of_normalized_P6X {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     (hanti : AntitoneOn q.neckRadius (Ici 0))
     (hcan : HistoryCanonicalSupply_C11S F q.neckRadius ε C1 C2)
     (hder : TimeDerivativeSupply_C11E F q.neckRadius Ctime)
@@ -593,4 +542,4 @@ theorem canonicalLateCore_of_normalized_P6X {P : OrientedThreeStage.{u}} {g : P.
     CanonicalLateCore_P6X F ε C1 C2 :=
   fun _ hA => lateCoreAt_of_normalized_P6X hanti hcan hder hPN hA
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

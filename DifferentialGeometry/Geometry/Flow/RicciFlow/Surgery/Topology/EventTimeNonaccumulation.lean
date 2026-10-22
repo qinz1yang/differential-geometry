@@ -6,7 +6,7 @@ open Set Filter MeasureTheory
 open DifferentialGeometry.Integral.Measure DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff ENNReal Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable (time : ℕ → ℝ) (hzero : time 0 = 0)
@@ -279,4 +279,4 @@ theorem tendsto_eventTime_atTop_of_discrete_cut_scale
     Finset.mem_range.mpr (Nat.lt_succ_of_le (Nat.floor_mono hj))
   exact (hbound j).trans (Finset.le_sup' schedule hindex)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

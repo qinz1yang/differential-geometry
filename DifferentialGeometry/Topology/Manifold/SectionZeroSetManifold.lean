@@ -4,7 +4,6 @@ import DifferentialGeometry.Topology.Manifold.LocalZeroSetManifold
 import DifferentialGeometry.Topology.Maps.RelativeZeroSet
 import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
 
-
 set_option autoImplicit false
 noncomputable section
 open Set

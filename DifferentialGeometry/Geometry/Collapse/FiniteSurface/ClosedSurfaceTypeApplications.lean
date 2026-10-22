@@ -3,28 +3,12 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.SurfaceFlatOrPo
 import DifferentialGeometry.Topology.Manifold.SphereOrientation
 import DifferentialGeometry.Topology.Manifold.ClosedOriented
 
-/-!
-# Consumers of LFR17
-
-* LFR17 for a `ConnectedClosedOrientedManifold 2` (`closedOrientedSurface_sphere_or_flat_torus`).
-* LFR22, compact clauses (`finiteSurface_compact_types`): a compact connected oriented `C^n`
-  surface (`2 ≤ n`, so in particular `m ≥ 4`) with `K ≥ 0` is homeomorphic to `S²` or `T²`, these
-  are smooth types (LFR17), and the torus metric is flat. LFR22's noncompact clause (LFR21's
-  plane/cylinder statement S6) and its finite-category flat-cover clause are not covered here.
-* The smooth case through the finite route (`smoothSurface_sphere_or_flat_torus`).
-* On the round two-sphere, regarded as a `C²` metric: its finite-order curvature is positive
-  (`roundTwoSphere_sectionalCurvature_pos`), LFR17 returns the sphere branch
-  (`roundTwoSphere_finiteSurface_sphere`), and the torus clause shows that `ℝ²/ℤ²` is not
-  diffeomorphic to `S²` (`not_nonempty_diffeomorph_torus_sphere`), so the two branches of LFR17
-  exclude each other (`finiteSurface_not_sphere_and_torus`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.RicciFlow
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -36,7 +20,6 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "S2" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 local notation "T2" => AddCircle (1 : ℝ) × AddCircle (1 : ℝ)
 
-/-- **LFR17 for a closed oriented surface.** -/
 theorem closedOrientedSurface_sphere_or_flat_torus (Z : DifferentialGeometry.Topology.ConnectedClosedOrientedManifold.{u} 2)
     {n : ℕ∞ω} (hn : (2 : ℕ∞ω) ≤ n)
     (k : Bundle.ContMDiffRiemannianMetric (𝓡 2) n E2 (TangentSpace (𝓡 2) : Z.Carrier → Type _))
@@ -49,9 +32,6 @@ theorem closedOrientedSurface_sphere_or_flat_torus (Z : DifferentialGeometry.Top
 variable {Z : Type*} [TopologicalSpace Z] [ChartedSpace E2 Z] [IsManifold (𝓡 2) ∞ Z]
   [T2Space Z] [CompactSpace Z] [ConnectedSpace Z]
 
-/-- **LFR22, compact clauses.** A compact connected oriented `C^n` surface (`2 ≤ n`) with
-nonnegative curvature is homeomorphic to `S²` or to `T²`, through smooth identifications, and in
-the torus case its metric is flat. -/
 theorem finiteSurface_compact_types (o : ManifoldOrientation (𝓡 2) Z 2) {n : ℕ∞ω}
     (hn : (2 : ℕ∞ω) ≤ n)
     (k : Bundle.ContMDiffRiemannianMetric (𝓡 2) n E2 (TangentSpace (𝓡 2) : Z → Type _))
@@ -64,7 +44,6 @@ theorem finiteSurface_compact_types (o : ManifoldOrientation (𝓡 2) Z 2) {n : 
   · obtain ⟨Φ⟩ := hT
     exact Or.inr ⟨⟨Φ.toHomeomorph⟩, hflat⟩
 
-/-- **Smooth case through the finite route.** -/
 theorem smoothSurface_sphere_or_flat_torus (o : ManifoldOrientation (𝓡 2) Z 2)
     (g : SmoothRiemannianMetric (𝓡 2) Z) (hg : SectionalBoundedBelow g 0) :
     Nonempty (Z ≃ₘ⟮𝓡 2, 𝓡 2⟯ S2) ∨
@@ -73,8 +52,6 @@ theorem smoothSurface_sphere_or_flat_torus (o : ManifoldOrientation (𝓡 2) Z 2
   finiteSurface_sphere_or_flat_torus o (by simp) g
     (MetricSmoothing.sectionalCurvature_nonneg_of_sectionalBoundedBelow_zero g hg)
 
-/-- The round two-sphere, regarded as a `C²` metric, has positive finite-order curvature on every
-linearly independent pair. -/
 theorem roundTwoSphere_sectionalCurvature_pos (x : S2) {v w : TangentSpace (𝓡 2) x}
     (hvw : LinearIndependent ℝ ![v, w]) :
     0 < (MetricSmoothing.SmoothRiemannianMetric.toMetric2 roundTwoSphereShrinkerMetric).sectionalCurvature x v w := by
@@ -88,8 +65,6 @@ theorem roundTwoSphere_sectionalCurvature_pos (x : S2) {v w : TangentSpace (𝓡
     roundTwoSphereShrinkerMetric x v w hvw
   exact div_pos (mul_pos (by norm_num) hden) hden
 
-/-- **Consumer on an actual surface.** LFR17 run on the round two-sphere with its `C²` metric lands
-in the sphere branch. -/
 theorem roundTwoSphere_finiteSurface_sphere : Nonempty (S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ S2) := by
   have := connectedSpace_sphere_euclideanSpace_three
   have : Nonempty S2 := ConnectedSpace.toNonempty
@@ -103,8 +78,6 @@ theorem roundTwoSphere_finiteSurface_sphere : Nonempty (S2 ≃ₘ⟮𝓡 2, 𝓡
         roundTwoSphereShrinkerMetric roundTwoSphereShrinkerMetric_sectionalBoundedBelow_zero y a b)
     (roundTwoSphere_sectionalCurvature_pos x hvw)
 
-/-- **The torus clause on the round sphere.** `ℝ²/ℤ²` is not diffeomorphic to `S²`: the torus
-clause would make the round metric flat. -/
 theorem not_nonempty_diffeomorph_torus_sphere :
     ¬ Nonempty (T2 ≃ₘ⟮𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ), 𝓡 2⟯ S2) := by
   rintro ⟨Φ⟩
@@ -123,7 +96,6 @@ theorem not_nonempty_diffeomorph_torus_sphere :
   exact (roundTwoSphere_sectionalCurvature_pos x hvw).ne' (hflat x v w)
 
 omit [IsManifold (𝓡 2) ∞ Z] [T2Space Z] [CompactSpace Z] [ConnectedSpace Z] in
-/-- **The two branches of LFR17 exclude each other.** -/
 theorem finiteSurface_not_sphere_and_torus :
     ¬ (Nonempty (Z ≃ₘ⟮𝓡 2, 𝓡 2⟯ S2) ∧
       Nonempty (Z ≃ₘ⟮𝓡 2, 𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)⟯ T2)) := by

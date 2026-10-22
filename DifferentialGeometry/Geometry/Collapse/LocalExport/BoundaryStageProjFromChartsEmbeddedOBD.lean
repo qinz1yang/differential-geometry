@@ -2,17 +2,6 @@ import DifferentialGeometry.Topology.Manifold.SmoothChartBaseManifoldOBD
 import DifferentialGeometry.Topology.Manifold.OpenSubtype
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.RowsLinkOfStageSrc74
 
-/-!
-# A smooth stage over `W` with embedded base inclusion (lane S-BD2c, suffix `_OBD`)
-
-`exists_stageProj_of_charts_smooth_OBD` (G7e) with the stronger conclusion that the identification
-`ι` of the base into the ambient space is a smooth EMBEDDING
-(`IsSmoothEmbedding (𝓡 k) 𝓘(ℝ, H) ∞ ι`: smooth, injective differential, topological embedding):
-the chart transport of the base manifold structure (circle trivializations, rim base, face
-functions along the base) needs it. Same proof (the differential of the inclusion of the chart
-manifold `B ⊆ H` is injective by `exists_smoothChartedBase_OBD`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -20,11 +9,10 @@ noncomputable section
 open Set Function Metric Manifold Topology
 open scoped ContDiff Manifold Topology
 open DifferentialGeometry DifferentialGeometry.Topology.Manifold
-open GC.Endpoint GC.GraphManifold GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-/-- **A stage over `W` from embedded parametrizations of the base.** -/
 theorem exists_stageProj_of_charts_embedded_OBD {W : CompactCarrier.{0}} {k : ℕ}
     {H : Type} [NormedAddCommGroup H] [NormedSpace ℝ H] [FiniteDimensional ℝ H]
     (f : W.Carrier → H) {X : Set W.Carrier} (hX : IsOpen X) (hXi : X ⊆ (W.interior : Set W.Carrier))

@@ -7,11 +7,10 @@ open Set Function Manifold DifferentialGeometry DifferentialGeometry.Geometry
 open DifferentialGeometry.Integral.Measure MeasureTheory
 open scoped Manifold ContDiff ENNReal
 universe u
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 variable {H : FiniteVolumeHyperbolicModel.{u}}
 
-/-- Deep cusp points, ball radius `ρ`: the window bound turns thickness into a depth bound. -/
 theorem height_le_of_thick_gen_S35 (T : HyperbolicTruncation H) (i : Fin T.count) {A : ℝ}
     (hA : 0 ≤ A)
     (hvol : ∀ a b : ℝ, 0 ≤ a → a ≤ b → riemannianVolumeMeasure (𝓡 3) H.Carrier H.metric
@@ -56,7 +55,6 @@ theorem height_le_of_thick_gen_S35 (T : HyperbolicTruncation H) (i : Fin T.count
     Real.log_le_log (by positivity) (by linarith)
   linarith
 
-/-- **HPI07, logarithmic form, ball radius `ρ`.** -/
 theorem hpi07_log_bound_gen_S35 (T : HyperbolicTruncation H) (x : H.Carrier) {ρ : ℝ}
     (hρ : 0 < ρ) :
     ∃ C₀ C₁ : ℝ, 0 ≤ C₀ ∧ 0 ≤ C₁ ∧ ∀ w : ℝ, 0 < w → w ≤ 1 → ∀ y : H.Carrier,
@@ -108,8 +106,6 @@ theorem hpi07_log_bound_gen_S35 (T : HyperbolicTruncation H) (x : H.Carrier) {ρ
       have := le_max_right D0 0
       linarith
 
-/-- **(G1a)** HPI07 matching radius for an arbitrary ball radius `ρ > 0`:
-`vol B(y,ρ) ≥ 4w` forces `d(x,y) < 1/(2w)`. -/
 theorem hpi07_matching_radius_gen_S35 (T : HyperbolicTruncation H) (x : H.Carrier) {ρ : ℝ}
     (hρ : 0 < ρ) :
     ∃ w₀ : ℝ, 0 < w₀ ∧ ∀ w : ℝ, 0 < w → w ≤ w₀ → ∀ y : H.Carrier,
@@ -157,8 +153,6 @@ theorem hpi07_matching_radius_gen_S35 (T : HyperbolicTruncation H) (x : H.Carrie
   change riemannianEDistOf H.metric x y < ENNReal.ofReal (1 / (2 * w))
   exact lt_of_le_of_lt hd ((ENNReal.ofReal_lt_ofReal_iff (by positivity)).mpr hkey)
 
-/-- **(G1b)** Static half of Case 2: a hyperbolic point outside the closed ball `B̄(x, n/2)`
-has `vol B(y, ρ) < 4/n` once `n` is large. -/
 theorem outer_thin_static_S35 (T : HyperbolicTruncation H) (x : H.Carrier) {ρ : ℝ}
     (hρ : 0 < ρ) :
     ∃ n₀ : ℝ, 0 < n₀ ∧ ∀ n : ℝ, n₀ ≤ n → ∀ y : H.Carrier,
@@ -181,4 +175,4 @@ theorem outer_thin_static_S35 (T : HyperbolicTruncation H) (x : H.Carrier) {ρ :
   rw [h3] at h2
   exact le_of_lt (show riemannianEDistOf H.metric x y < ENNReal.ofReal (n / 2) from h2)
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

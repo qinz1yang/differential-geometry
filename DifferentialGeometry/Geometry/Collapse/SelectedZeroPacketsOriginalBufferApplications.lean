@@ -1,23 +1,12 @@
 import DifferentialGeometry.Geometry.Collapse.SelectedZeroPacketsOriginalBuffer
 
-/-!
-# Consumer of LCP04: each zero-stratum point sits in one selected packet
-
-`exists_selected_zero_packets_of_original_buffer` applied once: every point `q` of the LC16 zero
-stratum lies in the open tenth-radius ball of a selected center `i`; that center's whole closed
-shell `[r_i/10, 10 r_i]` has nonzero rank and carries the ORIGINAL radial coordinate
-`(ρ x)⁻¹ (d(i,·) - d(i,x))`; and the model attached to `i` has at most one end. The hypotheses
-at the selected centers are the original buffer and the original model, cone, map and radial
-function data — no comparison hypothesis.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Bundle Manifold Set Metric
 open scoped Topology ContDiff Manifold ENNReal
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 open DifferentialGeometry
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Comparison.Toponogov
@@ -33,7 +22,6 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-/-- **Every zero-stratum point lies in one selected zero packet (consumer of LCP04).** -/
 theorem exists_selected_zero_packet_of_mem_zero_stratum (hE : Module.finrank ℝ E = 3)
     {β : ℕ → ℝ} (hβ : 0 < β 1) (hβone : β 1 < 1) {ζ : ℝ} (hβζ : β 1 < ζ) (hζone : ζ < 1) :
     ∃ ε δ' Λ' : ℝ, 0 < ε ∧ 0 < δ' ∧ 0 < Λ' ∧

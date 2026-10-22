@@ -10,7 +10,7 @@ open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+namespace DifferentialGeometry.RicciFlow.Extinction.Width
 
 open CurveShortening
 
@@ -134,4 +134,4 @@ theorem rfs_plateau_upper_comparison_of_diskCompetitorMinimizer_and_firstVariati
     gamma hgamma hemb himm hctr u sigma htrace hconformal hharmonic hmin Phi hPhi hid hboundary
     V.flux_integrable V.hasDerivWithinAt
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+end DifferentialGeometry.RicciFlow.Extinction.Width

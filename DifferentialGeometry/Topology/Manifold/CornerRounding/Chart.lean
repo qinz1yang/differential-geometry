@@ -6,17 +6,6 @@ Authors: Yuan Liao
 import DifferentialGeometry.Topology.Manifold.CornerRounding.RoundedMin
 import DifferentialGeometry.Topology.Manifold.AmbientCornerRounding
 
-/-!
-# The rounded piece is homeomorphic to the cornered piece
-
-In a product chart `e : M ⊇ U ≅ P × ℝ²` (`P` compact, e.g. the circle fibre) in which the piece is
-the quadrant `{a ≥ 0, b ≥ 0}` and the complementary side is `{a ≤ 0} ∪ {b ≤ 0}`, the PC smooth
-Schoenflies homeomorphism `PartialDiffeomorph.exists_homeomorph_smoothAbs_corner` carries the piece
-ONTO the regularized-minimum piece `{roundedMin ε a b ≥ 0}` and the complementary side ONTO
-`{roundedMin ε a b ≤ 0}`.  It is the product of the identity of `P` with a plane homeomorphism, the
-identity off a compact subset of the chart, and a local diffeomorphism off the corner `P × {0}`.
--/
-
 set_option autoImplicit false
 
 open Set Metric
@@ -61,9 +50,6 @@ private theorem reflexSet_eq {X P : Type*} [TopologicalSpace X] [TopologicalSpac
     refine ⟨e x, ⟨e.map_source hx, ?_⟩, e.left_inv hx⟩
     exact roundedMin_nonpos_iff.mp hS
 
-/-- **Chart form of corner rounding.**  In a product chart in which the piece is the quadrant, the
-PC corner homeomorphism maps the piece onto the regularized-minimum piece and the complementary
-side onto the rounded complementary side (the same arc on both sides). -/
 theorem exists_homeomorph_roundedMin_corner
     {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup F] [NormedSpace ℝ F]

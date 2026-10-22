@@ -2,16 +2,12 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FibrePl
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Orientation
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
 
-/-!
-Actual positive Euclidean ball charts for the same reparameterized bounded spherical caps.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-open Set Function Filter Metric TopologicalSpace GC.GraphManifold.MixedBoundaryCertificate
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold GC.Seifert
+open Set Function Filter Metric TopologicalSpace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.MixedBoundaryCertificate
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
 open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Manifold
 open scoped Manifold ContDiff Topology
 
@@ -19,7 +15,7 @@ universe u
 
 attribute [local instance] Handle.closedCellChartedSpaceSucc Handle.closedCellIsManifold
 
-namespace GC.GraphManifold.MixedBoundaryCertificate
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.MixedBoundaryCertificate
 
 variable {C : CompactCarrier.{u}} (B : MixedBoundaryCertificate C)
 
@@ -70,9 +66,9 @@ theorem capBallAmbientExtension_zero (i : Fin B.sphereCount) :
   apply norm_eq_zero.mp
   rw [B.capBallAmbientExtension_norm, norm_zero]
 
-end GC.GraphManifold.MixedBoundaryCertificate
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.MixedBoundaryCertificate
 
-namespace GC.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 variable {W : CompactCarrier.{u}}
   (d : PartialDiffeomorph sphereSignedCollarModel W.model
@@ -171,7 +167,6 @@ theorem boundedPlugCapBallChart_closedTwo (i : Fin 2) :
   have hx' := mem_closedBall_zero_iff.mp hx
   linarith
 
-
 set_option backward.isDefEq.respectTransparency false in
 private def boundedPlugCapCellCorrection (i : Fin 2) :
     ClosedCell 3 ≃ₘ⟮𝓡∂ 3, 𝓡∂ 3⟯ ClosedCell 3 :=
@@ -262,7 +257,6 @@ theorem boundedPlugCapBallChart_boundary (i : Fin 2) (z : ClosureSphere.{u}) :
   rw [hv, boundedPlugSideBallMap_cap _ _ _ _ _ _ _ _ _ _ _ (by
     exact (closureSphereToBall _).property), B.boundedPlugWholeCap_boundary]
   rfl
-
 
 set_option backward.isDefEq.respectTransparency false in
 private theorem boundedPlugCapBallMap_center (i : Fin 2) :
@@ -403,7 +397,6 @@ theorem boundedPlugCapBallChart_positive (i : Fin 2)
   rw [he, ManifoldOrientation.restrictOpen_orientation, hO] at hp
   exact hp
 
-
 set_option backward.isDefEq.respectTransparency false in
 def boundedPlugCapBallChartData (i : Fin 2) :
     BallChart 3 (capBallB d hs hI A hA hav).sphereCapCarrier.model
@@ -425,4 +418,4 @@ theorem boundedPlugCapBallChart_target_interior (i : Fin 2) :
   rw [P.right_inv hy] at ht
   exact ht
 
-end GC.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

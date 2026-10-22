@@ -12,7 +12,7 @@ open Set TopologicalSpace DifferentialGeometry DifferentialGeometry.CheegerGromo
 open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Geometry.Riemannian
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.StandardCap
 
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 private local instance (U : Opens E3) : SigmaCompactSpace U :=
@@ -241,4 +241,4 @@ theorem exists_uniform_metricTruncation_derivative_bound (k : ℕ) :
       rw [← transported_truncation g R hR hlarge, transported_norm, hqx] at hh
       exact hh.trans (mul_le_mul_of_nonneg_right (le_max_right _ _) hB)
 
-end DifferentialGeometry.PDE.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.StandardCap

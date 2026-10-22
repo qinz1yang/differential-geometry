@@ -2,21 +2,17 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.MobiusR
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.LensCover
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.MobiusTwistedCover
 
-/-!
-The regular two-sheeted normalized cover of the actual Möbius bundle carrier.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Metric
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
 open scoped Manifold ContDiff Topology ComplexConjugate
 
 universe u
 
-namespace GC.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 attribute [local instance] finrank_real_complex_fact'
 
@@ -715,4 +711,4 @@ theorem exists_twistedIBundle_singlePieceRaw :
     mobiusPresentation.external mobiusPresentation.external_exhausted
   exact ⟨G, rfl, rfl, rfl⟩
 
-end GC.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

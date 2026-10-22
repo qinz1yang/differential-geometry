@@ -1,26 +1,16 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.EdgeCircleProductKernelECM
 
-/-!
-# Consumer of the E4 kernel: the old D2S1 conclusion (a circle-fibred piece is a solid torus)
-
-The product `T : D² × S¹ ≃ₘ M` of `edge_circle_product_kernel_ECM` composed with the standard
-parametrization of the solid torus by `D² × S¹` recovers the tree's D2S1 output
-(`nonempty_solidTorus_diffeomorph_of_liftFlow`: `Nonempty` of a diffeomorphism from the standard
-solid torus onto `M`), now for an AMBIENT disk chart (`ι ∘ fibre` a smooth embedding for a smooth
-`ι : M → N`) and with the fibre-preserving map available.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 local instance diskChartsKernelApp_ECM : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
@@ -28,8 +18,6 @@ local instance diskChartsKernelApp_ECM : ChartedSpace (EuclideanHalfSpace 2) (Cl
 local instance diskSmoothKernelApp_ECM : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellIsManifold 1
 
-/-- **Consumer.** The oriented compact connected disk bundle `p : M → S¹` over the circle with an
-ambient smooth disk chart is diffeomorphic to the standard solid torus. -/
 theorem nonempty_solidTorus_of_product_kernel_ECM {M : Type u} [TopologicalSpace M]
     [ChartedSpace (EuclideanHalfSpace 3) M] [IsManifold (𝓡∂ 3) ∞ M] [CompactSpace M] [T2Space M]
     [ConnectedSpace M] (oM : ManifoldOrientation (𝓡∂ 3) M 3) {E' : Type*}
@@ -49,4 +37,4 @@ theorem nonempty_solidTorus_of_product_kernel_ECM {M : Type u} [TopologicalSpace
     ((closedCellUnitDiscDiffeomorph.{u}.symm).prodCongr (Diffeomorph.refl (𝓡 1) Circle ∞))).trans
       T⟩
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

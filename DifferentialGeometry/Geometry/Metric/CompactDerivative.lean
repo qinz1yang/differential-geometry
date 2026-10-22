@@ -1,8 +1,6 @@
 import DifferentialGeometry.Geometry.Metric.QuadraticBounds.Unit
 import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 
-
-
 noncomputable section
 
 open Bundle Manifold DifferentialGeometry Filter Set

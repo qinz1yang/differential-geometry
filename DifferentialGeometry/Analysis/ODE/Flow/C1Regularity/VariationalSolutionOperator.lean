@@ -1,8 +1,6 @@
 import DifferentialGeometry.Analysis.ODE.Flow.Defs
 
-
 noncomputable section
-
 
 open Set Function Filter Metric Asymptotics Real
 open scoped Topology NNReal

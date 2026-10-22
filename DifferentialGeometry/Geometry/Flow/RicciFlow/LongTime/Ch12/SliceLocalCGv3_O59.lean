@@ -6,22 +6,6 @@ import DifferentialGeometry.Geometry.Metric.Distance.LocalBall
 import DifferentialGeometry.Geometry.Metric.Distance.MetricLocality
 import DifferentialGeometry.Geometry.Comparison.RadialHessianLowerBound
 
-/-!
-# CH12-O59, group 1: slice-form local Cheeger–Gromov extraction with distance and curvature
-clauses (`[FROZEN] CH12-O59 G1`)
-
-Copy-extension of `sliceLocalCG_O55`: the same engine run, with the additional output clauses
-* RADIAL: `d_gs(y, φ x) → d_L(x₀, x)` uniformly on compact sets;
-* PAIR: `d_gs(φ x, φ x') → d_L(x, x')` uniformly on compact sets inside `B_L(x₀, Rb/3)`
-  (lead ruling O59 (1), `[FROZEN v3] CH12-O59 LIMP`);
-* SEC: the limit has nonnegative sectional curvature, from an almost-nonnegative input `hsec`;
-* SCB: the limit scalar curvature is bounded on the balls `B_L(x₀, r)`, `r < Rb`.
-
-The two distance clauses come from the generic two-sided comparison `dist_two_sided_O59`
-(`edistOf_map_le_of_metric_upper_on_ball` + `riemannianBallOf_subset_image_of_metric_lower`
-+ injectivity of the partial diffeomorphism on its source).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -30,10 +14,10 @@ open Set Filter
 open DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -44,7 +28,6 @@ variable {LM : Type*} [TopologicalSpace LM] [ChartedSpace ThreeSpace LM]
   {N : Type*} [TopologicalSpace N] [ChartedSpace ThreeSpace N]
   [IsManifold ThreeModel ∞ N] [T2Space N]
 
-/-- Closed balls inside a compact closed ball of larger radius are compact. -/
 theorem isCompact_closedBall_of_le_O59 (gL : SmoothRiemannianMetric ThreeModel LM) {O : LM}
     {R R' : ℝ} (hcpt : IsCompact (riemannianClosedBallOf gL O R)) (hR : R' ≤ R) :
     IsCompact (riemannianClosedBallOf gL O R') :=
@@ -52,8 +35,6 @@ theorem isCompact_closedBall_of_le_O59 (gL : SmoothRiemannianMetric ThreeModel L
     (DifferentialGeometry.Geometry.Metric.isClosed_riemannianClosedBallOf gL O R')
     (fun _ hz => le_trans hz (ENNReal.ofReal_le_ofReal hR))
 
-/-- **Two-sided distance comparison** through a partial diffeomorphism with
-`(1 - ε) gL ≤ Φ^* h ≤ (1 + ε) gL` on its source. -/
 theorem dist_two_sided_O59 (gL : SmoothRiemannianMetric ThreeModel LM)
     (h : SmoothRiemannianMetric ThreeModel N)
     (Φ : PartialDiffeomorph ThreeModel ThreeModel LM N ∞) {O x : LM} {ε R D : ℝ}
@@ -81,8 +62,7 @@ theorem dist_two_sided_O59 (gL : SmoothRiemannianMetric ThreeModel LM)
   have hdR : riemannianEDistOf gL O x < ENNReal.ofReal R := by
     rw [← ENNReal.ofReal_toReal hfin]
     exact (ENNReal.ofReal_lt_ofReal_iff hR0).mpr (lt_of_le_of_lt hD hDR')
-  -- upper bound
-  have hU := PDE.RicciFlow.Perelman.KappaSolutions.edistOf_map_le_of_metric_upper_on_ball
+  have hU := DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.edistOf_map_le_of_metric_upper_on_ball
     gL h Φ O x hR0 (Real.sqrt_pos.mpr (by linarith : (0 : ℝ) < 1 + ε)) hsub
     (fun z hz v => by
       rw [Real.sq_sqrt (by linarith)]
@@ -100,7 +80,6 @@ theorem dist_two_sided_O59 (gL : SmoothRiemannianMetric ThreeModel LM)
   have hau : a ≤ Real.sqrt (1 + ε) * d := by
     have := ENNReal.toReal_mono (ENNReal.mul_ne_top ENNReal.ofReal_ne_top hfin) hU
     rwa [ENNReal.toReal_mul, ENNReal.toReal_ofReal (Real.sqrt_nonneg _)] at this
-  -- lower bound: `√(1-ε) d ≤ a`
   set c := Real.sqrt (1 - ε) with hc_def
   have hc0 : 0 < c := Real.sqrt_pos.mpr (by linarith)
   have hstep : ∀ η : ℝ, 0 < η → (a + η) / c + 2 * η ≤ R → d ≤ (a + η) / c + 2 * η := by
@@ -166,7 +145,6 @@ theorem dist_two_sided_O59 (gL : SmoothRiemannianMetric ThreeModel LM)
   · nlinarith only [hau', hεd]
   · nlinarith only [hal, hεd]
 
-/-- The supremum radius of a compact set inside an open ball. -/
 theorem exists_radius_of_compact_O59 (gL : SmoothRiemannianMetric ThreeModel LM) (x₀ : LM)
     {K : Set LM} (hK : IsCompact K) {ρ : ℝ} (hρ : 0 < ρ)
     (hKρ : ∀ x ∈ K, riemannianEDistOf gL x₀ x < ENNReal.ofReal ρ) :
@@ -184,7 +162,6 @@ theorem exists_radius_of_compact_O59 (gL : SmoothRiemannianMetric ThreeModel LM)
   · rw [ENNReal.ofReal_toReal hfin]
     exact hmax hx
 
-/-- Choice of the metric-comparison constant. -/
 theorem exists_eps_O59 {r R ε' : ℝ} (hr : 0 ≤ r) (hrR : r < R) (hε' : 0 < ε') :
     ∃ ε : ℝ, 0 < ε ∧ ε < 1 ∧ (1 + ε) * r < (1 - ε) * R ∧ ε * r < ε' := by
   have hR : 0 < R := lt_of_le_of_lt hr hrR
@@ -229,8 +206,6 @@ private theorem nonneg_of_scaled_lower_O59 {s P : ℝ} (hP : 0 ≤ P)
     simpa only [mul_one] using mul_le_mul_of_nonneg_left hratio hδ.le
   linarith only [h1, h2]
 
-/-- **Slice-form local Cheeger–Gromov extraction with distance and curvature clauses**
-(`[FROZEN] CH12-O59 G1`). -/
 theorem sliceLocalCGv3_O59 (M : ℕ → Type u) [∀ n, TopologicalSpace (M n)]
     [∀ n, ChartedSpace ThreeSpace (M n)] [∀ n, IsManifold ThreeModel ∞ (M n)]
     [∀ n, SigmaCompactSpace (M n)] [∀ n, T2Space (M n)]
@@ -323,7 +298,6 @@ theorem sliceLocalCGv3_O59 (M : ℕ → Type u) [∀ n, TopologicalSpace (M n)]
     intro K hK
     obtain ⟨k0, hk0⟩ := F'.source_subset hK
     exact eventually_atTop.mpr ⟨k0, hk0⟩
-  -- the radial comparison, with finiteness
   have hrad : ∀ K : Set L.M, IsCompact K → ∀ ε' : ℝ, 0 < ε' → ∀ᶠ k in atTop, ∀ x ∈ K,
       riemannianEDistOf (scaleMetric (Q (f k)) (hQ (f k)) (g (f k))) (y (f k))
           (F'.map k x) ≠ ⊤ ∧
@@ -355,7 +329,7 @@ theorem sliceLocalCGv3_O59 (M : ℕ → Type u) [∀ n, TopologicalSpace (M n)]
     f, hf, fun k => F'.map k, fun k => F'.source k, ⟨fun k => F'.source_open k, hsrc,
       fun k => F'.base_mem k, fun k => (F'.partialDiffeomorph k).contMDiffOn⟩,
     fun k => F'.basepoint_map k, hradial, hcl, ?_, hbounds, ?_, ?_, ?_, ?_, ?_⟩
-  · -- CAPTURE
+  ·
     intro R hR
     have hev : ∀ᶠ k in atTop, R < r k :=
       (tendsto_order.mp hrlim).1 R hR
@@ -367,21 +341,21 @@ theorem sliceLocalCGv3_O59 (M : ℕ → Type u) [∀ n, TopologicalSpace (M n)]
     exact ⟨(F'.partialDiffeomorph k).symm w,
       (F'.partialDiffeomorph k).toPartialEquiv.map_target hwt,
       (F'.partialDiffeomorph k).toPartialEquiv.right_inv hwt⟩
-  · -- SCALAR
+  ·
     intro K hK ε hε
     obtain ⟨k0, hk0⟩ :=
-    DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.pointedScalar_uniform_on_compact_of_canonical_domains C hdomain K hK ε hε
+    DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.pointedScalar_uniform_on_compact_of_canonical_domains C hdomain K hK ε hε
     refine eventually_atTop.mpr ⟨k0, fun k hk x hx => ?_⟩
     have h := (hk0 k hk).2 x hx
     change |metricScalarAt (scaleMetric (Q (f k)) (hQ (f k)) (g (f k))) (F'.map k x) -
       metricScalarAt L.metric x| < ε at h
     rw [metricScalarAt_scaleMetric] at h
     rwa [div_eq_inv_mul]
-  · -- RADIAL
+  ·
     intro K hK ε hε
     filter_upwards [hrad K hK ε hε] with k hk x hx
     exact (hk x hx).2
-  · -- PAIR
+  ·
     intro K hK hK3 ε' hε'
     obtain ⟨r₁, hr₁0, hr₁, hKr⟩ :=
       exists_radius_of_compact_O59 L.metric L.basepoint hK (by linarith only [hRb]) hK3
@@ -422,7 +396,7 @@ theorem sliceLocalCGv3_O59 (M : ℕ → Type u) [∀ n, TopologicalSpace (M n)]
       (F'.partialDiffeomorph k) hε0 hε1 hcpt (hball.trans hk)
       (fun z hz v => hkb z hz v) hxs' hfin hle hεR
     exact lt_of_le_of_lt key.2 hεr
-  · -- SEC
+  ·
     intro x v w
     have hconv : ∀ K : Set L.M, IsCompact K →
         metricSourceConvergesOn (I := ThreeModel) F'
@@ -432,7 +406,7 @@ theorem sliceLocalCGv3_O59 (M : ℕ → Type u) [∀ n, TopologicalSpace (M n)]
         funext hdomain
       have := C.converges K hK 2
       rwa [hD] at this
-    have hlim := PDE.RicciFlow.Perelman.KappaSolutions.pointedRm04_tendsto_of_canonical_metric_convergence
+    have hlim := DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.pointedRm04_tendsto_of_canonical_metric_convergence
       hconv x v w w v
     set d := (riemannianEDistOf L.metric L.basepoint x).toReal with hd_def
     have hfx : riemannianEDistOf L.metric L.basepoint x ≠ ⊤ := ne_top_of_lt (hradial x)
@@ -475,7 +449,7 @@ theorem sliceLocalCGv3_O59 (M : ℕ → Type u) [∀ n, TopologicalSpace (M n)]
       nonneg_of_scaled_lower_O59 hgram hge
     rw [zero_mul]
     exact h0
-  · -- SCB
+  ·
     intro r₀ hr₀
     have hcont : Continuous (fun x : L.M => metricScalarAt L.metric x) :=
       (metricScalar_smooth L.metric).continuous
@@ -484,6 +458,6 @@ theorem sliceLocalCGv3_O59 (M : ℕ → Type u) [∀ n, TopologicalSpace (M n)]
     have := hCb x (le_of_lt hx)
     exact (le_abs_self _).trans (by simpa [Real.norm_eq_abs] using this)
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime
 
 end

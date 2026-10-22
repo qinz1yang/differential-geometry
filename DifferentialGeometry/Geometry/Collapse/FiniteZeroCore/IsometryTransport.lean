@@ -2,19 +2,6 @@ import DifferentialGeometry.Geometry.Metric.Approximation.PointedConvergence
 import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 import DifferentialGeometry.Geometry.Metric.Scaling.RescaleGeometry
 
-/-!
-# Isometry transports of pointed convergence and of cone approximations (LFR49 (d))
-
-LFR49's noncompact branch replaces the model `N` of LFR14 by its carrier `N'` (lane LFR49-A),
-which is isometric to `N` through `κ : N' ≃ᵢ N`. The two metric inputs of the LC61 kernel move
-along `κ`:
-
-* `pointedGHConverges_of_isometryEquiv`: pointed Gromov–Hausdorff convergence to `(N, q)` gives
-  convergence to `(N', κ⁻¹ q)` (post-compose every ball approximation with `κ⁻¹`);
-* `hcone_of_isometryEquiv`: Kleiner–Lott approximations of the blow-downs `(R⁻¹ N, q)` to a cone
-  give those of `(R⁻¹ N', κ⁻¹ q)` (pre-compose with `κ`, an isometry of the rescaled metrics too).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -23,9 +10,8 @@ open Set Metric
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
-/-- **Pointed convergence transports along an isometry equivalence of the limit.** -/
 theorem pointedGHConverges_of_isometryEquiv {Y : ℕ → Type*} [∀ i, MetricSpace (Y i)]
     {N N' : Type*} [MetricSpace N] [MetricSpace N'] (κ : N' ≃ᵢ N) {P : ∀ i, Y i} {q : N}
     (h : PointedGHConverges P q) : PointedGHConverges P (κ.symm q) := by
@@ -48,7 +34,6 @@ theorem pointedGHConverges_of_isometryEquiv {Y : ℕ → Type*} [∀ i, MetricSp
   rw [← κ.dist_eq, κ.apply_symm_apply]
   exact hx
 
-/-- An isometry equivalence is an isometry equivalence of the rescaled metrics. -/
 theorem dist_rescale_isometryEquiv {N N' : Type*} (mN : MetricSpace N) (mN' : MetricSpace N')
     (κ : @IsometryEquiv N' N mN'.toPseudoEMetricSpace mN.toPseudoEMetricSpace) (c : ℝ)
     (hc : 0 < c) (x y : N') :
@@ -57,7 +42,6 @@ theorem dist_rescale_isometryEquiv {N N' : Type*} (mN : MetricSpace N) (mN' : Me
   congr 1
   exact (@IsometryEquiv.dist_eq N' N mN'.toPseudoMetricSpace mN.toPseudoMetricSpace κ x y).symm
 
-/-- **Cone approximations of blow-downs transport along an isometry equivalence.** -/
 theorem hcone_of_isometryEquiv {N N' C : Type*} [mN : MetricSpace N] [mN' : MetricSpace N']
     [mC : MetricSpace C] (κ : N' ≃ᵢ N) {q : N} {o : C}
     (hcone : ∀ τ : ℝ, 0 < τ → τ < 1 → ∃ R₀ : ℝ, ∀ R : ℝ, ∀ hR : 0 < R, R₀ ≤ R →
@@ -68,7 +52,6 @@ theorem hcone_of_isometryEquiv {N N' C : Type*} [mN : MetricSpace N] [mN' : Metr
   obtain ⟨R₀, hR₀⟩ := hcone τ hτ hτ1
   refine ⟨R₀, fun R hR hRR => ?_⟩
   obtain ⟨φ⟩ := hR₀ R hR hRR
-  -- plain functions, before the rescaled instances are installed
   obtain ⟨f, hfdef⟩ : ∃ f : N' → N, f = κ := ⟨κ, rfl⟩
   obtain ⟨finv, hfinvdef⟩ : ∃ finv : N → N', finv = κ.symm := ⟨κ.symm, rfl⟩
   have hffinv : ∀ z, f (finv z) = z := fun z => by rw [hfdef, hfinvdef]; exact κ.apply_symm_apply z

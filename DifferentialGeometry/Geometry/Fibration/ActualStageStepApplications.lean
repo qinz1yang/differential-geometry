@@ -1,24 +1,13 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageStepPoint
 import DifferentialGeometry.Geometry.Fibration.ActualStageCloudInputs
 
-/-!
-# GAF02's stage step at one point on the actual stage data
-
-* `gafCloud_preimage_ratio_two_GAF5`: two preimages of a core cloud point have comparable scales,
-  `3/5 ρ(q) ≤ ρ(sel x) ≤ 5/3 ρ(q)` (stage `0`: equal; stages `1, 2`: CFS07 at distance zero) — the
-  two-sided form of `gafCloud_preimage_ratio_GAF4`.
-* `gafStage_step_value_GAF5`, `gafStage_step_deriv_GAF5`: `stage_step_value_point_GAF5` /
-  `stage_step_deriv_point_GAF5` at an actual stage (`Q = gafStageQ st`, `S = gafCloud st`,
-  `F = 𝓔⁰`, any selection over `S̃_st`), with the preimage ratio discharged.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -42,8 +31,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
 variable (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
   (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V)
 
-/-- **Two preimages of a core cloud point, both directions**: for every selection over `S̃_st`,
-every preimage `q` of `x ∈ S_st` has `3/5 ρ(q) ≤ ρ(sel x) ≤ 5/3 ρ(q)`. -/
 theorem gafCloud_preimage_ratio_two_GAF5 (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
     (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4) (st : Fin 3)
     (sel : BlockSpace (fun _ : CGPTag L Z => ℝ²) → X)
@@ -91,9 +78,6 @@ theorem gafCloud_preimage_ratio_two_GAF5 (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
         simp)
     exact hmc
 
-/-- **GAF02's value step at an actual stage** (`stage_step_value_point_GAF5` with
-`Q = gafStageQ st`, `S = gafCloud st`, `F = 𝓔⁰`; the preimage ratio is
-`gafCloud_preimage_ratio_two_GAF5`). -/
 theorem gafStage_step_value_GAF5 (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
     (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4) (st : Fin 3)
     (sel : BlockSpace (fun _ : CGPTag L Z => ℝ²) → X)
@@ -115,9 +99,6 @@ theorem gafStage_step_value_GAF5 (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
     hE0 hE hPst (cgpGlobalMap L Z) f (hρ p) hloc
     (gafCloud_preimage_ratio_two_GAF5 L Z hΔ hΛ hsmall st sel hsel) hprior
 
-/-- **GAF02's derivative step at an actual stage** (`stage_step_deriv_point_GAF5` with
-`Q = gafStageQ st`, `S = gafCloud st`, `F = 𝓔⁰`; the preimage ratio is
-`gafCloud_preimage_ratio_two_GAF5`). -/
 theorem gafStage_step_deriv_GAF5 (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
     (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4) (st : Fin 3)
     (sel : BlockSpace (fun _ : CGPTag L Z => ℝ²) → X)

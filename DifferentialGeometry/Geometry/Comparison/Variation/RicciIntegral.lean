@@ -653,7 +653,6 @@ theorem integral_ricciTensor_le_of_endpoint_bound
   rw [hSplit]
   linarith
 
-
 section ClassicalIndex
 
 variable [NeZero (Module.finrank Real E)] [SigmaCompactSpace M]
@@ -1144,7 +1143,6 @@ theorem weighted_ricci_integral_le_of_minimising_geodesic
   exact weighted_ricci_integral_le_aux
     (I := I) g hEnorm gamma hL hgamma hgeo hmin hunit
       phi hphi hphi0 hphiL
-
 
 end ClassicalIndex
 end DifferentialGeometry.Geometry.Riemannian.Variation

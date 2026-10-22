@@ -4,11 +4,10 @@ import DifferentialGeometry.Geometry.Connection.ChartFrame.ChartSection
 import DifferentialGeometry.Geometry.Connection.LeviCivita.Chart.Metric
 import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Inner.InnerBridge
 
-
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Manifold Set Filter
 open DifferentialGeometry.Geometry
@@ -53,7 +52,6 @@ private theorem cylinder_mfderiv_prodMap_space (x : SpatialNeckCylinder)
   rw [mfderiv_prodMap hf mdifferentiableAt_id, mfderiv_id]
   rfl
 
-
 theorem cylinder_trivToE (p x : SpatialNeckCylinder)
     (hx : x.1 ∈ (chartAt SphereModel p.1).source)
     (v : TangentSpace SpatialNeckCylinderModel x) :
@@ -68,7 +66,6 @@ theorem cylinder_trivToE (p x : SpatialNeckCylinder)
   rw [cylinder_mfderiv_prodMap_space x _ (mdifferentiableAt_extChartAt hx)]
   rw [trivToE, TangentBundle.continuousLinearMapAt_trivializationAt hx]
   rfl
-
 
 theorem cylinder_trivFromE (p x : SpatialNeckCylinder)
     (hx : x.1 ∈ (chartAt SphereModel p.1).source) (v : CylinderModel) :
@@ -91,7 +88,6 @@ theorem cylinder_trivFromE (p x : SpatialNeckCylinder)
   · have hh := congrArg (trivFromE (I := 𝓡 2) p.1 x.1) (congrArg Prod.fst hpair)
     exact (trivFromE_trivToE (I := 𝓡 2) p.1 hsphere w.1).symm.trans hh
   · exact hsecond
-
 
 theorem shrinkingCylinder_chartGramBilin (s : ℝ) (hs : s < 1)
     (p x : SpatialNeckCylinder) (hx : x.1 ∈ (chartAt SphereModel p.1).source) :
@@ -118,7 +114,6 @@ theorem shrinkingCylinder_chartGramBilin (s : ℝ) (hs : s < 1)
     _ = _ := by
       simp only [lineProductMetricForm_apply, chartGramBilin_eq_innerJinv,
         modelInnerAt_apply, chartJinv_apply, ContinuousLinearEquiv.symm_apply_apply]
-
 
 theorem shrinkingCylinder_chartGramBilin_in_coordinates (s : ℝ) (hs : s < 1)
     (p : SpatialNeckCylinder) (y : CylinderModel)
@@ -159,7 +154,6 @@ private theorem chartGramBilin_coordinates_differentiableAt
   refine DifferentiableAt.fun_sum (fun j _ => ?_)
   exact (chartGramOnE_differentiableAt_int g p i j hy).smul_const _
 
-
 theorem shrinkingCylinder_chartGramBilin_hasFDerivAt (s : ℝ) (hs : s < 1)
     (p : SpatialNeckCylinder) (y : CylinderModel)
     (hy : y ∈ (extChartAt SpatialNeckCylinderModel p).target) :
@@ -181,7 +175,6 @@ theorem shrinkingCylinder_chartGramBilin_hasFDerivAt (s : ℝ) (hs : s < 1)
     with u hu
   exact shrinkingCylinder_chartGramBilin_in_coordinates s hs p u hu
 
-
 theorem shrinkingCylinder_chartGramBilin_fderiv (s : ℝ) (hs : s < 1)
     (p : SpatialNeckCylinder) (y : CylinderModel)
     (hy : y ∈ (extChartAt SpatialNeckCylinderModel p).target) :
@@ -193,4 +186,4 @@ theorem shrinkingCylinder_chartGramBilin_fderiv (s : ℝ) (hs : s < 1)
           ((extChartAt (𝓡 2) p.1).symm u)) y.1) (2 * (1 - s)) :=
   (shrinkingCylinder_chartGramBilin_hasFDerivAt s hs p y hy).fderiv
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

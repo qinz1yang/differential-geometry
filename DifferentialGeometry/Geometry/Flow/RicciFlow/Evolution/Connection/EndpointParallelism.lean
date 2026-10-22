@@ -3,7 +3,7 @@ import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.ConnectionEv
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle Filter Set
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Curvature
@@ -41,4 +41,4 @@ theorem LeviCivita_eq_zero_right_endpoint
   exact (tendstoUniformlyOn_chartChristoffel_right_endpoint S hS R α hab hcarrier
     hregular hK hchart hU hUchart hUK hmetric hShi i j k).tendsto_at hxU
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

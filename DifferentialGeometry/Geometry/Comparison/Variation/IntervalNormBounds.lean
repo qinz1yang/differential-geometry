@@ -1,7 +1,6 @@
 import DifferentialGeometry.Geometry.Comparison.Variation.TailNormBounds
 import DifferentialGeometry.Geometry.Comparison.Variation.FirstVariation.Basic
 
-
 noncomputable section
 
 namespace DifferentialGeometry.Geometry.Riemannian.Variation

@@ -5,37 +5,22 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.OuterTransferF
 
 set_option autoImplicit false
 
-/-!
-# CH12-S47 (G2): A09 from cores, v3 -- `hG2`, `hNP`, `hTrans` discharged
-
-`exists_late_cut_family_of_cores_v2_O17` (O17 G3) left the inline binders `hG2`, `hNP` (proved as
-`collarNegativePlane_S16` and `exists_negative_plane_of_nearlyCuspidal_S27`, but unimportable
-together with the S29/S35 chain: duplicate `CuspEmbedding.isOpen_image`, fixed by CH12-S47 FIX) and
-`hTrans` (proved as `hTrans_S40`).  Here they are supplied by the proved theorems; the remaining
-inputs are the buffered cores `B`, the truncation `base`, `hNCB` (S51) and `hNC`.
--/
-
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Topology
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry
-open GC.Endpoint GC.GraphManifold DifferentialGeometry.Geometry.Hyperbolic Set
-open GC.Topology GC.LongTime
+open DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Geometry.Hyperbolic Set
+open DifferentialGeometry.Topology DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff ENNReal
 
 universe u
 
-namespace GC.LongTime.Ch12
-
-/-- **A09 from cores, v3 (CH12-S47 G2).**  Conclusion verbatim `exists_late_cut_family`.  As
-`exists_late_cut_family_of_cores_v2_O17` with `hG2 := collarNegativePlane_S16 K`,
-`hNP := exists_negative_plane_of_nearlyCuspidal_S27` and `hTrans := hTrans_S40 B`; only `hNCB` and
-the point sub-leaf `hNC` remain besides `B` and `base`. -/
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 theorem exists_late_cut_family_of_cores_v3_S47 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (K : ℕ) (hK : lateDerivativeOrder ≤ K) (δ : ℝ → ℝ)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ) (hK : lateDerivativeOrder ≤ K) (δ : ℝ → ℝ)
     (hadm : hasAnalyticAdmissibility F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
     (slices : ℕ → RegularSlice F.observation)
@@ -125,4 +110,4 @@ theorem exists_late_cut_family_of_cores_v3_S47 {P : OrientedThreeStage.{u}} {g :
     (collarNegativePlane_S16 K) (fun _ _ N => exists_negative_plane_of_nearlyCuspidal_S27 N)
     hNCB (hTrans_S40 B) hNC
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

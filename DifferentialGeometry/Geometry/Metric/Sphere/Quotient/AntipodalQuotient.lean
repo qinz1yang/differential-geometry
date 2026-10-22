@@ -1,10 +1,10 @@
 import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.SphericalMetric
 import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.SpaceFormCovering
 
-namespace GC.Geometry
+namespace DifferentialGeometry.Geometry
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Topology
 open DifferentialGeometry.Geometry.Curvature
-open scoped Manifold ContDiff
+open scoped _root_.Manifold ContDiff
 set_option autoImplicit false
 universe u
 
@@ -68,4 +68,4 @@ theorem complete_spherical_metric_of_positive_space_form
     ((constantPositiveSectionalCurvatureMetric_iff g).mpr hg)
   exact complete_spherical_metric_from_oriented_model M.toClosedOrientedManifold G f
 
-end GC.Geometry
+end DifferentialGeometry.Geometry

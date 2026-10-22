@@ -2,6 +2,7 @@ import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Equivalence.IntrinsicToCh
 import DifferentialGeometry.Analysis.Integration.L2.Basic
 import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
 import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
+
 open DifferentialGeometry.Geometry.Operator
 
 set_option autoImplicit false
@@ -80,7 +81,6 @@ theorem sobolev_intrinsic
                 (gradFun (I := I) g u x)))
             (ENNReal.ofReal p) (riemannianVolumeMeasure I M g)) := by
       rw [← mul_assoc, ← ENNReal.ofReal_mul hCs]
-
 
 theorem sobolev_lpNorm
     {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]

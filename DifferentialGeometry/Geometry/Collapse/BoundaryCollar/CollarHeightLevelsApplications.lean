@@ -1,22 +1,12 @@
 import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarHeightLevels
 
-/-!
-# Consumers of the BCP01 levels (C1/C2)
-
-* `CuspEmbedding.bcp01_with_levels`: the BCP01 height `η` of `CuspEmbedding.bcp01` (the same `η`
-  as its clauses (a), (b), (c)) has, inside the collar band, smooth torus levels for every
-  `3 ≤ t ≤ 97`: the localised `η'` agrees with `η` near `e(12/5 ≤ z ≤ 488/5)`, its values in
-  `[3, 97]` are taken only there, and each level `η' = t` is a smooth torus.
-* `NearlyCuspidalBoundary.bcp01_with_levels`: the same in the `i`-th collar.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Filter
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold
   DifferentialGeometry.Geometry.Connection
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -24,7 +14,6 @@ namespace DifferentialGeometry.Geometry.Collapse
 variable {W : CompactCarrier.{0}} {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {δ : ℝ}
   {X : Set W.Carrier}
 
-/-- **BCP01 with its level tori.** -/
 theorem CuspEmbedding.bcp01_with_levels (e : CuspEmbedding W g K δ X) (hK : 1 ≤ K)
     (hδ0 : 0 ≤ δ) (hδ : δ ≤ 1 / 1000) {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1 / 1000) :
     ∃ η η' : W.Carrier → ℝ, ContMDiff W.model 𝓘(ℝ, ℝ) ∞ η ∧ ContMDiff W.model 𝓘(ℝ, ℝ) ∞ η' ∧
@@ -43,7 +32,7 @@ theorem CuspEmbedding.bcp01_with_levels (e : CuspEmbedding W g K δ X) (hK : 1 �
         ∃ cs : ChartedSpace (Topology.Morse.MorseModel 2) {y : W.Carrier // η' y = t},
           letI := cs
           Nonempty ({y : W.Carrier // η' y = t} ≃ₘ⟮𝓘(ℝ, Topology.Morse.MorseModel 2),
-            torusModel⟯ Torus) := by
+            torusModel⟯ Topology.Torus) := by
   obtain ⟨η, -, -, -, hη, -, hb, -⟩ := e.bcp01 hK hδ0 hδ hε hε1
   obtain ⟨η', hη', heq, hin, hlev, -⟩ := e.levels_of_height hη
     (fun p hp h2 h98 => lt_of_lt_of_le (hb p hp h2 h98).1 (by linarith))
@@ -53,7 +42,6 @@ theorem CuspEmbedding.bcp01_with_levels (e : CuspEmbedding W g K δ X) (hK : 1 �
   obtain ⟨cs, -, -, hT⟩ := hlev t ht3 ht97
   exact ⟨cs, hT⟩
 
-/-- The same in the `i`-th collar of a nearly cuspidal boundary. -/
 theorem NearlyCuspidalBoundary.bcp01_with_levels (B : NearlyCuspidalBoundary W g K δ)
     (i : Fin B.count) (hK : 1 ≤ K) (hδ0 : 0 ≤ δ) (hδ : δ ≤ 1 / 1000) {ε : ℝ} (hε : 0 < ε)
     (hε1 : ε ≤ 1 / 1000) :
@@ -62,7 +50,7 @@ theorem NearlyCuspidalBoundary.bcp01_with_levels (B : NearlyCuspidalBoundary W g
         ∃ cs : ChartedSpace (Topology.Morse.MorseModel 2) {y : W.Carrier // η' y = t},
           letI := cs
           Nonempty ({y : W.Carrier // η' y = t} ≃ₘ⟮𝓘(ℝ, Topology.Morse.MorseModel 2),
-            torusModel⟯ Torus) := by
+            torusModel⟯ Topology.Torus) := by
   obtain ⟨-, η', -, hη', -, -, -, hT⟩ := (B.collar i).bcp01_with_levels hK hδ0 hδ hε hε1
   exact ⟨η', hη', hT⟩
 

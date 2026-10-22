@@ -2,25 +2,18 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.EscapeCore_S83
 
 set_option autoImplicit false
 
-/-! # CH12-S83 G2: `escape_persistence_S83` (EP, data-level version of the `hEP` binder of `hone_S72`)
-
-`hEP` of `hone_S72` (S72 NEWESC-fin) is FALSE as stated for arbitrary `mold` (ESC constrains `mold` only at the
-slice times of `S`).  EP therefore takes, AT THE GIVEN DATA `old Hold sold mold Rold H S Φ`, two extra premises:
-`THINd` (HPI04: every point `mold i' t q`, `q ∈ B(Rold i') \ B(Rold i' - L i')`, `t ≥ Tb`, is `wstar`-thin; producer
-`hpi04_thin_barrier_O27` + annulus-in-cusp-band geometry) and `HDd` (slow-patch drift, backwards over one dyadic
-time step, margin `L`, `J0` depends on `L`), and concludes the `hEP` conclusion for this data, verbatim. -/
 noncomputable section
 open Set Filter Topology DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Tensor.RSTensor
-open Manifold GC.LongTime DifferentialGeometry.CheegerGromovCompactness
+open Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff ENNReal
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 theorem escape_persistence_S83 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (wstar a : ℝ) (ha : 0 < a) :
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (wstar a : ℝ) (ha : 0 < a) :
     ∀ (old : ℕ) (Hold : Fin old → FiniteVolumeHyperbolicModel.{u}) (sold : Fin old → ℝ)
       (mold : ∀ i (t : ℝ), sold i ≤ t → (Hold i).Carrier → (postStage F.observation t).Carrier)
       (Rold : Fin old → ℝ) (H : FiniteVolumeHyperbolicModel.{u}) (S : LatePointSequence_S13 F)
@@ -204,4 +197,4 @@ theorem escape_persistence_S83 {P : OrientedThreeStage.{u}} {g : P.Metric}
   · rintro ⟨hj, q, hq, hqx⟩
     exact hJf i' i (hJi i') hj ⟨mold i' _ hj q, ⟨q, hq, rfl⟩, hqx ▸ hanc⟩
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

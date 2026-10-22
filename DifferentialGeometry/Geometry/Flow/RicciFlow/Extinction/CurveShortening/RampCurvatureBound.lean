@@ -11,7 +11,7 @@ open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Analysis.Parabolic
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.ProductCurve
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.ProductCurve
 
 private theorem periodic_le_on_interval
     {w : ℝ → ℝ → ℝ} {s v M : ℝ} (hsv : s < v)
@@ -125,7 +125,6 @@ private theorem ds_ds_le_mul_of_isLocalMax_quotient (c : ProductCurve M)
     at hnonneg
   exact sub_nonneg.mp hnonneg
 
-
 variable [FiniteDimensional ℝ E] [SigmaCompactSpace M] [T2Space M] [I.Boundaryless]
   {D : RealTimeInterval} {a b s u : ℝ}
 
@@ -208,7 +207,6 @@ private theorem quotient_deriv_le_at_max
     (by linarith : B.C - c.ricciTangent B.family lambda x t ≤ B.C + B.B₀)
     (div_nonneg hhpos (hpos x).le)
   linarith [hbound, hmul]
-
 
 theorem regularizedCurvature_div_angle_le
     (B : RicciBackground (I := I) (M := M) D a b)
@@ -317,7 +315,6 @@ theorem regularizedCurvature_div_angle_le
   rw [← mul_assoc, hexp, one_mul] at hmul
   simpa only [f, A, R, m, div_mul_eq_mul_div] using hmul
 
-
 theorem curvature_le_of_initial_angle_and_curvature_bounds
     (B : RicciBackground (I := I) (M := M) D a b)
     (c : ProductCurve M) (lambda : ℝ) (hlambda : 0 < lambda)
@@ -391,7 +388,6 @@ theorem curvature_le_curvatureEnvelope
   exact c.curvature_le_of_initial_angle_and_curvature_bounds B lambda hlambda hsu hwindow
     hc hramp _ _ hu₀ hangle₀ hcurv₀ x t ht
 
-
 theorem exists_curvature_bound_on_Ico_of_isRampOn
     (B : RicciBackground (I := I) (M := M) D a b)
     (c : ProductCurve M) (lambda : ℝ) (hlambda : 0 < lambda)
@@ -417,4 +413,4 @@ theorem exists_curvature_bound_on_Ico_of_isRampOn
     (Icc_subset_Icc le_rfl (huT.le.trans hTb)) hcu hru x t ⟨ht.1, htu⟩
   exact hbound.trans ((hK ⟨t, ⟨ht.1, ht.2.le.trans hTb⟩, rfl⟩).trans (le_max_left _ _))
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.ProductCurve
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.ProductCurve

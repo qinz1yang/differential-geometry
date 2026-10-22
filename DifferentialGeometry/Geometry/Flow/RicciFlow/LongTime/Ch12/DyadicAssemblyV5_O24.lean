@@ -8,24 +8,16 @@ open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology Set
-open Manifold GC.LongTime
+open DifferentialGeometry.RicciFlow.Surgery.Topology Set
+open Manifold DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff ENNReal
 
 universe u
 
-namespace GC.LongTime.Ch12
-
-/-! CH12-O24 G1b: S8 v5 (`[FROZEN v5] CH12-O24`).  `hpi03_discrete_from_v5_O24` is the
-"from a given start" form needed by the escape start of `hone` (O21 NEWESC): it exposes the
-precision function `β` and a threshold `Tth`, and for every `T ≥ Tth` and every `Good` map `g₀` at
-time `2 ^ 0 * T` builds the S8 v5 family with `f 0 (2 ^ 0 * T) = g₀` on `B(4ρ_0)`.
-`hpi03_discrete_v5_O24` is S8 v5 itself (start at a "frequent" time).  S8 v5 = S8 v4 with
-`ckErr_S45` throughout, the isotopy clause `ckErr_S45 H H.metric 1 (E j (μ, ·)) k p ≤ η j`, and
-the survivor lifts `hlift0` of S55. -/
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 theorem hpi03_discrete_from_v5_O24 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) (wstar a : ℝ)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) (wstar a : ℝ)
     (hstep : ∃ β : ℝ → ℝ, (∀ t, 0 < β t) ∧
       (∀ T' : ℝ, ∃ t : ℝ, T' ≤ t ∧ 0 < t ∧
         ∃ g₀ : H.Carrier → (postStage F.observation t).Carrier,
@@ -238,7 +230,7 @@ theorem hpi03_discrete_from_v5_O24 {P : OrientedThreeStage.{u}} {g : P.Metric}
     exact ((hSj 0).2.1 h0 p hp).trans (congrFun hst0 p)
 
 theorem hpi03_discrete_v5_O24 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) (wstar a : ℝ)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) (wstar a : ℝ)
     (hstep : ∃ β : ℝ → ℝ, (∀ t, 0 < β t) ∧
       (∀ T' : ℝ, ∃ t : ℝ, T' ≤ t ∧ 0 < t ∧
         ∃ g₀ : H.Carrier → (postStage F.observation t).Carrier,
@@ -371,4 +363,4 @@ theorem hpi03_discrete_v5_O24 {P : OrientedThreeStage.{u}} {g : P.Metric}
   obtain ⟨f, E, η, ρ, ν, h, -⟩ := hfrom T hTpos hT g₁ hg₁
   exact ⟨T, hTpos, f, E, η, ρ, ν, h⟩
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

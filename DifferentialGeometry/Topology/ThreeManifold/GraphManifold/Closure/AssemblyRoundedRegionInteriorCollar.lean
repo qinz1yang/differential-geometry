@@ -1,32 +1,17 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySeamCollar
 
-/-!
-# FC42 packet T3, part 4: signed collars of a level embedded in the recharted interior
-
-`exists_signedCollar_of_isolated_level` (`Closure/AssemblySeamCollar.lean`, B2) takes a smooth
-embedding into the carrier `W` with its own model. When `W` has boundary, the level tori of the
-rounded circle region (packet T3) come as smooth embeddings into an open subset of the INTERIOR with
-the boundaryless recharted interior model (`interiorSeamModel`); the composition with the inclusion
-into `W` is not covered by the tree's immersion-composition lemmas (they ask the final model to be
-boundaryless). This file proves the B2 signed collar directly for an embedding into the recharted
-interior (`exists_signedCollar_of_isolated_interior_level`): the proof of B2 with the embedding read
-in the interior model, where the immersion is used (smoothness of the inverse). Its torus form,
-`exists_torusSeam_of_interior_level`, gives a `TorusSeam W` inside the open set, with
-`f (seam (t, s)) = c + δ s`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold Filter
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.Morse
-open GC.Endpoint
+open DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 section Core
 
@@ -34,7 +19,6 @@ variable {ES HS : Type*} [NormedAddCommGroup ES] [NormedSpace ℝ ES] [Topologic
   {IS : ModelWithCorners ℝ ES HS} {S : Type*} [TopologicalSpace S] [ChartedSpace HS S]
   [CompactSpace S] [Nonempty S]
 
-/-- **Signed collar of an isolated regular level, embedded in the recharted interior.** -/
 theorem exists_signedCollar_of_isolated_interior_level (W : CompactCarrier.{u})
     (O : TopologicalSpace.Opens W.Carrier) (f : W.Carrier → ℝ) (c : ℝ)
     (hf : ContMDiffOn W.model 𝓘(ℝ, ℝ) ∞ f (W.pieceInterior O))
@@ -225,7 +209,6 @@ theorem exists_signedCollar_of_isolated_interior_level (W : CompactCarrier.{u})
 
 end Core
 
-/-- **Torus seam of a level torus embedded in the recharted interior.** -/
 theorem exists_torusSeam_of_interior_level (W : CompactCarrier.{u})
     (O : TopologicalSpace.Opens W.Carrier) (f : W.Carrier → ℝ) (c : ℝ)
     (hf : ContMDiffOn W.model 𝓘(ℝ, ℝ) ∞ f (W.pieceInterior O))
@@ -245,4 +228,4 @@ theorem exists_torusSeam_of_interior_level (W : CompactCarrier.{u})
   exact ⟨δ, hδ, ⟨Φ, hsrc', fun y hy => (htgt hy).2⟩, htgt, hzero,
     fun p hp => hval p (hsrc'.symm ▸ hp)⟩
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

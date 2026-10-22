@@ -26,5 +26,4 @@ theorem tensor02CovDerivNormWith_smul_scaleMetric (c : ℝ) (hc : 0 < c)
   rw [normSq0S_scale, Real.sqrt_mul (pow_nonneg (inv_nonneg.mpr hc.le) _),
     sqrt_normSq0S_smul, ← mul_assoc, ← tensor02_cov_deriv_eq_cov_deriv_of_field]
 
-
 end DifferentialGeometry.CheegerGromovCompactness

@@ -7,9 +7,9 @@ set_option autoImplicit false
 noncomputable section
 open Set Filter Bundle Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.Analysis.Parabolic
+open DifferentialGeometry.RicciFlow DifferentialGeometry.Analysis.Parabolic
 open scoped Manifold ContDiff Topology ENNReal
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 
 theorem PartialStandardSolution.leastUpperRicciAt_pos
@@ -81,4 +81,4 @@ theorem PartialStandardSolution.exists_pos_leastUpperRicciAt_tip_lower_bound
     exact (by norm_num : (0 : ℝ) < 1 / 2).trans_eq S.leastUpperRicciAt_initial_tip.symm
   · exact S.leastUpperRicciAt_pos t (hdom t ht) hpos 0
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

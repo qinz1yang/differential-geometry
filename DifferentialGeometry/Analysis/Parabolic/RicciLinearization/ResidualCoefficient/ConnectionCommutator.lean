@@ -10,6 +10,7 @@ import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckLie.Kernel.L2J
 import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.Curvature.DecompositionMonomialBounds
 import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ConnectionDifference.Coefficients
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Algebra.InputSlotSymmetrization
+
 open DifferentialGeometry.Geometry.Connection.Realization
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -30,10 +31,10 @@ open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.L2
 
 open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
 open DifferentialGeometry.Analysis.Spectral.DeTurck
-open DifferentialGeometry.PDE.DeTurck.RicciLinearization
+open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -50,10 +51,10 @@ def connectionDifferenceIteratedCommKernelBilin (g₀ g₁ : SmoothRiemannianMet
   haveI : FiniteDimensional ℝ (TangentSpace I x) := inferInstanceAs (FiniteDimensional ℝ E)
   LinearMap.toContinuousLinearMap
     { toFun := fun v0 =>
-        g₁.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
-            (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x q p) v0)
-          - g₁.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
-              (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x q v0) p)
+        g₁.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
+            (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x q p) v0)
+          - g₁.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
+              (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x q v0) p)
       map_add' := fun v0 v0' => by
         simp only [map_add, add_apply]
         abel
@@ -68,10 +69,10 @@ omit [T2Space M] [SigmaCompactSpace M] in
 @[simp] lemma connectionDifferenceAACommKernelBilin_apply (g₀ g₁ : SmoothRiemannianMetric I M)
     (x : M) (p q v0 v1 : TangentSpace I x) :
     connectionDifferenceIteratedCommKernelBilin (I := I) g₀ g₁ x p q v0 v1 =
-      g₁.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
-          (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x q p) v0) v1
-        - g₁.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
-            (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x q v0) p) v1 := by
+      g₁.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
+          (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x q p) v0) v1
+        - g₁.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
+            (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x q v0) p) v1 := by
   rw [connectionDifferenceIteratedCommKernelBilin, LinearMap.coe_toContinuousLinearMap', LinearMap.coe_mk,
     AddHom.coe_mk, sub_apply]
 
@@ -201,38 +202,38 @@ theorem connectionDifferenceAACommKernelBilin_homSection_contMDiff
     (φ := fun x : M => connectionDifferenceIteratedCommKernelBilin (I := I) g₀ g₁ x (p x) (q x) (V0 x))
   intro W
   have hAqp : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
-      (T% (fun b : M => PDE.DeTurck.connectionDifference (I := I) g₁ g₀ b (q b) (p b))) :=
-    PDE.DeTurck.connectionDifference_contMDiff (I := I) g₁ g₀ hq hp
+      (T% (fun b : M => RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ b (q b) (p b))) :=
+    RicciFlow.DeTurck.connectionDifference_contMDiff (I := I) g₁ g₀ hq hp
   have hAAqpV : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
-      (T% (fun b : M => PDE.DeTurck.connectionDifference (I := I) g₁ g₀ b
-        (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ b (q b) (p b)) (V0 b))) :=
-    PDE.DeTurck.connectionDifference_contMDiff (I := I) g₁ g₀ hAqp V0.contMDiff
+      (T% (fun b : M => RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ b
+        (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ b (q b) (p b)) (V0 b))) :=
+    RicciFlow.DeTurck.connectionDifference_contMDiff (I := I) g₁ g₀ hAqp V0.contMDiff
   have hAqV : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
-      (T% (fun b : M => PDE.DeTurck.connectionDifference (I := I) g₁ g₀ b (q b) (V0 b))) :=
-    PDE.DeTurck.connectionDifference_contMDiff (I := I) g₁ g₀ hq V0.contMDiff
+      (T% (fun b : M => RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ b (q b) (V0 b))) :=
+    RicciFlow.DeTurck.connectionDifference_contMDiff (I := I) g₁ g₀ hq V0.contMDiff
   have hAAqVp : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
-      (T% (fun b : M => PDE.DeTurck.connectionDifference (I := I) g₁ g₀ b
-        (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ b (q b) (V0 b)) (p b))) :=
-    PDE.DeTurck.connectionDifference_contMDiff (I := I) g₁ g₀ hAqV hp
+      (T% (fun b : M => RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ b
+        (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ b (q b) (V0 b)) (p b))) :=
+    RicciFlow.DeTurck.connectionDifference_contMDiff (I := I) g₁ g₀ hAqV hp
   have hs1 : ContMDiff I 𝓘(ℝ, ℝ) ∞
-      (fun x : M => g₁.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
-        (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (q x) (p x)) (V0 x)) (W x)) :=
+      (fun x : M => g₁.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
+        (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (q x) (p x)) (V0 x)) (W x)) :=
     contMDiff_g_inner_of_smooth_sections (I := I) g₁
-      ⟨fun b => PDE.DeTurck.connectionDifference (I := I) g₁ g₀ b
-        (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ b (q b) (p b)) (V0 b), hAAqpV⟩
+      ⟨fun b => RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ b
+        (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ b (q b) (p b)) (V0 b), hAAqpV⟩
       ⟨fun b => W b, W.contMDiff⟩
   have hs2 : ContMDiff I 𝓘(ℝ, ℝ) ∞
-      (fun x : M => g₁.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
-        (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (q x) (V0 x)) (p x)) (W x)) :=
+      (fun x : M => g₁.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
+        (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (q x) (V0 x)) (p x)) (W x)) :=
     contMDiff_g_inner_of_smooth_sections (I := I) g₁
-      ⟨fun b => PDE.DeTurck.connectionDifference (I := I) g₁ g₀ b
-        (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ b (q b) (V0 b)) (p b), hAAqVp⟩
+      ⟨fun b => RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ b
+        (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ b (q b) (V0 b)) (p b), hAAqVp⟩
       ⟨fun b => W b, W.contMDiff⟩
   have h_scalar : ContMDiff I 𝓘(ℝ, ℝ) ∞
-      (fun x : M => g₁.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
-          (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (q x) (p x)) (V0 x)) (W x)
-        - g₁.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
-            (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (q x) (V0 x)) (p x)) (W x)) :=
+      (fun x : M => g₁.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
+          (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (q x) (p x)) (V0 x)) (W x)
+        - g₁.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
+            (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (q x) (V0 x)) (p x)) (W x)) :=
     hs1.sub hs2
   intro x
   rw [contMDiffAt_section]
@@ -465,8 +466,8 @@ theorem connectionDifferenceAACommBiContrFib_self (g₀ : SmoothRiemannianMetric
   apply ContinuousMultilinearMap.ext
   intro v
   rw [connectionDifferenceAACommBiContrFib, connectionDifferenceAACommBiContrFibFixedFrame_toModel]
-  have hconn : PDE.DeTurck.connectionDifference (I := I) g₀ g₀ = 0 :=
-    PDE.DeTurck.connectionDifference_self (I := I) g₀
+  have hconn : RicciFlow.DeTurck.connectionDifference (I := I) g₀ g₀ = 0 :=
+    RicciFlow.DeTurck.connectionDifference_self (I := I) g₀
   rw [show (∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
       (Tensor0SSpace.toModel D
         ![(smoothOrthoFrame (I := I) g₀ x a x : E),

@@ -1,9 +1,9 @@
 import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.Symbol.SecondOrderPart
 import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.Variation.InverseGram
 import DifferentialGeometry.Analysis.Parabolic.PrincipalSymbol.Defs
+
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-
 
 noncomputable section
 
@@ -11,8 +11,7 @@ open Set Function
 open scoped Topology ContDiff Matrix Manifold
 
 namespace DifferentialGeometry
-namespace PDE
-namespace DeTurck
+namespace RicciFlow.DeTurck
 namespace RicciLinearization
 
 open DifferentialGeometry.Integral.Measure
@@ -591,6 +590,5 @@ theorem ricciSymbolComp_symm (g : SmoothRiemannianMetric I M) (x : M) (ξ : E)
 end Symmetry
 
 end RicciLinearization
-end DeTurck
-end PDE
+end RicciFlow.DeTurck
 end DifferentialGeometry

@@ -202,6 +202,5 @@ theorem cutWeights_convergence {U : Set X} (hU : IsOpen U)
   exact rawWeights_convergence hU (by norm_num : (0 : Real) < 1 / 4)
     hraw hrawc hrawcinf hlow hlowinf i
 
-
 end CheegerGromovCompactness
 end DifferentialGeometry

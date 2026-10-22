@@ -5,9 +5,9 @@ set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology
 open DifferentialGeometry.Geometry.MinimalSurface DifferentialGeometry.Analysis
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology GC.Endpoint Set
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Topology.ThreeManifold Set
 open scoped Manifold ContDiff
-namespace GC.LongTime
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 def hasExteriorDiskComparisonsAfter {P : OrientedThreeStage.{u}} {g : P.Metric}
@@ -42,5 +42,4 @@ theorem continuousOn_exteriorDiskArea_of_local_comparisons
     simpa only [exteriorDiskArea_eq O W T γ t₀ ht₀, exteriorDiskArea_eq O W T γ t ht]
       using hc t ht hd
 
-
-end GC.LongTime
+end DifferentialGeometry.RicciFlow.LongTime

@@ -6,10 +6,9 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open scoped BigOperators
-
 
 section Solution
 
@@ -107,4 +106,4 @@ theorem rm04Var_eq_uhl
 
 end Solution
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

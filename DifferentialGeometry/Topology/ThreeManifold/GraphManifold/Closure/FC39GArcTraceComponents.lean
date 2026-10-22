@@ -4,50 +4,29 @@ import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingCompositionBoundary
 import DifferentialGeometry.Topology.Manifold.ImmersionCriterion
 import DifferentialGeometry.Topology.Embedding.Diffeomorph
 
-/-!
-# FC39 GROUP G arcs (A4): the components of a trace are embedded arcs and circles
-
-Lane FC39-G-ARC (external draft 58 §四 A4, disposition D58-5). The weakest classification the arc
-layer needs, for the compact one-manifold `R.traceSet_GARC i` (`FC39GArcTraceManifold.lean`), with
-no surface classification and no FC40:
-
-* `CircleRegion.trace_component_val_isSmoothEmbedding_GARC` — a component, included in the base,
-  is a smooth embedding (composition with the open inclusion);
-* `CircleRegion.exists_trace_arcs_loops_GARC` — **the trace is the disjoint union of finitely
-  many embedded arcs `[0, 1] → Base` and embedded circles `Circle → Base`**, with intrinsic
-  boundary: a point of an arc is a second zero exactly at the two ends, a circle has none.
-
-The components are those of the trace (`OneManifold.finite_connectedComponents_and_Icc_or_circle`);
-boundary points are transported by the diffeomorphisms (`Diffeomorph.preimage_boundary`,
-`ModelWithCorners.isBoundaryPoint_iff_isBoundaryPoint_val`, `boundary_Icc`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-open Set Function Filter Manifold Topology GC.Endpoint
+open Set Function Filter Manifold Topology DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Topology.Manifold.OneManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 variable {W : CompactCarrier.{u}} (R : CircleRegion W) (i : Fin R.definingCount)
 
-/-- A component of the trace, included in the base. -/
 def CircleRegion.traceComponentVal_GARC (x : R.traceSet_GARC i) :
     componentOpens x → R.Base :=
   fun y => y.1.1
 
-/-- **A component of the trace is smoothly embedded in the base.** -/
 theorem CircleRegion.trace_component_val_isSmoothEmbedding_GARC (x : R.traceSet_GARC i) :
     IsSmoothEmbedding (𝓡∂ 1) (𝓡 2) ∞ (R.traceComponentVal_GARC i x) :=
   (R.trace_val_isSmoothEmbedding_GARC i).comp_of_smoothBoundary
     (IsSmoothEmbedding.of_opens (componentOpens x))
 
-/-- The range of a component in the base. -/
 theorem CircleRegion.range_traceComponentVal_GARC (x : R.traceSet_GARC i) :
     range (R.traceComponentVal_GARC i x) = Subtype.val '' connectedComponent x := by
   ext c
@@ -57,8 +36,6 @@ theorem CircleRegion.range_traceComponentVal_GARC (x : R.traceSet_GARC i) :
   · rintro ⟨y, hy, rfl⟩
     exact ⟨⟨y, hy⟩, rfl⟩
 
-/-- An end point of `[0, 1]` (in the certificate convention `iccEnd`) is a boundary point, and
-conversely. -/
 theorem icc_isBoundaryPoint_iff_GARC {t : Icc (0 : ℝ) 1} :
     (𝓡∂ 1).IsBoundaryPoint t ↔ (t = iccEnd false ∨ t = iccEnd true) := by
   have h := congrArg (t ∈ ·) (boundary_Icc (x := (0 : ℝ)) (y := 1))
@@ -69,8 +46,6 @@ theorem icc_isBoundaryPoint_iff_GARC {t : Icc (0 : ℝ) 1} :
   have h1 : (⊤ : Icc (0 : ℝ) 1) = iccEnd true := rfl
   simp [h0, h1]
 
-/-- A point of an arc component (the image of `t` under the inverse of a diffeomorphism onto
-`[0, 1]`) is a second zero exactly at the end points. -/
 theorem CircleRegion.traceBd_arc_iff_GARC (x : R.traceSet_GARC i)
     (e : componentOpens x ≃ₘ⟮𝓡∂ 1, 𝓡∂ 1⟯ Icc (0 : ℝ) 1) {t : Icc (0 : ℝ) 1} :
     R.traceBd_GARC i (R.traceComponentVal_GARC i x (e.symm t)) ↔
@@ -83,7 +58,6 @@ theorem CircleRegion.traceBd_arc_iff_GARC (x : R.traceSet_GARC i)
   simp only [eq_iff_iff] at hb
   exact hb
 
-/-- A circle component has no second zero. -/
 theorem CircleRegion.not_traceBd_loop_GARC (x : R.traceSet_GARC i)
     (e : Circle ≃ₘ⟮𝓡 1, 𝓡∂ 1⟯ componentOpens x) (z : Circle) :
     ¬ R.traceBd_GARC i (R.traceComponentVal_GARC i x (e z)) := by
@@ -97,13 +71,11 @@ theorem CircleRegion.not_traceBd_loop_GARC (x : R.traceSet_GARC i)
   rw [ModelWithCorners.Boundaryless.boundary_eq_empty] at hz'
   exact hz'
 
-/-- An arc component, parametrized by `[0, 1]`, is a smooth embedding. -/
 theorem CircleRegion.arc_isSmoothEmbedding_GARC (x : R.traceSet_GARC i)
     (e : componentOpens x ≃ₘ⟮𝓡∂ 1, 𝓡∂ 1⟯ Icc (0 : ℝ) 1) :
     IsSmoothEmbedding (𝓡∂ 1) (𝓡 2) ∞ (R.traceComponentVal_GARC i x ∘ e.symm) :=
   (R.trace_component_val_isSmoothEmbedding_GARC i x).comp_diffeomorph e.symm
 
-/-- A circle component, parametrized by the circle, is a smooth embedding. -/
 theorem CircleRegion.loop_isSmoothEmbedding_GARC (x : R.traceSet_GARC i)
     (e : Circle ≃ₘ⟮𝓡 1, 𝓡∂ 1⟯ componentOpens x) :
     IsSmoothEmbedding (𝓡 1) (𝓡 2) ∞ (R.traceComponentVal_GARC i x ∘ e) := by
@@ -119,7 +91,6 @@ theorem CircleRegion.loop_isSmoothEmbedding_GARC (x : R.traceSet_GARC i)
   rw [← e.mfderivToContinuousLinearEquiv_coe (by simp)]
   exact (e.mfderivToContinuousLinearEquiv (by simp) z).injective
 
-/-- Distinct connected components of the trace have disjoint images in the base. -/
 theorem CircleRegion.disjoint_component_image_GARC {x y : R.traceSet_GARC i}
     (h : (ConnectedComponents.mk x : ConnectedComponents (R.traceSet_GARC i)) ≠
       ConnectedComponents.mk y) :
@@ -128,8 +99,6 @@ theorem CircleRegion.disjoint_component_image_GARC {x y : R.traceSet_GARC i}
   refine connectedComponent_disjoint fun hc => h ?_
   exact ConnectedComponents.coe_eq_coe.mpr hc
 
-/-- **The trace is a finite disjoint union of embedded arcs and embedded circles**, with intrinsic
-boundary: a point of an arc is a second zero exactly at `t = 0, 1`; a circle has no second zero. -/
 theorem CircleRegion.exists_trace_arcs_loops_GARC :
     ∃ (na nl : ℕ) (arc : Fin na → Icc (0 : ℝ) 1 → R.Base) (loop : Fin nl → Circle → R.Base),
       (∀ a, IsSmoothEmbedding (𝓡∂ 1) (𝓡 2) ∞ (arc a)) ∧
@@ -208,4 +177,4 @@ theorem CircleRegion.exists_trace_arcs_loops_GARC :
         rw [hloop, Equiv.symm_apply_apply]
         exact ⟨y, hy, rfl⟩
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

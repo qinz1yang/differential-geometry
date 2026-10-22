@@ -1,8 +1,6 @@
 import DifferentialGeometry.Geometry.Curvature.DiskTraceDensity
 import DifferentialGeometry.Geometry.Curvature.RegularizedConformalDisk
 
-
-
 noncomputable section
 
 open Set Function Bundle Manifold DifferentialGeometry Filter
@@ -14,9 +12,6 @@ open DifferentialGeometry.Analysis
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
-
-
-
 
 theorem regularizedDisk_boundaryDensity_eq_trace
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {U : ℂ → M} {s : Set ℂ}

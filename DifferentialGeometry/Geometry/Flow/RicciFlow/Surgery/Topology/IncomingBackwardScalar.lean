@@ -9,7 +9,7 @@ open Set Filter
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff NNReal Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 
 universe u
 variable {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s)
@@ -51,7 +51,6 @@ theorem lipschitzOnWith_inv_max_scalar_at
     · exact hlip.mono (fun z hz => ⟨hz.1, hz.2.trans hbs⟩)
   exact hext.dist_le_mul t ⟨ht.1, (le_max_left _ _).trans hmb.le⟩
     v ⟨hv.1, (le_max_right _ _).trans hmb.le⟩
-
 
 theorem scalar_le_two_mul_of_time_distance_le
     {q Q : ℝ} {C : ℝ≥0} (hq : 0 < q)
@@ -127,4 +126,4 @@ theorem TerminalLimitMetric.max_scalar_le_terminal_of_deriv_nonneg
   exact G.monotoneOn_max_scalar_of_deriv_nonneg x.val hderiv ht
     ⟨ht.1.trans hv.1.le, hv.2⟩ hv.1.le
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab

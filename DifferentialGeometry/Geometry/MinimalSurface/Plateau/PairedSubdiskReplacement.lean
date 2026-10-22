@@ -71,12 +71,6 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-/-- Replace the second actual interior source subdisk by a copy of the first.
-The source charts and their common boundary trace are geometric inputs; the
-replacement disk, its metric Lipschitz bound, exact original trace, exterior
-range, and subtraction/addition formula for its actual area are constructed.
-The two subdisks may overlap. This does not construct the paired boundary loops
-from a self-intersection, or assert that the copied area is automatically smaller. -/
 theorem exists_paired_subdisk_replacement
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (u : C(closedDisk, M))
     {Uext : ℂ → M} (hUext : SmoothDiskExtension (E := E) u Uext)

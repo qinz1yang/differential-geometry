@@ -1,36 +1,20 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.L862UnscathedRegion_S111
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.TracedFamily_S130
 
-/-!
-# CH12-O71 G1: traces to a common bottom + distance bootstrap inside the 84.1 ball
-
-Pieces of `hU_of_parts_O71` (`[FROZEN] CH12-O71 inputs-v2b`), on a general observed history:
-* `traces_to_bottom_O71`: an S130 family (`|Rm| ≤ K/r²` on `B_v(Y v, 20 r)` + event barrier) on
-  `[ae, t]` with `t - ae ≤ τ r²` gives, at EVERY `v ∈ [ae, t]`, backward traces down to the common
-  bottom `ae` of all points of `B_v(Y v, 2 r)` (S130 applied with the variable depth `v - ae`;
-  `v = ae` is the singleton trace).
-* `boot_O71`: the distance bootstrap `dist_trace_boot_S68` in the window `[ae, t]` (length
-  `≤ c r²`, `16 max(B,1) c ≤ 1`) with the Ricci bound from `|Rm| ≤ B/r²` on `B_v(Y v, ρ)`: a point
-  at distance `< d` from `Y t` (with `d + r < ρ/2`) stays at distance `< d + r` along its trace.
-* `ball_subset_O71`: triangle-inequality ball inclusion.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
+  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
   DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- Backward traces of every point of `B_v(Y v, 2r)`, `v ∈ [ae, t]`, down to the common bottom
-`ae`, from the S130 family invariant on `[ae, t]` (variable depth `v - ae ≤ τ r²`). -/
 theorem traces_to_bottom_O71 (H : ObservedHistory.{u}) {ae t : Icc (0 : ℝ) H.horizon}
     (het : ae ≤ t) {τ r K : ℝ} (hr : 0 < r) (hK : 0 < K)
     (hexp : Real.exp (9 * K * τ) < 2) (hwin : (t : ℝ) - ae ≤ τ * r ^ 2)
@@ -81,9 +65,6 @@ theorem traces_to_bottom_O71 (H : ObservedHistory.{u}) {ae t : Icc (0 : ℝ) H.h
     subst hve
     exact ⟨BackwardPointTrace.singleton H (H.activeStage v) z⟩
 
-/-- Distance bootstrap inside the `84.1` ball: in a window `[ae, t]` of length `≤ c r²` with
-`16 max(B,1) c ≤ 1`, `|Rm| ≤ B/r²` on `B_v(Y v, ρ)` and traces to `ae` on these balls, a point
-`q` at distance `< d` from `Y t` (`d + r < ρ/2`) stays at distance `< d + r` from `Y v`. -/
 theorem boot_O71 (H : ObservedHistory.{u}) {a' ae t a : Icc (0 : ℝ) H.horizon}
     (ha'e : a' ≤ ae) (het : ae ≤ t) (hta : t ≤ a) (ha' : a' ≤ a)
     {y : (H.stageAt a).Carrier}
@@ -199,7 +180,6 @@ theorem boot_O71 (H : ObservedHistory.{u}) {a' ae t a : Icc (0 : ℝ) H.horizon}
   rw [mul_sub]
   linarith
 
-/-- Ball inclusion by the triangle inequality. -/
 theorem ball_subset_O71 (H : ObservedHistory.{u}) (v : Icc (0 : ℝ) H.horizon)
     {p z : (H.stageAt v).Carrier} {α β γ : ℝ} (hα : 0 ≤ α) (hβ : 0 ≤ β)
     (h : riemannianEDistOf (H.stageMetric (H.activeStage v) v) p z < ENNReal.ofReal α)
@@ -216,4 +196,4 @@ theorem ball_subset_O71 (H : ObservedHistory.{u}) (v : Icc (0 : ℝ) H.horizon)
     _ = ENNReal.ofReal (α + β) := (ENNReal.ofReal_add hα hβ).symm
     _ ≤ ENNReal.ofReal γ := ENNReal.ofReal_le_ofReal hγ
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

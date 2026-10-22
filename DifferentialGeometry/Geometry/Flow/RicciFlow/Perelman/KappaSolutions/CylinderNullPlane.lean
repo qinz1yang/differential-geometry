@@ -8,7 +8,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Module
 open DifferentialGeometry.Geometry
@@ -88,6 +88,6 @@ theorem cylinderCover_exists_null_plane
     have hlift := UniversalCover.metricRm_lifted g (Psi p) a b b a
     exact hlift.symm.trans (hpull.symm.trans hzero)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

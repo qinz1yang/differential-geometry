@@ -1,20 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSide
 
-/-!
-# Ports and sides of the split sphere
-
-Lane N2d, side model, step 1. In the host chart `w` of the circle `l` of the round pants
-(`hostChart l`, inverse `hostInv l`), the level of a point is the second strip coordinate
-`stripLevel l w = (stripCenter l · stripBump (Im w) - Re w) / (tubeSlope · stripWidth (Im w))`;
-on the band of the split tube it is the tube height. The two circles of the pants other than `l`
-lie on the two sides of the split sphere: `sidePort l t` is the circle on the side of sign
-`sgnR t` (`0 ↦ (1, 2)`, `1 ↦ (0, 2)`, `2 ↦ (1, 0)` for `t = false, true`). On the closed
-outer region of `sidePort l t` of collar depth `1/8` (the hole or the exterior of the outer
-circle together with its collar of width `1/2`), the signed level `sgnR t · stripLevel` exceeds
-`3`, the height of the tube (`lt_sgnR_mul_stripLevel`): the remaining ports and their collars
-avoid the tube, on the correct sides.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -22,7 +7,7 @@ open Set Function Metric
 open DifferentialGeometry DifferentialGeometry.Topology
 open scoped Manifold ContDiff Topology
 
-namespace GC.Seifert.SplitTube
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.SplitTube
 
 def hostInv (l : Fin 3) (z : ℂ) : ℂ := if l.val = 0 then z else (z - planarCenter 3 l)⁻¹
 
@@ -265,4 +250,4 @@ theorem lt_sgnR_mul_stripLevel (l : Fin 3) (t : Bool) {z : ℂ}
     exact three_lt_of_inv_bound _ _ (Or.inl rfl) hb.1 hb.2 (by norm_num)
       (by simp [stripCenter, sgnR]; norm_num)
 
-end GC.Seifert.SplitTube
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.SplitTube

@@ -7,7 +7,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Filter _root_.Manifold
 open DifferentialGeometry.Geometry.Curvature
@@ -247,6 +247,6 @@ theorem ancientKappaThree_exists_ascr_ancient_limit
     exact exists_terminalCurvatureNormalizedFlowSeq_three_ancient_limit
       F hF hK hdim x' r' hQ' hlocal4 hexpand' hlarge
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

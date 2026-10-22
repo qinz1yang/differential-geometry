@@ -213,5 +213,4 @@ theorem riemannianVolumeMeasure_ball_eq_lintegral_polar_euclideanNormalFrame
       simpa only [hdim] using
         setLIntegral_inter_ball_polar (volume : Measure F₀) T hT t D hD
 
-
 end DifferentialGeometry.Geometry.Riemannian.VolumeComparison

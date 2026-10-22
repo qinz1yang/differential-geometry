@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Curvature.Components.TraceOneForm
-open DifferentialGeometry.Geometry.Curvature
 
+open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
@@ -193,7 +193,6 @@ theorem ricciFirstTraceAt_of_rm13
   rw [ricciCompAt_apply] at hcomp
   rw [hcomp]
   simp_rw [rm04CompAt_apply]
-
 
 theorem ricciFirstTraceAt_of_rm13_section
     (g : SmoothRiemannianMetric I M)

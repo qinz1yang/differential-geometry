@@ -6,6 +6,7 @@ import DifferentialGeometry.Geometry.Comparison.NormalCoordinates.Smoothness
 import DifferentialGeometry.Geometry.Metric.Construction.BumpExtension
 import DifferentialGeometry.Geometry.Metric.Construction.Existence
 import DifferentialGeometry.Geometry.Metric.Pullback.Cross
+
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false

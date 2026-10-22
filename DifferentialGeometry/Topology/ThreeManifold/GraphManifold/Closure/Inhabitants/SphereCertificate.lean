@@ -1,23 +1,18 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.SphereBalls
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.SphereBalls
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyCertificate
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SphereProduct
-
-/-!
-A nondegenerate V4 decomposition of the standard three-sphere into two actual hemisphere balls.
--/
 
 set_option autoImplicit false
 
 noncomputable section
 
-open Set Function Manifold DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint
-open GC.GraphManifold
+open Set Function Manifold DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 private def sphereCertificateVertex (k : Fin 2) :
     Vertex (NoCuts.carrier standardThreeSphereLift.{u}) :=
@@ -218,4 +213,4 @@ theorem exists_standardSphereCertificate :
         D.arcFaceCount = 0 ∧ D.loopFaceCount = 0 :=
   ⟨standardSphereCertificate, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

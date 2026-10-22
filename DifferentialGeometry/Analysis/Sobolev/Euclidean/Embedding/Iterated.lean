@@ -2,7 +2,6 @@ import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Morrey.HigherOr
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.Multiply
 import DifferentialGeometry.Analysis.Sobolev.Manifold.Embedding.Iterated
 
-
 noncomputable section
 
 open MeasureTheory Set Filter Topology Metric Function

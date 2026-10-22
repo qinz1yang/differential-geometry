@@ -10,7 +10,7 @@ import DifferentialGeometry.Geometry.Coordinates.Connection.Christoffel
 open Bundle Manifold Set Filter DifferentialGeometry
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.RicciFlow DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff BigOperators Topology
 
 set_option autoImplicit false
@@ -65,7 +65,7 @@ private theorem lowered_component_contraction
   have hmd := ((hframe.contMDiffOn (idx 1)).contMDiffAt (hu.mem_nhds hx)).mdifferentiableAt
     (show (1 : WithTop ℕ∞) ≠ 0 by simp)
   rw [frameComp0S_apply]
-  change G.inner x (PDE.DeTurck.connectionDifference g G x
+  change G.inner x (RicciFlow.DeTurck.connectionDifference g G x
     (frame (idx (Equiv.swap (0 : Fin 3) 1 0)) x)
     (frame (idx (Equiv.swap (0 : Fin 3) 1 1)) x))
     (frame (idx (Equiv.swap (0 : Fin 3) 1 2)) x) = _
@@ -338,7 +338,6 @@ theorem exists_mixed_iterCov_bound
       ∑ s ∈ Finset.range (j + 1), ∑ t ∈ Finset.range (j + 1), P s t :=
     Finset.single_le_sum (fun s _ => Finset.sum_nonneg fun t _ => hP s t) hk
   exact h.trans ((hinner.trans houter).trans (by dsimp only [C]; linarith))
-
 
 end ManifoldBounds
 

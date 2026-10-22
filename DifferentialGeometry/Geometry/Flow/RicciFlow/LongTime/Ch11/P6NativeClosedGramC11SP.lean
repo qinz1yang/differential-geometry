@@ -6,35 +6,17 @@ import DifferentialGeometry.Geometry.Metric.Family.Regularity.DifferentialOperat
 
 set_option autoImplicit false
 
-/-!
-# trace 公共 flow 的闭窗 Gram 光滑（O-CH11-SPINE-B G6 = SL2-b 第一部分，后缀 `_C11SP`）
-
-Codex native 交接点名的缺口："`InitialLocalEndpointHorizon` / `LocalWindowCurvatureHorizon` 都要
-**闭窗** `[0, θ]` 上的时空 Gram 光滑，而 `closed a t` 的 `regular` 只有 `Ioo a t`，没有任何定理产出它"。
-本页对 `exists_common_flow_with_compact_neighborhood_of_isTracedRegion` 形的公共 flow（`S / f / hmetric`，
-跨任意多个 event，patch 在中间 crossing 处 retained）在**闭**窗 `[a, t]` 上产出 chart Gram 联合光滑：
-* 内部 `Ioo a t`：`IsSolutionOn` 的 `smoothMetric.chartGramMatrix_contDiffOn`；
-* 左端 `a`：`activeStage a` 的 slab（incoming / final）`smoothUpTo` 含 stage 起点——
-  `stageMetric_smoothUpTo_C11SP` + `chartGramMatrix_joint_contMDiffOn` +
-  `localPullback_chartGramMatrix_joint_contMDiffOn`；
-* 右端 `t`（正 stage age `time (activeStage t) < t`，RegularSlice 时刻满足）：同上用 `activeStage t` 的 slab；
-三段经 `ContMDiffWithinAt.mono_of_mem_nhdsWithin` 拼合。`a` 可以是 birth（新生 cap 的 reset 时刻）。
-**SL2-b 余项**（未做）：把它与时间平移、`a` 时刻 U 内闭球紧性（需 `[a,t]` 上 Rm 界的距离畸变）、初始 jets 经 `f`
-（局部微分同胚）的搬运接成 traced-region 版 reset Shi。
--/
-
 noncomputable section
 
 open Set Bundle Filter
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff Topology
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- stage `j` 的 history 度量在整个 stage domain（含 birth 端点）上 smooth up to。 -/
 theorem stageMetric_smoothUpTo_C11SP (H : ObservedHistory.{u}) (j : Fin (H.eventCount + 1))
     (hj : j = Fin.last H.eventCount → H.time j < H.horizon) :
     (H.stage j).MetricSmoothUpTo (H.stageMetric j) (H.stageDomain j) := by
@@ -56,7 +38,6 @@ theorem stageMetric_smoothUpTo_C11SP (H : ObservedHistory.{u}) (j : Fin (H.event
     rw [hm, hd]
     exact (H.event i).incoming.smoothUpTo
 
-/-- stage domain 在其任一点右侧（到 horizon 为止）有开邻域。 -/
 theorem exists_open_right_stageDomain_C11SP (H : ObservedHistory.{u})
     (j : Fin (H.eventCount + 1)) {v : ℝ} (hv : v ∈ H.stageDomain j) :
     ∃ O : Set ℝ, IsOpen O ∧ v ∈ O ∧
@@ -74,7 +55,6 @@ theorem exists_open_right_stageDomain_C11SP (H : ObservedHistory.{u})
     rw [hd] at hv ⊢
     exact ⟨Iio (H.time i.succ), isOpen_Iio, hv.2, fun w hvw _ hwO => ⟨hv.1.trans hvw, hwO⟩⟩
 
-/-- stage domain 是序凸的。 -/
 theorem stageDomain_ordConnected_C11SP (H : ObservedHistory.{u})
     (j : Fin (H.eventCount + 1)) : (H.stageDomain j).OrdConnected := by
   cases j using Fin.lastCases with
@@ -85,10 +65,6 @@ theorem stageDomain_ordConnected_C11SP (H : ObservedHistory.{u})
     simp only [ObservedHistory.stageDomain, Fin.lastCases_castSucc]
     exact ordConnected_Ico
 
-/-- **G6（SL2-b 闭窗 Gram，PROVED 目标）**：trace 公共 flow
-（`exists_common_flow_with_compact_neighborhood_of_isTracedRegion` 的 `S / f / hmetric` 形）
-在**闭**窗 `[a, t]` 上 chart Gram 联合光滑——内部用 `IsSolutionOn`，左端用
-`activeStage a` 的 slab `smoothUpTo`，右端（正 stage age）用 `activeStage t` 的 slab `smoothUpTo`。 -/
 theorem commonFlow_closedGram_C11SP (H : ObservedHistory.{u})
     {a t : Icc (0 : ℝ) H.horizon} (hat : a ≤ t) (hlt : (a : ℝ) < t)
     (hpos : H.time (H.activeStage t) < t)
@@ -140,7 +116,7 @@ theorem commonFlow_closedGram_C11SP (H : ObservedHistory.{u})
     hpos.trans_le t.2.2
   intro q hq
   rcases eq_or_lt_of_le hq.1.1 with hqa | hqa
-  · -- 左端：`q.1 = a`
+  ·
     obtain ⟨O, hO, haO, hOsub⟩ := exists_open_right_stageDomain_C11SP H (H.activeStage a)
       (H.activeStage_mem a)
     refine ((piece ja hja) q ⟨⟨hq.1, ?_⟩, hq.2⟩).mono_of_mem_nhdsWithin ?_
@@ -149,7 +125,7 @@ theorem commonFlow_closedGram_C11SP (H : ObservedHistory.{u})
       rintro r ⟨⟨hrO, -⟩, hrI, hrB⟩
       exact ⟨⟨hrI, hOsub r.1 hrI.1 (hrI.2.trans t.2.2) hrO⟩, hrB⟩
   · rcases eq_or_lt_of_le hq.1.2 with hqt | hqt
-    · -- 右端：`q.1 = t`
+    ·
       refine ((piece jt hjt) q ⟨⟨hq.1, ?_⟩, hq.2⟩).mono_of_mem_nhdsWithin ?_
       · rw [hqt]; exact H.activeStage_mem t
       · refine mem_nhdsWithin.2 ⟨Ioi (H.time (H.activeStage t)) ×ˢ univ,
@@ -162,11 +138,11 @@ theorem commonFlow_closedGram_C11SP (H : ObservedHistory.{u})
           exact h
         exact (stageDomain_ordConnected_C11SP H (H.activeStage t)).out hstart
           (H.activeStage_mem t) ⟨le_of_lt hrO, hrI.2⟩
-    · -- 内部
+    ·
       refine (hint q ⟨⟨hqa, hqt⟩, hq.2⟩).mono_of_mem_nhdsWithin ?_
       refine mem_nhdsWithin.2 ⟨Ioo a.val t.val ×ˢ univ, isOpen_Ioo.prod isOpen_univ,
         ⟨⟨hqa, hqt⟩, mem_univ _⟩, ?_⟩
       rintro r ⟨⟨hrO, -⟩, -, hrB⟩
       exact ⟨hrO, hrB⟩
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

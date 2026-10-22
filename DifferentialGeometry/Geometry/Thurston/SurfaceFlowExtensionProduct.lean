@@ -6,37 +6,14 @@ import DifferentialGeometry.Geometry.Metric.AddCircle
 import DifferentialGeometry.Geometry.Metric.ModelChange
 import DifferentialGeometry.Topology.Manifold.ModelWithCorners
 
-/-!
-# The circle product of a surface flow
-
-Chapter 7, surface lemma U1, route (a), step a1 (lane U1E2), tier T1 of route E2 (D17 §4 as
-corrected by review 17 §3). A Ricci flow `g(t)` on a surface `M` is turned into the Ricci flow
-`G(t) = g(t) ⊕ dθ²` on the closed three-manifold `M × S¹` (`S¹ = AddCircle 1`), written in a
-Euclidean model so that the three-dimensional extension criterion `extends_of_rmBounded` applies.
-
-* `ricciTensor_eq_zero_of_modelReal`, `isSolutionOn_const_flatCircle`,
-  `metricRm04At_flatCircle`: every metric on a one-manifold is flat, so the circle metric
-  `AddCircle.flatMetric` is a constant Ricci flow and a flat factor.
-* `circleProductModelEquiv`, `circleProductModel`, `circleProductChange`: the model
-  `(I.prod 𝓘(ℝ, ℝ)).transContinuousLinearEquiv e` with `e : E × ℝ ≃L[ℝ] EuclideanSpace ℝ (Fin 3)`
-  (when `finrank E = 2`) and the identity diffeomorphism into it.
-* `circleProductFlow`, `isSolutionOn_circleProductFlow`: the product flow
-  (`isSolutionOn_prod`) moved to that model (`IsSolutionOn.pullback`).
-* `circleProductFlow_metric_pullback`: moving back gives `g(t).prod flatMetric`.
-* `circleProductFlow_curvatureNormSq`: `|Rm_G|²(x, θ) = R_g(x)²`, from the model change
-  (`riemannNormSq_cross`), the flat-factor formula `normSq0S_iterCov_rm04_prod_of_flat` at order
-  zero, and the two-dimensional identity `|Rm|² = R²`, `normSq0S_metricRm04At_eq_sq_of_finrank_two`
-  (lane P8, `EquivariantRoundMetricA3Algebra`).
--/
-
 set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open Bundle Set
 open scoped Manifold ContDiff
 
-namespace GC.Geometry
+namespace DifferentialGeometry.Geometry
 
 local notation "S1" => AddCircle (1 : ℝ)
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
@@ -112,4 +89,4 @@ theorem circleProductFlow_curvatureNormSq [CompactSpace M] [BoundarylessManifold
     metricRm04At_flatCircle 0 p
   exact h.trans (normSq0S_metricRm04At_eq_sq_of_finrank_two hdim (S.family.metric t) p.1)
 
-end GC.Geometry
+end DifferentialGeometry.Geometry

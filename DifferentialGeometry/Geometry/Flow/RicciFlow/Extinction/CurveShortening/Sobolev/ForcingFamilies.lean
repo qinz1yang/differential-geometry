@@ -27,15 +27,15 @@ open private
   reference_solution_exists_continuousOn_representative
   DifferentialGeometry.Analysis.Parabolic.reference_solution_exists_continuousOn_representative
   reference_parameterDerivative_weakEquation_of_h2_coefficients
-  DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.SmoothImmersion.reference_parameterDerivative_weakEquation_of_h2_coefficients
+  DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.reference_parameterDerivative_weakEquation_of_h2_coefficients
   DifferentialGeometry.Analysis.Parabolic.vectorTensorHsNormedSpace from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.ReferenceSolutions
 
 open private
   referenceCircleSymmetricCoefficientFacts
-  DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.SmoothImmersion.referenceCircleSymmetricCoefficientFacts
+  DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.referenceCircleSymmetricCoefficientFacts
   referenceCirclePrincipalNormBounds
-  DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.SmoothImmersion.referenceCirclePrincipalNormBounds from
+  DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.referenceCirclePrincipalNormBounds from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.ParameterSolutions
 
 open private
@@ -51,7 +51,6 @@ open private
 
 noncomputable section
 
-
 open Filter MeasureTheory Set
 open scoped Manifold ContDiff _root_.Topology ENNReal NNReal
 
@@ -59,7 +58,7 @@ attribute [local instance] DifferentialGeometry.Analysis.Parabolic.vectorTensorH
 
 namespace DifferentialGeometry.Analysis.Parabolic
 
-open DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.SmoothImmersion
+open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
   (referenceCircleSymmetricCoefficientFacts
     reference_parameterDerivative_weakEquation_of_h2_coefficients)
 
@@ -192,9 +191,7 @@ end DifferentialGeometry.Analysis.Parabolic
 
 end
 
-
 noncomputable section
-
 
 open Filter MeasureTheory Set
 open scoped Manifold ContDiff _root_.Topology ENNReal NNReal
@@ -203,7 +200,7 @@ attribute [local instance] DifferentialGeometry.Analysis.Parabolic.vectorTensorH
 
 namespace DifferentialGeometry.Analysis.Parabolic
 
-open DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.SmoothImmersion
+open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
   (referenceCircleSymmetricCoefficientFacts
     reference_parameterDerivative_weakEquation_of_h2_coefficients
     referenceCirclePrincipalNormBounds)
@@ -338,7 +335,7 @@ open scoped Manifold ContDiff _root_.Topology ENNReal NNReal
 
 namespace DifferentialGeometry.Analysis.Parabolic
 
-open DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.SmoothImmersion
+open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
   (referenceCircleSymmetricCoefficientFacts
     referenceCirclePrincipalNormBounds
     reference_parameterDerivative_weakEquation_of_h2_coefficients)
@@ -819,8 +816,6 @@ private theorem reference_exists_h2_forcing_of_weak_equation
       ((hF₂' x).trans (hF₂ x).symm)
   simpa only [hfamily] using hF₂lim
 
-
-
 private theorem reference_exists_h2_forcing_tendsto_timeShift
     {X : Type*} {n : ℕ} {l : Filter X}
     (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
@@ -1060,7 +1055,6 @@ end
 
 noncomputable section
 
-
 attribute [local instance] DifferentialGeometry.Analysis.Parabolic.vectorTensorHsNormedSpace
 
 open Filter MeasureTheory Set
@@ -1068,7 +1062,7 @@ open scoped Manifold ContDiff _root_.Topology ENNReal NNReal
 
 namespace DifferentialGeometry.Analysis.Parabolic
 
-open DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.SmoothImmersion
+open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
   (referenceCircleSymmetricCoefficientFacts referenceCirclePrincipalNormBounds)
 
 open DifferentialGeometry.Analysis.Spectral
@@ -1189,9 +1183,7 @@ end DifferentialGeometry.Analysis.Parabolic
 
 end
 
-
 noncomputable section
-
 
 attribute [local instance] DifferentialGeometry.Analysis.Parabolic.vectorTensorHsNormedSpace
 
@@ -1200,7 +1192,7 @@ open scoped Manifold ContDiff _root_.Topology ENNReal NNReal
 
 namespace DifferentialGeometry.Analysis.Parabolic
 
-open DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.SmoothImmersion
+open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
   (referenceCircleSymmetricCoefficientFacts referenceCirclePrincipalNormBounds)
 
 open DifferentialGeometry.Analysis.Spectral
@@ -1315,9 +1307,7 @@ end DifferentialGeometry.Analysis.Parabolic
 
 end
 
-
 noncomputable section
-
 
 attribute [local instance] DifferentialGeometry.Analysis.Parabolic.vectorTensorHsNormedSpace
 
@@ -1326,7 +1316,7 @@ open scoped Manifold ContDiff _root_.Topology ENNReal NNReal
 
 namespace DifferentialGeometry.Analysis.Parabolic
 
-open DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.SmoothImmersion
+open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
   (referenceCircleSymmetricCoefficientFacts referenceCirclePrincipalNormBounds)
 
 open DifferentialGeometry.Analysis.Spectral
@@ -1465,9 +1455,7 @@ end DifferentialGeometry.Analysis.Parabolic
 
 end
 
-
 noncomputable section
-
 
 attribute [local instance] DifferentialGeometry.Analysis.Parabolic.vectorTensorHsNormedSpace
 
@@ -1476,7 +1464,7 @@ open scoped Manifold ContDiff _root_.Topology ENNReal NNReal
 
 namespace DifferentialGeometry.Analysis.Parabolic
 
-open DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.SmoothImmersion
+open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
   (referenceCircleSymmetricCoefficientFacts referenceCirclePrincipalNormBounds)
 
 open DifferentialGeometry.Analysis.Spectral
@@ -1590,9 +1578,9 @@ end
 
 open private
   parameterDerivativeForcingFieldLift
-  DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.SmoothImmersion.parameterDerivativeForcingFieldLift
+  DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.parameterDerivativeForcingFieldLift
   parameterDerivative_field_lift_of_forcing_lift
-  DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.SmoothImmersion.parameterDerivative_field_lift_of_forcing_lift from
+  DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.parameterDerivative_field_lift_of_forcing_lift from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.SpatialRegularity
 
 noncomputable section

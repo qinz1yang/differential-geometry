@@ -55,8 +55,6 @@ import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Scalar.AddCirc
 import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.ScalarContinuous
 import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.Parametric.ScalarSmulJet
 
-
-
 section
 noncomputable section
 
@@ -291,7 +289,6 @@ private theorem shifted_tame_estimate
 
 end DifferentialGeometry.Analysis.Parabolic
 
-
 noncomputable section
 
 open MeasureTheory Set Filter
@@ -500,7 +497,6 @@ private theorem circle_shifted_solution_of_continuous_coefficients
   have hTτ : T₀ ≤ τ := hT₀eq ▸ min_le_left _ _
   exact ⟨T₀, hT₀pos, hTτ, hex hT₀pos le_rfl⟩
 
-
 private theorem circle_shifted_solution_of_coefficient_bounds
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (n : ℕ)
     (hn : Module.finrank ℝ ℝ / 2 + 1 ≤ n)
@@ -587,7 +583,6 @@ end DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 end
 end
 end
-
 
 section
 noncomputable section
@@ -870,11 +865,9 @@ private theorem circleHsPiCongr_inclusion
   intro i
   exact tensorHsCongr_incl hac hbd hab hcd (u i)
 
-
 end DifferentialGeometry.Analysis.Parabolic
 end
 end
-
 
 noncomputable section
 
@@ -952,7 +945,6 @@ private theorem exists_continuousOn_bounded_intermediate_representative
 
 end DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 end
-
 
 noncomputable section
 open MeasureTheory Set Filter

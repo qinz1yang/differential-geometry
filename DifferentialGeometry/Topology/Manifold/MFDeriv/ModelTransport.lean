@@ -1,4 +1,5 @@
 import Mathlib.Geometry.Manifold.Diffeomorph
+
 open Set Function
 open scoped Manifold ContDiff
 namespace DifferentialGeometry.Manifold
@@ -50,7 +51,6 @@ theorem mfderiv_id_transContinuousLinearEquiv (e : E ≃L[𝕜] F) (x : N) :
   HasMFDerivAt.mfderiv (f := (id : N → N))
     ⟨continuousAt_id,
       hasFDerivWithinAt_writtenInExtChartAt_id_transContinuousLinearEquiv (I := I) e x⟩
-
 
 variable {G : Type*} [NormedAddCommGroup G] [NormedSpace 𝕜 G]
   {H' : Type*} [TopologicalSpace H'] {J : ModelWithCorners 𝕜 G H'}

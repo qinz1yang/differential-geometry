@@ -2,18 +2,6 @@ import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.Norma
 import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
 
-/-!
-# Normal speed of a collar curve under a diffeomorphism
-
-`pos_derivWithin_comp_of_collar_curve`: if `γ : [0, a] → A` starts at a boundary point and is a
-unit-speed curve for a defining function `rA` of `∂A` (`rA (γ t) = t`), then for every
-`C^k` diffeomorphism `h : A → B` (`1 ≤ k`) and every `C¹` defining function `rB` of `∂B`, the
-one-sided derivative of `t ↦ rB (h (γ t))` at `0` is positive. This uses W-2b's A3-b
-(`pos_mfderiv_comp_of_diffeomorph`): both `d rA` and `d (rB ∘ h)` at the boundary point are positive
-multiples of the inward normal coordinate (`mfderiv_eq_mul_of_pos`).
-`mfderiv_ne_zero_of_collar_curve`: a unit-speed collar curve shows `d rA ≠ 0` on the boundary.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -23,7 +11,6 @@ open scoped Manifold Topology ContDiff
 
 namespace DifferentialGeometry.Topology.Manifold.SmoothApproximation
 
-/-- A functional positive on the open half-space `{w 0 > 0}` is a positive multiple of `w ↦ w 0`. -/
 theorem eq_mul_of_pos_on_halfSpace {n : ℕ} {Λ : EuclideanSpace ℝ (Fin (n + 1)) →L[ℝ] ℝ}
     (hΛ : ∀ w : EuclideanSpace ℝ (Fin (n + 1)), 0 < w 0 → 0 < Λ w) :
     0 < Λ (EuclideanSpace.single 0 1) ∧
@@ -37,7 +24,7 @@ theorem eq_mul_of_pos_on_halfSpace {n : ℕ} {Λ : EuclideanSpace ℝ (Fin (n + 
   have hΛu : Λ u = 0 := by
     by_contra hne
     rcases lt_or_gt_of_ne hne with hneg | hpos'
-    · -- `Λ u < 0`: test `u + ε e₀`
+    ·
       set ε := -Λ u / (Λ e₀ + 1) with hε
       have hε0 : 0 < ε := div_pos (by linarith) (by linarith)
       have h1 := hΛ (u + ε • e₀) (by simp [hu0, he₀0, hε0])
@@ -62,8 +49,6 @@ variable {n : ℕ}
   {A : Type*} [TopologicalSpace A] [ChartedSpace (EuclideanHalfSpace (n + 1)) A]
   {B : Type*} [TopologicalSpace B] [ChartedSpace (EuclideanHalfSpace (n + 1)) B]
 
-/-- Chain rule along a curve: the one-sided derivative of `r ∘ γ` is `d r` applied to the
-velocity of `γ`. -/
 theorem derivWithin_comp_eq_mfderiv {a : ℝ} (ha : 0 < a) {γ : ℝ → A}
     (hγ : MDifferentiableWithinAt 𝓘(ℝ, ℝ) (𝓡∂ (n + 1)) γ (Icc 0 a) 0) {r : A → ℝ}
     (hr : MDifferentiableAt (𝓡∂ (n + 1)) 𝓘(ℝ, ℝ) r (γ 0)) :
@@ -82,8 +67,6 @@ theorem derivWithin_comp_eq_mfderiv {a : ℝ} (ha : 0 < a) {γ : ℝ → A}
   rw [← h1, mfderivWithin_eq_fderivWithin]
   rfl
 
-/-- A unit-speed collar curve shows that a defining function has nonzero differential at the
-start point. -/
 theorem mfderiv_ne_zero_of_collar_curve {a : ℝ} (ha : 0 < a) {γ : ℝ → A}
     (hγ : MDifferentiableWithinAt 𝓘(ℝ, ℝ) (𝓡∂ (n + 1)) γ (Icc 0 a) 0) {r : A → ℝ}
     (hr : MDifferentiableAt (𝓡∂ (n + 1)) 𝓘(ℝ, ℝ) r (γ 0))
@@ -99,7 +82,6 @@ theorem mfderiv_ne_zero_of_collar_curve {a : ℝ} (ha : 0 < a) {γ : ℝ → A}
   have h3 : (1 : ℝ) = 0 := h1
   exact one_ne_zero h3
 
-/-- **Positive normal speed.** -/
 theorem pos_derivWithin_comp_of_collar_curve {k : ℕ∞ω} (hk : 1 ≤ k)
     (h : A ≃ₘ^k⟮𝓡∂ (n + 1), 𝓡∂ (n + 1)⟯ B) {a : ℝ} (ha : 0 < a) {γ : ℝ → A}
     (hγ : MDifferentiableWithinAt 𝓘(ℝ, ℝ) (𝓡∂ (n + 1)) γ (Icc 0 a) 0)
@@ -115,7 +97,6 @@ theorem pos_derivWithin_comp_of_collar_curve {k : ℕ∞ω} (hk : 1 ≤ k)
   have hk0 : k ≠ 0 := (lt_of_lt_of_le zero_lt_one hk).ne'
   set v : EuclideanSpace ℝ (Fin (n + 1)) :=
     mfderivWithin 𝓘(ℝ, ℝ) (𝓡∂ (n + 1)) γ (Icc 0 a) 0 (1 : ℝ) with hv
-  -- `d rA` and `d (rB ∘ h)` are positive multiples of the normal coordinate
   have hposA : ∀ w : EuclideanSpace ℝ (Fin (n + 1)), 0 < w 0 →
       (0 : ℝ) < (mfderiv (𝓡∂ (n + 1)) 𝓘(ℝ, ℝ) rA (γ 0) :
         EuclideanSpace ℝ (Fin (n + 1)) →L[ℝ] ℝ) w :=

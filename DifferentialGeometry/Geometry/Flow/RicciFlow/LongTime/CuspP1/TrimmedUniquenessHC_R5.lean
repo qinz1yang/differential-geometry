@@ -1,19 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.NoSheetCoincidenceHC_R3B
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Uniqueness.TrimmedUniquenessR5
 
-/-!
-# O-MY-R5 G4（下）：R5 在 `_HC2` clause 上的实例
-
-在 `exists_eventual_confined_morrey_disk_HC2` 的 clause 上（与 `coincidentGermPairs_eq_empty_of_HC2_R3B`
-同一组 binder：`hcvx`、smooth embedded `γU`、Morrey 盘 `q`、内部 `ρ < 0`、边界 `ρ = 0`）：
-* 闭盘 smooth extension `Q` + 闭盘 rank：K16a/K16b `closed_rank_of_HC_clauses_KP`；
-* 边界 singleton fiber：`SmoothDiskExtension.boundary_fiber_eq` + `hseparate_of_HC2_MYN`；
-* collar `ρ₀`：`trimmed_disk_MR1`；
-* R5 本体：`trimmed_morrey_disk_unique_up_to_mobius_R5`（G4）。
-结论：存在 `ρ₀ ∈ (0, 1)`，使任意 `r₂ ∈ (ρ₀, 1)` 与任意 `G`-Morrey 盘 `u`（trace = `diskTrace q_{r₂}`）都满足
-`u = q_{r₂} ∘ mob ∨ u = q_{r₂} ∘ mob ∘ conj`，且三点归一 ⇒ `u = q_{r₂}`（R7 `huniq` 在 `_HC2` 上的形状）。
--/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -21,17 +8,16 @@ open Bundle Filter Manifold Set TopologicalSpace ComplexConjugate
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Geometry.MinimalSurface
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology GC.Endpoint GC.LongTime
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.RicciFlow.LongTime
 open DifferentialGeometry.Geometry.Hyperbolic
 open scoped Manifold ContDiff Topology
 
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- **R5 的 `_HC2` 实例**（`huniq` 形状）。 -/
 theorem trimmed_morrey_disk_unique_of_HC2_R5
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g} (t : ℝ)
+    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} (t : ℝ)
     (a : ℝ) (ha : 0 < a)
     (ρ : (postStage F.observation t).Carrier → ℝ) (hρ : ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ ρ)
     (hcvx : ∀ x, 0 ≤ ρ x → ρ x < a →
@@ -82,4 +68,4 @@ theorem trimmed_morrey_disk_unique_of_HC2_R5
   refine ⟨ρ₀, hρ₀, hρ₀1, fun r₂ hr hr1 v hv => ?_⟩
   exact trimmed_morrey_disk_unique_up_to_mobius_R5 hd3 hMor hQ hrank hρ₀ hcol hr hr1 hv
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

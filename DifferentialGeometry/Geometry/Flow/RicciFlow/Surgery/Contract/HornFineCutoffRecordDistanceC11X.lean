@@ -1,32 +1,9 @@
 import Batteries.Tactic.OpenPrivate
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornFineCutoffRecord
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornCutoffRecordC11X
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FiniteOutputDistanceScalar
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FiniteOutputDistanceScalarPortC11P
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FiniteMetricEventDebitC12X
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.LinkedCanonicalWindowC12X
-
-/-!
-# HornFineCutoffRecordDistanceC11X
-
-起草 S-CH11-FIX8，补完 S-CH11-FIX7；extension of 已跟踪 `Contract/HornFineCutoffRecord`。
-
-EXT1 的 `HornFineCutoffRecordC11X` 当时因 `Topology.FiniteOutputDistanceScalar` 未落地，只能放
-distance-free 版本，把 donor 的两个 `…_with_distance_scalars` 声明记为 reference-only。
-`FiniteOutputDistanceScalar` 已由 S-CH11-FIX7 落地，本文件把这两个声明按 donor 原文补回（逐字，只做
-`finitePresentedStaticCapsOfStage` → `finitePresentedStaticCapsOfStage_C11X` 的改名，同 EXT1；
-另在 `open scoped` 里补 `NNReal`，donor 的 `ℝ≥0` 记号需要它）：
-
-* 私有
-  `exists_prepared_horn_cutoff_event_with_original_neck_bounds_of_fineCutNecks_`
-  `with_distance_scalars`
-  （donor `HornFineCutoffRecord` L53–436）；
-* 公开
-  `exists_horn_cutoff_history_extension_with_canonical_windows_of_fineCutNecks_`
-  `with_radial_coordinates_with_distance_scalars`（L617–779）。
-
-原因：下游 `UniformFineCutoffScaffold` 需要 Poincare 版 distance 声明（见
-`PoincareHornCutoffRecordOfFineCutNecksDistanceC11X`），后者依赖本文件。
--/
 
 open private PreparedCutoffEventGeometry PreparedCutoffEventGeometry.neck
   PreparedCutoffEventGeometry.static PreparedCutoffEventGeometry.protected_interior
@@ -50,7 +27,6 @@ open private exists_finite_first_hit_oriented_horn_neck_data_of_fineCutNecks fro
 open private exists_precision_order_compatible precision_order_compatible_of_le from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornMetricEvent
 
-
 set_option autoImplicit false
 
 noncomputable section
@@ -59,10 +35,10 @@ open Set Function TopologicalSpace Manifold
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Topology.ThreeManifold.Surgery
 open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Manifold
-open DifferentialGeometry.PDE.RicciFlow.StandardCap DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.RicciFlow.StandardCap DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 section
 
@@ -476,7 +452,6 @@ private theorem exists_prepared_horn_cutoff_event_with_original_neck_bounds_of_f
   · intro j
     exact eq_of_heq ((hgeometry j).trans (hNEhigh j).symm)
 
-
 end
 
 section
@@ -654,7 +629,6 @@ theorem exists_horn_cutoff_history_extension_with_canonical_windows_of_fineCutNe
   intro j
   exact (hscaleG j).trans (by rw [Real.sq_sqrt (inv_nonneg.mpr hQ.le), inv_inv])
 
-
 end
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

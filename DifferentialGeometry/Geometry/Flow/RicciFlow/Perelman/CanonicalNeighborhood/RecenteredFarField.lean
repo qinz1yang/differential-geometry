@@ -10,11 +10,11 @@ set_option autoImplicit false
 noncomputable section
 open scoped Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open Bundle
 open scoped _root_.Manifold ContDiff ENNReal _root_.Topology
 
@@ -32,28 +32,28 @@ section Bookkeeping
 theorem parabolicTime_mem_backwardCarrier {Hd s B u : ℝ} (hB : 0 < B)
     (hs0 : s ≤ 0)
     (hlo : -(B * (2 * Hd + s)) ≤ u) (hhi : u ≤ 0) :
-    DifferentialGeometry.PDE.RicciFlow.parabolicTime s B u ∈ Set.Icc (-(2 * Hd)) 0 := by
+    DifferentialGeometry.RicciFlow.parabolicTime s B u ∈ Set.Icc (-(2 * Hd)) 0 := by
   constructor
   · have h1 : -(2 * Hd + s) ≤ u / B := by
       rw [le_div_iff₀ hB]
       nlinarith [hlo]
-    dsimp only [DifferentialGeometry.PDE.RicciFlow.parabolicTime]
+    dsimp only [DifferentialGeometry.RicciFlow.parabolicTime]
     linarith
   · have h1 : u / B ≤ 0 := div_nonpos_of_nonpos_of_nonneg hhi hB.le
-    dsimp only [DifferentialGeometry.PDE.RicciFlow.parabolicTime]
+    dsimp only [DifferentialGeometry.RicciFlow.parabolicTime]
     linarith
 
 theorem parabolicTime_mem_backwardRegular {Hd s B u : ℝ} (hB : 0 < B)
     (hs0 : s ≤ 0) (hlo : -(B * (2 * Hd + s)) < u) (hhi : u < 0) :
-    DifferentialGeometry.PDE.RicciFlow.parabolicTime s B u ∈ Set.Ioo (-(2 * Hd)) 0 := by
+    DifferentialGeometry.RicciFlow.parabolicTime s B u ∈ Set.Ioo (-(2 * Hd)) 0 := by
   constructor
   · have h1 : -(2 * Hd + s) < u / B := by
       rw [lt_div_iff₀ hB]
       nlinarith [hlo]
-    dsimp only [DifferentialGeometry.PDE.RicciFlow.parabolicTime]
+    dsimp only [DifferentialGeometry.RicciFlow.parabolicTime]
     linarith
   · have h1 : u / B < 0 := div_neg_of_neg_of_pos hhi hB
-    dsimp only [DifferentialGeometry.PDE.RicciFlow.parabolicTime]
+    dsimp only [DifferentialGeometry.RicciFlow.parabolicTime]
     linarith
 
 theorem sqrt_mul_renormalizedScale {B scale sigma : ℝ} (hB : 0 ≤ B) :
@@ -71,7 +71,7 @@ theorem exists_scalar_eq_of_metricDistance_le {M : Type u}
     [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
     [T2Space M] [PreconnectedSpace M]
     {D : RealTimeInterval}
-    {S : DifferentialGeometry.PDE.RicciFlow.SolutionOn (I := I3) (M := M) D}
+    {S : DifferentialGeometry.RicciFlow.SolutionOn (I := I3) (M := M) D}
     {s : ℝ} {z y : M} {A B D₀ : ℝ}
     (hA : S.scalar s z ≤ A) (hAB : A < B) (hBy : B ≤ S.scalar s y)
     (hD₀ : 0 ≤ D₀) (hd : metricDistance (S.base.metric s) z y ≤ D₀) :
@@ -89,7 +89,7 @@ theorem exists_scalar_eq_of_metricDistance_le {M : Type u}
     exists_path_lintegral_speed_lt_of_mem_closedBall (I := I3) (S.base.metric s) hD₀
       one_pos hball
   have hcont : ContinuousOn (fun u : ℝ => S.scalar s (gam u)) (Set.Icc 0 1) :=
-    (((DifferentialGeometry.PDE.RicciFlow.scalarSmoothOfSolution (I := I3) S s).continuous).comp
+    (((DifferentialGeometry.RicciFlow.scalarSmoothOfSolution (I := I3) S s).continuous).comp
       hsm.continuous).continuousOn
   have hmem : B ∈ Set.Icc ((fun u : ℝ => S.scalar s (gam u)) 0)
       ((fun u : ℝ => S.scalar s (gam u)) 1) := by
@@ -212,7 +212,7 @@ theorem recenteredAnchorEscape {kappa sigma : ℝ} {Phi : ℝ → ℝ} :
   let Dfun : ℕ → RealTimeInterval := fun n =>
     RealTimeInterval.closed (-(2 * depthFn n)) 0 (by have := depthFn_pos n; linarith)
   have hcarSub : ∀ n, (Dfun n).carrier ⊆
-      (DifferentialGeometry.PDE.RicciFlow.parabolicInterval ((X n).interval (i n)) (s n) B
+      (DifferentialGeometry.RicciFlow.parabolicInterval ((X n).interval (i n)) (s n) B
         (hmem n)).carrier := by
     intro n u hu
     have h2 : u ∈ Set.Icc (-(2 * depthFn n)) 0 := hu
@@ -220,11 +220,11 @@ theorem recenteredAnchorEscape {kappa sigma : ℝ} {Phi : ℝ → ℝ} :
       have h1 : 2 * depthFn n ≤ B * (2 * (X n).depth (i n) + s n) := by
         nlinarith [depthFn_le n, hs0 n, hBpos]
       linarith [h2.1]
-    rw [DifferentialGeometry.PDE.RicciFlow.parabolicInterval_carrier,
+    rw [DifferentialGeometry.RicciFlow.parabolicInterval_carrier,
       (X n).carrier_eq (i n)]
     exact parabolicTime_mem_backwardCarrier hBpos (hs0 n) hle h2.2
   have hregSub : ∀ n, (Dfun n).regular ⊆
-      (DifferentialGeometry.PDE.RicciFlow.parabolicInterval ((X n).interval (i n)) (s n) B
+      (DifferentialGeometry.RicciFlow.parabolicInterval ((X n).interval (i n)) (s n) B
         (hmem n)).regular := by
     intro n u hu
     have h2 : u ∈ Set.Ioo (-(2 * depthFn n)) 0 := hu
@@ -232,7 +232,7 @@ theorem recenteredAnchorEscape {kappa sigma : ℝ} {Phi : ℝ → ℝ} :
       have h1 : 2 * depthFn n ≤ B * (2 * (X n).depth (i n) + s n) := by
         nlinarith [depthFn_le n, hs0 n, hBpos]
       linarith [h2.1]
-    rw [DifferentialGeometry.PDE.RicciFlow.parabolicInterval_regular,
+    rw [DifferentialGeometry.RicciFlow.parabolicInterval_regular,
       (X n).regular_eq (i n)]
     exact parabolicTime_mem_backwardRegular hBpos (hs0 n) hle h2.2
   have depthFn_tendsto : Filter.Tendsto depthFn Filter.atTop Filter.atTop :=
@@ -252,10 +252,10 @@ theorem recenteredAnchorEscape {kappa sigma : ℝ} {Phi : ℝ → ℝ} :
     t2 := ((X n).term (i n)).t2
     t2TangentBundle := ((X n).term (i n)).t2TangentBundle
     basepoint := w n
-    S := (DifferentialGeometry.PDE.RicciFlow.parabolicSolution ((X n).term (i n)).S (s n) B
+    S := (DifferentialGeometry.RicciFlow.parabolicSolution ((X n).term (i n)).S (s n) B
       hBpos (hmem n)).timeRestrict (Dfun n)
     isSolution := isSolutionOn_timeRestrict
-      (DifferentialGeometry.PDE.RicciFlow.parabolicSolution_isSolutionOn
+      (DifferentialGeometry.RicciFlow.parabolicSolution_isSolutionOn
         (((X n).term (i n)).S) ((X n).term (i n)).isSolution (s n) B hBpos (hmem n))
       (hcarSub n) (hregSub n) }
   let X' : NormalizedSequence.{u} eps kappa sigma Phi := {
@@ -274,30 +274,30 @@ theorem recenteredAnchorEscape {kappa sigma : ℝ} {Phi : ℝ → ℝ} :
     orientation := fun n => (X n).orientation (i n)
     complete := fun n t ht => by
       letI := smoothOne n
-      have htpar : DifferentialGeometry.PDE.RicciFlow.parabolicTime (s n) B t ∈
+      have htpar : DifferentialGeometry.RicciFlow.parabolicTime (s n) B t ∈
           ((X n).interval (i n)).carrier := hcarSub n ht
       have hcomp := MetricComplete.complete_of_lower
-        (((X n).term (i n)).atTime (DifferentialGeometry.PDE.RicciFlow.parabolicTime (s n) B t))
-        ((X n).complete (i n) (DifferentialGeometry.PDE.RicciFlow.parabolicTime (s n) B t) htpar)
+        (((X n).term (i n)).atTime (DifferentialGeometry.RicciFlow.parabolicTime (s n) B t))
+        ((X n).complete (i n) (DifferentialGeometry.RicciFlow.parabolicTime (s n) B t) htpar)
         (scaleMetric B hBpos (((X n).term (i n)).atTime
-          (DifferentialGeometry.PDE.RicciFlow.parabolicTime (s n) B t)).metric)
+          (DifferentialGeometry.RicciFlow.parabolicTime (s n) B t)).metric)
         B hBpos (fun x v => le_of_eq (by simp))
       exact hcomp
     source_bound := fun n => by
       letI := smoothOne n
       obtain ⟨C, hC⟩ := (X n).source_bound (i n)
       refine ⟨(B⁻¹) ^ 2 * C, fun t ht x => ?_⟩
-      have hpr := DifferentialGeometry.PDE.RicciFlow.parabolicRmNormSq ((X n).term (i n)).S
+      have hpr := DifferentialGeometry.RicciFlow.parabolicRmNormSq ((X n).term (i n)).S
         (s n) B hBpos (hmem n) t x
-      have hb := hC (DifferentialGeometry.PDE.RicciFlow.parabolicTime (s n) B t) (hcarSub n ht) x
+      have hb := hC (DifferentialGeometry.RicciFlow.parabolicTime (s n) B t) (hcarSub n ht) x
       have hnn : (0 : ℝ) ≤ (B⁻¹) ^ 2 := by positivity
       exact le_trans (le_of_eq hpr) (mul_le_mul_of_nonneg_left hb hnn)
     base_one := fun n => by
       letI := smoothOne n
-      change (DifferentialGeometry.PDE.RicciFlow.parabolicSolution ((X n).term (i n)).S (s n) B
+      change (DifferentialGeometry.RicciFlow.parabolicSolution ((X n).term (i n)).S (s n) B
         hBpos (hmem n)).scalar 0 (w n) = 1
-      rw [DifferentialGeometry.PDE.RicciFlow.parabolicSolution_scalar]
-      simp only [DifferentialGeometry.PDE.RicciFlow.parabolicTime_zero, hw n]
+      rw [DifferentialGeometry.RicciFlow.parabolicSolution_scalar]
+      simp only [DifferentialGeometry.RicciFlow.parabolicTime_zero, hw n]
       exact inv_mul_cancel₀ hBpos.ne'
     noncollapse := fun n => by
       letI := smoothOne n
@@ -310,29 +310,29 @@ theorem recenteredAnchorEscape {kappa sigma : ℝ} {Phi : ℝ → ℝ} :
       exact hres
     pinching := fun n u hu x => by
       letI := smoothOne n
-      have hpara := DifferentialGeometry.PDE.RicciFlow.Perelman.phiAlmostNonnegative_paraSolution
+      have hpara := DifferentialGeometry.RicciFlow.Perelman.phiAlmostNonnegative_paraSolution
         (((X n).term (i n)).S) hBpos (hmem n) ((X n).pinching (i n))
       have hres := hpara u (hcarSub n hu) x
       rwa [rescalePinchingFunction_rescale] at hres
     higher_good := fun n u hu x hx => by
       letI := smoothOne n
-      have hx' : 2 ≤ (DifferentialGeometry.PDE.RicciFlow.parabolicSolution ((X n).term (i n)).S
+      have hx' : 2 ≤ (DifferentialGeometry.RicciFlow.parabolicSolution ((X n).term (i n)).S
           (s n) B hBpos (hmem n)).scalar u x := hx
       have hyQ : 2 * B ≤ ((X n).term (i n)).S.scalar
-          (DifferentialGeometry.PDE.RicciFlow.parabolicTime (s n) B u) x := by
-        have hsc : 2 ≤ (DifferentialGeometry.PDE.RicciFlow.parabolicSolution ((X n).term (i n)).S
+          (DifferentialGeometry.RicciFlow.parabolicTime (s n) B u) x := by
+        have hsc : 2 ≤ (DifferentialGeometry.RicciFlow.parabolicSolution ((X n).term (i n)).S
             (s n) B hBpos (hmem n)).scalar u x := hx'
-        rw [DifferentialGeometry.PDE.RicciFlow.parabolicSolution_scalar] at hsc
+        rw [DifferentialGeometry.RicciFlow.parabolicSolution_scalar] at hsc
         have hmul := mul_le_mul_of_nonneg_right hsc hBpos.le
         have heq : (B⁻¹ * ((X n).term (i n)).S.scalar
-            (DifferentialGeometry.PDE.RicciFlow.parabolicTime (s n) B u) x) * B =
+            (DifferentialGeometry.RicciFlow.parabolicTime (s n) B u) x) * B =
             ((X n).term (i n)).S.scalar
-              (DifferentialGeometry.PDE.RicciFlow.parabolicTime (s n) B u) x := by
+              (DifferentialGeometry.RicciFlow.parabolicTime (s n) B u) x := by
           field_simp
         rwa [heq] at hmul
       have hyB : 2 ≤ ((X n).term (i n)).S.scalar
-          (DifferentialGeometry.PDE.RicciFlow.parabolicTime (s n) B u) x := by linarith
-      have hwin : DifferentialGeometry.PDE.RicciFlow.parabolicTime (s n) B u ∈
+          (DifferentialGeometry.RicciFlow.parabolicTime (s n) B u) x := by linarith
+      have hwin : DifferentialGeometry.RicciFlow.parabolicTime (s n) B u ∈
           Set.Icc (-((X n).depth (i n))) 0 := by
         have hle : -(B * ((X n).depth (i n) + s n)) ≤ u := by
           have h1 := depthFn_le n
@@ -341,13 +341,13 @@ theorem recenteredAnchorEscape {kappa sigma : ℝ} {Phi : ℝ → ℝ} :
         · have h1 : -((X n).depth (i n) + s n) ≤ u / B := by
             rw [le_div_iff₀ hBpos]
             nlinarith [hle]
-          dsimp only [DifferentialGeometry.PDE.RicciFlow.parabolicTime]
+          dsimp only [DifferentialGeometry.RicciFlow.parabolicTime]
           linarith
         · have h1 : u / B ≤ 0 := div_nonpos_of_nonpos_of_nonneg hu.2 hBpos.le
-          dsimp only [DifferentialGeometry.PDE.RicciFlow.parabolicTime]
+          dsimp only [DifferentialGeometry.RicciFlow.parabolicTime]
           linarith [h1, hs0 n]
       have hsrc := (X n).higher_good (i n)
-        (DifferentialGeometry.PDE.RicciFlow.parabolicTime (s n) B u) hwin x hyB
+        (DifferentialGeometry.RicciFlow.parabolicTime (s n) B u) hwin x hyB
       have hres := (orientedWitness_paraSolution_iff (((X n).term (i n)).S)
         ((X n).orientation (i n)) hBpos (hmem n) u x eps kappa).mpr hsrc
       refine orientedWitness_timeRestrict (Dfun n) (S := _) ?_ ?_ hres
@@ -358,14 +358,14 @@ theorem recenteredAnchorEscape {kappa sigma : ℝ} {Phi : ℝ → ℝ} :
             rw [inv_le_inv₀ (by positivity) heps]
             linarith
           linarith [depthFn_ge n]
-        have h2 : (eps * (DifferentialGeometry.PDE.RicciFlow.parabolicSolution
+        have h2 : (eps * (DifferentialGeometry.RicciFlow.parabolicSolution
             ((X n).term (i n)).S (s n) B hBpos (hmem n)).scalar u x)⁻¹ ≤ depthFn n := by
-          have h3 : eps * 2 ≤ eps * (DifferentialGeometry.PDE.RicciFlow.parabolicSolution
+          have h3 : eps * 2 ≤ eps * (DifferentialGeometry.RicciFlow.parabolicSolution
               ((X n).term (i n)).S (s n) B hBpos (hmem n)).scalar u x :=
             mul_le_mul_of_nonneg_left hx' heps.le
-          have h4 : (eps * (DifferentialGeometry.PDE.RicciFlow.parabolicSolution
+          have h4 : (eps * (DifferentialGeometry.RicciFlow.parabolicSolution
               ((X n).term (i n)).S (s n) B hBpos (hmem n)).scalar u x)⁻¹ ≤ (eps * 2)⁻¹ := by
-            have hpos : (0 : ℝ) < eps * (DifferentialGeometry.PDE.RicciFlow.parabolicSolution
+            have hpos : (0 : ℝ) < eps * (DifferentialGeometry.RicciFlow.parabolicSolution
                 ((X n).term (i n)).S (s n) B hBpos (hmem n)).scalar u x :=
               mul_pos heps (lt_of_lt_of_le (by norm_num) hx')
             rw [inv_le_inv₀ hpos (mul_pos heps (by norm_num))]
@@ -379,18 +379,18 @@ theorem recenteredAnchorEscape {kappa sigma : ℝ} {Phi : ℝ → ℝ} :
   letI := smoothOne n
   have hdist : metricDistance ((termFn n).S.base.metric 0) (termFn n).basepoint (y n) ≤
       Real.sqrt B * D + 1 := by
-    change metricDistance ((DifferentialGeometry.PDE.RicciFlow.parabolicSolution
+    change metricDistance ((DifferentialGeometry.RicciFlow.parabolicSolution
       ((X n).term (i n)).S (s n) B hBpos (hmem n)).base.metric 0) (w n) (y n) ≤
         Real.sqrt B * D + 1
-    rw [DifferentialGeometry.PDE.RicciFlow.parabolicSolution_metric]
-    simp only [DifferentialGeometry.PDE.RicciFlow.parabolicTime_zero]
+    rw [DifferentialGeometry.RicciFlow.parabolicSolution_metric]
+    simp only [DifferentialGeometry.RicciFlow.parabolicTime_zero]
     rw [metricDistance_scaleMetric]
     nlinarith [Real.sqrt_nonneg B, hwy n]
   have hscal : C < (termFn n).S.scalar 0 (y n) := by
-    change C < (DifferentialGeometry.PDE.RicciFlow.parabolicSolution ((X n).term (i n)).S
+    change C < (DifferentialGeometry.RicciFlow.parabolicSolution ((X n).term (i n)).S
       (s n) B hBpos (hmem n)).scalar 0 (y n)
-    rw [DifferentialGeometry.PDE.RicciFlow.parabolicSolution_scalar]
-    simp only [DifferentialGeometry.PDE.RicciFlow.parabolicTime_zero]
+    rw [DifferentialGeometry.RicciFlow.parabolicSolution_scalar]
+    simp only [DifferentialGeometry.RicciFlow.parabolicTime_zero]
     have h1 : B⁻¹ * ((n : ℝ) + 1) ≤ B⁻¹ * ((X n).term (i n)).S.scalar (s n) (y n) :=
       mul_le_mul_of_nonneg_left (hy n) (inv_nonneg.mpr hBpos.le)
     have h2 : C + 1 ≤ B⁻¹ * ((n : ℝ) + 1) := by
@@ -476,4 +476,4 @@ theorem recentered_source_bound_of_boundedAtDistanceShell
 
 end ConeExclusion
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

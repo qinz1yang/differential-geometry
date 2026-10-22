@@ -6,7 +6,6 @@ import Mathlib.Analysis.Normed.Operator.LinearIsometry
 
 noncomputable section
 
-
 open Filter
 open scoped Topology ContDiff ENNReal
 
@@ -345,7 +344,6 @@ lemma isClosed_range_comp {E F G : Type*} [NormedAddCommGroup E] [NormedSpace â„
   simp
 
 end real
-
 
 end AnalyticTransfer
 

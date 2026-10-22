@@ -4,11 +4,11 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.Me
 set_option autoImplicit false
 noncomputable section
 open Set Function TopologicalSpace Manifold DifferentialGeometry
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Metric DifferentialGeometry.Topology.ThreeManifold.Surgery DifferentialGeometry.Topology.Manifold.Attachment
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.StandardCap
 universe u v w z
 private local instance {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] :
     CompleteSpace E := FiniteDimensional.complete ℝ E
@@ -131,4 +131,4 @@ theorem exists_uniform_terminal_cut_cap_events :
   exact metricCutCapEventOn_of_retained_identity I a s has incoming g Fact.out transitionEnd_pos
     hδ f hf hdisj hs (fun i => (d₀ i).precision_lt_one) R hRet o
     hIncoming hTerminal hG gRet (fun p v z => (hMetric.1 p v z).symm)
-end DifferentialGeometry.PDE.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.StandardCap

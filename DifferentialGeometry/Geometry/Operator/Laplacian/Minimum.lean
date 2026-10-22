@@ -13,7 +13,6 @@ namespace DifferentialGeometry.Geometry.Operator
 
 noncomputable section
 
-
 open Bundle
 open scoped Manifold ContDiff
 
@@ -315,7 +314,6 @@ theorem mfderiv_eq_zero_at_spatial_min_of_isInteriorPoint
   simpa only [mvfderiv, ContinuousLinearMap.comp_apply, zero_apply] using
     congrArg (fun L : TangentSpace I x →L[Real] Real => L v) hmvfderiv
 
-
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 theorem mfderiv_eq_zero_at_spatial_min
     [I.Boundaryless]
@@ -326,7 +324,6 @@ theorem mfderiv_eq_zero_at_spatial_min
   mfderiv_eq_zero_at_spatial_min_of_isInteriorPoint
     (I := I) hmin BoundarylessManifold.isInteriorPoint hf
 
-
 theorem gradientFun_eq_zero_at_spatial_min_of_isInteriorPoint
     (g : SmoothRiemannianMetric I M) {f : M -> Real} {x : M}
     (hmin : IsLocalMin f x)
@@ -335,7 +332,6 @@ theorem gradientFun_eq_zero_at_spatial_min_of_isInteriorPoint
     gradientFun (I := I) g f x = 0 := by
   exact gradientFun_eq_zero_of_mfderiv_eq_zero (I := I) g f
     (mfderiv_eq_zero_at_spatial_min_of_isInteriorPoint (I := I) hmin hx hf)
-
 
 theorem gradientFun_eq_zero_at_spatial_min
     [I.Boundaryless]
@@ -601,7 +597,6 @@ theorem laplacian_nonneg_at_spatial_min_of_metricCompatible_of_isInteriorPoint
         cov_gradientFun_inner_self_nonneg_at_spatial_min_of_isInteriorPoint
           (I := I) cov g hmc hmin hx hf hf_near hgrad v)
 
-
 theorem laplacian_nonneg_at_spatial_min_of_metricCompatible
     [I.Boundaryless]
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
@@ -615,7 +610,6 @@ theorem laplacian_nonneg_at_spatial_min_of_metricCompatible
   0 <= laplacian (I := I) cov g f x :=
   laplacian_nonneg_at_spatial_min_of_metricCompatible_of_isInteriorPoint
     (I := I) cov g hmc hmin BoundarylessManifold.isInteriorPoint hf hf_near hgrad
-
 
 theorem laplacianNonnegativeAtSpatialMin_of_metricCompatible
     [I.Boundaryless]

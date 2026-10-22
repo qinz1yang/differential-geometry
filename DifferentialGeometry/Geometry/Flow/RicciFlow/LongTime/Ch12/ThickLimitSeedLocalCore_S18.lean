@@ -1,13 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ThickLimitSeedLocalCurv_S18
 
-/-!
-# CH12-S18 / V1a, group V: the generic seed at a limit point
-
-For a pointed smooth convergence with canonical domains (no completeness of the limit), every
-limit point `x` has a seed `(a, v)` of fixed constants at `Φ_i x` for large `i`:
-`sec ≥ -a⁻²` on `B(Φ_i x, a)` and `vol B(Φ_i x, a) ≥ v a³`.
--/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -16,7 +8,7 @@ namespace DifferentialGeometry.CheegerGromovCompactness
 open Filter Set _root_.MeasureTheory Integral.Measure
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open scoped _root_.Manifold ContDiff _root_.Topology ENNReal
 
 universe u uE uH
@@ -71,12 +63,10 @@ theorem exists_seed_at_limit_point_S18
       rw [le_inv_comm₀ hΛ1 hpos, ← one_div]
       exact ha2
     linarith
-  -- ball image and local Lipschitz bound
   have hball := F.eventually_ball_subset_image_local_S18 C href x (A := a) (R := R0) (L := 2)
     one_lt_two (by linarith) hcpt0
   have hedist := F.eventually_edist_map_le_local_S18 C href x (r := a / 4) (R := R0) (L := 2)
     (by positivity) (by linarith) one_lt_two hcpt0
-  -- the volume of the image of a small closed ball
   let K1 := riemannianClosedBallOf P.metric x (a / 4)
   have hK1 : IsCompact K1 :=
     hcpt0.of_isClosed_subset (Geometry.Metric.isClosed_riemannianClosedBallOf P.metric x _)

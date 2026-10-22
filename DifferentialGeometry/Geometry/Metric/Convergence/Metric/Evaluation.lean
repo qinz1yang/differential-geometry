@@ -195,5 +195,4 @@ theorem metricCPConvergenceOn_at_terminal_times_of_time_lipschitz
   have htri' := metricDerivNorm_triangle q (G i c) (g c) (g b) R x
   nlinarith only [htri, htri', hmid, hbfirst, hblast, hbudget, hδ]
 
-
 end DifferentialGeometry.CheegerGromovCompactness

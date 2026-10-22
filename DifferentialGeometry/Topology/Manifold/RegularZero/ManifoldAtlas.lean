@@ -2,13 +2,6 @@ import DifferentialGeometry.Topology.Manifold.RegularZero.Tangent
 import Mathlib.Geometry.Manifold.MFDeriv.Atlas
 import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 
-/-!
-# Finite regular-zero atlases on manifolds
-
-A regular zero fibre of a finite differentiable map receives charts from actual ambient
-extended charts and finite regular-zero coordinates. The topology is the original subtype topology.
--/
-
 set_option autoImplicit false
 noncomputable section
 open Set Filter Function Manifold

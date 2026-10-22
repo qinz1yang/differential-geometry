@@ -3,9 +3,7 @@ import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Bundle.SectionR
 import DifferentialGeometry.Geometry.Metric.PointwiseInner.Defs
 import DifferentialGeometry.Geometry.Metric.PointwiseInner.DualMetric
 
-
 noncomputable section
-
 
 open Bundle Set IsManifold ContinuousLinearMap
 open scoped Manifold Topology Bundle ContDiff BigOperators Matrix

@@ -7,7 +7,6 @@ import Mathlib.Analysis.Matrix.PosDef
 import Mathlib.Data.Matrix.Mul
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 
-
 noncomputable section
 
 open Bundle Manifold Set
@@ -186,7 +185,6 @@ lemma chartGramMatrix_det_contMDiffOn
 end DifferentialGeometry.Tensor.Coordinates
 
 namespace DifferentialGeometry.Geometry.Operator
-
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)]

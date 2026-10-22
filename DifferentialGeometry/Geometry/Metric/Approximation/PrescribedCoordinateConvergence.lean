@@ -1,7 +1,7 @@
 import DifferentialGeometry.Geometry.Metric.Approximation.PrescribedProductCoordinates
 import DifferentialGeometry.Geometry.Metric.Approximation.PointedConvergence
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 open Filter
 open scoped Topology
@@ -44,4 +44,4 @@ theorem eventually_prescribed_kleinerLott_approximation
     G.toKleinerLottWithFirstCoordinate_fst (h i)
       (F.replaceFirstCoordinate_fst (h i) (hp i) hF hE) hδ hδone hsmall hiS⟩
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

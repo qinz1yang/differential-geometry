@@ -1,15 +1,14 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowedWitnessRestriction
 
-
 set_option autoImplicit false
 
 noncomputable section
 open scoped Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped _root_.Manifold ContDiff
 
 universe u
@@ -20,7 +19,6 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold I3 ∞ M] [T2Space M]
   {D : RealTimeInterval} {S : SolutionOn (I := I3) (M := M) D}
-
 
 def WindowedModelWitness.monoOfInteriorRegular
     (hS : IsSolutionOn S) (hregular : interior D.carrier ⊆ D.regular)
@@ -40,7 +38,6 @@ def WindowedModelWitness.monoOfInteriorRegular
       using add_lt_add_right hl t
   · change t + s / S.scalar t x < t
     linarith
-
 
 theorem WindowedModelWitness.mono_strict_of_interior_regular
     (hS : IsSolutionOn S) (hregular : interior D.carrier ⊆ D.regular)
@@ -67,7 +64,6 @@ theorem WindowedModelWitness.mono_strict_of_interior_regular
     (modelRadius_anti W.eps_pos hde) hy
   exact (hstrict a b (hab.trans (modelOrder_anti W.eps_pos hde)) s ht y hy').trans_le hde
 
-
 theorem orientedWitness_mono_of_interior_regular
     (hS : IsSolutionOn S) (hregular : interior D.carrier ⊆ D.regular)
     (o : TangentOrientationSection M)
@@ -76,7 +72,6 @@ theorem orientedWitness_mono_of_interior_regular
     OrientedWitness S o eps kappa x t := by
   obtain ⟨W, oN, hO⟩ := hw
   exact ⟨W.monoOfInteriorRegular hS hregular hde he, oN, hO⟩
-
 
 theorem orientedWitness_mono_closedOpen {a b : ℝ} {hab : a < b}
     (S : SolutionOn (I := I3) (M := M) (RealTimeInterval.closedOpen a b hab))
@@ -88,6 +83,6 @@ theorem orientedWitness_mono_closedOpen {a b : ℝ} {hab : a < b}
   change interior (Set.Ico a b) ⊆ Set.Ioo a b
   rw [interior_Ico]
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 end

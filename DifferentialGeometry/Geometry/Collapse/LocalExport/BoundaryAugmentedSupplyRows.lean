@@ -2,30 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceAugme
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedModelTable
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedModelCircle
 
-/-!
-# BCG03: the augmented model table bound to the stored supply (lane BAUG-C, G1b)
-
-Draft 61 §1.4, §2.5; dispositions D61-3, D61-5, D61-6. G1 (`BoundaryAugmentedModelTable.lean`)
-built the augmented reference model generically in the interior model table. Here it is bound to
-the ACTUAL supply `S : BoundarySupply` and to BIFACE's stage tables
-`BoundaryStageReferences_BIF Φ st E eta row` (rows `S.circleRow_BIF`, `S.edgeRow_BIF`,
-`S.slimRow_BIF` = the ONE row / sign of `S.ba_spec`, never re-chosen; lists
-`S.boundaryList_BIF st a` = BCG-8b's two-sided whole lists at `C_a ρ(a)`):
-
-* the rows have norm `≤ 1` (`norm_circleRow_BIF_le_BAUGC`, `norm_edgeRow_BIF_le_BAUGC`,
-  `norm_slimRow_BIF_le_BAUGC`; `0` off the list);
-* on the list, the stored row carries BOTH (BA) errors of `S.ba_spec` on the whole comparison domain
-  `D_a` (value `circleRow_BIF_value_BAUGC` / `edgeRow_BIF_value_BAUGC` / `slimRow_BIF_value_BAUGC`,
-  differential `circleRow_BIF_deriv_BAUGC` / `edgeRow_BIF_deriv_BAUGC` /
-  `slimRow_BIF_deriv_BAUGC`);
-* **the model binding** (`BoundaryStageReferences_BIF.model_eq_augmented_BAUGC`): at every centre
-  `a` the stored model is G1's augmented (BM) model
-  `Φ^∂_a = augmentedModel_BAUGC (pr_int ∘ Φ_a) J_∂(a) (bmBlocks_BAUGC (η_b(a)) ρ(a) A_a η_a(a))`;
-* consumer (D61-5 on the stored model slots): `‖D(Φ^∂_a)_b‖ ≤ 2P_*` for every stage table whose rows
-  have norm `≤ 1` (`norm_fderiv_model_slot_le_BAUGC`), instantiated on the three tables of a
-  `BoundaryAugmentedData` (`BoundaryAugmentedData.norm_fderiv_model_slot_le_BAUGC`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -33,8 +9,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -50,8 +26,6 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
   connectedSpace_interior_BDRY2
 
-/-- `ContinuousSMul` on one block `WithLp 2 (ℝ² × ℝ)`, as a named local instance (the default
-search times out; protocol pitfall, lane C14-KA6). -/
 local instance instContinuousSMulPlaneBlock_BAUGC :
     ContinuousSMul ℝ (WithLp 2 (EuclideanSpace ℝ (Fin 2) × ℝ)) :=
   IsBoundedSMul.continuousSMul
@@ -67,9 +41,6 @@ namespace BoundarySupply
 variable (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
   θ W g δn n B oM)
 
-/-! ### The stored rows have norm at most one -/
-
-/-- The circle row `proj₀ ∘ A_b` of `S.ba_spec` has norm `≤ 1` (`0` off the list). -/
 theorem norm_circleRow_BIF_le_BAUGC (j : W.pieceInterior ⊤) (i : Fin S.packet.cusp.count) :
     ‖S.circleRow_BIF j i‖ ≤ 1 := by
   unfold circleRow_BIF
@@ -78,7 +49,6 @@ theorem norm_circleRow_BIF_le_BAUGC (j : W.pieceInterior ⊤) (i : Fin S.packet.
   · rw [norm_zero]
     exact zero_le_one
 
-/-- The sign row `a • id` (`a = ±1`) has norm `≤ 1`. -/
 theorem norm_signRow_le_BAUGC {a : ℝ} (ha : a = 1 ∨ a = -1) :
     ‖a • ContinuousLinearMap.id ℝ ℝ‖ ≤ 1 := by
   refine (norm_smul_le a _).trans ?_
@@ -86,7 +56,6 @@ theorem norm_signRow_le_BAUGC {a : ℝ} (ha : a = 1 ∨ a = -1) :
   rw [h1, one_mul]
   exact ContinuousLinearMap.norm_id_le
 
-/-- The revised-edge row of `S.ba_spec` has norm `≤ 1` (`0` off the list). -/
 theorem norm_edgeRow_BIF_le_BAUGC (j : W.pieceInterior ⊤) (i : Fin S.packet.cusp.count) :
     ‖S.edgeRow_BIF j i‖ ≤ 1 := by
   unfold edgeRow_BIF
@@ -95,7 +64,6 @@ theorem norm_edgeRow_BIF_le_BAUGC (j : W.pieceInterior ⊤) (i : Fin S.packet.cu
   · rw [norm_zero]
     exact zero_le_one
 
-/-- The slim row of `S.ba_spec` has norm `≤ 1` (`0` off the list). -/
 theorem norm_slimRow_BIF_le_BAUGC (j : W.pieceInterior ⊤) (i : Fin S.packet.cusp.count) :
     ‖S.slimRow_BIF j i‖ ≤ 1 := by
   unfold slimRow_BIF
@@ -104,9 +72,6 @@ theorem norm_slimRow_BIF_le_BAUGC (j : W.pieceInterior ⊤) (i : Fin S.packet.cu
   · rw [norm_zero]
     exact zero_le_one
 
-/-! ### (BA) with the stored rows on the two-sided whole lists -/
-
-/-- The first coordinate of `single 0 U − v` in `ℝ¹` is controlled by its norm. -/
 theorem abs_sub_proj_le_norm_BAUGC (U : ℝ) (v : EuclideanSpace ℝ (Fin 1)) :
     |U - (EuclideanSpace.proj (0 : Fin 1) : EuclideanSpace ℝ (Fin 1) →L[ℝ] ℝ) v| ≤
       ‖EuclideanSpace.single 0 U - v‖ := by
@@ -115,8 +80,6 @@ theorem abs_sub_proj_le_norm_BAUGC (U : ℝ) (v : EuclideanSpace ℝ (Fin 1)) :
   convert h using 2
   simp
 
-/-- **Circle (BA), value**: on the list `J_∂(j)` (two-sided, at `10ρ(j)`) the stored row
-`S.circleRow_BIF j i` has value error `< θ` on the whole domain `D_j = B(j, 10ρ(j))`. -/
 theorem circleRow_BIF_value_BAUGC {j : W.pieceInterior ⊤} (hj : j ∈ S.stageCentres_BIF 0)
     {i : Fin S.packet.cusp.count} (hi : i ∈ S.boundaryList_BIF 0 j) :
     letI := inducedMetricSpace S.completion.metric
@@ -146,8 +109,6 @@ theorem circleRow_BIF_value_BAUGC {j : W.pieceInterior ⊤} (hj : j ∈ S.stageC
   exact lt_of_le_of_lt (abs_sub_proj_le_norm_BAUGC _ _)
     ((Classical.choose_spec (S.ba_spec.1 j hj' i hmeet)).2.1 y hy)
 
-/-- **Circle (BA), differential**: on the list, the stored row has differential error `< θ` (in the
-units of `ρ(j)⁻²ĝ`) on the whole domain `D_j`. -/
 theorem circleRow_BIF_deriv_BAUGC {j : W.pieceInterior ⊤} (hj : j ∈ S.stageCentres_BIF 0)
     {i : Fin S.packet.cusp.count} (hi : i ∈ S.boundaryList_BIF 0 j) :
     letI := inducedMetricSpace S.completion.metric
@@ -180,8 +141,6 @@ theorem circleRow_BIF_deriv_BAUGC {j : W.pieceInterior ⊤} (hj : j ∈ S.stageC
   rw [hrow, heta]
   exact (Classical.choose_spec (S.ba_spec.1 j hj' i hmeet)).2.2 x hx
 
-/-- **Revised-edge (BA), value and differential**: on the list `J_∂(j)` (at `20Δρ(j)`) the stored
-sign row `S.edgeRow_BIF j i` has both errors `< θ` on `D_j = B(j, 20Δρ(j))`. -/
 theorem edgeRow_BIF_value_deriv_BAUGC {j : W.pieceInterior ⊤} (hj : j ∈ S.stageCentres_BIF 1)
     {i : Fin S.packet.cusp.count} (hi : i ∈ S.boundaryList_BIF 1 j) :
     letI := inducedMetricSpace S.completion.metric
@@ -216,8 +175,6 @@ theorem edgeRow_BIF_value_deriv_BAUGC {j : W.pieceInterior ⊤} (hj : j ∈ S.st
   · obtain ⟨θ', hθ', hu⟩ := hspec.2.2 x hx
     exact ⟨θ', hθ', hu⟩
 
-/-- **Slim (BA), value and differential**: on the list `J_∂(j)` (at `950000Δρ(j)`) the stored sign
-row `S.slimRow_BIF j i` has both errors `< θ` on `D_j = B(j, 950000Δρ(j))`. -/
 theorem slimRow_BIF_value_deriv_BAUGC {j : W.pieceInterior ⊤} (hj : j ∈ S.stageCentres_BIF 2)
     {i : Fin S.packet.cusp.count} (hi : i ∈ S.boundaryList_BIF 2 j) :
     letI := inducedMetricSpace S.completion.metric
@@ -247,8 +204,6 @@ theorem slimRow_BIF_value_deriv_BAUGC {j : W.pieceInterior ⊤} (hj : j ∈ S.st
 
 end BoundarySupply
 
-/-! ### The stored model is the augmented (BM) model of G1 -/
-
 section Binding
 
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ
@@ -256,9 +211,6 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
   [NormedAddCommGroup E] [NormedSpace ℝ E] {eta : W.pieceInterior ⊤ → W.pieceInterior ⊤ → E}
   {row : W.pieceInterior ⊤ → Fin S.packet.cusp.count → E →L[ℝ] ℝ}
 
-/-- **The model binding** (D61-5, D61-6): at every centre `a` of the stage, the stored model of the
-stage table is G1's augmented model with the interior part `pr_int ∘ Φ_a`, the two-sided whole list
-`J_∂(a)` and the (BM) blocks `R_a⁻¹𝓑(η_b(a) + R_a A_{a,b}(z − η_a(a)))` of the stored rows. -/
 theorem BoundaryStageReferences_BIF.model_eq_augmented_BAUGC
     (R : BoundaryStageReferences_BIF Φ st E eta row) {a : W.pieceInterior ⊤}
     (ha : a ∈ S.stageCentres_BIF st) :
@@ -276,7 +228,6 @@ theorem BoundaryStageReferences_BIF.model_eq_augmented_BAUGC
     · rw [R.model_unlisted a ha i hi z, augmentedBlocks_of_notMem_BAUGC _ hi, Pi.zero_apply,
         map_zero]
 
-/-- The slot of a stored model: `(Φ^∂_a)_b = planeEmbed((BM) block)` on the list, `0` off it. -/
 theorem BoundaryStageReferences_BIF.model_slot_eq_BAUGC
     (R : BoundaryStageReferences_BIF Φ st E eta row) {a : W.pieceInterior ⊤}
     (ha : a ∈ S.stageCentres_BIF st) (i : Fin S.packet.cusp.count) :
@@ -287,7 +238,6 @@ theorem BoundaryStageReferences_BIF.model_slot_eq_BAUGC
   rw [R.model_eq_augmented_BAUGC ha]
   rfl
 
-/-- The plane encoding as an operator: `‖planeEmbed ∘ T‖ ≤ 2‖T‖`. -/
 theorem norm_planeBlockEmbed_comp_le_BAUGC (Tb : E →L[ℝ] ℝ × ℝ) :
     ‖planeBlockEmbed_BAUGA.comp Tb‖ ≤ 2 * ‖Tb‖ := by
   refine ContinuousLinearMap.opNorm_le_bound _ (by positivity) fun w => ?_
@@ -296,9 +246,6 @@ theorem norm_planeBlockEmbed_comp_le_BAUGC (Tb : E →L[ℝ] ℝ × ℝ) :
   rw [mul_assoc]
   exact mul_le_mul_of_nonneg_left (Tb.le_opNorm w) zero_le_two
 
-/-- **Consumer: D61-5 on the stored model slots.** For a stage table whose rows have norm `≤ 1` and
-BCG.0's `P_*`, every boundary slot of the stored model at a centre has `‖D(Φ^∂_a)_b‖ ≤ 2P_*`
-(the marker `1/R_a` never enters; unlisted slots have derivative `0`). -/
 theorem BoundaryStageReferences_BIF.norm_fderiv_model_slot_le_BAUGC
     (R : BoundaryStageReferences_BIF Φ st E eta row) {P : ℝ}
     (hP : ∀ t, ‖fderiv ℝ boundaryBlock t‖ ≤ P) (hrow : ∀ a i, ‖row a i‖ ≤ 1)
@@ -328,9 +275,6 @@ namespace BoundaryAugmentedData
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ
   Λz θ W g δn n B oM} {Φ : BoundaryInteriorSlots_BIF S}
 
-/-- **Consumer on the three stored tables**: for every `D : BoundaryAugmentedData S Φ`, every stage
-centre and every boundary component, the boundary slot of the stored circle / edge / slim model has
-derivative norm `≤ 2P_*` (the rows are those of `S.ba_spec`). -/
 theorem norm_fderiv_model_slot_le_BAUGC (D : BoundaryAugmentedData S Φ) {P : ℝ}
     (hP : ∀ t, ‖fderiv ℝ boundaryBlock t‖ ≤ P) (i : Fin S.packet.cusp.count) :
     (∀ a ∈ S.stageCentres_BIF 0, ∀ z : ℝ²,

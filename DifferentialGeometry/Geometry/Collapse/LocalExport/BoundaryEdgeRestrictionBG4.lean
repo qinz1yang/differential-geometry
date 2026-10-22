@@ -1,32 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeLabelJointBG4
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBCF03RestRimConjBC3e
 
-/-!
-# BCF02 G4, group G5d: the relative edge restriction, ASSEMBLED (lane S-BCF02-G4b)
-
-**`exists_boundaryRelativeEdgeRestrictionV2_BG4`**: the frozen target G4
-`exists_boundaryRelativeEdgeRestrictionV2_BCF02` (TargetsBoundary-v3.2, line 529), with the
-numerical premises of `frontier_M₁_BGR` (needed by the cusp labels and the frontier of `M₁`;
-they are in scope of the consumer):
-
-`∀ Bs WF Z Kc, ∃ er : BoundaryRelativeEdgeRestrictionV2 Kc, ∀ ℓ, ∀ y ∈ Bs.base 1,
-  er.faceFun ℓ y = 0 → ∃ O open, y ∈ O ∧ ContDiffOn ℝ ∞ (er.faceFun ℓ) O`.
-
-The face function of a label `ℓ` is the uniform function of `exists_labelFun_BG4`; the fields:
-
-* `saturated` = `edgePiece_saturated_BG4`;
-* `base_eq`: `f₂(M₂ ∩ X₂)` is the set of `y ∈ B₂` with all `h_ℓ y ≥ 0`: `h_ℓ (f₂ p) < 0 ⟺
-  p ∈ labelRemoved ℓ`, a point of `M₂` lies in no removed set (M2R) and a point of `X₂ ∖ M₂`
-  lies in one (COV);
-* `face_continuousOn`, `face_smooth`, `regular`, `transverse`: from the label functions;
-* `face_label`: (PM2); `face_complete`: `exists_label_of_mem_frontier_M₂_G6C` and (FP);
-* `local_single`: finitely many labels, continuity on `B₂`, and the labelled faces are disjoint
-  inside `M₂` (`edgeFaceSet_disjoint_inter_M₂_BCF`).
-
-**`exists_boundaryGeometricExports74V32_A4_rim3_BG4`**: the consumer, `hG4` of
-`exists_boundaryGeometricExports74V32_A4_rim3_BC3e` filled.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -34,8 +8,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -65,9 +39,6 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
   (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-/-- **G4 (BCF02), the labelled relative edge restriction, produced**
-(`exists_boundaryRelativeEdgeRestrictionV2_BCF02` with the numerical premises of `frontier_M₁_BGR`).
--/
 theorem exists_boundaryRelativeEdgeRestrictionV2_BG4 {Bs : BoundaryGaf02BasesV2 C.toChain}
     (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) (Z : BoundaryActualZeroDomains_BIFc C.toChain Bs)
     {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
@@ -136,10 +107,6 @@ theorem exists_boundaryRelativeEdgeRestrictionV2_BG4 {Bs : BoundaryGaf02BasesV2 
     obtain ⟨O, hO, hyO, hsub⟩ := mem_nhdsWithin.mp hev
     exact ⟨O, hO, hyO, fun ℓ' hne y' hy' => hsub hy' ℓ' hne⟩
 
-/-- **Consumer**: the V32 exports with A4 produced, `hG4` of
-`exists_boundaryGeometricExports74V32_A4_rim3_BC3e` filled by
-`exists_boundaryRelativeEdgeRestrictionV2_BG4`. The remaining non-register input is the
-conjunction of the three rim inclusions `hrim`. -/
 theorem exists_boundaryGeometricExports74V32_A4_rim3_BG4
     (hβ2 : β 2 ≤ 1 / 10000000) (hγ : γ ≤ 1 / 2) (hd : γ + β 2 < 1 / 10) (hK : 5 ≤ K)
     (hn : 32 * (1000000 * Δ) ≤ (n : ℝ)) (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8)

@@ -1,28 +1,12 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStagePlaneTypes
 
-/-!
-# The enhanced plane witness of stage `2` (slim / SGP04–SGP06): the producer
-
-Blueprint `master207B.tex`, FC27 (B:1658) slim cloud, SGP04–SGP06; draft 59 §1 (D59-2) and the
-consumption packages of review 60 (SGP04: the FULL model `sgpFullGraph` with global bounds and the
-constants on the same coefficients; SGP06 / FC27: plane provenance). The witness is built from
-SGP05's table at EVERY slim centre `a` (`sgp05_row`: signs, translations, zero sign and zero
-translation with (SG) for the full model and the rank at every preimage), SGP01's comparison list
-(at most one meeting zero support, zero scale ratio `≥ T/20 ≥ 1`) for the global bounds; no pruning
-(`K_a = id`); the plane at a cloud point is (PDEF) `im DΦ_a(η_a(q))` at a chosen core witness `q`.
-
-* `slimStagePlanes_of_row_PLN`: SGP05's table at every centre ⇒ `Nonempty (SlimStagePlanes_PLN …)`.
-* `exists_slimStagePlanes_PLN`: the producer, with the thresholds and hypotheses of
-  `fc27_slim_test_pp_C14_GAF4` verbatim.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -35,7 +19,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-- The model metrics of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instMetricNC14_PLNs {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -45,7 +28,6 @@ local instance instMetricNC14_PLNs {X : Type} [MetricSpace X] [ChartedSpace E3 X
       V vs ζ Λz) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instChartedNC14_PLNs {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -55,7 +37,6 @@ local instance instChartedNC14_PLNs {X : Type} [MetricSpace X] [ChartedSpace E3 
       V vs ζ Λz) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instMetricCC14_PLNs {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -73,7 +54,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
 
-/-- SGP05's rank clauses at a core witness, in the form `sgpNormalSpec_PLN` (the plane named). -/
 theorem slim_normal_of_rank_PLN
     (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) {eg : ℝ} (i : P.toLocalChartFamily.slim.finite_centres.toFinset)
@@ -105,9 +85,6 @@ theorem slim_normal_of_rank_PLN
   hrk
 
 open Classical in
-/-- **The stage-`2` witness from SGP05's table** (the per-family conclusion of `sgp05_row` at every
-slim centre) with SGP01's numbers (`10⁶ΔΛ < 10⁻⁵`, `e < 1/40`, `T ≥ 1600·10⁶Δ`, `0 < σ_s < 1/100`)
-and (SP): the enhanced stage-`2` plane witness exists. -/
 theorem slimStagePlanes_of_row_PLN
     (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz)
@@ -153,7 +130,6 @@ theorem slimStagePlanes_of_row_PLN
   have hm : ∀ a : P.toLocalChartFamily.slim.finite_centres.toFinset, a.1 ∈ P.slim.centres :=
     fun a => (Set.Finite.mem_toFinset _).mp a.2
   choose sgnf cf zsgnf zcf hspec using hrow
-  -- SGP01's zero clauses at every reference
   have hs01 := fun a : P.toLocalChartFamily.slim.finite_centres.toFinset =>
     sgp01_row P.toLocalChartPacketsR hΛ hΔ hLΛ he hT hσs.le hσ1.le (hm a)
   have hs0 : ∀ (a : P.toLocalChartFamily.slim.finite_centres.toFinset) k (hk : k ∈ P.zero.centres),
@@ -249,10 +225,6 @@ theorem slimStagePlanes_of_row_PLN
     exact slim_pp_point_GAF4 P.toLocalChartFamily P.zero hΔ hΛ hLΛ (ref ⟨x, hx⟩) (sgnf _) (cf _)
       (zsgnf _) (zcf _) (hpre ⟨x, hx⟩).1 hη q (hq.trans hpx.symm) a ha
 
-/-- **The enhanced stage-`2` plane witness exists** (FC27 slim cloud with SGP05's table, review 60's
-SGP04 / SGP06 / FC27 packages): for `Δ ≥ 1`, `β₂ ∈ (0, 1)` and (SP) there are the thresholds of
-`fc27_slim_test_pp_C14_GAF4` (verbatim) such that every actual `LocalChartPacketsC14` satisfying
-them carries a `SlimStagePlanes_PLN P Γ Σ e`. -/
 theorem exists_slimStagePlanes_PLN {Δ β₂ Γ sg eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1)
     (hΓ : 0 < Γ) (hΓ1 : Γ < 1) (hsg : 0 < sg) (hsgΓ : sg < Γ / 200)
     (hsgC : sg < Γ ^ 3 / (100 * sgpGraphBound)) (heg : 0 < eg) (heg1 : eg < 1 / 100)

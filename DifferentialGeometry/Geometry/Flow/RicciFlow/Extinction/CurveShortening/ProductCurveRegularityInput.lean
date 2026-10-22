@@ -9,7 +9,7 @@ private theorem inverse_time_power_eq (A t s : ℝ) (m : ℕ) :
     A / (t - s) ^ (m + 1) = A * (t - s) ^ (-((m : ℤ) + 1)) := by
   rw [zpow_neg, ← Nat.cast_one (R := ℤ), ← Nat.cast_add, zpow_natCast, div_eq_mul_inv]
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -73,4 +73,4 @@ def curveShorteningRegularityInput
     CurveShorteningRegularityInput B L₀ Θ₀ :=
   Classical.choice (nonempty_curveShorteningRegularityInput B L₀ Θ₀ hL₀ hΘ₀)
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening

@@ -11,7 +11,7 @@ noncomputable section
 open Filter Set
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open Geometry.Curvature CheegerGromovCompactness
 open Surgery.Topology
@@ -111,4 +111,4 @@ theorem FiniteControlledRadius.exists_eventually_hasInjRadiusAt_on_closedBall
   exact hasInjRadiusAt_of_expMap_injOn ((X.term i).atTime 0) y (mul_pos hiota hrho)
     (hinj (X.term i).M ((X.term i).S.base.metric 0) hcomplete y rho hrho hcurv hvol')
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

@@ -7,7 +7,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff
@@ -95,4 +95,4 @@ theorem parabolicNablaRmNormSq
         nablaKRm04NormSqIntrinsic S 1 (parabolicTime τ R s) x :=
   parabolicNablaKRmNormSq (I := I) S τ R hR hτ 1 s x
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

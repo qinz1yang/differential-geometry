@@ -100,7 +100,6 @@ private theorem nodup_mergeLabels (hends : endpoint s false ≠ endpoint s true)
     intro a ha hb
     exact hends ((hL _ a).mp ha |>.symm.trans ((hL _ a).mp hb))
 
-
 end DifferentialGeometry.Topology.PairedBallGluing
 
 end
@@ -158,7 +157,6 @@ private theorem nonempty_orientedDiffeomorph_smoothConnectedSum_append_replicate
       (List.perm_append_comm_assoc (List.replicate b Z) (K.map original) (List.replicate c Z))
   obtain ⟨F₃⟩ := finiteConnectedSum_perm_orientedDiffeomorph hperm
   exact ⟨((F₀.trans F₁).trans F₂.symm).trans F₃⟩
-
 
 end DifferentialGeometry.Topology
 
@@ -368,7 +366,6 @@ private theorem exists_finite_smooth_quotient_with_factor_lists {A : Type t}
         let _ := Qcharts
         exact ⟨W, hW, M, assign'', L'', k'', hmem'', hn'', hne'', hp'',
           Qcharts, hm, hc, hs, ⟨D.trans K⟩⟩
-
 
 theorem exists_finite_connectedSum_diffeomorph
     {V : Type v} {E : Type w} [Finite V] [Finite E]

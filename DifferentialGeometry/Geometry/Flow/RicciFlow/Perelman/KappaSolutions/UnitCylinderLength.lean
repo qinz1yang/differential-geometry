@@ -12,14 +12,13 @@ noncomputable section
 open Bundle Manifold MeasureTheory Set
 open scoped Manifold ContDiff _root_.Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 private local instance cylinderLengthSphereDimension :
     Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
-
 
 theorem unitCylinder_axial_speed_le (q : SpatialNeckCylinder)
     (v : TangentSpace SpatialNeckCylinderModel q) :
@@ -96,4 +95,4 @@ theorem unitCylinder_axial_length_lower_on_open
   have hlower := unitCylinder_axial_length_lower hab hcomp
   exact hlower.trans_eq (unitCylinder_metricPathELength_restrict_open U hγ).symm
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

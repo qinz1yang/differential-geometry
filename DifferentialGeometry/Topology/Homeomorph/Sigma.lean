@@ -184,8 +184,6 @@ def sigmaAdjunction (i j : V) (hij : i ≠ j) (l : A → X i) (r : A → X j) :
   rw [sigmaSplitPair_mk_remaining]
   rfl
 
-
-
 variable {V : Type*} (X : Option V → Type*) [∀ v, TopologicalSpace (X v)]
 
 def sigmaOption : (Σ v, X v) ≃ₜ X none ⊕ (Σ v, X (some v)) where
@@ -228,7 +226,6 @@ def sigmaCongrRight (h : ∀ i, Y i ≃ₜ Z i) : (Σ i, Y i) ≃ₜ (Σ i, Z i)
 
 @[simp] theorem sigmaCongrRight_symm_apply (h : ∀ i, Y i ≃ₜ Z i) (i : I) (x : Z i) :
     (sigmaCongrRight h).symm ⟨i, x⟩ = ⟨i, (h i).symm x⟩ := rfl
-
 
 end Homeomorph
 

@@ -4,32 +4,16 @@ import DifferentialGeometry.Topology.Manifold.ConnectedInterior
 import DifferentialGeometry.Topology.Manifold.EuclideanHalfSpace.Instances
 import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Maps
 
-/-!
-# Smooth selected contraction
-
-The carrier is the quotient gluing only K. Ambient collar coordinates give its half-space
-atlas, smooth fold with bijective differential, retained boundary, and descended half collars.
-Hausdorffness comes from the closed selected relation; compactness and the actual local charts
-provide second countability. The boundary is exactly the quotient image of the original
-boundary minus the selected blocks. Charts keep the source intersections inside the quotient.
-
-Finite pieces consist of this quotient and the original components outside S. Their collars,
-side bijection, ambient cover, and exact selected-versus-retained overlaps feed EmbeddedCutSystem.
-The resulting contractAlong keeps every omitted seam, including the two ports of a new self-seam.
-Its connectedness input concerns the quotient's own intrinsic interior. The five count and
-reconstruction APIs compare the actual reconstructed presentations.
--/
-
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert.TorusPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.TorusPresentation
 
 variable {W : CompactCarrier.{u}} (T : TorusPresentation W)
   (S : Finset (Fin T.components.count)) (K : Finset (Fin T.pairing.count))
@@ -965,7 +949,7 @@ def alongRegionGeometry
 
 def alongOldGeometry (hk : T.cutCarrier.kind = .withBoundary)
     (i : Fin T.components.count) : AlongPieceGeometry W := by
-  let C := GC.Topology.componentCarrier T.cutCarrier T.components i
+  let C := DifferentialGeometry.Topology.componentCarrier T.cutCarrier T.components i
   let D := recastCarrier C .withBoundary hk
   let : ChartedSpace (EuclideanHalfSpace 3) D.Carrier := D.charts
   let : IsManifold (modelWithCornersEuclideanHalfSpace 3) ∞ D.Carrier := D.smooth
@@ -1285,7 +1269,7 @@ theorem alongGeometry_map_collar (j : Fin Sᶜ.card ⊕ Unit)
   | inl j =>
     let a' := T.alongGeometryOwnedEquiv S K (.inl j) a
     change T.cutMap (Subtype.val
-      (recastPD (GC.Topology.componentCarrier T.cutCarrier T.components (T.subIndex Sᶜ j))
+      (recastPD (DifferentialGeometry.Topology.componentCarrier T.cutCarrier T.components (T.subIndex Sᶜ j))
         .withBoundary hk ((T.pieceBoundaryTori (T.subIndex Sᶜ j)).collar
           (Fintype.equivFin (T.OwnedSide (T.subIndex Sᶜ j))
             (T.alongLedgerCastOwnedEquiv S K hK j a'))) p)) = _
@@ -1599,7 +1583,7 @@ def alongCutSystem : EmbeddedCutSystem W .withBoundary where
   seam c := T.seam ((Fintype.equivFin (T.AlongUnpairedSeam K)).symm c).val
   seam_source c := T.seam_source ((Fintype.equivFin (T.AlongUnpairedSeam K)).symm c).val
   seam_neg c t s hs h1 := by
-    have hp : (t, halfPoint (-s) (neg_nonneg.2 hs)) ∈ halfCollarSource := by
+    have hp : (t, halfSpacePoint (-s) (neg_nonneg.2 hs)) ∈ halfCollarSource := by
       change -s < 1
       linarith
     exact (T.seam_negative _ t s hs h1).trans
@@ -1608,7 +1592,7 @@ def alongCutSystem : EmbeddedCutSystem W .withBoundary where
           ((Fintype.equivFin (T.AlongUnpairedSeam K)).symm c, true))) hp).symm
   seam_pos c t s hs h1 := by
     have hp : (T.pairing.matching
-        ((Fintype.equivFin (T.AlongUnpairedSeam K)).symm c).val t, halfPoint s hs)
+        ((Fintype.equivFin (T.AlongUnpairedSeam K)).symm c).val t, halfSpacePoint s hs)
         ∈ halfCollarSource := h1
     exact (T.seam_positive _ t s hs h1).trans
       (T.alongGeometryFinite_map_collar S K hK hext hk hconn
@@ -1735,4 +1719,4 @@ theorem contractAlong_eq_contract_of_all
 
 end ContractAlong
 
-end GC.Seifert.TorusPresentation
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.TorusPresentation

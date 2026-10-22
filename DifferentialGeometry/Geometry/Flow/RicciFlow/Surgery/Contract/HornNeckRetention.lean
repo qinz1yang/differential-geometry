@@ -11,7 +11,7 @@ open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry
 open DifferentialGeometry.Topology.ThreeManifold.Surgery
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.TerminalCorePresentation
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.TerminalCorePresentation
 
 universe u
 
@@ -89,7 +89,6 @@ theorem retainedCore_terminal_of_central_horn_matching
       (P.coreRadius^2)⁻¹ hcore x).mp hx
   exact P.hornCutMap_retained_terminal δ hδ a ha hret
 
-
 theorem retained_oriented_neck_family_of_horn_matching
     {δ : ℝ} (hδ : 0 < δ) (hδ1 : δ < 1)
     (a : ∀ c, P.hornIndex c → ℝ) (ha : ∀ c e, δ⁻¹ + 1 < a c e)
@@ -143,5 +142,4 @@ theorem retained_oriented_neck_family_of_horn_matching
     P.retainedCore_terminal_of_central_horn_matching (fun _ => δ) (fun _ => hδ)
       (fun _ => hδ1) a (fun c e => zero_lt_one.trans (ham c e)) f ν hm⟩
 
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.TerminalCorePresentation
+end DifferentialGeometry.RicciFlow.Surgery.Topology.TerminalCorePresentation

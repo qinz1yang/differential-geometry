@@ -3,26 +3,6 @@ import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodRetracti
 import DifferentialGeometry.Topology.PiecewiseLinear.SimplexCollapse
 import DifferentialGeometry.Topology.FundamentalGroup.Retraction
 
-/-!
-# O-MY-R10PL G1：R10.1 relative regular neighborhood（notion + producer，`_R10`）
-
-D-R-MY2-16：`N` 是与 boundary trace 适配的紧连通 relative PL 3-neighborhood（`hb(|Ab|)`，`Ab` 组合 3-流形），
-`L = f(D̄) ⊆ N`，`R : N → L` 是固定 `L` 的连续 retraction，且有 strong deformation retraction `H`，
-显式 `π₁(L) ↠ π₁(N)`；**不**要求整个 ambient retract 到 `L`。
-
-* `IsRelRegularNbhd_R10`：notion，∧-链与 scratch `MYD3/R10R14.lean:51` **逐字同序**（S-MY-R11PL 解包消费）。
-* `IsRelRegularNbhd_R10.of_collapse`：从 compact + manifold 数据 + trace 条款 + retraction / deformation
-  直接装配 notion；connectedness 与 `π₁` 满射由 deformation **推出**（不再是独立义务）。
-* `relative_regular_nbhd_spine_R10`（producer）：prepared 数据（`IsPreparedSheetComplex_FIX`）⇒
-  `N = h(|N(L, A'')|)`，`L` 是 `φ(T)` 在 `A` 里的像子复形，`N(L, A'')` 是 PL 库的 derived neighborhood
-  （组合流形：`IsCombinatorialManifoldWithBoundary.derivedNeighborhood`；collapse：barycentric projection
-  的直线 homotopy），再经 `h` 的 compact embedding 推到 `M`。
-* consumer：`flatDisk_relRegularNbhd_R10`（对 `flatDisk_prepared_FIX` 实例化，非空）。
-
-R-MY3（经 lead 转达）：一般 SDR 推不出 R10.2 的两侧结构；10.1 与 10.2 须**共同选择同一个 witness**，
-见 `CollisionEdgeSidesR10.lean` 的 `IsSectorControlledCollapse_R10`。本文件的 producer 只给 10.1。
--/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -35,15 +15,10 @@ namespace DifferentialGeometry.Geometry
 
 universe u
 
-/-! ## notion -/
-
 section Notion
 
 variable {M : Type u} [TopologicalSpace M]
 
-/-- R10.1 的输出 notion（∧-链与 scratch `MYD3/R10R14.lean:51` 逐字同序）：`Nb` 紧连通、是嵌入的组合 3-流形
-`hb(|Ab|)`；trace 在 frontier、内部盘在 interior；`R : Nb → L = range f` 连续 retraction，且有 strong
-deformation retraction `H`（`H 0 = id`，`H 1 = R`，固定 `L`）；显式 `π₁(L) ↠ π₁(Nb)`。 -/
 def IsRelRegularNbhd_R10 (f : C(closedDisk, M)) (Nb : Set M) (R : M → M) : Prop :=
   IsCompact Nb ∧ IsConnected Nb ∧
   (∃ (N' : ℕ) (Ab : _root_.Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin N')))
@@ -59,7 +34,6 @@ def IsRelRegularNbhd_R10 (f : C(closedDisk, M)) (Nb : Set M) (R : M → M) : Pro
   ∃ hLN : Set.range f ⊆ Nb, ∀ x₀ : Set.range f, Function.Surjective
     (FundamentalGroup.map (⟨Set.inclusion hLN, continuous_inclusion hLN⟩ : C(Set.range f, Nb)) x₀)
 
-/-- deformation `H`（`H 0 = id`，`H 1 = R`，`H t` 保持 `Nb`）⇒ `Nb` 中每点经路径 `t ↦ H(t, x)` 连到 `R x`。 -/
 theorem joinedIn_retraction_R10 {Nb : Set M} {R : M → M} {H : unitInterval × M → M}
     (hHc : ContinuousOn H (univ ×ˢ Nb)) (hH0 : ∀ x ∈ Nb, H (0, x) = x)
     (hH1 : ∀ x ∈ Nb, H (1, x) = R x) (hHm : ∀ t, MapsTo (fun x => H (t, x)) Nb Nb)
@@ -72,7 +46,6 @@ theorem joinedIn_retraction_R10 {Nb : Set M} {R : M → M} {H : unitInterval × 
       target' := hH1 x hx }
   exact ⟨γ, fun t => hHm t hx⟩
 
-/-- `S ⊆ Nb` path-connected 且 `Nb` deformation 到 `S` ⇒ `Nb` path-connected。 -/
 theorem isPathConnected_of_deformation_R10 {S Nb : Set M} (hSN : S ⊆ Nb) (hS : IsPathConnected S)
     {R : M → M} (hRm : MapsTo R Nb S) {H : unitInterval × M → M}
     (hHc : ContinuousOn H (univ ×ˢ Nb)) (hH0 : ∀ x ∈ Nb, H (0, x) = x)
@@ -82,8 +55,6 @@ theorem isPathConnected_of_deformation_R10 {S Nb : Set M} (hSN : S ⊆ Nb) (hS :
   refine ⟨x₀, hSN hx₀, fun {y} hy => ?_⟩
   exact ((hjoin (hRm hy)).mono hSN).trans (joinedIn_retraction_R10 hHc hH0 hH1 hHm hy).symm
 
-/-- deformation retraction ⇒ inclusion `S ↪ Nb` 在每个 basepoint 上 `π₁` 满射（经 homotopy equivalence；
-只用 `R` 固定 `S`、`H 0 = id`、`H 1 = R`）。 -/
 theorem surjective_fundamentalGroup_inclusion_R10 {S Nb : Set M} (hSN : S ⊆ Nb)
     {R : M → M} (hRc : ContinuousOn R Nb) (hRm : MapsTo R Nb S) (hRfix : ∀ x ∈ S, R x = x)
     {H : unitInterval × M → M} (hHc : ContinuousOn H (univ ×ˢ Nb))
@@ -111,8 +82,6 @@ theorem surjective_fundamentalGroup_inclusion_R10 {S Nb : Set M} (hSN : S ⊆ Nb
   exact (bijective_fundamentalGroup_map_of_homotopyEquiv_leftInverse e ι
     (fun x => Subtype.ext (hRfix x.1 x.2)) x₀).2
 
-/-- 装配：compact + manifold 数据 + trace 条款 + retraction `R` + deformation `H` ⇒ notion
-（connectedness 与 `π₁` 满射由 `H` 推出）。 -/
 theorem IsRelRegularNbhd_R10.of_collapse {f : C(closedDisk, M)} {Nb : Set M} {R : M → M}
     (hc : IsCompact Nb)
     (hman : ∃ (N' : ℕ) (Ab : _root_.Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin N')))
@@ -134,9 +103,6 @@ theorem IsRelRegularNbhd_R10.of_collapse {f : C(closedDisk, M)} {Nb : Set M} {R 
 
 end Notion
 
-/-! ## compact embedding 的连续逆 -/
-
-/-- compact 集上连续单射到 Hausdorff 空间：`invFunOn` 在像上连续（闭集原像 = 紧集的像）。 -/
 theorem exists_continuousOn_leftInverse_R10 {X Y : Type*} [TopologicalSpace X] [Nonempty X]
     [TopologicalSpace Y] [T2Space Y] {K : Set X} (hK : IsCompact K) {h : X → Y}
     (hc : ContinuousOn h K) (hi : InjOn h K) :
@@ -158,18 +124,14 @@ theorem exists_continuousOn_leftInverse_R10 {X Y : Type*} [TopologicalSpace X] [
     rw [hi.leftInvOn_invFunOn hxK]
     exact hxt
 
-/-! ## PL 层：像子复形与 derived neighborhood collapse（一般 `E`，classical decidability） -/
-
 section PL
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- 有限复形的 space 是紧的。 -/
 theorem isCompact_space_of_finite_R10 (K : _root_.Geometry.SimplicialComplex ℝ F)
     (hK : K.faces.Finite) : IsCompact K.space :=
   hK.isCompact_biUnion fun s _ => s.finite_toSet.isCompact_convexHull (𝕜 := ℝ)
 
-/-- `φ(T)` 在 `A` 里的像子复形：`A` 的面中包含在某个 `φ(s)`（`s ∈ T`）里的那些。 -/
 def preparedImageComplex_R10 (T : _root_.Geometry.SimplicialComplex ℝ ℂ) (φ : ℂ → F)
     (A : _root_.Geometry.SimplicialComplex ℝ F) : _root_.Geometry.SimplicialComplex ℝ F where
   faces := {t | t ∈ A.faces ∧ ∃ s ∈ T.faces, (t : Set F) ⊆ φ '' (s : Set ℂ)}
@@ -184,7 +146,6 @@ theorem preparedImageComplex_faces_subset_R10 (T : _root_.Geometry.SimplicialCom
     (φ : ℂ → F) (A : _root_.Geometry.SimplicialComplex ℝ F) :
     (preparedImageComplex_R10 T φ A).faces ⊆ A.faces := fun _ ht => ht.1
 
-/-- 像子复形的 space = `|φ|(|T|)`（逐面：`|φ|(conv s) = conv φ(s)`）。 -/
 theorem preparedImageComplex_space_R10 (T : _root_.Geometry.SimplicialComplex ℝ ℂ) (φ : ℂ → F)
     (A : _root_.Geometry.SimplicialComplex ℝ F)
     (hface : ∀ s ∈ T.faces, ∃ t ∈ A.faces, (t : Set F) = φ '' (s : Set ℂ)) :
@@ -209,9 +170,6 @@ theorem preparedImageComplex_space_R10 (T : _root_.Geometry.SimplicialComplex �
 variable [FiniteDimensional ℝ F]
 
 open Classical in
-/-- PL collapse（一般 `F`）：组合 3-流形 `A` 的子复形 `L` 的 derived neighborhood `Ab = N(L, A'')` 是有限组合
-3-流形、`|L| ⊆ |Ab| ⊆ |A|`、`|Ab|` 是 `|L|` 在 `|A|` 里的邻域；barycentric projection `P` 是 `|Ab| → |L|` 的
-retraction，直线 homotopy `Hm` 是固定 `|L|` 的 strong deformation retraction。 -/
 theorem exists_derivedNbhd_collapse_R10 (A L : _root_.Geometry.SimplicialComplex ℝ F)
     (hAfin : A.faces.Finite) (hA : IsCombinatorialManifoldWithBoundary 3 A)
     (hL : L.faces ⊆ A.faces) :
@@ -252,15 +210,12 @@ theorem exists_derivedNbhd_collapse_R10 (A L : _root_.Geometry.SimplicialComplex
 
 end PL
 
-/-! ## producer：prepared 数据 ⇒ R10.1 -/
-
 section Producer
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
 omit [IsManifold 𝓘(ℝ, E) ∞ M] in
-/-- prepared 数据：`L = f(D̄)` 是像子复形经 `h` 的像（`h ∘ |φ| = f ∘ α`，`α : |T| ≅ D̄`）。 -/
 theorem IsPreparedSheetComplex_FIX.range_eq_R10 {f : C(closedDisk, M)} {F : ℂ → M}
     {T : _root_.Geometry.SimplicialComplex ℝ ℂ} {α : ℂ → ℂ} {N : ℕ}
     {A : _root_.Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin N))}
@@ -280,9 +235,6 @@ theorem IsPreparedSheetComplex_FIX.range_eq_R10 {f : C(closedDisk, M)} {F : ℂ 
   exact image_congr fun z hz => (hprep.factor z hz).symm
 
 omit [IsManifold 𝓘(ℝ, E) ∞ M] in
-/-- **R10.1 producer**：prepared 数据 ⇒ `∃ Nb R, IsRelRegularNbhd_R10 f Nb R`，且 `Nb ⊆ h(|A|)`。
-`Nb = h(|N(L, A'')|)`（`L` = 像子复形），`R = h ∘ P ∘ h⁻¹`（`P` = barycentric projection），
-`H(t, y) = h(Hm(t, h⁻¹ y))`。 -/
 theorem relative_regular_nbhd_spine_R10 [T2Space M] {f : C(closedDisk, M)} {F : ℂ → M}
     {T : _root_.Geometry.SimplicialComplex ℝ ℂ} {α : ℂ → ℂ} {N : ℕ}
     {A : _root_.Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin N))}
@@ -319,12 +271,12 @@ theorem relative_regular_nbhd_spine_R10 [T2Space M] {f : C(closedDisk, M)} {F : 
     ((isCompact_space_of_finite_R10 Ab hfin).image_of_continuousOn (hprep.h_cont.mono hsub))
     ⟨N, Ab, h, hfin, hman, hprep.h_cont.mono hsub, hprep.h_inj.mono hsub, rfl⟩ ?_ ?_ hLN ?_ ?_ ?_
     (fun p => h (Hm (p.1, g p.2))) ?_ ?_ ?_ ?_ ?_
-  · -- trace ∈ frontier
+  ·
     intro θ
     have hfr := hprep.bdry_frontier θ
     rw [frontier, Set.mem_sdiff] at hfr ⊢
     exact ⟨subset_closure (hLN ⟨_, rfl⟩), fun hi => hfr.2 (interior_mono hNbA hi)⟩
-  · -- 内部盘 ∈ interior
+  ·
     intro z hz
     have hU := hprep.int_interior z hz
     obtain ⟨hx₀L, hx₀⟩ := hgL (f z) ⟨z, rfl⟩
@@ -341,17 +293,17 @@ theorem relative_regular_nbhd_spine_R10 [T2Space M] {f : C(closedDisk, M)} {F : 
     · have hy : f z ∈ g ⁻¹' V ∩ h '' A.space := ⟨hx₀V, interior_subset hU⟩
       rw [hW] at hy
       exact hy.1
-  · -- `R` 连续
+  ·
     exact hprep.h_cont.comp (hPc.comp hgcN hgNb) fun x hx => hLAs (hPm (hgNb hx))
-  · -- `R` 映入 `L`
+  ·
     intro y hy
     rw [hrange]
     exact mem_image_of_mem h (hPm (hgNb hy))
-  · -- `R` 固定 `L`
+  ·
     intro y hy
     obtain ⟨hyL, hhy⟩ := hgL y hy
     rw [hPfix _ hyL, hhy]
-  · -- `H` 连续
+  ·
     have hin : ContinuousOn (fun p : unitInterval × M => (p.1, g p.2)) (univ ×ˢ (h '' Ab.space)) :=
       continuousOn_fst.prodMk (hgcN.comp continuousOn_snd fun p hp => hp.2)
     exact hprep.h_cont.comp (hHc.comp hin fun p hp => ⟨mem_univ _, hgNb hp.2⟩)

@@ -1,22 +1,6 @@
 import DifferentialGeometry.Geometry.Fibration.ActualEdgeGraphBlocks
 import DifferentialGeometry.Geometry.Fibration.ActualEdgeZeroComparisonApplications
 
-/-!
-# EGP06 (EG): the pointwise comparison on the edge core (kernel form)
-
-Blueprint `master207B.tex`, EGP06 (B:5088–5139). Kernel form of (EG) at one point: given EGP04's
-(EC) on `D_i` for every listed tag (with the chosen signs `a_t = ±1`), at every
-`x ∈ B(i, 100Δρ_i)` with `|η_i(x)| ≤ 8Δ` and `t(x) ≤ 8Δ` the projected actual map
-`R_i⁻¹π₂𝓔⁰` and its derivative on `ρ_i⁻²g`-unit vectors are within `(N† + 2) · 4Bθ`
-(`B = 50(P† + 1)`) of EGP06's model `Φ_i(η_i)` and its derivative.
-
-* `signClamp_KC4`, `egpTagSign_KC4`, `egpTagShift_KC4`: the model's signs (`a_t`, clamped to
-  `[−1, 1]` so that unlisted tags carry a harmless sign) and translations
-  (`s_j u_j(p_i)`, `s_j u_j^s(p_i)`, `s₀η₀(p_i)`).
-* `egp06_tags_KC4`: tag by tag — listed tags within `4Bθ`, unlisted `Q₂` tags exactly `0`.
-* `egp06_point_KC4`: the assembly (orthogonal blocks, at most `N† + 2` listed tags).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -24,7 +8,7 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -38,7 +22,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-- A real number clamped to `[−1, 1]`. -/
 def signClamp_KC4 (a : ℝ) : ℝ := max (-1) (min 1 a)
 
 theorem abs_signClamp_le_KC4 (a : ℝ) : |signClamp_KC4 a| ≤ 1 := by
@@ -60,8 +43,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {N C : X → Type} [∀ a, MetricSpace (N a)] [∀ a, ChartedSpace E3 (N a)]
   [∀ a, MetricSpace (C a)] {o : ∀ a, C a} {δ εr e T V : ℝ}
 
-/-- The signs of EGP06's model at an edge reference: EGP04's signs `a_t` (slim `aS`, edge `aE`,
-zero `aZ`), clamped to `[−1, 1]`; `1` on the circle and special tags. -/
 def egpTagSign_KC4 (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (aS aE aZ : X → ℝ) :
     CGPTag L Z → ℝ
@@ -71,8 +52,6 @@ def egpTagSign_KC4 (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc �
   | .inr (.inr (.inr (.inl k))) => signClamp_KC4 (aZ k.1)
   | .inr (.inr (.inr (.inr _))) => 1
 
-/-- The translations of EGP06's model at an edge reference `i`: `s_j u_j(p_i)` (edge),
-`s_j u_j^s(p_i)` (slim), `s₀η₀(p_i)` (zero); `0` elsewhere. -/
 def egpTagShift_KC4 (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (i : X) : CGPTag L Z → ℝ
   | .inl _ => 0
@@ -104,28 +83,21 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
 
-/-- The model metrics of `LocalChartPacketsR`, as a named local instance. -/
 local instance instMetricN_KC4
     (P : LocalChartPacketsR X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPacketsR`, as a named local instance. -/
 local instance instChartedN_KC4
     (P : LocalChartPacketsR X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPacketsR`, as a named local instance. -/
 local instance instMetricC_KC4
     (P : LocalChartPacketsR X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- **EGP06 tag by tag.** Under EGP04's (EC) on `D_i` with signs `aS, aE, aZ` (the hypotheses
-`hEe, hEs, hEz` are EGP04's conclusion), at a core point `x` of the edge reference `i`: every
-listed tag of the model has value and derivative error at most `4Bθ` (`B = 50(P† + 1)`), and every
-unlisted tag of `Q₂` has error `0`. -/
 theorem egp06_tags_KC4
     (P : LocalChartPacketsR X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hμ : μ ≤ 1 / 100)
@@ -184,7 +156,6 @@ theorem egp06_tags_KC4
   have hΔΛ : 100 * Δ * Λ ≤ 1 / 100 := by nlinarith only [hLΛ]
   have hLΛ' : 1000000 * Δ * ((Real.toNNReal Λ : NNReal) : ℝ) < 1 / 100000 := by rwa [hc]
   have hmargin := edge_margin_rowE P.toLocalChartFamilyE hΛ hΔ0 hμ hτ hΔΛ
-  -- the point lies in `D_i`
   have hζ1 : P.edge.cutoff i x = 1 := P.edge.cutoff_eq_one_of_le hΔ0 hi hx hη ht
   have hxD : x ∈ ball i (20 * Δ * ρ i) := by
     have hts : x ∈ tsupport (P.edge.cutoff i) :=
@@ -216,7 +187,7 @@ theorem egp06_tags_KC4
   rcases t with j | j | j | k | q
   · exact ⟨fun hl => hl.elim, fun _ => Or.inr fun h =>
       Bool.false_ne_true (Finset.mem_filter.mp h).2⟩
-  · -- slim tag
+  ·
     have hjc : j.1 ∈ P.slim.centres := (Set.Finite.mem_toFinset _).mp j.2
     refine ⟨fun hl => ?_, fun hl => Or.inl fun hxs => hl ⟨hjc, x, hxs, hxD⟩⟩
     have hjl : j.1 ∈ egpSlimList P.toLocalChartFamily i := hl
@@ -246,7 +217,7 @@ theorem egp06_tags_KC4
     have hval := (hblock 0 (hzero _ _ _ _) (hzero_le _)).1
     refine ⟨hval, fun w hw => ?_⟩
     exact (hblock w (by rw [hsg]; exact (hEC x hxD).2 w hw) (hda w hw)).2
-  · -- edge tag
+  ·
     have hjc : j.1 ∈ P.edge.centres := (Set.Finite.mem_toFinset _).mp j.2
     refine ⟨fun hl => ?_, fun hl => Or.inl fun hxs => hl (Or.inr ⟨hjc, x, hxs, hxD⟩)⟩
     by_cases hji : j.1 = i
@@ -284,8 +255,7 @@ theorem egp06_tags_KC4
     have hval := (hblock 0 (hzero _ _ _ _) (hzero_le _)).1
     refine ⟨hval, fun w hw => ?_⟩
     exact (hblock w (by rw [hsg]; exact (hEC x hxD).2 w hw) (hda w hw)).2
-  · -- zero tag
-    -- zero clauses on `D_i`
+  ·
     have hT0 : 0 < T := by
       have : (0 : ℝ) < 1600 * (1000000 * Δ) := by positivity
       exact lt_of_lt_of_le this hT
@@ -326,12 +296,6 @@ theorem egp06_tags_KC4
       Bool.false_ne_true (Finset.mem_filter.mp h).2⟩
 
 open Classical in
-/-- **EGP06 (EG) at one point, kernel form.** Under EGP04's (EC) on `D_i` (hypotheses `hEe, hEs,
-hEz` with signs `aS, aE, aZ`), at every core point `x` of the edge reference `i`
-(`x ∈ B(i, 100Δρ_i)`, `|η_i(x)| ≤ 8Δ`, `t(x) ≤ 8Δ`): with the model
-`Φ_i = egpModelGraph L Z i sgn c` (`sgn = egpTagSign_KC4`, `c = egpTagShift_KC4`),
-`‖R_i⁻¹π₂𝓔⁰(x) − Φ_i(η_i(x))‖ ≤ (N† + 2)·4Bθ` and, on every `ρ_i⁻²g`-unit vector `w`,
-`‖R_i⁻¹d(π₂𝓔⁰)_x(w) − DΦ_i(η_i(x))(dη_i(w))‖ ≤ (N† + 2)·4Bθ`, `B = 50(P† + 1)`. -/
 theorem egp06_point_KC4
     (P : LocalChartPacketsR X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hμ : μ ≤ 1 / 100)

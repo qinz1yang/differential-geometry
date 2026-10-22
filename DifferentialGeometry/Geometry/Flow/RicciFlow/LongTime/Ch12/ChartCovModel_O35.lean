@@ -1,16 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ChartCovCore_O35
 import Mathlib.Analysis.Calculus.ContDiff.Bounds
 
-/-!
-# CH12-O35 chartCov (model norms): both directions on a compact chart set
-
-`F_j := tensor0SModelInChart (s+j) c (∇^j T)`, `V := target ∩ symm⁻¹ W`.
-* `chartCovModel_O35` (chartCov-A, `[FROZEN] CH12-O35 chartCov`): `‖D^{k'} F_0‖ ≤ C Σ_{i≤k} ‖F_i‖`.
-* `chartCovModelRev_O35` (chartCov-A', reverse; for S80's `hchart`): `‖F_j‖ ≤ C Σ_{i≤j} ‖D^i F_0‖`.
-Both from the formula `D F_j = curryLeft F_{j+1} + B(Γ, F_j)` (`fderiv_iter_model_O35`) and the
-bilinear Leibniz bound; constants are uniform in `T`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -19,7 +9,7 @@ open DifferentialGeometry DifferentialGeometry.Tensor0SBundle DifferentialGeomet
 open DifferentialGeometry.Tensor.RSTensor DifferentialGeometry.TensorLieDeriv Bundle Set Filter
 open scoped Manifold ContDiff Topology
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -31,7 +21,6 @@ theorem isOpen_chartSet_O35 (c : M) {W : Set M} (hW : IsOpen W) :
   (continuousOn_extChartAt_symm c).isOpen_inter_preimage (isOpen_extChartAt_target c) hW
 
 omit [T2Space M] in
-/-- The Levi-Civita connection endomorphism is smooth on the chart target. -/
 theorem contDiffOn_connChart_O35 (g : SmoothRiemannianMetric I M) (c : M) :
     ContDiffOn ℝ ∞ (connectionEndomorphismInChartL (leviCivitaConnectionOfMetric g) c)
       (extChartAt I c).target := by
@@ -42,7 +31,6 @@ theorem contDiffOn_connChart_O35 (g : SmoothRiemannianMetric I M) (c : M) :
   exact h.contDiffWithinAt
 
 omit [T2Space M] in
-/-- Uniform bounds for the chart jets of `Γ` on a compact subset of the target. -/
 theorem connChart_bound_O35 (g : SmoothRiemannianMetric I M) (c : M) {K : Set E}
     (hK : IsCompact K) (hKt : K ⊆ (extChartAt I c).target) (k : ℕ) :
     ∃ B : ℝ, 0 ≤ B ∧ ∀ i ≤ k, ∀ y ∈ K,
@@ -77,7 +65,6 @@ theorem connChart_bound_O35 (g : SmoothRiemannianMetric I M) (c : M) {K : Set E}
     · obtain rfl : i = k + 1 := by omega
       exact ((le_abs_self _).trans (hB₁ y hy)).trans (le_max_right _ _)
 
-/-- **One step** (both directions) of the fixed-chart jet comparison, within `V`. -/
 theorem iter_step_O35 (g : SmoothRiemannianMetric I M) (s : ℕ)
     (T : (p : M) → Tensor0SSpace s I p) (c : M) {W : Set M} (hW : IsOpen W)
     (hT : ContMDiffOn I (I.prod 𝓘(ℝ, Tensor0SModel s ℝ E)) ∞
@@ -147,7 +134,6 @@ theorem sum_mono_O35 (N : ℕ → ℝ) (hN : ∀ n, 0 ≤ N n) {a b : ℕ} (h : 
     ∑ i ∈ Finset.range a, N i ≤ ∑ i ∈ Finset.range b, N i :=
   Finset.sum_le_sum_of_subset_of_nonneg (Finset.range_mono h) (fun i _ _ => hN i)
 
-/-- chartCov-A, within `V`, for all base orders `j` (induction on `k`). -/
 theorem chartCovModel_within_O35 (g : SmoothRiemannianMetric I M) (c : M) {W : Set M}
     (hW : IsOpen W) {K : Set E} (hK : IsCompact K)
     (hKW : K ⊆ (extChartAt I c).target ∩ (extChartAt I c).symm ⁻¹' W) (s k : ℕ) :
@@ -233,8 +219,6 @@ theorem chartCovModel_within_O35 (g : SmoothRiemannianMetric I M) (c : M) {W : S
             b * (2 ^ k * (MΓ * (C₁ * ∑ i ∈ Finset.range (k + 1), N (j + i)))) := add_le_add hA hbR
         _ ≤ _ := by nlinarith
 
-/-- **chartCov-A** (`[FROZEN] CH12-O35 chartCov`): coordinate jets of a tensor field in a fixed
-chart are bounded, on a compact chart set, by its covariant jets (model norms); `C` uniform in `T`. -/
 theorem chartCovModel_O35 (g : SmoothRiemannianMetric I M) (c : M) {W : Set M} (hW : IsOpen W)
     {K : Set E} (hK : IsCompact K)
     (hKW : K ⊆ (extChartAt I c).target ∩ (extChartAt I c).symm ⁻¹' W) (s k : ℕ) :
@@ -254,7 +238,6 @@ theorem chartCovModel_O35 (g : SmoothRiemannianMetric I M) (c : M) {W : Set M} (
   refine Finset.sum_congr rfl (fun i _ => ?_)
   rw [Nat.zero_add]
 
-/-- chartCov-A' within `V` (reverse direction, induction on the covariant order `j`). -/
 theorem chartCovModelRev_within_O35 (g : SmoothRiemannianMetric I M) (c : M) {W : Set M}
     (hW : IsOpen W) {K : Set E} (hK : IsCompact K)
     (hKW : K ⊆ (extChartAt I c).target ∩ (extChartAt I c).symm ⁻¹' W) (s j : ℕ) :
@@ -331,7 +314,6 @@ theorem chartCovModelRev_within_O35 (g : SmoothRiemannianMetric I M) (c : M) {W 
       _ ≤ Cf (k + 1) * S + b * (A * (MΓ * S)) := add_le_add h1 hbR
       _ = _ := by ring
 
-/-- **chartCov-A'** (reverse direction; covariant jets ≤ coordinate jets, model norms). -/
 theorem chartCovModelRev_O35 (g : SmoothRiemannianMetric I M) (c : M) {W : Set M}
     (hW : IsOpen W) {K : Set E} (hK : IsCompact K)
     (hKW : K ⊆ (extChartAt I c).target ∩ (extChartAt I c).symm ⁻¹' W) (s j : ℕ) :
@@ -351,4 +333,4 @@ theorem chartCovModelRev_O35 (g : SmoothRiemannianMetric I M) (c : M) {W : Set M
   rw [iteratedFDerivWithin_of_isOpen i (isOpen_chartSet_O35 c hW) (hKW hy)]
   rfl
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

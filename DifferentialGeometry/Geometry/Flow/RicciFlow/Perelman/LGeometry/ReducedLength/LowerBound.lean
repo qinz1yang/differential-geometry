@@ -6,7 +6,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Curva
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle MeasureTheory Set
 open DifferentialGeometry.Geometry.Curvature
@@ -120,4 +120,4 @@ theorem redLength_lExp_ge_of_range_subset_flowMetricBall
     field_simp [B.radius_pos.ne']
   simpa only [hscale] using h
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

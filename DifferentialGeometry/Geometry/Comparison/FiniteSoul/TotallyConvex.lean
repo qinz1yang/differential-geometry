@@ -1,19 +1,6 @@
 import DifferentialGeometry.Geometry.Geodesic.Flow.FiniteMetric
 import Mathlib.Analysis.Convex.Function
 
-/-!
-# Total convexity for a metric of finite order (S-DEF of the finite soul package CM-S)
-
-`IsTotallyConvexFinite g C`: every geodesic-flow arc of `g` (not only a minimizing one) whose two
-endpoints lie in `C` stays in `C`. This is the finite-order analogue of the smooth
-`IsTotallyConvex` (`Soul/SoulConvexCore.lean`). It is a definition used in conclusions and
-internal lemmas, not an assumption-`Prop`. It is meaningful for complete metrics, where the
-geodesic flow is defined for all times (`geodesicFlowDomain_eq_univ`).
-
-Closure properties: `univ`, `∅`, intersections, and sublevel sets of functions that are convex
-along every geodesic-flow arc.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -27,8 +14,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-/-- **S-DEF.** Total convexity for a finite-order metric: every geodesic-flow arc with both
-endpoints in `C` stays in `C`. Meaningful for complete metrics (`geodesicFlowDomain = univ`). -/
 def IsTotallyConvexFinite {n : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) (C : Set M) : Prop :=
   ∀ (p : TangentBundle I M) (ℓ : ℝ), 0 ≤ ℓ → p.proj ∈ C → (g.geodesicFlow p ℓ).proj ∈ C →
@@ -67,7 +52,6 @@ section Sublevel
 variable [I.Boundaryless] {r : ℕ∞}
   {g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _)}
 
-/-- Sublevel sets of a function that is convex along every geodesic-flow arc are totally convex. -/
 theorem isTotallyConvexFinite_sublevel (hr : 1 ≤ r) {f : M → ℝ}
     (hf : ∀ (p : TangentBundle I M) (ℓ : ℝ), 0 ≤ ℓ →
       ConvexOn ℝ (Icc 0 ℓ) (fun t => f (g.geodesicFlow p t).proj)) (a : ℝ) :
@@ -77,8 +61,6 @@ theorem isTotallyConvexFinite_sublevel (hr : 1 ≤ r) {f : M → ℝ}
   exact ((hf p ℓ hℓ).le_max_of_mem_Icc (left_mem_Icc.2 hℓ) (right_mem_Icc.2 hℓ) ht).trans
     (max_le h0' h1)
 
-/-- Strict sublevel sets of a function that is convex along every geodesic-flow arc are totally
-convex. -/
 theorem isTotallyConvexFinite_strict_sublevel (hr : 1 ≤ r) {f : M → ℝ}
     (hf : ∀ (p : TangentBundle I M) (ℓ : ℝ), 0 ≤ ℓ →
       ConvexOn ℝ (Icc 0 ℓ) (fun t => f (g.geodesicFlow p t).proj)) (a : ℝ) :

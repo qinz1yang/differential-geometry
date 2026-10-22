@@ -1,16 +1,11 @@
 import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
 
-
-
 noncomputable section
 
 open Set
 open scoped Topology ContDiff
 
 namespace DifferentialGeometry.Analysis
-
-
-
 
 theorem exists_contDiff_compactSupport_eq_near_closedBall
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
@@ -39,9 +34,6 @@ theorem exists_contDiff_compactSupport_eq_near_closedBall
   have hzs : z ∈ Metric.ball (0 : E) s := Metric.closedBall_subset_ball hrs hz
   filter_upwards [b.eventuallyEq_one_of_mem_ball hzs] with q hq
   simp [F, hq]
-
-
-
 
 theorem exists_contDiff_nonneg_compactSupport_eq_near_closedBall
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]

@@ -2,22 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimFibreLevel
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleChart
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesEdgeParentData
 
-/-!
-# O-WF G3f: the slim-stage whole-fibre charts of the boundary chain (`S²` OR `T²`)
-
-**`BoundaryGaf02ChainE.slim_chart_OWF`**: at every point `y` of the slim base
-`B₂ = C.baseSet_BBP 2`, the final stage map `f₂ = C.toChain.stageMap 2` on `X₂ = C.baseSource_BBP 2`
-has a smooth local product chart with fibre the standard `ClosureSphere` OR the standard `Torus`
-(`SmoothProductChartAt_BIFc W.model (𝓡 2) (F := ClosureSphere) 1 … ∨ … (𝓡 1).prod (𝓡 1) (F :=
-Circle × Circle) 1 …`), the `slim_chart` field of the whole-fibre layer. Route as for the circle
-(`circle_chart_OWF`): local inverse of `κ¹_j` on `Z₂`, open mapping, local record with `Θ₂ = id`
-(`later_isEmbedding_two_BBP`), the standard embedding of the whole fibre = whole adjusted level
-(`slim_level_standard_OWF`, `slim_fibre_eq_level_OWF`), and
-`smoothProductChartAt_of_localRecord_OWF`.
-
-Register premises: `c₂ < 1/1000`, `K ≥ 5`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -25,9 +9,9 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped ENNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -57,15 +41,12 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
   (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-/-- The `ℝ¹`-valued adjusted slim coordinate is smooth on `W°`. -/
 theorem slim_adjusted1_contMDiff_OWF (j : S.SlimIdx_BAUGD) :
     ContMDiff (𝓡 3) (𝓡 1) ∞
       (fun q : W.pieceInterior ⊤ => S.slimKappa1_OWF j (C.toChain.stageMap 2 q.val)) :=
   ((S.slimKappa1_OWF j).comp ((actualSlotsV2_BAUGD S).stageProj 2)).contDiff.comp_contMDiff
     ((C.stage_smooth_BAUGD 3).comp (isLocalDiffeomorph_pieceInterior_val W ⊤).contMDiff)
 
-/-- **The final slim submersion on `W°`** (`ℝ¹`-valued), at every point whose value lies in the
-ratio piece of chart `j`. -/
 theorem slim_submersion_interior_OWF (j : S.SlimIdx_BAUGD) (x : W.pieceInterior ⊤)
     (hx : C.toChain.stageMap 2 x.val ∈
       ratioPiece_BBP (S.slimKappa_BBP j) (S.slimMarker_BAUGD j) (S.rho j.1) (10 ^ 5 * Δ)) :
@@ -88,7 +69,6 @@ theorem slim_submersion_interior_OWF (j : S.SlimIdx_BAUGD) (x : W.pieceInterior 
       (realToFin1_OWF : ℝ →L[ℝ] ℝ¹).differentiableAt.comp_mdifferentiableAt hfd
   exact surjective_mfderiv_comp_val_OWF q hfd1 h1
 
-/-- The slim source is open in `W°` (as a preimage under `val`). -/
 theorem isOpen_slim_source_interior_OWF :
     IsOpen ((Subtype.val : W.pieceInterior ⊤ → W.Carrier) ⁻¹' C.baseSource_BBP 2) := by
   have h : IsOpen (C.baseSource_BBP 2) := by
@@ -96,8 +76,6 @@ theorem isOpen_slim_source_interior_OWF :
     exact (S.isOpen_ratioSet_BBP 2).preimage (C.continuous_stageMap_V2_BAUGD 2)
   exact h.preimage continuous_subtype_val
 
-/-- **The slim-stage chart from a standard embedding of the whole adjusted level** (generic in
-the fibre model `P`; the route of the module docstring). -/
 theorem slim_chart_of_embedding_OWF (hc : c 2 < 1 / 1000) (hK : 5 ≤ K)
     {EF HF : Type} [NormedAddCommGroup EF] [NormedSpace ℝ EF] [FiniteDimensional ℝ EF]
     [TopologicalSpace HF] (IF : ModelWithCorners ℝ EF HF) [IF.Boundaryless]
@@ -164,7 +142,6 @@ theorem slim_chart_of_embedding_OWF (hc : c 2 < 1 / 1000) (hK : 5 ≤ K)
     (fun x _ _ hxP => C.slim_submersion_interior_OWF j x hxP) hprop hy hyMk' hyj ψ hψ
     (hψr.trans hfib.symm)
 
-/-- **The slim-stage whole-fibre chart at every base point** (see the module docstring). -/
 theorem slim_chart_OWF (hc : c 2 < 1 / 1000) (hK : 5 ≤ K)
     {y : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)}
     (hy : y ∈ C.baseSet_BBP 2) :

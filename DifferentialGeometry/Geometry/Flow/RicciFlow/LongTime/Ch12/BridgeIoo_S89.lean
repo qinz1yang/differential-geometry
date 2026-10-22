@@ -3,21 +3,15 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.MicroLowPoint_
 
 set_option autoImplicit false
 
-/-!
-# CH12-S89 / G2: `Ico` lift datum at an event time ⇒ `Ioo` datum (history-level bridge)
-
-See `[FROZEN] CH12-S89 bridge` in `build-logs/ch12/DELIVERIES.md`.
--/
-
 noncomputable section
 
 open Set Filter Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
+  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
-  DifferentialGeometry.Geometry.Riemannian GC.LongTime
+  DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff Topology
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -65,7 +59,7 @@ theorem hlift_Ioo_core_S89 {X : Type*} [TopologicalSpace X] [ChartedSpace (Eucli
   have hT0st := stages T0 ⟨hat, htb⟩
   by_cases hnb : ∃ a' : ℝ, a' < t0 ∧ ∀ r : Icc (0 : ℝ) K.horizon, (r : ℝ) ∈ Ioo a' t0 →
       first ≤ K.activeStage r
-  · -- no bridge needed: the stage range already reaches below `t0`
+  ·
     obtain ⟨a', ha', hfa⟩ := hnb
     have hst : ∀ r : Icc (0 : ℝ) K.horizon, (r : ℝ) ∈ Ioo a' b →
         first ≤ K.activeStage r ∧ K.activeStage r ≤ last := by
@@ -92,7 +86,6 @@ theorem hlift_Ioo_core_S89 {X : Type*} [TopologicalSpace X] [ChartedSpace (Eucli
     have hord' : i.castSucc ≤ last := i.castSucc_lt_succ.le.trans ordered
     have hlt' : K.time i.castSucc < t0 :=
       htime ▸ K.time_strictMono (Fin.castSucc_lt_succ (i := i))
-    -- pointwise extension through the event
     have hex : ∀ q ∈ B,
         ∃ w : K.backwardSurvivorDomain i.castSucc last hord', w.val = (φ q).val ∧
           ∀ (ρ : Fin (K.eventCount + 1)) (hj : i.succ ≤ ρ) (hl : ρ ≤ last),
@@ -142,4 +135,4 @@ theorem hlift_Ioo_core_S89 {X : Type*} [TopologicalSpace X] [ChartedSpace (Eucli
       rw [this]
       exact hheq r hr' hrs q hq
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

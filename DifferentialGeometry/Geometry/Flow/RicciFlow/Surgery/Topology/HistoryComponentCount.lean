@@ -9,7 +9,7 @@ noncomputable section
 open Set Function
 open scoped BigOperators
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -85,4 +85,4 @@ theorem ObservedHistory.eventCount_le_card_initial_add_two_mul_sum_card_cut
   change H.eventCount ≤ c 0 + 2 * ∑ i, k i
   omega
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

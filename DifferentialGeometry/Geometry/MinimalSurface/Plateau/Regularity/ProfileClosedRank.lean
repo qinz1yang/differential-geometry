@@ -16,9 +16,6 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry
 
-/-- The supplied smooth extension of the completed-profile Morrey disk is an
-immersion on the whole closed disk, as is its composition with the inclusion
-into the original target. The same extension provides ambient smoothness. -/
 theorem closed_disk_immersion_of_completed_profile
     {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]

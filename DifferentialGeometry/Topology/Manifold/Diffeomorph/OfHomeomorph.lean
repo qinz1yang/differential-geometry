@@ -5,26 +5,6 @@ import Mathlib.Geometry.Manifold.ContMDiff.Atlas
 import Mathlib.Analysis.Calculus.FDeriv.OfCompLeft
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 
-/-!
-# A `C¹` homeomorphism with invertible differentials is a `C¹` diffeomorphism
-
-Manifolds with boundary or corners are allowed (no `Boundaryless` hypothesis): the inverse is
-differentiated within the range of the model, using `HasFDerivWithinAt.of_local_left_inverse`.
-
-* `contDiffOn_one_of_leftInverse_of_isInvertible` (Euclidean kernel): a continuous right inverse
-  `g` on `T` of a `C¹` map `f` on `S` with invertible derivatives is `C¹` on `T`
-  (`S`, `T` with unique derivatives, e.g. relatively open subsets of half-spaces);
-* `isInvertible_fderivWithin_extChartAt_comp`: invertibility of `mfderiv f` at a point of a chart
-  domain is invertibility of the derivative (within the model range) of the coordinate expression
-  of `f` in arbitrary fixed extended charts;
-* `contMDiff_symm_of_isInvertible_mfderiv`, `Homeomorph.toDiffeomorphOfIsInvertibleMFDeriv`: a
-  homeomorphism `f : M ≃ₜ N` that is `C¹` with invertible `mfderiv` everywhere is a
-  `C¹` diffeomorphism.
-
-The tree's other inverse tools need either boundaryless models (`InverseFunctionTheorem/Basic`) or
-a diffeomorphism to start from (`contMDiffOn_diffeomorph_symm_image`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -39,8 +19,6 @@ section Euclidean
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- **Euclidean kernel.** A continuous right inverse `g : T → S` of a map `f` that is `C¹` on `S`
-with invertible derivatives (within `S`) is `C¹` on `T`. -/
 theorem contDiffOn_one_of_leftInverse_of_isInvertible {S : Set E} {T : Set F}
     (hS : UniqueDiffOn ℝ S) (hT : UniqueDiffOn ℝ T) {f : E → F} {g : F → E}
     (hf : ContDiffOn ℝ 1 f S) (hg : ContinuousOn g T) (hgT : MapsTo g T S)
@@ -87,8 +65,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E
   {N : Type*} [TopologicalSpace N] [ChartedSpace H' N] [IsManifold J 1 N]
 
 omit [CompleteSpace E] in
-/-- Invertibility of `mfderiv f` at a point of a chart domain gives invertibility of the
-derivative (within the model range) of the coordinate expression of `f` in fixed extended charts. -/
 theorem isInvertible_fderivWithin_extChartAt_comp {f : M → N} (hf : ContMDiff I J 1 f)
     {x₀ : M} {y₀ : N} {z : E} (hz : z ∈ (extChartAt I x₀).target)
     (hfz : f ((extChartAt I x₀).symm z) ∈ (extChartAt J y₀).source)
@@ -128,8 +104,6 @@ theorem isInvertible_fderivWithin_extChartAt_comp {f : M → N} (hf : ContMDiff 
   simp only [ContinuousLinearEquiv.coe_coe, ContinuousLinearEquiv.trans_apply, h]
   exact (NormedSpace.fromTangentSpace (𝕜 := ℝ) _).apply_symm_apply _
 
-/-- **A `C¹` homeomorphism with invertible differentials has a `C¹` inverse** (boundary and
-corners allowed). -/
 theorem contMDiff_symm_of_isInvertible_mfderiv (f : M ≃ₜ N) (hf : ContMDiff I J 1 f)
     (hinv : ∀ x, (mfderiv I J f x).IsInvertible) : ContMDiff J I 1 f.symm := by
   intro y₀
@@ -140,7 +114,6 @@ theorem contMDiff_symm_of_isInvertible_mfderiv (f : M ≃ₜ N) (hf : ContMDiff 
   refine ⟨f.symm.continuous.continuousAt, ?_⟩
   set S : Set E := φ.target ∩ φ.symm ⁻¹' (f ⁻¹' ψ.source) with hSdef
   set T : Set E' := ψ.target ∩ ψ.symm ⁻¹' (f.symm ⁻¹' φ.source) with hTdef
-  -- unique differentiability
   obtain ⟨VS, hVS, hVSe⟩ := (continuousOn_iff'.mp (continuousOn_extChartAt_symm (I := I) x₀))
     (f ⁻¹' ψ.source) ((isOpen_extChartAt_source y₀).preimage f.continuous)
   have hSV : φ.target ∩ φ.symm ⁻¹' (f ⁻¹' ψ.source) = φ.target ∩ VS := by
@@ -155,7 +128,6 @@ theorem contMDiff_symm_of_isInvertible_mfderiv (f : M ≃ₜ N) (hf : ContMDiff 
   have hT : UniqueDiffOn ℝ T := by
     rw [hTdef, hTV]
     exact (uniqueDiffOn_extChartAt_target y₀).inter hVT
-  -- the coordinate expressions
   have hRf : ContDiffOn ℝ 1 (ψ ∘ f ∘ φ.symm) S := by
     have h1 : ContMDiffOn 𝓘(ℝ, E) J 1 (f ∘ φ.symm) S :=
       (hf.comp_contMDiffOn (contMDiffOn_extChartAt_symm x₀)).mono inter_subset_left
@@ -211,7 +183,6 @@ theorem contMDiff_symm_of_isInvertible_mfderiv (f : M ≃ₜ N) (hf : ContMDiff 
     simpa only [preimage_univ, univ_inter] using h
   exact (hg1 _ hy₀T).mono_of_mem_nhdsWithin hTnhds
 
-/-- A homeomorphism that is `C¹` with invertible `mfderiv` everywhere, as a `C¹` diffeomorphism. -/
 def _root_.Homeomorph.toDiffeomorphOfIsInvertibleMFDeriv (f : M ≃ₜ N) (hf : ContMDiff I J 1 f)
     (hinv : ∀ x, (mfderiv I J f x).IsInvertible) : M ≃ₘ^1⟮I, J⟯ N where
   toEquiv := f.toEquiv
@@ -226,8 +197,6 @@ theorem _root_.Homeomorph.coe_toDiffeomorphOfIsInvertibleMFDeriv (f : M ≃ₜ N
 
 end Manifold
 
-/-- **Concrete consumer.** Scaling `x ↦ 2 x` of `ℝ`, given only as a homeomorphism, is a
-`C¹` diffeomorphism. -/
 theorem nonempty_diffeomorph_two_mul :
     ∃ Φ : ℝ ≃ₘ^1⟮𝓘(ℝ, ℝ), 𝓘(ℝ, ℝ)⟯ ℝ, ∀ x, Φ x = 2 * x := by
   let f : ℝ ≃ₜ ℝ := Homeomorph.mulLeft₀ (2 : ℝ) two_ne_zero

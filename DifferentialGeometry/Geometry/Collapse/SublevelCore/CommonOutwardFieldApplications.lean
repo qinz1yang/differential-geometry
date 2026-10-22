@@ -1,13 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.CommonOutwardField
 
-/-!
-# Consumer of LC52–LC53 (with LC49)
-
-On a complete connected manifold with `sec ≥ 0`, take the compact target `S = B̄(p, 1)`. The LC53
-field `X` vanishes on `S`, is outward for both distances beyond `A₁`, and on the compact annulus
-`A₁ ≤ d(p, ·) ≤ A₁ + 1` it has an LC49 uniform collar for the point directions.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -33,9 +25,6 @@ variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
-/-- **Consumer of LC52–LC53 and LC49.** The two-target field for `S = B̄(p, 1)` vanishes on `S`,
-pairs at most `-1/4` with every direction realizing the distance to `S` beyond `A₁`, and has a
-uniform LC49 collar for the point directions around the far annulus. -/
 theorem twoTarget_field_ball_collar
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
     (hsec : ∀ y : M, metricRm04At (I := I) g y ∈

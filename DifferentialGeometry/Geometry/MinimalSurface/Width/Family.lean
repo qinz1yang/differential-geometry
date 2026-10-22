@@ -1,8 +1,6 @@
 import DifferentialGeometry.Geometry.Measure.Area.LeastAreaContinuity
 import DifferentialGeometry.Topology.LoopSpace.RegularFamily
 
-
-
 noncomputable section
 
 open Set Function ContinuousMap Manifold DifferentialGeometry
@@ -15,7 +13,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
   [CompactSpace M] [T3Space M] [Nonempty M] [PreconnectedSpace M]
   {n : ℕ}
-
 
 def regularFamilyAreaValues (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (e : M → EuclideanSpace ℝ (Fin n))
@@ -40,8 +37,6 @@ theorem regularFamilyAreaValues_bddAbove (g : SmoothRiemannianMetric 𝓘(ℝ, E
   let : TopologicalSpace (regularContractibleLoop E M) :=
     regularContractibleLoopTopology e (he.of_le (by exact_mod_cast le_top))
   exact (isCompact_range ((continuous_regularLeastArea g e he hemb hi).comp Γ.continuous)).bddAbove
-
-
 
 def regularFamilyMaximum (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (e : M → EuclideanSpace ℝ (Fin n))

@@ -2,38 +2,21 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.L862HG2cR_O79
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SeedsKL82RegMain_O78
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.L862RegEvent_O77
 
-/-!
-# CH12-O79 G4: `hKL82R_O79` (producer of the `hKL82R` binder of `[FROZEN] CH12-O79 G3`) and the
-closed hG2c leaf `hG2c_R_closed_O79`
-
-`hKL82R_O79 : <hKL82R binder, verbatim>`: O78's `kl82_1_R_O78` at `w` gives ONE `τ₀ =: τ₈₂`
-(`K₀ =: K₈₂`); (i) the bottom volume at every depth `τ ≤ τ₈₂` is its second conjunct after
-`regInput_of_reg_O77` (Reg ⇒ O78's Reg-input: (Reg-ev r0), (Reg-fin K), (Reg-sec)); (ii) the `M_ε`
-corollary at depth `τ₈₂/2` is O78's `kl82_improved_rm_R_O78` argument, redone here with the same
-`τ₀` (that theorem's own `∃` hides the identification `τ₈₂ = τ₀`):
-`R ≤ K₀ (τ₀/2)⁻¹ r0⁻²` on `[top − 3/8 τ₀ r0², top] ⊇ [top − τ₀ r0²/4, top]`, `sec ≥ −r0⁻²`,
-`rm_normSq_le_of_sec_O30` ⇒ `|Rm| ≤ M r0⁻²`, `M := 2√3 (K₀/τ₀ + 2)`.
-`step866_v3_R_O79 Hp hdec hprof : hSTEP866 v3` (no KL82 / U-R / depth binder) and
-`hG2c_R_closed_O79 Hp hdec hP2 hprof := hG2c_R_O79 Hp hdec hP2 hprof hKL82R_O79` — the hG2c leaf
-(A13-8) with only the `hG2c_v4_O69` inputs `hdec`, `hP2`, `hprof`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
+  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
   DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Riemannian
   DifferentialGeometry.Geometry.Riemannian.VolumeComparison DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open scoped NNReal Manifold ContDiff
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- **G4a**: regional KL82 on `Reg_O77` with one common `τ₈₂` (bottom volumes + `M_ε` bound). -/
 theorem hKL82R_O79 :
     ∀ w : ℝ, 0 < w → ∃ τ₈₂ M : ℝ, 0 < τ₈₂ ∧ τ₈₂ ≤ 1 ∧ 0 < M ∧
       (∀ (H : ObservedHistory.{u}) (top : Icc (0 : ℝ) H.horizon) (x0 : (H.stageAt top).Carrier)
@@ -87,10 +70,8 @@ theorem hKL82R_O79 :
     have hr0' : r0 ≠ 0 := hr0.ne'
     field_simp
 
-/-- **G4b**: `hSTEP866 v3` on the region contract with NO KL82 / U-R / depth binder:
-`step866_v3_of_contracts_R_O79 Hp (hSeed_S139 Hp) (hUR_O79 Hp hdec hprof) hKL82R_O79`. -/
 theorem step866_v3_R_O79 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
     (hprof : Hp.parameters.modelAccuracy ≤ (hscale_of_prof_S119.{u}).choose ∧
       2 ≤ Hp.parameters.modelOrder ∧ StandardCap.transitionEnd + 1 ≤ Hp.parameters.modelRadius) :
@@ -156,9 +137,8 @@ theorem step866_v3_R_O79 {P : OrientedThreeStage.{u}} {g : P.Metric}
               (κ * r) (τ₂ * r ^ 2) (K * (r ^ 2)⁻¹))) :=
   step866_v3_of_contracts_R_O79 Hp (hSeed_S139 Hp) (hUR_O79 Hp hdec hprof) hKL82R_O79
 
-/-- **G4c**: the closed hG2c leaf on the region contract. -/
 theorem hG2c_R_closed_O79 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
     {Ctime : ℝ≥0} (hP2 : P2_O2 Hp Ctime)
     (hprof : Hp.parameters.modelAccuracy ≤ (hscale_of_prof_S119.{u}).choose ∧
@@ -193,4 +173,4 @@ theorem hG2c_R_closed_O79 {P : OrientedThreeStage.{u}} {g : P.Metric}
               (κ₀ * r0) (τ₂ * r0 ^ 2) (K * (r0 ^ 2)⁻¹) :=
   hG2c_R_O79 Hp hdec hP2 hprof hKL82R_O79
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

@@ -1,11 +1,10 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.RoundBackwardPinching
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientRoundEvolution
 
-
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Filter Set
 open DifferentialGeometry.Geometry.Curvature
@@ -35,7 +34,6 @@ local instance roundFlowLimitSmooth : IsManifold I ∞ L.M := L.smooth
 local instance roundFlowLimitC1 : IsManifold I 1 L.M := IsManifold.of_le (n := ∞) (by decide)
 local instance roundFlowLimitT2 : T2Space L.M := L.t2
 local instance roundFlowLimitSigma : SigmaCompactSpace L.M := L.sigmaCompact
-
 
 theorem ancient_roundScaling_of_round_backward_convergence
     (hdim : Module.finrank ℝ E = 3) (hconn : ConnectedSpace F.M)
@@ -98,4 +96,4 @@ theorem ancient_roundScaling_of_round_backward_convergence
           (F.S.family.metric t).inner x X Y * (F.S.family.metric t).inner x X Y) := hRm
     _ = _ := by simp only [div_mul_eq_div_div]; ring
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

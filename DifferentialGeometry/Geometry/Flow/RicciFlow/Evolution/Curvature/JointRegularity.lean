@@ -7,7 +7,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle
 open DifferentialGeometry.Geometry.Curvature
@@ -94,4 +94,4 @@ theorem rm04_continuousOn_carrier_of_solution
     (((continuous_fst.comp continuous_subtype_val).subtype_mk fun p => p.property.1).prodMk
       (continuous_snd.comp continuous_subtype_val))
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

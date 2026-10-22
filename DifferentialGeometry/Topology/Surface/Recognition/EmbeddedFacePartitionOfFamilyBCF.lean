@@ -1,19 +1,5 @@
 import DifferentialGeometry.Topology.Surface.Recognition.EmbeddedFacePartitionBCF
 
-/-!
-# An embedded face partition from indexed families of subsets of the ambient space (lane S-BCF03b)
-
-Kernel of the assembly of BCF03 G7 part 1: the geometry produces, inside the ambient space `Wt`,
-finitely many closed disks `D i` and closed circle-bundle pieces `P j` covering a closed set `Y`
-(a component of `∂M₂`), with a side map and the parametrizations (in `Wt`, not in the subtype).
-This file transports them to `EmbeddedFacePartition_BCF ↥Y` (reindexing by `Fin`, restriction of
-every parametrization to the subtype `↥Y`).
-
-* `exists_embeddedFacePartition_of_family_BCF`: the transport, with the identification of every
-  disk and piece of the structure with the given sets (`Pt.disk (eI i) = val ⁻¹' D i`, ...),
-  of the side map, and `diskCount = card I`, `pieceCount = card J`.
--/
-
 set_option autoImplicit false
 
 open Set Function Topology
@@ -24,8 +10,6 @@ open DifferentialGeometry.Topology
 
 variable {Wt : Type*} [TopologicalSpace Wt]
 
-/-- **Transport of a family of disks and pieces in `Wt` to an embedded face partition of
-`↥Y`.** -/
 theorem exists_embeddedFacePartition_of_family_BCF {Y : Set Wt} {I J : Type*} [Fintype I]
     [Fintype J] [DecidableEq J] (D : I → Set Wt) (P : J → Set Wt) (side : I → J)
     (hDY : ∀ i, D i ⊆ Y)
@@ -52,7 +36,6 @@ theorem exists_embeddedFacePartition_of_family_BCF {Y : Set Wt} {I J : Type*} [F
   let eJ : J ≃ Fin (Fintype.card J) := Fintype.equivFin J
   have hcl : ∀ s : Set Wt, IsClosed s → IsClosed (Subtype.val ⁻¹' s : Set Y) := fun s hs =>
     hs.preimage continuous_subtype_val
-  -- restriction of a map into `Wt` with range in `Y` to a map into `↥Y`
   have hlift : ∀ {α : Type _} [TopologicalSpace α] (h : α → Wt), Continuous h →
       (∀ x, h x ∈ Y) → ∃ h' : α → Y, Continuous h' ∧ ∀ x, (h' x : Wt) = h x := fun h hc hy =>
     ⟨fun x => ⟨h x, hy x⟩, hc.subtype_mk _, fun _ => rfl⟩

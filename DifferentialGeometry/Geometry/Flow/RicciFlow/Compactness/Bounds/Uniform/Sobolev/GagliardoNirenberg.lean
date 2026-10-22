@@ -1,5 +1,4 @@
 import DifferentialGeometry.Analysis.Sobolev.GagliardoNirenberg.FiberNorm.Basic
-
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Product.JetIntegral
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Uniform.Algebra.CovariantSumCross
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Uniform.Sobolev.MorreySecondDerivative
@@ -15,7 +14,6 @@ open Bundle Manifold MeasureTheory Set DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal NNReal BigOperators
 
 namespace DifferentialGeometry
-namespace PDE
 namespace RicciFlow
 
 open DifferentialGeometry.CheegerGromovCompactness
@@ -531,5 +529,4 @@ theorem h3_top_grid_uniform
       hDim gBase hΛ 3 (by omega) g hEq hjet1 hjet2 P R A hR hA hP2 htop)
 
 end RicciFlow
-end PDE
 end DifferentialGeometry

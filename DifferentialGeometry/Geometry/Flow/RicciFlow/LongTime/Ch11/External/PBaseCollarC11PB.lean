@@ -4,46 +4,23 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.External.Close
 
 set_option autoImplicit false
 
-/-!
-# S-CH11-PBASE (G2)：pBase 的 collar 条（路线 A，后缀 `_C11PB`）
-
-`PBaseC12X` 把 `collarAdmitsAllOrders_C11E fixed.collarLength fixed.collar_pos` 留成显式前提
-`hcollar`（`CH12X-PBASE-GAP.md` §3：`∃ A` 的两次 `obtain` 见证不相等）。本文件用 patched-at-path 的
-astra ∃ 链（`PreparedSpatialProvidersPortC11P` 等，见 DELIVERIES 块的 15 文件 diff）把
-`∃ (A : ℝ) (hA : 0 < A), fixed = StaticCapScaffold.ofCollarLength A hA ∧ StaticCollarAdmits A hA`
-一路从 `RecenteredStaticPreparation`（`StaticPinchingInsertion` 的 `hmod`）携带到 provider：
-
-* `collarAdmitsAllOrders_of_staticCollarAdmits_C11PB`：adapter，`StaticCollarAdmits.{0, 0, u} A hA`
-  ⇒ `collarAdmitsAllOrders_C11E.{u} A hA`（`E = H = ThreeSpace`，`M : Type u`；同
-  `exists_collarLength_P3_C11E` 的转法，只去掉 `δ₀ < 1 / 2`）；
-* `exists_prepared_spatial_chains_from_initial_pBaseCollar_C11PB`：`PBaseC12X` 的加强形（同一个
-  `C / pBase / base / chain`）多两条：
-  `∃ A hA, fixed = ofCollarLength A hA ∧ collarAdmitsAllOrders_C11E A hA`，以及 ch12 的
-  `C.epsilon ≤ εStrong_C12X`（provider 换成 `exists_closedBirthConstants_strong_C12X`）；
-* `exists_prepared_spatial_chains_from_initial_pBaseSupplies_C11PB`：consumer，`hcollar` 被 discharge，
-  `a12Enhanced_of_chain_C11P2` 的 `hP3 / hprof` 对链的 `pBase` 直接成立：
-  `CollarWindowSupply_C11E pBase ∧ ModelConstraintsSupply_C11E pBase εProf_C11E`。
--/
-
 noncomputable section
 
-open Set DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open GC.GeneralFlow
+open Set DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery
 open scoped NNReal
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- adapter：宇宙多态的 `StaticCollarAdmits` 在 `.{0, 0, u}` 处就是 `collarAdmitsAllOrders_C11E.{u}`。 -/
 theorem collarAdmitsAllOrders_of_staticCollarAdmits_C11PB {A : ℝ} {hA : 0 < A}
-    (h : DifferentialGeometry.PDE.RicciFlow.StandardCap.StaticCollarAdmits.{0, 0, u} A hA) :
+    (h : DifferentialGeometry.RicciFlow.StandardCap.StaticCollarAdmits.{0, 0, u} A hA) :
     collarAdmitsAllOrders_C11E.{u} A hA := by
   intro D hD m ε hε
   obtain ⟨δ₀, hδ₀, -, hb⟩ := h D hD m ε hε
   exact ⟨δ₀, hδ₀, fun δ' hδ' hle M _ _ _ _ g x₀ d => hb δ' hδ' hle g x₀ d⟩
 
-/-- `fixed = ofCollarLength A hA` 的 collar 条沿等式传到 `fixed.collarLength`。 -/
 theorem collarAdmitsAllOrders_of_fixed_ofCollarLength_C11PB {fixed : StaticCapScaffold}
     (h : ∃ (A : ℝ) (hA : 0 < A), fixed = StaticCapScaffold.ofCollarLength A hA ∧
       collarAdmitsAllOrders_C11E.{u} A hA) :
@@ -51,9 +28,6 @@ theorem collarAdmitsAllOrders_of_fixed_ofCollarLength_C11PB {fixed : StaticCapSc
   obtain ⟨A, hA, rfl, hcol⟩ := h
   exact hcol
 
-/-- **`PBaseC12X` 的 collar 加强形**：`exists_prepared_spatial_chains_from_initial_pBase_C12X` 的全部结论
-（同一个 `C / pBase / base / chain`），`fixed` 先于 `P g` 选定，并多一条
-`∃ A hA, fixed = ofCollarLength A hA ∧ collarAdmitsAllOrders_C11E A hA`（`hcollar` 不再是前提）。 -/
 theorem exists_prepared_spatial_chains_from_initial_pBaseCollar_C11PB :
     ∃ (fixed : StaticCapScaffold) (C : ClosedBirthConstants),
     C.epsilon ≤ εStrong_C12X.{u} ∧
@@ -81,7 +55,7 @@ theorem exists_prepared_spatial_chains_from_initial_pBaseCollar_C11PB :
         0 < r ∧ (S.state (n + 1)).radius = r ∧
         HEq (S.state (n + 1)).prepared future ∧ S.accuracy n ≤ budget n (S.state n) future r := by
   have hD : 0 < capWindowRadius_C11E + 1 := by
-    have hte := DifferentialGeometry.PDE.RicciFlow.StandardCap.transitionEnd_pos
+    have hte := DifferentialGeometry.RicciFlow.StandardCap.transitionEnd_pos
     unfold capWindowRadius_C11E
     positivity
   obtain ⟨Cdist, hCdist, fixed, recenter, C, hεs, ⟨-, A, hA, hfix, hcol⟩, prepareClass, analytic,
@@ -102,7 +76,6 @@ theorem exists_prepared_spatial_chains_from_initial_pBaseCollar_C11PB :
     analytic base hbase hDistance hrbase budget hbudget
   exact ⟨S, hS0, hfut⟩
 
-/-- **consumer**：`hP3 / hprof` 对链的 `pBase` 直接成立（`PBaseC12X` 里的 `hcollar` 已 discharge）。 -/
 theorem exists_prepared_spatial_chains_from_initial_pBaseSupplies_C11PB :
     ∃ C : ClosedBirthConstants, C.epsilon ≤ εStrong_C12X.{u} ∧
     ∀ (P : OrientedThreeStage.{u}) (g : P.Metric),
@@ -118,4 +91,4 @@ theorem exists_prepared_spatial_chains_from_initial_pBaseSupplies_C11PB :
       (collarAdmitsAllOrders_of_fixed_ofCollarLength_C11PB hpkg) hrad,
     hprof, hhist, hrbase⟩
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

@@ -9,7 +9,7 @@ open Set Function DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff NNReal
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.RetainedCoreHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory
 universe u
 
 theorem exists_uniform_backward_flow_of_canonicalCutoffRecords
@@ -83,7 +83,7 @@ theorem exists_uniform_backward_flow_of_canonicalCutoffRecords
     exact hpinch H hident p records j.castSucc (H.time j.succ) (H.event j).incoming (H.event_initial j)
   · exact hpinch H hident p records last s G hinit
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.RetainedCoreHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory
 
 end
 
@@ -91,9 +91,9 @@ noncomputable section
 open Set Function DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff NNReal
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.RetainedCoreHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory
 universe u
 
 theorem exists_uniform_backward_ball_flow_of_canonicalCutoffRecords
@@ -170,7 +170,7 @@ theorem exists_uniform_backward_ball_flow_of_canonicalCutoffRecords
     hscalar hderiv (fun y _ => hfinal y.val)
   simpa only [show (4 : ℝ) * (4 * Q) = 16 * Q by ring] using hh
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.RetainedCoreHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory
 
 end
 
@@ -178,9 +178,9 @@ noncomputable section
 open Set Function DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff NNReal
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.RetainedCoreHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory
 universe u
 
 private theorem exists_stage_covering_time_before
@@ -201,7 +201,6 @@ private theorem exists_stage_covering_time_before
     exact (H.activeStage_before_next tH hn).trans_le
       (H.time_strictMono.monotone (show (⟨(H.activeStage tH).val + 1,by omega⟩ : Fin (H.eventCount+1)) ≤ j.succ from
         Nat.succ_le_succ hj))
-
 
 theorem exists_uniform_backward_ball_flow_of_bounded_terminal_scalar
     (P : OrientedThreeStage.{u}) (g : P.Metric)
@@ -280,7 +279,7 @@ theorem exists_uniform_backward_ball_flow_of_bounded_terminal_scalar
     q Qbar θ C Cgrad hq hqQ le_rfl hθ hθquarter hbudget hroom hcross hx hgradient
     (fun j _ hl => hderiv j hl) hfinal
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.RetainedCoreHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory
 
 end
 
@@ -289,7 +288,7 @@ open Set Function DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff NNReal
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.RetainedCoreHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory
 universe u
 
 theorem exists_uniform_backward_flow_of_canonicalCutoffRecords_on_time_window
@@ -363,7 +362,7 @@ theorem exists_uniform_backward_flow_of_canonicalCutoffRecords_on_time_window
     exact hpinch H hident p records j.castSucc (H.time j.succ) (H.event j).incoming (H.event_initial j)
   · exact hpinch H hident p records last s G hinit
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.RetainedCoreHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory
 
 end
 
@@ -371,9 +370,9 @@ noncomputable section
 open Set Function DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff NNReal
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.RetainedCoreHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory
 universe u
 
 theorem exists_uniform_backward_ball_flow_of_canonicalCutoffRecords_on_time_window
@@ -452,7 +451,7 @@ theorem exists_uniform_backward_ball_flow_of_canonicalCutoffRecords_on_time_wind
     hscalar hderiv (fun y _ => hfinal y.val)
   simpa only [show (4 : ℝ) * (4 * Q) = 16 * Q by ring] using hh
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.RetainedCoreHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory
 
 end
 
@@ -460,9 +459,9 @@ noncomputable section
 open Set Function DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff NNReal
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.RetainedCoreHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory
 universe u
 
 theorem exists_uniform_backward_ball_flow_with_stage_bounds
@@ -604,6 +603,6 @@ theorem exists_uniform_backward_ball_flow_of_bounded_terminal_scalar_on_time_win
     hflow p₀ hpD hpc hpm hpε H₀ hident hInv last s G L hinit hs x hx hgradient hderiv hfinal
   exact ⟨first, hle, hrest⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.RetainedCoreHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory
 
 end

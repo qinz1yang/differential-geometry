@@ -15,7 +15,7 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Analysis DifferentialGeometry.Geometry.Metric DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff
-namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.StandardCap
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev S2 := Metric.sphere (0 : E3) 1
 private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
@@ -107,4 +107,4 @@ theorem exists_scalar_rounding_collar {η : ℝ} (hη : 0 < η) (hηsmall : η �
     (fun k hk => hj k (hk.trans (by norm_num))) (height_gradient_unit A x)
     (height_hessian_zero A x) hR hF.le hp1 hp2
 
-end DifferentialGeometry.PDE.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.StandardCap

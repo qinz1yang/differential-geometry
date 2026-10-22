@@ -1,18 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6DrvResJ10CgRXHSX
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6DrvResDiagDTRXHND
 
-/-!
-# HNOTDT G2（DT+Cg 行 / J8，`_HND`）
-
-* `DrvResE_DT_Cg_RX_HSX_HNR`：J10PAY `DrvResE_DT_Cg_RX_HSX` 的档参数化孪生；
-  `drvDTCg_of_HNR_HND`（PROVED）；
-* `DrvResE_DT_Cg_RX_HSX_HNO`：+ 同元组 J10 `hnot` 合取；
-* `drvDTCg_HNO_at_seq_HND`（PROVED 组合）：Dt 由 TDS 供给（`hslabK_of_tds_HND`），
-  常数 `csSeq/ctSeq_CH2` 在 `εb` 处，
-  `¬HasSTC` 常数组为 `(εb, C1b, C2b, Ctimeb)`。
-无新顶层 binder。生成器 `build-logs/scratch/HNOTDT/gen/gen.py`。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -22,24 +10,20 @@ open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open ObservedHistory (DepthExtendable)
+open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (DepthExtendable)
 
-/-- **`DrvResE_DT_Cg_RX_HSX` 的档参数化孪生（`_HNR`，逐字缩写 def，非合同 Prop）**：`DrvResE_DT_Cg_RX_HSX` 逐字，改动同
-`DrvResE_DT_RX_HSX_HNR`：(i) 预给序列 `Nf ζ Rn δ₀ m₀`（`∀ A` 之前，带 `≤ 1/(n+1)` / `n+1 ≤` / `n+2 ≤` 档约束）；
-(ii) records 的精度 / 半径 / 阶 / late δ 档换成 `ζ n`、`Rn n`、`m₀ n`、`δ₀ n`；(iii) birth 因子 `n+1` 换
-`max (n+1) (Nf n)`；(iv) `1 ≤ a₀K·scale` 由 `∀ᶠ` 加强为 `∀ n`。 -/
 def DrvResE_DT_Cg_RX_HSX_HNR {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g)
-    (q : CutoffParameters) (records : GC.LongTime.Ch11.CutoffRecords_C11S F q) (Cg ε C1 C2 : ℝ)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
+    (q : CutoffParameters) (records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords_C11S F q) (Cg ε C1 C2 : ℝ)
     (Ctime : ℝ≥0) (εb C1b C2b : ℝ) (Ctimeb : ℝ≥0) (T₀ Qt : ℕ → ℝ) : Prop :=
   ∀ (Nf ζ Rn δ₀ : ℕ → ℝ) (m₀ : ℕ → ℕ), (∀ n, 0 < ζ n) → (∀ n, 0 < δ₀ n) →
     (∀ n : ℕ, ζ n ≤ 1 / ((n : ℝ) + 1)) → (∀ n : ℕ, δ₀ n ≤ 1 / ((n : ℝ) + 1)) →
@@ -50,7 +34,7 @@ def DrvResE_DT_Cg_RX_HSX_HNR {P : OrientedThreeStage.{u}} {g : P.Metric}
           (pTo : ∀ k, ((Ho k).toHistory.stageAt (Tno k)).Carrier) (r : ℕ → ℝ)
           (hr : ∀ k, 0 < r k), (∀ k : ℕ, (k : ℝ) + 1 ≤ (Tno k : ℝ)) →
           (∀ k, 2 * r k ^ 2 < (Tno k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
           (∀ k, ENNReal.ofReal (A⁻¹ * r k ^ 3) ≤ ballVolume ((Ho k).toHistory.stageMetric
             ((Ho k).toHistory.activeStage (Tno k)) (Tno k)) (pTo k) (r k)) →
         let c : ℕ → ℝ := fun k => r k ^ 2
@@ -62,7 +46,7 @@ def DrvResE_DT_Cg_RX_HSX_HNR {P : OrientedThreeStage.{u}} {g : P.Metric}
           (Ho k).castRescale_P6X (hc k) (Tno k) (pTo k)
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
           (∀ k, T₀ k ≤ c k * (aSeed k : ℝ)) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
@@ -220,10 +204,9 @@ def DrvResE_DT_Cg_RX_HSX_HNR {P : OrientedThreeStage.{u}} {g : P.Metric}
                     ((q.rescale_P6N (c n) (hc n)).neckRadius (Tn n) ^ (2 : ℕ))⁻¹ ≤
                   (((records (ind n) i).rescale_P6M (c n) (hc n)).static b).neck.scale
 
-/-- **孪生 ⇒ 原核（`_HNR`，PROVED）**：取标准档。 -/
 theorem drvDTCg_of_HNR_HND {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {q : CutoffParameters}
-    {records : GC.LongTime.Ch11.CutoffRecords_C11S F q} {Cg ε C1 C2 : ℝ} {Ctime : ℝ≥0}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
+    {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords_C11S F q} {Cg ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     {εb C1b C2b : ℝ} {Ctimeb : ℝ≥0} {T₀ Qt : ℕ → ℝ}
     (h : DrvResE_DT_Cg_RX_HSX_HNR F q records Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt) :
     DrvResE_DT_Cg_RX_HSX F q records Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt := by
@@ -243,11 +226,9 @@ theorem drvDTCg_of_HNR_HND {P : OrientedThreeStage.{u}} {g : P.Metric}
     Filter.Eventually.of_forall fun n i hi b => hbA n i hi b, hrest⟩
   simpa only [max_self] using hb n i hi b
 
-/-- **`DrvResE_DT_Cg_RX_HSX` + `hnot` 合取（`_HNO`，逐字缩写 def）**：同 `DrvResE_DT_RX_HSX_HNO`，`¬HasSTC` 常数组
-为 `(εb, C1b, C2b, Ctimeb)`、`hgood` 阈值 `Cg·R`（J8 行）。 -/
 def DrvResE_DT_Cg_RX_HSX_HNO {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g)
-    (q : CutoffParameters) (records : GC.LongTime.Ch11.CutoffRecords_C11S F q) (Cg ε C1 C2 : ℝ)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
+    (q : CutoffParameters) (records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords_C11S F q) (Cg ε C1 C2 : ℝ)
     (Ctime : ℝ≥0) (εb C1b C2b : ℝ) (Ctimeb : ℝ≥0) (T₀ Qt : ℕ → ℝ) : Prop :=
   ∀ A : ℝ, 1 < A → ∀ (ind : ℕ → ℕ),
         let Ho : ℕ → RetainedCoreHistory.{u} := fun k => F.tower.history (ind k)
@@ -255,7 +236,7 @@ def DrvResE_DT_Cg_RX_HSX_HNO {P : OrientedThreeStage.{u}} {g : P.Metric}
           (pTo : ∀ k, ((Ho k).toHistory.stageAt (Tno k)).Carrier) (r : ℕ → ℝ)
           (hr : ∀ k, 0 < r k), (∀ k : ℕ, (k : ℝ) + 1 ≤ (Tno k : ℝ)) →
           (∀ k, 2 * r k ^ 2 < (Tno k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
           (∀ k, ENNReal.ofReal (A⁻¹ * r k ^ 3) ≤ ballVolume ((Ho k).toHistory.stageMetric
             ((Ho k).toHistory.activeStage (Tno k)) (Tno k)) (pTo k) (r k)) →
         let c : ℕ → ℝ := fun k => r k ^ 2
@@ -267,7 +248,7 @@ def DrvResE_DT_Cg_RX_HSX_HNO {P : OrientedThreeStage.{u}} {g : P.Metric}
           (Ho k).castRescale_P6X (hc k) (Tno k) (pTo k)
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
           (∀ k, T₀ k ≤ c k * (aSeed k : ℝ)) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
@@ -443,26 +424,22 @@ def DrvResE_DT_Cg_RX_HSX_HNO {P : OrientedThreeStage.{u}} {g : P.Metric}
                     ((q.rescale_P6N (c n) (hc n)).neckRadius (Tn n) ^ (2 : ℕ))⁻¹ ≤
                   (((records (ind n) i).rescale_P6M (c n) (hc n)).static b).neck.scale
 
-/-- **`hnot` 项由 hnotK producer 付，DT 线，常数处规格（`_HND`，PROVED 组合）**：`hnotK_seq_a0_HNF`
-的 choose 常数 `csSeq_CH2 / ctSeq_CH2`（显式）；孪生 `DrvResE_DT_Cg_RX_HSX_HNR` ⇒ `DrvResE_DT_Cg_RX_HSX_HNO`。
-Dt：`hslabK_of_tds_HND`（TDS 先验，`Q n := ρ̃(Tn)⁻²`）；`Nf := Cb⁻¹`。前提 `hanti`、`hder` 为桥原有（非新顶层 binder）；
-`Ctd` 为 TDS 常数（producer 的 `C` 独立于 `Ctime`）。 -/
 theorem drvDTCg_HNO_at_seq_HND
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
-    {q : CutoffParameters} {records : GC.LongTime.Ch11.CutoffRecords_C11S F q}
+    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+    {q : CutoffParameters} {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords_C11S F q}
     {Cg ε C1 C2 : ℝ} {Ctime : ℝ≥0} {εb C1b C2b : ℝ} {Ctimeb : ℝ≥0} {T₀ Qt : ℕ → ℝ} {Ctd : ℝ≥0}
     (hε : 0 < εb) (hε' : εb < 1 / 11)
     (hanti : AntitoneOn q.neckRadius (Ici 0))
-    (hder : GC.LongTime.Ch11.TimeDerivativeSupply_C11E F q.neckRadius Ctd)
-    (hC1 : GC.LongTime.Ch11.csSeq_CH2.{u} εb ≤ C1b) (hC2 : GC.LongTime.Ch11.csSeq_CH2.{u} εb ≤ C2b)
-    (hCt : GC.LongTime.Ch11.ctSeq_CH2.{u} εb ≤ Ctimeb)
+    (hder : DifferentialGeometry.RicciFlow.LongTime.TimeDerivativeSupply_C11E F q.neckRadius Ctd)
+    (hC1 : DifferentialGeometry.RicciFlow.LongTime.csSeq_CH2.{u} εb ≤ C1b) (hC2 : DifferentialGeometry.RicciFlow.LongTime.csSeq_CH2.{u} εb ≤ C2b)
+    (hCt : DifferentialGeometry.RicciFlow.LongTime.ctSeq_CH2.{u} εb ≤ Ctimeb)
     (h : DrvResE_DT_Cg_RX_HSX_HNR F q records Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt) :
     DrvResE_DT_Cg_RX_HSX_HNO F q records Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt := by
   have hX := RetainedCoreHistory.hnotK_seq_a0_HNF.{u} hε hε'
-  have e1 : GC.LongTime.Ch11.csSeq_CH2.{u} εb =
+  have e1 : DifferentialGeometry.RicciFlow.LongTime.csSeq_CH2.{u} εb =
       Classical.choose (Classical.choose_spec hX) := by
     exact dite_eq_left ⟨hε, hε'⟩
-  have e2 : GC.LongTime.Ch11.ctSeq_CH2.{u} εb = Classical.choose hX := by
+  have e2 : DifferentialGeometry.RicciFlow.LongTime.ctSeq_CH2.{u} εb = Classical.choose hX := by
     exact dite_eq_left ⟨hε, hε'⟩
   have hC1 : Classical.choose (Classical.choose_spec hX) ≤ C1b := e1 ▸ hC1
   have hC2 : Classical.choose (Classical.choose_spec hX) ≤ C2b := e1 ▸ hC2
@@ -529,24 +506,22 @@ theorem drvDTCg_HNO_at_seq_HND
       exact (inv_mul_le_iff₀ (hCb n)).mp h2)
     (fun n i hi b _ _ => hbA n i hi b) y hyG hsel
 
-/-- **`∃ (Ctime₀, Cs)` 形（`_HND`，PROVED）**：与 `drvRX_HNO_of_HNR` 同形；常数取
-`ctSeq_CH2 / csSeq_CH2`。 -/
 theorem drvDTCg_HNO_of_HNR_HND {εb : ℝ} (hε : 0 < εb) (hε' : εb < 1 / 11) :
     ∃ (Ctime₀ : ℝ≥0) (Cs : ℝ), 0 < Ctime₀ ∧ 1 ≤ Cs ∧
-    ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
-      {q : CutoffParameters} {records : GC.LongTime.Ch11.CutoffRecords_C11S F q}
+    ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+      {q : CutoffParameters} {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords_C11S F q}
       {Cg ε C1 C2 : ℝ} {Ctime : ℝ≥0} {C1b C2b : ℝ} {Ctimeb : ℝ≥0} {T₀ Qt : ℕ → ℝ} {Ctd : ℝ≥0},
       AntitoneOn q.neckRadius (Ici 0) →
-      GC.LongTime.Ch11.TimeDerivativeSupply_C11E F q.neckRadius Ctd →
+      DifferentialGeometry.RicciFlow.LongTime.TimeDerivativeSupply_C11E F q.neckRadius Ctd →
       Cs ≤ C1b → Cs ≤ C2b → Ctime₀ ≤ Ctimeb →
       DrvResE_DT_Cg_RX_HSX_HNR F q records Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt →
       DrvResE_DT_Cg_RX_HSX_HNO F q records Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt := by
   have hX := RetainedCoreHistory.hnotK_seq_a0_HNF.{u} hε hε'
-  have e2 : GC.LongTime.Ch11.ctSeq_CH2.{u} εb = Classical.choose hX := by
+  have e2 : DifferentialGeometry.RicciFlow.LongTime.ctSeq_CH2.{u} εb = Classical.choose hX := by
     exact dite_eq_left ⟨hε, hε'⟩
-  exact ⟨GC.LongTime.Ch11.ctSeq_CH2.{u} εb, GC.LongTime.Ch11.csSeq_CH2.{u} εb,
+  exact ⟨DifferentialGeometry.RicciFlow.LongTime.ctSeq_CH2.{u} εb, DifferentialGeometry.RicciFlow.LongTime.csSeq_CH2.{u} εb,
     e2.symm ▸ (Classical.choose_spec (Classical.choose_spec hX)).1,
-    GC.LongTime.Ch11.one_le_csSeq_CH2.{u} εb,
+    DifferentialGeometry.RicciFlow.LongTime.one_le_csSeq_CH2.{u} εb,
     fun hanti hder h1 h2 h3 h => drvDTCg_HNO_at_seq_HND hε hε' hanti hder h1 h2 h3 h⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

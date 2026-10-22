@@ -1,42 +1,14 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.StaticInterface
 import DifferentialGeometry.Geometry.Collapse.LatePieceGeometry
 
-/-!
-# LC90, static side, boundary branch: parameter order and componentwise composition
-
-Blueprint row LC90 (`prop:collapse-static-flow-interface`, master207A) is a conditional
-composition. `LocalExport/StaticInterface.lean` proves its static side for the closed branch; this
-module adds the boundary branch, in the same interface form (lead's answer Q2): the static theorem
-enters as an explicit `∀`-hypothesis in the shape of the tree's `exists_graph_threshold`
-(`Geometry/Collapse/GraphManifold.lean`), the convention of `geometrizes_of_hyperbolicOrCollapsed`;
-no sorry-carrying theorem is used. The boundary premises are the tree's `NearlyCuspidalBoundary`
-(with the repaired field `CuspEmbedding.boundary_preimage`), `boundaryVolumeCollapsed` and
-`curvatureDerivativesControlled`.
-
-* `exists_common_control_staticCollapseHypotheses_iff` (S1): one positive `A` from LC89, fixed
-  before any `w₀`, for which the boundary hypotheses at `(K, A, w₀)` reduce to the cusp collar
-  data and the interior volume collapse, and the static hypotheses reduce to the closed premise or
-  the boundary premise, for every `w₀ > 0` and every carrier of the family.
-* `exists_threshold_components_rawGraph` (S2): in the order `K` → `A` (LC89) → `w₀` (static
-  theorem at `(K, A)`), every closed collapsed component receives a raw graph presentation, and
-  every boundary-collapsed component receives one whose external tori are matched with the
-  labelled boundary components of the collar data (labels `(j, i)` and boundary labels kept).
-* `HyperbolicOrCollapsed.nonempty_hyperbolicOrGraph`: the componentwise step of the chapter exit,
-  with the static theorem and the nonnegative branch as explicit inputs (LC90's inputs 1 and 4).
--/
-
 set_option autoImplicit false
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold GC.Topology
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.Geometry.Collapse
 universe u
 
-/-- LC90 S1, both branches: one common positive `A` from LC89, fixed before `w₀`, for which, for
-every `w₀ > 0` and every carrier of the family, the boundary collapse hypotheses at `(K, A, w₀)`
-reduce to the nearly cuspidal collar data and the interior volume collapse, and the static
-hypotheses reduce to "closed premise or boundary premise". -/
 theorem exists_common_control_staticCollapseHypotheses_iff (K : ℕ)
     (ι : ℕ → Type*) [∀ j, Finite (ι j)]
     (W : (j : ℕ) → ι j → CompactCarrier.{u})
@@ -71,13 +43,6 @@ theorem exists_common_control_staticCollapseHypotheses_iff (K : ℕ)
     ⟨fun h => ⟨h.1, h.2.1⟩, fun h => ⟨h.1, h.2, hcontrol j i w₀ hw₀⟩⟩
   exact ⟨hb, or_congr hc hb⟩
 
-/-- LC90 S2, both branches, interface form: given the static theorem at the derivative order `K`
-(for every admissible `A`, a threshold `w₀` below which the static hypotheses give a raw graph
-presentation), the parameters are chosen in the required order — `A` by LC89 from the family's
-eventual derivative tests, then `w₀` by the static theorem. Then every closed component `W j i`
-volume collapsed below `w₀` has a raw graph presentation, and every component carrying nearly
-cuspidal collar data `B` at `w₀` and interior volume collapse has a raw graph presentation whose
-external tori are matched, label by label, with the boundary components of `B`. -/
 theorem exists_threshold_components_rawGraph (K : ℕ)
     (ι : ℕ → Type*) [∀ j, Finite (ι j)]
     (W : (j : ℕ) → ι j → CompactCarrier.{u}) [∀ j i, ConnectedSpace (W j i).Carrier]
@@ -109,10 +74,6 @@ theorem exists_threshold_components_rawGraph (K : ℕ)
   · obtain ⟨G⟩ := hstatic (W j i) (g j i) (((hiff j i w₀ hw₀).2).mpr (Or.inr ⟨⟨B⟩, hv⟩))
     exact ⟨G, G.external_matching B⟩
 
-/-- The componentwise step of LC90's chapter exit, interface form: a piece of a torus
-decomposition which is hyperbolic, collapsed (static hypotheses at `(K, A, w₀)`) or closed and
-nonnegatively curved is hyperbolic or carries a raw graph presentation, given the static theorem
-at `(K, A, w₀)` and the separately supplied nonnegative branch as explicit inputs. -/
 theorem HyperbolicOrCollapsed.nonempty_hyperbolicOrGraph
     {M : ConnectedClosedOrientedManifold.{u} 3} {g : SmoothRiemannianMetric (𝓡 3) M.Carrier}
     {D : TorusDecomposition M} {K : ℕ} {A : ℝ → ℝ} {w₀ : ℝ} {i : Fin D.components.count}

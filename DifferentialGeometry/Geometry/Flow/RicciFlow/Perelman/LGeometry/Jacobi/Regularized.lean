@@ -15,7 +15,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 section normedSpaceCompatibility
 
@@ -2440,4 +2440,4 @@ theorem lRegularizedJacobi_state_clm
 
 end normedSpaceCompatibility
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

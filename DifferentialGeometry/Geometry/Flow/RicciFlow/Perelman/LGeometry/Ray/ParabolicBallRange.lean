@@ -11,7 +11,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle Set
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
@@ -273,4 +273,4 @@ theorem exists_pos_lRegularizedCurve_mem_ball_of_parabolic_rm_bound (R : ℝ) :
     exact (lt_ofReal_mul_of_ofReal_inv_mul_lt hr h).trans_le
       (ENNReal.ofReal_le_ofReal (by linarith))
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

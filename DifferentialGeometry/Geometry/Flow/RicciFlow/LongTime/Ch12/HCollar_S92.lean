@@ -5,10 +5,6 @@ import DifferentialGeometry.Geometry.Geodesic.ParallelNormal
 
 set_option autoImplicit false
 
-/-!
-# CH12-S92 / G3: `hCollar` for the concentric ball levels (K2)
--/
-
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
@@ -17,9 +13,8 @@ open DifferentialGeometry.Geometry.Riemannian.Geodesic DifferentialGeometry.Geom
 open Set TopologicalSpace Manifold Filter
 open scoped Manifold ContDiff Topology
 universe u
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-/-- the geodesic part: `γ` stays in `ballLevel j` and carries parallel orthonormal frames. -/
 theorem hgeo_S92 (H : FiniteVolumeHyperbolicModel.{u}) (U : Opens H.Carrier) {R : ℝ} (hR : 0 < R)
     (hU : ∀ y : H.Carrier, y ∈ riemannianBallOf H.metric H.basepoint (2 * R) → y ∈ U) (k : ℕ) :
     ∀ j < k, ∀ x ∈ ballLevel_S82 H U R k (j + 1),
@@ -47,7 +42,6 @@ theorem hgeo_S92 (H : FiniteVolumeHyperbolicModel.{u}) (U : Opens H.Carrier) {R 
     exact (he a a).trans (by simp)
   obtain ⟨Γ, hΓsm, hΓgeo, hΓ0, hΓv, hdist⟩ := exists_complete_unit_geodesic_S92 (I := 𝓡 3)
     H.metric H.complete (x : H.Carrier) (e a) hv
-  -- ball membership along Γ
   have hbd : ∀ s ∈ Icc (0 : ℝ) ρ,
       Γ s ∈ riemannianBallOf H.metric H.basepoint (2 * R - j * ρ) := by
     intro s hs
@@ -88,7 +82,6 @@ theorem hgeo_S92 (H : FiniteVolumeHyperbolicModel.{u}) (U : Opens H.Carrier) {R 
   have hγsm : ∀ s, Γ s ∈ U → ContMDiffAt 𝓘(ℝ, ℝ) (𝓡 3) ∞ γ s := fun s hs =>
     DifferentialGeometry.Geometry.contMDiffAt_of_isGeodesicAt (DifferentialGeometry.Geometry.isGeodesicAt_of_isGeodesicOn (H.metric.restrictOpen U)
       (hW.mem_nhds hs) hgeoOn (fun t ht => (hγcont t ht).continuousWithinAt))
-  -- parallel frames along Γ
   have hex := fun i => parallelTransport_section_contMDiffOn_Ioo H.metric Γ hΓsm hρ
     (e i : TangentSpace (𝓡 3) (Γ 0))
   choose δ hδ V hV0 hVdiff hVpar _hVsm using hex
@@ -107,7 +100,6 @@ theorem hgeo_S92 (H : FiniteVolumeHyperbolicModel.{u}) (U : Opens H.Carrier) {R 
         H.metric.inner (Γ 0) w w' = H.metric.inner q w w' := by
       intro q hq w w'; subst hq; rfl
     exact (gen _ hΓ0 (e i) (e m)).trans e0
-  -- the velocity is the parallel field `V a`
   have hVa : ∀ t ∈ Icc (0 : ℝ) ρ, V a t = mfderiv 𝓘(ℝ, ℝ) (𝓡 3) Γ t (1 : ℝ) := by
     have hV0' : V a 0 = mfderiv 𝓘(ℝ, ℝ) (𝓡 3) Γ 0 (1 : ℝ) := (hV0 a).trans hΓv.symm
     have h1 := parallel_field_eq_section H.metric Γ hΓ2 hρ (V a) (mfderiv 𝓘(ℝ, ℝ) (𝓡 3) Γ 0 1)
@@ -153,7 +145,6 @@ theorem hgeo_S92 (H : FiniteVolumeHyperbolicModel.{u}) (U : Opens H.Carrier) {R 
       exact mfderiv_subtype_val_apply (I := 𝓡 3) U (γ s) _
     exact h3.symm.trans (hVa s hs).symm
 
-/-- **hCollar** of [FROZEN v2] CH12-S75 for `K := ballLevel_S82 H U R k`, `Nord := k`, `ℓ := R/(k+1)`. -/
 theorem hCollar_S92 (H : FiniteVolumeHyperbolicModel.{u}) (U : Opens H.Carrier) {R : ℝ} (hR : 0 < R)
     (hU : ∀ y : H.Carrier, y ∈ riemannianBallOf H.metric H.basepoint (2 * R) → y ∈ U) (k : ℕ) :
     ∀ j < k, 0 < R / ((k : ℝ) + 1) ∧ ∀ x ∈ ballLevel_S82 H U R k (j + 1),
@@ -172,4 +163,4 @@ theorem hCollar_S92 (H : FiniteVolumeHyperbolicModel.{u}) (U : Opens H.Carrier) 
             (mfderiv 𝓘(ℝ, ℝ) (𝓡 3) γ s) (1 : ℝ) = P a s) :=
   fun j hj => ⟨by positivity, hgeo_S92 H U hR hU k j hj⟩
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

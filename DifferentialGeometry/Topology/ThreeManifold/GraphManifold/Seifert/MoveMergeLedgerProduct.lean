@@ -2,22 +2,13 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveMer
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FillingProductCharts
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusMappingClassProof
 
-/-!
-# The actual pants merge product of a mixed selected quotient
-
-The two non-frozen selected pieces form a genuine one-filling Seifert block on their actual
-quotient. Its normal filling has distance one and gives an annulus product on the whole carrier.
-The proved torus mapping-class theorem linearizes this local block without changing its carrier.
-No product model is assigned to unrelated frozen pieces and omitted self seams remain boundary.
--/
-
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-open Set DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open Set DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 universe u
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 namespace ElementaryPresentation
 variable {W : CompactCarrier.{u}} (E : ElementaryPresentation W)
   (j : Fin E.toTorus.pairing.count) (b : Bool) (h : E.IsMergeSeam j b)
@@ -133,4 +124,4 @@ theorem exists_selectedPantsMergeProduct (j : Fin σ.toTorus.pairing.count) (b :
     hc (σ.selectedElementary_pairing_count j h.1)⟩
 
 end RelativeNormalization.MixedStage
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

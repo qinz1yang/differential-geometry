@@ -11,12 +11,12 @@ noncomputable section
 open Set Filter Bundle Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.Analysis.Laplacian
 open scoped Manifold ContDiff Topology ENNReal InnerProductSpace
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 
@@ -272,17 +272,17 @@ theorem PartialStandardSolution.exists_traveling_phase_coefficients
       (s + a) ⟨ha.le.trans hh.1, hh.2⟩ x v).2
     change (G.metric s).inner x v v ≤
       Real.exp (18 * K * (s + a)) *
-        DifferentialGeometry.PDE.RicciFlow.StandardCap.metric.inner x v v at hcompare
+        DifferentialGeometry.RicciFlow.StandardCap.metric.inner x v v at hcompare
     have hexp : Real.exp (18 * K * (s + a)) ≤ M :=
       Real.exp_le_exp.mpr
         (mul_le_mul_of_nonneg_left hh.2 (mul_nonneg (by norm_num) hK))
     have hcap :
-        0 ≤ DifferentialGeometry.PDE.RicciFlow.StandardCap.metric.inner x v v :=
-      metric_inner_self_nonneg DifferentialGeometry.PDE.RicciFlow.StandardCap.metric x v
+        0 ≤ DifferentialGeometry.RicciFlow.StandardCap.metric.inner x v v :=
+      metric_inner_self_nonneg DifferentialGeometry.RicciFlow.StandardCap.metric x v
     exact hcompare.trans
       ((mul_le_mul_of_nonneg_right hexp hcap).trans
         (mul_le_mul_of_nonneg_left
-          (DifferentialGeometry.PDE.RicciFlow.StandardCap.metric_inner_le x v) hM.le))
+          (DifferentialGeometry.RicciFlow.StandardCap.metric_inner_le x v) hM.le))
   refine ⟨fun _ => rfl, hcarrier, hreg, B, 4 / M,
     div_pos (by norm_num) hM, ?_, ?_⟩
   · intro s hs x hf
@@ -314,4 +314,4 @@ theorem PartialStandardSolution.exists_traveling_phase_coefficients
       traveling_phase_gradient_lower
         (G.metric s) τ x₀ r s x M hM (hmetric s hs x)
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

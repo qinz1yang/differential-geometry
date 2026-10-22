@@ -11,7 +11,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Curvature.DimensionThree
@@ -31,7 +31,6 @@ structure AdmissiblePinchingFunction (Phi : Real → Real) : Prop where
 theorem tendsto_const_div_atTop (c : Real) :
     Tendsto (fun s : Real => c / s) atTop (nhds 0) :=
   tendsto_const_nhds.div_atTop tendsto_id
-
 
 theorem admissiblePinchingFunction_const {c : Real} (hc : 0 < c) :
     AdmissiblePinchingFunction (fun _ => c) where
@@ -74,7 +73,6 @@ theorem AdmissiblePinchingFunction.add_const {Phi : Real → Real} {c : Real}
     rw [heq]
     simpa using hPhi.quotientTendsto.add (tendsto_const_div_atTop c)
 
-
 def rescalePinchingFunction (Q : Real) (Phi : Real → Real) : Real → Real :=
   fun u => Q⁻¹ * Phi (Q * u)
 
@@ -115,7 +113,6 @@ theorem AdmissiblePinchingFunction.rescale {Phi : Real → Real}
     filter_upwards [eventually_gt_atTop (0 : Real)] with u hu
     exact (rescalePinchingFunction_div hQ Phi hu).symm
 
-
 theorem AdmissiblePinchingFunction.rescale_le {Phi : ℝ → ℝ}
     (hPhi : AdmissiblePinchingFunction Phi) {Q : ℝ} (hQ : 1 ≤ Q) (u : ℝ) :
     rescalePinchingFunction Q Phi u ≤ Phi u := by
@@ -134,7 +131,6 @@ theorem AdmissiblePinchingFunction.rescale_le {Phi : ℝ → ℝ}
       rescalePinchingFunction Q Phi u = Q⁻¹ * Phi (Q * u) := rfl
       _ ≤ Q⁻¹ * Phi u := mul_le_mul_of_nonneg_left hle (inv_nonneg.mpr hQpos.le)
       _ ≤ Phi u := by nlinarith [hPhi.pos u]
-
 
 theorem exists_forall_rescalePinchingFunction_le {Phi : Real → Real}
     (hPhi : AdmissiblePinchingFunction Phi) {eps B : Real} (heps : 0 < eps) :
@@ -926,7 +922,6 @@ theorem exists_admissiblePinchingFunction_neg_le_of_fixedHamiltonIveyRegion
     dsimp [C]
     nlinarith
 
-
 omit [SigmaCompactSpace M] in
 private theorem neg_leastCurvatureOperatorEigenvalueAt_le_hamiltonIveyPinchingBound
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
@@ -1113,4 +1108,4 @@ end Rescaling
 
 end Perelman
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

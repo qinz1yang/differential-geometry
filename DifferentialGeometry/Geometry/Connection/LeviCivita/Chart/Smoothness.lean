@@ -2,8 +2,8 @@ import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
 import Mathlib.Analysis.Calculus.FDeriv.Add
 import Mathlib.Analysis.Calculus.FDeriv.Mul
 import DifferentialGeometry.Geometry.Connection.LeviCivita.Chart.Local
-open DifferentialGeometry.Geometry.Operator
 
+open DifferentialGeometry.Geometry.Operator
 
 noncomputable section
 

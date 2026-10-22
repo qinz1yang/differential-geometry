@@ -4,7 +4,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle Set
 open scoped Manifold ContDiff Topology
@@ -36,4 +36,4 @@ theorem isBounded_range_initialVector_of_lRegularizedAction_le_fixed_parameter
     (I := I) S hS T x Z (fun _ ↦ B) B B A hB
       (fun _ ↦ le_rfl) (fun _ ↦ le_rfl) hslab hdom hact
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

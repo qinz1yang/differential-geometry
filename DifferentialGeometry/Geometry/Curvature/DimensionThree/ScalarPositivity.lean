@@ -49,7 +49,6 @@ theorem curvatureOperatorEndomorphismAt_inner_nonneg_of_mem_nonnegativeCone
   rw [twoFormMetricData_inner_curvatureOperatorEndomorphismAt, ← hu]
   exact hp ▸ hpos.inner_nonneg_left u
 
-
 theorem metricScalarAt_pos_of_curvatureOperator_rank_one
     (g : SmoothRiemannianMetric I M) (x : M)
     (hpositive : ∀ a : TangentSpace I x [⋀^Fin 2]→L[Real] Real,

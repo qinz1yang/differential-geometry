@@ -34,7 +34,6 @@ private theorem exponential_metric_congruence
   erw [hscale]
   rw [he]
 
-
 private theorem exponential_density_pow [SigmaCompactSpace M]
     (g : SmoothRiemannianMetric I M) (κ : ℝ) (p : M × EuclideanHalfSpace 1) :
     riemannianVolumeDensity (g.exponentialWarpedEnd 0) (g.exponentialWarpedEnd κ) p =

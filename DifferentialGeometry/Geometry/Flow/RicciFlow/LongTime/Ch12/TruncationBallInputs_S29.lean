@@ -4,18 +4,14 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.LateCutAssembl
 set_option autoImplicit false
 noncomputable section
 open Set Function Manifold DifferentialGeometry DifferentialGeometry.Geometry
-  DifferentialGeometry.Geometry.Hyperbolic GC.Endpoint DifferentialGeometry.Topology.Manifold
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology GC.LongTime
+  DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.Manifold
+  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff ENNReal
 universe u
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-/-- **G2.** Supplies `level`, `two_le`, `hball`, `hcore` of `exists_late_cut_family_assembly_S24`
-(shapes verbatim), plus the inner containment `closedBall(x, n/2) ⊆ int C(S_n)`, from the single
-largeness hypothesis `N₀ ≤ n_j := (B.accuracy (slices j).time)⁻¹` for `j ≥ ⌈B.start⌉₊`
-(`B.buffer_domain`, accuracy `= 1/n`, is consumed by S19's `ofBuffered_S19`, not here). -/
 theorem lateCutBallInputs_S29 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {K : ℕ} (B : BufferedPersistentCores F K)
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ} (B : BufferedPersistentCores F K)
     (base : ∀ i : Fin B.count, HyperbolicTruncation (B.model i))
     (slices : ℕ → RegularSlice F.observation) :
     ∃ (N₀ : ℝ) (level : ℕ → ℝ) (two_le : ∀ j, 2 ≤ level j),
@@ -78,10 +74,8 @@ theorem lateCutBallInputs_S29 {P : OrientedThreeStage.{u}} {g : P.Metric}
     rw [ENNReal.ofReal_lt_ofReal_iff (by linarith [hAs0])]
     linarith
 
-
-/-- Largeness of `n_t = accuracy(t)⁻¹` for late times (from `accuracy_decay`). -/
 theorem accuracy_inv_large_S29 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {K : ℕ} (B : BufferedPersistentCores F K) (N : ℝ) :
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ} (B : BufferedPersistentCores F K) (N : ℝ) :
     ∃ T₀ : ℝ, B.start ≤ T₀ ∧ ∀ t, T₀ ≤ t → N ≤ (B.accuracy t)⁻¹ := by
   obtain ⟨T, hT⟩ := B.accuracy_decay (1 / (max N 1)) (by positivity)
   refine ⟨max B.start T, le_max_left _ _, fun t ht => ?_⟩
@@ -93,4 +87,4 @@ theorem accuracy_inv_large_S29 {P : OrientedThreeStage.{u}} {g : P.Metric}
     simpa [one_div] using h1
   exact (le_max_left _ _).trans this.le
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

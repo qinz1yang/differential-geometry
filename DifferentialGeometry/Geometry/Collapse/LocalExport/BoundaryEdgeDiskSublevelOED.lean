@@ -2,26 +2,6 @@ import DifferentialGeometry.Topology.Manifold.RegularLevel.RegularSublevelSlice
 import DifferentialGeometry.Topology.Manifold.ImmersionCriterionInteriorTarget
 import Mathlib.Geometry.Manifold.SmoothEmbedding
 
-/-!
-# Regular sublevels in a boundaryless manifold of ANY model: the inclusion is a smooth embedding
-(lane O-EDGEDISK, G1)
-
-The tree proves that the inclusion of a regular sublevel `{Ψ = 0, 0 ≤ B}`
-(`regularSublevelChartedSpace`, model `𝓡∂ (d + 1)`) is a smooth embedding only for an ambient
-manifold modelled on a normed space itself (`regularSublevel_isSmoothEmbedding_val_EIM`, through
-`slice_isImmersionAtOfComplement_val_GARC`). Here the ambient model `I : ModelWithCorners ℝ E H` is
-an arbitrary BOUNDARYLESS model: the code chart of `slice_isImmersionAtOfComplement_val_GARC`
-(slice chart followed by `q ↦ L (q₁ - c e₀, q₂)`) is followed by the inverse of `I` on the
-interior of its range (`modelInverseInterior_GSF`), which is all of `E` because `I` is
-boundaryless.
-
-* `sliceChart_mem_maximalAtlas_OED`: every slice chart lies in the maximal atlas (any model `I`);
-* `slice_isImmersionAtOfComplement_val_OED`: the slice inclusion is an immersion at a point lying
-  in a slice chart with positive first coordinate (boundaryless `I`);
-* `regularSublevel_isImmersionAt_of_chart_OED`, `regularSublevel_isSmoothEmbedding_val_OED`: the
-  inclusion of a regular sublevel with boundary is a smooth embedding.
--/
-
 set_option autoImplicit false
 noncomputable section
 open Set Function Filter Manifold
@@ -42,7 +22,6 @@ variable {d : ℕ} {E' H' M F : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ 
       (∀ y ∈ p.1.source, P y ↔ ((p.1 y).2 = 0 ∧ p.2 ≤ (p.1 y).1.1 0)) ∧
       ((p.1 x).1.1 0 = p.2 ↔ Bd x))
 
-/-- Every slice chart (not only the chosen ones) lies in the maximal atlas of `{x // P x}`. -/
 theorem sliceChart_mem_maximalAtlas_OED
     (Φ : PartialDiffeomorph I ((𝓡∂ (d + 1)).prod 𝓘(ℝ, F)) M
       (EuclideanHalfSpace (d + 1) × F) ∞)
@@ -75,9 +54,6 @@ theorem sliceChart_mem_maximalAtlas_OED
 
 variable [I.Boundaryless] [IsManifold I ∞ M]
 
-/-- **The slice inclusion into a boundaryless manifold of any model is an immersion** at a point
-lying in a slice chart with positive first coordinate (code chart: the slice chart, then
-`q ↦ L (q₁ - c e₀, q₂)`, then `I⁻¹`). -/
 theorem slice_isImmersionAtOfComplement_val_OED
     (L : (EuclideanSpace ℝ (Fin (d + 1)) × F) ≃L[ℝ] E') (x : {x // P x})
     (Φ : PartialDiffeomorph I ((𝓡∂ (d + 1)).prod 𝓘(ℝ, F)) M
@@ -149,9 +125,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G] [FiniteDimensional ℝ G] {d : ℕ}
 
-/-- **Immersion at a point from a slice chart with positive first coordinate at the point** (any
-boundaryless model): the chart is restricted to the open set where its first coordinate is
-positive. -/
 theorem regularSublevel_isImmersionAt_of_chart_OED
     (hdim : Module.finrank ℝ E = d + 1 + Module.finrank ℝ G)
     {Ψ : M → G} (hΨ : ContMDiff I 𝓘(ℝ, G) ∞ Ψ)
@@ -185,8 +158,6 @@ theorem regularSublevel_isImmersionAt_of_chart_OED
     (by rw [hsrc]; exact ⟨hx, hx, hxpos⟩)
     (fun y hy => by rw [hsrc] at hy; exact hy.2.2)
 
-/-- **The inclusion of a regular sublevel with boundary into a boundaryless manifold of any model
-is a smooth embedding.** -/
 theorem regularSublevel_isSmoothEmbedding_val_OED
     (hdim : Module.finrank ℝ E = d + 1 + Module.finrank ℝ G)
     {Ψ : M → G} (hΨ : ContMDiff I 𝓘(ℝ, G) ∞ Ψ)

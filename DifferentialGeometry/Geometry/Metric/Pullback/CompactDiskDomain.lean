@@ -31,8 +31,6 @@ private theorem mem_closedCell_two_interior_iff (x : C) :
   change ‖x.val‖ ≠ 1 ↔ ‖x.val‖ < 1
   exact ⟨fun hx => lt_of_le_of_ne x.property hx, ne_of_lt⟩
 
-/-- A compact ball for the original metric lies in the interior of a scaled
-closed disk carrying the literal pullback of that same metric. -/
 theorem exists_closedCell_pullback_containing_riemannianClosedBallOf
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℂ) D) (p : D) {r : ℝ}
     (hcompact : IsCompact (riemannianClosedBallOf g p r)) :

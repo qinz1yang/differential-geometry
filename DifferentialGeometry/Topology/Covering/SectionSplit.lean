@@ -8,7 +8,6 @@ namespace DifferentialGeometry.Topology.Covering
 
 variable {B C : Type*} [TopologicalSpace B] [TopologicalSpace C]
 
-
 theorem isOpenEmbedding_section {p : C → B} (hp : IsLocalHomeomorph p)
     (s : C(B, C)) (hs : Function.RightInverse s p) : IsOpenEmbedding s := by
   apply hp.isOpenEmbedding_of_comp _ s.continuous

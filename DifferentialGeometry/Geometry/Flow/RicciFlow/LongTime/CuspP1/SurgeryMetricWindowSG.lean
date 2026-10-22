@@ -4,31 +4,17 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.ExteriorWind
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PostStageGeneralST
 import DifferentialGeometry.Geometry.Metric.Family.Measurable
 
-/-!
-# 窗口上的度量连续性（G4b，S-A14-SURGERY）
-
-`windowQuad_SG t x u := (postMetric t).inner (ι_t x) (dι_t u) (dι_t u)`（`D` 上的 "拉回度量族"
-`G(t) = ι_t^* postMetric t` 的二次型）。本文件把它翻译成固定 history 的 `stageMetric`，并证
-`t → τ₀`（τ₀ 可以是 event 时刻）时在紧集 `K ⊆ D` 上与 `G(τ₀)` 的双向 `e^ε` 接近：
-
-* `windowQuad_eq_SG`：`postMetric` ↔ `stageMetric (activeStage t) t`（S-A14-STATIC G5 的 HEq）；
-* `stageMetric_quad_continuousOn_SG`：每个 stage 的 slab 上二次型联合连续
-  （`IsSolutionOn.smoothMetric` + `MetricFamilySmoothOn.metricQuadratic_continuousOn_carrier`）；
-* event 左侧：`TerminalMetricConverges`（`j = 0`）+ `inner_bounds_of_metricDerivNorm_le`。
--/
-
 set_option autoImplicit false
 noncomputable section
 open Set Manifold Bundle DifferentialGeometry DifferentialGeometry.Topology
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology GC.LongTime
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.RicciFlow.LongTime
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 section Bridge
 
-/-- stage 等式 + metric `HEq` 下，沿 `carrierHomeo` 复合的拉回二次型不变。 -/
 theorem inner_comp_carrierHomeo_SG {A B : OrientedThreeStage.{u}} (h : A = B)
     {gA : A.Metric} {gB : B.Metric} (hg : HEq gA gB) {X : Type*} [TopologicalSpace X]
     [ChartedSpace ThreeSpace X] (f : X → A.Carrier) (x : X)
@@ -44,7 +30,6 @@ theorem inner_comp_carrierHomeo_SG {A B : OrientedThreeStage.{u}} (h : A = B)
 
 variable {P : OrientedThreeStage.{u}} {g : P.Metric}
 
-/-- `D` 上拉回度量族 `G(t) = ι_t^* postMetric t` 的二次型。 -/
 def windowQuad_SG (T : ObservationTower P g) (N : ℕ)
     (Fs Ls : Fin ((T.history N).eventCount + 1)) (hFL : Fs ≤ Ls) (J : Set ℝ)
     (hJh : ∀ t ∈ J, 0 ≤ t ∧ t ≤ (T.history N).horizon)
@@ -56,7 +41,6 @@ def windowQuad_SG (T : ObservationTower P g) (N : ℕ)
     (mfderiv (𝓡 3) (𝓡 3) (windowEmbed_SG T N Fs Ls hFL J hJh hst t ht) x u)
     (mfderiv (𝓡 3) (𝓡 3) (windowEmbed_SG T N Fs Ls hFL J hJh hst t ht) x u)
 
-/-- `windowQuad` = 固定 history 的 `stageMetric (activeStage t) t` 经 survivor map 的拉回。 -/
 theorem windowQuad_eq_SG (T : ObservationTower P g) (N : ℕ)
     (Fs Ls : Fin ((T.history N).eventCount + 1)) (hFL : Fs ≤ Ls) (J : Set ℝ)
     (hJh : ∀ t ∈ J, 0 ≤ t ∧ t ≤ (T.history N).horizon)
@@ -84,7 +68,6 @@ end Bridge
 
 section Slab
 
-/-- 每个 stage 的 slab（`stageDomain j ⊆ A`）上度量二次型联合连续。 -/
 theorem stageMetric_quad_continuousOn_SG (H : ObservedHistory.{u})
     (j : Fin (H.eventCount + 1)) :
     ∃ A : Set ℝ, H.stageDomain j ⊆ A ∧
@@ -115,8 +98,6 @@ end Slab
 
 section Terminal
 
-/-- event 左侧：`t ↑ s` 时 pre 侧 flow 的度量在 `terminalRegularOpen` 的紧集上与
-`terminal.metric` 双向 `e^ε` 接近（`TerminalMetricConverges`，`j = 0`）。 -/
 theorem terminal_close_SG (H : ObservedHistory.{u}) (i : Fin H.eventCount)
     {K : Set (H.event i).incoming.terminalRegularOpen} (hK : IsCompact K) {ε : ℝ} (hε : 0 < ε) :
     ∃ d ∈ Ico (H.time i.castSucc) (H.time i.succ), ∀ t ∈ Ioo d (H.time i.succ), ∀ x ∈ K,
@@ -159,21 +140,16 @@ theorem terminal_close_SG (H : ObservedHistory.{u}) (i : Fin H.eventCount)
       _ = Real.exp ε * (Real.exp (-ε) * (H.event i).terminal.metric.inner x v v) := by ring
       _ ≤ _ := this
 
-/-- event 前一个 stage 的 survivor map（`Φ_{i.castSucc}`）。 -/
 abbrev survPre_SG (H : ObservedHistory.{u}) (Fs Ls : Fin (H.eventCount + 1)) (hFL : Fs ≤ Ls)
     (i : Fin H.eventCount) (hf : Fs ≤ i.castSucc) (hl : i.succ ≤ Ls) :
     H.backwardSurvivorDomain Fs Ls hFL → (H.stage i.castSucc).Carrier :=
   H.backwardSurvivorMap Fs Ls hFL i.castSucc hf (i.castSucc_lt_succ.le.trans hl)
 
-/-- event 后一个 stage 的 survivor map（`Φ_{i.succ}`）。 -/
 abbrev survPost_SG (H : ObservedHistory.{u}) (Fs Ls : Fin (H.eventCount + 1)) (hFL : Fs ≤ Ls)
     (i : Fin H.eventCount) (hf : Fs ≤ i.castSucc) (hl : i.succ ≤ Ls) :
     H.backwardSurvivorDomain Fs Ls hFL → (H.stage i.succ).Carrier :=
   H.backwardSurvivorMap Fs Ls hFL i.succ (hf.trans i.castSucc_lt_succ.le) hl
 
-/-- event 左侧在 survivor domain `D` 的坐标里：`t ↑ time i.succ` 时 pre-stage 度量经
-`Φ_{i.castSucc}` 的拉回与 post-stage `initialMetric i.succ` 经 `Φ_{i.succ}` 的拉回在紧集上
-双向 `e^ε` 接近（`backwardSurvivorMap_metric_crossing` + `terminal_close_SG`）。 -/
 theorem left_event_close_SG (H : ObservedHistory.{u}) (Fs Ls : Fin (H.eventCount + 1))
     (hFL : Fs ≤ Ls) (i : Fin H.eventCount) (hf : Fs ≤ i.castSucc) (hl : i.succ ≤ Ls)
     {K : Set (H.backwardSurvivorDomain Fs Ls hFL)} (hK : IsCompact K) {ε : ℝ} (hε : 0 < ε) :
@@ -218,8 +194,6 @@ end Terminal
 
 section SameStage
 
-/-- 同一个 stage `j` 里、`τ₀ ∈ stageDomain j`：`t → τ₀`（`t ∈ stageDomain j`）时在 `D` 的紧集上
-`stageMetric j t` 经 `Φ_j` 的拉回与 `stageMetric j τ₀` 的拉回双向 `e^ε` 接近。 -/
 theorem same_stage_close_SG (H : ObservedHistory.{u}) (Fs Ls : Fin (H.eventCount + 1))
     (hFL : Fs ≤ Ls) (j : Fin (H.eventCount + 1)) (hfj : Fs ≤ j) (hjl : j ≤ Ls) {τ₀ : ℝ}
     (hτ : τ₀ ∈ H.stageDomain j) {K : Set (H.backwardSurvivorDomain Fs Ls hFL)}
@@ -250,7 +224,6 @@ section Active
 
 variable {P : OrientedThreeStage.{u}} {g : P.Metric}
 
-/-- active stage 已知等于 `j` 时的 `windowQuad`（`windowQuad_eq_SG` 的 `subst` 版）。 -/
 theorem windowQuad_eq_of_active_SG (T : ObservationTower P g) (N : ℕ)
     (Fs Ls : Fin ((T.history N).eventCount + 1)) (hFL : Fs ≤ Ls) (J : Set ℝ)
     (hJh : ∀ t ∈ J, 0 ≤ t ∧ t ≤ (T.history N).horizon)
@@ -268,7 +241,6 @@ theorem windowQuad_eq_of_active_SG (T : ObservationTower P g) (N : ℕ)
   subst hact
   exact windowQuad_eq_SG T N Fs Ls hFL J hJh hst t ht x u
 
-/-- 右侧（含 `t = τ₀`）：`τ₀ ≤ t`、`|t - τ₀|` 小时与 `G(τ₀)` 在 `D` 的紧集上双向 `e^ε` 接近。 -/
 theorem window_quad_right_close_SG (T : ObservationTower P g) (N : ℕ)
     (Fs Ls : Fin ((T.history N).eventCount + 1)) (hFL : Fs ≤ Ls) (J : Set ℝ)
     (hJh : ∀ t ∈ J, 0 ≤ t ∧ t ≤ (T.history N).horizon)
@@ -305,12 +277,10 @@ theorem window_quad_right_close_SG (T : ObservationTower P g) (N : ℕ)
     windowQuad_eq_of_active_SG T N Fs Ls hFL J hJh hst τ₀ hτ x u _ rfl hstτ.1 hstτ.2]
   exact hc t htmem (lt_of_lt_of_le hdt (min_le_right _ _)) x hx u
 
-/-- `stageMetric (castSucc i)` 就是 pre-stage 的 incoming flow 的度量。 -/
 theorem stageMetric_castSucc_SG (H : ObservedHistory.{u}) (i : Fin H.eventCount) :
     H.stageMetric i.castSucc = (H.event i).incoming.flow.base.metric := by
   simp [ObservedHistory.stageMetric]
 
-/-- event 时刻 `time i.succ` 左侧一小段上 active stage 是 `i.castSucc`。 -/
 theorem activeStage_left_event_SG (H : ObservedHistory.{u}) (i : Fin H.eventCount) (t : ℝ)
     (h0 : 0 ≤ t) (h1 : t ≤ H.horizon) (ha : H.time i.castSucc < t) (hb : t < H.time i.succ) :
     H.activeStage ⟨t, h0, h1⟩ = i.castSucc := by
@@ -324,8 +294,6 @@ theorem activeStage_left_event_SG (H : ObservedHistory.{u}) (i : Fin H.eventCoun
     linarith
   · exact H.le_activeStage ⟨t, h0, h1⟩ i.castSucc ha.le
 
-/-- 左侧（`t < τ₀`）：`|t - τ₀|` 小时与 `G(τ₀)` 在 `D` 的紧集上双向 `e^ε` 接近；
-`τ₀` 是 event 时刻时用 `TerminalMetricConverges`。 -/
 theorem window_quad_left_close_SG (T : ObservationTower P g) (N : ℕ)
     (Fs Ls : Fin ((T.history N).eventCount + 1)) (hFL : Fs ≤ Ls) (J : Set ℝ)
     (hJh : ∀ t ∈ J, 0 ≤ t ∧ t ≤ (T.history N).horizon)
@@ -348,7 +316,7 @@ theorem window_quad_left_close_SG (T : ObservationTower P g) (N : ℕ)
     (T.history N).activeStage_time_le ⟨τ₀, h0, h1⟩
   obtain ⟨δJ, hδJ, hball⟩ := Metric.isOpen_iff.mp hJo τ₀ hτ
   by_cases hB : (T.history N).time ((T.history N).activeStage ⟨τ₀, h0, h1⟩) = τ₀
-  · -- event 时刻：左侧是前一个 stage
+  ·
     have hj0 : (T.history N).activeStage ⟨τ₀, h0, h1⟩ ≠ 0 := by
       intro hz
       rw [hz, (T.history N).time_zero] at hB
@@ -359,7 +327,6 @@ theorem window_quad_left_close_SG (T : ObservationTower P g) (N : ℕ)
     have hl : i.succ ≤ Ls := hactτ ▸ hstτ.2
     have hlt : (T.history N).time i.castSucc < τ₀ := by
       rw [← hBi]; exact (T.history N).time_strictMono i.castSucc_lt_succ
-    -- 左侧存在 `J` 里的点，推出 `Fs ≤ i.castSucc`
     have hf : Fs ≤ i.castSucc := by
       set t₁ : ℝ := max (τ₀ - δJ / 2) (((T.history N).time i.castSucc + τ₀) / 2) with ht₁
       have ht1a : (T.history N).time i.castSucc < t₁ :=
@@ -415,7 +382,6 @@ theorem window_quad_left_close_SG (T : ObservationTower P g) (N : ℕ)
       windowQuad_eq_of_active_SG T N Fs Ls hFL J hJh hst τ₀ hτ x u _ rfl hstτ.1 hstτ.2]
     exact hc t htmem (lt_of_lt_of_le hdt (min_le_left _ _)) x hx u
 
-/-- 两侧合并（`δ` 取 min）。 -/
 theorem window_quad_close_SG (T : ObservationTower P g) (N : ℕ)
     (Fs Ls : Fin ((T.history N).eventCount + 1)) (hFL : Fs ≤ Ls) (J : Set ℝ)
     (hJh : ∀ t ∈ J, 0 ≤ t ∧ t ≤ (T.history N).horizon)
@@ -438,4 +404,4 @@ theorem window_quad_close_SG (T : ObservationTower P g) (N : ℕ)
 
 end Active
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

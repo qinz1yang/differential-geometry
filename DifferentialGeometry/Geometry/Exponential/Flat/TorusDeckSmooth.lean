@@ -1,19 +1,11 @@
 import DifferentialGeometry.Geometry.Exponential.Flat.FiniteTorusDeckQuotient
 import DifferentialGeometry.Topology.Manifold.FibreDiffeo
 
-/-!
-# Smooth descent through the actual finite affine torus action
-
-The actual affine torus maps make the finite translation quotient action smooth. Its free
-properly discontinuous action supplies the canonical quotient atlas. Two actual smooth covers
-with the same fibres identify this quotient smoothly with the original target manifold.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry.Topology.Manifold GC.GraphManifold.FlatTorus
+open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FlatTorus
 open Function
 open scoped Manifold ContDiff
 

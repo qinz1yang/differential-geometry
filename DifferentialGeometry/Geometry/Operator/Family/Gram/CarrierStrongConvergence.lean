@@ -2,7 +2,6 @@ import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Quadratic.StrongConve
 import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Basic
 import DifferentialGeometry.Geometry.Operator.Family.Gram.Carrier
 
-
 noncomputable section
 
 open Filter MeasureTheory Set

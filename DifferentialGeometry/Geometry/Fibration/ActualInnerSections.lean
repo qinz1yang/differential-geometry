@@ -1,29 +1,5 @@
 import DifferentialGeometry.Geometry.Fibration.ActualEdgeSection
 
-/-!
-# CGP03: actual sections through the inner coordinate balls (kernels on the LC87 family)
-
-Blueprint `master207B.tex`, CGP03 (`lem:fibration-actual-inner-sections`, B:4004–4016): "Put
-`ℓ_i = 1, Δ, 10⁵Δ` for `i ∈ I_2, I_e, I_s`. For each such `i` there is a continuous section
-`s_i : B(0, 23ℓ_i/4) → U_i`, `η_i s_i(a) = a`, whose image lies in the original threshold-6
-plateau of its adjustment. For edge charts it also has `t < Δ/100`. All points of this image have a
-full `i` marker and scale in `[3R_i/4, 5R_i/4]`."
-
-Reading (sheet C14-KC, decision D3): the plateau clause is `|η_i| < 6ℓ_i` (automatic, `23/4 < 6`)
-together with the original cutoff `ζ_i = 1`, i.e. a FULL `i` marker `R_iζ_i = R_i` of
-`𝓔⁰ = cgpGlobalMap`; `U_i` are CGP01's domains `B(j, 200ρ(j))`, `B(j, 10⁶Δρ(j))`, `B(j, 100Δρ(j))`.
-
-* `CircleChart.exists_section_KC`, `SlimChart.exists_section_KC`: a continuous section of the chart
-  coordinate over `B(0, R)` (LC83's trivial circle bundle over `B(0, R)`, `R < 100`; LFR20's trivial
-  slab bundle over `(-R, R)`, `R < 905·10³Δ`).
-* `scale_mem_of_dist_lt_KC`: a `Λ`-Lipschitz scale on `B(j, kρ(j))` with `Λk ≤ 1/4` lies in
-  `[3ρ(j)/4, 5ρ(j)/4]`.
-* `cgp03_circle_section`, `cgp03_slim_section` on any `L : LocalChartFamily`; `cgp03_edge_point`:
-  a point of an EGP05 section with `|η_j| ≤ 8Δ` has a full edge marker and comparable scale.
-The row `cgp03_row` (on the G10 family, with EGP05's sections) is in
-`ActualInnerSectionsApplications.lean`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -31,7 +7,7 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology NNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -51,7 +27,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-/-- A continuous section of an LC83 circle chart's coordinate over `B(0, R)`, `0 < R < 100`. -/
 theorem CircleChart.exists_section_KC (c : CircleChart I M) {R : ℝ} (hR : 0 < R)
     (hRr : R < 100) :
     ∃ sec : ball (0 : ℝ²) R → M, Continuous sec ∧
@@ -84,7 +59,6 @@ variable [NeZero (Module.finrank ℝ E)] [RiemannianBundle (fun x : M => Tangent
   {Y : Type*} [MetricSpace Y] {p : M} {y₀ : Y} {β : ℝ}
   {α : KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), y₀)) β}
 
-/-- A continuous section of an LC85 slim chart's coordinate over `(-R, R)`, `0 < R < 905·10³Δ`. -/
 theorem SlimChart.exists_section_KC (c : SlimChart g hEnorm Δ σ α) {R : ℝ} (hR : 0 < R)
     (hRr : R < 905 * 10 ^ 3 * Δ) :
     ∃ sec : ball (0 : ℝ) R → M, Continuous sec ∧
@@ -128,7 +102,6 @@ theorem SlimChart.exists_section_KC (c : SlimChart g hEnorm Δ σ α) {R : ℝ} 
 
 end Abstract
 
-/-- A `Λ`-Lipschitz positive scale on `B(j, kρ(j))` with `Λk ≤ 1/4` lies in `[3ρ(j)/4, 5ρ(j)/4]`. -/
 theorem scale_mem_of_dist_lt_KC {X : Type*} [MetricSpace X] {ρ : X → ℝ} {Λ k : ℝ}
     (hρL : LipschitzWith (Real.toNNReal Λ) ρ) (hΛ : 0 ≤ Λ) {j x : X} (hj : 0 < ρ j)
     (hd : dist x j < k * ρ j) (hk : Λ * k ≤ 1 / 4) :
@@ -150,7 +123,6 @@ variable {X : Type u} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p}
   {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ} {σc μ b s b' s' ε γc βc : ℝ}
 
-/-- **CGP03, circle kind**, on the actual LC87 family. -/
 theorem cgp03_circle_section
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc) (hΛ : 0 ≤ Λ)
     (hbud : Λ * 102 ≤ 1 / 4) {j : X} (hj : j ∈ L.circle.centres) :
@@ -180,7 +152,6 @@ theorem cgp03_circle_section
   change @dist X mX.toDist (sec a) j < 200 * ρ j
   linarith
 
-/-- **CGP03, slim kind**, on the actual LC87 family. -/
 theorem cgp03_slim_section
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc) (hΔ : 0 < Δ)
     (hΛ : 0 ≤ Λ) (hbud : Λ * (10 ^ 6 * Δ) ≤ 1 / 4) {j : X} (hj : j ∈ L.slim.centres) :
@@ -220,9 +191,6 @@ theorem cgp03_slim_section
   rw [dite_eq_left hj]
   exact hcut
 
-/-- **CGP03, edge kind, pointwise**: a point of `B(j, 10Δρ(j))` with `|η_j| ≤ 8Δ` and
-`t = F/ρ ≤ 8Δ` (e.g. a point of an EGP05 section over `B(0, 23Δ/4)`) lies in `U_j`, has a full
-edge marker and comparable scale. -/
 theorem cgp03_edge_point
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc) (hΔ : 0 < Δ)
     (hΛ : 0 ≤ Λ) (hbud : Λ * (10 * Δ) ≤ 1 / 4) {j : X} (hj : j ∈ L.edge.centres) {x : X}

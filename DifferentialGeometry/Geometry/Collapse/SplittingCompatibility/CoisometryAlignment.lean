@@ -3,33 +3,6 @@ import DifferentialGeometry.Analysis.InnerProductSpace.AnchorAlignment
 import Mathlib.Analysis.InnerProductSpace.ProdL2
 import Mathlib.Analysis.InnerProductSpace.Adjoint
 
-/-!
-# One coisometry from AC76's compatibility witness, at every rank (FC21 for AC76/AC79)
-
-Blueprint `master207A.tex`: AC71 (`def:alexandrov-directed-compatibility`, A:5745), AC76
-(`thm:alexandrov-uniform-compatibility`, A:5986; Lean `exists_splitting_compatibility_parameter`),
-AC79/AC80 (`cor:alexandrov-splitting-recenter`, A:6141; `thm:alexandrov-compatibility-recenter`,
-A:6164; Lean `KleinerLottApprox.recenterEuclidean`, `SplittingCompatible.recenterEuclidean`).
-Blueprint `master207B.tex`: FC19 (B:1293, binding paragraph B:1363–1371), FC20/FC21 (B:1397–1449),
-FC23 item 3 (B:1518).
-
-FC19 and FC23 consume the AC76/AC79 compatibility data as ONE constant coisometry `Λ : ℝᵏ → ℝʲ`
-(`Λ ∘ Λ† = id`) and a translation `c` with `‖φ₁ − Λ ψ₁ − c‖` small, "as in KL 4.31". This file
-supplies that form for every pair of ranks `j ≤ k` (the existing alignments cover only `(1,k)`,
-`exists_unit_row_alignment_of_splittingCompatible`, and `(n,n)`,
-`exists_orthogonal_alignment_of_splittingCompatible_equal_rank`).
-
-* `splittingFirstBlock Q`: the first block `Q₁` of AC71's orthogonal map `Q : ℝᵏ ≃ ℝʲ × ℝᵏ⁻ʲ`, a
-  coisometry (`splittingFirstBlock_comp_adjoint`).
-* `exists_coisometry_alignment_of_splittingCompatible` (FC20 + FC21 with AC76's witness):
-  `‖φ₁ x − Λ ψ₁ x − c‖ ≤ (1 + 24 j) τ` wherever `x ∈ B(p, τ⁻¹)` and `‖ψ₁ x‖ ≤ a`, for any
-  `20 j τ ≤ a`, `2a ≤ τ⁻¹`.
-* `KleinerLottApprox.norm_euclidean_fst_le`, `product_distortion_le`, `product_cover`: a normalized
-  Euclidean-product KL approximation in FC19's distortion / cover-to-error-`δ` form (`δ ≥ 3ε`).
-* `exists_recentered_coisometry_alignment` (AC79/AC80 + FC21): the ORIGINAL coordinates are aligned
-  by one coisometry on the ball of radius `δ⁻¹` about a new centre `c`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -37,9 +10,8 @@ noncomputable section
 open Set Metric
 open scoped InnerProductSpace
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
-/-- The first block `Q₁` of an orthogonal splitting `Q : ℝᵏ ≃ₗᵢ ℝʲ × ℝᵏ⁻ʲ` (AC71's witness). -/
 def splittingFirstBlock {j k : ℕ}
     (Q : EuclideanSpace ℝ (Fin k) ≃ₗᵢ[ℝ]
       WithLp 2 (EuclideanSpace ℝ (Fin j) × EuclideanSpace ℝ (Fin (k - j)))) :
@@ -52,7 +24,6 @@ theorem splittingFirstBlock_apply {j k : ℕ}
       WithLp 2 (EuclideanSpace ℝ (Fin j) × EuclideanSpace ℝ (Fin (k - j))))
     (v : EuclideanSpace ℝ (Fin k)) : splittingFirstBlock Q v = (Q v).fst := rfl
 
-/-- The adjoint of `Q₁`: `y ↦ Q⁻¹ (y, 0)`. -/
 private def splittingFirstBlockAdjoint {j k : ℕ}
     (Q : EuclideanSpace ℝ (Fin k) ≃ₗᵢ[ℝ]
       WithLp 2 (EuclideanSpace ℝ (Fin j) × EuclideanSpace ℝ (Fin (k - j)))) :
@@ -79,7 +50,6 @@ private theorem adjoint_splittingFirstBlock {j k : ℕ}
   change ⟪y, (Q v).fst⟫_ℝ + ⟪(0 : EuclideanSpace ℝ (Fin (k - j))), (Q v).snd⟫_ℝ = ⟪y, (Q v).fst⟫_ℝ
   rw [inner_zero_left, add_zero]
 
-/-- `Q₁` is a coisometry: `Q₁ Q₁† = id`. -/
 theorem splittingFirstBlock_comp_adjoint {j k : ℕ}
     (Q : EuclideanSpace ℝ (Fin k) ≃ₗᵢ[ℝ]
       WithLp 2 (EuclideanSpace ℝ (Fin j) × EuclideanSpace ℝ (Fin (k - j)))) :
@@ -99,9 +69,6 @@ theorem norm_splittingFirstBlock_apply_le {j k : ℕ}
 
 variable {X A B : Type*} [MetricSpace X] [MetricSpace A] [MetricSpace B]
 
-/-- **FC21 for AC76's witness, all ranks `j ≤ k`.** If `φ` (rank `j`) is `τ`-compatible with `ψ`
-(rank `k`) at `p`, one constant coisometry `Λ : ℝᵏ → ℝʲ` and one translation `c` satisfy
-`‖φ₁ − Λ ψ₁ − c‖ ≤ (1 + 24 j) τ` wherever `x ∈ B(p, τ⁻¹)` and `‖ψ₁ x‖ ≤ a`. -/
 theorem exists_coisometry_alignment_of_splittingCompatible {p : X} {a₀ : A} {b₀ : B}
     {j k : ℕ} {δ ε τ a : ℝ}
     (φ : KleinerLottApprox p (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin j)), a₀)) δ)
@@ -142,8 +109,6 @@ theorem exists_coisometry_alignment_of_splittingCompatible {p : X} {a₀ : A} {b
 
 namespace KleinerLottApprox
 
-/-- A KL `σ`-approximation is a KL `τ`-approximation with the SAME map once `3σ ≤ τ < 1`
-(the coverage witness of radius `< τ⁻¹ − τ + 3σ` stays in the smaller source ball). -/
 def weaken {Y : Type*} [MetricSpace Y] {p : X} {q : Y} {σ τ : ℝ}
     (f : KleinerLottApprox p q σ) (hστ : 3 * σ ≤ τ) (hτone : τ < 1) :
     KleinerLottApprox p q τ where
@@ -172,7 +137,6 @@ theorem weaken_toFun {Y : Type*} [MetricSpace Y] {p : X} {q : Y} {σ τ : ℝ}
     (f : KleinerLottApprox p q σ) (hστ : 3 * σ ≤ τ) (hτone : τ < 1) :
     (f.weaken hστ hτone).toFun = f.toFun := rfl
 
-/-- A normalized Euclidean-product KL approximation has `‖ψ₁ x‖ ≤ d(x,p) + ε` on its ball. -/
 theorem norm_euclidean_fst_le {p : X} {b₀ : B} {k : ℕ} {ε : ℝ}
     (ψ : KleinerLottApprox p (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin k)), b₀)) ε)
     {x : X} (hx : x ∈ ball p ε⁻¹) : ‖(ψ.toFun x).fst‖ ≤ dist x p + ε := by
@@ -182,7 +146,6 @@ theorem norm_euclidean_fst_le {p : X} {b₀ : B} {k : ℕ} {ε : ℝ}
   have h2 := (abs_le.mp (ψ.radial_error x hx)).2
   linarith
 
-/-- FC19's `hdist` for a normalized Euclidean-product KL approximation (`δ = ε`, `H ≤ ε⁻¹`). -/
 theorem product_distortion_le {p : X} {b₀ : B} {k : ℕ} {ε H : ℝ}
     (ψ : KleinerLottApprox p (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin k)), b₀)) ε)
     (hH : H ≤ ε⁻¹) :
@@ -192,8 +155,6 @@ theorem product_distortion_le {p : X} {b₀ : B} {k : ℕ} {ε H : ℝ}
         (WithLp.toLp 2 ((ψ.toFun y).fst, (ψ.toFun y).snd)) - dist x y| ≤ ε := fun x hx y hy =>
   ψ.distortion x (ball_subset_ball hH hx) y (ball_subset_ball hH hy)
 
-/-- FC19's `hcover` for a normalized Euclidean-product KL approximation: every target point of
-radius `< H − δ` has a preimage in `B(p,H)` within `δ`, for `H ≤ ε⁻¹` and `3ε ≤ δ`. -/
 theorem product_cover {p : X} {b₀ : B} {k : ℕ} {ε H δ : ℝ}
     (ψ : KleinerLottApprox p (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin k)), b₀)) ε)
     (hH : H ≤ ε⁻¹) (hδ : 3 * ε ≤ δ) :
@@ -213,9 +174,6 @@ theorem product_cover {p : X} {b₀ : B} {k : ℕ} {ε H δ : ℝ}
 
 end KleinerLottApprox
 
-/-- **AC79/AC80 + FC21**: compatibility at `p` (error `ε ≤ ϑ(δ, C+1)`) gives, at every new centre
-`c` with `d(p,c) ≤ C`, one constant coisometry `Λ` and translation `b` aligning the ORIGINAL
-coordinates on `B(c, δ⁻¹)` wherever `‖ψ₁ x − ψ₁ c‖ ≤ r`. -/
 theorem exists_recentered_coisometry_alignment {p : X} {a₀ : A} {b₀ : B} {j k : ℕ}
     {ε δ C r : ℝ}
     (φ : KleinerLottApprox p (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin j)), a₀)) ε)
@@ -236,4 +194,4 @@ theorem exists_recentered_coisometry_alignment {p : X} {a₀ : A} {b₀ : B} {j 
   convert h using 2
   abel
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

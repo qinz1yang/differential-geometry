@@ -8,7 +8,7 @@ noncomputable section
 
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.CurveMap
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
 
 open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
 open DifferentialGeometry.Geometry.Connection
@@ -28,9 +28,9 @@ private theorem velocity_fst (c : CurveMap (AddCircle (1 : ℝ) × M))
   rw [mfderiv_fst] at h
   exact (congrArg (fun L => L (1 : ℝ)) h).symm
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.CurveMap
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.CurveMap
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
 
 open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
 open DifferentialGeometry.Geometry.Connection
@@ -77,9 +77,9 @@ private theorem Dx_X_fst (c : CurveMap (AddCircle (1 : ℝ) × M))
     γ₁ γ₂ V₁ V₂ x hV₁ hV₂]
   rfl
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.CurveMap
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.CurveMap
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
 
 open Filter
 
@@ -140,11 +140,11 @@ theorem hasDerivWithinAt_fst_local_lift_of_parabolic_equation
     exact hd.hasMFDerivWithinAt
   exact AddCircle.hasDerivWithinAt_of_local_lift ht hJ hφ hφeq hmf
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.CurveMap
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
 
 open Set Filter
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.CurveMap
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] {H : Type*} [TopologicalSpace H]
@@ -206,4 +206,4 @@ theorem fst_eq_id_of_parabolic_equation
   · intro z t ht
     exact (hsT (ht.1.trans ht.2)).elim
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.CurveMap
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap

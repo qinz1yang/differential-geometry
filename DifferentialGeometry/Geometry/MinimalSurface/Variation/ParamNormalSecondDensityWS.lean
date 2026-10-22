@@ -10,16 +10,6 @@ import DifferentialGeometry.Geometry.Metric.SourceTangentSmooth
 import DifferentialGeometry.Geometry.Metric.SourceTangent
 import Mathlib.Analysis.Calculus.ContDiff.Deriv
 
-/-!
-# S-W-STAB G2：parametrized 变分的面积密度二阶导（逐点公式）
-
-`NormalSecondVariation.lean` 的 parametrized 版：`F : ℝ × ℂ → M` 是 `V` 上光滑的族，`F(0,·) = U`（`N` 上），
-`∂_t F(0,·) = φ ν`（`ν` 单位法向），且 `t = 0` 处加速度为 0（geodesic 变分）。则 `z ∈ N` 处
-`d²/dt² dens(F_t)(z) = dens(U)(z) · (Σ_i |D_{b_i}(φν)|² − φ² Σ_i⟨R(ν,P_i)P_i,ν⟩
-− φ²((h₀₀−h₁₁)²+4h₀₁²))`。
-没有 ambient flow、没有加速度项（`⟨∇A, P⟩` 整项消失）、没有 embedding。
--/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -83,7 +73,6 @@ private theorem hasDerivAt_deriv_sqrt_gram_WS
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M] [T2Space M]
 
-/-- **parametrized 版逐点二阶公式.**  见模块说明。 -/
 theorem hasDerivAt_deriv_areaDensity_param_normal_WS
     (N : TopologicalSpace.Opens ℂ) (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (U : ℂ → M)
     (hU : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ (fun q : N => U q))

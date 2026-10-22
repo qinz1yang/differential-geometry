@@ -15,11 +15,11 @@ open Set Filter Manifold
 open DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable {H : ObservedHistory.{u}} {i : Fin H.eventCount}
@@ -50,9 +50,8 @@ private theorem background_eq_surgery_metric (δ v : ℝ) :
   intro z V W
   refine (scalarOneShrinkingCylinderMetric_inner (min v 0)
     ((min_le_right v 0).trans_lt zero_lt_one) z.1.1 z.1.2 V.1 W.1 V.2 W.2).trans ?_
-  exact (PDE.RicciFlow.shrinkingCylinderMetric_inner (E := ThreeSpace)
+  exact (DifferentialGeometry.RicciFlow.shrinkingCylinderMetric_inner (E := ThreeSpace)
     ((min_le_right v 0).trans_lt zero_lt_one) z.1 V W).symm
-
 
 theorem eventually_nonempty_incomingBackwardNeck
     {τ : ℕ → ℝ} (hτ : Tendsto τ atTop (𝓝[<] H.time i.succ))
@@ -155,7 +154,7 @@ theorem eventually_nonempty_incomingBackwardNeck
     rw [hs]
     exact hh
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end
 
@@ -168,7 +167,7 @@ open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 variable {E F M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -246,10 +245,9 @@ private theorem localPullMetric_scale_backwardSurvivorTerminalFaceMetric_inner
     rw [hd]
   rfl
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
-
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable {H : ObservedHistory.{u}} {first : Fin (H.eventCount + 1)}
@@ -292,7 +290,6 @@ private theorem footprint_lift_to_domain_isSmoothEmbedding
   exact DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_fromOpen
     NeckCylinderModel ThreeModel (H.backwardSurvivorFootprintInterior first i hle K)
       Φ (footprint_lift_isSmoothEmbedding N K Φ hΦ hmap)
-
 
 theorem NormalizedNeck.exists_incomingBackwardNeck_of_historical_solution
     {δ : ℝ} {k : ℕ} (N : NormalizedNeck (H.event i).terminal.metric δ k)
@@ -413,7 +410,7 @@ theorem NormalizedNeck.exists_incomingBackwardNeck_of_historical_solution
   · intro j hj ha hfj x
     rfl
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 set_option autoImplicit false
 noncomputable section
@@ -423,7 +420,7 @@ open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -459,7 +456,7 @@ theorem eventually_exists_incomingBackwardNeck_of_historical_spatial_convergence
     (hconv : ∀ A : Set (neckBuffer δ), IsCompact A → ∀ r : ℕ,
       ∀ ε : ℝ, 0 < ε → ∃ n₀ : ℕ, ∀ n ≥ n₀, ∀ t ∈ Icc (-1 : ℝ) 0,
         metricDerivNormSupOn A r ((S n).base.metric t)
-          ((PDE.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) t).restrictOpen (neckBuffer δ))
+          ((DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) t).restrictOpen (neckBuffer δ))
           (roundCylinderMetric.restrictOpen (neckBuffer δ)) < ε) :
     ∀ᶠ n in atTop,
       ∃ B : IncomingBackwardNeck (H n) (i n) (N n) (Real.sqrt (N n).scale⁻¹),
@@ -563,6 +560,6 @@ theorem exists_subsequence_incomingBackwardNeck_of_historical_scalar_bounds
   refine ⟨i0,fun i hi t ht => ?_⟩
   simpa only [hoffset,Nat.sub_zero] using hi0 i hi t ht
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end

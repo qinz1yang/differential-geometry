@@ -41,7 +41,6 @@ theorem dist_eq_add_of_opposite_minimizing_rays {alpha beta : ℝ → X}
   rw [hopposite (s + t) hR, hfarLeft, hfarRight] at hchain
   exact le_antisymm hupper (by linarith)
 
-
 def oppositeRayLine (alpha beta : ℝ → X) (t : ℝ) : X :=
   if 0 ≤ t then alpha t else beta (-t)
 

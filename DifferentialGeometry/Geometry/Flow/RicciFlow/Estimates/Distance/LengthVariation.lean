@@ -7,7 +7,7 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle Filter Set
 open DifferentialGeometry.Geometry.Riemannian
@@ -390,4 +390,4 @@ theorem pathLength_deriv_ge
   exact pathLength_deriv_ge_of_ricci_le S hS hab ht γ hγ hvel
     (fun u hu => (le_abs_self _).trans (hRic u hu))
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

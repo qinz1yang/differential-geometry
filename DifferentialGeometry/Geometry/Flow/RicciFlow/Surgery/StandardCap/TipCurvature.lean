@@ -12,7 +12,7 @@ open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riema
 open DifferentialGeometry.Geometry.Riemannian
 open scoped Manifold ContDiff Topology InnerProductSpace
 
-namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.StandardCap
 
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev E4 := EuclideanSpace ℝ (Fin 4)
@@ -99,4 +99,4 @@ theorem sectionalCurvature_zero (v w : E3)
   exact sectionalCurvature_tip p (x := 0) (by simpa using roundNormalRadius_pos p)
     (by simpa using transitionStart_pos) v w (by simpa only [metric_inner_zero] using hvw)
 
-end DifferentialGeometry.PDE.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.StandardCap

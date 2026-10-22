@@ -1,22 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6J10TailR4J
 
-/-!
-# R4J10 G2：R4 中心 `(t, y′)` 的 J10 槽桥（`_R4J`）
-
-HTRSPAY 的 R4 帧 driver（`P6R4DriverGateHTP`）残余 `hsurvive` / `hextend` 的中心是 `(t, y′)`，`t ↑ σ`，
-`y′ ≍ p′`，归一化 `R` 是崩点 `(σ, y)` 的标量，`R/2 < R_c < 2R`，`R_c := scalar(t, y′)`。
-
-* G0 结论：`J10Blk_JT`（= `drvSlots_K_of_J10_sepT_HSX` 结论）与 `j10Blk_of_tail_*` 对 K 帧 event 内部中心
-  泛型。故不新写 `J10ResE_RX_R4J`：残余沿用 hres 侧同形（`J10ResE3_JT` + `0 < a₀K` + `∀ᶠ hT₀X` + DrvResE
-  同元组 K 帧数据包），中心取 `K := rescale tower`、`σ := t`、`yK := y′`、`R := R_c`。
-* `drvSlots_Rc_of_J10_R4J`：R4 帧数据（`hgood′`、`hclose`、`hcmp` / `hcmpL`、seed、`hslab`）对齐到
-  K 帧 `R_c` 形（假设方向 ratio-2 可吸收：`Cg := 8`、`L_J := max (L - 2) 0 / √2`、`T ↦ 2T + 1`、`C ↦ 2C`）
-  ⇒ `J10Blk_JT K t y′ R_c`，即 `R_c` 归一化的 R4 槽孪生 `∃ Cst, hsurvive ∧ hextend`。
-* `drvSlots_R4_of_J10_R4J`：同上加 `R = R_c`（`hReq`），结论为 R4 槽归一化 `R` 的逐字形。
-  不带 `hReq` 的逐字形不可推：槽假设球 `ball(y′, A/√R)` 与结论球方向相反（见 DELIVERIES 块）。
-无新顶层 binder；不假设 `hqR`。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -26,24 +9,20 @@ open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- **R4 中心标量（`_R4J`，缩写 def）**：`R_c n := scalar(t n, y′ n)`（K 帧）。 -/
 def centerScalar_R4J (K : ℕ → RetainedCoreHistory.{u})
     (t : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon)
     (y' : ∀ n, ((K n).toHistory.stageAt (t n)).Carrier) (n : ℕ) : ℝ :=
   metricScalarAt ((K n).toHistory.stageMetric ((K n).toHistory.activeStage (t n)) (t n)) (y' n)
 
-/-- **R4 中心槽桥（`_R4J`，PROVISIONAL[K 帧数据包 + `J10ResE3_JT` + `0 < a₀K` + `∀ᶠ hT₀X`]）**：
-R4 帧数据（`hgood′`、`hclose`、`hcmp` / `hcmpL`、seed、`hslab`）+ hres 侧同形残余 ⇒
-`J10Blk_JT K t y′ R_c`。见文件头。 -/
 theorem drvSlots_Rc_of_J10_R4J {K : ℕ → RetainedCoreHistory.{u}}
     {Ctime : ℝ≥0} {ε C1 C2 : ℝ} (hC2 : 0 ≤ C2)
     {qK : ℕ → CutoffParameters} {T₀K : ℕ → ℝ}
@@ -74,7 +53,7 @@ theorem drvSlots_Rc_of_J10_R4J {K : ℕ → RetainedCoreHistory.{u}}
       ((K n).toHistory.event i).incoming.DerivativeBoundBefore Ctime (Q n)
         (min ((K n).time i.succ) (Tn n : ℝ)))
     (hclock : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - 1 ^ 2) (h1 : ∀ n, 1 ≤ (aSeed n : ℝ))
-    (hsm : ∀ n, GC.LongTime.hasSmallParabolicCurvature (K n).toHistory (Tn n) (pT n) 1)
+    (hsm : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (K n).toHistory (Tn n) (pT n) 1)
     (σ t : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon)
     (y' : ∀ n, ((K n).toHistory.stageAt (t n)).Carrier) {R : ℕ → ℝ} {L : ℕ → ℝ}
     (hsT : ∀ n, σ n ≤ Tn n) (hat : ∀ n, aSeed n ≤ t n) (hts : ∀ n, t n ≤ σ n)
@@ -118,7 +97,6 @@ theorem drvSlots_Rc_of_J10_R4J {K : ℕ → RetainedCoreHistory.{u}}
     tendsto_atTop_mono (fun n => by linarith [hRr n]) tendsto_natCast_atTop_atTop
   have hRclim : Tendsto (centerScalar_R4J K t y') atTop atTop :=
     tendsto_atTop_mono (fun n => (hcmpL n).le) (hRlim.atTop_div_const (by norm_num))
-  -- T / R_c ≤ 2 T / R
   have hdiv : ∀ n (T : ℝ), 0 < T → T / centerScalar_R4J K t y' n ≤ 2 * T / R n := by
     intro n T hT
     rw [div_le_div_iff₀ (hRcpos n) (hRpos n)]
@@ -215,10 +193,6 @@ theorem drvSlots_Rc_of_J10_R4J {K : ℕ → RetainedCoreHistory.{u}}
     hslabT hclock h1 hsm hhalf (L := LJ) hLJlim hgoodK (fun _ => rfl) hRcpos hRclim
     (hRclim.eventually_ge_atTop 1) hfinK hsepc (fun n => ⟨i n, hslab n⟩) ha₀ hT₀X h3
 
-/-- **R4 逐字槽桥（`_R4J`，PROVISIONAL[同 `drvSlots_Rc_of_J10_R4J` + `hReq`]）**：
-`drvSlots_Rc_of_J10_R4J` 再加 `R = R_c`（`hReq`）⇒ `J10Blk_JT K t y′ R`，即 R4 槽（归一化 `R`）
-`∃ Cst, hsurvive ∧ hextend` 逐字。`hReq` 在 R4 `hcmp` / `hcmpL` 的 ratio-2 下一般不成立
-（GAP-WITNESS：槽假设球与结论球方向相反）。 -/
 theorem drvSlots_R4_of_J10_R4J {K : ℕ → RetainedCoreHistory.{u}}
     (t : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon)
     (y' : ∀ n, ((K n).toHistory.stageAt (t n)).Carrier) {R : ℕ → ℝ}
@@ -229,10 +203,4 @@ theorem drvSlots_R4_of_J10_R4J {K : ℕ → RetainedCoreHistory.{u}}
   rw [hfun]
   exact h
 
-/-- consumer。 -/
-example : True := by
-  have := @drvSlots_Rc_of_J10_R4J.{0}
-  have := @drvSlots_R4_of_J10_R4J.{0}
-  trivial
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -9,7 +9,7 @@ set_option autoImplicit false
 
 open Set Topology DifferentialGeometry.Topology DifferentialGeometry.Topology.PiecewiseLinear
 
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
@@ -30,7 +30,6 @@ theorem exists_connectedComponentComplex_space_eq_of_closed_partition_LTP3
     (hsdiff.symm ▸ hconn.isPreconnected) ⟨hx, disjoint_left.mp hdis hx⟩
   simpa only [hdis.inter_eq, sdiff_empty, hsdiff] using h
 
-/-- A connected component of a finite polyhedron is closed and has closed complement in it. -/
 theorem isClosed_component_and_rest_LTP3 (L : Geometry.SimplicialComplex ℝ E) [Finite L.faces]
     (x : E) :
     IsClosed (connectedComponentIn L.space x) ∧
@@ -62,9 +61,6 @@ theorem isClosed_component_and_rest_LTP3 (L : Geometry.SimplicialComplex ℝ E) 
     · rintro ⟨hy, hyc⟩; exact ⟨hy, hyc⟩
 
 open Classical in
-/-- **P3, boundary components.**  Under the one-sidedness hypotheses, every connected component
-`T` of `L` meeting `R` lies in `R` and is a connected component of `∂R`
-(a torus component of `L` is therefore a boundary torus of `R`). -/
 theorem exists_boundary_component_of_oneSided_LTP3
     {K L R : Geometry.SimplicialComplex ℝ E} [Finite K.faces] [Finite L.faces] [Finite R.faces]
     (hK : IsCombinatorialManifoldWithBoundary 3 K) (hL : IsCombinatorialManifold 2 L)
@@ -85,7 +81,6 @@ theorem exists_boundary_component_of_oneSided_LTP3
   obtain ⟨hTc, hrestc⟩ := isClosed_component_and_rest_LTP3 L x
   have hTL : T ⊆ L.space := connectedComponentIn_subset _ _
   have hTconn : IsConnected T := isConnected_connectedComponentIn_iff.mpr hxL
-  -- `L ∩ R` is open in `L`
   have hLRopen : ∀ p ∈ L.space ∩ R.space, L.space ∩ R.space ∈ 𝓝[L.space] p := by
     intro p hp
     obtain ⟨C, D, -, -, hsub, -, -, -, -, N, hN, hNC⟩ :=
@@ -122,4 +117,4 @@ theorem exists_boundary_component_of_oneSided_LTP3
       · exact Or.inl ⟨hyL, hyR⟩
       · exact Or.inr h
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

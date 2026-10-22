@@ -1,22 +1,6 @@
 import DifferentialGeometry.Topology.Manifold.SmoothApproximation.EuclideanValued
 import DifferentialGeometry.Analysis.Calculus.MapConvergence.FiniteComposition
 
-/-!
-# Smooth approximation of `C^k` maps into a compact manifold (W1)
-
-`exists_smooth_seq_chart_tendsto`: for compact Hausdorff manifolds `A`, `B` with boundaryless
-models, every `C^k` map `h : A → B` (`k : ℕ`, `k = 0` allowed) is the chart-wise `C^k` limit of
-smooth maps `hs j`, in the following sense, used verbatim as the hypothesis of W2: for every
-extended chart `φ_p` of `A`, every extended chart `ψ_q` of `B` and every compact `K` in the
-target of `φ_p` with `h (φ_p⁻¹ K) ⊆ source ψ_q`,
-* eventually `hs j (φ_p⁻¹ K) ⊆ source ψ_q` (so that `ψ_q ∘ hs j ∘ φ_p⁻¹` is the coordinate
-  expression of `hs j` near `K`), and
-* `ψ_q ∘ hs j ∘ φ_p⁻¹ → ψ_q ∘ h ∘ φ_p⁻¹` in `C^k` on `K` (`MapCPConvergenceOn K k`).
-
-Route: embed `B` (Whitney) with a smooth retraction `r` on an open `U ⊇ e(B)`; approximate the
-Euclidean-valued `e ∘ h` by W1a; eventually the approximants land in `U`; compose with `r`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -44,10 +28,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H' : Type*} [TopologicalSpace H'] {J : ModelWithCorners ℝ E' H'} [J.Boundaryless]
   {B : Type*} [TopologicalSpace B] [ChartedSpace H' B] [IsManifold J ∞ B]
 
-/-- **W1 (compact target).** A `C^k` map between compact boundaryless manifolds is the
-chart-wise `C^k` limit of smooth maps: for all charts `φ_p` of `A`, `ψ_q` of `B` and every compact
-`K ⊆ target φ_p` with `h (φ_p⁻¹ K) ⊆ source ψ_q`, eventually `hs j (φ_p⁻¹ K) ⊆ source ψ_q`, and
-`ψ_q ∘ hs j ∘ φ_p⁻¹ → ψ_q ∘ h ∘ φ_p⁻¹` in `C^k` on `K`. -/
 theorem exists_smooth_seq_chart_tendsto [T2Space B] [CompactSpace B]
     (k : ℕ) {h : A → B} (hh : ContMDiff I J k h) :
     ∃ hs : ℕ → A → B, (∀ j, ContMDiff I J ∞ (hs j)) ∧

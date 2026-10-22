@@ -218,7 +218,6 @@ def sublevelChartedSpace {f : M → ℝ} {a : ℝ}
   mem_chart_source x := (sublevelCoordinates_spec I hf hr x).1
   chart_mem_atlas x := ⟨x, rfl⟩
 
-
 theorem sublevelIsManifold {f : M → ℝ} {a : ℝ}
     (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     (hr : ∀ x, f x = a → mfderiv I 𝓘(ℝ, ℝ) f x ≠ 0) :
@@ -241,7 +240,6 @@ theorem sublevelBoundary_iff {f : M → ℝ} {a : ℝ}
   change ((sublevelChart I hf hr x x : MorseHalfSpace m) : MorseModel (m + 1)) (Fin.last m) = 0 ↔ f x = a
   rw [sublevelChart_apply I hf hr x (sublevelCoordinates_spec I hf hr x).1]
   exact (sublevelCoordinates_spec I hf hr x).2.2 x (sublevelCoordinates_spec I hf hr x).1
-
 
 theorem sublevelBoundary {f : M → ℝ} {a : ℝ}
     (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)

@@ -1,30 +1,13 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightBinding
 import DifferentialGeometry.Geometry.Fibration.ActualEdgeRawAlignment
 
-/-!
-# BCG02, value clause at an edge reference, on the LC88 boundary data (lane BCG-1, G3)
-
-Blueprint 207B, BCG02 (`B:8822–8889`), edge references: EGP01 supplies the absence of a
-`(2, β₂)`-splitting at the strong-edge centre; AC76 and FC20 with ranks one and one give a SIGN
-`a_b` and the raw comparison on the radius-`20Δ` domain; the edge chart value error `μΔ` (μ after Δ)
-gives `|U_b − a_b(η_a − η_a(p_a))| < θ` on `D_a = B(p_a, 20ΔR_a)`.
-
-* `exists_sign_raw_alignment_real_complete_BCG1`: EGP03's real-factor kernel
-  (`exists_sign_raw_alignment_real_KC`) on a complete σ-compact carrier (same proof);
-* `EdgeFamilyOn.coord_BCG1` (the edge chart coordinate `η_j` as a function on the carrier, packet
-  projection) and `EdgeFamilyOn.exists_split_BCG1` (the chart's normalized `b`-splitting at `j`, with
-  `η_j(j) = 0` and the value error `|η_j − u_j| < μΔ` on `B(j, 100Δρ(j))`);
-* `bcg02_edge_value_of_split_BCG1` (abstract step on `LocalPacketsOn`, any rank-one KL at `j`);
-* `bcg02_edge_value_BCG1` (on the LC88 data, per carrier, as `bcg02_circle_value_BCG1`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
-open DifferentialGeometry DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry DifferentialGeometry.Topology.ThreeManifold
   DifferentialGeometry.Geometry.Hyperbolic
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -37,8 +20,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-- **EGP03's real-factor kernel on a complete σ-compact carrier** (`exists_sign_raw_alignment_real_KC`
-with `[CompleteSpace M] [SigmaCompactSpace M]` in place of `[CompactSpace M]`; same proof). -/
 theorem exists_sign_raw_alignment_real_complete_BCG1 {τ ν H : ℝ} (hτ : 0 < τ) (hτ1 : τ < 1) (hν : 0 < ν)
     (hν1 : ν < 1) (ha : 20 * τ ≤ H + 1) (ha2 : 2 * (H + 1) ≤ τ⁻¹) :
     ∃ σ : ℝ, 0 < σ ∧ σ < 1 ∧ ∀ C : ℝ, 0 ≤ C → ∃ η : ℝ, 0 < η ∧
@@ -85,7 +66,6 @@ theorem exists_sign_raw_alignment_real_complete_BCG1 {τ ν H : ℝ} (hτ : 0 < 
     (m.rescale (ρ i)⁻¹ (inv_pos.mpr hri), m.rescale (ρ j)⁻¹ (inv_pos.mpr hrj))
   set c : ℝ := ρ j / ρ i with hcdef
   have hc : 0 < c := div_pos hrj hri
-  -- physical facts, before the reference metric is introduced
   have hdR : (ρ i)⁻¹ * dist i j ≤ C := by
     rw [inv_mul_le_iff₀ hri]
     simpa only [mul_comm] using hd
@@ -109,11 +89,9 @@ theorem exists_sign_raw_alignment_real_complete_BCG1 {τ ν H : ℝ} (hτ : 0 < 
     have hr2 : 0 ≤ (ρ i)⁻¹ ^ 2 := by positivity
     simpa only [mul_neg, neg_mul, mul_comm] using
       neg_le_neg (mul_le_mul_of_nonneg_right hσ2 hr2)
-  -- the reference splitting with target `ℝ¹ × B`
   let ψ' := @KleinerLottApprox.mapTargetIsometryAt M (WithLp 2 (ℝ × B)) (WithLp 2 (E1 × B))
     metrics.1 _ _ i (WithLp.toLp 2 ((0 : ℝ), b)) ε₂ ψ
     (realProdIso_SGP B) (WithLp.toLp 2 ((0 : E1), b)) (realProdIso_SGP_zero b)
-  -- the other splitting with target `ℝ¹ × A`, read in the reference metric
   let φ₀ := @KleinerLottApprox.mapTargetIsometryAt M (WithLp 2 (ℝ × A)) (WithLp 2 (E1 × A))
     metrics.2 _ _ j (WithLp.toLp 2 ((0 : ℝ), a)) ε₁ φ
     (realProdIso_SGP A) (WithLp.toLp 2 ((0 : E1), a)) (realProdIso_SGP_zero a)
@@ -140,7 +118,6 @@ theorem exists_sign_raw_alignment_real_complete_BCG1 {τ ν H : ℝ} (hτ : 0 < 
   have hεinv : 2 * (H + 1) ≤ ε₂⁻¹ := by
     rw [le_inv_comm₀ hH2pos hb0, inv_eq_one_div, le_div_iff₀ hH2pos]
     exact hε₂H
-  -- `|u_i(x)| ≤ H + 1`
   have hui : |(@KleinerLottApprox.toFun M _ metrics.1 _ i _ ε₂
       ψ x).fst| ≤ H + 1 := by
     have hdist := @KleinerLottApprox.radial_error M (WithLp 2 (ℝ × B))
@@ -181,7 +158,6 @@ theorem exists_sign_raw_alignment_real_complete_BCG1 {τ ν H : ℝ} (hτ : 0 < 
   rw [h50] at hmain
   exact hmain
 
-
 section EdgeCoord
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
@@ -189,7 +165,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {β : ℕ → ℝ} {Δ σc μ b s b' s' ε γc βc : ℝ} {U₁ U₂ : Set X}
 
-/-- The edge chart coordinate `η_j` of a regional edge centre, as a function on the carrier. -/
 def EdgeFamilyOn.coord_BCG1 (E : EdgeFamilyOn X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc U₁ U₂)
     (j : X) (hj : j ∈ E.centres) : X → ℝ :=
   let C := E.chart j hj
@@ -204,8 +179,6 @@ def EdgeFamilyOn.coord_BCG1 (E : EdgeFamilyOn X g hmetric ρ hρ β Δ σc μ b 
     (mX.rescale_completeSpace_iff (ρ j)⁻¹ (inv_pos.mpr (hρ j))).mpr hMc
   C.coord
 
-/-- **The edge chart's normalized splitting at its centre**, with `η_j(j) = 0` and the value error
-`|η_j − u_j| < μΔ` on `B(j, 100Δρ(j))`. -/
 theorem EdgeFamilyOn.exists_split_BCG1
     (E : EdgeFamilyOn X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc U₁ U₂) {j : X}
     (hj : j ∈ E.centres) :
@@ -246,11 +219,6 @@ theorem EdgeFamilyOn.exists_split_BCG1
 
 end EdgeCoord
 
-/-- **BCG02's value clause at an edge reference, abstract step.** For `θ > 0`, an exclusion quality
-`ν < 10⁻⁶` and `Δ ≥ 1`: an early `σ` (strong quality `3b ≤ σ`) and a rank-one quality bound `η`; at every
-strong-edge centre `j`, every rank-one Kleiner–Lott `ε₁`-approximation `φ` of `(X, ρ(j)⁻¹ d, j)` into
-`ℝ ×₂ T` (`ε₁ ≤ η`) gives one sign `a` with `|u(y) − a(η_j(y) − η_j(j))| < θ` on `B(j, 20Δρ(j))`,
-`u = (φ ·).fst`, `η_j` the edge chart coordinate (`μΔ ≤ θ/4`). -/
 theorem bcg02_edge_value_of_split_BCG1 {θ ν Δ : ℝ} (hθ : 0 < θ) (hν : 0 < ν)
     (hν1 : ν < 1 / 1000000) (hΔ : 1 ≤ Δ) :
     ∃ σ : ℝ, 0 < σ ∧ σ < 1 ∧ ∃ η : ℝ, 0 < η ∧
@@ -324,9 +292,6 @@ theorem bcg02_edge_value_of_split_BCG1 {θ ν Δ : ℝ} (hθ : 0 < θ) (hν : 0 
 attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
   connectedSpace_interior_BDRY2
 
-/-- **BCG02's value clause at an edge reference on the LC88 boundary data.** If the `b`th closed
-boundary support meets `D_a = B_g(j, 20Δρ(j))` at a strong-edge centre `j`: one sign `a_b` with
-`|U_b − a_b(η_a − η_a(j))| < θ` on `B(j, 20Δρ(j))`, `U_b = (η_b − η_b(j))/ρ(j)`. -/
 theorem bcg02_edge_value_BCG1 {θ ν Δ : ℝ} (hθ : 0 < θ) (hν : 0 < ν) (hν1 : ν < 1 / 1000000)
     (hΔ : 1 ≤ Δ) :
     ∃ σ : ℝ, 0 < σ ∧ σ < 1 ∧ ∃ η : ℝ, 0 < η ∧ η ≤ 1 / 2 ∧
@@ -373,7 +338,6 @@ theorem bcg02_edge_value_BCG1 {θ ν Δ : ℝ} (hθ : 0 < θ) (hν : 0 < ν) (h�
   have hβ14 : β 1 ≤ 1 / 4 := by linarith only [hβη, hη2]
   have hβ3pos : 0 < β 1 ^ 3 := pow_pos hβ1 3
   have hεB4 : εB ≤ 1 / 4 := by nlinarith only [hεβ, hβ14, hβ1]
-  -- BCG01.b: the reference centre is a band point of the `bb`th collar, `ρ(j) < 2 r_∂`
   have hsmall : ∀ (i : Fin P.cusp.count) (q : CuspHalfSpace), q.2.val 0 ≤ 96 →
       ρ ((P.cusp.collar i).toFun q) < β 1 ^ 3 / 1000 := fun i q hq => by
     have := hcol i q hq
@@ -385,7 +349,6 @@ theorem bcg02_edge_value_BCG1 {θ ν Δ : ℝ} (hθ : 0 < θ) (hν : 0 < ν) (h�
     rw [riemannianEDistOf_self]
     exact ENNReal.ofReal_pos.mpr (by positivity)
   obtain ⟨q₀, -, hq₀j, hz19, hz91, hη19, hη91⟩ := hband j.val hjD
-  -- BCP02 at `p_a = j` with coordinate EXACTLY `U_b`
   have hρη : ρ j ≤ η ^ 3 / 2000 := by
     have h8 : (2 * β 1) ^ 3 ≤ η ^ 3 := pow_le_pow_left₀ (by positivity) hβη 3
     nlinarith only [hρ2, h8, hβ3pos, hη]
@@ -400,10 +363,9 @@ theorem bcg02_edge_value_BCG1 {θ ν Δ : ℝ} (hθ : 0 < θ) (hν : 0 < ν) (h�
   have hηj95 : P.height bb ((P.cusp.collar bb).toFun q₀) ≤ 95 := by rw [hq₀j]; linarith only [hη91]
   have hKL := P.exists_kleinerLott_height_BCG1 hK hε1000 bb q₀ hρj hη (by linarith only [hη2]) hwη hεη hρη
     (by linarith only [hz19]) (by linarith only [hz91]) hηj5 hηj95
-  let mT : MetricSpace Torus := (inducedMetricSpace (P.cusp.collar bb).cusp.torusMetric).rescale
+  let mT : MetricSpace Topology.Torus := (inducedMetricSpace (P.cusp.collar bb).cusp.torusMetric).rescale
     ((ρ j)⁻¹ * Real.exp (-(q₀.2.val 0) / 2)) (mul_pos (inv_pos.mpr hρj) (Real.exp_pos _))
   obtain ⟨t₀, f, hf⟩ := hKL
-  -- transport to `(W°, R_a⁻¹ d_ĝ)` on the consumer ball
   have hj5 : ENNReal.ofReal 5 < distanceToBoundary W g j := hU₁ j (F.edge.centres_subset hj)
   have hη0 : 0 ≤ η⁻¹ := (inv_pos.mpr hη).le
   obtain ⟨-, hdistC⟩ := consumer_domain_completion_BDRY5 W g ĝ heq ρ hρ hη0 hbcp hn j hj5
@@ -456,12 +418,12 @@ theorem bcg02_edge_value_BCG1 {θ ν Δ : ℝ} (hθ : 0 < θ) (hν : 0 < ν) (h�
     rw [hq₀j]
     exact himg
   let φ := @KleinerLottApprox.transportBall_BCG1 (W.pieceInterior ⊤) W.Carrier
-    (WithLp 2 (ℝ × Torus)) ((inducedMetricSpace ĝ).rescale (ρ j)⁻¹ (inv_pos.mpr hρj))
+    (WithLp 2 (ℝ × Topology.Torus)) ((inducedMetricSpace ĝ).rescale (ρ j)⁻¹ (inv_pos.mpr hρj))
     ((inducedMetricSpace g).rescale (ρ j)⁻¹ (inv_pos.mpr hρj)) _ _ _ η f Subtype.val j
     hq₀j.symm hiso himg'
   obtain ⟨Ab, hAb, hval⟩ := @habs (W.pieceInterior ⊤) (inducedMetricSpace ĝ) _ _ hcN _ ĝ
     (inducedMetricSpace_hmetric ĝ) (fun x => ρ x) (fun x => hρ x) Λ β σs Kf σc μ b s b' s' ε γc
-    βc Lmax τ γ δ εr e T V U₁ U₂ F hσL h3b hbH hb6 hs6 hμ j hj Torus mT t₀ η hηη₀ φ
+    βc Lmax τ γ δ εr e T V U₁ U₂ F hσL h3b hbH hb6 hs6 hμ j hj Topology.Torus mT t₀ η hηη₀ φ
   refine ⟨Ab, hAb, fun y hy => ?_⟩
   have hfy : (@KleinerLottApprox.toFun (W.pieceInterior ⊤) _
       ((inducedMetricSpace ĝ).rescale (ρ j)⁻¹ (inv_pos.mpr hρj)) _ _ _ _ φ y).fst =

@@ -1,17 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceCarrierNoncompact
 import DifferentialGeometry.Geometry.Geodesic.Convergence.FiniteDirectionNeighbourhood
 
-/-!
-# LFR28 B4 (vertical): the product chart carries `∂_t` to the vertical minimizing direction
-
-`exists_edgeCylinderProductChart_vertical`: the product chart `Θ = Ψ ∘ (id × φ)` of R5
-(`exists_edgeCylinderProductChart`, re-built here with the same construction) with, in addition,
-`dΘ_p(1, 0) ∈ G.finiteMinimizingDirectionsTo {e⁻¹(t(Θ p) + ℓ, (e (Θ p)).snd)} (Θ p)` for every
-`ℓ > 0`: the unit `G`-direction from `Θ p` to its vertical shift. With LFR18's uniqueness
-(`eq_of_mem_finiteMinimizingDirectionsTo_vertical_shift`) this identifies `dΘ(1, 0)` with the vertical
-field `V` of (LFR28.3) (F7-DOWN), the input `hVV`/`h3` of B4 (`edgeCylinder_vectors_of_covector_bounds`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -35,8 +24,6 @@ local instance edgeCylinderVertical_nezero_finrank_LFR28ROW :
     NeZero (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3))) :=
   ⟨by rw [finrank_euclideanSpace_fin]; decide⟩
 
-/-- **LFR28 R5.** The product chart `Θ = Ψ ∘ (id × φ)`: a `C^{k+2}` diffeomorphism `ℝ × S → N` with
-`e ∘ Θ = (t, (e ∘ φ).snd)` and `Θ^*G = dt² + κ`. -/
 theorem exists_edgeCylinderProductChart_vertical {N W S : Type} [MetricSpace N] [ChartedSpace E3 N]
     [IsManifold 𝓘(ℝ, E3) ∞ N] [RiemannianBundle (fun x : N => TangentSpace 𝓘(ℝ, E3) x)]
     [IsRiemannianManifold 𝓘(ℝ, E3) N] [CompleteSpace N] [ConnectedSpace N] [MetricSpace W]
@@ -87,7 +74,6 @@ theorem exists_edgeCylinderProductChart_vertical {N W S : Type} [MetricSpace N] 
       IsometryEquiv.apply_symm_apply]
     rfl
   have hk1 : ((k + 2 : ℕ) : ℕ∞ω) ≠ 0 := by exact_mod_cast (show k + 2 ≠ 0 by omega)
-  -- the derivative of `Θ` through the product map
   have hD : ∀ (p : ℝ × S) (u : ℝ × E2), mfderiv (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, E3) Θ p u =
       mfderiv (𝓘(ℝ, ℝ).prod 𝓘(ℝ, P)) 𝓘(ℝ, E3) Ψ (p.1, φ p.2)
         ((u.1, mfderiv (𝓡 2) 𝓘(ℝ, P) φ p.2 u.2) : ℝ × P) := by

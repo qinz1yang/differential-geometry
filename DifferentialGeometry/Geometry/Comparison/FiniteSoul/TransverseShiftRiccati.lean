@@ -6,26 +6,6 @@ import Mathlib.Analysis.Calculus.FDeriv.Mul
 import Mathlib.Analysis.Normed.Ring.Units
 import Mathlib.Analysis.SpecificLimits.Normed
 
-/-!
-# S3-SHIFT kernel: the matrix Riccati bound on a uniform interval (lane CMS3-SHIFT, group G1)
-
-Let `F` be a finite-dimensional real inner product space and `Y : ℝ → F →L[ℝ] F` solve the matrix
-Jacobi equation `Y'' = −R Y`, `Y 0 = 1`, `Y' 0 = 0`, where `R t` is self-adjoint, positive semidefinite and
-`‖R t‖ ≤ Λ`. On the uniform interval `[0, ρ]` with `Λ ρ² ≤ 1/4`:
-
-* `norm_sub_one_le_of_jacobi_operator`: `‖Y t − 1‖ ≤ 1/3` (a priori bound by the mean value inequality,
-  applied to the maximum of `‖Y‖`), hence `Y t` is invertible;
-* `inner_deriv_apply_eq_of_jacobi_operator`: the Wronskian identity `⟪Y' a, Y b⟫ = ⟪Y a, Y' b⟫`;
-* `inner_riccati_apply_self_nonpos`: `A = Y' Y⁻¹` is symmetric and `⟪A v, v⟫ ≤ 0`
-  (`A' = −R − A²`, `A 0 = 0`);
-* `norm_apply_le_of_jacobi_operator` (frozen name): `Y t` is a unit and `‖Y t a‖ ≤ ‖a‖`
-  (`(‖Y a‖²)' = 2 ⟪A (Y a), Y a⟫ ≤ 0`).
-
-Deviation from the frozen interface (a strengthening): the hypothesis `ContinuousOn R (Icc 0 ρ)` is not
-used by the proof and is dropped; the verbatim frozen statement is an `example` in
-`TransverseShiftRiccatiApplications.lean`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -37,12 +17,10 @@ namespace DifferentialGeometry.Geometry.FiniteSoul
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
 
-/-- An operator within distance `< 1` of the identity is a unit. -/
 theorem isUnit_of_norm_sub_one_lt_one {T : F →L[ℝ] F} (h : ‖T - 1‖ < 1) : IsUnit T :=
   not_not.mp fun hT => nonunits.subset_compl_ball hT (mem_ball_iff_norm.mpr h)
 
 omit [FiniteDimensional ℝ F] in
-/-- **A priori bound.** On the uniform interval, `‖Y t − 1‖ ≤ 1/3`. -/
 theorem norm_sub_one_le_of_jacobi_operator {Y Y' R : ℝ → F →L[ℝ] F} {Λ ρ : ℝ} (hρ : 0 ≤ ρ)
     (hΛ : 0 ≤ Λ) (hΛρ : Λ * ρ ^ 2 ≤ 1 / 4)
     (hY : ∀ t ∈ Icc 0 ρ, HasDerivWithinAt Y (Y' t) (Icc 0 ρ) t)
@@ -86,13 +64,11 @@ theorem norm_sub_one_le_of_jacobi_operator {Y Y' R : ℝ → F →L[ℝ] F} {Λ 
   linarith [h4 t ht]
 
 omit [FiniteDimensional ℝ F] in
-/-- The derivative of `t ↦ Y t a` from the derivative of `t ↦ Y t`. -/
 theorem hasDerivWithinAt_clm_apply_const {Y : ℝ → F →L[ℝ] F} {Y₁ : F →L[ℝ] F} {s : Set ℝ} {t : ℝ}
     (hY : HasDerivWithinAt Y Y₁ s t) (a : F) :
     HasDerivWithinAt (fun τ => Y τ a) (Y₁ a) s t :=
   (ContinuousLinearMap.apply ℝ F a).hasFDerivAt.comp_hasDerivWithinAt t hY
 
-/-- **Wronskian identity.** `⟪Y' t a, Y t b⟫ = ⟪Y t a, Y' t b⟫` on the interval. -/
 theorem inner_deriv_apply_eq_of_jacobi_operator {Y Y' R : ℝ → F →L[ℝ] F} {ρ : ℝ}
     (hY : ∀ t ∈ Icc 0 ρ, HasDerivWithinAt Y (Y' t) (Icc 0 ρ) t)
     (hY' : ∀ t ∈ Icc 0 ρ, HasDerivWithinAt Y' (-((R t).comp (Y t))) (Icc 0 ρ) t)
@@ -123,8 +99,6 @@ theorem inner_deriv_apply_eq_of_jacobi_operator {Y Y' R : ℝ → F →L[ℝ] F}
   simp only [hw] at this
   linarith
 
-/-- **The Riccati operator is negative semidefinite.** With `A t = Y' t * (Y t)⁻¹`, `A` is symmetric,
-`A' = −R − A²` and `A 0 = 0`, hence `⟪A t v, v⟫ ≤ 0`. -/
 theorem inner_riccati_apply_self_nonpos {Y Y' R : ℝ → F →L[ℝ] F} {ρ : ℝ}
     (hY : ∀ t ∈ Icc 0 ρ, HasDerivWithinAt Y (Y' t) (Icc 0 ρ) t)
     (hY' : ∀ t ∈ Icc 0 ρ, HasDerivWithinAt Y' (-((R t).comp (Y t))) (Icc 0 ρ) t)
@@ -136,7 +110,6 @@ theorem inner_riccati_apply_self_nonpos {Y Y' R : ℝ → F →L[ℝ] F} {ρ : �
   have hYU : ∀ t ∈ Icc 0 ρ, Y t * U t = 1 := fun t ht => Ring.mul_inverse_cancel (Y t) (hunit t ht)
   have hUY : ∀ t ∈ Icc 0 ρ, U t * Y t = 1 := fun t ht => Ring.inverse_mul_cancel (Y t) (hunit t ht)
   have hW := inner_deriv_apply_eq_of_jacobi_operator hY hY' hY'0 hRsa
-  -- `A` is symmetric
   have hAsymm : ∀ t ∈ Icc 0 ρ, ∀ x y : F, ⟪A t x, y⟫_ℝ = ⟪x, A t y⟫_ℝ := by
     intro t ht x y
     have hx : Y t (U t x) = x := by
@@ -148,7 +121,6 @@ theorem inner_riccati_apply_self_nonpos {Y Y' R : ℝ → F →L[ℝ] F} {ρ : �
     have h := hW (U t x) (U t y) t ht
     rw [hx, hy] at h
     exact h
-  -- derivative of `U`
   have hU' : ∀ t ∈ Icc 0 ρ, HasDerivWithinAt U (-(U t * Y' t * U t)) (Icc 0 ρ) t := by
     intro t ht
     obtain ⟨u, hu⟩ := hunit t ht
@@ -159,7 +131,6 @@ theorem inner_riccati_apply_self_nonpos {Y Y' R : ℝ → F →L[ℝ] F} {ρ : �
       exact h
     exact (hl.comp_hasDerivWithinAt t (hY t ht)).congr_deriv
       (by rw [neg_apply, ContinuousLinearMap.mulLeftRight_apply])
-  -- derivative of `A`
   have hA' : ∀ t ∈ Icc 0 ρ, HasDerivWithinAt A (-(R t) - A t * A t) (Icc 0 ρ) t := by
     intro t ht
     have h := (hY' t ht).clm_comp (hU' t ht)
@@ -169,7 +140,6 @@ theorem inner_riccati_apply_self_nonpos {Y Y' R : ℝ → F →L[ℝ] F} {ρ : �
     have e1 : R t * Y t * U t = R t := by rw [mul_assoc, hYU t ht, mul_one]
     have e2 : Y' t * -(U t * Y' t * U t) = -(Y' t * U t * (Y' t * U t)) := by noncomm_ring
     rw [neg_mul, e1, e2, sub_eq_add_neg]
-  -- `t ↦ ⟪A t v, v⟫` is antitone
   intro t ht v
   set q : ℝ → ℝ := fun τ => ⟪A τ v, v⟫_ℝ with hq
   have hq' : ∀ τ ∈ Icc 0 ρ, HasDerivWithinAt q (-⟪R τ v, v⟫_ℝ - ⟪A τ v, A τ v⟫_ℝ) (Icc 0 ρ) τ := by
@@ -194,9 +164,6 @@ theorem inner_riccati_apply_self_nonpos {Y Y' R : ℝ → F →L[ℝ] F} {ρ : �
   rw [hq0] at h
   exact h
 
-/-- **S3-SHIFT kernel (frozen name; `ContinuousOn R` dropped, unused).** `Y'' = −R Y`, `Y 0 = 1`,
-`Y' 0 = 0`, `R` self-adjoint, positive semidefinite, `‖R‖ ≤ Λ`. On the uniform interval `[0, ρ]` with
-`Λ ρ² ≤ 1/4`, `Y` is invertible and `‖Y t a‖ ≤ ‖a‖`. -/
 theorem norm_apply_le_of_jacobi_operator {Y Y' R : ℝ → F →L[ℝ] F} {Λ ρ : ℝ} (hρ : 0 < ρ)
     (hΛ : 0 ≤ Λ) (hΛρ : Λ * ρ ^ 2 ≤ 1 / 4)
     (hY : ∀ t ∈ Icc 0 ρ, HasDerivWithinAt Y (Y' t) (Icc 0 ρ) t)

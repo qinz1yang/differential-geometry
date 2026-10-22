@@ -1,55 +1,16 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.Geometrization.PrimeGeometricDecompositionWithToriTerminal
-import
-  DifferentialGeometry.Topology.ThreeManifold.Geometrization.PrimeGeometricDecompositionWithToriProfile
-
-/-!
-# Admission (b) with incompressible tori: the endpoint wiring
-
-Lane BE (X38 survey row BE as corrected by reviews 20 and 26). The conclusion of admission (b)
-of `GM/Refinement.lean` — a prime decomposition of `M` all of whose factors have geometric
-decompositions — for the original data `M`, `D`, the incompressibility `hinj` of `D`, and the
-piece profile `pieces` (`PieceProfile`, the constructor-by-constructor mirror of the frozen
-`HyperbolicOrGraph`).
-
-`exists_prime_geometric_decomposition_mixed_of_inputs` runs the relative normalisation:
-
-1. B0's presentation `T₀` of `D` with the profile moved to the actual component carriers and the
-   invariant (Inc) at the start (`exists_initialStageInputs`);
-2. the initial mixed stage on `M`, all seams of `T₀` protected with exact collar ledgers
-   (explicit producer hypothesis `hInit`, BR's tier R6: B0 + P1 + BA; it constructs a stage and
-   asserts nothing about primeness or geometry), so (Inc) holds on it
-   (`stagePred_of_collarLedger`);
-3. BR's terminal expansion (`exists_terminalExpansion_of_moves` under its three frozen contracts
-   `MX`, `MixedSplit`, `OrientedSingleSphere`): terminal stages with multiplicity, the `S² × S¹`
-   count, the oriented reconstruction of `M`, and (Inc) on every terminal stage;
-4. every terminal stage geometrizes (`geometrizes_of_terminalExpansion`): closed factors by P5
-   (`hnon`) and their Seifert factor (`hC`, `hA` through X30), closed hyperbolic stages by K17,
-   mixed stages through the relative terminal theory (`hRT`, Codex X57: a presentation with
-   hyperbolic or good-block vertices and π₁-injective ports), BHD, P4 and X30.
-
-No other parameter enters: `hU` is X30's `goodBlockUnionGeometry_unconditional hA hC`, the torus
-mapping class input is MC4's `torusMappingClassLinear_holds`, `hfin` is X42's
-`closedTriangle_finite_fundamentalGroup`. The theorem keeps the original parameters
-`M`, `D`, `hinj`, `pieces`; `geometrizes_mixed_of_inputs` is the same statement in the shape of
-`geometrizes_of_hyperbolicOrGraph`.
-
-The cases that are already unconditional, in the admission's shape: all pieces hyperbolic
-(`exists_prime_geometric_decomposition_of_forall_ne_graph`, BHD's theorem through the profile),
-and no torus (`exists_prime_geometric_decomposition_of_count_eq_zero_of_inputs`, K17b's zero-cut
-endpoint, whose graph branch keeps the existing closed inputs `hP`, `hS`, `hC`, `hA`).
--/
+import DifferentialGeometry.Topology.ThreeManifold.Geometrization.PrimeGeometricDecompositionWithToriTerminal
+import DifferentialGeometry.Topology.ThreeManifold.Geometrization.PrimeGeometricDecompositionWithToriProfile
 
 set_option autoImplicit false
 
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Topology GC.GraphManifold
-open GC.Seifert GC.Seifert.RelativeNormalization
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Endpoint
+namespace DifferentialGeometry.Topology.ThreeManifold
 
 theorem exists_prime_geometric_decomposition_mixed_of_inputs
     (hMX : MX.{u}) (hMS : MixedSplit.{u}) (hOS : OrientedSingleSphere.{u})
@@ -158,4 +119,4 @@ theorem exists_prime_geometric_decomposition_of_count_eq_zero_of_inputs
   exists_prime_geometric_decomposition_of_hyperbolicOrGraph_of_count_eq_zero_of_inputs hP hS hC
     (goodBlockUnionGeometry_unconditional hA hC) M D h fun i => (pieces i).toOr
 
-end GC.Endpoint
+end DifferentialGeometry.Topology.ThreeManifold

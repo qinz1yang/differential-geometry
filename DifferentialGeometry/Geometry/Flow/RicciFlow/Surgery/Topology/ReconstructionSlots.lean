@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedDiscardedLabels
-namespace GC.Surgery
+
+namespace DifferentialGeometry.RicciFlow.Surgery
 open DifferentialGeometry.Topology
 set_option autoImplicit false
 universe u
@@ -29,4 +30,4 @@ theorem actual_target_slot_bijective : Function.Bijective
     (presentationComponentEquiv E ∘ componentSlot R) :=
   (presentationComponentEquiv E).bijective.comp (componentSlot_bijective R)
 
-end GC.Surgery
+end DifferentialGeometry.RicciFlow.Surgery

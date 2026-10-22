@@ -2,43 +2,16 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Blocks
 import DifferentialGeometry.Topology.FundamentalGroup.Product
 import DifferentialGeometry.Topology.FundamentalGroup.Retraction
 
-/-!
-# Peripheral subgroups of product-fibred pieces
-
-Chapter 6, packet K10, first tier. `PlanarBase.boundaryCircle B j` is the inclusion of boundary
-circle `j` of a planar base. For `2 ≤ k` it has a continuous left inverse `boundaryRetraction`
-read off the model in `ℂ`: about a hole `j ≠ 0` it normalises `conj (z - c_j)`; on the outer
-circle it normalises `(3 - c) z - c (3 - ‖z‖)`, `c = planarHoleCenter k` the centre of hole `1`,
-which vanishes only at `c`, outside the model. Hence `planarBase_boundary_injective` at every
-basepoint. For `k = 1` (the disc under a solid torus) the circle bounds, so `2 ≤ k` is needed.
-
-For a product-fibred piece `P` with `Φ : Pₖ × S¹ ≃ piece`, `fundamentalGroupEquiv` is
-`π₁(piece, Φ (b, u)) ≃* π₁(Pₖ, b) × π₁(S¹, u)`, the inverse of `Φ₊` followed by
-`fundamentalGroupProdEquiv`. Port `j` is `portMap j = Φ ∘ (boundaryCircle j × id)`; it is the
-boundary-torus map of the piece's own boundary tori (`pieceBoundaryTori_boundaryMap`), and
-`fundamentalGroupEquiv_map_portMap` is the naturality square: on `π₁` the port is the
-boundary-circle inclusion times the identity. For `2 ≤ k` every port has the continuous left
-inverse `portRetraction`, so `pieceBoundaryTori_incompressible` holds in the form of
-`BoundaryTori.incompressible` (every port, every basepoint), as `(T.ofPiece i).external` too.
-
-For a Seifert block, `external_boundaryMap_free` writes free port `r` as the product port pushed
-into `W` by the reconstruction. Without fillings that map is a homeomorphism from the product
-piece onto `W`, so the block is good (`isGoodBlock_of_fillingCount_eq_zero`, hence
-`t2Interval_isGoodBlock`). Filled blocks are only stated: `FilledBlockGoodness` (a block with a
-free port that is not a solid torus is good) is a named proposition, not proved here; it needs
-the amalgam over the filling tori and the orbifold fundamental group of the base.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 open Set
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology ComplexConjugate
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 def planarHoleCenter (k : ℕ) : ℝ := if k = 2 then 0 else 3 / 2
 
@@ -338,4 +311,4 @@ def FilledBlockGoodness : Prop :=
   ∀ (W : CompactCarrier.{u}) (d : SeifertData) (B : SeifertBlock W d), 0 < d.ports →
     ¬ d.IsSolidTorus → B.IsGoodBlock
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

@@ -3,23 +3,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HP6bAssembly
 
 set_option autoImplicit false
 
-/-!
-# A12′ 顶层孪生（W9S 基底）：hgap 四槽换成开放核，Level 3（O-CH11-HGAPWIRE，后缀 `_P6HGW`）
-
-孪生 `a12EnhancedFull_of_slots_v10_loc_s14_sel_W9S`（10 binder → 10 binder，生成器
-`build-logs/scratch/HGW/gen/gen_top6.py`）。四个 Θ 形 hgap 槽换成 `_hres{J,J8,JF,JF8}`：同一 env 前缀，
-加 `∀ a₀ (ha₀) (hHI)`、`∃ Θ`，结论为开放核（`HgwRes*`，abbreviation of producer premise conjuncts,
-no new content，可 unfold）。
-* 事件槽：`hgapJ_loc_of_producers_q0kTD_fresh_J16`（本车道 EvQ0，J8 q0kTD 同法：J7 ⇐ hpc/hδ₀Cb/hT₀Λ、
-  J13 ⇐ hnom+hrcs，
-  J6 ⇐ recent（引擎），J14 → hDext，J16 ⇐ J16PT）；核 = `hpc ∧ hδ₀Cb ∧ hJ11 ∧ hOpenJ(无 J6/J16)`。
-* J8 槽：J16PT `q0kTD_fresh_J16` producer（含 J16 付）（J7 ⇐ `hpc / hδ₀Cb / hT₀Λ`，hOpen 收窄 witness 形）；
-  J6 由 SEPFIX recent 付（`j6_of_recent_seq_P6HGW`，阈值 `recentThr ≤ T₀`，无子列）；
-  核 = `hpc ∧ hδ₀Cb ∧ hJ11 ∧ hOpen8J(无 J6)`。
-* JF / JF8：G1b fresh producer 不变（HNOT G9 cap-window 待 O1/O2，FCOND 未交，留接口）。
-已付：TDS、hanti、hδq、hP5L、records、nom（SCRS⁺ 见证）、J15*（FRESH）、阈值并入 Θ。无新 binder。
--/
-
 noncomputable section
 
 universe u
@@ -29,23 +12,22 @@ open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open Perelman.CanonicalNeighborhood.FiniteHorn
-open GC.GeneralFlow (ClosedBirthConstants)
-open GC.LongTime.Ch11 (p6CoarseC_C11GT6 p6FineEta_C11GT6 p6FineEta_pos_C11GT6 epsW_CXOU2)
-open GC.LongTime.Ch11 (BlockTower_C11W capWindowRadius_C11E FineOf_C11G2 BudgetCertificate_C11GT2
+open DifferentialGeometry.RicciFlow.Surgery (ClosedBirthConstants)
+open DifferentialGeometry.RicciFlow.LongTime (p6CoarseC_C11GT6 p6FineEta_C11GT6 p6FineEta_pos_C11GT6 epsW_CXOU2)
+open DifferentialGeometry.RicciFlow.LongTime (BlockTower_C11W capWindowRadius_C11E FineOf_C11G2 BudgetCertificate_C11GT2
   SameConstructionRetentionSupplyPlus_C11GT6 chainDiagonal_C11A C1P6_C11GT6 C2P6_C11GT6
   p6X1std_C11GT6 p6X2std_C11GT6 p6Ctime_C11G7B p6BadC_C11G2 htransMBad_C11G7B)
 
 namespace ObservedHistory
-open GC.GeneralFlow (PreparedSpatialChain)
+open DifferentialGeometry.RicciFlow.Surgery (PreparedSpatialChain)
 
-/-- hgap 四槽 = 开放核（10 binder）。 -/
 theorem a12EnhancedFull_of_slots_v10_loc_s14_hgw5_P6HGW
     (P : OrientedThreeStage.{u}) (g : P.Metric) :
     ∀ (_hkerJx : NotKKernelExpT_P6KT.{u}) (_hkerJ : NotKKernelDecT_P6KT2.{u})
@@ -63,7 +45,7 @@ theorem a12EnhancedFull_of_slots_v10_loc_s14_hgw5_P6HGW
       (∀ j, BudgetCertificate_C11GT2 pB.recenterConstant Γf.Ctime j
         (T.block j) (T.lookahead j) (T.request j)) →
       SameConstructionRetentionSupplyPlus_C11GT6 T →
-      ∀ (F : GC.Interface.RawSurgery P g) (q : CutoffParameters), F.tower = T.toChain.tower →
+      ∀ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters), F.tower = T.toChain.tower →
       (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A T.toChain).delta t ∧
         q.neckRadius t = (chainDiagonal_C11A T.toChain).neckRadius t) →
       pB.modelAccuracy ≤ εSel_W9S.{u} Γ Γf → capWindowRadius_C11E + 1 ≤ pB.modelRadius →
@@ -90,7 +72,7 @@ theorem a12EnhancedFull_of_slots_v10_loc_s14_hgw5_P6HGW
       (∀ j, BudgetCertificate_C11GT2 pB.recenterConstant Γf.Ctime j
         (T.block j) (T.lookahead j) (T.request j)) →
       SameConstructionRetentionSupplyPlus_C11GT6 T →
-      ∀ (F : GC.Interface.RawSurgery P g) (q : CutoffParameters), F.tower = T.toChain.tower →
+      ∀ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters), F.tower = T.toChain.tower →
       (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A T.toChain).delta t ∧
         q.neckRadius t = (chainDiagonal_C11A T.toChain).neckRadius t) →
       pB.modelAccuracy ≤ εSel_W9S.{u} Γ Γf → capWindowRadius_C11E + 1 ≤ pB.modelRadius →
@@ -112,7 +94,7 @@ theorem a12EnhancedFull_of_slots_v10_loc_s14_hgw5_P6HGW
       (∀ j, BudgetCertificate_C11GT2 pB.recenterConstant Γf.Ctime j
         (T.block j) (T.lookahead j) (T.request j)) →
       SameConstructionRetentionSupplyPlus_C11GT6 T →
-      ∀ (F : GC.Interface.RawSurgery P g) (q : CutoffParameters), F.tower = T.toChain.tower →
+      ∀ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters), F.tower = T.toChain.tower →
       (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A T.toChain).delta t ∧
         q.neckRadius t = (chainDiagonal_C11A T.toChain).neckRadius t) →
       pB.modelAccuracy ≤ εSel_W9S.{u} Γ Γf → capWindowRadius_C11E + 1 ≤ pB.modelRadius →
@@ -134,7 +116,7 @@ theorem a12EnhancedFull_of_slots_v10_loc_s14_hgw5_P6HGW
       (∀ j, BudgetCertificate_C11GT2 pB.recenterConstant Γf.Ctime j
         (T.block j) (T.lookahead j) (T.request j)) →
       SameConstructionRetentionSupplyPlus_C11GT6 T →
-      ∀ (F : GC.Interface.RawSurgery P g) (q : CutoffParameters), F.tower = T.toChain.tower →
+      ∀ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters), F.tower = T.toChain.tower →
       (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A T.toChain).delta t ∧
         q.neckRadius t = (chainDiagonal_C11A T.toChain).neckRadius t) →
       pB.modelAccuracy ≤ εSel_W9S.{u} Γ Γf → capWindowRadius_C11E + 1 ≤ pB.modelRadius →
@@ -156,7 +138,7 @@ theorem a12EnhancedFull_of_slots_v10_loc_s14_hgw5_P6HGW
       (∀ j, BudgetCertificate_C11GT2 pB.recenterConstant Γf.Ctime j
         (T.block j) (T.lookahead j) (T.request j)) →
       SameConstructionRetentionSupplyPlus_C11GT6 T →
-      ∀ (F : GC.Interface.RawSurgery P g) (q : CutoffParameters), F.tower = T.toChain.tower →
+      ∀ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters), F.tower = T.toChain.tower →
       (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A T.toChain).delta t ∧
         q.neckRadius t = (chainDiagonal_C11A T.toChain).neckRadius t) →
       pB.modelAccuracy ≤ εSel_W9S.{u} Γ Γf → capWindowRadius_C11E + 1 ≤ pB.modelRadius →
@@ -173,7 +155,7 @@ theorem a12EnhancedFull_of_slots_v10_loc_s14_hgw5_P6HGW
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
@@ -228,7 +210,7 @@ theorem a12EnhancedFull_of_slots_v10_loc_s14_hgw5_P6HGW
       (∀ j, BudgetCertificate_C11GT2 pB.recenterConstant Γf.Ctime j
         (T.block j) (T.lookahead j) (T.request j)) →
       SameConstructionRetentionSupplyPlus_C11GT6 T →
-      ∀ (F : GC.Interface.RawSurgery P g) (q : CutoffParameters), F.tower = T.toChain.tower →
+      ∀ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters), F.tower = T.toChain.tower →
       (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A T.toChain).delta t ∧
         q.neckRadius t = (chainDiagonal_C11A T.toChain).neckRadius t) →
       pB.modelAccuracy ≤ εSel_W9S.{u} Γ Γf → capWindowRadius_C11E + 1 ≤ pB.modelRadius →
@@ -246,7 +228,7 @@ theorem a12EnhancedFull_of_slots_v10_loc_s14_hgw5_P6HGW
             (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
           ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
             (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-            (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+            (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
             (∀ k, ENNReal.ofReal (Aseed⁻¹ * 1 ^ 3) ≤
               riemannianVolumeMeasure ThreeModel ((Kh k).stageAt (Tn k)).Carrier
                 ((Kh k).stageMetric ((Kh k).activeStage (Tn k)) (Tn k))
@@ -299,10 +281,10 @@ theorem a12EnhancedFull_of_slots_v10_loc_s14_hgw5_P6HGW
                     ((seedTrace k).point (i k).castSucc h1 h2) z ≤
                   riemannianEDistOf (((Kh k).event (i k)).incoming.flow.base.metric t)
                     ((seedTrace k).point (i k).castSucc h1 h2) z + ENNReal.ofReal 1),
-    GC.LongTime.Ch11.A12EnhancedFullConclusion_C11F P g := by
+    DifferentialGeometry.RicciFlow.LongTime.A12EnhancedFullConclusion_C11F P g := by
   intro hkerJx hkerJ hkerFx hkerF8 hresJ hresJ8 hresJF hresJF8 hstaySlot hdistLA
-  obtain ⟨Rn, mn, hslot⟩ := GC.LongTime.Ch11.hspineTwoLevelTime_of_recent_PB_CXW.{u} P g
-  exact GC.LongTime.Ch11.a12EnhancedFull_of_v8_collar_actual_S14CXW P g Rn mn hslot
+  obtain ⟨Rn, mn, hslot⟩ := DifferentialGeometry.RicciFlow.LongTime.hspineTwoLevelTime_of_recent_PB_CXW.{u} P g
+  exact DifferentialGeometry.RicciFlow.LongTime.a12EnhancedFull_of_v8_collar_actual_S14CXW P g Rn mn hslot
     (hP6bTwoLevelTimeCollar_of_slots_v7_loc_hgw5_P6HGW P g hkerJx hkerJ hkerFx hkerF8 εSel_W9S.{u}
       εSel_pos_W9S.{u} (fun _ _ => 4) (fun _ _ => le_rfl)
       hresJ hresJ8 hresJF hresJF8 (hinit_slot_P6HI P g εSel_W9S.{u})
@@ -310,4 +292,4 @@ theorem a12EnhancedFull_of_slots_v10_loc_s14_hgw5_P6HGW
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

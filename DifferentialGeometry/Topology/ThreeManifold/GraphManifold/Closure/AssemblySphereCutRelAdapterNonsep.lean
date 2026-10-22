@@ -3,43 +3,21 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Assembl
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySphereCutRelAdapterImmersion
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.CarrierDiffeomorphTransport
 
-/-!
-# Chapter-14 assembly, relative COMPARE side adapters (e2): the non-separating placement
-
-Lane ASM-L2f, group G1. With one capped component, the capped carrier `Q` itself is connected and
-carries a raw presentation. It is drilled twice (`exists_relativeRawAmbientExcision`); the second
-drill shrinks the radial port of the first drilled tube by `δ₂`, which the radial reparametrization
-`exists_tubeRadial` of that tube absorbs; the second tube is read in `Q` through the partial inverse
-of the first drill. The shell chart of the first cut sphere is placed by G2 in `Q`, the shell chart
-of the second one by G2 in the complement of the first placed ball (`connectedSpace_compl_ballImage`)
-and extended by the identity.
-
-* `solidFill_norm_le`, `mem_range_torus_of_mem_closedTube`, `Drill.mem_boundary_of_mem_closedTube`,
-  `Drill.mem_interior_of_mem_interior`: points of a drilled carrier on the closed unit tube.
-* `diffeomorphOfEqUniv`: an open subset equal to the whole manifold.
-* `image_eq_self_of_mem_iff`: a surjection preserving a set maps it onto itself.
-* `SphereCutCapped.shellChart_closedBall_subset`, `shellChart_closedBall_disjoint`: the closed
-  radius-two shell balls of the two cut spheres are disjoint.
-* `exists_nonseparatingPlacement`: the frozen G6 side adapter (ASM-L2e `Targets.lean`), without
-  its unused hypothesis `[ConnectedSpace W.Carrier]`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold Metric Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-/-- A point of the closed unit tube off the open unit tube is on the unit torus. -/
 theorem mem_range_torus_of_mem_closedTube {H M : Type*} [TopologicalSpace H]
     {I : ModelWithCorners ℝ E3 H} [TopologicalSpace M] [ChartedSpace H M]
     (φ : PartialDiffeomorph (𝓘(ℝ, ℂ).prod (𝓡 1)) I (PlaneLift.{u} × Circle) M ∞) {y : M}
@@ -49,8 +27,6 @@ theorem mem_range_torus_of_mem_closedTube {H M : Type*} [TopologicalSpace H]
   have hn : ‖p.1.down‖ = 1 := le_antisymm hp (not_lt.mp fun h => h2 ⟨p, h, rfl⟩)
   exact ⟨(⟨p.1.down, mem_sphere_zero_iff_norm.mpr hn⟩, p.2), rfl⟩
 
-/-- The point of the plane factor filled by a point of the solid torus is in the closed unit
-tube. -/
 theorem solidFill_norm_le (y : solidSet.{u}) :
     ((ULift.up (y.val.1.down / 3), y.val.2) : PlaneLift.{u} × Circle) ∈
       {p : PlaneLift.{u} × Circle | ‖p.1.down‖ ≤ 1} := by
@@ -64,7 +40,6 @@ namespace Drill
 variable {L W : CompactCarrier.{u}} {η : L.Carrier → W.Carrier}
   {φ : PartialDiffeomorph (𝓘(ℝ, ℂ).prod (𝓡 1)) W.model (PlaneLift.{u} × Circle) W.Carrier ∞}
 
-/-- A point of a drilled carrier sent onto the closed unit tube is a boundary point. -/
 theorem mem_boundary_of_mem_closedTube (hη : Injective η)
     (hr : range η = (φ '' {p : PlaneLift.{u} × Circle | ‖p.1.down‖ < 1})ᶜ)
     (hb : η '' L.model.boundary L.Carrier = W.model.boundary W.Carrier ∪
@@ -82,7 +57,6 @@ theorem mem_boundary_of_mem_closedTube (hη : Injective η)
   obtain ⟨b, hb', he⟩ := hm
   exact hη he ▸ hb'
 
-/-- A drill embedding sends interior points to interior points. -/
 theorem mem_interior_of_mem_interior (hη : Injective η)
     (hb : η '' L.model.boundary L.Carrier = W.model.boundary W.Carrier ∪
       range (fun τ : Torus => φ (ULift.up (τ.1 : ℂ), τ.2)))
@@ -97,7 +71,6 @@ theorem mem_interior_of_mem_interior (hη : Injective η)
   rw [← L.model.compl_boundary] at hz
   exact hz (hη he ▸ hb')
 
-/-- An interior point of a drilled carrier is sent off the closed unit tube. -/
 theorem not_mem_closedTube_of_mem_interior (hη : Injective η)
     (hr : range η = (φ '' {p : PlaneLift.{u} × Circle | ‖p.1.down‖ < 1})ᶜ)
     (hb : η '' L.model.boundary L.Carrier = W.model.boundary W.Carrier ∪
@@ -111,7 +84,6 @@ theorem not_mem_closedTube_of_mem_interior (hη : Injective η)
 
 end Drill
 
-/-- An open subset equal to the whole manifold, as a diffeomorphism onto the manifold. -/
 def diffeomorphOfEqUniv {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
     (U : TopologicalSpace.Opens M) (hU : (U : Set M) = univ) : U ≃ₘ⟮I, I⟯ M where
@@ -122,7 +94,6 @@ def diffeomorphOfEqUniv {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ 
   contMDiff_toFun := contMDiff_subtype_val
   contMDiff_invFun := (ContMDiff.subtypeVal_comp_iff _ _).mp contMDiff_id
 
-/-- A surjection which preserves membership in a set maps the set onto itself. -/
 theorem image_eq_self_of_mem_iff {α : Type*} {f g : α → α} (hfg : ∀ y, f (g y) = y) {A : Set α}
     (h : ∀ p, f p ∈ A ↔ p ∈ A) : f '' A = A := by
   ext y
@@ -139,7 +110,6 @@ namespace SphereCutCapped
 variable {W : CompactCarrier.{u}} {S : SphereSeam W} {n : ℕ} {E : BoundaryTori W n}
   (X : SphereCutCapped W S E)
 
-/-- The closed radius-two shell ball of the cut sphere `t` lies in its cap and its cut collar. -/
 theorem shellChart_closedBall_subset (t : Fin 2) :
     X.shellChart t '' closedBall 0 2 ⊆ range (X.capping.cap (Fin.cast X.h2.symm t)) ∪
       X.capping.core '' (X.B.sphere (Fin.cast X.h2.symm t)).target := by
@@ -177,7 +147,6 @@ theorem shellChart_closedBall_subset (t : Fin 2) :
     have := X.shellSlope_pos t
     nlinarith
 
-/-- **The two closed shell balls are disjoint.** -/
 theorem shellChart_closedBall_disjoint :
     Disjoint (X.shellChart 0 '' closedBall 0 2) (X.shellChart 1 '' closedBall 0 2) := by
   have hne : Fin.cast X.h2.symm 0 ≠ Fin.cast X.h2.symm 1 := by
@@ -211,13 +180,10 @@ theorem shellChart_closedBall_disjoint :
 
 end SphereCutCapped
 
-/-- **G6 side adapter (non-separating)**, the frozen text of ASM-L2e (`Targets.lean`) without its
-unused hypothesis `[ConnectedSpace W.Carrier]` (one capped component already makes the capped
-carrier connected); the verbatim form is checked in `build-logs/scratch/ASM-L2f/CheckL2eVerbatim.lean`. -/
 theorem exists_nonseparatingPlacement (W : CompactCarrier.{u})
     {S : SphereSeam W} {n : ℕ} {E : BoundaryTori W n}
     (X : SphereCutCapped W S E) (DQ : X.Q.Components) (h1 : DQ.count = 1)
-    (R : ∀ i, RawGraphPresentation (GC.Topology.componentCarrier X.Q DQ i))
+    (R : ∀ i, RawGraphPresentation (DifferentialGeometry.Topology.componentCarrier X.Q DQ i))
     (v : Fin 2 → PartialDiffeomorph (𝓡 3) (𝓡∂ 3) E3 solidSet.{u} ∞)
     (hv : ∀ t, closedBall 0 2 ⊆ (v t).source)
     (hvI : ∀ t, (v t).target ⊆ (𝓡∂ 3).interior solidSet.{u}) :
@@ -247,7 +213,7 @@ theorem exists_nonseparatingPlacement (W : CompactCarrier.{u})
       (∀ t, s₀ t + μ t < 1) ∧ (∀ t, closedBall 0 2 ⊆ (c t).source) ∧
       (∀ t (z : sphere (0 : E3) 1) (r : ℝ) (hr : 1 ≤ r), r ≤ 2 →
         c t (r • (z : E3)) = X.capping.core (X.B.sphere (Fin.cast X.h2.symm t)
-          (ULift.up z, halfPoint (s₀ t + μ t * (r - 1))
+          (ULift.up z, halfSpacePoint (s₀ t + μ t * (r - 1))
             (add_nonneg (hs₀ t).le (mul_nonneg (hμ t).le (sub_nonneg.mpr hr)))))) ∧
       (∀ t, c t '' ball 0 1 = range (X.capping.cap (Fin.cast X.h2.symm t)) ∪
         X.capping.core '' (X.B.sphere (Fin.cast X.h2.symm t) '' {p | p.2.val 0 < s₀ t})) ∧
@@ -255,7 +221,6 @@ theorem exists_nonseparatingPlacement (W : CompactCarrier.{u})
       (∀ t (x : solidSet.{u}), r t ≤ ‖x.val.1.down‖ → (Θ t x).val =
         if ε t then (ULift.up ((starRingEnd ℂ) x.val.1.down), x.val.2) else x.val) ∧
       ∀ t, ∀ x ∈ closedBall (0 : E3) 2, Ψ (c t x) = solidTubeFill (φ t) (Θ t (v t x)) := by
-  -- the capped carrier is connected and carries a raw presentation
   let i0 : Fin DQ.count := ⟨0, by omega⟩
   have huniv : (DQ.piece i0 : Set X.Q.Carrier) = univ := by
     apply eq_univ_of_forall
@@ -266,10 +231,9 @@ theorem exists_nonseparatingPlacement (W : CompactCarrier.{u})
   have hconn0 : ConnectedSpace (DQ.piece i0) := DQ.connected i0
   let eU := diffeomorphOfEqUniv (I := X.Q.model) (DQ.piece i0) huniv
   have : ConnectedSpace X.Q.Carrier := eU.surjective.connectedSpace eU.continuous
-  have : PreconnectedSpace (GC.Topology.componentCarrier X.Q DQ i0).Carrier :=
+  have : PreconnectedSpace (DifferentialGeometry.Topology.componentCarrier X.Q DQ i0).Carrier :=
     hconn0.toPreconnectedSpace
   obtain ⟨G⟩ := nonempty_rawGraphPresentation_of_carrierDiffeomorph (R i0) eU
-  -- the two drills
   obtain ⟨φ₀, h3₀, hI₀, L₁, η₁, R₁, he₁, δ₁, hδ₁, O₁, -, hk₁, hc₁, hη₁, hr₁, hbij₁, hB₁, hO₁s,
     hO₁, hO₁t, -, hnew₁⟩ := exists_relativeRawAmbientExcision X.Q G
   have := hc₁
@@ -277,7 +241,6 @@ theorem exists_nonseparatingPlacement (W : CompactCarrier.{u})
     hO₂s, hO₂, hO₂t, hold₂, hnew₂⟩ := exists_relativeRawAmbientExcision L₁ R₁
   obtain ⟨Λ, -, hΛlt, hΛle, hΛ3, hΛband⟩ := exists_tubeRadial.{u} hδ₂ hδ₂1
   have hinj₁ : Injective η₁ := hη₁.isEmbedding.injective
-  -- the first tube, reparametrized
   let ψ₀ := Λ.toPartialDiffeomorph.trans φ₀
   have hψ₀ : ∀ p, ψ₀ p = φ₀ (Λ p) := fun p => rfl
   have h3ψ₀ : {p : PlaneLift.{u} × Circle | ‖p.1.down‖ ≤ 3} ⊆ ψ₀.source :=
@@ -295,7 +258,6 @@ theorem exists_nonseparatingPlacement (W : CompactCarrier.{u})
     have h := hΛband τ.1 τ.2 0 le_rfl
     simp only [zero_div, add_zero, mul_zero, one_smul] at h
     rw [hψ₀, h]
-  -- the second tube, read in the capped carrier
   have hint₁ : ∀ z ∈ L₁.model.interior L₁.Carrier, z ∈ O₁.target := by
     intro z hz
     rw [hO₁t]
@@ -328,7 +290,6 @@ theorem exists_nonseparatingPlacement (W : CompactCarrier.{u})
     rw [hle₀, disjoint_left]
     rintro y hy0 ⟨p, hp, rfl⟩
     exact hoff₁ _ (ψ₁.map_source (h3ψ₁ (hle13 hp))) hy0
-  -- the doubly drilled carrier
   have hcover : ∀ x, η₁ (η₂ x) ∈ O₁.source ∨ η₂ x ∈ O₂.source := by
     intro x
     by_cases h : η₁ (η₂ x) ∈ O₁.source
@@ -386,7 +347,6 @@ theorem exists_nonseparatingPlacement (W : CompactCarrier.{u})
     simp only [mem_union, mem_iUnion, Fin.exists_fin_two, Matrix.cons_val_zero,
       Matrix.cons_val_one]
     tauto
-  -- the two radial ports
   let Γ₀ := R₂.external.collar (Fin.cast he₂.symm (Fin.castSucc (Fin.cast he₁.symm
     (Fin.last G.externalCount))))
   let Γ₁ := R₂.external.collar (Fin.cast he₂.symm (Fin.last R₁.externalCount))
@@ -409,11 +369,9 @@ theorem exists_nonseparatingPlacement (W : CompactCarrier.{u})
     change ‖(1 + p.2.val 0 / 2) • (p.1.1 : ℂ)‖ ≤ 3
     rw [norm_smul, Circle.norm_coe, mul_one, Real.norm_of_nonneg (by linarith)]
     linarith
-  -- the first placement, in the capped carrier
   obtain ⟨ε₀, Ψ₀, Θ₀, K₀, r₀, hK₀, hK₀I, hfix₀, hr₀, hΘ₀, hmatch₀⟩ :=
     exists_solidPlacement ψ₀ h3ψ₀ hIψ₀ (X.shellChart 0) (X.closedBall_subset_shellChart_source 0)
       (X.shellChart_target_subset 0) (v 0) (hv 0) (hvI 0)
-  -- the complement of the first placed ball
   let c₀' := (X.shellChart 0).trans Ψ₀.toPartialDiffeomorph
   have hc₀' : closedBall 0 2 ⊆ c₀'.source :=
     fun x hx => ⟨X.closedBall_subset_shellChart_source 0 hx, mem_univ _⟩
@@ -434,7 +392,6 @@ theorem exists_nonseparatingPlacement (W : CompactCarrier.{u})
       change ‖(0 : ℂ)‖ ≤ 3
       norm_num
     exact ⟨⟨_, hψ₁V (ψ₁.map_source (h3ψ₁ hp0))⟩⟩
-  -- the second tube in the complement
   let φV := codRestrictOpens ψ₁ V hneV
   have h3V : {p : PlaneLift.{u} × Circle | ‖p.1.down‖ ≤ 3} ⊆ φV.source := by
     rw [codRestrictOpens_source _ _ _ hψ₁V]
@@ -443,7 +400,6 @@ theorem exists_nonseparatingPlacement (W : CompactCarrier.{u})
     rw [codRestrictOpens_target]
     intro y hy
     exact (mem_interior_val_iff (I := X.Q.model) (x := y)).mp (hIψ₁ hy)
-  -- the second shell chart, moved by the first placement, in the complement
   let c₁' := (X.shellChart 1).trans Ψ₀.toPartialDiffeomorph
   let U₁ := c₁'.source ∩ c₁' ⁻¹' V
   have hU₁ : IsOpen U₁ :=
@@ -478,7 +434,6 @@ theorem exists_nonseparatingPlacement (W : CompactCarrier.{u})
     intro x hx
     rw [codRestrictOpens_apply c₁'' V hneV (hc₁''t (c₁''.map_source (hc₁''s hx)))]
     rfl
-  -- the second placement, in the complement, extended by the identity
   obtain ⟨ε₁, ΨV, Θ₁, KV, r₁, hKV, hKVI, hfixV, hr₁, hΘ₁, hmatchV⟩ :=
     exists_solidPlacement (M := V) φV h3V hIV cV hcV hcIV (v 1) (hv 1) (hvI 1)
   obtain ⟨Ψ₁, hΨ₁U, hΨ₁fix⟩ := exists_extend_of_isCompact (I := X.Q.model) V ΨV KV hKV hfixV
@@ -510,4 +465,4 @@ theorem exists_nonseparatingPlacement (W : CompactCarrier.{u})
     exact codRestrictOpens_apply ψ₁ V hneV (hψ₁V (ψ₁.map_source (h3ψ₁ (hle13
       (solidFill_norm_le (Θ₁ (v 1 x)))))))
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

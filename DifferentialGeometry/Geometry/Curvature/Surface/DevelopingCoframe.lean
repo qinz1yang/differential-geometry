@@ -1,25 +1,6 @@
 import DifferentialGeometry.Geometry.Curvature.Surface.ConnectionPotential
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 
-/-!
-# The Gram–Schmidt coframe of a surface coefficient field and its structure equations
-
-For a coefficient field `b : E → E →L[ℝ] E →L[ℝ] ℝ` and a pair `(v₁, v₂)` write
-`E = b y v₁ v₁`, `F = b y v₁ v₂`, `G = b y v₂ v₂`, `D = EG − F²`. The Gram–Schmidt coframe is
-
-* `θ¹ = (√E)⁻¹ · b(v₁, ·)` (so `θ¹ v₁ = √E`, `θ¹ v₂ = F/√E`),
-* `θ² = (√D √E)⁻¹ · (E b(v₂, ·) − F b(v₁, ·))` (so `θ² v₁ = 0`, `θ² v₂ = √D/√E`),
-
-with `θ¹ ⊗ θ¹ + θ² ⊗ θ² = b`. With the connection-form potentials `P, Q` of
-`ConnectionPotential.lean` the structure equations `dθ¹ = ω ∧ θ²`, `dθ² = −ω ∧ θ¹`
-(`ω = P dx + Q dy`) read, along the directions `v₁, v₂`,
-
-* `∂₁(F/√E) − ∂₂ √E = P · √D/√E`,
-* `∂₁(√D/√E) = Q · √E − P · F/√E`.
-
-These are the input of the developing map of a flat field (`DevelopingMap.lean`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -32,23 +13,18 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 section Coframe
 
-/-- The coframe coefficient `√E`. -/
 def surfaceCoframeA (b : E → E →L[ℝ] E →L[ℝ] ℝ) (v₁ : E) (y : E) : ℝ :=
   √(b y v₁ v₁)
 
-/-- The coframe coefficient `F / √E`. -/
 def surfaceCoframeC (b : E → E →L[ℝ] E →L[ℝ] ℝ) (v₁ v₂ : E) (y : E) : ℝ :=
   b y v₁ v₂ / √(b y v₁ v₁)
 
-/-- The coframe coefficient `√D / √E`. -/
 def surfaceCoframeW (b : E → E →L[ℝ] E →L[ℝ] ℝ) (v₁ v₂ : E) (y : E) : ℝ :=
   √(surfaceGramDet b v₁ v₂ y) / √(b y v₁ v₁)
 
-/-- The first coframe form `θ¹ = (√E)⁻¹ b(v₁, ·)`. -/
 def surfaceCoframe₁ (b : E → E →L[ℝ] E →L[ℝ] ℝ) (v₁ : E) (y : E) : E →L[ℝ] ℝ :=
   (√(b y v₁ v₁))⁻¹ • b y v₁
 
-/-- The second coframe form `θ² = (√D √E)⁻¹ (E b(v₂, ·) − F b(v₁, ·))`. -/
 def surfaceCoframe₂ (b : E → E →L[ℝ] E →L[ℝ] ℝ) (v₁ v₂ : E) (y : E) : E →L[ℝ] ℝ :=
   (√(surfaceGramDet b v₁ v₂ y) * √(b y v₁ v₁))⁻¹ •
     (b y v₁ v₁ • b y v₂ - b y v₁ v₂ • b y v₁)
@@ -90,7 +66,6 @@ theorem surfaceCoframe₂_apply_right [FiniteDimensional ℝ E]
   rw [surfaceGramDet_def] at hD ⊢
   linear_combination -hsq
 
-/-- Coordinates of the coframe on the basis directions. -/
 theorem surfaceCoframe_gram [FiniteDimensional ℝ E]
     (hsymm : ∀ y u v, b y u v = b y v u) (hpos : ∀ y v, v ≠ 0 → 0 < b y v v)
     (hli : LinearIndependent ℝ ![v₁, v₂]) (y : E) {a₁ a₂ c₁ c₂ : ℝ} :
@@ -139,8 +114,6 @@ private theorem hasFDerivAt_apply_apply {y : E} (hb : DifferentiableAt ℝ b y) 
     HasFDerivAt (fun z => b z u v) (fderiv ℝ (fun z => b z u v) y) y :=
   ((hb.clm_apply (differentiableAt_const u)).clm_apply (differentiableAt_const v)).hasFDerivAt
 
-/-- **Structure equations** of the Gram–Schmidt coframe along `(v₁, v₂)`:
-`∂₁(F/√E) − ∂₂ √E = P √D/√E` and `∂₁(√D/√E) = Q √E − P F/√E`. -/
 theorem surfaceCoframe_structure (hb : Differentiable ℝ b)
     (hsymm : ∀ y u v, b y u v = b y v u) (hpos : ∀ y v, v ≠ 0 → 0 < b y v v)
     (hli : LinearIndependent ℝ ![v₁, v₂]) (y : E) :

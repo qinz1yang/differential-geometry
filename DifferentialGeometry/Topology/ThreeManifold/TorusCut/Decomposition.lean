@@ -2,10 +2,10 @@ import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Statement
 
 set_option autoImplicit false
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint
-open GC.Topology
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.Topology
 open scoped Manifold ContDiff Topology
-namespace GC.Topology
+namespace DifferentialGeometry.Topology
 universe u
 
 def componentCarrier (C : CompactCarrier.{u}) (D : C.Components) (i : Fin D.count) :
@@ -50,4 +50,4 @@ def toGeometricDecomposition {M : ConnectedClosedOrientedManifold.{u} 3}
 
 end TorusDecomposition
 
-end GC.Topology
+end DifferentialGeometry.Topology

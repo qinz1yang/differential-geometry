@@ -2,22 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterExtDoubleCuspBSTD2
 import DifferentialGeometry.Geometry.Collapse.BoundaryEarlyWithChoiceBSTD2
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryProducerCertificateOfPort
 
-/-!
-# The DP certificate on the double cusps, modulo the circle port theorem (BAUG-C, G8c)
-
-Acceptance instance of D76-2: with the CHI record `χ` and the certificate
-`ValidDPThresholds_BAUGC Γ Sg eg χ` of `exists_validDPThresholds_of_circlePort_BAUGC`, stored with
-the choice `eg` (CHI graph errors `eg / 2`, the type `Fin 3 → ℝ` of the choice with
-`egOf e = e / 2`) in a stored-choice early choice `EW` of lane BSTD2, over the double-cusp standing
-sequence of lane BDRY-INST (members `T² × [0, 240]`, two boundary components), ONE combined
-register and ONE tail: for every tail member and every orientation there is a boundary supply at
-the register's parameters and the stored (BA) error `θ = EW.θ` on which ALL the producer premises
-hold at once (`ProducerPremises_BAUGC`: the closed CHI block with the halved tolerances, the
-register facts the stage tables read, `0 ≤ θ ≤ ϑ₀`), and which carries the augmented data `DP`
-at `(Γ, Σ, eg)` as soon as it is on the separated branch. The premises come from
-`BoundaryRegisterOverX_BSTD2.chi_block_BSTD2` / `register_block_BSTD2`, none is assumed.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -25,8 +9,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -45,9 +29,6 @@ attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
 attribute [local instance] BoundaryStandingSequence_BSTD1.conn
 
 open Classical in
-/-- **The DP certificate on the double cusps, modulo the circle port theorem**: joint
-satisfiability of the stored CHI record, the certificate, the extended register and the producer
-premises on a boundary supply of every tail member of the double-cusp sequence. -/
 theorem exists_boundaryDP_doubleCusp_of_circlePort_BAUGC
     (hport : ∀ {ν Γ sg eg : ℝ}, 0 < Γ → Γ < 1 → 0 < sg → sg < Γ / 200 →
       sg < Γ ^ 3 / (100 * tcpGraphConst) → 0 < eg → eg < 1 / 100 → eg < Γ * sg / 100 →
@@ -79,20 +60,15 @@ theorem exists_boundaryDP_doubleCusp_of_circlePort_BAUGC
           (rpre : (actualSlotsV2_BAUGD S).stageCloudEnlarged 0 → W.pieceInterior ⊤)
           (pre : (actualSlotsV2_BAUGD S).stageCloud 0 → W.pieceInterior ⊤)
           (ref : (actualSlotsV2_BAUGD S).stageCloud 0 → W.pieceInterior ⊤),
-        -- (M)
         (∀ a ∈ S.stageCentres_BIF 0, ContDiff ℝ 2 (Kint a ∘ Ψ a) ∧ ∀ u,
           ‖fderiv ℝ (Kint a ∘ Ψ a) u‖ ≤ tcpGraphConst ∧ ‖fderiv ℝ (fderiv ℝ (Kint a ∘ Ψ a)) u‖ ≤
             tcpGraphConst) ∧
-        -- (OWN)
         (∀ a ∈ S.stageCentres_BIF 0, (∀ z, ‖Pc a z‖ ≤ ‖z‖) ∧ (∀ u, Pc a ((Kint a ∘ Ψ a) u) = u) ∧
           ∀ x : W.pieceInterior ⊤, (dist x a < 200 * S.rho a ∧ ‖S.circleEta_BIF a x‖ ≤ 8) →
             Pc a ((S.rho a)⁻¹ • blockRestrict (S.stageTagsV2_BAUGD 0) (S.interiorMapOn_BAUGA x)) =
               S.circleEta_BIF a x) ∧
-        -- (Q)
-        -- (stage 0: Q₁ = H, automatic)
         (∀ a ∈ S.stageCentres_BIF 0, ∀ u,
           blockRestrict (S.stageTagsV2_BAUGD 0) ((Kint a ∘ Ψ a) u) = (Kint a ∘ Ψ a) u) ∧
-        -- (TG)
         (∀ a ∈ S.stageCentres_BIF 0, ∀ x : W.pieceInterior ⊤, (dist x a < 200 * S.rho a ∧
           ‖S.circleEta_BIF a x‖ ≤ 8) →
           ‖(S.rho a)⁻¹ • blockRestrict (S.stageTagsV2_BAUGD 0) (S.interiorMapOn_BAUGA x) -
@@ -103,14 +79,11 @@ theorem exists_boundaryDP_doubleCusp_of_circlePort_BAUGC
                 fderiv ℝ (Kint a ∘ Ψ a) (S.circleEta_BIF a x) (mvfderiv 𝓘(ℝ, E3) (S.circleEta_BIF
                   a) x w)‖ ≤
               eg * Real.sqrt ((S.rho a)⁻¹ ^ 2 * S.completion.metric.inner x w w)) ∧
-        -- (SEL)
-        -- (the clouds are images of W° sets)
         (∀ x, (actualSlotsV2_BAUGD S).stageProj 0 (S.boundaryOriginalMap (rpre x).val) = x.1) ∧
         (∀ x, ref x ∈ S.stageCentres_BIF 0 ∧ (dist (pre x) (ref x) < 200 * S.rho (ref x) ∧
           ‖S.circleEta_BIF (ref x) (pre x)‖ ≤ 7) ∧
           dist (pre x) (ref x) < stageDomain_BIF Δ 0 * S.rho (ref x) ∧
           (actualSlotsV2_BAUGD S).stageProj 0 (S.boundaryOriginalMap (pre x).val) = x.1) ∧
-        -- (LOC)
         (∀ x (hx : x ∈ (actualSlotsV2_BAUGD S).stageCloud 0),
           ∀ y ∈ (actualSlotsV2_BAUGD S).stageCloudEnlarged 0,
             ‖augIntProjCLM_BAUGC (y - x)‖ ≤ sg * S.rho (ref ⟨x, hx⟩) / Γ →
@@ -118,7 +91,6 @@ theorem exists_boundaryDP_doubleCusp_of_circlePort_BAUGC
               ‖S.circleEta_BIF (ref ⟨x, hx⟩) q‖ ≤ 8) ∧
               dist q (ref ⟨x, hx⟩) < stageDomain_BIF Δ 0 * S.rho (ref ⟨x, hx⟩) ∧
               (actualSlotsV2_BAUGD S).stageProj 0 (S.boundaryOriginalMap q.val) = y) ∧
-        -- (COV)
         (∀ x (hx : x ∈ (actualSlotsV2_BAUGD S).stageCloud 0), ∀ u : ℝ²,
           ‖u - S.circleEta_BIF (ref ⟨x, hx⟩) (pre ⟨x, hx⟩)‖ ≤ 2 * sg / Γ →
           ∃ q : W.pieceInterior ⊤, (dist q (ref ⟨x, hx⟩) < 200 * S.rho (ref ⟨x, hx⟩) ∧
@@ -127,25 +99,19 @@ theorem exists_boundaryDP_doubleCusp_of_circlePort_BAUGC
             S.circleEta_BIF (ref ⟨x, hx⟩) q = u ∧
             (actualSlotsV2_BAUGD S).stageProj 0 (S.boundaryOriginalMap q.val) ∈
               (actualSlotsV2_BAUGD S).stageCloudEnlarged 0) ∧
-        -- (PRE)
         (∀ x (hx : x ∈ (actualSlotsV2_BAUGD S).stageCloud 0), ∀ q : W.pieceInterior ⊤,
           (actualSlotsV2_BAUGD S).stageProj 0 (S.boundaryOriginalMap q.val) = x →
           (dist q (ref ⟨x, hx⟩) < 200 * S.rho (ref ⟨x, hx⟩) ∧ ‖S.circleEta_BIF (ref ⟨x, hx⟩) q‖ ≤
             8) ∧ dist q (ref ⟨x, hx⟩) < stageDomain_BIF Δ 0 * S.rho (ref ⟨x, hx⟩) ∧
             S.circleEta_BIF (ref ⟨x, hx⟩) q = S.circleEta_BIF (ref ⟨x, hx⟩) (pre ⟨x, hx⟩)) ∧
-        -- (PP-int)
         (∀ x (hx : x ∈ (actualSlotsV2_BAUGD S).stageCloud 0), ∀ q : W.pieceInterior ⊤,
           (actualSlotsV2_BAUGD S).stageProj 0 (S.boundaryOriginalMap q.val) = x →
           ∀ m : S.MarkerIdx_BAUGC, S.rho (S.markerCentre_BAUGC m) < S.rho q / 5 →
             ∀ v : ℝ², ((fderiv ℝ (Kint (ref ⟨x, hx⟩) ∘ Ψ (ref ⟨x, hx⟩))
               (S.circleEta_BIF (ref ⟨x, hx⟩) (pre ⟨x, hx⟩)) v) (S.markerTag_BAUGC m)).snd = 0) ∧
-        -- (SB-int)
         (∀ a ∈ S.stageCentres_BIF 0, ∀ m : S.MarkerIdx_BAUGC,
           S.rho (S.markerCentre_BAUGC m) ≤ smallBlockFactor_BAUGC 0 * S.rho a →
           ∀ u, (Kint a ∘ Ψ a) u (S.markerTag_BAUGC m) = 0) ∧
-        -- (FM*-int)
-        -- (ActualStagePlaneFullMarker.lean)
-        -- (edge: t_B = edgeB.smoothing/ρ)
         (∀ εc σ' : ℝ, 0 < εc → 0 ≤ σ' → σ' ≤ εc / 10000 → ∀ (x₀ : W.pieceInterior ⊤)
           (m : S.MarkerIdx_BAUGC), S.markerStage_BAUGC m = 0 → ∀ p ∈ S.markerCore7_BAUGC m,
           ∀ y (hy : y ∈ (actualSlotsV2_BAUGD S).stageCloud 0),
@@ -159,7 +125,6 @@ theorem exists_boundaryDP_doubleCusp_of_circlePort_BAUGC
             S.markerCLM_BAUGC m y = S.rho (S.markerCentre_BAUGC m) ∧
             ∀ v : ℝ², ((fderiv ℝ (Kint (ref ⟨y, hy⟩) ∘ Ψ (ref ⟨y, hy⟩))
               (S.circleEta_BIF (ref ⟨y, hy⟩) (pre ⟨y, hy⟩)) v) (S.markerTag_BAUGC m)).snd = 0) ∧
-        -- (ZB*-int)
         (∀ εc σ' : ℝ, 0 < εc → σ' ≤ εc / 10000 → ∀ (x₀ : W.pieceInterior ⊤)
           (k : S.ZeroIdx_BAUGC) (p : W.pieceInterior ⊤),
           (actualSlotsV2_BAUGD S).stageProj 0 (S.boundaryOriginalMap p.val) ∈
@@ -176,7 +141,6 @@ theorem exists_boundaryDP_doubleCusp_of_circlePort_BAUGC
             S.zeroBlockCLM_BAUGC k y = 0 ∧
             ∀ v : ℝ², (fderiv ℝ (Kint (ref ⟨y, hy⟩) ∘ Ψ (ref ⟨y, hy⟩))
               (S.circleEta_BIF (ref ⟨y, hy⟩) (pre ⟨y, hy⟩)) v) (S.zeroTag_BAUGC k) = 0) ∧
-        -- (SCL)
         (∀ a ∈ S.stageCentres_BIF 0, ∀ u v : ℝ²,
           ((fderiv ℝ (Kint a ∘ Ψ a) u v) S.scaleTag_BAUGA).snd = 0))
     (K : ℕ) (hK : 10 ≤ K) {ν : ℝ} {Γ Sg eg : Fin 3 → ℝ} (hΓ : ∀ j, 0 < Γ j) (hΓ1 : ∀ j, Γ j < 1)

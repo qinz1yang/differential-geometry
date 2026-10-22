@@ -19,7 +19,6 @@ open scoped Bundle Manifold ContDiff RealInnerProductSpace
 
 namespace DifferentialGeometry.Analysis.Parabolic
 
-
 section
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -84,7 +83,6 @@ private theorem hom_exterior_pulled_leviCivita_initial_map_eq_zero
   rw [hd]
   exact homBundleCovariantDerivativeGen_exteriorPower_map U hU c k
 
-
 end
 
 section
@@ -140,9 +138,7 @@ private theorem pulledMetricCurvatureSlice_contMDiff
   let Rsection := Bundle.ExteriorPower.traceNormalizedCurvatureSelfAdjointSection F V T hT hTsmooth
   exact Rsection.contMDiff
 
-
 end
-
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -209,7 +205,6 @@ private def metricCurvatureHeat
     (rawBundleConnLap (F := Fin P.rank → ℝ) (V := fun y => P.fiber y) (g t)
       ((c.exteriorPower 2).selfAdjoint (F := ⋀[ℝ]^2 F)
         (V := fun y => ⋀[ℝ]^2 (V y)) (hc.exteriorPower 2)) (R t) x + Q) J t
-
 
 private theorem metric_curvature_heat_gauge_iff
     (g : ℝ → SmoothRiemannianMetric I M)

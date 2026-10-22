@@ -9,7 +9,7 @@ open Set Filter
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.ProductCurve
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.ProductCurve
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -183,4 +183,4 @@ theorem exists_isSolutionOn_Icc_isRampOn_of_isRampOn_Ico
   exact ⟨closed, hclosed,
     closed.isRampOn_Icc_of_isRampOn_Ico B lambda hlambda haT hTb hclosed hr, hagree⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.ProductCurve
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.ProductCurve

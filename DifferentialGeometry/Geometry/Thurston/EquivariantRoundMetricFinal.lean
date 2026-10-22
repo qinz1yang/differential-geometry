@@ -6,41 +6,16 @@ import DifferentialGeometry.Geometry.Metric.Family.Continuity
 import DifferentialGeometry.Geometry.Metric.Family.JointSmoothness
 import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PullbackCross
 
-/-!
-# The isometry-invariant round metric, conditional on a5
-
-Chapter 7, surface lemma U1 (`exists_isometryInvariant_roundMetric`,
-`TH/NonnegativeClassificationProof.lean`), route (a), final wiring (lane U1E2) of the design note
-D17 (`docs/geometrization/handoffs/20261004-design-u1-ricci-flow-core.md`, §2 and §3, with the
-errata after review 17).
-
-* `exists_isometryInvariant_roundMetric_of_a5`: the conclusion of U1, for every compact connected
-  surface `N` modeled on `MorseModel 2` and every metric `h` of positive scalar curvature, under
-  one hypothesis `ha5`: the conclusion of a5 (fixed-background bounds of all orders and a
-  positive lower bound for `g(t) / (2 (Tm - t))` against `g(0)`, and the decay
-  `|2 (Tm - t) R - 2| ≤ C (Tm - t)^δ`, both on a terminal interval) for every maximal Ricci flow on
-  `N` in the Euclidean model `surfaceModel` with positive initial scalar curvature.
-
-The proof moves `h` to `surfaceModel` (`toSurfaceModel`), takes the maximal flow of
-`exists_maximal_surfaceFlow` (a2), its rescaled round limit `surfaceFlow_limit_round_of_a5`
-(a6, a7), and moves the flow and the limit back: joint smoothness through
-`metricCLMSection_jointContMDiffOn_of_chartGram_on` and
-`chartGramMatrix_joint_contMDiffOn_of_pullback`, the Ricci flow equation through
-`ricciTensor_cross`, the curvature identity through `metricRm04Standard_pullbackCross`. The assembly
-`exists_isometryInvariant_roundMetric_of_rescaled_limit` finishes. Simple connectivity of `N` is
-not used.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.RicciFlow DifferentialGeometry.CheegerGromovCompactness
 open Filter Topology Set
 open scoped Manifold ContDiff
 
-namespace GC.Geometry
+namespace DifferentialGeometry.Geometry
 
 local notation "MM2" => DifferentialGeometry.Topology.Morse.MorseModel 2
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
@@ -129,4 +104,4 @@ theorem exists_isometryInvariant_roundMetric_of_a5
   exact exists_isometryInvariant_roundMetric_of_rescaled_limit h P.time_pos g hg0 hjoint hpde
     τ hτ0 hτT _ hlim hconv hround
 
-end GC.Geometry
+end DifferentialGeometry.Geometry

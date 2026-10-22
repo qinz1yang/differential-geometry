@@ -1,16 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.JointZeroPacketWithCarrier
 
-/-!
-# T0′ with its carrier and, on a compact model, the model metric on the smooth model
-
-`lfr49_finite_model_ball_type_all_scales_withCarrier` exports, in its compact branch, only
-`CompactSpace Ns`. LFR53 (`isCompactNonnegativeType_of_finite_metric`, used by LFR54's compact clause)
-needs the compact model as a closed manifold WITH its `C^{K-1}` metric of `sec ≥ 0`. In the compact
-branch the smooth model is the limit `N` itself (`Ns := N`, `Homeomorph.refl`), so the limit metric `G`
-is a metric on `Ns`. `lfr49_finite_model_ball_type_all_scales_withCarrierMetric` is the same theorem with
-that metric added to the compact branch (proof: the same, the compact branch exports `G`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -30,7 +19,7 @@ open DifferentialGeometry.Manifold
 open DifferentialGeometry.Analysis.Calculus
 open DifferentialGeometry.Geometry.FiniteSoul
 open DifferentialGeometry.Topology (TransportedCarrier)
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
@@ -39,14 +28,6 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "I3" => 𝓘(ℝ, EuclideanSpace ℝ (Fin 3))
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 
-/-- **T0′ with its carrier and the compact metric.** `lfr49_finite_model_ball_type_all_scales_withCarrier`
-with, in the compact branch, also the `C^{K-1}` limit metric of `sec ≥ 0` on the smooth model `Ns`
-ITSELF (there `Ns` is the limit `N` with its own atlas): either `Ns` is compact, eventually the
-sources lie in `B(p, R₀)` and `Ns` carries that metric, or a core coordinate `u` of `Ns` carries, for every `R ≥ R₀` on one tail, the actual
-sublevels of every admissible radial function of `(X, R⁻¹ d)` onto cores `{u ≤ T}`, and `u` is the
-fibre radius of a smooth Riemannian soul bundle `D : TotalSpace F V ≃ Ns` with base `Fin 0 → ℝ`
-(rank 3), `AddCircle 1` (rank 2), or a compact connected surface on `𝓡 2` (rank 1) carrying a
-metric with `sec ≥ 0`. -/
 theorem lfr49_finite_model_ball_type_all_scales_withCarrierMetric
     (K : ℕ) (hK : 10 ≤ K) {r v : ℝ} (hr : 0 < r) (hv : 0 < v) (A : ℝ → ℝ)
     {X : ℕ → Type} [mX : ∀ i, MetricSpace (X i)] [∀ i, ChartedSpace E3 (X i)]
@@ -185,15 +166,12 @@ theorem lfr49_finite_model_ball_type_all_scales_withCarrierMetric
     have hGnorm8 : ∀ (z : N) (w : TangentSpace I3 z),
         ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (G8.inner z w w)) := hGnorm
     have hsec8 : ∀ (x : N) (v w : TangentSpace I3 x), 0 ≤ G8.sectionalCurvature x v w := hsecG
-    -- LFR48 on the limit
     obtain ⟨jN, hjNpt, -, -, hjNexh, hjNconv, hjNdist, -⟩ :=
       exists_smooth_comparison_maps_of_finite_limit (X := fun i => X (φ i)) (by omega)
         (fun i => g (φ i)) (fun i => hmetric (φ i)) (fun i => p (φ i)) G q j hpt hexh hconv
         hdist
-    -- LFR45: the soul and its tube
     obtain ⟨S, hSne, hSc, hSconn, -, hslice, -, hd3, htg, hout, ε₀, hε₀, ψ, hψs, hψ, hψexp, -,
         hdS, -, -⟩ := exists_finite_soul_strict_outward_tube_data G8 hr8 hGnorm8 hsec8
-    -- the common finishing step over a soul base
     have finish : ∀ {d : ℕ} (_ : IsEmbeddedSliceOfOrder I3 ((((m + 8 : ℕ) : ℕ∞)) : ℕ∞ω) d S)
         (_ : d ≤ 3)
         {EB : Type} [NormedAddCommGroup EB] [NormedSpace ℝ EB] [FiniteDimensional ℝ EB]
@@ -238,11 +216,9 @@ theorem lfr49_finite_model_ball_type_all_scales_withCarrierMetric
               (by rw [finrank_euclideanSpace_fin]; exact hd3') hEB b hb hbS hbinv
         have hdimP' : Module.finrank ℝ EB + Module.finrank ℝ F = 3 := by
           rw [hdimP, finrank_euclideanSpace_fin]
-        -- LFR46 (tube form) + LFR47 flow + T5
         obtain ⟨X0, ℓ, A₂, eN, hℓ, -, hXB, hmargin, -, W, hW, hWX, -, hdu, -, -, -, -⟩ :=
           lfr49_noncompact_carrier_data G8 hr8 hGnorm8 hsec8 hSc hSne hout hε₀ ψ hψs hψ hψexp
             hdS b hbinj hbS hbinv ι hι hιb hιlin hιnorm hιν hιonto q
-        -- (a)
         obtain ⟨N', mN', cN', hMN', rbN', hRM', r', hr', G', κ, D', W', jt, hpN', hG'norm, hκ, hκG,
             -, hW', hW'X, hdu', hjtpt, hjtexh, hjtconv, hjtdist, hjtcov⟩ :=
           lfr49A_carrier_package (X := fun i => X (φ i))
@@ -251,7 +227,6 @@ theorem lfr49_finite_model_ball_type_all_scales_withCarrierMetric
             (fun i => hmetric (φ i)) q jN hjNexh
             (fun x L hL hLt => (hjNconv x L hL hLt).mono_order (by omega)) hjNdist hdimP' eN W hW
             hdu
-        -- (b): the margin of `W'` for the finite minimizing directions of `G'`
         have hW'dir : ∀ y : N', A₂ ≤ dist (κ.symm q) y →
             ∀ w ∈ G'.finiteMinimizingDirectionsTo {κ.symm q} y,
               G'.inner y (W' y) w ≤ -(1 / 4) := by
@@ -268,7 +243,6 @@ theorem lfr49_finite_model_ball_type_all_scales_withCarrierMetric
           intro y
           rw [hκG, hW'X, hWX]
           exact hXB (κ y)
-        -- (d): cone and pointed convergence of `N'`
         have hcone' := hcone_of_isometryEquiv κ hcone
         have hjtp : ∀ i, jt i (κ.symm q) = p (φ i) := fun i => (hjtpt i).2.trans (hjNpt i).2
         have hGH' : PointedGHConverges (fun i => jt i (κ.symm q)) (κ.symm q) := by
@@ -281,7 +255,6 @@ theorem lfr49_finite_model_ball_type_all_scales_withCarrierMetric
           intro i y hy
           rw [hjtp i] at hy
           exact hsecM i y hy
-        -- T4 + T5 on `N'`: open balls
         obtain ⟨R₃, hR₃, hball⟩ := exists_scale_eventually_open_ball_bundle_type_finite
           (M := fun i => X (φ i))
           (rbM := fun i => ⟨(g (φ i)).toRiemannianMetric⟩)
@@ -290,7 +263,6 @@ theorem lfr49_finite_model_ball_type_all_scales_withCarrierMetric
           (finrank_euclideanSpace_fin) (le_trans (by norm_num) hr') G' hG'norm (κ.symm q) Hc
           hcone' (fun i => g (φ i)) (fun i => isMetricNorm_of_riemannianBundle (g (φ i))) jt
           hjtexh hjtconv hjtdist hjtcov hGH' Hb hHb hsecM' D' W' hW' hℓ.le hW'B hW'dir hdu'
-        -- T4 + T5 closed on `N'`: the actual sublevels
         obtain ⟨R₄, hR₄, hclosed⟩ := exists_scale_eventually_sublevel_onto_disc_core
           (M := fun i => X (φ i))
           (rbM := fun i => ⟨(g (φ i)).toRiemannianMetric⟩)
@@ -318,11 +290,10 @@ theorem lfr49_finite_model_ball_type_all_scales_withCarrierMetric
           rw [← hjtp i] at h1 h2 h4
           obtain ⟨T, hT, Ψ, hΨs, hΨi, -⟩ := hi ηs eη heη ⟨h1, h2, Wi, h3, h4, h5⟩ ρ hρ
           exact ⟨T, hT, Ψ, hΨs, hΨi⟩
-    -- the case split on the soul dimension
     set d := maxSliceDimOfOrder I3 ((((m + 8 : ℕ) : ℕ∞)) : ℕ∞ω) S with hddef
     have hd : d < 3 := by rw [finrank_euclideanSpace_fin] at hd3; exact hd3
     rcases (by omega : d = 0 ∨ d = 1 ∨ d = 2) with h0 | h1 | h2
-    · -- point soul
+    ·
       rw [h0] at hslice
       obtain ⟨x, hx⟩ := hSne
       have hSx : S = {x} := eq_singleton_of_isEmbeddedSliceOfOrder_zero hslice
@@ -337,7 +308,7 @@ theorem lfr49_finite_model_ball_type_all_scales_withCarrierMetric
         j4, j5, j6, j7, D', ?_, fun _ => rfl⟩⟩⟩
       rw [Module.finrank_fin_fun] at hdimFD
       omega
-    · -- closed geodesic soul
+    ·
       rw [h1] at hslice
       obtain ⟨p0, ℓ0, hℓ0, hunit, hper, hinj, hSrange⟩ :=
         exists_closedGeodesic_of_slice_dim_one G8 hr2 hGnorm8 hSc hSconn hslice htg
@@ -352,7 +323,7 @@ theorem lfr49_finite_model_ball_type_all_scales_withCarrierMetric
         j2, j3, j4, j5, j6, j7, D', ?_, fun _ => rfl⟩)⟩⟩
       rw [Module.finrank_self] at hdimFD
       omega
-    · -- surface soul
+    ·
       rw [h2] at hslice
       obtain ⟨Shat, hShat, hrest⟩ := soulBase_surface_carrier G8 hr2 hGnorm8
         (finrank_euclideanSpace_fin) hSc ⟨hSne.some, hSne.some_mem⟩ hslice
@@ -361,10 +332,8 @@ theorem lfr49_finite_model_ball_type_all_scales_withCarrierMetric
       have instC_LPA02 : CompactSpace Shat := hcS
       have instT_LPA02 : T2Space Shat := htS
       have instM_LPA02 : IsManifold 𝓘(ℝ, Fin 2 → ℝ) ∞ Shat := hmS
-      -- (b): the base model `𝓡 2`
       obtain ⟨csNew_LPA02, instMNew_LPA02, hb', hR'⟩ :=
         exists_euclidean_plane_base_of_fin_two (IM := I3) b hb R S hR
-      -- the base is connected: it is the image of the connected soul under `R`
       have instConn_LPA02 : ConnectedSpace Shat := by
         have himg : R '' S = univ := by
           apply eq_univ_of_forall
@@ -374,7 +343,6 @@ theorem lfr49_finite_model_ball_type_all_scales_withCarrierMetric
         have hcon := hSconn.image R hRc
         rw [himg] at hcon
         exact connectedSpace_iff_univ.mpr hcon
-      -- EXIT-51: the induced metric on the base has `sec ≥ 0`
       obtain ⟨gS, -, hgS⟩ := exists_inducedMetric_sectional_eq (B := Shat) G8
         (show (4 : ℕ∞) ≤ ((m + 8 : ℕ) : ℕ∞) by exact_mod_cast (show 4 ≤ m + 8 by omega))
         hGnorm8 hslice htg b hb' hbS ⟨R, hRb, hR'⟩

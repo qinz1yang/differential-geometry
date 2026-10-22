@@ -1,25 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRegionalSlim
 import DifferentialGeometry.Geometry.Collapse.StrongEdgeRiemannian
 
-/-!
-# LC88 / BCP04, packet P4b: the regional strong-edge family (BDRY-4)
-
-Review 45 §3.4 (P4: finite selections on the compact candidate envelope, ONE smoothing): the edge
-half of the shared regionalised kernel. The closed producer builds the strong-edge family from
-LFR44 (density at the model-carrying nonslim rank-one points, the strong-edge selection), FC08's
-multiplicity, and ONE smoothing of the distance to the closed weak-edge set with LC84's edge chart
-and the recorded coarse-border composite at every centre
-(`exists_edgeCharts_of_strong_edge_family_Q`, already on a complete σ-compact carrier). Here:
-
-* `exists_regional_edgeFamily_BDRY4`: on a complete, proper, σ-compact, connected carrier with a
-  smooth `Λ`-Lipschitz scale, regions `U₂ ⊆ U₁ ⊆ Kc` (`Kc` compact) with the margin
-  "`p ∈ U₂`, `d(a, p) < Δρ(a)` ⇒ `a ∈ U₁`", the collapsed model at every point of `U₂` and the three
-  sectional buffers at every point of `U₁`: an `EdgeFamilyOn … U₁ U₂` (strong-edge candidates in
-  `U₁`, LFR44 witnesses of the nonslim points of `U₂` in `U₁` by the margin) with the coarse-border
-  composite at every centre. The smoothing is GLOBAL (one function on the whole carrier).
-The consumer is the assembly `exists_regional_chartFamilyEA_BDRY4` (BoundaryRegionalFamily).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -30,7 +11,7 @@ open DifferentialGeometry.Topology.Ehresmann
 open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
-open GC.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
+open DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
 open DifferentialGeometry.Geometry.Curvature
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -42,10 +23,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-- **The regional strong-edge family with the coarse-border composite.** See the module
-docstring. Parameter order: the edge-chart constants (`βc, γc → σ₀, Δ₀`; `Δ → τ₀, κ₀, bc₀`;
-`σc, ε, μ, τ, s, b', s' → b₁`), LFR44's `a₀` (from `Δ, β₂, s`), `Λ`, the strong quality `b`, LFR44's
-`b₀`; then the carrier. -/
 theorem exists_regional_edgeFamily_BDRY4 {βc γc : ℝ} (hβc : 0 < βc) (hβγ : βc < γc / 1000)
     (hγc : 0 < γc) (hγc1 : γc < 1 / 100) :
     ∃ σ₀ : ℝ, 0 < σ₀ ∧ ∃ Δ₀ : ℝ, 0 < Δ₀ ∧
@@ -132,7 +109,6 @@ theorem exists_regional_edgeFamily_BDRY4 {βc γc : ℝ} (hβc : 0 < βc) (hβγ
   obtain ⟨b₀, hb₀, hdens⟩ := hdens b hb hb100
   refine ⟨b₀, hb₀, fun X mX _ _ _ _ _ _ g hmetric ρ hρpos hρsm hρlip β hβ2 hβ1 σ hσa₀ U₁ U₂ Kc hKc
     hU₁ hU₂ hmargin hmodel hsecκ hsecb hsecM => ?_⟩
-  -- the Riemannian instances of the aligned metric
   let instRB : RiemannianBundle (fun x : X => TangentSpace 𝓘(ℝ, E3) x) := ⟨g.toRiemannianMetric⟩
   have instCRB : IsContinuousRiemannianBundle E3 (fun x : X => TangentSpace 𝓘(ℝ, E3) x) :=
     isContinuousRiemannianBundle_of_smoothRiemannianMetric g
@@ -147,7 +123,6 @@ theorem exists_regional_edgeFamily_BDRY4 {βc γc : ℝ} (hβc : 0 < βc) (hβγ
   have hsmall : ((Real.toNNReal Λ : NNReal) : ℝ) * Δ ≤ 1 / 100 := by
     rw [hΛc]
     nlinarith only [hΛΔ]
-  -- LFR44's strong-edge selection: candidates the strong edges of `U₁`
   let Es : Set X := {a | a ∈ U₁ ∧
     @isEdgePoint.{0, 0} X (mX.rescale (ρ a)⁻¹ (inv_pos.mpr (hρpos a))) a Δ b s}
   let N : Set X := {p | p ∈ U₂ ∧ p ∈ scaledSplittingStratum.{0, 0} ρ hρpos β 1 ∧
@@ -174,11 +149,9 @@ theorem exists_regional_edgeFamily_BDRY4 {βc γc : ℝ} (hβc : 0 < βc) (hβγ
   have hJeS : ∀ j ∈ Je,
       @isEdgePoint.{0, 0} X (mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρpos j))) j Δ b s :=
     fun j hj => (hJeE hj).2
-  -- the multiplicity
   have hbudgetM : ((Real.toNNReal Λ : NNReal) : ℝ) * (2000000 * Δ) ≤ 1 / 4 := by
     rw [hΛc]
     nlinarith only [hΛΔ]
-  -- ONE smoothing with the edge charts and the coarse-border composite
   have hsmooth :=
     if hJne : Je.Nonempty then
       hE E3 E3 𝓘(ℝ, E3) X g hEnorm ρ hρpos hJefin.toFinset

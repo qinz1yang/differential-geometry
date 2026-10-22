@@ -19,40 +19,33 @@ open scoped NNReal
 
 namespace DifferentialGeometry.Topology.Planar.SlitRegluing
 
-/-- The closed square on which the finite slit construction acts. -/
 def square : Set ℂ := {z | |z.re| ≤ 1 ∧ |z.im| ≤ 1}
 
-/-- The three open source triangles in the positive quadrant. -/
 def baseCell : Fin 3 → Set ℂ
   | 0 => {z | 0 < z.im ∧ z.im < z.re ∧ z.re < 1}
   | 1 => {z | 0 < z.re ∧ z.re < z.im ∧ 2 * z.im < 1 + z.re}
   | 2 => {z | 0 < z.re ∧ 1 + z.re < 2 * z.im ∧ z.im < 1}
 
-/-- The corresponding closed source triangles. -/
 def baseClosedCell : Fin 3 → Set ℂ
   | 0 => {z | 0 ≤ z.im ∧ z.im ≤ z.re ∧ z.re ≤ 1}
   | 1 => {z | 0 ≤ z.re ∧ z.re ≤ z.im ∧ 2 * z.im ≤ 1 + z.re}
   | 2 => {z | 0 ≤ z.re ∧ 1 + z.re ≤ 2 * z.im ∧ z.im ≤ 1}
 
-/-- The three affine formulas before reflection in the coordinate axes. -/
 def baseBranch : Fin 3 → ℂ → ℂ
   | 0, z => ⟨(1 + z.re) / 2, z.im⟩
   | 1, z => ⟨1 / 2 + 3 * z.re / 2 - z.im, z.re⟩
   | 2, z => ⟨z.re, 2 * z.im - 1⟩
 
-/-- The global affine inverses of the three branch formulas. -/
 def baseBranchInv : Fin 3 → ℂ → ℂ
   | 0, z => ⟨2 * z.re - 1, z.im⟩
   | 1, z => ⟨z.im, 1 / 2 + 3 * z.im / 2 - z.re⟩
   | 2, z => ⟨z.re, (1 + z.im) / 2⟩
 
-/-- The open target triangles of the three affine branches. -/
 def baseTargetCell : Fin 3 → Set ℂ
   | 0 => {z | 0 < z.im ∧ z.im < 2 * z.re - 1 ∧ z.re < 1}
   | 1 => {z | 0 < z.im ∧ z.im < z.re ∧ 2 * z.re < 1 + z.im}
   | 2 => {z | 0 < z.re ∧ z.re < z.im ∧ z.im < 1}
 
-/-- The closed target triangles of the three affine branches. -/
 def baseClosedTargetCell : Fin 3 → Set ℂ
   | 0 => {z | 0 ≤ z.im ∧ z.im ≤ 2 * z.re - 1 ∧ z.re ≤ 1}
   | 1 => {z | 0 ≤ z.im ∧ z.im ≤ z.re ∧ 2 * z.re ≤ 1 + z.im}
@@ -176,7 +169,6 @@ private def coordinateAffine (a b c d u v : ℝ) : ℂ →ᵃ[ℝ] ℂ where
   map_vadd' z w := by
     apply Complex.ext <;> simp [coordinateLinear] <;> ring
 
-/-- The bundled affine maps underlying the base formulas. -/
 def baseAffine : Fin 3 → ℂ →ᵃ[ℝ] ℂ
   | 0 => coordinateAffine (1 / 2) 0 0 1 (1 / 2) 0
   | 1 => coordinateAffine (3 / 2) (-1) 1 0 (1 / 2) 0
@@ -199,7 +191,6 @@ theorem baseAffine_det (i : Fin 3) :
     LinearMap.det (baseAffine i).linear = ![(1 / 2 : ℝ), 1, 2] i := by
   fin_cases i <;> norm_num [baseAffine, coordinateAffine, coordinateLinear_det]
 
-/-- Simultaneous input and output reflections produce all twelve branches. -/
 def reflect (s : Bool × Bool) (z : ℂ) : ℂ :=
   ⟨if s.1 then -z.re else z.re, if s.2 then -z.im else z.im⟩
 
@@ -215,29 +206,22 @@ private theorem reflectAffine_apply (s : Bool × Bool) (z : ℂ) :
   rcases s with ⟨sx, sy⟩
   cases sx <;> cases sy <;> apply Complex.ext <;> simp [reflectAffine, coordinateAffine, reflect]
 
-/-- The twelve open triangles of the slit construction. -/
 def sourceCell (s : Bool × Bool) (i : Fin 3) : Set ℂ := reflect s ⁻¹' baseCell i
 
-/-- The twelve closed triangles used for composed-map pasting. -/
 def sourceClosedCell (s : Bool × Bool) (i : Fin 3) : Set ℂ :=
   reflect s ⁻¹' baseClosedCell i
 
-/-- The twelve open image triangles. -/
 def targetCell (s : Bool × Bool) (i : Fin 3) : Set ℂ := reflect s ⁻¹' baseTargetCell i
 
-/-- The twelve closed image triangles. -/
 def targetClosedCell (s : Bool × Bool) (i : Fin 3) : Set ℂ :=
   reflect s ⁻¹' baseClosedTargetCell i
 
-/-- Each branch is defined on the whole plane, independently of its cell. -/
 def branch (s : Bool × Bool) (i : Fin 3) (z : ℂ) : ℂ :=
   reflect s (baseBranch i (reflect s z))
 
-/-- The explicit global inverse of each affine branch. -/
 def branchInv (s : Bool × Bool) (i : Fin 3) (z : ℂ) : ℂ :=
   reflect s (baseBranchInv i (reflect s z))
 
-/-- The real affine structure of each of the twelve formulas. -/
 def branchAffine (s : Bool × Bool) (i : Fin 3) : ℂ →ᵃ[ℝ] ℂ :=
   (reflectAffine s).comp ((baseAffine i).comp (reflectAffine s))
 
@@ -326,7 +310,6 @@ theorem baseBranch_eq_of_mem_closedCells (i j : Fin 3) {z : ℂ}
   all_goals rcases hi with ⟨h₁, h₂, h₃⟩; rcases hj with ⟨h₄, h₅, h₆⟩
   all_goals apply Complex.ext <;> dsimp [baseBranch] <;> linarith
 
-/-- The positive-quadrant representative, with either sign allowed on an axis. -/
 def quadrant (z : ℂ) : Bool × Bool :=
   (if z.re < 0 then true else false, if z.im < 0 then true else false)
 
@@ -348,7 +331,6 @@ private theorem reflect_eq_abs (s : Bool × Bool) {z : ℂ}
     | exact (abs_of_nonneg (by linarith [hz.1, hz.2])).symm
     | exact (abs_of_nonpos (by linarith [hz.1, hz.2])).symm
 
-/-- A deterministic choice on shared base edges. -/
 def baseIndex (z : ℂ) : Fin 3 :=
   if z.im ≤ z.re then 0 else if 2 * z.im ≤ 1 + z.re then 1 else 2
 
@@ -361,8 +343,6 @@ theorem mem_baseClosedCell_baseIndex {z : ℂ}
   · exact ⟨hx, le_of_not_ge h₀, h₁⟩
   · exact ⟨hx, le_of_not_ge h₁, hy'⟩
 
-/-- The single-valued slit map. It is the identity outside the square.
-Continuity is asserted only after composition with a map identifying the slit traces. -/
 def slitMap (z : ℂ) : ℂ := by
   classical
   exact if z ∈ square then branch (quadrant z) (baseIndex (reflect (quadrant z) z)) z else z
@@ -445,7 +425,6 @@ private theorem comp_reflect_eq {M : Type*} (f : ℂ → M)
       rcases t with ⟨tx, ty⟩
       cases sx <;> cases tx <;> simp [reflect, hv, hp]
 
-/-- On closed-cell overlaps, only the composed map has matching values. -/
 theorem comp_branch_eq_of_mem_closedCells {M : Type*} (f : ℂ → M)
     (hpair : ∀ r ∈ Icc (0 : ℝ) (1 / 2), f (r : ℂ) = f (-r : ℂ))
     (s t : Bool × Bool) (i j : Fin 3) {z : ℂ}
@@ -517,7 +496,6 @@ theorem exists_mem_targetClosedCell {z : ℂ} (hz : z ∈ square) :
     (by rw [reflect_quadrant]; exact hz.2)
   exact ⟨quadrant z, i, hi⟩
 
-/-- The slit can omit one trace as a point-set map, but the composed image is exact. -/
 theorem comp_slitMap_image_square {M : Type*} (f : ℂ → M)
     (hpair : ∀ r ∈ Icc (0 : ℝ) (1 / 2), f (r : ℂ) = f (-r : ℂ)) :
     (f ∘ slitMap) '' square = f '' square := by
@@ -585,7 +563,6 @@ theorem baseIndex_eq_of_mem_cell (i : Fin 3) {z : ℂ} (hz : z ∈ baseCell i) :
     simp only [baseIndex, ite_eq_right (not_le_of_gt hxy), ite_eq_right (not_le_of_gt h₂)]
     rfl
 
-/-- The raw map agrees with its affine formula on each open cell. -/
 theorem slitMap_eqOn_cell (s : Bool × Bool) (i : Fin 3) :
     EqOn slitMap (branch s i) (sourceCell s i) := by
   intro z hz
@@ -668,14 +645,12 @@ theorem targetCell_isOpen (s : Bool × Bool) (i : Fin 3) : IsOpen (targetCell s 
   obtain ⟨K, hK⟩ := branchInv_lipschitz s i
   exact (sourceCell_isOpen s i).preimage hK.continuous
 
-/-- The finitely many affine lines containing all source-cell edges. -/
 def sourceEdgeLines : Set ℂ :=
   {z | ∃ s : Bool × Bool, (reflect s z).re = 0 ∨ (reflect s z).im = 0 ∨
     (reflect s z).re = 1 ∨ (reflect s z).im = 1 ∨
     (reflect s z).re = (reflect s z).im ∨
     2 * (reflect s z).im = 1 + (reflect s z).re}
 
-/-- The finitely many affine lines containing all image-cell edges. -/
 def targetEdgeLines : Set ℂ :=
   {z | ∃ s : Bool × Bool, (reflect s z).re = 0 ∨ (reflect s z).im = 0 ∨
     (reflect s z).re = 1 ∨ (reflect s z).im = 1 ∨
@@ -741,7 +716,6 @@ theorem convex_square : Convex ℝ square := by
   exact ((convex_Icc (-1 : ℝ) 1).linear_preimage Complex.reLm).inter
     ((convex_Icc (-1 : ℝ) 1).linear_preimage Complex.imLm)
 
-/-- Local metric bounds on the original square suffice for the composed surgery. -/
 theorem lipschitzOnWith_comp_slitMap {M : Type*} [PseudoEMetricSpace M]
     {f : ℂ → M} {K : ℝ≥0} (hf : LipschitzOnWith K f square)
     (hpair : ∀ r ∈ Icc (0 : ℝ) (1 / 2), f (r : ℂ) = f (-r : ℂ)) :
@@ -778,7 +752,6 @@ theorem continuousOn_comp_slitMap {M : Type*} [TopologicalSpace M]
     hf.comp hK.continuous.continuousOn (fun z hz => branch_mem_square p.1 p.2 hz)
   exact hc.congr (comp_slitMap_eqOn_closedCell f hpair p.1 p.2)
 
-/-- The positive and negative traces of the chosen model seam point. -/
 theorem branch_seam_values :
     branch (false, false) 1 (Complex.I / 4) = (1 / 4 : ℂ) ∧
     branch (true, false) 1 (Complex.I / 4) = (-1 / 4 : ℂ) := by
@@ -904,13 +877,10 @@ theorem targetCell_ae_cover :
     obtain ⟨w, hw, rfl⟩ := hi
     exact branch_mem_square s i (sourceCell_subset_closedCell s i hw)
 
-/-- The square transported by the literal dilation used in a small source patch. -/
 def scaledSquare (r : ℝ) : Set ℂ := {z | z / (r : ℂ) ∈ square}
 
-/-- The actual scaled slit formula, with no change of the original target map. -/
 def scaledSlitMap (r : ℝ) (z : ℂ) : ℂ := (r : ℂ) * slitMap (z / (r : ℂ))
 
-/-- The corresponding globally defined scaled affine branch. -/
 def scaledBranch (r : ℝ) (s : Bool × Bool) (i : Fin 3) (z : ℂ) : ℂ :=
   (r : ℂ) * branch s i (z / (r : ℂ))
 

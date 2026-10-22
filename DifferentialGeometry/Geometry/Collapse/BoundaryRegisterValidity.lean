@@ -1,40 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterValidity
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollapsePacket
 
-/-!
-# The boundary threshold validity (lane FC39-VAL; external review 49, B.1, T49-4)
-
-Design `build-logs/resume/design-FC39-VAL.md` §3, §5. Replaces the `opaque` placeholder
-`BoundaryThresholdValidity` of the FC39-P0 targets (`evidence/fc39-p0/Targets.lean.txt:50–51`). The
-boundary register (`BoundaryRegister.lean:70–166`) is independent of the member: ONE register for
-every later `(W, g, B)` (wrappers (4), (6), (7)). Its interior is the closed register on the
-augmented constants (`BoundaryRegister.toClosedRegister`), so the closed parameter adapter
-(`StaticRegisterFamilyAdapter`) is reused; the boundary export tolerance is
-`εB := min (1/1000) (β₁²/1000)`.
-
-* `BoundaryPacketRest … P …` / `BoundaryPacketsOut W g K A δn B εB …`: the per-member conclusion
-  (after / with the export packet `P`) of LC88's T3 `lc88_boundary_collapse_packet_BDRY1`
-  (`LocalExport/BoundaryCollapsePacket.lean:167–219`, verbatim; the export packet with `P.cusp = B`,
-  the original scale, ONE completion `ĝ`, the packets `LocalPacketsOn` on `(W°, d_ĝ)`, the transport
-  clauses and the labelled product alternative) at the given prefix values.
-* `BoundaryModel W g B`: a universe-`0` copy of a boundary member with the pulled-back metric and
-  the transported nearly cuspidal boundary (T3 and `LocalPacketsOn` are stated on `Type`,
-  `BoundaryLocalPacketsOn.lean:367`; its existence for `W : CompactCarrier.{u}` is an open adapter,
-  design §4).
-* `BoundaryFamilyAt K A R m W g B`: on some such model, T3's per-member conclusion at the register's
-  interior values (with `V = R.later.split.V`, `T = T₀`, `Lmax = famLmax`).
-* `BoundaryThresholdValidity K A D T`: the early sources on `D.toClosedEarlyData`, the constant
-  interior slots (`lc18`, `I₁`) for every boundary request, and the per-member package for EVERY
-  register, EVERY `m ≥ max 2 R.tail` and EVERY member at `boundaryCounterexampleRatio δ* m`.
-
-QUANTIFIER GATE (dispositions 49): T2/T3 return `V` and the tail AFTER a standing sequence; the
-`family` field needs them for all later members at once. It cannot be produced by rewriting
-`∀ sequence ∃ V, N` as `∃ V, N ∀ sequence`; the uniformisation (two-step counterexample-sequence
-argument, design §5) is open, and so is the universe-`0` boundary model. Rows-level `Out`s of the
-boundary slots (BCG02–03, short comparisons, BCG05–06, BCP02/BCP03/BCP05 on the T3 packet) come in
-later files.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -42,10 +8,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Analysis.Calculus
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -59,20 +25,15 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 
 universe u
 
-/-- The closed register retained by a boundary register for the interior blocks (BR04–BR23). -/
 def BoundaryRegister.toClosedRegister {D : BoundaryEarlyData} {T : BoundaryThresholds D}
     (R : BoundaryRegister D T) :
     ClosedRegister D.toClosedEarlyData (T.toClosed R.ϑ R.shortErr R.bcgErr) :=
   ⟨R.stage, R.later⟩
 
-/-- The boundary export tolerance `εB := min (1/1000) (β₁²/1000)` (T3's `εB ≤ 1/1000`,
-`εB ≤ β₁²/1000`). -/
 def BoundaryRegister.famεB {D : BoundaryEarlyData} {T : BoundaryThresholds D}
     (R : BoundaryRegister D T) : ℝ :=
   min (1 / 1000) (R.later.split.β₁ ^ 2 / 1000)
 
-/-- **The rest of T3's per-member conclusion** (`lc88_boundary_collapse_packet_BDRY1`, verbatim,
-after `P.cusp = B`) for a given export packet `P`. -/
 def BoundaryPacketRest (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier]
     (g : SmoothRiemannianMetric W.model W.Carrier) (K : ℕ) (A : ℝ → ℝ) (δn εB : ℝ)
     (P : BoundaryExportPacket W g K A δn εB) (Λ w : ℝ) (β : ℕ → ℝ)
@@ -112,7 +73,7 @@ def BoundaryPacketRest (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier]
           Subtype.val '' Metric.ball z (F.zero.zero z hz).radius =
             riemannianBallOf g z.val (F.zero.zero z hz).radius) ∧
         ((∃ (i j : Fin P.cusp.count), i ≠ j ∧
-          ∃ D : Diffeomorph (torusModel.prod (𝓡∂ 1)) W.model (Torus × Icc (0 : ℝ) 1)
+          ∃ D : Diffeomorph (torusModel.prod (𝓡∂ 1)) W.model (Topology.Torus × Icc (0 : ℝ) 1)
             W.Carrier ∞,
             (∀ p, D p ∈ P.cusp.component i ↔ p.2.1 = 0) ∧
               ∀ p, D p ∈ P.cusp.component j ↔ p.2.1 = 1) ∨
@@ -129,9 +90,6 @@ def BoundaryPacketRest (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier]
             riemannianBallOf g z.val (F.zero.zero z hz).radius)
           (⋃ i, tsupport (P.toBoundaryCollarPacket.block i)))))
 
-/-- **T3's per-member conclusion** (`lc88_boundary_collapse_packet_BDRY1`, verbatim) at the given
-prefix values, for one member `(W, g, B)` at the ratio `δn`: an export packet with `P.cusp = B` and
-the rest of the conclusion. -/
 def BoundaryPacketsOut (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier]
     (g : SmoothRiemannianMetric W.model W.Carrier) (K : ℕ) (A : ℝ → ℝ) (δn : ℝ)
     (B : NearlyCuspidalBoundary W g K δn) (εB Λ w : ℝ) (β : ℕ → ℝ)
@@ -139,25 +97,17 @@ def BoundaryPacketsOut (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier]
   ∃ P : BoundaryExportPacket W g K A δn εB, P.cusp = B ∧
     BoundaryPacketRest W g K A δn εB P Λ w β Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
 
-/-- **A universe-`0` copy of a boundary member**: a carrier, a diffeomorphism onto the member, the
-pulled-back metric and the transported nearly cuspidal boundary (component by component). -/
 structure BoundaryModel (W : CompactCarrier.{u}) (g : SmoothRiemannianMetric W.model W.Carrier)
     {K : ℕ} {δ : ℝ} (B : NearlyCuspidalBoundary W g K δ) where
-  /-- The small carrier. -/
   W₀ : CompactCarrier.{0}
   connected₀ : ConnectedSpace W₀.Carrier
-  /-- The identification with the member. -/
   ψ : W₀.Carrier ≃ₘ⟮W₀.model, W.model⟯ W.Carrier
-  /-- The pulled-back metric. -/
   g₀ : SmoothRiemannianMetric W₀.model W₀.Carrier
   metric_eq : g₀ = Diffeomorph.pullbackMetricCross g ψ
-  /-- The transported nearly cuspidal boundary. -/
   B₀ : NearlyCuspidalBoundary W₀ g₀ K δ
   count_eq : B₀.count = B.count
   component_eq : ∀ i, ψ '' B₀.component i = B.component (Fin.cast count_eq i)
 
-/-- **The per-member package at a boundary register**: on a universe-`0` model of the member, T3's
-conclusion at the register's interior values. -/
 def BoundaryFamilyAt (K : ℕ) (A : ℝ → ℝ) {D : BoundaryEarlyData} {T : BoundaryThresholds D}
     (R : BoundaryRegister D T) (m : ℕ) (W : CompactCarrier.{u})
     (g : SmoothRiemannianMetric W.model W.Carrier)
@@ -172,24 +122,14 @@ def BoundaryFamilyAt (K : ℕ) (A : ℝ → ℝ) {D : BoundaryEarlyData} {T : Bo
       R.toClosedRegister.famLmax R.later.err.τ R.later.circle.γ δ εr R.later.err.e₀
       R.later.split.T₀ R.later.split.V
 
-/-- **The boundary threshold validity** (review 49, B.1): the early sources, the constant interior
-slots, and the per-member package for EVERY register and EVERY later member (the QUANTIFIER GATE is
-the open uniformisation that produces this field, design §5). -/
 structure BoundaryThresholdValidity (K : ℕ) (A : ℝ → ℝ) (D : BoundaryEarlyData)
     (T : BoundaryThresholds D) : Prop where
-  /-- PR01 `N` on the augmented constants. -/
   N_ge : gafMultiplicity ≤ D.N
-  /-- PR01 `P`. -/
   P_ge : cgpProfileBound ≤ D.P
-  /-- PR02 `L₀`. -/
   L₀_ge : gafDerivativeBound ≤ D.L₀
-  /-- PR03 `Ξ_j`: CFS15's conclusion. -/
   Ξ_cfs15 : ∀ j, Cfs15ModulusOut (gafStageDim j) K (5 / 3) (D.Ξ j)
-  /-- BR04–BR23, PR12: LC18's obstruction for every boundary request. -/
   lc18_le : ∀ ϑ sh bc, (T.interior ϑ sh bc).lc18 ≤ threeSplittingExclusionThreshold.{0, 0}
-  /-- BR04–BR23, PR20: the comparison constant `I(1)`. -/
   I₁_eq : ∀ ϑ sh bc, (T.interior ϑ sh bc).I₁ = ∫ t in (0 : ℝ)..1, Real.sinh t ^ 2
-  /-- BR04–BR25: the per-member package for every register and every later member. -/
   family : ∀ (R : BoundaryRegister D T) (m : ℕ), max 2 R.tail ≤ m →
     ∀ (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
       (g : SmoothRiemannianMetric W.model W.Carrier)
@@ -202,8 +142,6 @@ namespace BoundaryThresholdValidity
 
 variable {K : ℕ} {A : ℝ → ℝ} {D : BoundaryEarlyData} {T : BoundaryThresholds D}
 
-/-- **Consumer**: the splitting coordinate `β 3 = β₃` of the interior family is below LC18's
-obstruction. -/
 theorem famβ_three_le_VAL (hv : BoundaryThresholdValidity.{u} K A D T)
     (R : BoundaryRegister D T) :
     R.toClosedRegister.famβ 3 ≤ threeSplittingExclusionThreshold.{0, 0} := by
@@ -212,16 +150,12 @@ theorem famβ_three_le_VAL (hv : BoundaryThresholdValidity.{u} K A D T)
 
 end BoundaryThresholdValidity
 
-/-- **Consumer (the register's `εB` meets T3's request)**. -/
 theorem BoundaryRegister.famεB_spec_VAL {D : BoundaryEarlyData} {T : BoundaryThresholds D}
     (R : BoundaryRegister D T) :
     0 < R.famεB ∧ R.famεB ≤ 1 / 1000 ∧ R.famεB ≤ R.later.split.β₁ ^ 2 / 1000 := by
   have := R.later.β₁_pos
   exact ⟨lt_min (by norm_num) (by positivity), min_le_left _ _, min_le_right _ _⟩
 
-
-/-- **Consumer (verbatim check)**: T3 with its per-member conclusion written as
-`BoundaryPacketsOut`. -/
 theorem lc88_boundaryPacketsOut_VAL
     {σs : ℝ} (hσs : 0 < σs) (hσs1 : σs ≤ 1 / 100) (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) :

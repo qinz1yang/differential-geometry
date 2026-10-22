@@ -1,30 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidCorners
 
-/-!
-# The layout of the flat compact fold: incircle core and junction certificates
-
-Lane CF, tier 3, curvature `0` (design `docs/geometrization/handoffs/
-20261004-design-cf-compact-triangle-fold.md`, §5, as corrected by review 23 §6: shape-dependent
-parameters). The triangle has circumdiameter one, sides `sin θₖ`, inradius
-`inradius = sin θ₁ sin θ₂ sin θ₃ / (sin θ₁ + sin θ₂ + sin θ₃)` and incentre
-`incenter = (sin θ₁ v₁ + sin θ₂ v₂)/(∑ sin θᵢ)`, at side-distance `inradius` from the three walls
-(`wallSide_incenter`). In the coordinate `rotTwo` (wall 2 on the real axis, `v₂ ↦ 0`,
-`v₁ ↦ sin θ₃`) the incentre is `radTwo + i·inradius` (`rotTwo_incenter`). The canonical radii are at
-least the inradius (`inradius_le_radOne`, from `rⱼ sin θⱼ = ρ (1 + cos θⱼ)`, the law of cosines)
-and shorter than the altitudes (`radOne_lt_altitude`). All layout parameters are proportional to
-`ρ`: lens half-width `lensWidth = ρ/16`, switch top `switchTop = ρ/8`, corner shrink
-`cornerShrink = ρ/64`, core radius `coreRadius = ρ - ρ/32`, margin `coreMargin = ρ/128`.
-
-The junction certificates (review 23 §6.1): the whole lens arc `{wallSide 2 = β} ∩ T` outside the
-two corner discs `{dⱼ < rⱼ - δ}` (`lensArc_mem_core`) and the switch windows
-`{dⱼ = rⱼ - δ, β ≤ wallSide 2 ≤ β'} ∩ T` (`switchWindowOne_mem_core`, `switchWindowTwo_mem_core`)
-lie in the core disc of radius `coreRadius - coreMargin` about the incentre. The proof is exact:
-in the `rotTwo` coordinate the tangential offset of these points from the tangency point is at most
-`δ + y²/(ρ - δ)` at height `y` (`gap_bound`), using only `rⱼ ≥ ρ`. A regression records why the
-design's `ρ = 1` normalisation failed (review 23 §4.4): for `(2,3,6)` the ratio `radThree/ρ` is
-`2 + √3` (`shape236_radThree_div_inradius`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -32,7 +7,7 @@ noncomputable section
 open Complex Filter
 open scoped ComplexConjugate ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 theorem gap_bound {r v δ β ρ : ℝ} (hr : ρ ≤ r) (hδρ : δ < ρ) (hvr : v ≤ r)
     (hd : (r - δ) ^ 2 ≤ (r - v) ^ 2 + β ^ 2) : v ≤ δ + β ^ 2 / (ρ - δ) := by
@@ -100,7 +75,6 @@ theorem lawOfCosines_one : Real.sin σ.θ₂ ^ 2 + Real.sin σ.θ₃ ^ 2 - Real.
   have h2 := Real.sin_sq_add_cos_sq σ.θ₂
   have h3 := Real.sin_sq_add_cos_sq σ.θ₃
   linear_combination (-(Real.sin σ.θ₂ ^ 2)) * h3 - Real.sin σ.θ₃ ^ 2 * h2
-
 
 theorem inradius_le_radOne : σ.inradius ≤ σ.radOne := by
   have hS := σ.sinSum_pos
@@ -439,7 +413,6 @@ theorem switchWindow_mem_core {z : ℂ} (hz : z ∈ σ.triangle)
     nlinarith [mul_pos hρ hρ]
   exact lt_of_pow_lt_pow_left₀ 2 hc.le key
 
-
 theorem shape236_θ₁ : shape236.θ₁ = Real.pi / 2 := by
   simp [θ₁, shape236]
 
@@ -468,4 +441,4 @@ theorem shape236_design_profile_violation :
 
 end EuclidShape
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

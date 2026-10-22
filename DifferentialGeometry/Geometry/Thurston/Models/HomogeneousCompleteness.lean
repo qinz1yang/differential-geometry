@@ -8,7 +8,7 @@ open Bundle Manifold DifferentialGeometry Set Filter
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
-namespace GC.Geometry
+namespace DifferentialGeometry.Geometry
 
 theorem completeSpace_of_transitiveIsometries {X : Type*} [EMetricSpace X]
     [LocallyCompactSpace X] (o : X)
@@ -90,4 +90,4 @@ def coordinateGeometricStructure (k : CoordinateModel) (hk : k ≠ .hyperbolic) 
   atlas := coordinateModelMetric_hasThurstonAtlas k
   hyperbolic_finite_volume := by cases k <;> simp_all [CoordinateModel.thurstonModel]
 
-end GC.Geometry
+end DifferentialGeometry.Geometry

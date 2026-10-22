@@ -8,7 +8,7 @@ open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -202,4 +202,4 @@ theorem exists_intrinsicGeodesic_eq_centered_metric_segment
   · have h := hvall ⟨-(s : ℝ), ⟨neg_nonneg.mpr hs, by linarith [s.property.1]⟩⟩
     simpa only [minus, neg_zero, neg_neg, hveq, hneg] using h
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

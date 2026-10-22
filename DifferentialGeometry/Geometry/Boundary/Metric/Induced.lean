@@ -14,7 +14,6 @@ import Mathlib.Analysis.Calculus.ContDiff.Comp
 import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Analysis.LocallyConvex.Bounded
 
-
 noncomputable section
 
 open Set Function Topology Bundle Manifold MeasureTheory Bornology
@@ -165,7 +164,6 @@ private local instance : NormedSpace ℝ (hI.boundaryE →L[ℝ] hI.boundaryE �
 private local instance (x : BoundaryManifold I M) :
     ContinuousAdd (TangentSpace hI.boundaryI x →L[ℝ] ℝ) :=
   (ContinuousLinearMap.isTopologicalAddGroup (𝕜₁ := ℝ) (𝕜₂ := ℝ)).toContinuousAdd
-
 
 noncomputable def boundaryInclusionMfderiv (x : BoundaryManifold I M) :
     TangentSpace hI.boundaryI x →L[ℝ] TangentSpace I (x : M) :=

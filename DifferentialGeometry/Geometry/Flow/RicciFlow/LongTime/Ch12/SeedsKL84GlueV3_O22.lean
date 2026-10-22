@@ -1,26 +1,17 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SeedsKL84Glue_O12
 
-/-!
-# CH12-O22 G4: KL84.2 ⇒ `hG2`, glue v3 (traced-region radius `r0 / 40`)
-
-Copy of `hG2_of_kl82_v2_O12` (CH12-O12) against `hG2c v2` of `[FROZEN v2] CH12-O22`: the
-traced-region radius of Lemma 86.2 is `r0 / 40` instead of `r0 / 8`.  The free glue constants
-absorb the smaller radius: `κ := min (1/40) …` (so the KL82.1 radius `κ θ r ≤ θ r / 40` stays
-inside the traced ball) and `σ κ ≤ 1/80` (parabolic radius `σ κ θ r ≤ θ r / 40`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
+  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
   DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Riemannian
   DifferentialGeometry.Geometry.Riemannian.VolumeComparison DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -90,11 +81,8 @@ private theorem sub_div_mul_square_eq_v3_O22 (t v x : ℝ) (hx : x ≠ 0) :
   rw [div_mul_cancel₀ _ (pow_ne_zero 2 hx)]
   ring
 
-/-- KL84.2 in the exact `hG2` shape of `W2_of_G2_CX2`, from KL82.1 (`hKL82`, `[FROZEN v2]
-CH12-O11` shape), the slice pinching input `hpinchS` (`hpinchS_O16`) and KL Lemma 86.2 in
-traced-family form with radius `r0 / 40` (`hG2c v2`, `[FROZEN v2] CH12-O22`). -/
 theorem hG2_of_kl82_v3_O22 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     (_hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
     (hKL82 : ∀ w : ℝ, 0 < w → ∃ τ₀ K₀ : ℝ, 0 < τ₀ ∧ τ₀ ≤ 1 ∧ 0 < K₀ ∧
       ∀ (H : ObservedHistory.{u}) (top : Icc (0 : ℝ) H.horizon) (x0 : (H.stageAt top).Carrier)
@@ -365,4 +353,4 @@ theorem hG2_of_kl82_v3_O22 {P : OrientedThreeStage.{u}} {g : P.Metric}
       have h3 : 0 ≤ (σ * κ * θ * r) ^ 3 := by positivity
       linarith only [mul_le_mul_of_nonneg_right hc₁sd h3]
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

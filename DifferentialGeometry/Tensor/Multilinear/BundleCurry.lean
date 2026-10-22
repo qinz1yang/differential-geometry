@@ -42,7 +42,6 @@ private theorem curryLeftEquiv_inCoordinates
     exact Fin.cases rfl (fun _ => rfl) i
   · exact hx
 
-
 theorem ContMDiffWithinAt.multilinear_bundle_curry_left
     (hT : ContMDiffWithinAt J
       (I.prod 𝓘(𝕜, ContinuousMultilinearMap 𝕜 (fun _ : Fin (k + 1) => F) 𝕜)) n

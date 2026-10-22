@@ -1,22 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SeedsKL82ClaimAssembly_O25
 
-/-!
-# CH12-O30, G2: the window-start device and the sub-window volume transfer for claim (C)
-
-Source: corrected w-dependent local variant of KL 82.1 / Perelman II.6.5; not a verbatim
-transcription.  The reference PDFs named in AGENTS.md are not on this machine; locators follow
-the CX11 report and the DELIVERIES records.
-
-* `exists_late_bad_start_O30`: for a monotone family of window claims that fails at `a` and
-  holds at `top`, a failing window start `a'` after which every start `≥ a' + η` is good
-  (infimum of the good starts).  This replaces the "latest bad time" step of the O25 plan
-  (see "[FROZEN v2] CH12-O30").
-* `kl82_window_volume_O30`: O25's Part-2 argument with claim (C) as a hypothesis on the given
-  window: the claim on `(a, top]` and the distance bootstrap give the quarter-ball volume at `a`.
-* `traceRestrict_O30`, `isRmBoundedBy_restrict_O30`: restricting a backward trace to a later
-  first stage.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -24,14 +7,13 @@ noncomputable section
 open Set Manifold MeasureTheory DifferentialGeometry
   DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
   DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Integral.Measure
-  DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+  DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- **Window-start device**: the infimum of the good window starts. -/
 theorem exists_late_bad_start_O30 (good : ℝ → Prop) {a top η : ℝ} (hη : 0 < η)
     (hat : a ≤ top) (hmono : ∀ s s', s ≤ s' → good s → good s') (htop : good top)
     (ha : ¬ good a) :
@@ -60,7 +42,6 @@ theorem exists_late_bad_start_O30 (good : ℝ → Prop) {a top η : ℝ} (hη : 
   · intro s hs
     exact hgood_above s (by have := le_max_right a (st - η / 2); linarith)
 
-/-- A backward trace restricted to a later first stage. -/
 def traceRestrict_O30 {H : ObservedHistory.{u}} {first last : Fin (H.eventCount + 1)}
     {hle : first ≤ last} {e : (H.stage last).Carrier} (A : BackwardPointTrace H first last hle e)
     {first' : Fin (H.eventCount + 1)} (h : first ≤ first') (hle' : first' ≤ last) :
@@ -78,7 +59,6 @@ theorem isRmBoundedBy_restrict_O30 {H : ObservedHistory.{u}} {a s t : Icc (0 : �
   ⟨fun u hsu hut => hA.1 u (has.trans hsu) hut,
     fun i hf hl => hA.2 i ((H.activeStage_mono has).trans hf) hl⟩
 
-/-- **Sub-window volume transfer** (O25 Part 2 with claim (C) as a hypothesis). -/
 theorem kl82_window_volume_O30
     (hboot : ∀ (H : ObservedHistory.{u}) {a t : Icc (0 : ℝ) H.horizon} (hat : a ≤ t)
       {p q : (H.stageAt t).Carrier}
@@ -248,4 +228,4 @@ theorem kl82_window_volume_O30
           rw [ENNReal.ofReal_add ENNReal.toReal_nonneg (by positivity),
             ENNReal.ofReal_toReal hne]
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

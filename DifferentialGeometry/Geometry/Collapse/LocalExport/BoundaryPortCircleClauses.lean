@@ -3,28 +3,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimMarker
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainEScaleB
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesStageSubmersion
 
-/-!
-# Pointwise clauses of the circle stage table on a boundary supply (lane O-PORT-A)
-
-The stage-`0` layer of `port_circle_interior_table_BAUGP` (PortTargets v3.1) on the ACTUAL slot
-`actualSlotsV2_BAUGD S` (`f(q) = π₀F_∂(q) = F_∂(q)`, `q ∈ W°`, distances `d_ĝ`; `S₀ = f(A₀)`,
-`S̃₀ = f(Ã₀)`, `A₀`, `Ã₀` the threshold-`7` / `8` cores `B(j, 200ρ_j) ∩ {‖η_j‖ ≤ θ}` of the circle
-charts of the stored family). Closed twins: `tcp06_full_marker_KA8` (PRE), `tcp06_localization_KA8`
-(LOC), `circle_coord_cover_KA8` (COV), all in `Fibration/ActualFirstCloudCoverage.lean`, applied
-through their boundary ports (`BoundaryPortFirstCloudCoverage`) to the stored family on `W°`; the
-reference domain `D_a = B(a, 10ρ(a))` (`stageDomain_BIF Δ 0`) contains every threshold-`8` core
-point (TCP01's circle enclosure `circle_dist_lt_ten_BAUGD`).
-
-* `stageDomain_zero_BPC`, `stageCentres_zero_BPC`, `stageTagsV2_zero_BPC`,
-  `blockRestrict_stageTagsV2_zero_BPC` (`π_{Q₁} = id` on the interior tags);
-* `augIntProj_stageZero_BPC` (`pr_int ∘ π₀ ∘ F_∂ = F_int` on `W°`),
-  `interiorMapOn_eq_of_stageProj_zero_BPC`, `augIntProj_sub_stageZero_BPC`;
-* `exists_core_of_mem_stageCloud_zero_BPC`, `exists_core_of_mem_stageCloudEnlarged_zero_BPC`,
-  `stageProj_mem_stageCloud_zero_BPC`, `stageProj_mem_stageCloudEnlarged_zero_BPC`;
-* `circle_dist_lt_ten_BPC` (a threshold-`8` core point lies in `D_j`);
-* `circle_preimage_core_BPC` (PRE), `circle_localization_BPC` (LOC), `circle_coverage_BPC` (COV).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -32,8 +10,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -49,7 +27,6 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
   connectedSpace_interior_BDRY2
 
-/-- The circle reference domain constant: `C_0 = 10`. -/
 theorem stageDomain_zero_BPC (Δ : ℝ) : stageDomain_BIF Δ 0 = 10 :=
   rfl
 
@@ -64,25 +41,21 @@ namespace BoundarySupply
 variable (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
   θ W g δn n B oM)
 
-/-- The circle centres are the stage-`0` centres. -/
 theorem stageCentres_zero_BPC :
     S.stageCentres_BIF 0 = (letI := inducedMetricSpace S.completion.metric
       letI := S.completion.complete
       S.family.circle.centres) :=
   rfl
 
-/-- The stage-`0` tags are all interior tags (`Q₁^∂ ∩ H_int = H_int`). -/
 theorem stageTagsV2_zero_BPC : S.stageTagsV2_BAUGD 0 = Finset.univ :=
   rfl
 
 open Classical in
-/-- `π_{Q₁} = id` on the interior block space. -/
 theorem blockRestrict_stageTagsV2_zero_BPC (z : BlockSpace (fun _ : S.IntTag_BAUGA => ℝ²)) :
     blockRestrict (S.stageTagsV2_BAUGD 0) z = z := by
   rw [S.stageTagsV2_zero_BPC, blockRestrict_univ]
   rfl
 
-/-- **`pr_int ∘ π₀ ∘ F_∂ = F_int` on `W°`.** -/
 theorem augIntProj_stageZero_BPC (x : W.pieceInterior ⊤) :
     augIntProjCLM_BAUGC ((actualSlotsV2_BAUGD S).stageProj 0 (S.boundaryOriginalMap x.val)) =
       S.interiorMapOn_BAUGA x := by
@@ -91,21 +64,18 @@ theorem augIntProj_stageZero_BPC (x : W.pieceInterior ⊤) :
   rw [augIntProjCLM_apply_BAUGC]
   exact S.boundaryOriginalMap_inl_BPS x t
 
-/-- Two interior points with the same image in `H^∂` have the same interior image. -/
 theorem interiorMapOn_eq_of_stageProj_zero_BPC {p q : W.pieceInterior ⊤}
     (h : (actualSlotsV2_BAUGD S).stageProj 0 (S.boundaryOriginalMap q.val) =
       (actualSlotsV2_BAUGD S).stageProj 0 (S.boundaryOriginalMap p.val)) :
     S.interiorMapOn_BAUGA q = S.interiorMapOn_BAUGA p := by
   rw [← S.augIntProj_stageZero_BPC q, h, S.augIntProj_stageZero_BPC p]
 
-/-- The interior part of a difference of images is the difference of the interior images. -/
 theorem augIntProj_sub_stageZero_BPC (p q : W.pieceInterior ⊤) :
     augIntProjCLM_BAUGC ((actualSlotsV2_BAUGD S).stageProj 0 (S.boundaryOriginalMap q.val) -
       (actualSlotsV2_BAUGD S).stageProj 0 (S.boundaryOriginalMap p.val)) =
       S.interiorMapOn_BAUGA q - S.interiorMapOn_BAUGA p := by
   rw [map_sub, S.augIntProj_stageZero_BPC q, S.augIntProj_stageZero_BPC p]
 
-/-- A point of the core cloud `S₀` has a threshold-`7` core preimage of a circle chart. -/
 theorem exists_core_of_mem_stageCloud_zero_BPC {x : BoundaryAmbient_BIF S.IntTag_BAUGA
     (Fin S.packet.cusp.count)} (hx : x ∈ (actualSlotsV2_BAUGD S).stageCloud 0) :
     ∃ (j : S.CircleIdx_BAUGD) (p : W.pieceInterior ⊤),
@@ -120,7 +90,6 @@ theorem exists_core_of_mem_stageCloud_zero_BPC {x : BoundaryAmbient_BIF S.IntTag
   · exact absurd hm (by simp [BoundarySupplyCore.markerStage_BAUGC])
   · exact absurd hm (by simp [BoundarySupplyCore.markerStage_BAUGC])
 
-/-- A point of the enlarged cloud `S̃₀` has a threshold-`8` core preimage of a circle chart. -/
 theorem exists_core_of_mem_stageCloudEnlarged_zero_BPC {x : BoundaryAmbient_BIF S.IntTag_BAUGA
     (Fin S.packet.cusp.count)} (hx : x ∈ (actualSlotsV2_BAUGD S).stageCloudEnlarged 0) :
     ∃ (j : S.CircleIdx_BAUGD) (p : W.pieceInterior ⊤),
@@ -135,7 +104,6 @@ theorem exists_core_of_mem_stageCloudEnlarged_zero_BPC {x : BoundaryAmbient_BIF 
   · exact absurd hm (by simp [BoundarySupplyCore.markerStage_BAUGC])
   · exact absurd hm (by simp [BoundarySupplyCore.markerStage_BAUGC])
 
-/-- A threshold-`7` core point of a circle chart maps into `S₀`. -/
 theorem stageProj_mem_stageCloud_zero_BPC (j : S.CircleIdx_BAUGD) {p : W.pieceInterior ⊤}
     (hd : letI := inducedMetricSpace S.completion.metric; dist p j.1 < 200 * S.rho j.1)
     (hη : ‖S.circleEta_BIF j.1 p‖ ≤ 7) :
@@ -143,7 +111,6 @@ theorem stageProj_mem_stageCloud_zero_BPC (j : S.CircleIdx_BAUGD) {p : W.pieceIn
       (actualSlotsV2_BAUGD S).stageCloud 0 :=
   ⟨p, mem_iUnion₂.mpr ⟨.inl j, rfl, hd, hη⟩, rfl⟩
 
-/-- A threshold-`8` core point of a circle chart maps into `S̃₀`. -/
 theorem stageProj_mem_stageCloudEnlarged_zero_BPC (j : S.CircleIdx_BAUGD) {p : W.pieceInterior ⊤}
     (hd : letI := inducedMetricSpace S.completion.metric; dist p j.1 < 200 * S.rho j.1)
     (hη : ‖S.circleEta_BIF j.1 p‖ ≤ 8) :
@@ -151,7 +118,6 @@ theorem stageProj_mem_stageCloudEnlarged_zero_BPC (j : S.CircleIdx_BAUGD) {p : W
       (actualSlotsV2_BAUGD S).stageCloudEnlarged 0 :=
   ⟨p, mem_iUnion₂.mpr ⟨.inl j, rfl, hd, hη⟩, rfl⟩
 
-/-- **A threshold-`8` core point lies in `D_j = B(j, 10ρ_j)`** (TCP01's circle enclosure). -/
 theorem circle_dist_lt_ten_BPC (j : S.CircleIdx_BAUGD) {q : W.pieceInterior ⊤}
     (hd : letI := inducedMetricSpace S.completion.metric; dist q j.1 < 200 * S.rho j.1)
     (hη : ‖S.circleEta_BIF j.1 q‖ ≤ 8) :
@@ -161,9 +127,6 @@ theorem circle_dist_lt_ten_BPC (j : S.CircleIdx_BAUGD) {q : W.pieceInterior ⊤}
   rw [S.circleEta_eq_circleCoordW_BAUGD j q] at hη
   exact S.circle_dist_lt_ten_BAUGD j q hd hη
 
-/-- **(PRE) at one core witness** (closed `tcp06_full_marker_KA8`): a preimage `q` of `f(p)`, `p` in
-the threshold-`8` core of the circle chart `j`, has the same coordinate `η_j(q) = η_j(p)`, lies in
-the threshold-`8` core and in `D_j`. -/
 theorem circle_preimage_core_BPC (j : S.CircleIdx_BAUGD) {p q : W.pieceInterior ⊤}
     (hd : letI := inducedMetricSpace S.completion.metric; dist p j.1 < 200 * S.rho j.1)
     (hη : ‖S.circleEta_BIF j.1 p‖ ≤ 8)
@@ -194,9 +157,6 @@ theorem circle_preimage_core_BPC (j : S.CircleIdx_BAUGD) {p q : W.pieceInterior 
     exact hη
   exact ⟨⟨hqd, hq8⟩, S.circle_dist_lt_ten_BPC j hqd hq8, hqe⟩
 
-/-- **(LOC) at one core witness** (closed `tcp06_localization_KA8`): if `p` is in the threshold-`7`
-core of the circle chart `j` and `‖pr_int(f(q) − f(p))‖ ≤ Rρ_j` with `R < 1/100`, then `q` is in
-the threshold-`8` core of `j` and in `D_j`. -/
 theorem circle_localization_BPC (j : S.CircleIdx_BAUGD) {p q : W.pieceInterior ⊤}
     (hd : letI := inducedMetricSpace S.completion.metric; dist p j.1 < 200 * S.rho j.1)
     (hη : ‖S.circleEta_BIF j.1 p‖ ≤ 7) {R : ℝ} (hR0 : 0 ≤ R) (hR : R < 1 / 100)
@@ -223,9 +183,6 @@ theorem circle_localization_BPC (j : S.CircleIdx_BAUGD) {p q : W.pieceInterior �
     exact hqη.le
   exact ⟨⟨hqd, hq8⟩, S.circle_dist_lt_ten_BPC j hqd hq8⟩
 
-/-- **(COV) at one core witness** (closed `circle_coord_cover_KA8`): for `p` in the threshold-`7`
-core of the circle chart `j` and `‖u − η_j(p)‖ ≤ 1` there is `q` in the threshold-`8` core of `j`
-and in `D_j` with `η_j(q) = u` and `f(q) ∈ S̃₀`. -/
 theorem circle_coverage_BPC (j : S.CircleIdx_BAUGD) {p : W.pieceInterior ⊤}
     (hη : ‖S.circleEta_BIF j.1 p‖ ≤ 7) {u : ℝ²} (hu : ‖u - S.circleEta_BIF j.1 p‖ ≤ 1) :
     letI := inducedMetricSpace S.completion.metric

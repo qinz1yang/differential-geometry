@@ -1,31 +1,13 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorTransfer
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorRanks
 
-/-!
-# LC88 / BCP04, packet P1: the interior completion at a general cut height (lane BDRY-1, G5)
-
-Review 45 (binding dispositions 2026-10-05) asks for the completion at a general cut height `a` and
-uses `a = 4`, so that the rank region `U₀ = {D > 5}` keeps a fixed physical margin. NEW theorems (the
-delivered `a = 5` forms in `BoundaryInteriorCompletion.lean` / `BoundaryInteriorTransfer.lean` stay):
-
-* T1′ `exists_interior_completion_cut_BDRY1`: complete `ĝ` on `W°` with `ĝ = g°` on an OPEN set
-  `O ⊇ {D ≥ a}` and `ĝ ≥ g°`;
-* for any `ĝ = g°` on `{D ≥ a}`: the inverse inclusion is isometric on `regionCut_BDRY1 = {D > a}`
-  (`completion_isometric_cut_BDRY1`); balls `val '' B_ĝ(q, r) = B_g(q, r)` for `r + a ≤ D(q)`
-  (`image_val_riemannianBallOf_cut_BDRY1`); distances on the quarter balls
-  (`riemannianEDistOf_cut_eq_BDRY1`); scaled splitting ranks for the ORIGINAL scale `ρ` at
-  `4 R ρ + a ≤ D` (`scaledSplittingRank_cut_eq_BDRY1`); sectional bounds, curvature derivative norms
-  and ball volumes, also for the normalized metrics (`completion_cut_local_data_BDRY1`);
-* consumer `exists_interior_completion_four_ranks_BDRY1` (`a = 4`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter Function Manifold Bundle
 open scoped ContDiff Manifold Topology ENNReal NNReal
-open DifferentialGeometry GC.Endpoint GC.MetricGeometry DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Curvature
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -41,8 +23,6 @@ section Cut
 
 variable (W : CompactCarrier.{u}) (g : SmoothRiemannianMetric W.model W.Carrier)
 
-/-- **T1′ (review 45 §2.1): the interior completion at a general cut height `a > 0`.** One complete
-metric `ĝ` on `W°` (interior atlas) with `ĝ = g°` on an OPEN set `O ⊇ {D ≥ a}` and `ĝ ≥ g°`. -/
 theorem exists_interior_completion_cut_BDRY1 {a : ℝ} (ha : 0 < a) :
     ∃ ĝ : SmoothRiemannianMetric (𝓡 3) (W.pieceInterior ⊤), ∃ O : Set (W.pieceInterior ⊤),
       RiemannianMetricComplete (I := 𝓡 3) ĝ ∧ IsOpen O ∧
@@ -55,14 +35,11 @@ theorem exists_interior_completion_cut_BDRY1 {a : ℝ} (ha : 0 < a) :
       (isCompact_le_distanceToBoundary_BDRY1 W g ha)
   exact ⟨ĝ, O, hcomplete, hO, hKO, heq, hle⟩
 
-/-- The region `{D > a}` as an open set. -/
 def regionCut_BDRY1 (a : ℝ) : TopologicalSpace.Opens W.Carrier :=
   ⟨{x | ENNReal.ofReal a < distanceToBoundary W g x}, isOpen_lt_distanceToBoundary_BDRY1 W g a⟩
 
 variable [ConnectedSpace W.Carrier] (ĝ : SmoothRiemannianMetric (𝓡 3) (W.pieceInterior ⊤))
 
-/-- For `ĝ = g°` on `{D ≥ a}`, the inverse inclusion is isometric from `(g, ĝ)` on
-`{D > a}`, which lies in its source. -/
 theorem completion_isometric_cut_BDRY1 {a : ℝ}
     (heq : ∀ x : W.pieceInterior ⊤, ENNReal.ofReal a ≤ distanceToBoundary W g x →
       ĝ.inner x = (pieceInteriorMetric W g ⊤).inner x) :
@@ -85,8 +62,6 @@ theorem completion_isometric_cut_BDRY1 {a : ℝ}
   rw [heq _ hd]
   exact interiorInclusion_symm_isometric_BDRY1 W g x hsrc v w
 
-/-- **Balls at cut height `a`.** If `r + a ≤ D(q)` (`r, a ≥ 0`), the `ĝ`-ball of radius `r` about
-`q ∈ W°` is the `g`-ball of `W`. -/
 theorem image_val_riemannianBallOf_cut_BDRY1 {a : ℝ} (ha : 0 ≤ a)
     (heq : ∀ x : W.pieceInterior ⊤, ENNReal.ofReal a ≤ distanceToBoundary W g x →
       ĝ.inner x = (pieceInteriorMetric W g ⊤).inner x)
@@ -105,8 +80,6 @@ theorem image_val_riemannianBallOf_cut_BDRY1 {a : ℝ} (ha : 0 ≤ a)
   exact val_interiorInclusion_symm_BDRY1 W (mem_interior_of_distanceToBoundary_pos_BDRY1 W g
     (lt_of_le_of_lt zero_le (hball hy)))
 
-/-- **Distances at cut height `a`.** If `r + a ≤ D(q)`, the `ĝ`-distance of two points of the
-`ĝ`-ball of radius `r / 4` about `q` is their distance in `W`. -/
 theorem riemannianEDistOf_cut_eq_BDRY1 {a : ℝ} (ha : 0 ≤ a)
     (heq : ∀ x : W.pieceInterior ⊤, ENNReal.ofReal a ≤ distanceToBoundary W g x →
       ĝ.inner x = (pieceInteriorMetric W g ⊤).inner x)
@@ -127,8 +100,6 @@ theorem riemannianEDistOf_cut_eq_BDRY1 {a : ℝ} (ha : 0 ≤ a)
     hiso hball hx' hy'
   rwa [interiorInclusion_symm_val_BDRY1 W x, interiorInclusion_symm_val_BDRY1 W y] at h
 
-/-- **Ranks at cut height `a`.** At every `q ∈ W°` with `4 R ρ(q) + a ≤ D(q)` (`R ≥ (β k)⁻¹`,
-`k ≤ 3`) the scaled splitting ranks of `(W°, d_ĝ, ρ ∘ val)` and `(W, d_g, ρ)` agree. -/
 theorem scaledSplittingRank_cut_eq_BDRY1 {a : ℝ} (ha : 0 ≤ a)
     (heq : ∀ x : W.pieceInterior ⊤, ENNReal.ofReal a ≤ distanceToBoundary W g x →
       ĝ.inner x = (pieceInteriorMetric W g ⊤).inner x)
@@ -190,9 +161,6 @@ private theorem completion_cut_metric_transfer_BDRY1
     exact Eq.ndrec (motive := fun y => ballVolume h₁ y r = ballVolume g₁ q.val r)
       h (interiorInclusion_symm_val_BDRY1 W q)
 
-/-- **Local analytic data at cut height `a`**: at `x ∈ W°` with `D(x) > a`, the sectional bounds
-and the curvature derivative norms of `ĝ` and of `ρ⁻² ĝ` are those of `g` and `ρ⁻² g`; if
-`r ρ + a ≤ D(q)`, the ball volumes of radius `r ρ` (resp. normalized radius `r`) agree. -/
 theorem completion_cut_local_data_BDRY1 {a : ℝ} (ha : 0 ≤ a)
     (heq : ∀ x : W.pieceInterior ⊤, ENNReal.ofReal a ≤ distanceToBoundary W g x →
       ĝ.inner x = (pieceInteriorMetric W g ⊤).inner x)
@@ -226,10 +194,6 @@ theorem completion_cut_local_data_BDRY1 {a : ℝ} (ha : 0 ≤ a)
     exact hball
   exact ⟨h.2.2 q (r * ρ) hball, hN.2.2 q r hballN⟩
 
-/-- **Consumer (a = 4, review 45).** There is a complete `ĝ` on `W°`, equal to `g°` on an open set
-containing `{D ≥ 4}`, whose induced metric space is complete and whose scaled splitting ranks (for
-the ORIGINAL scale `ρ` of `W`, used as `ρ ∘ val`) agree with those of `W` at every `q` with
-`4 R ρ(q) + 4 ≤ D(q)`, `R ≥ (β k)⁻¹` (`k ≤ 3`). -/
 theorem exists_interior_completion_four_ranks_BDRY1 (ρ : W.Carrier → ℝ) (hρ : ∀ x, 0 < ρ x)
     (β : ℕ → ℝ) {R : ℝ} (hR : 0 < R) (hβR : ∀ k ≤ 3, (β k)⁻¹ ≤ R) :
     have := connectedSpace_pieceInterior_top_BDRY1 W

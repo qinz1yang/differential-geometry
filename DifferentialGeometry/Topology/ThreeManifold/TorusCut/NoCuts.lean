@@ -3,9 +3,9 @@ import DifferentialGeometry.Topology.ThreeManifold.Geometrization.NoCuts
 
 set_option autoImplicit false
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Topology GC.Topology
-open GC.Topology
-namespace GC.Endpoint.NoCuts
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology
+open DifferentialGeometry.Topology
+namespace DifferentialGeometry.Topology.ThreeManifold.NoCuts
 universe u
 
 def torusDecomposition (M : ConnectedClosedOrientedManifold.{u} 3) : TorusDecomposition M where
@@ -19,4 +19,4 @@ def torusDecomposition (M : ConnectedClosedOrientedManifold.{u} 3) : TorusDecomp
   left_owned := fun i => i.elim0
   right_owned := fun i => i.elim0
 
-end GC.Endpoint.NoCuts
+end DifferentialGeometry.Topology.ThreeManifold.NoCuts

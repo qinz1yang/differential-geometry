@@ -14,7 +14,7 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 theorem metricRm04At_scaleMetric_euclideanMetric (c : ℝ) (hc : 0 < c) :
     ∀ (y : ℝ) (w : Fin 4 → TangentSpace 𝓘(ℝ, ℝ) y),
@@ -107,4 +107,4 @@ theorem normSq0S_iterCov_ricci_prod_of_ricciFlat [BoundarylessManifold I M]
 
 end Product
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

@@ -11,7 +11,7 @@ noncomputable section
 open Manifold Set Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 def CircleReparametrization.ofContMDiffOn {J : Set ℝ}
     (F : ℝ → (AddCircle (1 : ℝ) ≃ₜ AddCircle (1 : ℝ)))
@@ -38,7 +38,7 @@ def CircleReparametrization.ofContMDiffOn {J : Set ℝ}
     exact hG.comp hp.contMDiffOn (fun p hp => ⟨hp.2, mem_univ _⟩) (x, t)
       ⟨mem_univ _, ht⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 end
 
@@ -47,8 +47,7 @@ noncomputable section
 open Filter Set
 open scoped Topology ContDiff
 
-
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 theorem SmoothCircleMap.deriv_localLift_ne_zero
     {φ : AddCircle (1 : ℝ) ≃ₜ AddCircle (1 : ℝ)}
@@ -129,7 +128,7 @@ theorem CircleReparametrization.deriv_localLift_ne_zero {J : Set ℝ}
     hi.continuous.continuousAt
     (Filter.Eventually.of_forall (fun _ => hmaps trivial))).eventually hψeq
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 end
 
@@ -142,7 +141,7 @@ open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
 open DifferentialGeometry.Geometry.Riemannian.Variation
 open DifferentialGeometry.Geometry.Riemannian
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.CurveMap
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -284,7 +283,7 @@ theorem curvatureVector_reparam (c d : CurveMap M)
   · exact curvatureVector_reparam_neg c d g heq hc hi ht hφ hneg
   · exact curvatureVector_reparam_pos c d g heq hc hi ht hφ hpos
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.CurveMap
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
 
 end
 
@@ -293,7 +292,7 @@ noncomputable section
 open Manifold Set Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -329,7 +328,7 @@ theorem CurveMap.SmoothOn.reparam_inverse {c : CurveMap M} {J : Set ℝ}
   filter_upwards [heq] with q hq
   exact congrArg (fun z => c z q.2) hq.symm
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 end
 
@@ -338,7 +337,7 @@ noncomputable section
 open Manifold Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.CurveMap
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -367,7 +366,7 @@ theorem IsGeometricSolutionOn.mfderivWithin_lift_comp_time
   simp only [unitTangent, smul_smul, div_eq_mul_inv, neg_mul, neg_smul]
   abel
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.CurveMap
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
 
 end
 
@@ -375,7 +374,7 @@ noncomputable section
 open Manifold Set Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -464,7 +463,7 @@ theorem CurveMap.IsGeometricSolutionOn.isSolutionOn_reparam_of_local_lifts
     (heq.mfderivWithin_eq_of_mem (I := 𝓘(ℝ, ℝ)) (I' := I) ht)
   exact hdv.trans (hv.trans hcurv.symm)
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 end
 
@@ -473,7 +472,7 @@ noncomputable section
 open Set Filter
 open scoped ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 def CircleReparametrization.compTime {J K : Set ℝ} (P : CircleReparametrization J)
     {σ : ℝ → ℝ} (hσ : ContDiffOn ℝ ∞ σ K) (hmap : MapsTo σ K J) :
@@ -500,7 +499,7 @@ def CircleReparametrization.compTime {J K : Set ℝ} (P : CircleReparametrizatio
     refine ⟨l ∘ F, hl.comp (x, t) (hF (x, t) ⟨mem_univ _, ht⟩) hm, ?_⟩
     exact ((hF.continuousOn (x, t) ⟨mem_univ _, ht⟩).tendsto_nhdsWithin hm).eventually heq
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 end
 
@@ -509,7 +508,7 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 def CircleReparametrization.symm {J : Set ℝ} (P : CircleReparametrization J) :
     CircleReparametrization J where
@@ -545,4 +544,4 @@ def CircleReparametrization.restrict {J K : Set ℝ}
     (P : CircleReparametrization J) (hK : K ⊆ J) (t : ℝ) :
     (P.restrict hK).map t = P.map t := rfl
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening

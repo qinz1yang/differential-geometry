@@ -1,20 +1,6 @@
 import DifferentialGeometry.Geometry.Metric.ChartDistance.FirstExit
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6NativeSepScaleC11SP
 
-/-!
-# O-CH11-NATIVE-SEP G3：`hSEP` chart-reach 的 neck band 出口长度 M2（后缀 `_C11SP`，无 binder）
-
-* `mem_band_of_riemannianEDistOf_lt_C11SP`（一般形）：光滑嵌入 `c : neckBuffer δ → M`、高度
-  `Z = chartHeight_NK c`；若在 band `{p ∈ range c | |Z p| ≤ L}`（`L ≤ δ⁻¹`）上 `(dZ v)² ≤ K²·g(v,v)`，则从
-  `c w₀`（`|w₀.1.2| ≤ h₀ < L`）出发 `g`-距离 `< (L − h₀)/K` 的点都在 `range c` 里且 `|Z| < L`。
-  证明照 `ChartDistance/FirstExit` 的 `mem_chart_ball_of_riemannianEDistOf_lt`：近最短曲线
-  （`exists_lt_of_riemannianEDist_lt`）+ 首次出口（`exists_first_exit_frontier_of_not_mem_interior`；band 闭性
-  由 `closure_height_set_chart_NK2`）+ `edist_comp_le_riemannianCurveELength_of_bound_on_path`。
-* `GeometricCutoffRecord.mem_backwardNeck_range_of_dist_lt_C11SP`（record 形）：`e₂` 的 backward neck
-  `G₂.backward α` 在 stage `e₁.succ`（度量 `(H.event e₁).outputMetric`，`T(e₁⁺)`）的 chart：`K = √2/r_α`
-  （`band_cyl_NK` 的 `(dz)² ≤ 2ĝ`，`ĝ = r⁻²·c^*g`），`L = δ⁻¹`。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -25,7 +11,7 @@ open scoped Manifold ContDiff Topology ENNReal NNReal
 attribute [local instance] normedAddCommGroupTangentSpaceVectorSpace
   normedSpaceTangentSpaceVectorSpace
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -36,7 +22,6 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-/-- **M2 一般形（PROVED）**：neck band 首次出口长度。 -/
 theorem mem_band_of_riemannianEDistOf_lt_C11SP (g : SmoothRiemannianMetric ThreeModel M)
     {δ : ℝ} {c : neckBuffer δ → M} (hc : IsSmoothEmbedding NeckCylinderModel ThreeModel ∞ c)
     {L : ℝ} (hL : L ≤ δ⁻¹) {K : ℝ≥0} (hK : 0 < K)
@@ -134,10 +119,6 @@ namespace GeometricCutoffRecord
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-/-- **M2 record 形（PROVED）**：`e₂` 的 backward neck（record neck `α`，nominal radius `r`）在 stage
-`e₁.succ`（`T(e₁⁺)`，度量 `(H.event e₁).outputMetric`）的 chart：从 chart 点 `w₀`（`|w₀.1.2| ≤ h₀ < δ⁻¹`）
-出发 output 距离 `< (δ⁻¹ − h₀)·r/√2` 的点都在该 chart 的像里（`0 < T(e₂⁺) − T(e₁⁺) ≤ r²/2`，
-`δ ≤ 1/40000`）。 -/
 theorem mem_backwardNeck_range_of_dist_lt_C11SP {H : ObservedHistory.{u}}
     {parameters : CutoffParameters} {e₁ e₂ : Fin H.eventCount}
     (G₂ : GeometricCutoffRecord H e₂ parameters) (α : (H.event e₂).transition.trace.tubes.Index)
@@ -222,4 +203,4 @@ theorem mem_backwardNeck_range_of_dist_lt_C11SP {H : ObservedHistory.{u}}
 
 end GeometricCutoffRecord
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

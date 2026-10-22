@@ -1,14 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalCurvatureDerivativeBounds
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.HistorySurvivorIncomingDerivatives_P6L
 
-/-!
-# L6-B 叶子：`curvDerivNorm_scaleMetric_terminal_le_on_closedBall_of_backwardPointTrace`（`_P6L`）
-
-局部化合同 §2 (D-event)：原 `ST/TerminalCurvatureDerivativeBounds.lean:21` 的 `hbound`（stage 全局）
-只整体传给 `HistorySurvivorIncomingDerivatives:29`（球 `B(y, r/√Q) ⊆ B(x, (a+r)/√Q)`）；这里改
-footprint 形，加 `U`、`hKU : ∀ y ∈ B(x, (a+r)/√Q), y.val ∈ U`，调 `…_P6L`。证明体照抄。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -16,15 +8,11 @@ open Set DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff NNReal ENNReal
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 universe u
 variable (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
   {s : ℝ} (G : (H.stage last).IncomingSlab (H.time last) s) (L : G.TerminalLimitMetric)
 
-/-- **`_P6L`**：原
-`ObservedHistory.curvDerivNorm_scaleMetric_terminal_le_on_closedBall_of_backwardPointTrace`
-（`TerminalCurvatureDerivativeBounds:21`）。改动：`hbound` 改 footprint 形，加 `U`、
-`hKU : ∀ y ∈ B(x, (a+r)/√Q), y.val ∈ U`。结论逐字。 -/
 theorem curvDerivNorm_scaleMetric_terminal_le_on_closedBall_of_backwardPointTrace_P6L
     (hinit : G.flow.base.metric (H.time last) = H.initialMetric last)
     (x : G.terminalRegularOpen) {a r q Q θ : ℝ} {C : ℝ≥0}
@@ -76,4 +64,4 @@ theorem curvDerivNorm_scaleMetric_terminal_le_on_closedBall_of_backwardPointTrac
     hpinchFinal
     (fun z hz => hscalar z (hsub hz)) (fun z hz => htrace z (hsub hz)) hc htime m
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

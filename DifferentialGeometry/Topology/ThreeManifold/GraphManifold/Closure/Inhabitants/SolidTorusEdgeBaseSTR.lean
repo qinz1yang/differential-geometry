@@ -1,33 +1,20 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.SolidTorusEdgeCellSTR
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.RadialCircleRows
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.RadialTorusCores
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.SolidTorusEdgeCellSTR
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.RadialCircleRows
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.RadialTorusCores
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageSlimOnly74
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageGeometryH74
-
-/-!
-# S-SOLIDTORUS2 (suffix `_STR`), G2 part 4: the stage geometry and the edge facts
-
-The actual stage geometry `A` (`stageGeometry_STR Z`, for every zero family `Z`: ball zero domains,
-X135 cusp cores, empty slim stage, the edge stage of this file, the X135 circle stage), the cut
-choice `D` (`edgeBaseOpen = circleBaseOpen = ⊤`, `C₂ = {0 ≤ t ≤ 1}`, `C₁` the planar region of the
-circle base) and the cut-dependent edge facts `EdgeCutFacts74 A D` (EDP04 rank two, properness,
-whole fibre disks, compact `C₂`, the face function of its endpoints).
--/
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold.Assembly.FC39P0.SolidTorusSTR
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.SolidTorusSTR
 
-open GC.GraphManifold.Assembly.FC39P0.SolidTorusSTI GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.SolidTorusSTI DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 local instance carrierCharts_BaseSTR : ChartedSpace (EuclideanHalfSpace 3) Wc.Carrier := by
   change ChartedSpace (EuclideanHalfSpace 3) solidTorusSet.{0}
@@ -39,8 +26,6 @@ local instance carrierSmooth_BaseSTR : IsManifold (𝓡∂ 3) ∞ Wc.Carrier := 
 
 attribute [local instance] DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc
   DifferentialGeometry.Topology.Handle.closedCellIsManifold
-
-/-! ## Restricting the rank-two clause to an open base -/
 
 theorem rank_two_restrict_STR {W : CompactCarrier.{0}} (E : EdgeStage74 W)
     (V : TopologicalSpace.Opens E.Base) (x : E.restrictParent V)
@@ -75,10 +60,6 @@ theorem rank_two_restrict_STR {W : CompactCarrier.{0}} (E : EdgeStage74 W)
   · have h3 := congrArg (fun L => L v) h2
     exact h3.trans (congrArg Prod.snd hv)
 
-
-/-! ## The edge base -/
-
-/-- The identification `ℝ¹ ≃L ℝ`, `v ↦ v₀`. -/
 def e1_STR : EuclideanSpace ℝ (Fin 1) ≃L[ℝ] ℝ :=
   LinearEquiv.toContinuousLinearEquiv
     { toFun := fun v => v 0
@@ -96,7 +77,6 @@ def e1_STR : EuclideanSpace ℝ (Fin 1) ≃L[ℝ] ℝ :=
 
 theorem e1_apply_STR (v : EuclideanSpace ℝ (Fin 1)) : e1_STR v = v 0 := rfl
 
-/-- The whole edge base `⊤ ⊆ ℝ¹`, as a homeomorphism to `ℝ`. -/
 def coordHomeo_STR : (⊤ : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin 1))) ≃ₜ ℝ :=
   (openDiffeomorphOfForall (I := 𝓡 1) (⊤ : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin 1)))
     (fun _ => trivial)).toHomeomorph.trans e1_STR.toHomeomorph
@@ -104,7 +84,6 @@ def coordHomeo_STR : (⊤ : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin 1)))
 theorem coordHomeo_apply_STR (c : (⊤ : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin 1)))) :
     coordHomeo_STR c = c.val 0 := rfl
 
-/-- The compact edge base `C₂ = {0 ≤ t ≤ 1}`. -/
 def edgeC2_STR : Set (EuclideanSpace ℝ (Fin 1)) := {v | 0 ≤ v 0 ∧ v 0 ≤ 1}
 
 theorem cbase_eq_STR :
@@ -124,8 +103,6 @@ theorem frontier_cbase_STR :
   rw [cbase_eq_STR, ← coordHomeo_STR.preimage_frontier, frontier_Icc zero_le_one]
   rfl
 
-
-/-- The whole edge base as a type. -/
 abbrev Base1_STR : Type := (⊤ : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin 1)))
 
 theorem hasFDerivAt_coord_STR (a b : ℝ) (v : EuclideanSpace ℝ (Fin 1)) :
@@ -154,7 +131,6 @@ theorem mfderiv_coord_ne_zero_STR {a : ℝ} (b : ℝ) (ha : a ≠ 0) (c : Base1_
   rw [h3, mul_one] at h2
   exact ha h2
 
-/-- **FDC02 / EDP05: the face function at an endpoint of `C₂`**. -/
 theorem cbase_domain_STR : ∀ c ∈ frontier (Subtype.val ⁻¹' edgeC2_STR : Set Base1_STR),
     ∃ U : TopologicalSpace.Opens Base1_STR, c ∈ U ∧
       ∃ φ : Base1_STR → ℝ, ContMDiffOn (𝓡 1) 𝓘(ℝ, ℝ) ∞ φ U ∧ φ c = 0 ∧
@@ -195,11 +171,6 @@ theorem cbase_domain_STR : ∀ c ∈ frontier (Subtype.val ⁻¹' edgeC2_STR : S
         have hU' : 1 / 2 < c'.val 0 := hU
         exact ⟨⟨by linarith, by linarith⟩, hU⟩
 
-
-/-! ## The stage geometry `A` and the cut choice `D` -/
-
-/-- **The circle stage** of the instance: the X135 circle bundle (`z₁`-phase circles over
-`1/2 < ‖z₂‖² < 1`), without its trivializations. -/
 def circleStage_STR : StageProj74 Wc 2 where
   Base := X135Radial.radialCircleBundle.Base
   parent := X135Radial.radialCircleBundle.domain
@@ -208,7 +179,6 @@ def circleStage_STR : StageProj74 Wc 2 where
   proj_smooth := X135Radial.radialCircleBundle.proj_smooth
   proj_submersion := X135Radial.radialCircleBundle.proj_submersion
 
-/-- **`A`: the actual stage geometry** of the solid torus instance (any zero family `Z`). -/
 def stageGeometry_STR (Z : ZeroDomains Wc) : SmoothStageGeometry74 Wc X135Radial.boundary where
   zero := Z
   cusp := X135Radial.radialCuspCores
@@ -216,10 +186,8 @@ def stageGeometry_STR (Z : ZeroDomains Wc) : SmoothStageGeometry74 Wc X135Radial
   edge := edgeStage_STR
   circle := circleStage_STR
 
-/-- The complex coordinate `z₂` of a point of the circle base. -/
 def qOfBase_STR (b : circleStage_STR.Base) : ℂ := modelPlaneComplex b.val.val
 
-/-- The remaining circle base `C₁ = {5/8 ≤ |q|² ≤ 15/16, Re q ≤ κ}`. -/
 def circleC1_STR : Set circleStage_STR.Base :=
   {b | 5 / 8 ≤ ‖qOfBase_STR b‖ ^ 2 ∧ ‖qOfBase_STR b‖ ^ 2 ≤ 15 / 16 ∧ (qOfBase_STR b).re ≤ 4 / 5}
 
@@ -234,8 +202,6 @@ theorem slimReq_STR : (SlimStage74.empty Wc).slabImage ∪ (SlimStage74.empty Wc
   change (∅ : Set PEmpty.{1}) ∪ ∅ ⊆ interior ∅
   simp
 
-/-- **`D`: the cut choice** (`K₃ = D₃ = ∅`, `C₂ = {0 ≤ t ≤ 1}`, `C₁` planar, both open bases
-`⊤`). -/
 def cutChoice_STR (Z : ZeroDomains Wc) : StageCutChoice74 (stageGeometry_STR Z) where
   K₃ := ∅
   D₃ := ∅
@@ -253,8 +219,6 @@ def cutChoice_STR (Z : ZeroDomains Wc) : StageCutChoice74 (stageGeometry_STR Z) 
   C₂_sub := fun _ _ => trivial
   C₁_sub := fun _ _ => trivial
   edgeBaseOpen_empty := fun h => absurd h edgeC2_nonempty_STR
-
-/-! ## The edge facts over the good open base -/
 
 theorem edgeFacts_proper_STR (Z : ZeroDomains Wc)
     (K : Set (cutChoice_STR Z).edgeBaseOpen) (hK : IsCompact K) :
@@ -274,7 +238,6 @@ theorem edgeFacts_proper_STR (Z : ZeroDomains Wc)
       Subtype.ext hkv.symm
     rw [this]
     exact hk
-
 
 theorem edgeFacts_fibre_STR (Z : ZeroDomains Wc) (c : (cutChoice_STR Z).edgeBaseOpen) :
     ∃ φ : ClosedCell 2 → Wc.Carrier, IsSmoothEmbedding (𝓡∂ 2) Wc.model ∞ φ ∧
@@ -302,7 +265,6 @@ theorem edgeFacts_fibre_STR (Z : ZeroDomains Wc) (c : (cutChoice_STR Z).edgeBase
     rw [edgeProj_val_STR] at h0
     exact h0
 
-/-- **The cut-dependent edge facts over `edgeBaseOpen = ⊤`.** -/
 theorem edgeFacts_STR (Z : ZeroDomains Wc) :
     EdgeCutFacts74 (stageGeometry_STR Z) (cutChoice_STR Z) where
   rank_two x hx := rank_two_restrict_STR edgeStage_STR ⊤ x (edgeRank_two_STR _ hx)
@@ -311,4 +273,4 @@ theorem edgeFacts_STR (Z : ZeroDomains Wc) :
   cbase_compact := cbase_compact_STR
   cbase_domain := cbase_domain_STR
 
-end GC.GraphManifold.Assembly.FC39P0.SolidTorusSTR
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.SolidTorusSTR

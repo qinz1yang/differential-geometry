@@ -1,17 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.CapComponentDiffeomorph
 
-/-!
-# The uncapping diffeomorphism with its core formula
-
-Lane BR, tier R7, first step (review 26 §7.2). `exists_pairedBallQuotient_diffeomorph` gives the
-diffeomorphism from the paired-ball quotient of the capped components onto the source manifold
-only as `Nonempty`. Its construction is the paired-ball uncapping homeomorphism followed by the
-uncapping homeomorphism `U₀` of `exists_uncapping_homeomorph_localDiffeomorph`, which is the
-identity on the tube core. `exists_pairedBallQuotient_diffeomorph_core` re-runs that construction
-and keeps the formula: a point of the all-core of the punctured capped components whose value is
-the core inclusion of a core point `y` goes to `y` itself.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -21,7 +9,7 @@ open scoped Manifold ContDiff
 
 universe u
 
-namespace GC.Seifert.RelativeNormalization
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 private abbrev IC := (𝓡 2).prod 𝓘(ℝ, ℝ)
@@ -141,4 +129,4 @@ theorem exists_pairedBallQuotient_diffeomorph_core
   rw [h2]
   exact E.capping.uncappingInteriorMap_core U hUcore y
 
-end GC.Seifert.RelativeNormalization
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization

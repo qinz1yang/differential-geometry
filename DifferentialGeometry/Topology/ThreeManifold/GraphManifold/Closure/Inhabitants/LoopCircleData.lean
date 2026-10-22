@@ -1,17 +1,11 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopSublevelExact
-
-/-!
-The actual first-Clifford circle region has its genuine compact cornered base and common rounding.
-Its full global defining family and both original rim corners give the native CircleRegion datum.
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopSublevelExact
 
 set_option autoImplicit false
 noncomputable section
-open Set Function Metric Manifold DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint
-open GC.GraphManifold
+open Set Function Metric Manifold DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 private theorem regionData_boolPairwise : Pairwise fun b b' : Bool =>
     Disjoint (loopBaseCorner b).target (loopBaseCorner b').target := by
@@ -87,4 +81,4 @@ theorem loopCircleRegionData_region : loopCircleRegionData.region = loopCircleRe
 theorem loopCircleRegionData_rounded : loopCircleRegionData.rounded = loopRoundedShell :=
   loopCircleLift_rounded
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

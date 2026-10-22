@@ -8,7 +8,7 @@ set_option autoImplicit false
 open Set Filter Metric
 open scoped Topology
 open DifferentialGeometry.Geometry.Comparison.Toponogov
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 universe u v w
 
@@ -140,4 +140,4 @@ theorem exists_prescribed_one_dimensional_model_parameter
   obtain ⟨i, G, hGcoord⟩ := (hG e he heone).exists
   exact hbadG (χ i) ⟨W, mW, q, hpW, hcW, hcompW, hdimW, hsegW, G, hGcoord⟩
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

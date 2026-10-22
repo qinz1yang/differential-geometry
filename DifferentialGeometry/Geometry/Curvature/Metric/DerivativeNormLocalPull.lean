@@ -5,16 +5,6 @@ import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
 import DifferentialGeometry.Topology.Manifold.OpenSubtype
 import DifferentialGeometry.Topology.SigmaCompactOpen
 
-/-!
-# Curvature derivative norms under a (not necessarily injective) local isometry (lane BDRY-INST)
-
-`curvatureDerivativeNorm_of_injective_local_isometry` needs a global injectivity. A local
-diffeomorphism is injective on the source of each of its local charts; restricting the pulled
-back metric to that open source gives the same norm at every point:
-
-`curvatureDerivativeNorm (localPullMetric g f hf) k x = curvatureDerivativeNorm g k (f x)`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -38,8 +28,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 private local instance : CompleteSpace F := FiniteDimensional.complete ℝ F
 
-/-- The curvature derivative norms of a locally pulled back metric are those of the target at
-the image point (any local diffeomorphism; no injectivity). -/
 theorem curvatureDerivativeNorm_localPullMetric_INST
     (g : SmoothRiemannianMetric J N) (f : M → N) (hf : IsLocalDiffeomorph I J ∞ f)
     (k : ℕ) (x : M) :

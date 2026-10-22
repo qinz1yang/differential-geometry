@@ -2,12 +2,6 @@ import DifferentialGeometry.Geometry.Exponential.Flat.OrderThreeAxis
 import DifferentialGeometry.Geometry.Exponential.Flat.InvolutionAxis
 import DifferentialGeometry.Geometry.Exponential.Flat.CrystallographicOrders
 
-/-!
-The actual crystallographic order cases reduce every nontrivial rotation to a nontrivial
-involution or order-three square. Its fixed space is one-dimensional, and a normalizer
-preserves the actual unoriented screw axis of a free affine lattice group.
--/
-
 set_option autoImplicit false
 
 noncomputable section

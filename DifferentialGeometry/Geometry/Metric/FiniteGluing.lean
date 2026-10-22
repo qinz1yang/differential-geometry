@@ -47,7 +47,6 @@ private theorem tangentCoordChange_opens_finite {V : Opens M} (p q x : V)
   exact hev.fderivWithin_eq
     (hev.eq_of_nhdsWithin ⟨(chartAt H (p : M)) (x : M), rfl⟩)
 
-
 private theorem symmL_opens_eq {V : Opens M} (p x : V)
     (hx : (x : M) ∈ (chartAt H (p : M)).source) :
     (trivializationAt E (TangentSpace I : V → Type _) p).symmL ℝ x =
@@ -104,7 +103,6 @@ private theorem contMDiffAt_bilinear_of_restrict
     rw [Opens.chartAt_eq, OpenPartialHomeomorph.subtypeRestr_source] at hy
     exact hy
   exact (bilinear_trivialization_opens b x y hya).symm
-
 
 theorem exists_unique_contMDiffMetric_of_open_cover
     {n : ℕ∞ω} {ι : Type*} (U : ι → Opens M)

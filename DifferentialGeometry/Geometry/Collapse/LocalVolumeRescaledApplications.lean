@@ -7,7 +7,7 @@ noncomputable section
 open Set Metric Filter Real
 open scoped Manifold ContDiff ENNReal Topology
 open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Comparison.Toponogov GC.MetricGeometry
+open DifferentialGeometry.Geometry.Comparison.Toponogov DifferentialGeometry.MetricGeometry
 namespace DifferentialGeometry.Geometry.Collapse
 universe u v
 variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -17,7 +17,6 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [∀ n, ChartedSpace H (Z n)] [∀ n, IsManifold I ∞ (Z n)]
   [∀ n, SigmaCompactSpace (Z n)] [∀ n, CompleteSpace (Z n)]
 
-/-- The actual cubes and volume bound hold on one tail of the original convergence. -/
 theorem exists_rescaled_cubes_and_volume_on_original_sequence
     (hdim : Module.finrank ℝ E = 3)
     (g : ∀ n, SmoothRiemannianMetric I (Z n))
@@ -54,7 +53,6 @@ theorem exists_rescaled_cubes_and_volume_on_original_sequence
   obtain ⟨y, c, d, hy, _, _, _, _, _, _, hcdi, hyanc, hcube, hlip⟩ := hn
   exact ⟨y, c, d, hy, hcdi, hyanc, hcube, hlip, hnv⟩
 
-/-- LC05 selects one actual limit; LC12–15 then apply to that same subsequence. -/
 theorem exists_rescaled_pointed_limit_with_local_cubes_and_volume
     (hdim : Module.finrank ℝ E = 3)
     (g : ∀ n, SmoothRiemannianMetric I (Z n))

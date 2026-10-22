@@ -3,17 +3,6 @@ import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.Colla
 import DifferentialGeometry.Topology.InvarianceOfDomainManifold
 import DifferentialGeometry.Topology.Compactness.Nonvanishing
 
-/-!
-# Helpers for the collar straightening
-
-* `Diffeomorph.boundaryRestrict`: a `C^k` diffeomorphism (`1 ≤ k`) of manifolds with boundary
-  restricts to a `C^k` diffeomorphism of the boundaries (as boundaryless manifolds);
-* `exists_pos_forall_le_mem_of_boundary_subset`: a property holding on an open neighbourhood of
-  the boundary of a compact manifold holds on a sublevel `{r ≤ η}` of a defining function;
-* `isOpen_image_of_injOn_interior`: invariance of domain on the interior: a continuous map,
-  injective on an open set of interior points, has open image.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -37,7 +26,6 @@ theorem Diffeomorph.isBoundaryPoint_apply_iff {k : ℕ∞ω} (hk : 1 ≤ k)
   (((h.isLocalDiffeomorph x).isBoundaryPoint_iff
     (lt_of_lt_of_le zero_lt_one hk).ne')).symm
 
-/-- The restriction of a `C^k` diffeomorphism (`1 ≤ k ≤ ∞`) to the boundaries. -/
 def Diffeomorph.boundaryRestrict {k : ℕ∞ω} (hk : 1 ≤ k) (hk' : k ≤ ∞)
     (h : A ≃ₘ^k⟮𝓡∂ (n + 1), 𝓡∂ (n + 1)⟯ B) :
     BoundaryManifold (𝓡∂ (n + 1)) A ≃ₘ^k⟮HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1)),
@@ -64,8 +52,6 @@ theorem Diffeomorph.boundaryRestrict_apply_coe {k : ℕ∞ω} (hk : 1 ≤ k) (hk
   rfl
 
 omit [IsManifold (𝓡∂ (n + 1)) ∞ A] in
-/-- A property holding on an open neighbourhood `O` of the boundary of a compact manifold holds on
-a sublevel `{r ≤ η}`, `η > 0`, of any continuous `r` vanishing exactly on the boundary. -/
 theorem exists_pos_forall_le_mem_of_boundary_subset [CompactSpace A] {r : A → ℝ}
     (hr : Continuous r) (hrzero : ∀ x, r x = 0 ↔ (𝓡∂ (n + 1)).IsBoundaryPoint x) {O : Set A}
     (hO : IsOpen O) (hbO : (𝓡∂ (n + 1)).boundary A ⊆ O) :
@@ -80,7 +66,6 @@ theorem exists_pos_forall_le_mem_of_boundary_subset [CompactSpace A] {r : A → 
   linarith
 
 omit [IsManifold (𝓡∂ (n + 1)) ∞ A] [IsManifold (𝓡∂ (n + 1)) ∞ B] in
-/-- **Invariance of domain on the interior.** -/
 theorem isOpen_image_of_injOn_interior {f : A → B} {W : Set A} (hW : IsOpen W)
     (hf : ContinuousOn f W) (hinj : InjOn f W)
     (hWi : ∀ x ∈ W, (𝓡∂ (n + 1)).IsInteriorPoint x) : IsOpen (f '' W) := by

@@ -10,11 +10,9 @@ open scoped NNReal Topology
 
 namespace DifferentialGeometry.Topology
 
-/-- Change radius along each unit direction; the choice of direction at zero is harmless. -/
 def radialProfile (R : loopCircle → ℝ) (z : ℂ) : ℂ :=
   R (polarAnnulusCoordinates z).2 • z
 
-/-- The reciprocal radial change on the same directions. -/
 def radialProfileInv (R : loopCircle → ℝ) (z : ℂ) : ℂ :=
   radialProfile (fun θ => (R θ)⁻¹) z
 
@@ -134,7 +132,6 @@ private theorem reciprocal_radius_lipschitz {R : loopCircle → ℝ} {K : ℝ≥
       change _ ≤ (4 * (K : ℝ)) * dist x y
       linarith
 
-
 private theorem radialProfile_lipschitz_of_bound {R : loopCircle → ℝ} {K B : ℝ≥0}
     (hR : LipschitzWith K R) (hB : ∀ θ, ‖R θ‖ ≤ B) :
     LipschitzWith (2 * (K + B) + B) (radialProfile R) := by
@@ -151,7 +148,6 @@ private theorem radialProfile_lipschitz_of_bound {R : loopCircle → ℝ} {K B :
     rw [smul_comm, radialDirection_reconstruct]
   rwa [heq] at hcone
 
-/-- A bounded Lipschitz radius profile gives a global Lipschitz radial change, including zero. -/
 theorem radialProfile_lipschitz {R : loopCircle → ℝ} {K : ℝ≥0}
     (hR : LipschitzWith K R) (hlo : ∀ θ, 1 / 2 ≤ R θ) (hhi : ∀ θ, R θ ≤ 1) :
     LipschitzWith (2 * K + 3) (radialProfile R) := by
@@ -160,7 +156,6 @@ theorem radialProfile_lipschitz {R : loopCircle → ℝ} {K : ℝ≥0}
     exact hhi θ
   convert radialProfile_lipschitz_of_bound hR hb using 1; ring
 
-/-- The reciprocal radial map is globally Lipschitz under the same positive lower bound. -/
 theorem radialProfileInv_lipschitz {R : loopCircle → ℝ} {K : ℝ≥0}
     (hR : LipschitzWith K R) (hlo : ∀ θ, 1 / 2 ≤ R θ) :
     LipschitzWith (8 * K + 6) (radialProfileInv R) := by
@@ -174,7 +169,6 @@ theorem radialProfileInv_lipschitz {R : loopCircle → ℝ} {K : ℝ≥0}
   convert radialProfile_lipschitz_of_bound (reciprocal_radius_lipschitz hR hlo) hb using 1;
     ring
 
-/-- The inner star disk is closed and therefore measurable; no differentiability at zero is used. -/
 theorem isClosed_radialProfile_star {R : loopCircle → ℝ} {K : ℝ≥0}
     (hR : LipschitzWith K R) (hlo : ∀ θ, 1 / 2 ≤ R θ) :
     IsClosed {z : ℂ | ‖z‖ ≤ R (polarAnnulusCoordinates z).2} := by

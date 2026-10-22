@@ -11,7 +11,7 @@ open Set Bundle Manifold TopologicalSpace MeasureTheory
 open DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Geometry.Measure
 open scoped Manifold ContDiff ENNReal Topology
-namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.StandardCap
 
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev IC := (𝓡 2).prod 𝓘(ℝ)
@@ -105,4 +105,4 @@ theorem exists_insertedMetric_scaled_cap_volume_bound (A : ℝ) (hA : 0 < A) :
   rw [hdim]
   exact mul_le_mul' le_rfl (hb B hAB hB η hη h hin)
 
-end DifferentialGeometry.PDE.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.StandardCap

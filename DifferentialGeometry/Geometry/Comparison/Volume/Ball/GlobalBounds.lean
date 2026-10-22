@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Comparison.Volume.Ball.Basic
+
 open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
@@ -1413,7 +1414,6 @@ theorem metricBall_vol_ge [PseudoMetricSpace M]
   exact le_trans
     (coordBall_vol_ge (I := I) g p hball_target hdens)
     (MeasureTheory.measure_mono hcoord_subset)
-
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem metricBall_vol_ge_sc [PseudoMetricSpace M]

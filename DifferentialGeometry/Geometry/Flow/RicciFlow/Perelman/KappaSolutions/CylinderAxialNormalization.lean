@@ -7,7 +7,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Manifold
 open DifferentialGeometry.Geometry
@@ -40,7 +40,6 @@ def cylinderAxialScale (c : ℝ) (hc : c ≠ 0) :
 @[simp] theorem cylinderAxialScale_apply (c : ℝ) (hc : c ≠ 0)
     (x : SpatialNeckCylinder) : cylinderAxialScale c hc x = (x.1, c * x.2) := rfl
 
-
 theorem cylinderAxialScale_symm (c : ℝ) (hc : c ≠ 0) :
     (cylinderAxialScale c hc).symm = cylinderAxialScale c⁻¹ (inv_ne_zero hc) := by
   apply _root_.Diffeomorph.ext
@@ -50,7 +49,6 @@ theorem cylinderAxialScale_symm (c : ℝ) (hc : c ≠ 0) :
 theorem cylinderAxialScale_central (c : ℝ) (hc : c ≠ 0)
     (y : SpatialNeckSphere) : cylinderAxialScale c hc (y, 0) = (y, 0) := by
   simp only [cylinderAxialScale_apply, mul_zero]
-
 
 theorem cylinderAxialScale_mfderiv (c : ℝ) (hc : c ≠ 0)
     (x : SpatialNeckCylinder) (V : TangentSpace SpatialNeckCylinderModel x) :
@@ -136,6 +134,6 @@ theorem cylinderAxialScale_normalized_doubleSphereCylinderMetric :
   simp only [scaleMetric_inner]
   ring
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

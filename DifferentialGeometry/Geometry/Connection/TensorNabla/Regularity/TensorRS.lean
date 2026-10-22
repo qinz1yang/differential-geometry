@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Connection.TensorNabla.Regularity.Tensor0S
+
 open DifferentialGeometry.Tensor.Multilinear
 
 namespace DifferentialGeometry

@@ -1,24 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14Producer
 import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.LPA05LocalComparisonCappedWitness
 
-/-!
-# The C14 producer EXPORTING LPA02's joint witness and the zero-ball selection (lane FC39-WIT)
-
-External review 52, §3.2: the validity slot `lpa02V` keeps LPA02's full joint witness in the SAME
-producer chain as the final family, with the finite zero family selected from it.
-
-`eventually_nonempty_localChartPacketsC14_WIT`: the statement of
-`eventually_nonempty_localChartPacketsC14` (every clause verbatim, the same tail) with, on that
-tail, `Lpa02WitnessV2 (g i) K Λ w εr e T V δ` and the family `P` whose zero balls are selected
-from that witness (`P.zero` is LPA05's selected family `Z`; the ONE LPA02 call is the one inside
-`lpa05_selected_zero_packets_capped_WIT`). The proof is the accepted one (generated from
-`LocalChartPacketsC14Producer.lean` by `build-logs/scratch/FC39-WIT/gen_g2.py`) with
-`lpa05_selected_zero_packets_capped_WIT` in place of `lpa05_selected_zero_packets_capped_FAM`
-and the two outputs passed on.
-
-Consumer: `eventually_nonempty_localChartPacketsC14_of_WIT` (the old statement follows).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -29,7 +11,7 @@ open DifferentialGeometry.Topology.Ehresmann
 open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
-open GC.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
+open DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Topology
@@ -48,11 +30,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-- **The C14 producer exporting LPA02's joint witness and the selection.** The statement of
-`eventually_nonempty_localChartPacketsC14` (every clause verbatim, the same tail) with, on that
-tail, the per-member joint witness `Lpa02WitnessV2 (g i) K Λ w εr e T V δ` of the ONE LPA02 call
-inside LPA05, and the family `P` (instead of `Nonempty`) whose zero balls are selected from it:
-radius `t ρ(c)`, `t ∈ [T, V]`, `Lpa02WitnessAtV2 (g i) K εr e δ c (ρ c) t`. -/
 theorem eventually_nonempty_localChartPacketsC14_WIT (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ → ℝ)
     (hA : ∀ C v, 0 < C → 0 < v → v < 4 * Real.pi / 3 → 0 < A C v) :
     ∃ a₂ : ℝ, 0 < a₂ ∧ ∀ γ : ℝ, 0 < γ → γ < 1 / 10 → ∃ β₀ : ℝ, 0 < β₀ ∧ β₀ ≤ a₂ ∧
@@ -151,9 +128,6 @@ theorem eventually_nonempty_localChartPacketsC14_WIT (K : ℕ) (hK : 10 ≤ K) (
     zero_curvature := hZcurv
     edge_section := fun j hj => (hDS j hj).choose_spec.2 }, hsel⟩
 
-/-- **Consumer: the old statement follows.** `eventually_nonempty_localChartPacketsC14_WIT`
-implies the statement of `eventually_nonempty_localChartPacketsC14`
-(C14 producer; drop the witness and the selection). -/
 theorem eventually_nonempty_localChartPacketsC14_of_WIT (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ → ℝ)
     (hA : ∀ C v, 0 < C → 0 < v → v < 4 * Real.pi / 3 → 0 < A C v) :
     ∃ a₂ : ℝ, 0 < a₂ ∧ ∀ γ : ℝ, 0 < γ → γ < 1 / 10 → ∃ β₀ : ℝ, 0 < β₀ ∧ β₀ ≤ a₂ ∧

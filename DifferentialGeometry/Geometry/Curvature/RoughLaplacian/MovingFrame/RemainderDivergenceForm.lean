@@ -6,9 +6,7 @@ open DifferentialGeometry.TensorMetric
 open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Geometry.Curvature
 
-
 noncomputable section
-
 
 open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle MeasureTheory
 open scoped Manifold Topology ContDiff BigOperators

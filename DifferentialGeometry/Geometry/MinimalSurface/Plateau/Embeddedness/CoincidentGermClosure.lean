@@ -14,8 +14,6 @@ open scoped Topology ContDiff Manifold
 
 namespace CuspIncompressibility.ConsumerAudit
 
--- Internal receiving mechanics for the actual collision closure theorem below.
--- These do not constitute a separate public supplier packet.
 private theorem range_fderiv_le_of_coincident_germ_limit
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     {X : ℂ → E} {s : Set ℂ} (hs : IsOpen s) (hX : ContDiffOn ℝ ∞ X s)
@@ -148,11 +146,6 @@ private theorem fixed_isothermal_zero_germ_of_coincident_pair_limit
     rw [e.symm_map_nhds_eq hnE]
   exact mem_interior_iff_mem_nhds.mpr (hi.eventually hw)
 
-/-- Coincident image germs of the actual disk persist at a distinct regular
-interior collision limit. Limit nontransversality is derived from a smooth
-local left inverse; the single nodal supplier application then retains its
-fixed original graph and isothermal witnesses. This is a local closure result,
-not exclusion of all collisions or global embeddedness. -/
 theorem morrey_image_germs_eq_of_regular_interior_collision_limit
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     {M : Type*} [TopologicalSpace M] [ChartedSpace E M]
@@ -339,10 +332,6 @@ end CuspIncompressibility.ConsumerAudit
 
 namespace IMS03Embeddedness
 
-/-- Relative closedness of the actual coincident-germ relation inside the
-ordered collision space. Full rank belongs to this global receiving layer;
-the analytic limit argument does not assume all collisions nontransverse.
-Boundary singleton fibers are supplied by the original trace and extension. -/
 theorem actual_morrey_coincident_germ_pairs_isClosed
     {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]

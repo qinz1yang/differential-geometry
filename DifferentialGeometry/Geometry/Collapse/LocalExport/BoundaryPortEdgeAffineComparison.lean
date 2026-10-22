@@ -2,24 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeChartT
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortBlockBudgets
 import DifferentialGeometry.Geometry.Fibration.ActualEdgeAffineComparisonApplications
 
-/-!
-# EGP04 on the boundary family: the listed `edgeB` charts (lane B-PORT-EDGE, G1)
-
-GENERATED from `Geometry/Fibration/ActualEdgeAffineComparison.lean` (sections `Pair`, `Row`) and
-`…/ActualEdgeAffineComparisonApplications.lean` by `build-logs/scratch/B-PORT-EDGE/gen_egp04e.py`
-(tables of `portedge.py`); do not edit by hand, re-run the script.
-
-EGP04's (EC) value AND derivative clauses for every listed `edgeB` chart `j ∈ J_e(i)` on
-`D_i = B(i, 20Δρ(i))` (`egp04_edge_pair_KC2_BAUGP`, row `egp04_edge_BAUGP`, consumer
-`egp04_edge_at_centre_BAUGP`) on the enriched boundary base family. Substitution table as in
-`BoundaryPortEdgeComparisonList.lean`; the edge coordinate's Lipschitz bound is lane B-PORT-A's
-`EdgeFamilyOn.coord_lipschitz_KA2_BAUGP`; FC18 (ii) is BAUG-A's
-`LocalPacketsOnB.tsupport_edgeB_cutoff_subset_BAUGA`. Reused unchanged (generic):
-`sqrt_inv_sq_mul_KC2`, `abs_sub_le_of_common_unit_KC2`, `exists_raw_offset_lift_KC2`,
-`egp04_riesz_budget_KC2`. This supersedes no boundary statement: the value clause alone was
-`egp04_edgeB_value_BFRZ` (lane B-EGP04-EC).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -27,7 +9,7 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Analysis
 
@@ -51,8 +33,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
 
-/-- The derivative of an edge coordinate in reference units: `|s_j dη_j(w)| ≤ (1 + σ)√(R_i⁻² g)`
-on the chart ball. -/
 theorem EdgeFamilyOn.abs_deriv_le_KC2_BAUGP
     (F : EdgeFamilyOn X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc U₁ U₂) (hσ : 0 ≤ 1 + σc) {i j : X}
     (hj : j ∈ F.centres) {x : X} (hx : x ∈ ball j (100 * Δ * ρ j)) (w : TangentSpace 𝓘(ℝ, E3) x) :
@@ -72,8 +52,6 @@ theorem EdgeFamilyOn.abs_deriv_le_KC2_BAUGP
     _ = (1 + σc) * ((ρ i)⁻¹ * Real.sqrt (g.inner x w w)) := by
         field_simp
 
-/-- **EGP04 for one listed edge chart** (`j ∈ J_e`), given EGP03's (ER) with the sign `a` on
-`B(i, 600Δρ(i))`: on `D_i = B(i, 20Δρ(i))` the value and the derivative clauses of (EC). -/
 theorem egp04_edge_pair_KC2_BAUGP
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     {θ E a : ℝ} (hΔ : 1 ≤ Δ) (hθ : 0 < θ) (hθ1 : θ < 1) (hΛ : 0 ≤ Λ)
@@ -117,7 +95,7 @@ theorem egp04_edge_pair_KC2_BAUGP
   have habs : |a| = 1 := by rcases ha with rfl | rfl <;> simp
   have hsj : 0 < ρ j / ρ i := div_pos hrj hri
   refine ⟨?_, ?_⟩
-  · -- the value clause
+  ·
     have hvj := L.edgeB.value_KC2_BAUGP hjc hx100j
     have hvi := L.edgeB.value_KC2_BAUGP hi hx100i
     have hμΔ0 : 0 < μ * Δ := lt_of_le_of_lt (abs_nonneg _) hvi
@@ -126,7 +104,7 @@ theorem egp04_edge_pair_KC2_BAUGP
     have h1 : ρ j / ρ i * (μ * Δ) ≤ 101 / 100 * (μ * Δ) :=
       mul_le_mul_of_nonneg_right hs2.le hμΔ0.le
     linarith only [hval, h1, hμ, hθ, hE, hθ2]
-  · -- the derivative clause
+  ·
     obtain ⟨Bi, mBi, qi, ψ, hψx⟩ := exists_edge_split_KC2_BAUGP L.edgeB hi
     have hb0 : 0 < b := @KleinerLottApprox.error_pos X (WithLp 2 (ℝ × Bi))
       (mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri)) _ i _ b ψ
@@ -150,7 +128,6 @@ theorem egp04_edge_pair_KC2_BAUGP
     change abs ((ρ i)⁻¹ * dist x y - |400 * Δ * a|) < 3 * b at hyd
     rw [hψx, hψx] at hyu
     rw [h400] at hyR hyd
-    -- the endpoint `y`
     have hyiR : (ρ i)⁻¹ * dist y i < 441 * Δ := by linarith only [hyR, hxiR, hb1]
     have hyi : dist y i < 441 * Δ * ρ i := by
       rw [inv_mul_lt_iff₀ hri] at hyiR
@@ -184,13 +161,11 @@ theorem egp04_edge_pair_KC2_BAUGP
     have hsepj : 100 * Δ * ρ j < dist x y := by
       have h' := mul_lt_mul_of_pos_left hρji hΔ0
       linarith only [h', hdxy, hΔρi]
-    -- one minimizing direction of the reference metric and the two original tests
     obtain ⟨v, hv, hgeo⟩ := exists_minimizing_direction_KC2_BAUGP g hmetric hri hxy
     have hti := L.edgeB.test_at_scale_KC2_BAUGP hi hri hx100i hy1000i hsepi v hv hgeo
     have htj := L.edgeB.test_at_scale_KC2_BAUGP hjc hri hx100j hy1000j hsepj v hv hgeo
     rw [div_self hri.ne', one_mul, one_mul] at hti
     have hσc0 : 0 < σc := lt_of_le_of_lt (abs_nonneg _) hti
-    -- the gains
     set Gi := a * (egpRaw_BAUGP L.edgeB i y - egpRaw_BAUGP L.edgeB i x) with hGi
     set Gj := ρ j / ρ i * (egpRaw_BAUGP L.edgeB j y - egpRaw_BAUGP L.edgeB j x) with hGj
     have hGi1 : 400 * Δ - 2 * b ≤ Gi := by
@@ -234,7 +209,6 @@ theorem egp04_edge_pair_KC2_BAUGP
     have hεθ : εs < θ ^ 2 / 10 ^ 6 := by
       have : 0 < θ ^ 2 := by positivity
       linarith only [hεs, hσc, hfrac, this]
-    -- the norm bounds in reference units
     have hσ1 : 0 ≤ 1 + σc := by linarith only [hσc0]
     have hDj : ∀ w : TangentSpace 𝓘(ℝ, E3) x,
         |((ρ j / ρ i) • mvfderiv 𝓘(ℝ, E3) (L.edgeB.coord_BAUGA j) x) w| ≤
@@ -268,13 +242,6 @@ end Pair
 
 section Row
 
-/-- **EGP04 (EC) for the listed edge charts on the actual family.** For `0 < θ < 1` there are a
-curvature radius `Lc` and a raw quality `η₀` (EGP03 at `E = θ²/10⁸`, and `η₀ ≤ θ²/10⁸, 1/(1000L)`)
-such that for every actual family `L` with EGP03's hypotheses, the tangential quality
-`σc ≤ θ²/10⁸` and the separate value error `μΔ < θ/100`, every edge centre `i` and every
-`j ∈ J_e` have one sign `a` with, on `D_i = B(i, 20Δρ(i))`,
-`|s_j η_j − (a η_i + s_j u_j(i))| < θ` and `|s_j dη_j(w) − a dη_i(w)| < θ` for every unit vector
-`w` of `ρ(i)⁻² g`. -/
 theorem egp04_edge_BAUGP {Δ β₂ θ : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1 / 1000000)
     (hθ : 0 < θ) (hθ1 : θ < 1) :
     ∃ Lc η₀ : ℝ, 0 < Lc ∧ 0 < η₀ ∧
@@ -309,8 +276,6 @@ theorem egp04_edge_BAUGP {Δ β₂ θ : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β�
 
 end Row
 
-
-/-- **Consumer of `egp04_edge_BAUGP`**: (EC) at the reference centre `p_i ∈ D_i`. -/
 theorem egp04_edge_at_centre_BAUGP {Δ β₂ θ : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂)
     (hβ₂1 : β₂ < 1 / 1000000) (hθ : 0 < θ) (hθ1 : θ < 1) :
     ∃ Lc η₀ : ℝ, 0 < Lc ∧ 0 < η₀ ∧

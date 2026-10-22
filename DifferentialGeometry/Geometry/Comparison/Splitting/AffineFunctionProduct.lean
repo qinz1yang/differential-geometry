@@ -29,16 +29,13 @@ variable (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := 
   (hunit : ∀ p, g.inner p (gradientFun (I := I) g b p) (gradientFun (I := I) g b p) = 1)
   (hH : ∀ p, hessFun (I := I) g b p = 0)
 
-
 def affineZeroLevelRetraction (x : M) : {p : M // b p = 0} :=
   ⟨affineGradientFlow (I := I) g hEnorm b x (-b x), by
     rw [affineFunction_flow_eq_add (I := I) g hEnorm hb hunit hH, add_neg_cancel]⟩
 
-
 theorem affineZeroLevelRetraction_coe (x : M) :
     (affineZeroLevelRetraction (I := I) g hEnorm hb hunit hH x : M) =
       affineGradientFlow (I := I) g hEnorm b x (-b x) := rfl
-
 
 theorem affineZeroLevelRetraction_inclusion (p : {q : M // b q = 0}) :
     affineZeroLevelRetraction (I := I) g hEnorm hb hunit hH p.1 = p := by
@@ -77,7 +74,6 @@ def affineFunctionZeroLevelDiffeomorph (p₀ : {q : M // b q = 0}) :
           contMDiff_fst))
   · exact (affineZeroLevelRetraction_contMDiff (I := I) g hEnorm hb hunit hH p₀).prodMk hb
 
-
 theorem affineFunctionZeroLevelDiffeomorph_apply
     (p₀ p : {q : M // b q = 0}) (t : ℝ) :
     let _ := affineZeroLevelChartedSpace (I := I) g hEnorm hb hunit hH p₀
@@ -85,7 +81,6 @@ theorem affineFunctionZeroLevelDiffeomorph_apply
       affineGradientFlow (I := I) g hEnorm b p.1 t := by
   let _ := affineZeroLevelChartedSpace (I := I) g hEnorm hb hunit hH p₀
   rfl
-
 
 theorem affineFunctionZeroLevelDiffeomorph_symm_apply
     (p₀ : {q : M // b q = 0}) (x : M) :
@@ -118,7 +113,6 @@ theorem affineZeroLevel_inclusion_mfderiv_leftInverse (p₀ : {q : M // b q = 0}
     funext (affineZeroLevelRetraction_inclusion (I := I) g hEnorm hb hunit hH)
   rw [hid, mfderiv_id] at h
   exact h.symm
-
 
 theorem affineZeroLevel_inclusion_mfderiv_injective (p₀ : {q : M // b q = 0}) :
     let _ := affineZeroLevelChartedSpace (I := I) g hEnorm hb hunit hH p₀

@@ -1,6 +1,5 @@
 import DifferentialGeometry.Analysis.ODE.Flow.HigherRegularity.FiniteOrder
 
-
 noncomputable section
 
 open Set Function Filter Metric Asymptotics Real
@@ -72,7 +71,6 @@ theorem contDiffOn_partial_fderiv_of_succ
     rw [hpostL_apply]
     exact h
   exact hcomp_Ck.congr heq
-
 
 omit [CompleteSpace E] in
 lemma partial_fderiv_eq_comp_inr_on_open

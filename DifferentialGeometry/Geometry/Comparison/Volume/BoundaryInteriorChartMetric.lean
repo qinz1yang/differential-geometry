@@ -2,11 +2,6 @@ import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorChartMap
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorMetric
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
 
-/-!
-The actual original true-interior chart is a local isometry into the genuine pole chart metric.
-The tensor extension identity, original chart inverse and interior metric transport prove it.
--/
-
 set_option autoImplicit false
 
 noncomputable section

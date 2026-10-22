@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Exponential.NormalCoordinates.Framed
 import Mathlib.Basic.ENNReal.Real
+
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 

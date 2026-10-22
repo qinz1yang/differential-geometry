@@ -3,7 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivati
 
 open DifferentialGeometry.Analysis.Parabolic (towerReactionSum towerReactionSum_mono_const)
 
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 
@@ -11,7 +11,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle Set DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff BigOperators
@@ -230,4 +230,4 @@ theorem bernsteinShi_solution_estimate
   rw [hw'_val_le m (le_refl m) t x] at hkey
   exact hkey
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

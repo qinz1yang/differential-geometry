@@ -1,26 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsProducer
 import DifferentialGeometry.Geometry.Metric.CircleCoordinateEnclosure
 
-/-!
-# LFR07's residual bound for the circle charts (TCP01's `|η_i| ≤ 8 ⊂ D_i`)
-
-Blueprint 207A, LFR07 (`cor:collapse-rank-two-circle-packet`, A:25322: "The actual residual
-coordinate there has distance less than one from `y₀`", value error `< 1/10`) and 207B, TCP01
-(`lem:fibration-first-comparison-list`, B:5250: "Every original point `|η_i| ≤ 8` lies in `D_i`",
-proof B:5300: `d(p_i, q)/R_i < √((8 + 1/10)² + 1) + 1/10 < 10`).
-
-`CircleChart` records LC83's two enclosures (`|η| < 100 ⇒ B(q, 102)`, `η = 0 ⇒ B(q, 2)`) but not
-the residual bound itself. Here:
-* `circlePacket_residual_enclosure`: the third enclosure `|η| ≤ 8 ⇒ B(q, 10)` from the same data as
-  `circlePacket_enclosures` (a `β`-approximation `F` by `ℝ² × Y` with `β ≤ 1/200`, residual
-  coordinate within `1` of `a` on `B(q, 200)`, `η` within `1/10` of `F₁`), through the TCP01 kernel
-  `dist_lt_ten_of_circle_coordinate`;
-* `exists_circleChart_with_tests_residual_at_scale_LC87`: the per-centre circle producer
-  `exists_circleChart_with_tests_at_scale_LC87` with the residual enclosure of the produced chart
-  added (thresholds folded with the residual threshold `exists_simultaneous_circle_residual_threshold`
-  of the SAME two-dimensional model data, and `β ≤ 1/200`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -31,7 +11,7 @@ open DifferentialGeometry.Topology.Ehresmann
 open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
-open GC.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
+open DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -45,8 +25,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-- **LFR07's residual enclosure.** Under the hypotheses of `circlePacket_enclosures`, every point of
-`B(q, 200)` with `|η| ≤ 8` lies in `B(q, 10)`. -/
 theorem circlePacket_residual_enclosure {M Y : Type*} [MetricSpace M] [MetricSpace Y] {q : M}
     {a : Y} {β : ℝ} (F : KleinerLottApprox q (WithLp.toLp 2 ((0 : ℝ²), a)) β) (hβ : β ≤ 1 / 200)
     (hres : ∀ x ∈ ball q 200, dist (F.toFun x).snd a < 1) {η : M → ℝ²}
@@ -71,9 +49,6 @@ theorem circlePacket_residual_enclosure {M Y : Type*} [MetricSpace M] [MetricSpa
   · rw [hsnd]
     exact (hres x hx).le
 
-/-- **The per-centre circle producer with LFR07's residual enclosure.** The statement of
-`exists_circleChart_with_tests_at_scale_LC87` with, in addition, the residual enclosure of the
-produced chart at normalized scale: `|η| ≤ 8` on `B(j, 200)` forces `B(j, 10)`. -/
 theorem exists_circleChart_with_tests_residual_at_scale_LC87 :
     ∃ a₂ : ℝ, 0 < a₂ ∧ ∀ γ : ℝ, 0 < γ → γ < 1 / 10 → ∃ β₀ : ℝ, 0 < β₀ ∧ β₀ ≤ a₂ ∧
       ∀ (X : Type u) [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]

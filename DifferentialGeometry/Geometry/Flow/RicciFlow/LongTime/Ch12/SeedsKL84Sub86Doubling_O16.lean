@@ -1,42 +1,24 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.EnhancedProfileHypotheses
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CrossingScalarEvolutionRate
 
-/-!
-# CH12-O16 G2b-(b1): backward scalar-curvature doubling from the P2 time-derivative bound
-
-KL Sublemma 86.3, step (b1) (KL70.1-type): if `|∂ₜR| ≤ C R²` wherever `R > M`, and `R ≤ M` at the
-top time `b`, then `R ≤ 2M` on the backward window `[b - (12 C M)⁻¹, b]`.
-
-* `backward_doubling_O16`: the one-variable statement, with left derivatives (`derivWithin … Iic`),
-  the form in which `P2_O2` is stated.  Proof: reflect time and compare with the barrier
-  `B(σ) = (2/(3M) - 2Cσ)⁻¹`, which solves `B' = 2C B²` (mathlib's
-  `image_le_of_deriv_right_lt_deriv_boundary'`).
-* `event_scalar_backward_doubling_O16`: the same along a fixed point of the incoming flow of an
-  event slab of `F.tower.history n`, with the bound supplied by the first clause of `P2_O2`
-  (above the neck threshold `(neckRadius t)⁻²`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
 open scoped Topology NNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- One-variable backward doubling: the left-derivative bound `|f'| ≤ C f²` above level `M` and
-`f b ≤ M` give `f ≤ 2M` on `[c, b]` when `b - c ≤ (12 C M)⁻¹`. -/
 theorem backward_doubling_O16 {f : ℝ → ℝ} {c b M C : ℝ} (hC : 0 < C) (hM : 0 < M)
     (hcont : ContinuousOn f (Icc c b))
     (hdiff : ∀ t ∈ Ioc c b, DifferentiableWithinAt ℝ f (Iic t) t)
     (hP2 : ∀ t ∈ Ioc c b, M < f t → |derivWithin f (Iic t) t| ≤ C * f t ^ 2)
     (hb : f b ≤ M) (hwin : b - c ≤ (12 * C * M)⁻¹) :
     ∀ t ∈ Icc c b, f t ≤ 2 * M := by
-  -- reflected function and barrier
   set β : ℝ := 2 / (3 * M) with hβ
   let h : ℝ → ℝ := fun σ => f (b - σ)
   let h' : ℝ → ℝ := fun σ => -derivWithin f (Iic (b - σ)) (b - σ)
@@ -48,7 +30,6 @@ theorem backward_doubling_O16 {f : ℝ → ℝ} {c b M C : ℝ} (hC : 0 < C) (hM
     calc (b - c) * (12 * C * M) ≤ (12 * C * M)⁻¹ * (12 * C * M) :=
           mul_le_mul_of_nonneg_right hwin hpos.le
       _ = 1 := inv_mul_cancel₀ hpos.ne'
-  -- on the window the denominator is at least `1/(2M)`
   have hden : ∀ σ, 0 ≤ σ → σ ≤ b - c → 1 / (2 * M) ≤ den σ := by
     intro σ hσ0 hσ
     have h1 : σ * (12 * C * M) ≤ 1 :=
@@ -76,7 +57,6 @@ theorem backward_doubling_O16 {f : ℝ → ℝ} {c b M C : ℝ} (hC : 0 < C) (hM
       nlinarith
     calc 3 * M / 2 = β⁻¹ := by rw [hβ]; field_simp
       _ ≤ (den σ)⁻¹ := inv_anti₀ hd hle
-  -- derivative of the reflected function
   have hh' : ∀ σ ∈ Ico (0 : ℝ) (b - c), HasDerivWithinAt h (h' σ) (Ici σ) σ := by
     intro σ hσ
     have ht : b - σ ∈ Ioc c b := ⟨by linarith [hσ.2], by linarith [hσ.1]⟩
@@ -139,8 +119,6 @@ theorem backward_doubling_O16 {f : ℝ → ℝ} {c b M C : ℝ} (hC : 0 < C) (hM
   have : h (b - t0) = f t0 := by simp only [h, sub_sub_cancel]
   linarith
 
-/-- Backward doubling along a fixed point of an incoming slab flow, from a P2-type left-derivative
-bound above a time-dependent threshold `θ t ≤ M`. -/
 theorem incoming_scalar_backward_doubling_O16 {P : OrientedThreeStage.{u}} {a s : ℝ}
     (G : P.IncomingSlab a s) (y : P.Carrier) {θ : ℝ → ℝ} {C : ℝ≥0}
     (hP2 : ∀ t ∈ Ioo a s, θ t < G.flow.scalar t y →
@@ -164,13 +142,10 @@ theorem incoming_scalar_backward_doubling_O16 {P : OrientedThreeStage.{u}} {a s 
 
 section Profile
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {δ : ℝ → ℝ}
 
-/-- **(b1), event slabs**: backward doubling of `R` at a fixed point of the incoming flow of an
-event slab of `F.tower.history n`, from the first clause of `P2_O2` (threshold `(neckRadius t)⁻²`).
--/
-theorem event_scalar_backward_doubling_O16 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
+theorem event_scalar_backward_doubling_O16 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     {Ctime : ℝ≥0} (hP2 : P2_O2 Hp Ctime) (n : ℕ) (j : Fin (F.tower.history n).eventCount)
     (y : ((F.tower.history n).stage j.castSucc).Carrier) {c b M : ℝ} (hM : 0 < M)
     (hcb : Icc c b ⊆ Ioo ((F.tower.history n).time j.castSucc) ((F.tower.history n).time j.succ))
@@ -184,4 +159,4 @@ theorem event_scalar_backward_doubling_O16 (Hp : GC.LongTime.AnalyticSurgeryProf
 
 end Profile
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

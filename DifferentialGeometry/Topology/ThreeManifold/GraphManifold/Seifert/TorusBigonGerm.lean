@@ -3,23 +3,6 @@ import DifferentialGeometry.Topology.Manifold.InverseFunction
 import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 
-/-!
-# The boundary germ of a bigon
-
-Model lens `X = {0 ≤ u ≤ 1 - v²}` in coordinates `z = (u, v)`, `u` the height. Its parabolic
-side is swept by the radial family `lensRad (τ, w) = (1 - w) • (1 - τ², τ)`, which preserves the
-straight side `u = 0` (the lines `τ = ±1`) and has the explicit inverse `lensPar` away from the
-ray `{v = 0, u ≤ 0}`.
-
-A bigon in the `(x, y)` plane is normalised to corners `(∓1, 0)` at parameters `∓1` of a curve
-`γ` that lies above the axis on `(-1, 1)`, crosses it transversally at `∓1` and lies below it
-just outside. The germ `bigonGerm` matches the model to the bigon: along the parabola it is the
-tube `(τ, w) ↦ γ τ + w • N τ` read through `lensPar`, with a transverse field `N` that is
-horizontal near the corners; near the middle of the straight side it is the swap
-`(u, v) ↦ (v, u)`; in between the two are blended. Both agree on the straight side, so the
-derivative there has the triangular shape of a fixed core with a positive normal coefficient.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -27,7 +10,7 @@ noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 def lensRad (p : ℝ × ℝ) : ℝ × ℝ := ((1 - p.2) * (1 - p.1 ^ 2), (1 - p.2) * p.1)
 
@@ -820,4 +803,4 @@ theorem exists_bigon_germ {γ : ℝ → ℝ × ℝ} (hγ : ContDiff ℝ ∞ γ) 
     unfold bigonGerm
     rw [lensCutoff_eq_one h2 h1, sub_self, zero_smul, zero_add, one_smul]
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

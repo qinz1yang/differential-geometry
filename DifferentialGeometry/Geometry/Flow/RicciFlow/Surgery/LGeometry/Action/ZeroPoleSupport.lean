@@ -1,24 +1,21 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.ZeroPoleComparison
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.CollarCompetitors
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.SmoothCollarSupport
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.SmoothCollarSupportPortC11P
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 open Set Filter _root_.MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman
 open scoped _root_.Manifold ContDiff _root_.Topology BigOperators Interval
 
 universe u uP
 
-/-- Literal restriction of the original attained family at a surgery-time pole.
-The original zero-clock node supplies cost comparison; the singleton new stage
-has zero action, so the older restriction attains its own cost. -/
 theorem regularizedCost_attained_of_zero_pole_restriction
     (H : ObservedHistory.{u})
     (first : Fin (H.eventCount + 1)) (i : Fin H.eventCount)
@@ -150,9 +147,6 @@ theorem regularizedCost_attained_of_zero_pole_restriction
     hExt.symm.trans_le (hattain.trans_le hcompare)
   exact ⟨hreal, hExt, le_antisymm hcostLower hcostOld⟩
 
-/-- Construct one support from the literal older restriction and retain the
-same open neighborhood, inverse, scalar and action identities for the original
-new-pole history. Only the original node witness is used at clock zero. -/
 theorem exists_smooth_collar_cost_support_at_zero_pole
     {P : Type uP} [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
     (H : ObservedHistory.{u}) (first : Fin (H.eventCount + 1)) (i : Fin H.eventCount)
@@ -343,4 +337,4 @@ theorem exists_smooth_collar_cost_support_at_zero_pole
   rw [hzOld, hzNew] at hcompare
   exact ⟨hz, hw, hend, hvalue, hOldBound, hcompare.trans hOldBound⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

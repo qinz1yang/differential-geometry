@@ -5,7 +5,7 @@ set_option autoImplicit false
 
 open Set
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -41,4 +41,4 @@ theorem GeometricCutoffRecord.nominalRadius_lt_mul_of_accuracy_bound
     _ ≤ p.neckRadius t / (u + 1) := div_le_div_of_nonneg_right hr hu1.le
     _ < ε * p.neckRadius t := hlast
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

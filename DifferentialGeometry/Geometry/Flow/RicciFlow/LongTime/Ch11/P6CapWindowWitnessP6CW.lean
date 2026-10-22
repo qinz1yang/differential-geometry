@@ -5,30 +5,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StaticCapCu
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapWindowDerivativeBounds
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalNeighborhoodContinuationLeaves
 
-/-!
-# S-a⁺ `hcapW`：age-0 cap-window witness（O-CH11-HCAPW G1，后缀 `_P6CW`）
-
-`P6StageTransferP6ST2.stage_class_left_bad_P6ST2` 的 binder `hcapW`：record 的 cap 点
-`(R.static b).inclusion ((R.static b).witness.cap x)` 处 output metric 的
-`SpatialCanonicalWitness … ηout C1out C2out` + `capTubeHasNeckChart ηout`。
-
-路线（T = 0，无新分析）：
-* `exists_window_cap_spatialCanonicalWitness_of_standard_close`（`r := transitionEnd + 1`，`Θ := 0`）在
-  `Q :=` 任一 standard solution、`T := 0`（`metric 0 = StandardCap.metric`）上用，`g :=` static cap 的 window
-  metric 限制到子窗口 `standardCapWindow Dw`（C11P `restrictCanonicalWindow`）；整窗 closeness 由
-  `metricDerivNorm_flat` + `restrictOpen_flat` + `metricDerivNorm_window_lt` 给出。
-* 梯度界：`exists_presentedStaticCap_window_curvature_bounds`（`curvDerivNormSq 1 ≤ B q³`、`c q ≤ R`）+
-  静态版 `abs_scalarDifferential_le_of_scaled_curvature_jet`（常值度量族）⇒ `Cgrad = n²√B/(c√c)`；
-  `abs_mfderiv_metricScalarAt_localPullMetric_scaleMetric_le` 搬到 window metric（scale-invariant）。
-* push 回 output：`pushforwardOfInjectiveULift`（compact ball 由 `exists_window_ball_placement` + lower
-  comparison）再 `scaleMetric q⁻¹`，最后 `enlargeConstants`。
-* cap 点落在 window 像里：`hasCanonicalWindow`（`IsCanonicalCutoffRecordFamily` 第 6 分量）。
-
-常数：`Cs := max Cw Cgrad`（`Cw` 只依赖 `ηout`），需 `Cs ≤ C1out`、`Cs ≤ C2out`；参数阈值
-`p.modelAccuracy ≤ εcap`、`Rcap ≤ p.modelRadius`、`mcap ≤ p.modelOrder`（`∃` 在 record 之前）。
-无新 def / structure / 具名 Prop。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -36,22 +12,19 @@ noncomputable section
 open Set Filter Function
 open scoped Manifold NNReal Topology ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 private local instance capWindowSigmaCompact_P6CW (D : ℝ) :
     SigmaCompactSpace (standardCapWindow D) :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel (standardCapWindow D).isOpen)
 
-/-- 静态 scalar 梯度界（jet 形）：`curvDerivNormSq 1 g x ≤ q³ B`、`c q ≤ R_g(x)` ⇒
-`|dR_g(v)| ≤ (n²√B/(c√c))·R^{3/2}·|v|`（常值度量族当 `SolutionOn`，套
-`abs_scalarDifferential_le_of_scaled_curvature_jet`）。 -/
 theorem abs_mfderiv_metricScalarAt_le_of_scaled_jet_P6CW {Q : OrientedThreeStage.{u}}
     (g : Q.Metric) {q B c : ℝ} (hq : 0 < q) (hc : 0 < c) (x : Q.Carrier)
     (hfirst : curvDerivNormSq 1 g x ≤ q ^ 3 * B) (hR : c * q ≤ metricScalarAt g x)
@@ -65,10 +38,6 @@ theorem abs_mfderiv_metricScalarAt_le_of_scaled_jet_P6CW {Q : OrientedThreeStage
 
 namespace MetricCutCapEvent.PresentedStaticCap
 
-/-- **S-a⁺（event 层）**：存在只依赖 `ε` 的常数 `Cs ≥ 1` 与参数阈值 `Rcap, mcap, εcap`，使得任一
-带 `hasCanonicalWindow` 的 presented static cap（窗口半径 `≥ Rcap`、阶 `≥ mcap`、精度 `≤ εcap`）的每个
-cap 点在 output metric 下都有 `SpatialCanonicalWitness ε C1 C2`（`Cs ≤ C1, C2`）且带
-`capTubeHasNeckChart ε`。 -/
 theorem exists_capWitness_of_standardClose_P6CW {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
     ∃ (Cs Rcap : ℝ) (mcap : ℕ) (εcap : ℝ), 1 ≤ Cs ∧ 0 < εcap ∧
     ∀ {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : MetricCutCapEvent P Q a s}
@@ -105,7 +74,6 @@ theorem exists_capWitness_of_standardClose_P6CW {ε : ℝ} (hε : 0 < ε) (hε' 
   have hDwD : Dw ≤ D := by linarith
   have hsub : standardCapWindow Dw ≤ standardCapWindow D :=
     fun _ hx => hx.trans_le (add_le_add hDwD (le_refl 1))
-  -- cap 点落在 window 像里（`hasCanonicalWindow`）
   obtain ⟨u, hu, hux⟩ : ∃ u : standardCapWindow D, ‖u.val‖ ≤ StandardCap.transitionEnd ∧
       S.window u = S.inclusion (S.witness.cap x) := by
     obtain ⟨-, -, -, -, -, -, -, hcover⟩ := hS
@@ -119,7 +87,6 @@ theorem exists_capWitness_of_standardClose_P6CW {ε : ℝ} (hε : 0 < ε) (hε' 
     rw [hS'def, restrictCanonicalWindow_window]
     exact hux
   have hq : 0 < S'.neck.scale := S'.neck.scale_pos
-  -- 整窗 closeness（T = 0，标准解初值 = 标准帽）
   have hclose : ∀ i ≤ m, ∀ v : standardCapWindow Dw,
       metricDerivNorm i S'.witness.windowMetric
         ((S₀.val.metric 0).restrictOpen (standardCapWindow Dw))
@@ -145,14 +112,12 @@ theorem exists_capWitness_of_standardClose_P6CW {ε : ℝ} (hε : 0 < ε) (hε' 
     linarith
   obtain ⟨hcpt, -⟩ := hplace Dw L z hL0 hzr S₀ 0 ⟨le_rfl, le_rfl⟩ S'.witness.windowMetric
     (fun y v => (hlow' y).1 v)
-  -- window metric = output metric 的 scaled local pull
   have hg : S'.witness.windowMetric = localPullMetric (scaleMetric S'.neck.scale hq E.outputMetric)
       S'.window S'.window_isLocalDiffeomorph := by
     apply SmoothRiemannianMetric.ext_inner
     intro y v w
     rw [localPullMetric_inner, scaleMetric_inner]
     exact S'.window_inner y v w
-  -- 梯度界（output metric，静态 jet）
   obtain ⟨hRout, hjout⟩ := hjet S' hεjet h4m z (show ‖z.val‖ < Dw by linarith)
   have hgradOut : ∀ w : TangentSpace I3 (S'.window z),
       |(show ℝ from mfderiv I3 𝓘(ℝ, ℝ) (metricScalarAt E.outputMetric) (S'.window z) w)| ≤
@@ -171,7 +136,6 @@ theorem exists_capWitness_of_standardClose_P6CW {ε : ℝ} (hε : 0 < ε) (hε' 
       (mul_le_mul_of_nonneg_right hCgC2 hR0) (Real.sqrt_nonneg _)) (Real.sqrt_nonneg _)
   have hgradG := abs_mfderiv_metricScalarAt_localPullMetric_scaleMetric_le E.outputMetric
     S'.window S'.window_isLocalDiffeomorph hq z hgradOut
-  -- 标准帽 witness（window metric 上）
   have key : ∃ W : SpatialCanonicalWitness (localPullMetric (scaleMetric S'.neck.scale hq
       E.outputMetric) S'.window S'.window_isLocalDiffeomorph) ε Cw C2 z,
       W.capTubeHasNeckChart ε ∧ 2 * W.radius < L := by
@@ -222,9 +186,6 @@ end MetricCutCapEvent.PresentedStaticCap
 
 namespace GeometricCutoffRecord
 
-/-- **`hcapW_of_standardClose_P6CW`（record 层，S-a⁺）**：常数 `Cs ≥ 1`（只依赖 `ε`）与参数阈值
-`Rcap, mcap, εcap` 先取；之后对任一 record `R`（`∀ b, (R.static b).hasCanonicalWindow`，参数满足三阈值）
-与任意 `C1out, C2out ≥ Cs`，得到 `stage_class_left_bad_P6ST2` 的 `hcapW` 槽的逐字形。 -/
 theorem hcapW_of_standardClose_P6CW {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
     ∃ (Cs Rcap : ℝ) (mcap : ℕ) (εcap : ℝ), 1 ≤ Cs ∧ 0 < εcap ∧
     ∀ {H : ObservedHistory.{u}} {i : Fin H.eventCount} {p : CutoffParameters}
@@ -240,8 +201,6 @@ theorem hcapW_of_standardClose_P6CW {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 1
     fun R hcan hacc hrad hord C1out C2out h1 h2 b x =>
       hev (R.static b) (hcan b) hacc hrad hord C1out C2out h1 h2 x⟩
 
-/-- **consumer（单个 record）**：`stage_class_left_bad_P6ST2` 的 `hcapW` 槽由
-`hcapW_of_standardClose_P6CW` 供给；剩余输入 = `hcan`、三个参数阈值、`Cs ≤ C1out, C2out`、`hfoot`、`hsel`。 -/
 theorem stage_class_left_bad_canonical_P6CW {ηout : ℝ} (hη : 0 < ηout) (hη' : ηout < 1 / 11) :
     ∃ (Cs Rcap : ℝ) (mcap : ℕ) (εcap : ℝ), 1 ≤ Cs ∧ 0 < εcap ∧
     ∀ {H : ObservedHistory.{u}} {i : Fin H.eventCount} {p : CutoffParameters}
@@ -266,8 +225,6 @@ theorem stage_class_left_bad_canonical_P6CW {ηout : ℝ} (hη : 0 < ηout) (hη
 
 end GeometricCutoffRecord
 
-/-- 三个参数阈值在 late-wire 形（`modelAccuracy ≤ 1/(n+1)`、`n+1 ≤ modelRadius`、`n+2 ≤ modelOrder`）下
-eventually 成立。 -/
 theorem eventually_params_of_lateWire_P6CW {p : ℕ → CutoffParameters} {Rcap εcap : ℝ}
     {mcap : ℕ} (hεcap : 0 < εcap)
     (hacc : ∀ n : ℕ, (p n).modelAccuracy ≤ 1 / ((n : ℝ) + 1))
@@ -284,9 +241,6 @@ theorem eventually_params_of_lateWire_P6CW {p : ℕ → CutoffParameters} {Rcap 
   rw [div_le_iff₀ (by positivity)]
   nlinarith
 
-/-- **late-wire 形的 eventual 供给**：K 层 late records（`recordsK n i hi`，`hi : T₀ n ≤ time i.succ`）带
-`hcanK` 与 late-wire 参数（`exists_lateThr_free_P6WR` 的前四个合取项逐字形）⇒ eventually（`n` 大到
-`1/(n+1) ≤ εcap`、`Rcap ≤ n+1`、`mcap ≤ n+2`）**对所有 late record** 有 `hcapW`。 -/
 theorem eventually_hcapW_of_lateWire_P6CW {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
     ∃ Cs : ℝ, 1 ≤ Cs ∧ ∀ {Kh : ℕ → ObservedHistory.{u}} {p : ℕ → CutoffParameters}
       {T₀ : ℕ → ℝ} (recordsK : ∀ n (i : Fin (Kh n).eventCount),
@@ -308,9 +262,6 @@ theorem eventually_hcapW_of_lateWire_P6CW {ε : ℝ} (hε : 0 < ε) (hε' : ε <
   intro i hi b x
   exact hcapW (recordsK n i hi) (hcan n i hi) hn.1 hn.2.1 hn.2.2 C1out C2out h1 h2 b x
 
-/-- **consumer（K 层 stage 序列，eventual）**：late-wire 数据 + `hfoot` eventually ⇒ eventually 每个
-stage 左侧有任意近的 fine-margin 坏点（`stage_class_left_bad_P6ST2` 的 `hcapW` 槽由
-`eventually_hcapW_of_lateWire_P6CW` 填）。 -/
 theorem stage_class_left_bad_eventually_lateWire_P6CW {ηout : ℝ} (hη : 0 < ηout)
     (hη' : ηout < 1 / 11) :
     ∃ Cs : ℝ, 1 ≤ Cs ∧ ∀ {Kh : ℕ → ObservedHistory.{u}} {p : ℕ → CutoffParameters}
@@ -342,11 +293,10 @@ theorem stage_class_left_bad_eventually_lateWire_P6CW {ηout : ℝ} (hη : 0 < �
   exact (recordsK n (i n) (hi n)).stage_class_left_bad_P6ST2 h1 h2 hle
     (hcapW (i n) (hi n)) hn (hsel n)
 
-/-- canonical record family 自带 `hasCanonicalWindow`（`IsCanonicalCutoffRecordFamily` 第 6 分量）。 -/
 theorem hasCanonicalWindow_of_family_P6CW {H : RetainedCoreHistory.{u}} {p₀ p : CutoffParameters}
     {δ₀ ρ₀ : ℝ} {records : ∀ i : Fin H.eventCount, GeometricCutoffRecord H.toHistory i p}
     (hrec : H.IsCanonicalCutoffRecordFamily p₀ δ₀ ρ₀ records) (i : Fin H.eventCount) :
     ∀ b, ((records i).static b).hasCanonicalWindow :=
   hrec.2.2.2.2.2.1 i
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

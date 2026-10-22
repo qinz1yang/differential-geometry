@@ -2,16 +2,6 @@ import DifferentialGeometry.Geometry.Exponential.Flat.EuclideanAxis
 import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 import DifferentialGeometry.Geometry.Thurston.FlatCircleDesc
 
-/-!
-# Integer coordinates for cyclic affine holonomy
-
-A finite cyclic linear part and a full basis of the actual translation module construct an
-invariant integer covector. Averaging basis coordinates is nonzero on the constructed free
-axis. Multiplication by the finite order makes every actual affine group increment integral.
-The full translation lattice and cyclic linear part are structural inputs of this tier;
-no covector, circle map or torus fibre is assumed.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -180,10 +170,10 @@ theorem exists_cyclicAffine_integerCovector
 
 end DifferentialGeometry.Geometry.FlatSurface
 
-open DifferentialGeometry GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff
 
-namespace GC.GraphManifold.FlatTorus
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FlatTorus
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
@@ -206,4 +196,4 @@ theorem exists_circleSubmersion_of_cyclicAffineCover (W : CompactCarrier)
     exists_circleSubmersion_of_affineDeckCoordinate W G p hp hs hrel ell hel hlin hint
   exact ⟨ell, F, hel, hF, hFs, hFd, hFe⟩
 
-end GC.GraphManifold.FlatTorus
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FlatTorus

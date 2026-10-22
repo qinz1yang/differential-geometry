@@ -11,37 +11,6 @@ import DifferentialGeometry.Topology.VectorBundle.SphereBundleEnds
 import DifferentialGeometry.Topology.Manifold.SmoothOrientationPullback
 import DifferentialGeometry.Topology.Manifold.SmoothOrientationCompatible
 
-/-!
-# LPA05's sublevel-type clause (LFR54 on the ACTUAL selected sublevels)
-
-Frozen blueprint master207A, LPA05 (A:30548): "Its actual smooth radial sublevels have exactly the
-types in LFR54, including their boundaries", and LFR54 (A:29526): `D³`, `S¹ × D²`, `ℝP³ ∖ int D³`,
-`D(o(K))`, or the compact types. On LPA05's selection with the carrier and the compact metric
-(`lpa05_selected_zero_packets_with_witnesses_withCarrierMetric`) for ORIENTED sources
-(`o i : ManifoldOrientation (𝓡 3) (X i) 3`, as in the reordered slim chain), at every selected
-centre `c` and every `ρ ∈ [1/5, 2]`, the actual sublevel `A = {η_c ≤ ρ}` of the SAME radial function
-is:
-
-* (compact model) the whole source, which is globally diffeomorphic to the compact model and,
-  with its orientation, orientation-preservingly diffeomorphic to a closed connected oriented
-  three-manifold of one of LFR53's four types (`isCompactNonnegativeType_of_finite_metric` on the
-  model with its `C^{K-1}` metric of `sec ≥ 0`, oriented by the source); or
-* carried by an ambient partial diffeomorphism `Ψ` onto a disc core `D_T` of the soul bundle
-  `D : TotalSpace F V ≃ N_c` of the model, and `D_T` (with its boundary charts) is
-  - `ClosedCell 3` (point soul, LFR54-ROW `exists_closedCell_diffeomorph_discCore_of_subsingleton`),
-  - `solidTorusCarrier` (circle soul, oriented total space: LFR54-P1
-    `exists_solidTorusCarrier_diffeomorph_discCore_of_orientable`),
-  - a smooth embedding onto `ℝP³ ∖ (open ball)` or `{Q ≤ 0} = D(o(K))` (surface soul: Q0
-    `exists_antipodal_or_klein_unit_map` + `discCore_surface_soul_types_of_unit_map_dichotomy`),
-  each with the boundary level `{‖(D⁻¹ ·).2‖ = T}` going onto the model boundary.
-
-The orientation of `TotalSpace F V` is the source orientation pulled back along the open-ball
-diffeomorphism of the zero-model ball and the carrier (`nonempty_smoothOrientation_of_ball_chart`);
-the preconnected unit sphere bundle that Q0 needs is LC77's at-most-one-end of the SAME model
-(`ZeroModelFamily.one_end`, `isPreconnected_sphereBundle_iff`), which also excludes the two
-trivial surface rows `S² × [-1, 1]`, `T² × [-1, 1]`; the base metric of `sec ≥ 0` is EXIT-51's.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -65,9 +34,6 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "I3" => 𝓘(ℝ, EuclideanSpace ℝ (Fin 3))
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 
-/-- **The source orientation on the soul bundle.** An oriented three-manifold `M`, an open-ball
-partial diffeomorphism `Ψ : M ⇀ Ns` onto all of `Ns` and a carrier `D : TotalSpace F V ≃ Ns` orient
-the total space (pull-back along the local diffeomorphism `Ψ⁻¹ ∘ D`). -/
 theorem nonempty_smoothOrientation_of_ball_chart
     {M : Type*} [TopologicalSpace M] [ChartedSpace E3 M] [IsManifold I3 ∞ M]
     (o : ManifoldOrientation I3 M 3)
@@ -95,10 +61,6 @@ theorem nonempty_smoothOrientation_of_ball_chart
     exact L.bijective
   exact ⟨pullbackSmoothOrientation (IB.prod 𝓘(ℝ, F)) I3 _ hloc.contMDiff hbij oM⟩
 
-/-- **LFR53 on a compact model reached by a global diffeomorphism.** An oriented connected
-three-manifold `M` diffeomorphic to a compact model `Nc` carrying a `C^n` metric of `sec ≥ 0`,
-`2 ≤ n`, is orientation-preservingly diffeomorphic to a closed connected oriented three-manifold of
-one of LFR53's four types: `Nc` with the orientation pushed forward from `M`. -/
 theorem exists_compactNonnegativeType_of_diffeomorph
     {M : Type} [TopologicalSpace M] [ChartedSpace E3 M] [IsManifold I3 ∞ M] [ConnectedSpace M]
     (oM : ManifoldOrientation I3 M 3)
@@ -117,11 +79,6 @@ theorem exists_compactNonnegativeType_of_diffeomorph
   rw [Φ.symm_apply_apply] at hOrientation
   exact hOrientation
 
-/-- **Closed model, LFR53 type.** `A` is the whole source `M`, the compact model `Nc` is globally
-diffeomorphic to `M`, and `M` with its orientation is orientation-preservingly diffeomorphic to a
-closed connected oriented three-manifold of one of LFR53's four types (spherical space form,
-`S² × S¹`, `ℝP³ # ℝP³`, compact orientable flat). (A conclusion predicate of
-`lpa05_selected_sublevel_types_withCarrier`; it is never assumed.) -/
 def CompactModelSublevel {M : Type} [TopologicalSpace M] [ChartedSpace E3 M] [IsManifold I3 ∞ M]
     (oM : ManifoldOrientation I3 M 3) (Nc : Type) [TopologicalSpace Nc] [ChartedSpace E3 Nc]
     (A : Set M) : Prop :=
@@ -129,10 +86,6 @@ def CompactModelSublevel {M : Type} [TopologicalSpace M] [ChartedSpace E3 M] [Is
     ∃ P : ConnectedClosedOrientedManifold.{0} 3, IsCompactNonnegativeType P ∧
       ∃ Φ : Diffeomorph I3 I3 M P.Carrier ∞, Φ.preservesOrientation oM P.orientation
 
-/-- **`D³`.** `A` is carried by an ambient partial diffeomorphism onto a disc core `D_T` of a point-soul
-bundle `D : TotalSpace F V ≃ Nc` (base `Fin 0 → ℝ`), and `D_T ≅ ClosedCell 3`, boundary onto the
-boundary sphere. (A conclusion predicate of `lpa05_selected_sublevel_types_withCarrier`; it is never
-assumed.) -/
 def PointSoulCoreSublevel {M : Type} [TopologicalSpace M] [ChartedSpace E3 M] (Nc : Type) [TopologicalSpace Nc]
     [ChartedSpace E3 Nc] (A : Set M) : Prop :=
   ∃ (F : Type) (_ : NormedAddCommGroup F) (_ : InnerProductSpace ℝ F)
@@ -152,10 +105,6 @@ def PointSoulCoreSublevel {M : Type} [TopologicalSpace M] [ChartedSpace E3 M] (N
       (∀ y, T₀ * ‖(Φ y).val‖ = ‖(D.symm y.val).2‖) ∧
       ∀ y, ‖(D.symm y.val).2‖ = T₀ ↔ ‖(Φ y).val‖ = 1
 
-/-- **`S¹ × D²`.** `A` is carried by an ambient partial diffeomorphism onto a disc core `D_T` of a
-circle-soul bundle over `AddCircle 1`, and `solidTorusCarrier ≅ D_T`, boundary torus onto the
-boundary level. (A conclusion predicate of `lpa05_selected_sublevel_types_withCarrier`; it is never
-assumed.) -/
 def CircleSoulCoreSublevel {M : Type} [TopologicalSpace M] [ChartedSpace E3 M] (Nc : Type) [TopologicalSpace Nc]
     [ChartedSpace E3 Nc] (A : Set M) : Prop :=
   ∃ (F : Type) (_ : NormedAddCommGroup F) (_ : InnerProductSpace ℝ F)
@@ -169,17 +118,13 @@ def CircleSoulCoreSublevel {M : Type} [TopologicalSpace M] [ChartedSpace E3 M] (
     (Ψ : PartialDiffeomorph I3 I3 M Nc ∞),
     A ⊆ Ψ.source ∧ Ψ '' A = {y | ‖(D.symm y).2‖ ≤ T₀} ∧
     letI := discCoreChartedSpace D hd T₀ hT₀
-    ∃ Φ : Diffeomorph GC.GraphManifold.solidTorusCarrier.{0}.model
-        (morseModelWithCornersHalfSpace 2) GC.GraphManifold.solidTorusCarrier.{0}.Carrier
+    ∃ Φ : Diffeomorph DifferentialGeometry.Topology.ThreeManifold.GraphManifold.solidTorusCarrier.{0}.model
+        (morseModelWithCornersHalfSpace 2) DifferentialGeometry.Topology.ThreeManifold.GraphManifold.solidTorusCarrier.{0}.Carrier
         {y : Nc // ‖(D.symm y).2‖ ≤ T₀} ∞,
-      ∀ y : GC.GraphManifold.solidTorusCarrier.{0}.Carrier,
-        GC.GraphManifold.cliffordHeight (y : GC.GraphManifold.solidTorusSet.{0}).val = 0 ↔
+      ∀ y : DifferentialGeometry.Topology.ThreeManifold.GraphManifold.solidTorusCarrier.{0}.Carrier,
+        DifferentialGeometry.Topology.ThreeManifold.GraphManifold.cliffordHeight (y : DifferentialGeometry.Topology.ThreeManifold.GraphManifold.solidTorusSet.{0}).val = 0 ↔
           ‖(D.symm (Φ y).val).2‖ = T₀
 
-/-- **`ℝP³ ∖ int D³`.** `A` is carried by an ambient partial diffeomorphism onto a disc core `D_T` of a
-surface-soul bundle (base on `𝓡 2`), and `D_T` embeds smoothly onto `ℝP³ ∖ (open ball)`, boundary
-onto the boundary sphere. (A conclusion predicate of `lpa05_selected_sublevel_types_withCarrier`; it is never
-assumed.) -/
 def ProjectiveSoulCoreSublevel {M : Type} [TopologicalSpace M] [ChartedSpace E3 M] (Nc : Type) [TopologicalSpace Nc]
     [ChartedSpace E3 Nc] (A : Set M) : Prop :=
   ∃ (B : Type) (_ : TopologicalSpace B) (_ : ChartedSpace E2 B) (_ : IsManifold (𝓡 2) ∞ B)
@@ -201,9 +146,6 @@ def ProjectiveSoulCoreSublevel {M : Type} [TopologicalSpace M] [ChartedSpace E3 
         range f = {w | w ∉ cb.chart '' Metric.ball (0 : E3) 1} ∧
         ∀ y, f y ∈ cb.chart '' Metric.sphere (0 : E3) 1 ↔ ‖(D.symm y.val).2‖ = T₀
 
-/-- **`D(o(K))`.** `A` is carried by an ambient partial diffeomorphism onto a disc core `D_T` of a
-surface-soul bundle (base on `𝓡 2`), and `D_T ≅ {Q ≤ 0} = mobiusBundleSet`, boundary onto `{Q = 0}`. (A conclusion predicate of `lpa05_selected_sublevel_types_withCarrier`; it is never
-assumed.) -/
 def KleinSoulCoreSublevel {M : Type} [TopologicalSpace M] [ChartedSpace E3 M] (Nc : Type) [TopologicalSpace Nc]
     [ChartedSpace E3 Nc] (A : Set M) : Prop :=
   ∃ (B : Type) (_ : TopologicalSpace B) (_ : ChartedSpace E2 B) (_ : IsManifold (𝓡 2) ∞ B)
@@ -220,15 +162,9 @@ def KleinSoulCoreSublevel {M : Type} [TopologicalSpace M] [ChartedSpace E3 M] (N
       A ⊆ Ψ.source ∧ Ψ '' A = {y | ‖(D.symm y).2‖ ≤ T₀} ∧
       letI := discCoreChartedSpace D hd T₀ hT₀
       ∃ Φ : Diffeomorph (morseModelWithCornersHalfSpace 2) (𝓡∂ 3)
-          {y : Nc // ‖(D.symm y).2‖ ≤ T₀} GC.Seifert.mobiusBundleSet.{0} ∞,
-        ∀ y, ‖(D.symm y.val).2‖ = T₀ ↔ GC.Seifert.mobiusBundleFunction (Φ y).val = 0
+          {y : Nc // ‖(D.symm y).2‖ ≤ T₀} DifferentialGeometry.Topology.ThreeManifold.Seifert.mobiusBundleSet.{0} ∞,
+        ∀ y, ‖(D.symm y.val).2‖ = T₀ ↔ DifferentialGeometry.Topology.ThreeManifold.Seifert.mobiusBundleFunction (Φ y).val = 0
 
-/-- **LPA05's sublevel-type clause.** For ORIENTED sources, in LPA05's selection with the carrier,
-every actual sublevel `{η_c ≤ ρ}`, `ρ ∈ [1/5, 2]`, of every selected zero-model ball is the whole
-source (compact model, globally diffeomorphic to it; the oriented source has one of LFR53's four
-types) or is carried by an ambient partial
-diffeomorphism onto a disc core of the soul bundle that is `ClosedCell 3`, `solidTorusCarrier`,
-`ℝP³ ∖ (open ball)` (smooth embedding) or `{Q ≤ 0} = D(o(K))`, boundary onto boundary. -/
 theorem lpa05_selected_sublevel_types_withCarrier
     {β : ℕ → ℝ} (hβ : 0 < β 1) (hβone : β 1 < 1) {ζ : ℝ} (hβζ : β 1 < ζ) (hζone : ζ < 1) :
     ∃ ε δ' Λ' : ℝ, 0 < ε ∧ ε < 1 / 4 ∧ 0 < δ' ∧ 0 < Λ' ∧
@@ -280,7 +216,7 @@ theorem lpa05_selected_sublevel_types_withCarrier
       ⟨F, i1, i2, i3, V', j1, j2, j3, j4, j5, j6, j7, D, hF2, hu⟩ |
       ⟨B, k1, k2, k3, k4, k5, k6, F, i1, i2, i3, V', j1, j2, j3, j4, j5, j6, j7, D, hF1, hu, nB,
         hnB, kB, hkB⟩
-  · -- compact model: the sublevel is the whole source
+  ·
     left
     obtain ⟨hlip, -, -, -, -, -, hc0, -⟩ := (Z.zero c hc).radial_spec
     have hηc : Continuous (Z.zero c hc).radial :=
@@ -315,11 +251,11 @@ theorem lpa05_selected_sublevel_types_withCarrier
       rw [← Ψ.toPartialEquiv.image_source_eq_target]
       rw [hsrc, huniv]
     have instCpt_LPA02b : CompactSpace (N (Z.zero c hc).model) := hcpt
-    let Φ := DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.globalDiffeomorphOfUniv Ψ
+    let Φ := DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.globalDiffeomorphOfUniv Ψ
       (hsrc.trans hunivA) htgt
     exact ⟨hunivA, hcpt, ⟨Φ⟩, exists_compactNonnegativeType_of_diffeomorph (oX i) Φ
       (by exact_mod_cast (show 2 ≤ K - 1 by omega)) Gc hGc⟩
-  · -- point soul
+  ·
     right; left
     have hd : Module.finrank ℝ ((Fin 0 → ℝ) × F) = 2 + 1 := by
       rw [Module.finrank_prod, Module.finrank_fin_fun, hF3]
@@ -330,7 +266,7 @@ theorem lpa05_selected_sublevel_types_withCarrier
     obtain ⟨Φ, hΦ1, hΦ2⟩ := hLFR54.1 (B := Fin 0 → ℝ) hd (Module.finrank_fin_fun ℝ) D T₀ hT₀
     exact ⟨F, i1, i2, i3, V', j1, j2, j3, j4, j5, j6, j7, D, hd, T₀, hT₀, Ψ, hΨs, hΨi', Φ, hΦ1,
       hΦ2⟩
-  · -- circle soul
+  ·
     right; right; left
     have hd : Module.finrank ℝ (ℝ × F) = 2 + 1 := finrank_real_prod_eq_three hF2
     have hΨi' : Ψ '' {x | (Z.zero c hc).radial x ≤ ρ'} = {y | ‖(D.symm y).2‖ ≤ T₀} := by
@@ -341,7 +277,7 @@ theorem lpa05_selected_sublevel_types_withCarrier
       ((Z.zero c hc).modelChart 1 h1) hballT D
     obtain ⟨Φ, hΦ⟩ := hLFR54.2.1 hF2 oV D T₀ hT₀
     exact ⟨F, i1, i2, i3, V', j1, j2, j3, j4, j5, j6, j7, D, hd, T₀, hT₀, Ψ, hΨs, hΨi', Φ, hΦ⟩
-  · -- surface soul
+  ·
     right; right; right
     have hd : Module.finrank ℝ (E2 × F) = 2 + 1 := by
       rw [Module.finrank_prod, finrank_euclideanSpace_fin, hF1]

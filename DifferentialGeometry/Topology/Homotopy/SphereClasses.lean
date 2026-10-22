@@ -1,12 +1,5 @@
 import DifferentialGeometry.Topology.Homotopy.SphereTransport
 
-
-
-
-
-
-
-
 noncomputable section
 
 open Set Function ContinuousMap
@@ -15,7 +8,6 @@ open scoped Topology
 namespace DifferentialGeometry.Topology
 
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
-
 
 def homotopyGroupToFreeSphere (n : ℕ) (x : X) :
     HomotopyGroup (Fin (n + 1)) X x →
@@ -29,8 +21,6 @@ def homotopyGroupToFreeSphere (n : ℕ) (x : X) :
     (Γ : GenLoop (Fin (n + 1)) X x) :
     homotopyGroupToFreeSphere n x ⟦Γ⟧ =
       ZerothHomotopy.mk (genLoopSphereHomeomorph n x Γ).val := rfl
-
-
 
 theorem homotopyGroupToFreeSphere_surjective [PathConnectedSpace X] (n : ℕ) (x : X) :
     Surjective (homotopyGroupToFreeSphere n x) := by
@@ -49,8 +39,6 @@ theorem homotopyGroupToFreeSphere_surjective [PathConnectedSpace X] (n : ℕ) (x
     rw [hf] at h
     exact Quotient.sound ((homotopic_iff_joined _ _).mp h.symm)
 
-
-
 theorem homotopyGroupToFreeSphere_injective [SimplyConnectedSpace X] (n : ℕ) (x : X) :
     Injective (homotopyGroupToFreeSphere n x) := by
   intro a b
@@ -64,19 +52,16 @@ theorem homotopyGroupToFreeSphere_injective [SimplyConnectedSpace X] (n : ℕ) (
       exact Quotient.sound (genLoop_homotopic_of_sphere_free_homotopic n Γ Δ
         ((homotopic_iff_joined _ _).mpr hj))
 
-
 def homotopyGroupFreeSphereEquiv [SimplyConnectedSpace X] (n : ℕ) (x : X) :
     HomotopyGroup (Fin (n + 1)) X x ≃
       ZerothHomotopy C(Metric.sphere (0 : EuclideanSpace ℝ (Fin (n + 2))) 1, X) :=
   Equiv.ofBijective (homotopyGroupToFreeSphere n x)
     ⟨homotopyGroupToFreeSphere_injective n x, homotopyGroupToFreeSphere_surjective n x⟩
 
-
 theorem homotopyGroupToFreeSphere_one (n : ℕ) (x : X) :
     homotopyGroupToFreeSphere n x 1 = ZerothHomotopy.mk (ContinuousMap.const _ x) := by
   change ZerothHomotopy.mk (genLoopSphereHomeomorph n x GenLoop.const).val = _
   rw [genLoopSphereHomeomorph_const]
-
 
 theorem homotopyGroupToFreeSphere_transport (n : ℕ) {x y : X} (p : Path x y)
     (a : HomotopyGroup (Fin (n + 1)) X x) :

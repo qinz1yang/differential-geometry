@@ -1,47 +1,12 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryReplacementStrictECBCF2K
 
-/-!
-# BCF02, step five: closedness of the edge piece at open base endpoints (kernel)
-
-External draft 61 §6.2, step five; review 68 A3 (D68-4) and the ENTRY premise of A5 (D68-6);
-blueprint `master207B.tex`, FDC02 (B:7246–7283), GAF06 (B:6008–6040), EDP02's height step
-(B:6800–6820).
-
-The closedness argument is written, as review 68 §2.6 asks, as a FINITE UNION of closed sets: with
-`m_i = v_i ∘ π₂ ∘ E`, `w_i = u_i ∘ π₂ ∘ E`, `R_i = ρ_i`,
-`P_e = ⋃_{i ∈ I_e^B} C_i`, `C_i = M₂ ∩ V ∩ {m_i = R_i} ∩ {|w_i| ≤ 4ΔR_i}`,
-where `⊆` is the base description of `P_e` and `⊇` is the re-entry: a point of `C_i` satisfies, by
-the limit inputs below, the ORIGINAL hypotheses of (Repl_∂), whose strict replacement index puts it
-back into `P_e` through the (ENTRY) premise (strict coordinates at some `j` ⟹ `x ∈ P_e`; an honest
-premise of the kernel, to be discharged by the actual BASES binding — never `q ∈ X₂` as a premise).
-
-* `isClosed_marker_union_BCF2K` (topological kernel, any space): finite index set, `m_i, w_i`
-  continuous on the closed set `M`, `V` closed, base + re-entry ⟹ `P = ⋃ C_i` and `P` closed;
-  `isCompact_marker_union_BCF2K`: `M` compact ⟹ `P` compact.
-* `bcf02_marker_division_BCF2K` (A3's (LIM)): `m = R`, the (ERR) errors on both block entries,
-  `|w| ≤ 4ΔR`, `ε = c₃ρ_q/R < 1`, `ε(1 + 4.01Δ) ≤ .01Δ` ⟹ `|1 − ζ| < ε`, `|ηζ| < 4Δ + ε`, `ζ > 0`,
-  `|η| < 4.01Δ` (division by `ζ` only after the denominator is controlled).
-* `bcf02_lim_budget_BCF2K`: `ρ_q ≤ 1.01R`, `c₃ ≤ 1/1000`, `Δ ≥ 2` ⟹ (LIM) (`1.001c₃ < Δ` is NOT
-  used).
-* `bcf02_height_EZ_BCF2K` (EZ, scalar): with the SAME chain's scale slot `s` and `E'` block value
-  `A` (`T = A/s`): `s ≤ (1 + c₃)ρ`, `|A − ρtκ| < c₃ρ`, `κ > 1 − β`, `T ≤ 4Δ` ⟹ `t < 4.01Δ`
-  (`s` is never replaced by `ρ`).
-* `LocalPacketsOnB.bcf02_limit_inputs_BCF2K`: at a point with `m_i = R_i`, `|w_i| ≤ 4ΔR_i`, (AM0),
-  (ERR): `ζ_i > 0` (AM0 first), `d(q, i) ≤ 14ΔR_i` (closed-support localization
-  `tsupport_edgeB_cutoff_subset_BAUGA`), `q ∈ U_i`, `|η_i(q)| < 4.01Δ` (LIM). No `q ∈ B₂ / W₂`.
-* `LocalPacketsOnBFRZ.bcf02_isClosed_edgePiece_BCF2K`: on the final boundary family over
-  `(W°, d_ĝ)`, with EGP04's early constants: the edge piece `P` described by (base) and (ENTRY)
-  inside closed `M₂, V` (`M₂`'s original-coordinate consequences, (EZ) at marker points of `V`) is
-  the finite union, closed, and compact when `M₂` is.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal NNReal
-open DifferentialGeometry GC.Endpoint GC.MetricGeometry DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Riemannian
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -52,13 +17,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-! ## The finite-union closedness kernel (review 68 §2.6) -/
-
-/-- **Closedness as a finite union** (topological kernel): for a finite index set `I`, functions
-`m_i, w_i` continuous on a closed set `M`, a closed set `V`, and a set `P` with the base description
-(`x ∈ P` ⟹ `x ∈ M ∩ V` and `m_i(x) = R_i`, `|w_i(x)| < cR_i` for some `i ∈ I`) and the re-entry
-(`x ∈ M ∩ V`, `m_i(x) = R_i`, `|w_i(x)| ≤ cR_i` ⟹ `x ∈ P`), `P` is the finite union of the closed
-sets `M ∩ V ∩ {m_i = R_i} ∩ {|w_i| ≤ cR_i}`; in particular `P` is closed. -/
 theorem isClosed_marker_union_BCF2K {X ι : Type*} [TopologicalSpace X] {I : Set ι}
     (hI : I.Finite) {M V P : Set X} (hM : IsClosed M) (hV : IsClosed V) {m w : ι → X → ℝ}
     {R : ι → ℝ} {c : ℝ} (hm : ∀ i ∈ I, ContinuousOn (m i) M) (hw : ∀ i ∈ I, ContinuousOn (w i) M)
@@ -89,8 +47,6 @@ theorem isClosed_marker_union_BCF2K {X ι : Type*} [TopologicalSpace X] {I : Set
   rw [hset]
   exact (h1.inter h2).inter hV
 
-/-- **Compactness of the finite union**: under the hypotheses of `isClosed_marker_union_BCF2K`, a
-compact `M` makes `P` compact (closed in the compact `M`; not "a closed subset of an open base"). -/
 theorem isCompact_marker_union_BCF2K {X ι : Type*} [TopologicalSpace X] {I : Set ι}
     (hI : I.Finite) {M V P : Set X} (hMc : IsCompact M) (hM : IsClosed M) (hV : IsClosed V)
     {m w : ι → X → ℝ} {R : ι → ℝ} {c : ℝ} (hm : ∀ i ∈ I, ContinuousOn (m i) M)
@@ -101,12 +57,6 @@ theorem isCompact_marker_union_BCF2K {X ι : Type*} [TopologicalSpace X] {I : Se
   hMc.of_isClosed_subset (isClosed_marker_union_BCF2K hI hM hV hm hw hbase hre).2
     fun x hx => (hbase x hx).1
 
-/-! ## Scalar kernels: (LIM), its budget, (EZ) -/
-
-/-- **The marker-division estimate (LIM)** (review 68, A3): a block with exact marker `m = R`,
-errors `|m − Rζ| < c₃ρ_q`, `|w − Rηζ| < c₃ρ_q` and weak vector bound `|w| ≤ 4ΔR`; with
-`ε = c₃ρ_q/R`, `ε < 1` and `ε(1 + 4.01Δ) ≤ .01Δ`: `|1 − ζ| < ε`, `|ηζ| < 4Δ + ε`, `ζ > 0` and
-`|η| < 4.01Δ`. -/
 theorem bcf02_marker_division_BCF2K {Δ R ρq c₃ η ζ m w : ℝ} (hΔ : 0 < Δ) (hR : 0 < R)
     (hm : m = R) (hv : |m - R * ζ| < c₃ * ρq) (hu : |w - R * (η * ζ)| < c₃ * ρq)
     (hw : |w| ≤ 4 * Δ * R) (hlim1 : c₃ * ρq / R < 1)
@@ -130,7 +80,6 @@ theorem bcf02_marker_division_BCF2K {Δ R ρq c₃ η ζ m w : ℝ} (hΔ : 0 < �
   have hζ0 : 0 < ζ := by linarith
   refine ⟨h1, h2, hζ0, ?_⟩
   rw [abs_mul, abs_of_pos hζ0] at h2
-  -- `|η|ζ < 4Δ + ε ≤ 4.01Δ(1 − ε) < 4.01Δζ`
   have h4 : 4 * Δ + ε ≤ 401 / 100 * Δ * (1 - ε) := by nlinarith
   have h5 : 401 / 100 * Δ * (1 - ε) < 401 / 100 * Δ * ζ := by
     have := mul_lt_mul_of_pos_left hζ (by positivity : (0 : ℝ) < 401 / 100 * Δ)
@@ -140,9 +89,6 @@ theorem bcf02_marker_division_BCF2K {Δ R ρq c₃ η ζ m w : ℝ} (hΔ : 0 < �
   have h6 : 401 / 100 * Δ * ζ ≤ |η| * ζ := mul_le_mul_of_nonneg_right h hζ0.le
   linarith
 
-/-- **The budget for (LIM)** (review 68, A3): `ρ_q ≤ 1.01R` (from the closed-support localization
-`d(q, i) ≤ 14ΔR_i` and slow variation), `c₃ ≤ 1/1000`, `Δ ≥ 2` give `ε = c₃ρ_q/R < 1` and
-`ε(1 + 4.01Δ) ≤ .01Δ`. -/
 theorem bcf02_lim_budget_BCF2K {Δ R ρq c₃ : ℝ} (hΔ : 2 ≤ Δ) (hR : 0 < R) (hρq : 0 < ρq)
     (hρ : ρq ≤ 101 / 100 * R) (hc₃ : c₃ ≤ 1 / 1000) :
     c₃ * ρq / R < 1 ∧ c₃ * ρq / R * (1 + 401 / 100 * Δ) ≤ Δ / 100 := by
@@ -162,10 +108,6 @@ theorem bcf02_lim_budget_BCF2K {Δ R ρq c₃ : ℝ} (hΔ : 2 ≤ Δ) (hR : 0 < 
     mul_le_mul_of_nonneg_right hε hpos
   linarith
 
-/-- **The height estimate (EZ), scalar form** (review 68, A3): with the SAME chain's scale slot `s`
-and `E'` block value `A` (`T = A/s`), `0 < s ≤ (1 + c₃)ρ`, `|A − ρtκ| < c₃ρ` (the original
-weak-edge vector `ρtκ`, `κ = h(t/Δ)χ(Σζ)`), `κ > 1 − β`, `t ≥ 0`, `β, c₃ ≤ 1/1000`, `Δ ≥ 1` and
-`T ≤ 4Δ` give `t < 4.01Δ`. -/
 theorem bcf02_height_EZ_BCF2K {Δ ρx s A t κ c₃ β : ℝ} (hΔ : 1 ≤ Δ) (hρ : 0 < ρx) (hs : 0 < s)
     (hsρ : s ≤ (1 + c₃) * ρx) (hA : |A - ρx * t * κ| < c₃ * ρx) (ht : 0 ≤ t) (hκ : 1 - β < κ)
     (hβ : β ≤ 1 / 1000) (hc₃ : c₃ ≤ 1 / 1000) (hT : A / s ≤ 4 * Δ) : t < 401 / 100 * Δ := by
@@ -191,12 +133,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
 
-/-- **FDC02's limit inputs on the revised edge charts** (GAF06 with `≤ 4Δ`, review 68 A3): at a
-point `q` where the final edge block of `i` has the exact marker `v_i(π₂E q) = ρ_i` and the WEAK
-vector bound `|u_i(π₂E q)| ≤ 4Δρ_i`, with (ERR) on both entries and (AM0) at `(i, q)`: (AM0) first
-gives `ζ_i(q) > 0`; the closed-support localization gives `d(q, i) ≤ 14Δρ_i`, so `q ∈ U_i`; slow
-variation gives `ρ(q) ≤ 1.01ρ_i`, the (LIM) budget, and the marker division `|η_i(q)| < 4.01Δ`
-(`Δ ≥ 2`, `100ΔΛ ≤ 10⁻⁸`, `μ, τ ≤ 1/100`, `c₃ ≤ 1/1000`). No `q ∈ B₂ / W₂` is assumed. -/
 theorem LocalPacketsOnB.bcf02_limit_inputs_BCF2K
     (F : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
       U₁ U₂ Ue₁ Ue₂) {Y : Type} (E : X → Y) (π₂ : Y → Y) (u v : X → Y → ℝ) {c₃ : ℝ}
@@ -212,7 +148,6 @@ theorem LocalPacketsOnB.bcf02_limit_inputs_BCF2K
   have hΔ0 : 0 < Δ := by linarith
   have hri := hρ i
   have hrq := hρ q
-  -- (AM0) first: the original cutoff is positive
   have hζ0 : F.edgeB.cutoff_BAUGA i q ≠ 0 := by
     intro h0
     have h := hAM0 h0
@@ -220,7 +155,6 @@ theorem LocalPacketsOnB.bcf02_limit_inputs_BCF2K
     linarith
   have hζ : 0 < F.edgeB.cutoff_BAUGA i q :=
     lt_of_le_of_ne (F.edgeB.cutoff_mem_Icc_BAUGA hΔ0 i q).1 (Ne.symm hζ0)
-  -- the closed-support localization recovers the chart domain
   have hΔΛ : 100 * Δ * Λ ≤ 1 / 100 := by linarith
   obtain ⟨hsupp, -, -⟩ := F.tsupport_edgeB_cutoff_subset_BAUGA hΛ hΔ0 hμ hτ hΔΛ hi
   have hqi : dist q i ≤ 14 * Δ * ρ i :=
@@ -229,7 +163,6 @@ theorem LocalPacketsOnB.bcf02_limit_inputs_BCF2K
     rw [mem_ball]
     have := mul_pos hΔ0 hri
     linarith
-  -- slow variation: `ρ(q) ≤ 1.01ρ_i`
   have hρq : ρ q ≤ 101 / 100 * ρ i := by
     have h1 := F.lipschitz_scale.dist_le_mul q i
     rw [Real.coe_toNNReal _ hΛ, Real.dist_eq] at h1
@@ -244,23 +177,11 @@ theorem LocalPacketsOnB.bcf02_limit_inputs_BCF2K
 
 end Generic
 
-/-! ## The closedness of the edge piece on the final boundary family -/
-
 section Carrier
 
 attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
   connectedSpace_interior_BDRY2
 
-/-- **BCF02, step five: the edge piece is closed (and compact)** — kernel on the final boundary
-family over `(W°, d_ĝ)`. For `Δ ≥ 2`, EGP04's early constants `σ, η` (depending on `Δ` only) exist
-such that: for every final family with the step-one–three bounds, `c₃ ≤ 1/1000` and EGP04's tail
-requests, every map `E` with (ERR) on both entries of the edge blocks, (FM) and (AM0), and closed
-sets `M₂, V` (the blocks `m_i = v_i ∘ π₂ ∘ E`, `w_i = u_i ∘ π₂ ∘ E` continuous on `M₂`; `M₂`'s
-original-coordinate consequences `D ≥ 35`, outside the `.38`-zero balls and the slim regions; (EZ)
-at the marker points of `V`), a set `P` with the base description (`x ∈ P` ⟹ `x ∈ M₂ ∩ V`,
-`m_i(x) = ρ_i`, `|w_i(x)| < 4Δρ_i` for some `i ∈ I_e^B`) and (ENTRY) (`x ∈ M₂ ∩ V`, `m_j(x) = ρ_j`,
-`|w_j(x)| < 3Δρ_j` for some `j` ⟹ `x ∈ P`) is the finite union
-`⋃_i M₂ ∩ V ∩ {m_i = ρ_i} ∩ {|w_i| ≤ 4Δρ_i}`, closed, and compact when `M₂` is. -/
 theorem LocalPacketsOnBFRZ.bcf02_isClosed_edgePiece_BCF2K {Δ : ℝ} (hΔ : 2 ≤ Δ) :
     ∃ σ : ℝ, 0 < σ ∧ σ < 1 ∧ ∃ η : ℝ, 0 < η ∧
     ∀ (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier]

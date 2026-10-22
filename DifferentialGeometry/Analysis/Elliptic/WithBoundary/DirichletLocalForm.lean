@@ -136,7 +136,6 @@ private theorem exists_uniform_density_inv_gram_sum_lower_bound
     Pi.star_apply, star_trivial, dotProduct, Matrix.mulVec, Finset.mul_sum,
     A, Matrix.of_apply, mul_assoc] using h
 
-
 private theorem integral_bilinear_weight_lower_bound
     {Z ι : Type*} [MeasurableSpace Z] [Fintype ι] {μ : Measure Z}
     (f : ι → Lp ℝ 2 μ) (a : ι → ι → Z → ℝ)
@@ -209,6 +208,5 @@ theorem exists_local_dirichlet_bilinear_form_lower_bound
   intro Dp hF
   obtain ⟨c, hc, hb⟩ := exists_local_dirichlet_integral_lower_bound q hG hJc hJ α hΩ hΩc hΩs
   exact ⟨c, hc, fun t ht v => (hb t ht v).trans_eq (hF t v).symm⟩
-
 
 end DifferentialGeometry.Analysis.Parabolic.Dirichlet

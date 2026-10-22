@@ -1,12 +1,6 @@
 import DifferentialGeometry.Geometry.Exponential.Flat.NormalThreeNormalizer
 import DifferentialGeometry.Geometry.Exponential.Flat.OrderThreeLineHolonomy
 
-/-!
-Every actual order-three rotation normalizer in a free positive lattice affine point group
-fixes its screw axis. Its finite point subgroup is cyclic and centralizes the cubic subgroup,
-providing actual normalizer data for the normal-complement theorem.
--/
-
 set_option autoImplicit false
 
 noncomputable section

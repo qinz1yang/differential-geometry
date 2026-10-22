@@ -6,7 +6,7 @@ import DifferentialGeometry.Topology.FirstExit
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle MeasureTheory Set
 open DifferentialGeometry.Geometry.Riemannian
@@ -125,13 +125,13 @@ theorem mem_lRegularizedDomain_and_edist_lt_of_prefix_speed_le
     hstay u ⟨hu.1, hu.2.trans hs.2⟩
       (lRegularizedDomain_segment S T x Z hsdom hu.1 hu.2))
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 noncomputable section
 open Set Bundle
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
 open scoped Manifold ContDiff ENNReal
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
  [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
  [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M] {D : RealTimeInterval}
@@ -239,5 +239,5 @@ theorem exists_pos_lRegularizedCurve_mem_ball_of_local_gradient_ricci_bounds
     mul_le_mul_of_nonneg_right hexp (by positivity)
   exact (mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt (mul_le_mul_of_nonneg_left hQ hA)) hb.le).trans_lt hreach
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 end

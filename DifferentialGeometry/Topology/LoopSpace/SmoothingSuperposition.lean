@@ -2,15 +2,6 @@ import DifferentialGeometry.Topology.LoopSpace.SmoothingC1
 import DifferentialGeometry.Analysis.Calculus.Compactness.Superposition
 import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.Families
 
-
-
-
-
-
-
-
-
-
 noncomputable section
 
 open Set Function ContinuousMap Manifold
@@ -21,8 +12,6 @@ namespace DifferentialGeometry.Topology
 variable {K F G : Type*} [TopologicalSpace K] [CompactSpace K]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
   [NormedAddCommGroup G] [NormedSpace ℝ G]
-
-
 
 theorem smoothPeriodic_uniform_C1_superposition (Γ : C(K, freeLoop F))
     (hΓ : ∀ k, ContDiff ℝ 1 (fun t : ℝ => Γ k (t : loopCircle)))

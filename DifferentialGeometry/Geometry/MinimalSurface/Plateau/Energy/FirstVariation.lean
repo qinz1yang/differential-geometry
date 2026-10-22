@@ -23,7 +23,6 @@ private theorem restrict_ball_eq_restrict_closedBall_plane (a : ℝ) :
     ← (measurePreserving_complex_plane_repr_closedBall a).map_eq,
     restrict_ball_eq_restrict_closedBall_complex]
 
-
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace E M]
   [IsManifold 𝓘(ℝ, E) ∞ M] [T2Space M] [CompactSpace M] [PreconnectedSpace M]

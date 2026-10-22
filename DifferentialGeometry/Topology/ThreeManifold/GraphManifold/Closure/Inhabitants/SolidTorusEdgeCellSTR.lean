@@ -1,5 +1,4 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.SolidTorusEdgeStageSTR
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.SolidTorusEdgeStageSTR
 import DifferentialGeometry.Topology.Embedding.CrossModelPartialOCX
 import DifferentialGeometry.Topology.Embedding.CrossModelInstancesOCX
 import DifferentialGeometry.Topology.Embedding.Graph
@@ -7,25 +6,17 @@ import DifferentialGeometry.Topology.Embedding.LinearEquiv
 import DifferentialGeometry.Topology.Manifold.ClosedBall
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyCertificateParts
 
-/-!
-# S-SOLIDTORUS2 (suffix `_STR`), G2 part 3: the disk slices and the edge handle
-
-The slice `w ↦ chart(w, t)` of the closed unit cell is a smooth embedding into the carrier whose
-range is the whole disk over `t` (`‖z₁‖² ≤ 1/16`, edge coordinate `t`); the handle
-`(w, t) ↦ chart(w, t)` on `D² × [0, 1]` is an `EdgeHandle Wc` with image the whole component.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold.Assembly.FC39P0.SolidTorusSTR
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.SolidTorusSTR
 
-open GC.GraphManifold.Assembly.FC39P0.SolidTorusSTI GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.SolidTorusSTI DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 local instance carrierCharts_CellSTR : ChartedSpace (EuclideanHalfSpace 3) Wc.Carrier := by
   change ChartedSpace (EuclideanHalfSpace 3) solidTorusSet.{0}
@@ -38,7 +29,6 @@ local instance carrierSmooth_CellSTR : IsManifold (𝓡∂ 3) ∞ Wc.Carrier := 
 attribute [local instance] DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc
   DifferentialGeometry.Topology.Handle.closedCellIsManifold
 
-/-- The point `a e₀ + b e₁` of `ℝ²`. -/
 def pair_STR (a b : ℝ) : EuclideanSpace ℝ (Fin 2) :=
   a • EuclideanSpace.single 0 (1 : ℝ) + b • EuclideanSpace.single 1 (1 : ℝ)
 
@@ -50,7 +40,6 @@ theorem norm_sq_fin_two_STR (v : EuclideanSpace ℝ (Fin 2)) : ‖v‖ ^ 2 = v 0
   rw [EuclideanSpace.norm_sq_eq, Fin.sum_univ_two]
   simp only [Real.norm_eq_abs, sq_abs]
 
-/-- The linear identification `ℝ² × ℝ ≃ ℝ³`. -/
 def coords23_STR : (EuclideanSpace ℝ (Fin 2) × ℝ) ≃L[ℝ] EuclideanSpace ℝ (Fin 3) :=
   LinearEquiv.toContinuousLinearEquiv
     { toFun := fun p => ofCoords_STI (p.1 0) (p.1 1) p.2
@@ -77,7 +66,6 @@ def coords23_STR : (EuclideanSpace ℝ (Fin 2) × ℝ) ≃L[ℝ] EuclideanSpace 
 theorem coords23_apply_STR (v : EuclideanSpace ℝ (Fin 2)) (t : ℝ) :
     coords23_STR (v, t) = ofCoords_STI (v 0) (v 1) t := rfl
 
-/-- The point `(w, t) ∈ D² × ℝ` of `ℝ³` (the chart coordinates `(ζ, t)`). -/
 def cellPt_STR (w : ClosedCell 2) (t : ℝ) : EuclideanSpace ℝ (Fin 3) :=
   ofCoords_STI (w.val 0) (w.val 1) t
 
@@ -98,7 +86,6 @@ theorem cellPt_slice_STR (t : ℝ) :
   have h := ((DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_closedCell_inclusion 1).graph
     (V := ℝ) (g := fun _ => t) contDiff_const).continuousLinearEquiv_comp coords23_STR
   exact h
-
 
 theorem edgeSlice_immersion_STR (t : ℝ) :
     IsImmersion (𝓡∂ 2) (𝓡∂ 3) ∞
@@ -135,9 +122,6 @@ theorem edgeSlice_embedding_STR (t : ℝ) :
     (((edgeSlice_immersion_STR t).contMDiff.continuous).isClosedEmbedding
       (edgeSlice_injective_STR t)).isEmbedding⟩
 
-
-/-! ## The whole disk over `t` and the handle -/
-
 theorem exists_cell_STR {y : Wc.Carrier} (hy : y ∈ edgeParent_STR)
     (h1 : ‖sphereFirst y.val‖ ^ 2 ≤ 1 / 16) :
     ∃ w : ClosedCell 2, edgeToW_STR (cellPt_STR w (tOf_STR (sphereSecond y.val))) = y := by
@@ -161,7 +145,6 @@ theorem exists_cell_STR {y : Wc.Carrier} (hy : y ∈ edgeParent_STR)
   rw [hc]
   exact Subtype.ext (edgeMap_edgeInv_STR hy)
 
-/-- The whole disk over `τ`: `{y ∈ parent | t(y) = τ, ‖z₁‖² ≤ 1/16}`. -/
 def fibreSet_STR (τ : ℝ) : Set Wc.Carrier :=
   {y | ∃ _ : y ∈ edgeParent_STR, tOf_STR (sphereSecond y.val) = τ ∧
     ‖sphereFirst y.val‖ ^ 2 ≤ 1 / 16}
@@ -182,8 +165,6 @@ theorem range_edgeSlice_STR (τ : ℝ) :
     rw [ht] at hw
     exact ⟨w, hw⟩
 
-
-/-- The inclusion `D² × [0,1] → ℝ² × ℝ`. -/
 def handleIncl_STR : ClosedCell 2 × Icc (0 : ℝ) 1 → EuclideanSpace ℝ (Fin 2) × ℝ :=
   Prod.map Subtype.val Subtype.val
 
@@ -205,7 +186,6 @@ theorem handleIncl_bijective_STR (p : ClosedCell 2 × Icc (0 : ℝ) 1) :
     ((𝓡∂ 2).prod (𝓡∂ 1)) ((𝓡 2).prod 𝓘(ℝ, ℝ)) handleIncl_STR p
     (hi.isImmersion.isImmersionAt p) (by simp)
 
-/-- The coordinates `(ζ, t) ∈ ℝ³` of a point of `D² × [0,1]`. -/
 def handleEuclid_STR : ClosedCell 2 × Icc (0 : ℝ) 1 → EuclideanSpace ℝ (Fin 3) :=
   coords23_STR ∘ handleIncl_STR
 
@@ -228,7 +208,6 @@ theorem rho2_handleEuclid_lt_STR (p : ClosedCell 2 × Icc (0 : ℝ) 1) :
     rho2_STR (handleEuclid_STR p) < 4 :=
   rho2_cellPt_lt_STR p.1 p.2.val
 
-/-- The handle map `(w, t) ↦ chart(w, t)` on `D² × [0, 1]`. -/
 def handleMap_STR (p : ClosedCell 2 × Icc (0 : ℝ) 1) : Wc.Carrier :=
   edgeToW_STR (handleEuclid_STR p)
 
@@ -255,7 +234,6 @@ theorem handleMap_injective_STR : Injective handleMap_STR := by
     exact h2
   exact Prod.ext h4 (Subtype.ext h3)
 
-/-- **The edge handle** `D² × [0, 1] → Wc`. -/
 def edgeHandle_STR : EdgeHandle Wc where
   map := handleMap_STR
   smooth := handleMap_smooth_STR
@@ -265,8 +243,6 @@ def edgeHandle_STR : EdgeHandle Wc where
     rintro _ ⟨p, rfl⟩
     exact edgeParent_interior_STR (edgeToW_mem_parent_STR (rho2_handleEuclid_lt_STR p))
 
-
-/-- The whole component over `t ∈ [0, 1]`. -/
 def handleSet_STR : Set Wc.Carrier :=
   {y | ∃ _ : y ∈ edgeParent_STR, tOf_STR (sphereSecond y.val) ∈ Icc (0 : ℝ) 1 ∧
     ‖sphereFirst y.val‖ ^ 2 ≤ 1 / 16}
@@ -295,7 +271,6 @@ theorem handleMap_slice_STR (t : Icc (0 : ℝ) 1) :
     (fun w : ClosedCell 2 => handleMap_STR (w, t)) =
       fun w => edgeToW_STR (cellPt_STR w t.val) := rfl
 
-/-- The rim over `τ`: `‖z₁‖² = 1/16` exactly. -/
 def rimSet_STR (τ : ℝ) : Set Wc.Carrier :=
   {y | ∃ _ : y ∈ edgeParent_STR, tOf_STR (sphereSecond y.val) = τ ∧
     ‖sphereFirst y.val‖ ^ 2 = 1 / 16}
@@ -343,7 +318,6 @@ theorem continuous_cellPt_STR : Continuous fun p : ClosedCell 2 × ℝ => cellPt
         (continuous_subtype_val.comp continuous_fst)).prodMk continuous_snd)
   exact contDiff_ofCoords_STI.continuous.comp hf
 
-/-- **EDP04 properness over a compact base**. -/
 theorem edgeProper_STR (K : Set (EuclideanSpace ℝ (Fin 1))) (hK : IsCompact K) :
     IsCompact {y : Wc.Carrier | ∃ hy : y ∈ edgeParent_STR, edgeProj_STR ⟨y, hy⟩ ∈ K ∧
       edgeHeight_STR ⟨y, hy⟩ ≤ edgeLevel_STR} := by
@@ -376,4 +350,4 @@ theorem edgeProper_STR (K : Set (EuclideanSpace ℝ (Fin 1))) (hK : IsCompact K)
       have := w.2
       nlinarith [norm_nonneg w.val]
 
-end GC.GraphManifold.Assembly.FC39P0.SolidTorusSTR
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.SolidTorusSTR

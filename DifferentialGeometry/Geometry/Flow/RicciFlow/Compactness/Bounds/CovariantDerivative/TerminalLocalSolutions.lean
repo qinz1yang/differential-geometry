@@ -3,7 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Covariant
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Set
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
@@ -54,4 +54,4 @@ theorem exists_metric_covariant_derivative_bounds_from_terminal_values_of_local_
       (gSeq i) gRef U (S i) (hS i) (hmet i) q
       (hreg (Ioo_subset_Ico_self ht)) ⟨x, hx⟩ v
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

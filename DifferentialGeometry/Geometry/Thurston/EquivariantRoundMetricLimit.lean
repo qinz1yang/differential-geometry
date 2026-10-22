@@ -5,37 +5,16 @@ import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Alge
 import DifferentialGeometry.Geometry.Curvature.DimensionTwo.RicciScalar
 import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
 
-/-!
-# The rescaled limit of a surface flow
-
-Chapter 7, surface lemma U1, route (a), steps a6 and a7 (lane U1E2) of the design note D17
-(`docs/geometrization/handoffs/20261004-design-u1-ricci-flow-core.md`, §3 and §7, with the errata
-after review 17). For a Ricci flow `g(t)` on `[0, Tm)` write `ĝ(t) = g(t) / (2 (Tm - t))`.
-The input is the conclusion of a5 on a terminal interval `[t₀, Tm)`, taken as hypotheses:
-fixed-background bounds of all orders for `ĝ(t)` against `h = g(0)`, a uniform lower bound
-`c h ≤ ĝ(t)`, and the decay `|R̂ - 2| ≤ C (Tm - t)^δ` of `R̂ = 2 (Tm - t) R`.
-
-* `surfaceFlow_exists_normalized_limit` (a6): along `t_k = Tm - (Tm - t₀) / (k + 2)` the
-  fixed-manifold extraction
-  `exists_metric_subsequence_tendsto_on_compact_of_eventual_pointwise_lower` (with `K = univ`,
-  `p = 2`) gives times `τ k → Tm` and a limit metric: the bilinear data of `ĝ(τ k)` converge
-  pointwise and its first two derivatives converge uniformly.
-* `surfaceFlow_limit_round_of_a5` (a7, with a rate): the scalar curvature passes to the limit
-  (`exists_abs_metricScalarAt_sub_le`), so `R = 2` there and, in dimension two
-  (`metricRm04StdAt_eq_scalar_div_two_of_finrank_eq_two`), the limit has sectional curvature one.
-  The conclusion is that of D17's `a7_limit_round`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.RicciFlow DifferentialGeometry.CheegerGromovCompactness
 open Filter Topology Set
 open scoped Manifold ContDiff
 
-namespace GC.Geometry
+namespace DifferentialGeometry.Geometry
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -209,4 +188,4 @@ theorem surfaceFlow_limit_round_of_a5 (hdim : Module.finrank ℝ E = 2) {Tm : �
     hlim.symm y Y X]
   ring
 
-end GC.Geometry
+end DifferentialGeometry.Geometry

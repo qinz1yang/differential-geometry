@@ -1,22 +1,13 @@
 import DifferentialGeometry.Topology.Ehresmann.CompactTransverseTransport
 import DifferentialGeometry.Geometry.Metric.WholePreimageLocalization
 
-/-! GAF07 (master207B, B:6049), fibre type: the straight-line family `h_τ = (1-τ) η + τ g` from the
-original coordinate `η` to the adjusted coordinate `g` on the original chart `Y` is regular at
-every level point (least singular value `> 9/10`, i.e. a right inverse of norm `≤ 10/9`, and
-`‖Dg - Dη‖ < c₃ < 1/1000`), and all its level points lie in the compact original slab
-`{‖η‖ ≤ 4.01 ℓ}`. FC34a (`nonempty_diffeomorph_levelSet_of_compact_transport`) then identifies the
-whole adjusted level set with the original one. -/
-
 set_option autoImplicit false
 open Set Function
 open scoped ContDiff Manifold Topology
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
-/-- A perturbation of an operator with a right inverse stays surjective (finite-dimensional
-target). -/
 theorem surjective_of_right_inverse_perturbation {E F : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
     (T T' : E →L[ℝ] F) (R : F →L[ℝ] E) (hTR : T.comp R = ContinuousLinearMap.id ℝ F)
@@ -58,7 +49,6 @@ theorem contMDiff_straightLine {η g : Y → F} (hη : ContMDiff I 𝓘(ℝ, F) 
   ((contMDiff_const.sub contMDiff_snd).smul (hη.comp contMDiff_fst)).add
     (contMDiff_snd.smul (hg.comp contMDiff_fst))
 
-/-- Every slice of the straight-line family is regular at every point. -/
 theorem straightLine_slice_regular [FiniteDimensional ℝ F] {η g : Y → F} (hη : ContMDiff I 𝓘(ℝ, F) ∞ η)
     (hg : ContMDiff I 𝓘(ℝ, F) ∞ g) {c₃ : ℝ} (hc₃ : c₃ < 1 / 1000)
     (hright : ∀ y, ∃ R : F →L[ℝ] E,
@@ -92,8 +82,6 @@ theorem straightLine_slice_regular [FiniteDimensional ℝ F] {η g : Y → F} (h
 variable [IsManifold I ∞ Y] [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] [I.Boundaryless]
   [T2Space Y] [SigmaCompactSpace Y]
 
-/-- GAF07 fibre type: the WHOLE adjusted level set `g⁻¹(a)` is homeomorphic (indeed
-diffeomorphic, by FC34a) to the original level set `η⁻¹(a)` of the SAME original coordinate. -/
 theorem nonempty_homeomorph_level_of_straightLine {η g : Y → F}
     (hη : ContMDiff I 𝓘(ℝ, F) ∞ η) (hg : ContMDiff I 𝓘(ℝ, F) ∞ g) {a : F} {ℓ c₃ : ℝ}
     (hℓ : 1 ≤ ℓ) (ha : ‖a‖ < 4 * ℓ) (hc₃ : c₃ < 1 / 1000)
@@ -126,4 +114,4 @@ theorem nonempty_homeomorph_level_of_straightLine {η g : Y → F}
     rw [sub_self, zero_smul, one_smul, zero_add]
   exact ⟨((Homeomorph.setCongr h0).symm.trans φ.toHomeomorph).trans (Homeomorph.setCongr h1)⟩
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

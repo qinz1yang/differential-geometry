@@ -1,21 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphPieces
 
-/-!
-# Layout certificates of the spherical fold in the coordinate of wall 2
-
-Lane CF-S, tier 3, curvature `+4` (design `docs/geometrization/handoffs/
-20261004-design-cf-compact-triangle-fold.md`, §5, review 23 §6.1). In the coordinate
-`ζ = rotTwo z = x + iy` wall 2 is the segment `[0, t₁₂]` of the real axis, `v₂ = 0`, `v₁ = t₁₂`,
-and the chordal distances to `v₂`, `v₁` are `‖ζ‖` and `‖q‖`, `q = sphMoeb t₁₂ ζ`. On the triangle
-`x ≥ 0` and `Re q ≤ 0` (the sector at `v₁`, `re_sphMoeb_nonpos_of_mem`), hence `x < t₁₂` above the
-real axis. Outside the corner disc of `v₂` (`‖ζ‖ ≥ c₂`) a point of height `y ≤ β'` has
-`x ≥ c₂ - β'²/c₂`; outside the corner disc of `v₁` (`‖q‖ ≥ c₁`) it has `x ≤ (t₁₂ ⊖ c₁) + y²/c₁`, and
-`t₁₂ ⊖ c₁ = τ₂ ⊕ shrink` (`sub_tan_cornerRad`). So the lens arc and the switch windows, which lie
-in the band `β ≤ y ≤ β'` outside both corner discs, are within `5s/512` of the contact point
-`τ₂` horizontally, and they lie in the shrunk core disc about `τ₂ + i s/2`
-(`sphInCore_of_band`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -23,7 +7,7 @@ noncomputable section
 open Complex Set Filter
 open scoped ComplexConjugate ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace CompactShape
 
@@ -79,7 +63,6 @@ theorem re_rotTwo_lt_of_mem {z : ℂ} (hz : z ∈ σ.triangle) (hy : 0 < (σ.rot
   push Not at hc
   have := mul_pos ht (pow_pos hy 2)
   nlinarith [mul_nonneg (sub_nonneg.2 hc) (sub_nonneg.2 hc), mul_nonneg ht.le hx]
-
 
 theorem sub_tan_cornerRad :
     (σ.sphTOneTwo - σ.sphCornerRad 0) / (1 + σ.sphTOneTwo * σ.sphCornerRad 0) =
@@ -243,7 +226,6 @@ theorem sphInCore_of_band {z : ℂ} (hz : z ∈ σ.triangle)
     nlinarith only [hxb, hyb, hs0]
   exact (pow_lt_pow_iff_left₀ (norm_nonneg _) (by positivity) two_ne_zero).1 hlt
 
-
 theorem sphScale_le_tau_sin :
     σ.sphScale ≤ σ.sphTau 0 * Real.sin σ.θ₁ / 16 ∧
       σ.sphScale ≤ σ.sphTau 1 * Real.sin σ.θ₂ / 16 := by
@@ -285,7 +267,6 @@ theorem sphScale_le_tau_sin :
           (Real.sin σ.θ₁ * Real.sin σ.θ₃)) := by ring
     rw [e]
     nlinarith [mul_le_mul_of_nonneg_left b p1]
-
 
 theorem sphCore_band {ζ : ℂ} (hc : ‖ζ - σ.sphCoreCenter‖ < σ.sphCoreRadius + σ.sphCoreMargin) :
     σ.sphTau 1 - σ.sphScale / 2 < ζ.re ∧ ζ.re < σ.sphTau 1 + σ.sphScale / 2 ∧
@@ -376,4 +357,4 @@ end Spherical
 
 end CompactShape
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

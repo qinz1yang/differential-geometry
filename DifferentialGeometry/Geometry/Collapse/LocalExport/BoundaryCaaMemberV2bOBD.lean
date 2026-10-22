@@ -1,21 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRowsHeadConsumerV2bOBD
 
-/-!
-# The CAA02 / BBR03 member conclusion from the boundary landing on v2b (lane O-BD2b)
-
-Lane O-BD1 (by O-BD2b, suffix `_OBD`), group G6 (consumers). The per-sequence certificate binding
-`hbseq` of `caa02_row_FCW` (and of BBR03's
-`boundary_graph_threshold_of_sequence_binding_rimProduct_BQ`) asks, for every tail member
-`(W, g, B)`, for tori `E : BoundaryTori W B.count` with a certificate with the rim-product
-clause and `range (E.torusMap i) = B.component i`. The landing works on the supply's packet
-labels (`S.packet.cusp`); the supply carries `S.cusp_eq : S.packet.cusp = B`.
-
-* `caaMember_of_packetLabels_OBD S`: packet-labelled certificate ⟹ the member shape on `B`;
-* **`BoundaryGaf02ChainE.caaMember_of_actual_decomposition74b_OBD`**: the BD2 head (G3) composed
-  with BCF04 and the label transport — the member conclusion of `hbseq` for the member carrying
-  the chain `C`, the decomposition `dec` with its exports `geom`, the Z1 cores and the stage lift.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -23,10 +7,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Analysis DifferentialGeometry.Topology GC.GraphManifold
-  GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -46,9 +30,6 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {δn : ℝ} {n : ℕ} {B : NearlyCuspidalBoundary W g K δn}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
 
-/-- **Label transport to the member's boundary**: a certificate with the rim-product clause on
-tori labelled by the supply's packet components gives the CAA02 / BBR03 member shape on the
-supplied boundary `B` (`S.cusp_eq : S.packet.cusp = B`). -/
 theorem caaMember_of_packetLabels_OBD (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc
     βc Lmax τ γ δ εr e T V vs ζ Λz θ W g δn n B oM)
     (h : ∃ Et : BoundaryTori W S.packet.cusp.count,
@@ -65,8 +46,6 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
   {DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
 
-/-- **The CAA02 / BBR03 member conclusion from the boundary landing** (separated branch): the BD2
-head on the v2b decomposition, BCF04, and the label transport. -/
 theorem BoundaryGaf02ChainE.caaMember_of_actual_decomposition74b_OBD
     (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
     (dec : BoundaryActualDecompositionV2b C.toChain)

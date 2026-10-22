@@ -2,35 +2,16 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BaseMor
 import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingCompositionBoundarySource
 import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingCompositionInterior
 
-/-!
-# Smooth embeddings into the core followed by the inclusion of the core
-
-Lane P1X (P1 wiring), the composition lemma that closes P1W's local `sorry`
-`isSmoothEmbedding_core_val_comp`: a smooth embedding `g : X → D.core` followed by
-`Subtype.val : D.core → B` is a smooth embedding into the base `B`, which may have boundary.
-
-The tree's composition lemmas for immersions need a boundaryless target model, so the proof goes
-through the plane. At `x`, the ambient chart `A` of the core atlas at `g x` turns the inclusion of
-the core into an immersion `core → ℝ²` whose normal form in the core's own chart is the identity
-(`isImmersionAtOfComplement_ambientChart_val`); `comp_of_smoothBoundary` (bordered `X`) or
-`comp_of_isInteriorPoint` (closed `X`) compose it with `g`. The result is transported back into
-`B` (`isImmersionAtOfComplement_of_ambientChart`): since `val (g x)` is an interior point of `B`,
-the chart `A ≫ β ≫ T ≫ J.symm` lies in the maximal atlas of `B` for a linear automorphism `T`
-moving the normal-form value into `interior (range J)`; when the domain chart sends `x` to `0`,
-both charts are first translated along a range-preserving direction of the model
-(`translateModel`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 section Translate
 
@@ -329,4 +310,4 @@ theorem isSmoothEmbedding_val_comp_of_core {k : SurfaceModel} {X : Type u} [Topo
 
 end Core
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

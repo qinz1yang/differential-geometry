@@ -1,15 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPiecesRestBC2
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRemainderInSourceBC2
 
-/-!
-# The BCF03 row with `hX1` discharged (lane S-BCF02b, G3)
-
-Consumer of `BoundaryCompactSlimChoiceV2.remainder_subset_source_BC2` (G1): the whole BCF03 row
-`bcf03_face_partition_of_rest_BC2` (BCF02's `hG6` reduced to four atomic inclusions) with its
-first inclusion `hX1 : R_c ⊆ X₁` filled by the four-family cover argument. The row now takes only
-the three rim / circle-fibre inclusions `hV`, `hF`, `hsat` (external review, draft request 81).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -17,8 +8,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -47,8 +38,6 @@ namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-/-- **BCF03 G7, the whole row with `hG6` replaced by three atomic facts** (`hX1` is discharged by
-`remainder_subset_source_BC2`; every other input is that of `bcf03_face_partition_of_rest_BC2`). -/
 theorem bcf03_face_partition_of_rest_X1_BC2 {Bs : BoundaryGaf02BasesV2 C.toChain}
     (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) (Z : BoundaryActualZeroDomains_BIFc C.toChain Bs)
     {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)

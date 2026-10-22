@@ -86,18 +86,18 @@ private theorem riemannianMetric_inner_horosphericalModelDiffeomorph
   ring
 
 theorem hasThurstonAtlas_riemannianMetric :
-    GC.Geometry.HasThurstonAtlas (riemannianMetric (E := EuclideanSpace ℝ (Fin 3))) .hyperbolic := by
+    DifferentialGeometry.Geometry.HasThurstonAtlas (riemannianMetric (E := EuclideanSpace ℝ (Fin 3))) .hyperbolic := by
   intro x
   refine ⟨horosphericalModelDiffeomorph.toPartialDiffeomorph, Set.mem_univ x, ?_⟩
   intro p hp v w
   change riemannianMetric.inner (horosphericalModelDiffeomorph p)
     (mfderiv _ _ horosphericalModelDiffeomorph p v)
     (mfderiv _ _ horosphericalModelDiffeomorph p w) =
-    GC.Geometry.coordinateInner .hyperbolic p
+    DifferentialGeometry.Geometry.coordinateInner .hyperbolic p
       (NormedSpace.fromTangentSpace (𝕜 := ℝ) p v) (NormedSpace.fromTangentSpace (𝕜 := ℝ) p w)
   rw [riemannianMetric_inner_horosphericalModelDiffeomorph]
   rw [show -2 * p 2 = -(p 2) + -(p 2) by ring, Real.exp_add]
-  simp only [GC.Geometry.coordinateInner, GC.Geometry.coordinateCoframe, Fin.sum_univ_three,
+  simp only [DifferentialGeometry.Geometry.coordinateInner, DifferentialGeometry.Geometry.coordinateCoframe, Fin.sum_univ_three,
     Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons]
   ring
 

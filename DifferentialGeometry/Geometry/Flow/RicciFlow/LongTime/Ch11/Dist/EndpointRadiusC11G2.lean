@@ -1,27 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Dist.EndpointAssemblyC11G
 
-/-!
-# P6 几何输入 G4：半径参数化的 `hgeom`（S-CH11-P6PFX G4，后缀 `_C11G2`）
-
-P6GEO `exists_hgeom_of_K0_pinching_C11G` 的 BCAD 形标量界 `hscal` 的球半径写死为 `1/√R_n`；
-P6 的局部传播（`scalar_le_on_ball_of_gradient_bound_P6L`）只给 `ℓ₀/√R_n`（`ℓ₀ ≤ 1` 小常数）。
-本文件出**半径参数化变体**：
-
-* `hgeom_smooth_ric_of_K0_pinching_radius_C11G2 ℓ₀`（序列层 (i) ∧ (iii)）：`hscal` 两分量的球半径
-  `1/√R_n` 改为 `ℓ₀/√R_n`，其余前提 / 结论逐字不变。
-* **`exists_hgeom_of_K0_pinching_radius_C11G2 ℓ₀ hℓ₀`**：同上 + 窗口 hprot，结论 = DIST
-  `hrate_of_endpoint_bounds_C11D` 的整个 `hgeom`（形状与 `exists_hgeom_of_K0_pinching_C11G` 逐字相同）。
-
-**换算（`ℓ₀` 只在两处出现）**：单 history 引理 `hRm_/hRic_of_seed_pinching_C11G` 本来就对任意球半径
-`ℓ`（`ℓ ≤ r/50`）陈述，序列层只是选 `ℓ_out = 1/√K`、用 `hscal`（半径 `1/√R`）覆盖 `ℓ_out/√R` 球。
-变体取 `ℓ_out = ℓ₀/√K`：`ℓ_out/√R ≤ ℓ₀/√R`（`√K ≥ 1`）⇒ 同一个 `hscal` 覆盖；
-`K ℓ_out² = ℓ₀² ≤ 1`（**需要 `ℓ₀ ≤ 1`**）、`K R (ℓ_out/√R)² = ℓ₀² ≤ 1`；
-`ℓ_out/√R ≤ 1/√K/√R ≤ r/50`（`R r² ≥ 2500 K`，同原）。**常数 `C_{D,T}`、`K` 的选取不依赖 `ℓ₀`**
-（`K = max 1 (2√3 (C/2 + max C (2e⁴)))`）；`ℓ₀` 只进输出半径 `ℓ_out = ℓ₀/√K`。
-窗口 hprot 的 `hslab` 取 `hscal` 第二分量在 trace 点自身（`z = x`，`riemannianEDistOf_self = 0 < ℓ₀/√R`）。
-`ℓ₀ = 1` 恢复原定理（`exists_hgeom_of_K0_pinching_C11G`）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -29,15 +7,13 @@ noncomputable section
 open Set Filter Manifold
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- **序列层 (i) ∧ (iii)（半径 `ℓ₀`，`_C11G2`）**：`hgeom_smooth_ric_of_K0_pinching_C11G` 的 `hscal`
-球半径 `1/√R_n` 换成 `ℓ₀/√R_n`（`0 < ℓ₀ ≤ 1`）；结论 `ℓ = ℓ₀/√K`。 -/
 theorem hgeom_smooth_ric_of_K0_pinching_radius_C11G2 (ℓ₀ : ℝ) (hℓ₀ : 0 < ℓ₀ ∧ ℓ₀ ≤ 1)
     (Hs : ℕ → ObservedHistory.{u})
     (t : ∀ n, Icc (0 : ℝ) (Hs n).horizon) (p : ∀ n, ((Hs n).stageAt (t n)).Carrier)
@@ -46,7 +22,7 @@ theorem hgeom_smooth_ric_of_K0_pinching_radius_C11G2 (ℓ₀ : ℝ) (hℓ₀ : 0
       ((Hs n).activeStage (t n)) ((Hs n).activeStage_mono (haT n)) (p n))
     (s : ∀ n, Icc (0 : ℝ) (Hs n).horizon) (hst : ∀ n, s n ≤ t n) (has : ∀ n, aSeed n ≤ s n)
     (y : ∀ n, ((Hs n).stageAt (s n)).Carrier) (R r : ℕ → ℝ) (hR : ∀ᶠ n in atTop, 0 < R n)
-    (hsmall : ∀ n, GC.LongTime.hasSmallParabolicCurvature (Hs n) (t n) (p n) (r n))
+    (hsmall : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Hs n) (t n) (p n) (r n))
     (hclock : ∀ n, (aSeed n : ℝ) = (t n : ℝ) - r n ^ 2)
     (hX : Tendsto (fun n => R n * r n ^ 2) atTop atTop)
     (hwin : ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, (aSeed n : ℝ) ≤ (s n : ℝ) - T / R n)
@@ -155,9 +131,6 @@ theorem hgeom_smooth_ric_of_K0_pinching_radius_C11G2 (ℓ₀ : ℝ) (hℓ₀ : 0
       (fun x hx v hav hvs hθv tr e h3 h4 t' ht1 ht2 ht3 z hz =>
         hsc2 x hx v hav hvs hθv tr e h3 h4 t' ht1 ht2 ht3 z (hz.trans_le hball))
 
-
-/-- **DIST `hgeom` 的生产（半径 `ℓ₀`，`_C11G2`）**：`exists_hgeom_of_K0_pinching_C11G` 的 `hscal`
-球半径 `1/√R_n` 换成 `ℓ₀/√R_n`（`0 < ℓ₀ ≤ 1`），其余逐字；结论逐字（`∃ ε₀`，`∃ ℓ K`）。 -/
 theorem exists_hgeom_of_K0_pinching_radius_C11G2 (ℓ₀ : ℝ) (hℓ₀ : 0 < ℓ₀ ∧ ℓ₀ ≤ 1) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
     ∀ (Hs : ℕ → ObservedHistory.{u})
@@ -167,7 +140,7 @@ theorem exists_hgeom_of_K0_pinching_radius_C11G2 (ℓ₀ : ℝ) (hℓ₀ : 0 < �
         ((Hs n).activeStage (t n)) ((Hs n).activeStage_mono (haT n)) (p n))
       (s : ∀ n, Icc (0 : ℝ) (Hs n).horizon) (hst : ∀ n, s n ≤ t n) (has : ∀ n, aSeed n ≤ s n)
       (y : ∀ n, ((Hs n).stageAt (s n)).Carrier) (R r : ℕ → ℝ), (∀ᶠ n in atTop, 0 < R n) →
-      (∀ n, GC.LongTime.hasSmallParabolicCurvature (Hs n) (t n) (p n) (r n)) →
+      (∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Hs n) (t n) (p n) (r n)) →
       (∀ n, (aSeed n : ℝ) = (t n : ℝ) - r n ^ 2) →
       Tendsto (fun n => R n * r n ^ 2) atTop atTop →
       (∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, (aSeed n : ℝ) ≤ (s n : ℝ) - T / R n) →
@@ -289,9 +262,4 @@ theorem exists_hgeom_of_K0_pinching_radius_C11G2 (ℓ₀ : ℝ) (hℓ₀ : 0 < �
   exact ⟨hi, hP (Hs n) (haT n) (hsmall n) (hclock n) (seedTrace n) (y n) (records n) (hcan n)
     (hacc0 n) (hm n) (hDm n) hsep hslab, hiii⟩
 
-/-- **consumer（G4）**：`ℓ₀ = 1` 恢复 P6GEO 原定理 `exists_hgeom_of_K0_pinching_C11G`（陈述逐字相同，
-`type_of%` 对齐）——变体是严格推广。 -/
-example : type_of% exists_hgeom_of_K0_pinching_C11G.{u} :=
-  exists_hgeom_of_K0_pinching_radius_C11G2 1 ⟨one_pos, le_rfl⟩
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

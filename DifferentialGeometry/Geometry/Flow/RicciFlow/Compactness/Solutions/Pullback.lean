@@ -8,7 +8,7 @@ import DifferentialGeometry.Geometry.Metric.Family.Continuity
 section
 
 open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
@@ -21,7 +21,6 @@ open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.CheegerGromovCompactness
 
 namespace DifferentialGeometry
-namespace PDE
 namespace RicciFlow
 
 section Pullback
@@ -545,7 +544,6 @@ theorem isSolutionOn_pullback
   exact hS.pullback S Φ
 
 end RicciFlow
-end PDE
 end DifferentialGeometry
 
 end
@@ -557,7 +555,7 @@ set_option autoImplicit false
 
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 variable {E F H G M N : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -581,6 +579,6 @@ variable {E F H G M N : Type*}
       rw [Diffeomorph.pullbackMetricCross_trans, Φ.symm_trans_self,
         Diffeomorph.pullbackMetricCross_refl]
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end

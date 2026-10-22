@@ -1,14 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.InteriorImmersionHC_KP
 import DifferentialGeometry.Geometry.Curvature.StabilityGaussWS
 
-/-!
-# S-W-STAB G3 consumer（Route W）：`_HC2` 盘的 `R ≥ σ` 弱化 stability（IMS05 用的形式）
-
-K16b 给 regular part = 整个开单位盘 `D`；取 `W := {ρ ≤ 0}`（`_HC2` 的 interior confinement
-`ρ < 0` on 开盘像）。对一切光滑单位法向 `ν` 与 `φ ∈ C_c^∞(D)`（`φ ≠ 0` 处 `R∘Q ≥ σ`）：
-`(σ/2) ∫_D φ² ≤ ∫_D (|∇φ|²_{gN} + K_Σ φ²) dμ_{gN}`，`K_Σ = scalarCurv gN / 2`。
--/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -17,7 +9,7 @@ open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geo
 open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.MinimalSurface
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology GC.Endpoint GC.LongTime
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff Topology
 
 local notation "D" => TopologicalSpace.Opens.mk (Metric.ball (0 : ℂ) 1) Metric.isOpen_ball
@@ -28,16 +20,13 @@ private local instance : LocallyCompactSpace D :=
   (D : TopologicalSpace.Opens ℂ).isOpen.locallyCompactSpace
 private local instance : SigmaCompactSpace D := by infer_instance
 
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g} {K : ℕ}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
   {cores : PersistentHyperbolicCores F K}
 
-/-- Route W weak stability on the open unit disk (regular part by K16b): for every smooth unit
-normal `ν` along `Q|_D`, every `σ` and every `φ ∈ C_c^∞(D)` with `R∘Q ≥ σ` where `φ ≠ 0`,
-`(σ/2) ∫_D φ² ≤ ∫_D (|∇φ|² + K_Σ φ²) dμ_{gN}`. -/
 theorem PrescribedCuspMeridianTop_CPQ.exists_scalar_stability_inequality_HC_WS
     (M : PrescribedCuspMeridianTop_CPQ cores) (tmin : ℝ) :
     ∃ T₀ : ℝ, M.exterior.start ≤ T₀ ∧ ∀ (T : ℝ) (_ : T₀ ≤ T) (t : ℝ) (_ : T ≤ t),
@@ -91,6 +80,6 @@ theorem PrescribedCuspMeridianTop_CPQ.exists_scalar_stability_inequality_HC_WS
   exact hMor.stability_inequality_scalar_lower_WS hd3 hsm hQ _ hW D subset_rfl hQs hQi hint
     ν hν hunit hnormal σ
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime
 
 end

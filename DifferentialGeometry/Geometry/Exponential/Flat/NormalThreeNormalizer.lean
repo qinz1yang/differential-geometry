@@ -2,12 +2,6 @@ import Mathlib.GroupTheory.SpecificGroups.Cyclic
 import Mathlib.GroupTheory.IndexNormal
 import Mathlib.GroupTheory.Perm.Cycle.Type
 
-/-!
-A normal actual order-three cyclic subgroup has only the two inverse-normalizer generator
-images. Every finite six-element group supplies such a subgroup by Cauchy's theorem and
-its actual index two, without a normalizer or cyclic classification premise.
--/
-
 set_option autoImplicit false
 
 noncomputable section

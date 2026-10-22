@@ -2,17 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceCarrier
 import DifferentialGeometry.Topology.Manifold.AmbientHypersurfaceOrientation
 import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.SplittingFrameRegularity
 
-/-!
-# The orientation of the LFR16 surface factor, and LFR17 for it
-
-LFR11's orientation clause in the rank-one 3-dimensional case, on the smooth carrier: an
-orientation of `N`, together with the ordered normal factor (the splitting frame `∂_t`), orients
-the smooth carrier `S` of the zero factor (`surfaceFactor_smoothCarrier_oriented`). The
-orientation is the one for which `(∂_t, positive basis of T S)` is positive in `N`
-(`ambientHypersurfaceSmoothOrientation` along `S → Z ⊆ N`). Consequently LFR17 applies with no
-further input: `S` is diffeomorphic to `S²`, or to `ℝ²/ℤ²` with the induced metric flat.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -37,7 +26,6 @@ local instance nezero_finrank_euclidean_three_orient_F7LFR11b :
 
 universe u
 
-/-- Re-indexing the dimension of a manifold orientation. -/
 def manifoldOrientationCast {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace M]
     [ChartedSpace H M] [IsManifold I ∞ M] {n m : ℕ} (h : n = m)
@@ -58,7 +46,6 @@ private theorem normalExtension_injective {V U : Type*} [NormedAddCommGroup U] [
     exact add_left_cancel hab
   exact Prod.ext ht (hinj hv)
 
-/-- **LFR11 orientation clause and LFR17 for the LFR16 surface factor.** -/
 theorem surfaceFactor_smoothCarrier_oriented {N W : Type u} [MetricSpace N] [ChartedSpace E3 N]
     [IsManifold 𝓘(ℝ, E3) ∞ N] [RiemannianBundle (fun x : N => TangentSpace 𝓘(ℝ, E3) x)]
     [IsRiemannianManifold 𝓘(ℝ, E3) N] [CompleteSpace N] [ConnectedSpace N]

@@ -5,24 +5,6 @@ import DifferentialGeometry.Geometry.Exponential.FiniteMetric.UniformInverse
 import DifferentialGeometry.Analysis.FiniteDimensional.Coercivity
 import Mathlib.Analysis.InnerProductSpace.LaxMilgram
 
-/-!
-# The normal set of a slice and the linear algebra of the normal tube (lane CMS3-FLOW, S3-TUBE, G1)
-
-Design `docs/geometrization/chapter13/design-finite-soul-three-20261004.md` §0.6, §3 "S3-TUBE".
-
-* `normalSetFinite g S` — the frozen definition (body verbatim from
-  `build-logs/scratch/D-CMS3/FiniteSoulThreeInterfaces.lean` §1): the `g`-normal vectors of `S`, a
-  subset of `TM` (the total space of `ν_g S`).
-* `gramOpFinite B` (the Lax–Milgram operator `⟪gramOpFinite B v, w⟫ = B v w`) and its ring inverse
-  `normalRaiseFinite B`: `B (normalRaiseFinite B w) e = ⟪w, e⟫` for coercive `B`; the raise is `C^m` in
-  a `C^m` coercive family (`contDiffOn_normalRaiseFinite`).
-* `slicePullbackFinite g c y` — the metric read in a partial diffeomorphism `c : M → E` (pullback along
-  `c.symm`), `C^m` when `c` is `C^(m+1)` (`contDiffOn_slicePullbackFinite`) and coercive on `c.target`.
-* `contMDiffAt_mk_mfderiv_apply` — `z ↦ ⟨f (φ z), df_{φ z} (a z)⟩ ∈ TM` is `C^m` when `f` is `C^(m+1)`.
-* `exists_forall_mem_of_mem_nhds_zero` — tangent vectors with base near `s₀` and small `g`-length lie in
-  any prescribed neighbourhood of `⟨s₀, 0⟩` in `TM`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -38,7 +20,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-/-- The `g`-normal vectors of `S` (as a subset of `TM`): the total space of `ν_g S`. -/
 def normalSetFinite {n : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) (S : Set M) :
     Set (TangentBundle I M) :=
@@ -51,7 +32,6 @@ theorem mem_normalSetFinite {n : ℕ∞ω}
       v.proj ∈ S ∧ ∀ w ∈ sliceTangent I S v.proj, g.inner v.proj v.snd w = 0 :=
   Iff.rfl
 
-/-- The zero vector at a point of `S` is normal. -/
 theorem zero_mem_normalSetFinite {n : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) {S : Set M} {s : M}
     (hs : s ∈ S) : (⟨s, 0⟩ : TangentBundle I M) ∈ normalSetFinite g S := by
@@ -60,7 +40,6 @@ theorem zero_mem_normalSetFinite {n : ℕ∞ω}
   rw [map_zero]
   rfl
 
-/-- Normal vectors are stable under scaling. -/
 theorem smul_mem_normalSetFinite {n : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) {S : Set M}
     {v : TangentBundle I M} (hv : v ∈ normalSetFinite g S) (t : ℝ) :
@@ -70,7 +49,6 @@ theorem smul_mem_normalSetFinite {n : ℕ∞ω}
   rw [map_smul, smul_apply, hv.2 w hw, smul_zero]
 
 omit [IsManifold I ∞ M] in
-/-- Equality of tangent vectors from equality of base points and of (model) fibre coordinates. -/
 theorem tangentBundle_mk_eq {x y : M} {v w : E} (h : x = y) (hvw : v = w) :
     (⟨x, v⟩ : TangentBundle I M) = ⟨y, w⟩ := by
   subst h
@@ -83,7 +61,6 @@ section Linear
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
 
-/-- The Lax–Milgram operator of a bilinear form: `⟪gramOpFinite B v, w⟫ = B v w`. -/
 def gramOpFinite (B : E →L[ℝ] E →L[ℝ] ℝ) : E →L[ℝ] E :=
   InnerProductSpace.continuousLinearMapOfBilin (𝕜 := ℝ) B
 
@@ -91,7 +68,6 @@ theorem inner_gramOpFinite (B : E →L[ℝ] E →L[ℝ] ℝ) (v w : E) :
     ⟪gramOpFinite B v, w⟫_ℝ = B v w :=
   InnerProductSpace.continuousLinearMapOfBilin_apply (𝕜 := ℝ) B v w
 
-/-- `gramOpFinite` as a continuous linear map of the form. -/
 def gramCLMFinite : (E →L[ℝ] E →L[ℝ] ℝ) →L[ℝ] (E →L[ℝ] E) :=
   ContinuousLinearMap.compL ℝ E (E →L[ℝ] ℝ) E
     ((InnerProductSpace.toDual ℝ E).toContinuousLinearEquiv :
@@ -104,7 +80,6 @@ theorem isUnit_gramOpFinite {B : E →L[ℝ] E →L[ℝ] ℝ} (hB : IsCoercive B
     IsUnit (gramOpFinite B) :=
   ⟨hB.continuousLinearEquivOfBilin.toUnit, rfl⟩
 
-/-- The raise of a form: the inverse of its Lax–Milgram operator. -/
 def normalRaiseFinite (B : E →L[ℝ] E →L[ℝ] ℝ) : E →L[ℝ] E :=
   Ring.inverse (gramOpFinite B)
 
@@ -122,12 +97,10 @@ theorem normalRaiseFinite_gramOpFinite {B : E →L[ℝ] E →L[ℝ] ℝ} (hB : I
     rw [normalRaiseFinite, ← hu, Ring.inverse_unit, Units.inv_mul]
   exact congrArg (fun T : E →L[ℝ] E => T v) h
 
-/-- **The raise represents the inner product through the form.** -/
 theorem apply_normalRaiseFinite {B : E →L[ℝ] E →L[ℝ] ℝ} (hB : IsCoercive B) (w e : E) :
     B (normalRaiseFinite B w) e = ⟪w, e⟫_ℝ := by
   rw [← inner_gramOpFinite, gramOpFinite_normalRaiseFinite hB]
 
-/-- The raise depends smoothly on a coercive family. -/
 theorem contDiffOn_normalRaiseFinite {U : Set E} {m : WithTop ℕ∞}
     {B : E → E →L[ℝ] E →L[ℝ] ℝ} (hBc : ContDiffOn ℝ m B U) (hco : ∀ y ∈ U, IsCoercive (B y)) :
     ContDiffOn ℝ m (fun y => normalRaiseFinite (B y)) U := by
@@ -149,8 +122,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
-/-- The differential of a `C^s` map `V → M`, as a section of `Hom(V, TM)` along the map, is `C^m`
-(`m + 1 ≤ s`). -/
 theorem contMDiffAt_mfderiv_section_tube [IsManifold I ∞ M] {m s : ℕ∞ω} {f : V → M} {y : V}
     (hf : ContMDiffAt 𝓘(ℝ, V) I s f y) (hms : m + 1 ≤ s) :
     ContMDiffAt 𝓘(ℝ, V) (I.prod 𝓘(ℝ, V →L[ℝ] E)) m
@@ -166,7 +137,6 @@ theorem contMDiffAt_mfderiv_section_tube [IsManifold I ∞ M] {m s : ℕ∞ω} {
     ContinuousLinearMap.comp_apply, ContinuousLinearMap.one_def]
   rfl
 
-/-- A section of the trivial bundle `M × V` along a `C^m` map is `C^m` when its fibre part is. -/
 theorem contMDiffAt_trivial_section_tube {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     {G : Type*} [TopologicalSpace G] {J : ModelWithCorners ℝ F G}
     {X : Type*} [TopologicalSpace X] [ChartedSpace G X] {m : ℕ∞ω} {b : X → M} {a : X → V} {x : X}
@@ -176,8 +146,6 @@ theorem contMDiffAt_trivial_section_tube {F : Type*} [NormedAddCommGroup F] [Nor
   rw [contMDiffAt_totalSpace]
   exact ⟨hb, ha⟩
 
-/-- **Push-forward of a moving vector.** If `f : V → M` is `C^s` at `φ x` and `φ`, `a` are `C^m`
-(`m + 1 ≤ s`), then `z ↦ ⟨f (φ z), df_{φ z} (a z)⟩ ∈ TM` is `C^m` at `x`. -/
 theorem contMDiffAt_mk_mfderiv_apply [IsManifold I ∞ M] {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] {G : Type*} [TopologicalSpace G] {J : ModelWithCorners ℝ F G}
     {X : Type*} [TopologicalSpace X] [ChartedSpace G X] {m s : ℕ∞ω} {f : V → M} {φ a : X → V}
@@ -200,7 +168,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-/-- The metric read in a partial diffeomorphism `c : M → E`: `y ↦ (c.symm)^* g` at `y`. -/
 def slicePullbackFinite {n k : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _))
     (c : PartialDiffeomorph I 𝓘(ℝ, E) M E k) (y : E) : E →L[ℝ] E →L[ℝ] ℝ :=
@@ -223,7 +190,6 @@ theorem contDiffOn_slicePullbackFinite {n k m : ℕ∞ω}
   g.contDiffOn_pullback_inner hmn hmk c.open_target c.symm.contMDiffOn
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
-/-- `dc ∘ dc⁻¹ = id` at a point of the target of a partial diffeomorphism of order `k ≠ 0`. -/
 theorem mfderiv_apply_mfderiv_symm_tube {k : ℕ∞ω} (hk : k ≠ 0)
     {c : PartialDiffeomorph I 𝓘(ℝ, E) M E k} {y : E} (hy : y ∈ c.target) (a : E) :
     mfderiv I 𝓘(ℝ, E) c (c.symm y) (mfderiv 𝓘(ℝ, E) I c.symm y a) = a := by
@@ -239,7 +205,6 @@ theorem mfderiv_apply_mfderiv_symm_tube {k : ℕ∞ω} (hk : k ≠ 0)
   rw [heq.mfderiv_eq, mfderiv_id] at hcomp
   exact (congrArg (fun L : E →L[ℝ] E => L a) hcomp).symm
 
-/-- The pulled-back metric is coercive on the target. -/
 theorem isCoercive_slicePullbackFinite {n k : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) (hk : k ≠ 0)
     {c : PartialDiffeomorph I 𝓘(ℝ, E) M E k} {y : E} (hy : y ∈ c.target) :
@@ -262,9 +227,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-/-- **Small vectors near a point are near its zero vector.** For a neighbourhood `O` of `⟨s₀, 0⟩` in
-`TM` there is `δ > 0` such that every tangent vector based within `δ` of `s₀` with `g`-length
-`< δ` lies in `O`. -/
 theorem exists_forall_mem_of_mem_nhds_zero {n : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) (s₀ : M)
     {O : Set (TangentBundle I M)} (hO : O ∈ 𝓝 (⟨s₀, 0⟩ : TangentBundle I M)) :

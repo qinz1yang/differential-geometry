@@ -5,9 +5,9 @@ import DifferentialGeometry.Geometry.Curvature.Metric.LeviCivita
 set_option autoImplicit false
 noncomputable section
 open Set Filter Manifold DifferentialGeometry
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.RicciFlow
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M] [BoundarylessManifold I M]
@@ -60,4 +60,4 @@ theorem initial_metric_derivative
       (-2 * metricRicciAt (S.base.metric t) y (vec2 u z)) t at h
     rw [metricRicciAt_apply_eq_ricciTensor] at h
     exact h
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

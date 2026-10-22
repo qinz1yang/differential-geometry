@@ -8,10 +8,10 @@ noncomputable section
 open Set Manifold
 open DifferentialGeometry.Topology
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.TubeSystem
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.TubeSystem
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [T2Space M] (T : TubeSystem M)
@@ -81,7 +81,6 @@ private theorem band_subset_cap_of_center_mem
     apply hin
     refine ⟨(z, boundaryLevel (!side)), ?_, rfl⟩
     cases side <;> norm_num [I, boundaryLevel]
-
 
 theorem exists_capCore_cutting_side_of_boundary_spheres_subset
     (a : T.Index) {U : Set M} (cap : CapCore U)
@@ -267,7 +266,6 @@ theorem exists_capCore_in_cutCore_of_captured_boundary_spheres
   exact Nat.find_min hex (hcount ▸ hlt)
     ⟨(j, side), K', hK', hK'K.trans (interior_subset.trans hKU), hfront', havoid', rfl⟩
 
-
 section
 
 variable [IsManifold I3 ∞ M]
@@ -292,7 +290,6 @@ theorem exists_capCore_component_of_spatialNeck_center_close
   exact ⟨side, K, hK, hKU, hfront, hcore, fun z hz =>
     T.connectedComponent_eq_preimage_of_capCore_of_spatialNeck hK.some hcore (a, side)
       hfront nk hmap z hz⟩
-
 
 variable [SigmaCompactSpace M]
 
@@ -337,4 +334,4 @@ theorem exists_capCore_discarded_component_of_spatialNeck_center_close
 
 end
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.TubeSystem
+end DifferentialGeometry.RicciFlow.Surgery.Topology.TubeSystem

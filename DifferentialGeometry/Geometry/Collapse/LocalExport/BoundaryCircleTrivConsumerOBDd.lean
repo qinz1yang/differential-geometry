@@ -1,16 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleTrivOBDd
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageGeometrySmoothOBD
 
-/-!
-# Consumer of the circle trivializations (lane S-BD2d, suffix `_OBDd`), group G9
-
-**`BoundaryGaf02ChainE.exists_stageGeometry_circleFacts_OBDd`**: for every zero / cusp exit `zc`
-the stage geometry of G7e exists with the WHOLE `CircleCutFacts74` of its cut (trivializations G9,
-properness and compact remaining base G7c, saturation G7d). The premises are those of the
-producers (`geom`, and `hint` of the edge stage); G9 itself uses neither `hint` nor the smoothness
-of the base inclusions.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -18,10 +8,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Analysis DifferentialGeometry.Topology GC.GraphManifold
-  GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 

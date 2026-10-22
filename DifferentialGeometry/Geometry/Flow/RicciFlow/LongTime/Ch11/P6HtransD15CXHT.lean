@@ -1,33 +1,22 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HtransHistoryCXHT
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6CeilingDomC11CL2
 
-/-!
-# CX-HTRANS G3：D-15′ 赋值下的 `htrans`（后缀 `_CXHT`；ceiling v2，SNAP root64）
-
-`htrans_of_transfers_CXHT` 在 D-15′ 赋值下实例化（`Γ : ClosedBirthConstants`，`ε := Γ.epsilon`）：
-* `η₁ := p6FineEta ε`、`C1₁ = C2₁ := c := p6FineC ε`；
-* `C1f := max c 9 + √c`、`C2f := 1200 c`、`m := min (1/20) (1/(10 c √c))`；
-* 目标层 `C1 := C1P6 p6X1std Γ`、`C2 := C2P6 p6X2std Γ`；
-所有数值前提由 `_C11CL3` 支配引理付掉；唯一剩余 binder = `htube`（PROVISIONAL）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
-open GC.GeneralFlow
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery
 open scoped NNReal Manifold ContDiff
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- D-15′ 的 margin 参数 `m := min (1/20) (1/(10 c √c))`，`c := p6FineC ε`。 -/
 def htransM_CXHT (ε : ℝ) : ℝ :=
   min (1 / 20) (1 / (10 * p6FineC_C11GT6.{u} ε * Real.sqrt (p6FineC_C11GT6.{u} ε)))
 
@@ -39,10 +28,8 @@ theorem htransM_pos_CXHT (ε : ℝ) : 0 < htransM_CXHT.{u} ε := by
 theorem htransM_le_CXHT (ε : ℝ) : htransM_CXHT.{u} ε ≤ 1 / 2 :=
   (min_le_left _ _).trans (by norm_num)
 
-/-- **`htrans` 在 D-15′ 赋值下**：`hbd_stage_late_P6HB2` 的 `htrans` binder 的 producer，
-唯一 binder `htube`（PROVISIONAL，owner = STAB3/OPEN-C cut-tube 数据）。 -/
 theorem htrans_D15_CXHT (Γ : ClosedBirthConstants) {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {kk : ℕ}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {kk : ℕ}
     (htube : ∀ (nn : ℕ) (cc : ℝ) (hcc : 0 < cc),
       let H : ObservedHistory.{u} := ((F.tower.history nn).rescale_P6N cc hcc).toHistory
       ∀ (i : Fin H.eventCount) (p' : (H.stage i.castSucc).Carrier)
@@ -68,4 +55,4 @@ theorem htrans_D15_CXHT (Γ : ClosedBirthConstants) {P : OrientedThreeStage.{u}}
     (one_le_fineC_C11CL3.{u} Γ.epsilon) le_rfl le_rfl (min_le_left _ _) (min_le_right _ _)
     (two_mul_fineCX_le_C1P6_C11CL3.{u} Γ) (thousand_mul_fineCX_le_C2P6_C11CL3.{u} Γ) htube
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

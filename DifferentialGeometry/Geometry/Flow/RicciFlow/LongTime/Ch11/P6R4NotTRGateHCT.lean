@@ -7,15 +7,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SliceBCBDAli
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6StageStabP6ST
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.AdapterAgeRecord_P6M
 
-/-!
-# E1（R4 中心族）的 hTR‴ gate + 天花板孪生（O-CH11-HCEILT G2，后缀 `_HCT`）
-
-lead R39/R41：hTR 合同收窄为 hTR‴ = 前缀 + Aseed gate 块（体积、`2 < Tn`、nr、`d_σ + (L+1)/√R ≤ Aseed + 3`）
-+ 天花板 `R ≤ ρ̂(Tn)⁻²`（HP3 joint prefix `hQρ` 逐字）。E1 的反证/对角论证逐字，只把这些前缀项透传到
-回调（gate 经对角 `Fd` 变逐点），并导出 R4 hcomp 与选择阈值 `Θ`、`2k+2 ≤ R`。无新 binder / Prop。
-生成器 build-logs/scratch/O-CH11-HCEILT/gen/genB.py。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -23,23 +14,19 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- **E2a′ gate + 天花板孪生（`_HCT`，PROVED 相对同一环境前提）**：`exists_R4_center_family_of_notTR_P6DP4E2`
-逐字，hTR 合同收窄为 hTR‴（前缀 + Aseed gate 块 + `hceil`，`q`、`Aseed` 为参数）；回调多收
-gate 块（gate 逐点）、`hceil`、R4 hcomp（`d_t ≤ d_σ + 1/√R`）、阈值 `Θ k ≤ c k · Tn k` 与 `2k + 2 ≤ R k`
-（对角选点并入 `Fd`）。 -/
 theorem exists_R4_center_family_of_notTR_gate_HCT :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
-    ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} (F : GC.Interface.RawSurgery P g)
+    ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
       {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {pF : CutoffParameters}
       (records : ∀ n (e : Fin (F.tower.history n).eventCount),
         GeometricCutoffRecord (F.tower.history n).toHistory e pF),
@@ -55,7 +42,7 @@ theorem exists_R4_center_family_of_notTR_gate_HCT :
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
@@ -95,7 +82,7 @@ theorem exists_R4_center_family_of_notTR_gate_HCT :
             (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
           ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
             (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-            (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+            (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
             (∀ k, ENNReal.ofReal (Aseed⁻¹ * 1 ^ 3) ≤
               riemannianVolumeMeasure ThreeModel ((Kh k).stageAt (Tn k)).Carrier
                 ((Kh k).stageMetric ((Kh k).activeStage (Tn k)) (Tn k))
@@ -151,7 +138,7 @@ theorem exists_R4_center_family_of_notTR_gate_HCT :
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
           (∀ k, ENNReal.ofReal (Aseed⁻¹ * 1 ^ 3) ≤
             riemannianVolumeMeasure ThreeModel ((Kh k).stageAt (Tn k)).Carrier
               ((Kh k).stageMetric ((Kh k).activeStage (Tn k)) (Tn k))
@@ -273,7 +260,6 @@ theorem exists_R4_center_family_of_notTR_gate_HCT :
   choose hi h0 using (fun m : ℕ => not_forall.mp (h0 m))
   simp -zetaDelta only [not_forall, Filter.not_eventually, exists_prop] at h0
   have hbad := h0
-  -- tower-frame hsepWK at the selection event, `C = 1`, threshold `T = 1`
   have hsep1 : ∀ m, ∀ᶠ k in atTop, ∀ b, 2 * max (3 / ((1 : ℝ) / 100) ^ 2) (1 * R m k) <
       (((records (ind m k) (i m k)).rescale_P6M (c m k) (hc m k)).static b).neck.scale := by
     intro m
@@ -288,8 +274,7 @@ theorem exists_R4_center_family_of_notTR_gate_HCT :
     filter_upwards [eventually_ge_atTop N] with k hk
     have h1 : (N : ℝ) ≤ k := by exact_mod_cast hk
     linarith only [hN, h1, hTc m k]
-  -- diagonal pick
-  obtain ⟨κ, hκ⟩ := GC.LongTime.Ch11.exists_diag_pick_P6DP4E2 hbad
+  obtain ⟨κ, hκ⟩ := DifferentialGeometry.RicciFlow.LongTime.exists_diag_pick_P6DP4E2 hbad
     (E := fun m T k => (aSeed m k : ℝ) ≤ σ m k - T / R m k ∧
       (Tn m k : ℝ) - 1 ^ (2 : ℕ) / 2 ≤ (σ m k : ℝ) - T / R m k)
     (Fd := fun m T k => T + 1 ≤ L m k ∧
@@ -307,7 +292,6 @@ theorem exists_R4_center_family_of_notTR_gate_HCT :
     (fun m T => ((hL m).eventually_ge_atTop (T + 1)).and (((hroom m).eventually_ge_atTop T).and
       (((hradii m).eventually_ge_atTop T).and ((hsep1 m).and ((hgate m).and
         ((hΘk m).and (eventually_ge_atTop (2 * m + 1))))))))
-  -- the diagonal family satisfies the hTR prefix
   have hmk : ∀ m : ℕ, (m : ℝ) ≤ (κ m : ℝ) := fun m => by exact_mod_cast (hκ m).2.2.2
   have hRpos' : ∀ m, 0 < R m (κ m) := fun m => hRpos m (κ m)
   have hTc' : ∀ m : ℕ, (m : ℝ) + 1 ≤ c m (κ m) * (Tn m (κ m) : ℝ) := fun m =>
@@ -315,30 +299,29 @@ theorem exists_R4_center_family_of_notTR_gate_HCT :
   have hRr' : ∀ m : ℕ, (m : ℝ) + 1 ≤ R m (κ m) := fun m =>
     le_trans (by linarith only [hmk m]) (hRr m (κ m))
   have hL' : Tendsto (fun m => L m (κ m)) atTop atTop :=
-    GC.LongTime.Ch11.tendsto_of_diag_P6DP4E2 fun m => by linarith only [(hκ m).2.2.1.1]
+    DifferentialGeometry.RicciFlow.LongTime.tendsto_of_diag_P6DP4E2 fun m => by linarith only [(hκ m).2.2.1.1]
   have hroom' : Tendsto (fun m => R m (κ m) * ((σ m (κ m) : ℝ) -
       ((Tn m (κ m) : ℝ) - 1 ^ (2 : ℕ) / 2))) atTop atTop :=
-    GC.LongTime.Ch11.tendsto_of_diag_P6DP4E2
+    DifferentialGeometry.RicciFlow.LongTime.tendsto_of_diag_P6DP4E2
       (L := fun m k => R m k * ((σ m k : ℝ) - ((Tn m k : ℝ) - 1 ^ (2 : ℕ) / 2)))
       fun m => (hκ m).2.2.1.2.1
   have hradii' : Tendsto (fun m => 1 / 200 * Real.sqrt (R m (κ m))) atTop atTop :=
-    GC.LongTime.Ch11.tendsto_of_diag_P6DP4E2 (L := fun m k => 1 / 200 * Real.sqrt (R m k))
+    DifferentialGeometry.RicciFlow.LongTime.tendsto_of_diag_P6DP4E2 (L := fun m k => 1 / 200 * Real.sqrt (R m k))
       fun m => (hκ m).2.2.1.2.2.1
   have haS' : ∀ T : ℝ, 0 < T → ∀ᶠ m in atTop,
       (aSeed m (κ m) : ℝ) ≤ σ m (κ m) - T / R m (κ m) :=
-    GC.LongTime.Ch11.eventually_of_diag_P6DP4E2
+    DifferentialGeometry.RicciFlow.LongTime.eventually_of_diag_P6DP4E2
       (E := fun m T k => (aSeed m k : ℝ) ≤ σ m k - T / R m k)
       (fun m T T' k hTT' h => le_trans h (by
         have := div_le_div_of_nonneg_right hTT' (hRpos m k).le
         linarith only [this])) fun m => (hκ m).2.1.1
   have hTnS' : ∀ T : ℝ, 0 < T → ∀ᶠ m in atTop,
       (Tn m (κ m) : ℝ) - 1 ^ (2 : ℕ) / 2 ≤ (σ m (κ m) : ℝ) - T / R m (κ m) :=
-    GC.LongTime.Ch11.eventually_of_diag_P6DP4E2
+    DifferentialGeometry.RicciFlow.LongTime.eventually_of_diag_P6DP4E2
       (E := fun m T k => (Tn m k : ℝ) - 1 ^ (2 : ℕ) / 2 ≤ (σ m k : ℝ) - T / R m k)
       (fun m T T' k hTT' h => le_trans h (by
         have := div_le_div_of_nonneg_right hTT' (hRpos m k).le
         linarith only [this])) fun m => (hκ m).2.1.2
-  -- E1 environment on the diagonal family
   let K : ℕ → RetainedCoreHistory.{u} := fun m =>
     (F.tower.history (ind m (κ m))).rescale_P6N (c m (κ m)) (hc m (κ m))
   have hasl : ∀ m, (aSeed m (κ m) : ℝ) < σ m (κ m) := fun m => by
@@ -451,4 +434,4 @@ theorem exists_R4_center_family_of_notTR_gate_HCT :
       have h2 : (2 : ℝ) * m + 1 ≤ (κ m : ℝ) := by exact_mod_cast h1
       linarith only [h2, hRr m (κ m)])
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

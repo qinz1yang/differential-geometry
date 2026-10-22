@@ -3,34 +3,17 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.MarkedContin
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalCutoffRecordSplicing
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreHistoryPrefixTransport
 
-/-!
-# O-CH11-FIX3 port of astra `GeometricObservationStep`（`PortC11P`）
-
-来源：donor `DifferentialGeometry/Geometry/Flow/RicciFlow/Surgery/Noncollapsing/`
-`GeometricObservationStep.lean`（Jui-Hui `chapter11-astra` @ `a73e4bdbfd`）。B1 里它原是
-SKIP-on-`CutoffRecordSplicing`；G1 落地后 verbatim 试编只剩两处 elaboration 失败：
-`simpa only [htime] using hδ (Fin.last H.eventCount)`（及 `hρ` 同型）——`simp` 没有把
-`(H.appendEvent ⋯ E hinitE).time (Fin.last H.eventCount).succ` 改写成 `s`，"After simplification" 型不符。
-
-本 port 两处修补（同一模式；no statement / definition / proof idea altered）：
-* `hδnew`、`hρnew`：`simpa only [htime] using h (Fin.last H.eventCount)` 改为
-  `rw [← htime]` 加 `exact h (Fin.last H.eventCount)`（同一等式 `htime`，只换改写方向与位置）。
-
-原路径 `GeometricObservationStep` 是只 import 本文件的 re-export shim（用户 22:2x 扩大的例外：
-W1 闭包内的 FAIL 根）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-namespace GC.GeneralFlow
+namespace DifferentialGeometry.RicciFlow.Surgery
 
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open Set Manifold
-open scoped Manifold ContDiff ENNReal NNReal
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open Set _root_.Manifold
+open scoped _root_.Manifold ContDiff ENNReal NNReal
 
 universe u
 
@@ -40,7 +23,6 @@ private local instance {P : OrientedThreeStage.{u}} {a s : ℝ}
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel
       G.terminalRegularOpen.isOpen)
 
-/-- A finite-horizon surgery step preserves the caller's records and smooth observed tail. -/
 theorem exists_geometric_observation_step
     (P : OrientedThreeStage.{u}) (g : P.Metric) (B : ℝ) (hB : 0 < B) :
     ∃ (p₀ : CutoffParameters) (δbound ρbound v : ℝ),
@@ -158,6 +140,6 @@ theorem exists_geometric_observation_step
     hδnew, hρnew, hwinNew, hfamily, hOld, hNewNominal, hNewDelta, hNewOrder, hNewNeck,
     hNewStatic, hbfr, hctrl, hdebit⟩
 
-end GC.GeneralFlow
+end DifferentialGeometry.RicciFlow.Surgery
 
 end

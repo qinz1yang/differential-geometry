@@ -2,16 +2,12 @@ import DifferentialGeometry.Analysis.Calculus.Periodic.Affine
 import Mathlib.Topology.Order.IntermediateValue
 import Mathlib.Topology.MetricSpace.Lipschitz
 
-
-
 noncomputable section
 
 open Function Set Filter
 open scoped Topology NNReal
 
 namespace DifferentialGeometry.Analysis
-
-
 
 theorem exists_homeomorph_affinePeriodic_of_lowerSlope {f : ℝ → ℝ}
     (hc : Continuous f) (hp : ∀ t, f (t + 1) = f t + 1) {τ : ℝ} (hτ : 0 < τ)

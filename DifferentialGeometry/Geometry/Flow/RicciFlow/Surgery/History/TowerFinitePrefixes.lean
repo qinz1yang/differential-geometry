@@ -1,8 +1,8 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ObservationTower
 import Mathlib.Order.Interval.Set.Infinite
 
-namespace GC.Surgery
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology Set
+namespace DifferentialGeometry.RicciFlow.Surgery
+open DifferentialGeometry.RicciFlow.Surgery.Topology Set
 set_option autoImplicit false
 universe u
 variable {P : OrientedThreeStage.{u}} {g : P.Metric}
@@ -52,4 +52,4 @@ noncomputable def selectedFinalSlab (T : ObservationTower P g) (B : ℝ) :
   exact (T.observe _ _).finalSlab
     (Classical.choose_spec (Classical.choose_spec (regular_prefix_after T B))).2.2
 
-end GC.Surgery
+end DifferentialGeometry.RicciFlow.Surgery

@@ -1,32 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRigidityContributorV3BGR
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedDataPV3
 
-/-!
-# BCG04 / BCG05 on the boundary chain over slot v2 with spec V3 (lane B-BCG-ROWS)
-
-Blueprint `master207B.tex`, BCG04 (B:9132) and BCG05 (B:9202); frozen targets E1 / E3 of
-`docs/geometrization/chapter14/evidence/boundary/TargetsBoundary.lean.txt`, on the chain of text
-A-v3 (`TargetsBoundary-A-v3.lean.txt`: `BoundaryGaf02ChainE.toChain` is a
-`BoundaryGaf02Chain DP.toBoundaryAugmentedData …` with `DP : BoundaryAugmentedDataPV3 S
-(actualSlotsV2_BAUGD S) Γ Sg eg`). Register clause `0 ≤ Λ`, `1 ≤ Δ`, `10⁶ΔΛ < 10⁻⁵` (lead
-2026-10-05 13:3x; `R.register_block_BSTD2`, the field `std` of `BoundaryGaf02ChainE`), and
-`θ < 1/100` for E3 (`E.theta_BSTD2`).
-
-* `BoundaryAugmentedDataPV3.stageRadius_cmp_V3_BGR`: `3Σρ(q)/5 ≤ r_j(π_jF_∂q) ≤ 5Σρ(q)/3`;
-  `…contributor_zero_window_V3_BGR`, `…contributor_marker_window_V3_BGR` on the three tables.
-* `BoundaryStageSlot_BIF.stage_step_V3_BGR` (value step `Ξ·(5/3)Σρ(p)` + `J_b`-isolation) and
-  `stage_marker_V3_BGR` (`v_b = 1` kept on `Safe_b`).
-* `BoundaryGaf02Chain.stagePre_{zero,one,two}_BGR`: the CFS31 localization with the preimage in
-  `W°`.
-* `BoundaryGaf02Chain.chain_steps_V3_BGR` (A3b with `‖g_j − F_∂‖ < c_jρ`, tube `3Σ_{j+1}ρ/5`
-  from the chain's `c_j ≤ 3Σ_{j+1}/10`), **`bcg04_kernel_V3_BGR`** (E1), **`bcg05_kernel_V3_BGR`**
-  (E3), `bcg04_block_norm_V3_BGR` (D69-8), `bcg04_BI_V3_BGR` / `bcg05_BFM_V3_BGR` (BCG06's (BI) /
-  (BFM) premises at `C.E`).
-* **`BoundaryGaf02Chain.bcg04_actualSlotsV2_BGR`**, **`bcg05_actualSlotsV2_BGR`**: E1 / E3 on
-  every chain over the ACTUAL slot v2 (A0a v2 `actualSlotsV2_stageCore_BAUGD`) — the whole rows
-  BCG04 (BI) and BCG05 (BFM) modulo the chain producer A2 (BAUG-Dc).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -34,8 +8,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -63,8 +37,6 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
   Λz θ W g δn n B oM} {Φ : BoundaryInteriorSlots_BIF S} {Γ Sg eg : Fin 3 → ℝ}
   (DP : BoundaryAugmentedDataPV3 S Φ Γ Sg eg)
 
-/-- **Comparable stage radius at an anchor** (spec V3 `preimage_comparable`): at a cloud point
-`x = π_j F_∂ q`, `3Σρ(q)/5 ≤ r_j(x) ≤ 5Σρ(q)/3`. -/
 theorem stageRadius_cmp_V3_BGR (st : Fin 3) (hsg : 0 ≤ Sg st)
     {x : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)} (hx : x ∈ Φ.stageCloud st)
     {q : W.pieceInterior ⊤} (hq : Φ.stageProj st (S.boundaryOriginalMap q.val) = x) :
@@ -83,8 +55,6 @@ theorem stageRadius_cmp_V3_BGR (st : Fin 3) (hsg : 0 ≤ Sg st)
   · linarith only [h1]
   · linarith only [h2]
 
-/-- **BCG04's contributor half on the three stored tables, spec V3**: a window contributor `y` of
-the anchor `x = π_j F_∂ q` with `ρ(q) > 20r_∂` has `J_b y = 0` and `L_y ≤ ker J_b`. -/
 theorem contributor_zero_window_V3_BGR {Ξs : ℝ} (hΞ : 0 < Ξs) (st : Fin 3) (hsg : 0 < Sg st)
     (hsgΞ : Sg st ≤ Ξs / 10000) {rd : ℝ} (hrd : 0 < rd)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
@@ -110,9 +80,6 @@ theorem contributor_zero_window_V3_BGR {Ξs : ℝ} (hΞ : 0 < Ξs) (st : Fin 3) 
   · exact DP.slim.contributor_zero_window_V3_BGR DP.slim_spec _ hΞ hsg hsgΞ hrd hprem hΛ hΛC
       hρq hx hqx hy hwin i
 
-/-- **BCG05's contributor half on the three stored tables, spec V3**: a window contributor `y` of
-a `Safe_b` anchor `x = π_j F_∂ q` (`ρ(q) < r_∂`) has `v_b y = 1` and `L_y ≤ ker v_b` ((BA) from
-BAUG-C's row value lemmas). -/
 theorem contributor_marker_window_V3_BGR {Ξs : ℝ} (hΞ : 0 < Ξs) (st : Fin 3) (hsg : 0 < Sg st)
     (hsgΞ : Sg st ≤ Ξs / 10000) (hθ : θ < 1 / 100) {rd : ℝ} (hrd : 0 < rd)
     (hrd4 : rd < 1 / 10000)
@@ -149,7 +116,6 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
   Λz θ W g δn n B oM} {Φ : BoundaryInteriorSlots_BIF S} {Γ Sg eg : Fin 3 → ℝ}
   {DP : BoundaryAugmentedDataPV3 S Φ Γ Sg eg} {Kj : ℕ}
 
-/-- The stage projection is a contraction: `dist (π z) x ≤ ‖z − u‖` when `x = π u`. -/
 private theorem stage_dist_le_V3_BGR {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
     [FiniteDimensional ℝ H] (Q : Submodule ℝ H) {x z u : H} (hx : x = Q.starProjection u) :
     dist (Q.starProjection z) x ≤ ‖z - u‖ := by
@@ -157,7 +123,6 @@ private theorem stage_dist_le_V3_BGR {H : Type*} [NormedAddCommGroup H] [InnerPr
   rw [dist_eq_norm, ← map_sub]
   exact Submodule.norm_starProjection_apply_le _ _
 
-/-- Comparable stage radius at the projected anchor, from a cloud preimage. -/
 private theorem stage_radius_bounds_V3_BGR {st : Fin 3} (hsg : 0 < Sg st) {p : W.Carrier}
     {z : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)}
     (hloc : z ∈ tsupport (Φ.cutoff st) → ∃ q : W.pieceInterior ⊤, q.val = p ∧
@@ -172,7 +137,6 @@ private theorem stage_radius_bounds_V3_BGR {st : Fin 3} (hsg : 0 < Sg st) {p : W
   rw [hq] at hc
   exact hc
 
-/-- Vanishing cutoff makes the adjustment the identity. -/
 private theorem adjustmentMap_norm_sub_le_of_cutoff_eq_zero {H : Type*}
     [NormedAddCommGroup H] [InnerProductSpace ℝ H]
     (Q : Submodule ℝ H) [Q.HasOrthogonalProjection] (a : H → H) (ψ : H → ℝ) {z : H} {C : ℝ}
@@ -181,7 +145,6 @@ private theorem adjustmentMap_norm_sub_le_of_cutoff_eq_zero {H : Type*}
   rw [adjustmentMap_apply, h0, zero_smul, add_zero, sub_self, norm_zero]
   exact hC
 
-/-- Value conjunct of `stage_step_V3_BGR`, dispatched on the slot. -/
 private theorem stage_step_value_V3_BGR {st : Fin 3} {Ξs cws : ℝ}
     (sl : BoundaryStageSlot_BIF DP.toBoundaryAugmentedData st Kj Ξs (Sg st) cws)
     (hΞ : 0 < Ξs) (hsg : 0 < Sg st)
@@ -240,7 +203,6 @@ private theorem stage_step_value_V3_BGR {st : Fin 3} {Ξs cws : ℝ}
       exact adjustmentMap_norm_sub_le_of_cutoff_eq_zero (Φ.stageQ st)
         (fun y => (Φ.stageQ st).starProjection (O.ambient y)) (Φ.cutoff st) h0 hC
 
-/-- Isolation conjunct of `stage_step_V3_BGR`, split out (same binders, same meaning). -/
 private theorem stage_step_iso_V3_BGR {st : Fin 3} {Ξs cws : ℝ}
     (sl : BoundaryStageSlot_BIF DP.toBoundaryAugmentedData st Kj Ξs (Sg st) cws)
     (hΞ : 0 < Ξs) (hsg : 0 < Sg st) (hSgΞ : Sg st ≤ Ξs / 10000)
@@ -298,10 +260,6 @@ private theorem stage_step_iso_V3_BGR {st : Fin 3} {Ξs cws : ℝ}
           (by rw [hq]) (O.I_subset hyI) hwin i)
     exact h.2 hJ
 
-/-- **One stage of the boundary chain, spec V3** (A3b's value step and BCG04's isolation step):
-for an input `z` within `3Σ_jρ(p)/5` of `F_∂ p`, whose cutoff support localizes `π_j F_∂ p` into
-the stage cloud (with a preimage in `W°`), `‖Ψ_j z − z‖ ≤ ‖z − F_∂ p‖ + Ξ_j(5/3)Σ_jρ(p)`; if
-moreover `ρ(p) > 20r_∂` and `J_b z = 0`, then `J_b(Ψ_j z) = 0`. -/
 theorem stage_step_V3_BGR {st : Fin 3} {Ξs cws : ℝ}
     (sl : BoundaryStageSlot_BIF DP.toBoundaryAugmentedData st Kj Ξs (Sg st) cws)
     (hΞ : 0 < Ξs) (hsg : 0 < Sg st) (hSgΞ : Sg st ≤ Ξs / 10000)
@@ -319,9 +277,6 @@ theorem stage_step_V3_BGR {st : Fin 3} {Ξs cws : ℝ}
   refine ⟨stage_step_value_V3_BGR (DP := DP) sl hΞ hsg hψ p z hloc hz, ?_⟩
   exact stage_step_iso_V3_BGR (DP := DP) sl hΞ hsg hSgΞ hψ hrd hprem hΛ hΔ hΛΔ i p z hloc hz
 
-/-- **One stage keeps the boundary marker, spec V3** (BCG05): for `p ∈ Safe_b` and an input `z`
-within `3Σ_jρ(p)/5` of `F_∂ p` whose cutoff support localizes `π_j F_∂ p` into the cloud (with a
-preimage in `W°`), `v_b z = 1 ⟹ v_b(Ψ_j z) = 1`. -/
 theorem stage_marker_V3_BGR (hθ : θ < 1 / 100) {st : Fin 3} {Ξs cws : ℝ}
     (sl : BoundaryStageSlot_BIF DP.toBoundaryAugmentedData st Kj Ξs (Sg st) cws)
     (hΞ : 0 < Ξs) (hsg : 0 < Sg st) (hSgΞ : Sg st ≤ Ξs / 10000)
@@ -397,8 +352,6 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
   (C : BoundaryGaf02Chain DP.toBoundaryAugmentedData Kj Ξ Sg eg c cw bcut bder κ)
 
 include C in
-/-- **Stage-`0` localization with the preimage** (CFS31 binding + A0a's `⊇`): `F_∂ p ∈ tsupport ψ₀`
-⟹ `p ∈ W°` and `π₀ F_∂ p` is in the circle stage cloud. -/
 theorem stagePre_zero_BGR
     (hcore : ∀ st, ⋃ m ∈ {m : S.MarkerIdx_BAUGC | S.markerStage_BAUGC m = st},
       S.markerCore7_BAUGC m ⊆ Φ.stageCore st)
@@ -411,7 +364,6 @@ theorem stagePre_zero_BGR
   exact ⟨q, hq, C.stageCloud_zero_of_tsupport_BGR hcore p h⟩
 
 include C in
-/-- **Stage-`1` localization with the preimage**. -/
 theorem stagePre_one_BGR
     (hcore : ∀ st, ⋃ m ∈ {m : S.MarkerIdx_BAUGC | S.markerStage_BAUGC m = st},
       S.markerCore7_BAUGC m ⊆ Φ.stageCore st)
@@ -424,7 +376,6 @@ theorem stagePre_one_BGR
   exact ⟨q, hq, C.stageCloud_one_of_tsupport_BGR hcore p h⟩
 
 include C in
-/-- **Stage-`2` localization with the preimage**. -/
 theorem stagePre_two_BGR
     (hcore : ∀ st, ⋃ m ∈ {m : S.MarkerIdx_BAUGC | S.markerStage_BAUGC m = st},
       S.markerCore7_BAUGC m ⊆ Φ.stageCore st)
@@ -441,7 +392,6 @@ theorem stagePre_two_BGR
   exact ⟨q, hq, C.stageCloud_two_of_tsupport_BGR hcore p h⟩
 
 include C in
-/-- The chain's error constants are positive and increasing: `0 < c₀ ≤ c₁ ≤ c₂`. -/
 theorem c_pos_mono_V3_BGR : 0 < c 0 ∧ c 0 ≤ c 1 ∧ c 1 ≤ c 2 := by
   obtain ⟨hj, h0, -, -, -, -, h1, -, -, -, -, h2, -, -⟩ := C.numbers
   obtain ⟨hΞ0, hS0, -⟩ := hj 0
@@ -461,9 +411,6 @@ theorem c_pos_mono_V3_BGR : 0 < c 0 ∧ c 0 ≤ c 1 ∧ c 1 ≤ c 2 := by
   exact ⟨hc0, hc01, hc12⟩
 
 include C in
-/-- **A3b with BCG04's isolation along the chain, spec V3** (value errors `‖g_j − F_∂‖ < c_jρ` in
-the ORIGINAL metric of `H^∂`, tube membership `3Σ_{j+1}ρ/5` at every stage from the chain's
-`c_j ≤ 3Σ_{j+1}/10`, and exact isolation `ρ > 20r_∂ ⟹ J_b g_j = 0`). -/
 theorem chain_steps_V3_BGR
     (hcore : ∀ st, ⋃ m ∈ {m : S.MarkerIdx_BAUGC | S.markerStage_BAUGC m = st},
       S.markerCore7_BAUGC m ⊆ Φ.stageCore st) {rd : ℝ} (hrd : 0 < rd)
@@ -484,7 +431,6 @@ theorem chain_steps_V3_BGR
   have hψ1 := C.cutoff_bindings.2.1.2.1
   have hψ2 := C.cutoff_bindings.2.2.2.1
   have hρ := S.rho_pos p
-  -- stage 0
   have hz0 : ‖S.boundaryOriginalMap p - S.boundaryOriginalMap p‖ < 3 / 5 * (Sg 0 * S.rho p) := by
     rw [sub_self, norm_zero]; positivity
   have st0 := (C.slot 0).stage_step_V3_BGR hΞ0 hS0 hSΞ0 hψ0 hrd hprem hΛ hΔ hΛΔ i p
@@ -496,7 +442,6 @@ theorem chain_steps_V3_BGR
     have h4 : Ξ 0 * (5 / 3 * (Sg 0 * S.rho p)) = 5 / 3 * Ξ 0 * Sg 0 * S.rho p := by ring
     have st01 := st0.1
     linarith only [st01, h3, h4]
-  -- stage 1
   have hz1 : ‖C.g₁ p - S.boundaryOriginalMap p‖ < 3 / 5 * (Sg 1 * S.rho p) := by
     have h3 : c 0 * S.rho p ≤ 3 * Sg 1 / 10 * S.rho p := mul_le_mul_of_nonneg_right hc01 hρ.le
     have h4 : 0 < Sg 1 * S.rho p := mul_pos hS1 hρ
@@ -513,7 +458,6 @@ theorem chain_steps_V3_BGR
     have h4 : Ξ 1 * (5 / 3 * (Sg 1 * S.rho p)) = 5 / 3 * Ξ 1 * Sg 1 * S.rho p := by ring
     have st11 := st1.1
     linarith only [htri, st11, he0, hb, h4]
-  -- stage 2
   have hc1 : 0 < c 1 := lt_of_lt_of_le hc0 C.c_pos_mono_V3_BGR.2.1
   have hz2 : ‖C.g₂ p - S.boundaryOriginalMap p‖ < 3 / 5 * (Sg 2 * S.rho p) := by
     have h3 : c 1 * S.rho p ≤ 3 * Sg 2 / 10 * S.rho p := mul_le_mul_of_nonneg_right hc12 hρ.le
@@ -539,12 +483,6 @@ theorem chain_steps_V3_BGR
   exact ⟨hJ1, hJ2, st2.2 hρ20 hJ2⟩
 
 include C in
-/-- **BCG04 (BI) on the boundary chain, kernel form, spec V3** (frozen target E1 on any slot `Φ`
-whose stage cores contain the threshold-`7` marker cores — A0a's `⊇` — and any augmented data
-`DP` with BAUG-C's V3 plane spec on the three tables; register clause `0 ≤ Λ`, `1 ≤ Δ`,
-`10⁶ΔΛ < 10⁻⁵`): exact isolation `ρ(p) > 20r_∂ ⟹ J_b g_j(p) = J_b F_∂(p) = 0`,
-`|J_b(g_j − F_∂)| < 20c₃r_∂` componentwise everywhere (`c₃ = c 2`), and on the segment
-`[F_∂ p, E p]`. -/
 theorem bcg04_kernel_V3_BGR
     (hcore : ∀ st, ⋃ m ∈ {m : S.MarkerIdx_BAUGC | S.markerStage_BAUGC m = st},
       S.markerCore7_BAUGC m ⊆ Φ.stageCore st) {rd : ℝ} (hrd : 0 < rd)
@@ -571,7 +509,6 @@ theorem bcg04_kernel_V3_BGR
       S.packet.toBoundaryCollarPacket.block i p =
         augmentedBoundaryCoord_BC7C i (S.boundaryOriginalMap p) := fun i p =>
     (S.augmentedBoundaryCoord_boundaryOriginalMap_BIF p i).symm
-  -- clause 1
   have cl1 : ∀ (k : Fin 4) (i : Fin S.packet.cusp.count) (p : W.Carrier), 20 * rd < S.rho p →
       augmentedBoundaryCoord_BC7C i (C.stage k p) = (0, 0) ∧
         S.packet.toBoundaryCollarPacket.block i p = (0, 0) := by
@@ -586,7 +523,6 @@ theorem bcg04_kernel_V3_BGR
     · exact augmentedBoundaryCoord_eq_zero_BGR hJ1
     · exact augmentedBoundaryCoord_eq_zero_BGR hJ2
     · exact augmentedBoundaryCoord_eq_zero_BGR hJ3
-  -- the stage distances at small scales
   have hdist : ∀ (k : Fin 4) (i : Fin S.packet.cusp.count) (p : W.Carrier), S.rho p ≤ 20 * rd →
       ‖C.stage k p - S.boundaryOriginalMap p‖ < 20 * c 2 * rd := by
     intro k i p hρ
@@ -607,7 +543,6 @@ theorem bcg04_kernel_V3_BGR
       linarith only [he1, hm1, hm]
     · change ‖C.E p - S.boundaryOriginalMap p‖ < 20 * c 2 * rd
       linarith only [he2, hm]
-  -- clause 2
   have cl2 : ∀ (k : Fin 4) (i : Fin S.packet.cusp.count) (p : W.Carrier),
       |(augmentedBoundaryCoord_BC7C i (C.stage k p)).1 -
           (S.packet.toBoundaryCollarPacket.block i p).1| < 20 * c 2 * rd ∧
@@ -675,8 +610,6 @@ theorem bcg04_kernel_V3_BGR
       _ < 20 * c 2 * rd := by rw [one_mul]; exact h32
 
 include C in
-/-- **BCG06's (BI) premise from E1, spec V3**: `|u_b(E) − (P.block b).1| < ε_∂` and
-`|v_b(E) − (P.block b).2| < ε_∂` with `ε_∂ = 20c₃r_∂`. -/
 theorem bcg04_BI_V3_BGR
     (hcore : ∀ st, ⋃ m ∈ {m : S.MarkerIdx_BAUGC | S.markerStage_BAUGC m = st},
       S.markerCore7_BAUGC m ⊆ Φ.stageCore st) {rd : ℝ} (hrd : 0 < rd)
@@ -690,8 +623,6 @@ theorem bcg04_BI_V3_BGR
   (C.bcg04_kernel_V3_BGR hcore hrd hprem hΛ hΔ hΛΔ).2.1 3 i p
 
 include C in
-/-- **E1's whole-block exit, spec V3** (review 69 D69-8): `‖J_b(g_j − F_∂)‖ < ε_∂ = 20c₃r_∂`
-for the WHOLE physical block. -/
 theorem bcg04_block_norm_V3_BGR
     (hcore : ∀ st, ⋃ m ∈ {m : S.MarkerIdx_BAUGC | S.markerStage_BAUGC m = st},
       S.markerCore7_BAUGC m ⊆ Φ.stageCore st) {rd : ℝ} (hrd : 0 < rd)
@@ -737,9 +668,6 @@ theorem bcg04_block_norm_V3_BGR
     exact lt_of_le_of_lt hn hd
 
 include C in
-/-- **BCG05 (BFM) on the boundary chain, kernel form, spec V3** (frozen target E3, register clause
-and `θ < 1/100`): on `Safe_b` the boundary marker of EVERY stage output is exactly `1` —
-`v_b(g_j p) = 1`, `j = 0, …, 3`. -/
 theorem bcg05_kernel_V3_BGR
     (hcore : ∀ st, ⋃ m ∈ {m : S.MarkerIdx_BAUGC | S.markerStage_BAUGC m = st},
       S.markerCore7_BAUGC m ⊆ Φ.stageCore st) (hθ : θ < 1 / 100) {rd : ℝ}
@@ -789,7 +717,6 @@ theorem bcg05_kernel_V3_BGR
   · exact hv3
 
 include C in
-/-- **BCG06's (BFM) premise from E3, spec V3**: `v_b(C.E) = 1` on `Safe_b`. -/
 theorem bcg05_BFM_V3_BGR
     (hcore : ∀ st, ⋃ m ∈ {m : S.MarkerIdx_BAUGC | S.markerStage_BAUGC m = st},
       S.markerCore7_BAUGC m ⊆ Φ.stageCore st) (hθ : θ < 1 / 100) {rd : ℝ}
@@ -802,10 +729,6 @@ theorem bcg05_BFM_V3_BGR
 
 end BoundaryGaf02Chain
 
-/-- **BCG04 (BI), whole row on the actual chain** (frozen target E1 on every chain over BAUG-D's
-ACTUAL slot v2 `actualSlotsV2_BAUGD S` with BAUG-C's V3 specs — the shape of
-`BoundaryGaf02ChainE.toChain`, text A-v3; A0a v2 discharges the stage-core inclusion; register
-clause `0 ≤ Λ`, `1 ≤ Δ`, `10⁶ΔΛ < 10⁻⁵` = `BoundaryGaf02ChainE.std`'s clauses 1, 10, 11). -/
 theorem BoundaryGaf02Chain.bcg04_actualSlotsV2_BGR
     {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ
       W g δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
@@ -832,8 +755,6 @@ theorem BoundaryGaf02Chain.bcg04_actualSlotsV2_BGR
   C.bcg04_kernel_V3_BGR (fun _ _ hx => hx) hrd hprem hΛ hΔ
     hΛΔ
 
-/-- **BCG05 (BFM), whole row on the actual chain** (frozen target E3 on every chain over the
-ACTUAL slot v2 with the V3 specs; register clause as E1 and `θ < 1/100` = `E.theta_BSTD2`). -/
 theorem BoundaryGaf02Chain.bcg05_actualSlotsV2_BGR
     {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ
       W g δn n B oM} {Γ Sg eg : Fin 3 → ℝ}

@@ -1,14 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleCornersCornerCuspG6C
 
-/-!
-# Consumer of the cusp-front corner configuration (lane O-G6C, G2k)
-
-`BoundaryGaf02ChainE.circleBaseCornersV32_of_localDescription_rest5_G6C`: the V32 corner record
-with the local description required ONLY at boundary points whose whole fibre lies in no zero face
-and in no cusp front, with a non-empty label set that is not purely vertical (i.e. exactly the
-configurations whose horizontal label is a NEW slim end: pure slim end and slim corner).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -16,8 +7,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -46,7 +37,6 @@ namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-/-- **The V32 corner record with every zero-face and cusp-front configuration discharged.** -/
 theorem circleBaseCornersV32_of_localDescription_rest5_G6C {Bs : BoundaryGaf02BasesV2 C.toChain}
     (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) (Z : BoundaryActualZeroDomains_BIFc C.toChain Bs)
     {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)

@@ -6,15 +6,6 @@ import Mathlib.LinearAlgebra.Determinant
 import Mathlib.LinearAlgebra.Dual.Lemmas
 import Mathlib.GroupTheory.SpecificGroups.Cyclic
 
-/-!
-# Actual zero-increment deck actions on an invariant plane
-
-An orientation-preserving free affine isometry in dimension three that preserves an onto real
-coordinate and has zero coordinate increment restricts to a genuine free plane isometry. Its
-quotient linear map is the identity, so the actual plane determinant is positive. The plane
-translation theorem and ambient orthogonality then show that the original map is a translation.
--/
-
 set_option autoImplicit false
 
 noncomputable section

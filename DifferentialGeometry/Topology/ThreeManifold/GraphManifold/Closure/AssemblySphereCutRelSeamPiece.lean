@@ -2,32 +2,18 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Assembl
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySphereCutRelPlugMap
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySphereCutRelPlugCut
 
-/-!
-# Chapter-14 assembly, relative COMPARE shared seams: drilled pieces and the seam bands in `W`
-
-Lane ASM-L2e3, shared seam group (for G5 SEP and G6 NONSEP). A drilled carrier `L` embedded in the
-capped carrier `Q` by `η` (bijective differentials) is a piece of `W` through `F ∘ Ψ⁻¹ ∘ η`, once
-`Ψ⁻¹ ∘ η` lands in the source of the fold `F` (`exists_drilledPiece`; injective). For tubes `φ t`
-whose closed tubes of radius `1 + κ` are pairwise disjoint (`eventually_tubeImage_pairwiseDisjoint`)
-and caps inside the radius `1 - ν` tubes (`hsrc`), the seam bands read through `Ψ⁻¹` lie in the
-source of `F` (`tubeBand_mem_source`), the seams of two tubes are disjoint
-(`tubeSeamCollar_target_disjoint`), and a point of `Q` fixed by `Ψ` off the radius `1 + κ` tubes is
-sent off every seam (`not_mem_tubeSeamCollar_target`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-/-- **A drilled carrier is an injective piece of `W`** through `F ∘ Ψ⁻¹ ∘ η`. -/
 theorem exists_drilledPiece {W Q : CompactCarrier.{u}}
     (F : PartialDiffeomorph Q.model W.model Q.Carrier W.Carrier ∞)
     (Ψ : Q.Carrier ≃ₘ⟮Q.model, Q.model⟯ Q.Carrier) (L : CompactCarrier.{u})
@@ -55,8 +41,6 @@ theorem exists_drilledPiece {W Q : CompactCarrier.{u}}
     (F.toPartialEquiv.injOn (hsrc _) (hsrc _) hab))
   rw [← e.apply_symm_apply a, ← e.apply_symm_apply b, h]
 
-/-! ### The seam bands in `W` -/
-
 theorem tubeBand_subset_le (κ : ℝ) :
     tubeBand.{u} κ ⊆ {p : PlaneLift.{u} × Circle | ‖p.1.down‖ ≤ 1 + κ} :=
   fun _ hp => hp.2.le
@@ -72,7 +56,6 @@ theorem tubeBand_subset_source (h3 : ∀ t, {p : PlaneLift.{u} × Circle | ‖p.
     {κ : ℝ} (hκ : κ ≤ 2) (t : Fin k) : tubeBand κ ⊆ (φ t).source := fun p hp =>
   h3 t (show ‖p.1.down‖ ≤ 3 by linarith [hp.2])
 
-/-- A point of `Q` off the open unit tubes is sent by `Ψ⁻¹` into the source of `F`. -/
 theorem symm_mem_source_of_not_mem_tubes {ν : ℝ} (hν : 0 < ν)
     (hsrc : ∀ x, Ψ x ∉ ⋃ t, φ t '' {p | ‖p.1.down‖ < 1 - ν} → x ∈ F.source) {y : Q.Carrier}
     (hy : y ∉ ⋃ t, φ t '' {p | ‖p.1.down‖ < 1}) : Ψ.symm y ∈ F.source := by
@@ -83,7 +66,6 @@ theorem symm_mem_source_of_not_mem_tubes {ν : ℝ} (hν : 0 < ν)
   exact hy (mem_iUnion.mpr ⟨t, p, show ‖p.1.down‖ < 1 by linarith [show ‖p.1.down‖ < 1 - ν from hp],
     rfl⟩)
 
-/-- **The seam bands lie in the source of `F`.** -/
 theorem tubeBand_mem_source (h3 : ∀ t, {p : PlaneLift.{u} × Circle | ‖p.1.down‖ ≤ 3} ⊆ (φ t).source)
     {ν κ : ℝ} (hν : 0 < ν) (hκ : 0 < κ) (hκν : κ ≤ ν) (hκ2 : κ ≤ 2)
     (hw : Pairwise fun t t' =>
@@ -107,7 +89,6 @@ theorem tubeBand_mem_source (h3 : ∀ t, {p : PlaneLift.{u} × Circle | ‖p.1.d
 
 variable {κ : ℝ} (hκ : 0 < κ)
 
-/-- **Two seams are disjoint.** -/
 theorem tubeSeamCollar_target_disjoint (hκ1 : κ < 1)
     (hw : Pairwise fun t t' =>
       Disjoint (φ t '' {p | ‖p.1.down‖ ≤ 1 + κ}) (φ t' '' {p | ‖p.1.down‖ ≤ 1 + κ}))
@@ -120,7 +101,6 @@ theorem tubeSeamCollar_target_disjoint (hκ1 : κ < 1)
   exact disjoint_left.mp (hw htt) ⟨p, tubeBand_subset_le κ hp, rfl⟩
     ⟨p', tubeBand_subset_le κ hp', h.symm⟩
 
-/-- **A point fixed by `Ψ` off the radius `1 + κ` tube is sent off the seam.** -/
 theorem not_mem_tubeSeamCollar_target (hκ1 : κ < 1) (t : Fin k) {x : Q.Carrier}
     (hx : x ∈ F.source) (hΨx : Ψ x = x) (hxt : x ∉ φ t '' {p | ‖p.1.down‖ ≤ 1 + κ}) :
     F x ∉ (tubeSeamCollar F Ψ (φ t) hκ).target := by
@@ -135,9 +115,6 @@ theorem not_mem_tubeSeamCollar_target (hκ1 : κ < 1) (t : Fin k) {x : Q.Carrier
 
 end Bands
 
-/-- **The seams of finitely many placed tubes** (consumer of the width, band and seam lemmas): a
-width `κ` and pairwise disjoint torus seams `σ t = tubeSeam` of `W`, each the band of radii
-`(1 - κ, 1 + κ)` of `φ t` read through `Ψ⁻¹` and `F`. -/
 theorem exists_tubeSeams {W Q : CompactCarrier.{u}}
     (F : PartialDiffeomorph Q.model W.model Q.Carrier W.Carrier ∞)
     (Ψ : Q.Carrier ≃ₘ⟮Q.model, Q.model⟯ Q.Carrier) {k : ℕ}
@@ -167,4 +144,4 @@ theorem exists_tubeSeams {W Q : CompactCarrier.{u}}
     fun t => tubeSeam F Ψ (φ t) hκ hκ1 (hB t) (hBF t) (hφI t), fun t => rfl, fun t t' htt => ?_⟩
   exact tubeSeamCollar_target_disjoint F Ψ φ hκ hκ1 hw htt
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

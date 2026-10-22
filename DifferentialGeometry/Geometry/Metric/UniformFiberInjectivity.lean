@@ -1,7 +1,5 @@
 import DifferentialGeometry.Geometry.Metric.TangentTube
 
-
-
 noncomputable section
 
 open Bundle Manifold Set DifferentialGeometry
@@ -13,8 +11,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [T2Space M]
-
-
 
 theorem exists_uniform_fiber_injectivity (g : SmoothRiemannianMetric I M)
     {Y : Type*} (F : TangentBundle I M → Y)

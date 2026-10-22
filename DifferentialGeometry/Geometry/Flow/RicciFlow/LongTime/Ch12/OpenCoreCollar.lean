@@ -7,14 +7,13 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.Topology.Manifold DifferentialGeometry.Geometry.Hyperbolic GC.Endpoint
+  DifferentialGeometry.Topology.Manifold DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- The canonical half-interval coordinate, with its boundary manifold structure. -/
 def halfIntervalLift_CX1 : Ico (0 : ℝ) 1 → EuclideanHalfSpace 1 :=
   fun t => halfSpaceOneLift t.val
 
@@ -46,8 +45,6 @@ theorem halfIntervalLift_injective_mfderiv_CX1 (t : Ico (0 : ℝ) 1) :
     (mfderiv (𝓡∂ 1) 𝓘(ℝ) (fun q : EuclideanHalfSpace 1 => q.val 0)
       (halfIntervalLift_CX1 t)) hvw)
 
-/-- Smooth extension across the zero torus of an actual cusp embedding.
-The positive side retains the original cusp parametrization. -/
 theorem exists_cusp_bicollar_CX1 {H : FiniteVolumeHyperbolicModel.{u}}
     (T : HyperbolicTruncation H) (i : Fin T.count) :
     ∃ d : SmoothTwoSidedCollar torusModel (𝓡 3)
@@ -99,4 +96,4 @@ theorem exists_cusp_bicollar_CX1 {H : FiniteVolumeHyperbolicModel.{u}}
   intro p hp
   exact heq p hp
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

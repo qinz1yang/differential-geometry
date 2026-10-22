@@ -16,7 +16,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle
 open DifferentialGeometry.Geometry
@@ -211,6 +211,6 @@ theorem complete_surface_constant_scalar_round_cover
       · exact (hanti ⟨gamma, hneg⟩).elim
   exact ⟨cover, hlocal, hquotient.isCoveringMap, hquotient.surjective, hmetricG, hfib⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

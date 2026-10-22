@@ -1,38 +1,13 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainSlimZeroFaces
 import DifferentialGeometry.Topology.Manifold.OneManifold.CompactOneManifoldChoiceBCF
 
-/-!
-# ZSP04 (closed binding of the shared `K₃` kernel) and ZSP05 (RC)/(RF)
-
-Lane C14-ZSP35d. Blueprint `master207B.tex`, ZSP04 (B:6531–6595) and ZSP05 (B:6597–6640); review 74
-D74-9 (the shared kernel `GraphAtlas1_BCF.exists_compact_oneManifold_choice_BCF` of lane B-BCF134,
-circle components KEPT on the closed route). Inputs on the chain with (JA): the closed atlas of
-`Bs = W₃ ∩ R₃` (G10), `C₃`, `F₃` and their regularity / finiteness (G11).
-
-* `Gaf02ChainE.slimPiece_ZSP35 K = f⁻¹(K ∩ C₃)` (`M^slim = f₃⁻¹(D₃)`, `D₃ = K₃ ∩ C₃`).
-* `Gaf02ChainEJA.slimPiece_spec_ZSP35` (for every compact `K ⊆ Bs` with `F₃ ⊆ relint K` and
-  `K ∩ C₃` regular): `M^slim = M₁ ∩ f⁻¹(K)`, compact, `cl(int M^slim) = M^slim`, `f(M^slim) = D₃`,
-  the relative collar along `∂M₁`, `M^slim ∩ ∂Z` = union of ENTIRE zero faces, and ZSP05's
-  `M₂ = M₁ ∖ int_{M₁} M^slim` with (RC)/(RF) (`relative_interior_removal`).
-* `Gaf02ChainEJA.zsp04_row_ZSP35` (final family): there is a compact smooth one-dimensional
-  `K₃ ⊆ Bs` (finitely many smooth regular arcs AND loops) with (SK) (slab image and `F₃` in
-  `relint K₃`, `∂K₃ ∩ F₃ = ∅`), `D₃` compact and regular, `M^slim` compact, regular, saturated,
-  containing every slab point of `M₁`, with the collar and whole-face clauses; empty slim family
-  ⟹ empty piece.
-* `Gaf02ChainEJA.zsp05_row_ZSP35` (final family): ZSP05 (RC)/(RF) for that piece: `M₂` compact,
-  `M = Z ∪ M^slim ∪ M₂`, `∂M₂ = (∂M₁ ∖ M^slim) ⊔ (∂M^slim ∖ ∂M₁)`,
-  `M^slim ∩ M₂ = ∂M^slim ∖ ∂M₁`, disjoint interiors.
-
-Consumer: `zsp0405_C14Z_ZSP35`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -55,7 +30,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
   {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-/-- ZSP04's slim piece over a base set `K`: `M^slim = f⁻¹(K ∩ C₃)`. -/
 def Gaf02ChainE.slimPiece_ZSP35
     {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz} (C : Gaf02ChainE P Kj Ξ Γ S eg c cw)
@@ -201,11 +175,6 @@ private theorem slimPiece_topological_spec_ZSP35
     DifferentialGeometry.Topology.isCompact_relative_interior_removal _ _,
     hcov, hfr2, hdisj, hshared, hd1, hd2, hd3⟩
 
-/-- **The slim piece over a compact base domain and ZSP05's remainder** (B:6553–6595, 6597–6640):
-for a compact `Kb ⊆ Bs` containing the face set `F₃` in its relative interior and meeting `C₃` in a
-regular set, `M^slim = f⁻¹(Kb ∩ C₃)` equals `M₁ ∩ f⁻¹(Kb)`, is compact and regular closed, maps onto
-`Kb ∩ C₃`, contains its relative collar along `∂M₁`, meets `∂Z` in a union of ENTIRE zero faces,
-and `M₂ = M₁ ∖ int_{M₁} M^slim` satisfies (RC)/(RF). -/
 theorem slimPiece_spec_ZSP35
     (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
     (hεr : εr < 1 / 2) {Kb : Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))}
@@ -256,13 +225,6 @@ theorem slimPiece_spec_ZSP35
     (fun k x hx hxU => C.zsp03_slim_face_fibre_ZSP35 hεr k hx hxU)
     hKc hKB hFK hDreg
 
-/-- **ZSP04, closed binding of the shared `K₃` kernel** (B:6531–6595, D74-9): on the final family,
-there is a compact smooth one-dimensional domain `K₃ ⊆ Bs` — finitely many smooth regular arcs AND
-loops (`SmoothCompactOneDomain_BCF`) — with (SK) `f(⋃ slabs) ∪ F₃ ⊆ int_{Bs} K₃` and
-`∂_{Bs}K₃ ∩ F₃ = ∅` (`∂C₃ ⊆ F₃`); `D₃ = K₃ ∩ C₃` is compact and regular in `Bs`; `M^slim = f⁻¹(D₃)
-= M₁ ∩ f⁻¹(K₃)` is compact, regular closed, saturated with image `D₃`, contains every slab point
-of `M₁`, contains its relative collar along `∂M₁`, meets `∂Z` in a union of ENTIRE zero faces; an
-empty slim family gives the empty piece. -/
 theorem zsp04_row_ZSP35
     (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
     (hεr : εr < 1 / 2) :
@@ -333,11 +295,6 @@ theorem zsp04_row_ZSP35
     have hi := (Set.Finite.mem_toFinset _).mp i.2
     exact (Set.eq_empty_iff_forall_notMem.mp h0) _ hi
 
-/-- **ZSP05 (RC)/(RF) on the final family** (B:6597–6640): for the `K₃` of ZSP04 (the shared
-kernel's output on the closed atlas, with (SK)), the relative removal
-`M₂ = M₁ ∖ int_{M₁} M^slim` is compact, `M = Z ∪ M^slim ∪ M₂`,
-`∂M₂ = (∂M₁ ∖ M^slim) ⊔ (∂M^slim ∖ ∂M₁)`, `M^slim ∩ M₂ = ∂M^slim ∖ ∂M₁`, and the three pieces have
-disjoint interiors. -/
 theorem zsp05_row_ZSP35
     (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
     (hεr : εr < 1 / 2) :
@@ -370,9 +327,6 @@ theorem zsp05_row_ZSP35
 
 end Gaf02ChainEJA
 
-/-- **Consumer: the closed decomposition `M = Z ∪ M^slim ∪ M₂`** for a chain with (JA) on the final
-family: a compact smooth one-dimensional `K₃` (arcs and loops) covering the slab image and the face
-points, a compact regular slim piece, a compact remainder `M₂`, and the three pieces cover `M`. -/
 theorem zsp0405_C14Z_ZSP35 {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3} {cadj : ℝ}
     {P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM}

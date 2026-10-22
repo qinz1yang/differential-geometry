@@ -3,7 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Restriction
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry.Tensor.Coordinates
 open DifferentialGeometry.Geometry.Curvature
@@ -121,4 +121,4 @@ theorem riemann_hasDerivAt_three_quadratic_raised_of_solution
   rw [hlap, rmQuad_eq_sum_raised _ _ _ (rmRaise S x₀ t)] at h
   simpa only [solutionCurvatureComponents_apply, coordBasisAt_coe, rmDrift] using h
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

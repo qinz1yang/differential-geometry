@@ -5,7 +5,7 @@ import DifferentialGeometry.Geometry.Metric.Convergence.Restriction
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Set Filter
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
@@ -105,4 +105,4 @@ theorem exists_common_metric_subsequence_on_open_sets_of_terminal_convergence
   obtain ⟨g, hterminal, _, hconv⟩ := hlimits n
   exact ⟨g, hterminal, hconv⟩
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

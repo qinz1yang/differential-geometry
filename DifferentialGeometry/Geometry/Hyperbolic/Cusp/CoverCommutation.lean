@@ -9,7 +9,7 @@ import DifferentialGeometry.Geometry.Geodesic.Naturality.LocalIsometry.Rigidity
 set_option autoImplicit false
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Hyperbolic.HyperbolicTruncation
@@ -21,7 +21,7 @@ local notation "E₃" => EuclideanSpace ℝ (Fin 3)
 variable {H : FiniteVolumeHyperbolicModel}
 
 theorem positiveMap_eq_cover_comp_of_first_jet (Tr : HyperbolicTruncation H)
-    (i : Fin Tr.count) {q : V₂ → Torus}
+    (i : Fin Tr.count) {q : V₂ → Topology.Torus}
     (hq : ContMDiff 𝓘(ℝ, V₂) torusModel ∞ q)
     (hqmetric : ∀ z v w, (Tr.cusp i).torusMetric.inner (q z)
       (mfderiv 𝓘(ℝ, V₂) torusModel q z v) (mfderiv 𝓘(ℝ, V₂) torusModel q z w) =

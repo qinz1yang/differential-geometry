@@ -7,9 +7,9 @@ noncomputable section
 open Set Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold I3 ∞ M] [T2Space M] [PreconnectedSpace M]
@@ -49,4 +49,4 @@ theorem isConnected_interior_union_of_neck_cap_filling
     (S := W) (T := K) hW.symm.subset hKr.symm.subset hconn hkc.isPreconnected
     ⟨_, ⟨hW.symm ▸ hxm.2, hKr.symm ▸ hxm.1⟩, hfill hx⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

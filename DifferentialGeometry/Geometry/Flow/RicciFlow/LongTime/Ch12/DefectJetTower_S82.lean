@@ -4,33 +4,21 @@ import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Linearity
 
 set_option autoImplicit false
 
-/-!
-# CH12-S82 / G1: the defect-jet tower is the `∇_h`-tower (K4)
-
-`defectJet_S57 S h N r = ∇_h^N g_r + 2 r (∇_{g_r}-Ricci-tower slot-permuted)` (S57).  For the Landau step
-(`landau_step_S75`) one needs `A_{j+1} = ∇_h A_j` as `Tensor0SField`s, new derivative slot first.
-Pieces: `metricCovDeriv g h (j+1) = metricCovDerivStep h j (metricCovDeriv g h j)` (definitional),
-`ricCovTower g h (j+1) = covStep h (2+j) (ricCovTower g h j)` (`iterCov` is `Nat.rec`), the slot permutation
-`acEquiv (j+1) = frontExtendEquiv (acEquiv j)` + `totalNabla0SFun_domDomCongr`, and linearity of `∇`.
--/
-
 noncomputable section
 open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.RicciFlow
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Connection
 open scoped Manifold ContDiff Topology
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [CompleteSpace E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
-/-- the slot-permuted Ricci tower `∇_h^p Ric g` as a field of arity `p + 2` (= `nablaRicReal` pointwise). -/
 def nablaRicField_S82 (g h : SmoothRiemannianMetric I M) (p : ℕ) :
     Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) (p + 2) :=
   Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (acEquiv p) (ricCovTower (I := I) g h p)
 
-/-- the Ricci-defect jet at time `r` as a smooth field: `∇_h^j g_r + 2 r ∇_h^j Ric g_r`. -/
 def defectJetField_S82 (g h : SmoothRiemannianMetric I M) (j : ℕ) (r : ℝ) :
     Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) (j + 2) :=
   metricCovDeriv (I := I) g h j + (2 * r) • nablaRicField_S82 g h j
@@ -42,7 +30,6 @@ theorem nablaRicField_apply_S82 (gSeq : ℕ → ℝ → SmoothRiemannianMetric I
   rw [nablaRicField_S82, Tensor0SField.domDomCongr_apply]
   rfl
 
-/-- `defectJet_S57` is the pointwise value of the smooth field `defectJetField_S82`. -/
 theorem defectJet_eq_field_S82 {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
     (h : SmoothRiemannianMetric I M) (j : ℕ) (r : ℝ) (x : M) :
     defectJet_S57 S h j r x = defectJetField_S82 (S.base.metric r) h j r x := by
@@ -72,7 +59,6 @@ theorem nablaRicField_succ_apply_S82 [IsManifold I 1 M] [IsManifold I 2 M]
   rw [h1, covStep_apply]
   rfl
 
-/-- **K4, field form.**  `A_{j+1} = ∇_h A_j` for the smooth defect-jet fields (new slot first). -/
 theorem defectJetField_succ_apply_S82 [IsManifold I 1 M] [IsManifold I 2 M]
     (g h : SmoothRiemannianMetric I M) (j : ℕ) (r : ℝ) (x : M) :
     defectJetField_S82 g h (j + 1) r x =
@@ -84,7 +70,6 @@ theorem defectJetField_succ_apply_S82 [IsManifold I 1 M] [IsManifold I 2 M]
   unfold defectJetField_S82
   rw [totalNabla0SFun_add, totalNabla0SFun_smul]
 
-/-- **K4.**  The `S57` defect jet of order `j + 1` is `∇_h` of the order-`j` defect-jet field. -/
 theorem defectJet_succ_eq_totalNabla_S82 [IsManifold I 1 M] [IsManifold I 2 M]
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
     (h : SmoothRiemannianMetric I M) (j : ℕ) (r : ℝ) (x : M) :
@@ -93,4 +78,4 @@ theorem defectJet_succ_eq_totalNabla_S82 [IsManifold I 1 M] [IsManifold I 2 M]
         (LeviCivita (I := I) h) (defectJetField_S82 (S.base.metric r) h j r) x := by
   rw [defectJet_eq_field_S82, defectJetField_succ_apply_S82]
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

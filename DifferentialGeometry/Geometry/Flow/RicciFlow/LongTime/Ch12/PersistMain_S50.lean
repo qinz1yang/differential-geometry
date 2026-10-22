@@ -4,19 +4,15 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Loca
 
 set_option autoImplicit false
 
-/-!
-# CH12-S50 / P5: `hpersist_S50` (the S38 frozen shape, verbatim)
--/
-
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry.Metric
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold ContDiff ENNReal Topology
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 theorem hpersist_S50 : ∀ (Q : OrientedThreeStage.{u}) (G : ℝ → Q.Metric) (a ε0 : ℝ) (ha : 0 < a),
@@ -36,7 +32,6 @@ theorem hpersist_S50 : ∀ (Q : OrientedThreeStage.{u}) (G : ℝ → Q.Metric) (
   set g0 := scaleMetric a⁻¹ (inv_pos.mpr ha) (G a) with hg0
   have hg0' : normFamily_S50 Q G a = g0 := normFamily_S50_of_pos Q G ha
   have hwr : 0 < w * r ^ 3 := mul_pos hw (pow_pos hr 3)
-  -- Step 1: a ball slightly smaller than r with ≥ 9/10 of the volume
   have hm : ENNReal.ofReal (9 / 10 * (w * r ^ 3)) <
       DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure ThreeModel Q.Carrier g0
         (riemannianBallOf g0 p r) :=
@@ -49,12 +44,10 @@ theorem hpersist_S50 : ∀ (Q : OrientedThreeStage.{u}) (G : ℝ → Q.Metric) (
   have hr11 : r1 < 1 := by rw [hr1, hmu]; linarith only [hl1]
   have hmu0 : 0 < mu := hl0.trans hlm
   have hr10 : 0 < r1 := hmu0.trans hmr1
-  -- Step 2: curvature data of the base metric
   obtain ⟨K0, hK0, hRm⟩ := exists_riemann_bound_S50 g0 p
   obtain ⟨q, hqb, hqns⟩ := cr_not_prop_S50 g0 p hr hcr (r2 := 21 / 20 * r) (by linarith only [hr])
   obtain ⟨epsq, hepsq0, hepsq1, hepsq⟩ := exists_eps_not_sectionalBoundedBelow_S50 g0 q
     (s := ((21 / 20 * r) ^ 2)⁻¹) (by positivity) hqns
-  -- Step 3: all smallness requirements are strict inequalities at e = 0
   have hev : ∀ᶠ e : ℝ in 𝓝 0,
       ((((r1 * r) ^ 2)⁻¹ + e * (360 + K0)) / (1 - e) ^ 2 < ((mu * r) ^ 2)⁻¹) ∧
       (Real.sqrt (1 - e)⁻¹ * (mu * r) < r1 * r) ∧
@@ -101,7 +94,6 @@ theorem hpersist_S50 : ∀ (Q : OrientedThreeStage.{u}) (G : ℝ → Q.Metric) (
   have hc2 : 0 < (1 - e)⁻¹ := inv_pos.2 h1e
   have hR2 : 0 < mu * r := mul_pos hmu0 hr
   have hR1 : 0 < r1 * r := mul_pos hr10 hr
-  -- lower bound for the curvature radius of gt at p
   have hprop2 : ∀ q' ∈ riemannianBallOf gt p (mu * r),
       SectionalBoundedBelowAt gt q' (-((mu * r) ^ 2)⁻¹) := by
     intro q' hq'
@@ -113,7 +105,6 @@ theorem hpersist_S50 : ∀ (Q : OrientedThreeStage.{u}) (G : ℝ → Q.Metric) (
       (K := K0) (by positivity) hK0 (fun k hk => hs q' k hk) hsb0 (hRm q')
     exact sb_mono_S50 gt q' (neg_le_neg C1.le) hsb
   have hlow := cr_lower_S50 gt p hR2 hprop2
-  -- upper bound
   have hupper : curvatureRadius gt p ≤ ENNReal.ofReal (Real.sqrt (1 + e) * (21 / 20 * r)) := by
     refine cr_upper_S50 gt p fun R hR hpR => ?_
     by_contra hlt
@@ -137,7 +128,6 @@ theorem hpersist_S50 : ∀ (Q : OrientedThreeStage.{u}) (G : ℝ → Q.Metric) (
     exact (ENNReal.ofReal_le_ofReal_iff (by positivity)).1 this
   have hρ0 : 0 < ρ := hR2.trans_le hρlo
   refine ⟨p, ρ, hρ0, hcrt, ?_⟩
-  -- volume
   have hSsub : riemannianBallOf g0 p (l * r) ⊆ riemannianBallOf gt p ρ :=
     fun y hy => riemannianBallOf_mono_S50 gt p hρlo
       (riemannianBallOf_mono_S50 gt p C3.le
@@ -166,4 +156,4 @@ theorem hpersist_S50 : ∀ (Q : OrientedThreeStage.{u}) (G : ℝ → Q.Metric) (
   have h0 : ENNReal.ofReal (Real.sqrt (((1 - e)⁻¹) ^ 3)) ≠ 0 := by simpa using hc0
   exact (ENNReal.mul_le_mul_iff_right h0 ENNReal.ofReal_ne_top).1 hmain
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

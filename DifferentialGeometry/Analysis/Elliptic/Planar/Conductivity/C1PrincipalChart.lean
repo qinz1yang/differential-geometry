@@ -12,8 +12,6 @@ namespace DifferentialGeometry.Analysis
 
 local notation "V" => EuclideanSpace ℝ (Fin 2)
 
-/-- For determinant-one conductivity, the principal contraction factor is the
-actual real determinant of the same Beltrami differential. -/
 theorem planarIsothermalFactor_eq_det_of_beltrami
     {A : Matrix (Fin 2) (Fin 2) ℝ} {L : ℂ →L[ℝ] ℂ}
     (hA : A.PosDef) (hdet : A.det = 1)
@@ -49,9 +47,6 @@ theorem planarIsothermalFactor_eq_det_of_beltrami
     Complex.I_re, Complex.I_im, add_zero, zero_add]
   ring
 
-/-- A noncritical `C¹` weak conductivity solution supplies a centered,
-orientation-positive `C¹` chart with the exact determinant principal identity.
-The stream is constructed for the literal original flux. -/
 theorem exists_c1_principal_chart_of_noncritical_weak_conductivity_solution
     {R : ℝ} (hR : 0 < R) (A : ℂ → Matrix (Fin 2) (Fin 2) ℝ)
     (hA : ∀ i j, ContinuousOn (fun z => A z i j) (ball 0 R))

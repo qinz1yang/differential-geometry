@@ -3,7 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.CurvatureRank
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Set
 open DifferentialGeometry.Geometry.Curvature
@@ -95,4 +95,4 @@ theorem exists_curvatureOperatorImageAt_finrank_eq_on_terminal_interval
     rank (b - ε / 2) x₀ = 3 at htri
   rwa [hleft _ hmid x₀] at htri
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

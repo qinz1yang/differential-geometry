@@ -9,9 +9,9 @@ import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergen
 noncomputable section
 open Filter Set
 open scoped Topology Manifold ContDiff ENNReal
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Integral.Measure
 universe u
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
@@ -338,4 +338,4 @@ theorem exists_terminal_pointed_convergence_of_not_boundedAtDistance
     rw [X.carrier_eq]
     exact ⟨by linarith [X.depth_pos (f i)], le_rfl⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

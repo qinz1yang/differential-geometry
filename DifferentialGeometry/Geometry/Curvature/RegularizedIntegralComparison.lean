@@ -3,8 +3,6 @@ import DifferentialGeometry.Geometry.Curvature.DiskSectionalDensity
 import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LaplacianRegularity
 import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Regularization.Integrability
 
-
-
 noncomputable section
 
 open Set Function Bundle Manifold DifferentialGeometry MeasureTheory Filter
@@ -19,9 +17,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [CompactSpace M] [T2Space M]
 
 set_option backward.isDefEq.respectTransparency false in
-
-
-
 
 theorem integral_regularizedDisk_curvatureDensity_le
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {U : ℂ → M} {s : Set ℂ}

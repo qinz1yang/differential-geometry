@@ -1,21 +1,12 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTerminalFibre
 
-/-!
-# The actual host generates the fundamental group after three fillings
-
-A filling solid torus contributes no generators beyond its boundary longitude. Actual leaf
-retractions preserve the source port, and van Kampen eliminates the leaf at each of three
-successive open covers. The middle region retracts onto the original product piece. The result
-is surjectivity of the actual product-to-carrier map on fundamental groups at every host point.
--/
-
 set_option autoImplicit false
 noncomputable section
-open Set CategoryTheory DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint
-open GC.GraphManifold DifferentialGeometry.Topology.VanKampen
+open Set CategoryTheory DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.VanKampen
 open scoped Topology ContinuousMap unitInterval
 universe u v
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 section Cover
 variable {X : Type u} [TopologicalSpace X]
@@ -83,7 +74,6 @@ theorem surjective_right_of_openCover_map (U V : Set X) (hU : IsOpen U) (hV : Is
   exact surjective_map_transfer (subsetToAmbient V)
     (PathConnectedSpace.somePath (interToRight U V (g t)) v) hs'
 
-
 end Cover
 
 namespace SeifertBlock
@@ -150,7 +140,6 @@ theorem exists_bijective_leafRetraction_with_seam (m : Fin d.fillingCount) :
   apply Subtype.ext
   rw [ProductFibredPiece.portMap_val, B.solid_port]
   exact (B.presentation.pairing.left_zero _ t).symm
-
 
 theorem surjective_map_seamTorusToLeft (m : Fin d.fillingCount) (t : Torus) :
     Function.Surjective (FundamentalGroup.map
@@ -279,12 +268,12 @@ theorem surjective_productToCarrier_of_fillingCount_eq_three (h3 : d.fillingCoun
   have hid : Function.Bijective (FundamentalGroup.map (f'.comp ιV₀) p) := by
     rw [hcomp]
     exact bijective_map_homeomorph (Homeomorph.refl _) p
-  rw [GC.Topology.fundamentalGroup_map_comp] at hid
+  rw [DifferentialGeometry.Topology.fundamentalGroup_map_comp] at hid
   change Function.Bijective ((FundamentalGroup.map f' (ιV₀ p)) ∘
     (FundamentalGroup.map ιV₀ p)) at hid
   have hf' : Function.Bijective (FundamentalGroup.map f' (ιV₀ p)) := by
     change Function.Bijective (FundamentalGroup.map (fM.comp ⟨eM, eM.continuous⟩) (ιV₀ p))
-    rw [GC.Topology.fundamentalGroup_map_comp]
+    rw [DifferentialGeometry.Topology.fundamentalGroup_map_comp]
     change Function.Bijective ((FundamentalGroup.map fM (eM (ιV₀ p))) ∘
       (FundamentalGroup.map ⟨eM, eM.continuous⟩ (ιV₀ p)))
     exact (hfMb _).comp (bijective_map_homeomorph eM _)
@@ -390,7 +379,6 @@ theorem surjective_productToCarrier_of_fillingCount_eq_three (h3 : d.fillingCoun
     ContinuousMap.ext fun q => rfl
   rwa [heq] at hfinal
 
-
 theorem surjective_productToCarrier_of_closed_three_cones (hclosed : d.ports = 0)
     (hcones : d.cones.length = 3) (p : B.presentation.components.piece (B.piece none)) :
     Function.Surjective (FundamentalGroup.map B.productToCarrier p) := by
@@ -403,4 +391,4 @@ theorem surjective_productToCarrier_of_closed_three_cones (hclosed : d.ports = 0
   exact B.surjective_productToCarrier_of_fillingCount_eq_three hf p
 
 end SeifertBlock
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

@@ -5,29 +5,13 @@ import Mathlib.GroupTheory.NoncommCoprod
 import Mathlib.GroupTheory.FreeGroup.Basic
 import Mathlib.Algebra.Ring.Parity
 
-/-!
-# Unimodular matrices for the three-cone relations
-
-A `2 × 2` complex matrix of determinant one and trace `u + u⁻¹` satisfies `M² = (u + u⁻¹) M - 1`,
-hence `(u - u⁻¹) Mⁿ⁺¹ = (uⁿ⁺¹ - u⁻ⁿ⁻¹) M - (uⁿ - u⁻ⁿ)` (`closedTriangleMatrix_pow_formula`); if
-`u ≠ u⁻¹` and `uᵖ = u⁻ᵖ = ε` then `Mᵖ = ε` (`closedTriangleMatrix_pow`). For a cone `(p, q)` with
-`2 ≤ p`, `gcd(p, q) = 1` take `u = exp(π i q / p)`: then `uᵖ = (-1)^q` and `u ≠ u⁻¹`.
-
-The matrices `X = !![t₁, 1; -1, 0]` and `Y = !![0, -s; s⁻¹, t₂]` have determinant one, traces `t₁`,
-`t₂`, and `YX = !![s, 0; s⁻¹ t₁ - t₂, s⁻¹]` has trace `s + s⁻¹`; so every triple of traces is
-realised (Fricke). With the three roots of the three cones this gives a homomorphism from
-`F(a, b) × ℤ` to `GL₂(ℂ)` sending `a ↦ X`, `b ↦ Y`, the fibre to `-1`, and killing
-`w_j ^ p_j · h ^ q_j` for `w = ((ba)⁻¹, a, b)` (`exists_closedTriangleMatrixHom`). Nothing about the
-Euler number or the orbifold characteristic is used.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Multiplicative
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 abbrev ClosedTriangleGL := (Matrix (Fin 2) (Fin 2) ℂ)ˣ
 
@@ -229,4 +213,4 @@ theorem closedTriangle_neg_one_mem_center (x : ClosedTriangleGL) :
     x * (-1) * x⁻¹ = -1 := by
   rw [mul_neg_one, neg_mul, mul_inv_cancel]
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

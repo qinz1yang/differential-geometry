@@ -5,22 +5,14 @@ import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Product
 import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Carrier
 import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusGluing
 
-/-!
-# Actual torus coordinates of a three-dimensional translation-periodic cover
-
-A smooth onto local diffeomorphism whose actual fibres are the periods of a full real basis
-has the smooth type of three circles. The pointwise coordinate equation uses the same basis
-and original covering map. The basis need not be orthogonal; no metric comparison is claimed.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-open Set Function DifferentialGeometry GC.Endpoint
+open Set Function DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff
 
-namespace GC.GraphManifold.FlatTorus
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FlatTorus
 
 universe u
 
@@ -158,4 +150,4 @@ theorem exists_diffeomorph_torus_of_periodicCover (W : CompactCarrier.{u})
   rw [he x]
   rfl
 
-end GC.GraphManifold.FlatTorus
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FlatTorus

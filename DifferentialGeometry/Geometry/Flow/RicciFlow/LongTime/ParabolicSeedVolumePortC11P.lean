@@ -1,20 +1,12 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ParabolicCurvature
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryRestriction
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceLocalChart
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryParabolicBall
+import DifferentialGeometry.Geometry.Metric.Distance.Ball
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AnalyticAdmissibility
 import DifferentialGeometry.Geometry.Collapse.CurvatureScale
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionRecenter
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionVolume
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionVolumePortC11P
 import DifferentialGeometry.Geometry.Comparison.Volume.InteriorBallLowerBound
-
-/-!
-# S-CH11-FIX9 port of astra `ParabolicSeedVolume`（`PortC11P`）
-
-来源：donor `ParabolicSeedVolume.lean`（Jui-Hui `chapter11-astra` @ `a73e4bdbfd`）。
-donor 文本在本树 elaboration 失败。本 port 只有 elaboration 层面修补（no statement / definition /
-proof idea altered；不加 `set_option`）：
-* `hbuffer` 的 calc 首步 `add_le_add_right hy.le _`（本树 Mathlib 把加项放在左边，左右约定相反，
-  给出 `c + a ≤ c + b`）→ `add_le_add hy.le le_rfl`（随后 calc 末步 `by linarith` 的 `?m` 一并消掉）。
-
-原路径 `ParabolicSeedVolume` 是只 import 本文件的 re-export shim。
--/
 
 set_option autoImplicit false
 
@@ -23,10 +15,10 @@ noncomputable section
 open Set DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -51,8 +43,6 @@ private theorem hasSmallParabolicCurvature.tracedRegion
   exact (inv_le_inv₀ (sq_pos_of_pos hscaled) (sq_pos_of_pos hr)).mpr
     (pow_le_pow_left₀ hr.le hrr 2)
 
-/-- A genuine controlled seed and its volume give one uniform volume coefficient
-for smaller balls in the inner quarter of the same terminal metric. -/
 theorem hasSmallParabolicCurvature.volume_lower_of_nearby_center
     {H : ObservedHistory.{u}} {t : Icc (0 : ℝ) H.horizon}
     {p : (H.stageAt t).Carrier} {r w : ℝ}
@@ -82,9 +72,6 @@ theorem hasSmallParabolicCurvature.volume_lower_of_nearby_center
   norm_num only [hdim, Nat.reduceSub, Nat.cast_ofNat] at hvolume'
   exact hvolume'
 
-/-- The same seed's nearby terminal centers have actual earlier traces and a
-uniform lower volume coefficient along every such trace, including surgery
-times. This conclusion remains inside the original controlled seed geometry. -/
 theorem hasSmallParabolicCurvature.volume_lower_along_nearby_trace
     {H : ObservedHistory.{u}} {t : Icc (0 : ℝ) H.horizon}
     {p : (H.stageAt t).Carrier} {r w : ℝ}
@@ -154,4 +141,4 @@ theorem hasSmallParabolicCurvature.volume_lower_along_nearby_trace
   simpa only [ballVolume, ENNReal.ofReal_mul' (pow_nonneg hs.le 3),
     ENNReal.ofReal_pow hs.le] using hearlier
 
-end GC.LongTime
+end DifferentialGeometry.RicciFlow.LongTime

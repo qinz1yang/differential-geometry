@@ -140,7 +140,6 @@ def prodCongrLeft (e : P → Diffeomorph J K M N n)
     (hi : ContMDiff (K.prod I) J n (fun z : N × P => (e z.2).symm z.1)) (p : N × P) :
     (prodCongrLeft e he hi).symm p = ((e p.2).symm p.1, p.2) := rfl
 
-
 end ProdCongrRight
 
 end Diffeomorph

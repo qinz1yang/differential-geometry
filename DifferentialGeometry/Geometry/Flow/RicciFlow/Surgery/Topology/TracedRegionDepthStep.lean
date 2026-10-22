@@ -8,7 +8,7 @@ open Set
 open DifferentialGeometry.Geometry.Curvature (metricScalarAt)
 open scoped NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.RetainedCoreHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory
 
 universe u
 
@@ -93,4 +93,4 @@ theorem scalar_le_along_backward_traces_at_scale_of_depth_step
   have hb := h x hx w hu'w hwt B v hwv hvt
   linarith
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.RetainedCoreHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory

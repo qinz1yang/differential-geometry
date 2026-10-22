@@ -2,7 +2,6 @@ import DifferentialGeometry.Analysis.Sobolev.Tools.Mollification.NonnegativeAppr
 import Mathlib.Analysis.Calculus.FDeriv.Equiv
 import Mathlib.Analysis.Normed.Operator.Bilinear
 
-
 noncomputable section
 
 open MeasureTheory Filter Set

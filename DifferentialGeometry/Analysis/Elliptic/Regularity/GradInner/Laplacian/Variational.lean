@@ -2,9 +2,9 @@ import DifferentialGeometry.Analysis.Elliptic.Regularity.GradInner.Laplacian.Rhs
 import DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.Pairing.LaplacianDomain
 import DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.Pairing.Chart
 import DifferentialGeometry.Analysis.Elliptic.Regularity.Ricci.PairingCLM
+
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-
 
 noncomputable section
 

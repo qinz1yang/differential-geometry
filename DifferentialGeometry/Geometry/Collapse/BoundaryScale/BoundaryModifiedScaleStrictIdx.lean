@@ -1,29 +1,11 @@
 import DifferentialGeometry.Geometry.Collapse.BoundaryScale.BoundaryModifiedScaleStrict
 
-/-!
-# Strict BSA05 / BSA06 along the index-shifted counterexample sequence (lane BDRY-IDX)
-
-The accepted sequence theorems `H_bsa05_eventually_strict_BDRY4` and
-`bsa06_row_eventually_strict_BDRY4` take `B : ∀ n, NearlyCuspidalBoundary … (δ_n)` for ALL `n`;
-since `δ_0 = boundaryCounterexampleRatio δ₀ 0 = 0` and nearly cuspidal data at ratio `0` do not
-exist (lane FC39-BQ), they apply to no sequence. BBR03's counterexample sequence
-(`exists_boundary_counterexample_sequence_of_no_threshold`) is at `δ_{n+1}`. This module restates
-both theorems on sequences at `δ_{n+1}` (proofs re-run; the per-member kernels are unchanged and
-are applied at the REAL parameter `n` with the ratio `δ_{n+1}`, which satisfies
-`δ_{n+1}·16n⁴ ≤ 1`):
-
-* `boundaryCounterexampleRatio_succ_mul_le_IDX`, `boundaryCounterexampleRatio_succ_le_IDX`;
-* `eventually_boundaryCounterexampleRatio_tail_succ_IDX`,
-  `eventually_thousand_mul_boundaryCounterexampleRatio_succ_sq_lt_IDX` (the tails at `δ_{n+1}`);
-* `H_bsa05_eventually_strict_BDRY4_IDX`, `bsa06_row_eventually_strict_BDRY4_IDX`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian
 open scoped Manifold ContDiff ENNReal NNReal Topology
@@ -32,8 +14,6 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 universe u
 
-/-- The shifted ratio meets the BSA04 budget at the unshifted parameter:
-`δ_{n+1} · 16 n⁴ ≤ 1` for every `n` (no positivity of `δ₀` needed). -/
 theorem boundaryCounterexampleRatio_succ_mul_le_IDX (δ₀ : ℝ) (n : ℕ) :
     boundaryCounterexampleRatio δ₀ (n + 1) * (16 * (n : ℝ) ^ 4) ≤ 1 := by
   have h := boundaryCounterexampleRatio_mul_le δ₀ (Nat.le_add_left 1 n)
@@ -44,7 +24,6 @@ theorem boundaryCounterexampleRatio_succ_mul_le_IDX (δ₀ : ℝ) (n : ℕ) :
   · exact (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hn4 (by norm_num)) hr).trans h
   · exact (mul_le_mul_of_nonneg_right hr h0).trans (by simp)
 
-/-- The counterexample ratio is antitone from `n = 1` on: `δ_{n+1} ≤ δ_n` for `n ≥ 1`. -/
 theorem boundaryCounterexampleRatio_succ_le_IDX (δ₀ : ℝ) {n : ℕ} (hn : 1 ≤ n) :
     boundaryCounterexampleRatio δ₀ (n + 1) ≤ boundaryCounterexampleRatio δ₀ n := by
   have hn0 : (0 : ℝ) < n := by exact_mod_cast hn
@@ -57,8 +36,6 @@ theorem boundaryCounterexampleRatio_succ_le_IDX (δ₀ : ℝ) {n : ℕ} (hn : 1 
   unfold boundaryCounterexampleRatio
   exact min_le_min_left _ (min_le_min_left _ hdiv)
 
-/-- The uniform tail conditions of `H_envelope` at the SHIFTED ratio: for all large `n`,
-`3 ≤ n`, `2S < n`, `1/n ≤ w'`, `0 ≤ δ_{n+1}`, `δ_{n+1}·16n⁴ ≤ 1` and `1000δ_{n+1}² < w'a²`. -/
 theorem eventually_boundaryCounterexampleRatio_tail_succ_IDX {δ₀ : ℝ} (hδ₀ : 0 < δ₀) {Λ w : ℝ}
     (hΛ : 0 < Λ) (hw : 0 < w) :
     ∀ᶠ n : ℕ in atTop, 3 ≤ (n : ℝ) ∧ 2 * (1 + 2 / Λ) < n ∧
@@ -71,18 +48,12 @@ theorem eventually_boundaryCounterexampleRatio_tail_succ_IDX {δ₀ : ℝ} (hδ�
   exact ⟨hn.1, hn.2.1, hn.2.2.1, hn1.2.2.2.1, boundaryCounterexampleRatio_succ_mul_le_IDX δ₀ n,
     hn1.2.2.2.2.2⟩
 
-/-- The shifted ratio is eventually small in the quadratic sense: `1000 δ_{n+1}² < c`. -/
 theorem eventually_thousand_mul_boundaryCounterexampleRatio_succ_sq_lt_IDX {δ₀ : ℝ}
     (hδ₀ : 0 < δ₀) {c : ℝ} (hc : 0 < c) :
     ∀ᶠ n : ℕ in atTop, 1000 * boundaryCounterexampleRatio δ₀ (n + 1) ^ 2 < c :=
   (tendsto_add_atTop_nat 1).eventually
     (eventually_thousand_mul_boundaryCounterexampleRatio_sq_lt hδ₀ hc)
 
-/-- **BSA05 along the boundary counterexample sequence, strict bounds (index-shifted).** The
-sequence is at `δ_{n+1}` (BBR03's form; the accepted statement at `δ_n` is vacuous at `n = 0`).
-One smooth scale `ρ_n`
-per member: smooth, positive, `Λ`-Lipschitz, `r_p(w)/2 < ρ_n(p) < 2 r_p(w')` on one tail, and for
-every `ε > 0`, `ρ_n < ε` on all collar regions `0 ≤ z ≤ 96` of all components on a further tail. -/
 theorem H_bsa05_eventually_strict_BDRY4_IDX :
     ∃ δStar > 0, ∀ {δ₀ : ℝ}, 0 < δ₀ → δ₀ ≤ δStar → ∀ (K : ℕ), 2 ≤ K →
       ∀ (W : ℕ → CompactCarrier.{u}) [∀ n, ConnectedSpace (W n).Carrier]
@@ -138,9 +109,6 @@ theorem H_bsa05_eventually_strict_BDRY4_IDX :
     exact (B n).lt_of_le_two_mul_firstVolumeScale ((hδle n).trans (min_le_right _ _)) hw' hε
       hsmall (fun p => ((hρ n hn).2.2.1 p).2.le) i hp
 
-/-- **BSA06 along the counterexample ratios, strict LC02 bounds (index-shifted).** Sequence at
-`δ_{n+1}`; the BSA04 parameter stays `α = n`. `bsa06_row_eventually` with
-`r_p(w)/2 < ρ_n(p) < 2 r_p(w')`. -/
 theorem bsa06_row_eventually_strict_BDRY4_IDX :
     ∃ δStar > 0, ∀ {δ₀ : ℝ}, 0 < δ₀ → δ₀ ≤ δStar → ∀ (K : ℕ), 2 ≤ K → ∀ (A : ℝ → ℝ),
       (∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) →

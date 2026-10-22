@@ -1,35 +1,17 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySphereRecCertCircle
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySphereRecCapInterval
 
-/-!
-# FC42 sphere recursion, packet S4 (group G3): transport images, index sets, the new vertices
-
-Lane ASM-SPH2b (review 40 §2.4 "third layer"; plan in `build-logs/resume/state-ASM-SPH2.md`).
-For a certificate `D`, a sphere seam `c`, cut-and-capped data `X` of `c`, a component
-decomposition `DQ` of the capped carrier and a component `i`:
-
-* transport images (`X.transport : W \ Σ ≅ Q \ caps`): intersections, disjointness, interiors,
-  and the interior-disjointness of `T '' (A \ Σ) ∪ K` for cap parts `K` (`disjoint_interior_lift`);
-* `compLift A = val ⁻¹' (T '' A)`, the trace in the component carrier;
-* the index sets of the inherited certificate: vertices, handles, edge-circle pieces, torus seams,
-  the other sphere seams, faces (those not of kind `sphereSeam c _`), arcs and loops, each
-  renumbered by `Finite.equivFin`; the translated face kinds `kindMap`;
-* the new vertex family `ccVertex`: the lifted vertices, a capped `S² × I` side replaced by the
-  ball of S3a (`exists_capUnion_ball_of_sphereInterval`); its image and model-boundary image as
-  traces of transport images (`image_ccVertex`, `boundaryImage_ccVertex`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 local instance ballCharts_ASMSPH2b : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 2
@@ -42,8 +24,6 @@ local instance diskCharts_ASMSPH2b : ChartedSpace (EuclideanHalfSpace 2) (Closed
 
 local instance diskSmooth_ASMSPH2b : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellIsManifold 1
-
-/-! ## Transport images -/
 
 theorem SphereSeam.sdiff_zeroSphere_subset {W : CompactCarrier.{u}} (S : SphereSeam W)
     (A : Set W.Carrier) : A \ S.zeroSphere ⊆ S.zeroSphereᶜ :=
@@ -102,9 +82,6 @@ theorem interior_transport_image {A : Set W.Carrier} (hA : A ⊆ S.zeroSphereᶜ
   (OpenPartialHomeomorph.image_interior_of_subset_source X.transport.toOpenPartialHomeomorph
     hA).symm
 
-/-- **Interiors of transported sets with cap parts.** If `A`, `B` have disjoint interiors and
-`K`, `K'` are disjoint parts of the caps, then `T '' (A \ Σ) ∪ K` and `T '' (B \ Σ) ∪ K'` have
-disjoint interiors. -/
 theorem disjoint_interior_lift {A B : Set W.Carrier} {K K' : Set X.Q.Carrier}
     (hK : K ⊆ X.capSet) (hK' : K' ⊆ X.capSet) (hKK : Disjoint K K')
     (h : Disjoint (interior A) (interior B)) :
@@ -142,26 +119,21 @@ theorem disjoint_interior_lift {A B : Set W.Carrier} {K K' : Set X.Q.Carrier}
 
 end SphereCutCapped
 
-/-! ## Connected sets and the pieces of a component decomposition -/
-
 section Pieces
 
 variable {Q : CompactCarrier.{u}} {DQ : Q.Components} {i : Fin DQ.count}
 
-/-- A preconnected set meeting the piece `i` lies in it. -/
 theorem subset_piece_of_mem {A : Set Q.Carrier} (hA : IsPreconnected A) {x : Q.Carrier}
     (hx : x ∈ A) (hxi : x ∈ DQ.piece i) : A ⊆ DQ.piece i := by
   have h := subset_piece_pointComp (DQ := DQ) hA hx
   rwa [pointComp_eq_of_mem hxi] at h
 
-/-- Two pieces sharing a point are the same. -/
 theorem piece_eq_of_mem {x : Q.Carrier} {j : Fin DQ.count} (hi : x ∈ DQ.piece i)
     (hj : x ∈ DQ.piece j) : i = j :=
   (pointComp_eq_of_mem hi).symm.trans (pointComp_eq_of_mem hj)
 
 end Pieces
 
-/-- The closed disk times the unit interval is connected. -/
 theorem connectedSpace_closedCell_two_prod_Icc :
     ConnectedSpace (ClosedCell 2 × Icc (0 : ℝ) 1) := by
   have hset : {x : EuclideanSpace ℝ (Fin 2) | ‖x‖ ≤ 1} = Metric.closedBall 0 1 := by
@@ -203,7 +175,6 @@ namespace SphereCutCapped
 variable {W : CompactCarrier.{u}} {S : SphereSeam W} {n : ℕ} {E : BoundaryTori W n}
   (X : SphereCutCapped W S E) (DQ : X.Q.Components)
 
-/-- A cap lies in the component of its cut sphere. -/
 theorem range_cap_subset_spherePiece (j : Fin 2) :
     range (X.capping.cap (Fin.cast X.h2.symm j)) ⊆
       DQ.piece (X.spherePiece DQ (Fin.cast X.h2.symm j)) := by
@@ -213,16 +184,12 @@ theorem range_cap_subset_spherePiece (j : Fin 2) :
   exact subset_piece_of_mem (isConnected_range (X.capping.cap _).continuous).isPreconnected
     (X.core_cutSphere_mem_range_cap j z₀) (X.sphere_mem_spherePiece DQ _ z₀)
 
-/-- A transported image of a preconnected set off the seam sphere is preconnected. -/
 theorem isPreconnected_transport_image {A : Set W.Carrier} (hA : IsPreconnected A)
     (hAS : A ⊆ S.zeroSphereᶜ) : IsPreconnected (X.transport '' A) :=
   hA.image _ (X.transport.contMDiffOn.continuousOn.mono hAS)
 
 end SphereCutCapped
 
-/-! ## The index sets of the inherited certificate -/
-
-/-- The renumbering of the elements of a finite type satisfying a predicate. -/
 def ccEquiv {α : Type*} [Finite α] (P : α → Prop) : Fin (Nat.card {a // P a}) ≃ {a // P a} :=
   (Finite.equivFin _).symm
 
@@ -244,41 +211,31 @@ variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} (D : Decompos
   (c : Fin D.sphereSeamCount) (X : SphereCutCapped W (D.sphereSeam c) E) (DQ : X.Q.Components)
   (i : Fin DQ.count)
 
-/-- A vertex of the component `i`: its lift lies in the piece `i`. -/
 def ccV (k : Fin D.vertexCount) : Prop :=
   range (D.liftVertex c X k).map ⊆ DQ.piece i
 
-/-- A handle of the component `i`. -/
 def ccH (h : Fin D.handleCount) : Prop :=
   range (D.liftHandle c X h).map ⊆ DQ.piece i
 
-/-- An edge-circle piece of the component `i`. -/
 def ccE (e : Fin D.edgeCircleCount) : Prop :=
   range (D.liftEdgeCircle c X e).piece.map ⊆ DQ.piece i
 
-/-- A torus seam of the component `i`. -/
 def ccT (d : Fin D.torusSeamCount) : Prop :=
   X.transport '' (D.torusSeam d).collar.target ⊆ DQ.piece i
 
-/-- Another sphere seam of the component `i`. -/
 def ccS (c' : Fin D.sphereSeamCount) : Prop :=
   c' ≠ c ∧ X.transport '' (D.sphereSeam c').collar.target ⊆ DQ.piece i
 
-/-- A face of the component `i`: not a side of the cut seam, owner in the component. -/
 def ccF (f : Fin D.faceCount) : Prop :=
   (∀ b, D.faceKind f ≠ .sphereSeam c b) ∧ D.ccV c X DQ i (D.faceOwner f)
 
-/-- An arc of the component `i` (owner face in the component). -/
 def ccA (j : Fin D.arcFaceCount) : Prop :=
   D.ccF c X DQ i (D.arcOwner j)
 
-/-- A loop of the component `i` (owner face in the component). -/
 def ccL (j : Fin D.loopFaceCount) : Prop :=
   D.ccF c X DQ i (D.loopOwner j)
 
 end DecompositionCertificate
-
-/-! ## The seam sphere and the side vertices -/
 
 theorem Vertex.boundaryImage_subset_image' {W : CompactCarrier.{u}} (v : Vertex W) :
     v.boundaryImage ⊆ v.image := by
@@ -295,7 +252,6 @@ theorem PieceEmbedding.image_toComponent {Q : CompactCarrier.{u}} {DQ : Q.Compon
     (P.toComponent h).map '' A = Subtype.val ⁻¹' (P.map '' A) :=
   image_componentRestrict h A
 
-/-- A vertex is a ball if a re-embedding of it is. -/
 theorem Vertex.isBall_of_isBall_ofMap {W W' : CompactCarrier.{u}} {v : Vertex W}
     {g : v.piece.Piece → W'.Carrier} {hs : ContMDiff (𝓡∂ 3) W'.model ∞ g}
     {hb : ∀ q, Bijective (mfderiv (𝓡∂ 3) W'.model g q)} {hi : Injective g}
@@ -318,7 +274,6 @@ variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} (D : Decompos
   (c : Fin D.sphereSeamCount) (X : SphereCutCapped W (D.sphereSeam c) E) (DQ : X.Q.Components)
   (i : Fin DQ.count)
 
-/-- The seam sphere lies in the image of each side vertex. -/
 theorem zeroSphere_subset_image (b : Bool) :
     (D.sphereSeam c).zeroSphere ⊆ (D.vertex (D.sphereSide c b)).image := by
   rintro _ ⟨z, rfl⟩
@@ -326,7 +281,6 @@ theorem zeroSphere_subset_image (b : Bool) :
   · exact D.sphereSide_pos c z 0 le_rfl zero_lt_one
   · exact D.sphereSide_neg c z 0 le_rfl (by norm_num)
 
-/-- A face that is not a side of the cut seam avoids the seam sphere. -/
 theorem face_disjoint_zeroSphere {f : Fin D.faceCount} (hf : ∀ b, D.faceKind f ≠ .sphereSeam c b) :
     Disjoint (D.face f) (D.sphereSeam c).zeroSphere := by
   obtain ⟨f₀, -, hf₀⟩ := D.sphereSeam_face c true
@@ -348,7 +302,6 @@ theorem face_subset_compl_zeroSphere {f : Fin D.faceCount}
     (hf : ∀ b, D.faceKind f ≠ .sphereSeam c b) : D.face f ⊆ (D.sphereSeam c).zeroSphereᶜ :=
   fun _ hx hxS => Set.disjoint_left.mp (D.face_disjoint_zeroSphere c hf) hx hxS
 
-/-- The transport of a vertex image off the seam sphere lies in the lift. -/
 theorem transport_image_subset_range_liftVertex (k : Fin D.vertexCount) :
     X.transport '' ((D.vertex k).image \ (D.sphereSeam c).zeroSphere) ⊆
       range (D.liftVertex c X k).map := by
@@ -357,7 +310,6 @@ theorem transport_image_subset_range_liftVertex (k : Fin D.vertexCount) :
   obtain ⟨q, rfl⟩ := hy
   exact ⟨q, D.liftVertex_map_of_notMem c X k hyS⟩
 
-/-- The lift of a vertex: the transport off the seam sphere, the caps on it. -/
 theorem range_liftVertex_subset (k : Fin D.vertexCount) :
     range (D.liftVertex c X k).map ⊆
       X.transport '' ((D.vertex k).image \ (D.sphereSeam c).zeroSphere) ∪
@@ -374,7 +326,6 @@ theorem range_liftVertex_subset (k : Fin D.vertexCount) :
     rw [Vertex.image_eq_range_piece]
     exact ⟨q, rfl⟩
 
-/-- A vertex that is not a side of the cut seam is lifted by the transport. -/
 theorem range_liftVertex_of_notSide {k : Fin D.vertexCount} (hk : ∀ b, k ≠ D.sphereSide c b) :
     range (D.liftVertex c X k).map =
       X.transport '' ((D.vertex k).image \ (D.sphereSeam c).zeroSphere) := by
@@ -384,7 +335,6 @@ theorem range_liftVertex_of_notSide {k : Fin D.vertexCount} (hk : ∀ b, k ≠ D
   rw [hsd]
   exact D.range_liftVertex_of_ne c X (hk true) (hk false)
 
-/-- The model-boundary image of a lifted vertex off the seam sphere. -/
 theorem image_boundary_liftVertex_of_notMem (k : Fin D.vertexCount)
     {A : Set (D.vertex k).piece.Piece}
     (hA : ∀ q ∈ A, (D.vertex k).piece.map q ∉ (D.sphereSeam c).zeroSphere) :
@@ -396,7 +346,6 @@ theorem image_boundary_liftVertex_of_notMem (k : Fin D.vertexCount)
   · rintro ⟨_, ⟨q, hq, rfl⟩, rfl⟩
     exact ⟨q, hq, D.liftVertex_map_of_notMem c X k (hA q hq)⟩
 
-/-- A side vertex of the component `i` has its cap in the component `i`. -/
 theorem spherePiece_eq_of_ccV (b : Bool) (hk : D.ccV c X DQ i (D.sphereSide c b)) :
     X.spherePiece DQ (Fin.cast X.h2.symm (sideCopy b)) = i := by
   let z₀ : ClosureSphere.{u} :=
@@ -409,7 +358,6 @@ theorem spherePiece_eq_of_ccV (b : Bool) (hk : D.ccV c X DQ i (D.sphereSide c b)
     exact hk ⟨q, rfl⟩
   exact (piece_eq_of_mem h1 (X.sphere_mem_spherePiece DQ _ z₀)).symm
 
-/-- The lifted vertex (same piece manifold and model, the lifted map). -/
 def liftVertexV (k : Fin D.vertexCount) : Vertex X.Q :=
   (D.vertex k).ofMap (D.liftVertex c X k).map (D.liftVertex c X k).smooth
     (D.liftVertex c X k).mfderiv_bijective (D.liftVertex c X k).injective
@@ -423,17 +371,14 @@ theorem boundaryImage_liftVertexV (k : Fin D.vertexCount) :
       (D.liftVertex c X k).map '' (𝓡∂ 3).boundary (D.vertex k).piece.Piece :=
   Vertex.boundaryImage_ofMap _ _ _ _ _
 
-/-- The `S² × I` hypothesis of a side. -/
 abbrev SideSphereInterval (b : Bool) : Prop :=
   ∃ (P : PieceEmbedding W)
     (e : (ClosureSphere.{u} × Icc (0 : ℝ) 1) ≃ₘ⟮(𝓡 2).prod (𝓡∂ 1), 𝓡∂ 3⟯ P.Piece),
     D.vertex (D.sphereSide c b) = .slim P (.sphereInterval e)
 
-/-- The ball of S3a: a capped `S² × I` side together with its cap. -/
 def ccBallPiece (b : Bool) (hb : D.SideSphereInterval c b) : PieceEmbedding X.Q :=
   (D.exists_capUnion_ball_of_sphereInterval c X b hb.choose_spec.choose_spec).choose
 
-/-- The ball model of `ccBallPiece`. -/
 def ccBallModel (b : Bool) (hb : D.SideSphereInterval c b) :
     (D.ccBallPiece c X b hb).Piece ≃ₘ⟮𝓡∂ 3, 𝓡∂ 3⟯ ClosedCell 3 :=
   (D.exists_capUnion_ball_of_sphereInterval c X b hb.choose_spec.choose_spec).choose_spec.choose
@@ -451,7 +396,6 @@ theorem boundary_ccBallPiece (b : Bool) (hb : D.SideSphereInterval c b) :
   (D.exists_capUnion_ball_of_sphereInterval c X b
     hb.choose_spec.choose_spec).choose_spec.choose_spec.2
 
-/-- The ball of a side of the component `i` lies in the piece `i`. -/
 theorem range_ccBallPiece_subset (b : Bool) (hb : D.SideSphereInterval c b)
     (hk : D.ccV c X DQ i (D.sphereSide c b)) :
     range (D.ccBallPiece c X b hb).map ⊆ DQ.piece i := by
@@ -460,7 +404,6 @@ theorem range_ccBallPiece_subset (b : Bool) (hb : D.SideSphereInterval c b)
   have h := X.range_cap_subset_spherePiece DQ (sideCopy b)
   rwa [D.spherePiece_eq_of_ccV c X DQ i b hk] at h
 
-/-- The range of the ball: the transported side off the seam sphere and the cap. -/
 theorem range_ccBallPiece_eq (b : Bool) (hb : D.SideSphereInterval c b) :
     range (D.ccBallPiece c X b hb).map =
       X.transport '' ((D.vertex (D.sphereSide c b)).image \ (D.sphereSeam c).zeroSphere) ∪
@@ -474,15 +417,13 @@ theorem range_ccBallPiece_eq (b : Bool) (hb : D.SideSphereInterval c b) :
 
 end DecompositionCertificate
 
-/-! ## The new vertex family -/
-
 namespace DecompositionCertificate
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} (D : DecompositionCertificate W E)
   (c : Fin D.sphereSeamCount) (X : SphereCutCapped W (D.sphereSeam c) E) (DQ : X.Q.Components)
   (i : Fin DQ.count)
 
-theorem _root_.GC.GraphManifold.Assembly.sideCopy_injective : Injective sideCopy := by
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.sideCopy_injective : Injective sideCopy := by
   intro b b' h
   cases b <;> cases b' <;> first | rfl | exact absurd h (by decide)
 
@@ -504,7 +445,6 @@ theorem ccV_side {k : Fin D.vertexCount} (hs : k = D.sphereSide c (D.vertexSide 
   rw [← hs]
   exact hk
 
-/-- The cap part of a vertex: the cap of its copy for a side of the cut seam, empty otherwise. -/
 def ccCapPart (k : Fin D.vertexCount) : Set X.Q.Carrier :=
   if k = D.sphereSide c (D.vertexSide c k) then
     range (X.capping.cap (Fin.cast X.h2.symm (sideCopy (D.vertexSide c k))))
@@ -530,10 +470,8 @@ theorem disjoint_ccCapPart {k k' : Fin D.vertexCount} (hkk : k ≠ k') :
 variable (hcap : ∀ b, X.spherePiece DQ (Fin.cast X.h2.symm (sideCopy b)) = i →
   D.SideSphereInterval c b)
 
-/-- **The vertex `k` of the component `i`**: a capped `S² × I` side becomes the ball of S3a,
-every other vertex is lifted. -/
 def ccVertexOf (k : Fin D.vertexCount) (hk : D.ccV c X DQ i k) :
-    Vertex (GC.Topology.componentCarrier X.Q DQ i) :=
+    Vertex (DifferentialGeometry.Topology.componentCarrier X.Q DQ i) :=
   if hs : k = D.sphereSide c (D.vertexSide c k) then
     have hk' := D.ccV_side c X DQ i hs hk
     have hb := hcap _ (D.spherePiece_eq_of_ccV c X DQ i _ hk')
@@ -541,9 +479,8 @@ def ccVertexOf (k : Fin D.vertexCount) (hk : D.ccV c X DQ i k) :
       (.ball (D.ccBallModel c X _ hb))
   else (D.liftVertexV c X k).toComponent (by rw [image_liftVertexV]; exact hk)
 
-/-- **The vertex family of the inherited certificate.** -/
 def ccVertex (k' : Fin (Nat.card {k // D.ccV c X DQ i k})) :
-    Vertex (GC.Topology.componentCarrier X.Q DQ i) :=
+    Vertex (DifferentialGeometry.Topology.componentCarrier X.Q DQ i) :=
   D.ccVertexOf c X DQ i hcap (ccEquiv _ k').1 (ccEquiv _ k').2
 
 theorem image_ccVertexOf (k : Fin D.vertexCount) (hk : D.ccV c X DQ i k) :
@@ -582,7 +519,7 @@ theorem boundaryImage_ccVertexOf (k : Fin D.vertexCount) (hk : D.ccV c X DQ i k)
     rfl
 
 theorem ccVertexOf_ne_closedZero (hnz : ∀ k C, D.vertex k ≠ .closedZero C) (k : Fin D.vertexCount)
-    (hk : D.ccV c X DQ i k) (C : ClosedZeroPiece (GC.Topology.componentCarrier X.Q DQ i)) :
+    (hk : D.ccV c X DQ i k) (C : ClosedZeroPiece (DifferentialGeometry.Topology.componentCarrier X.Q DQ i)) :
     D.ccVertexOf c X DQ i hcap k hk ≠ .closedZero C := by
   unfold ccVertexOf
   split_ifs with hs
@@ -590,7 +527,6 @@ theorem ccVertexOf_ne_closedZero (hnz : ∀ k C, D.vertex k ≠ .closedZero C) (
     cases h
   · exact Vertex.toComponent_ne_closedZero (Vertex.ofMap_ne_closedZero (hnz k) _ _ _ _) _ C
 
-/-- A non-ball vertex of the component is a lifted vertex, and a ball only if the old one is. -/
 theorem isBall_of_isBall_ccVertexOf (k : Fin D.vertexCount) (hk : D.ccV c X DQ i k)
     (h : (D.ccVertexOf c X DQ i hcap k hk).IsBall) :
     (D.vertex k).IsBall ∨ ∃ b, k = D.sphereSide c b := by
@@ -607,14 +543,11 @@ theorem isBall_ccVertexOf_of_side (k : Fin D.vertexCount) (hk : D.ccV c X DQ i k
 
 end DecompositionCertificate
 
-/-! ## Membership in the component -/
-
 namespace SphereCutCapped
 
 variable {W : CompactCarrier.{u}} {S : SphereSeam W} {n : ℕ} {E : BoundaryTori W n}
   (X : SphereCutCapped W S E)
 
-/-- The transport carries the external collar targets onto the retained collar targets. -/
 theorem transport_image_externalTarget (a : Fin n) :
     X.transport '' (E.collar a).target = (X.capping.retained.collar (Fin.cast X.hn.symm a)).target := by
   rw [← (E.collar a).toPartialEquiv.image_source_eq_target,
@@ -622,14 +555,12 @@ theorem transport_image_externalTarget (a : Fin n) :
     E.source_eq, X.capping.retained.source_eq]
   exact image_congr fun p hp => X.transport_externalCollar a hp
 
-/-- The transport carries the external tori onto the retained tori. -/
 theorem transport_image_range_torusMap (a : Fin n) :
     X.transport '' range (E.torusMap a) = range (X.capping.retained.torusMap (Fin.cast X.hn.symm a)) := by
   rw [← range_comp]
   exact congrArg range (funext fun t => X.transport_externalCollar a (zero_mem_halfCollarSource t))
 
 include X in
-/-- The external collar targets avoid the seam sphere. -/
 theorem externalTarget_subset_compl (a : Fin n) : (E.collar a).target ⊆ S.zeroSphereᶜ := by
   intro x hx
   rw [← (E.collar a).toPartialEquiv.image_source_eq_target, E.source_eq] at hx
@@ -687,26 +618,20 @@ theorem ccS_of_mem {c' : Fin D.sphereSeamCount} (hc : c' ≠ c) {x : W.Carrier}
 theorem ccS_ne {c' : Fin D.sphereSeamCount} (h : D.ccS c X DQ i c') : c' ≠ c :=
   h.1
 
-/-- The transport of a vertex image off the seam sphere lies in the piece of the vertex. -/
 theorem transport_image_vertex_subset {k : Fin D.vertexCount} (hk : D.ccV c X DQ i k) :
     X.transport '' ((D.vertex k).image \ (D.sphereSeam c).zeroSphere) ⊆ DQ.piece i :=
   (D.transport_image_subset_range_liftVertex c X k).trans hk
 
-/-- A face of the component lies (transported) in the piece. -/
 theorem transport_face_subset {f : Fin D.faceCount} (hf : D.ccF c X DQ i f) :
     X.transport '' D.face f ⊆ DQ.piece i := by
   refine (image_mono ?_).trans (transport_image_vertex_subset hf.2)
   exact subset_sdiff.mpr ⟨(D.face_subset_boundaryImage f).trans (Vertex.boundaryImage_subset_image' _),
     D.face_disjoint_zeroSphere c hf.1⟩
 
-/-- A face lying in a vertex of the component, not a side of the cut seam, is a face of the
-component. -/
 theorem ccF_of_ccV {f : Fin D.faceCount} (hf : ∀ b, D.faceKind f ≠ .sphereSeam c b)
     {x : W.Carrier} (hx : x ∈ D.face f) (h : X.transport x ∈ DQ.piece i) : D.ccF c X DQ i f :=
   ⟨hf, ccV_of_transport_mem ((Vertex.boundaryImage_subset_image' _) (D.face_subset_boundaryImage f hx))
     (fun hxS => Set.disjoint_left.mp (D.face_disjoint_zeroSphere c hf) hx hxS) h⟩
-
-/-! ### Face kinds of a face of the component -/
 
 theorem portPiece_eq_of_face {f : Fin D.faceCount} (hf : D.ccF c X DQ i f) {a : Fin n}
     (hk : D.faceKind f = .external a) :
@@ -741,12 +666,7 @@ theorem ccS_of_face {f : Fin D.faceCount} (hf : D.ccF c X DQ i f) {c' : Fin D.sp
 
 variable (D c X DQ i)
 
-/-! ## The translated face kinds -/
-
 open Classical in
-/-- **The face kinds translated into the component `i`** (ports, torus seams and the other sphere
-seams of the component renumbered; anything outside the component becomes `partitioned`, which never
-happens for a face of the component). -/
 def ccKind : FaceKind n D.torusSeamCount D.sphereSeamCount →
     FaceKind (Fintype.card (PortRestriction.ComponentPorts X.capping.retained DQ i))
       (Nat.card {d // D.ccT c X DQ i d}) (Nat.card {c' // D.ccS c X DQ i c'})
@@ -832,7 +752,6 @@ theorem eq_of_ccKind_eq_sphereSeam {κ : FaceKind n D.torusSeamCount D.sphereSea
     rw [← h, ← hb, Equiv.apply_symm_apply]
   | partitioned => cases h
 
-/-- On a face of the component, `partitioned` is not created. -/
 theorem eq_partitioned_of_ccKind {f : Fin D.faceCount} (hf : D.ccF c X DQ i f)
     (h : D.ccKind c X DQ i (D.faceKind f) = .partitioned) : D.faceKind f = .partitioned := by
   cases hk : D.faceKind f with
@@ -849,13 +768,10 @@ theorem eq_partitioned_of_ccKind {f : Fin D.faceCount} (hf : D.ccF c X DQ i f)
 
 end DecompositionCertificate
 
-/-! ## Traces and the faces of the component -/
-
 theorem ccEquiv_symm_eq_iff {α : Type*} [Finite α] {P : α → Prop} {a : α} {h : P a}
     {k : Fin (Nat.card {a // P a})} : (ccEquiv P).symm ⟨a, h⟩ = k ↔ a = (ccEquiv P k).1 := by
   rw [Equiv.symm_apply_eq, Subtype.ext_iff]
 
-/-- Unions over the renumbered subtype are unions over the predicate. -/
 theorem iUnion_ccEquiv {α β : Type*} [Finite α] (P : α → Prop) (g : α → Set β) :
     (⋃ k : Fin (Nat.card {a // P a}), g (ccEquiv P k).1) = ⋃ (a : α) (_ : P a), g a := by
   ext x
@@ -873,11 +789,9 @@ namespace SphereCutCapped
 variable {W : CompactCarrier.{u}} {S : SphereSeam W} {n : ℕ} {E : BoundaryTori W n}
   (X : SphereCutCapped W S E) (DQ : X.Q.Components) (i : Fin DQ.count)
 
-/-- **The trace homeomorphism**: the trace in the component of a transported set off the seam
-sphere is homeomorphic to the set. -/
 def traceHomeomorph {A : Set W.Carrier} (hA : A ⊆ S.zeroSphereᶜ)
     (hi : X.transport '' A ⊆ DQ.piece i) :
-    (Subtype.val ⁻¹' (X.transport '' A) : Set (GC.Topology.componentCarrier X.Q DQ i).Carrier) ≃ₜ A :=
+    (Subtype.val ⁻¹' (X.transport '' A) : Set (DifferentialGeometry.Topology.componentCarrier X.Q DQ i).Carrier) ≃ₜ A :=
   (preimageValHomeomorph hi).trans
     (X.transport.toOpenPartialHomeomorph.homeomorphOfImageSubsetSource hA rfl).symm
 
@@ -889,17 +803,14 @@ variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} (D : Decompos
   (c : Fin D.sphereSeamCount) (X : SphereCutCapped W (D.sphereSeam c) E) (DQ : X.Q.Components)
   (i : Fin DQ.count)
 
-/-- **The faces of the component**: traces of the transported faces. -/
 def ccFace (f' : Fin (Nat.card {f // D.ccF c X DQ i f})) :
-    Set (GC.Topology.componentCarrier X.Q DQ i).Carrier :=
+    Set (DifferentialGeometry.Topology.componentCarrier X.Q DQ i).Carrier :=
   Subtype.val ⁻¹' (X.transport '' D.face (ccEquiv _ f').1)
 
-/-- The owner of a face of the component. -/
 def ccFaceOwner (f' : Fin (Nat.card {f // D.ccF c X DQ i f})) :
     Fin (Nat.card {k // D.ccV c X DQ i k}) :=
   (ccEquiv _).symm ⟨D.faceOwner (ccEquiv _ f').1, (ccEquiv _ f').2.2⟩
 
-/-- The model of a face of the component (the old model through the trace homeomorphism). -/
 def ccFaceModel (f' : Fin (Nat.card {f // D.ccF c X DQ i f})) :
     (D.ccFace c X DQ i f' ≃ₜ Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) ⊕
       (D.ccFace c X DQ i f' ≃ₜ Circle × Circle) :=
@@ -910,7 +821,6 @@ def ccFaceModel (f' : Fin (Nat.card {f // D.ccF c X DQ i f})) :
       (transport_face_subset (ccEquiv _ f').2)).trans e)
     (D.faceModel (ccEquiv _ f').1)
 
-/-- The kind of a face of the component. -/
 def ccFaceKind (f' : Fin (Nat.card {f // D.ccF c X DQ i f})) :
     FaceKind (Fintype.card (PortRestriction.ComponentPorts X.capping.retained DQ i))
       (Nat.card {d // D.ccT c X DQ i d}) (Nat.card {c' // D.ccS c X DQ i c'}) :=
@@ -923,7 +833,6 @@ theorem ccFaceOwner_eq_iff {f' : Fin (Nat.card {f // D.ccF c X DQ i f})}
     D.ccFaceOwner c X DQ i f' = k' ↔ D.faceOwner (ccEquiv _ f').1 = (ccEquiv _ k').1 :=
   ccEquiv_symm_eq_iff
 
-/-- A sphere face of the component comes from a sphere face. -/
 theorem faceModel_inl_of_ccFaceModel {f' : Fin (Nat.card {f // D.ccF c X DQ i f})}
     {e' : D.ccFace c X DQ i f' ≃ₜ Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1}
     (h : D.ccFaceModel c X DQ i f' = .inl e') :
@@ -935,8 +844,6 @@ theorem faceModel_inl_of_ccFaceModel {f' : Fin (Nat.card {f // D.ccF c X DQ i f}
   · rw [hm] at h
     cases h
 
-/-- The model boundary of a vertex off the seam sphere is the union of its faces that are not
-sides of the cut seam. -/
 theorem boundaryImage_sdiff_zeroSphere (k : Fin D.vertexCount) :
     (D.vertex k).boundaryImage \ (D.sphereSeam c).zeroSphere =
       ⋃ (f : Fin D.faceCount) (_ : D.faceOwner f = k ∧ ∀ b, D.faceKind f ≠ .sphereSeam c b),
@@ -957,23 +864,16 @@ theorem boundaryImage_sdiff_zeroSphere (k : Fin D.vertexCount) :
 
 end DecompositionCertificate
 
-/-! ## Consumer (G3) -/
-
 namespace DecompositionCertificate
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} (D : DecompositionCertificate W E)
   (c : Fin D.sphereSeamCount) (X : SphereCutCapped W (D.sphereSeam c) E) (DQ : X.Q.Components)
   (i : Fin DQ.count)
 
-/-- **Consumer (G3).** On a capped component all of whose caps belong to `S² × I` sides, the
-vertices of the component (an injective renumbering of old vertices) form a family of vertices of
-the component carrier without closed zero vertex; each image is the trace of the transported old
-image off the seam sphere together with the cap of a side, each model-boundary image the trace of
-the transported old one off the seam sphere, and the sides of the cut seam become balls. -/
 theorem exists_ccVertexFamily (hnz : ∀ k C, D.vertex k ≠ .closedZero C)
     (hcap : ∀ b, X.spherePiece DQ (Fin.cast X.h2.symm (sideCopy b)) = i →
       D.SideSphereInterval c b) :
-    ∃ (m : ℕ) (V : Fin m → Vertex (GC.Topology.componentCarrier X.Q DQ i))
+    ∃ (m : ℕ) (V : Fin m → Vertex (DifferentialGeometry.Topology.componentCarrier X.Q DQ i))
       (ι : Fin m → Fin D.vertexCount), Injective ι ∧
       (∀ k', (V k').image = Subtype.val ⁻¹' (X.transport '' ((D.vertex (ι k')).image \
         (D.sphereSeam c).zeroSphere) ∪ D.ccCapPart c X (ι k'))) ∧
@@ -991,4 +891,4 @@ theorem exists_ccVertexFamily (hnz : ∀ k C, D.vertex k ≠ .closedZero C)
 
 end DecompositionCertificate
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

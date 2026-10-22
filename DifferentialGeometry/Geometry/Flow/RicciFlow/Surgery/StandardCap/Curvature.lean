@@ -8,7 +8,7 @@ noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Riemannian
 open scoped Manifold InnerProductSpace Topology
-namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.StandardCap
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 
 theorem metric_eventually_radial {x : E3} (hx : x ≠ 0) :
@@ -140,4 +140,4 @@ theorem sectionalCurvature_nonneg (x u v : E3) : 0 ≤ sectionalCurvature metric
   exact (div_nonneg (metricRm04_nonneg x u v) hd).trans_eq
     (sectionalCurvature_eq_metricRm04StandardAt_div metric x u v).symm
 
-end DifferentialGeometry.PDE.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.StandardCap

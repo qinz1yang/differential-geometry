@@ -12,7 +12,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature
@@ -576,4 +576,4 @@ theorem metricCurvatureBlock_eq_two_inner_metricCurvatureOperator [T2Space M]
   exact curvatureBlock_eq_two_inner_curvatureOperator g
     (metricAlgebraicCurvatureTensorAt (I := I) (M := M) g x) U
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

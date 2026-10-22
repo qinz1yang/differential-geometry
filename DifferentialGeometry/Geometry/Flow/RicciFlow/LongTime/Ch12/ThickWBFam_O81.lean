@@ -5,31 +5,18 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.NewLimCore_O68
 
 set_option autoImplicit false
 
-/-! # CH12-O81 G4: P-fam producer of `hthickW'F` ([FROZEN] CH12-O81 P-fam, FINDING O81-F1).
-
-`thickWB_fam_O81 F : ∃ K₀ ≥ 1, ∀ wstar > 0, ∀ H S Φ C hcan, IsWThickSequence_S13 S (K₀ * wstar) → <body>`.
-(A) sequence side: `hconvS_O32` (δ = 1/10000, radius 2·10⁴, orders ≤ 2) gives the single-time map
-`sliceApprox_O32 S H Φ I`, whose base point is `S.point I` (`basepoint_map`); `thickTransport_O68`
-identifies the thickness data, `thick_core_single_O81` gives `ρ ∈ [1, √8]` and
-`vol B(x_I, ρ) ≤ 2 vol_H B(base, 4)`, so `K₀ wstar ≤ 2 vol_H B(base, 4)`.
-(B) body: `thick_core_single_O81` at `q`, `y ∈ B(base, 2)`: `r ∈ [1, √8]`,
-`vol B(q y, r) ≥ (2/3) vol_H B(y, 1/2)`; `B(base, 4) ⊆ B(y, 6)` and `bishopGromov_model_O81`
-(`vol B(y,6) V(1/2) ≤ V(6) vol B(y,1/2)`); `K₀ := max 1 (81 V(6) / V(1/2))` closes
-`wstar r³ ≤ 27 wstar ≤ (2/3) vol_H B(y, 1/2)`. -/
-
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology Set
-open Manifold GC.LongTime DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry.RicciFlow.Surgery.Topology Set
+open Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff ENNReal
 universe u
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-/-- **G4 ([FROZEN] CH12-O81 P-fam).** -/
 theorem thickWB_fam_O81 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) :
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) :
     ∃ K₀ : ℝ, 1 ≤ K₀ ∧ ∀ wstar : ℝ, 0 < wstar → ∀ (H : FiniteVolumeHyperbolicModel.{u}) (S : LatePointSequence_S13 F)
       (Φ : PointedRiemannianConvergenceMaps S.pointedSeq (modelPointed_S13 H) id)
       (C : MetricConvergenceData Φ),
@@ -61,7 +48,6 @@ theorem thickWB_fam_O81 {P : OrientedThreeStage.{u}} {g : P.Metric}
   have hacc1 : δ ≤ 1 / 10000 := by norm_num [hδdef]
   have hδinv : δ⁻¹ = 10000 := by rw [hδdef, inv_inv]
   clear_value δ V K₀
-  -- (A) sequence side: `K₀ wstar ≤ 2 vol_H B(base, 4)`
   have hA : ENNReal.ofReal (K₀ * wstar) ≤
       ENNReal.ofReal 2 * ballVolume H.metric H.basepoint 4 := by
     obtain ⟨I, hI⟩ := hconvS_O32 F H S Φ C hcan δ (2 * δ⁻¹) 2 hδ (by positivity)
@@ -109,7 +95,6 @@ theorem thickWB_fam_O81 {P : OrientedThreeStage.{u}} {g : P.Metric}
     have hKw : 0 ≤ K₀ * wstar := by positivity
     refine le_trans (ENNReal.ofReal_le_ofReal ?_) (hvol'.trans hup)
     nlinarith
-  -- (B) the body
   refine ⟨δ, δ⁻¹, 1, 2, hδ, one_pos, fun s hs q R'' hR'' hsm hinj hck y hy => ?_⟩
   have hs0 : 0 < s := lt_of_lt_of_le one_pos hs
   have hsub : riemannianBallOf H.metric H.basepoint (2 * δ⁻¹) ⊆
@@ -127,7 +112,6 @@ theorem thickWB_fam_O81 {P : OrientedThreeStage.{u}} {g : P.Metric}
   obtain ⟨r, hr, hcr, hr1, hr8, hlow, -⟩ :=
     thick_core_single_O81 hs0 (hsm.mono hsub) hf subset_rfl hck' hδ hacc1 y hyδ
   refine ⟨r, hr, hcr, le_trans ?_ hlow⟩
-  -- Bishop–Gromov at `y`, `B(base, 4) ⊆ B(y, 6)`
   have hBG : ballVolume H.metric y 6 * ENNReal.ofReal (V (1 / 2)) ≤
       ENNReal.ofReal (V 6) * ballVolume H.metric y (1 / 2) := by
     rw [hVdef]
@@ -148,7 +132,6 @@ theorem thickWB_fam_O81 {P : OrientedThreeStage.{u}} {g : P.Metric}
   have hvol6 : ballVolume H.metric H.basepoint 4 ≤ ballVolume H.metric y 6 :=
     MeasureTheory.measure_mono hball
   set X := ballVolume H.metric y (1 / 2) with hX
-  -- `ofReal (81 V(6) wstar) ≤ ofReal (2 V(6)) * X`
   have hkey : ENNReal.ofReal (81 * V 6 * wstar) ≤ ENNReal.ofReal (2 * V 6) * X := by
     have h1 : ENNReal.ofReal (K₀ * wstar) * ENNReal.ofReal (V (1 / 2)) ≤
         ENNReal.ofReal 2 * (ENNReal.ofReal (V 6) * X) :=
@@ -188,4 +171,4 @@ theorem thickWB_fam_O81 {P : OrientedThreeStage.{u}} {g : P.Metric}
         congr 2
         ring
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

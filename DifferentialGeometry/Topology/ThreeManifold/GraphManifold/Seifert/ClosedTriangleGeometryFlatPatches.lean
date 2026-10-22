@@ -1,25 +1,5 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatDiscs
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatDiscs
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPantsGeometryDomain
-
-/-!
-# The wall patches of a flat closed triangle fold
-
-Lane B3 (design `docs/geometrization/handoffs/20261004-design-b3-closed-triangle-assembly.md`,
-§1, with review 27's certificate: image domains on the patches, angle domains in the discs). For a
-fold datum `D` on a flat triangle `σ`, with walls `wᵢ = σ.wallSide i`, reflections `rᵢ = σ.refl i`
-and the margin `κ = kap D`, the wall patches are
-* `patchZero`: `z ∈ V₀`, `κ < w₁, w₂` at `z` and at `r₀ z`, `Re f z < -3/2`, and in the discs about
-  `v₂`, `0` the wedges `|arg (e^{-iθ₂} rotTwo z)| < θ₂/2`, `|arg z| < θ₃/2`;
-* `patchOne`: `z ∈ V₁`, `κ < w₀, w₂` at `z` and `r₁ z`, `3/2 < Re f z`, wedges
-  `|arg rotOne z| < θ₁/2`, `|arg (e^{-iθ₃} z)| < θ₃/2`;
-* `patchTwo`: `z ∈ V₂`, `κ < w₀, w₁` at `z` and `r₂ z`, `-3/2 < Re f z < 3/2`, `|f z|² < 25/4`,
-  wedges `|arg (e^{-iθ₁} rotOne z)| < θ₁/2`, `|arg rotTwo z| < θ₂/2`;
-and the main set is the open triangle together with the three patches. All pieces are open
-(`isOpen_mainSet`), lie in `U`, each patch is stable under its reflection
-(`refl_mem_patchZero`, ...), and a patch point outside the triangle reflects into the open
-triangle (`refl_mem_intT_of_patchZero`, ...).
--/
 
 set_option autoImplicit false
 
@@ -27,7 +7,7 @@ noncomputable section
 open Set Complex
 open scoped ComplexConjugate ContDiff
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace ClosedTriangle
 
@@ -399,4 +379,4 @@ end Basic
 
 end ClosedTriangle
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

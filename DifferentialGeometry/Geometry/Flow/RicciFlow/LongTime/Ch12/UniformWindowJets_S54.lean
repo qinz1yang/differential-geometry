@@ -1,13 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.LocalWindowCurvatureHorizon
 
-/-!
-# CH12-S54, group 1: window jets with a constant independent of the radius
-
-`StandardCap.exists_uniform_window_flow_curvature_derivative_bound_of_local_curvature_bounded_horizon`
-centres the Shi local derivative estimate at the tip of the window, so its constant depends on the
-radius `ρ`.  Here the estimate is re-centred at the evaluation point with a fixed radius.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -15,12 +7,12 @@ noncomputable section
 open Set Function Bundle Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 section Ball
 
@@ -32,7 +24,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {d : normalizedDatum g x₀ δ k} {A : ℝ} {hA : 0 < A} {D : ℝ}
   {m : ℕ} {ε : ℝ}
 
-/-- `exists_window_intrinsic_ball_control` at an arbitrary centre `c` (not only the tip). -/
 theorem window_intrinsic_ball_control_at_S54
     (w : StandardCap.CanonicalStaticInsertionWitness d A hA D m ε)
     (heps : ε ≤ 1 / 2) {ρ : ℝ} (hρ : 0 < ρ) (c : standardCapWindow D)
@@ -116,8 +107,6 @@ private theorem initial_curvature_norm_le_of_metric_bound_S54
   rw [curvCovDeriv_normSq_eq]
   exact (Real.sqrt_le_iff).mp hb |>.2
 
-/-- Local (re-centred) window jets: the constant depends only on `(N, T, K)`; neither on the radius
-of the region where the curvature bound is available nor on the window size `D`. -/
 theorem window_flow_curvature_derivative_bound_local_S54 (N : ℕ) (T K : ℝ) :
     ∃ B : ℝ, 1 ≤ B ∧
       ∀ {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -168,4 +157,4 @@ theorem window_flow_curvature_derivative_bound_local_S54 (N : ℕ) (T K : ℝ) :
   exact zero_le
 end Jets
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

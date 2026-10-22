@@ -1,11 +1,6 @@
 import Mathlib.Topology.Compactness.Compact
 import Mathlib.Topology.Constructions
 
-/-! ZSP05 (master207B, B:6597): the remaining carrier after zero and slim removal, as a
-point-set kernel. `M₁ = M \ int Z`, the slim piece `S ⊆ M₁` is a regular closed set that contains
-its relative collar along `∂M₁` (ZSP04's (SF)), and `M₂ = M₁ \ int_{M₁} S` uses the RELATIVE
-interior (subtype topology on `M₁`). Faces are topological frontiers in `M`. -/
-
 set_option autoImplicit false
 open Set
 
@@ -28,7 +23,6 @@ theorem mem_image_interior_preimage_val_iff {M : Type*} [TopologicalSpace M] {A 
     rw [mem_interior]
     refine ⟨Subtype.val ⁻¹' O, fun z hz => hOA ⟨hz, z.2⟩, hO.preimage continuous_subtype_val, hxO⟩
 
-/-- ZSP05 (RC)/(RF) kernel. -/
 theorem relative_interior_removal {M : Type*} [TopologicalSpace M] (Z S : Set M)
     (hSM : S ⊆ (interior Z)ᶜ) (hreg : closure (interior S) = S)
     (hcollar : S ∩ frontier (interior Z)ᶜ ⊆
@@ -54,7 +48,6 @@ theorem relative_interior_removal {M : Type*} [TopologicalSpace M] (Z S : Set M)
     mem_image_interior_preimage_val_iff.mpr
       ⟨hSM (interior_subset hx), interior S, isOpen_interior, hx,
         fun y hy => interior_subset hy.1⟩
-  -- (5) the shared part of the slim piece and `M₂`
   have hfive : S ∩ M₂ = frontier S \ frontier M₁ := by
     ext x
     constructor

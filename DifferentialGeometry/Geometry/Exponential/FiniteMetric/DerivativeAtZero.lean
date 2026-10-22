@@ -1,14 +1,6 @@
 import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Speed
 import DifferentialGeometry.Bundle.TangentSpace
 
-/-!
-# The differential of the exponential map of a finite-regularity metric at the origin (CM1.c)
-
-`exp_x (t • w)` is the base point of the geodesic flow from `w` at time `t`
-(`expMap_smul_eq_proj_geodesicFlow`), whose velocity at `t = 0` is `w`; since `exp_x` is
-differentiable at `0`, its differential sends every `w` to `w`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -24,7 +16,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [T2Space M] {r : ℕ∞}
   (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
 
-/-- The exponential map at `x`, as a map on the model fibre, is `C^r` on its (open) domain. -/
 theorem contMDiffOn_expMap_fiber (hr : 1 ≤ r) (x : M) :
     ContMDiffOn 𝓘(ℝ, E) I r (fun v : E => g.expMap (⟨x, v⟩ : TangentBundle I M))
       {v : E | (⟨x, v⟩ : TangentBundle I M) ∈ g.expDomain} :=
@@ -36,7 +27,6 @@ theorem isOpen_expDomain_fiber (hr : 1 ≤ r) (x : M) :
   (g.isOpen_expDomain hr).preimage
     (DifferentialGeometry.contMDiff_tangentFiber (I := I) (n := 1) x).continuous
 
-/-- **CM1.c** The differential of `exp_x` at the origin is the identity. -/
 theorem hasMFDerivAt_expMap_zero (hr : 1 ≤ r) (x : M) :
     HasMFDerivAt 𝓘(ℝ, E) I (fun v : E => g.expMap (⟨x, v⟩ : TangentBundle I M)) 0
       (ContinuousLinearMap.id ℝ E) := by
@@ -49,7 +39,6 @@ theorem hasMFDerivAt_expMap_zero (hr : 1 ≤ r) (x : M) :
       (by exact_mod_cast (zero_lt_one.trans_le hr).ne')
   have hL := hdiff.hasMFDerivAt
   refine hL.congr_mfderiv (ContinuousLinearMap.ext fun (w : E) => ?_)
-  -- the ray derivative
   have hlin : HasMFDerivAt 𝓘(ℝ, ℝ) 𝓘(ℝ, E) (fun t : ℝ => t • w) 0
       ((1 : ℝ →L[ℝ] ℝ).smulRight w) := by
     have h := ((hasDerivAt_id (0 : ℝ)).smul_const w).hasFDerivAt

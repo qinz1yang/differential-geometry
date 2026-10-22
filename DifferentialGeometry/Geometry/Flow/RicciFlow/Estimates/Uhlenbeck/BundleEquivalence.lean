@@ -8,7 +8,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle Set
 open DifferentialGeometry.Analysis.ODE.Flow
@@ -357,4 +357,4 @@ theorem exists_uhlenbeck_tangent_bundle_isometry
   simpa only [Phi, target, sub_add_cancel] using
     hPhiIsoFamily target ⟨le_of_lt htarget.1, le_of_lt htarget.2⟩ x v w
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

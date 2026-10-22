@@ -1,9 +1,7 @@
 import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.Basic
 import DifferentialGeometry.Geometry.Metric.Pullback.Cross
 
-
 open DifferentialGeometry.Geometry.Curvature
-
 
 set_option autoImplicit false
 
@@ -86,7 +84,6 @@ omit [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)]
       mfderiv I J (Phi : M -> N) x (X x) :=
   mpullback_symm_applyCross (I := I) (J := J) Phi X x
 
-
 noncomputable def pushFwdSectionCross
     [IsManifold I 1 M] [IsManifold J 1 N]
     (Phi : M ≃ₘ⟮I, J⟯ N)
@@ -167,7 +164,6 @@ theorem directionalDeriv_pullbackCross
       (f := (Phi : M -> N)) (x := x) hG_diff hPhi_diff (A x)
   simpa [Function.comp_def] using hcomp
 
-
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [FiniteDimensional ℝ F]
     [NeZero (Module.finrank ℝ F)] in
 private theorem inner_bracket_pullback_pushFwdCross
@@ -215,7 +211,6 @@ private theorem inner_bracket_pullback_pushFwdCross
   rw [Diffeomorph.pullbackMetricCross_inner]
   rw [pushFwdSectionCross_apply_at_image]
 
-
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [FiniteDimensional ℝ F]
     [NeZero (Module.finrank ℝ F)] in
 private theorem koszulScalar_pullback_pushFwdCross
@@ -239,7 +234,6 @@ private theorem koszulScalar_pullback_pushFwdCross
     inner_bracket_pullback_pushFwdCross (I := I) (J := J) g Phi A B C x,
     inner_bracket_pullback_pushFwdCross (I := I) (J := J) g Phi B C A x,
     inner_bracket_pullback_pushFwdCross (I := I) (J := J) g Phi C A B x]
-
 
 omit [NeZero (Module.finrank ℝ E)] [NeZero (Module.finrank ℝ F)] in
 theorem metricCov_pullbackCross

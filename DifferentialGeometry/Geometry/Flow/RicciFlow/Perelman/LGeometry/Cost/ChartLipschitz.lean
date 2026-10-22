@@ -8,7 +8,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle Filter Function MeasureTheory Set
 open scoped ContDiff Manifold Topology Interval NNReal
@@ -855,6 +855,6 @@ theorem lCost_chart_lip
     rw [← hb2]
     exact hlip
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end

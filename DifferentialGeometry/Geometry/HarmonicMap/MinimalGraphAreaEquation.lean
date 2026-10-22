@@ -22,8 +22,6 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]
   [IsManifold 𝓘(ℝ, E) ∞ M]
 
-/-- The graph area integrand uses the original metric in the specified chart.
-The fixed vector `N` need not be normal for the metric at the graph point. -/
 def chartGraphAreaLagrangian (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (a : M) (x₀ : E) (c : ℂ) (lift : ℂ → E) (N : E)
     (y : ℂ) (t : ℝ) (p : ℝ × ℝ) : ℝ :=
@@ -32,7 +30,6 @@ def chartGraphAreaLagrangian (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
   let W := lift Complex.I + p.2 • N
   Real.sqrt (B V V * B W W - (B V W) ^ 2)
 
-/-- The two components of the actual derivative in the slope variables. -/
 def chartGraphAreaFlux (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (a : M) (x₀ : E) (c : ℂ) (lift : ℂ → E) (N : E)
     (y : ℂ) (t : ℝ) (p : ℝ × ℝ) : ℝ × ℝ :=
@@ -43,8 +40,6 @@ def chartGraphAreaFlux (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
   ((B W W * B N V - B V W * B N W) / J,
    (B V V * B N W - B V W * B N V) / J)
 
-/-- The height derivative of the same area integrand. It involves only the
-position, first jet, and the original metric's chart Christoffel contraction. -/
 def chartGraphAreaSource (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (a : M) (x₀ : E) (c : ℂ) (lift : ℂ → E) (N : E)
     (y : ℂ) (t : ℝ) (p : ℝ × ℝ) : ℝ :=
@@ -67,8 +62,6 @@ private theorem chartMetricBilin_symmetric
     exact g.symm _ _ _
 
 omit [FiniteDimensional ℝ E] in
-/-- The explicit inverse-Gram flux really is the full derivative in the two
-slope variables; no equation or regularity of a graph is assumed here. -/
 theorem hasFDerivAt_chartGraphAreaLagrangian_slope
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (a : M) (x₀ : E) (c : ℂ) (lift : ℂ → E) (N : E)
@@ -114,8 +107,6 @@ theorem hasFDerivAt_chartGraphAreaLagrangian_slope
   dsimp only [chartGraphAreaFlux, chartGraphAreaLagrangian, B, V, W]
   ring
 
-/-- The explicit first-order source is the actual derivative with respect to
-height for the original chart metric. -/
 theorem hasDerivAt_chartGraphAreaLagrangian_height
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (a : M) (x₀ : E) (c : ℂ) (lift : ℂ → E) (N : E)
@@ -154,8 +145,6 @@ theorem hasDerivAt_chartGraphAreaLagrangian_height
     Pi.mul_apply, Pi.sub_apply, Pi.pow_apply]
   ring
 
-/-- The original harmonic disk supplies the zero mean trace of its actual
-reparametrized immersed patch. This retains the same map and original metric. -/
 theorem complexDivergence_flux_of_harmonic_reparametrization
     (O : TopologicalSpace.Opens ℂ)
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (U F : ℂ → M) (ψ : ℂ → ℂ)
@@ -338,9 +327,6 @@ private theorem chartGraphArea_coordinate_stress
       hmetric, hpartial, hpartial_mf, hcov]
     rfl
 
-/-- Off-center graph stress for the very same reparametrized harmonic disk.
-The flux and source are the actual slope and height derivatives of the original
-metric's graph area integrand. No smooth coefficient field is postulated. -/
 theorem complexDivergence_chartGraphAreaFlux_of_harmonic_reparametrization
     (O : TopologicalSpace.Opens ℂ)
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (U F : ℂ → M) (ψ : ℂ → ℂ)
@@ -429,9 +415,6 @@ private theorem chartGraph_reparametrization_regular
         (congrArg (fun D : ℂ →L[ℝ] ℂ => D v) (hprojD q))
     exact hleft.injective
 
-/-- The original leading-plane inverse germ supplies the area Euler--Lagrange
-equation on its actual target. The lift agrees literally with the fixed lift
-from the supplied original leading-plane data. -/
 theorem chartLeadingPlaneProjection_graph_area_equation
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {U : ℂ → M} {s : Set ℂ} (hs : IsOpen s)

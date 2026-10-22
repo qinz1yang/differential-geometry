@@ -1,17 +1,4 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageCornerComponentJN74
-
-/-!
-# Draft 74, regular defining functions stay regular near an endpoint
-
-Lane S-JUNCTIONS (by S-JUNCTIONS3), G10 part 2 (suffix `_JN74`). On a one-dimensional manifold,
-a smooth `b` with `db(e) ≠ 0` has `db ≠ 0` on a neighbourhood of `e` (inverse function theorem:
-`b` is a local diffeomorphism on a neighbourhood, so its differential is invertible there):
-
-* `exists_nhds_mfderiv_ne_zero_JN74`: generic;
-* `EdgeBundle.exists_endpoint_regular_JN74`: the endpoint chart of `exists_endpoint_chart_JN74` with
-  `db ≠ 0` on the whole neighbourhood (the input of the rim-regularity step of FDC03's `g5`).
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageCornerComponentJN74
 
 set_option autoImplicit false
 
@@ -24,7 +11,6 @@ universe u
 
 namespace DifferentialGeometry.Topology.Manifold
 
-/-- **`db ≠ 0` near an endpoint** (one-dimensional manifold). -/
 theorem exists_nhds_mfderiv_ne_zero_JN74 {Y : Type*} [TopologicalSpace Y]
     [ChartedSpace (EuclideanSpace ℝ (Fin 1)) Y] [IsManifold (𝓡 1) ∞ Y] {e : Y}
     {U : TopologicalSpace.Opens Y} (heU : e ∈ U) {b : Y → ℝ}
@@ -70,14 +56,12 @@ theorem exists_nhds_mfderiv_ne_zero_JN74 {Y : Type*} [TopologicalSpace Y]
 
 end DifferentialGeometry.Topology.Manifold
 
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 open DifferentialGeometry.Topology.Manifold
 
-/-- **The endpoint chart with `db ≠ 0` on the whole neighbourhood**: the data of
-`exists_endpoint_chart_JN74` and, in addition, `db ≠ 0` at every point of `U`. -/
 theorem EdgeBundle.exists_endpoint_regular_JN74 {W : CompactCarrier.{u}} (P : EdgeBundle W)
     (e : P.EdgeEnd) :
     ∃ (b : P.Base → ℝ) (U : TopologicalSpace.Opens P.Base), e.1 ∈ U ∧
@@ -95,4 +79,4 @@ theorem EdgeBundle.exists_endpoint_regular_JN74 {W : CompactCarrier.{u}} (P : Ed
   · rintro ⟨hcU', hc0⟩
     exact ⟨((Set.ext_iff.1 hcU c).2 ⟨hU'U hcU', hc0⟩).1, hcU'⟩
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

@@ -10,7 +10,7 @@ open scoped Manifold ContDiff Topology ENNReal NNReal
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+namespace DifferentialGeometry.RicciFlow.Extinction.Width
 
 open Surgery.Topology CurveShortening
 
@@ -192,4 +192,4 @@ theorem rfs_plateau_upper_comparison_of_plateauSmoothLoopDiskDensity_and_firstVa
     W t₀ ht₀ gamma hgamma hemb himm hctr u sigma htrace hconformal hharmonic hmin
     (hdensity _ hγt) Phi hPhi hid hboundary hvar
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+end DifferentialGeometry.RicciFlow.Extinction.Width

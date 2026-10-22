@@ -1,41 +1,22 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39CarrierTransportFaces74
 
-/-!
-# Draft 74, D74-6: transport of the junctions along ONE carrier diffeomorphism
-
-Lane C14-REG-CHAIN (by S-REG-CHAIN), G23 (junction package of `FC39RowsV2.transport74`). For a
-carrier diffeomorphism `e` between carriers of the same kind and a junction record `J` on the
-rows `(Z, C, S, P, R)`:
-
-* **`JunctionsV2.mapCarrier74 e hk J`**: the junction record of the transported rows
-  `(Z.mapCarrier74 e, C.mapCarrier74 e, S.mapCarrier74 e, P.mapCarrier74 e hk, R.mapCarrier74 e)`
-  on the transported boundary tori `E.transport74 e`. The actual label `EdgeEnd → ResidualFace`
-  is `J.horizontal` read through the face equivalence `SlimPiecesV2.residualEquiv74` (the faces
-  of `∂M₂` and the circle-base face labels are the same types, `labelEquiv74`), the labelled
-  smooth `rimBase` is unchanged (the bases are unchanged), every set identity (cover, disjoint
-  interiors, shared faces, whole end disks, rim fibres, the relative complements of §5.7) is the
-  `e`-image of the original one; the local faces are the original ones with relabelled faces and
-  the same defining functions on the same base neighbourhoods.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold TopologicalSpace
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 attribute [local instance] diskChartsBase_FC39P0
 
 variable {W₀ W₁ : CompactCarrier.{u}} {n : ℕ}
 
-/-- **The junctions transported along `e`** (carriers of the same kind; D74-6, faces package). -/
 def JunctionsV2.mapCarrier74 (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.model⟯ W₁.Carrier)
     (hk : W₀.kind = W₁.kind) {E : BoundaryTori W₀ n} {Z : ZeroDomains W₀} {C : CuspCores W₀ E}
     {S : SlimPiecesV2 W₀ Z C} {P : EdgeBundle W₀} {R : CircleBundle W₀}
@@ -140,4 +121,4 @@ def JunctionsV2.mapCarrier74 (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.model�
       endSet_mapCarrier74_of]
     exact image_mono h
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

@@ -829,7 +829,6 @@ variable {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 variable [IsManifold I ∞ M] [T2Space M]
 
-
 omit [I.Boundaryless] [T2Space M] in
 theorem exists_constant_proper_exhaustion_with_gradient_laplacian_bound
     [CompactSpace M]

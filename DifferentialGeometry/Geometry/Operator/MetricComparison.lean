@@ -55,7 +55,7 @@ theorem hessFun_sub_eq_connectionDifference
     (g h : SmoothRiemannianMetric I M) (F : M → ℝ) (hF : ContMDiff I 𝓘(ℝ) ∞ F)
     (x : M) (v w : TangentSpace I x) :
     hessFun h F x v w - hessFun g F x v w =
-      -mvfderiv I F x (PDE.DeTurck.connectionDifference h g x w v) := by
+      -mvfderiv I F x (RicciFlow.DeTurck.connectionDifference h g x w v) := by
   rw [hessFun_eq_abstract h hF x v w, hessFun_eq_abstract g hF x v w]
   exact cotangentCov_leviCivita_connectionDifference g h
     (((cotangentCov_mvfderiv_smooth hF) x).mdifferentiableAt (by simp)) v w
@@ -63,15 +63,15 @@ theorem hessFun_sub_eq_connectionDifference
 theorem abs_hessFun_sub_le_of_connectionDifference_bound
     (g h : SmoothRiemannianMetric I M) (F : M → ℝ) (hF : ContMDiff I 𝓘(ℝ) ∞ F)
     (x : M) (v w : TangentSpace I x) (C : ℝ)
-    (hbound : let A := PDE.DeTurck.connectionDifference h g x w v
+    (hbound : let A := RicciFlow.DeTurck.connectionDifference h g x w v
       Real.sqrt (g.inner x A A) ≤
         C * Real.sqrt (g.inner x v v) * Real.sqrt (g.inner x w w)) :
     |hessFun h F x v w - hessFun g F x v w| ≤
       C * Real.sqrt (g.inner x (gradFun g F x) (gradFun g F x)) *
         Real.sqrt (g.inner x v v) * Real.sqrt (g.inner x w w) := by
   have hdual : g.inner x (gradFun g F x)
-      (PDE.DeTurck.connectionDifference h g x w v) =
-      mvfderiv I F x (PDE.DeTurck.connectionDifference h g x w v) :=
+      (RicciFlow.DeTurck.connectionDifference h g x w v) =
+      mvfderiv I F x (RicciFlow.DeTurck.connectionDifference h g x w v) :=
     inner_gradFun g F x _
   rw [hessFun_sub_eq_connectionDifference g h F hF x v w, abs_neg, ← hdual]
   apply (DifferentialGeometry.SmoothRiemannianMetric.abs_metric_inner_le_sqrt_metric_quadratic g x _ _).trans

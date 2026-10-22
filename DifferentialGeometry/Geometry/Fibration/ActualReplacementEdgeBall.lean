@@ -1,33 +1,13 @@
 import DifferentialGeometry.Geometry.Fibration.ActualEdgeGraphBlocks
 import DifferentialGeometry.Geometry.Fibration.ActualEdgeSupportLink
 
-/-!
-# FDC03's edge-ball coverage on the original charts (the part free of the final map)
-
-Blueprint `master207B.tex`, FDC03 (`thm:fibration-actual-circle-remainder`, B:7327–7330): "Any
-nonslim one-stratum point lies, by LFR44.2 and LPA06, in a selected edge ball with `|η_i| < 3.1Δ`
-and `t < 3.1Δ`." (LFR44.2's display, `master207A.tex` A:28739–28742.) The consequence "EDP02 puts
-a full ambient neighborhood of that point in `X₂`" concerns the final map `E` and is NOT here.
-
-On the actual edge charts of `L : LocalChartFamily` (tangential coordinate `η_j`, the ONE shared
-smoothing `F`, `t = F/ρ`), with `σ ≤ 1/2`, `μ ≤ 1/100`, `100ΔΛ ≤ 1/100`:
-
-* `EdgeFamily.coord_self_FDC1`: `η_j(j) = 0`.
-* `edge_ball_bounds_FDC1`: `d(x, j) < 2Δρ(j)` gives `|η_j(x)| < 3.1Δ`, `t(x) < 3.1Δ` and
-  `ζ_j(x) = 1`.
-* `fdc03_nonslim_edge_ball_FDC1`: every nonslim point of the LC16 one-stratum (the family's
-  `covers_nonslim`, LFR44 item 1) lies in such a ball.
-* `fdc03_edge_alternative_FDC1`: the family's exhaustion with the edge alternative sharpened to
-  these bounds.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -45,7 +25,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc : ℝ}
 
-/-- The tangential coordinate of an actual edge chart vanishes at its centre. -/
 theorem EdgeFamily.coord_self_FDC1 (F : EdgeFamily X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc)
     {j : X} (hj : j ∈ F.centres) : F.coord j j = 0 := by
   have hc := F.chart_center j hj
@@ -65,8 +44,6 @@ theorem EdgeFamily.coord_self_FDC1 (F : EdgeFamily X g hmetric ρ hρ β Δ σc 
   rw [hc'] at h0
   exact h0
 
-/-- **LFR44.2's bounds on an actual edge ball**: `d(x, j) < 2Δρ(j)` gives `|η_j(x)| < 3.1Δ`,
-`t(x) < 3.1Δ` and `ζ_j(x) = 1` (`σ ≤ 1/2`, `μ ≤ 1/100`, `100ΔΛ ≤ 1/100`). -/
 theorem edge_ball_bounds_FDC1
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (hΔ : 0 < Δ) (hσc : σc ≤ 1 / 2) (hμ : μ ≤ 1 / 100) (hΛ : 0 ≤ Λ)
@@ -76,7 +53,6 @@ theorem edge_ball_bounds_FDC1
   have hrj := hρ j
   have hrx := hρ x
   have hD : 0 < Δ * ρ j := mul_pos hΔ hrj
-  -- the tangential coordinate
   have hlip := L.edge.coord_lipschitz_max_KC4 hj x j
   rw [L.edge.coord_self_FDC1 hj, sub_zero] at hlip
   have hmax : max (1 + σc) 0 ≤ 3 / 2 := max_le (by linarith) (by norm_num)
@@ -88,7 +64,6 @@ theorem edge_ball_bounds_FDC1
     have h3 : 3 / 2 / ρ j * (2 * Δ * ρ j) = 3 * Δ := by
       field_simp
     linarith
-  -- the scale on the ball
   have hρx : 99 / 100 * ρ j ≤ ρ x := by
     have h1 := L.lipschitz_scale.dist_le_mul x j
     rw [Real.dist_eq, Real.coe_toNNReal _ hΛ] at h1
@@ -98,7 +73,6 @@ theorem edge_ball_bounds_FDC1
       have h5 := mul_le_mul_of_nonneg_right h4 hrj.le
       nlinarith
     linarith [(abs_le.mp h1).1]
-  -- the height
   have hA := L.edge.centre_mem_closure_weak hj
   have hsm : L.edge.smoothing x < dist x j + μ * (Δ * ρ j) := by
     have h1 := (abs_lt.mp (L.edge.smoothing_value j hj x)).2
@@ -118,8 +92,6 @@ theorem edge_ball_bounds_FDC1
   exact L.edge.cutoff_eq_one_of_le hΔ hj hx100 (by linarith)
     (by unfold cgpHeight at hheight; linarith)
 
-/-- **FDC03's nonslim coverage, original part**: every nonslim point of the LC16 one-stratum lies
-in an actual edge ball `B(j, 2Δρ(j))` with `|η_j| < 3.1Δ`, `t < 3.1Δ` and `ζ_j = 1` there. -/
 theorem fdc03_nonslim_edge_ball_FDC1
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (hΔ : 0 < Δ) (hσc : σc ≤ 1 / 2) (hμ : μ ≤ 1 / 100) (hΛ : 0 ≤ Λ)
@@ -133,9 +105,6 @@ theorem fdc03_nonslim_edge_ball_FDC1
   obtain ⟨j, hj, hd⟩ := L.edge.covers_nonslim x hx hns
   exact ⟨j, hj, hd, edge_ball_bounds_FDC1 L hΔ hσc hμ hΛ hΔΛ hj hd⟩
 
-/-- **The family's exhaustion with the sharpened edge alternative**: every point is in the zero
-stratum, a circle ball `B(j, 2ρ(j))`, a slim ball `B(j, 2Δρ(j))`, or an actual edge ball
-`B(j, 2Δρ(j))` on which `|η_j| < 3.1Δ`, `t < 3.1Δ` and `ζ_j = 1`. -/
 theorem fdc03_edge_alternative_FDC1
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (hΔ : 0 < Δ) (hσc : σc ≤ 1 / 2) (hμ : μ ≤ 1 / 100) (hΛ : 0 ≤ Λ)

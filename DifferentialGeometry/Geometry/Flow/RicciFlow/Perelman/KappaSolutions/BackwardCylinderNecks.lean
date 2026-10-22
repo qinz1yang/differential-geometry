@@ -10,7 +10,7 @@ noncomputable section
 open Bundle Filter Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open CanonicalNeighborhood CanonicalNeighborhood.FiniteHorn
@@ -96,7 +96,7 @@ theorem backwardCylinderLimit_eventually_strongNeck_with_map
         change Phi.map i (e (y, 0)) = Phi.map i (e (y, s))
         rw [hs0]
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end
 

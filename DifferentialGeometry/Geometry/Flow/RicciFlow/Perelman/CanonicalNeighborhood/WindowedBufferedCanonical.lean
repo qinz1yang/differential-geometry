@@ -6,11 +6,11 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 universe u
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
@@ -45,7 +45,6 @@ theorem exists_uniform_windowed_bufferedCanonical_with_cap_neck_charts
     exact hB.enlarge_constants (by linarith [le_max_left Cn Cr])
       (by linarith [le_max_left Cn Cr])
 
-
 theorem exists_uniform_windowed_bufferedCanonical
     {alpha : ℝ} (ha : 0 < alpha) (hsmall : alpha < 1 / 11) (H : ℝ) :
     ∃ C delta0 : ℝ, 1 ≤ C ∧ 0 < delta0 ∧ delta0 < 1 ∧
@@ -62,4 +61,4 @@ theorem exists_uniform_windowed_bufferedCanonical
   obtain ⟨B, _⟩ := hmain kappa M D S hS delta o x t hd hreg hw
   exact ⟨B⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

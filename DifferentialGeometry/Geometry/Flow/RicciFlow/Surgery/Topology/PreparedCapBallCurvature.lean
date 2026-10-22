@@ -7,9 +7,9 @@ open Set Function Bundle Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff ENNReal NNReal
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 universe u uE uH uM
 
 theorem exists_uniform_prepared_incoming_cap_closedBall_curvature_derivative_bound
@@ -154,4 +154,4 @@ theorem exists_uniform_prepared_incoming_cap_closedBall_curvature_derivative_bou
   have hb := hball p hmem j hj
   exact ⟨hb,Real.sqrt_le_sqrt hb⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

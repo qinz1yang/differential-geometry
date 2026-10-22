@@ -12,7 +12,7 @@ open Bundle Manifold Set MeasureTheory
 open scoped Manifold ContDiff Topology ENNReal NNReal
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 section
 
@@ -493,4 +493,4 @@ theorem RicciBackground.curveShorteningLeastAreaSlope
 
 end
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening

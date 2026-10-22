@@ -1,14 +1,6 @@
 import DifferentialGeometry.Analysis.Calculus.Taylor.CubicJet
 import Mathlib.Analysis.Normed.Operator.Prod
 
-/-!
-# Second-order jets of pairs and of first-order prolongations
-
-Equal second-order jets survive pairing, and a `C²` function of `(φ y, Dφ y, y)` has a
-second-order jet at `y₀` determined by the third-order jet of `φ` at `y₀`. Used to compare the
-chart representatives of pulled-back metrics under jet replacement.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -45,8 +37,6 @@ private theorem jetProd_key {A : E → F} {B : E → G} {x₀ : E} (hA : ContDif
   rw [heq.fderiv_eq]
   exact (P.hasFDerivAt.comp x₀ (hA'.prodMk hB')).fderiv
 
-/-- **Second-order jets of pairs.** Pairing two maps with equal second-order jets with two other
-maps with equal second-order jets gives maps with equal second-order jets. -/
 theorem jet2_prodMk_eq {A₁ A₂ : E → F} {B₁ B₂ : E → G} {x₀ : E} (hA₁ : ContDiffAt ℝ 2 A₁ x₀)
     (hA₂ : ContDiffAt ℝ 2 A₂ x₀) (hB₁ : ContDiffAt ℝ 2 B₁ x₀) (hB₂ : ContDiffAt ℝ 2 B₂ x₀)
     (hA1 : fderiv ℝ A₁ x₀ = fderiv ℝ A₂ x₀)
@@ -60,9 +50,6 @@ theorem jet2_prodMk_eq {A₁ A₂ : E → F} {B₁ B₂ : E → G} {x₀ : E} (h
   obtain ⟨b1, b2⟩ := jetProd_key hA₂ hB₂
   exact ⟨by rw [a1, b1, hA1, hB1], by rw [a2, b2, hA2, hB2]⟩
 
-/-- **Second-order jets of first-order prolongations.** If `φ₁` and `φ₂` are `C³` at `y₀` with the
-same third-order jet there, then for every `Θ` of class `C²` at `(φ₁ y₀, Dφ₁ y₀, y₀)` the maps
-`y ↦ Θ (φᵢ y, Dφᵢ y, y)` are `C²` at `y₀` with the same second-order jet. -/
 theorem jet2_comp_prolong_eq (Θ : F × (E →L[ℝ] F) × E → G) {φ₁ φ₂ : E → F} {y₀ : E}
     (hΘ : ContDiffAt ℝ 2 Θ (φ₁ y₀, fderiv ℝ φ₁ y₀, y₀))
     (hφ₁ : ContDiffAt ℝ 3 φ₁ y₀) (hφ₂ : ContDiffAt ℝ 3 φ₂ y₀) (h0 : φ₁ y₀ = φ₂ y₀)

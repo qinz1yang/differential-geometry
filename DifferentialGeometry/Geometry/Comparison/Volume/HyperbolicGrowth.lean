@@ -17,7 +17,6 @@ open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Integral.Measure
 
-
 theorem modelVolume_neg_sq_le (n : ℕ) {q R : ℝ} (hn : 1 ≤ n)
     (hq : 0 ≤ q) (hR : 0 ≤ R) :
     modelVolume (-(q ^ 2)) n R ≤
@@ -37,10 +36,8 @@ theorem modelVolume_neg_sq_le (n : ℕ) {q R : ℝ} (hn : 1 ≤ n)
       rw [Nat.sub_add_cancel hn]
       ring
 
-
 def hyperbolicGrowthRate (n : ℕ) (lambda : ℝ) : ℝ :=
   lambda * ((n - 1 : ℕ) : ℝ) + n
-
 
 def hyperbolicGrowthConstant (n : ℕ) (lambda : ℝ) : ℝ :=
   (n : ℝ) * euclideanUnitBallVolume n *
@@ -120,7 +117,6 @@ theorem modelVolume_neg_sq_nat_succ_le_exp (n k : ℕ) {lambda : ℝ}
                 Real.exp
                   ((lambda * ((n - 1 : ℕ) : ℝ) + (n : ℝ)) * (k : ℝ)) := by
           ring
-
 
 theorem modelVolume_zero_nat_succ_le_exp (n k : ℕ) (hn : 1 ≤ n) :
     modelVolume 0 n ((k : ℝ) + 1) ≤

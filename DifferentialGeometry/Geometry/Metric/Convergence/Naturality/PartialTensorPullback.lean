@@ -11,7 +11,7 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry
 
 open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -77,6 +77,5 @@ theorem exists_partial_pullback_tensor_time_tower
     exact DifferentialGeometry.PartialDiffeomorph.mfderiv_toOpensDiffeo
       Phi hU (⟨y, hy⟩ : U) (v j)
   exact (hvalue q t y hy v).trans (congrArg (fun z => chi y * z) hc)
-
 
 end DifferentialGeometry

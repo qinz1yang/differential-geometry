@@ -3,35 +3,12 @@ import DifferentialGeometry.Topology.Maps.CoincidentGermPairs
 import Mathlib.Topology.Baire.Lemmas
 import Mathlib.Topology.Baire.CompleteMetrizable
 
-/-!
-# O-MY-R3B G1：局部 sheet transition 与 coincident-germ 的 continuation（纯拓扑）
-
-R3b（`no_open_sheet_coincidence`，rev2 §A-4）的拓扑半边，不含任何 analytic 输入：
-
-* `exists_sheet_transition_of_image_subset_R3B`：`f '' V₁ ⊆ f '' V₂`（`V₁ V₂ ⊆ ℂ` 开、`f` 在两边
-  各自单射）⇒ 存在非空开 `O ⊆ V₁` 和 transition `τ : O → V₂`，`f ∘ τ = f`，`τ` 连续单射且在每点
-  `map τ (𝓝 z) = 𝓝 (τ z)`。证明把 `V₂` 用紧集 `K` 穷竭，**只在紧 patch `K` 上**用
-  `K.restrict f` 是 closed embedding（不把 `V₂` 上的 injective map 当全局 embedding，D-R-MY2-4），
-  Baire 选出 `O`，再用树里的 invariance of domain（`InvarianceOfDomainManifold.lean`）得 `τ` 局部开。
-* `exists_coincident_germ_of_image_subset_R3B`：于是有一对真正的 coincident germ
-  `map f (𝓝 a) = map f (𝓝 b)`，`a ∈ V₁`、`b ∈ V₂`。
-* `sheet_transition_extends_R3B`：continuation（"全或无"）——紧、Hausdorff、preconnected source 上
-  的连续局部单射，若 coincident-germ 关系在 collision space 里闭，则有 coincident partner 的点集
-  要么空、要么是全体（树里 `isOpen_fst_image_coincidentGermPairs` + 紧性）。
-* `coincidentGermPairs_eq_empty_of_singleton_R3B`：再加一个 singleton fiber ⇒ 关系为空
-  （= 树里 `coincidentGermPairs_eq_empty_of_isClosed`，这里经由 continuation 重述）。
-
-τ 的 conformal / anti-conformal 性不需要：MY-T §2 Lemma 3 的 "degree one 排除重覆盖" 在这里由
-边界点的 singleton fiber 代替（全体点都有 partner 与 singleton fiber 矛盾）。
--/
-
 set_option autoImplicit false
 
 open Set Filter Topology
 
 namespace DifferentialGeometry.Topology
 
-/-- `V₂ ⊆ ℂ` 开 ⇒ 可数个紧集 `K i ⊆ V₂` 覆盖 `V₂`（closed exhaustion ∩ closed balls）。 -/
 theorem exists_compact_cover_of_isOpen_R3B {V : Set ℂ} (hV : IsOpen V) :
     ∃ K : ℕ × ℕ → Set ℂ, (∀ i, IsCompact (K i)) ∧ (∀ i, K i ⊆ V) ∧ ⋃ i, K i = V := by
   obtain ⟨F, hFc, hFV, hFU, -⟩ := hV.exists_iUnion_isClosed
@@ -47,7 +24,6 @@ theorem exists_compact_cover_of_isOpen_R3B {V : Set ℂ} (hV : IsOpen V) :
       refine mem_iUnion.mpr ⟨(m, n), hm, ?_⟩
       simpa only [Metric.mem_closedBall, dist_zero_right] using hn
 
-/-- Baire 步：`f '' V₁ ⊆ ⋃ f '' K i`（`K i` 紧）⇒ 某个 `K i` 使 `V₁ ∩ f ⁻¹' (f '' K i)` 有内点。 -/
 theorem exists_open_image_subset_compact_R3B
     {Y : Type*} [TopologicalSpace Y] [T2Space Y] {f : ℂ → Y} (hf : Continuous f)
     {V₁ : Set ℂ} (hV₁ : IsOpen V₁) (hne : V₁.Nonempty)
@@ -80,9 +56,6 @@ theorem exists_open_image_subset_compact_R3B
     rintro _ ⟨w, hw, rfl⟩
     exact interior_subset (s := C (some i)) hw.2
 
-/-- **G1a 局部 sheet transition。** `f '' V₁ ⊆ f '' V₂`（开、`f` 在两边单射）⇒ 非空开 `O ⊆ V₁` 上
-有 transition `τ`：落在 `V₂`、连续、单射、`f ∘ τ = f`，且 `τ` 在 `O` 的每点是局部同胚
-（`map τ (𝓝 z) = 𝓝 (τ z)`，invariance of domain）。 -/
 theorem exists_sheet_transition_of_image_subset_R3B
     {Y : Type*} [TopologicalSpace Y] [T2Space Y] {f : ℂ → Y} (hf : Continuous f)
     {V₁ V₂ : Set ℂ} (hV₁ : IsOpen V₁) (hV₂ : IsOpen V₂) (hne : V₁.Nonempty)
@@ -136,8 +109,6 @@ theorem exists_sheet_transition_of_image_subset_R3B
     rintro _ ⟨w, hw, rfl⟩
     exact hNS hw.1
 
-/-- **G1b coincident germ 种子。** `f '' V₁ ⊆ f '' V₂` ⇒ 存在 `a ∈ V₁`、`b ∈ V₂`，`f a = f b` 且
-image germ 相等。（若 `V₁ ∩ V₂ = ∅`，自动 `a ≠ b`。） -/
 theorem exists_coincident_germ_of_image_subset_R3B
     {Y : Type*} [TopologicalSpace Y] [T2Space Y] {f : ℂ → Y} (hf : Continuous f)
     {V₁ V₂ : Set ℂ} (hV₁ : IsOpen V₁) (hV₂ : IsOpen V₂) (hne : V₁.Nonempty)
@@ -151,9 +122,6 @@ theorem exists_coincident_germ_of_image_subset_R3B
   filter_upwards [hO.mem_nhds hz] with w hw
   exact (hfτ w hw).symm
 
-/-- **G1 continuation（全或无）。** 紧、Hausdorff、preconnected source 上的连续局部单射 `f`，
-若 coincident-germ 关系在 ordered collision space 里闭，则有 coincident partner 的点集
-`Prod.fst '' coincidentGermPairs f` 要么是空集要么是全体。 -/
 theorem sheet_transition_extends_R3B
     {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
     [CompactSpace X] [T2Space X] [PreconnectedSpace X] [T2Space Y]
@@ -182,7 +150,6 @@ theorem sheet_transition_extends_R3B
   · exact Or.inl h
   · exact Or.inr (hS.eq_univ h)
 
-/-- G1 + singleton fiber ⇒ coincident-germ 关系为空（"全"被 singleton fiber 排除）。 -/
 theorem coincidentGermPairs_eq_empty_of_singleton_R3B
     {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
     [CompactSpace X] [T2Space X] [PreconnectedSpace X] [T2Space Y]

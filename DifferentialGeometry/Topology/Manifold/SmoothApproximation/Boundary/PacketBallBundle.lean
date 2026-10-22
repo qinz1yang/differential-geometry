@@ -1,12 +1,6 @@
 import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.PacketBundle
 import DifferentialGeometry.Topology.Ehresmann.SideBoundaryBallTrivialization
 
-/-!
-The original finite packet has its specified smooth fibre type over an actual ball in any
-finite-dimensional target. The binding retains the source map, its side boundary and the
-original family, and composes the produced radial trivialization with the produced fibre map.
--/
-
 set_option autoImplicit false
 
 noncomputable section

@@ -1,8 +1,7 @@
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Source.Buffer
 import DifferentialGeometry.Analysis.Calculus.Inverse.DerivativePerturbation
-
-
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.MappingControl.Basic
+
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false

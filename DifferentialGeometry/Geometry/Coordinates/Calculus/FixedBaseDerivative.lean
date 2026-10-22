@@ -40,7 +40,6 @@ private theorem writtenInExtChartAt_real_apply
   rw [writtenInExtChartAt, extChartAt_model_space_eq_id]
   rfl
 
-
 theorem mvfderiv_comp_diffeomorph
     {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners Real E H}
@@ -325,7 +324,6 @@ theorem fixedBaseExtDerivTimeDerivativeOn_apply
       t :=
   h t x hx V
 
-
 theorem fixedBaseExtDerivTimeDerivativeOnRegular_apply
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {H : Type*} [TopologicalSpace H] (I : ModelWithCorners ℝ E H)
@@ -343,7 +341,6 @@ theorem fixedBaseExtDerivTimeDerivativeOnRegular_apply
       timeSet
       t :=
   h t ht x hx V
-
 
 theorem FixedBaseExtDerivTimeDerivativeOn.toRegular
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -919,6 +916,5 @@ theorem fixedBaseOnRegularitySmooth
   intro t ht x hx V
   exact ((hswapRegularity t ht x hx V).hasDerivAt
     (hregular_open.mem_nhds ht)).hasDerivWithinAt
-
 
 end DifferentialGeometry

@@ -1,31 +1,13 @@
 import DifferentialGeometry.Geometry.Fibration.ActualSlimGraphApprox
 import DifferentialGeometry.Geometry.Fibration.ActualSlimRankTiers
 
-/-!
-# SGP05: the actual projected rank at every preimage
-
-Blueprint `master207B.tex`, SGP05 (`lem:fibration-slim-all-preimage-rank`, B:4667–4709): with
-SGP04's model `Φ_i = sgpFullGraph` and (SG), at every preimage `q` of a core point
-`x = π₃𝓔⁰(p)` (`|η_i(p)| ≤ 7ℓ`) the projection of `ρ(i)⁻¹dπ₃𝓔⁰_q` onto `T_x = im DΦ_i(η_i p)` is
-onto, its normal error is at most `eν` and it is bounded below by `ν/2` on the `g`-orthogonal
-complement of its kernel and above by `3C_*ν` (`ν = √(ρ(i)⁻²g)`, `C_* = sgpGraphBound`).
-
-* `sgp05_rank_form_SGP5`: the rank argument (FC06 in dimension one) for a positive semidefinite
-  bilinear form `B` on the source, `ν = √(B v v)`; `sgp05_rank_metric_SGP5`: the same for
-  `B = c²g_q`, with `df_q` and `c·dF_q`, in metric form.
-* `fderiv_sgpFullGraph_own_SGP5`, `sgp05_model_reference` (frozen tier): `|z| ≤ ‖DΦ_i(a)z‖` (own
-  block) and `‖DΦ_i(a)‖ ≤ C_*` (G3's early modulus).
-* `sgp05_row`: the row on `LocalChartPacketsRVZ`, with (SG) for the SAME model passed through, so a
-  consumer gets the graph, (SG) and the rank from one choice of signs and translations.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -40,12 +22,6 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 
 section RankKernel
 
-/-- **SGP05's rank argument for a positive semidefinite form on the source** (FC06 in dimension
-one, with the source measured by `ν(v) = √(B v v)` instead of an inner-product norm). A reference
-derivative `T : ℝ → H` with identity component (`|z| ≤ ‖T z‖`) and `‖T‖ ≤ C`, a covector `dη` with a
-`B`-unit vector on which it exceeds `9/10` and `|dη| ≤ 2ν`, and `D` with `‖D v − T(dη v)‖ ≤ eν(v)`
-(`e < 2/5`, `e ≤ C`): the projection `P` of `D` onto `im T` is onto, the normal error is at most
-`eν`, `‖P v‖ ≥ ν(v)/2` for `v` `B`-orthogonal to `ker P`, and `‖P v‖ ≤ 3Cν(v)`. -/
 theorem sgp05_rank_form_SGP5 {V H : Type*} [AddCommGroup V] [Module ℝ V] [TopologicalSpace V]
     [NormedAddCommGroup H] [InnerProductSpace ℝ H]
     (B : V →L[ℝ] V →L[ℝ] ℝ) (hBs : ∀ v w, B v w = B w v) (hBp : ∀ v, 0 ≤ B v v)
@@ -64,7 +40,6 @@ theorem sgp05_rank_form_SGP5 {V H : Type*} [AddCommGroup V] [Module ℝ V] [Topo
   have hPv : ∀ v, (P v : H) = T.range.starProjection (D v) := fun v => rfl
   have hprojT : ∀ z, T.range.starProjection (T z) = T z := fun z =>
     T.range.starProjection_mem_subspace_eq_self ⟨T z, ⟨z, rfl⟩⟩
-  -- `P v` is within `eν` of `T(dη v)`
   have hPerr : ∀ v, ‖(P v : H) - T (dη v)‖ ≤ e * Real.sqrt (B v v) := by
     intro v
     rw [hPv, ← hprojT (dη v), ← map_sub]
@@ -73,7 +48,6 @@ theorem sgp05_rank_form_SGP5 {V H : Type*} [AddCommGroup V] [Module ℝ V] [Topo
     have h1 := hD w
     rw [hνw, mul_one] at h1
     exact (norm_nonneg _).trans h1
-  -- the image of `w`
   have hPw : 9 / 10 - e ≤ ‖P w‖ := by
     have h1 := hPerr w
     rw [hνw, mul_one] at h1
@@ -91,7 +65,6 @@ theorem sgp05_rank_form_SGP5 {V H : Type*} [AddCommGroup V] [Module ℝ V] [Topo
       change ‖(P w : H)‖ = 0
       rw [h, norm_zero]
     linarith only [this, hPw, he]
-  -- every value of `P` is a multiple of `P w`
   obtain ⟨zw, hzw⟩ := (P w).2
   have hzw0 : zw ≠ 0 := by
     intro h
@@ -104,7 +77,7 @@ theorem sgp05_rank_form_SGP5 {V H : Type*} [AddCommGroup V] [Module ℝ V] [Topo
     change (P v : H) = (zv / zw) • (P w : H)
     rw [← hzv, ← hzw, ← map_smul, smul_eq_mul, div_mul_cancel₀ _ hzw0]
   refine ⟨?_, fun v => ?_, fun v hv => ?_, fun v => ?_⟩
-  · -- onto
+  ·
     rintro ⟨y, z, rfl⟩
     refine ⟨(z / zw) • w, Subtype.ext ?_⟩
     change ((P ((z / zw) • w) : T.range) : H) = T z
@@ -112,13 +85,13 @@ theorem sgp05_rank_form_SGP5 {V H : Type*} [AddCommGroup V] [Module ℝ V] [Topo
     change (z / zw) • (P w : H) = T z
     rw [← hzw, ← map_smul, smul_eq_mul, div_mul_cancel₀ _ hzw0]
     rfl
-  · -- normal error
+  ·
     rw [hPv]
     have h := Metric.infDist_le_dist_of_mem (show T (dη v) ∈ T.range from ⟨dη v, rfl⟩)
       (x := D v)
     rw [← T.range.dist_starProjection_eq_infDist, dist_eq_norm, dist_eq_norm] at h
     exact h.trans (hD v)
-  · -- lower bound on the `B`-orthogonal complement of the kernel
+  ·
     obtain ⟨t, ht⟩ := hmult v
     have hk : P (v - t • w) = 0 := by rw [map_sub, map_smul, ht, sub_self]
     have hBk := hv _ hk
@@ -144,7 +117,7 @@ theorem sgp05_rank_form_SGP5 {V H : Type*} [AddCommGroup V] [Module ℝ V] [Topo
           mul_le_mul_of_nonneg_left hν (by norm_num)
       _ ≤ ‖P w‖ * |t| := mul_le_mul_of_nonneg_right h12 (abs_nonneg t)
       _ = |t| * ‖P w‖ := mul_comm _ _
-  · -- upper bound
+  ·
     have h1 : ‖P v‖ ≤ ‖D v‖ := by
       change ‖(P v : H)‖ ≤ ‖D v‖
       rw [hPv]
@@ -178,7 +151,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
 variable (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
   (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V)
 
-/-- The own component of `DΦ_i(a) z` is `(z e₀, 0)`. -/
 theorem fderiv_sgpFullGraph_own_SGP5 (i : L.slim.finite_centres.toFinset)
     (sgn c zsgn zc : X → ℝ) (a z : ℝ) :
     fderiv ℝ (sgpFullGraph L Z i sgn c zsgn zc) a z (.inr (.inl i)) =
@@ -197,8 +169,6 @@ theorem fderiv_sgpFullGraph_own_SGP5 (i : L.slim.finite_centres.toFinset)
       (differentiableAt_id.prodMk (differentiableAt_const _))
   rw [hmodel, fderiv_isometry_comp_apply_SGP4 sgpBlockEmbed hG z, fderiv_ownScalar_apply_SGP4]
 
-/-- **SGP05, the model reference** (frozen tier): `T = DΦ_i(a)` has `|z| ≤ ‖T z‖` (its identity
-component) and `‖T‖ ≤ C_*` (G3's early modulus, under G3's hypotheses). -/
 theorem sgp05_model_reference (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000)
     (i : L.slim.finite_centres.toFinset) (sgn c zsgn zc : X → ℝ) (hsgn : ∀ j, |sgn j| ≤ 1)
     (hzsgn : ∀ k, |zsgn k| ≤ 1)
@@ -220,7 +190,6 @@ end ModelReference
 
 section Row
 
-/-- The model metrics of `LocalChartPacketsRVZ`, as a named local instance. -/
 local instance instMetricNRVZ_SGP5 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -230,7 +199,6 @@ local instance instMetricNRVZ_SGP5 {X : Type} [MetricSpace X] [ChartedSpace E3 X
       V vs ζ Λz) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPacketsRVZ`, as a named local instance. -/
 local instance instChartedNRVZ_SGP5 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -240,7 +208,6 @@ local instance instChartedNRVZ_SGP5 {X : Type} [MetricSpace X] [ChartedSpace E3 
       V vs ζ Λz) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPacketsRVZ`, as a named local instance. -/
 local instance instMetricCRVZ_SGP5 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -250,7 +217,6 @@ local instance instMetricCRVZ_SGP5 {X : Type} [MetricSpace X] [ChartedSpace E3 X
       V vs ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- The scaled metric form `ρ(i)⁻² g_q` as a continuous bilinear form. -/
 theorem scaled_form_SGP5 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X) (q : X) (c : ℝ) :
     (∀ v w : TangentSpace 𝓘(ℝ, E3) q, (c ^ 2 • g.inner q) v w = c ^ 2 * g.inner q v w) ∧
@@ -267,8 +233,6 @@ theorem scaled_form_SGP5 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
   · rw [hv, map_zero]
   · exact (g.pos q v hv).le
 
-/-- **SGP05's rank form in metric terms**: `sgp05_rank_form_SGP5` for the form `c²g_q`, with the
-covector `df_q` and the map `c·dF_q`, stated with `√(c²g_q(v,v))`. -/
 theorem sgp05_rank_metric_SGP5 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X) (q : X) (c : ℝ)
     {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] (f : X → ℝ) (F : X → H)
@@ -423,14 +387,6 @@ private theorem sgp05_rank_at_preimage_SGP5 {Δ eg : ℝ} (hΔ : 1 ≤ Δ)
     Tx hTlow hTC hlow hup hD he25 heC
   exact hrk
 
-
-/-- **SGP05 on the actual merged family** (with SGP04's (SG) for the SAME model): for
-`0 < e < 1/100` there are `θ` (early) and thresholds such that on every actual RVZ family with
-SGP03's hypotheses at `θ`, every slim reference `i` has signs and translations whose full model
-`Φ_i` satisfies (SG) on `{|η_i| ≤ 8ℓ}` and, for every core witness `p` (`|η_i(p)| ≤ 7ℓ`) and EVERY
-preimage `q` of `x = π₃𝓔⁰(p)`, with `T_x = DΦ_i(η_i p)` and `P_q` the projection onto `im T_x` of
-`ρ(i)⁻¹dπ₃𝓔⁰_q`: `P_q` is onto, the normal error is at most `eν`, `‖P_q v‖ ≥ ν(v)/2` on the
-`g`-orthogonal complement of `ker P_q` and `‖P_q v‖ ≤ 3C_*ν(v)` (`ν = √(ρ(i)⁻²g)`). -/
 theorem sgp05_row {Δ β₂ eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1) (heg : 0 < eg)
     (heg1 : eg < 1 / 100) :
     ∃ θ : ℝ, 0 < θ ∧ θ < 1 ∧ ∃ Lc η₀ : ℝ, 0 < Lc ∧ 0 < η₀ ∧

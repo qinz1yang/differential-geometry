@@ -6,9 +6,9 @@ set_option autoImplicit false
 noncomputable section
 open Set Function Bundle Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal
-namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.StandardCap
 
 private theorem exists_uniform_window_flow_metric_upper (K : ℝ) :
     ∃ τ : ℝ, 0 < τ ∧ ∀ (D : ℝ) (U : Set (standardCapWindow D))
@@ -103,7 +103,6 @@ theorem exists_uniform_window_flow_edist_bound_of_local_curvature (K : ℝ) :
   simpa only [standardCapMetric_eq_metric, SmoothRiemannianMetric.restrictOpen_inner] using
     (w.window_inner_bounds hζ ha u).2
 
-
 theorem exists_uniform_window_flow_inner_upper_bound_on_bounded_horizon
     (T K : ℝ) :
     ∃ L : ℝ, 0 < L ∧ ∀ (D : ℝ) (J : RealTimeInterval) (θ : ℝ), θ ≤ T →
@@ -158,5 +157,4 @@ theorem exists_uniform_window_flow_edist_bound_on_bounded_horizon
   rw [mfderiv_id]
   exact hupper D J θ hθ hcarrier hregular S hS hinit hcurv t ht z v
 
-
-end DifferentialGeometry.PDE.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.StandardCap

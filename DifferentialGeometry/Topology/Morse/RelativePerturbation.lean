@@ -43,15 +43,12 @@ variable {I}
 section LocalizedCharts
 variable {ι : Type*} [Fintype ι] {K : Set M}
 
-
 def localizedChartMap (b : SmoothBumpCovering ι I M K) (x : M) : ι → E :=
   fun i => b i x • extChartAt I (b.c i) x
-
 
 theorem contMDiff_localizedChartMap (b : SmoothBumpCovering ι I M K) :
     ContMDiff I 𝓘(ℝ, ι → E) ∞ (localizedChartMap b) :=
   contMDiff_pi_space.mpr fun i => (b i).contMDiff_smul contMDiffOn_extChartAt
-
 
 theorem proj_mfderiv_localizedChartMap (b : SmoothBumpCovering ι I M K)
     {x : M} (hx : x ∈ K) :
@@ -66,7 +63,6 @@ theorem proj_mfderiv_localizedChartMap (b : SmoothBumpCovering ι I M K)
   filter_upwards [b.eventuallyEq_one x hx] with y hy
   change b (b.ind x hx) y • extChartAt I (b.c (b.ind x hx)) y = extChartAt I (b.c (b.ind x hx)) y
   rw [hy, Pi.one_apply, one_smul]
-
 
 theorem injective_mfderiv_localizedChartMap (b : SmoothBumpCovering ι I M K)
     {x : M} (hx : x ∈ K) :
@@ -136,7 +132,6 @@ theorem span_mfderiv_components_of_injective {n : ℕ} {F : M → Fin n → ℝ}
   rw [mfderiv_component hF]
   exact hi
 
-
 theorem exists_supported_map_injective_mfderiv_on_compact {K U : Set M}
     (hK : IsCompact K) (hU : IsOpen U) (hKU : K ⊆ U) :
     ∃ (n : ℕ) (F : M → Fin n → ℝ),
@@ -154,7 +149,6 @@ theorem exists_supported_map_injective_mfderiv_on_compact {K U : Set M}
     rw [mfderiv_comp x e.differentiableAt.mdifferentiableAt
       ((contMDiff_localizedChartMap b).mdifferentiableAt (by simp)), e.mfderiv_eq]
     exact e.injective.comp (injective_mfderiv_localizedChartMap b hx)
-
 
 theorem exists_supported_differentials_span_of_isCompact {K U : Set M}
     (hK : IsCompact K) (hU : IsOpen U) (hKU : K ⊆ U) :

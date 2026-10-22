@@ -9,10 +9,10 @@ noncomputable section
 open Filter Set
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open KappaSolutions
 
 universe u
@@ -41,7 +41,6 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     ((highCurvatureArcSeq hT S hS x t htmem htpos hpos).term i).atTime s =
       ((highCurvatureFlowSequence hT S hS x t htmem htpos hpos).term i).atTime s := by
   exact atTime_cast (highCurvatureInterval_eq_arcInterval hT S x t htpos hpos i) _ s
-
 
 theorem exists_highCurvatureArcSeq_window_estimates [CompactSpace M] [ConnectedSpace M]
     [T2Space (TangentBundle I3 M)] {T theta A : ℝ} (hT : 0 < T)
@@ -121,4 +120,4 @@ theorem exists_highCurvatureArcSeq_window_estimates [CompactSpace M] [ConnectedS
     rw [htime]
     exact (hN (k + N) (Nat.le_add_left _ _)).2.2.2 m s hs
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

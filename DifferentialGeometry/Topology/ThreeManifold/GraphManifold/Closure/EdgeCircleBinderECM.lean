@@ -5,36 +5,12 @@ import DifferentialGeometry.Topology.Embedding.Diffeomorph
 import DifferentialGeometry.Topology.Manifold.BoundaryTangentFlow.CircleLiftField
 import DifferentialGeometry.Topology.Manifold.RegularLevel.HalfSpaceSliceCharts
 
-/-!
-# E4 binder: the hypotheses of the circle product kernel from an edge bundle
-
-Draft 74, package E4. For `P : EdgeBundle W` and a smooth embedding `g : Circle → P.Base` (a circle
-component of the edge base, `circleBase j` of `EdgeComponentModels`), everything that the abstract
-kernel `edge_circle_product_kernel_ECM` needs, for the total space
-`TotalC_ECM g = N = {x ∈ source | proj x ∈ range g ∧ height x ≤ level}` (the sublevel manifold of
-`EdgeCircleSublevelECM.lean`):
-
-* `circleDiffeo_ECM`: `Circle ≃ₘ range g` (the range is open and compact: an embedding of a
-  circle into a one-manifold), `projCircle_ECM` / `totalProj_ECM` the circle-valued projection of
-  the part of the source over `range g` / of the total space, its smoothness, its submersion
-  property (from `proj_submersion`) and the characterization `totalProj x = z ↔ proj x = g z`;
-* `liftDisk_ECM`: the lift of a fibre disk of `fibre_disk` into the total space (smooth by the
-  universal property), its range is the fibre of `totalProj`;
-* `connectedSpace_totalC_ECM`: the total space is connected (the projection is a closed quotient
-  map with connected fibres);
-* `exists_boundaryCurve_ECM`: the curve form of the submersion on the boundary: through every
-  boundary point of the total space runs a smooth boundary curve with nonzero circle velocity.
-  Route: the local angle of `projCircle`, the submersion coordinates of `(angle, height)` at the
-  point (rank two of the edge bundle) and the straight line in the angle direction, reparametrized
-  by `r sin (s / r)`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
@@ -49,9 +25,8 @@ local instance diskSmoothBinder_ECM : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) 
 local instance closedCellNonemptyBinder_ECM : Nonempty (ClosedCell 2) :=
   ⟨closedCellCenter 2⟩
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
-/-- The differential of a diffeomorphism is bijective at every point. -/
 theorem mfderiv_diffeo_bijective_ECM {EN HN EN' HN' : Type*} [NormedAddCommGroup EN]
     [NormedSpace ℝ EN] [TopologicalSpace HN] [NormedAddCommGroup EN'] [NormedSpace ℝ EN']
     [TopologicalSpace HN'] {I : ModelWithCorners ℝ EN HN} {I' : ModelWithCorners ℝ EN' HN'}
@@ -72,11 +47,9 @@ theorem isCompact_range_circleBase_ECM (hg : IsSmoothEmbedding (𝓡 1) (𝓡 1)
     IsCompact (range g) :=
   isCompact_range hg.contMDiff.continuous
 
-/-- The open image of the circle base. -/
 def circleOpen_ECM (hg : IsSmoothEmbedding (𝓡 1) (𝓡 1) ∞ g) : TopologicalSpace.Opens P.Base :=
   ⟨range g, isOpen_range_circleBase_ECM hg⟩
 
-/-- The circle is diffeomorphic to the open image of its base parametrization. -/
 def circleDiffeo_ECM (hg : IsSmoothEmbedding (𝓡 1) (𝓡 1) ∞ g) :
     Circle ≃ₘ⟮𝓡 1, 𝓡 1⟯ (circleOpen_ECM hg) :=
   hg.diffeomorphOfRangeEq (IsSmoothEmbedding.of_opens (I := 𝓡 1) (n := ∞) (circleOpen_ECM hg))
@@ -88,16 +61,13 @@ theorem val_circleDiffeo_ECM (hg : IsSmoothEmbedding (𝓡 1) (𝓡 1) ∞ g) (z
     (by rw [Subtype.range_coe]; rfl) z
 
 variable (P) in
-/-- The open part of the source over an open set of the base. -/
 def underOpen_ECM (B : Set P.Base) (hB : IsOpen B) : TopologicalSpace.Opens P.source :=
   ⟨P.proj ⁻¹' B, hB.preimage P.proj.continuous⟩
 
-/-- The part of the source over the circle component, as a manifold (open in the source). -/
 abbrev underCircle_ECM (hg : IsSmoothEmbedding (𝓡 1) (𝓡 1) ∞ g) :
     TopologicalSpace.Opens P.source :=
   P.underOpen_ECM (range g) (isOpen_range_circleBase_ECM hg)
 
-/-- The projection of the part of the source over the circle component into the open image. -/
 def projOpen_ECM (hg : IsSmoothEmbedding (𝓡 1) (𝓡 1) ∞ g) (y : underCircle_ECM hg) :
     circleOpen_ECM hg :=
   ⟨P.proj y.1, y.2⟩
@@ -107,7 +77,6 @@ theorem contMDiff_projOpen_ECM (hg : IsSmoothEmbedding (𝓡 1) (𝓡 1) ∞ g) 
   rw [← ContMDiff.subtypeVal_comp_iff (circleOpen_ECM hg)]
   exact P.proj_smooth.comp contMDiff_subtype_val
 
-/-- The circle-valued projection of the part of the source over the circle component. -/
 def projCircle_ECM (hg : IsSmoothEmbedding (𝓡 1) (𝓡 1) ∞ g) (y : underCircle_ECM hg) : Circle :=
   (circleDiffeo_ECM hg).symm (projOpen_ECM hg y)
 
@@ -157,11 +126,9 @@ theorem surjective_mfderiv_projCircle_ECM (hg : IsSmoothEmbedding (𝓡 1) (𝓡
   rw [hcomp, ContinuousLinearMap.coe_comp]
   exact hbij.surjective.comp hsurj
 
-/-- The total space over the circle component. -/
 abbrev TotalC_ECM (hg : IsSmoothEmbedding (𝓡 1) (𝓡 1) ∞ g) : Type u :=
   P.Total_ECM (isOpen_range_circleBase_ECM hg) (isCompact_range_circleBase_ECM hg)
 
-/-- A point of the total space as a point of the part of the source over the circle component. -/
 def toUnder_ECM (hg : IsSmoothEmbedding (𝓡 1) (𝓡 1) ∞ g) (x : TotalC_ECM hg) :
     underCircle_ECM hg :=
   ⟨⟨x.1, P.total_mem_source_ECM x⟩, (mem_overOpen_ECM.mp (P.total_mem_overOpen_ECM x)).2⟩
@@ -185,7 +152,6 @@ theorem mfderiv_toUnder_ECM (hg : IsSmoothEmbedding (𝓡 1) (𝓡 1) ∞ g) (x 
     (U := P.source) (fun y => ((toUnder_ECM (P := P) hg y : underCircle_ECM hg) : P.source)) x
   exact h1.symm.trans h2.symm
 
-/-- The circle-valued projection of the total space over the circle component. -/
 def totalProj_ECM (hg : IsSmoothEmbedding (𝓡 1) (𝓡 1) ∞ g) (x : TotalC_ECM hg) : Circle :=
   projCircle_ECM hg (toUnder_ECM hg x)
 
@@ -214,8 +180,6 @@ theorem totalProj_eq_iff_ECM {hg : IsSmoothEmbedding (𝓡 1) (𝓡 1) ∞ g} {x
     totalProj_ECM hg x = z ↔ P.proj ⟨x.1, P.total_mem_source_ECM x⟩ = g z :=
   projCircle_eq_iff_ECM
 
-/-! ## The fibre disks inside the total space -/
-
 theorem mem_total_of_mem_disk_ECM (hg : IsSmoothEmbedding (𝓡 1) (𝓡 1) ∞ g) {z : Circle}
     {x : W.Carrier}
     (hx : x ∈ Subtype.val '' {y : P.source | P.proj y = g z ∧ P.height y ≤ P.level}) :
@@ -226,7 +190,6 @@ theorem mem_total_of_mem_disk_ECM (hg : IsSmoothEmbedding (𝓡 1) (𝓡 1) ∞ 
   exact ⟨mem_overOpen_ECM.mpr ⟨y.2, by rw [show (⟨y.1, y.2⟩ : P.source) = y from rfl, hy1]; exact
     ⟨z, rfl⟩⟩, by rw [heightExt_apply_ECM]; exact hy2⟩
 
-/-- The lift of a disk over `z` into the total space. -/
 def liftDisk_ECM (hg : IsSmoothEmbedding (𝓡 1) (𝓡 1) ∞ g) {z : Circle}
     {φ : ClosedCell 2 → W.Carrier}
     (hφ : range φ = Subtype.val '' {y : P.source | P.proj y = g z ∧ P.height y ≤ P.level})
@@ -273,8 +236,6 @@ theorem range_liftDisk_ECM (hg : IsSmoothEmbedding (𝓡 1) (𝓡 1) ∞ g) {z :
     obtain ⟨w, hw⟩ := hmem
     exact ⟨w, Subtype.ext hw⟩
 
-/-- The total space over the circle component is connected: the projection to the circle is a
-closed quotient map with connected fibres (the fibre disks). -/
 theorem connectedSpace_totalC_ECM (hg : IsSmoothEmbedding (𝓡 1) (𝓡 1) ∞ g) :
     ConnectedSpace (TotalC_ECM hg) := by
   have hcc : ConnectedSpace (ClosedCell 2) :=
@@ -290,8 +251,6 @@ theorem connectedSpace_totalC_ECM (hg : IsSmoothEmbedding (𝓡 1) (𝓡 1) ∞ 
   have h := hq.isCoinducing.isConnected_preimage_of_isClosed hfib isClosed_univ isConnected_univ
   rw [preimage_univ] at h
   exact connectedSpace_iff_univ.mpr h
-
-/-! ## The boundary curves -/
 
 theorem mfderiv_projCircle_eq_ECM (hg : IsSmoothEmbedding (𝓡 1) (𝓡 1) ∞ g)
     (y : underCircle_ECM hg) :
@@ -409,7 +368,6 @@ theorem surjective_mfderiv_angleHeight_ECM (hg : IsSmoothEmbedding (𝓡 1) (�
     field_simp
   · simp
 
-/-- The differential of `Circle.exp` at the local angle of the projection is nonzero. -/
 theorem mfderiv_exp_angle_ne_zero_ECM (hg : IsSmoothEmbedding (𝓡 1) (𝓡 1) ∞ g)
     (y : underCircle_ECM hg) {θ : underCircle_ECM hg → ℝ}
     (hθ : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ θ)
@@ -438,8 +396,6 @@ theorem mfderiv_exp_angle_ne_zero_ECM (hg : IsSmoothEmbedding (𝓡 1) (𝓡 1) 
   have h00 := congrArg (fun z : E1 => z 0) h2
   simp at h00
 
-/-- A point of the part of the source over the circle component, of height at most the level, as a
-point of the total space. -/
 def ofUnder_ECM (hg : IsSmoothEmbedding (𝓡 1) (𝓡 1) ∞ g) (z : underCircle_ECM hg)
     (h : P.height z.1 ≤ P.level) : TotalC_ECM hg :=
   ⟨z.1.1, sublevelFn_le_iff_ECM.mpr ⟨mem_overOpen_ECM.mpr ⟨z.1.2, z.2⟩,
@@ -449,9 +405,6 @@ theorem toUnder_ofUnder_ECM (hg : IsSmoothEmbedding (𝓡 1) (𝓡 1) ∞ g) (z 
     (h : P.height z.1 ≤ P.level) : toUnder_ECM hg (ofUnder_ECM hg z h) = z :=
   rfl
 
-/-- **The boundary curves** (curve form of the submersion on the boundary): through every boundary
-point of the total space runs a smooth curve inside the boundary along which the projection to the
-circle has nonzero velocity. -/
 theorem exists_boundaryCurve_ECM (hg : IsSmoothEmbedding (𝓡 1) (𝓡 1) ∞ g) (x : TotalC_ECM hg)
     (hx : (𝓡∂ 3).IsBoundaryPoint x) :
     ∃ γ : ℝ → TotalC_ECM hg, ContMDiff 𝓘(ℝ, ℝ) (𝓡∂ 3) ∞ γ ∧ γ 0 = x ∧
@@ -569,4 +522,4 @@ theorem exists_boundaryCurve_ECM (hg : IsSmoothEmbedding (𝓡 1) (𝓡 1) ∞ g
 
 end EdgeBundle
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

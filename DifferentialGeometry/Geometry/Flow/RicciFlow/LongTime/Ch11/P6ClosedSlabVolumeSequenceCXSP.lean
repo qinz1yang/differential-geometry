@@ -4,23 +4,16 @@ import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Defs
 
 set_option autoImplicit false
 
-/-!
-# CX-SPINE G12：closed-slab 序列的 compactness volume 槽
-
-消费 G3 的 local jets 输出，仅取 order 0；canonical base、capTube chart 和同分支
-scalar gap 必须由当前 Claim 2 序列提供。a、κ在 n 之前，输出逐字保持原 hvol 预算。
--/
-
 noncomputable section
 
 open Set Filter DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff ENNReal Topology
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -34,7 +27,6 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact
 
-/-- 原 G3 local-jets 结论和实际 canonical base 生产相同量词次序的 hvol。 -/
 theorem closed_slab_volume_window_of_jets_CXSP
     (P : ℕ → OrientedThreeStage.{u}) (b s : ℕ → ℝ)
     (A : ∀ n, (P n).ClosedSlab (b n) (s n)) (Q : ℕ → ℝ) (hQ : ∀ n, 0 < Q n)
@@ -78,4 +70,4 @@ theorem closed_slab_volume_window_of_jets_CXSP
   rw [metricRm04_apply] at h
   exact h
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

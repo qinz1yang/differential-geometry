@@ -17,7 +17,7 @@ open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Topology
 open scoped Manifold ContDiff _root_.Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
@@ -143,7 +143,6 @@ theorem bddAbove_scalar_spatialNeck_centers_of_nonnegative
   exact not_tendsto_scalar_spatialNeck_centers_of_nonnegative
     (fun n => W (idx n)) hEnorm hsmall hsec hdiverges
 
-
 theorem bddAbove_scalar_spatialNeck_centers
     {h : SmoothRiemannianMetric I N} {marks : ℕ → SpatialNeckSphere}
     {centers : ℕ → N} {epsilon : ℝ}
@@ -154,4 +153,4 @@ theorem bddAbove_scalar_spatialNeck_centers
     BddAbove (range (fun i => metricScalarAt (I := I) h (centers i))) := by
   exact bddAbove_scalar_spatialNeck_centers_of_nonnegative W hEnorm hsmall hsec.toNonnegative
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

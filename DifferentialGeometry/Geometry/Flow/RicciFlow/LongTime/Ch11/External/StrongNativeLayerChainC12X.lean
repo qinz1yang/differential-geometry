@@ -2,39 +2,17 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.External.Stron
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialStepRetention
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialChain
 
-/-!
-# Native layer on the prepared chain (C12X, S16 G6, part b)
-
-`hnative_of_classFull_C12X` proves the native hypothesis `hnative` frozen by O-C12X-S16D
-(`state-O-C12X-S16D.md`, `[FROZEN] G6 interface`) for the old native `(W m).oldNative` of every
-retention step (astra `Kplus`), threshold `((S.state m).radius ^ 2)⁻¹`, accuracy `C.epsilon` on the
-diagonal, constants `C1 C2`.
-
-Per step `m` the native layer `native_strongFull_of_classFull_C12X` is applied to the prepared
-class `(S.state m).prepared` (`P₀ g₀` = native stage / metric, `B = 3 ^ m - shift`, `κ` = class
-`kappa`, thresholds `qcan ≤ qs` of the class; noncollapsing from `prepared.control`, estimates
-`oldNative_estimates`).  Its constants are chosen per step (`choose`); what remains explicit:
-
-* `C.epsilon ≤ εStrong_C12X` (binder `hεs`);
-* smallness of the prepared class against the class constants of step `m`;
-* `C1hOf m ≤ C1`, `C2hOf m ≤ C2`, `qhOf m ≤ ((S.state m).radius ^ 2)⁻¹` (R-S16 D-1: no uniform
-  constants here).  Pinching is not a hypothesis (Hamilton–Ivey, inside the native layer);
-  `qs ≤ qhOf m` is part of the output (threshold alignment R-S16 D-4).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
-namespace GC.GeneralFlow
+namespace DifferentialGeometry.RicciFlow.Surgery
 
 universe u
 
-/-- **S16 G6**: the frozen `hnative` of O-C12X-S16D from the class Full theorem, with the per-step
-class constants exhibited and the remaining premises (smallness, constant comparison) explicit. -/
 theorem hnative_of_classFull_C12X {pBase : CutoffParameters} {C : ClosedBirthConstants}
     {P : OrientedThreeStage.{u}} {g : P.Metric} (S : PreparedSpatialChain pBase C P g)
     (εcut Dcut : ℕ → ℝ) (mcut : ℕ → ℕ)
@@ -85,38 +63,6 @@ theorem hnative_of_classFull_C12X {pBase : CutoffParameters} {C : ClosedBirthCon
     fun hfinal => RetainedCoreHistory.stronglyCanonicalBeforeFull_mono_C12X hC1 hC2 hq
       (hfin hfinal)⟩
 
-/-- Consumer (type alignment): the conclusion is the frozen S16D `hnative` binder, verbatim
-(text copied from `build-logs/scratch/O-C12X-S16D/G6iface.lean`); a premise-free use projects it
-to the tree's truncated `EventSlabsStronglyCanonical` on every old native. -/
-example {pBase : CutoffParameters} {C : ClosedBirthConstants} {P : OrientedThreeStage.{u}}
-    {g : P.Metric} (S : PreparedSpatialChain pBase C P g) (εcut Dcut : ℕ → ℝ) (mcut : ℕ → ℕ)
-    (W : ∀ m, PreparedSpatialStepRetention (S.state m) (S.state (m + 1))
-      (S.accuracy m) (1 / ((m : ℝ) + 2)) (εcut m) (Dcut m) (mcut m))
-    (C1 C2 : ℝ) (hεs : C.epsilon ≤ εStrong_C12X.{u}) :
-    ∃ (C1hOf C2hOf qhOf δmaxOf ρmaxOf εcapOf DcapOf : ℕ → ℝ) (mcapOf : ℕ → ℕ),
-      (∀ m, (S.state m).prepared.parameters.modelAccuracy ≤ εcapOf m ∧
-          DcapOf m ≤ (S.state m).prepared.parameters.modelRadius ∧
-          mcapOf m ≤ (S.state m).prepared.parameters.modelOrder ∧
-          (S.state m).prepared.deltaBound ≤ δmaxOf m ∧
-          (S.state m).prepared.radiusBound ≤ ρmaxOf m) →
-      (∀ m, C1hOf m ≤ C1 ∧ C2hOf m ≤ C2 ∧ qhOf m ≤ ((S.state m).radius ^ 2)⁻¹) →
-      (∀ m : ℕ,
-        (W m).oldNative.EventSlabsStronglyCanonicalFull_C12X C.epsilon C.epsilon C1 C2
-          (((S.state m).radius ^ 2)⁻¹) (Fin.last (W m).oldNative.eventCount) ∧
-        ∀ hfinal : (W m).oldNative.time (Fin.last (W m).oldNative.eventCount) <
-            (W m).oldNative.horizon,
-          (W m).oldNative.StronglyCanonicalBeforeFull_C12X
-            (Fin.last (W m).oldNative.eventCount)
-            (((W m).oldNative.finalSlab hfinal).restrictIncoming le_rfl hfinal le_rfl)
-            C.epsilon C.epsilon C1 C2 (((S.state m).radius ^ 2)⁻¹) (W m).oldNative.horizon) ∧
-      ∀ m : ℕ, (W m).oldNative.EventSlabsStronglyCanonical C.epsilon C.epsilon C1 C2
-          (((S.state m).radius ^ 2)⁻¹) (Fin.last (W m).oldNative.eventCount) := by
-  obtain ⟨C1hOf, C2hOf, qhOf, δmaxOf, ρmaxOf, εcapOf, DcapOf, mcapOf, -, h⟩ :=
-    hnative_of_classFull_C12X S εcut Dcut mcut W C1 C2 hεs
-  refine ⟨C1hOf, C2hOf, qhOf, δmaxOf, ρmaxOf, εcapOf, DcapOf, mcapOf, fun hsmall hQ => ?_⟩
-  have hnative := h hsmall hQ
-  exact ⟨hnative, fun m => (hnative m).1.toEventSlabsStronglyCanonical⟩
-
-end GC.GeneralFlow
+end DifferentialGeometry.RicciFlow.Surgery
 
 end

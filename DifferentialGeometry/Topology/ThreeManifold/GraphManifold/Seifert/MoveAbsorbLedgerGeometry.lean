@@ -1,22 +1,13 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveMergeLedgerLocal
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MergedSolidTorus
 
-/-!
-# Actual selected absorption geometry in a mixed stage
-
-The original solid piece and annulus host form a solid product after their selected seam is
-joined. The collar-stretch construction uses only these two non-frozen product certificates.
-The actual region identification then transports the whole diffeomorphism to the selected
-quotient carrier, without assigning product structures to any frozen piece.
--/
-
 set_option autoImplicit false
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Set Function
 open scoped Manifold ContDiff Topology
 universe u
-namespace GC.Seifert.RelativeNormalization
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization
 namespace MixedStage
 variable {Q : ConnectedClosedOrientedManifold.{u} 3} {σ : MixedStage Q}
   {j : Fin σ.toTorus.pairing.count} {b : Bool}
@@ -494,7 +485,6 @@ theorem IsAbsorbSeam.exists_diffeomorph_region (h : σ.IsAbsorbSeam j b)
     hFc hℓloc hFloc hℓinj hFinj.injOn hdisj hcover
   exact ⟨Φ⟩
 
-
 theorem exists_selectedAbsorbProduct (σ : MixedStage Q)
     (j : Fin σ.toTorus.pairing.count) (b : Bool) (h : σ.IsAbsorbSeam j b) :
     ∃ B : PlanarBase.{u} 1,
@@ -510,4 +500,4 @@ theorem exists_selectedAbsorbProduct (σ : MixedStage Q)
     (σ.selectedRegionDiffeomorph j (fun k hl hr => h.eq_of_internal hl hr)))⟩⟩
 
 end MixedStage
-end GC.Seifert.RelativeNormalization
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization

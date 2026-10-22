@@ -9,7 +9,7 @@ open Set Filter
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.RetainedCoreHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory
 
 universe u
 
@@ -150,4 +150,4 @@ theorem exists_eventually_terminal_scalar_bound_at_distance_of_mem_hornHalfRange
     (fun n => (hcan n).spatiallyCanonicalBefore) hslabs hder hgrad hpinch hpinchG hnc
     ((Real.tendsto_sqrt_atTop.comp hRtend).const_mul_atTop hρ) D hD hsupply
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.RetainedCoreHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory

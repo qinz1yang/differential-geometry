@@ -7,7 +7,7 @@ open Set Metric Filter Topology
 
 namespace DifferentialGeometry.Geometry.Comparison.Toponogov
 
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 theorem direction_covering_and_dimH_of_local_comparison_and_dimH
     {X : Type*} [m : MetricSpace X] [CompleteSpace X]
@@ -91,7 +91,5 @@ theorem direction_covering_and_dimH_of_intrinsic_eight_comparison_and_dimH
   intro z hz
   exact (exists_local_fourPointComparison_intrinsicBall_iff hcurves p
     (by positivity : 0 < 8 * R) ⟨z, hz⟩).mp (hlocal ⟨z, hz⟩)
-
-
 
 end DifferentialGeometry.Geometry.Comparison.Toponogov

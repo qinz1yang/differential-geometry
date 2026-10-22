@@ -20,9 +20,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsManifold I ∞ M] [T2Space M] [T2Space (TangentBundle I M)]
   [SigmaCompactSpace M]
 
-/-- A volume-tested ball in a complete three-dimensional manifold supplies a
-fixed smaller seed at the same center, with its full sectional lower bound.
-The volume coefficient is independent of both radii and of the metric. -/
 theorem sectional_and_volume_lower_of_tested_ball
     (g : SmoothRiemannianMetric I M) (hg : RiemannianMetricComplete g)
     (hdim : Module.finrank ℝ E = 3) (p : M) {b r w : ℝ}

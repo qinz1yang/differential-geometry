@@ -7,7 +7,7 @@ noncomputable section
 open Bundle Manifold Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Soliton
+namespace DifferentialGeometry.RicciFlow.Soliton
 
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Operator
@@ -63,4 +63,4 @@ theorem canonicalMetric_const
       scaleMetric (1 - sigma * t) (mem_canonicalTimeDomain_iff.mp ht) g := by
   rw [canonicalMetric, canonicalFlowDiffeomorph_const, Diffeomorph.pullbackMetric_refl]
 
-end DifferentialGeometry.PDE.RicciFlow.Soliton
+end DifferentialGeometry.RicciFlow.Soliton

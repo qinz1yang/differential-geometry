@@ -1,21 +1,13 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PrimitiveFillingData
 
-/-!
-# Actual maps on the disjoint cut components
-
-Diffeomorphisms of the actual compact cut pieces combine to a diffeomorphism of the entire cut
-carrier. The formulas preserve the supplied piece maps, rather than choosing an unrelated carrier
-identification. Smoothness follows on each open component of the finite disjoint partition.
--/
-
 set_option autoImplicit false
 noncomputable section
 open Set
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 universe u
 
-namespace GC.Seifert.PrimitiveFillingComponents
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.PrimitiveFillingComponents
 
 variable {C C' : CompactCarrier.{u}}
 
@@ -125,4 +117,4 @@ theorem diffeomorph_image_piece (i : Fin D.count) :
     rw [diffeomorph_piece D D' e f i ((f i).symm ⟨y, hy⟩)]
     exact congrArg Subtype.val ((f i).apply_symm_apply ⟨y, hy⟩)
 
-end GC.Seifert.PrimitiveFillingComponents
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.PrimitiveFillingComponents

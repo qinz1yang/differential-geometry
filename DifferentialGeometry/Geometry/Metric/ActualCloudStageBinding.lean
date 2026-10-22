@@ -2,29 +2,15 @@ import DifferentialGeometry.Geometry.Metric.ActualCloudContributorLocality
 import DifferentialGeometry.Geometry.Metric.ActualCloudStagePreservation
 import DifferentialGeometry.Geometry.Metric.MarkerCloudApplications
 
-/-! CFS29 bound to the actual large-cloud smoothing (CFS11–CFS14 via
-`exists_large_cloud_nearest_map_affine_marker_locality`, ratio constant `B = 5/3`).
-
-* its large-scale control (MCb) at its OWN buffer `128 ε⁻¹` is discharged by CFS07/CFS26
-  (`markerChosenRadius_local_scale_control`, `128 ε⁻¹ Σ ≤ 1/5` from `Σ ≤ ε/640`);
-* its contributor hypothesis is discharged by CFS28 for the pruned (PP) planes, so the actual nearest map has zero
-  small blocks on every core ball (`actualCloud_nearest_map_small_marker_locality`);
-* with `P_j = π_{Q_j} ∘ p`, CFS29's stage kernel gives the preservation of the small originally zero markers by the
-  actual blended adjustment (`actualCloud_stage_preserves_small_markers`).
-The cloud approximation by the pruned planes, their dimension and the finite radius bounds remain explicit
-hypotheses (the FC23/FC27 rough producers with CFS27's pruning). -/
-
 set_option autoImplicit false
 noncomputable section
 open Set Metric DifferentialGeometry.Analysis
 open scoped BigOperators
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 universe u v w x
 
-/-- The actual CFS14 nearest map (literal weights, spectral projector and section) keeps every small block zero on
-each core ball, for the pruned (PP) planes and radii `Σ ρ(select ·)`. -/
 theorem actualCloud_nearest_map_small_marker_locality
     (k : ℕ) (ε : ℝ) (hε : 0 < ε) (hεsmall : ε ≤ 1 / 10) :
     ∃ δ₀ : ℝ, 0 < δ₀ ∧
@@ -90,9 +76,6 @@ theorem actualCloud_nearest_map_small_marker_locality
     hsupport hblock hb hσ.le hσb select model ref Tm q y hq (hselT y (hST hy)) c
     (hselT c (hST (hIS hc))) (hmodel c (hIS hc)) (hfullref c (hIS hc)) hmeet i hi
 
-/-- CFS29 for the actual stage: with the stage projection `π_{Q_j} ∘ p` of the actual CFS14 nearest map `p`, every
-blended adjustment whose cutoff localizes the original point to the stage core and whose preceding error is at
-most `3Σ/10 · ρ` preserves the zero small markers. -/
 theorem actualCloud_stage_preserves_small_markers
     (k : ℕ) (ε : ℝ) (hε : 0 < ε) (hεsmall : ε ≤ 1 / 10) :
     ∃ δ₀ : ℝ, 0 < δ₀ ∧
@@ -173,4 +156,4 @@ theorem actualCloud_stage_preserves_small_markers
       (Submodule.le_orthogonal_orthogonal Qj).trans (Submodule.orthogonal_le hVQ)
     exact ((V i).starProjection_apply_eq_zero_iff).mpr (hQV (Qj.starProjection_apply_mem _))
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

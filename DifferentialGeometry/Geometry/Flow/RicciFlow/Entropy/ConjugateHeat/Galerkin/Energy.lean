@@ -2,7 +2,8 @@ import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.Galerkin.E
 import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Bounds.IteratedCovariantDerivative
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.ConjugateHeat.Critical.Tame
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.ConjugateHeat.Galerkin.Basic
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.Analysis.Spectral
+
+open DifferentialGeometry.RicciFlow DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
@@ -13,7 +14,7 @@ open Bundle Filter MeasureTheory Set
 open scoped Manifold Topology ContDiff ENNReal BigOperators
   RealInnerProductSpace InnerProductSpace NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Entropy
+namespace DifferentialGeometry.RicciFlow.Entropy
 
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 
@@ -424,6 +425,6 @@ theorem scalar_galerkin_bound
     (fun n s hs => hcrit n s (hIccC hs))
     (fun s hs => hball (htball s hs))
 
-end DifferentialGeometry.PDE.RicciFlow.Entropy
+end DifferentialGeometry.RicciFlow.Entropy
 
 end

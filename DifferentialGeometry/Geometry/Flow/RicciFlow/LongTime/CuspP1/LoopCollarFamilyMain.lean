@@ -4,9 +4,9 @@ set_option autoImplicit false
 noncomputable section
 open Set Function
 open scoped Manifold ContDiff Topology
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-open GC.Endpoint GC.GraphManifold DifferentialGeometry DifferentialGeometry.Topology
+open DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry DifferentialGeometry.Topology
   DifferentialGeometry.Geometry.Hyperbolic
 
 universe u v
@@ -18,11 +18,9 @@ variable {M : Type u} [TopologicalSpace M] {I : Type v}
   (T : ∀ i, HyperbolicTruncation (H i)) (D : ∀ i, Set (H i).Carrier)
   (f : ∀ i, (H i).Carrier → M) (c : ℝ)
 
-/-- The rescaled, reindexed bicollar map on `(ι × Torus) × ℝ`. -/
 def sigmaFun_LTP1 : (TorusIdx_LTP1 T × Torus) × ℝ → M := fun p =>
   f p.1.1.1 (bicollar_LTP1 (T p.1.1.1) p.1.1.2 (p.1.2, c * p.2))
 
-/-- Source `-1 < s < 1`. -/
 def sigmaSource_LTP1 : Set ((TorusIdx_LTP1 T × Torus) × ℝ) := {p | -1 < p.2 ∧ p.2 < 1}
 
 theorem isOpen_sigmaSource_LTP1 : IsOpen (sigmaSource_LTP1 T) :=
@@ -103,4 +101,4 @@ theorem injOn_sigmaFun_LTP1 : InjOn (sigmaFun_LTP1 T f c) (sigmaSource_LTP1 T) :
 
 end FamilyMain
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

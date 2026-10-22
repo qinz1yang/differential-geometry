@@ -3,11 +3,10 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Acti
 
 noncomputable section
 
-
 open Bundle Manifold Set DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff RealInnerProductSpace BigOperators
 
-namespace DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Analysis.Parabolic
@@ -20,7 +19,7 @@ open DifferentialGeometry.Tensor.RSTensor
 open DifferentialGeometry.Integral.Connection
 open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.PDE.DeTurck.RicciLinearization
+open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
 
 variable
@@ -326,6 +325,6 @@ theorem ricciDeTurck_remainder_centered_commutator_decomposition
   simpa only [gs, R0, K0, LT, HT, HLT, Q, Z, Cross, PairComm, C, J,
     A, B, G, Tr, P20, P11L, P11R] using hfinal
 
-end DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 end

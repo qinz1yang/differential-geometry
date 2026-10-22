@@ -88,7 +88,6 @@ theorem riemannianBallOf_volume_le_of_small_ball
       rw [ENNReal.ofReal_mul heps, ENNReal.ofReal_mul heps]
       ac_rfl
 
-
 theorem tendsto_riemannianBallOf_volume_zero_of_small_rescaled_balls
     {α : Type*} {l : Filter α}
     (N : α → Type*) [∀ i, TopologicalSpace (N i)] [∀ i, ChartedSpace H (N i)]

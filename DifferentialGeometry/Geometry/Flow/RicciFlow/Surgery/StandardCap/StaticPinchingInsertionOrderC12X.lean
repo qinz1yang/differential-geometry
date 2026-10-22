@@ -1,15 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticPinchingInsertion
 
-/-!
-# Static pinching insertion at a general order (C12X)
-
-`exists_staticInsertion_with_additional_properties` (StaticPinchingInsertion) takes its insertion
-datum at the fixed order `m + 4`.  The underlying estimates (pinching, model-window error, cap
-derivative bounds) already hold at every order `k` above their thresholds, so the same witness and
-the same additional properties exist for every datum of order `k ≥ m + 4`, with the threshold `δ₀`
-still depending only on `(D, m, ε)`.  This is step 1 of the S10 window-order parametrization.
--/
-
 set_option autoImplicit false
 noncomputable section
 open Set Function Bundle Manifold TopologicalSpace DifferentialGeometry
@@ -19,7 +9,7 @@ open DifferentialGeometry.Geometry.Curvature.DimensionThree
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Topology.Manifold.Attachment
 open scoped Manifold ContDiff Topology ENNReal
-namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.StandardCap
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
 private local instance : NeZero (Module.finrank ℝ E3) := ⟨by simp⟩
@@ -31,7 +21,6 @@ private local instance quotientIsManifold {B : ℝ} {hB : 0 < B} :
 private local instance quotientT2Space {B : ℝ} {hB : 0 < B} :
     T2Space (InsertionQuotient hB) := radialCapAttachment_t2Space transitionEnd_pos hB
 
-/-- `exists_uniform_positiveCoordinate_static_estimates` at every datum order `k ≥ m + 4`. -/
 theorem exists_uniform_positiveCoordinate_static_estimates_order_C12X :
     ∃ C : ℕ → ℝ, (∀ j, 0 < C j) ∧ ∃ (A : ℝ) (hA : 0 < A), 2 * A < 1 / 2 ∧
       ∀ (D : ℝ), 0 < D → ∀ (m : ℕ) (ε : ℝ), 0 < ε →
@@ -96,8 +85,6 @@ theorem exists_uniform_positiveCoordinate_static_estimates_order_C12X :
   obtain ⟨hR, hHI⟩ := hb k (by omega) g x₀ d
   exact ⟨hwbound k (by omega) g x₀ d, hR, hHI, hcbound k (by omega) g x₀ d⟩
 
-/-- `exists_staticInsertion_with_additional_properties` for every datum order `k ≥ m + 4`; the
-constants `C`, `A` and the threshold `δ₀ = δ₀ (D, m, ε)` do not depend on `k`. -/
 theorem exists_staticInsertion_with_additional_properties_order_C12X :
     ∃ C : ℕ → ℝ, (∀ j, 0 < C j) ∧ ∃ (A : ℝ) (hA : 0 < A), 2 * A < 1 / 2 ∧
       ∀ (D : ℝ), 0 < D → ∀ (m : ℕ) (ε : ℝ), 0 < ε →
@@ -142,4 +129,4 @@ theorem exists_staticInsertion_with_additional_properties_order_C12X :
     rw [he]
     exact hin _
 
-end DifferentialGeometry.PDE.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.StandardCap

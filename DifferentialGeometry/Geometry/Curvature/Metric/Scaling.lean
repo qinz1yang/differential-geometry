@@ -187,7 +187,6 @@ theorem ricciSharp_scaleMetric
     smul_apply, smul_eq_mul, inner_ricciSharp]
   field_simp
 
-
 omit [BoundarylessManifold I M] in
 theorem metricRm04At_scaleMetric_inv_sqrt_smul
     (c : ℝ) (hc : 0 < c) (g : SmoothRiemannianMetric I M) (x : M)
@@ -207,7 +206,6 @@ theorem metricRm04At_scaleMetric_inv_sqrt_smul
     rw [inv_pow, hfour]
     field_simp
   rw [← mul_assoc, hw]
-
 
 end
 

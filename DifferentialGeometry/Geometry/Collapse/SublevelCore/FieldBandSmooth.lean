@@ -4,39 +4,6 @@ import DifferentialGeometry.Topology.Morse.SublevelInclusion
 import DifferentialGeometry.Topology.Morse.CriticalPoint
 import Mathlib.Geometry.Manifold.Instances.Icc
 
-/-!
-# LC33 and LC46 in the smooth category: a diffeomorphism of manifolds with boundary
-
-Blueprint LC33 (`master207A.tex:21422`) and LC46 (`:22259`) state that the product coordinates
-`Σ × [a, b] → K` of the band `K = η⁻¹[a, b]` over a level `Σ = η⁻¹(c)` form a DIFFEOMORPHISM of
-manifolds with boundary. The accepted modules export a jointly smooth ambient flow and a
-HOMEOMORPHISM of subtypes (`exists_field_band_product`, `radialBand_gradient_product`). This file
-installs the smooth structures and exports the diffeomorphism (review of the wave-3 sheets):
-
-* the level `Σ` carries the regular-level structure of the Morse library
-  (`Morse.manifoldLevelSetChartedSpace`, model `MorseModel m`, no boundary);
-* the band `K` carries the regular-sublevel structure of `(f - a)(f - b) ≤ 0`
-  (`Morse.manifoldSublevelChartedSpace`, model `MorseHalfSpace m`), whose boundary points are
-  exactly the two levels `a`, `b` (`a < b` is required, so `a = b` is excluded);
-* `Icc a b` carries Mathlib's structure (`Fact (a < b)`).
-
-All three are embedded: their inclusions into `M` are smooth, and smooth maps into them are the
-ambient smooth maps landing in them (`Morse.contMDiff_levelSet_factor`,
-`Morse.contMDiff_sublevelCorestrict`, `contMDiff_iff_comp_subtypeVal_Icc`). The diffeomorphism
-`(x, u) ↦ Φ (u - c) x`, inverse `y ↦ (Φ (c - η y) y, η y)`, is smooth in both directions because
-the flow `Φ` is jointly smooth. The model space `E` is arbitrary (`finrank ℝ E = m + 1`): the Morse
-library is applied to the model `I.transContinuousLinearEquiv e`, `e : E ≃L[ℝ] MorseModel (m + 1)`.
-
-* `exists_flowBand_diffeomorph` (kernel): a globally smooth `f`, regular on its band, and any
-  jointly smooth flow with the band value property.
-* `exists_field_band_diffeomorph` (LC46): `η` smooth near its band, a field `Y` with
-  `dη(Y) > 0` on the band; the LC46 flow clauses and the smooth product for the same flow.
-* `radialBand_gradient_diffeomorph` (LC33, PC Riemannian setting): every clause of
-  `radialBand_gradient_product` (speed bound, track estimate) and the smooth product for the same flow.
-
-The Morse library is stated in universe `0`, hence `E H M : Type`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -55,7 +22,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
 omit [TopologicalSpace M] in
-/-- The band `f⁻¹[a, b]` is the sublevel `(f - a)(f - b) ≤ 0`. -/
 theorem sublevel_bandDefiningFunction (f : M → ℝ) {a b : ℝ} (hab : a ≤ b) :
     sublevel (fun x => (f x - a) * (f x - b)) 0 = f ⁻¹' Icc a b := by
   ext x
@@ -66,8 +32,6 @@ theorem sublevel_bandDefiningFunction (f : M → ℝ) {a b : ℝ} (hab : a ≤ b
   · intro h
     exact Or.inl ⟨sub_nonneg.mpr h.1, sub_nonpos.mpr h.2⟩
 
-/-- The defining function `(f - a)(f - b)` of the band is regular at `0` when `f` is regular at
-the levels `a ≠ b`. -/
 theorem bandDefiningFunction_regular {f : M → ℝ} {a b : ℝ} (hab : a < b) {x : M}
     (hfx : MDifferentiableAt I 𝓘(ℝ, ℝ) f x) (hx : (f x - a) * (f x - b) = 0)
     (hreg : ¬ IsCriticalPointAt I f x) :
@@ -106,8 +70,6 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensiona
   {H : Type} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-/-- The smooth product with the level and the band given as arbitrary sets equal to the regular
-level and to the regular sublevel of the defining function. -/
 private theorem flowBand_aux {m : ℕ} (hdim : Module.finrank ℝ E = m + 1) {f : M → ℝ}
     (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {a b c : ℝ} (hab : a < b) (hc : c ∈ Icc a b)
     (hreg : ∀ x, f x ∈ Icc a b → ¬ IsCriticalPointAt I f x) {Φ : ℝ → M → M}
@@ -166,7 +128,6 @@ private theorem flowBand_aux {m : ℕ} (hdim : Module.finrank ℝ E = m + 1) {f 
   have hincB : ContMDiff (morseModelWithCornersHalfSpace m) J ∞
       (fun y : SublevelSpace g 0 => (y : M)) :=
     contMDiff_manifoldSublevelInclusion (I := J) g 0 hgJ hregg
-  -- the two maps
   have hlev : ∀ x : ↥({x | f x = c} : Set M), f x = c := fun x => x.2
   have hfwd : ∀ p : ↥({x | f x = c} : Set M) × Icc a b, g (Φ ((p.2 : ℝ) - c) p.1) ≤ 0 := by
     intro p
@@ -223,11 +184,6 @@ private theorem flowBand_aux {m : ℕ} (hdim : Module.finrank ℝ E = m + 1) {f 
   rw [manifoldSublevel_isBoundaryPoint_iff J g 0 hgJ hregg y]
   exact mul_eq_zero.trans (or_congr sub_eq_zero sub_eq_zero)
 
-/-- **Smooth product of a regular band along a flow (kernel).** Let `f` be smooth, regular on
-its band `f⁻¹[a, b]` (`a < b`), `c ∈ [a, b]`, and let `Φ` be a jointly smooth flow with
-`f (Φ (s - f x) x) = s` for `x` in the band and `s ∈ [a, b]`. The level `f⁻¹(c)` (a manifold),
-the band (a manifold with boundary `f⁻¹{a, b}`) and `Icc a b` carry embedded smooth structures,
-and `(x, u) ↦ Φ (u - c) x` is a diffeomorphism `f⁻¹(c) × [a, b] ≅ f⁻¹[a, b]`. -/
 theorem exists_flowBand_diffeomorph {m : ℕ} (hdim : Module.finrank ℝ E = m + 1) {f : M → ℝ}
     (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {a b c : ℝ} (hab : a < b) (hc : c ∈ Icc a b)
     (hreg : ∀ x, f x ∈ Icc a b → ¬ IsCriticalPointAt I f x) {Φ : ℝ → M → M}
@@ -262,11 +218,6 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensiona
   {M : Type} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
-/-- **Smooth product for a function smooth only near its band.** `η` continuous, smooth on an
-open `W` containing its compact band `η⁻¹[a, b]` (`a < b`), with nonzero differential on the band,
-and a jointly smooth flow `Φ` with `η (Φ (s - η x) x) = s` on the band: the level `η⁻¹(c)`, the band
-and `Icc a b` carry embedded smooth structures (boundary of the band = levels `a`, `b`), and
-`(x, u) ↦ Φ (u - c) x` is a diffeomorphism `η⁻¹(c) × [a, b] ≅ η⁻¹[a, b]`. -/
 theorem exists_flowBand_diffeomorph_of_contMDiffOn {m : ℕ} (hdim : Module.finrank ℝ E = m + 1)
     {η : M → ℝ} (hη : Continuous η) {W : Set M} (hW : IsOpen W)
     (hηW : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ η W) {a b c : ℝ} (hab : a < b) (hc : c ∈ Icc a b)
@@ -336,10 +287,6 @@ private theorem mfderiv_ne_zero_of_mvfderiv_pos {η : M → ℝ} {x : M}
     rfl
   linarith
 
-/-- **LC46 in the smooth category.** For `η` smooth on an open `W` containing its compact band
-`K = η⁻¹[a, b]` (`a < b`), and a field `Y` smooth on `W` with `dη(Y) > 0` on `K`: the flow `Φ` of
-LC46 (all clauses of `exists_field_band_product_of_contMDiffOn`) and, for this same flow, the
-diffeomorphism of manifolds with boundary `η⁻¹(c) × [a, b] ≅ K`, `(x, s) ↦ Φ (s - c) x`. -/
 theorem exists_field_band_diffeomorph {m : ℕ} (hdim : Module.finrank ℝ E = m + 1) {η : M → ℝ}
     (hη : Continuous η) {W : Set M} (hW : IsOpen W) (hηW : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ η W)
     {a b c : ℝ} (hab : a < b) (hc : c ∈ Icc a b) (hK : IsCompact (η ⁻¹' Icc a b))
@@ -397,12 +344,6 @@ variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
-/-- **LC33 in the smooth category** (PC Riemannian setting, LC30 radial function `η`). The flow `Φ`
-of `X = ∇η / |∇η|²` of `radialBand_gradient_product`, with its velocity, speed bound
-`|X| ≤ (1-ε)⁻¹` and track estimate `c_ε = (1-2ε)/(1-ε)`, and, for this same flow, the
-diffeomorphism of manifolds with boundary `F : η⁻¹(1) × [1/8, 3] ≅ η⁻¹[1/8, 3]`,
-`F (x, u) = Φ (u - 1) x`, `F⁻¹ y = (Φ (1 - η y) y, η y)`; the level `η⁻¹(1)` carries its regular-level
-structure, the band its regular-domain structure with boundary `η⁻¹{1/8, 3}`. -/
 theorem radialBand_gradient_diffeomorph {m : ℕ} (hdim : Module.finrank ℝ E = m + 1)
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g) {p : M}
     {η : M → ℝ} {ε : ℝ≥0} {e : ℝ} (hε1 : (ε : ℝ) < 1) (he : e < 1 / 40)

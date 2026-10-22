@@ -7,7 +7,7 @@ open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal BigOperators NNReal
   RealInnerProductSpace InnerProductSpace
 
-namespace DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.L2
@@ -273,6 +273,6 @@ theorem projSolution_fixed {a T : ℝ} (hT : 0 ≤ T) (N : ℕ)
   · rw [ite_eq_right hi,
       projSolution_mode_zero (I := I) (M := M) g hT N h_compact f hi]
 
-end DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 end

@@ -8,7 +8,7 @@ noncomputable section
 open Set Filter
 open scoped Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -115,4 +115,4 @@ theorem historyReducedJacobian_le_of_le {hle : first ≤ last} (hfk : first ≤ 
     rfl, ← historyReducedJacobianAlong_eq Z hv₁ h12 hkl hk _ rfl]
   exact historyReducedJacobianAlong_antitoneOn hfloor Z hZ ⟨hv₁, h12⟩ ⟨hv₂, le_rfl⟩ h12
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

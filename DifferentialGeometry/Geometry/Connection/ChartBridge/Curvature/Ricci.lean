@@ -9,7 +9,6 @@ noncomputable section
 open Bundle Manifold Set FiberBundle
 open scoped Manifold Topology ContDiff
 
-
 namespace DifferentialGeometry
 namespace Geometry
 namespace Connection

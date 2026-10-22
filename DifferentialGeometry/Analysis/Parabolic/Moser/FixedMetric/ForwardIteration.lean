@@ -3,7 +3,6 @@ import DifferentialGeometry.Analysis.Parabolic.Moser.Core.Cutoff
 import DifferentialGeometry.Analysis.Parabolic.Moser.Core.ReverseHolder
 import DifferentialGeometry.Analysis.Parabolic.Moser.Spacetime.Measure
 
-
 set_option autoImplicit false
 
 noncomputable section

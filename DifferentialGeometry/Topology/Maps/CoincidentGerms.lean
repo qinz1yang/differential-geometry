@@ -6,10 +6,6 @@ open Set Filter Topology
 
 namespace DifferentialGeometry.Topology
 
-/-- A continuous closed map from a preconnected Hausdorff space is injective
-if it is locally injective, equal-image points have the same actual image
-germ, and one fiber is a singleton. Compactness of the source and separation
-of the target are not needed once closedness of the map is supplied. -/
 theorem injective_of_isClosedMap_of_isLocallyInjective_of_coincident_germs
     {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
     [T2Space X] [PreconnectedSpace X]
@@ -60,11 +56,6 @@ theorem injective_of_isClosedMap_of_isLocallyInjective_of_coincident_germs
   have hy : y ∈ S := hSuniv.symm ▸ Set.mem_univ y
   exact hy x hxy
 
-/-- A continuous locally injective map from a compact connected Hausdorff
-space is injective if every pair of equal-image points has the same image
-germ and some fiber is a singleton. The germ condition compares the actual
-map at its actual source points; it does not assume a covering or embedding.
--/
 theorem injective_of_isLocallyInjective_of_coincident_germs
     {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
     [CompactSpace X] [T2Space X] [PreconnectedSpace X] [T2Space Y]

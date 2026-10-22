@@ -3,21 +3,17 @@ import DifferentialGeometry.Topology.Manifold.InteriorAtlas
 import DifferentialGeometry.Topology.Manifold.DiffeomorphPullbackOrientation
 import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SeamOrientationGlue
 
-/-!
-The same actual sphere-capping quotient has a connected closed oriented model when no tori remain.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.MixedBoundaryCertificate
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.MixedBoundaryCertificate
 
 variable {C : CompactCarrier.{u}} (B : MixedBoundaryCertificate C)
 
@@ -174,4 +170,4 @@ theorem sphereCapClosedDiffeomorph_preservesOrientation [ConnectedSpace C.Carrie
   rw [he] at h
   exact h
 
-end GC.GraphManifold.MixedBoundaryCertificate
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.MixedBoundaryCertificate

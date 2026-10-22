@@ -5,27 +5,19 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SmoothedEmbedd
 
 set_option autoImplicit false
 
-/-! # CH12-O54 G3: `hstepW_O54 : P2 v4` and `hEnd_O54`
-
-`[FROZEN v4] CH12-O54 P2` = P2 v2 text (the `hstepW` binder of `hEnd_S_of_parts_O32`).  Producer:
-anchor `φ` around `f t₂ bp` (`hanchor`, `anchor_shape_O46` body), `step_core_O54` (GA + hCX3ext v4 +
-comparison_O46), GOOD transport `step_good_O54`, thickness `step_thick_O50`.  The endpoint track is
-a smooth embedding on `B(R')` by `smoothedMap_embedding_S72` (with `e := id`); `ckErr_S45` at scale
-`t₂⁻¹` is `ckErr_O19` of the scaled metric at scale `1` (`ckErr_eq_scale_O19`). -/
-
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology Set
-open Manifold GC.LongTime DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.RicciFlow.Surgery.Topology Set
+open Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.CheegerGromovCompactness
 open TopologicalSpace Bundle
 open scoped Manifold ContDiff ENNReal
 
 universe u
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 section CX3
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Riemannian
@@ -33,10 +25,8 @@ open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Riemannian
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
 
-/-- P2 v4 (= P2 v2 text) from the anchor, comparison (S1 v3 binders), hthickW
-(hchart = `hchart_S112`, hCX3ext v4 = `hCX3ext_v4_S120`, used inside `step_core_O54`). -/
 theorem hstepW_O54 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) (wstar a : ℝ)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) (wstar a : ℝ)
     (hHG06 : ∀ (H : FiniteVolumeHyperbolicModel.{u}) (o : H.Carrier) (η : ℝ), 0 < η →
       ∃ ξ : ℝ, 0 < ξ ∧ ∃ n : ℕ, ξ = 1 / ((n : ℝ) + 1) ∧ η⁻¹ < ξ⁻¹ ∧
         ∀ (H' : FiniteVolumeHyperbolicModel.{u}) (Tr : HyperbolicTruncation H)
@@ -237,9 +227,8 @@ theorem hstepW_O54 {P : OrientedThreeStage.{u}} {g : P.Metric}
     fun μ hμ i hi p _ => hck μ hμ i hi p, fun _ p hp => hend p hp, ?_⟩
   exact hthick t t₂ ht hTt' R R' ε' k' hRtR' hε't hktk' hRR' haR' f hf E (fun μ => (hsl μ).2) hsupp
 
-/-- `hEnd_O54`: hEnd-S for `(S, Φ)` = `hEnd_S_of_parts_O32 … (hconvS_O32 …) hstepW_O54`. -/
 theorem hEnd_O54 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) (wstar a : ℝ)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) (wstar a : ℝ)
     (S : LatePointSequence_S13 F)
     (Φ : PointedRiemannianConvergenceMaps S.pointedSeq (modelPointed_S13 H) id)
     (C : MetricConvergenceData Φ)
@@ -368,4 +357,4 @@ theorem hEnd_O54 {P : OrientedThreeStage.{u}} {g : P.Metric}
 
 end CX3
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

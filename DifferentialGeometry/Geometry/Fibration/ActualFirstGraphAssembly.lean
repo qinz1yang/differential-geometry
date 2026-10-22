@@ -1,21 +1,5 @@
 import DifferentialGeometry.Geometry.Fibration.ActualFirstGraphEdgeGroup
 
-/-!
-# TCP05: assembly of the block errors at a point of `D_i`
-
-Blueprint `master207B.tex`, TCP05 (B:5571–5594): "FC10, FC05 and TCP03–TCP04 therefore bound all
-fixed-scale block errors by less than `C²θ` ... the scale-coordinate error is at most `10Λ`. The
-total is less than `30CΔΛ` ... The sum `C²θ + 30CΔΛ` is less than `e`." Here every active block
-error is bounded by ONE budget `b = tcpTagBudget θ Δ Λ` (`5C_B(N+1)θ + 200C_B√(N+1)ΔΛ`) and the
-blocks are summed in `ℓ²` over the at most `N + 3` active tags.
-
-* `block_assembly_KA7`: generic orthogonal summation of block errors of a map into `ℓ²(⊕ V_t)`
-  against a block graph `orthogonalBlocks φ ∘ η`, values and derivatives.
-* `tcpTagBudget`, `tcpTagBudget_*_KA7`: the per-block budget and the inequalities it dominates.
-* `tg_slim_tag_KA7`, `tg_zero_tag_KA7`: (TG) for a listed slim / zero block (TCP03's scalar
-  comparison, G12's `tg_scalar_tag_KA6`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -25,7 +9,7 @@ open scoped ContDiff Manifold Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-open DifferentialGeometry.Analysis DifferentialGeometry.Analysis.Calculus GC.MetricGeometry
+open DifferentialGeometry.Analysis DifferentialGeometry.Analysis.Calculus DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
@@ -36,8 +20,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-- The scalar action on a block `ℓ²(ℝ² × ℝ)` is continuous (given directly: the instance search
-for it times out). -/
 local instance instContinuousSMulPlaneBlock_KA7A : ContinuousSMul ℝ (WithLp 2 (ℝ² × ℝ)) :=
   IsBoundedSMul.continuousSMul
 
@@ -50,16 +32,11 @@ variable {κ : Type*} [Fintype κ] {W : κ → Type*} [∀ t, NormedAddCommGroup
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   {Ep : Type*} [NormedAddCommGroup Ep] [NormedSpace ℝ Ep]
 
-/-- The components of the derivative of a map into `ℓ²(⊕ W_t)` are the derivatives of its
-components. -/
 theorem mvfderiv_piLp_apply_KA7 {F : M → PiLp 2 W} {x : M}
     (hF : MDifferentiableAt I 𝓘(ℝ, PiLp 2 W) F x) (w : TangentSpace I x) (t : κ) :
     mvfderiv I F x w t = mvfderiv I (fun y => F y t) x w :=
   (mvfderiv_comp_hasFDerivAt hF (PiLp.proj 2 W t).hasFDerivAt w).symm
 
-/-- **Orthogonal assembly of block errors.** If on the finite set `A` every block error of
-`R⁻¹F` against `φ_t ∘ η` is at most `b` (value) and `b ν(w)` (derivative along `w`), and off `A`
-the block errors vanish, then the total errors are at most `√#A b` and `√#A b ν(w)`. -/
 theorem block_assembly_KA7 {F : M → PiLp 2 W} {x : M}
     (hF : MDifferentiableAt I 𝓘(ℝ, PiLp 2 W) F x) {φ : ∀ t, Ep → W t}
     (hφ : ∀ t, Differentiable ℝ (φ t)) (η : M → Ep) (R : ℝ) (A : Finset κ) {b : ℝ}
@@ -92,8 +69,6 @@ end Generic
 
 section Budget
 
-/-- **The per-block budget of TCP05**: `5C_B(N+1)θ + 200C_B√(N+1)ΔΛ` (`C_B = tcpBlockBound`,
-`N = fc07ActiveBound`). -/
 def tcpTagBudget (θ Δ Λ : ℝ) : ℝ :=
   5 * tcpBlockBound * (fc07ActiveBound + 1) * θ +
     200 * tcpBlockBound * Real.sqrt (fc07ActiveBound + 1) * Δ * Λ
@@ -112,7 +87,6 @@ theorem tcpTagBudget_nonneg_KA7 {θ Δ Λ : ℝ} (hθ : 0 ≤ θ) (hΔ : 1 ≤ �
       (Real.sqrt_nonneg _)) hΔ0) hΛ
   linarith only [h1, h2]
 
-/-- The budget dominates the fixed-scale term `5C_B(N+1)θ` and the `ΔΛ` term. -/
 theorem tcpTagBudget_ge_KA7 {θ Δ Λ : ℝ} (hθ : 0 ≤ θ) (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) :
     5 * tcpBlockBound * (fc07ActiveBound + 1) * θ ≤ tcpTagBudget θ Δ Λ ∧
       200 * tcpBlockBound * Real.sqrt (fc07ActiveBound + 1) * Δ * Λ ≤ tcpTagBudget θ Δ Λ := by
@@ -128,7 +102,6 @@ theorem tcpTagBudget_ge_KA7 {θ Δ Λ : ℝ} (hθ : 0 ≤ θ) (hΔ : 1 ≤ Δ) (
   rw [tcpTagBudget]
   constructor <;> linarith only [h1, h2]
 
-/-- A scalar `θ`-term `c C_B θ` with `c ≤ 5` is within the budget. -/
 theorem tcpTagBudget_fixed_KA7 {θ Δ Λ c : ℝ} (hθ : 0 ≤ θ) (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
     (hc : c ≤ 5) : c * tcpBlockBound * θ ≤ tcpTagBudget θ Δ Λ := by
   have hB := one_le_tcpBlockBound
@@ -142,8 +115,6 @@ theorem tcpTagBudget_fixed_KA7 {θ Δ Λ c : ℝ} (hθ : 0 ≤ θ) (hΔ : 1 ≤ 
     simpa only [mul_one] using mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hN1 h5C) hθ
   linarith only [h1, h2, hle]
 
-/-- The edge block errors (`n ≤ N`, `q = √(n + 1)`): `C_B qθ` and `(C_B + 4C_B q) qθ` are within
-the budget. -/
 theorem tcpTagBudget_edge_KA7 {θ Δ Λ n : ℝ} (hθ : 0 ≤ θ) (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hn : 0 ≤ n)
     (hnN : n ≤ fc07ActiveBound) :
     tcpBlockBound * (Real.sqrt (n + 1) * θ) ≤ tcpTagBudget θ Δ Λ ∧
@@ -181,9 +152,6 @@ theorem tcpTagBudget_edge_KA7 {θ Δ Λ n : ℝ} (hθ : 0 ≤ θ) (hΔ : 1 ≤ �
         5 * tcpBlockBound * (fc07ActiveBound + 1) * θ := by ring
     linarith only [h1, h2, h3, hle]
 
-/-- The `E'` block errors (`n ≤ N`, `q = √(n + 1)`, `θ ≤ 1`): the value term
-`10Λ(20qΔ) + C_B qθ` and the derivative term
-`Λ(20qΔ) + 10Λ C_B (4q + qθ) + (C_B + 4C_B q) qθ` are within the budget. -/
 theorem tcpTagBudget_marker_KA7 {θ Δ Λ n : ℝ} (hθ : 0 ≤ θ) (hθ1 : θ ≤ 1) (hΔ : 1 ≤ Δ)
     (hΛ : 0 ≤ Λ) (hn : 0 ≤ n) (hnN : n ≤ fc07ActiveBound) :
     10 * Λ * (20 * Real.sqrt (n + 1) * Δ) + tcpBlockBound * (Real.sqrt (n + 1) * θ) ≤
@@ -206,7 +174,6 @@ theorem tcpTagBudget_marker_KA7 {θ Δ Λ n : ℝ} (hθ : 0 ≤ θ) (hθ1 : θ �
   have hΔ0 : 0 ≤ Δ := le_trans zero_le_one hΔ
   have hΔΛ : 0 ≤ Δ * Λ := mul_nonneg hΔ0 hΛ
   have hΛΔ : Λ ≤ Δ * Λ := le_mul_of_one_le_left hΛ hΔ
-  -- the `θ` parts
   have hθq : tcpBlockBound * (q * θ) ≤ tcpBlockBound * (fc07ActiveBound + 1) * θ := by
     have : tcpBlockBound * (q * θ) = tcpBlockBound * θ * q := by ring
     rw [this]
@@ -214,7 +181,6 @@ theorem tcpTagBudget_marker_KA7 {θ Δ Λ n : ℝ} (hθ : 0 ≤ θ) (hθ1 : θ �
       (mul_nonneg (by linarith only [hB]) hθ : 0 ≤ tcpBlockBound * θ)
     linarith only [h]
   have hθe := (tcpTagBudget_edge_KA7 hθ hΔ hΛ hn hnN).2
-  -- the `ΔΛ` parts, all `≤ C_B qN ΔΛ` times a numeral
   have hv : 10 * Λ * (20 * q * Δ) ≤ 200 * tcpBlockBound * qN * Δ * Λ := by
     have h1 : q * (Δ * Λ) ≤ tcpBlockBound * qN * (Δ * Λ) := by
       have : q ≤ tcpBlockBound * qN :=
@@ -266,7 +232,6 @@ theorem tcpTagBudget_marker_KA7 {θ Δ Λ n : ℝ} (hθ : 0 ≤ θ) (hθ1 : θ �
       linarith only [h6, h7]
     linarith only [hd1, hd2, h4, hpos, hfix, e200]
 
-/-- The scale block errors `10Λ` and `Λ` are within the budget. -/
 theorem tcpTagBudget_scale_KA7 {θ Δ Λ : ℝ} (hθ : 0 ≤ θ) (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) :
     10 * Λ ≤ tcpTagBudget θ Δ Λ ∧ Λ ≤ tcpTagBudget θ Δ Λ := by
   have hB := one_le_tcpBlockBound
@@ -291,26 +256,21 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
 
-/-- The model metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricN_TCP05A_KA7
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPackets`, as a named local instance. -/
 local instance instChartedN_TCP05A_KA7
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricC_TCP05A_KA7
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- **(TG) for a listed slim block** at `x ∈ B(j, 10⁶Δρ(j))` from TCP03's scalar comparison
-`|s_jη_j − A₁η_i − c| ≤ ε`, `|s_j dη_j − A₁ dη_i| ≤ εν` (`s_j ≥ 99/100`, `‖A₁‖ ≤ 1`). -/
 theorem tg_slim_tag_KA7
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΔ : 1 ≤ Δ) {i : X} (j : P.slim.finite_centres.toFinset) {x : X}
@@ -349,8 +309,6 @@ theorem tg_slim_tag_KA7
     (fun y => (hW y).1.trans hsP) (fun y => (hW y).2.trans hsP) hri.ne' hf hcd A₁ hA₁ c ν hval
     hder hηi
 
-/-- **(TG) for the zero block** (`s₀ = R₀/R ≥ 1`) at a point where the radial function is
-differentiable, from TCP03's scalar comparison. -/
 theorem tg_zero_tag_KA7
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     {i : X} (k : P.zero.finite_centres.toFinset) {x : X}
@@ -399,26 +357,22 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
 
-/-- The model metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricN_TCP05B_KA7
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPackets`, as a named local instance. -/
 local instance instChartedN_TCP05B_KA7
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricC_TCP05B_KA7
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
 open Classical in
-/-- **A listed circle block `j ≠ i`** within the budget (TCP03 at accuracy `θ/2`). -/
 theorem tcp05_circle_case_KA7
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     {i : X} (hi : i ∈ P.circle.centres) (S : Finset (CGPTag P.toLocalChartFamily P.zero))
@@ -468,7 +422,6 @@ theorem tcp05_circle_case_KA7
     fun w => (h.2 w).trans (mul_le_mul_of_nonneg_right hb2 (Real.sqrt_nonneg _))⟩
 
 open Classical in
-/-- **The own circle block** (`j.1 = i`): no error on `{|η_i| ≤ 8}`. -/
 theorem tcp05_own_case_KA7
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     {i : X} (hi : i ∈ P.circle.centres) (S : Finset (CGPTag P.toLocalChartFamily P.zero))
@@ -501,7 +454,6 @@ theorem tcp05_own_case_KA7
     exact mul_nonneg hb (Real.sqrt_nonneg _)
 
 open Classical in
-/-- **A listed slim block** within the budget (TCP03 at accuracy `θ/2`). -/
 theorem tcp05_slim_case_KA7
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     {i : X} (hi : i ∈ P.circle.centres) (S : Finset (CGPTag P.toLocalChartFamily P.zero))
@@ -549,7 +501,6 @@ theorem tcp05_slim_case_KA7
     fun w => (h.2 w).trans (mul_le_mul_of_nonneg_right hb2 (Real.sqrt_nonneg _))⟩
 
 open Classical in
-/-- **The listed zero block** within the budget (TCP03 at accuracy `θ/2`). -/
 theorem tcp05_zero_case_KA7
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     {i : X} (hi : i ∈ P.circle.centres) (S : Finset (CGPTag P.toLocalChartFamily P.zero))
@@ -601,8 +552,6 @@ theorem tcp05_zero_case_KA7
     fun w => (h.2 w).trans (mul_le_mul_of_nonneg_right hb2 (Real.sqrt_nonneg _))⟩
 
 open Classical in
-/-- **A listed edge block** (`j ∈ S_e`) within the budget, from the input comparison
-`ε = √(#S_e + 1) θ`, `L = 4√(#S_e + 1)`. -/
 theorem tcp05_edge_case_KA7
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     {i : X} (hi : i ∈ P.circle.centres) (S : Finset (CGPTag P.toLocalChartFamily P.zero))
@@ -652,7 +601,6 @@ theorem tcp05_edge_case_KA7
     fun w => (h.2 w).trans (mul_le_mul_of_nonneg_right hb.2 (Real.sqrt_nonneg _))⟩
 
 open Classical in
-/-- **The `E'` block** within the budget (`θ ≤ 1`). -/
 theorem tcp05_marker_case_KA7
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     {i : X} (hi : i ∈ P.circle.centres) (S : Finset (CGPTag P.toLocalChartFamily P.zero))
@@ -709,7 +657,6 @@ theorem tcp05_marker_case_KA7
   exact mul_le_mul_of_nonneg_right hb.2 (Real.sqrt_nonneg _)
 
 open Classical in
-/-- **The scale block** within the budget. -/
 theorem tcp05_scale_case_KA7
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     {i : X} (hi : i ∈ P.circle.centres) (S : Finset (CGPTag P.toLocalChartFamily P.zero))
@@ -743,8 +690,6 @@ theorem tcp05_scale_case_KA7
   exact (h.2 w).trans (mul_le_mul_of_nonneg_right hb.2 (Real.sqrt_nonneg _))
 
 open Classical in
-/-- **An inactive tag**: off the active tags of the model (and with `x` outside the closed support
-of its cutoff) both the block of `R⁻¹𝓔⁰` and the model block vanish, with their derivatives. -/
 theorem tcp05_off_case_KA7
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     {i : X} (hi : i ∈ P.circle.centres) (S : Finset (CGPTag P.toLocalChartFamily P.zero))
@@ -786,31 +731,22 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
 
-/-- The model metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricN_TCP05C_KA7
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPackets`, as a named local instance. -/
 local instance instChartedN_TCP05C_KA7
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricC_TCP05C_KA7
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
 open Classical in
-/-- **TCP05's (TG) at one point** `x ∈ D_i` with `|η_i(x)| ≤ 8`, for given model data: if every
-listed circle / slim / zero block satisfies TCP03's comparison at accuracy `θ/2`, the edge
-coordinates and `τ` satisfy the scalar comparison at accuracy `θ` (with the cutoff identities of
-TCP04's case on `D_i`), and the unlisted cutoffs have `x` outside their closed supports, then
-`‖R⁻¹𝓔⁰(x) − Φ_i(η_i(x))‖ ≤ √#A b` and the derivative error is `≤ √#A b |w|`
-(`A = tcpModelActive`, `b = tcpTagBudget θ Δ Λ`). -/
 theorem tcp05_point_KA7
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     {i : X} (hi : i ∈ P.circle.centres) (S : Finset (CGPTag P.toLocalChartFamily P.zero))
@@ -1042,7 +978,6 @@ theorem tcp05_point_KA7
     · rw [PiLp.sub_apply, PiLp.smul_apply, mvfderiv_piLp_apply_KA7 hF,
         fderiv_orthogonalBlocks_apply_KA6 hφ]
       exact (hout t ht).2 w
-
 
 end Point
 

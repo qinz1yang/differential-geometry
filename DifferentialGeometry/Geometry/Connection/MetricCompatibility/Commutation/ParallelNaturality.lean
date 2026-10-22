@@ -2,13 +2,10 @@ import DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.Pairing
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.TensorThirdOrder
 import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.Garding.SecondDerivativeBound
 
-
 noncomputable section
-
 
 open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle CovariantDerivative
 open scoped Manifold Topology ContDiff BigOperators Matrix
-
 
 namespace DifferentialGeometry
 namespace Geometry

@@ -1,15 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.LPA05WithCarrier
 import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.LPA02WithCarrierMetric
 
-/-!
-# LPA05 with the carrier and, on a compact model, the model metric
-
-`lpa05_selected_zero_packets_with_witnesses_withCarrier` on
-`lpa02_uniform_joint_zero_witnesses_withCarrierMetric`: the same selection and zero-model family; in
-the compact case (`u b = 0`) the smooth model `N b` also carries a `C^{K-1}` metric of `sec ≥ 0`, so
-that LFR53 applies to it (LPA05's sublevel-type clause, compact case).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -28,7 +19,7 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Analysis.Calculus
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 open DifferentialGeometry.Geometry.Topology
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
@@ -37,16 +28,6 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "I3" => 𝓘(ℝ, EuclideanSpace ℝ (Fin 3))
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 
-/-- **LPA05 with the carrier and the compact metric.** As
-`lpa05_selected_zero_packets_with_witnesses_withCarrier`; on a compact model `N b` the smooth model
-carries a `C^{K-1}` metric of `sec ≥ 0`. LPA05 (row): After `β 1 < ζ < 1`: constants `ε, δ', Λ'`; then for `T ≥ 20 Λ'`,
-`0 < e < 1/40` and LPA01's standing data (`10 ≤ K`) there are `V ≥ T` (last), one cone error
-`δ < δ'` and a tail on which, for EVERY continuous positive scale `ρ ≤ 2 r_p(w')`, the LPA02
-witnesses fixed once at every point give one LC87 zero-model family at `ρ` (models: the smooth
-LPA02 models with the pulled-back limit metric, isometric to complete nonnegative `C^{K-1}`
-manifolds) with, at every selected centre, the original buffer, LC66's shell splitting, X82's
-original radial coordinate, LC73's adapted coordinates from the SAME radial function, and LPA06's
-zero cutoffs with pairwise disjoint supports. -/
 theorem lpa05_selected_zero_packets_with_witnesses_withCarrierMetric
     {β : ℕ → ℝ} (hβ : 0 < β 1) (hβone : β 1 < 1) {ζ : ℝ} (hβζ : β 1 < ζ) (hζone : ζ < 1) :
     ∃ ε δ' Λ' : ℝ, 0 < ε ∧ ε < 1 / 4 ∧ 0 < δ' ∧ 0 < Λ' ∧
@@ -242,7 +223,6 @@ theorem lpa05_selected_zero_packets_with_witnesses_withCarrierMetric
   have hKL := fun p => (hpacket p).2.1
   have hη := fun p => (hpacket p).2.2.1
   have hball := fun p => (hpacket p).2.2.2.1
-  -- the radial functions and their smooth open sets, fixed once at every point
   let r : X i → ℝ := fun p => s p * ρ p
   have hr : ∀ p, 0 < r p := fun p => mul_pos (hs p) (hρ p)
   have hlower : ∀ p, T * ρ p ≤ r p := fun p => mul_le_mul_of_nonneg_right (hsI p).1 (hρ p).le
@@ -262,13 +242,11 @@ theorem lpa05_selected_zero_packets_with_witnesses_withCarrierMetric
       rfl
     rw [heq]
     exact h
-  -- the models: the smooth `Ns` with the pulled-back limit metric
   let mNs : ∀ p, MetricSpace (Ns p) := fun p => @homeomorphComapMetric _ _ (tNs p) (mN p) (hhom p)
   have hmod := fun p => @homeomorphComapMetric_model_clauses (Ns p) (N p) (C p) (tNs p) (mN p)
     (hprop p) (mC p) (hhom p) (q p) (o p) ((hmodel p).2.2.2.2.1)
     ((hmodel p).2.2.2.2.2.1) ((hcone_model p).2.2.1)
   have instNsP_LPA02 : ∀ p, @ProperSpace (Ns p) (mNs p).toPseudoMetricSpace := fun p => (hmod p).2.1
-  -- LCP04 (aligned) on ONE selection
   obtain ⟨J, hfin, hdisj, hmeet, -, himp⟩ := hAl (X i) (g i) (mX i) (hmetric i) Ns C (mN := mNs)
     (mC := mC) (fun p => (hhom p).symm (q p)) o (fun p => (hRCD p).some) (fun _ => δ) η r ρ hρc
     hρ hT ((mul_le_mul_of_nonneg_left (le_max_left _ _) (by norm_num)).trans hTΛ) hTV hlower
@@ -279,7 +257,6 @@ theorem lpa05_selected_zero_packets_with_witnesses_withCarrierMetric
     fun x y => ((hrad j).2 x y).trans (mul_le_mul_of_nonneg_right ((min_le_left _ _).trans (min_le_left _ _))
       (mul_nonneg (inv_nonneg.mpr (hr j).le) dist_nonneg))⟩
   clear himp
-  -- LPA06's zero cutoffs on the same selection
   obtain ⟨L, hL0, hcut, hcutdisj⟩ := selected_zero_cutoffs (I := I3) (g i) J r hr hdisj η O
     hεpos.le he1 (fun j _ => @LipschitzWith.continuous (X i) ℝ
       ((mX i).rescale (r j)⁻¹ (inv_pos.mpr (hr j))).toPseudoEMetricSpace _ _ _ (hηs j).1) (fun j _ => (hO j).1)

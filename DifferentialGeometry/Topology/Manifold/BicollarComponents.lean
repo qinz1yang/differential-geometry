@@ -9,7 +9,6 @@ namespace DifferentialGeometry.Topology.ThreeManifold.TwoSidedCollar
 variable {S X : Type*} [TopologicalSpace S] [TopologicalSpace X]
   {e : S → X} (h : TwoSidedCollar e)
 
-
 theorem negative_component_ne_positive_of_disconnected
     [CompactSpace S] [Nonempty S] [T2Space X] [ConnectedSpace S] [ConnectedSpace X]
     [LocallyPathConnectedSpace X] (hsep : ¬ IsConnected h.complement) :
@@ -34,7 +33,6 @@ theorem negative_component_ne_positive_of_disconnected
     exact mem_connectedComponent)
   exact { toPreconnectedSpace := inferInstance, toNonempty := inferInstance }
 
-
 theorem disjoint_negativeSide_positiveSide_of_disconnected
     [CompactSpace S] [Nonempty S] [T2Space X] [ConnectedSpace S] [ConnectedSpace X]
     [LocallyPathConnectedSpace X] (hsep : ¬ IsConnected h.complement) :
@@ -46,7 +44,6 @@ theorem disjoint_negativeSide_positiveSide_of_disconnected
   have hccne : connectedComponent h.negativePoint ≠ connectedComponent h.positivePoint :=
     ConnectedComponents.coe_ne_coe.mp (h.negative_component_ne_positive_of_disconnected hsep)
   exact Set.disjoint_left.mp (connectedComponent_disjoint hccne) ha hb
-
 
 theorem compl_negativeSide_union_zeroSlice_of_disconnected
     [CompactSpace S] [Nonempty S] [T2Space X] [ConnectedSpace S] [ConnectedSpace X]
@@ -64,7 +61,6 @@ theorem compl_negativeSide_union_zeroSlice_of_disconnected
     · exact Set.disjoint_left.mp (h.disjoint_negativeSide_positiveSide_of_disconnected hsep) hxn hxp
     · exact Set.disjoint_left.mp h.zeroSlice_disjoint_positiveSide hxz hxp
 
-
 theorem compl_positiveSide_union_zeroSlice_of_disconnected
     [CompactSpace S] [Nonempty S] [T2Space X] [ConnectedSpace S] [ConnectedSpace X]
     [LocallyPathConnectedSpace X] (hsep : ¬ IsConnected h.complement) :
@@ -81,7 +77,6 @@ theorem compl_positiveSide_union_zeroSlice_of_disconnected
     · exact Set.disjoint_left.mp (h.disjoint_negativeSide_positiveSide_of_disconnected hsep) hxn hxp
     · exact Set.disjoint_left.mp h.zeroSlice_disjoint_negativeSide hxz hxn
 
-
 theorem closure_negativeSide_of_disconnected
     [CompactSpace S] [Nonempty S] [T2Space X] [ConnectedSpace S] [ConnectedSpace X]
     [LocallyPathConnectedSpace X] (hsep : ¬ IsConnected h.complement) :
@@ -92,7 +87,6 @@ theorem closure_negativeSide_of_disconnected
     exact h.isOpen_positiveSide
   · exact Set.union_subset subset_closure h.range_e_subset_closure_negativeSide
 
-
 theorem closure_positiveSide_of_disconnected
     [CompactSpace S] [Nonempty S] [T2Space X] [ConnectedSpace S] [ConnectedSpace X]
     [LocallyPathConnectedSpace X] (hsep : ¬ IsConnected h.complement) :
@@ -102,7 +96,6 @@ theorem closure_positiveSide_of_disconnected
     rw [← isOpen_compl_iff, (h.compl_positiveSide_union_zeroSlice_of_disconnected hsep)]
     exact h.isOpen_negativeSide
   · exact Set.union_subset subset_closure h.range_e_subset_closure_positiveSide
-
 
 theorem frontier_negativeSide_of_disconnected
     [CompactSpace S] [Nonempty S] [T2Space X] [ConnectedSpace S] [ConnectedSpace X]
@@ -118,7 +111,6 @@ theorem frontier_negativeSide_of_disconnected
     exact ⟨Or.inr hxz, fun hxn =>
       Set.disjoint_left.mp h.zeroSlice_disjoint_negativeSide hxz hxn⟩
 
-
 theorem frontier_positiveSide_of_disconnected
     [CompactSpace S] [Nonempty S] [T2Space X] [ConnectedSpace S] [ConnectedSpace X]
     [LocallyPathConnectedSpace X] (hsep : ¬ IsConnected h.complement) :
@@ -133,10 +125,8 @@ theorem frontier_positiveSide_of_disconnected
     exact ⟨Or.inr hxz, fun hxp =>
       Set.disjoint_left.mp h.zeroSlice_disjoint_positiveSide hxz hxp⟩
 
-
 theorem isConnected_negativeSide [Nonempty S] : IsConnected h.negativeSide :=
   isConnected_connectedComponent.image Subtype.val continuous_subtype_val.continuousOn
-
 
 theorem isConnected_positiveSide [Nonempty S] : IsConnected h.positiveSide :=
   isConnected_connectedComponent.image Subtype.val continuous_subtype_val.continuousOn
@@ -146,7 +136,6 @@ variable [CompactSpace S] [T2Space X] [ConnectedSpace S] [ConnectedSpace X]
   [LocallyPathConnectedSpace X] (hsep : ¬ IsConnected h.complement)
 
 include hsep
-
 
 theorem toFun_mem_negativeSide_iff (s : S) (t : ℝ) :
     h.toFun (s, t) ∈ h.negativeSide ↔ t < 0 := by
@@ -159,7 +148,6 @@ theorem toFun_mem_negativeSide_iff (s : S) (t : ℝ) :
         hx (h.toFun_mem_positiveSide_of_pos s ht)).elim
   · exact h.toFun_mem_negativeSide_of_neg s
 
-
 theorem toFun_mem_positiveSide_iff (s : S) (t : ℝ) :
     h.toFun (s, t) ∈ h.positiveSide ↔ 0 < t := by
   constructor
@@ -170,7 +158,6 @@ theorem toFun_mem_positiveSide_iff (s : S) (t : ℝ) :
     · exact (h.positiveSide_subset_complement hx ⟨s, (h.zero_eq s).symm⟩).elim
     · exact ht
   · exact h.toFun_mem_positiveSide_of_pos s
-
 
 theorem toFun_mem_closure_negativeSide_iff (s : S) (t : ℝ) :
     h.toFun (s, t) ∈ closure h.negativeSide ↔ t ≤ 0 := by
@@ -185,7 +172,6 @@ theorem toFun_mem_closure_negativeSide_iff (s : S) (t : ℝ) :
     · exact Or.inl (h.toFun_mem_negativeSide_of_neg s ht)
     · exact Or.inr ⟨s, (h.zero_eq s).symm⟩
 
-
 theorem toFun_mem_closure_positiveSide_iff (s : S) (t : ℝ) :
     h.toFun (s, t) ∈ closure h.positiveSide ↔ 0 ≤ t := by
   rw [h.closure_positiveSide_of_disconnected hsep]
@@ -199,7 +185,6 @@ theorem toFun_mem_closure_positiveSide_iff (s : S) (t : ℝ) :
     · exact Or.inl (h.toFun_mem_positiveSide_of_pos s ht)
     · subst t
       exact Or.inr ⟨s, (h.zero_eq s).symm⟩
-
 
 theorem closure_negativeSide_inter_closure_positiveSide :
     closure h.negativeSide ∩ closure h.positiveSide = Set.range e := by
@@ -216,7 +201,6 @@ theorem closure_negativeSide_inter_closure_positiveSide :
   · intro hz
     exact ⟨Or.inr hz, Or.inr hz⟩
 
-
 theorem closure_negativeSide_union_closure_positiveSide :
     closure h.negativeSide ∪ closure h.positiveSide = Set.univ := by
   rw [h.closure_negativeSide_of_disconnected hsep,
@@ -230,7 +214,6 @@ theorem closure_negativeSide_union_closure_positiveSide :
 
 def negativeHalfCollar (q : S × Set.Iic (0 : ℝ)) : closure h.negativeSide :=
   ⟨h.toFun (q.1, q.2), (h.toFun_mem_closure_negativeSide_iff hsep q.1 q.2).mpr q.2.2⟩
-
 
 @[simp]
 theorem negativeHalfCollar_coe (q : S × Set.Iic (0 : ℝ)) :
@@ -248,7 +231,6 @@ theorem range_negativeHalfCollar :
       (hp.symm ▸ x.2)
     exact ⟨(p.1, ⟨p.2, ht⟩), Subtype.ext hp⟩
 
-
 theorem isOpenEmbedding_negativeHalfCollar :
     Topology.IsOpenEmbedding (h.negativeHalfCollar hsep) := by
   have hi : Topology.IsEmbedding (fun q : S × Set.Iic (0 : ℝ) ↦
@@ -263,13 +245,11 @@ noncomputable def negativeHalfCollarHomeomorph :
     S × Set.Iic (0 : ℝ) ≃ₜ Set.range (h.negativeHalfCollar hsep) :=
   (h.isOpenEmbedding_negativeHalfCollar hsep).isEmbedding.toHomeomorph
 
-
 theorem negativeHalfCollar_zero (s : S) :
     (h.negativeHalfCollar hsep (s, ⟨0, by simp⟩) : X) = e s := h.zero_eq s
 
 def positiveHalfCollar (q : S × Set.Ici (0 : ℝ)) : closure h.positiveSide :=
   ⟨h.toFun (q.1, q.2), (h.toFun_mem_closure_positiveSide_iff hsep q.1 q.2).mpr q.2.2⟩
-
 
 @[simp]
 theorem positiveHalfCollar_coe (q : S × Set.Ici (0 : ℝ)) :
@@ -287,7 +267,6 @@ theorem range_positiveHalfCollar :
       (hp.symm ▸ x.2)
     exact ⟨(p.1, ⟨p.2, ht⟩), Subtype.ext hp⟩
 
-
 theorem isOpenEmbedding_positiveHalfCollar :
     Topology.IsOpenEmbedding (h.positiveHalfCollar hsep) := by
   have hi : Topology.IsEmbedding (fun q : S × Set.Ici (0 : ℝ) ↦
@@ -302,10 +281,8 @@ noncomputable def positiveHalfCollarHomeomorph :
     S × Set.Ici (0 : ℝ) ≃ₜ Set.range (h.positiveHalfCollar hsep) :=
   (h.isOpenEmbedding_positiveHalfCollar hsep).isEmbedding.toHomeomorph
 
-
 theorem positiveHalfCollar_zero (s : S) :
     (h.positiveHalfCollar hsep (s, ⟨0, by simp⟩) : X) = e s := h.zero_eq s
-
 
 theorem interior_closure_negativeSide :
     interior (closure h.negativeSide) = h.negativeSide := by
@@ -314,7 +291,6 @@ theorem interior_closure_negativeSide :
     h.closure_positiveSide_of_disconnected hsep,
     h.compl_positiveSide_union_zeroSlice_of_disconnected hsep]
 
-
 theorem interior_closure_positiveSide :
     interior (closure h.positiveSide) = h.positiveSide := by
   rw [interior_eq_compl_closure_compl, h.closure_positiveSide_of_disconnected hsep,
@@ -322,13 +298,11 @@ theorem interior_closure_positiveSide :
     h.closure_negativeSide_of_disconnected hsep,
     h.compl_negativeSide_union_zeroSlice_of_disconnected hsep]
 
-
 theorem frontier_closure_negativeSide :
     frontier (closure h.negativeSide) = Set.range e := by
   rw [frontier, closure_closure, h.interior_closure_negativeSide hsep]
   rw [← h.isOpen_negativeSide.frontier_eq]
   exact h.frontier_negativeSide_of_disconnected hsep
-
 
 theorem frontier_closure_positiveSide :
     frontier (closure h.positiveSide) = Set.range e := by
@@ -341,7 +315,6 @@ noncomputable def negativeFrontierHomeomorph :
   (h.continuous_e.isClosedEmbedding h.injective_e).isEmbedding.toHomeomorph |>.trans
     (Homeomorph.setCongr (h.frontier_closure_negativeSide hsep).symm)
 
-
 @[simp]
 theorem negativeFrontierHomeomorph_coe (s : S) :
     (h.negativeFrontierHomeomorph hsep s : X) = e s := rfl
@@ -351,17 +324,14 @@ noncomputable def positiveFrontierHomeomorph :
   (h.continuous_e.isClosedEmbedding h.injective_e).isEmbedding.toHomeomorph |>.trans
     (Homeomorph.setCongr (h.frontier_closure_positiveSide hsep).symm)
 
-
 @[simp]
 theorem positiveFrontierHomeomorph_coe (s : S) :
     (h.positiveFrontierHomeomorph hsep s : X) = e s := rfl
 
 end Separated
 
-
 theorem isCompact_closure_negativeSide [Nonempty S] [CompactSpace X] :
     IsCompact (closure h.negativeSide) := isClosed_closure.isCompact
-
 
 theorem isCompact_closure_positiveSide [Nonempty S] [CompactSpace X] :
     IsCompact (closure h.positiveSide) := isClosed_closure.isCompact

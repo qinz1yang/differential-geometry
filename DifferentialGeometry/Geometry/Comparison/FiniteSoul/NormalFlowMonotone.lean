@@ -1,27 +1,5 @@
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.BandProduct
 
-/-!
-# Distance to the soul along a soul-outward flow (lane CMS3-FLOW2, G2)
-
-Blueprint LFR46 (A:28948–28958): "Distance composed with the flow is locally Lipschitz, and its
-almost-everywhere derivative is at least `c_B` while in that annulus. Integration proves strict
-increase, finite-time crossing of each higher level, and a unique backward crossing of
-`{d_S = ℓ}` from any point with `d_S ≥ ℓ`."
-
-Data: a continuous field `X`, a jointly continuous flow `φ` of `X` (`φ 0 = id`, group law,
-`∂ₜ φ = X ∘ φ`), and strict soul-outwardness `g(X, u) < 0` against all minimizing directions to the
-compact `S` on `{d_S ≥ a}`, `a > 0`.
-
-* `strictMono_of_local_two_sided`: a real lemma (local two-sided strict increase on `{f ≥ a}` gives
-  global strict increase from any time where `f ≥ a`).
-* `exists_rate_of_isCompact_outward`: a uniform rate `κ > 0` on an open neighbourhood of a compact
-  subset of `{d_S ≥ a}` (S-PATCH margins + CM-D first variation).
-* `infDist_flow_lt_of_le`: strict increase of `d_S ∘ φ_t` after any time where `d_S ≥ a`.
-* `exists_flow_infDist_eq_of_le`: backward crossing of every level `c ∈ [a, d_S q]`.
-* `existsUnique_flow_infDist_eq`: the crossing time of a level `c ≥ a` is unique; it is the S-HIT
-  `hittingTime` (`hittingTime_eq_of_infDist_eq`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -31,7 +9,6 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.FiniteSoul
 
-/-- **Strict increase from local two-sided increase.** -/
 theorem strictMono_of_local_two_sided {f : ℝ → ℝ} (hf : Continuous f) {a : ℝ}
     (hloc : ∀ t, a ≤ f t → ∃ η > 0, (∀ s ∈ Ioo t (t + η), f t < f s) ∧
       ∀ s ∈ Ioo (t - η) t, f s < f t)
@@ -60,7 +37,6 @@ theorem strictMono_of_local_two_sided {f : ℝ → ℝ} (hf : Continuous f) {a :
     rw [not_lt] at hle
     have := csInf_le hAbdd (hAsub s hs hle)
     linarith
-  -- `f T = f t₀` by continuity from the left
   have hge : f t₀ ≤ f T := by
     have hlim : Tendsto f (𝓝[<] T) (𝓝 (f T)) := hf.continuousAt.tendsto.mono_left nhdsWithin_le_nhds
     refine ge_of_tendsto hlim ?_
@@ -86,7 +62,6 @@ attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddC
 
 variable {r : ℕ∞}
 
-/-- **A uniform rate near a compact set of the outward region.** -/
 theorem exists_rate_of_isCompact_outward
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -119,7 +94,6 @@ theorem exists_rate_of_isCompact_outward
       have := hκK x hx u hu
       linarith)
 
-/-- **Strict increase of `d_S` along the flow** after any time where `d_S ≥ a`. -/
 theorem infDist_flow_lt_of_le
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -166,7 +140,6 @@ theorem infDist_flow_lt_of_le
     change infDist (φ s x) S < infDist (φ τ x) S
     nlinarith [hs.2]
 
-/-- **Backward crossing** of every level `c ∈ [a, d_S q]`. -/
 theorem exists_flow_infDist_eq_of_le
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -221,7 +194,6 @@ theorem exists_flow_infDist_eq_of_le
       rw [hT, mul_add, mul_div_cancel₀ _ hκ.ne', mul_one]
     linarith
 
-/-- **Unique crossing** of a level `c ≥ a` from a point with `d_S ≥ c`. -/
 theorem existsUnique_flow_infDist_eq
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -250,7 +222,6 @@ theorem existsUnique_flow_infDist_eq
     rw [ht, ht'] at this
     exact lt_irrefl _ this
 
-/-- **The crossing time is the S-HIT hitting time.** -/
 theorem hittingTime_eq_of_infDist_eq
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)

@@ -11,10 +11,10 @@ set_option autoImplicit false
 noncomputable section
 open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.Analysis.Parabolic
+open DifferentialGeometry.RicciFlow DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff ENNReal BigOperators
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [CompleteSpace E] [NeZero (Module.finrank ℝ E)]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -142,4 +142,4 @@ theorem uniformStandardLifetime_curvature_derivative_bounds_closed (θ : ℝ) (h
   refine ⟨completeCurvatureEndpointBound 3 N θ K A, completeCurvatureEndpointBound_nonneg _ _ _ _ _, ?_⟩
   intro S
   exact S.val.curvature_derivative_bound_closed hθ hK (hT S) (hRm S) N A (fun k _ x => hinit S.val k x)
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

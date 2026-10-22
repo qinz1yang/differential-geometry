@@ -2,24 +2,16 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.LensCar
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusMappingClassProof
 import DifferentialGeometry.Compat.Ch567.Topology.ThreeManifold.SphericalSpaceFormOrientationClosure
 
-/-!
-# Arbitrary genus-one carriers with nonzero lens parameter
-
-The established mapping class theorem linearizes the presentation on the same actual carrier.
-The full normalized lens diffeomorphism supplies the standard-factor witness, including opposite
-orientations, for every nonzero lower-left matching coefficient.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 theorem exists_orientedDiffeomorph_lens_of_nonzero_twoSolidTori
     {Q : ConnectedClosedOrientedManifold.{u} 3}
@@ -53,4 +45,4 @@ theorem isStandardFactor_of_nonzero_twoSolidTori
   · obtain ⟨G, ⟨g⟩⟩ := (lensSpaceFormGroup p q hpq).exists_orientedDiffeomorph_opposite
     exact Or.inl ⟨G, ⟨e.trans g⟩⟩
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

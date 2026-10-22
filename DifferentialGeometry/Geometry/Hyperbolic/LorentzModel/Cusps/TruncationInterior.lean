@@ -176,7 +176,6 @@ private theorem exists_diffeomorph_interior_retained_image
     (Topology.cylindricalCore (fun ξ => D.horoballCylinderMap hΓ ξ) (fun ξ => R ξ / 2))
     ψ hψ hψi
 
-
 end DifferentialGeometry.CuspTruncation.FiniteCuspTruncation
 
 namespace DifferentialGeometry.CuspTruncation.FiniteCuspTruncation
@@ -187,7 +186,7 @@ open CuspCrossSections (endStabilizer)
 open Horospherical (Horizontal)
 open HorosphereProjection (quotientHorosphereCoordinates)
 open Geometry.Hyperbolic
-open GC.Endpoint
+open DifferentialGeometry.Topology.ThreeManifold
 
 private local instance {m : ℕ} (Δ : Subgroup (PO (m + 1) 1)) :
     MulAction Δ (HUpper (m + 1)) :=
@@ -353,7 +352,7 @@ theorem exists_hyperbolicTruncation_with_complete_interior_of_translation_lattic
           (MulAut.conj (a ξ)).toMonoidHom = TranslationLattices.latticeGroup (Λ ξ))
     (R : D.centers → ℝ) (hR : ∀ ξ, 0 < R ξ) :
     ∃ b : ∀ ξ, Module.Basis (Fin 2) ℤ (Λ ξ),
-      ∃ F : ∀ ξ : D.centers, Diffeomorph torusModel 𝓘(ℝ, Fin 2 → ℝ) Torus (S ξ) ∞,
+      ∃ F : ∀ ξ : D.centers, Diffeomorph torusModel 𝓘(ℝ, Fin 2 → ℝ) Topology.Torus (S ξ) ∞,
         ∃ hK : IsCompact (e ''
             Topology.cylindricalCore (fun ξ => D.horoballCylinderMap hΓ ξ) R),
           ∃ A : Topology.SmoothBoundaryAtlas (𝓡 3) 3 (e ''

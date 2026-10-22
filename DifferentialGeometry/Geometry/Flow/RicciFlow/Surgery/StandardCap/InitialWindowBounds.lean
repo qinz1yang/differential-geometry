@@ -10,7 +10,6 @@ import DifferentialGeometry.Geometry.Metric.DerivativeScaleENorm
 import DifferentialGeometry.Geometry.Metric.CompactSourceEllipticity
 import DifferentialGeometry.Geometry.Metric.BilinearPerturbation
 import DifferentialGeometry.Topology.Manifold.OpenSubtypeModel
-
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.ReferenceCurvatureBounds
 
 set_option autoImplicit false
@@ -24,9 +23,9 @@ open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Topology.Manifold.Attachment
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.StandardCap
 
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 private local instance (V : TopologicalSpace.Opens ThreeSpace) : SigmaCompactSpace V :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel V.isOpen)
@@ -229,7 +228,6 @@ theorem exists_uniform_window_ellipticity (R : ℝ) :
       _ ≤ Λ * ‖v‖ ^ 2 := mul_le_mul_of_nonneg_right
         ((by norm_num : (3 / 2 : ℝ) ≤ 2).trans (le_max_left _ _)) hn
 
-
 open DifferentialGeometry.Tensor0SBundle in
 theorem exists_uniform_window_curvature_derivative_bounds (j : ℕ) :
     ∃ C : ℝ, 0 < C ∧
@@ -265,7 +263,7 @@ theorem exists_uniform_window_curvature_derivative_bounds (j : ℕ) :
   norm_num at h ⊢
   exact h
 
-end DifferentialGeometry.PDE.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.StandardCap
 
 end
 
@@ -273,11 +271,11 @@ set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Topology.Manifold.Attachment
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.StandardCap
 
 private local instance : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp⟩
 private local instance : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp⟩
@@ -354,10 +352,10 @@ theorem exists_uniform_window_image_scalar_bound :
   rw [w.window_scalar, abs_div, abs_of_pos d.scalar_pos] at h
   exact (div_le_iff₀ d.scalar_pos).mp h
 
-end DifferentialGeometry.PDE.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.StandardCap
 
 open Manifold DifferentialGeometry.Geometry.Metric DifferentialGeometry.Topology.Manifold
-namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.StandardCap
 private local instance : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp⟩
 private local instance (V : TopologicalSpace.Opens ThreeSpace) : SigmaCompactSpace V :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
@@ -509,7 +507,7 @@ theorem exists_uniform_window_image_scalar_bound_of_scaled_pullback :
     abs_div, abs_of_pos hq] at hb
   exact (div_le_iff₀ hq).mp hb
 
-end DifferentialGeometry.PDE.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.StandardCap
 
 end
 
@@ -522,7 +520,7 @@ open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0S
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.StandardCap
 
 theorem exists_eventually_curvature_derivative_bounds_of_metric_cp_convergence (N : ℕ) :
     ∃ B : ℝ, 1 ≤ B ∧ ∀ (U : Opens (EuclideanSpace ℝ (Fin 3))) (g : ℕ → SmoothRiemannianMetric (𝓡 3) U)
@@ -586,8 +584,7 @@ theorem exists_eventually_window_curvature_derivative_bounds_of_metric_cp_conver
   intro j hj x hx
   exact (derivNorm_le_sup hK (hj.trans horder) _ _ _ hx).trans (hi0 i hi).le
 
-
-end DifferentialGeometry.PDE.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.StandardCap
 
 end
 end

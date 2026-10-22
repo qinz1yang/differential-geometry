@@ -4,10 +4,10 @@ import DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.RHS.Smoothness
 import DifferentialGeometry.Analysis.Sobolev.HebeyBlock.FiberNorm.FiberNormRiemannianBridge
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.LieCorrection.SummandLipschitz
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.Ricci.AffineDifference
+
 open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
-
 
 open Bundle Set IsManifold ContinuousLinearMap Filter
 open scoped Manifold Topology Bundle ContDiff BigOperators
@@ -21,7 +21,7 @@ open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.DivergenceTheorem
 open DifferentialGeometry.Tensor
 open DifferentialGeometry.Analysis.Sobolev.HebeyBlock
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.Analysis.Parabolic
+open DifferentialGeometry.RicciFlow DifferentialGeometry.Analysis.Parabolic
     DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients
 open DifferentialGeometry.Tensor0SBundle
@@ -211,7 +211,6 @@ theorem exists_chartDeTurckRHSComp_lipschitz_on_compact
             chartLieDeTurckComp (I := I) g₂ g_bg α i j y|
       ≤ 2 * Cric * jet2 + Clie * jet2 := add_le_add hric_bound hlie_bound
     _ = (2 * Cric + Clie) * jet2 := by ring
-
 
 end Spectral
 end Analysis

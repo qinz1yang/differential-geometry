@@ -11,7 +11,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle Filter Set
 open scoped Manifold ContDiff Topology
@@ -345,4 +345,4 @@ theorem exists_lRegularizedIndex_split_lt_zero_of_isLConjugate
     rw [hJgEc, zero_add]
   · with_unfolding_all exact hk
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

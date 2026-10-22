@@ -80,7 +80,6 @@ theorem pullback_leviCivita_conjugate
   exact pullbackFiberwiseLinearEquiv_trans (fun y => (U y).toLinearEquiv) hU.clm_bundle_map
     (fun y => (ι y).toLinearEquiv) hι.clm_bundle_map (LeviCivita g)
 
-
 end
 
 end CovariantDerivative

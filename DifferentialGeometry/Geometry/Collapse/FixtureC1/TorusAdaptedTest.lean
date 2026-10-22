@@ -2,22 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusAdaptedLines
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPackets
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.ScaledMinimizingDirections
 
-/-!
-# The geodesic test of the circle adapted centre of the flat torus (S-FIXTURE-C1b, F1, G4 file 2)
-
-The test field of `CircleAdaptedCentre` at normalized scale `(ρ(j)⁻¹ d, ρ(j)⁻² g)` for the flat
-torus at the constant scale `R`: for `x ∈ B(j, 200)`, a unit `gR`-vector `w` at `x` whose intrinsic
-geodesic reaches `z ∈ B(j, 201·10⁴)` at time `d(x, z)`, the derivative of the plane coordinate
-`η_j` at `x` in the direction `w` equals the chord quotient of `η_j` exactly.
-
-Proof (D75-8, three transport exits): lift `x = π x̃` in the slab of the lift of `j`, put
-`v = (dπ)⁻¹ w` (`‖v‖ = R` because `w` is `gR`-unit); the projected line `t ↦ π(x̃ + t v)` is a
-geodesic of `gR` with the initial data of `w` (`isGeodesic_torPi_line_FXC1`), hence it IS the
-intrinsic geodesic (`eq_intrinsicGeodesic_of_isGeodesic_scaleMetric` at `c = 1`); it stays in the
-slab for the whole test time (`D < 2010200 ≪ Lp / (2R)`), where `η_j` is affine
-(`torEta_line_FXC1`), so `dη(w) = R⁻¹ planeL v` and the chord equals `D · R⁻¹ planeL v`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -45,7 +29,6 @@ section Test
 variable (Λ : TorusPeriods_FXC1) {R : ℝ} (hR : 0 < R)
 
 include hR in
-/-- A point of the rescaled ball `B(j, 200)` has a lift in the `200 R` ball of the lift of `j`. -/
 theorem torWrap_lift_FXC1 {x j : Tor_FXC1 Λ}
     (h : @dist _ ((torMS_FXC1 Λ).rescale R⁻¹ (inv_pos.mpr hR)).toDist x j < 200) :
     ∃ xt : E3, torPi_FXC1 Λ xt = x ∧ ‖xt - torLift_FXC1 Λ j‖ < 200 * R := by
@@ -58,8 +41,6 @@ variable {β : ℕ → ℝ} (hβ2 : 0 < β 2) (hβ2s : β 2 ≤ 1 / 10 ^ 7)
   (hLp : 8 * R / β 2 ≤ planePeriod_FXC1 Λ)
 
 include hR hβ2 hβ2s hLp in
-/-- **The geodesic test at the flat torus** (the field `CircleAdaptedCentre.test`, with the plane
-coordinate `η_j = torEta` and the Kleiner-Lott map `x ↦ (η_j x, ⋆)`). -/
 theorem torTest_FXC1 (j : Tor_FXC1 Λ) {γ : ℝ} (hγ : 0 < γ) :
     let hMc : CompleteSpace (Tor_FXC1 Λ) := complete_of_compact
     letI := (torMS_FXC1 Λ).rescale R⁻¹ (inv_pos.mpr hR)
@@ -100,7 +81,6 @@ theorem torTest_FXC1 (j : Tor_FXC1 Λ) {γ : ℝ} (hγ : 0 < γ) :
   have hwv : mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, E3) (torPi_FXC1 Λ) xt v = w := by
     rw [← hcoe]
     exact hD.apply_symm_apply w
-  -- the velocity has Euclidean norm `R`
   have hnorm : ‖v‖ = R := by
     have h1 := localPullMetric_inner (torMetric_FXC1 Λ) (torPi_FXC1 Λ) hloc xt v v
     rw [torMetric_localPull_FXC1, hwv, euclideanMetric_inner] at h1
@@ -116,7 +96,6 @@ theorem torTest_FXC1 (j : Tor_FXC1 Λ) {γ : ℝ} (hγ : 0 < γ) :
         _ = R ^ 2 * (R⁻¹ ^ 2 * ‖v‖ ^ 2) := by rw [mul_pow, mul_assoc]
         _ = R ^ 2 := by rw [hw', mul_one]
     exact (sq_eq_sq₀ (norm_nonneg _) hR.le).mp h3
-  -- the projected line is the intrinsic geodesic
   have hΓ : IsGeodesic (I := 𝓘(ℝ, E3)) (scaleMetric 1 one_pos gR)
       (fun t : ℝ => torPi_FXC1 Λ (xt + t • v)) :=
     (isGeodesic_scaleMetric_iff 1 one_pos).mpr

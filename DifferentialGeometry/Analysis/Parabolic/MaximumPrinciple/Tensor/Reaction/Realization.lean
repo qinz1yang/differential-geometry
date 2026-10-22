@@ -1,11 +1,12 @@
 import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.Barrier.Basic
 import Mathlib.Analysis.Normed.Module.Multilinear.Curry
-open DifferentialGeometry.PDE.RicciFlow
+
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 noncomputable section
 
@@ -279,4 +280,4 @@ theorem Tensor02ReactionAt.toRawSymm_output_bilin
   · constructor <;> simp [Tensor02ReactionAt.toRawSymm, hA]
 
 end
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

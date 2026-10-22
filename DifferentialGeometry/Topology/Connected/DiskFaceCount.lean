@@ -3,26 +3,12 @@ import Mathlib.Topology.Connected.Clopen
 import Mathlib.Data.Fintype.Card
 import Mathlib.Data.Finset.Card
 
-/-!
-# Disk faces of a connected surface split into disks and circle-bundle pieces (FC40, incidence part)
-
-A connected space `Y` is covered by finitely many pairwise disjoint closed "disks" `D i` and finitely many
-pairwise disjoint nonempty closed "circle-bundle components" `B j`.  Each disk has one boundary circle, lying in
-the bundle component `side i`, and a disk meets a bundle component only along that circle.  Every bundle component
-has `0` (closed, base a circle) or `2` (annulus, base an interval) boundary circles.  Then there is exactly one
-bundle component, and the number of disks is `0` or `2`.
-
-This is the Euler-characteristic-free part of FC40.  Deciding `0` for `T²` and `2` for `S²` needs a recognition
-statement for closed surfaces (FC40b), which is not in this file.
--/
-
 set_option autoImplicit false
 
 open Set Finset Function
 
 namespace DifferentialGeometry.Topology
 
-/-- **FC40a.** The disk-face dichotomy on actual embedded pieces of a connected space. -/
 theorem disk_face_count_dichotomy {Y ι κ : Type*} [TopologicalSpace Y] [ConnectedSpace Y]
     [Fintype ι] [Fintype κ] [DecidableEq κ]
     (D : ι → Set Y) (B : κ → Set Y) (hD : ∀ i, IsClosed (D i)) (hB : ∀ j, IsClosed (B j))
@@ -33,7 +19,6 @@ theorem disk_face_count_dichotomy {Y ι κ : Type*} [TopologicalSpace Y] [Connec
       (univ.filter (fun i => side i = j)).card = 2) :
     Fintype.card κ = 1 ∧ (Fintype.card ι = 0 ∨ Fintype.card ι = 2) := by
   classical
-  -- the star of a bundle component: itself and the disks attached to it
   let S : κ → Set Y := fun j => B j ∪ ⋃ i ∈ univ.filter (fun i => side i = j), D i
   have hSclosed : ∀ j, IsClosed (S j) := fun j =>
     (hB j).union (isClosed_biUnion_finset fun i _ => hD i)
@@ -79,7 +64,6 @@ theorem disk_face_count_dichotomy {Y ι κ : Type*} [TopologicalSpace Y] [Connec
         exact Set.disjoint_left.mp (hSdisj j' j hj') hy' hy
     rw [← isClosed_compl_iff, hcompl]
     exact isClosed_biUnion_finset fun j' _ => hSclosed j'
-  -- exactly one bundle component
   have hcard : Fintype.card κ = 1 := by
     obtain ⟨y⟩ := (inferInstance : Nonempty Y)
     obtain ⟨j₀, hj₀⟩ := hSmem y
@@ -106,7 +90,6 @@ theorem disk_face_count_dichotomy {Y ι κ : Type*} [TopologicalSpace Y] [Connec
     rw [hall, Finset.card_univ] at h
     exact h
 
-/-- Consumer (the vertex-degree input of FC42): if some disk face exists, there are exactly two. -/
 theorem card_disk_faces_eq_two_of_nonempty {Y ι κ : Type*} [TopologicalSpace Y] [ConnectedSpace Y]
     [Fintype ι] [Finite κ] [DecidableEq κ] [Nonempty ι]
     (D : ι → Set Y) (B : κ → Set Y) (hD : ∀ i, IsClosed (D i)) (hB : ∀ j, IsClosed (B j))

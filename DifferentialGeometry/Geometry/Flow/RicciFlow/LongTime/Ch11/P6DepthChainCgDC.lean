@@ -1,16 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6DepthDriverGuarded2P6HK
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6DepthDriverP6DP4
 
-/-!
-# 期 4 driver 链：hgood 阈值 Cg 参数化（下半，`_DC`）
-
-DRVWIRE GAP (a)：guarded2 driver 的 hgood 阈值 `4` → 参数 `Cg`（O-CH11-DRVCG8，后缀 `_DC`）。本文件为
-driver 链下半（#1–#3，见 state G0 表）：`hwitC_hderivC_of_hdistC_P6M2` / `hwitC_hderivC_of_hPN_anyPos_P6DP4`
-/ `..._of_hPN_anyPos_P6DP4` 的 `Cg` 孪生。kappaC driver 本就带 `Cs / qs / Cq / qcan`，故只换包装层。
-**无新 binder**（`Cg` 为定理参数，hgood 阈值）。生成器 `build-logs/scratch/DRVCG8/gen/g1.py`（源文本 sha256
-打印；`4 * R` 替换计数断言）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -20,19 +10,17 @@ open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 namespace ObservedHistory
 
-/-- **条件形 `hwit` / `hderiv` ⇐ 条件形 `hdist`，阈值 `Cg·R` 版（`_Cg_DC`，PROVED）**：
-`hwitC_hderivC_of_hdistC_P6M2` 把阈值 `4` 换成任意 `Cg`（`hgood` / 结论同阈值）；L9 / L10 的 4 行内联。 -/
 theorem hwitC_hderivC_of_hdistC_Cg_DC {Cg eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
     (Kh : ℕ → ObservedHistory.{u}) (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
@@ -131,10 +119,6 @@ theorem hwitC_hderivC_of_hdistC_Cg_DC {Cg eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
     intro x hx v hvt hTv hvσ hage tr hq
     exact (hn x hx v hvt hTv tr hq.le).2 hage (hvσ.trans_le (σ n).2.2)
 
-
-/-- **(b2) 位置无关的条件形 hwitC / hderivC，阈值 `Cg·R` 版（`_Cg_DC`）**：
-`hwitC_hderivC_of_hPN_anyPos_P6DP4` 的 `4` → `Cg`，内部改调 `hwitC_hderivC_of_hdistC_Cg_DC`。
-PROVISIONAL[hsepWK（全部 event）, hpin]。 -/
 theorem hwitC_hderivC_of_hPN_anyPos_Cg_DC :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
     ∀ {Cg eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
@@ -152,7 +136,7 @@ theorem hwitC_hderivC_of_hPN_anyPos_Cg_DC :
       (∀ᶠ n in atTop, 2 * r n ^ 2 < (Tn n : ℝ)) →
       (∀ n, 0 < R n) → Tendsto L atTop atTop →
       (∀ᶠ n in atTop,
-        GC.LongTime.hasSmallParabolicCurvature (K n).toHistory (Tn n) (pT n) (r n)) →
+        DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (K n).toHistory (Tn n) (pT n) (r n)) →
       (∀ᶠ n in atTop, (aSeed n : ℝ) = (Tn n : ℝ) - r n ^ 2) →
       Tendsto (fun n => R n * r n ^ 2) atTop atTop →
       ∀ {a₀ : ℝ}, 0 ≤ a₀ →
@@ -240,8 +224,6 @@ theorem hwitC_hderivC_of_hPN_anyPos_Cg_DC :
     (fun T hT => hsh.eventually (hT₀ T hT)) (fun m => φ (m + N) - N)
     (strictMono_shiftSub_P6HQ hφ N) D T Kc hD hT hKc h
 
-/-- **合成骨架，位置无关支，阈值 `Cg·R` 版（`_Cg_DC`）**：`..._anyPos_P6DP4` 的 `4` → `Cg`
-（`hgood`；kappaC driver 的 `Cs / Cq := Cg`、`qs / qcan := Cg·R`）。PROVISIONAL[同原版]。 -/
 theorem exists_subseq_forall_depthExtendable_of_hPN_anyPos_Cg_DC
     {Cg : ℝ}
     (K : ℕ → RetainedCoreHistory.{u})
@@ -358,7 +340,7 @@ theorem exists_subseq_forall_depthExtendable_of_hPN_anyPos_Cg_DC
     (hKh : Hs = fun n => (K n).toHistory) (r : ℕ → ℝ)
     (hhalf : ∀ᶠ n in atTop, (Tn n : ℝ) - r n ^ 2 / 2 ≤ (ts n : ℝ))
     (htime : ∀ᶠ n in atTop, 2 * r n ^ 2 < (Tn n : ℝ))
-    (hsmall : ∀ᶠ n in atTop, GC.LongTime.hasSmallParabolicCurvature (Hs n) (Tn n) (p n) (r n))
+    (hsmall : ∀ᶠ n in atTop, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Hs n) (Tn n) (p n) (r n))
     (hclock : ∀ᶠ n in atTop, (aSeed n : ℝ) = (Tn n : ℝ) - r n ^ 2)
     (hRr : Tendsto (fun n => R n * r n ^ 2) atTop atTop) {a₀ : ℝ} (ha₀ : 0 ≤ a₀)
     (hpin : ∀ᶠ n in atTop, ∀ (τ' : Icc (0 : ℝ) (K n).toHistory.horizon)
@@ -389,13 +371,6 @@ theorem exists_subseq_forall_depthExtendable_of_hPN_anyPos_Cg_DC
     (qs := fun n => Cg * R n) (fun _ => le_rfl) hwC (Cq := Cg) (qcan := fun n => Cg * R n)
     (fun _ => le_rfl) hdC hbcadC
 
-/-- consumer：J8 取 `Cg := 8` 时三件孪生可实例化。 -/
-example : True := by
-  have _h1 := @hwitC_hderivC_of_hdistC_Cg_DC.{u} 8
-  have _h2 := @hwitC_hderivC_of_hPN_anyPos_Cg_DC.{u}
-  have _h3 := @exists_subseq_forall_depthExtendable_of_hPN_anyPos_Cg_DC.{u} 8
-  trivial
-
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

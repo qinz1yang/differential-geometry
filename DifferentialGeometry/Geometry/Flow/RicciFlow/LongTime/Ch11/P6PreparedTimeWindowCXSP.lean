@@ -4,35 +4,24 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6UniformWindo
 
 set_option autoImplicit false
 
-/-!
-# CX-SPINE P-TIME：新版时间载荷下的实际统一 seed trace window
-
-从 actual prepared chain 的 records 与 history-level TimeCore 出发，生产 trace 存活、
-同 A 的 footprint 和定量深度 beta0/(m+1)。所有数值预算由 uniform scale kernel 实付。
-Γf 只管构造；ε/C1/C2/Ctime 独立，允许直接代入 coarse Γ 的固定 ceiling。
-不保留 full Good、目标导数界、额外 traces 或整窗 footprint 输入。
-这是进入 Claim 2 的局部窗口，完整 LargerBallScalarAt 仍需独立的反证序列与 regime 装配。
--/
-
 noncomputable section
 
 open Set DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open GC.GeneralFlow
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery
 open scoped Manifold ContDiff ENNReal NNReal
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- TimeCore 与实际 chain 生产统一正深度的 seed trace；m 仅缩短窗口并改变 late time。 -/
 theorem exists_prepared_time_trace_window_CXSP
     (P : OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
         {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
-        (S : PreparedSpatialChain pBase Γf P g) (F : GC.Interface.RawSurgery P g)
+        (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
         (q : CutoffParameters), F.tower = S.tower →
         (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
           q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
@@ -122,4 +111,4 @@ theorem exists_prepared_time_trace_window_CXSP
   exact hmain n t p r ht htime hsmall hvol hguard aSeed haT hclock seedTrace a haa hat
     hhalf hML.le hqlo hqM hscalar hbudgetA hell hQ hage hgrad hKell hHIA hregion hmarginA
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

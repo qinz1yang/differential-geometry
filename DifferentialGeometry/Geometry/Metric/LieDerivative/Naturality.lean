@@ -3,15 +3,16 @@ import DifferentialGeometry.Bundle.VectorField.LieBracket
 import DifferentialGeometry.Bundle.VectorField.Pushforward
 import DifferentialGeometry.Geometry.Metric.LieDerivative.Cartan
 import DifferentialGeometry.Geometry.Connection.LeviCivita.CovariantDerivative.Pointwise
+
 open DifferentialGeometry.Geometry.Curvature
 
 open DifferentialGeometry.Geometry.Connection
-namespace DifferentialGeometry.PDE.RicciFlow.Pullback
+namespace DifferentialGeometry.RicciFlow.Pullback
 
 open Bundle
 open scoped Manifold ContDiff
 
-open DifferentialGeometry.PDE.DeTurck
+open DifferentialGeometry.RicciFlow.DeTurck
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -63,4 +64,4 @@ theorem lie_derivative_metric_pullback_natural_under_diffeomorphism_pointwise
       LeviCivita_covariantDerivative_pullback_pointwise (I := I) g Φ w
         hY_mdiff]
 
-end DifferentialGeometry.PDE.RicciFlow.Pullback
+end DifferentialGeometry.RicciFlow.Pullback

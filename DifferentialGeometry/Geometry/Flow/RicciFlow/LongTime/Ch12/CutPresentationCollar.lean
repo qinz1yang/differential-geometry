@@ -3,15 +3,14 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.CutPresentatio
 
 set_option autoImplicit false
 noncomputable section
-open Set Function Manifold GC.Endpoint DifferentialGeometry DifferentialGeometry.Topology
+open Set Function Manifold DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry DifferentialGeometry.Topology
   DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff
 universe u
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 section Param
 
-/-- Collar parameter of the side `ε = ±1` at height `h ≥ 0`: `ε ψ(h)`. -/
 def sideParam_S12 (ε h : ℝ) : ℝ := ε * psi_S12 h
 
 theorem sideParam_mem_source_S12 {ε h : ℝ} (hε : ε = 1 ∨ ε = -1) (t : Torus) (h0 : 0 ≤ h)
@@ -52,13 +51,11 @@ theorem sideMem_S12 (t : Torus) {h : ℝ} (h0 : 0 ≤ h) (h1 : h < 1) :
     F.collar i (t, sideParam_S12 ε h) ∈ cutSet_C2a F :=
   collar_mem_cutSet_C2a i (sideParam_mem_source_S12 hε t h0 h1) (sideParam_abs_S12 hε h0)
 
-/-- The forward map of the side half collar. -/
 def sideFun_S12 (p : Torus × EuclideanHalfSpace 1) : ↥(cutSet_C2a F) :=
   if hp : p.2.val 0 < 1 then
     ⟨F.collar i (p.1, sideParam_S12 ε (p.2.val 0)), sideMem_S12 F i hε p.1 p.2.2 hp⟩
   else sideTorus_C2a F i hε p.1
 
-/-- The inverse map of the side half collar. -/
 def sideInv_S12 (x : ↥(cutSet_C2a F)) : Torus × EuclideanHalfSpace 1 :=
   (((F.collar i).symm x.1).1, halfSpaceOneLift (rho_S12 (ε * ((F.collar i).symm x.1).2)))
 
@@ -66,7 +63,6 @@ theorem sideFun_val_S12 {p : Torus × EuclideanHalfSpace 1} (hp : p.2.val 0 < 1)
     (sideFun_S12 F i hε p).1 = F.collar i (p.1, sideParam_S12 ε (p.2.val 0)) := by
   unfold sideFun_S12; rw [dite_eq_left hp]
 
-/-- The open partial homeomorphism underlying the side half collar. -/
 def sideHomeo_S12 : OpenPartialHomeomorph (Torus × EuclideanHalfSpace 1) ↥(cutSet_C2a F) where
   toFun := sideFun_S12 F i hε
   invFun := sideInv_S12 F i (ε := ε)
@@ -166,8 +162,6 @@ def sideHomeo_S12 : OpenPartialHomeomorph (Torus × EuclideanHalfSpace 1) ↥(cu
     obtain ⟨-, -, h1, -⟩ := sideTarget_param_C2a F i hε hx
     exact rho_nonneg_S12 h1
 
-/-- **The side half collar** `(t, u) ↦ σ_i(t, ε ψ(u))` of the cut carrier, as a partial
-diffeomorphism from `T² × [0,1)`. -/
 def sideCollar_S12 : PartialDiffeomorph halfCollarModel (cutCarrier_C2a F).model
     (Torus × EuclideanHalfSpace 1) (cutCarrier_C2a F).Carrier ∞ :=
   { sideHomeo_S12 F i hε with
@@ -231,4 +225,4 @@ theorem sideCollar_zero_S12 (t : Torus) :
 
 end SideCollar
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

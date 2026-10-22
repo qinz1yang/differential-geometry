@@ -1,19 +1,14 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopBundle
 
-/-!
-The true compact cornered base adds the actual two corner fills to the rounded orbit annulus.
-Both genuine charts have the exact positive quadrant, with the same rounding off unit rectangles.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-open Set Function Metric Manifold DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint
-open GC.GraphManifold
+open Set Function Metric Manifold DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 def loopCornerFill : Set (ℝ × ℝ) :=
   (Set.Icc 0 1 ×ˢ Set.Icc 0 1) ∩ {v | standardRimRounding v ≤ 0}
@@ -113,4 +108,4 @@ theorem loopCircleCornerBase_centres (b : Bool) :
   apply (loopCircleCornerBase_chart b (by constructor <;> norm_num)).mpr
   exact ⟨le_rfl, le_rfl⟩
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

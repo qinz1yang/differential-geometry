@@ -1,11 +1,10 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.KLimCurvatureBounds
 
-
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
@@ -24,7 +23,6 @@ local instance terminalFlatCharted : ChartedSpace H F.M := F.charted
 local instance terminalFlatSmooth : IsManifold I ∞ F.M := F.smooth
 local instance terminalFlatT2 : T2Space F.M := F.t2
 
-
 theorem KLim.not_terminal_flat {kappa : ℝ} (hK : KLim (I := I) kappa F)
     (hdim : Module.finrank ℝ E = 3) :
     ¬ ∀ x : F.M, F.rmNormSq (I := I) 0 x = 0 := by
@@ -39,6 +37,6 @@ theorem KLim.not_terminal_flat {kappa : ℝ} (hK : KLim (I := I) kappa F)
   refine hx (le_antisymm ?_ (pointedFlow_rmNormSq_nonneg F t x))
   simpa using hK.rmNormSq_le_of_terminal_scalar_le F hdim ht0 x hzero.le
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

@@ -4,10 +4,10 @@ import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Sca
 noncomputable section
 open Set Manifold Function DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.StandardCap
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeModel ∞ M] [T2Space M]
@@ -72,4 +72,4 @@ theorem curvature_derivative_bound_near_window_anchor
     obtain ⟨v, hv, rfl⟩ := hcapture hz
     exact hbound v hv j hj
 
-end DifferentialGeometry.PDE.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.StandardCap

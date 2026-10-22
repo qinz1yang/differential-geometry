@@ -19,7 +19,7 @@ noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+namespace DifferentialGeometry.RicciFlow.Extinction.Families
 
 open Surgery.Topology Width CurveShortening
 
@@ -97,10 +97,9 @@ theorem continuous_initialRamp
   rw [sub_add_sub_cancel] at htriangle
   exact htriangle.trans (add_le_add hpoint (hb₀ x hx))
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+end DifferentialGeometry.RicciFlow.Extinction.Families
 
-
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+namespace DifferentialGeometry.RicciFlow.Extinction.Families
 
 open Surgery.Topology Width CurveShortening
 
@@ -142,7 +141,7 @@ theorem exists_continuous_prepared_product_family
   intro p
   exact ⟨hsol p |>.1, fun z => by simpa [initialRamp] using (hsol p).2 z⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+end DifferentialGeometry.RicciFlow.Extinction.Families
 
 end
 end
@@ -154,7 +153,7 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+namespace DifferentialGeometry.RicciFlow.Extinction.Families
 
 open Surgery.Topology Width CurveShortening
 
@@ -212,7 +211,7 @@ theorem exists_uniform_initial_angle_lower_bound
   rw [ProductCurve.angle_eq, hyderiv, mul_one]
   exact mul_le_mul_of_nonneg_left (inv_anti₀ (hspeed_pos p x) (hspeed_bound p x)) hlambda.le
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+end DifferentialGeometry.RicciFlow.Extinction.Families
 
 end
 end
@@ -225,7 +224,7 @@ open Set
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+namespace DifferentialGeometry.RicciFlow.Extinction.Families
 
 open Surgery.Topology Width CurveShortening
 
@@ -288,7 +287,7 @@ theorem exists_continuous_prepared_ramp_family
   · intro p
     exact ⟨(hsol p).1.mono_Icc le_rfl hdT had, hramps p, hdegree p, (hsol p).2⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+end DifferentialGeometry.RicciFlow.Extinction.Families
 
 end
 end
@@ -301,7 +300,7 @@ open Set
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+namespace DifferentialGeometry.RicciFlow.Extinction.Families
 
 open Surgery.Topology Width CurveShortening
 
@@ -340,7 +339,7 @@ theorem exists_continuous_prepared_ramp_family_angle_lower_bound
   exact (solutions p).angle_lower_bound_of_isRampOn B lambda hlambda had
     (Icc_subset_Icc le_rfl hdb) (hsol p).1 (hsol p).2.1 u₀ (hangle p) x t ht
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+end DifferentialGeometry.RicciFlow.Extinction.Families
 
 end
 end
@@ -353,7 +352,7 @@ open Set
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+namespace DifferentialGeometry.RicciFlow.Extinction.Families
 
 open Surgery.Topology Width CurveShortening
 
@@ -390,7 +389,7 @@ theorem exists_continuous_prepared_ramp_family_curvature_bound
   exact (solutions p).curvature_le_curvatureEnvelope B lambda hlambda had
     (Icc_subset_Icc le_rfl hdb) (hsol p).1 (hsol p).2.1 x t ht
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+end DifferentialGeometry.RicciFlow.Extinction.Families
 
 end
 end

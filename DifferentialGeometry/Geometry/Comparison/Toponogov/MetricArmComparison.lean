@@ -12,12 +12,10 @@ open DifferentialGeometry.Geometry.Riemannian.Exponential
 
 namespace DifferentialGeometry.Geometry.Comparison.Toponogov
 
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
   (exists_intrinsicGeodesic_eq_metric_segment)
 
 universe u
-
-
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -96,7 +94,6 @@ private theorem hyperbolic_comparison_of_complete_metric_segments
     ← hgeo₁ b1 ⟨hb1.le, hb12.trans hbL⟩, ← hgeo₁ b2 ⟨hb2.le, hbL⟩,
     ← hdistOf] using h
 
-
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem hyperbolicComparisonAngle_shortening_of_isCompact_closedBall
@@ -143,7 +140,6 @@ theorem hyperbolicComparisonAngle_shortening_of_isCompact_closedBall
     (hpreserve (arm 0 a1) (hmem 0 a1 ⟨ha1.le, ha12.trans haL⟩)
     (arm 1 b1) (hmem 1 b1 ⟨hb1.le, hb12.trans hbL⟩)).1] at h
   exact h
-
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private theorem metric_arm_triangle_bounds

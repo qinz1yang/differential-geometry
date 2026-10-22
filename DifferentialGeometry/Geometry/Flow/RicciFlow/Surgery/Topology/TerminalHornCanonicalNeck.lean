@@ -12,10 +12,10 @@ noncomputable section
 open Set Filter
 open scoped Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.TerminalCorePresentation
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.TerminalCorePresentation
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 universe u
 
@@ -265,4 +265,4 @@ theorem eventually_neck_alternative_of_mem_hornHalfRange :
       rw [K.regular_closed] at hz
       exact ⟨(hKscalar z hz).1.le, (hKscalar z hz).2.le⟩)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.TerminalCorePresentation
+end DifferentialGeometry.RicciFlow.Surgery.Topology.TerminalCorePresentation

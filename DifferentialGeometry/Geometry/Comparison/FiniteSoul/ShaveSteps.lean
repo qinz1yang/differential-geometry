@@ -1,26 +1,5 @@
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShaveHinge
 
-/-!
-# S-SHAVE: the exact linear upper support of the boundary distance (finite metric)
-
-Lane CMS-B. For a complete metric `g` of class `C^{r+1}` (`3 ≤ r`, `hnorm`) with `sec ≥ 0` on a
-surface (`finrank ℝ E = 2`), a closed totally convex set `C`, `x ∈ int C`, a unit direction `u` at
-`x` reaching `∂C` at time `d(x, ∂C)` and any unit `e` at `x`:
-`d(exp_x (h e), ∂C) ≤ d(x, ∂C) - h g_x(u, e)` for all small `h > 0` (`infDist_frontier_step`).
-
-This is the finite form of the smooth `infDist_step` (Nonnegative/BoundaryConcavity.lean:640),
-with the orthogonal shift `exists_orthogonal_boundary_shift_dim_two` (`ShaveOrthogonalShift.lean`)
-in place of the assumed `HasOrthogonalBoundaryShift`, and the hinge in squared-distance form with
-both legs minimizing (`dist_sq_le_hinge_finite`, `ShaveHinge.lean`).
-
-* `g_x(u, e) ≤ 0`: shift along `w = (e - g_x(u,e) u)/|·|`, then one hinge at `x`;
-* `g_x(u, e) > 0`: nearest point `τ t₀` of the segment `τ = exp_x (· u)` to `z = exp_x (h e)`;
-  `t₀ > 0` (hinge at `x`), the segment from `τ t₀` to `z` is orthogonal to `τ'` (first-order
-  condition), `h g_x(u,e) ≤ t₀` (two hinges), and the shift at `τ t₀` gives `d(z, ∂C) ≤ l - t₀`.
-
-`exists_unit_foot_frontier`: a unit direction to a nearest point of `∂C` exists (M is proper).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -41,18 +20,15 @@ attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddC
 
 variable {r : ℕ∞}
 
-/-- Real-number core of the start case of the positive step. -/
 theorem shave_hinge_start_aux {D a b t : ℝ} (ha : 0 < a) (hb : 0 < b) (ht : 0 < t) (hge : b ≤ D)
     (hab : a ≤ b * t) (hhinge : D ^ 2 ≤ a ^ 2 + b ^ 2 - 2 * a * b * t) : False := by
   nlinarith [mul_pos (mul_pos ha hb) ht, mul_self_le_mul_self hb.le hge,
     mul_le_mul_of_nonneg_left hab ha.le]
 
-/-- Real-number core of the foot estimate of the positive step. -/
 theorem shave_hinge_foot_aux {a h c b : ℝ} (ha : 0 < a)
     (h1 : b ^ 2 ≤ a ^ 2 + h ^ 2 - 2 * a * h * c) (h2 : h ^ 2 ≤ a ^ 2 + b ^ 2) : h * c ≤ a := by
   nlinarith [ha]
 
-/-- **A unit direction to a nearest point of `∂C`.** -/
 theorem exists_unit_foot_frontier [NeZero (Module.finrank ℝ E)]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -67,7 +43,6 @@ theorem exists_unit_foot_frontier [NeZero (Module.finrank ℝ E)]
   rw [hdist, hend]
   exact hz
 
-/-- **The step, case `g_x(u, e) ≤ 0`.** -/
 theorem infDist_frontier_step_of_inner_nonpos
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 3 ≤ r)
@@ -98,7 +73,7 @@ theorem infDist_frontier_step_of_inner_nonpos
   have hnsq : n ^ 2 = 1 - c ^ 2 := Real.sq_sqrt hnn
   have hn1 : n ≤ 1 := by nlinarith [sq_nonneg c]
   rcases eq_or_lt_of_le hn0 with hnzero | hnpos
-  · -- `c = -1`
+  ·
     have hc1 : c = -1 := by
       have h := hnsq
       rw [← hnzero] at h
@@ -161,7 +136,6 @@ theorem infDist_frontier_step_of_inner_nonpos
     refine hfinal.trans ((add_le_add hshiftb hdle).trans (le_of_eq ?_))
     ring
 
-/-- **The step, case `g_x(u, e) > 0`** (four hinges and one orthogonal shift). -/
 theorem infDist_frontier_step_of_inner_pos
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 3 ≤ r)
@@ -254,7 +228,7 @@ theorem infDist_frontier_step_of_inner_pos
     have ht₀h : t₀ = h := by rw [← hxt₀, ← hzeq]; exact hxz
     rw [hzeq, hψt₀, ht₀h]
     nlinarith
-  · -- the velocity of the segment at `t₀`
+  ·
     have hPproj : (g.geodesicFlow (⟨x, u⟩ : TangentBundle I M) t₀).proj = τ₀ :=
       (g.expMap_smul_eq_proj_geodesicFlow hr1 x u t₀ (by rw [hD]; exact mem_univ _)).symm
     obtain ⟨V, hVdef⟩ : ∃ V : E, V = (g.geodesicFlow (⟨x, u⟩ : TangentBundle I M) t₀).snd :=
@@ -276,7 +250,6 @@ theorem infDist_frontier_step_of_inner_pos
       rw [← hPproj]
       subst hVdef
       exact h3.trans hu
-    -- the back leg to `x`
     have hback : g.expMap (⟨τ₀, t₀ • ((-1 : ℝ) • V)⟩ : TangentBundle I M) = x := by
       have hv : (t₀ • ((-1 : ℝ) • V) : E) = (-t₀) • V := by rw [smul_smul, mul_neg_one]
       calc g.expMap (⟨τ₀, t₀ • ((-1 : ℝ) • V)⟩ : TangentBundle I M)
@@ -288,7 +261,6 @@ theorem infDist_frontier_step_of_inner_pos
       rw [shaveInner_smul_left, shaveInner_smul_right, hVu]; norm_num
     have hminback : dist τ₀ (g.expMap (⟨τ₀, t₀ • ((-1 : ℝ) • V)⟩ : TangentBundle I M)) = t₀ := by
       rw [hback, dist_comm]; exact hxt₀
-    -- the segment from `τ₀` to `z`
     obtain ⟨W, hW, -, hWend⟩ := g.exists_unit_segment_expMap hr2 hnorm τ₀ z
     have hτ₀z : dist τ₀ z = rr := by rw [hrrdef, dist_comm]
     have hWend' : g.expMap (⟨τ₀, rr • W⟩ : TangentBundle I M) = z := by
@@ -305,7 +277,6 @@ theorem infDist_frontier_step_of_inner_pos
       exact h5
     have hperp : g.inner τ₀ W V = 0 :=
       inner_eq_zero_of_isLocalMin_dist g hr2 hnorm hsec hVu hW hrrpos hminW hloc
-    -- hinge at `τ₀`: Pythagoras
     have hinge2 : dist x z ^ 2 ≤ t₀ ^ 2 + rr ^ 2 - 2 * t₀ * rr * g.inner τ₀ ((-1 : ℝ) • V) W := by
       have h4 := dist_sq_le_hinge_finite g hr2 hnorm hsec τ₀ ht₀pos hrrpos hnegV hW hminback hminW
       rwa [hback, hWend'] at h4
@@ -313,12 +284,10 @@ theorem infDist_frontier_step_of_inner_pos
       rw [shaveInner_smul_left, shaveInner_symm g τ₀ V W, hperp, mul_zero]
     rw [hVW, hxz] at hinge2
     have hpyth : h ^ 2 ≤ t₀ ^ 2 + rr ^ 2 := by linarith
-    -- hinge at `x`
     have hinge1 : dist τ₀ z ^ 2 ≤ t₀ ^ 2 + h ^ 2 - 2 * t₀ * h * c :=
       dist_sq_le_hinge_finite g hr2 hnorm hsec x ht₀pos hh0 hu he hxt₀ hxz
     rw [hτ₀z] at hinge1
     have ht₀ge : h * c ≤ t₀ := shave_hinge_foot_aux ht₀pos hinge1 hpyth
-    -- the orthogonal shift at `τ₀`
     have hfoot₀ : g.expMap (⟨τ₀, infDist τ₀ (frontier C) • V⟩ : TangentBundle I M) ∈ frontier C := by
       rw [hψt₀, hfwd (l - t₀), show t₀ + (l - t₀) = l by ring]
       exact hfoot
@@ -329,8 +298,6 @@ theorem infDist_frontier_step_of_inner_pos
     rw [hWend', hψt₀] at hsh
     linarith
 
-/-- **B4.4: the exact linear upper support of `d(·, ∂C)`** at an interior point, along any unit
-direction `e`, with slope `-g_x(u, e)` for a unit direction `u` to a nearest boundary point. -/
 theorem infDist_frontier_step
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 3 ≤ r)

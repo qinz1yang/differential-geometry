@@ -2,21 +2,12 @@ import DifferentialGeometry.Geometry.Thurston.Regressions
 import DifferentialGeometry.Geometry.Metric.Completeness.ProperMap
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockGeometryFlat
 
-/-!
-# Metric and model descent along folds
-
-Surjective local diffeomorphisms descend compatible smooth metrics and model atlases.
-Local ambient isometries preserving the fold on open neighbourhoods give fibre compatibility.
-Target completeness is supplied separately, either by compactness or a proper function with
-bounded differential. The nonhyperbolic assembly includes a flat interval-block regression.
--/
-
 set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry
 open scoped Manifold ContDiff Topology
 
-namespace GC.Geometry
+namespace DifferentialGeometry.Geometry
 
 variable {E H X M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -119,7 +110,7 @@ theorem foldMetric_atlas (g : SmoothRiemannianMetric I X) (F : X → M)
 theorem foldMetric_complete_of_compact [CompactSpace M] (g : SmoothRiemannianMetric I X)
     (F : X → M) (hF : IsLocalDiffeomorph I I ∞ F) (hsurj : Function.Surjective F)
     (hcompat : metricFiberCompatible g F hF) :
-    RiemannianMetricComplete (foldMetric g F hF hsurj hcompat) :=
+    DifferentialGeometry.RiemannianMetricComplete (foldMetric g F hF hsurj hcompat) :=
   RiemannianMetricComplete.of_compact _
 
 theorem foldMetric_complete_of_proper [SigmaCompactSpace M]
@@ -129,7 +120,7 @@ theorem foldMetric_complete_of_proper [SigmaCompactSpace M]
     {C : NNReal} (hC : 0 < C)
     (hb : ∀ y : X, ∀ v : TangentSpace I y,
       ‖mfderiv I 𝓘(ℝ) (f ∘ F) y v‖ ≤ C * Real.sqrt (g.inner y v v)) :
-    RiemannianMetricComplete (foldMetric g F hF hsurj hcompat) := by
+    DifferentialGeometry.RiemannianMetricComplete (foldMetric g F hF hsurj hcompat) := by
   apply RiemannianMetricComplete.of_isProperMap_of_mfderiv_bound _ hf hp hC
   intro x v
   obtain ⟨y, rfl⟩ := hsurj x
@@ -151,7 +142,7 @@ def GeometricStructure.ofFold [SigmaCompactSpace M] (g : SmoothRiemannianMetric 
     {k : ThurstonModel} (hg : HasThurstonAtlas g k) (hk : k ≠ .hyperbolic)
     (F : X → M) (hF : IsLocalDiffeomorph I I ∞ F) (hsurj : Function.Surjective F)
     (hcompat : metricFiberCompatible g F hF)
-    (hcomplete : RiemannianMetricComplete (foldMetric g F hF hsurj hcompat)) :
+    (hcomplete : DifferentialGeometry.RiemannianMetricComplete (foldMetric g F hF hsurj hcompat)) :
     GeometricStructure I M where
   model := k
   metric := foldMetric g F hF hsurj hcompat
@@ -163,7 +154,7 @@ theorem GeometricStructure.ofFold_model [SigmaCompactSpace M]
     (g : SmoothRiemannianMetric I X) {k : ThurstonModel} (hg : HasThurstonAtlas g k)
     (hk : k ≠ .hyperbolic) (F : X → M) (hF : IsLocalDiffeomorph I I ∞ F)
     (hsurj : Function.Surjective F) (hcompat : metricFiberCompatible g F hF)
-    (hcomplete : RiemannianMetricComplete (foldMetric g F hF hsurj hcompat)) :
+    (hcomplete : DifferentialGeometry.RiemannianMetricComplete (foldMetric g F hF hsurj hcompat)) :
     (GeometricStructure.ofFold g hg hk F hF hsurj hcompat hcomplete).model = k :=
   rfl
 
@@ -177,11 +168,11 @@ theorem foldMetric_eq_pullback (g : SmoothRiemannianMetric I X) (Φ : M ≃ₘ�
   exact (Diffeomorph.pullbackMetricCross_symm_eq_iff
     (g := g) (Φ := Φ)).mp rfl |>.symm
 
-end GC.Geometry
+end DifferentialGeometry.Geometry
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
-open GC.Geometry GC.Endpoint
+open DifferentialGeometry.Geometry DifferentialGeometry.Topology.ThreeManifold
 universe u
 
 def T2Interval.interiorGeometryOfFold {W : CompactCarrier.{u}} (B : T2Interval W) :
@@ -224,4 +215,4 @@ theorem T2Interval.interiorGeometryOfFold_model {W : CompactCarrier.{u}} (B : T2
     B.interiorGeometryOfFold.model = B.interiorGeometry.model :=
   rfl
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

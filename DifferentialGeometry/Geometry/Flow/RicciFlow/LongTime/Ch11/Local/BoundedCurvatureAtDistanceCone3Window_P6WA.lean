@@ -3,20 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BoundedC
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.TracedTerminalCompactness2Window_P6WA
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.HistorySurvivorIncomingPinchingWindow_P6WA
 
-/-!
-# L6-B 第 3 层窗口版：`BoundedCurvatureAtDistanceCone:365`（`Cone3:65` in `_P6L`，`_P6WA`）
-
-P6WIN 接口约定：`U` 后加 `(c : ℕ → ℝ)`，`hQlim` 后加 `hQc : Tendsto (fun n => Q n * (s n - c n))
-atTop atTop`（`hQlim` 前的 `x Q` 之后才能写）；`hderiv` / `hfinal` / `htested` guard `c n ≤ t →`，
-pinching 取 `Ico … ∩ Ici (c n)`。三个下层换窗口版：`Cone:258`、`TTC:1576`（`hQc ∘ f₂`）、`HSIP:113`
-（窗口起点取 `s - θ / Q`，pinching 由 `phiAlmostNonnegative_mono_P6N` 降级，需要
-`∀ j, c (f₂ (j + N)) ≤ s (f₂ (j + N)) - θ / Q (f₂ (j + N))`，由 `hQc` eventually 给出并并入 `N` 的选取）。
-结论逐字，证明体照抄 `_P6L`。consumer：`_P6L` 由窗口版推回（`exists_window_start_P6WA`），
-同时覆盖 `Cone2` / `TTC2` 窗口版（后者没有独立 consumer，因其 `phi` 无单调性字段）。
--/
-
 set_option autoImplicit false
-
 
 noncomputable section
 
@@ -25,9 +12,9 @@ open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 universe u v
 
@@ -45,7 +32,6 @@ private local instance pointedLimitRegular (L : PointedRiemannianManifold.{u, 0,
   let _ : LocallyCompactSpace L.M := ChartedSpace.locallyCompactSpace ThreeSpace L.M
   infer_instance
 
-/-- **`_P6L` 私有副本**：原 private `localPullMetric_restrict_inner`（`Cone:38`），逐字。 -/
 private theorem localPullMetric_restrict_inner_P6L {M N : Type*} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] [T2Space M]
     [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold ThreeModel ∞ N]
@@ -62,10 +48,6 @@ private theorem localPullMetric_restrict_inner_P6L {M N : Type*} [TopologicalSpa
   rfl
 
 open ObservedHistory in
-/-- **`_window_P6WA`**：`_P6L` 的时间窗版；原
-`RetainedCoreHistory.exists_nonnegative_local_flow_with_comparison_of_final_slab_window`
-（`Cone:365`）。改动：`U` 后加 `c`，`hQlim` 后加 `hQc`；guard `c n ≤ t`，pinching 取 `Ici (c n)`。
-结论逐字。 -/
 theorem
     RetainedCoreHistory.exists_nonnegative_local_flow_with_comparison_of_final_slab_window_window_P6WA
     (H : ℕ → RetainedCoreHistory.{u}) (s : ℕ → ℝ)
@@ -321,7 +303,7 @@ theorem
             (1 + eta) * (Hn (f₂ (j + N))).inner y v v :=
     fun eta heta => (hf₂.comp hsh).tendsto_atTop.eventually (hBconv eta heta)
   obtain ⟨_, _, g, hgb, hsol, hnonneg, _, r, hr, hcpt, hcenter, hcap, hdist⟩ :=
-    DifferentialGeometry.PDE.RicciFlow.exists_nonnegative_local_flow_with_end_comparison
+    DifferentialGeometry.RicciFlow.exists_nonnegative_local_flow_with_end_comparison
       F₃ M₃ hcan₃ V hp (fun j => hsource j) S hS (a := -(θ / 2)) (b := 0) (by linarith only [hθ])
       (fun t ht => ⟨by linarith only [ht.1, hθ], ht.2⟩) (fun t ht => ⟨by linarith only [ht.1, hθ], ht.2⟩)
       hterm hcurv' hPhi (fun j => Q (f₂ (j + N))) (fun j => zero_lt_one.trans_le (hQ _))
@@ -331,19 +313,4 @@ theorem
   exact ⟨fun j => f₂ (j + N), hf₂.comp hsh, P₂, V, hp, hpath, θ / 2, by positivity, g, hgb,
     hbase₂, hsol, hnonneg, _, hcenter, r, hr, hcpt, hcap, hdist⟩
 
-open RetainedCoreHistory in
-/-- consumer：`_P6L`（`Cone:365`）由窗口版丢 guard 推出（覆盖 `Cone2` / `TTC2` 窗口版）。 -/
-example : type_of%
-    @exists_nonnegative_local_flow_with_comparison_of_final_slab_window_P6L.{u} := by
-  intro H s A hinit Ctime q hq U hderiv hfinal x Q hQ hqQ hQlim hU Phi hPhi hpinch hpinchFinal
-    hbuffer hs hscale κ σ₀ σ hκ hσ₀ hσQ htested N _ _ _ _ Hn xN B R hR hBsource hBbase hcapture
-    hBconv
-  obtain ⟨c, -, hQc⟩ := exists_window_start_P6WA s Q (fun n => zero_lt_one.trans_le (hQ n))
-  exact exists_nonnegative_local_flow_with_comparison_of_final_slab_window_window_P6WA H s A hinit
-    Ctime q hq U c (fun n j first hf z hz A t ht _ => hderiv n j first hf z hz A t ht)
-    (fun n y hy t ht _ => hfinal n y hy t ht) x Q hQ hqQ hQlim hQc hU hPhi
-    (fun n j t ht x => hpinch n j t ht.1 x) (fun n t ht x => hpinchFinal n t ht.1 x) hbuffer hs
-    hscale σ hκ hσ₀ hσQ (fun n t ht hts _ => htested n t ht hts) Hn xN B hR hBsource hBbase
-    hcapture hBconv
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -1,19 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BallContainmentSameSlab_P6L2
 
-/-!
-# hscal 第一分量（同 slab）⇐ traced region：序列层（O-CH11-P6ANCH2 G2b，后缀 `_P6M2`）
-
-(α) 球包含路线的同 slab 部分（设计段见 state-O-CH11-P6ANCH2）。单 history 引理
-`scalar_le_on_ball_of_isTracedRegion_sameSlab_P6L2`（first-exit 球包含 + 度量比较）在序列层取
-`ρ = 2D/√R`、`θ = T/R`、`K ↦ K·R`、`r = D/√R`、`ℓ = ℓ₀/√R`；条件 `r + e^{9(KR)(T/R)} ℓ ≤ ρ`
-⇔ `ℓ₀ · e^{9KT} ≤ D`。输出 = P6PFX G4b `exists_hgeom_pointwise_radius_C11G2` 的 `hscal` 第一分量
-（`C = 9K`）逐字；filter 任取（条件形 driver 用 `map φ atTop`）。
-consumer `exists_hscal_of_isTracedRegion_of_crossEvent_P6M2`：第一分量（本文件）+ 第二分量（跨 event，
-G2c / O-CH11-P6CE 交付前显式 `hcross`）⇒ P6PFX `hscal` 前提整块逐字（`C = max (9K) C₂`）。
-**`ℓ₀` 依赖 `(D, T, K)`**（`ℓ₀ ≤ D e^{−9KT}`）⇒ 接 P6PFX 逐点形时要求其 `ε₀` 不依赖 `ℓ₀`
-（`∃ ε₀, ∀ ℓ₀` 重排；P6PFX 的证明里 `ε₀` 取自 `exists_hprot_window_C11G`，与 `ℓ₀` 无关）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -22,13 +8,12 @@ open Set Filter
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 namespace ObservedHistory
 
-/-- **hscal 第一分量 ⇐ traced region `(2D, T, K)`**（序列层，任意 filter `l`；`ℓ₀ e^{9KT} ≤ D`）。 -/
 theorem hscal_sameSlab_of_isTracedRegion_P6M2 {Hs : ℕ → ObservedHistory.{u}}
     {s : ∀ n, Icc (0 : ℝ) (Hs n).horizon} {y : ∀ n, ((Hs n).stageAt (s n)).Carrier} {R : ℕ → ℝ}
     {l : Filter ℕ} (hR : ∀ᶠ n in l, 0 < R n) {D T K ℓ₀ : ℝ} (hK : 0 ≤ K) (hℓ₀ : 0 < ℓ₀)
@@ -59,8 +44,6 @@ theorem hscal_sameSlab_of_isTracedRegion_P6M2 {Hs : ℕ → ObservedHistory.{u}}
     (mul_nonneg hK hRn.le) (div_pos hℓ₀ hsq) hrad x hx τ h1 h2 h3 z hz
   linarith
 
-/-- **consumer**：同 slab 分量（本文件）+ 跨 event 分量 `hcross`（G2c 交付前显式）⇒ P6PFX G4b
-`exists_hgeom_pointwise_radius_C11G2` 的 `hscal` 前提整块（逐字，`C = max (9K) C₂`）。 -/
 theorem exists_hscal_of_isTracedRegion_of_crossEvent_P6M2 {Hs : ℕ → ObservedHistory.{u}}
     {s : ∀ n, Icc (0 : ℝ) (Hs n).horizon} {y : ∀ n, ((Hs n).stageAt (s n)).Carrier}
     {aSeed : ∀ n, Icc (0 : ℝ) (Hs n).horizon} {R : ℕ → ℝ} (hR : ∀ᶠ n in atTop, 0 < R n)
@@ -116,4 +99,4 @@ theorem exists_hscal_of_isTracedRegion_of_crossEvent_P6M2 {Hs : ℕ → Observed
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

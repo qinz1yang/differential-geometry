@@ -2,59 +2,33 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6BoundaryCase
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TowerInductionStep
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryPartition
 
-/-!
-# P6 反证顶层：坏点序列 ⇒ selection 输出（O-CH11-P6SEL G1，后缀 `_P6X`）
-
-P6 收口主形（`false_of_selection_eventSlab_Kdata_supplied_P6D`）的 selection 组 binder
-`σ y R hRpos Tn aSeed haT hsT has pT seedTrace L hL hgood hwin hsel` 由坏点序列 + 树内 selector
-`exists_localized_canonical_time_control_point_selection` 给出（本文件），event 内部类的
-`j t yG hjt htj hσ hyG hRn` 由位置识别给出，`hqR` 的 `n+1` 部分由子列重索引给出：
-
-* `selection_step_P6X`：单点 selector，`L := √(R₀ r²)/4`（恰满足 selector 的 `htime / hspace`）；
-* `selection_of_bad_sequence_P6X`：逐 `n` 取 selection ⇒ 主形逐字形的 `hgood / hsel`、
-  `hwin`（`σ − aSeed ≥ r²/2 + L²/R`，`L → ∞` ⇒ 尺度不变的 `∀ T, ∀ᶠ n, aSeed ≤ σ − T/R`），
-  外加 κ 线 `pre841Data_of_three_C11KD` 要的 `t − r²/2 ≤ σ − T/R` 与 `r√R/200 → ∞`；
-  前提只有 `R(x) r² → ∞`（**不要求 `R → ∞`**：见发现 F1）；
-* `exists_strictMono_succ_lt_or_bdd_P6X`：`R` 要么有子列 `n+1 < R(ψ n)`（`hqR` 的 `n+1` 部分），
-  要么沿尾有界（(Bd) 支，主形不覆盖）；
-* `eventInterior_data_P6X`：event 内部类 ⇒ `j yG`、`activeStage σ = j.castSucc`、
-  `HEq y yG`、`R = incoming scalar`（主形 `hjt htj hyG hRn` 逐字）。
-
-显式缺口（不在本文件）：K 层数据（P6LATE late 形）、Pre841 `d`（κ 线）、`hdist`（P6ANCH2 条件形
-hdistC + (α)）、`hslice`（P6ANCH2 G3 切片二分）、`hnotK` 的 "CWP ⇒ Good" 生产者、final slab /
-边界类（P6BND、P6ANCH2 设计段 (H)(S)）、(Bd) 支（`R` 有界、`t → ∞` 的 age regime）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal Topology ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
 namespace ObservedHistory
 
-/-- `L := √(R₀ r²)/4` 满足 selector 的时间条件 `2L²/R₀ ≤ r²/2`。 -/
 theorem selection_htime_P6X {R0 r : ℝ} (hR0 : 0 < R0) :
     2 * (Real.sqrt (R0 * r ^ 2) / 4) ^ 2 / R0 ≤ r ^ 2 / 2 := by
   rw [div_pow, Real.sq_sqrt (by positivity)]
   rw [div_le_div_iff₀ hR0 (by norm_num)]
   nlinarith [sq_nonneg r]
 
-/-- `√(R₀ r²) = √R₀ · r`（`r > 0`）。 -/
 theorem sqrt_mul_sq_P6X {R0 r : ℝ} (hR0 : 0 ≤ R0) (hr : 0 < r) :
     Real.sqrt (R0 * r ^ 2) = Real.sqrt R0 * r := by
   rw [Real.sqrt_mul hR0, Real.sqrt_sq hr.le]
 
-/-- `L := √(R₀ r²)/4` 满足 selector 的空间条件 `2L/√R₀ ≤ r/2`。 -/
 theorem selection_hspace_P6X {R0 r : ℝ} (hR0 : 0 < R0) (hr : 0 < r) :
     2 * (Real.sqrt (R0 * r ^ 2) / 4) / Real.sqrt R0 ≤ r / 2 := by
   rw [sqrt_mul_sq_P6X hR0.le hr]
@@ -62,8 +36,6 @@ theorem selection_hspace_P6X {R0 r : ℝ} (hR0 : 0 < R0) (hr : 0 < r) :
   rw [div_le_div_iff₀ hs (by norm_num)]
   nlinarith
 
-/-- **单点 selection（`_P6X`）**：树内 selector 取 `L := √(R₀ r²)/4`。输出只留主形要的分量：
-坏、`0 < Q`、`R₀ ≤ Q`、`Q ≤ ρ(T)⁻²`、窗口 `T − r²/2 ≤ s − L²/Q`、Good 区（阈值 `4Q`）。 -/
 theorem selection_step_P6X (H : ObservedHistory.{u}) (q : CutoffParameters)
     {eps C1 C2 C1' C2' : ℝ} (hC1 : C1 ≤ C1') (hC2 : C2 ≤ C2')
     {Ctime Ctime' : ℝ≥0} (hCtime : Ctime ≤ Ctime')
@@ -122,12 +94,10 @@ theorem selection_step_P6X (H : ObservedHistory.{u}) (q : CutoffParameters)
   obtain ⟨s, has, hsT, y, hbad', hQ, hRQ, hQρ, -, hwin, -, -, hgood⟩ := hsel
   exact ⟨s, has, hsT, y, hbad', hQ, hRQ, hQρ, hwin, hgood⟩
 
-/-- `L` 与 `r√R/200` 的发散：`R(x) r² → ∞` ⇒ `√(R(x) r²)/c → ∞`。 -/
 theorem tendsto_sqrt_div_P6X {f : ℕ → ℝ} (hf : Tendsto f atTop atTop) {c : ℝ} (hc : 0 < c) :
     Tendsto (fun n => Real.sqrt (f n) / c) atTop atTop :=
   (Real.tendsto_sqrt_atTop.comp hf).atTop_div_const hc
 
-/-- 窗口不等式：`T − r²/2 ≤ s − L²/Q`、`L ≥ max 1 T'` ⇒ `T − r²/2 ≤ s − T'/Q`。 -/
 theorem window_of_large_L_P6X {Tn s L Q r T' : ℝ} (hQ : 0 < Q)
     (hw : Tn - r ^ 2 / 2 ≤ s - L ^ 2 / Q) (hL : max 1 T' ≤ L) :
     Tn - r ^ 2 / 2 ≤ s - T' / Q := by
@@ -137,17 +107,12 @@ theorem window_of_large_L_P6X {Tn s L Q r T' : ℝ} (hQ : 0 < Q)
   have : T' / Q ≤ L ^ 2 / Q := div_le_div_of_nonneg_right hL2 hQ.le
   linarith
 
-/-- window-room（R-C11-5 D-10）：`T − r²/2 ≤ s − L²/Q` ⇒ `L² ≤ Q·(s − (T − r²/2))`。 -/
 theorem window_room_P6X {Tn s L Q r : ℝ} (hQ : 0 < Q) (hw : Tn - r ^ 2 / 2 ≤ s - L ^ 2 / Q) :
     L * L ≤ Q * (s - (Tn - r ^ 2 / 2)) := by
   have h : L ^ 2 / Q ≤ s - (Tn - r ^ 2 / 2) := by linarith
   rw [div_le_iff₀ hQ] at h
   nlinarith
 
-/-- **坏点序列 ⇒ selection 输出（G1 主定理，`_P6X`）**。逐 `n` 用 `selection_step_P6X`；
-输出与主形 `false_of_selection_eventSlab_Kdata_supplied_P6D` 的 selection 组 binder 逐字同形
-（`R n` 记为选出点的标量），外加 `R(x n) ≤ R n`、`R n ≤ ρ(Tn n)⁻²`、κ 线窗口与 `hradii`。
-唯一的发散前提是 `R(x n) · r n² → ∞`（尺度不变量）。 -/
 theorem selection_of_bad_sequence_P6X {Kh : ℕ → ObservedHistory.{u}} (q : ℕ → CutoffParameters)
     {eps C1 C2 C1' C2' : ℝ} (hC1 : C1 ≤ C1') (hC2 : C2 ≤ C2')
     {Ctime Ctime' : ℝ≥0} (hCtime : Ctime ≤ Ctime')
@@ -233,7 +198,6 @@ theorem selection_of_bad_sequence_P6X {Kh : ℕ → ObservedHistory.{u}} (q : �
     have := (hr n).le
     nlinarith [Real.sqrt_nonneg (R0 n)]
 
-/-- **`hqR` 的 `n+1` 部分 / (Bd) 支**：任意实序列要么有严格单调子列 `n+1 < R(ψ n)`，要么沿尾有界。 -/
 theorem exists_strictMono_succ_lt_or_bdd_P6X (R : ℕ → ℝ) :
     (∃ ψ : ℕ → ℕ, StrictMono ψ ∧ ∀ n : ℕ, (n : ℝ) + 1 < R (ψ n)) ∨
       ∃ M : ℝ, ∀ᶠ k in atTop, R k ≤ M := by
@@ -246,7 +210,6 @@ end ObservedHistory
 
 namespace RetainedCoreHistory
 
-/-- slab 内部时刻的 `activeStage`（`P6AnchorSelectionP6M` 的 private 版在本文件复写）。 -/
 theorem activeStage_eq_of_mem_slab_P6X (K : RetainedCoreHistory.{u})
     (j : Fin K.eventCount) (τ : Icc (0 : ℝ) K.toHistory.horizon)
     (h1 : K.time j.castSucc ≤ τ) (h2 : (τ : ℝ) < K.time j.succ) :
@@ -255,7 +218,6 @@ theorem activeStage_eq_of_mem_slab_P6X (K : RetainedCoreHistory.{u})
     simpa only [ObservedHistory.stageDomain, Fin.lastCases_castSucc] using
       (show (τ : ℝ) ∈ Ico (K.time j.castSucc) (K.time j.succ) from ⟨h1, h2⟩))
 
-/-- 标量 `stageMetric m` ↔ incoming（`m = j.castSucc`）。 -/
 theorem scalar_of_incoming_P6X (K : RetainedCoreHistory.{u}) (j : Fin K.eventCount)
     {m : Fin (K.eventCount + 1)} (hm : j.castSucc = m) (v : ℝ)
     (z : (K.stage j.castSucc).Carrier) (x : (K.stage m).Carrier) (hx : HEq x z) :
@@ -266,8 +228,6 @@ theorem scalar_of_incoming_P6X (K : RetainedCoreHistory.{u}) (j : Fin K.eventCou
   rw [ObservedHistory.stageMetric_castSucc_apply]
   rfl
 
-/-- **event 内部类的位置识别（`_P6X`）**：子列整条落在 event slab 内部时，给出主形的
-`j yG hjt htj hyG hRn`（`t := σ`，`hσ := rfl`）。 -/
 theorem eventInterior_data_P6X {K : ℕ → RetainedCoreHistory.{u}}
     (σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon)
     (y : ∀ n, ((K n).toHistory.stageAt (σ n)).Carrier)
@@ -289,4 +249,4 @@ theorem eventInterior_data_P6X {K : ℕ → RetainedCoreHistory.{u}}
 
 end RetainedCoreHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

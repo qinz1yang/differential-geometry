@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.Regularity.SpectralSeriesSecondOrderSobolev
 import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.Inclusion
+
 open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
@@ -48,7 +49,6 @@ noncomputable def finiteReprLin
   (Finsupp.linearCombination ℝ
       (eigenvectorSmooth (I := I) (M := M) g r s)).comp
     (finiteCoeffLin (I := I) (M := M) g r s σ)
-
 
 omit [CompleteSpace E] in
 @[simp] theorem finiteReprLin_apply

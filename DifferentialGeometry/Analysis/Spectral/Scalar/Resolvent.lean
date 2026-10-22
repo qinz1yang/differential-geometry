@@ -4,7 +4,6 @@ import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Equivalence.NormEquivalen
 import Mathlib.Analysis.Normed.Operator.Compact.Basic
 import Mathlib.Analysis.InnerProductSpace.Adjoint
 
-
 noncomputable section
 
 open Bundle Manifold MeasureTheory Set Filter

@@ -1,10 +1,6 @@
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPoleJacobiSlope
 import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Gram
 
-/-!
-The rescaled Gram matrix of the actual pole Jacobi derivative converges to its initial Gram.
--/
-
 set_option autoImplicit false
 
 noncomputable section

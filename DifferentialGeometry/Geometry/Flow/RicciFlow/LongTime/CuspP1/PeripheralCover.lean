@@ -6,13 +6,11 @@ set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic Set Function Bundle
 open scoped Manifold ContDiff
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
--- Cartan–Hadamard for the finite-volume hyperbolic model (curvature `-1/4`, complete):
--- `ℝ³ → H` is a surjective covering and a local diffeomorphism.
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Riemannian
   DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection in
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
@@ -21,11 +19,11 @@ theorem exists_isCoveringMap_finiteVolumeModel_CPF (H : FiniteVolumeHyperbolicMo
     ∃ p : E3 → H.Carrier, IsCoveringMap p ∧ Function.Surjective p ∧
       IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ p := by
   let g := H.metric
-  have hsec : GC.Geometry.HasConstantSectionalCurvature g (-(1 / 4 : ℝ)) := H.curvature
+  have hsec : DifferentialGeometry.Geometry.HasConstantSectionalCurvature g (-(1 / 4 : ℝ)) := H.curvature
   have hR : ∀ (x : H.Carrier) (v Y : TangentSpace (𝓡 3) x),
       g.inner x (riemannOp (LeviCivita (I := 𝓡 3) g) x v Y Y) v ≤ 0 := by
     intro x v Y
-    rw [GC.Geometry.riemannOp_eq_smul_of_hasConstantSectionalCurvature hsec x v Y Y]
+    rw [DifferentialGeometry.Geometry.riemannOp_eq_smul_of_hasConstantSectionalCurvature hsec x v Y Y]
     simp only [map_smul, map_sub, smul_apply, sub_apply, smul_eq_mul]
     have hcs := SmoothRiemannianMetric.metric_inner_cauchy_schwarz_sq g x v Y
     rw [g.symm x Y v]
@@ -42,8 +40,8 @@ theorem exists_isCoveringMap_finiteVolumeModel_CPF (H : FiniteVolumeHyperbolicMo
   let : CompleteSpace H.Carrier := H.complete.complete
   have hEg : IsMetricNorm (I := 𝓡 3) (M := H.Carrier) g := fun z v =>
     tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := 𝓡 3) g z v
-  exact ⟨_, GC.Geometry.framedExpMap_isCoveringMap_of_nonpos g hEg H.basepoint hR,
-    GC.Geometry.framedExpMap_surjective g hEg H.basepoint,
-    GC.Geometry.framedExpMap_isLocalDiffeomorph_of_nonpos g hEg H.basepoint hR⟩
+  exact ⟨_, DifferentialGeometry.Geometry.framedExpMap_isCoveringMap_of_nonpos g hEg H.basepoint hR,
+    DifferentialGeometry.Geometry.framedExpMap_surjective g hEg H.basepoint,
+    DifferentialGeometry.Geometry.framedExpMap_isLocalDiffeomorph_of_nonpos g hEg H.basepoint hR⟩
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

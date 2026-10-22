@@ -314,7 +314,6 @@ local notation "I_hs" => modelWithCornersEuclideanHalfSpace n
 local notation "EuN" => EuclideanSpace ℝ (Fin n)
 local notation "EuStd" => EuclideanSpace ℝ (Fin (Module.finrank ℝ EuN))
 
-
 theorem IsWeakEvolutionSolution.exists_lp_weak_gradient_equation_source_norm_le
     {q : SmoothRiemannianMetric I_hs M}
     {D : RealTimeInterval}

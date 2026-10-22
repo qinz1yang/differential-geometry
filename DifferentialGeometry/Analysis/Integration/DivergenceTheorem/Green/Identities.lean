@@ -7,7 +7,6 @@ import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.Suppor
 import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Properties
 import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Green.GradientFormula
 
-
 noncomputable section
 
 open Bundle Manifold Set MeasureTheory

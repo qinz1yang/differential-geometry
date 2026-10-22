@@ -15,7 +15,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Filter Set
 open DifferentialGeometry.Geometry.Curvature
@@ -412,6 +412,6 @@ theorem exists_local_pointed_metric_compactness_of_ancient_flow_limit
     exact hrefC k
   · exact hconn
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

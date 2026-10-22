@@ -5,7 +5,7 @@ set_option autoImplicit false
 open Filter Set
 open scoped Topology
 
-namespace GC.GeneralFlow
+namespace DifferentialGeometry.RicciFlow.Surgery
 
 theorem prefixBudget_mono {b c : ℕ → ℝ} (hbc : ∀ n, b n ≤ c n) (n : ℕ) :
     prefixBudget b n ≤ prefixBudget c n := by
@@ -79,4 +79,4 @@ theorem exists_decaying_commonProfile_sq_mul_lt_and_diagonal
       hαtime _ h2t h2t.le hsamplepos.le hcompare
     exact hsample.trans_le (hscale.trans htime)
 
-end GC.GeneralFlow
+end DifferentialGeometry.RicciFlow.Surgery

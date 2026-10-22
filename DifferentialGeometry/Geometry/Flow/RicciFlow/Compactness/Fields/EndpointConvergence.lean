@@ -9,7 +9,7 @@ noncomputable section
 namespace DifferentialGeometry.CheegerGromovCompactness
 
 open Set Bundle Filter
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.RicciFlow DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Tensor.Coordinates
 open scoped _root_.Manifold ContDiff _root_.Topology BigOperators
 
@@ -18,7 +18,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {X : PointedFlowSeq (I := I)} {P : PointedRiemannianManifold (I := I)}
   {subseq : ℕ → ℕ}
-
 
 omit [I.Boundaryless] in
 theorem gSeqExt_inner_eventually_eq_source_on_compact
@@ -177,7 +176,6 @@ theorem exists_gSeqExt_chartGramMatrix_deriv_bound
           (le_max_right 0 _)
     · simp only [d, dite_eq_right hs, norm_zero]
       exact le_max_left _ _
-
 
 theorem exists_tendstoUniformlyOn_gSeqExt_chartGramMatrix_right_endpoint
     (Φ : PointedCGHMaps (I := I) X P subseq)

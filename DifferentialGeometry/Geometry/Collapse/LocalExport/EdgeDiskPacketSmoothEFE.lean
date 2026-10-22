@@ -6,26 +6,6 @@ import DifferentialGeometry.Topology.Manifold.SmoothModelTransportSource
 import DifferentialGeometry.Topology.Manifold.ImmersionCriterion
 import DifferentialGeometry.Topology.Manifold.ClosedBall
 
-/-!
-# The original LFR28 disk of an edge disk packet as a smooth embedding into the ambient 3-manifold
-
-Lane S-EDP-FDC, group G3 (EDP04 whole-disk binding, step A). Draft 74 D74-11: "`fibre_disk` by
-EDP04's whole-trace isotopy to the ORIGINAL disk (output: smooth embedding)". The packet's
-`diskModel` (LC84) is a diffeomorphism of `ClosedCell 2` onto the regular sublevel
-`{η_p = 0, H ≤ 4Δ}` of the slab (a manifold with boundary, slab re-charted on `ℝ × ℝ²`). The disk
-extends across the rim into the boundaryless regular slice `{η_p = 0}` (`exists_sliceChart`), and
-the slice is a smooth surface embedded in the slab and in `M`:
-
-* `EdgeDiskPacket.exists_slice_embedding_EFE`: a smooth embedding `ClosedCell 2 → Slice` equal to
-  `diskModel` as a map into `M` (a local diffeomorphism composed with the closed-cell inclusion);
-* `EdgeDiskPacket.isSmoothEmbedding_sliceVal_EFE`: the slice inclusion `Slice → M` is a smooth
-  embedding for the standard `𝓘(ℝ, E3)` structure of `M` (the slab is re-charted along the linear
-  identification `E3 ≃L ℝ × E2`, whose effect on embeddings is `…_source_iff`);
-* **`EdgeDiskPacket.exists_smoothDisk_EFE`**: a smooth embedding `φ : ClosedCell 2 → M` onto the
-  WHOLE fibre `{y ∈ B(center, 100Δ) : η_p y = 0, H y ≤ 4Δ}` with the boundary circle onto the rim
-  `{H = 4Δ}`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -44,7 +24,7 @@ open DifferentialGeometry.Geometry.Riemannian.Geodesic
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Integral.Measure
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
@@ -125,7 +105,6 @@ theorem EdgeDiskPacket.isSmoothEmbedding_sliceVal_EFE
       (IsSmoothEmbedding.of_opens P.slabOpen)
   exact IsSmoothEmbedding.comp h2 h1 (by simp)
 
-/-- **The original LFR28 disk as a smooth embedding into the ambient 3-manifold.** -/
 theorem EdgeDiskPacket.exists_smoothDisk_EFE
     (P : EdgeDiskPacket g hEnorm Δ σ μ b γ β A ρ F) (hΔ : 0 < Δ) :
     ∃ φ : ClosedCell 2 → M, IsSmoothEmbedding (𝓡∂ 2) 𝓘(ℝ, E3) ∞ φ ∧

@@ -4,30 +4,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6RerunJointFi
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6JointFinalContractP6R8B
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6BoundaryCasesP6S
 
-/-!
-# hrestP 三支组装（O-CH11-HRESTP G3 / G4a，后缀 `_P6HP`）
-
-* **G3 `hrerunE8'_of_hgapJ8_P6HP` / `hrerunF8'_of_hgapJF8_P6HP`**：prefix 形槽
-  `hrerunE8'` / `hrerunF8'`（RERUN8B 提案逐字，坏点常数按 D-15 固定 `η₁ := p6FineEta ε`、
-  `C1₁ = C2₁ := p6CoarseC η₁`、`Ctime₁ := (p6CoarseC η₁).toNNReal`）由 RERUN8B 核
-  `false_of_jointPrefix_eventRerun8_P6R8B` / `false_of_jointPrefix_finalRerun8_P6R8B` 付
-  （binder `hgapJ8` / `hgapJF8`）——RERUN8B 槽级 BLOCKED 的 repair。
-  陈述 = 核的陈述头逐字 + 槽文本（只差排版），证明 = 核本身。
-* `position4_P6HP` / `exists_strictMono_position4_P6HP`：位置四分细化——event 内部 / final 内部 /
-  stage `σ = time i.succ` / horizon `time last < horizon ∧ σ = horizon`（`σ = time 0` 由 `time_zero` +
-  `σ > 0` 排除；`time last = horizon` 时 `σ = horizon` 并入 stage 类）。
-* **G4a `hrestP_of_slots_P6HP`**：结论 = 冻结 `hrestP` 逐字。不读 hrestP 末项析取（final ∨ ¬∃W），直接对
-  `σ` 做位置四分子列 `φ k = ψ (k+1)`（取严格 `k+1 < R`；T₀ / Qt 由 Monotone 搬运）：
-  event → 槽 `hrerunE8'`（`hsel` 经 `hdomF` + `hasSpatialCanonicalTimeControl_mono_all_P6P` 降到坏点常数；
-  hgood 阈值 4 ⇒ 8）；final → `hfinJ`（= `false_of_jointPrefix_final_P6R8B` 的结论形，hgapJF 耦合核）；
-  stage → G1 `hbd_stage_jointPrefix_P6HP`；horizon → G2 `hbd_hor_jointPrefix_P6HP`。
-  binder：`hcapWL hfoot htrans hcenE hlocH`（HbdLate rev2 逐字）、槽 `hrerunE8' hrerunF8' hfinJ`、
-  **PROVISIONAL** `hcan₁`（S5 在坏点常数）与 **`hdomF`**（坏点常数 ≤ Good 常数；在 GAPTOP6 ceiling 常数处
-  由 CEIL2 付，见 `P6HrestJointPrefixTopP6HP` 的 consumer）；`hηε hsmall` 精度；jointD 上下文的
-  `hanti hT₀m hQm`。
-陈述由 build-logs/scratch/O-CH11-HRESTP/g3.py 从源文件逐字抽取生成。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -36,21 +12,19 @@ open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
-open GC.LongTime.Ch11 (p6CoarseC_C11GT6 p6FineEta_C11GT6 p6FineEta_pos_C11GT6 p6FineEta_le_C11GT6)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.LongTime (p6CoarseC_C11GT6 p6FineEta_C11GT6 p6FineEta_pos_C11GT6 p6FineEta_le_C11GT6)
 
 namespace ObservedHistory
 
-/-- **G3（event 槽）**：prefix 形槽 `hrerunE8'`（坏点常数固定，D-15）由 RERUN8B event 核付；binder
-`hgapJ8`。 -/
 theorem hrerunE8'_of_hgapJ8_P6HP :
     ∃ c₀ : ℝ, 0 < c₀ ∧ ∃ (Cb Rn ζ δ₀ : ℝ≥0 → ℕ → ℝ) (m₀ : ℝ≥0 → ℕ → ℕ),
     (∀ (C : ℝ≥0) (n : ℕ), 0 < Cb C n ∧ Cb C n ≤ 1 / ((n : ℝ) + 1) ^ 2) ∧
@@ -60,7 +34,7 @@ theorem hrerunE8'_of_hgapJ8_P6HP :
     ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ Classical.choose ancientWitness_decoupled_P6P.{u} →
     ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} → ε ≤ coneAccuracy →
     ∀ {C1 C2 : ℝ} {Ctime : ℝ≥0}, 0 ≤ C2 →
-      ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+      ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
         {q : CutoffParameters} (Ctime₀ : ℝ≥0) (T₀ Qt : ℕ → ℝ),
       (hgapJ8 : ∀ A : ℝ, 1 < A → ∀ (ind : ℕ → ℕ),
         let Ho : ℕ → RetainedCoreHistory.{u} := fun k => F.tower.history (ind k)
@@ -68,7 +42,7 @@ theorem hrerunE8'_of_hgapJ8_P6HP :
           (pTo : ∀ k, ((Ho k).toHistory.stageAt (Tno k)).Carrier) (r : ℕ → ℝ)
           (hr : ∀ k, 0 < r k), (∀ k : ℕ, (k : ℝ) + 1 ≤ (Tno k : ℝ)) →
           (∀ k, 2 * r k ^ 2 < (Tno k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
           (∀ k, ENNReal.ofReal (A⁻¹ * r k ^ 3) ≤ ballVolume ((Ho k).toHistory.stageMetric
             ((Ho k).toHistory.activeStage (Tno k)) (Tno k)) (pTo k) (r k)) →
         let c : ℕ → ℝ := fun k => r k ^ 2
@@ -80,7 +54,7 @@ theorem hrerunE8'_of_hgapJ8_P6HP :
           (Ho k).castRescale_P6X (hc k) (Tno k) (pTo k)
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
           (∀ k, T₀ k ≤ c k * (aSeed k : ℝ)) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
@@ -254,7 +228,7 @@ theorem hrerunE8'_of_hgapJ8_P6HP :
       (pTo : ∀ k, ((Ho k).toHistory.stageAt (Tno k)).Carrier) (r : ℕ → ℝ)
       (hr : ∀ k, 0 < r k), (∀ k : ℕ, (k : ℝ) + 1 ≤ (Tno k : ℝ)) →
       (∀ k, 2 * r k ^ 2 < (Tno k : ℝ)) →
-      (∀ k, GC.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
+      (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
       (∀ k, ENNReal.ofReal (A⁻¹ * r k ^ 3) ≤ ballVolume ((Ho k).toHistory.stageMetric
         ((Ho k).toHistory.activeStage (Tno k)) (Tno k)) (pTo k) (r k)) →
     let c : ℕ → ℝ := fun k => r k ^ 2
@@ -266,7 +240,7 @@ theorem hrerunE8'_of_hgapJ8_P6HP :
       (Ho k).castRescale_P6X (hc k) (Tno k) (pTo k)
     ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
       (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-      (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+      (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
       (∀ k, T₀ k ≤ c k * (aSeed k : ℝ)) →
     ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
         ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
@@ -312,13 +286,11 @@ theorem hrerunE8'_of_hgapJ8_P6HP :
     False :=
   false_of_jointPrefix_eventRerun8_P6R8B.{u}
 
-/-- **G3（final 槽）**：prefix 形槽 `hrerunF8'`（坏点常数固定，D-15）由 RERUN8B final 核付；binder
-`hgapJF8`。 -/
 theorem hrerunF8'_of_hgapJF8_P6HP {ε : ℝ} (hε : 0 < ε) (hsmall : ε < 1 / 11)
     (hεW : ε ≤ Classical.choose ancientWitness_decoupled_P6P.{u})
     (hεX : ε ≤ crossingWindowNeckAccuracy.{u}) (hεN : ε ≤ crossingNeckAccuracy.{u})
     (hεcone : ε ≤ coneAccuracy) {C1 C2 : ℝ} {Ctime : ℝ≥0} (hC2' : 0 ≤ C2)
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     {q : CutoffParameters} (T₀ Qt : ℕ → ℝ)
     (hgapJF8 : ∀ A : ℝ, 1 < A → ∀ (ind : ℕ → ℕ),
         let Ho : ℕ → RetainedCoreHistory.{u} := fun k => F.tower.history (ind k)
@@ -326,7 +298,7 @@ theorem hrerunF8'_of_hgapJF8_P6HP {ε : ℝ} (hε : 0 < ε) (hsmall : ε < 1 / 1
           (pTo : ∀ k, ((Ho k).toHistory.stageAt (Tno k)).Carrier) (r : ℕ → ℝ)
           (hr : ∀ k, 0 < r k), (∀ k : ℕ, (k : ℝ) + 1 ≤ (Tno k : ℝ)) →
           (∀ k, 2 * r k ^ 2 < (Tno k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
           (∀ k, ENNReal.ofReal (A⁻¹ * r k ^ 3) ≤ ballVolume ((Ho k).toHistory.stageMetric
             ((Ho k).toHistory.activeStage (Tno k)) (Tno k)) (pTo k) (r k)) →
         let c : ℕ → ℝ := fun k => r k ^ 2
@@ -338,7 +310,7 @@ theorem hrerunF8'_of_hgapJF8_P6HP {ε : ℝ} (hε : 0 < ε) (hsmall : ε < 1 / 1
           (Ho k).castRescale_P6X (hc k) (Tno k) (pTo k)
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
           (∀ k, T₀ k ≤ c k * (aSeed k : ℝ)) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
@@ -572,7 +544,7 @@ theorem hrerunF8'_of_hgapJF8_P6HP {ε : ℝ} (hε : 0 < ε) (hsmall : ε < 1 / 1
       (pTo : ∀ k, ((Ho k).toHistory.stageAt (Tno k)).Carrier) (r : ℕ → ℝ)
       (hr : ∀ k, 0 < r k), (∀ k : ℕ, (k : ℝ) + 1 ≤ (Tno k : ℝ)) →
       (∀ k, 2 * r k ^ 2 < (Tno k : ℝ)) →
-      (∀ k, GC.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
+      (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
       (∀ k, ENNReal.ofReal (A⁻¹ * r k ^ 3) ≤ ballVolume ((Ho k).toHistory.stageMetric
         ((Ho k).toHistory.activeStage (Tno k)) (Tno k)) (pTo k) (r k)) →
     let c : ℕ → ℝ := fun k => r k ^ 2
@@ -584,7 +556,7 @@ theorem hrerunF8'_of_hgapJF8_P6HP {ε : ℝ} (hε : 0 < ε) (hsmall : ε < 1 / 1
       (Ho k).castRescale_P6X (hc k) (Tno k) (pTo k)
     ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
       (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-      (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+      (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
       (∀ k, T₀ k ≤ c k * (aSeed k : ℝ)) →
     ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
         ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
@@ -630,8 +602,6 @@ theorem hrerunF8'_of_hgapJF8_P6HP {ε : ℝ} (hε : 0 < ε) (hsmall : ε < 1 / 1
     False :=
   false_of_jointPrefix_finalRerun8_P6R8B hε hsmall hεW hεX hεN hεcone hC2' T₀ Qt hgapJF8
 
-/-- **位置四分（细化）**：`0 < σ` 时 `σ` 落在 event 内部 / final 内部 / 某 `time i.succ` / 视界
-（`time last < horizon`）。 -/
 theorem position4_P6HP (H : ObservedHistory.{u}) (σ : Icc (0 : ℝ) H.horizon) (hσ : 0 < (σ : ℝ)) :
     (∃ j : Fin H.eventCount, H.time j.castSucc < (σ : ℝ) ∧ (σ : ℝ) < H.time j.succ) ∨
     (H.time (Fin.last H.eventCount) < (σ : ℝ) ∧ (σ : ℝ) < H.horizon) ∨
@@ -652,7 +622,6 @@ theorem position4_P6HP (H : ObservedHistory.{u}) (σ : Icc (0 : ℝ) H.horizon) 
     · exact Or.inr (Or.inr (Or.inr ⟨hl, h⟩))
     · exact Or.inr (Or.inr (Or.inl (hstage _ (h.trans hl.symm))))
 
-/-- **子列版位置四分（细化）**。 -/
 theorem exists_strictMono_position4_P6HP {Kh : ℕ → ObservedHistory.{u}}
     (σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon) (hσ : ∀ n, 0 < (σ n : ℝ)) :
     ∃ ψ : ℕ → ℕ, StrictMono ψ ∧
@@ -691,9 +660,8 @@ theorem exists_strictMono_position4_P6HP {Kh : ℕ → ObservedHistory.{u}}
   · exact Or.inl (Or.inr h)
   · exact Or.inr h
 
-/-- **G4a：hrestP ⇐ 槽级 binder（三支组装）**：见文件头。结论 = 冻结 `hrestP` 逐字。 -/
 theorem hrestP_of_slots_P6HP {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {q : CutoffParameters} {T₀ Qt : ℕ → ℝ}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {T₀ Qt : ℕ → ℝ}
     {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {C1f C2f m η₁ C1₁ C2₁ : ℝ} {kk : ℕ} {Ctime₁ : ℝ≥0}
     (hcapWL : ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
       let Kh : ℕ → ObservedHistory.{u} := fun k =>
@@ -728,7 +696,7 @@ theorem hrestP_of_slots_P6HP {P : OrientedThreeStage.{u}} {g : P.Metric}
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
@@ -799,7 +767,7 @@ theorem hrestP_of_slots_P6HP {P : OrientedThreeStage.{u}} {g : P.Metric}
         (pTo : ∀ k, ((Ho k).toHistory.stageAt (Tno k)).Carrier) (r : ℕ → ℝ)
         (hr : ∀ k, 0 < r k), (∀ k : ℕ, (k : ℝ) + 1 ≤ (Tno k : ℝ)) →
         (∀ k, 2 * r k ^ 2 < (Tno k : ℝ)) →
-        (∀ k, GC.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
+        (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
         (∀ k, ENNReal.ofReal (A⁻¹ * r k ^ 3) ≤ ballVolume ((Ho k).toHistory.stageMetric
           ((Ho k).toHistory.activeStage (Tno k)) (Tno k)) (pTo k) (r k)) →
       let c : ℕ → ℝ := fun k => r k ^ 2
@@ -811,7 +779,7 @@ theorem hrestP_of_slots_P6HP {P : OrientedThreeStage.{u}} {g : P.Metric}
         (Ho k).castRescale_P6X (hc k) (Tno k) (pTo k)
       ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
         (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-        (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+        (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         (∀ k, T₀ k ≤ c k * (aSeed k : ℝ)) →
       ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
           ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
@@ -859,7 +827,7 @@ theorem hrestP_of_slots_P6HP {P : OrientedThreeStage.{u}} {g : P.Metric}
         (pTo : ∀ k, ((Ho k).toHistory.stageAt (Tno k)).Carrier) (r : ℕ → ℝ)
         (hr : ∀ k, 0 < r k), (∀ k : ℕ, (k : ℝ) + 1 ≤ (Tno k : ℝ)) →
         (∀ k, 2 * r k ^ 2 < (Tno k : ℝ)) →
-        (∀ k, GC.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
+        (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
         (∀ k, ENNReal.ofReal (A⁻¹ * r k ^ 3) ≤ ballVolume ((Ho k).toHistory.stageMetric
           ((Ho k).toHistory.activeStage (Tno k)) (Tno k)) (pTo k) (r k)) →
       let c : ℕ → ℝ := fun k => r k ^ 2
@@ -871,7 +839,7 @@ theorem hrestP_of_slots_P6HP {P : OrientedThreeStage.{u}} {g : P.Metric}
         (Ho k).castRescale_P6X (hc k) (Tno k) (pTo k)
       ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
         (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-        (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+        (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         (∀ k, T₀ k ≤ c k * (aSeed k : ℝ)) →
       ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
           ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
@@ -919,7 +887,7 @@ theorem hrestP_of_slots_P6HP {P : OrientedThreeStage.{u}} {g : P.Metric}
         (pTo : ∀ k, ((Ho k).toHistory.stageAt (Tno k)).Carrier) (r : ℕ → ℝ)
         (hr : ∀ k, 0 < r k), (∀ k : ℕ, (k : ℝ) + 1 ≤ (Tno k : ℝ)) →
         (∀ k, 2 * r k ^ 2 < (Tno k : ℝ)) →
-        (∀ k, GC.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
+        (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
         (∀ k, ENNReal.ofReal (A⁻¹ * r k ^ 3) ≤ ballVolume ((Ho k).toHistory.stageMetric
           ((Ho k).toHistory.activeStage (Tno k)) (Tno k)) (pTo k) (r k)) →
       let c : ℕ → ℝ := fun k => r k ^ 2
@@ -931,7 +899,7 @@ theorem hrestP_of_slots_P6HP {P : OrientedThreeStage.{u}} {g : P.Metric}
         (Ho k).castRescale_P6X (hc k) (Tno k) (pTo k)
       ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
         (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-        (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+        (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         (∀ k, T₀ k ≤ c k * (aSeed k : ℝ)) →
       ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
           ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
@@ -971,7 +939,7 @@ theorem hrestP_of_slots_P6HP {P : OrientedThreeStage.{u}} {g : P.Metric}
       (∀ k, (Kh k).time (Fin.last (Kh k).eventCount) < (σ k : ℝ) ∧
         (σ k : ℝ) < (Kh k).horizon) →
       (∀ k : ℕ, (k : ℝ) + 1 < R k) → False)
-    (hcan₁ : GC.LongTime.Ch11.HistoryCanonicalSupply_C11S F q.neckRadius η₁ C1₁ C2₁)
+    (hcan₁ : DifferentialGeometry.RicciFlow.LongTime.HistoryCanonicalSupply_C11S F q.neckRadius η₁ C1₁ C2₁)
     (hdomF : C1₁ ≤ C1 ∧ C2₁ ≤ C2 ∧ Ctime₁ ≤ Ctime) (hηε : η₁ ≤ ε) (hsmall : ε < 1 / 11)
     (hanti : AntitoneOn q.neckRadius (Ici 0)) (hT₀m : Monotone T₀) (hQm : Monotone Qt) :
     ∀ A : ℝ, 1 < A → ∀ (ind : ℕ → ℕ),
@@ -980,7 +948,7 @@ theorem hrestP_of_slots_P6HP {P : OrientedThreeStage.{u}} {g : P.Metric}
       (pTo : ∀ k, ((Ho k).toHistory.stageAt (Tno k)).Carrier) (r : ℕ → ℝ)
       (hr : ∀ k, 0 < r k), (∀ k : ℕ, (k : ℝ) + 1 ≤ (Tno k : ℝ)) →
       (∀ k, 2 * r k ^ 2 < (Tno k : ℝ)) →
-      (∀ k, GC.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
+      (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
       (∀ k, ENNReal.ofReal (A⁻¹ * r k ^ 3) ≤ ballVolume ((Ho k).toHistory.stageMetric
         ((Ho k).toHistory.activeStage (Tno k)) (Tno k)) (pTo k) (r k)) →
     let c : ℕ → ℝ := fun k => r k ^ 2
@@ -992,7 +960,7 @@ theorem hrestP_of_slots_P6HP {P : OrientedThreeStage.{u}} {g : P.Metric}
       (Ho k).castRescale_P6X (hc k) (Tno k) (pTo k)
     ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
       (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-      (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+      (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
       (∀ k, T₀ k ≤ c k * (aSeed k : ℝ)) →
     ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
         ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
@@ -1109,4 +1077,4 @@ theorem hrestP_of_slots_P6HP {P : OrientedThreeStage.{u}} {g : P.Metric}
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

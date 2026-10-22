@@ -13,8 +13,6 @@ def IsWeaklyMonotoneOnce (σ : C(loopCircle, loopCircle)) : Prop :=
     ((Monotone ψ ∧ ∀ t, ψ (t + 1) = ψ t + 1) ∨
       (Antitone ψ ∧ ∀ t, ψ (t + 1) = ψ t - 1))
 
-
-
 open Function in
 theorem IsWeaklyMonotoneOnce.comp
     {σ δ : C(loopCircle, loopCircle)} (hσ : IsWeaklyMonotoneOnce σ)

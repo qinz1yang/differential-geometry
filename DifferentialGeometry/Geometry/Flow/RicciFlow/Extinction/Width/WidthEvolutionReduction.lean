@@ -6,10 +6,10 @@ noncomputable section
 open Set Filter
 open scoped Topology ENNReal Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+namespace DifferentialGeometry.RicciFlow.Extinction.Width
 
 open Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+open DifferentialGeometry.RicciFlow.Extinction.Families
 
 universe u
 
@@ -276,5 +276,4 @@ theorem exists_incomingJump_not_upperRightDiniLE :
     rw [hslope] at hy
     norm_num at hy
 
-
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+end DifferentialGeometry.RicciFlow.Extinction.Width

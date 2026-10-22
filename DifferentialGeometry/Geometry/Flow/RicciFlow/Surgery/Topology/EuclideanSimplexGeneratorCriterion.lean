@@ -4,7 +4,7 @@ noncomputable section
 
 open ContinuousMap
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -93,4 +93,4 @@ theorem isUnit_integralSingularHomologyMap_iff_of_homotopyEquiv
   isUnit_apply_iff_isUnit_apply_of_linearEquiv_trans
     (integralSingularHomologyHomotopyEquiv (n + 1) e) g f c
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

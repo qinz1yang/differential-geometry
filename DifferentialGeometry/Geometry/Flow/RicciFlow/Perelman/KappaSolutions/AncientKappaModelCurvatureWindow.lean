@@ -2,11 +2,10 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Norm
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.StandardHarnackLimit
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.GoodPointDerivatives
 
-
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Set
 open DifferentialGeometry.Geometry.Curvature
@@ -24,7 +23,6 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
   PointedFlowData.t2TangentBundle
 
-
 theorem ancientKappa_modelCurvatureBoundNearBase (hdim : Module.finrank ℝ E = 3)
     {kappa : ℝ} (_hkappa : 0 < kappa) :
     ModelCurvatureBoundNearBase.{u, uE, uH} I kappa := by
@@ -39,4 +37,4 @@ theorem ancientKappa_modelCurvatureBoundNearBase (hdim : Module.finrank ℝ E = 
     _ = (Real.sqrt 3 * C 3) ^ 2 := by
       rw [mul_pow, Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 3)]
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

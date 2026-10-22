@@ -2,23 +2,12 @@ import DifferentialGeometry.Geometry.Exponential.Flat.FlatDeckLattice
 import DifferentialGeometry.Geometry.Exponential.Flat.TorusDeckSmooth
 import DifferentialGeometry.Geometry.Exponential.Flat.AffineDeckOrientation
 
-/-!
-# The same flat manifold as its actual finite affine torus quotient
-
-The original Euclidean geometric structure supplies an isometric universal covering. Its
-actual deck group produces a full translation lattice and finite quotient. The free affine
-isometric torus action uses the canonical smooth quotient atlas, and the resulting whole
-diffeomorphism retains the original covering square. Actual deck linear parts have positive
-determinant because they cover the same orientation on the original manifold. The basis need
-not be rectangular, and no comparison with a standard product metric is asserted.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Topology
-open GC.GraphManifold.FlatTorus
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FlatTorus
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.FlatSurface
@@ -28,7 +17,7 @@ universe u
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
 theorem exists_euclidean_finiteTorusQuotient (P : ConnectedClosedOrientedManifold.{u} 3)
-    (g : GC.Geometry.GeometricStructure (𝓡 3) P.Carrier) (hg : g.model = .euclidean) :
+    (g : DifferentialGeometry.Geometry.GeometricStructure (𝓡 3) P.Carrier) (hg : g.model = .euclidean) :
     ∃ p : E3 → P.Carrier, IsCoveringMap p ∧ Function.Surjective p ∧
       IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ p ∧
       ∃ hIso : ∀ γ : coveringDeckGroup p, Isometry (γ.1 : E3 → E3),

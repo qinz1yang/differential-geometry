@@ -1,17 +1,10 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabScalarDerivatives
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.IncomingSlabGradientBounds
-
-/-!
-# O-CH11-FIX3 port of astra `IncomingBirthGradient`（`PortC11P`）
-
-来源：donor `DifferentialGeometry/Geometry/Flow/RicciFlow/Surgery/Topology/IncomingBirthGradient.lean`
-（Jui-Hui `chapter11-astra` @ `a73e4bdbfd`）。修补（elaboration only；no statement / definition /
-proof idea altered）：
-* 两处 `ContinuousWithinAt.mono (fun _ hu => hu.le)`（`Ioi a ⊆ Ici a`）改为
-  `.mono Ioi_subset_Ici_self`（`hu.le : a ≤ x` 不再按 expected type `x ∈ Ici a` 统一）。
-
-原路径 `IncomingBirthGradient` 是只 import 本文件的 re-export shim。
--/
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventData
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ModelWitness
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalNeighborhoodInduction
+import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
+import DifferentialGeometry.Geometry.Operator.Gradient.Basic
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DerivativeBoundExtension
 
 set_option autoImplicit false
 
@@ -21,12 +14,10 @@ open Set Filter
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
 open scoped Manifold ContDiff Topology NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 
 universe u
 
-/-- An outgoing slab's original open gradient bound holds at its birth whenever
-the original strict scalar threshold holds there. The coefficient is unchanged. -/
 theorem abs_scalarDifferential_le_at_birth_of_gradientBoundBefore
     {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s)
     {Cgrad : ℝ≥0} {q : ℝ} (hq : 0 < q)
@@ -75,4 +66,4 @@ theorem abs_scalarDifferential_le_at_birth_of_gradientBoundBefore
   exact G.abs_scalarDifferential_le_of_inner_gradientFun_le_sq y (by positivity)
     (sub_nonpos.mp hle) v
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab

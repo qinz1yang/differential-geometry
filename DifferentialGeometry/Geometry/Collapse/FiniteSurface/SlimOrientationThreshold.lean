@@ -2,11 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimFibreDiffeomorph
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimFactorOrientation
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimFibreTypeThresholdApplications
 
-/-!
-The slim comparison threshold retains its model orientation and the canonical surface orientation.
-The whole zero fibre and all comparison buffers use the same model and splitting.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -20,7 +15,7 @@ open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.MetricSmoothing
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Integral.Measure GC.MetricGeometry
+open DifferentialGeometry.Integral.Measure DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.ExactSplitting Module
 
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup

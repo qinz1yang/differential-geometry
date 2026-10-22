@@ -2,30 +2,15 @@ import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ApproximatesLinearOn
 import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
 import Mathlib.Analysis.Normed.Ring.Units
 
-/-!
-# CH12-S126 G1: smoothness of the local inverse of `id + u` (setup for `inverse_jets_S126`)
-
-Context of `[FROZEN] CH12-O58 R-E`: `V W ⊆ E` open, `u` smooth on `V`,
-`ApproximatesLinearOn (id + u) id V (1/2)`, `Φ` a right inverse of `id + u` on `W` with values in
-`V`.  Pure ℝ-calculus on a complete normed space.
-
-* `norm_fderiv_le_half_S126`: `‖Du‖ ≤ 1/2` on `V` (the `1/2`-Lipschitz bound),
-* `injOn_id_add_S126`: `id + u` is injective on `V`,
-* `exists_equiv_one_add_S126`: `‖A‖ ≤ 1/2 → ∃ e : E ≃L E, ↑e = 1 + A`,
-* `contDiffOn_inverse_S126`: `Φ` is `C^∞` on `W` (inverse function theorem + injectivity),
-* `fderiv_inverse_comp_S126`: `DΦ(x) ∘ (1 + Du(Φ x)) = 1` on `W` (chain rule).
--/
-
 set_option autoImplicit false
 
 open Set Filter Topology
 open scoped ContDiff NNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- `‖(y + u y)‖`-difference identity used twice: the defect of `id + u` against `id` is `u`. -/
 theorem approx_defect_S126 {u : E → E} (a b : E) :
     (fun y => y + u y) a - (fun y => y + u y) b -
       ((ContinuousLinearEquiv.refl ℝ E : E ≃L[ℝ] E) : E →L[ℝ] E) (a - b) = u a - u b := by
@@ -35,7 +20,6 @@ theorem approx_defect_S126 {u : E → E} (a b : E) :
   rw [h]
   abel
 
-/-- `u` is `1/2`-Lipschitz on `V`, hence `‖Du‖ ≤ 1/2` at interior points. -/
 theorem norm_fderiv_le_half_S126 {u : E → E} {V : Set E} (hV : IsOpen V)
     (hA : ApproximatesLinearOn (fun y => y + u y)
       ((ContinuousLinearEquiv.refl ℝ E : E ≃L[ℝ] E) : E →L[ℝ] E) V (1 / 2 : ℝ≥0)) :
@@ -49,7 +33,6 @@ theorem norm_fderiv_le_half_S126 {u : E → E} {V : Set E} (hV : IsOpen V)
   have := norm_fderiv_le_of_lipschitzOn ℝ (hV.mem_nhds hy) hlip
   simpa using this
 
-/-- `id + u` is injective on `V`. -/
 theorem injOn_id_add_S126 {u : E → E} {V : Set E}
     (hA : ApproximatesLinearOn (fun y => y + u y)
       ((ContinuousLinearEquiv.refl ℝ E : E ≃L[ℝ] E) : E →L[ℝ] E) V (1 / 2 : ℝ≥0)) :
@@ -65,7 +48,6 @@ theorem injOn_id_add_S126 {u : E → E} {V : Set E}
   have h7 : ‖a - b‖ = 0 := by linarith [norm_nonneg (a - b)]
   exact sub_eq_zero.1 (norm_eq_zero.1 h7)
 
-/-- `1 + A` is a continuous linear equivalence when `‖A‖ ≤ 1/2`. -/
 theorem exists_equiv_one_add_S126 [CompleteSpace E] (A : E →L[ℝ] E) (hA : ‖A‖ ≤ 1 / 2) :
     ∃ e : E ≃L[ℝ] E, (e : E →L[ℝ] E) = 1 + A := by
   have h : ‖-A‖ < 1 := by rw [norm_neg]; linarith
@@ -73,7 +55,6 @@ theorem exists_equiv_one_add_S126 [CompleteSpace E] (A : E →L[ℝ] E) (hA : �
   ext x
   simp [ContinuousLinearEquiv.ofUnit]
 
-/-- A right inverse `Φ` of `id + u` on an open `W` (values in the open set `V`) is `C^∞`. -/
 theorem contDiffOn_inverse_S126 [CompleteSpace E] {u Φ : E → E} {V W : Set E} (hV : IsOpen V)
     (hW : IsOpen W) (hu : ContDiffOn ℝ ∞ u V)
     (hA : ApproximatesLinearOn (fun y => y + u y)
@@ -115,7 +96,6 @@ theorem contDiffOn_inverse_S126 [CompleteSpace E] {u Φ : E → E} {V W : Set E}
   obtain ⟨hΦV, hΦx⟩ := hΦ x hxW
   exact hinj hΦV hxV (hΦx.trans hxr.symm)
 
-/-- Chain rule: `DΦ(x) ∘ (1 + Du(Φ x)) = 1` on `W`. -/
 theorem fderiv_inverse_comp_S126 [CompleteSpace E] {u Φ : E → E} {V W : Set E} (hV : IsOpen V)
     (hW : IsOpen W) (hu : ContDiffOn ℝ ∞ u V)
     (hA : ApproximatesLinearOn (fun y => y + u y)
@@ -145,4 +125,4 @@ theorem fderiv_inverse_comp_S126 [CompleteSpace E] {u Φ : E → E} {V W : Set E
   rw [fderiv_comp (Φ x) (by rw [hΨy]; exact hΦd) hΨd, fderiv_id, hfd, hΨy] at h
   rwa [ContinuousLinearMap.one_def]
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

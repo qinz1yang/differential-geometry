@@ -2,38 +2,21 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.RouteWAssemb
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspCurvatureCV.HbarWTop
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.HtLeftPacketIM6
 
-/-!
-# Route W 端到端组装（O-W-ASSEMBLY-2 G8，后缀 `_WA8`）
-
-相对 G6（`RouteWAssemblyWA6.lean`）的两次收缩：
-
-* `hbarW` ⇐ **`hwin`**：O-W-CURV G4 `PrescribedCuspMeridianTop_CPQ.hbarW_of_window_flux_CV`
-  （`∫k − f < π` 的 Top 合成，曲率常数 1，flux `|f| ≤ acc·√(1+acc)·L`）。`hwin` = S-A14-STATIC-2 G1
-  `window_data_flux_of_no_event_ST` 对 Top `M` 的结论形（`window_data_of_no_event_ST` + `hvel`：
-  `Φ` 在 `γ_{t₀}` 上的 `t`-速度 `√g(W,W)·√t₀ < acc t₀`）。
-* `hpkt` ⇐ **`hconfW`**：O-W-IMS06 G11 `hpkt_of_window_IM6`（TPW 五字段由 `exists_tpw_Top_WA` 消去）。
-  `hconfW` = D-R3-6 公共紧控制：对任意 tight window，`∃ KD` 紧（与 `s` 无关）`∃ η₀`，`s ↑ τ₀` 时每个
-  `_HC2` 形 Morrey 盘的像 `⊆ ι_s '' interior KD`。
-
-剩余显式义务：`hwin`（STATIC-2 G1）、`hconfW`（本车道下一组：R3 + c9 + ⑧ + ⑥ 的总装）。
--/
-
 set_option autoImplicit false
 noncomputable section
 
 open Set Function Filter TopologicalSpace
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.MinimalSurface DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology GC.Endpoint GC.LongTime
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff Topology
 
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- **Route W 主组装定理（G8）**：A11 风格前提 + `H` + `hwin`（window-flux）+ `hconfW`（公共紧控制）。 -/
 theorem hasAttainedExteriorAreaObstructionAfter_of_routeW_WA8
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     (K : ℕ) (hK : lateDerivativeOrder ≤ K) (δ : ℝ → ℝ) (H : AnalyticSurgeryProfile F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
     {slices : ℕ → RegularSlice F.observation} (L : LateCutFamily F K slices)
@@ -102,9 +85,8 @@ theorem hasAttainedExteriorAreaObstructionAfter_of_routeW_WA8
   hasAttainedExteriorAreaObstructionAfter_of_routeW_WA6 K hK δ H hdec L j hj C
     (fun M => M.hbarW_of_window_flux_CV (hwin M)) (fun M => hpkt_of_window_IM6 M (hconfW M))
 
-/-- consumer：`.toObstruction`（`hasLateSequenceTests_of_thick_thin_and_obstruction` 的 producer 格）。 -/
 theorem hasExteriorAreaObstructionAfter_of_routeW_WA8
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     (K : ℕ) (hK : lateDerivativeOrder ≤ K) (δ : ℝ → ℝ) (H : AnalyticSurgeryProfile F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
     {slices : ℕ → RegularSlice F.observation} (L : LateCutFamily F K slices)
@@ -173,4 +155,4 @@ theorem hasExteriorAreaObstructionAfter_of_routeW_WA8
   (hasAttainedExteriorAreaObstructionAfter_of_routeW_WA8 K hK δ H hdec L j hj C hwin
     hconfW).toObstruction
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

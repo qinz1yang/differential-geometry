@@ -8,18 +8,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSupportRow
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortBlockBudgets
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortRawAlignment
 
-/-!
-# Boundary port (lane B-PORT-A): LocalChartFamilyApplications (circle-stage closure)
-
-GENERATED from
-`DifferentialGeometry/Geometry/Collapse/LocalExport/LocalChartFamilyApplications.lean` by
-`build-logs/scratch/B-PORT-A/gen_circle.py` (engine `portlib2.py`); do
-not edit by hand, re-run the script. Closed family → boundary family (`LocalPacketsOnB` /
-`LocalPacketsOnBF`, complete σ-compact carrier, regional `…On` families, ACTIVE edge `edgeB`); every
-ported declaration `x` ↦ `x_BAUGP` (namespaced `T.m` ↦ `TOn.m_BAUGP`). Substitution table and
-failure points: `build-logs/resume/state-B-PORT-A.md`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -27,7 +15,7 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Analysis
 
@@ -76,7 +64,6 @@ namespace EdgeFamilyOn
 
 variable {β : ℕ → ℝ} {Δ σc μ b s b' s' ε γc βc : ℝ}
 
-/-- The closed support of the edge cutoff lies in the physical ball `B̄(j, 100Δρ(j))`. -/
 theorem tsupport_cutoff_subset_BAUGP (F : EdgeFamilyOn X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc
     U₁ U₂)
     (j : X) : tsupport (F.cutoff_BAUGA j) ⊆ closedBall j (100 * Δ * ρ j) := by
@@ -132,6 +119,5 @@ section Tail
 open DifferentialGeometry.Geometry.Comparison.Toponogov DifferentialGeometry.Geometry.Curvature
 
 end Tail
-
 
 end DifferentialGeometry.Geometry.Collapse

@@ -3,61 +3,25 @@ import DifferentialGeometry.Geometry.Collapse.BoundaryScale.BoundaryRowBindingsI
 import DifferentialGeometry.Geometry.Collapse.StaticCounterexamples
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Presentation
 
-/-!
-# BBR02 binding and BBR03 reduction on the per-sequence boundary assignment (lane B-BBR-BSA)
-
-Blueprint 207B, BBR02 (B:10567–10590) and BBR03 (B:10592–10654); task 61, D61-11 and draft §7.5
-("BBR02 only binds; BBR03 takes ONE tail member of the IDX2 sequence; no new E").
-
-* `BoundaryStandingSequence_BSTD1.mono_BBS`: a standing sequence below `δ₁` is one below every
-  `δ₂ ≥ δ₁` (the restriction of prospective thresholds below `δ*`, B:10620).
-* `bbr02_standing_tail_BBS` (BBR02, binding part): for the fixed `K, A` there is `0 < δ₁ ≤ δStar`
-  (the exported boundary threshold, lowered to BSA04's) such that for EVERY early choice `E` and
-  EVERY standing sequence below `δ₁` (BSA04's boundary counterexample construction at the ratios
-  `δ_{n+1}`) there are ONE zero scale `V`, ONE register `R` over `(E, V)` and ONE tail `n₀` on
-  which every member carries the member output of the assignment (T3B-BFRZ's per-member conclusion
-  on its SAME carrier, its original labelled boundary `P.cusp = B`, all points and components; the
-  product-or-separated alternative of BCP03; the premise at `r_∂`) together with BSA04's standing
-  data (BSA04.a `R_p > 2n r_p(1/n)` at EVERY point and the whole-ball derivative bounds with the ONE
-  function `A'`, at `α = n`).
-* `bbr03_reduction_BBS` (BBR03, reduction): for every certificate `Good` of a member, EITHER a
-  positive threshold `w₀ < ω₃` for `Good` exists (BBR03's conclusion form), OR there is a standing
-  sequence below `δ₁` (at `δ₀ = δ₁`) all of whose members fail `Good` and whose members from one
-  tail on carry, for every early choice, the output of `bbr02_standing_tail_BBS`. No hypothesis.
-* `bbr03_reduction_graph_BBS`: the same with `Good` = BBR03's labelled finite graph presentation
-  (A2's conclusion: a raw graph presentation whose external tori are the boundary components).
-* `bbr03_one_tail_member_BBS`: in the second case every early choice has ONE member that is a
-  nongraph counterexample AND carries the full output (draft §7.5).
-
-The step still missing for BBR02/BBR03 as rows: member output ⇒ labelled graph presentation (the
-augmented chain BCG03–BCF04 grows `BoundaryMemberOutput`, draft §7.5, and the FC42 consumer).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian GC.GraphManifold
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff ENNReal NNReal Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 attribute [local instance] BoundaryStandingSequence_BSTD1.conn
 
-/-- A standing sequence below `δ₁` is a standing sequence below every `δ₂ ≥ δ₁` (same members). -/
 def BoundaryStandingSequence_BSTD1.mono_BBS {K : ℕ} {A : ℝ → ℝ} {δ₁ δ₂ : ℝ}
     (S : BoundaryStandingSequence_BSTD1 K A δ₁) (h : δ₁ ≤ δ₂) :
     BoundaryStandingSequence_BSTD1 K A δ₂ :=
   { S with δ₀_le := S.δ₀_le.trans h }
 
-/-- **BBR02, binding part** (B:10567–10590; D61-11, draft §7.5): there is `0 < δ₁ ≤ δStar` such
-that for every early choice `E` and every standing sequence `S` below `δ₁` (BSA04's boundary
-counterexample construction at `δ_{n+1}`) ONE zero scale `V`, ONE register `R` over `(E, V)` and ONE
-tail `n₀` work for all members: every member `n ≥ n₀` carries the assignment's member output (all
-points and components, its own labelled boundary) and BSA04's standing data at `α = n`. -/
 theorem bbr02_standing_tail_BBS (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) :
     ∃ δ₁ : ℝ, 0 < δ₁ ∧ ∃ hδ₁ : δ₁ ≤ (bdryThresholds_BSTD1 K hK A hA).δStar,
@@ -82,11 +46,6 @@ theorem bbr02_standing_tail_BBS (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
   refine ⟨V, R, max n₀ 3, fun n hn => ⟨hR n (le_of_max_le_left hn), fun p => ?_⟩⟩
   exact hstd n (le_of_max_le_right hn) p
 
-/-- **BBR03, reduction** (B:10592–10654; draft §7.5): for every certificate `Good`, EITHER a
-positive threshold `w₀ < ω₃` for `Good` exists, OR there is a standing sequence below `δ₁` (at
-`δ₀ = δ₁`) all of whose members fail `Good` and whose members from one tail on carry, for every
-early choice, the output of `bbr02_standing_tail_BBS` (the assignment's member output and BSA04's
-standing data). No hypothesis: the second case is what BBR02's graph clause refutes. -/
 theorem bbr03_reduction_BBS (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w)
     (Good : ∀ (W : CompactCarrier.{0}) (g : SmoothRiemannianMetric W.model W.Carrier) (w : ℝ),
@@ -124,10 +83,6 @@ theorem bbr03_reduction_BBS (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
       ⟨δ₁, hδ₁, le_rfl, W, hW, g, B, fun n => (hseq n).1, fun n => (hseq n).2.1⟩
     exact ⟨δ₁, hδ₁, hδ₁Θ, S, rfl, fun n => (hseq n).2.2, fun E => hbind E S⟩
 
-/-- **BBR03, reduction at the labelled graph presentation** (A2's conclusion): EITHER the BBR03
-threshold exists (every member at `w₀` has a raw graph presentation whose external tori are its
-boundary components, with their labels), OR a standing sequence of NONGRAPH counterexamples below
-`δ₁` whose late members carry, for every early choice, the full output of BBR02's binding. -/
 theorem bbr03_reduction_graph_BBS (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) :
     (∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < euclideanThreeUnitBallVolume ∧
@@ -155,9 +110,6 @@ theorem bbr03_reduction_graph_BBS (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     ∃ G : RawGraphPresentation W, ∃ e : Fin B.count ≃ Fin G.externalCount,
       ∀ i, Set.range (G.external.torusMap (e i)) = B.component i
 
-/-- **BBR03 takes ONE tail member** (draft §7.5): EITHER the BBR03 threshold exists, OR there is a
-standing sequence below `δ₁` such that every early choice `E` has a register `R` and ONE member
-which is a nongraph counterexample AND carries the assignment's full member output. -/
 theorem bbr03_one_tail_member_BBS (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) :
     (∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < euclideanThreeUnitBallVolume ∧

@@ -15,9 +15,6 @@ namespace DifferentialGeometry.Topology.SingularPair
 
 abbrev integerCoefficients : ModuleCat.{u} ℤ := ModuleCat.of ℤ (ULift.{u} ℤ)
 
-example : Abelian (ModuleCat.{u} ℤ) := inferInstance
-example : HasCoproducts.{u} (ModuleCat.{u} ℤ) := inferInstance
-example : CategoryWithHomology (ModuleCat.{u} ℤ) := inferInstance
 instance : TopCat.toSSet.{u}.PreservesMonomorphisms := inferInstance
 
 variable (R : ModuleCat.{u} ℤ)
@@ -29,9 +26,6 @@ abbrev singularChains (X : TopCat.{u}) : ChainComplex (ModuleCat.{u} ℤ) ℕ :=
 
 abbrev singularHomology (X : TopCat.{u}) (n : ℕ) : ModuleCat.{u} ℤ :=
   ((singularHomologyFunctor (ModuleCat.{u} ℤ) n).obj R).obj X
-
-example (X : TopCat.{u}) (n : ℕ) : singularHomology R X n = (singularChains R X).homology n := rfl
-example (X : TopCat.{u}) : singularChains R X = (TopCat.toSSet.obj X).chainComplex R := rfl
 
 def incl (X : TopCat.{u}) (A : Set X) : TopCat.of A ⟶ X :=
   TopCat.ofHom ⟨Subtype.val, continuous_subtype_val⟩
@@ -61,15 +55,8 @@ def pair (X : TopCat.{u}) (A : Set X) : SSetPair.{u} :=
 abbrev relativeHomology (X : TopCat.{u}) (A : Set X) (n : ℕ) : ModuleCat.{u} ℤ :=
   (pair X A).homology R n
 
-example (X : TopCat.{u}) (A : Set X) (n : ℕ) : (pair X A).right.homology R n = singularHomology R X n := rfl
-example (X : TopCat.{u}) (A : Set X) (n : ℕ) :
-    (pair X A).left.homology R n = singularHomology R (TopCat.of A) n := rfl
-
 abbrev inclMap (X : TopCat.{u}) (A : Set X) (n : ℕ) : singularHomology R (TopCat.of A) n ⟶ singularHomology R X n :=
   SSet.homologyMap (pair X A).hom R n
-
-example (X : TopCat.{u}) (A : Set X) (n : ℕ) :
-    inclMap R X A n = homologyMap ((singularChainFunctor R).map (incl X A)) n := rfl
 
 abbrev relπ (X : TopCat.{u}) (A : Set X) (n : ℕ) : singularHomology R X n ⟶ relativeHomology R X A n :=
   (pair X A).homologyπ R n

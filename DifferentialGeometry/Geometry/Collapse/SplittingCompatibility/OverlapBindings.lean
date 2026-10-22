@@ -2,30 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.SplittingCompatibility.CoisometryA
 import DifferentialGeometry.Analysis.InnerProductSpace.OverlapComparisonChain
 import DifferentialGeometry.Geometry.Metric.Approximation.CommonEndpointTests
 
-/-!
-# AC76/AC79 compatibility data bound to the FC19 and FC23 kernels
-
-Blueprint `master207B.tex`: FC19 (`lem:fibration-common-endpoints`, B:1293; binding paragraph
-B:1349–1371) and FC23 (`found:fibration-original-binding`, B:1505, item 3: "the AC76/AC79
-compatibility data on the SHORT buffer, FC21's single coisometry, and explicit error budgets").
-
-The two kernels take the compatibility data as raw hypotheses. Here they are discharged from AC76's
-output `SplittingCompatible φ ψ τ` (rank `j` map `φ`, rank `k` map `ψ`, both normalized at `p`):
-
-* `exists_raw_factor_data_of_splittingCompatible`: AC71's witness gives FC21's raw data — the
-  coisometry `Q₁ = splittingFirstBlock Q`, the pointed Euclidean factor map `E` with distortion `τ`
-  on the radius-`2a` ball (`2a ≤ τ⁻¹`), and `‖φ₁ − E(Q₁ ψ₁)‖ ≤ τ` on `B(p, τ⁻¹)`.
-* `exists_coisometry_overlap_comparison_of_splittingCompatible` (FC23): the kernel
-  `InnerProductSpace.exists_coisometry_overlap_comparison` with `hraw`, `hball`, `hdist` discharged;
-  `e_c = δ_f = τ`.
-* `norm_sub_comp_le_of_splittingCompatible_common_endpoints` (FC19, derivative step): the kernel
-  `GC.MetricGeometry.norm_sub_comp_le_of_common_endpoints` with `hdist`, `hcover`, `hup`, `hzp`
-  (from the larger map `ψ` itself, `δ := 3ε`) and `hΨ` (all-rank FC21 alignment,
-  `E := (1 + 24 j) τ`) discharged on `B(p,H)`, `H ≤ min τ⁻¹ ε⁻¹`, `H + ε ≤ a`.
-
-The original derivative tests and the long-endpoint geometry remain the rows' own hypotheses.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -33,12 +9,10 @@ noncomputable section
 open Set Metric
 open scoped InnerProductSpace
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 variable {X A B : Type*} [MetricSpace X] [MetricSpace A] [MetricSpace B]
 
-/-- AC71's witness as FC21's raw factor data: one coisometry block `Q₁`, one pointed factor map
-`f` with distortion `τ` on the radius-`2a` ball, and `‖φ₁ − f(Q₁ ψ₁ − 0) − 0‖ ≤ τ` on `B(p, τ⁻¹)`. -/
 theorem exists_raw_factor_data_of_splittingCompatible {p : X} {a₀ : A} {b₀ : B}
     {j k : ℕ} {δ ε τ a : ℝ}
     (φ : KleinerLottApprox p (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin j)), a₀)) δ)
@@ -62,9 +36,6 @@ theorem exists_raw_factor_data_of_splittingCompatible {p : X} {a₀ : A} {b₀ :
     rw [WithLp.toLp_fst, dist_comm, dist_eq_norm] at h
     simpa only [sub_zero, splittingFirstBlock_apply] using h
 
-/-- **FC23 binding.** AC76's compatibility witness on the short buffer `S ⊆ B(p, τ⁻¹)` (with
-`‖ψ₁‖ ≤ a` there) and the asymmetric long/short tests on `D ⊆ S` give ONE coisometry `Λ` and
-translation `b` with value error `τ + 24 j τ` on `S` and the FC22 derivative comparison on `D`. -/
 theorem exists_coisometry_overlap_comparison_of_splittingCompatible
     {T : X → Type*} [∀ x, NormedAddCommGroup (T x)] [∀ x, InnerProductSpace ℝ (T x)]
     [∀ x, CompleteSpace (T x)] {p : X} {a₀ : A} {b₀ : B} {j k : ℕ} {δ₁ ε τ a : ℝ}
@@ -101,11 +72,6 @@ theorem exists_coisometry_overlap_comparison_of_splittingCompatible
       exact (norm_splittingFirstBlock_apply_le Q _).trans (hSa x hx))
     dF dG hαF hℓ₀ ht hβ hδ hF hG hDS htests
 
-/-- **FC19 binding (derivative step).** AC76's compatibility witness and the larger map `ψ` itself
-supply all metric data of FC19 on `B(p,H)`: `ψ`'s distortion and cover-to-error `3ε`, and ONE
-coisometry `Λ` with `‖φ₁ − Λ ψ₁ − b‖ ≤ (1 + 24 j) τ`. With the original adapted tests along every
-minimizing direction, `‖dF − Λ dG‖ ≤ 2 √(j (4ε' + ε'²))`,
-`ε' = α + (9ε + 2(1 + 24 j)τ)/(s − 6ε)`, at every point of `B(p,L)`. -/
 theorem norm_sub_comp_le_of_splittingCompatible_common_endpoints
     {TX : X → Type*} [∀ x, NormedAddCommGroup (TX x)] [∀ x, InnerProductSpace ℝ (TX x)]
     [∀ x, CompleteSpace (TX x)] {p : X} {a₀ : A} {b₀ : B} {j k : ℕ} {δ₁ ε τ a L T s H α : ℝ}
@@ -147,4 +113,4 @@ theorem norm_sub_comp_le_of_splittingCompatible_common_endpoints
     (fun x hx y hy => (ψ.product_distortion_le hHε x hx y hy).trans (by linarith))
     (ψ.product_cover hHε le_rfl) hΨ W hW hWunit dF dG hF hG htestF htestG
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

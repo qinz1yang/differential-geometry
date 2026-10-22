@@ -55,7 +55,6 @@ theorem tendsto_intrinsicRightDerivative
     (𝓝[>] 0) (𝓝 (intrinsicRightDerivative g hEnorm F p v)) at h
   simpa only [slope_def_field, intrinsicGeodesic_zero, sub_zero] using h
 
-
 @[simp] theorem intrinsicRightDerivative_zero
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm g)
     (F : M → ℝ) (p : M) :
@@ -111,7 +110,6 @@ theorem isLUB_intrinsicRightDerivative
     apply le_of_tendsto (tendsto_intrinsicRightDerivative g hEnorm F p v hconc)
     filter_upwards [self_mem_nhdsWithin] with t ht
     exact ha (mem_image_of_mem _ ht)
-
 
 theorem intrinsicRightDerivative_eq_sSup
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm g)

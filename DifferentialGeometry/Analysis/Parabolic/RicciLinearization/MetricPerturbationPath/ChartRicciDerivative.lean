@@ -2,29 +2,25 @@ import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.MetricPerturba
 import DifferentialGeometry.Analysis.Parabolic.DeTurckLinearization.MetricFamily.ChartLinearization
 import DifferentialGeometry.Analysis.Calculus.TimeJet.Commutation
 
-
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 
-
 noncomputable section
-
 
 open Set Function MeasureTheory Bundle
 open scoped Topology Manifold BigOperators ContDiff
 
 namespace DifferentialGeometry
-namespace PDE
-namespace DeTurck
+namespace RicciFlow.DeTurck
 namespace RicciLinearization
 
 open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.PDE.DeTurck.DeTurckLinearization
+open DifferentialGeometry.RicciFlow.DeTurck.DeTurckLinearization
 open DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -468,8 +464,7 @@ theorem hasDerivAt_realizedRicciChartSum (g₀ : SmoothRiemannianMetric I M)
     hmem).const_mul _
 
 end RicciLinearization
-end DeTurck
-end PDE
+end RicciFlow.DeTurck
 end DifferentialGeometry
 
 end

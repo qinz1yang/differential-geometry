@@ -37,7 +37,6 @@ private theorem sum_integral_fderiv_fderiv
   rw [hd, fderiv_fun_sum (fun k _ => ((hf k).fderiv_right (m := 1) (by norm_num)).differentiable (by norm_num) x)]
   simp only [sum_apply, Finset.mul_sum]
 
-
 theorem parabolic_distribution_le_of_upper_tests_of_locallyLipschitzOn
     {E ι : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Fintype ι]
     [MeasurableSpace (ℝ × E)] [BorelSpace (ℝ × E)]

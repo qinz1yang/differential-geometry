@@ -5,7 +5,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle
 open DifferentialGeometry.Geometry.Curvature
@@ -67,6 +67,6 @@ theorem ancientPositiveCurvatureOperator_not_null_plane
     (F.S.family.metric t) x hdim).mp (hF t ht x) a b hgram
   exact (ne_of_gt hpos) hnull
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

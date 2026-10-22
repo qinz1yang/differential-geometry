@@ -7,7 +7,7 @@ import DifferentialGeometry.Analysis.Calculus.Cutoff.EdgeNetworkProfiles
 set_option autoImplicit false
 open Set Metric DifferentialGeometry.Analysis
 
-namespace GC.MetricGeometry.X81Sol
+namespace DifferentialGeometry.MetricGeometry.X81Sol
 variable {X : Type*} [PseudoMetricSpace X]
 
 theorem unique_zero_support_and_core {ι : Type*} {ρ : X → ℝ} {Λ : NNReal}
@@ -73,4 +73,4 @@ theorem weak_edge_actual_cutoff_alternative {P ρ : X → ℝ} {K Λ : NNReal}
     exact ⟨hv, edgeProfiles_low_height ((div_lt_iff₀ (by linarith : 0 < Δ)).mpr (by linarith))⟩
   · exact Or.inr h
 
-end GC.MetricGeometry.X81Sol
+end DifferentialGeometry.MetricGeometry.X81Sol

@@ -1,25 +1,5 @@
 import DifferentialGeometry.Geometry.Fibration.ActualFirstComparisonList
 
-/-!
-# TCP01's Gram clause for the circle coordinate of packet (i)
-
-Blueprint `master207B.tex`, TCP01 (`lem:fibration-first-comparison-list`, B:5250), last paragraph:
-"`‖Dη_i(Dη_i)^* − I‖ < γ/4` in its own normalized metric on `B(p_i, 200)`", bound to the circle
-adapted-coordinate packet (i) of `LocalChartPackets` (the SAME chosen chart, its `(1 + γ)`-Lipschitz
-bound and its original long derivative tests against the SAME `(2, β₂)`-splitting).
-
-* `circleAdapted_gram_upper_KA2`: `‖dη_j(w)‖ ≤ (1 + γ)|w|` for the normalized norm
-  `|w| = √(ρ(j)⁻² g(w, w))`.
-* `circleAdapted_gram_lower_KA2`: for `β₂ ≤ 10⁻⁷`, every unit `ξ ∈ ℝ²` has a normalized-unit `w`
-  with `‖dη_j(w) − ξ‖ < γ + β₂` (the long test toward a coverage point of the splitting at distance
-  `10⁶` in the direction `ξ`, reached by a minimizing geodesic of `ρ(j)⁻² g`).
-* `tcp01_gram`: the two-sided singular-value form: `‖Dη‖ ≤ 1 + γ` and `⟨dη(w), ξ⟩ > 1 − (γ + β₂)`
-  for some unit `w`, i.e. every singular value of `Dη` lies in `[1 − γ', 1 + γ]`, `γ' = γ + β₂`; hence
-  `‖Dη(Dη)^* − I‖ ≤ 2γ' + γ'²`, which is `< γ_T/4` once the packet's `γ + β₂ ≤ γ_T/10` (a choice before
-  `Δ`, as in the blueprint). The tangent space carries no norm instance here, so the Gram bound is
-  stated in this equivalent singular-value form.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -27,7 +7,7 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Analysis
 
@@ -60,28 +40,21 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
 
-/-- The model metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricNG_C14KA2
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPackets`, as a named local instance. -/
 local instance instChartedNG_C14KA2
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricCG_C14KA2
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- **The lower Gram bound of the circle coordinate** (TCP01): at every point of `B(j, 200ρ(j))` and
-for every unit `ξ ∈ ℝ²` there is a unit vector `w` of the normalized metric `ρ(j)⁻² g` with
-`‖dη_j(w) − ξ‖ < γ + β₂` (the long test of packet (i) toward a coverage point at distance `10⁶`
-in the direction `ξ`). -/
 theorem circleAdapted_gram_lower_KA2
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hβ : β 2 ≤ 1 / 10000000) {j : X} (hj : j ∈ P.circle.centres) {x : X}
@@ -230,8 +203,6 @@ theorem circleAdapted_gram_lower_KA2
         norm_sub_le_norm_sub_add_norm_sub _ _ _
     _ < γ + β 2 := by linarith only [hT', hkey, hsmall]
 
-/-- **The upper Gram bound of the circle coordinate**: `‖dη_j(w)‖ ≤ (1 + γ)√(ρ(j)⁻² g(w, w))` on
-`B(j, 200ρ(j))`. -/
 theorem circleAdapted_gram_upper_KA2
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hγ : 0 ≤ γ) {j : X} (hj : j ∈ P.circle.centres) {x : X} (hx : x ∈ ball j (200 * ρ j))
@@ -252,9 +223,6 @@ theorem circleAdapted_gram_upper_KA2
       ≤ (1 + γ) / ρ j * Real.sqrt (g.inner x w w) := h
     _ = (1 + γ) * ((ρ j)⁻¹ * Real.sqrt (g.inner x w w)) := by ring
 
-/-- **TCP01, Gram clause** (singular-value form) for the circle coordinate of packet (i) at a circle
-centre `j`, at every point of `B(j, 200ρ(j))`, in the normalized metric `ρ(j)⁻² g`: `‖Dη‖ ≤ 1 + γ`, and
-for every unit `ξ ∈ ℝ²` some unit `w` has `‖dη(w) − ξ‖ < γ + β₂` and `⟨dη(w), ξ⟩ > 1 − (γ + β₂)`. -/
 theorem tcp01_gram
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hγ : 0 ≤ γ) (hβ : β 2 ≤ 1 / 10000000) {j : X} (hj : j ∈ P.circle.centres) {x : X}

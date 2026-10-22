@@ -7,10 +7,10 @@ noncomputable section
 open Set TopologicalSpace Manifold
 open DifferentialGeometry.Analysis.Calculus
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 universe uM uE uH
 
@@ -121,9 +121,9 @@ theorem scalar_le_four_mul_of_gradient_bound (S : SolutionOn (I := I) (M := M) D
   simp only [hgam1] at h1
   exact h1
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -362,4 +362,4 @@ theorem exists_isParabolicallyRmControlledBall_or_capWindowPoint_of_scalar_le_of
 
 end RetainedCoreHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

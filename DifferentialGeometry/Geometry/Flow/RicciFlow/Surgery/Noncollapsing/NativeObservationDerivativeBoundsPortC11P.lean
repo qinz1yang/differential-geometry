@@ -1,35 +1,19 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.PreparedObservationData
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.IncomingBirthGradient
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryStageMetric
-
-/-!
-# S-CH11-FIX8 port of astra `NativeObservationDerivativeBounds`（`PortC11P`）
-
-来源：donor `NativeObservationDerivativeBounds.lean`（Jui-Hui `chapter11-astra` @ `a73e4bdbfd`）。
-donor 文本在本树 elaboration 失败（2 个 error）。本 port 只有 elaboration 层面修补
-（no statement / definition / proof idea altered）：
-* `time_derivative_gradient_on_stage` 末两个分支的
-  `simp only [stageMetric_last_of_lt, stageMetric_castSucc_apply] at hscalar ⊢`：
-  本树里 simp 进不了目标里 `show ℝ from mfderiv …`（`have` 体）里的
-  `stageMetric`，只改写了一半，`exact onSlab …` 类型对不上。改为先证函数等式
-  `K.toHistory.stageMetric _ = (…).flow.base.metric`（`funext` + 同一条引理），再
-  `rw [hfun] at hscalar ⊢`。
-
-原路径 `NativeObservationDerivativeBounds` 是只 import 本文件的 re-export shim。
--/
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.IncomingBirthGradientPortC11P
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryRestriction
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.MasterFlowCompatibility
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TowerInductionStep
 
 set_option autoImplicit false
 noncomputable section
-open Set Filter DifferentialGeometry DifferentialGeometry.PDE.RicciFlow
+open Set Filter DifferentialGeometry DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff NNReal Topology
-namespace GC.GeneralFlow
+namespace DifferentialGeometry.RicciFlow.Surgery
 universe u
 
-/-- The original native coefficients control interior time derivatives and the
-actual slice gradient, including the birth metric of its outgoing slab. -/
 theorem NativeEstimates.time_derivative_gradient_on_stage
     {K : RetainedCoreHistory.{u}}
     {ε C1 C2 C1s C2s qcan qs τmin : ℝ} {Ctime Cgrad : ℝ≥0}
@@ -81,4 +65,4 @@ theorem NativeEstimates.time_derivative_gradient_on_stage
     rw [hfun] at hscalar ⊢
     exact onSlab (K.toHistory.event i).incoming (hEst.1 i).1 (hEst.1 i).2.1 s hs y hscalar
 
-end GC.GeneralFlow
+end DifferentialGeometry.RicciFlow.Surgery

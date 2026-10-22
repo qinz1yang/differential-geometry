@@ -4,11 +4,11 @@ import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Carrier
 
 noncomputable section
 
-namespace GC.Endpoint.CompactCarrier
+namespace DifferentialGeometry.Topology.ThreeManifold.CompactCarrier
 
 open DifferentialGeometry DifferentialGeometry.Topology
-open Manifold
-open scoped Manifold ContDiff
+open _root_.Manifold
+open scoped _root_.Manifold ContDiff
 
 variable {M : Type*} [TopologicalSpace M]
   [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [IsManifold (𝓡 3) ∞ M]
@@ -46,4 +46,4 @@ theorem ofBoundaryAtlas_orientation_map (x : K) :
   let _ := (ofBoundaryAtlas A O hK).smooth
   exact A.orientation_map_inclusion O x
 
-end GC.Endpoint.CompactCarrier
+end DifferentialGeometry.Topology.ThreeManifold.CompactCarrier

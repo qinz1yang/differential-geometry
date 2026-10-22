@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalChart.Defs
-
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalCoordinates.TransitionBounds
 import DifferentialGeometry.Analysis.Calculus.MapConvergence.SmoothInverseOn
 
@@ -24,7 +23,6 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 
 namespace BoundedGeometryNormalChartData
-
 
 theorem trans_bounds_on
     {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
@@ -154,7 +152,6 @@ theorem trans_bounds_on
       simpa only [d.radius_eq k (y k)] using hVrad k
     simpa only [BoundedGeometryNormalChartData.chartMetric] using
       d.metric_deriv k p (y k) z (hVrad' hz)
-
 
 theorem exists_transition_limit_subsequence
     {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}

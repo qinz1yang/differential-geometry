@@ -1,18 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.PreparedCapWindowGeometry
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.UniformWindowJets_S54
 
-/-!
-# CH12-S54, group 2: the prepared cap-window kernel with a jets constant independent of `D`, `r`
-
-`PreparedCapWindowGeometry.lean:943`
-(`exists_uniform_prepared_incoming_cap_window_flow_with_curvature_derivative_bounds_of_radius_lower_bound`)
-chooses its jets constant `B` after `(N, D, r)`.  The proof below is that proof (and the proof of
-`CapWindowCurvature.lean:200` that it calls), with the Shi local estimate re-centred at the evaluation
-point (`window_flow_curvature_derivative_bound_local_S54`), so that `B` depends on `N` only.
-The conclusion is the statement of `:943` verbatim except for the order of the quantifiers
-`∀ N, ∃ B, ∀ D r, ∃ δ₀`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -21,12 +9,12 @@ open Set Function Bundle Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Topology.Manifold DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff ENNReal NNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u uE uH uM
 
@@ -451,4 +439,4 @@ theorem exists_uniform_prepared_incoming_cap_window_flow_with_curvature_derivati
     hmetricS, hgram, halljets, hterminal, hcontrol, hcurv⟩
   rw [hSzero, hwsmall, StandardCap.CanonicalStaticInsertionWitness.restrictWindow_windowMetric]
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

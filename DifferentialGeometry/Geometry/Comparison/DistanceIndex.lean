@@ -524,7 +524,6 @@ private theorem linIndep_ortho
     change g.inner p (v i) (v i) ≠ 0
     simp [hON]
 
-
 theorem branchLap_eq_sum_hessian_of_orthonormal_perp_frame
     (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g)

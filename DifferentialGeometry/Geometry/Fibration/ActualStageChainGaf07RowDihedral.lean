@@ -1,29 +1,13 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainRowsInhabitant
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainGaf07Row
 
-/-!
-# GAF07: all premises at once on a `K = 5` dihedral final-family fixture
-
-Blueprint `master207B.tex`, GAF07 (B:6049–6165); the row `Gaf02ChainEJA.gaf07_row_GAFD` needs,
-beyond the chain, the packet's TCP01 range (`β₂ ≤ 10⁻⁷`, `γ + β₂ < 1/10`) and, for the standard
-smooth slim type, `K ≥ 5` and an orientation. Lane C14-CHAIN-INST's dihedral fixture
-`dihedralRowZ_CHI` has `K = 0` and `β₂ ≤ 5·10⁻⁷`; this file reruns its construction at `K = 5`
-with `β₂ ≤ 10⁻⁷`.
-
-* `dihedralRowZ5_GAFD`: the dihedral `LocalChartPacketsC14Z` at `K = 5`.
-* `exists_gaf02ChainEJA_rowsZ5_dihedralTiny_GAFD`: a chain with (JA) on it, `0 < β₂ ≤ 10⁻⁷`.
-* `exists_gaf07_row_dihedralTiny_GAFD`: every premise of GAF07 holds there and the row holds. The
-  three stage families of the fixture are EMPTY (stated), so the stage clauses are VACUOUS on it
-  (known gap D71-7 / D70-8; review 75's non-empty fixtures are outstanding).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -36,8 +20,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] dihedralTinyMetricSpace_CHI
 
-/-- The final closed family `LocalChartPacketsC14Z` on the dihedral source at the producer's values,
-with packet jet order `K = 5` (the copy of `dihedralRowZ_CHI`, which has `K = 0`). -/
 def dihedralRowZ5_GAFD (β₂ γc Lmax σs ζ : ℝ) (h : β₂ ≤ 1 / 4) :
     LocalChartPacketsC14Z dihedralZeroSource dihedralTinyMetric_CHI dihedralTiny_hmetric_CHI
       dihedralTinyRho_CHI dihedralTinyRho_pos_CHI 0 (dihedralTinyRowBeta_CHI β₂) 1200 σs 5 0 0 0 0
@@ -46,10 +28,6 @@ def dihedralRowZ5_GAFD (β₂ γc Lmax σs ζ : ℝ) (h : β₂ ≤ 1 / 4) :
   dihedralTinyPacketsC14Z_CHI (dihedralTinyRowBeta_le_CHI h) (by norm_num) (by norm_num)
     (by norm_num) le_rfl (by norm_num) (by norm_num) (by norm_num) le_rfl
 
-/-- **The `K = 5` instance** (copy of `exists_gaf02ChainEJA_rowsZ_dihedralTiny_CHI`):
-`gaf02_chainEJA_row_GAFC` at `ν = 1/20`, `c_adj = 10⁻⁵`, run on the dihedral final family at
-`K = 5` with `β₂ = min(σ/3, η₂, 10⁻⁷)` (TCP01's range), `γc = min(γ₀, 1/100)`, `σs, ζ` half the
-minimum of their upper bounds and `L_max` the maximum of its lower bounds and of FDC01's `L_c`. -/
 theorem exists_gaf02ChainEJA_rowsZ5_dihedralTiny_GAFD (Kj : ℕ) :
     ∃ (Ξ Γ S eg c cw : Fin 3 → ℝ) (β₂ γc Lmax σs ζ : ℝ) (h : β₂ ≤ 1 / 4)
       (C : Gaf02ChainEJA
@@ -128,12 +106,6 @@ theorem exists_gaf02ChainEJA_rowsZ5_dihedralTiny_GAFD (Kj : ℕ) :
   exact ⟨fun j => Ξ j (Γ j), Γ, S, eg, c, cw, β₂, γc, Lmax, σs, ζ, hq, C, hβ₂, hβ₂s7, hC, hγc,
     hγc1, hLF⟩
 
-
-/-- **All premises of GAF07 hold at once** on the dihedral final-family fixture at `K = 5`: a chain
-with (JA) exists (`exists_gaf02ChainEJA_rowsZ5_dihedralTiny_GAFD`), the TCP01 range `β₂ ≤ 10⁻⁷`,
-`γ + β₂ < 1/10` (here `γ = 0`) and `K ≥ 5` hold, the orientation is the fixture's own, and the whole
-GAF07 row holds. The fixture's circle, edge and slim families are EMPTY (stated), so the stage
-clauses are vacuous on it — the known acceptance gap (D71-7, D70-8). -/
 theorem exists_gaf07_row_dihedralTiny_GAFD (Kj : ℕ) :
     ∃ (Ξ Γ S eg c cw : Fin 3 → ℝ) (β₂ γc Lmax σs ζ : ℝ) (h : β₂ ≤ 1 / 4)
       (C : Gaf02ChainEJA

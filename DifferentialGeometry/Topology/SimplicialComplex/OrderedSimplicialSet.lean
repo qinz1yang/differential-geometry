@@ -11,7 +11,6 @@ namespace DifferentialGeometry.Topology.SimplicialComplex
 universe u
 variable {ι : Type u} [LinearOrder ι] (K : PreAbstractSimplicialComplex ι)
 
-
 def orderedNerveSubcomplex : (nerve ι).Subcomplex where
   obj n := {x | Finset.univ.image x.obj ∈ K}
   map {m n} f x hx := by
@@ -23,17 +22,14 @@ def orderedNerveSubcomplex : (nerve ι).Subcomplex where
 
 def orderedSimplicialSet : SSet.{u} := orderedNerveSubcomplex K
 
-
 theorem mem_orderedNerveSubcomplex_iff {n : SimplexCategoryᵒᵖ} (x : (nerve ι).obj n) :
     x ∈ (orderedNerveSubcomplex K).obj n ↔ Finset.univ.image x.obj ∈ K := Iff.rfl
-
 
 theorem orderedSimplicialSet_mem_nonDegenerate_iff {n : ℕ}
     (x : (orderedSimplicialSet K) _⦋n⦌) :
     x ∈ (orderedSimplicialSet K).nonDegenerate n ↔ StrictMono x.val.obj := by
   exact ((orderedNerveSubcomplex K).mem_nonDegenerate_iff x).trans
     (PartialOrder.mem_nerve_nonDegenerate_iff_strictMono x.val)
-
 
 theorem card_vertices_nondegenerate {n : ℕ}
     (x : (orderedSimplicialSet K).nonDegenerate n) :
@@ -51,7 +47,6 @@ def orderedSimplexOfFace {n : ℕ} (s : Finset ι) (hs : s ∈ K) (hn : s.card =
     exact hs
   refine ⟨⟨x, hx⟩, (orderedSimplicialSet_mem_nonDegenerate_iff K _).mpr ?_⟩
   exact (s.orderEmbOfFin hn).strictMono
-
 
 @[simp]
 theorem vertices_orderedSimplexOfFace {n : ℕ} (s : Finset ι) (hs : s ∈ K)
@@ -71,7 +66,6 @@ def orderedNondegenerateFaceEquiv (n : ℕ) :
       (fun i => Finset.mem_image.mpr ⟨i, Finset.mem_univ _, rfl⟩)
       ((orderedSimplicialSet_mem_nonDegenerate_iff K x.val).mp x.prop)).symm
   right_inv s := Subtype.ext (vertices_orderedSimplexOfFace K s.val s.prop.1 s.prop.2)
-
 
 theorem orderedSimplicialSet_hasDimensionLT (d : ℕ) (hd : ∀ s ∈ K, s.card ≤ d) :
     (orderedSimplicialSet K).HasDimensionLT d where

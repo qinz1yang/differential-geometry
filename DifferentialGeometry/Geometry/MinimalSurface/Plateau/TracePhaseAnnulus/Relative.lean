@@ -189,8 +189,6 @@ private theorem exists_relative_phase_filling_of_radius
     exact relativeDiskAnnulus_eq_on_sector (diskExtension v) H (hsector t ht) hrpos hr.2
 
 omit [FiniteDimensional ℝ E] in
-/-- Construct the literal relative annulus and its continuous disk. The area
-identity is a separate change-of-variables theorem for this same construction. -/
 theorem exists_relative_phase_filling_data
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {v : C(closedDisk, M)} {γ : freeLoop M} {Ku : ℝ≥0}
@@ -238,9 +236,6 @@ theorem exists_relative_phase_filling_data
   exact ⟨R, δ, Kr, Kh, dFill, K, hR, hlo, hhi, hδ, hH,
     cylinderArea_tracePhaseAnnulusStrip_eq_zero g hγ hρ hδ, hd, hF, ht, hrange, hLip, hsec⟩
 
-
-/-- Correct the whole boundary phase at zero area cost, using the same disk and
-original metric and retaining a genuine inward sector pointwise. -/
 theorem exists_relative_phase_correction
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {v : C(closedDisk, M)} {γ : freeLoop M} {Ku : ℝ≥0}

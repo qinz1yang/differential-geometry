@@ -7,7 +7,7 @@ open Set MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold BigOperators
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 
@@ -289,4 +289,4 @@ private theorem exists_closed_stage_action_splice_preserving_prefix
     rw [Finset.sum_add_distrib, hNewSum, hOldSum, hAlphaAction, hBetaAction]
     rfl
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

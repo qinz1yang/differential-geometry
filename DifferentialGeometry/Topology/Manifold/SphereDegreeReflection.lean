@@ -62,7 +62,6 @@ theorem exists_sphere_degree_one_reflection
   · exact ⟨η.trans (sphereAntipodalDiffeomorph (n := 2)),
       sphereDiffeomorphDegree_post_antipodal_eq_one η h, Or.inr ⟨h, rfl⟩⟩
 
-
 theorem sphereDiffeomorphDegree_symm_eq_one_iff
     (η : S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ S2) :
     sphereDiffeomorphDegree η.symm = 1 ↔ sphereDiffeomorphDegree η = 1 := by

@@ -886,9 +886,6 @@ private theorem morse_smooth_handle_attachment_relative_natural {m : ℕ} {H : T
                   (toBase := sublevelInclusion f (by linarith [hε]))
                   (fromBase := ContinuousMap.mk (adjunctionLower (i := cellBoundaryInclusion k) φc)
                     (continuous_adjunctionLower (i := cellBoundaryInclusion k) φc)))  := by
-  -- Extract the relative package by projection instead of a 30-field rcases:
-  -- destructing the large nested existential re-abstracts it at every field
-  -- and dominates this wrapper's proof elaboration.
   let hmain := morse_smooth_handle_attachment_relative (m := m) (H := H) (M := M) I f hf p c k hk hnd hindex
     hfp a ha hcompact hunique
   let ε : ℝ := hmain.choose
@@ -1056,10 +1053,6 @@ theorem exists_contMDiff_isClosedEmbedding_attachingRegion {m : ℕ} {H : Type} 
             φ₀ ∧
           Topology.IsClosedEmbedding φ₀ ∧
           ∀ p : AttachingRegion k (m + 1 - k), (φ₀ p).1 = (φ p).1) := by
-  -- Extract the attaching-region data by projection through the nested
-  -- existential, using `Exists.choose`/`Exists.choose_spec`.  A monolithic
-  -- `rcases` here re-abstracts the large package at every field and dominates
-  -- the declaration's elaboration time.
   let hmain := morse_smooth_handle_attachment_relative (m := m) (H := H) (M := M) I f hf p c k hk hnd hindex
     hfp a ha hcompact hunique
   let ε : ℝ := hmain.choose

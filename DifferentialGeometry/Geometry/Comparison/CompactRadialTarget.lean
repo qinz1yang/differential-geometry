@@ -27,5 +27,4 @@ theorem totallyBounded_annulus_of_compact_radial_target
     ha haD ht htD hε hB hW hrad A hA hsep
   exact ⟨B, hB'.trans ball_subset_closedBall, hcard.ge, hsepB⟩
 
-
 end DifferentialGeometry.Geometry.Comparison.Toponogov

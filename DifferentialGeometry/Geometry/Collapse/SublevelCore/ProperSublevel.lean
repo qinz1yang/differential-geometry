@@ -4,25 +4,6 @@ import DifferentialGeometry.Topology.Manifold.RegularDomain
 import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
 import Mathlib.Topology.Maps.Proper.CompactlyGenerated
 
-/-!
-# LC32: proper sublevels and a smooth enlarged band
-
-Blueprint LC32 (master207A:21390), with the LC32 constants `a = 1/8`, `b = 3`.
-
-Kernel (metric spaces): a function within `e` of the distance from `p` on a proper metric
-space is proper (`isProperMap_of_abs_sub_dist_lt`), and its band `η⁻¹[a,b]` lies in the open
-annulus `a - e < d_p < b + e` (`preimage_Icc_subset_annulus`); for `e < 1/40` the LC32 band lies
-in `1/10 < d_p < 10` (`radialBand_subset_annulus`).
-
-Binding (complete Riemannian manifold, PC setting): for the LC30 output (`η` within `e` of
-`d_p`, smooth on an open `W ⊇ C = {1/10 ≤ d_p ≤ 10}`, `(1-ε)² ≤ |∇η|² ≤ (1+ε)²` on `C`),
-`radialSublevel_structure` gives properness, compactness of the band, an open neighbourhood of
-the band with the gradient bounds, and for every `t ∈ [1/8, 3]`: `A_t = {η ≤ t}` is compact
-with interior `{η < t}` and frontier `η⁻¹(t)`, and `A_t` is the regular sublevel `{f ≤ t}` of a
-globally smooth `f` agreeing with `η` near the band, carrying the smooth manifold-with-boundary
-structure of `Morse.exists_isManifold_sublevel` (boundary points = level `t`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -101,8 +82,6 @@ variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
-/-- LC32, binding form (PC Riemannian setting; `E M : Type` because the sublevel-manifold
-supplier is stated in universe zero). -/
 theorem radialSublevel_structure (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g) {p : M} {η : M → ℝ} (hη : Continuous η)
     {ε e : ℝ} (hε1 : ε < 1) (he : e < 1 / 40) (hclose : ∀ x, |η x - dist p x| < e)

@@ -5,7 +5,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle Set
 open DifferentialGeometry.Tensor0SBundle
@@ -192,4 +192,4 @@ theorem lRegularizedLagrangian_mul_le_three_mul_action_of_ancient
   rw [hzero, zero_mul, mul_zero, sub_zero] at h
   linarith
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

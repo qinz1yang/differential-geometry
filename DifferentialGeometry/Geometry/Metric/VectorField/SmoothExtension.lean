@@ -2,7 +2,6 @@ import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
 
 noncomputable section
 
-
 open Bundle Manifold Set Filter
 open scoped Manifold Topology ContDiff
 
@@ -15,10 +14,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-
 def chartConstVecFiber (x₀ : M) (c : E) (x : M) : TangentSpace I x :=
   (trivializationAt E (TangentSpace I) x₀).symm x c
-
 
 omit [FiniteDimensional ℝ E] in
 lemma chartConstVecFiber_self (q : M) (v : TangentSpace I q) :
@@ -28,7 +25,6 @@ lemma chartConstVecFiber_self (q : M) (v : TangentSpace I q) :
     mem_baseSet_trivializationAt E (TangentSpace I) q
   simp only [chartConstVecFiber]
   exact (trivializationAt E (TangentSpace I) q).symm_apply_apply_mk hq v
-
 
 omit [FiniteDimensional ℝ E] in
 lemma chartConstVec_contMDiffOn (x₀ : M) (c : E) :

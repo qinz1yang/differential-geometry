@@ -1,21 +1,19 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TransverseGeometry
 import Mathlib.Analysis.Normed.Module.Connected
 
-
 set_option autoImplicit false
 noncomputable section
 open Bundle Manifold Set
 open scoped Topology Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold I3 ∞ M]
-
 
 theorem MinimizingArm.edistOf_eq {g : SmoothRiemannianMetric I3 M} {x : M}
     (a : MinimizingArm g x) {y z : ℝ} (hy : y ∈ Icc (0 : ℝ) a.length)
@@ -50,7 +48,6 @@ theorem MinimizingArm.continuousOn_point [T2Space M] {g : SmoothRiemannianMetric
     exact le_of_eq (a.edistOf_eq hy hz)
   exact hlip.continuousOn
 
-
 theorem exists_spherePath (p q : Sphere 2) :
     ∃ γ : ℝ → Sphere 2, Continuous γ ∧ γ (1 / 3) = p ∧ γ (2 / 3) = q := by
   have hrank : 1 < Module.rank ℝ (EuclideanSpace ℝ (Fin (2 + 1))) := by
@@ -66,7 +63,6 @@ theorem exists_spherePath (p q : Sphere 2) :
     rw [(by norm_num : 3 * (2 / 3 : ℝ) - 1 = (1 : ℝ))]
     exact P.extend_one
   exact ⟨fun τ => P.extend (3 * τ - 1), P.continuous_extend.comp (by fun_prop), hzero, hone⟩
-
 
 theorem exists_transversePath_of_opposite_arms [T2Space M] {J : RealTimeInterval}
     {S : SolutionOn (I := I3) (M := M) J} {eps : ℝ} {x : M} {t : ℝ}
@@ -348,5 +344,4 @@ theorem exists_transversePath_of_opposite_arms [T2Space M] {J : RealTimeInterval
     have hneg : ¬ (0 : ℝ) < (l - k) * 3 := not_lt.mpr (by linarith only [hkpos, hlneg])
     simp only [TransversePath.intersection, Finset.sum_singleton, hderiv, ite_eq_right hneg]
 
-
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

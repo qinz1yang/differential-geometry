@@ -2,38 +2,17 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Assembl
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyBallHandleCycle
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyL1WSideRimProduct
 
-/-!
-# FC42 packet H3b: the `BallHandleCycle` of one cycle of the complete cycle partition
-
-`CyclePartition.toBallHandleCycle j` fills every field of the corrected `BallHandleCycle` (with
-`rim_quadrant`) for cycle `j` of a complete cycle partition (packet H2): balls `ballPiece`, the
-oriented handles `cycleHandle` (reversed by the built `EdgeHandle.orient` where the cycle runs a
-handle backwards), the certificate rim charts at the oriented ends `cycleRimChart`, the rounding
-function `-ρ` (ρ = `circ.roundedFunction`; only the local `rim_pullback` uses it), the rim scales
-of the corner charts, and the rounded union `roundedUnion j` of part 3. Incidence and disjointness
-come from lane ASM-CYC2's H1 (`cycle_handle_ball_inter`, `cycle_ball_disjoint_of_hends`,
-`cycle_handle_disjoint`), `rim_quadrant` from `DecompositionCertificate.rim_quadrant`.
-
-Data consistency (review 42 §3.4) is definitional: `toBallHandleCycle_{len,ball,handle,rimChart,
-roundingFn,union}` are `rfl`. Different cycles have disjoint rounded unions
-(`pairwise_disjoint_unionSet`); a cycle and the rounded circle region are NOT disjoint (they meet
-along `ρ = 0`), and no such statement is made. Every ball vertex and every handle lies in the
-rounded union of its cycle. The rim-product clause of lane ASM-L1b (`D.RimProduct`) transfers to
-every cycle (`rimProduct_toBallHandleCycle`, reversed handles by `RimProductAt.of_orient`), and the
-balls lie in `W.interior` (`toBallHandleCycle_ball_subset_interior`, the `hint` input of L1).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 local instance ballChartsC_ASMCYC3 : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 2
@@ -54,9 +33,6 @@ namespace CyclePartition
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} {D : DecompositionCertificate W E}
   (P : D.CyclePartition)
 
-/-- **H3b, the builder.** Every field of the corrected `BallHandleCycle` for cycle `j`, from the
-certificate (rim data), the cycle partition (balls, oriented handles, `hends`), lane ASM-CYC2's H1
-(incidence, disjointness) and H3a (the rounded union). -/
 def toBallHandleCycle (j : Fin P.cnt) : BallHandleCycle W where
   len := P.len j
   len_pos := P.len_pos j
@@ -155,7 +131,6 @@ theorem disjoint_coreSet (j j' : Fin P.cnt) (hjj : j ≠ j') :
     hjj (congrArg Sigma.fst (P.ball_eq_ball_iff.mp h))
   have hhandle : ∀ k k', P.handle j k ≠ P.handle j' k' := fun k k' h =>
     hjj (congrArg Sigma.fst (P.handle_eq_handle_iff.mp h))
-  -- handle of one cycle versus ball of the other
   have hHB : ∀ (j₁ j₂ : Fin P.cnt), j₁ ≠ j₂ → ∀ k₁ k₂,
       Disjoint (range (D.handle (P.handle j₁ k₁)).map) (D.vertex (P.ball j₂ k₂)).image := by
     intro j₁ j₂ hj k₁ k₂
@@ -216,8 +191,6 @@ theorem disjoint_rimTargets (j j' : Fin P.cnt) (hjj : j ≠ j') :
     hjj (congrArg Sigma.fst (P.handle_eq_handle_iff.mp (congrArg Prod.fst h)))
   exact Set.disjoint_left.mp (D.rim_disjoint _ _ _ _ hne) hxT hxT'
 
-/-- **Different cycles have disjoint rounded unions.** (A cycle and the rounded circle region are
-NOT disjoint: they meet along the zero level of `ρ`.) -/
 theorem pairwise_disjoint_unionSet : Pairwise fun j j' => Disjoint (P.unionSet j) (P.unionSet j') := by
   intro j j' hjj
   refine Disjoint.mono (P.unionSet_subset_coreSet_union_rimTargets j)
@@ -226,7 +199,6 @@ theorem pairwise_disjoint_unionSet : Pairwise fun j j' => Disjoint (P.unionSet j
     (Disjoint.union_right (P.disjoint_rimTargets_coreSet j j' hjj) (P.disjoint_rimTargets j j' hjj))
   exact (P.disjoint_rimTargets_coreSet j' j (Ne.symm hjj)).symm
 
-/-- Cover: every ball vertex lies in the rounded union of its cycle. -/
 theorem vertex_image_subset_unionSet (k : Fin D.vertexCount) (hk : (D.vertex k).IsBall) :
     (D.vertex k).image ⊆ P.unionSet (P.ballIdx.symm ⟨k, hk⟩).1 := by
   have h := P.ball_ballIdx_symm k hk
@@ -236,7 +208,6 @@ theorem vertex_image_subset_unionSet (k : Fin D.vertexCount) (hk : (D.vertex k).
   rw [h]
   exact hx
 
-/-- Cover: every handle lies in the rounded union of its cycle. -/
 theorem handle_range_subset_unionSet (h : Fin D.handleCount) :
     range (D.handle h).map ⊆ P.unionSet (P.handleIdx.symm h).1 := by
   have h1 := P.handle_handleIdx_symm h
@@ -246,9 +217,6 @@ theorem handle_range_subset_unionSet (h : Fin D.handleCount) :
   rw [h1]
   exact hx
 
-/-- **Transport of the rim-product clause** from the certificate (`D.RimProduct`, every rim chart
-a product in its handle's own coordinates) to the cycle builder: reversed handles are covered by
-`RimProductAt.of_orient` (`t ↦ 1 − t` exchanges the two ends). -/
 theorem rimProduct_toBallHandleCycle (hprodD : D.RimProduct) (j : Fin P.cnt) :
     (P.toBallHandleCycle j).RimProduct := by
   intro k b
@@ -263,7 +231,6 @@ theorem rimProduct_toBallHandleCycle (hprodD : D.RimProduct) (j : Fin P.cnt) :
   ext
   rw [iccReflect_val, ht]
 
-/-- The balls of the cycle lie in the interior of `W` (the `hint` input of lane ASM-L1b's L1). -/
 theorem toBallHandleCycle_ball_subset_interior (j : Fin P.cnt) (k : Fin (P.toBallHandleCycle j).len) :
     range ((P.toBallHandleCycle j).ball k).map ⊆ (W.interior : Set W.Carrier) := fun _ hx =>
   P.unionSet_subset_interior j (P.coreSet_subset_unionSet j (Or.inl (mem_iUnion.mpr ⟨k, hx⟩)))
@@ -272,4 +239,4 @@ end CyclePartition
 
 end DecompositionCertificate
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

@@ -10,7 +10,6 @@ set_option autoImplicit false
 namespace DifferentialGeometry
 namespace Tensor0SBundle
 
-
 open scoped Manifold ContDiff BigOperators
 open Bundle
 
@@ -438,7 +437,6 @@ theorem tensor0SFieldProduct_hasDerivAt
     (hAt (v ∘ Fin.castAdd q)).mul (hBt (v ∘ Fin.natAdd p))
   have hslope := hasDerivAt_iff_tendsto_slope.mp hmul
   convert hslope using 1
-
 
 end Tensor0SBundle
 end DifferentialGeometry

@@ -1,36 +1,23 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySphereCutRelSeamCut
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySphereCutRelCutDataBoundary
 
-/-!
-# Consumer of the generic tube cut: the tube cut of a sphere-cut-capped carrier
-
-`SphereCutCapped.exists_rawGraphPresentation_of_tubeCut` specializes the generic tube cut
-(`exists_rawGraphPresentation_of_tubeCut`) to a sphere-cut-capped carrier `X` of `W` with a fold `F`
-off the caps (the G1 shape): the ports of `W` are the ports `E` of the cut data (`boundary_eq_image`),
-the ports of the capped carrier are its retained ports renumbered along `X.hn`
-(`SphereCutCapped.retainedPorts`), the set off the target of `F` is the seam sphere, and the caps lie
-in the radius `1 - ν` tubes read through `Ψ⁻¹`. Used by G5 SEP (two drilled components) and G6
-NONSEP (one drilled component).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 namespace SphereCutCapped
 
 variable {W : CompactCarrier.{u}} {S : SphereSeam W} {n : ℕ} {E : BoundaryTori W n}
   (X : SphereCutCapped W S E)
 
-/-- The retained ports of the capped carrier, numbered as the ports of `W`. -/
 def retainedPorts : BoundaryTori X.Q n where
   collar i := X.capping.retained.collar (Fin.cast X.hn.symm i)
   source_eq i := X.capping.retained.source_eq _
@@ -60,7 +47,6 @@ theorem boundary_eq_retainedPorts_image :
   rw [retainedPorts_image]
   exact X.capping.boundary_exhausted
 
-/-- A fold off the caps carries the renumbered retained ports onto the ports of `W`. -/
 theorem fold_retainedPorts (F : PartialDiffeomorph X.Q.model W.model X.Q.Carrier W.Carrier ∞)
     (hF : ∀ y, X.capping.core y ∈ F.source → F (X.capping.core y) = X.fold y) (i : Fin n)
     (p : Torus × EuclideanHalfSpace 1) (hp : p ∈ halfCollarSource)
@@ -73,7 +59,6 @@ theorem fold_retainedPorts (F : PartialDiffeomorph X.Q.model W.model X.Q.Carrier
   rw [hF _ hs]
   exact X.tori i p hp
 
-/-- **The tube cut of a sphere-cut-capped carrier.** -/
 theorem exists_rawGraphPresentation_of_tubeCut
     (F : PartialDiffeomorph X.Q.model W.model X.Q.Carrier W.Carrier ∞)
     (hFs : F.source = (⋃ j, range (X.capping.cap j))ᶜ)
@@ -126,11 +111,11 @@ theorem exists_rawGraphPresentation_of_tubeCut
     refine hx (mem_iUnion.mpr ⟨t, ?_⟩)
     rw [← hyx, Ψ.apply_symm_apply]
     exact hy
-  exact GC.GraphManifold.Assembly.exists_rawGraphPresentation_of_tubeCut E X.boundary_eq_image
+  exact DifferentialGeometry.Topology.ThreeManifold.GraphManifold.exists_rawGraphPresentation_of_tubeCut E X.boundary_eq_image
     X.retainedPorts X.boundary_eq_retainedPorts_image F (X.fold_retainedPorts F hF) _ hFt Ψ K hK
     hKI hΨK φ h3 hφI hφd O hOo hOd hOc L hLk hLc hLR η hη hηb hηr o Γ hΓs hΓ hLb P hPR Pc e hν
     lift hls hl hPb hPi hPr hsrc
 
 end SphereCutCapped
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

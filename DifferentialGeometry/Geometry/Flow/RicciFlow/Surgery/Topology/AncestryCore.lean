@@ -5,7 +5,7 @@ noncomputable section
 open Set Bundle Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -49,4 +49,4 @@ theorem exists_unique_finiteAncestorChain (H : ObservedHistory.{u})
     | cast j ih => rw [chain.parent_eq, canonical.parent_eq, ih]
   exact FiniteAncestorChain.ext chain canonical hcomponent
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

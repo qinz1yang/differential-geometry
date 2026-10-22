@@ -1,8 +1,6 @@
 import DifferentialGeometry.Topology.Homotopy.OpenCollapse
 import Mathlib.Topology.CompactOpen
 
-
-
 noncomputable section
 
 open Set Function ContinuousMap
@@ -12,19 +10,14 @@ namespace DifferentialGeometry.Topology
 
 variable {Y X : Type*} [TopologicalSpace Y] [TopologicalSpace X]
 
-
 abbrev collapseConstantMaps (U : Set Y) (x : X) :=
   {f : C(Y, X) // ∀ y ∉ U, f y = x}
-
 
 abbrev basedOnePointMaps (U : Set Y) (x : X) :=
   {f : C(OnePoint U, X) // f OnePoint.infty = x}
 
-
 def collapseDescendValue (U : Set Y) (x : X) (f : collapseConstantMaps U x) (z : OnePoint U) : X :=
   z.elim x (fun u => f.val u)
-
-
 
 theorem collapseDescendValue_comp (U : Set Y) (x : X) (f : collapseConstantMaps U x) (y : Y) :
     collapseDescendValue U x f (openCollapse U y) = f.val y := by
@@ -33,8 +26,6 @@ theorem collapseDescendValue_comp (U : Set Y) (x : X) (f : collapseConstantMaps 
   · simp only [openCollapse, dite_eq_left hy, collapseDescendValue, OnePoint.elim_some]
   · rw [openCollapse_of_notMem U hy]
     exact (f.property y hy).symm
-
-
 
 theorem continuous_collapseDescendValue [CompactSpace Y] [T2Space Y]
     (U : Set Y) (hU : IsOpen U) (hne : Uᶜ.Nonempty) (x : X) :
@@ -47,15 +38,11 @@ theorem continuous_collapseDescendValue [CompactSpace Y] [T2Space Y]
   intro z
   exact (collapseDescendValue_comp U x z.1 z.2).symm
 
-
 def collapseDescend [CompactSpace Y] [T2Space Y]
     (U : Set Y) (hU : IsOpen U) (hne : Uᶜ.Nonempty) (x : X)
     (f : collapseConstantMaps U x) : basedOnePointMaps U x :=
   ⟨⟨collapseDescendValue U x f,
     (continuous_collapseDescendValue U hU hne x).comp (continuous_const.prodMk continuous_id)⟩, rfl⟩
-
-
-
 
 def collapseMapsHomeomorph [CompactSpace Y] [T2Space Y]
     (U : Set Y) (hU : IsOpen U) (hne : Uᶜ.Nonempty) (x : X) :

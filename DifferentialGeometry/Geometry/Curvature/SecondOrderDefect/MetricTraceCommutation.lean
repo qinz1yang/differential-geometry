@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Curvature.SecondOrderDefect.PartialMetricTrace
+
 open DifferentialGeometry.Geometry.Curvature
 
 open DifferentialGeometry.Geometry.Connection

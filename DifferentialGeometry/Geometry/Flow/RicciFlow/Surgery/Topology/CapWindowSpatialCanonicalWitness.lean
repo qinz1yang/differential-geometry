@@ -14,12 +14,12 @@ noncomputable section
 open Set Function
 open scoped Manifold ContDiff NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 private local instance capWindowSpatialSigmaCompact (D : ℝ) :
     SigmaCompactSpace (standardCapWindow D) :=
@@ -135,13 +135,6 @@ theorem exists_capWindowPoint_spatialCanonicalWitness (P₀ : OrientedThreeStage
     hΞs.isEmbedding.injective
   rw [← hyz] at hgrad hRy ⊢
   let C2 := max Cw (Cgrad : ℝ)
-  -- The gradient bound and the metric lower bound below are kept inline
-  -- rather than bound by a separate `have`: their type ascriptions repeat
-  -- the large `metricScalarAt` and `SpatialCanonicalWitness` terms, and
-  -- inlining lets `hwin` and `hplace` supply the expected types directly.
-  -- This is a proof-only presentation change: it adds no assumptions, no
-  -- auxiliary declarations, and leaves the statement and all other declarations
-  -- byte-identical.
   have hgS := abs_mfderiv_metricScalarAt_localPullMetric_scaleMetric_le
     (Gk.flow.base.metric t) (fun w => (Ξ w).val.val) hΦ hq z
     (fun w => by
@@ -169,10 +162,6 @@ theorem exists_capWindowPoint_spatialCanonicalWitness (P₀ : OrientedThreeStage
       (Gk.flow.base.metric t)) (fun w => (Ξ w).val.val) hΦ) ε Cw C2 z,
       W.capTubeHasNeckChart ε ∧ 2 * W.radius < L := by
     rw [← hST]
-    -- The gradient bound is supplied inline here as well: `hwin` fixes the
-    -- expected scalar-bound shape, so the `change` below only aligns
-    -- `S.scalar` with `metricScalarAt` once and no separate local
-    -- ascription for this bound is needed.
     obtain ⟨W, hW⟩ := hwin Q T hT0 (hTθ.trans hθΘ) S hS3
       (fun τ hτ i hi v => (hclose τ hτ).1 i hi v) z (by rw [hzx]; linarith only [hxD, hΛL]) C2
       (le_max_left _ _) (by
@@ -208,4 +197,4 @@ theorem exists_capWindowPoint_spatialCanonicalWitness (P₀ : OrientedThreeStage
 
 end RetainedCoreHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

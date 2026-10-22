@@ -1,17 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRowsHeadV2bOBD
 
-/-!
-# Consumers of the boundary zero rows and of the BD2 head on v2b (lane O-BD2b)
-
-Lane O-BD1 (by O-BD2b, suffix `_OBD`), group G3 consumer.
-
-* `BoundaryActualZeroDomains_BIFc.exists_zeroDomains_union_OBD`: the pieces of the boundary zero
-  rows cover exactly the union of the actual zero domains (the zero half of `M₁ = W \ int(Z ∪ C)`,
-  the `regionM1` input of the landing), and every face is a regular zero level of the row's ratio;
-* `BoundaryGaf02ChainE.boundary_graphPresentation_of_actual_decomposition74b_OBD`: the BD2 head
-  composed with BCF04 (frozen G8's conclusion on tori with the packet's labels).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -19,10 +7,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Analysis DifferentialGeometry.Topology GC.GraphManifold
-  GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -48,8 +36,6 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
     θ W g δn n B oM} {Φ : BoundaryInteriorSlots_BIF S} {D : BoundaryAugmentedData S Φ}
   {Kj : ℕ} {Ξ Sg eg c cw : Fin 3 → ℝ} {bcut bder κ : ℝ}
 
-/-- **Consumer of the boundary zero rows**: the pieces cover exactly the union of the actual zero
-domains, and each actual zero face is the regular zero level of the corresponding ratio. -/
 theorem BoundaryActualZeroDomains_BIFc.exists_zeroDomains_union_OBD
     {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ} {Bs : BoundaryGaf02BasesV2 C}
     (Z : BoundaryActualZeroDomains_BIFc C Bs)
@@ -75,8 +61,6 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
   {DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
 
-/-- **Consumer of the BD2 head** (BCF04): frozen G8's conclusion (certificate with the rim-product
-clause) on tori whose ranges are the packet's cusp components. -/
 theorem BoundaryGaf02ChainE.boundary_graphPresentation_of_actual_decomposition74b_OBD
     (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
     (dec : BoundaryActualDecompositionV2b C.toChain)

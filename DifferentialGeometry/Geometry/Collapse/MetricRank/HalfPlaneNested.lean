@@ -1,30 +1,13 @@
 import DifferentialGeometry.Geometry.Collapse.MetricRank.ProductIsometries
 import DifferentialGeometry.Geometry.Collapse.MetricRank.HalfPlaneObstruction
 
-/-!
-# The nested product isometry for the thin half plane (S-X144c, group G11)
-
-The closed upper half plane `H = {v ∈ ℝ² | 0 ≤ v 1}` (the boundary line is `{v 1 = 0}`, the
-coordinate `v 0` runs along it and `v 1` is the distance to it) splits isometrically as
-`H ≅ ℝ¹ ×₂ [0, ∞)`, `v ↦ (!₂[v 0], v 1)`. A product `H ×₂ Z` is therefore the
-nested product `ℝ¹ ×₂ ([0, ∞) ×₂ Z)`, and a base point `(a, z)` is moved to `(0, ((a 1), z))` by
-the translation `−a 0` of the first factor:
-
-* `halfPlaneSplitIso_SMR` : `H ≃ᵢ ℝ¹ ×₂ [0, ∞)` (`v ↦ (!₂[v 0], ⟨v 1, _⟩)`);
-* `halfPlaneNestedIso_SMR a` : `H ×₂ Z ≃ᵢ ℝ¹ ×₂ ([0, ∞) ×₂ Z)`, the composite of
-  `prodCongrLeft_SMR halfPlaneSplitIso_SMR`, `prodAssocIso_SMR` and the translation of the first
-  factor by `−!₂[a 0]`;
-* `halfPlaneNestedIso_apply_base_SMR` : it sends `(a, z)` to `(0, ((a 1), z))`.
--/
-
 set_option autoImplicit false
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 local notation "HP" => {v : EuclideanSpace ℝ (Fin 2) // 0 ≤ v 1}
 local notation "HR" => {t : ℝ // 0 ≤ t}
 
-/-- The closed upper half plane is isometric to `ℝ¹ ×₂ [0, ∞)`. -/
 noncomputable def halfPlaneSplitIso_SMR : HP ≃ᵢ WithLp 2 (EuclideanSpace ℝ (Fin 1) × HR) where
   toFun v := WithLp.toLp 2 ((!₂[v.1 0] : EuclideanSpace ℝ (Fin 1)), (⟨v.1 1, v.2⟩ : HR))
   invFun w := ⟨!₂[w.fst 0, w.snd.1], by simpa using w.snd.2⟩
@@ -54,8 +37,6 @@ noncomputable def halfPlaneSplitIso_SMR : HP ≃ᵢ WithLp 2 (EuclideanSpace ℝ
     rw [h, h1, h2, hd, hv]
     simp only [Real.dist_eq, sq_abs, PiLp.sub_apply]
 
-/-- The nested isometry `H ×₂ Z ≃ᵢ ℝ¹ ×₂ ([0, ∞) ×₂ Z)`, translating the first factor by
-`−!₂[a 0]` so that the base point `(a, z)` is sent to `(0, (a 1, z))`. -/
 noncomputable def halfPlaneNestedIso_SMR {Z : Type*} [MetricSpace Z] (a : HP) :
     WithLp 2 (HP × Z) ≃ᵢ WithLp 2 (EuclideanSpace ℝ (Fin 1) × WithLp 2 (HR × Z)) :=
   ((prodCongrLeft_SMR (Z := Z) halfPlaneSplitIso_SMR).trans prodAssocIso_SMR).trans
@@ -68,4 +49,4 @@ theorem halfPlaneNestedIso_apply_base_SMR {Z : Type*} [MetricSpace Z] (a : HP) (
     WithLp.toLp 2 ((⟨a.1 1, a.2⟩ : HR), z)) = _
   rw [sub_self]
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

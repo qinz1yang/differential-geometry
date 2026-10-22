@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Uniform.Curvature.JetDifference
-
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Connection.SecondDerivative
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Pointwise
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.SecondBianchi
@@ -10,7 +9,6 @@ open DifferentialGeometry.SmoothRiemannianMetric
 set_option autoImplicit false
 
 noncomputable section
-
 
 open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff BigOperators
@@ -27,7 +25,6 @@ open DifferentialGeometry.Geometry.Curvature
    smoothExtensionTangent_eq vec5)
 
 namespace DifferentialGeometry
-namespace PDE
 namespace RicciFlow
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -37,7 +34,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
 omit [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 theorem curvJet1_eval (g : SmoothRiemannianMetric I M) (x : M)
@@ -46,7 +42,6 @@ theorem curvJet1_eval (g : SmoothRiemannianMetric I M) (x : M)
         (vec5 (I := I) D X Y Z W) =
       g.inner x W (nablaRiemannOp (I := I) g x D X Y Z) :=
   nablaRm04_apply (I := I) (M := M) g x D X Y Z W
-
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 theorem curvJet1_normSq_le_of_op
@@ -116,7 +111,6 @@ theorem curvJet1_normSq_le_of_op
     _ = Real.sqrt ((Module.finrank ℝ E : ℝ) ^ 5) * K := by
         rw [Real.sqrt_mul (by positivity), Real.sqrt_sq hK]
 
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [SigmaCompactSpace M] in
 theorem covDerivConnectionDifference_congr
     (g₂ g₁ : SmoothRiemannianMetric I M)
@@ -162,7 +156,6 @@ theorem covDerivConnectionDifference_congr
     by_contra hne
     exact (ne_of_gt (g₁.pos x (a - b) hne)) hzero
   exact sub_eq_zero.mp hsub
-
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [SigmaCompactSpace M] in
 theorem covDerivConnectionDifference_eq_ext
@@ -212,7 +205,6 @@ noncomputable def curvCovDerivOpAtOf
       (fun p : M => X p) (fun p : M => Y p)
       (fun p : M => (covD (fun q : M => Z q) p) (D p)) x
 
-
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 theorem curvCovDerivOpAtOf_self
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
@@ -240,7 +232,6 @@ noncomputable def covDerivPal (gB g₀ : SmoothRiemannianMetric I M)
       (fun p : M => Z p) x -
     palSec (I := I) gB g₀ (fun p : M => X p) (fun p : M => Y p)
       (fun p : M => ((LeviCivita (I := I) gB) (fun q : M => Z q) p) (D p)) x
-
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 theorem curvCovDerivOf_sub_base (gB g₀ : SmoothRiemannianMetric I M)
@@ -280,5 +271,4 @@ theorem curvCovDerivOf_sub_base (gB g₀ : SmoothRiemannianMetric I M)
   abel
 
 end RicciFlow
-end PDE
 end DifferentialGeometry

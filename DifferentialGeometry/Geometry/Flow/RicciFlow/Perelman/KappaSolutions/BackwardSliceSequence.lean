@@ -5,7 +5,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle
 open DifferentialGeometry.Geometry.Curvature
@@ -42,17 +42,14 @@ abbrev backwardSliceSequence (tau : ℕ → ℝ) (htau : ∀ i, 0 < tau i) (q : 
     basepoint := q i
     metric := scaleMetric (tau i)⁻¹ (inv_pos.mpr (htau i)) (F.S.base.metric (-tau i)) }
 
-
 theorem backwardSliceSequence_metric
     (tau : ℕ → ℝ) (htau : ∀ i, 0 < tau i) (q : ℕ → F.M) (i : ℕ) :
     ((backwardSliceSequence F tau htau q).obj i).metric =
       scaleMetric (tau i)⁻¹ (inv_pos.mpr (htau i)) (F.S.base.metric (-tau i)) := rfl
 
-
 theorem backwardSliceSequence_basepoint
     (tau : ℕ → ℝ) (htau : ∀ i, 0 < tau i) (q : ℕ → F.M) (i : ℕ) :
     (backwardSliceSequence F tau htau q).basepoint i = q i := rfl
-
 
 theorem backwardSliceSequence_edist
     (tau : ℕ → ℝ) (htau : ∀ i, 0 < tau i) (q : ℕ → F.M)
@@ -65,7 +62,6 @@ theorem backwardSliceSequence_edist
     (scaleMetric (tau i)⁻¹ (inv_pos.mpr (htau i)) (F.S.base.metric (-tau i))) x y = _
   rw [edistOf_scale, Real.sqrt_inv, ENNReal.ofReal_inv_of_pos (Real.sqrt_pos.mpr (htau i))]
 
-
 theorem backwardSliceSequence_dist
     (tau : ℕ → ℝ) (htau : ∀ i, 0 < tau i) (q : ℕ → F.M)
     (i : ℕ) (x y : F.M) :
@@ -75,7 +71,6 @@ theorem backwardSliceSequence_dist
         (riemannianEDistOf (I := I) (F.S.base.metric (-tau i)) x y).toReal := by
   rw [backwardSliceSequence_edist, ENNReal.toReal_mul, ENNReal.toReal_inv,
     ENNReal.toReal_ofReal (Real.sqrt_nonneg (tau i))]
-
 
 theorem backwardSliceSequence_scalar
     (tau : ℕ → ℝ) (htau : ∀ i, 0 < tau i) (q : ℕ → F.M) (i : ℕ) (x : F.M) :
@@ -94,7 +89,6 @@ theorem backwardSliceSequence_scalar
     tau i * metricScalarAt (I := I) (F.S.base.metric (-tau i)) x
   simpa only [inv_inv] using h
 
-
 theorem backwardSliceSequence_complete {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)
     (tau : ℕ → ℝ) (htau : ∀ i, 0 < tau i) (q : ℕ → F.M) :
     SeqMetricComplete (I := I) (backwardSliceSequence F tau htau q) := by
@@ -109,12 +103,10 @@ theorem backwardSliceSequence_complete {kappa : ℝ} (hF : IsAncientKappaSolutio
     hslice.of_lower (inv_pos.mpr (htau i)) (fun _ _ => le_rfl)
   exact hscaled.complete
 
-
 theorem backwardSliceSequence_connected {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)
     (tau : ℕ → ℝ) (htau : ∀ i, 0 < tau i) (q : ℕ → F.M) (i : ℕ) :
     @ConnectedSpace ((backwardSliceSequence F tau htau q).obj i).M
       ((backwardSliceSequence F tau htau q).obj i).topology := hF.connected
-
 
 theorem backwardSliceSequence_subseq
     (tau : ℕ → ℝ) (htau : ∀ i, 0 < tau i) (q : ℕ → F.M) (phi : ℕ → ℕ) :
@@ -130,6 +122,6 @@ theorem backwardSliceSequence_basepoint_map
     (Phi : PointedRiemannianConvergenceMaps (I := I) (backwardSliceSequence F tau htau q) L phi)
     (k : ℕ) : Phi.map k L.basepoint = q (phi k) := Phi.basepoint_map k
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

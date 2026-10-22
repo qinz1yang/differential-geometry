@@ -6,7 +6,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle
 open DifferentialGeometry.Geometry.Curvature
@@ -278,4 +278,4 @@ theorem multilinear_pullback_hamiltonP_divergence_eq_laplacian
     ← hH] at hcore
   exact hcore
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

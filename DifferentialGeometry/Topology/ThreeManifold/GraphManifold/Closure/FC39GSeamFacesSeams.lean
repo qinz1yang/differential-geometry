@@ -2,45 +2,21 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GSe
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySeamCollar
 import DifferentialGeometry.Topology.Manifold.HalfSpaceCenteredChart
 
-/-!
-# FC39 GROUP G, target `stub_exists_seams_faces` (lane FC39-G-SF): the seams of the shared faces
-
-Steps G2–G6 of the lane sheet (`build-logs/resume/sheet-FC39-G-SF.md`). For a shared face `σ` and
-the GIVEN safe neighbourhoods `N` (`SharedSafe Rw N`, chosen first, D58-6):
-
-* G2 `exists_sharedParam_sphere_GSF` / `_torus_GSF` — the ambient parametrization of `σ` from the
-  slim model: `z ↦ (slim j).map (e (z, iccEnd b))`, a smooth embedding into `W` (injective
-  differential by the chain rule, values in `W.interior`; `isSmoothEmbedding_of_interior_GSF`);
-* G3 `exists_neighbourFn_GSF` — the defining function of the neighbour face on its `near` set: the
-  zero `ratio i` (`range_eq`: the zero row is `{ratio ≤ 0}`), or the cusp function (`near_eq`);
-* G4 `exists_safeOpen_GSF` — an open `V ⊇ σ` with `closure V ⊆ N σ` meeting no row set other than
-  the slim owner and the neighbour (the other rows are compact and miss `σ`:
-  `sharedSet_disjoint_rowSet_GSF`);
-* G5–G6 `exists_sphereSeam_GSF` / `exists_torusSeam_GSF` — the seam of
-  `exists_sphereSeam_of_regular_level` / `exists_torusSeam_of_regular_level` inside `V ∩ near`; its
-  negative side lies in the neighbour row (`f ≤ 0`), its positive side in the slim row (`cover`:
-  the edge piece and the circle region miss `closure (N σ)`, the other rows miss `V`, and `f > 0`
-  excludes the neighbour), and its closed collar lies in `N σ`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
 
-/-! ## G2: the ambient parametrization of a shared face -/
-
-/-- The end point `iccEnd b` of `[0, 1]` is a model boundary point. -/
 theorem isBoundaryPoint_iccEnd_GSF (b : Bool) :
     (𝓡∂ 1).IsBoundaryPoint (iccEnd b : Icc (0 : ℝ) 1) := by
   have : Fact ((0 : ℝ) < 1) := ⟨one_pos⟩
@@ -52,8 +28,6 @@ theorem isBoundaryPoint_iccEnd_GSF (b : Bool) :
   · right
     exact Subtype.ext (by simp [iccEnd])
 
-/-- **G2 kernel.** The end slice of a product piece `S × [0, 1]`, inside `W.interior`, is a smooth
-embedding of `S` into `W`. -/
 theorem isSmoothEmbedding_endSlice_GSF (P : PieceEmbedding W) {ES HS : Type*}
     [NormedAddCommGroup ES] [NormedSpace ℝ ES] [FiniteDimensional ℝ ES] [Nontrivial ES]
     [TopologicalSpace HS] {IS : ModelWithCorners ℝ ES HS} [IS.Boundaryless] {S : Type*}
@@ -91,8 +65,6 @@ theorem isSmoothEmbedding_endSlice_GSF (P : PieceEmbedding W) {ES HS : Type*}
     ((e.mfderivToContinuousLinearEquiv (by simp) (z, iccEnd b)).injective.comp ?_)
   exact hincl.isImmersion.mfderiv_injective (by simp) z
 
-/-- **G2, sphere slice.** The end slice of an interval slim model of sphere shape is the image of
-a smooth embedding of the two-sphere into `W` when it lies in `W.interior`. -/
 theorem exists_endSliceParam_sphere_GSF (P : PieceEmbedding W) (m : SlimModel P) (b : Bool)
     (hm : slimModelIsInterval m) (hshape : slimModelEndShape m = .sphere)
     (hsub : P.map '' slimModelEnd m b ⊆ W.interior) :
@@ -111,7 +83,6 @@ theorem exists_endSliceParam_sphere_GSF (P : PieceEmbedding W) (m : SlimModel P)
   | torusInterval e => cases hshape
   | overCircle p hp hsub' fib hcl => exact hm.elim
 
-/-- **G2, torus slice.** -/
 theorem exists_endSliceParam_torus_GSF (P : PieceEmbedding W) (m : SlimModel P) (b : Bool)
     (hm : slimModelIsInterval m) (hshape : slimModelEndShape m = .torus)
     (hsub : P.map '' slimModelEnd m b ⊆ W.interior) :
@@ -134,26 +105,18 @@ namespace FC39RowsV2
 
 variable (Rw : FC39RowsV2 W E)
 
-/-- **G2, sphere.** A sphere-shaped shared face is the image of a smooth embedding of the
-two-sphere into `W`. -/
 theorem exists_sharedParam_sphere_GSF (σ : Rw.SharedFace) (hσ : Rw.sharedShape σ = .sphere) :
     ∃ g : ClosureSphere.{u} → W.Carrier, IsSmoothEmbedding (𝓡 2) W.model ∞ g ∧
       range g = Rw.sharedSet σ :=
   exists_endSliceParam_sphere_GSF (Rw.slim.piece σ.1.1.1) (Rw.slim.model σ.1.1.1) σ.1.1.2 σ.1.2
     hσ (Rw.sharedSet_subset_interior_GSF σ)
 
-/-- **G2, torus.** A torus-shaped shared face is the image of a smooth embedding of the torus
-into `W`. -/
 theorem exists_sharedParam_torus_GSF (σ : Rw.SharedFace) (hσ : Rw.sharedShape σ = .torus) :
     ∃ g : Torus → W.Carrier, IsSmoothEmbedding torusModel W.model ∞ g ∧
       range g = Rw.sharedSet σ :=
   exists_endSliceParam_torus_GSF (Rw.slim.piece σ.1.1.1) (Rw.slim.model σ.1.1.1) σ.1.1.2 σ.1.2
     hσ (Rw.sharedSet_subset_interior_GSF σ)
 
-/-! ## G3: the defining function of the neighbour face -/
-
-/-- **G3.** The neighbour face of a shared face is a regular zero level of a smooth function on an
-open set of `W.interior`, whose sublevel there is the neighbour row. -/
 theorem exists_neighbourFn_GSF (σ : Rw.SharedFace) :
     ∃ (U : TopologicalSpace.Opens W.Carrier) (f : W.Carrier → ℝ),
       (U : Set W.Carrier) ⊆ W.interior ∧ ContMDiffOn W.model 𝓘(ℝ, ℝ) ∞ f U ∧
@@ -192,9 +155,6 @@ theorem exists_neighbourFn_GSF (σ : Rw.SharedFace) :
     · intro hx'
       exact (h.mpr ⟨hx, hx'⟩).1
 
-/-! ## G4: the safe open set -/
-
-/-- A shared face misses every row set other than its slim owner and its neighbour. -/
 theorem sharedSet_disjoint_rowSet_GSF (σ : Rw.SharedFace) (a : Rw.slim.RowIndex)
     (h1 : a ≠ Rw.slimIndex σ) (h2 : a ≠ Rw.neighbourIndex (Rw.sharedNeighbour σ)) :
     Disjoint (Rw.sharedSet σ) (Rw.slim.rowSet a) := by
@@ -217,8 +177,6 @@ theorem sharedSet_disjoint_rowSet_GSF (σ : Rw.SharedFace) (a : Rw.slim.RowIndex
   · have hjj : σ.1.1.1 ≠ j' := fun h => h1 (by rw [← h]; rfl)
     exact (Rw.slim.disjoint hjj).mono_left hslim
 
-/-- **G4.** An open neighbourhood `V` of a shared face with closure in `N σ` that meets no row set
-other than the slim owner and the neighbour. -/
 theorem exists_safeOpen_GSF (σ : Rw.SharedFace) (Nσ : TopologicalSpace.Opens W.Carrier)
     (hσN : Rw.sharedSet σ ⊆ Nσ) :
     ∃ V : Set W.Carrier, IsOpen V ∧ Rw.sharedSet σ ⊆ V ∧ closure V ⊆ Nσ ∧
@@ -245,10 +203,6 @@ theorem exists_safeOpen_GSF (σ : Rw.SharedFace) (Nσ : TopologicalSpace.Opens W
   intro x hxV hxa
   exact (hcl (subset_closure hxV)).2 (mem_iUnion₂.2 ⟨a, ⟨h1, h2⟩, hxa⟩)
 
-/-! ## G5–G6: the seams -/
-
-/-- **G6 sides.** On the safe open set, a point of the neighbour's defining open set with positive
-defining function lies in the slim owner's row. -/
 theorem mem_slimRow_of_pos_GSF (σ : Rw.SharedFace) {N : Rw.SharedFace → TopologicalSpace.Opens W.Carrier}
     (hN : SharedSafe Rw N) {V : Set W.Carrier} (hVN : closure V ⊆ N σ)
     (hVrow : ∀ a, a ≠ Rw.slimIndex σ → a ≠ Rw.neighbourIndex (Rw.sharedNeighbour σ) →
@@ -272,7 +226,6 @@ theorem mem_slimRow_of_pos_GSF (σ : Rw.SharedFace) {N : Rw.SharedFace → Topol
   · exact (Set.disjoint_left.1 (hN.off_region σ) hxN ha).elim
   · exact (Set.disjoint_left.1 (hN.off_edge σ) hxN ha).elim
 
-/-- **G5–G6, sphere.** The seam of a sphere-shaped shared face. -/
 theorem exists_sphereSeam_GSF (N : Rw.SharedFace → TopologicalSpace.Opens W.Carrier)
     (hN : SharedSafe Rw N) (σ : Rw.SharedFace) (hσ : Rw.sharedShape σ = .sphere) :
     ∃ (Sm : SphereSeam W) (g : ClosureSphere.{u} → W.Carrier),
@@ -308,7 +261,6 @@ theorem exists_sphereSeam_GSF (N : Rw.SharedFace → TopologicalSpace.Opens W.Ca
       nlinarith
   · exact (closure_mono fun y hy => (htgt hy).1).trans hVN
 
-/-- **G5–G6, torus.** The seam of a torus-shaped shared face. -/
 theorem exists_torusSeam_GSF (N : Rw.SharedFace → TopologicalSpace.Opens W.Carrier)
     (hN : SharedSafe Rw N) (σ : Rw.SharedFace) (hσ : Rw.sharedShape σ = .torus) :
     ∃ (Sm : TorusSeam W) (g : Torus → W.Carrier),
@@ -351,4 +303,4 @@ theorem exists_torusSeam_GSF (N : Rw.SharedFace → TopologicalSpace.Opens W.Car
 
 end FC39RowsV2
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

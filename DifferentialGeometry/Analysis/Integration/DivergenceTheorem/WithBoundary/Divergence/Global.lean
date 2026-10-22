@@ -3,7 +3,6 @@ import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.
 import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Local.Formula
 import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
 
-
 noncomputable section
 
 open Bundle Manifold Set
@@ -63,14 +62,12 @@ theorem divergence_g_with_boundary_contMDiff [T2Space M]
   filter_upwards [hx] with y hy
   exact voss_weyl_divergence_with_boundary_formula g x X hy
 
-
 theorem divergence_g_with_boundary_contMDiffOn_interior [T2Space M]
     (g : SmoothRiemannianMetric I M)
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) :
     ContMDiffOn I 𝓘(ℝ) ∞ (divergenceGWithBoundary (I := I) g X)
       (I.interior M) :=
   (divergence_g_with_boundary_contMDiff g X).contMDiffOn
-
 
 theorem divergence_g_with_boundary_continuousOn_interior [T2Space M]
     (g : SmoothRiemannianMetric I M)

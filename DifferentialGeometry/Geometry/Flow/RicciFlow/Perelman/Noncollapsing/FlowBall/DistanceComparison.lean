@@ -5,7 +5,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Curva
 
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.FlowMetricBall
+namespace DifferentialGeometry.RicciFlow.Perelman.FlowMetricBall
 
 noncomputable section
 
@@ -868,4 +868,4 @@ theorem riemannianEDistOf_exp_bounds
 
 end
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.FlowMetricBall
+end DifferentialGeometry.RicciFlow.Perelman.FlowMetricBall

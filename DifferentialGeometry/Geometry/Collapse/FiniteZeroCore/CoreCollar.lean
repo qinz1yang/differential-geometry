@@ -1,21 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.CoreBoundary
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenDiskBundle
 
-/-!
-# The radial collar of a closed core (item (5) of review 43's checklist)
-
-A closed source core `A` that an ambient partial diffeomorphism `Ψ` carries onto a disc core
-`D_T = {‖(D⁻¹ x).2‖ ≤ T}` of a carrier `D : TotalSpace F V ≃ N` has the radial collar
-`κ (t, z) = Ψ⁻¹ (D ⟨z.proj, t z.2⟩)`:
-
-* `κ` is smooth on the open set where it is defined (`contMDiff_totalSpace_smul`);
-* on `(0, T] × S(V)` (`S(V)` the unit sphere bundle) it is injective, lands in `A`, and it reaches
-  every point of `A` off the soul `Ψ⁻¹ D(0-section)`;
-* `κ (t, z)` lies on the boundary `frontier A` exactly when `t = T`.
-
-`(T/2, T] × S(V)` is therefore a collar of `∂A` in `A` (`core_radial_collar`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -37,10 +22,6 @@ variable {EB F : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   {N : Type*} [TopologicalSpace N] [ChartedSpace H N]
 
-/-- **The radial collar of a closed core.** If `Ψ : M ⇀ N` carries `A ⊆ dom Ψ` onto the disc core
-`D_T` of `D : TotalSpace F V ≃ N` (with its frontier the top level), then `κ (t, z) = Ψ⁻¹ (D ⟨z.proj, t z.2⟩)` is smooth where
-defined, maps `(0, T] × S(V)` injectively into `A` and onto `A` minus the soul, and `κ (t, z) ∈ ∂A`
-iff `t = T`. -/
 theorem core_radial_collar (D : Diffeomorph (IB.prod 𝓘(ℝ, F)) I (TotalSpace F V) N ∞)
     (Ψ : PartialDiffeomorph I I M N ∞) {A : Set M} {T : ℝ} (hAs : A ⊆ Ψ.source)
     (hΨA : Ψ '' A = {x | ‖(D.symm x).2‖ ≤ T}) (hAc : IsClosed A)
@@ -56,7 +37,6 @@ theorem core_radial_collar (D : Diffeomorph (IB.prod 𝓘(ℝ, F)) I (TotalSpace
         ‖z.2‖ = 1 ∧ κ (t, z) = x) ∧
       (∀ t ∈ Ioc (0 : ℝ) T, ∀ z : TotalSpace F V, ‖z.2‖ = 1 → (κ (t, z) ∈ frontier A ↔ t = T)) := by
   intro κ
-  -- the radial value of `κ`
   have hrad : ∀ (t : ℝ) (z : TotalSpace F V), 0 ≤ t → ‖z.2‖ = 1 →
       ‖(D.symm (D ⟨z.proj, t • z.2⟩)).2‖ = t := by
     intro t z ht hz
@@ -84,7 +64,7 @@ theorem core_radial_collar (D : Diffeomorph (IB.prod 𝓘(ℝ, F)) I (TotalSpace
       Ψ (κ (t, z)) = D ⟨z.proj, t • z.2⟩ := fun t ht z hz =>
     Ψ.toPartialEquiv.right_inv (htgt _ (hcore t ht z hz))
   refine ⟨?_, hAimg, ?_, ?_, ?_⟩
-  · -- smoothness
+  ·
     have hs : ContMDiff (𝓘(ℝ, ℝ).prod (IB.prod 𝓘(ℝ, F))) I ∞
         (fun p : ℝ × TotalSpace F V => D ⟨p.2.proj, p.1 • p.2.2⟩) :=
       D.contMDiff.comp contMDiff_totalSpace_smul

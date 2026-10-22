@@ -4,28 +4,6 @@ import DifferentialGeometry.Geometry.Comparison.Toponogov.LowerCurvatureHinge
 import DifferentialGeometry.Geometry.Comparison.Soul.NoncriticalDistance
 import DifferentialGeometry.Geometry.Comparison.SectionalLowerBound
 
-/-!
-# LC27: one outward direction opposes all inward directions
-
-Blueprint 207A, LC27 (`thm:collapse-annular-directions`, A:21066–21137). On a complete Riemannian
-manifold with `sec ≥ -κ²` on `B(p, 20 b)`, `κ b ≤ 1/3`, an actual pointed Kleiner–Lott `δ`-map
-from `(M, p)` to an AC82 cone with
-`δ < min {a/30, 1/(4b+20), a(1 - cos τ)/90}` gives, at every `q` with `a ≤ d(p,q) ≤ b`, a unit
-vector `w_q` making angle greater than `π - τ` with every initial unit velocity of a minimizing
-segment from `q` to `p`; these velocities have pairwise distance `< 4 sin(τ/2) < 2τ`, and `q`
-is noncritical for `d_p`.
-
-The set of initial unit velocities is the soul toolkit's `minimizingDirectionsTo g hEnorm {p} q`
-(unit `v` whose geodesic reaches `p` at time `d(q,p)`); by
-`exists_intrinsicGeodesic_eq_metric_segment` every minimizing segment is such a geodesic. The
-local comparison input of the blueprint (AC02) is the proved Riemannian hinge theorem
-`hyperbolicComparisonAngle_le_arccos_inner_of_sectional_lower_bound_on_minimizing_lenses`,
-applied with the curvature parameter `k = 1/(3b) ≥ κ` (so `κ = 0` needs no limit); its lens
-hypothesis is verified inside `B(p, 5b)`. The outward point is LC25
-(`exists_riemannian_metric_segment` + `exists_outward_point_on_annulus`), the model estimate is
-LC26.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -35,7 +13,7 @@ open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 open DifferentialGeometry.Geometry.Topology
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -54,7 +32,6 @@ variable [RiemannianBundle (fun x : M => TangentSpace I x)]
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [MetricSpace M]
   [SigmaCompactSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)] in
-/-- The tangent norm of the Riemannian bundle is the `g`-norm. -/
 theorem norm_tangent_eq_sqrt_gInner {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
     [IsManifold I ∞ M] [RiemannianBundle (fun x : M => TangentSpace I x)]
     {g : SmoothRiemannianMetric I M} (hEnorm : IsMetricNorm g) {q : M} (z : TangentSpace I q) :
@@ -64,8 +41,6 @@ theorem norm_tangent_eq_sqrt_gInner {M : Type*} [TopologicalSpace M] [ChartedSpa
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [MetricSpace M]
   [SigmaCompactSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)] in
-/-- Tangent algebra of LC27: two unit vectors that each make angle greater than `π - τ` with a
-common unit vector `w` are at `g`-distance less than `4 sin (τ/2)`. -/
 theorem sqrt_gInner_sub_lt_of_angle_gt {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
     [IsManifold I ∞ M] [RiemannianBundle (fun x : M => TangentSpace I x)]
     {g : SmoothRiemannianMetric I M} (hEnorm : IsMetricNorm g) {q : M}
@@ -101,7 +76,6 @@ theorem sqrt_gInner_sub_lt_of_angle_gt {M : Type*} [TopologicalSpace M] [Charted
     norm_tangent_eq_sqrt_gInner hEnorm] at htri
   linarith [hlt v hv h, hlt v' hv' h']
 
-/-- LC27: one outward direction opposes all inward directions. -/
 theorem exists_outward_unit_direction_of_kleinerLottApprox (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm g) {p : M} {C : Type*} [MetricSpace C] {o : C} {δ a b κ τ : ℝ}
     (φ : KleinerLottApprox p o δ) (H : RadialConeData o) (ha : 0 < a) (hab : a ≤ b)

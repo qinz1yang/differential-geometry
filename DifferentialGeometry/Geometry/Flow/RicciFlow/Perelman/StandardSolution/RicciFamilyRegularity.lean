@@ -10,7 +10,7 @@ noncomputable section
 open Set Manifold DifferentialGeometry DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology ENNReal
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
 def cartesianTimeDerivative (g : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) E)
@@ -135,4 +135,4 @@ theorem PartialStandardSolution.ricciFamilyContinuous (S : PartialStandardSoluti
     tensor0SFamilyContinuousOnSet (I := 𝓡 3) (M := EuclideanSpace ℝ (Fin 3)) 2 S.domain
       (fun t x => metricRicci (S.metric t) x) :=
   ricciFamilyContinuous_of_cartesian S.metric S.domain S.ricci_contDiffOn.continuousOn
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

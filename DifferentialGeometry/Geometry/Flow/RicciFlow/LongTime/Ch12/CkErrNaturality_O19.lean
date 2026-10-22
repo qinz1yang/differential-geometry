@@ -1,15 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.CkErrDef_O19
 import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.FiniteJetCongruence
 
-/-!
-# CH12-O19 G1: isometry naturality of `ckErr_O19` (target side)
-
-* `iteratedMetricCovariantDerivative_congr_open_O19`: germ locality of `∇^k` on an open set.
-* `inner_mfderiv_symm_O19`: the inverse of a smooth isometric equivalence is isometric.
-* `ckErr_comp_isometry_target_O19` (N1): composing the map with the inverse of an isometry
-  `e : H ≃ H'` does not change the `C^k` pullback error.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -20,12 +11,10 @@ open DifferentialGeometry.Tensor.RSTensor DifferentialGeometry.TensorLieDeriv Bu
 open Set Filter
 open scoped Manifold ContDiff Topology
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- **Locality of `∇^k`.**  Two raw tensor fields agreeing on an open set have the same iterated
-metric covariant derivatives there (`𝓡 3`, boundaryless). -/
 theorem iteratedMetricCovariantDerivative_congr_open_O19 {M : Type*} [TopologicalSpace M]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [IsManifold (𝓡 3) ∞ M]
     (g : SmoothRiemannianMetric (𝓡 3) M) {s : ℕ}
@@ -54,7 +43,6 @@ theorem iteratedMetricCovariantDerivative_congr_open_O19 {M : Type*} [Topologica
         rw [ih _ hy]
       exact hev.iteratedFDeriv ℝ j |>.eq_of_nhds
 
-/-- The inverse of a smooth isometric equivalence is isometric. -/
 theorem inner_mfderiv_symm_O19 (H H' : FiniteVolumeHyperbolicModel.{u})
     (e : H.Carrier ≃ H'.Carrier) (he : ContMDiff (𝓡 3) (𝓡 3) ∞ e)
     (he' : ContMDiff (𝓡 3) (𝓡 3) ∞ e.symm)
@@ -80,7 +68,6 @@ theorem inner_mfderiv_symm_O19 (H H' : FiniteVolumeHyperbolicModel.{u})
     rintro z rfl; rfl
   exact hgen _ hy
 
-/-- The pulled-back inner products agree on `U`. -/
 theorem localPullInner_comp_isometry_target_O19 {Hs : FiniteVolumeHyperbolicModel.{u}}
     (H H' : FiniteVolumeHyperbolicModel.{u}) (e : H.Carrier ≃ H'.Carrier)
     (he : ContMDiff (𝓡 3) (𝓡 3) ∞ e) (he' : ContMDiff (𝓡 3) (𝓡 3) ∞ e.symm)
@@ -102,7 +89,6 @@ theorem localPullInner_comp_isometry_target_O19 {Hs : FiniteVolumeHyperbolicMode
   rw [hcomp v, hcomp w]
   exact inner_mfderiv_symm_O19 H H' e he he' hiso (f q) _ _
 
-/-- **N1 (target-side isometry naturality).** -/
 theorem ckErr_comp_isometry_target_O19 (Hs H H' : FiniteVolumeHyperbolicModel.{u})
     (e : H.Carrier ≃ H'.Carrier) (he : ContMDiff (𝓡 3) (𝓡 3) ∞ e)
     (he' : ContMDiff (𝓡 3) (𝓡 3) ∞ e.symm)
@@ -116,4 +102,4 @@ theorem ckErr_comp_isometry_target_O19 (Hs H H' : FiniteVolumeHyperbolicModel.{u
   intro q hq
   rw [localPullInner_comp_isometry_target_O19 H H' e he he' hiso U f hf q hq]
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

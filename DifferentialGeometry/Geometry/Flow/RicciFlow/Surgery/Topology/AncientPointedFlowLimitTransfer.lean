@@ -15,9 +15,9 @@ open Set Filter
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem abs_sub_le_mul_of_abs_deriv_le_of_finite {u : ℝ → ℝ} {L : ℝ} {S : Set ℝ}
     (hS : S.Finite) : ∀ {a b : ℝ}, a ≤ b → (∀ s ∈ Icc a b, DifferentiableAt ℝ u s) →
@@ -1486,6 +1486,6 @@ theorem exists_scalar_bound_of_ancient_pointed_flow_limit_of_approximants :
 
 end PointedBoundedCurvature
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 end

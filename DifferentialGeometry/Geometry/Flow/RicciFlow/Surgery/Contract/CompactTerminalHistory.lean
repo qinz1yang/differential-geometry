@@ -5,10 +5,10 @@ noncomputable section
 
 open Set
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Contract
+open DifferentialGeometry.RicciFlow.Surgery.Contract
 open scoped ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.RetainedCoreHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory
 
 universe u
 
@@ -112,4 +112,4 @@ theorem exists_extension_of_compact_low_components
       exact hmetricSource.trans (heq_of_eq hGmetric)
     · simpa using hdebit'
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.RetainedCoreHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory

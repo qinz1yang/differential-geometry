@@ -8,7 +8,7 @@ open Set Metric Filter
 open scoped Topology
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 universe u v w z
 
@@ -82,4 +82,4 @@ theorem PointedGHConverges.exists_subsequence_with_vanishing_tested_residual
   exact ⟨φ, hφ, eventually_residual_lt_of_coordinate_control
     (fun i => F (φ i)) g f hf (hβ.comp hφ.tendsto_atTop) hε hR hcontrol⟩
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

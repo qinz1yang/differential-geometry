@@ -1,25 +1,18 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveMergeLedgerKept
 
-/-!
-# Native kept ports under selected contraction
-
-The native kept port bijection transports each full half collar through the actual compact
-component diffeomorphism. Retained seam sides and external sides keep their native labels.
--/
-
 set_option autoImplicit false
 
 set_option backward.isDefEq.respectTransparency false
 
 noncomputable section
 
-open Set Function DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
-open GC.Topology (componentCarrier)
+open Set Function DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry.Topology (componentCarrier)
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 private def keptPortsKeptRecastDiffeomorph
     (C : CompactCarrier.{u}) (k : CarrierModel) (h : C.kind = k) :
@@ -241,8 +234,6 @@ private theorem keptPortsAtOwnedSideEquiv_label (j : Fin Sᶜ.card)
   rw [Equiv.symm_apply_apply]
   exact T.keptPortsGeometryPortEquiv_sigma S K hK hext hk hconn j _ _ s
 
-
-
 def contractAlongKeptOwnedSideEquiv {i : Fin T.components.count} (hi : i ∉ S) :
     T.OwnedSide i ≃ (T.contractAlong S K hK hext hk hconn).OwnedSide
       (T.contractAlongKeptIndex S K hK hext hk hconn hi) := by
@@ -362,7 +353,6 @@ theorem contractAlongKeptOwnedSideEquiv_external {i : Fin T.components.count} (h
     (T.restrictAlong_hconn_complement S K hK hext hconn))
   exact Subtype.ext hs
 
-
 def contractAlongKeptTransfer {i : Fin T.components.count} (hi : i ∉ S) :
     PieceTransfer T i (T.contractAlong S K hK hext hk hconn)
       (T.contractAlongKeptIndex S K hK hext hk hconn hi) where
@@ -378,14 +368,12 @@ theorem contractAlongKeptTransfer_oriented {i : Fin T.components.count} (hi : i 
         (T.contractAlongKeptIndex S K hK hext hk hconn hi)).orientation :=
   T.contractAlongKeptDiffeomorph_oriented S K hK hext hk hconn hi
 
-
 theorem contractAlongKeptTransfer_cutMap {i : Fin T.components.count} (hi : i ∉ S)
     (x : (componentCarrier T.cutCarrier T.components i).Carrier) :
     (T.contractAlong S K hK hext hk hconn).cutMap
       ((T.contractAlongKeptTransfer S K hK hext hk hconn hi).map x).val = T.cutMap x.val :=
   T.contractAlongKeptDiffeomorph_cutMap S K hK hext hk hconn hi x
 
-
 end TorusPresentation
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

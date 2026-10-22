@@ -1,23 +1,14 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SeedsKL84SlabBarrier_S74
 
-/-!
-# CH12-S74 G2 (b1'), slab barrier including the initial time
-
-The scalar of an incoming slab flow is right-continuous at the initial time `a`
-(`scalar_curvature_evolution` is a `HasDerivWithinAt` on the carrier `Ico a s`), so the open-slab
-barrier of `incoming_scalar_backward_barrier_S74` extends to `Ico a s`; at `t = a` the value is the
-scalar of the initial metric of the stage (needed to chain across the previous event).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-open Set Filter DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
+open Set Filter DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
   DifferentialGeometry.Geometry.Operator DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff Topology
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -81,4 +72,4 @@ theorem incoming_scalar_backward_barrier_Ico_S74 {P : OrientedThreeStage.{u}} {a
     exact incoming_scalar_backward_barrier_S74 G y hC hP2 hac hβ hβM hσ0 hθ hden hL hLB v hv
   · exact incoming_scalar_backward_barrier_S74 G y hC hP2 hac hβ hβM hσ0 hθ hden hL hLB t ⟨hlt, ht.2⟩
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

@@ -1,37 +1,19 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.CanonicalNbhdP6Seed_S23
 import DifferentialGeometry.Geometry.Curvature.Bounds.SectionalNorm
 
-/-!
-# CH12-O12: traced families (G2d, generic history part)
-
-Notation of [FROZEN] CH12-O9/O12: a traced family `TF(a, X, ρ, τ, K)` is a backward
-trace `X` of `x0` from `activeStage a` to `activeStage top` such that every time-`u` ball
-`B_{g_u}(X(u), ρ)` (`a ≤ u ≤ top`) is a traced region of depth `τ` and bound `K`.
-
-* `sectional_of_traced_O12`: a traced region with bound `K` has `sec ≥ -K` on its ball
-  (read off at the top time of each trace, `|Sec| ≤ |Rm|`).
-* `kl82_inputs_of_traced_family_O12`: restricting a traced family to a later initial
-  time `v` gives exactly the unscathed-family and sectional hypotheses of the frozen
-  KL82.1 statement at radius `r1 ≤ ρ` with `K ≤ r1⁻²`.
-
-Source: Kleiner–Lott, G&T 12 (2008), Lemma 82.1 hypotheses and §86 (the local copy of the
-book is not available on this machine; statements follow the frozen CH12-O6/O9 records).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
+  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
   DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Riemannian
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- A traced region with curvature bound `K` has sectional curvature `≥ -K` on its ball. -/
 theorem sectional_of_traced_O12 {H : ObservedHistory.{u}} {u : Icc (0 : ℝ) H.horizon}
     {p : (H.stageAt u).Carrier} {ρ τ K : ℝ} (h : H.isTracedRegion u p ρ τ K) (hK : 0 ≤ K) :
     ∀ q ∈ riemannianBallOf (H.stageMetric (H.activeStage u) u) p ρ,
@@ -47,9 +29,6 @@ theorem sectional_of_traced_O12 {H : ObservedHistory.{u}} {u : Icc (0 : ℝ) H.h
   calc Real.sqrt _ ≤ Real.sqrt (K ^ 2) := Real.sqrt_le_sqrt h1
     _ = K := Real.sqrt_sq hK
 
-/-- A traced family, restricted to the initial time `v ≥ top - τ`, supplies the
-unscathed-family and sectional hypotheses of the frozen KL82.1 statement at radius
-`r1 ≤ ρ`, provided `K ≤ r1⁻²`. -/
 theorem kl82_inputs_of_traced_family_O12 {H : ObservedHistory.{u}}
     {top a : Icc (0 : ℝ) H.horizon} {hat : a ≤ top} {x0 : (H.stageAt top).Carrier}
     (X : BackwardPointTrace H (H.activeStage a) (H.activeStage top) (H.activeStage_mono hat) x0)
@@ -82,4 +61,4 @@ theorem kl82_inputs_of_traced_family_O12 {H : ObservedHistory.{u}}
   exact ⟨A.restrictFirst (H.activeStage_mono hbv) (H.activeStage_mono hvu),
     BackwardPointTrace.isRmBoundedBy.restrictFirst A hA hbv hvu⟩
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

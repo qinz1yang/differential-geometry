@@ -1,14 +1,13 @@
 import DifferentialGeometry.Analysis.ODE.Gronwall.EnergyIntegral
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.GoodWindows
 
-
 noncomputable section
 
 open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+namespace DifferentialGeometry.RicciFlow.Extinction.Families
 
 open Surgery.Topology Width CurveShortening
 
@@ -85,7 +84,6 @@ theorem rfs_rampProductBounds_of_length_evolution
     henergy.trans (mul_le_mul_of_nonneg_left hlen hexp),
     htot_add⟩
 
-
 omit [SigmaCompactSpace Q] hCompact hConnected hBoundary in
 theorem rfs_goodWindows_energy_of_length_evolution
     (B : RicciBackground (I := I) (M := Q) D a b) (L₀ : ℝ)
@@ -136,4 +134,4 @@ theorem rfs_finite_good_windows_of_length_evolution
   rfs_finite_good_windows_of_energy_bound B L₀ Theta₀ K
     (rfs_goodWindows_energy_of_length_evolution B L₀ hev) hslice
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+end DifferentialGeometry.RicciFlow.Extinction.Families

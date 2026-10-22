@@ -2,10 +2,9 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Ray.Endpo
 import DifferentialGeometry.Analysis.Calculus.Cutoff.Clamp.RadialBump
 import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
 
-
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle Filter Set
 open DifferentialGeometry.Geometry.Curvature
@@ -134,4 +133,4 @@ theorem contDiffAt_lRegularizedAction_lRegularizedCurve_sqrt
     contDiffAt_fst.prodMk ((Real.contDiffAt_sqrt htau.ne').comp (Z, tau) contDiffAt_snd)
   exact hA.comp (Z, tau) hpair
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

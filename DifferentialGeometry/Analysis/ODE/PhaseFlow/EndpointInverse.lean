@@ -5,7 +5,6 @@ import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 
 noncomputable section
 
-
 open Set Metric
 open scoped ContDiff NNReal Topology
 

@@ -6,7 +6,7 @@ noncomputable section
 open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal NNReal InnerProductSpace
 
-namespace DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 open DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
@@ -208,7 +208,6 @@ theorem radialSecondOrderActionBackground_pairing_bound
       simpa only [A, lowCoreActionCoefficientsBackground, S] using hjet)
   exact ⟨hHi.trans_eq (by ring), hLo.trans_eq (by ring), hcompat⟩
 
-
 theorem lowerScaleSecondOrderActionBackground_small
     (hDim : Module.finrank ℝ E = 3)
     (g gB : SmoothRiemannianMetric I M) {ρ₀ δ : ℝ}
@@ -407,7 +406,6 @@ theorem affineSecondOrderActionBackground_extensions_commute
   rw [show J34 (R4 x) = R3 (J34 x) by
       exact DFunLike.congr_fun hrad x]
 
-
 theorem affineSecondOrderActionBackground_measurable_and_bounded
     (g : SmoothRiemannianMetric I M) {ρ δ c : ℝ}
     (hρ : 0 ≤ ρ) (hδ0 : 0 ≤ δ) (hδ_le : δ ≤ 1 / 3)
@@ -507,6 +505,6 @@ theorem affineSecondOrderActionBackground_measurable_and_bounded
       g hρ hδ0 hδ_le hreal u t).trans
         (hsmallLo (incl32 (I := I) (M := M) g (u t)))
 
-end DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 end

@@ -5,35 +5,6 @@ import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingOpenTarget
 import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingFromOpen
 import DifferentialGeometry.Topology.Manifold.OpenSubtype
 
-/-!
-# E0: the whole disk fibre of a compact transverse trace is a smooth disk (FC34 for EDP04)
-
-Package E0 of draft 74 (`wholeDisk_of_compact_transverse_trace74`, disposition D74-11 / D74-17):
-"EDP04's two-strata rank + the whole compact trace + the original disk ⟹ the whole smooth disk".
-Blueprint `master207B.tex`, EDP04 (B:6949–7038: the family (EI) `𝓗_τ = ((1-τ)η_i + τg_i, (1-τ)H₀ +
-τT)` on the original source `Y_i`, `X_a = {a} × (-∞, 4Δ]`; "the ENTIRE time-dependent inverse image
-lies in the interior of the SAME compact `Q_i`", "transversality to BOTH `X_a` and `∂X_a` throughout
-the family"; "Apply FC34 ...  The initial fiber ... is LFR28's closed smooth disk"; "Each WHOLE disk
-fiber is smoothly ambient isotopic inside some `Y_i` to a fiber of the SAME original LFR28 disk
-packet") and FC34 (B:6187–6205). Abstract kernel: no chain object, no family; the row-level binding
-(EDP04 on the actual `Y_i`, `g_i = u_i(E)/R_i`, `T = A/s`, the original LFR28 disk as a smooth
-embedding) is a separate step.
-
-* `exists_compact_faceTrace_rankNeighborhoods_exact_EFC`,
-  `exists_diffeomorph_face_of_compact_trace_EFC`: the tree's FC34 face transport
-  (`exists_diffeomorph_face_of_compact_transport`) with transversality and localization assumed ONLY
-  on the trace (`T ≤ c`) and its face (`T = c`) — the band margin of the original statement is not
-  needed (its proof uses the margins only at the exact level).
-* **`wholeDisk_of_compact_transverse_trace74`** (E0 head): if the time-0 fibre `{h₀ = a, T₀ ≤ c}` is
-  the range of a smooth embedding `φ₀ : ClosedCell 2 → Y` whose boundary circle goes onto the time-0
-  rim `{h₀ = a, T₀ = c}`, then the WHOLE time-1 fibre `{h₁ = a, T₁ ≤ c}` is the range of the smooth
-  embedding `Ψ ∘ φ₀` (boundary circle onto the time-1 rim), for a compactly supported ambient
-  diffeomorphism `Ψ` (the ambient isotopy's time-one map).
-* `wholeDisk_range_of_compact_transverse_trace_EFC`: the same without the boundary clause.
-* `wholeDisk_of_compact_transverse_trace_opens_EFC`: the family on an open source `O ⊆ M` (EDP04's
-  `Y_i`), the disks as smooth embeddings into the ambient `M`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -49,9 +20,6 @@ variable {E F H Y : Type*}
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace Y] [ChartedSpace H Y] [IsManifold I ∞ Y]
 
-/-- **Exact-level form** of `exists_compact_faceTrace_rankNeighborhoods`: the compact face trace has
-compact neighbourhoods inside both spatial rank sets, with transversality and localization assumed
-ONLY on the trace itself (`T ≤ c`, resp. `T = c`), no band margin. -/
 theorem exists_compact_faceTrace_rankNeighborhoods_exact_EFC
     (h : Y × ℝ → F) (T : Y × ℝ → ℝ)
     (hh : ContMDiff (I.prod 𝓘(ℝ)) 𝓘(ℝ, F) ∞ h)
@@ -130,11 +98,6 @@ theorem hasFDerivAt_time_comp_of_total_zero_EFC
   rw [heq] at hc'
   exact hc'
 
-/-- **FC34, face form, exact-level hypotheses** (`exists_diffeomorph_face_of_compact_transport`
-without the band margin): a smooth family `(h_τ, T_τ)`, `τ ∈ [0,1]`, transverse to the level `h = a`
-on the whole trace `{h_τ = a, T_τ ≤ c}` and of rank two on its face `{h_τ = a, T_τ = c}`, with the
-whole trace in one compact set, has a compactly supported ambient diffeomorphism carrying the time-0
-trace and face onto the time-1 trace and face. -/
 theorem exists_diffeomorph_face_of_compact_trace_EFC
     (h : Y × ℝ → F) (T : Y × ℝ → ℝ)
     (hh : ContMDiff (I.prod 𝓘(ℝ)) 𝓘(ℝ, F) ∞ h)
@@ -195,11 +158,8 @@ theorem exists_diffeomorph_face_of_compact_trace_EFC
       refine ⟨Ψ 1 0 z, (hpres 1 h1 z).2 hz 0 h0, ?_⟩
       exact (hcomp 1 0 1 z).trans (hself 1 z)
 
-
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] [IsManifold I ∞ Y] [I.Boundaryless]
   [T2Space Y] [SigmaCompactSpace Y] in
-/-- The derivative of a function smooth at a point of an open subset agrees with the derivative of
-its restriction to that open subset. -/
 theorem mfderiv_restrict_opens_EFC (O : TopologicalSpace.Opens Y) (f : Y → F) (y : O)
     (hf : MDifferentiableAt I 𝓘(ℝ, F) f y) :
     mfderiv I 𝓘(ℝ, F) (fun z : O => f z) y = mfderiv I 𝓘(ℝ, F) f y := by
@@ -211,7 +171,6 @@ theorem mfderiv_restrict_opens_EFC (O : TopologicalSpace.Opens Y) (f : Y → F) 
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] [IsManifold I ∞ Y] [I.Boundaryless]
   [T2Space Y] [SigmaCompactSpace Y] in
-/-- A slice of a family smooth on `O × ℝ` is differentiable at the points of `O`. -/
 theorem mdifferentiableAt_slice_opens_EFC (O : TopologicalSpace.Opens Y) {f : Y × ℝ → F}
     (hf : ContMDiffOn (I.prod 𝓘(ℝ)) 𝓘(ℝ, F) ∞ f ((O : Set Y) ×ˢ univ)) (τ : ℝ) {y : Y}
     (hy : y ∈ O) : MDifferentiableAt I 𝓘(ℝ, F) (fun z => f (z, τ)) y := by
@@ -223,7 +182,6 @@ theorem mdifferentiableAt_slice_opens_EFC (O : TopologicalSpace.Opens Y) {f : Y 
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] [IsManifold I ∞ Y] [I.Boundaryless]
   [T2Space Y] [SigmaCompactSpace Y] in
-/-- A family smooth on `O × ℝ` restricts to a smooth family on the open submanifold `O`. -/
 theorem contMDiff_restrict_opens_family_EFC (O : TopologicalSpace.Opens Y) {f : Y × ℝ → F}
     (hf : ContMDiffOn (I.prod 𝓘(ℝ)) 𝓘(ℝ, F) ∞ f ((O : Set Y) ×ˢ univ)) :
     ContMDiff (I.prod 𝓘(ℝ)) 𝓘(ℝ, F) ∞ (fun x : O × ℝ => f (x.1, x.2)) := by
@@ -234,13 +192,6 @@ theorem contMDiff_restrict_opens_family_EFC (O : TopologicalSpace.Opens Y) {f : 
 open DifferentialGeometry.Topology.Handle in
 attribute [local instance] closedCellChartedSpaceSucc closedCellIsManifold
 
-/-- **E0 (`wholeDisk_of_compact_transverse_trace74`): the whole time-one fibre is a smooth disk.**
-A smooth family `(h_τ, T_τ) : Y → ℝ²` (`τ ∈ [0,1]`) transverse to `{h = a}` on the whole trace
-`{h_τ = a, T_τ ≤ c}` and of rank two on the rim `{h_τ = a, T_τ = c}` (EDP04's two strata), with the
-whole trace in one compact `Q`, and an original smooth disk `φ₀` exactly filling the time-0 fibre
-with its boundary circle onto the time-0 rim: then `Ψ ∘ φ₀` is a smooth embedding exactly filling
-the time-1 fibre, with boundary circle onto the time-1 rim, for a compactly supported
-diffeomorphism `Ψ`. -/
 theorem wholeDisk_of_compact_transverse_trace74
     (h T : Y × ℝ → ℝ) (hh : ContMDiff (I.prod 𝓘(ℝ)) 𝓘(ℝ) ∞ h)
     (hT : ContMDiff (I.prod 𝓘(ℝ)) 𝓘(ℝ) ∞ T) (a c : ℝ)
@@ -263,7 +214,6 @@ theorem wholeDisk_of_compact_transverse_trace74
   · rw [range_comp, hφ₀r, himage]
   · rw [comp_assoc, range_comp, hφ₀b, hface']
 
-/-- **E0 without the boundary clause**: the whole time-one fibre is the range of `Ψ ∘ φ₀`. -/
 theorem wholeDisk_range_of_compact_transverse_trace_EFC
     (h T : Y × ℝ → ℝ) (hh : ContMDiff (I.prod 𝓘(ℝ)) 𝓘(ℝ) ∞ h)
     (hT : ContMDiff (I.prod 𝓘(ℝ)) 𝓘(ℝ) ∞ T) (a c : ℝ)
@@ -283,12 +233,6 @@ theorem wholeDisk_range_of_compact_transverse_trace_EFC
   refine ⟨Ψ, hK, hφ₀.diffeomorph_comp Ψ, ?_⟩
   rw [range_comp, hφ₀r, himage]
 
-/-- **E0 on an open source** (EDP04's `Y_i ⊆ M`): the family `(h, T)` smooth on `O × ℝ`, transverse
-on the whole trace in `O` and of rank two on its rim, with the whole trace in one compact `Q ⊆ O`,
-and an original smooth disk `φ₀ : ClosedCell 2 → M` exactly filling the time-0 fibre in `O`
-(boundary circle onto the time-0 rim). Then a smooth embedding `φ : ClosedCell 2 → M` exactly fills
-the time-1 fibre in `O` (boundary circle onto the time-1 rim), and `φ = Ψ ∘ φ₀` for a compactly
-supported diffeomorphism `Ψ` of `O` (smooth ambient isotopy inside `O`). -/
 theorem wholeDisk_of_compact_transverse_trace_opens_EFC {M : Type*} [TopologicalSpace M]
     [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M] [SecondCountableTopology M]
     (O : TopologicalSpace.Opens M) (h T : M × ℝ → ℝ)

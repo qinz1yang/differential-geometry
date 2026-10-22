@@ -1,25 +1,9 @@
 import DifferentialGeometry.Geometry.Collapse.FixtureC2.SphereLoopFamily
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14ZeroTypes
 
-/-!
-# The closed family `LocalChartPacketsC14Z` on the sphere loop (S-FIXTURE-C2b, F2, G3 file 4)
-
-`loopPacketsC14Z_FXC2 : LocalChartPacketsC14Z (LoopC ℓ) (loopMetric3 ℓ) … oM`: the sphere loop
-`S² × S¹_ℓ` (`ℓ = N Δ R`) at the constant scale `ρ ≡ R` with
-
-* the NON-EMPTY slim family (`loopSlim_FXC2`: `N` actual centres `π_0 (z₀, k Δ R)`, an LC87
-  `SlimCentre` at every centre with the formula cutoff and the value tolerance `vs`);
-* the circle, edge and zero families EMPTY (rank exactly one everywhere, no strong edge point,
-  no zero stratum), `sec ≥ 0`;
-* `oM` a PARAMETER (the zero family is empty, so `zero_sublevel_types` holds for every `oM`).
-
-`weak_edge_density` is vacuous because EVERY one-stratum point is slim (the antecedent is refuted
-by `loopSlimFactor_FXC2`). Projections `loopPacketsC14_FXC2`, `loopPacketsC14D_FXC2`.
--/
-
 set_option autoImplicit false
 noncomputable section
-open Set Function Metric Bundle GC.MetricGeometry
+open Set Function Metric Bundle DifferentialGeometry.MetricGeometry
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold ContDiff Topology ENNReal
@@ -49,8 +33,6 @@ variable (ℓ : LoopLen_FXC2) {R : ℝ} (hR : 0 < R) {β : ℕ → ℝ} {D0 : �
   {Lam σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V ζ Λz : ℝ} (hbs : b + s ≤ 1 / 100)
 
 include hR1 hD00 hD0 hβ1 hβ1' hβ2 hβ3 hthin hℓ hN hΔR hβ0 hσs hσs1 hvs hK hbs in
-/-- **The family `LocalChartFamilyE` of the sphere loop**: the non-empty slim family and the empty
-circle and edge families. -/
 def loopFamilyE_FXC2 :
     LocalChartFamilyE (LoopC_FXC2 ℓ) (loopMetric3_FXC2 ℓ) (loopMS3_hmetric_FXC2 ℓ)
       (fun _ => R) (fun _ => hR) Lam β Δ σs K σc μ b s b' s' ε γc βc Lmax τ where
@@ -76,8 +58,6 @@ def loopFamilyE_FXC2 :
   edge_coarse := fun j hj => absurd hj (notMem_empty j)
 
 include hR1 hD00 hD0 hβ1 hβ1' hβ2 hβ3 hthin hℓ hN hΔR hβ0 hσs hσs1 hvs hK hbs in
-/-- **`LocalChartPacketsC14` on the sphere loop** (non-empty slim family; empty circle / edge /
-zero families). -/
 def loopPacketsC14_FXC2 :
     LocalChartPacketsC14 (LoopC_FXC2 ℓ) (loopMetric3_FXC2 ℓ) (loopMS3_hmetric_FXC2 ℓ)
       (fun _ => R) (fun _ => hR) Lam β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ
@@ -105,8 +85,6 @@ def loopPacketsC14_FXC2 :
   edge_section := fun j hj => absurd hj (notMem_empty j)
 
 include hR1 hD00 hD0 hβ1 hβ1' hβ2 hβ3 hthin hℓ hN hΔR hβ0 hσs hσs1 hvs hK hbs in
-/-- `LocalChartPacketsC14D` on the sphere loop (`weak_edge_density` is vacuous: every one-stratum
-point has a slim factor). -/
 def loopPacketsC14D_FXC2 :
     LocalChartPacketsC14D (LoopC_FXC2 ℓ) (loopMetric3_FXC2 ℓ) (loopMS3_hmetric_FXC2 ℓ)
       (fun _ => R) (fun _ => hR) Lam β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ
@@ -119,9 +97,6 @@ def loopPacketsC14D_FXC2 :
 variable (oM : ManifoldOrientation 𝓘(ℝ, E3) (LoopC_FXC2 ℓ) 3)
 
 include hR1 hD00 hD0 hβ1 hβ1' hβ2 hβ3 hthin hℓ hN hΔR hβ0 hσs hσs1 hvs hK hbs in
-/-- **The complete closed family `LocalChartPacketsC14Z` on the sphere loop** (`oM` a parameter:
-the zero family is empty). The slim family is NON-EMPTY: the stage clauses of the closed rows have
-actual content on it (`N` centres, actual slim charts and product models). -/
 def loopPacketsC14Z_FXC2 :
     LocalChartPacketsC14Z (LoopC_FXC2 ℓ) (loopMetric3_FXC2 ℓ) (loopMS3_hmetric_FXC2 ℓ)
       (fun _ => R) (fun _ => hR) Lam β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ

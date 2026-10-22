@@ -10,7 +10,7 @@ open Bundle
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -37,7 +37,7 @@ theorem isSolutionOn_of_joint_metric
   · exact ricciCont_of_joint g D.carrier hD hgram
   · exact rm04Cont_of_joint g D.carrier hD hgram
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end
 
@@ -47,7 +47,7 @@ open Set Bundle
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.SolutionOn
+namespace DifferentialGeometry.RicciFlow.SolutionOn
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -94,6 +94,6 @@ theorem scalarOnE_spatial_fderiv_continuousOn_of_joint_metric (p : M) :
     (G := fun t y => DifferentialGeometry.Tensor.Coordinates.scalarOnE (I := I) p (S.scalar t) y)
     isOpen_interior (m := 0) (by simp)).continuousOn
 
-end DifferentialGeometry.PDE.RicciFlow.SolutionOn
+end DifferentialGeometry.RicciFlow.SolutionOn
 
 end

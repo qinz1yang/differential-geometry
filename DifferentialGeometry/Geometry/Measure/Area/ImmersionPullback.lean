@@ -22,9 +22,6 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsManifold 𝓘(ℝ, E) ∞ M]
   [TopologicalSpace N] [ChartedSpace F N] [IsManifold 𝓘(ℝ, F) ∞ N]
 
-/-- An immersion preserves two-dimensional area density when its source carries
-the pullback metric. Differentiability of the parametrization is required at
-the point where the chain rule is used. -/
 theorem riemannianAreaDensity_pullback_immersion
     [T2Space M]
     (g : SmoothRiemannianMetric 𝓘(ℝ, F) N) (f : M → N)
@@ -40,8 +37,6 @@ theorem riemannianAreaDensity_pullback_immersion
 
 variable [T3Space M]
 
-/-- Pullback area is preserved for a metric-Lipschitz parametrization, including
-its nondifferentiable null set. -/
 theorem riemannianArea_pullback_immersion
     (g : SmoothRiemannianMetric 𝓘(ℝ, F) N) (f : M → N)
     (hf : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, F) ∞ f)
@@ -55,8 +50,6 @@ theorem riemannianArea_pullback_immersion
     (ae_mdifferentiableAt_of_riemannian_lipschitz (g.pullback f hf himm) hu)] with z hz
   exact riemannianAreaDensity_pullback_immersion g f hf himm hz
 
-/-- Postcomposition with an immersion preserves the area of every disk that is
-Lipschitz for its pullback metric. -/
 theorem riemannianDiskArea_pullback_immersion
     (g : SmoothRiemannianMetric 𝓘(ℝ, F) N) (f : M → N)
     (hf : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, F) ∞ f)

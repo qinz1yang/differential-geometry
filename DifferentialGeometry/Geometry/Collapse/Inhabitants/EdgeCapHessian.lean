@@ -4,6 +4,7 @@ import DifferentialGeometry.Geometry.Operator.Product
 import DifferentialGeometry.Geometry.Operator.Restriction
 import DifferentialGeometry.Geometry.Connection.Cylinder
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
+
 set_option autoImplicit false
 noncomputable section
 open Bundle Set Function Manifold Metric Filter
@@ -18,7 +19,7 @@ open DifferentialGeometry.Geometry.Collapse.EdgeCapHeight
 open DifferentialGeometry.Geometry.Collapse.EdgeCapPlane
 open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Metric
-open DifferentialGeometry.PDE.RicciFlow.StandardCap
+open DifferentialGeometry.RicciFlow.StandardCap
 open scoped Manifold ContDiff Topology InnerProductSpace
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
@@ -119,7 +120,6 @@ theorem endPull_height_hessian (q : endDomain) (v w : TangentSpace IC q) :
   rw [endMetric_eq, endFlat_hessian] at hh
   exact hh.symm
 
-
 theorem endHeight_hessian (q : endDomain) (u v : TangentSpace (𝓡 2) (endProjection q)) :
     hessFun capKappa capHeightSmooth (endProjection q) u v = 0 := by
   let e := endProjection_local.mfderivToContinuousLinearEquiv (by simp) q
@@ -150,7 +150,6 @@ theorem actual_surface_height_hessian (z : E2)
   rw [hq] at ht
   have hh := congrArg (fun B => B u v) ht
   exact hh
-
 
 def productHeightSmooth : C^∞⟮(𝓘(ℝ, ℝ)).prod (𝓡 2), ℝ × E2; ℝ⟯ :=
   ⟨fun q => capHeightSmooth q.2, capHeightSmooth.contMDiff.comp contMDiff_snd⟩
@@ -189,7 +188,6 @@ theorem actual_E3_height_hessian (x : E3)
       (mfderiv (𝓡 3) ((𝓘(ℝ, ℝ)).prod (𝓡 2)) capProductCoordinates.symm x v) at hh
   rw [actual_product_height_hessian (capProductCoordinates.symm x) hx] at hh
   exact hh
-
 
 theorem realCollarPoint_height_hessian (u v : TangentSpace (𝓡 3) realCollarPoint) :
     hessFun capExampleMetric capExampleF realCollarPoint u v = 0 := by

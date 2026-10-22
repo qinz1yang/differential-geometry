@@ -5,7 +5,7 @@ set_option autoImplicit false
 noncomputable section
 open Bundle Filter
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 open DifferentialGeometry.Geometry Curvature
 open DifferentialGeometry.CheegerGromovCompactness
 private instance euclideanThreeFinrankFact :
@@ -246,7 +246,6 @@ theorem normalizedGradientRicciSoliton_isometry_classification_of_closed_blowup_
   exact normalizedGradientRicciSoliton_isometry_classification_of_nonnegative_of_nonflat
     (I := J) (M := N) (g := h) (f := Fpot) hsol hdim hpull hnonflat
 
-
 theorem normalizedGradientRicciSoliton_isometry_classification_of_closed_blowup_limit_of_orientable
     [I.Boundaryless] [CompactSpace M]
     {D : RealTimeInterval}
@@ -343,5 +342,4 @@ theorem normalizedGradientRicciSoliton_isometry_classification_of_closed_blowup_
     normalizedGradientRicciSoliton_isometry_classification_of_nonnegative_of_nonvanishing_top_form
       hsol hdim hpull hΩ
 
-
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

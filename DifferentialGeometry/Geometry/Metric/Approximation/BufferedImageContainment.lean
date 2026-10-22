@@ -4,32 +4,12 @@ import Mathlib.Topology.MetricSpace.ProperSpace
 import Mathlib.Topology.IsLocalHomeomorph
 import Mathlib.Order.Filter.AtTopBot.Basic
 
-/-!
-# LFR10, containment clause: almost isometric open maps cover a smaller target ball
-
-Blueprint 207A, LFR10 (`prop:collapse-actual-buffered-embeddings`, A:25488–25555), second
-assertion: for comparison maps `f i : N → M i` with `f i p = p i` and pointed distortion tending
-to zero, eventually `B_{M i}(p i, r) ⊆ f i (B_N(p, R))` for `r < R`.
-
-The blueprint lifts minimizing geodesics using the injectivity proved first. The argument here
-needs no injectivity: along an almost minimizing curve `c` from `p i` to a point of the small
-ball, the set of parameters whose point lies in `f i '' B_N(p,R)` is open (the image is open) and
-closed (by the distortion bound it equals the preimage of the compact image of a closed ball), so
-it is the whole unit interval. The inputs are metric abstractions of the row's hypotheses:
-`N` proper (complete Riemannian), `f i` continuous with open image of the ball (local
-diffeomorphism), distortion on the ball, and almost minimizing curves in the targets (the
-length-space input `hcurves` of W3-F1, discharged for Riemannian targets by
-`exists_arbitrarily_short_riemannian_curve`).
--/
-
 set_option autoImplicit false
 
 open Set Filter Metric
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
-/-- Every point of a curve from `a` whose variation is below `r` lies within distance `r` of
-`a`. -/
 theorem dist_lt_of_eVariationOn_lt {Z : Type*} [MetricSpace Z] {c : unitInterval → Z} {a : Z}
     {r : ℝ} (h0 : c 0 = a) (hvar : eVariationOn c univ < ENNReal.ofReal r)
     (t : unitInterval) : dist a (c t) < r := by
@@ -40,9 +20,6 @@ theorem dist_lt_of_eVariationOn_lt {Z : Type*} [MetricSpace Z] {c : unitInterval
   rw [edist_dist] at hlt
   exact ((ENNReal.ofReal_lt_ofReal_iff').1 hlt).1
 
-/-- **LFR10, containment, one map.** A map continuous on `B(p,R)` with open image of that ball,
-whose distortion against the basepoint is below `R - r`, covers `B(f p, r)` as soon as every
-point of that ball is reached by almost minimizing curves from `f p`. -/
 theorem ball_subset_image_of_basepoint_distortion {N M : Type*} [MetricSpace N] [ProperSpace N]
     [MetricSpace M] (f : N → M) (p : N) {r R : ℝ} (hR : 0 < R)
     (hcont : ContinuousOn f (ball p R)) (hopen : IsOpen (f '' ball p R))
@@ -85,10 +62,6 @@ theorem ball_subset_image_of_basepoint_distortion {N M : Type*} [MetricSpace N] 
   rw [mem_preimage, h1] at h1mem
   exact h1mem
 
-/-- **LFR10, containment clause (kernel).** Maps `f i : N → M i` from a proper space, pointed at
-`f i p = q i`, eventually continuous on `B(p,R)` with open image of that ball, and with distortion
-on `B(p,R)` tending to zero, into length-type targets: for every `r < R`, eventually
-`B(q i, r) ⊆ f i '' B(p, R)`. No injectivity and no dense-image premise is used. -/
 theorem eventually_ball_subset_image_of_distortion {N : Type*} [MetricSpace N] [ProperSpace N]
     {M : ℕ → Type*} [∀ i, MetricSpace (M i)] (f : ∀ i, N → M i) (p : N) (q : ∀ i, M i)
     (hp : ∀ i, f i p = q i) {R : ℝ}
@@ -110,4 +83,4 @@ theorem eventually_ball_subset_image_of_distortion {N : Type*} [MetricSpace N] [
   rw [dist_comm p x] at h
   linarith [(abs_lt.1 h).1]
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

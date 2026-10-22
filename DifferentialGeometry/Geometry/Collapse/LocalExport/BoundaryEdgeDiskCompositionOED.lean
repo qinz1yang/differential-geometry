@@ -3,34 +3,13 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorEmbedd
 import DifferentialGeometry.Topology.Embedding.CrossModelHalfSpaceOCX
 import DifferentialGeometry.Topology.Embedding.LocalDiffeomorph
 
-/-!
-# The cross-model argument `hιc` of the edge disk chart, discharged (lane O-EDGEDISK, G1c)
-
-`smoothDiskChartAt_of_localRecord_OED` (G1b) takes the composition of the disk chart with the
-interior embedding `ι : N → M` as an explicit argument `hιc`. Here it is discharged:
-
-* `isImmersionAtOfComplement_localDiffeomorph_comp_toHalfSpace_OED`,
-  `IsImmersion.localDiffeomorph_comp_toHalfSpace_OED`,
-  `IsSmoothEmbedding.localDiffeomorph_comp_toHalfSpace_OED`: an immersion into a manifold modelled
-  on `𝓘(ℝ, ℝⁿ)` followed by a LOCAL diffeomorphism into a manifold modelled on `𝓡∂ n` is an
-  immersion (the local twin of O-CROSS's `IsImmersion.diffeomorph_comp_toHalfSpace_OCX`: the vector
-  chart is `Φ⁻¹` followed by the code chart, on a restricted source chart; the source model needs a
-  nonzero range-preserving translation `s₀`);
-* `isSmoothEmbedding_comp_diskChart_toHalfSpace_OED`: the instance for disk charts
-  `ℝ¹ × D² → N₀` (`s₀ = (e₀, 0)`);
-* **`isSmoothEmbedding_val_comp_diskChart_OED`**: the PRODUCTION instance of `hιc` for the inclusion
-  `W° → W.Carrier` of the interior of a carrier of either kind (closed: the boundaryless composition
-  `IsImmersion.isLocalDiffeomorphOn_comp`; with boundary: the half-space composition above), with
-  `isLocalDiffeomorph_pieceInterior_val`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Topology Manifold
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Topology
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -49,7 +28,6 @@ variable {n : ℕ} [NeZero n]
   {N : Type*} [TopologicalSpace N] [ChartedSpace (EuclideanHalfSpace n) N]
   [IsManifold I ∞ M] [IsManifold (𝓡∂ n) ∞ N]
 
-/-- **An immersion followed by a local diffeomorphism into a half-space manifold** (at a point). -/
 theorem isImmersionAtOfComplement_localDiffeomorph_comp_toHalfSpace_OED
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     (s₀ : E) (hs₀ : s₀ ≠ 0) (hs₀I : ∀ v, v + s₀ ∈ range I ↔ v ∈ range I)
@@ -95,7 +73,6 @@ theorem isImmersionAtOfComplement_localDiffeomorph_comp_toHalfSpace_OED
     rw [hΦeq huΦ, hcancel, add_zero]
     exact hf.writtenInCharts (htarget hu)
 
-/-- Global form. -/
 theorem isImmersion_localDiffeomorph_comp_toHalfSpace_OED
     (s₀ : E) (hs₀ : s₀ ≠ 0) (hs₀I : ∀ v, v + s₀ ∈ range I ↔ v ∈ range I)
     {f : M → N₀} {g : N₀ → N} (hf : IsImmersion I 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ f)
@@ -108,7 +85,6 @@ theorem isImmersion_localDiffeomorph_comp_toHalfSpace_OED
     isImmersionAtOfComplement_localDiffeomorph_comp_toHalfSpace_OED s₀ hs₀ hs₀I (hF x)
       (hg (f x)))
 
-/-- Smooth-embedding form (the local diffeomorphism is moreover a topological embedding). -/
 theorem isSmoothEmbedding_localDiffeomorph_comp_toHalfSpace_OED
     (s₀ : E) (hs₀ : s₀ ≠ 0) (hs₀I : ∀ v, v + s₀ ∈ range I ↔ v ∈ range I)
     {f : M → N₀} {g : N₀ → N} (hf : IsSmoothEmbedding I 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ f)
@@ -133,8 +109,6 @@ theorem diskChart_shift_range_OED {v : ℝ¹ × ℝ²} :
       v ∈ range ((𝓡 1).prod (𝓡∂ 2)) :=
   prod_shift_range_OCX (fun _ => modelWithCornersSelf_shift_range_OCX _)
 
-/-- **A disk chart into an `𝓘(ℝ, ℝⁿ)`-manifold followed by a local diffeomorphism and embedding
-into an `𝓡∂ n`-manifold** is a smooth embedding. -/
 theorem isSmoothEmbedding_comp_diskChart_toHalfSpace_OED {n : ℕ} [NeZero n]
     {N₀ : Type*} [TopologicalSpace N₀] (cs : ChartedSpace (EuclideanSpace ℝ (Fin n)) N₀)
     {N : Type*} [TopologicalSpace N] [ChartedSpace (EuclideanHalfSpace n) N]
@@ -146,8 +120,6 @@ theorem isSmoothEmbedding_comp_diskChart_toHalfSpace_OED {n : ℕ} [NeZero n]
   isSmoothEmbedding_localDiffeomorph_comp_toHalfSpace_OED _ diskChart_shift_ne_zero_OED
     (fun _ => diskChart_shift_range_OED) hΦ hι hιe
 
-/-- The same through a local diffeomorphism and embedding between BOUNDARYLESS models (the source
-manifold's charted space is an explicit argument, to avoid clashes with other instances). -/
 theorem isSmoothEmbedding_comp_diskChart_of_localDiffeomorph_OED {F' G₀ G₁ : Type*}
     [NormedAddCommGroup F'] [NormedSpace ℝ F'] [TopologicalSpace G₀] [TopologicalSpace G₁]
     {J₀ : ModelWithCorners ℝ F' G₀} {J₁ : ModelWithCorners ℝ F' G₁} [J₀.Boundaryless]
@@ -167,9 +139,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
 
-/-- **The production instance of `hιc`**: for the inclusion `W° → W.Carrier` of the interior of a
-compact carrier (either kind), a smooth disk chart `ℝ¹ × D² → W°` (interior atlas, model `𝓡 3`)
-stays a smooth embedding into `W.Carrier` (model `W.model`). -/
 theorem isSmoothEmbedding_val_comp_diskChart_OED (W : CompactCarrier.{0})
     (Φ : ℝ¹ × ClosedCell 2 → W.pieceInterior ⊤)
     (hΦ : IsSmoothEmbedding ((𝓡 1).prod (𝓡∂ 2)) (𝓡 3) ∞ Φ) :

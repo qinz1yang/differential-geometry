@@ -2,27 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimSurfaceFactor
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SplittingLineVelocity
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimFibreGraphApplications
 
-/-!
-# The projection of the slim zero level to the surface factor of the SAME model
-
-Lane LFR20-CMP, packet 3 (smooth fibre type), the pointwise part. For a slim chart `c`
-(coordinate `η`), an LC81 product model `P` and a surface factor `Q : SlimSurfaceFactor P`, put
-`pr x = ψ⁻¹((e x)_W)` (`N → S`) and consider the source zero level
-`Z = {m ∈ B(p, L) | η m = 0}` (`L = 10⁶Δ`) and the map `m ↦ pr (j⁻¹ m)`:
-
-* `SlimProductModel.exists_cylinder_of_coord_eq_zero`: every `m ∈ Z` is `j x` for a cylinder point
-  `x` (`|t x| < 0.93L`), with `m ∈ j.target` and `j⁻¹ m = x` (`P.fibres`);
-* `SlimProductModel.strictMonoOn_coord_line`: `η ∘ j` is strictly increasing along every coordinate
-  line on `[-19L/20, 19L/20]` ((LFR20.1) and `strictMonoOn_comp_splitting_line`);
-* `SlimSurfaceFactor.eq_of_proj_eq` / `SlimSurfaceFactor.exists_proj_eq`: the map `Z → S` is
-  injective and onto (value clause and the intermediate value theorem);
-* `eq_zero_of_vertical` (linear algebra), `SlimSurfaceFactor.eq_zero_of_mfderiv_fst_snd`,
-  `SlimSurfaceFactor.mfderiv_proj_vertical`, `SlimProductModel.mfderiv_fst_vertical`,
-  `SlimProductModel.mfderiv_coord_vertical_ne_zero`, and the core
-  `SlimSurfaceFactor.eq_zero_of_mfderiv_coord_proj`: a tangent vector `a` at `m ∈ Z` with
-  `dη(a) = 0` and `d(pr ∘ j⁻¹)(a) = 0` vanishes.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -33,7 +12,7 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Geometry.Collapse
 
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
@@ -54,17 +33,12 @@ local instance nezero_finrank_euclidean_three_fibreProj_LFR20CMP :
     NeZero (Module.finrank ℝ E3) :=
   ⟨by rw [finrank_euclideanSpace_fin]; decide⟩
 
-
-/-- `mvfderiv` of a real function, evaluated, is `mfderiv` evaluated. -/
 theorem mvfderiv_apply_eq_mfderiv_apply_E3 {X : Type*} [TopologicalSpace X]
     [ChartedSpace E3 X] {f : X → ℝ} {x : X} {w : TangentSpace 𝓘(ℝ, E3) x} :
     mvfderiv 𝓘(ℝ, E3) f x w = mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) f x w := by
   rw [mvfderiv]
   rfl
 
-/-- **Linear algebra of the vertical direction.** If `dι` is injective, `dη (dι u) = 0`,
-`dj ∘ djs = id`, `(dt, dpr)` is injective, `dpr v = 0`, `dt v = 1`, `dη (dj v) ≠ 0` and
-`dpr (djs (dι u)) = 0`, then `u = 0`. -/
 theorem eq_zero_of_vertical {Ty Tm Tx TS : Type*} [AddCommGroup Ty] [Module ℝ Ty]
     [AddCommGroup Tm] [Module ℝ Tm] [AddCommGroup Tx] [Module ℝ Tx] [AddCommGroup TS]
     [Module ℝ TS] (dι : Ty →ₗ[ℝ] Tm) (dη : Tm →ₗ[ℝ] ℝ) (djs : Tm →ₗ[ℝ] Tx) (dj : Tx →ₗ[ℝ] Tm)
@@ -94,7 +68,6 @@ variable {M : Type*} [MetricSpace M] [ChartedSpace E3 M] [IsManifold 𝓘(ℝ, E
   {α : KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), y₀)) β}
   {c : SlimChart g hEnorm Δ σ α} {K : ℕ}
 
-/-- The slim coordinate is differentiable on `B(p, L)`. -/
 theorem SlimChart.mdifferentiableAt_coord_of_mem_ball (c : SlimChart g hEnorm Δ σ α) {m : M}
     (hm : m ∈ ball p (10 ^ 6 * Δ)) : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) c.coord m :=
   (c.contMDiffOn_coord.contMDiffAt (c.isOpen_domain.mem_nhds
@@ -110,7 +83,6 @@ theorem fst_apply_symm_toLp (s : ℝ) (w : P.W) : (P.e (P.e.symm (toLp 2 (s, w))
 theorem snd_apply_symm_toLp (s : ℝ) (w : P.W) : (P.e (P.e.symm (toLp 2 (s, w)))).snd = w := by
   rw [P.e.apply_symm_apply]; rfl
 
-/-- Every point of the source zero level in `B(p, L)` is `j` of a cylinder point. -/
 theorem exists_cylinder_of_coord_eq_zero (hΔ : 0 < Δ) {m : M} (hm : m ∈ ball p (10 ^ 6 * Δ))
     (h0 : c.coord m = 0) :
     ∃ x : P.N, |(P.e x).fst| < 93 / 100 * (10 ^ 6 * Δ) ∧ x ∈ P.j.source ∧ P.j x = m ∧
@@ -119,14 +91,12 @@ theorem exists_cylinder_of_coord_eq_zero (hΔ : 0 < Δ) {m : M} (hm : m ∈ ball
   have hxs : x ∈ P.j.source := P.cylinder_subset (show |(P.e x).fst| ≤ _ by linarith)
   exact ⟨x, hx, hxs, rfl, P.j.map_source hxs, P.j.left_inv hxs⟩
 
-/-- `η ∘ j` is differentiable on the cylinder. -/
 theorem mdifferentiableAt_coord_comp (hK : 1 ≤ K) {x : P.N}
     (hx : |(P.e x).fst| ≤ 95 / 100 * (10 ^ 6 * Δ)) :
     MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (fun y => c.coord (P.j y)) x :=
   (c.mdifferentiableAt_coord_of_mem_ball (P.cylinder x hx).1).comp x
     (P.j.mdifferentiableAt (by exact_mod_cast (show K ≠ 0 by omega)) (P.cylinder_subset hx))
 
-/-- **(LFR20.1) along the coordinate lines:** `η ∘ j` is strictly increasing. -/
 theorem strictMonoOn_coord_line (hK : 4 ≤ K) (hΔ : 0 < Δ) (w : P.W) :
     StrictMonoOn (fun s => c.coord (P.j (P.e.symm (toLp 2 (s, w)))))
       (Icc (-(95 / 100 * (10 ^ 6 * Δ))) (95 / 100 * (10 ^ 6 * Δ))) := by
@@ -140,13 +110,11 @@ theorem strictMonoOn_coord_line (hK : 4 ≤ K) (hΔ : 0 < Δ) (w : P.W) :
       rw [fst_apply_symm_toLp]; exact abs_le.mpr hs
     exact lt_trans (show (0 : ℝ) < 3 / 4 by norm_num) (P.cylinder _ hx).2.2.1
 
-/-- `dt(V) = 1`. -/
 theorem mfderiv_fst_vertical (x : P.N) :
     mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (fun x => (P.e x).fst) x (P.V x) = (1 : ℝ) := by
   rw [← mvfderiv_apply_eq_mfderiv_apply_E3]
   exact P.dt_vertical x
 
-/-- (LFR20.1) as a differential: `dη (dj V) ≠ 0` on the cylinder. -/
 theorem mfderiv_coord_vertical_ne_zero (hK : 1 ≤ K) {x : P.N}
     (hx : |(P.e x).fst| ≤ 95 / 100 * (10 ^ 6 * Δ)) :
     mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) c.coord (P.j x)
@@ -160,7 +128,6 @@ theorem mfderiv_coord_vertical_ne_zero (hK : 1 ≤ K) {x : P.N}
   rw [h3, h] at hpos
   exact (lt_trans (show (0 : ℝ) < 3 / 4 by norm_num) hpos).ne'
 
-/-- `dj ∘ dj⁻¹ = id` on the target. -/
 theorem mfderiv_comp_symm_apply (hK : 1 ≤ K) {m : M} (hm : m ∈ P.j.target)
     (a : TangentSpace 𝓘(ℝ, E3) m) :
     mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, E3) P.j (P.j.symm m) (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, E3) P.j.symm m a) = a := by
@@ -222,11 +189,9 @@ private theorem exists_coord_line_eq_zero (P : SlimProductModel c K) (hK : 1 ≤
 
 variable {P : SlimProductModel c K} (Q : SlimSurfaceFactor P)
 
-/-- The projection `N → S` along the splitting is `C^K`. -/
 theorem contMDiff_proj : ContMDiff 𝓘(ℝ, E3) (𝓡 2) K (fun x : P.N => Q.ψ.symm (P.e x).snd) :=
   contMDiff_snd.comp Q.product_symm_contMDiff
 
-/-- **The projection is injective on the zero level.** -/
 theorem eq_of_proj_eq (hK : 4 ≤ K) (hΔ : 0 < Δ) {m₁ m₂ : M} (hm₁ : m₁ ∈ ball p (10 ^ 6 * Δ))
     (h₁ : c.coord m₁ = 0) (hm₂ : m₂ ∈ ball p (10 ^ 6 * Δ)) (h₂ : c.coord m₂ = 0)
     (h : Q.ψ.symm (P.e (P.j.symm m₁)).snd = Q.ψ.symm (P.e (P.j.symm m₂)).snd) : m₁ = m₂ := by
@@ -246,7 +211,6 @@ theorem eq_of_proj_eq (hK : 4 ≤ K) (hΔ : 0 < Δ) {m₁ m₂ : M} (hm₁ : m�
     rw [hx₁', hx₂', h₁, h₂]
   rw [← hx₁', ← hx₂', hfst]
 
-/-- **The projection maps the zero level onto the factor.** -/
 theorem exists_proj_eq (hK : 1 ≤ K) (hΔ : 0 < Δ) (s : Q.S) :
     ∃ m ∈ ball p (10 ^ 6 * Δ), c.coord m = 0 ∧ Q.ψ.symm (P.e (P.j.symm m)).snd = s := by
   let w := Q.ψ s
@@ -260,7 +224,6 @@ theorem exists_proj_eq (hK : 1 ≤ K) (hΔ : 0 < Δ) (s : Q.S) :
   rw [hl, SlimProductModel.snd_apply_symm_toLp]
   exact Q.ψ.symm_apply_apply s
 
-/-- **The product differential is injective:** `dt b = 0` and `d pr b = 0` force `b = 0`. -/
 theorem eq_zero_of_mfderiv_fst_snd (hK : 1 ≤ K) (x : P.N) (b : TangentSpace 𝓘(ℝ, E3) x)
     (hb1 : mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (fun x => (P.e x).fst) x b = 0)
     (hb2 : mfderiv 𝓘(ℝ, E3) (𝓡 2) (fun x : P.N => Q.ψ.symm (P.e x).snd) x b = 0) : b = 0 := by
@@ -294,7 +257,6 @@ theorem eq_zero_of_mfderiv_fst_snd (hK : 1 ≤ K) (x : P.N) (b : TangentSpace �
   rw [hPqb, map_zero] at h
   exact h
 
-/-- **The projection kills the vertical field.** -/
 theorem mfderiv_proj_vertical (hK : 4 ≤ K) (hΔ : 0 < Δ) (x : P.N) :
     mfderiv 𝓘(ℝ, E3) (𝓡 2) (fun x : P.N => Q.ψ.symm (P.e x).snd) x (P.V x) = 0 := by
   have hr : (2 : ℕ∞) ≤ ((K - 2 : ℕ) : ℕ∞) := by exact_mod_cast (show 2 ≤ K - 2 by omega)
@@ -303,8 +265,6 @@ theorem mfderiv_proj_vertical (hK : 4 ≤ K) (hΔ : 0 < Δ) (x : P.N) :
     ((Q.contMDiff_proj x).mdifferentiableAt (by exact_mod_cast (show K ≠ 0 by omega)))
     fun s => congrArg Q.ψ.symm (SlimProductModel.snd_apply_symm_toLp P s (P.e x).snd)
 
-/-- **The core of the differential:** at a point `m` of the zero level, a tangent vector `a` with
-`dη(a) = 0` and `d(pr ∘ j⁻¹)(a) = 0` vanishes. -/
 theorem eq_zero_of_mfderiv_coord_proj (hK : 4 ≤ K) (hΔ : 0 < Δ) {m : M}
     (hm : m ∈ ball p (10 ^ 6 * Δ)) (h0 : c.coord m = 0) (a : TangentSpace 𝓘(ℝ, E3) m)
     (ha : mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) c.coord m a = 0)

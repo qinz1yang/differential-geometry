@@ -4,7 +4,7 @@ import DifferentialGeometry.Geometry.Metric.Approximation.PointedConvergence
 open Set Filter Metric
 open scoped Topology
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 variable {A : ℕ → Type*} [∀ i, MetricSpace (A i)]
 variable {Y ι : Type*} [MetricSpace Y] [ProperSpace Y] [Finite ι]
@@ -57,7 +57,7 @@ theorem PointedGHConverges.exists_calibrated_lines_of_opposite_endpoints
     (fun i => h.eventually_approx (hepos i) (her i))
   let f (i : ℕ) : PointedBallApprox (o (β i)) p (r i) (e i) := Classical.choice (hf i)
   obtain ⟨σ, hσLip, hσbase, hσcal, γ, φ, hγ, hγ0, hφ, hcontrol⟩ :=
-    GC.MetricGeometry.exists_calibrated_lines_of_opposite_endpoints f hr hezero (fun i => hcurves (β i))
+    DifferentialGeometry.MetricGeometry.exists_calibrated_lines_of_opposite_endpoints f hr hezero (fun i => hcurves (β i))
       (fun i => aPlus (β i)) (fun i => aMinus (β i)) (fun i j => hLpos (β i) j)
       (fun j => (hL j).comp hβ.tendsto_atTop) (fun i j => hp (β i) j)
       (fun i j => hm (β i) j) (fun j => (hE j).comp hβ.tendsto_atTop)
@@ -70,4 +70,4 @@ theorem PointedGHConverges.exists_calibrated_lines_of_opposite_endpoints
     (fun i j => hσcal (φ i) j), γ, hγ, hγ0, ?_⟩
   exact hcontrol
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

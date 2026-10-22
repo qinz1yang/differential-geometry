@@ -15,7 +15,7 @@ open DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 
 universe u
 
@@ -307,4 +307,4 @@ theorem exists_sliver_forward_comparison {K ζ t₀ : ℝ} (hK : 0 < K) (hζ : 0
   · exact G.riemannianBallOf_subset_of_forall_riemannNorm_le hK ht₀.1 hts hη h hmem₀ hmem p r
   · exact G.riemannianBallOf_subset_of_forall_riemannNorm_le hK ht₀.1 hts hη h hmem hmem₀ p r
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab

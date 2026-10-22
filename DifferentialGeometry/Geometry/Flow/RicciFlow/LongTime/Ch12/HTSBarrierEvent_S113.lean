@@ -1,26 +1,16 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.BarrierFromWindows_S95
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HAbs_S105
 
-/-!
-# CH12-S113, group 2a: the located event barrier at ONE event, from `¬ CAP` of the centre
-
-`barrier_event_S113` is `located_barrier_of_noCAP_S95` + `hAbs_S105` specialised to a single event `j` and a single
-centre `c` (the trace point of the centre of the test ball at that event), with the birth-shift clause `hshift` of
-`hAbs_S105` weakened to the RELEVANT cap window points only (`F-S106-3`: only a retained boundary `b` whose window
-carries a low-scalar point of the `20 r`-ball is used; `cap_of_lowscalar_S105` takes `hshift` per `b`).  The negated
-cap predicate `hnoCap` is the S64 CAP clause of event `j` with the trace `B` fixed (`c = B.point j.succ`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+  DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
   DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -54,4 +44,4 @@ theorem barrier_event_S113 {H : ObservedHistory.{u}} {pp : CutoffParameters} {j 
     (hshift b w hw (hUb hmem) (hs _ hmem)) hage hτK hUb hs hw hmem
   exact hnoCap ⟨b, w', hw', he, hag⟩
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

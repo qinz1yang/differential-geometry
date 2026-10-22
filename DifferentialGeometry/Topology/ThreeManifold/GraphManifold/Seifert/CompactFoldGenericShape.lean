@@ -1,30 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSpec
 
-/-!
-# Generic shape facts of the compact triangles
-
-Lane CF, tier 4 (design `docs/geometrization/handoffs/20261004-design-cf-compact-triangle-fold.md`,
-§2; the generic part of the `CompactFoldSpec` deliverables). For every `σ : CompactShape`, in all
-three curvatures at once:
-* the side tangents `sideTanOne = ‖v₁‖`, `sideTanTwo = v₂` are positive and the vertices lie in the
-  chart `plane` (`sideTanOne_pos`, `eps_sideTanOne_sq_lt`, …): for `ε = ±1` the side cosines
-  `sideCos` lie strictly above resp. below `1` because the angle sum is below resp. above `π`;
-* the vertex `v₁` lies on wall `2` (`wallSide_two_vertexOne`): in the explicit formula
-  `wallSide_two_eq` of the side function the claim reduces, for `ε = ±1`, to the ε-law of sines
-  `t₁ (C₁ + 1) sin θ₁ = t₂ (C₂ + 1) sin θ₂` (both equal `√(εK)/sin θ₃`, `K` the symmetric
-  cosine expression `sideCos_sq_sub_one`) and the projection identity `C₁ sin θ₁ =
-  sin θ₂ cos θ₃ C₂ + cos θ₂ sin θ₃`; for `ε = 0` it is the flat statement;
-* along the ray of wall `1` the side function of wall `2` factors as
-  `(t₂ sin θ₂ / t₁)(t₁ - t)(1 - ε t t₁)` (`wallSide_two_ray_mul`), along the real axis as
-  `sin θ₂ (t₂ - x)(1 - ε t₂ x)`, so the walls `0`, `1` of the triangle are the segments `[0, v₂]`,
-  `[0, v₁]` (`eq_ray_of_wallOne`, `eq_real_of_wallZero`, `ray_mem_triangle`,
-  `real_mem_triangle`), wall `2` meets them only at `v₂`, `v₁`, and the three vertices lie in the
-  triangle (`vertexOne_mem_triangle`, `vertexTwo_mem_triangle`);
-* the reflection `refl i` fixes the points of wall `i` (in the chart domain for `i = 2`;
-  `refl_eq_self`), and the open triangle `{z ∈ plane, wᵢ(z) > 0}` is open and misses the
-  vertices.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -32,7 +7,7 @@ noncomputable section
 open Complex Set
 open scoped ComplexConjugate
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace CompactShape
 
@@ -646,4 +621,4 @@ theorem ne_of_mem_openTriangle {z : ℂ} (hz : z ∈ σ.openTriangle) :
 
 end CompactShape
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

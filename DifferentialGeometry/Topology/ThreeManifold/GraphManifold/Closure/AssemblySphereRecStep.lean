@@ -4,41 +4,22 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Assembl
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyNormBadModelsApplications
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyFC42ComponentsApplications
 
-/-!
-# FC42 sphere recursion, packet S5: the strengthened B4 step
-
-Lane ASM-SPH2b (frozen statements `build-logs/scratch/ASM-SPH/Targets.lean` v2, S5, verbatim).
-
-* `sphereSide_model`: a side of a sphere seam is a ball, a punctured `RP³` or an `S² × I` (the
-  restatement of lane ASM-NRM's `sphereSide_cases`).
-* `exists_sphereRecursionStep`: cut and cap the seam `c` (`exists_sphereCutCapped`), take the
-  component decomposition of the capped carrier (`SphereCutCapped.nonempty_components`); a component
-  containing the cap of a ball side is `S³` (Raw, `nonempty_rawGraphPresentation_component_of_ball`),
-  one containing the cap of a punctured-`RP³` side is `RP³` (S3b,
-  `componentCarrier_projective_of_puncturedRP3`), and every other component has only `S² × I` caps
-  and carries the inherited certificate (S4, `exists_cappedComponentCertificate`).
-* Consumer `exists_sphereRecursionStep_sphereMeasure_lt`: the inherited certificates have smaller
-  measure `μ = sphereSeamCount + badVertexCount`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 namespace DecompositionCertificate
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} (D : DecompositionCertificate W E)
 
-/-- **S5 (classification of sphere sides).** A side of a sphere seam is a ball, a punctured `RP³`
-or an `S² × I` (no other vertex model has a two-sphere boundary component). -/
 theorem sphereSide_model (c : Fin D.sphereSeamCount) (b : Bool) :
     (D.vertex (D.sphereSide c b)).IsBall ∨
     (∃ (P : PieceEmbedding W)
@@ -52,20 +33,13 @@ theorem sphereSide_model (c : Fin D.sphereSeamCount) (b : Bool) :
       D.vertex (D.sphereSide c b) = .slim P (.sphereInterval e)) :=
   D.sphereSide_cases c b
 
-/-- **S5 = strengthened B4** (review 40 §2.3 with the coordinator's finer bad-count clause;
-`X` is produced jointly with the inherited data). For a sphere seam `c` of a certificate without
-closed zero vertex on a connected carrier: some cut-and-capped data of `c` and a component
-decomposition of the capped carrier such that every component is Raw (`S³` from a ball side), or
-`RP³` (punctured-`RP³` side), or carries an inherited certificate with the restricted ports, one
-sphere seam fewer, bad vertices injecting into the non-side bad vertices of `D`, no closed zero
-vertex, and the rim-product clause inherited. -/
 theorem exists_sphereRecursionStep [ConnectedSpace W.Carrier]
     (hnz : ∀ k C, D.vertex k ≠ .closedZero C) (c : Fin D.sphereSeamCount) :
     ∃ (X : SphereCutCapped W (D.sphereSeam c) E) (DQ : X.Q.Components), ∀ i : Fin DQ.count,
-      Nonempty (RawGraphPresentation (GC.Topology.componentCarrier X.Q DQ i)) ∨
-      Nonempty ((GC.Topology.componentCarrier X.Q DQ i).Carrier ≃ₘ⟮
-        (GC.Topology.componentCarrier X.Q DQ i).model, 𝓡 3⟯ projectiveThreeSpaceLift.{u}.Carrier) ∨
-      ∃ D' : DecompositionCertificate (GC.Topology.componentCarrier X.Q DQ i) (X.componentTori DQ i),
+      Nonempty (RawGraphPresentation (DifferentialGeometry.Topology.componentCarrier X.Q DQ i)) ∨
+      Nonempty ((DifferentialGeometry.Topology.componentCarrier X.Q DQ i).Carrier ≃ₘ⟮
+        (DifferentialGeometry.Topology.componentCarrier X.Q DQ i).model, 𝓡 3⟯ projectiveThreeSpaceLift.{u}.Carrier) ∨
+      ∃ D' : DecompositionCertificate (DifferentialGeometry.Topology.componentCarrier X.Q DQ i) (X.componentTori DQ i),
         D'.sphereSeamCount < D.sphereSeamCount ∧
         D'.badVertexCount ≤ (D.badVertexSet.filter fun k => ∀ b, k ≠ D.sphereSide c b).card ∧
         (∀ k C, D'.vertex k ≠ .closedZero C) ∧
@@ -95,16 +69,13 @@ theorem exists_sphereRecursionStep [ConnectedSpace W.Carrier]
     · exact (hrp ⟨b, hb, h⟩).elim
     · exact h
 
-/-- **Consumer (S5).** The inherited certificates of the sphere recursion step have smaller
-measure `μ = sphereSeamCount + badVertexCount`, no closed zero vertex, and inherit the rim-product
-clause. -/
 theorem exists_sphereRecursionStep_sphereMeasure_lt [ConnectedSpace W.Carrier]
     (hnz : ∀ k C, D.vertex k ≠ .closedZero C) (c : Fin D.sphereSeamCount) :
     ∃ (X : SphereCutCapped W (D.sphereSeam c) E) (DQ : X.Q.Components), ∀ i : Fin DQ.count,
-      Nonempty (RawGraphPresentation (GC.Topology.componentCarrier X.Q DQ i)) ∨
-      Nonempty ((GC.Topology.componentCarrier X.Q DQ i).Carrier ≃ₘ⟮
-        (GC.Topology.componentCarrier X.Q DQ i).model, 𝓡 3⟯ projectiveThreeSpaceLift.{u}.Carrier) ∨
-      ∃ D' : DecompositionCertificate (GC.Topology.componentCarrier X.Q DQ i) (X.componentTori DQ i),
+      Nonempty (RawGraphPresentation (DifferentialGeometry.Topology.componentCarrier X.Q DQ i)) ∨
+      Nonempty ((DifferentialGeometry.Topology.componentCarrier X.Q DQ i).Carrier ≃ₘ⟮
+        (DifferentialGeometry.Topology.componentCarrier X.Q DQ i).model, 𝓡 3⟯ projectiveThreeSpaceLift.{u}.Carrier) ∨
+      ∃ D' : DecompositionCertificate (DifferentialGeometry.Topology.componentCarrier X.Q DQ i) (X.componentTori DQ i),
         D'.sphereMeasure < D.sphereMeasure ∧ (∀ k C, D'.vertex k ≠ .closedZero C) ∧
         (D.RimProduct → D'.RimProduct) := by
   obtain ⟨X, DQ, h⟩ := D.exists_sphereRecursionStep hnz c
@@ -122,4 +93,4 @@ theorem exists_sphereRecursionStep_sphereMeasure_lt [ConnectedSpace W.Carrier]
 
 end DecompositionCertificate
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

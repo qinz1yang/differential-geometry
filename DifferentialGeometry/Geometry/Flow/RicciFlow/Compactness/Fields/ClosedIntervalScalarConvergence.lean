@@ -5,7 +5,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.Regularit
 import DifferentialGeometry.Geometry.Metric.Convergence.Metric.CompactEquivalence
 import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.Scalar
 
-
 noncomputable section
 
 namespace DifferentialGeometry.CheegerGromovCompactness

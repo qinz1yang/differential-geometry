@@ -205,7 +205,6 @@ noncomputable def Diffeomorph.pullbackMetricCross
         ⟨y, Diffeomorph.pullbackInnerCross g Φ y (Y y) (W y)⟩).2
     rfl
 
-
 omit [FiniteDimensional ℝ F] in
 theorem diffeomorph_pullback_metric_existsCross
     [T2Space M]

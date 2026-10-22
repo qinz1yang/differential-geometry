@@ -1,39 +1,21 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyCertificateFaces
 
-/-!
-# The FC39 certificate: the base projection of a loop stratum (FC40 `hbase`)
-
-FC40 on a sphere face (`Surface.disk_face_count_sphereTwo`, `DiskFaceRecognition.lean:81`) needs, for
-every stratum without disks, an open continuous map to the circle (`hbase`). In the certificate the
-strata without disks are the loop faces, and the map is the circle-region projection followed by the
-inverse of the loop base embedding:
-
-* `CircleRegion.isOpenMap_proj`: the projection of the circle region is open (locally it is the first
-  factor of a trivialization);
-* `DecompositionCertificate.exists_loopProjection`: the loop face `loopFace l`, read inside its owner
-  face, maps continuously and openly onto the circle — the restriction of the open projection to the
-  full preimage of the embedded base circle `range (loopBase l)`, then that circle's inverse chart;
-* `DecompositionCertificate.faceStratum_base`: the `hbase` input of FC40 on any face.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Topology
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 namespace CircleRegion
 
 variable {W : CompactCarrier.{u}}
 
-/-- The projection of a circle region is an open map: on the trivialization domain over each base
-neighbourhood it is the first factor of a homeomorphism onto `neighbourhood × Circle`. -/
 theorem isOpenMap_proj (R : CircleRegion W) : IsOpenMap R.proj := by
   intro U hU
   rw [isOpen_iff_forall_mem_open]
@@ -58,8 +40,6 @@ namespace DecompositionCertificate
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} (D : DecompositionCertificate W E)
 
-/-- **The base projection of a loop stratum.** Inside its owner face, the loop face `loopFace l`
-maps continuously and openly onto the circle. -/
 theorem exists_loopProjection (f : Fin D.faceCount)
     (l : {l : Fin D.loopFaceCount // D.loopOwner l = f}) :
     ∃ p : D.faceStratumSet f (.inr l) → Circle, Continuous p ∧ IsOpenMap p := by
@@ -94,7 +74,6 @@ theorem exists_loopProjection (f : Fin D.faceCount)
   · exact hemb.toHomeomorph.symm.isOpenMap.comp
       ((D.circ.isOpenMap_proj.restrictPreimage _).comp ψ.isOpenMap)
 
-/-- FC40 `hbase`: every stratum without disks (a loop) has an open continuous map to the circle. -/
 theorem faceStratum_base (f : Fin D.faceCount) (j : D.FaceStratum f)
     (hj : (Finset.univ.filter fun i => D.faceSide f i = j).card = 0) :
     ∃ p : D.faceStratumSet f j → Circle, Continuous p ∧ IsOpenMap p := by
@@ -105,4 +84,4 @@ theorem faceStratum_base (f : Fin D.faceCount) (j : D.FaceStratum f)
 
 end DecompositionCertificate
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

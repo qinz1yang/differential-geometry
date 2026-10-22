@@ -2,40 +2,13 @@ import DifferentialGeometry.Geometry.Fibration.ActualStageChainGaf07Level
 import DifferentialGeometry.Geometry.Fibration.ActualSlimSlabs
 import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimFibreSmoothTypeApplications
 
-/-!
-# GAF07 on the chain: the whole adjusted level is the original level (FC34), slim charts
-
-Blueprint `master207B.tex`, GAF07 (B:6104–6137), slim stage (`j = 3`, `ℓ_i = 10⁵Δ`), on ONE chain,
-WITHOUT BASES. The retained slim coordinate is one-dimensional (D66-7): `g_i = R_i⁻¹ proj₀ u_i(π₃E)`
-(the axis coordinate). The whole adjusted level `{p ∈ Y_i | g_i(p) = a}`, `|a| < 4·10⁵Δ`, is
-homeomorphic (FC34a: diffeomorphic) to the original level `{p ∈ Y_i | η_i(p) = a}`, which is the
-image of a smooth embedding of the original zero fibre `F₀` (C14-FIBRE-PRE), hence connected.
-
-Inputs: GAF07's axis value / derivative comparison (`Gaf02Chain.gaf07_slim_axis_value_GAFC`,
-`Gaf02Chain.gaf07_slim_derivative_GAFC`), LFR20.1's derivative clause of the slim chart
-(`SlimCentre.derivative_GAFC`: a unit vector of `R⁻²g` on which `dη > 3/4`, so a right inverse of
-`dη` of gauge `≤ 4/3`), LFR20.2 (`SlimCentre.dist_lt_of_abs_coord_le_ZERO`), the compact slim slab
-(`isCompact_slimSlab_GAFS`), the gauge kernel `nonempty_homeomorph_level_on_open_GAFC`, and
-`SlimCentre.fibre_smooth_type_FPRE` for the original level.
-
-* `SlimCentre.derivative_GAFC` (LFR20.1 in physical form).
-* `gaf07SlimY_GAFC P i` (`Y_i`), `Gaf02Chain.gaf07SlimCoord_GAFC C i` (`g_i`),
-  `isOpen_gaf07SlimY_GAFC`.
-* `Gaf02Chain.gaf07_slim_level_GAFC`: the identification and connectedness.
-* Consumer `Gaf02ChainEJA.gaf07_slim_level_GAFC`: the same on a chain with (JA), no numeric
-  hypothesis.
-
-The smooth TYPE of the fibre (`F₀ ≃ₘ S²` or `T²`) is NOT claimed here: `F₀` is homeomorphic to `S²`
-or `T²` (C14-FIBRE-PRE; the smooth identification is lane C14-SLIM-STD's).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -57,8 +30,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
 
-/-- **LFR20.1 in physical form**: at a slim centre `j` and `x ∈ B(j, .91Lρ(j))` there is a unit
-vector `w` of the normalized metric `ρ(j)⁻²g` with `dη_j(w) > 3/4`. -/
 theorem SlimCentre.derivative_GAFC {β₁ : ℝ} {j : X}
     (c : SlimCentre X g hmetric ρ hρ β₁ Δ σs K j) {x : X}
     (hx : dist x j < 91 / 100 * (10 ^ 6 * Δ) * ρ j) :
@@ -83,13 +54,11 @@ theorem SlimCentre.derivative_GAFC {β₁ : ℝ} {j : X}
   rw [scaleMetric_inner] at hw
   exact hw
 
-/-- GAF07's original slim domain `Y_i = {p ∈ B(c_i, 10⁶Δρ(c_i)) | |η_i(p)| < 5·10⁵Δ}`. -/
 def gaf07SlimY_GAFC (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
     Lmax τ γ δ εr e T V) (i : P.toLocalChartFamily.slim.finite_centres.toFinset) : Set X :=
   {p | p ∈ ball i.1 (1000000 * Δ * ρ i.1) ∧
     |(P.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord p| < 5 * (10 ^ 5 * Δ)}
 
-/-- GAF07's adjusted slim AXIS coordinate `g_i = R_i⁻¹ proj₀ u_i(π₃E)`. -/
 def Gaf02Chain.gaf07SlimCoord_GAFC {P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s
     b' s' ε γc βc Lmax τ γ δ εr e T V} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
     (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (i : P.toLocalChartFamily.slim.finite_centres.toFinset) :
@@ -98,7 +67,6 @@ def Gaf02Chain.gaf07SlimCoord_GAFC {P : LocalChartPackets X g hmetric ρ hρ Λ 
     blockVectorCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) (.inr (.inl i))
       ((gafStageQ P.toLocalChartFamily P.zero 2).starProjection (C.E p)))
 
-/-- The original slim domain `Y_i` is open. -/
 theorem isOpen_gaf07SlimY_GAFC (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s'
     ε γc βc Lmax τ γ δ εr e T V) (i : P.toLocalChartFamily.slim.finite_centres.toFinset) :
     IsOpen (gaf07SlimY_GAFC P i) := by
@@ -138,10 +106,6 @@ private theorem exists_gauge_rightInverse_of_unit_vector
     calc |t| * d⁻¹ ≤ |t| * (4 / 3) := mul_le_mul_of_nonneg_left h43 (abs_nonneg t)
       _ = 4 / 3 * |t| := mul_comm _ _
 
-/-- **GAF07's whole adjusted slim level** (B:6104–6137), without BASES: with GAF01's
-`c₃ < 1/1000`, for `|a| < 4·10⁵Δ` the WHOLE level `{p ∈ Y_i | g_i(p) = a}` of the adjusted axis
-coordinate is homeomorphic (FC34a) to the original level `{p ∈ Y_i | η_i(p) = a}`, and both are
-connected. -/
 theorem gaf07_slim_level_GAFC (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 1000)
     (i : P.toLocalChartFamily.slim.finite_centres.toFinset) {a : ℝ}
     (ha : |a| < 4 * (10 ^ 5 * Δ)) :
@@ -227,8 +191,6 @@ variable {vs ζ Λz : ℝ}
   {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
     V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ} {cadj : ℝ}
 
-/-- **Consumer: GAF07's whole adjusted slim level on a chain with (JA)**: for `|a| < 4·10⁵Δ`, the
-whole level `{p ∈ Y_i | g_i(p) = a}` is homeomorphic to the original slim level and connected. -/
 theorem gaf07_slim_level_GAFC (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj)
     (i : P.toLocalChartFamily.slim.finite_centres.toFinset) {a : ℝ}
     (ha : |a| < 4 * (10 ^ 5 * Δ)) :

@@ -6,16 +6,14 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
+  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
   DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Riemannian
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- G3b on an actual history: moving seed-centred curvature bounds and the
-records' thresholds produce all traces in the doubled final test ball. -/
 theorem record_seed_tracedRegion_CX2 (H : ObservedHistory.{u}) (params : CutoffParameters)
     (records : ∀ i : Fin H.eventCount, GeometricCutoffRecord H i params)
     {a t : Icc (0 : ℝ) H.horizon} {τ r K Λ : ℝ}
@@ -53,4 +51,4 @@ theorem record_seed_tracedRegion_CX2 (H : ObservedHistory.{u}) (params : CutoffP
   exact lift_global_outgoing_path_CX2 (records i) hr hΛ hKΛ (hδ i hf hl) (hnom i hf hl)
     γ hγ hclip hRm q hcross
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

@@ -3,37 +3,16 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.SurgerySepWi
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.TransportedNonnegIM6
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceBandPost_TG
 
-/-!
-# R3：wide band 搬到 `postStage`，以及 `{0 ≤ z_s ≤ 50}` 上的标量曲率下界（S-W-NECK-2 G3，后缀 `_NK2`）
-
-* `exists_pos_le_of_finite_NK2`：有限个正数的公共下界（对 retained boundary 取一致的 `d`）；
-* `band_transport_wide_NK2`、**`slice_band_estimates_wide_post_NK2`**：G1 的
-  `slice_band_estimates_wide_NK2` 搬到 `postStage F.observation s` / `postMetric`（照 TOPGLUE
-  `band_transport_TG`，高度集 `T ⊆ [-δ⁻¹, δ⁻¹]` 任意，`postSliceChart_TG` 等直接 import）；
-  `slice_band_estimates_center_post_NK2` 是 `T = {|z − c₀| < w}`（`|c₀| + w ≤ δ⁻¹`）的带中心形状；
-* `scalar_lower_on_neckSlab_flow_NK2`：stage 层（`(H.stage i.castSucc).Carrier`，incoming flow 的度量
-  `g_s`）：`∀ b, ∀ x ∈ neckSlab R b (Icc 0 50)`，`3/(5 r_b²) ≤ R_{g_s}(x)`（`s ∈ [τ₀ − d, τ₀)`；G1 的带中心版本
-  `c₀ = σ_b · 26, w = 26` + G2 的 `neckSlab_subset_center_band_NK2` + `scaleMetric` 换算）；
-* **`scalar_nonneg_on_retained_slab_NK2`**（coordinator 指定形状）：`∀ b, ∀ x ∈
-  sliceHomeo_SG2 '' neckSlab R b (Icc 0 50), 0 ≤ metricScalarAt (postMetric T s) x`
-  （`scalar_lower_on_retained_slab_NK2` 给 `3/(5 r_b²)` 的正下界），`T` 为任意 observation tower
-  （`T := F.observation` 即 IMS06 的 `postMetric F.observation s`）；
-* `transported_not_mem_retained_slab_NK2`（consumer）：与 IMS06 G10 的 `hneg` 版 ⑧ 合成，
-  给 SURGERY-2 `exists_window_separation_SG2` 的 `hγ` 第二合取项
-  `γ_s θ ∉ e_s '' neckSlab R b (Icc 0 50)`。
--/
-
 set_option autoImplicit false
 noncomputable section
 open Set Manifold Filter
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Topology
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology GC.LongTime
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff Topology
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-/-- 有限个正数有公共正下界。 -/
 theorem exists_pos_le_of_finite_NK2 {ι : Type*} [Finite ι] (f : ι → ℝ) (hf : ∀ b, 0 < f b) :
     ∃ d : ℝ, 0 < d ∧ ∀ b, d ≤ f b := by
   rcases isEmpty_or_nonempty ι with hι | hι
@@ -43,8 +22,6 @@ theorem exists_pos_le_of_finite_NK2 {ι : Type*} [Finite ι] (f : ι → ℝ) (h
 
 section Transport
 
-/-- **通用搬运（高度集版）**：`A` 上的 wide band 估计沿 `X = A` 与 `HEq gX gA` 搬到 `X`
-（`band_transport_TG` 的 `|Z| < 20` → `Z ∈ T`；没有几何内容，`subst`）。 -/
 theorem band_transport_wide_NK2 {A X : OrientedThreeStage.{u}} (h : X = A) {gA : A.Metric}
     {gX : X.Metric} (hg : HEq gX gA) {δ a C : ℝ} {c : C(neckBuffer δ, A.Carrier)}
     {Z : A.Carrier → ℝ} {T : Set ℝ} (h1 : IsOpen (Set.range c))
@@ -71,12 +48,11 @@ end Transport
 
 section Post
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} (F : GC.Interface.RawSurgery P g) (n : ℕ)
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (n : ℕ)
   {i : Fin (F.tower.history n).toHistory.eventCount} {δ : ℝ} {k : ℕ}
   {neck : NormalizedNeck ((F.tower.history n).toHistory.event i).terminal.metric δ k} {r : ℝ}
   (B : IncomingBackwardNeck (F.tower.history n).toHistory i neck r)
 
-/-- **G3：wide band 的 postStage 版**（`slice_band_estimates_post_TG` 的高度集推广）。 -/
 theorem slice_band_estimates_wide_post_NK2 (hk : 2 ≤ k) (hδ : δ ≤ 1 / 40000) :
     ∃ d : ℝ, 0 < d ∧ ∀ (s : ℝ) (h0 : (F.tower.history n).toHistory.time i.castSucc ≤ s),
       (F.tower.history n).toHistory.time i.succ - d ≤ s →
@@ -106,9 +82,6 @@ theorem slice_band_estimates_wide_post_NK2 (hk : 2 ≤ k) (hδ : δ ≤ 1 / 4000
     exact inv_nonneg.mpr (neck.delta_pos.le))
   exact ⟨hA, hB, fun T hTT => (hT T hTT).2.2⟩
 
-/-- **G3（带中心，IMS06 `(N b, Z b)` 形状）**：`T = {|z − c₀| < w}`，`|c₀| + w ≤ δ⁻¹`。取
-`Z b p := postSliceHeight p − c₀`、`N b := range (postSliceChart_TG …)` 即 `|Z b p| < w`
-（`w = 20`、`c₀ = σ_b · 51` 是围绕切割球面 `Σ_b = {z_s = 50}` 的 band）。 -/
 theorem slice_band_estimates_center_post_NK2 (hk : 2 ≤ k) (hδ : δ ≤ 1 / 40000) :
     ∃ d : ℝ, 0 < d ∧ ∀ (s : ℝ) (h0 : (F.tower.history n).toHistory.time i.castSucc ≤ s),
       (F.tower.history n).toHistory.time i.succ - d ≤ s →
@@ -145,9 +118,6 @@ section Flow
 
 variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {p : CutoffParameters}
 
-/-- **stage 层的标量曲率下界**：晚期（`R.delta b.1.1 ≤ 1/40000`）时，`s ∈ [τ₀ − d, τ₀)` 的 incoming flow 度量
-`g_s` 在整段 static slab `{0 ≤ z_s ≤ 50}` 上 `R ≥ 3/(5 r_b²) > 0`（`r_b = nominalRadius`）。
-`d` 对所有 retained boundary 一致。 -/
 theorem scalar_lower_on_neckSlab_flow_NK2 (R : GeometricCutoffRecord H i p)
     (hδ : ∀ b : (H.event i).RetainedBoundaryIndex, R.delta b.1.1 ≤ 1 / 40000) :
     ∃ d : ℝ, 0 < d ∧ ∀ s : ℝ, H.time i.succ - d ≤ s → s < H.time i.succ →
@@ -198,7 +168,6 @@ section Retained
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} (T : ObservationTower P g) (N : ℕ)
   (i : Fin (T.history N).eventCount) {p : CutoffParameters}
 
-/-- 沿 stage 等式的标量曲率搬运（`subst`）。 -/
 theorem metricScalarAt_eq_of_heq_homeo_NK2 {A X : OrientedThreeStage.{u}} (h : X = A)
     {gX : X.Metric} {gA : A.Metric} (hg : HEq gX gA) (x : X.Carrier) :
     metricScalarAt gX x = metricScalarAt gA (carrierHomeo_CPD2 h x) := by
@@ -206,7 +175,6 @@ theorem metricScalarAt_eq_of_heq_homeo_NK2 {A X : OrientedThreeStage.{u}} (h : X
   rw [eq_of_heq hg]
   rfl
 
-/-- window 的 slice 上 `postMetric T s` 与 incoming flow 的度量 `HEq`（`activeStage s = i.castSucc`）。 -/
 theorem postMetric_heq_flow_NK2 (s : ℝ) (hs0 : 0 ≤ s) (hsh : s ≤ (T.history N).horizon)
     (hact : (T.history N).activeStage ⟨s, hs0, hsh⟩ = i.castSucc) :
     HEq (postMetric T s) (((T.history N).event i).incoming.flow.base.metric s) := by
@@ -220,7 +188,6 @@ theorem postMetric_heq_flow_NK2 (s : ℝ) (hs0 : 0 ≤ s) (hsh : s ≤ (T.histor
   simp only [ObservedHistory.stageMetric, Fin.lastCases_castSucc]
   exact HEq.rfl
 
-/-- `sliceHomeo_SG2` 搬运标量曲率：`R_{postMetric s}(e x) = R_{g_s}(x)`。 -/
 theorem metricScalarAt_postMetric_sliceHomeo_NK2 (s : ℝ) (hs0 : 0 ≤ s)
     (hsh : s ≤ (T.history N).horizon)
     (hact : (T.history N).activeStage ⟨s, hs0, hsh⟩ = i.castSucc)
@@ -234,8 +201,6 @@ theorem metricScalarAt_postMetric_sliceHomeo_NK2 (s : ℝ) (hs0 : 0 ≤ s)
   rw [hx, metricScalarAt_eq_of_heq_homeo_NK2 h (postMetric_heq_flow_NK2 T N i s hs0 hsh hact),
     carrierHomeo_cancel_TG h x]
 
-/-- **G3（正下界）**：`s ∈ [τ₀ − d, τ₀)` 时，`e_s '' {0 ≤ z_s ≤ 50}` 上
-`R_{postMetric s} ≥ 3/(5 r_b²)`。 -/
 theorem scalar_lower_on_retained_slab_NK2 (R : GeometricCutoffRecord (T.history N) i p)
     (hδ : ∀ b : ((T.history N).event i).RetainedBoundaryIndex,
       R.delta b.1.1 ≤ 1 / 40000) :
@@ -251,8 +216,6 @@ theorem scalar_lower_on_retained_slab_NK2 (R : GeometricCutoffRecord (T.history 
   rw [metricScalarAt_postMetric_sliceHomeo_NK2]
   exact h s hs1 hs2 b y hy
 
-/-- **G3（coordinator 指定形状）**：`∀ b, ∀ x ∈ e_s '' neckSlab R b (Icc 0 50)`，
-`0 ≤ metricScalarAt (postMetric T s) x`（`s ∈ [τ₀ − d, τ₀)`）。 -/
 theorem scalar_nonneg_on_retained_slab_NK2 (R : GeometricCutoffRecord (T.history N) i p)
     (hδ : ∀ b : ((T.history N).event i).RetainedBoundaryIndex,
       R.delta b.1.1 ≤ 1 / 40000) :
@@ -271,13 +234,10 @@ end Retained
 
 section Consumer
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g} {K : ℕ}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
   {cores : PersistentHyperbolicCores F K} (N : ℕ) (i : Fin (F.observation.history N).eventCount)
   {p : CutoffParameters}
 
-/-- **consumer**：`scalar_nonneg_on_retained_slab_NK2`（`T := F.observation`）+ IMS06 G10 的集合版 ⑧
-⇒ `hγ` 第二合取项：cusp collar `R_post < 0`（`hneg`）时，`γ_s θ` 不落在任何 `e_s '' N_b`
-（`N_b = {0 ≤ z_s ≤ 50}`）里。 -/
 theorem transported_not_mem_retained_slab_NK2
     (R : GeometricCutoffRecord (F.observation.history N) i p)
     (hδ : ∀ b : ((F.observation.history N).event i).RetainedBoundaryIndex,
@@ -300,4 +260,4 @@ theorem transported_not_mem_retained_slab_NK2
 
 end Consumer
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

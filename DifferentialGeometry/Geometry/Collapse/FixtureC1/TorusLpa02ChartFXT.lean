@@ -4,32 +4,11 @@ import DifferentialGeometry.Geometry.Metric.Scaling.Rescale
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorphTrans
 import Mathlib.Analysis.InnerProductSpace.Calculus
 
-/-!
-# LPA02 on the flat torus, part 1: small balls of the lattice torus (S-LPA02-TOR, G1)
-
-Lane S-LPA02-TOR (suffix `_FXT`). Let `Λ` be a rectangular period lattice all of whose periods are
-at least `f > 0`. Then the covering map `π : ℝ³ → T³_Λ` is injective on every Euclidean ball of
-radius `≤ f/2` and a local isometry there. This file packages the facts needed to bind LPA02's
-joint witness at a scale `s r` below the shortest period (regime S of
-`TorusLpa02AtScaleFXT`):
-
-* `latticeVec_norm_ge_FXT`, `torPi_inj_of_close_FXT`: nonzero translations are `≥ f` long and two
-  points closer than `f` with the same image coincide;
-* `dist_torPi_eq_FXT`: `‖y - y'‖ < f/2` gives `d(π y, π y') = ‖y - y'‖`;
-* `torPi_image_ball_FXT`, `torPi_injOn_ball_FXT`: `π '' B(pt, R) = B(π pt, R)`, `R ≤ f/2`;
-* `torChart_FXT`: `π` restricted to `B(pt, R)` as a `C^∞` partial diffeomorphism
-  `E3 → T³_Λ` (the inverse is smooth because `π` is a local diffeomorphism);
-* `euclidBallChart_FXT`, `exists_ballDiffeo_FXT`: `B(π pt, R) ≅ E3` by a partial diffeomorphism
-  with source exactly the metric ball and target `univ` (LPA02's `Ψ` with `Ns = E3`);
-* `klSmall_FXT`: a Kleiner–Lott `δ`-map `(T³_Λ, R⁻¹ d, π pt) → (E3, 0)` when `R ≤ δ f/4`
-  (the ball of radius `R/δ` is isometric to a Euclidean ball: the map is the inverse lift).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-open Set Function Manifold Metric GC.MetricGeometry
+open Set Function Manifold Metric DifferentialGeometry.MetricGeometry
 open DifferentialGeometry DifferentialGeometry.Geometry.Riemannian
 open scoped Manifold ContDiff
 
@@ -48,7 +27,6 @@ section Chart
 variable (Λ : TorusPeriods_FXC1) {f : ℝ} (hf0 : 0 < f) (hf : ∀ i, f ≤ Λ.L i)
 
 include hf0 hf in
-/-- A nontrivial lattice translation is at least `f` long. -/
 theorem latticeVec_norm_ge_FXT (n : TorusGroup_FXC1 Λ) (hn : n ≠ 1) :
     f ≤ ‖latticeVec_FXC1 Λ n‖ := by
   by_contra hlt0
@@ -68,7 +46,6 @@ theorem latticeVec_norm_ge_FXT (n : TorusGroup_FXC1 Λ) (hn : n ≠ 1) :
   nlinarith [Λ.pos i]
 
 include hf0 hf in
-/-- Two points of `ℝ³` closer than `f` with the same image in the torus coincide. -/
 theorem torPi_inj_of_close_FXT {y y' : E3} (h : ‖y - y'‖ < f)
     (he : torPi_FXC1 Λ y = torPi_FXC1 Λ y') : y = y' := by
   obtain ⟨n, hn⟩ := torPi_eq_iff_FXC1.mp he
@@ -83,7 +60,6 @@ theorem torPi_inj_of_close_FXT {y y' : E3} (h : ‖y - y'‖ < f)
     linarith
 
 include hf0 hf in
-/-- **Local isometry**: for `‖y - y'‖ < f/2` the torus distance is the Euclidean one. -/
 theorem dist_torPi_eq_FXT {y y' : E3} (h : ‖y - y'‖ < f / 2) :
     dist (torPi_FXC1 Λ y) (torPi_FXC1 Λ y') = ‖y - y'‖ := by
   refine le_antisymm (dist_le_of_edist_le_FXC1 Λ _ _ _ (norm_nonneg _)
@@ -97,7 +73,6 @@ theorem dist_torPi_eq_FXT {y y' : E3} (h : ‖y - y'‖ < f / 2) :
     have h3 := norm_sub_le (y - y') (y - (y' + latticeVec_FXC1 Λ n))
     rw [← e] at h3
     linarith
-
 
 include hf0 hf in
 theorem torPi_image_ball_FXT (pt : E3) {R : ℝ} (hRf : R ≤ f / 2) :
@@ -125,8 +100,6 @@ theorem torPi_injOn_ball_FXT (pt : E3) {R : ℝ} (hRf : R ≤ f / 2) :
     _ < f := by linarith
 
 include hf0 hf in
-/-- **The chart of the torus on a small Euclidean ball**: the covering map restricted to
-`B(pt, R)`, `R ≤ f/2`, as a partial diffeomorphism. -/
 def torChart_FXT (pt : E3) {R : ℝ} (hRf : R ≤ f / 2) :
     PartialDiffeomorph I3 I3 E3 (Tor_FXC1 Λ) ∞ where
   toPartialEquiv := (torPi_injOn_ball_FXT Λ hf0 hf pt hRf).toPartialEquiv (torPi_FXC1 Λ) (ball pt R)
@@ -161,8 +134,6 @@ def torChart_FXT (pt : E3) {R : ℝ} (hRf : R ≤ f / 2) :
     rw [h1] at h2
     exact h2
 
-/-- The diffeomorphism of the open ball `B(pt, R) ⊂ E3` onto `E3`, as a partial diffeomorphism
-(`R` positive). -/
 def euclidBallChart_FXT (pt : E3) {R : ℝ} (hR : 0 < R) : PartialDiffeomorph I3 I3 E3 E3 ∞ where
   toPartialEquiv := (OpenPartialHomeomorph.univBall pt R).symm.toPartialEquiv
   open_source := (OpenPartialHomeomorph.univBall pt R).open_target
@@ -181,7 +152,6 @@ theorem euclidBallChart_target_FXT (pt : E3) {R : ℝ} (hR : 0 < R) :
   OpenPartialHomeomorph.univBall_source pt R
 
 include hf0 hf in
-/-- **Small balls are cells**: `B(π pt, R)`, `R ≤ f/2`, is diffeomorphic to `E3`. -/
 theorem exists_ballDiffeo_FXT (pt : E3) {R : ℝ} (hR : 0 < R) (hRf : R ≤ f / 2) :
     ∃ Ψ : PartialDiffeomorph I3 I3 (Tor_FXC1 Λ) E3 ∞,
       Ψ.source = ball (torPi_FXC1 Λ pt) R ∧ Ψ.target = univ := by
@@ -211,8 +181,6 @@ theorem exists_ballDiffeo_FXT (pt : E3) {R : ℝ} (hR : 0 < R) (hRf : R ≤ f / 
     exact this
 
 include hf0 hf in
-/-- **Regime S: the Kleiner–Lott map of the rescaled torus to `E3`** when the ball of radius
-`R/δ` is Euclidean (`R/δ ≤ f/4`). -/
 theorem klSmall_FXT (p : Tor_FXC1 Λ) {R δ : ℝ} (hR : 0 < R) (hδ : 0 < δ) (hδ1 : δ < 1)
     (hRδ : R ≤ δ * (f / 4)) :
     Nonempty (@KleinerLottApprox (Tor_FXC1 Λ) E3

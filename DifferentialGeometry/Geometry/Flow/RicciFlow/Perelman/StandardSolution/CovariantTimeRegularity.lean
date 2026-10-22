@@ -8,7 +8,7 @@ noncomputable section
 open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff BigOperators
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
@@ -135,4 +135,4 @@ theorem normSq0S_contDiffOn_of_basis {ι : Type*} [Fintype ι] [DecidableEq ι] 
   intro t ht
   rw [normSq0S_eq_coord (g t) x s basis (B t) (hB t ht)]
   rfl
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

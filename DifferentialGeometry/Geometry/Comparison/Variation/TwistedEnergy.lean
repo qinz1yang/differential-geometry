@@ -12,10 +12,8 @@ open DifferentialGeometry.Geometry.Riemannian.Geodesic
 
 namespace DifferentialGeometry.Geometry.Riemannian
 
-
 def IsTwistedPath {M : Type*} (F : M → M) (L : ℝ) (c : ℝ → M) : Prop :=
   c L = F (c 0)
-
 
 def IsTwistedVariation {M : Type*} (F : M → M) (L ε : ℝ) (f : ℝ → ℝ → M) : Prop :=
   ∀ s ∈ Ioo (-ε) ε, IsTwistedPath F L (f s)
@@ -23,7 +21,6 @@ def IsTwistedVariation {M : Type*} (F : M → M) (L ε : ℝ) (f : ℝ → ℝ �
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-
 
 def SmoothNearInterval (c : ℝ → M) (L : ℝ) : Prop :=
   ∃ U : Set ℝ, IsOpen U ∧ Icc 0 L ⊆ U ∧ ContMDiffOn 𝓘(ℝ, ℝ) I ∞ c U

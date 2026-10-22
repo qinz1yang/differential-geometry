@@ -1,19 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BackwardTraceScalarControl_P6L
 
-/-!
-# G1 footprint 时间窗改形（`_P6L′`）：`BackwardTraceScalarControl:105/168` 的 `[u, t]` 窗口形（`_P6N`）
-
-rev1 §R2 改形标记 / P6A3 HANDOVER [V]：`BTSC:105_P6L` 的 `hslabs` 按整段 event slab
-`Ioo (time i.castSucc) (time i.succ)` 求值，但 Lipschitz 论证只用 `[v, time i.succ] ⊆ [u, t]`
-（`BackwardTraceScalarTime:16` 内部经 `inv_max_scalar_sub_terminal_le` 用整段；改走树内
-`TerminalLimitMetric.inv_max_scalar_sub_terminal_le_on_time_window`，同
-`BackwardTraceScalarControl/TimeLocal` 的 private 引理）。本文件把 `hslabs` / `hcurrent` / `hfinal`
-三个 footprint 前提都加窗口 guard `a ≤ v`（`a` = 窗口起点，`168′` 中 `a = u`）：
-* `hslabs`：`∀ v ∈ Ioo (time i.castSucc) (time i.succ), a ≤ v → …`（⇔ `v ∈ Ioo (max … a) …`）；
-* `hcurrent` / `hfinal`：`∀ v ∈ Ioo (time k) t, a ≤ v → …`。
-无具名新 Prop；结论与 `_P6L` 逐字。consumer：全 slab 形（`_P6L` 前提）⇒ 窗口形（丢 guard）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -22,7 +8,7 @@ open Set
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff NNReal Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -41,7 +27,7 @@ private theorem le_two_mul_of_abs_inv_max_sub_le_P6N {M R Rt Δ : ℝ} {C : ℝ�
 
 private theorem lipschitzOnWith_inv_max_scalar_Icc_P6N {P : OrientedThreeStage.{u}}
     {D : RealTimeInterval} {S : SolutionOn (I := ThreeModel) (M := P.Carrier) D}
-    (hS : DifferentialGeometry.PDE.RicciFlow.IsSolutionOn S) {a b q : ℝ} {C : ℝ≥0}
+    (hS : DifferentialGeometry.RicciFlow.IsSolutionOn S) {a b q : ℝ} {C : ℝ≥0}
     (hq : 0 < q) (hsub : Icc a b ⊆ D.carrier) (x : P.Carrier)
     (hbound : ∀ v ∈ Ioo a b, q < S.scalar v x →
       |derivWithin (fun w => S.scalar w x) (Iic v) v| ≤ C * S.scalar v x ^ 2) :
@@ -62,9 +48,6 @@ namespace BackwardPointTrace
 
 variable {K : ObservedHistory.{u}}
 
-/-- 树内 `BackwardTraceScalarControl/TimeLocal` 的 private
-`inv_max_scalar_sub_endpoint_le_on_time_window` 的副本：首段从实际时刻 `v` 起，后续段整段
-（均在 `[v, time last]` 内）。 -/
 theorem inv_max_scalar_sub_endpoint_le_on_time_window_P6N
     {H : ObservedHistory.{u}} {first last : Fin (H.eventCount + 1)} {hle : first ≤ last}
     {endpoint : (H.stage last).Carrier} (A : BackwardPointTrace H first last hle endpoint)
@@ -106,7 +89,6 @@ theorem inv_max_scalar_sub_endpoint_le_on_time_window_P6N
   dsimp only [B, restrictFirst] at htail
   nlinarith
 
-/-- 当前 stage 的 Lipschitz 段，取任意起点 `c ∈ [max (time k) a, t]`（窗口形 `hcurrent`/`hfinal`）。 -/
 private theorem lipschitzOnWith_inv_max_stageMetric_scalar_window_P6N
     (k : Fin (K.eventCount + 1)) (x : (K.stage k).Carrier) {Ctime : ℝ≥0} {qcan q t a c : ℝ}
     (hq : 0 < q) (hqcan : qcan ≤ q) (hkc : K.time k ≤ c) (hac : a ≤ c)
@@ -142,8 +124,6 @@ private theorem lipschitzOnWith_inv_max_stageMetric_scalar_window_P6N
       (fun v hv hR => hcurrent i x rfl HEq.rfl v ⟨hkc.trans_lt hv.1, hv.2⟩ (hac.trans hv.1.le)
         (hqcan.trans_lt hR))
 
-/-- **`_P6N`（`BTSC:105` 窗口形）**：`_P6L` 版的 `hslabs`/`hcurrent`/`hfinal` 加窗口 guard `a ≤ v`
-（`a ≤ v₀`，`v₀` 为求值时刻）。结论与 `_P6L` 逐字。 -/
 theorem inv_max_stageMetric_scalar_sub_le_of_derivativeBoundBefore_window_P6N
     {first k : Fin (K.eventCount + 1)} {hle : first ≤ k} {x : (K.stage k).Carrier}
     (A : BackwardPointTrace K first k hle x) {Ctime : ℝ≥0} {qcan q t a : ℝ}
@@ -227,8 +207,6 @@ private theorem lt_time_succ_of_activeStage_eq_P6N (t : Icc (0 : ℝ) H.toHistor
   rw [he] at h
   exact h
 
-/-- **`_P6N`（`BTSC:168` 窗口形）**：`_P6L` 版的三个 footprint 前提只在时间窗 `[u, t]` 内要
-（guard `(u : ℝ) ≤ v`）。结论与 `_P6L` 逐字。 -/
 theorem scalar_le_two_mul_of_backwardPointTrace_of_derivative_bounds_window_P6N
     {Ctime : ℝ≥0} {qcan M : ℝ} {u t : Icc (0 : ℝ) H.toHistory.horizon} (hut : u ≤ t)
     {p : (H.toHistory.stage (H.toHistory.activeStage t)).Carrier}
@@ -276,14 +254,6 @@ theorem scalar_le_two_mul_of_backwardPointTrace_of_derivative_bounds_window_P6N
   have hC : 0 ≤ (Ctime : ℝ) * M := mul_nonneg Ctime.coe_nonneg hM.le
   nlinarith
 
-/-- consumer：`BTSC:168_P6L`（全 slab footprint 形）由窗口形推回（丢 guard）。 -/
-example : type_of% @scalar_le_two_mul_of_backwardPointTrace_of_derivative_bounds_P6L.{u} := by
-  intro H Ctime qcan M u t hut p A hslabs hcurrent hfinal hM hqcan hscalar htime
-  exact H.scalar_le_two_mul_of_backwardPointTrace_of_derivative_bounds_window_P6N hut A
-    (fun i hf hl v hv _ hR => hslabs i hf hl v hv hR)
-    (fun j y hj hy v hv _ hR => hcurrent j y hj hy v hv hR)
-    (fun h y ht hy v hv _ hR => hfinal h y ht hy v hv hR) hM hqcan hscalar htime
-
 end RetainedCoreHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

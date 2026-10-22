@@ -3,7 +3,7 @@ import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.ReloweringD
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry.TensorMetric
   (reLower reLowerPair)
@@ -63,4 +63,4 @@ theorem covDiv_sdecFlux_add_sdecRem_eq
     ContMDiffSection.coe_sub, Pi.sub_apply]
   abel
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

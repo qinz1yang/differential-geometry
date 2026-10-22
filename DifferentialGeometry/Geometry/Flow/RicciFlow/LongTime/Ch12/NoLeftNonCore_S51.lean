@@ -1,29 +1,18 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.RealCutDecomposition_S31
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ThinBoundaryBoundary_S39
 
-/-!
-# CH12-S51 G1: a non-core block of the real cut owns no left torus
-
-For the real cut `sliceDec_S28 D ht C` of the component `C`, a block `j` that is not the core block
-of any core `c` with `coreComp c = C` owns no left torus `σ_i(·, -1/2)`: otherwise the block, being an
-open piece of the cut carrier, contains a point `σ_i(t', -ψ y)` (`0 < y < 1`) of the left half
-collar, whose `rmapK` image `σ_i(t', -y)` lies in the core interior image
-(`stageCollar_neg_mem_core_S19` + `corePhi_boundary_zeroSet_S28` + collar injectivity), contradicting
-`blockCore_complement_S31`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold TopologicalSpace DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.Topology.Manifold DifferentialGeometry.Geometry.Hyperbolic GC.Endpoint
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology GC.LongTime GC.Topology
+  DifferentialGeometry.Topology.Manifold DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold
+  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.Topology
 open scoped Manifold ContDiff
 
 universe u
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 section Generic
 
@@ -33,7 +22,6 @@ theorem mem_signedSource_S51 {s : ℝ} (p : Torus) (h1 : -1 < s) (h2 : s < 1) :
     (p, s) ∈ signedCollarSource := by
   simp only [signedCollarSource, Set.mem_ofPred_eq]; exact ⟨h1, h2⟩
 
-/-- Two collars of the family agree on `(p, 0)` and `(t', s)` only if same torus and `s = 0`. -/
 theorem collar_eq_zero_S51 {k i : Fin F.count} {p t' : Torus} {s : ℝ} (h1 : -1 < s) (h2 : s < 1)
     (h : F.collar k (p, 0) = F.collar i (t', s)) : k = i ∧ s = 0 := by
   have hs0 : (p, (0 : ℝ)) ∈ (F.collar k).source := by
@@ -47,17 +35,16 @@ theorem collar_eq_zero_S51 {k i : Fin F.count} {p t' : Torus} {s : ℝ} (h1 : -1
   · exact absurd h (fun h' => Set.disjoint_left.mp (F.disjoint hki) ((F.collar k).map_source hs0)
       (h' ▸ (F.collar i).map_source hs1))
 
-/-- A point of the left half collar of `σ_i`, near a left-torus point lying in an open `U`. -/
 theorem exists_left_interior_pt_S51 (i : Fin F.count) (t : Torus)
     {U : Set (cutCarrier_C2a F).Carrier} (hU : IsOpen U)
     (hx : sideTorus_C2a F i hL_C2a t ∈ U) :
     ∃ y : ℝ, 0 < y ∧ y < 1 ∧ ∃ z ∈ U, z ∈ (cutCarrier_C2a F).interior ∧
       rmapK_S12 F z = F.collar i (t, -y) := by
-  have hcoord : ∀ y : ℝ, 0 ≤ y → (halfSpaceOneLift y).val 0 = y := fun y hy => GC.LongTime.CuspP1.lift_height_CPA2 hy
+  have hcoord : ∀ y : ℝ, 0 ≤ y → (halfSpaceOneLift y).val 0 = y := fun y hy => DifferentialGeometry.RicciFlow.LongTime.lift_height_CPA2 hy
   have hcont : ContinuousOn
       (fun y : ℝ => sideCollar_S12 F i hL_C2a (t, halfSpaceOneLift y)) (Iio 1) := by
     refine (sideCollar_S12 F i hL_C2a).contMDiffOn.continuousOn.comp
-      (Continuous.continuousOn (continuous_const.prodMk GC.LongTime.CuspP1.continuous_halfSpaceOneLift_CPA2)) ?_
+      (Continuous.continuousOn (continuous_const.prodMk DifferentialGeometry.RicciFlow.LongTime.continuous_halfSpaceOneLift_CPA2)) ?_
     intro y hy
     change max y 0 < 1
     exact max_lt hy one_pos
@@ -116,13 +103,12 @@ end Generic
 
 section Slice
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g} {K : ℕ}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
   {cores : PersistentHyperbolicCores F K} {t : ℝ}
   (D : TruncatedCutData_IF4 cores t) (ht : cores.start ≤ t)
   (hdom : ∀ i, range (D.truncation i).inclusion ⊆ (cores.domain i t : Set (cores.model i).Carrier))
 
 omit hdom in
-/-- A core boundary point of a core in `C` lies in the seam set of `C`'s family. -/
 theorem corePhi_mem_zeroSet_S51
     (C : ConnectedComponents (postStage F.observation t).toClosedOrientedManifold.Carrier)
     (hdom : ∀ i, range (D.truncation i).inclusion ⊆ (cores.domain i t : Set (cores.model i).Carrier))
@@ -137,8 +123,6 @@ theorem corePhi_mem_zeroSet_S51
   rw [hzz]; exact h
 
 include hdom in
-/-- **G1b.** A block `j` of the real cut of `C` which is not the core block of any core `c` with
-`coreComp c = C` owns no left torus. -/
 theorem noleft_of_noncore_S51
     (C : ConnectedComponents (postStage F.observation t).toClosedOrientedManifold.Carrier)
     (j : Fin (sliceDec_S28 D ht C).components.count)
@@ -190,4 +174,4 @@ theorem noleft_of_noncore_S51
 
 end Slice
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

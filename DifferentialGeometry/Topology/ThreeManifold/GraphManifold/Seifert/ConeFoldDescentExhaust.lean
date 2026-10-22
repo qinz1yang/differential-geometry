@@ -1,32 +1,12 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldDescentSurj
 
-/-!
-# An exhaustion function of the filled base
-
-The profile `G = coneProfile K`, `G(t) = 1/2 + 2t²/(t² + K)`, has the explicit inverse
-`innerInv K ρ = √(K (ρ - 1/2)/(5/2 - ρ))` on `t ≥ 0` (`innerInv_coneProfile`), and the final outer
-profile `R∞ = outerProfile K Y₁ Y₂`, which is `3/2 + G(√K - A/(1 + y))` for `y ≥ Y₂`,
-`A = (√K - Y₂)(1 + Y₂)`, has the explicit inverse
-`outerInv K Y₂ r = A/(√K - innerInv K (r - 3/2)) - 1` there (`outerInv_outerProfile`); both
-inverses are smooth and strictly increasing. With the ramp
-`rampFn a t = t · step(a, a + 1)(t)` (zero for `t ≤ a`, equal to `t` for `t ≥ a + 1`) the
-exhaustion of the filled base `{‖u‖ < 3, ‖u + 3/2‖ > 1/2}` is
-`exhaust u = rampFn (log (Y₂ + 1)) (log (outerInv ‖u‖))
-  + rampFn (-log (Y₂/2)) (-log (innerInv ‖u + 3/2‖))`,
-each term cut off by an `if` where the inverse is not defined. It is smooth on the filled base
-(`contDiffOn_exhaust`), invariant under conjugation, nonnegative, equal to `log y` on the outer
-cusp (`outerExhaust_outerProfile`) and to `-log η₀` on the inner cusp (`innerExhaust_coneProfile`),
-and its sublevel sets stay in `{‖u‖ ≤ R∞(Y_R), ‖u + 3/2‖ ≥ G(η_R)}`
-(`le_of_outerExhaust_le`, `le_of_innerExhaust_le`).
--/
-
 set_option autoImplicit false
 noncomputable section
 open Complex Set Filter Topology
-open DifferentialGeometry GC.GraphManifold GC.Geometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Geometry
 open scoped ContDiff ComplexConjugate Manifold
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 def innerInv (K ρ : ℝ) : ℝ := Real.sqrt (K * (ρ - 1 / 2) / (5 / 2 - ρ))
 
@@ -429,4 +409,4 @@ theorem contDiffOn_exhaust : ContDiffOn ℝ ∞ D.exhaust filledBase := fun _ hu
 
 end ConeShape.FoldData
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

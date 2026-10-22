@@ -9,7 +9,7 @@ noncomputable section
 open Set
 open scoped Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.TubeSystem
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.TubeSystem
 
 variable {M : Type*} [TopologicalSpace M] (T : TubeSystem M)
 
@@ -188,4 +188,4 @@ theorem pairwise_disjoint_range_boundarySphere :
   rintro x ⟨z,hz⟩ ⟨w,hw⟩
   exact hbc ((T.boundarySphere_eq_iff b c z w).mp (hz.trans hw.symm)).1
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.TubeSystem
+end DifferentialGeometry.RicciFlow.Surgery.Topology.TubeSystem

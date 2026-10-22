@@ -68,7 +68,7 @@ theorem isPreconnected_biUnion_riemannianBallOf_chain (g : SmoothRiemannianMetri
 
 end DifferentialGeometry.Geometry.Metric
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 
 universe u
 
@@ -157,9 +157,9 @@ theorem TerminalLimitMetric.eventually_forall_scalar_bounds_of_scalar_mem_Ioc
     change metricScalarAt (G.flow.base.metric t) w ≤ 2 * Mx
     exact (le_max_right _ _).trans hle.le
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.TerminalCorePresentation
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.TerminalCorePresentation
 
 universe u
 
@@ -203,9 +203,9 @@ theorem subset_hornHalfRange_of_isPreconnected_of_scalar_gt (P : TerminalCorePre
   subst hee
   exact he'
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.TerminalCorePresentation
+end DifferentialGeometry.RicciFlow.Surgery.Topology.TerminalCorePresentation
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.RetainedCoreHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory
 
 universe u
 
@@ -410,4 +410,4 @@ theorem eventually_chain_backward_traces_of_mem_hornHalfRange :
     rw [hzz] at hmem
     exact hmem
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.RetainedCoreHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory

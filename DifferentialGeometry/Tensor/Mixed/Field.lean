@@ -9,7 +9,6 @@ import DifferentialGeometry.Bundle.Section
 noncomputable section
 namespace DifferentialGeometry
 
-
 open Bundle Set ContinuousLinearMap
 
 open scoped Manifold Topology Bundle ContDiff BigOperators

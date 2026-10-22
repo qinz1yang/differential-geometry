@@ -1,23 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BoundedCurvatureAtDistanceAnchor_P6L
 
-/-!
-# **窗口 BCAD**（O-CH11-P6ANCH G2w，后缀 `_P6L`）：P6GEO 的 `hscal` ⇐ 窗口切片二分前提
-
-lead 03:48：P6GEO（`Ch11/Dist/EndpointAssemblyC11G.lean`
-`exists_hgeom_of_K0_pinching_C11G`）把相对 `hdist` 的几何输入归约后，唯一剩下的曲率输入是
-BCAD 形 `hscal`（两分量：末 stage 窗口 `(s − T/R, s)` 内基点球中
-`x` 的 `R^{-1/2}`-球、event slab 内 trace 点的 `R^{-1/2}`-球上 `R ≤ C R_n`），与本车道 G2 的 `hbcad` 是同一
-事实（KL bounded curvature at bounded distance 在更早切片）。BCAD:375 只给固定 `σ`；本文件给**窗口一致**版：
-* 标准解比较常数 `η₃ Cup Lc` 在序列前取（`exists_scalar_metric_comparison_of_standard_close (1/2)`）；
-* 前提 `hW`（每个 `D T`，常数 `A ≥ 1, QB ≥ 0, Dcap, D₂` 先取，eventually）：每个窗口中心
-  （分量 1：基点球中 `x` 在窗口时刻 `τ`；分量 2：trace 点在 event slab 时刻 `t'`）有 (i) **中心曲率**
-  `R(center) ≤ A·R_n`（⇐ P6D2 G3 htraced 的 traced-region 曲率界 + pinching），(ii) **切片二分**：
-  中心的 `R_n^{-1/2}`-球内非 cap-window 高曲率点 `w` 有 SLT 型有界曲率（半径 `(2√A+1)/√R(w)`，
-  `≤ QB·R(w)`），cap-window 点有标准帽嵌入；
-* 结论 = `exists_hgeom_of_K0_pinching_C11G` 的 `hscal` **逐字形**，`C = A·(QB + 2Cup + 1)`。
-证明：逐点调 G2 的局部化二分 `scalar_le_of_rebase_capWindow_dichotomy_P6L`（`D = 1`）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -25,14 +7,12 @@ noncomputable section
 open Set Function Filter
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 
 universe u
 
-/-- **`_P6L`（窗口 BCAD）**：窗口切片二分前提 ⇒ P6GEO `exists_hgeom_of_K0_pinching_C11G` 的 `hscal`
-（逐字形）。 -/
 theorem ObservedHistory.hscal_of_window_dichotomy_P6L :
     ∃ η₃ Cup Lc : ℝ, 0 < η₃ ∧ 0 < Cup ∧ 0 < Lc ∧
     ∀ (Hs : ℕ → ObservedHistory.{u}) (s : ∀ n, Icc (0 : ℝ) (Hs n).horizon)
@@ -147,4 +127,4 @@ theorem ObservedHistory.hscal_of_window_dichotomy_P6L :
       (r := 2 * Lc * Real.sqrt (2 * A) + 1) hRn hA one_pos hQB hCup hLc (by linarith)
       (by linarith) hD₂ hB3e hP1 hP3 z hcen hz
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

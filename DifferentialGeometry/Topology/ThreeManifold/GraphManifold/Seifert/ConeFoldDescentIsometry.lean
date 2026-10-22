@@ -1,29 +1,13 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldDescentMap
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPantsGeometryIsometries
-
-/-!
-# The isometries of the cone-fold descent
-
-All deck isometries of the one-cone descent are composites of the flip `(x, y, s) ↦ (-x, y, -s)`
-(`foldFlip 0`, the lift of `σ₀`) and the maps `mobiusLogMap g t` (a Möbius map `g ∈ GL₂⁺(ℝ)` in
-the base and a translation by `t` in the fibre). `glOfDet A hA` turns a real matrix of positive
-determinant into an element of `GL₂(ℝ)` acting by `(a z + b)/(c z + d)` (`coe_glOfDet_smul`).
-The wall lifts are `wallOneLift = T_{2W} ∘ flip` with base map `σ₁` and fibre `s ↦ -s`, and
-`wallTwoLift t = M₂ ∘ flip` with `M₂ = [[1/4, 0], [1, 1/4]]`, base map `σ₂` when the second vertex
-is the cusp at `0` (centre `1/4`), and fibre `s ↦ t - s`; `fibreShift t` translates the fibre;
-`screwLift v β t` is the elliptic Möbius map about `v` with `coneDisc v ∘ R = e^{2iβ} coneDisc v`
-(`coneDisc_screwLift`), combined with the fibre translation `t`. Each is an isometry of the
-`.hyperbolicProduct` coordinate metric (`pullbackMetric_*`).
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPantsGeometryIsometries
 
 set_option autoImplicit false
 noncomputable section
 open Complex Set
-open DifferentialGeometry GC.Geometry
+open DifferentialGeometry DifferentialGeometry.Geometry
 open scoped Manifold ContDiff ComplexConjugate MatrixGroups UpperHalfPlane
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 def glOfDet (A : Matrix (Fin 2) (Fin 2) ℝ) (hA : 0 < A.det) : GL (Fin 2) ℝ :=
   Matrix.GeneralLinearGroup.mkOfDetNeZero A hA.ne'
@@ -68,9 +52,9 @@ theorem foldFlip_zero_apply (p : ModelCoordinates) :
   rw [foldFlip_apply]
   ext i
   fin_cases i
-  · simp [GC.Seifert.flipMap_zero]
-  · simp [GC.Seifert.flipMap_one]
-  · simp [GC.Seifert.flipMap_two]
+  · simp [DifferentialGeometry.Topology.ThreeManifold.Seifert.flipMap_zero]
+  · simp [DifferentialGeometry.Topology.ThreeManifold.Seifert.flipMap_one]
+  · simp [DifferentialGeometry.Topology.ThreeManifold.Seifert.flipMap_two]
 
 theorem coe_logPoint_foldFlip (p : ModelCoordinates) :
     (logPoint (foldFlip 0 p) : ℂ) = -conj (logPoint p : ℂ) := by
@@ -280,4 +264,4 @@ theorem coneDisc_screwLift (v : ℂ) (hv : 0 < v.im) (β t : ℝ) (p : ModelCoor
   rw [div_eq_iff hcsi]
   linear_combination (-((co : ℂ) + si * I)) * hprod
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

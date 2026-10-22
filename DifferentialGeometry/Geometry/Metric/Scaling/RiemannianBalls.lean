@@ -4,7 +4,7 @@ set_option autoImplicit false
 open scoped Manifold ContDiff
 open DifferentialGeometry
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -35,9 +35,4 @@ theorem normalized_buffer_inclusion (g : SmoothRiemannianMetric I M) (p : M)
   rw [normalized_buffer_ball g p r hr R]
   exact riemannianClosedBallOf_mono g p (mul_le_mul_of_nonneg_left hRS hr.le)
 
-#check DifferentialGeometry.edistOf_scale
-#check DifferentialGeometry.riemannianClosedBallOf_scaleMetric
-#check normalized_closedBall
-#check normalized_buffer_inclusion
-
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates
 import DifferentialGeometry.Analysis.Calculus.Derivative.Right
 import DifferentialGeometry.Geometry.Connection.LeviCivita.Christoffel.CorrectionContraction
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Phase.Flow
+
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false

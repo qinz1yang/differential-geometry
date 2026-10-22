@@ -22,7 +22,6 @@ open DifferentialGeometry.Geometry.Connection
 open scoped BigOperators Manifold ContDiff
 
 namespace DifferentialGeometry
-namespace PDE
 namespace RicciFlow
 namespace IntrinsicSpectral
 
@@ -32,7 +31,7 @@ open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 open DifferentialGeometry.Analysis.Sobolev.TensorHilbert
 open DifferentialGeometry.Analysis.Spectral.DeTurck
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.PDE.DeTurck.RicciLinearization
+open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E] [NeZero (Module.finrank Real E)]
@@ -818,7 +817,6 @@ theorem ricciDeTurckTopOrderBilinearPairing_inner
 
 end IntrinsicSpectral
 end RicciFlow
-end PDE
 end DifferentialGeometry
 
 end

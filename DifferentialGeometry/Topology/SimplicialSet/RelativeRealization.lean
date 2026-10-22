@@ -16,12 +16,10 @@ namespace DifferentialGeometry.SSet
 
 variable {A B X Y : _root_.SSet.{u}}
 
-
 def realizationToRange (f : A ⟶ X) :
     _root_.SSet.toTop.obj A ⟶ TopCat.of (Set.range (_root_.SSet.toTop.map f)) :=
   TopCat.ofHom ⟨fun a ↦ ⟨(_root_.SSet.toTop.map f) a, ⟨a, rfl⟩⟩,
     (_root_.SSet.toTop.map f).hom.continuous.subtype_mk _⟩
-
 
 @[reassoc (attr := simp)]
 theorem realizationToRange_inclusion (f : A ⟶ X) :
@@ -29,7 +27,6 @@ theorem realizationToRange_inclusion (f : A ⟶ X) :
       TopCat.ofHom (⟨Subtype.val, continuous_subtype_val⟩ :
         C(Set.range (_root_.SSet.toTop.map f), _root_.SSet.toTop.obj X)) =
       _root_.SSet.toTop.map f := rfl
-
 
 theorem isIso_realizationToRange (f : A ⟶ X) (hf : IsEmbedding (_root_.SSet.toTop.map f)) :
     IsIso (realizationToRange f) := by
@@ -98,7 +95,6 @@ variable {f : A ⟶ X} {g : B ⟶ Y} {a : A ⟶ B} {b : X ⟶ Y}
 
 include w
 
-
 theorem simplicialChainSquare :
     _root_.SSet.chainComplexMap f R ≫ _root_.SSet.chainComplexMap b R =
       _root_.SSet.chainComplexMap a R ≫ _root_.SSet.chainComplexMap g R := by
@@ -108,19 +104,16 @@ theorem simplicialChainSquare :
       (((_root_.SSet.chainComplexFunctor (ModuleCat.{u} k)).obj R).map g)
   rw [← CategoryTheory.Functor.map_comp, ← CategoryTheory.Functor.map_comp, w]
 
-
 def relativeSimplicialChainMap :
     cokernel (_root_.SSet.chainComplexMap f R) ⟶ cokernel (_root_.SSet.chainComplexMap g R) :=
   cokernel.map _ _ (_root_.SSet.chainComplexMap a R) (_root_.SSet.chainComplexMap b R)
     (simplicialChainSquare R w)
-
 
 @[reassoc (attr := simp)]
 theorem relativeSimplicialProjection :
     cokernel.π (_root_.SSet.chainComplexMap f R) ≫ relativeSimplicialChainMap R w =
       _root_.SSet.chainComplexMap b R ≫ cokernel.π (_root_.SSet.chainComplexMap g R) :=
   cokernel.π_desc _ _ _
-
 
 theorem realizationRange_mapsTo :
     Set.MapsTo (_root_.SSet.toTop.map b) (Set.range (_root_.SSet.toTop.map f))

@@ -11,18 +11,13 @@ import DifferentialGeometry.Geometry.Comparison.LineSplitting
 import DifferentialGeometry.Geometry.Metric.Approximation.IsometricKleinerLottApproximation
 import DifferentialGeometry.Geometry.Comparison.Splitting.AffineFunctionNormalForm
 
-/-!
-The intrinsic product of the Euclidean plane and a small flat circle carries physical
-plane coordinates and a nonempty positive halfspace collar.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Bundle Manifold DifferentialGeometry DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Collapse
-open GC.MetricGeometry Set Metric DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.MetricGeometry Set Metric DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
@@ -64,7 +59,6 @@ theorem edgePlaneCircleMetricNorm : IsMetricNorm edgePlaneCircleMetric :=
 def edgePlaneCircleHalfspace : Set M := {p | p.1 1 ≤ 0}
 def edgePlaneCircleRho : M → ℝ := fun _p => 1
 def edgePlaneCircleHeight : M → ℝ := fun p => max (p.1 1) 0
-
 
 private theorem edgePlaneCircle_euclideanDistance (x y : EuclideanSpace ℝ (Fin 2)) :
     riemannianEDistOf (euclideanMetric (E := EuclideanSpace ℝ (Fin 2))) x y =

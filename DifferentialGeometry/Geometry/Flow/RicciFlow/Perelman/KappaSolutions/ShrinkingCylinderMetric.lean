@@ -1,10 +1,9 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CylinderAxialNormalization
 
-
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Manifold Set
 open DifferentialGeometry.Geometry
@@ -13,14 +12,12 @@ open scoped Manifold ContDiff
 private local instance shrinkingCylinderSphereDimension :
     Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 
-
 def scalarOneShrinkingCylinderMetric (s : ℝ) (hs : s < 1) :
     SmoothRiemannianMetric SpatialNeckCylinderModel SpatialNeckCylinder :=
   DifferentialGeometry.Diffeomorph.pullbackMetric
     (scaleMetric (2 * (1 - s)) (mul_pos (by norm_num) (sub_pos.mpr hs)) unitCylinderMetric)
     (cylinderAxialScale (Real.sqrt (2 * (1 - s)))
       (ne_of_gt (Real.sqrt_pos.mpr (mul_pos (by norm_num) (sub_pos.mpr hs))))).symm
-
 
 theorem scalarOneShrinkingCylinderMetric_inner (s : ℝ) (hs : s < 1)
     (y : SpatialNeckSphere) (z : ℝ) (v w : TangentSpace (𝓡 2) y) (a b : ℝ) :
@@ -63,7 +60,6 @@ theorem scalarOneShrinkingCylinderMetric_inner (s : ℝ) (hs : s < 1)
         (c * ((Real.sqrt c)⁻¹ * (Real.sqrt c)⁻¹)) * (a * b) := by ring
     _ = _ := by rw [hcoefficient]; ring
 
-
 theorem scalarOneShrinkingCylinderMetric_zero :
     scalarOneShrinkingCylinderMetric 0 (by norm_num) = doubleSphereCylinderMetric := by
   apply SmoothRiemannianMetric.ext_inner
@@ -72,4 +68,4 @@ theorem scalarOneShrinkingCylinderMetric_zero :
   apply Eq.trans _ (doubleSphereCylinderMetric_inner y z v w a b).symm
   ring
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

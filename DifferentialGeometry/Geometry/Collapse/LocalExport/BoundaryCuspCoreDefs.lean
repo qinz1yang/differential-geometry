@@ -1,42 +1,12 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedOriginalMap
 
-/-!
-# BCG06, G1: the global cusp core and front, marker division (lane BCG6-K)
-
-Draft 61 §4.1–§4.2, disposition D61-9, blueprint BCG06 (master207B). KERNEL form: the chain map
-`C.E` does not exist yet, so the core and the front are defined for ARBITRARY functions
-`u v : W → ℝ` (bound later to `(u_b, v_b) := J_b ∘ C.E`), and BCG04 / BCG05 enter as explicit
-numerical premises:
-
-* (BI)  `|u x - (P.block b x).1| < εd ∧ |v x - (P.block b x).2| < εd` at the point in question;
-* (BFM) `v = 1` on `Safe_b = P.safeBand_BAUGA b` (band membership AND `32 ≤ η_b ≤ 78`).
-
-Definitions (GLOBAL subsets of `W`, no localisation):
-
-* `cuspNbhd35_BCG6K`: the open intrinsic `35`-neighbourhood of `∂_b W`;
-* `cuspCore_BCG6K`  = `N₃₅(∂_b W) ∪ {v ≥ .9 ∧ u ≤ 40 v}` (BCG06.a);
-* `cuspFront_BCG6K` = `{v ≥ .9 ∧ u = 40 v}` (BCG06.b).
-
-Results:
-
-* `block_fst_eq_mul_BCG6K`: everywhere on `W`, `(P.block b x).1 = η_b x · (P.block b x).2`;
-* marker division (BCG06.c, at EVERY point of `W`): `v ≥ .9` puts the point in the original
-  collar band with original marker `> .9 - εd` (`mem_collarBand_of_marker_BCG6K`);
-  `u ≤ 40 v` gives `η_b < 40 + 41 εd / (.9 - εd)` (`height_lt_of_marked_BCG6K`); `u = 40 v`
-  gives `|η_b - 40| < 41 εd / (.9 - εd) < .001` (`abs_height_sub_forty_lt_BCG6K`);
-* the `N₃₅` geometry: first exit (`exists_height_lt_of_mem_cuspNbhd35_BCG6K`) and the vertical
-  path (`mem_cuspNbhd35_of_height_le_BCG6K`);
-* the strict-marker equivalence (`cuspCore_eq_strict_BCG6K`, `cuspFront_eq_strict_BCG6K`) and
-  the front localisation (`front_localization_BCG6K`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
 open scoped Manifold ContDiff Topology ENNReal
-open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold
   DifferentialGeometry.Analysis DifferentialGeometry.Geometry.Riemannian
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -50,21 +20,15 @@ namespace BoundaryCollarPacket
 
 variable (P : BoundaryCollarPacket W g K A w₀ ε) (b : Fin P.cusp.count)
 
-/-- The open intrinsic `35`-neighbourhood `N₃₅(∂_b W)` of the boundary component `b`. -/
 def cuspNbhd35_BCG6K : Set W.Carrier :=
   {x | ∃ y ∈ P.cusp.component b, riemannianEDistOf g y x < ENNReal.ofReal 35}
 
-/-- **The cusp core (BCG06.a)**, a GLOBAL subset of `W`:
-`C_b = N₃₅(∂_b W) ∪ {v ≥ .9 ∧ u ≤ 40 v}` for the boundary pair `(u, v)`. -/
 def cuspCore_BCG6K (u v : Fin P.cusp.count → W.Carrier → ℝ) : Set W.Carrier :=
   P.cuspNbhd35_BCG6K b ∪ {x | (9 / 10 : ℝ) ≤ v b x ∧ u b x ≤ 40 * v b x}
 
-/-- **The cusp front (BCG06.b)**, a GLOBAL subset of `W`: `H_b = {v ≥ .9 ∧ u = 40 v}`. -/
 def cuspFront_BCG6K (u v : Fin P.cusp.count → W.Carrier → ℝ) : Set W.Carrier :=
   {x | (9 / 10 : ℝ) ≤ v b x ∧ u b x = 40 * v b x}
 
-/-- The first component of the actual collar block is the height times the marker, everywhere
-on `W` (both vanish off the band). -/
 theorem block_fst_eq_mul_BCG6K (x : W.Carrier) :
     (P.block b x).1 = P.height b x * (P.block b x).2 := by
   by_cases hx : x ∈ P.collarBand_BAUGA b
@@ -72,8 +36,6 @@ theorem block_fst_eq_mul_BCG6K (x : W.Carrier) :
   · rw [P.block_eq_zero_of_notMem_collarBand_BAUGA b hx]
     simp
 
-/-- Marker division, first step: `v ≥ .9` and the BCG04 error `< εd < .9` give the original
-marker `> .9 - εd`, so the point lies in the original collar band with `20 < η_b < 90`. -/
 theorem mem_collarBand_of_marker_BCG6K {v : W.Carrier → ℝ} {εd : ℝ} {x : W.Carrier}
     (hεd : εd < 9 / 10) (hv : |v x - (P.block b x).2| < εd) (h9 : (9 / 10 : ℝ) ≤ v x) :
     9 / 10 - εd < (P.block b x).2 ∧ x ∈ P.collarBand_BAUGA b ∧
@@ -88,8 +50,6 @@ theorem mem_collarBand_of_marker_BCG6K {v : W.Carrier → ℝ} {εd : ℝ} {x : 
     (η := P.height b) (x := x) hne
   exact ⟨hlt, hmem.1, hmem.2.1, hmem.2.2⟩
 
-/-- Marker division, inequality case (BCG06.c): `v ≥ .9` and `u ≤ 40 v` give
-`η_b < 40 + 41 εd / (.9 - εd)`. -/
 theorem height_lt_of_marked_BCG6K {u v : W.Carrier → ℝ} {εd : ℝ} {x : W.Carrier}
     (hεd : εd < 9 / 10) (hu : |u x - (P.block b x).1| < εd) (hv : |v x - (P.block b x).2| < εd)
     (h9 : (9 / 10 : ℝ) ≤ v x) (hle : u x ≤ 40 * v x) :
@@ -106,8 +66,6 @@ theorem height_lt_of_marked_BCG6K {u v : W.Carrier → ℝ} {εd : ℝ} {x : W.C
   · nlinarith
   · nlinarith
 
-/-- Marker division, equality case (BCG06.c, (Loc)): `v ≥ .9` and `u = 40 v` give
-`|η_b - 40| < 41 εd / (.9 - εd)`. -/
 theorem abs_height_sub_forty_lt_BCG6K {u v : W.Carrier → ℝ} {εd : ℝ} {x : W.Carrier}
     (hεd : εd < 9 / 10) (hu : |u x - (P.block b x).1| < εd) (hv : |v x - (P.block b x).2| < εd)
     (h9 : (9 / 10 : ℝ) ≤ v x) (heq : u x = 40 * v x) :
@@ -123,13 +81,11 @@ theorem abs_height_sub_forty_lt_BCG6K {u v : W.Carrier → ℝ} {εd : ℝ} {x :
   rw [lt_div_iff₀ hpos]
   rcases abs_cases (P.height b x - 40) with ⟨h, hs⟩ | ⟨h, hs⟩ <;> rw [h] <;> nlinarith
 
-/-- The numerical form of (Loc): for `εd < 10⁻⁶`, `41 εd / (.9 - εd) < 1/1000`. -/
 theorem loc_constant_lt_BCG6K {εd : ℝ} (h : εd < 1 / 1000000) :
     41 * εd / (9 / 10 - εd) < 1 / 1000 := by
   rw [div_lt_iff₀ (by linarith)]
   nlinarith
 
-/-- (Loc), numerical: on the front `|η_b - 40| < 1/1000` and the point is in the band. -/
 theorem front_height_BCG6K {u v : Fin P.cusp.count → W.Carrier → ℝ} {εd : ℝ} {x : W.Carrier}
     (hεd : εd < 1 / 1000000) (hu : |u b x - (P.block b x).1| < εd)
     (hv : |v b x - (P.block b x).2| < εd) (hx : x ∈ P.cuspFront_BCG6K b u v) :
@@ -139,7 +95,6 @@ theorem front_height_BCG6K {u v : Fin P.cusp.count → W.Carrier → ℝ} {εd :
   exact (P.abs_height_sub_forty_lt_BCG6K b (by linarith) hu hv hx.1 hx.2).trans
     (loc_constant_lt_BCG6K hεd)
 
-/-- First exit: a point of `N₃₅(∂_b W)` is a collar point of height `< 35.01`. -/
 theorem exists_height_lt_of_mem_cuspNbhd35_BCG6K {x : W.Carrier}
     (hx : x ∈ P.cuspNbhd35_BCG6K b) :
     ∃ q ∈ cuspDomain, (P.cusp.collar b).toFun q = x ∧ q.2.val 0 < 3501 / 100 := by
@@ -163,7 +118,6 @@ theorem exists_height_lt_of_mem_cuspNbhd35_BCG6K {x : W.Carrier}
     linarith
   exact absurd hxy (not_lt.mpr ((ENNReal.ofReal_le_ofReal h35).trans h1))
 
-/-- Vertical path: a collar point of height `≤ 33` lies in `N₃₅(∂_b W)`. -/
 theorem mem_cuspNbhd35_of_height_le_BCG6K {p : CuspHalfSpace} (hp : p ∈ cuspDomain)
     (h33 : p.2.val 0 ≤ 33) : (P.cusp.collar b).toFun p ∈ P.cuspNbhd35_BCG6K b := by
   refine ⟨(P.cusp.collar b).toFun (p.1, halfZero), ?_, ?_⟩
@@ -181,7 +135,6 @@ theorem mem_cuspNbhd35_of_height_le_BCG6K {p : CuspHalfSpace} (hp : p ∈ cuspDo
     have hs0 := Real.sqrt_nonneg (1 + w₀)
     nlinarith
 
-/-- A band point of height `η_b < 32` lies in `N₃₅(∂_b W)` (contract `|η_b - z| < ε ≤ 1`). -/
 theorem mem_cuspNbhd35_of_mem_band_BCG6K {x : W.Carrier} (hx : x ∈ P.collarBand_BAUGA b)
     (h32 : P.height b x < 32) : x ∈ P.cuspNbhd35_BCG6K b := by
   obtain ⟨p, hp, rfl⟩ := hx
@@ -192,8 +145,6 @@ theorem mem_cuspNbhd35_of_mem_band_BCG6K {x : W.Carrier} (hx : x ∈ P.collarBan
 
 variable {b}
 
-/-- **Strict-marker equivalence for the core**: replacing `v ≥ .9` by `v > .9` does not change
-`C_b` (BCG05 on `Safe_b`, (Loc), and `N₃₅` below height `32`). -/
 theorem cuspCore_eq_strict_BCG6K {u v : Fin P.cusp.count → W.Carrier → ℝ} {εd : ℝ} (hεd : εd < 1 / 1000000)
     (hBI : ∀ x, |u b x - (P.block b x).1| < εd ∧ |v b x - (P.block b x).2| < εd)
     (hBFM : ∀ x ∈ P.safeBand_BAUGA b, v b x = 1) :
@@ -220,8 +171,6 @@ theorem cuspCore_eq_strict_BCG6K {u v : Fin P.cusp.count → W.Carrier → ℝ} 
     · exact Or.inl hN
     · exact Or.inr ⟨h9.le, hle⟩
 
-/-- **Strict-marker equivalence for the front**: replacing `v ≥ .9` by `v > .9` does not change
-`H_b`. -/
 theorem cuspFront_eq_strict_BCG6K {u v : Fin P.cusp.count → W.Carrier → ℝ} {εd : ℝ} (hεd : εd < 1 / 1000000)
     (hBI : ∀ x, |u b x - (P.block b x).1| < εd ∧ |v b x - (P.block b x).2| < εd)
     (hBFM : ∀ x ∈ P.safeBand_BAUGA b, v b x = 1) :
@@ -235,8 +184,6 @@ theorem cuspFront_eq_strict_BCG6K {u v : Fin P.cusp.count → W.Carrier → ℝ}
   · rintro ⟨h9, heq⟩
     exact ⟨h9.le, heq⟩
 
-/-- **Front localisation**: every front point lies in `Safe_b` with `|η_b - 40| < .001`, where
-`v = 1` and `u = 40`. -/
 theorem front_localization_BCG6K {u v : Fin P.cusp.count → W.Carrier → ℝ} {εd : ℝ} (hεd : εd < 1 / 1000000)
     (hBI : ∀ x, |u b x - (P.block b x).1| < εd ∧ |v b x - (P.block b x).2| < εd)
     (hBFM : ∀ x ∈ P.safeBand_BAUGA b, v b x = 1) {x : W.Carrier}

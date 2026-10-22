@@ -1,21 +1,12 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTerminalFiniteGeneration
-
-/-!
-# Actual generators of the compact pants surface
-
-The left and right open halves of the compact planar pants retract radially onto the two
-native hole circles. Their overlap is convex. The circle maps and their genuine bijective
-fundamental-group maps provide the geometric input for actual boundary generation.
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTerminalFiniteGeneration
 
 set_option autoImplicit false
 noncomputable section
-open Set DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open Set DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open DifferentialGeometry.Topology.VanKampen
 open scoped Topology ContinuousMap unitInterval ComplexConjugate
 universe u
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 section Radial
 variable (K : Set ℂ) (c : ℂ) (r : ℝ)
@@ -99,7 +90,6 @@ def radialAnnulusHomotopy (hr : 0 < r) (hS : Metric.sphere c r ⊆ K)
     apply Subtype.ext
     have hn : ‖x.1 - c‖ ≠ 0 := (hr.trans_le x.2.2).ne'
     simp [hn]
-
 
 def radialAnnulusHomotopyEquiv (hr : 0 < r) (hS : Metric.sphere c r ⊆ K)
     (hK : Convex ℝ K) : RadialAnnulus K c r ≃ₕ Circle where
@@ -212,7 +202,7 @@ theorem closedPantsLeftCircle_val (t : Circle) :
 
 theorem bijective_map_closedPantsLeftCircle (t : Circle) :
     Function.Bijective (FundamentalGroup.map closedPantsLeftCircle t) := by
-  rw [closedPantsLeftCircle, GC.Topology.fundamentalGroup_map_comp]
+  rw [closedPantsLeftCircle, DifferentialGeometry.Topology.fundamentalGroup_map_comp]
   exact (bijective_map_homeomorph closedPantsLeftRadialHomeomorph _).comp
     (bijective_map_radialAnnulusCircle _ _ _ (by norm_num)
       closedPantsLeftConvex_sphere convex_closedPantsLeftConvex t)
@@ -285,7 +275,7 @@ theorem closedPantsRightCircle_val (t : Circle) :
 
 theorem bijective_map_closedPantsRightCircle (t : Circle) :
     Function.Bijective (FundamentalGroup.map closedPantsRightCircle t) := by
-  rw [closedPantsRightCircle, GC.Topology.fundamentalGroup_map_comp]
+  rw [closedPantsRightCircle, DifferentialGeometry.Topology.fundamentalGroup_map_comp]
   exact (bijective_map_homeomorph closedPantsRightRadialHomeomorph _).comp
     (bijective_map_radialAnnulusCircle _ _ _ (by norm_num)
       closedPantsRightConvex_sphere convex_closedPantsRightConvex t)
@@ -294,7 +284,6 @@ instance pathConnectedSpace_closedPantsRight : PathConnectedSpace ↥closedPants
   have := pathConnectedSpace_radialAnnulus _ _ _ (by norm_num)
     closedPantsRightConvex_sphere convex_closedPantsRightConvex
   exact closedPantsRightRadialHomeomorph.pathConnectedSpace
-
 
 def closedPantsStrip : Set ℂ :=
   {z | ‖z‖ ≤ 3 ∧ z.re < 1 / 2 ∧ -(1 / 2) < z.re}
@@ -364,4 +353,4 @@ instance pathConnectedSpace_closedPants : PathConnectedSpace ClosedPants := by
         by norm_num [closedPantsLeft], by norm_num [closedPantsRight]⟩
 
 end CompactPants
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

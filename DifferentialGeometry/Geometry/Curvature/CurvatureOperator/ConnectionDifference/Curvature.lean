@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Ricci.Basic
+
 open DifferentialGeometry.Geometry.Curvature
 
 open DifferentialGeometry.Geometry.Connection

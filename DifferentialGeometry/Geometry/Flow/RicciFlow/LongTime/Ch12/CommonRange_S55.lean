@@ -2,21 +2,14 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.WindowSurvivor
 
 set_option autoImplicit false
 
-/-! # CH12-S55 G3b: two survivor lifts of one history over a common stage range.
-Used for the junction `t₀ = t_{j+1}` of `persistentModelPatch_of_windows_S55` (windows `j`, `j+1`
-lifted in one history by `lift_uniform_S55`, brought to the range `[max first, min last]` by
-`survivorRestrict_S49`). -/
-
 noncomputable section
 open Set DifferentialGeometry
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-/-- The common range is nonempty as soon as one stage `c` lies in both ranges; the restricted
-lifts are smooth on `S` and have the same survivor-map values at every stage of the common range. -/
 theorem common_range_lift_S55 (K : ObservedHistory.{u}) {X : Type*} [TopologicalSpace X]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) X] (S : Set X)
     {f₁ l₁ f₂ l₂ : Fin (K.eventCount + 1)} (o₁ : f₁ ≤ l₁) (o₂ : f₂ ≤ l₂)
@@ -46,4 +39,4 @@ theorem common_range_lift_S55 (K : ObservedHistory.{u}) {X : Type*} [Topological
     fun j hj1 hj2 x => backwardSurvivorMap_survivorRestrict_S49 K o₁ o hf₁ hl₁ j hj1 hj2 (φ₁ x),
     fun j hj1 hj2 x => backwardSurvivorMap_survivorRestrict_S49 K o₂ o hf₂ hl₂ j hj1 hj2 (φ₂ x)⟩
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

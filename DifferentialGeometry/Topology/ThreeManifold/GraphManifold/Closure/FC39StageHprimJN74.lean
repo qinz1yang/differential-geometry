@@ -2,39 +2,21 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39Sta
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageFaceDisjointJN74
 import DifferentialGeometry.Topology.Manifold.LinearChartMaps74
 
-/-!
-# Draft 74, the endpoint primitives `hprim` from the face equation (W level)
-
-Lane S-JUNCTIONS (by S-JUNCTIONS5), G32 (suffix `_JN74`). On any rows without cusp pieces:
-
-* `exists_edge_tube_JN74`: a neighbourhood of an endpoint `c` of the edge base such that the
-  whole disks over it lie in a given open set containing the disk over `c` (properness);
-* `label_eq_of_disk_JN74`: two residual faces containing the same (nonempty) end disk are equal;
-* `mfderiv_ne_zero_of_eq_JN74`: if the face function of the label is `b ∘ q₁` near the end disk
-  (`b` smooth near the endpoint) then `db(c) ≠ 0` (the face function is regular on the face);
-* `hprim_of_eq_JN74`: the whole EDP05 primitives at an endpoint (b smooth on `U ∋ e`, `db(e) ≠ 0`,
-  `C₂ ∩ U = {b ≥ 0}`, `h_F = b ∘ q₁` on an open set containing the rim): from the equation
-  `h_F = b ∘ q₁` on the face neighbourhood, the face model `exists_faceModel_JN74`, and
-  `c ∈ C₂ ↔ the disk over c meets M₂` (`hCM`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 variable {W : CompactCarrier.{u}}
 
-/-- **Tube lemma for the edge bundle**: if the disk over `c` lies in an open set `Ω`, so do the
-disks over a neighbourhood of `c` (`EdgeBundle.proper`). -/
 theorem exists_edge_tube_JN74 (P : EdgeBundle W) {Ω : Set W.Carrier} (hΩ : IsOpen Ω)
     {c : P.Base} (hc : P.disk c ⊆ Ω) :
     ∃ V : TopologicalSpace.Opens P.Base, c ∈ V ∧ ∀ c' ∈ V, P.disk c' ⊆ Ω := by
@@ -82,12 +64,10 @@ variable {n : ℕ} {E : BoundaryTori W n} {A : SmoothStageGeometry74 W E} {D : S
 namespace StageCutRows74
 
 open DifferentialGeometry.Topology.Handle in
-/-- **Every end disk is nonempty**. -/
 theorem disk_nonempty_JN74 (c : R.edge.Base) : (R.edge.disk c).Nonempty := by
   obtain ⟨φ, -, hφ⟩ := R.edge.fibre_disk c
   exact ⟨φ ⟨0, by simp⟩, hφ ▸ mem_range_self _⟩
 
-/-- **Two residual faces containing the same end disk are equal**. -/
 theorem label_eq_of_disk_JN74 [IsEmpty (Fin n)]
     (hKR : ∀ i, pieceBoundary (A.zero.piece i) ∩ D.slimSet ⊆
       relInt (regionM1 A.zero A.cusp) D.slimSet)
@@ -98,9 +78,6 @@ theorem label_eq_of_disk_JN74 [IsEmpty (Fin n)]
   obtain ⟨z, hz⟩ := R.disk_nonempty_JN74 c
   exact disjoint_left.1 (residualSet_disjoint_JN74 R hKR hNew hne) (h₁ hz) (h₂ hz)
 
-/-- **The differential of the descended face equation is nonzero at the endpoint**: if the face
-function of the label `Fl` containing the disk over `e` equals `b ∘ q₁` near the disk, with `b`
-smooth near `e`, then `db(e) ≠ 0`. -/
 theorem mfderiv_ne_zero_of_eq_JN74 (e : R.edge.EdgeEnd) (Fl : R.slimPieces.ResidualFace)
     (hdisk : R.edge.disk e.1 ⊆ R.slimPieces.residualSet Fl) (b : R.edge.Base → ℝ)
     (U₀ : TopologicalSpace.Opens R.edge.Base) (heU₀ : e.1 ∈ U₀)
@@ -142,9 +119,6 @@ theorem mfderiv_ne_zero_of_eq_JN74 (e : R.edge.EdgeEnd) (Fl : R.slimPieces.Resid
   rw [hg2, h0']
   exact ContinuousLinearMap.zero_comp _
 
-/-- **The EDP05 endpoint primitives from the face equation** (see the module docstring): the face
-function of the label equals `b ∘ q₁` on the face neighbourhood, `b` is smooth near `e`, and a base
-point lies in `C₂` iff its disk meets `M₂`. -/
 theorem hprim_of_eq_JN74 [IsEmpty (Fin n)] (F : JunctionFaceFacts74 A D R)
     (hKR : ∀ i, pieceBoundary (A.zero.piece i) ∩ D.slimSet ⊆
       relInt (regionM1 A.zero A.cusp) D.slimSet)
@@ -210,4 +184,4 @@ theorem hprim_of_eq_JN74 [IsEmpty (Fin n)] (F : JunctionFaceFacts74 A D R)
 
 end StageCutRows74
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

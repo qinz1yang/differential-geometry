@@ -1,22 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.ComparisonImageContainment
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimCoordinateClauses
 
-/-!
-# Inputs of LFR20's compactness frame that are not in the L-CONS merge
-
-Blueprint LFR20 (master207A:26358), proof, first paragraph ("The factor is compact with diameter at
-most `D` by LFR16") and step 3 (LFR14's strict-radius coverage), for the data of the L-CONS merge
-(a limit `N`, comparison maps `J i`, distance comparison, normalized splittings `Φ i` with factor
-diameter `≤ D`, an exact splitting `e : N ≃ᵢ ℓ²(ℝ × W)` tracked by `u_i ∘ J_i → t`):
-
-* `dist_le_of_splitting_limit`: points of `N` with the same `t` are at distance `≤ D`;
-* `splitting_factor_dist_le_of_limit`, `compactSpace_splitting_factor_of_limit`: `diam W ≤ D` and,
-  `W` proper, `W` compact;
-* `eventually_ball_subset_image_of_partialDiffeomorph`: coverage `B(j_i q, a) ⊆ j_i(B(q, b))`
-  for `a < b`, from exhaustion and distance comparison (LFR10's containment for local
-  diffeomorphisms).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -26,15 +10,13 @@ open scoped Topology Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 section Factor
 
 variable {N W : Type*} [MetricSpace N] [MetricSpace W]
   {X : ℕ → Type*} [∀ i, MetricSpace (X i)] {Z : ℕ → Type*} [∀ i, MetricSpace (Z i)]
 
-/-- **The factor diameter passes to the limit.** Two points of `N` with the same `t` are at
-distance at most `D`. -/
 theorem dist_le_of_splitting_limit (q : N) (J : ∀ i, N → X i) (p : ∀ i, X i)
     (hp : ∀ i, J i q = p i)
     (hdist : ∀ R ε : ℝ, 0 < ε → ∀ᶠ i in atTop, ∀ x ∈ ball q R, ∀ y ∈ ball q R,
@@ -91,7 +73,6 @@ theorem dist_le_of_splitting_limit (q : N) (J : ∀ i, N → X i) (p : ∀ i, X 
   have hxy' := abs_lt.mp (hi1 x hxR y hyR)
   linarith
 
-/-- **`diam W ≤ D`.** -/
 theorem splitting_factor_dist_le_of_limit (q : N) (J : ∀ i, N → X i) (p : ∀ i, X i)
     (hp : ∀ i, J i q = p i)
     (hdist : ∀ R ε : ℝ, 0 < ε → ∀ᶠ i in atTop, ∀ x ∈ ball q R, ∀ y ∈ ball q R,
@@ -117,7 +98,6 @@ theorem splitting_factor_dist_le_of_limit (q : N) (J : ∀ i, N → X i) (p : �
   rw [heq] at h
   exact h
 
-/-- **The factor is compact** (proper, of diameter `≤ D`). -/
 theorem compactSpace_splitting_factor_of_limit [ProperSpace W] [Nonempty W] (q : N)
     (J : ∀ i, N → X i) (p : ∀ i, X i) (hp : ∀ i, J i q = p i)
     (hdist : ∀ R ε : ℝ, 0 < ε → ∀ᶠ i in atTop, ∀ x ∈ ball q R, ∀ y ∈ ball q R,
@@ -149,8 +129,6 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-/-- **Coverage from exhaustion and distance comparison** (LFR10 for the comparison maps of a
-finite Cheeger–Gromov limit). -/
 theorem eventually_ball_subset_image_of_partialDiffeomorph
     (g : ∀ i, SmoothRiemannianMetric I (X i))
     (hmetric : ∀ i a b, riemannianEDistOf (g i) a b = ENNReal.ofReal (dist a b))

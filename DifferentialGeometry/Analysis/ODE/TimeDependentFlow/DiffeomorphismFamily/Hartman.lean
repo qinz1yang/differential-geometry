@@ -5,7 +5,6 @@ import Mathlib.Geometry.Manifold.Diffeomorph
 import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
 import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.Bijective.UniformBijective
 
-
 open scoped Manifold Topology ContDiff
 
 theorem time_dependent_vf_globalflow_diffeomorph
@@ -74,7 +73,6 @@ theorem ChartLocalPicardData.chart_coord_mem_closedBall
     I ((chartAt H α) x) ∈ Metric.closedBall (I ((chartAt H α) α)) hper.r := by
   unfold ChartLocalPicardData.U at hx
   exact Metric.ball_subset_closedBall hx.2
-
 
 omit [FiniteDimensional ℝ E] [T2Space M] [SigmaCompactSpace M] in
 theorem time_dependent_vf_flow_diffeomorph_on_closed_manifold

@@ -9,7 +9,7 @@ noncomputable section
 
 section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Filter Set MeasureTheory
 open CanonicalNeighborhood
@@ -60,8 +60,7 @@ theorem ancient_volumeMeasure_le_of_time_le
     volumeMeasure_le (F.S.base.metric s) (F.S.base.metric t) one_pos
       (fun x v => by simpa only [one_mul] using hmetric x v)
 
-
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end
 
@@ -73,7 +72,7 @@ open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
 open scoped ContDiff Manifold ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open CanonicalNeighborhood
 
@@ -129,6 +128,6 @@ theorem exists_ancientKappa_volumeMeasure_le_exp
   exact ⟨K, hK, fun s t hst ht =>
     volumeMeasure_le _ _ (Real.exp_pos _) (hmetric s t hst ht)⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

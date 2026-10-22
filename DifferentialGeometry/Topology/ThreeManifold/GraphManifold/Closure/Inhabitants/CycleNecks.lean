@@ -4,20 +4,15 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabit
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
 import DifferentialGeometry.Topology.Manifold.SpherePolarCoordinates
 
-/-!
-Four actual stereographic necks separate the two polar caps and the inner and outer radial bands.
-Their explicit rational outer radius preserves the native antipodal radius-four normalization.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Manifold DifferentialGeometry DifferentialGeometry.Topology
-open DifferentialGeometry.Topology.Manifold GC.Endpoint
+open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Topology.ThreeManifold
 open scoped ContDiff Manifold Topology InnerProductSpace
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 private abbrev E2 := EuclideanSpace ℝ (Fin 2)
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
@@ -225,4 +220,4 @@ theorem cycleNeck_disjoint {b e b' e' : Bool} (h : (b, e) ≠ (b', e')) :
       linarith
     · exact (hbb rfl).elim
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

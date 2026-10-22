@@ -3,27 +3,6 @@ import DifferentialGeometry.Topology.Diffeomorph.SphereGerm
 import DifferentialGeometry.Topology.Manifold.ClosedBall.Diffeomorph
 import DifferentialGeometry.Topology.Embedding.Diffeomorph
 
-/-!
-# Rim collar of a closed cell: ambient extension and the collar isotopy
-
-For a diffeomorphism `μ` of the closed cell `ClosedCell (m + 1)` that fixes the boundary sphere
-pointwise:
-
-* `exists_partialDiffeomorph_extension_of_fix_boundary`: `μ` extends to a partial diffeomorphism
-  `F` of `ℝ^(m+1)` whose source contains the closed unit ball; `F` fixes the unit sphere pointwise
-  and maps the closed ball (inside its source) into the closed ball. This is the smooth embedding
-  `Subtype.val ∘ μ` fed to `Handle.exists_partialDiffeomorph_extension_closedCell`.
-* `exists_ambient_isotopy_eq_closedCell_diffeomorph_near_boundary`: the collar (Alexander-type)
-  isotopy. An ambient isotopy `Φ` of `ℝ^(m+1)`, jointly smooth with jointly smooth inverses, starts
-  at the identity, fixes the unit sphere pointwise at every time, preserves the closed ball for
-  `t ∈ [0, 1]`, and at time `1` agrees with `μ` on an open neighbourhood `V` of the sphere. This is
-  `PartialDiffeomorph.exists_contDiff_compact_isotopy_eqOn_sphere_neighborhood`
-  (`Topology/Diffeomorph/SphereGerm.lean`: the linear interpolation `(1 - t) p + t F p` near the
-  sphere, cut off) applied to the extension `F`.
-* `contMDiff_closedCell_family_of_val`: a family of self-maps of the closed cell whose ambient
-  values are given by a smooth map of `ℝ × ℝ^(m+1)` is jointly smooth.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -42,9 +21,6 @@ local instance closedCellChartsExt_D2S1RIM :
 local instance closedCellSmoothExt_D2S1RIM : IsManifold (𝓡∂ (m + 1)) ∞ (ClosedCell (m + 1)) :=
   Handle.closedCellIsManifold m
 
-/-- A diffeomorphism of the closed cell fixing the boundary sphere pointwise extends to a partial
-diffeomorphism of the ambient space whose source contains the closed ball; the extension fixes the
-unit sphere pointwise and maps the closed ball into itself. -/
 theorem exists_partialDiffeomorph_extension_of_fix_boundary
     (μ : ClosedCell (m + 1) ≃ₘ⟮𝓡∂ (m + 1), 𝓡∂ (m + 1)⟯ ClosedCell (m + 1))
     (hμ : ∀ x : ClosedCell (m + 1), ‖x.val‖ = 1 → μ x = x) :
@@ -71,8 +47,6 @@ theorem exists_partialDiffeomorph_extension_of_fix_boundary
     rw [h1, mem_closedBall_zero_iff]
     exact (μ ⟨y, hy1⟩).property
 
-/-- A family of self-maps of the closed cell, indexed by `ℝ`, whose ambient values are given by a
-smooth map `G` of `ℝ × ℝ^(m+1)` is jointly smooth. -/
 theorem contMDiff_closedCell_family_of_val {g : ClosedCell (m + 1) × ℝ → ClosedCell (m + 1)}
     {G : ℝ × EuclideanSpace ℝ (Fin (m + 1)) → EuclideanSpace ℝ (Fin (m + 1))}
     (hG : ContDiff ℝ ∞ G) (hg : ∀ x : ClosedCell (m + 1) × ℝ, (g x).val = G (x.2, x.1.val)) :
@@ -90,11 +64,6 @@ theorem contMDiff_closedCell_family_of_val {g : ClosedCell (m + 1) × ℝ → Cl
     (isSmoothEmbedding_closedCell_inclusion m).isImmersion).mpr ⟨?_, hval⟩
   exact continuous_induced_rng.2 hval.continuous
 
-/-- **Rim collar isotopy.** For a diffeomorphism `μ` of the closed cell fixing the boundary sphere
-pointwise there is an ambient isotopy `Φ` of `ℝ^(m+1)` (jointly smooth, with jointly smooth
-inverses) from the identity, fixing the unit sphere pointwise at all times, preserving the closed
-ball for `t ∈ [0, 1]`, whose time-`1` map agrees with `μ` on an open neighbourhood `V` of the
-sphere. -/
 theorem exists_ambient_isotopy_eq_closedCell_diffeomorph_near_boundary
     (μ : ClosedCell (m + 1) ≃ₘ⟮𝓡∂ (m + 1), 𝓡∂ (m + 1)⟯ ClosedCell (m + 1))
     (hμ : ∀ x : ClosedCell (m + 1), ‖x.val‖ = 1 → μ x = x) :

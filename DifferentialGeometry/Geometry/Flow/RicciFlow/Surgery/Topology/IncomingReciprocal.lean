@@ -2,7 +2,6 @@ import DifferentialGeometry.Analysis.Calculus.Derivative.ClippedReciprocal
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventData
 import DifferentialGeometry.Analysis.Calculus.Derivative.LeftEndpoint
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.RmNormFromEigenvalues
-
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.PinchingDatum
 import DifferentialGeometry.Geometry.Curvature.Bounds.ScalarNorm
 
@@ -11,11 +10,11 @@ noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.CheegerGromovCompactness
 
 universe u
@@ -236,9 +235,9 @@ theorem exists_eventually_scalar_le_of_mem_terminalRegularRegion
   have hr := hcurv x hxU t ⟨ht.1.le, ht.2⟩
   change G.flow.scalar t x ≤ _
   have hb : |G.flow.scalar t x| ≤ 9 * G.riemannNorm t x := by
-    simpa only [DifferentialGeometry.PDE.RicciFlow.SolutionOn.scalar_eq,
-      DifferentialGeometry.PDE.RicciFlow.SolutionFamily.scalar,
-      DifferentialGeometry.PDE.RicciFlow.SolutionFamily.rm04, riemannNorm,
+    simpa only [DifferentialGeometry.RicciFlow.SolutionOn.scalar_eq,
+      DifferentialGeometry.RicciFlow.SolutionFamily.scalar,
+      DifferentialGeometry.RicciFlow.SolutionFamily.rm04, riemannNorm,
       DifferentialGeometry.Geometry.Curvature.metricRm04_apply,
       Nat.cast_ofNat, show (3 : ℝ) ^ 2 = 9 by norm_num] using habs
   exact (le_abs_self _).trans (hb.trans (mul_le_mul_of_nonneg_left hr (by norm_num)))
@@ -256,4 +255,4 @@ theorem mem_terminalRegularRegion_iff_frequently_scalar_le
   · rintro ⟨B, hB⟩
     exact G.mem_terminalRegularRegion_of_frequently_scalar_le hq hbound hB
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab

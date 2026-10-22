@@ -4,7 +4,7 @@ import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergen
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Set
 open DifferentialGeometry.CheegerGromovCompactness CanonicalNeighborhood
@@ -94,4 +94,4 @@ theorem exists_compact_inverse_capture_on_half_tail_of_ancient
   refine ⟨htarget, ?_, (Phi.partialDiffeomorph k).right_inv' htarget⟩
   simpa only [one_add_one_eq_two] using hinverse
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

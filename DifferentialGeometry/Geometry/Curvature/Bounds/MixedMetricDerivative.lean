@@ -12,7 +12,7 @@ open DifferentialGeometry.TensorMetric
   (reLower reLower_apply reLowerPair reLowerPermutationWithTwoInputs
     traceNormSq_le reLowerPairSq_le sharpFlat inner_sharpFlat)
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.Tensor.RSTensor
+open DifferentialGeometry.RicciFlow DifferentialGeometry.Tensor.RSTensor
 open scoped Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

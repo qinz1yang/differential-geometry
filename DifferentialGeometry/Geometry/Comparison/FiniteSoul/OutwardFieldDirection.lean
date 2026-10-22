@@ -3,20 +3,6 @@ import DifferentialGeometry.Geometry.Collapse.SublevelCore.CommonOutwardDirectio
 import DifferentialGeometry.Geometry.Comparison.FiniteMetric.MinimizingDirections
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalTube
 
-/-!
-# One outward direction for a point and a compact set, finite-order metric (CMS3-FLOW, POINT, G2)
-
-Design `docs/geometrization/chapter13/design-finite-soul-three-20261004.md` §0.9, §3 "POINT" (finite
-LC52; the LC21 cone is dropped, review §12). On a complete manifold with a `C^(r+1)` metric (`r ≥ 2`) of
-`sec ≥ 0`, for a point `p` and a compact `S` there is `A > 0` such that every `q` with `d(p, q) ≥ A`
-carries one unit vector `w` with `g(w, v) < −1/2` for EVERY unit minimizing direction `v` from `q` to `p`
-and EVERY one from `q` to `S`.
-
-Route: the remote two-hinge argument of the smooth `exists_common_outward_direction`
-(`Collapse/SublevelCore/CommonOutwardDirection.lean`) with the finite hinge
-`dist_sq_le_hinge_finite` (CMS-B) and the real kernel `lt_neg_half_of_remote_two_hinge` (reused).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -38,7 +24,6 @@ variable {r : ℕ∞}
 
 omit [I.Boundaryless] [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M] in
-/-- The `g_x`-unit sphere of a tangent space is compact. -/
 theorem isCompact_unitSphere_outward {n : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) (x : M) :
     IsCompact {u : E | g.inner x u u = 1} := by
@@ -59,7 +44,6 @@ theorem isCompact_unitSphere_outward {n : ℕ∞ω}
     rw [one_div] at h3
     exact h3.trans (le_max_right _ _)
 
-/-- A unit minimizing direction from `q` to a closed `T` reaches `T` at distance `d(q, T)`. -/
 theorem dist_expMap_minimizingDirection_outward
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 1 ≤ r)
@@ -74,7 +58,6 @@ theorem dist_expMap_minimizingDirection_outward
     exact h
   · exact infDist_le_dist_of_mem hv.2
 
-/-- **Finite LC52.** -/
 theorem exists_common_outward_direction_finite [NeZero (Module.finrank ℝ E)]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -98,7 +81,6 @@ theorem exists_common_outward_direction_finite [NeZero (Module.finrank ℝ E)]
   have hd (n : ℕ) : 0 < dist p (q n) := by
     have hn : (0 : ℝ) ≤ n := Nat.cast_nonneg n
     linarith [hq n]
-  -- unit directions at `p` toward the bad points
   have hdir : ∀ n : ℕ, ∃ U : E, g.inner p U U = 1 ∧
       g.expMap (⟨p, dist p (q n) • U⟩ : TangentBundle I M) = q n := by
     intro n
@@ -134,14 +116,12 @@ theorem exists_common_outward_direction_finite [NeZero (Module.finrank ℝ E)]
   set x₂ := q (φ k) with hx₂
   have hr0 : 0 < dist p x₁ := hd (φ n)
   have hR0 : 0 < dist p x₂ := hd (φ k)
-  -- the hinge at `p`
   have hmin1 : dist p (g.expMap (⟨p, dist p x₁ • U (φ n)⟩ : TangentBundle I M)) = dist p x₁ := by
     rw [hUq]
   have hmin2 : dist p (g.expMap (⟨p, dist p x₂ • U (φ k)⟩ : TangentBundle I M)) = dist p x₂ := by
     rw [hUq]
   have hfirst := dist_sq_le_hinge_finite g hr hnorm hsec p hr0 hR0 (hU _) (hU _) hmin1 hmin2
   rw [hUq, hUq] at hfirst
-  -- the direction `w` from the bad point toward `x₂`
   have hβlow : dist p x₂ - dist p x₁ ≤ dist x₁ x₂ := by
     have := dist_triangle p x₁ x₂
     linarith
@@ -157,7 +137,6 @@ theorem exists_common_outward_direction_finite [NeZero (Module.finrank ℝ E)]
     rw [infDist_singleton] at h
     exact h
   obtain ⟨v, hv, hvw⟩ := hqbad (φ n) w hw.1
-  -- the endpoint `s ∈ S ∪ {p}` of the minimizing direction `v`
   obtain ⟨s, a, hv1, hγ, hdist, hps⟩ : ∃ s : M, ∃ a : ℝ, g.inner x₁ v v = 1 ∧
       g.expMap (⟨x₁, a • v⟩ : TangentBundle I M) = s ∧ dist x₁ s = a ∧ dist p s ≤ D := by
     rcases hv with hvp | hvS
@@ -174,7 +153,6 @@ theorem exists_common_outward_direction_finite [NeZero (Module.finrank ℝ E)]
   have ha : 0 < a := by
     have := (abs_le.mp har).1
     linarith
-  -- the hinge at the bad point
   have hminA : dist x₁ (g.expMap (⟨x₁, a • v⟩ : TangentBundle I M)) = a := by rw [hγ, hdist]
   have hminB : dist x₁ (g.expMap (⟨x₁, dist x₁ x₂ • w⟩ : TangentBundle I M)) = dist x₁ x₂ := by
     rw [hwx]

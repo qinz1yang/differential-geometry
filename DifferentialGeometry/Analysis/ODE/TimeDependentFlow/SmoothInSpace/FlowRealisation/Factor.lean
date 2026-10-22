@@ -3,9 +3,7 @@ import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothInSpace.Covaria
 import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothInSpace.VariationalODE.EuclideanVariationalODE
 import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.VariationalEquation.FlatPairedResidual
 
-
 open DifferentialGeometry.Geometry.Connection
-
 
 noncomputable section
 
@@ -16,7 +14,7 @@ open scoped Manifold Topology ContDiff NNReal
 
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Analysis.ODE.Flow
-open DifferentialGeometry.PDE.DeTurck
+open DifferentialGeometry.RicciFlow.DeTurck
 
 section Discharge
 

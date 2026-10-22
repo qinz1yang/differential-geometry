@@ -1,12 +1,11 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Endpoint.CurvatureJetPolynomialContinuity
 import DifferentialGeometry.Geometry.Metric.Variation.TerminalTimeDerivative
 
-
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open CanonicalNeighborhood.FiniteHorn
 open Bundle _root_.Manifold Filter DifferentialGeometry.Tensor0SBundle
@@ -25,13 +24,11 @@ private local instance mixedTerminalC1 : IsManifold I 1 M :=
 private local instance mixedTerminalC2 : IsManifold I 2 M :=
   IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide)
 
-
 def mixedCurvatureTensor {D : RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D) (p q : ℕ) (t : ℝ) (x : M) :
     Tensor0SSpace (4 + p) I x :=
   iteratedMetricTimeDerivWithin S.base.metric D.carrier
     (fun s => nablaKRm04Field S s p x) q t
-
 
 def mixedCurvatureNorm {D : RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D) (p q : ℕ) (t : ℝ) (x : M) : ℝ :=
@@ -41,7 +38,6 @@ omit [SigmaCompactSpace M] in
 @[simp] theorem mixedCurvatureTensor_zero {D : RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D) (p : ℕ) (t : ℝ) (x : M) :
     mixedCurvatureTensor S p 0 t x = nablaKRm04Field S t p x := rfl
-
 
 theorem mixedCurvature_polynomial_terminal_of_regular
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
@@ -197,6 +193,6 @@ theorem mixedCurvature_polynomial_terminal_of_regular_Icc
       _ = _ := component0S_tensorOfPolynomialComponents basis (P q)
         (curvatureJetPolynomialValues S (p + 2 * q) b basis) slots
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

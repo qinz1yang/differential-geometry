@@ -1,20 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.ZeroModel.SphereInvolution
 import DifferentialGeometry.Geometry.Collapse.ZeroModel.UnitSphereMetric
 
-/-!
-# The sphere case of Q0 on the actual unit sphere bundle
-
-Lane LFR54-Q0, group G4 consumer. For a rank-one bundle over a closed nonnegatively curved surface
-with an oriented total space and a preconnected unit sphere bundle:
-
-* `unitMap_package_of_diffeomorph`: a diffeomorphism `Φ` from a manifold onto `S(V)` (covering
-  atlas) gives a smooth injective unit map `x ↦ Φ x` onto the unit sphere bundle whose projection
-  is a local diffeomorphism (the shape of the unit maps of Q0);
-* `exists_antipodal_unit_map_or_flat_unitSphere`: either the antipodal unit map of Q0 exists
-  (positive branch, through `exists_antipodal_diffeomorph_of_scalar_pos_involution`), or `S(V)`
-  carries a smooth flat metric for which the fibre involution is an isometry (the torus case).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -36,8 +22,6 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   [FiberBundle F V] [VectorBundle ℝ F V] [ContMDiffVectorBundle ∞ F V (𝓡 2)]
   [IsContMDiffRiemannianBundle (𝓡 2) ∞ F V]
 
-/-- A diffeomorphism onto the unit sphere bundle (covering atlas) is a smooth injective unit map
-onto `S(V)` whose projection is a local diffeomorphism. -/
 theorem unitMap_package_of_diffeomorph {EM : Type*} [NormedAddCommGroup EM] [NormedSpace ℝ EM]
     {HM : Type*} [TopologicalSpace HM] {IM : ModelWithCorners ℝ EM HM}
     {M : Type*} [TopologicalSpace M] [ChartedSpace HM M] (h1 : finrank ℝ F = 1)
@@ -57,9 +41,6 @@ theorem unitMap_package_of_diffeomorph {EM : Type*} [NormedAddCommGroup EM] [Nor
 
 variable [FiniteDimensional ℝ F]
 
-/-- **G4 consumer.** The sphere case of Q0 on the actual bundle: the antipodal unit map exists, or
-the unit sphere bundle (covering atlas) carries a smooth flat metric with the fibre involution an
-isometry. -/
 theorem exists_antipodal_unit_map_or_flat_unitSphere [CompactSpace B] [ConnectedSpace B]
     [T2Space B] (hd : finrank ℝ (E2 × F) = 2 + 1)
     (oN : ManifoldOrientation ((𝓡 2).prod 𝓘(ℝ, F)) (TotalSpace F V) 3)

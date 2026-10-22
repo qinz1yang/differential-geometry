@@ -8,7 +8,7 @@ import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.CrossTensorPu
 
 set_option autoImplicit false
 noncomputable section
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open Bundle Filter Set
 open scoped _root_.Manifold ContDiff _root_.Topology
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
@@ -187,4 +187,4 @@ theorem metric_time_jet_errors_uniform_on_compacts_of_closed_interval {D : RealT
   rw [hnorm, Φ.symm_apply_apply] at hbound
   exact hbound
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

@@ -1,25 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SepNeckP6CD
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6NormalizePrefixP6X3
 
-/-!
-# `Tn → ∞` 的来源 + frame-covariant 的 (SEP)/(SEP′) 核（S-CH11-SEPTN G1，后缀 `_P6SN`）
-
-**`Tn → ∞` 来自 selection 的输入，不是输出。** `selection_of_bad_sequence_retained_P6R2` 以 `Tn pT r x` 为
-输入、输出 `σ y R L`；`Tn` 的发散在 P6X3 prefix 形里是坏点序列的选取性质 `(k : ℝ) + 1 ≤ Tno k`（
-`T = max (k+1) (2 T₀ k)`），在**原尺度** frame（`K = Ho`）里它就是 `hTn`：
-* `tendsto_Tn_atTop_P6SN`：`(n : ℝ) + 1 ≤ Tn n` ⇒ `Tendsto Tn atTop atTop`；consumer
-  `hdistC_of_native_late_P6SN`：`hdistC_of_native_P6CD` 的 `hTn` 换成 `hlate`；
-* **重标度 frame（`c = r²`）里 `Tn = Tno / c`**：`mul_rescaleTime_P6X` 只给 `c k * Tn k = Tno k ≥ k+1`
-  （`tendsto_mul_Tn_atTop_P6SN`），而 `2 r² < Tno` 只给 `Tn > 2`——`Tn → ∞` **不可证**（需额外 `r²` 有界
-  `tendsto_Tn_atTop_of_scale_le_P6SN`，或 `r² / Tno → 0`）。(SEP) 真正需要的是**原时间** `Tno → ∞`：
-  ρ̃ₙ(τ̃) = ρ(c τ̃)/√c 随 `n` 变，`recent_cutoff_smallness` 在 `τ := Tno` 处取。
-* 因此给出**不含 `Tn → ∞`** 的 at-Tn 核：`sepWK_of_smallAtTn_P6SN` /
-  `sepK_eventually_of_smallAtTn_P6SN`（`ρn : ℕ → ℝ` 逐 `n`；小性 / (DLT) 只在 `n` 充分大时的单个时刻
-  `Tn n` 处的半窗 `[Tn n / 2, Tn n]` 上给出）；适配器 `smallAtTn_of_tendsto_P6SN` /
-  `deltaAtTn_of_tendsto_P6SN` 由 `Tn → ∞` + 旧 `∀ ε ∃ T` 形产生 at-Tn 形；文末 `example`：
-  `sepWK_of_smallness_P6CD`、`sepK_eventually_of_smallness_P6CD` 由新核推出（新核严格更强）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -28,29 +9,23 @@ open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- 自然数下标的实序列 `T n ≥ n + 1` ⇒ `T → ∞`（`Tn → ∞` 的内核）。 -/
 theorem tendsto_atTop_of_nat_succ_le_P6SN {T : ℕ → ℝ} (h : ∀ n : ℕ, (n : ℝ) + 1 ≤ T n) :
     Tendsto T atTop atTop :=
   tendsto_atTop_mono h (tendsto_atTop_add_const_right _ 1 tendsto_natCast_atTop_atTop)
 
-/-- **`Tn → ∞`（`_P6SN`）**：selection 的输入 `Tn`（P6X3 prefix 的 `(k : ℝ) + 1 ≤ Tno k`，原尺度
-frame 里 `Tn = Tno`）发散。 -/
 theorem tendsto_Tn_atTop_P6SN {H : ℕ → ObservedHistory.{u}} (Tn : ∀ n, Icc (0 : ℝ) (H n).horizon)
     (hlate : ∀ n : ℕ, (n : ℝ) + 1 ≤ (Tn n : ℝ)) :
     Tendsto (fun n => (Tn n : ℝ)) atTop atTop :=
   tendsto_atTop_of_nat_succ_le_P6SN hlate
 
-/-- 沿子列：`Tn → ∞` 与 `ψ → ∞` ⇒ `Tn ∘ ψ → ∞`。 -/
 theorem tendsto_Tn_comp_atTop_P6SN {Tn : ℕ → ℝ} (hTn : Tendsto Tn atTop atTop) {ψ : ℕ → ℕ}
     (hψ : Tendsto ψ atTop atTop) : Tendsto (fun n => Tn (ψ n)) atTop atTop :=
   hTn.comp hψ
 
-/-- **重标度 frame 只得 `c · Tn → ∞`（`_P6SN`）**：prefix 的 `Tn = Tno / r²`（`c = r²`），
-`mul_rescaleTime_P6X`：`r² · Tn = Tno ≥ k + 1`。 -/
 theorem tendsto_mul_Tn_atTop_P6SN {Ho : ℕ → RetainedCoreHistory.{u}} {r : ℕ → ℝ}
     (hr : ∀ k, 0 < r k) (Tno : ∀ k, Icc (0 : ℝ) (Ho k).toHistory.horizon)
     (hlate : ∀ k : ℕ, (k : ℝ) + 1 ≤ (Tno k : ℝ)) :
@@ -61,8 +36,6 @@ theorem tendsto_mul_Tn_atTop_P6SN {Ho : ℕ → RetainedCoreHistory.{u}} {r : �
   rw [(Ho k).mul_rescaleTime_P6X (pow_pos (hr k) 2) (Tno k)]
   exact hlate k
 
-/-- **重标度 frame 的 `Tn → ∞` 需要额外 `r²` 有界（`_P6SN`）**：`c k * Tn k ≥ k + 1` 且 `c k ≤ C` ⇒
-`Tn → ∞`。（`r² / Tno → 0` 是充要条件；`2 r² < Tno` 本身只给 `Tn > 2`。） -/
 theorem tendsto_Tn_atTop_of_scale_le_P6SN {Tn c : ℕ → ℝ} {C : ℝ} (hc : ∀ k, 0 < c k)
     (hbd : ∀ k, c k ≤ C) (hlate : ∀ k : ℕ, (k : ℝ) + 1 ≤ c k * Tn k) :
     Tendsto Tn atTop atTop := by
@@ -80,7 +53,6 @@ theorem tendsto_Tn_atTop_of_scale_le_P6SN {Tn c : ℕ → ℝ} {C : ℝ} (hc : �
     _ ≤ C * Tn k := mul_le_mul_of_nonneg_right (hbd k) hTk
     _ = Tn k * C := mul_comm _ _
 
-/-- **at-Tn 小性 ⇐ `Tn → ∞` + 旧 `∀ ε ∃ T` 形（`_P6SN`）**：`ρn n := ρ (Tn n)`。 -/
 theorem smallAtTn_of_tendsto_P6SN {K : ℕ → RetainedCoreHistory.{u}} {T₀ : ℕ → ℝ}
     {p : ℕ → CutoffParameters}
     {recordsK : ∀ n (i : Fin (K n).eventCount), T₀ n ≤ (K n).time i.succ →
@@ -97,7 +69,6 @@ theorem smallAtTn_of_tendsto_P6SN {K : ℕ → RetainedCoreHistory.{u}} {T₀ : 
   filter_upwards [hTn.eventually_ge_atTop T] with n hn i hti hi h
   exact hT (Tn n) hn n i hti hi h
 
-/-- **at-Tn (DLT) ⇐ `Tn → ∞` + 旧 `∃ Tδ` 形（`_P6SN`）**。 -/
 theorem deltaAtTn_of_tendsto_P6SN {K : ℕ → RetainedCoreHistory.{u}} {p : ℕ → CutoffParameters}
     {Tn : ℕ → ℝ} (hTn : Tendsto Tn atTop atTop)
     (hδK : ∃ Tδ : ℝ, ∀ (n : ℕ) (τ : ℝ), Tδ ≤ τ →
@@ -108,9 +79,6 @@ theorem deltaAtTn_of_tendsto_P6SN {K : ℕ → RetainedCoreHistory.{u}} {p : ℕ
   filter_upwards [hTn.eventually_ge_atTop (2 * Tδ)] with n hn i hti
   exact hδ n _ (by linarith [hti.1])
 
-/-- **(SEP) 的 at-Tn 核（`_P6SN`）**：`sepWK_of_smallness_P6CD` 去掉 `Tn → ∞`。`ρn : ℕ → ℝ` 逐 `n`
-（重标度 frame 里 `ρ̃ₙ(Tn) = ρ(c Tn)/√c`），小性与 (DLT) 只在单个时刻 `Tn n` 的半窗 `[Tn n / 2, Tn n]`
-上、对充分大的 `n` 给出。其余与 `sepWK_of_smallness_P6CD` 逐字。 -/
 theorem sepWK_of_smallAtTn_P6SN {K : ℕ → RetainedCoreHistory.{u}} {j : ∀ n, Fin (K n).eventCount}
     {T₀ : ℕ → ℝ} {p : ℕ → CutoffParameters}
     (recordsK : ∀ n (i : Fin (K n).eventCount), T₀ n ≤ (K n).time i.succ →
@@ -206,9 +174,6 @@ theorem sepWK_of_smallAtTn_P6SN {K : ℕ → RetainedCoreHistory.{u}} {j : ∀ n
     _ < (2 * rn ^ 2)⁻¹ := hlt
     _ ≤ ((recordsK n i hi).static b).neck.scale := hS
 
-/-- **(SEP′) eventually 的 at-Tn 核（`_P6SN`）**：`sepK_eventually_of_smallness_P6CD` 去掉 `Tn → ∞`，
-只留 `Tn` eventually 有正下界 `τ₀`（原尺度 `Tn ≥ n+1`；重标度 `Tn ≥ 2`）：`hscaleK ⇒ scale ≥ n + 1`，窗口
-`t − tᵢ ≤ scale⁻¹ ≤ 1/(n+1) ≤ τ₀/4 ≤ Tn/4` 对充分大 `n`。 -/
 theorem sepK_eventually_of_smallAtTn_P6SN {K : ℕ → RetainedCoreHistory.{u}}
     {j : ∀ n, Fin (K n).eventCount} {T₀ Q : ℕ → ℝ} {p : ℕ → CutoffParameters}
     {recordsK : ∀ n (i : Fin (K n).eventCount), T₀ n ≤ (K n).time i.succ →
@@ -292,16 +257,13 @@ theorem sepK_eventually_of_smallAtTn_P6SN {K : ℕ → RetainedCoreHistory.{u}}
     exact (lt_div_iff₀ hpos2).2 hkey
   exact hlt.trans_le (mul_le_mul_of_nonneg_left hSlow hη.le)
 
-/-- **consumer：`hdistC_of_native_P6CD` 的 `hTn` 换成选取性质 `hlate`（`_P6SN`）**：`Tn n ≥ n + 1`
-（P6X3 prefix 的 `(k : ℝ) + 1 ≤ Tno k`，原尺度 frame）⇒ `Tn → ∞`（`tendsto_Tn_atTop_P6SN`）⇒ 条件形
-`hdistC` 只剩 native / 识别输入。 -/
 theorem hdistC_of_native_late_P6SN {K : ℕ → RetainedCoreHistory.{u}}
     {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ}
     (hjt : ∀ n, (K n).time (j n).castSucc < t n) (htj : ∀ n, t n < (K n).time (j n).succ)
     (σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon) (y : ∀ n, ((K n).toHistory.stageAt (σ
         n)).Carrier)
     (R : ℕ → ℝ) (hσ : ∀ n, (σ n : ℝ) = t n) (hRpos : ∀ n, 0 < R n)
-    (d : GC.LongTime.Ch11.Pre841Data_C11K (fun n => (K n).toHistory) σ y R
+    (d : DifferentialGeometry.RicciFlow.LongTime.Pre841Data_C11K (fun n => (K n).toHistory) σ y R
       hRpos)
     (Tn aSeed : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon) (haT : ∀ n, aSeed n ≤ Tn n)
     (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
@@ -311,7 +273,7 @@ theorem hdistC_of_native_late_P6SN {K : ℕ → RetainedCoreHistory.{u}}
     (r L : ℕ → ℝ) (hL : Tendsto L atTop atTop)
     (hroom : ∀ n, (Tn n : ℝ) - r n ^ 2 / 2 ≤ σ n - L n ^ 2 / R n)
     (htime : ∀ n, 2 * r n ^ 2 < (Tn n : ℝ))
-    (hsmall : ∀ n, GC.LongTime.hasSmallParabolicCurvature (K n).toHistory (Tn n) (pT n) (r n))
+    (hsmall : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (K n).toHistory (Tn n) (pT n) (r n))
     (hclock : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - r n ^ 2)
     (hRr : Tendsto (fun n => R n * r n ^ 2) atTop atTop)
     {p : ℕ → CutoffParameters} {T₀ : ℕ → ℝ}
@@ -354,18 +316,4 @@ theorem hdistC_of_native_late_P6SN {K : ℕ → RetainedCoreHistory.{u}}
     hroom htime hsmall hclock hRr recordsK hcanK hacc hrad hord hT₀
     (tendsto_Tn_atTop_P6SN Tn hlate) hsel4 hδK hnomId
 
-/-- consumer（旧 ⇐ 新，(SEP)）：`sepWK_of_smallness_P6CD` 由 at-Tn 核推出。 -/
-example : type_of% @sepWK_of_smallness_P6CD.{u} := by
-  intro K j T₀ p recordsK s t Tn r R ρ hjt htT hhalf htime hRpos hRr hTn hsel4 hδK hsmallK
-  exact sepWK_of_smallAtTn_P6SN recordsK hjt htT hhalf htime hRpos hRr hsel4
-    (deltaAtTn_of_tendsto_P6SN hTn hδK) (smallAtTn_of_tendsto_P6SN hTn hsmallK)
-
-/-- consumer（旧 ⇐ 新，(SEP′)）：`sepK_eventually_of_smallness_P6CD` 由 at-Tn 核推出（`Tn → ∞` ⇒ eventually
-`1 ≤ Tn`）。 -/
-example : type_of% @sepK_eventually_of_smallness_P6CD.{u} := by
-  intro K j T₀ Q p recordsK t Tn r R ρ hjt htT hhalf htime hRpos hTn hsel4 hscaleK hδK hsmallK η hη
-  exact sepK_eventually_of_smallAtTn_P6SN hjt htT hhalf htime hRpos hsel4
-    ⟨1, one_pos, hTn.eventually_ge_atTop 1⟩ hscaleK (deltaAtTn_of_tendsto_P6SN hTn hδK)
-    (smallAtTn_of_tendsto_P6SN hTn hsmallK) hη
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

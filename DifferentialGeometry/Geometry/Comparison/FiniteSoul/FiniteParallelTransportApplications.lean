@@ -1,14 +1,5 @@
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteParallelTransport
 
-/-!
-# Consumers of S3-PT.a (lane CMS3-PT, group G2)
-
-* `exists_parallel_unit_normal_geodesicFlow`: a unit vector orthogonal to the velocity extends to a
-  continuous parallel field of unit vectors orthogonal to the velocity along the whole geodesic (the
-  `ξ`-part of the S3-SHIFT output shape).
-* `inner_geodesicFlow_snd_eq`: geodesics of a complete finite metric have constant speed.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -27,7 +18,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
 
-/-- **Parallel unit normal along a geodesic.** -/
 theorem exists_parallel_unit_normal_geodesicFlow
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 1 ≤ r)
@@ -44,7 +34,6 @@ theorem exists_parallel_unit_normal_geodesicFlow
   · rw [hPiso t w w, hw]
   · rw [← hPvel t, hPiso t w p.snd, hwp]
 
-/-- **Geodesics have constant speed** (through parallel transport of the velocity). -/
 theorem inner_geodesicFlow_snd_eq
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 1 ≤ r)

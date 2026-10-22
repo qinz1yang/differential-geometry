@@ -21,14 +21,12 @@ variable {ι E : Type u} [TopologicalSpace E]
       ∃ hik : near i k = true,
         J ⟨(i, k), hik⟩ x = J ⟨(j, k), hjk⟩ (J ⟨(i, j), hij⟩ x))
 
-
 theorem ofTransitionMaps_ι_eq_iff_graph (i j : ι) (z w : U) :
     (ofTransitionMaps U hU near J hJ hrefl hsymm hself hinv htrans).toGlueData.ι i z =
       (ofTransitionMaps U hU near J hJ hrefl hsymm hself hinv htrans).toGlueData.ι j w ↔
       ∃ h : near i j = true, J ⟨(i, j), h⟩ z = w :=
   ((ofTransitionMaps U hU near J hJ hrefl hsymm hself hinv htrans).ι_eq_iff_rel i j z w).trans
     (rel_iff_graph U hU near J hJ hrefl hsymm hself hinv htrans i j z w)
-
 
 theorem ofTransitionMaps_near_of_nonempty_inter_range (i j : ι)
     (h : (range ((ofTransitionMaps U hU near J hJ hrefl hsymm hself hinv htrans).toGlueData.ι i) ∩
@@ -76,7 +74,6 @@ variable {ι E : Type u} [TopologicalSpace E]
       x ∈ U → J ⟨(i, j), hij⟩ x ∈ U → J ⟨(j, k), hjk⟩ (J ⟨(i, j), hij⟩ x) ∈ U →
       ∃ hik : near i k = true,
         J ⟨(i, k), hik⟩ x = J ⟨(j, k), hjk⟩ (J ⟨(i, j), hij⟩ x))
-
 
 theorem ofTransitionMaps_compact_overlap (i j : ι)
     {L : Set (ofTransitionMaps U hU near J hJ hrefl hsymm hself hinv htrans).toGlueData.glued}

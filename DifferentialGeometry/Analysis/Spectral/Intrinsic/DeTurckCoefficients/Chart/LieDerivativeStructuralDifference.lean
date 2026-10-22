@@ -1,9 +1,9 @@
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.Chart.RicciStructuralDifference
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.LieCorrection.SummandLipschitz
+
 open DifferentialGeometry.Geometry.Operator
 
 noncomputable section
-
 
 open Bundle Set Matrix
 open scoped Manifold Topology ContDiff BigOperators Matrix
@@ -15,7 +15,7 @@ namespace DeTurckCoefficients
 
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.PDE.DeTurck.DeTurckLinearization
+open DifferentialGeometry.RicciFlow.DeTurck.DeTurckLinearization
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]

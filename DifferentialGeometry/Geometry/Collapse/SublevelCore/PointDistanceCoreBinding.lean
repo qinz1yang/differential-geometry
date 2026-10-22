@@ -1,26 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.PointDistanceCore
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.PointNormalFlowRadius
 
-/-!
-# LC55 binding at the normalized scale: the smoothed core is a disc core of `νS`
-
-Master207A, A:22905 (LC55), option (b): the selected radial function `ζ` with its LC30/LC55
-clauses (`|ζ - d_p| < 1/80`, `Lip(ζ - d_p) ≤ 1/64`, smooth near the collar) and the collar
-bounds on the field are the row's inputs at the normalized scale; the quantifier over the scale
-`R ≥ R_*` stays with the caller.
-
-* `sublevel_eq_discCore_trans_symm` (generic): if an ambient diffeomorphism `H` carries `D` onto
-  the sublevel `{u ≤ ρ}` of `u = c ‖(e.symm ·).2‖`, then `D` is the radius-`ρ/c` disc core of the
-  diffeomorphism `e.trans H.symm`.
-* `point_distance_core_isotopy_discCore` (generic in the bundle): the LC55 kernel
-  `point_distance_core_isotopy` for `u = c ‖(e.symm ·).2‖` (any smooth Riemannian bundle over a
-  compact base), with the conclusion `D = {x | ‖(e'.symm x).2‖ ≤ ρ/c}` for `e' = e.trans H₁⁻¹`, so
-  `D ≅ D(E)` by X84's `unitDiscCoreDiffeomorph e'`.
-* `point_distance_core_normalFlow_discCore` (binding): the same for LC54's actual normal-flow
-  diffeomorphism `e = normalFlowMap … ϕ ℓ` of the soul's normal bundle, at any level
-  `T₀ > ℓ` whose sublevel lies in `B(p, 1/2)`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -46,8 +26,6 @@ variable {EB F : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB]
   {N : Type*} [TopologicalSpace N] [ChartedSpace HN N]
 
 omit [∀ b, InnerProductSpace ℝ (Vb b)] [VectorBundle ℝ F Vb] in
-/-- **A diffeomorphic preimage of a radius sublevel is a disc core.** If `H '' D = {u ≤ ρ}` for
-`u = c ‖(e.symm ·).2‖`, then `D = {x | ‖((e.trans H.symm).symm x).2‖ ≤ ρ / c}`. -/
 theorem sublevel_eq_discCore_trans_symm
     (e : Diffeomorph (IB.prod 𝓘(ℝ, F)) IN (TotalSpace F Vb) N ∞)
     (Hm : Diffeomorph IN IN N N ∞) {c : ℝ} (hc : 0 < c) {u : N → ℝ}
@@ -95,12 +73,6 @@ variable {EB F : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB]
   [∀ b, NormedAddCommGroup (Vb b)] [∀ b, InnerProductSpace ℝ (Vb b)]
   [FiberBundle F Vb] [VectorBundle ℝ F Vb] [IsContMDiffRiemannianBundle IB ∞ F Vb]
 
-/-- **LC55 at the normalized scale with a disc-core radius** (generic in the bundle). For the
-LC55 inputs (`ζ` with the errors `1/80`, `1/64`, smooth near the collar; the field `V` with the
-collar bounds) and the fibre radius `u = c ‖(e.symm ·).2‖` of a diffeomorphism `e : E ≃ M` from
-a smooth Riemannian bundle over a compact base, with `du(V) > 0` beyond `T₀ > 0` and
-`{u ≤ T₀} ⊆ B(p, 1/2)`: the kernel's conclusions hold, and for every `ρ ∈ (T₀, T₁)` the core
-`D = {ζ ≤ 1}` is the radius-`ρ/c` disc core of `e' = e.trans H₁⁻¹`. -/
 theorem point_distance_core_isotopy_discCore
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g) (p : M)
     {ζ : M → ℝ} {ε : ℝ≥0} (hε : (ε : ℝ) ≤ 1 / 64)
@@ -169,13 +141,6 @@ open DifferentialGeometry.Geometry.Topology
 
 variable [ConnectedSpace M] [T2Space (TangentBundle I M)]
 
-/-- **LC55 binding at the normalized scale** for LC54's actual normal-flow diffeomorphism
-`e = normalFlowMap … ϕ ℓ` of the soul's normal bundle. With the LC55 inputs for `ζ` and the
-collar bounds for the field `V` (both at the normalized scale), and a level `T₀ > ℓ` whose
-fibre-radius sublevel lies in `B(p, 1/2)`: `D = {ζ ≤ 1}` is a compact core between the balls with
-frontier in the collar and `dζ(V) ≥ 7/32` there, and for every `ρ ∈ (T₀, T₁)` a compactly
-supported isotopy carries `D` onto `{u ≤ ρ}` and `D = {x | ‖(e'.symm x).2‖ ≤ ρ}` for
-`e' = e.trans H₁⁻¹`; hence `D ≅ D(νS)` (`unitDiscCoreDiffeomorph e'`). -/
 theorem point_distance_core_normalFlow_discCore
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g) (p : M)
     {S : Set M} (hconv : IsTotallyConvex g S) (hB : relBoundary I S = ∅) (hScomp : IsCompact S)

@@ -2,16 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeComparison
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPacketsBFRZClosed
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14ZeroTypesProducer
 
-/-!
-# X140 closed-family derivative consumer
-
-On one tail of every closed standing sequence, the actual `LocalPacketsOnBFRZ` family furnished
-by `eventually_nonempty_localPacketsOnBFRZ_closed_BFZD` satisfies the derivative-only EGP04 edgeB
-row. The derivative tier's thresholds are selected before the closed sequence parameters; its
-row hypotheses are explicit in the nested parameter clauses and passed at the actual tail. The
-existing value clause is imported separately and is not restated here.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -22,7 +12,7 @@ open DifferentialGeometry.Topology.Ehresmann
 open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
-open GC.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
+open DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Topology
@@ -51,9 +41,6 @@ private lemma X140_mul_div_sq_cancel (a b : ℝ) (hb : b ≠ 0) :
   field_simp [hb]
   ring
 
-/-- **X140 derivative on the actual closed boundary family.** The closed producer's full parameter
-telescope is retained. On its eventual tail, each produced `LocalPacketsOnBFRZ` family carries the
-one-sign derivative conclusion for every BCG1 edge pair. -/
 theorem eventually_edgeB_derivative_BFRZ_closed_X140 (θ : ℝ) (hθ : 0 < θ) (hθ1 : θ < 1)
     (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ → ℝ)
     (hA : ∀ C v, 0 < C → 0 < v → v < 4 * Real.pi / 3 → 0 < A C v) :
@@ -168,7 +155,6 @@ theorem eventually_edgeB_derivative_BFRZ_closed_X140 (θ : ℝ) (hθ : 0 < θ) (
       _ < 1 / 100000 := by norm_num
   obtain ⟨w₀, hw₀, h⟩ :=
     h σ hσ hσa hση hσa₀ Λ hΛ hΛΔ hΛ44 hlam hbudget hend hΛ8
-  -- Closed rank exclusion at the same scale, as in the existing closed-family proof.
   obtain ⟨w₁, hw₁, hR⟩ := exists_eventual_scaled_strata_without_three.{0, 0, 0, 0}
     (E := E3) (H := E3) (I := 𝓘(ℝ, E3)) hdim hΛ
   refine ⟨min w₀ w₁, lt_min hw₀ hw₁, fun w hw hww hwc => ?_⟩

@@ -2,33 +2,22 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39Sta
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageCornerRankPrimOBDe
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageFaceDisjointOBDe
 
-/-!
-# Consumer of the cusp-aware kit: `JunctionRimFacts74` and the corner facts from the primitives
-
-Lane O-BD1 (by S-BD2e), G11c consumer (suffix `_OBDe`). The whole `JunctionRimFacts74` of rows with
-cusp cores from the labelled rim base, the face facts and the per-endpoint primitives, and the
-corner rank / descended facts at an endpoint from the same primitives (the cusp-aware kit of
-`FC39StageCuspKitOBDe`, `FC39StageFaceModelOBDe`, `FC39StageLocalFaces*OBDe`,
-`FC39StageCornerRankPrimOBDe`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} {A : SmoothStageGeometry74 W E}
   {D : StageCutChoice74 A}
 
-/-- **The rim facts of rows with cusp cores, given the face facts and the endpoint primitives.** -/
 theorem exists_rims_of_primitives_OBDe (R : StageCutRows74 A D) (F : JunctionFaceFacts74 A D R)
     (cov : CutCoverFacts74 A D)
     (hKR : ∀ F : NeighbourFace A.zero A.cusp, neighbourSet F ∩ D.slimSet ⊆
@@ -58,8 +47,6 @@ theorem exists_rims_of_primitives_OBDe (R : StageCutRows74 A D) (F : JunctionFac
      local_faces := R.localFaces_assemble_OBDe F cov hKR rimBase hrim hreg cov.edgeSet_subset_M₂
        hconstT hconstH hprim }⟩
 
-/-- **The corner rank and descended facts of rows with cusp cores at an endpoint, from the
-primitives.** -/
 theorem exists_cornerRankDescended_of_primitives_OBDe (R : StageCutRows74 A D)
     (F : JunctionFaceFacts74 A D R) (G : JunctionRimFacts74 A D R) (cov : CutCoverFacts74 A D)
     (hKR : ∀ F : NeighbourFace A.zero A.cusp, neighbourSet F ∩ D.slimSet ⊆
@@ -74,4 +61,4 @@ theorem exists_cornerRankDescended_of_primitives_OBDe (R : StageCutRows74 A D)
     ∃ K : CornerRank74 F G e, Nonempty (CornerDescended74 K) :=
   StageCutRows74.cornerRankDescended_of_prim_OBDe cov hKR e d b U heU hb hbreg hCU hNeq
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

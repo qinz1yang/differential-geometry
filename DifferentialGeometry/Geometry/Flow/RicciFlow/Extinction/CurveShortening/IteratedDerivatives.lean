@@ -8,7 +8,7 @@ open scoped Manifold ContDiff Topology BigOperators
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [CompleteSpace E] {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -192,4 +192,4 @@ theorem iteratedDs_unitTangent_succ (c : CurveMap M)
   simp only [CurveMap.iteratedDs, Function.iterate_succ_apply, CurveMap.curvatureVector]
 
 end CurveMap
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening

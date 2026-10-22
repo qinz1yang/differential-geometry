@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Bounds.FixedDomain
-
 import DifferentialGeometry.Geometry.Connection.Convergence.DifferenceDerivativeBound
 import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Algebra
 import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.LaplacianDifference
@@ -11,7 +10,8 @@ import DifferentialGeometry.Analysis.Integration.Measure.Chart.Density
 import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.CompactVolumeEquivalence
 import Mathlib.Analysis.Matrix.PosDef
 import Mathlib.Analysis.Matrix.Order
-open DifferentialGeometry.PDE.RicciFlow
+
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
@@ -25,7 +25,6 @@ open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
 
 namespace DifferentialGeometry
-namespace PDE
 namespace RicciFlow
 
 section MatrixDet
@@ -885,7 +884,6 @@ private theorem Dtower_nonneg (n : ℕ) {q : ℝ} (hq : 0 ≤ q) (r : ℕ) {Racc
           Dtower n q r Racc N := mul_nonneg h2 ih
       simp only [Dtower]; linarith
 
-
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 theorem iterCovG1_le
     {K : Set M} (g₁ g₂ : SmoothRiemannianMetric I M) (r : ℕ)
@@ -1022,7 +1020,6 @@ private theorem telescoping_covariant_derivative_difference_accumulation_one (g�
       = covStep (I := I) g₁ r (telescAccum (I := I) g₁ g₂ r T 0)
         + diffStep (I := I) g₁ g₂ r T := rfl
   rw [hunfold, show telescAccum (I := I) g₁ g₂ r T 0 = 0 from rfl, covariant_derivative_step_zero, zero_add]
-
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem iterCovG1_two
@@ -1202,5 +1199,4 @@ theorem volumeMeasure_cross_le
 end VolumeMeasure
 
 end RicciFlow
-end PDE
 end DifferentialGeometry

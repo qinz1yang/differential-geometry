@@ -128,7 +128,6 @@ theorem smoothAbsQuadrantMap_mem_trans_source
   change e₀ (e₀.symm ((e₀ x).1, Real.smoothAbs.quadrantMap ε (e₀ x).2)) ∈ e₁.target
   rwa [e₀.right_inv ht₀]
 
-
 theorem eqOn_unrounding_of_quadrant_charts
     (e₀ : OpenPartialHomeomorph X (P × (ℝ × ℝ)))
     (e₁ : OpenPartialHomeomorph Y (P × (ℝ × ℝ)))
@@ -240,7 +239,6 @@ theorem IsImage.smoothAbsQuadrantSet
       e.mem_smoothAbsQuadrantSet_iff_of_notMem_source A ε hxe]
     exact hc hx
 
-
 theorem smoothAbsQuadrantMap_symm_trans
     (c : OpenPartialHomeomorph X Y) (e : OpenPartialHomeomorph X (P × (ℝ × ℝ)))
     (ε : ℝ) {x : X} (hx : x ∈ c.source) :
@@ -346,7 +344,6 @@ theorem exists_homeomorph_smoothAbs_quadrant_collar [T2Space X] [T2Space Y] [Com
     exact (congrArg (fun z => (R₁.symm z).val) hRy.symm).trans
       (congrArg Subtype.val (R₁.symm_apply_apply y))
 
-
 theorem exists_pos_lt_quadrant_strip_subset_target [CompactSpace P]
     (e : OpenPartialHomeomorph X (P × (ℝ × ℝ)))
     (hcorner : ∀ p : P, (p, 0, 0) ∈ e.target) {η : ℝ} (hη : 0 < η) :
@@ -372,7 +369,6 @@ theorem exists_pos_lt_quadrant_strip_subset_target [CompactSpace P]
   rw [Metric.mem_ball, Prod.dist_eq, max_lt_iff, Real.dist_eq, Real.dist_eq,
     sub_zero, sub_zero, abs_of_nonneg hp.1, abs_of_nonneg hp.2.1]
   constructor <;> linarith [hp.1, hp.2.1, hp.2.2]
-
 
 end OpenPartialHomeomorph
 
@@ -430,7 +426,6 @@ theorem exists_partialDiffeomorph_unrounding_of_quadrant_charts
     exact hmem x
   · intro x hx
     exact (heq x (hFs ▸ hx)).symm
-
 
 theorem exists_partialDiffeomorph_unrounding_of_corner_collar
     (c : PartialDiffeomorph I₀ I₁ X Y ∞)

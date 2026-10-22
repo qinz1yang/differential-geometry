@@ -10,7 +10,7 @@ open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Metric
 open scoped Manifold ContDiff
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 private abbrev Model := (𝓡 2).prod 𝓘(ℝ)
 private abbrev Param := EuclideanSpace ℝ (Fin 2) × ℝ
@@ -116,4 +116,4 @@ theorem fixed_neck_chart_metric_error_le_of_ricci_difference
       (referenceMetric δ) (referenceMetric δ) d.error_lt hq hx
   exact hb.trans_lt (add_lt_add_left hzero (2 * L * (-v)))
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

@@ -5,7 +5,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Set
 open scoped ContDiff Manifold Topology
@@ -74,4 +74,4 @@ theorem lMinimizingVector_min_rm
     (lRegularizedCurve S T x Z (Real.sqrt tau)) hbdd delta hdelta
     (hd0.trans (by simp only [lRegularizedCurve_zero])) hdt
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

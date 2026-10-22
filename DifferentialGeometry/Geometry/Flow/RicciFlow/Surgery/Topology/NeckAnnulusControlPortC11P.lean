@@ -1,39 +1,9 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckBoundaryChord
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapAnnulusCoordinates
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapAnnulusCoordinatesPortC11P
 import DifferentialGeometry.Geometry.Metric.BilinearPerturbation
 import DifferentialGeometry.Geometry.Metric.ConvexSourceLipschitz
 import DifferentialGeometry.Topology.Manifold.OpenFunctionExtension
 import DifferentialGeometry.Topology.Manifold.OpenSubtype
-
-/-!
-# S-CH11-FIX5 port of astra `NeckAnnulusControl`（`PortC11P`）
-
-来源：donor `NeckAnnulusControl.lean`（Jui-Hui `chapter11-astra` @ `a73e4bdbfd`）。
-donor 文本在本树有 16 个 elaboration error（`CapAnnulusCoordinates` 落地后才暴露），源头在
-下面几处，其余是级联；本 port 只做 elaboration 层面修补
-（no statement / definition / proof idea altered）：
-* `capSeamOpen_subset_annulus` 与 `capRadialCoordinates_mem_closedTest`：`abs_lt.mp hx` /
-  `abs_lt.mp x.property` 的参数先 `show |‖·‖ - standardCapL| < 2 * capSeamWidth from …`
-  （`x ∈ ↑capSeamOpen` 不会被自动展开成绝对值不等式）。
-* `private theorem capRadialCoordinates_mem_closedTest` 前加 `include N in`：证明体里用
-  `N.delta_pos` / `N.delta_lt_one`，而 theorem 的 `variable (N)` 只在陈述里出现才被带入；
-  不 include 时 `N` 不在作用域，`N.annulusLift` 等后续 field notation 全部级联失败。
-* `omit [T2Space M] [SigmaCompactSpace M] in` 加在上面的 `include N in` 之前（否则 `include N`
-  把这两个实例连带拉进 `annulusLift`，使 `annulusLift_smooth` 上 donor 自己的 `omit` 报
-  "cannot omit referenced section variable"）。
-* `annulusPoint_boundary` / `annulusPoint_retained`：`simpa only [sub_self] using …` /
-  `simpa only [add_sub_cancel_left] using …` 改为 `have h := …; simp only […] at h; exact h`
-  （目标是 `↑(N.annulusLift ⟨_, hx⟩) = _`，与 `capRadialCoordinates _ = _` 只差 `annulusLift`
-  的 delta，`simpa` 收尾只做 reducible 匹配，`exact` 用默认透明度）。
-* `annulusPoint_mfderiv`：局部 `hrestrict` 的左端 `N.annulusPoint ∘ Subtype.val` 改为
-  `fun y : capSeamOpen => N.annulusPoint y.val`（`mfderiv_restrict_open` 的 pattern 是 lambda
-  形，`Function.comp` 形 `rw` 找不到）。
-* `annulusPoint_speed_le` 的 `hconstant`：`dsimp only [annulusDerivativeConstant]` 改为
-  `change N.scale * ((√2 * c / √N.scale) * ‖v‖) ^ 2 = 2 * (c * ‖v‖) ^ 2`
-  （`dsimp` 留下 `↑⟨…, _⟩`，后面 `rw [div_pow]` 匹配不到）。
-
-原路径 `NeckAnnulusControl` 是只 import 本文件的 re-export shim。
--/
 
 set_option autoImplicit false
 noncomputable section
@@ -44,12 +14,11 @@ open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-/-- This constant is chosen once from the fixed round-cylinder model. -/
 def capRadialDerivativeConstant : ℝ≥0 := Classical.choose exists_capRadialCoordinates_bound
 
 theorem capRadialDerivativeConstant_bound (x : ThreeSpace) (hx : x ∈ capSeamAnnulus)
@@ -111,7 +80,6 @@ theorem annulusLift_smooth : ContMDiff ThreeModel NeckCylinderModel ∞ N.annulu
   exact ((capRadialCoordinates_smooth x.val hx).contMDiffAt
     (isOpen_compl_singleton.mem_nhds hx)).comp x contMDiff_subtype_val.contMDiffAt
 
-/-- The original terminal neck chart, extended only to make a total source function. -/
 def annulusPoint : ThreeSpace → M :=
   Function.extend (Subtype.val : capSeamOpen → ThreeSpace)
     (N.chart ∘ N.annulusLift) (fun _ => N.center)
@@ -195,7 +163,6 @@ def annulusDerivativeConstant : ℝ≥0 :=
     div_nonneg (mul_nonneg (Real.sqrt_nonneg _) capRadialDerivativeConstant.coe_nonneg)
       (Real.sqrt_nonneg _)⟩
 
-/-- Uniform transfer from the fixed model to this actual normalized terminal neck. -/
 theorem annulusPoint_speed_le (x : capSeamOpen) (v : ThreeSpace) :
     Real.sqrt (g.inner (N.annulusPoint x.val)
       (mfderiv ThreeModel ThreeModel N.annulusPoint x.val v)
@@ -261,4 +228,4 @@ theorem annulusPoint_edist_le {x₀ : ThreeSpace} (hx₀ : ‖x₀‖ = standard
   exact N.annulusPoint_speed_le ⟨p, capSeamBall_subset hx₀ hp⟩ v
 
 end NormalizedNeck
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

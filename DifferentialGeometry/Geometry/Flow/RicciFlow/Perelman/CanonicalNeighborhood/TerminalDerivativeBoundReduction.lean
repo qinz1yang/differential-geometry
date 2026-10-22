@@ -6,11 +6,11 @@ set_option autoImplicit false
 noncomputable section
 open scoped Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Tensor0SBundle
 open scoped _root_.Manifold ContDiff ENNReal
 
@@ -30,7 +30,7 @@ theorem terminalDerivativeBoundProducer_iff_boundedCurvatureAtDistanceConjunct
           BoundedAtDistance X ∧ TerminalDerivativeBounds X) :=
   (bounded_curvature_at_distance_iff_terminalDerivativeBoundProducer).symm
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 namespace DifferentialGeometry.Geometry.Curvature
 
@@ -195,13 +195,13 @@ theorem sqrt_normSq_metricRm04_le_hundred_mul_scalar_of_ricci_nonnegative
 
 end DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 universe u uE uH
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Tensor0SBundle
 
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
@@ -329,4 +329,4 @@ theorem uniformScalarRicciNonnegativeProducer_of_curvatureOperatorNonnegative
     metricRicciAt_nonnegative_of_curvatureOperator_nonnegative (I := I3)
       ((X.term i).S.base.metric t) x (hcone eps hp hle X i t ht x) v⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

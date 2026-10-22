@@ -1,33 +1,22 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.TracedBarrier_S88
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.TracedFromSeeds_S43
 
-/-!
-# CH12-S88, group 1b: `traced_of_seeds_S43` with the per-event barrier instead of `δ`, `hnom`
-
-`traced_of_seeds_barrier_S88` = `traced_of_seeds_S43` with the two cutoff hypotheses
-(`δ ≤ 1/8646`, `Λ · nominalRadius ≤ r` for all events of the window) replaced by the barrier of each
-event of the window on the slice's tower history (`TracedBarrier_S88`).  The window events are exactly
-those with time in `(s.time - τ r², s.time]`; the barrier is asked only for them, and only for outgoing
-connected low-scalar sets (`≤ 9 K₀ / r²`) anchored at a regular crossing.  The constants `Λ`, `hKΛ`
-disappear.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
+  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
   DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Riemannian
   DifferentialGeometry.Geometry.Collapse
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
 theorem slice_seed_tracedRegion_barrier_S88
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     (s : RegularSlice F.observation)
     {a : Icc (0 : ℝ) s.history.horizon} {τ r K : ℝ}
     (hτ : 0 < τ) (hr : 0 < r) (hK : 0 < K) (hexp : Real.exp (9 * K * τ) < 2)
@@ -75,7 +64,7 @@ theorem slice_seed_tracedRegion_barrier_S88
   exact (slice_isTracedRegion_iff_CX2 s (sliceTop_S8 s) p (2 * r) (τ * r ^ 2) (K / r ^ 2)).mpr htr
 
 theorem traced_of_seeds_barrier_S88 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     {a c₁ : ℝ} (ha : 0 < a) (hc₁ : 0 < c₁) :
     ∃ T₀ ρ₀ K₀ : ℝ, 0 < T₀ ∧ 0 < ρ₀ ∧ 0 < K₀ ∧
       ∀ (s : RegularSlice F.observation) (l : Icc (0 : ℝ) s.history.horizon)
@@ -111,4 +100,4 @@ theorem traced_of_seeds_barrier_S88 {P : OrientedThreeStage.{u}} {g : P.Metric}
   exact slice_seed_tracedRegion_barrier_S88 s hτ hr hK hexp hl hlt
     (mem_riemannianBallOf_self_O13 _ y hr) A (fun v hav _ q hq => hA v hav q hq) hbar
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

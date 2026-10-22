@@ -1,38 +1,19 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.G3bTracedRegion_CX2
 
-/-!
-# CH12-S94 G1: the event-time seed `hev_S94` (Option A)
-
-`record_seed_tracedRegion_CX2` needs `H.time (H.activeStage t) < t` (regular time).  At an event time
-`t = H.time i.succ` (with `H.activeStage t = i.succ`) there is no closed prefix, so the initial
-`PathState_CX2` sits one index lower, at `i.castSucc`: the seed path `γ` lives in stage `i.succ`
-with metric `outputMetric` (`stageMetric_initial` + `event_output`), `hprotect` pulls it back through
-event `i` to the terminal regular open of the incoming slab, and the trace is the singleton at `i.succ`
-prepended by the pulled-back endpoint.  Everything stage-indexed is transported along
-`H.activeStage t = i.succ` by `subst` on a generalised stage index.
-
-* `pathState_initial_event_S94`: the state at `i.castSucc`;
-* `bounded_trace_of_seed_path_event_S94`: the finite backward induction of `bounded_trace_of_seed_path_CX2`
-  started from that state;
-* `record_seed_tracedRegion_event_S94`: `record_seed_tracedRegion_CX2` with `hregular` replaced by
-  `H.time (H.activeStage t) = t`, `0 < t` (exactly the `hev` binder of `b4_point_S87`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+  DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
   DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
   DifferentialGeometry.Geometry.Riemannian
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- At an event time `t = H.time i.succ`, every earlier time lives in stage `≤ i.castSucc`. -/
 theorem activeStage_le_event_S94 (H : ObservedHistory.{u}) {a t : Icc (0 : ℝ) H.horizon}
     (hat : a < t) {i : Fin H.eventCount} (hev : H.time i.succ = t.val) :
     H.activeStage a ≤ i.castSucc := by
@@ -43,7 +24,6 @@ theorem activeStage_le_event_S94 (H : ObservedHistory.{u}) {a t : Icc (0 : ℝ) 
   have h3 : a.val < t.val := hat
   linarith
 
-/-- Transport a smooth clipped path with its curvature and length data along `k = i.succ`. -/
 theorem event_path_transport_S94 (H : ObservedHistory.{u}) (i : Fin H.eventCount) (t : ℝ)
     (ht : H.time i.succ = t) {k : Fin (H.eventCount + 1)} (hk : k = i.succ)
     (γ0 : ℝ → (H.stage k).Carrier) {B : ℝ} {L : ℝ≥0∞}
@@ -65,7 +45,6 @@ theorem event_path_transport_S94 (H : ObservedHistory.{u}) (i : Fin H.eventCount
   rw [H.stageMetric_initial, ← H.event_output] at hcurv hlen
   exact ⟨hγ, hclip, hcurv, hlen⟩
 
-/-- A trace from `i.succ` to the stage `k = i.succ`: the singleton. -/
 theorem event_trace_singleton_S94 (H : ObservedHistory.{u}) (i : Fin H.eventCount)
     {k : Fin (H.eventCount + 1)} (hk : k = i.succ) (x : (H.stage k).Carrier) :
     ∃ A : BackwardPointTrace H i.succ k hk.symm.le x,
@@ -73,7 +52,6 @@ theorem event_trace_singleton_S94 (H : ObservedHistory.{u}) (i : Fin H.eventCoun
   subst hk
   exact ⟨BackwardPointTrace.singleton H i.succ x, rfl⟩
 
-/-- A trace ending at stage `k = i.succ` has its `i.succ`-point equal to the transported endpoint. -/
 theorem event_trace_point_S94 (H : ObservedHistory.{u}) (i : Fin H.eventCount)
     {first k : Fin (H.eventCount + 1)} (hk : k = i.succ) {hle : first ≤ k} {y : (H.stage k).Carrier}
     (Y : BackwardPointTrace H first k hle y) (hf : first ≤ i.succ) (hl : i.succ ≤ k) :
@@ -81,7 +59,6 @@ theorem event_trace_point_S94 (H : ObservedHistory.{u}) (i : Fin H.eventCount)
   subst hk
   exact Y.endpoint_eq
 
-/-- The initial path state of the event-time induction sits at `i.castSucc`. -/
 theorem pathState_initial_event_S94 (H : ObservedHistory.{u})
     {a t : Icc (0 : ℝ) H.horizon} (hat : a < t) (i : Fin H.eventCount)
     (hk : H.activeStage t = i.succ) (hev : H.time i.succ = t.val)
@@ -188,7 +165,6 @@ theorem pathState_initial_event_S94 (H : ObservedHistory.{u})
     exact (terminalRmNormSq_congr_CX2 H i _ (η 1).property hp).trans_le
       (Real.sqrt_le_iff.mp (hηnorm 1 ⟨zero_le_one, le_rfl⟩)).2
 
-/-- The finite backward induction of `bounded_trace_of_seed_path_CX2`, started at an event time. -/
 theorem bounded_trace_of_seed_path_event_S94 (H : ObservedHistory.{u})
     {a t : Icc (0 : ℝ) H.horizon} (hat : a < t)
     (hev : H.time (H.activeStage t) = t.val) (ht0 : 0 < t.val)
@@ -268,7 +244,6 @@ theorem bounded_trace_of_seed_path_event_S94 (H : ObservedHistory.{u})
     (hprotect i hai hi.le)
   exact hfinish _ S
 
-/-- G3b at an event time: the `hev` binder of `b4_point_S87`. -/
 theorem record_seed_tracedRegion_event_S94 (H : ObservedHistory.{u}) (params : CutoffParameters)
     (records : ∀ i : Fin H.eventCount, GeometricCutoffRecord H i params)
     {a t : Icc (0 : ℝ) H.horizon} {τ r K Λ : ℝ}
@@ -306,4 +281,4 @@ theorem record_seed_tracedRegion_event_S94 (H : ObservedHistory.{u}) (params : C
   exact lift_global_outgoing_path_CX2 (records i) hr hΛ hKΛ (hδ i hf hl) (hnom i hf hl)
     γ hγ hclip hRm q hcross
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

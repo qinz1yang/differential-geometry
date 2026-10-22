@@ -4,19 +4,6 @@ import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
 import Mathlib.Algebra.Module.ZLattice.Basic
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 
-/-!
-# Plane isometries and lattices (shared by SF4 and the flat-torus lane SF-FT)
-
-* `isometry_of_fderiv_norm_le`, `exists_affineIsometryEquiv_of_fderiv_norm_le`: a bijection of a
-  real normed space which is differentiable, with inverse differentiable, and whose derivatives
-  never increase norms, is an affine isometry (mean value inequality and Mazur–Ulam).
-* `linearIsometryEquiv_eq_refl_of_fixed_vector`, `linearIsometryEquiv_apply_eq_of_fixedPoint_free`,
-  `apply_eq_add_of_fixedPoint_free`: in a two-dimensional inner product space, an affine isometry with
-  orientation-preserving linear part and no fixed point is a translation.
-* `isZLattice_of_cocompact`, `exists_basis_span_eq_of_discrete_of_cocompact`: a discrete subgroup
-  whose translates of a ball cover the space has an `ℝ`-basis that is a `ℤ`-basis of it.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -29,7 +16,6 @@ section MeanValue
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
-/-- A differentiable map whose derivative never increases norms is `1`-Lipschitz. -/
 theorem dist_le_of_fderiv_norm_le {f : V → V} (hf : Differentiable ℝ f)
     (hf' : ∀ y v, ‖fderiv ℝ f y v‖ ≤ ‖v‖) (x y : V) : dist (f x) (f y) ≤ dist x y := by
   have hb : ∀ z ∈ (univ : Set V), ‖fderiv ℝ f z‖ ≤ 1 := fun z _ =>
@@ -39,8 +25,6 @@ theorem dist_le_of_fderiv_norm_le {f : V → V} (hf : Differentiable ℝ f)
   rw [one_mul] at h
   rwa [dist_eq_norm, dist_eq_norm]
 
-/-- A bijection which is differentiable both ways with norm-nonincreasing derivatives is an
-isometry. -/
 theorem isometry_of_fderiv_norm_le (f : V ≃ V) (hf : Differentiable ℝ f)
     (hf' : ∀ y v, ‖fderiv ℝ f y v‖ ≤ ‖v‖) (hfs : Differentiable ℝ f.symm)
     (hfs' : ∀ y v, ‖fderiv ℝ f.symm y v‖ ≤ ‖v‖) : Isometry f := by
@@ -48,7 +32,6 @@ theorem isometry_of_fderiv_norm_le (f : V ≃ V) (hf : Differentiable ℝ f)
   have h := dist_le_of_fderiv_norm_le hfs hfs' (f x) (f y)
   rwa [f.symm_apply_apply, f.symm_apply_apply] at h
 
-/-- Mazur–Ulam form: such a bijection is an affine isometry. -/
 theorem exists_affineIsometryEquiv_of_fderiv_norm_le (f : V ≃ V) (hf : Differentiable ℝ f)
     (hf' : ∀ y v, ‖fderiv ℝ f y v‖ ≤ ‖v‖) (hfs : Differentiable ℝ f.symm)
     (hfs' : ∀ y v, ‖fderiv ℝ f.symm y v‖ ≤ ‖v‖) : ∃ A : V ≃ᵃⁱ[ℝ] V, ⇑A = ⇑f := by
@@ -61,8 +44,6 @@ section Plane
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- In dimension two, an orientation-preserving linear isometry fixing a nonzero vector is the
-identity. -/
 theorem linearIsometryEquiv_eq_refl_of_fixed_vector (hV : finrank ℝ V = 2) (L : V ≃ₗᵢ[ℝ] V)
     (hdet : 0 < LinearMap.det ((L : V ≃ₗ[ℝ] V) : V →ₗ[ℝ] V)) {v : V} (hv : v ≠ 0)
     (hLv : L v = v) (w : V) : L w = w := by
@@ -122,8 +103,6 @@ theorem linearIsometryEquiv_eq_refl_of_fixed_vector (hV : finrank ℝ V = 2) (L 
   have hext : (L : V →ₗ[ℝ] V) = LinearMap.id := b.ext fun i => by simpa using hLb i
   simpa using LinearMap.congr_fun hext w
 
-/-- In dimension two, an affine isometry with orientation-preserving linear part and without
-fixed points has trivial linear part. -/
 theorem linearIsometryEquiv_apply_eq_of_fixedPoint_free (hV : finrank ℝ V = 2) (A : V ≃ᵃⁱ[ℝ] V)
     (hdet : 0 < LinearMap.det ((A.linearIsometryEquiv : V ≃ₗ[ℝ] V) : V →ₗ[ℝ] V))
     (hfree : ∀ y, A y ≠ y) (v : V) : A.linearIsometryEquiv v = v := by
@@ -145,8 +124,6 @@ theorem linearIsometryEquiv_apply_eq_of_fixedPoint_free (hV : finrank ℝ V = 2)
   rw [hT] at hy
   linear_combination (norm := abel) hy
 
-/-- In dimension two, an orientation-preserving affine isometry without fixed points is a
-translation. -/
 theorem apply_eq_add_of_fixedPoint_free (hV : finrank ℝ V = 2) (A : V ≃ᵃⁱ[ℝ] V)
     (hdet : 0 < LinearMap.det ((A.linearIsometryEquiv : V ≃ₗ[ℝ] V) : V →ₗ[ℝ] V))
     (hfree : ∀ y, A y ≠ y) (y : V) : A y = y + A 0 := by
@@ -160,7 +137,6 @@ section Lattice
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- A discrete subgroup whose `R`-neighbourhood is the whole space spans the space. -/
 theorem isZLattice_of_cocompact (L : Submodule ℤ V) [DiscreteTopology L] {R : ℝ}
     (hcov : ∀ y : V, ∃ l ∈ L, ‖y - l‖ ≤ R) : IsZLattice ℝ L := by
   refine ⟨?_⟩
@@ -185,7 +161,6 @@ theorem isZLattice_of_cocompact (L : Submodule ℤ V) [DiscreteTopology L] {R : 
   rw [hval, abs_of_pos (by positivity)] at hbound
   linarith
 
-/-- A discrete cocompact subgroup has an `ℝ`-basis of the space which `ℤ`-spans it. -/
 theorem exists_basis_span_eq_of_discrete_of_cocompact (L : Submodule ℤ V) [DiscreteTopology L]
     {R : ℝ} (hcov : ∀ y : V, ∃ l ∈ L, ‖y - l‖ ≤ R) :
     ∃ b : Basis (Fin (finrank ℝ V)) ℝ V, span ℤ (range b) = L := by

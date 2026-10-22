@@ -1,24 +1,6 @@
 import DifferentialGeometry.Topology.Ehresmann.CircleChartDifferentialBCF
 import DifferentialGeometry.Topology.Manifold.OneManifold.PlaneHalfChartBCF
 
-/-!
-# Half charts of the circle-base curve from the corner record (lane S-BCF03b; BCF03 G7 K-D1..D3)
-
-Binding kernel (generic manifold, no chain objects) joining
-`surjective_base_differential_BCF` (G25: independence through a circle chart) with
-`exists_halfChart_of_plane_{corner,interior}_BCF` (G24): at a point `y` of a curve `Γ` of the
-two-dimensional base `B₀`, let `σ : ℝ² → H` (smooth embedding with injective differential onto
-`B₀ ∩ Oσ`) and `φ : ℝ² × S¹ → M` (smooth embedding into a `3`-manifold, `f ∘ φ = σ ∘ fst`) be a
-circle chart at `y = σ 0`, and `ψ i` (`i ∈ ι`) the face functions of the corner record, smooth on an
-open `O ∋ y`, vanishing at `y`, with `v ↦ (mvfderiv (ψ i ∘ f) p v)_i` onto at a point `p` of the
-fibre.
-
-* `exists_halfChart_of_circleCorner_BCF`: two labels `ℓ ≠ v` (`ι = {ℓ, v}`) and
-  `Γ ∩ O = {ψ ℓ = 0, ψ v ≤ 0}` (on `O ∩ B₀`): a half chart of `Γ` at `y` with coordinate `0`;
-* `exists_halfChart_of_circleInterior_BCF`: one label and `Γ ∩ O = {ψ ℓ = 0}`: a half chart at `y`
-  with positive coordinate.
--/
-
 set_option autoImplicit false
 
 open Set Function Manifold Topology
@@ -37,9 +19,6 @@ variable {EM HM M : Type*} [NormedAddCommGroup EM] [NormedSpace ℝ EM] [FiniteD
   {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H] {ι : Type*} [Finite ι]
 
 omit [Finite ι] in
-/-- **The base differentials through a circle chart are onto (corner record form)**: from the
-surjectivity of the family `v ↦ (mvfderiv (ψ i ∘ f) p v)_i` at `p = φ (0, z₀)`, the differentials
-`d(ψ i ∘ σ)(0)` are onto `ℝ^ι`. -/
 theorem circleChart_differentials_surjective_BCF {f : M → H} {σ : E2 → H} {φ : E2 × Circle → M}
     {y : H} {O : Set H} (hO : IsOpen O) (hyO : y ∈ O) (hσ0 : σ 0 = y) (hσ : ContDiff ℝ ∞ σ)
     (hφ : IsSmoothEmbedding ((𝓡 2).prod (𝓡 1)) I ∞ φ) (hdim : Module.finrank ℝ EM = 3)
@@ -55,7 +34,6 @@ theorem circleChart_differentials_surjective_BCF {f : M → H} {σ : E2 → H} {
   exact surjective_base_differential_BCF (fun i q => ψ i (f q)) (fun i x => ψ i (σ x)) φ hφ hdim 0
     z₀ hΨ (fun i x z => by simp only [hf]) hsurj
 
-/-- **A corner of the circle-base curve has a half chart** (coordinate `0`). -/
 theorem exists_halfChart_of_circleCorner_BCF {f : M → H} {B₀ Γ : Set H} {y : H} {σ : E2 → H}
     {φ : E2 × Circle → M} {Oσ : Set H} (hσ0 : σ 0 = y) (hσ : ContDiff ℝ ∞ σ)
     (hσe : IsEmbedding σ) (hσd : ∀ x, Injective (fderiv ℝ σ x)) (hOσ : IsOpen Oσ)
@@ -109,7 +87,6 @@ variable {EM HM M : Type*} [NormedAddCommGroup EM] [NormedSpace ℝ EM] [FiniteD
   [TopologicalSpace HM] {I : ModelWithCorners ℝ EM HM} [TopologicalSpace M] [ChartedSpace HM M]
   {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H] {ι : Type*}
 
-/-- A nonzero linear functional of the plane and its quarter turn have independent kernels. -/
 theorem injective_pair_rot_BCF (A : E2 →L[ℝ] ℝ) (x₁ : E2) (h1 : A x₁ = 1) :
     ∃ w : E2 →L[ℝ] ℝ, Injective fun x : E2 => (A x, w x) := by
   let e₀ : E2 := EuclideanSpace.single 0 1
@@ -153,7 +130,6 @@ theorem injective_pair_rot_BCF (A : E2 →L[ℝ] ℝ) (x₁ : E2) (h1 : A x₁ =
   · exact e0
   · exact e1
 
-/-- **An interior point of the circle-base curve has a half chart** (positive coordinate). -/
 theorem exists_halfChart_of_circleInterior_BCF {f : M → H} {B₀ Γ : Set H} {y : H} {σ : E2 → H}
     {φ : E2 × Circle → M} {Oσ : Set H} (hσ0 : σ 0 = y) (hσ : ContDiff ℝ ∞ σ)
     (hσe : IsEmbedding σ) (hσd : ∀ x, Injective (fderiv ℝ σ x)) (hOσ : IsOpen Oσ)

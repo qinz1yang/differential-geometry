@@ -1,26 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypCorners
 
-/-!
-# Wall identities and angle orders of the hyperbolic corners
-
-Lane CF-H, tier 2 (design
-`docs/geometrization/handoffs/20261004-design-cf-compact-triangle-fold.md`, §4, curvature `-1`).
-In the rotated disc coordinates the reflections through a vertex are `ω ↦ ω̄` and
-`ω ↦ e^{2iθ} ω̄` (`rotOne_refl_one`, `rotOne_refl_two`, `rotTwo_refl_zero` and
-`rotTwo_refl_two` of `CompactFoldHypTriangle`), so the apex angles are odd about their wall value
-(`psiOne_refl_one`, `psiOne_refl_two`, …). The moduli are reflection invariant
-(`modOne_refl_one`, …) and the bridges reflection equivariant, hence the bridge angles are odd
-about `0` or `π` (`angleOneAtOne_refl_one`, `angleTwoAtOne_refl_two`, …). Where the angular
-weight of a corner takes the same saturated value at a point and at its mirror image, the corner
-satisfies `corner ∘ refl = conj ∘ corner` (`cornerOne_refl_one`, `cornerOne_refl_two`,
-`cornerTwo_refl_two`, `cornerTwo_refl_zero`, `cornerThree_refl_zero`, `cornerThree_refl_one`).
-
-The bridge angles about each centre are ordered on the closed side of the walls
-(`angleOneAtOne_le_angleTwoAtOne`, `angleTwoAtTwo_le_angleZeroAtTwo`,
-`angleOneAtThree_le_angleZeroAtThree`), because `Re bridgeOne > 3/2 > |Re bridgeTwo|` and
-`Re bridgeZero < -3/2` on the disc.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -28,7 +7,7 @@ noncomputable section
 open Complex Set Filter
 open scoped ComplexConjugate ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace HypFold
 
@@ -420,4 +399,4 @@ end Hyp
 
 end HypFold
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

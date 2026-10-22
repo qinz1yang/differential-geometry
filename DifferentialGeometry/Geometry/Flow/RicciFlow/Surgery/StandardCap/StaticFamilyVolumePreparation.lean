@@ -7,7 +7,7 @@ open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Topology.Manifold.Attachment
 open scoped Manifold ContDiff ENNReal
-namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.StandardCap
 universe u v w z
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 
@@ -29,7 +29,6 @@ private local instance {B : ℝ} {hB : 0 < B} : LocallyCompactSpace (InsertionQu
 private local instance {B : ℝ} {hB : 0 < B} : MeasurableSpace (InsertionQuotient hB) :=
   borel (InsertionQuotient hB)
 private local instance {B : ℝ} {hB : 0 < B} : BorelSpace (InsertionQuotient hB) := ⟨rfl⟩
-
 
 theorem exists_uniform_recentered_static_family_volume_bound :
     ∃ c : ℝ, 4 ≤ c ∧ ∃ C : ℕ → ℝ, (∀ j, 0 < C j) ∧
@@ -98,4 +97,4 @@ theorem exists_uniform_recentered_static_family_volume_bound :
   exact hvolume (c * δ i) (d i).precision_pos hvsmall (m + 4) g ((d₀ i).offsetPoint (hσ i))
     (d i) D m ε (w i) (metricScalarAt g (x₀ i)) (d₀ i).scalar_pos (hb i).1
 
-end DifferentialGeometry.PDE.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.StandardCap

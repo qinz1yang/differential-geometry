@@ -5,7 +5,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open MeasureTheory Set
 open DifferentialGeometry.Integral.Measure
@@ -92,6 +92,6 @@ theorem surfaceProduct_half_noncollapse_of_volume_lower
           {z : M | riemannianEDistOf (I := I) h y z < ENNReal.ofReal r} :=
       hlower.trans (surfaceProduct_ball_volume_le h gP hprod y r hr)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

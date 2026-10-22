@@ -5,16 +5,6 @@ import DifferentialGeometry.Geometry.Metric.Distance.LocalBall
 import DifferentialGeometry.Geometry.Comparison.BallCapture
 import DifferentialGeometry.Geometry.Metric.Completeness
 
-/-!
-# CH12-S73, group 1: K-cap ball-in-window sub-lemma (`[FROZEN] CH12-S64`, `ball_subset_image_window_S73`)
-
-For an injective local diffeomorphism `φ : standardCapWindow D → N` with `std ≤ 4 · φ^* h` on
-`{‖w‖ < D}`, the `h`-ball of radius `a` about `φ z0` lies in the image of `{‖w‖ < ‖z0‖ + 2a}`
-(sharp: the factor `2 = √4` is the only loss; no `Λ (L+1)` slack).  The universe gap (window in `Type`,
-`N : Type u`) is handled by working with the `PartialDiffeomorph` of `image_riemannianBallOf_localPullMetric`
-and `PartialDiffeomorph.symm_mem_riemannianClosedBall_of_metric_lower`, both universe polymorphic.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -22,19 +12,17 @@ noncomputable section
 open Set Filter
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry.Metric
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- Window version of the sharp radial placement (`norm_le_add_of_quad_edist_S64`): `std ≤ 4 g` on an open
-window `W ⊆ ℝ³` and `d_g(z,y) ≤ a` give `‖y‖ ≤ ‖z‖ + 2a`. -/
 theorem norm_le_add_of_quad_edist_window_S73 (W : TopologicalSpace.Opens ThreeSpace)
     (g : SmoothRiemannianMetric ThreeModel W)
     (hu : ∀ (x : W) (v : TangentSpace ThreeModel x),
@@ -69,7 +57,6 @@ theorem ball_subset_image_window_S73 {N : Type u} [TopologicalSpace N] [ChartedS
     (z0 : standardCapWindow D) {a : ℝ} (ha : 0 < a) (hroom : ‖z0.val‖ + 2 * a < D) :
     riemannianBallOf h (φ z0) a ⊆ φ '' {w | ‖w.val‖ < ‖z0.val‖ + 2 * a} := by
   intro y hy
-  -- the sub-window `W = {‖x‖ < D}`
   let W : TopologicalSpace.Opens ThreeSpace := standardCapWindow (D - 1)
   have hWD : W ≤ standardCapWindow D := by
     intro x hx
@@ -113,7 +100,6 @@ theorem ball_subset_image_window_S73 {N : Type u} [TopologicalSpace N] [ChartedS
     change ‖z0.val‖ < D - 1 + 1
     linarith only [hz0D]⟩
   have hinc_z0 : inc z0' = z0 := Subtype.ext rfl
-  -- compactness of the closed `g'`-ball of radius `a` about `z0'`
   have hplace : ∀ x ∈ riemannianClosedBallOf (I := ThreeModel) g' z0' a,
       x ∈ {x : W | ‖x.val‖ ≤ ‖z0.val‖ + 2 * a} := by
     intro x hx
@@ -139,7 +125,6 @@ theorem ball_subset_image_window_S73 {N : Type u} [TopologicalSpace N] [ChartedS
     exact isCompact_closedBall _ _
   have hcpt : IsCompact (riemannianClosedBallOf (I := ThreeModel) g' z0' a) :=
     hKc.of_isClosed_subset (isClosed_riemannianClosedBallOf _ _ _) hplace
-  -- the partial diffeomorphism `Φ : W → N` with `⇑Φ = φ'`
   let V := hφ'.image
   let e : W ≃ₘ⟮ThreeModel, ThreeModel⟯ V := diffeomorphOntoImage φ' hφ' hinj'
   let iV := DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph ThreeModel V ⟨e z0'⟩
@@ -148,7 +133,6 @@ theorem ball_subset_image_window_S73 {N : Type u} [TopologicalSpace N] [ChartedS
     ext x
     change (x ∈ (univ : Set W) ∧ e x ∈ (univ : Set V)) ↔ x ∈ (univ : Set W)
     simp only [mem_univ, and_self]
-  -- the distance `d` from `φ z0` to `y`
   have hfin : riemannianEDistOf h (φ z0) y ≠ ⊤ :=
     ne_top_of_le_ne_top ENNReal.ofReal_ne_top hy.le
   have hd : 0 ≤ (riemannianEDistOf h (φ z0) y).toReal := ENNReal.toReal_nonneg
@@ -169,4 +153,4 @@ theorem ball_subset_image_window_S73 {N : Type u} [TopologicalSpace N] [ChartedS
     linarith only [hnorm, hda]
   · exact Φ.right_inv' hyt
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

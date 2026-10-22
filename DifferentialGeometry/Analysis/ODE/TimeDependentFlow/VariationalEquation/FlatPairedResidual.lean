@@ -2,9 +2,7 @@ import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.VariationalEquation.F
 import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothInSpace.CovariantIdentity.FlatToCovariant
 import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothInSpace.CovariantIdentity.Transport
 
-
 open DifferentialGeometry.Geometry.Connection
-
 
 noncomputable section
 
@@ -16,8 +14,8 @@ open Bundle Set
 open scoped Manifold Topology ContDiff
 open DifferentialGeometry.Integral.Measure
 
-open DifferentialGeometry.PDE.DeTurck
-open DifferentialGeometry.PDE.RicciFlow.Pullback
+open DifferentialGeometry.RicciFlow.DeTurck
+open DifferentialGeometry.RicciFlow.Pullback
 
 section Bridge
 

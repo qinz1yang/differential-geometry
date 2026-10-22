@@ -12,7 +12,7 @@ noncomputable section
 
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.CurveMap
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
 
 section
 
@@ -217,5 +217,4 @@ theorem exists_graph_parabolic_curve_of_smooth
             show (fun y : ℝ => f (y : AddCircle (1 : ℝ)) t) = F t from hspace t]
           exact (hwithin t ht x).derivWithin hJ)
 
-
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.CurveMap
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap

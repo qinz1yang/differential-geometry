@@ -2,21 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCutFactsOBD
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageGeometrySmoothOBD
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeRankTwoEFE
 
-/-!
-# `EdgeCutFacts74.cbase_domain` for the produced stages (lane S-BD2c)
-
-Lane O-BD1 (by S-BD2c, suffix `_OBD`), group G8c (hlift, the cut facts `H`, `EdgeCutFacts74`,
-third field). For ANY `P : BoundaryStageGeometry74b zc` with smooth edge inclusion:
-
-* `mem_C₂_iff_OBD`: `c ∈ C₂ ⟺ ∀ ℓ, 0 ≤ h_ℓ (ι_edge c)` (`dec.edge.base_eq`);
-* `faceFun_continuousAt_OBD`: `h_ℓ ∘ ι_edge` is continuous on the base (through the whole-fibre
-  disk chart `dec.fibres.edge_chart`: `h_ℓ ∘ σ = (h_ℓ ∘ f₂) ∘ φ(·, 0)`);
-* `exists_zero_label_OBD`: at a frontier point of `C₂` some label vanishes (finitely many labels);
-* `edge_cbase_domain_OBD`: the local defining function `φ = h_ℓ ∘ ι_edge` of `C₂` at a frontier
-  point (smoothness: `geom.edgeFacesSmooth` (G4s); regularity: `dec.edge.regular` through
-  `d(proj)`; sign model: `dec.edge.local_single`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -24,10 +9,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Analysis DifferentialGeometry.Topology GC.GraphManifold
-  GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -59,7 +44,6 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
   {dec : BoundaryActualDecompositionV2b C} {zc : BoundaryZeroCuspExit74b C dec}
   (P : BoundaryStageGeometry74b zc)
 
-/-- **The edge piece in terms of the face functions**: `c ∈ C₂ ⟺ ∀ ℓ, 0 ≤ h_ℓ (ι_edge c)`. -/
 theorem BoundaryStageGeometry74b.mem_C₂_iff_OBD {P : BoundaryStageGeometry74b zc}
     {x : P.edge.Base} :
     x ∈ P.cut.C₂ ↔ ∀ ℓ, 0 ≤ dec.edge.faceFun ℓ (P.ιedge x) := by
@@ -80,9 +64,6 @@ theorem BoundaryStageGeometry74b.mem_C₂_iff_OBD {P : BoundaryStageGeometry74b 
     rw [← P.edge_ident.emb.injective hcc]
     exact hc'
 
-/-- **The face functions are continuous along the edge base**: `h_ℓ ∘ ι_edge` is continuous at
-every point of the edge base (the whole-fibre disk chart at the point, `h_ℓ ∘ σ = (h_ℓ ∘ f₂) ∘
-φ(·, 0)`). -/
 theorem BoundaryStageGeometry74b.faceFun_continuousAt_OBD
     (ℓ : dec.slim.EdgeFaceLabel_BIFc) (c : P.edge.Base) :
     ContinuousAt (fun c' : P.edge.Base => dec.edge.faceFun ℓ (P.ιedge c')) c := by
@@ -128,8 +109,6 @@ theorem BoundaryStageGeometry74b.faceFun_continuousAt_OBD
     exact hon.comp hg₁
   exact hcontN.continuousAt (hN.mem_nhds hcN)
 
-/-- **A label vanishes at every frontier point of `C₂`** (finitely many labels, continuity of the
-face functions along the base, `mem_C₂_iff_OBD`). -/
 theorem BoundaryStageGeometry74b.exists_zero_label_OBD
     (hS : IsCompact (Subtype.val ⁻¹' P.cut.C₂ : Set P.cut.edgeBaseOpen))
     {c : P.cut.edgeBaseOpen}
@@ -153,9 +132,6 @@ theorem BoundaryStageGeometry74b.exists_zero_label_OBD
     hev.mono fun c' h => (hmem c'.1).2 fun ℓ => (h ℓ).le
   exact hc.2 (mem_interior_iff_mem_nhds.2 hint)
 
-/-- **The face function has a nonzero differential along the base at a zero**: `d(h_ℓ ∘ ι_edge)
-≠ 0` at `c`, from `dec.edge.regular` at a point of the fibre and the chain rule through
-`proj`. -/
 theorem BoundaryStageGeometry74b.mfderiv_faceFun_ne_zero_OBD
     (ℓ : dec.slim.EdgeFaceLabel_BIFc) (c : P.cut.edgeBaseOpen)
     (hℓ : dec.edge.faceFun ℓ (P.ιedge c.1) = 0)
@@ -212,8 +188,6 @@ theorem BoundaryStageGeometry74b.mfderiv_faceFun_ne_zero_OBD
     simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.zero_apply, map_zero]
   exact hreg (hlhs.symm.trans h1)
 
-/-- **`EdgeCutFacts74.cbase_domain` for the produced stages**: at a frontier point of `C₂` in the
-edge base, `C₂` is locally `{φ ≥ 0}` with `φ = h_ℓ ∘ ι_edge` smooth and regular. -/
 theorem BoundaryStageGeometry74b.edge_cbase_domain_OBD
     (hι : ContMDiff (𝓡 1) 𝓘(ℝ, BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)) ∞
       P.ιedge)

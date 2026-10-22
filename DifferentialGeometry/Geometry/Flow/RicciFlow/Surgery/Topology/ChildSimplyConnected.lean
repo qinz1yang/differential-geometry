@@ -5,7 +5,7 @@ noncomputable section
 
 open Set
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -50,4 +50,4 @@ theorem capped_children_simply_connected
 
 end SmoothCutCapTransition
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

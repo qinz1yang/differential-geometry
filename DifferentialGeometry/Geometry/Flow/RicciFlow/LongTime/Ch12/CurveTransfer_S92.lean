@@ -3,17 +3,13 @@ import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.Cov
 
 set_option autoImplicit false
 
-/-!
-# CH12-S92 / G2a: germ-congruence of the geodesic equation / `covDerivAlong` and transfer to open subsets
--/
-
 noncomputable section
 open Bundle Manifold DifferentialGeometry Set Filter
 open DifferentialGeometry.Geometry.Riemannian
 open AlongCurve CovariantDerivativeAlong Geodesic
 open scoped Bundle Manifold ContDiff Topology
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [NeZero (Module.finrank ℝ E)]
@@ -102,4 +98,4 @@ theorem chartRepAt_open_S92 (U : TopologicalSpace.Opens M) (γ : ℝ → U)
   filter_upwards [hn] with s hs
   exact congrArg (fun L => L (V s)) (tangent_trivialization_open_S92 U (γ t) (γ s) hs)
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

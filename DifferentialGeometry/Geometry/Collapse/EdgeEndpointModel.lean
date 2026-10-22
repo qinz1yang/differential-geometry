@@ -2,30 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.FiniteSurface.VerticalSegment
 import Mathlib.Topology.MetricSpace.Isometry
 import Mathlib.Topology.UniformSpace.UniformConvergence
 
-/-!
-# LFR28 I7(a): the step-1 endpoint model on the surface factor
-
-Blueprint 207A, LFR28 (`thm:collapse-finite-source-edge-packet`, A:27223), proof step 1, second
-paragraph ("Here is also an actual endpoint approximation ... After scaling distances by `Δ⁻¹` it
-meets LFR23 with error `20τ`"). Item I7 of build-logs/worker-F7-LFR28B.md.
-
-Model `N ≃ᵢ ℓ²(ℝ × W)` with `q ↦ (0, z₀)`, comparison maps `j_i : N → M_i` with distortion `→ 0` on
-balls and source coverage, coarse-border charts `Q_i` at `j_i q` (distortion `τΔ`, nonnegative
-heights, image `τΔ`-dense in the rectangle) whose first coordinate converges to `t` along `j_i`.
-The height of the slice point `(0, w)` read in the source,
-`edgeEndpointHeight (Q i) (j i) Φ w = b_i(j_i(0, w))`, is on every late index an endpoint model of
-`B̄_W(z₀, 10Δ)` (`eventually_edgeEndpointModel`):
-`z₀ ↦ 0`, nonnegative, distortion `≤ 2τΔ`, and `13τΔ`-dense in `[0, 10Δ]`.
-`exists_edgeEndpointModel` fixes one such index: a single map `q : W → ℝ` with LFR23's endpoint
-hypotheses at error `20τΔ` (physical units) and, after dividing values and distances by `Δ`, at
-error `20τ` (the unit form LFR24 consumes).
-
-Deviation from the blueprint: instead of limits of heights at a finite net (which needs a further
-subsequence) the heights of ONE late index are used; all estimates hold on the common tail, so the
-conclusion (an actual endpoint map of error `20τ`) is the same, and no limit of discontinuous maps
-is taken.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -36,8 +12,6 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 section PlaneDistance
 
-/-- In the `ℓ²` plane, the distance and the height difference differ by at most the first-coordinate
-difference. -/
 theorem abs_dist_sub_abs_snd_le (a b : WithLp 2 (ℝ × ℝ)) :
     |dist a b - abs (a.snd - b.snd)| ≤ |a.fst - b.fst| := by
   rw [WithLp.prod_dist_eq_of_L2, Real.dist_eq, Real.dist_eq, sq_abs, sq_abs]
@@ -51,30 +25,25 @@ theorem abs_dist_sub_abs_snd_le (a b : WithLp 2 (ℝ × ℝ)) :
   rw [abs_le]
   constructor <;> linarith [abs_nonneg u]
 
-/-- The first-coordinate difference is at most the `ℓ²` distance. -/
 theorem abs_fst_sub_le_dist (a b : WithLp 2 (ℝ × ℝ)) : |a.fst - b.fst| ≤ dist a b := by
   rw [WithLp.prod_dist_eq_of_L2, Real.dist_eq, Real.dist_eq, sq_abs, sq_abs]
   exact Real.abs_le_sqrt (by nlinarith [sq_nonneg (a.snd - b.snd)])
 
-/-- The height difference is at most the `ℓ²` distance. -/
 theorem abs_snd_sub_le_dist (a b : WithLp 2 (ℝ × ℝ)) : |a.snd - b.snd| ≤ dist a b := by
   rw [WithLp.prod_dist_eq_of_L2, Real.dist_eq, Real.dist_eq, sq_abs, sq_abs]
   exact Real.abs_le_sqrt (by nlinarith [sq_nonneg (a.fst - b.fst)])
 
-/-- The `ℓ²` distance is at most the sum of the coordinate differences. -/
 theorem dist_le_abs_fst_add_abs_snd (a b : WithLp 2 (ℝ × ℝ)) :
     dist a b ≤ |a.fst - b.fst| + |a.snd - b.snd| := by
   have h := abs_dist_sub_abs_snd_le a b
   linarith [(abs_le.mp h).2]
 
-/-- Distance in `ℓ²(ℝ × W)` between points with the same factor coordinate. -/
 theorem dist_toLp_same_snd {W : Type*} [PseudoMetricSpace W] (t t' : ℝ) (w : W) :
     dist (WithLp.toLp 2 (t, w)) (WithLp.toLp 2 (t', w)) = |t - t'| := by
   rw [dist_withLp_two_prod]
   simp only [WithLp.toLp_fst, WithLp.toLp_snd, dist_self, Real.dist_eq]
   rw [sq_abs, show (0 : ℝ) ^ 2 = 0 by norm_num, add_zero, Real.sqrt_sq_eq_abs]
 
-/-- Distance in `ℓ²(ℝ × W)` between points of the zero slice. -/
 theorem dist_toLp_zero_fst {W : Type*} [PseudoMetricSpace W] (w w' : W) :
     dist (WithLp.toLp 2 ((0 : ℝ), w)) (WithLp.toLp 2 ((0 : ℝ), w')) = dist w w' := by
   rw [dist_withLp_two_prod]
@@ -87,14 +56,10 @@ section Endpoint
 
 variable {N : Type*} [MetricSpace N] {W : Type*} [MetricSpace W]
 
-/-- The source height of the slice point `(0, w)`: `b(j(Φ⁻¹(0, w)))`. -/
 def edgeEndpointHeight {S : Type*} (Q : S → WithLp 2 (ℝ × ℝ)) (j : N → S)
     (Φ : N ≃ᵢ WithLp 2 (ℝ × W)) (w : W) : ℝ :=
   (Q (j (Φ.symm (WithLp.toLp 2 ((0 : ℝ), w))))).snd
 
-/-- **LFR28 I7(a), sequence form.** On every late index the source heights of the zero slice form
-an endpoint model of `B̄_W(z₀, 10Δ)`: value `0` at `z₀`, nonnegative, distortion `≤ 2τΔ`, and
-`13τΔ`-dense in `[0, 10Δ]`. -/
 theorem eventually_edgeEndpointModel {M : ℕ → Type*} [∀ i, MetricSpace (M i)]
     (j : ∀ i, N → M i) (q : N)
     (hdist : ∀ R ε : ℝ, 0 < ε → ∀ᶠ i in atTop, ∀ x ∈ ball q R, ∀ y ∈ ball q R,
@@ -124,7 +89,6 @@ theorem eventually_edgeEndpointModel {M : ℕ → Type*} [∀ i, MetricSpace (M 
   have hτΔ : τ * Δ ≤ Δ / 1000 := by nlinarith
   filter_upwards [hdist (300 * Δ) (τ * Δ / 8) hε, hcov (20 * Δ) (τ * Δ / 8) hε,
     Metric.tendstoUniformlyOn_iff.mp hcoord (τ * Δ / 8) hε] with i hdi hci hco
-  -- the slice point `(0, w)`
   set xs : W → N := fun w => Φ.symm (WithLp.toLp 2 ((0 : ℝ), w)) with hxs
   have hxsd : ∀ w w', dist (xs w) (xs w') = dist w w' := fun w w' => by
     change dist (Φ.symm (WithLp.toLp 2 ((0 : ℝ), w))) (Φ.symm (WithLp.toLp 2 ((0 : ℝ), w'))) = _
@@ -138,7 +102,6 @@ theorem eventually_edgeEndpointModel {M : ℕ → Type*} [∀ i, MetricSpace (M 
     rfl
   have hβ : ∀ w, edgeEndpointHeight (Q i) (j i) Φ w = (Q i (j i (xs w))).snd := fun _ => rfl
   have hxsdq : ∀ w, dist (xs w) q = dist w z₀ := fun w => by rw [← hxsq, hxsd]
-  -- membership bookkeeping
   have hq300 : q ∈ ball q (300 * Δ) := mem_ball_self (by positivity)
   have hjball : ∀ x ∈ ball q (300 * Δ), dist x q < 100 * Δ →
       j i x ∈ ball (j i q) (200 * Δ) := by
@@ -147,7 +110,6 @@ theorem eventually_edgeEndpointModel {M : ℕ → Type*} [∀ i, MetricSpace (M 
     change dist (j i x) (j i q) < 200 * Δ
     linarith
   have hjq : j i q ∈ ball (j i q) (200 * Δ) := mem_ball_self (by positivity)
-  -- the first coordinate is small at slice points of the window
   have hfst : ∀ x, dist x q ≤ 100 * Δ → |(Q i (j i x)).fst - (Φ x).fst| < τ * Δ / 8 := by
     intro x hx
     have h := hco x (mem_closedBall.mpr hx)
@@ -205,7 +167,6 @@ theorem eventually_edgeEndpointModel {M : ℕ → Type*} [∀ i, MetricSpace (M 
     obtain ⟨y, hy, hyQ⟩ := hdense i (WithLp.toLp 2 ((0 : ℝ), s'))
       (by simp only [WithLp.toLp_fst, abs_zero]; positivity)
       (by simp only [WithLp.toLp_snd]; exact ⟨hs'0, by linarith⟩)
-    -- the source point is close to the chart origin
     have hyq : dist y (j i q) ≤ s' + 2 * (τ * Δ) := by
       have h1 := (abs_le.mp (hQdist i y hy (j i q) hjq)).1
       rw [hQp] at h1
@@ -226,7 +187,6 @@ theorem eventually_edgeEndpointModel {M : ℕ → Type*} [∀ i, MetricSpace (M 
       change dist x q < 300 * Δ
       linarith
     have hjx200 : j i x ∈ ball (j i q) (200 * Δ) := hjball x hx300 (by linarith)
-    -- the first coordinate of `x` is small
     set t := (Φ x).fst with ht
     set w := (Φ x).snd with hw
     have hQyfst : |(Q i y).fst| ≤ τ * Δ := by
@@ -247,7 +207,6 @@ theorem eventually_edgeEndpointModel {M : ℕ → Type*} [∀ i, MetricSpace (M 
       have h4 := abs_sub_abs_le_abs_sub t (Q i (j i x)).fst
       rw [abs_sub_comm] at h1
       linarith
-    -- the slice point over `x`
     have hΦx : Φ x = WithLp.toLp 2 (t, w) := rfl
     have hxw : dist (xs w) x = |t| := by
       change dist (Φ.symm (WithLp.toLp 2 ((0 : ℝ), w))) x = |t|
@@ -273,7 +232,6 @@ theorem eventually_edgeEndpointModel {M : ℕ → Type*} [∀ i, MetricSpace (M 
       have h1 := abs_snd_sub_le_dist (Q i (j i (xs w))) (Q i y)
       have h2 := abs_sub_le (Q i (j i (xs w))).snd (Q i y).snd s'
       linarith
-    -- the slice point lies in the window
     have hwz : dist w z₀ ≤ 10 * Δ := by
       rw [← hxsdq]
       have h1 := (abs_lt.mp (hdi _ hxw300 q hq300)).1
@@ -298,10 +256,6 @@ theorem eventually_edgeEndpointModel {M : ℕ → Type*} [∀ i, MetricSpace (M 
         abs_of_pos (by positivity)]
     linarith
 
-/-- **LFR28 I7(a): one actual endpoint model.** There is a single map `q : W → ℝ` (the source heights
-of the zero slice at one late index) with LFR23's endpoint hypotheses on `B̄_W(z₀, 10Δ)` at error
-`20τΔ`, and, dividing values and distances by `Δ`, at error `20τ` on the `10`-ball of the rescaled
-factor. -/
 theorem exists_edgeEndpointModel {M : ℕ → Type*} [∀ i, MetricSpace (M i)]
     (j : ∀ i, N → M i) (q : N)
     (hdist : ∀ R ε : ℝ, 0 < ε → ∀ᶠ i in atTop, ∀ x ∈ ball q R, ∀ y ∈ ball q R,

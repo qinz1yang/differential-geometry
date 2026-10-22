@@ -14,10 +14,6 @@ open DeGiorgi Laplacian.MetricExtension Parabolic.Euclidean
 local notation "E" => EuclideanSpace ℝ (Fin 2)
 local notation "Mat" => Matrix (Fin 2) (Fin 2) ℝ
 
-/-- A single set of ellipticity, square-root distortion and oscillation constants
-works for all small rescalings of the same `C¹` positive-definite conductivity.
-The factor `ρ` in the oscillation bound is retained. No regularity or measurability
-of the arbitrary field outside `Ω` is asserted. -/
 theorem exists_uniform_rescaled_conductivity_bounds
     {Ω : Set E} (hΩ : IsOpen Ω) (h0 : (0 : E) ∈ Ω)
     (K : E → Mat)

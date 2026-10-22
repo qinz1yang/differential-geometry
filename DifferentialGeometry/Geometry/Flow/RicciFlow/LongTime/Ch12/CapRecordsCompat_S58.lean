@@ -1,34 +1,21 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.MicroSliceKernelThetaL_S44
 
-/-!
-# CH12-S58, group 1: `CompatibleUpgradedCapRecords_S58` (supply shape) and the cap-scale facts
-
-`CompatibleUpgradedCapRecords_S58 Hp` is the independent frozen supply shape of D-R3-13 (NOT
-`P5Linked`): every upgraded (large model radius) record on a slice history that has the profile's
-parameters and a linked canonical window is the SAME physical cap as an old record `Hp.records n i`
-(same event time) whose nominal scale is comparable (`nominal⁻² ≤ Ccmp * q`) to the upgraded cap scale.
-`capScale_facts_S58` derives from it and from `Hp.recent_cutoff_smallness` the two scale facts the
-ZC kernel needs, **before** any window is used: `neckRadius(s.time)⁻² ≤ ε² Ccmp q` and
-`q ≥ (Ccmp ε² neckRadius(0)²)⁻¹`, and that the age window `≤ θ/q` keeps `s.time ≤ 2 t_j`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set
-open DifferentialGeometry DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow
 open scoped Manifold ContDiff NNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ}
 
-/-- `[FROZEN] CH12-S58 CompatibleUpgradedCapRecords` (supply shape; lead-authorised def). -/
-def CompatibleUpgradedCapRecords_S58 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ) : Prop :=
+def CompatibleUpgradedCapRecords_S58 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ) : Prop :=
   ∃ Ccmp : ℝ, 0 < Ccmp ∧ ∀ (s : RegularSlice F.observation) (p : CutoffParameters)
     (j : Fin (sliceHistoryR_O3 F s).eventCount)
     (R : GeometricCutoffRecord (sliceHistoryR_O3 F s).toHistory j p)
@@ -41,7 +28,7 @@ def CompatibleUpgradedCapRecords_S58 (Hp : GC.LongTime.AnalyticSurgeryProfile F 
       (F.tower.history n).time i.succ = (sliceHistoryR_O3 F s).time j.succ ∧
       ((Hp.records n i).nominalRadius ⟨b'.1.1⟩ ^ 2)⁻¹ ≤ Ccmp * (R.static b).neck.scale
 
-theorem capScale_facts_S58 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
+theorem capScale_facts_S58 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (hcompat : CompatibleUpgradedCapRecords_S58 Hp) :
     ∃ Ccmp : ℝ, 0 < Ccmp ∧ ∀ ε : ℝ, 0 < ε → ∃ T : ℝ,
       ∀ (s : RegularSlice F.observation) (p : CutoffParameters)
@@ -70,7 +57,6 @@ theorem capScale_facts_S58 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
   set tj := (sliceHistoryR_O3 F s).time j.succ with htj
   have htj' : N ^ 2 ≤ tj := htime ▸ hNt
   have htj0 : 0 < tj := lt_of_lt_of_le hN2 htj'
-  -- q ≥ 1 / (Ccmp tj)
   have hq1 : (N ^ 2)⁻¹ ≤ Ccmp * q := hnom
   have hq2 : tj⁻¹ ≤ (N ^ 2)⁻¹ := inv_anti₀ hN2 htj'
   have hq3 : 1 ≤ Ccmp * tj * q := by
@@ -119,4 +105,4 @@ theorem capScale_facts_S58 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
     rw [mul_inv, inv_mul_le_iff₀ hC]
     exact h2'
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

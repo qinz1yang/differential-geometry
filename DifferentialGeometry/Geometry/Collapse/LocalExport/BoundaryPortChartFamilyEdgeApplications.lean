@@ -10,18 +10,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSupportRow
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortBlockBudgets
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortRawAlignment
 
-/-!
-# Boundary port (lane B-PORT-A): LocalChartFamilyEdgeApplications (circle-stage closure)
-
-GENERATED from
-`DifferentialGeometry/Geometry/Collapse/LocalExport/LocalChartFamilyEdgeApplications.lean` by
-`build-logs/scratch/B-PORT-A/gen_circle.py` (engine `portlib2.py`); do
-not edit by hand, re-run the script. Closed family → boundary family (`LocalPacketsOnB` /
-`LocalPacketsOnBF`, complete σ-compact carrier, regional `…On` families, ACTIVE edge `edgeB`); every
-ported declaration `x` ↦ `x_BAUGP` (namespaced `T.m` ↦ `TOn.m_BAUGP`). Substitution table and
-failure points: `build-logs/resume/state-B-PORT-A.md`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -29,7 +17,7 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -51,7 +39,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ : ℝ}
   {γ δ εr e T V vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
 
-/-- **The edge link at normalized scale.** -/
 theorem edge_coord_sub_Qn_fst_BAUGP
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
@@ -85,6 +72,5 @@ theorem edge_coord_sub_Qn_fst_BAUGP
   linarith
 
 end LocalPacketsOnB
-
 
 end DifferentialGeometry.Geometry.Collapse

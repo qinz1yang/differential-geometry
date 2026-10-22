@@ -1,14 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.ScaledMinimizingDirections
 
-/-!
-# Consumer: the point-direction pairing of a field at the rescaled metric
-
-LC54's field `V` has `g(V, w) ≤ -a` against every inward unit minimizing direction `w` of `g`;
-then `R • V` has `R⁻² g(R V, w) ≤ -a` against every inward unit minimizing direction of the
-rescaled metric `R⁻² g` (rescaled instances). This is the `hVdir` input of the LC55/LC57 core
-theorems at scale `R`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -31,9 +22,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsRiemannianManifold I M] [hM : CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
-/-- **Consumer of `mem_inwardMinimizingDirections_radialScaled_iff`.** A pairing bound
-`g(V, w) ≤ -a` over the inward unit minimizing directions of `g` gives
-`R⁻² g(R V, w) ≤ -a` over those of the rescaled metric. -/
 theorem radialScaled_field_pairing_le (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g) {R : ℝ} (hR : 0 < R) (n q : M)
     (V : TangentSpace I q) {a : ℝ}

@@ -2,26 +2,6 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Analysis.Complex.Norm
 
-/-!
-# Disc coordinates at a point of the upper half-plane
-
-Lane A4, tier 1 (design `docs/geometrization/handoffs/20261004-design-a4-cone-fold.md`, §2).
-For `v` in the upper half-plane, `coneDisc v z = (z - v)/(z - v̄)` is the Poincaré disc coordinate
-centred at `v`: it vanishes at `v`, has modulus `< 1` on the upper half-plane
-(`norm_coneDisc_lt_one`), the upward vertical direction goes to the positive reals, and the height
-is `Im z = Im v (1 - |ω|²)/|1 - ω|²` (`im_eq_coneDisc`). The reflection in the vertical line
-through `v` is `ω ↦ ω̄` (`coneDisc_vertical`), the reflection in a circle `|z - c| = 1/4`
-through `v = c + e^{iψ}/4` is `ω ↦ e^{2iψ} ω̄` (`coneDisc_circle`). The side functions of these two
-walls are, up to the positive factor `|z - v̄|²`, the imaginary parts of `ω` and of `e^{-iψ} ω`
-(`im_coneDisc_mul`, `im_rot_coneDisc_mul`).
-
-The virtual height `coneHeight v z = Im v (1 + |ω|)/(1 - |ω|) = Im v · e^{d(z, v)}` of a point
-seen from `v` compares with the height `Im z` of the cusp `∞` and with the height
-`|z|²/Im z` of the cusp `0` by exact second-order identities: `coneHeight_sub_im` and
-`coneHeight_mul_cuspZero_sub`, in which the vanishing factor is the square of the imaginary part
-of the (rotated) disc coordinate.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -29,7 +9,7 @@ noncomputable section
 open Complex
 open scoped ComplexConjugate
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 def coneDisc (v z : ℂ) : ℂ := (z - v) / (z - conj v)
 
@@ -395,4 +375,4 @@ theorem bracket_identity (r μ t X Y : ℝ) (hr : r ^ 2 = X ^ 2 + Y ^ 2)
   rw [key, e1, e2]
   field_simp
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

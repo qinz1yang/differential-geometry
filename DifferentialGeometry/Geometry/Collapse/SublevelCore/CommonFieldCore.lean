@@ -2,29 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.SublevelCore.FieldBand
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.GraphIsotopy
 import DifferentialGeometry.Geometry.Comparison.Soul.SmoothFlowCrossing
 
-/-!
-# A common outward field recognizes the core (LC47)
-
-Frozen blueprint master207A, lemma `lem:collapse-common-field-isotopy` (LC47, lines 22289–22347).
-Let `η` be continuous, smooth on an open `W` containing the compact band `K = η⁻¹[a, b]`, and let
-`Y` be a field smooth on `W` with `dη(Y) > 0` on `K` (the LC46 hypotheses). Let `D` be a closed
-domain with `{η ≤ a} ⊆ int D`, `D ⊆ {η < b}`, whose frontier is smooth and strictly crossed by `Y`
-outward: every frontier point has a local defining function `f` (`D = {f ≤ 0}` near it) with
-`df(Y) > 0` there. Then, for every `ρ ∈ (a, b)`, a smooth ambient isotopy supported in one compact
-subset of `η⁻¹(a, b)` carries `D` onto `{η ≤ ρ}`.
-
-Structure of the proof (as in the blueprint, using the LC46 flow `Φ` of `Y / dη(Y)` from
-`exists_field_band_product_of_contMDiffOn`):
-* `exists_unique_crossing_of_transverse` — a one-dimensional kernel: a closed set of times that
-  contains a neighbourhood of `a`, misses `b`, and is crossed transversally at each of its boundary
-  points is exactly `[a, h]` for one `h ∈ (a, b)`, and `h` is its only boundary point.
-* along every flow line through the band the core is a subgraph, with a crossing height that is
-  constant along the flow line and smooth on the open band (implicit function theorem through
-  `exists_smooth_flow_levelTime`);
-* the isotopy moves every flow line by the one-dimensional flow of `GraphIsotopy`
-  (`exists_real_flow_translating`), sending the crossing height to `ρ`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -34,10 +11,6 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-/-- **One-dimensional crossing kernel.** A closed set of times `T` containing a neighbourhood of
-`a` and not containing `b`, crossed transversally (locally `T` on the left, its complement on the
-right) at each of its boundary points in `[a, b]`, meets `[a, b]` exactly in `[a, h]` for one
-`h ∈ (a, b)`; `h` is its only boundary point in `[a, b]`. -/
 theorem exists_unique_crossing_of_transverse {T : Set ℝ} {a b : ℝ} (hab : a < b)
     (hT : IsClosed T) (haT : ∃ δ > 0, Icc a (a + δ) ⊆ T) (hbT : b ∉ T)
     (htrans : ∀ s ∈ Icc a b, s ∈ T → (∀ ε > 0, ∃ s' ∈ Ioo (s - ε) (s + ε), s' ∉ T) →
@@ -58,7 +31,6 @@ theorem exists_unique_crossing_of_transverse {T : Set ℝ} {a b : ℝ} (hab : a 
         le_min (by linarith) hab.le, min_le_right _ _⟩
     have := hle _ hmem
     rcases min_choice (a + δ₀) b with hm | hm <;> rw [hm] at this <;> linarith
-  -- `h` is a boundary point: points just to its right are outside `T`.
   have hbdry : ∀ ε > 0, ∃ s' ∈ Ioo (h - ε) (h + ε), s' ∉ T := by
     intro ε hε
     refine ⟨min (h + ε / 2) b, ⟨?_, ?_⟩, fun hs' => ?_⟩
@@ -69,7 +41,6 @@ theorem exists_unique_crossing_of_transverse {T : Set ℝ} {a b : ℝ} (hab : a 
           min_le_right _ _⟩
       have := hle _ hmem
       rcases min_choice (h + ε / 2) b with hm | hm <;> rw [hm] at this <;> linarith
-  -- Every point of `[a, h]` lies in `T`.
   have hfill : ∀ s ∈ Icc a h, s ∈ T := by
     intro s hs
     by_contra hsT
@@ -83,7 +54,6 @@ theorem exists_unique_crossing_of_transverse {T : Set ℝ} {a b : ℝ} (hab : a 
     have hs₂ab : s₂ ∈ Icc a b := ⟨hs.1.trans hs₂C.2.1, hs₂C.2.2⟩
     have hleft : ∀ u ∈ Ioo s s₂, u ∉ T := fun u hu huT =>
       (not_le.mpr hu.2) (hge u ⟨huT, hu.1.le, hu.2.le.trans hs₂C.2.2⟩)
-    -- Midpoints between `max s (s₂ - ε)` and `s₂` lie in `(s, s₂)`, hence outside `T`.
     have hmid : ∀ ε > 0, (max s (s₂ - ε) + s₂) / 2 ∈ Ioo s s₂ ∧
         (max s (s₂ - ε) + s₂) / 2 ∈ Ioo (s₂ - ε) (s₂ + ε) := by
       intro ε hε
@@ -109,7 +79,6 @@ theorem exists_unique_crossing_of_transverse {T : Set ℝ} {a b : ℝ} (hab : a 
   exact hδout _ hu ((hiff _ ⟨by linarith [hu.1, hs.1], (min_le_right _ _).trans hhb.le⟩).2
     (min_le_right _ _))
 
-/-- A positive derivative at a zero gives the strict sign pattern on both sides. -/
 theorem exists_sign_pattern_of_hasDerivAt {φ : ℝ → ℝ} {d s : ℝ} (hφ : HasDerivAt φ d s)
     (hd : 0 < d) (hs : φ s = 0) :
     ∃ δ > 0, (∀ s' ∈ Ioo (s - δ) s, φ s' < 0) ∧ (∀ s' ∈ Ioo s (s + δ), 0 < φ s') := by
@@ -135,7 +104,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
 omit [FiniteDimensional ℝ E] in
-/-- Chain rule for a scalar function along a curve with a prescribed velocity. -/
 theorem hasDerivAt_comp_of_hasMFDerivAt {γ : ℝ → M} {f : M → ℝ} {t : ℝ}
     {w : TangentSpace I (γ t)}
     (hγ : HasMFDerivAt 𝓘(ℝ, ℝ) I γ t ((1 : ℝ →L[ℝ] ℝ).smulRight w))
@@ -161,12 +129,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
-/-- **LC47, graph part.** Under the LC46 hypotheses, with `D` closed, `{η ≤ a} ⊆ int D`,
-`D ⊆ {η < b}` and every frontier point of `D` crossed strictly outward by `Y` (a local defining
-function `f`, `D = {f ≤ 0}` near the point, `df(Y) > 0` there), the LC46 flow `Φ` and one height
-function `ht` satisfy: along the flow line `s ↦ Φ (s - η x) x` through any band point `x`, the core
-is exactly `s ≤ ht x`, its frontier is exactly `s = ht x`, `ht x ∈ (a, b)`, `ht` is constant along
-flow lines and smooth on the open band. No relation between `Y` and the gradient of `η` is used. -/
 theorem exists_crossing_height_of_common_outward_field {η : M → ℝ} (hη : Continuous η)
     {W : Set M} (hW : IsOpen W) (hηW : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ η W) {a b : ℝ} (hab : a < b)
     (hK : IsCompact (η ⁻¹' Icc a b)) (hKW : η ⁻¹' Icc a b ⊆ W)
@@ -196,7 +158,6 @@ theorem exists_crossing_height_of_common_outward_field {η : M → ℝ} (hη : C
   have hγc : ∀ x, Continuous (fun s : ℝ => Φ (s - η x) x) := fun x =>
     hΦj.continuous.comp ((continuous_id.sub continuous_const).prodMk continuous_const)
   have hfrD : frontier D ⊆ D := hD.frontier_subset
-  -- A defining function vanishes at frontier points.
   have hf0 : ∀ q ∈ frontier D, ∀ (U : Set M) (f : M → ℝ), IsOpen U → q ∈ U →
       ContMDiffOn I 𝓘(ℝ, ℝ) ∞ f U → D ∩ U = {x | f x ≤ 0} ∩ U → f q = 0 := by
     intro q hq U f hU hqU hf hDU
@@ -213,7 +174,6 @@ theorem exists_crossing_height_of_common_outward_field {η : M → ℝ} (hη : C
       rw [← hDU] at this
       exact this.1
     exact hq.2 (interior_maximal hsub hopen ⟨hqU, hlt⟩)
-  -- The sign pattern along a flow line at a transverse zero of a defining function.
   have hpattern : ∀ x ∈ η ⁻¹' Icc a b, ∀ s ∈ Icc a b, ∀ (U : Set M) (f : M → ℝ), IsOpen U →
       Φ (s - η x) x ∈ U → ContMDiffOn I 𝓘(ℝ, ℝ) ∞ f U → D ∩ U = {y | f y ≤ 0} ∩ U →
       f (Φ (s - η x) x) = 0 → 0 < mvfderiv (I := I) f (Φ (s - η x) x) (Y (Φ (s - η x) x)) →
@@ -243,7 +203,6 @@ theorem exists_crossing_height_of_common_outward_field {η : M → ℝ} (hη : C
       have : Φ (s' - η x) x ∈ D ∩ U := ⟨hD', hU'⟩
       rw [hDU] at this
       exact (not_le.mpr (hposs s' ⟨hs'.1, by linarith [hs'.2, min_le_left δ₁ δ₂]⟩)) this.1
-  -- A point of `D` with outside points arbitrarily close on its flow line is a frontier point.
   have hfront : ∀ x : M, ∀ s : ℝ, Φ (s - η x) x ∈ D →
       (∀ ε > 0, ∃ s' ∈ Ioo (s - ε) (s + ε), Φ (s' - η x) x ∉ D) →
       Φ (s - η x) x ∈ frontier D := by
@@ -254,7 +213,6 @@ theorem exists_crossing_height_of_common_outward_field {η : M → ℝ} (hη : C
       ((hγc x).continuousAt.preimage_mem_nhds hN)
     obtain ⟨s', hs', hs'D⟩ := hout ε hε
     exact ⟨_, hεN (by rw [Real.dist_eq, abs_lt]; constructor <;> linarith [hs'.1, hs'.2]), hs'D⟩
-  -- The crossing structure on each flow line.
   have hcross : ∀ x ∈ η ⁻¹' Icc a b, ∃ h ∈ Ioo a b,
       (∀ s ∈ Icc a b, Φ (s - η x) x ∈ D ↔ s ≤ h) ∧
       (∀ s ∈ Icc a b, Φ (s - η x) x ∈ frontier D ↔ s = h) := by
@@ -292,7 +250,6 @@ theorem exists_crossing_height_of_common_outward_field {η : M → ℝ} (hη : C
         linarith [min_le_left δ ε, min_le_right δ ε, lt_min hδ hε]
     · obtain ⟨s', hs', hs'T⟩ := ((hbd s hs).2 hsh).2 ε hε
       exact ⟨s', hs', hs'T⟩
-  -- The height function.
   let ht : M → ℝ := fun x => if hx : x ∈ η ⁻¹' Icc a b then (hcross x hx).choose else a
   have hht : ∀ x (hx : x ∈ η ⁻¹' Icc a b), ht x ∈ Ioo a b ∧
       (∀ s ∈ Icc a b, Φ (s - η x) x ∈ D ↔ s ≤ ht x) ∧
@@ -300,7 +257,6 @@ theorem exists_crossing_height_of_common_outward_field {η : M → ℝ} (hη : C
     intro x hx
     simp only [ht, hx, dite_true]
     exact (hcross x hx).choose_spec
-  -- The flow line through a point of a flow line is the same curve.
   have hline : ∀ x ∈ η ⁻¹' Icc a b, ∀ s ∈ Icc a b, ∀ s' : ℝ,
       Φ (s' - η (Φ (s - η x) x)) (Φ (s - η x) x) = Φ (s' - η x) x := by
     intro x hx s hs s'
@@ -319,7 +275,6 @@ theorem exists_crossing_height_of_common_outward_field {η : M → ℝ} (hη : C
     apply le_antisymm
     · exact (hx2 _ ⟨hy1.1.le, hy1.2.le⟩).1 ((e1 _ ⟨hy1.1.le, hy1.2.le⟩).2 le_rfl)
     · exact (e1 _ ⟨hx1.1.le, hx1.2.le⟩).1 ((hx2 _ ⟨hx1.1.le, hx1.2.le⟩).2 le_rfl)
-  -- Smoothness of the height on the open band, by the implicit function theorem along the flow.
   let ϕ : Flow ℝ M :=
     { toFun := fun t x => Φ t x
       cont' := hΦj.continuous
@@ -334,7 +289,6 @@ theorem exists_crossing_height_of_common_outward_field {η : M → ℝ} (hη : C
     have hq₀ := (hh3 (ht y₀) hhIcc).2 rfl
     obtain ⟨U, hU, hqU, f, hf, hDU, hfq⟩ := hdef _ hq₀
     have hq₀K : η (Φ (ht y₀ - η y₀) y₀) ∈ Icc a b := by rw [hlevel y₀ hy₀K _ hhIcc]; exact hhIcc
-    -- The open set where `f` is smooth, `df(Y) > 0` and `η ∈ (a, b)`.
     have hdYf : ∀ z ∈ U ∩ W, ContMDiffAt I 𝓘(ℝ, ℝ) ∞
         (fun p => mvfderiv (I := I) f p (Y p)) z := fun z hz =>
       mvfderiv_apply_contMDiffAt_of_section (hf.contMDiffAt (hU.mem_nhds hz.1))
@@ -362,7 +316,6 @@ theorem exists_crossing_height_of_common_outward_field {η : M → ℝ} (hη : C
       DifferentialGeometry.Geometry.Topology.exists_smooth_flow_levelTime ϕ hϕ hUp (hf.mono fun z hz => hz.1.1)
         (t := ht y₀ - η y₀) hqUp htime hdne
     have hf0q := hf0 _ hq₀ U f hU hqU hf hDU
-    -- Points of `W'` whose level time lands in the open band.
     have hsumc : ContinuousOn (fun x => η x + τ x) W' := hη.continuousOn.add hτ.continuousOn
     set W'' : Set M := W' ∩ ((fun x => η x + τ x) ⁻¹' Ioo a b ∩ η ⁻¹' Ioo a b) with hW''def
     have hW'' : IsOpen W'' := by
@@ -398,12 +351,6 @@ theorem exists_crossing_height_of_common_outward_field {η : M → ℝ} (hη : C
   exact ⟨Φ, hΦ0, hΦj, hadd, hlevel, ht, fun x hx => (hht x hx).1, fun x hx => (hht x hx).2.1,
     fun x hx => (hht x hx).2.2, hinv, hsmooth⟩
 
-/-- **LC47.** Under the LC46 hypotheses (`η` continuous, smooth on an open `W ⊇ K = η⁻¹[a, b]`,
-`K` compact, `Y` smooth on `W` with `dη(Y) > 0` on `K`), let `D` be closed with
-`{η ≤ a} ⊆ int D`, `D ⊆ {η < b}`, and let every frontier point of `D` have a local defining
-function `f` (`D = {f ≤ 0}` near it, `f` smooth there) with `df(Y) > 0` at the point. Then for every
-`ρ ∈ (a, b)` a smooth isotopy `Hs`, jointly smooth with its inverse, `Hs 0 = id`, equal to the
-identity off ONE compact subset of `η⁻¹(a, b)`, carries `D` onto `{η ≤ ρ}`. -/
 theorem exists_isotopy_of_common_outward_field {η : M → ℝ} (hη : Continuous η)
     {W : Set M} (hW : IsOpen W) (hηW : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ η W) {a b ρ : ℝ}
     (hρ : ρ ∈ Ioo a b) (hK : IsCompact (η ⁻¹' Icc a b)) (hKW : η ⁻¹' Icc a b ⊆ W)
@@ -431,7 +378,6 @@ theorem exists_isotopy_of_common_outward_field {η : M → ℝ} (hη : Continuou
   set O : Set M := η ⁻¹' Ioo a b with hOdef
   have hO : IsOpen O := isOpen_Ioo.preimage hη
   have hOK : O ⊆ K := fun x hx => Ioo_subset_Icc_self hx
-  -- Bounds `a < m₁ ≤ m₂ < b` for `ρ` and all heights.
   set Lρ : Set M := η ⁻¹' {ρ} with hLdef
   have hLO : Lρ ⊆ O := fun x hx => by
     simp only [hLdef, mem_preimage, mem_singleton_iff] at hx
@@ -470,7 +416,6 @@ theorem exists_isotopy_of_common_outward_field {η : M → ℝ} (hη : Continuou
     exact ⟨hfa ▸ (hψmono u).monotone hs.1, hfb ▸ (hψmono u).monotone hs.2⟩
   have hψinv : ∀ u s, ψ (-u) (ψ u s) = s := fun u s => by
     rw [← hψadd, add_neg_cancel, hψ0]
-  -- The isotopy.
   let G : ℝ → M → M := fun t x =>
     if η x ∈ Icc a b then Φ (ψ (t * (ρ - ht x)) (η x) - η x) x else x
   have hGband : ∀ t, ∀ x ∈ K, G t x = Φ (ψ (t * (ρ - ht x)) (η x) - η x) x := fun t x hx => by
@@ -500,14 +445,13 @@ theorem exists_isotopy_of_common_outward_field {η : M → ℝ} (hη : Continuou
     · have h1 : G t x = x := by simp only [G, show η x ∉ Icc a b from hxK, ite_false]
       rw [h1]
       simp only [G, show η x ∉ Icc a b from hxK, ite_false]
-  -- Joint smoothness.
   have hψm : ContMDiff (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) ∞ (fun p : ℝ × ℝ => ψ p.1 p.2) := by
     rw [← modelWithCornersSelf_prod, chartedSpaceSelf_prod]
     exact contMDiff_iff_contDiff.mpr hψ
   have hGj : ContMDiff (𝓘(ℝ, ℝ).prod I) I ∞ (fun p : ℝ × M => G p.1 p.2) := by
     intro p
     by_cases hp : p.2 ∈ O
-    · -- On `ℝ × O` the map is the flow formula.
+    ·
       have hηO : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ η O := hηW.mono (fun x hx => hKW (hOK hx))
       have hO' : IsOpen (univ ×ˢ O : Set (ℝ × M)) := isOpen_univ.prod hO
       have hηp : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞ (fun q : ℝ × M => η q.2)
@@ -531,7 +475,7 @@ theorem exists_isotopy_of_common_outward_field {η : M → ℝ} (hη : Continuou
       refine (hF.contMDiffAt (hO'.mem_nhds hpO)).congr_of_eventuallyEq ?_
       filter_upwards [hO'.mem_nhds hpO] with q hq
       exact hGband q.1 q.2 (hOK hq.2)
-    · -- Off the open band, `G` is the identity near `p`.
+    ·
       have hout : η p.2 ≤ a ∨ b ≤ η p.2 := by
         by_contra hcon
         push Not at hcon
@@ -594,12 +538,6 @@ theorem exists_isotopy_of_common_outward_field {η : M → ℝ} (hη : Continuou
         exact ⟨fun hwD => absurd (hDb hwD) (by simp only [mem_ofPred_eq]; linarith),
           fun hle => by linarith [hρ.2]⟩
 
-/-- **Kernel of LC48 (source side).** Patch a field `Z` that is outward on the frontier of the core
-and increases `η` on an open collar `Wc` of that frontier with a field `Y₀` that increases `η` on
-the whole band (for LC48, `Y₀ = ∇η`), by a smooth cutoff equal to one near the frontier and
-supported in the collar. The patched field `Y = θ Z + (1 - θ) Y₀` satisfies the LC46/LC47
-hypotheses, so the core is carried onto every `{η ≤ ρ}`, `ρ ∈ (a, b)`, by one compactly supported
-smooth isotopy. Only the collar, not the whole band, needs the margin for `Z`. -/
 theorem exists_isotopy_of_collar_field {η : M → ℝ} (hη : Continuous η)
     {W : Set M} (hW : IsOpen W) (hηW : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ η W) {a b ρ : ℝ}
     (hρ : ρ ∈ Ioo a b) (hK : IsCompact (η ⁻¹' Icc a b)) (hKW : η ⁻¹' Icc a b ⊆ W)
@@ -625,14 +563,12 @@ theorem exists_isotopy_of_collar_field {η : M → ℝ} (hη : Continuous η)
   have : LocallyCompactSpace H := I.locallyCompactSpace
   have : LocallyCompactSpace M := ChartedSpace.locallyCompactSpace H M
   have hab : a < b := hρ.1.trans hρ.2
-  -- The frontier lies in the open band, hence in `W`.
   have hfrK : frontier D ⊆ η ⁻¹' Icc a b := by
     intro q hq
     refine ⟨?_, (hDb (hD.frontier_subset hq)).le⟩
     by_contra hlt
     push Not at hlt
     exact hq.2 (hAD hlt.le)
-  -- The cutoff: `θ = 0` near the complement of `Wc ∩ W`, `θ = 1` near the frontier.
   have hdisj : Disjoint (Wc ∩ W)ᶜ (frontier D) :=
     Set.disjoint_compl_left_iff_subset.mpr (fun q hq => ⟨hfrWc hq, hKW (hfrK hq)⟩)
   obtain ⟨θ, hθ0, hθ1, hθr⟩ := exists_contMDiffMap_zero_one_nhds_of_isClosed (n := (⊤ : ℕ∞)) I
@@ -643,7 +579,6 @@ theorem exists_isotopy_of_collar_field {η : M → ℝ} (hη : Continuous η)
     have hz : (θ : M → ℝ) =ᶠ[𝓝 q] 0 := hθ0.filter_mono (nhds_le_nhdsSet hqU)
     exact (notMem_tsupport_iff_eventuallyEq.mpr hz) hq
   have hθ1' : ∀ q ∈ frontier D, θ q = 1 := fun q hq => hθ1.self_of_nhdsSet q hq
-  -- The patched field.
   let Y : (x : M) → TangentSpace I x := fun x => θ x • Z x + (1 - θ x) • Y₀ x
   have hθZ : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (fun x => (⟨x, θ x • Z x⟩ : TangentBundle I M)) :=
     θ.contMDiff.contMDiffOn.smul_section_of_tsupport (hWc.inter hW) hθsupp

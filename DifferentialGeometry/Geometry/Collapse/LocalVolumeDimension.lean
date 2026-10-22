@@ -85,7 +85,6 @@ private theorem annulus_dimH_le_of_chart
       exact ⟨y, hy, hxy.le⟩
   simpa only [ENNReal.ofReal_natCast] using hd
 
-/-- LC10: a single open bilipschitz chart determines global dimension, without completeness. -/
 theorem dimH_eq_of_open_bilipschitz_ball
     (hcurves : ∀ x y : X, ∀ η : ℝ, 0 < η →
       ∃ c : unitInterval → X, Continuous c ∧ c 0 = x ∧ c 1 = y ∧

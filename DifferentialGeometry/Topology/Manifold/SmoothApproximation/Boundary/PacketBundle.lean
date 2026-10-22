@@ -1,24 +1,6 @@
 import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.PacketFibreSmooth
 import DifferentialGeometry.Topology.Ehresmann.SideBoundaryInterval
 
-/-!
-# LFR05 (iii): the bundle clause over an interval
-
-Blueprint LFR05 (`master207A.tex`, A:25066, label `prop:collapse-finite-packet-consumer`), last
-two sentences: "If the smooth source map has a proper submersion restriction, also on its boundary
-when present, that restriction is a smooth bundle with fiber `H`. It is trivial over a ball or
-interval." Here the base is an interval (`G = ℝ`): the source map is `P = φ ∘ f`, the side
-boundary is `{β ∘ f = 0}`.
-
-* `lfr05_bundle_trivial_over_interval`: with W-2c's LFR05 hypotheses (which give the smooth type
-  `Hf ≅ F₀` of the source fibre `F₀ = {P = 0, β ∘ f ≥ 0}`, `lfr05_nonempty_smooth_diffeomorph`)
-  and a proper submersion restriction of `P` to `{a < P < b, β ∘ f ≥ 0}`, submersive also on the
-  side boundary: for every `[a₀, b₀] ⊂ (a, b)` with `0 ∈ (a₀, b₀)` there is a smooth injective
-  `Θ : Hf × (a₀, b₀) → Y` over the identity of `(a₀, b₀)` whose image is
-  `{a₀ < P < b₀, β ∘ f ≥ 0}`; in the fibre form (`Hf = F₀`) its inverse is `y ↦ (R y, P y)` with
-  `R` smooth near that set (the generic `exists_sideBoundary_interval_trivialization`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -34,12 +16,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
 
-/-- **LFR05 (iii), interval base.** Under W-2c's LFR05 hypotheses (`G = ℝ`, `3 ≤ r`) and a proper
-submersion restriction of the source map `P = φ ∘ f` to `{a < P < b, β ∘ f ≥ 0}`, submersive also
-on the side boundary `{β ∘ f = 0}`: for `0 ∈ (a₀, b₀)`, `[a₀, b₀] ⊂ (a, b)`, the restriction over
-`(a₀, b₀)` is a trivial bundle with fibre `Hf`: `Hf ≅ F₀` smoothly, the source fibre `F₀` gives a
-trivialization with smooth inverse data, and `Θ_H : Hf × (a₀, b₀) → Y` is smooth, injective, over
-the identity, with image `{a₀ < P < b₀, β ∘ f ≥ 0}`. -/
 theorem lfr05_bundle_trivial_over_interval
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
     [T2Space M] [SigmaCompactSpace M]

@@ -8,8 +8,7 @@ noncomputable section
 open Bundle Manifold Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 abbrev ThreeModel := 𝓘(ℝ, ThreeSpace)
 
@@ -33,7 +32,6 @@ structure TangentOrientationSection where
 
 variable {M}
 
-
 def TangentOrientationSection.restrictOpen
     (o : TangentOrientationSection M) (U : TopologicalSpace.Opens M) :
     TangentOrientationSection U where
@@ -49,7 +47,6 @@ def TangentOrientationSection.restrictOpen
 theorem TangentOrientationSection.restrictOpen_orientation
     (o : TangentOrientationSection M) (U : TopologicalSpace.Opens M) (x : U) :
     (o.restrictOpen U).orientation x = o.orientation x.1 := rfl
-
 
 def TangentOrientationSection.inChart (o : TangentOrientationSection M) (p x : M)
     (hx : x ∈ (trivializationAt ThreeSpace (TangentSpace ThreeModel) p).baseSet) :
@@ -72,4 +69,4 @@ def PreservesTangentOrientation (oM : TangentOrientationSection M)
     ∀ x : M, ∃ hf : Function.Bijective (mfderiv ThreeModel ThreeModel f x),
       PreservesTangentOrientationAt oM oN f x hf
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

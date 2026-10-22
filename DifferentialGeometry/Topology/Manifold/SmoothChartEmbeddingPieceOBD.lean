@@ -2,21 +2,6 @@ import DifferentialGeometry.Topology.Manifold.SmoothChartSubmanifoldOBD
 import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
 import Mathlib.Analysis.Normed.Module.ContinuousInverse
 
-/-!
-# A smooth embedded parametrization gives an affine chart piece (lane S-BD2, suffix `_OBD`)
-
-Kernel for the stage bases of the boundary landing. A smooth topological embedding `σ : E → H`
-(finite-dimensional spaces) with injective differential at `0` and image `B ∩ O` (`O` open) has,
-near `σ 0`, a chart piece of `B` in the form of `SmoothChartSubmanifoldOBD`: a smooth chart map
-`κ : H → E` (affine, `κ y = r⁻¹ • (L y - L (σ 0))`), a parametrization `φ : E → H` smooth on the
-unit ball, and an open `O' ∋ σ 0` with `κ (φ b) = b` on the ball and `φ (κ y) = y`, `κ y ∈ ball`
-on `B ∩ O'`.
-
-* `exists_ball_injective_fderiv_OBD`: an endomorphism field with derivative `id` at `0` has
-  injective derivative near `0`;
-* **`exists_chartPiece_of_embedding_OBD`**: the chart piece.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -30,7 +15,6 @@ variable {H E : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H] [FiniteDimensi
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
 omit [FiniteDimensional ℝ E] in
-/-- A smooth endomorphism field with derivative `id` at `0` has injective derivative near `0`. -/
 theorem exists_ball_injective_fderiv_OBD {g : E → E} (hg : ContDiff ℝ ∞ g)
     (h0 : fderiv ℝ g 0 = ContinuousLinearMap.id ℝ E) :
     ∃ δ > 0, ∀ x ∈ ball (0 : E) δ, Injective (fderiv ℝ g x) := by
@@ -48,7 +32,6 @@ theorem exists_ball_injective_fderiv_OBD {g : E → E} (hg : ContDiff ℝ ∞ g)
   rw [h1, norm_neg] at h2
   nlinarith
 
-/-- **The chart piece of an embedded parametrization.** -/
 theorem exists_chartPiece_of_embedding_OBD {B O : Set H} {σ : E → H}
     (hσ : ContDiff ℝ ∞ σ) (hemb : IsEmbedding σ) (hinj : Injective (fderiv ℝ σ 0))
     (hO : IsOpen O) (hr : range σ = B ∩ O) :

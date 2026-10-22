@@ -1,29 +1,16 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.SolidTorusRowsSTR
-
-/-!
-# S-SOLIDTORUS4 (suffix `_STR`), G6 part 2: the frontier of `M₂` and the end disks
-
-* `frontier_M2_STR`: `frontier M₂ = {u = κ} ∪ {h = -1/4}` (`M₂ = {u ≤ κ, h ≤ -1/4}` is closed; a
-  point with `u < κ` and `h < -1/4` is interior, and the two zero functions are regular at the
-  points of their zero sets, so such a point takes values above the level arbitrarily near).
-* `t_zero_or_one_iff_STR`: on the edge parent, `t ∈ {0, 1}` iff `u = κ`.
-* `frequently_sphere_above_level_STR`: near a point of `{u = κ, h = -7/8}` there are points of
-  `{u = κ}` above the level (the radial dilation of the disk coordinate in the edge chart keeps
-  `t`, hence `u = κ`).
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.SolidTorusRowsSTR
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold.Assembly.FC39P0.SolidTorusSTR
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.SolidTorusSTR
 
-open GC.GraphManifold.Assembly.FC39P0.SolidTorusSTI GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.SolidTorusSTI DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 local instance carrierCharts_FrontierSTR : ChartedSpace (EuclideanHalfSpace 3) Wc.Carrier := by
   change ChartedSpace (EuclideanHalfSpace 3) solidTorusSet.{0}
@@ -32,8 +19,6 @@ local instance carrierCharts_FrontierSTR : ChartedSpace (EuclideanHalfSpace 3) W
 local instance carrierSmooth_FrontierSTR : IsManifold (𝓡∂ 3) ∞ Wc.Carrier := by
   change IsManifold (𝓡∂ 3) ∞ solidTorusSet.{0}
   exact inferInstance
-
-/-! ## The frontier of `M₂` -/
 
 theorem M1set_isClosed_STR : IsClosed M1set_STR :=
   (isClosed_le continuous_uW_STR continuous_const).inter
@@ -81,8 +66,6 @@ theorem frontier_M2_STR : frontier (cutChoice_STR ballZeroDomainsL_STR).M₂ =
       rw [hp] at hy
       linarith only [h1, hy]
 
-/-! ## The end disks lie on `{u = κ}` -/
-
 theorem t_zero_or_one_iff_STR {w : Wc.Carrier} (hw : w ∈ edgeParent_STR) :
     (tOf_STR (sphereSecond w.val) = 0 ∨ tOf_STR (sphereSecond w.val) = 1) ↔
       uW_STR w = 4 / 5 := by
@@ -111,8 +94,6 @@ theorem t_zero_or_one_iff_STR {w : Wc.Carrier} (hw : w ∈ edgeParent_STR) :
     · exact Or.inl h2
     · exact Or.inr (by linarith only [h2])
 
-/-- Near a point of `{u = κ, h = -7/8}` there are points of the sphere `{u = κ}` above the level
-(the radial dilation of the disk coordinate in the edge chart keeps `t`, hence `u = κ`). -/
 theorem frequently_sphere_above_level_STR {p : Wc.Carrier} (hpu : uW_STR p = 4 / 5)
     (hh : X135Radial.height p = -(7 / 8 : ℝ)) :
     ∃ᶠ y in nhds p, uW_STR y = 4 / 5 ∧ -(7 / 8 : ℝ) < X135Radial.height y := by
@@ -175,4 +156,4 @@ theorem frequently_sphere_above_level_STR {p : Wc.Carrier} (hpu : uW_STR p = 4 /
   · rw [hheight]
     nlinarith only [hε.1, hε.2]
 
-end GC.GraphManifold.Assembly.FC39P0.SolidTorusSTR
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.SolidTorusSTR

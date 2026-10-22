@@ -1,23 +1,10 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsBridges
 
-/-!
-# Smoothness, symmetry and monotonicity of the bridge at the cusp `0`
-
-Packet K16f, tier 3. On the upper half-plane the bridge `bridgeZero` and its angles `angleZero`,
-`angleZeroHole` are smooth (`angleZeroHole` where `bridgeRe0 > 3/2`), `bridgeZero` commutes with
-the reflection `z ↦ -conj z`, and both angles are odd in `x`. `bridgeZero` is written in polar
-form about `0` (modulus `bridgeRho y`) and about `3/2` (modulus `bridgeSigma (heightOne x y)`).
-Along a horizontal line `angleZero` is strictly increasing; along a horocycle of the cusp `0`,
-parametrised by `holeInvRe`, `holeInvIm`, `angleZeroHole` is strictly decreasing. Both
-derivatives come from `hasDerivAt_arctan_div` and `arctan_div_deriv_eq`, the modulus being
-constant along the curve.
--/
-
 set_option autoImplicit false
 
 open scoped ContDiff
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 private theorem eq_polar_of_re_pos {a b r : ℝ} (hr : 0 < r) (ha : 0 < a)
     (hn : a ^ 2 + b ^ 2 = r ^ 2) :
@@ -322,4 +309,4 @@ theorem bridgeZero_sub_eq_polar {z : ℂ} (hz : 0 < z.im) (h : 3 / 2 < bridgeRe0
   exact eq_polar_of_re_pos (by linarith [half_lt_bridgeSigma (heightOne z.re z.im)])
     (by linarith) (bridgeRe0_sub_sq_add_bridgeIm0_sq hz)
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

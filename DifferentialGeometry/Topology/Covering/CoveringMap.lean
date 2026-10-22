@@ -115,7 +115,6 @@ private theorem uc_good_nhd_exists (x : X) :
   have : γ t ∈ U := by simpa [Path.coe_toContinuousMap] using hγU t
   exact hUsub (ht ▸ this)
 
-
 omit [ConnectedSpace X] [LocallyPathConnectedSpace X] [SemilocallySimplyConnectedSpace X] in
 private theorem uc_sheet_disjoint
     {U : Set X}
@@ -181,7 +180,6 @@ private theorem uc_sheet_disjoint
     _ = c₂.trans (_root_.Path.Homotopic.Quotient.refl xp₁) := by rw [hloop_q]
     _ = c₂ := _root_.Path.Homotopic.Quotient.trans_refl c₂
 
-
 omit [ConnectedSpace X] [LocallyPathConnectedSpace X] [SemilocallySimplyConnectedSpace X] in
 private theorem uc_sheet_exhaust
     (x : X) {U : Set X} (hxU : x ∈ U) (hUpc : IsPathConnected U)
@@ -201,7 +199,6 @@ private theorem uc_sheet_exhaust
   rw [show (_root_.Path.Homotopic.Quotient.mk ζ.symm) =
       _root_.Path.Homotopic.Quotient.symm (_root_.Path.Homotopic.Quotient.mk ζ) from rfl,
     _root_.Path.Homotopic.Quotient.symm_trans]
-
 
 omit [ConnectedSpace X] [SemilocallySimplyConnectedSpace X] in
 private theorem uc_sheet_proj_isOpenMap
@@ -526,7 +523,6 @@ theorem uc_subpathLift_continuous {x : X} (γ : _root_.Path (default : X) x) :
     erw [hcast, hη₀eq, _root_.Path.Homotopic.Quotient.mk_trans]
     exact _root_.Path.Homotopic.Quotient.trans_assoc _ _ _
 
-
 omit [ConnectedSpace X] [LocallyPathConnectedSpace X] [SemilocallySimplyConnectedSpace X] in
 theorem uc_subpathLift_zero {x : X} (γ : _root_.Path (default : X) x) :
     ucSubpathLift γ 0 = basePoint := by
@@ -544,7 +540,6 @@ theorem uc_subpathLift_zero {x : X} (γ : _root_.Path (default : X) x) :
     Function.comp_apply, Icc.convexComb_eq]
   exact γ.source
 
-
 omit [ConnectedSpace X] [LocallyPathConnectedSpace X] [SemilocallySimplyConnectedSpace X] in
 theorem uc_subpathLift_one {x : X} (γ : _root_.Path (default : X) x) :
     ucSubpathLift γ 1 =
@@ -560,7 +555,6 @@ theorem uc_subpathLift_one {x : X} (γ : _root_.Path (default : X) x) :
   intro t
   rw [Path.cast_coe, Path.subpath, Path.coe_mk_mk, Function.comp_apply,
     Icc.convexComb_zero_one]
-
 
 omit [ConnectedSpace X] [LocallyPathConnectedSpace X] [SemilocallySimplyConnectedSpace X] in
 theorem uc_subpathLift_proj {x : X} (γ : _root_.Path (default : X) x)

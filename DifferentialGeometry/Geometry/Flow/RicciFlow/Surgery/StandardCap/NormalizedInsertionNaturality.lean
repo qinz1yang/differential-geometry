@@ -6,7 +6,7 @@ set_option autoImplicit false
 noncomputable section
 open Set Function Bundle Manifold TopologicalSpace DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Topology
-open DifferentialGeometry.Geometry.Neck DifferentialGeometry.PDE.RicciFlow.StandardCap DifferentialGeometry.Geometry.Metric
+open DifferentialGeometry.Geometry.Neck DifferentialGeometry.RicciFlow.StandardCap DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Topology.Manifold.Attachment
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Geometry.Neck.datumIsometry

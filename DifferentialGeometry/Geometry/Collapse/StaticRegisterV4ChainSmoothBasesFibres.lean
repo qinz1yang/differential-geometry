@@ -1,22 +1,13 @@
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainSmoothBases
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainSmoothBasesFibres
 
-/-!
-# D74-2 row 6 on the closed source: final = native fibres over the parent domains
-
-Lane C14-REG-CHAIN (by C14-REG-CHAINc), G18 (closed consumer): for the closed rows' source `S`
-and its smooth stage bases `A = S.smoothBases74`, the rows' final stage map `q_st` (the source's
-`stageMap st`) has, inside FC33's open parent domain `U_st`, exactly the native fibres
-(`closed_fibre_domain5_R74`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry GC.Endpoint GC.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -28,7 +19,6 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-/-- **Final = native fibres on the closed source**, inside the open parent domains. -/
 theorem closed_fibre_domain5_R74 {K : ℕ} {T : ClosedThresholdsV4 (earlyDataSharedV4 K)}
     {R : ClosedRegisterV4 (earlyDataSharedV4 K) T} {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}

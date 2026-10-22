@@ -3,26 +3,16 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.StageTranspo
 
 set_option autoImplicit false
 
-/-!
-# CP1-D2 (G3): the kernel of a connected marked space is unchanged across a surgery event
-
-For one actual surgery event `E : MetricCutCapEvent P Q a s`, if `u : X → P` (pre-surgery slice)
-and `v : X → Q` (post-surgery slice) correspond through the regular crossing of the event
-(i.e. lie in the unchanged region `old` and `v = oldOutput`) and `X` is connected, then
-`ker (π₁ X → π₁ P) = ker (π₁ X → π₁ Q)`.  Proof: both maps factor through the same component of
-the retained core, which injects `π₁` into `P` (sphere cut) and into `Q` (capping), then AT11.
--/
-
 noncomputable section
 open Set Manifold DifferentialGeometry.Topology DifferentialGeometry.Topology.VanKampen
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology GC.Topology GC.Surgery
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Topology DifferentialGeometry.RicciFlow.Surgery
 
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u v
 
 theorem kernel_eq_of_regularCrossing_CPD2 {P Q : OrientedThreeStage.{u}} {a s : ℝ}
-    (E : MetricCutCapEvent P Q a s) {X : Type v} [TopologicalSpace X] [PreconnectedSpace X]
+    (E : Topology.MetricCutCapEvent P Q a s) {X : Type v} [TopologicalSpace X] [PreconnectedSpace X]
     (u : C(X, P.Carrier)) (v : C(X, Q.Carrier))
     (hcross : ∀ y, E.RegularCrossing (u y) (v y)) (x : X) :
     (FundamentalGroup.map u x).ker = (FundamentalGroup.map v x).ker := by
@@ -33,12 +23,10 @@ theorem kernel_eq_of_regularCrossing_CPD2 {P Q : OrientedThreeStage.{u}} {a s : 
     obtain ⟨w, -, hw1, hw2⟩ := hcross y
     exact ⟨w, hw1, hw2⟩
   choose z hzu hzv using hz
-  -- the lift `X → core`
   have hacont : Continuous fun y => (z y).1 := by
     apply continuous_induced_rng.2
     exact u.continuous.congr fun y => (hzu y).symm
   let a₀ : C(X, Etr.trace.tubes.core) := ⟨fun y => (z y).1, hacont⟩
-  -- the child component of `v x`
   let c : ConnectedComponents Q.Carrier := ConnectedComponents.mk (v x)
   have hpres : ∀ y, Etr.trace.presentation (Etr.trace.capping.coreInclusion (a₀ y)) =
       Sum.inl (v y) := fun y => (E.oldOutput_eq (z y)).trans (congrArg Sum.inl (hzv y))
@@ -72,4 +60,4 @@ theorem kernel_eq_of_regularCrossing_CPD2 {P Q : OrientedThreeStage.{u}} {a s : 
   rw [← eu, ← ev]
   exact h1.trans h2
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

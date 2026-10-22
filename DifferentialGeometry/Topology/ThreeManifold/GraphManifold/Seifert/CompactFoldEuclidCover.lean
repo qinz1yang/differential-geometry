@@ -1,29 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidPieces
 
-/-!
-# The pieces of the flat compact fold cover the triangle outside the core
-
-Lane CF, tier 3, curvature `0` (design `docs/geometrization/handoffs/
-20261004-design-cf-compact-triangle-fold.md`, §5, with review 23 §6.1). Every point of the
-triangle other than `v₃ = 0` and outside the inner core disc `‖z - incenter‖ < coreRadius -
-coreMargin` lies in one of the nine pieces of `CompactFoldEuclidPieces` (`mem_goodSet`).
-
-The validity conditions of the pieces hold pointwise on the triangle:
-* the angles `discAngle z`, `psiOne z`, `psiTwo z` lie in the sectors `[0, θ₃]`, `[0, θ₁]`,
-  `[0, θ₂]`, with the end values exactly on the walls (`discAngle_sector`);
-* the signs of the real parts of the bridges follow from the moduli bounds of
-  `CompactFoldEuclidBridges` (`three_halves_lt_re_bridgeOne`, …);
-* the lens-switch condition of the corners at `v₁`, `v₂` holds because the tangential coordinate
-  along wall 2 is positive off the vertex, or zero only when the point lies at height `d₁`
-  above wall 2 (`hlam_one`, `hlam_two`, from `wallSide_one_eq_proj`, `wallSide_zero_eq_proj`);
-* the outer blend saturates on the walls `0`, `1` by the strict triangle inequalities
-  `|v₁ - x| > |v₁| - x` (`foldBlend_lt_of_wallZero`, `foldBlend_gt_of_wallOne`) and on the
-  boundary circles of the corner discs (`foldBlend_gt_of_cornerOne`, `foldBlend_lt_of_cornerTwo`).
-The lens arc and the switch windows lie in the core (`lensArc_mem_core`,
-`switchWindow_mem_core`), so outside the core the wall-2 coordinate is below `lensWidth` or above
-`switchTop`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -31,7 +7,7 @@ noncomputable section
 open Complex Filter
 open scoped ComplexConjugate ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 theorem discAngle_sector {w : ℂ} {θ : ℝ} (hθ0 : 0 < θ) (hθ1 : θ ≤ Real.pi / 2)
     (hpos : 0 < ‖w‖ + w.re) (h1 : 0 ≤ w.im) (h2 : 0 ≤ -(exp (-((θ : ℂ) * I)) * w).im) :
@@ -146,7 +122,6 @@ theorem psiTwo_mem {z : ℂ} (hz : z ∈ σ.triangle) (h1 : z ≠ σ.vertexOne)
   rw [wallSide_zero_eq_rotTwo] at b
   obtain ⟨c, d, -⟩ := discAngle_sector σ.θ₂_pos σ.θ₂_le hd a b
   exact ⟨c, d⟩
-
 
 theorem switchTop_pos : 0 < σ.switchTop := by
   unfold switchTop
@@ -410,7 +385,6 @@ theorem foldBlend_gt_of_wallOne {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0
   rw [foldBlend_eq, hψ, mul_div_assoc, div_self hθ.ne']
   linarith
 
-
 theorem ne_of_norm_pos {z v : ℂ} {r : ℝ} (hr : 0 < r) (h : r ≤ ‖z - v‖) : z ≠ v := by
   rintro rfl
   rw [sub_self, norm_zero] at h
@@ -481,4 +455,4 @@ theorem mem_goodSet {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0)
 
 end EuclidShape
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

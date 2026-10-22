@@ -6,8 +6,8 @@ noncomputable section
 open Set Manifold
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff ENNReal
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold I3 ∞ M] [T2Space M]
   {g : SmoothRiemannianMetric I3 M} {p : M} {eps : ℝ}
@@ -207,7 +207,6 @@ theorem SpatialNeck.disjoint_unit_slab_of_frontier_neck
   exact cut.disjoint_unit_slab_of_frontier_neck_of_subset boundary hb hs Subset.rfl hK hinterior hfront
     hq hC hD heps hscalar hboundary hdiam hfit hsmall
 
-
 omit [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M] [T2Space M] in
 theorem exists_neck_cap_separation_tolerance
     {C D c : ℝ} (hC : 0 < C) (hD : 0 ≤ D) (hc : 0 < c) :
@@ -288,7 +287,6 @@ theorem exists_neck_separation_tolerance_of_ricci_lower_bound
     nlinarith
   exact cut.disjoint_unit_slab_of_ricci_lower_bound hq hC hD (by linarith)
     hscalar hdiam hz hRic hfit hsmall
-
 
 section
 
@@ -412,7 +410,6 @@ theorem exists_neck_cap_separation_tolerance_of_frontier_sectional_lower_bound
   exact cut.disjoint_unit_slab_of_frontier_sectional_lower_bound f hf hLK hL hLi hfront
     hq hC hD (by linarith) hscalar hdiam hfit hsmall hsec
 
-
 end
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

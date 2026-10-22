@@ -7,7 +7,6 @@ noncomputable section
 open Set Function Topology
 namespace DifferentialGeometry.Topology
 
-
 def heightBandHomeomorph
     {B X : Type*} [TopologicalSpace B] [TopologicalSpace X]
     (h : C(X, ℝ)) {a ε : ℝ} (haε : a ≤ ε)

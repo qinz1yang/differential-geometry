@@ -6,7 +6,7 @@ import Mathlib.Analysis.Normed.Module.Convex
 set_option autoImplicit false
 noncomputable section
 open Set Metric
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 theorem retained_marker_image_radius
     {P X A : Type*} [PseudoMetricSpace X]
@@ -108,4 +108,4 @@ theorem retained_marker_selected_cloud_control {MP MI H : Type*} [PseudoMetricSp
   have hup := mul_le_mul_of_nonneg_left hn.2 hσ
   constructor <;> nlinarith
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

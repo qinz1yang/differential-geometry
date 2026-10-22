@@ -1,28 +1,19 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ThinAlternativesFinite_S27
 
-/-!
-# CH12-S27: `HyperbolicOrThin.nonnegative` and the per-block trichotomy (C4 G3, part 2)
-
-* closed block with `sec ≥ 0`, not marked thin: `HyperbolicOrThin.nonnegative`;
-* closed block with `thin i ↔ ¬ sec ≥ 0`: the dichotomy (collapse input only in the thin case);
-* a per-block trichotomy (hyperbolic / thin / nonnegative) yields `HyperbolicOrThin`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Topology GC.Endpoint GC.Topology GC.GraphManifold
+open DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-open GC.LongTime
+open DifferentialGeometry.RicciFlow.LongTime
 
-/-- Closed sectionally nonnegative block, not marked thin. -/
 def hyperbolicOrThin_nonnegative_S27 {M : ConnectedClosedOrientedManifold.{u} 3}
     (D : TorusDecomposition M)
     (metric : (i : Fin D.components.count) →
@@ -32,8 +23,6 @@ def hyperbolicOrThin_nonnegative_S27 {M : ConnectedClosedOrientedManifold.{u} 3}
     (hnn : SectionalBoundedBelow (metric i) 0) : HyperbolicOrThin D metric thin K w i :=
   .nonnegative hnot hclosed hnn
 
-/-- A closed block, marked thin exactly when it is not sectionally nonnegative: `nonnegative`
-when `sec ≥ 0`; otherwise thin, the volume-collapse being the only input. -/
 def hyperbolicOrThin_of_closed_dichotomy_S27 {M : ConnectedClosedOrientedManifold.{u} 3}
     (D : TorusDecomposition M)
     (metric : (i : Fin D.components.count) →
@@ -48,7 +37,6 @@ def hyperbolicOrThin_of_closed_dichotomy_S27 {M : ConnectedClosedOrientedManifol
   · exact .nonnegative (fun ht => (hthin.mp ht) h) hclosed h
   · exact .thin (hthin.mpr h) (Or.inl ⟨hclosed, hcoll h⟩)
 
-/-- Pointwise trichotomy gives `HyperbolicOrThin`. -/
 theorem hyperbolicOrThin_of_trichotomy_S27 {M : ConnectedClosedOrientedManifold.{u} 3}
     (D : TorusDecomposition M)
     (metric : (i : Fin D.components.count) →
@@ -65,4 +53,4 @@ theorem hyperbolicOrThin_of_trichotomy_S27 {M : ConnectedClosedOrientedManifold.
   · exact ⟨.thin ht hg⟩
   · exact ⟨.nonnegative hn hc hs⟩
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

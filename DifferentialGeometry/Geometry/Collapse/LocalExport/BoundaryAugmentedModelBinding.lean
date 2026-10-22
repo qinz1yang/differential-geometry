@@ -6,36 +6,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedSuppo
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightSlimDifferential
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightEdgeDifferential
 
-/-!
-# BCG03 (BM) bound to the actual boundary block and to BCG02's clauses (lane BCG-8b, G13)
-
-Blueprint 207B, BCG03 (`B:8960–9010`); external draft 61 §2.5, disposition D61-5. G12
-(`Analysis/Calculus/Cutoff/BoundaryBlockModel.lean`) gives the augmented model
-`Φ = boundaryModel_BCG8b (η_b(p_a)) R_a A (η_a(p_a))` with `‖DΦ‖ ≤ P_*`, `‖D²Φ‖ ≤ R_aP_*`. Here the
-model is compared with the ACTUAL normalized block `R_a⁻¹F_b`, `F_b = P.block b` (the LC88 collar
-block, `𝓑(η_b)` on the open collar band `e_b{2 < z < 98}`, zero outside), on `W°`:
-
-* `mvfderiv_smul_block_BCG8b`: at a band point, `D(R⁻¹F_b)(u) = 𝓑'(η_b(x))(DU(u))`,
-  `U = (η_b − c)/R` (the prefactor cancels; through `val : W° → W`, BCG-7's
-  `mvfderiv_comp_val_BCG7`);
-* `norm_sign_row_le_one_BCG8b`: a sign `a = ±1` is a row of norm `≤ 1`;
-* `bcg03_model_errors_sign_BCG8b` (one point, one-dimensional reference, sign row): BCG02's value
-  and differential clauses for the ONE sign `a` and `|Dη(u)| ≤ 2|u|` give
-  `‖R⁻¹F_b(x) − Φ(η(x))‖ ≤ P_*θ` and
-  `‖D(R⁻¹F_b)(u) − DΦ(η(x))(Dη(u))‖ ≤ 3P_*θ|u|_{R⁻²ĝ}`;
-* `abs_mvfderiv_slim_coord_le_BCG8b`, `abs_mvfderiv_edge_coord_le_BCG8b`: the slim / edge reference
-  coordinates have `|Dη(u)| ≤ (1 + σ)|u|_{ρ(j)⁻²g}` (their `(1 + σ)`-Lipschitz charts);
-* `bcg03_model_errors_reference_BCG8b`: the same on the WHOLE reference domain `D = B(j, Cρ(j))`,
-  `C ≤ .95L`, for a member `b ∈ J_∂` (G11's `boundarySupportList_BCG8b`; the band and
-  `ρ(j) < 2r_∂ ≤ 1` come from G11's `bcg03_mem_boundarySupportList_BCG8b` through T3B's
-  consumer-domain clause `d_g = d_ĝ` on `B(j, K₀ρ(j))`, `C ≤ K₀`);
-* consumer `bcg03_model_errors_slim_edge_BCG8b`: the instance at the slim and ACTIVE edge
-  (`F.edgeB`) references of `F : LocalPacketsOnB` with BCG-8 G10's slim / edge clause shapes.
-
-The circle reference (two-dimensional coordinate, unit row `A_b : ℝ² → ℝ¹`) uses the same G12
-kernels with `A = (proj 0) ∘ A_b`; its binding is the next group.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -43,7 +13,7 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry DifferentialGeometry.Analysis DifferentialGeometry.Geometry.Riemannian
-  GC.MetricGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+  DifferentialGeometry.MetricGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -55,9 +25,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
   connectedSpace_interior_BDRY2
 
-/-- **The actual normalized block differential at a band point.** At a point `x` of `W°` whose
-image lies in the collar band `e_b{2 < z < 98}` (an open set on which `F_b = 𝓑(η_b)`):
-`D(R⁻¹ F_b)(u) = 𝓑'(η_b(x))(DU(u))`, `U = (η_b − c)/R`. -/
 theorem mvfderiv_smul_block_BCG8b (W : CompactCarrier.{0})
     (g : SmoothRiemannianMetric W.model W.Carrier) {K : ℕ} {A : ℝ → ℝ} {w₀ ε : ℝ}
     (P : BoundaryCollarPacket W g K A w₀ ε) (b : Fin P.cusp.count) (c R : ℝ)
@@ -106,19 +73,12 @@ theorem mvfderiv_smul_block_BCG8b (W : CompactCarrier.{0})
   rw [hL, hRr, mvfderiv_comp_val_BCG7 W (P.block b) x hBd u,
     mvfderiv_comp_val_BCG7 W (P.height b) x hηd u, ← hw, hblock, ← smul_eq_mul, map_smul]
 
-/-- A sign is a row of norm `≤ 1`. -/
 theorem norm_sign_row_le_one_BCG8b {a : ℝ} (ha : a = 1 ∨ a = -1) :
     ‖a • ContinuousLinearMap.id ℝ ℝ‖ ≤ 1 := by
   have ha1 : ‖a‖ = 1 := by rcases ha with rfl | rfl <;> norm_num
   rw [norm_smul, ha1, one_mul]
   exact ContinuousLinearMap.norm_id_le
 
-/-- **(BM) at one point of a one-dimensional reference (edge or slim, sign row `a`).** At a point
-`x` of `W°` in the collar band `e_b{2 < z < 98}`, with `0 < ρ(j) ≤ 1`, BCG02's value and
-differential
-clauses for the ONE sign `a` at `x`, and the reference bound `|Dη(u)| ≤ 2|u|_{ρ(j)⁻²ĝ}`: the
-ACTUAL normalized block `ρ(j)⁻¹F_b` and the model `Φ = boundaryModel (η_b(j)) ρ(j) a (η(j))` satisfy
-`‖ρ(j)⁻¹F_b(x) − Φ(η(x))‖ ≤ P_*θ` and `‖D(ρ(j)⁻¹F_b)(u) − DΦ(η(x))(Dη(u))‖ ≤ 3P_*θ|u|`. -/
 theorem bcg03_model_errors_sign_BCG8b (W : CompactCarrier.{0})
     (g : SmoothRiemannianMetric W.model W.Carrier) {K : ℕ} {A : ℝ → ℝ} {w₀ ε : ℝ}
     (P : BoundaryCollarPacket W g K A w₀ ε) (b : Fin P.cusp.count)
@@ -170,7 +130,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p}
 
-/-- The slim reference coordinate has `|Dη(u)| ≤ (1 + σ_s)|u|_{ρ(j)⁻²g}` on `B(j, 10⁶Δρ(j))`. -/
 theorem abs_mvfderiv_slim_coord_le_BCG8b {β₁ Δ σs : ℝ} {K : ℕ} {j : X}
     (c : SlimCentreOn X g hmetric ρ hρ β₁ Δ σs K j) (hσs : 0 ≤ σs) {x : X}
     (hx : dist x j < 10 ^ 6 * Δ * ρ j) (u : TangentSpace 𝓘(ℝ, E3) x) :
@@ -183,7 +142,6 @@ theorem abs_mvfderiv_slim_coord_le_BCG8b {β₁ Δ σs : ℝ} {K : ℕ} {j : X}
     (fun y' _ z' _ => by rw [Real.norm_eq_abs]; exact hlipc y' z') u
   rwa [Real.norm_eq_abs] at h
 
-/-- The edge reference coordinate has `|Dη(u)| ≤ (1 + σ_c)|u|_{ρ(j)⁻²g}` on `B(j, 100Δρ(j))`. -/
 theorem abs_mvfderiv_edge_coord_le_BCG8b {β : ℕ → ℝ} {Δ σc μ b s b' s' ε γc βc : ℝ}
     {U₁ U₂ : Set X} (E : EdgeFamilyOn X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc U₁ U₂) {j : X}
     (hj : j ∈ E.centres) (hσc : 0 ≤ σc) {x : X} (hx : dist x j < 100 * Δ * ρ j)
@@ -199,13 +157,6 @@ theorem abs_mvfderiv_edge_coord_le_BCG8b {β : ℕ → ℝ} {Δ σc μ b s b' s'
 
 end ChartBounds
 
-/-- **(BM) on the whole reference domain of a one-dimensional reference.** On the LC88 data
-(nonproduct case, the hypotheses of `boundarySupportList_subsingleton_BCG8b`, `1 ≤ Δ`), for a
-reference centre `j` of `W°` with `D = B(j, Cρ(j))`, `C ≤ .95L`, on which `d_ĝ = d_g` (T3B's
-consumer-domain clause with `C ≤ K₀`), a member `b ∈ J_∂` and BCG02's clauses on `D` for ONE sign
-`a` with a reference coordinate `η` of derivative `≤ 2|u|` on `D`: at EVERY `x ∈ D` the actual
-normalized block and the model satisfy the value bound `P_*θ` and the differential bound
-`3P_*θ|u|`. -/
 theorem bcg03_model_errors_reference_BCG8b (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier]
     (g : SmoothRiemannianMetric W.model W.Carrier) {K : ℕ} {A : ℝ → ℝ} {w₀ εB : ℝ}
     (P : BoundaryCollarPacket W g K A w₀ εB) (hεB : εB ≤ 1 / 4) (ρ : W.Carrier → ℝ)
@@ -250,12 +201,10 @@ theorem bcg03_model_errors_reference_BCG8b (W : CompactCarrier.{0}) [ConnectedSp
   have hρj := hρ j
   obtain ⟨hρp, hband, -⟩ := P.bcg03_mem_boundarySupportList_BCG8b hεB hρ hΛ hΔ0 hβ₁ hlip hcol hΛΔ
     hreq hC (Empty.elim : Empty → W.Carrier) (Empty.elim : Empty → ℝ) (fun k => k.elim) hb
-  -- `ρ(j) ≤ 1`
   have hρ1 : ρ j ≤ 1 := by
     have h1 : β₁ ^ 3 < 1 := by nlinarith only [hreq, hΔ, pow_pos hβ₁ 3]
     have h2 : ρ j < β₁ ^ 3 / 500 := hρp
     linarith only [h1, h2]
-  -- the band at `x`
   have hxg : x.val ∈ riemannianBallOf g j.val (C * ρ j) := by
     have hCρ : 0 < C * ρ j := lt_of_le_of_lt dist_nonneg hx
     have hK₀ρ : C * ρ j ≤ K₀ * ρ j := mul_le_mul_of_nonneg_right hCK hρj.le
@@ -269,13 +218,6 @@ theorem bcg03_model_errors_reference_BCG8b (W : CompactCarrier.{0}) [ConnectedSp
     ⟨q, hq, hqx, by linarith only [hq19], by linarith only [hq91]⟩ η ha (hval x hx) (hdiff x hx)
     (hη x hx)
 
-/-- **Consumer: (BM) at the slim and ACTIVE edge references of a boundary family.** For
-`F : LocalPacketsOnB` on `(W°, d_ĝ, ρ)` with `σ_s, σ_c ≤ 1` and the LC88 data of T3B's tail: at a
-slim
-centre (`D = B(j, 950000Δρ(j))`, reference coordinate of `F.slim.centre j`) or an `F.edgeB` centre
-(`D = B(j, 20Δρ(j))`, reference coordinate `F.edgeB.coord_BCG1 j`), for every `b ∈ J_∂` and BCG02's
-clauses on `D` with ONE sign (BCG-8 G10's slim / edge clause shapes), the actual normalized block
-and the augmented model have value error `≤ P_*θ` and differential error `≤ 3P_*θ|u|` on `D`. -/
 theorem bcg03_model_errors_slim_edge_BCG8b (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier]
     (g : SmoothRiemannianMetric W.model W.Carrier) {K : ℕ} {A : ℝ → ℝ} {w₀ εB : ℝ}
     (P : BoundaryCollarPacket W g K A w₀ εB) (hεB : εB ≤ 1 / 4) (ρ : W.Carrier → ℝ)

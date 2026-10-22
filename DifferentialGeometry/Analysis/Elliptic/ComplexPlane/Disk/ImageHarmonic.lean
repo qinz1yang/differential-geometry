@@ -2,13 +2,6 @@ import DifferentialGeometry.Analysis.Integration.Integral.CompactSupportDerivati
 import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Disk.SupportMargin
 import Mathlib.Analysis.Complex.CauchyIntegral
 
-
-
-
-
-
-
-
 noncomputable section
 
 open MeasureTheory Set Filter Metric InnerProductSpace
@@ -16,23 +9,17 @@ open scoped Topology ContDiff ComplexConjugate RealInnerProductSpace
 
 namespace DifferentialGeometry.Analysis
 
-
-
 def diskImageComplexPotential (κ : ℂ → ℝ) (z : ℂ) : ℂ :=
   ∫ w : ℂ, (κ w : ℂ) * Complex.log (1 - conj w * z)
 
-
 def diskImageComplexDerivative (κ : ℂ → ℝ) (z w : ℂ) : ℂ :=
   (κ w : ℂ) * ((1 - conj w * z)⁻¹ * (-conj w))
-
-
 
 theorem diskImageComplexKernel_argument_mem_slitPlane {w z : ℂ}
     (h : ‖w‖ * ‖z‖ < 1) : 1 - conj w * z ∈ Complex.slitPlane := by
   have hn : ‖-(conj w * z)‖ < 1 := by
     simpa only [norm_neg, norm_mul, Complex.norm_conj] using h
   simpa only [sub_eq_add_neg] using Complex.mem_slitPlane_of_norm_lt_one hn
-
 
 theorem hasDerivAt_weighted_diskImageComplexKernel {κ : ℂ → ℝ} {w z : ℂ}
     (h : ‖w‖ * ‖z‖ < 1) :
@@ -43,8 +30,6 @@ theorem hasDerivAt_weighted_diskImageComplexKernel {κ : ℂ → ℝ} {w z : ℂ
     (diskImageComplexKernel_argument_mem_slitPlane h)).comp z harg
   simpa only [diskImageComplexDerivative, Function.comp_apply, id_eq, neg_mul, mul_one] using!
     HasDerivAt.const_mul (κ w : ℂ) hlog
-
-
 
 theorem continuousOn_weighted_diskImageComplexKernel {κ : ℂ → ℝ}
     (hκ : ContDiff ℝ ∞ κ) {ρ R : ℝ} (hρ : 0 < ρ) (hρR : ρ * R < 1)
@@ -75,7 +60,6 @@ theorem continuousOn_weighted_diskImageComplexKernel {κ : ℂ → ℝ}
       simp only [hk, Complex.ofReal_zero, zero_mul, Pi.zero_apply]
     exact (continuousAt_const.congr_of_eventuallyEq he).continuousWithinAt
 
-
 theorem continuousOn_diskImageComplexDerivative {κ : ℂ → ℝ}
     (hκ : ContDiff ℝ ∞ κ) {ρ R : ℝ} (hρ : 0 < ρ) (hρR : ρ * R < 1)
     (hs : ∀ w ∈ tsupport κ, ‖w‖ ≤ ρ) :
@@ -102,8 +86,6 @@ theorem continuousOn_diskImageComplexDerivative {κ : ℂ → ℝ}
         exact hp (subset_closure hne)
       simp only [diskImageComplexDerivative, hk, Complex.ofReal_zero, zero_mul, Pi.zero_apply]
     exact (continuousAt_const.congr_of_eventuallyEq he).continuousWithinAt
-
-
 
 theorem differentiableOn_diskImageComplexPotential {κ : ℂ → ℝ}
     (hc : HasCompactSupport κ) (hκ : ContDiff ℝ ∞ κ)
@@ -136,8 +118,6 @@ theorem differentiableOn_diskImageComplexPotential {κ : ℂ → ℝ}
     hz
   exact hd.differentiableAt.differentiableWithinAt
 
-
-
 theorem integrable_weighted_diskImageComplexKernel {κ : ℂ → ℝ}
     (hc : HasCompactSupport κ) (hκ : ContDiff ℝ ∞ κ)
     {ρ R : ℝ} (hρ : 0 < ρ) (hρR : ρ * R < 1)
@@ -154,8 +134,6 @@ theorem integrable_weighted_diskImageComplexKernel {κ : ℂ → ℝ}
       by_contra hne
       exact hw (subset_closure hne)
     simp only [hk, Complex.ofReal_zero, zero_mul]
-
-
 
 theorem diskImagePotential_eq_re_diskImageComplexPotential {κ : ℂ → ℝ}
     (hc : HasCompactSupport κ) (hκ : ContDiff ℝ ∞ κ)
@@ -175,8 +153,6 @@ theorem diskImagePotential_eq_re_diskImageComplexPotential {κ : ℂ → ℝ}
     _ = (∫ w : ℂ, (κ w : ℂ) * Complex.log (1 - conj w * z)).re :=
       integral_re (integrable_weighted_diskImageComplexKernel hc hκ hρ hρR hs hz)
 
-
-
 theorem harmonicAt_diskImagePotential {κ : ℂ → ℝ}
     (hc : HasCompactSupport κ) (hκ : ContDiff ℝ ∞ κ)
     {ρ R : ℝ} (hρ : 0 < ρ) (hρR : ρ * R < 1)
@@ -193,15 +169,12 @@ theorem harmonicAt_diskImagePotential {κ : ℂ → ℝ}
   exact (harmonicAt_congr_nhds heq).2
     (hanalytic.harmonicAt_re.const_smul (c := -(1 / (2 * Real.pi))))
 
-
 theorem laplacian_diskImagePotential {κ : ℂ → ℝ}
     (hc : HasCompactSupport κ) (hκ : ContDiff ℝ ∞ κ)
     {ρ R : ℝ} (hρ : 0 < ρ) (hρR : ρ * R < 1)
     (hs : ∀ w ∈ tsupport κ, ‖w‖ ≤ ρ) {z : ℂ} (hz : z ∈ Metric.ball (0 : ℂ) R) :
     Laplacian.laplacian (diskImagePotential κ) z = 0 :=
   (harmonicAt_diskImagePotential hc hκ hρ hρR hs hz).2.self_of_nhds
-
-
 
 theorem exists_harmonicOnNhd_diskImagePotential {κ : ℂ → ℝ}
     (hc : HasCompactSupport κ) (hκ : ContDiff ℝ ∞ κ)

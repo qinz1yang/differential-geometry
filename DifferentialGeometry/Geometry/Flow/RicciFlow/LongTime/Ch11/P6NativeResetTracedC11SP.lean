@@ -7,34 +7,20 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegio
 
 set_option autoImplicit false
 
-/-!
-# 跨 stage 的 reset Shi（O-CH11-SPINE-B G7 = SL2-b，后缀 `_C11SP`）
-
-对 trace 公共 flow（`exists_common_flow_with_compact_neighborhood_of_isTracedRegion` 的
-`U / f / S / hmetric / hRm / hterminal` 形，`[a, t]` 内可跨任意多个 event，`a` 可是 birth）给 **带初始数据的** Shi：
-* 闭窗 Gram：G6 `commonFlow_closedGram_C11SP` + 时间平移；
-* `a` 时刻 U 内闭球紧性：`isCompact_intrinsic_closedBall_of_terminal_ball`（`[a,t]` 上 Rm 界的距离畸变）；
-* 初始 jets：`a` 时刻 `S(a) = localPullMetric (stageMetric (activeStage a) a) (f ja)`，经
-  `curvDerivNormSq_localPullMetric` 化为 stage 度量在 `f ja x` 处的 jets（native 下由 G63 + G1b 付）；
-* 终端：`hterminal` + `curvDerivNorm_restrictOpen`。
-深度 `t − a` **无下界**（newborn 点）。零阶 `K` 在 native 链里由 first-exit + pinching 付（SL1）。
--/
-
 noncomputable section
 
 open Set Bundle
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
 private local instance : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp⟩
 
-/-- **G7 = SL2-b（PROVED 目标）**：跨 stage 的 reset Shi；常数 `B` 先于 history / 窗口 / 点选取。 -/
 theorem exists_reset_shi_commonFlow_C11SP (N : ℕ) (T R K : ℝ) (hR : 0 < R) (A : ℕ → ℝ)
     (hA : ∀ k, 1 ≤ k → k ≤ N → 0 ≤ A k) :
     ∃ B : ℝ, 1 ≤ B ∧ ∀ (H : ObservedHistory.{u}) {a t : Icc (0 : ℝ) H.horizon} (hat : a ≤ t),
@@ -121,4 +107,4 @@ theorem exists_reset_shi_commonFlow_C11SP (N : ℕ) (T R K : ℝ) (hR : 0 < R) (
         (curvDerivNorm_restrictOpen _ U k pU).symm
     _ ≤ Real.sqrt B := Real.sqrt_le_sqrt key
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

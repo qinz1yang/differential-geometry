@@ -1,30 +1,21 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SeedsKL84Glue_O12
 
-/-!
-# CH12-O22: R3 certificates (`[FROZEN v3] CH12-O22`) — `hG2c v3 ⇒ hG2c v2`
-
-`hG2c v3` adds the existential certificates `ε ≤ 1/2` and `(τ₁ + τ₂) b² ≤ 1/2` (D-R3-6) to
-`hG2c v2`; dropping them feeds every O22 glue (`hG2_of_kl82_v3_O22`, and through
-`hG2c_kappa_of_v2_O22` also `hG2_of_kl82_kappa_O22`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
+  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
   DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Riemannian
   DifferentialGeometry.Geometry.Riemannian.VolumeComparison DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- `hG2c v3` (with the R3 certificates) implies `hG2c v2` (radius `r0 / 40`). -/
 theorem hG2c_v2_of_v3_O22 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     (hG2c : ∃ ε C₁ K τ₁ τ₂ b T : ℝ, 0 < ε ∧ ε ≤ 1 / 2 ∧ 1 ≤ C₁ ∧ 0 < K ∧ 0 < τ₁ ∧ 0 < τ₂ ∧
       0 < b ∧ (τ₁ + τ₂) * b ^ 2 ≤ 1 / 2 ∧ 0 < T ∧
       ∀ s : RegularSlice F.observation, T ≤ s.time →
@@ -83,4 +74,4 @@ theorem hG2c_v2_of_v3_O22 {P : OrientedThreeStage.{u}} {g : P.Metric}
   obtain ⟨ε, C₁, K, τ₁, τ₂, b, T, hε, -, hC₁, hK, hτ₁, hτ₂, hb, -, hT, hc⟩ := hG2c
   exact ⟨ε, C₁, K, τ₁, τ₂, b, T, hε, hC₁, hK, hτ₁, hτ₂, hb, hT, hc⟩
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

@@ -18,7 +18,7 @@ open scoped ENNReal NNReal BigOperators Manifold ContDiff
 
 namespace DifferentialGeometry.Analysis.Sobolev
 
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.Analysis.Sobolev
+open DifferentialGeometry.RicciFlow DifferentialGeometry.Analysis.Sobolev
     DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Integral.DivergenceTheorem
@@ -27,7 +27,7 @@ open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 open DifferentialGeometry.Analysis.Spectral.DeTurck
 open DifferentialGeometry.Analysis.Sobolev.TensorHilbert
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.PDE.DeTurck.RicciLinearization
+open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
   (metricPerturbationPath convexPerturbation metricPerturbationPath_inner_of_mem convexPerturbation_gFibreOpBound_abs
     abs_convex_smallConstant_lt_one metricPerturbationPathDomain Icc_subset_metricPerturbationPathDomain)
 open DifferentialGeometry.SmoothRiemannianMetric
@@ -95,7 +95,7 @@ private lemma jetL2_sum_lowShift
     linarith
   linarith [hA, hB]
 
-open DifferentialGeometry.PDE.DeTurck.RicciLinearization (Icc_subset_metricPerturbationPathDomain) in
+open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization (Icc_subset_metricPerturbationPathDomain) in
 theorem deTurckLieConnectionDifferenceDerivCoeffField_covariant_l2_perturbation_tame_bound
     (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
     (ha_super : 2 * Module.finrank ℝ E + 10 ≤ a) {R : ℝ} (hR : 0 ≤ R)

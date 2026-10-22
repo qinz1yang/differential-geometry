@@ -8,7 +8,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Filter Set
 open DifferentialGeometry.Geometry.Curvature
@@ -80,13 +80,13 @@ theorem exists_neg_pole_eventually_curvatureNormalizedFlow_with_redLength_bound
     F hF p hb le_rfl x hnorm tau hescape
   exact ⟨b, hb, by simpa only [hF.carrier_eq, mem_Iic] using hb.le, q, hq⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Filter Set
 open DifferentialGeometry.Geometry.Curvature
@@ -220,7 +220,7 @@ theorem exists_poleRescaledFlowSeq_tail_of_ancient
         exact ⟨hsigma, hbound, hancient⟩)
   exact ⟨b, hb, hbmem, q, N, hsigma, hmono, heta, htau, hsigmaTop, hbound, hancient, hmetric⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end
 
@@ -232,7 +232,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Set
 open DifferentialGeometry.Geometry.Curvature
@@ -350,7 +350,6 @@ theorem poleEndpointRescaledFlowSeq_nonnegativeCurvatureOperator
     (endpointRescaling_time_mem hcar hbmem (hsigma i)) (q i) s
     (hcurv _ (endpointRescaling_parabolicTime_mem hcar hbmem (hsigma i) hs))
 
-
 theorem poleEndpointRescaledFlowSeq_noncollapsed
     (hcar : D.carrier = Iic 0) (hreg : D.regular = Iio 0)
     (b : ℝ) (hbmem : b ∈ D.carrier) (tau : ℕ → ℝ) (q : ℕ → F.M)
@@ -363,7 +362,7 @@ theorem poleEndpointRescaledFlowSeq_noncollapsed
     (inv_pos.mpr (hsigma i)) (endpointRescaling_time_mem hcar hbmem (hsigma i))
     kappa hnc
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end
 

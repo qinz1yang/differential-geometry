@@ -75,7 +75,6 @@ private theorem scalar_jets_of_monomial_asymptotic {f : ℝ → ℝ}
     ring
   exact sub_eq_zero.mp hc
 
-
 private theorem scalar_jets_of_derivative_factor {f : ℝ → ℝ}
     (hf : ContDiff ℝ ∞ f) (hvalue : f 0 = 0) {k : ℕ} {c : ℝ → ℝ}
     (hc : ContinuousAt c 0)
@@ -110,7 +109,6 @@ private theorem scalar_jets_of_derivative_factor {f : ℝ → ℝ}
         ring
       _ = c 0 / ((k + 1 : ℕ) : ℝ) := by rw [htop]; ring
 
-
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
 private theorem exists_smooth_extension_same_germ
@@ -138,7 +136,6 @@ private theorem exists_smooth_extension_same_germ
     have hχ : χ z = 1 := χ.one_of_mem_closedBall (ball_subset_closedBall hz)
     simp only [w, hχ, one_smul]
 
-
 private theorem fderiv_eq_planarComplexGradient_pair (v : ℂ → ℝ) (z B : ℂ) :
     (fderiv ℝ v z B : ℂ) =
       B * planarComplexGradient v z + conj B * conj (planarComplexGradient v z) := by
@@ -147,7 +144,6 @@ private theorem fderiv_eq_planarComplexGradient_pair (v : ℂ → ℝ) (z B : �
   conv_lhs => rw [hB, map_add, map_smul, map_smul]
   apply Complex.ext <;>
     simp [planarComplexGradient, Complex.mul_re, Complex.mul_im, smul_eq_mul] <;> ring
-
 
 private theorem fderiv_eq_two_re_planarComplexGradient (v : ℂ → ℝ) (x z : ℂ) :
     fderiv ℝ v x z = 2 * (z * planarComplexGradient v x).re := by
@@ -203,10 +199,6 @@ private theorem planar_line_jets_of_gradient_factor
     simp only [c, zero_smul, add_zero]
     ring
 
-/-- A continuous factor of the actual complex gradient determines the exact
-first scalar homogeneous term and all lower real jets of the same smooth scalar.
-The whole-jet conclusion uses the genuine finite-Taylor jet matching theorem,
-whose proof includes iterated-derivative symmetry. -/
 theorem planar_jets_of_complex_gradient_factor
     {Ω : Set ℂ} (hΩ : IsOpen Ω) {a : ℂ} (ha : a ∈ Ω)
     {v : ℂ → ℝ} (hv : ContDiffOn ℝ ∞ v Ω) (hvalue : v a = 0)

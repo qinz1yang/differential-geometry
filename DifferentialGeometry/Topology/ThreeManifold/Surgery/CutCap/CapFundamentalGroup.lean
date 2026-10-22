@@ -4,15 +4,6 @@ import DifferentialGeometry.Topology.VanKampen.EmbeddedCell
 import DifferentialGeometry.Topology.FundamentalGroup.Retraction
 import DifferentialGeometry.Topology.Manifold.Components
 
-/-!
-# Capping a spherical cut preserves the fundamental group
-
-For a spherical capping of the cut core of a tube system, the inclusion of the core into the
-capped manifold induces a bijection on fundamental groups at every basepoint of the core. The
-caps whose boundary sphere lies in the component of the basepoint are attached one at a time
-as embedded closed three-cells; the resulting union is clopen in the capped manifold.
--/
-
 set_option autoImplicit false
 
 noncomputable section

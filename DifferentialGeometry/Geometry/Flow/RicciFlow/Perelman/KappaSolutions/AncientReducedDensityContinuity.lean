@@ -4,7 +4,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedVo
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Set Filter
 open CanonicalNeighborhood
@@ -69,4 +69,4 @@ theorem ancient_redDensity_continuousWithinAt_terminal
       ((Module.finrank ℝ E : ℝ) / 2) * Real.log (4 * Real.pi))) (Iic 0) 0
   exact Real.continuous_exp.continuousAt.comp_continuousWithinAt harg
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

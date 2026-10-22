@@ -6,7 +6,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Set Bundle Filter MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
@@ -57,9 +57,6 @@ private theorem linearCutoff_trace_substitute
     x = 2 * m * length - 4 * q - energy + f := by
   linarith only [ht, he]
 
-/-- The trace of the linear-cutoff index form along finitely many regularized
-geodesic pieces. Matching scalar curvature and Lagrangian values cancel the
-interior boundary terms; the final velocity is retained. -/
 theorem sum_lRegularizedIndex_trace_linear_cutoff_eq_energy
     {n : ℕ} {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -239,4 +236,4 @@ theorem sum_lRegularizedIndex_trace_linear_cutoff_eq_energy
         _ = _ := hsum
     _ = _ := linearCutoff_trace_energy_normalize _ delta v _ _ speedSq hd.ne' hv.ne'
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

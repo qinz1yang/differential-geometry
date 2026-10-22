@@ -1,24 +1,11 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedSideDataSolid
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSideModelCover
-
-/-!
-# The capped solid tori of a mixed split cover the cap and the split region
-
-Lane N2f, tier 2. The text of `MoveSplitCappedSideModelCover` for a mixed split site:
-every point of the split region `V ∪ H` whose image lies in the core of the split tube is a lifted
-model point of one side at a level of the sign of that side (`exists_lift_of_splitRegion`), the
-ball chart covers the tube levels `(1, 5/2)` (`exists_ball_eq_tube`), so `solMap` covers the cap
-and the core points of the split region and its values are cap points or such core points
-(`exists_solMap_eq_of_splitRegion`, `SideCap.solMap_image`).
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedSideDataSolid
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSideModelCover
 
 set_option autoImplicit false
 
 noncomputable section
 open Set Function Metric Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
@@ -26,9 +13,9 @@ universe u
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "S2" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 
-namespace GC.Seifert.RelativeNormalization.MixedStage
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization.MixedStage
 
-open GC.Seifert.ElementaryPresentation (clampDisc clampPants clampDisc_val clampPants_val
+open DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation (clampDisc clampPants clampDisc_val clampPants_val
   discCollar_eq pantsCollar_eq isLocalDiffeomorphAt_clampDisc isLocalDiffeomorphAt_clampPants
   sideHeight sideHeight_not sideHeight_neg seamRadius_one OnSolidBoundary neg_three_lt_sgnR_mul
   sgnR_mul_lt_three sqrt_three_half_sq sqrt_three_half_lt_one seamHeight_pos_of_lt
@@ -101,9 +88,9 @@ theorem cutMap_solidPt_three (τ : Torus) :
   have e0 := σ.cutMap_sideCollar_eq_seam j b τ 0 le_rfl zero_lt_one
   have e1 := σ.cutMap_sideCollar_eq_seam j (!b) (σ.crossMap j b τ) 0 le_rfl zero_lt_one
   rw [σ.leftOfSide_not_crossMap, sideHeight_not] at e1
-  change σ.toTorus.cutMap (σ.toTorus.sideCollar (σ.seamSide j b) (τ, halfPoint 0 le_rfl)) =
+  change σ.toTorus.cutMap (σ.toTorus.sideCollar (σ.seamSide j b) (τ, halfSpacePoint 0 le_rfl)) =
     σ.toTorus.cutMap (σ.toTorus.sideCollar (σ.seamSide j !b)
-      (σ.crossMap j b τ, halfPoint 0 le_rfl))
+      (σ.crossMap j b τ, halfSpacePoint 0 le_rfl))
   rw [e0, e1]
   cases b <;> simp [sideHeight]
 
@@ -377,4 +364,4 @@ theorem exists_solMap_eq_of_splitRegion (S : ∀ t, σ.SideCap h SD hlin K t)
 
 end
 
-end GC.Seifert.RelativeNormalization.MixedStage
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization.MixedStage

@@ -16,7 +16,7 @@ open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 
 universe u
 
@@ -81,7 +81,7 @@ theorem TerminalLimitMetric.volume_compact_le_of_eventually_volume_le
   exact ((measure_mono (subset_univ K)).trans hmap.le).trans
     ((measure_mono (subset_univ _)).trans ht)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 
 end
 
@@ -90,7 +90,7 @@ open Set Filter Manifold MeasureTheory
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 
 universe u
 variable {P : OrientedThreeStage.{u}} {a s : ℝ} {G : P.IncomingSlab a s}
@@ -196,7 +196,7 @@ theorem TerminalLimitMetric.volume_ball_ge_of_eventually_volume_ball_ge
   filter_upwards [Ioo_mem_nhdsLT hr] with ρ hρ
   exact hsmall ρ hρ.1 hρ.2
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 
 end
 
@@ -205,7 +205,7 @@ open Set Filter
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 
 universe u
 
@@ -287,6 +287,6 @@ theorem normalized_inner_ball_volume_lower_bound_of_eventually_volume_ball_ge
   exact (L n).normalized_volume_ball_ge_of_eventually_volume_ball_ge
     (x n) y (hQ n) hr.le ha hra hcn hy (hn y hy)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 
 end

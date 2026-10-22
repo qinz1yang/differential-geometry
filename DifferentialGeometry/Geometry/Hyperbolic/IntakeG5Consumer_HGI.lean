@@ -1,12 +1,5 @@
 import DifferentialGeometry.Geometry.Hyperbolic.RigidityProofHGI
 
-/-!
-# Consumer of the G5 intake (S-HG-INTAKE, suffix `_HGI`)
-
-`mostow_prasad_HGI` (the proved twin of the skeleton `mostow_prasad`) gives, for two complete
-finite-volume hyperbolic three-manifolds with a homotopy equivalence, an isometric diffeomorphism.
--/
-
 set_option autoImplicit false
 
 open scoped Manifold ContDiff

@@ -10,7 +10,7 @@ open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -56,7 +56,7 @@ theorem exists_ricciBackground_pullback [I.Boundaryless] [CompactSpace A]
     (IsSolutionOn.pullback S B.equation Φ.symm) B.lt B.regular
   exact ⟨B', hB'⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 end
 

@@ -2,25 +2,6 @@ import DifferentialGeometry.Analysis.ODE.GeodesicLimits.UniformInverse
 import DifferentialGeometry.Analysis.ODE.GeodesicLimits.SprayConvergence
 import DifferentialGeometry.Analysis.ODE.GeodesicLimits.SprayEstimates
 
-/-!
-# Uniform short joining geodesics in a chart (LFR09, chart kernel)
-
-LFR09 (blueprint A:25443) in chart form, for Christoffel fields `Γ i → Γ∞` in `C¹` on the compact
-subsets of an open set `U` of a finite-dimensional space (for `C²` metrics `h_i → g` in `C²` this
-is the `C¹` convergence of `raisedKoszulOp (h_i ·) (fderiv h_i ·)`):
-
-* `exists_local_short_geodesics`: around every `x₀ ∈ U` there are `b, τ, L > 0` such that, for a
-  tail of `i`, any `x ∈ closedBall x₀ b` and `y` with `‖y - x‖ ≤ τ` are joined by a `Γ i`-geodesic
-  `γ : [0, 1] → U` with `‖γ'‖ ≤ L ‖y - x‖`.
-* `exists_short_geodesics_of_isCompact`: the same, uniformly for `x` in a compact `C ⊆ U`.
-
-Route (blueprint proof): CM4.b for the geodesic sprays at `(x₀, 0)`; orbits confined near their
-initial points on a common time `τ₀`; the spray estimates give `exp_x(0) = x` and
-`D_w exp_{x₀}(0) = τ₀ · I` for the limit; the uniform inverse radius
-(`exists_uniform_surjOn_of_mapCPConvergenceOn_one`) solves `exp_x^{i}(w) = y`; rescaling time by
-`τ₀` gives the geodesic on `[0, 1]`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -40,7 +21,6 @@ noncomputable local instance shortGeodBilinNormedGroup : NormedAddCommGroup (E �
 noncomputable local instance shortGeodBilinNormedSpace : NormedSpace ℝ (E →L[ℝ] E →L[ℝ] E) :=
   ContinuousLinearMap.toNormedSpace
 
-/-- **LFR09, local chart kernel.** -/
 theorem exists_local_short_geodesics {U : Set E} (hU : IsOpen U)
     {Γ : ℕ → E → E →L[ℝ] E →L[ℝ] E} {ΓInf : E → E →L[ℝ] E →L[ℝ] E}
     (hΓ : ∀ i, ContDiffOn ℝ 1 (Γ i) U) (hΓInf : ContDiffOn ℝ 1 ΓInf U)
@@ -56,7 +36,6 @@ theorem exists_local_short_geodesics {U : Set E} (hU : IsOpen U)
       (fun q => (q.2, -(ΓInf q.1 q.2 q.2))) (fun i => contDiffOn_spray (hΓ i))
       (contDiffOn_spray hΓInf) (fun C hC hCU => mapCPConvergenceOn_spray hU hΓ hΓInf hconv hC hCU)
       (z₀ := (x₀, 0)) ⟨hx₀, mem_univ _⟩
-  -- a compact ball in `U` and the radius of the initial box
   obtain ⟨ε₁, hε₁, hε₁U⟩ := Metric.isOpen_iff.mp hU x₀ hx₀
   set r₁ : ℝ := ε₁ / 2 with hr₁_def
   have hr₁ : 0 < r₁ := by positivity
@@ -71,14 +50,12 @@ theorem exists_local_short_geodesics {U : Set E} (hU : IsOpen U)
       (closedBall_subset_closedBall (min_le_left _ _))
   have hBT : B ×ˢ Icc (-T) T ⊆ closedBall (x₀, (0 : E)) (ρ₀ : ℝ) ×ˢ Icc (-T) T :=
     prod_mono hBρ₀ subset_rfl
-  -- confinement for a common short time
   set δ : ℝ := r₁ / 2 with hδ_def
   obtain ⟨τ₀, hτ₀, hτ₀T, hInfδ, hiδ⟩ := exists_time_dist_le_of_tendstoUniformlyOn hBc hT
     (hΦInf.continuousOn.mono hBT) (fun q hq => hΦInf.apply_initial q (hBρ₀ hq))
     ((tendstoUniformlyOn_of_cPConvergence (hconvΦ.mono_order (Nat.zero_le 1))).mono hBT)
     (δ := δ) (by positivity)
   set R' : ℝ := ρ + δ with hR'_def
-  -- bounds for the Christoffel fields on `closedBall x₀ r₁`
   have hK₁ : IsCompact (closedBall x₀ r₁) := isCompact_closedBall _ _
   obtain ⟨G₀, hG₀⟩ := hK₁.exists_bound_of_continuousOn (hΓInf.continuousOn.mono hK₁U)
   set G : ℝ := max G₀ 0 + 1 with hG_def
@@ -94,7 +71,6 @@ theorem exists_local_short_geodesics {U : Set E} (hU : IsOpen U)
       _ ≤ ‖ΓInf x‖ + ‖ΓInf x - Γ i x‖ := norm_sub_le _ _
       _ ≤ G₀ + 1 := add_le_add (hG₀ x hx) h1.le
       _ ≤ G := by linarith [le_max_left G₀ 0]
-  -- the spray estimates along confined orbits
   have hest : ∀ (Θ : E → E →L[ℝ] E →L[ℝ] E) (Ψ : (E × E) × ℝ → E × E),
       IsLocalFlow (fun _ (z : E × E) => (z.2, -(Θ z.1 z.2 z.2))) 0 (x₀, 0) ρ₀ (-T) T Ψ →
       (∀ q ∈ B, ∀ s ∈ Icc (-τ₀) τ₀, dist (Ψ (q, s)) q < δ) →
@@ -135,7 +111,6 @@ theorem exists_local_short_geodesics {U : Set E} (hU : IsOpen U)
     have hinit : Ψ (q, 0) = q := hΨ.apply_initial q hqb
     simp only [hinit] at h1 h2
     exact ⟨fun t ht => ⟨(hconf t ht).1, h1 t ht⟩, h2⟩
-  -- the exponential maps at time `τ₀`
   have hτ₀I : τ₀ ∈ Icc (-T) T := ⟨by linarith, hτ₀T⟩
   have hBmem : ∀ p ∈ B, (p, τ₀) ∈ closedBall (x₀, (0 : E)) (ρ₀ : ℝ) ×ˢ Icc (-T) T :=
     fun p hp => ⟨hBρ₀ hp, hτ₀I⟩
@@ -149,7 +124,6 @@ theorem exists_local_short_geodesics {U : Set E} (hU : IsOpen U)
       exact (hi _ (hBmem p hp)).differentiableAt one_ne_zero)
     (fun p hp => (hCInf _ (hBmem p hp)).differentiableAt one_ne_zero)
     (ContinuousLinearMap.fst ℝ E E)
-  -- derivative of the limit exponential map at zero velocity
   have hx₀B : ((x₀, (0 : E)) : E × E) ∈ B := ⟨mem_closedBall_self hρ.le, mem_closedBall_self hρ.le⟩
   have hGInf : ContDiffAt ℝ 1 (fun p : E × E => (ΦInf (p, τ₀)).1) (x₀, 0) :=
     hslice (hCInf _ (hBmem _ hx₀B))
@@ -193,7 +167,6 @@ theorem exists_local_short_geodesics {U : Set E} (hU : IsOpen U)
       exact (hslice (hi _ (hBmem p hp))).differentiableAt one_ne_zero)
     (fun p hp => (hslice (hCInf _ (hBmem p hp))).differentiableAt one_ne_zero)
     (hGInf.continuousAt_fderiv one_ne_zero) hρ A hA
-  -- final constants
   set b' : ℝ := min b ρ with hb'_def
   set c' : ℝ := min c (ρ / K) with hc'_def
   set L : ℝ := τ₀ * Real.exp (G * R' * τ₀) * K with hL_def
@@ -202,7 +175,6 @@ theorem exists_local_short_geodesics {U : Set E} (hU : IsOpen U)
   have hxb : x ∈ closedBall x₀ b := closedBall_subset_closedBall (min_le_left _ _) hx
   have hxρ : x ∈ closedBall x₀ ρ := closedBall_subset_closedBall (min_le_right _ _) hx
   have hiest := hest (Γ i) (Φ i) hΦi hiδ' hΓi
-  -- `exp_x^{i}(0) = x`
   have hx0B : ((x, (0 : E)) : E × E) ∈ B := ⟨hxρ, mem_closedBall_self hρ.le⟩
   have hGx : (Φ i ((x, 0), τ₀)).1 = x := by
     have h := (hiest _ hx0B).2
@@ -222,7 +194,6 @@ theorem exists_local_short_geodesics {U : Set E} (hU : IsOpen U)
   have hwB : ((x, w) : E × E) ∈ B := ⟨hxρ, by simpa using hwρ⟩
   have hwest := (hiest _ hwB).1
   have hqb : ((x, w) : E × E) ∈ closedBall (x₀, (0 : E)) (ρ₀ : ℝ) := hBρ₀ hwB
-  -- the rescaled geodesic
   refine ⟨fun t => (Φ i ((x, w), τ₀ * t)).1, fun t => τ₀ • (Φ i ((x, w), τ₀ * t)).2, ?_, ?_, ?_⟩
   · simp only [mul_zero]
     rw [hΦi.apply_initial _ hqb]
@@ -249,10 +220,6 @@ theorem exists_local_short_geodesics {U : Set E} (hU : IsOpen U)
       _ ≤ τ₀ * (K * ‖y - x‖ * Real.exp (G * R' * τ₀)) := by gcongr
       _ = L * ‖y - x‖ := by rw [hL_def]; ring
 
-/-- **LFR09, chart kernel, uniform over a compact set.** For Christoffel fields `Γ i → Γ∞` in `C¹` on
-the compact subsets of `U` and a compact `C ⊆ U` there are `τ, L > 0` such that, for a tail of `i`,
-any `x ∈ C` and `y` with `‖y - x‖ ≤ τ` are joined by a `Γ i`-geodesic `γ : [0, 1] → U` with
-`‖γ'‖ ≤ L ‖y - x‖` (so its length in any metric bounded on `U`-compacts is `O(‖y - x‖)`). -/
 theorem exists_short_geodesics_of_isCompact {U : Set E} (hU : IsOpen U)
     {Γ : ℕ → E → E →L[ℝ] E →L[ℝ] E} {ΓInf : E → E →L[ℝ] E →L[ℝ] E}
     (hΓ : ∀ i, ContDiffOn ℝ 1 (Γ i) U) (hΓInf : ContDiffOn ℝ 1 ΓInf U)

@@ -3,6 +3,7 @@ import DifferentialGeometry.Analysis.Sobolev.Embedding.CovariantDerivative.Order
 import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.Hilbert.Density
 import Mathlib.Analysis.Normed.Operator.Extend
 import Mathlib.Analysis.Normed.Module.Completion
+
 open DifferentialGeometry.Analysis.Sobolev
     DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev
     DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev.SmoothCcTensorHs

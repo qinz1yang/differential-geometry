@@ -1,24 +1,6 @@
 import DifferentialGeometry.Geometry.Geodesic.Convergence.FiniteBundleReadings
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.VerticalSegment
 
-/-!
-# LFR18, kernel and uniqueness: all-direction convergence and the vertical direction
-
-Blueprint LFR18 (master207A:26261–26309), statements frozen by lane F8-NEW2 (sheet-F8-NEW2.md §3).
-
-* `eventually_inverse_minimizing_directions_mem_nhds_finite` (**B1**, LFR18-K): for LFR14-shaped data
-  (LC50′'s hypotheses), a compact `C`, an endpoint map `e` continuous on `C` and an open set `O` of
-  `TN` containing every limit minimizing direction from `x ∈ C` to `e x`, eventually EVERY inverse
-  lift `d(j i)⁻¹ w` of EVERY source minimizing direction from `j i x` to `j i (e x)` lies in `O`,
-  uniformly over `x ∈ C`. By contradiction with the compact-endpoint LC50′.
-* `eq_of_expMap_smul_eq_on_Icc`: two vectors at `x` whose radial geodesics agree on `[0, δ]` agree
-  (uniform chart expansion of the flow, CM3).
-* `eq_of_mem_finiteMinimizingDirectionsTo_vertical_shift` (**B2**, LFR18-U): in a metric product
-  `ℓ²(ℝ × W)` the minimizing unit direction from `x` to its vertical shift by `ℓ > 0` is unique: both
-  radial geodesics are segments (`dist_expMap_smul_eq_of_endpoint`), hence vertical
-  (`eq_vertical_of_isometry_segment`), hence equal on `[0, ℓ]`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -41,8 +23,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : ℕ → Type*} [∀ i, MetricSpace (M i)] [∀ i, ChartedSpace H (M i)]
   [∀ i, IsManifold I ∞ (M i)]
 
-/-- **Radial geodesics determine their initial vector.** If `exp_x(s u) = exp_x(s u')` for all
-`s ∈ [0, δ]`, `δ > 0`, then `u = u'`. -/
 theorem eq_of_expMap_smul_eq_on_Icc {r : ℕ∞} (hr : 1 ≤ r)
     (G : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : N → Type _))
     {x : N} {u u' : TangentSpace I x} {δ : ℝ} (hδ : 0 < δ)
@@ -93,7 +73,6 @@ section Shift
 
 variable {W : Type*} [MetricSpace W]
 
-/-- The vertical shift `x ↦ Φ⁻¹((Φ x).1 + ℓ, (Φ x).2)` moves every point by `|ℓ|`. -/
 theorem dist_vertical_shift (Φ : N ≃ᵢ WithLp 2 (ℝ × W)) (ℓ : ℝ) (x : N) :
     dist x (Φ.symm (WithLp.toLp 2 ((Φ x).fst + ℓ, (Φ x).snd))) = |ℓ| := by
   have hΦx : Φ x = WithLp.toLp 2 ((Φ x).fst, (Φ x).snd) := rfl
@@ -103,7 +82,6 @@ theorem dist_vertical_shift (Φ : N ≃ᵢ WithLp 2 (ℝ × W)) (ℓ : ℝ) (x :
   simp only [ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, add_zero, sq_abs]
   exact Real.sqrt_sq_eq_abs ℓ
 
-/-- The vertical shift is an isometry of `N`. -/
 theorem isometry_vertical_shift (Φ : N ≃ᵢ WithLp 2 (ℝ × W)) (ℓ : ℝ) :
     Isometry (fun x : N => Φ.symm (WithLp.toLp 2 ((Φ x).fst + ℓ, (Φ x).snd))) := by
   refine Isometry.of_dist_eq fun x y => ?_
@@ -119,11 +97,6 @@ section Kernel
 variable [ProperSpace N] [RiemannianBundle (fun x : N => TangentSpace I x)]
   [IsRiemannianManifold I N]
 
-/-- **B1 (LFR18-K): all-direction convergence to the limit direction set.** For LFR14-shaped data
-(LC50′'s hypotheses), a compact `C`, an endpoint map `e` continuous on `C` and an open `O ⊆ TN`
-containing every limit minimizing direction from `x ∈ C` to `e x`: eventually, for every `x ∈ C`
-and EVERY minimizing `g i`-direction `w` from `j i x` to `j i (e x)`, the inverse lift
-`⟨x, d(j i)⁻¹ w⟩` lies in `O`. -/
 theorem eventually_inverse_minimizing_directions_mem_nhds_finite [∀ i, CompleteSpace (M i)]
     {r : ℕ∞} (hr : 1 ≤ r)
     (G : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : N → Type _))
@@ -179,9 +152,6 @@ section Vertical
 
 variable [RiemannianBundle (fun x : N => TangentSpace I x)] [IsRiemannianManifold I N]
 
-/-- **Minimizing directions to a vertical shift are vertical.** In a metric product
-`Φ : N ≃ᵢ ℓ²(ℝ × W)`, a minimizing unit direction `v` from `x` to `x⁺ = Φ⁻¹((Φ x).1 + ℓ, (Φ x).2)`
-has the vertical line as radial geodesic: `exp_x(s v) = Φ⁻¹((Φ x).1 + s, (Φ x).2)` on `[0, ℓ]`. -/
 theorem expMap_smul_eq_vertical_of_mem [CompleteSpace N] {r : ℕ∞} (hr : 1 ≤ r)
     (G : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : N → Type _))
     (hGnorm : ∀ (x : N) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (G.inner x w w)))
@@ -218,9 +188,6 @@ theorem expMap_smul_eq_vertical_of_mem [CompleteSpace N] {r : ℕ∞} (hr : 1 �
   rw [← h]
   exact (Φ.symm_apply_apply _).symm
 
-/-- **B2 (LFR18-U): uniqueness of the vertical direction in a metric product.** In
-`Φ : N ≃ᵢ ℓ²(ℝ × W)`, the minimizing unit direction from `x` to its vertical shift by `ℓ > 0` is
-unique. -/
 theorem eq_of_mem_finiteMinimizingDirectionsTo_vertical_shift [CompleteSpace N] {r : ℕ∞}
     (hr : 1 ≤ r)
     (G : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : N → Type _))

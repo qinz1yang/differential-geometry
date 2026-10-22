@@ -3,20 +3,20 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.S
 
 open private
   ambientCoordinate
-  DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.SmoothImmersion.ambientCoordinate
+  DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.ambientCoordinate
   ambientSobolev
-  DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.SmoothImmersion.ambientSobolev
+  DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.ambientSobolev
   tensorHsCongrL_ccTensorToHs
-  DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.SmoothImmersion.tensorHsCongrL_ccTensorToHs from
+  DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.tensorHsCongrL_ccTensorToHs from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.InitialState
 
 open private
   fixedAmbientSobolev
-  DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.SmoothImmersion.fixedAmbientSobolev
+  DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.fixedAmbientSobolev
   continuous_fixedAmbientSobolev
-  DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.SmoothImmersion.continuous_fixedAmbientSobolev
+  DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.continuous_fixedAmbientSobolev
   fixedAmbientSobolev_pullbackMetric_eq
-  DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.SmoothImmersion.fixedAmbientSobolev_pullbackMetric_eq from
+  DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.fixedAmbientSobolev_pullbackMetric_eq from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.ReferenceSolutions
 
 section
@@ -25,7 +25,7 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff _root_.Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.SmoothImmersion
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
 
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Spectral
@@ -134,7 +134,7 @@ private theorem exists_continuousOn_fixedAmbientSobolev_curve_with_initial
       rfl
   rw [hs, fixedAmbientSobolev_pullbackMetric_eq]
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.SmoothImmersion
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
 
 end
 end

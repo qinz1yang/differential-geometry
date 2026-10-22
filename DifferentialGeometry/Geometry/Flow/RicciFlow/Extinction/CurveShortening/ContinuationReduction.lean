@@ -7,7 +7,7 @@ open Bundle Manifold Set Filter
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -84,4 +84,4 @@ theorem exists_solutionOn_Icc_of_finrank_eq_one
     (staticCurve_smoothOn c₀.map c₀.smooth (Icc a d))
     (staticCurve_immersedOn c₀.map (Icc a d) c₀.immersed) ht).symm
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening

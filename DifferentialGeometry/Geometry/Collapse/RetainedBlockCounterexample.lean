@@ -2,12 +2,6 @@ import Mathlib.Analysis.Normed.Group.Basic
 import Mathlib.Data.Finset.Card
 import Mathlib.Tactic
 
-/-!
-Two distinct points have positive scale-relative error bounds and a single comparable positive
-marker, yet their perturbed retained blocks coincide. This only refutes an inference from the
-listed abstract data; it does not assert failure of the actual geometric adjustments.
--/
-
 set_option autoImplicit false
 
 namespace DifferentialGeometry.Geometry.Collapse

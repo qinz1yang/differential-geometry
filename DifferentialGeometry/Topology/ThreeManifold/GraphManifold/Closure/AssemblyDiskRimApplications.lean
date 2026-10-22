@@ -1,27 +1,15 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyDiskRim
 import DifferentialGeometry.Topology.Manifold.Orientation
 
-/-!
-# Chapter-14 assembly, D2S1 input (b2): consumers
-
-* `exists_diskIsotopy_refl_rel_rim_of_fix_rim`: (b2) followed by SM-D
-  (`exists_diskIsotopy_rel_boundary`). A disk diffeomorphism fixing the rim pointwise is joined to
-  the identity by a jointly smooth isotopy (with jointly smooth inverses) through diffeomorphisms
-  fixing the rim pointwise. The two isotopies are combined pointwise,
-  `L t = K t ∘ (K 1)⁻¹ ∘ J t`, so no concatenation in time is needed.
-* The verbatim frozen statement (b2) of `build-logs/scratch/ASM-D2S1/D2S1Inputs.lean`, with the
-  orientation `o` and the redundant hypothesis `hμ`, as an `example`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 local instance diskChartsRimApp_D2S1RIM : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
@@ -29,9 +17,6 @@ local instance diskChartsRimApp_D2S1RIM : ChartedSpace (EuclideanHalfSpace 2) (C
 local instance diskSmoothRimApp_D2S1RIM : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellIsManifold 1
 
-/-- A disk diffeomorphism fixing the rim pointwise is smoothly isotopic to the identity rel the rim:
-a jointly smooth isotopy `L` with jointly smooth inverses, `L 0 = μ`, `L 1 = id`, and every `L t`
-fixing the rim pointwise. Consumer of (b2) together with SM-D. -/
 theorem exists_diskIsotopy_refl_rel_rim_of_fix_rim
     (μ : ClosedCell 2 ≃ₘ⟮𝓡∂ 2, 𝓡∂ 2⟯ ClosedCell 2) (hrim : ∀ x ∈ diskRim, μ x = x) :
     ∃ L : ℝ → (ClosedCell 2 ≃ₘ⟮𝓡∂ 2, 𝓡∂ 2⟯ ClosedCell 2),
@@ -64,17 +49,4 @@ theorem exists_diskIsotopy_refl_rel_rim_of_fix_rim
     change K t ((K 1).symm (J t x)) = x
     rw [hJfix t x (hSN' hx), hK1s x hx, hfix t x hx]
 
-/-- The frozen statement (b2) verbatim (`build-logs/scratch/ASM-D2S1/D2S1Inputs.lean`), with the
-orientation `o` and the redundant hypothesis `hμ`, which the proof discards. -/
-example (o : ManifoldOrientation (𝓡∂ 2) (ClosedCell 2) 2)
-    (μ : ClosedCell 2 ≃ₘ⟮𝓡∂ 2, 𝓡∂ 2⟯ ClosedCell 2) (hμ : μ.preservesOrientation o o)
-    (hrim : ∀ x ∈ diskRim, μ x = x) :
-    ∃ K : ℝ → (ClosedCell 2 ≃ₘ⟮𝓡∂ 2, 𝓡∂ 2⟯ ClosedCell 2),
-      ContMDiff ((𝓡∂ 2).prod 𝓘(ℝ, ℝ)) (𝓡∂ 2) ∞ (fun x : ClosedCell 2 × ℝ => K x.2 x.1) ∧
-      ContMDiff ((𝓡∂ 2).prod 𝓘(ℝ, ℝ)) (𝓡∂ 2) ∞ (fun x : ClosedCell 2 × ℝ => (K x.2).symm x.1) ∧
-      (∀ t, ∀ x ∈ diskRim, K t x = x) ∧
-      ∃ ε : ℝ, 0 < ε ∧ (∀ t x, t < ε → K t x = μ x) ∧
-        ∃ N : Set (ClosedCell 2), IsOpen N ∧ diskRim ⊆ N ∧ ∀ t, ∀ x ∈ N, 1 - ε < t → K t x = x :=
-  (fun _ => exists_diskIsotopy_to_identity_near_rim_of_fix_rim μ hrim) hμ
-
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

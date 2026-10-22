@@ -8,7 +8,6 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Morse
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-
 theorem parameterDifferential_eq_of_eventuallyEq {n : ℕ} {φ ψ : Fin n → E → ℝ}
     {x : E} (h : ∀ i, φ i =ᶠ[𝓝 x] ψ i) :
     parameterDifferential (I := 𝓘(ℝ, E)) φ x = parameterDifferential (I := 𝓘(ℝ, E)) ψ x := by
@@ -20,7 +19,6 @@ theorem parameterDifferential_eq_of_eventuallyEq {n : ℕ} {φ ψ : Fin n → E 
 variable [FiniteDimensional ℝ E]
   {H M : Type*} [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace H M]
   {I : ModelWithCorners ℝ E H} [IsManifold I ∞ M]
-
 
 theorem exists_open_ae_nondegenerate_finitePerturbation {n : ℕ} {f : M → ℝ}
     {φ : Fin n → M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
@@ -81,7 +79,6 @@ theorem exists_open_ae_nondegenerate_finitePerturbation {n : ℕ} {f : M → ℝ
     (DifferentialGeometry.Manifold.isInteriorPoint_of_mem_interiorChart_source I ∞ (by simp) hyc)
   exact (bijective_hessian_partialDiffeomorph_chart_iff hfp c d hyc hyd hcrit).mpr hess
 
-
 theorem ae_nondegenerate_finitePerturbation_on_isCompact {n : ℕ} {f : M → ℝ}
     {φ : Fin n → M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     (hφ : ∀ i, ContMDiff I 𝓘(ℝ, ℝ) ∞ (φ i)) {K : Set M}
@@ -100,7 +97,6 @@ theorem ae_nondegenerate_finitePerturbation_on_isCompact {n : ℕ} {f : M → �
   obtain ⟨i,hi,hxi⟩ := mem_iUnion₂.mp (hs hx)
   exact hp ⟨i,hi⟩ x hxi hreg hcrit
 
-
 theorem exists_relative_nondegenerate_manifold_finitePerturbation [T2Space M]
     {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {K U : Set M}
     (hK : IsCompact K) (hU : IsOpen U) (hKU : K ⊆ U) (hKI : ∀ x ∈ K, I.IsInteriorPoint x) :
@@ -116,7 +112,6 @@ theorem exists_relative_nondegenerate_manifold_finitePerturbation [T2Space M]
   filter_upwards [ae_nondegenerate_finitePerturbation_on_isCompact hf (fun i => (hφ i).1) hK hKI]
     with p hp x hx hc
   exact hp x hx (surjective_parameterDifferential (hspan x hx)) hc
-
 
 theorem exists_arbitrarily_small_relative_nondegenerate_manifold_finitePerturbation [T2Space M]
     {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {K U : Set M}

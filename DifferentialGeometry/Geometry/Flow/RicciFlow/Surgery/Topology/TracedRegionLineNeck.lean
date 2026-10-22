@@ -14,11 +14,11 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.Geometry.Riemannian
-open Perelman.CanonicalNeighborhood (ancientTimeInterval)
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness SpatialNeck)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood (ancientTimeInterval)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness SpatialNeck)
 
 namespace ObservedHistory
 
@@ -204,6 +204,6 @@ theorem exists_eventually_spatialNeck_of_isTracedRegion_of_separating_set :
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end

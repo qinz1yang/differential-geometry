@@ -1,27 +1,15 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleLevelValues
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainEDerivative
 
-/-!
-# G17 circle level (b): the derivative clause `‖Dg_j − Dη_j‖ ≤ H ρ_j⁻¹ |u|` on the plateau
-(S-BAUG-D2)
-
-Closed twin `Gaf02Chain.gaf07_circle_derivative_GAFC`. On the circle chart `j`'s original
-threshold-`6` plateau, with `g_j = κ_j ∘ f₀ ∘ val` (`f₀ = π₀ ∘ E = E`): for every tangent vector
-`u` of `W°`, `‖Dg_j(u) − Dη_j(u)‖ ≤ H ρ_j⁻¹ |u|_ĝ` with ONE `H < c₂` (A3c
-`stage_derivative_lt_BAUGD 2`): `Dη_j(u) = κ_j(DF_∂ (dι u))`
-(`circleKappa_mvfderiv_eq_BBP`), `Dg_j(u) = κ_j(DE (dι u))`, `‖κ_j‖ ≤ ρ_j⁻¹`, and `g = ĝ` along
-`dι` on `{D ≥ 4}` (`inner_mfderiv_val_BCG7`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open scoped ENNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -52,9 +40,6 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
   (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
 include C in
-/-- **GAF07's derivative clause on the boundary chain** (closed `gaf07_circle_derivative_GAFC`):
-with `c₂ < 1/1000`, ONE `0 ≤ H < 1/1000` (`H = max Hd 0`, `Hd < c₂` from A3c) with
-`‖Dg_j(u) − Dη_j(u)‖ ≤ H ρ_j⁻¹ |u|_ĝ` on every circle plateau. -/
 theorem circle_final_deriv_close_BAUGD (hc : c 2 < 1 / 1000) :
     ∃ H : ℝ, 0 ≤ H ∧ H < 1 / 1000 ∧ ∀ (j : S.CircleIdx_BAUGD) {q : W.pieceInterior ⊤},
       (letI := inducedMetricSpace S.completion.metric; dist q j.1 < 200 * S.rho j.1) →

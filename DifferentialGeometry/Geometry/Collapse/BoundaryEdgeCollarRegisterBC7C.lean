@@ -1,28 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterV4
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeCollarExitsBC7C
 
-/-!
-# BCG07's edge-collar exits at every boundary register V4 (lane BCG7-COLLAR, consumer)
-
-Disposition D61-10: EDP06's request `3βc ≤ β₂` comes from register V4 (`βc` chosen right after
-`β₂`, `ClosedLaterV4.three_mul_βc_le_β₂_VAL6`), never as a late hypothesis. Every boundary
-register V4 carries the closed later choice `R.later`, hence all of EDP06's numerical side
-conditions. This file discharges them for the edge-collar exits on the complete final boundary
-family taken AT THE REGISTER'S VALUES (`βc = R.later.circle.βc`, `γ = R.later.circle.γ`,
-`Δ = R.later.excl.Δ`, `β 2 = R.later.excl.β₂`):
-
-* `BoundaryRegisterV4.edp06_side_BC7C`: `3βc ≤ β₂`, `β₂ < 1`, `0 ≤ γ`, `1 ≤ Δ` at every boundary
-  register V4;
-* `LocalPacketsOnBFRZ.edgeB_collar_twoStratum_V4_BC7C`,
-  `LocalPacketsOnBFRZ.edgeB_collar_coveredByCircle_V4_BC7C`: exits 2 and 3 (LFR38 band) with no
-  numerical hypothesis;
-* `LocalPacketsOnBFRZ.edgeB_edp06Band_coveredByCircle_V4_BC7C`: exit 3 at EDP06's band
-  (`h ≤ 1/1000`) with no other numerical hypothesis;
-* consumer `exists_boundaryRegisterV4_edgeB_collar_BC7C`: for every boundary early data and
-  threshold record there is a boundary register V4 at whose values every complete final boundary
-  family has exits 1–3 on every revised edge collar.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -30,7 +8,7 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology NNReal
 open DifferentialGeometry.Geometry.Riemannian
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -39,9 +17,6 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-/-- **EDP06's numerical side conditions at every boundary register V4**: the collar request
-`3βc ≤ β₂` (register V4), `β₂ < 1`, `0 ≤ γ` and `1 ≤ Δ`, read off the register's closed later
-choice. -/
 theorem BoundaryRegisterV4.edp06_side_BC7C {D : BoundaryEarlyData} {T : BoundaryThresholdsV4 D}
     (R : BoundaryRegisterV4 D T) :
     3 * R.later.circle.βc ≤ R.later.excl.β₂ ∧ R.later.excl.β₂ < 1 ∧ 0 ≤ R.later.circle.γ ∧
@@ -60,8 +35,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3}
   {D : BoundaryEarlyData} {Tb : BoundaryThresholdsV4 D}
 
-/-- **Exit 2 at a boundary register V4**: on the complete final boundary family at the register's
-values, every point of the LFR38 collar band of a revised edge chart is two-stratum. -/
 theorem LocalPacketsOnBFRZ.edgeB_collar_twoStratum_V4_BC7C (R : BoundaryRegisterV4 D Tb)
     (F : LocalPacketsOnBFRZ X g hmetric ρ hρ Λ β R.later.excl.Δ σs K σc μ b s b' s' ε γc
       R.later.circle.βc Lmax τ R.later.circle.γ δ εr e T V vs ζ Λz U₁ U₂ Ue₁ Ue₂ oM)
@@ -85,9 +58,6 @@ theorem LocalPacketsOnBFRZ.edgeB_collar_twoStratum_V4_BC7C (R : BoundaryRegister
   rw [← hβ] at h3 hβ2
   exact F.edgeB_collar_twoStratum_BC7C h3 hβ2 hj hx hη hF1 hF2
 
-/-- **Exit 3 at a boundary register V4**: on the complete final boundary family at the register's
-values, every point of the LFR38 collar band of a revised edge chart lies in `U₁` and in the plateau
-of a selected circle centre of the same family, with no numerical hypothesis. -/
 theorem LocalPacketsOnBFRZ.edgeB_collar_coveredByCircle_V4_BC7C (R : BoundaryRegisterV4 D Tb)
     (F : LocalPacketsOnBFRZ X g hmetric ρ hρ Λ β R.later.excl.Δ σs K σc μ b s b' s' ε γc
       R.later.circle.βc Lmax τ R.later.circle.γ δ εr e T V vs ζ Λz U₁ U₂ Ue₁ Ue₂ oM)
@@ -115,10 +85,6 @@ theorem LocalPacketsOnBFRZ.edgeB_collar_coveredByCircle_V4_BC7C (R : BoundaryReg
   rw [← hβ] at h3 hβ2
   exact F.edgeB_collar_coveredByCircle_BC7C h3 hβ2 hγ hj hx hη hF1 hF2
 
-/-- **Exit 3 at EDP06's band at a boundary register V4**: on the complete final boundary family at
-the register's values, every point of EDP06's band at a revised edge centre
-(`|η_j(x)| < 4.01Δ`, `|F_s(x)/ρ(x) − 4Δ| < h ≤ 1/1000`) is two-stratum, lies in `U₁` and in the
-plateau of a selected circle centre of the same family. -/
 theorem LocalPacketsOnBFRZ.edgeB_edp06Band_coveredByCircle_V4_BC7C (R : BoundaryRegisterV4 D Tb)
     (F : LocalPacketsOnBFRZ X g hmetric ρ hρ Λ β R.later.excl.Δ σs K σc μ b s b' s' ε γc
       R.later.circle.βc Lmax τ R.later.circle.γ δ εr e T V vs ζ Λz U₁ U₂ Ue₁ Ue₂ oM)
@@ -147,11 +113,6 @@ theorem LocalPacketsOnBFRZ.edgeB_edp06Band_coveredByCircle_V4_BC7C (R : Boundary
   exact ⟨F.edgeB_edp06Band_twoStratum_BC7C h3 hβ2 hΔ hh hj hx hη ht,
     F.edgeB_edp06Band_coveredByCircle_BC7C h3 hβ2 hγ hΔ hh hj hx hη ht⟩
 
-/-- **Consumer: exits 1–3 at an actual boundary register V4.** For every boundary early data and
-threshold record there is a boundary register V4 such that every complete final boundary family at
-its values has, at every revised edge centre `j`: `j ∈ Ue₁`; every collar point `d(x, j) < 100Δρ_j`
-lies in `U₁`; every point of the LFR38 collar band lies in the two-stratum and in a circle chart of
-the same family with `cutoff_a(x) = 1`. -/
 theorem exists_boundaryRegisterV4_edgeB_collar_BC7C (D : BoundaryEarlyData)
     (Tb : BoundaryThresholdsV4 D) :
     ∃ R : BoundaryRegisterV4 D Tb,

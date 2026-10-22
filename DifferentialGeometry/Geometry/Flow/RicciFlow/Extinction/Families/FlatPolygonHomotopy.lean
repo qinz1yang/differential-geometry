@@ -5,7 +5,7 @@ noncomputable section
 open Bundle Manifold Set MeasureTheory
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+namespace DifferentialGeometry.RicciFlow.Extinction.Families
 
 open Surgery.Topology Width
 
@@ -66,7 +66,6 @@ theorem exists_uniform_flatPolygon_family_homotopy {K : Type*} [TopologicalSpace
     exact hclose n hn k z)
   exact (show ContinuousMap.Homotopic Γ prepared from ⟨H⟩).symm
 
-
 theorem exists_uniform_flatPolygon_loop_homotopy {K : Type*} [TopologicalSpace K]
     [CompactSpace K] (g : SmoothRiemannianMetric I Q) (P : FlatteningProfile)
     {d : ℕ} (e : SmoothLoopEmbedding (I := I) (Q := Q) d)
@@ -89,4 +88,4 @@ theorem exists_uniform_flatPolygon_loop_homotopy {K : Type*} [TopologicalSpace K
     · exact congrArg RegularLoop.toContinuousLoop (ho ())
   exact ((DifferentialGeometry.Topology.homotopic_iff_joined _ _).mpr hp).symm
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+end DifferentialGeometry.RicciFlow.Extinction.Families

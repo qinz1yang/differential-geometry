@@ -1,22 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapWindowLocalInverse
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapSeamScalarGlue
-
-/-!
-# S-CH11-FIX5 port of astra `CapPhysicalScalarGlue`（`PortC11P`）
-
-来源：donor `CapPhysicalScalarGlue.lean`（Jui-Hui `chapter11-astra` @ `a73e4bdbfd`）。
-donor 文本在本树有 6 个 error（`CapSeamScalarGlue` 落地后暴露），均为 Mathlib 引理名 / 隐式参数
-约定的差异；本 port 只做 elaboration 层面修补（no statement / definition / proof idea altered），
-全部在 `exists_uniform_actual_local_physical_scalar_glue_on_closed_core` 的证明内：
-* 第一个目标 `1 ≤ capPhysicalScalarConstant Λ`：`exact le_max_left _ _` 前先 `change (1 : ℝ) ≤ max 1 …`
-  （`ℝ≥0` 的 `LinearOrder` 实例在 `le_max_left _ _` 的 metavariable 上卡住）。
-* `hK`：`le_add_of_nonneg_right (zero_le _)` → `le_add_of_nonneg_right zero_le`（`zero_le` 现在的参数
-  是隐式）。
-* 三处 `mul_le_mul_left'` / `mul_le_mul_right'`（本树里已不存在这两个名字）→ 对应的
-  `mul_le_mul' le_rfl h` / `mul_le_mul' h le_rfl`（`hφ` 一步与 `calc` 的两步）。
-* `hfactor`：`ENNReal.ofReal_coe_nnreal K` → `ENNReal.ofReal_coe_nnreal (p := K)`（`p` 现在是隐式参数）。
-原路径 `CapPhysicalScalarGlue` 是只 import 本文件的 re-export shim。
--/
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapWindowLocalInversePortC11P
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapSeamScalarGluePortC11P
 
 set_option autoImplicit false
 noncomputable section
@@ -25,12 +8,10 @@ open Set Bundle Manifold Function
 open DifferentialGeometry DifferentialGeometry.Geometry
 open scoped Manifold ContDiff NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- This bound contains fixed-model data only. Its argument is the uniform
-ellipticity constant chosen before the event, neck scale and fine accuracy. -/
 def capPhysicalScalarConstant (Λ : ℝ) : ℝ≥0 :=
   ⟨max 1 (Λ * (Real.pi / standardCapL +
     Real.sqrt 2 * capRadialDerivativeConstant)),
@@ -54,10 +35,6 @@ private theorem scalar_inverse_constant_cancel
         Real.sqrt S.neck.scale) * Real.sqrt S.neck.scale) := mul_left_comm _ _ _
     _ = _ := by rw [div_mul_cancel₀ _ (Real.sqrt_pos.mpr S.neck.scale_pos).ne']
 
-/-- The SAME coordinate extension, selected before every closed-cap point, admits local
-realizations on the actual postmetric with one fixed Lipschitz bound. The radial
-companion is supplied alongside this same cap by the concrete finite constructor.
-This is local: no global output scalar or whole-event distance inequality is asserted. -/
 theorem exists_uniform_actual_local_physical_scalar_glue_on_closed_core :
     ∃ C : ℝ≥0, 1 ≤ C ∧
       ∀ {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : MetricCutCapEvent P Q a s}
@@ -151,8 +128,6 @@ theorem exists_uniform_actual_local_physical_scalar_glue_on_closed_core :
     obtain ⟨x, _, hxy, hball⟩ := hrepr y hy
     exact ⟨x, Metric.mem_ball.mpr ((Metric.mem_ball.mp hball).trans_le hrwidth), hxy⟩
 
-/-- The original seam-centered conclusion uses the same selected scalar pair
-from the closed-core producer; no second extension is chosen. -/
 theorem exists_uniform_actual_local_physical_scalar_glue :
     ∃ C : ℝ≥0, 1 ≤ C ∧
       ∀ {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : MetricCutCapEvent P Q a s}
@@ -190,4 +165,4 @@ theorem exists_uniform_actual_local_physical_scalar_glue :
     hmake S hOld hcoord hcanonical hη hD p R
   exact ⟨f, φ, hf, hinside, hretained, fun x₀ hx₀ => hlocal x₀ hx₀.le⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

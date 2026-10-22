@@ -9,7 +9,6 @@ open DifferentialGeometry.Topology.Morse
 namespace DifferentialGeometry.Morse
 variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-
 private theorem fderiv_fderiv_const_sub (f : E → ℝ) (b : ℝ) (x : E) :
     fderiv ℝ (fderiv ℝ (fun y => b - f y)) x = -fderiv ℝ (fderiv ℝ f) x := by
   have heq : fderiv ℝ (fun y => b - f y) = -fderiv ℝ f := funext fun y => fderiv_const_sub b
@@ -30,7 +29,6 @@ theorem chartHessianAt_neg (f : E → ℝ) (x : E) :
 variable {H M : Type} [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace H M]
   {I : ModelWithCorners ℝ E H}
 
-
 theorem isCriticalPointAt_const_sub_iff {f : M → ℝ} {x : M}
     (hf : MDifferentiableAt I 𝓘(ℝ, ℝ) f x) (b : ℝ) :
     IsCriticalPointAt I (fun y => b - f y) x ↔ IsCriticalPointAt I f x := by
@@ -39,7 +37,6 @@ theorem isCriticalPointAt_const_sub_iff {f : M → ℝ} {x : M}
   rw [DifferentialGeometry.Manifold.mfderiv_const_sub_real hf b,neg_eq_zero]
 
 variable [IsManifold I ∞ M]
-
 
 theorem isNondegenerateCriticalPointAt_const_sub_iff {f : M → ℝ} {x : M}
     (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (hx : I.IsInteriorPoint x) (b : ℝ) :

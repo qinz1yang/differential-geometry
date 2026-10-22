@@ -6,7 +6,7 @@ open Set Function TopologicalSpace Manifold DifferentialGeometry
 open DifferentialGeometry.Topology DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Topology.Manifold.Attachment DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Metric
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.StandardCap
 private abbrev OpenE3 := EuclideanSpace ℝ (Fin 3)
 private abbrev OpenS2 := Metric.sphere (0 : OpenE3) 1
 private abbrev OpenIC := (𝓡 2).prod 𝓘(ℝ)
@@ -127,4 +127,4 @@ theorem staticWitness_openRetained (d : normalizedDatum g x₀ δ k)
           (mfderiv OpenIC I d.oriented.controlledMap (Opens.inclusion (insertionCylinder_subset_original s.properties.cut_fit) q) w) := by
   rw [s.properties.outMetric_eq]
   exact physicalInsertionMetric_openRetained d.oriented hA s.properties.cut_fit q hq v w
-end DifferentialGeometry.PDE.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.StandardCap

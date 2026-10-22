@@ -1,39 +1,24 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyL1ModelZone
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyL1StandardFacts
 
-/-!
-# Chapter-14 assembly, item L1, group G3a: the balls of the model cycle
-
-A point `x` of `ℝ³` has ball coordinates `ballCoord x = (J (π x), ⟪N, x⟫)` (`π` the orthogonal
-projection onto the plane orthogonal to the north pole `N`, `J` the isometry of that plane with
-`ℝ²` used by the stereographic charts). The model ball centred at height `c` is the fibrewise
-radial map `ballMap ε c x = (ballRatioSq ε ‖ξ‖² h • ξ, c - h)` (`(ξ, h) = ballCoord x`): it is smooth,
-injective and has injective differential on all of `ℝ³` (`ballMap_injective`,
-`injective_fderiv_ballMap`), and on the cap regions it is the zone map read in the cap charts
-(`ballMap_eq_zoneChartMap_south`, `ballMap_eq_zoneChartMap_north`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold Manifold
 open scoped ContDiff Topology Manifold InnerProductSpace
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 local instance fact_finrank_three_ASML1d :
     Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 
-/-- The north pole as a vector. -/
 abbrev northVec : EuclideanSpace ℝ (Fin 3) := (northPole : EuclideanSpace ℝ (Fin 3))
 
-/-- The isometry of the plane orthogonal to the north pole with `ℝ²` (stereographic charts). -/
 def ballPlaneIso : (ℝ ∙ northVec)ᗮ ≃ₗᵢ[ℝ] ModelPlane :=
   (OrthonormalBasis.fromOrthogonalSpanSingleton 2 (ne_zero_of_mem_unit_sphere northPole)).repr
 
-/-- The ball coordinates of a point of `ℝ³`. -/
 def ballCoord : EuclideanSpace ℝ (Fin 3) →L[ℝ] ModelSpace :=
   ((ballPlaneIso.toContinuousLinearEquiv : (ℝ ∙ northVec)ᗮ →L[ℝ] ModelPlane).comp
     (ℝ ∙ northVec)ᗮ.orthogonalProjectionOnto).prod (innerSL ℝ northVec)
@@ -45,7 +30,6 @@ theorem ballCoord_snd (x : EuclideanSpace ℝ (Fin 3)) : (ballCoord x).2 = ⟪no
 
 theorem norm_northVec : ‖northVec‖ = 1 := norm_eq_of_mem_sphere northPole
 
-/-- The decomposition of a point along the north pole. -/
 theorem coe_orthogonalProjectionOnto_north (x : EuclideanSpace ℝ (Fin 3)) :
     (((ℝ ∙ northVec)ᗮ.orthogonalProjectionOnto x : (ℝ ∙ northVec)ᗮ) :
       EuclideanSpace ℝ (Fin 3)) = x - ⟪northVec, x⟫_ℝ • northVec := by
@@ -77,7 +61,6 @@ theorem ballCoord_injective : Injective ballCoord := by
   rw [coe_orthogonalProjectionOnto_north, coe_orthogonalProjectionOnto_north, h2] at h3
   exact sub_left_injective h3
 
-/-- The reflection through the equatorial plane fixes the projection and negates the height. -/
 theorem ballCoord_reflectThree (x : EuclideanSpace ℝ (Fin 3)) :
     ballCoord (reflectThree x) = ((ballCoord x).1, -(ballCoord x).2) := by
   have hN : reflectThree northVec = -northVec := by
@@ -89,7 +72,6 @@ theorem ballCoord_reflectThree (x : EuclideanSpace ℝ (Fin 3)) :
     congr 1
     apply Subtype.ext
     rw [coe_orthogonalProjectionOnto_north, coe_orthogonalProjectionOnto_north, hh]
-    -- `reflectThree x = x - 2 ⟪N, x⟫ N`
     have hr : reflectThree x = x - (2 * ⟪northVec, x⟫_ℝ) • northVec := by
       have hx : x = (x - ⟪northVec, x⟫_ℝ • northVec) + ⟪northVec, x⟫_ℝ • northVec := by abel
       have hperp : x - ⟪northVec, x⟫_ℝ • northVec ∈ (ℝ ∙ (EuclideanSpace.single 2 1 :
@@ -116,14 +98,11 @@ theorem ballCoord_reflectThree (x : EuclideanSpace ℝ (Fin 3)) :
     abel
   · rw [ballCoord_snd, ballCoord_snd, hh]
 
-/-! ## The cap charts in ball coordinates -/
-
 theorem stereoChart_north_apply (θ : sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :
     DifferentialGeometry.Topology.Handle.stereoChart northPole θ =
       ballPlaneIso ((2 / (1 - ⟪northVec, (θ : EuclideanSpace ℝ (Fin 3))⟫_ℝ)) •
         (ℝ ∙ northVec)ᗮ.orthogonalProjectionOnto (θ : EuclideanSpace ℝ (Fin 3))) := rfl
 
-/-- The south cap chart in ball coordinates. -/
 theorem southCapMap_eq {x : EuclideanSpace ℝ (Fin 3)} (hx : x ≠ 0)
     (hxh : ‖x‖ - ⟪northVec, x⟫_ℝ ≠ 0) :
     southCapMap x = ((2 / (‖x‖ - (ballCoord x).2)) • (ballCoord x).1, ‖x‖ - 1) := by
@@ -159,15 +138,11 @@ theorem capMap_true_eq {x : EuclideanSpace ℝ (Fin 3)} (hx : x ≠ 0)
   rw [southCapMap_eq hx' (by rw [hnorm, hh, sub_neg_eq_add]; exact hxh), hnorm, ballCoord_reflectThree]
   simp only [sub_neg_eq_add]
 
-/-! ## The model ball -/
-
 variable {ε : ℝ}
 
-/-- The radial part of the model ball centred at height `c`. -/
 def ballRadial (ε c : ℝ) : ModelSpace → ModelSpace :=
   modelRadialMap (fun y => ballRatioSq ε (‖y.1‖ ^ 2) y.2) c (-1)
 
-/-- **The model ball** centred at height `c`. -/
 def ballMap (ε c : ℝ) (x : EuclideanSpace ℝ (Fin 3)) : ModelSpace := ballRadial ε c (ballCoord x)
 
 theorem ballMap_apply (ε c : ℝ) (x : EuclideanSpace ℝ (Fin 3)) :
@@ -261,8 +236,6 @@ theorem injective_fderiv_ballMap (hε : 0 < ε) (hε' : ε ≤ 1 / 8) (c : ℝ)
     ballCoord.differentiableAt, ballCoord.fderiv]
   exact (injective_fderiv_ballRadial hε hε' c _).comp ballCoord_injective
 
-/-! ## The ball in the cap charts -/
-
 theorem sqrt_ballCoord (x : EuclideanSpace ℝ (Fin 3)) :
     Real.sqrt (‖(ballCoord x).1‖ ^ 2 + (ballCoord x).2 ^ 2) = ‖x‖ := by
   rw [norm_sq_ballCoord, Real.sqrt_sq (norm_nonneg x)]
@@ -272,7 +245,6 @@ theorem abs_ballCoord_snd_le (x : EuclideanSpace ℝ (Fin 3)) : |(ballCoord x).2
   have h0 := sq_nonneg ‖(ballCoord x).1‖
   exact abs_le_of_sq_le_sq' (by nlinarith) (norm_nonneg x) |> fun h => abs_le.mpr h
 
-/-- **The ball is the lower neck in the south cap chart.** -/
 theorem ballMap_eq_zoneChartMap_south (hε : 0 < ε) (hε' : ε ≤ 1 / 8) (c : ℝ)
     {x : EuclideanSpace ℝ (Fin 3)} (hR : 3 / 4 < ‖x‖) (hR' : ‖x‖ ≤ 4 / 3)
     (hh : (ballCoord x).2 ≤ -1 / 4) (hz : ‖(capMap false x).1‖ < 13 / 10) :
@@ -318,7 +290,6 @@ theorem ballMap_eq_zoneChartMap_south (hε : 0 < ε) (hε' : ε ≤ 1 / 8) (c : 
     rw [hcos]
     ring
 
-/-- **The ball is the flipped upper neck in the north cap chart.** -/
 theorem ballMap_eq_zoneChartMap_north (hε : 0 < ε) (hε' : ε ≤ 1 / 8) (c : ℝ)
     {x : EuclideanSpace ℝ (Fin 3)} (hR : 3 / 4 < ‖x‖) (hR' : ‖x‖ ≤ 4 / 3)
     (hh : 1 / 4 ≤ (ballCoord x).2) (hz : ‖(capMap true x).1‖ < 13 / 10) :
@@ -365,9 +336,6 @@ theorem ballMap_eq_zoneChartMap_north (hε : 0 < ε) (hε' : ε ≤ 1 / 8) (c : 
   · simp only
     rw [hcos]
 
-/-! ## Slices of the ball -/
-
-/-- The radius of the model ball at a point is at most the radius on the sphere at the same height. -/
 theorem norm_ballMap_fst_le (hε : 0 < ε) (hε' : ε ≤ 1 / 8) (c : ℝ)
     {x : EuclideanSpace ℝ (Fin 3)} (hx : ‖x‖ ≤ 1) :
     ‖(ballMap ε c x).1‖ ≤
@@ -379,8 +347,6 @@ theorem norm_ballMap_fst_le (hε : 0 < ε) (hε' : ε ≤ 1 / 8) (c : ℝ)
   have h1 : ‖x‖ ^ 2 ≤ 1 := by nlinarith [norm_nonneg x]
   linarith
 
-/-- The sphere radius of the model ball at a height `|h| ≥ 1/4` is the neck radius at the polar
-stereographic radius. -/
 theorem ballRadius_sphere (hε : 0 < ε) (hε' : ε ≤ 1 / 8) {h : ℝ} (hh : 1 / 4 ≤ |h|)
     (hh' : |h| ≤ 1) :
     ballRadius ε (Real.sqrt (1 - h ^ 2)) h =
@@ -398,4 +364,4 @@ theorem ballRadius_sphere (hε : 0 < ε) (hε' : ε ≤ 1 / 8) {h : ℝ} (hh : 1
     rw [one_mul, sub_neg_eq_add, neg_neg] at this
     exact this
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

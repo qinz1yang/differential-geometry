@@ -2,15 +2,6 @@ import DifferentialGeometry.Geometry.Exponential.FiniteMetric.Segments
 import DifferentialGeometry.Geometry.Metric.Path.RiemannianHopfRinow
 import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Completeness
 
-/-!
-# Hopf–Rinow for a complete finite metric (CM2.b)
-
-For a complete `C^{r+1}` metric, `r ≥ 2`: any two points are joined by a radial geodesic which is a
-metric segment (`exists_unit_segment_expMap`), and `hopfRinow_finite` (properness, completeness of
-the geodesic flow, minimizing radial geodesics). The metric-space form lives in
-`Topology/MetricSpace/HopfRinow.lean`, the smooth form in `Geometry/Comparison/HopfRinow/`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -30,16 +21,11 @@ attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddC
 variable {r : ℕ∞}
   (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
 
-/-! ## CM2.b: Hopf–Rinow for a complete finite metric -/
-
 section HopfRinow
 
 variable [NeZero (Module.finrank ℝ E)]
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M] [CompleteSpace M]
 
-/-- **CM2.b (minimizing geodesics), segment form.** Any two points of a complete finite metric are
-joined by the radial geodesic `t ↦ exp_x (t u)`, `u` a unit vector, which is a segment on
-`[0, d(x, y)]`. -/
 theorem exists_unit_segment_expMap (hr : 2 ≤ r)
     (hnorm : ∀ (x : M) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w)))
     (x y : M) :
@@ -61,7 +47,6 @@ theorem exists_unit_segment_expMap (hr : 2 ≤ r)
   · rw [hexp _ ⟨dist_nonneg, le_rfl⟩]
     exact hcd
 
-/-- **CM2.b, Hopf–Rinow for a complete finite metric** (frozen statement). -/
 theorem hopfRinow_finite (hr : 2 ≤ r)
     (hnorm : ∀ (x : M) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w))) :
     ProperSpace M ∧ g.geodesicFlowDomain = univ ∧

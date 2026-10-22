@@ -3,7 +3,7 @@ import Mathlib.Analysis.InnerProductSpace.PiL2
 
 set_option autoImplicit false
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 open Set
 open scoped NNReal InnerProductSpace
@@ -145,5 +145,4 @@ theorem nonempty_radialConeData_iff_twoRayConeData {p : X} [Nontrivial X] :
     Nonempty (RadialConeData p) ↔ Nonempty (TwoRayConeData p) :=
   ⟨fun ⟨H⟩ => ⟨H.toTwoRayConeData⟩, fun ⟨C⟩ => ⟨C.toRadialConeData⟩⟩
 
-
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

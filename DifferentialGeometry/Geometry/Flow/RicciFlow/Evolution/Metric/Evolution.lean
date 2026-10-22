@@ -1,12 +1,13 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.Covariant
-open DifferentialGeometry.PDE.RicciFlow
+
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle
 open DifferentialGeometry.Tensor.Coordinates
@@ -270,4 +271,4 @@ theorem evolution_inverse_metric_inFrame
 
 end Components
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

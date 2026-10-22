@@ -1,33 +1,13 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEZeroFacesStandard
 import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.LPA05SublevelFaceModelMatch
 
-/-!
-# Zero faces on the final family and the chain: regular-level structure and model match
-
-Lane C14-ZSP35b; review 70 D70-5 (b), (c), (d).
-
-* (c) `LocalChartPacketsC14Z.zero_face_model_boundary_ZSP35`: for every zero centre `c` and
-  `a ∈ [1/5, 2]`, `{η_c ≤ a} = univ` (compact model), or an ambient partial diffeomorphism `Ψ` into
-  the SELECTED model `N_c = P.N (zero c).model` carries `{η_c ≤ a}` onto a closed disc core
-  `{r ≤ T₀}` of that model and the face `{η_c = a}` exactly onto its boundary level `{r = T₀}`
-  (`r` the norm of the soul bundle of the selected model; kernel:
-  `…SoulCoreSublevel.frontier_model_boundary_ZSP35`).
-* (b) `Gaf02ChainE.zsp02_defining_global_ZSP35`: ZSP02's global defining function
-  `H = ψ(η_k) + χ(η_k)(q − η_k)` of the adjusted zero domain is smooth on `M` and regular at `.4`,
-  `Z_k = {H ≤ .4}`, `∂Z_k = {H = .4}`; and every standard smooth parametrization of the face is a
-  DIFFEOMORPHISM onto `{H = .4}` with its natural `regularFiberChartedSpace`.
-
-Consumer: `zsp02_face_defining_C14Z_ZSP35` (final family: strong face parametrization together
-with the global defining function, nonzero differential on the face).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry GC.Endpoint
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Topology.Manifold
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -51,10 +31,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
   {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ} {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3}
 
-/-- **The original zero faces are the boundaries of the SELECTED model's disc cores** (D70-5 (c),
-final family): for `a ∈ [1/5, 2]`, `{η_c ≤ a} = univ`, or an ambient partial diffeomorphism into
-the selected model `P.N (zero c).model` carries `{η_c ≤ a}` onto a disc core `{r ≤ T₀}` and the face
-`{η_c = a}` exactly onto its boundary level `{r = T₀}`. -/
 theorem LocalChartPacketsC14Z.zero_face_model_boundary_ZSP35
     (P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM) {c : X} (hc : c ∈ P.zero.centres) {a : ℝ} (ha : a ∈ Icc (1 / 5 : ℝ) 2) :
@@ -86,11 +62,6 @@ theorem LocalChartPacketsC14Z.zero_face_model_boundary_ZSP35
     exact ⟨Ψ, _, T₀, hT₀, continuous_discCoreRadius_of_isContMDiffRiemannianBundle D, hAs, hΨA,
       hfr ▸ hfA⟩
 
-/-- **ZSP02's adjusted faces and the natural regular-level structure** (D70-5 (b)): the global
-defining function `H = ψ(η_k) + χ(η_k)(q − η_k)` (`q = ℓ ∘ E + .4`) of the adjusted zero domain is
-smooth on `M` and regular at `.4`, `Z_k = {H ≤ .4}`, `∂Z_k = {H = .4}`, and EVERY smooth embedding
-of the standard `S²` (resp. `T²`) onto `∂Z_k` corestricts to a DIFFEOMORPHISM onto `{H = .4}` with
-its natural `regularFiberChartedSpace`. -/
 theorem Gaf02ChainE.zsp02_defining_global_ZSP35
     {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz} (Ĉ : Gaf02ChainE P Kj Ξ Γ S eg c cw) (hεr : εr < 1 / 2)
@@ -121,7 +92,7 @@ theorem Gaf02ChainE.zsp02_defining_global_ZSP35
             (zspQCLM_ZSP35 P.toLocalChartFamily P.zero k (Ĉ.E z) + 2 / 5 -
               (P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z)) = 2 / 5} =
                   zspFace_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E ∧
-      (∀ f : GC.GraphManifold.ClosureSphere.{0} → X, IsSmoothEmbedding (𝓡 2) I3 ∞ f →
+      (∀ f : DifferentialGeometry.Topology.ThreeManifold.GraphManifold.ClosureSphere.{0} → X, IsSmoothEmbedding (𝓡 2) I3 ∞ f →
         range f = zspFace_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E →
           letI := regularFiberChartedSpace (fun z => (zspPsi_ZSP35 ((P.zero.zero k.1
               ((Set.Finite.mem_toFinset _).mp k.2)).radial z) +
@@ -129,13 +100,13 @@ theorem Gaf02ChainE.zsp02_defining_global_ZSP35
             (zspQCLM_ZSP35 P.toLocalChartFamily P.zero k (Ĉ.E z) + 2 / 5 -
               (P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z))) (2 / 5) hH hreg
           ∃ Θ : Diffeomorph (𝓡 2) 𝓘(ℝ, Fin (Module.finrank ℝ E3 - Module.finrank ℝ ℝ) → ℝ)
-            GC.GraphManifold.ClosureSphere.{0} {z : X // (zspPsi_ZSP35 ((P.zero.zero k.1
+            DifferentialGeometry.Topology.ThreeManifold.GraphManifold.ClosureSphere.{0} {z : X // (zspPsi_ZSP35 ((P.zero.zero k.1
                 ((Set.Finite.mem_toFinset _).mp k.2)).radial z) +
           zspChi_ZSP35 ((P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z) *
             (zspQCLM_ZSP35 P.toLocalChartFamily P.zero k (Ĉ.E z) + 2 / 5 -
               (P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z)) = 2 / 5} ∞,
             ∀ t, (Θ t).val = f t) ∧
-      (∀ f : Torus → X, IsSmoothEmbedding torusModel I3 ∞ f →
+      (∀ f : Topology.Torus → X, IsSmoothEmbedding torusModel I3 ∞ f →
         range f = zspFace_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E →
           letI := regularFiberChartedSpace (fun z => (zspPsi_ZSP35 ((P.zero.zero k.1
               ((Set.Finite.mem_toFinset _).mp k.2)).radial z) +
@@ -143,7 +114,7 @@ theorem Gaf02ChainE.zsp02_defining_global_ZSP35
             (zspQCLM_ZSP35 P.toLocalChartFamily P.zero k (Ĉ.E z) + 2 / 5 -
               (P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z))) (2 / 5) hH hreg
           ∃ Θ : Diffeomorph torusModel 𝓘(ℝ, Fin (Module.finrank ℝ E3 - Module.finrank ℝ ℝ) → ℝ)
-            Torus {z : X // (zspPsi_ZSP35 ((P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp
+            Topology.Torus {z : X // (zspPsi_ZSP35 ((P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp
                 k.2)).radial z) +
           zspChi_ZSP35 ((P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z) *
             (zspQCLM_ZSP35 P.toLocalChartFamily P.zero k (Ĉ.E z) + 2 / 5 -
@@ -182,10 +153,6 @@ theorem Gaf02ChainE.zsp02_defining_global_ZSP35
     fun f hfe hr => regularLevel_diffeomorph_of_param_ZSP35 _ (2 / 5) hH hreg hfe
       (hr.trans hlev.symm) hdt⟩
 
-
-/-- **Consumer: the strong zero faces of a chain on the final family with their defining function.**
-Every adjusted face is empty (`Z_k = M`) or the exact image of a smooth embedding of `S²` or `T²`,
-and the global defining function of `Z_k` is smooth with nonzero differential on the face. -/
 theorem zsp02_face_defining_C14Z_ZSP35
     {P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM}
@@ -193,9 +160,9 @@ theorem zsp02_face_defining_C14Z_ZSP35
     (hεr : εr < 1 / 2) (k : P.zero.finite_centres.toFinset) :
     ((zspFace_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E = ∅ ∧
         zspDomain_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E = univ) ∨
-      (∃ f : GC.GraphManifold.ClosureSphere.{0} → X, IsSmoothEmbedding (𝓡 2) I3 ∞ f ∧
+      (∃ f : DifferentialGeometry.Topology.ThreeManifold.GraphManifold.ClosureSphere.{0} → X, IsSmoothEmbedding (𝓡 2) I3 ∞ f ∧
         range f = zspFace_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E) ∨
-      (∃ f : Torus → X, IsSmoothEmbedding torusModel I3 ∞ f ∧
+      (∃ f : Topology.Torus → X, IsSmoothEmbedding torusModel I3 ∞ f ∧
         range f = zspFace_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E)) ∧
     ∃ H : X → ℝ, ContMDiff I3 𝓘(ℝ, ℝ) ∞ H ∧
       {z | H z ≤ 2 / 5} = zspDomain_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E ∧

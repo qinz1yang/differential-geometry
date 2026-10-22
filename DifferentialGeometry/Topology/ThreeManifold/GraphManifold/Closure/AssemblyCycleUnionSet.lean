@@ -2,40 +2,17 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Assembl
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyCyclePartitionGraph
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyCycleThirdPiece
 
-/-!
-# FC42 packet H3a, part 2: the rounded union of one cycle as a set
-
-For a complete cycle partition `P : D.CyclePartition` (packet H2) and a cycle `j`, the rounded
-union `unionSet j` = the balls, the oriented handles and the fillets
-`cycleRimChart j k b '' {0 < x, 0 < y, (x, y) ∈ rimBox 1, ψ_std ≤ 0}` (the shape of
-`BallHandleCycle.range_union_eq`). Proved here, without any input beyond the certificate:
-
-* `union_rim` at the level of sets: inside a rim chart of a cycle handle the union is exactly the
-  `ψ_std ≤ 0` side (`mem_unionSet_rim_iff`; the inclusion `⊆` uses lane ASM-CYC2's G2: a rim chart
-  target meets no other vertex and no other handle), and `union_away`: away from the rim targets the
-  union is the balls and handles (`unionSet_diff_rimTargets`);
-* `unionSet j` is closed (closed fillet band `x, y ≥ 0, x + y ≤ 3/4, ψ_std ≤ 0`) and connected (a
-  chain of balls and handles around the cycle; each fillet point slides along the diagonal, where
-  `ψ_std` decreases at unit speed, into a ball or a handle);
-* `unionSet j` lies in the closed complement `roundedComplement` of the open rounded circle region
-  and in `W.interior`.
-
-The relative openness in `roundedComplement` (exclusion of the other closed pieces, lane ASM-CYC2's
-packet H1) and the `PieceEmbedding` are part 3 (`AssemblyCycleUnionPiece.lean`). Note (review 42 §2.3): the existence of a cycle
-partition does not by itself encode the termination of the FC42 normalization.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 local instance ballChartsS_ASMCYC3 : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 2
@@ -73,24 +50,19 @@ namespace CyclePartition
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} {D : DecompositionCertificate W E}
   (P : D.CyclePartition)
 
-/-- The rim chart of cycle `j` at `(k, b)`: the certificate rim chart at the oriented end. -/
 def cycleRimChart (j : Fin P.cnt) (k : Fin (P.len j)) (b : Bool) :
     PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ × ℝ)) W.model (Circle × (ℝ × ℝ)) W.Carrier ∞ :=
   D.rimChart (P.handle j k) (xor b (P.orientation j k))
 
-/-- The fillet parameters of a rim chart. -/
 def filletParam : Set (Circle × (ℝ × ℝ)) :=
   {p | 0 < p.2.1 ∧ 0 < p.2.2 ∧ p.2 ∈ rimBox 1 ∧ standardRimRounding p.2 ≤ 0}
 
-/-- Balls and handles of cycle `j`. -/
 def coreSet (j : Fin P.cnt) : Set W.Carrier :=
   (⋃ k, range (P.ballPiece j k).map) ∪ ⋃ k, range (P.cycleHandle j k).map
 
-/-- **The rounded union of cycle `j`**: balls, handles and fillets. -/
 def unionSet (j : Fin P.cnt) : Set W.Carrier :=
   P.coreSet j ∪ ⋃ k, ⋃ b, P.cycleRimChart j k b '' filletParam
 
-/-- The rim chart targets of cycle `j`. -/
 def rimTargets (j : Fin P.cnt) : Set W.Carrier :=
   ⋃ k, ⋃ b, (P.cycleRimChart j k b).target
 
@@ -107,19 +79,16 @@ theorem xor_xor_orientation (j : Fin P.cnt) (k : Fin (P.len j)) (b : Bool) :
     xor (xor b (P.orientation j k)) (P.orientation j k) = b := by
   cases b <;> cases P.orientation j k <;> rfl
 
-/-- The end vertices of a cycle handle are balls of the same cycle. -/
 theorem handleEnd_handle_eq (j : Fin P.cnt) (k : Fin (P.len j)) (b : Bool) :
     D.handleEnd (P.handle j k) b =
       P.ball j (rimBall (P.len j) k (xor b (P.orientation j k))) := by
   have h := P.handleEnd_handle j k (xor b (P.orientation j k))
   rwa [P.xor_xor_orientation] at h
 
-/-- The certificate rim chart `(P.handle j k, b)` is the cycle rim chart `(k, xor b σ)`. -/
 theorem rimChart_handle_eq (j : Fin P.cnt) (k : Fin (P.len j)) (b : Bool) :
     D.rimChart (P.handle j k) b = P.cycleRimChart j k (xor b (P.orientation j k)) := by
   rw [cycleRimChart, P.xor_xor_orientation]
 
-/-- A handle with an end on a ball of cycle `j` is a handle of cycle `j`. -/
 theorem exists_handle_eq_of_handleEnd_eq (j : Fin P.cnt) (k : Fin (P.len j))
     {h : Fin D.handleCount} {b : Bool} (hb : D.handleEnd h b = P.ball j k) :
     ∃ k', P.handle j k' = h := by
@@ -149,7 +118,6 @@ theorem handle_subset_coreSet (j : Fin P.cnt) (k : Fin (P.len j)) :
 theorem coreSet_subset_unionSet (j : Fin P.cnt) : P.coreSet j ⊆ P.unionSet j :=
   subset_union_left
 
-/-- Inside a rim chart of a cycle handle, the `ψ ≤ 0` side lies in the rounded union. -/
 theorem mem_unionSet_of_rim (j : Fin P.cnt) (k : Fin (P.len j)) (b : Bool)
     {p : Circle × (ℝ × ℝ)} (hp : p ∈ (D.rimChart (P.handle j k) b).source)
     (hψ : standardRimRounding p.2 ≤ 0) : D.rimChart (P.handle j k) b p ∈ P.unionSet j := by
@@ -168,7 +136,6 @@ theorem mem_unionSet_of_rim (j : Fin P.cnt) (k : Fin (P.len j)) (b : Bool)
     rw [← P.rimChart_handle_eq]
     exact ⟨p, hf, rfl⟩
 
-/-- Inside a rim chart of a cycle handle, the rounded union lies on the `ψ ≤ 0` side. -/
 theorem nonpos_of_mem_unionSet_rim (j : Fin P.cnt) (k : Fin (P.len j)) (b : Bool)
     {p : Circle × (ℝ × ℝ)} (hp : p ∈ (D.rimChart (P.handle j k) b).source)
     (hmem : D.rimChart (P.handle j k) b p ∈ P.unionSet j) : standardRimRounding p.2 ≤ 0 := by
@@ -206,7 +173,6 @@ theorem nonpos_of_mem_unionSet_rim (j : Fin P.cnt) (k : Fin (P.len j)) (b : Bool
         exact (P.cycleRimChart j k' b').map_source hqs
       exact (Set.disjoint_left.mp (D.rim_disjoint _ _ _ _ he) hT' hT).elim
 
-/-- **`union_rim`, set level.** -/
 theorem mem_unionSet_rim_iff (j : Fin P.cnt) (k : Fin (P.len j)) (b : Bool)
     {p : Circle × (ℝ × ℝ)} (hp : p ∈ (P.cycleRimChart j k b).source) :
     P.cycleRimChart j k b p ∈ P.unionSet j ↔ standardRimRounding p.2 ≤ 0 :=
@@ -219,7 +185,6 @@ theorem fillet_subset_rimTargets (j : Fin P.cnt) :
   refine mem_iUnion₂.mpr ⟨k, b, (P.cycleRimChart j k b).map_source ?_⟩
   exact (D.rim_source _ _).mpr (rimBox_mono (by norm_num) hp.2.2.1)
 
-/-- **`union_away`, set level.** -/
 theorem unionSet_diff_rimTargets (j : Fin P.cnt) :
     P.unionSet j \ P.rimTargets j = P.coreSet j \ P.rimTargets j := by
   apply Subset.antisymm
@@ -228,7 +193,6 @@ theorem unionSet_diff_rimTargets (j : Fin P.cnt) :
     · exact (hT (P.fillet_subset_rimTargets j hx)).elim
   · exact sdiff_subset_sdiff_left (P.coreSet_subset_unionSet j)
 
-/-- The closed fillet parameters: the corner band `{x, y ≥ 0, x + y ≤ 3/4, ψ ≤ 0}`. -/
 def filletBand : Set (ℝ × ℝ) :=
   {v | 0 ≤ v.1 ∧ 0 ≤ v.2 ∧ v.1 + v.2 ≤ 3 / 4 ∧ standardRimRounding v ≤ 0}
 
@@ -263,7 +227,6 @@ theorem filletParam_subset : filletParam ⊆ {p : Circle × (ℝ × ℝ) | p.2 �
   rintro p ⟨hx, hy, -, hψ⟩
   exact ⟨hx.le, hy.le, (band_of_standardRimRounding_nonpos p.2 hx hy hψ).le, hψ⟩
 
-/-- The rounded union with closed fillets. -/
 theorem unionSet_eq_closed (j : Fin P.cnt) :
     P.unionSet j = P.coreSet j ∪
       ⋃ k, ⋃ b, P.cycleRimChart j k b '' {p | p.2 ∈ filletBand} := by
@@ -296,7 +259,6 @@ theorem isClosed_unionSet (j : Fin P.cnt) : IsClosed (P.unionSet j) := by
   intro p hp
   exact (D.rim_source _ _).mpr (rimBox_mono (by norm_num) (filletBand_subset_rimBox hp))
 
-/-- The handle at position `k` meets the balls at positions `k` and `k + 1`. -/
 theorem cycleHandle_inter_ball_nonempty (j : Fin P.cnt) (k : Fin (P.len j)) (b : Bool) :
     (range (P.cycleHandle j k).map ∩
       range (P.ballPiece j (rimBall (P.len j) k b)).map).Nonempty := by
@@ -351,7 +313,6 @@ theorem coreSet_nonempty (j : Fin P.cnt) : (P.coreSet j).Nonempty := by
   obtain ⟨x, hx⟩ := (P.ballPiece j ⟨0, P.len_pos j⟩).range_nonempty
   exact ⟨x, Or.inl (mem_iUnion.mpr ⟨_, hx⟩)⟩
 
-/-- A fillet point is joined to the balls and handles inside the rounded union. -/
 theorem exists_isPreconnected_fillet (j : Fin P.cnt) (k : Fin (P.len j)) (b : Bool)
     {p : Circle × (ℝ × ℝ)} (hp : p ∈ filletParam) :
     ∃ t ⊆ P.unionSet j, P.cycleRimChart j k b p ∈ t ∧ (t ∩ P.coreSet j).Nonempty ∧
@@ -386,7 +347,7 @@ theorem exists_isPreconnected_fillet (j : Fin P.cnt) (k : Fin (P.len j)) (b : Bo
   · refine ⟨P.cycleRimChart j k b (γ m), ⟨m, ⟨hm0, le_rfl⟩, rfl⟩, ?_⟩
     have hs := hsrc m ⟨hm0, le_rfl⟩
     rcases min_choice p.2.1 p.2.2 with h | h
-    · -- `x = 0`: the handle side (`y ≥ 0`)
+    ·
       have hmx : m = p.2.1 := hm.trans h
       have hx0 : (γ m).2.1 ≤ 0 := by simp only [γ]; linarith
       have hy0 : 0 ≤ (γ m).2.2 := by
@@ -430,7 +391,6 @@ theorem fillet_source (j : Fin P.cnt) (k : Fin (P.len j)) (b : Bool) {p : Circle
     (hp : p ∈ filletParam) : p ∈ (P.cycleRimChart j k b).source :=
   (D.rim_source _ _).mpr (rimBox_mono (by norm_num) hp.2.2.1)
 
-/-- **The rounded union lies in the closed complement** `S = {x ∉ domain ∨ ρ x ≥ 0}`. -/
 theorem unionSet_subset_roundedComplement (j : Fin P.cnt) :
     P.unionSet j ⊆ D.roundedComplement := by
   rintro x (hx | hx)
@@ -441,14 +401,13 @@ theorem unionSet_subset_roundedComplement (j : Fin P.cnt) :
     rw [D.roundedFunction_rimChart _ _ (P.fillet_source j k b hp)]
     exact neg_nonneg.mpr (mul_nonpos_of_nonneg_of_nonpos (D.circ.cornerScale_pos _).le hp.2.2.2)
 
-/-- **The rounded union lies in the interior of `W`.** -/
 theorem unionSet_subset_interior (j : Fin P.cnt) : P.unionSet j ⊆ W.interior := by
   rintro x ((hB | hH) | hF)
   · obtain ⟨k, q, rfl⟩ := mem_iUnion.mp hB
     by_cases hq : (𝓡∂ 3).IsInteriorPoint q
     · exact ((P.ballPiece j k).smooth.mdifferentiableAt (by simp)).isInteriorPoint_of_surjective_mfderiv
         ((P.ballPiece j k).mfderiv_bijective q).2 hq
-    · -- a boundary point lies in the partitioned face: end disks and circle-region strata
+    ·
       have hqb : q ∈ (𝓡∂ 3).boundary (P.ballPiece j k).Piece :=
         ((𝓡∂ 3).isBoundaryPoint_iff_not_isInteriorPoint q).mpr hq
       obtain ⟨f, hf, hpart⟩ := P.exists_partitioned_face j k
@@ -478,7 +437,6 @@ theorem unionSet_subset_interior (j : Fin P.cnt) : P.unionSet j ⊆ W.interior :
       (D.mem_domain_of_mem_rimChart_target ((P.cycleRimChart j k b).map_source
         (P.fillet_source j k b hp)))
 
-/-- The end disks of the oriented cycle handle lie in the model boundary of the labelled ball. -/
 theorem cycleHandle_endDisk_subset (j : Fin P.cnt) (k : Fin (P.len j)) (b : Bool) :
     (P.cycleHandle j k).endDisk b ⊆
       (P.ballPiece j (rimBall (P.len j) k b)).map ''
@@ -493,4 +451,4 @@ end CyclePartition
 
 end DecompositionCertificate
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

@@ -1,19 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DiskConformalLengthIM6
 import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
 
-/-!
-# `d_q` 与 IMS05′ 结论在度量缩放下的变换（O-W-IMS06 G8，后缀 `_IM6`）
-
-S-W-TOPGLUE G2 把 NECK G5 的 band 估计搬到 postStage 时用的是归一化 slice 度量
-`g′ = scaleMetric (r²)⁻¹ g_post`。IMS06′（S-W-NECK G4）的 `hIMS05` 因而要在 `g′` 下陈述，而 c3
-（本车道 G1–G7）在 `g_post` 下产出。本文件：
-
-* `riemannianCurveSpeed_scaleMetric_IM6`、`diskSegLength_scaleMetric_IM6`、
-  **`diskEDist_scaleMetric_IM6`**：`d_q^{c g} = √c · d_q^{g}`；
-* **`ims05_radius_bound_scale_IM6`**：`g` 下对一切 `σ > 0` 的 `hIMS05` ⇒ `c • g` 下的 `hIMS05`
-  （`R_{c g} = c⁻¹ R_g`，半径 `r ↦ r/√c`，`2π√(2/(3cσ)) = 2π√(2/(3σ))/√c`）。
--/
-
 set_option autoImplicit false
 noncomputable section
 open Set MeasureTheory Filter Manifold
@@ -21,7 +8,7 @@ open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Top
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff ENNReal NNReal Topology
 
-namespace GC.LongTime
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
@@ -41,7 +28,6 @@ theorem diskSegLength_scaleMetric_IM6 (c : ℝ) (hc : 0 < c)
   refine lintegral_congr fun t => ?_
   rw [riemannianCurveSpeed_scaleMetric_IM6, ENNReal.ofReal_mul (Real.sqrt_nonneg _)]
 
-/-- `d_q^{c g} = √c · d_q^{g}`。 -/
 theorem diskEDist_scaleMetric_IM6 (c : ℝ) (hc : 0 < c)
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (q : C(closedDisk, M)) (z w : ℂ) :
     diskEDist_NK (scaleMetric c hc g) q z w =
@@ -52,7 +38,6 @@ theorem diskEDist_scaleMetric_IM6 (c : ℝ) (hc : 0 < c)
   simp_rw [diskSegLength_scaleMetric_IM6, ← Finset.mul_sum,
     ENNReal.mul_iInf_of_ne h0 ENNReal.ofReal_ne_top]
 
-/-- **IMS05′ 结论的缩放**：`g` 下对一切 `σ > 0` 成立的 `hIMS05` ⇒ `c • g` 下的 `hIMS05`。 -/
 theorem ims05_radius_bound_scale_IM6 [FiniteDimensional ℝ E]
     (c : ℝ) (hc : 0 < c) (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {q : C(closedDisk, M)}
     (hg : ∀ σ : ℝ, 0 < σ → ∀ (z₀ : ℂ) (r : ℝ), z₀ ∈ Metric.ball (0 : ℂ) 1 → 0 < r →
@@ -113,10 +98,4 @@ theorem ims05_radius_bound_scale_IM6 [FiniteDimensional ℝ E]
       _ = _ := by ring
   exact (div_le_div_iff_of_pos_right hsc).mp h2
 
-/-- consumer：`c = 1` 时缩放公式退化为恒等。 -/
-example (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (q : C(closedDisk, M)) (z w : ℂ) :
-    diskEDist_NK (scaleMetric 1 one_pos g) q z w = diskEDist_NK g q z w := by
-  rw [diskEDist_scaleMetric_IM6]
-  simp
-
-end GC.LongTime
+end DifferentialGeometry.RicciFlow.LongTime

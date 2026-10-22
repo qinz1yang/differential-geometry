@@ -13,9 +13,7 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 
-
 noncomputable section
-
 
 open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
     CovariantDerivative
@@ -982,7 +980,6 @@ theorem integral_sq_weighted_rawTensorConnLap_le_of_hasCompactSupport
   rw [integral_congr_ae (Eventually.of_forall hlap),
     integral_congr_ae (Eventually.of_forall hgrad)] at hestimate
   simpa only [hcutoff] using hestimate
-
 
 end Elliptic
 end Analysis

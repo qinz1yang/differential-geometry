@@ -6,7 +6,7 @@ noncomputable section
 open Bundle Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -105,4 +105,4 @@ def rescaleFromScaled (r : ℝ) (hr : 0 < r)
 
 end InitialIdentification
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

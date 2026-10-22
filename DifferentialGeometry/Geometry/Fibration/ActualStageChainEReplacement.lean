@@ -1,31 +1,13 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEGaf0405
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainReplacement
 
-/-!
-# FDC01's EXACT replacement marker on the enhanced chain `Gaf02ChainE`
-
-Blueprint `master207B.tex`, FDC01 (`lem:fibration-actual-replacement-edge-chart`, B:7157–7243):
-"GAF02 and GAF05 therefore put its final image in `W₂` and give its exact full `j` marker. Finally
-(AE) bounds the normalized vector by `|η_j(q)| + 5c₃/4 < 3Δ`." The EXACT marker is GAF05's
-source-plateau clause on `Gaf02ChainE` (lane C14-GAF47 G5, `Gaf02ChainE.gaf05_edge_plateau_G47`):
-a replacement index `j` has `ζ_j(q) = 1`, `|η_j(q)| < 2Δ` and `t(q) ≤ 4.01Δ`, so `q` lies on the
-original threshold-`6` edge plateau of `j`. No BASES input is used for the marker.
-
-* `stageQ_edge_repl_FDC`: (Repl)'s base clauses on `π₂ z` (`v_j(π₂z) = R_j`, `|u_j(π₂z)|/R_j < 3Δ`)
-  from those on `z` (`π_{Q₂}` keeps every edge block).
-* `Gaf02ChainE.edge_exact_marker_FDC`: `ζ_j(q) ≠ 0`, `|η_j(q)| < 6Δ`, `t(q) < 6Δ` ⇒
-  `v_j(E q) = R_j` exactly.
-
-NOT here: `π₂E(q) ∈ W₂` (hence `∈ B₂`): the base `W₂ = Θ₂(V₂⁰)` of BASES (CGP06–CGP08).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -47,8 +29,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
 
-/-- **(Repl)'s base clauses on `π₂ z`**: `v_j(z) = R_j` and `|u_j(z)| < 3ΔR_j` give
-`v_j(π₂ z) = R_j` and `|u_j(π₂ z)|/R_j < 3Δ` (`π_{Q₂}` keeps every edge block). -/
 theorem stageQ_edge_repl_FDC
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (j : P.edge.finite_centres.toFinset)
@@ -71,8 +51,6 @@ namespace Gaf02ChainE
 variable {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
     εr e T V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-/-- **The exact final marker** (GAF05's plateau clause on `Gaf02ChainE`): `ζ_j(q) ≠ 0` (so
-`q ∈ U_j`), `|η_j(q)| < 6Δ` and `t(q) < 6Δ` give `v_j(E q) = R_j`. -/
 theorem edge_exact_marker_FDC (C : Gaf02ChainE P Kj Ξ Γ S eg c cw)
     (j : P.toLocalChartFamily.edge.finite_centres.toFinset) {q : X}
     (hζ : P.edge.cutoff j.1 q ≠ 0) (hη : |P.edge.coord j.1 q| < 6 * Δ)

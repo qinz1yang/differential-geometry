@@ -2,29 +2,16 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.CapBallInWindo
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.BarrierFromWindows_S95
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StaticCapCurvatureJets
 
-/-!
-# CH12-S105, group 2 (event level): norm transfer, cap scalar lower bound, age clause
-
-For a presented static cap `S` of an event (window radius `D`, accuracy `ε ≤ 3/4`):
-* `window_hcmp_S105`: `std ≤ 4 · (q · outputMetric)(window ·)` on `‖w‖ < D` (from `window_closeness`);
-* `ball_subset_window_S105` (A1, norm transfer): the `outputMetric`-ball of radius `ρ` about `window z0` is
-  inside the window image of `{‖w‖ < ‖z0‖ + 2 √q ρ}` (S73 `ball_subset_image_window_S73`);
-* `window_scalar_lower_S105` (A2): `c₀ q ≤ scalar_out(window x)` on `‖x‖ < D` for `ε ≤ ε₀`, `4 ≤ m`
-  (the existing `exists_presentedStaticCap_window_curvature_bounds`, packaged as constants);
-* `cap_of_lowscalar_S105`: a window point `u` of a low-scalar set `U ⊆ B(p, 20 r)` forces `p = window w'`,
-  `‖w'‖ < Dc + 2`, and the age clause `a ≤ θ / q` (A3, `age_le_of_scalar_S95`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+  DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
   DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -34,7 +21,6 @@ variable {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : MetricCutCapEvent P Q a
   {fixed : StaticCapScaffold} {D ε : ℝ} {m : ℕ} {b : E.RetainedBoundaryIndex}
   (S : E.PresentedStaticCap fixed D m ε b)
 
-/-- The one-sided metric comparison needed by `ball_subset_image_window_S73`, from `window_closeness`. -/
 theorem window_hcmp_S105 (hε : ε ≤ 3 / 4) (w : standardCapWindow D) (hw : ‖w.val‖ < D)
     (v : TangentSpace ThreeModel w) :
     StandardCap.metric.inner w.val v v ≤
@@ -50,8 +36,6 @@ theorem window_hcmp_S105 (hε : ε ≤ 3 / 4) (w : standardCapWindow D) (hw : �
   rw [scaleMetric_inner, ← S.window_inner]
   nlinarith only [h1, h3, hε]
 
-/-- (A1) norm transfer: the `outputMetric`-ball of radius `ρ` about `window z0` lies in the window image of the
-norm ball `‖w‖ < ‖z0‖ + 2 √q ρ`. -/
 theorem ball_subset_window_S105 (hε : ε ≤ 3 / 4) (z0 : standardCapWindow D) {ρ : ℝ} (hρ : 0 < ρ)
     (hroom : ‖z0.val‖ + 2 * (Real.sqrt S.neck.scale * ρ) < D) :
     riemannianBallOf E.outputMetric (S.window z0) ρ ⊆
@@ -67,8 +51,6 @@ theorem ball_subset_window_S105 (hε : ε ≤ 3 / 4) (z0 : standardCapWindow D) 
 
 end Event
 
-/-- (A2) the cap scalar lower bound, packaged as constants: for accuracy `ε ≤ ε₀` and order `4 ≤ m`,
-`c₀ · scale ≤ scalar_out (window x)` on `‖x‖ < D`.  (Same source as `hscale` of S53.) -/
 theorem window_scalar_lower_S105 : ∃ ε₀ c₀ : ℝ, 0 < ε₀ ∧ 0 < c₀ ∧
     ∀ {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : MetricCutCapEvent P Q a s}
       {fixed : StaticCapScaffold} {D ε : ℝ} {m : ℕ} {b : E.RetainedBoundaryIndex}
@@ -78,10 +60,6 @@ theorem window_scalar_lower_S105 : ∃ ε₀ c₀ : ℝ, 0 < ε₀ ∧ 0 < c₀ 
   obtain ⟨ε₀, c, B, hε₀, hc, -, h⟩ := exists_presentedStaticCap_window_curvature_bounds.{u}
   exact ⟨ε₀, c, hε₀, hc, fun S hε hm x hx => (h S hε hm x hx).1⟩
 
-/-- Event-level absorption: a window point `u = window w` (`‖w‖ < Dc + 1`) of a set `U ⊆ B(p, 20 r)` on which the
-scalar is `≤ 9K/r²` forces `p = window w'` with `‖w'‖ < Dc + 2`, and the AGE clause `a ≤ θ/q` of CAP whenever
-`a < τ r²` and `9 K τ ≤ c₀ θ`.  Inputs: the cap scalar lower bound `hscale` (A2), the birth shift `40 r √q ≤ 1`
-(`hshift`), `Dc + 2 ≤ D`, `ε ≤ 3/4`. -/
 theorem cap_of_lowscalar_S105 {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : MetricCutCapEvent P Q a s}
     {fixed : StaticCapScaffold} {D ε : ℝ} {m : ℕ} {b : E.RetainedBoundaryIndex}
     (S : E.PresentedStaticCap fixed D m ε b) (hε : ε ≤ 3 / 4)
@@ -114,4 +92,4 @@ theorem cap_of_lowscalar_S105 {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : Me
     have hup := hs _ huU
     exact age_le_of_scalar_S95 hq hc₀ hr hτ hage hlow hup hτK
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

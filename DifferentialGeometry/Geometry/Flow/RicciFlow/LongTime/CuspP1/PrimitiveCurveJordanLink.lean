@@ -6,14 +6,10 @@ import DifferentialGeometry.Topology.LoopSpace.CircleDegree
 import DifferentialGeometry.Topology.LoopSpace.PrimitiveCircleLift
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.PrimitiveCurveJordanHomotopy
 
-/-!
-# Class of a circle loop from a real lift (lane CP1-P2, group G2)
--/
-
 set_option autoImplicit false
 noncomputable section
-open DifferentialGeometry.Topology GC.Topology
-namespace GC.LongTime.CuspP1
+open DifferentialGeometry.Topology DifferentialGeometry.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 theorem circleFG_conj_eq_CPP2 {a b : FundamentalGroup Circle (1 : Circle)}
     (h : ConjClasses.mk a = ConjClasses.mk b) : a = b := by
@@ -38,7 +34,6 @@ private theorem phi_zero_CPP2 :
   rw [AddCircle.homeomorphCircle_apply]
   exact AddCircle.toCircle_zero
 
-/-- The standard loop `θ ↦ exp(2πiθ)` has class `1 ∈ ℤ`. -/
 theorem standardLoop_class_CPP2 :
     fundamentalGroupCircleEquivInt
       (basedCircleFundamentalGroupClass
@@ -60,7 +55,6 @@ theorem standardLoop_class_CPP2 :
   rw [h, fundamentalGroupCircleEquivInt_map_addCircle,
     fundamentalGroupUnitAddCircleEquivInt_generator]
 
-/-- Class of a circle loop with real lift of shift `p`, read through any path from `1`. -/
 theorem circleClass_of_lift_CPP2 (u : C(loopCircle, Circle)) (F : ℝ → ℝ) (hF : Continuous F)
     (p : ℤ) (hlift : ∀ t : ℝ, u (t : loopCircle) = Circle.exp (2 * Real.pi * F t))
     (hshift : ∀ t, F (t + 1) = F t + p) (β : Path (1 : Circle) (u 0)) :
@@ -95,7 +89,6 @@ theorem circleClass_of_lift_CPP2 (u : C(loopCircle, Circle)) (F : ℝ → ℝ) (
   rw [h2, hg, map_zpow, standardLoop_class_CPP2, ← ofAdd_zsmul]
   simp
 
-/-- Existence of a real lift with integer shift of a circle-valued loop. -/
 theorem exists_lift_CPP2 (u : C(loopCircle, Circle)) :
     ∃ (F : ℝ → ℝ) (p : ℤ), Continuous F ∧
       (∀ t : ℝ, u (t : loopCircle) = Circle.exp (2 * Real.pi * F t)) ∧
@@ -117,8 +110,7 @@ private theorem map_loopDegreeClass_CPP2 {X Y : Type*} [TopologicalSpace X] [Top
   rw [intLoop_one, intLoop_one]
   rfl
 
-/-- Class of a loop in the torus read off from real lifts of its two coordinates. -/
-theorem torusClass_of_lifts_CPP2 (γ : freeLoop Torus) (F₁ F₂ : ℝ → ℝ)
+theorem torusClass_of_lifts_CPP2 (γ : freeLoop DifferentialGeometry.Topology.Torus) (F₁ F₂ : ℝ → ℝ)
     (hF₁ : Continuous F₁) (hF₂ : Continuous F₂) (p q : ℤ)
     (hl₁ : ∀ t : ℝ, (γ (t : loopCircle)).1 = Circle.exp (2 * Real.pi * F₁ t))
     (hl₂ : ∀ t : ℝ, (γ (t : loopCircle)).2 = Circle.exp (2 * Real.pi * F₂ t))
@@ -126,7 +118,7 @@ theorem torusClass_of_lifts_CPP2 (γ : freeLoop Torus) (F₁ F₂ : ℝ → ℝ)
     (β : Path ((1 : Circle), (1 : Circle)) (γ 0)) :
     torusFundamentalGroup (fundamentalGroupChangeBasepoint β (loopDegreeClass γ 1)) =
       (Multiplicative.ofAdd p, Multiplicative.ofAdd q) := by
-  have key : ∀ (f : C(Torus, Circle)) (F : ℝ → ℝ) (hF : Continuous F) (n : ℤ),
+  have key : ∀ (f : C(DifferentialGeometry.Topology.Torus, Circle)) (F : ℝ → ℝ) (hF : Continuous F) (n : ℤ),
       (∀ t : ℝ, f (γ (t : loopCircle)) = Circle.exp (2 * Real.pi * F t)) →
       (∀ t, F (t + 1) = F t + n) → (β' : Path (1 : Circle) (f (γ 0))) →
       fundamentalGroupCircleEquivInt
@@ -154,4 +146,4 @@ theorem torusClass_of_lifts_CPP2 (γ : freeLoop Torus) (F₁ F₂ : ℝ → ℝ)
     rw [nat₂]
     exact h2
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

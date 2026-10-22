@@ -8,13 +8,12 @@ open Set Function
 open scoped Topology ContDiff Matrix Manifold
 
 namespace DifferentialGeometry
-namespace PDE
-namespace DeTurck
+namespace RicciFlow.DeTurck
 
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.PDE.DeTurck.RicciLinearization
-open DifferentialGeometry.PDE.DeTurck.DeTurckLinearization
+open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
+open DifferentialGeometry.RicciFlow.DeTurck.DeTurckLinearization
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -110,6 +109,5 @@ theorem deTurckSymbol_eq_neg_laplacianSymbolCoeff_smul_of_symm
   rw [deTurckSymbol_apply_eq_smul_of_symm (I := I) g x ξ t ht, deTurckSymbolCoeff_apply,
     neg_neg]
 
-end DeTurck
-end PDE
+end RicciFlow.DeTurck
 end DifferentialGeometry

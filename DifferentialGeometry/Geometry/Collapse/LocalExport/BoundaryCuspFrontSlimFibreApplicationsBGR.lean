@@ -1,15 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspFrontSlimFibreBGR
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimFibreEqualityApplicationsBGR
 
-/-!
-# Consumers of F5 without `Z` (S-BCG-ROWS2 G28)
-
-* the FROZEN v3.1 F5 `cuspFront_eq_slimFibre_BAUGF` (premises `rd`-block, `cadj ≤ 10⁻⁵` unused,
-  `θ < 1/100`) as an `example`, derived from `cuspFront_eq_slimFibre_direct_BGR`;
-* `cuspFront_image_eq_singleton_BGR`: a front meeting `X₃` has exactly one base point (the cusp half
-  of the finiteness of `f₃(∂M₁ ∩ X₃)`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -17,8 +8,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -45,17 +36,6 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
   {Bs : BoundaryGaf02BasesV2 C.toChain}
 
-/-- Frozen F5 (v3.1 verbatim premises, `cadj ≤ 10⁻⁵` unused). -/
-example (WF : BoundaryWholeFiberSpecV2 C.toChain Bs) : ∀ {rd : ℝ}, 0 < rd → rd < 1 / 10000 →
-    20 * (c 2 + 1) * rd < 1 / 1000000 →
-    1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2 →
-    cadj ≤ 1 / 100000 → θ < 1 / 100 →
-    ∀ i : Fin S.packet.cusp.count, (C.toChain.cuspFront_BIF i ∩ Bs.source 2).Nonempty →
-      ∃ y ∈ Bs.base 2, C.toChain.cuspFront_BIF i = Bs.fibre 2 y :=
-  fun hrd hrd4 hrdc hprem _ hθ => C.cuspFront_eq_slimFibre_direct_BGR WF hrd hrd4 hrdc hprem hθ
-
-/-- **A cusp front meeting `X₃` has ONE base point**: `f₃(H_b ∩ X₃) = {y}` with `y ∈ B₃` (the cusp
-half of the finiteness of `f₃(∂M₁ ∩ X₃)`, BCF01 G1a input (a)). -/
 theorem cuspFront_image_eq_singleton_BGR (WF : BoundaryWholeFiberSpecV2 C.toChain Bs) {rd : ℝ}
     (hrd : 0 < rd) (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)

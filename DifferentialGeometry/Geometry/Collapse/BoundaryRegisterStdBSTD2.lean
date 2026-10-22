@@ -1,20 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterExtBSTD2
 
-/-!
-# The enhanced chain's uniform register block `std` at the extended register (lane BSTD2, G1b)
-
-Text `TargetsBoundary-A-v3.lean.txt` (lane BAUG-Dc, D69-5 / D69-12): the enhanced boundary chain
-`BoundaryGaf02ChainE` stores ONE uniform register block `std` (closed `Gaf02Chain.std`); A2-mk v3
-takes it as its premise block. Its new entries `σs, σc, γc, εr ∈ [0, 1]` (lane B-DFB's derivative
-bound) hold on EVERY early choice of lane BSTG-D1 (`σs ≤ 1/100`, `σc < 1`, `γc < 1/100`,
-`εr < 1/4`); the whole block holds at the extended register.
-
-* `BoundaryEarlyOver_BSTD1.icc_BSTD2`: `σs, σc, γc, εr ∈ [0, 1]`.
-* `BoundaryRegisterOverX_BSTD2.std_block_BSTD2`: A2-mk v3's uniform block, verbatim and in order.
-* consumer `exists_boundarySequenceAssignmentX_std_BSTD2`: ONE assignment whose register carries the
-  block (A2-mk v3's premises discharged once for the whole tail).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -23,8 +8,6 @@ open Set Function Filter
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-/-- **`σs, σc, γc, εr ∈ [0, 1]` on every early choice** (B-DFB's derivative bound; closed
-`Gaf02Chain.std`). -/
 theorem BoundaryEarlyOver_BSTD1.icc_BSTD2 {Θ : BoundaryProducerThresholds_BSTD1}
     (E : BoundaryEarlyOver_BSTD1 Θ) :
     E.σs ∈ Icc (0 : ℝ) 1 ∧ E.σc ∈ Icc (0 : ℝ) 1 ∧ E.γc ∈ Icc (0 : ℝ) 1 ∧
@@ -36,9 +19,6 @@ theorem BoundaryEarlyOver_BSTD1.icc_BSTD2 {Θ : BoundaryProducerThresholds_BSTD1
   exact ⟨⟨E.σs_pos.le, by linarith⟩, ⟨E.σc_pos.le, E.σc_lt.le⟩, ⟨E.γc_pos.le, by linarith⟩,
     ⟨h3.le, by linarith⟩⟩
 
-/-- **A2-mk v3's uniform register block** (`BoundaryGaf02ChainE.std`, verbatim and in order) at the
-extended register: BAUG-A's nine, `1 ≤ Δ`, the unified Λ–Δ clause, the CHI buffer / `e` / `T`
-lines and `σs, σc, γc, εr ∈ [0, 1]`. -/
 theorem BoundaryRegisterOverX_BSTD2.std_block_BSTD2 {Θ : BoundaryProducerThresholds_BSTD1}
     {χ : BoundaryChainThresholds_BSTD2} {E : BoundaryEarlyOverX_BSTD2 Θ χ} {V : ℝ}
     (R : BoundaryRegisterOverX_BSTD2 E V) :
@@ -55,9 +35,6 @@ theorem BoundaryRegisterOverX_BSTD2.std_block_BSTD2 {Θ : BoundaryProducerThresh
 
 attribute [local instance] BoundaryStandingSequence_BSTD1.conn
 
-/-- **Consumer: ONE assignment with the enhanced chain's uniform block** — for every extended early
-choice and every standing sequence, `V`, an extended register (whose numbers satisfy A2-mk v3's
-uniform block, ONE block for the whole tail) and `n₀` with the extended member output. -/
 theorem exists_boundarySequenceAssignmentX_std_BSTD2 {K : ℕ} {hK : 10 ≤ K} {A : ℝ → ℝ}
     {hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w}
     {χ : BoundaryChainThresholds_BSTD2} (E : BoundaryEarlyChoicesX_BSTD2 K hK A hA χ)

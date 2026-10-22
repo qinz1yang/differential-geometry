@@ -5,7 +5,7 @@ open Set Filter Metric
 open scoped Topology
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 universe u v
 
@@ -69,4 +69,4 @@ theorem exists_oriented_product_with_converging_distance_coordinates
   filter_upwards [hR.eventually_ge_atTop S, eventually_all.mpr hj] with i hi hjall
   exact ⟨hi, fun j => (hjall j).2⟩
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

@@ -9,28 +9,15 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.CompImmersion_
 
 set_option autoImplicit false
 
-/-!
-# CH12-O75 G2a: C^p transfer of `ckErr_S45` to the right of a time (both directions)
-
-* `ckErr_metric_change_O75`: on a fixed target `N`, if `cA • gA` and `cB • gB` are `δ`-close in
-  `metricDerivNorm` (orders `≤ p`, reference `cA • gA`) and `f` is `δ`-good for `(gA, cA)` on `U`
-  (injective on `U`), then `f` is `ε`-good for `(gB, cB)`: naturality of `metricDerivNorm` under the
-  partial diffeomorphism `f|_U` (`metricDerivNorm_localPullback_S71`) + the two-step reference change
-  `ckComp_abstract_S60`.
-* `exists_small_derivNorm_O75`: the S50 right time continuity at all orders `≤ p`.
-* `ckTransfer_O75` (`[FROZEN] CH12-O75 G2`): flow version on the right smooth family of
-  `exists_right_family_O75`; the reverse direction via `three_metric_closeness_S76`.
--/
-
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open GC.LongTime Set Filter TopologicalSpace
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.LongTime Set Filter TopologicalSpace
 open Manifold DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff ENNReal Topology
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -41,7 +28,6 @@ variable (H₁ : FiniteVolumeHyperbolicModel.{u}) {N : Type u} [TopologicalSpace
   [SigmaCompactSpace N]
 
 omit [T2Space N] [SigmaCompactSpace N] in
-/-- An injective immersion on an open `U` is a partial diffeomorphism with source `U`. -/
 theorem exists_partialDiffeo_of_injOn_O75 (f : H₁.Carrier → N) (U : Opens H₁.Carrier)
     (hF : ContMDiffOn (𝓡 3) (𝓡 3) ∞ f U)
     (hinj : ∀ y ∈ U, Function.Injective (mfderiv (𝓡 3) (𝓡 3) f y))
@@ -74,8 +60,6 @@ theorem exists_partialDiffeo_of_injOn_O75 (f : H₁.Carrier → N) (U : Opens H�
   rfl
 
 omit [SigmaCompactSpace N] in
-/-- The restricted pull-back metric is the local pull-back under a partial diffeomorphism that
-agrees with `f` on `U`. -/
 theorem pullbackRestrict_eq_local_O75 (g : SmoothRiemannianMetric (𝓡 3) N)
     (f : H₁.Carrier → N) (U : Opens H₁.Carrier) (hF : ContMDiffOn (𝓡 3) (𝓡 3) ∞ f U)
     (hinj : ∀ y ∈ U, Function.Injective (mfderiv (𝓡 3) (𝓡 3) f y))
@@ -97,7 +81,6 @@ theorem pullbackRestrict_eq_local_O75 (g : SmoothRiemannianMetric (𝓡 3) N)
     intro y₁ y₂ h a b; subst h; rfl
   exact key _ _ hx.symm _ _
 
-/-- **Core**: change of the target metric for a fixed injective map. -/
 theorem ckErr_metric_change_O75 (gA gB : SmoothRiemannianMetric (𝓡 3) N) {cA cB : ℝ}
     (hcA : 0 < cA) (hcB : 0 < cB) (f : H₁.Carrier → N) (U : Opens H₁.Carrier)
     (hF : ContMDiffOn (𝓡 3) (𝓡 3) ∞ f U) (hinjU : Set.InjOn f U) {δ ε : ℝ} {p : ℕ}
@@ -142,7 +125,6 @@ end Core
 
 section Flow
 
-/-- S50 right time continuity (`exists_small_derivNorm_S50`) at all orders `≤ p`, closed at `a`. -/
 theorem exists_small_derivNorm_O75 (Q : OrientedThreeStage.{u}) (G : ℝ → Q.Metric) {a ε0 : ℝ}
     (ha : 0 < a) (hε0 : 0 < ε0) (hG : Q.MetricSmoothUpTo G (Icc a (a + ε0))) (p : ℕ) {ε : ℝ}
     (hε : 0 < ε) :
@@ -206,7 +188,6 @@ theorem injOn_heq_O75 {H₁ : FiniteVolumeHyperbolicModel.{u}} {A B : OrientedTh
 
 variable {P : OrientedThreeStage.{u}} {g : P.Metric}
 
-/-- `[FROZEN] CH12-O75 G2`: C^p transfer of `ckErr_S45` between `t` and `s ∈ [t, t + τ)`. -/
 theorem ckTransfer_O75 (O : ObservationTower P g) :
     ∀ (p : ℕ) (ε : ℝ), 0 < ε → ∃ δ : ℝ, 0 < δ ∧ ∀ t : ℝ, 0 < t → ∃ τ : ℝ, 0 < τ ∧
       ∀ s : ℝ, t ≤ s → s < t + τ →
@@ -272,4 +253,4 @@ theorem ckTransfer_O75 (O : ObservationTower P g) :
 
 end Flow
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

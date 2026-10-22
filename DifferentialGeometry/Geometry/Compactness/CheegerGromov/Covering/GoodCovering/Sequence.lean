@@ -1,7 +1,6 @@
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Covering.GoodCovering.Ordered
-
-
 import DifferentialGeometry.Analysis.Calculus.Compactness.DiagonalSubsequence
+
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
@@ -30,14 +29,12 @@ noncomputable def seqCenter (hd : InjectivityRadiusDecay (I := I) X) (D : Real)
   haveI : ProperSpace (X.obj k).M := (P k).proper
   OrderedNet.netCenter (X.obj k).basepoint (hd.lambda D) (hd.lambda_continuous D) α
 
-
 @[simp] theorem seqCenter_zero (hd : InjectivityRadiusDecay (I := I) X) (D : Real)
     (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k)) (k : Nat) :
     seqCenter hd D P k 0 = some (X.obj k).basepoint := by
   let : MetricSpace (X.obj k).M := (P k).ms
   have : ProperSpace (X.obj k).M := (P k).proper
   exact OrderedNet.netCenter_zero _ _ _
-
 
 theorem seqCenter_dist_ge (hd : InjectivityRadiusDecay (I := I) X) {D : Real} (hD : 0 < D)
     (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k)) (k : Nat) {α : Nat}
@@ -58,7 +55,6 @@ theorem seqCenter_dist_ge (hd : InjectivityRadiusDecay (I := I) X) {D : Real} (h
     (OrderedNet.netCenter_mem (X.obj k).basepoint (hd.lambda D)
       (hd.lambda_continuous D) α hc') hcO
 
-
 theorem seqCenter_edist_ge (hd : InjectivityRadiusDecay (I := I) X) {D : Real} (hD : 0 < D)
     (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k)) (k : Nat) {α : Nat}
     (hα : α ≠ 0) {c : (X.obj k).M} (hc : seqCenter hd D P k α = some c) :
@@ -75,7 +71,6 @@ noncomputable def seqRadius (hd : InjectivityRadiusDecay (I := I) X) (D : Real)
   haveI : ProperSpace (X.obj k).M := (P k).proper
   OrderedNet.netRadius (X.obj k).basepoint (hd.lambda D) (hd.lambda_continuous D) α
 
-
 theorem seqRadius_mem (hd : InjectivityRadiusDecay (I := I) X) {D : Real} (hD : 0 < D)
     (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k)) (k α : Nat) :
     seqRadius hd D P k α ∈ Set.Icc (0 : Real) (2 * hd.lambda D 0 * (α : Real)) := by
@@ -85,7 +80,6 @@ theorem seqRadius_mem (hd : InjectivityRadiusDecay (I := I) X) {D : Real} (hD : 
   exact OrderedNet.netRadius_mem (X.obj k).basepoint (hd.lambda_continuous D)
     (hd.lambda_antitone hD) (fun s => hd.lambda_pos hD s)
       (P k).exists_dist_to_basepoint_eq α
-
 
 theorem seqCenter_mu_hasInj (hd : InjectivityRadiusDecay (I := I) X)
     {D : Real} (hD : 0 < D)
@@ -136,14 +130,12 @@ def subseq {hd : InjectivityRadiusDecay (I := I) X} {D : Real}
       atTop (nhds (L.rInf α))
     exact (L.tendsto α).comp hψ.tendsto_atTop
 
-
 @[simp] theorem subseq_phi {hd : InjectivityRadiusDecay (I := I) X} {D : Real}
     {P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k)}
     (L : NetLimitData hd D P) {ψ : Nat -> Nat} (hψ : StrictMono ψ) :
     (L.subseq hψ).φ = L.φ ∘ ψ := rfl
 
 end NetLimitData
-
 
 theorem nonempty_netLimitData (hd : InjectivityRadiusDecay (I := I) X) {D : Real}
     (hD : 0 < D) (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k)) :
@@ -162,7 +154,6 @@ theorem nonempty_netLimitData (hd : InjectivityRadiusDecay (I := I) X) {D : Real
     change Tendsto ((fun k => seqRadius hd D P (φ₁ k) α) ∘ φ₂)
       atTop (nhds (rInf α))
     exact h
-
 
 theorem NetLimitData.lambda_window (hd : InjectivityRadiusDecay (I := I) X) {D : Real}
     (hD : 0 < D) (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
@@ -184,12 +175,10 @@ noncomputable def NetLimitData.lamInf {hd : InjectivityRadiusDecay (I := I) X} {
     (α : Nat) : Real :=
   hd.lambda D (L.rInf α)
 
-
 @[simp] theorem NetLimitData.subseq_lamInf {hd : InjectivityRadiusDecay (I := I) X}
     {D : Real} {P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k)}
     (L : NetLimitData hd D P) {ψ : Nat -> Nat} (hψ : StrictMono ψ) :
     (L.subseq hψ).lamInf = L.lamInf := rfl
-
 
 theorem NetLimitData.tilde_disjoint (hd : InjectivityRadiusDecay (I := I) X) {D : Real}
     (hD : 0 < D) (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
@@ -225,7 +214,6 @@ theorem NetLimitData.tilde_disjoint (hd : InjectivityRadiusDecay (I := I) X) {D 
     rw [hry] at h
     exact h
   exact hdisj.mono (Metric.ball_subset_ball h1) (Metric.ball_subset_ball h2)
-
 
 theorem NetLimitData.scaled_cover (hd : InjectivityRadiusDecay (I := I) X) {D : Real}
     (hD : 0 < D) (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
@@ -291,7 +279,6 @@ theorem NetLimitData.scaled_cover (hd : InjectivityRadiusDecay (I := I) X) {D : 
     nlinarith
   exact hcb.trans hscale
 
-
 theorem NetLimitData.hat_cover (hd : InjectivityRadiusDecay (I := I) X) {D : Real}
     (hD : 0 < D) (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
     (L : NetLimitData hd D P) (hre : hd.RealizesDistance) (pb : hd.PackingBound D)
@@ -305,7 +292,6 @@ theorem NetLimitData.hat_cover (hd : InjectivityRadiusDecay (I := I) X) {D : Rea
           (letI : MetricSpace (X.obj (L.φ k)).M := (P (L.φ k)).ms
            dist p c < 4 * L.lamInf γ) :=
   L.scaled_cover hd hD P hre pb r 4 (by norm_num)
-
 
 theorem NetLimitData.inner_cover (hd : InjectivityRadiusDecay (I := I) X) {D : Real}
     (hD : 0 < D) (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
@@ -329,7 +315,6 @@ def BInter (hd : InjectivityRadiusDecay (I := I) X) (D : Real)
     (letI : MetricSpace (X.obj k).M := (P k).ms
      ¬ Disjoint (Metric.ball x (5 * lamInf α)) (Metric.ball y (5 * lamInf β)))
 
-
 theorem BInter.symm (hd : InjectivityRadiusDecay (I := I) X) (D : Real)
     (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k)) (lamInf : Nat → Real)
     {a b k : Nat} (h : BInter hd D P lamInf a b k) :
@@ -338,7 +323,6 @@ theorem BInter.symm (hd : InjectivityRadiusDecay (I := I) X) (D : Real)
   refine ⟨y, x, hy, hx, ?_⟩
   intro hdisj
   exact hinter hdisj.symm
-
 
 theorem NetLimitData.binter_stable_tail
     (hd : InjectivityRadiusDecay (I := I) X) {D : Real}
@@ -359,7 +343,6 @@ theorem NetLimitData.binter_stable_tail
   · exact Filter.Eventually.of_forall fun _ _ => hinter
   · filter_upwards [hdisjoint] with k hk
     exact fun hmeet => (hk hmeet).elim
-
 
 theorem exists_stableNet (hd : InjectivityRadiusDecay (I := I) X) {D : Real}
     (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
@@ -384,7 +367,6 @@ theorem exists_stableNet (hd : InjectivityRadiusDecay (I := I) X) {D : Real}
     | true => exact Or.inl (hv.mono fun k hk => of_decide_eq_true hk)
     | false => exact Or.inr (hv.mono fun k hk => of_decide_eq_false hk)
 
-
 theorem NetLimitData.stable_subseq (hd : InjectivityRadiusDecay (I := I) X) {D : Real}
     (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
     (L : NetLimitData hd D P) {ψ : Nat -> Nat} (hψ : StrictMono ψ)
@@ -405,7 +387,6 @@ theorem NetLimitData.stable_subseq (hd : InjectivityRadiusDecay (I := I) X) {D :
   · exact Or.inr (by
       change ∀ᶠ k in atTop, ¬ BInter hd D P L.lamInf α β (L.φ (ψ k))
       exact hψ.tendsto_atTop.eventually h)
-
 
 theorem NetLimitData.rInf_close (hd : InjectivityRadiusDecay (I := I) X) {D : Real}
     (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k)) (L : NetLimitData hd D P)
@@ -440,7 +421,6 @@ theorem NetLimitData.rInf_close (hd : InjectivityRadiusDecay (I := I) X) {D : Re
     linarith
   exact le_of_tendsto_of_tendsto ((L.tendsto β).mono_left inf_le_left)
     (((L.tendsto α).mono_left inf_le_left).add_const _) hev
-
 
 theorem NetLimitData.nesting (hd : InjectivityRadiusDecay (I := I) X) {D : Real}
     (hD : 0 < D) (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
@@ -503,7 +483,6 @@ theorem NetLimitData.nesting (hd : InjectivityRadiusDecay (I := I) X) {D : Real}
     have h3 : (5 : Real) * L.lamInf β ≤ 5 * E2 * L.lamInf β := by nlinarith
     nlinarith [mul_pos (lt_of_lt_of_le zero_lt_one (hE1ge1.trans hE12)) hlamβpos]
 
-
 private theorem inter_count_radius_bound {d a b x y r e : Real}
     (hd : d < 5 * a + 5 * b) (ha : a / 2 ≤ x) (hb : b / 2 ≤ y)
     (hy : y ≤ e * x) (hx : x ≤ e * r) (he : 1 ≤ e) (hr : 0 ≤ r) :
@@ -535,7 +514,6 @@ private theorem inter_count_radius_bound {d a b x y r e : Real}
     _ = 20 * ((e * e) * r) := by ring
     _ ≤ 50 * ((e * e) * r) := mul_le_mul_of_nonneg_right (by norm_num) he2r
     _ = 50 * (e * e) * r := (mul_assoc _ _ _).symm
-
 
 theorem NetLimitData.inter_count (hd : InjectivityRadiusDecay (I := I) X) {D : Real}
     (hD : 0 < D) (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))

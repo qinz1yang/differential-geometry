@@ -2,13 +2,11 @@ import DifferentialGeometry.Analysis.InnerProductSpace.ProjectionGap
 import DifferentialGeometry.Topology.Manifold.Submersion
 import Mathlib.Geometry.Manifold.SmoothEmbedding
 
-/-! Geometric normal projectors of the unchanged embedded nearest-point target. -/
-
 set_option autoImplicit false
 noncomputable section
 open Set Metric
 open scoped ContDiff Manifold
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
 
@@ -75,4 +73,4 @@ theorem norm_actualZeroSetNormalProjector_sub_le [FiniteDimensional ℝ H]
     abel
   rwa [heq]
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

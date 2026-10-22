@@ -3,19 +3,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Kappa.KappaSee
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.SmallVol.Pre841E2ESeedWindowCXCW
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.SmallVol.Pre841E2ERegionalCXSK
 
-/-!
-# Pre841 data 存在定理：`hseedWin` 显式前提消去（O-CH11-SEEDWIN-P G3，后缀 `_C11SW`）
-
-`exists_pre841Data_of_retention_seedWindow_bridge_CXCW` 的同一 tower / native radius（同一证明链，
-经 `exists_blockData_nrBand_C11SW` 多导出 band 常值）；`hseedWin` 由 G2 producer 生产：
-* `exists_pre841Data_of_retention_fresh_C11SW`：`hseedWin` → 坏点 ceiling `hRle`（P6SEL
-  `selection_of_bad_sequence_P6X` 第 4 合取，`q n := N.params`）+ `hfresh`（只约束 crossing 支）；
-* `exists_pre841Data_of_retention_large_C11SW`：`hseedWin` → `∀ᶠ n, 1 ≤ r n`（无 seed-window 前提）；
-  consumer `exists_pre841Data_of_retention_rbar_C11SW`（hband 的 `r̄√t < r` 形）；
-* `exists_pre841Data_regional_of_retention_fresh_C11SW`：CXSK 同源 regional κ consumer 的同一替换。
-其余前提（`hradii / hwin / hdist`、seed 数据、retention/KDATA 条件）逐字保留，不在本车道。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -24,18 +11,16 @@ open Set Filter DifferentialGeometry MeasureTheory
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open GC.GeneralFlow
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery
 open scoped Manifold ContDiff ENNReal NNReal Topology
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- **fresh 形**：CXCW bridge 的 `hseedWin` 换成坏点 ceiling `R n ≤ nr(t n)⁻²` 与 `hfresh`
-（crossing `t − r²/2 ≤ a_k < t` 时旧块半径 `nr a_k ≤ r`）；同块支由 band 常值 + ratio 支付。 -/
 theorem exists_pre841Data_of_retention_fresh_C11SW (P : OrientedThreeStage.{u}) (g : P.Metric) :
-    ∃ (F : GC.Interface.RawSurgery P g)
+    ∃ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
       (N : Pre841NativeData_C11K (fun n => (F.tower.history n).toHistory)) (rad : ℕ → ℝ),
       (∀ k : ℕ, N.params.neckRadius ((3 : ℝ) ^ k) = rad (k + 1)) ∧
       (∀ (k : ℕ) (w : ℝ), (5 / 6 : ℝ) * 3 ^ k < w → w ≤ (5 / 6 : ℝ) * 3 ^ (k + 1) →
@@ -101,9 +86,8 @@ theorem exists_pre841Data_of_retention_fresh_C11SW (P : OrientedThreeStage.{u}) 
     hdomE hdomU hA hP3 hprof hacc₀ ind t p r hlate htime hsmall hvol aSeed haT hclock seedTrace s
     hst y R hR hradii hwin hdist hseedWin
 
-/-- **large 形**：`hseedWin` 换成 `∀ᶠ n, 1 ≤ r n`（`nr ≤ 1`，无 seed-window / crossing 前提）。 -/
 theorem exists_pre841Data_of_retention_large_C11SW (P : OrientedThreeStage.{u}) (g : P.Metric) :
-    ∃ (F : GC.Interface.RawSurgery P g)
+    ∃ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
       (N : Pre841NativeData_C11K (fun n => (F.tower.history n).toHistory)) (rad : ℕ → ℝ),
       (∀ k : ℕ, N.params.neckRadius ((3 : ℝ) ^ k) = rad (k + 1)) ∧
       (∀ (k : ℕ) (w : ℝ), (5 / 6 : ℝ) * 3 ^ k < w → w ≤ (5 / 6 : ℝ) * 3 ^ (k + 1) →
@@ -164,9 +148,8 @@ theorem exists_pre841Data_of_retention_large_C11SW (P : OrientedThreeStage.{u}) 
     hst y R hR hradii hwin hdist
     (eventually_seedWin_of_large_C11SW hnr1 htime hlarge)
 
-/-- **consumer（hband 路线）**：`∃ r̄ > 0, r̄√t < r` ⇒ large 形前提；Pre841 data 无 seed-window 前提。 -/
 theorem exists_pre841Data_of_retention_rbar_C11SW (P : OrientedThreeStage.{u}) (g : P.Metric) :
-    ∃ (F : GC.Interface.RawSurgery P g)
+    ∃ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
       (N : Pre841NativeData_C11K (fun n => (F.tower.history n).toHistory)) (rad : ℕ → ℝ),
       (∀ k : ℕ, N.params.neckRadius ((3 : ℝ) ^ k) = rad (k + 1)) ∧
       (∀ (k : ℕ) (w : ℝ), (5 / 6 : ℝ) * 3 ^ k < w → w ≤ (5 / 6 : ℝ) * 3 ^ (k + 1) →
@@ -225,11 +208,9 @@ theorem exists_pre841Data_of_retention_rbar_C11SW (P : OrientedThreeStage.{u}) (
   exact h hA hP3 hprof hacc₀ ind t p r hlate htime hsmall hvol aSeed haT hclock seedTrace s hst y R
     hR hradii hwin hdist (eventually_one_le_of_rbar_C11SW hrb hbr hlate)
 
-/-- **regional consumer（CXSK 同源）**：`exists_pre841Data_regional_of_retention_seedWindow_CXSK` 的
-`hseedWin` 同样换成 ceiling + `hfresh`；同一 `d` 与 `d.kappa` 的区域 κ 供给。 -/
 theorem exists_pre841Data_regional_of_retention_fresh_C11SW (P : OrientedThreeStage.{u})
     (g : P.Metric) :
-    ∃ (F : GC.Interface.RawSurgery P g)
+    ∃ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
       (N : Pre841NativeData_C11K (fun n => (F.tower.history n).toHistory)) (rad : ℕ → ℝ),
       (∀ k : ℕ, N.params.neckRadius ((3 : ℝ) ^ k) = rad (k + 1)) ∧
       (∀ (k : ℕ) (w : ℝ), (5 / 6 : ℝ) * 3 ^ k < w → w ≤ (5 / 6 : ℝ) * 3 ^ (k + 1) →
@@ -322,4 +303,4 @@ theorem exists_pre841Data_regional_of_retention_fresh_C11SW (P : OrientedThreeSt
     hev hdomK3 hdomE hdomU hA hP3 hprof hacc₀ ind t p r hlate htime hsmall hvol aSeed haT hclock
     seedTrace s hst y R hR hradii hwin hdist hseedWin
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

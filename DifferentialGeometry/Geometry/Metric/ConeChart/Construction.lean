@@ -51,7 +51,6 @@ private theorem bilinear_form_prod_eq_of_radial_pairing
   rw [hsplit u a, hsplit v b]
   simp only [map_add, add_apply, hangular u v, hleft, hright, hrr, add_zero, zero_add]
 
-
 omit [SigmaCompactSpace M] in
 private theorem inner_angular_of_distance_cone_coordinates
     {A : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A]
@@ -221,7 +220,6 @@ end
 end
 
 section
-
 
 noncomputable section
 

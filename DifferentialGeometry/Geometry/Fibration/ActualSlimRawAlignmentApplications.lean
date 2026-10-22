@@ -1,22 +1,12 @@
 import DifferentialGeometry.Geometry.Fibration.ActualSlimRawAlignment
 
-/-!
-# Consumers of SGP02 on the actual packets
-
-* `sgp02_increment`: the form SGP03 consumes — on the SAME thresholds, the raw increments of a
-  listed chart and of the reference chart agree up to the sign:
-  `|s_j(u_j x − u_j y) − a_j(u_i x − u_i y)| < 2E` for `x, y ∈ B(i, 30Lρ(i))`.
-* `coisometry_fin_one_neg_SGP`: the sign kernel on the explicit coisometry `−id` of `ℝ¹` returns
-  `a = −1`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Metric
 open scoped Manifold ContDiff
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -26,8 +16,6 @@ local notation "E1" => EuclideanSpace ℝ (Fin 1)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-/-- **Consumer of `sgp02_row`**: raw increments agree up to the sign `a_j`, with error `2E`, on the
-same thresholds. -/
 theorem sgp02_increment {Δ β₂ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1) (hE : 0 < E) :
     ∃ Lc η₀ : ℝ, 0 < Lc ∧ 0 < η₀ ∧
       ∀ (X : Type) [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
@@ -63,7 +51,6 @@ theorem sgp02_increment {Δ β₂ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂)
     _ < E + E := add_lt_add h1 h2
     _ = 2 * E := by ring
 
-/-- **Consumer of the sign kernel**: the coisometry `−id` of `ℝ¹` is the sign `−1`. -/
 theorem coisometry_fin_one_neg_SGP :
     ∃ a : ℝ, a = -1 ∧ ∀ t : ℝ,
       (-ContinuousLinearMap.id ℝ E1) (realFinOneIso_SGP t) = realFinOneIso_SGP (a * t) := by

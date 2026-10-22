@@ -1,16 +1,15 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.RadialTorusSlimFaces
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.RadialTorusSlimFaces
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
-open GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold.Assembly.FC39P0.X135Radial
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X135Radial
 
 local instance carrierCharts_SlimCoresX135 :
     ChartedSpace (EuclideanHalfSpace 3) carrier.Carrier := by
@@ -35,7 +34,7 @@ def radialZeros : ZeroDomains carrier where
   range_eq := fun i => Fin.elim0 i
   model := fun i => Fin.elim0 i
 
-def slimModel : Assembly.SlimModel slimPiece := .torusInterval slimProduct
+def slimModel : GraphManifold.SlimModel slimPiece := .torusInterval slimProduct
 
 def slimLowerDefiner (p : carrier.Carrier) : ℝ := -(1 / 2 : ℝ) - height p
 
@@ -111,7 +110,7 @@ theorem slim_cusp_shared : slimPiece.map '' (slimModelFace false).1 =
   rw [cuspEnd_map_range]
   rfl
 
-def radialSlimModel (_ : Fin 1) : Assembly.SlimModel slimPiece := slimModel
+def radialSlimModel (_ : Fin 1) : GraphManifold.SlimModel slimPiece := slimModel
 
 def radialSlimKind (e : SlimEnd radialSlimModel) : Option (NeighbourFace radialZeros
     radialCuspCores) :=
@@ -168,4 +167,4 @@ def radialSlims : SlimPiecesV2 carrier radialZeros radialCuspCores where
     exact slimLower_level
   endFn_eq := fun _ => slimLower_near_eq
 
-end GC.GraphManifold.Assembly.FC39P0.X135Radial
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X135Radial

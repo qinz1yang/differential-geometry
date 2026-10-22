@@ -71,7 +71,6 @@ theorem expJacobianDensity_eq_paramDensity
   exact congrArg (fun z : TangentBundle I M => (z.snd : E))
     (congrFun (intrinsicJacobi_eq_radialJacobiField g hEnorm p v (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i)) t)
 
-
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 omit [CompleteSpace E] [T2Space (TangentBundle I M)] in

@@ -3,25 +3,6 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFol
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsFoldCore
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldBijective
 
-/-!
-# The one-cone fold with its Jordan core replaced
-
-Lane A4b2 (design `docs/geometrization/handoffs/20261004-design-a4-cone-fold.md`, §7 and
-erratum 7). In the disc chart `coreMap` of the core, the assembled fold `E = foldE p` composed with
-`coreInv` is smooth, has nonzero Jacobian and is injective on the annulus
-`85/1000 < ‖w‖ < 89/1000` (outside the inner core the local forms of `foldE_local` apply; the
-annulus lies in the open triangle; `foldE` is injective on the triangle). For `hout` take
-`w₀ = 88/1000` and `S = E(coreOut) ∪ ray`, where `coreOut` (the triangle outside the closed chart
-disc of radius `87/1000`) is preconnected and the outward ray starts at the image of a point
-high in the cusp `∞`, whose modulus `outerProfile y` exceeds the maximum of `‖E‖` on the core
-circle. K16f's `exists_core_replacement` then gives a plane diffeomorphism `Q` equal to
-`E ∘ coreInv` near the circle; `foldCore` is `Q ∘ coreMap` on the open chart disc of radius
-`87/1000` and `E` elsewhere (`exists_foldCore`). Every point outside the open target is on an
-unbounded preconnected set missing the open target (rays, as in K16f's `foldMap_outside_ray`), so
-`Q` maps the core disc into the open target; the core circle is mapped into the open target
-because `E` is a local diffeomorphism there.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -29,7 +10,7 @@ noncomputable section
 open Complex Filter Set Metric
 open scoped ComplexConjugate ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 open ConeLayout
 
@@ -447,4 +428,4 @@ end Core
 
 end ConeShape
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

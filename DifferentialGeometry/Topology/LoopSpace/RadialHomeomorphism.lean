@@ -1,15 +1,11 @@
 import DifferentialGeometry.Topology.LoopSpace.RadialExtension
 
-
-
 noncomputable section
 
 open Set Metric
 open scoped NNReal
 
 namespace DifferentialGeometry.Topology
-
-
 
 def radialDiskHomeomorph (F : Circle ≃ₜ Circle) {K L : ℝ≥0}
     (hF : LipschitzWith K F) (hF' : LipschitzWith L F.symm) : closedDisk ≃ₜ closedDisk where
@@ -44,8 +40,6 @@ theorem radialDiskHomeomorph_symm_lipschitz (F : Circle ≃ₜ Circle) {K L : �
   intro z w
   exact radialExtension_lipschitz hF' z w
 
-
-
 def geometricCircleHomeomorph (ψ : loopCircle ≃ₜ loopCircle) : Circle ≃ₜ Circle :=
   ((AddCircle.homeomorphCircle (T := (1 : ℝ)) one_ne_zero).symm.trans ψ).trans
     (AddCircle.homeomorphCircle (T := (1 : ℝ)) one_ne_zero)
@@ -63,8 +57,6 @@ theorem geometricCircleHomeomorph_boundary (ψ : loopCircle ≃ₜ loopCircle) (
 theorem geometricCircleHomeomorph_symm (ψ : loopCircle ≃ₜ loopCircle) :
     (geometricCircleHomeomorph ψ).symm = geometricCircleHomeomorph ψ.symm := rfl
 
-
-
 theorem geometricCircleHomeomorph_lipschitz (ψ : loopCircle ≃ₜ loopCircle) {K : ℝ≥0}
     (hψ : LipschitzWith K ψ) : ∃ C : ℝ≥0, LipschitzWith C (geometricCircleHomeomorph ψ) := by
   have hb : LipschitzWith ⟨2 * Real.pi, by positivity⟩ (fun θ : loopCircle => AddCircle.toCircle θ) :=
@@ -78,8 +70,6 @@ theorem geometricCircleHomeomorph_lipschitz (ψ : loopCircle ≃ₜ loopCircle) 
       (ψ ((AddCircle.homeomorphCircle one_ne_zero).symm w))) ≤ _
   rw [AddCircle.homeomorphCircle_apply, AddCircle.homeomorphCircle_apply]
   exact h z w
-
-
 
 theorem exists_radial_disk_reparametrization (ψ : loopCircle ≃ₜ loopCircle) {K L : ℝ≥0}
     (hψ : LipschitzWith K ψ) (hψ' : LipschitzWith L ψ.symm) :

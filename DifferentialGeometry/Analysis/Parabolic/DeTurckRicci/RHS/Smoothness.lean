@@ -10,7 +10,8 @@ import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Local.Formula
 import DifferentialGeometry.Geometry.Curvature.Riemann.Ricci
 import DifferentialGeometry.Geometry.Curvature.Riemann.Defs
 import Mathlib.Geometry.Manifold.ContMDiff.Basic
-open DifferentialGeometry.PDE.RicciFlow
+
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 
 open DifferentialGeometry.Geometry.Connection
@@ -18,11 +19,11 @@ namespace DifferentialGeometry.Analysis.Parabolic
 
 open Bundle
 open scoped Manifold ContDiff
-open DifferentialGeometry.PDE
+open DifferentialGeometry
 
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.PDE.DeTurck
+open DifferentialGeometry.RicciFlow.DeTurck
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -132,7 +133,7 @@ theorem lieDerivMetric_chart_basis_contMDiffOn
         + g.inner b (S i b)
             ((LeviCivita (I := I) g).toFun (fun b : M => W b) b (S j b)) := by
     intro b
-    exact DifferentialGeometry.PDE.RicciFlow.Pullback.cartan_formula_for_lie_deriv_metric
+    exact DifferentialGeometry.RicciFlow.Pullback.cartan_formula_for_lie_deriv_metric
       (I := I) g W b (S i b) (S j b)
   have h_pair_S_smooth : ContMDiff I 𝓘(ℝ, ℝ) ∞
       (fun b : M => lieDerivMetric (I := I) g W b (S i b) (S j b)) := by
@@ -204,7 +205,7 @@ theorem combine_smoothness_of_summands
           (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x) (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j x))
       (chartAt H α).source := by
   set W : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ :=
-    DifferentialGeometry.PDE.DeTurck.deTurckVF (I := I)
+    DifferentialGeometry.RicciFlow.DeTurck.deTurckVF (I := I)
       (smoothRiemannianMetricToInfty (I := I) g)
       (smoothRiemannianMetricToInfty (I := I) g_bg) with hW_def
   have hRic : ContMDiffOn I 𝓘(ℝ, ℝ) ∞
@@ -256,7 +257,7 @@ omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
 theorem deTurckRicciRHS_isSmoothQuasilinear [I.Boundaryless]
     (g_bg : SmoothRiemannianMetric I M) :
-    IsSmoothQuasilinearMetricRHS (I := I)
+    QuasiLinear.IsSmoothQuasilinearMetricRHS (I := I)
       (deTurckRicciRHS (I := I) g_bg) := by
   refine ⟨?_, ?_⟩
   · intro g α i j

@@ -1,21 +1,16 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CollarGermAdapter
 
-/-!
-Topology of the actual abstract torus-pairing quotient. The closed quotient map gives a countable
-basis through finite unions of source basis elements, and is an open embedding off the seam cores.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Topology TopologicalSpace
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff
 
 universe u
 
-namespace GC.GraphManifold.TorusPairing
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.TorusPairing
 
 variable {C : CompactCarrier.{u}}
 
@@ -110,4 +105,4 @@ theorem surgery_quotientMap_isOpenEmbedding (P : TorusPairing C)
     change IsOpen ((fun x : U => @Quotient.mk' C.Carrier P.gluing.setoid x.val) '' A)
     simpa only [Set.image_image, Function.comp_def] using hopen
 
-end GC.GraphManifold.TorusPairing
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.TorusPairing

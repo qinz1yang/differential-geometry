@@ -3,15 +3,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.TracedRe
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.TracedRegionAncientLimitNeckAlternatives_P6L
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionTimeZeroScalarBound
 
-/-!
-# 基点时刻一致曲率界（深度 schedule）的 **block 形**（O-CH11-P6ANCH2 G2，后缀 `_P6L2`）
-
-`exists_subseq_scalar_le_on_normalized_balls_of_depth_schedule_P6L` 的逐字副本，唯一改动：`hwit` 由
-`∀ D T` 换成 block 形 `∀ k, ∀ᶠ n, …(k + 3, τ k)…`（证明体本来只在 schedule 的第 `k` 块
-`(k + 3, τ k)` 取值，即 `htraced k` 的半径 / 深度）。private 引理照抄为 `_P6L2`。用途：条件形 driver
-（`CrossingDepthExtension2_P6L2`）的初始正深度只在已有 traced region 的 `(k + 3, τ k)` 上要 witness。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -20,7 +11,7 @@ open Set Filter
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric
 open scoped Manifold ContDiff NNReal Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open private ObservedHistory.scaleMetric_restrictOpen
   ObservedHistory.isCompact_riemannianClosedBallOf_restrictOpen
@@ -142,8 +133,6 @@ private theorem neck_slice_accuracy_bounds_P6L2 {η : ℝ} (hη : 0 < η) :
   · have hle : min (η / 2) (1 / 44) ≤ (1 / 44 : ℝ) := min_le_right _ _
     linarith only [hle]
 
-/-- **基点时刻一致曲率界（局部化）**：深度 schedule traced regions + 基点种子体积 + trace-local
-κ / pinching / witness ⇒ 子列上 `B(y, A/√R)` 内 `R ≤ C₀ R`（`C₀` 与 `A` 无关）。 -/
 theorem exists_subseq_scalar_le_on_normalized_balls_of_depth_schedule_P6L2
     (H : ℕ → ObservedHistory.{u}) (t : ∀ n, Icc (0 : ℝ) (H n).horizon)
     (y : ∀ n, ((H n).stageAt (t n)).Carrier) (R : ℕ → ℝ) (hR : ∀ n, 0 < R n)
@@ -314,7 +303,6 @@ theorem exists_subseq_scalar_le_on_normalized_balls_of_depth_schedule_P6L2
       ((Real.lt_sqrt hxnn).mpr (hqWsq.trans_lt hqz))
     have hqs' : qs m ≤ R m * qW :=
       (hqs m).trans (mul_le_mul_of_nonneg_left hqWs (hR m).le)
-    -- 局部化：survivor 点形 witness 由 trace-local `hwit` 经 survivor maps 的 backward trace 给出
     have hWset' : (W k m : Set ((H m).stageAt (t m)).Carrier) =
         riemannianBallOf (scaleMetric (R m) (hR m)
           ((H m).stageMetric ((H m).activeStage (t m)) (t m))) (y m) ((k + 3 : ℕ) : ℝ) := hWset
@@ -378,4 +366,4 @@ theorem exists_subseq_scalar_le_on_normalized_balls_of_depth_schedule_P6L2
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -1,28 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6J10WireCeilP6JW
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6WindowScaleP6HS
 
-/-!
-# J10WIRE2 G2：hsurvive 链的 `hscale` 槽接 HSCALE 装配（O-CH11-J10WIRE2，后缀 `_P6JW2`）
-
-J10WIRE G1 `RetainedCoreHistory.hsurvive_noJ10_firstExit_P6JW` 的 PROVISIONAL binder `hscaleX`
-（窗口内每个 event `2·max{3/r², 2·Q_b·R_n} < static neck.scale`，**∀ n**）换成 HSCALE 的装配输入：
-* `ObservedHistory.hceil_of_firstExit_extendAt_ev_P6JW2`（G2a）：J10WIRE G1″
-  `hceil_of_firstExit_extendAt_P6JW` 的副本，`hscale` 只要求 `∀ᶠ n`（结论本来就是 `∀ᶠ n`，
-  `filter_upwards` 多吃一项）。HSCALE 只给 ∀ᶠ 形，故需此副本。
-* **`RetainedCoreHistory.hsurvive_noJ10_firstExit_windowNeck_P6JW2`**（G2，PROVISIONAL）：结论与其余 binder
-  **逐字**同 J10WIRE G1；`hscaleX` ⇐ HSCALE G1c `hscale_eventually_of_windowNeck_P6HS`
-  （`H := Hs`、`p := qX`、`a := aSeed`、`r_n := r`、`Q_b := max (max Cball Cg) 1`），输入：
-  - `hΛX : ∀ n, (qX n).recenterConstant ≤ Λ`（records 参数族一致有界，owner = records / P6GEO）；
-  - `hδWX`：窗口 δ 一致小（`∀ ε > 0, ∀ᶠ n`，窗口内 event 时刻 `(qX n).delta ≤ ε`；producer =
-    HRECDELTA `hδlim` + `eventually_windowDelta_le_P6HS` / `_rescale_P6HS`，δ 函数与 n 无关时直接给）；
-  - 合同 **`hWX : ∀ᶠ n, WindowNeckScaleBudget_P6HS (Hs n) (qX n) (T₀X n) (aSeed n) (R n)`**（显式，owner =
-    selection / P6GEO records；`not_windowBudget_of_TnLine_P6HS` 说明 Tn 行推不出它）；
-  - `3/r²` 项（`3/r² ≤ 2·Q_b·R_n`）由 `R_n → ∞`（`hRlim`）内部付，不是 binder。
-单位：hsurvive 链在 Ho 单位（`R_n = R(G n, t n, y n) → ∞`，`Hs n = extendAt`，未重标度），故用 HSCALE 的
-一般序列形 G1c，不用 K 单位 `hscale_eventually_rescale_P6HS`（后者在 G1 塔层用）。
-非循环：不含 J10（`qcan < R`）、`hslabW`、`hstopX`、`hdistW`、`isTracedRegion` 前提。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -30,18 +8,16 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 namespace ObservedHistory
 
-/-- **G2a（`_P6JW2`，PROVISIONAL：CXJD / CXJF2 族；`hscale` 改 ∀ᶠ）**：J10WIRE G1″
-`hceil_of_firstExit_extendAt_P6JW` 的副本，唯一改动：`hscale` 只要求最终成立（`filter_upwards` 多吃一项）。 -/
 theorem hceil_of_firstExit_extendAt_ev_P6JW2 {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg Cball Qb r : ℝ}
     {s t : ℕ → ℝ} {H : ℕ → RetainedCoreHistory.{u}}
     {G : ∀ n, ((H n).stage (Fin.last (H n).eventCount)).IncomingSlab
@@ -56,7 +32,7 @@ theorem hceil_of_firstExit_extendAt_ev_P6JW2 {eps C1' C2' : ℝ} {Ctime' : ℝ�
     (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
     (pT : ∀ n, ((Kh n).stageAt (Tn n)).Carrier)
-    (hsmall : ∀ n, GC.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) r)
+    (hsmall : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) r)
     (hclock : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - r ^ 2)
     (seedTrace : ∀ n, BackwardPointTrace (Kh n) ((Kh n).activeStage (aSeed n))
       ((Kh n).activeStage (Tn n)) ((Kh n).activeStage_mono (haT n)) (pT n))
@@ -143,9 +119,6 @@ end ObservedHistory
 
 namespace RetainedCoreHistory
 
-/-- **G2（`_P6JW2`，PROVISIONAL：CXJD / CXJF2 族 + HSCALE 装配输入 `hΛX`、`hδWX` + 合同 `hWX`）**：
-J10WIRE G1 `hsurvive_noJ10_firstExit_P6JW` 的 `hscaleX` 槽由 HSCALE
-`hscale_eventually_of_windowNeck_P6HS` 付（`3/r²` 项由 `R → ∞` 内部付）；其余 binder 与结论逐字。 -/
 theorem hsurvive_noJ10_firstExit_windowNeck_P6JW2
     {Ctime Ctime' : ℝ≥0} {phi : ℝ → ℝ} {eps C1' C2' Cg Cball r : ℝ}
     (hphi : Perelman.AdmissiblePinchingFunction phi)
@@ -197,7 +170,7 @@ theorem hsurvive_noJ10_firstExit_windowNeck_P6JW2
     (Tn aSeed : ∀ n, Icc (0 : ℝ) (Hs n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, ts n ≤ Tn n) (has : ∀ n, aSeed n ≤ ts n)
     (pT : ∀ n, ((Hs n).stageAt (Tn n)).Carrier)
-    (hsmall : ∀ n, GC.LongTime.hasSmallParabolicCurvature (Hs n) (Tn n) (pT n) r)
+    (hsmall : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Hs n) (Tn n) (pT n) r)
     (hclock : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - r ^ 2)
     (seedTrace : ∀ n, BackwardPointTrace (Hs n) ((Hs n).activeStage (aSeed n))
       ((Hs n).activeStage (Tn n)) ((Hs n).activeStage_mono (haT n)) (pT n))
@@ -259,4 +232,4 @@ theorem hsurvive_noJ10_firstExit_windowNeck_P6JW2
 
 end RetainedCoreHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -2,18 +2,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SliceBCBDShi
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SliceBCBDR4FineRU
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6DepthR4AssembleP6DP4E
 
-/-!
-# R4 中心 kernel 的逐 `n` FRESH + 天花板形，及 E1 底座 hcomp 导出（O-CH11-HCEILT G1，后缀 `_HCT`）
-
-lead R41 (a′)：R4 中心 hK 在 driver 内付。
-* `sliceBCBD_kernel_R4center_seq_HCT`（PROVED）：G8 的 R4 换算 + G9S ShiftSeq（逐 `n` FRESH、
-  `hceil` 代 `hsepT / hsep4`、eventually `hacc / hrad / hord / hTκ`）。
-* `sliceBCBD_kernel_R4center_fine_seq_HCT`（PROVED）：RECUP G2 的 fine-records 孪生（反证子列）。
-  因子 2（R4 中心 `R′ < 2R ≤ 2ρ̂⁻²`）由调用方取 `ρs := ρ̂/√2` 吸收（`ρs⁻² = 2ρ̂⁻²`），本文件无常数改动。
-* `exists_R4_center_family_hcomp_HCT`（PROVED）：E1 底座逐字 + 输出 hcomp。
-无新 binder / Prop。生成器 build-logs/scratch/O-CH11-HCEILT/gen/genA.py。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -21,21 +9,17 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Integral.Measure DifferentialGeometry.Geometry.Collapse
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 namespace ObservedHistory
 
-/-- **R4 中心 guarded 切片 BCBD，逐 `n` FRESH + 天花板形（`_HCT`，PROVED ⇐ G9S ShiftSeq）**：
-G8 `sliceBCBD_kernel_R4center_G_A2B` 的 R4 换算（`Rt`、`hcmpL`、`Lt`、`hgood′`）套在
-`sliceBCBD_kernel_fresh_sep_noProtC_alignedG_seq_ev_G9S` 上：`hsepT / hsep4` 换天花板 `hceil`，
-`hRlt` 换 `hRle`，FRESH 参数逐 `n`。 -/
 theorem sliceBCBD_kernel_R4center_seq_HCT
     {ε C1' C2' : ℝ} {Ctime' : ℝ≥0} (hεcone : ε ≤ coneAccuracy) (hC20 : 0 ≤ C2')
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {θ₀ : ℝ} (hθ₀ : 0 < θ₀)
@@ -81,7 +65,7 @@ theorem sliceBCBD_kernel_R4center_seq_HCT
         (Kh n).HasSpatialCanonicalTimeControl ε C1' C2' Ctime' v z)
     (hwin : ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, (aSeed n : ℝ) ≤ σ n - T / Rt n)
     {r : ℝ} (hr : 0 < r)
-    (hsmall : ∀ n, GC.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) r)
+    (hsmall : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) r)
     (hclock : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - r ^ 2)
     (a₀ : ℕ → ℝ) (ha₀ : ∀ n, 0 ≤ a₀ n)
     (hpin : ∀ n (s : Icc (0 : ℝ) (Kh n).horizon)
@@ -208,9 +192,6 @@ theorem sliceBCBD_kernel_R4center_seq_HCT
     (hnrS := hnrS) (hwinF := hwinF') (hgate := hgate) (ρs := ρs) (hceil := hceil)
     (hsepρ := hsepρ) (hpre1 := hpre1) (hpre2 := hpre2)
 
-/-- **R4 中心 fine-records 形（`_HCT`，PROVED ⇐ `sliceBCBD_kernel_R4center_seq_HCT`）**：RECUP G2
-`sliceBCBD_kernel_R4center_fine_RU` 的逐字孪生，callee 换逐 `n` FRESH + 天花板形；`hsepT / hsep4`
-换 `hceil`（`ρs′` 平移使阈值逐字），`hRlt` 换 `hRle`。 -/
 theorem sliceBCBD_kernel_R4center_fine_seq_HCT
     {ε C1' C2' : ℝ} {Ctime' : ℝ≥0} (hεcone : ε ≤ coneAccuracy) (hC20 : 0 ≤ C2')
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {θ₀ : ℝ} (hθ₀ : 0 < θ₀)
@@ -259,7 +240,7 @@ theorem sliceBCBD_kernel_R4center_fine_seq_HCT
         (Kh n).HasSpatialCanonicalTimeControl ε C1' C2' Ctime' v z)
     (hwin : ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, (aSeed n : ℝ) ≤ σ n - T / Rt n)
     {r : ℝ} (hr : 0 < r)
-    (hsmall : ∀ n, GC.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) r)
+    (hsmall : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) r)
     (hclock : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - r ^ 2)
     (a₀ : ℕ → ℝ) (ha₀ : ∀ n, 0 ≤ a₀ n)
     (hpin : ∀ n (s : Icc (0 : ℝ) (Kh n).horizon)
@@ -389,8 +370,6 @@ theorem sliceBCBD_kernel_R4center_fine_seq_HCT
 
 end ObservedHistory
 
-/-- **E1 底座孪生（`_HCT`，PROVED）**：`exists_R4_center_family_P6DP4E` 逐字，输出加 R4 hcomp
-（`d_t(O, y′) ≤ d_σ(O, y) + 1/√R`，原证明的局部 `hcomp`）。 -/
 theorem exists_R4_center_family_hcomp_HCT :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
     ∀ {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} (K : ℕ → RetainedCoreHistory.{u})
@@ -476,7 +455,6 @@ theorem exists_R4_center_family_hcomp_HCT :
   intro eps C1' C2' Ctime' K i q rec Tn aSeed σ haT hsT has p seedTrace y R Λ hR hΛ hasl hσ hf hl
     hOld hcan hacc hm hDm hseed hysc hgood Bad hbad
   choose pm wp hwp hcr hfreq using hbad
-  -- good set per k: the R4 hcomp (δ = 1/√R), closeness, lateness w.r.t. aSeed and the slab start
   have hgoodset : ∀ k, ∀ᶠ t' in 𝓝[<] (K k).time (i k).succ,
       (∀ (tt : Icc (0 : ℝ) (K k).toHistory.horizon), (tt : ℝ) = t' →
         ∀ (hat : aSeed k ≤ tt) (hts : tt ≤ σ k) (yy : ((K k).toHistory.stageAt tt).Carrier),
@@ -530,8 +508,4 @@ theorem exists_R4_center_family_hcomp_HCT :
   exact ObservedHistory.hgood_center_transport_seq_P6DP4D (fun k => (K k).toHistory) Tn aSeed σ t
     haT hsT has hat hts p seedTrace y y' hR hΛ hclose hgood hcomp
 
-/-- consumer：签名稳定。 -/
-example : type_of% @ObservedHistory.sliceBCBD_kernel_R4center_fine_seq_HCT :=
-  @ObservedHistory.sliceBCBD_kernel_R4center_fine_seq_HCT
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

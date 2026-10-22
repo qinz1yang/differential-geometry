@@ -2,36 +2,25 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6DistLargeWin
 
 set_option autoImplicit false
 
-/-!
-# MTRS G2：hdistLA 槽 ⇐ hTRs 槽（conj1 带天花板）CH2_HPC 孪生（后缀 `_MTR`）
-
-材料：W10 `_C2` 草稿 `P6DistLargeWinGateHTP_C2`（HTP 的 CH2 克隆，无 DELIVERIES 块）复制后改名；原草稿不动。
-
-`hdistLA_win_of_TRs_gate_hcol_HCTD_CH2_HPC` 逐字，只改：hTRs 槽前提的 conj1 在 `∀ i` 前加天花板
-`R k ≤ ρ̃(Tn k)⁻²`；唯一消费点（hfamT 回调，gate 作用域）传该回调自带的同一 `hceil`（同 `q`、同 `c`、同 `Tn`）。
-结论 hdistLA 槽逐字不变。生成器 build-logs/scratch/O-CH11-MTRS/gen/gD.py。
--/
-
 noncomputable section
 open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold NNReal Topology ContDiff ENNReal
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
-open GC.GeneralFlow (ClosedBirthConstants)
-open GC.LongTime.Ch11 (p6CoarseC_C11GT6 p6FineEta_C11GT6 p6FineEta_pos_C11GT6 epsW_CXOU2)
-open GC.LongTime.Ch11 (BlockTower_C11W capWindowRadius_C11E FineOf_C11G2 BudgetCertificate_C11GT2
+open DifferentialGeometry.RicciFlow.Surgery (ClosedBirthConstants)
+open DifferentialGeometry.RicciFlow.LongTime (p6CoarseC_C11GT6 p6FineEta_C11GT6 p6FineEta_pos_C11GT6 epsW_CXOU2)
+open DifferentialGeometry.RicciFlow.LongTime (BlockTower_C11W capWindowRadius_C11E FineOf_C11G2 BudgetCertificate_C11GT2
   SameConstructionRetentionSupplyPlus_C11GT6 chainDiagonal_C11A C1P6_C11GT6 C2P6_C11GT6
   p6X1HN_CH2 p6X2HN_CH2 p6CtimeHN_CH2 p6BadCH2_CH2 htransMBadHN_CH2)
 open Perelman.CanonicalNeighborhood.FiniteHorn
-open GC.LongTime.Ch11 (p6CoarseCH2_CH2 one_le_p6CoarseCH2_CH2 p6CoarseC_le_p6CoarseCH2_CH2)
+open DifferentialGeometry.RicciFlow.LongTime (p6CoarseCH2_CH2 one_le_p6CoarseCH2_CH2 p6CoarseC_le_p6CoarseCH2_CH2)
 
-/-- **hdistLA ⇐ hTRs（conj1 带天花板）（`_MTR`，PROVISIONAL[`hTRs`]）**。 -/
 theorem hdistLA_win_of_TRs_gate_MTR :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
     ∀ (P : OrientedThreeStage.{u}) (g : P.Metric)
@@ -44,12 +33,12 @@ theorem hdistLA_win_of_TRs_gate_MTR :
       (∀ j, BudgetCertificate_C11GT2 pB.recenterConstant Γf.Ctime j
         (T.block j) (T.lookahead j) (T.request j)) →
       SameConstructionRetentionSupplyPlus_C11GT6 T →
-      ∀ (F : GC.Interface.RawSurgery P g) (q : CutoffParameters), F.tower = T.toChain.tower →
+      ∀ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters), F.tower = T.toChain.tower →
       (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A T.toChain).delta t ∧
         q.neckRadius t = (chainDiagonal_C11A T.toChain).neckRadius t) →
       pB.modelAccuracy ≤ εP6 Γ Γf → capWindowRadius_C11E + 1 ≤ pB.modelRadius →
       2 ≤ pB.modelOrder →
-      GC.LongTime.Ch11.collarAdmitsAllOrders_C11E.{u} pB.fixed.collarLength pB.fixed.collar_pos →
+      DifferentialGeometry.RicciFlow.LongTime.collarAdmitsAllOrders_C11E.{u} pB.fixed.collarLength pB.fixed.collar_pos →
       ∀ {ε C1 C2 : ℝ} {Ctime : ℝ≥0}, ε = Γ.epsilon →
       C1 = C1P6_C11GT6.{u} p6X1HN_CH2.{u} Γ →
       C2 = C2P6_C11GT6.{u} p6X2HN_CH2.{u} Γ →
@@ -77,7 +66,7 @@ theorem hdistLA_win_of_TRs_gate_MTR :
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
@@ -118,7 +107,7 @@ theorem hdistLA_win_of_TRs_gate_MTR :
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
           (∀ k, ENNReal.ofReal (Aseed⁻¹ * 1 ^ 3) ≤
             riemannianVolumeMeasure ThreeModel ((Kh k).stageAt (Tn k)).Carrier
               ((Kh k).stageMetric ((Kh k).activeStage (Tn k)) (Tn k))
@@ -174,12 +163,12 @@ theorem hdistLA_win_of_TRs_gate_MTR :
       (∀ j, BudgetCertificate_C11GT2 pB.recenterConstant Γf.Ctime j
         (T.block j) (T.lookahead j) (T.request j)) →
       SameConstructionRetentionSupplyPlus_C11GT6 T →
-      ∀ (F : GC.Interface.RawSurgery P g) (q : CutoffParameters), F.tower = T.toChain.tower →
+      ∀ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters), F.tower = T.toChain.tower →
       (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A T.toChain).delta t ∧
         q.neckRadius t = (chainDiagonal_C11A T.toChain).neckRadius t) →
       pB.modelAccuracy ≤ εP6 Γ Γf → capWindowRadius_C11E + 1 ≤ pB.modelRadius →
       2 ≤ pB.modelOrder →
-      GC.LongTime.Ch11.collarAdmitsAllOrders_C11E.{u} pB.fixed.collarLength pB.fixed.collar_pos →
+      DifferentialGeometry.RicciFlow.LongTime.collarAdmitsAllOrders_C11E.{u} pB.fixed.collarLength pB.fixed.collar_pos →
       ∀ {ε C1 C2 : ℝ} {Ctime : ℝ≥0}, ε = Γ.epsilon →
       C1 = C1P6_C11GT6.{u} p6X1HN_CH2.{u} Γ →
       C2 = C2P6_C11GT6.{u} p6X2HN_CH2.{u} Γ →
@@ -193,7 +182,7 @@ theorem hdistLA_win_of_TRs_gate_MTR :
             (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
           ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
             (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-            (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+            (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
             (∀ k, ENNReal.ofReal (Aseed⁻¹ * 1 ^ 3) ≤
               riemannianVolumeMeasure ThreeModel ((Kh k).stageAt (Tn k)).Carrier
                 ((Kh k).stageMetric ((Kh k).activeStage (Tn k)) (Tn k))
@@ -253,13 +242,13 @@ theorem hdistLA_win_of_TRs_gate_MTR :
     pB Γ Γf hfine hs hW Cdist εReserve T hcert hS F q hF hq hacc hrad hord hcol ε C1 C2 Ctime
     hε hC1 hC2 hCt
   obtain ⟨pF, records, hprad, hpord, hpacc, hpq, hcan, hlink, hradl, hold, hδ, hrec⟩ :=
-    GC.LongTime.Ch11.exists_records_of_prepared_chain_v3_C12R T.toChain F hF q hq
+    DifferentialGeometry.RicciFlow.LongTime.exists_records_of_prepared_chain_v3_C12R T.toChain F hF q hq
   obtain ⟨hsep, hcon⟩ := hTRs hfine hs hW Cdist εReserve T
     hcert hS F q hF hq hacc hrad hord hcol hε hC1 hC2 hCt
     pF records hprad hpord hpacc hpq hcan hlink hradl hold hδ hrec
   have hC2' : 1 ≤ C2 := by
     rw [hC2]
-    exact GC.LongTime.Ch11.one_le_C2P6_C11GT6.{u} p6X2HN_CH2.{u} Γ
+    exact DifferentialGeometry.RicciFlow.LongTime.one_le_C2P6_C11GT6.{u} p6X2HN_CH2.{u} Γ
   have hte : StandardCap.transitionEnd + 10 < capWindowRadius_C11E + 1 := by
     have := StandardCap.transitionEnd_pos
     unfold capWindowRadius_C11E
@@ -289,4 +278,4 @@ theorem hdistLA_win_of_TRs_gate_MTR :
       ind c hc Tn pT hTc aSeed haT hclock hone hsm seedTrace σ y R hsT has L hRdef hRpos hRr hL
       hsel hgood haS hTnS hroom hradii hceilG i hi T hT C hC).mono
     fun k hk e _ b hlt => hk e b hlt
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

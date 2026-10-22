@@ -8,9 +8,7 @@ import Mathlib.Analysis.Normed.Operator.NormedSpace
 import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.PiProd
 import Mathlib.Topology.Algebra.Module.FiniteDimension
 
-
 noncomputable section
-
 
 open Bundle Set IsManifold ContinuousLinearMap
 open scoped Manifold Topology Bundle ContDiff BigOperators Matrix
@@ -384,7 +382,6 @@ lemma chartLowerAllUpperIndices_model_smul
     smul_apply, smul_apply]
 
 section Smoothness
-
 
 private noncomputable def chartLowerEvalBasisLinear (n : ℕ) :
     Tensor0SModel n ℝ E →ₗ[ℝ]

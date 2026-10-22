@@ -3,7 +3,6 @@ import Mathlib.Analysis.Calculus.ContDiff.RCLike
 import Mathlib.Topology.Algebra.MetricSpace.Lipschitz
 import Mathlib.Topology.Compactness.LocallyCompact
 
-
 noncomputable section
 
 namespace LocallyLipschitzOn

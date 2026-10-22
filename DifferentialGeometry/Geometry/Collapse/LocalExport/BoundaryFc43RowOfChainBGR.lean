@@ -1,23 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRowsOfChainBGR
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryFc43RowBGR
 
-/-!
-# FC43 on a non-empty enhanced chain with an A4 output: the rows' conjunction (S-BCG-ROWS2 G27)
-
-Blueprint FC43 (`master207B.tex`, B:7549–7575, foundation "Nearly cuspidal boundary augmentation"):
-the boundary blocks are adjoined to every `Q_j` (the E-free collar block `fc43_collar_block_FCF`),
-the adjustments are repeated retaining the blocks like zero blocks (BCG03 = the enhanced chain `C`
-with the A3 exits and the whole fibres of the A4 output `(Bs, WF)`), BCG04 (isolation of the whole
-boundary block), BCG06 (the torus collar cores `N₃₅(∂_iM) ∪ {x'' ≥ .9, ratio ≤ 40}`: `I × T²` with
-the original boundary label, strong exit and the two-branch exceptional whole carrier `I × T²`).
-
-* **`fc43_row_of_chain_BGR`**: from the two upstream producer conclusions only — a NON-EMPTY
-  enhanced chain (production A2 v3, S-BAUG-D2 G18) and the A4 output `(Bs, WF)` for every chain (A4,
-  S-BAUG-D2 G19 / S-BASES-PORT2) — the FC43 conjunction of `fc43_row_BGR` holds on ONE chain and
-  ONE A4 output (`∃ C Bs`, `WF ∧ …`);
-* consumer **`exists_chainE_fc43_of_empty_BAUGD_BGR`** on BAUG-D's enhanced-chain inhabitant.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -25,8 +8,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -52,12 +35,6 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
 
-
-/-- **FC43 on a non-empty enhanced chain with an A4 output**: `h` is the conclusion of the
-production A2 v3 (a chain on `DP`), `hA4` the conclusion of A4 (v2 bases with the whole-fibre layer
-on every chain). The conclusion is `fc43_row_BGR`'s conjunction (FC43 collar block ∧ BCG03 (A3
-exits, fibre types of `WF`) ∧ BCG04 ∧ BCG06 strong exit) on one chain and one A4 output.
-Premises: the `r_∂` block and `θ < 1/100`. -/
 theorem fc43_row_of_chain_BGR
     (h : Nonempty (BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj))
     (hA4 : ∀ C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj,

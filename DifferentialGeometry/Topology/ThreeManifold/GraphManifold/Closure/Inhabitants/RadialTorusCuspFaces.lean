@@ -1,27 +1,26 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.RadialTorusCusp
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.RadialTorusCusp
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
-open GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold.Assembly.FC39P0.X135Radial
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X135Radial
 
-def cuspEnd (b : Bool) (t : Torus) : cuspSet := cuspProduct (t, Assembly.iccEnd b)
+def cuspEnd (b : Bool) (t : Torus) : cuspSet := cuspProduct (t, GraphManifold.iccEnd b)
 
 theorem cuspEnd_continuous (b : Bool) : Continuous (cuspEnd b) :=
   cuspProduct.continuous.comp (continuous_id.prodMk continuous_const)
 
 theorem cuspEnd_height (b : Bool) (t : Torus) :
     cliffordHeight (cuspEnd b t).val = if b then -(1 / 4 : ℝ) else 0 := by
-  change cliffordHeight (cliffordSeam.{0} (cuspProductParam (t, Assembly.iccEnd b))) = _
+  change cliffordHeight (cliffordSeam.{0} (cuspProductParam (t, GraphManifold.iccEnd b))) = _
   rw [cuspProductPoint_height]
-  have hval : (Assembly.iccEnd b).val = if b then 1 else 0 := by cases b <;> rfl
+  have hval : (GraphManifold.iccEnd b).val = if b then 1 else 0 := by cases b <;> rfl
   rw [hval]
   cases b
   · change -((0 : ℝ) / 4) = 0
@@ -36,18 +35,18 @@ theorem cuspEnd_range (b : Bool) :
   · rintro ⟨t, rfl⟩
     exact cuspEnd_height b t
   · intro hp
-    have ht : (cuspProductInv p).2 = Assembly.iccEnd b := by
+    have ht : (cuspProductInv p).2 = GraphManifold.iccEnd b := by
       apply Subtype.ext
-      change -4 * cliffordHeight p.val = (Assembly.iccEnd b).val
+      change -4 * cliffordHeight p.val = (GraphManifold.iccEnd b).val
       rw [hp]
-      have hval : (Assembly.iccEnd b).val = if b then 1 else 0 := by cases b <;> rfl
+      have hval : (GraphManifold.iccEnd b).val = if b then 1 else 0 := by cases b <;> rfl
       rw [hval]
       cases b
       · change -4 * (0 : ℝ) = 0
         simp
       · norm_num
     refine ⟨(cuspProductInv p).1, ?_⟩
-    change cuspProductMap ((cuspProductInv p).1, Assembly.iccEnd b) = p
+    change cuspProductMap ((cuspProductInv p).1, GraphManifold.iccEnd b) = p
     rw [← ht]
     exact cuspProduct_right_inv p
 
@@ -161,4 +160,4 @@ theorem cuspModelFace_cases (F : ModelBoundaryFace cuspPiece) :
     rw [cuspEnd_component false, cuspEnd_range false]
     exact hh
 
-end GC.GraphManifold.Assembly.FC39P0.X135Radial
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X135Radial

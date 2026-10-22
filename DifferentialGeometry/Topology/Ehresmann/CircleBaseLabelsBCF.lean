@@ -2,21 +2,6 @@ import Mathlib.Topology.Constructions
 import Mathlib.Topology.Separation.Hausdorff
 import Mathlib.Algebra.Order.Archimedean.Real.Basic
 
-/-!
-# The labels of the circle-base corner record at a point of the base curve (lane S-BCF03b; BCF03 G7)
-
-Set-level kernel (no manifolds): `f : M → H` is the circle map with source `X` and base `B₀`,
-`Rc ⊆ M₂` the circle remainder, `Bd ⊇ F ℓ ∩ M₂` the frontier of `M₂` containing the horizontal faces
-`F ℓ` inside `M₂`, `V` the vertical face, and `Γ = f '' (Bd ∩ Rc)` the base curve. At a point `y` of
-`Γ` carrying a corner record `(O, L, ψ)` (labels `Λ ⊕ Unit`, `inl ℓ` horizontal, `inr ()` vertical;
-zero sets of `ψ s` in `C₁ = f '' Rc` = base points whose WHOLE circle fibre lies in the face of `s`;
-all labels whose face contains the fibre over `y` belong to `L`), this file proves:
-
-* `circleBase_labels_BCF`: `L` contains exactly ONE horizontal label `ℓ₀` and possibly the vertical
-  one; there is an open `O' ⊆ O` around `y` on which `Γ = {ψ (inl ℓ₀) = 0} ∩ C₁`; and the vertical
-  label belongs to `L` iff `y` is a rim base point `Rb y`.
--/
-
 set_option autoImplicit false
 
 open Set Function Topology
@@ -25,7 +10,6 @@ namespace DifferentialGeometry.Topology
 
 variable {M H Λ : Type*} [TopologicalSpace H] [Finite Λ]
 
-/-- **Labels of the corner record at a point of the base curve.** -/
 theorem circleBase_labels_BCF {f : M → H} {X Rc Bd M₂ : Set M} {B₀ : Set H} {F : Λ → Set M}
     {V : Set M} (hRcM : Rc ⊆ M₂) (hRsat : ∀ q ∈ X, f q ∈ f '' Rc → q ∈ Rc)
     (hRcX : Rc ⊆ X) (hB : ∀ q ∈ X, f q ∈ B₀)
@@ -48,22 +32,18 @@ theorem circleBase_labels_BCF {f : M → H} {X Rc Bd M₂ : Set M} {B₀ : Set H
   have hyC : f p₀ ∈ f '' Rc := ⟨p₀, hp₀.2, rfl⟩
   have hp₀X : p₀ ∈ X := hRcX hp₀.2
   have hp₀F : p₀ ∈ X ∩ f ⁻¹' {f p₀} := ⟨hp₀X, rfl⟩
-  -- the horizontal label of the fibre over `f p₀`
   obtain ⟨ℓ₀, hℓ₀⟩ := hsat1 p₀ hp₀
   have hℓ₀L : Sum.inl ℓ₀ ∈ L := hcl _ hℓ₀
-  -- every label of `L` has its face containing the fibre
   have hLfib : ∀ s ∈ L, X ∩ f ⁻¹' {f p₀} ⊆ Sum.elim F (fun _ => V) s := by
     intro s hs
     have hmem : f p₀ ∈ {y' | y' ∈ O ∧ y' ∈ f '' Rc ∧ ψ s y' = 0} := ⟨hyO, hyC, (hψ s hs).1⟩
     rw [(hψ s hs).2] at hmem
     exact hmem.2.2
-  -- the fibre lies in `Rc ⊆ M₂`
   have hfibR : ∀ q ∈ X ∩ f ⁻¹' {f p₀}, q ∈ Rc := fun q hq =>
     hRsat q hq.1 (by
       have h : f q = f p₀ := hq.2
       rw [h]
       exact hyC)
-  -- the horizontal faces meeting the fibre are `F ℓ₀` only
   have hone : ∀ ℓ, X ∩ f ⁻¹' {f p₀} ⊆ F ℓ → ℓ = ℓ₀ := by
     intro ℓ hℓ
     by_contra hne
@@ -74,7 +54,6 @@ theorem circleBase_labels_BCF {f : M → H} {X Rc Bd M₂ : Set M} {B₀ : Set H
     rcases s with ℓ | u
     · exact Or.inl (congrArg Sum.inl (hone ℓ (hLfib _ hs)))
     · exact Or.inr (by rw [Subsingleton.elim u ()])
-  -- the shrunk neighbourhood
   choose G hGc hGiff using hKcl
   let O' : Set H := O ∩ ⋂ ℓ : {ℓ // ℓ ≠ ℓ₀}, (G ℓ.1)ᶜ
   have hO'o : IsOpen O' := hO.inter (isOpen_iInter_of_finite fun ℓ => (hGc ℓ.1).isOpen_compl)

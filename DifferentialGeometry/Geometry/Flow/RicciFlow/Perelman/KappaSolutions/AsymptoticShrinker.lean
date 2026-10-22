@@ -3,7 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Anci
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Filter
 open DifferentialGeometry.Geometry
@@ -54,4 +54,4 @@ theorem exists_backward_slice_asymptotic_shrinker
   exact ⟨q, L, phi, hphi, Phi, C, hcanonical, href, hcomplete, hconnected,
     ⟨L.basepoint, (hpos L.basepoint).ne'⟩, f, hsol.2.1⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

@@ -5,9 +5,7 @@ import Mathlib.Geometry.Manifold.ChartedSpace
 import Mathlib.Topology.Compactness.SigmaCompact
 import Mathlib.Topology.Algebra.Support
 
-
 noncomputable section
-
 
 open Set Function Topology
 open scoped Manifold ContDiff

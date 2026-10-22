@@ -4,7 +4,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Loca
 
 set_option autoImplicit false
 noncomputable section
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open Filter Set
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness CanonicalNeighborhood
@@ -132,9 +132,9 @@ theorem exists_backward_flow_compactness
     exists_backward_flow_compactness_with_uniform_metric_convergence F hF p tau htau q hbase
   exact ⟨L, phi, hphi, Phi, hconn, hcomp, hconv⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Filter Set
 open DifferentialGeometry.CheegerGromovCompactness CanonicalNeighborhood
@@ -177,4 +177,4 @@ theorem backward_flow_limit_metric_inner_antitoneOn
   · exact mul_nonpos_of_nonneg_of_nonpos (htau (subseq n)).le (sub_nonpos.mpr (le_trans (hJ ht) zero_le_one))
   · exact mul_le_mul_of_nonneg_left (sub_le_sub_right hst 1) (htau (subseq n)).le
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

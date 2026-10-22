@@ -30,10 +30,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M]
   [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-/-- Keep the chosen signed lift and obtain a forward phase by reflecting the
-original filling exactly in the negative branch. Area, range and the forward
-metric Lipschitz constant are preserved; no inverse Lipschitz estimate or
-positive derivative is required. -/
 theorem exists_forward_phase_of_smooth_strict_signed_trace
     (G : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {γ : freeLoop M} (aOrig : C(closedDisk, M))

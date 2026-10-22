@@ -1,37 +1,13 @@
 import DifferentialGeometry.Geometry.Fibration.ActualSlimDerivativeComparison
 import DifferentialGeometry.Geometry.Fibration.ActualReplacementEdgeBall
 
-/-!
-# FDC01's zero and slim exclusions: the metric inputs on the original charts
-
-Blueprint `master207B.tex`, FDC01 (`lem:fibration-actual-replacement-edge-chart`, B:7177–7199):
-"If `p_i` were zero-stratum, LPA05's actual tenth-radius cover would put it in `B(z, R₀/10)` for a
-selected zero center. The same shell scale comparison gives `ρ(p_i) ≤ 20R₀/T₀`. Therefore
-`d(q, z) < (1/10 + 200Δ/T₀)R₀ < .38R₀`." and "If `p_i` were slim, LPA06's actual slim cover would
-put it in `B(p_k, ΔR_k)` for a selected slim center. Slow variation then gives
-`d(q, p_k) < 12ΔR_k`. Its original value estimate puts `|η_k(q)| < 13Δ`."
-
-The contradictions themselves ("ZSP02 puts this ball in `int Z`", "GAF07 and (SK) put `q` over
-`int K₃`") concern the final map `E` and are NOT here. The family's covers have slightly different
-constants: the zero cover is the tenth-radius cover itself (`covers_stratum`); the slim cover puts
-`p` in `B(k, 2Δρ(k))` (not `ΔR_k`), whence `d(q, k) < 9Δρ(k)`, `|η_k(q)| < 10Δ` (inside the
-blueprint's `12Δ`, `13Δ`). The scale comparison used is the `Λ`-Lipschitz bound of `ρ` with
-`Tρ(z) ≤ R_z` (LC80's radius clause), `T ≥ 1000Δ`.
-
-* `SlimCentre.coord_self_FDC1`: the slim coordinate vanishes at its centre.
-* `fdc01_zero_exclusion_FDC1`: a zero-stratum point `p` and `d(q, p) < 6Δρ(p)` give a selected
-  zero centre `z` with `p ∈ B(z, R_z/10)` and `d(q, z) < .38R_z`.
-* `fdc01_slim_exclusion_FDC1`: a slim one-stratum point `p` and `d(q, p) < 6Δρ(p)` give a selected
-  slim centre `k` with `d(q, k) < 9Δρ(k)` and `|η_k(q)| < 10Δ`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -48,25 +24,21 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
 
-/-- The model metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricNPk_FDC1
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPackets`, as a named local instance. -/
 local instance instChartedNPk_FDC1
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricCPk_FDC1
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- The slim coordinate of an actual slim packet vanishes at its centre. -/
 theorem SlimCentre.coord_self_FDC1 {β₁ : ℝ} {j : X}
     (S : SlimCentre X g hmetric ρ hρ β₁ Δ σs K j) : S.coord j = 0 := by
   have hr := hρ j
@@ -83,10 +55,6 @@ theorem SlimCentre.coord_self_FDC1 {β₁ : ℝ} {j : X}
   let kR : CompleteSpace X := (mX.rescale_completeSpace_iff (ρ j)⁻¹ (inv_pos.mpr hr)).mpr hMc
   exact P.coord_center
 
-/-- **FDC01's zero exclusion, metric input**: on the actual packets, a zero-stratum point `p` and
-a point `q` with `d(q, p) < 6Δρ(p)` (EDP03's enclosure) give a selected zero centre `z` with
-`p ∈ B(z, R_z/10)` (LPA05's tenth-radius cover) and `d(q, z) < .38R_z` (`T ≥ 1000Δ`,
-`100ΔΛ ≤ 1/100`). -/
 theorem fdc01_zero_exclusion_FDC1
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΔ : 0 < Δ) (hΛ : 0 ≤ Λ) (hΔΛ : 100 * Δ * Λ ≤ 1 / 100) (hT : 1000 * Δ ≤ T) {p q : X}
@@ -103,7 +71,6 @@ theorem fdc01_zero_exclusion_FDC1
   have hTR : T * ρ z ≤ R := (P.zero.radius_mem z hz).1
   have hR : 0 < R := lt_of_lt_of_le (mul_pos hT0 hrz) hTR
   have hpz' : dist p z < R / 10 := hpz
-  -- the scale at `p`
   have hρp : ρ p ≤ ρ z + Λ * (R / 10) := by
     have h1 := P.lipschitz_scale.dist_le_mul p z
     rw [Real.coe_toNNReal _ hΛ, Real.dist_eq] at h1
@@ -122,9 +89,6 @@ theorem fdc01_zero_exclusion_FDC1
   have h3 := dist_triangle q p z
   linarith
 
-/-- **FDC01's slim exclusion, metric input**: a slim point `p` of the one-stratum (the ORIGINAL
-slim predicate) and a point `q` with `d(q, p) < 6Δρ(p)` give a selected slim centre `k` with
-`d(q, k) < 9Δρ(k)` and `|η_k(q)| < 10Δ` (`0 ≤ σs ≤ 1/100`, `100ΔΛ ≤ 1/100`). -/
 theorem fdc01_slim_exclusion_FDC1
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (hΔ : 0 < Δ) (hΛ : 0 ≤ Λ) (hΔΛ : 100 * Δ * Λ ≤ 1 / 100) (hσs : 0 ≤ σs)

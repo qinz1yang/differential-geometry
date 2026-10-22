@@ -3,27 +3,6 @@ import Mathlib.Topology.Order.IntermediateValue
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 
-/-!
-# LFR20 kernels: the whole level is a graph, the interpolation is enclosed
-
-Blueprint LFR20 (master207A:26358), steps 1, 3 and 4. For the model function `f = η ∘ j` on the
-cylinder `[-b,b] × Z` the proof uses only: `f` is continuous, increasing in `t`, and `|f - t| < 2e`.
-This file proves, for any topological space `Z`:
-
-* `exists_continuousOn_root`: for every `s ∈ [-a,a]` and `z` the equation `f(t,z) = s` has exactly
-  one root `T(s,z) ∈ (-b,b)`, with `|T(s,z) - s| < c`, and `T` is continuous on `[-a,a] × Z`
-  (so the ENTIRE level `f = s` in the cylinder is the graph of a continuous function on `Z`);
-* `exists_continuousOn_root_of_deriv`: the same from a positive `t`-derivative (LFR20.1);
-* `interpolation_enclosure`, `three_quarters_lt_interpolation_deriv`: the straight interpolation
-  `(1-u)t + u f` keeps the value error and the derivative bound, and its inverse images of
-  `[-a,a]` lie in `|t| < a + c` (the compact `Q` of item 3);
-* `slimPacket_constants`: the numerical inequalities of the proof for `L = 10⁶Δ`, `D = 10³Δ`,
-  `e = Δ/100`, `a = 9L/10`, `b = 19L/20`.
-
-The binding (the compactness-contradiction frame over LFR14–LFR19) is not proved here; see
-`build-logs/resume/sheet-W4-F7c.md`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -33,9 +12,6 @@ open scoped Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-/-- **LFR20, step 4 (kernel).** A continuous function on `ℝ × Z`, strictly increasing in `t` on
-`[-b,b]`, within `c` of `t` there, has for each `s ∈ [-a,a]` (`a + c ≤ b`) exactly one root in
-`[-b,b]`; it lies in `(-b,b)` and within `c` of `s`, and depends continuously on `(s,z)`. -/
 theorem exists_continuousOn_root {Z : Type*} [TopologicalSpace Z] {f : ℝ × Z → ℝ} {a b c : ℝ}
     (hf : Continuous f) (hmono : ∀ z, StrictMonoOn (fun t => f (t, z)) (Icc (-b) b))
     (hval : ∀ t ∈ Icc (-b) b, ∀ z, |f (t, z) - t| < c) (hc : 0 < c) (habc : a + c ≤ b) :
@@ -119,7 +95,6 @@ theorem exists_continuousOn_root {Z : Type*} [TopologicalSpace Z] {f : ℝ × Z 
     rwa [hfT, abs_sub_comm] at this
   · exact (hmono z).injOn ht (hTspec s hs z).1 (hts.trans (hTspec s hs z).2.symm)
 
-/-- **LFR20, step 4 from the derivative bound (LFR20.1).** -/
 theorem exists_continuousOn_root_of_deriv {Z : Type*} [TopologicalSpace Z] {f : ℝ × Z → ℝ}
     {a b c : ℝ} (hf : Continuous f)
     (hderiv : ∀ z, ∀ t ∈ Ioo (-b) b, 0 < deriv (fun t => f (t, z)) t)
@@ -134,7 +109,6 @@ theorem exists_continuousOn_root_of_deriv {Z : Type*} [TopologicalSpace Z] {f : 
   rw [interior_Icc] at ht
   exact hderiv z t ht
 
-/-- **LFR20, the interpolation keeps the value error and is enclosed.** -/
 theorem interpolation_enclosure {t f c a u : ℝ} (hc : |f - t| < c) (hu : u ∈ Icc (0 : ℝ) 1) :
     |(1 - u) * t + u * f - t| < c ∧ (|(1 - u) * t + u * f| ≤ a → |t| < a + c) := by
   have heq : (1 - u) * t + u * f - t = u * (f - t) := by ring
@@ -147,7 +121,6 @@ theorem interpolation_enclosure {t f c a u : ℝ} (hc : |f - t| < c) (hu : u ∈
   have h2 := abs_sub_comm ((1 - u) * t + u * f) t
   linarith [abs_sub_abs_le_abs_sub t ((1 - u) * t + u * f)]
 
-/-- **LFR20, the interpolation keeps `∂_t > 3/4`.** -/
 theorem three_quarters_lt_interpolation_deriv {d u : ℝ} (hd : 3 / 4 < d) (hu : u ∈ Icc (0 : ℝ) 1) :
     3 / 4 < (1 - u) * 1 + u * d := by
   rcases eq_or_lt_of_le hu.2 with h | h
@@ -155,10 +128,6 @@ theorem three_quarters_lt_interpolation_deriv {d u : ℝ} (hd : 3 / 4 < d) (hu :
   · have : 0 ≤ u * (d - 3 / 4) := mul_nonneg hu.1 (by linarith)
     linarith
 
-/-- **LFR20, the numerical inequalities.** For `Δ ≥ 1`, `0 < σ ≤ 1/100`, `β ≤ 1`, with
-`L = 10⁶Δ`, `D = 10³Δ`, `e = Δ/100`, `a = 9L/10`, `b = 19L/20`: the cylinder `[-b,b] × Z` lies in
-the model ball of radius `0.96L`; the shifted test points lie in radius `3L`; (LFR20.2)
-`√((a+e)² + D²) + β < 0.91L`; `2e < b - a`; `a + 3e < b`; and `4L < T = L/σ`. -/
 theorem slimPacket_constants {Δ σ β : ℝ} (hΔ : 1 ≤ Δ) (hσ₀ : 0 < σ) (hσ : σ ≤ 1 / 100)
     (hβ : β ≤ 1) :
     Real.sqrt ((19 * (10 ^ 6 * Δ) / 20) ^ 2 + (10 ^ 3 * Δ) ^ 2) < 96 / 100 * (10 ^ 6 * Δ) ∧

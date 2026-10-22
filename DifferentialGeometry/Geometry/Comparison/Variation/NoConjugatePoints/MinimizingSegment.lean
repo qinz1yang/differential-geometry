@@ -3,7 +3,6 @@ import DifferentialGeometry.Geometry.Comparison.Variation.NoConjugatePoints.Mini
 import DifferentialGeometry.Geometry.Exponential.ConjugatePoint.Basic
 import DifferentialGeometry.Geometry.Exponential.Intrinsic.Velocity
 
-
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false

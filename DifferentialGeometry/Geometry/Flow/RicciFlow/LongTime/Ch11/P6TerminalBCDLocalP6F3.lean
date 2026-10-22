@@ -1,39 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6TerminalBCDLocalKernelP6F3
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6TerminalBCDP6BT
 
-/-!
-# BCDT 局域化：`hlocBCD′` 的局域 supply producer（O-CH11-FOOT3 G2，后缀 `_P6F3`；R-C11-15 D-7）
-
-`hlocBCD_of_supplies_P6BT` 的 `hkappa`（全 incoming slab、所有中心、无 seed 前提）与 `hderiv`
-（全局 `EventSlabsDerivative` / `DerivativeBoundBefore` / `GradientBoundBefore`）换成局域 supply；
-证明 = 局域 terminal kernel `RetainedCoreHistory.terminal_scalar_bound_local_P6F3`（G1）在
-`K = (F.tower.history (ind k)).rescale_P6N (c k) (hc k)`、`j = i k`、基点 `p′` 上实例化（其余接线同
-BCDT：CN 局部化 `eventually_witness_of_hwin_P6BT`、`R_ḡ(p′) = R_k`、阈值 `q = max 4 Cg · R_k`）。
-* **`hlocBCD_of_localSupplies_P6F3`**（PROVISIONAL）：结论 = `hlocBCD′` = hlocBCD.txt **加一条前提**
-  `hseedVol`（紧接 `hasSmallParabolicCurvature … 1` 之后：
-  `∀ k, Aseed⁻¹·1³ ≤ Vol_{Tn}(B(pT k, 1))`，`Aseed` 全族固定；即 FRESH
-  `KappaSeedWindowFwd_C11PK` 的 `hvol` 在 `r = 1`、`A = Aseed` 的形，`ballVolume` 展开）。
-  D-7 授权"seed-volume / A_seed 传到消费者"（文本存 `build-logs/scratch/O-CH11-FOOT3/hlocBCDprime.txt`）。
-  binder：
-  - `hmargin` / `hrecords` / `hpinch`：BCDT 原 binder **逐字**（前缀不含 `hseedVol`；FOOT2
-    `hmargin_noD_P6F2` 等现有 producer 直接喂）。
-  - `hderivL`（∂ₜR 局域）：`∀ T r > 0`，`∀ᶠ k`，`∀ p′ q`（HEq、RegularCrossing），`∀ᶠ t → s⁻`：
-    (i) 早先 slab 沿 `U_t = B_t(p′, r/√R_k)` 点出发的 backward trace，(ii) 当前 slab `z ∈ U_t`；
-    窗口 `t − T/R_k ≤ v′`、阈值 `Cg·R_k < R` 处 `|∂ₜR| ≤ Cder·R²`。producer 路线：hgood 的时间分量 +
-    trace 在窗口内留在 Ω_k（G3 / J10T0 同一 distance 合同）。
-  - `hgradL`（∇R 局域）：同 `U_t`、同窗口、同阈值处 `|∇R| ≤ Cgrad·R^{3/2}`。hgood
-    （`HasSpatialCanonicalTimeControl` = witness + ∂ₜR）不含此分量；producer 路线 = PICKBALL G4
-    （`SpatialCanonicalWitness` 的 gradient 字段 + 窗口 seed closure）。
-  - `hkappaL`（κ 局域）：前缀含 `hseedVol`；`∀ T r > 0 ∃ ρ`（`ρ_k√R_k → ∞`），`∀ᶠ k`，`∀ p′ q`，
-    `∀ᶠ t → s⁻`，`τ ∈ [t − T/R_k, t] ∩ slab`，中心 `z ∈ U_t`（`HEq zz z`），`0 < b ≤ ρ_k` 的 tested κ。
-    footprint（`d_τ(O_τ, z)` 粗界）是 producer 侧义务（PBKAPPA 路线
-    `pickedBallKappa_of_fresh_distortion_C11PK`：FRESH window-zero + 短窗距离畸变）。
-* **`hlocBCD_of_seedVol_P6F3`**（INTEGRATION-ONLY）：`hlocBCD′` + 全族 `hseedAll`（前缀到
-  `hasSmallParabolicCurvature` 为止 ⇒ `hseedVol`）⇒ `hlocBCD` 逐字；HFOOT `hfootE_of_terminalBCD_P6PF`
-  链在 `hlocBCD′` 下经此 adapter 仍通（consumer 见审计）。
-非循环（D-20）：不含 HU 的 hgapJ / 经 HU 的 hclosG / hscalU / CanonicalLateCore / hspine / hfoot*。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -41,19 +8,18 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 open Perelman.CanonicalNeighborhood.FiniteHorn
 
-/-- **`hlocBCD′` producer（PROVISIONAL，`_P6F3`）**：结论 = hlocBCD + `hseedVol`；局域 binder 见文件头。 -/
 theorem hlocBCD_of_localSupplies_P6F3 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {Aseed : ℝ}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {Aseed : ℝ}
     (hεle : ε ≤ coneAccuracy) {κ : ℝ} (hκ : 0 < κ) {Cg : ℝ} {Cder Cgrad : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi)
     (hmargin :
@@ -64,7 +30,7 @@ theorem hlocBCD_of_localSupplies_P6F3 {P : OrientedThreeStage.{u}} {g : P.Metric
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
@@ -112,7 +78,7 @@ theorem hlocBCD_of_localSupplies_P6F3 {P : OrientedThreeStage.{u}} {g : P.Metric
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
@@ -164,7 +130,7 @@ theorem hlocBCD_of_localSupplies_P6F3 {P : OrientedThreeStage.{u}} {g : P.Metric
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
@@ -203,7 +169,7 @@ theorem hlocBCD_of_localSupplies_P6F3 {P : OrientedThreeStage.{u}} {g : P.Metric
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
@@ -263,7 +229,7 @@ theorem hlocBCD_of_localSupplies_P6F3 {P : OrientedThreeStage.{u}} {g : P.Metric
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
@@ -313,7 +279,7 @@ theorem hlocBCD_of_localSupplies_P6F3 {P : OrientedThreeStage.{u}} {g : P.Metric
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
           (∀ k, ENNReal.ofReal (Aseed⁻¹ * 1 ^ 3) ≤
             riemannianVolumeMeasure ThreeModel ((Kh k).stageAt (Tn k)).Carrier
               ((Kh k).stageMetric ((Kh k).activeStage (Tn k)) (Tn k))
@@ -369,7 +335,7 @@ theorem hlocBCD_of_localSupplies_P6F3 {P : OrientedThreeStage.{u}} {g : P.Metric
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
           (∀ k, ENNReal.ofReal (Aseed⁻¹ * 1 ^ 3) ≤
             riemannianVolumeMeasure ThreeModel ((Kh k).stageAt (Tn k)).Carrier
               ((Kh k).stageMetric ((Kh k).activeStage (Tn k)) (Tn k))
@@ -503,10 +469,8 @@ theorem hlocBCD_of_localSupplies_P6F3 {P : OrientedThreeStage.{u}} {g : P.Metric
       ht τ hτ1 hτ2 hτ3 hτ4 z' (hball t z' hz') zz hzz b hb0 hbρ hctrl)
     hCN (hnotk p' q hq hcross)
 
-/-- **adapter（INTEGRATION-ONLY，`_P6F3`）**：`hlocBCD′`（hlocBCD + `hseedVol`）+ 全族 seed 体积
-`hseedAll`（前缀到 `hasSmallParabolicCurvature` 为止）⇒ `hlocBCD` 逐字（HFOOT 消费形）。 -/
 theorem hlocBCD_of_seedVol_P6F3 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {Aseed : ℝ}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {Aseed : ℝ}
     (hloc' :
       ∀ A : ℝ, 0 < A → ∃ QA : ℝ, 0 < QA ∧
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
@@ -516,7 +480,7 @@ theorem hlocBCD_of_seedVol_P6F3 {P : OrientedThreeStage.{u}} {g : P.Metric}
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
           (∀ k, ENNReal.ofReal (Aseed⁻¹ * 1 ^ 3) ≤
             riemannianVolumeMeasure ThreeModel ((Kh k).stageAt (Tn k)).Carrier
               ((Kh k).stageMetric ((Kh k).activeStage (Tn k)) (Tn k))
@@ -562,7 +526,7 @@ theorem hlocBCD_of_seedVol_P6F3 {P : OrientedThreeStage.{u}} {g : P.Metric}
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (_haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
           (∀ k, ENNReal.ofReal (Aseed⁻¹ * 1 ^ 3) ≤
             riemannianVolumeMeasure ThreeModel ((Kh k).stageAt (Tn k)).Carrier
               ((Kh k).stageMetric ((Kh k).activeStage (Tn k)) (Tn k))
@@ -576,7 +540,7 @@ theorem hlocBCD_of_seedVol_P6F3 {P : OrientedThreeStage.{u}} {g : P.Metric}
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
@@ -616,4 +580,4 @@ theorem hlocBCD_of_seedVol_P6F3 {P : OrientedThreeStage.{u}} {g : P.Metric}
   exact h ind c hc Tn pT hTc aSeed haT hclock hone hsm
     (hseedAll ind c hc Tn pT hTc aSeed haT hclock hone hsm)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

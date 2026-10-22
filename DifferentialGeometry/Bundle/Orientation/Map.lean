@@ -1,8 +1,6 @@
 import Mathlib.LinearAlgebra.Orientation
 import Mathlib.Basic.Real.Basic
 
-
-
 namespace DifferentialGeometry.VectorBundle
 
 theorem map_orientation_trans_between {n : ℕ} {A B C : Type*}

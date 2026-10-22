@@ -117,7 +117,6 @@ private theorem squareSwapParam_one (v : Fin 2 → unitInterval) :
     convert projIcc_of_mem zero_le_one (v 1).property using 1
     simp [squareSwapRaw, squareSwapDenom]
 
-
 private def cubeSwapParam {N : Type*} [DecidableEq N] (i j : N) :
     C(unitInterval × (N → unitInterval), N → unitInterval) where
   toFun p k := if k = i then squareSwapParam (p.1, ![p.2 i, p.2 j]) 0

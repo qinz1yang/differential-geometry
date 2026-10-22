@@ -1,26 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6NormalizeHICloseP6X2
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6KdataRescaleP6X3
 
-/-!
-# D-17 端到端：`CanonicalLateCore_P6X` ⇐ S5 + S11 + 原尺度 K 层 + selection 侧缺口（O-CH11-P6SEL3 G2）
-
-**`canonicalLateCore_of_normalized_full_P6X3`**（简报名 `canonicalLateCore_of_normalized_full_P6X2`，
-按本车道后缀写 `_P6X3`）：常数前缀 + `AntitoneOn q.neckRadius` + S5 + S11 + **`hgapO`** + `hrest`
-⇒ (b) 最小合同。证明 = P6SEL2 G1 consumer `canonicalLateCore_of_lateHI_P6X2`（= P6SEL G4
-`canonicalLateCore_of_normalized_P6X` ∘ `hPN_of_pureClass_lateHI_P6X2`）∘ G1 `KdataRescale_P6X3`
-（含 P6SEL2 `hpinchK0_rescale_P6X2`，`phi` 固定）。
-`hgapO` 与 `hgapN` 同一量词前缀（重标度 selection 数据 `Tn pT aSeed seedTrace σ y R L` + event 类 + `k+1 < R̃`），
-结论 ∃ 部分换成**原尺度** `Ho n := F.tower.history (ind n)` 上的 K 层数据：
-`Ctime₀ Q T₀ p pF recordsK a₀`、`recordsF`、`0 < a₀ n`、hHI、hcanK、hδF、hacc hrad hord、
-`hscaleK`（`(n+1)·max ((n+1)/c n) (Q n) ≤ scale`）、hbirthA、hslabK（`Ho n` 上 `Ctime₀`、阈值 `Q n`）——
-`phi` / `hpinchK0` 不再是缺口。selection 侧（重标度，显式 binder）：`T₀ n ≤ c n·aSeed n`（⇒
-`T̃₀ = max 1 (T₀/c) ≤ ãSeed`，用 `1 ≤ ãSeed`）、`c n·Q n < R n`、`hcwpL`（late cap-window 点 ⇒ Good；
-records / trace / window 用原尺度，时间条件 `σ̃ − time/c ≤ θ·(c·scale)⁻¹`）、Pre841 `d`、`hdistQ`、
-U 侧 `κ Aκ r ρV hρV hroom hdistσ hκR`、`hclosG`（重标度 history 上逐字，G3 讨论）。
-`hrest`（final 内部 / 边界类）照旧显式。陈述由 build-logs/scratch/O-CH11-P6SEL3/mk_g2.py 从
-`canonicalLateCore_of_lateHI_P6X2` 的签名生成。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -28,29 +8,27 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
 namespace ObservedHistory
 
-/-- **D-17 端到端（`_P6X3`）**：S5 + S11 + 原尺度 K 层缺口 `hgapO` + `hrest` ⇒ `CanonicalLateCore_P6X`；
-见文件头。 -/
 theorem canonicalLateCore_of_normalized_full_P6X3 :
     ∃ epsW : ℝ, 0 < epsW ∧ ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW →
     ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} → ε ≤ coneAccuracy →
     ∃ C : ℝ, 1 ≤ C ∧ ∀ {C1 C2 : ℝ} {Ctime : ℝ≥0}, C ≤ C1 → C ≤ C2 → C.toNNReal ≤ Ctime →
-      ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+      ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
         {q : CutoffParameters},
       AntitoneOn q.neckRadius (Ici 0) →
-      GC.LongTime.Ch11.HistoryCanonicalSupply_C11S F q.neckRadius ε C1 C2 →
-      GC.LongTime.Ch11.TimeDerivativeSupply_C11E F q.neckRadius Ctime →
+      DifferentialGeometry.RicciFlow.LongTime.HistoryCanonicalSupply_C11S F q.neckRadius ε C1 C2 →
+      DifferentialGeometry.RicciFlow.LongTime.TimeDerivativeSupply_C11E F q.neckRadius Ctime →
       (hgapO : ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let K : ℕ → RetainedCoreHistory.{u} := fun k =>
           (F.tower.history (ind k)).rescale_P6N (c k) (hc k)
@@ -120,7 +98,7 @@ theorem canonicalLateCore_of_normalized_full_P6X3 :
           (σ n : ℝ) - (K n).time i.succ ≤
             (1 - 1 / ((n : ℝ) + 2)) * (c n * ((recordsK n i hi).static b).neck.scale)⁻¹) →
         (Kh n).HasSpatialCanonicalTimeControl ε C1 C2 Ctime (σ n) (y n)) ∧
-          Nonempty (GC.LongTime.Ch11.Pre841Data_C11K Kh σ y R hRpos) ∧
+          Nonempty (DifferentialGeometry.RicciFlow.LongTime.Pre841Data_C11K Kh σ y R hRpos) ∧
           (∀ D T : ℝ, 0 < D → 0 < T → ∀ᶠ n in atTop,
         ∀ x ∈ riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n)) (y n)
             (D / Real.sqrt (R n)),
@@ -232,7 +210,7 @@ theorem canonicalLateCore_of_normalized_full_P6X3 :
           (∀ k, ¬ ∃ W : SpatialCanonicalWitness
             ((Kh k).stageMetric ((Kh k).activeStage (σ k)) (σ k))
             ε C1 C2 (y k), W.capTubeHasNeckChart ε)) → False) →
-      GC.LongTime.Ch11.CanonicalLateCore_P6X F ε C1 C2 := by
+      DifferentialGeometry.RicciFlow.LongTime.CanonicalLateCore_P6X F ε C1 C2 := by
   obtain ⟨epsW, hepsW, hB⟩ := canonicalLateCore_of_lateHI_P6X2.{u}
   obtain ⟨Phi, hPhi, hK⟩ := KdataRescale_P6X3.{u}
   refine ⟨epsW, hepsW, fun ε hε hsmall' hεW hεX hεN hεcone => ?_⟩
@@ -269,17 +247,15 @@ theorem canonicalLateCore_of_normalized_full_P6X3 :
     · exact ht.trans_eq (congrArg (fun z => (1 - 1 / ((n : ℝ) + 2)) * z⁻¹)
         (((recordsK n i hi').static b).rescale_P6M_scale (c n) (hc n)))
 
-/-- consumer：同一组前提 ⇒ S15（`LargerBallCanonicalLateSupply_C11E`，经 P6SEL G3
-`s15_of_canonicalLateCore_P6X`，不经 S8）。 -/
 theorem s15_of_normalized_full_P6X3 :
     ∃ epsW : ℝ, 0 < epsW ∧ ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW →
     ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} → ε ≤ coneAccuracy →
     ∃ C : ℝ, 1 ≤ C ∧ ∀ {C1 C2 : ℝ} {Ctime : ℝ≥0}, C ≤ C1 → C ≤ C2 → C.toNNReal ≤ Ctime →
-      ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+      ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
         {q : CutoffParameters},
       AntitoneOn q.neckRadius (Ici 0) →
-      GC.LongTime.Ch11.HistoryCanonicalSupply_C11S F q.neckRadius ε C1 C2 →
-      GC.LongTime.Ch11.TimeDerivativeSupply_C11E F q.neckRadius Ctime →
+      DifferentialGeometry.RicciFlow.LongTime.HistoryCanonicalSupply_C11S F q.neckRadius ε C1 C2 →
+      DifferentialGeometry.RicciFlow.LongTime.TimeDerivativeSupply_C11E F q.neckRadius Ctime →
       (hgapO : ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let K : ℕ → RetainedCoreHistory.{u} := fun k =>
           (F.tower.history (ind k)).rescale_P6N (c k) (hc k)
@@ -349,7 +325,7 @@ theorem s15_of_normalized_full_P6X3 :
           (σ n : ℝ) - (K n).time i.succ ≤
             (1 - 1 / ((n : ℝ) + 2)) * (c n * ((recordsK n i hi).static b).neck.scale)⁻¹) →
         (Kh n).HasSpatialCanonicalTimeControl ε C1 C2 Ctime (σ n) (y n)) ∧
-          Nonempty (GC.LongTime.Ch11.Pre841Data_C11K Kh σ y R hRpos) ∧
+          Nonempty (DifferentialGeometry.RicciFlow.LongTime.Pre841Data_C11K Kh σ y R hRpos) ∧
           (∀ D T : ℝ, 0 < D → 0 < T → ∀ᶠ n in atTop,
         ∀ x ∈ riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n)) (y n)
             (D / Real.sqrt (R n)),
@@ -461,15 +437,15 @@ theorem s15_of_normalized_full_P6X3 :
           (∀ k, ¬ ∃ W : SpatialCanonicalWitness
             ((Kh k).stageMetric ((Kh k).activeStage (σ k)) (σ k))
             ε C1 C2 (y k), W.capTubeHasNeckChart ε)) → False) →
-      GC.LongTime.Ch11.LargerBallCanonicalLateSupply_C11E F ε C1 C2 := by
+      DifferentialGeometry.RicciFlow.LongTime.LargerBallCanonicalLateSupply_C11E F ε C1 C2 := by
   obtain ⟨epsW, hepsW, hB⟩ := canonicalLateCore_of_normalized_full_P6X3.{u}
   refine ⟨epsW, hepsW, fun ε hε hsmall' hεW hεX hεN hεcone => ?_⟩
   obtain ⟨C, hC, hB'⟩ := hB ε hε hsmall' hεW hεX hεN hεcone
   refine ⟨C, hC, fun {C1 C2 Ctime} hC1 hC2 hCt => ?_⟩
   intro P g F q hanti hcan hder hgap hrest
-  exact GC.LongTime.Ch11.s15_of_canonicalLateCore_P6X
+  exact DifferentialGeometry.RicciFlow.LongTime.s15_of_canonicalLateCore_P6X
     (hB' hC1 hC2 hCt hanti hcan hder hgap hrest)
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

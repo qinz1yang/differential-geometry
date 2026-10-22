@@ -1,21 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsResidualProducer
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsDiskSectionProducer
 
-/-!
-# EADR with EGP05's edge sections (one construction for the final chapter-13 family)
-
-Lane C14-FAM, register R9 of external review 48 (design `build-logs/resume/design-C14-FAM.md` (c)).
-`eventually_nonempty_localChartFamilyEADRS_FAM`: C14-SGP2's / C14-ZERO's base family
-`eventually_nonempty_localChartFamilyEADR` (circle charts with LFR07's residual enclosure, LC84 edge
-disk packets) whose edge clause also carries C14-KC's EGP05 section (blueprint 207B, B:5042–5053:
-"At the initial construction the common local packets may also be required to have a continuous
-section `s_i : (-8.5Δ, 8.5Δ) → U_i`, `η_i s_i(a) = a`, `0 ≤ t s_i(a) < Δ/100` … The threshold for
-this augmented conclusion has the same permitted dependencies as LFR28"). C14-KC's own augmented
-producer `eventually_nonempty_localChartFamilyEADS` re-chains EAD (circle charts WITHOUT the
-residual enclosure), so its family is not EADR's; this twin re-chains EADR with C14-KC's two edge
-suppliers.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -26,7 +11,7 @@ open DifferentialGeometry.Topology.Ehresmann
 open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
-open GC.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
+open DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Topology
@@ -53,14 +38,6 @@ private theorem chooseFamilyData_FAM {ι : Type*} {q : ι → Prop}
   exact ⟨fun j hj => Classical.choose (h j hj),
     fun j hj => Classical.choose_spec (h j hj)⟩
 
-/-- **EADR with EGP05's sections** (C14-FAM, design (c) step 1): the statement of
-`eventually_nonempty_localChartFamilyEADR` (same binders, same parameter order) whose edge clause
-carries, next to the LC84 disk packet over the family's chart, C14-KC's continuous section of
-the chart's coordinate over `(-8.5Δ, 8.5Δ)` (normalized at the centre). The proof is the proof of
-EADR with the two edge suppliers replaced by C14-KC's
-(`exists_edgeDiskPackets_sections_of_strong_edge_family`, `edgeDiskFamily_sections_on_tail_KC`): the
-shared smoothing, the charts and the packets are the SAME objects as before, and the circle charts
-keep LFR07's residual enclosure. -/
 theorem eventually_nonempty_localChartFamilyEADRS_FAM
     {σs : ℝ} (hσs : 0 < σs) (hσs1 : σs ≤ 1 / 100) (K : ℕ) (hK : 5 ≤ K) (A : ℝ → ℝ → ℝ)
     (hA : ∀ C v, 0 < C → 0 < v → v < 4 * Real.pi / 3 → 0 < A C v) :
@@ -183,7 +160,6 @@ theorem eventually_nonempty_localChartFamilyEADRS_FAM
     (by rw [hΛc]; exact hΛ44) (by rw [hΛc]; exact hend) (by rw [hΛc]; exact hΛ8)
   obtain ⟨w₀, hw₀, h⟩ := h σ hσ hσa hση hσa₀ Λ hΛ hΛΔ hΛ44 hlam hbudget hend
   refine ⟨w₀, hw₀, fun w hw hww hwc => ?_⟩
-  -- LPA01's `v_*` and `𝒜` for this `w`, fixed BEFORE `bd₀` and `b₀`
   have hden : 1 < 2 * (1 + 2 * Λ⁻¹) ^ 3 := by
     have h := one_le_pow₀ (show 1 ≤ 1 + 2 * Λ⁻¹ by linarith only [inv_pos.mpr hΛ]) (n := 3)
     linarith only [h]
@@ -250,7 +226,6 @@ theorem eventually_nonempty_localChartFamilyEADRS_FAM
   obtain ⟨-, -, -, hdata⟩ := han
   refine ⟨ρ, hρpos, hρb, ?_⟩
   have hβinv : 0 < (β 1)⁻¹ := inv_pos.mpr hβ1
-  -- the circle family: charts with their original tests, rebuilt at the tail's own centres
   have hβ2pos : 0 < β 2 := by rw [hβ2]; exact hβ₂
   have hcdata : ∀ j ∈ J, ∃ c : (letI := (mX i).rescale (ρ j)⁻¹ (inv_pos.mpr (hρpos j));
       CircleChart 𝓘(ℝ, E3) (X i)), ∃ ζc : X i → ℝ,
@@ -327,7 +302,6 @@ theorem eventually_nonempty_localChartFamilyEADRS_FAM
           refine ⟨hj, ball_subset_ball ?_ ((hcc j hj).2.2.2.2.1 hx)⟩
           linarith only [hρpos j]
         exact_mod_cast Set.ncard_le_ncard hsub (hJfin.subset inter_subset_left) }
-  -- the slim centres (as in `eventually_simultaneous_slim_packets_with_models_reordered`)
   have hscent : ∀ j ∈ Js, ∃ S : SlimCentre (X i) (g i) (hmetric i) ρ hρpos (β 1) Δ σs K j,
       let P := S.packet
       letI := S.instZ
@@ -352,7 +326,6 @@ theorem eventually_nonempty_localChartFamilyEADRS_FAM
     exact hslim (β 1) hβ1 hβS1 (X i) (g i) (hmetric i) (o i) ρ hρpos j (α i) hαβ (hJsS hj).2 hsecj
       (hdata j (ρ j) (hρpos j) (hρb j).2.le)
   clear hslim
-  -- the edge family with the recorded coarse-border composite
   have hsecκ : ∀ p ∈ Je, ∀ z ∈ ball p (10000 * (Δ * ρ p)),
       SectionalBoundedBelowAt (g i) z (-(κe / ρ p) ^ 2) := by
     intro p _ z hz

@@ -3,17 +3,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6KdataRescale
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6CwsUniformP6SN
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HnotLocalP6HN
 
-/-!
-# 前缀 Dt 的 final 对应（tower 帧，阈值在 `Tn`；O-CH11-G9SHIFT G8，后缀 `_G9S`）
-
-HNOT G5 `prefixDt_rescale_seq_P6HN`（event 中心）的 final 中心孪生：`TimeDerivativeSupply_C11E` 的 final 子句
-（`hTD.2`）+ `ρ` 反单调 ⇒ 原尺度 `EventSlabsDerivative C (ρ(t)²)⁻¹ (Fin.last)` 与 final slab
-`DerivativeBoundBefore`；重标度经 `eventSlabsDerivative_rescale_P6X3` /
-`derivativeBoundBefore_rescale_P6X3`（final slab 的 `restrictIncoming` 与 `rescale` 可交换，`rfl`）；
-阈值单调到 `max (n+1) ρ̂(Tn)⁻²`（同 `hpre_Tn_G9S`）。结论 = final G9″ 的 `hpre1 / hpre2` 槽。
-无新分析、无新 binder。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -21,14 +10,13 @@ noncomputable section
 open Set Filter Function
 open scoped NNReal Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- 原尺度 final 前缀 Dt（`_G9S`，PROVED）：观测时刻 `t > time last`、`t < horizon`。 -/
 theorem prefixDt_final_G9S {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {q : CutoffParameters} {C : ℝ≥0}
-    (hTD : GC.LongTime.Ch11.TimeDerivativeSupply_C11E F q.neckRadius C)
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {C : ℝ≥0}
+    (hTD : DifferentialGeometry.RicciFlow.LongTime.TimeDerivativeSupply_C11E F q.neckRadius C)
     (hanti : AntitoneOn q.neckRadius (Ici 0)) (m : ℕ)
     (h0 : (F.tower.history m).time (Fin.last (F.tower.history m).eventCount) <
       (F.tower.history m).horizon) {t : ℝ}
@@ -53,11 +41,9 @@ theorem prefixDt_final_G9S {P : OrientedThreeStage.{u}} {g : P.Metric}
     exact hTD.2 m h0 y v ⟨hv.1, hv.2.trans htK⟩
       ((inv_sq_neckRadius_le_P6HN hanti hv0 hv.2.le).trans_lt hR)
 
-/-- **前缀 Dt，K 帧 final 中心，阈值在 `Tn`（`_G9S`，PROVED）**：`K n = (F.tower.history (ind n)).rescale_P6N
-(c n)`，观测时刻 `t n ≤ Tn n` 落 final slab；`ρs n := fun _ => ρ̂(Tn n)` 处的 `hpre1 / hpre2`。 -/
 theorem hpre_Tn_final_G9S {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {q : CutoffParameters} {Ctime : ℝ≥0}
-    (hTD : GC.LongTime.Ch11.TimeDerivativeSupply_C11E F q.neckRadius Ctime)
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {Ctime : ℝ≥0}
+    (hTD : DifferentialGeometry.RicciFlow.LongTime.TimeDerivativeSupply_C11E F q.neckRadius Ctime)
     (hanti : AntitoneOn q.neckRadius (Ici 0)) (ind : ℕ → ℕ) {c : ℕ → ℝ} (hc : ∀ n, 0 < c n)
     {t : ℕ → ℝ}
     (hfin : ∀ n, ((F.tower.history (ind n)).rescale_P6N (c n) (hc n)).time
@@ -111,4 +97,4 @@ theorem hpre_Tn_final_G9S {P : OrientedThreeStage.{u}} {g : P.Metric}
     rw [mul_div_cancel_left₀ _ (hc n).ne'] at h
     exact derivativeBoundBefore_mono_qcan_P6SN _ (hle n) h
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -2,7 +2,6 @@ import DifferentialGeometry.Analysis.Elliptic.Regularity.FChartResidual.DensityI
 import DifferentialGeometry.Analysis.Elliptic.Regularity.SmoothApproxSeq.H1ComplTendsto
 import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.ResidualRegularity.BilinearH1ComplResidual
 
-
 noncomputable section
 
 open Bundle Manifold Set MeasureTheory Filter Topology Function

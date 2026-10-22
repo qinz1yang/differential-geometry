@@ -5,29 +5,19 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SmoothedEmbedd
 
 set_option autoImplicit false
 
-/-! # CH12-O74 G2a: `hstepW_O74 : P2 v4` and `hEnd_O74` with the bounded window binder `hthickW'`
-
-Generated from `StepWrap_O54.lean` by `scratch/o74/gen_wrap.py` (`[FROZEN] CH12-O74`).  Edits:
-* binder `hthickW` (`thickW_shape_O40`, `∀ y ∈ B(4R'')`; unsatisfiable for cusped `H`, S143 F1) ↦
-  `hthickW'` (`thickWB_shape_O74`: extra premise `InjOn q`, window `∀ y ∈ B(a + 1)`);
-* the isotopy of P2 is `E (smoothTransition μ, ·)` with `E` from `step_core_disp_O74` at speed
-  `c * min ε 1` (`speed_reparam_O74`); since `smoothTransition μ ∈ [0,1]` and `E` moves points by
-  `≤ 1` there, `E' (μ, B(a)) ⊆ B(a + 1)` for every `μ : ℝ`, and `step_thick_O74` gives P2's last
-  conjunct.  P2 v4 / hEnd-S conclusions are verbatim. -/
-
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology Set
-open Manifold GC.LongTime DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.RicciFlow.Surgery.Topology Set
+open Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.CheegerGromovCompactness
 open TopologicalSpace Bundle
 open scoped Manifold ContDiff ENNReal
 
 universe u
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 section CX3
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Riemannian
@@ -35,11 +25,8 @@ open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Riemannian
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
 
-/-- P2 v4 (= P2 v2 text, verbatim) from the anchor, comparison (S1 v3 binders) and the bounded
-window binder `hthickW'` (`[FROZEN] CH12-O74`): isotopy `E (smoothTransition μ, ·)` of
-`step_core_disp_O74` at speed `c * min ε 1` (`speed_reparam_O74`), thickness `step_thick_O74`. -/
 theorem hstepW_O74 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) (wstar a : ℝ)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) (wstar a : ℝ)
     (hHG06 : ∀ (H : FiniteVolumeHyperbolicModel.{u}) (o : H.Carrier) (η : ℝ), 0 < η →
       ∃ ξ : ℝ, 0 < ξ ∧ ∃ n : ℕ, ξ = 1 / ((n : ℝ) + 1) ∧ η⁻¹ < ξ⁻¹ ∧
         ∀ (H' : FiniteVolumeHyperbolicModel.{u}) (Tr : HyperbolicTruncation H)
@@ -243,9 +230,8 @@ theorem hstepW_O74 {P : OrientedThreeStage.{u}} {g : P.Metric}
       (fun μ hμ p => (hdisp μ hμ p).trans
         (ENNReal.ofReal_le_ofReal (hcm.trans (min_le_right _ _))))
 
-/-- `hEnd_O74`: hEnd-S for `(S, Φ)` = `hEnd_S_of_parts_O32 … (hconvS_O32 …) hstepW_O74` (binder `hthickW'`). -/
 theorem hEnd_O74 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) (wstar a : ℝ)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) (wstar a : ℝ)
     (S : LatePointSequence_S13 F)
     (Φ : PointedRiemannianConvergenceMaps S.pointedSeq (modelPointed_S13 H) id)
     (C : MetricConvergenceData Φ)
@@ -375,4 +361,4 @@ theorem hEnd_O74 {P : OrientedThreeStage.{u}} {g : P.Metric}
 
 end CX3
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

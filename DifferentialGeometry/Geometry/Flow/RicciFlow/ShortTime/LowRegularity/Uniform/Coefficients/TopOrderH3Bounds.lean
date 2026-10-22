@@ -16,7 +16,7 @@ noncomputable section
 open Bundle Manifold MeasureTheory Set DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
-namespace DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 open DifferentialGeometry.TensorMetric
   (riemannianFiberNormSq riemannianFiberNormSq_nonneg riemannianFiberNormSq_sub_le)
@@ -36,7 +36,7 @@ open DifferentialGeometry.Analysis.Spectral.CurvatureCoefficientDifferenceJetTow
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 open DifferentialGeometry.Analysis.Sobolev.TensorHilbert
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.PDE.DeTurck.RicciLinearization
+open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -1308,7 +1308,7 @@ theorem lie_second_order_expansion_h3_uniform
   let N : ℝ := ‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T‖
   let P : SmoothCcTensor g 0 2 := a • T
   let gm : SmoothRiemannianMetric I M :=
-    DifferentialGeometry.PDE.DeTurck.RicciLinearization.metricPerturbationPath
+    DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization.metricPerturbationPath
       (I := I) g T 0 hdelta hdeltaZ a
   have hx : 0 ≤ x := norm_nonneg _
   have hN : 0 ≤ N := norm_nonneg _
@@ -1333,14 +1333,14 @@ theorem lie_second_order_expansion_h3_uniform
     exact mul_le_of_le_one_left hN ha.2
   have hdeltaP : gFibreOpBound (I := I) (M := M) g
       (ccTensorBilinSymm (I := I) g P) delta := by
-    have h := DifferentialGeometry.PDE.DeTurck.RicciLinearization.convexPerturbation_gFibreOpBound
+    have h := DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization.convexPerturbation_gFibreOpBound
       (I := I) (M := M) g T 0 hdelta hdeltaZ ha.1 ha.2
     have hscalar : (1 - a) * delta + a * delta = delta := by ring
     rw [hscalar] at h
     simpa only [P, convexPerturbation, smul_zero, zero_add] using h
-  have hmem : a ∈ DifferentialGeometry.PDE.DeTurck.RicciLinearization.metricPerturbationPathDomain
+  have hmem : a ∈ DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization.metricPerturbationPathDomain
       (δ := delta) (δ' := delta) :=
-    DifferentialGeometry.PDE.DeTurck.RicciLinearization.Icc_subset_metricPerturbationPathDomain
+    DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization.Icc_subset_metricPerturbationPathDomain
       (lt_of_le_of_lt hdelta_le (by norm_num))
       (lt_of_le_of_lt hdelta_le (by norm_num)) ha
   have htie : ∀ (y : M) (v w : TangentSpace I y),
@@ -1348,7 +1348,7 @@ theorem lie_second_order_expansion_h3_uniform
         ccTensorBilinSymm (I := I) g P y v w := by
     intro y v w
     simpa only [gm, P, convexPerturbation, smul_zero, zero_add] using
-      DifferentialGeometry.PDE.DeTurck.RicciLinearization.metricPerturbationPath_inner_of_mem
+      DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization.metricPerturbationPath_inner_of_mem
         (I := I) g T 0 hdelta hdeltaZ hmem y v w
   obtain ⟨hpairPt, hpairJet⟩ :=
     hpair g hEq hjet P gm hdelta_le hdelta0 hdeltaP hP2 htie
@@ -1960,7 +1960,7 @@ theorem ricciConnectionDifferenceTopOrderCoefficient_h3_uniform
                 (0 : SmoothCcTensor g 0 2)) delta),
           ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ ≤ rho →
           ∀ {a : ℝ}, a ∈ Set.Icc (0 : ℝ) 1 →
-          let gm := DifferentialGeometry.PDE.DeTurck.RicciLinearization.metricPerturbationPath
+          let gm := DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization.metricPerturbationPath
             (I := I) g T 0 hdelta hdeltaZ a
           (∑ j ∈ Finset.range 4,
             ‖iteratedCovGrad (I := I) g 4 2 j
@@ -2009,7 +2009,7 @@ theorem ricciConnectionDifferenceTopOrderCoefficient_h3_uniform
   let N : ℝ := ‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T‖
   let P : SmoothCcTensor g 0 2 := a • T
   let gm : SmoothRiemannianMetric I M :=
-    DifferentialGeometry.PDE.DeTurck.RicciLinearization.metricPerturbationPath
+    DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization.metricPerturbationPath
       (I := I) g T 0 hdelta hdeltaZ a
   have hx : 0 ≤ x := norm_nonneg _
   have hN : 0 ≤ N := norm_nonneg _
@@ -2037,14 +2037,14 @@ theorem ricciConnectionDifferenceTopOrderCoefficient_h3_uniform
     exact mul_le_of_le_one_left hN ha.2
   have hdeltaP : gFibreOpBound (I := I) (M := M) g
       (ccTensorBilinSymm (I := I) g P) delta := by
-    have h := DifferentialGeometry.PDE.DeTurck.RicciLinearization.convexPerturbation_gFibreOpBound
+    have h := DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization.convexPerturbation_gFibreOpBound
       (I := I) (M := M) g T 0 hdelta hdeltaZ ha.1 ha.2
     have hscalar : (1 - a) * delta + a * delta = delta := by ring
     rw [hscalar] at h
     simpa only [P, convexPerturbation, smul_zero, zero_add] using h
-  have hmem : a ∈ DifferentialGeometry.PDE.DeTurck.RicciLinearization.metricPerturbationPathDomain
+  have hmem : a ∈ DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization.metricPerturbationPathDomain
       (δ := delta) (δ' := delta) :=
-    DifferentialGeometry.PDE.DeTurck.RicciLinearization.Icc_subset_metricPerturbationPathDomain
+    DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization.Icc_subset_metricPerturbationPathDomain
       (lt_of_le_of_lt hdelta_le (by norm_num))
       (lt_of_le_of_lt hdelta_le (by norm_num)) ha
   have htie : ∀ (y : M) (v w : TangentSpace I y),
@@ -2052,7 +2052,7 @@ theorem ricciConnectionDifferenceTopOrderCoefficient_h3_uniform
         ccTensorBilinSymm (I := I) g P y v w := by
     intro y v w
     simpa only [gm, P, convexPerturbation, smul_zero, zero_add] using
-      DifferentialGeometry.PDE.DeTurck.RicciLinearization.metricPerturbationPath_inner_of_mem
+      DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization.metricPerturbationPath_inner_of_mem
         (I := I) g T 0 hdelta hdeltaZ hmem y v w
   obtain ⟨hfullPt, hfullJet⟩ := hfull g hEq hjet P gm hP2F htie
   obtain ⟨hdagPt, hdagJet⟩ :=
@@ -2183,7 +2183,7 @@ theorem ricciDeTurckTopOrderCoefficient_h3_uniform_bound
                 (0 : SmoothCcTensor g 0 2)) delta),
           ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ ≤ rho →
           ∀ {a : ℝ}, a ∈ Set.Icc (0 : ℝ) 1 →
-          let gm := DifferentialGeometry.PDE.DeTurck.RicciLinearization.metricPerturbationPath
+          let gm := DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization.metricPerturbationPath
             (I := I) g T 0 hdelta hdeltaZ a
           (∑ j ∈ Finset.range 4,
             ‖iteratedCovGrad (I := I) g 4 2 j
@@ -2207,7 +2207,7 @@ theorem ricciDeTurckTopOrderCoefficient_h3_uniform_bound
   intro g hEq hjet T hT delta hdelta_le hdelta0 hdelta hdeltaZ hT2 a ha
   let N : ℝ := ‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T‖
   let gm : SmoothRiemannianMetric I M :=
-    DifferentialGeometry.PDE.DeTurck.RicciLinearization.metricPerturbationPath
+    DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization.metricPerturbationPath
       (I := I) g T 0 hdelta hdeltaZ a
   let L : SmoothCcTensor g 4 2 :=
     lieDecomposition2 (I := I) (M := M) g T hdelta hdeltaZ a
@@ -2283,6 +2283,6 @@ theorem ricciDeTurckTopOrderCoefficient_h3_uniform_bound
         mul_le_mul_of_nonneg_left (add_le_add hLP hRs) (by norm_num)
     _ = K * N ^ 2 := by dsimp only [K]; ring
     _ = (Real.sqrt K * N) ^ 2 := by rw [mul_pow, Real.sq_sqrt hK]
-end DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 end

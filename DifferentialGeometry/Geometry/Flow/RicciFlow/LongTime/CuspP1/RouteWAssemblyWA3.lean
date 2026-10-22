@@ -2,30 +2,16 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.RouteWAssemb
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.WindowComparisonWA
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WindowDataRightST
 
-/-!
-# Route W 端到端组装，第二次收缩（O-W-ASSEMBLY G3，后缀 `_WA3`）
-
-相对 G2（`RouteWAssemblyWA2.lean`，保留）再消掉两条义务：
-* `hcmp`（c1）：`hcmp_of_window_WA`——`eventually_comparison_of_window_WA`（`WindowComparisonWA`）取
-  `J = I ∩ D.regular`（开，`𝓝[J] t₀ = 𝓝 t₀`）。
-* `hrightE`（原 c2）：`hrightE_of_window_WA`——S-A14-STATIC G7 `window_data_right_of_no_event_ST`
-  （event 时刻右侧 window，`J = Ico t₀ b`）+ 同一比较引理的上界方向 + `pullbackMetricCross_trans_inner_WA`，
-  transport `φ = ι_s ∘ Φ_s`（`K = univ`）。
-
-剩余显式义务 2 条：`hbarW`（DERIV G6′ 的 degree-one `hbdry` ← BOUNDARY 曲率界 + 合成）与 `hleftE`
-（event 时刻 HT-L ← O-W-IMS06 + SURGERY G4）。
--/
-
 set_option autoImplicit false
 noncomputable section
 
 open Set Function Filter TopologicalSpace
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.MinimalSurface DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology GC.Endpoint GC.LongTime
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff Topology
 
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -33,8 +19,7 @@ section Discharge
 
 variable {P : OrientedThreeStage.{u}} {g : P.Metric}
 
-/-- **c1 消掉**：regular 时刻 window 上的单侧一致比较（G1/G2 的 `hcmp` 前提逐字）。 -/
-theorem hcmp_of_window_WA (F : GC.Interface.RawSurgery P g) :
+theorem hcmp_of_window_WA (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) :
     ∀ (t₀ : ℝ)
       (G : ℝ → SmoothRiemannianMetric (𝓡 3) (postStage F.observation t₀).Carrier)
       (D : RealTimeInterval), MetricFamilySmoothOn D G → D.regular ∈ 𝓝 t₀ →
@@ -59,10 +44,8 @@ theorem hcmp_of_window_WA (F : GC.Interface.RawSurgery P g) :
   filter_upwards [h] with s hs p w
   exact (hs p w).1
 
-variable {F : GC.Interface.RawSurgery P g} {K : ℕ} {cores : PersistentHyperbolicCores F K}
+variable {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ} {cores : PersistentHyperbolicCores F K}
 
-/-- **原 c2 消掉**：event 时刻之后（post-surgery stage）的全局 transport + `e^ε`（G1/G2 的 `hrightE`
-前提逐字，`T₁ = start + 1`）。 -/
 theorem hrightE_of_window_WA (M : PrescribedCuspMeridianTop_CPQ cores) :
     ∃ T₁ : ℝ, M.exterior.start ≤ T₁ ∧
       ∀ (t₀ : ℝ) (ht₀ : M.exterior.start ≤ t₀), T₁ ≤ t₀ → t₀ ∈ F.observation.eventTimes →
@@ -109,10 +92,8 @@ end Discharge
 
 section Main
 
-/-- **Route W 主组装定理（G3）**：A11 风格前提 + `H` + 两条剩余义务（`hbarW`、`hleftE`）
-⇒ `hasAttainedExteriorAreaObstructionAfter F (L.decomposition j C)`。 -/
 theorem hasAttainedExteriorAreaObstructionAfter_of_routeW_WA3
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     (K : ℕ) (hK : lateDerivativeOrder ≤ K) (δ : ℝ → ℝ) (H : AnalyticSurgeryProfile F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
     {slices : ℕ → RegularSlice F.observation} (L : LateCutFamily F K slices)
@@ -203,10 +184,8 @@ theorem hasAttainedExteriorAreaObstructionAfter_of_routeW_WA3
     (hcmp_of_window_WA (P := P) (g := g) F) hbarW
     (hrightE_of_window_WA (P := P) (g := g) (F := F) (K := K + 4) (cores := L.cores)) hleftE
 
-/-- consumer：G3 主定理供给 `hasLateSequenceTests_of_thick_thin_and_obstruction` 证明体里
-`hasExteriorAreaObstructionAfter_of_producers` 那一格的 Prop（`.toObstruction`）。 -/
 theorem hasExteriorAreaObstructionAfter_of_routeW_WA3
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     (K : ℕ) (hK : lateDerivativeOrder ≤ K) (δ : ℝ → ℝ) (H : AnalyticSurgeryProfile F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
     {slices : ℕ → RegularSlice F.observation} (L : LateCutFamily F K slices)
@@ -297,4 +276,4 @@ theorem hasExteriorAreaObstructionAfter_of_routeW_WA3
 
 end Main
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

@@ -2,16 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.SoulTubeBundleData
 import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.IsometryTransport
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalFlowMap
 
-/-!
-# Consumers of LFR49 (c) and (d)
-
-* `exists_finite_soul_diffeomorph_dim_three` ((c) + the restated LFR46): every complete connected
-  noncompact three-manifold with a `C^{r+1}` metric (`3 ≤ r`) of `sec ≥ 0` is `C^{r-2}`-diffeomorphic
-  to the total space of a smooth Riemannian vector bundle over a compact smooth manifold, with
-  `dim B + rank = 3` — the finite-order soul theorem in dimension three, every soul dimension.
-* `pointedGHConverges_isometryEquiv_iff`, `hcone_isometryEquiv_iff` ((d) both ways).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -22,7 +12,7 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Geometry.Collapse
 
 open DifferentialGeometry.Geometry.FiniteSoul
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
@@ -34,7 +24,6 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDime
   {M : Type} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M] [CompleteSpace M]
 
-/-- **The finite-order soul theorem in dimension three.** -/
 theorem exists_finite_soul_diffeomorph_dim_three [NoncompactSpace M] [ConnectedSpace M]
     (hdim : Module.finrank ℝ E = 3) {r : ℕ∞} (hr : 3 ≤ r)
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
@@ -73,7 +62,6 @@ end Soul
 
 section Metric
 
-/-- **(d2) both ways.** -/
 theorem pointedGHConverges_isometryEquiv_iff {Y : ℕ → Type*} [∀ i, MetricSpace (Y i)]
     {N N' : Type*} [MetricSpace N] [MetricSpace N'] (κ : N' ≃ᵢ N) {P : ∀ i, Y i} {q : N} :
     PointedGHConverges P (κ.symm q) ↔ PointedGHConverges P q := by
@@ -81,7 +69,6 @@ theorem pointedGHConverges_isometryEquiv_iff {Y : ℕ → Type*} [∀ i, MetricS
   have h' := pointedGHConverges_of_isometryEquiv κ.symm h
   rwa [IsometryEquiv.symm_symm, IsometryEquiv.apply_symm_apply] at h'
 
-/-- **(d1) both ways.** -/
 theorem hcone_isometryEquiv_iff {N N' C : Type*} [mN : MetricSpace N] [mN' : MetricSpace N']
     [mC : MetricSpace C] (κ : N' ≃ᵢ N) {q : N} {o : C} :
     (∀ τ : ℝ, 0 < τ → τ < 1 → ∃ R₀ : ℝ, ∀ R : ℝ, ∀ hR : 0 < R, R₀ ≤ R →

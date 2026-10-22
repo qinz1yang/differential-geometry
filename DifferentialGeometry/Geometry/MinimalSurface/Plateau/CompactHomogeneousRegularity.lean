@@ -1,13 +1,6 @@
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.HomogeneousRegularity
 import DifferentialGeometry.Geometry.Metric.UniformCharts
 
-
-
-
-
-
-
-
 open Set Bundle Manifold DifferentialGeometry
 open scoped ContDiff Bundle Manifold
 
@@ -25,9 +18,6 @@ private theorem closedCube_subset_closedBall :
     nlinarith
   norm_num at hs ⊢
   linarith
-
-
-
 
 theorem homogeneouslyRegularMetric_of_compact
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]

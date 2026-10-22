@@ -11,7 +11,7 @@ noncomputable section
 open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal NNReal InnerProductSpace
 
-namespace DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Integral.Measure
@@ -564,6 +564,6 @@ theorem exists_fatou_galerkin_approximation_energy_three_bound_from_dimension (h
   exact galerkin_energy_three_integral_bound (I := I) (M := M) g₀ hT N fseq _ ((hpack N).2.2.1)
     ((hpack N).2.2.2.2.2)
 
-end DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 end

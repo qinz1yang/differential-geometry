@@ -297,5 +297,4 @@ theorem integral_one_sub_trapezoid_sq {L r : ℝ} (hr : 0 < r) (hL : 2 * r ≤ L
     hleft, hmid, hright]
   ring
 
-
 end DifferentialGeometry.Analysis.Parabolic.TimeSobolev.timeH1

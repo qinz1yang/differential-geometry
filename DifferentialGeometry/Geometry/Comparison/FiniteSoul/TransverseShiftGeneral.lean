@@ -4,26 +4,6 @@ import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftBound
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteParallelTransportApplications
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteParallelSliceApplications
 
-/-!
-# S3-SHIFT: the transverse shift in any dimension (lane CMS3-SHIFT, group G3)
-
-* `transverseSpeedSq_le_one_of_parallel`: for a complete `C^(r+1)` metric (`r ≥ 2`) with `sec ≥ 0`, a
-  unit-speed geodesic `γ`, a field `ξ` parallel along `γ` with `|ξ(t₀)| = 1`, and `sec ≤ Λ` along the
-  transverse geodesic `h ↦ α(t₀, h)` on `[0, ρ]`, `Λ ρ² ≤ 1/4`: the transverse speed
-  `|∂ₜ α(t₀, h)|² ≤ 1` on `[0, ρ]`.
-  Route: frame coordinates `j_i = g(J, e_i)` of the Jacobi field `J = ∂ₜα` in a `g`-parallel
-  ORTHONORMAL frame `e_i` along the transverse geodesic (S3-PT.a) satisfy `j'' = −R j`, `j'(0) = 0`, with
-  `R_ik = Rm(e_k, σ', σ', e_i)` symmetric, `≥ 0` and `≤ Λ`; the matrix Riccati kernel (G1) gives
-  `|j| ≤ |j(0)| = 1`.
-* `exists_transverse_shift_lipschitz` (frozen name): the binding; `ρ` depends on `x, L` only.
-  Deviation (a strengthening, CMS-J precedent): the unused instance `[NeZero (finrank ℝ E)]` is dropped;
-  the verbatim frozen statement is an `example` in `TransverseShiftGeneralApplications.lean`.
-* `exists_transverse_shift_lipschitz_prefix`: the same, and the field `ξ` (parallel transport of `w`)
-  stays tangent to every totally geodesic `C^k` slice `Z` (`k ≥ 3`) containing a prefix `γ([0, T])`
-  when `w` is tangent to `Z` (S3-PT.b, `exists_parallel_mem_sliceTangent`'s proof route); this is the
-  tangency the REL kernel consumes.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -49,7 +29,6 @@ local instance bilinNormedGroup_CMS3SHIFTg : NormedAddCommGroup (E →L[ℝ] E �
 local instance bilinNormedSpace_CMS3SHIFTg : NormedSpace ℝ (E →L[ℝ] E →L[ℝ] ℝ) :=
   ContinuousLinearMap.toNormedSpace
 
-/-- The coefficient curvature of `C²` coefficients is jointly continuous. -/
 theorem continuousAt_coefficientRm04_comp {b : E → E →L[ℝ] E →L[ℝ] ℝ} {U : Set E} (hU : IsOpen U)
     (hb : ContDiffOn ℝ 2 b U) (hsymm : ∀ y ∈ U, ∀ u v : E, b y u v = b y v u)
     (hco : ∀ y ∈ U, IsCoercive (b y)) {x X Y Z W : ℝ → E} {h₀ : ℝ} (hx : ContinuousAt x h₀)
@@ -93,7 +72,6 @@ variable {r : ℕ∞}
 local instance continuousDualEquiv_CMS3SHIFTgm : DifferentialGeometry.ContinuousDualEquiv E :=
   IsCoercive.continuousDualEquivOfFiniteDimensional
 
-/-- **The transverse speed is at most one** along a parallel field (any dimension). -/
 theorem transverseSpeedSq_le_one_of_parallel
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -123,7 +101,6 @@ theorem transverseSpeedSq_le_one_of_parallel
   set e : Fin n → ℝ → E := fun i h => P h (f i) with he
   set J : ℝ → E := fun h => transverseJacobi g p ξ (t₀, h) with hJ
   set jW : Fin n → ℝ → ℝ := fun i h => g.inner (σ h) (J h) (e i h) with hjW
-  -- the frame is orthonormal
   have hon : ∀ h i k, (g.inner (σ h) : E →L[ℝ] E →L[ℝ] ℝ) (e i h) (e k h) =
       if i = k then 1 else 0 := fun h i k => (hPiso h (f i) (f k)).trans (hf i k)
   have hexp : ∀ h (X : E), X = ∑ k, (g.inner (σ h) : E →L[ℝ] E →L[ℝ] ℝ) X (e k h) • e k h :=
@@ -132,7 +109,6 @@ theorem transverseSpeedSq_le_one_of_parallel
       ∑ i, (g.inner (σ h) : E →L[ℝ] E →L[ℝ] ℝ) X (e i h) *
         (g.inner (σ h) : E →L[ℝ] E →L[ℝ] ℝ) Y (e i h) :=
     fun h X Y => apply_eq_sum_of_orthonormal _ rfl (fun k => e k h) (hon h) X Y
-  -- the Jacobi equation in frame coordinates
   have hpair := fun i h => hasDerivAt_transverseJacobi_pairing_chart g hr hdom p hV t₀
     (W := e i) (hPpar (f i)) h
   have hd1 : ∀ i h, HasDerivAt (jW i) (deriv (jW i) h) h := fun i h => (hpair i h).1
@@ -151,7 +127,6 @@ theorem transverseSpeedSq_le_one_of_parallel
     refine Finset.sum_congr rfl fun k _ => ?_
     simp only [hMx, Matrix.of_apply, hjW]
     exact mul_comm _ _
-  -- Euclidean vectors and the operator
   set Eq := EuclideanSpace.equiv (Fin n) ℝ with hEq
   set j : ℝ → EuclideanSpace ℝ (Fin n) := fun h => Eq.symm fun i => jW i h with hj
   set k : ℝ → EuclideanSpace ℝ (Fin n) := fun h => Eq.symm fun i => deriv (jW i) h with hk
@@ -168,7 +143,6 @@ theorem transverseSpeedSq_le_one_of_parallel
       -(Matrix.mulVec (Mx h) (fun k => jW k h) i)
     rw [hRm h i]
     rfl
-  -- properties of `R`
   have hu1 : ∀ h, g.inner (σ h) (u h) (u h) = 1 := fun h =>
     (g.inner_geodesicFlow_eq hr1 p₁ h (hmem _)).trans hξ1
   set Xf : ℝ → EuclideanSpace ℝ (Fin n) → E := fun h a => ∑ k, a k • e k h with hXf
@@ -207,7 +181,6 @@ theorem transverseSpeedSq_le_one_of_parallel
     rw [hquad]
     have h1 := finiteRm04_le_of_sectional hr1 g (σ h) hΛ (hK h hh) (Xf h a) (u h)
     rwa [hu1 h, mul_one, hXX h a] at h1
-  -- continuity of `R`
   have hRc : Continuous R := by
     have hMc : Continuous Mx := by
       refine continuous_pi fun i => continuous_pi fun k => ?_
@@ -251,11 +224,9 @@ theorem transverseSpeedSq_le_one_of_parallel
         extChartAt_tangent_geodesicFlow_snd_eq g p₁ h hh
       rw [hv]
     exact ((Matrix.toEuclideanCLM (n := Fin n) (𝕜 := ℝ)).toAlgEquiv.toLinearMap.continuous_of_finiteDimensional).comp hMc
-  -- the kernel
   have hjk := norm_le_of_jacobi_vector (R := R) hρ hΛ hΛρ hRc (fun h _ => hRsa h)
     (fun h _ => hRpos h) hRbd (z := j) (z' := k) (fun h _ => (hjd h).hasDerivWithinAt)
     (fun h _ => (hkd h).hasDerivWithinAt) (by ext i; exact hk0 i)
-  -- `|j|² = |J|²`
   have hnormj : ∀ h, ‖j h‖ ^ 2 = transverseSpeedSq g p ξ (t₀, h) := by
     intro h
     rw [transverseSpeedSq_eq_inner_transverseJacobi, EuclideanSpace.norm_sq_eq]
@@ -275,11 +246,6 @@ theorem transverseSpeedSq_le_one_of_parallel
   have h0 : 0 ≤ ‖j h‖ := norm_nonneg _
   nlinarith only [h1, h0]
 
-
-/-- **Uniform transverse shift along parallel fields.** `ρ` depends on `x, L` only (a bound `Λ` of
-`|sec|` on the compact ball `closedBall x (L + 2)`, `ρ = 1/(2 max(Λ, 1))`); for every unit geodesic
-starting within `ρ` of `x` and every parallel field `ξ` of unit length on `[0, L]`, the shifted curves
-`t ↦ exp_{γ t}(h ξ t)`, `0 ≤ h < ρ`, are `1`-Lipschitz on `[0, L]`. -/
 theorem exists_dist_transverseShift_le_of_parallel
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -333,9 +299,6 @@ theorem exists_dist_transverseShift_le_of_parallel
   rw [e1, e2]
   exact hdist
 
-/-- **S3-SHIFT binding** (frozen name; `3 ≤ r`, `sec ≥ 0`, ANY dimension; the unused instance
-`[NeZero (finrank ℝ E)]` of the frozen statement is dropped). The output shape of CMS-J's
-`exists_transverse_shift_lipschitz_dim_two` without `hdim`, with `ξ` the parallel transport of `w`. -/
 theorem exists_transverse_shift_lipschitz
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 3 ≤ r)
@@ -358,9 +321,6 @@ theorem exists_transverse_shift_lipschitz
   obtain ⟨ξ, hξ0, hξpar, hξc, hξu⟩ := exists_parallel_unit_normal_geodesicFlow g hr1 hnorm p w hw hwp
   exact ⟨ξ, hξ0, hξpar, hξc, hξu, hb p hxp hp ξ hξpar fun t _ => (hξu t).1⟩
 
-/-- **S3-SHIFT with prefix tangency** (for the REL kernel). The binding's output, plus: the field `ξ`
-(parallel transport of `w`) is tangent to every totally geodesic `C^k` slice `Z` (`k ≥ 3`) along every
-prefix `γ([0, T])`, `T ∈ [0, L]`, that lies in `Z`, provided `w` is tangent to `Z` (S3-PT.b). -/
 theorem exists_transverse_shift_lipschitz_prefix
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 3 ≤ r)

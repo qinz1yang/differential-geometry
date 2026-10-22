@@ -5,9 +5,9 @@ set_option autoImplicit false
 
 noncomputable section
 
-open GC.Geometry.QuaternionPrismX127R3
+open DifferentialGeometry.Geometry.QuaternionPrismX127R3
 
-namespace GC.Geometry.QuaternionPrismFaithfulX127
+namespace DifferentialGeometry.Geometry.QuaternionPrismFaithfulX127
 
 theorem characterComplex_injective_X127 (n : ℕ) [NeZero n] :
     Function.Injective (characterComplex_X127 n) := by
@@ -77,4 +77,4 @@ theorem hom_injective_X127 (n : ℕ) [NeZero n] :
             by simpa [value_X127] using h
           exact congrArg QuaternionGroup.xa (characterQ_injective_X127 n hchar)
 
-end GC.Geometry.QuaternionPrismFaithfulX127
+end DifferentialGeometry.Geometry.QuaternionPrismFaithfulX127

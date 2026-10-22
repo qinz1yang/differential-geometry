@@ -2,8 +2,6 @@ import DifferentialGeometry.Geometry.Metric.FamilySectionPairing
 import DifferentialGeometry.Geometry.Connection.SourceSectionPairing
 import DifferentialGeometry.Analysis.Calculus.Derivative.Diagonal
 
-
-
 noncomputable section
 
 open Set Function Bundle Manifold DifferentialGeometry

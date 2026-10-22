@@ -15,25 +15,13 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortQuantitati
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortBlockBudgets
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortRawAlignment
 
-/-!
-# Boundary port (lane B-PORT-A): ActualZeroMeetingClausesApplications (circle-stage closure)
-
-GENERATED from `DifferentialGeometry/Geometry/Fibration/ActualZeroMeetingClausesApplications.lean`
-by `build-logs/scratch/B-PORT-A/gen_circle.py` (engine `portlib2.py`), then hand-patched by
-lane O-PORT-A (the local binder `Λz` renamed `Λz'`: it shadowed the family parameter `Λz`). Closed
-family → boundary family (`LocalPacketsOnB` /
-`LocalPacketsOnBF`, complete σ-compact carrier, regional `…On` families, ACTIVE edge `edgeB`); every
-ported declaration `x` ↦ `x_BAUGP` (namespaced `T.m` ↦ `TOn.m_BAUGP`). Substitution table and
-failure points: `build-logs/resume/state-B-PORT-A.md`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology NNReal
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -52,28 +40,24 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
   {vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
 
-/-- The model metrics of `LocalChartPacketsR`, as a named local instance. -/
 local instance instMetricN'_ZERO_BAUGP
     (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         ζ Λz U₁ U₂ Ue₁ Ue₂)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPacketsR`, as a named local instance. -/
 local instance instChartedN'_ZERO_BAUGP
     (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         ζ Λz U₁ U₂ Ue₁ Ue₂)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPacketsR`, as a named local instance. -/
 local instance instMetricC'_ZERO_BAUGP
     (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         ζ Λz U₁ U₂ Ue₁ Ue₂)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- LC73's inputs on TCP01's circle reference ball `D_i = B(i, 10ρ(i))`. -/
 theorem tcp01_zero_lc73_inputs_ZERO_BAUGP
     (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         ζ Λz U₁ U₂ Ue₁ Ue₂)
@@ -92,6 +76,5 @@ theorem tcp01_zero_lc73_inputs_ZERO_BAUGP
     have hΛ1 : Λ ≤ 1 / 100000000000 := by nlinarith only [hΛ, hΔ, hLΛ]
     linarith only [hq, hΛ1]
   exact zero_lc73_inputs_ZERO_BAUGP P hΛ he hT0 i (by norm_num) hsmall hΛz hk hmeet
-
 
 end DifferentialGeometry.Geometry.Collapse

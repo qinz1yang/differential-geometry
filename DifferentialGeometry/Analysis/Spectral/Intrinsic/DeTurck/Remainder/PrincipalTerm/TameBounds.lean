@@ -63,7 +63,6 @@ section BalLadder
 
 variable (g₀ : SmoothRiemannianMetric I M)
 
-
 lemma DeTurckRemainderPrincipalTerm.grid_bound (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
     (ha_super : 2 * Module.finrank ℝ E + 10 ≤ a) {R₀ : ℝ} (hR₀ : 0 ≤ R₀)
     (T₀ : SmoothCcTensor g₀ 0 2)
@@ -378,7 +377,6 @@ open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Elliptic
 
-
 noncomputable section
 
 open Bundle Manifold MeasureTheory Set Filter
@@ -405,7 +403,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 section BalLadder
 
 variable (g₀ : SmoothRiemannianMetric I M)
-
 
 lemma DeTurckRemainderPrincipalTerm.smoothCcToTensorHs_norm_natCast_congr (g₀ : SmoothRiemannianMetric I M)
     (T₀ : SmoothCcTensor g₀ 0 2) {k k' : ℕ} (h : k = k') :
@@ -600,7 +597,6 @@ open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Elliptic
 
-
 noncomputable section
 
 open Bundle Manifold MeasureTheory Set Filter
@@ -627,7 +623,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 section BalLadder
 
 variable (g₀ : SmoothRiemannianMetric I M)
-
 
 private lemma convolution_grid_mono {A B : ℕ → ℝ} (hA : ∀ i, 0 ≤ A i) (hB : ∀ i, 0 ≤ B i)
     {l' j : ℕ} (hl' : l' ≤ j) :
@@ -953,7 +948,6 @@ open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Elliptic
 
-
 noncomputable section
 
 open Bundle Manifold MeasureTheory Set Filter
@@ -980,7 +974,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 section BalLadder
 
 variable (g₀ : SmoothRiemannianMetric I M)
-
 
 private lemma two_mul_add_one_natCast_high_order (p : ℕ) :
     (((2 * p + 1 : ℕ) : ℝ) + 1) = ((2 * p + 2 : ℕ) : ℝ) := by
@@ -1255,7 +1248,6 @@ lemma DeTurckRemainderPrincipalTerm.connLapIterate_operatorFieldApplication_sobo
       (norm_nonneg _)
   nlinarith only [hextra]
 
-
 end BalLadder
 
 end Spectral
@@ -1269,7 +1261,6 @@ section
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Elliptic
-
 
 noncomputable section
 
@@ -1297,7 +1288,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 section BalLadder
 
 variable (g₀ : SmoothRiemannianMetric I M)
-
 
 lemma DeTurckRemainderPrincipalTerm.slotExtend_norm_bound (g₀ : SmoothRiemannianMetric I M) (r s : ℕ)
     (Φ : SmoothCcTensor g₀ r s) :
@@ -1482,7 +1472,6 @@ section
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Elliptic
-
 
 noncomputable section
 
@@ -1744,7 +1733,6 @@ section
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Elliptic
-
 
 noncomputable section
 
@@ -2351,7 +2339,6 @@ open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Elliptic
 
-
 noncomputable section
 
 open Bundle Manifold MeasureTheory Set Filter
@@ -2435,7 +2422,6 @@ lemma iteratedCovGrad_le_sq_envelope_product (g₀ : SmoothRiemannianMetric I M)
           (εa * CJ (b + 2)) * (1 + f) := add_le_add_right htail _
     _ = (Real.sqrt (Kc b) * (1 + ∑ j ∈ Finset.range (b + 2), CJ j) +
           εa * CJ (b + 2)) * (1 + f) := by ring
-
 
 lemma exists_connLapIterate_operatorFieldApplication_covGrad_sobolevHs_bound_odd (g₀ : SmoothRiemannianMetric I M)
     (a : ℕ)
@@ -2567,7 +2553,6 @@ open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Elliptic
 
-
 noncomputable section
 
 open Bundle Manifold MeasureTheory Set Filter
@@ -2594,7 +2579,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 section BalLadder
 
 variable (g₀ : SmoothRiemannianMetric I M)
-
 
 lemma exists_deTurckRemainder_connLapIterate_sobolevHs_bound (g₀ : SmoothRiemannianMetric I M)
     (a : ℕ)
@@ -2827,7 +2811,7 @@ end
 section
 open DifferentialGeometry.Tensor.RicciIdentity
 open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.Analysis.Sobolev
+open DifferentialGeometry.RicciFlow DifferentialGeometry.Analysis.Sobolev
     DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Integral.DivergenceTheorem
@@ -2838,7 +2822,6 @@ open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.Analysis.Elliptic
 
-
 noncomputable section
 
 open Bundle Manifold MeasureTheory Set Filter
@@ -2848,7 +2831,6 @@ open scoped Manifold Topology ContDiff ENNReal BigOperators
 namespace DifferentialGeometry
 namespace Analysis
 namespace Spectral
-
 
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
@@ -4047,7 +4029,7 @@ private lemma phiTot_envelope_finish {D P K C S : ℝ}
     (hbackground : C * 1 ≤ C * S) : D ≤ (4 * K + 6 * C) * S := by
   linear_combination hsplit + 2 * htower + 2 * hbackground
 
-open DifferentialGeometry.PDE.DeTurck.RicciLinearization in
+open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization in
 open DifferentialGeometry.Integral.Measure in
 theorem exists_deTurckPhiTotPathIntegral_sub_background_coeffJetEnvelope_le
     (g₀ : SmoothRiemannianMetric I M) (a : ℕ)

@@ -160,7 +160,4 @@ theorem IsWeakEvolutionSolution.given_lp_weak_gradient_commutator
     exact hcomm.trans (congrArg₂ (· + ·)
       (congrArg₂ (· + ·) (Fintype.sum_prod_type _) rfl) rfl)
 
-
-
-
 end DifferentialGeometry.Analysis.Parabolic.Dirichlet

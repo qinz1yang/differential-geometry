@@ -2,7 +2,6 @@ import DifferentialGeometry.Geometry.Comparison.Variation.ExponentialTail
 import DifferentialGeometry.Analysis.Calculus.Cutoff.IntervalCutoffEstimate
 import DifferentialGeometry.Geometry.Metric.Coordinates.InnerExpansion
 
-
 noncomputable section
 
 namespace DifferentialGeometry.Geometry.Riemannian.Variation

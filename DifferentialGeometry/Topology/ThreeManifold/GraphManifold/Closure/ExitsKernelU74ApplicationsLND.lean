@@ -3,44 +3,23 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.RowsLin
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.RowsLinkKernel74Applications
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageSphereInhabitant74
 
-/-!
-# Compiled inhabitants of the closed exits kernel (S³ singleton and S² × S¹ loop)
-
-Lane S-LANDING (by S-LANDING2, suffix `_LND`), G4. `ExitsKernelU_LND` (the plain-data mirror of
-`ClosedExitsOverU74`) is inhabited on the two non-empty fixtures of the abstract assembler (lane
-S-JUNCTIONS `FC39StageSphereInhabitant74`, `FC39StageLoopInhabitant74`):
-
-* **S³ singleton**: ONE zero domain (the whole sphere), empty slim / edge / circle stages over
-  the empty base, every set of the data empty, `ψ = id`, block space `PUnit`;
-* **S² × S¹ loop**: no zero domain, ONE slim stage over `S¹` (`K₃ = D₃ = C₃ = S¹`, whole
-  `f₃`-preimage), empty edge / circle stages, `ψ = id`, `ι = id`, block space `S¹`.
-
-Consumers: on each fixture the exits kernel feeds the bridges (`ExitsKernelU_LND.rows_tables`):
-the zero, slim, edge (open ambient parent) and circle tables on the J1 rows (the loop's slim
-table is non-empty, the sphere's zero table is non-empty).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold.Assembly.FC39P0.X136
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X136
 
-/-- The actual components of the empty set: none. -/
 theorem isEmpty_actualComponent_empty_LND {Y : Type*} [TopologicalSpace Y] :
     IsEmpty (ActualComponent (∅ : Set Y)) :=
   ⟨fun K => by
     obtain ⟨x, hx, -⟩ := K.2
     exact hx⟩
 
-/-! ## The S³ singleton -/
-
-/-- The plain data of the S³ singleton: every set empty, block space `PUnit`. -/
 def sphereExitsData_LND : StageIdentData_LND zeroW.Carrier PUnit.{1} where
   qs := fun _ => PUnit.unit
   q1 := fun _ => PUnit.unit
@@ -69,8 +48,6 @@ local instance isEmpty_edgeEmptyBase_LND :
 local instance isEmpty_circleEmptyBase_LND : IsEmpty (StageProj74.empty zeroW 2).Base :=
   inferInstanceAs (IsEmpty PEmpty.{1})
 
-/-- **The stage kernel of the S³ singleton**: the three stages are empty, the cut is the empty cut
-choice of `sphereStageGeometry74`. -/
 def sphereStageKernel_LND : StageGeometryKernelU_LND (Equiv.refl zeroW.Carrier) zeroDomains
     zeroCusps sphereExitsData_LND where
   slim := SlimStage74.empty zeroW
@@ -101,8 +78,6 @@ def sphereStageKernel_LND : StageGeometryKernelU_LND (Equiv.refl zeroW.Carrier) 
     isEmpty_actualComponent_empty_LND
   comp_eq := fun c => (isEmpty_actualComponent_empty_LND.false c).elim
 
-/-- **Inhabitant of the exits kernel on the S³ singleton**: ONE zero domain (the whole sphere),
-empty stages, the A0 cut geometry `sphereCutGeometry74`, `M^edge = ∅`. -/
 theorem sphere_exitsKernel_LND :
     ∃ (ι : Type) (dom inner outer : ι → Set zeroW.Carrier) (uv : ι → zeroW.Carrier → ℝ),
       Nonempty (ExitsKernelU_LND (Equiv.refl zeroW.Carrier) zeroDomains zeroCusps
@@ -114,8 +89,6 @@ theorem sphere_exitsKernel_LND :
     geometry := sphereCutGeometry74
     edgeSet_eq := by simp [sphereExitsData_LND] }⟩⟩
 
-/-- **Consumer on the S³ singleton**: the exits kernel feeds the four table bridges (the zero
-table is non-empty: one zero domain). -/
 theorem sphere_exitsKernel_tables_LND :
     ∃ (ι : Type) (dom inner outer : ι → Set zeroW.Carrier) (uv : ι → zeroW.Carrier → ℝ)
       (Rw : FC39RowsV2 zeroW (BoundaryTori.empty zeroW)),
@@ -134,10 +107,6 @@ theorem sphere_exitsKernel_tables_LND :
     (by simp [sphereExitsData_LND])
   exact ⟨ι, dom, inner, outer, uv, Rw, h⟩
 
-/-! ## The S² × S¹ loop -/
-
-/-- The plain data of the S² × S¹ loop: block space `S¹`, `f₃ = slimLoopQ`, `K₃ = D₃ = C₃ = S¹`,
-every other set empty. -/
 def slimLoopExitsData_LND : StageIdentData_LND slimWc.Carrier Circle where
   qs := slimLoopQ_LND74
   q1 := fun _ => 1
@@ -162,9 +131,6 @@ local instance isEmpty_edgeEmptyBaseLoop_LND :
 local instance isEmpty_circleEmptyBaseLoop_LND : IsEmpty (StageProj74.empty slimWc 2).Base :=
   inferInstanceAs (IsEmpty PEmpty.{1})
 
-/-- **The stage kernel of the S² × S¹ loop**: ONE slim stage over `S¹` identified with `f₃` by
-`ι = id`, empty edge and circle stages, the cut choice `slimLoopCutChoice74` (`K₃ = D₃ = S¹`),
-the components equivalence is the identity. -/
 def slimLoopStageKernel_LND : StageGeometryKernelU_LND (Equiv.refl slimWc.Carrier) slimZero
     slimCusps slimLoopExitsData_LND where
   slim := slimLoopStage74
@@ -193,9 +159,6 @@ def slimLoopStageKernel_LND : StageGeometryKernelU_LND (Equiv.refl slimWc.Carrie
   comp := Equiv.refl _
   comp_eq := fun _ => image_id _
 
-/-- **Inhabitant of the exits kernel on the S² × S¹ loop**: no zero domain, ONE slim stage whose
-whole `f₃`-preimage is the single slim piece, empty edge / circle stages, the A0 cut geometry
-`slimLoopCutGeometry74`. -/
 theorem slimLoop_exitsKernel_LND :
     ∃ (ι : Type) (dom inner outer : ι → Set slimWc.Carrier) (uv : ι → slimWc.Carrier → ℝ),
       Nonempty (ExitsKernelU_LND (Equiv.refl slimWc.Carrier) slimZero slimCusps
@@ -207,8 +170,6 @@ theorem slimLoop_exitsKernel_LND :
     geometry := slimLoopCutGeometry74
     edgeSet_eq := (empty_inter _).symm }⟩⟩
 
-/-- **Consumer on the S² × S¹ loop**: the exits kernel feeds the four table bridges; the slim
-table is NON-empty (the whole `f₃`-preimage of the single component of `D₃ = S¹`). -/
 theorem slimLoop_exitsKernel_tables_LND :
     ∃ (ι : Type) (dom inner outer : ι → Set slimWc.Carrier) (uv : ι → slimWc.Carrier → ℝ)
       (Rw : FC39RowsV2 slimWc (BoundaryTori.empty slimWc)),
@@ -226,4 +187,4 @@ theorem slimLoop_exitsKernel_tables_LND :
   obtain ⟨Rw, h⟩ := E.rows_tables (subset_refl _) (M₃ := ∅) preimage_empty.symm
   exact ⟨ι, dom, inner, outer, uv, Rw, h⟩
 
-end GC.GraphManifold.Assembly.FC39P0.X136
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X136

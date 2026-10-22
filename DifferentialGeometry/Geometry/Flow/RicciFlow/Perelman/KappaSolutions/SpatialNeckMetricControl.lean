@@ -5,7 +5,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Manifold Set
 open DifferentialGeometry.Geometry.Curvature
@@ -17,7 +17,6 @@ def spatialNeckControlEpsilon : ℝ := (100 * (1 + Real.pi))⁻¹
 theorem spatialNeckControlEpsilon_pos : 0 < spatialNeckControlEpsilon := by
   dsimp only [spatialNeckControlEpsilon]
   positivity
-
 
 theorem spatialNeckControlEpsilon_inverse_gap {epsilon : ℝ} (hepsilon : 0 < epsilon)
     (hsmall : epsilon ≤ spatialNeckControlEpsilon) :
@@ -82,6 +81,6 @@ theorem SpatialNeckWitness.normalized_inner_bilipschitz
     _ ≤ (13 / 12 : ℝ) ^ 2 * gRef.inner x v v
   constructor <;> nlinarith
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

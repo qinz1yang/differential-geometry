@@ -1,29 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.PushedCollarPacket
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorphTrans
 
-/-!
-# LC48, model side: the repaired embedding produces the original noncompact LC37 packet
-
-Master207A, A:22349 (LC48), second paragraph, and the last sentence of LC51 (A:22607). The
-model-side isotopy and the repaired embedding `j₁ = H₁ ∘ j₀` with `j₁(D_N) = A₁` are X84's
-(`exists_model_core_collar_isotopy`, `exists_model_core_packet_repair`); this file adds the LC37
-clauses for `j₁`, the blueprint's source-collar form of the hypotheses and the tail version.
-
-* `radialSublevel_lc36_clauses`: for the LC30 radial function, every `A_ρ`, `ρ ∈ (1/8, 3)`, is
-  closed, contains `A_{1/8}` in its interior, lies in `{η < 3}`, and along its frontier
-  `f = η - ρ` is a local defining function with `df(X) = 1` for `X = ∇η / |∇η|²` — exactly the
-  enclosure and outward transversality of LC36/LC37.
-* `image_frontier_subset_frontier_image`: a partial diffeomorphism carries the frontier of a
-  closed set inside its source into the frontier of the image.
-* `exists_packet_of_time_one_core`: a time-one map fixing the base point that carries `j(D_N)` onto
-  `A₁` repairs `j` on the same source.
-* `lc48_exists_core_packet_repair` (X84's model-side hypotheses) and
-  `lc48_source_collar_packet_repair` (the blueprint's hypotheses: margins for `Z = (j₀)_* V` on an
-  open source collar `W ∌ p` of `∂ j₀(D_N)`): the repaired `j₁` with ALL LC37 clauses.
-* `lc51_eventually_core_packets`: LC51 in its quantifier order, ending with the repaired packets
-  on one tail.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -54,8 +31,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   {N : Type*} [TopologicalSpace N] [ChartedSpace H N]
 
-/-- A partial diffeomorphism carries the frontier of a closed set inside its source into the
-frontier of the image. -/
 theorem image_frontier_subset_frontier_image (j : PartialDiffeomorph I I N M ∞) {D : Set N}
     (hD : IsClosed D) (hDs : D ⊆ j.source) :
     (j : N → M) '' frontier D ⊆ frontier ((j : N → M) '' D) := by
@@ -70,9 +45,6 @@ theorem image_frontier_subset_frontier_image (j : PartialDiffeomorph I I N M ∞
   obtain ⟨z, hz, hzy⟩ := interior_subset hyT
   rwa [← j.injOn (hDs hz) hys hzy]
 
-/-- **Repair by a time-one map.** If `H₁` fixes everything outside `S ⊆ η⁻¹(1/8, 3)`,
-`η (j n) < 1/8` and `H₁ (j D) = {η ≤ 1}`, then `j₁ = H₁ ∘ j` is a partial diffeomorphism on the
-same source with `j₁ n = j n` and `j₁ D = {η ≤ 1}`. -/
 theorem exists_packet_of_time_one_core (j : PartialDiffeomorph I I N M ∞) (n : N)
     (H₁ : Diffeomorph I I M M ∞) {η : M → ℝ} {S : Set M} (hS : S ⊆ η ⁻¹' Ioo (1 / 8) 3)
     (hfix : ∀ x, x ∉ S → H₁ x = x) (hn : η (j n) < 1 / 8) {D : Set N}
@@ -103,9 +75,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M]
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)] in
-/-- **The LC36/LC37 clauses of a radial sublevel.** For the LC30 radial function and
-`ρ ∈ (1/8, 3)`, `A_ρ` is closed, `A_{1/8} ⊆ int A_ρ`, `A_ρ ⊆ {η < 3}`, and at every frontier
-point `η - ρ` is a local defining function with derivative `1` along `X = ∇η / |∇η|²`. -/
 theorem radialSublevel_lc36_clauses (g : SmoothRiemannianMetric I M)
     {p : M} {η : M → ℝ} {ε : ℝ≥0} {e : ℝ}
     (hε1 : (ε : ℝ) < 1) (he : e < 1 / 40) (hclose : ∀ x, |η x - dist p x| < e)
@@ -153,14 +122,6 @@ theorem radialSublevel_lc36_clauses (g : SmoothRiemannianMetric I M)
     rw [mvfderiv_fun_sub hηd mdifferentiableAt_const, mvfderiv_const, sub_zero, map_smul,
       ← inner_gradientFun (I := I) g η q, smul_eq_mul, inv_mul_cancel₀ hpos.ne']
 
-/-- **LC48, model side, with the original LC37 packet** (master207A, A:22349). Under X84's
-model-side hypotheses (LC39 comparison at `L = 10`, `λ < 1/10`; the LC30 radial function; a
-closed model core `D_N` with `B̄(n, 1/2) ⊆ int D_N ⊆ D_N ⊆ B(n, 2)` and its own outward field `V`
-on a collar `U ∌ n`; the margins `|Z| ≤ B`, `g(Z, w) ≤ -α`, `εB < α` for `Z = (j₀)_* V`): a
-compactly supported isotopy `H` and the repaired embedding `j₁ = H₁ ∘ j₀` on the same source,
-with `j₁ n = j₀ n`, `j₁(D_N) = A₁`, and all LC37 clauses for `j₁(D_N)`: closed, `A_{1/8}` in its
-interior, inside `{η < 3}`, and `η - 1` a local defining function with `d(η - 1)(X) = 1` at every
-frontier point. -/
 theorem lc48_exists_core_packet_repair {N : Type*} [TopologicalSpace N] [ChartedSpace H N]
     [IsManifold I ∞ N] [T3Space N] (gN : SmoothRiemannianMetric I N)
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
@@ -224,10 +185,6 @@ theorem lc48_exists_core_packet_repair {N : Type*} [TopologicalSpace N] [Charted
   exact ⟨Hs, hHs.1, hHs.2.1, hHs.2.2.1, hHs.2.2.2.1, j₁, hj₁.1, hj₁.2.1, hj₁.2.2.1,
     hj₁.2.2.2, hcl⟩
 
-/-- **LC48, model side, in the blueprint's form** (master207A, A:22349). The margins for the
-pushed field `Z = (j₀)_* V` are assumed on an OPEN SOURCE collar `Wc ⊆ M \ {j₀ n}` of
-`∂ j₀(D_N)` on which `Z` is defined (`Wc ⊆ j₀(O ∩ source)`, `V` smooth on `O`). Conclusion as in
-`lc48_exists_core_packet_repair`. -/
 theorem lc48_source_collar_packet_repair {N : Type*} [TopologicalSpace N] [ChartedSpace H N]
     [IsManifold I ∞ N] [T3Space N] (gN : SmoothRiemannianMetric I N)
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
@@ -318,15 +275,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [∀ i, IsRiemannianManifold I (M i)] [∀ i, CompleteSpace (M i)]
   [∀ i, IsContinuousRiemannianBundle E (fun x : M i => TangentSpace I x)]
 
-/-- **LC51 with the repaired packets** (master207A, A:22607, last sentence; LC48 second
-paragraph). On the actual LC50 data and a compact model core `D` with its own outward field `V`
-pairing strictly negatively with `𝒰_n` along `∂D`: LC49 fixes `α, B > 0` and an open collar
-`W ⊇ ∂D` with the uniform pushed margins on one tail; then for every smoothing tolerance `ε < 1`
-with `ε · 2B < α` and selected radial functions `η i` (LC30 clauses on a tail), on one tail the
-repaired embeddings `j₁ = H₁ ∘ j i` (same source `univ`, `j₁ n = j i n`) carry `D` onto
-`A_{i,1} = {η i ≤ 1}`, and `A_{i,1}` satisfies all LC37 clauses (closed, `A_{i,1/8}` in its
-interior, inside `{η i < 3}`, `η i - 1` a frontier defining function with derivative `1` along
-`∇η i / |∇η i|²`). -/
 theorem lc51_eventually_core_packets
     (g : SmoothRiemannianMetric I N) (hNorm : IsMetricNorm g)
     (U : TopologicalSpace.Opens N) (n : U)

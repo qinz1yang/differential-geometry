@@ -16,7 +16,6 @@ def puncturedSpaceSphereHomotopyEquiv (E : Type*) [NormedAddCommGroup E] [Normed
     (((ContinuousMap.HomotopyEquiv.refl _).prodCongr e).trans
       (Homeomorph.prodUnique (sphere (0 : E) 1) Unit).toHomotopyEquiv)
 
-
 theorem puncturedSpaceSphereHomotopyEquiv_apply (E : Type*)
     [NormedAddCommGroup E] [NormedSpace ℝ E] (x : ({0}ᶜ : Set E)) :
     ((puncturedSpaceSphereHomotopyEquiv E) x : E) = ‖x.val‖⁻¹ • x.val := by
@@ -24,7 +23,6 @@ theorem puncturedSpaceSphereHomotopyEquiv_apply (E : Type*)
   exact homeomorphUnitSphereProd_apply_fst_coe E x
 
 variable (k : Type) [Field k]
-
 
 theorem finiteHomologyType_puncturedEuclidean (n : ℕ) :
     finiteHomologyType k
@@ -34,7 +32,6 @@ theorem finiteHomologyType_puncturedEuclidean (n : ℕ) :
     (Y := TopCat.of (sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1))
     (puncturedSpaceSphereHomotopyEquiv _)).mpr (finiteHomologyType_euclideanSphere k n)
 
-
 theorem eulerChar_puncturedEuclidean (n : ℕ) :
     eulerChar k (TopCat.of ({0}ᶜ : Set (EuclideanSpace ℝ (Fin (n + 1))))) =
       1 + (-1 : ℤ) ^ n :=
@@ -42,7 +39,6 @@ theorem eulerChar_puncturedEuclidean (n : ℕ) :
     (X := TopCat.of ({0}ᶜ : Set (EuclideanSpace ℝ (Fin (n + 1)))))
     (Y := TopCat.of (sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1))
     (puncturedSpaceSphereHomotopyEquiv _)).trans (eulerChar_euclideanSphere k n)
-
 
 theorem finiteHomologyType_localEuclidean (n : ℕ) :
     DifferentialGeometry.HomologicalComplex.finiteHomologyType
@@ -53,7 +49,6 @@ theorem finiteHomologyType_localEuclidean (n : ℕ) :
     | zero => exact finiteHomologyType_of_subsingleton k
     | succ n => exact finiteHomologyType_puncturedEuclidean k n
   · exact finiteHomologyType_of_contractible k
-
 
 theorem relativeEulerChar_localEuclidean (n : ℕ) :
     relativeEulerChar (TopCat.of (EuclideanSpace ℝ (Fin n)))
@@ -73,7 +68,6 @@ theorem relativeEulerChar_localEuclidean (n : ℕ) :
       eulerChar_puncturedEuclidean, pow_succ]
     ring
 
-
 theorem finiteHomologyType_localEuclidean_at (n : ℕ) (p : EuclideanSpace ℝ (Fin n)) :
     DifferentialGeometry.HomologicalComplex.finiteHomologyType
       (relativeChainComplex (TopCat.of (EuclideanSpace ℝ (Fin n)))
@@ -85,7 +79,6 @@ theorem finiteHomologyType_localEuclidean_at (n : ℕ) (p : EuclideanSpace ℝ (
   have he : e p = 0 := sub_self p
   rw [he] at h
   exact h.mpr (finiteHomologyType_localEuclidean k n)
-
 
 theorem relativeEulerChar_localEuclidean_at (n : ℕ) (p : EuclideanSpace ℝ (Fin n)) :
     relativeEulerChar (TopCat.of (EuclideanSpace ℝ (Fin n)))

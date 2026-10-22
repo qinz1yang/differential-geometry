@@ -1,16 +1,13 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.RadialTorusSlimCores
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.RadialCircleRows
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.RadialHeightRelative
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.RadialTorusSlimCores
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.RadialCircleRows
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.RadialHeightRelative
 
 set_option autoImplicit false
 noncomputable section
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
-namespace GC.GraphManifold.Assembly.FC39P0.X135Radial
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X135Radial
 
 theorem radial_cusp_interior :
     interior (range cuspToCarrier) = {p | -(1 / 4 : ℝ) < height p} := by
@@ -126,4 +123,4 @@ theorem radial_M2_frontier : frontier (regionM2 radialSlims) =
   · intro hp
     exact ⟨hp.le, hp.ge⟩
 
-end GC.GraphManifold.Assembly.FC39P0.X135Radial
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X135Radial

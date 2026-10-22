@@ -1,8 +1,8 @@
 import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Local.Formula
 import DifferentialGeometry.Geometry.Operator.Hessian.Trace.ChartGramRegularity
+
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
-
 
 noncomputable section
 
@@ -10,9 +10,7 @@ open Bundle Manifold Set
 open scoped Manifold Topology ContDiff Matrix
 
 namespace DifferentialGeometry
-namespace PDE
-namespace DeTurck
-
+namespace RicciFlow.DeTurck
 
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.DivergenceTheorem
@@ -736,6 +734,5 @@ theorem chartLieDerivMetricMatrix_contMDiffOn [I.Boundaryless]
   have hdef2 := chartLieMetricDeform_contMDiffOn (I := I) g W α j i
   exact (hconv.add hdef1).add hdef2
 
-end DeTurck
-end PDE
+end RicciFlow.DeTurck
 end DifferentialGeometry

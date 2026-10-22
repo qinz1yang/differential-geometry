@@ -145,7 +145,7 @@ theorem not_finiteConnectedSumSummandCountUniqueRaw
 
 end DifferentialGeometry.Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -221,4 +221,4 @@ theorem sphericalGraphSumRealization_of_cutComponentGluing_of_cutCapSummandCount
 
 end RetainedCoreEventData
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

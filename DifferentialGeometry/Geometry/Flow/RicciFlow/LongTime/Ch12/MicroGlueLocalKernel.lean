@@ -3,20 +3,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.MicroGlueLocal
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.EnhancedProfileScalar
 import DifferentialGeometry.Analysis.Integration.Measure.OpenSubtypeBall
 
-/-!
-# CH12-O3, group 1e: the KL70.2 kernel with a LOCAL terminal volume test
-
-* `exists_normalized_scalar_bound_local_O3`: `ST/BoundedCurvatureAtDistanceBoundedThreshold.lean:760`
-  with the history test replaced by the local terminal test about the centres `x i`.
-* `exists_scalar_bound_at_distance_local_O3`: the kernel `:900` (in the explicit-`εcone` form of
-  `exists_scalar_bound_at_distance_explicit_O2`) with `TerminalNoncollapsedBefore κ ρ t` replaced by
-  the **terminal-time, local** volume test
-  `∀ z, d_t(y, z) < ρ → ∀ b ∈ (0, ρ], vol_t B(z, b) ≥ κ b³`.
-  `Q, Λ` are still chosen before the history: they depend only on
-  `(κ, C1, C2, Ctime, Cgrad, phi, ε, A, Cq)`.  In the long-time application `κ = κ(w)` comes from
-  the volume test of the test ball (Bishop–Gromov), not from the profile's decaying `kappa`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -25,12 +11,12 @@ open Set Filter
 open DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -188,7 +174,6 @@ theorem exists_normalized_scalar_bound_local_O3
     hdelta hK
     hcover hcone xW hxW hQW' _ (by norm_num) hlower' hupper'
 
-
 private theorem exists_riemannianEDistOf_lt_of_mem_Icc_scalar_O3 {M : Type*} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
     (g : SmoothRiemannianMetric ThreeModel M) {f : M → ℝ} (hf : Continuous f) {y z : M}
@@ -209,9 +194,6 @@ private theorem exists_riemannianEDistOf_lt_of_mem_Icc_scalar_O3 {M : Type*} [To
   have hx' : riemannianEDistOf g z x < ENNReal.ofReal r := hx
   rwa [riemannianEDistOf_comm]
 
-/-- **The KL70.2 kernel with a local terminal volume test** (`ST/BoundedCurvatureAtDistanceBoundedThreshold.lean:900`
-in the explicit-`εcone` form, with `TerminalNoncollapsedBefore κ ρ t` replaced by
-`∀ z, d_t(y, z) < ρ → ∀ b ∈ (0, ρ], vol_t B(z, b) ≥ κ b³`).  `Q, Λ` precede the history. -/
 theorem exists_scalar_bound_at_distance_local_O3
     (κ C1 C2 : ℝ) (hκ : 0 < κ) (Ctime Cgrad : ℝ≥0) {phi : ℝ → ℝ}
     (hphi : Perelman.AdmissiblePinchingFunction phi) :
@@ -260,15 +242,6 @@ theorem exists_scalar_bound_at_distance_local_O3
   choose H hend t S hS y q ρ hq hqy hΛ hwin hW hderiv hfinal hgrad hpinch hpinchF hnc hρ z hz
     hbad using fun n : ℕ => hcon ((n : ℝ) + K + 1) ((n : ℝ) + K + 1)
       (by linarith only [hn0 n, hK]) (by linarith only [hn0 n, hK])
-  -- The chosen counterexample data are local variables, so the carrier
-  -- `((H n).stage (Fin.last (H n).eventCount)).Carrier` and the open terminal region
-  -- `((S n).restrictIncoming le_rfl (S n).lt le_rfl).terminalRegularOpen` are syntactically
-  -- stuck.  Every `IsManifold ThreeModel _ _` goal produced by the `SolutionFamily` /
-  -- `SmoothRiemannianMetric`/`riemannianEDistOf` API therefore had to be rediscovered through the
-  -- global `OrientedThreeStage.smooth` projection chain at every use site.  Installing the
-  -- recurrent instances once, locally and at both levels the API asks for, lets those goals match a
-  -- local candidate directly.  `IsManifold` is a `Prop`, so this changes elaboration only and
-  -- never the mathematical content.
   letI stageManifold (n : ℕ) : IsManifold ThreeModel ∞
       (((H n).stage (Fin.last (H n).eventCount)).Carrier) :=
     OrientedThreeStage.smooth ((H n).stage (Fin.last (H n).eventCount))
@@ -334,7 +307,6 @@ theorem exists_scalar_bound_at_distance_local_O3
         ((n : ℝ) + K + 1) / (S n).flow.scalar (t n) (y n) :=
       div_le_div_of_nonneg_right (by linarith only [hn0 n, hK]) (hRpos n).le
     linarith only [hwin n, h1, h2]
-  -- the local test transported from `y n` (radius `ρ n`) to `x n` (radius `σ n`)
   let σ : ℕ → ℝ := fun n => ρ n - 2 * (A / Real.sqrt ((S n).flow.scalar (t n) (y n)))
   have hσlim : Tendsto (fun n => σ n * Real.sqrt ((S n).flow.scalar (t n) (x n).val))
       atTop atTop := by
@@ -489,5 +461,4 @@ theorem exists_scalar_bound_at_distance_local_O3
       mul_nonneg (by linarith only [hn1, hK]) hRyn.le
     exact (not_lt_of_ge hZ0) (h0.trans_lt hbig)
 
-
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

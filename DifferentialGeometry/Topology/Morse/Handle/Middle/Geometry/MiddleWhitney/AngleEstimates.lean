@@ -235,7 +235,6 @@ theorem whitneyAngle_spec :
       rw [hkey]
       ring
 
-
 theorem polarCorner_estimates (y : Fin 2 → ℝ) (h0 : |y 0 + 1| < 1 / 4) (h1 : |y 1| < 1 / 4) :
     |-Real.sqrt (y 0 ^ 2 + y 1 ^ 2) - y 0| ≤ y 1 ^ 2 ∧
     |(Real.pi - whitneyAngle y) - y 1| ≤ 2 * |y 1| * (|y 0 + 1| + |y 1|) ∧
@@ -447,7 +446,6 @@ theorem polarCorner_estimates (y : Fin 2 → ℝ) (h0 : |y 0 + 1| < 1 / 4) (h1 :
           have k2 : 0 ≤ (|y 0 + 1| + |y 1|) * ‖v‖ * (r ^ 2 - 9 / 16) :=
             mul_nonneg (mul_nonneg hS hN) (by linarith)
           linarith
-
 
 theorem exists_cornerInterp :
     ∃ r₀ ρ₀ : ℝ, 0 < r₀ ∧ 2 * r₀ < ρ₀ ∧ ρ₀ ≤ 1 / 32 ∧ ∃ g : (Fin 2 → ℝ) → (Fin 2 → ℝ),
@@ -663,7 +661,6 @@ theorem exists_cornerInterp :
       rw [hev.fderiv_eq, fderiv_id, sub_self, norm_zero]
       norm_num
 
-
 theorem exists_diameterReparam :
     ∃ r₀ ρ₀ : ℝ, 0 < r₀ ∧ 2 * r₀ < ρ₀ ∧ ρ₀ < 1 / 2 ∧ ∃ σ τ : (Fin 2 → ℝ) → ℝ,
       ContDiffOn ℝ ∞ σ {y | |y 0| < 1 + r₀ ∧ |y 1| < r₀} ∧
@@ -874,7 +871,6 @@ theorem exists_diameterReparam :
       exact whitneyAngle_spec.2.1 y
     rw [hw]
     simp [hRl]
-
 
 end DifferentialGeometry.Topology
 end

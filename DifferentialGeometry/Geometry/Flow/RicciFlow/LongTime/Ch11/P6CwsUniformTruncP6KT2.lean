@@ -1,16 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6CwsUniformP6SN
 
-/-!
-# P5L 对角 hnotK producer 的截断孪生（O-CH11-KTRUNC2b，后缀 `_P6KT2`）
-
-`cws_uniform_of_diagonal_P6SN` / `hnotK_of_diagonal_cws_P6SN`（P6CwsUniformP6SN :61 / :170）的孪生：
-hslabK `EventSlabsDerivative … (Fin.last)` →
-截断形 `DerivativeBoundBefore … (min (time j'.succ) (tK n))`
-+ 连接前提 `∀ n, t n ≤ tK n`。证明里 hslabK 只在 `hder`（slab `j' < j n`，终点 `≤ time (j n)⁻ < t n`）
-与 `hcur`（当前 slab 到 `t n`）使用，时间全 `≤ t n ≤ tK n`，故 min 取左 / `le_min` 即接上。
-供 Joint D 形（P6JointNoJ10P6JB :678 / :1755）截断孪生的 `hdiag`。生成器 `gen/gen_diag.py`。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -20,16 +9,10 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold NNReal Topology ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- **截断孪生（`_P6KT2`，KTRUNC2b）**：`cws_uniform_of_diagonal_P6SN` 的 hslabK 换截断形 +
-连接前提 `t n ≤ tK n`；`hder` / `hcur` 只用 `≤ t n` 的 slab，故截断形即足。原 docstring：
- **(CWS) 统一 `η` 的 diagonal 版（`_P6SN`）**：`c > 0`（标准解统一标量下界 `c₀/2`，与 `n` 无关），
-对每个 `C = Ctime` 存在只依赖 `(C, n)` 的序列 `Cb Rn m₀ ζ δ₀`（`Θₙ = 1 − 1/(n+2)`、`D = n+1`）：K 数据
-若满足 diagonal 精度条件，则 `hcws`（`η := c`）逐字成立。序列同时蕴含主形 `hacc / hrad / hord / hδF /
-hscaleK` 的强度。 -/
 theorem cws_uniform_of_diagonal_T_P6KT2 :
     ∃ c : ℝ, 0 < c ∧ ∀ C : ℝ≥0, ∃ (Cb Rn ζ δ₀ : ℕ → ℝ) (m₀ : ℕ → ℕ),
       (∀ n, 0 < Cb n ∧ Cb n ≤ 1 / ((n : ℝ) + 1) ^ 2) ∧
@@ -123,10 +106,6 @@ theorem cws_uniform_of_diagonal_T_P6KT2 :
   exact scalar_ge_of_age_factor_P6SN hc hq hage0
     (lt_of_le_of_lt hqage (hθ1 n)) hmain
 
-/-- **截断孪生（`_P6KT2`，KTRUNC2b）**：`hnotK_of_diagonal_cws_P6SN` 经 cws 截断孪生。原 docstring：
- **consumer：diagonal 包 + (SEP′) ⇒ closed 主形 `hnotK`（`_P6SN`）**：`hnotK_of_capWindowScalar_P6R2` 的
-(CWS) `hcws` 由 `cws_uniform_of_diagonal_P6SN`（`η := c`）供给；只剩 (SEP′) `hsep`（`η = c`）与 diagonal
-参数条件。 -/
 theorem hnotK_of_diagonal_cws_T_P6KT2 :
     ∃ c : ℝ, 0 < c ∧ ∀ C : ℝ≥0, ∃ (Cb Rn ζ δ₀ : ℕ → ℝ) (m₀ : ℕ → ℕ),
       (∀ n, 0 < Cb n ∧ Cb n ≤ 1 / ((n : ℝ) + 1) ^ 2) ∧
@@ -177,4 +156,4 @@ theorem hnotK_of_diagonal_cws_T_P6KT2 :
   exact RetainedCoreHistory.hnotK_of_capWindowScalar_P6R2 recordsK hRn'
     (hdiag hjt htj recordsF hHI hcanK hδF hacc hrad hord htK hslabK hbirth hbirthA) hsep
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

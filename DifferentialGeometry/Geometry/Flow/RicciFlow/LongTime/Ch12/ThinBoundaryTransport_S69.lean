@@ -2,31 +2,20 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ThinBoundarySt
 
 set_option autoImplicit false
 
-/-!
-# CH12-S69 G1b: transport of the stage-level `NearlyCuspidalBoundary` to the slice
-
-`ncb_stage_S69` is on `postStage F.observation t` with `sliceDec_S28`; here a generic transport over
-`h : postStage F.observation t = Q`, `HEq (postMetric ..) m` and `dec = transportDec_S31 h (sliceDec_S28 ..) C`
-(`subst` pattern of `realBlock_dichotomy_S31` / `volumeCollapsed_of_post_O17`).  The hypothesis
-`hdisj` (the block's interior image is disjoint from every core image) is turned into the
-non-core-block condition `hj` of `noleft_of_noncore_S51` via `core_interior_nonempty_S31`.
--/
-
 noncomputable section
 
 open Set Function Manifold TopologicalSpace DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.Topology.Manifold DifferentialGeometry.Geometry.Hyperbolic GC.Endpoint
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology GC.LongTime
-  DifferentialGeometry.Geometry.Collapse GC.Topology GC.GraphManifold
+  DifferentialGeometry.Topology.Manifold DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold
+  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.RicciFlow.LongTime
+  DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff ENNReal
 
 universe u
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
 
-/-- **G1b (transport).**  See the module docstring. -/
 theorem ncb_slice_S69 {K : ℕ} (B : BufferedPersistentCores F K) {t : ℝ} (ht : B.start ≤ t)
     (D : TruncatedCutData_IF4 B.toCores t)
     (hball : ∀ i (q : Fin (D.base i).count) (p : CuspHalfSpace), p.2.val 0 ≤ D.level + 200 →
@@ -67,4 +56,4 @@ theorem ncb_slice_S69 {K : ℕ} (B : BufferedPersistentCores F K) {t : ℝ} (ht 
   obtain ⟨y, hy⟩ := core_interior_nonempty_S31 D c
   exact Set.disjoint_left.mp hd ⟨y, hy, rfl⟩ ⟨y, hy, rfl⟩
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

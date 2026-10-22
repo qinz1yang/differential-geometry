@@ -5,32 +5,19 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.LiftBridge_S65
 
 set_option autoImplicit false
 
-/-!
-# CH12-S110 / G1: stage-level glue for `hWB'`
-
-* `gStage_S110` : the N-level metric family `r ↦ ψ_r^* (stageMetric (activeStage r) r)` on the survivor domain
-  `N = backwardSurvivorDomain first last` (for `r ∈ Ico a b ∩ [0, horizon]`; fallback metric `g0` elsewhere).
-* inner / Ricci identification (`gStage_inner_ricci_S110`), defect clause transfer (`defect_gStage_S110`).
-* `ckErr` congruence for maps equal on an open set (`ckErr_congr_open_S110`), `ckErr` of `gStage` along `φ`
-  = `ckErr` of the stage metric along `ψ_r ∘ φ` (`ckErr_gStage_S110`), and at the time `t` the `postStage` bridge
-  (`ckErr_gStage_eq_post_S110`).
-* `injective_mfderiv_of_heq_S110`: `d f` injective and `f = cast ∘ ψ ∘ φ` on an open set ⟹ `d φ` injective.
--/
-
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology Set Filter TopologicalSpace
-open Manifold GC.LongTime GC.LongTime.Ch12 GC.LongTime.CuspP1
+open DifferentialGeometry.RicciFlow.Surgery.Topology Set Filter TopologicalSpace
+open Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff ENNReal Topology
 universe u
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 section Generic
 
-/-- `ckErr_S45` only depends on the germ of the map on an open set. -/
 theorem ckErr_congr_open_S110 (H : FiniteVolumeHyperbolicModel.{u}) {M' : Type u}
     [TopologicalSpace M'] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M'] [IsManifold (𝓡 3) ∞ M']
     (m : SmoothRiemannianMetric (𝓡 3) M') (f f' : H.Carrier → M') (W : Opens H.Carrier)
@@ -50,7 +37,6 @@ theorem ckErr_congr_open_S110 (H : FiniteVolumeHyperbolicModel.{u}) {M' : Type u
     rw [localPullInner_apply, localPullInner_apply, hd, hq']
   rw [key]
 
-/-- `d f` injective and `f = cast ∘ ψ ∘ φ` (as `HEq`) on an open set `W` ⟹ `d φ` injective on `W`. -/
 theorem injective_mfderiv_of_heq_S110 (H : FiniteVolumeHyperbolicModel.{u}) {A B : OrientedThreeStage.{u}}
     (e : A = B) (W : Opens H.Carrier) {N : Type u} [TopologicalSpace N]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N] [IsManifold (𝓡 3) ∞ N]
@@ -81,7 +67,6 @@ variable (K : ObservedHistory.{u}) (first last : Fin (K.eventCount + 1)) (ordere
   (stages : ∀ r : Icc (0 : ℝ) K.horizon, (r : ℝ) ∈ Ico a b →
     first ≤ K.activeStage r ∧ K.activeStage r ≤ last)
 
-/-- The stage metric family pulled back to the survivor domain along the survivor map of the active stage. -/
 def gStage_S110
     (g0 : SmoothRiemannianMetric (𝓡 3) (K.backwardSurvivorDomain first last ordered)) (s : ℝ) :
     SmoothRiemannianMetric (𝓡 3) (K.backwardSurvivorDomain first last ordered) :=
@@ -129,7 +114,6 @@ theorem gStage_inner_ricci_S110
     localPullMetric_inner, ricciTensor_localPullMetric]
   exact ⟨rfl, rfl⟩
 
-/-- the stage Einstein-defect clause at the survivor point gives the N-level one. -/
 theorem defect_gStage_S110
     (g0 : SmoothRiemannianMetric (𝓡 3) (K.backwardSurvivorDomain first last ordered))
     {s : ℝ} (hs : s ∈ Ico a b) (hs0 : s ∈ Icc (0 : ℝ) K.horizon) (η : ℝ)
@@ -158,8 +142,6 @@ theorem backwardSurvivorMap_contMDiff_S110 (j : Fin (K.eventCount + 1)) (hj : fi
     ContMDiff (𝓡 3) (𝓡 3) ∞ (K.backwardSurvivorMap first last ordered j hj hl) :=
   (K.backwardSurvivorMap_isSmoothEmbedding first last ordered j hj hl).contMDiff
 
-/-- `ckErr` of `gStage r` along `φ` is `ckErr` of the stage metric along `ψ_r ∘ φ` (on an open `W` where `φ` is
-smooth). -/
 theorem ckErr_gStage_S110 (H : FiniteVolumeHyperbolicModel.{u})
     (g0 : SmoothRiemannianMetric (𝓡 3) (K.backwardSurvivorDomain first last ordered))
     {s : ℝ} (hs : s ∈ Ico a b) (hs0 : s ∈ Icc (0 : ℝ) K.horizon)
@@ -177,10 +159,8 @@ end Generic
 
 section Post
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
 
-/-- at the time `t` (with the `HEq` clause on `W`): `ckErr` of `gStage t` along `φ` is `ckErr` of `postMetric t`
-along `f`. -/
 theorem ckErr_gStage_eq_post_S110 (H : FiniteVolumeHyperbolicModel.{u}) (n : ℕ)
     (first last : Fin ((F.tower.history n).eventCount + 1)) (ordered : first ≤ last) (a b t : ℝ)
     (stages : ∀ r : Icc (0 : ℝ) (F.tower.history n).horizon, (r : ℝ) ∈ Ico a b →
@@ -210,7 +190,6 @@ theorem ckErr_gStage_eq_post_S110 (H : FiniteVolumeHyperbolicModel.{u}) (n : ℕ
     (liftMap_heq_S65 (F := F) n first last ordered ⟨t, ht0, hth⟩
       (stages ⟨t, ht0, hth⟩ hs).1 (stages ⟨t, ht0, hth⟩ hs).2 (φ q)))
 
-/-- `d f` injective on `W` ⟹ `d φ` injective on `W` (through the `postStage`-cast of the active stage). -/
 theorem injective_mfderiv_phi_S110 (H : FiniteVolumeHyperbolicModel.{u}) (n : ℕ)
     (first last : Fin ((F.tower.history n).eventCount + 1)) (ordered : first ≤ last) (a b t : ℝ)
     (stages : ∀ r : Icc (0 : ℝ) (F.tower.history n).horizon, (r : ℝ) ∈ Ico a b →
@@ -231,6 +210,6 @@ theorem injective_mfderiv_phi_S110 (H : FiniteVolumeHyperbolicModel.{u}) (n : �
 
 end Post
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime
 
 end

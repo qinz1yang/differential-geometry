@@ -3,78 +3,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.TracedOr
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BackwardTraceScalarControl_P6L
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6ShallowContractC11SH
 
-/-!
-# picked-ball / chain 短窗数据合同（O-CH11-PICKBALL，R-C11-12 D-6 / D-9(2)，后缀 `_C11PB`）
-
-SHALLOW 的 I1（`SliceLocalization_C11SH`）只给切片局部化，I2（`SecondScaleSurvival_C11SH`）只给坏点 `w`
-的**点存活**；ShortSLT / K-SW 需要的是二次选点 `(w, v, q := R(v, w))` 处**整个球**
-`B_v(w, Rad/√q)` 在**共同窗口** `[v − β/q, v]` 上的数据。本文件登记该合同并证明树内能付的部分。
-
-## 合同（slice 层，`K.event j` incoming flow，`time j⁻ < v < time j⁺`）
-`PickedBallShortWindow_C11PB β Λ Rad qthr ρ κ ε C1 C2 Cgrad K j v w` :=
-* `PickedBallTop_C11PB Λ Rad`（**hpick**）：`∀ x ∈ B_v(w, Rad/√q), R(v, x) ≤ Λ q`（二次选点球的曲率界）；
-* `PickedBallWitnessGrad_C11PB β Rad qthr`（**hUside**）= `PickedBallWitness_C11PB`（球上 `R > qthr` 处
-  spatial canonical witness）∧ `PickedBallGrad_C11PB`（`v′ ∈ (time j⁻, v)`、`v − β/q ≤ v′` 上
-  `R(v′, x) > qthr` 处梯度界）；
-* `PickedBallKappa_C11PB β Rad ρ κ`（**hκ**）：`τ ∈ [v − β/q, v] ∩ slab`、球上点的 controlled ball
-  （半径 `≤ ρ`）κ-noncollapsed。
-另：`PickedBallSurvivalOrCap_C11PB`（ObservedHistory 层）= 整球 backward traces 到 `t − β/R` 且
-`|Rm| ≤ 8√3(1 + Φ1 + Φ0) Λ R`（`isTracedRegion`），**或** 中心点的 late `CapWindowPoint`（实际 records、
-年龄 `θcap`、空间窗口 `Dcap`）；slice 层 `PickedBallSurvivalOrCapSlice_C11PB`（TP `htrace` 结论形）。
-
-## 与 `ShortSLT_C11KS θ` 输入面（slice 包装 `slice_scalar_bound_of_not_capWindowPoint_short_C11KS`）逐项对照
-| ShortSLT 输入 | 本合同供给 |
-|---|---|
-| `U ⊇ B(w, Rad/√q)` | `U := B(w, Rad′/√q)`，`Rad ≤ Rad′`（球单调） |
-| `hW`（`R > q` 处 witness） | `PickedBallWitnessGrad.1`（`qthr := q`） |
-| `hgrad`（窗口 `v − θ/q ≤ v′`） | `PickedBallWitnessGrad.2`（`θ ≤ β` 缩窗） |
-| `hnc`（κ，`τ` 在窗口） | `PickedBallKappa`（`θ ≤ β` 缩窗） |
-| `hslab / hderG`（导数） | 全局 `EventSlabsDerivative / DerivativeBoundBefore`（不属 picked-ball） |
-| `hpinch`、records 组 | 全局（late records、窗口 pinching） |
-| `hnot`（¬CWP θ） | 与 CWP(θ) 分情形（consumer 输出 `CWP ∨ 标量界`） |
-| `htrace`（整链 backward traces） | **不是** SLT 输入：SLT-W 内部由 `hnot` 经 chain capture 产生 |
-`PickedBallTop` 与 `SurvivalOrCap` 不进 SLT 输入面；它们是 hUside 的时间局部化（first-exit closure）所需的
-曲率 / 存活输入（跨窗口距离畸变 `e^{C Λ β}`）。
-
-## 预算（R-C11-12 D-5 / D-6）
-中心尺度预算 `θ* = 1/(2 max(Ctime, 1))` 只沿中心 trace 给 `2q/3 ≤ R ≤ 2q`；整球（`R ≤ Λ q`）共同 ODE 窗须
-`Ctime · Λ · β ≤ 1/2`，即 `β ≤ θ*/Λ`（`shrunk_budget_C11PB`）。`center_budget_vacuous_C11PB`：`Λ ≥ 2`、
-`Ctime ≥ 1` 时中心预算对 `R(s) = Λ q` 的球点给出的倒数下界 `1/(Λq) − Ctime θ*/q ≤ 0`（空洞）。
-
-## PROVED（standard axioms）
-* `common_window_scalar_le_C11PB` / `shrunk_budget_C11PB` / `center_budget_vacuous_C11PB`（预算算术）；
-* `RetainedCoreHistory.pickedBall_scalar_le_along_traces_C11PB`：球顶界 + 全局导数界 + Λ 缩短预算 ⇒
-  沿所有既存 backward trace `R ≤ 2 Λ R`
-  （`scalar_le_two_mul_of_backwardPointTrace_of_derivative_bounds_P6L`）；
-* `RetainedCoreHistory.pickedBall_survivalOrCap_C11PB`：上式 +
-  `exists_isTracedRegion_or_capWindowPoint_at_scale_win_P6LL`
-  ⇒ `PickedBallSurvivalOrCap_C11PB`（整球存活 + Rm 界 ∨ 实际 cap）；`.mono_age`（`θcap ≤ θ′`）；
-  slice 层 `pickedBall_survivalOrCap_slice_C11PB`：hpick（`PickedBallTop_C11PB Λ A`）+ event `j` 导数界
-  ⇒ `PickedBallSurvivalOrCapSlice_C11PB`（TP `htrace` 结论形的整球存活 ∨ K-SW 形 late CWP）；
-* **空间余量**：`pickedBallWitness_of_hgood_C11PB`：selection `HgoodCg_C11SH Cg` + 中心 `w` 的 Good(L/2)
-  + `R_n ≤ R(v, w)` + `0 ≤ Rad ≤ L/2` ⇒ `PickedBallWitness_C11PB Rad (Cg·R_n)`（hUside 的 witness 半）；
-  `pickedBallWitnessGrad_of_hgood_C11PB`：+ binder hgrad ⇒ hUside；
-* 单调性 `.mono`（`β′ ≤ β`、`Rad′ ≤ Rad`、`qthr ≤ qthr′`、`ρ′ ≤ ρ`）与 `Rad = 0` inhabitants。
-## consumer（PROVISIONAL：binder `ShortSLT_C11KS θ` / `KSW_C11KS θ₀`）
-* `RetainedCoreHistory.capWindowPoint_or_scalar_bound_of_pickedBall_C11PB`：ShortSLT 输入面 ⇐ 合同；
-* `kswHU_of_pickedBall_C11PB`：K-SW 的逐点 U 侧前提 `hU`（`Cg·R_n` 阈值、`θ₀` 窗）⇐ 合同；
-* `ksw_of_pickedBall_C11PB`：`KSW_C11KS θ₀` 的陈述把 `hU` 换成 picked-ball 合同族（`θ₀ ≤ β`、`Rad′ ≥ Rad`）。
-## PROVISIONAL binder 与 owner（精确命题 = 上述 def）
-* **hpick** `PickedBallTop_C11PB Λ Rad`：二次选点（slice 内 `Rescaled point picking`，`Λ = 4`）——owner =
-  selection / point-picking 车道（P6SEL / ALPHA 的二次尺度选点）。
-* **hgrad** `PickedBallGrad_C11PB β Rad (Cg·R_n)`（hUside 的梯度半；witness 半已由 hgood 付）：
-  窗口 `[v − β/q, v]` 上球点的梯度界。缺 (i) 窗口内球点 seed-distance 的 first-exit closure（hgood /
-  `SecondScaleCg_C11SH` 只在 seed 域内给控制）与 (ii) canonical neighbourhood 梯度估计（hgood 的
-  `HasSpatialCanonicalTimeControl` 不含梯度）——owner = SHALLOW-TOOLS M1 / DIST（`FirstExitDistanceP6M4`
-  路线，输入 = 本文件 `SurvivalOrCap` 的 Rm 界）+ canonical 梯度车道。
-* **hκ** `PickedBallKappa_C11PB β Rad ρ κ`：κ footprint 覆盖实际 controlled balls（同一背景 κ）——owner =
-  KAPPA / HFOOT（D-9(3)）。
-* 类型桥已做：`pickedBall_survivalOrCap_slice_C11PB`（slice 层，`activeStage ⟨v, _⟩ = j⁻`，
-  `activeStage_eq_castSucc_C11PB`）把 ObservedHistory 层结论搬到合同所在的 `K.event j` 形。
-非循环：只 import KSW（LS3）、`TracedOrCapWin_P6LL`、`BackwardTraceScalarControl_P6L`；不经 hscalU / hclosG /
-hclosC / hUVC / CanonicalLateCore / hspine（审计做传递依赖名字扫描）。不声称闭合。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -82,19 +10,17 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
 section Budget
 
-/-- **共同窗口 ODE 算术（`_C11PB`）**：球点 `R(s) ≤ Λ q`，倒数 ODE 下界 `1/R(s) − Ct·d ≤ 1/R(v)`，
-`0 ≤ d ≤ β/q`，`Ct · Λ · β ≤ 1/2` ⇒ `R(v) ≤ 2 Λ q`。预算是 `β ≤ 1/(2 Ct Λ)`（按 `Λ` 缩短）。 -/
 theorem common_window_scalar_le_C11PB {Ct Λ q Rs Rv d β : ℝ} (hq : 0 < q) (hRs : 0 < Rs)
     (hRv : 0 < Rv) (hRsΛ : Rs ≤ Λ * q) (hrec : 1 / Rs - Ct * d ≤ 1 / Rv) (hd : d ≤ β / q)
     (hCt : 0 ≤ Ct) (hbud : Ct * Λ * β ≤ 1 / 2) : Rv ≤ 2 * (Λ * q) := by
@@ -114,7 +40,6 @@ theorem common_window_scalar_le_C11PB {Ct Λ q Rs Rv d β : ℝ} (hq : 0 < q) (h
   have h4 : 1 / (2 * (Λ * q)) ≤ 1 / Rv := by linarith
   exact (one_div_le_one_div (by positivity) hRv).mp h4
 
-/-- **Λ 缩短的共同预算（`_C11PB`）**：`β := θ*/Λ`（`θ* = 1/(2 max(Ct, 1))`）满足 `Ct · Λ · β ≤ 1/2`。 -/
 theorem shrunk_budget_C11PB {Ct Λ : ℝ} (hΛ : 0 < Λ) :
     Ct * Λ * (1 / (2 * max Ct 1) / Λ) ≤ 1 / 2 := by
   have hm : 0 < max Ct 1 := lt_of_lt_of_le one_pos (le_max_right _ _)
@@ -124,8 +49,6 @@ theorem shrunk_budget_C11PB {Ct Λ : ℝ} (hΛ : 0 < Λ) :
   rw [e, div_le_iff₀ (by positivity)]
   nlinarith [le_max_left Ct 1]
 
-/-- **中心预算不是整球预算（`_C11PB`）**：`Ct ≥ 1`、`Λ ≥ 2` 时，中心窗 `θ*/q`（`θ* = 1/(2 max(Ct, 1))`）
-对 `R(s) = Λ q` 的球点只给出空洞的倒数下界 `1/(Λ q) − Ct · θ*/q ≤ 0`。 -/
 theorem center_budget_vacuous_C11PB {Ct Λ q : ℝ} (hCt : 1 ≤ Ct) (hΛ : 2 ≤ Λ) (hq : 0 < q) :
     1 / (Λ * q) - Ct * (1 / (2 * max Ct 1) / q) ≤ 0 := by
   rw [max_eq_left hCt]
@@ -143,17 +66,12 @@ section SurvivalOrCap
 
 open DifferentialGeometry.Geometry.Metric
 
-/-- **球顶曲率界（ObservedHistory 层，`_C11PB`；hpick 的 `activeStage` 形）**：
-`∀ x ∈ B_t(y, A/√R), R(t, x) ≤ Λ R`。 -/
 def PickedBallTopObs_C11PB (H : RetainedCoreHistory.{u}) (t : Icc (0 : ℝ) H.toHistory.horizon)
     (y : (H.toHistory.stage (H.toHistory.activeStage t)).Carrier) (R A Λ : ℝ) : Prop :=
   ∀ x ∈ riemannianBallOf (H.toHistory.stageMetric (H.toHistory.activeStage t) t) y
       (A / Real.sqrt R),
     metricScalarAt (H.toHistory.stageMetric (H.toHistory.activeStage t) t) x ≤ Λ * R
 
-/-- **整球存活或实际 cap（`_C11PB`，ObservedHistory 层）**：`B_t(y, A/√R)` 的每点有 backward trace 到
-`t − β/R` 且 `|Rm| ≤ 8√3(1 + Φ1 + Φ0) Λ R`（`isTracedRegion`），或 `y` 是 late `CapWindowPoint`（实际
-`records`、空间窗口 `‖x‖ < Dcap + 1`、年龄 `t − time j⁺ ≤ θcap / scale`）。 -/
 def PickedBallSurvivalOrCap_C11PB (H : RetainedCoreHistory.{u}) {p : CutoffParameters} {T₀ : ℝ}
     (records : ∀ i : Fin H.eventCount, T₀ ≤ H.time i.succ →
       GeometricCutoffRecord H.toHistory i p)
@@ -169,8 +87,6 @@ def PickedBallSurvivalOrCap_C11PB (H : RetainedCoreHistory.{u}) {p : CutoffParam
       B.point j.succ le_rfl hl = ((records j hj).static b).window x ∧ ‖x.val‖ < Dcap + 1 ∧
         (t : ℝ) - H.time j.succ ≤ θcap * (((records j hj).static b).neck.scale)⁻¹
 
-/-- **cap 年龄单调（`_C11PB`）**：`θcap ≤ θ′` ⇒ `SurvivalOrCap θcap ⇒ SurvivalOrCap θ′`（`neck.scale > 0`）。
-例：`θcap ≤ θ₀ ≤ 1/2` 时送入 K-SW 的 CWP(θ₀) 消费面。 -/
 theorem PickedBallSurvivalOrCap_C11PB.mono_age {H : RetainedCoreHistory.{u}}
     {p : CutoffParameters} {T₀ : ℝ}
     {records : ∀ i : Fin H.eventCount, T₀ ≤ H.time i.succ →
@@ -185,9 +101,6 @@ theorem PickedBallSurvivalOrCap_C11PB.mono_age {H : RetainedCoreHistory.{u}}
     exact mul_le_mul_of_nonneg_right hθ
       (inv_nonneg.mpr ((records j hj).static b).neck.scale_pos.le)
 
-/-- **球顶界 ⇒ 沿既存 traces 的共同窗口标量界（`_C11PB`，PROVED）**：球 `B_t(y, A/√R)` 上
-`R(t, ·) ≤ Λ R`、全局导数界（阈值 `qcan ≤ Λ R`）、`u = t − β/R`、**`C · Λ · β ≤ 1/2`**（Λ 缩短的预算）⇒
-球点的任何 backward trace（起点 `w ≥ u`）在 `[w, t]` 上 `R ≤ 2 (Λ R)`。= `TracedOrCapWin` 的 `hscal`。 -/
 theorem RetainedCoreHistory.pickedBall_scalar_le_along_traces_C11PB (H : RetainedCoreHistory.{u})
     {C : ℝ≥0} {qcan : ℝ} {u t : Icc (0 : ℝ) H.toHistory.horizon}
     (hslabs : H.EventSlabsDerivative C qcan (H.toHistory.activeStage t))
@@ -221,11 +134,6 @@ theorem RetainedCoreHistory.pickedBall_scalar_le_along_traces_C11PB (H : Retaine
     (fun j y hj _ v hv hRv => hcurrent j hj y v hv hRv)
     (fun h y ht _ v hv hRv => hfinal h ht y v hv hRv) hΛR hqcan (htop x hx) htime v hwv hvt
 
-/-- **picked-ball 整球存活或实际 cap（`_C11PB`，PROVED）**：
-`exists_isTracedRegion_or_capWindowPoint_at_scale_win_P6LL`
-的常数前缀逐字；其 `hscal`（沿 traces `R ≤ 2 Q R`）换成**球顶界** `PickedBallTopObs_C11PB` + Λ 缩短预算
-`C · Λ · β ≤ 1/2`（`Q := Λ`、`T := β`）。结论 `PickedBallSurvivalOrCap_C11PB`：整球 backward traces 到
-`t − β/R` 且 Rm 界，或中心 late CWP（records / 年龄 `θcap ∈ [1/4, Θ)` / 空间窗口 `Dcap`）。 -/
 theorem RetainedCoreHistory.pickedBall_survivalOrCap_C11PB :
     ∃ c : ℝ, 0 < c ∧ ∀ Θ : ℝ, 0 < Θ → Θ < 1 → ∀ C : ℝ≥0, ∃ Cbirth : ℝ, 0 < Cbirth ∧
     ∀ Dstar : ℝ, StandardCap.transitionEnd < Dstar →
@@ -286,10 +194,6 @@ end SurvivalOrCap
 
 section SliceContract
 
-/-- **hpick（`_C11PB`，PROVISIONAL binder）**：二次选点球 `B_v(w, Rad/√q)`（`q := R(v, w)`，`K.event j`
-incoming flow）上 `R(v, x) ≤ Λ q`。owner = selection / point-picking 车道（slice 内二次选点，
-`Λ = 4`；P6SEL / ALPHA 的二次尺度选点）。K-SW / ShortSLT 输入面**不**需要它；它是 ODE 共同窗口与
-`PickedBallSurvivalOrCap_C11PB` 的输入。 -/
 def PickedBallTop_C11PB (Λ Rad : ℝ) (K : RetainedCoreHistory.{u}) (j : Fin K.eventCount) (v : ℝ)
     (w : (K.stage j.castSucc).Carrier) : Prop :=
   ∀ x ∈ riemannianBallOf ((K.toHistory.event j).incoming.flow.base.metric v) w
@@ -297,9 +201,6 @@ def PickedBallTop_C11PB (Λ Rad : ℝ) (K : RetainedCoreHistory.{u}) (j : Fin K.
     (K.toHistory.event j).incoming.flow.scalar v x ≤
       Λ * (K.toHistory.event j).incoming.flow.scalar v w
 
-/-- **witness 半（`_C11PB`）**：球 `B_v(w, Rad/√q)` 上 `R > qthr` 处 spatial canonical witness（neck
-chart）= ShortSLT 的 `hW`、K-SW `hU` 第一项。**PROVED** ⇐ hgood + 中心 seed 余量 + `Rad ≤ L/2`
-（`pickedBallWitness_of_hgood_C11PB`，只在切片时刻 `v`）。 -/
 def PickedBallWitness_C11PB (Rad qthr ε C1 C2 : ℝ) (K : RetainedCoreHistory.{u})
     (j : Fin K.eventCount) (v : ℝ) (w : (K.stage j.castSucc).Carrier) : Prop :=
   ∀ x ∈ riemannianBallOf ((K.toHistory.event j).incoming.flow.base.metric v) w
@@ -308,11 +209,6 @@ def PickedBallWitness_C11PB (Rad qthr ε C1 C2 : ℝ) (K : RetainedCoreHistory.{
     ∃ W : SpatialCanonicalWitness ((K.toHistory.event j).incoming.flow.base.metric v)
       ε C1 C2 x, W.capTubeHasNeckChart ε
 
-/-- **hgrad（`_C11PB`，PROVISIONAL binder）**：共同窗口 `v′ ∈ (time j⁻, v)`、`v − β/q ≤ v′` 上，球
-`B_v(w, Rad/√q)` 的点在 `R(v′, x) > qthr` 处的梯度界 `|∇R| ≤ Cgrad R^{3/2}` = ShortSLT 的 `hgrad`、
-K-SW `hU` 第二项。owner = SHALLOW-TOOLS M1 / DIST（`[v − β/q, v]` 上球点 seed-distance 的 first-exit
-closure，输入 = `SurvivalOrCap` 的 Rm 界）+ canonical neighbourhood 的梯度估计（hgood 的
-`HasSpatialCanonicalTimeControl` 只含 witness 与时间导数，不含梯度）。 -/
 def PickedBallGrad_C11PB (β Rad qthr : ℝ) (Cgrad : ℝ≥0) (K : RetainedCoreHistory.{u})
     (j : Fin K.eventCount) (v : ℝ) (w : (K.stage j.castSucc).Carrier) : Prop :=
   ∀ x ∈ riemannianBallOf ((K.toHistory.event j).incoming.flow.base.metric v) w
@@ -326,17 +222,11 @@ def PickedBallGrad_C11PB (β Rad qthr : ℝ) (Cgrad : ℝ≥0) (K : RetainedCore
           Real.sqrt ((K.toHistory.event j).incoming.flow.scalar v' x) *
           Real.sqrt (((K.toHistory.event j).incoming.flow.base.metric v').inner x ξ ξ)
 
-/-- **hUside（`_C11PB`）**：`PickedBallWitness_C11PB ∧ PickedBallGrad_C11PB`（ShortSLT 的 `hW` / `hgrad`、
-K-SW `hU` 前两项，窗口 `β`）。 -/
 def PickedBallWitnessGrad_C11PB (β Rad qthr ε C1 C2 : ℝ) (Cgrad : ℝ≥0)
     (K : RetainedCoreHistory.{u}) (j : Fin K.eventCount) (v : ℝ)
     (w : (K.stage j.castSucc).Carrier) : Prop :=
   PickedBallWitness_C11PB Rad qthr ε C1 C2 K j v w ∧ PickedBallGrad_C11PB β Rad qthr Cgrad K j v w
 
-/-- **hκ（`_C11PB`，PROVISIONAL binder）**：共同窗口 `τ ∈ [v − β/q, v] ∩ (time j⁻, time j⁺)` 上，球
-`B_v(w, Rad/√q)` 的点处半径 `≤ ρ` 的 parabolically controlled ball κ-noncollapsed（同一背景 `κ`）。
-= ShortSLT 的 `hnc`、K-SW 的 `hU` 第三项。owner = KAPPA / HFOOT（D-9(3)：κ footprint 覆盖实际
-controlled balls）。 -/
 def PickedBallKappa_C11PB (β Rad ρ κ : ℝ) (K : RetainedCoreHistory.{u}) (j : Fin K.eventCount)
     (v : ℝ) (w : (K.stage j.castSucc).Carrier) : Prop :=
   ∀ (τ : Icc (0 : ℝ) K.toHistory.horizon),
@@ -351,8 +241,6 @@ def PickedBallKappa_C11PB (β Rad ρ κ : ℝ) (K : RetainedCoreHistory.{u}) (j 
           (K.toHistory.stageMetric (K.toHistory.activeStage τ) τ)
           (riemannianBallOf (K.toHistory.stageMetric (K.toHistory.activeStage τ) τ) zz b)
 
-/-- **picked-ball 短窗合同（`_C11PB`，PROVISIONAL）**：`PickedBallTop ∧ PickedBallWitnessGrad ∧
-PickedBallKappa`（球 `B_v(w, Rad/√q)`、共同窗口 `[v − β/q, v]`、阈值 `qthr`、κ 半径 `ρ`）。 -/
 def PickedBallShortWindow_C11PB (β Λ Rad qthr ρ κ ε C1 C2 : ℝ) (Cgrad : ℝ≥0)
     (K : RetainedCoreHistory.{u}) (j : Fin K.eventCount) (v : ℝ)
     (w : (K.stage j.castSucc).Carrier) : Prop :=
@@ -362,7 +250,6 @@ def PickedBallShortWindow_C11PB (β Λ Rad qthr ρ κ ε C1 C2 : ℝ) (Cgrad : �
 variable {K : RetainedCoreHistory.{u}} {j : Fin K.eventCount} {v : ℝ}
   {w : (K.stage j.castSucc).Carrier}
 
-/-- **hpick 单调（`_C11PB`）**：`Λ ≤ Λ′`、`Rad′ ≤ Rad`。 -/
 theorem PickedBallTop_C11PB.mono {Λ Λ' Rad Rad' : ℝ}
     (hR : 0 ≤ (K.toHistory.event j).incoming.flow.scalar v w) (hΛ : Λ ≤ Λ') (hRad : Rad' ≤ Rad)
     (h : PickedBallTop_C11PB Λ Rad K j v w) : PickedBallTop_C11PB Λ' Rad' K j v w := by
@@ -371,7 +258,6 @@ theorem PickedBallTop_C11PB.mono {Λ Λ' Rad Rad' : ℝ}
       (Real.sqrt_nonneg ((K.toHistory.event j).incoming.flow.scalar v w)))
   exact fun x hx => (h x (hsub hx)).trans (mul_le_mul_of_nonneg_right hΛ hR)
 
-/-- **hUside 单调（`_C11PB`）**：窗口 `β′ ≤ β`、半径 `Rad′ ≤ Rad`、阈值 `qthr ≤ qthr′`（`q > 0`）。 -/
 theorem PickedBallWitnessGrad_C11PB.mono {β β' Rad Rad' qthr qthr' ε C1 C2 : ℝ} {Cgrad : ℝ≥0}
     (hR : 0 < (K.toHistory.event j).incoming.flow.scalar v w) (hβ : β' ≤ β) (hRad : Rad' ≤ Rad)
     (hq : qthr ≤ qthr') (h : PickedBallWitnessGrad_C11PB β Rad qthr ε C1 C2 Cgrad K j v w) :
@@ -385,7 +271,6 @@ theorem PickedBallWitnessGrad_C11PB.mono {β β' Rad Rad' qthr qthr' ε C1 C2 : 
   exact ⟨fun x hx hqx => h.1 x (hsub hx) (hq.trans_lt hqx),
     fun x hx v' hv' hvv' hqx ξ => h.2 x (hsub hx) v' hv' (hwin.trans hvv') (hq.trans_lt hqx) ξ⟩
 
-/-- **hκ 单调（`_C11PB`）**：窗口 `β′ ≤ β`、半径 `Rad′ ≤ Rad`、κ 半径 `ρ′ ≤ ρ`（`q > 0`）。 -/
 theorem PickedBallKappa_C11PB.mono {β β' Rad Rad' ρ ρ' κ : ℝ}
     (hR : 0 < (K.toHistory.event j).incoming.flow.scalar v w) (hβ : β' ≤ β) (hRad : Rad' ≤ Rad)
     (hρ : ρ' ≤ ρ) (h : PickedBallKappa_C11PB β Rad ρ κ K j v w) :
@@ -399,7 +284,6 @@ theorem PickedBallKappa_C11PB.mono {β β' Rad Rad' ρ ρ' κ : ℝ}
   intro τ hτ1 hτ2 hτ3 hτ4 z hz zz hzz b hb hbρ hball
   exact h τ (hwin.trans hτ1) hτ2 hτ3 hτ4 z (hsub hz) zz hzz b hb (hbρ.trans hρ) hball
 
-/-- **合同单调（`_C11PB`）**：各分量单调的合取。 -/
 theorem PickedBallShortWindow_C11PB.mono {β β' Λ Λ' Rad Rad' qthr qthr' ρ ρ' κ ε C1 C2 : ℝ}
     {Cgrad : ℝ≥0} (hR : 0 < (K.toHistory.event j).incoming.flow.scalar v w) (hβ : β' ≤ β)
     (hΛ : Λ ≤ Λ') (hRad : Rad' ≤ Rad) (hq : qthr ≤ qthr') (hρ : ρ' ≤ ρ)
@@ -407,8 +291,6 @@ theorem PickedBallShortWindow_C11PB.mono {β β' Λ Λ' Rad Rad' qthr qthr' ρ �
     PickedBallShortWindow_C11PB β' Λ' Rad' qthr' ρ' κ ε C1 C2 Cgrad K j v w :=
   ⟨h.1.mono hR.le hΛ hRad, h.2.1.mono hR hβ hRad hq, h.2.2.mono hR hβ hRad hρ⟩
 
-/-- **inhabitant（`_C11PB`）**：`Rad = 0` 时球为空，合同平凡成立（定义一致性检查；实际内容在
-`Rad ≥` ShortSLT 的 `Rad` 处）。 -/
 theorem pickedBallShortWindow_zero_C11PB (β Λ qthr ρ κ ε C1 C2 : ℝ) (Cgrad : ℝ≥0) :
     PickedBallShortWindow_C11PB β Λ 0 qthr ρ κ ε C1 C2 Cgrad K j v w := by
   have hempty : ∀ x, x ∉ riemannianBallOf ((K.toHistory.event j).incoming.flow.base.metric v) w
@@ -425,9 +307,6 @@ section SurvivalOrCapSlice
 
 open DifferentialGeometry.Geometry.Metric
 
-/-- **整球存活或实际 cap（slice 层，`_C11PB`）**：`B_v(w, A/√R)`（`K.event j` incoming metric）的每点有
-backward trace 起于某 `first ≤ j⁻`、`time first ≤ v − β/R`（TP `htrace` 结论形），或 `w` 是 late
-`CapWindowPoint`（K-SW / LS3 的 CWP 形：实际 records、`‖x‖ < Dcap + 1`、`v − time i⁺ ≤ θcap / scale`）。 -/
 def PickedBallSurvivalOrCapSlice_C11PB (K : RetainedCoreHistory.{u}) {p : CutoffParameters}
     {T₀ : ℝ} (records : ∀ i : Fin K.eventCount, T₀ ≤ K.time i.succ →
       GeometricCutoffRecord K.toHistory i p)
@@ -442,8 +321,6 @@ def PickedBallSurvivalOrCapSlice_C11PB (K : RetainedCoreHistory.{u}) {p : Cutoff
     B.point i.succ le_rfl hl = ((records i hT).static b).window x ∧ ‖x.val‖ < Dcap + 1 ∧
       v - K.time i.succ ≤ θcap * (((records i hT).static b).neck.scale)⁻¹
 
-/-- **slice 时刻的 active stage（`_C11PB`）**：`time j⁻ < v < time j⁺` ⇒ `activeStage ⟨v, _⟩ = j⁻`
-（`BackwardTraceDistortion` 私有引理的公开副本）。 -/
 theorem RetainedCoreHistory.activeStage_eq_castSucc_C11PB (K : RetainedCoreHistory.{u})
     (j : Fin K.eventCount) (t : Icc (0 : ℝ) K.toHistory.horizon) (h1 : K.time j.castSucc < t)
     (h2 : (t : ℝ) < K.time j.succ) : K.toHistory.activeStage t = j.castSucc := by
@@ -454,8 +331,6 @@ theorem RetainedCoreHistory.activeStage_eq_castSucc_C11PB (K : RetainedCoreHisto
   have hle := (K.toHistory.time_strictMono.monotone hs).trans (K.toHistory.activeStage_time_le t)
   exact absurd h2 (not_lt.mpr hle)
 
-/-- **generic-stage 形（`_C11PB`，内部）**：对 `k = activeStage t` 的任意改名，ObservedHistory 层的
-`pickedBall_survivalOrCap_C11PB` 结论的存活支化为 `∃ first ≤ k, time first ≤ t − β/R ∧ trace`。 -/
 theorem RetainedCoreHistory.survival_of_isTracedRegion_C11PB (K : RetainedCoreHistory.{u})
     (t : Icc (0 : ℝ) K.toHistory.horizon)
     (y : (K.toHistory.stage (K.toHistory.activeStage t)).Carrier) {ρ τ Krm : ℝ}
@@ -470,10 +345,6 @@ theorem RetainedCoreHistory.survival_of_isTracedRegion_C11PB (K : RetainedCoreHi
   exact ⟨K.toHistory.activeStage a, K.toHistory.activeStage_mono hat,
     (K.toHistory.activeStage_time_le a).trans (le_of_eq ha), ⟨A⟩⟩
 
-/-- **picked-ball 整球存活或实际 cap（slice 层，`_C11PB`，PROVED）**：`pickedBall_survivalOrCap_C11PB` 在
-slice `time j⁻ < v < time j⁺` 处的实例（`t := ⟨v, _⟩`、`u := ⟨v − β/q, _⟩`、`q := R(v, w)`；
-`activeStage t = j⁻`，`hlast` / `hfinal` 空真，`hcurrent` = event `j` 的 `DerivativeBoundBefore`）。
-球顶输入 = 合同字段 `PickedBallTop_C11PB Λ A`（hpick）。 -/
 theorem RetainedCoreHistory.pickedBall_survivalOrCap_slice_C11PB :
     ∃ c : ℝ, 0 < c ∧ ∀ Θ : ℝ, 0 < Θ → Θ < 1 → ∀ C : ℝ≥0, ∃ Cbirth : ℝ, 0 < Cbirth ∧
     ∀ Dstar : ℝ, StandardCap.transitionEnd < Dstar →
@@ -579,12 +450,6 @@ end SurvivalOrCapSlice
 
 section WitnessFromHgood
 
-/-- **hUside 的 witness 半（`_C11PB`，PROVED：空间余量）**：selection 的 `HgoodCg_C11SH Cg`（Kh 层，
-`Kh n = (K n).toHistory`）+ 中心 `w` 的 seed 余量 `d_v(O, w) ≤ dσ + (L/2)/√R_n`（K-SW 消费面 `hUVC`
-的 Good(L/2) 条件，K 层形）+ `R_n ≤ R(v, w)` + `0 ≤ Rad ≤ L/2` ⇒ 球 `B_v(w, Rad/√R(v, w))` 上
-`R > Cg·R_n` 处 spatial canonical witness（= `PickedBallWitnessGrad_C11PB` 的第一项，阈值 `Cg·R_n`）。
-空间余量：`d_v(O, x) ≤ d_v(O, w) + Rad/√R(v, w) ≤ dσ + L/√R_n`；时间域 `[σ − L²/R_n, σ]`、`aSeed ≤ v`
-照 hgood。只在切片时刻 `v`（不需时间窗）；梯度半仍是 binder。 -/
 theorem pickedBallWitness_of_hgood_C11PB {Cg : ℝ} (K : ℕ → RetainedCoreHistory.{u})
     {Tn aSeed σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon}
     {haT : ∀ n, aSeed n ≤ Tn n} {hsT : ∀ n, σ n ≤ Tn n} {has : ∀ n, aSeed n ≤ σ n}
@@ -678,8 +543,6 @@ theorem pickedBallWitness_of_hgood_C11PB {Cg : ℝ} (K : ℕ → RetainedCoreHis
   rw [ObservedHistory.stageMetric_castSucc_apply] at hres
   exact hres
 
-/-- **hUside 构造（`_C11PB`）**：hgood 付 witness 半（`pickedBallWitness_of_hgood_C11PB`）+ binder hgrad
-⇒ `PickedBallWitnessGrad_C11PB β Rad (Cg·R_n)`。故 hUside 的真正缺项只剩 `PickedBallGrad_C11PB`。 -/
 theorem pickedBallWitnessGrad_of_hgood_C11PB {Cg β : ℝ} {Cgrad : ℝ≥0}
     (K : ℕ → RetainedCoreHistory.{u})
     {Tn aSeed σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon}
@@ -715,11 +578,6 @@ end WitnessFromHgood
 
 section Consumers
 
-/-- **consumer：ShortSLT 输入面 ⇐ 合同（`_C11PB`，PROVISIONAL：binder `ShortSLT_C11KS θ`）**：
-`slice_scalar_bound_of_not_capWindowPoint_short_C11KS` 的常数前缀；`U := B_v(w, Rad/√q)`，
-`hW / hgrad / hnc`
-由 `PickedBallWitnessGrad / PickedBallKappa`（窗口 `β ≥ θ`、半径 `Rad′ ≥ Rad`、阈值 `q`）缩窗供给；`hnot`
-改为分情形：结论 = 中心 late CWP（年龄 `θ`）**或** `B_v(w, A/√q)` 上 `R ≤ Q q`。导数界照旧是全局输入。 -/
 theorem RetainedCoreHistory.capWindowPoint_or_scalar_bound_of_pickedBall_C11PB
     {θ β : ℝ} (hS : ShortSLT_C11KS.{u} θ) (hθβ : θ ≤ β)
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) (κ C1 C2 : ℝ) (hκ : 0 < κ) (Ctime Cgrad : ℝ≥0)
@@ -769,9 +627,6 @@ theorem RetainedCoreHistory.capWindowPoint_or_scalar_bound_of_pickedBall_C11PB
   exact hmain K j T₀ records hcan hRr hord hacc hpinch v hv1 hv2 w q ρ hT₀ hq hqC hΛR hΛt hΛρ
     _ (fun x hx => hx) hWG'.1 qd hqd hslab hderG hWG'.2 (hKap.mono hRpos hθβ hRad le_rfl) hcw
 
-/-- **K-SW 逐点 `hU` ⇐ 合同（`_C11PB`）**：`slice_dichotomy_late_Cg_window_P6LS3` / `KSW_C11KS θ₀` 的
-U 侧三元（阈值 `Cg · R_n`、窗口 `θ₀`、半径 `Rad`）⇐ `PickedBallWitnessGrad β Rad′ (Cg · R_n)` ∧
-`PickedBallKappa β Rad′`（`θ₀ ≤ β`、`Rad ≤ Rad′`、`R_n ≤ R(v, w)`、`0 < R_n`）。 -/
 theorem kswHU_of_pickedBall_C11PB {θ₀ β Rad Rad' Cg Rn ρ κ ε C1 C2 : ℝ} {Cgrad : ℝ≥0}
     {K : RetainedCoreHistory.{u}} {j : Fin K.eventCount} {v : ℝ}
     {w : (K.stage j.castSucc).Carrier} (hRn : 0 < Rn)
@@ -809,10 +664,6 @@ theorem kswHU_of_pickedBall_C11PB {θ₀ β Rad Rad' Cg Rn ρ κ ε C1 C2 : ℝ}
   obtain ⟨h1, h2⟩ := hWG.mono hR hθβ hRad le_rfl
   exact ⟨h1, h2, hKap.mono hR hθβ hRad le_rfl⟩
 
-/-- **consumer：K-SW 二分 ⇐ 合同（`_C11PB`，PROVISIONAL：binder `KSW_C11KS θ₀`）**：`KSW_C11KS θ₀` 的陈述
-逐字，只把逐点 U 侧前提 `hU` 换成 picked-ball 合同族：对每个合格 `w`（离 `z` `< Dd/√R_n`、seed 余量
-`d1 + Dd/√R_n`、`R_n ≤ R(v, w)`）给 `PickedBallWitnessGrad β Rad′ (Cg · R_n) ∧ PickedBallKappa β Rad′`
-（`θ₀ ≤ β`、任意 `Rad′ ≥ Rad`）。证明 = `kswHU_of_pickedBall_C11PB` 逐点喂 `hK`。 -/
 theorem ksw_of_pickedBall_C11PB {θ₀ β : ℝ} (hθβ : θ₀ ≤ β) (hK : KSW_C11KS.{u} θ₀) :
   ∀ {ε : ℝ}, ε ≤ coneAccuracy → ∀ (κ C1 C2 : ℝ), 0 < κ → ∀ (Ctime Cgrad : ℝ≥0) (Cg : ℝ),
     0 < Cg → ∀ {phi : ℝ → ℝ}, Perelman.AdmissiblePinchingFunction phi → ∀ {η₃ Lc : ℝ},
@@ -893,4 +744,4 @@ theorem ksw_of_pickedBall_C11PB {θ₀ β : ℝ} (hθβ : θ₀ ≤ β) (hK : KS
 
 end Consumers
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

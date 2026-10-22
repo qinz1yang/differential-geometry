@@ -9,7 +9,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Set
 open DifferentialGeometry.Geometry.Curvature
@@ -71,7 +71,6 @@ private theorem curvature_rank_le_one_at_negative_time
     Module.finrank ℝ (curvatureOperatorImageAt (S.base.metric t) x
       (metricAlgebraicCurvatureTensorAt (S.base.metric t) x)) at hconstant
   omega
-
 
 theorem curvatureOperatorImageAt_finrank_le_one_of_terminal_least_eigenvalue_eq_zero
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
@@ -181,4 +180,4 @@ theorem exists_curvatureOperatorImageAt_finrank_eq_one_on_terminal_interval
       S hS hdim hcarrier hregular hR x hzero ht.2.le y
   exact Nat.le_antisymm hupper (Nat.succ_le_iff.mpr (hpositive.trans_le hle))
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

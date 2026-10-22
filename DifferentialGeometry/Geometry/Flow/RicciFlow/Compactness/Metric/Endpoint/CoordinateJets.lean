@@ -6,7 +6,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Filter Topology
 open DifferentialGeometry.CheegerGromovCompactness
@@ -98,6 +98,6 @@ theorem solution_metric_coordinate_jet_bound_at_carrier_time
   intro y hy
   exact le_of_tendsto (hjet.tendsto_at hy).norm (hC.mono fun k hk => hk y hy)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

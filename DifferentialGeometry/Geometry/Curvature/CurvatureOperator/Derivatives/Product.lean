@@ -8,7 +8,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle
 open DifferentialGeometry.Geometry.Connection
@@ -23,7 +23,6 @@ section RealProduct
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
-
 
 omit [I.Boundaryless] in
 theorem covStep_prod_horizontal
@@ -166,7 +165,6 @@ theorem curvCovDeriv_prod_horizontal
           rw [curvStep_eq_covStep]
         _ = curvCovDeriv (I := I) (M := M) h (m + 1) y (fun i => (u i).1) := rfl
 
-
 theorem curvDerivNorm_prod_real
     (h : SmoothRiemannianMetric I M) (gR : SmoothRiemannianMetric 𝓘(ℝ, ℝ) ℝ)
     (m : ℕ) (y : M) (s : ℝ) :
@@ -212,6 +210,6 @@ theorem curvDerivNorm_le_product_real_of_inner_eq
 
 end RealProduct
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

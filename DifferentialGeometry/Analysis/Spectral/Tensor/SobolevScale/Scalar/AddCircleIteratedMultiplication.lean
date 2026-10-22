@@ -43,7 +43,6 @@ theorem iteratedParameterDerivativeHs_scalarHsMul_succ
           (by simpa using (show 1 ≤ n + (k + 1) by omega)) u v)) = _
   rw [h, map_add]
 
-
 private theorem scalarH1ToContinuous_inclusion_scalarHsMul
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     {n : ℕ} (hn : 1 ≤ n) (u v : TensorHs g 0 0 (n : ℝ))

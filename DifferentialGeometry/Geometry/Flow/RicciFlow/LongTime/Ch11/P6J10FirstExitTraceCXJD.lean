@@ -4,23 +4,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Dist.DistanceC
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.FirstExitUSC_P6L4
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceLocalChart
 
-/-!
-# 跨 slab first-exit：trace 层（CX-J10DIST G2，后缀 `_CXJD`）
-
-`f(v) = d_v(seed(v), A(v))`（seed trace 与 `(σ, z)` 的 backward trace `A`，窗口 `[a, σ]`，`σ` 在 event slab
-内：`activeStage σ < Fin.last`）。G1 `firstExit_window_CXJD` 的两个输入在 history 层：
-* `hchain`：`(s, σ]` 上 `f < X` ⇒ 树内 DIST 链 `edist_trace_le_of_stage_bounds_C11D`，其 `hsmooth` 由
-  I.8.3(b) `smooth_distance_distortion_C11D`、`hevent` 由 (D4) `event_crossing_bound_C11D`
-  （RegularCrossing
-  + `oldTerminal_edist_le_of_outside_canonical_cap_windows`，records / 保护）给；两者的端点 Ricci 界只在
-  `(s, σ)` 内的时刻 `t'` 用，取自**条件** `hRicC`（`[t', σ]` 上 `f < X` 时的两端 `ℓ`-球 Ricci 界）；
-* `husc`：slab 内 `edist_lt_near_left_P6L4`；slab 起点（crossing）用 (D4) 的 terminal 极限
-  `surgery_no_shortcut_C11D`（**不要** Ricci 界）。
-* crossing 保护 `hprotC` 也是**条件**形：只在 `[time e⁺, σ]` 上 Good 时要（G5 由 ceiling + scale 分离生产）。
-主定理 `edist_trace_le_of_firstExit_CXJD`：余量 `f(σ) + (8/ℓ)(σ − a) < X` ⇒ 整窗
-`f(v) ≤ f(σ) + (8/ℓ)(σ − v)`。不以 traced region 为前提；`hRicC` 只在 Good 区间上要。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -29,7 +12,7 @@ open Set Filter
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 
@@ -53,7 +36,6 @@ private theorem activeStage_eq_of_mem_CXJD (H : ObservedHistory.{u}) (e : Fin H.
     simpa only [ObservedHistory.stageDomain, Fin.lastCases_castSucc] using
       (show (v : ℝ) ∈ Ico (H.time e.castSucc) (H.time e.succ) from ⟨h1, h2⟩))
 
-/-- **跨 slab first-exit（trace 层，`_CXJD`）**。 -/
 theorem edist_trace_le_of_firstExit_CXJD (H : ObservedHistory.{u})
     {Tn aSeed a σ : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ Tn) {pT : (H.stageAt Tn).Carrier}
     (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage Tn)
@@ -113,7 +95,6 @@ theorem edist_trace_le_of_firstExit_CXJD (H : ObservedHistory.{u})
             (seedTrace.point (H.activeStage σ) (H.activeStage_mono (haS.trans haσ))
               (H.activeStage_mono hσT)) z +
           ENNReal.ofReal ((8 / ℓ) * ((σ : ℝ) - v)) := by
-  -- 窗口函数与其 stage 指标形
   let F : ∀ v : Icc (0 : ℝ) H.horizon, a ≤ v → v ≤ σ → ℝ≥0∞ := fun v hav hvσ =>
     riemannianEDistOf (H.stageMetric (H.activeStage v) v)
       (seedTrace.point (H.activeStage v) (H.activeStage_mono (haS.trans hav))
@@ -154,7 +135,6 @@ theorem edist_trace_le_of_firstExit_CXJD (H : ObservedHistory.{u})
   have hσnext : ∀ e : Fin H.eventCount, H.activeStage σ = e.castSucc →
       (σ : ℝ) < H.time e.succ := fun e he =>
     lt_time_succ_of_le_castSucc_CXJD H σ e he.le
-  -- G1
   have hmain := firstExit_window_CXJD (f := f) (Λ := 8 / ℓ) (X := X)
     (show (a : ℝ) ≤ σ from haσ) (div_pos (by norm_num) hℓ).le
     (by rw [hfv σ haσ le_rfl, hFσ]; exact hmargin) ?chain ?usc
@@ -212,7 +192,6 @@ theorem edist_trace_le_of_firstExit_CXJD (H : ObservedHistory.{u})
     have h2 : e.castSucc ≤ H.activeStage Tn := he ▸ H.activeStage_mono (hvσ.trans hσT)
     have h3 : H.activeStage a ≤ e.castSucc := he ▸ H.activeStage_mono hav
     have h4 : e.castSucc ≤ H.activeStage σ := he ▸ H.activeStage_mono hvσ
-    -- 在 slab `e` 内、`[lo, s]` 上把 `f` 写成 incoming 形
     have hfin : ∀ r : ℝ, (a : ℝ) ≤ r → H.time e.castSucc ≤ r → r ≤ s →
         f r = riemannianEDistOf ((H.event e).incoming.flow.base.metric r)
           (seedTrace.point e.castSucc h1 h2) (A.point e.castSucc h3 h4) := by
@@ -222,7 +201,7 @@ theorem edist_trace_le_of_firstExit_CXJD (H : ObservedHistory.{u})
         (activeStage_eq_of_mem_CXJD H e _ her (hrs.trans_lt hvs)) h1 h2 h3 h4,
         stageMetric_castSucc_apply]
     rcases hev.lt_or_eq with hlt | heq
-    · -- slab 内：USC
+    ·
       let lo := max (a : ℝ) ((H.time e.castSucc + s) / 2)
       have hlo : lo < s := max_lt hs.1 (by linarith)
       have hlo1 : H.time e.castSucc < lo := lt_of_lt_of_le (by linarith) (le_max_right _ _)
@@ -237,7 +216,7 @@ theorem edist_trace_le_of_firstExit_CXJD (H : ObservedHistory.{u})
       rw [hfin s' ((le_max_left _ _).trans (hlo₁.trans hs'.1))
         (hlo1.le.trans (hlo₁.trans hs'.1)) hs'.2]
       exact hnear s' hs'
-    · -- slab 起点：crossing 的 terminal 极限
+    ·
       have hne0 : e.castSucc ≠ H.activeStage a := by
         intro h
         have hta : H.time (H.activeStage a) ≤ a := H.activeStage_time_le a
@@ -305,4 +284,4 @@ theorem edist_trace_le_of_firstExit_CXJD (H : ObservedHistory.{u})
       · rw [hs'eq, hfv v hav hvσ]
         exact hfs
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

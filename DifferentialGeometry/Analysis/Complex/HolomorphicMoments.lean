@@ -124,7 +124,6 @@ theorem integral_re_circleMap_mul_sq_mul_conj_pow
     integral_circleMap_mul_conj_pow hr hf n, hzero]
   ring
 
-
 theorem setIntegral_re_circleMap_mul_sq_mul_conj_pow
     {h : ℂ → ℂ} {r : ℝ} (hr : 0 < r)
     (hf : DiffContOnCl ℂ h (Metric.ball 0 r)) (n : ℕ) :

@@ -6,7 +6,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Function Manifold Set
 open DifferentialGeometry.CheegerGromovCompactness
@@ -77,6 +77,6 @@ theorem pointedMaps_eventually_fixedDomainEmbedding
   exact ⟨pointedDomainEmbedding Phi e U k hU,
     pointedMaps_restrict_isSmoothEmbedding Phi e U k hU, fun _ => rfl⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

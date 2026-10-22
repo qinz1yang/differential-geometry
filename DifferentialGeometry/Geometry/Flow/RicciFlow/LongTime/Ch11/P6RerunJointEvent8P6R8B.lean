@@ -1,33 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6RerunJointKernelP6R8B
 
-/-!
-# 联合 prefix 形 event 重跑核：阈值 8 + 精度解耦（O-CH11-RERUN8B G1-core b，后缀 `_P6R8B`）
-
-R-C11-10 D-5 / D-15 与 lead 15:5x 裁定 (i)：hrerun 的 event 支在**联合 original-seed prefix** 上证
-（prefix 逐字取 P6CK 冻结合同 `hgapJ`；不退化为 `ind c hc` + 半径 1）。陈述由
-build-logs/scratch/O-CH11-RERUN8B/g1e.py 从 `P6JointFinalP6CK` 源文本生成，证明照抄：
-* `false_of_jointPrefixN_eventRerun8_P6R8B`（内部，坏点常数 `(η₁, C1₁, C2₁, Ctime₁)` 带下界前提）=
-  `canonicalLateCore_of_jointWN_P6CK` 的 event 支 `evb` 逐字，kernel 换 G1-core a 的 `…_notK_dec_P6R8B`，
-  `Cg := 8`；binder `hgapJN8`（jointWN gap 的 8 孪生）。
-* `false_of_jointPrefixV_eventRerun8_P6R8B`（内部，坏点常数带下界前提）：jointD 映射证明逐字。
-* **`false_of_jointPrefix_eventRerun8_P6R8B`**（上一条在固定坏点常数处的实例）：外层 `∃ c₀ > 0` +
-  diagonal `Cb Rn ζ δ₀ m₀`（同
-  `canonicalLateCore_of_jointD_P6CK`），证明 = jointD 的映射证明逐字（(CWS) `hnotKs` ⇐ diagonal `hnotK`，
-  与常数无关 ⇒ cap-window 步在 `η₁` 处空真；(SEP′)、`hdistC`、`hdistW`、κ 原尺度搬运同 jointD）。
-  数据 binder **`hgapJ8`** = 冻结 `hgapJ` 逐字（生成时对 build-logs/scratch/O-CH11-P6CGK/hgapJ.txt 断言相等），
-  只改：阈值 `4 * R k ≤ → 8 * R k ≤`；`hsel` 常数 → **固定**坏点常数
-  `η₁ := p6FineEta_C11GT6 ε`、`C1₁ = C2₁ := p6CoarseC_C11GT6 η₁`、
-  `Ctime₁ := (p6CoarseC_C11GT6 η₁).toNNReal`
-  （D-15；`η₁` 不是自由变量）。文本存 build-logs/scratch/O-CH11-RERUN8B/hgapJ8.txt。
-  结论 = prefix 形 rerun 体（hgapJ prefix + 阈值 8 + 坏点 `η₁` + event 内部类）⇒ `False`。
-常数：Good 区 `0 < ε < 1/11`、`ε ≤ choose ancientWitness_decoupled_P6P`、两个 crossing accuracy 与
-`coneAccuracy`、`0 ≤ C2`；坏点常数即 GAPTOP6 closed term，其 ceiling 支配
-`p6CoarseC (p6FineEta ε) ≤ C1P6 / C2P6` 归 CEIL2（本文件不用）。
-**槽级**：冻结槽 `hrerunE8`（`P6HbdLateP6HB.lean:470`）只带 `ind c hc` + 半径 1，不含 joint prefix ⇒ 槽级
-`hrerunE8_of_hgapJ8` BLOCKED，repair target = 槽改 joint prefix 形（HRESTP；提案文本见
-build-logs/resume/state-O-CH11-RERUN8B.md）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -36,20 +8,19 @@ open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
-open GC.LongTime.Ch11 (p6CoarseC_C11GT6 p6FineEta_C11GT6 p6FineEta_pos_C11GT6 p6FineEta_le_C11GT6)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.LongTime (p6CoarseC_C11GT6 p6FineEta_C11GT6 p6FineEta_pos_C11GT6 p6FineEta_le_C11GT6)
 
 namespace ObservedHistory
 
-/-- **jointWN 的 event 支，阈值 8、坏点 `η₁` 固定（`_P6R8B`，内部）**：见文件头。 -/
 theorem false_of_jointPrefixN_eventRerun8_P6R8B {η₁ : ℝ}
     (hη : 0 < η₁ ∧ η₁ < 1 / 11) {ε : ℝ} (hε : 0 < ε)
     (hεW : ε ≤ Classical.choose ancientWitness_decoupled_P6P.{u})
@@ -58,7 +29,7 @@ theorem false_of_jointPrefixN_eventRerun8_P6R8B {η₁ : ℝ}
     {C1₁ C2₁ : ℝ} {Ctime₁ : ℝ≥0} (hC1 : p6CoarseC_C11GT6.{u} η₁ ≤ C1₁)
     (hC2 : p6CoarseC_C11GT6.{u} η₁ ≤ C2₁) (hCt : (p6CoarseC_C11GT6.{u} η₁).toNNReal ≤ Ctime₁)
     {C1 C2 : ℝ} {Ctime : ℝ≥0} (hC2' : 0 ≤ C2)
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     {q : CutoffParameters} (Ctime₀ : ℝ≥0) (T₀ Qt : ℕ → ℝ)
     (hgapJN8 : ∀ A : ℝ, 1 < A → ∀ (ind : ℕ → ℕ),
         let Ho : ℕ → RetainedCoreHistory.{u} := fun k => F.tower.history (ind k)
@@ -66,7 +37,7 @@ theorem false_of_jointPrefixN_eventRerun8_P6R8B {η₁ : ℝ}
           (pTo : ∀ k, ((Ho k).toHistory.stageAt (Tno k)).Carrier) (r : ℕ → ℝ)
           (hr : ∀ k, 0 < r k), (∀ k : ℕ, (k : ℝ) + 1 ≤ (Tno k : ℝ)) →
           (∀ k, 2 * r k ^ 2 < (Tno k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
           (∀ k, ENNReal.ofReal (A⁻¹ * r k ^ 3) ≤ ballVolume ((Ho k).toHistory.stageMetric
             ((Ho k).toHistory.activeStage (Tno k)) (Tno k)) (pTo k) (r k)) →
         let c : ℕ → ℝ := fun k => r k ^ 2
@@ -78,7 +49,7 @@ theorem false_of_jointPrefixN_eventRerun8_P6R8B {η₁ : ℝ}
           (Ho k).castRescale_P6X (hc k) (Tno k) (pTo k)
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
           (∀ k, T₀ k ≤ c k * (aSeed k : ℝ)) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
@@ -262,7 +233,7 @@ theorem false_of_jointPrefixN_eventRerun8_P6R8B {η₁ : ℝ}
             (pTo : ∀ k, ((Ho k).toHistory.stageAt (Tno k)).Carrier) (r : ℕ → ℝ)
             (hr : ∀ k, 0 < r k), (∀ k : ℕ, (k : ℝ) + 1 ≤ (Tno k : ℝ)) →
             (∀ k, 2 * r k ^ 2 < (Tno k : ℝ)) →
-            (∀ k, GC.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
+            (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
             (∀ k, ENNReal.ofReal (A⁻¹ * r k ^ 3) ≤ ballVolume ((Ho k).toHistory.stageMetric
               ((Ho k).toHistory.activeStage (Tno k)) (Tno k)) (pTo k) (r k)) →
           let c : ℕ → ℝ := fun k => r k ^ 2
@@ -274,7 +245,7 @@ theorem false_of_jointPrefixN_eventRerun8_P6R8B {η₁ : ℝ}
             (Ho k).castRescale_P6X (hc k) (Tno k) (pTo k)
           ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
             (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-            (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+            (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
             (∀ k, T₀ k ≤ c k * (aSeed k : ℝ)) →
           ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
               ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
@@ -329,7 +300,6 @@ theorem false_of_jointPrefixN_eventRerun8_P6R8B {η₁ : ℝ}
   obtain ⟨hHI', hcanK', hδF', hscaleK', hbirthA', hpinch', hslab'⟩ :=
     hK Ho c hc Ctime₀ Qs T₀g p pF recordsK a₀ recordsF
       ha₀ hHI hcanK hδF hscaleK hbirthA hslabK
-  -- κ-only C2：迟窗 pinching（`aP = 1`）⇐ G3 `hpin_rescale_P6X3`（年龄 `0 + v`）+ `1 ≤ aSeed ≤ σ − T/R`
   have hpinL : ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop,
       ∀ (v : Icc (0 : ℝ) (Kh n).horizon), v ≤ σ n → (σ n : ℝ) - T / R n ≤ v →
       ∀ x : ((Kh n).stageAt v).Carrier, ∃ a : ℝ, 1 ≤ a ∧
@@ -376,7 +346,6 @@ theorem false_of_jointPrefixN_eventRerun8_P6R8B {η₁ : ℝ}
   · exact ht.trans_eq (congrArg (fun z => (1 - 1 / ((n : ℝ) + 2)) * z⁻¹)
       (((recordsK n i hi').static b).rescale_P6M_scale (c n) (hc n)))
 
-/-- **jointD 映射，坏点常数带下界前提（`_P6R8B`，内部）**：见文件头。 -/
 theorem false_of_jointPrefixV_eventRerun8_P6R8B :
     ∃ c₀ : ℝ, 0 < c₀ ∧ ∃ (Cb Rn ζ δ₀ : ℝ≥0 → ℕ → ℝ) (m₀ : ℝ≥0 → ℕ → ℕ),
     (∀ (C : ℝ≥0) (n : ℕ), 0 < Cb C n ∧ Cb C n ≤ 1 / ((n : ℝ) + 1) ^ 2) ∧
@@ -389,7 +358,7 @@ theorem false_of_jointPrefixV_eventRerun8_P6R8B :
     ∀ {C1₁ C2₁ : ℝ} {Ctime₁ : ℝ≥0}, p6CoarseC_C11GT6.{u} η₁ ≤ C1₁ →
     p6CoarseC_C11GT6.{u} η₁ ≤ C2₁ → (p6CoarseC_C11GT6.{u} η₁).toNNReal ≤ Ctime₁ →
     ∀ {C1 C2 : ℝ} {Ctime : ℝ≥0}, 0 ≤ C2 →
-      ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+      ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
         {q : CutoffParameters} (Ctime₀ : ℝ≥0) (T₀ Qt : ℕ → ℝ),
       (hgapJ8 : ∀ A : ℝ, 1 < A → ∀ (ind : ℕ → ℕ),
         let Ho : ℕ → RetainedCoreHistory.{u} := fun k => F.tower.history (ind k)
@@ -397,7 +366,7 @@ theorem false_of_jointPrefixV_eventRerun8_P6R8B :
           (pTo : ∀ k, ((Ho k).toHistory.stageAt (Tno k)).Carrier) (r : ℕ → ℝ)
           (hr : ∀ k, 0 < r k), (∀ k : ℕ, (k : ℝ) + 1 ≤ (Tno k : ℝ)) →
           (∀ k, 2 * r k ^ 2 < (Tno k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
           (∀ k, ENNReal.ofReal (A⁻¹ * r k ^ 3) ≤ ballVolume ((Ho k).toHistory.stageMetric
             ((Ho k).toHistory.activeStage (Tno k)) (Tno k)) (pTo k) (r k)) →
         let c : ℕ → ℝ := fun k => r k ^ 2
@@ -409,7 +378,7 @@ theorem false_of_jointPrefixV_eventRerun8_P6R8B :
           (Ho k).castRescale_P6X (hc k) (Tno k) (pTo k)
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
           (∀ k, T₀ k ≤ c k * (aSeed k : ℝ)) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
@@ -580,7 +549,7 @@ theorem false_of_jointPrefixV_eventRerun8_P6R8B :
             (pTo : ∀ k, ((Ho k).toHistory.stageAt (Tno k)).Carrier) (r : ℕ → ℝ)
             (hr : ∀ k, 0 < r k), (∀ k : ℕ, (k : ℝ) + 1 ≤ (Tno k : ℝ)) →
             (∀ k, 2 * r k ^ 2 < (Tno k : ℝ)) →
-            (∀ k, GC.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
+            (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
             (∀ k, ENNReal.ofReal (A⁻¹ * r k ^ 3) ≤ ballVolume ((Ho k).toHistory.stageMetric
               ((Ho k).toHistory.activeStage (Tno k)) (Tno k)) (pTo k) (r k)) →
           let c : ℕ → ℝ := fun k => r k ^ 2
@@ -592,7 +561,7 @@ theorem false_of_jointPrefixV_eventRerun8_P6R8B :
             (Ho k).castRescale_P6X (hc k) (Tno k) (pTo k)
           ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
             (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-            (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+            (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
             (∀ k, T₀ k ≤ c k * (aSeed k : ℝ)) →
           ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
               ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
@@ -816,7 +785,6 @@ theorem false_of_jointPrefixV_eventRerun8_P6R8B :
   refine hnotKo n ⟨i, hi, hl, A', b, x, hA', hx, ?_⟩
   exact time_conv_P6CK (hc n) ((recordsK n i ((hT₀g_ge n).trans hi)).static b).neck.scale_pos ht
 
-/-- **联合 prefix 形 event 重跑核（`_P6R8B`）**：见文件头。 -/
 theorem false_of_jointPrefix_eventRerun8_P6R8B :
     ∃ c₀ : ℝ, 0 < c₀ ∧ ∃ (Cb Rn ζ δ₀ : ℝ≥0 → ℕ → ℝ) (m₀ : ℝ≥0 → ℕ → ℕ),
     (∀ (C : ℝ≥0) (n : ℕ), 0 < Cb C n ∧ Cb C n ≤ 1 / ((n : ℝ) + 1) ^ 2) ∧
@@ -826,7 +794,7 @@ theorem false_of_jointPrefix_eventRerun8_P6R8B :
     ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ Classical.choose ancientWitness_decoupled_P6P.{u} →
     ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} → ε ≤ coneAccuracy →
     ∀ {C1 C2 : ℝ} {Ctime : ℝ≥0}, 0 ≤ C2 →
-      ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+      ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
         {q : CutoffParameters} (Ctime₀ : ℝ≥0) (T₀ Qt : ℕ → ℝ),
       (hgapJ8 : ∀ A : ℝ, 1 < A → ∀ (ind : ℕ → ℕ),
         let Ho : ℕ → RetainedCoreHistory.{u} := fun k => F.tower.history (ind k)
@@ -834,7 +802,7 @@ theorem false_of_jointPrefix_eventRerun8_P6R8B :
           (pTo : ∀ k, ((Ho k).toHistory.stageAt (Tno k)).Carrier) (r : ℕ → ℝ)
           (hr : ∀ k, 0 < r k), (∀ k : ℕ, (k : ℝ) + 1 ≤ (Tno k : ℝ)) →
           (∀ k, 2 * r k ^ 2 < (Tno k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
           (∀ k, ENNReal.ofReal (A⁻¹ * r k ^ 3) ≤ ballVolume ((Ho k).toHistory.stageMetric
             ((Ho k).toHistory.activeStage (Tno k)) (Tno k)) (pTo k) (r k)) →
         let c : ℕ → ℝ := fun k => r k ^ 2
@@ -846,7 +814,7 @@ theorem false_of_jointPrefix_eventRerun8_P6R8B :
           (Ho k).castRescale_P6X (hc k) (Tno k) (pTo k)
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
           (∀ k, T₀ k ≤ c k * (aSeed k : ℝ)) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
@@ -1020,7 +988,7 @@ theorem false_of_jointPrefix_eventRerun8_P6R8B :
             (pTo : ∀ k, ((Ho k).toHistory.stageAt (Tno k)).Carrier) (r : ℕ → ℝ)
             (hr : ∀ k, 0 < r k), (∀ k : ℕ, (k : ℝ) + 1 ≤ (Tno k : ℝ)) →
             (∀ k, 2 * r k ^ 2 < (Tno k : ℝ)) →
-            (∀ k, GC.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
+            (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
             (∀ k, ENNReal.ofReal (A⁻¹ * r k ^ 3) ≤ ballVolume ((Ho k).toHistory.stageMetric
               ((Ho k).toHistory.activeStage (Tno k)) (Tno k)) (pTo k) (r k)) →
           let c : ℕ → ℝ := fun k => r k ^ 2
@@ -1032,7 +1000,7 @@ theorem false_of_jointPrefix_eventRerun8_P6R8B :
             (Ho k).castRescale_P6X (hc k) (Tno k) (pTo k)
           ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
             (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-            (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+            (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
             (∀ k, T₀ k ≤ c k * (aSeed k : ℝ)) →
           ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
               ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
@@ -1089,17 +1057,4 @@ theorem false_of_jointPrefix_eventRerun8_P6R8B :
 
 end ObservedHistory
 
-/-- consumer：任一 Good 区 `(ε, C1, C2, Ctime)`（`0 ≤ C2`）处，联合 prefix 形 event 重跑核只剩数据
-binder `hgapJ8`（坏点常数已固定为 GAPTOP6 closed term）。 -/
-example {ε : ℝ} (hε : 0 < ε) (hsmall : ε < 1 / 11)
-    (hεW : ε ≤ Classical.choose ObservedHistory.ancientWitness_decoupled_P6P.{0})
-    (hεX : ε ≤ crossingWindowNeckAccuracy.{0}) (hεN : ε ≤ crossingNeckAccuracy.{0})
-    (hεcone : ε ≤ coneAccuracy) {P : OrientedThreeStage.{0}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {q : CutoffParameters} : True := by
-  obtain ⟨c₀, -, Cb, Rn, ζ, δ₀, m₀, -, -, -, -, -, hB⟩ :=
-    ObservedHistory.false_of_jointPrefix_eventRerun8_P6R8B.{0}
-  have _h := hB ε hε hsmall hεW hεX hεN hεcone (C1 := 1) (C2 := 1) (Ctime := 1) zero_le_one
-    (P := P) (g := g) (F := F) (q := q)
-  trivial
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

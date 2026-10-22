@@ -1,23 +1,12 @@
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.UniformJointScale
 import Mathlib.Topology.MetricSpace.Sequences
 
-/-!
-# Consumer of the LC58 kernel
-
-A concrete instance of the negate-the-joint-conclusion principle: on a compact metric space every
-sequence of points has a convergent subsequence, so for a continuous `f` ONE scale
-`R = max T (f x + 1)` eventually dominates `f` along that subsequence. The LC58 kernel then gives
-a uniform interval `[T, V]` of admissible scales, hence a uniform upper bound for `f`.
--/
-
 set_option autoImplicit false
 
 open Filter Set Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-/-- **Consumer of the LC58 kernel.** A continuous function on a compact metric space admits, for
-every `T`, one `V ≥ T` such that each point has an admissible scale `s ∈ [T, V]` with `f p ≤ s`. -/
 theorem exists_uniform_scale_of_continuous_on_compact {K : Type*} [MetricSpace K] [CompactSpace K]
     (f : K → ℝ) (hf : Continuous f) (T : ℝ) :
     ∃ V : ℝ, T ≤ V ∧ ∀ p : K, ∃ s ∈ Icc T V, f p ≤ s := by

@@ -10,7 +10,7 @@ noncomputable section
 
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Entropy
+namespace DifferentialGeometry.RicciFlow.Entropy
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
@@ -251,4 +251,4 @@ theorem perelman_v_evolution
       2 * t * normSq0S g x 2 (Rc + Hf - (1 / (2 * t)) • metricTensor0S g x) * u t x
   linarith
 
-end DifferentialGeometry.PDE.RicciFlow.Entropy
+end DifferentialGeometry.RicciFlow.Entropy

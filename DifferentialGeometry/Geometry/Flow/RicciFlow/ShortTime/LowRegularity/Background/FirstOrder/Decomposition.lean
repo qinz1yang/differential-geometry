@@ -8,7 +8,7 @@ noncomputable section
 open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal NNReal InnerProductSpace
 
-namespace DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 open DifferentialGeometry.Integral.Connection
 open DifferentialGeometry.Integral.L2
@@ -1435,6 +1435,6 @@ theorem hasBackgroundDifferenceContinuousOperatorExtensions
   exact ⟨Z, L, hZ, hL, GHi, GLo, hGHi, hGLo,
     hGHiCore, hGLoCore, hGHiBd, hGLoBd, hcomm⟩
 
-end DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 end

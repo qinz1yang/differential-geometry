@@ -4,35 +4,25 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6CeilHnDefsCH
 
 set_option autoImplicit false
 
-/-!
-[CEILHN2：自 `P6A12TopV8FnActualCHN.lean` 机械克隆]
-# CHN G5b：v8 collar wrapper（HN ceiling）
-
-CEIL-HN 孪生（O-CH11-CEILHN，后缀 `_CHN`）：自 `P6A12TopV8FnActualS14CXW.lean` 机械克隆
-（生成器 `build-logs/scratch/CEILHN/gen/clone.py`），ceiling 常数换 HN 扩展。
--/
-
 noncomputable section
 universe u
 section V8Engine
 open Set Filter DifferentialGeometry MeasureTheory DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Integral.Measure DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
-open GC.GeneralFlow
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery
 open scoped NNReal Topology ContDiff Manifold ENNReal
-namespace GC.LongTime.Ch11
-open GC.LongTime.Ch11 (p6CoarseCH2_CH2 one_le_p6CoarseCH2_CH2 p6CoarseC_le_p6CoarseCH2_CH2)
+namespace DifferentialGeometry.RicciFlow.LongTime
+open DifferentialGeometry.RicciFlow.LongTime (p6CoarseCH2_CH2 one_le_p6CoarseCH2_CH2 p6CoarseC_le_p6CoarseCH2_CH2)
 
-/-- **`a12EnhancedFull_of_v8_collar_actual_S14CXW_CH2`**（collar 版 v8 合同形）：`X1 X2 := p6X1std /
-    p6X2std`、`Ct := p6CtimeHN_CH2`。 -/
 theorem a12EnhancedFull_of_v8_collar_actual_S14CXW_CH2 (P : OrientedThreeStage.{u})
     (g : P.Metric)
     (Rn : ClosedBirthConstants → ℝ) (mn : ClosedBirthConstants → ℕ)
     (hspine : ∃ εsp : ClosedBirthConstants → ClosedBirthConstants → ℝ,
       (∀ Γ Γf, 0 < εsp Γ Γf) ∧
       ∀ {pB : CutoffParameters} {Γ Γf : ClosedBirthConstants}, FineOf_C11G2.{u} Γf Γ → ∀
-      (S : PreparedSpatialChain pB Γf P g) (F : GC.Interface.RawSurgery P g) (q : CutoffParameters),
+      (S : PreparedSpatialChain pB Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters),
       F.tower = S.tower →
       (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
         q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
@@ -70,10 +60,10 @@ theorem a12EnhancedFull_of_v8_collar_actual_S14CXW_CH2 (P : OrientedThreeStage.{
         (∀ j, BudgetCertificate_C11GT2 pB.recenterConstant Γf.Ctime j (T.block j) (T.lookahead j)
           (T.request j)) →
         SameConstructionRetentionSupplyPlus_C11GT6 T →
-        ∀ (F : GC.Interface.RawSurgery P g) (q : CutoffParameters), F.tower = T.toChain.tower →
+        ∀ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters), F.tower = T.toChain.tower →
         (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A T.toChain).delta t ∧
           q.neckRadius t = (chainDiagonal_C11A T.toChain).neckRadius t) →
-        GC.LongTime.Ch11.LateLinkedRecordsSupply_C11E F q →
+        DifferentialGeometry.RicciFlow.LongTime.LateLinkedRecordsSupply_C11E F q →
         pB.modelAccuracy ≤ εP6 Γ Γf → capWindowRadius_C11E + 1 ≤ pB.modelRadius →
         2 ≤ pB.modelOrder → collarAdmitsAllOrders_C11E.{u} pB.fixed.collarLength
           pB.fixed.collar_pos →
@@ -82,5 +72,5 @@ theorem a12EnhancedFull_of_v8_collar_actual_S14CXW_CH2 (P : OrientedThreeStage.{
     A12EnhancedFullConclusion_C11F P g :=
   a12EnhancedFull_of_gaps_v8Collar_actual_S14CXW P g p6X1HN_CH2.{u} p6X2HN_CH2.{u}
     p6CtimeHN_CH2.{u} Rn mn hspine hp
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime
 end V8Engine

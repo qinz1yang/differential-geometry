@@ -11,7 +11,7 @@ import Mathlib.Analysis.Convex.PathConnected
 set_option autoImplicit false
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Hyperbolic.HyperbolicTruncation
@@ -80,7 +80,7 @@ theorem positiveModel_preserves_positiveMetric (r₀ : ℝ)
 variable {H : FiniteVolumeHyperbolicModel}
 
 theorem positiveMap_preserves_positiveMetric (Tr : HyperbolicTruncation H)
-    (i : Fin Tr.count) {q : V₂ → Torus}
+    (i : Fin Tr.count) {q : V₂ → Topology.Torus}
     (hq : ContMDiff 𝓘(ℝ, V₂) torusModel ∞ q)
     (hqmetric : ∀ z v w, (Tr.cusp i).torusMetric.inner (q z)
       (mfderiv 𝓘(ℝ, V₂) torusModel q z v) (mfderiv 𝓘(ℝ, V₂) torusModel q z w) =

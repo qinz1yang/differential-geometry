@@ -12,7 +12,7 @@ open Set Manifold Bundle TopologicalSpace
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 variable (H : ObservedHistory.{u}) (first : Fin (H.eventCount + 1))
@@ -197,7 +197,7 @@ theorem exists_backwardSurvivorFootprint_isSolutionOn
     footprint_restrictOpen_jointContMDiffOn F V _ hsm,
     DifferentialGeometry.CheegerGromovCompactness.isSolutionOn_restrictOpen _ hsol V⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 end
 
@@ -207,7 +207,7 @@ open Set Manifold
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 variable (H : ObservedHistory.{u}) (first : Fin (H.eventCount + 1))
@@ -237,7 +237,7 @@ theorem terminal_closedBall_subset_range_backwardSurvivorFootprintMap
   rw [H.range_backwardSurvivorFootprintMap first i hle K htrace]
   exact hball
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 end
 
@@ -247,7 +247,7 @@ open Set Manifold
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 variable (H : ObservedHistory.{u}) (first : Fin (H.eventCount + 1))
@@ -322,7 +322,7 @@ theorem backwardSurvivorFootprintLift_isSmoothEmbedding
   exact DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_fromOpen I ThreeModel
     (H.event i).incoming.terminalRegularOpen F hemb
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 end
 
@@ -333,7 +333,7 @@ noncomputable section
 open Set Manifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 variable {H : ObservedHistory.{u}} {first : Fin (H.eventCount + 1)}
@@ -420,4 +420,4 @@ theorem localPullMetric_backwardSurvivorFootprint_eq
   rw [hslabs₁ j hkfirst hjnext t htj, hslabs₂ j hkfirst hjnext t htj]
   exact localPullMetric_footprint_restrict_eq _ K₁ K₂ Φ₁ Φ₂ hΦ₁ hΦ₂ hcomp
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

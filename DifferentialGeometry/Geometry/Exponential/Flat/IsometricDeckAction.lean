@@ -5,13 +5,6 @@ import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Analysis.Convex.Contractible
 import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 
-/-!
-# Affine realization of the actual isometric deck action
-
-Mazur–Ulam realizes each metric deck transformation as the same affine map. The actual
-covering supplies freeness, bounded orbit finiteness and, over a compact base, an orbit net.
--/
-
 set_option autoImplicit false
 
 noncomputable section

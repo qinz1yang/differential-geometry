@@ -1,58 +1,13 @@
 import DifferentialGeometry.Geometry.Fibration.ActualSlimConstantComparison
 import DifferentialGeometry.Geometry.Fibration.ActualFirstComparisonList
 
-/-!
-# FC23 items 1–2 at the two-stratum base: the original overlap binding packet
-
-Blueprint `master207B.tex`, FC23 (`found:fibration-original-binding`, B:1505–1541): for each local
-model used in FC07 (the circle base `i`, `D_i = B(i, 10ρ(i))`, metric `ρ(i)⁻²g`) a FINITE collection
-of constant affine comparisons on the same buffered domain, each providing
-
-1. the original metric `r⁻²g`, exact coordinate and centre normalization, active support set and
-   count, and the smooth domain;
-2. separate original derivative-test domains, separation thresholds, a permitted short length `t`,
-   permitted long lengths `s`, every inclusion needed by FC22, `ℓ₀ > t` (domains are the packets'
-   fixed original domains: a quality change does not enlarge them);
-3. AC76/AC79 compatibility on the short buffer and FC21's single coisometry (TCP02: `tcp02_row`,
-   `tcp02_rowZ`);
-4. uniform `C¹` comparison errors (TCP03: `tcp03_circle_row`, `tcp03_edge_row`, `tcp03_slim_row`,
-   `tcp03_zero_row`; TCP04: `tcp04_row`).
-
-Items 3–4 are the accepted TCP02–TCP04 rows. This module states items 1–2 on the final family's
-ancestor `LocalChartPackets`, with the binding matrix of B:1530–1538 (two-stratum: original adapted
-test, short `t = 400ρ(i)` chosen before `Δ`; edge / slim: own long axis test, shortened at the
-reference distance `400ρ(i)`):
-
-* `ScaledGeodesicReaches_RFC g hmetric x w₀ z`: for every normalized scale `R`, the geodesic of
-  `R⁻²g` with initial velocity `Rw₀` reaches `z` at time `R⁻¹d(x, z)` (the form in which the
-  packets' original derivative tests are applied).
-* `fc23_circle_tests_RFC` (FC19 route, two long tests): for a unit `ξ`, a common long endpoint `y`
-  in BOTH original far-test balls `B(·, 201·10⁴ρ)`, `x` in both near balls `B(·, 200ρ)`, length
-  above both separation thresholds `201ρ`, `397ρ(i) ≤ d(x, y) ≤ (400 + 3β₂)ρ(i)`,
-  `‖u_i(y) − u_i(x) − 400ξ‖ < 2β₂`, `y` in the (TR) ball `B(i, 1000ρ(i))`.
-* `fc23_edge_tests_RFC`, `fc23_slim_tests_RFC` (FC22 route): the chart's OWN long test (near ball,
-  far ball, separation threshold, long length `s = 200Δρ(j)` resp. `10·10⁶Δρ(j)` with its raw-axis
-  gain), the short point `z` at `t = 400ρ(i)` on the SAME minimizing segment with
-  `z ∈ B(i, 410ρ(i))` (the reference circle's far-test ball and the (TR) ball), `201ρ(i) < t` and
-  `t < ℓ₀ = (s − 3b)`.
-* ROW `fc23_items12_circle_RFC`: at every circle centre `i`, item 1 (TCP01's comparison list:
-  count of ALL active supports, ratios, smooth original coordinates on `D_i`, zero assertions, the
-  reference coordinate's quality and enclosure) and item 2 for every listed circle, edge and slim
-  chart (closed support meeting `D_i`) and every `x ∈ D_i`.
-* Consumer `fc23_edge_short_long_RFC` (the FC22 length data of item 2: `0 < t < ℓ₀ ≤ ℓ`).
-
-The zero radial block (FC13's shell and LC73's radial test, `R₀/r` retained) is item 2 of
-`tcp03_zero_row`'s proof (`zero_component_saturation_KA5`, reference lift of length `400`); it is
-not restated here (see the state file).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Analysis
 
@@ -69,9 +24,6 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X]
 
-/-- The normalized-geodesic form of "`w₀` is the initial direction of a minimizing segment from
-`x` through `z`": for every scale `R > 0`, the intrinsic geodesic of `R⁻²g` with initial velocity
-`Rw₀` reaches `z` at time `R⁻¹d(x, z)`. -/
 def ScaledGeodesicReaches_RFC (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
     (hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)) (x : X)
     (w₀ : TangentSpace 𝓘(ℝ, E3) x) (z : X) : Prop :=
@@ -95,29 +47,21 @@ variable {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
 
-/-- The model metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricN_RFC23
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPackets`, as a named local instance. -/
 local instance instChartedN_RFC23
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricC_RFC23
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- **FC23 item 2, circle chart (FC19 route)**: at `x ∈ D_i` for a listed circle chart `j`
-(ratio in `(.99, 1.01)`, `d(j, i) ≤ 214ρ(i)`, `x ∈ B(j, 200ρ(j))`, `β₂ ≤ 1/1000`) and a unit `ξ`:
-one long endpoint `y` and a `g`-unit `w₀` reaching it, with `x` in both near-test balls, `y` in
-both far-test balls, the length above both separation thresholds, the reference gain
-`‖u_i(y) − u_i(x) − 400ξ‖ < 2β₂` and `y` in the (TR) ball. -/
 theorem fc23_circle_tests_RFC
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     {i j : X} (hi : i ∈ P.circle.centres) (hs : ρ j / ρ i ∈ Ioo (99 / 100 : ℝ) (101 / 100))
@@ -150,12 +94,6 @@ theorem fc23_circle_tests_RFC
   rw [dist_comm i j] at this
   linarith
 
-/-- **FC23 item 2, edge chart (FC22 route)**: at `x ∈ D_i` for a listed edge chart `j` (ratio in
-`(.99, 1.01)`, `x ∈ B(j, (14Δ + 40)ρ(j))`, `Δ ≥ 3`, `b ≤ 1/(1000Δ)`): the edge chart's OWN long
-test along a `g`-unit `w₀` (near ball `B(j, 100Δρ(j))`, far ball `B(j, 1000Δρ(j))`, separation
-`100Δρ(j)`, long length `s = 200Δρ(j)` up to `3bρ(j)` with raw-axis gain `200Δ` up to `2b`) and,
-on the SAME minimizing segment, the short point `z` at `t = 400ρ(i)` in `B(i, 410ρ(i))`, with
-`201ρ(i) < t < ℓ₀ = (200Δ − 3b)ρ(j)`. -/
 theorem fc23_edge_tests_RFC
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     {i j : X} (hj : j ∈ P.edge.centres) (hs : ρ j / ρ i ∈ Ioo (99 / 100 : ℝ) (101 / 100))
@@ -227,12 +165,6 @@ theorem fc23_edge_tests_RFC
     hD1, hD2, hlift, by rw [mem_ball]; linarith only [hxi, hri],
     by linarith only [hri], ht, z, hxz, hzy, hzi, hgz⟩
 
-/-- **FC23 item 2, slim chart (FC22 route)**: at `x ∈ D_i` for a listed slim chart `j` (ratio in
-`(.99, 1.01)`, `x ∈ B(j, (.91L + 40)ρ(j))`, `L = 10⁶Δ`, `Δ ≥ 1`, `0 < σ_s ≤ 1/12`,
-`β₁ ≤ 1/(100L)`): the slim chart's OWN long test (near ball `B(j, Lρ(j))`, far ball
-`B(j, (L/σ_s)ρ(j))`, separation `Lρ(j)`, long length `s = 10Lρ(j)` up to `3β₁ρ(j)`, raw-axis gain
-`10L` up to `2β₁`) and the short point `z` at `t = 400ρ(i)` on the SAME minimizing segment, with
-`201ρ(i) < t < ℓ₀ = (10L − 3β₁)ρ(j)`. -/
 theorem fc23_slim_tests_RFC
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     {i j : X} (hj : j ∈ P.slim.centres) (hs : ρ j / ρ i ∈ Ioo (99 / 100 : ℝ) (101 / 100))
@@ -315,15 +247,6 @@ theorem fc23_slim_tests_RFC
     hD1, hD2, hlift, by rw [mem_ball]; linarith only [hxi, hri],
     by linarith only [hri], ht, z, hxz, hzy, hzi, hgz⟩
 
-/-- **FC23 items 1–2 at the two-stratum base** (`found:fibration-original-binding`, B:1505–1538) on
-`LocalChartPackets`, with FC07's ranges and the TCP03 bounds `Δ ≥ 3`, `b ≤ 1/(1000Δ)`,
-`β₁ ≤ 1/(100·10⁶Δ)`, `0 < σ_s ≤ 1/12`, `β₂ ≤ 1/1000`. At every circle centre `i`:
-item 1 = TCP01's comparison list on `D_i` (count of ALL active supports, ratios, smooth
-original coordinates, zero assertions, the reference coordinate's quality and enclosure); item 2 =
-for every listed circle / edge / slim chart `j` (closed support meeting `D_i`) and every
-`x ∈ D_i`, the test configuration of `fc23_circle_tests_RFC` (both long tests, every unit `ξ`)
-resp. `fc23_edge_tests_RFC`, `fc23_slim_tests_RFC` (own long test + short reference point at
-`400ρ(i)`). -/
 theorem fc23_items12_circle_RFC
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 3 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
@@ -431,9 +354,6 @@ theorem fc23_items12_circle_RFC
     exact fc23_slim_tests_RFC P hj (hSratio j hj hmeet) hx (hS.2.2.2.1 hx)
       hΔ1 hσs hσs12 hβ1
 
-/-- **Consumer: FC22's length data from FC23 item 2** (edge charts): at every circle centre, every
-listed edge chart and every `x ∈ D_i` admit a long length `ℓ = d(x, y)` and the short length
-`t = 400ρ(i)` with `0 < t < ℓ₀ ≤ ℓ`, `ℓ₀ = (200Δ − 3b)ρ(j)` (B:1527 "Require `ℓ₀ > t`"). -/
 theorem fc23_edge_short_long_RFC
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 3 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)

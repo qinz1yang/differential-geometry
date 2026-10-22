@@ -7,7 +7,7 @@ noncomputable section
 
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -115,7 +115,6 @@ theorem exists_pair_and_globalStepInputs_of_hasInitialSphericalFrontier
         cylinderInput := hcylinder ε Λ hε hε1 hΛ hΛpres,
         protectInput := hprotect ε Λ hε hε1 hΛ hΛpres }⟩
 
-
 open DifferentialGeometry.Topology
   (componentwiseConnectedSumStandardFactor_of_componentwiseStandardFactor) in
 theorem nonempty_globalStepInputs_of_uniformEpsilon_of_standardDiscard
@@ -142,6 +141,6 @@ theorem nonempty_globalStepInputs_of_uniformEpsilon_of_standardDiscard
       componentwiseConnectedSumStandardFactor_of_componentwiseStandardFactor
         (H.event i).discarded.toClosedOrientedManifold (hmodels H i R hD))
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end

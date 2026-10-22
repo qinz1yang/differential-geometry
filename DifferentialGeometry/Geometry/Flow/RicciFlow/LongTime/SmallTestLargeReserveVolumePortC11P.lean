@@ -1,39 +1,17 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallTestReserveVolume
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FirstCurvatureContactVolume
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialUniformPinching
-
-/-!
-# S-CH11-FIX9 port of astra `SmallTestLargeReserveVolume`（`PortC11P`）
-
-来源：donor `SmallTestLargeReserveVolume.lean`（Jui-Hui `chapter11-astra` @ `a73e4bdbfd`）。
-donor 文本在本树 elaboration 失败。本 port 只有 elaboration 层面修补（no statement / definition /
-proof idea altered；不加 `set_option`）：
-* 2 处 `W.exists_spatialWitness_at_own_threshold …`：`open private … from SmallTestReserveVolume` 只开放
-  全名，点记号找不到 private 声明 → 写全名 `PreparedSpatialStepRetention.
-  exists_spatialWitness_at_own_threshold W …`；
-* `htest.terminal_curvature_bound x (by …)`：本树 `terminal_curvature_bound` 的 `H` 是显式参数 → 补 `H`；
-* `round` 情形：`cases hAlt : V.alternative` 已把目标里的 `V.alternative` 换掉，`rw [hAlt]` 找不到
-  模式 → 直接 `trivial`；
-* heartbeat：整条主定理（~300 行）是一个声明，共用 200000 heartbeat 预算（`norm_eq` 的陈述处 isDefEq
-  超时，整体 whnf 超时）→ 把主定理里两个与上下文无关的局部引理 `norm_eq` / `closed_ball_iff`
-  逐字抽成顶层 `private theorem`（`closed_ball_iff` 的 `r` 变成隐式参数），主定理调用处不变；
-  不加 `set_option`；
-* 主定理陈述里 11 个只在 `intro` 里引用的 binder 名（`hTower hshift hoffset hshift_nonneg hfit hclock
-  htop hseed hseedVolume hx hreserve`）→ 加 `_` 前缀（unusedVariables；binder 名不改变陈述）。
-
-原路径 `SmallTestLargeReserveVolume` 是只 import 本文件的 re-export shim。
--/
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FirstCurvatureContactVolumePortC11P
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialUniformPinchingPortC11P
 
 set_option autoImplicit false
 noncomputable section
-open Set DifferentialGeometry DifferentialGeometry.PDE.RicciFlow
+open Set DifferentialGeometry DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff NNReal ENNReal
 
-namespace GC.GeneralFlow
+namespace DifferentialGeometry.RicciFlow.Surgery
 universe u
 
 open private overlapCastPoint overlapCastPoint_heq overlap_scalar_eq
@@ -102,9 +80,6 @@ private theorem scaled_curvature_ne_one {r K M c q : ℝ}
   rw [← scaled_sqrt_sq hq, heq] at hup
   norm_num at hup
 
-/-- An existing test below the seed scale has uniform volume when the same
-pre-fine reserve is at least that scale. The low-center case uses the actual
-spatial gradient and pinching at the query, including surgery births. -/
 theorem exists_test_volume_in_same_observation_of_large_reserve
     (P : OrientedThreeStage.{u}) (g : P.Metric) (C : ClosedBirthConstants) :
     ∃ cSpatial : ℝ, 0 < cSpatial ∧
@@ -112,7 +87,7 @@ theorem exists_test_volume_in_same_observation_of_large_reserve
     ∃ κ : ℝ, 0 < κ ∧
     ∀ {pBase : CutoffParameters}
       (S : PreparedSpatialChain pBase C P g)
-      (F : GC.Interface.RawSurgery P g) (_hTower : F.tower = S.tower)
+      (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (_hTower : F.tower = S.tower)
       (j : ℕ) {εcut Dcut : ℝ} {mcut : ℕ}
       (W : PreparedSpatialStepRetention (S.state j) (S.state (j + 1))
         (S.accuracy j) (1 / ((j : ℝ) + 2)) εcut Dcut mcut)
@@ -128,7 +103,7 @@ theorem exists_test_volume_in_same_observation_of_large_reserve
       (_htop : (τ : ℝ) < W.oldNative.horizon)
       (p x : ((F.observation.observe U hU).stageAt T).Carrier)
       (r : ℝ)
-      (_hseed : GC.LongTime.hasSmallParabolicCurvature (F.observation.observe U hU) T p r)
+      (_hseed : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (F.observation.observe U hU) T p r)
       (_hseedVolume : ENNReal.ofReal (A⁻¹ * r ^ 3) ≤
         riemannianVolumeMeasure ThreeModel ((F.observation.observe U hU).stageAt T).Carrier
           ((F.observation.observe U hU).stageMetric
@@ -355,4 +330,4 @@ theorem exists_test_volume_in_same_observation_of_large_reserve
       exact decrease ((min_le_right _ _).trans (min_le_right _ _))
         (hwholeVolume gT p x r ρ hr hρ hρr.le hx hseedScalar hseedVolume V hwhole)
 
-end GC.GeneralFlow
+end DifferentialGeometry.RicciFlow.Surgery

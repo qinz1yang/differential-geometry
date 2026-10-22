@@ -1,21 +1,14 @@
 import DifferentialGeometry.Geometry.Exponential.Flat.OrderThreeLineHolonomy
 import DifferentialGeometry.Geometry.Thurston.CyclicRaw
 
-/-!
-An actual free oriented affine cover whose point motions normalize a nontrivial order-three
-rotation has a raw graph presentation on its same original empty-boundary carrier. The
-actual lattice and cyclic holonomy are constructed internally before the frozen cyclic
-fibre reconstruction; no axis, coordinate, cyclic classification or Raw output is assumed.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-open Set Module DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint
+open Set Module DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff
 
-namespace GC.GraphManifold.FlatTorus
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FlatTorus
 
 universe u
 
@@ -54,4 +47,4 @@ theorem rawGraphPresentation_of_orderThreeNormalizerDeck
   exact rawGraphPresentation_of_cyclicAffineCover W hboundary G p hp hs hrel
     hdisc hcov hfree hdet hcyclic
 
-end GC.GraphManifold.FlatTorus
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FlatTorus

@@ -1057,7 +1057,6 @@ theorem exists_whitney_arcs (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradien
         rw [e] at hU heq
         exact ⟨hU, heq⟩ }
 
-
 end GradientLikeStrip
 
 end DifferentialGeometry.Topology

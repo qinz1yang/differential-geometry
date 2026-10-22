@@ -1,38 +1,20 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.NoncollapsedGeometricObservation
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.NoncollapsedGeometricObservationPortC11P
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.UniformScaffoldSurgeryStep
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.LinkedWindowTransportC11SL
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.PresentedStaticCapRadialCoordinates
-
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventDistanceScalarPresentation
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.External.DeepRecordC12X
-
-/-!
-# S-CH11-FIX11 port of astra `CommonScaffoldObservation`（`PortC11P`）
-
-来源：donor `CommonScaffoldObservation.lean`（Jui-Hui `chapter11-astra` @ `a73e4bdbfd`）。
-donor 文本在本树 elaboration 失败。本 port 只有 elaboration 层面修补
-（no statement / definition / proof idea altered；不加 `set_option`）：
-* 主证明 `cast` 情形的 `hE : HEq (… appendEvent … .event i.castSucc) (H.toHistory.event i)`：
-  `rw [H.extendCoreEventFamily_toMetricCutCapEvent]` 失败（`E` 的类型挂在
-  `J := H.prefixAt (Fin.last _)` 的 stage 上，`rw` 在 reducible 下无法与 `H.stage (Fin.last _)`
-  统一，报 "Application type mismatch … E.outputMetric"）→ 改 term 模式
-  `(heq_of_eq (H.extendCoreEventFamily_toMetricCutCapEvent E i.castSucc)).trans
-  (…appendEvent_event_castSucc_heq …)`（同 `TowerInductionStep` l.703 的写法；默认
-  transparency 下 `E` 可统一）。
-
-原路径 `CommonScaffoldObservation` 是只 import 本文件的 re-export shim。
--/
 
 set_option autoImplicit false
 noncomputable section
 
-namespace GC.GeneralFlow
+namespace DifferentialGeometry.RicciFlow.Surgery
 
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open Set MeasureTheory
-open scoped Manifold ContDiff ENNReal NNReal
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open Set _root_.MeasureTheory
+open scoped _root_.Manifold ContDiff ENNReal NNReal
 
 universe u
 
@@ -76,15 +58,12 @@ private theorem common_scaffold_distance_scalars_append
     exact (MetricCutCapEvent.transport_samePresentation _ _ _ _
       (H.toHistory.event i)).symm.hasUniformDistanceScalar (hDistanceOld i)
 
-/-- One scaffold precedes every initial metric; for each finite horizon the
-noncollapse radius and coefficient are chosen before the requested quality
-packet. The actual constructed history and selected records retain all bounds. -/
 theorem exists_common_scaffold_noncollapsed_geometric_observation_before_quality_with_radial_coordinates_with_distance_scalars :
     ∃ Cdist : ℝ≥0, 1 ≤ Cdist ∧
     ∃ (fixed : StaticCapScaffold) (recenterConstant : ℝ),
     (4 ≤ recenterConstant ∧ ∃ (A : ℝ) (hA : 0 < A),
       fixed = StaticCapScaffold.ofCollarLength A hA ∧
-      DifferentialGeometry.PDE.RicciFlow.StandardCap.StaticCollarAdmits.{0, 0, u} A hA) ∧
+      DifferentialGeometry.RicciFlow.StandardCap.StaticCollarAdmits.{0, 0, u} A hA) ∧
     ∀ (P : OrientedThreeStage.{u}) (g : P.Metric) (B : ℝ), 0 < B →
     ∃ ε κ : ℝ, 0 < ε ∧ ε < 1 / 11 ∧ 0 < κ ∧
     ∀ (δcut ρcut εcut Dcut : ℝ) (mcut : ℕ),
@@ -413,7 +392,6 @@ theorem exists_common_scaffold_noncollapsed_geometric_observation_before_quality
       RecordHypFar_C12X.extendHorizon_C12X B hJB G hG hdeep,
       hnoncollapse K A' p records' le_rfl hclass', hdebit⟩
 
-/-- Forget the distance certificate from the same producer result. -/
 theorem exists_common_scaffold_noncollapsed_geometric_observation_before_quality_with_radial_coordinates :
     ∃ (fixed : StaticCapScaffold) (recenterConstant : ℝ), 4 ≤ recenterConstant ∧
     ∀ (P : OrientedThreeStage.{u}) (g : P.Metric) (B : ℝ), 0 < B →
@@ -476,7 +454,6 @@ theorem exists_common_scaffold_noncollapsed_geometric_observation_before_quality
   refine ⟨distanceProjectionfield30, distanceProjectionfield31, ?_⟩
   exact distanceProjectionh32.2
 
-/-- Forget the radial certificate from the same stronger producer result. -/
 theorem exists_common_scaffold_noncollapsed_geometric_observation_before_quality :
     ∃ (fixed : StaticCapScaffold) (recenterConstant : ℝ), 4 ≤ recenterConstant ∧
     ∀ (P : OrientedThreeStage.{u}) (g : P.Metric) (B : ℝ), 0 < B →
@@ -536,8 +513,6 @@ theorem exists_common_scaffold_noncollapsed_geometric_observation_before_quality
     radialProjectionfield33, ?_⟩
   exact radialProjectionh34.2.2
 
-/-- The requested-quality observation interface, obtained from the same common
-scaffold callback with its already selected noncollapse radius and coefficient. -/
 theorem exists_common_scaffold_noncollapsed_geometric_observation :
     ∃ (fixed : StaticCapScaffold) (recenterConstant : ℝ), 4 ≤ recenterConstant ∧
     ∀ (P : OrientedThreeStage.{u}) (g : P.Metric) (B : ℝ), 0 < B →
@@ -571,4 +546,4 @@ theorem exists_common_scaffold_noncollapsed_geometric_observation :
   exact ⟨p₀, δbound, ρbound, ε, κ, v, hpf, hpc, hacc, hD, hm,
     hδcut', hρcut', hrec, hδ, hρ, hε, hε11, hκ, hv, hK⟩
 
-end GC.GeneralFlow
+end DifferentialGeometry.RicciFlow.Surgery

@@ -1,22 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.CarrierRechart
 
-/-!
-# Consumers of the re-charted carrier (lane LFR49-A, group G2)
-
-* `exists_carrierRechart_riemannian`: for LFR47's data — a smooth total space `X` (model
-  `EB × F`), a finite model `(N, G)` with `G ∈ C^{r+1}`, `6 ≤ r`, a Riemannian manifold for `G`,
-  complete and proper, and LFR46's `C^{r-2}` diffeomorphism `e : X ≃ N` — and any linear
-  equivalence `Λ : EB × F ≃L E`, the re-charted carrier `N'` is a complete proper Riemannian
-  manifold over `𝓘(ℝ, E)` for the transported metric `G' ∈ C^{(r-4)+1}`, with the tangent norm
-  `√G'`, an isometry `κ : N' ≃ᵢ N` of class `C¹` with `G' = κ^* G`, and a SMOOTH
-  `D' : X ≃ N'` with `κ ∘ D' = e`.
-* Non-vacuity: `carrierRechartExample` — the product `ℝ² × ℝ` (a trivial line bundle over the
-  plane) carried onto `ℝ³` by the linear equivalence `productModelEquiv 2` and re-charted by the
-  same equivalence; the carrier is a smooth Riemannian three-manifold for the transported
-  Euclidean metric (`carrierRechartExample_isRiemannianManifold`), and the identity of the points
-  sends `⟨0⟩` to `0`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -30,13 +13,11 @@ open DifferentialGeometry.Topology (productModelEquiv)
 
 universe uN
 
-/-- `(r - 4) + 1 ≤ r + 1` in the orders of differentiability. -/
 theorem carrierRechart_order_le (r : ℕ∞) :
     (((r - 4 : ℕ∞) : ℕ∞ω) + 1) ≤ (r : ℕ∞ω) + 1 := by
   have h : ((r - 4 : ℕ∞) : ℕ∞ω) ≤ (r : ℕ∞ω) := by exact_mod_cast tsub_le_self
   exact add_le_add_left h 1
 
-/-- `(r - 4) + 1 + 1 ≤ r - 2` for `4 ≤ r`. -/
 theorem carrierRechart_order_add_one_le {r : ℕ∞} (hr : 4 ≤ r) :
     (((r - 4 : ℕ∞) : ℕ∞ω) + 1) + 1 ≤ ((r - 2 : ℕ∞) : ℕ∞ω) := by
   have h : r - 4 + 1 + 1 ≤ r - 2 := by
@@ -50,7 +31,6 @@ theorem carrierRechart_order_add_one_le {r : ℕ∞} (hr : 4 ≤ r) :
       exact_mod_cast (show n - 4 + 1 + 1 ≤ n - 2 by omega)
   exact_mod_cast h
 
-/-- `2 ≤ r - 4` for `6 ≤ r`. -/
 theorem carrierRechart_two_le_order {r : ℕ∞} (hr : 6 ≤ r) : (2 : ℕ∞) ≤ r - 4 := by
   induction r using ENat.recTopCoe with
   | top => simp
@@ -70,7 +50,6 @@ variable {EB F E : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB]
   {N : Type uN} [MetricSpace N] [ChartedSpace E N] [IsManifold 𝓘(ℝ, E) ∞ N]
   [RiemannianBundle (fun x : N => TangentSpace 𝓘(ℝ, E) x)] [IsRiemannianManifold 𝓘(ℝ, E) N]
 
-/-- **The re-charted LFR47 carrier is a complete proper Riemannian manifold over `𝓘(ℝ, E)`.** -/
 theorem exists_carrierRechart_riemannian [CompleteSpace N] [ProperSpace N] {r : ℕ∞}
     (hr : 6 ≤ r)
     (G : ContMDiffRiemannianMetric 𝓘(ℝ, E) ((r : ℕ∞ω) + 1) E (TangentSpace 𝓘(ℝ, E) : N → Type _))
@@ -121,8 +100,6 @@ section Example
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-/-- The linear equivalence `ℝ² × ℝ ≃ ℝ³`, as a smooth diffeomorphism from the PRODUCT manifold
-`ℝ² × ℝ` (model `𝓘(ℝ, ℝ²).prod 𝓘(ℝ, ℝ)`) onto `ℝ³`. -/
 def carrierRechartExampleDiffeomorph :
     (E2 × ℝ) ≃ₘ⟮𝓘(ℝ, E2).prod 𝓘(ℝ, ℝ), 𝓘(ℝ, E3)⟯ E3 where
   toEquiv := (productModelEquiv 2).toEquiv
@@ -137,20 +114,15 @@ def carrierRechartExampleDiffeomorph :
       (contDiff_snd.comp (productModelEquiv 2).symm.contDiff).contMDiff
     exact h1.prodMk h2
 
-/-- **Non-vacuity of `CarrierRechart`.** The product `ℝ² × ℝ`, carried onto `ℝ³` and re-charted
-by `productModelEquiv 2`. -/
 abbrev carrierRechartExample : Type :=
   CarrierRechart carrierRechartExampleDiffeomorph.toHomeomorph (productModelEquiv 2)
 
-/-- The transported Euclidean metric (order three) on the example carrier. -/
 def carrierRechartExampleMetric :
     ContMDiffRiemannianMetric 𝓘(ℝ, E3) 3 E3
       (TangentSpace 𝓘(ℝ, E3) : carrierRechartExample → Type _) :=
   CarrierRechart.metric (productModelEquiv 2) carrierRechartExampleDiffeomorph
     (riemannianMetricVectorSpace E3) le_top (by norm_num)
 
-/-- **The example carrier is a smooth Riemannian three-manifold** for the transported Euclidean
-metric, proper and complete, and its identity of the points sends `⟨0⟩` to `0`. -/
 theorem carrierRechartExample_isRiemannianManifold :
     IsManifold 𝓘(ℝ, E3) ∞ carrierRechartExample ∧ ProperSpace carrierRechartExample ∧
       CompleteSpace carrierRechartExample ∧

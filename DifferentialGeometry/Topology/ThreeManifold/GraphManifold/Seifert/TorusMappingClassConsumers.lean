@@ -1,42 +1,23 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusMappingClassProof
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveMergeProof
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveAbsorbProof
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockGeometryEuclideanTwisted
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockGeometryEuclideanTwisted
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.UnionGeometryDispatch
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FillingEquivalence
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedFinal
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedBelow
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveTerminalProof
-
-/-!
-# Unconditional forms of the consumers of `TorusMappingClassLinear`
-
-Lane TMLW. `torusMappingClassLinear_holds` (`Seifert/TorusMappingClassProof.lean`) proves K08's
-named input `TorusMappingClassLinear`. Every theorem that took it as the hypothesis `hT`/`hL` is
-restated here without that hypothesis and proved by the original theorem applied to the witness;
-the consumers themselves are untouched. Groups: the merge move `moveMerge_unconditional`
-(chapter 5 move M1; S2 of the sorry ledger is
-`exists_complexity_one_of_selfSeam_redundant_unconditional`), Codex X9/X10
-(`Seifert/FillingProduct*.lean`, `MoveMergeProduct.lean`, `MoveMergeSelfSeam.lean`),
-X13 block charts, X26's twisted I-bundle wrapper, X30's open-block dispatch, X23's filling
-equivalence, LS's linear seams, K08's `isotopic_iff_torusMatrix_eq`, and the normalisation line of
-`Seifert/Normalize.lean`, which now needs only `MoveSplit` and `MoveTerminal`.
-`progress_of_split_of_terminal_modulo_N4` (also under its older name `…_modulo_R1`) feeds it
-N2c's `moveSplit` and `moveTerminal'`; since R1 is closed (Codex X22) its only `sorryAx` comes
-through the ledger item N4 (`exists_sideData`); these two are the only such theorems of this file.
--/
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold GC.Geometry
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Geometry
 open scoped Manifold ContDiff Topology
 
 universe u v
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 theorem isotopic_iff_torusMatrix_eq_unconditional
     {φ ψ : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus} :
@@ -308,4 +289,4 @@ theorem exists_collarFillingDiffeomorph_unconditional
   exists_collarFillingDiffeomorph_of_mappingClassLinear torusMappingClassLinear_holds
     B B' hport ho
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

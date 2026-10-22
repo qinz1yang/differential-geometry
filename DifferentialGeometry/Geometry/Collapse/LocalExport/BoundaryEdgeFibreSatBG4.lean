@@ -2,27 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryV2bConsumersBG
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryHorizontalFaceBCF
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleCornersInteriorConfigG6C
 
-/-!
-# BCF02 G4, group G1: the edge fibres and the saturation of `M₂ ∩ X₂` (lane S-BCF02-G4)
-
-Frozen target G4 (`exists_boundaryRelativeEdgeRestrictionV2_BCF02`, TB32:529). This file proves the
-field `saturated` of `BoundaryRelativeEdgeRestrictionV2` for the ACTUAL `M₂`, without any face
-function: `M₂ ∩ X₂ = X₂ ∩ f₂⁻¹(f₂(M₂ ∩ X₂))` (every whole edge disk meeting `M₂` lies in `M₂`).
-
-* `isPreconnected_edgeFibre_BG4`: whole edge fibres are preconnected (v2b layer);
-* `stageMap_two_eq_of_one_BG4`: `f₂ q = f₂ p → f₃ q = f₃ p` (`π₃ π₂ = π₃` on the actual slot);
-* `edgeFaceSet_iff_of_stageMap_one_eq_BG4`: the labelled faces are saturated along `f₂`
-  (edge twin of `edgeFaceSet_iff_of_E_eq_G6C`);
-* `face_saturated_edge_BG4`, `M₁_saturated_edge_BG4`: `M₁ ∩ X₂` is saturated along `f₂` (ZSP03's
-  connected-fibre argument with the preconnected edge disks);
-* `exists_open_nbhd_image_of_chart_BG4`, `exists_open_nbhd_image_slim_BG4`: openness of `f₃`
-  from ONE slim product chart (the slim chart is an `S²`-or-`T²` disjunction, so the chart-uniform
-  lemma `exists_open_image_fibreProj_BCF` does not apply);
-* `relInterior_piece_of_stageMap_two_eq_BG4`: `int_{M₁} S` is saturated along `f₃`;
-* **`edgePiece_saturated_BG4`**: the field `saturated`;
-* `horizontalFace_saturated_BG4` (consumer): P1 (`H_e` is a union of whole edge fibres), no `er`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -30,8 +9,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -48,9 +27,6 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
   connectedSpace_interior_BDRY2
 
-/-- **Openness from ONE product chart**: if `f` has a product chart `φ : E × Q → Wt` over a
-topological embedding `σ : E → H` at `y = f q`, then every open `U' ∋ q` has `f(X ∩ U')` containing
-`V ∩ Bs` for an open `V ∋ y`. -/
 theorem exists_open_nbhd_image_of_chart_BG4 {E Q Wt H : Type*} [TopologicalSpace E]
     [TopologicalSpace Q] [TopologicalSpace Wt] [TopologicalSpace H] {X : Set Wt} {f : Wt → H}
     {Bs : Set H} (σ : E → H) (φ : E × Q → Wt) (O : Set H) (x₀ : E) (hσ : IsEmbedding σ)
@@ -109,7 +85,6 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
   (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-/-- **Whole edge fibres are preconnected** (`≃ₜ ClosedCell 2`, v2b layer). -/
 theorem isPreconnected_edgeFibre_BG4 {Bs : BoundaryGaf02BasesV2 C.toChain}
     (WF : BoundaryWholeFiberSpecV2b C.toChain Bs)
     {y : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)} (hy : y ∈ Bs.base 1) :
@@ -118,7 +93,6 @@ theorem isPreconnected_edgeFibre_BG4 {Bs : BoundaryGaf02BasesV2 C.toChain}
   have := closedCell_preconnectedSpace_BCF 2
   exact isPreconnected_of_homeomorph_BGR ed
 
-/-- **`f₂` fibres lie in `f₃` fibres** (`π₃ π₂ = π₃` on the actual slot). -/
 theorem stageMap_two_eq_of_one_BG4 {p q : W.Carrier}
     (h : C.toChain.stageMap 1 q = C.toChain.stageMap 1 p) :
     C.toChain.stageMap 2 q = C.toChain.stageMap 2 p := by
@@ -131,8 +105,6 @@ theorem stageMap_two_eq_of_one_BG4 {p q : W.Carrier}
   rw [hq, hp, h]
 
 variable {C} in
-/-- **The labelled faces are saturated along `f₂`** (edge twin of
-`edgeFaceSet_iff_of_E_eq_G6C`). -/
 theorem edgeFaceSet_iff_of_stageMap_one_eq_BG4 {Bs : BoundaryGaf02BasesV2 C.toChain}
     {Kc : BoundaryCompactSlimChoiceV2 Bs} {ℓ : Kc.EdgeFaceLabel_BIFc} {p q : W.Carrier}
     (h : C.toChain.stageMap 1 q = C.toChain.stageMap 1 p) :
@@ -149,8 +121,6 @@ theorem edgeFaceSet_iff_of_stageMap_one_eq_BG4 {Bs : BoundaryGaf02BasesV2 C.toCh
     rw [Bs.slim_source_eq]
     simp only [mem_inter_iff, mem_preimage, h2]
 
-/-- **`face_saturated` for the edge stage** (ZSP03's connected-fibre argument with the preconnected
-edge disks of the v2b layer): `M₁ ∩ X₂` is a union of whole `f₂`-disks. -/
 theorem face_saturated_edge_BG4 {Bs : BoundaryGaf02BasesV2 C.toChain}
     (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) (Zd : BoundaryZeroDefining_BIFc C.toChain)
     {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
@@ -203,7 +173,6 @@ theorem face_saturated_edge_BG4 {Bs : BoundaryGaf02BasesV2 C.toChain}
     rw [hf] at hj ⊢
     exact C.toChain.cuspFront_saturated_BIF 1 i hj hxr
 
-/-- **`M₁ ∩ X₂` is saturated along `f₂`.** -/
 theorem M₁_saturated_edge_BG4 {Bs : BoundaryGaf02BasesV2 C.toChain}
     (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) (Zd : BoundaryZeroDefining_BIFc C.toChain)
     {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
@@ -219,7 +188,6 @@ theorem M₁_saturated_edge_BG4 {Bs : BoundaryGaf02BasesV2 C.toChain}
   · rintro ⟨hqX, p, ⟨hpM, hpX⟩, hpq⟩
     exact ⟨C.face_saturated_edge_BG4 WF Zd hrd hrd4 hrdc hprem hθ p hpX q hqX hpq.symm hpM, hqX⟩
 
-/-- **Openness of `f₃` at a point of `X₃`** from the slim chart (`S²` or `T²` branch). -/
 theorem exists_open_nbhd_image_slim_BG4 {Bs : BoundaryGaf02BasesV2 C.toChain}
     (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) {U' : Set W.Carrier} (hU' : IsOpen U')
     {q : W.Carrier} (hqX : q ∈ Bs.source 2) (hqU : q ∈ U') :
@@ -234,8 +202,6 @@ theorem exists_open_nbhd_image_slim_BG4 {Bs : BoundaryGaf02BasesV2 C.toChain}
     exact exists_open_nbhd_image_of_chart_BG4 σ φ O 0 hσ hO hrσ
       (hφ.isEmbedding.continuous) hr hf hU' hqX h0.symm hqU
 
-/-- **`int_{M₁} S` is saturated along `f₃`**: if `q ∈ int_{M₁} S` and `p ∈ M₁` has the same `f₃`
-value, then `p ∈ int_{M₁} S`. -/
 theorem relInterior_piece_of_stageMap_two_eq_BG4 {Bs : BoundaryGaf02BasesV2 C.toChain}
     (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) (Zd : BoundaryZeroDefining_BIFc C.toChain)
     {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
@@ -275,8 +241,6 @@ theorem relInterior_piece_of_stageMap_two_eq_BG4 {Bs : BoundaryGaf02BasesV2 C.to
   refine mem_relInterior_iff_BCF.mpr ⟨hpM, _, hopen, ⟨hpX, by rw [mem_preimage, hpq]; exact hqV⟩,
     fun r hr => hclaim r hr.1 hr.2⟩
 
-/-- **The field `saturated` of `BoundaryRelativeEdgeRestrictionV2`, for the ACTUAL `M₂`**:
-`M₂ ∩ X₂ = X₂ ∩ f₂⁻¹(f₂(M₂ ∩ X₂))`. -/
 theorem edgePiece_saturated_BG4 {Bs : BoundaryGaf02BasesV2 C.toChain}
     (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) (Z : BoundaryActualZeroDomains_BIFc C.toChain Bs)
     {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
@@ -296,9 +260,6 @@ theorem edgePiece_saturated_BG4 {Bs : BoundaryGaf02BasesV2 C.toChain}
     exact C.relInterior_piece_of_stageMap_two_eq_BG4 WF Z.toBoundaryZeroDefining_BIFc hrd hrd4 hrdc
       hprem hθ Kc hpM.1 (C.stageMap_two_eq_of_one_BG4 hpq.symm).symm hrel
 
-/-- **Consumer: P1 without `er`** (`horizontalFace_saturated_BCF` without the restriction): the
-horizontal face `H_e = ∂M₂ ∩ X₂` is a union of whole edge fibres, from the saturation of `M₂ ∩ X₂`
-and the saturation of the labelled faces along `f₂`. -/
 theorem horizontalFace_saturated_BG4 {Bs : BoundaryGaf02BasesV2 C.toChain}
     (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) (Z : BoundaryActualZeroDomains_BIFc C.toChain Bs)
     {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
@@ -318,7 +279,6 @@ theorem horizontalFace_saturated_BG4 {Bs : BoundaryGaf02BasesV2 C.toChain}
     (edgeFaceSet_iff_of_stageMap_one_eq_BG4 (C := C) (Kc := Kc) (ℓ := ℓ) hq.2).mpr hℓ
   exact ⟨C.edgeFaceSet_inter_M₂_subset_frontier_BCF Z hrd hrd4 hrdc hprem hθ Kc ℓ hqM.1 hqℓ,
     hqM.2⟩
-
 
 end BoundaryGaf02ChainE
 

@@ -1,24 +1,6 @@
 import DifferentialGeometry.Geometry.Fibration.ActualFirstGraphModel
 import DifferentialGeometry.Geometry.Fibration.ActualBlockBudgets
 
-/-!
-# TCP05: the graph estimate (TG) block by block, at one point (generic part)
-
-Blueprint `master207B.tex`, TCP05 (B:5571–5594): "On `D_i` the actual/model input difference ...
-FC10, FC05 and TCP03–TCP04 therefore bound all fixed-scale block errors ...". Every block of
-`R_i⁻¹𝓔⁰` near a point `x ∈ D_i` is a fixed `C²` map `G` of actual inputs `V` (possibly times the
-variable scale `σ = ρ/R_i`), and the corresponding block of `Φ_i ∘ η_i` is `G(U η_i + u₀)`.
-
-* `tg_block_pointwise_KA6`: `‖R⁻¹f(x) − G(Uη(x) + u₀)‖ ≤ A₁ε` and the directional derivative
-  error `≤ (A₁ + A₂L) ε ν(w)` for an actual block `f = R • (G ∘ V)` near `x`, from
-  `‖V(x) − (Uη(x) + u₀)‖ ≤ ε`, `‖dV(w) − U dη(w)‖ ≤ εν(w)`, `‖U dη(w)‖ ≤ Lν(w)`.
-* `tg_scaled_block_pointwise_KA6`: the same with the variable factor `σ` (`f = (Rσ) • (G ∘ V)`):
-  the extra terms `|σ(x) − 1| ‖G(V x)‖` and `|dσ(w)| ‖G(V x)‖ + |σ(x) − 1| ‖DG dV(w)‖` (FC11).
-* `fderiv_circleBump_eq_zero_KA6`: the circle bump has derivative zero on its plateau `|v| ≤ 8`.
-* `norm_le_of_active_blocks_KA6`: a vector of `ℓ²(⊕_t V_t)` vanishing off `s` with components at
-  most `b` on `s` has norm at most `√#s · b`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -44,7 +26,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {W : Type*} [NormedAddCommGroup W] [NormedSpace ℝ W]
   {Ep : Type*} [NormedAddCommGroup Ep] [NormedSpace ℝ Ep]
 
-/-- The derivative of the model block `a ↦ G (U a + u₀)`. -/
 theorem fderiv_affine_comp_apply_KA6 {G : F' → W} (hG : Differentiable ℝ G) (U : Ep →L[ℝ] F')
     (u₀ : F') (a v : Ep) :
     fderiv ℝ (fun a => G (U a + u₀)) a v = fderiv ℝ G (U a + u₀) (U v) := by
@@ -53,7 +34,6 @@ theorem fderiv_affine_comp_apply_KA6 {G : F' → W} (hG : Differentiable ℝ G) 
   rw [show (fun a => G (U a + u₀)) = G ∘ fun a => U a + u₀ from rfl, h.fderiv]
   rfl
 
-/-- **(TG) for one block at a point.** -/
 theorem tg_block_pointwise_KA6 {G : F' → W} (hG : ContDiff ℝ 2 G) {A₁ A₂ : ℝ}
     (h1 : ∀ y, ‖fderiv ℝ G y‖ ≤ A₁) (h2 : ∀ y, ‖fderiv ℝ (fderiv ℝ G) y‖ ≤ A₂)
     {f : M → W} {Vf : M → F'} {x : M} {R : ℝ} (hR : R ≠ 0)
@@ -81,8 +61,6 @@ theorem tg_block_pointwise_KA6 {G : F' → W} (hG : ContDiff ℝ 2 G) {A₁ A₂
   · rw [hdf w, smul_smul, inv_mul_cancel₀ hR, one_smul, fderiv_affine_comp_apply_KA6 hGd]
     exact (hc w).2
 
-/-- **(TG) for a block with the variable scale `σ`** (FC11's product): an actual block
-`f = (Rσ) • (G ∘ V)` near `x`, with `|σ(x) − 1| ≤ s₀`, `|dσ(w)| ≤ s₁ν(w)`, `‖G(V x)‖ ≤ Gm`. -/
 theorem tg_scaled_block_pointwise_KA6 {G : F' → W} (hG : ContDiff ℝ 2 G) {A₁ A₂ : ℝ}
     (h1 : ∀ y, ‖fderiv ℝ G y‖ ≤ A₁) (h2 : ∀ y, ‖fderiv ℝ (fderiv ℝ G) y‖ ≤ A₂)
     {f : M → W} {Vf : M → F'} {σ : M → ℝ} {x : M} {R : ℝ} (hR : R ≠ 0)
@@ -168,7 +146,6 @@ end Generic
 
 section Bump
 
-/-- The circle bump has derivative zero on its plateau `‖v‖ ≤ 8`. -/
 theorem fderiv_circleBump_eq_zero_KA6 {v : ℝ²} (hv : ‖v‖ ≤ 8) :
     fderiv ℝ (circleCutoffBump_LC87 : ℝ² → ℝ) v = 0 := by
   have hcont : Continuous (fderiv ℝ (circleCutoffBump_LC87 : ℝ² → ℝ)) :=
@@ -194,8 +171,6 @@ section Sum
 
 variable {κ : Type*} [Fintype κ] {V : κ → Type*} [∀ t, NormedAddCommGroup (V t)]
 
-/-- A vector of `ℓ²(⊕_t V_t)` vanishing off `s`, with components at most `b` on `s`, has norm at
-most `√#s · b`. -/
 theorem norm_le_of_active_blocks_KA6 (v : PiLp 2 V) (s : Finset κ) {b : ℝ} (hb : 0 ≤ b)
     (hs : ∀ t ∈ s, ‖v t‖ ≤ b) (hz : ∀ t, t ∉ s → v t = 0) :
     ‖v‖ ≤ Real.sqrt (s.card : ℝ) * b := by

@@ -7,7 +7,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle
 open DifferentialGeometry.Geometry.Curvature
@@ -68,4 +68,4 @@ theorem exists_uhlenbeck_tensor_covariantDerivative_intertwining
     exact metricTraceFirstTwo0STensor_tensor0SPullbackCLE
       (S.family.metric s) (S.family.metric t) (φ x).toLinearEquiv (hiso x) A
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

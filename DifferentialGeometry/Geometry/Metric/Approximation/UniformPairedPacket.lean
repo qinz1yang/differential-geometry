@@ -8,7 +8,7 @@ open Set Metric Filter
 open scoped Topology
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 universe u v
 
@@ -117,4 +117,4 @@ theorem PointedGHConverges.exists_uniform_lifted_packet
   · intro w hw j k hjk u hu v hv
     exact (hlocal w hw).1.cross w (by simp) j k hjk u hu v hv
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

@@ -5,36 +5,25 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6PreparedReco
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6TraceRmFromScalarCXSP
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6TraceGoodSuffixCXSP
 
-/-!
-# CX-SPINE：由 terminal bounded ball 实际生产 traced region
-
-曲率上界仅在查询的 terminal 球上给出，对应第一层 compactness 的真实输入；
-球心无需高曲率或 canonical witness。同 A footprint 与 point-window producer 给实际 traces，
-缩短正 beta 实付半窗和时间预算，TimeCore 与实际 records 支付 scalar/HI/Rm 界。
-保留原 history 的 birth/horizon；仅 nr(t)≤r guard，不加 ratio 上界。
-不增加 Good、Dt、trace 或 κ 输入；不是完整 hspine 的 scalar 结论。
--/
-
 set_option autoImplicit false
 noncomputable section
 
 open Set DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open GC.GeneralFlow
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery
 open scoped Manifold ContDiff ENNReal NNReal
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- 原 seed footprint 中的 terminal 球标量界，生产精确同球的 bounded-Rm traced region。 -/
 theorem exists_prepared_time_bounded_ball_CXSP
     (P : OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
         {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
-        (S : PreparedSpatialChain pBase Γf P g) (F : GC.Interface.RawSurgery P g)
+        (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
         (q : CutoffParameters), F.tower = S.tower →
         (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
           q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
@@ -189,5 +178,4 @@ theorem exists_prepared_time_bounded_ball_CXSP
     (fun v z => hHI F n (records n) v z)
     (fun v hav hvt => by simpa only [mul_assoc] using hcontrol v hav hvt)
 
-
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

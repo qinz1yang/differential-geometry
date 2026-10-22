@@ -2,26 +2,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegio
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.LocalPointedFlowLimitNoncollapsing
 import DifferentialGeometry.Geometry.Collapse.CurvatureScale
 
-/-!
-# P6 / M8（L8b）：局部 κ ⇒ 局部流的 `hnc`（O-CH11-P6B G2，后缀 `_P6B`）
-
-`LocalPointedFlowLimitNoncollapsing.lean:213`（极限 `κ/250`-noncollapsed）的输入 `hnc` 是局部流
-`h k n` 在 `W k n` 上、所有 `0 < r ≤ radii n` 尺度的体积下界。树内的 history 级来源
-`TracedRegionAncientLimitTimeControl` 要**全局** noncollapse（任意点、任意更早时刻）；P6 只有
-**局部** κ（KL 84.1(a) 在种子附近，L5 的 window 形）。这里把它局部化：
-
-* `volume_ball_ge_of_survivor_maps_of_traced_kappa_P6B`（单个 `(k, n)`）：survivor maps `f`
-  （`A13b_fixed_scale_local_flow_limit` 输出 (i) 的形）+ **trace-local κ**（只要求 `W` 中点的
-  backward trace 上的 controlled 球有 `κ r''³ ≤ vol`）⇒ 重标度局部流 `g σ` 在 `W` 上的体积下界。
-  `f j z` 与 trace 点的等同由 trace 唯一性（`BackwardPointTrace` 是 `Subsingleton`）给出。
-* `hnc_of_traced_kappa_P6B`（序列级）：输出**逐字是** `:213` 的 `hnc`，`radii n = ρnc n · √(lam n)`。
-
-trace-local κ 的来源：L5 `localKappaWindow_of_late_P6B`（取 `nr := fun _ => 0`，即 KL 字面的全尺度
-(a)）+ L7 survival 的"trace 留在种子 trace 的 `A r` 邻域"结论（P6A 的 L9 装配）。
-证明照树内 private `volume_ball_ge_of_isScaledSurvivorData_of_admissible`（TimeControl:96），
-只把全局 `hnc` 换成 trace-local 前提。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -31,7 +11,7 @@ open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open private ObservedHistory.isParabolicallyRmControlledBall_of_isScaledSurvivorData from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimitData
@@ -50,8 +30,6 @@ private local instance {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpac
 
 namespace ObservedHistory
 
-/-- **M8 单步**：survivor maps（A13b 输出 (i) 的形）+ trace-local κ ⇒ 重标度局部流 `g σ` 在 `W` 上、
-尺度 `r ≤ ρnc √R` 的 controlled 球体积下界 `κ r³`（`:213` 的 `hnc` 的被积式）。 -/
 theorem volume_ball_ge_of_survivor_maps_of_traced_kappa_P6B (H : ObservedHistory.{u})
     (t : Icc (0 : ℝ) H.horizon) {R θ : ℝ} (hR : 0 < R) {W : Opens (H.stageAt t).Carrier}
     {g : ℝ → SmoothRiemannianMetric ThreeModel W}
@@ -108,7 +86,6 @@ theorem volume_ball_ge_of_survivor_maps_of_traced_kappa_P6B (H : ObservedHistory
   have hball' : riemannianBallOf (g σ) z r =
       riemannianBallOf (localPullMetric G (f j) (hf j)) z r' := by
     rw [hgσ, ObservedHistory.riemannianBallOf_scaleMetric_eq]
-  -- the actual backward trace of `z` carried by the survivor maps
   let tr0 : BackwardPointTrace H (H.activeStage a) (H.activeStage t)
       (H.activeStage_mono hat) z.val :=
     { point := fun k hk hl => f ⟨k, hk, hl⟩ z
@@ -181,8 +158,6 @@ theorem volume_ball_ge_of_survivor_maps_of_traced_kappa_P6B (H : ObservedHistory
 
 end ObservedHistory
 
-/-- **M8 序列级**：A13b 输出 (i) 的 survivor data（深度 `τ k`）+ 序列 trace-local κ ⇒ **`:213` 的
-`hnc` 逐字**（`radii n = ρnc n · √(lam n)`）。 -/
 theorem hnc_of_traced_kappa_P6B (H : ℕ → ObservedHistory.{u})
     (t : ∀ n, Icc (0 : ℝ) (H n).horizon) (lam : ℕ → ℝ) (hlam : ∀ n, 0 < lam n)
     (τ c : ℕ → ℝ)
@@ -239,4 +214,4 @@ theorem hnc_of_traced_kappa_P6B (H : ℕ → ObservedHistory.{u})
   have hav' : (t n : ℝ) - τ k / lam n ≤ v := by rw [← ha]; exact hav
   exact hk x v hvt hav' tr r'' hr'' hρ hpc
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

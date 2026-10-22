@@ -41,7 +41,6 @@ theorem mfderiv_chartHeight_inwardCoordAt
   rw [hh]
   simp [u, EuclideanSpace.proj]
 
-
 theorem proj_inwardCoordAt_pos
     (p y : BoundaryManifold (𝓡∂ n) M)
     (hy : (y : M) ∈ (chartAt (EuclideanHalfSpace n) (p : M)).source) :

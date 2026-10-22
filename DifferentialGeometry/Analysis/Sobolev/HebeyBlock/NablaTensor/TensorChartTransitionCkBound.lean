@@ -1,7 +1,7 @@
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.ChartTransition.TensorChartTransition
 import DifferentialGeometry.Analysis.Elliptic.MetricExtension
-open DifferentialGeometry.Geometry.Curvature
 
+open DifferentialGeometry.Geometry.Curvature
 
 open DifferentialGeometry.Geometry.Connection
 namespace DifferentialGeometry.Analysis.Sobolev.HebeyBlock
@@ -232,7 +232,6 @@ theorem tensorChartTransition_Ck_bound_on_compact
       refine Finset.mem_product.mpr ⟨hj, ?_⟩
       exact Finset.mem_product.mpr ⟨Finset.mem_univ _, Finset.mem_univ _⟩
     exact (hCj_bd j P₀ Q y hy).trans (hC_ge j P₀ Q hmem)
-
 
 omit [CompactSpace M] [T2Space M] [SigmaCompactSpace M] in
 theorem tensorChartTransition_Ck_bound_on_compact_manifold

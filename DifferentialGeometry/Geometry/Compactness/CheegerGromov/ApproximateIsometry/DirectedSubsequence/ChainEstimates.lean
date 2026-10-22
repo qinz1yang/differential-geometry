@@ -13,6 +13,7 @@ import DifferentialGeometry.Analysis.Calculus.Compactness.DiagonalSubsequence
 import DifferentialGeometry.Analysis.Estimates.IteratedApproximationError
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Composition
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
+
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
@@ -644,7 +645,6 @@ theorem chain_metric_approximation_on_buffered_radii
       exact ⟨⟨hLeftOpen⟩, fun m hm => by
         cases hm
         exact ⟨hRightOpen⟩⟩
-
 
 end Endpoint
 

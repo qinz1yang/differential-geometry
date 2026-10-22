@@ -2,20 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryNeighbourFront
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRemovalConsumerOBDe
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageNewEndOBDe
 
-/-!
-# Fields g4 `frontier_M2` and g6 `slim_M2` of the junction faces for the produced cut
-
-Lane O-BD1 (by S-BD2e, suffix `_OBDe`), group G11h. On rows `R` over the produced stages, from the
-removal property `hKR_OBDe`, `∂M₁` being the union of the neighbour faces, and the end data of the
-slim exit (G10): the new ends miss `∂M₁` (`hfree`), and every point of `slimSet ∩ ∂M₁` lies in the
-end set of a shared end (`hend`):
-
-* `hfree_of_fibre_OBDe`: `hfree` from "the end set of a new end lies in the `f₃`-fibre over a
-  value that is not a face value (`f₃(∂M₁ ∩ X₃)`)";
-* `slim_M2_rows_OBDe`: `slimSet ∩ M₂ = ⋃ new ends` (g6);
-* `frontier_M₂_rows_OBDe`: `∂M₂ = ⋃ residual faces` (g4).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -23,10 +9,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Analysis DifferentialGeometry.Topology GC.GraphManifold
-  GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -60,7 +46,6 @@ variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
   (P : BoundaryStageGeometry74b zc) (R : StageCutRows74 P.stageGeometry P.cut)
 
 include C in
-/-- **The new ends miss `∂M₁`** when each lies in the `f₃`-fibre over a non-face value. -/
 theorem hfree_of_fibre_OBDe
     (hexp : ∀ e : R.slimPieces.NewEnd, ∃ y : BoundaryAmbient_BIF S.IntTag_BAUGA
         (Fin S.packet.cusp.count),
@@ -78,7 +63,6 @@ theorem hfree_of_fibre_OBDe
   exact hy ⟨x, ⟨hxf', hxX⟩, hxy⟩
 
 include C in
-/-- **Field g6 `slim_M2` on the rows over the produced stages.** -/
 theorem slim_M2_rows_OBDe (geom : BoundaryGeometricExports74b C.toChain dec)
     (cov : CutCoverFacts74 P.stageGeometry P.cut)
     (hfree : ∀ e : R.slimPieces.NewEnd, ∀ x ∈ R.slimPieces.endSet e.1,
@@ -87,7 +71,6 @@ theorem slim_M2_rows_OBDe (geom : BoundaryGeometricExports74b C.toChain dec)
   slim_M2_OBDe R cov (C.hKR_OBDe geom P) hfree
 
 include C in
-/-- **Field g4 `frontier_M2` on the rows over the produced stages.** -/
 theorem frontier_M₂_rows_OBDe (geom : BoundaryGeometricExports74b C.toChain dec)
     (cov : CutCoverFacts74 P.stageGeometry P.cut)
     (hfree : ∀ e : R.slimPieces.NewEnd, ∀ x ∈ R.slimPieces.endSet e.1,

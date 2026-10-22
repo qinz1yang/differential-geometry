@@ -1,20 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Kappa.KappaContractsC11Q
 
-/-!
-# K6 `controlled_ball_volume_from_reduced_volume` 由树内定理给出（O-CH11-KAPPA G3，后缀 `_C11Q`）
-
-树内 `historyReducedVolumeLocalUpperBound_holds`（`Surgery/ReducedVolume/LocalUpperBound:31`）：
-`∃ C₀ > 0, ∀ η > 0, ∃ σ ∈ (0, 1]`，对每个 retained-core history 与每个受控球 `P(x, t, ϱ, −ϱ²)`，
-`Ṽ_{(t,x)}(v = σϱ) ≤ C₀/(σϱ)³ · Vol B(x, ϱ) + η`——核心 + 球外 Gaussian 尾部都在树内处理。
-它的 `σ` 只依赖 `η`；审稿要求的 `σ_η ϱ² ≤ τ⋆ = θ r²` 用**缩小测试球**得到：对 `λ = min 1 √θ`，在
-`B(x, λϱ)`（仍受控）上用树内上界，再 `Vol B(x, λϱ) ≤ Vol B(x, ϱ)`：
-`σ_η = (σλ)²`、`C_η = C₀/(σλ)³`，`σ_η ϱ² ≤ λ²ϱ² ≤ θ r²`。
-
-* `controlledBallVolumeFromReducedVolume_holds_C11Q : ∀ θ > 0, K6 θ`——**K6 不再是前提**；
-* `localKappaWide_of_seedReducedVolume_C11Q`：K5 ⇒ `LocalKappaWideSupply_C11Q`（同一 `nr`，无 K6 前提）；
-* `localKappa_of_K0_to_K5_C11Q`：G1 链去掉 `hK6`。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -23,14 +8,13 @@ open Set Filter DifferentialGeometry MeasureTheory
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal Topology
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- **K6（树内已证）**：对每个 `θ > 0`，`ControlledBallVolumeFromReducedVolume_C11Q θ` 成立。 -/
 theorem controlledBallVolumeFromReducedVolume_holds_C11Q (θ : ℝ) (hθ : 0 < θ) :
     ControlledBallVolumeFromReducedVolume_C11Q.{u} θ := by
   obtain ⟨C₀, hC₀, hupper⟩ := historyReducedVolumeLocalUpperBound_holds.{u}
@@ -69,16 +53,14 @@ theorem controlledBallVolumeFromReducedVolume_holds_C11Q (θ : ℝ) (hθ : 0 < �
           _ ≤ 1 * θ * r ^ 2 := by gcongr
       _ = θ * r ^ 2 := by ring
 
-/-- **K5 ⇒ 局部 κ（上沿 `L r`）**：G1 的 `localKappaWide_of_reducedVolume_C11Q` 去掉 K6 前提。 -/
 theorem localKappaWide_of_seedReducedVolume_C11Q {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {nr v : ℝ → ℝ}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {nr v : ℝ → ℝ}
     (hK5 : SeedReducedVolumeLower_C11Q F δ α nr v) :
     LocalKappaWideSupply_C11Q F δ α nr :=
   localKappaWide_of_reducedVolume_C11Q hK5 controlledBallVolumeFromReducedVolume_holds_C11Q
 
-/-- **G1 链去掉 `hK6`**：`K0 → K1 → K2 → K3 → K4 → K5 → LocalKappaWideSupply_C11Q`（同一 `nr`）。 -/
 theorem localKappa_of_K0_to_K5_C11Q {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {nr C₂ Λ C₄ v : ℝ → ℝ}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {nr C₂ Λ C₄ v : ℝ → ℝ}
     (hK0 : SeedPatchTransport_C11Q.{u})
     (hK1 : ∀ n, AdmissibleLCalculus_C11Q (F.tower.history n))
     (hK2 : (∀ n, AdmissibleLCalculus_C11Q (F.tower.history n)) →
@@ -92,11 +74,4 @@ theorem localKappa_of_K0_to_K5_C11Q {P : OrientedThreeStage.{u}} {g : P.Metric}
   localKappa_of_K0_to_K6_C11Q hK0 hK1 hK2 hK3 hK4 hK5
     controlledBallVolumeFromReducedVolume_holds_C11Q
 
-/-- consumer（G3）：K5 ⇒ P6B 的 `hKappaLocal`（同一 `nr`），K6 由树内给出。 -/
-example {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {nr v : ℝ → ℝ}
-    (hK5 : SeedReducedVolumeLower_C11Q F δ α nr v) :
-    LocalKappaSupply_P6B F δ α nr :=
-  (localKappaWide_of_seedReducedVolume_C11Q hK5).toP6B
-
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

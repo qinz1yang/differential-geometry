@@ -7,7 +7,7 @@ open Set Filter Manifold MeasureTheory DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 
@@ -48,4 +48,4 @@ theorem PartialStandardSolution.euclidean_ball_subset_riemannianBallOf
   have h := (S.riemannianEDistOf_le_initial ht x y).trans (StandardCap.edist_le_euclidean x y)
   exact h.trans_lt (by rw [edist_dist]; exact (ENNReal.ofReal_lt_ofReal_iff (by have hR : 0 ≤ R := (norm_nonneg x).trans hx; positivity : 0 < R + ‖p‖ + 1)).mpr hxy)
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

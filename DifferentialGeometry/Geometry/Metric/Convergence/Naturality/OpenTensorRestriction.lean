@@ -7,7 +7,7 @@ noncomputable section
 
 open Bundle Manifold Set
 open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.CheegerGromovCompactness

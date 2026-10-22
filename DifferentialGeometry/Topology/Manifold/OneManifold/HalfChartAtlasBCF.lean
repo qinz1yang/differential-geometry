@@ -4,27 +4,6 @@ import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
 import DifferentialGeometry.Topology.Manifold.OneManifold.HalfChart
 import DifferentialGeometry.Topology.Maps.RelativeInteriorRemoval
 
-/-!
-# Compact one-dimensional subsets with half-line graph charts (lane B-BCF134; shared `K₃` kernel)
-
-Review 74, D74-9 (shared kernel `exists_compact_oneManifold_choice74`, package K0): a subset `T` of a
-normed space `H` lying in a one-dimensional base `Bs` and described near each of its points by a
-smooth HALF-LINE GRAPH CHART is a smooth one-manifold with boundary modelled on `EuclideanHalfSpace 1`.
-
-* `HalfChart_BCF Bs T`: a continuous linear `L : H →L[ℝ] ℝ`, an offset `κ`, a map `π : ℝ → H` smooth on
-  an open `W ⊆ ℝ` with `L (π t) + κ = t` on `W`, `π '' W ⊆ Bs` relatively open, and an open `O ⊆ H`
-  with `T ∩ O = π '' (V ∩ [0, ∞))` for an open `V ⊆ W`;
-* `HalfChart_BCF.toChart`: the chart `z ↦ L z + κ` of `T` with values in the half-line;
-* `HalfChartCover_BCF Bs T`: a half chart at every point; `HalfChartCover_BCF.chartedSpace_BCF` (a definition
-  of `↥T`) carries the charted space structure, `IsManifold (𝓡∂ 1) ∞`;
-* `HalfChartCover_BCF.isInteriorPoint_iff_BCF`: a point is an interior point of the manifold iff it lies
-  in the relative interior of `T` in `Bs`;
-* `HalfChartCover_BCF.contMDiff_incl_BCF`, `HalfChartCover_BCF.mfderiv_incl_injective_BCF`: the
-  inclusion into `H` is smooth with injective differential.
-
-Relative interiors are written `Subtype.val '' interior (Subtype.val ⁻¹' Z : Set Bs)`.
--/
-
 set_option autoImplicit false
 
 open Set Function Filter Topology
@@ -38,21 +17,12 @@ open DifferentialGeometry.Topology.Manifold.OneManifold
 
 variable {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
 
-/-- **A half-line graph chart** of `T ⊆ Bs ⊆ H`: the affine coordinate `z ↦ L z + κ` inverts the smooth
-map `π` on the open parameter set `W`, `π '' W` is relatively open in `Bs`, and `T` meets the open set
-`O` exactly in `π '' (V ∩ [0, ∞))` for an open `V ⊆ W`. -/
 structure HalfChart_BCF (Bs T : Set H) where
-  /-- The linear part of the coordinate. -/
   L : H →L[ℝ] ℝ
-  /-- The offset of the coordinate. -/
   κ : ℝ
-  /-- The parametrization. -/
   π : ℝ → H
-  /-- The open parameter domain of `π`. -/
   W : Set ℝ
-  /-- The open set of chart parameters (its nonnegative part is used). -/
   V : Set ℝ
-  /-- The open set of `H` cut out by the chart. -/
   O : Set H
   isOpen_W : IsOpen W
   isOpen_V : IsOpen V
@@ -68,7 +38,6 @@ namespace HalfChart_BCF
 
 variable {Bs T : Set H} (d : HalfChart_BCF Bs T)
 
-/-- A point of `T ∩ O` is `π t` for its coordinate `t ∈ V ∩ [0, ∞)`. -/
 theorem exists_param_BCF {z : H} (hzT : z ∈ T) (hzO : z ∈ d.O) :
     d.L z + d.κ ∈ d.V ∩ Ici 0 ∧ d.π (d.L z + d.κ) = z := by
   have hz : z ∈ d.π '' (d.V ∩ Ici 0) := d.inter_eq ▸ ⟨hzT, hzO⟩
@@ -76,25 +45,20 @@ theorem exists_param_BCF {z : H} (hzT : z ∈ T) (hzO : z ∈ d.O) :
   rw [d.coord t (d.V_subset ht.1)]
   exact ⟨ht, rfl⟩
 
-/-- The coordinate of a chart point is nonnegative. -/
 theorem coord_nonneg_BCF {z : H} (hzT : z ∈ T) (hzO : z ∈ d.O) : 0 ≤ d.L z + d.κ :=
   (d.exists_param_BCF hzT hzO).1.2
 
-/-- `T ∩ O ⊆ Bs`. -/
 theorem mem_base_BCF {z : H} (hzT : z ∈ T) (hzO : z ∈ d.O) : z ∈ Bs := by
   obtain ⟨ht, hz⟩ := d.exists_param_BCF hzT hzO
   rw [← hz]
   exact d.mem _ (d.V_subset ht.1)
 
-/-- `π` is continuous on `W`. -/
 theorem continuousOn_π_BCF : ContinuousOn d.π d.W := d.smooth.continuousOn
 
-/-- `π` is injective on `W`. -/
 theorem injOn_π_BCF : InjOn d.π d.W := fun s hs t ht hst => by
   rw [← d.coord s hs, ← d.coord t ht, hst]
 
 open scoped Classical in
-/-- The inverse of the chart: `π` of the coordinate when it lies in `T`, else the base point `y₀`. -/
 def invF (y₀ : T) (x : EuclideanHalfSpace 1) : T :=
   if h : d.π (x.val 0) ∈ T then ⟨d.π (x.val 0), h⟩ else y₀
 
@@ -103,13 +67,10 @@ theorem invF_val (y₀ : T) {x : EuclideanHalfSpace 1} (h : d.π (x.val 0) ∈ T
   unfold invF
   rw [dite_eq_left h]
 
-/-- A target parameter is sent by `π` into `T ∩ O`. -/
 theorem π_mem_of_target_BCF {x : EuclideanHalfSpace 1} (hx : x.val 0 ∈ d.V) :
     d.π (x.val 0) ∈ T ∩ d.O :=
   d.inter_eq ▸ ⟨x.val 0, ⟨hx, x.2⟩, rfl⟩
 
-/-- **The chart** of `T` defined by the half chart `d` (`y₀` is the default value of the inverse off
-the target). -/
 def toChart (y₀ : T) : OpenPartialHomeomorph T (EuclideanHalfSpace 1) where
   toFun z := halfPt (d.L z + d.κ)
   invFun := d.invF y₀
@@ -160,12 +121,10 @@ theorem toChart_source (y₀ : T) :
 theorem toChart_target (y₀ : T) :
     (d.toChart y₀).target = {x | x.val 0 ∈ d.V} := rfl
 
-/-- The inverse chart on the target is `π` of the coordinate. -/
 theorem toChart_symm_apply_val (y₀ : T) {x : EuclideanHalfSpace 1}
     (hx : x ∈ (d.toChart y₀).target) : (((d.toChart y₀).symm x : T) : H) = d.π (x.val 0) :=
   d.invF_val y₀ (d.π_mem_of_target_BCF hx).1
 
-/-- A chart point with positive coordinate lies in the relative interior of `T` in `Bs`. -/
 theorem mem_relInterior_of_pos_BCF {z : H} (hzT : z ∈ T) (hzO : z ∈ d.O)
     (hpos : 0 < d.L z + d.κ) :
     z ∈ Subtype.val '' interior (Subtype.val ⁻¹' T : Set Bs) := by
@@ -185,7 +144,6 @@ theorem mem_relInterior_of_pos_BCF {z : H} (hzT : z ∈ T) (hzO : z ∈ d.O)
     have : d.π s ∈ T ∩ d.O := d.inter_eq ▸ ⟨s, ⟨hsJ.1, mem_Ici.mpr (le_of_lt hsJ.2)⟩, rfl⟩
     exact this.1
 
-/-- A chart point with coordinate `0` is not in the relative interior of `T` in `Bs`. -/
 theorem not_mem_relInterior_of_eq_zero_BCF {z : H} (hzT : z ∈ T) (hzO : z ∈ d.O)
     (hzero : d.L z + d.κ = 0) :
     z ∉ Subtype.val '' interior (Subtype.val ⁻¹' T : Set Bs) := by
@@ -206,20 +164,17 @@ theorem not_mem_relInterior_of_eq_zero_BCF {z : H} (hzT : z ∈ T) (hzO : z ∈ 
   have : r = s := d.injOn_π_BCF (d.V_subset hr.1) hsW hrs
   exact absurd (this ▸ hr.2 : (0 : ℝ) ≤ s) (not_le.mpr hs0)
 
-/-- For a point of the model range, `(𝓡∂ 1).symm` does not change the underlying vector. -/
 theorem val_symm_of_mem_range_BCF {x : EuclideanSpace ℝ (Fin 1)} (hx : x ∈ range (𝓡∂ 1)) :
     ((𝓡∂ 1).symm x).val = x := by
   obtain ⟨p, rfl⟩ := hx
   rw [ModelWithCorners.left_inv]
   rfl
 
-/-- `x ↦ π (x 0)` is smooth on `{x | x 0 ∈ W}`. -/
 theorem contDiffOn_π_comp_BCF :
     ContDiffOn ℝ ∞ (fun x : EuclideanSpace ℝ (Fin 1) => d.π (x 0)) {x | x 0 ∈ d.W} :=
   d.smooth.comp (EuclideanSpace.proj (0 : Fin 1) : EuclideanSpace ℝ (Fin 1) →L[ℝ] ℝ).contDiff.contDiffOn
     fun _ hx => hx
 
-/-- **Smooth coordinate changes** between two half charts (in the model `𝓡∂ 1`). -/
 theorem contDiffOn_transition_BCF (d' : HalfChart_BCF Bs T) (y₀ y₀' : T) :
     ContDiffOn ℝ ∞ ((𝓡∂ 1) ∘ ((d.toChart y₀).symm ≫ₕ d'.toChart y₀') ∘ (𝓡∂ 1).symm)
       ((𝓡∂ 1).symm ⁻¹' ((d.toChart y₀).symm ≫ₕ d'.toChart y₀').source ∩ range (𝓡∂ 1)) := by
@@ -253,16 +208,13 @@ theorem contDiffOn_transition_BCF (d' : HalfChart_BCF Bs T) (y₀ y₀' : T) :
     change (𝓡∂ 1) (halfPt (d'.L (((d.toChart y₀).symm ((𝓡∂ 1).symm x) : T) : H) + d'.κ)) = _
     rw [hz, model_halfPt hnn]
 
-/-- The coordinate of a chart point read off from the chart. -/
 theorem toChart_val_zero_BCF (y₀ : T) {z : T} (hz : (z : H) ∈ d.O) :
     (d.toChart y₀ z).val 0 = d.L z + d.κ :=
   halfPt_val_zero_of_nonneg (d.coord_nonneg_BCF z.2 hz)
 
 end HalfChart_BCF
 
-/-- **A half-chart cover of `T`**: a half chart at every point of `T`. -/
 structure HalfChartCover_BCF (Bs T : Set H) where
-  /-- The half chart chosen at a point. -/
   chart : T → HalfChart_BCF Bs T
   mem : ∀ y : T, (y : H) ∈ (chart y).O
 
@@ -270,25 +222,20 @@ namespace HalfChartCover_BCF
 
 variable {Bs T : Set H} (A : HalfChartCover_BCF Bs T)
 
-/-- `T ⊆ Bs`. -/
 theorem subset_base_BCF (A : HalfChartCover_BCF Bs T) : T ⊆ Bs := fun y hy =>
   (A.chart ⟨y, hy⟩).mem_base_BCF hy (A.mem ⟨y, hy⟩)
 
-/-- **The charted space of a half-chart cover** (a definition, not an instance: the structure depends
-on `A`; the lemmas below take any charted space on `↥T` whose atlas consists of half charts). -/
 abbrev chartedSpace_BCF : ChartedSpace (EuclideanHalfSpace 1) T where
   atlas := range fun y : T => (A.chart y).toChart y
   chartAt y := (A.chart y).toChart y
   mem_chart_source y := A.mem y
   chart_mem_atlas y := ⟨y, rfl⟩
 
-/-- Every chart of `chartedSpace_BCF` is a half chart. -/
 theorem mem_atlas_BCF :
     letI := A.chartedSpace_BCF
     ∀ e ∈ atlas (EuclideanHalfSpace 1) T, ∃ (d : HalfChart_BCF Bs T) (y₀ : T), e = d.toChart y₀ := by
   rintro e ⟨y, rfl⟩
   exact ⟨A.chart y, y, rfl⟩
-
 
 end HalfChartCover_BCF
 
@@ -296,7 +243,6 @@ section Atlas
 
 variable {Bs T : Set H} [ChartedSpace (EuclideanHalfSpace 1) T]
 
-/-- **A charted space on `↥T` whose atlas consists of half charts is a smooth manifold.** -/
 theorem isManifold_of_halfCharts_BCF
     (hA : ∀ e ∈ atlas (EuclideanHalfSpace 1) T, ∃ (d : HalfChart_BCF Bs T) (y₀ : T),
       e = d.toChart y₀) :
@@ -307,8 +253,6 @@ theorem isManifold_of_halfCharts_BCF
   obtain ⟨d', y₀', rfl⟩ := hA e' he'
   exact d.contDiffOn_transition_BCF d' y₀ y₀'
 
-/-- **The inclusion in a chart**: near `extChartAt y y`, `val ∘ (extChartAt y).symm` is `x ↦ π (x 0)`
-for the half chart `d` of `chartAt y`. -/
 theorem val_comp_extChartAt_symm_BCF {d : HalfChart_BCF Bs T} {y₀ y : T}
     (he : chartAt (EuclideanHalfSpace 1) y = d.toChart y₀) :
     (fun x => (((extChartAt (𝓡∂ 1) y).symm x : T) : H)) =ᶠ[𝓝[range (𝓡∂ 1)] (extChartAt (𝓡∂ 1) y y)]
@@ -322,7 +266,6 @@ theorem val_comp_extChartAt_symm_BCF {d : HalfChart_BCF Bs T} {y₀ y : T}
     exact h
   rw [extChartAt_coe_symm, Function.comp_apply, he, d.toChart_symm_apply_val y₀ htgt, hval]
 
-/-- The point `extChartAt y y` has first coordinate in `V`. -/
 theorem extChartAt_self_mem_BCF {d : HalfChart_BCF Bs T} {y₀ y : T}
     (he : chartAt (EuclideanHalfSpace 1) y = d.toChart y₀) :
     (extChartAt (𝓡∂ 1) y y) 0 ∈ d.V ∧ d.π ((extChartAt (𝓡∂ 1) y y) 0) = y := by
@@ -338,8 +281,6 @@ theorem extChartAt_self_mem_BCF {d : HalfChart_BCF Bs T} {y₀ y : T}
 
 variable [IsManifold (𝓡∂ 1) ∞ T]
 
-/-- **Interior points are the relative interior points**: a point of `T` is an interior point of the
-manifold iff it lies in the relative interior of `T` in `Bs`. -/
 theorem isInteriorPoint_iff_BCF
     (hA : ∀ e ∈ atlas (EuclideanHalfSpace 1) T, ∃ (d : HalfChart_BCF Bs T) (y₀ : T),
       e = d.toChart y₀) {y : T} :
@@ -359,7 +300,6 @@ theorem isInteriorPoint_iff_BCF
       (le_antisymm (not_lt.mp hle) (d.coord_nonneg_BCF y.2 hyO)) hy
 
 omit [IsManifold (𝓡∂ 1) ∞ T] in
-/-- **The inclusion `↥T → H` is smooth.** -/
 theorem contMDiff_val_BCF
     (hA : ∀ e ∈ atlas (EuclideanHalfSpace 1) T, ∃ (d : HalfChart_BCF Bs T) (y₀ : T),
       e = d.toChart y₀) :
@@ -379,7 +319,6 @@ theorem contMDiff_val_BCF
       (extChartAt_target_subset_range y (mem_extChartAt_target y)))
 
 omit [IsManifold (𝓡∂ 1) ∞ T] in
-/-- **The differential of the inclusion `↥T → H` is injective.** -/
 theorem mfderiv_val_injective_BCF
     (hA : ∀ e ∈ atlas (EuclideanHalfSpace 1) T, ∃ (d : HalfChart_BCF Bs T) (y₀ : T),
       e = d.toChart y₀) (y : T) :

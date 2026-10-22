@@ -9,15 +9,15 @@ import DifferentialGeometry.Topology.Homology.SingletonFiber
 section
 
 attribute [local instance]
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.SmoothCutCapTransition.coreCharts
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.SmoothCutCapTransition.coreSmooth
+  DifferentialGeometry.RicciFlow.Surgery.Topology.SmoothCutCapTransition.coreCharts
+  DifferentialGeometry.RicciFlow.Surgery.Topology.SmoothCutCapTransition.coreSmooth
 
 noncomputable section
 
 open Set Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.GeometricCutoffRecord.ComparisonSupport
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord.ComparisonSupport
 
 universe u
 
@@ -97,7 +97,7 @@ theorem rfs_whole_parent_map_isLocalDiffeomorphAt_childCore
     (hlocal ⟨_, hxU⟩)
     (DifferentialGeometry.isLocalDiffeomorph_subtype_val (I := ThreeModel) (U := U) ⟨_, hxU⟩)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.GeometricCutoffRecord.ComparisonSupport
+end DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord.ComparisonSupport
 
 end
 
@@ -106,15 +106,15 @@ end
 section
 
 attribute [local instance]
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.SmoothCutCapTransition.coreCharts
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.SmoothCutCapTransition.coreSmooth
+  DifferentialGeometry.RicciFlow.Surgery.Topology.SmoothCutCapTransition.coreCharts
+  DifferentialGeometry.RicciFlow.Surgery.Topology.SmoothCutCapTransition.coreSmooth
 
 noncomputable section
 
 open Set Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.GeometricCutoffRecord.ComparisonSupport
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord.ComparisonSupport
 
 universe u
 
@@ -251,7 +251,7 @@ theorem rfs_whole_parent_map_preservesTangentOrientationAt_childCore
   rw [hlin]
   exact hor'.trans hppos
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.GeometricCutoffRecord.ComparisonSupport
+end DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord.ComparisonSupport
 
 end
 
@@ -264,7 +264,7 @@ noncomputable section
 open Set Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.GeometricCutoffRecord.ComparisonSupport
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord.ComparisonSupport
 
 universe u
 
@@ -315,7 +315,6 @@ theorem rfs_whole_parent_map_fundamentalClass :
           simpa only [fundamentalClass_local] using hab)
       rw [hmn])
 
-
 theorem rfs_whole_parent_map_orientedDegree :
     let : ConnectedSpace (G.Child c).Carrier := (H.stage i.succ).component_connected c
     orientedDegree (G.Parent c).orientation (G.Child c).orientation
@@ -325,7 +324,7 @@ theorem rfs_whole_parent_map_orientedDegree :
     K.canonicalWholeParentMap 1).mpr
   simpa only [one_smul] using K.rfs_whole_parent_map_fundamentalClass
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.GeometricCutoffRecord.ComparisonSupport
+end DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord.ComparisonSupport
 
 end
 

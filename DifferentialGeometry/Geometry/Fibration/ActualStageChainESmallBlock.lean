@@ -3,42 +3,13 @@ import DifferentialGeometry.Geometry.Fibration.ActualStageChainWitness
 import DifferentialGeometry.Geometry.Fibration.ActualStagePlaneZeroBlock
 import DifferentialGeometry.Geometry.Fibration.ActualInnerSections
 
-/-!
-# CGP04, whole-small-block form, on `Gaf02ChainE`
-
-Blueprint `master207B.tex`, CGP04 (B:4057–4082, (WE)): for a selected centre `y` and a retained
-`I_+` block `i` with `R_i < σ_y/16`, `J_i w = 0` for ALL `w ∈ W ∩ B(y, 20b r(y))` (`J_i` = the
-projection onto the WHOLE block); these balls cover `W`. Review 71 (D71-4, D71-13): the
-whole-small-block form goes through `ChainE`'s enhanced planes (`.small_block_plane` of lane
-C14-PLANES) and `plane_eq`; the marker form is `Gaf02Chain.cgp04_BAS` (C14-BASES G1–G2).
-
-Route. CFS24's pointwise spectral calculation (`cgp04_kernel_BAS`) applied to the functional
-`⟪J w, J ·⟫` gives the block version `cgp04_block_kernel_BASP`. Its inputs on the chain:
-
-* VALUE: a cloud point `i = π_st𝓔⁰(q₀)` with `ρ(sel i) > (25/3)R_a` has a vanishing cutoff `ζ_a(q₀)`
-  (FC01's scale window), so the WHOLE `a` block `(R_aζ_a η_a, R_aζ_a)` of `π_st𝓔⁰(q₀)` vanishes
-  (`blockProj_eq_zero_of_large_BASP`, any `Gaf02Chain`);
-* PLANE: `ρ(ref i) ≥ (4/5)ρ(pre i) ≥ (12/25)ρ(sel i) > 4R_a` (the reference chart's scale window and
-  the two-preimage ratio), so the enhanced plane at `i` kills the whole block
-  (`FirstStagePlanes_PLN.small_block_plane`: `ρ(c) ≤ ρ(a)/2`; edge / slim: `ρ(c) ≤ .99ρ(a)`); the
-  chain's plane IS the enhanced plane (`plane_eq`).
-
-Main statements (namespace `Gaf02ChainE`):
-* `cgp04_block_BASP` (uniform in the stage; any stage output `O` with the chain's cloud, radius and
-  planes): `R_a < ρ(sel y)/16` ⇒ `J_a = 0` on `Z ∩ B(y, 20Ξ⁻¹r_y)`.
-* `cgp04_block_zeroSet_BASP`: on the slot's native zero set every `w` lies in such a selected ball;
-  a nonzero `a` block at `w` forces `ρ(sel y) ≤ 16R_a`.
-* Per stage, the stage's own markers: `cgp04_circle_block_BASP` (stage 0),
-  `cgp04_edge_block_BASP` (stage 1), `cgp04_slim_block_BASP` (stage 2).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -49,9 +20,6 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-/-- **CGP04, whole-block kernel** (CFS24's calculation for a vector-valued block projection): if
-every cloud point `i` with `r_i > τ` has `J i = 0` and `P_i ⊆ ker J`, then for every selected `y`
-with `r_y > (5/3)τ`, `J = 0` on `Z ∩ B(y, 20ε⁻¹r_y)`. -/
 theorem cgp04_block_kernel_BASP {H F : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
     [FiniteDimensional ℝ H] [NormedAddCommGroup F] [InnerProductSpace ℝ F] {k K : ℕ} {ε cw : ℝ}
     {S T : Set H} {r : H → ℝ} {P : H → Submodule ℝ H} (O : Cfs15StageOutput k K ε cw S T r P)
@@ -68,7 +36,6 @@ theorem cgp04_block_kernel_BASP {H F : Type*} [NormedAddCommGroup H] [InnerProdu
   simp only [ContinuousLinearMap.comp_apply, innerSL_apply_apply] at h
   exact inner_self_eq_zero.mp h
 
-/-- A point of `WithLp 2 (A × B)` with vanishing components is zero. -/
 theorem withLp_prod_eq_zero_BASP {A B : Type*} [AddCommGroup A] [AddCommGroup B]
     {z : WithLp 2 (A × B)} (h1 : z.fst = 0) (h2 : z.snd = 0) : z = 0 := by
   have h : WithLp.ofLp z = 0 := Prod.ext h1 h2
@@ -88,10 +55,6 @@ variable {P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' 
     T V}
   {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-/-- **The whole block of a large cloud point vanishes** (value half of CGP04's input): for a
-retained marker `a` surviving `π_st` and a cloud point `i` with `ρ(sel_st i) > (25/3)R_a`,
-`J_a i = 0` (the cutoff `ζ_a` vanishes at the core preimage, so both components of the block are
-zero). -/
 theorem blockProj_eq_zero_of_large_BASP (C : Gaf02Chain P Kj Ξ Γ S eg c cw) {st : Fin 3}
     {a : CGPMarkerIndex P.toLocalChartFamily}
     (ha : cgpMarkerTag P.toLocalChartFamily P.zero a ∈ gafStageTags P.toLocalChartFamily P.zero st)
@@ -128,8 +91,6 @@ namespace Gaf02ChainE
 variable {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
     εr e T V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-/-- The preimage scale of a cloud point: a point `q` with `π_st𝓔⁰(q) = i ∈ S_st` has
-`ρ(sel_st i) ≤ (5/3)ρ(q)`. -/
 theorem sel_le_of_preimage_BASP (C : Gaf02ChainE P Kj Ξ Γ S eg c cw) {st : Fin 3}
     {i : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)}
     (hi : i ∈ gafCloud P.toLocalChartFamily P.zero st) {q : X}
@@ -143,7 +104,6 @@ theorem sel_le_of_preimage_BASP (C : Gaf02ChainE P Kj Ξ Γ S eg c cw) {st : Fin
     st (C.toChain.sel st) (C.toChain.hsel st) i hxe q
     ((gafStageQ_starProjection_globalMap P.toLocalChartFamily P.zero st q).trans hq)).2
 
-/-- **The reference of the first-stage plane is large**: `ρ(ref i) ≥ (12/25)ρ(sel₁ i)`. -/
 theorem ref_scale_zero_BASP (C : Gaf02ChainE P Kj Ξ Γ S eg c cw)
     {i : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)}
     (hi : i ∈ gafCloud P.toLocalChartFamily P.zero 0) :
@@ -157,7 +117,6 @@ theorem ref_scale_zero_BASP (C : Gaf02ChainE P Kj Ξ Γ S eg c cw)
   have hr := C.sel_le_of_preimage_BASP hi hps.2.2
   linarith [hsc.2]
 
-/-- **The reference of the edge-stage plane is large**: `ρ(ref i) ≥ (12/25)ρ(sel₂ i)`. -/
 theorem ref_scale_one_BASP (C : Gaf02ChainE P Kj Ξ Γ S eg c cw)
     {i : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)}
     (hi : i ∈ gafCloud P.toLocalChartFamily P.zero 1) :
@@ -171,7 +130,6 @@ theorem ref_scale_one_BASP (C : Gaf02ChainE P Kj Ξ Γ S eg c cw)
   have hr := C.sel_le_of_preimage_BASP hi hps.2.2.2
   linarith [hsc.2]
 
-/-- **The reference of the slim-stage plane is large**: `ρ(ref i) ≥ (12/25)ρ(sel₃ i)`. -/
 theorem ref_scale_two_BASP (C : Gaf02ChainE P Kj Ξ Γ S eg c cw)
     {i : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)}
     (hi : i ∈ gafCloud P.toLocalChartFamily P.zero 2) :
@@ -185,8 +143,6 @@ theorem ref_scale_two_BASP (C : Gaf02ChainE P Kj Ξ Γ S eg c cw)
   have hr := C.sel_le_of_preimage_BASP hi hps.2.2
   linarith [hsc.2]
 
-/-- **Whole small block of the chain's first-stage plane** (`plane_eq` + `small_block_plane`):
-`ρ(sel₁ i) > (25/3)R_a` ⇒ `L_i ≤ ker J_a`. -/
 theorem plane_le_ker_block_zero_BASP (C : Gaf02ChainE P Kj Ξ Γ S eg c cw)
     (a : CGPMarkerIndex P.toLocalChartFamily)
     {i : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)}
@@ -201,8 +157,6 @@ theorem plane_le_ker_block_zero_BASP (C : Gaf02ChainE P Kj Ξ Γ S eg c cw)
   rw [C.plane_eq.1]
   exact C.planes₀.small_block_plane hi a (by linarith)
 
-/-- **Whole small block of the chain's edge-stage plane**: `ρ(sel₂ i) > (25/3)R_a` ⇒
-`L_i ≤ ker J_a`. -/
 theorem plane_le_ker_block_one_BASP (C : Gaf02ChainE P Kj Ξ Γ S eg c cw)
     (a : CGPMarkerIndex P.toLocalChartFamily)
     {i : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)}
@@ -218,8 +172,6 @@ theorem plane_le_ker_block_one_BASP (C : Gaf02ChainE P Kj Ξ Γ S eg c cw)
   rw [C.plane_eq.2.1]
   exact C.planes₁.small_block_plane (by linarith) hΛ hLΛ hi a (by linarith)
 
-/-- **Whole small block of the chain's slim-stage plane**: `ρ(sel₃ i) > (25/3)R_a` ⇒
-`L_i ≤ ker J_a`. -/
 theorem plane_le_ker_block_two_BASP (C : Gaf02ChainE P Kj Ξ Γ S eg c cw)
     (a : CGPMarkerIndex P.toLocalChartFamily)
     {i : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)}
@@ -235,7 +187,6 @@ theorem plane_le_ker_block_two_BASP (C : Gaf02ChainE P Kj Ξ Γ S eg c cw)
   rw [C.plane_eq.2.2]
   exact C.planes₂.small_block_plane (by linarith) hΛ hLΛ hi a (by linarith)
 
-/-- **Whole small block of the chain's planes, every stage** (uniform form). -/
 theorem plane_le_ker_block_BASP (C : Gaf02ChainE P Kj Ξ Γ S eg c cw) (st : Fin 3)
     (a : CGPMarkerIndex P.toLocalChartFamily)
     {i : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)}
@@ -250,9 +201,6 @@ theorem plane_le_ker_block_BASP (C : Gaf02ChainE P Kj Ξ Γ S eg c cw) (st : Fin
   · exact C.plane_le_ker_block_one_BASP a hi hlarge
   · exact C.plane_le_ker_block_two_BASP a hi hlarge
 
-/-- **CGP04 on `Gaf02ChainE`, whole-small-block form** (uniform in the stage): for a retained marker
-`a` surviving `π_st`, a selected centre `y` of a stage output `O` (the chain's cloud, radius and
-planes) with `R_a < ρ(sel_st y)/16`, the WHOLE `a` block vanishes on `Z ∩ B(y, 20Ξ_st⁻¹r_y)`. -/
 theorem cgp04_block_BASP (C : Gaf02ChainE P Kj Ξ Γ S eg c cw) {st : Fin 3}
     (O : Cfs15StageOutput (gafStageDim st) Kj (Ξ st) (cw st) (gafCloud P.toLocalChartFamily P.zero st)
       (gafCloudEnlarged P.toLocalChartFamily P.zero st) (fun x => S st * ρ (C.toChain.sel st x))
@@ -284,9 +232,6 @@ theorem cgp04_block_BASP (C : Gaf02ChainE P Kj Ξ Γ S eg c cw) {st : Fin 3}
       S st * ρ (C.toChain.sel st y)
     nlinarith
 
-/-- **CGP04 on the slot's native zero set** (whole-small-block form, every stage): each
-`w ∈ Z_st` lies in a selected ball `B(y, 20Ξ_st⁻¹r_y)`, `y ∈ S_st`, and a nonzero `a` block at `w`
-forces `ρ(sel_st y) ≤ 16R_a` ("a positive marker at such a point forces `σ_y ≤ 16R_i`"). -/
 theorem cgp04_block_zeroSet_BASP (C : Gaf02ChainE P Kj Ξ Γ S eg c cw) {st : Fin 3}
     {a : CGPMarkerIndex P.toLocalChartFamily}
     (ha : cgpMarkerTag P.toLocalChartFamily P.zero a ∈ gafStageTags P.toLocalChartFamily P.zero st)
@@ -308,7 +253,6 @@ theorem cgp04_block_zeroSet_BASP (C : Gaf02ChainE P Kj Ξ Γ S eg c cw) {st : Fi
     rw [hO] at hw
     exact absurd hw (Set.notMem_empty w)
 
-/-- **CGP04, circle markers at stage one** (whole-small-block form on `Z₁`). -/
 theorem cgp04_circle_block_BASP (C : Gaf02ChainE P Kj Ξ Γ S eg c cw)
     (j : P.toLocalChartFamily.circle.finite_centres.toFinset)
     {w : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)}
@@ -320,7 +264,6 @@ theorem cgp04_circle_block_BASP (C : Gaf02ChainE P Kj Ξ Γ S eg c cw)
         ρ (C.toChain.sel 0 y) ≤ 16 * ρ j.1) :=
   C.cgp04_block_zeroSet_BASP (st := 0) (a := .inl j) (Finset.mem_univ _) hw
 
-/-- **CGP04, edge markers at stage two** (whole-small-block form on `Z₂`). -/
 theorem cgp04_edge_block_BASP (C : Gaf02ChainE P Kj Ξ Γ S eg c cw)
     (j : P.toLocalChartFamily.edge.finite_centres.toFinset)
     {w : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)}
@@ -335,7 +278,6 @@ theorem cgp04_edge_block_BASP (C : Gaf02ChainE P Kj Ξ Γ S eg c cw)
       cgpQ2Tags P.toLocalChartFamily P.zero
     exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, rfl⟩) hw
 
-/-- **CGP04, slim markers at stage three** (whole-small-block form on `Z₃`). -/
 theorem cgp04_slim_block_BASP (C : Gaf02ChainE P Kj Ξ Γ S eg c cw)
     (j : P.toLocalChartFamily.slim.finite_centres.toFinset)
     {w : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)}

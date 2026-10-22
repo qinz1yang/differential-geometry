@@ -1,42 +1,16 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeSeifertNormalizationMoves
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeSeifertNormalizationGraph
 
-/-!
-# The step and the termination of the relative normalisation
-
-Lane BR, tier R5 (design `handoffs/20261004-design-br-relative-normalisation.md` §3–4, review 26
-§3.4, §4–5). Stages are pairs `⟨Q, σ⟩` of a closed connected oriented `Q` and a mixed stage on
-`Q`; the carrier is `Q`, the measure is `σ.innerCount`, terminal means `σ.IsTerminal`. The
-marked objects of a stage are its protected seams and its frozen pieces (`stageProt`); the
-transported predicate (`stagePred`) is π₁-injectivity of the protected seam tori at every
-basepoint, the invariant (Inc).
-
-One step (`step`): a non-terminal stage has an inner merge, absorb or split seam. A merge or
-absorb is one application of `MX`: one output stage on the same manifold, no extra summand, and
-(Inc) moves along the exact collar ledger because the new seam torus is the old one precomposed
-with a torus diffeomorphism (`forall_injective_comp_homeomorph_iff`). A split is one application
-of `MixedSplit`: the outputs are the stages on all actual capped components, the count of
-`S² × S¹` summands is the cycle rank of the single-tube incidence graph
-(`exists_singleTubeExpansion`), the oriented reconstruction is `OrientedSingleSphere` (tier R7),
-and (Inc) moves through X27 (`forall_injective_iff_of_coreTrack`, the core-image form of R3's
-transport for an arbitrary new torus map) after undoing the ledger's torus diffeomorphism. The
-descent engine then gives, for every stage, an expansion into terminal stages
-(`exists_terminalExpansion_of_moves`): the factor record with multiplicities, the total
-`S² × S¹` count, the oriented reconstruction and the bijection of protected seams and frozen
-pieces preserving (Inc). The three hypotheses are the frozen contracts of
-`RelativeSeifertNormalizationMoves.lean`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert.RelativeNormalization
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization
 
 theorem forall_injective_iff_of_coreTrack {Q : ConnectedClosedOrientedManifold.{u} 3}
     {P : ClosedOrientedManifold.{u} 3} (X : SphericalCutCapTransition Q.toClosedOrientedManifold P)
@@ -177,4 +151,4 @@ theorem exists_terminalExpansion_of_moves (hMX : MX.{u}) (hS : MixedSplit.{u})
     (fun t : Stage.{u} => t.2.innerCount) (fun t : Stage.{u} => t.2.IsTerminal)
     (step hMX hS hO) s
 
-end GC.Seifert.RelativeNormalization
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization

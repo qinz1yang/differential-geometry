@@ -4,7 +4,6 @@ import DifferentialGeometry.Topology.Homotopy.BasedMap
 
 noncomputable section
 
-
 universe u
 
 namespace DifferentialGeometry.Topology

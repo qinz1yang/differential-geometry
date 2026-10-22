@@ -1,10 +1,5 @@
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryLaunchContinuation
 
-/-!
-The actual positive launch and native maximal-flow domain has a constructed exit supremum.
-It is open and downward closed, and its membership is exactly below that exit time.
--/
-
 set_option autoImplicit false
 
 noncomputable section

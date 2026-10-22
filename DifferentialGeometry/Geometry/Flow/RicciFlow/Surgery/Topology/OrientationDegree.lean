@@ -5,7 +5,7 @@ import Mathlib.AlgebraicTopology.SimplicialSet.TopAdj
 noncomputable section
 open Bundle Manifold Set CategoryTheory CategoryTheory.Limits AlgebraicTopology
 open scoped Manifold ContDiff Simplicial
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 variable {M N : Type u} [TopologicalSpace M] [TopologicalSpace N]
   [ChartedSpace ThreeSpace M] [ChartedSpace ThreeSpace N]
@@ -153,7 +153,6 @@ private theorem local_simplex_class_natural
     exact local_simplex_chain_natural oM oN e x S S' hS
   exact congrArg (fun k : integralCoefficients ⟶ LocalIntegralHomology N (e x) 3 => k (ULift.up 1)) hc
 
-
 theorem localOrientationClass_natural_diffeomorph
     (oM : TangentOrientationSection M) (oN : TangentOrientationSection N)
     (e : M ≃ₘ⟮ThreeModel, ThreeModel⟯ N) (he : PreservesTangentOrientation oM oN e) (x : M) :
@@ -166,7 +165,6 @@ theorem localOrientationClass_natural_diffeomorph
   exact local_simplex_class_natural oM oN e x S S' hS
 
 variable [T2Space M] [CompactSpace M] [T2Space N] [CompactSpace N]
-
 
 theorem fundamentalClass_natural_diffeomorph
     (oM : TangentOrientationSection M) (oN : TangentOrientationSection N)
@@ -205,4 +203,4 @@ theorem integralHomologyMap_fundamentalClass_eq_iff_orientedDegree_eq_one
       orientedDegree oM oN f = 1 := by
   rw [orientedDegree_eq_iff, one_smul]
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

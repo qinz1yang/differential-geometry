@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.FiniteTime.Curvatu
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.BernsteinMaximum
 import DifferentialGeometry.Geometry.Operator.Gradient.Regularity
 import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
+
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
@@ -11,7 +12,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle
 open DifferentialGeometry.Analysis.Parabolic
@@ -84,7 +85,6 @@ def shiFirstReactionCoeff (d : Nat) (a : Real) : Real :=
 
 def shiFirstBernsteinCoeff (a : Real) : Real := 1 / (a + 1) ^ 2
 
-
 def shiFirstBernsteinConst (d : Nat) (a : Real) : Real :=
   shiFirstReactionCoeff d a ^ 2 / 2
 
@@ -92,7 +92,6 @@ def shiFirstTimeCoeff (a : Real) : Real := shiFirstBernsteinCoeff a / 2
 
 def shiFirstTimeConst (d : Nat) (a T : Real) : Real :=
   (a + 1) ^ 2 / 2 + shiFirstBernsteinConst d a * T ^ 2
-
 
 theorem shiFirstReactionCoeff_nonneg {a : Real} (ha : 32 ≤ a) (d : Nat) :
     0 ≤ shiFirstReactionCoeff d a := by
@@ -102,26 +101,22 @@ theorem shiFirstReactionCoeff_nonneg {a : Real} (ha : 32 ≤ a) (d : Nat) :
   unfold shiFirstReactionCoeff
   positivity
 
-
 theorem shiFirstBernsteinCoeff_pos {a : Real} (ha : 32 ≤ a) :
     0 < shiFirstBernsteinCoeff a := by
   have h : (0 : Real) < (a + 1) ^ 2 := by positivity
   unfold shiFirstBernsteinCoeff
   positivity
 
-
 theorem shiFirstBernsteinConst_nonneg (d : Nat) (a : Real) :
     0 ≤ shiFirstBernsteinConst d a := by
   unfold shiFirstBernsteinConst
   positivity
-
 
 theorem shiFirstTimeCoeff_pos {a : Real} (ha : 32 ≤ a) :
     0 < shiFirstTimeCoeff a := by
   have h := shiFirstBernsteinCoeff_pos ha
   unfold shiFirstTimeCoeff
   linarith
-
 
 theorem shiFirstTimeConst_nonneg {a : Real} (ha : 32 ≤ a) (d : Nat) (T : Real) :
     0 ≤ shiFirstTimeConst d a T := by
@@ -502,7 +497,6 @@ def shiFirstBernsteinQuantity
   fun t x => (a + nablaKRm04NormSqIntrinsic (I := I) S 0 t x) *
     nablaKRm04NormSqIntrinsic (I := I) S 1 t x
 
-
 def shiFirstBernsteinTimeQuantity
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (a : Real) :
     Real -> M -> Real :=
@@ -818,4 +812,4 @@ theorem shiFirstBernsteinTimeQuantity_cutoff_le
 
 end CutoffConsequence
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

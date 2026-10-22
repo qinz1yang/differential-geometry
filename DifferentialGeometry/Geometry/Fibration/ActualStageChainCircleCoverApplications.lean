@@ -1,26 +1,13 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainCircleCover
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeBase
 
-/-!
-# Consumer: FDC03's remainder cover on the final closed family
-
-Blueprint `master207B.tex`, FDC03 (B:7322–7335), for `Ĉ : Gaf02ChainEJA` on the final closed family
-`LocalChartPacketsC14Z` (projection `P.toLocalChartPacketsC14D.toLocalChartPacketsC14`).
-
-* `fdc03_cover_C14Z_FDC` (`σc ≤ 1/2`, `0 ≤ γ ≤ 3/4`): every point outside the interior of the edge
-  candidate `X₂°` is zero-stratum, in a selected slim ball `B(j, 2Δρ_j)`, or in
-  `X₁ = (π₁E)⁻¹(W₁ ∩ R₁)`; and every point of `X₂°` lies in `X₂` (`π₂E(x) ∈ W₂` with a witnessing
-  edge index, `Gaf02Chain.stageTwo_mem_base_FDC`). Hence a point of `M₂` outside
-  `int_{M₂}(M₂ ∩ X₂)` — a point of `M₃` — is zero-stratum, slim, or in `X₁`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -42,9 +29,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
 
-/-- **FDC03's remainder cover on the final closed family**: for `Ĉ : Gaf02ChainEJA`, every point
-outside `int X₂°` is zero-stratum, in a slim ball `B(j, 2Δρ_j)`, or in `X₁ = (π₁E)⁻¹(W₁ ∩ R₁)`, and
-`X₂° ⊆ X₂`. -/
 theorem fdc03_cover_C14Z_FDC {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3}
     {P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ} {cadj : ℝ}

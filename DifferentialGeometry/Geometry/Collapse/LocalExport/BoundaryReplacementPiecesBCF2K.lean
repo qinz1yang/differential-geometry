@@ -1,34 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryReplacementInterfaceBCF2K
 
-/-!
-# BCF02: the actual edge piece `P_e = M₂ ∩ X₂` is compact (lane BCF2-K, G5)
-
-The compactness clause of the frozen `bcf02_pieces_BCF02` on lane BIFACE's interface (BIFACE G1'):
-`IsCompact Kc.edgePiece`. Inputs, all from the interface or proved here:
-
-* `M₂` closed (`M₂ = M₁ ∖ int_{M₁} S` with `M₁ = W ∖ int(Z ∪ C_∂)` closed);
-* `M₂`'s original-coordinate consequences: `D ≥ 35` and the slim exclusion (lane BCF2-K G5a,
-  `BoundaryCompactSlimChoice.M₂_original_consequences_BCF2K`), the zero exclusion from ZSP02's
-  `BoundaryInitialCoresSpec.zero_cover` (`B(z, .38r_z) ⊆ int Z_k`);
-* the vertical cut `{T ≤ 4Δ}` closed (`BoundaryGaf02Bases.heightRatio_continuous`);
-* EDP02's (ELoc) `BoundaryGaf02Bases.edge_localization` and (ENTRY) `BoundaryGaf02Bases.edge_entry`;
-* the E-free strict replacement (Repl_∂) at BCF02's EGP04 constants (`bcf02Sigma_BCF2K`,
-  `bcf02Eta_BCF2K`, chosen ONCE from `LocalPacketsOnBFRZ.bcf02_original_replacement_BCF2K` and
-  depending on `Δ` only; the register's later parameters `b`, `Lmax` must satisfy
-  `σ(Δ)⁻¹ ≤ Lmax`, `b ≤ η(Δ)`, `3b ≤ σ(Δ)`).
-
-The proof is the finite closed cover of `P_e ∩ W°` by the original domains
-`{d(·, i) ≤ 6Δρ_i, |η_i| ≤ 4.01Δ, t_B ≤ 4.01Δ}` (`isClosed_of_finite_cover_BCF2K`), inside the
-compact `{D ≥ 35} ⊆ W°` (`isCompact_le_distanceToBoundary_BDRY1`): closed in compact `W`, not
-"a closed subset of an open base".
-
-* `bcf02Sigma_BCF2K`, `bcf02Eta_BCF2K`, `bcf02_constants_spec_BCF2K`;
-* `BoundaryCompactSlimChoice.isClosed_M₂_BCF2K`;
-* `BoundaryCompactSlimChoice.zero_exclusion_of_mem_M₂_BCF2K` (premise hZ of (Repl_∂));
-* `BoundaryCompactSlimChoice.isCompact_edgePiece_BCF2K`;
-* consumer `BoundaryCompactSlimChoice.isCompact_pieces_BCF2K` (`M₂`, `P_e`, `R_c`, `P_e ∩ R_c`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -36,8 +7,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -53,22 +24,17 @@ attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
   connectedSpace_interior_BDRY2
 
 open Classical in
-/-- **BCF02's EGP04 constant `σ(Δ)`** (chosen once, for `Δ ≥ 2`, from the E-free (Repl_∂)
-`LocalPacketsOnBFRZ.bcf02_original_replacement_BCF2K`; `1` otherwise). -/
 def bcf02Sigma_BCF2K (Δ : ℝ) : ℝ :=
   if h : 2 ≤ Δ then Classical.choose (LocalPacketsOnBFRZ.bcf02_original_replacement_BCF2K h)
   else 1
 
 open Classical in
-/-- **BCF02's EGP04 constant `η(Δ)`** (the raw quality bound, chosen with `bcf02Sigma_BCF2K`). -/
 def bcf02Eta_BCF2K (Δ : ℝ) : ℝ :=
   if h : 2 ≤ Δ then
     Classical.choose (Classical.choose_spec
       (LocalPacketsOnBFRZ.bcf02_original_replacement_BCF2K h)).2.2
   else 1
 
-/-- **The E-free (Repl_∂) at BCF02's constants**: `0 < σ(Δ) < 1`, `0 < η(Δ)`, and the statement of
-`LocalPacketsOnBFRZ.bcf02_original_replacement_BCF2K` with `σ = σ(Δ)`, `η = η(Δ)`. -/
 theorem bcf02_constants_spec_BCF2K {Δ : ℝ} (hΔ : 2 ≤ Δ) :
     0 < bcf02Sigma_BCF2K Δ ∧ bcf02Sigma_BCF2K Δ < 1 ∧ 0 < bcf02Eta_BCF2K Δ ∧
     ∀ (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier]
@@ -131,7 +97,6 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
 
 namespace BoundaryCompactSlimChoice
 
-/-- **`M₂` is closed**: `M₁ = W ∖ int(Z ∪ C_∂)` is closed and `int_{M₁} S` is relatively open. -/
 theorem isClosed_M₂_BCF2K (Kc : BoundaryCompactSlimChoice Bs ZC) : IsClosed Kc.M₂ := by
   have hM₁ : IsClosed ZC.M₁ := isOpen_interior.isClosed_compl
   obtain ⟨O, hO, hOeq⟩ := isOpen_induced_iff.mp
@@ -153,9 +118,6 @@ theorem isClosed_M₂_BCF2K (Kc : BoundaryCompactSlimChoice Bs ZC) : IsClosed Kc
   rw [heq]
   exact hM₁.inter hO.isClosed_compl
 
-/-- **The zero exclusion on `M₂`** (premise hZ of (Repl_∂), from ZSP02's `zero_cover`): a point of
-`W°` in `M₂` is outside every selected zero ball `B(z, .38r_z)`, since that ball lies in the
-interior of a zero core, hence in `int(Z ∪ C_∂)`, removed from `M₁ ⊇ M₂`. -/
 theorem zero_exclusion_of_mem_M₂_BCF2K (Kc : BoundaryCompactSlimChoice Bs ZC) :
     letI := inducedMetricSpace S.completion.metric
     letI := S.completion.complete
@@ -175,10 +137,6 @@ theorem zero_exclusion_of_mem_M₂_BCF2K (Kc : BoundaryCompactSlimChoice Bs ZC) 
     fun x hx => Or.inl (mem_iUnion.mpr ⟨k, hx⟩)
   exact hq.1 (interior_mono hsub hint)
 
-/-- **BCF02: the actual edge piece `P_e = M₂ ∩ X₂` is compact** (the compactness clause of
-`bcf02_pieces_BCF02`). Numerical premises: the step-one–three bounds on the supply's parameters and
-BCF02's EGP04 tail requests `σ(Δ)⁻¹ ≤ Lmax`, `b ≤ η(Δ)`, `3b ≤ σ(Δ)`, `b(2(20Δ + 1)) ≤ 1`,
-`10⁶ΔΛ < 10⁻⁵`, `μΔ < 10⁻⁴` (register clauses; `σ(Δ)`, `η(Δ)` depend on `Δ` only). -/
 theorem isCompact_edgePiece_BCF2K (Kc : BoundaryCompactSlimChoice Bs ZC) (hΔ : 2 ≤ Δ)
     (hΛ : 0 ≤ Λ) (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8) (hσc : σc ≤ 1 / 1000)
     (hn : 1140 * Δ ≤ 35 * (n : ℝ)) (hT : 1000 * Δ ≤ T) (hσs : 0 ≤ σs) (hσs1 : σs ≤ 1 / 100)
@@ -192,7 +150,6 @@ theorem isCompact_edgePiece_BCF2K (Kc : BoundaryCompactSlimChoice Bs ZC) (hΔ : 
   obtain ⟨-, -, -, hR⟩ := bcf02_constants_spec_BCF2K hΔ
   have hΔ0 : 0 < Δ := by linarith only [hΔ]
   have hlam : 100 * Δ * Λ ≤ 1 / 10 ^ 8 := by nlinarith only [hLΛ]
-  -- the BIFACE vocabulary in the family's terms
   have heta : ∀ j (hj : j ∈ S.family.edgeB.centres) (p : W.pieceInterior ⊤),
       S.edgeEta_BIF j p = S.family.edgeB.coord_BAUGA j p := by
     intro j hj p
@@ -200,7 +157,6 @@ theorem isCompact_edgePiece_BCF2K (Kc : BoundaryCompactSlimChoice Bs ZC) (hΔ : 
     rw [dite_eq_left hj, S.family.edgeB.coord_BAUGA_of_mem hj]
   have hht : ∀ p : W.pieceInterior ⊤,
       S.edgeHeightRaw p = S.family.edgeB.smoothing p / S.rho p := fun p => rfl
-  -- the pieces on `W°`
   have hM : IsClosed (Subtype.val ⁻¹' Kc.M₂ : Set (W.pieceInterior ⊤)) :=
     Kc.isClosed_M₂_BCF2K.preimage continuous_subtype_val
   have hV : IsClosed (Subtype.val ⁻¹' {p | C.heightRatio p ≤ 4 * Δ} :
@@ -263,9 +219,6 @@ theorem isCompact_edgePiece_BCF2K (Kc : BoundaryCompactSlimChoice Bs ZC) (hΔ : 
   rw [← himg]
   exact hPc.image continuous_subtype_val
 
-/-- **The compact pieces of `M₂`** (consumer of `isCompact_edgePiece_BCF2K`): under the same
-premises, `M₂`, the edge piece `P_e`, the circle remainder `R_c = M₂ ∖ int_{M₂} P_e` and
-`P_e ∩ R_c` are compact. -/
 theorem isCompact_pieces_BCF2K (Kc : BoundaryCompactSlimChoice Bs ZC) (hΔ : 2 ≤ Δ)
     (hΛ : 0 ≤ Λ) (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8) (hσc : σc ≤ 1 / 1000)
     (hn : 1140 * Δ ≤ 35 * (n : ℝ)) (hT : 1000 * Δ ≤ T) (hσs : 0 ≤ σs) (hσs1 : σs ≤ 1 / 100)
@@ -278,7 +231,6 @@ theorem isCompact_pieces_BCF2K (Kc : BoundaryCompactSlimChoice Bs ZC) (hΔ : 2 �
   have hM₂ : IsCompact Kc.M₂ := Kc.isClosed_M₂_BCF2K.isCompact
   have hP := Kc.isCompact_edgePiece_BCF2K hΔ hΛ hμ hτ hσc hn hT hσs hσs1 hb hs hβ2 hσL hbη h3b
     hbH hLΛ hμΔ
-  -- `R_c = M₂ ∖ int_{M₂} P_e` is closed
   have hRc : IsClosed Kc.remainder := by
     obtain ⟨O, hO, hOeq⟩ := isOpen_induced_iff.mp
       (isOpen_interior : IsOpen (interior (Subtype.val ⁻¹' Kc.edgePiece : Set Kc.M₂)))

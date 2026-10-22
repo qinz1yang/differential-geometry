@@ -17,9 +17,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
   [T3Space M]
 
-/-- A Morrey disk spanning a smooth embedded loop has strictly positive area.
-Only interior smoothness and the finite area supplied by the Morrey conditions
-are used; no regularity or injectivity of its differential at the boundary is needed. -/
 theorem IsMorreyDisk.area_pos
     {g : SmoothRiemannianMetric 𝓘(ℝ, E) M} {γ : freeLoop M}
     {u : C(closedDisk, M)} (hu : IsMorreyDisk g γ u)

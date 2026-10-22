@@ -1,13 +1,11 @@
 import DifferentialGeometry.Geometry.Metric.LargeCloudNearestAllJets
 import DifferentialGeometry.Topology.Manifold.NearestNormalProjector
 
-/-! Actual geometric normal-projector bounds for the unchanged full-union nearest map. -/
-
 set_option autoImplicit false
 noncomputable section
 open Set Metric DifferentialGeometry.Analysis
 open scoped BigOperators NNReal ContDiff Manifold
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 universe u
 
 theorem exists_uniform_large_cloud_nearest_normal_projectors
@@ -123,4 +121,4 @@ theorem exists_uniform_large_cloud_nearest_normal_projectors
     (hdim x x.property) ε hε.le (by linarith)
     ⟨(z : H), mem_iUnion.mpr ⟨x, z.property⟩⟩ (hbounds x z).2
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

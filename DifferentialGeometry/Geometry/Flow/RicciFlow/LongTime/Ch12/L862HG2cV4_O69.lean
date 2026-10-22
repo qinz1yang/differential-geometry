@@ -1,34 +1,23 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.L862HbsPack_O57
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HScaleExact_S119
 
-/-!
-# CH12-O69 G2: `hG2c_v4_O69` — hG2c with `hscale` replaced by `hprof` (lead ruling: option B)
-
-`hG2c_v4_O69 Hp hdec hP2 hprof hSTEP := hG2c_O57 Hp hdec hP2 hscale hSTEP` with
-`hscale := (hscale_of_prof_S119).choose_spec.2 Hp hprof` (`[FROZEN] CH12-S119 hprof`, binder text
-as in `A13_of_supplies_S144`).  Statement = `hG2c_O57` verbatim except that the `hscale` binder is
-replaced by `hprof`; `hSTEP` (= hSTEP866 v3, `[FROZEN v3] CH12-O57`) stays an inline input: its
-producer `step866_v3_of_contracts_v2_O69` is stopped by `[GAP] CH12-O69 family-layering` (R6).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
+  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
   DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Riemannian
   DifferentialGeometry.Geometry.Riemannian.VolumeComparison DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open scoped NNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- **G2** (O69, option B): `hG2c` from `hprof` and the STEP (`hSTEP866 v3`, inline). -/
 theorem hG2c_v4_O69 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
     {Ctime : ℝ≥0} (hP2 : P2_O2 Hp Ctime)
     (hprof : Hp.parameters.modelAccuracy ≤ (hscale_of_prof_S119.{u}).choose ∧
@@ -123,4 +112,4 @@ theorem hG2c_v4_O69 {P : OrientedThreeStage.{u}} {g : P.Metric}
               (κ₀ * r0) (τ₂ * r0 ^ 2) (K * (r0 ^ 2)⁻¹) :=
   hG2c_O57 Hp hdec hP2 ((hscale_of_prof_S119.{u}).choose_spec.2 Hp hprof) hSTEP
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

@@ -13,10 +13,6 @@ namespace DifferentialGeometry.Analysis
 
 local notation "V" => EuclideanSpace ℝ (Fin 2)
 
-/-- A locally `C¹`, positive, determinant-one conductivity has a centered,
-orientation-positive `C¹` principal chart. The identity uses the original
-coefficient field and the actual determinant of this chart. No solution,
-noncriticality, or coordinate map is assumed. -/
 theorem exists_c1_isothermal_principal_chart
     {Ω : Set ℂ} (hΩ : IsOpen Ω) (h0 : (0 : ℂ) ∈ Ω)
     (K : ℂ → Matrix (Fin 2) (Fin 2) ℝ)

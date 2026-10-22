@@ -5,19 +5,17 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+  DifferentialGeometry.RicciFlow.Surgery.Topology
   DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
   DifferentialGeometry.Geometry.Collapse
 open scoped Manifold ContDiff
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
 variable (H : ObservedHistory.{u}) (cut : Icc (0 : ℝ) H.horizon)
 
-/-- Prefix lifting reflects the incoming-terminal bounds as well as the
-ordinary-time bounds. -/
 theorem traceAtOfRestriction_bounded_iff_CX2
     {a t : Icc (0 : ℝ) (H.restrict cut).horizon} {hat : a ≤ t}
     {x : ((H.restrict cut).stageAt t).Carrier}
@@ -52,7 +50,6 @@ theorem traceAtOfRestriction_bounded_iff_CX2
       (i.castSucc_lt_succ.le.trans hl) at hp
     exact (terminalRmNormSq_congr_CX2 H i' _ _ hp.symm).trans_le (hA.2 i' hf' hl')
 
-/-- The inverse transport for a trace at two prefix observation times. -/
 def traceAtToRestriction_CX2
     {a t : Icc (0 : ℝ) (H.restrict cut).horizon} {hat : a ≤ t}
     {x : ((H.restrict cut).stageAt t).Carrier}
@@ -81,7 +78,6 @@ theorem traceAtToRestriction_bounded_CX2
   rw [h]
   exact hA
 
-/-- The carrier identification is onto, so ball quantifiers transport in both directions. -/
 theorem restrictPoint_surjective_CX2 (t : Icc (0 : ℝ) (H.restrict cut).horizon) :
     Function.Surjective (restrictPoint_CX2 H cut t) := by
   intro x
@@ -106,7 +102,6 @@ theorem ballVolume_heq_CX2 {P Q : OrientedThreeStage.{u}} {g : P.Metric} {h : Q.
   cases hpq
   rfl
 
-/-- Buffered traced regions are unchanged by restricting after their top time. -/
 theorem isTracedRegion_restrict_iff_CX2
     (t : Icc (0 : ℝ) (H.restrict cut).horizon) (p : ((H.restrict cut).stageAt t).Carrier)
     (ρ τ K : ℝ) :
@@ -134,4 +129,4 @@ theorem isTracedRegion_restrict_iff_CX2
     exact ⟨traceAtToRestriction_CX2 H cut (a := a') (hat := hat') A,
       traceAtToRestriction_bounded_CX2 H cut (a := a') (t := t) (hat := hat') A hA⟩
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

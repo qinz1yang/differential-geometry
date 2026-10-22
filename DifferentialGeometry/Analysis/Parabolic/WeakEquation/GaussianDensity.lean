@@ -118,7 +118,6 @@ theorem integral_time_derivative_eq_weighted_flux_of_chartGaussianResidual_eq_ze
       (ae_all_iff.mpr hgradient) htime
       (by simpa only [weightedInvGramOnEuclid] using hflux) hresidual)
 
-
 theorem exists_lp_weak_equation_exp_gaussian_of_chartResidual_eq_zero
     (D : RealTimeInterval) (g : ℝ → SmoothRiemannianMetric I M)
     (hg : MetricFamilySmoothOn D g) (α : M)

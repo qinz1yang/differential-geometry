@@ -1,19 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SeedsKL82ClaimWindow_O30
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SeedsKL82ClaimVolume_O30
 
-/-!
-# CH12-O30, G3a: volume at the time of the selected point of claim (C)
-
-Source: corrected w-dependent local variant of KL 82.1 / Perelman II.6.5; not a verbatim
-transcription.  The reference PDFs named in AGENTS.md are not on this machine.
-
-If claim (C) holds on the window `(s, top]` with base `s` (the "good" start produced by
-`exists_late_bad_start_O30`), the quarter-ball volume at `s` follows from
-`kl82_window_volume_O30` applied to the restricted traces (or, when `s = top`, from the local
-volume comparison), and `ballVolume_recentre_far_O30` moves it to every point of the
-`15r0/32`-ball at every radius `ρ ≤ 17r0/32`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -21,14 +8,13 @@ noncomputable section
 open Set Manifold MeasureTheory DifferentialGeometry
   DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
   DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Integral.Measure
-  DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+  DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- **Volume at the selected time** for a good window start `s`. -/
 theorem kl82_selected_volume_O30
     (hboot : ∀ (H : ObservedHistory.{u}) {a t : Icc (0 : ℝ) H.horizon} (hat : a ≤ t)
       {p q : (H.stageAt t).Carrier}
@@ -147,4 +133,4 @@ theorem kl82_selected_volume_O30
   exact ballVolume_recentre_far_O30 (H.stageMetric (H.activeStage s) s)
     (RiemannianMetricComplete.of_compact _) _ x hr0 hρ hρr hx hsecs hquarter
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

@@ -26,7 +26,7 @@ theorem eqOn_symm_of_eqOn_compl {Φ : Diffeomorph I I M M ∞} {K : Set M}
 
 end DifferentialGeometry.Topology.Manifold
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -201,4 +201,4 @@ theorem ballEmbeddingAmbientIsotopic_standardThreeSphere :
         DifferentialGeometry.Topology.standardThreeSphereLift.{u})
       (0 : ThreeSpace) (1 / 2) (by norm_num) (by norm_num))
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

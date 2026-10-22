@@ -2,13 +2,6 @@ import DifferentialGeometry.Geometry.MinimalSurface.Width.Metric
 import DifferentialGeometry.Geometry.Metric.FamilyComparison
 import DifferentialGeometry.Geometry.Metric.Family.Basic
 
-
-
-
-
-
-
-
 noncomputable section
 
 open Set Filter Function ContinuousMap Manifold DifferentialGeometry
@@ -21,8 +14,6 @@ namespace DifferentialGeometry.Geometry
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
   [CompactSpace M] [T3Space M] [Nonempty M] [PreconnectedSpace M] {n : ℕ}
-
-
 
 theorem classWidth_metric_relative_error
     (g h : SmoothRiemannianMetric 𝓘(ℝ, E) M) {δ : ℝ} (hδ : 0 < δ) (hδ1 : δ < 1)
@@ -44,8 +35,6 @@ theorem classWidth_metric_relative_error
   have hl' := (le_div_iff₀ hpos).mp hl
   rw [abs_le]
   constructor <;> linarith only [hu, hl']
-
-
 
 theorem continuous_classWidth_metric_family {T : Type*} [TopologicalSpace T]
     (G : T → SmoothRiemannianMetric 𝓘(ℝ, E) M)
@@ -76,8 +65,6 @@ theorem continuous_classWidth_metric_family {T : Type*} [TopologicalSpace T]
     (fun x v => (ht x v).1) (fun x v => (ht x v).2) e he hemb hi ξ
   rw [Real.dist_eq]
   exact hb.trans_lt hδW
-
-
 
 theorem continuous_classWidth_of_metricFamilySmoothOn
     {D : RealTimeInterval} (G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M)

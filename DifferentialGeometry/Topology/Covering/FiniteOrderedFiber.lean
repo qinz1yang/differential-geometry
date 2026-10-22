@@ -12,9 +12,6 @@ open scoped Topology
 
 namespace DifferentialGeometry.Topology.Covering
 
-/-- A continuous real height on a path connected covering with a finite fiber
-of size greater than one takes the same value at two distinct points of some fiber.
-The collision fiber need not be the supplied basepoint fiber. -/
 theorem exists_fiber_collision_of_finite_fiber
     {T Y : Type*} [TopologicalSpace T] [PathConnectedSpace T]
     [TopologicalSpace Y] {p : T → Y} (hp : IsCoveringMap p)

@@ -3,7 +3,6 @@ import DifferentialGeometry.Geometry.Metric.DeTurck.Naturality
 import DifferentialGeometry.Geometry.Metric.DeTurck.HarmonicMapTension
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Gauge.InverseFamily
 
-
 open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
@@ -11,11 +10,10 @@ noncomputable section
 open Bundle Manifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Pullback
-
+namespace DifferentialGeometry.RicciFlow.Pullback
 
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.DeTurck
+open DifferentialGeometry.RicciFlow.DeTurck
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -447,6 +445,6 @@ theorem scaled_bg_inverse
     exact hInvOde x t ht
   · exact hsymm_joint
 
-end DifferentialGeometry.PDE.RicciFlow.Pullback
+end DifferentialGeometry.RicciFlow.Pullback
 
 end

@@ -59,10 +59,10 @@ end Accuracy
 
 end DifferentialGeometry.CheegerGromovCompactness
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology (standardCapWindow)
+open DifferentialGeometry.RicciFlow.Surgery.Topology (standardCapWindow)
 
 section SolutionScalar
 
@@ -187,4 +187,4 @@ theorem StandardSolution.eventually_shifted_window_metricDerivNormSupOn_lt
     (StandardCap.metric.restrictOpen (standardCapWindow D)) v
   exact shifted_window_three_quarter_bound h1 h2 h3 t1 t2
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

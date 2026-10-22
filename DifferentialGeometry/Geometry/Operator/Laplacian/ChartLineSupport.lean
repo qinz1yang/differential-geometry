@@ -3,7 +3,6 @@ import DifferentialGeometry.Analysis.Calculus.Derivative.RankOneContraction
 import DifferentialGeometry.Analysis.Calculus.Derivative.AffineLineSecond
 import DifferentialGeometry.Geometry.Coordinates.Fields.LocalScalarRegularity
 
-
 noncomputable section
 
 namespace DifferentialGeometry.Geometry.Operator

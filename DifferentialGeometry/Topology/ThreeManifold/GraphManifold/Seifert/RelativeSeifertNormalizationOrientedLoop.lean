@@ -1,23 +1,6 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeSeifertNormalizationLoop
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeSeifertNormalizationOriented
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeSeifertNormalizationMoves
-
-/-!
-# The oriented single-sphere reconstruction
-
-Lane BR, tier R7 (review 26 §7.1, §7.3). In the non-separating case the diffeomorphism `K` of
-`exists_loopDiffeomorph_core` from `M` onto `A # S² × S¹` preserves orientation: near an interior
-core point `y`, `K ∘ val` agrees with `F ∘ coreToBand ∘ g`, `g` the core inclusion read in the
-doubly punctured side `A`; `F` is an oriented diffeomorphism, `coreToBand` preserves orientation
-(`SmoothSelfAttachment.coreToBand_preserves_orientation`), and `core_positive` with the component
-orientation handles `g`. With the separating case (`orientedSingleSphere_of_ne`) this proves the
-R7 contract `OrientedSingleSphere` (`orientedSingleSphere`) for every single-tube transition, with
-the capped sides oriented as components of the capped manifold; no factor is replaced by its
-opposite.
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeSeifertNormalizationLoop
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeSeifertNormalizationOriented
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeSeifertNormalizationMoves
 
 set_option autoImplicit false
 
@@ -28,7 +11,7 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert.RelativeNormalization
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
@@ -246,4 +229,4 @@ theorem orientedSingleSphere : OrientedSingleSphere.{u} := by
   intro M P X a hsub
   exact ⟨fun h => orientedSingleSphere_of_ne X a h, fun h => orientedSingleSphere_of_eq X a h⟩
 
-end GC.Seifert.RelativeNormalization
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization

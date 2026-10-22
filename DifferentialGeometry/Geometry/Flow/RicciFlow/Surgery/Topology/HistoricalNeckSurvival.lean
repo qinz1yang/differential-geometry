@@ -7,10 +7,10 @@ set_option autoImplicit false
 noncomputable section
 open Set Manifold
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable {H : ObservedHistory.{u}} {i : Fin H.eventCount}
@@ -120,7 +120,7 @@ theorem NormalizedNeck.exists_backwardPointTrace_of_mem_footprint
   have hi := inv_anti₀ N.delta_pos hprecision
   constructor <;> linarith [hz.1, hz.2]
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end
 
@@ -129,10 +129,10 @@ noncomputable section
 open Set Bundle Manifold
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable {H : ObservedHistory.{u}} {i : Fin H.eventCount}
@@ -209,7 +209,7 @@ theorem NormalizedNeck.exists_historical_curvature_derivative_bounds_of_cap_scal
   exact N.exists_historical_footprint_curvature_derivative_bounds hδ hδ1 hprecision hsmall hk
     a ha hpublic hfit hq hqQ hPhi hbound hpinch htrace hc hcs htime'
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end
 
@@ -217,10 +217,10 @@ set_option autoImplicit false
 noncomputable section
 open Set Manifold
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable {H : ObservedHistory.{u}} {i : Fin H.eventCount}
@@ -333,7 +333,7 @@ theorem NormalizedNeck.exists_backwardPointTrace_on_time_window_of_mem_footprint
   have hi := inv_anti₀ N.delta_pos hprecision
   constructor <;> linarith [hz.1, hz.2]
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end
 
@@ -342,10 +342,10 @@ noncomputable section
 open Set Bundle Manifold
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable {H : ObservedHistory.{u}} {i : Fin H.eventCount}
@@ -423,6 +423,6 @@ theorem NormalizedNeck.exists_historical_curvature_derivative_bounds_on_time_win
   exact N.exists_historical_footprint_curvature_derivative_bounds hδ hδ1 hprecision hsmall hk
     a ha hpublic hfit hq hqQ hPhi hbound hpinch htrace hc.1 hcs htime
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end

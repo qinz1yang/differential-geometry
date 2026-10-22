@@ -1,24 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainMarkers
 import DifferentialGeometry.Geometry.Metric.Cfs15StageOutputLocalityBLOC
 
-/-!
-# BCG03: CFS29/CFS30's (PP)-locality input on the boundary chain and ZM / AM0 (BAUG-Dd)
-
-Part (b) of target A2-mk (`TargetsBoundary-A-v3.lean.txt`; review 69 D69-5) and targets A3d / A3e:
-the near-marker input `hnear` of `stage_markers_{one,two,three}_GAF7` on the ACTUAL v2 slot, from the
-V3 plane spec (`radius_mcb`, `preimage_comparable`, `small_pp`) and BCG45-LOC's linear locality
-kernel `Cfs15StageOutput.linear_kernel_of_cloud_BLOC` (never re-proved), then the kernels
-instantiated on `W` with `F = F_∂`.
-
-* field read-offs `BoundaryAugmentedDataPV3.radius_mcb_BAUGD`, `small_pp_BAUGD`;
-* `contributor_rho_ge_BAUGD`: a contributor `i = π_j F_∂(q_i)` of the whole window at
-  `x = π_j F_∂(q)` has `3/5 ρ(q) ≤ ρ(q_i)` (a SPECIAL selection through `q` and `q_i` in (MCb));
-* **`stage_marker_near_BAUGD`** (`hnear`, every slot, every stage);
-* raw-map kernels `markers_stage_one_BAUGD`, `markers_stage_two_BAUGD`,
-  `markers_stage_three_BAUGD` (the stage maps written through their slots, before a chain exists —
-  the assembly of A2-mk uses them for BAUG-PSI's (ZM) inputs).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -26,8 +8,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -54,7 +36,6 @@ namespace BoundaryAugmentedDataPV3
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ
   Λz θ W g δn n B oM} {Φ : BoundaryInteriorSlots_BIF S} {Γ Sg eg : Fin 3 → ℝ}
 
-/-- (MCb) on the enlarged cloud, every stage (the V3 field `radius_mcb`). -/
 theorem radius_mcb_BAUGD (DP : BoundaryAugmentedDataPV3 S Φ Γ Sg eg) (st : Fin 3) :
     ∀ sel : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) → W.pieceInterior ⊤,
     (∀ x ∈ Φ.stageCloudEnlarged st, Φ.stageProj st (S.boundaryOriginalMap (sel x).val) = x) →
@@ -68,7 +49,6 @@ theorem radius_mcb_BAUGD (DP : BoundaryAugmentedDataPV3 S Φ Γ Sg eg) (st : Fin
   · exact DP.edge_spec.radius_mcb
   · exact DP.slim_spec.radius_mcb
 
-/-- (PP) at every stage (the V3 field `small_pp`), on the stage planes of the data. -/
 theorem small_pp_BAUGD (DP : BoundaryAugmentedDataPV3 S Φ Γ Sg eg) (st : Fin 3) :
     ∀ x ∈ Φ.stageCloud st, ∀ q : W.pieceInterior ⊤,
       Φ.stageProj st (S.boundaryOriginalMap q.val) = x →
@@ -87,10 +67,6 @@ section Near
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ
   Λz θ W g δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
 
-/-- **Contributor scales** (the special-selection argument): if `x = π_j F_∂(q)` and
-`i = π_j F_∂(q_i)` are enlarged-cloud points with `dist i x < 80ε⁻¹r_i + 8ε⁻¹r_x` (the whole window of
-CFS15 at radius `r = Σρ ∘ q̂`) and `Σ ≤ ε/10⁴`, then `3/5 ρ(q) ≤ ρ(q_i)`. (MCb) is applied to the
-selection through `q` at `x` and `q_i` at `i`, at the buffer `440/3 ε⁻¹`. -/
 theorem contributor_rho_ge_BAUGD (DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg)
     {st : Fin 3} {ε : ℝ} (hε : 0 < ε) (hsg : 0 < Sg st) (hsgε : Sg st ≤ ε / 10000)
     {q qi : W.pieceInterior ⊤}
@@ -130,7 +106,6 @@ theorem contributor_rho_ge_BAUGD (DP : BoundaryAugmentedDataPV3 S (actualSlotsV2
             (if y = x then q else if y = i then qi else DP.stageSel st y).val) = y
           rw [ite_eq_right h1, ite_eq_right h2]
           exact hsel y hy
-    -- radii against the special selection
     have hri : DP.stageRadius st (Sg st) i ≤ 5 / 3 * (Sg st * S.rho qi) := by
       have h := DP.preimage_comparable_BAUGD st i hiE (DP.stageSel st i) qi (hsel i hiE) rfl
       change Sg st * S.rho (DP.stageSel st i) ≤ 5 / 3 * (Sg st * S.rho qi)
@@ -166,13 +141,6 @@ theorem contributor_rho_ge_BAUGD (DP : BoundaryAugmentedDataPV3 S (actualSlotsV2
       linarith
     exact le_of_mul_le_mul_left h' hsg
 
-/-- **`hnear` of CFS29/CFS30 on the v2 slot** (every stage, every slot): at a stage-cloud point `x`,
-for `z ∈ B(x, r_x)`, every preimage `q` of `x` and every marker chart with `ρ(c_m) < ρ(q)/16`, the
-smoothing step `π_{Q_j} a_j(z)` has a vanishing `m`-marker. Active slot: BCG45-LOC's linear kernel
-with `J = v_m` — every window contributor `i = π_j F_∂(q_i)` has `3/5 ρ(q) ≤ ρ(q_i)`
-(`contributor_rho_ge_BAUGD`), hence `v_m(i) = ρ(c_m)ζ_m(q_i) = 0` (comparability on the marker
-support) and `L_i ≤ ker v_m` (V3 `small_pp`, `ρ(c_m) < ρ(q_i)/5`). Inactive slot: the cloud is
-empty. -/
 theorem stage_marker_near_BAUGD (DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg)
     (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ) (hΛΔ : 1000000 * Δ * Λ < 1 / 100000) (hV : 0 ≤ V) (hβ1 : 0 < β 1)
     (hb : 0 < b) {st : Fin 3} {Kj : ℕ} {Ξ cw : ℝ}
@@ -253,7 +221,6 @@ theorem stage_marker_near_BAUGD (DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_
     · exact hker
     · rfl
 
-/-- (hsel) on the v2 slot: the radius selection `q̂_j` selects preimages on the stage cloud. -/
 theorem stage_marker_sel_BAUGD (DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg)
     (st : Fin 3) :
     ∀ x ∈ (actualSlotsV2_BAUGD S).stageCloud st,
@@ -266,8 +233,6 @@ theorem stage_marker_sel_BAUGD (DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_B
   rw [stageQ_starProjection_BAUGD]
   exact stageSel_spec_BAUGD DP.toBoundaryAugmentedData st x hxE
 
-/-- (hloc) from a closed-support localization of the cutoff `ψ_j` at a stage input `y`: a nonzero
-cutoff at `y(q)` puts `π_j F_∂(q)` into the stage cloud. -/
 theorem stage_marker_loc_BAUGD (st : Fin 3)
     (y : W.Carrier → BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count))
     (hloc : ∀ p : W.Carrier, y p ∈ tsupport ((actualSlotsV2_BAUGD S).cutoff st) →
@@ -283,9 +248,6 @@ theorem stage_marker_loc_BAUGD (st : Fin 3)
   refine ⟨q', hcore, h1.trans ?_⟩
   exact (DFunLike.congr_fun (stageQ_starProjection_BAUGD (Φ := actualSlotsV2_BAUGD S) st) _).symm
 
-/-- **CFS29/CFS30 at the first stage output** `g₁ = Ψ₀ ∘ F_∂` (raw: the stage map written through
-its slot `σ₀`, before a chain exists): markers with `ρ(c_m) < ρ(q)/16` vanish at `g₁ q`, and (AM0)
-holds on `[F_∂ p, g₁ p]` off the marker support. -/
 theorem markers_stage_one_BAUGD (DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg)
     (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ) (hΛΔ : 1000000 * Δ * Λ < 1 / 100000) (hV : 0 ≤ V) (hβ1 : 0 < β 1)
     (hb : 0 < b) {Kj : ℕ} {Ξ₀ cw₀ : ℝ}
@@ -331,9 +293,6 @@ theorem markers_stage_one_BAUGD (DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_
   · rw [hadj₀] at hz
     exact key.2 m p hp z hz
 
-/-- **CFS29/CFS30 at the first two stage outputs** `g₁ = Ψ₀ ∘ F_∂`, `g₂ = Ψ₁ ∘ g₁` (raw, through
-the slots `σ₀`, `σ₁`): markers with `ρ(c_m) < ρ(q)/16` vanish at `g₁ q` and `g₂ q`, and (AM0) holds
-on `[F_∂ p, g₂ p]` off the marker support. -/
 theorem markers_stage_two_BAUGD (DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg)
     (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ) (hΛΔ : 1000000 * Δ * Λ < 1 / 100000) (hV : 0 ≤ V) (hβ1 : 0 < β 1)
     (hb : 0 < b) {Kj : ℕ} {Ξ₀ cw₀ Ξ₁ cw₁ : ℝ}
@@ -410,9 +369,6 @@ theorem markers_stage_two_BAUGD (DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_
   · rw [hadj₂] at hz
     exact key.2.2 a p hp z hz
 
-
-
-/-- The three stage adjustments of the v2 slot written as nested `adjustmentMap`s (definitional). -/
 theorem adjust_three_eq_BAUGD {Kj : ℕ} {Ξ₀ cw₀ Ξ₁ cw₁ Ξ₂ cw₂ : ℝ}
     {D : BoundaryAugmentedData S (actualSlotsV2_BAUGD S)}
     (σ₀ : BoundaryStageSlot_BIF D 0 Kj Ξ₀ (Sg 0) cw₀)
@@ -432,9 +388,6 @@ theorem adjust_three_eq_BAUGD {Kj : ℕ} {Ξ₀ cw₀ Ξ₁ cw₁ Ξ₂ cw₂ : 
             ((actualSlotsV2_BAUGD S).cutoff 0) y)) :=
   rfl
 
-/-- **CFS29/CFS30 at the three stage outputs** `g₁`, `g₂`, `g₃` (raw, through the slots): markers
-with `ρ(c_m) < ρ(q)/16` vanish at every stage output, and (AM0) holds on `[F_∂ p, g₃ p]` off the
-marker support. -/
 theorem markers_stage_three_BAUGD (DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg)
     (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ) (hΛΔ : 1000000 * Δ * Λ < 1 / 100000) (hV : 0 ≤ V) (hβ1 : 0 < β 1)
     (hb : 0 < b) {Kj : ℕ} {Ξ₀ cw₀ Ξ₁ cw₁ Ξ₂ cw₂ : ℝ}

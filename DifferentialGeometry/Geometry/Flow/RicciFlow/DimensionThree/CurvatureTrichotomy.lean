@@ -10,7 +10,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.DimensionThree
+namespace DifferentialGeometry.RicciFlow.DimensionThree
 
 open Bundle Set
 open DifferentialGeometry.Analysis.Parabolic
@@ -340,7 +340,7 @@ theorem flow_time_slice_global_trichotomy_of_derived_data
     [IsManifold I ∞ M] [T2Space M]
     [SigmaCompactSpace M] [ConnectedSpace M] [Nonempty M]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : DifferentialGeometry.PDE.RicciFlow.SolutionOn (I := I) (M := M) D)
+    (S : DifferentialGeometry.RicciFlow.SolutionOn (I := I) (M := M) D)
     (hg : ∀ t ∈ D.carrier,
       DifferentialGeometry.RiemannianMetricComplete (I := I) (S.base.metric t))
     {t : Real} (ht : t ∈ D.carrier)
@@ -441,7 +441,7 @@ structure CurvatureFlowDerivedData
     [IsManifold I ∞ M] [T2Space M]
     [SigmaCompactSpace M] [ConnectedSpace M] [Nonempty M]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : DifferentialGeometry.PDE.RicciFlow.SolutionOn (I := I) (M := M) D) where
+    (S : DifferentialGeometry.RicciFlow.SolutionOn (I := I) (M := M) D) where
   complete : ∀ t ∈ D.carrier,
     DifferentialGeometry.RiemannianMetricComplete (I := I) (S.base.metric t)
   slice : ∀ t ∈ D.carrier,
@@ -456,7 +456,7 @@ inductive WholeFlowCurvatureAlternative
     [IsManifold I ∞ M] [T2Space M]
     [SigmaCompactSpace M] [ConnectedSpace M] [Nonempty M]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : DifferentialGeometry.PDE.RicciFlow.SolutionOn (I := I) (M := M) D) : Prop where
+    (S : DifferentialGeometry.RicciFlow.SolutionOn (I := I) (M := M) D) : Prop where
   | flat
       (hzero : ∀ t ∈ D.carrier, ∀ x,
         curvatureOperatorEndomorphismAt (I := I) (S.base.metric t) x
@@ -490,7 +490,7 @@ theorem whole_flow_trichotomy_of_constant_rank_mode
     [IsManifold I ∞ M] [T2Space M]
     [SigmaCompactSpace M] [ConnectedSpace M] [Nonempty M]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : DifferentialGeometry.PDE.RicciFlow.SolutionOn (I := I) (M := M) D)
+    (S : DifferentialGeometry.RicciFlow.SolutionOn (I := I) (M := M) D)
     (data : CurvatureFlowDerivedData (I := I) (M := M) S)
     (hmode : ∃ q : Nat, ∀ t ∈ D.carrier, ∀ x,
       curvatureOperatorImageRank (S.base.metric t) x = q)
@@ -632,7 +632,7 @@ theorem ancient_curvature_trichotomy_of_constant_rank_mode
     [IsManifold I ∞ M] [T2Space M]
     [SigmaCompactSpace M] [ConnectedSpace M] [Nonempty M]
     {T : Real}
-    (S : DifferentialGeometry.PDE.RicciFlow.SolutionOn (I := I) (M := M)
+    (S : DifferentialGeometry.RicciFlow.SolutionOn (I := I) (M := M)
       (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.ancient T))
     (data : CurvatureFlowDerivedData (I := I) (M := M) S)
     (hmode : ∃ q : Nat, ∀ t ∈
@@ -1055,4 +1055,4 @@ theorem flow_time_slice_global_dichotomy_of_sectionalCurvature_eq_zero_at_later_
     (leastCurvatureOperatorEigenvalueAt_eq_zero_of_sectionalCurvature_eq_zero
       (S.family.metric t) x₀ hdim (hR t ⟨hst.le, le_rfl⟩ x₀) v w hvw hzero)
 
-end DifferentialGeometry.PDE.RicciFlow.DimensionThree
+end DifferentialGeometry.RicciFlow.DimensionThree

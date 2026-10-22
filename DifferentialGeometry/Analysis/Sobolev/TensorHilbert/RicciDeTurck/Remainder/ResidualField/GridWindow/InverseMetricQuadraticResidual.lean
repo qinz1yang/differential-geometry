@@ -26,11 +26,11 @@ namespace TensorSpectral
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.L2
 
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.Analysis.Sobolev
+open DifferentialGeometry.RicciFlow DifferentialGeometry.Analysis.Sobolev
     DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
 open DifferentialGeometry.Analysis.Spectral.DeTurck
-open DifferentialGeometry.PDE.DeTurck.RicciLinearization
+open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -192,7 +192,7 @@ omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
 lemma connectionDifferenceLowered_unitModel_value (x : M) (m : Fin 3 → TangentSpace I x) :
     unitModel (I := I) (M := M) g₀ 3 (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁) x m =
-      g₀.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (m 0) (m 1)) (m 2) := by
+      g₀.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (m 0) (m 1)) (m 2) := by
   have hbase : unitModel (I := I) (M := M) g₀ 3 (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁) x =
       Tensor0SSpace.toModel (DifferentialGeometry.Geometry.Connection.metricLoweredConnectionDifferenceCovector (I := I) g₀ g₁ x) := by
     rw [unitModel]
@@ -246,18 +246,18 @@ private lemma connectionDifferenceSection_eq_raise_lowered :
       (unitTensor (I := I) (M := M) x) with hDdef
   have hLHS : (show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 2 I x from
         connectionDifferenceFib (I := I) g₁ g₀ x) om YZ =
-      g₀.inner x u (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (YZ 0) (YZ 1)) := by
+      g₀.inner x u (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (YZ 0) (YZ 1)) := by
     rw [connectionDifferenceFib_apply_eval]
-    rw [show om (fun _ : Fin 1 => PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (YZ 0) (YZ 1)) =
+    rw [show om (fun _ : Fin 1 => RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (YZ 0) (YZ 1)) =
         cotangentToDual (I := I) (x := x) om
-          (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (YZ 0) (YZ 1)) from
+          (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (YZ 0) (YZ 1)) from
       (cotangentToDual_apply (I := I) om _).symm]
     rw [show cotangentToDual (I := I) (x := x) om
-          (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (YZ 0) (YZ 1)) =
+          (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (YZ 0) (YZ 1)) =
         cotangentToDualLinear (I := I) (x := x) om
-          (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (YZ 0) (YZ 1)) from rfl]
+          (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (YZ 0) (YZ 1)) from rfl]
     rw [← inverseMetricSharpFib_inner (I := I) g₀ x om
-      (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (YZ 0) (YZ 1)), ← hu]
+      (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (YZ 0) (YZ 1)), ← hu]
   have hRHS : (show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 2 I x from
         cometricRaiseSlot0Fib (I := I) g₀ 1 x D) om YZ =
       Tensor0SSpace.toModel D (Fin.cons (show E from u) (fun k => (show E from YZ k))) := by
@@ -273,7 +273,7 @@ private lemma connectionDifferenceSection_eq_raise_lowered :
     (show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 2 I x from
         connectionDifferenceFib (I := I) g₁ g₀ x) om YZ =
         g₀.inner x u
-          (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (YZ 0) (YZ 1)) := hLHS
+          (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (YZ 0) (YZ 1)) := hLHS
     _ = Tensor0SSpace.toModel D
           (Fin.cons (show E from u) (fun k => (show E from YZ k))) := by
       have hum : unitModel (I := I) (M := M) g₀ 3
@@ -294,7 +294,7 @@ private lemma connectionDifferenceSection_eq_raise_lowered :
       have hvalue := connectionDifferenceLowered_unitModel_value (I := I) (M := M)
         g₀ g₁ x ![YZ 0, YZ 1, u]
       rw [g₀.symm x u
-        (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (YZ 0) (YZ 1))]
+        (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (YZ 0) (YZ 1))]
       with_unfolding_all
         convert hvalue.symm using 1
         · simp
@@ -369,7 +369,7 @@ private lemma slotExtend_connectionDifferenceLowered_toModel (x : M)
         (Fin.cons v0 vs) =
       Tensor0SSpace.toModel om ![v0] *
         g₀.inner x
-          (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
+          (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
             ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (vs 0))
             ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (vs 1)))
           ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (vs 2)) := by
@@ -413,7 +413,7 @@ private lemma gInvQuadDecompositionTerm_toModel (x : M) (om : Tensor0SSpace 1 I 
             ![tangentSpaceModelContinuousLinearEquiv (I := I) x
               (smoothOrthoFrame (I := I) g₀ x c x)] *
           g₀.inner x
-            (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
+            (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
               (smoothOrthoFrame (I := I) g₀ x c x)
               ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 0)))
             ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 1)) := by
@@ -452,7 +452,7 @@ private lemma gInvQuadDecompositionWeight_toModel (x : M) (D : Tensor0SSpace 2 I
               tangentSpaceModelContinuousLinearEquiv (I := I) x
                 (smoothOrthoFrame (I := I) g₀ x a x)] *
           g₀.inner x
-            (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
+            (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
               (smoothOrthoFrame (I := I) g₀ x c x) (smoothOrthoFrame (I := I) g₀ x a x))
             ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 0)) := by
   have h0 : Tensor0SSpace.toModel
@@ -534,22 +534,22 @@ private theorem gInvDiffQuadResidualField_eq_decomposition :
   beta_reduce
   have hsplit : ∀ u : TangentSpace I x,
       g₀.inner x
-          (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x u
+          (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x u
             ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 0)))
           ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 1)) =
       ∑ e : Fin (Module.finrank ℝ E),
         g₀.inner x u (smoothOrthoFrame (I := I) g₀ x e x) *
-          g₀.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
+          g₀.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
             (smoothOrthoFrame (I := I) g₀ x e x)
             ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 0)))
             ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 1)) := by
     intro u
     conv_lhs => rw [orthoFrame_expansion_at_center (I := I) (M := M) g₀ x u]
-    rw [map_sum (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x) _ Finset.univ,
+    rw [map_sum (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x) _ Finset.univ,
       sum_apply, map_sum (g₀.inner x) _ Finset.univ,
       sum_apply]
     refine Finset.sum_congr rfl fun e _ => ?_
-    rw [map_smul (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x),
+    rw [map_smul (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x),
       smul_apply, map_smul (g₀.inner x),
       smul_apply, smul_eq_mul]
   have hRHS : Tensor0SSpace.toModel
@@ -564,10 +564,10 @@ private theorem gInvDiffQuadResidualField_eq_decomposition :
                 (smoothOrthoFrame (I := I) g₀ x q x),
               tangentSpaceModelContinuousLinearEquiv (I := I) x
                 (smoothOrthoFrame (I := I) g₀ x p x)] *
-          g₀.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
+          g₀.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
               (smoothOrthoFrame (I := I) g₀ x q x) (smoothOrthoFrame (I := I) g₀ x p x))
             (smoothOrthoFrame (I := I) g₀ x e x)) *
-        g₀.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
+        g₀.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
           (smoothOrthoFrame (I := I) g₀ x e x)
           ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 0)))
           ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 1)) := by
@@ -598,8 +598,8 @@ private theorem gInvDiffQuadResidualField_eq_decomposition :
         ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 2 I x from
           (gInvDiffQuadResidualField (I := I) (M := M) g₀ g₁).toSection x) D) v
       = ∑ q : Fin (Module.finrank ℝ E), ∑ p : Fin (Module.finrank ℝ E),
-          g₀.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
-              (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
+          g₀.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
+              (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
                 (smoothOrthoFrame (I := I) g₀ x q x) (smoothOrthoFrame (I := I) g₀ x p x))
               ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 0)))
             ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 1)) *
@@ -623,15 +623,15 @@ private theorem gInvDiffQuadResidualField_eq_decomposition :
                   (smoothOrthoFrame (I := I) g₀ x q x),
                 tangentSpaceModelContinuousLinearEquiv (I := I) x
                   (smoothOrthoFrame (I := I) g₀ x p x)] *
-            g₀.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
+            g₀.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
                 (smoothOrthoFrame (I := I) g₀ x q x) (smoothOrthoFrame (I := I) g₀ x p x))
               (smoothOrthoFrame (I := I) g₀ x e x)) *
-          g₀.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
+          g₀.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
             (smoothOrthoFrame (I := I) g₀ x e x)
             ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 0)))
             ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 1)) := by
         refine Finset.sum_congr rfl fun q _ => Finset.sum_congr rfl fun p _ => ?_
-        rw [hsplit (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
+        rw [hsplit (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
           (smoothOrthoFrame (I := I) g₀ x q x) (smoothOrthoFrame (I := I) g₀ x p x))]
         rw [Finset.sum_mul]
         refine Finset.sum_congr rfl fun e _ => ?_
@@ -643,10 +643,10 @@ private theorem gInvDiffQuadResidualField_eq_decomposition :
                   (smoothOrthoFrame (I := I) g₀ x q x),
                 tangentSpaceModelContinuousLinearEquiv (I := I) x
                   (smoothOrthoFrame (I := I) g₀ x p x)] *
-            g₀.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
+            g₀.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
                 (smoothOrthoFrame (I := I) g₀ x q x) (smoothOrthoFrame (I := I) g₀ x p x))
               (smoothOrthoFrame (I := I) g₀ x e x)) *
-          g₀.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
+          g₀.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
             (smoothOrthoFrame (I := I) g₀ x e x)
             ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 0)))
             ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 1)) :=
@@ -658,10 +658,10 @@ private theorem gInvDiffQuadResidualField_eq_decomposition :
                   (smoothOrthoFrame (I := I) g₀ x q x),
                 tangentSpaceModelContinuousLinearEquiv (I := I) x
                   (smoothOrthoFrame (I := I) g₀ x p x)] *
-            g₀.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
+            g₀.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
                 (smoothOrthoFrame (I := I) g₀ x q x) (smoothOrthoFrame (I := I) g₀ x p x))
               (smoothOrthoFrame (I := I) g₀ x e x)) *
-          g₀.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
+          g₀.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
             (smoothOrthoFrame (I := I) g₀ x e x)
             ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 0)))
             ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 1)) :=
@@ -673,10 +673,10 @@ private theorem gInvDiffQuadResidualField_eq_decomposition :
                   (smoothOrthoFrame (I := I) g₀ x q x),
                 tangentSpaceModelContinuousLinearEquiv (I := I) x
                   (smoothOrthoFrame (I := I) g₀ x p x)] *
-            g₀.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
+            g₀.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
                 (smoothOrthoFrame (I := I) g₀ x q x) (smoothOrthoFrame (I := I) g₀ x p x))
               (smoothOrthoFrame (I := I) g₀ x e x)) *
-          g₀.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
+          g₀.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
             (smoothOrthoFrame (I := I) g₀ x e x)
             ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 0)))
             ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 1)) :=

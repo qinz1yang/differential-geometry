@@ -234,7 +234,6 @@ private theorem warpedProduct_vertical_curvature
     unfold connectionRiemannCurvatureField
     module
 
-
 theorem metricRm04StandardAt_warpedProduct_vertical
     (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric J N)
     (f : M → ℝ) (hf : ContMDiff I 𝓘(ℝ) ∞ f) (hpos : ∀ x, 0 < f x)

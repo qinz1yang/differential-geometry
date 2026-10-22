@@ -21,9 +21,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 private theorem x124_ray_parallel_infty_ne_zero : (∞ : WithTop ℕ∞) ≠ 0 := by simp
 
 omit [CompleteSpace E] in
-/-- A target-parallel field in a genuine pole-chart extension pulls back to the original
-interior metric of the corner manifold. The source chart and its metric identity are built from
-the original boundary chart and the restricted metric. -/
 theorem originalCorner_extension_parallel_pullback
     (g : SmoothRiemannianMetric I M) (p : M)
     (G : SmoothRiemannianMetric 𝓘(ℝ, E) E) (O : Opens E)

@@ -14,7 +14,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-
 lemma ContMDiffAt.add_tangentBundleAlong {γ : ℝ → M}
     {V W : ∀ t, TangentSpace I (γ t)} {t : ℝ} {n : WithTop ℕ∞}
     (hV : ContMDiffAt 𝓘(ℝ, ℝ) I.tangent n (fun s =>
@@ -33,7 +32,6 @@ lemma ContMDiffAt.add_tangentBundleAlong {γ : ℝ → M}
   exact (e.linear ℝ hs).map_add (V s) (W s)
 
 variable [FiniteDimensional ℝ E] [I.Boundaryless]
-
 
 lemma parallel_field_eq_section (g : SmoothRiemannianMetric I M) (γ : ℝ → M)
     (hγ : ContMDiff 𝓘(ℝ, ℝ) I (2 : ℕ∞) γ) {L : ℝ} (hL : 0 < L)

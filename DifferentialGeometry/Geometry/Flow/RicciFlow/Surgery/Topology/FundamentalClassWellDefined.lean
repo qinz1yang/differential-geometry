@@ -5,7 +5,7 @@ noncomputable section
 open CategoryTheory CategoryTheory.Limits AlgebraicTopology Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -45,16 +45,16 @@ theorem existsUnique_iff_exists_and_unique (o : TangentOrientationSection M) :
 
 end FundamentalClassRealization
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open Lean in
 run_cmd do
   let allowed : List Name := [``propext, ``Classical.choice, ``Quot.sound]
-  for n in [``DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.fundamentalClassRealization,
-      ``DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.FundamentalClassRealization.eq_of_injective,
-      ``DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.FundamentalClassRealization.eq_of_subsingleton,
-      ``DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.FundamentalClassRealization.eq_choose_of_injective,
-      ``DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.FundamentalClassRealization.existsUnique_iff_exists_and_unique] do
+  for n in [``DifferentialGeometry.RicciFlow.Surgery.Topology.fundamentalClassRealization,
+      ``DifferentialGeometry.RicciFlow.Surgery.Topology.FundamentalClassRealization.eq_of_injective,
+      ``DifferentialGeometry.RicciFlow.Surgery.Topology.FundamentalClassRealization.eq_of_subsingleton,
+      ``DifferentialGeometry.RicciFlow.Surgery.Topology.FundamentalClassRealization.eq_choose_of_injective,
+      ``DifferentialGeometry.RicciFlow.Surgery.Topology.FundamentalClassRealization.existsUnique_iff_exists_and_unique] do
     let axs ← Lean.collectAxioms n
     unless axs.all (fun a => allowed.contains a) do
       throwError "unexpected axioms for {n}: {axs}"

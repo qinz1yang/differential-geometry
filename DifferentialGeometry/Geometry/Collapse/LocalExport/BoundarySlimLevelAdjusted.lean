@@ -1,15 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimLevelStandard
 
-/-!
-# O-WF G3d: FC34 on the slim chart — whole adjusted slim levels are standard `S²` or `T²`
-
-**`BoundaryGaf02ChainE.slim_level_standard_OWF`** (closed twin `gaf07_slim_level_standard_GAFC`):
-for `K ≥ 5`, EITHER every whole adjusted level `{q ∈ Y_j | κ_j(f₂ q) = a}`, `|a| < 4·10⁵Δ`, is the
-image of a smooth embedding of the standard `ClosureSphere`, OR every one of the standard `Torus`:
-S-BAUG-D2's `exists_embedding_adjusted_level_BAUGD` (FC34a) with the value / derivative clauses,
-the right inverse of gauge `4/3`, the compact slab and the standard original levels.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -17,9 +7,9 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped ENNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -48,13 +38,12 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
   (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-/-- **The whole adjusted slim levels are standard `S²` or `T²`** (see the module docstring). -/
 theorem slim_level_standard_OWF (hc : c 2 < 1 / 1000) (hK : 5 ≤ K) (j : S.SlimIdx_BAUGD) :
     (∀ a : ℝ, |a| < 4 * (10 ^ 5 * Δ) → ∃ ψ : ClosureSphere.{0} → W.pieceInterior ⊤,
       IsSmoothEmbedding (𝓡 2) (𝓡 3) ∞ ψ ∧
         range ψ = {q | q ∈ S.slimY_OWF j ∧
           S.slimKappa_BBP j (C.toChain.stageMap 2 q.val) = a}) ∨
-    (∀ a : ℝ, |a| < 4 * (10 ^ 5 * Δ) → ∃ ψ : Torus → W.pieceInterior ⊤,
+    (∀ a : ℝ, |a| < 4 * (10 ^ 5 * Δ) → ∃ ψ : Topology.Torus → W.pieceInterior ⊤,
       IsSmoothEmbedding torusModel (𝓡 3) ∞ ψ ∧
         range ψ = {q | q ∈ S.slimY_OWF j ∧
           S.slimKappa_BBP j (C.toChain.stageMap 2 q.val) = a}) := by

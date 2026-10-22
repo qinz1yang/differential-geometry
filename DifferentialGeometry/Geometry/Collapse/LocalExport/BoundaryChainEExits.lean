@@ -1,22 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryGaf02ChainE
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceCorollaries
 
-/-!
-# BCG03: the exits of the enhanced boundary chain (BAUG-Dd)
-
-Targets A0 (block preservation), A3a, A3b, A3d, A3e, A3f, A3g, A3h, A3i of
-`TargetsBoundary-A-v3.lean.txt` on `C : BoundaryGaf02ChainE DP …` WITHOUT premises (the register
-block is `C.std`):
-
-* `adjust_keeps_block_V2_BAUGD` (D69-6: an adjustment never moves a block outside its stage tags);
-* base-chain helpers `BoundaryGaf02Chain.stage_succ_eq_V2_BAUGD`, `cutoff_mem_Icc_V2_BAUGD`,
-  `loc_V2_BAUGD`, `input_error_V2_BAUGD` and the generic step `current_input_generic_BAUGD`;
-* on `BoundaryGaf02ChainE`: `stage_smooth_BAUGD` (A3a), `stage_error_lt_BAUGD` (A3b),
-  `small_marker_zero_BAUGD`, `prefix_am0_BAUGD` (A3d), `segment_am0_BAUGD` (A3e),
-  `scale_pos_BAUGD` (A3f), `keeps_orthogonal_coordinates_BAUGD` (A3g),
-  `current_input_tests_BAUGD` (A3h), `continuous_heightRatio_BAUGD` (A3i), `deriv_bound_BAUGD`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -24,8 +8,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -47,8 +31,6 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {δn : ℝ} {n : ℕ} {B : NearlyCuspidalBoundary W g K δn}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
 
-/-- **A0 v2 block preservation** (D69-6 "later adjustments keep earlier blocks"): an adjustment of
-stage `st` (any smoothing map `a`) never moves an interior block outside the stage tags. -/
 theorem adjust_keeps_block_V2_BAUGD (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc
     βc Lmax τ γ δ εr e T V vs ζ Λz θ W g δn n B oM) (st : Fin 3)
     (a : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) →
@@ -70,10 +52,6 @@ section Generic
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ
   Λz θ W g δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
 
-/-- **The CFS16-type tests at one stage input** `y p` (generic in the slot): off `tsupport ψ_st`
-the stage is the identity; on it, `p` is an interior point `q` of the stage core, `x = π_st F_∂(q)`
-is a cloud point with `3/5 Σρ(q) ≤ r_x ≤ 5/3 Σρ(q)`, the input lies in the tube
-`‖π_st y − x‖ ≤ r_x/2`, `[x, π_st y] ⊆ B(x, r_x)`, and the step is at most `Ξ r_x + ‖π_st y − x‖`. -/
 theorem current_input_generic_BAUGD
     (DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg)
     {st : Fin 3} {Kj : ℕ} {Ξs cws : ℝ}
@@ -154,7 +132,6 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ : ℝ}
   (C : BoundaryGaf02Chain DP.toBoundaryAugmentedData Kj Ξ Sg eg c cw bcut bder κ)
 
-/-- Each stage output is the stage adjustment of the previous one. -/
 theorem stage_succ_eq_V2_BAUGD (st : Fin 3) (p : W.Carrier) :
     C.stage st.succ p =
       (actualSlotsV2_BAUGD S).adjust st (C.slot st).map (C.stage st.castSucc p) := by
@@ -176,7 +153,6 @@ theorem stage_succ_eq_V2_BAUGD (st : Fin 3) (p : W.Carrier) :
       _ = (actualSlotsV2_BAUGD S).adjust 2 (C.slot 2).map (C.stage 2 p) := rfl
 
 include C in
-/-- The three slot cutoffs take values in `[0, 1]` (the chain's binding fields). -/
 theorem cutoff_mem_Icc_V2_BAUGD (st : Fin 3)
     (z : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)) :
     (actualSlotsV2_BAUGD S).cutoff st z ∈ Icc (0 : ℝ) 1 := by
@@ -186,7 +162,6 @@ theorem cutoff_mem_Icc_V2_BAUGD (st : Fin 3)
   · exact hB.2.1.2.1 z
   · exact hB.2.2.2.1 z
 
-/-- The closed-support localization of `ψ_st` at the chain's own input `g_st`. -/
 theorem loc_V2_BAUGD (st : Fin 3) (p : W.Carrier)
     (hp : C.stage st.castSucc p ∈ tsupport ((actualSlotsV2_BAUGD S).cutoff st)) :
     ∃ q : W.pieceInterior ⊤, q.val = p ∧ q ∈ (actualSlotsV2_BAUGD S).stageCore st := by
@@ -195,7 +170,6 @@ theorem loc_V2_BAUGD (st : Fin 3) (p : W.Carrier)
   · exact C.interior_of_cutoff_one_V2_BAUGD hp
   · exact C.interior_of_cutoff_two_V2_BAUGD hp
 
-/-- The error of the chain's own input `g_st` (`0, c₀, c₁`) and its tube factor `≤ 3Σ_st/10`. -/
 theorem input_error_V2_BAUGD (st : Fin 3) (p : W.Carrier) :
     ‖C.stage st.castSucc p - S.boundaryOriginalMap p‖ ≤ ![0, c 0, c 1] st * S.rho p ∧
       ![0, c 0, c 1] st ≤ 3 * Sg st / 10 := by
@@ -220,7 +194,6 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
   (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-/-- **A3a** stage smoothness on the WHOLE `W`. -/
 theorem stage_smooth_BAUGD :
     ∀ k : Fin 4, ContMDiff W.model
       𝓘(ℝ, BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)) ∞ (C.toChain.stage k) := by
@@ -228,7 +201,6 @@ theorem stage_smooth_BAUGD :
     C.std.2.2.2.2.1 C.std.2.2.2.2.2.1 C.std.2.2.2.2.2.2.1 C.std.2.2.2.2.2.2.2.1
     C.std.2.2.2.2.2.2.2.2.1
 
-/-- **A3b** strict cumulative value errors in the ORIGINAL metric. -/
 theorem stage_error_lt_BAUGD :
     ∀ (k : Fin 3) (p : W.Carrier),
       ‖C.toChain.stage k.succ p - S.boundaryOriginalMap p‖ < c k * S.rho p := by
@@ -238,7 +210,6 @@ theorem stage_error_lt_BAUGD :
   · exact C.toChain.g₂_error_lt_V2_BAUGD p
   · exact C.toChain.E_error_lt_V2_BAUGD p
 
-/-- **A3d (ZM)** small markers vanish at every later stage: `ρ(c_m) < ρ(q)/16 ⟹ v_m(g_{k+1} q) = 0`. -/
 theorem small_marker_zero_BAUGD :
     ∀ (k : Fin 3) (q : W.pieceInterior ⊤) (m : S.MarkerIdx_BAUGC),
       S.rho (S.markerCentre_BAUGC m) < S.rho q / 16 →
@@ -247,7 +218,6 @@ theorem small_marker_zero_BAUGD :
     C.std.2.2.2.2.2.2.2.2.2.2.1 C.std.2.2.2.2.2.1 C.std.2.2.2.2.2.2.1
     C.std.2.2.2.2.2.2.2.1).1 k q.val m hm
 
-/-- **A3d (AM0)** at every prefix. -/
 theorem prefix_am0_BAUGD :
     ∀ (k : Fin 4) (m : S.MarkerIdx_BAUGC) (p : W.pieceInterior ⊤),
       S.intCutoff_BAUGA (S.markerTag_BAUGC m) p = 0 →
@@ -261,7 +231,6 @@ theorem prefix_am0_BAUGD :
     C.std.2.2.2.2.2.2.2.2.2.2.1 C.std.2.2.2.2.2.1 C.std.2.2.2.2.2.2.1
     C.std.2.2.2.2.2.2.2.1).2.1 k m p.val hζ
 
-/-- **A3e (AM0)** on the segment `[F_∂ p, E p]`. -/
 theorem segment_am0_BAUGD :
     ∀ (m : S.MarkerIdx_BAUGC) (p : W.pieceInterior ⊤),
       S.intCutoff_BAUGA (S.markerTag_BAUGC m) p = 0 →
@@ -275,19 +244,16 @@ theorem segment_am0_BAUGD :
     C.std.2.2.2.2.2.2.2.2.2.2.1 C.std.2.2.2.2.2.1 C.std.2.2.2.2.2.2.1
     C.std.2.2.2.2.2.2.2.1).2.2 m p.val hζ
 
-/-- **A3f** the scale exit with the `c₀` budget: `s = ℓ_ρ(g₁)`, `|s − ρ| < c₀ρ`, `s > 0`. -/
 theorem scale_pos_BAUGD :
     ∀ p : W.Carrier, C.toChain.scale p = S.scaleMarker_BIF (C.toChain.g₁ p) ∧
       |C.toChain.scale p - S.rho p| < c 0 * S.rho p ∧ 0 < C.toChain.scale p :=
   fun p => ⟨C.toChain.scale_eq_g₁_V2_BAUGD p, C.toChain.scale_pos_V2_BAUGD p⟩
 
-/-- **A3g** kept orthogonal coordinates. -/
 theorem keeps_orthogonal_coordinates_BAUGD (st : Fin 3)
     (z : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)) :
     C.toChain.Ψ st z - z ∈ (actualSlotsV2_BAUGD S).stageQ st :=
   C.toChain.Ψ_sub_mem_stageQ_BIF st z
 
-/-- **A3h the CURRENT-INPUT TESTS** (CFS16 type) at the chain's own input `y = g_st(p)`. -/
 theorem current_input_tests_BAUGD :
     ∀ (st : Fin 3) (p : W.Carrier),
       (C.toChain.stage st.castSucc p ∉ tsupport ((actualSlotsV2_BAUGD S).cutoff st) →
@@ -324,7 +290,6 @@ theorem current_input_tests_BAUGD :
   rw [C.toChain.stage_succ_eq_V2_BAUGD st p]
   exact hgen
 
-/-- **A3i** the height ratio `T = A/s` is continuous (an accessor of the chain, from A3a and A3f). -/
 theorem continuous_heightRatio_BAUGD : Continuous C.toChain.heightRatio := by
   have hE : Continuous C.toChain.E := (C.stage_smooth_BAUGD 3).continuous
   have hh : Continuous C.toChain.height := by
@@ -338,7 +303,6 @@ theorem continuous_heightRatio_BAUGD : Continuous C.toChain.heightRatio := by
   exact hh.div hs fun p => (C.scale_pos_BAUGD p).2.2.ne'
 
 include C in
-/-- The derivative bound of the original map (the field; BCG01's clause at `bder`). -/
 theorem deriv_bound_BAUGD :
     ∀ (p : W.Carrier) (v : TangentSpace W.model p),
       ‖mvfderiv W.model S.boundaryOriginalMap p v‖ ≤ bder * Real.sqrt (g.inner p v v) :=

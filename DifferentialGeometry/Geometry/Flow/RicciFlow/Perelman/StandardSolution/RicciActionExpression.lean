@@ -7,10 +7,10 @@ set_option autoImplicit false
 noncomputable section
 open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.Geometry.Connection DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Tensor.RSTensor Bundle.continuousMultilinearMap
 open scoped Manifold ContDiff BigOperators
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 def ricciSlotPermutation (s : ℕ) (q : Fin s) : Fin (2 + s) ≃ Fin (s + 2) :=
   (finCongr (Nat.add_comm 2 s)).trans (Equiv.swap 0 q.succ.succ)
@@ -211,4 +211,4 @@ theorem covariantTimeDerivWithin_curvature_timeLeaf {D : RealTimeInterval}
         (nablaKRm04Field S (t : ℝ) (k + 2) x) + (CurvatureExpression.residual k).eval S (t : ℝ) x + U)
       (CurvatureExpression.eval_ricciAction S (t : ℝ) (CurvatureExpression.curvature k) x)
   exact (covariantTimeDerivWithin_curvature_fixed_expression S hS k t x).trans he.symm
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

@@ -57,11 +57,11 @@ theorem covAlong_diff
     abel
   rw [hfield, covAlong_sec (I := I) g₁ gamma Y t hgamma,
     covAlong_sec (I := I) g₂ gamma Y t hgamma]
-  have hdiff := DifferentialGeometry.PDE.DeTurck.connectionDifference_apply
+  have hdiff := DifferentialGeometry.RicciFlow.DeTurck.connectionDifference_apply
     (I := I) g₁ g₂ Y.mdifferentiableAt
     ((mfderiv (modelWithCornersSelf Real Real) I gamma t :
       Real →L[Real] TangentSpace I (gamma t)) (1 : Real))
-  simpa only [DifferentialGeometry.PDE.DeTurck.connectionDifference, metricCov,
+  simpa only [DifferentialGeometry.RicciFlow.DeTurck.connectionDifference, metricCov,
     LeviCivita, hY] using hdiff.symm
 
 end DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong

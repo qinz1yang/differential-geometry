@@ -8,10 +8,10 @@ import DifferentialGeometry.Geometry.Measure.LocalIsometry
 noncomputable section
 open Set Bundle Manifold MeasureTheory TopologicalSpace DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman
 open scoped Manifold ContDiff ENNReal Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 variable (H : ObservedHistory.{u}) {X : Type u}
@@ -148,7 +148,6 @@ theorem regularizedDensity_eq_redDensity_at_lExp_of_compact_barrier
   simp only [ThreeSpace, finrank_euclideanSpace, Fintype.card_fin, Nat.cast_ofNat]
   ring
 
-
 private local instance : MeasurableSpace X := borel X
 private local instance : BorelSpace X := ⟨rfl⟩
 private local instance (j : Fin (H.eventCount + 1)) : MeasurableSpace (H.stage j).Carrier :=
@@ -243,16 +242,16 @@ theorem lintegral_regularizedDensity_image_lExp_le_one_of_compact_barrier
     _ ≤ 1 := lintegral_redDensity_image_lExp_le_one_on_minimizing_family_of_bdd S hS T x
       (sq_pos_of_pos hv) hvσ hU hmin hbdd hAborel hAU
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 end
 
 noncomputable section
 open Set Filter Manifold MeasureTheory TopologicalSpace
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman
 open scoped Manifold ContDiff ENNReal Topology
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 universe u
 variable (H : ObservedHistory.{u}) {X : Type u}
  [TopologicalSpace X] [ChartedSpace ThreeSpace X] [IsManifold ThreeModel ∞ X] [T2Space X] [SigmaCompactSpace X]
@@ -332,7 +331,7 @@ theorem exists_open_regularizedCost_eq_lCost_and_ae_unique_minimizer_of_action_l
       ((extChartAt ThreeModel p).target ∩ (extChartAt ThreeModel p).symm ⁻¹' U)
       ((fun z : X => lCost S T x z (v ^ 2)) ∘ (extChartAt ThreeModel p).symm) := by
     intro p
-    apply DifferentialGeometry.PDE.RicciFlow.lCost_chart_locallyLipschitzOn_of_compact_action_sublevel
+    apply DifferentialGeometry.RicciFlow.lCost_chart_locallyLipschitzOn_of_compact_action_sublevel
       S hS T x (tau := v ^ 2) (A := A) (sq_pos_of_pos hv) ?_ K hK U hU ?_ ?_ ?_ p
     · intro t ht
       have hnonneg : 0 ≤ T - t := sub_nonneg.mpr ht.2
@@ -378,7 +377,7 @@ theorem exists_open_regularizedCost_eq_lCost_and_ae_unique_minimizer_of_action_l
     obtain ⟨Z, hZ, hZend, _, _⟩ := exists_lMinimizingVector_of_minimal S hS T hv hreg η hη hm
     exact ⟨Z, hZ, hZend.trans hηv⟩
   refine ⟨U, hU, hy, hLip, (fun z hz => (hident z hz).1), ?_⟩
-  have hmulti := DifferentialGeometry.PDE.RicciFlow.lMinimizingVector_nonunique_image_null_on_of_locallyLipschitz
+  have hmulti := DifferentialGeometry.RicciFlow.lMinimizingVector_nonunique_image_null_on_of_locallyLipschitz
     S hS T x (v ^ 2) hU hLip (fun Z _ _ => Filter.Eventually.of_forall (fun z => by
       simpa only [Real.sqrt_sq hv.le] using hbdd z)) (S.base.metric (T - v ^ 2))
   have hconj := lConjugateImage_null S hS T x (v ^ 2) (S.base.metric (T - v ^ 2))
@@ -393,16 +392,16 @@ theorem exists_open_regularizedCost_eq_lCost_and_ae_unique_minimizer_of_action_l
   · intro W _ hWz hWconj
     exact hzc ⟨W, hWconj, hWz⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 end
 
 noncomputable section
 open Set Filter Bundle Manifold MeasureTheory TopologicalSpace
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman
 open scoped Manifold ContDiff ENNReal Topology
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 universe u
 variable (H : ObservedHistory.{u}) {X : Type u}
  [TopologicalSpace X] [ChartedSpace ThreeSpace X] [IsManifold ThreeModel ∞ X] [T2Space X] [SigmaCompactSpace X]
@@ -521,5 +520,5 @@ theorem exists_open_regularizedDensity_mass_le_one_of_action_lt_compact_barrier
     rw [setLIntegral_congr_fun hW.measurableSet heq]
     exact hmass
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 end

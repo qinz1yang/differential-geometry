@@ -1,23 +1,18 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.BoundaryCappingFactorMaps
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.PlugSideCapping
 
-/-!
-The actual single-side cap and the unchanged positive component chart have the same unit images.
-Physical restoration then identifies the same uncapped torus quotient with the summand puncture.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold GC.Seifert
-open GC.Endpoint.CompactCarrier GC.GraphManifold.RelativeSphereCapping
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry.Topology.ThreeManifold.CompactCarrier DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RelativeSphereCapping
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert.ElementaryPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
 
 variable {W : CompactCarrier.{u}} (E : ElementaryPresentation W)
   {j : Fin E.toTorus.pairing.count} {b : Bool} (h : E.IsSplitSeam j b)
@@ -196,4 +191,4 @@ theorem exists_restoredPlugPuncture :
             h hlin d hs hI heq hc hn hρ hρ1 havρ i z)).symm.trans
             (hcx z.down.val).symm))))
 
-end GC.Seifert.ElementaryPresentation
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation

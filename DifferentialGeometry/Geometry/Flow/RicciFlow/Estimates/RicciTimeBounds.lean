@@ -8,10 +8,10 @@ noncomputable section
 
 open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 private def ordinaryRicciTimeExpression : CurvatureExpression 2 :=
   .add CurvatureExpression.ricci.timeDerivative
@@ -79,7 +79,7 @@ theorem ricci_ordinary_time_derivative_bound {D : RealTimeInterval}
 
 end Generic
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 end
 
 set_option autoImplicit false
@@ -88,7 +88,7 @@ open Set Filter Bundle Manifold
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Operator
 open scoped Manifold ContDiff Topology NNReal
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
@@ -168,7 +168,6 @@ private theorem ricciTensor_lipschitz_of_time_derivative_bound
   rw [closure_Ioo hab.ne] at hfull
   exact hfull.dist_le_mul s hs t ht
 
-
 theorem IsSolutionOn.ricciTensor_lipschitz_of_curvature_derivative_bound [I.Boundaryless]
     {D : RealTimeInterval} {S : SolutionOn (I := I) (M := M) D} (hS : IsSolutionOn S)
     (R : SmoothRiemannianMetric I M) (x : M) {a b Λ C : ℝ}
@@ -224,5 +223,4 @@ theorem IsSolutionOn.ricciTensor_lower_bound_of_curvature_derivative_bound [I.Bo
     (mul_nonneg (mul_nonneg hΛ hB) hnonneg)
   nlinarith [(abs_le.mp hdiff).1, hinitial v]
 
-
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

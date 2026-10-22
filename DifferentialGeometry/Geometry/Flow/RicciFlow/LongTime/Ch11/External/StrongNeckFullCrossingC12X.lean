@@ -6,17 +6,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.PointedLi
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.AncientPointedFlowLimitBaseScalar
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.External.StrongNeckFullTransportC12X
 
-/-!
-# Crossing blow-up limit with full history necks (C12X, S16 G2d)
-
-Untruncated `exists_eventually_strong_spatialCanonicalWitness_of_isTracedRegion`
-(`Surgery/Topology/CrossingAncientLimitStrong`): the proof is the tree proof verbatim except the
-last step, which uses `historyStrongNeckFull_of_survivor_strongNeck_C12X` (no truncation) and
-therefore produces `HistoryStrongNeckFull_C12X` at the witness accuracy `ε` itself (no `ε₁`).
-The accuracy threshold is the named constant `crossingStrongEpsW_C12X` (the `epsW` of
-`exists_bounded_ancient_pointed_flow_limit_of_spatially_canonical_before`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -26,7 +15,7 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness CanonicalWitness I3
   eventually_exists_canonicalWitness_survivor_of_ancient_pointed_flow_limit
@@ -49,8 +38,6 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
-/-- Accuracy threshold of the crossing blow-up (the `epsW` of
-`exists_bounded_ancient_pointed_flow_limit_of_spatially_canonical_before`). -/
 def crossingStrongEpsW_C12X : ℝ :=
   Classical.choose exists_bounded_ancient_pointed_flow_limit_of_spatially_canonical_before.{u}
 
@@ -58,8 +45,6 @@ theorem crossingStrongEpsW_C12X_pos : 0 < crossingStrongEpsW_C12X.{u} :=
   (Classical.choose_spec
     exists_bounded_ancient_pointed_flow_limit_of_spatially_canonical_before.{u}).1
 
-/-- Untruncated `exists_eventually_strong_spatialCanonicalWitness_of_isTracedRegion`, with the
-neck clause at the witness accuracy `ε`. -/
 theorem exists_eventually_strong_spatialCanonicalWitnessFull_of_isTracedRegion_C12X :
     ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ crossingStrongEpsW_C12X.{u} →
     ∃ C : ℝ, 1 ≤ C ∧
@@ -321,6 +306,6 @@ theorem exists_eventually_strong_spatialCanonicalWitnessFull_of_isTracedRegion_C
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end

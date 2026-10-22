@@ -4,13 +4,12 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.ShortGeodesi
 
 set_option autoImplicit false
 noncomputable section
-open Set Function Filter Manifold GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open Set Function Filter Manifold DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
   DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology
 universe u
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-/-- Invariance of domain on the model space of `T² × ℝ`. -/
 instance hasInvarianceOfDomain_signedCollar_CPA2 :
     DifferentialGeometry.Topology.HasInvarianceOfDomain
       ((EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)) × ℝ) :=
@@ -19,8 +18,7 @@ instance hasInvarianceOfDomain_signedCollar_CPA2 :
 
 variable {H : FiniteVolumeHyperbolicModel.{u}} (T : HyperbolicTruncation H)
 
-/-- Core-side collar of the `k`-th boundary torus, as a point of the core. -/
-theorem collar_interior_CPA2 (k : Fin T.count) {q : Torus × EuclideanHalfSpace 1}
+theorem collar_interior_CPA2 (k : Fin T.count) {q : Topology.Torus × EuclideanHalfSpace 1}
     (hq : q.2.val 0 < 1) (h0 : 0 < q.2.val 0) :
     T.core.model.IsInteriorPoint ((T.boundary.collar k) q) := by
   have hs : q ∈ (T.boundary.collar k).source := by rw [T.boundary.source_eq]; exact hq
@@ -28,19 +26,16 @@ theorem collar_interior_CPA2 (k : Fin T.count) {q : Torus × EuclideanHalfSpace 
     (T.boundary.collar k) hs
   exact (hloc.isInteriorPoint_iff (by simp)).mp ((isInteriorPoint_halfCollar_iff_CPA2 q).mpr h0)
 
-/-- The open slab `|t| < 1` of `T² × ℝ`. -/
-def thetaDom_CPA2 : TopologicalSpace.Opens (Torus × ℝ) :=
+def thetaDom_CPA2 : TopologicalSpace.Opens (Topology.Torus × ℝ) :=
   ⟨{y | -1 < y.2 ∧ y.2 < 1}, (isOpen_lt continuous_const continuous_snd).inter
     (isOpen_lt continuous_snd continuous_const)⟩
 
-/-- A bicollar of the `k`-th boundary torus: the cusp on the side `t ≥ 0`, the core collar on the
-side `t ≤ 0`. -/
-def theta_CPA2 (k : Fin T.count) (y : Torus × ℝ) : H.Carrier :=
+def theta_CPA2 (k : Fin T.count) (y : Topology.Torus × ℝ) : H.Carrier :=
   open Classical in
   if 0 ≤ y.2 then T.cuspMap k (y.1, halfSpaceOneLift y.2)
   else T.inclusion (T.boundary.collar k (y.1, halfSpaceOneLift (-y.2)))
 
-theorem theta_zero_CPA2 (k : Fin T.count) (x : Torus) :
+theorem theta_zero_CPA2 (k : Fin T.count) (x : Topology.Torus) :
     theta_CPA2 T k (x, 0) = T.cuspMap k (x, halfZero) := by
   classical
   have h : halfSpaceOneLift 0 = halfZero := by
@@ -49,12 +44,12 @@ theorem theta_zero_CPA2 (k : Fin T.count) (x : Torus) :
     exact max_self 0
   simp [theta_CPA2, h]
 
-theorem theta_of_nonneg_CPA2 (k : Fin T.count) {y : Torus × ℝ} (hy : 0 ≤ y.2) :
+theorem theta_of_nonneg_CPA2 (k : Fin T.count) {y : Topology.Torus × ℝ} (hy : 0 ≤ y.2) :
     theta_CPA2 T k y = T.cuspMap k (y.1, halfSpaceOneLift y.2) := by
   classical
   simp [theta_CPA2, hy]
 
-theorem theta_of_neg_CPA2 (k : Fin T.count) {y : Torus × ℝ} (hy : y.2 < 0) :
+theorem theta_of_neg_CPA2 (k : Fin T.count) {y : Topology.Torus × ℝ} (hy : y.2 < 0) :
     theta_CPA2 T k y = T.inclusion (T.boundary.collar k (y.1, halfSpaceOneLift (-y.2))) := by
   classical
   simp [theta_CPA2, not_le.mpr hy]
@@ -115,9 +110,8 @@ theorem lift_height_CPA2 {t : ℝ} (ht : 0 ≤ t) : (halfSpaceOneLift t).val 0 =
   change max t 0 = t
   exact max_eq_left ht
 
-/-- The core side of the bicollar misses the cusp. -/
 theorem inclusion_collar_not_mem_range_CPA2 (k i : Fin T.count) {u : EuclideanHalfSpace 1}
-    (hu1 : u.val 0 < 1) (hu0 : 0 < u.val 0) (x : Torus) :
+    (hu1 : u.val 0 < 1) (hu0 : 0 < u.val 0) (x : Topology.Torus) :
     T.inclusion (T.boundary.collar k (x, u)) ∉ range (T.cuspMap i) := by
   rintro ⟨q, hq⟩
   have hmem : T.inclusion (T.boundary.collar k (x, u)) ∈
@@ -173,7 +167,7 @@ theorem injective_theta_CPA2 (k : Fin T.count) :
     rw [lift_height_CPA2 (by linarith [not_le.mp h0]), lift_height_CPA2 (by linarith [not_le.mp h0'])] at e2
     exact Prod.ext e1 (by linarith)
 
-theorem exists_nhds_disjoint_boundary_CPA2 (k i : Fin T.count) (hik : i ≠ k) (x : Torus) :
+theorem exists_nhds_disjoint_boundary_CPA2 (k i : Fin T.count) (hik : i ≠ k) (x : Topology.Torus) :
     ∃ V ∈ 𝓝 (T.cuspMap k (x, halfZero)), Disjoint V (range (T.cuspMap i)) := by
   classical
   have hsrc : ∀ {t : ℝ}, t < 0 → -1 < t → (halfSpaceOneLift (-t)).val 0 < 1 := by
@@ -208,7 +202,6 @@ theorem halfZero_of_height_zero'_CPA2 {u : EuclideanHalfSpace 1} (h : u.val 0 = 
   rw [Subsingleton.elim j 0]
   exact h
 
-/-- The core minus its boundary misses every cusp range. -/
 theorem inclusion_not_mem_range_of_interior_CPA2 (i : Fin T.count) {c : T.core.Carrier}
     (hc : T.core.model.IsInteriorPoint c) : T.inclusion c ∉ range (T.cuspMap i) := by
   rintro ⟨q, hq⟩
@@ -222,7 +215,6 @@ theorem inclusion_not_mem_range_of_interior_CPA2 (i : Fin T.count) {c : T.core.C
     rw [hcc]; exact T.boundary.boundary_zero i x₀
   exact Set.disjoint_left.mp (T.core.model.disjoint_interior_boundary (M := T.core.Carrier)) hc hbd
 
-/-- **The cusp ranges are closed.** (Properness of the cusp ends, from the structure axioms.) -/
 theorem isClosed_range_cuspMap_CPA2 (i : Fin T.count) : IsClosed (range (T.cuspMap i)) := by
   classical
   refine isClosed_of_closure_subset fun p hp => ?_
@@ -265,4 +257,4 @@ theorem isClosed_range_cuspMap_CPA2 (i : Fin T.count) : IsClosed (range (T.cuspM
   obtain ⟨y, hy1, hy2⟩ := mem_closure_iff_nhds.mp hp V hVn
   exact Set.disjoint_left.mp hVd hy1 hy2
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

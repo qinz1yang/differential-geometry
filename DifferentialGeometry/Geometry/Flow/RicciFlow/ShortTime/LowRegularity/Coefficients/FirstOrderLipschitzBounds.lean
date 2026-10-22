@@ -9,11 +9,10 @@ open DifferentialGeometry.TensorMetric
 
 noncomputable section
 
-
 open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped BigOperators Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Analysis.Parabolic
@@ -119,7 +118,7 @@ private theorem kappa_split
   simp only [ContinuousLinearEquiv.apply_symm_apply] at hlower
   rw [hlower, pbLow_unit (I := I) (M := M)]
   exact htie x
-    (PDE.DeTurck.connectionDifference (I := I) gm g x
+    (RicciFlow.DeTurck.connectionDifference (I := I) gm g x
       ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 0))
       ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 1)))
     ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 2))
@@ -341,37 +340,37 @@ private theorem moving_pair
   let b := (tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 1)
   let c := (tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 2)
   let z := metricComparisonEndomorphismField (I := I) (M := M) g gU x c
-  change gT.inner x (PDE.DeTurck.connectionDifference (I := I) gT g x a b) z -
-      gU.inner x (PDE.DeTurck.connectionDifference (I := I) gU g x a b) z -
+  change gT.inner x (RicciFlow.DeTurck.connectionDifference (I := I) gT g x a b) z -
+      gU.inner x (RicciFlow.DeTurck.connectionDifference (I := I) gU g x a b) z -
       ccTensorBilinSymm (I := I) g (T - U) x
-        (PDE.DeTurck.connectionDifference (I := I) gT g x a b) z = _
+        (RicciFlow.DeTurck.connectionDifference (I := I) gT g x a b) z = _
   have hTU :
       ccTensorBilinSymm (I := I) g (T - U) x
-          (PDE.DeTurck.connectionDifference (I := I) gT g x a b) z =
-        gT.inner x (PDE.DeTurck.connectionDifference (I := I) gT g x a b) z -
-          gU.inner x (PDE.DeTurck.connectionDifference (I := I) gT g x a b) z := by
+          (RicciFlow.DeTurck.connectionDifference (I := I) gT g x a b) z =
+        gT.inner x (RicciFlow.DeTurck.connectionDifference (I := I) gT g x a b) z -
+          gU.inner x (RicciFlow.DeTurck.connectionDifference (I := I) gT g x a b) z := by
     rw [ccTensorBilinSymm_sub, hTtie, hUtie]
     ring
   rw [hTU]
   rw [show
-      gT.inner x (PDE.DeTurck.connectionDifference (I := I) gT g x a b) z -
-          gU.inner x (PDE.DeTurck.connectionDifference (I := I) gU g x a b) z -
-        (gT.inner x (PDE.DeTurck.connectionDifference (I := I) gT g x a b) z -
-          gU.inner x (PDE.DeTurck.connectionDifference (I := I) gT g x a b) z) =
+      gT.inner x (RicciFlow.DeTurck.connectionDifference (I := I) gT g x a b) z -
+          gU.inner x (RicciFlow.DeTurck.connectionDifference (I := I) gU g x a b) z -
+        (gT.inner x (RicciFlow.DeTurck.connectionDifference (I := I) gT g x a b) z -
+          gU.inner x (RicciFlow.DeTurck.connectionDifference (I := I) gT g x a b) z) =
         gU.inner x
-          (PDE.DeTurck.connectionDifference (I := I) gT g x a b -
-            PDE.DeTurck.connectionDifference (I := I) gU g x a b) z by
+          (RicciFlow.DeTurck.connectionDifference (I := I) gT g x a b -
+            RicciFlow.DeTurck.connectionDifference (I := I) gU g x a b) z by
     rw [map_sub, sub_apply]
     ring]
   dsimp only [z]
   rw [gU.symm x
-    (PDE.DeTurck.connectionDifference (I := I) gT g x a b -
-      PDE.DeTurck.connectionDifference (I := I) gU g x a b)
+    (RicciFlow.DeTurck.connectionDifference (I := I) gT g x a b -
+      RicciFlow.DeTurck.connectionDifference (I := I) gU g x a b)
     (metricComparisonEndomorphismField (I := I) (M := M) g gU x c)]
   rw [map_sub, raised_inner (I := I) (M := M),
     raised_inner (I := I) (M := M)]
-  rw [g.symm x c (PDE.DeTurck.connectionDifference (I := I) gT g x a b),
-    g.symm x c (PDE.DeTurck.connectionDifference (I := I) gU g x a b)]
+  rw [g.symm x c (RicciFlow.DeTurck.connectionDifference (I := I) gT g x a b),
+    g.symm x c (RicciFlow.DeTurck.connectionDifference (I := I) gU g x a b)]
   have hlowT := connectionDifferenceLoweredCc_unitModel_apply
     (I := I) (M := M) g gT x
     (fun i => (tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v i))
@@ -583,14 +582,14 @@ private theorem raise_cross
   let b := (tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 1)
   let c := (tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 2)
   change -gU.inner x
-      (PDE.DeTurck.connectionDifference (I := I) gU gT x a b)
+      (RicciFlow.DeTurck.connectionDifference (I := I) gU gT x a b)
       (metricComparisonEndomorphismField (I := I) (M := M) g gU x c) = _
   rw [gU.symm x
-    (PDE.DeTurck.connectionDifference (I := I) gU gT x a b)
+    (RicciFlow.DeTurck.connectionDifference (I := I) gU gT x a b)
     (metricComparisonEndomorphismField (I := I) (M := M) g gU x c)]
   rw [raised_inner (I := I) (M := M)]
-  rw [g.symm x c (PDE.DeTurck.connectionDifference (I := I) gU gT x a b)]
-  have hc := PDE.DeTurck.connectionDifference_cocycle
+  rw [g.symm x c (RicciFlow.DeTurck.connectionDifference (I := I) gU gT x a b)]
+  have hc := RicciFlow.DeTurck.connectionDifference_cocycle
     (I := I) gT gU g x a b
   have hlowT := connectionDifferenceLoweredCc_unitModel_apply
     (I := I) (M := M) g gT x
@@ -932,20 +931,20 @@ private theorem connSec_eq_raise
   have hL :
       (show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 2 I x from
         connectionDifferenceFib (I := I) gm g x) om YZ =
-        g.inner x u (PDE.DeTurck.connectionDifference (I := I) gm g x
+        g.inner x u (RicciFlow.DeTurck.connectionDifference (I := I) gm g x
           (YZ 0) (YZ 1)) := by
     rw [connectionDifferenceFib_apply_eval]
     rw [show om (fun _ : Fin 1 =>
-          PDE.DeTurck.connectionDifference (I := I) gm g x (YZ 0) (YZ 1)) =
+          RicciFlow.DeTurck.connectionDifference (I := I) gm g x (YZ 0) (YZ 1)) =
         cotangentToDual (I := I) (x := x) om
-          (PDE.DeTurck.connectionDifference (I := I) gm g x (YZ 0) (YZ 1)) from
+          (RicciFlow.DeTurck.connectionDifference (I := I) gm g x (YZ 0) (YZ 1)) from
       (cotangentToDual_apply (I := I) om _).symm]
     rw [show cotangentToDual (I := I) (x := x) om
-          (PDE.DeTurck.connectionDifference (I := I) gm g x (YZ 0) (YZ 1)) =
+          (RicciFlow.DeTurck.connectionDifference (I := I) gm g x (YZ 0) (YZ 1)) =
         cotangentToDualLinear (I := I) (x := x) om
-          (PDE.DeTurck.connectionDifference (I := I) gm g x (YZ 0) (YZ 1)) from rfl]
+          (RicciFlow.DeTurck.connectionDifference (I := I) gm g x (YZ 0) (YZ 1)) from rfl]
     rw [← inverseMetricSharpFib_inner (I := I) g x om
-      (PDE.DeTurck.connectionDifference (I := I) gm g x (YZ 0) (YZ 1))]
+      (RicciFlow.DeTurck.connectionDifference (I := I) gm g x (YZ 0) (YZ 1))]
   have hR :
       (show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 2 I x from
         cometricRaiseSlot0Fib (I := I) g 1 x D) om YZ =
@@ -954,7 +953,7 @@ private theorem connSec_eq_raise
     rw [Tensor0SBundle.interior_product_apply]
     exact (Tensor0SSpace.eval_eq _ _).symm
   have hmid :
-      g.inner x u (PDE.DeTurck.connectionDifference (I := I) gm g x
+      g.inner x u (RicciFlow.DeTurck.connectionDifference (I := I) gm g x
           (YZ 0) (YZ 1)) = Tensor0SSpace.eval D (Fin.cons u YZ) := by
     rw [show Tensor0SSpace.eval D (Fin.cons u YZ) =
       unitModel (I := I) (M := M) g 3
@@ -988,7 +987,7 @@ private theorem connSec_eq_raise
     simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
       Matrix.cons_val_two, Matrix.tail_cons]
     exact g.symm x u
-      (PDE.DeTurck.connectionDifference (I := I) gm g x (YZ 0) (YZ 1))
+      (RicciFlow.DeTurck.connectionDifference (I := I) gm g x (YZ 0) (YZ 1))
   exact hL.trans (hmid.trans hR.symm)
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
@@ -6593,6 +6592,6 @@ theorem ricciDeTurckRemainderFirstOrderCoefficient_pairing_h2_bound
       simp only [B0, B1, XR, XL]
       ring
 
-end DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 end

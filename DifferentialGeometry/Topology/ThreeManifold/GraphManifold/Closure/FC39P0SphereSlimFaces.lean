@@ -5,37 +5,16 @@ import DifferentialGeometry.Topology.PiecewiseLinear.BoundarySurfaceEmbedding
 import DifferentialGeometry.Topology.Manifold.SmoothModelTransportTarget
 import DifferentialGeometry.Topology.Manifold.HalfSpaceCenteredChart
 
-/-!
-# FC39 producer, packet P0 (gate 1): the faces of the S³ slim kind
-
-Slim side of the seam–face data (task-47 draft §2, §7.6) for the S³ inhabitant
-`sphereSlimPieces` (`FC39P0SphereSlim.lean`), stereographic convention (`r = ‖y‖`,
-`q₀ = (r² − 4)/(r² + 4)`):
-
-* the two actual ends (`sphereSlimEndEquiv : Bool ≃ End`); the ONE actual shared face
-  `sphereSharedFace` (the end `0`, the sphere `r = 1/2`, `q₀ = −15/17`) and the ONE new end
-  `sphereNewEnd` (the end `1`, `r = 1`, `q₀ = −3/5`); the seam index equivalences
-  `sphereSharedSphereEquiv : Fin 1 ≃ {σ // shape σ = sphere}`, `sphereSharedTorusEquiv` (empty);
-* the actual model faces: `slimEndFaceEquiv : Bool ≃ ModelBoundaryFace sphereSlimPiece`, the unique
-  model face `innerBallFace` of `Z₋` and `outerBallFace` of `Z₊`;
-* the residual faces of `∂M₂` (`sphereResidualEquiv : Bool ≃ ResidualFace`): `false` = the new slim
-  end (`q₀ = −3/5`, function `q₀ + 3/5`, owner the slim piece), `true` = the unshared model face of
-  `Z₊` (`q₀ = 3/5`, function `3/5 − q₀`, owner the zero index `1`); `∂M₂ = {q₀ = ±3/5}`;
-* the two side parametrizations of the shared sphere, smooth embeddings of the standard sphere
-  onto the two actual model faces with the SAME ambient map `z ↦ ambient(z/2)`:
-  `slimSideParam z = (z, 0)` (slim piece) and `ballSideParam z = z` (model ball of `Z₋`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open DifferentialGeometry.Topology.Manifold Manifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
@@ -60,9 +39,6 @@ local instance boundarySmooth_FC39P0c {M : Type*} [TopologicalSpace M]
     IsManifold (𝓡 2) ∞ (Integral.DivergenceTheorem.WithBoundary.BoundaryManifold (𝓡∂ 3) M) :=
   Integral.DivergenceTheorem.WithBoundary.BoundaryManifold.isManifold (I := 𝓡∂ 3)
 
-/-! ## The two ends, the shared face and the new end -/
-
-/-- The end `b` of the slim piece (`false = 0`: `r = 1/2`; `true = 1`: `r = 1`). -/
 def sphereSlimEnd (b : Bool) : sphereSlimPieces.End :=
   ⟨((0 : Fin 1), b), trivial⟩
 
@@ -70,7 +46,6 @@ theorem sphereSlimEnd_surjective (e : sphereSlimPieces.End) : ∃ b, sphereSlimE
   obtain ⟨⟨j, b⟩, hj⟩ := e
   exact ⟨b, Subtype.ext (Prod.ext (Subsingleton.elim (α := Fin 1) _ _) rfl)⟩
 
-/-- **The actual ends of the S³ slim kind**: `Bool`. -/
 def sphereSlimEndEquiv : Bool ≃ sphereSlimPieces.End :=
   Equiv.ofBijective sphereSlimEnd ⟨fun _ _ h => congrArg (fun e => e.1.2) h,
     sphereSlimEnd_surjective⟩
@@ -86,7 +61,6 @@ theorem sphereSlimEnd_set (b : Bool) :
     sphereSlimPieces.endSet (sphereSlimEnd b) = {x | sphereHeight x = slimEndHeight b} :=
   image_slimMap_end b
 
-/-- **The actual shared face** of the S³ slim kind: the end `0` (the sphere `r = 1/2`). -/
 def sphereSharedFace : ActualSharedFace sphereSlimPieces :=
   ⟨sphereSlimEnd false, rfl⟩
 
@@ -108,7 +82,6 @@ theorem sphereSharedFace_neighbour :
     sphereSlimPieces.endKind sphereSharedFace.1 = some slimSharedNeighbour :=
   rfl
 
-/-- **The sphere-seam index of the S³ data**: one shared sphere. -/
 def sphereSharedSphereEquiv :
     Fin 1 ≃ {σ : ActualSharedFace sphereSlimPieces // sphereSlimPieces.endShape σ.1 = .sphere} where
   toFun _ := ⟨sphereSharedFace, sphereSharedFace_shape⟩
@@ -116,7 +89,6 @@ def sphereSharedSphereEquiv :
   left_inv _ := Subsingleton.elim _ _
   right_inv σ := Subtype.ext (eq_sphereSharedFace σ.1).symm
 
-/-- **The torus-seam index of the S³ data**: no shared torus. -/
 def sphereSharedTorusEquiv :
     Fin 0 ≃ {σ : ActualSharedFace sphereSlimPieces // sphereSlimPieces.endShape σ.1 = .torus} where
   toFun i := i.elim0
@@ -126,7 +98,6 @@ def sphereSharedTorusEquiv :
     rw [eq_sphereSharedFace σ.1]
     exact fun h => FaceShape.noConfusion h)
 
-/-- **The new end** of the S³ slim kind: the end `1` (the sphere `r = 1`, a face of `M₂`). -/
 def sphereNewEnd : sphereSlimPieces.NewEnd :=
   ⟨sphereSlimEnd true, rfl⟩
 
@@ -140,8 +111,6 @@ theorem eq_sphereNewEnd (e : sphereSlimPieces.NewEnd) : e = sphereNewEnd := by
 theorem sphereNewEnd_set :
     sphereSlimPieces.endSet sphereNewEnd.1 = {x | sphereHeight x = -3 / 5} :=
   sphereSlimEnd_set true
-
-/-! ## The actual model faces -/
 
 theorem slimEndFace_injective : Injective slimEndFace := by
   intro b b' h
@@ -157,11 +126,9 @@ theorem slimEndFace_injective : Injective slimEndFace := by
     norm_num [iccEnd] at h3
   · rfl
 
-/-- **The two actual model faces of the slim piece**, numbered by the ends. -/
 def slimEndFaceEquiv : Bool ≃ ModelBoundaryFace sphereSlimPiece :=
   Equiv.ofBijective slimEndFace ⟨slimEndFace_injective, slimEndFace_exhausted⟩
 
-/-- A piece with preconnected model boundary has at most one actual model face. -/
 theorem modelBoundaryFace_eq_of_isPreconnected {P : PieceEmbedding sphereW}
     (h : IsPreconnected ((𝓡∂ 3).boundary P.Piece)) (F G : ModelBoundaryFace P) : F = G := by
   obtain ⟨C, x, hx, rfl⟩ := F
@@ -199,7 +166,6 @@ theorem ballBoundaryPoint_mem_outer :
     ballBoundaryPoint ∈ (𝓡∂ 3).boundary (cycleBallPiece true).Piece :=
   closedCell_isBoundaryPoint_iff.2 (by simp [ballBoundaryPoint])
 
-/-- **The model face of `Z₊`** (its whole boundary sphere). -/
 def outerBallFace : ModelBoundaryFace (cycleBallPiece true) :=
   ⟨(𝓡∂ 3).boundary (cycleBallPiece true).Piece, ballBoundaryPoint, ballBoundaryPoint_mem_outer,
     (isPreconnected_outerBall_boundary.connectedComponentIn ballBoundaryPoint_mem_outer).symm⟩
@@ -223,9 +189,6 @@ theorem image_innerBallFace :
   simp only [mem_ofPred_eq]
   constructor <;> intro h <;> linarith
 
-/-! ## The residual faces of `∂M₂` -/
-
-/-- The unshared neighbour face: the model face of `Z₊` (zero index `1`). -/
 def sphereZplusNeighbour : NeighbourFace sphereZeroDomains sphereCuspCores :=
   .inl ⟨(1 : Fin 2), outerBallFace⟩
 
@@ -238,8 +201,6 @@ theorem sphereZplus_unshared (e : sphereSlimPieces.End) :
     exact absurd (congrArg Sigma.fst h1) (by decide)
   · exact fun h => Option.some_ne_none _ h.symm
 
-/-- **The residual faces of the S³ data**: `false` = the new slim end (`q₀ = −3/5`), `true` = the
-model face of `Z₊` (`q₀ = 3/5`). -/
 def sphereResidual : Bool → sphereSlimPieces.ResidualFace
   | false => .inr sphereNewEnd
   | true => .inl ⟨sphereZplusNeighbour, sphereZplus_unshared⟩
@@ -266,11 +227,9 @@ theorem sphereResidual_injective : Injective sphereResidual := by
   · exact absurd h Sum.inl_ne_inr
   · rfl
 
-/-- **The residual faces of `∂M₂` of the S³ data**, numbered by `Bool`. -/
 def sphereResidualEquiv : Bool ≃ sphereSlimPieces.ResidualFace :=
   Equiv.ofBijective sphereResidual ⟨sphereResidual_injective, sphereResidual_surjective⟩
 
-/-- The height level of the residual face `b` (`−3/5` new slim end, `3/5` face of `Z₊`). -/
 def sphereResidualHeight (b : Bool) : ℝ :=
   bif b then 3 / 5 else -3 / 5
 
@@ -305,7 +264,6 @@ theorem residualOwner_sphereResidual_true :
     sphereSlimPieces.residualOwner (sphereResidual true) = .inl (1 : Fin 2) :=
   rfl
 
-/-- **`∂M₂` of the S³ data** is the union of the two levels `q₀ = ±3/5`. -/
 theorem sphere_boundaryM2 :
     sphereSlimPieces.boundaryM2 = {x | sphereHeight x = -3 / 5} ∪ {x | sphereHeight x = 3 / 5} := by
   ext x
@@ -320,14 +278,9 @@ theorem sphere_boundaryM2 :
     · exact ⟨sphereResidual false, by rw [residualSet_sphereResidual]; exact h⟩
     · exact ⟨sphereResidual true, by rw [residualSet_sphereResidual]; exact h⟩
 
-/-! ## The two side parametrizations of the shared sphere -/
-
-/-- The boundary sphere of the closed unit ball. -/
 def ballSphereMap (z : Metric.sphere (0 : E3) 1) : ClosedCell 3 :=
   ⟨z.val, (norm_eq_of_mem_sphere z).le⟩
 
-/-- The boundary sphere of the closed unit ball is a smooth embedding (through the boundary
-manifold of the ball of radius `1/2`, `closedBallBoundaryDiffeomorph`). -/
 theorem isSmoothEmbedding_ballSphereMap :
     IsSmoothEmbedding (𝓡 2) (𝓡∂ 3) ∞ ballSphereMap := by
   have hL : (0 : ℝ) < 1 / 2 := by norm_num
@@ -345,7 +298,6 @@ theorem isSmoothEmbedding_ballSphereMap :
   rw [smul_smul]
   norm_num
 
-/-- **The `Z₋` side**: `z ↦ z` onto the boundary sphere of the model ball of `Z₋`. -/
 def ballSideParam (z : ClosureSphere.{0}) : sphereInnerBall.Piece :=
   ballSphereMap z.down
 
@@ -366,7 +318,6 @@ theorem ballSideParam_map (z : ClosureSphere.{0}) :
     sphereInnerBall.map (ballSideParam z) = cycleBallAmbient false ((1 / 2 : ℝ) • (z.down : E3)) :=
   sphereInnerBall_apply _
 
-/-- **The slim side**: `z ↦ (z, 0)` onto the end sphere `S² × {0}` of the slim piece. -/
 def slimSideParam (z : ClosureSphere.{0}) : sphereSlimPiece.Piece :=
   (z, iccEnd false)
 
@@ -399,13 +350,10 @@ theorem slimSideParam_map (z : ClosureSphere.{0}) :
   rw [slimRadial_apply]
   norm_num [iccEnd]
 
-/-- **The common inclusion of the shared sphere**: the two side parametrizations have the same
-ambient map. -/
 theorem slimSideParam_map_eq_ballSideParam_map (z : ClosureSphere.{0}) :
     sphereSlimPiece.map (slimSideParam z) = sphereInnerBall.map (ballSideParam z) := by
   rw [slimSideParam_map, ballSideParam_map]
 
-/-- The common ambient image of the two side parametrizations is the shared face. -/
 theorem range_sideParam_map :
     (range fun z => sphereSlimPiece.map (slimSideParam z)) =
       sphereSlimPieces.endSet sphereSharedFace.1 := by
@@ -417,4 +365,4 @@ theorem range_sideParam_map :
   · rintro ⟨p, ⟨z, rfl⟩, rfl⟩
     exact ⟨z, rfl⟩
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

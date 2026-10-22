@@ -8,7 +8,7 @@ noncomputable section
 open Set
 open scoped Manifold NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 
 universe u
 
@@ -61,4 +61,4 @@ theorem exists_sliver_data {Ctime Cgrad : ℝ≥0} {q t₀ ζ : ℝ} (hCt : 0 < 
   · exact ((h₃ t₀ hm₀ t hmt x).2.2 v).trans (mul_le_mul_of_nonneg_right hζ'e
       (metric_inner_self_nonneg (G.flow.base.metric t) x v))
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab

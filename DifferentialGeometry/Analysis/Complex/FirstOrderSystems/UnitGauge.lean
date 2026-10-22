@@ -42,9 +42,6 @@ private theorem dbar_complex_clm_apply
     _root_.add_apply, map_add, map_smul, smul_add]
   abel
 
-/-- A pointwise-unit gauge for a complex first-order system makes the same
-inverse-gauged section analytic. The two differential equations are explicit
-inputs; this theorem does not construct a gauge or assert a nonzero germ. -/
 theorem analyticOnNhd_inverse_gauge_apply [CompleteSpace V]
     {S : Set ℂ} (hS : IsOpen S)
     (P A : ℂ → V →L[ℂ] V) (ξ : ℂ → V)

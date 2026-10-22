@@ -1,24 +1,16 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.Producer1AssemblyBasic
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspExterior
 
-/-!
-# CP1-D3: exterior-region kernel persistence (reduction)
-
-* `portLoopMap_mem_region_CPD3`: the cusp torus of a truncation lies in the exterior region.
-* `hpersist_of_locallyConstant_CPD3`: kernel of `Torus -> E.region t` locally constant in `t`
-  implies the `hpersist` conclusion of CP1-H.
--/
-
 set_option autoImplicit false
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology Set
+open DifferentialGeometry.RicciFlow.Surgery.Topology Set
 open scoped Manifold ContDiff
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {K : ℕ} {slices : ℕ → RegularSlice F.observation}
 
 theorem portLoopMap_mem_region_CPD3 {L : LateCutFamily F K slices}
@@ -32,7 +24,6 @@ theorem portLoopMap_mem_region_CPD3 {L : LateCutFamily F K slices}
   intro hmem
   rw [mem_iUnion] at hmem
   obtain ⟨j, w, ⟨c, hc, rfl⟩, hw⟩ := hmem
-  -- both points in the domain
   have hdomc : ∀ y, (E.truncation j).inclusion y ∈ (L.cores.domain j t : Set (L.cores.model j).Carrier) :=
     fun y => L.cores.advertised_ball j t hcore (E.in_ball j t ht ⟨y, rfl⟩)
   have hdomq : (E.truncation i).cuspMap q (z, halfZero) ∈
@@ -56,7 +47,6 @@ theorem portLoopMap_mem_region_CPD3 {L : LateCutFamily F K slices}
     refine Set.disjoint_left.mp hdis ⟨_, hdomc c, hw⟩ ?_
     exact ⟨_, hdomq, rfl⟩
 
-/-- The cusp torus map into the exterior region. -/
 def portLoopRegionMap_CPD3 {L : LateCutFamily F K slices} (E : PersistentCuspExterior L.cores)
     (i : Fin L.cores.count) (q : Fin (E.truncation i).count) (t : ℝ) (ht : E.start ≤ t) :
     C(Torus, ↥(E.region t)) :=
@@ -69,9 +59,6 @@ theorem portLoopRegionMap_apply_CPD3 {L : LateCutFamily F K slices}
     ((portLoopRegionMap_CPD3 E i q t ht z : E.region t) : (postStage F.observation t).Carrier) =
       portLoopMap_CPH E i q t ht z := rfl
 
-/-- Local-to-global: if the kernel of `pi_1(Torus, x) -> pi_1(E.region t)` is locally constant in
-`t ∈ [E.start, ∞)`, then compressibility persists.  Conclusion has the exact shape of the CP1-H
-`hpersist` input. -/
 theorem hpersist_of_locallyConstant_CPD3 {L : LateCutFamily F K slices}
     (hlocal : ∀ (E : PersistentCuspExterior L.cores) (i : Fin L.cores.count)
       (q : Fin (E.truncation i).count) (x : Torus),
@@ -106,4 +93,4 @@ theorem hpersist_of_locallyConstant_CPD3 {L : LateCutFamily F K slices}
   rw [← this]
   exact hk
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

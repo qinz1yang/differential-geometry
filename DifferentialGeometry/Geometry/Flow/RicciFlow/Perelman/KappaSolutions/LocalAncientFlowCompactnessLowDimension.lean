@@ -12,7 +12,6 @@ universe u uE uH
 
 namespace DifferentialGeometry
 
-namespace PDE
 namespace RicciFlow
 namespace Perelman
 namespace KappaSolutions
@@ -108,6 +107,5 @@ theorem exists_local_ancient_flow_compactness_of_metricCompactSeedFrontier_and_l
 end KappaSolutions
 end Perelman
 end RicciFlow
-end PDE
 
 end DifferentialGeometry

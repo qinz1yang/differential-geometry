@@ -1,18 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeDiskChartOED
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeDiskConsumerOED
 
-/-!
-# The edge disk chart from a local record: a compiled consumer (lane O-EDGEDISK, G1b)
-
-`modelCylinder_smoothDiskChartAt_OED`: `smoothDiskChartAt_of_localRecord_OED` on the model edge
-piece `M = N = ℝ² × ℝ¹` (`ι = id`), stage map `f = pr₂ : M → ℝ¹`, height `T (v, x) = ‖v‖²` at the
-level `a = 1`, source `X = {T ≤ 1}` (not open), base `B = ℝ¹`, the trivial record
-`κ = id`, `σ₀ = id`, `Dset = Wb = Mk = O' = Pi = univ`, and the standard disk `ψ w = (w, 0)` over
-`y = 0`: the conclusion is the disk-chart contract `SmoothDiskChartAt_BIFc` at `0` with rim
-`{‖v‖ = 1}`. The cross-model argument `hιc` is discharged by
-`isSmoothEmbedding_comp_diskChart_of_boundaryless_OED`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -29,7 +17,6 @@ attribute [local instance] DifferentialGeometry.Topology.Handle.closedCellCharte
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 local notation "ℝ¹" => EuclideanSpace ℝ (Fin 1)
 
-/-- **The model edge piece through the M-level edge disk chart.** -/
 theorem modelCylinder_smoothDiskChartAt_OED :
     SmoothDiskChartAt_BIFc 𝓘(ℝ, ℝ² × ℝ¹) 1 (Prod.snd : ℝ² × ℝ¹ → ℝ¹)
       (fun z => ‖z.1‖ ^ 2) 1 {z | z ∈ univ ∧ ‖z.1‖ ^ 2 ≤ 1} univ 0 := by

@@ -2,17 +2,6 @@ import DifferentialGeometry.Topology.Manifold.FiniteOrderFlow.Euclidean
 import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 
-/-!
-# Concrete consumers of the finite-order flow: moving a point on the line
-
-A point moving along a `C^{m+1}` path `c` with `|c t| < 1` is the fibre `f_t ⁻¹' {0}` of
-`f_t(x) = x - c t`. The time-lifting field `V t x = c'(t) b(x)`, with a smooth bump `b = 1` on
-`[-1, 1]` and supported in `[-2, 2]`, is only jointly `C^m` (one derivative is lost, as in
-LFR03's `C^r → C^{r-1}`), satisfies `DF (1, V) = 0` on the strip `|x| < 1` around the trace, and
-its flow is a compactly supported `C^m` isotopy of `ℝ` carrying `c s` to `c t`. The instance
-`c t = sin t / 2` is fully explicit.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -22,9 +11,6 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Analysis.ODE
 
-/-- **Moving a point by a compactly supported finite-order isotopy.** For a `C^{m+1}` path
-`c : ℝ → ℝ` (`1 ≤ m`) with `|c t| < 1`, there is a family of `C^m` diffeomorphisms `Φ s t` of `ℝ`,
-jointly `C^m`, with `Φ s s = id`, equal to the identity on `|x| > 2`, and `Φ s t (c s) = c t`. -/
 theorem exists_isotopy_moving_point_Ck {m : ℕ} (hm : 1 ≤ m) {c : ℝ → ℝ}
     (hc : ContDiff ℝ (m + 1) c) (hc1 : ∀ t, |c t| < 1) :
     ∃ Φ : ℝ → ℝ → ℝ ≃ₘ^m⟮𝓘(ℝ, ℝ), 𝓘(ℝ, ℝ)⟯ ℝ,
@@ -71,8 +57,6 @@ theorem exists_isotopy_moving_point_Ck {m : ℕ} (hm : 1 ≤ m) {c : ℝ → ℝ
     rw [h0] at h
     exact sub_eq_zero.1 h
 
-/-- **The explicit instance** `c t = sin t / 2`: for every `m ≥ 1` a compactly supported jointly
-`C^m` isotopy of `ℝ`, the identity on `|x| > 2`, carries `sin s / 2` to `sin t / 2`. -/
 theorem exists_isotopy_moving_sin_half {m : ℕ} (hm : 1 ≤ m) :
     ∃ Φ : ℝ → ℝ → ℝ ≃ₘ^m⟮𝓘(ℝ, ℝ), 𝓘(ℝ, ℝ)⟯ ℝ,
       ContDiff ℝ m (fun q : (ℝ × ℝ) × ℝ => Φ q.1.1 q.1.2 q.2) ∧

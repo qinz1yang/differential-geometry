@@ -2,26 +2,6 @@ import DifferentialGeometry.Analysis.ODE.GeodesicLimits.LipschitzTube
 import DifferentialGeometry.Geometry.Geodesic.Equation.MetricSprayFiniteRegularity
 import DifferentialGeometry.Analysis.Calculus.MapConvergence.Basic
 
-/-!
-# Geodesic limits in coefficient form: `C¹` convergence of chart metrics
-
-The chart Christoffel operator of a coefficient field `b : F → F →L F →L ℝ` is
-`MetricKoszul.raisedKoszulOp (b x) (fderiv ℝ b x)`, the second component of `MetricKoszul.metricSpray b`
-(`Geometry/Geodesic/Equation/MetricSpray.lean`); CM-P's finite-metric flow satisfies this chart equation
-(`Bundle.ContMDiffRiemannianMetric.hasDerivAt_geodesicFlow_chart`).
-
-* `exists_uniform_coercive_of_isCompact`: continuous coercive forms on a compact set are uniformly
-  coercive.
-* `norm_raisedKoszulOp_sub_le`: quantitative continuity of `(B, D) ↦ raisedKoszulOp B D` at a coercive
-  `B` (from the tree's `koszul_vec_sub_le`).
-* `tendstoUniformlyOn_raisedKoszulOp_of_mapCPConvergenceOn`: `C¹` convergence of coefficients
-  (`MapCPConvergenceOn K 1`) gives uniform convergence of the Christoffel operators on `K`.
-* `continuousOn_raisedKoszulOp_fderiv`: the limit operator is continuous on `K`.
-* `exists_C1_subseq_limit_of_metric_tendsto`: CM4.a in coefficient form (`C¹` metrics, `C¹` convergence).
-* `tendstoUniformlyOn_of_metric_tendsto`: CM4.c in coefficient form (`C²` limit metric): the whole
-  sequence of geodesics converges in `C¹` once the initial data converge.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -50,7 +30,6 @@ noncomputable local instance cmlTriNormedSpace : NormedSpace ℝ (F →L[ℝ] F 
   ContinuousLinearMap.toNormedSpace
 
 omit [FiniteDimensional ℝ F] [ContinuousDualEquiv F] in
-/-- A continuous family of coercive forms on a compact set is uniformly coercive. -/
 theorem exists_uniform_coercive_of_isCompact {K : Set F} (hK : IsCompact K)
     {bInf : F → F →L[ℝ] F →L[ℝ] ℝ} (hcont : ContinuousOn bInf K)
     (hco : ∀ x ∈ K, IsCoercive (bInf x)) :
@@ -90,7 +69,6 @@ theorem exists_uniform_coercive_of_isCompact {K : Set F} (hK : IsCompact K)
     rw [hsplit]
     nlinarith
 
-/-- Quantitative continuity of the Christoffel operator at a coercive form. -/
 theorem norm_raisedKoszulOp_sub_le {B B₀ : F →L[ℝ] F →L[ℝ] ℝ} {c : ℝ} (hc : 0 < c)
     (hB₀ : ∀ u : F, c * ‖u‖ * ‖u‖ ≤ B₀ u u) {δ M : ℝ} (hδ : 0 ≤ δ) (hM : 0 ≤ M)
     (hBB : ‖B - B₀‖ ≤ δ) (hδc : δ ≤ c / 2) {D D₀ : F →L[ℝ] F →L[ℝ] F →L[ℝ] ℝ}
@@ -139,8 +117,6 @@ theorem norm_raisedKoszulOp_sub_le {B B₀ : F →L[ℝ] F →L[ℝ] ℝ} {c : �
           (c / 2)⁻¹ * (δ * (c⁻¹ * (3 / 2 * M * ‖v‖ * ‖w‖))) := by gcongr
     _ = (3 / c + 3 * M / c ^ 2) * δ * ‖v‖ * ‖w‖ := by field_simp
 
-/-- The limit Christoffel operator of a `C¹` coefficient field is continuous on a set where the
-coefficients are coercive. -/
 theorem continuousOn_raisedKoszulOp_fderiv {U K : Set F} (hU : IsOpen U) (hKU : K ⊆ U)
     {bInf : F → F →L[ℝ] F →L[ℝ] ℝ} (hbInf : ContDiffOn ℝ 1 bInf U)
     (hco : ∀ x ∈ K, IsCoercive (bInf x)) :
@@ -149,8 +125,6 @@ theorem continuousOn_raisedKoszulOp_fderiv {U K : Set F} (hU : IsOpen U) (hKU : 
     (contDiffOn_zero.mpr (hbInf.continuousOn.mono hKU))
     (contDiffOn_zero.mpr ((hbInf.continuousOn_fderiv_of_isOpen hU le_rfl).mono hKU)) hco).continuousOn
 
-/-- **Metric adapter.** `C¹` convergence of `C¹` coefficient fields on a compact `K` (coercive limit)
-gives uniform convergence of the Christoffel operators on `K`. -/
 theorem tendstoUniformlyOn_raisedKoszulOp_of_mapCPConvergenceOn
     {U K : Set F} (hU : IsOpen U) (hK : IsCompact K) (hKU : K ⊆ U)
     (b : ℕ → F → F →L[ℝ] F →L[ℝ] ℝ) (bInf : F → F →L[ℝ] F →L[ℝ] ℝ)
@@ -194,9 +168,6 @@ theorem tendstoUniformlyOn_raisedKoszulOp_of_mapCPConvergenceOn
     _ = ε / 2 := by field_simp
     _ < ε := half_lt_self hε
 
-/-- **CM4.a, coefficient form.** Geodesics of `C¹` chart metrics `b i` converging in `C¹` on a compact
-`K` (coercive limit), with values in `K` and bounded speed, have a `C¹`-convergent subsequence whose
-limit solves the geodesic equation of `bInf`. -/
 theorem exists_C1_subseq_limit_of_metric_tendsto
     {U K : Set F} (hU : IsOpen U) (hK : IsCompact K) (hKU : K ⊆ U)
     (b : ℕ → F → F →L[ℝ] F →L[ℝ] ℝ) (bInf : F → F →L[ℝ] F →L[ℝ] ℝ)
@@ -221,10 +192,6 @@ theorem exists_C1_subseq_limit_of_metric_tendsto
     (tendstoUniformlyOn_raisedKoszulOp_of_mapCPConvergenceOn hU hK hKU b bInf hb hbInf hco hconv)
     γ γ' hmaps hvel hacc hbound
 
-/-- **CM4.c, coefficient form.** Let `C¹` chart metrics `b i` converge in `C¹` on compact subsets of
-an open `U` to a `C²` coefficient field `bInf`, coercive on `U`. A geodesic `(c, c')` of `bInf` on
-`[t₀, t₁]` inside `U` is the uniform limit, with velocities, of every sequence of `b i`-geodesics whose
-initial data converge to its own. -/
 theorem tendstoUniformlyOn_of_metric_tendsto
     {U : Set F} (hU : IsOpen U)
     (b : ℕ → F → F →L[ℝ] F →L[ℝ] ℝ) (bInf : F → F →L[ℝ] F →L[ℝ] ℝ)

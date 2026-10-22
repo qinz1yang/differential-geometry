@@ -9,7 +9,7 @@ noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Curvature
@@ -49,7 +49,6 @@ private theorem NormalizedNeck.central_sphere_scaled_distance_le
     hmap ⟨(y, 0), by have hp := inv_pos.mpr N.delta_pos; constructor <;> linarith⟩
   rw [hchart] at h
   simpa only [edistOf_scale] using h
-
 
 theorem exists_metric_line_of_pointed_horn_neck_limit
     (D : ℕ → OneStepIncoming.{u}) {epsilon Lambda : ℝ}
@@ -143,4 +142,4 @@ theorem exists_metric_line_of_pointed_horn_neck_limit
   · change (riemannianEDistOf _ (N i).center (gamma _)).toReal = R
     rw [hend, ← hcenter, hdistB, ENNReal.toReal_ofReal hRpos.le]
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -3,22 +3,6 @@ import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CompletionTransportR
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Existence
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskSmoothLipschitz
 
-/-!
-# O-MY-R7E G5：confined solution 的生产（R7-E 存在性，单个度量）
-
-链条（R-MY3 定稿）：
-1. G2 `exists_completion_metric_R7E`：`Ĝ` 在 `K°` 上 complete + homogeneously regular；
-2. 树里 [V] `exists_morrey_disk`：`Ĝ`-Morrey 盘 `u`（`hspan` 给 `spanningDiskCompetitors` 非空）；
-3. G2 的 barrier：`ρ ∘ u ≤ −b − δ`，`Ĝ = G|K°` 在每个 `u z` 的邻域上；
-4. G1 jets 版 `isMorreyDisk_of_completion_R7E`：每个 `G|K°`-Lipschitz competitor `v` 取 generic level
-   `c ∈ (−b−δ, −b−δ/2)`（G3 的可数例外集之外），`w = r c ∘ v`：像在 `{ρ < −b − δ/2}`（`Ĝ = G`）、
-   trace 不变（`r c` 固定 `Γ`）、`Ĝ`-Lipschitz（`lipschitz_change_metric_R7E`）、`A(w) ≤ A(v)`；
-   ⇒ `u` 是**原** `G|K°` 的 Morrey 盘。
-
-`exists_confined_morrey_disk_R7E`：`∃ u, IsMorreyDisk (G.restrictOpen K°) Γ u ∧ ρ ∘ u ≤ −b − δ`。
-（MYD3 `exists_confined_morrey_disks_MYD3` 的单度量版；三点归一不在本车道。）
--/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -28,7 +12,6 @@ open scoped Manifold ContDiff Topology NNReal ENNReal
 
 namespace DifferentialGeometry.Geometry
 
-/-- 固定 trace 的映射保持弱 Jordan trace 类。 -/
 theorem diskWeakJordanTrace_comp_of_fix_R7E {Q : Type*} [TopologicalSpace Q] {Γ : freeLoop Q}
     {v : C(closedDisk, Q)} (hv : DiskWeakJordanTrace Γ v) (r : C(Q, Q))
     (hr : ∀ θ, r (Γ θ) = Γ θ) : DiskWeakJordanTrace Γ (r.comp v) := by
@@ -40,7 +23,6 @@ theorem diskWeakJordanTrace_comp_of_fix_R7E {Q : Type*} [TopologicalSpace Q] {Γ
   change v (diskBoundary θ) = Γ (σ θ) at h
   rw [h, hr]
 
-/-- 区间里避开可数集的点。 -/
 theorem exists_mem_Ioo_notMem_of_countable_R7E {S : Set ℝ} (hS : S.Countable) {c₁ c₂ : ℝ}
     (h : c₁ < c₂) : ∃ c ∈ Ioo c₁ c₂, c ∉ S := by
   by_contra hcon
@@ -54,7 +36,6 @@ theorem exists_mem_Ioo_notMem_of_countable_R7E {S : Set ℝ} (hS : S.Countable) 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {N : Type*} [TopologicalSpace N] [ChartedSpace E N] [IsManifold 𝓘(ℝ, E) ∞ N] [T2Space N]
 
-/-- **G5**（R7-E 存在性，单个度量）：见文件头。 -/
 theorem exists_confined_morrey_disk_R7E [T3Space N] [SecondCountableTopology N]
     (hdim : Module.finrank ℝ E = 3) (G : SmoothRiemannianMetric 𝓘(ℝ, E) N)
     {ρ : N → ℝ} (hρ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ ρ) {b δ η : ℝ} (hδ : 0 < δ) (hη : 0 < η)

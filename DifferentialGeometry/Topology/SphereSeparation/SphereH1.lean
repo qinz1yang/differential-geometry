@@ -140,16 +140,11 @@ theorem isZero_integerSingularHomology_one_of_openCover
     (asIso (HomologicalComplex.homologyMap
       (smallSingularChainInclusion X A B) 1)).symm
 
-
-
-
 noncomputable def sphereTwoNorthPoint : SphereTwo :=
   ⟨EuclideanSpace.single 0 1, by simp [SphereTwo]⟩
 
-
 noncomputable def sphereTwoSouthPoint : SphereTwo :=
   ⟨EuclideanSpace.single 0 (-1), by simp [SphereTwo]⟩
-
 
 theorem sphereTwoNorthPoint_ne_southPoint :
     sphereTwoNorthPoint ≠ sphereTwoSouthPoint := by

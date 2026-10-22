@@ -1,11 +1,10 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.BackwardHomotheticRicci
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CurvatureNormalization
 
-
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Set
 open DifferentialGeometry.Geometry
@@ -31,7 +30,6 @@ local instance normalizedRoundSmooth : IsManifold I ∞ F.M := F.smooth
 local instance normalizedRoundC1 : IsManifold I 1 F.M := IsManifold.of_le (n := ∞) (by decide)
 local instance normalizedRoundT2 : T2Space F.M := F.t2
 local instance normalizedRoundSigma : SigmaCompactSpace F.M := F.sigmaCompact
-
 
 theorem round_of_curvatureNormalizedFlow_round
     (hdim : Module.finrank ℝ E = 3) (hconn : ConnectedSpace F.M)
@@ -78,4 +76,4 @@ theorem round_of_curvatureNormalizedFlow_round
   exact ancient_sphericalSpaceFormFlow_of_backward_homothety F hdim hconn hcompact
     g ht0 hTpast hpast
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

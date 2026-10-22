@@ -2,7 +2,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Anci
 import DifferentialGeometry.Geometry.Metric.Distance.Finiteness
 import DifferentialGeometry.Geometry.Metric.Distance.Ball
 
-
 noncomputable section
 
 open Set MeasureTheory
@@ -10,7 +9,7 @@ open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
 open scoped ContDiff Manifold ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open CanonicalNeighborhood
 
@@ -74,4 +73,4 @@ theorem exists_uniform_ancient_sqrt_redLength_mul_redDensity_closedBall_compl_bo
       (ENNReal.ofReal_le_ofReal hsmall'.le))
   exact (lintegral_mono_set hsubset).trans_lt (hN F hF p q htau hq)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

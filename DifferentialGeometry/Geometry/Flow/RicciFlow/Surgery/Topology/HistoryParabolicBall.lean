@@ -17,7 +17,7 @@ open Set Filter
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -107,7 +107,6 @@ theorem isParabolicallyRmControlledBall.mono_radius
   exact ⟨A.restrictFirst (H.activeStage_mono hab) (H.activeStage_mono hbt),
     hA.restrictFirst A hr'.le hrr' hab hbt⟩
 
-
 theorem isParabolicallyRmControlledBall_of_closedPrefixAt
     (t : Icc (0 : ℝ) H.horizon) (ht : H.time (H.activeStage t) < (t : ℝ))
     (B : Perelman.FlowMetricBall (H.closedPrefixAt t ht).flow
@@ -187,7 +186,6 @@ theorem exists_pos_isParabolicallyRmControlledBall_of_time_gt_stageTime
       exact (mul_le_mul_of_nonneg_left hb (by positivity : 0 ≤ r ^ 4)).trans hrsmall.2.le
   exact H.isParabolicallyRmControlledBall_of_closedPrefixAt t ht B hB
 
-
 theorem csSup_parabolicallyRmControlledBall_mem_Icc
     {t : Icc (0 : ℝ) H.horizon} {p : (H.stageAt t).Carrier} {q₀ R : ℝ}
     (hq₀ : H.isParabolicallyRmControlledBall t p q₀) (hR : q₀ ≤ R) :
@@ -215,7 +213,6 @@ theorem isParabolicallyRmControlledBall_of_csSup_eq_twice
     H.isParabolicallyRmControlledBall t p ρ := by
   have hρ : 0 < ρ := by have := hq₀.1; linarith
   exact H.isParabolicallyRmControlledBall_of_lt_csSup hq₀ hq₀ρ hρ (by rw [hs]; linarith)
-
 
 theorem isParabolicallyRmControlledBall.terminal_curvature_bound
     {t : Icc (0 : ℝ) H.horizon} {p : (H.stageAt t).Carrier} {r : ℝ}
@@ -288,9 +285,9 @@ theorem crossed_event_iff_mem_Ioc (H : ObservedHistory.{u})
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 variable (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
@@ -359,9 +356,9 @@ private theorem trace_rmNormSq_eq_of_stage_eq
   subst k
   rfl
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 variable (H : ObservedHistory.{u})
@@ -539,9 +536,9 @@ theorem isParabolicallyRmControlledBall_of_incomingFootprint_flow_ball
     subst w
     exact hB.2 v hv z hw
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 variable (H : ObservedHistory.{u})
@@ -595,10 +592,10 @@ theorem isParabolicallyRmControlledBall_of_closedPrefixAt_incomingFootprint
   exact (mul_le_mul_of_nonneg_left (hbound v
     ⟨(sub_le_sub_left hΔ _).trans hv.1, hv.2⟩ z) (by positivity : 0 ≤ r ^ 4)).trans hscale
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 noncomputable section
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 universe u
 
 open _root_.Manifold TopologicalSpace in
@@ -961,13 +958,12 @@ theorem exists_common_flow_with_compact_neighborhood_of_parabolicallyRmControlle
   exact riemannianEDistOf_le_restrictOpen
     (H.stageMetric (H.activeStage t) t) U pU x
 
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 end
 
 noncomputable section
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 universe u
 
 open scoped BigOperators in
@@ -1055,7 +1051,7 @@ theorem exists_uniform_time_sum_stageRegularizedAction_gt_of_parabolicallyRmCont
   rw [hlast, hpU]
   exact hrecent
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 end
 
@@ -1063,7 +1059,7 @@ noncomputable section
 open Set Filter
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 universe u
 variable (H : ObservedHistory.{u})
 
@@ -1111,6 +1107,6 @@ theorem isParabolicallyRmControlledBall.regularCrossing_of_oldOutput_at_event_ti
   rw [(H.event i).oldOutput_eq_iff_of_regularCrossing z hx |>.mp hz]
   exact hx
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 end

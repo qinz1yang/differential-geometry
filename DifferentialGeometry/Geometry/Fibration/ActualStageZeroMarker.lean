@@ -3,30 +3,13 @@ import DifferentialGeometry.Geometry.Fibration.ActualStageCloudInputsApplication
 import DifferentialGeometry.Geometry.Fibration.ActualStageOneStep
 import DifferentialGeometry.Geometry.Fibration.ActualStageCutoffs
 
-/-!
-# CFS31's zero-marker input (ZM) at GAF02's stage-one output (CFS29/CFS30, prefix contract)
-
-Blueprint `master207B.tex`, GAF02 (B:5797) proof with CFS31 (B:3783–3855): after stage one,
-CFS29/CFS30 PROVE the zero-marker input of the edge and slim cutoffs at `g₁ = Ψ₁ ∘ 𝓔⁰` from the
-stage-one prefix alone (no later stage is used). On the actual marker data of `𝓔⁰`
-(`v_a = blockMarkerCLM (tag a)`, `R_a = ρ(c_a)`, `ζ_a = cgpMarkerCutoff a`) with the cloud inputs
-`gafStage_marker_inputs_GAF5` and stage one's localization `gaf02_stageOne_loc_GAF5`:
-
-* `gafMarker_data_GAF7`: `0 ≤ ζ_a`, `v_a(𝓔⁰) = R_a ζ_a`, and `ζ_a > 0 ⇒ 3R_a/4 ≤ ρ ≤ 5R_a/4`.
-* `gaf02_stageOne_zeroMarker_GAF7`: for a `Q₁`-valued stage projection with CFS31's `hnear` on the
-  first cloud and `‖g₁ − 𝓔⁰‖ ≤ cρ`, `0 ≤ c ≤ 1/512`: every marker with `ρ(c_a) < ρ/16` vanishes
-  at `g₁`, and (AM0) `ζ_a(p) = 0 ⇒ |v_a| ≤ R_a/32` holds on the segment `[𝓔⁰ p, g₁ p]`.
-* `gaf02_stageOne_edgeZM_GAF7`: (AM0) at `g₁` in the edge- and slim-family forms taken by
-  `gaf02_stageTwo_step_GAF6` / `gaf02_stageThree_step_GAF6`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -43,26 +26,21 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
 
-/-- The model metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricN_GAF7z
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPackets`, as a named local instance. -/
 local instance instChartedN_GAF7z
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricC_GAF7z
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- The retained-marker data of `𝓔⁰` in CFS30's form: `0 ≤ ζ_a`, `v_a(𝓔⁰ p) = R_a ζ_a(p)`, and
-`ζ_a(p) > 0 ⇒ 3R_a/4 ≤ ρ(p) ≤ 5R_a/4` (`v_a = blockMarkerCLM (tag a)`, `R_a = ρ(c_a)`). -/
 theorem gafMarker_data_GAF7
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hσs : 0 ≤ σs)
@@ -86,11 +64,6 @@ theorem gafMarker_data_GAF7
   have h := cgpMarkerCutoff_scale_GAF2 P.toLocalChartFamily P.zero hΔ hσs hσs1 hΛ hsmall a p hp
   constructor <;> linarith [h.1, h.2]
 
-/-- **(ZM) at the stage-one output, prefix contract** (CFS29/CFS30 for stage one on the actual
-data): with a `Q₁`-valued stage projection `P₁` satisfying CFS31's `hnear` on the first cloud and
-`‖g₁ − 𝓔⁰‖ ≤ cρ` with `0 ≤ c ≤ 1/512` (`g₁ = Ψ₁ ∘ 𝓔⁰`, `Ψ₁ = adjustmentMap Q₁ P₁ ψ₁`), every
-retained marker with `ρ(c_a) < ρ(q)/16` vanishes at `g₁ q`, and every marker with `ζ_a(p) = 0`
-has `|v_a| ≤ ρ(c_a)/32` on the segment from `𝓔⁰ p` to `g₁ p`. -/
 theorem gaf02_stageOne_zeroMarker_GAF7
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
@@ -147,8 +120,6 @@ theorem gaf02_stageOne_zeroMarker_GAF7
   · convert key.1 q a ha using 2
   · convert key.2 a p hp z hz using 2
 
-/-- The edge- and slim-family forms of (ZM) at a map `f` (the inputs of
-`gaf02_stageTwo_step_GAF6` and `gaf02_stageThree_step_GAF6`) from the retained-marker form. -/
 theorem gaf02_familyZM_GAF7
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (f : X → BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))

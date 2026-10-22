@@ -1,25 +1,11 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.PrimeStructure
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SphereInstances
 
-/-!
-# Chapter 5 endpoints from the normalization
-
-Endpoint A of survey X31 §5 (review 19 §8). The prime structure `graphPrimeStructure_of_normalize`
-is passed to the existing consumers of `SphereInstances.lean`, whose signatures are unchanged:
-`endpoint_prime_decomposition` gives a prime decomposition of every closed `M` with a raw graph
-presentation whose factors all have raw presentations (the statement of
-`exists_prime_decomposition_of_rawGraphPresentation` in `Refinement.lean`, now without the
-sphere-splitting admissions), and `endpoint_geometrizes` keeps the per-prime geometric input
-`hgeo` of the geometric consumer. `sphereSummand_of_normalize_of_occurrence` is only the
-conditional wiring of Endpoint B: it keeps the occurrence input `hO` and does not replace the
-admission `rawGraphPresentation_of_sphere_summand`.
--/
-
 set_option autoImplicit false
 
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
 
-namespace GC.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 universe u
 
@@ -62,9 +48,9 @@ theorem sphereSummand_of_normalize_of_occurrence
       (B : SeifertBlock (NoCuts.carrier Q) d), d.ports = 0 → d.cones.length = 3 →
         d.orbChi ≤ 0 → ∃ p : B.presentation.components.piece (B.piece none), B.fibreClass p ≠ 1)
     (hO : NonsphereFactorOccurrence.{u}) {M P : ConnectedClosedOrientedManifold.{u} 3}
-    (G : RawGraphPresentation (NoCuts.carrier M)) (S : GC.Topology.SphereSummand M P)
+    (G : RawGraphPresentation (NoCuts.carrier M)) (S : DifferentialGeometry.Topology.SphereSummand M P)
     (hP : IsPrime P) : Nonempty (RawGraphPresentation (NoCuts.carrier P)) :=
   rawGraphPresentation_sphereSummand_of_graphPrimeStructure_of_occurrence
     (graphPrimeStructure_of_normalize hM2 hE hfin hnon) hO G S hP
 
-end GC.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

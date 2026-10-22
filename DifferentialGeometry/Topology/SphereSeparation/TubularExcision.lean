@@ -61,7 +61,6 @@ noncomputable def openBicollarExcisionSubspaceHomeomorph
     congr
     exact haxial.symm
 
-
 theorem range_subset_openBicollar_range
     {a : ℝ} (ha : 0 < a)
     (e : SphereTwo → EuclideanThree)

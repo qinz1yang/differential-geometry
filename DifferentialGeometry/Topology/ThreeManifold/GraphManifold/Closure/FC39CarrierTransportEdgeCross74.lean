@@ -1,40 +1,23 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39CarrierTransportFaces74
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39CarrierCrossKind74
 
-/-!
-# Draft 74, D74-6: the edge disk bundle transported between carriers of ANY kinds
-
-Lane O-CROSS, G3 (REG-CHAIN G25: remove `hk : W₀.kind = W₁.kind`). Same construction as
-`EdgeBundle.mapCarrier74` (lane C14-REG-CHAIN, G19) and the edge part of the face bridge
-(`FC39CarrierTransportFaces74`, G23), with the whole-disk fibres carried by the cross-kind lemma
-`isSmoothEmbedding_comp_carrier_cross_disk_R74` (O-CROSS G1):
-
-* **`EdgeBundle.mapCarrierCross74 e P`**, `EdgeBundle.mapCarrierCross74_edgePiece`, `…_height`;
-* `regionM3_mapCarrierCross74`, `EdgeBundle.mapCarrierCross74_{disk, rim, vertical,
-  wholeComponent, wholeVertical, horizontalDisks}`, `labelEquivCross74`,
-  `circleFaceSet_mapCarrierCross74`, `allPieces_mapCarrierCross74`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold TopologicalSpace
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 attribute [local instance] diskChartsBase_FC39P0
 
 variable {W₀ W₁ : CompactCarrier.{u}} {n : ℕ}
 
-/-- **The edge disk bundle transported along `e`** (carriers of ANY kinds; D74-6, bundle
-package): source `e(P.source)`, projection `P.proj ∘ e⁻¹`, height `P.height ∘ e⁻¹`, the same base,
-level and compact base. -/
 def EdgeBundle.mapCarrierCross74 (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.model⟯ W₁.Carrier)
     (P : EdgeBundle W₀) : EdgeBundle W₁ where
   Base := P.Base
@@ -91,13 +74,11 @@ def EdgeBundle.mapCarrierCross74 (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.mod
   cbase_compact := P.cbase_compact
   cbase_domain := P.cbase_domain
 
-/-- The transported actual edge piece `M^edge` is the image of the edge piece. -/
 theorem EdgeBundle.mapCarrierCross74_edgePiece (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.model⟯ W₁.Carrier)
     (P : EdgeBundle W₀) :
     (P.mapCarrierCross74 e).edgePiece = e '' P.edgePiece :=
   e.image_restrictOpens74 P.source (fun y => P.proj y ∈ P.cbase ∧ P.height y ≤ P.level)
 
-/-- The transported height and projection are the pulled-back ones. -/
 theorem EdgeBundle.mapCarrierCross74_height (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.model⟯ W₁.Carrier)
     (P : EdgeBundle W₀) (x : (P.mapCarrierCross74 e).source) :
     (P.mapCarrierCross74 e).height x = P.height (e.restrictOpens74 P.source x) ∧
@@ -112,7 +93,6 @@ section Regions
 
 variable {E : BoundaryTori W₀ n} {Z : ZeroDomains W₀} {C : CuspCores W₀ E}
 
-/-- `M₃` of the transported rows is the image of `M₃`. -/
 theorem regionM3_mapCarrierCross74 (S : SlimPiecesV2 W₀ Z C)
     (P : EdgeBundle W₀) :
     regionM3 (S.mapCarrier74 e) (P.mapCarrierCross74 e) = e '' regionM3 S P := by
@@ -122,40 +102,33 @@ theorem regionM3_mapCarrierCross74 (S : SlimPiecesV2 W₀ Z C)
 
 end Regions
 
-/-- The whole disk over `c` is transported. -/
 theorem EdgeBundle.mapCarrierCross74_disk (P : EdgeBundle W₀) (c : P.Base) :
     (P.mapCarrierCross74 e).disk c = e '' P.disk c :=
   e.image_restrictOpens74 P.source (fun y => P.proj y = c ∧ P.height y ≤ P.level)
 
-/-- The boundary circle of the disk over `c` is transported. -/
 theorem EdgeBundle.mapCarrierCross74_rim (P : EdgeBundle W₀) (c : P.Base) :
     (P.mapCarrierCross74 e).rim c = e '' P.rim c :=
   e.image_restrictOpens74 P.source (fun y => P.proj y = c ∧ P.height y = P.level)
 
-/-- The vertical face is transported. -/
 theorem EdgeBundle.mapCarrierCross74_vertical (P : EdgeBundle W₀) :
     (P.mapCarrierCross74 e).vertical = e '' P.vertical :=
   e.image_restrictOpens74 P.source (fun y => P.proj y ∈ P.cbase ∧ P.height y = P.level)
 
-/-- The whole inverse image of a base component below the level is transported. -/
 theorem EdgeBundle.mapCarrierCross74_wholeComponent (P : EdgeBundle W₀)
     (C : P.EdgeBaseComponent) :
     (P.mapCarrierCross74 e).wholeComponent C = e '' P.wholeComponent C :=
   e.image_restrictOpens74 P.source (fun y => P.proj y ∈ C.1 ∧ P.height y ≤ P.level)
 
-/-- The vertical face of a base component is transported. -/
 theorem EdgeBundle.mapCarrierCross74_wholeVertical (P : EdgeBundle W₀)
     (C : P.EdgeBaseComponent) :
     (P.mapCarrierCross74 e).wholeVertical C = e '' P.wholeVertical C :=
   e.image_restrictOpens74 P.source (fun y => P.proj y ∈ C.1 ∧ P.height y = P.level)
 
-/-- The union of the horizontal disks is transported. -/
 theorem EdgeBundle.mapCarrierCross74_horizontalDisks (P : EdgeBundle W₀) :
     (P.mapCarrierCross74 e).horizontalDisks = e '' P.horizontalDisks := by
   rw [EdgeBundle.horizontalDisks, EdgeBundle.horizontalDisks, image_iUnion]
   exact iUnion_congr fun x => EdgeBundle.mapCarrierCross74_disk e P x.1
 
-/-- **The labels of the circle-base faces are unchanged by the transport** (an equivalence). -/
 def labelEquivCross74 {E : BoundaryTori W₀ n} {Z : ZeroDomains W₀}
     {C : CuspCores W₀ E} (S : SlimPiecesV2 W₀ Z C) (P : EdgeBundle W₀) :
     CircleFaceLabel S.ResidualFace P.EdgeBaseComponent ≃
@@ -176,7 +149,6 @@ def labelEquivCross74 {E : BoundaryTori W₀ n} {Z : ZeroDomains W₀}
     | horizontal F => exact congrArg CircleFaceLabel.horizontal ((S.residualEquiv74 e).right_inv F)
     | vertical c => rfl
 
-/-- The ambient set of a transported circle-base face is the image. -/
 theorem circleFaceSet_mapCarrierCross74 {E : BoundaryTori W₀ n}
     {Z : ZeroDomains W₀} {C : CuspCores W₀ E} (S : SlimPiecesV2 W₀ Z C) (P : EdgeBundle W₀)
     (f : CircleFaceLabel S.ResidualFace P.EdgeBaseComponent) :
@@ -186,7 +158,6 @@ theorem circleFaceSet_mapCarrierCross74 {E : BoundaryTori W₀ n}
   | horizontal F => exact residualSet_mapCarrier74 e S F
   | vertical c => exact EdgeBundle.mapCarrierCross74_wholeVertical e P c
 
-/-- **All pieces of the transported decomposition are the images of the original pieces.** -/
 theorem allPieces_mapCarrierCross74 {E : BoundaryTori W₀ n}
     {Z : ZeroDomains W₀} {C : CuspCores W₀ E} (S : SlimPiecesV2 W₀ Z C) (P : EdgeBundle W₀)
     (R : CircleBundle W₀) (a : S.RowIndex ⊕ Bool) :
@@ -200,4 +171,4 @@ theorem allPieces_mapCarrierCross74 {E : BoundaryTori W₀ n}
 
 end Faces
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

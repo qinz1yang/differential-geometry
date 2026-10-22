@@ -1,31 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidAngles
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldGerms
 
-/-!
-# The three corners of the flat compact fold
-
-Lane CF, tier 2, curvature `0` (design `docs/geometrization/handoffs/
-20261004-design-cf-compact-triangle-fold.md`, §4). All three corners are polar maps about the
-image of their vertex, `c + S(d) e^{iΘ}`, with a radial profile `S` depending on the distance `d`
-to the vertex only and an angle `Θ` blending the apex angle with the bridge angles:
-* at `v₁` (about `+3/2`): `S = (1 - τ) d^{p₁}/2 + τ modOne`, `Θ = (1 - τ) p₁ ψ₁ +
-  τ (s angleOneAtOne + (1 - s) angleTwoAtOne)`, where `τ = coneStep a b d`, `ψ₁` is the argument of
-  `rotOne` and `s = lensSwitch β β'` is `0` within `β` of wall 2 and `1` beyond `β'`;
-* at `v₂` (about `-3/2`): the same with `p₂`, `ψ₂`, `angleTwoAtTwo` (weight `1 - s`) and
-  `angleZeroAtTwo` (weight `s`);
-* at `v₃ = 0` (about `0`): `S = (1 - τ)(7/2 - d^{p₃}/2) + τ modThree`, decreasing in `d`, and
-  `Θ = (1 - τ)(π - p₃ ψ₃) + τ ((1 - ν) angleZeroAtThree + ν angleOneAtThree)` with the outer weight
-  `ν = coneStep (-w) w (w (2 ψ₃/θ₃ - 1) + (w/δ)(canon₂ - canon₁))`.
-Near the vertex each corner is its apex model (`cornerOne_eq_apexOne`, `cornerTwo_eq_apexTwo`,
-`cornerThree_eq_outerGerm`); where `τ = 1` and the angular weight is `0` or `1` it is the
-corresponding bridge (`cornerOne_eq_bridgeOne`, …). The Jacobian is positive off the vertex
-(`det_fderiv_cornerOne_pos`, …) by A4's polar formula along the circle and the ray through the
-point: the profile is monotone, and the angle is strictly monotone along the circles because the
-bridge angles are (`CompactFoldEuclidAngles`), the weights move in the right direction and the
-bridge angles are ordered. The wall identities `corner ∘ refl = conj ∘ corner` hold where the
-angular weights are constant on both points (`cornerOne_refl_one`, …).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -33,7 +8,7 @@ noncomputable section
 open Complex Filter
 open scoped ComplexConjugate ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 def innerRadial (p : ℕ) (a b r₀ d : ℝ) : ℝ :=
   (1 - coneStep a b d) * d ^ p / 2 + coneStep a b d * (3 / 2 + EuclidShape.profileSlope * (d - r₀))
@@ -202,7 +177,6 @@ theorem contDiffAt_cornerOne (a b β β' : ℝ) {z : ℂ} (hz1 : z ∈ σ.domOne
   exact contDiffAt_const.add ((hof.contDiffAt.comp z hS).mul
     (((hof.contDiffAt.comp z hΘ).mul contDiffAt_const).cexp))
 
-
 theorem one_le_p₁ : 1 ≤ σ.p₁ := le_trans (by norm_num) σ.two_le_p₁
 
 theorem one_le_p₂ : 1 ≤ σ.p₂ := le_trans (by norm_num) σ.two_le_p₂
@@ -343,7 +317,6 @@ theorem det_fderiv_cornerOne_pos {a b β β' : ℝ} (hab : a < b) (hb : b ≤ 1)
   have hS0 := innerRadial_pos (p := σ.p₁) (a := a) (b := b) σ.radOne_lt_one hd
   exact det_pos_of_polar (by positivity) key (by positivity)
 
-
 theorem conj_polar (c S Θ : ℝ) :
     conj ((c : ℂ) + (S : ℂ) * exp ((Θ : ℂ) * I)) =
       (c : ℂ) + (S : ℂ) * exp (((-Θ : ℝ) : ℂ) * I) := by
@@ -428,7 +401,6 @@ theorem cornerOne_refl_two (a b β β' : ℝ) {z : ℂ} (hψ : 0 < ‖σ.rotOne 
     · rw [h3, h4]
       linear_combination 2 * (1 - coneStep a b ‖z - σ.vertexOne‖) * hp
   rw [cornerOne, cornerOne, hn, hΘ, exp_two_pi_sub, conj_polar]
-
 
 def angleCornerTwo (a b β β' : ℝ) (z : ℂ) : ℝ :=
   (1 - coneStep a b ‖z - σ.vertexTwo‖) * (σ.p₂ * σ.psiTwo z) +
@@ -633,7 +605,6 @@ theorem cornerTwo_refl_zero (a b β β' : ℝ) {z : ℂ} (hψ : 0 < ‖σ.rotTwo
     · rw [h3, h4]
       linear_combination 2 * (1 - coneStep a b ‖z - σ.vertexTwo‖) * hp
   rw [cornerTwo, cornerTwo, hn, hΘ, exp_two_pi_sub, conj_polar]
-
 
 def blendThree (w δ : ℝ) (z : ℂ) : ℝ :=
   w * (2 * discAngle z / σ.θ₃ - 1) + w / δ * (σ.canon 1 z - σ.canon 0 z)
@@ -912,4 +883,4 @@ theorem cornerThree_refl_one (a b w δ : ℝ) {z : ℂ} (hψ : 0 < ‖z‖ + z.r
 
 end EuclidShape
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

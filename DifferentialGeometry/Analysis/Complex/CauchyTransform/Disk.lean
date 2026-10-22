@@ -322,35 +322,26 @@ private theorem norm_cauchyLinearMap_le (a : ℂ) (R : ℝ) (hR : 0 < R)
   apply (ContinuousMap.norm_le _ (by positivity)).mpr
   exact norm_cauchyIntegral_le hR f
 
-/-- The disk Cauchy integral on continuous normed-space-valued functions, with the literal
-Lebesgue measure on the closed disk. Its continuity follows from the singular-kernel
-Hölder estimate; no differentiability or right-inverse assertion is part of this definition. -/
 def diskCauchyTransform (a : ℂ) (R : ℝ) (hR : 0 < R) :
     C(closedBall a R, F) →L[ℂ] C(closedBall a R, F) :=
   (cauchyLinearMap a R hR).mkContinuous (4 * R) (norm_cauchyLinearMap_le a R hR)
 
-
-/-- The defining integral uses the explicit comap of ambient Lebesgue measure. -/
 theorem diskCauchyTransform_apply (a : ℂ) (R : ℝ) (hR : 0 < R)
     (f : C(closedBall a R, F)) (z : closedBall a R) :
     diskCauchyTransform a R hR f z =
       (Real.pi : ℂ)⁻¹ • ∫ w : closedBall a R, ((z : ℂ) - (w : ℂ))⁻¹ • f w
         ∂(volume.comap ((↑) : closedBall a R → ℂ)) := rfl
 
-/-- The disk Cauchy operator has norm at most four times the radius. -/
 theorem norm_diskCauchyTransform_le (a : ℂ) (R : ℝ) (hR : 0 < R) :
     ‖diskCauchyTransform (F := F) a R hR‖ ≤ 4 * R :=
   LinearMap.mkContinuous_norm_le _ (by positivity) _
 
-/-- A quantitative one-half Hölder estimate, valid through the boundary of the disk. -/
 theorem diskCauchyTransform_sub_le (a : ℂ) (R : ℝ) (hR : 0 < R)
     (f : C(closedBall a R, F)) (z w : closedBall a R) :
     ‖diskCauchyTransform a R hR f z - diskCauchyTransform a R hR f w‖ ≤
       16 * Real.sqrt R * ‖f‖ * Real.sqrt ‖(z : ℂ) - (w : ℂ)‖ :=
   norm_cauchyIntegral_sub_le hR f z w
 
-
-/-- The inverse-distance kernel is integrable on the disk, with its uniform radius bound. -/
 theorem integrable_disk_inverse_kernel_and_bound {a : ℂ} {R : ℝ} (hR : 0 < R)
     (z : closedBall a R) :
     Integrable (fun w : closedBall a R => ‖(z : ℂ) - w‖⁻¹)
@@ -359,7 +350,6 @@ theorem integrable_disk_inverse_kernel_and_bound {a : ℂ} {R : ℝ} (hR : 0 < R
         ∂(volume.comap ((↑) : closedBall a R → ℂ))) ≤ 4 * Real.pi * R :=
   kernel_one_integrable_bound hR z
 
-/-- The three-halves-distance kernel is integrable on the disk, with its uniform bound. -/
 theorem integrable_disk_three_halves_kernel_and_bound {a : ℂ} {R : ℝ} (hR : 0 < R)
     (z : closedBall a R) :
     Integrable (fun w : closedBall a R => ‖(z : ℂ) - w‖ ^ (-(3 / 2 : ℝ)))
@@ -369,7 +359,6 @@ theorem integrable_disk_three_halves_kernel_and_bound {a : ℂ} {R : ℝ} (hR : 
         4 * Real.pi * Real.sqrt (2 * R) :=
   kernel_three_halves_integrable_bound hR z
 
-/-- A one-half Hölder difference estimate for the inverse kernel away from its poles. -/
 theorem norm_inv_sub_le_sqrt {x y : ℂ} (hx : x ≠ 0) (hy : y ≠ 0) :
     ‖x⁻¹ - y⁻¹‖ ≤ Real.sqrt (2 * ‖x - y‖) *
       (‖x‖ ^ (-(3 / 2 : ℝ)) + ‖y‖ ^ (-(3 / 2 : ℝ))) :=

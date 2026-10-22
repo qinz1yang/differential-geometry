@@ -2,41 +2,17 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Assembl
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyCycleSeamSides
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 
-/-!
-# FC42 packet H1 (part a): handle points, the rim sectors, vertical propagation
-
-Lane ASM-CYC2, review 40 §4.2. For a certificate handle `H = D.handle h`:
-
-* rim circles: `handle_rim_mem_target`, `handle_rim_mem_region`; every point of the handle image
-  lies in the domain of the circle region along the vertical face (`handle_vertical_mem_domain`);
-* **the rim sector `{y = 0, x ≤ 0}` is face** (`rimChart_mem_face`): the chart image of that
-  closed half-plane is connected, lies in the model-boundary image of the rim's vertex (the open
-  handle sector sits above it) and contains the rim circle, so by ASM-CYC3's
-  `subset_face_of_isPreconnected` it lies in the face `handleFace h b`; off the circle region such a
-  point lies on an end disk of `H` itself (`exists_endDisk_of_rimChart`: face partition + the full
-  rim chart);
-* **no third piece at a vertical point in the region** (`false_of_vertical_mem_region_of_piece`) and
-  at an end-disk point (`false_of_endDisk_of_piece`): the half-space normal forms of G1 for the
-  handle, the vertex and (depth one) the circle region, the corner germ of G2 for the third piece;
-  depth zero and corner fibres by density and the full rim chart;
-* **vertical propagation** `handle_vertical_subset_region` (review 40 §4.2): the vertical face lies
-  in the circle region. Along each vertical segment `t ↦ H (x, t)` the set of times in the region is
-  closed (the region is closed in the domain), contains `0` and `1` (rim circles), is open at `0`,
-  `1` (rim chart sectors: a vertical point on `{y = 0, x < 0}` would be an end-disk point) and at
-  interior times (the boundary criterion of G1, the cover, and no third piece), hence everything.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 local instance diskChartsH1_ASMCYC2 : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
@@ -48,13 +24,10 @@ namespace DecompositionCertificate
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} (D : DecompositionCertificate W E)
 
-/-! ## Rim circles -/
-
 theorem rimChart_zero_mem_source (h : Fin D.handleCount) (b : Bool) (c : Circle) :
     ((c, ((0 : ℝ), (0 : ℝ))) : Circle × (ℝ × ℝ)) ∈ (D.rimChart h b).source :=
   (D.rim_source h b).mpr (by simp [rimBox])
 
-/-- A rim point of a handle is the chart image of a centre point. -/
 theorem exists_rimChart_eq_handle_rim (h : Fin D.handleCount) (b : Bool) {x : ClosedCell 2}
     (hx : x ∈ diskRim) :
     ∃ c : Circle, D.rimChart h b (c, ((0 : ℝ), (0 : ℝ))) = (D.handle h).map (x, iccEnd b) := by
@@ -79,7 +52,6 @@ theorem handle_rim_mem_region (h : Fin D.handleCount) (b : Bool) {x : ClosedCell
   rw [← hc]
   exact (D.rim_region h b (D.rimChart_zero_mem_source h b c)).mpr ⟨le_rfl, le_rfl⟩
 
-/-- The vertical segments lie in the domain of the circle region (whole fibres). -/
 theorem handle_vertical_mem_domain (h : Fin D.handleCount) {x : ClosedCell 2} (hx : x ∈ diskRim)
     (t : Icc (0 : ℝ) 1) : (D.handle h).map (x, t) ∈ D.circ.domain := by
   obtain ⟨b, hb⟩ := D.vertical_fibre h t
@@ -90,7 +62,6 @@ theorem handle_vertical_mem_domain (h : Fin D.handleCount) {x : ClosedCell 2} (h
   rw [← hw]
   exact w.2
 
-/-- Two points of a handle with different times are different. -/
 theorem handle_map_ne_of_time_ne (h : Fin D.handleCount) {p q : ClosedCell 2 × Icc (0 : ℝ) 1}
     (hpq : (p.2 : ℝ) ≠ q.2) : (D.handle h).map p ≠ (D.handle h).map q := fun he =>
   hpq (congrArg (fun r : ClosedCell 2 × Icc (0 : ℝ) 1 => (r.2 : ℝ)) ((D.handle h).injective he))
@@ -99,7 +70,6 @@ theorem iccEnd_val_mem (b : Bool) : ((iccEnd b : Icc (0 : ℝ) 1) : ℝ) = 0 ∨
     ((iccEnd b : Icc (0 : ℝ) 1) : ℝ) = 1 := by
   cases b <;> simp [iccEnd]
 
-/-- An end-disk point is not a point of interior time. -/
 theorem handle_endDisk_ne_interior_time (h : Fin D.handleCount) (b : Bool) {x : ClosedCell 2}
     {t : Icc (0 : ℝ) 1} (ht0 : 0 < (t : ℝ)) (ht1 : (t : ℝ) < 1) :
     (D.handle h).map (x, t) ∉ (D.handle h).endDisk b := by
@@ -111,9 +81,6 @@ theorem handle_endDisk_ne_interior_time (h : Fin D.handleCount) (b : Bool) {x : 
   · rw [h1]
     exact ht1.ne'
 
-/-! ## The sector `{y = 0, x ≤ 0}` of a rim chart -/
-
-/-- **The lower sector boundary of a rim chart is face.** -/
 theorem rimChart_mem_face (h : Fin D.handleCount) (b : Bool) {p : Circle × (ℝ × ℝ)}
     (hp : p ∈ (D.rimChart h b).source) (hy : p.2.2 = 0) (hx : p.2.1 ≤ 0) :
     D.rimChart h b p ∈ D.face (D.handleFace h b) := by
@@ -135,7 +102,6 @@ theorem rimChart_mem_face (h : Fin D.handleCount) (b : Bool) {p : Circle × (ℝ
     exact isPreconnected_univ.prod (isPreconnected_Ioc.prod isPreconnected_singleton)
   have hSigc : IsPreconnected (D.rimChart h b '' Q) :=
     hQc.image _ ((D.rimChart h b).toOpenPartialHomeomorph.continuousOn.mono fun q hq => hq.1)
-  -- the sector lies in the model-boundary image of the vertex
   have hSigB : D.rimChart h b '' Q ⊆ (D.vertex (D.faceOwner f₀)).boundaryImage := by
     rintro _ ⟨q, ⟨hq, hq2, hq1⟩, rfl⟩
     rw [hown]
@@ -148,7 +114,6 @@ theorem rimChart_mem_face (h : Fin D.handleCount) (b : Bool) {p : Circle × (ℝ
       have hI := (D.vertex (D.handleEnd h b)).piece.toPieceFold.map_mem_interior_range hmint
       change (D.vertex (D.handleEnd h b)).piece.map m ∈ _ at hI
       rw [hm] at hI
-      -- points just above `q`, in the open handle sector, are still in the vertex interior
       set U := (D.rimChart h b).source ∩
         (D.rimChart h b) ⁻¹' interior (range (D.vertex (D.handleEnd h b)).piece.map) with hU
       have hUo : IsOpen U :=
@@ -176,7 +141,6 @@ theorem rimChart_mem_face (h : Fin D.handleCount) (b : Bool) {p : Circle × (ℝ
       rw [Vertex.image_eq_range_piece] at hd
       exact Set.disjoint_left.mp hd hδU.2 hHint
     · exact ⟨m, ((𝓡∂ 3).isBoundaryPoint_iff_not_isInteriorPoint m).mpr hmint, hm⟩
-  -- the rim circle point of the sector is in the face
   have hz₀Q : ((p.1, ((0 : ℝ), (0 : ℝ))) : Circle × (ℝ × ℝ)) ∈ Q :=
     ⟨D.rimChart_zero_mem_source h b p.1, rfl, le_rfl⟩
   have hz₀f : D.rimChart h b (p.1, ((0 : ℝ), (0 : ℝ))) ∈ D.face f₀ := by
@@ -189,7 +153,6 @@ theorem rimChart_mem_face (h : Fin D.handleCount) (b : Bool) {p : Circle × (ℝ
     exact D.handleEnd_face h b ⟨z, rfl⟩
   exact D.subset_face_of_isPreconnected f₀ hSigc hSigB ⟨_, hz₀Q, rfl⟩ hz₀f ⟨p, ⟨hp, hy, hx⟩, rfl⟩
 
-/-- **Off the region, the lower sector boundary is an end disk of the rim's own handle.** -/
 theorem exists_endDisk_of_rimChart (h : Fin D.handleCount) (b : Bool) {p : Circle × (ℝ × ℝ)}
     (hp : p ∈ (D.rimChart h b).source) (hy : p.2.2 = 0) (hx : p.2.1 < 0) :
     ∃ b', D.rimChart h b p ∈ (D.handle h).endDisk b' := by
@@ -217,15 +180,12 @@ theorem exists_endDisk_of_rimChart (h : Fin D.handleCount) (b : Bool) {p : Circl
       exact Or.inr hl
     exact (hnR this.2).elim
 
-/-! ## No third piece at vertical and end-disk points -/
-
 section ThirdPiece
 
 variable {E' H' M' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [FiniteDimensional ℝ E']
   [TopologicalSpace H'] {I : ModelWithCorners ℝ E' H'} [TopologicalSpace M'] [ChartedSpace H' M']
   [IsManifold I ∞ M'] {F : M' → W.Carrier}
 
-/-- **No third piece at a vertical point in the circle region.** -/
 theorem false_of_vertical_mem_region_of_piece (hdim : Module.finrank ℝ E' = 3)
     (hF : ContMDiff I W.model ∞ F) (hbij : ∀ q, Bijective (mfderiv I W.model F q))
     (h : Fin D.handleCount) {x : ClosedCell 2} (hx : x ∈ diskRim) {t : Icc (0 : ℝ) 1}
@@ -249,7 +209,6 @@ theorem false_of_vertical_mem_region_of_piece (hdim : Module.finrank ℝ E' = 3)
     · exact Set.disjoint_left.mp (D.disjoint_handle_rimChart_target h'' b'' h (Ne.symm hh))
         ⟨(x, t), rfl⟩ hT
 
-/-- **No third piece at an end-disk point** (interior of the disk). -/
 theorem false_of_endDisk_of_piece (hdim : Module.finrank ℝ E' = 3)
     (hF : ContMDiff I W.model ∞ F) (hbij : ∀ q, Bijective (mfderiv I W.model F q))
     (h : Fin D.handleCount) {x : ClosedCell 2} (hx : x ∉ diskRim) (b : Bool)
@@ -269,9 +228,6 @@ theorem false_of_endDisk_of_piece (hdim : Module.finrank ℝ E' = 3)
 
 end ThirdPiece
 
-/-! ## Vertical propagation -/
-
-/-- The union of all pieces other than the handle `h` and the circle region. -/
 def otherPieces (h : Fin D.handleCount) : Set W.Carrier :=
   (⋃ k, (D.vertex k).image) ∪ (⋃ (h' : Fin D.handleCount) (_ : h' ≠ h), range (D.handle h').map) ∪
     ⋃ e, range (D.edgeCircle e).piece.map
@@ -284,7 +240,6 @@ theorem isClosed_otherPieces (h : Fin D.handleCount) : IsClosed (D.otherPieces h
   rw [Vertex.image_eq_range_piece]
   exact (D.vertex k).piece.isClosed_range
 
-/-- A vertical point off the region (inside the domain) is a point of another piece. -/
 theorem vertical_mem_otherPieces (h : Fin D.handleCount) {x : ClosedCell 2} (hx : x ∈ diskRim)
     (t : Icc (0 : ℝ) 1) (hR : (D.handle h).map (x, t) ∉ D.circ.region) :
     (D.handle h).map (x, t) ∈ D.otherPieces h := by
@@ -322,7 +277,6 @@ theorem vertical_mem_otherPieces (h : Fin D.handleCount) {x : ClosedCell 2} (hx 
     handle_isBoundaryPoint_iff.mpr (Or.inl hx)
   exact (D.handle h).map_not_mem_interior_range hb hint
 
-/-- No third piece at a vertical point in the region: the other pieces avoid it. -/
 theorem false_of_vertical_mem_otherPieces (h : Fin D.handleCount) {x : ClosedCell 2}
     (hx : x ∈ diskRim) {t : Icc (0 : ℝ) 1} (ht0 : 0 < (t : ℝ)) (ht1 : (t : ℝ) < 1)
     (hR : (D.handle h).map (x, t) ∈ D.circ.region)
@@ -348,7 +302,6 @@ theorem false_of_vertical_mem_otherPieces (h : Fin D.handleCount) {x : ClosedCel
       (D.edgeCircle e).piece.smooth (D.edgeCircle e).piece.mfderiv_bijective h hx ht0 ht1 hR he
       (D.edgeCircle_handle_disjoint e h).symm (D.circ_edgeCircle_disjoint e)
 
-/-- Near a rim, the vertical segment stays in the circle region (the sectors of the rim chart). -/
 theorem mem_nhds_of_rim_vertical (h : Fin D.handleCount) (b : Bool) {x₀ : ClosedCell 2}
     (hx₀ : x₀ ∈ diskRim) :
     {t : Icc (0 : ℝ) 1 | (D.handle h).map (x₀, t) ∈ D.circ.region} ∈ 𝓝 (iccEnd b) := by
@@ -393,7 +346,6 @@ theorem mem_nhds_of_rim_vertical (h : Fin D.handleCount) (b : Bool) {x₀ : Clos
     · rw [← hpz]
       exact (D.rim_region h b hp).mpr ⟨hxz.ge, hy0⟩
 
-/-- **H1, vertical propagation** (review 40 §4.2). -/
 theorem handle_vertical_subset_region (h : Fin D.handleCount) :
     (D.handle h).vertical ⊆ D.circ.region := by
   rintro _ ⟨⟨x₀, t₀⟩, ⟨hx₀, -⟩, rfl⟩
@@ -401,7 +353,6 @@ theorem handle_vertical_subset_region (h : Fin D.handleCount) :
   have hγc : Continuous γ :=
     (D.handle h).smooth.continuous.comp (continuous_const.prodMk continuous_id)
   set S : Set (Icc (0 : ℝ) 1) := {t | γ t ∈ D.circ.region} with hS
-  -- closed
   have hSc : IsClosed S := by
     set γ' : Icc (0 : ℝ) 1 → D.circ.domain := fun t => ⟨γ t, D.handle_vertical_mem_domain h hx₀ t⟩
     have hγ'c : Continuous γ' := hγc.subtype_mk _
@@ -417,12 +368,11 @@ theorem handle_vertical_subset_region (h : Fin D.handleCount) :
         exact ⟨γ' t, ht, rfl⟩
     rw [hS']
     exact D.circ.cornerBase_compact.isClosed.preimage (D.circ.proj.continuous.comp hγ'c)
-  -- open
   have hSo : IsOpen S := by
     rw [isOpen_iff_mem_nhds]
     intro t ht
     rcases eq_endpoints_or_mem_Ioo_of_mem_Icc t.2 with h0 | h1 | hmid
-    · -- the start: the rim chart `(h, false)`
+    ·
       have ht' : t = iccEnd false := Subtype.ext (by simp [iccEnd, h0])
       exact ht' ▸ D.mem_nhds_of_rim_vertical h false hx₀
     · have ht' : t = iccEnd true := Subtype.ext (by simp [iccEnd, h1])
@@ -448,4 +398,4 @@ theorem handle_vertical_subset_region (h : Fin D.handleCount) :
 
 end DecompositionCertificate
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

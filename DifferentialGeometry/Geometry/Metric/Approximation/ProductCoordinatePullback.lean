@@ -6,7 +6,7 @@ set_option autoImplicit false
 open Set Filter Metric
 open scoped Topology
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 universe u v w z
 
@@ -72,4 +72,4 @@ theorem exists_product_limit_with_coordinate_pullback
       (g i).toFun ⟨((Φ (χ i)).toFun x.val).snd, hxg⟩))
     (e ((f (χ i)).toFun x))).trans (hdist hxg).le
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

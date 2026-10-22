@@ -295,7 +295,6 @@ theorem coframeConnectionForm_smul_one_apply (cov : CovariantDerivative I F V)
   rw [hd, LinearIsometryEquiv.apply_symm_apply, LinearIsometryEquiv.mvfderiv_symm_apply_one,
     neg_neg]
 
-
 variable [IsContMDiffRiemannianBundle I 1 F V]
 
 theorem IsMetricCompatible.coframeConnectionForm_mem_skewAdjoint
@@ -615,7 +614,6 @@ theorem orthonormalFrameConnectionForm_curveWithin_apply (cov : CovariantDerivat
         Q J t) ((NormedSpace.fromTangentSpace t).symm 1))) = _
   rw [ContinuousLinearMap.comp_apply, ← hd,
     cov.connector_mfderivWithin_curve ((hq w).mdifferentiableWithinAt (by simp))]
-
 
 omit [ContMDiffVectorBundle 1 F V I] [IsContMDiffRiemannianBundle I 1 F V] in
 theorem orthonormalFrameConnectionForm_fundamental_apply (cov : CovariantDerivative I F V) (hn : 1 ≤ n)

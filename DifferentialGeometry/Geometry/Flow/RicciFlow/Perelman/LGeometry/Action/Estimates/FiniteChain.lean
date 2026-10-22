@@ -7,7 +7,7 @@ open Set MeasureTheory
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
 open scoped Manifold ContDiff ENNReal BigOperators
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -76,4 +76,4 @@ theorem sum_lRegularizedAction_ge_of_curve_chain_separation
     Finset.sum_range_sub (fun k => t k ^ 3) n] at hlower
   exact (sub_le_sub_right hkin _).trans hlower
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

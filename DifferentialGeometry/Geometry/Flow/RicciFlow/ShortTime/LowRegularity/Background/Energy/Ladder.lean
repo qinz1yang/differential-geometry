@@ -7,7 +7,7 @@ noncomputable section
 open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal NNReal InnerProductSpace
 
-namespace DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Integral.Measure
@@ -164,6 +164,6 @@ theorem exists_galerkin_approximation_energy_five_bound_background
   exact ⟨hmode, hUcont, by simpa only [U] using hUderiv,
     by simpa only [U] using hUinit, Φ5, by simpa only [U] using hE5⟩
 
-end DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 end

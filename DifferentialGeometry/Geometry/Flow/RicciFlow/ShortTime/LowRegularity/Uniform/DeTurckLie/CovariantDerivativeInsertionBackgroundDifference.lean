@@ -10,7 +10,7 @@ set_option backward.isDefEq.respectTransparency false
 open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
-namespace DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.L2
@@ -48,7 +48,7 @@ private theorem connLow_self_zero
     funext i
     exact (tangentSpaceModelContinuousLinearEquiv (I := I) x).apply_symm_apply (m i)]
   rw [connectionDifferenceLoweredCc_unitModel_apply]
-  rw [PDE.DeTurck.connectionDifference_self]
+  rw [RicciFlow.DeTurck.connectionDifference_self]
   simp
 
 private theorem norm_add_sq_le
@@ -373,6 +373,6 @@ theorem exists_uniform_deTurckLieCovariantDerivativeInsertionField_background_di
       symm
       simp only [B, Real.sq_sqrt (hQ R), Q]
 
-end DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 end

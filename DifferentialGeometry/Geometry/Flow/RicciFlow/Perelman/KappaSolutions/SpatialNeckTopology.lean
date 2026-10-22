@@ -10,7 +10,7 @@ noncomputable section
 open Manifold Set
 open scoped Manifold ContDiff _root_.Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 private local instance spatialTopologySphereDimension :
     Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
@@ -166,4 +166,4 @@ theorem compact_end_sides_of_homotopic_disjoint
 
 end SpatialNeckWitness
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

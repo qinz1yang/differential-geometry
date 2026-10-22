@@ -4,7 +4,6 @@ import Mathlib.Tactic.Ring
 
 noncomputable section
 
-
 open scoped BigOperators
 
 namespace DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients.LieCorrectionZeroNormalForm
@@ -1275,7 +1274,6 @@ private lemma nf_V0_h28 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     (fun b _ => Finset.sum_congr rfl (fun c _ => Finset.sum_congr rfl (fun d _ => ?_))))
   ring
 
-
 theorem zero_order_vector_correction_normal_form {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     (dg dig ga0 ga1 gbg gb f3 : Fin n → Fin n → Fin n → ℝ)
     (ddg dga0 dga1 dgbg dgb : Fin n → Fin n → Fin n → Fin n → ℝ)
@@ -1511,6 +1509,5 @@ theorem zero_order_vector_correction_normal_form {n : ℕ} (ig cg f : Fin n → 
       f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs
       hf3s hgbs hdgbs hdigs hcol hga1e hdga1e hdige hgbe hdgbe i j
   exact h1.trans h2
-
 
 end DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients.LieCorrectionZeroNormalForm

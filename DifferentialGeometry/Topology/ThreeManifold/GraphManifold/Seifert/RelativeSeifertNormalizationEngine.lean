@@ -3,28 +3,6 @@ import DifferentialGeometry.Topology.ThreeManifold.CutCapIncidenceCycleRank
 import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.FiniteLawInstances
 import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.FiniteLaws
 
-/-!
-# The descent engine of the relative normalisation
-
-Lane BR, tier R1 (design `handoffs/20261004-design-br-relative-normalisation.md` §4). Stages of
-any type `S` carry a closed connected oriented manifold `carrier s`, a measure `μ s : ℕ`, a type
-`prot s` of protected seams and a predicate `pred s` on them. An `Expansion carrier X prot pred G s`
-records a finite family of stages, indexed by an arbitrary type with a complete duplicate-free
-enumeration (so equal factors are never merged), all satisfying `G`, a count `b` of extra summands
-`X` (the `S² × S¹` correction), an oriented diffeomorphism from
-`(#ᵢ carrier (stage i)) # (#^b X)` to `carrier s`, and an equivalence of the protected seams of `s`
-with the disjoint union of those of the stages that preserves `pred`.
-
-Expansions compose (`Expansion.bind`): indices form a sigma type, enumerations are flattened,
-counts add, and the reconstruction uses `finiteConnectedSum_map_flatten` (a connected sum of
-connected sums is the connected sum of the concatenation) and a permutation moving the extra
-summands to the end (`perm_flatten_map_append_replicate`). A step oracle giving, for every
-non-terminal stage, an expansion into stages of strictly smaller measure yields by strong induction
-on `μ` an expansion of every stage into terminal stages (`exists_terminalExpansion`). Merges and
-absorbs are one-stage steps with `b = 0`; a surgery step has one stage per capped component and
-`b` its incidence cycle rank.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -32,7 +10,7 @@ open DifferentialGeometry DifferentialGeometry.Topology
 
 universe u v w
 
-namespace GC.Seifert.RelativeNormalization
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization
 
 local macro "OIso " A:term:max ppSpace B:term:max : term =>
   `(Nonempty (ClosedOrientedManifold.OrientedDiffeomorph
@@ -209,4 +187,4 @@ theorem exists_terminalExpansion (μ : S → ℕ) (Terminal : S → Prop)
     obtain ⟨E⟩ := step s hs
     exact ⟨E.bind fun i => Classical.choice (ih _ (hn ▸ E.good i) _ rfl)⟩
 
-end GC.Seifert.RelativeNormalization
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization

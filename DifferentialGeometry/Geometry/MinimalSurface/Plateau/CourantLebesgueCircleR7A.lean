@@ -3,15 +3,6 @@ import Mathlib.Topology.Instances.AddCircle.Real
 import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.Basic
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.WeaklyMonotoneLimitR7A
 
-/-!
-# S-MY-R7A G2（一维部分）：三点归一 + weakly monotone once 边界参数化的 lift 增量 / 振幅
-
-`increment_small_R7A`：`ψ` 单调、`+1` 周期，三个标记点的像（模 1）分离 `≥ g₀`、域内标记点分离 `≥ g₀`；
-短区间端点像近 ⇒ lift 增量小（"长弧"一侧会塞进两个标记点的像）。
-`wmo_oscillation_R7A`：`σ` weakly monotone once（单调或反单调 lift）+ 三点固定 ⇒ 短区间上 `σ` 的振幅
-`≤ 2ε`（反单调情形取 `ψ ↦ −ψ`、标记点像取 `−x`）。纯圆周论证，不用 crosscut 拓扑。
--/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -20,7 +11,6 @@ open DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry
 
-/-- `ψ (t + k) = ψ t + k`（整数 `k`）。 -/
 theorem lift_add_int_R7A {ψ : ℝ → ℝ} (hψp : ∀ t, ψ (t + 1) = ψ t + 1) (t : ℝ) (k : ℤ) :
     ψ (t + k) = ψ t + k := by
   induction k using Int.induction_on with
@@ -36,9 +26,6 @@ theorem lift_add_int_R7A {ψ : ℝ → ℝ} (hψp : ∀ t, ψ (t + 1) = ψ t + 1
     rw [h1, ih] at h
     linarith
 
-/-- **1D 引理**：`ψ` 单调、`+1` 周期，三个标记点的像（模 1）分离 `≥ g₀`，域内标记点分离 `≥ g₀`；
-短区间 `[a, b]`（长 `< g₀`）的端点像在圆周上近（`< ε < g₀`）⇒ lift 增量 `ψ b − ψ a ≤ ε`（
-只可能是"短弧"，不可能是"长弧"——长弧一侧会塞进两个标记点的像）。 -/
 theorem increment_small_R7A {ψ : ℝ → ℝ} (hψm : Monotone ψ) (hψp : ∀ t, ψ (t + 1) = ψ t + 1)
     {x c : Fin 3 → ℝ} {g₀ : ℝ} (hg₀ : g₀ ≤ 1 / 4)
     (hx : ∀ i j, i ≠ j → ∀ m : ℤ, g₀ ≤ |x i - x j - m|)
@@ -68,7 +55,6 @@ theorem increment_small_R7A {ψ : ℝ → ℝ} (hψm : Monotone ψ) (hψp : ∀ 
       have := hn'.1
       simp only [Int.cast_one] at this
       linarith
-    -- 每个标记点在 `[a, a + 1)` 的代表
     let k : Fin 3 → ℤ := fun j => ⌈a - x j⌉
     let y : Fin 3 → ℝ := fun j => x j + k j
     have hya : ∀ j, a ≤ y j := fun j => by
@@ -88,14 +74,12 @@ theorem increment_small_R7A {ψ : ℝ → ℝ} (hψm : Monotone ψ) (hψp : ∀ 
       convert this using 2
       push_cast
       ring
-    -- 两个标记点同落在 `[a, b]`：不可能
     have hS : ∀ i j, i ≠ j → y i ≤ b → y j ≤ b → False := fun i j hij hi hj => by
       have h := hysep i j hij
       have h1 := hya i
       have h2 := hya j
       have : |y i - y j| ≤ b - a := abs_le.mpr ⟨by linarith, by linarith⟩
       linarith
-    -- 两个标记点同落在 `[b, a + 1)`：lift 增量 `≤ 1 − (ψ b − ψ a) < ε`，但像分离
     have hT : ∀ i j, i ≠ j → b ≤ y i → y i ≤ y j → False := fun i j hij hi hij' => by
       have h1 : ψ b ≤ ψ (y i) := hψm hi
       have h2 : ψ (y i) ≤ ψ (y j) := hψm hij'
@@ -126,14 +110,12 @@ theorem increment_small_R7A {ψ : ℝ → ℝ} (hψm : Monotone ψ) (hψp : ∀ 
     · exact hT' 0 1 (by decide) h0 h1
     · exact hT' 0 1 (by decide) h0 h1
 
-/-- 圆周上相等的实数代表差整数。 -/
 theorem exists_int_of_coe_eq_R7A {a b : ℝ} (h : (a : loopCircle) = (b : loopCircle)) :
     ∃ m : ℤ, b = a + m := by
   have h' := (QuotientAddGroup.eq (s := AddSubgroup.zmultiples (1 : ℝ))).mp h
   obtain ⟨m, hm⟩ := AddSubgroup.mem_zmultiples_iff.mp h'
   exact ⟨m, by simp only [zsmul_eq_mul, mul_one] at hm; linarith⟩
 
-/-- 圆周范数 `≤` 实数绝对值（对任意整数平移）。 -/
 theorem norm_coe_le_abs_sub_int_R7A (r : ℝ) (m : ℤ) : ‖(r : loopCircle)‖ ≤ |r - m| := by
   have h : (r : loopCircle) = ((r - m : ℝ) : loopCircle) := by
     rw [AddCircle.coe_sub]
@@ -145,8 +127,6 @@ theorem norm_coe_le_abs_sub_int_R7A (r : ℝ) (m : ℤ) : ‖(r : loopCircle)‖
 theorem norm_coe_le_abs_R7A (r : ℝ) : ‖(r : loopCircle)‖ ≤ |r| := by
   simpa using norm_coe_le_abs_sub_int_R7A r 0
 
-/-- **核心**：`σ` 的单调 lift `ψ`（`dist (σ x) (σ y) = ‖ψ y − ψ x‖`）+ 三点归一 + 短区间端点像近 ⇒
-整个短区间上 `σ` 的振幅 `≤ 2 ε`。 -/
 theorem equicontinuity_core_R7A {σ : C(loopCircle, loopCircle)} {ψ : ℝ → ℝ}
     (hψm : Monotone ψ) (hψp : ∀ t, ψ (t + 1) = ψ t + 1)
     (hdist : ∀ x y : ℝ, dist (σ (x : loopCircle)) (σ (y : loopCircle)) =
@@ -177,15 +157,12 @@ theorem equicontinuity_core_R7A {σ : C(loopCircle, loopCircle)} {ψ : ℝ → �
       exact add_le_add (hle t₁ ht₁) (hle t₂ ht₂)
     _ = 2 * ε := by ring
 
-/-- 圆周上两个实数代表的距离 = 差的圆周范数。 -/
 theorem dist_coe_eq_norm_R7A (a b : ℝ) :
     dist (a : loopCircle) (b : loopCircle) = ‖((b - a : ℝ) : loopCircle)‖ := by
   rw [dist_eq_norm, ← AddCircle.coe_sub, ← norm_neg, ← AddCircle.coe_neg]
   congr 2
   ring
 
-/-- **WMO 振幅引理**（G2 一维部分）：`σ` weakly monotone once、三个标记点固定（模 1）、分离 `≥ g₀`；
-短区间 `[a, b]`（长 `< g₀`）的端点像近（`< ε < g₀`）⇒ 区间上任两点像的距离 `≤ 2 ε`。 -/
 theorem wmo_oscillation_R7A {σ : C(loopCircle, loopCircle)} (hσ : IsWeaklyMonotoneOnce σ)
     {x : Fin 3 → ℝ} {g₀ : ℝ} (hg₀ : g₀ ≤ 1 / 4)
     (hx : ∀ i j, i ≠ j → ∀ m : ℤ, g₀ ≤ |x i - x j - m|)

@@ -1,32 +1,6 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.PhysicalWeightedMinimum
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.PhysicalWeightedMinimumPortC11P
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.RecentScalarCost
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalScalarBall
-
-/-!
-# S-CH11-FIX4 `PortC11P` port
-
-Module `Surgery.LGeometry.Action.DistinctPoleWeightedMinimum`.
-
-Source: donor file of the same relative path in the chapter-11 branch (ch11 HEAD a73e4bdbfd).
-Verbatim it does not elaborate against this tree (6 errors).  Elaboration-level repairs:
-* `exists_pos_clock_distance_lt_of_terminal_distance_lt` (donor l.119): `simpa only [G, S,
-  H.closedPrefixAt_metric] using hs` becomes `have hs' : riemannianEDistOf
-  ((H.closedPrefixAt t hpole).flow.base.metric s) p x < ENNReal.ofReal R := hs`,
-  `rw [H.closedPrefixAt_metric t hpole s] at hs'`, `exact hs'`.
-* `hsubDist` (donor l.209-211): `hcomp` named with its type, `ContinuousAt.comp` given
-  `(f := ..) (x := y)` (same repair as `PhysicalWeightedMinimum`).
-* `hshifted` (donor l.270): `hneg : -2 * v ^ 3 / r ^ 2 = -(2 * v ^ 3 / r ^ 2) := by ring` added to
-  the `linarith only` list (the two quotients are different atoms).
-* `hLaction` (donor l.303): `(mul_le_mul_left h).mp hh` becomes `le_of_mul_le_mul_left hh h`.
-* `hlower` (donor l.341-348): `rw [← hL] at hh` becomes `rw [show H.regularizedCost .. q = ↑L from
-  hL.symm] at hh` (the let-bound `C q` is not matched syntactically); the final `nlinarith` is
-  replaced by `h1 : (2 * r - 4 * v ^ 3 / r ^ 2) * v = 2 * r * v + 2 * v * (-2 * v ^ 3 / r ^ 2)`
-  (`by ring`), `rw [h1]`, `linarith only [hlowmul, hZle]`.
-* `hhi'` (donor l.579): `h12 : 12 * v ^ 3 / rho ^ 2 = 2 * (6 * v ^ 3 / rho ^ 2)` (`by ring`) and
-  `linarith only [hhi, haction, h12]` instead of `nlinarith only [hhi, haction]`.
-No statement, definition or proof idea is altered.  The module
-`Surgery.LGeometry.Action.DistinctPoleWeightedMinimum` is a shim re-exporting this file.
--/
 
 set_option autoImplicit false
 noncomputable section
@@ -35,7 +9,7 @@ open Set Filter
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 universe u
 
 private theorem lowerSemicontinuous_positive_affine_map
@@ -634,4 +608,4 @@ theorem exists_distinct_pole_initial_weighted_minimum_and_limit
     tendsto_of_tendsto_of_tendsto_of_le_of_le' hlowLimit hhighLimit
       (hbds.mono (fun _ h => h.2.1)) (hbds.mono (fun _ h => h.2.2))⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

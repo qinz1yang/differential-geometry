@@ -1,11 +1,12 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching.Evolution.Solution
+
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open scoped Manifold ContDiff BigOperators
 open DifferentialGeometry.Tensor0SBundle
@@ -265,4 +266,4 @@ theorem trace_free_ricci_norm_sq_heat_equation_of_first_trace_frame
       fin_cases i <;> fin_cases j <;> simp [DifferentialGeometry.Geometry.Curvature.ricciDiag3])
     h_lap hRel
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

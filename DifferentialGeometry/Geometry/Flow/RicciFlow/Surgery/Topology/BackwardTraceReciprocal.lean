@@ -9,7 +9,7 @@ open Set
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.BackwardPointTrace
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.BackwardPointTrace
 
 universe u
 variable {H : ObservedHistory.{u}}
@@ -133,7 +133,6 @@ theorem inv_max_scalar_initial_sub_incoming_terminal_le
     ((max q (metricScalarAt L.metric x))⁻¹)
   nlinarith
 
-
 end
 
 theorem inv_max_scalar_sub_incoming_terminal_le_on_time_window
@@ -181,4 +180,4 @@ theorem inv_max_scalar_sub_incoming_terminal_le_on_time_window
   dsimp only [B, restrictFirst] at htail
   nlinarith
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.BackwardPointTrace
+end DifferentialGeometry.RicciFlow.Surgery.Topology.BackwardPointTrace

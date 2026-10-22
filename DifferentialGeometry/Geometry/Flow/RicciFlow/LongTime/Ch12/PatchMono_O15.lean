@@ -2,26 +2,18 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PersistentHyperboli
 
 set_option autoImplicit false
 
-/-!
-# Monotonicity of persistent model patches (CH12-O15 G3)
-
-H5 (sheet-H3H5 §2) assembles finitely many single-model persistent families with one common
-start time `T' = max Tᵢ` and one common accuracy `α' = max αᵢ`.  A static patch for the old data
-remains a patch for the later start, the weaker accuracy and a larger domain.
--/
-
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology Set
-open Manifold GC.LongTime
+open DifferentialGeometry.RicciFlow.Surgery.Topology Set
+open Manifold DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff
 
 universe u
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 theorem persistentModelPatch_mono_O15 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {H : FiniteVolumeHyperbolicModel.{u}} {T T' : ℝ}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {H : FiniteVolumeHyperbolicModel.{u}} {T T' : ℝ}
     {α α' : ℝ → ℝ} {domain domain' : ℝ → TopologicalSpace.Opens H.Carrier}
     {f : (t : ℝ) → T ≤ t → H.Carrier → (postStage F.observation t).Carrier} {t₀ : ℝ}
     {x₀ : H.Carrier}
@@ -46,4 +38,4 @@ theorem persistentModelPatch_mono_O15 {P : OrientedThreeStage.{u}} {g : P.Metric
     pow_le_pow_left₀ (hα0 s hTs) (hα s hTs) 2
   exact div_le_div_of_nonneg_right hsq h0
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

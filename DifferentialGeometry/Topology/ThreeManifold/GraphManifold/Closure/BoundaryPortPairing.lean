@@ -1,27 +1,22 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.CarrierSum
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Presentation
 
-/-!
-Actual one-port boundary pairing and retained ports on an oriented disjoint carrier sum.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint
-open GC.Endpoint.CompactCarrier
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.Topology.ThreeManifold.CompactCarrier
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 variable (C D : CompactCarrier.{u}) (hC : C.kind = .withBoundary) (hD : D.kind = .withBoundary)
 variable [Nonempty C.Carrier] [Nonempty D.Carrier]
 variable {n : ℕ} (E1 : BoundaryTori C 1) (E2 : BoundaryTori D (n + 1))
-
 
 def boundaryPortLeftCollar :
     PartialDiffeomorph halfCollarModel (withBoundarySum C D hC hD).model
@@ -113,7 +108,6 @@ private theorem boundaryPortRightCollar_boundary (i : Fin (n + 1)) (t : Torus) :
   rw [withBoundarySum_boundary]
   exact Or.inr ⟨E2.collar i (t, halfZero), E2.boundary_zero i t, rfl⟩
 
-
 def boundaryPortRemaining : BoundaryTori (withBoundarySum C D hC hD) n where
   collar i := boundaryPortRightCollar C D hC hD E2 i.succ
   source_eq i := boundaryPortRightCollar_source C D hC hD E2 i.succ
@@ -137,7 +131,6 @@ omit [Nonempty C.Carrier] [Nonempty D.Carrier] in
 private theorem boundaryPortRightMap_embedding (i : Fin (n + 1)) :
     _root_.Topology.IsEmbedding (boundaryPortRightMap C D hC hD E2 i) :=
   _root_.Topology.IsEmbedding.inr.comp (E2.torusMap_isEmbedding i)
-
 
 def boundaryPortGluing (f : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus) :
     BoundaryGluing (withBoundarySum C D hC hD).Carrier (Fin 1) where
@@ -184,7 +177,6 @@ variable (f : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus)
 variable (hrev : ReversesBoundaryOrientation (withBoundarySum C D hC hD)
   (boundaryPortLeftCollar C D hC hD E1)
   (fun p => boundaryPortRightCollar C D hC hD E2 0 (f p.1, p.2)))
-
 
 theorem boundaryPortPairing_count :
     (boundaryPortPairing C D hC hD E1 E2 f hrev).count = 1 := rfl
@@ -315,4 +307,4 @@ theorem boundaryPortPairing_external_disjoint :
         ⟨boundaryPortRightMap_mem_target C D hC hD E2 0 t,
           hs ▸ boundaryPortRightMap_mem_target C D hC hD E2 i.succ s⟩
 
-end GC.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

@@ -1,45 +1,29 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyL1StandardFacts
 
-/-!
-# Chapter-14 assembly, item L1, group G3b: the cap chart as a partial diffeomorphism of `ℝ³`
-
-The cap chart `capMap b` (`AssemblyL1Standard.lean`: stereographic coordinate of the direction from
-the antipodal pole and the radial coordinate `‖x‖ - 1`; the cap `true` is the mirror image of the
-cap `false`) is a smooth partial diffeomorphism `capPD b` from the open half-space
-`{0 < ⟪x, capPole b⟫}` onto `{-1 < τ, ‖z‖ < 2}`, with inverse
-`capInv b (z, τ) = (1 + τ) • c⁻¹ z` (`c` the stereographic chart from the north pole, reflected for
-`b = true`). Consumed by the ball step T3 of lane ASM-L1b: the germs of the two-disk normalization
-G2 are `capPD b` followed by the inverse of the neck read in the ball.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold Manifold
 open scoped Manifold ContDiff Topology InnerProductSpace
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 local instance fact_finrank_three_ASML1bC :
     Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 
-/-- The inverse of the south cap chart. -/
 def southCapInv (q : EuclideanSpace ℝ (Fin 2) × ℝ) : EuclideanSpace ℝ (Fin 3) :=
   (1 + q.2) • ((DifferentialGeometry.Topology.Handle.stereoChart northPole).symm q.1 :
     EuclideanSpace ℝ (Fin 3))
 
-/-- The inverse of the cap chart `b`. -/
 def capInv (b : Bool) (q : EuclideanSpace ℝ (Fin 2) × ℝ) : EuclideanSpace ℝ (Fin 3) :=
   if b then reflectThree (southCapInv q) else southCapInv q
 
-/-- The source of the cap chart `b`: the open half-space of the pole `b`. -/
 def capSource (b : Bool) : Set (EuclideanSpace ℝ (Fin 3)) :=
   {x | 0 < ⟪x, ((capPole b : sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :
     EuclideanSpace ℝ (Fin 3))⟫_ℝ}
 
-/-- The target of the cap charts. -/
 def capTarget : Set (EuclideanSpace ℝ (Fin 2) × ℝ) := {q | -1 < q.2 ∧ ‖q.1‖ < 2}
 
 theorem isOpen_capSource (b : Bool) : IsOpen (capSource b) :=
@@ -60,7 +44,6 @@ theorem ne_zero_of_mem_capSource {b : Bool} {x : EuclideanSpace ℝ (Fin 3)}
   rintro rfl
   simp [capSource] at hx
 
-/-- The south cap source in terms of the direction: it is the open south hemisphere. -/
 theorem inner_sphereDirection_north_neg {x : EuclideanSpace ℝ (Fin 3)} (hx : x ∈ capSource false) :
     ⟪((DifferentialGeometry.Topology.Manifold.sphereDirection southPole x :
         sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) : EuclideanSpace ℝ (Fin 3)),
@@ -160,7 +143,6 @@ theorem southCapMap_southCapInv {q : EuclideanSpace ℝ (Fin 2) × ℝ} (hq : q 
   erw [hr]
   rw [norm_smul, norm_eq_of_mem_sphere, mul_one, Real.norm_of_nonneg h1.le, add_sub_cancel_left]
 
-/-- The cap source `true` is the mirror image of the cap source `false`. -/
 theorem mem_capSource_true_iff {x : EuclideanSpace ℝ (Fin 3)} :
     x ∈ capSource true ↔ reflectThree x ∈ capSource false := by
   change 0 < ⟪x, ((northPole : sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :
@@ -196,8 +178,6 @@ theorem capMap_capInv {b : Bool} {q : EuclideanSpace ℝ (Fin 2) × ℝ} (hq : q
   · exact southCapMap_southCapInv hq
   · change southCapMap (reflectThree (reflectThree (southCapInv q))) = q
     rw [reflectThree_reflectThree, southCapMap_southCapInv hq]
-
-/-! ## Smoothness -/
 
 theorem contDiffOn_southCapMap : ContDiffOn ℝ ∞ southCapMap (capSource false) := by
   have hdir : ContMDiffOn 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) (𝓡 2) ∞
@@ -243,7 +223,6 @@ theorem contDiff_capInv (b : Bool) : ContDiff ℝ ∞ (capInv b) := by
   · exact contDiff_southCapInv
   · exact reflectThree.toContinuousLinearEquiv.contDiff.comp contDiff_southCapInv
 
-/-- **The cap chart as a partial diffeomorphism of `ℝ³`.** -/
 def capPD (b : Bool) : PartialDiffeomorph 𝓘(ℝ, EuclideanSpace ℝ (Fin 3))
     𝓘(ℝ, EuclideanSpace ℝ (Fin 2) × ℝ) (EuclideanSpace ℝ (Fin 3))
     (EuclideanSpace ℝ (Fin 2) × ℝ) ∞ where
@@ -273,13 +252,11 @@ theorem capPD_source (b : Bool) : (capPD b).source = capSource b :=
 theorem capPD_target (b : Bool) : (capPD b).target = capTarget :=
   rfl
 
-/-- The cap region of the closed cell lies in the cap source. -/
 theorem val_mem_capSource_of_mem_neckCapRegion {ε : ℝ} {b : Bool} {x : ClosedCell 3}
     (hx : x ∈ neckCapRegion ε b) : (x : EuclideanSpace ℝ (Fin 3)) ∈ capSource b :=
   hx.2.1
 
-/-- The cap chart `true` is the cap chart `false` after the reflection. -/
 theorem capMap_true_eq_comp : capMap true = capMap false ∘ reflectThree :=
   rfl
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

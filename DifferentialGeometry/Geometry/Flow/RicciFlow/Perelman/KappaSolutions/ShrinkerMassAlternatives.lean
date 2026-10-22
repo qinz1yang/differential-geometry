@@ -3,7 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Shri
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle MeasureTheory
 open DifferentialGeometry.Geometry
@@ -134,4 +134,4 @@ theorem normalizedShrinkerMass_flatGaussianProduct_eq_one :
   rw [hcube, ← Real.rpow_add ha,
     show -((3 : ℕ) : ℝ) / 2 + (3 : ℝ) / 2 = 0 by norm_num, Real.rpow_zero]
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

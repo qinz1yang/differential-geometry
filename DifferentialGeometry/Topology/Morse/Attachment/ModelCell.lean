@@ -15,7 +15,6 @@ open Filter
 open DifferentialGeometry.Topology.Handle
 open scoped _root_.Topology
 
-
 noncomputable section
 
 namespace CellAttachment
@@ -404,7 +403,6 @@ private theorem one_add_sub_one_mul_sq_le {U β : ℝ} (hU : 1 ≤ U)
     (1 + (U - 1) * β) ^ 2 ≤ U ^ 2 := by
   have hbounds := one_add_sub_one_mul_mem_Icc hU hβ
   exact (sq_le_sq₀ hbounds.1 (le_trans zero_le_one hU)).2 hbounds.2
-
 
 def negIdx {n k : ℕ} (hk : k ≤ n) (i : Fin k) : Fin n :=
   Fin.castLE hk i
@@ -2209,7 +2207,6 @@ theorem modelFlow_norm_sq_le_add {n k : ℕ} (hk : k ≤ n) (ε : ℝ) (hε : 0 
       exact hposle
   nlinarith only [hnm, hnm1, hpos, hneg]
 
-
 def modelHandleMap {n k : ℕ} (hk : k ≤ n) (ε r : ℝ)
     (p : StandardHandle k (n - k)) : MorseModel n :=
   recombine hk
@@ -2461,7 +2458,6 @@ theorem modelFlow_mem_handle_of_up_le {n k : ℕ} (hk : k ≤ n) (c ε r : ℝ)
   · nlinarith only [hnorm, hL]
   · nlinarith only [hneg, hnorm, hnegeq, hL0]
 
-
 theorem modelHandleMap_mem {n k : ℕ} (hk : k ≤ n) (ε r : ℝ) (hε : 0 ≤ ε)
     (p : StandardHandle k (n - k)) :
     modelHandleMap hk ε r p ∈ modelHandle hk ε r := by
@@ -2625,7 +2621,6 @@ theorem modelLowerAttachingChartPoint_fix {n k : ℕ} (hk : k ≤ n) (ε : ℝ)
     rw [one_smul]
   rw [hsmul']
 
-
 theorem modelLowerAttachingChartPoint_mem_modelHandle_sublevel {n k : ℕ} (hk : k ≤ n)
     (c ε r : ℝ) (hε : 0 ≤ ε) {y : MorseModel n} (hpos : posPart hk y ≠ 0)
     (hneg : ‖negPart hk y‖ ≤ r) (hlo : 2 * ε ≤ ‖negPart hk y‖ ^ 2) :
@@ -2650,7 +2645,6 @@ theorem modelLowerAttachingChartPoint_mem_modelHandle_sublevel {n k : ℕ} (hk :
       nlinarith
   · rw [morseNormalForm_split hk c z, hn, hpnorm]
     nlinarith
-
 
 theorem modelHandle_meets_lower_sublevel {n k : ℕ} (hk : k ≤ n) (c ε r : ℝ) (hε : 0 < ε)
     (hr : r ≠ 0) :
@@ -3509,8 +3503,6 @@ theorem modelRoundedUnstretchDamped_mem_upper {n k : ℕ} (hk : k ≤ n) (c ε r
   rw [hf]
   nlinarith only [hposSq]
 
-
-
 theorem smoothCap_ge_sub {ε r δ t : ℝ} (hδ : 0 < δ) :
     r ^ 2 - δ ≤ smoothCap ε r δ t := by
   by_cases ht₁ : t ≤ r ^ 2 + 2 * ε - δ
@@ -3662,7 +3654,6 @@ theorem modelRoundedUnstretchDamped_norm_sq_le {n k : ℕ} (hk : k ≤ n) (ε r 
       exact hle')
   rw [hnormSq]
   nlinarith only [hneg2, hposSq]
-
 
 noncomputable def modelLevelDampedUnstretch {n k : ℕ} (hk : k ≤ n) (ε r δ : ℝ)
     (c η ε₀ : ℝ) (y : MorseModel n) : MorseModel n :=

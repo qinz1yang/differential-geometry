@@ -107,7 +107,6 @@ theorem maximalRegularityDuhamelMap_deriv_compLpL_dirichletHsInclusion
   rw [timeModeCoeff_compLpL_dirichletHsInclusion]
   rfl
 
-
 theorem maximalRegularityDuhamelMap_toFun_dirichletHsInclusion
     (hab : a ≤ b) (hT : 0 < T) (u₀ : DirichletHs g (b + 1))
     (f : timeL2 (DirichletHs g b) T) {t : ℝ} (ht : t ∈ Icc 0 T) :

@@ -58,7 +58,7 @@ theorem PointedCGHMaps.pointedlyIsometric_of_pointedlyIdentified
 end CheegerGromovCompactness
 end DifferentialGeometry
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Filter
 open DifferentialGeometry.CheegerGromovCompactness
@@ -251,14 +251,14 @@ theorem exists_canonicalSourceInput_of_derivNormSupOn
     exists_metricConvergenceData_canonicalSourceData (I := I) F hconv
   ⟨C, hC⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Filter
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology (ThreeModel ThreeSpace)
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery.Topology (ThreeModel ThreeSpace)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
   (MetricComparisonOn)
 open scoped _root_.Manifold ContDiff _root_.Topology
 
@@ -337,4 +337,4 @@ theorem exists_jet_bound_of_windowComparisonTowerInput
   filter_upwards [h K hK A hA order eta heta] with k hk
   exact ⟨hk.1, hk.2.some, fun a b hab s hs y hy => hk.2.some.close a b hab s hs y hy⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

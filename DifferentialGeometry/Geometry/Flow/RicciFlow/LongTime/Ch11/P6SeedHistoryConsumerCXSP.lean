@@ -4,26 +4,17 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SeedNeckCXSP
 
 set_option autoImplicit false
 
-/-!
-# CX-SPINE G2：任意实际 history stage 的 seed-tail / neck consumer
-
-ObservedHistory 的 stage 紧，但不必 connected。先从原 seed 球生产 component 内的
-最短段，再调用 G1 阈值与 G2 canonical cap/neck 几何。适用全部 stageAt 时刻；这里
-不把空间结论升级为 backward StrongNeck，也不宣称已证 Claim 2。
--/
-
 noncomputable section
 
 open Set DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- 无 supplied-segment / connected-stage 假设的实际 history high-tail producer。 -/
 theorem exists_history_seed_tail_CXSP
     {H : ObservedHistory.{u}} {t : Icc (0 : ℝ) H.horizon}
     {p x : (H.stageAt t).Carrier} {r A Kb : ℝ}
@@ -68,7 +59,6 @@ theorem exists_history_seed_tail_CXSP
   exact ⟨L, γ, s, hs, hstart, hend, hsmooth, hQ, hclosed, hopen,
     by simpa only [hend] using hdistend, hshort, htaildist⟩
 
-/-- 同一 history seed 球的 canonical supply 实际给 high segment 上的 SpatialNeck。 -/
 theorem exists_history_seed_neck_CXSP
     {H : ObservedHistory.{u}} {t : Icc (0 : ℝ) H.horizon}
     {p x : (H.stageAt t).Carrier} {r A Kb ε C1 C2 α : ℝ}
@@ -108,4 +98,4 @@ theorem exists_history_seed_neck_CXSP
         (hKb.trans (hhalf.le.trans hRy)))
   exact ⟨γ m, by simpa only [hstart] using hm, hRm, hneck⟩
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

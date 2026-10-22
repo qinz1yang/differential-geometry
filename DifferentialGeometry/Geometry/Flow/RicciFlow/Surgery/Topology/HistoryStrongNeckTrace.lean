@@ -10,7 +10,7 @@ open Set
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness (metricScalarAt_restrictOpen)
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 
@@ -131,4 +131,4 @@ theorem exists_backwardPointTrace_scalar_bounds_of_hasStrongNeckAt {eps : ℝ}
   rw [htime] at hmain
   exact hmain
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

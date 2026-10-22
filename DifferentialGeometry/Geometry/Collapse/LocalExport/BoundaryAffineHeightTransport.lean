@@ -8,51 +8,13 @@ import DifferentialGeometry.Geometry.Collapse.SublevelCore.ScaledMinimizingDirec
 import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
 import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Smoothness
 
-/-!
-# BCG02's differential clause: transport between the completion `W°` and the carrier `W` (BCG-7, G2)
-
-Blueprint 207B, BCG02 (`B:8889–8935`): the reference tests live on the completed interior
-`(W°, ĝ)` at the normalized metric `R_a⁻²ĝ` (circle/edge/slim `test` fields: the intrinsic geodesic of
-`gR = R⁻²ĝ` from `x` with unit initial vector `w` reaching the witness at time `ℓ`), while the boundary
-height's Hessian and Taylor certificates (BCUSP-1, review 51 item B4) live on the carrier `(W, g)`.
-"Choose `r∂` smaller … so the larger physical balls and all intervening segments stay in
-`5 < η_b < 95`. In reference units `‖∇²U_b‖ ≤ 2R_a`. Writing `ℓ = d(x, y)` in those units, Taylor
-integration yields `|DU_b(v) − (U_b(y) − U_b(x))/ℓ| ≤ R_aℓ` (BCG02.b)." Since `ĝ = g°` on the open set
-`{D > 4}` (`g° = pieceInteriorMetric W g ⊤`, the pull-back of `g` by the inclusion `val` in the interior
-atlas), a `ĝ`-geodesic segment inside `{D > 4}` is, through `val`, a `g`-geodesic of `W`; the
-differential of `U_b ∘ val` on `W°` is `DU_b ∘ dval`; and `g(dval u, dval u) = ĝ(u, u)` there.
-
-* `pieceInteriorMetric_eq_pullback_BCG7`, `hasGeodesicEquationAt_val_BCG7`: the geodesic equation of
-  `g°` on `W°` maps to that of `g` on `W` (the interior-atlas argument of
-  `boundaryInteriorAtlas_geodesicEquation`, for the open set `W.pieceInterior ⊤`);
-* `hasGeodesicEquationAt_val_of_completion_BCG7`: the same for `ĝ` at points with `D > 4`
-  (metric locality of the geodesic equation);
-* `mdifferentiableAt_val_BCG7`, `mvfderiv_comp_val_BCG7`, `inner_mfderiv_val_BCG7`,
-  `deriv_comp_eq_mvfderiv_BCG7`: chain rule through `val`, `g(dval ·, dval ·) = ĝ` on `{D ≥ 4}`, and
-  `(f ∘ γ)'(t) = Df(γ'(t))`;
-* `abs_mvfderiv_height_completion_le_BCG7`, `abs_mvfderiv_affineHeight_completion_le_BCG7`: B4's norm
-  certificate on `W°`: `|D(η_i ∘ val)(u)| ≤ (1 + 2(ε + w₀))|u|_ĝ`, hence
-  `|DU_b(u)| ≤ (1 + 2(ε + w₀))|u|_{R⁻²ĝ}` for `U_b = (η_i ∘ val − a)/R`;
-* `cusp_taylor_completion_BCG7`: B4's Taylor certificate (`cusp_taylor_BCUSP1`) for a `ĝ`-geodesic
-  segment of `W°` with `ĝ`-speed `≤ R` inside `{D > 4}`, starting at a collar point of height in
-  `[2 + 2Rℓ, 98 − 2Rℓ]`;
-* `lt_distanceToBoundary_of_consumer_BCG7`: points of the consumer ball `B_ĝ(j, 4Cρ(j))` have `D > 4`
-  when `D(j) > 5`, `4Cρ(j) ≤ 1` (T2's consumer-domain clause, `consumer_domain_completion_BDRY5`);
-* `radialScaled_geodesic_facts_BCG7`: the intrinsic geodesic of `R⁻²g` with a unit initial vector (the
-  geodesic of the `test` fields, rescaled instance stack) is smooth, a geodesic of `g`, starts at `x`
-  with velocity `w`, has `g`-speed `R`, and `d(x, Γ t) ≤ R t`;
-* `bcg02_taylor_test_BCG7` (consumer): BCG02.b on `W°` along the geodesic of a reference test:
-  `|DU_b(w) − (U_b(Γ ℓ) − U_b(x))/ℓ| ≤ Rℓ` when `d(x, j) + Rℓ < 4Cρ(j)` and `x` is a collar point of
-  height in `[2 + 2Rℓ, 98 − 2Rℓ]`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Manifold Bundle Filter
 open scoped ContDiff Manifold Topology ENNReal
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Geodesic DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 
@@ -68,8 +30,6 @@ attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
 
 variable (W : CompactCarrier.{0}) (g : SmoothRiemannianMetric W.model W.Carrier)
 
-/-- The metric `g°` of the interior `W°` (interior atlas) is the cross pull-back of the restriction
-of `g` to the open set `W°` by the inverse of the interior-atlas diffeomorphism. -/
 theorem pieceInteriorMetric_eq_pullback_BCG7 :
     pieceInteriorMetric W g ⊤ = Diffeomorph.pullbackMetricCross
       (g.restrictOpen (W.pieceInterior ⊤))
@@ -102,9 +62,6 @@ theorem pieceInteriorMetric_eq_pullback_BCG7 :
       (mfderiv (𝓡 3) W.model Φ.symm x v) (mfderiv (𝓡 3) W.model Φ.symm x w)
   rw [hcompV, hcompW]
 
-/-- **Geodesics of `g°` are geodesics of `g`.** A curve of `W°`, smooth at `t`, satisfying the geodesic
-equation of `g° = pieceInteriorMetric W g ⊤` at `t` maps by `val` to a curve satisfying the geodesic
-equation of `g` on the carrier `W` at `t`. -/
 theorem hasGeodesicEquationAt_val_BCG7 (γ : ℝ → W.pieceInterior ⊤) (t : ℝ)
     (hγ : ContMDiffAt 𝓘(ℝ, ℝ) (𝓡 3) ∞ γ t)
     (hgeo : HasGeodesicEquationAt (pieceInteriorMetric W g ⊤) γ t) :
@@ -120,7 +77,6 @@ theorem hasGeodesicEquationAt_val_BCG7 (γ : ℝ → W.pieceInterior ⊤) (t : �
 
 variable (ĝ : SmoothRiemannianMetric (𝓡 3) (W.pieceInterior ⊤))
 
-/-- **Geodesics of the completion `ĝ` in `{D > 4}` are geodesics of `g`** (`ĝ = g°` on `{D ≥ 4}`). -/
 theorem hasGeodesicEquationAt_val_of_completion_BCG7
     (heq : ∀ x : W.pieceInterior ⊤, ENNReal.ofReal 4 ≤ distanceToBoundary W g x →
       ĝ.inner x = (pieceInteriorMetric W g ⊤).inner x)
@@ -138,13 +94,11 @@ theorem hasGeodesicEquationAt_val_of_completion_BCG7
     ((hasGeodesicEquationAt_iff_of_metric_eventuallyEq ĝ (pieceInteriorMetric W g ⊤) hev).mp hgeo)
 
 omit g in
-/-- The inclusion `val : W° → W` (interior atlas) is differentiable. -/
 theorem mdifferentiableAt_val_BCG7 (x : W.pieceInterior ⊤) :
     MDifferentiableAt (𝓡 3) W.model (Subtype.val : W.pieceInterior ⊤ → W.Carrier) x :=
   ((isLocalDiffeomorph_pieceInterior_val W ⊤).contMDiff x).mdifferentiableAt (by simp)
 
 omit g in
-/-- **Chain rule through `val`**: `D(f ∘ val)(u) = Df(dval u)`. -/
 theorem mvfderiv_comp_val_BCG7 {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     (f : W.Carrier → F) (x : W.pieceInterior ⊤) (hf : MDifferentiableAt W.model 𝓘(ℝ, F) f x)
     (u : TangentSpace (𝓡 3) x) :
@@ -158,7 +112,6 @@ theorem mvfderiv_comp_val_BCG7 {F : Type*} [NormedAddCommGroup F] [NormedSpace �
   rw [hcomp]
   rfl
 
-/-- On `{D ≥ 4}`: `g(dval u, dval w) = ĝ(u, w)`. -/
 theorem inner_mfderiv_val_BCG7
     (heq : ∀ x : W.pieceInterior ⊤, ENNReal.ofReal 4 ≤ distanceToBoundary W g x →
       ĝ.inner x = (pieceInteriorMetric W g ⊤).inner x)
@@ -168,7 +121,6 @@ theorem inner_mfderiv_val_BCG7
       ĝ.inner x u w := by
   rw [heq x hx, pieceInteriorMetric_inner W g ⊤ x u w]
 
-/-- `(f ∘ γ)'(t) = Df_{γ(t)}(γ'(t))` for a real function `f` and a curve `γ`. -/
 theorem deriv_comp_eq_mvfderiv_BCG7 {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
     (f : M → ℝ) (γ : ℝ → M) (t : ℝ) (hf : MDifferentiableAt I 𝓘(ℝ, ℝ) f (γ t))
@@ -178,8 +130,6 @@ theorem deriv_comp_eq_mvfderiv_BCG7 {E H M : Type*} [NormedAddCommGroup E] [Norm
 
 variable {K : ℕ} {A : ℝ → ℝ} {w₀ ε : ℝ}
 
-/-- **B4's norm certificate on `W°`**: at a point `x` of `W°` with `D(x) ≥ 4` which is a band point
-`e_i p` (`2 ≤ z(p) ≤ 98`), `|D(η_i ∘ val)(u)| ≤ (1 + 2(ε + w₀))|u|_ĝ`. -/
 theorem abs_mvfderiv_height_completion_le_BCG7 (P : BoundaryCollarPacket W g K A w₀ ε)
     (hK : 1 ≤ K) (hε : ε ≤ 1 / 1000)
     (heq : ∀ x : W.pieceInterior ⊤, ENNReal.ofReal 4 ≤ distanceToBoundary W g x →
@@ -196,9 +146,6 @@ theorem abs_mvfderiv_height_completion_le_BCG7 (P : BoundaryCollarPacket W g K A
   rw [mvfderiv_comp_val_BCG7 W (P.height i) x hη u, ← inner_mfderiv_val_BCG7 W g ĝ heq x hD]
   exact h _
 
-/-- **B4's norm certificate in the reference normalization**: under the hypotheses of
-`abs_mvfderiv_height_completion_le_BCG7`, `U_b = (η_i ∘ val − a)/R` has
-`|DU_b(u)| ≤ (1 + 2(ε + w₀))|u|_{R⁻²ĝ}`. -/
 theorem abs_mvfderiv_affineHeight_completion_le_BCG7 (P : BoundaryCollarPacket W g K A w₀ ε)
     (hK : 1 ≤ K) (hε : ε ≤ 1 / 1000)
     (heq : ∀ x : W.pieceInterior ⊤, ENNReal.ofReal 4 ≤ distanceToBoundary W g x →
@@ -217,9 +164,6 @@ theorem abs_mvfderiv_affineHeight_completion_le_BCG7 (P : BoundaryCollarPacket W
   exact abs_mvfderiv_affineHeight_le_BCG7 ĝ hηv a hR
     (abs_mvfderiv_height_completion_le_BCG7 W g ĝ P hK hε heq i hp h2 h98 x hx hD) u
 
-/-- **B4's Taylor certificate on `W°` (BCG02.b).** A `ĝ`-geodesic segment `c` of `W°` on `[0, ℓ]`
-inside `{D > 4}` with `ĝ`-speed `≤ R`, starting at `x = c 0 = e_i p` with velocity `v` and
-`2 + 2Rℓ ≤ z(p) ≤ 98 − 2Rℓ`: `|DU(v) − (U(c ℓ) − U(x))/ℓ| ≤ Rℓ` for `U = (η_i ∘ val − a)/R`. -/
 theorem cusp_taylor_completion_BCG7 (P : BoundaryCollarPacket W g K A w₀ ε) (hK : 1 ≤ K)
     (hε : ε ≤ 1 / 1000)
     (heq : ∀ x : W.pieceInterior ⊤, ENNReal.ofReal 4 ≤ distanceToBoundary W g x →
@@ -294,8 +238,6 @@ theorem cusp_taylor_completion_BCG7 (P : BoundaryCollarPacket W g K A w₀ ε) (
       |z - ((P.height i (c ℓ) - a) / R - (P.height i (c 0) - a) / R) / ℓ|) hderiv).symm.le.trans htay
   exact (congrArg₂ F hx0 hv).symm.le.trans hbound
 
-/-- **Test domains stay in `{D > 4}`**: with T2's consumer-domain clause (BCP04.a, `32C ≤ n`), every
-point of `B_ĝ(j, 4Cρ(j))` has `D > 4` when `D(j) > 5` and `4Cρ(j) ≤ 1`. -/
 theorem lt_distanceToBoundary_of_consumer_BCG7 [ConnectedSpace W.Carrier]
     (heq : ∀ x : W.pieceInterior ⊤, ENNReal.ofReal 4 ≤ distanceToBoundary W g x →
       ĝ.inner x = (pieceInteriorMetric W g ⊤).inner x)
@@ -328,10 +270,6 @@ section Rescaled
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompleteSpace X] [SigmaCompactSpace X]
 
-/-- **The geodesic of a reference test.** On a complete carrier with `hmetric`, the intrinsic geodesic
-`Γ` of `gR = R⁻²g` (rescaled instance stack, as in the `test` fields) with a `gR`-unit initial vector
-`w` at `x` is smooth, satisfies the geodesic equation of `g`, has `Γ 0 = x`, `Γ'(0) = w`, `g`-speed
-`R`, and `d(x, Γ t) ≤ R t` for `t ≥ 0`. -/
 theorem radialScaled_geodesic_facts_BCG7 (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
     (hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)) {R : ℝ}
     (hR : 0 < R) (x : X) (w : TangentSpace 𝓘(ℝ, E3) x)
@@ -393,10 +331,6 @@ theorem radialScaled_geodesic_facts_BCG7 (g : SmoothRiemannianMetric 𝓘(ℝ, E
 
 end Rescaled
 
-/-- **Consumer: BCG02.b on `W°` along the geodesic of a reference test.** For a `gR`-unit vector `w`
-at `x` (`gR = R⁻²ĝ`) and the intrinsic geodesic `Γ` of `gR` from `(x, w)`, if `d(x, j) + Rℓ < 4Cρ(j)`
-for a point `j` with `D(j) > 5`, `4Cρ(j) ≤ 1` and `x = e_i p` with `2 + 2Rℓ ≤ z(p) ≤ 98 − 2Rℓ`, then
-`|DU(w) − (U(Γ ℓ) − U(x))/ℓ| ≤ Rℓ`, `U = (η_i ∘ val − a)/R`. -/
 theorem bcg02_taylor_test_BCG7 [ConnectedSpace W.Carrier] (P : BoundaryCollarPacket W g K A w₀ ε)
     (hK : 1 ≤ K) (hε : ε ≤ 1 / 1000)
     (heq : ∀ x : W.pieceInterior ⊤, ENNReal.ofReal 4 ≤ distanceToBoundary W g x →

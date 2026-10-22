@@ -113,14 +113,12 @@ def positiveClosureChartedSpace :
     (fun _ hx => h.mfderiv_oppositeSideDefiningFunction_ne_zero hx)
     (h.oppositeSideDefiningFunction_nonpos_set_of_disconnected hsep)
 
-
 theorem negativeClosureIsManifold :
     let _ := h.negativeClosureChartedSpace hsep
     IsManifold (morseModelWithCornersHalfSpace m) ∞ (closure h.toTwoSidedCollar.negativeSide) :=
   setIsManifold J (h.contMDiff_sideDefiningFunction_of_disconnected hsep)
     (fun _ hx => h.mfderiv_sideDefiningFunction_ne_zero hx)
     (h.sideDefiningFunction_nonpos_set_of_disconnected hsep)
-
 
 theorem positiveClosureIsManifold :
     let _ := h.positiveClosureChartedSpace hsep
@@ -140,7 +138,6 @@ def negativeSublevelClosureDiffeomorph :
     (fun _ hx => h.mfderiv_sideDefiningFunction_ne_zero hx)
     (h.sideDefiningFunction_nonpos_set_of_disconnected hsep)
 
-
 theorem negativeSublevelClosureDiffeomorph_toHomeomorph :
     let _ := DifferentialGeometry.Manifold.RegularLevel.sublevelChartedSpace J
       (h.contMDiff_sideDefiningFunction_of_disconnected hsep)
@@ -152,7 +149,6 @@ theorem negativeSublevelClosureDiffeomorph_toHomeomorph :
     (fun _ hx => h.mfderiv_sideDefiningFunction_ne_zero hx)
     (h.sideDefiningFunction_nonpos_set_of_disconnected hsep)
 
-
 def positiveSublevelClosureDiffeomorph :
     let _ := DifferentialGeometry.Manifold.RegularLevel.sublevelChartedSpace J
       (h.contMDiff_oppositeSideDefiningFunction_of_disconnected hsep)
@@ -163,7 +159,6 @@ def positiveSublevelClosureDiffeomorph :
   setDiffeomorph J (h.contMDiff_oppositeSideDefiningFunction_of_disconnected hsep)
     (fun _ hx => h.mfderiv_oppositeSideDefiningFunction_ne_zero hx)
     (h.oppositeSideDefiningFunction_nonpos_set_of_disconnected hsep)
-
 
 theorem positiveSublevelClosureDiffeomorph_toHomeomorph :
     let _ := DifferentialGeometry.Manifold.RegularLevel.sublevelChartedSpace J
@@ -184,7 +179,6 @@ theorem negativeClosureBoundary_iff (x : closure h.toTwoSidedCollar.negativeSide
     (h.sideDefiningFunction_nonpos_set_of_disconnected hsep) x).trans
       (h.sideDefiningFunction_eq_zero_iff_mem_range x)
 
-
 theorem positiveClosureBoundary_iff (x : closure h.toTwoSidedCollar.positiveSide) :
     let _ := h.positiveClosureChartedSpace hsep
     (morseModelWithCornersHalfSpace m).IsBoundaryPoint x ↔ (x : M) ∈ range e :=
@@ -192,7 +186,6 @@ theorem positiveClosureBoundary_iff (x : closure h.toTwoSidedCollar.positiveSide
     (fun _ hx => h.mfderiv_oppositeSideDefiningFunction_ne_zero hx)
     (h.oppositeSideDefiningFunction_nonpos_set_of_disconnected hsep) x).trans
       (Set.ext_iff.mp h.oppositeSideDefiningFunction_zeroSet x)
-
 
 theorem negativeClosureBoundary :
     let _ := h.negativeClosureChartedSpace hsep
@@ -202,7 +195,6 @@ theorem negativeClosureBoundary :
   ext x
   exact h.negativeClosureBoundary_iff hsep x
 
-
 theorem positiveClosureBoundary :
     let _ := h.positiveClosureChartedSpace hsep
     (morseModelWithCornersHalfSpace m).boundary (closure h.toTwoSidedCollar.positiveSide) =
@@ -211,7 +203,6 @@ theorem positiveClosureBoundary :
   ext x
   exact h.positiveClosureBoundary_iff hsep x
 
-
 theorem contMDiff_negativeClosure_inclusion :
     let _ := h.negativeClosureChartedSpace hsep
     ContMDiff (morseModelWithCornersHalfSpace m) J ∞
@@ -219,7 +210,6 @@ theorem contMDiff_negativeClosure_inclusion :
   contMDiff_set_inclusion J (h.contMDiff_sideDefiningFunction_of_disconnected hsep)
     (fun _ hx => h.mfderiv_sideDefiningFunction_ne_zero hx)
     (h.sideDefiningFunction_nonpos_set_of_disconnected hsep)
-
 
 theorem contMDiff_positiveClosure_inclusion :
     let _ := h.positiveClosureChartedSpace hsep
@@ -240,7 +230,6 @@ def negativeBoundaryHomeomorph :
         rw [h.toTwoSidedCollar.frontier_closure_negativeSide hsep]
         exact h.negativeClosureBoundary_iff hsep x))
 
-
 theorem negativeBoundaryHomeomorph_coe (s : S) :
     let _ := h.negativeClosureChartedSpace hsep
     (h.negativeBoundaryHomeomorph hsep s).val.val = e s := rfl
@@ -255,7 +244,6 @@ def positiveBoundaryHomeomorph :
       (fun x => by
         rw [h.toTwoSidedCollar.frontier_closure_positiveSide hsep]
         exact h.positiveClosureBoundary_iff hsep x))
-
 
 theorem positiveBoundaryHomeomorph_coe (s : S) :
     let _ := h.positiveClosureChartedSpace hsep

@@ -111,7 +111,6 @@ private theorem exists_smooth_cutoffs_on_finite
   apply hs j hi
   exact ⟨i.property, by simpa using (Subtype.coe_ne_coe.mpr hji).symm⟩
 
-
 variable [IsManifold I ∞ M]
 
 omit [IsManifold I ∞ M] in

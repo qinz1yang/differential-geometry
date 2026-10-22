@@ -5,18 +5,6 @@ Authors: Yuan Liao
 -/
 import DifferentialGeometry.Analysis.Calculus.SmoothTransition
 
-/-!
-# The regularized minimum used for corner rounding
-
-`roundedMin ε a b = (a + b - |a - b|_ε) / 2`, where `|·|_ε = Real.smoothAbs ε` is the smooth
-absolute value of the PC smooth Schoenflies library.  It is a smooth function of `(a, b)`, lies
-between `min a b - ε` and `min a b`, and equals `min a b` whenever `ε ≤ |a - b|`.  Its partial
-derivatives are the convex weights `1 - roundedMinWeight` and `roundedMinWeight`.
-
-Its zero superlevel set is exactly the predicate of
-`OpenPartialHomeomorph.smoothAbsQuadrantSet` (`roundedMin_nonneg_iff`).
--/
-
 set_option autoImplicit false
 
 open Set
@@ -24,11 +12,9 @@ open scoped ContDiff
 
 namespace DifferentialGeometry.Topology.Manifold.CornerRounding
 
-/-- The regularized minimum `(a + b - |a - b|_ε) / 2`. -/
 noncomputable def roundedMin (ε a b : ℝ) : ℝ :=
   (a + b - Real.smoothAbs ε (a - b)) / 2
 
-/-- The weight of the second argument in the derivative of `roundedMin`. -/
 noncomputable def roundedMinWeight (ε a b : ℝ) : ℝ :=
   (1 + deriv (Real.smoothAbs ε) (a - b)) / 2
 
@@ -80,7 +66,6 @@ theorem roundedMin_neg_of_eq_neg {ε : ℝ} (hε : 0 < ε) (a : ℝ) : roundedMi
   rw [roundedMin]
   linarith
 
-/-- Band where `roundedMin` differs from `min`. -/
 theorem abs_sub_lt_of_roundedMin_ne_min {ε a b : ℝ} (hε : 0 < ε)
     (h : roundedMin ε a b ≠ min a b) : |a - b| < ε := by
   by_contra hab
@@ -91,7 +76,6 @@ private theorem add_lt_three_of_abs_sub_lt {ε a b : ℝ} (hε : 0 < ε) (hab : 
   have h2 := (Real.smoothAbs.sub_abs_mem_Icc hε (a - b)).2
   linarith
 
-/-- A removed point of the quadrant lies in the thin corner band. -/
 theorem band_of_roundedMin_neg {ε a b : ℝ} (hε : 0 < ε) (ha : 0 ≤ a) (hb : 0 ≤ b)
     (h : roundedMin ε a b < 0) : |a - b| < ε ∧ a + b < 3 * ε := by
   have hab : |a - b| < ε := by
@@ -101,7 +85,6 @@ theorem band_of_roundedMin_neg {ε a b : ℝ} (hε : 0 < ε) (ha : 0 ≤ a) (hb 
     exact absurd (le_min ha hb) (not_le.mpr h)
   exact ⟨hab, add_lt_three_of_abs_sub_lt hε hab (roundedMin_nonpos_iff.mp h.le)⟩
 
-/-- An added point of the complementary side lies in the thin corner band. -/
 theorem band_of_roundedMin_nonpos {ε a b : ℝ} (hε : 0 < ε) (ha : 0 < a) (hb : 0 < b)
     (h : roundedMin ε a b ≤ 0) : |a - b| < ε ∧ a + b < 3 * ε := by
   have hab : |a - b| < ε := by
@@ -111,7 +94,6 @@ theorem band_of_roundedMin_nonpos {ε a b : ℝ} (hε : 0 < ε) (ha : 0 < a) (hb
     exact absurd (lt_min ha hb) (not_lt.mpr h)
   exact ⟨hab, add_lt_three_of_abs_sub_lt hε hab (roundedMin_nonpos_iff.mp h)⟩
 
-/-- A zero of `roundedMin` inside the band `|a - b| < ε` is a nonnegative pair with small sum. -/
 theorem band_of_roundedMin_eq_zero {ε a b : ℝ} (hε : 0 < ε) (hab : |a - b| < ε)
     (h : roundedMin ε a b = 0) : 0 ≤ a ∧ 0 ≤ b ∧ a + b < 3 * ε := by
   obtain ⟨ha, hb⟩ := nonneg_of_roundedMin_nonneg hε h.ge

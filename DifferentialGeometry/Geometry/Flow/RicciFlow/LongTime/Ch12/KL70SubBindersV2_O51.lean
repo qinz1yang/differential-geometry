@@ -1,42 +1,26 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.KL70B12Cone_O47
 
-/-!
-# CH12-O51, group 3: hKL v2 from six KL70.2 slots — the hB2 slot removed (lead ruling D5)
-
-`[FROZEN] CH12-O51 G3`.  `hNoEscPos_of_ABC_v2_O51` is `hNoEscPos_of_ABC_O38` with
-* the B1 slot in v3 form: `[FROZEN v2] CH12-O39 B1` (MetricSpace + necks in the output, = the
-  `hB1v2` binder of `hB1_of_v2_O47`) plus the premise `∀ n, ¬ capPt A (s n) (y n)` (finding O51-1:
-  with hB2 gone this is the only slot that can use it, and the escape limit at radius `ρ` needs it
-  for backward traces);
-* the hB2 slot deleted;
-* the B3 slot in v2 form: it receives the B1 v3 data (MetricSpace, `edist = riemannianEDistOf gL`,
-  necks on a tail of the ray) instead of hB2's output (finding O51-2: O38's B3 slot consumes b2);
-* hA1, hA2, hC1, hC2 verbatim (KL70SubBinders_O38).
-Pure composition.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Topology
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian Set Filter Topology
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Perelman
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff ENNReal NNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {δ : ℝ → ℝ}
 
-/-- **hKL v2 from six KL70.2 slots** (hB2 removed; B1 v3, B3 v2; pure composition). -/
-theorem hNoEscPos_of_ABC_v2_O51 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
+theorem hNoEscPos_of_ABC_v2_O51 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (capPt : ℝ → ∀ s : RegularSlice F.observation, s.stage.Carrier → Prop)
     (hA1 : ∀ A : ℝ, 0 < A → ∀ (s : ℕ → RegularSlice F.observation)
       (y z : ∀ n, (s n).stage.Carrier) (ρ : ℝ),
@@ -318,4 +302,4 @@ theorem hNoEscPos_of_ABC_v2_O51 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
     (hC1 A hA s y ρ h1 h2 h3 h5 h6 h9 h11 LM inferInstance cLM iLM inferInstance sLM gL x₀ f hf φ
       hL γ hRay CM j1 j2 j3 gC c₀ ψ hCone.1 hCone.2.1 hCone.2.2.1)
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

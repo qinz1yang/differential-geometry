@@ -29,8 +29,6 @@ private theorem exists_open_injective_fderiv
   obtain ⟨V, hV, hVo, haV⟩ := mem_nhds_iff.mp (Filter.inter_mem (hA.mem_nhds ha) hn)
   exact ⟨V, hVo, haV, fun x hx => (hV hx).1, fun x hx => (hV hx).2⟩
 
-/-- A one-dimensional transverse fiber product has a smooth local interval
-parametrization, and both projections of that parametrization are immersed. -/
 theorem exists_local_transverse_fiber_curve
     {f : E → G} {g : F → G} {A : Set E} {B : Set F}
     {a : E} {b : F}

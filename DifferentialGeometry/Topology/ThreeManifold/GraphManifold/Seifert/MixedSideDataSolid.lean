@@ -1,24 +1,11 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedSideDataFill
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSideModelSolidInj
-
-/-!
-# Local diffeomorphism, collar and injectivity of the capped solid torus of a mixed split
-
-Lane N2f, tier 2. The texts of `MoveSplitCappedSideModelSolidLocal` and
-`MoveSplitCappedSideModelSolidInj` for a mixed split site: `solMap` is a local diffeomorphism on
-the open model solid torus (`isLocalDiffeomorphAt_solMap`), reads the host collar of the port near
-radius three (`solMap_collar`), is injective on the closed model solid torus (`solMap_injOn`), and
-the two sides take a common value only at boundary points of both model solid tori
-(`solMap_cross`).
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedSideDataFill
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSideModelSolidInj
 
 set_option autoImplicit false
 
 noncomputable section
 open Set Function Metric Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
@@ -26,9 +13,9 @@ universe u
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "S2" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 
-namespace GC.Seifert.RelativeNormalization.MixedStage
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization.MixedStage
 
-open GC.Seifert.ElementaryPresentation (clampDisc clampPants clampDisc_val clampPants_val
+open DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation (clampDisc clampPants clampDisc_val clampPants_val
   discCollar_eq pantsCollar_eq isLocalDiffeomorphAt_clampDisc isLocalDiffeomorphAt_clampPants
   sideHeight sideHeight_not sideHeight_neg seamRadius_one OnSolidBoundary neg_three_lt_sgnR_mul
   sgnR_mul_lt_three sqrt_three_half_sq sqrt_three_half_lt_one seamHeight_pos_of_lt
@@ -378,4 +365,4 @@ theorem solMap_cross (S : σ.SideCap h SD hlin K false) (S' : σ.SideCap h SD hl
 
 end
 
-end GC.Seifert.RelativeNormalization.MixedStage
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization.MixedStage

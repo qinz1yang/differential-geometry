@@ -2,23 +2,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.External.Stron
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.External.StrongWindowSurviveMetricC12X
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.LocalPullbackScaling
 
-/-!
-# Splice at a far-early window point (C12X, S16 `hwin` far branch; O-C12X-S16H G4e4)
-
-* `NormalizedNeck.scalar_normalized_eq_C12X`: the scalar curvature of the normalized neck metric
-  at a chart point is `scale⁻¹ · R(chart x)`.
-* `IncomingBackwardNeckDeep_C12X.abs_scalar_ratio_sub_le_C12X`: for a deep backward neck of
-  accuracy `η` and any chart point `x` of the closed test region,
-  `|R(chart x) · r² - 1| ≤ 3 ((720 η + η / 2) / (1 - η))` (scalar control at `v = 0`); applied
-  at the recentred static center this gives `|q r² - 1|` small, independently of the
-  recentring constant.
-* `RetainedCoreHistory.far_full_of_splice_C12X` (**point lemma**): at a far-early window point
-  `(y, t)` (`q (t - t_i) ≤ θ₀ < 1`), the Survive data `(Sv, P, u, ys)`, the deep neck of depth
-  `θ > 1`, and the post-surgery `C^p` closeness on the band `|z - z_u| ≤ 2 (ε⁻¹ + 1)` with the
-  scalar clause give `HistoryStrongNeckFull_C12X k Gk ε y t` (via
-  `exists_strongNeck_of_two_frames_C12X`, pre-frame from `SpliceSurvivor_C12X.metric_pre`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -26,12 +9,12 @@ noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 private local instance s16h_sphereDim7 : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) :=
   ⟨by simp [ThreeSpace]⟩
@@ -50,7 +33,6 @@ private local instance s16h_terminalLocallyCompact (H : ObservedHistory.{u})
     LocallyCompactSpace (H.event i).incoming.terminalRegularOpen :=
   ChartedSpace.locallyCompactSpace ThreeSpace (H.event i).incoming.terminalRegularOpen
 
-/-- The neck chart is a local diffeomorphism. -/
 theorem NormalizedNeck.chart_isLocalDiffeomorph_C12X {M : Type*} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
     {h : SmoothRiemannianMetric ThreeModel M} {δ : ℝ} {k : ℕ} (N : NormalizedNeck h δ k) :
@@ -60,7 +42,6 @@ theorem NormalizedNeck.chart_isLocalDiffeomorph_C12X {M : Type*} [TopologicalSpa
     (fun x => immersionAt_mfderiv_injective (N.chart_smooth.isImmersion.isImmersionAt x))
     (by simp [Module.finrank_prod, ThreeSpace])
 
-/-- The normalized neck metric is the rescaled pullback of the ambient metric. -/
 theorem NormalizedNeck.normalizedMetric_eq_C12X {M : Type*} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
     {h : SmoothRiemannianMetric ThreeModel M} {δ : ℝ} {k : ℕ} (N : NormalizedNeck h δ k) :
@@ -70,7 +51,6 @@ theorem NormalizedNeck.normalizedMetric_eq_C12X {M : Type*} [TopologicalSpace M]
   intro x V W
   rw [N.normalized_inner, localPullMetric_inner, scaleMetric_inner]
 
-/-- Scalar curvature of the normalized neck metric at a chart point. -/
 theorem NormalizedNeck.scalar_normalized_eq_C12X {M : Type*} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] [T2Space M]
     {h : SmoothRiemannianMetric ThreeModel M} {δ : ℝ} {k : ℕ} (N : NormalizedNeck h δ k)
@@ -78,8 +58,6 @@ theorem NormalizedNeck.scalar_normalized_eq_C12X {M : Type*} [TopologicalSpace M
     metricScalarAt N.normalizedMetric x = N.scale⁻¹ * metricScalarAt h (N.chart x) := by
   rw [N.normalizedMetric_eq_C12X, metricScalarAt_localPullMetric_scaleMetric]
 
-/-- **Scalar ratio on a deep backward neck.**  At every chart point `x` of the closed test region,
-`R(chart x) · r²` is within `3 ((720 δ + δ / 2) / (1 - δ))` of `1` (`δ ≤ 1/2`). -/
 theorem IncomingBackwardNeckDeep_C12X.abs_scalar_ratio_sub_le_C12X {H : ObservedHistory.{u}}
     {i : Fin H.eventCount} {δ : ℝ} {k : ℕ}
     {neck : NormalizedNeck (H.event i).terminal.metric δ k} {r θ : ℝ}
@@ -90,8 +68,8 @@ theorem IncomingBackwardNeckDeep_C12X.abs_scalar_ratio_sub_le_C12X {H : Observed
   obtain ⟨η, hηδ, hb⟩ := D.derivNorm_le_C12X
   have hθ : -θ ≤ 0 := by linarith [D.one_le_depth]
   have hsmall : ∀ m : ℕ, m ≤ 2 → metricDerivNorm m (D.metric 0)
-      ((PDE.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) 0).restrictOpen (neckBuffer δ))
-      ((PDE.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) 0).restrictOpen (neckBuffer δ))
+      ((DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) 0).restrictOpen (neckBuffer δ))
+      ((DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) 0).restrictOpen (neckBuffer δ))
         x ≤ η :=
     fun m hm => hb 0 ⟨hθ, le_rfl⟩ x hx m (hm.trans hk)
   have hη0 : 0 ≤ η := (Real.sqrt_nonneg _).trans (hsmall 0 (by norm_num))
@@ -112,8 +90,6 @@ theorem IncomingBackwardNeckDeep_C12X.abs_scalar_ratio_sub_le_C12X {H : Observed
     nlinarith
   linarith
 
-/-- `|q r² - 1|` is small: `q` is the scalar curvature at the recentred static center, which is
-the neck chart point at axial position `±1`. -/
 theorem GeometricCutoffRecord.abs_static_scale_mul_sub_le_C12X {H : ObservedHistory.{u}}
     {i : Fin H.eventCount} {p : CutoffParameters} (R : GeometricCutoffRecord H i p)
     (b : (H.event i).RetainedBoundaryIndex) {θ : ℝ}
@@ -145,7 +121,6 @@ theorem GeometricCutoffRecord.abs_static_scale_mul_sub_le_C12X {H : ObservedHist
   rw [hq]
   exact h
 
-/-- The scalar-control error is `≤ η` once `δ ≤ η / 5000`, `η ≤ 1 / 8`. -/
 private theorem s16h_err_le {η δ : ℝ} (hη8 : η ≤ 1 / 8) (hδ : 0 < δ) (hδη : δ ≤ η / 5000) :
     3 * ((240 * 3 * δ + δ * (2 * (1 - 0))⁻¹) / (1 - δ)) ≤ η := by
   have h1 : (0 : ℝ) < 1 - δ := by linarith
@@ -156,8 +131,6 @@ private theorem s16h_err_le {η δ : ℝ} (hη8 : η ≤ 1 / 8) (hδ : 0 < δ) (
     nlinarith
   linarith
 
-/-- Window arithmetic: from `|q r² - 1| ≤ η`, `|q⁻¹ R - (1 - τ)⁻¹| ≤ η` (`τ = q (t - t_i)`)
-and the survivor start `t_f ≤ t_i - θ r²`, the window `[t - (1 + μ) R⁻¹, t]` fits. -/
 private theorem s16h_window {θ η ϑ θ₀ ti tf t r q R : ℝ} (hθ : 1 < θ)
     (hϑθ : (θ + 1) / 2 ≤ θ * (1 - ϑ) ^ 2) (hϑ1 : ϑ ≤ 1) (hηϑ : η ≤ ϑ) (hη8 : η ≤ 1 / 8)
     (hq : 0 < q) (hθ₀ : θ₀ < 1) (hτ : q * (t - ti) ∈ Icc 0 θ₀) (htf : tf ≤ ti - θ * r ^ 2)
@@ -184,10 +157,6 @@ private theorem s16h_window {θ η ϑ θ₀ ti tf t r q R : ℝ} (hθ : 1 < θ)
     le_mul_of_one_le_left (inv_pos.mpr hR).le (by linarith)
   refine ⟨hR, by linarith, by linarith, by linarith, by linarith⟩
 
-/-- **Splice at a far-early window point.**  Given the Survive data `(Sv, P, u, ys)` of a window
-datum (`exists_spliceSurvivor_C12X`) and the post-surgery closeness + scalar clause of
-`exists_splicePost_C12X` (with band `2 (ε⁻¹ + 1)`), a deep backward neck of depth `θ > 1` gives
-the full history neck at `(y, t)`. -/
 theorem RetainedCoreHistory.far_full_of_splice_C12X {ε : ℝ} (hε : 0 < ε) (hε11 : ε < 1 / 11)
     {θ : ℝ} (hθ : 1 < θ) {θ₀ : ℝ} (hθ₀ : θ₀ < 1) :
     ∃ η : ℝ, 0 < η ∧ ∃ p : ℕ, ∃ δ₁ : ℝ, 0 < δ₁ ∧
@@ -278,7 +247,6 @@ theorem RetainedCoreHistory.far_full_of_splice_C12X {ε : ℝ} (hε : 0 < ε) (h
   obtain ⟨hR, hw1, hw2, hw3, hw4⟩ := s16h_window (tf := H.time Sv.first) hθ hϑθ
     hϑ1 hηϑ hη8 hq0 hθ₀ hτt Sv.time_first
     (H.time_strictMono.monotone d.hl |>.trans ht.1.le) hqr hscal
-  -- band geometry
   have huc : |((u : neckBuffer ((records d.j).delta d.b.1.1)) : NeckCylinder).2| ≤
       1 + ((records d.j).delta d.b.1.1)⁻¹ / 4 := by
     have hΛ : 4 ≤ pp.recenterConstant := pp.recenterConstant_ge_four
@@ -343,4 +311,4 @@ theorem RetainedCoreHistory.far_full_of_splice_C12X {ε : ℝ} (hε : 0 < ε) (h
     intro σ hσ
     exact ⟨lt_of_le_of_lt hw3 hσ.1, lt_trans hσ.2 ht.2⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

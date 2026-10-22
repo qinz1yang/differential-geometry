@@ -6,12 +6,11 @@ import DifferentialGeometry.Topology.Manifold.ImmersionPartialDiffeomorphHCOL
 
 set_option autoImplicit false
 noncomputable section
-open Set Function Filter Manifold GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open Set Function Filter Manifold DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open scoped Manifold ContDiff Topology
 universe u
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-/-- Interior points of the half-collar model are the points of positive height. -/
 theorem isInteriorPoint_halfCollar_iff_CPA2 (q : CuspHalfSpace) :
     halfCollarModel.IsInteriorPoint q ↔ 0 < q.2.val 0 := by
   change q ∈ halfCollarModel.interior CuspHalfSpace ↔ _
@@ -28,7 +27,6 @@ theorem isInteriorPoint_halfCollar_iff_CPA2 (q : CuspHalfSpace) :
       rw [ModelWithCorners.IsInteriorPoint, interior_range_modelWithCornersEuclideanHalfSpace]
       exact h
 
-/-- The height coordinate functional on the model space of the half collar. -/
 def heightFunctional_CPA2 : ((EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)) ×
     EuclideanSpace ℝ (Fin 1)) →L[ℝ] ℝ :=
   (EuclideanSpace.proj 0).comp (ContinuousLinearMap.snd ℝ
@@ -40,8 +38,6 @@ theorem heightFunctional_ne_zero_CPA2 : heightFunctional_CPA2 ≠ 0 := by
       EuclideanSpace ℝ (Fin 1)) →L[ℝ] ℝ => L ((0, 0), EuclideanSpace.single 0 1)) h
   simp [heightFunctional_CPA2] at this
 
-/-- **Interior chart of a cusp embedding.** A smooth embedding of the half collar into a
-`3`-manifold is a partial diffeomorphism on the open set of positive height. -/
 theorem exists_interior_partialDiffeomorph_CPA2 {N : Type*} [TopologicalSpace N]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N] [IsManifold (𝓡 3) ∞ N] [Nonempty CuspHalfSpace]
     {e : CuspHalfSpace → N} (he : IsSmoothEmbedding halfCollarModel (𝓡 3) ∞ e) :
@@ -64,4 +60,4 @@ theorem exists_interior_partialDiffeomorph_CPA2 {N : Type*} [TopologicalSpace N]
     exact Set.disjoint_left.mp (halfCollarModel.disjoint_interior_boundary (M := CuspHalfSpace))
       hint hb
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

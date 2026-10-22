@@ -13,12 +13,10 @@ section Hilbert
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
 variable {f : E → ℝ} {x : E}
 
-
 theorem contDiffAt_gradient (hf : ContDiffAt ℝ 2 f x) :
     ContDiffAt ℝ 1 (gradient f) x := by
   exact ((toDual ℝ E).symm.toContinuousLinearEquiv.contDiff.contDiffAt).comp x
     (hf.fderiv_right (by norm_num))
-
 
 theorem fderiv_gradient (hf : ContDiffAt ℝ 2 f x) :
     fderiv ℝ (gradient f) x =
@@ -27,13 +25,11 @@ theorem fderiv_gradient (hf : ContDiffAt ℝ 2 f x) :
   exact (((toDual ℝ E).symm.toContinuousLinearEquiv.hasFDerivAt).comp x
     ((hf.fderiv_right (by norm_num : (1 : ℕ∞ω) + 1 ≤ 2)).differentiableAt one_ne_zero).hasFDerivAt).fderiv
 
-
 theorem inner_fderiv_gradient (hf : ContDiffAt ℝ 2 f x) (v w : E) :
     inner ℝ (fderiv ℝ (gradient f) x v) w = fderiv ℝ (fderiv ℝ f) x v w := by
   rw [fderiv_gradient hf]
   change inner ℝ ((toDual ℝ E).symm (fderiv ℝ (fderiv ℝ f) x v)) w = _
   rw [← toDual_apply_apply (𝕜 := ℝ), (toDual ℝ E).apply_symm_apply]
-
 
 theorem isSymmetric_fderiv_gradient (hf : ContDiffAt ℝ 2 f x) :
     (fderiv ℝ (gradient f) x).toLinearMap.IsSymmetric := by
@@ -42,7 +38,6 @@ theorem isSymmetric_fderiv_gradient (hf : ContDiffAt ℝ 2 f x) :
   rw [inner_fderiv_gradient hf, real_inner_comm, inner_fderiv_gradient hf]
   exact hf.isSymmSndFDerivAt (by norm_num) v w
 
-
 theorem contMDiffAt_gradient_section (hf : ContDiffAt ℝ 2 f x) :
     ContMDiffAt 𝓘(ℝ, E) 𝓘(ℝ, E).tangent 1
       (fun y : E => (⟨y, (gradient f y : E)⟩ : TangentBundle 𝓘(ℝ, E) E)) x := by
@@ -50,10 +45,8 @@ theorem contMDiffAt_gradient_section (hf : ContDiffAt ℝ 2 f x) :
   simpa only [trivializationAt_model_space_apply] using!
     (contDiffAt_gradient hf).contMDiffAt
 
-
 theorem gradient_eq_zero_iff : gradient f x = 0 ↔ fderiv ℝ f x = 0 := by
   rw [gradient, (toDual ℝ E).symm.map_eq_zero_iff]
-
 
 theorem linearizationAtZero_gradient (hf : ContDiffAt ℝ 2 f x)
     (hcrit : fderiv ℝ f x = 0) :
@@ -70,7 +63,6 @@ section Hessian
 variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
   {f : E → ℝ} {x : E}
 
-
 theorem chartHessianAt_eq_operatorForm (hf : ContDiffAt ℝ 2 f x) :
     DifferentialGeometry.Topology.Morse.chartHessianAt f x =
       DifferentialGeometry.QuadraticForm.operatorForm (fderiv ℝ (gradient f) x).toLinearMap := by
@@ -79,7 +71,6 @@ theorem chartHessianAt_eq_operatorForm (hf : ContDiffAt ℝ 2 f x) :
 
 variable [FiniteDimensional ℝ E]
 
-
 theorem det_fderiv_gradient_ne_zero (hf : ContDiffAt ℝ 2 f x)
     (hnd : (QuadraticMap.associated
       (DifferentialGeometry.Topology.Morse.chartHessianAt f x)).SeparatingLeft) :
@@ -87,7 +78,6 @@ theorem det_fderiv_gradient_ne_zero (hf : ContDiffAt ℝ 2 f x)
   rw [chartHessianAt_eq_operatorForm hf] at hnd
   exact (DifferentialGeometry.QuadraticForm.operatorForm_separatingLeft_iff
     (isSymmetric_fderiv_gradient hf)).mp hnd
-
 
 theorem sign_det_fderiv_gradient (hf : ContDiffAt ℝ 2 f x)
     (hnd : (QuadraticMap.associated

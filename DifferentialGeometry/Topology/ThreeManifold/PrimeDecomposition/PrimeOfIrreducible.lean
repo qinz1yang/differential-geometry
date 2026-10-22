@@ -8,19 +8,6 @@ import DifferentialGeometry.Topology.VanKampen.FiniteConnectedSumFreeProduct
 import DifferentialGeometry.Topology.Covering.TrivialFundamentalGroup
 import DifferentialGeometry.Compat.Ch567.Topology.ClosedBallComplement
 
-/-!
-# Irreducible closed oriented 3-manifolds are prime
-
-If `M ≅ A # B` and every smoothly embedded sphere in `M` bounds a ball, then the seam sphere of
-the connected sum (the unit sphere of its seam chart) bounds a ball in `A # B`. Its interior is
-connected and misses the seam, so it is the outer region of one summand, and the corresponding
-punctured summand is homeomorphic to a closed ball. Removing an embedded closed cell does not
-change the fundamental group (`fundamentalGroupEmbeddedCellComplementEquiv`), so that summand is
-simply connected, hence a `3`-sphere by the smooth Poincaré theorem. Together with
-`isIrreducible_or_sphereTwoTimesCircle_of_isPrime` this characterises prime manifolds as the
-irreducible ones and `S² × S¹` (Hatcher, *Notes on basic 3-manifold topology*, Prop. 1.4).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -29,7 +16,7 @@ open Set Function Metric Manifold
 open DifferentialGeometry DifferentialGeometry.Topology
 open scoped Manifold ContDiff
 
-namespace GC.Endpoint
+namespace DifferentialGeometry.Topology.ThreeManifold
 
 universe u
 
@@ -407,4 +394,4 @@ theorem isPrime_iff_isIrreducible_or_sphereTwoTimesCircle
   · exact isPrime_of_diffeomorph f.1.symm
       ((isPrime_opposite_iff _).mpr isPrime_sphereTwoTimesCircleLift_ulift)
 
-end GC.Endpoint
+end DifferentialGeometry.Topology.ThreeManifold

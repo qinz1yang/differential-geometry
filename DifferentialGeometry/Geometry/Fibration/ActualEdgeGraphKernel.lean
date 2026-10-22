@@ -2,25 +2,6 @@ import DifferentialGeometry.Geometry.Fibration.ActualEdgeGraphModelApplications
 import DifferentialGeometry.Geometry.Fibration.ManifoldBlockDerivative
 import DifferentialGeometry.Topology.Manifold.LocalExtrema
 
-/-!
-# EGP06 (EG): generic kernels of the block-by-block comparison
-
-Blueprint `master207B.tex`, EGP06 (`thm:fibration-actual-edge-graph`, B:5088–5139), proof: "On
-`{|η_i| ≤ 8Δ, t ≤ 8Δ}` every block of `R_i⁻¹π₂F` is the corresponding model block evaluated at the
-actual coordinate `U_j = s_jη_j`; EGP04 compares `U_j` with `λ_j(η_i)` in `C¹`." The generic pieces:
-
-* `hasMFDerivAt_clm_comp_scaled_KC4`, `mvfderiv_split_KC4`: a block `B` that equals
-  `r • L(W(s c))` plus `ψ • E` near `x`, with `ψ(x) = 0` and `dψ_x = 0`, has value and derivative at
-  `x` those of `r • L(W(s c))` (chain rule on a manifold source).
-* `block_split_KC4` / `own_block_split_KC4`: the algebraic identity
-  `((Rζ) e₀c, Rζ) = r L(W_s(s c)) + (ζ − φ(c)) R L(c, 1)` for a scaled cutoff block `W_s`, `rs = R`.
-* `fderiv_lift_affine_apply_KC4`: the derivative of `a ↦ L(W(σa + c))`.
-* `block_compare_KC4`, `tag_compare_KC4`: one block's `C¹` comparison `≤ 4Bθ`
-  (`modelBlock_pointwise_c1_sub_le`).
-* `norm_le_card_mul_of_blocks_KC4`: blockwise errors `≤ δ` on a finite set and `0` elsewhere give
-  `≤ #S δ` in `ℓ²`; `mvfderiv_clm_comp_apply_KC4`: derivative of a linear map after a map.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -42,7 +23,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- The chain rule for `y ↦ r • L(W(s c(y)))` with a scalar function `c` on a manifold. -/
 theorem hasMFDerivAt_clm_comp_scaled_KC4 (Lf : G →L[ℝ] F) {W : ℝ → G} {c : M → ℝ} {x : M}
     (r s : ℝ) (hc : MDifferentiableAt I 𝓘(ℝ, ℝ) c x) (hW : DifferentiableAt ℝ W (s * c x)) :
     HasMFDerivAt I 𝓘(ℝ, F) (fun y => r • Lf (W (s * c y))) x
@@ -58,10 +38,6 @@ theorem hasMFDerivAt_clm_comp_scaled_KC4 (Lf : G →L[ℝ] F) {W : ℝ → G} {c
   have h4 := h3.hasMFDerivAt.comp x hc.hasMFDerivAt
   exact h4
 
-/-- **One block from its model at a point.** If near `x` a map `B` equals
-`r • L(W(s c)) + ψ • (R • L(W₀(c)))` with `ψ(x) = 0` and `dψ_x = 0`, then at `x` the value and the
-derivative of `B` are those of `r • L(W(s c))`: `B(x) = r L(W(s c(x)))`,
-`dB_x(w) = r L(W'(s c(x))(s dc_x(w)))`. -/
 theorem mvfderiv_split_KC4 (Lf : G →L[ℝ] F) {B : M → F} {W W₀ : ℝ → G} {c ψ : M → ℝ} {x : M}
     {r s R : ℝ} (hB : ∀ᶠ y in 𝓝 x, B y = r • Lf (W (s * c y)) + ψ y • (R • Lf (W₀ (c y))))
     (hc : MDifferentiableAt I 𝓘(ℝ, ℝ) c x) (hW : DifferentiableAt ℝ W (s * c x))
@@ -99,7 +75,6 @@ theorem mvfderiv_split_KC4 (Lf : G →L[ℝ] F) {B : M → F} {W W₀ : ℝ → 
   rw [step1, step2, mvfderiv_apply_LC, hV.mfderiv]
   rfl
 
-/-- The derivative of a continuous linear map after a differentiable map on a manifold. -/
 theorem mvfderiv_clm_comp_apply_KC4 {F' : Type*} [NormedAddCommGroup F'] [NormedSpace ℝ F']
     (Lc : F →L[ℝ] F') {f : M → F} {x : M} (hf : MDifferentiableAt I 𝓘(ℝ, F) f x)
     (w : TangentSpace I x) :
@@ -114,14 +89,10 @@ end ManifoldGeneric
 
 section Algebra
 
-/-- Equality in `α ⊕₂ β` from equality of the two components. -/
 theorem withLp_prod_ext_KC4 {α β : Type*} {u v : WithLp 2 (α × β)} (h1 : u.fst = v.fst)
     (h2 : u.snd = v.snd) : u = v :=
   WithLp.ofLp_injective 2 (Prod.ext h1 h2)
 
-/-- **The block identity of a scaled cutoff block.** With `r s = R` and `s ≠ 0`:
-`((Rζ) e₀c, Rζ) = r L(W_s(s c)) + (ζ − φ(c)) R L(c, 1)`, `W_s = scaledCutoffBlock s φ`, `L` the
-lift `(u, m) ↦ (u e₀, m)`. -/
 theorem block_split_KC4 (φ : ℝ → ℝ) {R r s : ℝ} (hs : s ≠ 0) (hrs : r * s = R) (ζ c : ℝ) :
     (WithLp.toLp 2 ((R * ζ) • planeAxis c, R * ζ) : WithLp 2 (ℝ² × ℝ)) =
       r • blockLift_KC3 (scaledCutoffBlock s φ (s * c)) +
@@ -142,7 +113,6 @@ theorem block_split_KC4 (φ : ℝ → ℝ) {R r s : ℝ} (hs : s ≠ 0) (hrs : r
     rw [← hrs]
     ring
 
-/-- The own block identity: `((Rζ) e₀c, Rζ) = R L(c, 1) + (ζ − 1) R L(c, 1)`. -/
 theorem own_block_split_KC4 (R ζ c : ℝ) :
     (WithLp.toLp 2 ((R * ζ) • planeAxis c, R * ζ) : WithLp 2 (ℝ² × ℝ)) =
       R • blockLift_KC3 (WithLp.toLp 2 (1 * c, 1)) +
@@ -163,7 +133,6 @@ section Compare
 variable {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- The derivative of `a ↦ L(W(σa + c))`. -/
 theorem fderiv_lift_affine_apply_KC4 (Lf : G →L[ℝ] F) {W : ℝ → G} (hW : Differentiable ℝ W)
     (σ c a v : ℝ) :
     fderiv ℝ (fun a => Lf (W (σ * a + c))) a v = Lf (fderiv ℝ W (σ * a + c) (σ * v)) := by
@@ -178,10 +147,6 @@ theorem fderiv_lift_affine_apply_KC4 (Lf : G →L[ℝ] F) {W : ℝ → G} (hW : 
   simp only [ContinuousLinearMap.comp_apply, smul_apply, ContinuousLinearMap.id_apply,
     smul_eq_mul]
 
-/-- **One block's `C¹` comparison.** For a model block `W` with `C²` bounds `B`, actual data
-`u, du` and model data `v = σa + c`, `dv = σ da` with `|u − v|, |du − dv| ≤ θ ≤ 1`, `|σ| ≤ 1`,
-`|da| ≤ 2`: if `b = r L(W(u))` and `db = r L(W'(u) du)` (`L` norm-preserving, `r ≠ 0`), then
-`‖r⁻¹b − L(W(v))‖ ≤ 4Bθ` and `‖r⁻¹db − L(W'(v) dv)‖ ≤ 4Bθ`. -/
 theorem block_compare_KC4 (Lf : WithLp 2 (ℝ × ℝ) →L[ℝ] F) (hLf : ∀ m, ‖Lf m‖ = ‖m‖)
     {W : ℝ → WithLp 2 (ℝ × ℝ)} (hW : ContDiff ℝ 2 W) {B θ r u du σ c a da : ℝ} (hB : 0 ≤ B)
     (h1 : ∀ y, ‖fderiv ℝ W y‖ ≤ B) (h2 : ∀ y, ‖fderiv ℝ (fderiv ℝ W) y‖ ≤ B) (hθ1 : θ ≤ 1)
@@ -197,9 +162,6 @@ theorem block_compare_KC4 (Lf : WithLp 2 (ℝ × ℝ) →L[ℝ] F) (hLf : ∀ m,
   rw [hb, hdb, inv_smul_smul₀ hr, inv_smul_smul₀ hr, ← map_sub, ← map_sub, hLf, hLf]
   exact ⟨hv, hd⟩
 
-/-- **One tag's comparison** in the form used by EGP06: actual block `b = r L(W(s u))`,
-`db = r L(W'(s u)(s du))`, model component `a ↦ L(W(σa + c))`, EGP04's (EC)
-`|s u − (σa + c)|, |s du − σ da| < θ`: both errors at most `4Bθ`. -/
 theorem tag_compare_KC4 (Lf : WithLp 2 (ℝ × ℝ) →L[ℝ] F) (hLf : ∀ m, ‖Lf m‖ = ‖m‖)
     {W : ℝ → WithLp 2 (ℝ × ℝ)} (hW : ContDiff ℝ 2 W) {B θ r s u du σ c a da : ℝ} (hB : 0 ≤ B)
     (h1 : ∀ y, ‖fderiv ℝ W y‖ ≤ B) (h2 : ∀ y, ‖fderiv ℝ (fderiv ℝ W) y‖ ≤ B) (hθ1 : θ ≤ 1)
@@ -212,8 +174,6 @@ theorem tag_compare_KC4 (Lf : WithLp 2 (ℝ × ℝ) →L[ℝ] F) (hLf : ∀ m, �
   rw [fderiv_lift_affine_apply_KC4 Lf hWd]
   exact block_compare_KC4 Lf hLf hW hB h1 h2 hθ1 hr hu.le hdu.le hσ hda hb hdb
 
-/-- Blockwise errors at most `δ` on a finite set `S` of tags and zero elsewhere give an `ℓ²` error
-at most `#S · δ`. -/
 theorem norm_le_card_mul_of_blocks_KC4 {κ : Type*} [Fintype κ] {V : κ → Type*}
     [∀ t, NormedAddCommGroup (V t)] (v : PiLp 2 V)
     (S : Finset κ) {δ : ℝ} (hδ : 0 ≤ δ) (h1 : ∀ t ∈ S, ‖v t‖ ≤ δ) (h0 : ∀ t, t ∉ S → v t = 0) :

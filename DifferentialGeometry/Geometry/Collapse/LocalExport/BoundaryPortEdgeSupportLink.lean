@@ -11,17 +11,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortQuantitati
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortBlockBudgets
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortRawAlignment
 
-/-!
-# Boundary port (lane B-PORT-A): ActualEdgeSupportLink (circle-stage closure)
-
-GENERATED from `DifferentialGeometry/Geometry/Fibration/ActualEdgeSupportLink.lean` by
-`build-logs/scratch/B-PORT-A/gen_circle.py` (engine `portlib2.py`); do
-not edit by hand, re-run the script. Closed family → boundary family (`LocalPacketsOnB` /
-`LocalPacketsOnBF`, complete σ-compact carrier, regional `…On` families, ACTIVE edge `edgeB`); every
-ported declaration `x` ↦ `x_BAUGP` (namespaced `T.m` ↦ `TOn.m_BAUGP`). Substitution table and
-failure points: `build-logs/resume/state-B-PORT-A.md`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -29,7 +18,7 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Analysis
 
@@ -53,7 +42,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ} {σc μ b s b' s' ε γc βc : ℝ}
   {Lmax τ γ δ εr e T V vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
 
-/-- **FC18 (ii) with the composite `Q` as input** (the form discharged by LC87's packet (iv)). -/
 theorem fc18_edge_support_of_link_BAUGP
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂) (hΛ : 0 ≤ Λ)
@@ -125,8 +113,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ} {σc μ b s b' s' ε γc βc Lmax τ : ℝ}
   {γ δ εr e T V vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
 
-/-- **FC18 (ii)** on the actual edge family of `LocalChartFamilyE` (no link hypothesis: LC87's
-`exists_edge_link`). -/
 theorem fc18_edge_rowE_BAUGP
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
@@ -139,7 +125,6 @@ theorem fc18_edge_rowE_BAUGP
   exact fc18_edge_support_of_link_BAUGP L hΛ hj hΔ hτ hΔΛ (by linarith) Q h0 hnn
     hdist hlow hlink
 
-/-- **The edge zero-extension margin** (CGP01's `hmargin`) on `LocalChartFamilyE`. -/
 theorem edge_margin_rowE_BAUGP
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
@@ -148,9 +133,6 @@ theorem edge_margin_rowE_BAUGP
     ∀ j ∈ L.edgeB.centres, tsupport (L.edgeB.cutoff_BAUGA j) ⊆ ball j (100 * Δ * ρ j) := fun _ hj =>
   (fc18_edge_rowE_BAUGP L hΛ hΔ hμ hτ hΔΛ hj).2.2
 
-/-- **FC12, edge half** on `LocalChartFamilyE`: every test ball `B(p, Rρ(p))` meeting an actual
-edge support has comparable scale and lies in `B(j, (14Δ + 4R)ρ(j)) ⊆ B(j, 100Δρ(j))` with margin
-`(86Δ − 4R)ρ(j)`. -/
 theorem fc12_edge_rowE_BAUGP
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
@@ -186,8 +168,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   [∀ a, MetricSpace (C a)] {o : ∀ a, C a} {δ εr e T V : ℝ}
   {γ vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
 
-/-- **CGP01 on `LocalChartFamilyE` + the zero family, unconditional**: the SAME map
-`cgpGlobalMap_BAUGP L Z` is smooth (the margin comes from packet (iv)). -/
 theorem cgp01_rowE_BAUGP
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
@@ -198,6 +178,5 @@ theorem cgp01_rowE_BAUGP
   contMDiff_cgpGlobalMap_BAUGP L Z hΔ he (edge_margin_rowE_BAUGP L hΛ hΔ hμ hτ hΔΛ)
 
 end CGP01E
-
 
 end DifferentialGeometry.Geometry.Collapse

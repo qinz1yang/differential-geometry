@@ -1,7 +1,6 @@
 import DifferentialGeometry.Analysis.Calculus.Derivative.DivergenceProduct
 import DifferentialGeometry.Geometry.Operator.Hessian.Trace.ChartGramRegularity
 
-
 noncomputable section
 
 namespace DifferentialGeometry.Geometry.Operator

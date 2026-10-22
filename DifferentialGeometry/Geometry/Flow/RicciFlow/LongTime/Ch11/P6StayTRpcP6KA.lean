@@ -1,22 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6BCDBootstrapBallP6BB
 
-/-!
-# R1′（A）：逐中心 stay——traced region 只在当前中心 / 当前深度（O-CH11-KAPPA-ADAPT，后缀 `_P6KA`）
-
-BCDBOOT 的 stay 链（`hstopE_body_deep_P6BB` → `hstopE_deep_tower_P6BB`）把端点球界 `hball` 与格点界 `hgrid`
-作为 `∀ᶠ t ↑ σ` 前提，塔层由 `hballT_of_tracedRegion_P6BB`（hTR 在 `T = 1`）/ `hgridTr_of_tracedRegion_P6BB`
-（hTR 在 `(T, r)`）从**完整** hTR 付——driver 自举里直接用就循环。本文件给**逐中心**孪生：
-* `ObservedHistory.ballAt_of_TRat_P6KA` / `gridAt_of_TRat_P6KA`（PROVED）：**单个时刻 `t`、单个中心 `p′`** 的
-  traced region `isTracedRegion t (y′ ≍ p′) ρ τ (K·R)` ⇒ 端点球界 `R ≤ 9K·R`（只用端点，深度任意）与格点界
-  （`hgrid_of_isTracedRegion_P6BB`）。即 `hballT_of_tracedRegion_P6BB` 的 `T = 1` 换成当前深度。
-* `ObservedHistory.hstopE_body_deep_pc_P6KA`（PROVED）：`hstopE_body_deep_P6BB` 逐字，只把 `hball` / `hgrid`
-  从 `∀ᶠ t` 前提移进结论的 `∀ᶠ t` 之内作蕴含前提（原证明只逐点用它们：`filter_upwards` 后 `hbt` / `hgt`）。
-* `hstopE_deep_tower_pc_P6KA`（PROVED）：`hstopE_deep_tower_P6BB` 逐字，删 `hballT` / `hgridT` 两个合同 binder，
-  结论 `∀ᶠ t` 内加**当前中心、当前 `(T, r)`** 的 traced-region 前提（常数 `Ktr r T`，`9·Ktr r T ≤ Cgrid r T`）。
-无新 binder / 合同 Prop：traced-region 前提是结论内的蕴含（driver 自举的归纳假设），不是新具名合同。
-生成器 build-logs/scratch/O-CH11-KAPPA-ADAPT/gen/r1/gen_r1a.py（源文本逐字抽取 + 定点替换，assert）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -24,18 +7,15 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- **端点球界 ⇐ 单中心 traced region（`_P6KA`，PROVED）**：slab 内时刻 `t`，`p′` 处（`y′ ≍ p′`）的
-`isTracedRegion t y′ ρ τ (K·R)`（深度 `τ` 任意）⇒ `B_t(p′, ρ)` 上 `R ≤ 9K·R`
-（`hballT_of_tracedRegion_P6BB` 的逐点体，`T = 1` 换成当前深度）。 -/
 theorem ObservedHistory.ballAt_of_TRat_P6KA (H : ObservedHistory.{u}) (i : Fin H.eventCount)
     (p' : (H.stage i.castSucc).Carrier) {ρ τ K R t : ℝ} (hR : 0 < R) (hK : 0 ≤ K)
     (ht1 : H.time i.castSucc < t) (ht2 : t < H.time i.succ) (hth : t ≤ H.horizon)
@@ -63,9 +43,6 @@ theorem ObservedHistory.ballAt_of_TRat_P6KA (H : ObservedHistory.{u}) (i : Fin H
     ObservedHistory.stageMetric_castSucc_apply] at hb
   exact hb
 
-/-- **格点界 ⇐ 单中心 traced region（`_P6KA`，PROVED）**：`hgridTr_of_tracedRegion_P6BB` 的逐点体——单个
-`t`、单个 `p′` 的 `isTracedRegion t (y′ ≍ p′) ρ (T/R) (K·R)` ⇒ 从 `B_t(p′, ρ)` 出发、到 `t − T/R` 的 trace
-在任意时刻 `w`（含格点 `t − jβ/R`）上 `R ≤ 9K·R`。 -/
 theorem ObservedHistory.gridAt_of_TRat_P6KA (H : ObservedHistory.{u}) (i : Fin H.eventCount)
     (p' : (H.stage i.castSucc).Carrier) {aSeed σ : Icc (0 : ℝ) H.horizon} {ρ T K R t β : ℝ}
     (hR : 0 < R) (hK : 0 ≤ K) (ht1 : H.time i.castSucc < t) (ht2 : t < H.time i.succ)
@@ -98,15 +75,13 @@ theorem ObservedHistory.gridAt_of_TRat_P6KA (H : ObservedHistory.{u}) (i : Fin H
 
 namespace ObservedHistory
 
-/-- **stay 体的逐中心孪生（`_P6KA`，PROVED）**：`hstopE_body_deep_P6BB` 逐字，端点球界与格点界从 `∀ᶠ t`
-前提移进结论 `∀ᶠ t` 内作蕴含前提（原证明 `filter_upwards` 后只逐点用）。 -/
 theorem hstopE_body_deep_pc_P6KA :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
     ∀ {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg Cball Qb T K ℓ ρb β : ℝ} (_ : 0 ≤ C2')
     (KH : RetainedCoreHistory.{u}) (H : ObservedHistory.{u}) (_ : KH.toHistory = H)
     {Tn aSeed σ : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ Tn)
     {pT : (H.stageAt Tn).Carrier} {r : ℝ}
-    (_ : GC.LongTime.hasSmallParabolicCurvature H Tn pT r)
+    (_ : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature H Tn pT r)
     (_ : (aSeed : ℝ) = (Tn : ℝ) - r ^ 2)
     (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage Tn)
       (H.activeStage_mono haT) pT)
@@ -204,7 +179,6 @@ theorem hstopE_body_deep_pc_P6KA :
     obtain ⟨x, hx, hzx⟩ := hmem
     have hx' : ‖x.val‖ ≤ StandardCap.transitionEnd + 10 := hx
     exact hnc e he w hw ⟨b, x, hzx.symm, hx'.trans_lt hDm⟩
-  -- σ = time i⁺
   have hσact : H.activeStage σ = i.succ := by
     refine le_antisymm ?_ (H.le_activeStage σ i.succ (le_of_eq hσi.symm))
     by_contra hlt
@@ -228,7 +202,6 @@ theorem hstopE_body_deep_pc_P6KA :
   have hiT₀ : T₀ ≤ H.time i.succ := hT₀.trans (haσ.le.trans (le_of_eq hσi))
   have hQ1 : 1 ≤ Qb := (le_max_right _ _).trans hQb
   have hscI := fun b => hscale i hiT₀ b (haσ.trans_eq hσi)
-  -- 两点保护
   have hseedS := H.seed_scalar_le_of_smallParabolic_C11G haT hsmall hclock seedTrace σ has hsT
     i.succ hσact h1s h2i
   have hseedO : metricScalarAt (H.event i).outputMetric (seedTrace.point i.succ h1s h2i) ≤
@@ -363,13 +336,9 @@ theorem hstopE_body_deep_pc_P6KA :
 
 end ObservedHistory
 
-/-- **塔层 stay 的逐中心 depth-capped 孪生（`_P6KA`，PROVED ⇐ `hfamT`）**：`hstopE_deep_tower_P6BB` 逐字，删
-`hballT` / `hgridT`；结论 `∀ᶠ t ↑ σ` 内加**当前中心 `p′`、当前 `(T, r)`** 的 traced region（常数 `Ktr r T`）作
-前提。端点球界 / 格点界由 `ballAt_of_TRat_P6KA` / `gridAt_of_TRat_P6KA` 从同一 traced region 给（body 的
-`Cball := Cgrid r T`，`9·Ktr r T ≤ Cgrid r T`）。 -/
 theorem hstopE_deep_tower_pc_P6KA :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
-    ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+    ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
       {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {Cball : ℝ → ℝ} {qp : CutoffParameters}
       {Cgrid β Ktr : ℝ → ℝ → ℝ},
     0 ≤ C2 → StandardCap.transitionEnd + 10 < qp.modelRadius → qp.modelAccuracy ≤ ε₀ →
@@ -385,7 +354,7 @@ theorem hstopE_deep_tower_pc_P6KA :
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
@@ -437,7 +406,7 @@ theorem hstopE_deep_tower_pc_P6KA :
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
@@ -561,4 +530,4 @@ theorem hstopE_deep_tower_pc_P6KA :
   exact ((Kh k).gridAt_of_TRat_P6KA (i k) p' hRk (hK r T) hti.1 hti.2 hTRt tt h1 h2 a h3 hat h4
     z' hP A j hj w haw hwt hw).trans (h9.trans (mul_le_mul_of_nonneg_right hCG hRk.le))
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

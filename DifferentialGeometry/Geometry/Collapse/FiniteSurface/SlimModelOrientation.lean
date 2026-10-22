@@ -2,32 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimSurfaceFactorPro
 import DifferentialGeometry.Topology.Manifold.SmoothOrientationPullbackOne
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
 
-/-!
-# An oriented source orients every slim product model (review 70, D70-3, route β)
-
-Lane C14-SLIM-STD, group 2. External review 70 §3.3 (β), lead decision D70-3: the model `P.N` of an
-LC81 slim product model `P : SlimProductModel c K` carries an orientation as soon as the ambient
-manifold `M` does. Only the EXISTENCE of an orientation of `P.N` is concluded; nothing is claimed
-about its compatibility with `P.j` (and nothing of that kind is assumed).
-
-Route (no orientation of `P.N` is an input anywhere):
-* LFR11's product map `Ψ = splittingProductDiffeomorph P.G _ P.enorm P.e : ℝ × Z ≅ P.N`
-  (`Z = {t = 0}`, class `C^K`, `Ψ (u, z) = e⁻¹(u, (e z)_W)`; `exactSplitting_regularity`, no
-  orientation input);
-* the compression `σ(t) = (L/5)·arctan t` of the line (`L = 10⁶Δ`): `|σ| < 2L/5`, `σ' > 0`;
-* `C = Ψ ∘ (σ × id) ∘ Ψ⁻¹ : P.N → P.N` lands in the central cylinder `{|t| ≤ .95L} ⊆ P.j.source`
-  (`P.cylinder_subset`), so `φ = P.j ∘ C : P.N → M` is a `C¹` map with bijective differential
-  everywhere (a global finite-order local diffeomorphism);
-* the orientation of `M` pulls back along `φ` (`nonempty_manifoldOrientation_pullback_one_SSTD`).
-
-* `SlimProductModel.exists_localDiffeomorph_to_source_SSTD`: the map `φ` (`C¹`, bijective
-  differential, values in `P.j '' {|t| ≤ .95L}`).
-* `SlimProductModel.nonempty_orientation_of_oriented_source_SSTD` (D70-3 β, the review's statement).
-* consumer `SlimProductModel.nonempty_slimSurfaceFactor_of_oriented_source_SSTD`: with LFR20-CMP's
-  producer `nonempty_slimSurfaceFactor`, every slim product model over an oriented manifold has a
-  surface factor.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -38,7 +12,7 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Geometry.Collapse
 
 open DifferentialGeometry.Geometry.ExactSplitting DifferentialGeometry.Manifold
-  DifferentialGeometry.Topology.Manifold GC.MetricGeometry
+  DifferentialGeometry.Topology.Manifold DifferentialGeometry.MetricGeometry
 
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
@@ -50,10 +24,8 @@ attribute [local instance] SlimProductModel.instMetricN SlimProductModel.instCha
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-/-- The model of the zero factor `Z` of the exact splitting. -/
 local notation "𝓘P2" => 𝓘(ℝ, Fin (Module.finrank ℝ E3 - Module.finrank ℝ ℝ) → ℝ)
 
-/-- The model of `ℝ × Z`. -/
 local notation "𝓘P" =>
   ModelWithCorners.prod 𝓘(ℝ, ℝ) 𝓘(ℝ, Fin (Module.finrank ℝ E3 - Module.finrank ℝ ℝ) → ℝ)
 
@@ -61,7 +33,6 @@ local instance nezero_finrank_euclideanThree_modelOrientation_SSTD :
     NeZero (Module.finrank ℝ E3) :=
   ⟨by rw [finrank_euclideanSpace_fin]; decide⟩
 
-/-- The compression of the line used by route β: `t ↦ c · arctan t`. -/
 theorem hasDerivAt_mul_arctan_SSTD (c t : ℝ) :
     HasDerivAt (fun s : ℝ => c * Real.arctan s) (c * (1 / (1 + t ^ 2))) t :=
   (Real.hasDerivAt_arctan t).const_mul c
@@ -74,7 +45,6 @@ theorem abs_mul_arctan_lt_SSTD {c : ℝ} (hc : 0 < c) (t : ℝ) : |c * Real.arct
   have : |Real.arctan t| < 2 := abs_lt.mpr ⟨by linarith, by linarith⟩
   nlinarith
 
-/-- The differential of `t ↦ c · arctan t` (`c ≠ 0`) is bijective. -/
 theorem bijective_mfderiv_mul_arctan_SSTD {c : ℝ} (hc : c ≠ 0) (t : ℝ) :
     Bijective (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (fun s : ℝ => c * Real.arctan s) t) := by
   have hd : c * (1 / (1 + t ^ 2)) ≠ 0 := mul_ne_zero hc (by positivity)
@@ -93,9 +63,6 @@ variable {M : Type*} [MetricSpace M] [ChartedSpace E3 M] [IsManifold 𝓘(ℝ, E
   [IsRiemannianManifold 𝓘(ℝ, E3) M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E3 (fun x : M => TangentSpace 𝓘(ℝ, E3) x)]
 
-/-- **Route β, the map**: for `K ≥ 4` and `Δ > 0` there is a `C¹` map `φ : P.N → M` with bijective
-differential at every point, with values in `P.j '' {|t| ≤ .95L}` (`φ = P.j ∘ C`, `C` the
-compression of the line factor through LFR11's product map). -/
 theorem SlimProductModel.exists_localDiffeomorph_to_source_SSTD
     {g : SmoothRiemannianMetric 𝓘(ℝ, E3) M}
     {hEnorm : DifferentialGeometry.Geometry.Riemannian.IsMetricNorm g} {Δ σ : ℝ}
@@ -144,7 +111,6 @@ theorem SlimProductModel.exists_localDiffeomorph_to_source_SSTD
   have hφ : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, E3) 1 φ := fun x =>
     ((P.j.contMDiffOn.of_le hK1).contMDiffAt (P.j.open_source.mem_nhds (hsrc x))).comp x (hC x)
   refine ⟨φ, hφ, fun x => ?_, fun x => ⟨C x, hcyl x, rfl⟩⟩
-  -- the differential
   have hn0 : (((K - 2 : ℕ) : ℕ∞) : ℕ∞ω) + 2 ≠ 0 :=
     ne_of_gt (lt_of_lt_of_le zero_lt_one hn1)
   have hΨd : MDifferentiableAt 𝓘P 𝓘(ℝ, E3) Ψ (S (Ψ.symm x)) :=
@@ -179,9 +145,6 @@ theorem SlimProductModel.exists_localDiffeomorph_to_source_SSTD
   rw [hD.mfderiv]
   exact hb1.comp (hb2.comp (hb3.comp hb4))
 
-/-- **D70-3, route β: an oriented source orients the slim product model.** For `K ≥ 5`, `Δ ≥ 1`,
-every LC81 slim product model `P : SlimProductModel c K` over an oriented `M` has an orientation of
-its model `P.N` (existence only; no compatibility with `P.j` is claimed or assumed). -/
 theorem SlimProductModel.nonempty_orientation_of_oriented_source_SSTD
     {g : SmoothRiemannianMetric 𝓘(ℝ, E3) M}
     {hEnorm : DifferentialGeometry.Geometry.Riemannian.IsMetricNorm g} {Δ σ : ℝ}
@@ -195,8 +158,6 @@ theorem SlimProductModel.nonempty_orientation_of_oriented_source_SSTD
   exact nonempty_manifoldOrientation_pullback_one_SSTD 𝓘(ℝ, E3) 𝓘(ℝ, E3) φ hφ hbij oM
     (finrank_euclideanSpace_fin)
 
-/-- **Consumer: the surface factor of a slim product model over an oriented manifold** (route β
-followed by LFR20-CMP's `nonempty_slimSurfaceFactor`). -/
 theorem SlimProductModel.nonempty_slimSurfaceFactor_of_oriented_source_SSTD
     {g : SmoothRiemannianMetric 𝓘(ℝ, E3) M}
     {hEnorm : DifferentialGeometry.Geometry.Riemannian.IsMetricNorm g} {Δ σ : ℝ}

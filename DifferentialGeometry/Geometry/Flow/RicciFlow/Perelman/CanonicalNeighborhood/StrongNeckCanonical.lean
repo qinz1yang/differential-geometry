@@ -8,12 +8,12 @@ noncomputable section
 open Set
 open scoped _root_.Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Integral.Measure _root_.MeasureTheory
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -127,4 +127,4 @@ theorem StrongNeck.exists_canonicalWitness_of_scalar_pos
     time_derivative := (div_le_iff₀ (sq_pos_of_pos hQ)).mp hCT.le }
   exact ⟨C, hC1.le, K, hdomain, rfl, data, rfl, rfl⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

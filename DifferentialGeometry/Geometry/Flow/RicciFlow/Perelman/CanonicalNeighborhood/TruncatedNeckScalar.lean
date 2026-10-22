@@ -12,12 +12,12 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff BigOperators
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Geometry (roundMetric roundMetric_ricciTensor)
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology (ThreeSpace)
+open DifferentialGeometry.RicciFlow.Surgery.Topology (ThreeSpace)
 
 universe u
 
@@ -264,4 +264,4 @@ theorem TruncatedNeck.abs_scalar_center_sub_le (nk : TruncatedNeck S eps depth x
   change |Q⁻¹ * S.scalar (t + r / Q) x - (1 - r)⁻¹| ≤ 2400 * eps
   exact htrace
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

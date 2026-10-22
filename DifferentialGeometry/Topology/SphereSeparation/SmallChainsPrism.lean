@@ -52,7 +52,6 @@ theorem rightToSmallSingularSubcomplex_comp_inclusion
       TopCat.toSSet.map (topologicalSubspaceInclusion W) := by
   exact SSet.Subcomplex.lift_ι _ _
 
-
 noncomputable def smallBarycentricPiece
     (X : TopCat) (V W : Set X) {n : ℕ}
     (s : (smallSingularSubcomplex X V W : SSet) _⦋n⦌)
@@ -197,8 +196,6 @@ theorem smallBarycentricSubdivisionChainEndomorphism_comp_inclusion
   apply HomologicalComplex.hom_ext
   intro n
   exact smallBarycentricSubdivisionDegreeMap_comp_inclusion X V W n
-
-
 
 noncomputable def leftToSmallSingularChainMap
     (X : TopCat) (V W : Set X) :
@@ -540,7 +537,6 @@ theorem smallBarycentricSubdivisionPrismNullMap_comp_inclusion
   exact smallBarycentricSubdivisionPrismHomOfRel_comp_inclusion
     X V W i j hji
 
-
 noncomputable def smallBarycentricSubdivisionDifference
     (X : TopCat) (V W : Set X) :
     smallSingularChainComplex X V W ⟶
@@ -586,8 +582,6 @@ noncomputable def smallBarycentricSubdivisionChainHomotopy
   _root_.Homotopy.equivSubZero.symm
     (smallBarycentricSubdivisionDifferenceNullHomotopy X V W)
 
-
-
 noncomputable def smallChainsCokernelSubdivision
     (X : TopCat) (V W : Set X) :
     cokernel (smallSingularChainInclusion X V W) ⟶
@@ -598,7 +592,6 @@ noncomputable def smallChainsCokernelSubdivision
     (signedBarycentricSubdivisionChainEndomorphism X)
     (smallBarycentricSubdivisionChainEndomorphism_comp_inclusion
       X V W).symm
-
 
 noncomputable def smallChainsCokernelSubdivisionPrismComponent
     (X : TopCat) (V W : Set X) (n : ℕ) :
@@ -741,7 +734,6 @@ theorem smallChainsCokernelProjection_comp_subdivision
     (smallBarycentricSubdivisionChainEndomorphism_comp_inclusion
       X V W).symm
 
-
 noncomputable def smallChainsCokernelSubdivisionDifference
     (X : TopCat) (V W : Set X) :
     cokernel (smallSingularChainInclusion X V W) ⟶
@@ -785,8 +777,6 @@ noncomputable def smallChainsCokernelSubdivisionHomotopy
       (𝟙 (cokernel (smallSingularChainInclusion X V W))) :=
   _root_.Homotopy.equivSubZero.symm
     (smallChainsCokernelSubdivisionDifferenceNullHomotopy X V W)
-
-
 
 theorem smallChainsCokernelSubdivision_eventually_zero
     (X : TopCat) {V₀ W₀ V W : Set X}

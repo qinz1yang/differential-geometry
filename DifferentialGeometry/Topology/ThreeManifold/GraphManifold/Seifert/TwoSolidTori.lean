@@ -3,43 +3,17 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Periphe
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Sphere
 import DifferentialGeometry.Topology.ThreeManifold.Geometrization.StandardPrimes
 
-/-!
-# Two solid tori
-
-Chapter 5, skeleton item C5 (= A3). Algebra: if every edge map `φ i : H →* G i` of a
-`Monoid.PushoutI` is surjective, the base map is surjective (`pushoutI_base_surjective`), so is
-every factor map (`pushoutI_of_surjective`), and the pushout is commutative when `H` is
-(`pushoutI_commutative_of_surjective`).
-
-Topology, for a torus presentation with one pairing torus whose sides lie in different pieces.
-The images of the two pieces under the cut map meet only in the seam torus, so the seam separates
-(`isSeparating_of_count_eq_one`). Without external tori a piece minus its seam torus is its
-interior, which is path-connected, so the image of the piece lies in its region. Shrinking the
-collar coordinate to `0` on the other half of the collar (`collarShrink`) is a homotopy from the
-identity of the region to a retraction onto the image of the piece, and the cut map is a closed
-embedding on the piece, so the region is homotopy equivalent to the piece by a map restricting to
-the port on the seam torus (`exists_regionRetraction`, `regionEquivPiece`). A solid-torus piece
-(base `PlanarBase 1`, homeomorphic to a closed disc, hence simply connected) has a π₁-surjective
-port (`ProductFibredPiece.surjective_map_portMap`) and cyclic π₁. So the seam torus is
-π₁-surjective onto both regions of K09's `seamVanKampen`, the amalgam is a quotient of
-`π₁(T²)`: π₁ is commutative (`mul_comm_of_twoSolidTori`) and, as a quotient of π₁ of one solid
-torus, cyclic (`isCyclic_of_twoSolidTori`). A closed manifold with such a presentation is prime
-(`isPrime_of_twoSolidTori`). The Clifford presentation of the three-sphere has one pairing torus,
-two pieces and a separating seam (`cliffordTorusPresentation_isSeparating`); its pieces are not
-given `SolidTorusPiece` structures here, which needs a `PlanarBase 1` on the unit disc.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 open Set
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open DifferentialGeometry.Topology.VanKampen
 open scoped Manifold ContDiff Topology unitInterval
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 section Algebra
 variable {ι : Type*} {G : ι → Type*} {H : Type*} [∀ i, Monoid (G i)] [Monoid H]
@@ -91,14 +65,14 @@ private theorem mapOfEq_rfl (f : C(X, Y)) (x : X) :
 theorem surjective_fundamentalGroup_map_of_comp (f : C(X, Y)) (g : C(Y, Z)) (x : X)
     (h : Function.Surjective (FundamentalGroup.map (g.comp f) x)) :
     Function.Surjective (FundamentalGroup.map g (f x)) := by
-  rw [GC.Topology.fundamentalGroup_map_comp] at h
+  rw [DifferentialGeometry.Topology.fundamentalGroup_map_comp] at h
   exact Function.Surjective.of_comp h
 
 theorem surjective_fundamentalGroup_map_comp (f : C(X, Y)) (g : C(Y, Z)) (x : X)
     (hf : Function.Surjective (FundamentalGroup.map f x))
     (hg : Function.Surjective (FundamentalGroup.map g (f x))) :
     Function.Surjective (FundamentalGroup.map (g.comp f) x) := by
-  rw [GC.Topology.fundamentalGroup_map_comp]
+  rw [DifferentialGeometry.Topology.fundamentalGroup_map_comp]
   exact hg.comp hf
 
 theorem surjective_fundamentalGroup_map_of_comp_eq (s : C(X, Y)) (f : C(Y, Z)) (p : C(X, Z))
@@ -109,7 +83,7 @@ theorem surjective_fundamentalGroup_map_of_comp_eq (s : C(X, Y)) (f : C(Y, Z)) (
   intro a
   obtain ⟨b, hb⟩ := hp (FundamentalGroup.map f (s x) a)
   refine ⟨b, hf ?_⟩
-  rw [← hb, GC.Topology.fundamentalGroup_map_comp]
+  rw [← hb, DifferentialGeometry.Topology.fundamentalGroup_map_comp]
   rfl
 
 theorem surjective_fundamentalGroup_map_homeomorph (e : X ≃ₜ Y) (x : X) :
@@ -272,20 +246,20 @@ theorem pieceImage_inter_pieceComplImage_subset (hc : G.pairing.count = 1)
   exact G.cutMap_mem_seamSurface_of_eq j hc hxy.symm fun h => hy (h ▸ hx)
 
 theorem leftPoint_mem_pieceImage : G.leftPoint j ∈ G.pieceImage (G.leftPiece j) := by
-  have hp : ((1, 1), halfPoint 2⁻¹ (by norm_num)) ∈ halfCollarSource := by
+  have hp : ((1, 1), halfSpacePoint 2⁻¹ (by norm_num)) ∈ halfCollarSource := by
     change (2 : ℝ)⁻¹ < 1
     norm_num
-  refine ⟨G.pairing.leftCollar j ((1, 1), halfPoint 2⁻¹ (by norm_num)),
+  refine ⟨G.pairing.leftCollar j ((1, 1), halfSpacePoint 2⁻¹ (by norm_num)),
     G.sideCollar_target_subset (.inl j)
       ((G.pairing.leftCollar j).map_source (by rw [G.pairing.left_source]; exact hp)), ?_⟩
   rw [G.cutMap_leftCollar j hp]
   rfl
 
 theorem rightPoint_mem_pieceImage : G.rightPoint j ∈ G.pieceImage (G.rightPiece j) := by
-  have hp : (G.pairing.matching j (1, 1), halfPoint 2⁻¹ (by norm_num)) ∈ halfCollarSource := by
+  have hp : (G.pairing.matching j (1, 1), halfSpacePoint 2⁻¹ (by norm_num)) ∈ halfCollarSource := by
     change (2 : ℝ)⁻¹ < 1
     norm_num
-  refine ⟨G.pairing.rightCollar j (G.pairing.matching j (1, 1), halfPoint 2⁻¹ (by norm_num)),
+  refine ⟨G.pairing.rightCollar j (G.pairing.matching j (1, 1), halfSpacePoint 2⁻¹ (by norm_num)),
     G.sideCollar_target_subset (.inr (.inl j))
       ((G.pairing.rightCollar j).map_source (by rw [G.pairing.right_source]; exact hp)), ?_⟩
   rw [G.cutMap_rightCollar j hp, Diffeomorph.symm_apply_apply]
@@ -740,4 +714,4 @@ theorem cliffordTorusPresentation_isSeparating :
       ⟨0, Nat.zero_lt_one⟩ :=
   TorusPresentation.isSeparating_of_count_eq_one _ _ rfl (by decide)
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

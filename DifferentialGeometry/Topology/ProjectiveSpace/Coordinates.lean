@@ -11,7 +11,6 @@ def coordinateExtensionHomeomorph (n : ℕ) :
   homeomorphMap ((ContinuousLinearEquiv.prodComm ℝ (Fin n → ℝ) ℝ).trans
     (Fin.consEquivL ℝ (fun _ : Fin (n + 1) ↦ ℝ)))
 
-
 @[simp]
 theorem coordinateExtensionHomeomorph_mk (n : ℕ) (v : Fin n → ℝ) (t : ℝ)
     (h : (v, t) ≠ 0) :
@@ -24,7 +23,6 @@ theorem coordinateExtensionHomeomorph_mk (n : ℕ) (v : Fin n → ℝ) (t : ℝ)
 def euclideanCoordinateHomeomorph (n : ℕ) :
     Projectivization ℝ (EuclideanSpace ℝ (Fin n)) ≃ₜ Projectivization ℝ (Fin n → ℝ) :=
   homeomorphMap (PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin n ↦ ℝ))
-
 
 @[simp]
 theorem euclideanCoordinateHomeomorph_mk (n : ℕ) (v : EuclideanSpace ℝ (Fin n)) (hv : v ≠ 0) :

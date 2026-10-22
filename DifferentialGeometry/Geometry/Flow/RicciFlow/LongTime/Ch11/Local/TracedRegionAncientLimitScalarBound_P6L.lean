@@ -3,26 +3,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.TracedRe
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.TracedRegionAncientLimitDerivativeCutoff_P6L
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimitScalarBound
 
-/-!
-# `TracedRegionAncientLimitScalarBound:42` 的局部化副本（O-CH11-P6D G2，后缀 `_P6L`）
-
-原定理：`ObservedHistory.exists_bounded_ancient_pointed_flow_limit_of_spatially_canonical_before`
-（`ST/TracedRegionAncientLimitScalarBound.lean:42`）：古代极限的**有界曲率**
-`∃ C, ∀ s ≤ 0, R(G s) ≤ C`（P6 L8 余项的核心）。
-
-**改动的前提**（常数 `epsW` 仍在序列 / 历史之前取；其余量词顺序不变）：
-* `hnc` / `hpinch` → P6B 形（`hseed` + trace-local `hkappa`、trace-local `hpinch`），经下层
-  `exists_ancient_pointed_flow_limit_with_time_lipschitz_survivor_maps_of_traced_seed_P6L`；
-* `hwit` / `hderiv`（全局 `∀ v < t₀`, `∀ p`）→ **trace-local**：只对
-  `B_{t n}(y n, D/√R n)` 中点的 backward trace 在 `v ∈ [t n − T/R n, t n)`（非 event 时刻）的
-  点要求 witness / `|∂ₜ⁻R| ≤ Ctime R²`。原证明只在 survivor 点 `fs j z` 用它们（经下层
-  `exists_neckAlternatives_of_survivor_maps_P6L` /
-  `abs_derivWithin_scalar_le_of_survivor_maps_of_lt_P6L`），
-  survivor maps 本身给出 trace（`tr0.restrictFirst`），成员关系 `z ∈ W k n = B(y n, (k+3)/√R n)`；
-* `t₀ := t`（sliver 恒为 0），`ρ` → `ρnc`（`ρnc n √R n → ∞`）。
-结论形与原定理相同（输出 block 的 `hnc` 子句同 P6B L8c：无 `t₀` 子句，半径 `ρnc n √R n`）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -32,7 +12,7 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open private ObservedHistory.scaleMetric_restrictOpen ObservedHistory.mem_Icc_of_mem_window
   ObservedHistory.isCompact_riemannianClosedBallOf_restrictOpen
@@ -55,8 +35,6 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact
 
-/-- `:42` 的局部化（`_P6L`）：局部 κ / pinching / witness / 时间导数（全部 trace-local）⇒
-带 survivor maps 的古代 pointed 极限，`κ/250`-noncollapsed 且**曲率有界**。 -/
 theorem exists_bounded_ancient_pointed_flow_limit_of_spatially_canonical_before_P6L :
     ∃ epsW : ℝ, 0 < epsW ∧
     ∀ (H : ℕ → ObservedHistory.{u}) (t : ∀ n, Icc (0 : ℝ) (H n).horizon)
@@ -226,7 +204,6 @@ theorem exists_bounded_ancient_pointed_flow_limit_of_spatially_canonical_before_
       R hR hRlim htraced hr₀ hw hseed hκ ρnc hradii hkappa hPhi hpinch
   refine ⟨W, h, hblock, hlip, hscal, hlow, f, hf, P, F, ⟨Cd, hcan⟩, hPc, hconn, hballF, V, N, hV,
     hVF, φ, hφ, hφF, G, hG0, hG, ψ, hψ, hconv, hκG, ?_⟩
-  -- 局部化：`t₀ := t`（trace-local `hwit` / `hderiv` 只在 `v < t n` 要求），sliver 恒为 0
   let t₀ : ℕ → ℝ := fun n => (t n : ℝ)
   have hsliver : Tendsto (fun n => R n * ((t n : ℝ) - t₀ n)) atTop (𝓝 0) := by
     simp only [t₀, sub_self, mul_zero]
@@ -277,7 +254,6 @@ theorem exists_bounded_ancient_pointed_flow_limit_of_spatially_canonical_before_
       ∀ hv : (t n : ℝ) + s / R n ∈ Icc (0 : ℝ) (H n).horizon,
         (H n).time ((H n).activeStage ⟨_, hv⟩) < (t n : ℝ) + s / R n :=
     fun n s hne hv => lt_of_le_of_ne ((H n).activeStage_time_le _) fun heq => hne _ heq.symm
-  -- 局部化：pinching 只在 survivor maps 的 backward trace 点上用（照 P6B M8）
   have hpinchW : ∀ k : ℕ, ∀ᶠ n in atTop, ∀ q ∈ Icc (-((k + 1 : ℕ) : ℝ)) 0,
       ∀ x : W k n, curvatureOperatorLowerBoundAt (h k n q) x
         (metricAlgebraicCurvatureTensorAt (h k n q) x)
@@ -300,7 +276,6 @@ theorem exists_bounded_ancient_pointed_flow_limit_of_spatially_canonical_before_
     let j : (H n).StageInterval ((H n).activeStage a) ((H n).activeStage (t n)) :=
       ⟨(H n).activeStage v, (H n).activeStage_mono hav, (H n).activeStage_mono hvt⟩
     have hq' := hp q hqθ j ((H n).activeStage_mem v)
-    -- the actual backward trace of `x` carried by the survivor maps
     let tr0 : BackwardPointTrace (H n) ((H n).activeStage a) ((H n).activeStage (t n))
         ((H n).activeStage_mono hat) x.val :=
       { point := fun i hi hl => fs ⟨i, hi, hl⟩ x
@@ -348,7 +323,6 @@ theorem exists_bounded_ancient_pointed_flow_limit_of_spatially_canonical_before_
     filter_upwards [hblock k, hlow k, hwit ((k + 3 : ℕ) : ℝ) (2 * ((k + 2 : ℕ) : ℝ))
       (by positivity) (hθ k)] with n hn hlown hwn s hs hsE z hz hqz
     obtain ⟨hWset, -, h0eq, ⟨a, hat, ha, fs, hfs, hinj, hcs, hls, hp⟩, -⟩ := hn
-    -- 局部化：survivor 点 witness 由 trace-local `hwit` 给出（trace = survivor maps 本身）
     have hwitS : ∀ v : Icc (0 : ℝ) (H n).horizon, (v : ℝ) < t₀ n →
         (H n).time ((H n).activeStage v) < v → ∀ (hav : a ≤ v) (hvt : v ≤ t n) (x : W k n),
           qs n < metricScalarAt ((H n).stageMetric ((H n).activeStage v) v)
@@ -436,7 +410,6 @@ theorem exists_bounded_ancient_pointed_flow_limit_of_spatially_canonical_before_
       (by positivity) (hθ k)] with n hn hdn s hs hsE z hz
     obtain ⟨hWset, -, -, ⟨a, hat, ha, fs, hfs, -, hcs, hls, hp⟩, -⟩ := hn
     obtain ⟨hst₀, hne⟩ := hEs n s hs.2.le hsE
-    -- 局部化：survivor 点导数界由 trace-local `hderiv` 给出
     have hderS : ∀ v : Icc (0 : ℝ) (H n).horizon, (v : ℝ) < t₀ n →
         (H n).time ((H n).activeStage v) < v → ∀ (hav : a ≤ v) (hvt : v ≤ t n) (x : W k n),
           qcan n < metricScalarAt ((H n).stageMetric ((H n).activeStage v) v)
@@ -478,12 +451,6 @@ theorem exists_bounded_ancient_pointed_flow_limit_of_spatially_canonical_before_
     (fun k => (hblock k).mono fun n hn => hn.2.1) hRlim hPhi hpinchW hlip hsliver hE heps hepsW'
     hC1 hW hder
 
-/-- consumer（G1 内）：局部化 `:42` 的常数 `epsW` 在序列之前取出；真正的下游 consumer 是 G2 的
-`_P6D` 装配（`IsAncientKappaSolution` + EXT2 witness + time control）。 -/
-example : ∃ epsW : ℝ, 0 < epsW :=
-  exists_bounded_ancient_pointed_flow_limit_of_spatially_canonical_before_P6L.{0}.imp
-    fun _ h => h.1
-
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

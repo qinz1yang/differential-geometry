@@ -207,7 +207,7 @@ theorem staircaseChartCompactnessFrontier_of_seedFrontier_and_engineFrontier
   obtain ⟨psi, hpsi, b, hd⟩ := hseed Y hcomplete hconnected hinj hball
   exact hengine Y hcomplete hconnected hinj ⟨psi, hpsi, b, hd⟩
 
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions in
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions in
 omit [CompleteSpace E] in
 theorem staircaseChartSeedFrontier_of_metricCompactSeedFrontier
     (hseed : ∀ Y : PointedRiemannianSeq.{u, uE, uH} (I := I),
@@ -220,7 +220,7 @@ theorem staircaseChartSeedFrontier_of_metricCompactSeedFrontier
     ⟨SeqBallNormalChartData.ofBoundedGeometryNormalChartData (I := I)
       (Classical.choice hd)⟩⟩
 
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions in
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions in
 theorem staircaseChartCompactnessFrontier_of_metricCompactSeedFrontier
     (hseed : ∀ Y : PointedRiemannianSeq.{u, uE, uH} (I := I),
       StaircaseMetricCompactSeedFrontier (I := I) Y) :
@@ -238,7 +238,7 @@ theorem staircaseChartCompactnessFrontier_of_metricCompactSeedFrontier
     change @ConnectedSpace C.compactness.limit.M C.compactness.limit.topology
     exact hCconn⟩
 
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions in
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions in
 theorem staircaseChartCompactnessFrontier_of_seqBoundedGeometry
     (X : PointedRiemannianSeq.{u, uE, uH} (I := I))
     (hgeom : SeqBoundedGeometry (I := I) X) :
@@ -268,7 +268,7 @@ def StaircaseSeedChartDataFrontier
   hd.RealizesDistance →
   Nonempty (SeqBallNormalChartData (I := I) X hd)
 
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions in
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions in
 omit [CompleteSpace E] in
 theorem staircaseSeedChartDataFrontier_of_staircaseSeedChartFrontier
     {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
@@ -288,7 +288,7 @@ theorem staircaseSeedChartDataFrontier_of_seqBoundedGeometry
   exact nonempty_seqBallNormalChartData_of_seqBoundedGeometry (I := I) X
     hcomplete hconn hgeom hd hreal
 
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions in
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions in
 omit [CompleteSpace E] in
 theorem staircaseChartSeedFrontier_of_seedFrontiers
     (hdecay : ∀ Y : PointedRiemannianSeq.{u, uE, uH} (I := I),

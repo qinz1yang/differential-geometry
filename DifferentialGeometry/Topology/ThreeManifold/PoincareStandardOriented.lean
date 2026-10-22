@@ -153,8 +153,6 @@ theorem exists_diffeomorph_standardThreeSphere_of_isOrientedPoincareStandard
   obtain ⟨s⟩ := exists_diffeomorph_finiteConnectedSum_standardThreeSphere P.factors hL
   exact ⟨P.diffeomorph.1.trans s⟩
 
-
-
 def isOrientedPoincareStandardSumClosed : Prop :=
   ∀ L : List (ConnectedClosedOrientedManifold.{u} 3),
     (∀ F ∈ L, isOrientedPoincareStandard F.toClosedOrientedManifold) →

@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Comparison.Volume.Radial.JacobiBounds
 
-
 open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
@@ -227,7 +226,6 @@ lemma model_le_smul {a K b A B : ℝ} (ha : 0 < a)
   have hmul := mul_le_mul_of_nonneg_left hmodel ha.le
   nlinarith
 
-
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
     [T2Space (TangentBundle I M)] in
 lemma basisModel_le_smul
@@ -240,7 +238,6 @@ lemma basisModel_le_smul
         a * A) ∧
     a * A + gronwallBound 0 (max K 1) (K * (b * (a * A))) 1 ≤ a * B := by
   exact ⟨basisInitial_smul_le (I := I) g p ha hbasis, model_le_smul ha hmodel⟩
-
 
 omit [T2Space M] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -351,7 +348,6 @@ theorem radialJacobi_fin_le_of_deriv_eq
     (fun _ _ => hγ.contMDiffAt) hcard F hpar hON
     hFdiff hJdiff hDJdiff hODE
     hderiv hbasis hmodel
-
 
 omit [T2Space M] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -937,7 +933,6 @@ lemma model_ge_of_smul
   rw [hsqrt, herr]
   have hmul := mul_le_mul_of_nonneg_left hmodel ha.le
   nlinarith
-
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
     [T2Space (TangentBundle I M)] in

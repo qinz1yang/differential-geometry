@@ -5,24 +5,19 @@ import DifferentialGeometry.Topology.Manifold.ClosedOrientedPullback
 import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Orientation
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgery
 
-/-!
-Restoration of the same regular-fibre tube by its actual radius-three filling disc.
-The solid and retained collars use opposite radial halves of the same signed tube.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert
-open GC.Endpoint.CompactCarrier GC.GraphManifold.TorusPairing
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry.Topology.ThreeManifold.CompactCarrier DifferentialGeometry.Topology.ThreeManifold.GraphManifold.TorusPairing
 open DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 def regularFibreRestorationSolid
     (O : ManifoldOrientation (𝓡∂ 3) solidSet.{u} 3) : CompactCarrier.{u} :=
@@ -728,4 +723,4 @@ theorem exists_regularFibreRestoration :
   obtain ⟨O, hrev, hwhole⟩ := restoration_complete M φ h3 K ι Γ hK hι hr hΓ hb hbij hO
   exact ⟨O, hrev, hwhole.2⟩
 
-end GC.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

@@ -2,7 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Measure.D
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry.TensorMetric
   (metricDiffAt metricDiffAt_apply metricDiffSq metricDiffSq_def)
@@ -69,4 +69,4 @@ theorem metric_eq_of_weighted_energy_zero
   norm_num at hval
   linarith [hval]
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

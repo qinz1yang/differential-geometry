@@ -1,24 +1,15 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FillingEquivalenceGluing
-
-/-!
-# Actual orientation of filling comparisons
-
-A cut map orientation at a host point transfers to its descended carrier map. On a connected
-carrier this single actual orientation value determines the orientation everywhere, using the
-smooth pullback orientation for possibly different source and target carrier models.
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FillingEquivalenceGluing
 
 set_option autoImplicit false
 
 noncomputable section
 open Set Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology
 
 universe u v
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 variable {W : CompactCarrier.{u}} {W' : CompactCarrier.{v}}
 
 theorem fillingComparison_orientation_at (T : TorusPresentation W)
@@ -119,4 +110,4 @@ theorem fillingComparison_oriented_of_cutPoint [PreconnectedSpace W.Carrier]
   fillingDiffeomorph_preservesOrientation_of_eq_at F (T.cutMap x)
     (fillingComparison_orientation_at T D H F hcomm x hx)
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

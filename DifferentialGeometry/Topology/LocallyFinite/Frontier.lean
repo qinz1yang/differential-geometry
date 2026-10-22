@@ -95,7 +95,6 @@ theorem frontier_iUnion_nat_add_subset
 
 end LocallyFinite
 
-
 theorem IsClosed.closure_interior_iUnion {X ι : Type*} [TopologicalSpace X]
     {s : ι → Set X} (hclosed : IsClosed (⋃ i, s i))
     (hregular : ∀ i, closure (interior (s i)) = s i) :

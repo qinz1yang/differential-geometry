@@ -9,7 +9,7 @@ noncomputable section
 open Filter Set
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open Geometry.Curvature CheegerGromovCompactness
 open Surgery.Topology
@@ -87,4 +87,4 @@ theorem exists_eventually_curvDerivNorm_bound_below_controlled_radius
   filter_upwards [hcurv X] with i hi m y hy
   exact hi m y (hA i y hy)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

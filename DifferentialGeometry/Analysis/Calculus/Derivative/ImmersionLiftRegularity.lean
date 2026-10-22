@@ -1,7 +1,5 @@
 import DifferentialGeometry.Analysis.Calculus.Inverse.SmoothLocalInverse
 
-
-
 noncomputable section
 
 open Set Filter Function
@@ -12,9 +10,6 @@ namespace DifferentialGeometry.Analysis
 variable {E F G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
   [NormedAddCommGroup G] [NormedSpace ℝ G]
-
-
-
 
 theorem contDiffAt_lift_of_immersion {f : E → F} {s : Set E} {ψ : G → E} {x : G}
     (hs : IsOpen s) (hf : ContDiffOn ℝ ∞ f s) (hx : ψ x ∈ s)

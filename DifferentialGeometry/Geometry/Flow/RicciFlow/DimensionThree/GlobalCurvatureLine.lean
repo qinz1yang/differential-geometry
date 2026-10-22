@@ -4,7 +4,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.CurvatureNull
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Set
 open DifferentialGeometry.Geometry.Connection
@@ -94,4 +94,4 @@ theorem exists_global_parallel_unit_section_on_interval_of_curvatureOperatorImag
   exact exists_global_parallel_unit_section_of_curvatureOperatorImage_rank_eq_one
     S hS hdim isOpen_Ioo hreg hJ hJsub ht₀ hR hrank
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

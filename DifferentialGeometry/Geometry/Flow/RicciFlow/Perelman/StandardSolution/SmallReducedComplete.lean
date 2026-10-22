@@ -14,11 +14,11 @@ open Bundle Filter Set
 open DifferentialGeometry
 open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Perelman
 open scoped ContDiff Manifold Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 variable {E H M : Type*}
   [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -179,7 +179,7 @@ theorem lRedJac_zero_lim_of_rm
         ((Module.finrank Real E : Real) / 2) ≠ 0 :=
       ne_of_gt (Real.rpow_pos_of_pos Real.pi_pos _)
     rw [lRedJac_mul_src_of_nonconj S T x Z (s ^ 2) hdomSq hnconjSq]
-    unfold DifferentialGeometry.PDE.RicciFlow.Perelman.redDensity
+    unfold DifferentialGeometry.RicciFlow.Perelman.redDensity
     rw [Real.exp_sub, Real.exp_sub, hsPow, hfourPow]
     field_simp [hs0, hpi0]
     ring
@@ -270,6 +270,6 @@ theorem lRedJac_le_gauss_of_rm
   exact ge_of_tendsto
     (lRedJac_tau_lim_of_rm S hS K T x Z hmin hRm) hle
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end

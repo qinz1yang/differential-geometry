@@ -1,22 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.EdgeScaledSmoothing
 
-/-!
-# LFR38, finite family: ONE smoothing down to the full collar at every centre
-
-Blueprint 207A, LFR38 (A:28304–28315): "For the finite family, replace each `U_i, C_i` in LFR33 by
-the physical rescalings of `U⁺, C⁺`. Apply LFR02 ONCE to the compact union, with value tolerance
-smaller than `μΔ min_i ρ(p_i)` and the common Lipschitz-difference tolerance. The same rescaling
-calculation gives LFR34 at every center ... These stronger smoothness conclusions also include
-LFR27's entire displayed output." In physical units, for finitely many centres `p ∈ P`, each with a
-coarse-border chart for the SAME closed set `A` at its own scale `Δρ(p)` and the NORMALIZED
-curvature bound `sec ≥ -(κ/ρ(p))²` on `B(p, 1000Δρ(p))` with `κΔ ≤ 1/100`:
-
-* `exists_shared_low_collar_smoothing`: one nonnegative `(1+ε)`-Lipschitz `F` with
-  `|F - d_A| < μΔρ(p)`, smooth near every `C⁺_p = B̄(p, 20Δρ(p)) ∩ {Δρ(p)/25 ≤ d_A ≤ 10.5Δρ(p)}`,
-  with `‖∇F + v‖ < ε` for every nearest direction there (LFR34 at every centre, threshold
-  `140√τ < ε²/20`), and LFR27's profile clauses for `H = Δψ(F/(ρΔ))` at every centre.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -41,7 +24,6 @@ variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
-/-- **LFR38, finite family, smoothing.** See the module docstring. -/
 theorem exists_shared_low_collar_smoothing (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm g)
     {A : Set M} (hA : IsClosed A) {P : Finset M} (hP : P.Nonempty)
@@ -151,7 +133,6 @@ theorem exists_shared_low_collar_smoothing (g : SmoothRiemannianMetric I M)
     · rw [hout x hxU]
       exact infDist_nonneg
   have hCO' : Cp p ⊆ O := fun x hx => hCO (mem_biUnion hp hx)
-  -- LFR27's profile clauses at the centre, in its normalization of the scale
   let r : ℝ := ρ p
   have hr : 0 < r := hρpos p
   let L : ℝ≥0 := ⟨(Λ : ℝ) / r, by positivity⟩

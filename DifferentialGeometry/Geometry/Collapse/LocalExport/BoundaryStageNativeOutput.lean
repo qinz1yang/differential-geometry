@@ -3,34 +3,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceChain
 import DifferentialGeometry.Geometry.Fibration.ActualCfs15StageOutputMean
 import DifferentialGeometry.Geometry.Fibration.ActualCloudLargeCover
 
-/-!
-# BCG03: the native CFS15 stage output in `H^∂` (lane BAUG-C, G4)
-
-Draft 61 §3.1–§3.2, D61-6: the native output of the boundary chain is the CLOSED
-`Cfs15StageOutput` (D59-3) applied in the ambient `H^∂ = BoundaryAmbient_BIF`; the CFS15 kernel is
-reused, closed-family theorems with `CompactSpace X` / a global cover are not. The compactness of the
-ORIGINAL carrier `W` (with BAUG-A's smoothness of `F_∂`, `boundaryOriginalMap_smooth`) supplies the
-total boundedness of the stage clouds and the per-member radius bounds (native selection only);
-the scale block `(0, ρ)` kept in every `Q_j^∂` supplies (MCb).
-
-* generic: `blockMarkerCLM_blockRestrict_BAUGC`, `abs_blockMarkerCLM_le_BAUGC`,
-  `radius_ratio_of_scale_BAUGC` (the (MCb) arithmetic);
-* `scaleMarker_stageProj_BAUGC` (`ℓ_ρ(π_j F_∂(q)) = ρ(q)` when the scale tag is kept),
-  `scaleCLM_BAUGC_eq_scaleMarker_BIF` (G2's `v_scale` is BIFACE's `scaleMarker_BIF`);
-* `BoundaryAugmentedData.EnhancedPlaneSpec.stage_inputs_BAUGC`: the stage-uniform read-off of a
-  stage's plane spec (`S_j ⊆ S̃_j`, scale kept, `π_j F_∂ ∘ q̂ = id` on `S̃_j`, dimension, (CS) at
-  radius `D.stageRadius`);
-* `boundary_cfs14_stage_inputs_BAUGC`: CFS14's hypotheses on the boundary stage clouds (the analogue
-  of `cfs14_stage_inputs_GAF2`, from `W` compact, not from a `CompactSpace` carrier of the family);
-* **`boundaryStage_output_BAUGC`** (the analogue of `gafStage_output_GAF8`): at the register's
-  modulus, an early `c_w` and, on every supply / slot / augmented data with the stage's plane spec,
-  a `Cfs15StageOutput (gafStageDim st) Kj (Ξ Γ) c_w (Φ.stageCloud st) (Φ.stageCloudEnlarged st)
-  (D.stageRadius st Σ) (D.stagePlane st)` — exactly the `active` slot type of
-  `BoundaryStageSlot_BIF`;
-* consumer **`boundaryStage_slot_with_mean_BAUGC`**: the same output as an ACTIVE
-  `BoundaryStageSlot_BIF`, with GAF03's locality (three levels), (SM) and (SMV) on that ONE output.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -38,8 +10,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -61,12 +33,10 @@ variable {κ : Type*} [Fintype κ] {V : κ → Type*} [∀ i, NormedAddCommGroup
   [∀ i, InnerProductSpace ℝ (V i)]
 
 omit [Fintype κ] in
-/-- A kept block keeps its marker: `v_t(π_s y) = v_t(y)` for `t ∈ s`. -/
 theorem blockMarkerCLM_blockRestrict_BAUGC [DecidableEq κ] (s : Finset κ) {t : κ} (ht : t ∈ s)
     (y : BlockSpace V) : blockMarkerCLM (V := V) t (blockRestrict s y) = blockMarkerCLM t y := by
   simp only [blockMarkerCLM_apply, blockRestrict_apply, ht, ite_true]
 
-/-- A marker is `1`-Lipschitz: `|v_t(y)| ≤ ‖y‖`. -/
 theorem abs_blockMarkerCLM_le_BAUGC (t : κ) (y : BlockSpace V) :
     |blockMarkerCLM (V := V) t y| ≤ ‖y‖ := by
   rw [blockMarkerCLM_apply, ← Real.norm_eq_abs]
@@ -74,8 +44,6 @@ theorem abs_blockMarkerCLM_le_BAUGC (t : κ) (y : BlockSpace V) :
 
 end Generic
 
-/-- **The (MCb) arithmetic**: for positive scales with `|ρ_x − ρ_y| ≤ L·max(Σρ_y, Σρ_x)` and
-`LΣ ≤ 1/5`, the radii `Σρ` are `5/3`-comparable. -/
 theorem radius_ratio_of_scale_BAUGC {ρx ρy sg L : ℝ} (hx : 0 < ρx) (hy : 0 < ρy) (hsg : 0 < sg)
     (hLsg : L * sg ≤ 1 / 5) (h : |ρx - ρy| ≤ L * max (sg * ρy) (sg * ρx)) :
     sg * ρx / (5 / 3) ≤ sg * ρy ∧ sg * ρy ≤ 5 / 3 * (sg * ρx) := by
@@ -103,7 +71,6 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {δn : ℝ} {n : ℕ} {B : NearlyCuspidalBoundary W g K δn}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
 
-/-- G2's scale functional is BIFACE's `scaleMarker_BIF`. -/
 theorem BoundarySupplyCore.scaleCLM_BAUGC_eq_scaleMarker_BIF
     (S : BoundarySupplyCore K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
       W g δn n B oM) : S.scaleCLM_BAUGC = S.scaleMarker_BIF :=
@@ -114,8 +81,6 @@ section Stage
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ
   Λz θ W g δn n B oM} {Φ : BoundaryInteriorSlots_BIF S}
 
-/-- **The scale of a stage point**: when the scale tag is kept in `Q_j^∂`,
-`ℓ_ρ(π_j F_∂(q)) = ρ(q)`. -/
 theorem scaleMarker_stageProj_BAUGC {st : Fin 3} (hsc : S.scaleTag_BAUGA ∈ Φ.stageTags st)
     (q : W.Carrier) :
     S.scaleMarker_BIF (Φ.stageProj st (S.boundaryOriginalMap q)) = S.rho q := by
@@ -124,9 +89,6 @@ theorem scaleMarker_stageProj_BAUGC {st : Fin 3} (hsc : S.scaleTag_BAUGA ∈ Φ.
   rw [← S.scaleMarker_boundaryOriginalMap_BIF q]
   exact blockMarkerCLM_blockRestrict_BAUGC _ hmem _
 
-/-- **The stage-uniform read-off of a stage's plane spec**: `S_j ⊆ S̃_j`, the scale tag kept, the
-radius selection `q̂ = D.stageSel st` is a selection of preimages on `S̃_j`, the dimension, and FC27's
-(CS) at quality `Γ_j` and radius `D.stageRadius st Σ_j`. -/
 theorem BoundaryAugmentedData.EnhancedPlaneSpec.stage_inputs_BAUGC (D : BoundaryAugmentedData S Φ)
     {Γs sgs egs : Fin 3 → ℝ} {st : Fin 3} (h : D.EnhancedPlaneSpec Γs sgs egs st) :
     Φ.stageCore st ⊆ Φ.stageEnlargement st ∧ S.scaleTag_BAUGA ∈ Φ.stageTags st ∧
@@ -159,11 +121,6 @@ theorem BoundaryAugmentedData.EnhancedPlaneSpec.stage_inputs_BAUGC (D : Boundary
     exact ⟨hc.cloud_subset, hc.scale_kept, hsel, fun x hx => (hc.dimension x hx).1,
       hc.cloudy _ hsel⟩
 
-/-- **CFS14's hypotheses on the boundary stage clouds** (all but (CS); the analogue of
-`cfs14_stage_inputs_GAF2`): with BAUG-A's smoothness inequalities (`F_∂` smooth on the compact
-ORIGINAL carrier `W`) and a stage's plane spec, for `0 < Σ` with CFS15's (MO) `128ε⁻¹Σ ≤ 1/5`:
-`S_j ⊆ S̃_j`, `S_j` totally bounded, the radius `D.stageRadius st Σ` bounded above and away from zero
-on `S_j`, and (MCb) on `S̃_j` at the buffer `128ε⁻¹` with `B = 5/3`. -/
 theorem boundary_cfs14_stage_inputs_BAUGC (D : BoundaryAugmentedData S Φ) {Γs sgs egs : Fin 3 → ℝ}
     {st : Fin 3} (h : D.EnhancedPlaneSpec Γs sgs egs st) (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ)
     (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100) (hΔΛ : 100 * Δ * Λ ≤ 1 / 100) (hV : 0 ≤ V)
@@ -206,13 +163,6 @@ theorem boundary_cfs14_stage_inputs_BAUGC (D : BoundaryAugmentedData S Φ) {Γs 
 
 end Stage
 
-/-- **The native CFS15 stage output in `H^∂`** (D61-6; the analogue of `gafStage_output_GAF8`): for
-a stage `st`, `0 < Γ` with CFS15's modulus at `(k_st, Kj, 5/3, Ξ, Γ)` and CFS12's interior condition,
-there is an early weight constant `c_w ≥ 0` such that for EVERY supply `S`, slot `Φ` and augmented
-data `D` with BAUG-A's smoothness inequalities and the stage's plane spec at quality `Γ` and radius
-factor `Σ` (`0 < Σ`, `128Ξ(Γ)⁻¹Σ ≤ 1/5`) there is a `Cfs15StageOutput` on `S_j ⊆ S̃_j` with radius
-`D.stageRadius st Σ` and the stage planes `D.stagePlane st` in its plane slot — the type of BIFACE's
-`BoundaryStageSlot_BIF.active`. -/
 theorem boundaryStage_output_BAUGC {Kj : ℕ} {Ξ : ℝ → ℝ} {Γ : ℝ} (st : Fin 3) (hΓ : 0 < Γ)
     (hat : Cfs15ModulusAtV2 (gafStageDim st) Kj (5 / 3) Ξ Γ)
     (hint : Γ * ((80 * (5 / 3) + 31) * (Ξ Γ)⁻¹ + 2) < 1) :
@@ -243,12 +193,6 @@ theorem boundaryStage_output_BAUGC {Kj : ℕ} {Ξ : ℝ → ℝ} {Γ : ℝ} (st 
     (Φ.stageCloudEnlarged st) hin.1 hin.2.1 (D.stageRadius st (sgs st)) (D.stagePlane st)
     hsp.2.2.2.1 rmin R hr hlo hhi hin.2.2.2 hsp.2.2.2.2
 
-/-- **Consumer: the ACTIVE boundary stage slot with locality, (SM) and (SMV) on ONE output** (draft
-61 §3.2 "同一次 native CFS 输出"; the boundary form of `exists_cfs15StageOutput_with_mean`): under the
-hypotheses of `boundaryStage_output_BAUGC` there is an output `O` whose active slot
-`BoundaryStageSlot_BIF.active O` has smoothing map `O.ambient`, and on THIS `O`: GAF03's locality at
-its three levels (section, zero set, ambient nearest map), (SM) on the zero set and (SMV) for
-`a = O.ambient`, each with its hypothesis on the whole closed-support contributor list of `S_j`. -/
 theorem boundaryStage_slot_with_mean_BAUGC {Kj : ℕ} {Ξ : ℝ → ℝ} {Γ : ℝ} (st : Fin 3)
     (hΓ : 0 < Γ) (hat : Cfs15ModulusAtV2 (gafStageDim st) Kj (5 / 3) Ξ Γ)
     (hint : Γ * ((80 * (5 / 3) + 31) * (Ξ Γ)⁻¹ + 2) < 1) :

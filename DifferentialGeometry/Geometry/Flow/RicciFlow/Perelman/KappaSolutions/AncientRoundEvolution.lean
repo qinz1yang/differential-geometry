@@ -1,11 +1,10 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientRicciPinching
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SurfaceMetricEvolution
 
-
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Filter Set
 open DifferentialGeometry.Geometry.Curvature
@@ -27,7 +26,6 @@ private theorem ancient_eq_terminal_of_deriv_zero {f : ℝ → ℝ}
   have ha := antitoneOn_of_deriv_nonpos (convex_Iic 0) hcont hdiff
     (fun s hs => by rw [hzero s hs])
   exact le_antisymm (hm ht (by simp) ht) (ha ht (by simp) ht)
-
 
 theorem ancient_positive_quadratic_ode_profile {f : ℝ → ℝ}
     (hcont : ContinuousOn f (Iic 0)) (hpos : ∀ t ≤ 0, 0 < f t)
@@ -93,7 +91,6 @@ private theorem einstein3_ricci_reaction
   rw [hRic, normSq0S_smul, hmetric]
   ring
 
-
 theorem ancient_einstein3_scalar_hasDerivAt
     (S : SolutionOn (I := I) (M := M) ancientTimeInterval) (hS : IsSolutionOn S)
     (hdim : Module.finrank ℝ E = 3) {t : ℝ} (ht : t < 0)
@@ -117,7 +114,6 @@ theorem ancient_einstein3_scalar_hasDerivAt
   simp only [hf, laplacianAt, laplacian_const, zero_add] at he
   simpa only [hR x] using he.hasDerivAt (ancientTimeInterval.regular_mem_nhds ht)
 
-
 theorem ancient_einstein3_scalar_profile
     (S : SolutionOn (I := I) (M := M) ancientTimeInterval) (hS : IsSolutionOn S)
     (hdim : Module.finrank ℝ E = 3)
@@ -137,7 +133,6 @@ theorem ancient_einstein3_scalar_profile
   refine ⟨hT, fun t ht x => ?_⟩
   obtain ⟨R, hR⟩ := hconstant t ht
   exact ((hR x).trans (hR x₀).symm).trans (hprofile t ht)
-
 
 theorem ancient_einstein3_roundScaling
     (S : SolutionOn (I := I) (M := M) ancientTimeInterval) (hS : IsSolutionOn S)
@@ -166,4 +161,4 @@ theorem ancient_einstein3_roundScaling
   rw [hEin s hs.le x v w, hscalar s hs.le x] at hd
   exact hd.congr_deriv (by simp only [div_mul_eq_div_div]; ring)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

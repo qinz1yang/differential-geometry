@@ -1,14 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.A13bFixedScaleFlowLimit
 
-/-!
-# A13b consumer: local Ricci flows on the balls of the fixed-scale limit
-
-`FILL910.A13b_exists_local_flows_on_limit_balls` calls `FILL910.A13b_fixed_scale_local_flow_limit` with
-all of its inputs and keeps the part a chapter-12/13 consumer reads first: a complete connected pointed
-limit `P` of a subsequence of the scaled stages and, for every `k`, a Ricci flow on the ball
-`B_P(basepoint, (k + 1)/2)` on the window `[-(τ k / 2), 0]` whose time-0 metric is the limit metric.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -21,16 +12,13 @@ namespace FILL910
 universe u
 
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.CheegerGromovCompactness
 
 attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact
 
-/-- Consumer of A13b: under its inputs, a subsequence of the scaled stages converges to a complete
-connected pointed limit `P`, and every ball `B_P(basepoint, (k + 1)/2)` carries a Ricci flow on
-`[-(τ k / 2), 0]` with time-0 metric the limit metric. -/
 theorem A13b_exists_local_flows_on_limit_balls
     (H : ℕ → ObservedHistory.{u}) (t : ∀ n, Icc (0 : ℝ) (H n).horizon)
     (y : ∀ n, ((H n).stageAt (t n)).Carrier) (lam : ℕ → ℝ) (hlam : ∀ n, 0 < lam n)

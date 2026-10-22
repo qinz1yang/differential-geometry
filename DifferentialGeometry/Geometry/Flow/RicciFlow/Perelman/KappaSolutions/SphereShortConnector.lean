@@ -12,7 +12,7 @@ open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open scoped Manifold ContDiff _root_.Topology RealInnerProductSpace
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 private local instance shortSphereDimension :
     Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
@@ -124,4 +124,4 @@ theorem sphere2_exists_short_constant_speed_curve (p q : SpatialNeckSphere) :
   · intro t
     exact sphere2_greatCircle_rescaled_speed p v hv hpv L t
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

@@ -10,7 +10,7 @@ open Bundle Manifold Set MeasureTheory
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 open Surgery.Topology
 
@@ -205,7 +205,6 @@ theorem projection_speed_eq {J : Set ℝ} (hlambda : 0 < lambda)
   · have hnonneg : 0 ≤ h * sp := mul_nonneg (Real.sqrt_nonneg _) hsp_nonneg
     have hzero : h * sp = 0 := by nlinarith
     rw [hcase, hzero, neg_zero]
-
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] in
 theorem speed_pos {J : Set ℝ}
@@ -1055,4 +1054,4 @@ theorem projected_areaError_eq (B : RicciBackground (I := I) (M := M) D a b)
   dsimp only
   rw [projected_normalVelocityError_norm B lambda hlambda hsv hwindow c hc hi x t ht]
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening

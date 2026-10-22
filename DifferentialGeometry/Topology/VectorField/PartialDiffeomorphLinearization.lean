@@ -15,7 +15,6 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {G : Type*} [TopologicalSpace G] {J : ModelWithCorners 𝕜 F G}
   {N : Type*} [TopologicalSpace N] [ChartedSpace G N] [IsManifold J 1 N]
 
-
 theorem contMDiffAt_tangentMap {f : M → N} {m n : ℕ∞ω} {p : TangentBundle I M}
     (hf : ContMDiffAt I J n f p.proj) (hmn : m + 1 ≤ n) :
     ContMDiffAt I.tangent J.tangent m (tangentMap I J f) p := by

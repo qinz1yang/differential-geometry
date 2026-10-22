@@ -220,7 +220,7 @@ theorem simplyConnected_coverMembers_of_open_cover_of_pairwise_disjoint_of_finty
 
 end DifferentialGeometry.Topology.VanKampen
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u v
 
@@ -318,4 +318,4 @@ theorem childSimplicityFrontier_iff_childCollaredStarCoverProducer_and_childCarr
 
 end SmoothCutCapTransition
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

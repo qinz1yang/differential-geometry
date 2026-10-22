@@ -81,5 +81,4 @@ theorem exists_finset_radial_cone_approximation
     · intro p hp
       rw [hrad p.1 (rho * p.2) (hdom p hp), mul_div_cancel_left₀ _ hrho.1.ne']
 
-
 end DifferentialGeometry.Toponogov

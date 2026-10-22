@@ -3,7 +3,6 @@ import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.
 import DifferentialGeometry.Tensor.RSTensor.Coordinates.Expansion
 import DifferentialGeometry.Analysis.Convex.MatrixRayleigh
 
-
 noncomputable section
 
 open Bundle Manifold Filter Set

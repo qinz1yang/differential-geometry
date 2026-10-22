@@ -2,40 +2,13 @@ import DifferentialGeometry.Geometry.Fibration.ActualStageChainEReplacement
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeLimit
 import DifferentialGeometry.Geometry.Fibration.ActualReplacementEdgeBall
 
-/-!
-# FDC03's chain clauses: vertical set, `E`-fibre constancy, the open edge candidate and coverage
-
-Blueprint `master207B.tex`, FDC03 (`thm:fibration-actual-circle-remainder`, B:7285–7365), the
-clauses that read the final map `E` of ONE chain, and the EDP02 inputs they use (B:6748–6835:
-"on the full preimage … `X₂ = (π₂E)⁻¹(B₂) ∩ {T ≤ 4Δ}`", "the original closed smaller sets
-`{|η_i| ≤ 3.5Δ, t ≤ 3.5Δ}` lie in the ambient interior of `X₂`", "`B₂` is open … each patch has
-`v_i = R_i`"), with `W₂` dropped. Conventions of lane C14-EDP-E (`A`, `s`, `T = A/s`, `V`); the
-EDGE CANDIDATE is `X₂° = {T < 4Δ} ∩ {x | ∃ k, v_k(E x) = R_k, |u_k(E x)| < 4ΔR_k}`.
-
-* `fdc03_height_numbers_FDC` (numbers); `Gaf02Chain.height_lt_of_low_FDC` (`t ≤ 3.6Δ ⇒ T < 4Δ`,
-  with the chain's `c₀, c₃ ≤ 1/512` only); `Gaf02Chain.vertical_eq_FDC` (`V = {T ≤ 4Δ}` on all of
-  `X`, no extra numeric hypothesis); `Gaf02Chain.fibre_constancy_FDC` (`E p = E p'` ⇒ equal `s`,
-  `T`, `V`-membership and witnessed-base membership: the inputs of
-  `EdgeDisk.relativeRemoval_saturated`); `Gaf02Chain.edge_vector_lt_FDC` (`ζ_j = 1` in `U_j` ⇒
-  `|u_j(E q)| < (|η_j(q)| + 1.0001/512)R_j`).
-* On `Gaf02ChainE`: `isOpen_edgeCandidate_FDC` (`X₂°` is OPEN: at a point, FDC02's limit-point
-  lemma localizes in `U_k`, and GAF05's plateau clause keeps the marker exact on the open plateau);
-  `smaller_set_interior_FDC` (`{|η_k| ≤ 3.5Δ, t ≤ 3.5Δ} ∩ U_k ⊆ int X₂°`); `fdc03_coverage_FDC`
-  (every point is zero-stratum, in a circle ball `B(j, 2ρ_j)`, in a slim ball `B(j, 2Δρ_j)`, or in
-  `int X₂°`: FDC03's coverage "any nonslim one-stratum point … EDP02 puts a full ambient
-  neighborhood of that point in `X₂`", with the family's exhaustion `fdc03_edge_alternative_FDC1`).
-
-NOT here: `int Z`, `int_{M₁} M^slim` (ZSP02, GAF07), `X₁` (GAF07), `W₂` (BASES), the converse
-"relative interior ⇒ `T < 4Δ`" (EDP05's face charts), the circle-bundle structure of `M₃`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -51,8 +24,6 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] LocalChartPackets.instMetricN LocalChartPackets.instChartedN
   LocalChartPackets.instMetricC
 
-/-- The low height numbers of EDP02: `F ≤ aΔr` (`a ≤ 3.6`), `A < F + c₂r`, `s > (1 − c₀)r`,
-`c₀, c₂ ≤ 1/512`, `Δ ≥ 1` give `A < 4Δs`. -/
 theorem fdc03_height_numbers_FDC {Δ r F A s c₀ c₂ a : ℝ} (hΔ : 1 ≤ Δ) (hr : 0 < r)
     (hc₀ : c₀ ≤ 1 / 512) (hc₂ : c₂ ≤ 1 / 512) (ha : a ≤ 36 / 10) (hF : F ≤ a * Δ * r)
     (hA : A < F + c₂ * r) (hs : (1 - c₀) * r < s) : A < 4 * Δ * s := by
@@ -76,8 +47,6 @@ variable {P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' 
     T V}
   {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-/-- **EDP02's low inequality on the chain**: `t(p) ≤ 3.6Δ` gives `T(p) < 4Δ` (only the chain's
-`c₀, c₃ ≤ 1/512`, `Δ ≥ 1`). -/
 theorem height_lt_of_low_FDC (C : Gaf02Chain P Kj Ξ Γ S eg c cw) {p : X}
     (ht : P.edge.smoothing p / ρ p ≤ 36 / 10 * Δ) :
     EuclideanSpace.proj (0 : Fin 2) (gafHeightVector P.toLocalChartFamily P.zero (C.E p)) /
@@ -94,8 +63,6 @@ theorem height_lt_of_low_FDC (C : Gaf02Chain P Kj Ξ Γ S eg c cw) {p : X}
     rwa [div_le_iff₀ hrp] at ht
   exact fdc03_height_numbers_FDC hΔ hrp hc0 hc2 le_rfl hF (C.heightAxis_value_EDPE p).2 hs
 
-/-- **The vertical set of (ED) is `{T ≤ 4Δ}`** on all of `X` (EDP02's set equality, here without
-any numeric hypothesis beyond the chain's own). -/
 theorem vertical_eq_FDC (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
     {p | P.edge.smoothing p / ρ p ≤ 7 / 20 * Δ} ∪ {p | 0 < C.scale p ∧
       EuclideanSpace.proj (0 : Fin 2) (gafHeightVector P.toLocalChartFamily P.zero (C.E p)) /
@@ -111,8 +78,6 @@ theorem vertical_eq_FDC (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
     · exact h.2
   · exact fun h => Or.inr ⟨(C.scale_pos p).2, h⟩
 
-/-- **`E`-fibre constancy** (FDC03, B:7337–7346): `E p = E p'` gives equal `s`, equal `T`, equal
-`V`-membership and equal witnessed-base membership (`∃ k, v_k(E·) = R_k, |u_k(E·)| < 4ΔR_k`). -/
 theorem fibre_constancy_FDC (C : Gaf02Chain P Kj Ξ Γ S eg c cw) {p p' : X}
     (h : C.E p = C.E p') :
     C.scale p = C.scale p' ∧
@@ -150,8 +115,6 @@ theorem fibre_constancy_FDC (C : Gaf02Chain P Kj Ξ Γ S eg c cw) {p p' : X}
   simp only [mem_ofPred_eq]
   rw [hT]
 
-/-- **The final edge vector at a full original cutoff** in `U_j`:
-`|u_j(E q)| < (|η_j(q)| + 1.0001/512)R_j`. -/
 theorem edge_vector_lt_FDC (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
     (j : P.edge.finite_centres.toFinset) {q : X} (hball : q ∈ ball j.1 (100 * Δ * ρ j.1))
     (hζ : P.edge.cutoff j.1 q = 1) :
@@ -203,7 +166,6 @@ namespace Gaf02ChainE
 variable {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
     εr e T V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-/-- **The edge candidate `X₂°` is open** (EDP02's openness of the base patches, `W₂` dropped). -/
 theorem isOpen_edgeCandidate_FDC (C : Gaf02ChainE P Kj Ξ Γ S eg c cw) :
     IsOpen ({x | EuclideanSpace.proj (0 : Fin 2) (gafHeightVector P.toLocalChartFamily P.zero
         (C.toChain.E x)) / C.toChain.scale x < 4 * Δ} ∩
@@ -237,7 +199,6 @@ theorem isOpen_edgeCandidate_FDC (C : Gaf02ChainE P Kj Ξ Γ S eg c cw) :
     change -1 < cgpHeight P.toLocalChartFamily x
     linarith
 
-/-- **EDP02's interior clause, `W₂` dropped**: `{|η_k| ≤ 3.5Δ, t ≤ 3.5Δ} ∩ U_k ⊆ int X₂°`. -/
 theorem smaller_set_interior_FDC (C : Gaf02ChainE P Kj Ξ Γ S eg c cw)
     (k : P.toLocalChartFamily.edge.finite_centres.toFinset) {x : X}
     (hball : x ∈ ball k.1 (100 * Δ * ρ k.1)) (hη : |P.edge.coord k.1 x| ≤ 35 / 10 * Δ)
@@ -264,8 +225,6 @@ theorem smaller_set_interior_FDC (C : Gaf02ChainE P Kj Ξ Γ S eg c cw)
     mul_le_mul_of_nonneg_right (by linarith) hrk.le
   linarith
 
-/-- **FDC03's coverage on the chain** (B:7322–7335, `W₂` dropped): every point is zero-stratum, in
-a circle ball `B(j, 2ρ_j)`, in a slim ball `B(j, 2Δρ_j)`, or in the interior of `X₂°`. -/
 theorem fdc03_coverage_FDC (C : Gaf02ChainE P Kj Ξ Γ S eg c cw) (hσc : σc ≤ 1 / 2) (x : X) :
     x ∈ scaledSplittingStratum.{0, 0} ρ hρ β 0 ∨
       (∃ j ∈ P.circle.centres, x ∈ ball j (2 * ρ j)) ∨

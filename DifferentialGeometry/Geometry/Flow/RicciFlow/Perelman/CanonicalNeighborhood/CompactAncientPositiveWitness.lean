@@ -11,11 +11,11 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open KappaSolutions
 
 universe u
@@ -71,6 +71,6 @@ theorem exists_bufferedCanonical_of_compact_ancientKappa_of_projectivePresentati
   exists_bufferedCanonical_of_compact_ancientKappa_of_positiveComponent F hF
     (positiveComponentOfDiffeomorphProjective F.M pr (Diffeomorph.refl I3 F.M ∞)) ht x
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 end

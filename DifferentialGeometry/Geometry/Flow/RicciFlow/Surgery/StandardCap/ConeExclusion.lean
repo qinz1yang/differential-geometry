@@ -21,7 +21,7 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.StandardCap
 
 universe v
 
@@ -138,7 +138,6 @@ theorem norm_gt_transitionEnd_of_coneChart_restrictOpen
     exact h
   exact norm_gt_transitionEnd_of_coneChart c hc CA hmem
 
-
 open Set Filter in
 open scoped _root_.Topology in
 theorem rescaled_cone_limit_exclusion
@@ -196,7 +195,6 @@ theorem rescaled_cone_limit_exclusion
     DifferentialGeometry.Geometry.Riemannian.exists_cone_chart_of_coneDistance g
       (fun _ _ => rfl) e hpositive hmetric (m := 2) (by simp) he
   exact (norm_gt_transitionEnd_of_coneChart_restrictOpen V c hc chart hpU).not_ge hp
-
 
 private theorem metricCPConvergenceOn_restrict_compact
     {M : Type*} [TopologicalSpace M] [T2Space M]
@@ -470,5 +468,4 @@ theorem rescaled_cone_exclusion_of_inverse_comparison
         edist_dist, ENNReal.toReal_ofReal dist_nonneg]
     rwa [hgdist] at hh
 
-
-end DifferentialGeometry.PDE.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.StandardCap

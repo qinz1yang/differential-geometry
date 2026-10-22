@@ -1,18 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SelectionCoeffP6M3
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SliceHistoryBridgeP6M
 
-/-!
-# 条件化 closed 主形的支撑件（O-CH11-P6COND G1，后缀 `_P6CD`）
-
-* `hwitC_hderivC_of_hdistC_Cg_P6CD`：P6ANCH2 G2 条件形 witness / 导数界的阈值 `Cg·R` 副本；
-* `hgrad_of_selection_sameSlab_Cg_P6CD`：基点 anchor 的 SLT 窗口梯度界，只吃 (TR₀) `hdistW`（同 slab 窗口
-  的 seed 距离）——基点 anchor 在任何 traced region 之前就要用，条件形 `hdistC` 给不出（设计文档 §(i)）；
-* E 层条件桥 `hwitC_seq_of_eventPrefix_P6CD` / `hbcadC_seq_of_eventPrefix_P6CD`：K 层条件形 ⇒
-  `Hs n = (K n).eventPrefix (j n) (t n)` 层条件形（E → K traced 用 `isTracedRegion_of_eventPrefix'_P6M`，
-  结论逐点用 `hwit_ / hbcad_of_eventPrefix_P6M`）；
-* `hcondC_of_global_P6CD`：全局 trace-local 前提 ⇒ 条件形（忽略 traced 条件，`filter_mono`）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -20,19 +8,16 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped NNReal Topology Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 namespace ObservedHistory
 
-/-- **条件形 `hwit` / `hderiv` ⇐ 条件形 `hdist`，阈值 `Cg·R`（`_P6CD`）**：P6ANCH2 G2
-`hwitC_hderivC_of_hdistC_P6M2` 的 Cg 副本（`4 * R n` → `Cg * R n`，L9 / L10 换 `_Cg_P6L3`）；证明体逐字。
-`hdistC` 只在同一 `(φ, D, T, K)` 取值。 -/
 theorem hwitC_hderivC_of_hdistC_Cg_P6CD {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
     (Kh : ℕ → ObservedHistory.{u}) (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
@@ -133,14 +118,12 @@ end ObservedHistory
 
 namespace RetainedCoreHistory
 
-/-- 首末 stage 指标相等时的单点 trace。 -/
 private theorem exists_trace_of_stage_eq_P6CD (H : ObservedHistory.{u})
     {f l : Fin (H.eventCount + 1)} (h : f = l) (hle : f ≤ l) (x : (H.stage l).Carrier) :
     ∃ tr : BackwardPointTrace H f l hle x, HEq (tr.point f le_rfl hle) x := by
   subst h
   exact ⟨BackwardPointTrace.singleton H f x, HEq.rfl⟩
 
-/-- slab 内部时刻的 `activeStage`。 -/
 private theorem activeStage_eq_of_mem_slab_P6CD (K : RetainedCoreHistory.{u})
     (j : Fin K.eventCount) (τ : Icc (0 : ℝ) K.toHistory.horizon)
     (h1 : K.time j.castSucc ≤ τ) (h2 : (τ : ℝ) < K.time j.succ) :
@@ -149,7 +132,6 @@ private theorem activeStage_eq_of_mem_slab_P6CD (K : RetainedCoreHistory.{u})
     simpa only [ObservedHistory.stageDomain, Fin.lastCases_castSucc] using
       (show (τ : ℝ) ∈ Ico (K.time j.castSucc) (K.time j.succ) from ⟨h1, h2⟩))
 
-/-- 球成员 incoming → `stageMetric m`（`m = j.castSucc`）。 -/
 private theorem mem_ball_of_incoming_P6CD (K : RetainedCoreHistory.{u}) (j : Fin K.eventCount)
     {m : Fin (K.eventCount + 1)} (hm : j.castSucc = m) (v r : ℝ)
     (z yG : (K.stage j.castSucc).Carrier) (x y : (K.stage m).Carrier) (hx : HEq x z)
@@ -162,7 +144,6 @@ private theorem mem_ball_of_incoming_P6CD (K : RetainedCoreHistory.{u}) (j : Fin
   rw [ObservedHistory.stageMetric_castSucc_apply]
   exact h
 
-/-- 标量 `stageMetric m` ↔ incoming（`m = j.castSucc`）。 -/
 private theorem scalar_of_incoming_P6CD (K : RetainedCoreHistory.{u}) (j : Fin K.eventCount)
     {m : Fin (K.eventCount + 1)} (hm : j.castSucc = m) (v : ℝ)
     (z : (K.stage j.castSucc).Carrier) (x : (K.stage m).Carrier) (hx : HEq x z) :
@@ -173,7 +154,6 @@ private theorem scalar_of_incoming_P6CD (K : RetainedCoreHistory.{u}) (j : Fin K
   rw [ObservedHistory.stageMetric_castSucc_apply]
   rfl
 
-/-- witness `stageMetric m` → incoming（`m = j.castSucc`）。 -/
 private theorem witness_of_stage_P6CD (K : RetainedCoreHistory.{u}) (j : Fin K.eventCount)
     {m : Fin (K.eventCount + 1)} (hm : j.castSucc = m) (v : ℝ) {ε C1 C2 : ℝ}
     (z : (K.stage j.castSucc).Carrier) (x : (K.stage m).Carrier) (hx : HEq x z)
@@ -190,9 +170,6 @@ end RetainedCoreHistory
 
 namespace ObservedHistory
 
-/-- **SLT 窗口 `hgrad` ⇐ selection + 同 slab 基点窗口距离 `hdistW`（`_P6CD`，阈值 `Cg·R`）**：
-`hgrad_of_selection_Cg_P6M3` 的副本；`hdist` 换成 (TR₀) `hdistW`（`hdist` 体加前件 `activeStage v =
-activeStage σ`：只问同 slab、单点 trace 的点），L9 直接用 `hgood`。证明其余逐字。 -/
 theorem hgrad_of_selection_sameSlab_Cg_P6CD {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
     (hC2 : 0 ≤ C2')
     {K : ℕ → RetainedCoreHistory.{u}}
@@ -303,8 +280,6 @@ theorem hgrad_of_selection_sameSlab_Cg_P6CD {eps C1' C2' : ℝ} {Ctime' : ℝ≥
   rw [Real.coe_toNNReal _ hC2]
   exact W.gradient w
 
-/-- **全局 ⇒ 条件形（`_P6CD`）**：任意 trace-local 前提 `P`（`∀ D T, ∀ᶠ n`）⇒ driver 第二版的条件形
-（忽略 traced 条件；`map φ atTop ≤ atTop`）。用于数据给出的 `hderiv`。 -/
 theorem hcondC_of_global_P6CD (Hs : ℕ → ObservedHistory.{u}) (ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon)
     (ys : ∀ n, ((Hs n).stageAt (ts n)).Carrier) (R : ℕ → ℝ) {P : ℝ → ℝ → ℕ → Prop}
     (h : ∀ D T : ℝ, 0 < D → 0 < T → ∀ᶠ n in atTop, P D T n) :
@@ -321,7 +296,6 @@ variable {K : ℕ → RetainedCoreHistory.{u}} {j : ∀ n, Fin (K n).eventCount}
   {Hs : ℕ → ObservedHistory.{u}} {ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon}
   {ys : ∀ n, ((Hs n).stageAt (ts n)).Carrier} {R : ℕ → ℝ}
 
-/-- E 层 traced region（沿 `map φ atTop`）⇒ K 层（同半径 / 深度 / 曲率界）。 -/
 theorem tracedC_of_eventPrefix_P6CD
     (hHs : ∀ n, Hs n = ((K n).eventPrefix (j n) (t n) (hjt n) (htj n)).toHistory)
     (hσ : ∀ n, (ts n : ℝ) = σ n) (hys : ∀ n, HEq (ys n) (y n)) {F : Filter ℕ} {ρ δ C : ℕ → ℝ}
@@ -330,7 +304,6 @@ theorem tracedC_of_eventPrefix_P6CD
   h.mono fun n hn => (K n).isTracedRegion_of_eventPrefix'_P6M (j n) (hjt n) (htj n) (Hs n) (hHs n)
     (ts n) (σ n) (hσ n) (ys n) (y n) (hys n) hn
 
-/-- **`_P6CD`（序列 `hwitC`，E 层）**：K 层条件形 witness ⇒ `Hs` 层条件形（driver 第二版 `hwitC` 逐字）。 -/
 theorem hwitC_seq_of_eventPrefix_P6CD
     (hHs : ∀ n, Hs n = ((K n).eventPrefix (j n) (t n) (hjt n) (htj n)).toHistory)
     (hσ : ∀ n, (ts n : ℝ) = σ n) (hys : ∀ n, HEq (ys n) (y n)) {ε C1s C2s : ℝ} {qs : ℕ → ℝ}
@@ -370,7 +343,6 @@ theorem hwitC_seq_of_eventPrefix_P6CD
   exact (K n).hwit_of_eventPrefix_P6M (j n) (hjt n) (htj n) (Hs n) (hHs n) (ts n) (σ n) (hσ n)
     (ys n) (y n) (hys n) hn
 
-/-- **`_P6CD`（序列 `hbcadC`，E 层）**：K 层条件形 BCAD ⇒ `Hs` 层条件形（driver 第二版 `hbcadC` 逐字）。 -/
 theorem hbcadC_seq_of_eventPrefix_P6CD
     (hHs : ∀ n, Hs n = ((K n).eventPrefix (j n) (t n) (hjt n) (htj n)).toHistory)
     (hσ : ∀ n, (ts n : ℝ) = σ n) (hys : ∀ n, HEq (ys n) (y n))
@@ -436,4 +408,4 @@ end Seq
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

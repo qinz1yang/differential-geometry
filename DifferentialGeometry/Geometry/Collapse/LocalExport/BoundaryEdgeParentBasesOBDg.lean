@@ -2,23 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesV2bProduc
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeParentOfCore
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeParentOWF
 
-/-!
-# The produced edge parent lies in the interior, and A4 exposes it (obstruction O1)
-
-Lane O-BD1 (by S-BD2f, suffix `_OBDg`), group G12b. The BASES exit produced by
-`exists_boundaryGaf02BasesV2b_OWF` carries the edge parent `C.edgeParentSet_OWF`, but the
-statement forgets it. Here:
-
-* `edgeParentSet_subset_interior_OBDg`: `C.edgeParentSet_OWF ⊆ W°` (a point whose `f₂`-value is in
-  an edge ratio piece and with `T < 4.1 Δ` is the value of a point of `W.pieceInterior ⊤`:
-  `edge_loc41_OWF`);
-* `exists_edgeParent_of_core_eq_OBDg`, `exists_boundaryGaf02BasesV2b_of_parts_eq_OBDg`,
-  `exists_boundaryGaf02BasesV2b_edgeParent_OBDg`: the proofs of the original statements with the
-  extra conjunct `Bs.edgeParent = U` (resp. `= C.edgeParentSet_OWF`); the proof terms are those of
-  `exists_edgeParent_of_core_BAUGD`, `exists_boundaryGaf02BasesV2b_of_parts_BAUGD` and
-  `exists_boundaryGaf02BasesV2b_OWF`, the first one keeping the structure it builds.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -26,8 +9,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -57,7 +40,6 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
   (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
 include C in
-/-- **The open edge parent `U = f₂⁻¹(O₂) ∩ {T < 4.1Δ}` lies in the interior of `W`.** -/
 theorem edgeParentSet_subset_interior_OBDg (hc : c 2 < 1 / 100000)
     (hC : 100 * (bder + 1) * (1 + bcut + cw 0 / Sg 0) * Λ * Δ < 1 / 1000000) :
     C.edgeParentSet_OWF ⊆ (W.interior : Set W.Carrier) := by
@@ -68,7 +50,6 @@ theorem edgeParentSet_subset_interior_OBDg (hc : c 2 < 1 / 100000)
   exact q.property.2
 
 include C in
-/-- **`exists_edgeParent_of_core_BAUGD` keeping `edgeParent = U`.** -/
 theorem exists_edgeParent_of_core_eq_OBDg (hc : c 2 < 1 / 100000)
     (hC : 100 * (bder + 1) * (1 + bcut + cw 0 / Sg 0) * Λ * Δ < 1 / 1000000)
     (hε0 : 0 ≤ ε) (hε : ε < 1) (hγc : 0 < γc) (hγc1 : γc ≤ 1 / 100) (hβc1 : βc ≤ 1 / 100000)
@@ -89,7 +70,6 @@ theorem exists_edgeParent_of_core_eq_OBDg (hc : c 2 < 1 / 100000)
     ⟨j, (Set.Finite.mem_toFinset _).mpr hj'⟩ hd hη ht hT
 
 include C in
-/-- **`exists_boundaryGaf02BasesV2b_of_parts_BAUGD` keeping `edgeParent = U`.** -/
 theorem exists_boundaryGaf02BasesV2b_of_parts_eq_OBDg (hc : c 2 < 1 / 100000)
     (hC : 100 * (bder + 1) * (1 + bcut + cw 0 / Sg 0) * Λ * Δ < 1 / 1000000)
     (hε0 : 0 ≤ ε) (hε : ε < 1) (hγc : 0 < γc) (hγc1 : γc ≤ 1 / 100) (hβc1 : βc ≤ 1 / 100000)
@@ -107,7 +87,7 @@ theorem exists_boundaryGaf02BasesV2b_of_parts_eq_OBDg (hc : c 2 < 1 / 100000)
     (hcirc : ∀ y ∈ Bc.base 0, SmoothProductChartAt_BIFc W.model (𝓡 1) (F := Circle) 2
       (C.toChain.stageMap 0) (Bc.source 0) (Bc.base 0) y)
     (hslim : ∀ y ∈ Bc.base 2,
-      SmoothProductChartAt_BIFc W.model (𝓡 2) (F := GC.GraphManifold.ClosureSphere.{0}) 1
+      SmoothProductChartAt_BIFc W.model (𝓡 2) (F := DifferentialGeometry.Topology.ThreeManifold.GraphManifold.ClosureSphere.{0}) 1
           (C.toChain.stageMap 2) (Bc.source 2) (Bc.base 2) y ∨
         SmoothProductChartAt_BIFc W.model ((𝓡 1).prod (𝓡 1)) (F := Circle × Circle) 1
           (C.toChain.stageMap 2) (Bc.source 2) (Bc.base 2) y)
@@ -123,8 +103,6 @@ theorem exists_boundaryGaf02BasesV2b_of_parts_eq_OBDg (hc : c 2 < 1 / 100000)
            parent := P }, ⟨hcirc, hslim, hedge, hbuf⟩, hP⟩
 
 include C in
-/-- **A4 whole (v2b) with the edge parent exposed**: the bases of
-`exists_boundaryGaf02BasesV2b_OWF` with `Bs.edgeParent = C.edgeParentSet_OWF`. -/
 theorem exists_boundaryGaf02BasesV2b_edgeParent_OBDg (hβ2 : β 2 ≤ 1 / 10000000) (hγ : γ ≤ 1 / 2)
     (hd : γ + β 2 < 1 / 10) (hK : 5 ≤ K) (hn : 32 * (1000000 * Δ) ≤ (n : ℝ))
     (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8) (hσc : σc ≤ 1 / 1000)

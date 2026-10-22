@@ -4,25 +4,15 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HimproveEvent_
 
 set_option autoImplicit false
 
-/-!
-# CH12-S117 / G1b: `hreg` (regular-time step of `himprove`), the LTF03 seed argument
-
-`hreg_S117` : at a regular time `s ∈ [t, 2t]` with `Weak η` on `[t, s]`, `Weak (η/2)` holds at `s`.
-Proof: lift of the survival at `s` (`exists_lift_of_surv_S93`), `(1/4) h ≤ s⁻¹ φ^*g_s ≤ 3 h` on `B = ball (2R)`
-(`metric_compare_S107`), the geometry of `f = ψ_{last} ∘ φ` near the base point (`seed_geom_S117`), the seed
-`(sectional ≥ -(a₀²)⁻¹, volume ≥ v a₀³)` at `p' = f o` (`sectional_seed_S107`) and the K-level LTF03 threshold `hK`
-on `B_{gb}(p', 4R)` (tracked points of `x ∈ B` are exactly `f x`, `tracked_unique_S70`).
--/
-
 noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
+  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
   DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Hyperbolic
-  DifferentialGeometry.Geometry.Collapse GC.LongTime
+  DifferentialGeometry.Geometry.Collapse DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -71,7 +61,6 @@ theorem hreg_S117 (H : FiniteVolumeHyperbolicModel.{u}) (K : ObservedHistory.{u}
     ⟨riemannianBallOf H.metric H.basepoint (2 * R), hBopen⟩ hJ hnon hWs.1
   have hcmp := metric_compare_S107 H K j0 J ht0 hs.1 hs.2 hsh hη1 hj0 (last := actS_S70 K s) rfl hle
     hBopen (fun r hr => (hW r hr).2) φ hφ (fun p hp => (hφall p hp).1) hck
-  -- the map `f = ψ_last ∘ φ` into the active stage and the normalised metric
   let f : H.Carrier → (K.stage (actS_S70 K s)).Carrier := fun p => (φ p).val
   let gb := scaleMetric s⁻¹ (inv_pos.mpr hs0) (K.stageMetric (actS_S70 K s) s)
   have hdf : ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * R), ∀ w : TangentSpace (𝓡 3) p,
@@ -116,7 +105,6 @@ theorem hreg_S117 (H : FiniteVolumeHyperbolicModel.{u}) (K : ObservedHistory.{u}
     exact hJinj hp hq (by rw [← (hφall p hp).1, ← (hφall q hq).1, h1])
   obtain ⟨hcov, hvol, hlip⟩ := seed_geom_S117 H gb f
     ⟨riemannianBallOf H.metric H.basepoint (2 * R), hBopen⟩ hf hinj hlow hup ha₀ ha₀R subset_rfl
-  -- the seed at `p' = f o`
   have hsect : ∀ q ∈ riemannianBallOf gb (f H.basepoint) a₀,
       SectionalBoundedBelowAt gb q (-(a₀ ^ 2)⁻¹) := by
     intro q hq
@@ -130,4 +118,4 @@ theorem hreg_S117 (H : FiniteVolumeHyperbolicModel.{u}) (K : ObservedHistory.{u}
   subst hzf
   exact hK3 (f x) (hlip x hx) V
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

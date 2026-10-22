@@ -10,7 +10,7 @@ noncomputable section
 open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Curvature.DimensionThree
-open DifferentialGeometry.Geometry.Operator DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.Geometry.Operator DifferentialGeometry.RicciFlow
 open scoped Manifold ContDiff Topology BigOperators
 
 namespace DifferentialGeometry.Geometry.Curvature

@@ -5,26 +5,6 @@ import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SliceOfOrderManifold
 import DifferentialGeometry.Geometry.Metric.Path.RiemannianHopfRinow
 import DifferentialGeometry.Topology.FiberBundle.Separation
 
-/-!
-# The unit-normal double cover of a codimension-one slice: tube data for W-SUB (CMS3-FLOW, G3)
-
-Design `docs/geometrization/chapter13/design-finite-soul-three-20261004.md` §3 "BASE" and §8 (the input
-shape of W-SUB's one-sided kernel `exists_smooth_hypersurface_one_sided`, `Hypersurface/OneSided.lean`;
-disposition D4). For a compact `C^r` slice `S` of codimension one (`r ≥ 2`):
-
-* `unitNormalCover g S` — the unit normal vectors `S̃ ⊆ TM` (subtype), with the projection
-  `unitNormalCoverProj : S̃ → S`, the antipodal map `unitNormalCoverNeg` (`v ↦ −v`) and the tube map
-  `unitNormalTube (v, t) = exp (t v)`;
-* `isCompact_unitNormalSet` — `S̃` is compact (image of the level set `{d_S = ε/2}` under `ψ / (ε/2)`);
-* `exists_unitNormalCover_tube_data` (**main**) — a charted space on `S̃` over the model of the order-`r`
-  structure of `S` (sheets of local unit normal fields, `SoulBaseSheet.lean`) for which, for every
-  `1 ≤ n ≤ r − 1`, the tube map is a `C^n` local diffeomorphism on `S̃ × (−ε, ε)`, injective modulo
-  `(v, t) ↦ (−v, −t)`, and the projection is a `C^n` local diffeomorphism. The local inverses of the
-  tube map are explicit, `x ↦ (ν (π ψ x), g(ψ x, ν (π ψ x)))` from S3-TUBE's `ψ`, so no differential is
-  computed.
-* equivariance, involution, surjectivity and fibres of the projection.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -40,18 +20,15 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 section Defs
 
-/-- The unit normal vectors of `S` (the unit-normal double cover `S̃ ⊆ TM`). -/
 abbrev unitNormalCover {n : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) (S : Set M) : Type _ :=
   {v : TangentBundle I M // v ∈ normalSetFinite g S ∧ g.inner v.proj v.snd v.snd = 1}
 
-/-- The projection `S̃ → S`. -/
 def unitNormalCoverProj {n : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) (S : Set M) :
     unitNormalCover g S → S :=
   fun v => ⟨v.1.proj, v.2.1.1⟩
 
-/-- The antipodal map `v ↦ −v` of `S̃`. -/
 def unitNormalCoverNeg {n : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) (S : Set M) :
     unitNormalCover g S → unitNormalCover g S :=
@@ -61,7 +38,6 @@ def unitNormalCoverNeg {n : ℕ∞ω}
     norm_num
     exact v.2.2⟩
 
-/-- The tube map `(v, t) ↦ exp (t v)` on `S̃ × ℝ`. -/
 def unitNormalTube {n : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) (S : Set M) :
     unitNormalCover g S × ℝ → M :=
@@ -114,7 +90,6 @@ variable {r : ℕ∞}
 
 omit [I.Boundaryless] [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M] in
-/-- The projection `S̃ → S` is onto and its fibres are the antipodal pairs. -/
 theorem unitNormalCoverProj_surjective_and_fibres
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r) {S : Set M} {d : ℕ} (hcodim : Module.finrank ℝ E = d + 1)
@@ -137,7 +112,6 @@ theorem unitNormalCoverProj_surjective_and_fibres
     · rfl
     · rfl
 
-/-- **The unit normal set is compact.** -/
 theorem isCompact_unitNormalSet [NeZero (Module.finrank ℝ E)]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)

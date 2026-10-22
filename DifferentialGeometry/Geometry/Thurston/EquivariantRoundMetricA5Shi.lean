@@ -1,36 +1,16 @@
 import DifferentialGeometry.Geometry.Thurston.EquivariantRoundMetricA3
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.CompleteGlobal
 
-/-!
-# Intrinsic derivative bounds of the normalised surface flow
-
-Chapter 7, surface lemma U1, route (a), step a5.1 (lane U1E2), in the terminal form of review 17
-§2.1 on the design note D17 (`docs/geometrization/handoffs/20261004-design-u1-ricci-flow-core.md`,
-§6). For a Ricci flow `g(t)` on `[0, Tm)` on a compact connected surface with positive initial
-scalar curvature put `T* = A₀ / C₀` and let `ĝ(t) = g(t) / (2 (T* - t))` be the normalised metric.
-
-* `surfaceFlow_normalized_curvatureDerivative_bound`: for every `t₀ > 0` and every order `m`,
-  `(2 (T* - t))^(m + 2) |∇^m Rm|²_{g(t)} ≤ C` on `[t₀, Tm)`; by parabolic scaling the left side is
-  `|∇^m Rm(ĝ(t))|²_{ĝ(t)}`.
-
-The proof needs neither the conditional local Shi estimate with its initial-distance Laplacian
-input nor a new Bernstein argument: the any-dimensional global Shi estimate
-`shi_complete_global_of_solution` is applied to the flow shifted by `t - τ`, so that the start
-time is interior. On `[t - τ, t]` the curvature satisfies `|Rm| = R ≤ K := C / (2 (T* - t))`
-(two-dimensional `|Rm|² = R²`, `R > 0` and the normalised upper bound of a3), and
-`τ = min (t / 2) K⁻¹`; then `2 (T* - t) / τ ≤ max (4 T* / t₀) C`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open Set
 open scoped Manifold ContDiff
 
-namespace GC.Geometry
+namespace DifferentialGeometry.Geometry
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -121,4 +101,4 @@ theorem surfaceFlow_normalized_curvatureDerivative_bound (hdim : Module.finrank 
     _ ≤ B ^ 2 * C' ^ 2 * L ^ m :=
         mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (by positivity) hL m) (by positivity)
 
-end GC.Geometry
+end DifferentialGeometry.Geometry

@@ -1,21 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HnotPrefixHNF
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HcwwSeqP6HN
 
-/-!
-# HNOTF G2：J10ResE_DJ 的 `hnot` 项 ⇐ HNOT θ n 形 hnotK producer（`_HNF`）
-
-* `hnotK_seq_a0_HNF`（PROVED 组合）：HNOT G7 `hnotK_of_capWindow_seq_P6HN` 的孪生，唯一改动
-  HI 常数 `a₀ : ℕ → ℝ` 逐 `n`（DrvResE 给 `a₀K n`；底层 G1 `capWindow_trace_localDt_P6HN` 与 G7
-  `capWindow_trace_spatialWitness_P6HN` 本就逐实例取 `a₀`），并以 `σ` 直接作坏点时刻。
-  `Ctime₀`、`Cs` 只依赖 `ε`，在 `C, θ` 之前；`Cb Rn ζ δ₀ m₀` 只依赖 `(C, θ)`。
-* **`hnot_prefix_J10_HNF`**：`θ n := 1 − 1/(n+2)`、`D n := n + 1`，前缀 Dt ⇐ 全 slab
-  `EventSlabsDerivative … (Fin.last _)`，birth 两条以 **∀ᶠ** 形进入，经 T₀ 有限前段抬高
-  （`raiseT0_HNF`）变 ∀，结论 = `J10ResE_DJ` 的 `hnot` 项逐字（prefix 帧、records :=
-  `prefixLateRecords_P6N` ∘ `raiseRecords_HNF`）。PROVISIONAL 前提见各前提行（hsel 常数约束、
-  records 对角档 `ζ Rn m₀ δ₀`、birth 因子 `Cb`）。
-无新顶层 binder；不假设 `hqR`。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -23,16 +8,15 @@ noncomputable section
 open Set Function Filter Bundle Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Metric
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 namespace RetainedCoreHistory
 
-/-- **G7 孪生，`a₀` 逐 `n`（`_HNF`，PROVED 组合）**：θ n 形 hnotK（K 帧，`‖x‖ < n + 2`）。 -/
 theorem hnotK_seq_a0_HNF {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
     ∃ (Ctime₀ : ℝ≥0) (Cs : ℝ), 0 < Ctime₀ ∧ 1 ≤ Cs ∧
     ∀ (C : ℝ≥0) {θ : ℕ → ℝ}, (∀ n, θ n < 1) →
@@ -116,10 +100,6 @@ theorem hnotK_seq_a0_HNF {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
   exact (K n).stageDerivative_at_of_incoming_P6HN (j n) hact.symm (σ n) (y n) (yG n) (hyG n)
     (hD.trans (mul_le_mul_of_nonneg_right (NNReal.coe_le_coe.mpr hCt) (sq_nonneg _)))
 
-/-- **J10 `hnot` 项 producer（`_HNF`）**：`θcap n := 1 − 1/(n+2)`、`D n := n + 1`、records :=
-`prefixLateRecords_P6N (j n).castSucc (raiseRecords_HNF N recordsK n)`、阈值 `raiseT0_HNF K T₀ N`
-（与 `T₀` 尾相等）。前缀 Dt ⇐ 全 slab Dt；birth 两条 ∀ᶠ（无条件形）。结论 = `J10ResE_DJ` 的
-`hnot` 项（`H n := (K n).prefixAt (j n).castSucc`、`y := yG`、`t := σ`）逐字。 -/
 theorem hnot_prefix_J10_HNF {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
     ∃ (Ctime₀ : ℝ≥0) (Cs : ℝ), 0 < Ctime₀ ∧ 1 ≤ Cs ∧ ∀ C : ℝ≥0,
     ∃ (Cb Rn ζ δ₀ : ℕ → ℝ) (m₀ : ℕ → ℕ),
@@ -184,44 +164,4 @@ end RetainedCoreHistory
 
 open RetainedCoreHistory
 
-/-- consumer（`_HNF`）：`hnot_prefix_J10_HNF` 的结论按 `J10ResE_DJ`（P6DrvResJ10DJ:118–126）`hnot` 项的
-`let` 形逐字（`H`、`t`、`y` 为 let；`records := prefixLateRecords_P6N ∘ raiseRecords_HNF`、
-`T₀ := raiseT0_HNF`、`D n := n + 1`、`θcap n := 1 − 1/(n+2)`）重述。 -/
-example {K : ℕ → RetainedCoreHistory.{0}} (j : ∀ n, Fin (K n).eventCount)
-    (σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon) {p : ℕ → CutoffParameters} {T₀ : ℕ → ℝ}
-    (recordsK : ∀ n (i : Fin (K n).eventCount), T₀ n ≤ (K n).time i.succ →
-      GeometricCutoffRecord (K n).toHistory i (p n))
-    (yG : ∀ n, ((K n).stage (j n).castSucc).Carrier) (N : ℕ)
-    (h : ∀ n, ¬ ∃ (i : Fin ((K n).prefixAt (j n).castSucc).eventCount)
-      (hi : raiseT0_HNF K T₀ N n ≤ ((K n).prefixAt (j n).castSucc).time i.succ)
-      (hl : i.succ ≤ Fin.last ((K n).prefixAt (j n).castSucc).eventCount)
-      (A : BackwardPointTrace ((K n).prefixAt (j n).castSucc).toHistory i.succ
-        (Fin.last ((K n).prefixAt (j n).castSucc).eventCount) hl (yG n))
-      (b : (((K n).prefixAt (j n).castSucc).toHistory.event i).RetainedBoundaryIndex)
-      (x : standardCapWindow (p n).modelRadius),
-      A.point i.succ le_rfl hl = (((K n).prefixLateRecords_P6N (j n).castSucc
-          (raiseRecords_HNF N recordsK n) i hi).static b).window x ∧
-        ‖x.val‖ < ((n : ℝ) + 1) + 1 ∧
-        (σ n : ℝ) - ((K n).prefixAt (j n).castSucc).time i.succ ≤ (1 - 1 / ((n : ℝ) + 2)) *
-          ((((K n).prefixLateRecords_P6N (j n).castSucc
-            (raiseRecords_HNF N recordsK n) i hi).static b).neck.scale)⁻¹) :
-    let H : ℕ → RetainedCoreHistory.{0} := fun n => (K n).prefixAt (j n).castSucc
-    let t : ℕ → ℝ := fun n => (σ n : ℝ)
-    let y : ∀ n, ((H n).stage (Fin.last (H n).eventCount)).Carrier := yG
-    let T₀' : ℕ → ℝ := raiseT0_HNF K T₀ N
-    let D : ℕ → ℝ := fun n => (n : ℝ) + 1
-    let θcap : ℕ → ℝ := fun n => 1 - 1 / ((n : ℝ) + 2)
-    let records : ∀ n (i : Fin (H n).eventCount), T₀' n ≤ (H n).time i.succ →
-        GeometricCutoffRecord (H n).toHistory i (p n) :=
-      fun n => (K n).prefixLateRecords_P6N (j n).castSucc (raiseRecords_HNF N recordsK n)
-    (∀ n : ℕ, 1 - 1 / ((n : ℝ) + 2) ≤ θcap n) ∧ (∀ n : ℕ, (n : ℝ) + 1 ≤ D n) ∧
-    ∀ n, ¬ ∃ (j : Fin (H n).eventCount) (hj : T₀' n ≤ (H n).time j.succ)
-        (hl : j.succ ≤ Fin.last (H n).eventCount)
-        (A : BackwardPointTrace (H n).toHistory j.succ (Fin.last (H n).eventCount) hl (y n))
-        (b : ((H n).toHistory.event j).RetainedBoundaryIndex)
-        (x : standardCapWindow (p n).modelRadius),
-        A.point j.succ le_rfl hl = ((records n j hj).static b).window x ∧ ‖x.val‖ < D n + 1 ∧
-          t n - (H n).time j.succ ≤ θcap n * (((records n j hj).static b).neck.scale)⁻¹ :=
-  ⟨fun _ => le_rfl, fun _ => le_rfl, h⟩
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

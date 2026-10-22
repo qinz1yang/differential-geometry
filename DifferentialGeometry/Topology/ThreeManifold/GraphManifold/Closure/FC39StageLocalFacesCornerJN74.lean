@@ -2,36 +2,21 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39Sta
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageCornerRank74
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageCornerComponentJN74
 
-/-!
-# Draft 74, `local_faces`, step 7: the corner points (rim over an endpoint)
-
-Lane S-JUNCTIONS (by S-JUNCTIONS4), G26 (suffix `_JN74`). The corner case of
-`JunctionRimFacts74.local_faces`, WITHOUT the structure `JunctionRimFacts74` (the corner facts of
-`CornerCutFacts74` mention the whole `G`, which contains `local_faces` itself): everything is stated
-over `rimBase`, `rim_fibre`.
-
-* `cornerRank_surjective_rb_JN74`: the rank-two lemma of `cornerRank_surjective_JN74` over an
-  explicit point of the rim fibre instead of `G`;
-* `localFaces_corner_JN74`: at `c = rimBase e` the datum with `L = {horizontal Fh, vertical
-  e.component}`, `φ = (−h̄, −T̄)`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
 
-/-- **The corner rank lemma over a rim point.** -/
 theorem cornerRank_surjective_rb_JN74 {A : SmoothStageGeometry74 W E} {D : StageCutChoice74 A}
     {R : StageCutRows74 A D}
     (e : R.edge.EdgeEnd) (Fh : R.slimPieces.ResidualFace) (p : R.circle.domain)
@@ -114,7 +99,6 @@ theorem cornerRank_surjective_rb_JN74 {A : SmoothStageGeometry74 W E} {D : Stage
   rw [hpx] at hsurj
   exact hsurj
 
-/-- The differential of a pair of real functions is the pair of the differentials. -/
 theorem mfderiv_pair_apply_JN74 {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
     {H' : Type*} [TopologicalSpace H'] {I' : ModelWithCorners ℝ E' H'} {M' : Type*}
     [TopologicalSpace M'] [ChartedSpace H' M'] {f g : M' → ℝ} {x : M'}
@@ -129,9 +113,6 @@ namespace StageCutRows74
 
 variable {A : SmoothStageGeometry74 W E} {D : StageCutChoice74 A} (R : StageCutRows74 A D)
 
-/-- **`local_faces` at a corner point `c = rimBase e` (rim over an endpoint `e`).** The primitives
-`(b, U, hCU, hNeq)` are the EDP05 descended face equation at `e` (`h_F = b ∘ q₁` near the rim,
-`C₂ ∩ U = {b ≥ 0}`, `db(e) ≠ 0`). -/
 theorem localFaces_corner_JN74 [IsEmpty (Fin n)] (F : JunctionFaceFacts74 A D R)
     (hKR : ∀ i, pieceBoundary (A.zero.piece i) ∩ D.slimSet ⊆
       relInt (regionM1 A.zero A.cusp) D.slimSet)
@@ -184,7 +165,6 @@ theorem localFaces_corner_JN74 [IsEmpty (Fin n)] (F : JunctionFaceFacts74 A D R)
   have hrimF : ∀ x ∈ R.edge.rim e.1, x ∈ R.slimPieces.residualSet (F.horizontal e) := by
     rintro x ⟨z, ⟨hz1, hz2⟩, hzx⟩
     exact F.horizontal_disk e ⟨z, ⟨hz1, hz2.le⟩, hzx⟩
-  -- the value of `b` at the endpoint
   have hb0 : b e.1 = 0 := by
     obtain ⟨_, x, hx, rfl⟩ := R.fibre_nonempty_JN74 (rimBase e.1)
     have hxr : (x : W.Carrier) ∈ R.edge.rim e.1 := by
@@ -197,7 +177,6 @@ theorem localFaces_corner_JN74 [IsEmpty (Fin n)] (F : JunctionFaceFacts74 A D R)
     exact hxe ▸ h0
   obtain ⟨U', heU', hU'U, hU'comp⟩ :=
     DifferentialGeometry.Topology.Manifold.exists_nhds_component_iff_JN74 heU hb hb0 hbreg hCU
-  -- the face model along the rim fibre
   have hmodel : ∀ x ∈ R.slimPieces.residualSet (F.horizontal e), ∃ O : Set W.Carrier,
       IsOpen O ∧ x ∈ O ∧ O ⊆ (R.slimPieces.residualNear (F.horizontal e) : Set W.Carrier) ∧
       (∀ y ∈ O, y ∈ D.M₂ ↔ 0 ≤ R.slimPieces.residualFn (F.horizontal e) y) ∧
@@ -263,7 +242,6 @@ theorem localFaces_corner_JN74 [IsEmpty (Fin n)] (F : JunctionFaceFacts74 A D R)
     hconstH x y (hO x hx).1.1 (hO y (by rw [hxy]; exact hx)).1.1 hxy
   obtain ⟨hbb, hbbsm, hbbdesc⟩ := exists_descended_of_fibreConst_JN74 R.circle Vo
     (R.slimPieces.residualFn (F.horizontal e)) hf hconstH'
-  -- the sign model of `M₃` on the tube
   have hsign : ∀ x : R.circle.domain, R.circle.proj x ∈ V →
       ((x : W.Carrier) ∈ D.M₃ ↔ 0 ≤ R.cornerT x ∧
         0 ≤ R.slimPieces.residualFn (F.horizontal e) x) := by
@@ -326,7 +304,6 @@ theorem localFaces_corner_JN74 [IsEmpty (Fin n)] (F : JunctionFaceFacts74 A D R)
       have hxb : R.circle.proj x = b' := hx
       have hxV : R.circle.proj x ∈ V := by rw [hxb]; exact hbV
       exact (hsign x hxV).2 (by rw [hTbdesc x hxV, hbbdesc x hxV, hxb]; exact ⟨h0, h0'⟩)
-  -- the centre
   obtain ⟨p, hpc⟩ : ∃ p : R.circle.domain, R.circle.proj p = rimBase e.1 := by
     obtain ⟨_, p, hp, rfl⟩ := R.fibre_nonempty_JN74 (rimBase e.1)
     exact ⟨p, hp⟩
@@ -342,7 +319,6 @@ theorem localFaces_corner_JN74 [IsEmpty (Fin n)] (F : JunctionFaceFacts74 A D R)
   have hhc : hbb (rimBase e.1) = 0 := by
     rw [← hpc, ← hbbdesc p hpV]
     exact R.slimPieces.residualFn_eq_zero_JN74 (F.horizontal e) (hrimF _ hpr)
-  -- the rank at the centre
   have hrank : Surjective fun w : TangentSpace (𝓡 2) (R.circle.proj p) =>
       (mfderiv (𝓡 2) 𝓘(ℝ, ℝ) Tb (R.circle.proj p) w,
         mfderiv (𝓡 2) 𝓘(ℝ, ℝ) hbb (R.circle.proj p) w) := by
@@ -477,4 +453,4 @@ theorem localFaces_corner_JN74 [IsEmpty (Fin n)] (F : JunctionFaceFacts74 A D R)
 
 end StageCutRows74
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

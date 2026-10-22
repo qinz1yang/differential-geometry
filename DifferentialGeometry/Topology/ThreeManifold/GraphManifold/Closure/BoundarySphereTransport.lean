@@ -2,22 +2,17 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Compone
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.RawBoundaryAssembly
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.SphereCutCarrier
 
-/-!
-Canonical component charts keep their actual sum inclusion under the same boundary assembly.
-Interior reconstruction injectivity then preserves the original external collar avoidance.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
 open scoped Manifold ContDiff Topology
 
 universe u v w z
 
-namespace GC.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 variable (C D : CompactCarrier.{u}) (hC : C.kind = .withBoundary) (hD : D.kind = .withBoundary)
   [ConnectedSpace C.Carrier] [ConnectedSpace D.Carrier]
@@ -27,8 +22,8 @@ def boundaryCanonicalRightDiffeomorph (K : CompactCarrier.{u}) (DK : K.Component
     (hcut : K = C.withBoundarySum D hC hD)
     (hc : (hcut ▸ DK) = rawBoundarySumComponents C D hC hD)
     (i : Fin DK.count) (hi : i.val = 1) :
-    D.Carrier ≃ₘ⟮D.model, (GC.Topology.componentCarrier K DK i).model⟯
-      (GC.Topology.componentCarrier K DK i).Carrier := by
+    D.Carrier ≃ₘ⟮D.model, (DifferentialGeometry.Topology.componentCarrier K DK i).model⟯
+      (DifferentialGeometry.Topology.componentCarrier K DK i).Carrier := by
   subst K
   cases hc
   have he : i = rawBoundaryRightIndex C D hC hD := Fin.ext hi
@@ -53,9 +48,9 @@ private theorem carrierCast_injective {K S : CompactCarrier.{u}} (h : K = S) :
   cases h
   exact fun x y he => he
 
-end GC.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-namespace GC.Seifert.TorusPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.TorusPresentation
 
 variable {W : CompactCarrier.{u}} (T : TorusPresentation W)
 
@@ -70,9 +65,9 @@ theorem cutMap_eq_of_mem_interior {a b : T.cutCarrier.Carrier}
     exact (T.cutCarrier.model.isInteriorPoint_iff_not_isBoundaryPoint a).mp ha hb
   · exact Quotient.exact (T.reconstruction.injective he)
 
-end GC.Seifert.TorusPresentation
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.TorusPresentation
 
-namespace GC.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 variable (C D : CompactCarrier.{u}) (hC : C.kind = .withBoundary) (hD : D.kind = .withBoundary)
   [ConnectedSpace C.Carrier] [ConnectedSpace D.Carrier]
@@ -194,7 +189,6 @@ theorem boundaryTransportedPatch_external_disjoint
   exact (disjoint_left.mp (havoid r.succ)) (p.map_source ha)
     (hp.symm ▸ (E2.collar r.succ).map_source ((E2.source_eq r.succ).symm.subset hscaled))
 
-
 include hc i hi hsquare in
 set_option backward.isDefEq.respectTransparency false in
 theorem exists_boundarySphereCut
@@ -224,7 +218,7 @@ theorem exists_boundarySphereCut
         (∀ r p, p ∈ halfCollarSource →
           fold (B.tori.collar (Fin.cast ht.symm r) p) = T.external.collar r p) ∧
         (∀ r z s (hs : 0 ≤ s), s < 1 →
-          fold (B.sphere (Fin.cast h2.symm r) (z, halfPoint s hs)) =
+          fold (B.sphere (Fin.cast h2.symm r) (z, halfSpacePoint s hs)) =
             e ((boundaryPortPairing C D hC hD E1 E2 f hrev).quotientMap
               (Sum.inr (d (z, if r.val = 0 then s else -s))))) ∧
         (∀ a b, fold a = fold b ↔ a = b ∨ ∃ z,
@@ -267,4 +261,4 @@ theorem exists_boundarySphereCut
   apply hq
   exact ⟨mem_univ z, by split_ifs <;> constructor <;> linarith⟩
 
-end GC.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

@@ -3,21 +3,6 @@ import DifferentialGeometry.Geometry.MinimalSurface.Plateau.OpenTargetAdaptersAD
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SecondTrimR8
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.TrimCollarMR1
 
-/-!
-# S-MY-R8 consumer：二次 trim 数据（G1–G5）接 R15T / ADAPT 的终端接口
-
-* `hMY_concl_of_second_trim_HC2_R8`：`_HC2` 形。R15T 的 `hMY_concl_of_c1_limit_trimmed_HC2_R15T` 要一列
-  `v n : ℂ → U` 满足 `hv / hinj / hval / hchart / hder`；这里 `v n z := diskExtension (u n) (r • z)`，
-  `hv / hval / hchart / hder` 全部由 G5（`second_trim_c1_data_R8`）从显式 chart `C^∞_loc` 数据 `hCk` 给出，
-  **只剩单射性**（`hinj`，R9–R14 的输出）作显式假设。
-* `noTransverse_of_second_trim_open_ADP_R8`：open-target 形。`K° = O ↪ M`，`q₂ : C(closedDisk, O)` 是
-  `O`-Morrey 极限盘，`qO = affineSubdisk q₂ 0 r`；ADAPT 的 `noTransverse_of_c1_limit_open_trimmed_ADP`
-  同样由 G5 喂满，剩单射性。
-* `lemma_R1_of_second_trim_R8`：G2 + G3 + G4 合成后，`n` 充分大时 `vₙ = affineSubdisk (uₙ) 0 s`
-  满足 R1（`lemma_R1_MR1`）的全部前提（对**自身** trace 的 Morrey disk、smooth embedded loop、闭盘 smooth
-  extension + rank、内部不碰边界曲线），于是二次 trim 盘再次进入 R1 / R9。
--/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -25,20 +10,16 @@ open Bundle Filter Manifold Set TopologicalSpace
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Geometry.MinimalSurface
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology GC.Endpoint GC.LongTime
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.RicciFlow.LongTime
 open DifferentialGeometry.Geometry.Hyperbolic
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe w
 
-/-- **R8 + R15 → `hMY` 结论（`_HC2` 形，G5 喂满）。** collar `ρ₀` 之后、任意 `r ∈ (ρ₀, 1)`：给定一列
-`un : ℕ → C(closedDisk, U)`，内部光滑，且（对 `q` 的 chart `C^∞_loc` 收敛 `hCk`，U 的 chart）、
-`vₙ = un(r·)` 在 `ball 0 1` 上单射 ⇒ `Function.Injective q ∧ ∃ Q, SmoothDiskExtension q Q ∧ 闭盘 rank`。
-`hv / hval / hchart / hder` 全由 `second_trim_c1_data_R8` 给出；单射性 `hinj` 是 R9–R14 的输出。 -/
 theorem hMY_concl_of_second_trim_HC2_R8
-    {P : OrientedThreeStage.{w}} {g : P.Metric} {F : GC.Interface.RawSurgery P g} (t : ℝ)
+    {P : OrientedThreeStage.{w}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} (t : ℝ)
     (a : ℝ) (ha : 0 < a)
     (ρ : (postStage F.observation t).Carrier → ℝ) (hρ : ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ ρ)
     (hcvx : ∀ x, 0 ≤ ρ x → ρ x < a →
@@ -88,11 +69,6 @@ theorem hMY_concl_of_second_trim_HC2_R8
   exact h r hr hr1 (fun n z => diskExtension (un n) (r • z)) (Eventually.of_forall hv) hinj
     hval hchart hder
 
-/-- **ADAPT open-target 形**（`K° = O ↪ M = U`）：`q₂ : C(closedDisk, O)` 是 `O`-Morrey 极限盘
-（`q = ι ∘ q₂`，`ι : O ↪ M`），`un : ℕ → C(closedDisk, O)` 在 `q₂` 的 `O`-chart 下 `C^∞_loc` 收敛（`hCk`）。
-`qO := affineSubdisk q₂ 0 r`；ADAPT 的 `noTransverse_of_c1_limit_open_trimmed_ADP` 的
-`hQO / hqO / hv / hval / hchart / hder` 全由 `IsMorreyDisk.smoothDiskExtension_affineSubdisk` 与 G5 给出，
-只剩单射性 `hinj`。 -/
 theorem noTransverse_of_second_trim_open_ADP_R8
     {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
@@ -125,10 +101,6 @@ theorem noTransverse_of_second_trim_open_ADP_R8
   exact noTransverse_of_c1_limit_open_trimmed_ADP hcol hr hρr hQO rfl
     (v := fun n z => diskExtension (un n) (r • z)) (Eventually.of_forall hv) hinj hval hchart hder
 
-/-- **G2 + G3 + G4 ⇒ R1 的前提**：`n` 充分大时 `vₙ = affineSubdisk (uₙ) 0 s` 满足 `lemma_R1_MR1` 的全部
-前提（G4：对自身 trace 的 Morrey disk 与 smooth embedded loop；闭盘 smooth extension
-`fun z => diskExtension (uₙ) (s • z)`；G2：闭盘 rank；G3：内部不碰边界曲线），于是 R1 给出每个 `vₙ` 的
-collision 源点 `ε`-分离与一致 fiber 基数界。 -/
 theorem second_trim_collision_data_R8
     {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M] [T3Space M]
@@ -169,4 +141,4 @@ theorem second_trim_collision_data_R8
   obtain ⟨-, -, -, -, -, hε, hm⟩ := lemma_R1_MR1 h4 h3 hQ h1 hsep
   exact ⟨hε, hm⟩
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

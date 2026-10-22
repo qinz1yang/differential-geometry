@@ -1,32 +1,14 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedAssembly
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSideModel
-
-/-!
-# The capped conditions of the split tube
-
-Lane N2c, tier 3 (first part). For a linear split seam `j` the split tube `splitSeamTube` avoids
-every seam torus other than `j` (`tubeMap_ne_seam`: its points are images of interior points of
-the solid torus and of the host, or points of the seam chart of `j`), and every piece other than
-the solid torus and the host (`tubeMap_ne_cutMap`). The tube is compact, so a collar of height
-`ε` of each other seam torus avoids it as well (`exists_seam_avoid`, by the tube lemma), and
-points off the tube lie in the interior of the core (`core_of_not_tube`). Hence the hypotheses
-`CappedConditions` of the assembly hold for every small `δ₂` (`exists_cappedConditions`).
-
-Tier 3. The cut-cap transition along the split tube (`exists_splitSeamSurgery`), the capped solid
-tori (`exists_sideData`) and the assembly (`exists_cappedElementary_of_sideData`) give the two
-alternatives of `FibreFillingSphereSurgery` for a linear split seam
-(`fibreFillingSphereSurgery_of_isLinearSeam`): `Q ≅ A # B` with `n_A + n_B + 1 = n`, or
-`Q ≅ A # S² × S¹` with `n_A + 1 = n`; hence `E.SplitsBelow` (`splitsBelow_of_isLinearSeam`).
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSide
 
 set_option autoImplicit false
 
 noncomputable section
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 universe u
 
@@ -61,13 +43,13 @@ theorem tubeMap_ne_seam {q : S2 × ℝ} (hq : |q.2| < 3) {c : Fin E.toTorus.pair
     exact (E.toTorus.cutMap_ne_pieceChart _ _ _ _ hy (isLocalDiffeomorphAt_clampDisc hn)).symm
   · rw [C.tubeMap_of_zero h1, SplitTube.SplitCharts.seamModel_of_zero h1]
     intro he
-    have hmem : E.seamCoord j b ((GC.GraphManifold.unitOf (SplitTube.planeOf q.1),
+    have hmem : E.seamCoord j b ((DifferentialGeometry.Topology.ThreeManifold.GraphManifold.unitOf (SplitTube.planeOf q.1),
         SplitTube.tubeFibre C.e₀ (SplitTube.SplitCharts.side q) q.2), 0) ∈
         (E.toTorus.seam j).source := by
       rw [E.toTorus.seam_source, seamCoord_apply, neg_zero]
       change -1 < sideHeight b 0 ∧ sideHeight b 0 < 1
       cases b <;> simp [sideHeight]
-    have h2 : C.seam ((GC.GraphManifold.unitOf (SplitTube.planeOf q.1),
+    have h2 : C.seam ((DifferentialGeometry.Topology.ThreeManifold.GraphManifold.unitOf (SplitTube.planeOf q.1),
         SplitTube.tubeFibre C.e₀ (SplitTube.SplitCharts.side q) q.2), 0) ∈
         (E.toTorus.seam j).target := (E.toTorus.seam j).map_source' hmem
     rw [he] at h2
@@ -141,4 +123,4 @@ theorem exists_cappedConditions {T : SphericalTubeSystem Q.toClosedOrientedManif
 
 end ElementaryPresentation
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

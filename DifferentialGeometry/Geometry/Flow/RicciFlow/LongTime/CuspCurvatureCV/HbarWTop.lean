@@ -1,30 +1,19 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspCurvatureCV.HbdryBlockTop
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspBoundaryBD.FinalAssembly
 
-/-!
-# IMS04 / G4c（O-W-CURV, suffix `_CV`）：`hbarW`（Top，ASSEMBLY G6 逐字）⇐ window-flux 数据
-
-`hwin` = S-A14-STATIC-2 的 `window_data_flux_of_no_event_ST` 对 Top 对象 `M` 的结论形状（与
-`window_data_of_no_event_ST` 同，多一条 `hvel` 合取，见 state-O-W-CURV §接口）。由 G4b
-`hbdry_block_of_hvel_CV` 合成 O-W-ASSEMBLY G6 的 `hbarW`：`T := max T₁ (start + 1)`（STATIC 要
-`start < t₀`），`hder` 取 `t = t₀`，image equality ⇒ `MapsTo`。STATIC-2 交付后
-`M.hbarW_of_window_flux_CV (fun ht₀ hreg => window_data_flux_of_no_event_ST … ht₀ hreg)` 一行实例化。
--/
-
 set_option autoImplicit false
 noncomputable section
 open Set Function Filter TopologicalSpace
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.MinimalSurface DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology GC.Endpoint GC.LongTime
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff Topology
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g} {K : ℕ}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
   {cores : PersistentHyperbolicCores F K}
 
-/-- **G4c**：window-flux 数据 `hwin` ⇒ O-W-ASSEMBLY G6 的 `hbarW`（逐字）。 -/
 theorem PrescribedCuspMeridianTop_CPQ.hbarW_of_window_flux_CV
     (M : PrescribedCuspMeridianTop_CPQ cores)
     (hwin : ∀ {t₀ : ℝ} (ht₀ : M.exterior.start < t₀), t₀ ∉ F.observation.eventTimes →
@@ -127,48 +116,4 @@ theorem PrescribedCuspMeridianTop_CPQ.hbarW_of_window_flux_CV
   obtain ⟨ι, hιG, hιγ, hιW⟩ := hι t ht ht'
   exact ⟨ι, hιG, hιγ, fun p hp => hιW ▸ mem_image_of_mem _ hp⟩
 
-/-- consumer：`hbarW_of_window_flux_CV` 的输出逐字填进 O-W-ASSEMBLY G6 的 `false_of_top_routeW_WA6`。 -/
-example {δ : ℝ → ℝ} (H : AnalyticSurgeryProfile F δ) (M : PrescribedCuspMeridianTop_CPQ cores)
-    (hwin : ∀ {t₀ : ℝ} (ht₀ : M.exterior.start < t₀), t₀ ∉ F.observation.eventTimes →
-      ∃ (I : Set ℝ) (D : RealTimeInterval)
-        (G : ℝ → SmoothRiemannianMetric (𝓡 3) (postStage F.observation t₀).Carrier)
-        (Φ : ℝ → (postStage F.observation t₀).Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯
-          (postStage F.observation t₀).Carrier),
-        IsOpen I ∧ t₀ ∈ I ∧ MetricFamilySmoothOn D G ∧ D.regular ∈ 𝓝 t₀ ∧
-        G t₀ = postMetric F.observation t₀ ∧
-        (∀ t ∈ I, ∀ (x : (postStage F.observation t₀).Carrier) (A B : TangentSpace ThreeModel x),
-          HasDerivAt (fun r : ℝ => (G r).inner x A B)
-            (-2 * ricciTensor (I := ThreeModel) (G t) x A B) t) ∧
-        ContMDiffOn (𝓘(ℝ, ℝ).prod (𝓡 3)) (𝓡 3) ∞
-          (fun p : ℝ × (postStage F.observation t₀).Carrier => Φ p.1 p.2) (I ×ˢ univ) ∧
-        Φ t₀ = Diffeomorph.refl (𝓡 3) (postStage F.observation t₀).Carrier ∞ ∧
-        (∀ s : ℝ,
-          Real.sqrt ((postMetric F.observation t₀).inner (loopLift (M.transported t₀ ht₀.le) s)
-              (mfderiv 𝓘(ℝ, ℝ) (𝓡 3) (fun r : ℝ => Φ r (loopLift (M.transported t₀ ht₀.le) s))
-                t₀ 1)
-              (mfderiv 𝓘(ℝ, ℝ) (𝓡 3) (fun r : ℝ => Φ r (loopLift (M.transported t₀ ht₀.le) s))
-                t₀ 1)) * Real.sqrt t₀ < cores.accuracy t₀) ∧
-        ∀ t ∈ I, ∀ ht : M.exterior.start ≤ t,
-          ∃ ι : (postStage F.observation t₀).Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯
-            (postStage F.observation t).Carrier,
-            G t = Diffeomorph.pullbackMetricCross (postMetric F.observation t) ι ∧
-            (∀ θ, ι (Φ t (M.transported t₀ ht₀.le θ)) = M.transported t ht θ) ∧
-            (fun p => ι (Φ t p)) '' M.exterior.region t₀ = M.exterior.region t) : True := by
-  have _h := fun hcmp hrightE hleftE =>
-    false_of_top_routeW_WA6 H M hcmp (M.hbarW_of_window_flux_CV hwin) hrightE hleftE
-  trivial
-
-/-- consumer（非 Top 版，G3 的 `hcurv` 实例化 BOUNDARY 的 `boundary_integral_lt_pi_BD`）。 -/
-example (M : PrescribedCuspMeridian cores) :
-    ∃ T : ℝ, ∀ (t : ℝ) (ht : M.exterior.start ≤ t), T ≤ t →
-      ∀ (U : ℂ → (postStage F.observation t).Carrier) {s : Set ℂ}, IsOpen s →
-      ContMDiffOn 𝓘(ℝ, ℂ) (𝓡 3) ∞ U s → Metric.closedBall (0 : ℂ) 1 ⊆ s →
-      (∀ q ∈ Metric.closedBall (0 : ℂ) 1, DiskMapConformalAt (postMetric F.observation t) U q) →
-      ∀ {φ : ℝ → ℝ}, ContDiff ℝ ∞ φ → Monotone φ → φ Real.pi = φ (-Real.pi) + 1 →
-      U ∘ circleMap 0 1 = loopLift (M.transported t ht) ∘ φ →
-      |∫ θ in -Real.pi..Real.pi, diskMapTraceBoundaryDensity (postMetric F.observation t) U
-        (loopLift (M.transported t ht)) φ θ| < Real.pi :=
-  M.boundary_integral_lt_pi_BD fun t ht hacc h12 x =>
-    (M.curvature_bound_of_metric_error_CV t ht hacc h12.le x).trans (by norm_num)
-
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

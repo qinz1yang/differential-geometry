@@ -2,11 +2,6 @@ import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.Model
 import DifferentialGeometry.Geometry.Boundary.ModelExtension
 import DifferentialGeometry.Geometry.Metric.LocalRealization
 
-/-!
-The original boundary chart tensor has a positive smooth extension to an ambient open set.
-This local metric supplies ambient geodesic equations without changing the manifold metric.
--/
-
 set_option autoImplicit false
 
 noncomputable section

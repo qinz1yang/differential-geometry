@@ -17,12 +17,12 @@ import DifferentialGeometry.Geometry.Connection.Variation.Basic
 import DifferentialGeometry.Bundle.PartialMfderiv.Basic
 import DifferentialGeometry.Analysis.Calculus.PartialDerivative.Mixed
 import DifferentialGeometry.Geometry.Coordinates.Calculus.FixedBaseDerivative
+
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
 noncomputable section
-
 
 namespace DifferentialGeometry.Geometry.Connection
 
@@ -42,14 +42,12 @@ variable {u : Set M}
 
 variable {u : Set M}
 
-
 def connectionDifferenceVec
     (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real)
     (frame : Idx -> (x : M) -> TangentSpace I x)
     (base var : Real) (x : M) (i j : Idx) : TangentSpace I x :=
   (G.connection var (frame j) x) (frame i x) -
     (G.connection base (frame j) x) (frame i x)
-
 
 def connectionDifferenceLow
     (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real)
@@ -156,7 +154,6 @@ theorem metricCovVar_symm
       metricCovAtBase_symm (I := I) G frame base s x d a b
   exact h₁.unique (h₂.congr_of_eventuallyEq hEq)
 
-
 def metricVarOn
     (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real)
     (frame : Idx -> (x : M) -> TangentSpace I x)
@@ -167,7 +164,6 @@ def metricVarOn
       (fun s : Real => (G.metric s).inner x (frame a x) (frame b x))
       (metricDot x a b)
       base
-
 
 def metricDotFrame
     (metricVariation :
@@ -1091,7 +1087,6 @@ theorem gammaSub_l2Sq_le
           rw [componentL2Sq3_swap12, componentL2Sq3_cyc]
     _ = 9 * componentL2Sq3 A := by ring
 
-
 theorem gammaSub_l2_le
     (A D : Idx -> Idx -> Idx -> Real)
     (hcombo :
@@ -1230,7 +1225,6 @@ theorem metricCov_l2Sq_le
             componentL2Sq3 D + componentL2Sq3 D
           rw [componentL2Sq3_swap23]
     _ = 4 * componentL2Sq3 D := by ring
-
 
 theorem metricCov_l2_le
     (A D : Idx -> Idx -> Idx -> Real)
@@ -1419,7 +1413,6 @@ theorem covGamma_l2_equiv [DecidableEq Idx]
       metricCovGeom_l2_le (I := I) G hLC frame hframe hu hx base var
         hmetric_id
 
-
 def gammaDerivOn
     (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real)
     (frame : Idx -> (x : M) -> TangentSpace I x)
@@ -1499,7 +1492,6 @@ theorem varLowDeriv
       simpa [gammaSub, metricComp] using
         connectionDifferenceLow_eq_sum_gammaSub (I := I) G frame hframe hx s base s i j l
   exact hsum.congr_of_eventuallyEq hEq
-
 
 def gammaVarEqOn
     (gInv : DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
@@ -1640,7 +1632,6 @@ def lowerPairDerivOn
           ((G.connection s (frame j) x) (frame i x)))
       (lowerDot x i j l)
       base
-
 
 def gammaFromLower
     (gInv : DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
@@ -1837,7 +1828,6 @@ theorem lcGammaVar [DecidableEq Idx]
       rw [hinner l]
     _ = metricVarGammaRHS gInv metricCovDerivDt x i j k := by
       rfl
-
 
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem gammaTraceVar_of_lcGammaVar [DecidableEq Idx]

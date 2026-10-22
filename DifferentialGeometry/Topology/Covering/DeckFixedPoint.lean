@@ -1,7 +1,5 @@
 import Mathlib.Topology.Covering.Basic
 
-
-
 namespace DifferentialGeometry.Topology.Covering
 
 variable {B C : Type*} [TopologicalSpace B] [TopologicalSpace C]

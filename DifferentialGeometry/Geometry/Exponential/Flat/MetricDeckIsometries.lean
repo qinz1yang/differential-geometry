@@ -1,14 +1,5 @@
 import DifferentialGeometry.Geometry.Exponential.Flat.DeckTranslation
 
-/-!
-# Actual deck isometries of a metric local diffeomorphism
-
-The pullback metric identity and the exact deck square force each actual deck differential to
-preserve the Euclidean norm. The mean value theorem for a deck map and its inverse then gives
-its global isometry property. This converts geometric differential data into the metric input
-of the actual affine deck-action construction.
--/
-
 set_option autoImplicit false
 
 noncomputable section

@@ -2,38 +2,24 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.L862SeedStripG
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.L862TraceFamily_CX12
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.MicroGlueSliceTransfer
 
-/-!
-# CH12-S139 G2: `hSeed_S139` = `child_to_seedStrip866` (hSeed of `[FROZEN] CH12-O57 G2`)
-
-`hSeed_S139 Hp : <hSeed binder text of frozen_seedStrip_O57, verbatim>`, from `seedStrip_gen_S139`
-(G1, general observed history) applied to the slice tower history `N = sliceTowerHistory_CX2 s`.
-The pinching input of the KL82.1 seed lemma on the whole prefix `v' ≤ v` of `N` is
-`tower_pinching_S139` (fixed Hamilton--Ivey region of every stage metric of every tower history,
-`history_region_O3`, turned into `curvatureOperatorLowerBoundAt` exactly as in
-`slice_pinching_input_CX12`); it holds for all `v ≤ N.horizon`, so the frozen binder needs no
-`v ≤ s.time` premise.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
+  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
   DifferentialGeometry.Geometry.Curvature.DimensionThree
   DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Riemannian
   DifferentialGeometry.Geometry.Riemannian.VolumeComparison DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open scoped NNReal Manifold ContDiff
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- One admissible pinching function for the stage metrics of every history of the tower, at
-every time of its horizon (not only on the prefix `v ≤ s.time` of a slice). -/
 theorem tower_pinching_S139 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ) :
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ) :
     ∃ Phi : ℝ → ℝ, Perelman.AdmissiblePinchingFunction Phi ∧
       ∀ (m : ℕ) (v : Icc (0 : ℝ) (F.tower.history m).toHistory.horizon), ∀ x,
         curvatureOperatorLowerBoundAt
@@ -66,10 +52,8 @@ theorem tower_pinching_S139 {P : OrientedThreeStage.{u}} {g : P.Metric}
   rw [leastCurvatureOperatorEigenvalueAt_eq_sectionalMin gm x basis horth] at hb
   exact (curvatureOperatorLowerBoundAt_iff_neg_sectionalMin_le gm basis horth).mpr (by linarith)
 
-/-- **G2** `hSeed_S139` (`child_to_seedStrip866`): the binder type of `frozen_seedStrip_O57`,
-verbatim. -/
 theorem hSeed_S139 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ) :
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ) :
     ∀ ε K κ τ₁ τ₂ : ℝ, 0 < ε → ε ≤ 1 / 2 → 0 < K → 0 < κ → 0 < τ₁ → 0 < τ₂ →
       ∃ σ ℓ wst : ℝ, 0 < σ ∧ σ ≤ 1 ∧ 0 < ℓ ∧ ℓ ≤ τ₁ ∧ 0 < wst ∧
       ∀ s : RegularSlice F.observation, let N := sliceTowerHistory_CX2 s;
@@ -107,4 +91,4 @@ theorem hSeed_S139 {P : OrientedThreeStage.{u}} {g : P.Metric}
   exact hgen (sliceTowerHistory_CX2 s) hPhi v
     (fun v' _ x => hpin (sliceTowerIndex_CX2 s) v' x) y r' hr' hsec hvol hgood
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

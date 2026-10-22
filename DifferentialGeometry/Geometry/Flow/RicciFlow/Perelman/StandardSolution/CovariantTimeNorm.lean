@@ -8,7 +8,7 @@ noncomputable section
 open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff BigOperators
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
@@ -107,4 +107,4 @@ theorem hasDerivWithinAt_normSq0S_covariantTime {ι : Type*} [Finite ι] [Decida
     (fun m => tensor0SComponent (T t) (fun i => basis i) m) + 2 * inner0S (g t) x s Tdot (T t) = _
   rw [ricciReaction_eq_two_inner_timeCorrection (g t) (T t) basis horth, he, inner0S_add_left]
   ring
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

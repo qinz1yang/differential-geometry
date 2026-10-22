@@ -3,27 +3,16 @@ import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainHorizontalDis
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainRimSmoothJN74
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeCornersEFE
 
-/-!
-# Draft 74, the faces over the endpoints of `C₂` at `D_R` (labels g1, g2 and the disk cover)
-
-Lane S-JUNCTIONS (by S-JUNCTIONS5), G30 (suffix `_JN74`). For an endpoint `e` of the edge base of
-the rows at `D_R`:
-
-* `edgeEnd_frontier_JN74`: `j e ∈ ∂C₂` (chain);
-* `edgeEnd_cases_JN74`: the whole disk lies over `e` in ONE face: a zero face `∂Z_k` with
-  `f₃ ∉ K₃`, or a free slim end `f₃⁻¹(arc k (iccEnd b))`, in `W`-terms (`edge_disk_in_face_EFE`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry GC.Endpoint GC.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Analysis
 open DifferentialGeometry.Topology
-open GC.GraphManifold GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -45,8 +34,6 @@ variable (S : ClosedChainEZRowsSource_RGC K R M δ εr Λz) (B : ClosedBases74 S
   (hT : ClosedStrategyBelowV4 T (closedStrategyCompleteV4C (earlyDataSharedV4 K)))
   (hεr : εr < 1 / 2) (A : SmoothStageBases74 S) (zero : ZSP02SmoothExit74 S)
 
-/-- **An endpoint of the edge base of the rows is an endpoint of the chain's `C₂`**
-(`j e ∈ ∂C₂` for the inclusion `j` of the good edge base into `B₂`). -/
 theorem edgeEnd_frontier_JN74
     (F : EdgeCutFacts74 (S.closedStagesAt_OCL B hT hεr A zero).A
       (S.closedStagesAt_OCL B hT hεr A zero).cut)
@@ -87,7 +74,6 @@ theorem edgeEnd_frontier_JN74
   exact (frontier_image_openEmbedding_JN74 hjo hcl hjcl (a := c)).2 hc
 
 variable {S B hT hεr} in
-/-- **The compactness hypothesis of the EDP05 row at `D_R`** (from `Htail`). -/
 theorem edge_hcpt_JN74 (Htail : ClosedFdcFacts74 (S.goodCut_OCL B hT hεr)) :
     IsCompact (S.chain.edgeM2_EFE (S.goodCut_OCL B hT hεr).K₃ ∩
       Subtype.val '' {x : S.chain.edgeSource_EFE | S.chain.edgeHeight_EFE x ≤
@@ -103,9 +89,6 @@ theorem edge_hcpt_JN74 (Htail : ClosedFdcFacts74 (S.goodCut_OCL B hT hεr)) :
       (S.goodCut_OCL B hT hεr).K₃ hyE
     exact ⟨hyE.1, ⟨y, hysrc⟩, hyT, rfl⟩
 
-/-- **Over an endpoint of the edge base the whole disk lies in one face, in `W`-terms**: a zero
-face `∂Z_k` with `f₃ ∉ K₃`, or the fibre of a free slim end value (an arc end of `D₃`, in the
-relative interior of `C₃`). -/
 theorem edgeEnd_cases_JN74 (Htail : ClosedFdcFacts74 (S.goodCut_OCL B hT hεr))
     (hNb : T.Nb = maxNb_V4C) (hcw : T.cw = maxCw_V4C)
     (F : EdgeCutFacts74 (S.closedStagesAt_OCL B hT hεr A zero).A

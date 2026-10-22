@@ -10,10 +10,10 @@ noncomputable section
 open Set Filter Bundle Manifold
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -132,7 +132,7 @@ theorem exists_relative_scalar_derivative_bounds_of_curvature_jets
     have hsq : 1 / 4 ≤ S.scalar t x ^ 2 := by nlinarith
     exact hb.trans (by dsimp [T] at hCT ⊢; nlinarith [mul_le_mul_of_nonneg_left hsq hC.le])
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end
 
@@ -143,7 +143,7 @@ open Set Filter Manifold
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 section
 
@@ -229,7 +229,7 @@ theorem exists_relative_scalar_derivative_bounds_of_terminal_curvature_jets
     have hsq : 1 / 4 ≤ S.scalar b x ^ 2 := by nlinarith
     exact hb.trans (by dsimp [T] at hCT ⊢; nlinarith [mul_le_mul_of_nonneg_left hsq hC.le])
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end
 end

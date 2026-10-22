@@ -7,14 +7,6 @@ import DifferentialGeometry.Topology.Manifold.Homeomorph.Transport
 import Mathlib.Geometry.Manifold.Instances.Sphere
 import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
 
-/-!
-# Native smooth closed-disc bundles and radius change
-
-The squared norm of the actual smooth Riemannian bundle has regular positive levels. The
-regular-sublevel construction gives its closed discs genuine boundary charts. Positive radius
-change acts on the original fibers and is smooth in both directions, including the boundary.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -210,7 +202,6 @@ theorem discRadiusDiffeomorph_apply {m : ℕ} (hd : Module.finrank ℝ (EB × F)
     let := closedDiscBundleChartedSpace (IB := IB) (V := V) hd T hT
     (discRadiusDiffeomorph (IB := IB) hd S T hS hT z).val =
       (⟨z.val.proj, (T / S) • z.val.2⟩ : TotalSpace F V) := rfl
-
 
 omit [FiniteDimensional ℝ EB] [FiniteDimensional ℝ F] [IB.Boundaryless]
   [IsManifold IB ∞ B] [ContMDiffVectorBundle ∞ F V IB]

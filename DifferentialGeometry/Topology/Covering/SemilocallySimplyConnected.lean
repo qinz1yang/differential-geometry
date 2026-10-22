@@ -9,7 +9,6 @@ import Mathlib.Geometry.Manifold.IsManifold.Basic
 import Mathlib.Geometry.Manifold.IsManifold.ExtChartAt
 import Mathlib.Topology.OpenPartialHomeomorph.Constructions
 
-
 open Set Function Filter Metric Bundle Manifold
 open scoped Topology Manifold ContDiff
 

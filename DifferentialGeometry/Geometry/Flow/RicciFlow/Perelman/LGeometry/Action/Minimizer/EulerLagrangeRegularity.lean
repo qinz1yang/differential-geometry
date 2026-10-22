@@ -9,7 +9,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle Function Set
 open scoped ContDiff Manifold Topology
@@ -70,7 +70,7 @@ theorem lMinCurve_regularity
   exact lRegularizedAction_minimizer_differentiable_and_acceleration_eq_on_interior (I := I) S hS T a b s hs hs0a hslastb p'
     gamma hgamma u' hsrc' hrep' hreg hmin
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end
 section
@@ -79,7 +79,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle Function Set
 open scoped ContDiff Manifold Topology
@@ -136,14 +136,14 @@ theorem lMinCurve_regularizedGeodesicOn_of_spatial_derivatives
     (I := I) S hS T a b s hs hs0a hslastb p' gamma hgamma u' hsrc' hrep'
     U hU htime hreg (fun i => hGramFd (p' i)) (fun i => hScalFd (p' i)) hmin r hr
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end
 
 end
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Set Filter MeasureTheory
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
@@ -223,13 +223,13 @@ theorem lMinCurve_regularizedGeodesicOn_of_absolutelyContinuousOnInterval_of_spa
   filter_upwards [Ioo_mem_nhds hr.1 hr.2] with x hx
   exact (heq (Ioo_subset_Icc_self hx)).symm
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Set MeasureTheory
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
@@ -268,9 +268,9 @@ theorem lMinCurve_regularizedGeodesicOn_of_absolutelyContinuousOnInterval
     exact (chartScalCov_smooth S hS p).continuousOn.congr fun z hz =>
       (chartScalCov_eq S hS p hz.1 hz.2).symm
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Set MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
@@ -318,6 +318,6 @@ theorem lMinCurve_regularizedGeodesicOn_of_absolutelyContinuousOnInterval_of_min
         S hS.smoothMetric ⟨hS.scalarCont⟩ T c d hcd.le delta hdelta.contMDiffOn hregCD)
   exact hgeo r ⟨hcr, hrd⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end

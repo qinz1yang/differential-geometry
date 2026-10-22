@@ -1,35 +1,13 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdpBlocks
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14ZeroTypes
 
-/-!
-# EDP02–EDP03's final-map clauses on EDP03's domain `Y_j`, on the final family
-
-Lane C14-EDP-E. Blueprint `master207B.tex`, EDP03 (B:6837–6947: `g_i`, `T` smooth on `Y_i`,
-(ETan), the normalized (AE) of the proof) and EDP02 (B:6748–6835: the interior inclusion's height
-and coordinate bounds, the vertical-set equality), for a chain
-`C : Gaf02Chain L.toLocalChartPackets …` on `L : LocalChartPacketsC14` (a projection of the final
-closed family `LocalChartPacketsC14Z`).
-With `η = η_j`, `t = P/ρ`, `P = edge.smoothing`, `A = u_{E'}(E)`, `s = C.scale`, `T = A/s`,
-`g = u_j(E)/R_j`, `Y = {p ∈ B(j, 100Δρ(j)) : |η| < 5Δ, t < 5Δ}`:
-
-* `edp03_final_clauses_C14_EDPE`: `A`, `T`, `g` smooth on `Y` (indeed on `X`) and `s > 0`;
-  (ETan) `|g − η| < 5c₃/4` and `|dg(W) − dη(W)| ≤ H √(R_j⁻²g(W, W))` on `Y`; (AE) `|A − P| < c₃ρ`
-  on `Y ∩ {.3Δ ≤ t}` and `|dA(W) − dP(W)| ≤ H|W|_g` on `Y ∩ {.3Δ < t}`, with ONE `H < c₃`.
-* `edp02_final_clauses_C14_EDPE` (with `c₃ < 10⁻⁵`): on the original smaller set
-  `{p ∈ B(j, 100Δρ(j)) : |η| ≤ 3.5Δ, t ≤ 3.5Δ}`, `|g| < 4Δ` and `T < 4Δ`; `T < .31Δ` wherever
-  `t < .3Δ`; and `{t ≤ .35Δ} ∪ {s > 0, T ≤ 4Δ} = {T ≤ 4Δ}` (globally).
-* `edp03_final_clauses_C14Z_EDPE`: the same on the final closed family (projection).
-* `Gaf02Chain.final_eq_original_of_empty_EDPE` (the inactive branch, `E = 𝓔⁰`): with empty circle,
-  edge and slim families every stage is the identity, `E = 𝓔⁰`, `s = ρ`, `A = z₀P`, `T = z₀t`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -48,26 +26,21 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
   {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-/-- The model metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricN_EDPEa
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPackets`, as a named local instance. -/
 local instance instChartedN_EDPEa
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricC_EDPEa
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- **EDP03's final-map clauses on `Y_j`** (B:6845–6860 and the proof's (AE)): see the module
-docstring. -/
 theorem edp03_final_clauses_C14_EDPE
     (L : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz)
@@ -108,8 +81,6 @@ theorem edp03_final_clauses_C14_EDPE
   · exact hedge jF p hp.1 (by linarith [hp.2.1]) (by linarith [hp.2.2]) W
   · exact hband jF p hp.1 (by linarith [hp.2.1]) ht (by linarith [hp.2.2]) W
 
-/-- **EDP02's final-map clauses** (B:6773–6782, B:6824–6834; `c₃ < 10⁻⁵`): see the module
-docstring. -/
 theorem edp02_final_clauses_C14_EDPE
     (L : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz)
@@ -138,8 +109,6 @@ theorem edp02_final_clauses_C14_EDPE
   change |gq p| < 4 * Δ
   linarith
 
-/-- **EDP03's final-map clauses on the final closed family** (projection of
-`edp03_final_clauses_C14_EDPE`). -/
 theorem edp03_final_clauses_C14Z_EDPE {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3}
     (L : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM)
@@ -152,9 +121,6 @@ theorem edp03_final_clauses_C14Z_EDPE {oM : ManifoldOrientation 𝓘(ℝ, E3) X 
   have h := edp03_final_clauses_C14_EDPE L.toLocalChartPacketsC14D.toLocalChartPacketsC14 C hj
   exact h.2.2.2.2.1 p ⟨hp, hη, ht⟩
 
-/-- **The inactive branch** (draft 59 §3.5, `E = 𝓔⁰`): if the circle, edge and slim families are
-empty, every stage of the chain is the identity, so `E = 𝓔⁰`, `s = ρ`, the final `E'` coordinate
-is the original weak-edge vector `A = z₀P`, and `T = z₀t`. -/
 theorem Gaf02Chain.final_eq_original_of_empty_EDPE
     {P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V}
     (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (h0 : P.circle.centres = ∅) (h1 : P.edge.centres = ∅)

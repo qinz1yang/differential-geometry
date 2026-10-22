@@ -5,13 +5,10 @@ import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.Defs
 
 open DifferentialGeometry.Geometry.Curvature
 
-
 noncomputable section
-
 
 open Bundle Manifold Set FiberBundle NormedSpace Filter CovariantDerivative
 open scoped Manifold Topology ContDiff BigOperators
-
 
 namespace DifferentialGeometry
 namespace Geometry

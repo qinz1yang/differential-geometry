@@ -66,7 +66,6 @@ theorem IsMetricCompatible.pullbackFiberwiseLinearEquiv_of_inner_eq_mul
   simp only [Pi.zero_apply, zero_apply]
   linarith
 
-
 theorem IsMetricCompatible.pullbackFiberwiseLinearEquiv
     {cov : CovariantDerivative I F₂ V₂} (hcov : cov.IsMetricCompatible)
     (φ : ∀ x, V₁ x ≃ₗ[ℝ] V₂ x)

@@ -2,11 +2,10 @@ import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Topology.Order.LeftRightNhds
 
-
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Filter Set
 open scoped ContDiff Manifold Topology
@@ -19,7 +18,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [∀ x, NormedAddCommGroup (V x)] [∀ x, NormedSpace ℝ (V x)]
   [∀ x, FiniteDimensional ℝ (V x)] [FiberBundle F V]
 
-
 theorem covariantDerivative_mem_at_left_endpoint
     (cov : ℝ → CovariantDerivative I F V) (K : (x : M) → Submodule ℝ (V x))
     {a b : ℝ} (hab : a < b) (σ : (x : M) → V x) (x : M) (Y : TangentSpace I x)
@@ -28,7 +26,6 @@ theorem covariantDerivative_mem_at_left_endpoint
   apply (K x).closed_of_finiteDimensional.mem_of_tendsto hcont
   filter_upwards [Ioo_mem_nhdsLT hab] with t ht
   exact hmem t ht
-
 
 theorem covariantDerivative_preserves_at_left_endpoint
     (cov : ℝ → CovariantDerivative I F V) (K : (x : M) → Submodule ℝ (V x))
@@ -50,4 +47,4 @@ theorem covariantDerivative_preserves_at_left_endpoint
     (hcont U hU σ hσ hK x hx Y)
     (fun t ht => hparallel t ht U hU σ hσ hK x hx Y)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

@@ -4,23 +4,6 @@ import DifferentialGeometry.Geometry.Comparison.Soul.DistanceGradient
 import DifferentialGeometry.Geometry.Operator.Gradient.LipschitzBound
 import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
 
-/-!
-# LC29: a smooth perturbation of a distance function has nonzero gradient
-
-Blueprint 207A, LC29 (`lem:collapse-distance-perturbation-gradient`, A:21183–21212). On a
-complete Riemannian manifold, if `F - d_p` is globally `ε`-Lipschitz and `F` is differentiable at
-`q ≠ p`, then `1 - ε ≤ ‖∇F(q)‖_g ≤ 1 + ε`.
-
-Proof route (different from the blueprint's Rademacher/density argument, which it allows): the
-upper bound is the gradient bound of the `(1 + ε)`-Lipschitz function `F`
-(`grad_norm_le_lip`). For the lower bound take a minimizing unit geodesic `γ` from `q` to `p`
-(Hopf–Rinow, `minimizingDirectionsTo_nonempty`); along it `d_p(γ t) = d_p(q) - t` and
-`d(q, γ t) ≤ t`, so `F(γ t) - F(q) ≤ -(1 - ε) t` for small `t ≥ 0`. The derivative of `F ∘ γ` at
-`0` is `g(∇F(q), γ'(0))` with `|γ'(0)| = 1`, so `g(∇F(q), γ'(0)) ≤ -(1 - ε)` and Cauchy–Schwarz
-gives the bound. Only the derivative at `q` itself is used; no first variation through a cut
-point and no measure theory.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -46,8 +29,6 @@ variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
-/-- LC29, pointwise form: if `F - d_p` is globally `ε`-Lipschitz and `F` is differentiable at
-`q ≠ p`, then `1 - ε ≤ ‖∇F(q)‖_g ≤ 1 + ε`. -/
 theorem one_sub_le_norm_gradFun_and_le_one_add (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm g) (p : M) {ε : ℝ} (hε : 0 ≤ ε) {F : M → ℝ}
     (hlip : ∀ x y, |(F x - dist x p) - (F y - dist y p)| ≤ ε * dist x y) {q : M} (hqp : q ≠ p)
@@ -110,8 +91,6 @@ theorem one_sub_le_norm_gradFun_and_le_one_add (g : SmoothRiemannianMetric I M)
       constructor <;> nlinarith [abs_le.mp htri]
     exact grad_norm_le_lip g hu hF
 
-/-- LC29 in the blueprint's form: if `F` is smooth on an open `W ⊆ M \ {p}` and `F - d_p` is
-globally `ε`-Lipschitz, then `1 - ε ≤ ‖∇F‖_g ≤ 1 + ε` on `W`. -/
 theorem one_sub_le_norm_gradFun_and_le_one_add_on (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm g) (p : M) {ε : ℝ} (hε : 0 ≤ ε) {F : M → ℝ}
     (hlip : ∀ x y, |(F x - dist x p) - (F y - dist y p)| ≤ ε * dist x y) {W : Set M}

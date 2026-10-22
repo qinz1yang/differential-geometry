@@ -4,27 +4,6 @@ import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.Sectional
 import DifferentialGeometry.Topology.Manifold.InteriorAtlas
 import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Carrier
 
-/-!
-# LFR50 on manifolds whose model has corners but whose boundary is empty
-
-A manifold `M` modelled on `I` (possibly with corners) with `BoundarylessManifold I M` carries the
-identity rechart `interiorChartedSpace I ∞` to the boundaryless model `𝓘(ℝ, E)`
-(`Topology/Manifold/InteriorAtlas.lean`). This file
-
-* pulls a `C^n` metric `g` (`2 ≤ n`) back along the smooth identity diffeomorphism
-  `(interiorAtlasDiffeomorph I ∞).symm` with the (now proved) finite-regularity pullback
-  `finitePullbackMetric` (`Geometry/Metric/Pullback/FiniteRegularityProof.lean`);
-* transports the finite-order sectional curvature
-  (`sectionalCurvature_finitePullback_interiorAtlas`). `sectionalCurvature_eq_of_pullback`
-  (`FiniteMetric.lean:401`) needs both models boundaryless, so the identity is proved directly:
-  the extended charts of the two structures are the same maps, and the chart coefficients agree
-  on the open interior of the chart target;
-* runs LFR50 on the rechart and returns the smooth metric by `pullbackMetricCross` along
-  `interiorAtlasDiffeomorph` (`exists_smooth_sectional_nonneg_of_finite_metric_of_boundarylessManifold`);
-* states the carrier form `CompactCarrier.exists_smooth_sectional_nonneg_of_metric2_of_boundary_eq_empty`
-  with `hclosed : W.model.boundary W.Carrier = ∅` (design §1), and a consumer.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -42,7 +21,6 @@ section Germ
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
-/-- The coefficient sectional curvature only depends on the germ of the coefficient field. -/
 theorem coefficientSectional_congr_of_eventuallyEq {b c : E → E →L[ℝ] E →L[ℝ] ℝ} {y : E}
     (h : b =ᶠ[𝓝 y] c) (v w : E) :
     coefficientSectional b y v w = coefficientSectional c y v w := by
@@ -60,8 +38,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [BoundarylessManifold I M]
 
-/-- **Finite curvature across the identity rechart.** If `g'` on the interior rechart is the
-pullback of `g` along the identity, its finite-order sectional curvature is that of `g`. -/
 theorem sectionalCurvature_finitePullback_interiorAtlas {n m : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) :
     letI := interiorChartedSpace I ∞ (M := M)
@@ -80,7 +56,6 @@ theorem sectionalCurvature_finitePullback_interiorAtlas {n m : ℕ∞ω}
   let Ψ := (interiorAtlasDiffeomorph I ∞ (M := M)).symm
   have hΨ : ∀ x : M, MDifferentiableAt 𝓘(ℝ, E) I Ψ x := fun x =>
     (Ψ.contMDiff.mdifferentiable (by simp)) x
-  -- the target of the interior chart is an open neighbourhood of the base point
   have hO : (extChartAt 𝓘(ℝ, E) p).target ∈ 𝓝 (extChartAt 𝓘(ℝ, E) p p) :=
     (isOpen_extChartAt_target p).mem_nhds ((extChartAt 𝓘(ℝ, E) p).map_source
       (mem_extChartAt_source p))
@@ -130,12 +105,6 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteD
   {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   [CompactSpace M] [BoundarylessManifold I M]
 
-/-- **LFR50 for a model with corners and empty boundary.** On a compact connected `3`-manifold
-`M` modelled on `I` (possibly with corners) whose boundary is empty, a `C^n` metric, `2 ≤ n`, with
-nonnegative finite-order sectional curvature yields a smooth metric with `sec ≥ 0` on `M`.
-The metric is pulled back to the identity rechart `interiorChartedSpace I ∞` (finite-regularity
-pullback along a smooth diffeomorphism), LFR50 runs there, and the smooth result returns along
-`interiorAtlasDiffeomorph`. -/
 theorem exists_smooth_sectional_nonneg_of_finite_metric_of_boundarylessManifold
     [ConnectedSpace M] (hdim : Module.finrank ℝ E = 3) {n : ℕ∞ω} (hn : (2 : ℕ∞ω) ≤ n)
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _))
@@ -160,16 +129,12 @@ end Main
 
 end DifferentialGeometry.Geometry.MetricSmoothing
 
-namespace GC.Endpoint
+namespace DifferentialGeometry.Topology.ThreeManifold
 
 open DifferentialGeometry.Geometry.MetricSmoothing
 
 universe v
 
-/-- **LFR50, carrier form (design §1).** On a compact connected carrier with empty boundary
-(either model kind), a `C^n` metric, `2 ≤ n`, with nonnegative finite-order sectional curvature
-yields a smooth metric with `sec ≥ 0` on the same carrier. No `Boundaryless` instance on the
-carrier model is assumed. -/
 theorem CompactCarrier.exists_smooth_sectional_nonneg_of_finite_metric_of_boundary_eq_empty
     (W : CompactCarrier.{v}) [ConnectedSpace W.Carrier]
     (hclosed : W.model.boundary W.Carrier = ∅) {n : ℕ∞ω} (hn : (2 : ℕ∞ω) ≤ n)
@@ -181,8 +146,6 @@ theorem CompactCarrier.exists_smooth_sectional_nonneg_of_finite_metric_of_bounda
   exact exists_smooth_sectional_nonneg_of_finite_metric_of_boundarylessManifold
     finrank_euclideanSpace_fin hn g hsec
 
-/-- **Consumer (the design's `Metric2` carrier endpoint).** The `C²` case with
-`hclosed : W.model.boundary W.Carrier = ∅`. -/
 theorem CompactCarrier.exists_smooth_sectional_nonneg_of_metric2_of_boundary_eq_empty
     (W : CompactCarrier.{v}) [ConnectedSpace W.Carrier]
     (hclosed : W.model.boundary W.Carrier = ∅)
@@ -192,8 +155,6 @@ theorem CompactCarrier.exists_smooth_sectional_nonneg_of_metric2_of_boundary_eq_
     ∃ h : SmoothRiemannianMetric W.model W.Carrier, SectionalBoundedBelow h 0 :=
   W.exists_smooth_sectional_nonneg_of_finite_metric_of_boundary_eq_empty hclosed le_rfl g hsec
 
-/-- **Consumer (interior points).** The same conclusion when every point of the carrier is an
-interior point of its model. -/
 theorem CompactCarrier.exists_smooth_sectional_nonneg_of_metric2_of_forall_isInteriorPoint
     (W : CompactCarrier.{v}) [ConnectedSpace W.Carrier]
     (hint : ∀ x : W.Carrier, W.model.IsInteriorPoint x)
@@ -206,4 +167,4 @@ theorem CompactCarrier.exists_smooth_sectional_nonneg_of_metric2_of_forall_isInt
   simp only [Set.mem_empty_iff_false, iff_false]
   exact fun hx => (W.model.isInteriorPoint_iff_not_isBoundaryPoint x).mp (hint x) hx
 
-end GC.Endpoint
+end DifferentialGeometry.Topology.ThreeManifold

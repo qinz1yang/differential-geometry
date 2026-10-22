@@ -1,14 +1,15 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ReservedCanonical
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SpatialCanonicalContinuation
+
 set_option autoImplicit false
 noncomputable section
 open Set
 open scoped Manifold ContDiff NNReal
-namespace GC.GeneralFlow
+namespace DifferentialGeometry.RicciFlow.Surgery
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 universe u
 variable {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s)
 
@@ -132,4 +133,4 @@ theorem reservedContinuation_ballConsumer {ε C1 C2 C1s C2s qcan qs τmin : ℝ}
   obtain ⟨V⟩ := hend.2.2.2 y t ht hq
   exact hball V r hr hcurv
 
-end GC.GeneralFlow
+end DifferentialGeometry.RicciFlow.Surgery

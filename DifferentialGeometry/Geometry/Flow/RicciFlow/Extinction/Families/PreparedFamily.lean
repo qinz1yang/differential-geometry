@@ -8,7 +8,7 @@ noncomputable section
 open Bundle Manifold Set MeasureTheory
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+namespace DifferentialGeometry.RicciFlow.Extinction.Families
 
 open Surgery.Topology Width CurveShortening
 
@@ -106,4 +106,4 @@ theorem rfs_prepared_family (g : SmoothRiemannianMetric I Q) {d : ℕ}
     have h := (hramps lambda hlambda hlambda1).2.2.2
     rwa [heq] at h
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+end DifferentialGeometry.RicciFlow.Extinction.Families

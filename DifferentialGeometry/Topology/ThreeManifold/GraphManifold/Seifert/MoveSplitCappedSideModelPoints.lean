@@ -1,27 +1,15 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSideModelRegion
-
-/-!
-# Points of the lift in the cut carrier
-
-Lane N2d, side model, step 4 (cut carrier). Boundary points of the cut carrier on one side are
-determined by their image (`eq_of_cutMap_sideCollar_eq`), and boundary points of two different
-sides with the same image lie on the two sides of one seam (`exists_seam_of_cutMap_sideCollar`).
-For a split seam, the boundary torus of the solid torus `V` and the circle `l` of the host `H`
-read the side collars (`solidVal_three_smul`, `hostVal_collar`), and the seam chart of the split
-charts at height `0` is the boundary of `V` (`splitCharts_seam_zero`).
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSideModelRegion
 
 set_option autoImplicit false
 
 noncomputable section
 open Set Function Metric Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace TorusPresentation
 
@@ -177,7 +165,7 @@ theorem solidPt_three_smul (θ w : Circle) :
   rw [E.standardPort_seamPiece h] at e2
   rw [← e1, e2]
   change ((E.splitData h).ΘV (clampDisc ((3 : ℝ) • (θ : ℂ)), w) : E.toTorus.cutCarrier.Carrier) =
-    ((E.splitData h).ΘV ((discPlanarBase.{u} 1).collar 0 (θ, halfPoint 0 le_rfl), w) :
+    ((E.splitData h).ΘV ((discPlanarBase.{u} 1).collar 0 (θ, halfSpacePoint 0 le_rfl), w) :
       E.toTorus.cutCarrier.Carrier)
   rw [discCollar_eq le_rfl zero_lt_one]
   norm_num
@@ -194,7 +182,7 @@ theorem hostPt_collar (l : Fin 3) (θ ν : Circle) :
   rw [← e1, e2]
   change ((E.splitData h).ΘH (clampPants (planarCollarFormula 3 l ((θ : ℂ), 0)), ν) :
       E.toTorus.cutCarrier.Carrier) =
-    ((E.splitData h).ΘH (pantsPlanarBase.{u}.collar l (θ, halfPoint 0 le_rfl), ν) :
+    ((E.splitData h).ΘH (pantsPlanarBase.{u}.collar l (θ, halfSpacePoint 0 le_rfl), ν) :
       E.toTorus.cutCarrier.Carrier)
   rw [pantsCollar_eq l le_rfl zero_lt_one]
 
@@ -351,4 +339,4 @@ end Lift
 
 end ElementaryPresentation
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

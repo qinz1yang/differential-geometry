@@ -1,27 +1,22 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.InteriorPatchTransport
 
-/-!
-Actual component charts transport through their clopen inclusion and the original reconstruction,
-keeping the same partial chart source and literal component inclusion square.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
 open scoped Manifold ContDiff Topology
 
 universe u v w z
 
-namespace GC.Seifert.TorusPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.TorusPresentation
 
 variable {W : CompactCarrier.{u}} (T : TorusPresentation W)
   (i : Fin T.components.count) (D : CompactCarrier.{u})
   (e : D.Carrier ≃ₘ⟮D.model,
-    (GC.Topology.componentCarrier T.cutCarrier T.components i).model⟯
-    (GC.Topology.componentCarrier T.cutCarrier T.components i).Carrier)
+    (DifferentialGeometry.Topology.componentCarrier T.cutCarrier T.components i).model⟯
+    (DifferentialGeometry.Topology.componentCarrier T.cutCarrier T.components i).Carrier)
 
 private def componentPatchInclusion (d : D.Carrier) :
     PartialDiffeomorph D.model T.cutCarrier.model D.Carrier T.cutCarrier.Carrier ∞ :=
@@ -104,4 +99,4 @@ theorem transportComponentPatch_image (A : Set X) (hA : A ⊆ p.source) :
   · rintro ⟨b, ⟨a, ha, rfl⟩, rfl⟩
     exact ⟨a, ha, T.transportComponentPatch_apply i D e I p x hx hI a (hA ha)⟩
 
-end GC.Seifert.TorusPresentation
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.TorusPresentation

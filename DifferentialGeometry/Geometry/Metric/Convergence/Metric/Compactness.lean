@@ -1,8 +1,8 @@
 import DifferentialGeometry.Geometry.Metric.Convergence.Metric.Evaluation
 import DifferentialGeometry.Geometry.Metric.Convergence.Compactness.ComponentSubsequence
-
 import DifferentialGeometry.Geometry.Metric.Convergence.Time.Lipschitz
 import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEquivalence
+
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
@@ -18,7 +18,7 @@ open scoped Manifold ContDiff Topology BigOperators
 
 open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.TensorLieDeriv
 open Filter Topology
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E] [CompleteSpace E]
@@ -206,7 +206,6 @@ theorem metricLimit_uniq
       (nhds (B.inner x v w)) :=
     tendsto_nhds_of_cauchySeq_of_subseq (hcauchy x v w) hpsiB.tendsto_atTop hBvw
   exact tendsto_nhds_unique hfullA hfullB
-
 
 omit [Module.Finite ℝ E] in
 theorem exists_metric_subsequence_tendsto_on_compact_of_eventual_pointwise_lower
@@ -520,8 +519,6 @@ theorem exists_metric_subsequence_tendsto_on_countable_times
   intro n rho hrho x
   obtain ⟨c, hc, hbound⟩ := hlow n rho hrho
   exact ⟨c, hc, Filter.Eventually.of_forall fun k v => hbound k x v⟩
-
-
 
 omit [Module.Finite ℝ E] [I.Boundaryless] [SigmaCompactSpace M]
     [IsManifold I 1 M] [IsManifold I 2 M]

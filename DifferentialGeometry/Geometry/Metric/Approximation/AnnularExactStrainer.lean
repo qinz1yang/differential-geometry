@@ -6,30 +6,6 @@ import DifferentialGeometry.Geometry.Comparison.CurvatureWeakening
 import DifferentialGeometry.Geometry.Comparison.EqualRadiusStrainerMargin
 import DifferentialGeometry.Topology.MetricSpace.EqualRadiusEndpoints
 
-/-!
-# Annular strainers at an exact prescribed scale (LC65, metric kernel)
-
-Blueprint `master207A.tex`, LC65 (`lem:collapse-annular-exact-strainer`, lines 23765–23840).
-A pointed Kleiner–Lott `δ`-map from `(X, p)` to a cone carrying `RadialConeData`, on a geodesic
-space whose four-point comparison at curvature `-(1/60)²` holds on the ball `B(p, 21)`, gives at
-every point `q` of the CLOSED shell `1/10 ≤ d(p, q) ≤ 10` and for every factor `λ ≥ Λσ` a
-one-strainer of quality `σ` at the EXACT scale `L = σ⁻¹` of the rescaled distance `λ d`, with
-comparison curvature `-σ`. Its inward anchor lies on the chosen minimizing segment from `q` to
-`p`; its outward anchor lies on a minimizing segment from `q` to the point `z` built from LC25.
-
-The proof follows the blueprint: LC25 supplies the outward point, the equal-leg defect
-(`pi_sub_lt_comparisonAngle_equal`) bounds the angle of `(q; p, z)` at curvature `-(1/60)²`,
-the AC64 shortening monotonicity (`comparisonAngleNegCurvature_le_of_shortening_left/right`)
-keeps it under shortening to length `L / λ`, and the chord at that length forces the angle at
-curvature `-σ` in the rescaled distance. The constants differ from the blueprint's explicit
-sufficient values only in the choice of the auxiliary angle `θ`: here `θ` is chosen so that
-`4 cosh(2√σ L)(1 - cos(θ/2)) < 1 - cos σ`, which replaces the blueprint's `arsinh` side `c_σ`
-by the general excess bound `one_add_cos_comparisonAngle_le_excess`.
-
-The Riemannian statement (curvature of `λ² g₀` on the normalized `L`-ball, and the comparison
-ball from sectional curvature) is the binding in `Geometry/Collapse/AnnularExactStrainer.lean`.
--/
-
 set_option autoImplicit false
 
 open Set Metric Real
@@ -37,8 +13,6 @@ open DifferentialGeometry.Geometry.Comparison.Toponogov
 
 namespace DifferentialGeometry.Geometry.Comparison.Toponogov
 
-/-- A comparison angle above `π - θ` at any nonpositive model curvature forces the Euclidean
-chord of an equal-leg triangle above `2 s cos(θ/2)`. -/
 theorem two_mul_cos_half_lt_of_pi_sub_lt_comparisonAngleNegCurvature
     {κ s c θ : ℝ} (hκ : 0 ≤ κ) (hs : 0 < s) (hc : 0 ≤ c) (hcs : c ≤ 2 * s)
     (hθ : 0 ≤ θ) (hθpi : θ ≤ π)
@@ -56,8 +30,6 @@ theorem two_mul_cos_half_lt_of_pi_sub_lt_comparisonAngleNegCurvature
   have h4 := (lt_div_iff₀ (by positivity : (0 : ℝ) < 2 * s)).mp h3
   linarith
 
-/-- The general excess bound gives a lower bound `π - τ` for a comparison angle at curvature
-`-κ²` whenever the excess budget is below `1 - cos τ`. -/
 theorem pi_sub_lt_comparisonAngleNegCurvature_of_excess
     {κ a b c τ : ℝ} (hκ : 0 ≤ κ) (ha : 0 < a) (hb : 0 < b) (hlo : |a - b| ≤ c)
     (hhi : c ≤ a + b) (hτ : 0 ≤ τ)
@@ -71,8 +43,6 @@ theorem pi_sub_lt_comparisonAngleNegCurvature_of_excess
   rw [cos_pi_sub] at hh
   linarith
 
-/-- The auxiliary angle of LC65: for `0 < σ < 1` there is `0 < θ ≤ 1` with
-`4 cosh(√σ (σ⁻¹ + σ⁻¹)) (1 - cos(θ/2)) < 1 - cos σ`. -/
 theorem exists_annular_strainer_angle {σ : ℝ} (hσ : 0 < σ) (hσone : σ < 1) :
     ∃ θ : ℝ, 0 < θ ∧ θ ≤ 1 ∧
       4 * cosh (sqrt σ * (σ⁻¹ + σ⁻¹)) * (1 - cos (θ / 2)) < 1 - cos σ := by
@@ -92,20 +62,10 @@ theorem exists_annular_strainer_angle {σ : ℝ} (hσ : 0 < σ) (hσone : σ < 1
 
 end DifferentialGeometry.Geometry.Comparison.Toponogov
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 universe u v
 
-/-- **LC65 (metric kernel).** For every `0 < σ < 1` there are an auxiliary angle `θ` and
-constants `δσ, Λσ > 0`, uniform in the space, the cone, the map and the points, such that the
-following holds. Let `X` be a geodesic metric space, `φ` a pointed Kleiner–Lott `δ`-map from
-`(X, p)` to a cone with `RadialConeData`, `δ < δσ`, and suppose four-point comparison at
-curvature `-(1/60)²` on `B(p, 21)`. For every `q` in the closed shell `1/10 ≤ d(p,q) ≤ 10` and
-every `λ ≥ Λσ` there are a point `z` with `d(q,z) = d(p,q)` and `2 d(p,q) - d(p,z) < 15 δ`
-(from LC25), whose angle at `q` exceeds `π - θ` at curvature `-(1/60)²`, and anchors `a` on a
-minimizing segment from `q` to `p` and `b` on one from `q` to `z`, both at exact distance
-`σ⁻¹ / λ` from `q`, whose comparison angle at `q` for the distance `λ d` and curvature `-σ`
-exceeds `π - σ`. -/
 theorem exists_annular_exact_scale_strainer {σ : ℝ} (hσ : 0 < σ) (hσone : σ < 1) :
     ∃ θ δσ Λσ : ℝ, 0 < θ ∧ θ ≤ 1 ∧ 0 < δσ ∧ 0 < Λσ ∧
       ∀ (X : Type u) (C : Type v) [MetricSpace X] [MetricSpace C],
@@ -143,10 +103,8 @@ theorem exists_annular_exact_scale_strainer {σ : ℝ} (hσ : 0 < σ) (hσone : 
   have hδ2 : δ < (1 - cos θ) / 600 := hδ.trans_le (min_le_right _ _)
   set D : ℝ := dist p q with hD
   have hDpos : 0 < D := by linarith
-  -- LC25: the outward point at twice the radius.
   obtain ⟨q', hpq', hlow, hhigh⟩ := φ.exists_outward_point_on_annulus H hsegments
     (a := 1 / 10) (b := 10) (by norm_num) (by norm_num) (by linarith) (by linarith) ⟨hq1, hq2⟩
-  -- The point `z` at distance `D` from `q` on a segment towards `q'`.
   obtain ⟨z, -, hqz, -, hzq', -, -, -⟩ :=
     exists_equal_radius_endpoints_with_excess_le hseg' q q' q' dist_nonneg hlow hlow
   have hpz_low : 2 * D - 15 * δ < dist p z := by
@@ -157,14 +115,12 @@ theorem exists_annular_exact_scale_strainer {σ : ℝ} (hσ : 0 < σ) (hσone : 
     linarith
   have hpz_nonneg : 0 ≤ dist p z := dist_nonneg
   have hqp : dist q p = D := dist_comm q p
-  -- The angle at `q` of `(q; p, z)` at curvature `-(1/60)²`.
   have hangle0 : π - θ < comparisonAngleNegCurvature ((1 / 60) ^ 2) D D (dist p z) := by
     apply pi_sub_lt_comparisonAngle_equal (by norm_num) hDpos hpz_nonneg hpz_up
       (by nlinarith) hθ.le
     rw [div_lt_iff₀ hDpos]
     have : 4 * (2 * D - dist p z) < 60 * δ := by linarith
     nlinarith
-  -- Shortening to the exact length `s = L / λ`.
   set s : ℝ := L / lam with hs
   have hlampos : 0 < lam := lt_of_lt_of_le (by positivity) hlam
   have hspos : 0 < s := div_pos hLpos hlampos
@@ -208,7 +164,6 @@ theorem exists_annular_exact_scale_strainer {σ : ℝ} (hσ : 0 < σ) (hσone : 
     linarith
   have hchord := two_mul_cos_half_lt_of_pi_sub_lt_comparisonAngleNegCurvature hκ hspos
     dist_nonneg hab_up hθ.le (by linarith [two_le_pi]) hangle_s
-  -- The comparison angle in the rescaled distance at curvature `-σ`.
   have hlams : lam * s = L := by
     rw [hs]
     field_simp
@@ -237,4 +192,4 @@ theorem exists_annular_exact_scale_strainer {σ : ℝ} (hσ : 0 < σ) (hσone : 
   rw [hqa, hqb, hlams]
   exact hfinal
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

@@ -11,11 +11,11 @@ noncomputable section
 open Set Manifold
 open DifferentialGeometry.Topology
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.GeometricCutoffRecord
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord
 
 universe u
 
@@ -99,12 +99,11 @@ private theorem exists_isPoincareStandard_discarded_boundary_tolerance :
       hRzero hinter p nk a ha κ hRone U hcomparison hmodels
     exact X.isPoincareStandard_discardedComponent_of_capCore_cutting_side hK.some b hfront hdis sphereMark d hdx
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.GeometricCutoffRecord
+end DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.GeometricCutoffRecord
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord
 
 universe u
-
 
 theorem exists_poincareStandardDiscarded_tolerance_of_spatial_neighborhoods :
     ∃ eta : ℝ, 0 < eta ∧ ∀ eps : ℝ, eps ≤ eta →
@@ -213,7 +212,6 @@ theorem exists_poincareStandardDiscarded_tolerance_of_spatial_neighborhoods :
   change ConnectedComponents.mk (α := (H.event i).discarded.Carrier) d = D at hd
   exact hd ▸ hstd
 
-
 theorem exists_poincareStandardDiscarded_tolerance_of_canonical_neighborhoods :
     ∃ eta : ℝ, 0 < eta ∧ ∀ eps : ℝ, eps ≤ eta →
       ∀ (H : ObservedHistory.{u}) (i : Fin H.eventCount) (parameters : CutoffParameters)
@@ -280,7 +278,6 @@ theorem exists_poincareStandardDiscarded_tolerance_of_canonical_neighborhoods :
           ((H.stage i.castSucc).toClosedOrientedManifold.component c) hr.some))
     · exact Or.inr (Or.inr hc)
 
-
 theorem exists_poincareStandardDiscarded_cutting_scale_of_incoming :
     ∃ eta : ℝ, 0 < eta ∧ ∀ eps : ℝ, 0 < eps → eps ≤ eta →
       ∃ C : ℝ, 1 ≤ C ∧ ∀ (P : OrientedThreeStage.{u}) (a s : ℝ)
@@ -316,7 +313,6 @@ theorem exists_poincareStandardDiscarded_cutting_scale_of_incoming :
     ⟨C, zero_le_one.trans hC⟩
     (fun x t ht hx => (hcan x t ⟨ht.1.le, ht.2⟩ hx.le).choose.time_derivative) hc
 
-
 theorem exists_poincareStandardDiscarded_cutting_scale :
     ∃ eta : ℝ, 0 < eta ∧ ∀ eps : ℝ, 0 < eps → eps ≤ eta →
       ∃ C : ℝ, 1 ≤ C ∧ ∀ (H : ObservedHistory.{u}) (i : Fin H.eventCount),
@@ -337,4 +333,4 @@ theorem exists_poincareStandardDiscarded_cutting_scale :
     (H.time i.succ) (H.event i).incoming (H.event i).terminal
   exact ⟨L, hL, hLclass H i rfl rfl rfl HEq.rfl HEq.rfl⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.GeometricCutoffRecord
+end DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord

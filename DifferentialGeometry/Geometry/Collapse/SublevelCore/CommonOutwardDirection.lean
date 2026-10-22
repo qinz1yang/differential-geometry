@@ -1,28 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.Defs
 import DifferentialGeometry.Geometry.Comparison.Soul.NoncriticalDistance
 
-/-!
-# One outward direction for a point and a compact set (LC52)
-
-Frozen blueprint master207A, lemma `lem:collapse-common-outward-direction` (LC52, lines
-22729–22782). On a complete connected manifold with `sec ≥ 0`, for a point `p` and a compact set
-`S` there is `A > 0` such that at every `q` with `d(p, q) ≥ A` one unit vector `w` satisfies
-`g(w, v) < -1/2` for EVERY inward unit direction `v` minimizing the distance to `p` and EVERY
-inward unit direction `v` realizing the distance to `S`.
-
-Route. The blueprint proves this from the supplied LC21 cone at infinity and LC25's outward point.
-We use instead the PC remote-hinge argument of `minimizing_directions_close_at_infinity`
-(`Soul/SoulAngles.lean`): by contradiction take bad points `q_n → ∞`, extract converging unit
-directions at `p`, and compare one bad `q` with a much farther `x` whose direction at `p` is close.
-The sec ≥ 0 hinge at `p` makes `d(q, x)` short, and the hinge at `q` against any `s ∈ S ∪ {p}`
-then forces the direction `w` from `q` to `x` to be almost opposite to every minimizing direction.
-The arithmetic is the kernel `lt_neg_half_of_remote_two_hinge`.
-
-This drops three hypotheses of the blueprint row: the LC21 cone package, noncompactness of the
-manifold and nonemptiness of `S` (the conclusion is vacuous or trivial without them). The
-verbatim-hypothesis form is recorded as an `example` at the end.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -37,11 +15,6 @@ open DifferentialGeometry.Geometry.Comparison.Toponogov
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-/-- **Kernel of LC52: remote two-hinge arithmetic.** Let `q` be at distance `r` from `p`, with
-`S ∪ {p}` inside the `D`-ball about `p` and `r ≥ 10 (D + 1)`. Let `x` be at distance `R ≥ 7r` from
-`p`, with the hinge at `p` giving `β² ≤ r² + R² - 2 r R κ`, `κ ≥ 9/10`, where `β = d(q, x)`. Let
-`s` be at distance `a` from `q` with `|a - r| ≤ D` and `d(s, x) = c ≥ R - D`, and let the hinge at `q`
-give `c² ≤ a² + β² - 2 a β z`. Then `z < -1/2`. -/
 theorem lt_neg_half_of_remote_two_hinge {D r R a β c κ z : ℝ} (hD : 0 ≤ D)
     (hr : 10 * (D + 1) ≤ r) (hR : 7 * r ≤ R) (har : |a - r| ≤ D) (ha : 0 < a) (hβ : 0 < β)
     (hβR : β ≤ R + r) (hc : R - D ≤ c) (hκ : 9 / 10 ≤ κ)
@@ -83,13 +56,11 @@ variable [RiemannianBundle (fun x : M => TangentSpace I x)]
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [IsManifold I ∞ M]
   [SigmaCompactSpace M] [ConnectedSpace M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)] in
-/-- The Riemannian distance of the PC setting, as a real number, is the metric distance. -/
 theorem riemannianEDist_toReal_eq_dist (x y : M) :
     (riemannianEDist I x y).toReal = dist x y := by
   rw [← IsRiemannianManifold.out (I := I), edist_dist, ENNReal.toReal_ofReal dist_nonneg]
 
 omit [ConnectedSpace M] in
-/-- A unit geodesic from `q` that ends in `S` at time `infDist q S` realizes that distance. -/
 theorem dist_intrinsicGeodesic_infDist_eq
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
     {S : Set M} {q : M} {v : TangentSpace I q} (hv : v ∈ minimizingDirectionsTo (I := I) g hEnorm S q) :
@@ -102,10 +73,6 @@ theorem dist_intrinsicGeodesic_infDist_eq
     exact (ENNReal.ofReal_le_ofReal_iff infDist_nonneg).mp hle
   · exact infDist_le_dist_of_mem hv.2
 
-/-- **LC52** (strengthened: no cone package, no noncompactness, `S` may be empty). On a complete
-connected manifold with `sec ≥ 0`, for every compact `S` there is `A > 0` such that each `q` with
-`d(p, q) ≥ A` carries one unit vector `w` with `g(w, v) < -1/2` for every inward unit direction
-minimizing the distance to `p` and every one realizing the distance to `S`. -/
 theorem exists_common_outward_direction
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
     (hsec : ∀ y : M, metricRm04At (I := I) g y ∈
@@ -149,17 +116,14 @@ theorem exists_common_outward_direction
   obtain ⟨k, hk1, hk2⟩ := ((hconv2.eventually (lt_mem_nhds hsym)).and
     (hdlim.eventually (eventually_ge_atTop (7 * dist p (q (φ n)))))).exists
   simp only [Function.comp_apply] at hn1 hn2 hk1 hk2
-  -- Notation: the bad point `q (φ n)` and the far point `x = q (φ k)`.
   have hr0 : 0 < dist p (q (φ n)) := hd (φ n)
   have hR0 : 0 < dist p (q (φ k)) := hd (φ k)
-  -- The hinge at `p`.
   have hmin1 : (riemannianEDist I p (intrinsicGeodesic (I := I) g hEnorm p (U (φ n))
       (dist p (q (φ n))))).toReal = dist p (q (φ n)) := by
     rw [hUq, riemannianEDist_toReal_eq_dist (I := I)]
   have hfirst := complete_hinge_sq (I := I) g hEnorm hsec p (U (φ n)) (U (φ k))
     (dist p (q (φ n))) (dist p (q (φ k))) hr0 hR0 (hU _) (hU _) hmin1
   rw [hUq, hUq, riemannianEDist_toReal_eq_dist (I := I)] at hfirst
-  -- The direction `w` from the bad point toward `x`.
   have hβlow : dist p (q (φ k)) - dist p (q (φ n)) ≤ dist (q (φ n)) (q (φ k)) := by
     have := dist_triangle p (q (φ n)) (q (φ k))
     linarith
@@ -170,7 +134,6 @@ theorem exists_common_outward_direction
     linarith
   obtain ⟨w, hw, hwx⟩ := soul_unit_minimizing_initial (I := I) g hEnorm (q (φ n)) (q (φ k)) hβpos
   obtain ⟨v, hv, hvw⟩ := hqbad (φ n) w hw
-  -- The endpoint `s ∈ S ∪ {p}` of the minimizing direction `v`.
   obtain ⟨s, a, hv1, hγ, hdist, hps⟩ : ∃ s : M, ∃ a : ℝ, g.inner (q (φ n)) v v = 1 ∧
       intrinsicGeodesic (I := I) g hEnorm (q (φ n)) v a = s ∧ dist (q (φ n)) s = a ∧
       dist p s ≤ D := by
@@ -187,7 +150,6 @@ theorem exists_common_outward_direction
   have ha : 0 < a := by
     have := (abs_le.mp har).1
     linarith
-  -- The hinge at the bad point.
   have hmin2 : (riemannianEDist I (q (φ n)) (intrinsicGeodesic (I := I) g hEnorm (q (φ n)) v a)).toReal
       = a := by
     rw [hγ, riemannianEDist_toReal_eq_dist (I := I), hdist]
@@ -201,18 +163,5 @@ theorem exists_common_outward_direction
     hk1.le hfirst hsecond
   rw [g.symm] at hvw
   linarith
-
-/-- The verbatim hypothesis list of LC52 (noncompact model, nonempty compact `S`); the LC21 cone
-package of the blueprint is not needed and has no Lean counterpart here. -/
-example [NoncompactSpace M]
-    (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
-    (hsec : ∀ y : M, metricRm04At (I := I) g y ∈
-      tensor04SectionalNonnegativeCone (I := I) (M := M))
-    (p : M) {S : Set M} (hSne : S.Nonempty) (hS : IsCompact S) :
-    ∃ A : ℝ, 0 < A ∧ ∀ q : M, A ≤ dist p q → ∃ w : TangentSpace I q, g.inner q w w = 1 ∧
-      ∀ v ∈ inwardMinimizingDirections (I := I) g hEnorm p q ∪
-          minimizingDirectionsTo (I := I) g hEnorm S q,
-        g.inner q w v < -(1 / 2) :=
-  hSne.elim fun _ _ => exists_common_outward_direction g hEnorm hsec p hS
 
 end DifferentialGeometry.Geometry.Collapse

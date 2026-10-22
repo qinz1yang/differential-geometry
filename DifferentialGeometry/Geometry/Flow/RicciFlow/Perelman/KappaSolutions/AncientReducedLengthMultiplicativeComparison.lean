@@ -3,7 +3,7 @@ import DifferentialGeometry.Analysis.Real.NormalizedCostComparison
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Set CanonicalNeighborhood
 open DifferentialGeometry.CheegerGromovCompactness
@@ -72,4 +72,4 @@ theorem exists_ancientKappa_redLength_baseTime_mul_add_bounds
     (hcost tau htau0 p q).1 (hcost tau htau0 p q).2
   simpa only [redLength, mul_div_assoc] using hnormalized
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

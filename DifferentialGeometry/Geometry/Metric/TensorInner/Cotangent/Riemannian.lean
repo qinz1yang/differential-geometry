@@ -6,7 +6,6 @@ namespace Tensor0SBundle
 
 noncomputable section
 
-
 open scoped Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]

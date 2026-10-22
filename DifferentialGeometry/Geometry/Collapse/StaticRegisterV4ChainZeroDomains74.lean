@@ -3,32 +3,16 @@ import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainRowsEZ
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainZeroDomains74
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEZeroRatioInstance
 
-/-!
-# Draft 74 Z2 on the closed source `S`, and a non-vacuous consumer of the zero exits
-
-Lane C14-REG-CHAIN (by S-REG-CHAIN2), G28 (closed binding + consumer).
-
-* `ClosedChainEZRowsSource_RGC.zeroDomains_exists_74`: the closed-route `zero` field. On the
-  source's own chain `S.chain.toGaf02ChainE`, with `φ = M.ψ` and `∂W = ∅` from the model
-  (`ClosedModel.boundary_empty_R74`): given the selected solid cores `Q k` of the sublevels
-  `{η_k ≤ 2/5}` (Z1 data), a `ZeroDomains W` whose pieces are the `M.ψ`-images of ZSP02's zero
-  domains and whose ratios are Z0's definers pulled back by `M.ψ⁻¹` (exact normalization on the
-  buffers).
-* `zero_exits_data_dihedralTiny74`: the exits of `Gaf02ChainE.zero_exits_data74` on the dihedral
-  fixture, whose zero family is NONEMPTY: an index, and the definers with buffers and the exact
-  normalization.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry GC.Endpoint GC.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Analysis
-open GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
-open GC.GraphManifold.Assembly.FC39P0 (pieceBoundary)
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0 (pieceBoundary)
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -40,8 +24,6 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-/-- **The closed-route `zero` field** (draft 74 Z2 at the closed source): the zero domains of the
-source's chain carried to `W` by `M.ψ`, with the selected cores' branches as models. -/
 theorem ClosedChainEZRowsSource_RGC.zeroDomains_exists_74 {K : ℕ}
     {T : ClosedThresholdsV4 (earlyDataSharedV4 K)} {R : ClosedRegisterV4 (earlyDataSharedV4 K) T}
     {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier}
@@ -70,10 +52,6 @@ theorem ClosedChainEZRowsSource_RGC.zeroDomains_exists_74 {K : ℕ}
 
 attribute [local instance] dihedralTinyMetricSpace_CHI
 
-/-- **Non-vacuous consumer of the zero exits**: on the dihedral fixture (zero family NONEMPTY:
-one ball) the assembler's exit data exists for an actual index — the definers `F k` with buffers
-`N k`, `{F k ≤ 0} = Z_k`, `{F k = 0} = frontier Z_k`, and the exact normalization
-`F k = u_k/v_k − 2/5` on `N k`. -/
 theorem zero_exits_data_dihedralTiny74 (Kj : ℕ) :
     ∃ (Ξ Γ S eg c cw : Fin 3 → ℝ) (β₂ γc Lmax σs ζ : ℝ) (h : β₂ ≤ 1 / 4)
       (C : Gaf02ChainEJA (dihedralTinyRowPackets_CHI β₂ γc Lmax σs ζ h) Kj Ξ Γ S eg c cw

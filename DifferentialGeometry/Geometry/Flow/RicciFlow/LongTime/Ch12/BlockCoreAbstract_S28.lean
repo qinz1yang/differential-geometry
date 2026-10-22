@@ -4,18 +4,17 @@ import DifferentialGeometry.Topology.Manifold.ConnectedInterior
 
 set_option autoImplicit false
 noncomputable section
-open Set Function Manifold GC.Endpoint DifferentialGeometry DifferentialGeometry.Topology
+open Set Function Manifold DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry DifferentialGeometry.Topology
   DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff
 universe u
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 section Sets
 
 variable {M : ConnectedClosedOrientedManifold.{u} 3} (F : CollaredTorusFamily_C2a M.Carrier)
   (W : CompactCarrier.{u}) (φ : W.Carrier → M.Carrier)
 
-/-- The image of the open core. -/
 def coreImage_S28 : Set M.Carrier := φ '' (W.interior : Set W.Carrier)
 
 theorem coreImage_subset_interiorImage_S28
@@ -24,7 +23,6 @@ theorem coreImage_subset_interiorImage_S28
   rintro _ ⟨x, hx, rfl⟩
   exact hc x hx
 
-/-- Points of `K°` mapping into the core image: they also map into the closed image. -/
 theorem rmapK_mem_core_iff_S28
     (hd : ∀ x ∈ W.model.boundary W.Carrier, φ x ∈ zeroSet_S12 F)
     {x : (cutCarrier_C2a F).Carrier} (hx : x ∈ (cutCarrier_C2a F).interior) :
@@ -39,10 +37,6 @@ theorem rmapK_mem_core_iff_S28
     · exfalso
       exact rmapK_interior_mem_S12 F hx (hy ▸ hd y h)
 
-/-- **Block = core, set level.** `φ` maps the interior of a connected compact carrier `W`
-as an open map into `M` (so the image `E` is open), avoiding the cut tori with interior, and
-mapping the boundary into them.  Then `E` is exactly the interior of one piece of the cut
-(read through `rmapK`), and every other piece interior avoids `E`. -/
 theorem blockCore_sets_S28 [ConnectedSpace W.Carrier] (hφ : Continuous φ)
     (hopen : IsOpen (coreImage_S28 W φ))
     (hc : ∀ x ∈ (W.interior : Set W.Carrier), φ x ∉ zeroSet_S12 F)
@@ -138,11 +132,6 @@ section Diffeo
 variable {M : ConnectedClosedOrientedManifold.{u} 3} (F : CollaredTorusFamily_C2a M.Carrier)
   (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier] (φ : W.Carrier → M.Carrier)
 
-/-- **Block = core (abstract form).**  Hypotheses: `φ` continuous, a local diffeomorphism on the
-open core `W°` (hence an open map), injective there, sending `W°` off the cut tori and `∂W` into
-them.  Conclusion: some piece of any `Components` structure of the cut carrier has interior
-diffeomorphic to `W°` (through `rmapK ∘ -`), it is the only piece meeting `φ(W°)`, and
-`rmapK` maps it onto `φ(W°)`. -/
 theorem blockCore_diffeo_S28 (hφ : Continuous φ)
     (ha : IsLocalDiffeomorph W.model (𝓡 3) ∞ (fun x : W.interior => φ x.1))
     (hb : Injective (fun x : W.interior => φ x.1))
@@ -211,4 +200,4 @@ theorem blockCore_diffeo_S28 (hφ : Continuous φ)
     exact hdisj j' hj' x hx
 end Diffeo
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

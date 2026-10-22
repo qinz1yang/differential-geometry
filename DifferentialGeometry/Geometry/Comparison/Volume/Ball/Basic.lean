@@ -337,7 +337,6 @@ theorem coordBall_vol_ge
   rw [hA_image] at hge
   simpa [φ] using hge
 
-
 omit [NeZero (Module.finrank ℝ E)] in
 theorem coordBall_vol_ge_sc
     (g : SmoothRiemannianMetric I M) (p : M)
@@ -876,7 +875,6 @@ theorem metricBall_vol_scale [PseudoMetricSpace M]
   simpa [modelHaar_ball (E := E) domainRadius_pos] using
     metricBall_vol_le (I := I) g p hB hR hball_meas hball_source hball_coord hJ
 
-
 omit [NeZero (Module.finrank ℝ E)] in
 theorem metricBall_vol_scale_density [PseudoMetricSpace M]
     (g : SmoothRiemannianMetric I M) (p : M)
@@ -1072,7 +1070,6 @@ structure RadialCurveExtension
   eqOn : ∀ w ∈ Metric.ball (0 : E) R,
     Set.EqOn (gamma w) (radialCurve (I := I) g p w) (Set.Icc 0 b)
 
-
 omit [NeZero (Module.finrank ℝ E)] [T2Space M] [SigmaCompactSpace M] in
 lemma nonempty_radialCurveExtension
     (g : SmoothRiemannianMetric I M) (p : M) {R b : ℝ}
@@ -1132,7 +1129,6 @@ lemma radialCurveExtension_eventuallyEq
     ⟨by linarith [ht.1, heps], by linarith [ht.2, heps]⟩
   filter_upwards [isOpen_Ioo.mem_nhds htopen] with u hu
   exact D.eqOnNeighborhood w hw ⟨le_of_lt hu.1, le_of_lt hu.2⟩
-
 
 structure ExtendedRadialFrame
     [RiemannianBundle (fun x : M => TangentSpace I x)]
@@ -1226,7 +1222,6 @@ def radialFrameOfExt
     else 0
   else 0
 
-
 structure RadialFrameFamily
     [RiemannianBundle (fun x : M => TangentSpace I x)]
     (g : SmoothRiemannianMetric I M) (p : M) (R b : ℝ) where
@@ -1250,7 +1245,6 @@ def radialFrameFamilyOfExtension
   decidableEq := Fd.decidableEq
   nonempty := Fd.nonempty
   frame := fun w i t => radialFrameOfExt (I := I) g D Fd w i t
-
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [CompleteSpace E] [T2Space M]
     [SigmaCompactSpace M] [T2Space (TangentBundle I M)] in
@@ -1451,7 +1445,6 @@ lemma exists_radialFrameFamily_of_contMDiffAt
     simpa only [ULift.down_inj] using (hF w hw).2.2.2 t ht i.down j.down
   · intro w hw i t ht
     exact (hF w hw).2.1 i.down t ht
-
 
 structure RadialVolumeComparisonBounds
     [RiemannianBundle (fun x : M => TangentSpace I x)]
@@ -1923,7 +1916,6 @@ lemma exists_rm04_scale
     ∃ a : ℝ, RadialVolumeComparisonBounds (I := I) g p D ρ a K Rm Vb A B s := by
   obtain ⟨a, scale_pos, scaledBasis_mem_chartRadius, scaledUnitDirection_mem_chartRadius⟩ := basisUnitScaleSmall (E := E) hρ
   exact ⟨a, H a scale_pos scaledBasis_mem_chartRadius scaledUnitDirection_mem_chartRadius⟩
-
 
 omit [T2Space M] [SigmaCompactSpace M] in
 lemma exists_rm04_pair_scale

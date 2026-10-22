@@ -114,7 +114,6 @@ private theorem exists_diffeomorph_image_sphere_of_nondegenerate_extrema
   rw [image_comp, hDrange, show f = S ∘ e from rfl, range_comp]
   exact S.symm_image_image (range e)
 
-
 theorem exists_diffeomorph_image_sphere_of_ncard_criticalPoints_eq_two
     {e : SphereTwo → EuclideanThree} (he : IsSmoothEmbedding (𝓡 2) (𝓡 3) ∞ e)
     (hnd : ∀ x, IsCriticalPointAt (𝓡 2) (fun y => e y 2) x →

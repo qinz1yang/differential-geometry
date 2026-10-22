@@ -15,10 +15,10 @@ noncomputable section
 open Bundle Filter Manifold Set
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+open DifferentialGeometry.RicciFlow.Extinction.Families
 open scoped ENNReal Manifold ContDiff Topology Bundle
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open CanonicalNeighborhood
 
@@ -146,7 +146,6 @@ private theorem exists_reduced_minimizing_curves_with_endpoint_controls
         (continuous_redLength_of_ancient F hF p hs.1)
         (fun z => exists_lRegularized_minimizer_of_ancient F hF p z hs.1)
 
-
 theorem ancientKappa_reducedCost_two_point_between
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)
     (p q₁ q₂ : F.M) {tau : ℝ} (htau : 0 < tau) :
@@ -260,13 +259,13 @@ theorem ancientKappaThree_reducedCost_two_point
         lCost F.S 0 p q tau / (2 * Real.sqrt tau) := by
   exact ancientKappaThree_reducedCost_two_point_between F hF hdim p p q htau
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 alias ancient_reducedCost_two_point_between := ancientKappa_reducedCost_two_point_between
 alias ancient_reducedCost_two_point := ancientKappa_reducedCost_two_point
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

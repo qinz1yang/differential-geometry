@@ -6,21 +6,14 @@ import DifferentialGeometry.Geometry.Collapse.CurvatureScaleBalls
 
 set_option autoImplicit false
 
-/-!
-# CH12-S107 / G2b: pieces of the seed at the centre of the tracked ball
-
-* `sectional_seed_S107` : the vector defect `≤ η ≤ 1` at `q` (time `s`, stage `j`) gives
-  `SectionalBoundedBelowAt (s⁻¹ g) q (-(a²)⁻¹)` as soon as `189 a² ≤ 1`.
--/
-
 noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
-  DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Collapse GC.LongTime
+  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
+  DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Collapse DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff Topology
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -43,4 +36,4 @@ theorem sectional_seed_S107 (K : ObservedHistory.{u}) (j : Fin (K.eventCount + 1
   convert this using 1
   ring
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

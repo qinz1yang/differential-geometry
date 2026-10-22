@@ -152,7 +152,6 @@ private theorem heatKernel_time_deriv_majorant (g : SmoothRiemannianMetric I M)
         (pow_nonneg hbase _)
     _ = _ := by rw [← mul_assoc, ← pow_add]
 
-
 private theorem heatKernel_chart_contDiffOn (g : SmoothRiemannianMetric I M)
     {a b : Real} (ha : 0 < a) (hab : a < b) (α β : M) (N : Nat)
     {K L : Set EuclN} (hK : IsCompact K) (hL : IsCompact L)
@@ -218,7 +217,6 @@ private theorem heatKernel_chart_contDiffOn (g : SmoothRiemannianMetric I M)
     (fun k hk => (hv k (by exact_mod_cast hk)).1)
     (fun k i q hq hk => (hv k (by exact_mod_cast hk)).2 i q hq)
     hpoint
-
 
 theorem contMDiffOn_heatKernel (g : SmoothRiemannianMetric I M) :
     ContMDiffOn (𝓘(Real, Real).prod (I.prod I)) 𝓘(Real, Real) ∞

@@ -2,43 +2,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6J10CrossSlab
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6J10CoreSurviveP6JC
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6J10ExtendAtCeilingCXJF2
 
-/-!
-# J10WIRE G1：first-exit ceiling 接进 hceil / hsurvive（O-CH11-J10WIRE，后缀 `_P6JW`）
-
-* `crossSlab_numerics_P6JW`（PROVED）：CXJD 的八条数值前提由 `ℓ = c/√R`、`K = R/c²` 付清
-  （`c` 只依赖 `C₂′, Q_b, r`），剩下 `D + 8T/c < L/2`、`2ρ/√(2Q_b) ≤ L/2`、`1 ≤ R`，序列层由
-  `L → ∞`、`R → ∞` 付。
-* **G1** `ObservedHistory.hceil_of_firstExit_P6JW`（PROVISIONAL，CXJD binder 族）：
-  `exists_crossSlab_ceiling_CXJD` 逐 `(x, w, B)` 应用 ⇒ 序列层 `hceil` 形（球上界 `≤ Cball·R` ⇒ 窗口内每个起点
-  每条 backward trace 上 `R ≤ 2·Q_b·R`）。**无 `hslabW`、无 `hstopX`**；CXJD 不要求窗口跨 event，所以
-  年龄分情形在这里**不需要**。binder：`hC2`、seed（`hsmall` / `hclock` / `seedTrace`，K0）、Hamilton–Ivey
-  `hpin`（`a₀`）、`hgood`、`hQb`、`hσlast`（σ 在 event slab 内部）、`hwin`、`hRa`（`1 ≤ R·aSeed`）、records 族
-  （`q`、`T₀ ≤ aSeed`、`records`、`hOld`、`hcan`、`hDm`、`hacc ≤ 1/(n+1)`、`hm`）、`hscale`（aSeed 之后的 event：
-  `2·max{3/r², 2Q_bR} < scale`）、`hfin`（端点距离有限）、`hRlim`、`hL`。
-* **G1″** `ObservedHistory.hceil_of_firstExit_extendAt_P6JW`（PROVISIONAL，同一 binder 族、
-  **无** `hσlast`）：
-  `Kh = extendAt` 族（`hKh`，即 J10CORE 的 `hHs` 形）上用 CX-J10FIN2 `exists_extendAt_ceiling_CXJF2`
-  （σ 可等于 horizon）。J10CORE `hsurvive_noJ10_P6JC` 的 `hceil` 在 `(Hs n, ts n)` 上量化，
-  `Hs = extendAt = extendHorizon`、`ts = extendAtTime = ⟨t, _, le_rfl⟩` = **horizon（final slab）**，所以
-  CXJD 的 `hσlast` 与 CXJF 的 `σ < horizon` 在这里都恒假，只有 CXJF2 形可用。
-* **G1 接线** `RetainedCoreHistory.hsurvive_noJ10_firstExit_P6JW`：`hsurvive_noJ10_P6JC` 以 G1″ 为
-  `hceil`
-  （`Q_b := max (max Cball Cg) 1`），结论逐字；**无 `hslabW`、无 `hstopX`、无 `hdistW`、无年龄分情形**
-  （CXJD / CXJF2 都不要求窗口跨 event，老 / 年轻坏点一并覆盖）。新增 binder 只有 CXJD 族（`X` 后缀避免与
-  hsurvive 自身的 `records` / `hscale` / `T₀` / `a₀` 重名）。
-**R-C11-17 验收点对账**（CXJD 链）：
-(1) 端点球控制：`hRicC_of_hgood_ceiling_CXJD` 的结论是两端点（seed trace 点与 `A` 的点）的**整个**
-  `ℓ`-球、球内每点 `w`、每个切向量 `ξ` 上的 `Ric ≤ (3/ℓ²)g`，对 `(a, σ)` 内每个时刻 `t`（条件：`[t, σ]` 上 Good）
-  ——满足。
-(2) 跨 event 距离运输：`edist_trace_le_of_stage_bounds_C11D` 的 `hevent`（由 `event_crossing_bound_C11D`
-  给）是 `d_{e⁻,t} ≤ d_{e⁺,τ} + (8/ℓ)(τ − t)`，跳跃为零（`surgery_no_shortcut_C11D` 的 terminal 极限对每个
-  `δ > 0` 成立），所以 `E_cross = 0`，总误差是线性的 `(8/ℓ)(σ − v) ≤ (8/ℓ)(T/R)`，**与窗口内 crossing 次数无关**
-  （次数 ≤ `eventCount`，不需要上界）——满足。
-(3) 量词：`hstopX`（`P6J10PreTraceP6JT.lean:85–115`）要求整个顶层球、窗口内每个起始时刻 `w`、每条 partial
-  trace `B`。G1 对每个 `(x ∈ B(y, D/√R), w ∈ [σ − T/R, σ], B)` 取 CXJD 的 `a := w`、`z := x`、`A := B`，
-  逐 trace 覆盖到同一量词层——满足（event slab 内用 CXJD，extendAt 的 final slab 含 `σ = horizon` 用 CXJF2）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -46,15 +9,14 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- 数值核（`_P6JW`，PROVED）：`ℓ = c/√R`、`K = R/c²` 满足 CXJD 的八条数值前提。 -/
 theorem crossSlab_numerics_core_P6JW {ρ Kc Qb r c R L D T : ℝ} (hKc : 0 < Kc) (hQb : 0 < Qb)
     (hc : 0 < c) (hcr : c ≤ r / 50) (hcK : c ≤ 1 / Real.sqrt Kc)
     (hcρ : c ≤ ρ / Real.sqrt (2 * Qb)) (hR1 : 1 ≤ R)
@@ -102,7 +64,6 @@ theorem crossSlab_numerics_core_P6JW {ρ Kc Qb r c R L D T : ℝ} (hKc : 0 < Kc)
     rw [key (Real.sqrt R) hs R hs2, ← add_div]
     exact (div_lt_div_iff_of_pos_right hs).2 hL1
 
-/-- 数值前提的 `∃ c` 形（`_P6JW`，PROVED）：`c` 只依赖 `C₂′, Q_b, r`。 -/
 theorem crossSlab_numerics_P6JW {C2' Qb r : ℝ} (hC2 : 0 ≤ C2') (hQb : 1 ≤ Qb) (hr : 0 < r) :
     ∃ c : ℝ, 0 < c ∧ ∀ {R L D T : ℝ}, 1 ≤ R → D + 8 * T / c < L / 2 →
       2 * (localPropagationRadius C2' / Real.sqrt (2 * Qb)) ≤ L / 2 →
@@ -129,15 +90,12 @@ theorem crossSlab_numerics_P6JW {C2' Qb r : ℝ} (hC2 : 0 ≤ C2') (hQb : 1 ≤ 
 
 namespace ObservedHistory
 
-/-- **G1（`_P6JW`，PROVISIONAL：CXJD binder 族）**：`exists_crossSlab_ceiling_CXJD` 逐 `(x, w, B)` 应用
-（`a := w`、`z := x`、`A := B`）⇒ 序列层 `hceil` 形。数值前提由 `crossSlab_numerics_P6JW` 付，records 精度
-由 `hacc`（`≤ 1/(n+1)`）eventually `≤ ε₀`。无 `hslabW`、无 `hstopX`；σ 在 event slab 内部（`hσlast`）。 -/
 theorem hceil_of_firstExit_P6JW {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg Cball Qb r : ℝ}
     (hC2 : 0 ≤ C2') (hr : 0 < r)
     (Kh : ℕ → ObservedHistory.{u}) (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
     (pT : ∀ n, ((Kh n).stageAt (Tn n)).Carrier)
-    (hsmall : ∀ n, GC.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) r)
+    (hsmall : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) r)
     (hclock : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - r ^ 2)
     (seedTrace : ∀ n, BackwardPointTrace (Kh n) ((Kh n).activeStage (aSeed n))
       ((Kh n).activeStage (Tn n)) ((Kh n).activeStage_mono (haT n)) (pT n))
@@ -219,9 +177,6 @@ theorem hceil_of_firstExit_P6JW {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg Cball
     (hcan n) (hDm n) ((hacc n).trans hεn) (hm n)
     (fun e he b hlt => hscale n e he b (lt_of_le_of_lt haS hlt)) hx (hfin n) hmarg v hwv hvσ
 
-
-/-- **G1″（`_P6JW`，PROVISIONAL：CXJD binder 族，无 `hσlast`）**：`Kh = extendAt` 族（`hKh`）上
-`exists_extendAt_ceiling_CXJF2` 逐 `(x, w, B)` 应用 ⇒ 序列层 `hceil` 形；σ 可在 final slab、可等于 horizon。 -/
 theorem hceil_of_firstExit_extendAt_P6JW {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg Cball Qb r : ℝ}
     {s t : ℕ → ℝ} {H : ℕ → RetainedCoreHistory.{u}}
     {G : ∀ n, ((H n).stage (Fin.last (H n).eventCount)).IncomingSlab
@@ -236,7 +191,7 @@ theorem hceil_of_firstExit_extendAt_P6JW {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} 
     (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
     (pT : ∀ n, ((Kh n).stageAt (Tn n)).Carrier)
-    (hsmall : ∀ n, GC.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) r)
+    (hsmall : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) r)
     (hclock : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - r ^ 2)
     (seedTrace : ∀ n, BackwardPointTrace (Kh n) ((Kh n).activeStage (aSeed n))
       ((Kh n).activeStage (Tn n)) ((Kh n).activeStage_mono (haT n)) (pT n))
@@ -323,9 +278,6 @@ end ObservedHistory
 
 namespace RetainedCoreHistory
 
-/-- **G1 接线（`_P6JW`，PROVISIONAL：CXJD binder 族）**：J10CORE `hsurvive_noJ10_P6JC` 以 G1″
-`hceil_of_firstExit_extendAt_P6JW`（`Kh := Hs`、`hKh := hHs`、`σ := ts`、`y := ys`）为 `hceil`，
-`Q_b := max (max Cball Cg) 1`；结论逐字。无 `hslabW` / `hstopX` / `hdistW`。 -/
 theorem hsurvive_noJ10_firstExit_P6JW
     {Ctime Ctime' : ℝ≥0} {phi : ℝ → ℝ} {eps C1' C2' Cg Cball r : ℝ}
     (hphi : Perelman.AdmissiblePinchingFunction phi)
@@ -377,7 +329,7 @@ theorem hsurvive_noJ10_firstExit_P6JW
     (Tn aSeed : ∀ n, Icc (0 : ℝ) (Hs n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, ts n ≤ Tn n) (has : ∀ n, aSeed n ≤ ts n)
     (pT : ∀ n, ((Hs n).stageAt (Tn n)).Carrier)
-    (hsmall : ∀ n, GC.LongTime.hasSmallParabolicCurvature (Hs n) (Tn n) (pT n) r)
+    (hsmall : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Hs n) (Tn n) (pT n) r)
     (hclock : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - r ^ 2)
     (seedTrace : ∀ n, BackwardPointTrace (Hs n) ((Hs n).activeStage (aSeed n))
       ((Hs n).activeStage (Tn n)) ((Hs n).activeStage_mono (haT n)) (pT n))
@@ -431,4 +383,4 @@ theorem hsurvive_noJ10_firstExit_P6JW
 
 end RetainedCoreHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

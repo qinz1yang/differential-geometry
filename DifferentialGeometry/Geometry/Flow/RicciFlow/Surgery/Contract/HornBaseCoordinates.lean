@@ -11,7 +11,7 @@ open Set TopologicalSpace
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.TerminalCorePresentation
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.TerminalCorePresentation
 
 universe u
 variable {D : OneStepIncoming.{u}} {ε Λ : ℝ} (P : TerminalCorePresentation D ε Λ)
@@ -55,7 +55,7 @@ theorem neckCentralDomain_subset_positive_horn_of_scale_gt
       (le_div_iff₀ N.scale_pos).mp (by linarith)
     exact hscale.trans_le hlower
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.TerminalCorePresentation
+end DifferentialGeometry.RicciFlow.Surgery.Topology.TerminalCorePresentation
 
 end
 
@@ -65,7 +65,7 @@ open Set Function TopologicalSpace Manifold
 open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.TerminalCorePresentation
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.TerminalCorePresentation
 
 universe u
 variable {D : OneStepIncoming.{u}} {ε Λ : ℝ} (P : TerminalCorePresentation D ε Λ)
@@ -104,7 +104,7 @@ theorem exists_neck_coordinates_in_horn_of_base_scalar_bound
     isSmoothEmbedding_intoOpen NeckCylinderModel ThreeModel _ F hcomp
   have hΘ : IsSmoothEmbedding NeckCylinderModel NeckCylinderModel ∞ Θ :=
     IsSmoothEmbedding.comp
-      (DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.diffeomorph_isSmoothEmbedding
+      (DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.diffeomorph_isSmoothEmbedding
         (P.positiveHornDiffeomorph c e).symm) hF (by simp)
   refine ⟨Θ,hΘ,?_⟩
   intro q
@@ -156,7 +156,7 @@ theorem exists_neck_coordinates_with_positive_height_of_base_scalar_bound
     exact ⟨mem_univ _,by linarith [hq.2.1],by linarith [hq.2.2]⟩
   let inc := Opens.inclusion hsub
   have hinc : IsSmoothEmbedding NeckCylinderModel NeckCylinderModel ∞ inc :=
-    DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.isSmoothEmbedding_opens_inclusion hsub
+    DifferentialGeometry.RicciFlow.Surgery.Topology.isSmoothEmbedding_opens_inclusion hsub
   obtain ⟨m,hm,hheight⟩ := exists_pos_height_lower_on_neck_compact Θ hΘ.contMDiff.continuous
     (inv_nonneg.mpr hβpos.le) hfit
   refine ⟨Θ ∘ inc,hΘ.comp hinc (by simp),?_,m,hm,?_⟩
@@ -165,6 +165,6 @@ theorem exists_neck_coordinates_with_positive_height_of_base_scalar_bound
   · intro q
     exact hheight (inc q) (abs_le.mpr ⟨q.property.2.1.le,q.property.2.2.le⟩)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.TerminalCorePresentation
+end DifferentialGeometry.RicciFlow.Surgery.Topology.TerminalCorePresentation
 
 end

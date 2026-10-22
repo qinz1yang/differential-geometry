@@ -1,51 +1,24 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyRoundedRegionPieces
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FibreCollarAvoidance
 
-/-!
-# FC42 packet "port shrink": a recorded shrink of the ports keeps the new zero level away
-
-Review 42 §5.1–§5.2 and the lead disposition of item 5(a). V4 does not keep the new zero level
-`Z_R = val '' proj⁻¹{rounding = 0}` of the circle region away from the CLOSURE of the external collar
-targets: for `W = T² × [0, 3]` with ports `T² × [0, 1)`, `T² × (2, 3]` and circle region
-`T² × [1, 2]`, the torus `T² × {1}` lies in the closure of a port. The assembly therefore works over
-a RECORDED SHRINK `E.shrink δ` of the ports (the tree's `BoundaryTori.shrink`,
-`Seifert/CollarGermAdapter.lean`: collars `(t, s) ↦ E.collar i (t, δ s)`, same torus maps and the same
-boundary image).
-
-* `CircleRegion.roundedLevel` (= `Z_R`): compact, inside `W.interior`, inside the rounded region, and
-  equal to the zero level of `roundedFunction` on `domain`;
-* `BoundaryTori.closure_shrink_target_subset`: the closure of a collar target shrunk to width `δ'`
-  lies in the collar target shrunk to any larger width `δ ≤ 1`;
-* `BoundaryTori.exists_shrink_closure_disjoint`: for a compact set inside the interior, some shrink
-  has collar-target CLOSURES disjoint from it (from the tree's
-  `BoundaryTori.exists_shrink_avoiding_compact`, `Closure/FibreCollarAvoidance.lean`);
-* `DecompositionCertificate.shrinkPorts`: the transport of a V4 certificate to the shrunk ports — every
-  field mentioning the ports only gets weaker, `face_external` is unchanged (same torus maps);
-* `DecompositionCertificate.exists_shrinkPorts_buffer` (`ExternalBuffer` for `E.shrink δ`): for small
-  `δ` the closures of the shrunk collar targets miss `Z_R`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold GC.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
   Manifold
 open DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
-
-/-! ## The new zero level `Z_R` -/
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 namespace CircleRegion
 
 variable {W : CompactCarrier.{u}} (R : CircleRegion W)
 
-/-- The new zero level `Z_R = val '' proj⁻¹{rounding = 0}` of the rounded circle region. -/
 def roundedLevel : Set W.Carrier :=
   Subtype.val '' (R.proj ⁻¹' {b | R.rounding b = 0})
 
@@ -77,18 +50,14 @@ end CircleRegion
 theorem halfSpaceOneLift_coord_eq_max (s : ℝ) : (halfSpaceOneLift s).1 0 = max s 0 :=
   rfl
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-/-! ## Closures of shrunk collar targets -/
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.BoundaryTori
 
-namespace GC.GraphManifold.BoundaryTori
-
-open GC.GraphManifold.Assembly
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 variable {C : CompactCarrier.{u}} {n : ℕ} (E : BoundaryTori C n)
 
-/-- The closure of the collar target shrunk to width `δ'` lies in the collar target shrunk to any
-larger width `δ ≤ 1`. -/
 theorem closure_shrink_target_subset {δ' δ : ℝ} (hδ' : 0 < δ') (hδ'δ : δ' < δ) (hδ1 : δ ≤ 1)
     (i : Fin n) :
     closure ((E.shrink hδ' (hδ'δ.le.trans hδ1)).collar i).target ⊆
@@ -107,7 +76,6 @@ theorem closure_shrink_target_subset {δ' δ : ℝ} (hδ' : 0 < δ') (hδ'δ : �
     rw [halfSpaceOneLift_coord_eq_max, max_eq_left hs.1]
     exact hs.2.trans_lt (hδ'δ.trans_le hδ1)
   have hK : IsCompact (c '' A) := hA.image_of_continuousOn (c.contMDiffOn.continuousOn.mono hAsrc)
-  -- the small target lies in `c '' A`
   have h1 : ((E.shrink hδ' (hδ'δ.le.trans hδ1)).collar i).target ⊆ c '' A := by
     intro y hy
     set S := (E.shrink hδ' (hδ'δ.le.trans hδ1)).collar i
@@ -122,7 +90,6 @@ theorem closure_shrink_target_subset {δ' δ : ℝ} (hδ' : 0 < δ') (hδ'δ : �
     · nlinarith
     · conv_rhs => rw [← S.right_inv hy]
       rfl
-  -- `c '' A` lies in the larger target
   have h2 : c '' A ⊆ ((E.shrink hδ hδ1).collar i).target := by
     rintro _ ⟨⟨t, _⟩, ⟨-, s, hs, rfl⟩, rfl⟩
     set L := (E.shrink hδ hδ1).collar i
@@ -139,8 +106,6 @@ theorem closure_shrink_target_subset {δ' δ : ℝ} (hδ' : 0 < δ') (hδ'δ : �
     exact L.map_source hq
   exact (closure_minimal h1 hK.isClosed).trans h2
 
-/-- **External buffer.** For a compact set inside the interior, the collar-target closures of some
-shrink of the ports avoid it. -/
 theorem exists_shrink_closure_disjoint {K : Set C.Carrier} (hK : IsCompact K)
     (hKI : K ⊆ C.interior) :
     ∃ (δ : ℝ) (hδ : 0 < δ) (hδ1 : δ ≤ 1),
@@ -160,18 +125,14 @@ theorem exists_shrink_closure_disjoint {K : Set C.Carrier} (hK : IsCompact K)
   have he : L (L.symm y) = y := L.right_inv hy
   convert hyK using 1
 
-end GC.GraphManifold.BoundaryTori
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.BoundaryTori
 
-namespace GC.GraphManifold.Assembly
-
-/-! ## The certificate over the shrunk ports -/
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 namespace DecompositionCertificate
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
 
-/-- **Transport of a V4 certificate to shrunk ports.** All other data are unchanged; the port
-fields only get weaker (smaller collar targets), and `face_external` is unchanged (same torus maps). -/
 def shrinkPorts (D : DecompositionCertificate W E) {δ : ℝ} (hδ : 0 < δ) (hδ1 : δ ≤ 1) :
     DecompositionCertificate W (E.shrink hδ hδ1) :=
   { D with
@@ -218,8 +179,6 @@ theorem shrinkPorts_externalOwner (i : Fin n) :
     (D.shrinkPorts hδ hδ1).externalOwner i = D.externalOwner i :=
   rfl
 
-/-- **`ExternalBuffer` for a shrink of the ports.** For some width `δ`, the closures of the shrunk
-external collar targets miss the new zero level `Z_R` of the circle region. -/
 theorem exists_shrinkPorts_buffer :
     ∃ (δ : ℝ) (hδ : 0 < δ) (hδ1 : δ ≤ 1),
       ∀ i, Disjoint (closure ((E.shrink hδ hδ1).collar i).target)
@@ -229,4 +188,4 @@ theorem exists_shrinkPorts_buffer :
 
 end DecompositionCertificate
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

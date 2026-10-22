@@ -100,5 +100,4 @@ theorem continuousAt_riemannianBallOf_realVolume
     (riemannianBallOf_volume_continuity_data g hcomplete p hR).2
   exact (ENNReal.tendsto_toReal hfinite).comp hf
 
-
 end DifferentialGeometry.Integral.Measure

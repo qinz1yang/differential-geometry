@@ -1,39 +1,17 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6KSWGuardedLeafC11KX
 
-/-!
-# KSW-EXIT G3：L3（TP 复合叶）的 guarded 壳 → 子叶 T1（TL2）/ T4（TC）（O-CH11-KSWEXIT，`_C11KX`）
-
-G1 壳剩余 binder L3 = `GuardedTPLeaf_C11KX`
-（`exists_normalized_scalar_bound_of_chain_traces_age_C11KS2` 的 guarded 形）。TP 证明里 U 侧数据只经四个子叶：
-* **T1** TL2 `exists_pointed_convergence_at_scalar_escape_of_traced_buffer_rad_age_C11KS2`
-  （hderiv / hfinal / hgradient / htested；下接 TTC / Cone 叶与 escape-radius）——
-  binder `GuardedTL2Leaf_C11KX`；
-* **T2** `exists_isometric_ray_with_spatialNecks_of_bounded_threshold_window_P6WB`（只用 hgradient，
-  窗口参数 `c i < s i` 任意）——**直接调旧叶**，窗口起点换 `c′ i`；
-* **T3** `eventually_second_level_traces_of_chain_traces_window_P6WB`（只用 hgradient，窗口 `(a, ha)` 任意）
-  ——**直接调旧叶**，窗口换 `c′`；
-* **T4** TC `final_slab_punctured_cone_end_exclusion_of_trace_chains_of_radius_age_C11KS2`
-  （hderiv / hfinal / htested，锥点尺度）——binder `GuardedTCLeaf_C11KX`。
-`exists_guard_window_C11KX`（PROVED）：ClosedSlab `A` 在 compact carrier 上 `R(T, ·) ≤ Mb`（`scalarCont`）⇒
-`∃ c′ ∈ [c, T)`，`[c′, T]` 上 guard 处处成立——这是五要素 3 中"`v → t⁻` 的传播邻域整体在 guard 内"。
-`guardedTPLeaf_of_TL2_TC_C11KX`（PROVISIONAL[T1, T4]）：TP 证明逐字，T1 / T4 换 binder，T2 / T3 用 `c′`。
-consumer：`shortSLT_guarded_of_TL2_TC_C11KX`（G1 壳 ∘ G2 L1 / L2 ∘ 本壳，PROVISIONAL[T1, T4]）。
-T1 / T4 的修法（G4 起）：TTC:136 / Cone:108 的 buffer `θ` 再截短到 `min θ (1/(2·Ctime·B′))`（`B′` = 叶内
-ceiling 常数，buffer 条件对 `θ` 向下封闭），使叶内深度落进 guard；锥点层同理（`Q₂` 尺度）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -51,9 +29,6 @@ private local instance pointedLimitRegular (L : PointedRiemannianManifold.{u, 0,
   let _ : LocallyCompactSpace L.M := ChartedSpace.locallyCompactSpace ThreeSpace L.M
   infer_instance
 
-/-- **guard 窗口（`_C11KX`，PROVED）**：ClosedSlab `A`（终端 `T`）、阈值 `q`、`Ct ≥ 0`、`c < T` ⇒
-`∃ c′`，`c ≤ c′ < T`，`[c′, T]` 上 `GuardKX_C11KX (R(T, ·)) q Ct T t y` 对所有 `y` 成立（compact carrier +
-`scalarCont` ⇒ `R(T, ·) ≤ Mb`）。 -/
 theorem exists_guard_window_C11KX {P : OrientedThreeStage.{u}} {a T : ℝ} (A : P.ClosedSlab a T)
     (q : ℝ) (Ct : ℝ≥0) (c : ℝ) (hc : c < T) :
     ∃ c' : ℝ, c ≤ c' ∧ c' < T ∧ ∀ (y : P.Carrier) (t : ℝ), c' ≤ t → t ≤ T →
@@ -93,9 +68,6 @@ theorem exists_guard_window_C11KX {P : OrientedThreeStage.{u}} {a T : ℝ} (A : 
       _ ≤ |Mb| + |q| + 1 := le_add_of_nonneg_right zero_le_one
   exact guardKX_of_ceiling_C11KX Ct.coe_nonneg hR hqM htT ((le_max_right _ _).trans hct) hb
 
-/-- **叶 T1（`_C11KX`，binder）**：TL2 `…_traced_buffer_rad_age_C11KS2` 逐字，`hderiv` / `hfinal` /
-`hgradient` / `htested` 加 guard
-`GuardKX_C11KX ((A i).flow.scalar (time i)) (q i) Ctime (time i) t ·`。 -/
 def GuardedTL2Leaf_C11KX : Prop :=
   ∀ (H : ℕ → RetainedCoreHistory.{u}) (time : ℕ → ℝ)
     (A : ∀ i, ((H i).stage (Fin.last (H i).eventCount)).ClosedSlab
@@ -215,8 +187,6 @@ def GuardedTL2Leaf_C11KX : Prop :=
               (A (ind (f n))).flow.scalar (time (ind (f n))) (x (ind (f n))).val)
               atTop atTop
 
-/-- **叶 T4（`_C11KX`，binder）**：TC `…_of_radius_age_C11KS2` 逐字，`hderiv` / `hfinal` / `htested` 加
-guard `GuardKX_C11KX ((A i).flow.scalar (time i)) (q i) Ctime (time i) t ·`。 -/
 def GuardedTCLeaf_C11KX : Prop :=
   ∀
     (H : ℕ → RetainedCoreHistory.{u}) (time : ℕ → ℝ)
@@ -318,9 +288,6 @@ def GuardedTCLeaf_C11KX : Prop :=
       (∃ B : ℝ, ∀ᶠ n in atTop, metricScalarAt Pl.metric (xW n : Pl.M) *
         dist (xW n : UniformSpace.Completion W) qW ^ 2 ≤ B) → False
 
-/-- **L3 壳（`_C11KX`，PROVISIONAL[T1, T4]）**：TP `…_chain_traces_age_C11KS2` 证明逐字；T1 / T4 调用换
-binder；T2（ray with necks）/ T3（second-level traces）只在 `t → time⁻` 用梯度 ⇒ 窗口起点换
-`c′ i`（`exists_guard_window_C11KX`）后**直接调树内旧叶**（guard 由 compact 上界付）。 -/
 theorem guardedTPLeaf_of_TL2_TC_C11KX (hT1 : GuardedTL2Leaf_C11KX.{u})
     (hT4 : GuardedTCLeaf_C11KX.{u}) : GuardedTPLeaf_C11KX.{u} := by
   intro H time A hinit hs Ctime Cgrad q hq U a ha hderiv hfinal hgradient x hQ hqQ hQa Rad hU hQlim
@@ -484,15 +451,8 @@ theorem guardedTPLeaf_of_TL2_TC_C11KX (hT1 : GuardedTL2Leaf_C11KX.{u})
     hcover hcone (fun n => xW (n + m₀)) (hxW.comp (tendsto_add_atTop_nat m₀))
     (hQW'.comp (tendsto_add_atTop_nat m₀)) θ₂ hθ₂ htr₂ _ (by norm_num) hlower' hupper'
 
-/-- **consumer（G3，PROVISIONAL[T1, T4]）**：G1 壳 ∘ G2 的 L1 / L2 证书 ∘ L3 壳。 -/
 theorem shortSLT_guarded_of_TL2_TC_C11KX (hT1 : GuardedTL2Leaf_C11KX.{u})
     (hT4 : GuardedTCLeaf_C11KX.{u}) {θ : ℝ} (hθ : 0 < θ) : ShortSLTGuarded_C11KX.{u} θ :=
   shortSLT_guarded_of_TP_C11KX (guardedTPLeaf_of_TL2_TC_C11KX hT1 hT4) hθ
 
-/-- consumer：T1 ∧ T4 ⇒ K-SW（`0 < θ₀ ≤ 1/2`）。 -/
-example (hT1 : GuardedTL2Leaf_C11KX.{u}) (hT4 : GuardedTCLeaf_C11KX.{u}) {θ₀ : ℝ}
-    (hθ₀ : 0 < θ₀) (hθ₀2 : θ₀ ≤ 1 / 2) : KSW_C11KS.{u} θ₀ :=
-  ksw_of_shortSLT_C11KS hθ₀ hθ₀2
-    (ShortSLTGuarded_C11KX.toShortSLT (shortSLT_guarded_of_TL2_TC_C11KX hT1 hT4 hθ₀))
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

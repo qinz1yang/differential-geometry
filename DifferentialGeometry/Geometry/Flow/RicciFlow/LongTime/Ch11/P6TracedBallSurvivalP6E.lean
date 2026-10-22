@@ -4,32 +4,6 @@ import DifferentialGeometry.Geometry.Comparison.OpenEmbeddingBallCapture
 import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalNorm
 import DifferentialGeometry.Geometry.Metric.Distance.LocalBall
 
-/-!
-# (α) 球包含路线，跨 event 部分 G1：traced ball 的前向存活（O-CH11-P6CE，后缀 `_P6E`）
-
-P6ANCH2 设计段 B2 的 G2c（hscal 第二分量）的几何核：trace 点 `tr.point j` 在 stage `j`、时刻 `t'` 的
-`ℓ`-球内的点**前向存活**到 `s`（= 落在 backward survivor map 的像内）且像落进 `B_s(y, ρ)`。
-
-**不需要 cap / `hnotK` / hprot**：traced region `(ρ, θ, K)` 于 `(s, y)` 已给 `U = B_s(y, ρ)` 的每个点
-一条从 `activeStage (s − θ)` 起、跨过所有 event 的 backward trace（`RegularCrossing`），沿 trace
-`|Rm| ≤ K`。被某个 event `e'` 切掉的点不在 `f_j(U)` 内（`f_j(U)` 的点都有 crossing），所以要证的只是
-度量包含 `B_{t'}(f_j x, ℓ) ⊆ f_j(U)`：
-* 树内 `exists_common_flow_of_isTracedRegion`（`Surgery/Topology/TracedRegion:318`）：`U` 上跨 event
-  粘好的 smooth Ricci flow `S`（`[s − θ, s]`），`S(τ) = f_j^* g_j(τ)`、`f_j` 单射 local diffeo、
-  `f_last = val`、`|Rm_S|² ≤ K²`；
-* 逐点 Grönwall `metric_inner_exp_bounds_of_curvature_bound`：`S(s) ≤ e^{18Kθ} S(t')`；
-* ball capture `Geometry.Metric.ball_subset_image_of_metric_lower_on_opens`：
-  `B_{t'}(f_j x, ℓ) ⊆ f_j(closedBall_s(x, e^{9Kθ} ℓ))`（`r + e^{9Kθ} ℓ ≤ ρ` ⇒ 闭球 `⊆ U`，紧）；
-* `|Rm_{g_j(t')}|(f_j x') = |Rm_{S(t')}|(x') ≤ K`（`normSq0S_metricRm04At_localPullMetric`）。
-
-主定理：
-* **`survives_of_traced_ball_P6E`**：上述包含的 trace 形（`∃ x' ∈ B_s(y, ρ)`、`d_s(x, x') ≤ e^{9Kθ} ℓ`、
-  `x'` 在 `[j, activeStage s]` 的 trace 过 `z`，且 `|Rm_{g_j(t')}(z)|² ≤ K²`）。
-  `j = activeStage s` 时即同 slab（`f = val`），故同时覆盖 hscal 第一分量。
-* `survives_backwardSurvivorDomain_of_traced_ball_P6E`：`backwardSurvivorDomain` /
-  `backwardSurvivorMap` 形（`z` = survivor map 在 `B_s(y, ρ)` 内某点的值）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -38,13 +12,12 @@ open Set Manifold
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 namespace ObservedHistory
 
-/-- `t' ∈ stageDomain j`、`a ≤ t'` ⇒ `activeStage a ≤ j`（`_P6E`）。 -/
 theorem activeStage_le_of_mem_stageDomain_P6E (H : ObservedHistory.{u})
     (a : Icc (0 : ℝ) H.horizon) {j : Fin (H.eventCount + 1)} {t' : ℝ}
     (hdom : t' ∈ H.stageDomain j) (hat : (a : ℝ) ≤ t') : H.activeStage a ≤ j := by
@@ -62,11 +35,6 @@ theorem activeStage_le_of_mem_stageDomain_P6E (H : ObservedHistory.{u})
     have h2 := H.activeStage_time_le a
     linarith [hdom.2]
 
-/-- **traced ball 的前向存活（`_P6E`，G1 主定理）**：traced region `(ρ, θ, K)` 于 `(s, y)`、
-`x ∈ B_s(y, r)`、`r + e^{9Kθ} ℓ ≤ ρ`；`tr` 为 `x` 在 `[j, activeStage s]` 的 backward trace，
-`t' ∈ [s − θ, s] ∩ stageDomain j`。则 `g_j(t')`-球 `B(tr.point j, ℓ)` 内每点 `z` 前向存活到 `s`：
-`∃ x' ∈ B_s(y, ρ)`，`d_s(x, x') ≤ e^{9Kθ} ℓ`，`x'` 的 trace 在 stage `j` 过 `z`，且
-`|Rm_{g_j(t')}(z)|² ≤ K²`。 -/
 theorem survives_of_traced_ball_P6E (H : ObservedHistory.{u})
     (s : Icc (0 : ℝ) H.horizon) (y : (H.stageAt s).Carrier) {ρ θ K r ℓ : ℝ}
     (htr : H.isTracedRegion s y ρ θ K) (hK : 0 ≤ K) (hℓ : 0 < ℓ)
@@ -99,7 +67,6 @@ theorem survives_of_traced_ball_P6E (H : ObservedHistory.{u})
     change riemannianEDistOf _ y x < ENNReal.ofReal ρ
     exact hx'.trans_le (ENNReal.ofReal_le_ofReal (by linarith))
   let pU : U := ⟨x, hxU⟩
-  -- common flow 的 `f` 在每点给出 `[j, activeStage s]` 上的 backward trace
   have htraceU : ∀ q : U, ∃ B : BackwardPointTrace H j (H.activeStage s) hjs q.val,
       ∀ (k : Fin (H.eventCount + 1)) (hk1 : j ≤ k) (hk2 : k ≤ H.activeStage s),
         B.point k hk1 hk2 = f ⟨k, haj.trans hk1, hk2⟩ q := by
@@ -112,7 +79,6 @@ theorem survives_of_traced_ball_P6E (H : ObservedHistory.{u})
     obtain ⟨B, hB⟩ := htraceU pU
     have hBtr : B = tr := Subsingleton.elim _ _
     rw [← hBtr, hB]
-  -- 逐点 Grönwall：`g_last(s) ≤ L² f_j^* g_j(t')` 于 `U`
   let Jl : H.StageInterval (H.activeStage a) (H.activeStage s) :=
     ⟨H.activeStage s, H.activeStage_mono hat, le_rfl⟩
   have hfl : f Jl = Subtype.val := funext hlast
@@ -142,7 +108,6 @@ theorem survives_of_traced_ball_P6E (H : ObservedHistory.{u})
     rw [hmetric Jl s hsI hsdom, hmetric J t' ht'I hdom, localPullMetric_inner,
       localPullMetric_inner, hfl, mfderiv_subtype_val_apply] at hb
     exact hb.trans (mul_le_mul_of_nonneg_right hexp (metric_inner_self_nonneg _ _ _))
-  -- ball capture
   have hcompact : IsCompact
       (riemannianClosedBallOf (H.stageMetric (H.activeStage s) s) pU.val (L * ℓ)) :=
     (Geometry.Metric.isClosed_riemannianClosedBallOf _ _ _).isCompact
@@ -179,8 +144,6 @@ theorem survives_of_traced_ball_P6E (H : ObservedHistory.{u})
     rw [hrm, hmetric J t' ht'I hdom, normSq0S_metricRm04At_localPullMetric, hqz] at h1
     exact h1
 
-/-- **`backwardSurvivorDomain` 形（`_P6E`）**：`survives_of_traced_ball_P6E` 的前提下，`z` 是
-`backwardSurvivorMap j (activeStage s)` 在某个 `q ∈ backwardSurvivorDomain`、`q ∈ B_s(y, ρ)` 的值。 -/
 theorem survives_backwardSurvivorDomain_of_traced_ball_P6E (H : ObservedHistory.{u})
     (s : Icc (0 : ℝ) H.horizon) (y : (H.stageAt s).Carrier) {ρ θ K r ℓ : ℝ}
     (htr : H.isTracedRegion s y ρ θ K) (hK : 0 ≤ K) (hℓ : 0 < ℓ)
@@ -203,4 +166,4 @@ theorem survives_backwardSurvivorDomain_of_traced_ball_P6E (H : ObservedHistory.
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

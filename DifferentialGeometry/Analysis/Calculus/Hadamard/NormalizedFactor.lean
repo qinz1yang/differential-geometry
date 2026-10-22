@@ -12,8 +12,6 @@ namespace DifferentialGeometry.Analysis.Calculus.Hadamard
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
-/-- A smooth extension of the normalized positive-scale defining function.
-Its relation to a quotient requires the actual center condition `r = d a`. -/
 def normalizedFactor (d : V → ℝ) (dilation : ℝ) (a : V) (r : ℝ) (z : V) : ℝ :=
   1 + dilation * hadamardFactor (fun t : ℝ => d (a + t • z)) 0 (dilation * r)
 

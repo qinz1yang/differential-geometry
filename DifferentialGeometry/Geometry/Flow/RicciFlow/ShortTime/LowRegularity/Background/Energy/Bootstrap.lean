@@ -11,7 +11,7 @@ noncomputable section
 open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal NNReal InnerProductSpace
 
-namespace DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Analysis.Parabolic.QuasiLinear
@@ -45,7 +45,6 @@ noncomputable def deTurckRemainderSectionBackground (g g_bg : SmoothRiemannianMe
   deTurckSmoothRemainder (I := I) g g_bg
     (ccTensor02Symm (I := I) (M := M) g S) hδ_lt
     (gFibreOpBound_ccTensor02Symm (I := I) (M := M) g S hδ)
-
 
 structure BackgroundSmoothRicciDeTurckSolution (g g_bg : SmoothRiemannianMetric I M)
     (K : LowRegularityBoundParameters) (T : ℝ) where
@@ -291,6 +290,6 @@ theorem exists_uniform_jointly_smooth_ricciDeTurck_metric_solution (hDim : Modul
   exact exists_jointly_smooth_ricciDeTurck_metric_solution_of_spectral_solution (I := I) (M := M) g gBase K
     hsolveAt.bounds hT hT1 P
 
-end DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 end

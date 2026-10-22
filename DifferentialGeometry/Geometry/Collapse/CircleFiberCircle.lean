@@ -1,18 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.CircleFiberLocalModel
 import DifferentialGeometry.Topology.Manifold.OneManifold.CircleConsequences
 
-/-!
-# LC83: every fibre of the circle-fibre local model is a circle
-
-Blueprint 207A, LC83 (`prop:collapse-two-stratum-local`, A:25167–25199), last clause. On a complete
-Riemannian three-manifold, every fibre of `η : η⁻¹ B(0, 100) → B(0, 100)` from
-`circleFiber_local_model` is diffeomorphic to the circle: it is a compact connected regular fibre of
-codimension two, and the classification of compact connected 1-manifolds
-(`OneManifold.nonempty_circle_diffeomorph_regularFiber`, lane N1) identifies it with `Circle`.
-Together with `circleFiber_local_model` (properness, surjectivity, submersion, connected fibres,
-triviality over every `B(0, R)`, `R < 100`) this gives `η⁻¹ B(0, R) ≅ S¹ × B(0, R)`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -39,9 +27,6 @@ variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
-/-- **LC83, circle fibres.** Under the hypotheses of `circleFiber_local_model` on a three-manifold,
-every fibre of `η : η⁻¹ B(0, 100) → B(0, 100)` (with its regular-fibre manifold structure) is
-diffeomorphic to `Circle`. -/
 theorem circleFiber_local_model_circle (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm g)
     (hdim : Module.finrank ℝ E = 3)
     {p : M} {η : M → ℝ²} (hη : ContMDiffOn I 𝓘(ℝ, ℝ²) ∞ η (ball p 200))

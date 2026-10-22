@@ -139,7 +139,6 @@ theorem riemannianCurveVariation_comp_le_of_local [RegularSpace M] [RegularSpace
   · rw [Icc_eq_empty_of_lt (lt_of_not_ge hab)]
     simp
 
-
 theorem riemannianEDistOf_le_riemannianCurveVariation
     (g : SmoothRiemannianMetric I M) (γ : ℝ → M) {a b : ℝ} (hab : a ≤ b) :
     riemannianEDistOf g (γ a) (γ b) ≤ riemannianCurveVariation g γ a b := by
@@ -244,6 +243,5 @@ theorem riemannianCurveVariation_congr
   apply Finset.sum_congr rfl
   intro i hi
   rw [heq (p.2.2.2 i), heq (p.2.2.2 (i + 1))]
-
 
 end DifferentialGeometry.Geometry

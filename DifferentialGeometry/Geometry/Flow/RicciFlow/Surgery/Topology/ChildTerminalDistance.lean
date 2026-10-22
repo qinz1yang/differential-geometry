@@ -7,15 +7,15 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CollapseDeg
 import DifferentialGeometry.Geometry.Metric.DistancePullback
 
 attribute [local instance]
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.SmoothCutCapTransition.coreCharts
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.SmoothCutCapTransition.coreSmooth
+  DifferentialGeometry.RicciFlow.Surgery.Topology.SmoothCutCapTransition.coreCharts
+  DifferentialGeometry.RicciFlow.Surgery.Topology.SmoothCutCapTransition.coreSmooth
 
 noncomputable section
 
 open Set Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.GeometricCutoffRecord.ComparisonSupport
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord.ComparisonSupport
 
 universe u
 
@@ -78,9 +78,9 @@ private theorem exists_nhds_staticNeckPoint_eq_localCollapse (b : G.ChildBoundar
   rintro y ⟨w, hw, rfl⟩
   exact ⟨w, hw.1, rfl, K.rfs_whole_parent_map_staticNeckPoint_of_level_le b w hw.2.le⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.GeometricCutoffRecord.ComparisonSupport
+end DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord.ComparisonSupport
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.GeometricCutoffRecord.ComparisonSupport
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord.ComparisonSupport
 
 universe u
 
@@ -219,9 +219,9 @@ private theorem rfs_whole_parent_map_locallyConstant_of_mem_exterior
   intro y hy
   exact hy.trans (K.rfs_whole_parent_map_eq_tip_of_mem_exterior b hx).symm
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.GeometricCutoffRecord.ComparisonSupport
+end DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord.ComparisonSupport
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.GeometricCutoffRecord
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord
 
 universe u
 
@@ -258,9 +258,9 @@ theorem local_terminal_edist_comparison_iff_local_terminal_distance_control
     rw [(H.stage i.succ).edistOf_componentMetric]
     exact hdist y hy z hz hy' hz'
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.GeometricCutoffRecord
+end DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.GeometricCutoffRecord.ComparisonSupport
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord.ComparisonSupport
 
 universe u
 
@@ -292,9 +292,9 @@ private theorem mem_interior_childCore_range_or_collar (x : (G.Parent c).Carrier
   · obtain ⟨b, w, hw⟩ := Set.mem_iUnion.mp hx
     exact Or.inr ⟨b, w, hw⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.GeometricCutoffRecord.ComparisonSupport
+end DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord.ComparisonSupport
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.GeometricCutoffRecord.ComparisonSupport
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord.ComparisonSupport
 universe u
 variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffParameters}
   {G : GeometricCutoffRecord H i parameters}
@@ -468,9 +468,9 @@ private theorem exists_nhds_terminal_edist_le_of_core_interior (x : G.transition
     have hrr : r = ⟨z.1, hz'⟩ := Subtype.ext hrz
     simpa only [hqq, hrr] using hb
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.GeometricCutoffRecord.ComparisonSupport
+end DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord.ComparisonSupport
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.GeometricCutoffRecord.ComparisonSupport
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord.ComparisonSupport
 
 universe u
 
@@ -506,9 +506,9 @@ private theorem exists_nhds_terminal_edist_le_of_level_lt (b : G.ChildBoundary c
       Subtype.ext (congrArg (fun a : (G.Parent c).Carrier => a.1) hrz)
     exact (K.localCollapse_edist_le b q r).trans (by simpa only [hq, hr] using hdist q hqV r hrV)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.GeometricCutoffRecord.ComparisonSupport
+end DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord.ComparisonSupport
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.GeometricCutoffRecord.ComparisonSupport
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord.ComparisonSupport
 
 universe u
 
@@ -543,9 +543,9 @@ private theorem exists_nhds_terminal_edist_le_at_collar_level (b : G.ChildBounda
   rw [hconst y hy.1, hconst z hz.1, riemannianEDistOf_self]
   exact bot_le
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.GeometricCutoffRecord.ComparisonSupport
+end DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord.ComparisonSupport
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.GeometricCutoffRecord.ComparisonSupport
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord.ComparisonSupport
 
 universe u
 
@@ -576,9 +576,9 @@ private theorem exists_nhds_terminal_edist_le_on_collar (b : G.ChildBoundary c)
     rw [hp']
     exact K.exists_nhds_terminal_edist_le_at_collar_level b p.1
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.GeometricCutoffRecord.ComparisonSupport
+end DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord.ComparisonSupport
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.GeometricCutoffRecord
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord
 
 universe u
 
@@ -602,4 +602,4 @@ theorem local_terminal_edist_comparison
   (local_terminal_edist_comparison_iff_local_terminal_distance_control (G := G) Kc).mpr
     fun c => ComparisonSupport.rfs_whole_parent_map_localTerminalDistanceControl G (Kc c)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.GeometricCutoffRecord
+end DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord

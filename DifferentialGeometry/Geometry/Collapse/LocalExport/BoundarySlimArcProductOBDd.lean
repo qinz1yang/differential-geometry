@@ -1,21 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimStandardFibreOBDd
 
-/-!
-# The slim interval product over a base arc, in `W` (lane S-BD2d, suffix `_OBDd`), group G10b
-
-Lane O-BD1 (by S-BD2d), hlift, `SlimCutPieces74`. Over `W°` (interior atlas) the kernel
-`exists_standard_surface_interval_product_EFE` applies to the slim stage
-(`exists_slimSubmersion_OBDd`) and a standard whole fibre at `γ 0` (`exists_standardFibre_OBDd`);
-carried to `W` by the inclusion `val : W° → W` (a local diffeomorphism) the product is a smooth
-injective map `F × [0, 1] → W` with injective differential, over `γ`, onto the whole preimage
-`X₃ ∩ f₃⁻¹(γ [0, 1])` of the arc and onto the whole end fibres.
-
-* `BoundaryGaf02ChainE.image_val_preimage_slimF_OBDd`: `val '' (f₃⁻¹ S) = X₃ ∩ f₃⁻¹ S` over `B₃`;
-* `BoundaryGaf02ChainE.exists_arcProduct_OBDd`: the product over ANY smooth embedded base arc
-  `γ` of `B₃`, sphere or torus (the shape of `SphereArcExit74.F` / `TorusArcExit74.F`).
--/
-
-
 set_option autoImplicit false
 
 noncomputable section
@@ -23,10 +7,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Analysis DifferentialGeometry.Topology GC.GraphManifold
-  GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -56,7 +40,6 @@ namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-/-- Over `B₃` the `val`-image of a preimage of `f₃ ∘ val` is `X₃ ∩ f₃⁻¹ S`. -/
 theorem image_val_preimage_slimF_OBDd (dec : BoundaryActualDecompositionV2b C.toChain)
     {Sset : Set (BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count))}
     (hS : Sset ⊆ dec.bases.base 2) :
@@ -70,7 +53,6 @@ theorem image_val_preimage_slimF_OBDd (dec : BoundaryActualDecompositionV2b C.to
     exact ⟨⟨p, C.source_two_subset_pieceInterior_OBDd dec hp⟩, hpS, rfl⟩
 
 include C in
-/-- **The interval product carried from `W°` to `W`** (generic fibre model). -/
 theorem arcProduct_inW_OBDd (dec : BoundaryActualDecompositionV2b C.toChain)
     (P : ProperSmoothSurfaceSubmersion_EFE (𝓡 3) (W.pieceInterior ⊤)
       (dec.bases.base 2) (dec.bases.base 2))
@@ -122,7 +104,6 @@ theorem arcProduct_inW_OBDd (dec : BoundaryActualDecompositionV2b C.toChain)
     rw [h2, hPf, C.image_val_preimage_slimF_OBDd dec (singleton_subset_iff.2 hmem)]
 
 include C in
-/-- **The sphere / torus interval product over a base arc, in `W`.** -/
 theorem exists_arcProduct_OBDd (dec : BoundaryActualDecompositionV2b C.toChain)
     (P : ProperSmoothSurfaceSubmersion_EFE (𝓡 3) (W.pieceInterior ⊤)
       (dec.bases.base 2) (dec.bases.base 2))

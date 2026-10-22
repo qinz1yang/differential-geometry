@@ -2,7 +2,6 @@ import DifferentialGeometry.Analysis.Sobolev.HebeyBlock.NablaTensor.NablaTensorF
 import DifferentialGeometry.Analysis.Sobolev.HebeyBlock.FiberNorm.GramTwist
 import DifferentialGeometry.Analysis.Sobolev.HebeyBlock.ChartParallelTransportOpNorm.UniformChartBounds
 
-
 namespace DifferentialGeometry.Analysis.Sobolev.Tensor
 
 open Bundle DifferentialGeometry.Integral.Measure

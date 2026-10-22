@@ -7,16 +7,14 @@ open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology Set
-open Manifold GC.LongTime DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry.RicciFlow.Surgery.Topology Set
+open Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff ENNReal
 universe u
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-/-- **(S2)** C⁰ comparison from `buffer_error` (k = 0): on `B(x_i, 2n)`,
-`|ḡ(dφ v, dφ v) - h(v, v)| ≤ δ · h(v, v)`. -/
 theorem bufferedMap_metric_abs_le_S40 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {K : ℕ} (B : BufferedPersistentCores F K)
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ} (B : BufferedPersistentCores F K)
     (i : Fin B.count) (t : ℝ) (ht : B.start ≤ t) (p : (B.model i).Carrier)
     (hp : p ∈ riemannianBallOf (B.model i).metric (B.model i).basepoint
       (2 * (B.accuracy t)⁻¹))
@@ -44,7 +42,7 @@ theorem bufferedMap_metric_abs_le_S40 {P : OrientedThreeStage.{u}} {g : P.Metric
   exact hbound.trans (mul_le_mul_of_nonneg_right herr.le (metric_inner_self_nonneg _ _ _))
 
 theorem bufferedMap_metric_lower_S40 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {K : ℕ} (B : BufferedPersistentCores F K)
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ} (B : BufferedPersistentCores F K)
     (i : Fin B.count) (t : ℝ) (ht : B.start ≤ t) (p : (B.model i).Carrier)
     (hp : p ∈ riemannianBallOf (B.model i).metric (B.model i).basepoint
       (2 * (B.accuracy t)⁻¹))
@@ -57,7 +55,7 @@ theorem bufferedMap_metric_lower_S40 {P : OrientedThreeStage.{u}} {g : P.Metric}
   linarith
 
 theorem bufferedMap_metric_upper_S40 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {K : ℕ} (B : BufferedPersistentCores F K)
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ} (B : BufferedPersistentCores F K)
     (i : Fin B.count) (t : ℝ) (ht : B.start ≤ t) (p : (B.model i).Carrier)
     (hp : p ∈ riemannianBallOf (B.model i).metric (B.model i).basepoint
       (2 * (B.accuracy t)⁻¹))
@@ -69,9 +67,8 @@ theorem bufferedMap_metric_upper_S40 {P : OrientedThreeStage.{u}} {g : P.Metric}
   have h := (abs_le.mp (bufferedMap_metric_abs_le_S40 B i t ht p hp v)).2
   linarith
 
-/-- The closed `h`-ball of radius `R ≤ n` around `y ∈ B(x_i, n)` lies in `B(x_i, 2n)`. -/
 theorem closedBall_subset_buffer_S40 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {K : ℕ} (B : BufferedPersistentCores F K)
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ} (B : BufferedPersistentCores F K)
     (i : Fin B.count) (t : ℝ) (ht : B.start ≤ t) (y : (B.model i).Carrier)
     (hy : y ∈ riemannianBallOf (B.model i).metric (B.model i).basepoint (B.accuracy t)⁻¹)
     {R : ℝ} (hRn : R ≤ (B.accuracy t)⁻¹) :
@@ -88,9 +85,8 @@ theorem closedBall_subset_buffer_S40 {P : OrientedThreeStage.{u}} {g : P.Metric}
   have : (B.accuracy t)⁻¹ + (B.accuracy t)⁻¹ = 2 * (B.accuracy t)⁻¹ := by ring
   rwa [this] at h3
 
-/-- **(S2 + S3)** First exit without a `hlower` hypothesis. -/
 theorem bufferedMap_ball_subset_image_S40 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {K : ℕ} (B : BufferedPersistentCores F K)
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ} (B : BufferedPersistentCores F K)
     (i : Fin B.count) (t : ℝ) (ht : B.start ≤ t) (y : (B.model i).Carrier)
     (hy : y ∈ riemannianBallOf (B.model i).metric (B.model i).basepoint (B.accuracy t)⁻¹)
     {R : ℝ} (hR : 0 < R) (hRn : R ≤ (B.accuracy t)⁻¹) (hδ : B.accuracy t < 1) :
@@ -122,4 +118,4 @@ theorem bufferedMap_ball_subset_image_S40 {P : OrientedThreeStage.{u}} {g : P.Me
     rw [div_inv_eq_mul]
   rwa [hRL] at hcap
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

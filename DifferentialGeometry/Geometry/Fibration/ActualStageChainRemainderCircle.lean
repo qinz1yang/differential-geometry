@@ -3,33 +3,13 @@ import DifferentialGeometry.Geometry.Fibration.ActualStageChainCircleCover
 import DifferentialGeometry.Geometry.Fibration.ActualSlimDerivativeComparison
 import DifferentialGeometry.Geometry.Fibration.ActualReplacementExclusions
 
-/-!
-# FDC03, first clause: the actual remainder `M₃` lies in GAF07's circle region `X₁`
-
-Blueprint `master207B.tex`, FDC03 (B:7285–7335: "`M₃ = M₂ ∖ int_{M₂} M^edge ⊂ X₁`"; coverage proof:
-every point is zero-stratum (then in `int Z`), in a slim region (then in `int_{M₁} M^slim`), in a
-circle covering ball (then in `X₁`, GAF07) or in the interior of the edge piece). With the ACTUAL
-pieces — ZSP02's `Z` (this lane's G1), ZSP04's `M^slim(K₃)` (lane C14-ZSP35d, this lane's G8 slim
-exclusion), `M₂ = M₁ ∖ int_{M₁} M^slim`, the edge piece `A = M₂ ∩ V ∩ {∃ k, v_k(E) = R_k,
-|u_k(E)| < 4ΔR_k}` (FDC04's) and `M₃ = M₂ ∖ int_{M₂} A` — every point of `M₃` lies in
-`X₁ = (π₁E)⁻¹(W₁ ∩ R₁)`:
-
-* `Gaf02ChainEJA.remainder_subset_X₁_EFC` (kernel, any `M₂` avoiding the zero stratum and the slim
-  regions, any `A ⊇ M₂ ∩ X₂°`): lane C14-FDCb's coverage `fdc03_coverage_FDC` and
-  `circle_ball_mem_X₁_FDC`; slim balls `B(j, 2Δρ_j)` lie in the regions `{d < 9Δρ_j, |η_j| < 10Δ}`
-  (`SlimCentre.abs_coord_sub_le_SGP2`, `coord_self_FDC1`); `int X₂° ∩ M₂ ⊆ int_{M₂} A`.
-* `Gaf02ChainE.not_zero_of_mem_M1_EFC`: a point of the actual `M₁` is not zero-stratum (LPA05's
-  tenth-radius cover against ZSP02's `(.381 − e)R` far-field, `e < 1/40`).
-* `fdc03_remainder_subset_X₁_C14Z_EFC` (final family): the statement for the actual pieces.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -51,9 +31,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
 
 namespace Gaf02ChainE
 
-/-- **The actual `M₁` avoids the zero stratum**: a point `q ∉ int ⋃_k Z_k` is not zero-stratum
-(LPA05 puts a zero-stratum point in `B(z, R_z/10)`, ZSP02 puts `q` outside `B(z, (.381 − e)R_z)`,
-`e < 1/40`). -/
 theorem not_zero_of_mem_M1_EFC
     {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz} (Ĉ : Gaf02ChainE P Kj Ξ Γ S eg c cw) (hεr : εr < 1 / 2) {q : X}
@@ -77,10 +54,6 @@ end Gaf02ChainE
 
 namespace Gaf02ChainEJA
 
-/-- **FDC03's remainder lies in `X₁`** (kernel): for `M₂` avoiding the zero stratum and every
-slim region `{d(·, k) < 9Δρ_k, |η_k| < 10Δ}`, and any `A ⊇ M₂ ∩ X₂°`
-(`X₂° = {T < 4Δ} ∩ {∃ k, v_k(E) = R_k, |u_k(E)| < 4ΔR_k}`), every point of `M₂ ∖ int_{M₂} A` has
-`π₁E ∈ W₁ ∩ R₁` (`σc ≤ 1/2`, `0 ≤ γ ≤ 3/4`). -/
 theorem remainder_subset_X₁_EFC {cadj : ℝ}
     {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz} (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj) (hσc : σc ≤ 1 / 2) (hγ : 0 ≤ γ)

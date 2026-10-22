@@ -85,7 +85,6 @@ theorem exists_continuousOn_representative_of_parameterDerivative_forcing_lift
     simpa only [K, ContinuousLinearMap.piLpMap_apply,
       ← tensorHsInclusion_trans_apply] using hi
 
-
 theorem exists_timeL2_tensorHsInclusion_eq_of_parameterSecondDerivative_forcing_lift
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     {T : ℝ} (hT : 0 < T)

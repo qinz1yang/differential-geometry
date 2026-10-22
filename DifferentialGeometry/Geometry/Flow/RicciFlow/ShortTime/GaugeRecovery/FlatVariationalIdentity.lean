@@ -10,17 +10,17 @@ import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothInSpace.Covaria
 import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothDependence.GlobalClosedManifold
 import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothInSpace.FlowRealisation.LocalChart
 import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.VariationalEquation.FlatPairedResidual
+
 open DifferentialGeometry.Geometry.Curvature
 
-
 open DifferentialGeometry.Geometry.Connection
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle
 open scoped Manifold ContDiff NNReal ENNReal Topology BigOperators
 open DifferentialGeometry.Analysis.ODE
-open DifferentialGeometry.PDE.DeTurck
-open DifferentialGeometry.PDE.RicciFlow.Pullback
+open DifferentialGeometry.RicciFlow.DeTurck
+open DifferentialGeometry.RicciFlow.Pullback
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
 
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
@@ -200,4 +200,4 @@ theorem flat_value_jet_identity
   flatVariationalIdentity_eq_rawFderiv_add_movingTrivCorrection (I := I) X Φ_fam t x v T' P'
     hflat hodejet hRdiff hCdiff
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

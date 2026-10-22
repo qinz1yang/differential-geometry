@@ -3,10 +3,10 @@ import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.LieC
 import DifferentialGeometry.Geometry.Connection.ChartBridge.Curvature.BasisIdentityOffCenter
 import DifferentialGeometry.Analysis.Parabolic.DeTurckLinearization.LieDerivative.ChartFrame
 import DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.RHS.Defs
+
 open DifferentialGeometry.Geometry.Operator
 
 noncomputable section
-
 
 open Bundle Set Matrix
 open scoped Manifold Topology ContDiff BigOperators Matrix
@@ -19,7 +19,7 @@ namespace DeTurckCoefficients
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.DivergenceTheorem
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.DeTurck.DeTurckLinearization
+open DifferentialGeometry.RicciFlow.DeTurck.DeTurckLinearization
 
 section NormedSpaceModel
 
@@ -58,16 +58,16 @@ theorem deTurckRicciRHS_chartBasisVecFiber_eq_chartDeTurckRicciRHS
     (g g_bg : SmoothRiemannianMetric I M) (α : M)
     (i k : Fin (Module.finrank ℝ E)) {x : M}
     (hx : x ∈ DifferentialGeometry.Geometry.Connection.chartLeviCivitaGoodSet (I := I) α) :
-    DifferentialGeometry.PDE.RicciFlow.deTurckRicciRHS (I := I) g_bg g x
+    DifferentialGeometry.RicciFlow.deTurckRicciRHS (I := I) g_bg g x
           (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x)
           (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k x) =
       chartDeTurckRicciRHS (I := I) g g_bg α i k (extChartAt I α x) := by
   classical
-  rw [DifferentialGeometry.PDE.RicciFlow.deTurckRicciRHS_apply]
+  rw [DifferentialGeometry.RicciFlow.deTurckRicciRHS_apply]
   rw [DifferentialGeometry.Geometry.Connection.ricciTensor_chartBasisVec_alpha_eq
       (I := I) g α i k hx]
-  rw [← DifferentialGeometry.PDE.DeTurck.chartLieDerivMetricMatrix_eq_lieDerivMetric_chartBasis
-      (I := I) g (DifferentialGeometry.PDE.DeTurck.deTurckVF (I := I) g g_bg) α i k x hx]
+  rw [← DifferentialGeometry.RicciFlow.DeTurck.chartLieDerivMetricMatrix_eq_lieDerivMetric_chartBasis
+      (I := I) g (DifferentialGeometry.RicciFlow.DeTurck.deTurckVF (I := I) g g_bg) α i k x hx]
   rw [chartLieDerivMetricMatrix_deTurckVF_eq_chartLieDeTurckComp (I := I) g g_bg α i k hx]
   rw [chartDeTurckRicciRHS_def]
 

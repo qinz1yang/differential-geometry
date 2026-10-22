@@ -9,56 +9,43 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6CeilHnSpecCH
 
 set_option autoImplicit false
 
-/-!
-[CEILHN2：自 `P6GapJFCwwCHN.lean` 机械克隆]
-# CHN G1c：JF (CWW) producer 在显式 csHN / ctHN 处
-
-CEIL-HN 孪生（O-CH11-CEILHN，后缀 `_CHN`）：自 `P6GapJFCwwP6HN.lean` 机械克隆
-（生成器 `build-logs/scratch/CEILHN/gen/clone.py`），ceiling 常数换 HN 扩展。
--/
-
 noncomputable section
 open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold NNReal Topology ContDiff ENNReal
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
-open GC.LongTime.Ch11 (p6CoarseC_C11GT6 p6CoarseC_eq_C11GT6 p6FineEta_C11GT6 p6FineEta_pos_C11GT6
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.LongTime (p6CoarseC_C11GT6 p6CoarseC_eq_C11GT6 p6FineEta_C11GT6 p6FineEta_pos_C11GT6
   p6FineEta_le_C11GT6)
 namespace ObservedHistory
-open GC.LongTime.Ch11 (p6CoarseCH2_CH2 one_le_p6CoarseCH2_CH2 p6CoarseC_le_p6CoarseCH2_CH2)
+open DifferentialGeometry.RicciFlow.LongTime (p6CoarseCH2_CH2 one_le_p6CoarseCH2_CH2 p6CoarseC_le_p6CoarseCH2_CH2)
 
-/-- **JF producer 的 (CWW) 孪生（`_P6HN`，PROVISIONAL[OPEN `hJ11F`、`hJ15F`、`hOpenFJ′`、先验 TDS]）**：
-KT2c `hgapJF_loc_of_producers_P6KT2c` 逐字，改动：(i) `hOpenFJ` 的 cap-window 合取（final CWS diag + hsepF）删去，
-由 G9 `hnotK_final_cww_P6HN` 在本定理选的 records 上付；(ii) `hOpenFJ` 的 J6 因子 `n+1` 加强为
-`max (n+1) (Cb n)⁻¹`（G10 `birth_on_tail_of_recent_P6HN` 同机制供给）；(iii) diagonal 档换 G9 的
-`(Cb Rn ζ δ₀ m₀)`（Ctime₀ 之后取），T₀ 阈值随之为 ∃ `Tmin`；(iv) 常数约束 `Cs ≤ C1, C2`、`CtHN ≤ Ctime`。 -/
 theorem hgapJF_loc_of_producers_cww_P6HN_CH2 {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
-    0 < GC.LongTime.Ch11.ctHN_CH2.{u} ε ∧ 1 ≤ GC.LongTime.Ch11.csHN_CH2.{u} ε ∧ ∀ Ctime₀ : ℝ≥0,
+    0 < DifferentialGeometry.RicciFlow.LongTime.ctHN_CH2.{u} ε ∧ 1 ≤ DifferentialGeometry.RicciFlow.LongTime.csHN_CH2.{u} ε ∧ ∀ Ctime₀ : ℝ≥0,
     ∃ (Cb Rn ζ δ₀ : ℕ → ℝ) (m₀ : ℕ → ℕ),
       (∀ n, 0 < Cb n ∧ Cb n ≤ 1 / ((n : ℝ) + 1) ^ 2) ∧
       (∀ n, 0 < ζ n ∧ ζ n ≤ 1 / ((n : ℝ) + 1)) ∧
       (∀ n, 0 < δ₀ n ∧ δ₀ n ≤ 1 / ((n : ℝ) + 1)) ∧
       (∀ n : ℕ, (n : ℝ) + 1 ≤ Rn n) ∧ (∀ n : ℕ, n + 2 ≤ m₀ n) ∧
     ∀ {P : OrientedThreeStage.{u}} {g : P.Metric}
-      {F : GC.Interface.RawSurgery P g} {q : CutoffParameters} {C1 C2 : ℝ} {Ctime : ℝ≥0},
-      GC.LongTime.Ch11.csHN_CH2.{u} ε ≤ C1 → GC.LongTime.Ch11.csHN_CH2.{u} ε ≤ C2 →
-        GC.LongTime.Ch11.ctHN_CH2.{u} ε ≤ Ctime →
+      {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {C1 C2 : ℝ} {Ctime : ℝ≥0},
+      DifferentialGeometry.RicciFlow.LongTime.csHN_CH2.{u} ε ≤ C1 → DifferentialGeometry.RicciFlow.LongTime.csHN_CH2.{u} ε ≤ C2 →
+        DifferentialGeometry.RicciFlow.LongTime.ctHN_CH2.{u} ε ≤ Ctime →
     (AntitoneOn q.neckRadius (Ici 0)) →
     (Tendsto q.delta atTop (𝓝 0)) →
-    ∀ (records : GC.LongTime.Ch11.CutoffRecords_C11S F q),
+    ∀ (records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords_C11S F q),
     (∀ (D ε : ℝ) (m : ℕ), 0 < ε → ∃ T : ℝ, ∀ k, ∃ p : CutoffParameters,
       p.delta = q.delta ∧ p.neckRadius = q.neckRadius ∧ p.fixed = q.fixed ∧
       p.recenterConstant = q.recenterConstant ∧ D ≤ p.modelRadius ∧ p.modelAccuracy ≤ ε ∧
       m ≤ p.modelOrder ∧ ∃ rs : ∀ i : Fin (F.tower.history k).eventCount,
         T ≤ (F.tower.history k).time i.succ →
         GeometricCutoffRecord (F.tower.history k).toHistory i p,
-      (∀ i hi b, GC.LongTime.Ch11.linkedCanonicalWindow_C11E ((rs i hi).static b)) ∧
+      (∀ i hi b, DifferentialGeometry.RicciFlow.LongTime.linkedCanonicalWindow_C11E ((rs i hi).static b)) ∧
       ∀ i hi, (rs i hi).nominalRadius = (records k i).nominalRadius ∧
         (rs i hi).delta = (records k i).delta ∧
         (rs i hi).order = (records k i).order ∧
@@ -67,7 +54,7 @@ theorem hgapJF_loc_of_producers_cww_P6HN_CH2 {ε : ℝ} (hε : 0 < ε) (hε' : �
         ∀ (b) (z : ThreeBall),
           ((rs i hi).static b).inclusion (((rs i hi).static b).witness.cap z) =
             ((records k i).static b).inclusion (((records k i).static b).witness.cap z)) →
-    (GC.LongTime.Ch11.TimeDerivativeSupply_C11E F q.neckRadius Ctime₀) →
+    (DifferentialGeometry.RicciFlow.LongTime.TimeDerivativeSupply_C11E F q.neckRadius Ctime₀) →
     ∀ {a₀ : ℝ}, 0 < a₀ →
     (∀ n x, InFixedHamiltonIveyRegion ((F.tower.history n).initialMetric 0) a₀ x ∧
       -3 / a₀ ≤ metricScalarAt ((F.tower.history n).initialMetric 0) x) →
@@ -77,8 +64,8 @@ theorem hgapJF_loc_of_producers_cww_P6HN_CH2 {ε : ℝ} (hε : 0 < ε) (hε' : �
     HnOpenFJ_P6HN F q ε C1 C2 Ctime a₀ T₀ Qt Cb →
     hgapJF_loc_P6KT2 F q ε C1 C2 Ctime T₀ Qt := by
   obtain ⟨hCtHN, hCs, hG9⟩ := RetainedCoreHistory.hnotK_final_cww_at_CH2.{u} hε hε'
-  generalize GC.LongTime.Ch11.ctHN_CH2.{u} ε = CtHN at hCtHN hG9 ⊢
-  generalize GC.LongTime.Ch11.csHN_CH2.{u} ε = Cs at hCs hG9 ⊢
+  generalize DifferentialGeometry.RicciFlow.LongTime.ctHN_CH2.{u} ε = CtHN at hCtHN hG9 ⊢
+  generalize DifferentialGeometry.RicciFlow.LongTime.csHN_CH2.{u} ε = Cs at hCs hG9 ⊢
   refine ⟨hCtHN, hCs, fun Ctime₀ => ?_⟩
   obtain ⟨Cb, Rn, ζ, δ₀, m₀, hCbb, hζb, hδb, hRnb, hm₀b, hmain⟩ := hG9 Ctime₀
   refine ⟨Cb, Rn, ζ, δ₀, m₀, hCbb, hζb, hδb, hRnb, hm₀b, ?_⟩
@@ -96,7 +83,6 @@ theorem hgapJF_loc_of_producers_cww_P6HN_CH2 {ε : ℝ} (hε : 0 < ε) (hε' : �
     hOpenFJ A hA ind Tno pTo r hr hlate htime hsmallo hvolo aSeed haT hclock h1 hsm
     hT₀l    seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hroomT hradii hQρ
     hroom hball hdistσ hfin hlt
-  -- D-7：records / J4 / J5 / J8 取 KNOM 的一次 `choose_spec`（固定档 ζ = δ₀ = 1/(n+1)、Rn = n+1、m₀ = n+2）
   obtain ⟨p, recordsK, hcan, hδo, hacco, hrado, hordo, -, hJ8, -, -, -⟩ :=
     Classical.choose_spec (diagonalPack_nom_CXKN (H := F.tower.history) records
       Cb Rn ζ δ₀ m₀ hCbb
@@ -134,13 +120,13 @@ theorem hgapJF_loc_of_producers_cww_P6HN_CH2 {ε : ℝ} (hε : 0 < ε) (hε' : �
     (fun n => (Ho n).hcanK_rescale_P6X3 (hc n) (recordsK n) (hcan n))
     (fun n => (Ho n).hδF_rescale_P6X3 (hc n) (hδo n)) hacco hrado hordo hQs
     (fun n => (Ho n).eventSlabsDerivT_rescale_P6KT (hc n)
-      (GC.LongTime.Ch11.hslabKT_of_supply_P6KT2 hTD le_rfl hanti (fun t ht => q.neckRadius_pos t ht)
+      (DifferentialGeometry.RicciFlow.LongTime.hslabKT_of_supply_P6KT2 hTD le_rfl hanti (fun t ht => q.neckRadius_pos t ht)
         ind (fun n => max (((n : ℝ) + 1) / c n) (q.neckRadius (Tno n) ^ 2)⁻¹)
         (fun n => (Tno n : ℝ)) (fun _ => le_max_right _ _) n))
     (fun n hK => (Ho n).derivativeBoundBefore_finalSlab_min_rescale_P6KT (hc n)
       (tK := (Tno n : ℝ))
-      (fun hK' => GC.LongTime.Ch11.finalSlabDerivT_of_supply_P6KT hTD le_rfl (ind n)
-        (fun _ ht0 htK => GC.LongTime.Ch11.ceil_of_antitone_P6KT2 hanti
+      (fun hK' => DifferentialGeometry.RicciFlow.LongTime.finalSlabDerivT_of_supply_P6KT hTD le_rfl (ind n)
+        (fun _ ht0 htK => DifferentialGeometry.RicciFlow.LongTime.ceil_of_antitone_P6KT2 hanti
           (fun t ht => q.neckRadius_pos t ht) (le_max_right _ _) ht0 htK.le) hK') hK)
     hbirthK (fun n => (Ho n).hbirthA_rescale_P6X3 (hc n) (recordsK n) (hJ8 n)) hsel
   obtain ⟨κd, hκd, hvolO⟩ :=
@@ -153,7 +139,6 @@ theorem hgapJF_loc_of_producers_cww_P6HN_CH2 {ε : ℝ} (hε : 0 < ε) (hε' : �
     hT₀l    seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hroomT hradii hQρ
     hroom hball hdistσ hfin hlt
     p recordsK hcan hδ hacc hrad hord hJ8 hJ6
-  -- 重标度窗口 HI（年龄 `0 + τ`）⇐ 原尺度 records + 初始 HI（同 jointD 映射）
   have hpin : ∀ n (τ' : Icc (0 : ℝ) (Kh n).horizon) (x : ((Kh n).stageAt τ').Carrier),
       InFixedHamiltonIveyRegion ((Kh n).stageMetric ((Kh n).activeStage τ') τ') (0 + τ') x :=
     fun n => (Ho n).toHistory.hpin_rescale_P6X3 (hc n) (records (ind n)) ha₀ (hHI (ind n))
@@ -178,7 +163,6 @@ theorem hgapJF_loc_of_producers_cww_P6HN_CH2 {ε : ℝ} (hε : 0 < ε) (hε' : �
     have ha1 : (1 : ℝ) ≤ (σ n : ℝ) - T / R n := (h1 n).trans hn
     calc (1 : ℝ) ≤ R n * 1 := by linarith [hR1 n]
       _ ≤ R n * ((σ n : ℝ) - T / R n) := mul_le_mul_of_nonneg_left ha1 (by linarith [hR1 n])
-  -- event `hclosG` ⇐ J16 `hscalU` + first exit（同 jointD）
   have hclosG := hclosG_of_firstExit_P6M4 Kh Tn aSeed σ haT hsT has pT seedTrace y R L hRpos
     (fun _ => 1) hL hsm hclock hRr1 hwin hlateR le_rfl hpin hJ16
   refine ⟨Ctime₀, Phi, fun n => c n * max (((n : ℝ) + 1) / c n) (q.neckRadius (Tno n) ^ 2)⁻¹,
@@ -195,16 +179,16 @@ theorem hgapJF_loc_of_producers_cww_P6HN_CH2 {ε : ℝ} (hε : 0 < ε) (hε' : �
     fun n hK => (Ho n).phiAlmostNonnegative_finalSlab_rescale_P6WR2 hphi (hc n) (records (ind n))
       ha₀ (hHI (ind n)) (le_max_left _ _) hK,
     fun n => (Ho n).eventSlabsDerivT_rescale_P6KT (hc n)
-      (GC.LongTime.Ch11.hslabKT_of_supply_P6KT2 hTD le_rfl hanti (fun t ht => q.neckRadius_pos t ht)
+      (DifferentialGeometry.RicciFlow.LongTime.hslabKT_of_supply_P6KT2 hTD le_rfl hanti (fun t ht => q.neckRadius_pos t ht)
         ind (fun n => max (((n : ℝ) + 1) / c n) (q.neckRadius (Tno n) ^ 2)⁻¹)
         (fun n => (Tno n : ℝ)) (fun _ => le_max_right _ _) n),
     fun n hK => (Ho n).derivativeBoundBefore_finalSlab_min_rescale_P6KT (hc n)
       (tK := (Tno n : ℝ))
-      (fun hK' => GC.LongTime.Ch11.finalSlabDerivT_of_supply_P6KT hTD le_rfl (ind n)
-        (fun _ ht0 htK => GC.LongTime.Ch11.ceil_of_antitone_P6KT2 hanti
+      (fun hK' => DifferentialGeometry.RicciFlow.LongTime.finalSlabDerivT_of_supply_P6KT hTD le_rfl (ind n)
+        (fun _ ht0 htK => DifferentialGeometry.RicciFlow.LongTime.ceil_of_antitone_P6KT2 hanti
           (fun t ht => q.neckRadius_pos t ht) (le_max_right _ _) ht0 htK.le) hK') hK,
     fun n => max_le (h1 n) (by rw [div_le_iff₀ (hc n)]; linarith [hT₀l n]),
     hCWS, ⟨κd, hκd, hvolK_of_orig_P6CK (Ho := Ho) (c := c) hc σ y R hRpos hvolO⟩,
     ⟨1, one_pos, hpinL⟩, hdistQ, ⟨κ, ρV, hκ, hρV, hκR, hκRF⟩, hclosG, hclosGF⟩
 end ObservedHistory
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -40,7 +40,7 @@ theorem simplyConnectedSpace_of_sphere_frontier
     rw [frontier, hK, interior_interior, ← hKclosed.frontier_eq, hfront]
   have hcomponent : connectedComponentIn (range e)ᶜ x = interior K := by
     rw [← hfronti]
-    exact DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.connectedComponentIn_compl_frontier_eq
+    exact DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.connectedComponentIn_compl_frontier_eq
       hconn isOpen_interior hx
   have himage : Subtype.val '' connectedComponent (⟨x, hxavoid⟩ : ((range e)ᶜ : Set M)) = interior K :=
     (connectedComponentIn_eq_image hxavoid).symm.trans hcomponent

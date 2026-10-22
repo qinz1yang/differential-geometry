@@ -5,11 +5,6 @@ import DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality.Var
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorMetric
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
 
-/-!
-Actual native interior angular covariant pairings equal the same genuine pole pairings.
-The original point matching is differentiated on real joint opens and a chart local isometry.
--/
-
 set_option autoImplicit false
 
 noncomputable section

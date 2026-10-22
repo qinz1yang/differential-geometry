@@ -1,14 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.RadialFunctionAtScale
 
-/-!
-# Consumer of LC30 at scale `R`: the LC55 radial-function hypotheses
-
-With LC55's numerical choices (function error `1/80`, Lipschitz difference `1/64`), LC30 at scale
-`R` gives, on the normalized manifold `(M, R⁻¹ d)`, a function `ζ` with `|ζ - d_p| < 1/80`,
-`ζ - d_p` `(1/64)`-Lipschitz, and `ζ` smooth on an open set containing the collar
-`{3/4 < d_p < 5/4}`: exactly the radial-function hypotheses of `point_distance_core_isotopy`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -16,7 +7,7 @@ noncomputable section
 open Bundle Manifold Set Real
 open scoped Topology ContDiff Manifold NNReal
 open DifferentialGeometry.Geometry.Riemannian
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -29,8 +20,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [m : MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [SigmaCompactSpace M]
   [CompleteSpace M]
 
-/-- **Consumer of `exists_radialFunction_of_kleinerLottApprox_at_scale`.** The LC55 radial-function
-hypotheses (errors `1/80`, `1/64`, smoothness near the collar) at scale `R`. -/
 theorem exists_point_distance_core_function_at_scale (g : SmoothRiemannianMetric I M)
     (hmetric : ∀ a b, riemannianEDistOf g a b = ENNReal.ofReal (dist a b))
     {p : M} {R : ℝ} (hR : 0 < R) {C : Type*} [MetricSpace C] {o : C} {δ : ℝ}

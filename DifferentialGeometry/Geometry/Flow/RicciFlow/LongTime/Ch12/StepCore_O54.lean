@@ -8,18 +8,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HCX3ExtV4_S120
 
 set_option autoImplicit false
 
-/-! # CH12-O54 G2: one P2 step (GA + hCX3ext v4 + comparison_O46) and the GOOD transport (GC)
-
-* `exists_ckAtlas_cover_O54`: every compact set is covered by a finite `CkAtlas_S15`.
-* `step_core_O54`: for `(ε, R, k)` there are `R₂ δ ρ m` such that every track endpoint `f` and anchor
-  `φ` (both `δ`-close at order `m` on `B(bp, 2R₂+2)` / `B(y₀, 8R₂+8)`, `f bp = φ y₀`) give an
-  isometry `e` with `edist (e bp) y₀ < ρ` and an isotopy `E` with every non-GOOD conjunct of P2 v4
-  (support `B(4R)`, speed `ε`, ckErr `≤ ε` at every point, endpoint `f ∘ E 1 = φ ∘ e` on `B(2R)`).
-  Radii: `D = cB(5R/2) ⊆ D1 = cB(3R) ⊆ D2 = cB(7R/2) ⊆ V = B(4R) ⊆ D' = cB(4R)`; the comparison
-  is run on `D'` so that its open set contains hCX3ext's `O ⊆ V` (FINDING F3: `hCX3ext_v4_S120`;
-  hchart = `hchart_S112`).
-* `step_good_O54` (GC): the anchor's GOOD on `B(y₀, 4β⁻¹)` transports to `φ ∘ e` on `B(bp, 2β⁻¹)`. -/
-
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.CheegerGromovCompactness
@@ -28,7 +16,7 @@ open scoped Manifold ContDiff ENNReal
 
 universe u
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 theorem exists_ckAtlas_cover_O54 {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {Hm : Type*} [TopologicalSpace Hm] {I : ModelWithCorners ℝ E Hm} [I.Boundaryless]
@@ -52,7 +40,6 @@ theorem exists_ckAtlas_cover_O54 {E : Type*} [NormedAddCommGroup E] [NormedSpace
   refine mem_iUnion.2 ⟨t.equivFin ⟨x, hx⟩, ?_⟩
   simpa [CkAtlas_S15.U, U] using hyx
 
-/-- GC: GOOD transport through an isometry `e` with `edist (e bp) y₀ < ρ ≤ 2β⁻¹`. -/
 theorem step_good_O54 (H : FiniteVolumeHyperbolicModel.{u})
     {N : Type u} [TopologicalSpace N] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N]
     [IsManifold (𝓡 3) ∞ N] (gN : SmoothRiemannianMetric (𝓡 3) N) (c : ℝ) (hc : 0 < c)
@@ -96,7 +83,6 @@ open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Riemannian
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
 
-/-- One P2 step on `H` (all conjuncts of P2 v4 except GOOD), from GA, hCX3ext v4 and comparison. -/
 theorem step_core_O54
     (hHG06 : ∀ (H : FiniteVolumeHyperbolicModel.{u}) (o : H.Carrier) (η : ℝ), 0 < η →
       ∃ ξ : ℝ, 0 < ξ ∧ ∃ n : ℕ, ξ = 1 / ((n : ℝ) + 1) ∧ η⁻¹ < ξ⁻¹ ∧
@@ -256,4 +242,4 @@ theorem step_core_O54
 
 end CX3
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

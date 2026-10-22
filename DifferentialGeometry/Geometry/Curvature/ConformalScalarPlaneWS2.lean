@@ -7,20 +7,6 @@ import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.GreenIdentity
 import DifferentialGeometry.Geometry.Curvature.StabilityConformalWS2
 import DifferentialGeometry.Geometry.MinimalSurface.Variation.UnitNormalWS2
 
-/-!
-# S-W-STAB-2 G4：共形盘标量曲率的平面公式 `scalarCurv gN = −Δ(log λ)/λ`
-
-`N ⊆ ℂ` 开，`gN = g.pullback (U|_N)`、`U` 共形（`gN = λ|dz|²`，`λ = diskMapConformalCoefficient g U > 0`）：
-
-* `laplacian_euclidean_complex_WS2`：`ℂ` 上平坦度量的 Laplace–Beltrami = `Laplacian.laplacian`；
-* `scalarCurv_pullback_conformal_WS2`：`scalarCurv gN q = −Δ(log λ)(q)/λ(q)`
-  （`gN = conformalMetric ((euclid).restrictOpen N) (½ log λ)`，
-  `scalarCurv_conformalMetric_of_finrank_eq_two`，
-  平坦度量标量曲率 0，`laplacian_restrictOpen_of_contMDiffAt`）；
-* `IsMorreyDisk.stability_inequality_conformal_planar_WS2`：G1/G2 的 `VJ ≤ K_Σ − R/2` 换成平面形式
-  `VJ z ≤ −Δ(log λ)(z)/(2λ(z)) − R(U z)/2`。
--/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -37,7 +23,6 @@ theorem trace_complex_WS2 (L : ℂ →L[ℝ] ℂ) :
   rw [LinearMap.trace_eq_matrix_trace ℝ Complex.basisOneI]
   simp [Matrix.trace, Fin.sum_univ_two, LinearMap.toMatrix_apply]
 
-/-- flat Laplace–Beltrami on ℂ = standard Laplacian. -/
 theorem laplacian_euclidean_complex_WS2 {F : ℂ → ℝ} {z : ℂ} (hF : ContDiffAt ℝ 2 F z) :
     laplacian (LeviCivita (euclideanMetric ℂ)) (euclideanMetric ℂ) F z =
       Laplacian.laplacian F z := by
@@ -95,7 +80,6 @@ theorem laplacian_euclidean_complex_WS2 {F : ℂ → ℝ} {z : ℂ} (hF : ContDi
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-/-- `ℂ` 上平坦度量的标量曲率为零（`Geometry.euclideanMetric ℂ` 版）。 -/
 theorem metricScalarAt_euclideanMetric_complex_WS2 (z : ℂ) :
     metricScalarAt (euclideanMetric ℂ) z = 0 := by
   have h : euclideanMetric ℂ = DifferentialGeometry.euclideanMetric (E := ℂ) := by
@@ -105,7 +89,6 @@ theorem metricScalarAt_euclideanMetric_complex_WS2 (z : ℂ) :
   rw [h]
   exact euclideanMetric_scalarCurvature z
 
-/-- **G4 核心.**  共形盘 `gN = λ|dz|²` 的标量曲率的平面公式。 -/
 theorem scalarCurv_pullback_conformal_WS2 (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {U : ℂ → M}
     (N : TopologicalSpace.Opens ℂ)
     (hUN : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ (fun q : N => U q))
@@ -168,8 +151,6 @@ section MorreyPlanarK
 
 variable [FiniteDimensional ℝ E] [T3Space M]
 
-/-- **G4 `IsMorreyDisk` 平面 `K_Σ` 形式.**  G2 的 `ν`-free 共形 stability，`VJ ≤ K_Σ − R/2` 里的
-`K_Σ` 换成平面公式：`VJ z ≤ −Δ(log λ)(z)/(2λ(z)) − R(U z)/2`，`z ∈ N`。 -/
 theorem IsMorreyDisk.stability_inequality_conformal_planar_WS2
     (hdim : Module.finrank ℝ E = 3) {g : SmoothRiemannianMetric 𝓘(ℝ, E) M} {γ : freeLoop M}
     (hγ : IsSmoothEmbeddedLoop (E := E) γ) {u : C(closedDisk, M)} (hu : IsMorreyDisk g γ u)

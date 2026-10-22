@@ -8,7 +8,7 @@ open Set Manifold
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 private theorem pinching_localPullMetric
     {M N : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
@@ -98,4 +98,4 @@ theorem curvatureOperatorLowerBoundAt_backwardSurvivorFootprint
     exact (H.event j).terminal.extendedMetric_curvatureOperatorLowerBoundAt_of_phiAlmostNonnegative
       hPhi (hpinch j hf hk.le) htj
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

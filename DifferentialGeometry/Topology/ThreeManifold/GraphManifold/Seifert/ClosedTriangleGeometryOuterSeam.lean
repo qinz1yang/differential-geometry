@@ -1,35 +1,16 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPantsGeometryPunctured
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPantsGeometryPunctured
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryData
-
-/-!
-# The outer seam model, its full inverse and the outer apex identity
-
-Lane B3 (design `docs/geometrization/handoffs/20261004-design-b3-closed-triangle-assembly.md`,
-§1, with review 23 §2.1–2.3). For a filling at the outer hole of a three-holed block, with slope
-`(p, q)`, `p = P > 0`, and Bézout column `(a, b)`, `p b - a q = 1`, X13's seam model is
-`outerFwd (v, w) = ((7/2 - |v|^P/2) unit(v)^(-p) w^a, unit(v)^(-q) w^b)`
-(`seamModel_eq_outerSeamDir`). Its full inverse is
-`outerBwd (u, ζ) = ((7 - 2|u|)^(1/P) η^(-b) ζ^a, η^(-q) ζ^p)`, `η = unit u`, from the inverse
-matrix `[[-b, a], [-q, p]]`: the two are mutually inverse smooth maps between
-`{0 < |v|, |v|^P < 7} × S¹` and `{0 < |u| < 7/2} × S¹` (`outerPartial`). At the outer cone,
-with `α = e^{iπ/P}`, `outerFwd (α ω e(aσ), e(Pσ)) = (outerGerm_P ω, e^{-iπq/P} unit(ω)^(-q) e(σ))`
-(`outerFwd_apex`), `e(σ) = exp(2πiσ)`: the base is CF's `compactOuterGerm`, the fibre carries the
-constant phase `e^{-iπq/P}`. For charts `C`, `C.outerSeamInv m` composed with the tube is the
-product chart on the part `outerCollarRadius < |u| < 3` of the outer collar
-(`tubeMap_outerSeamInv`), where `outerCollarRadius = max (7/2 - (1 + ε)^P/2) (5/2)`.
--/
 
 set_option autoImplicit false
 
 noncomputable section
 open Set
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold GC.Geometry
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Geometry
 open scoped Manifold ContDiff Topology ComplexConjugate
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 section OuterSeam
 
@@ -308,4 +289,4 @@ theorem outerFwd_apex (hP : P ≠ 0) (hpP : p = P) (η : ℂ) (hη : η ≠ 0) (
 
 end OuterSeam
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

@@ -1,32 +1,22 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.HconfCutSphereIM6
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.TransportedNonnegIM6
 
-/-!
-# G13 的 `hγ` ⇐ ⑧（collar 负标量曲率）+ `N_b` 上 `R ≥ 0` + cusp collar ⊆ `range ι_s`（O-W-IMS06 G14）
-
-`hγ` 的第二合取项（`γ_s θ ∉ e_s '' N_b`）由 G10 `transported_not_mem_of_scalar_nonneg_IM6` 给出；
-剩下三条显式前提：`hrange`（cusp collar 在 survivor domain 的像里，window 的 static identification）、
-`hneg`（collar 上 `R_post < 0`，`cores.metric_error`）、`hRN`（`e_s '' N_b` 上 `R_post ≥ 0`，neck closeness
-覆盖整段 `{0 ≤ z_s ≤ 50}`）。consumer：`hleftE` ⇐ `hcut` + `hrange` + `hneg` + `hRN`。
--/
-
 set_option autoImplicit false
 noncomputable section
 
 open Set Function Filter Manifold
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.MinimalSurface
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology GC.Endpoint GC.LongTime
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff Topology
 
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g} {K : ℕ}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
   {cores : PersistentHyperbolicCores F K}
 
-/-- **G14 主定理**：`hrange` + `hneg` + `hRN` ⇒ G13 的 `hγ`。 -/
 theorem hgamma_of_scalar_IM6 {δ : ℝ → ℝ} (pr : AnalyticSurgeryProfile F δ)
     (M : PrescribedCuspMeridianTop_CPQ cores)
     (hrange : ∃ T₃ : ℝ, ∀ (N : ℕ) (i : Fin (F.observation.history N).eventCount)
@@ -78,11 +68,4 @@ theorem hgamma_of_scalar_IM6 {δ : ℝ → ℝ} (pr : AnalyticSurgeryProfile F �
       (hR N i s (hJh s hsJ).1 (hJh s hsJ).2 hact
         (((le_max_right _ _).trans (le_max_right _ _)).trans hT)) θ
 
-/-- consumer：G14 ⇒ G13 ⇒ G12 ⇒ G3：O-W-ASSEMBLY 的 `hleftE` ⇐ `hcut` + `hrange` + `hneg` + `hRN`。 -/
-example {δ : ℝ → ℝ} (pr : AnalyticSurgeryProfile F δ)
-    (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
-    (M : PrescribedCuspMeridianTop_CPQ cores) :=
-  fun hcut hrange hneg hRN => ht_left_at_event_IM6 M (hpkt_of_tight_window_IM6 M
-    (hconfT_of_cut_sphere_IM6 pr hdec M hcut (hgamma_of_scalar_IM6 pr M hrange hneg hRN)))
-
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

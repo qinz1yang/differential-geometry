@@ -1,8 +1,7 @@
 import DifferentialGeometry.Analysis.Parabolic.Euclidean.Holder.Path
 import DifferentialGeometry.Analysis.Schauder.MetricDifference
 
-
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
@@ -10,7 +9,7 @@ noncomputable section
 open Bundle Manifold Set DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff NNReal ENNReal BigOperators
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry.Analysis.Parabolic.Euclidean
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
@@ -170,4 +169,4 @@ theorem metricConst_ball
       exact Finset.sum_le_sum fun a ha => hentry a ha
     _ = (C : ℝ≥0∞) := by simp [C]
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

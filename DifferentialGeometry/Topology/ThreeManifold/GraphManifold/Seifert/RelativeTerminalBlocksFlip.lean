@@ -1,25 +1,15 @@
-import
-DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeTerminalBlocksSolid
-
-/-!
-# Actual seam flips in mixed relative stages
-
-Flipping uses the existing torus presentation and product-piece constructions. It preserves
-frozen geometry, protected indices and terminality, with the exact Boolean side and filling
-distance ledger. The canonical flip moves a nonfrozen right solid vertex to the left; its
-protected signed collars and matching remain exactly the original maps.
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeTerminalBlocksSolid
 
 set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert.RelativeNormalization.MixedStage
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization.MixedStage
 
 variable {Q : ConnectedClosedOrientedManifold.{u} 3} (σ : MixedStage Q)
 
@@ -204,4 +194,4 @@ theorem solidLeftFlip_protected_rightCollar
   rw [σ.solidLeftFlip_protected hInc j]
   rfl
 
-end GC.Seifert.RelativeNormalization.MixedStage
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization.MixedStage

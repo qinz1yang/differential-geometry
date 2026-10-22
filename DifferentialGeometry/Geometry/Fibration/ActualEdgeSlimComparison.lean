@@ -1,33 +1,12 @@
 import DifferentialGeometry.Geometry.Fibration.ActualEdgeAffineComparison
 
-/-!
-# EGP04: the derivative clause of (EC) for the listed SLIM charts `J_s`
-
-Blueprint `master207B.tex`, EGP04 (`lem:fibration-edge-actual-comparison`, B:4943–5040), the
-paragraph "For `j ∈ J_s`": a common long endpoint would fail the original edge test. Instead, in
-`j` units, lift `(u_j(x) + 10L, v_j(x))` to `y`; on a minimizing segment of `R_i⁻² g` from `x` to
-`y` let `z` be the point at reference distance `200Δ`. The slim LONG test (to `y`) and the edge
-SHORT test of chart `i` (to `z`) with the SAME initial vector saturate both covectors with error
-`ς_slim + ς_edge + (7β₁ + 2E)/(200Δ)` (FC22's calculation, slim raw distortion at `y, z`, (ER) at
-`x, z` only), and FC15's Riesz step proves `|s_j dη_j(w) − a_j dη_i(w)| < θ` on `D_i`.
-
-* `egp04_slim_saturation_KC3` (step A): the common unit vector and both saturation inequalities.
-* `egp04_slim_derivative_pair_KC3` (step B): the Riesz assembly at one pair `i`, `j ∈ J_s`, given
-  EGP03's (ER) for the sign `a`.
-* `egp04_slim_derivative` (row tier): the derivative clause for every `j ∈ J_s` on the actual
-  family (`LocalChartFamilyE`), EGP03 (`egp03_row`) at `E = θ²/10⁸` supplying the sign.
-
-The value clause for `J_s` needs LFR19's separate slim value tolerance (`LocalChartPacketsRV`);
-it is proved with the full row in `ActualEdgeAffineComparisonRV`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -47,8 +26,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ : ℝ}
 
-/-- The derivative of a slim coordinate in reference units: `|s_j dη_j(w)| ≤ (1 + σ)√(R_i⁻² g)` on
-the slim chart ball. -/
 theorem SlimCentre.abs_deriv_le_KC3 {β₁ : ℝ} {i j : X}
     (c : SlimCentre X g hmetric ρ hρ β₁ Δ σs K j) (hσ : 0 ≤ 1 + σs) {x : X}
     (hx : x ∈ ball j (10 ^ 6 * Δ * ρ j)) (w : TangentSpace 𝓘(ℝ, E3) x) :
@@ -67,7 +44,6 @@ theorem SlimCentre.abs_deriv_le_KC3 {β₁ : ℝ} {i j : X}
     _ = (1 + σs) * ((ρ i)⁻¹ * Real.sqrt (g.inner x w w)) := by
         field_simp
 
-/-- EGP04's slim gains (FC22's arithmetic): the long slim gain and the short edge gain. -/
 theorem slim_gains_KC3 {s β E Δ Lw ℓ dj dyz uy ux uz vx vz a c : ℝ} (hs : 0 < s)
     (hs2 : s < 101 / 100) (hb : 0 < β) (hyu : |uy - ux - 10 * Lw| < 2 * β)
     (hdj : dj < 10 * Lw + 3 * β) (hℓ : ℓ = s * dj) (hyz : uy - uz ≤ dyz + β)
@@ -101,13 +77,11 @@ theorem slim_gains_KC3 {s β E Δ Lw ℓ dj dyz uy ux uz vx vz a c : ℝ} (hs : 
   have hc := ha
   exact ⟨by linarith only [hGj, hE0], by linarith only [hzx, (abs_lt.mp hinc).2]⟩
 
-/-- EGP04's slim error budget: `σc + σs + F < θ²/10⁶` for `σc, σs ≤ θ²/10⁸`, `F ≤ 9θ²/10⁸`. -/
 theorem slim_eps_budget_KC3 {σc σs F θ : ℝ} (hθ : 0 < θ) (hσc : σc ≤ θ ^ 2 / 10 ^ 8)
     (hσs : σs ≤ θ ^ 2 / 10 ^ 8) (hF : F ≤ 9 * (θ ^ 2 / 10 ^ 8)) : σc + σs + F < θ ^ 2 / 10 ^ 6 := by
   have hθ2 : 0 < θ ^ 2 := pow_pos hθ 2
   linarith only [hθ2, hσc, hσs, hF]
 
-/-- EGP04's slim fraction budget: `(7β₁ + 2E)/(200Δ) ≤ 9θ²/10⁸` for `β₁, E ≤ θ²/10⁸`, `Δ ≥ 1`. -/
 theorem slim_frac_budget_KC3 {β₁ E Δ θ : ℝ} (hΔ : 1 ≤ Δ) (hβ : β₁ ≤ θ ^ 2 / 10 ^ 8)
     (hE : E ≤ θ ^ 2 / 10 ^ 8) : (7 * β₁ + 2 * E) / (200 * Δ) ≤ 9 * (θ ^ 2 / 10 ^ 8) := by
   have h200 : 0 < 200 * Δ := by linarith only [hΔ]
@@ -117,10 +91,6 @@ theorem slim_frac_budget_KC3 {β₁ E Δ θ : ℝ} (hΔ : 1 ≤ Δ) (hβ : β₁
       0 ≤ 9 * (θ ^ 2 / 10 ^ 8))
   linarith only [hβ, hE, h2]
 
-/-- **Step A of EGP04's slim derivative clause** (`j ∈ J_s`, EGP03's (ER) with the sign `a`): at
-every `x ∈ D_i` there is one unit vector `v` of `ρ(i)⁻² g` on which the slim long test and the
-edge short test saturate `s_j dη_j` and `a dη_i` up to `ς + (7β₁ + 2E)/(200Δ)`; also `x` lies in
-the slim chart ball and the edge tangential quality is positive. -/
 theorem egp04_slim_saturation_KC3
     (L : LocalChartFamilyE X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ)
     {E a : ℝ} (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000)
@@ -190,7 +160,6 @@ theorem egp04_slim_saturation_KC3
   have hb1 : 5 * β 1 ≤ Δ := by linarith only [hbΔ, hbb, hΔ]
   set Lw : ℝ := 1000000 * Δ with hLw
   have hL10 : |10 * Lw| = 10 * Lw := abs_of_pos (by positivity)
-  -- the long lift in `j` units
   obtain ⟨y, hyR, hyu, hyd⟩ := @exists_raw_offset_lift_KC2 X Sj.Z
     (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hrj)) Sj.instZ j Sj.z (β 1) Sj.split x (10 * Lw) (by
       change |10 * Lw| + 2 * ((ρ j)⁻¹ * dist x j) + 5 * β 1 < (β 1)⁻¹
@@ -216,13 +185,11 @@ theorem egp04_slim_saturation_KC3
     rw [h, dist_self] at hdxy
     have hpos : 0 < 9 * Lw * ρ j := by positivity
     linarith only [hdxy, hpos]
-  -- the common direction
   obtain ⟨v, hv, hgeo⟩ := exists_minimizing_direction_KC2 g hmetric hri hxy
   set ℓ := (ρ i)⁻¹ * dist x y with hℓ
   have hℓs : ℓ = ρ j / ρ i * ((ρ j)⁻¹ * dist x y) := by
     rw [hℓ]
     field_simp
-  -- the slim long test
   have hyS : y ∈ ball j (10 ^ 6 * Δ / σs * ρ j) := by
     rw [mem_ball]
     have h := hyjR
@@ -239,7 +206,6 @@ theorem egp04_slim_saturation_KC3
       linarith only [hΔρj]
     linarith only [this, hdxy]
   have htS := SlimCentre.test_at_scale_KC2 Sj hri hx6 hyS hsepS v hv hgeo
-  -- the point `z` at reference distance `200Δ`
   have hℓ200 : 200 * Δ ≤ ℓ := by
     rw [hℓs]
     have h1 : 0 < (ρ j)⁻¹ * dist x y := by linarith only [hdj1, hb1, hLw, hΔ0]
@@ -304,11 +270,9 @@ theorem egp04_slim_saturation_KC3
     rw [dist_comm z x] at ht
     linarith only [ht, hdxz, hxi, hΔρi]
   have hsepz : 100 * Δ * ρ i < dist x z := by linarith only [hdxz, hΔρi]
-  -- the edge short test of chart `i`
   have htE := L.edge.test_at_scale_KC2 hi hri hx100i hz1000 hsepz v hv hgz
   rw [div_self hri.ne', one_mul, one_mul, hz1] at htE
   have hσc0 : 0 < σc := lt_of_le_of_lt (abs_nonneg _) htE
-  -- the slim raw distortion at `y, z`
   have hzjR : (ρ j)⁻¹ * dist z j < (β 1)⁻¹ := by
     have ht := dist_triangle z x j
     rw [dist_comm z x] at ht
@@ -334,7 +298,6 @@ theorem egp04_slim_saturation_KC3
   have hyzi : ρ j / ρ i * ((ρ j)⁻¹ * dist y z) = ℓ - 200 * Δ := by
     rw [← hz2, dist_comm y z]
     field_simp
-  -- the gains
   set Gj := ρ j / ρ i * (sgpRaw L.slim j y - sgpRaw L.slim j x) with hGj
   set Gi := a * (egpRaw L.edge i z - egpRaw L.edge i x) with hGi
   obtain ⟨hGj2, hGi1⟩ := slim_gains_KC3 hsj hs2 hb0 hyu hdj2 hℓs hyz hyzi (hER x hx600)
@@ -357,9 +320,6 @@ theorem egp04_slim_saturation_KC3
   have hsj' := ContinuousLinearMap.saturation_of_test_gain h200 hℓ200 he0 htestj hGj2
   exact ⟨hx6, hσc0, div_nonneg he0 h200.le, v, hv, hsj', hsi⟩
 
-/-- **EGP04's derivative clause for one listed slim chart** (`j ∈ J_s`), given EGP03's (ER) with
-the sign `a`: step A's common unit vector and FC15's Riesz step give
-`|s_j dη_j(w) − a dη_i(w)| < θ` for every unit vector `w` of `ρ(i)⁻² g` at every `x ∈ D_i`. -/
 theorem egp04_slim_derivative_pair_KC3
     (L : LocalChartFamilyE X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ)
     {θ E a : ℝ} (hΔ : 1 ≤ Δ) (hθ : 0 < θ) (hθ1 : θ < 1) (hΛ : 0 ≤ Λ)
@@ -423,12 +383,6 @@ end Pair
 
 section Row
 
-/-- **EGP04's derivative clause for the listed slim charts on the actual family.** For
-`0 < θ < 1` there are a curvature radius `Lc` and a raw quality `η₀` (EGP03 at `E = θ²/10⁸`, and
-`η₀ ≤ θ²/10⁸, 1/(1000L)`) such that for every actual family `L` with EGP03's hypotheses, the
-tangential qualities `σc, σs ≤ θ²/10⁸` (`σs > 0`), every edge centre `i` and every slim centre
-`j` whose cutoff support meets `D_i` have one sign `a` with `|s_j dη_j(w) − a dη_i(w)| < θ` for
-every unit vector `w` of `ρ(i)⁻² g` at every `x ∈ D_i = B(i, 20Δρ(i))`. -/
 theorem egp04_slim_derivative {Δ β₂ θ : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂)
     (hβ₂1 : β₂ < 1 / 1000000) (hθ : 0 < θ) (hθ1 : θ < 1) :
     ∃ Lc η₀ : ℝ, 0 < Lc ∧ 0 < η₀ ∧

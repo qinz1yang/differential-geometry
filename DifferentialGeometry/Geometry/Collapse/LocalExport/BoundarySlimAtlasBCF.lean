@@ -1,20 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceFibresV2
 import DifferentialGeometry.Topology.Manifold.OneManifold.GraphAtlasOfImmersionBCF
 
-/-!
-# A graph atlas of the boundary slim base from the whole-fibre layer (lane B-BCF134)
-
-Text v3 A4b asks for a graph atlas of `B₃` (the shared `K₃` kernel's input). From the whole-fibre layer
-`WF : BoundaryWholeFiberSpecV2 C Bs`, every point of `B₃` carries a slim product chart whose base
-parametrization `σ : ℝ¹ → H` is a smooth embedding with injective differential onto `B₃ ∩ O`; by
-`exists_graphAtlas_of_immersions_BCF` this gives a graph atlas of `B₃` indexed by its points
-(`BoundaryWholeFiberSpecV2.slimBase_graphAtlas_BCF`). Text v3's A4b (stated on `Bs` alone, finite index)
-remains BAUG-Dd's; this is the `WF` route used by BCF01 G1.
-
-Consumers: `BoundaryGaf02Chain.emptySlimBase_graphAtlas_BCF` (the empty family) and the non-vacuous generic
-`exists_graphAtlas_euclidLine_BCF` (`ℝ¹` itself, `σ = id`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -22,8 +8,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -54,7 +40,6 @@ variable {EM HM M : Type*} [NormedAddCommGroup EM] [NormedSpace ℝ EM] [Topolog
   [TopologicalSpace F] [ChartedSpace HF F] {IF : ModelWithCorners ℝ EF HF}
   {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
 
-/-- The base parametrization of a product chart over a one-dimensional base. -/
 theorem SmoothProductChartAt_BIFc.exists_base_immersion_BCF {f : M → H} {X : Set M} {Bs : Set H}
     {y : H} (h : SmoothProductChartAt_BIFc IM IF (F := F) 1 f X Bs y) :
     ∃ (σ : EuclideanSpace ℝ (Fin 1) → H) (O : Set H), σ 0 = y ∧ ContDiff ℝ ∞ σ ∧ IsEmbedding σ ∧
@@ -64,7 +49,6 @@ theorem SmoothProductChartAt_BIFc.exists_base_immersion_BCF {f : M → H} {X : S
 
 end ProductChart
 
-/-- **A graph atlas of the slim base** from the whole-fibre layer. -/
 theorem BoundaryWholeFiberSpecV2.slimBase_graphAtlas_BCF {Φ : BoundaryInteriorSlots_BIF S}
     {D : BoundaryAugmentedData S Φ} {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ}
     {Bs : BoundaryGaf02BasesV2 C} (WF : BoundaryWholeFiberSpecV2 C Bs) :
@@ -74,7 +58,6 @@ theorem BoundaryWholeFiberSpecV2.slimBase_graphAtlas_BCF {Φ : BoundaryInteriorS
   · exact h.exists_base_immersion_BCF
   · exact h.exists_base_immersion_BCF
 
-/-- **Consumer of the generic construction** (non-vacuous): `ℝ¹` has a graph atlas from `σ = id`. -/
 theorem exists_graphAtlas_euclidLine_BCF :
     Nonempty (GraphAtlas1_BCF (univ : Set (EuclideanSpace ℝ (Fin 1)))
       (univ : Set (EuclideanSpace ℝ (Fin 1)))) := by
@@ -94,7 +77,6 @@ variable {D : BoundaryAugmentedData S S.emptySlots_BIF}
   (C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ)
   (hc : ∀ st, S.stageCentres_BIF st = ∅) (hF : Continuous S.boundaryOriginalMap)
 
-/-- **Consumer**: the slim base of the empty v2 bases has a graph atlas from its whole-fibre layer. -/
 theorem emptySlimBase_graphAtlas_BCF :
     Nonempty (GraphAtlas1_BCF ((C.emptyBasesV2_BIFc hc hF).base 2)
       ((C.emptyBasesV2_BIFc hc hF).base 2)) :=

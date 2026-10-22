@@ -1,26 +1,13 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsCornerMaps
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarModels
 
-/-!
-# Topological lemmas for the K16f fold
-
-Packet K16f, tier 2. `triangleSet` is the closed ideal triangle as a subset of `ℂ`
-(`coe_mem_triangleSet_iff`). `exists_isPreconnected_path_top` joins every point of the
-triangle outside the closed core disc `‖w - foldCenter‖ ≤ 1/10` to the point `1/4 + Y i`
-(`Y ≥ 1`) by a preconnected set of at most three segments inside the triangle and outside the
-disc. The open upper half `foldPantsUpper` of the open pants is preconnected
-(`isPreconnected_foldPantsUpper`: vertical segments up to the arc `|u| = 5/2`, or radial segments
-down to it). `image_mem_nhds_of_det_ne_zero` is the inverse function theorem in the form used
-for openness of the image.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open scoped ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 def triangleSet : Set ℂ :=
   {w | 0 < w.im ∧ 0 ≤ w.re ∧ w.re ≤ 1 / 2 ∧ 0 ≤ wallTwo w.re w.im}
@@ -413,4 +400,4 @@ theorem isPreconnected_foldPantsUpper : IsPreconnected foldPantsUpper := by
       · exact arcSet_subset hw
     · exact Complex.re_add_im u
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

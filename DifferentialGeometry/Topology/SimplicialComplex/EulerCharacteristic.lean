@@ -10,9 +10,7 @@ noncomputable section
 
 variable {ι : Type*} (K : PreAbstractSimplicialComplex ι) [Finite K.faces]
 
-
 def faceEulerChar : ℤ := ∑ s ∈ (Set.toFinite K.faces).toFinset, -(-1 : ℤ) ^ s.card
-
 
 theorem faceEulerChar_eq_sum (d : ℕ) (hd : ∀ s ∈ K, s.card ≤ d) :
     faceEulerChar K = ∑ n ∈ range (d + 1), -(-1 : ℤ) ^ n * (facesOfCard K n).card := by
@@ -32,14 +30,12 @@ theorem faceEulerChar_eq_sum (d : ℕ) (hd : ∀ s ∈ K, s.card ≤ d) :
       rw [((mem_facesOfCard K).mp hs).2]
     _ = _ := by simp [mul_comm]
 
-
 theorem faceEulerChar_eq_of_card_le_four (hd : ∀ s ∈ K, s.card ≤ 4) :
     faceEulerChar K = (facesOfCard K 1).card - (facesOfCard K 2).card +
       (facesOfCard K 3).card - (facesOfCard K 4).card := by
   rw [faceEulerChar_eq_sum K 4 hd]
   simp [sum_range_succ]
   ring
-
 
 theorem faceEulerChar_eq_of_card_le_three (hd : ∀ s ∈ K, s.card ≤ 3) :
     faceEulerChar K = (facesOfCard K 1).card - (facesOfCard K 2).card +
@@ -48,12 +44,10 @@ theorem faceEulerChar_eq_of_card_le_three (hd : ∀ s ∈ K, s.card ≤ 3) :
   simp [sum_range_succ]
   ring
 
-
 theorem faceEulerChar_eq_of_card_le_two (hd : ∀ s ∈ K, s.card ≤ 2) :
     faceEulerChar K = (facesOfCard K 1).card - (facesOfCard K 2).card := by
   rw [faceEulerChar_eq_sum K 2 hd]
   simp [sum_range_succ, sub_eq_add_neg, add_comm]
-
 
 @[simp]
 theorem faceEulerChar_bot : faceEulerChar (⊥ : PreAbstractSimplicialComplex ι) = 0 := by
@@ -62,7 +56,6 @@ theorem faceEulerChar_bot : faceEulerChar (⊥ : PreAbstractSimplicialComplex ι
     simp only [Set.Finite.mem_toFinset, notMem_empty, iff_false]
     exact id
   simp [faceEulerChar, h]
-
 
 theorem faceEulerChar_sup_add_faceEulerChar_inf
     (L : PreAbstractSimplicialComplex ι) [Finite L.faces] :
@@ -81,7 +74,6 @@ theorem faceEulerChar_sup_add_faceEulerChar_inf
     rfl
   simp only [faceEulerChar, hsup, hinf]
   exact sum_union_inter
-
 
 theorem faceEulerChar_map_of_injective {κ : Type*} [DecidableEq κ]
     (f : ι → κ) (hf : Function.Injective f) :

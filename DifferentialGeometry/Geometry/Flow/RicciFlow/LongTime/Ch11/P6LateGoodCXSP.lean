@@ -1,42 +1,21 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6LateCoreP6X
 
-/-!
-# Full late canonical/time-control output from the existing selected-sequence closure
-
-This is the proof of `lateCoreAt_of_selected_P6X` in `P6LateCoreP6X.lean`,
-lines 156–274, with the same native canonical supply, native time-derivative supply,
-neck-radius monotonicity, and selected-sequence contradiction hypothesis `hP6`.
-The conclusion retains the whole `HasSpatialCanonicalTimeControl` predicate:
-the contradiction starts with failure of that predicate and passes it directly to
-the same selector, instead of first projecting to the spatial witness.
-
-Source SHA-256: `1d39d44b84a90d060e456136836b3f641d971d79999310c03039bad317a8125b`.
-
-The hypothesis `hP6` remains an explicit, unpaid closure assumption. This theorem
-does not recover time control from the projected spatial statement P6(b), and does
-not complete `hspine`. No new closure assumption or replacement supply is introduced.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Geometry.Collapse Set Filter
 open scoped Manifold ContDiff ENNReal Topology NNReal
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- At one `A > 1`, the original selected-sequence contradiction hypothesis gives
-late, history-uniform spatial canonical neighborhoods with their guarded one-sided
-time-derivative control. All hypotheses, including `hP6`, are unchanged from
-`lateCoreAt_of_selected_P6X`; only its spatial projection is avoided. -/
 theorem lateGoodAt_of_selected_CXSP {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     (hanti : AntitoneOn q.neckRadius (Ici 0))
     (hcan : HistoryCanonicalSupply_C11S F q.neckRadius ε C1 C2)
     (hder : TimeDerivativeSupply_C11E F q.neckRadius Ctime)
@@ -153,4 +132,4 @@ theorem lateGoodAt_of_selected_CXSP {P : OrientedThreeStage.{u}} {g : P.Metric}
   exact hP6 ind Tn pT r hr hlate htime hsmall hvol aSeed haT hclock (fun k => (hst k).some) σ y R
     hsT has L hRdef hRpos hRr hL hbad hgood hwin hwin' hroom hradii
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

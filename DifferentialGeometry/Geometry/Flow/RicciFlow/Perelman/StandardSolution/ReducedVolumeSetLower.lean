@@ -9,11 +9,11 @@ open Bundle Manifold Set MeasureTheory
 open DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Perelman
 open scoped ContDiff Manifold Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 private theorem setVolume_density_factor (n : ℕ) (tau L : ℝ) (htau : 0 < tau) :
     Real.exp (-L - ((n : ℝ) / 2) * Real.log tau -
@@ -48,7 +48,7 @@ theorem redVolume_set_lower
     riemannianVolumeMeasure (I := I) (M := M) (S.base.metric (T - tau)) A *
         ENNReal.ofReal ((4 * Real.pi * tau) ^ (-(Module.finrank ℝ E : ℝ) / 2) *
           Real.exp (-L)) ≤
-      DifferentialGeometry.PDE.RicciFlow.redVolume S T x tau := by
+      DifferentialGeometry.RicciFlow.redVolume S T x tau := by
   let μ := riemannianVolumeMeasure (I := I) (M := M) (S.base.metric (T - tau))
   let c := (4 * Real.pi * tau) ^ (-(Module.finrank ℝ E : ℝ) / 2) * Real.exp (-L)
   have hc : ∀ y ∈ A, ENNReal.ofReal c ≤ ENNReal.ofReal (redDensity S T x y tau) := by
@@ -67,21 +67,21 @@ theorem redVolume_set_lower
       setLIntegral_mono' hA hc
     _ ≤ ∫⁻ y, ENNReal.ofReal (redDensity S T x y tau) ∂μ := by
       simpa using lintegral_mono_set (subset_univ A)
-    _ = DifferentialGeometry.PDE.RicciFlow.redVolume S T x tau := rfl
+    _ = DifferentialGeometry.RicciFlow.redVolume S T x tau := rfl
 
 theorem redVolume_toReal_set_lower
     (S : SolutionOn (I := I) (M := M) D) (T : ℝ) (x : M)
     (tau L : ℝ) (htau : 0 < tau) {A : Set M} (hA : MeasurableSet A)
     (hL : ∀ y ∈ A, redLength S T x y tau ≤ L)
-    (hfinite : DifferentialGeometry.PDE.RicciFlow.redVolume S T x tau ≠ ⊤) :
+    (hfinite : DifferentialGeometry.RicciFlow.redVolume S T x tau ≠ ⊤) :
     riemannianVolumeMeasure (I := I) (M := M) (S.base.metric (T - tau)) A ≠ ⊤ ∧
       (riemannianVolumeMeasure (I := I) (M := M) (S.base.metric (T - tau)) A).toReal *
           ((4 * Real.pi * tau) ^ (-(Module.finrank ℝ E : ℝ) / 2) * Real.exp (-L)) ≤
-        (DifferentialGeometry.PDE.RicciFlow.redVolume S T x tau).toReal := by
+        (DifferentialGeometry.RicciFlow.redVolume S T x tau).toReal := by
   let μ := riemannianVolumeMeasure (I := I) (M := M) (S.base.metric (T - tau))
   let c := (4 * Real.pi * tau) ^ (-(Module.finrank ℝ E : ℝ) / 2) * Real.exp (-L)
   have hc : 0 < c := setVolume_density_factor_pos (Module.finrank ℝ E) tau L htau
-  have hlow : μ A * ENNReal.ofReal c ≤ DifferentialGeometry.PDE.RicciFlow.redVolume S T x tau :=
+  have hlow : μ A * ENNReal.ofReal c ≤ DifferentialGeometry.RicciFlow.redVolume S T x tau :=
     redVolume_set_lower S T x tau L htau hA hL
   have hprod : μ A * ENNReal.ofReal c ≠ ⊤ := ne_top_of_le_ne_top hfinite hlow
   have hAfinite : μ A ≠ ⊤ := by
@@ -94,6 +94,6 @@ theorem redVolume_toReal_set_lower
 
 end General
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end

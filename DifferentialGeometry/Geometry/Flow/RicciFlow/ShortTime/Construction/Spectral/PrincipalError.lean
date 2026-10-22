@@ -1,13 +1,14 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.Construction.Spectral.InverseGram
 import DifferentialGeometry.Analysis.FunctionalAnalysis.Parametrix.Basic
 import DifferentialGeometry.Geometry.Operator.Laplacian.VossWeylFormula
-open DifferentialGeometry.PDE.RicciFlow
+
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open scoped ContDiff Manifold Topology BigOperators
 open DifferentialGeometry.CheegerGromovCompactness
@@ -287,4 +288,4 @@ theorem b2Error_quarter
 
 end PrincipalOperator
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

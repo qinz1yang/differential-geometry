@@ -1,19 +1,6 @@
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 
-/-!
-# O-WF G2e: a LOCAL base-chart record from a local inverse on the native zero set
-
-`exists_localRecord_OWF` (generic, chain-free). Data: a stage with source `X ⊆ M`, native map
-`f₀ : M → H` (values in the native zero set `Z` on `X`), later map `Θ : H → H` (smooth at the
-native values, `κ ∘ Θ = κ`, a topological embedding of `f₀(X)`), a chart coordinate
-`κ : H →L F`, and at one point `x₀` (`ι x₀ ∈ X`, `ι : N → M`): a smooth local inverse `ζ` of `κ`
-on `Z ∩ V` around `w₀ = f₀(ι x₀)` and the open-mapping property of `κ ∘ f₀ ∘ ι` at `x₀`. Then
-there are an open `Mk ∋ Θ w₀`, an open `Dset ∋ κ w₀` and `σ₀ = Θ ∘ ζ` smooth on `Dset` with
-`σ₀(Dset) ⊆ B ∩ Mk`, `κ ∘ σ₀ = id` on `Dset` and `σ₀ ∘ κ = id` on `B ∩ Mk`, `B = Θ(f₀(X))`:
-the record shape of `smoothProductChartAt_of_localRecord_OWF` (with `Wb = B`, `O' = univ`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -23,7 +10,6 @@ open scoped ContDiff
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-/-- **A local record at one base point** (see the module docstring). -/
 theorem exists_localRecord_OWF {N M H F : Type*} [TopologicalSpace N] [TopologicalSpace M]
     [NormedAddCommGroup H] [NormedSpace ℝ H] [NormedAddCommGroup F] [NormedSpace ℝ F]
     {ι : N → M} (hι : Continuous ι) {X : Set M} (hXo : IsOpen (ι ⁻¹' X))
@@ -40,7 +26,6 @@ theorem exists_localRecord_OWF {N M H F : Type*} [TopologicalSpace N] [Topologic
       (∀ b ∈ Dset, σ₀ b ∈ Θ '' (f₀ '' X) ∩ Mk ∧ κ (σ₀ b) = b) ∧
       (∀ y ∈ Θ '' (f₀ '' X) ∩ Mk, κ y ∈ Dset ∧ σ₀ (κ y) = y) := by
   set w₀ := f₀ (ι x₀) with hw₀
-  -- the open mapping step
   let Nset : Set N := ι ⁻¹' X ∩ (f₀ ∘ ι) ⁻¹' V
   have hNo : IsOpen Nset := hXo.inter (hV.preimage (hf₀.comp hι))
   have hN : (fun x => κ (f₀ (ι x))) '' Nset ∈ 𝓝 (κ w₀) := by
@@ -56,7 +41,6 @@ theorem exists_localRecord_OWF {N M H F : Type*} [TopologicalSpace N] [Topologic
     refine ⟨ι x, hxX, hxV, hxb, ?_⟩
     rw [← hxb]
     exact hl _ ⟨hZ _ hxX, hxV⟩
-  -- the open set `Mk` from the embedding
   let U' : Set (f₀ '' X) := {x | (x : H) ∈ V ∧ κ x ∈ Dset}
   have hU' : IsOpen U' :=
     (hV.inter (hDo.preimage κ.continuous)).preimage continuous_subtype_val

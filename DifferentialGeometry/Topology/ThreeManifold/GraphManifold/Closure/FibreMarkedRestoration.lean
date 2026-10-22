@@ -3,23 +3,18 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Boundar
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FibrePlugSideDiffeomorph
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CollarGermAdapter
 
-/-!
-Replacement of the actual restoration solid by its whole marked side model preserves the same
-refilled manifold, with physical orientation reversal supplied before taking the quotient.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert
-open GC.Endpoint.CompactCarrier GC.Seifert.ElementaryPresentation
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry.Topology.ThreeManifold.CompactCarrier DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 private theorem markedPort_relation {C D : CompactCarrier.{u}}
     {hC : C.kind = .withBoundary} {hD : D.kind = .withBoundary}
@@ -34,7 +29,7 @@ private theorem markedPort_relation {C D : CompactCarrier.{u}}
       x = y ∨ ∃ t : Torus,
         (x = Sum.inl (E.torusMap 0 t) ∧ y = Sum.inr (F.torusMap 0 (f t))) ∨
         (y = Sum.inl (E.torusMap 0 t) ∧ x = Sum.inr (F.torusMap 0 (f t))) := by
-  rw [GC.Seifert.TorusPairing.rel_iff_params]
+  rw [DifferentialGeometry.Topology.ThreeManifold.Seifert.TorusPairing.rel_iff_params]
   constructor
   · rintro (he | ⟨j, t, he⟩)
     · exact Or.inl he
@@ -320,4 +315,4 @@ theorem exists_modelMarkedRegularFibreRestoration
   exists_rawMarkedRegularFibreRestoration K S hK hS Γ (markedSolidBoundary S g ψ) g ψ
     (markedSolidBoundary_zero S g ψ) M φ h3 ι hι hr hΓ hb hbij hO G
 
-end GC.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

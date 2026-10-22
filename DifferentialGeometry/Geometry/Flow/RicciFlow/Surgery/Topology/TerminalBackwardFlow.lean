@@ -7,7 +7,7 @@ open Set
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 
@@ -65,7 +65,7 @@ theorem backward_traces_on_set_or_recent_presented_cap
     · exact Or.inr ⟨x, hx, j, hf, hl, A, b, z, hn, hpres, hbirth, hsc, hqcap,
         hage, hagesmall, hageone⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 end
 
@@ -73,7 +73,7 @@ noncomputable section
 open Set
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff NNReal
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 universe u
 
 theorem exists_uniform_backward_traces_of_terminal_scalar_upper_bound
@@ -117,7 +117,7 @@ theorem exists_uniform_backward_traces_of_terminal_scalar_upper_bound
     exfalso
     linarith
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 end
 
@@ -126,7 +126,7 @@ open Set Function DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff NNReal
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 universe u
 
 theorem exists_uniform_backward_flow_of_terminal_scalar_upper_bound
@@ -203,7 +203,7 @@ theorem exists_uniform_backward_flow_of_terminal_scalar_upper_bound
       hall hroom hcs hbudget'
   exact ⟨hrange, gflow, hcs, hslabs, hlast, hterminal, hsol, hbound⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 end
 
@@ -211,7 +211,7 @@ noncomputable section
 open Set
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff NNReal
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 universe u
 
 theorem exists_uniform_backward_traces_of_terminal_scalar_upper_bound_on_time_window
@@ -255,7 +255,7 @@ theorem exists_uniform_backward_traces_of_terminal_scalar_upper_bound_on_time_wi
     exfalso
     linarith
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 end
 
@@ -264,7 +264,7 @@ open Set Function DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff NNReal
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 universe u
 
 theorem exists_uniform_backward_flow_of_terminal_scalar_upper_bound_on_time_window
@@ -342,6 +342,6 @@ theorem exists_uniform_backward_flow_of_terminal_scalar_upper_bound_on_time_wind
       (fun x hx => (hscalar x hx).trans (by linarith)) hall hroom hbudget'
   exact ⟨hrange, gflow, hcs, hslabs, hlast, hterminal, hsol, hbound⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 end

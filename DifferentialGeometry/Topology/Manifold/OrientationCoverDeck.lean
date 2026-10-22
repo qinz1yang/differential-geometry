@@ -13,7 +13,6 @@ variable {n : ℕ} {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 attribute [local instance] DifferentialGeometry.VectorBundle.orientationTopology
 local instance : DiscreteTopology (Orientation ℝ E (Fin n)) := ⟨rfl⟩
 
-
 def tangentOrientationDeck (hdim : Module.finrank ℝ E = n) :
     tangentOrientationCover (M := M) hdim → tangentOrientationCover (M := M) hdim :=
   DifferentialGeometry.VectorBundle.orientationDeck (tangentBundleCore 𝓘(ℝ, E) M) hdim
@@ -45,7 +44,6 @@ theorem tangentOrientationProjection_isLocalDiffeomorph (hdim : Module.finrank �
   covering_projection_isLocalDiffeomorph
     (tangentOrientationProjection_isCoveringMap hdim).isLocalHomeomorph 𝓘(ℝ, E)
 
-
 theorem tangentOrientationDeck_contMDiff (hdim : Module.finrank ℝ E = n) :
     letI := tangentOrientationChartedSpace (M := M) hdim
     ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, E) ∞ (tangentOrientationDeck (M := M) hdim) := by
@@ -57,7 +55,6 @@ theorem tangentOrientationDeck_contMDiff (hdim : Module.finrank ℝ E = n) :
   change ContMDiffAt 𝓘(ℝ, E) 𝓘(ℝ, E) ∞ (tangentOrientationProjection hdim) z
   exact (covering_projection_contMDiff
     (tangentOrientationProjection_isCoveringMap hdim).isLocalHomeomorph 𝓘(ℝ, E)).contMDiffAt
-
 
 def tangentOrientationDeckDiffeomorph (hdim : Module.finrank ℝ E = n) :
     letI := tangentOrientationChartedSpace (M := M) hdim

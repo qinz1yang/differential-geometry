@@ -1,6 +1,7 @@
 import DifferentialGeometry.Analysis.Calculus.UpperSupport.Monotonicity
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Topology.Order.Compact
+
 namespace DifferentialGeometry
 
 open Set Filter

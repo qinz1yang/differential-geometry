@@ -13,7 +13,6 @@ universe u
 
 namespace DifferentialGeometry.Algebra.Group
 
-
 abbrev poincareStandardGroupFactors {a : ℕ} (Γ : Fin a → Type u) (b : ℕ) :
     Sum (Fin a) (Fin b) → Type u
   | Sum.inl j => Γ j
@@ -23,7 +22,6 @@ instance poincareStandardGroupFactorsGroup {a : ℕ} (Γ : Fin a → Type u)
     [∀ j, Group (Γ j)] (b : ℕ) (i : Sum (Fin a) (Fin b)) :
     Group (poincareStandardGroupFactors Γ b i) := by
   cases i <;> simp only [poincareStandardGroupFactors] <;> infer_instance
-
 
 abbrev poincareStandardFreeProduct {a : ℕ} (Γ : Fin a → Type u)
     [∀ j, Group (Γ j)] (b : ℕ) :=

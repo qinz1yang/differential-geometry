@@ -10,7 +10,7 @@ open Set Filter Manifold
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] {H : Type*} [TopologicalSpace H]
@@ -143,7 +143,7 @@ theorem CurveMap.IsGeometricSolutionOn.reparametrization_eqOn
   exact AddCircle.eqOn_of_periodic_ode hβ hper (hdata φ hφ x) (hdata ψ hψ x)
     (hstart (x : AddCircle (1 : ℝ))) ht
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 end
 
@@ -153,7 +153,7 @@ open Set
 open scoped Manifold ContDiff
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] {H : Type*} [TopologicalSpace H]
@@ -209,4 +209,4 @@ theorem CurveMap.IsSolutionOn.eqOn_of_parabolic_reparametrizations
   intro z t ht
   rw [← hPinverse z t ht, ← hQinverse z t ht, hmaps ht]
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening

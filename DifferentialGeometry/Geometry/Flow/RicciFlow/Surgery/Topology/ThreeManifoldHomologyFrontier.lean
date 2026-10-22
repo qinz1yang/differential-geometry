@@ -10,7 +10,7 @@ noncomputable section
 open CategoryTheory CategoryTheory.Limits AlgebraicTopology Bundle Manifold Set
 open scoped Simplicial Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -153,4 +153,4 @@ theorem not_puncturedFundamentalClassFrontier_of_subsingleton_topHomology
     exact map_zero _
   exact (hz x).symm.trans hz0
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

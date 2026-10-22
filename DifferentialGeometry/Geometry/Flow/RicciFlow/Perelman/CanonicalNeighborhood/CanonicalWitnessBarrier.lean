@@ -5,9 +5,9 @@ set_option autoImplicit false
 noncomputable section
 open Set
 open scoped Manifold ContDiff Topology ENNReal
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
@@ -29,7 +29,6 @@ theorem canonicalWitness_localBarrier_neck
   obtain ⟨nk, _⟩ := hneck
   exact ⟨W.domain, nk, rfl, W.center_inside, nk.region_eq, nk.boundary_eq, hband⟩
 
-
 theorem canonicalWitness_localBarrier_cap
     (W : CanonicalWitness S eps C1 C2 x t)
     (hcap : ∃ (cap : LocalCap S eps x t W.domain.carrier) (hdepth : ∀ y ∈ cap.tube,
@@ -45,4 +44,4 @@ theorem canonicalWitness_localBarrier_cap
   obtain ⟨cap, _, _⟩ := hcap
   exact ⟨W.domain, cap, rfl, W.center_inside, cap.outer_boundary, hband⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

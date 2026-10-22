@@ -5,22 +5,17 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Regular
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.OnePiece
 import DifferentialGeometry.Topology.Embedding.Lift
 
-/-!
-The same saturated regular-fibre tube gives an actual punctured fibred carrier and a single-piece
-raw presentation, retaining the excision boundary collar literally on its entire half-source.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 private theorem pullbackRange_complement {C : CompactCarrier.{u}}
     (F : CircleFibration C ⊤) (B : CompactSurface.{u})
@@ -139,4 +134,4 @@ theorem exists_fibredExcisionRaw
   rw [hk]
   exact hE p.1 p.2 hp
 
-end GC.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

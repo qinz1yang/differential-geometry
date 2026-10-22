@@ -1,19 +1,5 @@
 import DifferentialGeometry.Geometry.Metric.Construction.SmoothMetricFromCoefficients
 
-/-!
-# F4-a（`_F4A`）模块 1：模型空间 `E` 上由局部度量系数做 cutoff 得到的全局光滑度量
-
-F4-a 需要把 atlas chart `e ∈ 𝒜` 下的 Morrey 盘 `e ∘ F` 看成"模型空间 `E` 里的调和映射"（`chartAt = refl`），
-以便复用树里只对 `chartAt E p` 成立的 tangent-graph 机器。这需要一个**全局**光滑度量 `g'`，在
-目标点附近等于 chart `e` 下的度量系数。
-
-* `exists_modelMetric_F4A`：`C^∞` 的对称正定双线性型族 ⇒ `SmoothRiemannianMetric 𝓘(ℝ, E) E`
-  （`smoothMetric_of_localCoeff`）。
-* `stdForm_F4A`：固定的正定对称型 `∑ coord_i ⊗ coord_i`。
-* `exists_cutoff_form_F4A`：只在开集 `W ⊇ closedBall c r'` 上光滑正定的型族，用 `ContDiffBump` 延拓成全局光滑正定
-  对称型族，在 `closedBall c r` 上与原族相等。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -25,7 +11,6 @@ namespace DifferentialGeometry.Geometry
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
-/-- 模型空间 `E` 上的全局光滑度量：由 `C^∞` 的对称正定双线性型族 `b` 给出。 -/
 theorem exists_modelMetric_F4A (b : E → E →L[ℝ] E →L[ℝ] ℝ) (hb : ContDiff ℝ ∞ b)
     (hsymm : ∀ y v w, b y v w = b y w v) (hpos : ∀ y v, v ≠ 0 → 0 < b y v v) :
     ∃ g : SmoothRiemannianMetric 𝓘(ℝ, E) E, ∀ y v w, g.inner y v w = b y v w := by
@@ -44,7 +29,6 @@ theorem exists_modelMetric_F4A (b : E → E →L[ℝ] E →L[ℝ] ℝ) (hb : Con
   simp only [hframe]
   rfl
 
-/-- 固定的正定对称双线性型 `δ v w = ∑ coord_i v * coord_i w`。 -/
 def stdForm_F4A (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] :
     E →L[ℝ] E →L[ℝ] ℝ :=
   ∑ i, (LinearMap.toContinuousLinearMap ((Module.finBasis ℝ E).coord i)).smulRight
@@ -76,8 +60,6 @@ theorem stdForm_F4A_pos {v : E} (hv : v ≠ 0) : 0 < stdForm_F4A E v v := by
   exact lt_of_lt_of_le (mul_self_pos.mpr hi)
     (Finset.single_le_sum hnn (Finset.mem_univ i))
 
-/-- 用光滑 bump 把只在开集 `W ⊇ closedBall c r'` 上光滑正定的双线性型族 `b₀` 延拓成全局的
-光滑正定对称型族，在 `closedBall c r` 上与 `b₀` 相等。 -/
 theorem exists_cutoff_form_F4A {W : Set E} (hW : IsOpen W) {c : E} {r r' : ℝ} (hr : 0 < r)
     (hrr' : r < r') (hsub : closedBall c r' ⊆ W) {b₀ : E → E →L[ℝ] E →L[ℝ] ℝ}
     (hb₀ : ContDiffOn ℝ ∞ b₀ W) (hsymm : ∀ y ∈ W, ∀ v w, b₀ y v w = b₀ y w v)

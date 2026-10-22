@@ -4,10 +4,10 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle DifferentialGeometry DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 open scoped Manifold ContDiff BigOperators
@@ -205,4 +205,4 @@ theorem exists_ordered_ricci_frame_upper_bound_reaction
     (mul_nonneg (by norm_num) (sub_nonneg.mpr h21))
     (sub_nonneg.mpr (h32.trans h21))
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

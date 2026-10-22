@@ -1,22 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldApex
 
-/-!
-# Two circles meeting with a prescribed sign: the generic bridge
-
-Lane A4, tier 2 (design `docs/geometrization/handoffs/20261004-design-a4-cone-fold.md`, §4).
-For real centres `a ≠ b` and radii `A, B`, the point
-`twoCircle a b A B w P = a + (A² - B² + (b - a)²)/(2(b - a)) + i w √P / (2|b - a|)`
-lies on both circles `|u - a| = A`, `|u - b| = B` as soon as the Heron product
-`((A + B)² - (b - a)²)((b - a)² - (A - B)²)` equals `w² P` with `P ≥ 0`
-(`twoCircle_normSq_sub_left`, `_right`); its imaginary part has the sign of `w` when `P > 0`,
-changing `w` into `-w` conjugates it (`twoCircle_neg`), and it is smooth wherever the data are and
-`P > 0` (`contDiffAt_twoCircle`). A bridge between two families is this point with radii the two
-moduli, `w` a side function of the wall and `P` the explicit positive cofactor of `w²` in the
-Heron product: the vanishing factor is the second-order defect of the virtual heights.
-The modulus `A ≥ 0` is recovered from the point, which gives injectivity of bridges
-(`twoCircle_eq_iff`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -24,7 +7,7 @@ noncomputable section
 open Complex
 open scoped ComplexConjugate ContDiff
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 def twoCircle (a b A B w P : ℝ) : ℂ :=
   ((a + (A ^ 2 - B ^ 2 + (b - a) ^ 2) / (2 * (b - a)) : ℝ) : ℂ) +
@@ -144,4 +127,4 @@ theorem twoCircle_eq_right (hab : a ≠ b) (hP : 0 ≤ P) (hB : 0 ≤ B)
     (h : twoCircle a b A B w P = twoCircle a b A' B' w' P') : B = B' := by
   rw [← norm_twoCircle_sub_right hab hP hB hH, h, norm_twoCircle_sub_right hab hP' hB' hH']
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

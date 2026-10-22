@@ -4,22 +4,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornFineCut
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.LinkedCanonicalWindowC12X
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.External.DeepCutoffProducerC12X
 
-/-!
-# PoincareHornCutoffRecordOfFineCutNecksDistanceC11X
-
-S-CH11-FIX7；extension of 已跟踪 `Contract/PoincareHornCutoffRecordOfFineCutNecks`。
-
-EXT1 的 `PoincareHornCutoffRecordOfFineCutNecksC11X` 当时因 `Topology.FiniteOutputDistanceScalar` 未落地，
-只能放 distance-free 的 at-scale producer（`…_C11X`，由 donor 的 `…_with_distance_scalars` 证明体删去
-distance 相关 4 处得到）。`FiniteOutputDistanceScalar` 已由 S-CH11-FIX7 落地，本文件把 donor 的
-
-* 私有 `exists_horn_cutoff_record_at_scale_of_prepared_history_of_fineCutNecks_with_distance_scalars`
-  （donor `PoincareHornCutoffRecordOfFineCutNecks` L31–260）
-
-按 donor 原文逐字补回（它调用 `HornFineCutoffRecordDistanceC11X` 里的 distance 版 history extension）。
-下游 `UniformFineCutoffScaffold` 用 `open private … from` 取它。
--/
-
 open private nonempty_incomingBackwardNeck_record_of_selected_restrictions from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.PreparedHistoryCutoff
 
@@ -35,13 +19,12 @@ open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 private local instance {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s) :
     SigmaCompactSpace G.terminalRegularOpen := isSigmaCompact_iff_sigmaCompactSpace.mp
       (Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)
-
 
 private theorem exists_horn_cutoff_record_at_scale_of_prepared_history_of_fineCutNecks_with_distance_scalars :
     ∃ Cdist : ℝ≥0, 1 ≤ Cdist ∧
@@ -340,5 +323,4 @@ private theorem exists_horn_cutoff_record_at_scale_of_prepared_history_of_fineCu
     ⟨Record, hRecordDelta, hRecordOrder, hRecordNeck, hRecordScale, hRecordWindows,
       hRecordCoordinates, hRecordDeep⟩, hvol, hcapNew, hDistance⟩
 
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

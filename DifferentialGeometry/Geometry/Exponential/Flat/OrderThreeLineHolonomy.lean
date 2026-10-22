@@ -1,12 +1,6 @@
 import DifferentialGeometry.Geometry.Exponential.Flat.DihedralThreeTorsion
 import DifferentialGeometry.Geometry.Exponential.Flat.FixedAxisCyclic
 
-/-!
-An actual free oriented lattice deck group preserving a line and containing a nontrivial
-order-three rotation has cyclic holonomy. A reversal and its product with that rotation
-are actual half-turns, which give the excluded dihedral-three affine relation.
--/
-
 set_option autoImplicit false
 
 noncomputable section

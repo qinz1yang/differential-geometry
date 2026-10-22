@@ -6,7 +6,7 @@ noncomputable section
 open Set Manifold
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian
@@ -100,4 +100,4 @@ theorem exists_contMDiff_lCost_minimizer_in_ball_of_distance_le
   exact exists_contMDiff_lCost_minimizer_in_ball_of_curvature_bound S hS C T b r hb hreg hRm
     x y α₀ (hα₀.of_le (by simp)) h0 h1 hgap
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

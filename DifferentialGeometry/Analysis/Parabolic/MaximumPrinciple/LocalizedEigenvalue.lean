@@ -46,7 +46,6 @@ private theorem exists_unit_minimum_eigenvector {W : Type*}
   rw [hA.iInf_rayleighQuotient_eq_eigenvalues_last hn]
   exact hA.apply_eigenvectorBasis hn (Fin.last n)
 
-
 theorem exists_cutoff_negative_minimum_eigenvalue_lower_support
     [VectorBundle ℝ E (TangentSpace I : M → Type _)]
     (G : MetricConnectionFamily (I := I) (M := M) ℝ)
@@ -327,7 +326,6 @@ private theorem eventually_cutoff_logarithmic_defect_le_of_support
       with z hφz hqz hsz hrz hφχz hqQz
   exact cutoff_logarithmic_defect_le_of_support hφz hφχz hqz hqQz hsz.le
     (by linarith)
-
 
 theorem exists_cutoff_logarithmic_minimum_eigenvalue_upper_support
     (cov : CovariantDerivative I F V)

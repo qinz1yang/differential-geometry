@@ -16,8 +16,6 @@ noncomputable section
 
 open scoped Manifold ContDiff
 
-
-
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners Real E H}

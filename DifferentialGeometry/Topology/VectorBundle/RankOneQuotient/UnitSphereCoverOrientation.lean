@@ -1,17 +1,5 @@
 import DifferentialGeometry.Topology.VectorBundle.RankOneQuotient.UnitSphereCover
 
-/-!
-# The orientation of the unit sphere bundle induced by the total space
-
-Lane LFR54-Q0, group G2. For a rank-one bundle `V` over a two-dimensional base with an oriented
-total space, X112's `unitTangentOrientation` assigns to each unit vector `z` the orientation of
-`T_{proj z} B` obtained by putting `z` first. In the covering atlas of `S(V)` the preferred chart
-derivatives of `S(V)` are those of `B` at the projection (`unitSphere_preferredChartTangentEquiv`),
-so this field is a smooth orientation of the surface `S(V)` (`unitSphereSmoothOrientation`), and
-the fibre involution reverses it (`unitSphereSmoothOrientation_neg`): the unit sphere bundle is the
-oriented orientation double cover, with the deck involution orientation reversing.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -45,7 +33,6 @@ variable {EB F : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB]
   (hp : IsLocalHomeomorph (fun z : {z : TotalSpace F V // ‖z.2‖ = 1} => z.val.proj))
 
 omit [NormedSpace ℝ EB] in
-/-- A point of the covering chart at `p` projects into the base chart at `proj p`. -/
 theorem unitSphere_proj_mem_chart_source {p x : {z : TotalSpace F V // ‖z.2‖ = 1}}
     (hx : x ∈ (coveringChart (H := EB) hp p).source) :
     x.val.proj ∈ (chartAt EB p.val.proj).source := by
@@ -55,7 +42,6 @@ theorem unitSphere_proj_mem_chart_source {p x : {z : TotalSpace F V // ‖z.2‖
 
 variable [FiniteDimensional ℝ EB] [IsManifold 𝓘(ℝ, EB) ∞ B]
 
-/-- The preferred chart derivatives of `S(V)` are those of the base at the projection. -/
 theorem unitSphere_preferredChartTangentEquiv (p x : {z : TotalSpace F V // ‖z.2‖ = 1})
     (hx : x ∈ (coveringChart (H := EB) hp p).source) :
     letI := coveringChartedSpace (H := EB) hp
@@ -95,8 +81,6 @@ variable {EB F : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB] [FiniteDime
 
 attribute [local instance] DifferentialGeometry.VectorBundle.orientationTopology
 
-/-- In the base chart at `c`, the orientation cover point of `z` has fibre coordinate the chart
-transport of `unitTangentOrientation z`. -/
 private theorem unitTangentCoverMap_localTriv_snd_LFR54Q0 (h2 : finrank ℝ EB = 2)
     (h1 : finrank ℝ F = 1) (o : ManifoldOrientation (𝓘(ℝ, EB).prod 𝓘(ℝ, F)) (TotalSpace F V) 3)
     (c : B) (z : {z : TotalSpace F V // ‖z.2‖ = 1}) (hz : z.val.proj ∈ (chartAt EB c).source) :
@@ -111,7 +95,6 @@ private theorem unitTangentCoverMap_localTriv_snd_LFR54Q0 (h2 : finrank ℝ EB =
   exact hh.trans (congrArg (fun L : EB ≃L[ℝ] EB =>
       Orientation.map (Fin 2) L.toLinearEquiv (unitTangentOrientation (EB := EB) h2 h1 o z)) ht)
 
-/-- The chart transport of `unitTangentOrientation` is locally constant on each base chart. -/
 private theorem unitTangentOrientation_chart_isLocallyConstant_LFR54Q0 (h2 : finrank ℝ EB = 2)
     (h1 : finrank ℝ F = 1) (o : ManifoldOrientation (𝓘(ℝ, EB).prod 𝓘(ℝ, F)) (TotalSpace F V) 3)
     (c : B) (U : Set {z : TotalSpace F V // ‖z.2‖ = 1})
@@ -137,8 +120,6 @@ private theorem unitTangentOrientation_chart_isLocallyConstant_LFR54Q0 (h2 : fin
   rw [← heq]
   exact (IsLocallyConstant.iff_continuous _).mpr hcont
 
-/-- **T3.** The orientation of the surface `S(V)` (covering atlas) induced by the orientation of
-the total space: at `z` it is X112's `unitTangentOrientation z`. -/
 def unitSphereSmoothOrientation (h2 : finrank ℝ EB = 2) (h1 : finrank ℝ F = 1)
     (o : ManifoldOrientation (𝓘(ℝ, EB).prod 𝓘(ℝ, F)) (TotalSpace F V) 3) :
     letI := coveringChartedSpace (H := EB) hp
@@ -164,7 +145,6 @@ theorem unitSphereSmoothOrientation_apply (h2 : finrank ℝ EB = 2) (h1 : finran
     (unitSphereSmoothOrientation hp h2 h1 o).val z =
       Orientation.reindex ℝ EB (finCongr h2.symm) (unitTangentOrientation (EB := EB) h2 h1 o z) := rfl
 
-/-- **T3, reversal.** The fibre involution reverses the induced orientation of `S(V)`. -/
 theorem unitSphereSmoothOrientation_neg (h2 : finrank ℝ EB = 2) (h1 : finrank ℝ F = 1)
     (o : ManifoldOrientation (𝓘(ℝ, EB).prod 𝓘(ℝ, F)) (TotalSpace F V) 3)
     (z : {z : TotalSpace F V // ‖z.2‖ = 1}) :

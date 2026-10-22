@@ -1,21 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryGeometricExportsV32ProducerOBD
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroSelectedCoresZQ
 
-/-!
-# Consumers of the produced Z1 cores: the V32 / A4 full heads (lane S-ZQ, suffix `_ZQ`), G1
-
-`BoundarySupply.zeroSelectedCores_ZQ` (BoundaryZeroSelectedCoresZQ) inhabits the type of the input
-`Q` of the boundary full heads of BoundaryGeometricExportsV32ProducerOBD. Here `Q` is dropped from
-them and every other input is unchanged:
-
-* `boundary_rows_of_actual_decomposition74_V32_ZQ`: the frozen v3.2 head on its own V2b landing;
-  inputs: `dec`, `geom`, the numerics and the stage lift `hlift`;
-* `boundary_graphPresentation_of_actual_decomposition_V32_BCF04_ZQ`: the same for the G8
-  certificate with the rim-product clause;
-* `boundary_strongCertificate_V32_A4_ZQ`: §R final shape with A4 produced; inputs: the register
-  numerics, the exports rows `hG4 / hG6 / hG6c / hG7 / hdisk` and `hlift`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -23,10 +8,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Analysis DifferentialGeometry.Topology GC.GraphManifold
-  GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -54,9 +39,6 @@ namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-/-- **The frozen v3.2 head on its OWN V2b landing, Z1 cores produced** (`dec` on V2b, `geom` V32,
-link `BoundaryRowsLink74b`): `Q` is `S.zeroSelectedCores_ZQ`, the stage lift `hlift` is the only
-input besides the decomposition and its exports. -/
 theorem boundary_rows_of_actual_decomposition74_V32_ZQ
     (dec : BoundaryActualDecompositionV2b C.toChain)
     (geom : BoundaryGeometricExports74V32 C.toChain dec)
@@ -72,8 +54,6 @@ theorem boundary_rows_of_actual_decomposition74_V32_ZQ
   C.boundary_rows_of_actual_decomposition74b_OBD dec geom.toExports74b S.zeroSelectedCores_ZQ hrd
     hrd4 hrdc hprem hθ hlift
 
-/-- **G8 (separated branch) on the V2b / V32 landing, Z1 cores produced** (BCF04's own V2b
-landing): the certificate with the rim-product clause on tori with the packet's labels. -/
 theorem boundary_graphPresentation_of_actual_decomposition_V32_BCF04_ZQ
     (dec : BoundaryActualDecompositionV2b C.toChain)
     (geom : BoundaryGeometricExports74V32 C.toChain dec)
@@ -90,10 +70,6 @@ theorem boundary_graphPresentation_of_actual_decomposition_V32_BCF04_ZQ
     C.boundary_rows_of_actual_decomposition74_V32_ZQ dec geom hrd hrd4 hrdc hprem hθ hlift
   exact boundary_graphPresentation_of_rows_BCF04 S Rw hEt
 
-/-- **§R final shape on V2b / V32 with A4 and the Z1 cores produced**: the decomposition with its
-V32 exports, the packet-labelled tori, the linked rows and the strong certificate on the SAME
-rows. Inputs: the register numerics, the exports rows `hG4 / hG6 / hG6c / hG7 / hdisk`, and the
-stage lift `hlift`; NO `Q`. -/
 theorem boundary_strongCertificate_V32_A4_ZQ
     (hβ2 : β 2 ≤ 1 / 10000000) (hγ : γ ≤ 1 / 2) (hd : γ + β 2 < 1 / 10) (hK : 5 ≤ K)
     (hn : 32 * (1000000 * Δ) ≤ (n : ℝ)) (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8)

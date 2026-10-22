@@ -1,20 +1,11 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.PrimeStructureSideData
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTerminalFinite
 
-/-!
-# Graph prime structure without the finite three-cone certificate
-
-Codex X42's `closedTriangle_finite_fundamentalGroup` discharges `hfin` in P0a's consumers:
-`graphPrimeStructure_of_normalize_of_nonneg`, `graphPrimeStructure_of_sideData_of_nonneg` and
-`endpoint_prime_decomposition_of_sideData_of_nonneg` keep the strengthened split move (or N4's side
-data), `hE` and `hnon` only.
--/
-
 set_option autoImplicit false
 
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
 
-namespace GC.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 universe u
 
@@ -59,4 +50,4 @@ theorem endpoint_prime_decomposition_of_sideData_of_nonneg
         Nonempty (RawGraphPresentation (NoCuts.carrier (D.factors.get i))) :=
   endpoint_prime_decomposition_of_sideData hN4 hE closedTriangle_finite_fundamentalGroup hnon M G
 
-end GC.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

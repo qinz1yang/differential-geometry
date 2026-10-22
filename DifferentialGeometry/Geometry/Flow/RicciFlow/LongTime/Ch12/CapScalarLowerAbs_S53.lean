@@ -1,16 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.CapScalarLower_S53
 
-/-!
-# CH12-S53, group 1b: `q/4 ≤ R` on the flowed cap, abstract form
-
-`cap_scalar_lower_S53` is the conclusion of step (b) of hZC v2 on any smooth Ricci-flow solution
-`S` on `[0, T]` over a charted 3-manifold `M` which (i) starts with `R ≥ 1/2` at `z`, (ii) has
-order-2 jets `≤ B` at `z` along `[0, T]`, (iii) has final-time metric the `q`-scaled pullback of
-`L` under an injective local diffeomorphism `f` (this is the kernel's last-time identification with
-`f = backwardSurvivorIncomingMap ∘ Ξ`), (iv) `c √B T ≤ 1/4`, where `c` is the Laplacian constant
-of the Laplacian estimate (`lapR_le_jet_S52`, S52: `hlap` below is its shape, no inline assumption).  Conclusion: `q / 4 ≤ R_L (f z)`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -18,11 +7,11 @@ noncomputable section
 open Set Filter
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff Topology
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 theorem cap_scalar_lower_S53 {M N : Type} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
@@ -57,4 +46,4 @@ theorem cap_scalar_lower_S53 {M N : Type} [TopologicalSpace M] [ChartedSpace Thr
   have := (le_div_iff₀ hq).mp h4
   linarith
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

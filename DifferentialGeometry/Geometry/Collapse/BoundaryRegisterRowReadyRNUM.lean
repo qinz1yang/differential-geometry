@@ -2,38 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.BoundaryEarlyThreeBetacRNUM
 import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterA4NumericsRNUM
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesV2bProductionOWF
 
-/-!
-# The three row-readiness records (lane S-REG-NUM3, G8)
-
-Review 77 (D77-4, D77-9; questions 2 and 4): RNUM's suppliers do not have the quantifiers of the
-statements H1 / H2, so the numerical evidence that the boundary rows consume is stated as THREE
-records of concrete inequalities (no named predicate, no geometric success field), each bound to
-the object it is about:
-
-* `EarlyRowReady_RNUM E Cρ` (early evidence): on ONE early choice `E` (read through the stored
-  choice `EW.early`) and the ONE constant `Cρ = 100 (b_der + 1)(1 + b_cut + c_w(0)/Σ₀)` of the
-  CHOICE: `e < 1/1000` (N76-6), `Cρ Λ Δ < 10⁻⁶` (N76-9), `3 β_c ≤ β₂` (F1; G9), `β₂ ≤ 10⁻⁷`
-  and `γ ≤ 1/20` (A4). Everything else the rows and A4 read from the early choice is a FIELD of it
-  (`μ ≤ 10⁻⁸` is `μ_le8`, `σ_c ≤ 10⁻³` is `σc_le_milli`, `τ ≤ 10⁻⁸` follows from `τ_sqrt` and
-  `ε < 1/100` (`tau_le_RNUM`), `b ≤ 1/(1000Δ)` from `b < s/10⁵`, `s < b'/10⁵`, `b' < 1/(10⁶Δ)`).
-* `RegisterRowReady_RNUM R c₂` (register evidence): on the SAME register `R` and the CHOICE's
-  `c₂`: `20 (c₂ + 1) r_∂ < 10⁻⁶` (BCG06, FC43, E4). `0 < r_∂` is `R.rd_pos`, `r_∂ < 1/10000` is
-  `R.rd_phys` (`rd_lt_ten_thousandth_RNUM`), `θ < 1/100` is `EW.θ_lt`.
-* `MemberRowReady_RNUM E m` (member evidence): the index bound `32 · 10⁶ Δ ≤ m + 1` of A4's
-  source-buffering clause. The member's small quantities (`1000 δ_{m+1}² < w/(2(1+2Λ⁻¹)³) ·
-  min(1/2, r_∂/4)²`, N76-3) are NOT repeated: they are the projection `hm.1.1.2` of the member
-  output (`memberPremise_RNUM`).
-
-Producers (each in the premises of its own supplier, with its own quantifier order):
-`exists_boundaryEarlyWithChoice_ready_RNUM` (early; from the G9 producer and the requests
-`bdryRowRequests_RNUM`), `exists_register_ready_RNUM` (register and members; from the late request
-`bdryRdRequest_RNUM c₂` and the tail index) and the composite `exists_ready_package_RNUM`.
-Consumers from the records alone (plus the chain's CHOICE validity): `a4_whole_ready_RNUM`
-(A4 whole, with the three early premises `μ`, `τ`, `σ_c`), `bcg07_row_ready_RNUM` (the whole row,
-F1 inside), `rim_mem_source_zero_ready_RNUM`, `bcg06_row_ready_RNUM`, `fc43_row_ready_RNUM`,
-`exists_edgeParent_ready_RNUM`, `actualZeroDomain_cover_ready_RNUM`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -41,8 +9,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -59,10 +27,6 @@ attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
 
 attribute [local instance] BoundaryStandingSequence_BSTD1.conn
 
-/-! ### The three records -/
-
-/-- **Early row readiness** (evidence class (a) of D77-4): the numerical facts about ONE early
-choice `E` and the CHOICE's constant `Cρ` that the early choice's fields do not give. -/
 structure EarlyRowReady_RNUM {Θ : BoundaryProducerThresholds_BSTD1}
     {χ : BoundaryChainThresholds_BSTD2} (E : BoundaryEarlyOverX_BSTD2 Θ χ) (Cρ : ℝ) : Prop where
   e_lt : E.e < 1 / 1000
@@ -71,21 +35,15 @@ structure EarlyRowReady_RNUM {Θ : BoundaryProducerThresholds_BSTD1}
   β₂_le7 : E.β₂ ≤ 1 / 10000000
   γ_le : E.γ ≤ 1 / 20
 
-/-- **Register row readiness** (evidence class (b)): the condition between the register's `r_∂`
-and the CHOICE's `c₂`. -/
 structure RegisterRowReady_RNUM {Θ : BoundaryProducerThresholds_BSTD1}
     {E : BoundaryEarlyOver_BSTD1 Θ} {V : ℝ} (R : BoundaryRegisterOver_BSTD1 E V) (c2 : ℝ) :
     Prop where
   rd_mul : 20 * (c2 + 1) * R.rd < 1 / 1000000
 
-/-- **Member row readiness** (evidence class (c)): the tail-index clause of A4. -/
 structure MemberRowReady_RNUM {Θ : BoundaryProducerThresholds_BSTD1}
     (E : BoundaryEarlyOver_BSTD1 Θ) (m : ℕ) : Prop where
   index : 32 * (1000000 * E.Δ) ≤ ((m + 1 : ℕ) : ℝ)
 
-/-! ### Facts read off the early choice -/
-
-/-- A4's `τ ≤ 10⁻⁸` from the early choice's own `τ_sqrt` and `ε < 1/100`. -/
 theorem tau_le_RNUM {Θ : BoundaryProducerThresholds_BSTD1} (E : BoundaryEarlyOver_BSTD1 Θ) :
     E.τ ≤ 1 / 10 ^ 8 := by
   have h1 := E.τ_sqrt
@@ -97,7 +55,6 @@ theorem tau_le_RNUM {Θ : BoundaryProducerThresholds_BSTD1} (E : BoundaryEarlyOv
   rw [← hτ]
   nlinarith
 
-/-- A4's `b ≤ 1/(1000 Δ)` from `b < s/10⁵`, `s < b'/10⁵`, `b' < 1/(10⁶ Δ)`. -/
 theorem b_le_inv_RNUM {Θ : BoundaryProducerThresholds_BSTD1} (E : BoundaryEarlyOver_BSTD1 Θ) :
     E.b ≤ 1 / (1000 * E.Δ) := by
   have hΔ := E.Δ_pos
@@ -114,8 +71,6 @@ variable {Θ : BoundaryProducerThresholds_BSTD1} {χ : BoundaryChainThresholds_B
   {E : BoundaryEarlyOverX_BSTD2 Θ χ} {Cρ : ℝ} (ea : EarlyRowReady_RNUM E Cρ)
 
 include ea in
-/-- **F1's numerical premises** (besides `c₂ < 10⁻⁵`): `3 β_c ≤ β 2`, `β 2 < 1`, `0 ≤ γ ≤ 3/4`,
-and `Cρ Λ Δ < 10⁻⁶`. -/
 theorem f1_premises_RNUM : 3 * E.βc ≤ E.β 2 ∧ E.β 2 < 1 ∧ 0 ≤ E.γ ∧ E.γ ≤ 3 / 4 ∧
     Cρ * E.Λ * E.Δ < 1 / 1000000 := by
   have h2 : E.β 2 = E.β₂ := E.β_two
@@ -124,15 +79,10 @@ theorem f1_premises_RNUM : 3 * E.βc ≤ E.β 2 ∧ E.β 2 < 1 ∧ 0 ≤ E.γ �
   linarith [ea.β₂_le7]
 
 include ea in
-/-- **F3's numerical premises**: `ε_r < 1/2`, `e ≤ 1/1000`. -/
 theorem f3_premises_RNUM : E.εr < 1 / 2 ∧ E.e ≤ 1 / 1000 :=
   ⟨E.toBoundaryEarlyOver_BSTD1.εr_lt_half_RNUM, ea.e_lt.le⟩
 
 include ea in
-/-- **A4's numerical premises read off the early choice** (in the order of
-`exists_boundaryGaf02BasesV2b_OWF`, without `5 ≤ K`, the tail index, `c 2 < 10⁻⁵` and `hC`):
-`β 2 ≤ 10⁻⁷`, `γ ≤ 1/2`, `γ + β 2 < 1/10`, `μ ≤ 10⁻⁸`, `τ ≤ 10⁻⁸`, `σ_c ≤ 10⁻³`,
-`b ≤ 1/(1000Δ)`, `0 ≤ ε`, `ε < 1`, `0 < γ_c`, `γ_c ≤ 1/100`, `β_c ≤ 10⁻⁵`. -/
 theorem a4_premises_RNUM : E.β 2 ≤ 1 / 10000000 ∧ E.γ ≤ 1 / 2 ∧ E.γ + E.β 2 < 1 / 10 ∧
     E.μ ≤ 1 / 10 ^ 8 ∧ E.τ ≤ 1 / 10 ^ 8 ∧ E.σc ≤ 1 / 1000 ∧ E.b ≤ 1 / (1000 * E.Δ) ∧
     0 ≤ E.ε ∧ E.ε < 1 ∧ 0 < E.γc ∧ E.γc ≤ 1 / 100 ∧ E.βc ≤ 1 / 100000 := by
@@ -152,14 +102,11 @@ variable {Θ : BoundaryProducerThresholds_BSTD1} {E : BoundaryEarlyOver_BSTD1 Θ
   {R : BoundaryRegisterOver_BSTD1 E V} {c2 : ℝ} (rr : RegisterRowReady_RNUM R c2)
 
 include rr in
-/-- **E4's `r_∂` block** (BCG04-07, FC43): `0 < r_∂`, `r_∂ < 1/10000`, `20 (c₂ + 1) r_∂ < 10⁻⁶`. -/
 theorem rdBlock_RNUM : 0 < R.rd ∧ R.rd < 1 / 10000 ∧ 20 * (c2 + 1) * R.rd < 1 / 1000000 :=
   ⟨R.rd_pos, R.rd_lt_ten_thousandth_RNUM, rr.rd_mul⟩
 
 end RegisterRowReady_RNUM
 
-/-- The member's small quantity (N76-3) is the projection `hm.1.1.2` of the member output: it is
-not repeated in `MemberRowReady_RNUM`. -/
 theorem memberPremise_RNUM {K : ℕ} {hK : 10 ≤ K} {A : ℝ → ℝ}
     {hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w} {Ch : Type}
     {egOf : Ch → Fin 3 → ℝ} {EW : BoundaryEarlyWithChoice_BSTD2 K hK A hA egOf}
@@ -171,13 +118,6 @@ theorem memberPremise_RNUM {K : ℕ} {hK : 10 ≤ K} {A : ℝ → ℝ}
       EW.early.w / (2 * (1 + 2 * EW.early.Λ⁻¹) ^ 3) * min (1 / 2) (R.rd / 4) ^ 2 :=
   hm.1.1.2
 
-/-! ### Producers -/
-
-/-- **Producer of the early evidence** (a): for every choice `c`, CHI record `χ` with
-`χ.eg = egOf c`, legal (BA) error and every constant `Cρ`, a stored-choice early choice with
-exactly these data whose `EW.early` is `EarlyRowReady_RNUM` at `Cρ` (the G9 producer with the
-requests `bdryRowRequests_RNUM Cρ`: `3 β_c ≤ β₂`, `e < 1/1000`, N76-9, and the prefix's
-`β₂ ≤ 10⁻⁷`, `γ ≤ γ_T ≤ 1/20`). -/
 theorem exists_boundaryEarlyWithChoice_ready_RNUM (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) {Ch : Type}
     (egOf : Ch → Fin 3 → ℝ) (c : Ch) (χ : BoundaryChainThresholds_BSTD2) (heg : χ.eg = egOf c)
@@ -196,10 +136,6 @@ theorem exists_boundaryEarlyWithChoice_ready_RNUM (K : ℕ) (hK : 10 ≤ K) (A :
       hC_of_early_request_RNUM EW.early.toBoundaryEarlyOver_BSTD1 hEP hM, h3,
       by rw [eβ₂]; exact P.β₂_le7, by rw [eγ]; linarith [P.γ_le_γT, P.γT_le]⟩⟩
 
-/-- **Producer of the register and member evidence** (b), (c): for every stored-choice early choice
-`EW`, standing sequence `Sq` and constant `c₂` there are `V`, a register `R` and `n₀` such that
-`R` is `RegisterRowReady_RNUM` at `c₂` and every member `m ≥ n₀` carries the member output and
-`MemberRowReady_RNUM`. -/
 theorem exists_register_ready_RNUM {K : ℕ} {hK : 10 ≤ K} {A : ℝ → ℝ}
     {hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w} {Ch : Type}
     {egOf : Ch → Fin 3 → ℝ} (EW : BoundaryEarlyWithChoice_BSTD2 K hK A hA egOf)
@@ -225,9 +161,6 @@ private theorem exists_ready_package_of_early_RNUM {α : Type _}
     (hu : ∀ x, U x) : ∃ x, P x ∧ Q x ∧ R x ∧ S x ∧ T x ∧ U x :=
   h.elim fun x hx => ⟨x, hx.1, hx.2.1, hx.2.2.1, hx.2.2.2.1, hx.2.2.2.2, hu x⟩
 
-/-- **The composite producer**: the early evidence at `Cρ`, then for EVERY standing sequence the
-register and member evidence at `c₂` (the same constants as the CHOICE's: `Cρ` and `c₂` are
-parameters, bound to the choice at the use site). -/
 theorem exists_ready_package_RNUM (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) {Ch : Type}
     (egOf : Ch → Fin 3 → ℝ) (c : Ch) (χ : BoundaryChainThresholds_BSTD2) (heg : χ.eg = egOf c)
@@ -247,8 +180,6 @@ theorem exists_ready_package_RNUM (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
       hν1 hν3 Cρ)
     (fun EW Sq => exists_register_ready_RNUM (K := K) (hK := hK) (A := A) (hA := hA)
       (Ch := Ch) (egOf := egOf) EW Sq c2)
-
-/-! ### Consumers: the rows from the three records -/
 
 variable {K : ℕ} {hK : 10 ≤ K} {A : ℝ → ℝ}
   {hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w} {Ch : Type}
@@ -270,10 +201,6 @@ namespace BoundaryGaf02ChainE
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
 include C in
-/-- **A4 whole from the three records**: every numerical premise of
-`exists_boundaryGaf02BasesV2b_OWF` is supplied by `EarlyRowReady_RNUM` (with `μ ≤ 10⁻⁸`, `τ ≤ 10⁻⁸`,
-`σ_c ≤ 10⁻³` read off the early choice), the member's index record, `K ≥ 10` and the CHOICE
-validity (`c 2 < 10⁻⁵`). -/
 theorem a4_whole_ready_RNUM
     (hval : BoundaryChainChoiceValidity_BAUGD Ξ Γ Sg eg c cw cadj)
     (ea : EarlyRowReady_RNUM EW.early.toBoundaryEarlyOverX_BSTD2
@@ -284,8 +211,6 @@ theorem a4_whole_ready_RNUM
   exact C.exists_boundaryGaf02BasesV2b_OWF hβ2 hγ hd (by omega) mr.index hμ hτ hσc hb
     hval.c_two_lt_E4 ea.hC hε0 hε hγc hγc1 hβc1
 
-/-- **BCG06 from the register record**: `20 (c 2 + 1) r_∂ < 10⁻⁶` from `RegisterRowReady_RNUM`,
-`r_∂ < 1/10000` from the register, `θ < 1/100` from `EW`, the member premise from `hm`. -/
 theorem bcg06_row_ready_RNUM
     (rr : RegisterRowReady_RNUM R.toBoundaryRegisterOver_BSTD1 (c 2))
     (hmem : BoundaryMemberOutputXBA_BSTD2 Sq m R) :
@@ -294,7 +219,6 @@ theorem bcg06_row_ready_RNUM
   C.bcg06_rowAll_BGR R.rd_pos R.toBoundaryRegisterOver_BSTD1.rd_lt_ten_thousandth_RNUM rr.rd_mul
     hmem.1.1.2 EW.θ_lt
 
-/-- **FC43's conjunction from the register record** (A4 output `hA4` as the hypothesis). -/
 theorem fc43_row_ready_RNUM
     (hA4 : ∃ Bs : BoundaryGaf02BasesV2 C.toChain, BoundaryWholeFiberSpecV2b C.toChain Bs)
     (rr : RegisterRowReady_RNUM R.toBoundaryRegisterOver_BSTD1 (c 2))
@@ -304,8 +228,6 @@ theorem fc43_row_ready_RNUM
   C.fc43_rowAll_V2b_BGR hA4 R.rd_pos R.toBoundaryRegisterOver_BSTD1.rd_lt_ten_thousandth_RNUM
     rr.rd_mul hmem.1.1.2 EW.θ_lt
 
-/-- **BCG07 F1 (07.0b) from the early record**: the six premises of
-`rim_mem_source_zero_OF1` (`3 β_c ≤ β 2`, `β 2 < 1`, `0 ≤ γ ≤ 3/4`, `c 2 < 10⁻⁵`, N76-9). -/
 theorem rim_mem_source_zero_ready_RNUM
     (hval : BoundaryChainChoiceValidity_BAUGD Ξ Γ Sg eg c cw cadj)
     (ea : EarlyRowReady_RNUM EW.early.toBoundaryEarlyOverX_BSTD2
@@ -315,10 +237,6 @@ theorem rim_mem_source_zero_ready_RNUM
   obtain ⟨h3, hβ2, hγ0, hγ34, hC⟩ := ea.f1_premises_RNUM
   exact C.rim_mem_source_zero_OF1 h3 hβ2 hγ0 hγ34 hval.c_two_lt_E4 hC Bs hp hT
 
-/-- **BCG07, the whole row, from the three records**: every numerical premise of `bcg07_row_BGR`
-(F1's six, F3's `ε_r < 1/2` and `e ≤ 1/1000`, E4's `r_∂` block with `θ < 1/100`, the member
-premise `hm.1.1.2`) is supplied by `EarlyRowReady_RNUM`, `RegisterRowReady_RNUM`, the register, `EW`
-and `hm`. -/
 theorem bcg07_row_ready_RNUM
     (hval : BoundaryChainChoiceValidity_BAUGD Ξ Γ Sg eg c cw cadj)
     (ea : EarlyRowReady_RNUM EW.early.toBoundaryEarlyOverX_BSTD2
@@ -335,8 +253,6 @@ theorem bcg07_row_ready_RNUM
     ea.f3_premises_RNUM.1 ea.f3_premises_RNUM.2 R.rd_pos
     R.toBoundaryRegisterOver_BSTD1.rd_lt_ten_thousandth_RNUM rr.rd_mul hmem.1.1.2 EW.θ_lt WF
 
-/-- **The open edge parent from the early record**: `c 2 < 10⁻⁵`, N76-9, `0 ≤ ε < 1`,
-`0 < γ_c ≤ 1/100`, `β_c ≤ 10⁻⁵`. -/
 theorem exists_edgeParent_ready_RNUM
     (hval : BoundaryChainChoiceValidity_BAUGD Ξ Γ Sg eg c cw cadj)
     (ea : EarlyRowReady_RNUM EW.early.toBoundaryEarlyOverX_BSTD2
@@ -350,7 +266,6 @@ theorem exists_edgeParent_ready_RNUM
   exact C.exists_edgeParent_of_core_BAUGD hval.c_two_lt_E4 ea.hC hε0 hε hγc hγc1 hβc1 Bc U hU
     hcut hsub hrk
 
-/-- **ZSP02 `zero_cover` on the boundary chain from the early record** (`e ≤ 1/1000`). -/
 theorem actualZeroDomain_cover_ready_RNUM
     (ea : EarlyRowReady_RNUM EW.early.toBoundaryEarlyOverX_BSTD2
       (100 * (bder + 1) * (1 + bcut + cw 0 / Sg 0))) (k : S.ZeroIdx_BAUGC)

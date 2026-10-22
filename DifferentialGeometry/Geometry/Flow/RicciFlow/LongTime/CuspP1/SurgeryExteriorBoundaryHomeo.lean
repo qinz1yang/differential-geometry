@@ -1,22 +1,17 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.SurgeryExteriorBoundarySlice
 
-/-!
-# CP1-D8 (G1, 4): region homeomorphism from the base time via time reparametrisation
--/
-
 set_option autoImplicit false
 noncomputable section
-open Set Filter Topology Manifold DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint
+open Set Filter Topology Manifold DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology GC.LongTime
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {K : ℕ} {slices : ℕ → RegularSlice F.observation}
 
-/-- the reparametrisation `φ(τ) = a + (τ - a)² / d` -/
 def reparamBd_CPD8 (a d : ℝ) (τ : ℝ) : ℝ := a + (τ - a) ^ 2 / d
 
 theorem contDiff_reparamBd_CPD8 (a d : ℝ) : ContDiff ℝ ∞ (reparamBd_CPD8 a d) := by
@@ -149,4 +144,4 @@ theorem exists_regionHomeo_of_boundaryWindow_CPD8 {L : LateCutFamily F K slices}
     (fun i j hij τ hτ x hx x' hx' => hdisj i j hij (φ τ) (hφJ τ hτ) x hx x' hx')
     ιs hιs ιt e he hhs hht hfs hft
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

@@ -1,19 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleCornersVerticalConfigG6CApplications
 
-/-!
-# G6c, pure cusp-front configuration: the local description along one whole fibre (O-G6C, G2f)
-
-At a point `y` of the actual circle base whose whole fibre lies in the cusp front `H_i` and NOT in
-the vertical face, the datum `hloc` holds with `φ = 40 v_i − u_i` descended to the ambient base
-space (`(u_i, v_i) = J_i(E)` are block coordinates of `E = f₁`):
-
-* `cuspRatio_G6C S i` on the ambient base space, `BoundaryGaf02ChainE.cuspRatio_comp_G6C`;
-* `BoundaryCollarPacket.disjoint_band_cuspNbhd35_G6C`: band points of height `> 37` are not in
-  `N₃₅(∂_i W)` (they would be collar points of height `< 35.01`);
-* `BoundaryGaf02ChainE.M₁_inter_open_cusp_G6C`: near the front, `M₁ = {u_i ≥ 40 v_i}`;
-* **`BoundaryGaf02ChainE.cuspOnly_localData_G6C`**.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -21,8 +7,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -50,7 +36,6 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
 
 omit [ConnectedSpace W.Carrier] in
-/-- **Band points of height `> 37` are not in `N₃₅(∂_b W)`.** -/
 theorem BoundaryCollarPacket.disjoint_band_cuspNbhd35_G6C {w₀ ε' : ℝ}
     (Pk : BoundaryCollarPacket W g K A w₀ ε') (b : Fin Pk.cusp.count) :
     Disjoint (Pk.collarBand_BAUGA b ∩ {x | 37 < Pk.height b x}) (Pk.cuspNbhd35_BCG6K b) := by
@@ -69,14 +54,12 @@ theorem BoundaryCollarPacket.disjoint_band_cuspNbhd35_G6C {w₀ ε' : ℝ}
 section CuspRatio
 
 variable (S) in
-/-- The descended cusp function `40 v_i − u_i` on the ambient base space. -/
 def cuspRatio_G6C (i : Fin S.packet.cusp.count)
     (x : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)) : ℝ :=
   40 * blockMarkerCLM (V := fun _ : S.IntTag_BAUGA ⊕ Fin S.packet.cusp.count => ℝ²) (Sum.inr i) x -
     EuclideanSpace.proj (0 : Fin 2)
       (blockVectorCLM (V := fun _ : S.IntTag_BAUGA ⊕ Fin S.packet.cusp.count => ℝ²) (Sum.inr i) x)
 
-/-- The descended cusp function is smooth. -/
 theorem contDiff_cuspRatio_G6C (i : Fin S.packet.cusp.count) :
     ContDiff ℝ ∞ (cuspRatio_G6C S i) :=
   (contDiff_const.mul (blockMarkerCLM (V := fun _ : S.IntTag_BAUGA ⊕ Fin S.packet.cusp.count => ℝ²)
@@ -90,15 +73,12 @@ namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-/-- Through `f₁ = E` the descended cusp function is `40 v_i − u_i`. -/
 theorem cuspRatio_comp_G6C (i : Fin S.packet.cusp.count) (p : W.Carrier) :
     cuspRatio_G6C S i (C.toChain.stageMap 0 p) =
       40 * chainBoundaryV_BCG6K C.toChain.E i p - chainBoundaryU_BCG6K C.toChain.E i p := by
   rw [C.toChain.stageMap_zero_eq_E_OF1]
   rfl
 
-/-- **`M₁` near one cusp front**: on an open `U` missing the zero domains, the other cusp cores and
-`N₃₅(∂_i W)`, with `v_i = 1` on `U`: `M₁ ∩ U = {40 v_i ≤ u_i} ∩ U`. -/
 theorem M₁_inter_open_cusp_G6C {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
     (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
@@ -190,7 +170,6 @@ theorem M₁_inter_open_cusp_G6C {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 1000
       hle
     exact absurd hle' (not_le.mpr h)
 
-/-- **The local description in the pure cusp-front configuration.** -/
 theorem cuspOnly_localData_G6C {Bs : BoundaryGaf02BasesV2 C.toChain}
     (Z : BoundaryActualZeroDomains_BIFc C.toChain Bs) {rd : ℝ} (hrd : 0 < rd)
     (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
@@ -234,7 +213,6 @@ theorem cuspOnly_localData_G6C {Bs : BoundaryGaf02BasesV2 C.toChain}
     have h := (hcomp i).compact_core.isClosed.frontier_subset
     rw [(hcomp i).relative_frontier_eq] at h
     exact h
-  -- the open sets of `W`
   let Pk := S.packet.toBoundaryCollarPacket
   have hU₁ : IsOpen (Pk.collarBand_BAUGA i ∩ {x | 37 < Pk.height i x}) :=
     (Pk.isOpen_collarBand_BAUGA i).inter

@@ -3,7 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Energy.Re
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry.TensorMetric
   (metricDiffSq)
@@ -114,4 +114,4 @@ theorem forward_uniqueness_integral_corrected_cutoff_divergence_le
   exact forward_uniqueness_corrected_flux_norm_sq_le (I := I) g₁ g₂ t x hC (hEquiv x hx)
     (hBH x hx) (hB₀ x hx) (hB₁ x hx) (hB₂ x hx) (hBP x hx) (hBackground x hx)
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

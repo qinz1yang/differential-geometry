@@ -19,9 +19,6 @@ open scoped Topology ContDiff
 
 namespace DifferentialGeometry.Analysis
 
-/-- Conjugation of a real planar operator by the differential of a power map,
-with the identity value at the center. Off the center the radial factors
-cancel, so this is also conjugation by the corresponding unit rotation. -/
 def complexPowerConjugate (m : ℕ) (A : ℂ → ℂ →L[ℝ] ℂ) (w : ℂ) : ℂ →L[ℝ] ℂ :=
   if w = 0 then ContinuousLinearMap.id ℝ ℂ else
     (ContinuousLinearMap.mul ℝ ℂ ((w ^ m)⁻¹)).comp
@@ -184,10 +181,6 @@ private theorem complexPowerConjugate_pointwise_bounds
         field_simp [hn]
         ring
 
-/-- Quadratic convergence to the identity and a linear bound on the actual
-punctured derivative remove the singularity of power conjugation. The
-extended operator is genuinely `C¹`, with zero derivative at the center.
-All norms are real Euclidean operator norms. -/
 theorem contDiffAt_complexPowerConjugate_of_quadratic_order
     {m : ℕ} (hm : 1 ≤ m) {A : ℂ → ℂ →L[ℝ] ℂ} {C : ℝ} (hC : 0 ≤ C)
     (hA : ∀ᶠ w in 𝓝[≠] (0 : ℂ), ContDiffAt ℝ 1 A w)

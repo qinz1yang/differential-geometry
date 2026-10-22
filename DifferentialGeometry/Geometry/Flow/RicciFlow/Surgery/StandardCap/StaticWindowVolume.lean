@@ -26,9 +26,9 @@ open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Topology.Manifold.Attachment
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.StandardCap
 
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 private local instance : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp⟩
 private local instance quotientChartedSpace {B : ℝ} {hB : 0 < B} :
     ChartedSpace ThreeSpace (InsertionQuotient hB) :=
@@ -46,7 +46,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {g : SmoothRiemannianMetric I M} {x₀ : M} {δ : ℝ} {k : ℕ}
   {d : normalizedDatum g x₀ δ k}
   {A : ℝ} {hA : 0 < A} {D : ℝ} {m : ℕ} {ε : ℝ}
-
 
 private local instance : MeasurableSpace ThreeSpace := borel ThreeSpace
 private local instance : BorelSpace ThreeSpace := ⟨rfl⟩
@@ -157,7 +156,6 @@ private theorem exists_window_partialDiffeomorph :
       DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph_symm_apply
         ThreeModel U ⟨x₀⟩ x.property]
     rfl
-
 
 private theorem window_image_subset_ball_of_partialDiffeomorph
     (heps : ε ≤ 1 / 2) {ρ : ℝ} (hρ : 0 < ρ) (hρD : ρ < D)
@@ -303,9 +301,7 @@ theorem tip_ball_volume_ge
   apply (ENNReal.div_le_iff hcancel ENNReal.ofReal_ne_top).mpr
   simpa only [mul_comm] using hv
 
-
 end CanonicalStaticInsertionWitness
-
 
 theorem exists_pos_le_normalized_tip_ball_volume {ρ : ℝ} (hρ : 0 < ρ) :
     ∃ v : ℝ, 0 < v ∧
@@ -402,7 +398,6 @@ theorem exists_uniform_standard_cap_coordinate_ball_volume_lower (R : ℝ) :
     ring
   exact heq.symm.le.trans hlow
 
-
 namespace CanonicalStaticInsertionWitness
 
 variable (w : CanonicalStaticInsertionWitness d A hA D m ε)
@@ -480,8 +475,6 @@ private theorem window_image_subset_normalized_ball
       ring
     _ < ENNReal.ofReal r := (ENNReal.ofReal_lt_ofReal_iff hr).mpr (by linarith)
 
-
-
 theorem normalized_window_ball_volume_ge
     (heps : ε ≤ 1 / 2) (p : standardCapWindow D) {r : ℝ} (hr : 0 < r)
     (hmargin : ‖p.val‖ + r < D) :
@@ -546,7 +539,6 @@ theorem exists_uniform_normalized_window_ball_volume_lower (R : ℝ) :
     congr 2
     ring
   exact heq.trans_le h
-
 
 section
 
@@ -642,4 +634,4 @@ theorem exists_uniform_window_isometric_ball_capture (R₀ : ℝ) :
 
 end
 
-end DifferentialGeometry.PDE.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.StandardCap

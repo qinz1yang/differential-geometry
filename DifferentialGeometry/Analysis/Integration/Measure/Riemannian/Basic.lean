@@ -3,7 +3,6 @@ import Mathlib.Geometry.Manifold.PartitionOfUnity
 import Mathlib.MeasureTheory.Measure.WithDensity
 import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
 
-
 noncomputable section
 
 open Bundle Manifold Set MeasureTheory

@@ -69,7 +69,6 @@ theorem retained_ball_eq_coreInclusion_image :
     obtain ⟨hz', hmap⟩ := he z (ball_subset_closedBall_two hz)
     exact ⟨z, hz, hmap.trans (congrArg (coreInclusion c d hcd a) (Subtype.ext hzx))⟩
 
-
 include he in
 theorem preimage_coreInclusion_retained_closedBall :
     coreInclusion c d hcd a ⁻¹' (e'.chart '' Metric.closedBall 0 1) =

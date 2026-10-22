@@ -6,10 +6,10 @@ noncomputable section
 open Bundle Manifold Set
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open Surgery.Topology
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 universe u
 variable {P : OrientedThreeStage.{u}} {a b : ℝ}
 
@@ -17,7 +17,7 @@ theorem incoming_component_native_solution (G : P.IncomingSlab a b)
     (c : ConnectedComponents P.Carrier) :
     ∃ F : SolutionOn (I := ThreeModel) (M := (P.component c).Carrier)
         (RealTimeInterval.closedOpen a b G.lt),
-      DifferentialGeometry.PDE.RicciFlow.IsSolutionOn F ∧
+      DifferentialGeometry.RicciFlow.IsSolutionOn F ∧
       (∀ t ∈ Ico a b, F.base.metric t = P.componentMetric (G.flow.base.metric t) c) ∧
       (∀ t ∈ Ico a b, ∀ x : (P.component c).Carrier,
         F.base.scalar t x = G.flow.base.scalar t x.1) := by
@@ -29,7 +29,7 @@ theorem incoming_component_native_solution (G : P.IncomingSlab a b)
       (RealTimeInterval.closedOpen a b G.lt) :=
     CheegerGromovCompactness.solutionOnRestrictOpen (I := ThreeModel) (M := P.Carrier)
       (D := RealTimeInterval.closedOpen a b G.lt) G.flow (P.componentOpen c)
-  have hF : DifferentialGeometry.PDE.RicciFlow.IsSolutionOn F :=
+  have hF : DifferentialGeometry.RicciFlow.IsSolutionOn F :=
     CheegerGromovCompactness.isSolutionOn_restrictOpen (I := ThreeModel) (M := P.Carrier)
       (D := RealTimeInterval.closedOpen a b G.lt) G.flow G.equation (P.componentOpen c)
   refine ⟨F, hF, ?_, ?_⟩
@@ -40,4 +40,4 @@ theorem incoming_component_native_solution (G : P.IncomingSlab a b)
     exact CheegerGromovCompactness.metricScalarAt_restrictOpen
       (I := ThreeModel) (M := P.Carrier) (G.flow.base.metric t) (P.componentOpen c) x
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening

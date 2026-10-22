@@ -4,50 +4,16 @@ import DifferentialGeometry.Topology.Manifold.InteriorChart
 import DifferentialGeometry.Topology.Manifold.ImmersionInterior
 import DifferentialGeometry.Topology.Manifold.OpenSubtype
 
-/-!
-# Circle bundles over the planar pieces of a decomposition
-
-Chapter 6, lane MD5, tier T2 of the P1 Morse-decomposition plan
-(`docs/geometrization/handoffs/20261003-survey-p1-morse-decomposition.md`, §3 and errata after
-review 8): synchronised trivialisations of a circle fibration over an embedded planar piece.
-
-Data of a piece: a `PlanarBase k` `Q`, a smooth embedding `ι : Q → B` into the interior of the
-base, bicollars `c l : S¹ × (-1, 1) → B` of the boundary circles with
-`ι (Q.collar l (t, s)) = c l (σ l t, ±s)`, and a lifted bicollar `L l` of each (a flow of the total
-space covering the flow along the `ℝ`-lines of `c l`, `SF/FibreCoordinate.lean`).
-
-(1) The image `K = range ι` is a closed sub-surface: `K` is the closure of its interior (interior
-points of `Q` go to interior points of `K` by the inverse function theorem through an interior
-chart, `mem_interior_range_of_isInteriorPoint`), its frontier lies on the zero sections of the
-`c l`, and `exists_smoothBoundaryAtlas_of_collars` (the collar construction of
-`FiniteCollarBoundaryAtlas` for a base with boundary) gives a `SmoothBoundaryAtlas` of `K`
-(`nonempty_pieceAtlas`).
-
-(2) Restriction. `pieceDiffeo` identifies `Q` with the restricted base: maps into `K` are smooth iff
-their composition with the inclusion is, and the inverse is smooth because `ι` is an immersion
-(`ContMDiff.iff_comp_isImmersion`). The planar clause `circleBundlesOverPlanarBases_planar` for
-the restricted fibration gives a product `Ψ` (`exists_restrictProduct`), hence a smooth injective
-`pieceMap : Q × S¹ → U` over `ι` onto `π⁻¹ K` with bijective differential.
-
-(3) Synchronisation, as the collar normalisation FN of the plan on the inner half collars: on the
-collar of side `l` with coordinate `s`, `pieceSyncMap (q, v) = L.flow (±s χ(s)) (pieceMap (pull q,
-v))` with `pull` the collar point at `s (1 - χ(s))` and `χ = pieceBump w` equal to `1` for
-`s ≤ w/4` and `0` for `s ≥ w/2`; off the collars it is `pieceMap`. It differs from `pieceMap` by
-the fibrewise diffeomorphism `pieceSyncH` (inverse through the flow at `-s χ(s)`), so it keeps all
-the properties, and for `s < w/4` it satisfies the synchronisation identity
-`Φ (Q.collar l (t, s), v) = L.flow (±s) (Φ (Q.collar l (t, 0), v))` (`exists_syncedPiece`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 open Set
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 section CollarAtlas
 
@@ -236,16 +202,16 @@ end PieceTopology
 section PieceAtlas
 
 theorem PlanarBase.collar_mem_source {k : ℕ} (Q : PlanarBase.{u} k) (l : Fin k) (t : Circle)
-    {s : ℝ} (hs : 0 ≤ s) (hs1 : s < 1) : (t, halfPoint s hs) ∈ (Q.collar l).source := by
+    {s : ℝ} (hs : 0 ≤ s) (hs1 : s < 1) : (t, halfSpacePoint s hs) ∈ (Q.collar l).source := by
   rw [Q.source_eq]
   exact hs1
 
 theorem PlanarBase.isInteriorPoint_collar {k : ℕ} (Q : PlanarBase.{u} k) (l : Fin k) (t : Circle)
     {s : ℝ} (hs : 0 < s) (hs1 : s < 1) :
-    (SurfaceModel.model Q.surface.kind).IsInteriorPoint (Q.collar l (t, halfPoint s hs.le)) := by
+    (SurfaceModel.model Q.surface.kind).IsInteriorPoint (Q.collar l (t, halfSpacePoint s hs.le)) := by
   rw [ModelWithCorners.isInteriorPoint_iff_not_isBoundaryPoint]
   intro hb
-  have hb' : Q.collar l (t, halfPoint s hs.le) ∈
+  have hb' : Q.collar l (t, halfSpacePoint s hs.le) ∈
       (SurfaceModel.model Q.surface.kind).boundary Q.surface.Carrier := hb
   rw [Q.boundary_exhausted] at hb'
   obtain ⟨j, t', hj⟩ := mem_iUnion.mp hb'
@@ -259,7 +225,7 @@ theorem PlanarBase.isInteriorPoint_collar {k : ℕ} (Q : PlanarBase.{u} k) (l : 
     linarith
   · have hd := Q.disjoint hjl
     have h1 : Q.collar j (t', halfZero) ∈ (Q.collar l).target := by
-      have h2 : Q.collar j (t', halfZero) = Q.collar l (t, halfPoint s hs.le) := hj
+      have h2 : Q.collar j (t', halfZero) = Q.collar l (t, halfSpacePoint s hs.le) := hj
       rw [h2]
       exact (Q.collar l).map_source hsrc
     exact Set.disjoint_left.mp hd ((Q.collar j).map_source hsrc') h1
@@ -273,7 +239,7 @@ variable {B : CompactSurface.{u}} {k : ℕ} (Q : PlanarBase.{u} k)
   (hc : ∀ l, (c l).source = {p | -1 < p.2 ∧ p.2 < 1}) (b : Fin k → Bool)
   (σ : Fin k → (Circle ≃ₘ⟮𝓡 1, 𝓡 1⟯ Circle))
   (hcol : ∀ l t s (hs : 0 ≤ s), s < 1 →
-    ι (Q.collar l (t, halfPoint s hs)) = c l (σ l t, if b l then s else -s))
+    ι (Q.collar l (t, halfSpacePoint s hs)) = c l (σ l t, if b l then s else -s))
   (hint : ∀ q, (SurfaceModel.model B.kind).IsInteriorPoint (ι q))
 
 include hcol in
@@ -576,24 +542,24 @@ theorem collarS_lt_one {q : Q.surface.Carrier} (hq : q ∈ (Q.collar l).target) 
   exact h
 
 theorem collar_collarT {q : Q.surface.Carrier} (hq : q ∈ (Q.collar l).target) :
-    Q.collar l (collarT Q l q, halfPoint (collarS Q l q) (collarS_nonneg Q l q)) = q := by
-  have h : ((collarT Q l q, halfPoint (collarS Q l q) (collarS_nonneg Q l q)) :
+    Q.collar l (collarT Q l q, halfSpacePoint (collarS Q l q) (collarS_nonneg Q l q)) = q := by
+  have h : ((collarT Q l q, halfSpacePoint (collarS Q l q) (collarS_nonneg Q l q)) :
       Circle × EuclideanHalfSpace 1) = (Q.collar l).symm q :=
-    Prod.ext rfl (GC.GraphManifold.halfPoint_coord_eq _)
+    Prod.ext rfl (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.halfPoint_coord_eq _)
   rw [h]
   exact (Q.collar l).right_inv hq
 
 theorem collarS_collar (t : Circle) {s : ℝ} (hs : 0 ≤ s) (hs1 : s < 1) :
-    collarS Q l (Q.collar l (t, halfPoint s hs)) = s := by
-  have h : (Q.collar l).symm (Q.collar l (t, halfPoint s hs)) = (t, halfPoint s hs) :=
+    collarS Q l (Q.collar l (t, halfSpacePoint s hs)) = s := by
+  have h : (Q.collar l).symm (Q.collar l (t, halfSpacePoint s hs)) = (t, halfSpacePoint s hs) :=
     (Q.collar l).left_inv (Q.collar_mem_source l t hs hs1)
   unfold collarS
   rw [h]
   rfl
 
 theorem collarT_collar (t : Circle) {s : ℝ} (hs : 0 ≤ s) (hs1 : s < 1) :
-    collarT Q l (Q.collar l (t, halfPoint s hs)) = t := by
-  have h : (Q.collar l).symm (Q.collar l (t, halfPoint s hs)) = (t, halfPoint s hs) :=
+    collarT Q l (Q.collar l (t, halfSpacePoint s hs)) = t := by
+  have h : (Q.collar l).symm (Q.collar l (t, halfSpacePoint s hs)) = (t, halfSpacePoint s hs) :=
     (Q.collar l).left_inv (Q.collar_mem_source l t hs hs1)
   unfold collarT
   rw [h]
@@ -623,7 +589,7 @@ theorem collarShrink_le (w : ℝ) {s : ℝ} (hs : 0 ≤ s) : s * (1 - pieceBump 
   nlinarith
 
 def pieceCollarPull (w : ℝ) (l : Fin k) (q : Q.surface.Carrier) : Q.surface.Carrier :=
-  Q.collar l (collarT Q l q, halfPoint (collarS Q l q * (1 - pieceBump w (collarS Q l q)))
+  Q.collar l (collarT Q l q, halfSpacePoint (collarS Q l q * (1 - pieceBump w (collarS Q l q)))
     (collarShrink_nonneg w (collarS_nonneg Q l q)))
 
 theorem exists_collar_eq_of_mem_target {q : Q.surface.Carrier} {l l' : Fin k}
@@ -636,9 +602,9 @@ theorem pieceCollarPull_of_le {w : ℝ} (hw : 0 < w) (l : Fin k) {q : Q.surface.
   have h0 : pieceBump w (collarS Q l q) = 0 :=
     pieceBump_eq_zero hw (by rw [abs_of_nonneg (collarS_nonneg Q l q)]; exact hs)
   unfold pieceCollarPull
-  have h1 : halfPoint (collarS Q l q * (1 - pieceBump w (collarS Q l q)))
+  have h1 : halfSpacePoint (collarS Q l q * (1 - pieceBump w (collarS Q l q)))
       (collarShrink_nonneg w (collarS_nonneg Q l q)) =
-      halfPoint (collarS Q l q) (collarS_nonneg Q l q) := by
+      halfSpacePoint (collarS Q l q) (collarS_nonneg Q l q) := by
     apply Subtype.ext
     simp only [h0, sub_zero, mul_one]
   rw [h1]
@@ -689,22 +655,22 @@ theorem syncMap_of_le {l : Fin k} {q : Q.surface.Carrier} (hw : 0 < w)
 
 theorem syncMap_collar_small {l : Fin k} (hw : 0 < w) (t : Circle) {s : ℝ} (hs : 0 ≤ s)
     (hsw : s ≤ w / 4) (hs1 : s < 1) (v : Circle) :
-    pieceSyncMap Q F c b L w Φ₀ (Q.collar l (t, halfPoint s hs), v) =
+    pieceSyncMap Q F c b L w Φ₀ (Q.collar l (t, halfSpacePoint s hs), v) =
       (L l).flow (if b l then s else -s) (Φ₀ (Q.collar l (t, halfZero), v)) := by
-  have hmem : Q.collar l (t, halfPoint s hs) ∈ (Q.collar l).target :=
+  have hmem : Q.collar l (t, halfSpacePoint s hs) ∈ (Q.collar l).target :=
     (Q.collar l).map_source (Q.collar_mem_source l t hs hs1)
   rw [syncMap_of_mem Q F c b L w Φ₀ hmem]
-  have hS : collarS Q l (Q.collar l (t, halfPoint s hs)) = s := collarS_collar Q l t hs hs1
-  have hT : collarT Q l (Q.collar l (t, halfPoint s hs)) = t := collarT_collar Q l t hs hs1
+  have hS : collarS Q l (Q.collar l (t, halfSpacePoint s hs)) = s := collarS_collar Q l t hs hs1
+  have hT : collarT Q l (Q.collar l (t, halfSpacePoint s hs)) = t := collarT_collar Q l t hs hs1
   have h1 : pieceBump w s = 1 := pieceBump_eq_one hw (by rw [abs_of_nonneg hs]; exact hsw)
-  have hpull : pieceCollarPull Q w l (Q.collar l (t, halfPoint s hs)) =
+  have hpull : pieceCollarPull Q w l (Q.collar l (t, halfSpacePoint s hs)) =
       Q.collar l (t, halfZero) := by
     unfold pieceCollarPull
     congr 1
     refine Prod.ext hT (Subtype.ext ?_)
     simp only [hS, h1, sub_self, mul_zero]
     rfl
-  have htime : pieceSyncTime Q b w l (Q.collar l (t, halfPoint s hs)) = if b l then s else -s := by
+  have htime : pieceSyncTime Q b w l (Q.collar l (t, halfSpacePoint s hs)) = if b l then s else -s := by
     unfold pieceSyncTime
     rw [hS, h1]
     cases b l <;> simp
@@ -713,7 +679,7 @@ theorem syncMap_collar_small {l : Fin k} (hw : 0 < w) (t : Circle) {s : ℝ} (hs
 theorem projection_pieceSyncMap (hι0 : ∀ p, F.projection (Φ₀ p) = ι p.1)
     (σ : Fin k → (Circle ≃ₘ⟮𝓡 1, 𝓡 1⟯ Circle))
     (hcol : ∀ l t s (hs : 0 ≤ s), s < 1 →
-      ι (Q.collar l (t, halfPoint s hs)) = c l (σ l t, if b l then s else -s))
+      ι (Q.collar l (t, halfSpacePoint s hs)) = c l (σ l t, if b l then s else -s))
     (hw : 0 < w) (hwL : ∀ l, w ≤ (L l).width) (p : Q.surface.Carrier × Circle) :
     F.projection (pieceSyncMap Q F c b L w Φ₀ p) = ι p.1 := by
   obtain ⟨q, v⟩ := p
@@ -783,11 +749,11 @@ theorem contMDiffOn_pieceCollarPull (l : Fin k) :
       Q.collar l (collarT Q l q, Manifold.halfSpaceOneLift (g q)) := by
     intro q _
     unfold pieceCollarPull
-    rw [GC.GraphManifold.halfPoint_eq_halfSpaceOneLift]
+    rw [DifferentialGeometry.Topology.ThreeManifold.GraphManifold.halfPoint_eq_halfSpaceOneLift]
   refine ((Q.collar l).contMDiffOn.comp hφ ?_).congr heq
   intro q hq
   change (collarT Q l q, Manifold.halfSpaceOneLift (g q)) ∈ (Q.collar l).source
-  rw [← GC.GraphManifold.halfPoint_eq_halfSpaceOneLift _
+  rw [← DifferentialGeometry.Topology.ThreeManifold.GraphManifold.halfPoint_eq_halfSpaceOneLift _
     (collarShrink_nonneg w (collarS_nonneg Q l q))]
   exact Q.collar_mem_source l _ _
     (lt_of_le_of_lt (collarShrink_le w (collarS_nonneg Q l q)) (collarS_lt_one Q l hq))
@@ -803,10 +769,10 @@ theorem contMDiffOn_pieceSyncTime (l : Fin k) :
 
 theorem isCompact_collarStrip (l : Fin k) (hw1 : w / 2 < 1) :
     IsCompact (range fun p : Circle × Icc (0 : ℝ) (w / 2) =>
-      Q.collar l (p.1, halfPoint p.2.1 p.2.2.1)) := by
+      Q.collar l (p.1, halfSpacePoint p.2.1 p.2.2.1)) := by
   apply isCompact_range
   have hcont : Continuous fun p : Circle × Icc (0 : ℝ) (w / 2) =>
-      ((p.1, halfPoint p.2.1 p.2.2.1) : Circle × EuclideanHalfSpace 1) := by
+      ((p.1, halfSpacePoint p.2.1 p.2.2.1) : Circle × EuclideanHalfSpace 1) := by
     refine continuous_fst.prodMk (Continuous.subtype_mk ?_ _)
     exact (PiLp.continuous_toLp 2 _).comp (continuous_pi fun _ =>
       continuous_subtype_val.comp continuous_snd)
@@ -842,7 +808,7 @@ theorem contMDiff_pieceSyncMap (hΦ₀ : ContMDiff ((SurfaceModel.model Q.surfac
     exact syncMap_of_mem Q F c b L w Φ₀ hp'.1 p'.2
   · push Not at hq
     let Kc : Set Q.surface.Carrier := ⋃ l, range fun p : Circle × Icc (0 : ℝ) (w / 2) =>
-      Q.collar l (p.1, halfPoint p.2.1 p.2.2.1)
+      Q.collar l (p.1, halfSpacePoint p.2.1 p.2.2.1)
     have hKc : IsClosed Kc :=
       (isCompact_iUnion fun l => isCompact_collarStrip Q w l hw1).isClosed
     have hpK : p.1 ∉ Kc := by
@@ -971,7 +937,7 @@ theorem syncInv_of_le {l : Fin k} {q : Q.surface.Carrier} (hw : 0 < w)
 theorem projection_pieceSyncInv (hι0 : ∀ p, F.projection (Φ₀ p) = ι p.1)
     (σ : Fin k → (Circle ≃ₘ⟮𝓡 1, 𝓡 1⟯ Circle))
     (hcol : ∀ l t s (hs : 0 ≤ s), s < 1 →
-      ι (Q.collar l (t, halfPoint s hs)) = c l (σ l t, if b l then s else -s))
+      ι (Q.collar l (t, halfSpacePoint s hs)) = c l (σ l t, if b l then s else -s))
     (hw : 0 < w) (hwL : ∀ l, w ≤ (L l).width) {l : Fin k} {q : Q.surface.Carrier}
     (hl : q ∈ (Q.collar l).target) (u : Circle) :
     F.projection (pieceSyncInv Q F c b L w Φ₀ (q, u)) = ι (pieceCollarPull Q w l q) := by
@@ -1039,7 +1005,7 @@ theorem contMDiff_pieceSyncInv (hΦ₀ : ContMDiff ((SurfaceModel.model Q.surfac
     exact syncInv_of_mem Q F c b L w Φ₀ hp'.1 p'.2
   · push Not at hq
     let Kc : Set Q.surface.Carrier := ⋃ l, range fun p : Circle × Icc (0 : ℝ) (w / 2) =>
-      Q.collar l (p.1, halfPoint p.2.1 p.2.2.1)
+      Q.collar l (p.1, halfSpacePoint p.2.1 p.2.2.1)
     have hKc : IsClosed Kc :=
       (isCompact_iUnion fun l => isCompact_collarStrip Q w l hw1).isClosed
     have hpK : p.1 ∉ Kc := by
@@ -1080,7 +1046,7 @@ variable {C : CompactCarrier.{u}} {U : TopologicalSpace.Opens C.Carrier} (F : Ci
     (Circle × ℝ) F.base.Carrier ∞) (b : Fin k → Bool) (L : ∀ l, LiftedBicollar F (c l))
   (w : ℝ) (σ : Fin k → (Circle ≃ₘ⟮𝓡 1, 𝓡 1⟯ Circle))
   (hcol : ∀ l t s (hs : 0 ≤ s), s < 1 →
-    ι (Q.collar l (t, halfPoint s hs)) = c l (σ l t, if b l then s else -s))
+    ι (Q.collar l (t, halfSpacePoint s hs)) = c l (σ l t, if b l then s else -s))
   (hw : 0 < w) (hw1 : w / 2 < 1) (hwL : ∀ l, w ≤ (L l).width)
 
 include hΨ in
@@ -1205,7 +1171,7 @@ theorem exists_syncedPiece (F : CircleFibration C U) {k : ℕ} (hk : k ∈ ({1, 
     (hc : ∀ l, (c l).source = {p | -1 < p.2 ∧ p.2 < 1}) (b : Fin k → Bool)
     (σ : Fin k → (Circle ≃ₘ⟮𝓡 1, 𝓡 1⟯ Circle))
     (hcol : ∀ l t s (hs : 0 ≤ s), s < 1 →
-      ι (Q.collar l (t, halfPoint s hs)) = c l (σ l t, if b l then s else -s))
+      ι (Q.collar l (t, halfSpacePoint s hs)) = c l (σ l t, if b l then s else -s))
     (hint : ∀ q, (SurfaceModel.model F.base.kind).IsInteriorPoint (ι q))
     (L : ∀ l, LiftedBicollar F (c l)) :
     ∃ Φ : Q.surface.Carrier × Circle → U,
@@ -1216,7 +1182,7 @@ theorem exists_syncedPiece (F : CircleFibration C U) {k : ℕ} (hk : k ∈ ({1, 
         C.model (fun q => (Φ q).val) q)) ∧
       (∀ q, F.projection (Φ q) = ι q.1) ∧ range Φ = F.projection ⁻¹' range ι ∧
       ∃ δ > 0, ∀ l t v s (hs : 0 ≤ s), s < δ →
-        Φ (Q.collar l (t, halfPoint s hs), v) =
+        Φ (Q.collar l (t, halfSpacePoint s hs), v) =
           (L l).flow (if b l then s else -s) (Φ (Q.collar l (t, halfZero), v)) := by
   have hk0 : 0 < k := by
     simp only [Finset.mem_insert, Finset.mem_singleton] at hk
@@ -1246,18 +1212,18 @@ theorem exists_syncedPiece (F : CircleFibration C U) {k : ℕ} (hk : k ∈ ({1, 
   · exact projection_pieceSyncMap Q F c b L w Φ₀ (projection_pieceMap F Q A hK Ψ hΨ) σ hcol hw hwL
   · refine ⟨w / 4, hw4, fun l t v s hs hsδ => ?_⟩
     have hs1 : s < 1 := by linarith only [hw1, hsδ]
-    have h1 : G (Q.collar l (t, halfPoint s hs), v) =
+    have h1 : G (Q.collar l (t, halfSpacePoint s hs), v) =
         (L l).flow (if b l then s else -s) (Φ₀ (Q.collar l (t, halfZero), v)) :=
       syncMap_collar_small Q F c b L w Φ₀ hw t hs hsδ.le hs1 v
-    have h0 : G (Q.collar l (t, halfPoint 0 le_rfl), v) =
+    have h0 : G (Q.collar l (t, halfSpacePoint 0 le_rfl), v) =
         (L l).flow (if b l then 0 else -0) (Φ₀ (Q.collar l (t, halfZero), v)) :=
       syncMap_collar_small Q F c b L w Φ₀ hw t le_rfl hw4.le one_pos v
     have h00 : (if b l then (0 : ℝ) else -0) = 0 := by simp only [neg_zero, ite_self]
     rw [h00, (L l).flow_zero] at h0
-    change G (Q.collar l (t, halfPoint s hs), v) =
-      (L l).flow (if b l then s else -s) (G (Q.collar l (t, halfPoint 0 le_rfl), v))
+    change G (Q.collar l (t, halfSpacePoint s hs), v) =
+      (L l).flow (if b l then s else -s) (G (Q.collar l (t, halfSpacePoint 0 le_rfl), v))
     exact h1.trans (congrArg ((L l).flow (if b l then s else -s)) h0.symm)
 
 end Main
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

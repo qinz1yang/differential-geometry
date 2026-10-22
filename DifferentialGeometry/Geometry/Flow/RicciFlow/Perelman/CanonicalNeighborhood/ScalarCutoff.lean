@@ -1,12 +1,12 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Predicates
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.FlowBall.Functional
 
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 noncomputable section
 
@@ -128,22 +128,22 @@ end FlowMetricBall
 
 end
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 
 set_option autoImplicit false
 
 open DifferentialGeometry.Geometry.Connection
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 noncomputable section
 
 open Bundle DifferentialGeometry.Tensor0SBundle MeasureTheory Set Function
 open scoped Manifold ContDiff ENNReal
-open DifferentialGeometry.PDE.RicciFlow.Entropy
+open DifferentialGeometry.RicciFlow.Entropy
 
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 
@@ -207,7 +207,6 @@ private theorem log_scale_eq (n : ℕ) {r v : ℝ} (hr : 0 < r) (hv : 0 < v) :
   push_cast
   ring
 
-
 theorem flowball_wform_of_scalar_controlled
     {S : SolutionOn (I := I) (M := M) D}
     {time : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.FlowTime D}
@@ -269,7 +268,6 @@ theorem flowball_wform_of_scalar_controlled
     FlowMetricBall.volume,
     DifferentialGeometry.Integral.Measure.volumeMeasureOn_eq_metric,
     SolutionOn.family_metric] using hw
-
 
 theorem flowball_w_upper_of_scalar_controlled
     {S : SolutionOn (I := I) (M := M) D}
@@ -377,7 +375,6 @@ theorem flowball_w_upper_of_scalar_controlled
             Real.log B.volume.toReal + C₀) + δ :=
         by linarith
       _ = _ := by rfl
-
 
 def scalarCollapseWConst (n : ℕ) : ℝ :=
   400 * (2 : ℝ) ^ (n + 1) + (1 : ℝ) +
@@ -504,4 +501,4 @@ theorem exists_scalar_controlled_w_bound
 
 end
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

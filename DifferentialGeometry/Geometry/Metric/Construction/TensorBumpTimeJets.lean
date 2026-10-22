@@ -2,11 +2,10 @@ import DifferentialGeometry.Tensor.RSTensor.Functoriality.Pullback
 import DifferentialGeometry.Geometry.Metric.Construction.TensorBumpExtension
 import DifferentialGeometry.Tensor.RSTensor.Coordinates.Derivative
 
-
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Manifold Filter Set
 open DifferentialGeometry.Tensor0SBundle
@@ -18,7 +17,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 private local instance bumpTimeC1 : IsManifold I 1 M :=
   IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide)
-
 
 theorem exists_tensor_bump_time_tower (U : TopologicalSpace.Opens M) (r : ℕ)
     (A : ℕ → ℝ → Tensor0SField (I := I) (M := U) (n := ∞) r)
@@ -53,4 +51,4 @@ theorem exists_tensor_bump_time_tower (U : TopologicalSpace.Opens M) (r : ℕ)
     have hd := (hasDerivWithinAt_const t J (0 : ℝ)).congr_deriv (hvalue (q + 1) t).symm
     exact hd.congr_of_eventuallyEq (Filter.Eventually.of_forall (hvalue q)) (hvalue q t)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

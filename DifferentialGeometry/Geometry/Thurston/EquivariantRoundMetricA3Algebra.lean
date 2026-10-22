@@ -3,21 +3,6 @@ import DifferentialGeometry.Geometry.Curvature.Algebraic.CurvatureOperatorCone
 import DifferentialGeometry.Geometry.Curvature.Algebraic.TensorMetric
 import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetric
 
-/-!
-# Curvature algebra of surfaces for the U1 curvature bound
-
-Chapter 7, packet P8, surface lemma U1, route (a), lane a3. On a surface (`finrank = 2`) the
-curvature tensor is `Rm(v, w, z, u) = (R / 2) (⟨v, u⟩⟨w, z⟩ - ⟨v, z⟩⟨w, u⟩)`
-(`metricRm04StdAt_eq_scalar_div_two_of_finrank_eq_two`).
-
-* `exists_orthonormalBasis_of_finrank_two`, `inner_eq_sum_repr_of_orthonormal`: an orthonormal
-  basis of a tangent plane and the Parseval formula in its coordinates.
-* `mem_curvatureOperatorNonnegativeCone_of_finrank_two`: nonnegative scalar curvature puts the
-  curvature tensor in the nonnegative curvature operator cone (the Harnack input), since the
-  quadratic form equals `(R / 2) (∑ cᵢ det (vᵢ, wᵢ))²` in orthonormal coordinates.
-* `normSq0S_metricRm04At_eq_sq_of_finrank_two`: `|Rm|² = R²` (the non-collapsing input).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -26,7 +11,7 @@ open Bundle DifferentialGeometry DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff BigOperators
 
-namespace GC.Geometry
+namespace DifferentialGeometry.Geometry
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -182,4 +167,4 @@ theorem normSq0S_metricRm04At_eq_sq_of_finrank_two (hdim : Module.finrank ℝ E 
   simp
   ring
 
-end GC.Geometry
+end DifferentialGeometry.Geometry

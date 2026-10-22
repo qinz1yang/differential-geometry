@@ -1,22 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusBigonJordan
 
-/-!
-# Minimal upper bigons are empty
-
-Let `Γ : ι → ℝ → ℝ × ℝ` be a family of pairwise disjoint embedded lines leaving every bounded set
-in both directions, crossing the line `y = c` only transversally, and let `Γ i₀ '' [t₁, t₂]`
-bound an upper bigon at level `c` lying below `y = c + 1`, with `Γ i₀` below the line just
-outside `[t₁, t₂]`. If no upper arc of the family inside the bigon is shorter (horizontal extent
-of its ends) than the bigon itself, then the bigon meets the family only in its own arc
-(`IsUpperBigon.family_mem_region`): a family point inside would be followed both ways to its first
-exits, which lie on the open segment, giving a strictly shorter nested upper arc.
-
-Two upper bigons at the same level whose arcs each miss the other region are disjoint
-(`IsUpperBigon.disjoint_region`): the segments are disjoint intervals, the boundaries are
-disjoint, each connected boundary lies outside the other region, and a common point would force
-one inside into the other.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -24,7 +7,7 @@ noncomputable section
 open Set Filter Metric
 open scoped Manifold ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 theorem bigonRegion_eq_closure (γ : ℝ → ℝ × ℝ) (t₁ t₂ : ℝ) :
     bigonRegion γ t₁ t₂ = closure (bigonInside γ t₁ t₂) :=
@@ -345,4 +328,4 @@ theorem disjoint_region {γ' : ℝ → ℝ × ℝ} {t₁' t₂' : ℝ} (h : IsUp
 
 end IsUpperBigon
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

@@ -13,7 +13,7 @@ open DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.Topology.ThreeManifold.Surgery
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.GeometricCutoffRecord
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord
 
 universe u
 
@@ -86,7 +86,6 @@ theorem coreCollar_zero (b : (H.event i).transition.trace.tubes.Boundary) (y : S
   rw [cuttingCollarCylinderMap_val]
   cases b.2 <;> simp [TubeSystem.boundaryLevel, cuttingSign]
 
-
 theorem coreCollar_isOpenEmbedding (b : (H.event i).transition.trace.tubes.Boundary) :
     _root_.Topology.IsOpenEmbedding (G.coreCollar b) := by
   have he : G.coreCollar b = (Homeomorph.setCongr G.cutCore_ambientNeckMap) ∘
@@ -136,7 +135,6 @@ theorem coreCollar_not_mem_retainedCore (b : (H.event i).transition.trace.tubes.
   CutCapTopology.connectedComponent_subset_compl_retainedCore _ _ hy
     (G.coreCollar_mem_connectedComponent b y q)
 
-
 theorem coreCollar_not_mem_retainedCore_of_capDiscarded
     (b : (H.event i).transition.trace.tubes.Boundary)
     (hb : (H.event i).transition.trace.capDiscarded b)
@@ -147,12 +145,11 @@ theorem coreCollar_not_mem_retainedCore_of_capDiscarded
     (CutCapTopology.capDiscarded_coreBoundarySphere_not_mem_retainedCore
       (H.event i).transition.trace b hb y) q
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.GeometricCutoffRecord
-
+end DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.GeometricCutoffRecord
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord
 
 universe u
 
@@ -225,14 +222,13 @@ theorem isCompact_component_without_coreCollars
     (isClosed_connectedComponent : IsClosed (connectedComponent x))
   simpa [sdiff_eq, inter_comm] using h
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.GeometricCutoffRecord
-
+end DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord
 
 noncomputable section
 
 open DifferentialGeometry.Topology.Manifold
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.GeometricCutoffRecord
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord
 
 universe u
 
@@ -311,4 +307,4 @@ theorem coreCollar_isLocalDiffeomorph (b : (H.event i).transition.trace.tubes.Bo
     (J := (𝓡 2).prod (𝓡∂ 1)) (K := 𝓡∂ 3) _ (hc q)
     (G.cutCoreDiffeomorph.isLocalDiffeomorph _)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.GeometricCutoffRecord
+end DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord

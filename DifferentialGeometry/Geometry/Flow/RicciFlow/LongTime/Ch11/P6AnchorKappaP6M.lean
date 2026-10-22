@@ -1,17 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SliceHistoryBridgeP6M
 
-/-!
-# 窗口 `hnc` ⇐ K 层 trace-local κ（O-CH11-P6ANCH G1w 续，后缀 `_P6M`）
-
-SLT 窗口版（G1w `hanchor0_of_closure_data_window_P6M`）的 `hnc` 只要窗口 `[t − B/R, t]` 内、球
-`B_G(y, Rad/√R)` 中心的 tested κ。本文件把它从 K 层 trace-local κ（P6D G2 / G5c 的 `hkappa` 形；
-`Pre841` 经 G0 `exists_tracedKappa_of_kseq_P6D2` 给出，`ρ = ρnc`）推出：
-* 窗口时刻 `τ` 与基点时刻 `σ = t` 同在 event slab `j` 内 ⇒ `activeStage τ = activeStage σ = j.castSucc`，
-  `τ → σ` 的 backward trace 是单点 trace（`exists_trace_of_stage_eq_P6M`），trace 点 = 中心本身；
-* K 层 `stageMetric j.castSucc` 与 incoming slab 度量识别（`stageMetric_castSucc_apply`）给球成员；
-* 再经 G3 桥 `tested_noncollapse_eventPrefix_P6M`（`a := t − B/R`）得 SLT 的 `hnc` 逐字形。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -21,20 +9,18 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 namespace RetainedCoreHistory
 
-/-- 首末 stage 指标相等时的单点 trace（trace 点 `HEq` 端点）。 -/
 private theorem exists_trace_of_stage_eq_P6M (H : ObservedHistory.{u})
     {f l : Fin (H.eventCount + 1)} (h : f = l) (hle : f ≤ l) (x : (H.stage l).Carrier) :
     ∃ tr : BackwardPointTrace H f l hle x, HEq (tr.point f le_rfl hle) x := by
   subst h
   exact ⟨BackwardPointTrace.singleton H f x, HEq.rfl⟩
 
-/-- 球成员：incoming slab 度量 ↔ `stageMetric m`（`m = j.castSucc`，`HEq` 搬运）。 -/
 private theorem mem_ball_incoming_P6M (K : RetainedCoreHistory.{u}) (j : Fin K.eventCount)
     {m : Fin (K.eventCount + 1)} (hm : j.castSucc = m) (v r : ℝ)
     (z yG : (K.stage j.castSucc).Carrier) (x y : (K.stage m).Carrier) (hx : HEq x z)
@@ -47,7 +33,6 @@ private theorem mem_ball_incoming_P6M (K : RetainedCoreHistory.{u}) (j : Fin K.e
   rw [ObservedHistory.stageMetric_castSucc_apply]
   exact h
 
-/-- slab 内部时刻的 `activeStage`。 -/
 private theorem activeStage_eq_of_mem_slab_P6M (K : RetainedCoreHistory.{u})
     (j : Fin K.eventCount) (τ : Icc (0 : ℝ) K.toHistory.horizon)
     (h1 : K.time j.castSucc ≤ τ) (h2 : (τ : ℝ) < K.time j.succ) :
@@ -56,9 +41,6 @@ private theorem activeStage_eq_of_mem_slab_P6M (K : RetainedCoreHistory.{u})
     simpa only [ObservedHistory.stageDomain, Fin.lastCases_castSucc] using
       (show (τ : ℝ) ∈ Ico (K.time j.castSucc) (K.time j.succ) from ⟨h1, h2⟩))
 
-/-- **`_P6M`（单 history）**：K 层 trace-local κ（基点 `(σ, y)`、半径 `Rad`、深度 `θ`、`r'' ≤ ρ`）⇒
-G3 桥 `tested_noncollapse_eventPrefix_P6M` 所需的 K 层窗口 tested κ（`U = B_G(t)(yG, Rad)`、
-`a = t − θ`）。 -/
 theorem tested_kappa_window_of_tracedKappa_P6M (K : RetainedCoreHistory.{u})
     (j : Fin K.eventCount) {t : ℝ} (hjt : K.time j.castSucc < t) (htj : t < K.time j.succ)
     (σ : Icc (0 : ℝ) K.toHistory.horizon) (hσ : (σ : ℝ) = t)
@@ -111,9 +93,6 @@ end RetainedCoreHistory
 
 namespace ObservedHistory
 
-/-- **`_P6M`（序列 `hnc`，窗口形）**：K 层 trace-local κ（P6D G2 / G5c 的 `hkappa`，`ρnc`）⇒ G1w
-`hanchor0_of_closure_data_window_P6M` 的窗口 `hnc`（`H n := (K n).prefixAt (j n).castSucc`、
-`G n := ((K n).toHistory.event (j n)).incoming`、`ρ := ρnc`）。 -/
 theorem hnc_window_of_tracedKappa_P6M {K : ℕ → RetainedCoreHistory.{u}}
     {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ} (hjt : ∀ n, (K n).time (j n).castSucc < t n)
     (htj : ∀ n, t n < (K n).time (j n).succ) (σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon)
@@ -185,4 +164,4 @@ theorem hnc_window_of_tracedKappa_P6M {K : ℕ → RetainedCoreHistory.{u}}
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -55,7 +55,6 @@ private theorem orientation_map_or_map_neg_on
     exact (hmap x hx).symm.trans ((h x hx).trans
       (Orientation.reindex_neg csIdx (o.orientation (b x))).symm)
 
-
 theorem BallChart.exists_oriented
     {M : ClosedOrientedManifold 3} (b : BallChart 3 (𝓡 3) M.Carrier) :
     (∃ c : OrientedBallChart M, ∀ x, c.chart x = b.chart x) ∨

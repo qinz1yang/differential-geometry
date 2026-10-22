@@ -1,24 +1,13 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageSlimTest
 import DifferentialGeometry.Geometry.Fibration.ActualStageCloudsApplications
 
-/-!
-# FC27's slim test on the final family, and its consumer CFS14 on the actual slim cloud
-
-* `fc27_slim_test_C14_GAF3`: `fc27_slim_test_GAF3` on THE family of chapter 14,
-  `LocalChartPacketsC14` (through `P.toLocalChartPacketsRVZ`).
-* `cfs14_slim_stage_GAF3` (consumer): with GAF01's moduli `θ, Ξ` (`cfs14_actual_stage_GAF2`), for
-  every quality `0 < Γ < min(1, θ₂)` and (CP) with `Σ ≤ Ξ₂(Γ)/640`, the planes of the slim test feed
-  CFS14 on the actual slim cloud: for every selection of preimages, a smoothing `W ⊆ N_{Ξr}(S̃₃)`
-  whose rescaled truncation at every core centre is `7Ξ/16`-close to the enlarged cloud's.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -31,7 +20,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-- The model metrics of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instMetricNC14_GAF3s {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -41,7 +29,6 @@ local instance instMetricNC14_GAF3s {X : Type} [MetricSpace X] [ChartedSpace E3 
       V vs ζ Λz) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instChartedNC14_GAF3s {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -51,7 +38,6 @@ local instance instChartedNC14_GAF3s {X : Type} [MetricSpace X] [ChartedSpace E3
       V vs ζ Λz) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instMetricCC14_GAF3s {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -61,8 +47,6 @@ local instance instMetricCC14_GAF3s {X : Type} [MetricSpace X] [ChartedSpace E3 
       V vs ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- **FC27's slim test on the final family** `LocalChartPacketsC14` (consumer of
-`fc27_slim_test_GAF3`). -/
 theorem fc27_slim_test_C14_GAF3 {Δ β₂ Γ sg eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1)
     (hΓ : 0 < Γ) (hΓ1 : Γ < 1) (hsg : 0 < sg) (hsgΓ : sg < Γ / 200)
     (hsgC : sg < Γ ^ 3 / (100 * sgpGraphBound)) (heg : 0 < eg) (heg1 : eg < 1 / 100)
@@ -115,11 +99,6 @@ theorem fc27_slim_test_C14_GAF3 {Δ β₂ Γ sg eg : ℝ} (hΔ : 1 ≤ Δ) (hβ�
   exact h X g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
     P.toLocalChartPacketsRVZ
 
-/-- **Consumer: CFS14 on the actual slim cloud with the slim test's planes.** With GAF01's moduli
-`θ, Ξ`: for every `0 < Γ < min(1, θ₂)` and (CP) with `Σ ≤ Ξ₂(Γ)/640`, on the final family with the
-slim test's hypotheses and `μ, τ ≤ 1/100`, for every selection of preimages over `S̃₃` there is a
-smoothing `W ⊆ N_{Ξr}(S̃₃)` whose `r_x⁻¹`-rescaled truncation at every core centre is
-`7Ξ/16`-close to the enlarged cloud's (closed radius-`Ξ⁻¹` ball). -/
 theorem cfs14_slim_stage_GAF3 (Kj : ℕ) {Δ β₂ : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1) :
     ∃ (θ : Fin 3 → ℝ) (Ξ : Fin 3 → ℝ → ℝ), 0 < θ 2 ∧
       ∀ Γ sg eg : ℝ, 0 < Γ → Γ < 1 → Γ < θ 2 → 0 < sg → sg < Γ / 200 →

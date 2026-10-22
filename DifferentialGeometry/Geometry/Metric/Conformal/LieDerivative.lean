@@ -22,7 +22,7 @@ variable [T2Space M] [BoundarylessManifold I M]
 private theorem lieDerivMetric_apply_sections
     (g : SmoothRiemannianMetric I M)
     (X Y Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M) :
-    PDE.DeTurck.lieDerivMetric g X x (Y x) (Z x) =
+    RicciFlow.DeTurck.lieDerivMetric g X x (Y x) (Z x) =
       tangentSectionAction X (fun y => g.inner y (Y y) (Z y)) x -
         g.inner x (VectorField.mlieBracket I X Y x) (Z x) -
         g.inner x (Y x) (VectorField.mlieBracket I X Z x) := by
@@ -34,7 +34,7 @@ private theorem lieDerivMetric_apply_sections
   have hZ := (CovariantDerivative.torsion_eq_zero_iff (LeviCivita g)).mp
     (Connection.LeviCivita_torsion_eq_zero g)
     (x := x) X.mdifferentiableAt Z.mdifferentiableAt
-  rw [PDE.RicciFlow.Pullback.cartan_formula_for_lie_deriv_metric]
+  rw [DifferentialGeometry.RicciFlow.Pullback.cartan_formula_for_lie_deriv_metric]
   change tangentSectionAction X (fun y => g.inner y (Y y) (Z y)) x = _ at hm
   rw [hm, ← hY, ← hZ]
   simp only [map_sub, sub_apply]
@@ -61,8 +61,8 @@ theorem lieDerivMetric_conformalMetric
     (g : SmoothRiemannianMetric I M) (u : C^∞⟮I, M; Real⟯)
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
     (x : M) (v w : TangentSpace I x) :
-    PDE.DeTurck.lieDerivMetric (conformalMetric g u) X x v w =
-      Real.exp (2 * u x) * PDE.DeTurck.lieDerivMetric g X x v w +
+    RicciFlow.DeTurck.lieDerivMetric (conformalMetric g u) X x v w =
+      Real.exp (2 * u x) * RicciFlow.DeTurck.lieDerivMetric g X x v w +
         2 * tangentSectionAction X u x * (conformalMetric g u).inner x v w := by
   obtain ⟨Y, hY⟩ := ContMDiffSection.exists_eq_at
     (I := I) (n := (⊤ : ℕ∞)) (F := E) (V := TangentSpace I) x v

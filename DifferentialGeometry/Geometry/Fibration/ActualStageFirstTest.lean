@@ -1,31 +1,13 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageTargets
 import DifferentialGeometry.Geometry.Fibration.ActualFirstCloud
 
-/-!
-# FC27's first-cloud test: TCP06's planes in the stage notation of GAF01/GAF02
-
-Blueprint `master207B.tex`, FC27 (`found:fibration-projected-clouds`, B:1658, the first cloud from
-TCP06) in the frozen form of `sheet-C14-GAF2.md` (stage `st = 0`, `k = 2`) with the amendment
-`plane x ≤ Q₁` (`Q₁ = H`, so it is automatic).
-
-* `gafCloud_zero_GAF4`, `gafCloudEnlarged_zero_GAF4`: `S₁ = 𝓔⁰(A₁)`, `S̃₁ = 𝓔⁰(Ã₁)` (`π₁ = id`).
-* `gafStageQ_zero_GAF4`: `Q₁ = ⊤`.
-* `fc27_first_of_tcp06_GAF4`: TCP06's dimension and (CS) clauses (radius `scaleRadius Σ`, FC04's
-  exact first-image radius) give the stage form at radius `Σρ(sel x)` for EVERY selection of
-  preimages over `S̃₁` (`scaleRadius Σ (𝓔⁰ q) = Σρ(q)`, `fc04_first_cloud_scale`).
-* `fc27_first_test_GAF4`: on `LocalChartPacketsC14` under TCP06's thresholds and hypotheses
-  (verbatim, `tcp06_row`), planes over `S₁ = gafCloud 0` with dimension `gafStageDim 0 = 2`, inside
-  `gafStageQ 0`, the (CS) test at quality `Γ` and radius `Σρ(sel x)` for every selection, and
-  TCP06's all-preimage rank clauses for the same planes.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -51,18 +33,15 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
 variable (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
   (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V)
 
-/-- The first stage cloud is the `𝓔⁰`-image of FC04's core (`π₁ = id`). -/
 theorem gafCloud_zero_GAF4 : gafCloud L Z 0 = cgpGlobalMap L Z '' fc04Set L Z 7 := by
   change cgpProjMap L Z Finset.univ '' fc04Set L Z 7 = _
   rw [cgpProjMap_univ_GAF]
 
-/-- The enlarged first stage cloud is the `𝓔⁰`-image of FC04's enlargement. -/
 theorem gafCloudEnlarged_zero_GAF4 :
     gafCloudEnlarged L Z 0 = cgpGlobalMap L Z '' fc04Set L Z 8 := by
   change cgpProjMap L Z Finset.univ '' fc04Set L Z 8 = _
   rw [cgpProjMap_univ_GAF]
 
-/-- The first stage target is the whole block space. -/
 theorem gafStageQ_zero_GAF4 : gafStageQ L Z 0 = ⊤ := by
   classical
   rw [eq_top_iff]
@@ -72,10 +51,6 @@ theorem gafStageQ_zero_GAF4 : gafStageQ L Z 0 = ⊤ := by
   rw [blockRestrict_univ]
   rfl
 
-/-- **TCP06's clauses in the stage form.** Dimension `2` and the (CS) test at FC04's exact radius
-`scaleRadius Σ` over `S₁ = 𝓔⁰(A₁)` give, at stage `0`: dimension `gafStageDim 0`, planes inside
-`gafStageQ 0`, and the (CS) test at radius `Σρ(sel x)` for every selection of preimages over
-`S̃₁`. -/
 theorem fc27_first_of_tcp06_GAF4
     (plane : BlockSpace (fun _ : CGPTag L Z => ℝ²) →
       Submodule ℝ (BlockSpace (fun _ : CGPTag L Z => ℝ²))) {sg Γ : ℝ} (hsg : 0 ≤ sg)
@@ -123,7 +98,6 @@ theorem fc27_first_of_tcp06_GAF4
 
 end Model
 
-/-- The model metrics of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instMetricNC14_GAF4f {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -133,7 +107,6 @@ local instance instMetricNC14_GAF4f {X : Type} [MetricSpace X] [ChartedSpace E3 
       V vs ζ Λz) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instChartedNC14_GAF4f {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -143,7 +116,6 @@ local instance instChartedNC14_GAF4f {X : Type} [MetricSpace X] [ChartedSpace E3
       V vs ζ Λz) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instMetricCC14_GAF4f {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -153,13 +125,6 @@ local instance instMetricCC14_GAF4f {X : Type} [MetricSpace X] [ChartedSpace E3 
       V vs ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- **FC27, the first-cloud test** (stage `0` of GAF01/GAF02; TCP06 in the stage notation). For
-(TP) `0 < Γ < 1`, `0 < Σ < min(Γ/200, Γ³/(100C₁))`, `0 < e < min(1/100, ΓΣ/100)` and `0 < ν < 1`
-there are TCP06's thresholds such that on every actual `LocalChartPacketsC14` with TCP06's
-hypotheses (verbatim) there are planes `plane x` over `S₁ = gafCloud 0` with
-(1) `dim plane x = gafStageDim 0` and `plane x ≤ gafStageQ 0 = H`; (2) for ANY selection of
-preimages over `S̃₁ = gafCloudEnlarged 0`, the (CS) test at quality `Γ`, radius `r = Σρ(sel x)`;
-(3) TCP06's rank clauses for `plane x` at every preimage of `x`. -/
 theorem fc27_first_test_GAF4 {ν Γ sg eg : ℝ} (hΓ : 0 < Γ) (hΓ1 : Γ < 1) (hsg : 0 < sg)
     (hsgΓ : sg < Γ / 200) (hsgC : sg < Γ ^ 3 / (100 * tcpGraphConst)) (heg : 0 < eg)
     (heg1 : eg < 1 / 100) (hegΓ : eg < Γ * sg / 100) (hν : 0 < ν) (hν1 : ν < 1) :

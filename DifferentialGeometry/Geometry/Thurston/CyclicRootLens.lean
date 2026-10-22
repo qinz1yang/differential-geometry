@@ -2,18 +2,13 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.LensGro
 import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
 import Mathlib.Analysis.SpecialFunctions.Complex.CircleAddChar
 
-/-!
-Primitive circle roots are standard additive characters at units of ZMod. Rescaling the generator
-normalizes the first multiplier and retains the actual subgroup of the two-coordinate lens action.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-open GC.Seifert
+open DifferentialGeometry.Topology.ThreeManifold.Seifert
 
-namespace GC.Geometry.SphericalCyclic
+namespace DifferentialGeometry.Geometry.SphericalCyclic
 
 theorem exists_coprime_toCircle (p : ℕ) [NeZero p] (u : Circle)
     (hu : IsPrimitiveRoot u p) : ∃ a : ℕ, a.Coprime p ∧ ZMod.toCircle (a : ZMod p) = u := by
@@ -37,7 +32,6 @@ theorem exists_coprime_toCircle (p : ℕ) [NeZero p] (u : Circle)
   refine ⟨a.val, ?_, ?_⟩
   · exact (Nat.coprime_iff_gcd_eq_one.mpr hg).symm
   · simpa only [ZMod.natCast_zmod_val] using hcircle
-
 
 theorem lensPairRotation_zpowers_of_primitive_roots (p : ℕ) [NeZero p] (u v : Circle)
     (hu : IsPrimitiveRoot u p) (hv : IsPrimitiveRoot v p) :
@@ -92,4 +86,4 @@ theorem lensPairRotation_zpowers_of_primitive_roots (p : ℕ) [NeZero p] (u v : 
   exact (Subgroup.zpowers (lensPairRotation u v)).pow_mem
     (Subgroup.mem_zpowers (lensPairRotation u v)) i
 
-end GC.Geometry.SphericalCyclic
+end DifferentialGeometry.Geometry.SphericalCyclic

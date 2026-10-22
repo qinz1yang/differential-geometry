@@ -138,7 +138,6 @@ theorem dIncl_projConn (Y : ∀ x : sphere (0 : E) 1, TangentSpace (𝓡 n) x)
   congr 1
   exact (dInclEquiv (n := n) x).apply_symm_apply _
 
-
 noncomputable def projConnCD :
     CovariantDerivative (𝓡 n) (EuclideanSpace ℝ (Fin n))
       (TangentSpace (𝓡 n) : sphere (0 : E) 1 → Type _) where

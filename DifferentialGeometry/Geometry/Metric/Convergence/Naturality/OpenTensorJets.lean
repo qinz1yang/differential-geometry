@@ -1,11 +1,10 @@
 import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.CrossTensorCovariantDerivative
 import DifferentialGeometry.Geometry.Connection.TensorNabla.Naturality.OpenRestriction
 
-
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Set
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
@@ -30,7 +29,6 @@ theorem restrictOpenTensor02Field_apply (U : TopologicalSpace.Opens M)
     (A : Tensor0SField (I := I) (M := M) (n := ∞) 2) (x : U)
     (v : Fin 2 → TangentSpace I x) :
     restrictOpen0S (I := I) 2 (V := U) A x v = A (x : M) v := rfl
-
 
 theorem tensor02CovDerivNormWith_restrictOpen0S (U : TopologicalSpace.Opens M)
     (gcov gnorm : SmoothRiemannianMetric I M)
@@ -58,4 +56,4 @@ theorem hasDerivWithinAt_restrictOpenTensor02Field (U : TopologicalSpace.Opens M
     HasDerivWithinAt (fun s => restrictOpen0S (I := I) 2 (V := U) (A s) x v)
       (restrictOpen0S (I := I) 2 (V := U) A' x v) times t := hA
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

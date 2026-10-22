@@ -1,21 +1,13 @@
 import DifferentialGeometry.Geometry.Fibration.ActualHeightComparison
 import DifferentialGeometry.Geometry.Fibration.ActualConstantComparisonApplications
 
-/-!
-# Consumer of TCP04: the strict `C¹` form of the high branch with the native operator norm
-
-* `tcp04_high_c1_lt`: at a circle centre whose `D_i` meets an edge support and where the LOW
-  branch fails at some point of `D_i`, one unit row `B` with `‖(t − t(p_i)) e₀ − B(η_i − η_i(p_i))‖ < θ`
-  and `‖dt e₀ − B Dη_i‖ < θ`, `‖dt‖ < 3` in the operator norm of `ρ(i)⁻² g` on `D_i`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -28,10 +20,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-- **TCP04, high branch in literal `C¹` form**: under `tcp04_row`'s thresholds, at a circle centre
-`i` whose `D_i` meets an edge support and contains a point with `t ≥ 3Δ/20`, one unit row
-`B : ℝ² → ℝ¹` with, on `D_i`, `‖(t − t(p_i)) e₀ − B(η_i − η_i(p_i))‖ < θ`, and
-`‖dt e₀ − B Dη_i‖ < θ`, `‖dt e₀‖ < 3` in the operator norm of `ρ(i)⁻² g`. -/
 theorem tcp04_high_c1_lt {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν : 0 < ν) (hν1 : ν < 1) :
     ∃ σ : ℝ, 0 < σ ∧ σ ≤ 1 / 1000 ∧ ∃ η₂ : ℝ, 0 < η₂ ∧ ∃ γ₀ : ℝ, 0 < γ₀ ∧ ∃ ηc : ℝ, 0 < ηc ∧
     ∀ {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]

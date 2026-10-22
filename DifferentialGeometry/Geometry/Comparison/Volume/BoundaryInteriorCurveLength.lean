@@ -1,11 +1,6 @@
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorAtlasMetric
 import DifferentialGeometry.Geometry.Metric.Comparison.CurveLength
 
-/-!
-Actual true-interior curves preserve arc length under their original-manifold inclusion.
-Original metric distance bounds every native competitor, using only genuine curve smoothness.
--/
-
 set_option autoImplicit false
 
 noncomputable section

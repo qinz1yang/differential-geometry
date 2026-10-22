@@ -8,7 +8,7 @@ noncomputable section
 open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+namespace DifferentialGeometry.RicciFlow.Extinction.Families
 
 open Surgery.Topology Width CurveShortening
 
@@ -106,4 +106,4 @@ theorem rfs_flat_polygon_bounds (g : SmoothRiemannianMetric I Q)
     exact continuous_flatPolygon_jets_of_radius g P e
       (fun p q h => (hsegment p q h).1) hsmooth (by omega) v hv hedges m
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+end DifferentialGeometry.RicciFlow.Extinction.Families

@@ -7,7 +7,7 @@ noncomputable section
 open Bundle Manifold Set Filter
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry (SmoothRiemannianMetric)
 
@@ -115,4 +115,4 @@ theorem not_isReducedLengthRealization_emptyVariationalStrip (H : ObservedHistor
   not_isReducedLengthRealization_of_not_hasAdmissibleCurve
     (not_hasAdmissibleCurve_emptyVariationalStrip H hpos p)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

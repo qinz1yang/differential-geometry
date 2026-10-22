@@ -19,18 +19,17 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.GaugeRecovery.Ricc
 import DifferentialGeometry.Geometry.Curvature.Metric.LeviCivita
 import DifferentialGeometry.Geometry.Connection.ChartBridge.Connection.ChristoffelDerivative
 
-
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 
 open DifferentialGeometry.Geometry.Connection
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle
 open scoped Manifold ContDiff NNReal ENNReal Topology BigOperators
-open DifferentialGeometry.PDE.DeTurck
+open DifferentialGeometry.RicciFlow.DeTurck
 open DifferentialGeometry.Analysis.ODE
-open DifferentialGeometry.PDE.RicciFlow.Pullback
+open DifferentialGeometry.RicciFlow.Pullback
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
 
 open DifferentialGeometry.Integral.DivergenceTheorem
@@ -1515,4 +1514,4 @@ theorem lieDeriv_deTurckVF_continuous_in_metric_time
   exact chartLieDeTurckComp_continuous_of_hC2 (I := I) g_DT g_bg x i j hx_int (Set.Icc 0 T)
     hx_base h0 h1 h2
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

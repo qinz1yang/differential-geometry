@@ -10,7 +10,7 @@ noncomputable section
 open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal NNReal InnerProductSpace
 
-namespace DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Analysis.Parabolic
@@ -972,6 +972,6 @@ theorem lowRegularitySecondOrderActionTotalLowerScale_measurable_bounded_and_com
       hsqA (lowRegularityStateL2 (I := I) (M := M) g hT f hR hball t),
       ← ContinuousLinearMap.add_comp]
 
-end DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 end

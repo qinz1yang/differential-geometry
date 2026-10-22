@@ -6,7 +6,7 @@ noncomputable section
 open DifferentialGeometry
 open scoped Manifold ContDiff Topology
 
-namespace GC.Geometry
+namespace DifferentialGeometry.Geometry
 
 variable {E F G H H' H'' M N P : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -48,7 +48,6 @@ theorem ModelAtlas.descend
     ModelAtlas h k :=
   (ModelAtlas.of_surjective_localDiffeomorph g h hf hsurj hmetric).trans hg
 
-
 theorem CompleteModelAtlas.descend
     [FiniteDimensional ℝ E] [FiniteDimensional ℝ F]
     [T2Space M] [SigmaCompactSpace M] [T2Space N] [SigmaCompactSpace N]
@@ -86,4 +85,4 @@ theorem CompleteModelAtlas.descendedMetric
     CompleteModelAtlas (DifferentialGeometry.descendedMetric g f hf hsurj hcompat) k :=
   hg.descend hf hcover hsurj (localPullMetric_descendedMetric g f hf hsurj hcompat)
 
-end GC.Geometry
+end DifferentialGeometry.Geometry

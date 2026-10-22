@@ -1,14 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspExitOBD
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryDecompositionV2bOBD
 
-/-!
-# Consumer of the linked cusp exit (lane O-BD1)
-
-`cuspClause_of_exit_OBD`: rows `Rw` over the produced tori whose cusp row IS the produced
-`CuspCores` satisfy the `cusp` clause of `BoundaryRowsLink74b` (ranges = cores, internal ends =
-fronts, `cuspFn = u_b − 40 v_b`) for ANY v2b decomposition `dec` of the chain, with the labels.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -16,10 +8,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Analysis DifferentialGeometry.Topology GC.GraphManifold
-  GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 open DifferentialGeometry.Topology.HalfCollarHCOL
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -48,9 +40,6 @@ namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-/-- **The cusp clause of the rows link from the produced cusp exit**: every rows family whose cusp
-row is the produced `CuspCores` has the `cusp` clause of `BoundaryRowsLink74b` on the produced
-tori, whose labels are the packet's components. Premises of E4b. -/
 theorem cuspClause_of_exit_OBD {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
     (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)

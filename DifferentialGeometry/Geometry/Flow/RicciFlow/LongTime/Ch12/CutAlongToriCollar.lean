@@ -3,15 +3,14 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.TruncationLeve
 
 set_option autoImplicit false
 noncomputable section
-open Set Function Manifold GC.Endpoint DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.Topology.Manifold DifferentialGeometry.Geometry.Hyperbolic GC.LongTime.CuspP1
+open Set Function Manifold DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry DifferentialGeometry.Topology
+  DifferentialGeometry.Topology.Manifold DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff
 universe u
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 variable {H : FiniteVolumeHyperbolicModel.{u}} (T : HyperbolicTruncation H)
 
-/-- Height translation of `T² × ℝ` by `S`. -/
 def heightTranslate_C2a (S : ℝ) : Diffeomorph (torusModel.prod 𝓘(ℝ, ℝ)) (torusModel.prod 𝓘(ℝ, ℝ))
     (Torus × ℝ) (Torus × ℝ) ∞ :=
   (Diffeomorph.refl torusModel Torus ∞).prodCongr (translate_CPA2 S)
@@ -21,8 +20,6 @@ theorem isOpen_signedCollarSource_C2a : IsOpen signedCollarSource := by
     ext p; simp [signedCollarSource]
   rw [h]; exact isOpen_Ioo.preimage continuous_snd
 
-/-- The signed (two-sided) collar of the level-`S` torus of the `i`-th cusp, `S ≥ 2`:
-`(x, s) ↦ cuspMap i (x, S + s)` on `|s| < 1`. -/
 def levelSignedCollar_C2a (S : ℝ) (i : Fin T.count) :
     PartialDiffeomorph signedCollarModel (𝓡 3) (Torus × ℝ) H.Carrier ∞ :=
   (((heightTranslate_C2a S).toPartialDiffeomorph.trans interiorLift_CPA2).trans
@@ -50,17 +47,14 @@ theorem levelSignedCollar_source_C2a {S : ℝ} (hS : 2 ≤ S) (i : Fin T.count) 
   change 0 < (halfSpaceOneLift (p.2 + S)).val 0
   exact lift_height_pos_CPA2 (by linarith)
 
-/-- On the torus itself the signed collar is the level-`S` cusp torus, i.e. the cut torus of
-`truncationAtLevel_C1 T hS`. -/
 theorem levelSignedCollar_zero_C2a {S : ℝ} (hS : 2 ≤ S) (i : Fin T.count) (x : Torus) :
     levelSignedCollar_C2a T S i (x, 0) = (truncationAtLevel_C1 T hS).cuspMap i (x, halfZero) := by
   rw [levelSignedCollar_apply_C2a, truncationAtLevel_cusp_zero_C1 T hS, zero_add]
 
-/-- Positive side lies in the cusp beyond the new truncation level. -/
 theorem levelSignedCollar_pos_C2a {S : ℝ} (hS : 2 ≤ S) (i : Fin T.count) (x : Torus) (s : ℝ)
     (hs : 0 ≤ s) :
     levelSignedCollar_C2a T S i (x, s) =
-      (truncationAtLevel_C1 T hS).cuspMap i (x, halfPoint s hs) := by
+      (truncationAtLevel_C1 T hS).cuspMap i (x, halfSpacePoint s hs) := by
   rw [levelSignedCollar_apply_C2a, truncationAtLevel_cuspMap_C1 T hS]
   rfl
 
@@ -78,7 +72,6 @@ theorem levelSignedCollar_disjoint_C2a {S : ℝ} {i j : Fin T.count} (hij : i �
   (T.cusp_disjoint hij).mono (levelSignedCollar_target_subset_C2a T i)
     (levelSignedCollar_target_subset_C2a T j)
 
-/-- The collar of the level-`S` torus stays within heights `< S + 1` of the cusp. -/
 theorem levelSignedCollar_height_C2a {S : ℝ} (hS : 2 ≤ S) (i : Fin T.count) {y : H.Carrier}
     (hy : y ∈ (levelSignedCollar_C2a T S i).target) :
     ∃ p : CuspHalfSpace, p.2.val 0 ≤ S + 1 ∧ T.cuspMap i p = y := by
@@ -94,4 +87,4 @@ theorem levelSignedCollar_height_C2a {S : ℝ} (hS : 2 ≤ S) (i : Fin T.count) 
   rw [lift_height_CPA2 (by linarith)]
   linarith
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

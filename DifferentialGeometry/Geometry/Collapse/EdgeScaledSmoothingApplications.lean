@@ -1,14 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.EdgeScaledSmoothing
 
-/-!
-# Consumer of LFR27: the edge collar smoothing at a constant scale
-
-`exists_edge_scaled_smoothing` (LFR27) applied with the constant scale `ρ ≡ 1` (Lipschitz constant `0`):
-the smoothed distance `F` itself has the constant core profile `H = Δ ψ(F/Δ)`, smooth on
-`B(p, 20Δ) ∩ {d_A < 10.25Δ}` with exactly the sublevels of `F` above `2Δ`, and the nearest-direction
-gradient bound on the collar. The coarse-border chart and curvature hypotheses are those of LFR25.
--/
-
 set_option autoImplicit false
 
 noncomputable section

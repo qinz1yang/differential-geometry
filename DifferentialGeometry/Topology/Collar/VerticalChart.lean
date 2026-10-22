@@ -3,24 +3,6 @@ import DifferentialGeometry.Topology.Manifold.SmoothApproximation.SmoothDiffeomo
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Geometry.Manifold.LocalDiffeomorph
 
-/-!
-# A level set crossed once by every vertical line of a chart is the base (F-e, E4)
-
-Let `j : S × ℝ → M` be a `C^k` (`1 ≤ k`) injective immersion on `S × (a, b)` into a manifold of
-one more dimension, `S` compact, and let `f : M → ℝ` be differentiable at the level `f⁻¹(c)`. If
-`s ↦ f (j (x, s))` has positive derivative on `(a, b)` for every `x`, every vertical line meets the
-level, and the whole level lies in the image of `S × (a, b)`, then every embedded smooth structure
-on the level (a boundaryless manifold `L` of the dimension of `S` with an injective immersion
-`ι : L → M` onto the level) is smoothly diffeomorphic to `S`.
-
-The projection `q = fst ∘ j⁻¹ ∘ ι : L → S` is `C^k` (finite-order inverse patches of `j`), has
-injective differential (a kernel vector would be vertical and tangent to the level, but `f`
-increases along verticals), hence is a `C^k` local diffeomorphism; it is bijective because each
-vertical line crosses the level exactly once. The smooth structure is obtained from W-1's
-`nonempty_diffeomorph_of_diffeomorph` (compact boundaryless manifolds). Used by BCP01 (the levels
-of the height in a cusp collar are tori) through the bindings in `BoundaryCollar/`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -39,7 +21,6 @@ variable {E F EL : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDime
   {S : Type*} [TopologicalSpace S] [ChartedSpace G S] [IsManifold J ∞ S]
   {L : Type*} [TopologicalSpace L] [ChartedSpace HL L] [IsManifold IL ∞ L]
 
-/-- A function with positive derivative on `(a, b)` is strictly increasing there. -/
 theorem strictMonoOn_Ioo_of_deriv_pos {φ : ℝ → ℝ} {a b : ℝ}
     (hφ : ∀ s ∈ Ioo a b, 0 < deriv φ s) : StrictMonoOn φ (Ioo a b) := by
   have hd : ∀ s ∈ Ioo a b, DifferentiableAt ℝ φ s := fun s hs =>
@@ -51,8 +32,6 @@ theorem strictMonoOn_Ioo_of_deriv_pos {φ : ℝ → ℝ} {a b : ℝ}
   exact hφ s hs
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] [IsManifold I ∞ M] [IsManifold J ∞ S] in
-/-- The derivative of `f ∘ j` at `(x, s)` in the vertical direction `(0, 1)` is the derivative of
-`s ↦ f (j (x, s))`. -/
 theorem mfderiv_comp_vertical_eq_deriv {f : M → ℝ} {j : S × ℝ → M} {p : S × ℝ}
     (hf : MDifferentiableAt I 𝓘(ℝ, ℝ) f (j p))
     (hj : MDifferentiableAt (J.prod 𝓘(ℝ, ℝ)) I j p) :
@@ -77,10 +56,6 @@ theorem mfderiv_comp_vertical_eq_deriv {f : M → ℝ} {j : S × ℝ → M} {p :
 
 variable [J.Boundaryless] [IL.Boundaryless]
 
-/-- **E4 (kernel).** A boundaryless manifold `L` embedded by an injective immersion `ι` onto the
-level `f⁻¹(c)` is smoothly diffeomorphic to the compact base `S` of a `C^k` vertical chart `j` of
-`M` along which `f` strictly increases, provided every vertical line meets the level and the
-level lies in the chart. -/
 theorem nonempty_diffeomorph_of_vertical_chart [Nonempty S] [CompactSpace S] [T2Space S]
     (hdimL : Module.finrank ℝ EL = Module.finrank ℝ F)
     (hdimM : Module.finrank ℝ (F × ℝ) = Module.finrank ℝ E)
@@ -107,7 +82,6 @@ theorem nonempty_diffeomorph_of_vertical_chart [Nonempty S] [CompactSpace S] [T2
   have hrD : ∀ y, r (ι y) ∈ D ∧ j (r (ι y)) = ι y := fun y => invFunOn_pos (hιD y)
   let q : L → S := fun y => (r (ι y)).1
   have hιc : Continuous ι := hι.continuous
-  -- local description of `q` through an inverse patch of `j`
   have hloc : ∀ y₀ : L, ∃ Φ : PartialDiffeomorph (J.prod 𝓘(ℝ, ℝ)) I (S × ℝ) M k,
       r (ι y₀) ∈ Φ.source ∧ Φ.source ⊆ D ∧ EqOn j Φ Φ.source ∧
       ∀ y ∈ ι ⁻¹' Φ.target, r (ι y) = Φ.symm (ι y) := by
@@ -142,7 +116,6 @@ theorem nonempty_diffeomorph_of_vertical_chart [Nonempty S] [CompactSpace S] [T2
       contMDiff_fst.comp_contMDiffOn
         (hsymm.comp (hι.of_le (by exact_mod_cast le_top)).contMDiffOn fun y hy => hy)
     refine ⟨V, hVo, hy₀V, hcomp.congr hqV, ?_⟩
-    -- the differential
     have hevq : q =ᶠ[𝓝 y₀] Prod.fst ∘ Φ.symm ∘ ι :=
       Filter.eventuallyEq_of_mem (hVo.mem_nhds hy₀V) hqV
     have hιdiff : MDifferentiableAt IL I ι y₀ := (hι y₀).mdifferentiableAt (by simp)
@@ -154,7 +127,6 @@ theorem nonempty_diffeomorph_of_vertical_chart [Nonempty S] [CompactSpace S] [T2
     have hjdiff : MDifferentiableAt (J.prod 𝓘(ℝ, ℝ)) I j p₀ :=
       (hj.contMDiffAt (hDo.mem_nhds hp₀D)).mdifferentiableAt hk0
     have hfdiff : MDifferentiableAt I 𝓘(ℝ, ℝ) f (j p₀) := hf _ (by rw [hjr]; exact hfι y₀)
-    -- `j ∘ Φ.symm = id` near `ι y₀`
     have hjs : mfderiv I I (j ∘ Φ.symm) (ι y₀) = ContinuousLinearMap.id ℝ _ := by
       have hev : j ∘ Φ.symm =ᶠ[𝓝 (ι y₀)] id :=
         Filter.eventuallyEq_of_mem (Φ.open_target.mem_nhds hιt) fun z hz =>
@@ -162,7 +134,6 @@ theorem nonempty_diffeomorph_of_vertical_chart [Nonempty S] [CompactSpace S] [T2
       exact ((hasMFDerivAt_id (ι y₀)).congr_of_eventuallyEq_abuse hev).mfderiv
     have hjdiff' : MDifferentiableAt (J.prod 𝓘(ℝ, ℝ)) I j (Φ.symm (ι y₀)) := hsι ▸ hjdiff
     have hchain_js := mfderiv_comp (ι y₀) hjdiff' hsdiff
-    -- `f ∘ ι` is constant
     have hfιd : mfderiv IL 𝓘(ℝ, ℝ) (f ∘ ι) y₀ = 0 := by
       have : f ∘ ι = fun _ => c := funext hfι
       rw [this, mfderiv_const]
@@ -191,16 +162,13 @@ theorem nonempty_diffeomorph_of_vertical_chart [Nonempty S] [CompactSpace S] [T2
     have hU1 : U.1 = 0 := by
       rw [hchain_q] at hu
       exact hu
-    -- `dι u = dj U`
     have hdj : mfderiv (J.prod 𝓘(ℝ, ℝ)) I j (Φ.symm (ι y₀)) U = mfderiv IL I ι y₀ u := by
       have h := congrArg (fun T : TangentSpace I (ι y₀) →L[ℝ] TangentSpace I (ι y₀) =>
         T (mfderiv IL I ι y₀ u)) (hchain_js.symm.trans hjs)
       exact h
-    -- `df (dι u) = 0`
     have hf0 : mfderiv I 𝓘(ℝ, ℝ) f (ι y₀) (mfderiv IL I ι y₀ u) = 0 := by
       have h := congrArg (fun T : TangentSpace IL y₀ →L[ℝ] ℝ => T u) (hchain_fι.symm.trans hfιd)
       exact h
-    -- so `U.2 * ∂_s (f ∘ j) = 0`
     have hUeq : U = U.2 • (((0 : TangentSpace J p₀.1), (1 : ℝ)) :
         TangentSpace (J.prod 𝓘(ℝ, ℝ)) p₀) := by
       refine Prod.ext ?_ ?_
@@ -234,7 +202,6 @@ theorem nonempty_diffeomorph_of_vertical_chart [Nonempty S] [CompactSpace S] [T2
     have hU0 : (U : F × ℝ) = 0 := Prod.ext hU1 hU2
     rw [← hdj, hU0, map_zero]
     rfl
-  -- `q` is a `C^k` local diffeomorphism
   have hqdiff : IsLocalDiffeomorph IL J k q := by
     intro y₀
     obtain ⟨V, hVo, hy₀V, hqV, hqinj⟩ := hqloc y₀
@@ -242,7 +209,6 @@ theorem nonempty_diffeomorph_of_vertical_chart [Nonempty S] [CompactSpace S] [T2
       DifferentialGeometry.Topology.Manifold.exists_finiteInteriorPatch hk hVo hqV hy₀V
         BoundarylessManifold.isInteriorPoint BoundarylessManifold.isInteriorPoint hdimL hqinj
     exact ⟨Ψ, hyΨ, hqΨ⟩
-  -- `q` is bijective
   have hqbij : Bijective q := by
     constructor
     · intro y₁ y₂ h12

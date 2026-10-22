@@ -1,24 +1,6 @@
 import DifferentialGeometry.Geometry.Comparison.FiniteMetric.RiemannianHinge
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.EndpointBand
 
-/-!
-# LFR23 (H1): the endpoint band kernels on actual minimizing directions of a finite metric
-
-Binding of W4-F7c's LFR23 kernels (`EndpointBand.lean`) to a complete finite-regularity metric
-`g : C^{r+1}` (`1 ≤ r`) with `sec_g ≥ 0`, through CM5.b (`comparisonAngle_le_arccos_inner_finite`).
-A unit vector `v ∈ T_xM` is a minimizing direction from `x` toward `n` when
-`exp_x (d(n, x) v) = n` (the finite form of `inwardMinimizingDirections`, cf. CM-H's
-`mem_inwardMinimizingDirections_iff_expMap`).
-
-* `inner_le_cos_metricComparisonAngle_finite`, `inner_le_comparisonCosine_finite`: (H1) of the
-  W4-F7c addendum, `cos ∠(v, w) ≤ comparisonCosine(d(x,z₀), d(x,x⁺), d(z₀,x⁺))`;
-* `one_add_inner_lt_of_endpoint_finite`: (LFR23.1) on actual directions, `1 + g_x(v, w) < 300 δ`;
-* `sqrt_inner_sub_lt_of_endpoint_finite`, `inner_neg_lt_of_endpoint_finite`: the direction
-  diameter `|v - v'|_{g_x} < 2√(600δ)` and `g_x(-v, v') < -7/8` (`δ ≤ 1/9600`), from the kernels
-  `norm_sub_lt_of_one_add_inner_lt`, `inner_neg_lt_of_one_add_inner_lt` on `(T_xM, g_x)`.
-Lane CM-A2, 2026-10-04.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -40,7 +22,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   {n : ℕ∞ω} (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _))
 
-/-- The direction-diameter kernel on `(T_xM, g_x)`. -/
 theorem sqrt_inner_sub_lt_of_one_add_inner_lt_finite (x : M) {v v' w : TangentSpace I x} {c : ℝ}
     (hv : g.inner x v v = 1) (hv' : g.inner x v' v' = 1) (hw : g.inner x w w = 1)
     (h : 1 + g.inner x v w < c) (h' : 1 + g.inner x v' w < c) :
@@ -52,7 +33,6 @@ theorem sqrt_inner_sub_lt_of_one_add_inner_lt_finite (x : M) {v v' w : TangentSp
   have hk := norm_sub_lt_of_one_add_inner_lt (hn v hv) (hn v' hv') (hn w hw) h h'
   rwa [norm_eq_sqrt_real_inner] at hk
 
-/-- The negated-direction kernel on `(T_xM, g_x)`. -/
 theorem inner_neg_lt_of_one_add_inner_lt_finite (x : M) {v v' w : TangentSpace I x} {c : ℝ}
     (hc : c ≤ 1 / 32) (hv : g.inner x v v = 1) (hv' : g.inner x v' v' = 1)
     (hw : g.inner x w w = 1) (h : 1 + g.inner x v w < c) (h' : 1 + g.inner x v' w < c) :
@@ -73,8 +53,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [CompleteSpace M]
   {r : ℕ∞} (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
 
-/-- **LFR23 (H1)**, cosine form: for unit minimizing directions `v` (from `x` toward `z₀`) and `w`
-(from `x` toward `x⁺`), `g_x(v, w) ≤ cos ∠̃_x(z₀, x⁺)`. -/
 theorem inner_le_cos_metricComparisonAngle_finite (hr : 1 ≤ r)
     (hnorm : ∀ (x : M) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w)))
     (hsec : ∀ y : M, ∀ w₁ w₂ : TangentSpace I y, 0 ≤ g.sectionalCurvature y w₁ w₂)
@@ -99,7 +77,6 @@ theorem inner_le_cos_metricComparisonAngle_finite (hr : 1 ≤ r)
   rw [Real.cos_arccos (abs_le.mp hcs).1 (abs_le.mp hcs).2] at hcos
   rwa [metricComparisonAngle, dist_comm x z₀, dist_comm x x']
 
-/-- **LFR23 (H1)**, the addendum's form: `cos ∠(v, w) ≤ comparisonCosine(d(x,z₀), d(x,x⁺), d(z₀,x⁺))`. -/
 theorem inner_le_comparisonCosine_finite (hr : 1 ≤ r)
     (hnorm : ∀ (x : M) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w)))
     (hsec : ∀ y : M, ∀ w₁ w₂ : TangentSpace I y, 0 ≤ g.sectionalCurvature y w₁ w₂)
@@ -120,9 +97,6 @@ theorem inner_le_comparisonCosine_finite (hr : 1 ≤ r)
     linarith [dist_triangle z₀ x x', dist_comm z₀ x]
   rwa [metricComparisonAngle, cos_comparisonAngle ha hb hlow hup] at h
 
-/-- **(LFR23.1) on actual directions.** Under the LFR23 distortion data, a unit minimizing
-direction `v` toward `z₀` and `w` toward `x⁺` at a point of `1/2 ≤ r ≤ 37/4` satisfy
-`1 + g_x(v, w) < 300 δ`. -/
 theorem one_add_inner_lt_of_endpoint_finite (hr : 1 ≤ r)
     (hnorm : ∀ (x : M) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w)))
     (hsec : ∀ y : M, ∀ w₁ w₂ : TangentSpace I y, 0 ≤ g.sectionalCurvature y w₁ w₂)
@@ -141,8 +115,6 @@ theorem one_add_inner_lt_of_endpoint_finite (hr : 1 ≤ r)
   have hk := one_add_cos_metricComparisonAngle_lt hδ hδ' hq0 hqnn hdist hx' hx₁ hx₂
   linarith
 
-/-- **LFR23, direction diameter on actual directions**: two unit minimizing directions toward `z₀`
-at `x` are within `2√(600δ)` for `g_x`. -/
 theorem sqrt_inner_sub_lt_of_endpoint_finite (hr : 1 ≤ r)
     (hnorm : ∀ (x : M) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w)))
     (hsec : ∀ y : M, ∀ w₁ w₂ : TangentSpace I y, 0 ≤ g.sectionalCurvature y w₁ w₂)
@@ -163,7 +135,6 @@ theorem sqrt_inner_sub_lt_of_endpoint_finite (hr : 1 ≤ r)
   have hk := sqrt_inner_sub_lt_of_one_add_inner_lt_finite g x hv hv' hw h h'
   rwa [← mul_assoc, show (2 : ℝ) * 300 = 600 by norm_num] at hk
 
-/-- **LFR23, the negated direction on actual directions** (`δ ≤ 1/9600`). -/
 theorem inner_neg_lt_of_endpoint_finite (hr : 1 ≤ r)
     (hnorm : ∀ (x : M) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w)))
     (hsec : ∀ y : M, ∀ w₁ w₂ : TangentSpace I y, 0 ≤ g.sectionalCurvature y w₁ w₂)

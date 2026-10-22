@@ -1016,7 +1016,7 @@ private theorem globalFlow_pairing_hasDerivAt
       (fun r : ℝ => g.inner (globalFlowDiffeomorph X hX hXcompact r y)
         (mfderiv I I (globalFlowDiffeomorph X hX hXcompact r : M → M) y v)
         (mfderiv I I (globalFlowDiffeomorph X hX hXcompact r : M → M) y w))
-      (DifferentialGeometry.PDE.DeTurck.lieDerivMetric (I := I) g
+      (DifferentialGeometry.RicciFlow.DeTurck.lieDerivMetric (I := I) g
         (⟨fun z => X z, hX⟩ : Cₛ^∞⟮I; E, TangentSpace I⟯)
         (globalFlowDiffeomorph X hX hXcompact t y)
         (mfderiv I I (globalFlowDiffeomorph X hX hXcompact t : M → M) y v)
@@ -1058,7 +1058,7 @@ private theorem globalFlow_pairing_hasDerivAt
       (fun u : ℝ => g.inner ((fam u : M → M) y)
         (mfderiv I I (fam u : M → M) y v)
         (mfderiv I I (fam u : M → M) y w))
-      (DifferentialGeometry.PDE.DeTurck.lieDerivMetric (I := I) g Y
+      (DifferentialGeometry.RicciFlow.DeTurck.lieDerivMetric (I := I) g Y
         ((fam 1 : M → M) y)
         (mfderiv I I (fam 1 : M → M) y v)
         (mfderiv I I (fam 1 : M → M) y w)) 1 :=
@@ -1070,7 +1070,7 @@ private theorem globalFlow_pairing_hasDerivAt
       (fun u : ℝ => g.inner ((fam u : M → M) y)
         (mfderiv I I (fam u : M → M) y v)
         (mfderiv I I (fam u : M → M) y w))
-      (DifferentialGeometry.PDE.DeTurck.lieDerivMetric (I := I) g Y
+      (DifferentialGeometry.RicciFlow.DeTurck.lieDerivMetric (I := I) g Y
         ((fam 1 : M → M) y)
         (mfderiv I I (fam 1 : M → M) y v)
         (mfderiv I I (fam 1 : M → M) y w)) (t - t + 1) := by
@@ -1124,7 +1124,7 @@ private theorem globalFlow_pairing_eq_of_parallel_on_Icc
       (mfderiv I I (globalFlowDiffeomorph X hX hXcompact r : M → M) y v)
       (mfderiv I I (globalFlowDiffeomorph X hX hXcompact r : M → M) y w)
   have hhas : ∀ r : ℝ, HasDerivAt P
-      (DifferentialGeometry.PDE.DeTurck.lieDerivMetric (I := I) g
+      (DifferentialGeometry.RicciFlow.DeTurck.lieDerivMetric (I := I) g
         (⟨fun z => X z, hX⟩ : Cₛ^∞⟮I; E, TangentSpace I⟯)
         (globalFlowDiffeomorph X hX hXcompact r y)
         (mfderiv I I (globalFlowDiffeomorph X hX hXcompact r : M → M) y v)
@@ -1139,7 +1139,7 @@ private theorem globalFlow_pairing_eq_of_parallel_on_Icc
     have hrIcc : r ∈ Set.Icc a b := ⟨hr.1, le_of_lt hr.2⟩
     rw [(hhas r).hasDerivWithinAt.derivWithin
       ((uniqueDiffOn_Icc hablt) r hrIcc)]
-    rw [DifferentialGeometry.PDE.RicciFlow.Pullback.cartan_formula_for_lie_deriv_metric]
+    rw [DifferentialGeometry.RicciFlow.Pullback.cartan_formula_for_lie_deriv_metric]
     change
       g.inner _ ((LeviCivita (I := I) g) X _ _) _ +
         g.inner _ _ ((LeviCivita (I := I) g) X _ _) = 0

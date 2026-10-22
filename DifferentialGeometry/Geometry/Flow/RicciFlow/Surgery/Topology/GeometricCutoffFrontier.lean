@@ -9,7 +9,7 @@ open Bundle Manifold Set
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -289,4 +289,4 @@ theorem pairwise_disjoint_range_of_isEmpty_index [IsEmpty (H.event i).transition
   intro a
   exact isEmptyElim a
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

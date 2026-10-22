@@ -2,14 +2,6 @@ import DifferentialGeometry.Geometry.MinimalSurface.Variation.ParamNormalCompeti
 import DifferentialGeometry.Geometry.MinimalSurface.MorreyLeastAreaSmoothAT
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.BoundaryRegularity
 
-/-!
-# S-W-STAB G1 consumer：`IsMorreyDisk` 版 `area_variation_nonneg_WS`
-
-`hmin` 不再是参数：Morrey disk `u` 的面积等于 `morreyLeastAreaS g W γ`
-（`IsMorreyDisk.area_eq_morreyLeastAreaS`，S-A08-ATTAIN G1″），而 `morreyLeastAreaS_le` 给出
-光滑竞争者类里的 `≤`。`hExt : SmoothDiskExtension u U` 由 `IsMorreyDisk.exists_smooth_extension` 提供。
--/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -21,8 +13,6 @@ namespace DifferentialGeometry.Geometry
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-/-- Morrey disk 沿 `N`（regular part）上 `φ ∈ C_c^∞(N)` 的 parametrized 法向 geodesic 变分：
-面积的二阶变分非负（密度二阶导在 `K = tsupport φ` 上的积分 `≥ 0`，一阶 `= 0`）。 -/
 theorem IsMorreyDisk.area_variation_nonneg_WS [T3Space M] (hdim : Module.finrank ℝ E = 3)
     {g : SmoothRiemannianMetric 𝓘(ℝ, E) M} {γ : freeLoop M} (hγ : IsSmoothEmbeddedLoop (E := E) γ)
     {u : C(closedDisk, M)} (hu : IsMorreyDisk g γ u) {U : ℂ → M}

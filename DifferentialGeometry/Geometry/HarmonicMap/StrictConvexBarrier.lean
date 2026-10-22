@@ -59,8 +59,6 @@ private theorem mfderiv_eq_zero_of_hessian_pos_contact
   intro v
   exact congrArg (fun L : ℂ →ₗ[ℝ] TangentSpace I (U z) => L v) hlinear
 
-/-- A weakly confined harmonic map with finitely many critical points on each compact
-interior set stays strictly below a level whose Hessian is positive at every contact. -/
 theorem lt_of_planarTension_eq_zero_of_hessian_pos_of_finite_critical_set
     (g : SmoothRiemannianMetric I M) {f : M → ℝ}
     (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {U : ℂ → M} {D : Set ℂ} {C : ℝ}

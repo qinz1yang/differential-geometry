@@ -1,22 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.IsometryTransport
 import DifferentialGeometry.Geometry.Comparison.FactorGeometry
 
-/-!
-# LPA05: the model metric on the smooth model `Ns`
-
-LPA02 (`lpa02_uniform_joint_zero_witnesses`) identifies the core balls with a SMOOTH manifold
-`Ns` (a topological space with an `E3` atlas) which is homeomorphic, `h : Ns ≃ₜ N`, to the metric
-`C^{K-1}` model `N`. LC80's zero-model data (`ZeroModelBall`, `ZeroModelFamily`) and LCP04's model
-clauses need ONE type that is both a smooth manifold and a metric model. This file pulls the
-metric of `N` back along `h`, keeping the topology of `Ns` (`Topology.IsEmbedding.comapMetricSpace`),
-and transports LCP04's model clauses:
-
-* `homeomorphComapMetric h`: the pulled-back metric (its topology is the topology of `Ns`);
-* `homeomorphComapMetric_model_clauses`: `h` is an isometry, `Ns` is proper, has four-point
-  comparison `0` and metric segments, and its blow-downs at `h⁻¹ q` have the Kleiner–Lott maps of
-  `N` (in LCP04's quantifier order).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -25,19 +9,13 @@ open Set Metric
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 
-/-- The metric of `N` pulled back along a homeomorphism `h : Ns ≃ₜ N`; its topology is the given
-topology of `Ns`. -/
 abbrev homeomorphComapMetric {Ns N : Type*} [TopologicalSpace Ns] [MetricSpace N]
     (h : Ns ≃ₜ N) : MetricSpace Ns :=
   h.isEmbedding.comapMetricSpace h
 
-/-- **LCP04's model clauses on the smooth model.** For `h : Ns ≃ₜ N` with `N` proper, with
-four-point comparison `0`, metric segments and Kleiner–Lott maps from its blow-downs at `q`, the
-pulled-back metric makes `h` an isometry, `Ns` proper, with four-point comparison `0`, metric
-segments, and Kleiner–Lott maps from its blow-downs at `h⁻¹ q` (LCP04's quantifier order). -/
 theorem homeomorphComapMetric_model_clauses {Ns N C : Type*} [TopologicalSpace Ns]
     [mN : MetricSpace N] [ProperSpace N] [mC : MetricSpace C] (h : Ns ≃ₜ N) {q : N} {o : C}
     (hfour : fourPointComparison 0 (univ : Set N))

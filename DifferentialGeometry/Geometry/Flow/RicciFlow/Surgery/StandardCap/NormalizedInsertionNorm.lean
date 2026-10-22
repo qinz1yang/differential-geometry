@@ -7,7 +7,7 @@ noncomputable section
 open Set TopologicalSpace DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Geometry.Neck
 open scoped Manifold ContDiff ENNReal Topology
-namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.StandardCap
 
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
@@ -96,4 +96,4 @@ theorem exists_normalizedDatum_insertedMetric_ball_error_lt
   exact (hb δ hAB hDB k hmk g x₀ d).trans
     ((ENNReal.ofReal_lt_ofReal_iff_of_nonneg (by positivity)).mpr herr)
 
-end DifferentialGeometry.PDE.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.StandardCap

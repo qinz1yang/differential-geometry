@@ -7,7 +7,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Manifold Set
 open DifferentialGeometry.CheegerGromovCompactness
@@ -185,6 +185,6 @@ theorem pointedMaps_eventually_fixedDomain_metric_close
   rw [hcanonical k] at hclose
   exact (canonicalSource_fixedDomain_sup_eq Phi e U k hU K p).trans_lt hclose
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

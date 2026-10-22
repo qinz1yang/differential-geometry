@@ -8,13 +8,10 @@ open Set Manifold
 open DifferentialGeometry DifferentialGeometry.Geometry
 open scoped Manifold ContDiff NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- Every truncated distance on the original terminal regular metric extends to
-one scalar on this actual output, with a common physical Lipschitz constant.
-The predicate depends on the event, independently of any subsequent record choice. -/
 def MetricCutCapEvent.HasUniformDistanceScalar
     {P Q : OrientedThreeStage.{u}} {a s : ℝ}
     (E : MetricCutCapEvent P Q a s) (C : ℝ≥0) : Prop :=
@@ -54,9 +51,6 @@ private theorem distanceScalar_of_retainedEvent_heq
   cases eq_of_heq hE
   exact distanceScalar_toRetainedCoreEvent E hOld hscalar
 
-/-- Transport the proved event property to the actual selected history event.
-The original retained-point domains are identified by the retained-old
-isomorphism; the scalar and both physical metrics are preserved. -/
 theorem MetricCutCapEvent.HasUniformDistanceScalar.of_coreEvent_heq
     {P Q : OrientedThreeStage.{u}} {H : RetainedCoreHistory.{u}} {i : Fin H.eventCount}
     {a s : ℝ} {C : ℝ≥0} (E : MetricCutCapEvent P Q a s)
@@ -68,4 +62,4 @@ theorem MetricCutCapEvent.HasUniformDistanceScalar.of_coreEvent_heq
     (H.toHistory.event i).HasUniformDistanceScalar C :=
   distanceScalar_of_retainedEvent_heq E hOld (H.coreEvent i) hP hQ ha hs hE hscalar
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -5,27 +5,17 @@ import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Embedding
 
 set_option autoImplicit false
 
-/-!
-# CH12-S110 / G2a: the `hLocalFlow` package of `wbN_S98` from a smooth flow on the survivor domain
-
-`localFlow_package_S110`: given a Ricci flow `G` on an `N`-level manifold (`IsSolutionOn`, `Icc t (2t) ⊆ D.regular`,
-joint smoothness of `(r, x) ↦ (G r).inner x` on `Icc t (2t) × N`) with `G r = g r` on `Icc t (2t)`, and `φ` an
-injective map smooth on `ball(2R)` with injective differential, the pull-back flow `S'` on `↥ball(2R)` has exactly
-the four clauses of the first premise of `wbN_S98` (`IsSolutionOn`, regular, `hgram`, metric identification).
--/
-
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology Set Filter TopologicalSpace Bundle
-open DifferentialGeometry.Topology.Manifold Manifold GC.LongTime GC.LongTime.Ch12
+open DifferentialGeometry.Geometry.Connection DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Surgery.Topology Set Filter TopologicalSpace Bundle
+open DifferentialGeometry.Topology.Manifold Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff ENNReal Topology
 universe u
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-/-- `φ|_U` is a smooth embedding: smooth, injective differential (equal dimensions) and injective. -/
 theorem isSmoothEmbedding_phi_S110 (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
     [TopologicalSpace N] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N] [IsManifold (𝓡 3) ∞ N]
     (φ : H.Carrier → N) (U : Opens H.Carrier) (hF : ContMDiffOn (𝓡 3) (𝓡 3) ∞ φ U)
@@ -36,7 +26,7 @@ theorem isSmoothEmbedding_phi_S110 (H : FiniteVolumeHyperbolicModel.{u}) {N : Ty
     isLocalDiffeomorph_of_injective_mfderiv _ hsm
       (fun x v w hvw => hinj x x.2 (by
         rw [← mfderiv_comp_val_C4 φ U hF x v, ← mfderiv_comp_val_C4 φ U hF x w]; exact hvw)) rfl
-  exact DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.localDiffeomorph_isSmoothEmbedding_of_injective hld (fun x y hxy =>
+  exact DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.localDiffeomorph_isSmoothEmbedding_of_injective hld (fun x y hxy =>
     Subtype.ext (hφinj x.2 y.2 hxy))
 
 theorem localFlow_package_S110 (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
@@ -75,6 +65,6 @@ theorem localFlow_package_S110 (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u
   · intro r hr
     rw [hmet r, hgG r hr]
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime
 
 end

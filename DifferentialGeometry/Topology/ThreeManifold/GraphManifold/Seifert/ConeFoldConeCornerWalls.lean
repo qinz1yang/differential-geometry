@@ -1,21 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldConeCorner
 
-/-!
-# Wall equivariance of the cone corner
-
-Lane A4b2 (design `docs/geometrization/handoffs/20261004-design-a4-cone-fold.md`, §5, and the
-errata after review 15). The reflections in the walls through the cone vertex `v₁` act on the
-disc coordinate `ω₁ = coneDisc v₁ z` by `ω₁ ↦ conj ω₁` (wall 1) and `ω₁ ↦ e^{2iθ₁} conj ω₁`
-(wall 2), so they preserve the virtual height `η₁` (`etaOne_refl_one`, `etaOne_refl_two`) and act
-on the angle `φ = discAngle ω₁` by `φ ↦ -φ` (`discAngle_discOne_refl_one`) and, away from the ray
-`φ = 2θ₁ - π`, by `φ ↦ 2θ₁ - φ` (`discAngle_discOne_refl_two`). The bridge angles about `-3/2`
-are odd about their wall values (`angleOneCone_refl_one`, `angleTwoCone_refl_two`), and the apex
-angle `π - pφ` is odd about `π` (wall 1) and about `0` (wall 2, using `p θ₁ = π`). Hence the cone
-corner is equivariant (`cornerCone_refl_one` where `|φ| ≤ φa`, `cornerCone_refl_two` where
-`φb ≤ φ` at the point and at its mirror), and so is the apex model before the mirror
-(`apexBefore_refl_one`, `apexBefore_refl_two`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -23,7 +7,7 @@ noncomputable section
 open Complex
 open scoped ComplexConjugate
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 theorem discAngle_conj (w : ℂ) : discAngle (conj w) = -discAngle w := by
   rw [discAngle, discAngle, Complex.norm_conj, conj_re, conj_im, halfArg_neg]
@@ -156,4 +140,4 @@ theorem apexBefore_refl_two {p : ℕ} (hp : σ.θ₁ * p = Real.pi) {z : ℂ} (h
 
 end ConeShape
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

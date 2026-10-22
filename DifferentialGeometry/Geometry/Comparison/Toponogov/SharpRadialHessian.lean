@@ -330,7 +330,6 @@ theorem branchHess_sharp_le_of_minimizing_of_sectional_curvature_nonnegative
     _ ≤ g.inner q Z Z / L := hZbound
     _ = (g.inner q Y Y - (g.inner q V Y / L) ^ 2) / L := by rw [hnorm_exact]
 
-
 theorem branchHess_gradient_le_of_minimizing_of_sectional_curvature_nonnegative
     (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g)

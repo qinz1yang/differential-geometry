@@ -1,22 +1,5 @@
 import DifferentialGeometry.Topology.Manifold.LinearChartSubmanifold
 
-/-!
-# Subsets in chart form: every linear chart is in the maximal atlas, smooth maps into the subset
-
-Lane S-EDP-FDC2, group G6 (kernel K0 for FDC03's circle bundle in the ABSTRACT base `W₁`). The
-subset `W ⊆ H` of `LinearChartSubmanifold` (charts `κ i`, parametrizations `φ i`, pieces `O i`)
-carries the charted space `linearChartedSpace_R74` (one linear chart per point, at a covering
-piece chosen once). Here:
-
-* `linearChart_mem_maximalAtlas_EFE`: the linear chart of EVERY index `i` (not only the chosen
-  ones) lies in the maximal atlas, so it is a smooth chart (`κ i` read in `W`, inverse `φ i`);
-* `contMDiffAt_of_val_EFE`: a map `F : M → W` which is continuous at `x` and whose composite with
-  the inclusion `W → H` is smooth at `x` is smooth at `x` (the inclusion is an embedding);
-* `contMDiff_of_val_EFE`: the global form;
-* `surjective_mfderiv_of_chart_EFE`: if `F : M → W` is smooth, `F x` lies in the piece `O i`, and
-  the chart composite `x ↦ κ i (F x)` has surjective differential at `x`, then so does `F`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -29,8 +12,6 @@ namespace DifferentialGeometry.Topology.Manifold
 variable {H E : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H] [NormedAddCommGroup E]
   [NormedSpace ℝ E] {ι : Type*}
 
-/-- **Every linear chart of a subset in chart form is in the maximal atlas** (the transition maps
-`κ j ∘ φ i`, `κ i ∘ φ j` are smooth on the ball). -/
 theorem linearChart_mem_maximalAtlas_EFE (W : Set H) (κ : ι → H →L[ℝ] E) (φ : ι → E → H)
     (O : ι → Set H) (r : ℝ) (hO : ∀ i, IsOpen (O i)) (hφs : ∀ i, ContDiffOn ℝ ∞ (φ i) (ball 0 r))
     (hφ : ∀ i, ∀ b ∈ ball (0 : E) r, φ i b ∈ W ∩ O i ∧ κ i (φ i b) = b)
@@ -91,8 +72,6 @@ variable {EM : Type*} [NormedAddCommGroup EM] [NormedSpace ℝ EM] {HM : Type*}
   [TopologicalSpace HM] {I : ModelWithCorners ℝ EM HM} {M : Type*} [TopologicalSpace M]
   [ChartedSpace HM M]
 
-/-- **A map into a subset in chart form is smooth at `x` when its composite with the inclusion
-is** (the inclusion is an embedding; the chart at `F x` is a linear map of the ambient space). -/
 theorem contMDiffAt_of_val_EFE (W : Set H) (κ : ι → H →L[ℝ] E) (φ : ι → E → H) (O : ι → Set H)
     (r : ℝ) (hO : ∀ i, IsOpen (O i)) (hφs : ∀ i, ContDiffOn ℝ ∞ (φ i) (ball 0 r))
     (hφ : ∀ i, ∀ b ∈ ball (0 : E) r, φ i b ∈ W ∩ O i ∧ κ i (φ i b) = b)
@@ -110,7 +89,6 @@ theorem contMDiffAt_of_val_EFE (W : Set H) (κ : ι → H →L[ℝ] E) (φ : ι 
     ((κ (linearChartIdx_R74 W O hcov (F x))).contDiff.contMDiff.contMDiffAt).comp x hF
   exact h1
 
-/-- **The global form of `contMDiffAt_of_val_EFE`.** -/
 theorem contMDiff_of_val_EFE (W : Set H) (κ : ι → H →L[ℝ] E) (φ : ι → E → H) (O : ι → Set H)
     (r : ℝ) (hO : ∀ i, IsOpen (O i)) (hφs : ∀ i, ContDiffOn ℝ ∞ (φ i) (ball 0 r))
     (hφ : ∀ i, ∀ b ∈ ball (0 : E) r, φ i b ∈ W ∩ O i ∧ κ i (φ i b) = b)
@@ -124,9 +102,6 @@ theorem contMDiff_of_val_EFE (W : Set H) (κ : ι → H →L[ℝ] E) (φ : ι �
     Topology.IsInducing.subtypeVal.continuous_iff.mpr hF.continuous
   exact fun x => contMDiffAt_of_val_EFE W κ φ O r hO hφs hφ hκ hcov F x hc.continuousAt (hF x)
 
-/-- **Surjective differential through a linear chart**: if `F : M → W` is smooth, `F x` lies in
-the piece `O i`, and the chart composite `z ↦ κ i (F z)` has surjective differential at `x`, then
-`F` has surjective differential at `x` (the chart is a diffeomorphism near `F x`). -/
 theorem surjective_mfderiv_of_chart_EFE (W : Set H) (κ : ι → H →L[ℝ] E) (φ : ι → E → H)
     (O : ι → Set H) (r : ℝ) (hO : ∀ i, IsOpen (O i)) (hφs : ∀ i, ContDiffOn ℝ ∞ (φ i) (ball 0 r))
     (hφ : ∀ i, ∀ b ∈ ball (0 : E) r, φ i b ∈ W ∩ O i ∧ κ i (φ i b) = b)

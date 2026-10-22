@@ -1,21 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BirthWindowAnchorBound
-
-/-!
-# O-CH11-FIX3 port of astra `BirthDepthExtension`（`PortC11P`）
-
-来源：donor `DifferentialGeometry/Geometry/Flow/RicciFlow/Surgery/Topology/BirthDepthExtension.lean`
-（Jui-Hui `chapter11-astra` @ `a73e4bdbfd`）。修补（elaboration only；no statement / definition /
-proof idea altered）：
-* `open private RetainedCoreHistory.exists_birth_persistence_inputs_eventually … from …` 的模块名
-  `BirthTimeZeroBound` → `BirthTimeZeroBoundPortC11P`；
-* 三个 opened private 名字在调用处写全名 `RetainedCoreHistory.…`，并对
-  `exists_birth_persistence_inputs_eventually` 补 `(ρb := ρb)`（同 `BirthAnchorDistancePortC11P`）；
-  `filter_upwards [RetainedCoreHistory.eventually_one_div_nat_add_one_le …]` 因此折成两行；
-* `linarith` hint `Nat.cast_nonneg n` → `Nat.cast_nonneg (α := ℝ) n`（`IsOrderedRing ?m` stuck）；
-* `e1` 的 `field_simp` 已关闭目标，删去其后多余的 `ring`（"No goals to be solved"）。
-
-原路径 `BirthDepthExtension` 是只 import 本文件的 re-export shim。
--/
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BirthWindowAnchorBoundPortC11P
 
 set_option autoImplicit false
 
@@ -25,7 +8,7 @@ open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff NNReal Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open private RetainedCoreHistory.exists_birth_persistence_inputs_eventually
   RetainedCoreHistory.eventually_nat_add_one_ge
@@ -133,8 +116,6 @@ private theorem exists_eventually_isTracedRegion_at_birth_of_scalar_le_along_tra
   · exact False.elim ((hnot n) (hcw.mono (hDn.trans (hpar n).2.1) hθn))
 
 include hphi hinit hrec hq hbirth hne hpar hscale hθcap hpinch hlast hder hnot in
-/-- A uniform scalar anchor on every smaller traced depth extends the same
-birth family by a positive amount independent of the spatial radius. -/
 theorem depthExtendable_add_of_windowAnchorBound_at_birth
     {σ : ℕ → ℕ} (hσ : StrictMono σ) {Tstar M : ℝ} (hT : 0 < Tstar) (hM : 0 ≤ M)
     (hext : ∀ T : ℝ, 0 < T → T < Tstar →
@@ -264,10 +245,7 @@ theorem depthExtendable_add_of_windowAnchorBound_at_birth
     exact hstep.trans
       (by nlinarith only [hR.le, mul_nonneg hK₁ hR.le, mul_nonneg hM hR.le])
 
-
 include hphi hinit hrec hq hbirth hne hpar hscale hθcap hpinch hlast hnot in
-/-- The actual positive-depth and window producers, followed by the birth
-depth gain, exclude finite maximal depth on the same selected subsequence. -/
 theorem exists_subseq_depthExtendable_all_at_birth_of_initialIdentification
     {ε C1 C2 κ ρ : ℝ} {Cgrad : ℝ≥0}
     (hεcone : ε ≤ coneAccuracy) (hκ : 0 < κ) (hρ : 0 < ρ)
@@ -298,4 +276,4 @@ theorem exists_subseq_depthExtendable_all_at_birth_of_initialIdentification
 
 end RetainedCoreHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

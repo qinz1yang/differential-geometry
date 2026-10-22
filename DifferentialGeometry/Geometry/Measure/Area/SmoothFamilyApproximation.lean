@@ -3,13 +3,6 @@ import DifferentialGeometry.Geometry.Metric.LoopLengthReparametrization
 import DifferentialGeometry.Topology.LoopSpace.CoherentSmoothing
 import DifferentialGeometry.Topology.LoopSpace.RegularRepresentatives
 
-
-
-
-
-
-
-
 noncomputable section
 
 open Set Function ContinuousMap Manifold DifferentialGeometry
@@ -22,8 +15,6 @@ variable {K E : Type*} [TopologicalSpace K] [CompactSpace K]
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
   [CompactSpace M] [T3Space M] [Nonempty M] [PreconnectedSpace M]
-
-
 
 theorem exists_smooth_family_leastArea_approximation
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {n : ℕ}

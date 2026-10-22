@@ -8,7 +8,7 @@ open Bundle Manifold Set Filter
 
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 open Surgery.Topology
 
@@ -318,4 +318,4 @@ theorem loopFamilyVelocityExtensionProducer_iff_localCover :
       loopFamilyVelocityExtensionLocalCover_of_velocityExtension (I := I) (h γ hγ hi hemb),
     fun h => loopFamilyVelocityExtensionProducer_of_localCover (I := I) h⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening

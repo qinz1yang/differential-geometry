@@ -1,7 +1,6 @@
 import Mathlib.Geometry.Manifold.IsManifold.ExtChartAt
 import Mathlib.Topology.MetricSpace.ProperSpace
 
-
 open Set Metric
 open scoped Topology
 

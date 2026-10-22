@@ -24,7 +24,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [FiberBundle F V] [VectorBundle ℝ F V] [ContMDiffVectorBundle ∞ F V I]
   [IsContMDiffRiemannianBundle I ∞ F V]
 
-
 variable [∀ y, FiniteDimensional ℝ (V y)]
 
 private local instance exteriorTopology :

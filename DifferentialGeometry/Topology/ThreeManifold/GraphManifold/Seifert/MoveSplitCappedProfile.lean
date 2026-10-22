@@ -5,20 +5,6 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarModels
 
-/-!
-# Profiles of the split sphere
-
-Lane N2c, tier 1 (real profiles). The split sphere of a split seam is swept, level by level, by
-a meridian profile: the latitude `x₃` of the round sphere goes to the seam height
-`4 √(1 - x₃²) - 2` near the two junction circles `x₃ = ± √3 / 2`, and to a signed host radius
-in between. `smoothSign` is the smooth sign (`-1` below `-1/2`, `1` above `1/2`, odd);
-`hostRadius l r` is the radius at collar height `r` of the round pants circle `l` in its host
-chart (`3 - r/4` for the outer circle, `4 / (2 + r)` after inversion about a hole), and
-`bandHeight l x₃ = smoothSign x₃ · hostRadius l (4 √(1 - x₃²) - 2)`. Its derivative is positive
-on `(-1, 1)` (`hasDerivAt_bandHeight`, `bandHeight_deriv_pos`), so it is strictly increasing
-there and a local diffeomorphism of the line (`isLocalDiffeomorphAt_bandHeight`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -28,7 +14,7 @@ open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Topology.Manifold
   (isLocalDiffeomorphAt_of_contMDiffOn_of_hasMFDerivAt_equiv)
 
-namespace GC.Seifert.SplitTube
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.SplitTube
 
 theorem smoothTransition_one_sub (y : ℝ) :
     Real.smoothTransition (1 - y) = 1 - Real.smoothTransition y := by
@@ -734,4 +720,4 @@ theorem hostChart_strip_mem (l : Fin 3) {x h : ℝ} (hx : |x| < 1) (hr : 0 < sea
       rw [hnsq, show (1 / 2 * ‖w‖) ^ 2 = (1 / 2) ^ 2 * ‖w‖ ^ 2 from mul_pow _ _ _, hn]
       exact hP3
 
-end GC.Seifert.SplitTube
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.SplitTube

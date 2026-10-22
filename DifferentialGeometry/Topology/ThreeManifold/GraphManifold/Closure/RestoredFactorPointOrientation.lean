@@ -2,22 +2,17 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.DoubleB
 import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Defs
 import DifferentialGeometry.Topology.Manifold.OpenSubtypeDifferential
 
-/-!
-The actual physical inclusion and positive whole fold determine the orientation of the factor
-map at the same physical point. Its subtype derivative is compared through the true open inclusion.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 variable (M Q : ConnectedClosedOrientedManifold.{u} 3)
   (c : OrientedBallChart M.toClosedOrientedManifold)
@@ -63,4 +58,4 @@ theorem restoredFactorPointOrientation (k : K.Carrier) :
   erw [hsquare k]
   exact hoR
 
-end GC.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

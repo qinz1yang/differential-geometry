@@ -9,16 +9,7 @@ open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riema
 open DifferentialGeometry.Analysis.Laplacian
 open scoped Manifold ContDiff
 
-namespace GC.LongTime.Ch12
-
-/-!
-The general perturbation estimate uses equivalence constant 2 and costs 240 eps.
-At eps ≤ 1/100, equivalence constant 11/10 instead gives |D∇| ≤ 9 eps / 4,
-|∇-∇₀| ≤ 2 eps, and |Rm(1,3)-Rm₀(1,3)| ≤ 5 eps. This keeps the
-round positivity argument valid at the existing profile accuracy 1/100.
-The proof refines Geometry/Curvature/RiemannPerturbation.lean, using the same
-connection-difference identities and their full quantitative bounds.
--/
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 theorem riemann_difference_bound_CX10
     {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -129,7 +120,6 @@ theorem riemann_difference_bound_CX10
   dsimp only [N]
   ring
 
-/-- Quantitative preservation of a scalar-one round model's sectional lower bound. -/
 theorem metricRm04_lower_bound_CX10
     {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -174,4 +164,4 @@ theorem metricRm04_lower_bound_CX10
     nlinarith [(abs_le.mp h).2]
   · nlinarith [mul_le_mul_of_nonneg_left heps heps0]
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

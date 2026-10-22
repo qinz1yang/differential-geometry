@@ -2,22 +2,15 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ShiInitial_S12
 
 set_option autoImplicit false
 
-/-!
-# CH12-S122 / G2b: `hShi_gen_S122` (local Shi with initial data, general order `M`) and the S121 corollary `hShi_S122`.
-Route: time shift + scale `parabolicSolution S' t t⁻¹` (S' = the flow on `↥(ball 2R)`), `|Rm| ≤ 189/r` from the Einstein defect,
-`exists_uniform_initial_curvature_derivative_bound_on_compact_ball` (InitialLocalCutoff) with centre `x ∈ ball (2R-ρ)`, radius `ρ/4`,
-initial `∇^j Rm` from `exists_pos_bound_intrinsic_curvature_derivative_of_metric_jets`, back via the Rm→Ric tower bridge.
--/
-
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric
 open Set TopologicalSpace Manifold
 open scoped Manifold ContDiff Topology ENNReal
 universe u
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 theorem hShi_gen_S122 (H : FiniteVolumeHyperbolicModel.{u}) {R ρ : ℝ} (M : ℕ) (hR : 0 < R) (hρ : 0 < ρ) :
     ∃ KShi : ℝ, 0 ≤ KShi ∧ ∀ δ' η₀ : ℝ, 0 < δ' → δ' ≤ 1 → 0 < η₀ → η₀ ≤ 1 / 2 →
@@ -75,7 +68,6 @@ theorem hShi_gen_S122 (H : FiniteVolumeHyperbolicModel.{u}) {R ρ : ℝ} (M : �
   have hmem : ∀ τ ∈ Icc (0 : ℝ) 1, t + τ * t ∈ Icc t (2 * t) := fun τ hτ =>
     ⟨le_add_of_nonneg_right (mul_nonneg hτ.1 ht.le),
       by linarith only [mul_le_mul_of_nonneg_right hτ.2 ht.le]⟩
-  -- the scaled initial metric is the scaled pull-back of `g t`
   have hg0 : S.base.metric 0 =
       pullbackRestrict_S57 H (scaleMetric t⁻¹ (inv_pos.2 ht) (g t)) f U hF hinj := by
     as_aux_lemma =>
@@ -166,8 +158,6 @@ theorem hShi_gen_S122 (H : FiniteVolumeHyperbolicModel.{u}) {R ρ : ℝ} (M : �
   exact mul_le_mul_of_nonneg_right
     (mul_le_mul h3 h2 (pow_nonneg (by norm_num) _) (pow_nonneg (by norm_num) _)) hB0
 
-/-- **`hShi_S122`**: the `[FROZEN] CH12-S121 hShi` binder with the one change `h0 : ∀ j ≤ k + 3` (`[FROZEN v2] CH12-S122`;
-lead ruling: option A).  `hShi_gen_S122` at `M := k + 1`, `ρ := ℓ/2`, `ℓ = R/((k+1)+1)`. -/
 theorem hShi_S122 :
     ∀ (H : FiniteVolumeHyperbolicModel.{u}) (R ε : ℝ) (k : ℕ), 0 < R → 0 < ε →
       ∃ KShi : ℝ, 0 ≤ KShi ∧ ∀ δ' η₀ : ℝ, 0 < δ' → δ' ≤ 1 → 0 < η₀ → η₀ ≤ 1 / 2 →
@@ -206,4 +196,4 @@ theorem hShi_S122 :
     (by positivity)
   exact ⟨K, hK, h⟩
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

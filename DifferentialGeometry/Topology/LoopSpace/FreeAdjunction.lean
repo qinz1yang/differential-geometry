@@ -1,8 +1,6 @@
 import DifferentialGeometry.Topology.Homotopy.LoopTopology
 import DifferentialGeometry.Topology.LoopSpace.BasedAdjunction
 
-
-
 noncomputable section
 
 open Set Function ContinuousMap
@@ -11,8 +9,6 @@ open scoped Topology
 namespace DifferentialGeometry.Topology
 
 variable {N X : Type*} [TopologicalSpace X]
-
-
 
 def genLoopFreeLoopHomeomorph (x : X) :
     GenLoop N (freeLoop X) (FreeLoop.constants x) ≃ₜ freeLoop (GenLoop N X x) where
@@ -57,13 +53,10 @@ def genLoopFreeLoopHomeomorph (x : X) :
         (continuous_eval.comp ((continuous_fst.comp continuous_fst).prodMk continuous_snd))).prodMk
           (continuous_snd.comp continuous_fst))
 
-
 theorem genLoopFreeLoopHomeomorph_apply (x : X)
     (p : GenLoop N (freeLoop X) (FreeLoop.constants x)) (θ : loopCircle)
     (t : N → unitInterval) :
     genLoopFreeLoopHomeomorph x p θ t = p t θ := rfl
-
-
 
 theorem genLoopFreeLoopHomeomorph_homotopic_iff (x : X)
     (p q : GenLoop N (freeLoop X) (FreeLoop.constants x)) :
@@ -76,11 +69,8 @@ theorem genLoopFreeLoopHomeomorph_homotopic_iff (x : X)
       h.map (genLoopFreeLoopHomeomorph x).symm.continuous
   · exact fun h => h.map (genLoopFreeLoopHomeomorph x).continuous
 
-
 def basedCircleInclusion (x : X) : C(basedCircleLoop x, freeLoop X) :=
   ⟨Subtype.val, continuous_subtype_val⟩
-
-
 
 theorem genLoopFreeLoopHomeomorph_inclusion_zero (x : X)
     (p : GenLoop N (basedCircleLoop x) (basedCircleConstant x)) :

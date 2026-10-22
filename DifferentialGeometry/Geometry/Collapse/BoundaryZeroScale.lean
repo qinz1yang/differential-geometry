@@ -1,7 +1,5 @@
 import DifferentialGeometry.Geometry.Comparison.RadialHessianLowerBound
 
-/-! A genuinely negative tangent plane bounds the normalized zero-stratum scale. -/
-
 set_option autoImplicit false
 
 open Manifold

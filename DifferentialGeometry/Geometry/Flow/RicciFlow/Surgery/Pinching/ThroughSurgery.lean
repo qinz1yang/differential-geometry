@@ -5,7 +5,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -20,6 +20,6 @@ theorem pinchingThroughSurgery (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metr
   obtain ⟨p, -, -, -, -, -, records, -, -, -⟩ := hH.2.2.2.1
   exact hslab H.toHistory initial p records k s G hG.2
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end

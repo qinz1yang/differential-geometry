@@ -3,9 +3,7 @@ import DifferentialGeometry.Tensor.RSTensor.Defs
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.LinearAlgebra.Basis.VectorSpace
 
-
 noncomputable section
-
 
 open Bundle Set IsManifold ContinuousLinearMap
 open scoped Manifold Topology Bundle ContDiff BigOperators

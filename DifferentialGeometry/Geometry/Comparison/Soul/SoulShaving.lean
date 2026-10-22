@@ -36,7 +36,6 @@ theorem deepest_eq_superlevel (I : ModelWithCorners ℝ E H) (C : Set M) :
 
 theorem deepest_subset {C : Set M} : deepest I C ⊆ C := fun _ hz => hz.1
 
-
 theorem continuous_infDist_relBoundary (I : ModelWithCorners ℝ E H) (C : Set M) :
     Continuous fun x : M => Metric.infDist x (relBoundary I C) :=
   Metric.continuous_infDist_pt _
@@ -48,7 +47,6 @@ theorem bddAbove_infDist_relBoundary_image {C : Set M} (hC : IsCompact C) :
 theorem infDist_le_boundaryDistanceMax {C : Set M} (hC : IsCompact C) {x : M}
     (hx : x ∈ C) : Metric.infDist x (relBoundary I C) ≤ boundaryDistanceMax I C :=
   le_csSup (bddAbove_infDist_relBoundary_image hC) ⟨x, hx, rfl⟩
-
 
 theorem infDist_eq_boundaryDistanceMax_of_mem_deepest {C : Set M} (hC : IsCompact C)
     {x : M} (hx : x ∈ deepest I C) :
@@ -112,8 +110,6 @@ private theorem shave_dist_intrinsicGeodesic_le (g : SmoothRiemannianMetric I M)
   rw [← shave_toReal_eq_dist (I := I)]
   refine (ENNReal.toReal_mono ENNReal.ofReal_ne_top h).trans ?_
   rw [ENNReal.toReal_ofReal (mul_nonneg (Real.sqrt_nonneg _) (by linarith))]
-
-
 
 theorem boundaryDistanceMax_pos (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) g) {C : Set M}
@@ -207,8 +203,6 @@ theorem maxSliceDim_deepest_lt (g : SmoothRiemannianMetric I M)
   rw [hydist, hxdist] at hylt
   exact lt_irrefl _ hylt
 
-
-
 def ShavingConcavity (g : SmoothRiemannianMetric I M) : Prop :=
   ∀ C : Set M, IsCompact C → C.Nonempty → IsTotallyConvex (I := I) g C →
     (relBoundary I C).Nonempty → ∀ t : ℝ,
@@ -265,8 +259,6 @@ theorem exists_soul_set_of_shavingConcavity (g : SmoothRiemannianMetric I M)
       fun _ => lt_of_le_of_lt
         (maxSliceDim_mono (I := I) (C := S) (D := deepest I D) hSsub) hlt⟩
 
-
-
 omit [T2Space (TangentBundle I M)] in
 theorem isTotallyConvex_deepest_of_sec_nonneg (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) g)
@@ -294,8 +286,6 @@ theorem exists_deepest_lower_dim_of_sec_nonneg (g : SmoothRiemannianMetric I M)
   ⟨deepest_subset, deepest_nonempty hCcomp hCne, isCompact_deepest hCcomp,
     isTotallyConvex_deepest_of_sec_nonneg g hEnorm hsec hconv hCcomp.isClosed hdim hBne hsupp,
     maxSliceDim_deepest_lt g hEnorm hconv hCcomp hCne hBne⟩
-
-
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [ConnectedSpace M]
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
@@ -330,8 +320,6 @@ theorem relBoundary_rayBusemannSublevel_nonempty [NoncompactSpace M]
     exact absurd hcomp (noncompact_univ M)
   · exact hB
 
-
-
 theorem exists_soul_set [NoncompactSpace M] (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) g)
     (hsec : ∀ z : M, metricRm04At (I := I) (M := M) g z ∈
@@ -347,8 +335,6 @@ theorem exists_soul_set [NoncompactSpace M] (g : SmoothRiemannianMetric I M)
   refine ⟨S, hSne, hScomp, hSconv, hSB, ?_⟩
   have hlt := hSdim (relBoundary_rayBusemannSublevel_nonempty g hEnorm hsec p one_pos)
   rwa [maxSliceDim_rayBusemannSublevel (I := I) p one_pos] at hlt
-
-
 
 theorem isEmbeddedSlice_of_relBoundary_eq_empty {g : SmoothRiemannianMetric I M}
     (hEnorm : IsMetricNorm (I := I) g) {S : Set M}

@@ -4,22 +4,6 @@ import DifferentialGeometry.Geometry.Connection.OpenTarget
 import DifferentialGeometry.Topology.Manifold.OpenSubtype
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
 
-/-!
-# IMS04 / O2（O-W-CURV, suffix `_CV`）：模型 horocycle 的加速度 `|D^h β'|_h = ½|β'|²_h`
-
-`β s = τ.cuspMap j (γ s, halfZero)`，`γ` 为 `torusMetric`-geodesic。cusp 度量 `dr² + e^{-r} g_T` 中
-`r = 0` 水平面是 horocycle 型的 level set（`K = -1/4`），测地曲率 `½`（不是 `0`）。
-
-slice `halfZero` 恰在 `CuspHalfSpace` 的 boundary 上，cusp 侧的 naturality 要 `Boundaryless`，所以在
-ambient `H.Carrier` 中算：
-1. Gauss（`inner_acceleration_comp_mfderiv_eq_zero_CV`）：`ι = cuspMap(·, halfZero)` isometric ⇒
-   `D β' ⟂ dι(T Torus)`；
-2. 法向（`inner_gradFun_acceleration_eq_neg_hessFun_CV`）：`exists_actual_cusp_barrier` 的 two-sided
-   collar 上 `ρ = e^{-height} - 1`，slice 上 `Hess ρ = ½ h`（`dheight(β') = 0`）、`|∇ρ| = 1`；
-3. 维数（`inner_self_eq_sq_of_normal_CV`）：`2 + 1 = 3` ⇒ `|Dβ'|² = ⟨Dβ', ∇ρ⟩² = (½|β'|²)²`；
-4. `restrictOpen` 搬运（`covDerivAlong_restrictOpen`）到 collar 邻域与任意开集 `O ⊇ slice`（如 `↥ball`）。
--/
-
 set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Topology
@@ -28,9 +12,9 @@ open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Oper
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
 open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open GC.Endpoint
+open DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff
-namespace GC.LongTime
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 section Restrict
@@ -40,14 +24,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
 omit [FiniteDimensional ℝ E] in
-/-- 度量在两个相等的基点处取值相同（切空间都是 `E`）。 -/
 theorem inner_congr_point_CV (g : SmoothRiemannianMetric I M) {p q : M} (h : p = q) (v w : E) :
     g.inner p v w = g.inner q v w := by
   subst h
   rfl
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
-/-- 开子集中曲线的速度 = ambient 速度（`Subtype.val` 的导数是恒等）。 -/
 theorem mfderiv_subtype_val_comp_CV (O : TopologicalSpace.Opens M) {β : ℝ → O} {s : ℝ}
     (hβ : MDifferentiableAt 𝓘(ℝ, ℝ) I β s) :
     (mfderiv 𝓘(ℝ, ℝ) I (fun r => (β r : M)) s 1 : E) = mfderiv 𝓘(ℝ, ℝ) I β s 1 := by
@@ -57,7 +39,6 @@ theorem mfderiv_subtype_val_comp_CV (O : TopologicalSpace.Opens M) {β : ℝ →
   change (mfderiv 𝓘(ℝ, ℝ) I (Subtype.val ∘ β) s 1 : E) = _
   rw [hc, ContinuousLinearMap.comp_apply, mfderiv_subtype_val_apply]
 
-/-- 开子集上的加速度 = ambient 加速度（作为 `E` 中向量）。 -/
 theorem covDerivAlong_velocity_restrictOpen_CV [I.Boundaryless] [T2Space M]
     (g : SmoothRiemannianMetric I M)
     (O : TopologicalSpace.Opens M) {β : ℝ → O} (hβ : ContMDiff 𝓘(ℝ, ℝ) I ∞ β) (t : ℝ) :
@@ -75,12 +56,10 @@ section Slice
 
 variable {H : FiniteVolumeHyperbolicModel.{u}} (τ : HyperbolicTruncation H) (j : Fin τ.count)
 
-/-- slice 嵌入 `ι x = cuspMap j (x, halfZero)` 光滑。 -/
 theorem slice_contMDiff_CV :
     ContMDiff torusModel (𝓡 3) ∞ (fun x : Torus => τ.cuspMap j (x, halfZero)) :=
   (τ.cuspEmbedding j).contMDiff.comp (contMDiff_id.prodMk contMDiff_const)
 
-/-- `dι u = dψ (u, 0)`（`ψ = cuspMap j`）。 -/
 theorem slice_mfderiv_apply_CV (x : Torus) (u : TangentSpace torusModel x) :
     mfderiv torusModel (𝓡 3) (fun x : Torus => τ.cuspMap j (x, halfZero)) x u =
       mfderiv halfCollarModel (𝓡 3) (τ.cuspMap j) (x, halfZero)
@@ -119,7 +98,6 @@ theorem slice_mfderiv_apply_CV (x : Torus) (u : TangentSpace torusModel x) :
     x u = _
   rw [hc, ContinuousLinearMap.comp_apply, hv]
 
-/-- slice 嵌入是 isometric：`h(dι u, dι v) = g_T(u, v)`（`r = 0` 处 `e^{-r} = 1`）。 -/
 theorem slice_inner_CV (x : Torus) (u v : TangentSpace torusModel x) :
     H.metric.inner (τ.cuspMap j (x, halfZero))
         (mfderiv torusModel (𝓡 3) (fun x : Torus => τ.cuspMap j (x, halfZero)) x u)
@@ -138,7 +116,6 @@ section RestrictInner
 
 variable {H : FiniteVolumeHyperbolicModel.{u}} {O : TopologicalSpace.Opens H.Carrier}
 
-/-- `restrictOpen` 的 `inner` 与 ambient `inner` 定义相等（`rfl`）。 -/
 private theorem restrictOpen_inner_CV {x : O} {v w : TangentSpace (𝓡 3) x} :
     (H.metric.restrictOpen O).inner x v w = H.metric.inner (x : H.Carrier) v w := rfl
 
@@ -149,7 +126,6 @@ section Collar
 variable {H : FiniteVolumeHyperbolicModel.{u}} {τ : HyperbolicTruncation H} {j : Fin τ.count}
   (d : SmoothTwoSidedCollar torusModel (𝓡 3) (fun s => τ.cuspMap j (s, halfZero)))
 
-/-- collar 的零截面 `ι_d x = d (x, 0) : ↥d.neighborhood`。 -/
 def collarSlice_CV (x : Torus) : d.neighborhood :=
   d.toDiffeomorph (x, ⟨0, neg_lt_zero.mpr d.radius_pos, d.radius_pos⟩)
 
@@ -169,7 +145,6 @@ theorem collarRho_collarSlice_CV (x : Torus) :
     collarRho H τ j d (collarSlice_CV d x) = 0 := by
   rw [collarRho, collarHeight_collarSlice_CV, neg_zero, Real.exp_zero, sub_self]
 
-/-- `dι_d u = dι u`（作为 `E` 中向量）。 -/
 theorem collarSlice_mfderiv_CV (x : Torus) (u : TangentSpace torusModel x) :
     (mfderiv torusModel (𝓡 3) (collarSlice_CV d) x u : EuclideanSpace ℝ (Fin 3)) =
       mfderiv torusModel (𝓡 3) (fun x : Torus => τ.cuspMap j (x, halfZero)) x u := by
@@ -186,7 +161,6 @@ theorem collarSlice_mfderiv_CV (x : Torus) (u : TangentSpace torusModel x) :
   rw [he] at h1
   exact h1.symm
 
-/-- `ι_d` 对 `(torusMetric, H.metric|_{collar})` isometric。 -/
 theorem collarSlice_inner_CV (x : Torus) (u v : TangentSpace torusModel x) :
     (H.metric.restrictOpen d.neighborhood).inner (collarSlice_CV d x)
         (mfderiv torusModel (𝓡 3) (collarSlice_CV d) x u)
@@ -196,7 +170,6 @@ theorem collarSlice_inner_CV (x : Torus) (u v : TangentSpace torusModel x) :
   exact (inner_congr_point_CV H.metric (collarSlice_val_CV d x) _ _).trans
     (slice_inner_CV τ j x u v)
 
-/-- 在 slice 上恒为常值的函数，沿 `dι_d` 的方向导数为 `0`。 -/
 theorem mvfderiv_collarSlice_eq_zero_CV {f : d.neighborhood → ℝ}
     (hf : ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ f) (hconst : ∀ x, f (collarSlice_CV d x) = 0)
     (x : Torus) (u : TangentSpace torusModel x) :
@@ -211,7 +184,6 @@ theorem mvfderiv_collarSlice_eq_zero_CV {f : d.neighborhood → ℝ}
   rw [he, mvfderiv_const]
   rfl
 
-/-- `mfderiv` 版本：在 slice 上恒为 `0` 的实值函数，沿 `dι_d` 的导数为 `0`。 -/
 theorem mfderiv_collarSlice_eq_zero_CV {f : d.neighborhood → ℝ}
     (hf : ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ f) (hconst : ∀ x, f (collarSlice_CV d x) = 0)
     (x : Torus) (u : TangentSpace torusModel x) :
@@ -226,11 +198,9 @@ theorem mfderiv_collarSlice_eq_zero_CV {f : d.neighborhood → ℝ}
   rw [he, mfderiv_const]
   rfl
 
-/-- **collar 上的 horocycle 加速度**：`β_d = ι_d ∘ γ`（`γ` 为 `torusMetric`-geodesic）在
-`H.metric|_{collar}` 下 `|D β_d'|² = (½ |β_d'|²)²`。 -/
 theorem collar_horocycle_acceleration_CV
     (heq : ∀ (p : Torus × symmetricOpenInterval d.radius) (hp : 0 ≤ p.2.val),
-      d.toFun p = τ.cuspMap j (p.1, halfPoint p.2.val hp))
+      d.toFun p = τ.cuspMap j (p.1, halfSpacePoint p.2.val hp))
     {γ : ℝ → Torus} (hγ : ContMDiff 𝓘(ℝ, ℝ) torusModel ∞ γ)
     (hgeo : IsGeodesic (τ.cusp j).torusMetric γ) (t : ℝ) :
     (H.metric.restrictOpen d.neighborhood).inner (collarSlice_CV d (γ t))
@@ -301,8 +271,6 @@ section Main
 
 variable {H : FiniteVolumeHyperbolicModel.{u}} {τ : HyperbolicTruncation H} {j : Fin τ.count}
 
-/-- **O2 主定理（`H.Carrier` 上）**：`β s = cuspMap j (γ s, halfZero)`，`γ` 为 `torusMetric`-geodesic，
-则 `|D^h β'|_h = ½ |β'|²_h`（horocycle 的测地曲率 `½`）。 -/
 theorem horocycle_acceleration_CV {γ : ℝ → Torus} (hγ : ContMDiff 𝓘(ℝ, ℝ) torusModel ∞ γ)
     (hgeo : IsGeodesic (τ.cusp j).torusMetric γ) (t : ℝ) :
     Real.sqrt (H.metric.inner (τ.cuspMap j (γ t, halfZero))
@@ -346,8 +314,6 @@ theorem horocycle_acceleration_CV {γ : ℝ → Torus} (hγ : ContMDiff 𝓘(ℝ
     exact inner_congr_point_CV H.metric hpt.symm _ _
   rw [e1, e2, hsq, Real.sqrt_sq (mul_nonneg (by norm_num) (metric_inner_self_nonneg _ _ _))]
 
-/-- **O2（任意开集 `O ⊇ slice` 上，如 `↥ball`）**：`β_O s = ⟨cuspMap j (γ s, halfZero), _⟩ : ↥O`，
-`|D^{h|_O} β_O'| = ½ |β_O'|²`。BOUNDARY 的 (I2) 形状：`h_B = h.restrictOpen ball`。 -/
 theorem horocycle_acceleration_restrictOpen_CV (O : TopologicalSpace.Opens H.Carrier)
     {γ : ℝ → Torus} (hγ : ContMDiff 𝓘(ℝ, ℝ) torusModel ∞ γ)
     (hgeo : IsGeodesic (τ.cusp j).torusMetric γ) (hO : ∀ s, τ.cuspMap j (γ s, halfZero) ∈ O)
@@ -375,4 +341,4 @@ theorem horocycle_acceleration_restrictOpen_CV (O : TopologicalSpace.Opens H.Car
 
 end Main
 
-end GC.LongTime
+end DifferentialGeometry.RicciFlow.LongTime

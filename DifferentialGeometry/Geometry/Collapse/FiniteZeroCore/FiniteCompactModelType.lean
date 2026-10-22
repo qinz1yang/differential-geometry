@@ -1,20 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.CompactTransfer
 
-/-!
-# LC57 (3) / LC61 for a compact finite model (LFR49, compact branch)
-
-Frozen blueprint master207A, LFR49 (A:29096), compact branch: "If the limit is compact, eventual
-exhaustion includes the WHOLE model. Its smooth embedding is open and closed in connected `M_i`,
-hence a diffeomorphism. Choose the fixed scale large enough for LC43's diameter bound".
-
-`exists_scale_eventually_compact_model_type_finite` (statement T2 of lane LFR49): for smooth
-comparison maps `j i : N ⇀ M i` from a compact model that eventually exhaust it, with pointed
-distortion tending to zero, there is `R₀ > 0` such that for every `R ≥ R₀` one tail has every open
-ball `B(j_i n, ρ R)`, `ρ ∈ [1/5, 2]`, diffeomorphic to the model. Only the distance of the model is
-used (no metric tensor, so the finite-order metric of LFR14 is enough): the distortion `< 1` on
-`B(n, D + 1)` (`D` a diameter bound) gives `d(j_i n, ·) < D + 1 < ρ R` on all of `M i`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -28,10 +13,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : ℕ → Type*} [∀ i, MetricSpace (M i)] [∀ i, ChartedSpace H (M i)]
 
-/-- **LC57 (3) / LC61 for a compact finite model.** Smooth comparison maps from a compact model
-that eventually exhaust it, with pointed distortion `→ 0`: there is `R₀ > 0` such that for every
-`R ≥ R₀` one tail has every open ball `B(j_i n, ρ R)`, `ρ ∈ [1/5, 2]`, diffeomorphic to the model
-(the ball is the whole source, the map a global diffeomorphism). -/
 theorem exists_scale_eventually_compact_model_type_finite
     {N : Type*} [MetricSpace N] [ChartedSpace H N] [CompactSpace N]
     [∀ i, ConnectedSpace (M i)] (n : N) (j : ∀ i, PartialDiffeomorph I I N (M i) ∞)

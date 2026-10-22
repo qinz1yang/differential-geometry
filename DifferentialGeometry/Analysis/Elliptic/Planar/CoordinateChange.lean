@@ -14,7 +14,6 @@ open scoped Topology ContDiff
 
 namespace DifferentialGeometry.Analysis
 
-/-- The full scalar nondivergence operator in the real basis `1, I` of the plane. -/
 def planarScalarOperator (A : ℂ → Matrix (Fin 2) (Fin 2) ℝ)
     (beta : ℂ → Fin 2 → ℝ) (c w : ℂ → ℝ) (x : ℂ) : ℝ :=
   (∑ i : Fin 2, ∑ j : Fin 2, A x i j * fderiv ℝ (fderiv ℝ w) x
@@ -22,8 +21,6 @@ def planarScalarOperator (A : ℂ → Matrix (Fin 2) (Fin 2) ℝ)
   (∑ i : Fin 2, beta x i * fderiv ℝ w x ((![1, Complex.I] : Fin 2 → ℂ) i)) +
   c x * w x
 
-/-- The coordinate Hessian correction and the original drift, before division
-by the scalar principal factor. Both are evaluated in the original coordinates. -/
 def planarCoordinateDrift (A : ℂ → Matrix (Fin 2) (Fin 2) ℝ)
     (beta : ℂ → Fin 2 → ℝ) (e : ℂ → ℂ) (x : ℂ) : ℂ :=
   (∑ i : Fin 2, ∑ j : Fin 2, A x i j • fderiv ℝ (fderiv ℝ e) x
@@ -56,8 +53,6 @@ private theorem second_derivative_comp_apply
     ContinuousLinearMap.flip_apply]
   exact add_comm _ _
 
-/-- The complete chain rule retains the coordinate Hessian correction, original
-drift, and potential. No differential of the solution is inverted. -/
 theorem planarScalarOperator_comp
     (A : ℂ → Matrix (Fin 2) (Fin 2) ℝ) (beta : ℂ → Fin 2 → ℝ) (c : ℂ → ℝ)
     {v : ℂ → ℝ} {e : ℂ → ℂ} {x : ℂ}
@@ -74,8 +69,6 @@ theorem planarScalarOperator_comp
     smul_eq_mul, mul_add, Finset.sum_add_distrib]
   ring
 
-/-- Exact pushforward through an actual smooth inverse chart, before any
-principal normalization. The transformed solution is literally `w ∘ e.symm`. -/
 theorem planarScalarOperator_pushforward
     (A : ℂ → Matrix (Fin 2) (Fin 2) ℝ) (beta : ℂ → Fin 2 → ℝ) (c : ℂ → ℝ)
     {w : ℂ → ℝ} (e : OpenPartialHomeomorph ℂ ℂ)
@@ -103,7 +96,6 @@ theorem planarScalarOperator_pushforward
     (hv.contDiffAt (e.open_target.mem_nhds (e.map_source hx)))
     (he.contDiffAt (e.open_source.mem_nhds hx)), hex]
 
-/-- Coordinate change preserves the actual scalar map and exactly its zero set. -/
 theorem planarCoordinateChange_map_zero_set (w : ℂ → ℝ) (e : OpenPartialHomeomorph ℂ ℂ) :
     (∀ x ∈ e.source, w (e.symm (e x)) = w x) ∧
       e.target ∩ (fun y => w (e.symm y)) ⁻¹' ({0} : Set ℝ) =
@@ -116,9 +108,6 @@ theorem planarCoordinateChange_map_zero_set (w : ℂ → ℝ) (e : OpenPartialHo
   · rintro ⟨x, ⟨hx, hw⟩, rfl⟩
     exact ⟨e.map_source hx, by simpa only [mem_preimage, e.left_inv hx] using hw⟩
 
-/-- Once the supplied coordinate derivative has a scalar principal contraction,
-the full equation becomes a Laplacian equation with explicit drift and potential.
-The only divisor is the strictly positive principal factor. -/
 theorem planarScalarOperator_eq_zero_in_isothermal_coordinates
     (A : ℂ → Matrix (Fin 2) (Fin 2) ℝ) (beta : ℂ → Fin 2 → ℝ) (c w : ℂ → ℝ)
     (e : OpenPartialHomeomorph ℂ ℂ) (lam : ℂ → ℝ)
@@ -170,7 +159,6 @@ theorem planarScalarOperator_eq_zero_in_isothermal_coordinates
         c (e.symm y) * v y := by field_simp [hn]
     _ = 0 := hpush.symm
 
-/-- The full coordinate drift is smooth for smooth original coefficients and chart. -/
 theorem contDiffOn_planarCoordinateDrift
     {Ω : Set ℂ} (hΩ : IsOpen Ω) {A : ℂ → Matrix (Fin 2) (Fin 2) ℝ}
     {beta : ℂ → Fin 2 → ℝ} {e : ℂ → ℂ}

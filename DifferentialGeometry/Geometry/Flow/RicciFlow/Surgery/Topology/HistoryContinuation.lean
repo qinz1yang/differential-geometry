@@ -8,7 +8,7 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -63,4 +63,4 @@ theorem RetainedCoreHistory.exists_extension_or_oneStepIncoming
     exact Or.inr ⟨s, G, L, D, htime ▸ G.lt, hs, hinit, rfl, rfl, rfl,
       HEq.rfl, HEq.rfl, rfl, heq_of_eq hinit⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

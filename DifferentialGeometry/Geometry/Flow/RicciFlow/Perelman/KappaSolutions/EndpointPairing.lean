@@ -3,7 +3,7 @@ import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Set
 open DifferentialGeometry.CheegerGromovCompactness
@@ -96,4 +96,4 @@ theorem abs_lRegularized_endpoint_pairing_le_of_ancient_action_eq_lCost
     _ = Real.sqrt 3 / Real.sqrt tau * Real.sqrt ell * Real.sqrt (g.inner q v v) *
         (2 * Real.sqrt tau) := by field_simp
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

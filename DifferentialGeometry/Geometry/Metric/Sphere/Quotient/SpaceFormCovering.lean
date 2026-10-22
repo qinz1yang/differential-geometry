@@ -36,7 +36,6 @@ noncomputable def roundSphereQuotientOfSphericalSpaceFormGroup
       LocalSmoothSection.ofLocal (proj := G.projection) G.projection_surjective
         G.projection_isLocalDiffeomorph x }
 
-
 open DifferentialGeometry.Topology
 open Curvature
 

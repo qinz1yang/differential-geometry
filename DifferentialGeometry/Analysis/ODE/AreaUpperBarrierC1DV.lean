@@ -1,16 +1,5 @@
 import DifferentialGeometry.Analysis.ODE.AreaUpperBarrierDV
 
-/-!
-# G3-alt（S-A10-DERIV）：HG14 的 C¹ barrier 变体
-
-`AreaUpperBarrier.lean` 的 `not_nonnegative_of_upper_barriers_div_time` 的证明只用到
-`B` 在 `t` 处可导（`ContDiffOn ℝ ∞ B U` 仅经 `contDiffAt.differentiableAt` 使用）。这里把
-`hasLocalSmoothUpperBarrier` 换成显式 `∃ U B d, … HasDerivAt B d t …`（不引入新 Prop），
-得到 `False` 的 C¹ 版本。原文件不改动；光滑版本是本变体的特例（G1 的
-`hasLocalSmoothUpperBarrier_of_smooth_majorant_DV` + `hasDerivAt_of_contDiffOn_infty_DV`）。
-跨 surgery event 的 `Ā` 只能证到 C¹ 时（S-A14-SURGERY），下游用这个变体。
--/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -19,8 +8,6 @@ open scoped Topology ContDiff
 
 namespace DifferentialGeometry.Analysis
 
-/-- C¹ 版 `not_nonnegative_of_upper_barriers_div_time`：barrier 只要求 `HasDerivAt B d t`、
-`B t = A t`、在 `U ∩ Ici T` 上 `A ≤ B`（`U` 开邻域）、`d < k A t / (t + c) - b`。 -/
 theorem not_nonnegative_of_C1_upper_barriers_div_time_DV
     (A : ℝ → ℝ) (T c k b : ℝ) (hT : 0 < T + c) (hk : k ≤ 1) (hb : 0 < b)
     (hc : ContinuousOn A (Ici T)) (hn : ∀ t ∈ Ici T, 0 ≤ A t)
@@ -88,8 +75,6 @@ theorem not_nonnegative_of_C1_upper_barriers_div_time_DV
   dsimp only [F] at hlast hlog'
   linarith
 
-/-- C¹ 版 `not_nonnegative_area_upper_barriers_shift`：barrier 上界
-`3 A t / (4 (t + c)) - 2π + D`。 -/
 theorem not_nonnegative_of_C1_majorants_shift_DV
     (A : ℝ → ℝ) (T c D : ℝ) (hT : 0 < T + c)
     (_hD : 0 < D) (hDpi : D < 2 * Real.pi)
@@ -108,9 +93,6 @@ theorem not_nonnegative_of_C1_majorants_shift_DV
   rw [div_mul_eq_div_div]
   ring
 
-/-- C¹ 版 `not_nonnegative_area_upper_barriers_pi_shift`（lead 点名的 G3-alt 形状）：
-对每个 `t ∈ Ici T` 给 `∃ U B d`，`HasDerivAt B d t`、`B t = A t`、`U ∩ Ici T` 上 `A ≤ B`、
-`d < 3 A t / (4 (t + c)) - π` ⇒ `False`。 -/
 theorem not_nonnegative_of_C1_majorants_pi_shift_DV
     (A : ℝ → ℝ) (T c : ℝ) (hT : 0 < T + c)
     (hcontinuous : ContinuousOn A (Ici T))
@@ -126,8 +108,6 @@ theorem not_nonnegative_of_C1_majorants_pi_shift_DV
   refine ⟨U, B, d, hU, htU, hB, heq, hle, ?_⟩
   linarith
 
-/-- `DifferentiableOn ℝ B U` 形式（lead 的另一个备选形状）：`deriv B t < …`，
-`B` 在开集 `U` 上可微。 -/
 theorem not_nonnegative_of_C1_majorants_pi_shift_of_differentiableOn_DV
     (A : ℝ → ℝ) (T c : ℝ) (hT : 0 < T + c)
     (hcontinuous : ContinuousOn A (Ici T))
@@ -142,9 +122,6 @@ theorem not_nonnegative_of_C1_majorants_pi_shift_of_differentiableOn_DV
   exact ⟨U, B, deriv B t, hU, htU, ((hB t htU).differentiableAt (hU.mem_nhds htU)).hasDerivAt,
     heq, hle, hd⟩
 
-/-- Consumer（向后兼容）：光滑 barrier 版 `not_nonnegative_area_upper_barriers_pi_shift`
-的假设（`hasLocalSmoothUpperBarrier`）经 G1 的 `hasDerivAt_of_contDiffOn_infty_DV`
-喂给 C¹ 变体，恢复原结论。 -/
 theorem not_nonnegative_area_upper_barriers_pi_shift_via_C1_DV
     (A : ℝ → ℝ) (T c : ℝ) (hT : 0 < T + c)
     (hcontinuous : ContinuousOn A (Ici T))

@@ -1,18 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.FiniteCategory.FiniteModelSplitting
 import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.FiniteLimitProductMetric
 
-/-!
-# R2 on the LFR15 limit (input of LFR18 / LFR20)
-
-The recorded missing statement (R2) of build-logs/worker-F7-DOWN.md: "the LFR15 limit `N` carries
-a `C^{K-1}` product metric `dt² + k` on `ℝ × Z`, `Z` a `C^{K-1}` surface, with `Φ` its distance
-isometry", here for any dimension `n` and any Euclidean factor `F`:
-`exists_finite_model_product_metric` — on the SAME limit as LFR15 (T0's package, `sec ≥ 0`, the
-exact splitting `e` tracked by the actual maps), `Z` is a `C^K` manifold, the actual product map
-`Ψ : F × Z → N` is a `C^K` diffeomorphism, the `C^{K-1}` product metric `κ = du² + h` on `F × Z`
-equals `Ψ^* G`, its Riemannian distance is the `ℓ²` distance, and `Ψ` is a distance isometry.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -24,7 +12,7 @@ namespace DifferentialGeometry.Geometry.Collapse.FiniteCategory
 
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.ExactSplitting
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.MetricSmoothing
-open DifferentialGeometry.Integral.Measure GC.MetricGeometry
+open DifferentialGeometry.Integral.Measure DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Topology DifferentialGeometry.Geometry.Riemannian
 
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
@@ -32,7 +20,6 @@ attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddC
 
 universe u v w
 
-/-- **R2 on the LFR15 limit.** -/
 theorem exists_finite_model_product_metric
     (n K : ℕ) (hn : 2 ≤ n) (hK : 4 ≤ K) {r v : ℝ} (hr : 0 < r) (hv : 0 < v)
     (A : ℝ → ℝ) (hA : ∀ R > 0, 0 < A R)

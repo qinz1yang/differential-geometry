@@ -1,7 +1,5 @@
 import DifferentialGeometry.Geometry.Metric.LipschitzCurveIntegration
 
-
-
 noncomputable section
 
 open Bundle Manifold Set DifferentialGeometry MeasureTheory Filter
@@ -12,15 +10,11 @@ namespace DifferentialGeometry.Geometry
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-
-
 def riemannianCurveLength (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (γ : ℝ → M) (a b : ℝ) : ℝ := (riemannianCurveELength g γ a b).toReal
 
 theorem riemannianCurveLength_nonneg (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (γ : ℝ → M) (a b : ℝ) : 0 ≤ riemannianCurveLength g γ a b := ENNReal.toReal_nonneg
-
-
 
 theorem riemannianCurveLength_eq_integral [FiniteDimensional ℝ E] [CompactSpace M] [T3Space M]
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {γ : ℝ → M} {C : ℝ≥0}

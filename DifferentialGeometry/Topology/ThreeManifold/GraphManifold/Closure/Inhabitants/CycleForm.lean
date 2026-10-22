@@ -1,17 +1,12 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyL1ModelNormalForm
 
-/-!
-The accepted rotational model supplies a genuine two-vertex cycle normal form at scale one eighth
-on the same fixed solid torus, with all four actual necks and the complete rounded union.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry GC.Endpoint GC.GraphManifold Manifold
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 universe u
 
@@ -20,4 +15,4 @@ def standardCycleNormalForm :
   (modelCycleNormalForm (len := 2) (ε := 1 / 8)
     (by norm_num) (by norm_num) (by norm_num)).toCycleNormalForm
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

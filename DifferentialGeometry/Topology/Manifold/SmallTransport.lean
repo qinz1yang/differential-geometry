@@ -5,11 +5,6 @@ import DifferentialGeometry.Geometry.Metric.PullbackCompleteness
 import Mathlib.Topology.Instances.Shrink
 import Mathlib.Topology.MetricSpace.TransferInstance
 
-/-!
-A second countable manifold over a small model has one actual small smooth model.
-The same diffeomorphism transports its Riemannian metric and tangent orientation.
--/
-
 set_option autoImplicit false
 
 noncomputable section

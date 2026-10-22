@@ -2,15 +2,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.InteriorScaleM
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.BoundaryWiringT1_S16
 import DifferentialGeometry.Geometry.Collapse.CuspidalCutBallLocalization
 
-/-!
-# CH12-S16: G2, the collar negative plane near an interior point at distance `D - 1`
-
-`collarNegativePlane_S16 K : CollarNegativePlane K` (S2's explicit input), proved from the picked
-`CuspEmbedding` files: a near-minimizing curve from `p` to the boundary, the intermediate value
-theorem for the distance to the endpoint, path-length additivity, ball containment of the collar
-and the `-1/8` curvature estimate at positive height.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -18,14 +9,13 @@ noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Topology.Manifold GC.Endpoint Bundle Set
+open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Topology.ThreeManifold Bundle Set
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- A collar point of positive height carries a plane of sectional curvature below `-1/81`. -/
 theorem not_sectionalBoundedBelowAt_collar_S16 {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {δ : ℝ} {X : Set W.Carrier}
     (e : CuspEmbedding W g K δ X) (hK : 2 ≤ K) (hδ : δ ≤ 1 / 10000)
@@ -116,8 +106,6 @@ private theorem metricPathELength_add_S16 {W : CompactCarrier.{u}}
   change Manifold.pathELength W.model γ a b + Manifold.pathELength W.model γ b c = _
   exact Manifold.pathELength_add (I := W.model) (γ := γ) hab hbc
 
-/-- On a near-minimizing curve from `p` to `b` there is a point `q` at distance exactly `1`
-from `b` which has `d(p,q) + 1 < r`. -/
 theorem exists_point_dist_one_S16 {W : CompactCarrier.{u}}
     (g : SmoothRiemannianMetric W.model W.Carrier) (p b : W.Carrier) {r : ℝ}
     (h1 : ENNReal.ofReal 1 ≤ riemannianEDistOf g b p)
@@ -147,7 +135,6 @@ theorem exists_point_dist_one_S16 {W : CompactCarrier.{u}}
     _ = metricPathELength g γ 0 1 := metricPathELength_add_S16 g γ ht.1 ht.2
     _ < _ := hlen
 
-/-- G2, proved: S2's explicit input `CollarNegativePlane K`. -/
 theorem collarNegativePlane_S16 (K : ℕ) : CollarNegativePlane.{u} K := by
   intro W g B p h10 hDtop η hη
   have hDne : distanceToBoundary W g p ≠ ⊤ := hDtop.ne
@@ -184,13 +171,13 @@ theorem collarNegativePlane_S16 (K : ℕ) : CollarNegativePlane.{u} K := by
     mem_interior_of_edist_lt_distanceToBoundary g p q hpqD
   refine ⟨q, hqint, ?_, ?_⟩
   · exact hpq.le.trans (ENNReal.ofReal_le_ofReal (by linarith))
-  · -- locate `q` in the collar
+  ·
     have hbcover : b.val ∈ ⋃ i, B.component i := by
       rw [B.covers]
       exact b.property
     obtain ⟨i, hi⟩ := Set.mem_iUnion.mp hbcover
     let e := B.collar i
-    have hrange : b.val ∈ Set.range (fun y : Torus => e.toFun (y, halfZero)) := by
+    have hrange : b.val ∈ Set.range (fun y : Topology.Torus => e.toFun (y, halfZero)) := by
       rw [e.boundary_image]
       exact hi
     obtain ⟨y, hy⟩ := hrange
@@ -225,4 +212,4 @@ theorem collarNegativePlane_S16 (K : ℕ) : CollarNegativePlane.{u} K := by
     have := not_sectionalBoundedBelowAt_collar_S16 e (by omega) le_rfl z hzdom hzpos
     rwa [hzq] at this
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

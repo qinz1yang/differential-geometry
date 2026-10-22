@@ -6,7 +6,7 @@ set_option autoImplicit false
 
 open Set Metric
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable [NormedAddCommGroup H] [NormedSpace ℝ H] [CompleteSpace H]
@@ -88,4 +88,4 @@ theorem graph_coverage_relative_error_le {σ Γ r B e : ℝ}
   apply (div_le_iff₀ hΓ2).mpr
   nlinarith
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

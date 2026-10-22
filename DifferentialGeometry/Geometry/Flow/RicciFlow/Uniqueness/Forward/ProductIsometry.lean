@@ -6,7 +6,7 @@ open Bundle Set
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -40,4 +40,4 @@ theorem ricci_flow_prod_real_pullback_eq_of_initial_isometry
     Diffeomorph.pullbackMetric_prodCongr, hψ,
     ricci_flow_pullback_eq_of_initial_isometry g hab hjoint hpde φ hφ t ht]
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

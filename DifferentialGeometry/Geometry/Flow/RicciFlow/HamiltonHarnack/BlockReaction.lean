@@ -5,7 +5,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open scoped BigOperators
 
@@ -181,4 +181,4 @@ theorem hamiltonBlock_pre_square_nonneg_of_gram
       exact Finset.sum_nonneg fun a _ =>
         Finset.sum_nonneg fun b _ => sq_nonneg _)
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

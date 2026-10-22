@@ -1,21 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.FixtureC1.LatticeTorusMetric
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Coordinates
 
-/-!
-# Plane distance estimates on the lattice torus (S-FIXTURE-C1, K1, file 3)
-
-With the planar periods `L₀, L₁` large and the third period `L₂` small, the torus is a thin
-product `T²_{L₀,L₁} × S¹(L₂)`: write `planeL : ℝ³ → ℝ²` for the projection to the first two
-coordinates and `Lp = min(L₀, L₁)`.
-
-* `norm_planeL_le_dist_torPi_FXC1`: if `‖planeL(x - y)‖ ≤ Lp/2` then `‖planeL(x - y)‖ ≤ d(πx, πy)`
-  (no planar wrap-around shortcut: `le_edist_torPi_FXC1`);
-* `dist_torPi_le_FXC1`: for all `x, y`, `d(πx, πy) ≤ ‖planeL(x - y)‖ + L₂/2` (shift the third
-  coordinate by a multiple of `L₂`);
-* `ell_FXC1 Λ p̃`: the plane chart at the lift `p̃` of a point `p`: `ell (π y) = planeL(y - p̃)` for
-  every `y` with `‖planeL(y - p̃)‖ < Lp/2` (planar uniqueness of such a lift), smooth there.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -33,7 +18,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] torMS_FXC1
 
-/-- The projection `ℝ³ → ℝ²` to the first two coordinates. -/
 def planeL_FXC1 : E3 →L[ℝ] ℝ² :=
   LinearMap.toContinuousLinearMap
     { toFun := fun x => WithLp.toLp 2 fun i : Fin 2 => x (Fin.castSucc i)
@@ -57,8 +41,6 @@ theorem norm_le_norm_planeL_add_FXC1 (x : E3) : ‖x‖ ≤ ‖planeL_FXC1 x‖ 
   rw [norm_sq_planeL_FXC1 x]
   nlinarith [norm_nonneg (planeL_FXC1 x), abs_nonneg (x 2), sq_abs (x 2)]
 
-
-/-- The smaller of the two planar periods. -/
 def planePeriod_FXC1 (Λ : TorusPeriods_FXC1) : ℝ := min (Λ.L 0) (Λ.L 1)
 
 theorem planePeriod_pos_FXC1 (Λ : TorusPeriods_FXC1) : 0 < planePeriod_FXC1 Λ :=
@@ -102,7 +84,6 @@ theorem dist_le_of_edist_le_FXC1 (Λ : TorusPeriods_FXC1) (a b : Tor_FXC1 Λ) (r
   rw [torMS_hmetric_FXC1 Λ a b] at h
   exact (ENNReal.ofReal_le_ofReal_iff hr).mp h
 
-/-- **No planar shortcut**: planar separation `≤ Lp/2` is a lower bound for the torus distance. -/
 theorem norm_planeL_le_dist_torPi_FXC1 (Λ : TorusPeriods_FXC1) (x y : E3)
     (h : ‖planeL_FXC1 (x - y)‖ ≤ planePeriod_FXC1 Λ / 2) :
     ‖planeL_FXC1 (x - y)‖ ≤ dist (torPi_FXC1 Λ x) (torPi_FXC1 Λ y) := by
@@ -125,8 +106,6 @@ theorem norm_planeL_le_dist_torPi_FXC1 (Λ : TorusPeriods_FXC1) (x y : E3)
     have h2 := norm_planeL_le_FXC1 (x - (y + latticeVec_FXC1 Λ n))
     linarith
 
-/-- **Thin circle direction**: the torus distance exceeds the planar separation by at most
-`L₂/2`. -/
 theorem dist_torPi_le_FXC1 (Λ : TorusPeriods_FXC1) (x y : E3) :
     dist (torPi_FXC1 Λ x) (torPi_FXC1 Λ y) ≤ ‖planeL_FXC1 (x - y)‖ + Λ.L 2 / 2 := by
   let k : ℤ := ⌊(x 2 - y 2) / Λ.L 2 + 1 / 2⌋

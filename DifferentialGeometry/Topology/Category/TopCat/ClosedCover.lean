@@ -8,7 +8,6 @@ namespace DifferentialGeometry.TopCat
 universe u
 variable {X : Type u} [TopologicalSpace X]
 
-
 def subspaceInclusion {A B : Set X} (h : A ⊆ B) : TopCat.of A ⟶ TopCat.of B :=
   TopCat.ofHom ⟨Set.inclusion h, continuous_subtype_val.subtype_mk _⟩
 

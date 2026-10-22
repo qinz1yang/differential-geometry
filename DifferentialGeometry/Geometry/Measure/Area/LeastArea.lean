@@ -1,12 +1,5 @@
 import DifferentialGeometry.Geometry.Measure.Area.SpanningCompetitors
 
-
-
-
-
-
-
-
 noncomputable section
 
 open Manifold Set DifferentialGeometry
@@ -19,17 +12,13 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
   [CompactSpace M] [T3Space M]
 
-
-
 def lipschitzContractibleLoop (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) :=
   {γ : contractibleLoop M // ∃ L : ℝ≥0, ∀ s t,
     riemannianEDistOf g (γ.val s) (γ.val t) ≤ (L : ℝ≥0∞) * edist s t}
 
-
 def spanningDiskAreas (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (γ : lipschitzContractibleLoop g) : Set ℝ :=
   (fun u : C(closedDisk, M) => riemannianDiskArea g u) '' spanningDiskCompetitors g γ.val.val
-
 
 theorem spanningDiskAreas_nonempty [Nonempty M] [PreconnectedSpace M]
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (γ : lipschitzContractibleLoop g) :
@@ -43,8 +32,6 @@ theorem spanningDiskAreas_bddBelow (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
   refine ⟨0, ?_⟩
   rintro _ ⟨u, _, rfl⟩
   exact riemannianDiskArea_nonneg g u
-
-
 
 def leastSpanningArea (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (γ : lipschitzContractibleLoop g) : ℝ := sInf (spanningDiskAreas g γ)
@@ -67,8 +54,6 @@ theorem leastSpanningArea_le_competitor (g : SmoothRiemannianMetric 𝓘(ℝ, E)
     (hu : u ∈ spanningDiskCompetitors g γ.val.val) :
     leastSpanningArea g γ ≤ riemannianDiskArea g u :=
   csInf_le (spanningDiskAreas_bddBelow g γ) ⟨u, hu, rfl⟩
-
-
 
 theorem exists_spanningDisk_area_lt [Nonempty M] [PreconnectedSpace M]
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (γ : lipschitzContractibleLoop g)
@@ -101,12 +86,10 @@ theorem exists_spanningDiskCompetitors_area_tendsto_leastSpanningArea [Nonempty 
     simpa only [Real.norm_eq_abs] using hb j
   exact (tendsto_iff_norm_sub_tendsto_zero).mpr hnorm
 
-
 def constantLipschitzContractibleLoop (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (q : M) :
     lipschitzContractibleLoop g :=
   ⟨ContractibleLoop.constants q, 0, fun _ _ => by
     simp only [ContractibleLoop.constants_apply, riemannianEDistOf_self, ENNReal.coe_zero, zero_mul, le_refl]⟩
-
 
 theorem leastSpanningArea_constant [Nonempty M] [PreconnectedSpace M]
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (q : M) :

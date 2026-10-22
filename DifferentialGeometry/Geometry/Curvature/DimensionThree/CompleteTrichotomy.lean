@@ -87,7 +87,6 @@ private theorem riemannOp_eq_zero_of_curvatureOperatorEndomorphismAt_eq_zero
   by_contra hR
   exact (ne_of_gt (g.pos x R hR)) hinner
 
-
 def HasCurvatureSurfaceProductSplitting
     (g : SmoothRiemannianMetric I M) : Prop :=
   let _ : LocallyPathConnectedSpace H :=

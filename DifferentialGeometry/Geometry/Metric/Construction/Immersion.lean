@@ -9,7 +9,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Manifold Set
 open scoped _root_.Topology ContDiff Manifold
@@ -169,6 +169,6 @@ theorem immersionInducedMetric_inner [FiniteDimensional ℝ E] [I.Boundaryless] 
     (immersionInducedMetric g hf).inner x v w =
       g.inner (f x) (mfderiv I J f x v) (mfderiv I J f x w) := rfl
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

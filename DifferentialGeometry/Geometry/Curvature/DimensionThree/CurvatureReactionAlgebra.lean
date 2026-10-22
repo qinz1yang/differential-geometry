@@ -75,7 +75,6 @@ theorem curvatureOperatorReactionEndomorphism3_smul_id
   congr 1
   ring
 
-
 theorem curvatureOperatorReactionEndomorphism3_conj
     {W W' : Type*} [AddCommGroup W] [Module ℝ W] [FiniteDimensional ℝ W]
     [AddCommGroup W'] [Module ℝ W'] [FiniteDimensional ℝ W']
@@ -85,7 +84,6 @@ theorem curvatureOperatorReactionEndomorphism3_conj
   unfold curvatureOperatorReactionEndomorphism3
   rw [← e.conj_comp, LinearMap.trace_conj', LinearMap.trace_conj']
   simp only [map_add, map_sub, map_smul, e.conj_comp, e.conj_id]
-
 
 section
 

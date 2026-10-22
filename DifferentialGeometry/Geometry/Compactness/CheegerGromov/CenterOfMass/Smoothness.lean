@@ -1,9 +1,8 @@
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.Existence
-
-
 import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.LocalInverse
 import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.InverseCoordinates
 import Mathlib.Analysis.Calculus.Implicit
+
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false

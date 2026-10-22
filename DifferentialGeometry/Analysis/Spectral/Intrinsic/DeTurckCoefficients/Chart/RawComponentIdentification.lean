@@ -1,9 +1,7 @@
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.Chart.GramRealizeDifferenceJet
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.Jets.CovariantDerivativeChartPeeling
 
-
 noncomputable section
-
 
 open DifferentialGeometry.Analysis.Sobolev
 open Manifold Set Filter Topology

@@ -8,9 +8,9 @@ set_option autoImplicit false
 noncomputable section
 open Filter Set
 open scoped Manifold ContDiff Topology ENNReal
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u v
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
@@ -76,7 +76,6 @@ private theorem exists_connected_terminal_patch
   · intro x y
     rw [hterminal]
     rfl
-
 
 theorem exists_local_backward_limit_with_end_comparison
     {kappa : ℝ} (hkappa : 0 < kappa) :
@@ -204,7 +203,6 @@ theorem exists_local_backward_limit_with_end_comparison
   · rw [← hTU]
     exact hscalarU
   · exact hdist
-
 
 theorem exists_terminal_rescaled_local_backward_limit {kappa : ℝ} (hkappa : 0 < kappa) :
     ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
@@ -374,4 +372,4 @@ theorem exists_local_backward_limit_on_normalized_end {kappa : ℝ} (hkappa : 0 
   exact ⟨hratio, P, hpath, tau, htau, S, C, hS, hterminal, hsec, hscalar,
     hbase, r, hr, hK, hcapture, hdist⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

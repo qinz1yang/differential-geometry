@@ -1,17 +1,11 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopCircleSection
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopCircleSection
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyL1ModelCycle
-
-/-!
-The same original nonempty handle chart contains both entire mandated rim boxes.
-Its genuine inverse has the prescribed radial and time coordinates at both ends.
--/
 
 set_option autoImplicit false
 noncomputable section
-open Set Metric Manifold Module DifferentialGeometry DifferentialGeometry.Topology GC.GraphManifold
+open Set Metric Manifold Module DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 private local instance handleInverseRank :
     Fact (finrank ℝ (EuclideanSpace ℝ (Fin 2)) = 2) := ⟨by simp⟩
@@ -94,4 +88,4 @@ theorem loopActualHandleChart_inverse_rim_time (b : Bool) (θ : Circle) {v : ℝ
   rw [loopActualHandleChart_inverse_rim b θ hv]
   cases b <;> rfl
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

@@ -9,7 +9,7 @@ open Set MeasureTheory
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Curve
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.CurveMap
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -62,7 +62,7 @@ theorem areaError_eq_integral_normalVelocityErrorDensity
   exact intervalIntegral.integral_congr fun x _ =>
     areaError_integrand_eq_normalVelocityErrorDensity c g J x t (hc x)
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.CurveMap
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
 
 end
 
@@ -75,7 +75,7 @@ open DifferentialGeometry.Geometry.Curve
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Riemannian.Geodesic
 open DifferentialGeometry.Geometry.Riemannian.AlongCurve
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.CurveMap
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     [FiniteDimensional ℝ F] {U : TopologicalSpace.Opens F}
 
@@ -144,6 +144,6 @@ theorem areaError_integrand_opens_eq_normalVelocityErrorDensity
     velocity_opens_eq_derivWithin c J x t hv hJ]
   rfl
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.CurveMap
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
 
 end

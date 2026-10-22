@@ -4,35 +4,21 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.CkErrBridge_S5
 
 set_option autoImplicit false
 
-/-!
-# CH12-S82 / G2: W-B2 core on a fixed manifold (Duhamel window + Landau chain + hstep)
-
-`wbCore_S82`: on a fixed 3-manifold `N` with a metric family `g`, a smooth immersion `f` on an open `U`,
-the transported flow `S'` on `↥U` (hLocalFlow data), the coarse reference jets (`hRef`, S81's output),
-the h-collar `hgeo` (K2 body, `K (j+1)` inside `K j`) and the ORDER-0 DEFECT bound `hdef0`
-(`√|g_r + 2 r Ric g_r|_h ≤ η₀ r` on `K 0`): if `ckErr(t) < ε/2` in all orders `≤ k` on `K k`, then
-`ckErr(s) < ε` on `K k` for all `s ∈ [t, 2t]`, all orders `≤ k`.  The threshold `η₀` is the closed formula
-`landauEta_S82 (stepConst_S82 _ k ℓ) B (ε/2) k`, independent of `t, f, U, S'` (as `hWB` requires).
-The order-0 defect bound is NOT derivable from the C⁰ metric hypothesis of `hWB`
-(see state-CH12-S82.md): it is the explicit binder `hdef0`.
--/
-
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
 open DifferentialGeometry.Geometry.Riemannian.Geodesic
 open Set TopologicalSpace Manifold
 open scoped Manifold ContDiff Topology
 universe u
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 instance neZero_finrank_euclidean3_S82 : NeZero (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3))) :=
   ⟨by simp⟩
 
-/-- the closed threshold of the W-B2 core (depends only on `k, ℓ, B, ε`). -/
 def wbEta_S82 (k : ℕ) (ℓ B ε : ℝ) : ℝ :=
   landauEta_S82 (stepConst_S82 (EuclideanSpace ℝ (Fin 3)) k ℓ) B (ε / 2) k
 
@@ -88,4 +74,4 @@ theorem wbCore_S82 (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u} [Topologic
   exact ckErr_window_lt_S57 H g f U hF hinj S' hS ht (by linarith) (le_refl _) hreg hgram hmet k
     (K k) (half_pos hε).le (by linarith) h0 hdefs
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

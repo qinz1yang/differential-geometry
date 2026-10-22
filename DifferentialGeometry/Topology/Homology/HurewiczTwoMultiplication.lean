@@ -150,7 +150,6 @@ theorem integralSingularHomologyMap_integralHomologyClass (n : ℕ) (f : C(X, Y)
   exact integralHomologyClassOf_congr
     (integralChainHom_comp_map (n + 1) ((integralSingularChainMap f).f (n + 1)) c)
 
-
 end DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Topology
@@ -485,7 +484,6 @@ theorem singularChainImageGen_squareRightScaling_fundamentalChain :
     singularChainImageGen_squareTriangleChain_right]
   rw [squareRightScaling_squareOrigin, squareRightScaling_squareEast,
     squareRightScaling_squareNorthEast, squareRightScaling_squareNorth]
-
 
 end DifferentialGeometry.Topology
 

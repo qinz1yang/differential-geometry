@@ -8,7 +8,7 @@ noncomputable section
 open Set Filter
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open DifferentialGeometry.Geometry.Curvature (RealTimeInterval)
 open DifferentialGeometry.Geometry.Connection (trivToE)
@@ -267,12 +267,12 @@ theorem exists_isLRegularizedGeodesicOn_extension_of_lRegularizedAction_le
   obtain ⟨α, hαγ, e, he, hα⟩ := exists_lRegularizedExtOn S hS T a b hab γ hc1 hreg hsol
   exact ⟨α, hαγ, e, he, hα⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman
 
 universe u
 variable {H : ObservedHistory.{u}}
@@ -1121,4 +1121,4 @@ theorem exists_isOpen_superset_historyMinDomain_contMDiffOn_historyLExp (hv : 0 
 
 end Minimizer
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

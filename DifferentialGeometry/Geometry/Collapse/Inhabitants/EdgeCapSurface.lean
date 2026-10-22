@@ -9,7 +9,6 @@ import DifferentialGeometry.Topology.Manifold.Orientation
 import Mathlib.Analysis.Convex.Contractible
 import Mathlib.Topology.Maps.Proper.CompactlyGenerated
 import Mathlib.Analysis.InnerProductSpace.PiL2
-/-! A complete nonnegatively curved capped plane from the actual standard-cap metric. -/
 
 set_option autoImplicit false
 noncomputable section
@@ -23,7 +22,7 @@ namespace DifferentialGeometry.Geometry.Collapse.EdgeCapSurface
 
 abbrev E2 := EuclideanSpace ℝ (Fin 2)
 abbrev E3 := EuclideanSpace ℝ (Fin 3)
-open DifferentialGeometry.PDE.RicciFlow.StandardCap (metric)
+open DifferentialGeometry.RicciFlow.StandardCap (metric)
 def planeMap : E2 →L[ℝ] E3 :=
   (PiLp.continuousLinearEquiv 2 ℝ (fun _i : Fin 3 => ℝ)).symm.toContinuousLinearMap.comp
     (ContinuousLinearMap.pi (fun i : Fin 3 =>
@@ -63,7 +62,7 @@ theorem surfaceOrientation : Nonempty (ManifoldOrientation (𝓡 2) E2 2) :=
 
 theorem surfaceMetric_inner_radial {x : E2} (hx : x ≠ 0) (v w : E2) :
     surfaceMetric.inner x v w =
-      radialBilinearField DifferentialGeometry.PDE.RicciFlow.StandardCap.warpingFunction x v w := by
+      radialBilinearField DifferentialGeometry.RicciFlow.StandardCap.warpingFunction x v w := by
   have hF : planeMap x ≠ 0 := by
     intro h
     apply hx
@@ -72,23 +71,23 @@ theorem surfaceMetric_inner_radial {x : E2} (hx : x ≠ 0) (v w : E2) :
     simpa using h
   have hn : ‖planeMap x‖ = ‖x‖ := planeEmbedding.norm_map x
   rw [surfaceMetric_inner,
-    DifferentialGeometry.PDE.RicciFlow.StandardCap.metric_inner_of_ne_zero hF]
+    DifferentialGeometry.RicciFlow.StandardCap.metric_inner_of_ne_zero hF]
   simp only [radialBilinearField_apply, hn, planeMap_inner]
 theorem surfaceRm_away {x : E2} (hx : x ≠ 0) (u v : E2) :
     0 ≤ metricRm04StandardAt surfaceMetric x u v v u := by
   have hg : (fun y : E2 => tangentBilinearFormToModel y (surfaceMetric.inner y)) =ᶠ[𝓝 x]
-      radialBilinearField DifferentialGeometry.PDE.RicciFlow.StandardCap.warpingFunction := by
+      radialBilinearField DifferentialGeometry.RicciFlow.StandardCap.warpingFunction := by
     filter_upwards [eventually_ne_nhds hx] with y hy
     ext a b
     exact surfaceMetric_inner_radial hy a b
   apply metricRm04StdAt_radialBilinearField_nonneg surfaceMetric hg
-    DifferentialGeometry.PDE.RicciFlow.StandardCap.contDiff_warpingFunction hx
-    (DifferentialGeometry.PDE.RicciFlow.StandardCap.warpingFunction_pos (norm_pos_iff.mpr hx))
-    (DifferentialGeometry.PDE.RicciFlow.StandardCap.deriv_deriv_warpingFunction_nonpos
+    DifferentialGeometry.RicciFlow.StandardCap.contDiff_warpingFunction hx
+    (DifferentialGeometry.RicciFlow.StandardCap.warpingFunction_pos (norm_pos_iff.mpr hx))
+    (DifferentialGeometry.RicciFlow.StandardCap.deriv_deriv_warpingFunction_nonpos
       (norm_nonneg x))
   rw [abs_of_nonneg
-    (DifferentialGeometry.PDE.RicciFlow.StandardCap.deriv_warpingFunction_nonneg (norm_nonneg x))]
-  exact DifferentialGeometry.PDE.RicciFlow.StandardCap.deriv_warpingFunction_le_one ‖x‖
+    (DifferentialGeometry.RicciFlow.StandardCap.deriv_warpingFunction_nonneg (norm_nonneg x))]
+  exact DifferentialGeometry.RicciFlow.StandardCap.deriv_warpingFunction_le_one ‖x‖
 
 theorem surfaceRm_nonneg (x u v : E2) : 0 ≤ metricRm04StandardAt surfaceMetric x u v v u := by
   have hslot (a : E2) :
@@ -164,7 +163,7 @@ theorem smoothRadius_speed_bound (x v : E2) :
       simpa using h
     have hn : ‖planeMap x‖ = ‖x‖ := planeEmbedding.norm_map x
     have hrad : (⟪x, v⟫_ℝ / ‖x‖) ^ 2 ≤ surfaceMetric.inner x v v := by
-      have h := DifferentialGeometry.PDE.RicciFlow.StandardCap.inner_sq_le_metric hF (planeMap v)
+      have h := DifferentialGeometry.RicciFlow.StandardCap.inner_sq_le_metric hF (planeMap v)
       simpa only [NormedSpace.normalize, real_inner_smul_left, hn, planeMap_inner,
         surfaceMetric_inner, div_eq_mul_inv, mul_comm] using h
     have hnorm : 0 < ‖x‖ := norm_pos_iff.mpr hx

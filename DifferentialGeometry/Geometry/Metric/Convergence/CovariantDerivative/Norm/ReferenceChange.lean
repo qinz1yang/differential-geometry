@@ -324,7 +324,6 @@ theorem exists_uniform_reference_bounds_of_scaled_metric_jets
     exact iterCov_metricTensorField_bound_of_metric_jets hU h (scaleMetric Q hQ g) p
       hjets x hx j hj1 hjp
 
-
 end DifferentialGeometry.CheegerGromovCompactness
 
 end

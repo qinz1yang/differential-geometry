@@ -6,7 +6,6 @@ import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 
 open DifferentialGeometry.Geometry.Curvature
 
-
 noncomputable section
 
 open Bundle Manifold Set MeasureTheory Filter Topology Function

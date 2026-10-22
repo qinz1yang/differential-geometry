@@ -1,32 +1,12 @@
 import DifferentialGeometry.Geometry.Fibration.ActualReplacementExclusionsApplications
 
-/-!
-# FDC01, first step: the selected edge centre is neither zero-stratum nor slim
-
-Blueprint `master207B.tex`, FDC01 (`lem:fibration-actual-replacement-edge-chart`, B:7174–7199);
-draft 61 §6.2, step one of (Repl∂) ("prove first that the selected centre `p_i` is a nonslim
-one-stratum point; strong-edge quality alone cannot replace this step").
-
-FDC01 uses `q ∈ M₂` only through two ORIGINAL-coordinate facts: `q` lies outside every selected
-zero ball `B(z, .38R_z)` (ZSP02 puts that ball in `int Z`, and `M₂ ⊆ M ∖ int Z`), and `q` lies
-outside every selected slim region `{d(q, k) < 9Δρ(k), |η_k(q)| < 10Δ}` (GAF07 and (SK) put it in
-`int_{M₁} M^slim`, which is removed from `M₂`). With exactly these two hypotheses:
-
-* `fdc01_centre_exclusions_FDC` (`LocalChartPacketsC14`): for `q ∈ U_i` with `|η_i(q)| ≤ 4.01Δ`,
-  `t(q) ≤ 4.01Δ`, the centre `p_i` is not zero-stratum, and if it is one-stratum it is nonslim
-  (LFR44's nonslim hypothesis at `p_i`, the ORIGINAL slim predicate at scale `ρ(p_i)`).
-
-The inclusions of `M₂` into these two complements are the ZSP02 / GAF07 bindings of the final
-map, not claimed here.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -43,28 +23,21 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
 
-/-- The model metrics of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instMetricNC14Dec_FDC
     (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instChartedNC14Dec_FDC
     (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instMetricCC14Dec_FDC
     (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- **FDC01's centre decision** (`LocalChartPacketsC14`): for `q ∈ U_i` with `|η_i(q)| ≤ 4.01Δ`,
-`t(q) ≤ 4.01Δ`, lying outside every selected zero ball `B(z, .38R_z)` and outside every selected
-slim region `{d(q, k) < 9Δρ(k), |η_k(q)| < 10Δ}`, the selected edge centre `p_i` is not
-zero-stratum, and if it is one-stratum it is nonslim. -/
 theorem fdc01_centre_exclusions_FDC
     (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (hΔ : 0 < Δ) (hΛ : 0 ≤ Λ) (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8)

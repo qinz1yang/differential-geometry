@@ -8,7 +8,7 @@ import DifferentialGeometry.Geometry.Metric.Family.JointSmoothness
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.Pullback
 
 noncomputable section
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 open Bundle Set
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open scoped _root_.Manifold ContDiff
@@ -122,7 +122,6 @@ private theorem exists_compact_ricci_flow_from_time
     rw [mul_one] at h
     exact h
 
-
 end InnerProductModel
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -211,7 +210,6 @@ theorem exists_completeBoundedCurvatureSolutionOn_from_time_of_compact
         DifferentialGeometry.CheegerGromovCompactness.ricciTensor_cross] using
         hpde t ht (Φ x) (mfderiv I J Φ x v) (mfderiv I J Φ x w)
 
-
 theorem exists_completeBoundedCurvatureSolutionOn_of_compact
     (g₀ : SmoothRiemannianMetric I M) :
     ∃ (d : ℝ) (hd : 0 < d),
@@ -231,4 +229,4 @@ theorem exists_completeBoundedCurvatureSolutionOn_of_compact
             (-2 * ricciTensor (Q.solution.base.metric t) x v w) (Ici 0) t) :=
   exists_completeBoundedCurvatureSolutionOn_from_time_of_compact g₀ 0
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

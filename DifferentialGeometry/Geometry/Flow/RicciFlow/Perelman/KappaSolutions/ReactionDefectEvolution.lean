@@ -208,13 +208,13 @@ theorem hasDerivWithinAt_curvatureReactionSumSquares3_of_normalized_curvature_re
 
 end DifferentialGeometry.Geometry.Curvature.DimensionThree
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Curvature
 open scoped _root_.Manifold ContDiff
 open DifferentialGeometry.Analysis.Parabolic
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Operator
 open Bundle
 
@@ -383,6 +383,6 @@ theorem nullPlaneReactionDefectVanishing_of_kLim_farPastComparison
 
 end ReactionDefectTerminal
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

@@ -1,17 +1,11 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopRegionInteriors
-
-/-!
-The original loop ball has its genuine whole sphere face and its native ball vertex model.
-The same handle meets balls only through actual boundary end disks, and the deep core is disjoint.
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopRegionInteriors
 
 set_option autoImplicit false
 noncomputable section
-open Set Function Metric Manifold DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint
-open GC.GraphManifold DifferentialGeometry.Geometry.Boundary
+open Set Function Metric Manifold DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Geometry.Boundary
 open scoped Manifold ContDiff Topology
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 private local instance ballFaceCharts : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 2
@@ -116,4 +110,4 @@ theorem loopHandle_core_disjoint (k : Fin standardLoopBallHandleCycle.len) :
   rw [← standardLoopBallHandleCycle_union]
   exact standardLoopBallHandleCycle.handle_subset_union k
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

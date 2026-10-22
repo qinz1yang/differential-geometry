@@ -9,10 +9,10 @@ noncomputable section
 open Set Filter Manifold
 open DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.StandardCap
 
 universe u
 
@@ -77,7 +77,7 @@ theorem exists_eventually_relative_scalar_derivative_bounds_of_metric_cp_converg
       (Phi i) (hPhi i) (hq i) (hmetric i) (hcarrier i) ht' y
       (hb.2 (age i) ht' y hy hR)
 
-end DifferentialGeometry.PDE.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.StandardCap
 
 end
 
@@ -88,10 +88,10 @@ noncomputable section
 open Set Filter Manifold
 open DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.StandardCap
 
 universe u
 
@@ -157,7 +157,7 @@ theorem exists_uniform_relative_scalar_derivative_bounds_of_terminal_metric_cp_c
       (Phi i) (hPhi i) (hq i) (hmetric i) (hcarrier i) ht' y
       hb.2
 
-end DifferentialGeometry.PDE.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.StandardCap
 
 end
 end

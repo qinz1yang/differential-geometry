@@ -1,24 +1,5 @@
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulBaseCover
 
-/-!
-# BASE-2 adapter: the one-sided tube data of W-SUB from S3-TUBE (lane CMS3-FLOW, G3)
-
-`exists_unitNormalCover_tube_data` (**main**): for a compact nonempty `C^r` slice `S` of codimension one
-(`r ≥ 2`), the unit-normal double cover `S̃ = unitNormalCover g S` carries a charted space over the model
-`Fin d → ℝ` of the order-`r` structure of `S` (`embeddedSliceChartedSpaceOfOrder`) such that, for some
-`ε > 0` and every `1 ≤ n ≤ r − 1`:
-* the tube map `(v, t) ↦ exp (t v)` is a `C^n` local diffeomorphism on `S̃ × (−ε, ε)`;
-* it is injective modulo `(v, t) ↦ (−v, −t)`;
-* the projection `S̃ → S` is a `C^n` local diffeomorphism.
-These are, with `isCompact_unitNormalSet`, `unitNormalTube_neg`, `continuous_unitNormalCoverNeg`,
-`unitNormalCoverNeg_neg` and `unitNormalCoverProj_surjective_and_fibres`, exactly the hypotheses of W-SUB's
-`exists_smooth_hypersurface_one_sided`.
-
-Route. Charts of `S̃` are the sheets of local unit normal fields `ν` (`SoulBaseSheet.lean`); the tube map
-on a sheet has the explicit `C^(r−1)` inverse `x ↦ (ν (π ψ x), g(ψ x, ν (π ψ x)))` built from S3-TUBE's
-inverse `ψ`, and injectivity modulo the deck map comes from the uniqueness clause of S3-TUBE.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -38,7 +19,6 @@ attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddC
 
 variable {r : ℕ∞}
 
-/-- **One-sided tube data for W-SUB** over the unit-normal double cover. -/
 theorem exists_unitNormalCover_tube_data [NeZero (Module.finrank ℝ E)]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -71,7 +51,6 @@ theorem exists_unitNormalCover_tube_data [NeZero (Module.finrank ℝ E)]
   obtain ⟨ε, hε, ψ, hψs, hψ, hψexp, -, -⟩ := exists_normalTube_finite g hr hnorm hSc hSne hS
   have htube : IsOpen {x : M | infDist x S < ε} :=
     isOpen_lt (continuous_infDist_pt S) continuous_const
-  -- calibration of the tube map
   have hcal : ∀ (v : unitNormalCover g S) (t : ℝ), |t| < ε →
       ψ (unitNormalTube g S (v, t)) = (⟨v.1.proj, t • v.1.snd⟩ : TangentBundle I M) ∧
         infDist (unitNormalTube g S (v, t)) S = |t| := by
@@ -88,7 +67,6 @@ theorem exists_unitNormalCover_tube_data [NeZero (Module.finrank ℝ E)]
     change infDist (g.expMap (⟨v.1.proj, t • v.1.snd⟩ : TangentBundle I M)) S = |t|
     rw [h.2]
     exact hlen
-  -- local unit normal fields through every point of the cover
   have hfield := fun w : unitNormalCover g S =>
     exists_local_unitNormal_field_through g hr hcodim hS w.2.1 w.2.2
   choose O hO hwO ν hνs hunit hnormal hline hthrough using hfield
@@ -122,7 +100,6 @@ theorem exists_unitNormalCover_tube_data [NeZero (Module.finrank ℝ E)]
         (⟨(s : M), ν w s⟩ : TangentBundle I M)
       rw [hsec_eq w s hs]
     exact (Topology.IsInducing.subtypeVal.continuousOn_iff).mpr h2
-  -- the sheets are open
   have hsheet_iff : ∀ w (z : unitNormalCover g S), (z.1.proj ∈ O w ∧
       0 < g.inner z.1.proj z.1.snd (ν w z.1.proj)) → sec w (p z) = z := by
     rintro w z ⟨hz1, hz2⟩
@@ -180,7 +157,7 @@ theorem exists_unitNormalCover_tube_data [NeZero (Module.finrank ℝ E)]
   let cs : ChartedSpace (Fin d → ℝ) (unitNormalCover g S) :=
     sheetChartedSpace (Fin d → ℝ) p hp V hV hpV sec hsec hpsec hself hopen
   refine ⟨cs, ε, hε, ?_, ?_⟩
-  · -- injectivity modulo the deck map
+  ·
     rintro ⟨v, t⟩ ⟨-, ht⟩ ⟨v', t'⟩ ⟨-, ht'⟩ heq
     have hta : |t| < ε := abs_lt.mpr ⟨ht.1, ht.2⟩
     have hta' : |t'| < ε := abs_lt.mpr ⟨ht'.1, ht'.2⟩
@@ -225,7 +202,6 @@ theorem exists_unitNormalCover_tube_data [NeZero (Module.finrank ℝ E)]
       rw [hvv, htt]
   · intro _ _ n hn
     have hnm : (n : WithTop ℕ∞) ≤ m := by rw [hm]; exact_mod_cast hn
-    -- the inclusion of the cover into `TM` and the tube map are `C^m`
     have hι : ∀ v : unitNormalCover g S, ContMDiffAt 𝓘(ℝ, Fin d → ℝ) I.tangent m
         (fun v : unitNormalCover g S => (v : TangentBundle I M)) v := by
       intro v
@@ -248,7 +224,6 @@ theorem exists_unitNormalCover_tube_data [NeZero (Module.finrank ℝ E)]
       have h3 := contMDiffAt_smul_tube h1
         (contMDiffAt_snd (I := 𝓘(ℝ, Fin d → ℝ)) (J := 𝓘(ℝ, ℝ)))
       exact (hexp.of_le hmr).contMDiffAt.comp q h3
-    -- the foot point, as a point of `S`
     set foot : M → S := fun x =>
       if h : infDist x S < ε then ⟨(ψ x).proj, (hψ x h).1.1⟩ else ⟨_, hSne.some_mem⟩ with hfootdef
     have hfoot_eq : ∀ x (h : infDist x S < ε), foot x = ⟨(ψ x).proj, (hψ x h).1.1⟩ :=

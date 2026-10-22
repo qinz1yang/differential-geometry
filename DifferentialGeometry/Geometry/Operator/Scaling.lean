@@ -53,7 +53,6 @@ private theorem metricSharp_scaleMetric
             _ = alpha w := by
                 field_simp [ne_of_gt hc]
 
-
 theorem gradientFun_scale
     (c : Real) (hc : 0 < c) (g : SmoothRiemannianMetric I M)
     (f : M -> Real) (x : M) :

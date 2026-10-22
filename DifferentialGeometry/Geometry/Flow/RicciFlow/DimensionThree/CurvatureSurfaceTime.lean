@@ -14,7 +14,7 @@ noncomputable section
 
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle Set TopologicalSpace
 open DifferentialGeometry.Geometry.Connection
@@ -349,4 +349,4 @@ theorem exists_positive_surface_local_product_on_interval_of_nonnegative_curvatu
   exact Geometry.Riemannian.sectionalCurvature_pos_of_metricScalarAt_pos_of_finrank_eq_two
     (h r) hdimP k (hpos r hr k) u v huv
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

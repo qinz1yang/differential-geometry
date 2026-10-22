@@ -9,12 +9,12 @@ import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.Riemannian
 set_option autoImplicit false
 noncomputable section
 open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.RicciFlow
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Tensor.Coordinates
 open scoped Manifold ContDiff BigOperators Topology
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 private theorem sqrt_sum_sq_sub_le_closed {ι : Type*} [Fintype ι] {β ψ L : ℝ}
     (c c' : ι → ℝ → ℝ) (hL : 0 ≤ L)
     (hc : ∀ i, ContinuousOn (c i) (Icc β ψ))
@@ -134,4 +134,4 @@ theorem metricDerivNorm_le_of_closed_evolution
       normSq0S_identity_eq_sum_sq gRef x (a + 2) basis hinv]
     congr 1
   rwa [he]
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

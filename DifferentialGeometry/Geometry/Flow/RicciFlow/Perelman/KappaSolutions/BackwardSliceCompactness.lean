@@ -6,7 +6,7 @@ import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactne
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Filter
 open DifferentialGeometry.CheegerGromovCompactness CanonicalNeighborhood
@@ -65,4 +65,4 @@ theorem exists_backward_slice_centers_with_approximate_metric_compactness
   choose q hq using fun i => exists_redLength_le_half_finrank_of_ancient F hF p (htau i)
   exact ⟨q, hq, backwardSliceApproximateMetricCompactness_of_redLength_le F hF p tau htau q hq⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

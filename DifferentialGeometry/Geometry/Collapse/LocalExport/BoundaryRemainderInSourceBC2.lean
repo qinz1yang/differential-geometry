@@ -1,28 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPiecesRestBC2
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPacketsBFApplications
 
-/-!
-# BCF02 pieces, part 3: `R_c ⊆ X₁` (`hX1`) from the four-family cover (lane S-BCF02b, G1)
-
-The first of the four atomic inputs of `bcf02_pieces_of_rest_BC2` (the conjunct `R_c ⊆ X₁` of
-the frozen `bcf02_pieces_BCF02`, B:9805-9812 "all points of `R` are two-stratum and eligible for
-the ORIGINAL selected circle cover, which puts them in `X_1`"), proved from the interface and the
-register premises alone:
-
-* `EdgeFamilyOn.abs_coord_le_BC2`: `|η_j| ≤ 3.5Δ` on the edge ball `B(j, 2Δρ_j)` (the actual edge
-  coordinate is `(1 + σ_c)/ρ_j`-Lipschitz and vanishes at the centre);
-* `EdgeFamilyOn.smoothing_div_le_BC2`: `smoothing/ρ ≤ 3.5Δ` on `B(j, 2Δρ_j)` (the centre is a
-  point of the closed weak-edge set, `smoothing_value`, slow variation of `ρ`);
-* `BoundarySupply.circleEta_norm_lt_BC2`: `‖η_j‖ < 2(1 + γ)` on the plateau ball `B(j, 2ρ_j)`
-  (the adapted packet's `(1 + γ)`-Lipschitz chart), hence `≤ 7/2` for `γ ≤ 3/4`;
-* `BoundaryGaf02BasesV2.edge_ball_subset_interior_BC2`: `B(j, 2Δρ_j) ⊆ int X₂` (EDP02's
-  `edge_original_subset`);
-* **`BoundaryCompactSlimChoiceV2.remainder_subset_source_BC2`**: `R_c ⊆ X₁` (`bcg01_cover_BCG3`:
-  zero balls are excluded by `zero_exclusion_of_mem_M₂_BCF`, slim balls by
-  `slim_exclusion_of_mem_M₂_BCF`, a point of an edge ball is interior to `P_e` in `M₂` hence not
-  in `R_c`, and a point of a circle ball is in `X₁` by `circle_original_subset`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -30,8 +8,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -51,8 +29,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {β : ℕ → ℝ} {Δ σc μ b s b' s' ε γc βc : ℝ}
   {U₁ U₂ : Set X}
 
-/-- **The edge coordinate on the plateau ball**: on `B(j, 2Δρ_j)` of an edge centre `j`,
-`|η_j| ≤ 3.5Δ` (the coordinate is `(1 + σc)/ρ_j`-Lipschitz and vanishes at `j`; `σc ≤ 1/1000`). -/
 theorem EdgeFamilyOn.abs_coord_le_BC2
     (F : EdgeFamilyOn X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc U₁ U₂) (hΔ : 0 < Δ)
     (hσc : σc ≤ 1 / 1000) {j : X} (hj : j ∈ F.centres) {x : X}
@@ -71,9 +47,6 @@ theorem EdgeFamilyOn.abs_coord_le_BC2
     exact mul_le_mul_of_nonneg_right this hΔ.le
   linarith
 
-/-- **The weak-edge height on the plateau ball**: at an edge centre `j` (a point of the closed
-weak-edge set), `smoothing x / ρ x ≤ 3.5Δ` for `d(x, j) < 2Δρ_j` (`μ ≤ 10⁻⁸`, the scale is
-`Λ`-Lipschitz, `2ΔΛ ≤ 1/4`). -/
 theorem EdgeFamilyOn.smoothing_div_le_BC2
     (F : EdgeFamilyOn X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc U₁ U₂) {Λ : ℝ} (hΔ : 0 < Δ)
     (hΛ : 0 ≤ Λ) (hlip : LipschitzWith (Real.toNNReal Λ) ρ) (hμ : μ ≤ 1 / 10 ^ 8)
@@ -124,8 +97,6 @@ namespace BoundarySupply
 variable (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ
   Λz θ W g δn n B oM)
 
-/-- **The circle chart coordinate on the plateau ball** (the adapted packet's `(1 + γ)`-Lipschitz
-chart, centred): on `B(j, 2ρ_j)` the normalized coordinate `η_j` has norm `< 2(1 + γ)`. -/
 theorem circleEta_norm_lt_BC2 {j : W.pieceInterior ⊤} (hj : j ∈ S.stageCentres_BIF 0)
     {q : W.pieceInterior ⊤}
     (hq : letI := inducedMetricSpace S.completion.metric; dist q j < 2 * S.rho j) :
@@ -189,9 +160,6 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
 
 namespace BoundaryGaf02BasesV2
 
-/-- **An edge ball lies in the interior of `X₂`**: for a revised edge centre `j`, the ball
-`B(j, 2Δρ_j)` lies in `int X₂` (EDP02's `edge_original_subset`, with `|η_j| ≤ 3.5Δ` and
-`smoothing/ρ ≤ 3.5Δ` on the ball). -/
 theorem edge_ball_subset_interior_BC2 (Bs : BoundaryGaf02BasesV2 C) (hΔ : 0 < Δ) (hΛ : 0 ≤ Λ)
     (hμ : μ ≤ 1 / 10 ^ 8) (hσc : σc ≤ 1 / 1000) (hLΛ : 1000000 * Δ * Λ < 1 / 100000)
     {j : W.pieceInterior ⊤} (hj : j ∈ S.stageCentres_BIF 1) {q : W.pieceInterior ⊤}
@@ -218,11 +186,6 @@ end BoundaryGaf02BasesV2
 
 namespace BoundaryCompactSlimChoiceV2
 
-/-- **`hX1`: `R_c ⊆ X₁`** (BCF02 clause "`R ⊂ X₁`", B:9805-9812). A point `p` of the circle
-remainder lies in `M₂ ⊆ {D ≥ 35}`; the four-family cover of `{D ≥ 35}` puts it in a zero ball
-(excluded by the zero exclusion of `M₂`), a slim ball (excluded by the slim exclusion), an edge
-ball (then `p ∈ int X₂`, so `p` is interior to `P_e` in `M₂` and not in `R_c`), or a circle ball
-(then `‖η_j(p)‖ < 2(1 + γ) ≤ 7/2` and `p ∈ X₁` by GAF07's `circle_original_subset`). -/
 theorem remainder_subset_source_BC2 (Z : BoundaryActualZeroDomains_BIFc C Bs)
     (Kc : BoundaryCompactSlimChoiceV2 Bs) (hΔ : 0 < Δ) (hΛ : 0 ≤ Λ) (hμ : μ ≤ 1 / 10 ^ 8)
     (hσc : σc ≤ 1 / 1000) (hσs : 0 ≤ σs) (hσs1 : σs ≤ 1 / 100) (hγ34 : γ ≤ 3 / 4)

@@ -10,7 +10,7 @@ noncomputable section
 open Bundle Manifold MeasureTheory Set DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
-namespace DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq)
 open DifferentialGeometry.CheegerGromovCompactness
@@ -43,7 +43,6 @@ private def invJetGrid
       ∏ m : Fin n,
         riemannianFiberNormSq (I := I) (M := M) g 0 (2 + e m) x
           ((iteratedCovGrad (I := I) g 0 2 (e m) T).toSection x)
-
 
 theorem exists_inverseMetricDifferenceSlotCoefficient_secondOrder_bound_uniform
     (hDim : Module.finrank ℝ E = 3)
@@ -314,6 +313,6 @@ theorem exists_inverseMetricDifferenceSlotCoefficient_secondOrder_bound_uniform
   rw [mul_pow, Real.sq_sqrt hK]
   exact mul_le_mul_of_nonneg_right hKsum_le (sq_nonneg N)
 
-end DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 end

@@ -1,20 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldHeights
 
-/-!
-# Smooth steps and the bent outer profile
-
-Lane A4, tier 2 (design `docs/geometrization/handoffs/20261004-design-a4-cone-fold.md`, §5).
-`coneStep a b` is the smooth monotone step from `0` (below `a`) to `1` (above `b`).
-The outer modulus of the corner at the cusp `∞` must equal the bridge modulus `3/2 + G y` up to
-a height `Y₁` and stay below `3`; it is `outerProfile K Y₁ Y₂ y = 3/2 + G (outerReparam y)`, where
-the reparametrisation equals `y` below `Y₁`, bends on `[Y₁, Y₂]` towards
-`outerTarget y = √K - (√K - Y₂)(1 + Y₂)/(1 + y)`, which lies above `y` there and below `√K`
-everywhere. So the profile is strictly increasing with positive derivative
-(`exists_hasDerivAt_outerProfile`), lies in `(2, 3)` (`two_lt_outerProfile`,
-`outerProfile_lt_three`) and is at least `3/2 + G Y₁` above `Y₁`. Since
-`K = (1 + cos θ₁)(1 + cos θ₂)/16 ≤ 1/4`, `√K ≤ 1/2` is assumed where needed.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -22,7 +7,7 @@ noncomputable section
 open Filter
 open scoped ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 def coneStep (a b t : ℝ) : ℝ := Real.smoothTransition ((t - a) / (b - a))
 
@@ -231,4 +216,4 @@ theorem outerProfile_mono (hK0 : 0 < K) (hK : Real.sqrt K ≤ 1 / 2) (hY₁ : 0 
 
 end Profile
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

@@ -1,13 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesLocalizationEdge
 
-/-!
-# A4 / G11 (lane S-BASES-PORT2), group G3a (part 5): marker route, edge stage (assembly)
-
-`edge_final_loc_BBP` (whole-preimage localization of the final map `f₁` on `{T ≤ 4Δ}`),
-`edge_orig_piece_BBP` (original points lie in the piece) and `edge_orig_height_BBP`
-(`t ≤ 3.5Δ ⟹ T < 4Δ`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -15,10 +7,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Analysis
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open scoped ENNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -49,9 +41,6 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
   (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
 include C in
-/-- **Edge: whole-preimage localization** of the final map on `{T ≤ 4Δ}`: `f₁(p)` in the ratio
-piece of chart `j` and `T(p) ≤ 4Δ` put `p` in the chart domain `B(j, 100Δρ_j)` with
-`|η_j| < 4.01Δ` and `t < 4.01Δ`. -/
 theorem edge_final_loc_BBP (j : S.EdgeIdx_BAUGD) {p : W.Carrier}
     (hp : C.toChain.stageMap 1 p ∈ ratioPiece_BBP (S.edgeKappa_BBP j) (S.edgeMarker_BAUGD j)
       (S.rho j.1) Δ) (hT : C.toChain.heightRatio p ≤ 4 * Δ) :
@@ -104,7 +93,6 @@ theorem edge_final_loc_BBP (j : S.EdgeIdx_BAUGD) {p : W.Carrier}
   exact ⟨q, rfl, hd, ha, C.edge_height_loc_BBP j hd hη8 hζ97 hT⟩
 
 include C in
-/-- **Edge: original points lie in the piece** (`t ≤ 7Δ` keeps the chart on its plateau). -/
 theorem edge_orig_piece_BBP (j : S.EdgeIdx_BAUGD) {q : W.pieceInterior ⊤}
     (hq : letI := inducedMetricSpace S.completion.metric; dist q j.1 < 100 * Δ * S.rho j.1)
     (hη : |S.edgeEta_BIF j.1 q| ≤ 7 / 2 * Δ) (hh : S.edgeHeightRaw q ≤ 7 * Δ) :
@@ -143,7 +131,6 @@ theorem edge_orig_piece_BBP (j : S.EdgeIdx_BAUGD) {q : W.pieceInterior ⊤}
   exact ⟨h1, h2⟩
 
 include C in
-/-- **An original edge point has `T < 4Δ`**: `t ≤ 3.5Δ` gives `A ≤ F + c₃ρ`, `s > (1 − c₀)ρ`. -/
 theorem edge_orig_height_BBP {q : W.pieceInterior ⊤}
     (hh : S.edgeHeightRaw q ≤ 7 / 2 * Δ) : C.toChain.heightRatio q.val < 4 * Δ := by
   obtain ⟨-, hΔ, -, -, -, -, -, -, -, hΔ1, -⟩ := C.std

@@ -1,16 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.EdgeInterpolationDiskBundle
 import DifferentialGeometry.Geometry.Collapse.EdgeInterpolationTransversalityApplications
 
-/-!
-# Consumer: the shifted parabola strip is a trivial bundle over `(-1/2, 1/2)`
-
-Model `u₀(p) = (p.1, p.2²)` and source `u(p) = (p.1 + a, p.2² + b)` on the plane, `j = id`,
-`|a|, |b| ≤ 1/10`, sublevel value `e = 1`, level range `(-1, 1)`. `edgeInterp_disk_bundle` gives:
-the source fibre `{p.1 + a = 0, p.2² + b ≤ 1}` is (smoothly, hence topologically) the model segment
-`{p.1 = 0, p.2² ≤ 1}`, and the source strip over `(-1/2, 1/2)` is the product of that fibre with the
-interval (`shiftedParabola_disk_bundle`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -20,7 +10,6 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-/-- The differential of the parabola model `(p.1, p.2²)`. -/
 theorem hasMFDerivAt_parabolaModel (p : ℝ × ℝ) :
     HasMFDerivAt 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, ℝ × ℝ) (fun q : ℝ × ℝ => (q.1, q.2 * q.2)) p
       ((ContinuousLinearMap.fst ℝ ℝ ℝ).prod
@@ -36,10 +25,6 @@ theorem mfderiv_parabolaModel_apply (p X : ℝ × ℝ) :
 private theorem plane_finrank : Module.finrank ℝ (ℝ × ℝ) = 0 + 1 + Module.finrank ℝ ℝ := by
   simp
 
-/-- **Concrete consumer.** For `|a|, |b| ≤ 1/10` the source segment `{p.1 + a = 0, p.2² + b ≤ 1}` is
-homeomorphic to the model segment `{p.1 = 0, p.2² ≤ 1}`, and the source strip
-`{-1/2 < p.1 + a < 1/2, p.2² + b ≤ 1}` is the continuous injective image of (fibre) × (interval) over
-the identity of the interval. -/
 theorem shiftedParabola_disk_bundle {a b : ℝ} (ha : |a| ≤ 1 / 10) (hb : |b| ≤ 1 / 10) :
     Nonempty ({x : ℝ × ℝ // x.1 = 0 ∧ 0 ≤ 1 - x.2 * x.2} ≃ₜ
       {y : ℝ × ℝ // y.1 + a = 0 ∧ 0 ≤ 1 - (y.2 * y.2 + b)}) ∧

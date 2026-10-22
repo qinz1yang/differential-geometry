@@ -8,7 +8,7 @@ set_option autoImplicit false
 noncomputable section
 open Set TopologicalSpace
 open scoped Manifold ContDiff
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature (RealTimeInterval)
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -102,6 +102,6 @@ theorem exists_openClosed_solution_of_compatible_open_cover_of_depth_schedule {T
     rw [mul_div_assoc, hβ]
     nlinarith [mul_nonneg hT.le (sq_nonneg (1 / ((n + 2 : ℕ) : ℝ)))]
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end

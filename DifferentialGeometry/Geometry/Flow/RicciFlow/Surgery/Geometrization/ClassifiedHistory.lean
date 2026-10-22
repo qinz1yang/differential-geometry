@@ -4,9 +4,9 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Geometrization.RawHi
 set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open GC.Interface
-namespace GC.Endpoint
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery
+namespace DifferentialGeometry.Topology.ThreeManifold
 universe u
 
 theorem geometrizes_of_raw_final_components
@@ -39,4 +39,4 @@ theorem geometrizes_of_raw_late
     (late : LateComponentSupply F.observation) : Geometrizes M :=
   geometrizes_of_raw_standard_late M F standardFactorEndpoints late
 
-end GC.Endpoint
+end DifferentialGeometry.Topology.ThreeManifold

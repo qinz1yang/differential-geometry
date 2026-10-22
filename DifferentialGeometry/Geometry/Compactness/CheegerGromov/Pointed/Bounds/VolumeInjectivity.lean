@@ -1,13 +1,6 @@
 import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.InjectivityRadius.Local
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Bounds.InjectivityRadius
 
-
-
-
-
-
-
-
 set_option autoImplicit false
 
 noncomputable section
@@ -223,9 +216,6 @@ attribute [local instance] PointedRiemannianManifold.topology
   PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
   PointedRiemannianManifold.t2TangentBundle
 
-
-
-
 theorem exists_uniform_injRadius_of_pointed_bounds
     (n : ℕ) (hn : 0 < n) {r v S A : ℝ}
     (hr : 0 < r) (hv : 0 < v) (hS : 0 < S) (hA : 0 < A) :
@@ -269,7 +259,7 @@ theorem exists_uniform_injRadius_of_pointed_bounds
   let kappa : ℝ := w / b ^ n
   have hkappa : 0 < kappa := div_pos hw (pow_pos hb _)
   obtain ⟨eta, heta, hinj⟩ :=
-    DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.local_metric_injectivity
+    DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.local_metric_injectivity
       (I := I) hkappa
   refine ⟨eta * b, mul_pos heta hb, ?_⟩
   intro X hcomplete hvol hRm x hx
@@ -299,8 +289,6 @@ theorem exists_uniform_injRadius_of_pointed_bounds
     simpa only [hdim, kappa, div_mul_cancel₀ _ (pow_ne_zero _ hb.ne')] using hvolx
   exact hasInjRadiusAt_of_expMap_injOn X x (mul_pos heta hb)
     (hinj X.M X.metric hg x b hb hnormalized hvolscaled)
-
-
 
 theorem exists_uniform_injRadius_of_base_volume
     (n : ℕ) (hn : 2 ≤ n) {r v S A : ℝ}

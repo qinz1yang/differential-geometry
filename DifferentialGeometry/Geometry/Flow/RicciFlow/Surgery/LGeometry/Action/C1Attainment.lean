@@ -3,14 +3,15 @@ import DifferentialGeometry.Topology.Manifold.CurveIntervalExtension
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalAction
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.AbsoluteContinuity
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.ClosedIntervalRegularity
+
 noncomputable section
 
 open Set Filter Manifold MeasureTheory
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe uHistoryC1Attainment
 
@@ -116,6 +117,6 @@ theorem exists_regularizedC1Cost_minimizer_of_ne_top
         exact hscalar' j t ht (gamma j t))
     rw [hsum, ← hext, hgammaMin, hcost]
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 end

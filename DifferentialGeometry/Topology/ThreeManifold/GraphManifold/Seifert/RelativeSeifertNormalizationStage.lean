@@ -1,37 +1,15 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.NormalizeTerminal
 import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusDecompositionPresentation
 
-/-!
-# Mixed stages of the relative normalisation
-
-Lane BR, tier R4 (design `handoffs/20261004-design-br-relative-normalisation.md` §3.1–3.2). A
-`MixedStage Q` is a torus presentation of `NoCuts.carrier Q` with a set `prot` of protected seams
-and a set `frozen` of frozen pieces carrying an interior hyperbolic geometry; every other piece is
-product fibred over a planar base `Pₖ`, `k ∈ {1, 2, 3}` (`ProductFibredPiece`, exact on the whole
-half collars), and every side of a frozen piece is a protected seam. With `frozen = ∅` the data
-is exactly an `ElementaryPresentation (NoCuts.carrier Q)` (`toElementary`, same torus presentation
-by `rfl`).
-
-The measure is the number of inner (unprotected) seams, `innerCount = |protᶜ|`; for an
-elementary stage without protected seams it is `ElementaryPresentation.complexity`
-(`innerCount_eq_complexity`). Seam pieces, host pieces and filling distances are those of
-`Normalize.lean`, read on the torus presentation; the move preconditions `IsMergeSeam`,
-`IsSplitSeam`, `IsAbsorbSeam` additionally require the seam to be inner, so no move ever acts at a
-protected seam, and `IsTerminal` is the absence of all three. Closed-factor extraction: a terminal
-stage without protected seams and without frozen pieces is a move-free elementary presentation,
-hence a `TerminalPresentation` (`terminalPresentation`, through P0a's
-`TerminalPresentation.ofMoveFree`), with raw witness `toRaw` of the same presentation.
--/
-
 set_option autoImplicit false
 
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert.RelativeNormalization
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization
 
 structure MixedStage (Q : ConnectedClosedOrientedManifold.{u} 3) where
   toTorus : TorusPresentation.{u} (NoCuts.carrier Q)
@@ -178,4 +156,4 @@ theorem innerCount_ofElementary (E : ElementaryPresentation (NoCuts.carrier Q)) 
 
 end MixedStage
 
-end GC.Seifert.RelativeNormalization
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization

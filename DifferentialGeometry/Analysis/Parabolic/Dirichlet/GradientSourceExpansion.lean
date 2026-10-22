@@ -81,7 +81,6 @@ theorem sum_gradientSourceCoefficient_mul_field
   simp only [add_comm (C _ _ * H _ _ _)]
   ring
 
-
 end
 
 open Bundle Manifold Set

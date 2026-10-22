@@ -5,7 +5,6 @@ import DifferentialGeometry.Analysis.Parabolic.Moser.Spacetime.Measure
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.MeasureTheory.Integral.Bochner.Basic
 
-
 noncomputable section
 
 open MeasureTheory

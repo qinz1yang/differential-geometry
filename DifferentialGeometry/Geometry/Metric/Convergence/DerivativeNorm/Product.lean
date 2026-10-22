@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Algebra
-
 import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Components
 import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.Algebra.ProductLeibniz
 import DifferentialGeometry.Geometry.Metric.TensorInner.Estimates.TensorProductNorm
@@ -8,7 +7,8 @@ import DifferentialGeometry.Geometry.Connection.Coordinates.ComponentNorm
 import DifferentialGeometry.Tensor.RSTensor.Coordinates.Components
 import DifferentialGeometry.Tensor.RSTensor.Coordinates.Field
 import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.MetricComparison
-open DifferentialGeometry.PDE.RicciFlow
+
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
@@ -21,7 +21,7 @@ namespace CheegerGromovCompactness
 
 open scoped Manifold ContDiff Topology BigOperators
 open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.PDE.RicciFlow (iterCov_realizes)
+open DifferentialGeometry.RicciFlow (iterCov_realizes)
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E] [CompleteSpace E]
@@ -201,7 +201,7 @@ theorem sqrt_normSq0S_add_le [FiniteDimensional Real E]
     normSq0S_identity_eq_sum_sq (I := I) gRef x s basis hinv,
     normSq0S_identity_eq_sum_sq (I := I) gRef x s basis hinv]
   simp only [component0S_add]
-  exact DifferentialGeometry.PDE.RicciFlow.compL2_add_le
+  exact DifferentialGeometry.RicciFlow.compL2_add_le
     (component0S (I := I) basis u) (component0S (I := I) basis v)
 
 omit [Module.Finite ℝ E] in

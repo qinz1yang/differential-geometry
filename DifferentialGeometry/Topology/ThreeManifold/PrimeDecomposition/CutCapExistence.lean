@@ -7,19 +7,6 @@ import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 import Mathlib.Analysis.Calculus.Deriv.Slope
 import DifferentialGeometry.Compat.Ch567.Geometry.Flow.RicciFlow.Surgery.Topology.WorldBridges
 
-/-!
-# Existence of the capped manifold for a spherical tube system
-
-For every nonempty spherical tube system `T` in a closed oriented `3`-manifold there is a
-spherical cut-cap transition whose tube system is exactly `T`. The tubes are reparametrized in
-time by a smooth diffeomorphism `(-3, 3) → (-2, 2)` that is the identity on `[-5/4, 5/4]`; this
-turns each tube into a buffered cylinder chart, and the finite capping construction of the
-surgery library (`exists_smoothCutCapTransition_boundaryFrameReversing_of_buffered_finite_caps`)
-produces a transition for these charts. Its core, boundary spheres and outward normals agree
-with those of `T`, so the transition is transported to one with tube system `T`. This proves
-`SphereSystemCapping`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -29,7 +16,7 @@ open DifferentialGeometry DifferentialGeometry.Topology
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Topology.ThreeManifold.Surgery
 open scoped Manifold ContDiff
 
-namespace GC.Endpoint
+namespace DifferentialGeometry.Topology.ThreeManifold
 
 universe u
 
@@ -217,9 +204,6 @@ theorem exists_bufferedChart_eqOn_tube {X : Type*} [TopologicalSpace X]
   have h₄ := congrArg Prod.snd h
   exact Prod.ext h₃ (Subtype.ext h₄)
 
-
-
-
 private local instance : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
   Handle.closedCellChartedSpaceSucc 2
 private local instance : IsManifold (𝓡∂ 3) ∞ (ClosedCell 3) :=
@@ -380,9 +364,7 @@ private def CutCapData.transport {M Q : ClosedOrientedManifold.{u} 3} {ι : Type
   subst hC hbs hov
   exact D
 
-
-
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology in
+open DifferentialGeometry.RicciFlow.Surgery.Topology in
 private theorem exists_transition_ofSmoothOrientation {X : Type u} [TopologicalSpace X]
     [T2Space X] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) X] [IsManifold (𝓡 3) ∞ X]
     [CompactSpace X] (o : Topology.Manifold.SmoothOrientation (𝓡 3) X)
@@ -445,4 +427,4 @@ theorem exists_sphericalCutCapTransition_tubes_eq (P : ClosedOrientedManifold.{u
 theorem sphereSystemCapping : SphereSystemCapping.{u} := fun M T hT =>
   exists_sphericalCutCapTransition_tubes_eq M.toClosedOrientedManifold T hT
 
-end GC.Endpoint
+end DifferentialGeometry.Topology.ThreeManifold

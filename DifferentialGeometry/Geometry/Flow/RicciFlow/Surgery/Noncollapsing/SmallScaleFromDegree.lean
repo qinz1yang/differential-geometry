@@ -9,6 +9,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborho
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryNoncollapsingSliceTransfer
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.InitialLayerNoncollapsing
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegion
+
 set_option autoImplicit false
 
 noncomputable section
@@ -16,14 +17,14 @@ noncomputable section
 open Set MeasureTheory
 open DifferentialGeometry.Integral.Measure DifferentialGeometry.Geometry.Curvature
   DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable {N : ℕ}
-open GC.GeneralFlow
+open DifferentialGeometry.RicciFlow.Surgery
 
 private local instance (P : OrientedThreeStage.{u}) : MeasurableSpace P.Carrier :=
   borel P.Carrier
@@ -622,4 +623,4 @@ theorem smallScaleNoncollapsingThroughSurgery_of_historyDegreeBound
         (H.eventSlabsGradient_extendHorizon hgrad hHT _ hG.2) hspat t hreg i hi.symm
         (Fin.castSucc_lt_last i)⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

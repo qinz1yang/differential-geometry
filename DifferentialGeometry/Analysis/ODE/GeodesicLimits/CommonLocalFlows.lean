@@ -2,24 +2,6 @@ import DifferentialGeometry.Analysis.ODE.GeodesicLimits.FlowComparison
 import DifferentialGeometry.Analysis.ODE.GeodesicLimits.DerivativeLimit
 import DifferentialGeometry.Analysis.Calculus.MapConvergence.Basic
 
-/-!
-# Common local flows of `C¹`-convergent fields (CM4.b, step 8)
-
-The frozen interface `exists_common_local_flows_C1_tendsto` of D-FOUND (CM4.b, with the two
-`ContDiffAt` clauses accepted by main): if `V i → V∞` in `C¹` on the compact subsets of an open set
-`Ω` of a finite-dimensional space, then around every `z₀ ∈ Ω` the flows of `V i` (for a tail) and of
-`V∞` exist on a common box `closedBall z₀ ρ × [-T, T]`, are `C¹` there, and converge in `C¹`.
-
-* `mapCPConvergenceOn_one_of_forall_norm_sub_le`, `forall_norm_sub_le_of_mapCPConvergenceOn_one`:
-  order-one map convergence in terms of values and first derivatives.
-* `norm_bump_smul_le`: a cut-off by a function with values in `[0, 1]` keeps sup bounds.
-* `flows_C1_tendsto_of_uniform`: the KERNEL for globally `C¹` fields with uniform bounds on a ball
-  containing all orbits (C⁰ comparison by Grönwall with the limit field's Lipschitz constant,
-  derivative comparison through the variational equations).
-* `exists_common_local_flows_C1_tendsto`: the frozen theorem (cut-off `χ • V`, uniform constants,
-  Picard–Lindelöf with uniform constants, kernel, field congruence back to `V`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -37,7 +19,6 @@ section Adapters
 variable {E G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup G] [NormedSpace ℝ G]
 
-/-- The first derivative of a difference, in the form used by `mapDerivNorm`. -/
 theorem mapDerivNorm_one_eq {f g : E → G} {x : E} (hf : DifferentiableAt ℝ f x)
     (hg : DifferentiableAt ℝ g x) :
     mapDerivNorm 1 f g x = ‖fderiv ℝ f x - fderiv ℝ g x‖ := by
@@ -45,7 +26,6 @@ theorem mapDerivNorm_one_eq {f g : E → G} {x : E} (hf : DifferentiableAt ℝ f
   rw [norm_iteratedFDeriv_zero, fderiv_fun_sub hf hg] at h
   rw [mapDerivNorm, ← h]
 
-/-- Order-one map convergence from uniform convergence of values and first derivatives. -/
 theorem mapCPConvergenceOn_one_of_forall_norm_sub_le {K : Set E} {Φ : ℕ → E → G}
     {ΦInf : E → G} (hΦ : ∀ᶠ i in atTop, ∀ x ∈ K, DifferentiableAt ℝ (Φ i) x)
     (hΦInf : ∀ x ∈ K, DifferentiableAt ℝ ΦInf x)
@@ -62,7 +42,6 @@ theorem mapCPConvergenceOn_one_of_forall_norm_sub_le {K : Set E} {Φ : ℕ → E
   · rw [mapDerivNorm_one_eq (hd x hx) (hΦInf x hx)]
     exact hb1 x hx
 
-/-- Values and first derivatives from order-one map convergence. -/
 theorem forall_norm_sub_le_of_mapCPConvergenceOn_one {K : Set E} {Φ : ℕ → E → G}
     {ΦInf : E → G} (h : MapCPConvergenceOn K 1 Φ ΦInf)
     (hΦ : ∀ i, ∀ x ∈ K, DifferentiableAt ℝ (Φ i) x)
@@ -82,7 +61,6 @@ end Adapters
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- A cut-off by a function with values in `[0, 1]` vanishing off `s` keeps a bound valid on `s`. -/
 theorem norm_bump_smul_le {χ : F → ℝ} (hχ0 : ∀ z, 0 ≤ χ z) (hχ1 : ∀ z, χ z ≤ 1) {s : Set F}
     (hχs : ∀ z ∉ s, χ z = 0) {V : F → F} {A : ℝ} (hA0 : 0 ≤ A) (hV : ∀ z ∈ s, ‖V z‖ ≤ A)
     (z : F) : ‖χ z • V z‖ ≤ A := by
@@ -93,11 +71,6 @@ theorem norm_bump_smul_le {χ : F → ℝ} (hχ0 : ∀ z, 0 ≤ χ z) (hχ1 : �
   · rw [hχs z hz, zero_smul, norm_zero]
     exact hA0
 
-/-- **Kernel of CM4.b for globally `C¹` fields.** Local flows `Φ i` (for a tail) and `Φ∞` of
-`W i`, `W∞` on `closedBall z₀ r × [-T, T]` with all orbits in `closedBall z₀ a`, uniform bounds
-`‖DW i‖, ‖DW∞‖ ≤ M` on that ball, `M T < 1`, and `W i → W∞`, `DW i → DW∞` uniformly on it. Then on
-every smaller box `closedBall z₀ ρ × [-T', T']` (`ρ < r/2`, `T' < T/2`) the flows are `C¹` and
-`Φ i → Φ∞` in `C¹`. -/
 theorem flows_C1_tendsto_of_uniform [FiniteDimensional ℝ F]
     {W : ℕ → F → F} {WInf : F → F} (hW : ∀ i, ContDiff ℝ 1 (W i)) (hWInf : ContDiff ℝ 1 WInf)
     {z₀ : F} {a r : ℝ≥0} {T : ℝ} {M : ℝ≥0} (hMT : M * T < 1)
@@ -118,7 +91,6 @@ theorem flows_C1_tendsto_of_uniform [FiniteDimensional ℝ F]
   set S : Set F := closedBall z₀ (a : ℝ) with hS_def
   set D : Set (F × ℝ) := closedBall z₀ (r : ℝ) ×ˢ Icc (-T) T with hD_def
   have hSc : IsCompact S := isCompact_closedBall z₀ a
-  -- membership facts for the small box
   have hK : ∀ q ∈ closedBall z₀ ρ ×ˢ Icc (-T') T',
       q.1 ∈ ball z₀ ((r : ℝ) / 2) ∧ q.2 ∈ Ioo (-(T / 2)) (T / 2) ∧ q.1 ∈ ball z₀ (r : ℝ) ∧
         q.1 ∈ closedBall z₀ (r : ℝ) ∧ q.2 ∈ Ioo (-T) T := by
@@ -130,14 +102,12 @@ theorem flows_C1_tendsto_of_uniform [FiniteDimensional ℝ F]
     refine ⟨mem_ball.mpr (by linarith), ⟨by linarith [hq2.1], by linarith [hq2.2]⟩,
       mem_ball.mpr (by linarith), mem_closedBall.mpr (by linarith),
       ⟨by linarith [hq2.1], by linarith [hq2.2]⟩⟩
-  -- Lipschitz constant of the limit field
   have hlip : LipschitzOnWith M WInf S :=
     (convex_closedBall z₀ (a : ℝ)).lipschitzOnWith_of_nnnorm_fderiv_le
       (fun z _ => (hWInf.differentiable one_ne_zero) z)
       (fun z hz => by
         rw [← NNReal.coe_le_coe, coe_nnnorm]
         exact hDWInf z hz)
-  -- C⁰ comparison on the whole box
   have hC0 : ∀ ε > 0, ∀ᶠ i in atTop, ∀ x ∈ closedBall z₀ (r : ℝ), ∀ t ∈ Icc (-T) T,
       ‖Φ i (x, t) - ΦInf (x, t)‖ ≤ ε := by
     intro ε hε
@@ -163,7 +133,6 @@ theorem flows_C1_tendsto_of_uniform [FiniteDimensional ℝ F]
     rw [dist_eq_norm, norm_sub_rev]
     exact lt_of_le_of_lt (hi q.1 hq.1 q.2 hq.2) (by linarith)
   have hInfD : ∀ q ∈ D, ΦInf q ∈ S := fun q hq => hΦInfS q.1 hq.1 q.2 hq.2
-  -- the fields and their derivatives along the orbits
   have hWc := Metric.tendstoUniformlyOn_iff.mp (hTU.comp_continuousAt_of_isCompact hSc hInfD
     (fun y _ => hWInf.continuous.continuousAt))
   have hDc := Metric.tendstoUniformlyOn_iff.mp (hTU.comp_continuousAt_of_isCompact hSc hInfD
@@ -200,14 +169,12 @@ theorem flows_C1_tendsto_of_uniform [FiniteDimensional ℝ F]
             ‖fderiv ℝ WInf (Φ i (x, t)) - fderiv ℝ WInf (ΦInf (x, t))‖ := norm_add_le _ _
       _ ≤ ε / 2 + ε / 2 := add_le_add h1' h2'.le
       _ = ε := by ring
-  -- derivative bounds along the orbits
   have hAInf : ∀ x ∈ closedBall z₀ (r : ℝ), ∀ t ∈ Icc (-T) T,
       ‖fderiv ℝ WInf (ΦInf (x, t))‖ ≤ M := fun x hx t ht => hDWInf _ (hΦInfS x hx t ht)
   have hAi : ∀ᶠ i in atTop, ∀ x ∈ closedBall z₀ (r : ℝ), ∀ t ∈ Icc (-T) T,
       ‖fderiv ℝ (W i) (Φ i (x, t))‖ ≤ M := by
     filter_upwards [hΦ, hDW] with i hi hDi x hx t ht
     exact hDi _ (hi.2 x hx t ht)
-  -- C¹ regularity on the small box
   have hCInf : ∀ q ∈ closedBall z₀ ρ ×ˢ Icc (-T') T', ContDiffAt ℝ 1 ΦInf q := by
     intro q hq
     obtain ⟨hq1, hq2, -, -, -⟩ := hK q hq
@@ -243,10 +210,6 @@ theorem flows_C1_tendsto_of_uniform [FiniteDimensional ℝ F]
           gcongr; linarith [le_abs_self C]
       _ = ε := by field_simp; ring
 
-/-- **CM4.b (frozen interface of D-FOUND, with the `ContDiffAt` clauses).** If `V i → V∞` in `C¹`
-on every compact subset of the open set `Ω`, then around every `z₀ ∈ Ω` there are `ρ, T > 0` and
-local flows `Φ i` (for a tail of `i`) of `V i` and `Φ∞` of `V∞` on `closedBall z₀ ρ × [-T, T]`,
-all `C¹` near every point of that box, with `Φ i → Φ∞` in `C¹` on it. -/
 theorem exists_common_local_flows_C1_tendsto
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
     {Ω : Set F} (hΩ : IsOpen Ω) (V : ℕ → F → F) (VInf : F → F)
@@ -259,7 +222,6 @@ theorem exists_common_local_flows_C1_tendsto
       (∀ᶠ i in atTop, ∀ q ∈ closedBall z₀ ρ ×ˢ Icc (-T) T, ContDiffAt ℝ 1 (Φ i) q) ∧
       MapCPConvergenceOn (closedBall z₀ ρ ×ˢ Icc (-T) T) 1 Φ ΦInf := by
   classical
-  -- radii: `closedBall z₀ (3R) ⊆ Ω`
   obtain ⟨ε, hε, hεΩ⟩ := Metric.isOpen_iff.mp hΩ z₀ hz₀
   set R : ℝ := ε / 4 with hR_def
   have hR : 0 < R := by positivity
@@ -270,7 +232,6 @@ theorem exists_common_local_flows_C1_tendsto
   have hSΩ : S ⊆ Ω := hS3.trans h3R
   have hS2 : ∀ z ∈ S, z ∈ ball z₀ (2 * R) := fun z hz =>
     mem_ball.mpr (lt_of_le_of_lt (mem_closedBall.mp hz) (by linarith))
-  -- cut-off
   let χ : ContDiffBump z₀ := ⟨2 * R, 3 * R, by positivity, by linarith⟩
   have hχΩ : tsupport χ ⊆ Ω := by
     rw [χ.tsupport_eq]
@@ -298,7 +259,6 @@ theorem exists_common_local_flows_C1_tendsto
       filter_upwards [χ.eventuallyEq_one_of_mem_ball (hS2 z hz)] with y hy
       simp only [hWInf_def, hy, Pi.one_apply, one_smul]
     exact h.fderiv_eq
-  -- uniform constants
   have hdV : ∀ i, ∀ z ∈ Ω, DifferentiableAt ℝ (V i) z := fun i z hz =>
     ((hV i).contDiffAt (hΩ.mem_nhds hz)).differentiableAt one_ne_zero
   have hdVInf : ∀ z ∈ Ω, DifferentiableAt ℝ VInf z := fun z hz =>
@@ -365,7 +325,6 @@ theorem exists_common_local_flows_C1_tendsto
       (fun z hz => by
         rw [← NNReal.coe_le_coe, coe_nnnorm]
         exact hb z hz)
-  -- common existence time
   set T₀ : ℝ := min (R / (2 * A)) (1 / (2 * M)) with hT₀_def
   have hT₀ : 0 < T₀ := lt_min (by positivity) (by positivity)
   have hAT : (A : ℝ) * T₀ ≤ R - R / 2 := by
@@ -385,7 +344,6 @@ theorem exists_common_local_flows_C1_tendsto
       ∃ Ψ : F × ℝ → F, IsLocalFlow (fun _ z => w z) 0 z₀ r (-T₀) T₀ Ψ ∧
         ∀ x ∈ closedBall z₀ (r : ℝ), ∀ t ∈ Icc (-T₀) T₀, Ψ (x, t) ∈ closedBall z₀ (a : ℝ) :=
     fun w hw hl => exists_isLocalFlow_mapsTo_of_norm_le hT₀.le hw hl hAT'
-  -- the flows
   set Φ : ℕ → F × ℝ → F := fun i =>
     if h : ∃ Ψ : F × ℝ → F, IsLocalFlow (fun _ z => W i z) 0 z₀ r (-T₀) T₀ Ψ ∧
         ∀ x ∈ closedBall z₀ (r : ℝ), ∀ t ∈ Icc (-T₀) T₀, Ψ (x, t) ∈ closedBall z₀ (a : ℝ)
@@ -397,7 +355,6 @@ theorem exists_common_local_flows_C1_tendsto
     simp only [hΦ_def, hP, ↓reduceDIte]
     exact hP.choose_spec
   obtain ⟨ΦInf, hΦInf, hΦInfS⟩ := hex WInf hWInfbd (hlipOf WInf hWInf hDWInfbd)
-  -- final box
   set ρ : ℝ≥0 := ⟨R / 8, by positivity⟩ with hρ_def
   have hρr : (ρ : ℝ) < (r : ℝ) / 2 := by
     change R / 8 < R / 2 / 2

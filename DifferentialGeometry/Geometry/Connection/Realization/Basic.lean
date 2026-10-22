@@ -11,7 +11,6 @@ import DifferentialGeometry.Tensor.RSTensor.Defs
 
 namespace DifferentialGeometry.Geometry.Connection.Realization
 
-
 noncomputable section
 
 open scoped Manifold ContDiff

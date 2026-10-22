@@ -12,7 +12,7 @@ noncomputable section
 
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -82,13 +82,13 @@ theorem discardedSideGeometry_empty (P : OrientedThreeStage.{u}) [IsEmpty P.Carr
     (RetainedCoreObservationTower.empty P g).discardedSideGeometry :=
   fun n j => Fin.elim0 (Fin.cast (RetainedCoreObservationTower.empty_eventCount P g n) j)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery
+namespace DifferentialGeometry.RicciFlow.Surgery
 
 universe u
 
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem exists_poincare_controlled_extinction_of_retainedCoreTower_discardedSideGeometry
     (M : DifferentialGeometry.Topology.ConnectedClosedOrientedManifold.{u} 3)
@@ -102,4 +102,4 @@ theorem exists_poincare_controlled_extinction_of_retainedCoreTower_discardedSide
   exists_poincare_controlled_extinction_of_retainedCoreTower_cutCap M g T hbfr
     (T.hasPoincareStandardDiscarded_of_discardedSideGeometry h) hextinct
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery
+end DifferentialGeometry.RicciFlow.Surgery

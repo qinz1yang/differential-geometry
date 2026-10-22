@@ -3,7 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Ricci.Regularity.C
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle Set
 open DifferentialGeometry.Geometry.Curvature
@@ -65,4 +65,4 @@ theorem exists_uhlenbeckFrame_contMDiffOn_closed [Nonempty Idx]
   exact ⟨ι, hι₀, hcont, hframe, hgram,
     uhlenbeckEndomorphism_contMDiffOn_closed S hS hac hcb hslab hregular basisAt ι hι₀ hframe⟩
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

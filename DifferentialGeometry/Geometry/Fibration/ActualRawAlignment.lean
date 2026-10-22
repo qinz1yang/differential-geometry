@@ -5,36 +5,13 @@ import DifferentialGeometry.Geometry.Collapse.CurvatureScaleBalls
 import DifferentialGeometry.Geometry.Comparison.SectionalLowerBound
 import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottIsometryTransport
 
-/-!
-# TCP02: one raw alignment of every listed original coordinate with the reference circle chart
-
-Blueprint `master207B.tex`, TCP02 (`lem:fibration-first-raw-alignment`, B:5311), on the final family
-`LocalChartPackets`, with Codex X125's MC10/MC11 + AC79 + AC76 producer
-`exists_scaled_raw_coisometry_parameter_riemannian` (accepted 81107ec40).
-
-* `tcp02_pair_KA3` (kernel): the curvature buffer and the rank-two exclusion at the reference centre
-  `p_i` (scale `r_i`) give, for an early `σ` and a later quality `η(C)`, one coisometry with (TR)
-  `|s u_j − Λ u_i − s u_j(p_i)| < E₀` on `B(p_i, 1000 r_i)` for every original rank-`j` splitting at
-  `p_j` (`s = r_j/r_i ∈ [1/2, 2]`, `d(p_i, p_j) ≤ C r_i`).
-* The ORIGINAL raw coordinates: `circleRaw_KA3` (circle adapted packet), `slimRaw_KA3` (slim
-  centre), `edgeRaw_KA3` (edge chart), each the Euclidean factor of the chart's own normalized
-  splitting.
-* `circle_no_three_KA3`: no normalized `(3, ν)`-splitting at a circle centre (`3ν ≤ β₃ < 1`).
-* `tcp02_sectional_KA3`: the curvature buffer at a reference centre (`σ⁻¹ ≤ Lmax`).
-* `tcp02_row`: TCP02's (TR) at every circle centre `i` for EVERY listed circle, slim and edge chart
-  (closed support meeting `B(i, 10ρ(i))`), with `σ`, the circle bound `η₂` early and the rank-one
-  bound `η₁(Δ)` later; the slim/edge real coordinate enters as `t e₀ ∈ ℝ¹`.
-The zero clause (TR0) is not part of this module (it needs a radial splitting at the reference
-point, see `sheet-C14-KA3.md`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -50,7 +27,6 @@ section RealLine
 
 variable (Y : Type*) [MetricSpace Y]
 
-/-- The `ℓ²` products `ℝ × Y` and `ℝ¹ × Y` are isometric (`t ↦ t e₀`). -/
 def realProdFinOneIsometry_KA3 : WithLp 2 (ℝ × Y) ≃ᵢ WithLp 2 (EuclideanSpace ℝ (Fin 1) × Y) where
   toFun z := WithLp.toLp 2 (EuclideanSpace.single 0 z.fst, z.snd)
   invFun z := WithLp.toLp 2 (z.fst 0, z.snd)
@@ -71,8 +47,6 @@ theorem realProdFinOneIsometry_KA3_apply_fst (z : WithLp 2 (ℝ × Y)) :
 
 end RealLine
 
-/-- A rank-one splitting with real factor `ℝ` is a rank-one splitting with factor `ℝ¹`, with the
-SAME real coordinate (`t ↦ t e₀`). -/
 theorem exists_finOne_split_KA3 {X Y : Type*} [MetricSpace Y] {m : MetricSpace X} {p : X}
     {q : Y} {δ : ℝ} (f : @KleinerLottApprox X (WithLp 2 (ℝ × Y)) m _ p (WithLp.toLp 2 (0, q)) δ) :
     ∃ f' : @KleinerLottApprox X (WithLp 2 (EuclideanSpace ℝ (Fin 1) × Y)) m _ p
@@ -86,7 +60,6 @@ theorem exists_finOne_split_KA3 {X Y : Type*} [MetricSpace Y] {m : MetricSpace X
   exact ⟨@KleinerLottApprox.mapTargetIsometryAt X _ _ m _ _ _ _ _ f (realProdFinOneIsometry_KA3 Y)
     _ he, fun x => rfl⟩
 
-/-- A Kleiner–Lott approximation transported along an equality of source metrics keeps its map. -/
 theorem exists_kla_transport_KA3 {X Y : Type*} [MetricSpace Y] {m₁ m₂ : MetricSpace X}
     (h : m₁ = m₂) {p : X} {q : Y} {δ : ℝ} (φ : @KleinerLottApprox X Y m₁ _ p q δ) :
     ∃ φ' : @KleinerLottApprox X Y m₂ _ p q δ, ∀ x,
@@ -95,14 +68,6 @@ theorem exists_kla_transport_KA3 {X Y : Type*} [MetricSpace Y] {m₁ m₂ : Metr
   subst h
   exact ⟨φ, fun _ => rfl⟩
 
-/-- **TCP02 kernel (one listed chart against the reference circle chart).** For a target error
-`E₀`, an exclusion quality `ν` and ranks `1 ≤ j ≤ 2`, there is an early `σ` and, for every
-displacement bound `C`, a later quality `η`: on a closed manifold, if the reference centre `p_i`
-(scale `r_i`) has the curvature buffer `sec ≥ −σ/r_i²` on `B(p_i, σ⁻¹r_i)` and no normalized
-`(3, ν)`-splitting, then any original rank-`j` splitting `φ` at `p_j` (own normalization `r_j`,
-`1/2 ≤ r_j/r_i ≤ 2`, `d(p_i, p_j) ≤ C r_i`, quality `≤ η`) and the reference rank-two splitting `ψ`
-(quality `≤ σ/3`) satisfy (TR) on `B(p_i, 1000 r_i)`: one coisometry `Λ` with
-`|s u_j − Λ u_i − s u_j(p_i)| < E₀`, `s = r_j/r_i`. -/
 theorem tcp02_pair_KA3 {E₀ ν : ℝ} (hE : 0 < E₀) (hν : 0 < ν) (hν1 : ν < 1) {j : ℕ}
     (hj : 1 ≤ j) (hj2 : j ≤ 2) :
     ∃ σ : ℝ, 0 < σ ∧ σ ≤ 1 / 1000 ∧ ∀ C : ℝ, 0 ≤ C → ∃ η : ℝ, 0 < η ∧
@@ -211,7 +176,6 @@ theorem tcp02_pair_KA3 {E₀ ν : ℝ} (hE : 0 < E₀) (hν : 0 < ν) (hν1 : ν
   rw [hφ' x, hφ' pi] at hmain
   exact lt_of_le_of_lt hmain hbud
 
-/-- A Kleiner–Lott approximation transported along an equality of base points keeps its map. -/
 theorem exists_kla_basepoint_KA3 {X Y : Type*} [MetricSpace Y] {m : MetricSpace X} {p p' : X}
     (h : p = p') {q : Y} {δ : ℝ} (f : @KleinerLottApprox X Y m _ p q δ) :
     ∃ f' : @KleinerLottApprox X Y m _ p' q δ, ∀ x,
@@ -229,8 +193,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
 section Raw
 
 open Classical in
-/-- TCP02's ORIGINAL raw circle coordinate `u_j`: the Euclidean factor of the circle adapted
-packet's normalized `(2, β₂)`-splitting at `j` (zero off the circle centres). -/
 def circleRaw_KA3
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (j : X) : X → ℝ² :=
@@ -241,8 +203,6 @@ def circleRaw_KA3
   else 0
 
 open Classical in
-/-- TCP02's ORIGINAL raw slim coordinate `u_j`: the real factor of the slim centre's normalized
-`(1, β₁)`-splitting at `j` (zero off the slim centres). -/
 def slimRaw_KA3 (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (j : X) : X → ℝ :=
   if hj : j ∈ L.slim.centres then fun x =>
@@ -252,8 +212,6 @@ def slimRaw_KA3 (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b
   else 0
 
 open Classical in
-/-- TCP02's ORIGINAL raw edge coordinate `u_j`: the real factor of the edge chart's normalized
-`(1, b)`-splitting at `j` (zero off the edge centres). -/
 def edgeRaw_KA3 (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (j : X) : X → ℝ :=
   if hj : j ∈ L.edge.centres then
@@ -271,8 +229,6 @@ def edgeRaw_KA3 (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b
     fun x => (C.split.toFun x).fst
   else 0
 
-/-- The edge chart's splitting as a normalized rank-one splitting at `j` with the raw coordinate
-`edgeRaw_KA3`. -/
 theorem exists_edge_split_KA3
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc) {j : X}
     (hj : j ∈ L.edge.centres) :
@@ -319,8 +275,6 @@ theorem slimRaw_KA3_eq (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K �
 end Raw
 
 omit [CompactSpace X] in
-/-- At a circle centre `i` (two-stratum), no normalized `(3, ν)`-splitting exists when
-`3ν ≤ β₃ < 1` (the rank-two stratum excludes `(3, β₃)`-splittings). -/
 theorem circle_no_three_KA3 (Cf : CircleFamily 𝓘(ℝ, E3) X ρ hρ β) {i : X}
     (hi : i ∈ Cf.centres) {ν : ℝ} (hν : 3 * ν ≤ β 3) (hβ3 : β 3 < 1) :
     ¬ ∃ (W : Type) (mW : MetricSpace W), letI _w := mW
@@ -332,8 +286,6 @@ theorem circle_no_three_KA3 (Cf : CircleFamily 𝓘(ℝ, E3) X ρ hρ β) {i : X
   exact h ⟨W, mW, w, ⟨@KleinerLottApprox.weaken X (mX.rescale (ρ i)⁻¹ (inv_pos.mpr (hρ i)))
     _ _ _ _ _ _ f hν hβ3⟩⟩
 
-/-- The curvature buffer of `LocalChartPackets` at a reference centre in the form of TCP02's
-kernel: `sec ≥ −σ/ρ(i)²` on `B(i, σ⁻¹ρ(i))` when `σ⁻¹ ≤ Lmax`, `0 < σ ≤ 1`. -/
 theorem tcp02_sectional_KA3
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     {σ : ℝ} (hσ : 0 < σ) (hσ1 : σ ≤ 1) (hL : σ⁻¹ ≤ Lmax) (i : X) :
@@ -348,32 +300,21 @@ theorem tcp02_sectional_KA3
   have hr2 : 0 < (ρ i ^ 2)⁻¹ := by positivity
   nlinarith [mul_nonneg (mul_nonneg hσ.le hr2.le) (sub_nonneg.mpr hσ1)]
 
-/-- The model metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricN_TCP02_KA3
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPackets`, as a named local instance. -/
 local instance instChartedN_TCP02_KA3
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricC_TCP02_KA3
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- **TCP02** (`lem:fibration-first-raw-alignment`, B:5311) on `LocalChartPackets`: for a target
-error `E₀` and the exclusion quality `ν` (`3ν ≤ β₃ < 1`), there is an early `σ` and an early circle
-quality bound `η₂`, and for every `Δ ≥ 1` a later rank-one quality bound `η₁(Δ)`, such that, with
-FC07's parameter ranges, `3β₂ ≤ σ`, `β₂ ≤ η₂`, `β₁, b ≤ η₁` and `σ⁻¹ ≤ Lmax`: at every circle centre
-`i`, every listed circle, slim and edge chart `j` (closed support meeting `D_i = B(i, 10ρ(i))`) has
-one constant coisometry `A_j : ℝ² → ℝ^{k_j}` with (TR)
-`|s_j u_j − A_j u_i − s_j u_j(p_i)| < E₀` on `B(p_i, 1000ρ(i))`, `s_j = ρ(j)/ρ(i)`, for the ORIGINAL
-raw coordinates `u_j` (the slim/edge real coordinate as `t e₀ ∈ ℝ¹`). -/
 theorem tcp02_row {E₀ ν : ℝ} (hE : 0 < E₀) (hν : 0 < ν) (hν1 : ν < 1) :
     ∃ σ : ℝ, 0 < σ ∧ σ ≤ 1 / 1000 ∧ ∃ η₂ : ℝ, 0 < η₂ ∧ ∀ Δ : ℝ, 1 ≤ Δ → ∃ η₁ : ℝ, 0 < η₁ ∧
     ∀ {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]

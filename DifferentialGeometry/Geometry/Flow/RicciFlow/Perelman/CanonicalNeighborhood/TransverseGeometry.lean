@@ -5,15 +5,14 @@ noncomputable section
 open Bundle Manifold Set
 open scoped Topology Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold I3 ∞ M]
-
 
 structure TransversePath (p z : M) (sphere : Set M) where
   curve : ℝ → M
@@ -33,7 +32,6 @@ def TransversePath.intersection {p z : M} {sphere : Set M}
     (c : TransversePath p z sphere) : ℤ :=
   ∑ s ∈ c.crossings, if 0 < deriv (fun t => (c.collar.symm (c.curve t)).2) s then 1 else -1
 
-
 structure MinimizingArm (g : SmoothRiemannianMetric I3 M) (x : M) where
   length : ℝ
   length_pos : 0 < length
@@ -42,5 +40,4 @@ structure MinimizingArm (g : SmoothRiemannianMetric I3 M) (x : M) where
   minimizing : ∀ s ∈ Set.Icc 0 length, ∀ t ∈ Set.Icc 0 length,
     metricDistance g (point s) (point t) = |s - t|
 
-
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

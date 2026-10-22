@@ -3,7 +3,6 @@ import DifferentialGeometry.Geometry.Metric.ModelChange.PullbackIdentities
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.MetricExtension
 import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PullbackCrossConvergence
 
-
 noncomputable section
 
 universe u uE uF uH
@@ -36,7 +35,7 @@ private theorem metricDerivNormSupOn_model_change
         (ContinuousLinearEquiv.toTransContinuousLinearEquiv I M e).symm)
       (Diffeomorph.pullbackMetricCross gRef
         (ContinuousLinearEquiv.toTransContinuousLinearEquiv I M e).symm) = _
-  rw [PDE.RicciFlow.Perelman.KappaSolutions.metricDerivNormSupOn_pullbackCross_image]
+  rw [DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.metricDerivNormSupOn_pullbackCross_image]
   change metricDerivNormSupOn (I := I) ((id : M → M) '' K) p gk gInf gRef = _
   rw [Set.image_id]
 
@@ -140,6 +139,5 @@ theorem exists_canonicalMetricConvergenceData_of_transContinuousLinearEquiv
   have heq := canonicalSourceData_derivNormSupOn_transContinuousLinearEquiv
     (Phi.ofTransContinuousLinearEquiv e) e k K p
   exact heq.symm.trans_lt h
-
 
 end DifferentialGeometry.CheegerGromovCompactness

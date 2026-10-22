@@ -8,7 +8,7 @@ noncomputable section
 open Bundle
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Soliton
+namespace DifferentialGeometry.RicciFlow.Soliton
 
 open DifferentialGeometry.Geometry
 
@@ -46,4 +46,4 @@ theorem canonicalMetric_roundSphere
     ((n : Real) / 2) 1 (roundSphereShrinkerMetric_complete hn)
     (gradientRicciSoliton_roundSphere hn) ht
 
-end DifferentialGeometry.PDE.RicciFlow.Soliton
+end DifferentialGeometry.RicciFlow.Soliton

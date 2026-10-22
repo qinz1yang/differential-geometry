@@ -57,8 +57,6 @@ theorem dist_le_arcLength (g : SmoothRiemannianMetric I M)
         ENNReal.toReal_mono ENNReal.ofReal_ne_top h
     _ = arcLength (I := I) g η a b := ENNReal.toReal_ofReal hnn
 
-
-
 omit [ConnectedSpace M] in
 theorem exists_parallel_perp_unit_field
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
@@ -133,8 +131,6 @@ theorem exists_isParallelPerpUnitField
     exists_parallel_perp_unit_field (I := I) g hEnorm u w hw huw hL
   exact ⟨ξ, h0, h1, h2, h3, h4⟩
 
-
-
 def parallelShift (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g) (y : M) (u : TangentSpace I y)
     (ξ : ∀ t : ℝ, TangentSpace I (intrinsicGeodesic (I := I) g hEnorm y u t))
@@ -176,8 +172,6 @@ theorem parallelShift_zero_time (g : SmoothRiemannianMetric I M)
       (h • (show TangentSpace I z from w))) hτ0
   rw [hbase, expMapIntrinsic_def]
   exact intrinsicGeodesic_smul (I := I) g hEnorm y w h
-
-
 
 def HasParallelVariationLengthBound (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g) : Prop :=

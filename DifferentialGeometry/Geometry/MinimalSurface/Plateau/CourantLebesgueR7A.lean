@@ -4,19 +4,6 @@ import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SecondTrimR8
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.BoundaryArcADP
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.VaryingMetricAreaR7A
 
-/-!
-# S-MY-R7A G2：Courant–Lebesgue 边界参数化等度连续（固定 Jordan 边界 + 三点归一 + 能量一致界）
-
-外审 D-R-MY3-6：不加 chord-arc；固定 Jordan boundary + 逆映射连续模 + 三点归一足以排除边界退化。
-
-* `exists_pos_edist_of_dist_ge_R7A`：`Γ` embedding ⇒ 逆映射一致连续（`dist a b ≥ ε` ⇒
-  `edist_g (Γ a) (Γ b) ≥ r`）。
-* `courant_lebesgue_equicontinuity_R7A`：`g`-能量 `≤ Λ`、光滑到边界、三点归一、weak Jordan trace `Γ ∘ σ`
-  的盘族，`σ` 等度连续。证明：`courant_lebesgue_crosscut_R7A` 给 crosscut 端点像近 ⇒ `Γ` 逆连续给
-  `σ` 的端点近 ⇒ `wmo_oscillation_R7A`（三点归一排除"长弧"）给整个 crosscut 区间上 `σ` 的振幅小。
-* `courant_lebesgue_equicontinuity_varying_R7A`：度量在变（`hrel` 于 `B`、`range ⊆ B`）的版本，供 R7 本体。
--/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -28,7 +15,6 @@ namespace DifferentialGeometry.Geometry
 
 section Aux
 
-/-- 三个互异圆周点有正的两两分离。 -/
 theorem exists_pos_gap_R7A {θ : Fin 3 → loopCircle} (hθ : Function.Injective θ) :
     ∃ g₁ : ℝ, 0 < g₁ ∧ ∀ i j, i ≠ j → g₁ ≤ ‖θ i - θ j‖ := by
   obtain ⟨p, hp, hmin⟩ := Finset.exists_min_image
@@ -45,7 +31,6 @@ section Main
 variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M] [T3Space M]
 
-/-- `Γ` embedding ⇒ 逆映射一致连续：`ε ≤ dist a b` ⇒ `ofReal r ≤ edist_g (Γ a) (Γ b)`。 -/
 theorem exists_pos_edist_of_dist_ge_R7A (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {Γ : freeLoop M}
     (hΓ : Topology.IsEmbedding Γ) {ε : ℝ} (hε : 0 < ε) :
     ∃ r : ℝ, 0 < r ∧ ∀ a b : loopCircle, ε ≤ dist a b →
@@ -74,10 +59,6 @@ theorem exists_pos_edist_of_dist_ge_R7A (g : SmoothRiemannianMetric 𝓘(ℝ, E)
   rw [ENNReal.ofReal_toReal (ne_top_of_le_ne_top ENNReal.one_ne_top (min_le_right _ _))]
   exact (min_le_left _ _).trans (hηK (a, b) hab)
 
-/-- **G2**（Courant–Lebesgue，边界参数化等度连续）：固定 Jordan 边界 `Γ`（embedding）、三个互异标记点
-`θ`、能量界 `Λ`。对任意 `ε > 0` 存在 `η > 0`，使得所有"光滑到边界、`g`-能量 `≤ Λ`、三点归一
-（`u (∂θⱼ) = Γ θⱼ`）、trace 是 `Γ ∘ σ`（`σ` weakly monotone once）"的盘有 `dist s t < η ⇒
-dist (σ s) (σ t) < ε`。不加 chord-arc。 -/
 theorem courant_lebesgue_equicontinuity_R7A (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {Γ : freeLoop M} (hΓ : Topology.IsEmbedding Γ) (θ : Fin 3 → loopCircle)
     (hθ : Function.Injective θ) {Λ : ℝ} (hΛ0 : 0 ≤ Λ) {ε : ℝ} (hε : 0 < ε) :
@@ -98,7 +79,6 @@ theorem courant_lebesgue_equicontinuity_R7A (g : SmoothRiemannianMetric 𝓘(ℝ
     have := min_le_left (ε / 3) (g₀ / 2)
     linarith
   obtain ⟨r₀, hr₀, hΓinv⟩ := exists_pos_edist_of_dist_ge_R7A g hΓ hε'pos
-  -- 选 `δ`
   set N : ℝ := 4 * Real.pi * (Λ + 1) / r₀ ^ 2 + 1 with hN
   have hNpos : 0 < N := by
     have : 0 ≤ 4 * Real.pi * (Λ + 1) / r₀ ^ 2 := by positivity
@@ -129,7 +109,6 @@ theorem courant_lebesgue_equicontinuity_R7A (g : SmoothRiemannianMetric 𝓘(ℝ
           nlinarith [sq_nonneg r₀, pow_pos hr₀ 2]
   refine ⟨δ / (2 * Real.pi), by positivity, ?_⟩
   intro u Q hQ hE hmark σ hσ htr s t hst
-  -- 标记点固定：`σ θⱼ = θⱼ`
   have hσθ : ∀ j, σ (θ j) = θ j := fun j => by
     have h : diskTrace u (θ j) = Γ (σ (θ j)) := congrArg (fun f : freeLoop M => f (θ j)) htr
     exact hΓ.injective (h.symm.trans (hmark j))
@@ -146,7 +125,6 @@ theorem courant_lebesgue_equicontinuity_R7A (g : SmoothRiemannianMetric 𝓘(ℝ
     have h2 : ((x j : ℝ) : loopCircle) = θ j := hx j
     rw [h2]
     exact hσθ j
-  -- `s`、`t` 的实数代表
   obtain ⟨s', rfl⟩ := QuotientAddGroup.mk_surjective s
   obtain ⟨h, hh, hhn⟩ := loopCircle_exists_minimal_lift (t - ((s' : ℝ) : loopCircle))
   have ht : t = ((s' + h : ℝ) : loopCircle) := by
@@ -155,7 +133,6 @@ theorem courant_lebesgue_equicontinuity_R7A (g : SmoothRiemannianMetric 𝓘(ℝ
   have hhlt : |h| < δ / (2 * Real.pi) := by
     rw [hhn, ← norm_sub_rev, ← dist_eq_norm]
     exact hst
-  -- crosscut
   obtain ⟨κ, hκlo, hκhi, hed⟩ := courant_lebesgue_crosscut_R7A g hQ hΛ0 hE s' hδpos hδ1
   have hκ0 : 0 < κ := lt_of_lt_of_le (by positivity) hκlo
   rw [hu, hu] at hed
@@ -177,10 +154,6 @@ theorem courant_lebesgue_equicontinuity_R7A (g : SmoothRiemannianMetric 𝓘(ℝ
   rw [ht]
   exact lt_of_le_of_lt (hosc s' hmem1 (s' + h) hmem2) hε'ε
 
-/-- **G2（度量在变）**：`uₙ` 是 `Gₙ`-Morrey 盘、`Gₙ → G` 于 `B`（`hrel`）、`range uₙ ⊆ B`、
-`A_{Gₙ}(uₙ) ≤ Λ`、三点归一 ⇒ 存在 `η > 0` 与终将的 `n`，使所有 `uₙ` 的边界参数化 `σ`（weakly monotone
-once）`η`-等度连续。能量用固定度量 `G` 衡量：`E_G(uₙ) ≤ 2 E_{Gₙ}(uₙ) = 2 A_{Gₙ}(uₙ) ≤ 2Λ`
-（`hrel` 取 `ε = 1/2`）。`Γ` smooth embedded（F1a 给每个 `uₙ` 的闭盘光滑延拓）。 -/
 theorem courant_lebesgue_equicontinuity_varying_R7A
     {G : SmoothRiemannianMetric 𝓘(ℝ, E) M} {Gn : ℕ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
     {B : Set M}
@@ -199,7 +172,6 @@ theorem courant_lebesgue_equicontinuity_varying_R7A
   refine ⟨η, hη, ?_⟩
   filter_upwards [hrel (1 / 2) (by norm_num)] with n hn
   obtain ⟨Q, hQ, -⟩ := morrey_disk_closed_extension_lipschitz_ADP (Gn n) hΓ (hu n)
-  -- `E_G(uₙ) ≤ 2 E_{Gₙ}(uₙ) = 2 A_{Gₙ}(uₙ) ≤ 2 Λ`
   have hpt : ∀ z, diskMapEnergyDensity G (diskExtension (u n)) z ≤
       2 * diskMapEnergyDensity (Gn n) (diskExtension (u n)) z := by
     intro z
@@ -238,7 +210,6 @@ theorem courant_lebesgue_equicontinuity_varying_R7A
   intro σ hσ htr
   exact hmain (u n) Q hQ hE (huθ n) σ hσ htr
 
-/-- `Γ` 连续 ⇒ `edist_g (Γ a) (Γ b)` 对圆周参数一致小。 -/
 theorem exists_dist_lt_edist_lt_R7A (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {Γ : freeLoop M}
     {ε : ℝ} (hε : 0 < ε) :
     ∃ δ : ℝ, 0 < δ ∧ ∀ a b : loopCircle, dist a b < δ →
@@ -271,7 +242,6 @@ theorem exists_dist_lt_edist_lt_R7A (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) 
       have := isMinOn_iff.mp hmin (a, b) this
       linarith
 
-/-- 圆周 `‖z‖ = 1` 上的两点 `z, w`：存在参数 `a, b` 使 `∂a = z`、`∂b = w`、`dist a b ≤ dist z w`。 -/
 theorem exists_boundary_params_R7A {z w : closedDisk} (hz : ‖(z : ℂ)‖ = 1) (hw : ‖(w : ℂ)‖ = 1) :
     ∃ a b : loopCircle, diskBoundary a = z ∧ diskBoundary b = w ∧ dist a b ≤ dist z w := by
   let h := AddCircle.homeomorphCircle (T := (1 : ℝ)) one_ne_zero
@@ -299,7 +269,6 @@ theorem exists_boundary_params_R7A {z w : closedDisk} (hz : ‖(z : ℂ)‖ = 1)
     rw [← hd]
     simpa using hl
 
-/-- **G2 consumer（边界等度连续）**：边界点上 `u` 的 `edist_g` 模连续性一致（`σ` 等度连续 + `Γ` 连续）。 -/
 theorem courant_lebesgue_boundary_modulus_R7A (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {Γ : freeLoop M} (hΓ : Topology.IsEmbedding Γ) (θ : Fin 3 → loopCircle)
     (hθ : Function.Injective θ) {Λ : ℝ} (hΛ0 : 0 ≤ Λ) {ε : ℝ} (hε : 0 < ε) :
@@ -318,8 +287,6 @@ theorem courant_lebesgue_boundary_modulus_R7A (g : SmoothRiemannianMetric 𝓘(�
   rw [hu, hu]
   exact hΓc _ _ (hmain u Q hQ hE hmark σ hσ htr a b (lt_of_le_of_lt hab hzw))
 
-/-- **G2 consumer（度量在变，R7 本体用）**：边界点上 `uₙ` 的 `edist_G` 模连续性对 `n` 一致（终将）。
-即 `∀ ε > 0, ∃ η > 0, ∀ᶠ n, ∀ z w ∈ ∂D, dist z w < η → edist_G (uₙ z) (uₙ w) < ε`。 -/
 theorem courant_lebesgue_boundary_modulus_varying_R7A
     {G : SmoothRiemannianMetric 𝓘(ℝ, E) M} {Gn : ℕ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
     {B : Set M}

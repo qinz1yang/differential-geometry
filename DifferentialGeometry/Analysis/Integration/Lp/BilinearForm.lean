@@ -237,6 +237,4 @@ theorem integral_mul_sum_norm_sq_le_bilinear
   filter_upwards [hcoerc, hζpos] with t ht hζt
   exact (mul_left_comm c (ζ t) _).le.trans (mul_le_mul_of_nonneg_left ht hζt)
 
-
-
 end MeasureTheory

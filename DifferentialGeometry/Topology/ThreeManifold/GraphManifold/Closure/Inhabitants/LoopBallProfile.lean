@@ -1,14 +1,9 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopShellRound
 
-/-!
-The original ball radial defining profile is smooth, equals the true full rim scalar,
-and becomes constant strictly inside the original ball chart radius.
--/
-
 set_option autoImplicit false
 noncomputable section
 open scoped ContDiff
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 private def ballProfileCutoff (r : ℝ) : ℝ := Real.smoothTransition (32 * (19 / 16 - r))
 
@@ -47,13 +42,11 @@ theorem loopBallProfile_large {r : ℝ} (hr : 19 / 16 ≤ r) :
     loopBallProfile r = -1 := by
   rw [loopBallProfile, ballProfileCutoff_large hr, zero_mul, add_zero]
 
-
 theorem loopBallProfile_smooth : ContDiff ℝ ∞ loopBallProfile := by
   have hc : ContDiff ℝ ∞ ballProfileCutoff :=
     (Real.smoothTransition.contDiff (n := ⊤)).comp
       (contDiff_const.mul (contDiff_const.sub contDiff_id))
   exact contDiff_const.add (hc.mul (contDiff_const.sub (contDiff_const.mul contDiff_id)))
-
 
 theorem loopBallProfile_nonpos {r : ℝ} : loopBallProfile r ≤ 0 ↔ 1 ≤ r := by
   by_cases hr : r ≤ 37 / 32
@@ -68,14 +61,12 @@ theorem loopBallProfile_nonpos {r : ℝ} : loopBallProfile r ≤ 0 ↔ 1 ≤ r :
       dsimp [loopBallProfile, ballProfileCutoff]
       exact add_nonpos (neg_nonpos.mpr zero_le_one) hm
 
-
 theorem loopBallProfile_pos {r : ℝ} : 0 < loopBallProfile r ↔ r < 1 := by
   exact lt_iff_lt_of_le_iff_le loopBallProfile_nonpos
-
 
 theorem loopBallProfile_rim {y : ℝ} (hy : |y| < 2) :
     loopBallProfile (1 + (1 / 16) * y) = -y := by
   have hb := (abs_lt.mp hy).2
   rw [loopBallProfile_small (by linarith)]
   ring
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

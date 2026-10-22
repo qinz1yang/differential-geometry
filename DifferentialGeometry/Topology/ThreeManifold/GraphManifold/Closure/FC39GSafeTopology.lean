@@ -2,30 +2,12 @@ import Mathlib.Topology.Separation.Regular
 import Mathlib.Topology.Connected.Basic
 import Mathlib.Analysis.Normed.Module.Convex
 
-/-!
-# FC39 GROUP G, lane FC39-G-SAFE: general topology for the safe neighbourhoods
-
-Pure topology (no rows), used by `stub_exists_safeNeighbourhoods` (step S0 of the lane sheet
-`build-logs/resume/sheet-FC39-G-SAFE.md`; external draft task 58 §一 S4):
-
-* `exists_closure_separation_pair_GSAFE` — two disjoint closed sets of a normal space have open
-  neighbourhoods with disjoint closures;
-* `exists_closure_separation_GSAFE` — a FINITE family of pairwise disjoint closed sets, all
-  disjoint from a closed obstacle `B`, has open neighbourhoods with pairwise disjoint closures, every
-  closure disjoint from `B`;
-* `inter_frontier_nonempty_of_isPreconnected_GSAFE` — a preconnected set meeting `s` and its
-  complement meets `frontier s`;
-* `isPreconnected_range_closedBall_GSAFE` — the range of a continuous map on the closed unit ball
-  of a normed space is preconnected.
--/
-
 set_option autoImplicit false
 
 open Set Function
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
-/-- Two disjoint closed sets of a normal space have open neighbourhoods with disjoint closures. -/
 theorem exists_closure_separation_pair_GSAFE {X : Type*} [TopologicalSpace X] [NormalSpace X]
     {s t : Set X} (hs : IsClosed s) (ht : IsClosed t) (hst : Disjoint s t) :
     ∃ u v : Set X, IsOpen u ∧ IsOpen v ∧ s ⊆ u ∧ t ⊆ v ∧ Disjoint (closure u) (closure v) := by
@@ -35,9 +17,6 @@ theorem exists_closure_separation_pair_GSAFE {X : Type*} [TopologicalSpace X] [N
   obtain ⟨v, hv, htv, hcv⟩ := normal_exists_closure_subset ht isClosed_closure.isOpen_compl htu
   exact ⟨u, v, hu, hv, hsu, htv, Set.disjoint_left.2 fun x hxu hxv => hcv hxv hxu⟩
 
-/-- **Finite closure separation with a closed obstacle.** In a normal space, finitely many
-pairwise disjoint closed sets, all disjoint from a closed set `B`, have open neighbourhoods whose
-closures are pairwise disjoint and disjoint from `B`. -/
 theorem exists_closure_separation_GSAFE {X ι : Type*} [TopologicalSpace X] [NormalSpace X]
     [Finite ι] (K : ι → Set X) (hK : ∀ i, IsClosed (K i))
     (hdisj : Pairwise fun i j => Disjoint (K i) (K j)) {B : Set X} (hB : IsClosed B)
@@ -68,7 +47,6 @@ theorem exists_closure_separation_GSAFE {X ι : Type*} [TopologicalSpace X] [Nor
       closure_mono inter_subset_left
     exact Set.disjoint_left.2 fun x hx hxB => hca i (h1 hx) hxB
 
-/-- A preconnected set meeting `s` and the complement of `s` meets the frontier of `s`. -/
 theorem inter_frontier_nonempty_of_isPreconnected_GSAFE {X : Type*} [TopologicalSpace X]
     {D s : Set X} (hD : IsPreconnected D) (h₁ : (D ∩ s).Nonempty) (h₂ : (D \ s).Nonempty) :
     (D ∩ frontier s).Nonempty := by
@@ -97,8 +75,6 @@ theorem inter_frontier_nonempty_of_isPreconnected_GSAFE {X : Type*} [Topological
   obtain ⟨z, -, hz₁, hz₂⟩ := hD _ _ isOpen_interior isOpen_interior hsub hx hy
   exact interior_subset hz₂ (interior_subset hz₁)
 
-/-- The range of a continuous map on the closed unit ball `{x // ‖x‖ ≤ 1}` of a real normed space
-is preconnected. -/
 theorem isPreconnected_range_closedBall_GSAFE {V X : Type*} [NormedAddCommGroup V]
     [NormedSpace ℝ V] [TopologicalSpace X] {φ : {x : V // ‖x‖ ≤ 1} → X} (hφ : Continuous φ) :
     IsPreconnected (range φ) := by
@@ -111,4 +87,4 @@ theorem isPreconnected_range_closedBall_GSAFE {V X : Type*} [NormedAddCommGroup 
   have : PreconnectedSpace {x : V // ‖x‖ ≤ 1} := Subtype.preconnectedSpace hball
   exact isPreconnected_range hφ
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

@@ -1,36 +1,11 @@
 import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusClosedModelFXR
 import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusWindowRHB
 
-/-!
-# D78-5 (3) / F-REG-1: the `ClosedFamilyInstanceC14ZV4` over the CORRECTED register torus
-
-Lane S-FIX-REG2 (suffix `_FXR`), G5b (a correction of G5's register section after
-F-REG-1 (by S-RHOBOUNDS): at registers whose volume parameter `w` is below `(3/10) β₂` the window
-`ρ_bounds` is FALSE on the existing fixture torus `torRegPeriods_OFC`, but TRUE on the corrected
-torus `torRegPeriodsR_RHB R` = periods `(N, N, min β₂ (w/4))`, with the same circle packet).
-
-On the corrected torus `torRegTorusF_RHB R`:
-
-* `torRegModelF_FXR R := torClosedModel_FXR (torRegPeriodsR_RHB R)` (the `ClosedModel` of G5 for
-  those periods; `ψ = refl`, `gX = torMetric_FXC1`, so `ballVolume` / `firstVolumeScale` of `gX`
-  ARE those of `g` at `ψ p = p`: no transport is needed, and the general transport is
-  `ClosedModel.firstVolumeScale_eq`);
-* **`torRegModelF_rhoBounds_FXR`**: LPA01's window `ρ_bounds` at `ρ ≡ 1` on the model, from
-  `ClosedLaterV4.torWindowF_RHB`, at EVERY register;
-* `torRegPacketsZF_FXR`: the final family `LocalChartPacketsC14Z` (empty zero family, vacuous weak
-  edge density), built from `torRegPacketsF_RHB` as `torRegPacketsZ_OFC` is from
-  `torRegPackets_OFC`;
-* `torRegClosedFamilyF_FXR`, `torRegClosedFamilyF_selected_FXR`: the `family` and `selected` fields;
-* **`torRegClosedFamilyInstanceF_FXR`**: the complete `ClosedFamilyInstanceC14ZV4 Kf R
-  (torRegModelF_FXR R) δ εr Λz` from ONE remaining input, the LPA02 joint witness `witness`
-  (layer iii); `ρ_bounds`, the family and the selection are supplied.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-open Set Function Manifold GC.Endpoint
+open Set Function Manifold DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry.Riemannian
 open scoped Manifold ContDiff
 
@@ -49,21 +24,16 @@ variable {D : ClosedEarlyData} {T : ClosedThresholdsV4 D} (R : ClosedRegisterV4 
   (hT : ClosedStrategyBelowV4 T (closedStrategyCompleteV4C D))
   (hlc : T.lc18 ≤ threeSplittingExclusionThreshold.{0, 0})
 
-/-- The normalized model of the CORRECTED register torus. -/
 abbrev torRegModelF_FXR : ClosedModel (torCarrier_FXR (torRegPeriodsR_RHB R))
     (torMetric_FXC1 (torRegPeriodsR_RHB R)) :=
   torClosedModel_FXR (torRegPeriodsR_RHB R)
 
-/-- **LPA01's window `ρ_bounds` for `ρ ≡ 1` on the model of the corrected register torus**, at
-every register. -/
 theorem torRegModelF_rhoBounds_FXR :
     ∀ p : (torRegModelF_FXR R).X,
       firstVolumeScale (torRegModelF_FXR R).gX p R.later.scale.w / 2 < (1 : ℝ) ∧
         (1 : ℝ) < 2 * firstVolumeScale (torRegModelF_FXR R).gX p (closedWPrime R.later.scale) :=
   ClosedLaterV4.torWindowF_RHB R.later
 
-/-- **The final family on the corrected register torus** (`o_M` a parameter; the zero family is
-empty): `torRegPacketsF_RHB` with the empty zero family and vacuous weak edge density. -/
 def torRegPacketsZF_FXR (Kf : ℕ) (δ εr Λz : ℝ)
     (oM : ManifoldOrientation 𝓘(ℝ, E3) (torRegTorusF_RHB R) 3) :
     LocalChartPacketsC14Z (torRegTorusF_RHB R) (torMetric_FXC1 (torRegPeriodsR_RHB R))
@@ -82,8 +52,6 @@ def torRegPacketsZF_FXR (Kf : ℕ) (δ εr Λz : ℝ)
       (R.torus_numbers_OFC hT hlc).2.2.1 (by decide) p)
   zero_sublevel_types := fun c hc => absurd hc (notMem_empty c)
 
-/-- **The `family` field of `ClosedFamilyInstanceC14ZV4` over the model of the corrected register
-torus** (scale `ρ ≡ 1`, orientation `M.orientation_RGC`). -/
 def torRegClosedFamilyF_FXR (Kf : ℕ) (δ εr Λz : ℝ) :
     LocalChartPacketsC14Z (torRegModelF_FXR R).X (torRegModelF_FXR R).gX
       (torRegModelF_FXR R).hmetric (fun _ => (1 : ℝ)) (fun _ => one_pos) R.later.scale.Λ R.β
@@ -94,7 +62,6 @@ def torRegClosedFamilyF_FXR (Kf : ℕ) (δ εr Λz : ℝ) :
       (torRegModelF_FXR R).orientation_RGC :=
   torRegPacketsZF_FXR R hT hlc Kf δ εr Λz (torRegModelF_FXR R).orientation_RGC
 
-/-- The `selected` field holds (vacuously: the zero family is empty). -/
 theorem torRegClosedFamilyF_selected_FXR (Kf : ℕ) (δ εr Λz : ℝ) :
     ∀ c (hc : c ∈ (torRegClosedFamilyF_FXR R hT hlc Kf δ εr Λz).zero.centres),
       ∃ s ∈ Icc R.later.split.T₀ R.later.split.V, ∃ hs : 0 < s,
@@ -103,9 +70,6 @@ theorem torRegClosedFamilyF_selected_FXR (Kf : ℕ) (δ εr Λz : ℝ) :
             hs :=
   fun c hc => absurd hc (notMem_empty c)
 
-/-- **`ClosedFamilyInstanceC14ZV4` over the corrected register torus** from the ONE remaining
-field, LPA02's joint witness (layer iii). LPA01's window, the final family and the selection are
-supplied. -/
 def torRegClosedFamilyInstanceF_FXR (Kf : ℕ) (δ εr Λz : ℝ)
     (hwit : Lpa02WitnessV2 (torRegModelF_FXR R).gX Kf R.later.scale.Λ R.later.scale.w εr
       R.later.err.co.e₀ R.later.split.T₀ R.later.split.V δ) :

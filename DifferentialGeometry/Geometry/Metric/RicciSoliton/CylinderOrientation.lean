@@ -90,8 +90,6 @@ private theorem exists_nonzero_alternating_three :
   change b.det b = 0 at hv
   exact one_ne_zero (b.det_self.symm.trans hv)
 
-
-
 theorem cylinderTangentFraming_antipodal
     (x : Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1 × Real)
     (v : TangentSpace ((𝓡 2).prod 𝓘(Real, Real)) x) :
@@ -132,7 +130,6 @@ theorem cylinderTangentFraming_diagonal
   change -(dIncl (n := 2) x.1 v.1 + (-v.2) • (x.1 : EuclideanSpace Real (Fin 3))) = _
   rw [neg_smul, neg_add, neg_neg]
 
-
 theorem cylinderTangentFraming_diagonal_reflection
     (x : Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1 × Real)
     (v : TangentSpace ((𝓡 2).prod 𝓘(Real, Real)) x) :
@@ -168,7 +165,6 @@ theorem cylinderDifferentialForm_diagonal
   have hx : (x.1 : EuclideanSpace Real (Fin 3)) ≠ 0 :=
     norm_ne_zero_iff.mp (by rw [mem_sphere_zero_iff_norm.mp x.1.2]; norm_num)
   exact alternating_three_apply_reflection α hx _
-
 
 private abbrev Cylinder := Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1 × Real
 private abbrev CylinderModel := (𝓡 2).prod 𝓘(Real, Real)
@@ -290,7 +286,6 @@ private theorem not_exists_cylinder_antipodal_invariant_nonvanishing_top_form :
     (cylinderFormCoefficient_ne_zero α hα β hβ) x (cylinderAntipodalDiffeomorph x)
       (cylinderFormCoefficient_antipodal α hα β hinv x)
 
-
 theorem not_exists_nonvanishing_cylinderAntipodalQuotient_top_form :
     ¬ ∃ β : DifferentialForm ((𝓡 2).prod 𝓘(Real, Real)) CylinderAntipodalQuotient 3,
       ∀ x, β x ≠ 0 := by
@@ -327,7 +322,6 @@ theorem not_exists_nonvanishing_realProjectivePlane_prod_real_top_form :
   exact DifferentialForm.pullback_ne_zero β cylinderAntipodalQuotientDiffeomorph
     cylinderAntipodalQuotientDiffeomorph.contMDiff x (hβ _)
       (cylinderAntipodalQuotientDiffeomorph.mfderivToContinuousLinearEquiv (by simp) x).surjective
-
 
 set_option backward.isDefEq.respectTransparency false in
 theorem exists_cylinderDiagonalQuotient_top_form
@@ -368,7 +362,6 @@ theorem exists_nonvanishing_cylinderDiagonalQuotient_top_form :
   obtain ⟨Ω, hΩ, _⟩ := exists_cylinderDiagonalQuotient_top_form α hα
   exact ⟨Ω, hΩ⟩
 
-
 theorem exists_nonvanishing_puncturedRealProjectiveThreeSpace_top_form :
     ∃ Ω : DifferentialForm (𝓡 3) PuncturedRealProjectiveThreeSpace 3,
       ∀ x, Ω x ≠ 0 := by
@@ -377,6 +370,5 @@ theorem exists_nonvanishing_puncturedRealProjectiveThreeSpace_top_form :
   refine ⟨DifferentialForm.pullback e e.contMDiff Ω, fun x => ?_⟩
   exact DifferentialForm.pullback_ne_zero Ω e e.contMDiff x (hΩ (e x))
     (e.mfderivToContinuousLinearEquiv (by simp) x).surjective
-
 
 end DifferentialGeometry.Geometry

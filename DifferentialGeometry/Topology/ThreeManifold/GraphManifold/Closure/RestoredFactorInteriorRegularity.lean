@@ -1,26 +1,20 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.RestoredTorusFactorRegularity
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.RestoredTorusFactorRegularity
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.BoundaryCappingCommutation
 import DifferentialGeometry.Topology.Manifold.ImmersionInterior
-
-/-!
-The actual uncapped quotient factor is locally a diffeomorphism on its physical puncture interior.
-The two original folds and the same signed seam supply all local comparisons.
--/
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
-open GC.Endpoint.CompactCarrier GC.GraphManifold.RelativeSphereCapping
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry.Topology.ThreeManifold.CompactCarrier DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RelativeSphereCapping
 open DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 private theorem restoredBoundary_cast_collar {P : CompactCarrier.{u}} {n m : ℕ}
     (hn : n = m) (E : BoundaryTori P n) (i : Fin m)
@@ -95,9 +89,9 @@ variable (H : (boundaryCappingCappedPairing K C S hK hS B ht Ki Γ
   (α : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus) (a : ℝ) (ha : 0 < a)
   (η : ℝ) (hη : 0 < η)
   (hAL : ∀ (t : Torus) (s : ℝ) (hs : 0 ≤ s), s < η →
-    A (Γ.collar 0 (t, halfPoint s hs)) = q (α t, -(s / a)))
+    A (Γ.collar 0 (t, halfSpacePoint s hs)) = q (α t, -(s / a)))
   (hJR : ∀ (t : Torus) (s : ℝ) (hs : 0 ≤ s), s < η →
-    J ((boundaryCappingTori C B ht).collar 0 ((markedRestorationMatching ψ ε) t, halfPoint s hs)) =
+    J ((boundaryCappingTori C B ht).collar 0 ((markedRestorationMatching ψ ε) t, halfSpacePoint s hs)) =
       q (α t, s / a))
 
 include h3 hι hbij hb hΓ hσ1 hgc hleft hright hcore hsphere
@@ -141,7 +135,7 @@ theorem restoredFactorInterior_isLocalDiffeomorph :
       rw [hFA]
       exact hAL v s hs (hsη.trans_le (min_le_left η σ))
     · intro v s hs hsη
-      have hp : ((markedRestorationMatching ψ ε) v, halfPoint s hs) ∈ halfCollarSource := by
+      have hp : ((markedRestorationMatching ψ ε) v, halfSpacePoint s hs) ∈ halfCollarSource := by
         change s < 1
         exact (hsη.trans_le (min_le_right η σ)).trans_le hσ1
       rw [hret _ _ hp, hFJ]
@@ -175,7 +169,7 @@ theorem restoredFactorInterior_isLocalDiffeomorph :
     rw [BoundaryTori.torusMap, ← hret _ _ (zero_mem_halfCollarSource _)]
     have hh := restoredTorusCollar_negative M φ S g ψ ε
       (boundaryCappingRetained C S B ht Ki) σ hσ hσ1 hgc t 0 (le_refl 0) hσ
-    simpa only [neg_zero, show halfPoint 0 (le_refl 0) = halfZero from rfl] using hh
+    simpa only [neg_zero, show halfSpacePoint 0 (le_refl 0) = halfZero from rfl] using hh
   intro x
   have hFx : IsLocalDiffeomorphAt (𝓡 3) N.model ∞ F x.val := by
     obtain ⟨z, hz⟩ := e.surjective (c.toBallChart.interiorToPunctured x)
@@ -203,7 +197,7 @@ theorem restoredFactorInterior_isLocalDiffeomorph :
         have hp : ι y = regularFibreRestorationSignedTube M φ (t, 0) := by
           rw [← hty]
           simpa only [BoundaryTori.torusMap,
-            show halfPoint 0 (le_refl 0) = halfZero from rfl] using hzero
+            show halfSpacePoint 0 (le_refl 0) = halfZero from rfl] using hzero
         rw [← hyval, hp]
         exact htor t
     · have hyval : markedRestorationFill M φ S g ε (Ki.core y) = x.val :=
@@ -269,4 +263,4 @@ theorem restoredFactorInterior_radial_isLocalDiffeomorphAt
     ι Γ hι hbij hb hΓ B ht Ki g ψ ε σ hσ hσ1 hgc hr0 hr1 H c e
     hleft hright hcore hsphere L A J hA hJ hAd hJd hLA hLJ q hq α a ha η hη hAL hJR _
 
-end GC.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

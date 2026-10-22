@@ -5,7 +5,7 @@ import Mathlib.Analysis.Calculus.FDeriv.Extend
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle Filter
 open DifferentialGeometry.Geometry.Curvature
@@ -166,4 +166,4 @@ theorem riemann_hasDerivWithinAt_terminal_of_solution
       ricciDrift04 (S.family.metric b) x) v) (Set.Iic b) b at h
   simpa only [Tensor0SSpace.sub_apply, Tensor0SSpace.smul_apply, smul_eq_mul] using h
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

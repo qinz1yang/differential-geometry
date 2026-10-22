@@ -1,27 +1,5 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatScrews
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatScrews
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypDisc
-
-/-!
-# The disc base chart of the hyperbolic connection models and their screws
-
-Lane B3c (design `docs/geometrization/handoffs/20261004-design-b3c-hyperbolic-rows.md`, §1–2).
-For the connection models `H² × ℝ` and `SL₂~` (`hyperbolicProfile l`, `l = 0, 1`) the plane
-coordinates of `ModelCoordinates` are the projection of the hyperboloid; the base coordinate
-`hb x = hypDisc (planeOf x)`, `hypDisc p = p/(1 + √(1 + |p|²))`, is the Poincaré disc of CF's
-`ε = 1` chart, a smooth map onto the unit disc with inverse `hypDiscInv w = 2w/(1 - |w|²)`
-(`hypDiscInv_hypDisc`, `hypDisc_hypDiscInv`) and injective derivative
-(`det_fderiv_hypDisc_ne_zero`), commuting with `conj` and with rotations about the axis.
-In upper half-plane coordinates `Z = X + i e^y` of `hyperboloidMap l (X, y, τ)` it is the Cayley
-map `cay Z = (iZ + 1)/(Z + i)` (`hb_hyperboloidMap`), X14's recentring acts by `Z ↦ aZ + b`
-with `a > 0` (`hb_recentre`), and for every such affine map the disc coordinate centred at the
-image of `i` is a rotation, `disc (cay (b + ai)) (cay (aZ + b)) = u · cay Z`, `|u| = 1`
-(`mob_cay_affine`, `norm_mobUnit`). Hence the unimodular rotation part of `recentre` cancels in
-a screw: in the Möbius coordinate centred at `hb v` the screw `screwAt v p q ℓ` is the rotation
-by `e^{-2πi/p}` (`mob_hb_screwAt`), for both hyperbolic models and every `v`. For `H² × ℝ` the
-fibre coordinate drops by `ℓ q/p` (`screwAt_hyperbolicProduct_two`). The point
-`hypVertex w = ofPlane (hypDiscInv w) 0` has base coordinate `w` (`hb_hypVertex`).
--/
 
 set_option autoImplicit false
 
@@ -30,13 +8,13 @@ noncomputable section
 open Complex
 open scoped ComplexConjugate ContDiff
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace ClosedTriangle
 
 namespace Hyp
 
-open GC.Geometry
+open DifferentialGeometry.Geometry
 
 def hypDisc (p : ℂ) : ℂ := p / ((1 + Real.sqrt (1 + normSq p) : ℝ) : ℂ)
 
@@ -401,4 +379,4 @@ end Hyp
 
 end ClosedTriangle
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

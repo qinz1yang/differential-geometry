@@ -1,32 +1,13 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainGaf07RowStrongApplications
 import DifferentialGeometry.Topology.Ehresmann.CircleBundleTrivializationEFE
 
-/-!
-# FDC03's circle bundle: local trivializations with the circle as fibre, in the GAF07 base chart
-
-Lane S-EDP-FDC, group G6 (partial; draft 74 D74-13). On a chain `C : Gaf02ChainEJA P …` and a circle
-chart index `i`, GAF07's strong row (`ActualStageChainGaf07RowStrong`/`Trivial`) gives the base
-piece `B₁^i = W₁ ∩ {v_i > .9R_i, ‖u_i‖ < 4v_i}` (`gaf07_circle_piece_GAFD`: `κ_i = R_i⁻¹u_i` maps it
-bijectively onto `B(0, 4)`), the base-chart map `g_i = κ_i ∘ π₁E : {p ∈ Y_i | ‖g_i p‖ < 4} → B(0, 4)`
-as a smooth proper surjective submersion (`gaf07_circle_chart_map_GAFD`) and the connected whole
-fibres (row item (7), `gaf07_circle_row_GAFD`).
-
-* **`Gaf02ChainEJA.gaf07_circle_trivial_circle_EFE`**: over every `y ∈ B(0, 4)` an open `Q ∋ y` of
-  the base ball and a diffeomorphism `g_i⁻¹(Q) ≃ₘ Q × Circle` (models `𝓘(ℝ, E3)` and
-  `(𝓡 2).prod (𝓡 1)`) whose first coordinate is `g_i` — the `CircleBundle.trivialization` /
-  `projection_trivialization` clauses in the chart `κ_i` of the base. Kernel:
-  `exists_circle_trivialization_of_proper_submersion_EFE` (`CircleBundleTrivializationEFE`).
-* `gaf07_circle_trivial_circle_C14Z_EFE`: the statement on the final closed family.
-* `Gaf02Chain.circle_cbase_isCompact_EFE`: `π₁E(M₃)` is compact for every closed `M₃` (`cbase_compact`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology.Ehresmann
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -119,8 +100,6 @@ namespace Gaf02Chain
 variable {P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr
     e T V} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-/-- **`CircleBundle.cbase_compact`**: the image `C₁ = π₁E(M₃)` of a closed set (the actual `M₃` is
-closed in the compact `X`) is compact. -/
 theorem circle_cbase_isCompact_EFE (C : Gaf02Chain P Kj Ξ Γ S eg c cw) {M₃ : Set X}
     (hM₃ : IsClosed M₃) :
     IsCompact ((fun p => (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.E p)) '' M₃) :=
@@ -131,7 +110,6 @@ end Gaf02Chain
 
 namespace Gaf02ChainEJA
 
-/-- **The circle trivializations on the final closed family** (`LocalChartPacketsC14Z`). -/
 theorem gaf07_circle_trivial_circle_C14Z_EFE {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3}
     (PZ : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM) {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ} {cadj : ℝ}

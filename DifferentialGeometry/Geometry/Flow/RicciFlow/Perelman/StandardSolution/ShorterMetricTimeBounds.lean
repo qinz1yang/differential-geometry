@@ -9,11 +9,11 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Solution.
 set_option autoImplicit false
 noncomputable section
 open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.RicciFlow
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Operator
 open scoped Manifold ContDiff
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [CompleteSpace E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
@@ -202,4 +202,4 @@ theorem exists_uniform_shorter_initial_metric_time_bounds
       exact mul_le_mul_of_nonneg_left hh' (by norm_num)
   exact metricDerivNorm_le_of_closed_evolution S.base.metric 0 θ hgram (S.base.metric 0)
     N Ev univ (L N) (hL N) hev hEv s hs t ht x (mem_univ x)
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

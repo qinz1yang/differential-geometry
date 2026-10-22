@@ -1,27 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedTransferNormal
 
-/-!
-# The transfer layer, field `cloudy` (lane BAUG-C)
-
-The spec field `cloudy` of `BoundaryEnhancedPlaneSpecV3` (FC27's (CS) for every selection of
-preimages) for the port table `portTable_BAUGC`, uniform in the stage, from the port clauses (M),
-(OWN), (TG value), (SEL), (LOC), (COV), (PRE) of `PortTargets v3.1` called at `(Γ, 5Σ/4, e')`
-(dry-run table in `build-logs/resume/state-BAUG-C.md`).
-
-* generic kernels `augmented_cloud_test_empty_BAUGC` (`J_∂(a) = ∅`) and
-  `augmented_bm_cloud_test_list_BAUGC` (one statement for every subsingleton list, `C = C_j + 2P_*`,
-  `e = e' + 2P_*θ`);
-* supply facts `augIntProj_stageProj_boundaryOriginalMap_BAUGC`, `stageProj_boundaryOriginalMap_inr_BAUGC`,
-  `rho_ratio_of_dist_lt_BAUGC` (`3ρ(a)/4 ≤ ρ(q) ≤ 5ρ(a)/4` on `D_a`),
-  `block_eq_boundaryBlock_of_mem_BAUGC`, `block_eq_zero_of_notMem_BAUGC`;
-* `cloud_local_BAUGC` (FC03 localization from (LOC) + (OWN)), `cloudy_at_point_BAUGC` (abstract plane),
-  `portTable_plane_eq_model_BAUGC`;
-* **`portTable_cloudy_BAUGC`**: the field `cloudy` of the port table;
-* consumer `transfer_numbers_BAUGC`: the numeric premises of the transfer (`cloudy`, `normal`) and of
-  the port called at `5Σ/4` from ProducerDP v3's numbers (`Σ < Γ/250`, `Σ < Γ³/(125(C_j + 2P_*))`,
-  `e < ΓΣ/100`, `16P_*θ ≤ e`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -29,8 +7,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -45,9 +23,6 @@ section Kernel
 
 variable {M ι κ E : Type*} [Fintype ι] [Fintype κ] [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- **(CS) for the augmented model with an empty list** (`J_∂(a) = ∅`): the closed graph test for
-`Φ^∂ = ι_int ∘ Ψ` with the left inverse `Pc ∘ pr_int`, when every boundary slot of the source map
-vanishes on the source set. -/
 theorem augmented_cloud_test_empty_BAUGC (F : M → BlockSpace (fun _ : ι ⊕ κ => ℝ²))
     (η : M → E) (D : Set M) (Ψ : E → BlockSpace (fun _ : ι => ℝ²)) (Φb : κ → E → ℝ × ℝ)
     (Pc : BlockSpace (fun _ : ι => ℝ²) →L[ℝ] E) (hPc : ∀ z, ‖Pc z‖ ≤ ‖z‖)
@@ -93,10 +68,6 @@ theorem augmented_cloud_test_empty_BAUGC (F : M → BlockSpace (fun _ : ι ⊕ �
     · rw [PiLp.sub_apply, PiLp.smul_apply, hzero q hq b, smul_zero, augmentedModel_apply_inr_BAUGC,
         augmentedBlocks_of_notMem_BAUGC Φb (Set.notMem_empty b), Pi.zero_apply, map_zero, sub_zero]
 
-/-- **(CS) for the augmented (BM) model on a whole support list** (`J_∂(a)` a subsingleton; one
-statement for `J = ∅` and `J = {b₀}`): the interior inputs, the vanishing of unlisted slots, the
-listed slot `F_b = slot(𝓑(t_b))` and BCG02's value clause give the test with
-`C = C_int + 2P_*`, `e = e_int + 2P_*ϑ` (`R ≤ 1` when `J ≠ ∅`). -/
 theorem augmented_bm_cloud_test_list_BAUGC (F : M → BlockSpace (fun _ : ι ⊕ κ => ℝ²))
     (η : M → E) (D : Set M) (Ψ : E → BlockSpace (fun _ : ι => ℝ²)) (J : Set κ)
     (hJ : J.Subsingleton) (cb : κ → ℝ) {R : ℝ} (hR : 0 < R) (hR1 : J.Nonempty → R ≤ 1)
@@ -168,7 +139,6 @@ namespace BoundarySupply
 variable (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ
   Λz θ W g δn n B oM)
 
-/-- The interior part of a stage point: `pr_int π_j F_∂(q) = π_{Q_j}(F_int(q))` on `W°`. -/
 theorem augIntProj_stageProj_boundaryOriginalMap_BAUGC (Φ : BoundaryInteriorSlots_BIF S)
     (st : Fin 3) (q : W.pieceInterior ⊤) :
     augIntProjCLM_BAUGC (Φ.stageProj st (S.boundaryOriginalMap q.val)) =
@@ -178,7 +148,6 @@ theorem augIntProj_stageProj_boundaryOriginalMap_BAUGC (Φ : BoundaryInteriorSlo
   rw [augIntProj_blockRestrict_disjSum_BAUGC, augIntProjCLM_eq_BAUGC,
     S.boundaryOriginalMap_interior_projection, S.interiorMapW_val_BAUGA]
 
-/-- A boundary slot of a stage point is the plane encoding of the collar block. -/
 theorem stageProj_boundaryOriginalMap_inr_BAUGC (Φ : BoundaryInteriorSlots_BIF S) (st : Fin 3)
     (p : W.Carrier) (i : Fin S.packet.cusp.count) :
     Φ.stageProj st (S.boundaryOriginalMap p) (Sum.inr i) =
@@ -186,8 +155,6 @@ theorem stageProj_boundaryOriginalMap_inr_BAUGC (Φ : BoundaryInteriorSlots_BIF 
   rw [BoundaryInteriorSlots_BIF.stageProj_inr_BGR]
   rfl
 
-/-- **Slow variation on the reference domains**: `d_ĝ(q, a) < C ρ(a)` with `C ≤ 950000Δ` gives
-`3ρ(a)/4 ≤ ρ(q) ≤ 5ρ(a)/4`. -/
 theorem rho_ratio_of_dist_lt_BAUGC (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ)
     (hΛΔ : 1000000 * Δ * Λ < 1 / 100000) {q a : W.pieceInterior ⊤} {C : ℝ}
     (hC : C ≤ 950000 * Δ)
@@ -211,7 +178,6 @@ theorem rho_ratio_of_dist_lt_BAUGC (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ)
   have h4 := abs_le.mp (h2.trans h3)
   constructor <;> linarith [h4.1, h4.2]
 
-/-- On the reference domain of a listed component the collar block is `𝓑(η_b)`. -/
 theorem block_eq_boundaryBlock_of_mem_BAUGC (hsep : S.SeparatedCollarZero_BIF) (hΛ : 0 ≤ Λ)
     (hΔ : 1 ≤ Δ) (hβ1 : 0 < β 1) (hΛΔ : 1000000 * Δ * Λ < 1 / 100000)
     (hreq : β 1 ^ 3 * (1000000 * Δ) < 1) {st : Fin 3} {a q : W.pieceInterior ⊤}
@@ -226,7 +192,6 @@ theorem block_eq_boundaryBlock_of_mem_BAUGC (hsep : S.SeparatedCollarZero_BIF) (
       {q : CuspHalfSpace | 2 < q.2.val 0 ∧ q.2.val 0 < 98} := ⟨q', ⟨hq2, hq98⟩, hqx⟩
   exact indicator_of_mem hmem _
 
-/-- Off the list the collar block vanishes on the reference domain. -/
 theorem block_eq_zero_of_notMem_BAUGC {st : Fin 3} {a q : W.pieceInterior ⊤}
     {i : Fin S.packet.cusp.count} (hi : i ∉ S.boundaryList_BIF st a)
     (hq : letI := inducedMetricSpace S.completion.metric;
@@ -241,8 +206,6 @@ section CloudParts
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ
   Λz θ W g δn n B oM}
 
-/-- **FC03 localization in the scaled form of the (CS) kernel** from the port clause (LOC) (radius
-`ρ_c` in the interior norm) and (OWN) on the core. -/
 theorem cloud_local_BAUGC (Φ : BoundaryInteriorSlots_BIF S) (st : Fin 3) {E : Type}
     [NormedAddCommGroup E] [NormedSpace ℝ E] (eta : W.pieceInterior ⊤ → E) (a : W.pieceInterior ⊤)
     (core : W.pieceInterior ⊤ → Prop) (Pca : BlockSpace (fun _ : S.IntTag_BAUGA => ℝ²) →L[ℝ] E)
@@ -275,10 +238,6 @@ theorem cloud_local_BAUGC (Φ : BoundaryInteriorSlots_BIF S) (st : Fin 3) {E : T
   rw [← hqy, map_smul, S.augIntProj_stageProj_boundaryOriginalMap_BAUGC Φ st q]
   exact hOWN q hq
 
-/-- **The (CS) test of the port table at one cloud point** (abstract plane
-`K = im D(Φ^∂[Ψ_a])(z)`, `z = Pc_a(pr_int(ρ(a)⁻¹x))`): from the port's model bounds, (OWN), (TG value)
-with error `e'` on the core, (LOC) / (COV) called at `5Σ/4`, a selected preimage `q̂ ∈ D_a` and
-BCG02's value clause on `D_a`, at radius `Σρ(q̂)` and quality `Γ`. -/
 theorem cloudy_at_point_BAUGC (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ) (hβ1 : 0 < β 1)
     (hΛΔ : 1000000 * Δ * Λ < 1 / 100000) (hreq : β 1 ^ 3 * (1000000 * Δ) < 1)
     (hsep : S.SeparatedCollarZero_BIF) (hθ : 0 ≤ θ) (Φ : BoundaryInteriorSlots_BIF S)
@@ -392,8 +351,6 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
     (letI := inducedMetricSpace S.completion.metric
      dist (pre x) (ref x) < stageDomain_BIF Δ st * S.rho (ref x)))
 
-/-- (PDEF) of the port table as the derivative image of the augmented PRUNED model
-`Φ^∂[K_int a ∘ Ψ_a]` (`K^∂ ∘ Φ^∂ = Φ^∂[K ∘ Ψ]`). -/
 theorem portTable_plane_eq_model_BAUGC
     {x : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)} (hx : x ∈ Φ.stageCloud st) :
     (portTable_BAUGC Φ st eta row Ψ Kint rpre pre ref href hrpre hpre).planes.plane x =
@@ -407,11 +364,6 @@ theorem portTable_plane_eq_model_BAUGC
   simp only [portModel_BAUGC]
   rw [augmentedPrune_comp_model_BAUGC]
 
-/-- **Field `cloudy` of the port table** (FC27's (CS) for every selection of preimages, stage
-uniform): from the port's model bounds (M), (OWN), (TG value) with error `e'` on the core, the
-model preimage in the core, (LOC) / (COV) called at `5Σ/4`, (PRE) (preimages in `D_a`), `S_j ⊆ S̃_j`
-and BCG02's value clause on `D_a`; numbers `Σ < Γ/250`, `Σ < Γ³/(125(C_j + 2P_*))`,
-`e' + 2P_*θ < ΓΣ/100`. -/
 theorem portTable_cloudy_BAUGC (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ) (hβ1 : 0 < β 1)
     (hΛΔ : 1000000 * Δ * Λ < 1 / 100000) (hreq : β 1 ^ 3 * (1000000 * Δ) < 1)
     (hsep : S.SeparatedCollarZero_BIF) (hθ : 0 ≤ θ) {Cj eg' Γ sg : ℝ} (hCj : 0 < Cj)
@@ -481,12 +433,6 @@ theorem portTable_cloudy_BAUGC (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ) (hβ1 : 0 < β
 
 end Cloud
 
-/-! ### Consumer: the numbers of the transfer -/
-
-/-- **The numeric premises of the transfer from ProducerDP v3's numbers**: with the port called at
-`(Γ, Σ' = 5Σ/4, e' = e/2)`, the port's own numbers hold (`Σ' < Γ/200`, `Σ' < Γ³/(100C_j)`,
-`e' < ΓΣ'/100`), and the transfer's budgets hold (`cloudy`: `e' + 2P_*θ < ΓΣ/100`; `normal`:
-`e' + 6P_*θ ≤ e`). -/
 theorem transfer_numbers_BAUGC {Γ sg eg Cj θ : ℝ} (hΓ : 0 < Γ) (hCj : 0 < Cj)
     (hsgΓ : sg < Γ / 250) (hsgC : sg < Γ ^ 3 / (125 * (Cj + 2 * bmConst_BAUGC))) (heg : 0 < eg)
     (hegΓ : eg < Γ * sg / 100) (h16 : 16 * bmConst_BAUGC * θ ≤ eg) :

@@ -7,7 +7,7 @@ open Set Filter Manifold
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 
@@ -66,4 +66,4 @@ theorem exists_standard_scalar_lower_bound :
   rw [S.terminalRegularRegion_eq_bot]
   simp
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

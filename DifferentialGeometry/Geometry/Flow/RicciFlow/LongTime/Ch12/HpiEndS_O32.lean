@@ -7,21 +7,16 @@ open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology Set
-open Manifold GC.LongTime DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.RicciFlow.Surgery.Topology Set
+open Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff ENNReal
 
 universe u
 
-namespace GC.LongTime.Ch12
-
-/-! CH12-O32 G3b: (1) escape-start form from hEnd-S: the dyadic construction starts from S's own
-approximating map at slice `i` for every large `i` (`HEq` because the start time is written
-`2 ^ 0 * T`); (2) the S8 v5 wrapper `hpi03_discrete_O32` from hLTF04 + parts P1/P2; (3) minimal
-cusp-count choice among the actual `w`-thick limits (`Nat.find`). -/
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 theorem hpi03_discrete_from_endS_O32 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) (wstar a : ℝ)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) (wstar a : ℝ)
     (S : LatePointSequence_S13 F)
     (Φ : PointedRiemannianConvergenceMaps S.pointedSeq (modelPointed_S13 H) id)
     (hLTF04 : ∀ (H' : FiniteVolumeHyperbolicModel.{u}) (R' ε' : ℝ) (k' : ℕ), 0 < R' → 0 < ε' →
@@ -183,9 +178,8 @@ theorem hpi03_discrete_from_endS_O32 {P : OrientedThreeStage.{u}} {g : P.Metric}
     hTth (S.slices i).time hTpos hTth' g₁ hg₁
   exact ⟨f, E, η, ρ, ν, h, fun h0 p hp => (heq_of_eq (hstart h0 p hp)).trans (hheq p)⟩
 
-/-- G3 wrapper: S8 v5 from hLTF04 and the parts P1 `hconvS`, P2 `hstepW`. -/
 theorem hpi03_discrete_O32 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) (wstar a : ℝ)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) (wstar a : ℝ)
     (S : LatePointSequence_S13 F)
     (Φ : PointedRiemannianConvergenceMaps S.pointedSeq (modelPointed_S13 H) id)
     (hLTF04 : ∀ (H' : FiniteVolumeHyperbolicModel.{u}) (R' ε' : ℝ) (k' : ℕ), 0 < R' → 0 < ε' →
@@ -316,9 +310,8 @@ theorem hpi03_discrete_O32 {P : OrientedThreeStage.{u}} {g : P.Metric}
   hpi03_discrete_of_end_v5_O24 F H wstar a hLTF04
     (hEnd_v5_of_S_O32 F H wstar a S Φ (hEnd_S_of_parts_O32 F H wstar a S Φ hconvS hstepW))
 
-/-- Minimal cusp count among the actual `w`-thick limits (S1 v3 needs `Tr.count ≤ Tr'.count`). -/
 theorem exists_min_count_limit_O32 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (w : ℝ)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (w : ℝ)
     (hHG03 : ∀ H : FiniteVolumeHyperbolicModel.{u}, Nonempty (HyperbolicTruncation H))
     (hex : ∃ H : FiniteVolumeHyperbolicModel.{u}, IsActualWThickLimit_S13 F w H) :
     ∃ (H : FiniteVolumeHyperbolicModel.{u}) (Tr : HyperbolicTruncation H),
@@ -336,4 +329,4 @@ theorem exists_min_count_limit_O32 {P : OrientedThreeStage.{u}} {g : P.Metric}
   rw [hn]
   exact Nat.find_min' hP ⟨H', Tr', hH', rfl⟩
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

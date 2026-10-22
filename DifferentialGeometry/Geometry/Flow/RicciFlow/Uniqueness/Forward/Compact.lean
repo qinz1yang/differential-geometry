@@ -11,7 +11,7 @@ open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 section InnerProductModel
 
@@ -148,4 +148,4 @@ theorem metric_eq_on_Ico_of_initial_of_compact
       (metricDerivAt S₂ hS₂ ⟨t, hreg₂ ht⟩ x v w).hasDerivWithinAt (s := Ici a)
   · exact hinit
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

@@ -17,7 +17,7 @@ namespace Connection
 open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
   (gFibreOpBound ccTensorBilinSymm ccTensorBilin ccTensorBilin_apply ccTensorBilinSymm_apply
     ccTensorBilinSymm_symm)

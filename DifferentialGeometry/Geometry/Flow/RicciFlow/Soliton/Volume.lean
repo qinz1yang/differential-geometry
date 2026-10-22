@@ -9,7 +9,7 @@ noncomputable section
 open Bundle Manifold MeasureTheory
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Soliton
+namespace DifferentialGeometry.RicciFlow.Soliton
 
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Integral.Measure
@@ -66,4 +66,4 @@ theorem canonicalMetricFamily_volumeMeasure
   rw [canonicalMetricFamily_eq (I := I) g f sigma hcomplete hsol ht]
   exact canonicalMetric_volumeMeasure (I := I) g f sigma hcomplete hsol ht
 
-end DifferentialGeometry.PDE.RicciFlow.Soliton
+end DifferentialGeometry.RicciFlow.Soliton

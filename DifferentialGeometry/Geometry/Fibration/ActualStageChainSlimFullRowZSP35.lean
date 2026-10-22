@@ -1,36 +1,15 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainSlimClosedComponent
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainSlimLoopCircleZSP35
 
-/-!
-# ZSP04, the full row on one `K₃`: base domain, piece, bundle over arcs and loops, end faces
-
-Lane S-ZSP04, group G19. Blueprint `master207B.tex`, ZSP04 (B:6531–6595). One `K₃, D₃ = K₃ ∩ C₃`
-(`zsp04_D3_ZSP35`, G15) carries ALL clauses of the row at once:
-
-* (SK) and the point-set clauses of `zsp0405_row_ZSP35` (G16): `D₃ = K₃ ∩ C₃`, `∂D₃ = (∂K₃ ∩
-  int C₃) ⊔ (int K₃ ∩ ∂C₃)`, `M^slim = f₃⁻¹(D₃) = M₁ ∩ f₃⁻¹(K₃)` compact, regular closed, onto `D₃`,
-  containing every slab point of `M₁`, with the collar along `∂M₁`, `M^slim ∩ ∂Z = f⁻¹(K₃ ∩ ∂C₃)`
-  a union of ENTIRE zero faces, `∂M^slim = f⁻¹(∂D₃)`, and the empty family giving the empty piece;
-* the smooth bundle: over every ARC of `D₃` a whole interval product `S² × I` / `T² × I` (S0, EFE
-  G1, `slim_arc_product_EFE`); over every LOOP of `D₃` the circle-valued submersion of
-  `slim_loop_circle_ZSP35` (S1, G18) on the open compact `O_j ⊆ int M^slim`;
-* the end classification: every arc end is a ZERO-FACE end (`int K₃ ∩ ∂C₃`: its whole fibre lies in
-  `M^slim ∩ ∂Z`) or a FREE end (`∂K₃ ∩ int C₃`: its whole fibre lies in `∂M^slim` and misses `∂Z`).
-
-`Gaf02ChainEJA.zsp04_full_row_ZSP35` (final family, `K ≥ 5`, `εr < 1/2`). Consumer:
-`zsp04_full_row_C14Z_ZSP35`; dihedral instance (slim family EMPTY: an empty-truth test) in
-`ActualStageChainSlimFullRowInstanceZSP35`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
-open GC.GraphManifold GC.Endpoint
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Topology DifferentialGeometry.Topology.Ehresmann
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -61,9 +40,6 @@ variable {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3} {cadj : ℝ}
   {P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
     T V vs ζ Λz oM}
 
-/-- **The arc ends of `D₃`** (ZSP04's end classification): every end `y` of an arc of `D₃` is a
-ZERO-FACE end (`y ∈ int K₃ ∩ ∂C₃`, whole fibre inside `M^slim ∩ ∂Z`) or a FREE end
-(`y ∈ ∂K₃ ∩ int C₃`, whole fibre inside `∂M^slim` and disjoint from `∂Z`). -/
 theorem slim_arc_end_kinds_ZSP35
     (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
     (K₃ D₃ : SmoothCompactOneDomain_BCF C.slimBs_ZSP35)
@@ -132,10 +108,6 @@ theorem slim_arc_end_kinds_ZSP35
     rw [← hfz] at hxm
     exact hxm.2
 
-/-- **The slim piece over one `K₃`** (the point-set part of ZSP04 for the `K₃, D₃` of
-`zsp04_D3_ZSP35`): `M^slim = f⁻¹(D₃) = M₁ ∩ f⁻¹(K₃)` is compact, regular closed, onto `D₃`,
-has the collar, meets `∂Z` in `f⁻¹(K₃ ∩ ∂C₃)` (a union of entire zero faces), and
-`∂M^slim = f⁻¹(∂D₃)`. -/
 theorem slim_piece_facts_ZSP35
     (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
     (hεr : εr < 1 / 2) (K₃ D₃ : SmoothCompactOneDomain_BCF C.slimBs_ZSP35)
@@ -181,7 +153,6 @@ theorem slim_piece_facts_ZSP35
     rw [h3, hD]
   exact ⟨hSD, hSeq, hSc, hreg, hD ▸ himg, hcollar, h4, hfaces, hfp⟩
 
-/-- Every slab point of `M₁` lies in the slim piece. -/
 theorem slim_piece_slab_ZSP35
     (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
     (K₃ : SmoothCompactOneDomain_BCF C.slimBs_ZSP35)
@@ -199,7 +170,6 @@ theorem slim_piece_slab_ZSP35
     DifferentialGeometry.Topology.mem_image_interior_preimage_val_iff.mp (hKs (Or.inl hw))
   exact hOK ⟨hwO, hwB⟩
 
-/-- An empty slim family gives the empty slim piece. -/
 theorem slim_piece_empty_ZSP35
     (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
     (hεr : εr < 1 / 2) (Kb : Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)))
@@ -210,7 +180,6 @@ theorem slim_piece_empty_ZSP35
   have hi := (Set.Finite.mem_toFinset _).mp i.2
   exact (Set.eq_empty_iff_forall_notMem.mp h0) _ hi
 
-/-- The whole preimage of a loop of `D₃` lies in the interior of the slim piece. -/
 theorem slim_loop_preimage_interior_ZSP35
     (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
     (hK : 5 ≤ K) (K₃ D₃ : SmoothCompactOneDomain_BCF C.slimBs_ZSP35)
@@ -223,7 +192,6 @@ theorem slim_loop_preimage_interior_ZSP35
   rw [D₃.carrier_eq]
   exact Or.inr (mem_iUnion.mpr ⟨j, hx⟩)
 
-/-- **ZSP04 on one `K₃`** (B:6531–6595; the full row): see the module docstring. -/
 theorem zsp04_full_row_ZSP35
     (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
     (hεr : εr < 1 / 2) (hK : 5 ≤ K) :
@@ -315,10 +283,6 @@ end Gaf02ChainEJA
 
 section Consumer
 
-/-- **Consumer: ZSP04's smooth slim bundle over `D₃` on the final family**, unpacked: a compact
-`M^slim = f₃⁻¹(D₃)` onto `D₃`, whose preimage of every ARC is the range of a smooth injective
-full-rank map `S² × I` / `T² × I → M` over the arc with every end fibre in `∂M^slim`, and whose
-preimage of every LOOP is an open compact piece of `M^slim` with a circle-valued submersion. -/
 theorem zsp04_full_row_C14Z_ZSP35 {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3} {cadj : ℝ}
     {P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM}

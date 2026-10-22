@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Partition.
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.Average.Weights.Basic
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Covering.ExponentialBallCovering
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Uniform.HatBounds
+
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
@@ -211,7 +212,6 @@ noncomputable def seqAtom (hd : InjectivityRadiusDecay (I := I) X) {D : Real}
         gluingBump (L.lamInf (gamma : Nat))
           (hd.lambda_pos hD (L.rInf (gamma : Nat))) ((dist c q) ^ 2)
 
-
 @[simp] theorem seqAtom_subseq (hd : InjectivityRadiusDecay (I := I) X) {D : Real}
     (hD : 0 < D) (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
     (L : NetLimitData hd D P) (pb : hd.PackingBound D) (r : Real)
@@ -226,7 +226,6 @@ noncomputable def seqAtom (hd : InjectivityRadiusDecay (I := I) X) {D : Real}
   | none => rfl
   | some c => congr 2
 
-
 @[simp] theorem seqAtom_none (hd : InjectivityRadiusDecay (I := I) X) {D : Real}
     (hD : 0 < D) (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
     (L : NetLimitData hd D P) (pb : hd.PackingBound D) (r : Real) (k : Nat)
@@ -234,7 +233,6 @@ noncomputable def seqAtom (hd : InjectivityRadiusDecay (I := I) X) {D : Real}
     (hc : seqCenter hd D P (L.φ k) (gamma : Nat) = none) :
     seqAtom hd hD P L pb r k gamma = 0 := by
   simp [seqAtom, hc]
-
 
 theorem seqAtom_some (hd : InjectivityRadiusDecay (I := I) X) {D : Real}
     (hD : 0 < D) (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
@@ -289,7 +287,6 @@ theorem seqAtom_contMDiff (hd : InjectivityRadiusDecay (I := I) X) {D : Real}
         quadNormal_contMDiff (X.obj (L.φ k)).metric c
           (gluingBump lam hlam) ((gluing_bump_outer_radius_lt lam hlam).trans hR)
 
-
 theorem seqAtom_Icc (hd : InjectivityRadiusDecay (I := I) X) {D : Real}
     (hD : 0 < D) (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
     (L : NetLimitData hd D P) (pb : hd.PackingBound D) (r : Real) (k : Nat)
@@ -308,7 +305,6 @@ theorem seqAtom_nonneg (hd : InjectivityRadiusDecay (I := I) X) {D : Real}
     (gamma : Fin (pb.A r)) (q : (X.obj (L.φ k)).M) :
     0 ≤ seqAtom hd hD P L pb r k gamma q :=
   (seqAtom_Icc hd hD P L pb r k gamma q).1
-
 
 theorem seqAtom_one (hd : InjectivityRadiusDecay (I := I) X) {D : Real}
     (hD : 0 < D) (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
@@ -395,7 +391,6 @@ theorem seqWeights_ev (hd : InjectivityRadiusDecay (I := I) X) {D : Real}
   filter_upwards [L.innerBall_cover hd hD P hre pb r] with k hcover
   exact seqWeights_weightDataOn hd hD P L pb r k i0 hcover
 
-
 private theorem packA_pos (hd : InjectivityRadiusDecay (I := I) X) {D : Real}
     (hre : hd.RealizesDistance) (pb : hd.PackingBound D) {r : Real} (hr : 0 ≤ r) :
     0 < pb.A r := by
@@ -420,7 +415,6 @@ noncomputable def baseIndex (hd : InjectivityRadiusDecay (I := I) X) {D : Real}
     (hre : hd.RealizesDistance) (pb : hd.PackingBound D) {r : Real} (hr : 0 ≤ r) :
     Fin (pb.A r) :=
   ⟨0, packA_pos hd hre pb hr⟩
-
 
 @[simp] theorem baseIndex_val (hd : InjectivityRadiusDecay (I := I) X) {D : Real}
     (hre : hd.RealizesDistance) (pb : hd.PackingBound D) {r : Real} (hr : 0 ≤ r) :

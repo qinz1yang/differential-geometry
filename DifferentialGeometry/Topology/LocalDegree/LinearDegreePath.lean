@@ -35,7 +35,6 @@ private def reductionBasis
   gramSchmidtOrthonormalBasis (𝕜 := ℝ) (by simp)
     (fun i => A (EuclideanSpace.basisFun (Fin n) ℝ i))
 
-
 def orthogonalReduction
     (A : EuclideanSpace ℝ (Fin n) ≃L[ℝ] EuclideanSpace ℝ (Fin n)) :
     EuclideanSpace ℝ (Fin n) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin n) :=
@@ -62,7 +61,6 @@ def orthogonalReductionPath
     intro x
     change (1 - (1 : ℝ)) • A x + (1 : ℝ) • orthogonalReduction A x = _
     simp
-
 
 theorem orthogonalReductionPath_apply
     (A : EuclideanSpace ℝ (Fin n) ≃L[ℝ] EuclideanSpace ℝ (Fin n))
@@ -133,14 +131,12 @@ private theorem reductionPath_det_factor
   intro x
   exact ((orthogonalReduction A).apply_symm_apply _).symm
 
-
 theorem orthogonalReductionPath_det_ne_zero
     (A : EuclideanSpace ℝ (Fin n) ≃L[ℝ] EuclideanSpace ℝ (Fin n)) (t : unitInterval) :
     LinearMap.det (orthogonalReductionPath A t).toLinearMap ≠ 0 := by
   rw [reductionPath_det_factor]
   exact mul_ne_zero ((orthogonalReduction A).toLinearEquiv.isUnit_det'.ne_zero)
     (triangularPart_pos A t).ne'
-
 
 theorem orthogonalReductionPath_det_sign
     (A : EuclideanSpace ℝ (Fin n) ≃L[ℝ] EuclideanSpace ℝ (Fin n)) (t : unitInterval) :
@@ -151,7 +147,6 @@ theorem orthogonalReductionPath_det_sign
         SignType.sign (LinearMap.det (orthogonalReduction A).toLinearMap) := by
     rw [reductionPath_det_factor, sign_mul, sign_pos (triangularPart_pos A s), mul_one]
   exact (h t).trans (by simpa using (h 0).symm)
-
 
 theorem orthogonalReduction_det_sign
     (A : EuclideanSpace ℝ (Fin n) ≃L[ℝ] EuclideanSpace ℝ (Fin n)) :
@@ -164,13 +159,11 @@ theorem orthogonalReduction_det_sign
     simp
   simpa only [hQ] using orthogonalReductionPath_det_sign A 1
 
-
 def orthogonalReductionPathEquiv
     (A : EuclideanSpace ℝ (Fin n) ≃L[ℝ] EuclideanSpace ℝ (Fin n)) (t : unitInterval) :
     EuclideanSpace ℝ (Fin n) ≃L[ℝ] EuclideanSpace ℝ (Fin n) :=
   (orthogonalReductionPath A t).toContinuousLinearEquivOfDetNeZero
     (orthogonalReductionPath_det_ne_zero A t)
-
 
 @[simp]
 theorem orthogonalReductionPathEquiv_apply
@@ -178,12 +171,10 @@ theorem orthogonalReductionPathEquiv_apply
     (t : unitInterval) (x : EuclideanSpace ℝ (Fin n)) :
     orthogonalReductionPathEquiv A t x = orthogonalReductionPath A t x := rfl
 
-
 theorem orthogonalReductionPath_bijective
     (A : EuclideanSpace ℝ (Fin n) ≃L[ℝ] EuclideanSpace ℝ (Fin n)) (t : unitInterval) :
     Function.Bijective (orthogonalReductionPath A t) :=
   (orthogonalReductionPathEquiv A t).bijective
-
 
 theorem orthogonalReductionPath_nonzero
     (A : EuclideanSpace ℝ (Fin n) ≃L[ℝ] EuclideanSpace ℝ (Fin n)) (t : unitInterval)

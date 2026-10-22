@@ -1,13 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.SmallVol.Pre841E2ERegionalCXSK
 
-/-!
-# 同一 κ 的两个实际 volume 消费结论（CX-SEEDK）
-
-retention 原前提产出 d 与区域下界，再实际调用 d.eventually_localKappa_base。
-结论的单一 κ 同时控制坏点附近测试球与同源 seed/center 区域测试球。
-没有从孤立 Pre841Data 反推区域控制，没有增加 global nr=0 window。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -15,18 +7,17 @@ noncomputable section
 open Set Filter DifferentialGeometry MeasureTheory
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open GC.GeneralFlow
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery
 open scoped Manifold ContDiff ENNReal NNReal Topology
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- 实际 consumer：原 retention 输入给同一 κ 的 base 与区域 volume inequalities。 -/
 theorem exists_sameKappa_base_regional_of_retention_CXSK
     {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     (N : Pre841NativeData_C11K (fun n => (F.tower.history n).toHistory))
     (rad Df εf cap : ℕ → ℝ) (mf : ℕ → ℕ) (hrad : ∀ m, 0 < rad m)
     (hnr1 : ∀ s, 0 ≤ s → N.params.neckRadius s ≤ 1)
@@ -158,4 +149,4 @@ theorem exists_sameKappa_base_regional_of_retention_CXSK
     aSeed haT hclock seedTrace s hst y R hR hradii hwin hdist hseedWin
   exact ⟨d.kappa, d.kappa_pos, fun D => d.eventually_localKappa_base D, hregion⟩
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

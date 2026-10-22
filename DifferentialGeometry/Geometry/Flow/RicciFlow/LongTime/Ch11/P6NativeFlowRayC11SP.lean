@@ -2,29 +2,18 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6NativeNzeroF
 
 set_option autoImplicit false
 
-/-!
-# G9′：`hnzero` ⇐ ray 点列上的 cone 点 flow（O-CH11-NATIVE-NJ，后缀 `_C11SP`）
-
-lead 00:0x 裁定 (b)：SPINE-B G9 的车道内 binder `hflowN` 可以收窄，但不改 SPINE-B 文件。本文件：
-* `cone_flow_exclusion_adm_C11SP`：A2 史无关 exclusion 的孪生，`hflow` 只对满足平移封闭谓词 `Adm` 的
-  点列要求（A2 原定理签名不动）。
-* `puncturedConeEnd_ray_C11SP`：A1 cone end 的孪生，保留 `xW n = ray (times n)`。
-* `native_hnzero_of_flowRay_C11SP`（PROVISIONAL[hflowN′]）：结论 = `hnzero` 体（G9 逐字），
-  `hflowN′` 的 flow 子句只对 ray 点列要求。
--/
-
 noncomputable section
 
 open Set Filter DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
-open GC.GeneralFlow
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -32,7 +21,6 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
-/-- pointed limit 的 `RegularSpace`（同 A2 / A1 的 private local instance；W 形 metric 需要）。 -/
 private local instance pointedLimitRegular_FR_C11SP
     (L : PointedRiemannianManifold.{u, 0, 0} ThreeModel) : RegularSpace L.M := by
   let _ : LocallyCompactSpace L.M := ChartedSpace.locallyCompactSpace ThreeSpace L.M
@@ -67,8 +55,6 @@ private theorem isCompact_closedBall_of_lt_dist_puncture_FR_C11SP {W : Type*} [M
   exact ((UniformSpace.Completion.isUniformInducing_coe W).isInducing.isCompact_preimage_iff
     hKr).mpr hKc
 
-/-- A2 `guard_cone_flow_exclusion_C11SP` 的孪生：`hflow` 只对满足 `Adm`（对平移封闭）的点列要求；
-cone 端点点列本身满足 `Adm`。证明逐字（`hflow` 只在尾段 `xW (· + N)` 上调用一次）。 -/
 theorem cone_flow_exclusion_adm_C11SP
     (Pl : PointedRiemannianManifold.{u, 0, 0} ThreeModel)
     (W : TopologicalSpace.Opens Pl.M) (hWc : PathConnectedSpace W)
@@ -296,8 +282,6 @@ theorem cone_flow_exclusion_adm_C11SP
     rw [hdistH, hdistP] at h
     exact h
 
-/-- A1 `guard_puncturedConeEnd_C11SP` 的孪生：保留 `coneEnd_of_operatorNonneg_neckedRay_C11SP` 已给出的
-"cone 端点点列在 ray 上"（`xW n = ray (times n)`，`times n → rho`）。 -/
 theorem puncturedConeEnd_ray_C11SP :
     ∀ (Pl : PointedRiemannianManifold.{u, 0, 0} ThreeModel) (rho : ℝ) (hrho : 0 < rho)
       (ray : C(Ico (0 : ℝ) rho, Pl.M)),
@@ -374,17 +358,13 @@ theorem puncturedConeEnd_ray_C11SP :
   exact ⟨W, hWc, qW, delta, hdelta, hK, hcover, hcone, xW, ⟨times, hxt, htimes⟩, hxW, hQW',
     ((2 * (1 / 4000000 : ℝ))⁻¹) ^ 2 / 8, by norm_num, hlower', hupper'⟩
 
-/-- **G9′（PROVISIONAL[hflowN′]）**：`hnzero` ⇐ native 版 necked ray + **ray 点列上**的 cone 点 flow。
-`hflowN′` = G9 的 `hflowN`，flow 子句只对 `xW n = ray (times n)`、`times n → rho` 的点列要求
-（lead 00:0x 裁定 (b)）；
-结论（`hnzero` 体）与 G9 逐字相同。 -/
 theorem native_hnzero_of_flowRay_C11SP
     (P : OrientedThreeStage.{u}) (g : P.Metric)
     (hflowN' :
       ∃ ε₀ : ℝ, 0 < ε₀ ∧
         ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
           {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
-          (S : PreparedSpatialChain pBase Γf P g) (F : GC.Interface.RawSurgery P g)
+          (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
           (q : CutoffParameters), F.tower = S.tower →
           (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
             q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
@@ -469,7 +449,7 @@ theorem native_hnzero_of_flowRay_C11SP
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
         {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
-        (S : PreparedSpatialChain pBase Γf P g) (F : GC.Interface.RawSurgery P g)
+        (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
         (q : CutoffParameters), F.tower = S.tower →
         (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
           q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
@@ -513,4 +493,4 @@ theorem native_hnzero_of_flowRay_C11SP
       exact ⟨fun n => times (n + N), fun n => ht (n + N), hlim.comp (tendsto_add_atTop_nat N)⟩)
     (hflowPl W) qW delta hdelta hK hcover hcone xW hxt hxW hQW c hc hlower ⟨B, hB⟩
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

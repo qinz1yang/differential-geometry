@@ -6,10 +6,10 @@ noncomputable section
 
 open Set
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.TerminalCorePresentation
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.TerminalCorePresentation
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Topology.SphereSeparation
 
 universe u
@@ -152,4 +152,4 @@ theorem false_of_terminal_capSide :
   exact P.false_of_frontier_eq_image_complementPair_sphere c e p ⟨_, ⟨N.sphereMark, rfl⟩⟩ hlo
     hhi hWo (hfrW.trans hSig) (by linarith) hbd
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.TerminalCorePresentation
+end DifferentialGeometry.RicciFlow.Surgery.Topology.TerminalCorePresentation

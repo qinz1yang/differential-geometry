@@ -10,7 +10,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle Manifold MeasureTheory Set
 open scoped ContDiff Manifold NNReal Topology
@@ -1007,6 +1007,6 @@ theorem redLength_diff_ae
       div_eq_mul_inv, mul_comm]
   rwa [← hfun]
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end

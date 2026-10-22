@@ -1,27 +1,15 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SeedsKL84SlabBarrierIco_S74
 
-/-!
-# CH12-S74 G2 (b1'), the top stage of the trace: backward barrier from an interior time
-
-* `barrier_from_top_S74`: the global backward barrier `(β - 2C(b - t))⁻¹` of `backward_barrier_O16`
-  from a *strict* bound `f b < β⁻¹` at the top time `b` (the strict slack replaces the unavailable
-  `P2` at the top time itself, so that `b` may be the horizon).
-* `closed_scalar_continuousWithinAt_S74`, `closed_hasDerivAt_scalar_S74`: the two analytic facts of a
-  `ClosedSlab` flow used for the final stage.
-* `top_stage_barrier_S74`: for a regular time `u`, the scalar along the point `y` of the active stage
-  of `u` obeys the barrier on the part `[a0, u]` of the active stage (event slab or final slab).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-open Set Filter DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
+open Set Filter DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
   DifferentialGeometry.Geometry.Operator DifferentialGeometry.CheegerGromovCompactness
-  DifferentialGeometry.PDE.RicciFlow
+  DifferentialGeometry.RicciFlow
 open scoped Manifold ContDiff Topology
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -180,4 +168,4 @@ theorem top_stage_barrier_S74 (H : ObservedHistory.{u}) {C M β a0 : ℝ} {θ : 
       exact hbar t ⟨max_le hat hd.1, htu⟩
   exact gen _ rfl hreg y hy
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

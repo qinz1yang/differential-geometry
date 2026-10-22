@@ -1,43 +1,16 @@
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4NbBinding
 import DifferentialGeometry.Geometry.Fibration.ActualAdjustmentChoice
 
-/-!
-# Register V4's stage values ARE numbers of the GAF02 chain; `C_ρ` dominates the chain's
-
-Lane C14-REG-CHAIN (review 66, D66-3 and D66-5). The chain object `Gaf02Chain P Kj Ξ Γ S eg c cw`
-(`Fibration/ActualStageChain.lean`) is indexed by its numbers; its field `numbers` is GAF01's
-CHOICE in the kernel's form. Here the register's OWN stage choice `st : ClosedStage
-(earlyDataSharedV4 K)` (PR04–PR09: `c_j, Γ_j, Σ_j, e_j` with `ε_j = Ξ_j(Γ_j)`) is shown to satisfy
-those inequalities verbatim, so the chain is built on the register's values (no second call of
-GAF01's existence theorem, no small quantity chosen after the family).
-
-* constants: `bcut ≥ b_gaf`, `L₀ ≥ L_gaf`, `κ ≤ κ_gaf`, `C = gafGraphConst` for
-  `earlyDataSharedV4 K`;
-* `chain_stage_step_RGC`, `chain_stage_zero_RGC`: the two arithmetic steps of GAF01's reverse
-  choice;
-* `ClosedStage.chain_numbers_RGC`: the field `numbers` of `Gaf02Chain` at
-  `(Ξ_j(Γ_j), Γ, Σ, e, c)`;
-* `ClosedStage.chain_ranges_RGC`: FC27's three test ranges and CFS15's modulus / interior condition
-  at the register's stage values (the hypotheses of the stage tests and of the native output);
-* `ClosedStage.chain_scaleConstant_le_RGC` (D66-5, register-level comparison BEFORE `Δ, Λ`): EDP01's
-  chain constant `100(L_gaf+1)(1 + b_gaf + c_w^{(0)}/Σ₀)` with the register's first-stage weight
-  constant `c_w^{(0)} = stageCwAt_V4C st 0` is at most the register's
-  `C_ρ = closedScaleConstantV4 D T st` whenever `T.Nb = maxNb_V4C`, `T.cw = maxCw_V4C` (PR10).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Filter
 open scoped Topology
-open GC.MetricGeometry DifferentialGeometry.Analysis
+open DifferentialGeometry.MetricGeometry DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-/-! ### The constants of `earlyDataSharedV4 K` against the native rows' constants -/
-
-/-- `b_cut ≥ b_gaf` (`P ≥ P_cgp ≥ 1`). -/
 theorem earlyDataSharedV4_bcut_ge_RGC (K : ℕ) :
     gafCutoffConstant ≤ (earlyDataSharedV4 K).bcut := by
   have hP1 : 1 ≤ cgpProfileBound := cgpProfileBound_spec.1
@@ -51,11 +24,9 @@ theorem earlyDataSharedV4_bcut_ge_RGC (K : ℕ) :
   have := mul_le_mul_of_nonneg_left h4 hpos
   linarith only [this]
 
-/-- `L₀ ≥ L_gaf`. -/
 theorem earlyDataSharedV4_L₀_ge_RGC (K : ℕ) : gafDerivativeBound ≤ (earlyDataSharedV4 K).L₀ :=
   le_max_right _ _
 
-/-- `κ ≤ κ_gaf`. -/
 theorem earlyDataSharedV4_κ_le_RGC (K : ℕ) : (earlyDataSharedV4 K).κ ≤ gafKappa := by
   have hP1 : 1 ≤ cgpProfileBound := cgpProfileBound_spec.1
   have hPP : cgpProfileBound ≤ (earlyDataSharedV4 K).P :=
@@ -70,11 +41,6 @@ theorem earlyDataSharedV4_κ_le_RGC (K : ℕ) : (earlyDataSharedV4 K).κ ≤ gaf
   have hm : (0 : ℝ) ≤ 1000 * ((gafMultiplicity : ℝ) + 1) := by positivity
   exact mul_le_mul_of_nonneg_left h2 hm
 
-/-! ### GAF01's two arithmetic steps -/
-
-/-- **One later stage of GAF01's reverse choice** (stages `2, 3`): with `y = c₁/A`,
-`A = 16(1 + b)(1 + L₀)`, `c₀ ≤ y`, `ε < y`, `ε ≤ 1/10`, `Σ ≤ 1/2`, `e < ΓΣ/100`, `Γ ≤ c₁/16`, the
-tube budget `c₀ + ((5/3)εΣ + (1+ε)c₀) < c₁` and the derivative budget hold. -/
 theorem chain_stage_step_RGC {bc L₀ gc L c₀ c₁ Ξ S e Γ : ℝ} (hbc : 0 ≤ bc) (hL₀ : 0 ≤ L₀)
     (hgc : 0 ≤ gc) (hgcb : gc ≤ bc) (hL : 0 ≤ L) (hLL : L ≤ L₀) (hc₀ : 0 ≤ c₀) (hc₀1 : c₀ ≤ 1)
     (hc₀c : c₀ ≤ c₁ / (16 * (1 + bc) * (1 + L₀))) (hΞ : 0 ≤ Ξ)
@@ -92,14 +58,12 @@ theorem chain_stage_step_RGC {bc L₀ gc L c₀ c₁ Ξ S e Γ : ℝ} (hbc : 0 �
   have hc₁ : c₁ = A * y := by rw [hy]; field_simp
   have hy0 : 0 < y := lt_of_le_of_lt hΞ hΞc
   have hc₁pos : 0 < c₁ := by rw [hc₁]; positivity
-  -- the factor `X = (5/3)ΞΣ + (1+Ξ)c₀ ≤ 2y`
   have hΞS : Ξ * S ≤ y * (1 / 2) := mul_le_mul hΞc.le hS1 hS hy0.le
   have h1Ξ : (1 + Ξ) * c₀ ≤ (11 / 10) * y :=
     mul_le_mul (by linarith only [hΞ1]) hc₀c hc₀ (by norm_num)
   have hX : 5 / 3 * Ξ * S + (1 + Ξ) * c₀ ≤ 2 * y := by
     nlinarith only [hΞS, h1Ξ, hy0]
   have hX0 : 0 ≤ 5 / 3 * Ξ * S + (1 + Ξ) * c₀ := by positivity
-  -- `gc (L + c₀) ≤ bc (L₀ + 1)`
   have hgL : gc * (L + c₀) ≤ bc * (L₀ + 1) :=
     mul_le_mul hgcb (by linarith only [hLL, hc₀1]) (by linarith only [hL, hc₀]) hbc
   have hgL0 : 0 ≤ gc * (L + c₀) := by positivity
@@ -124,8 +88,6 @@ theorem chain_stage_step_RGC {bc L₀ gc L c₀ c₁ Ξ S e Γ : ℝ} (hbc : 0 �
   refine ⟨by linarith only [hc₀c, hX, hy16, hc₁pos],
     by linarith only [hXg, hbL, hΞL, hyL, he, hΓS, hc₀c, hy16, hc₁pos]⟩
 
-/-- **The first stage of GAF01's reverse choice**: with `ε < c/A`, `Σ ≤ 1/2`, `e < ΓΣ/100`,
-`Γ ≤ c/16`: `(5/3)εΣ < c` and the derivative budget `(5/3)εΣ b_gaf L_gaf + εL_gaf + e < c`. -/
 theorem chain_stage_zero_RGC {bc L₀ gc L c Ξ S e Γ : ℝ} (hbc : 0 ≤ bc) (hL₀ : 0 ≤ L₀)
     (hgc : 0 ≤ gc) (hgcb : gc ≤ bc) (hL : 0 ≤ L) (hLL : L ≤ L₀) (hΞ : 0 ≤ Ξ)
     (hΞc : Ξ < c / (16 * (1 + bc) * (1 + L₀))) (hS : 0 ≤ S) (hS1 : S ≤ 1 / 2) (hΓ : 0 ≤ Γ)
@@ -165,14 +127,10 @@ theorem chain_stage_zero_RGC {bc L₀ gc L c Ξ S e Γ : ℝ} (hbc : 0 ≤ bc) (
   refine ⟨by linarith only [hΞS, hy16, hcpos],
     by linarith only [hXg, hbL, hΞL, hyL, he, hΓS, hcpos]⟩
 
-/-! ### The register's stage values satisfy the chain's `numbers` -/
-
 namespace ClosedStage
 
 variable {K : ℕ} (st : ClosedStage (earlyDataSharedV4 K))
 
-/-- The bounds of a stage value read off the register (`Ξ_j < min{1/10, c_j/A}`, `Σ_j < min{1/2,
-Ξ_j/10⁴, Γ_j/200, Γ_j³/(100C_j)}`, `e_j < min{1/100, Γ_jΣ_j/100, Σ_j/1000}`, `Γ_j ≤ c_j/16`). -/
 theorem stage_bounds_RGC (j : Fin 3) :
     0 < (earlyDataSharedV4 K).Ξ j (st.Γ j) ∧ (earlyDataSharedV4 K).Ξ j (st.Γ j) < 1 / 10 ∧
       (earlyDataSharedV4 K).Ξ j (st.Γ j) < st.c j / (16 * (1 + (earlyDataSharedV4 K).bcut) *
@@ -192,8 +150,6 @@ theorem stage_bounds_RGC (j : Fin 3) :
     hS.1, hS.2.1, hS.2.2.1, hS.2.2.2, st.e_pos j, he.1, he.2.1, he.2.2.1, st.Γ_pos j, st.Γ_le j,
     st.c_pos j⟩
 
-/-- The reverse-choice bounds of the targets: `c₁ ≤ min{c₂/A, 3Σ₂/10, 4κ/5, 1/512}`,
-`c₂ ≤ min{c₃/A, 3Σ₃/10, 4κ/5, 1/512}`, `c₃ < 1/512` (stage indices `0, 1, 2`). -/
 theorem target_bounds_RGC :
     st.c 0 ≤ st.c 1 / (16 * (1 + (earlyDataSharedV4 K).bcut) * (1 + (earlyDataSharedV4 K).L₀)) ∧
       st.c 0 ≤ 3 * st.Sig 1 / 10 ∧ st.c 0 ≤ 4 * (earlyDataSharedV4 K).κ / 5 ∧
@@ -212,8 +168,6 @@ theorem target_bounds_RGC :
   exact ⟨h1.2.1.2.1.1, h1.2.1.1, h1.2.2.1, h1.2.2.2.2, h2.2.1.2.1.1, h2.2.1.1, h2.2.2.1,
     h2.2.2.2.2, h3.1.2.2⟩
 
-/-- **The register's stage values satisfy the chain's `numbers` field** (GAF01's CHOICE in the
-kernel's form) at `Ξ_j = Ξ_j(Γ_j)`, `Γ`, `Σ`, `e`, `c`. -/
 theorem chain_numbers_RGC :
     (∀ j, 0 < (earlyDataSharedV4 K).Ξ j (st.Γ j) ∧ 0 < st.Sig j ∧
         128 * ((earlyDataSharedV4 K).Ξ j (st.Γ j))⁻¹ * st.Sig j ≤ 1 / 5 ∧ 0 ≤ st.e j) ∧
@@ -274,10 +228,6 @@ theorem chain_numbers_RGC :
     hc1κ.trans (by linarith only [hκ]), hc1S, k2.1,
     hc2.le, k2.2⟩
 
-/-- **FC27's three test ranges and CFS15's modulus at the register's stage values**: `Γ_j < 1`,
-`Σ_j < Γ_j/200`, `Σ_j < Γ_j³/(100C_j)` with the graph moduli `(C_TCP, C_EGP, C_SGP)`,
-`e_j < min{1/100, Γ_jΣ_j/100, Σ_j/1000}`, CFS15's jet-order-`K` modulus at `Γ_j`, and CFS12's
-interior condition at the buffer `Ξ_j(Γ_j)⁻¹`. -/
 theorem chain_ranges_RGC (j : Fin 3) :
     0 < st.Γ j ∧ st.Γ j < 1 ∧ 0 < st.Sig j ∧ st.Sig j < st.Γ j / 200 ∧
       st.Sig j < st.Γ j ^ 3 / (100 * gafGraphConst j) ∧ 0 < st.e j ∧ st.e j < 1 / 100 ∧
@@ -295,15 +245,11 @@ theorem chain_ranges_RGC (j : Fin 3) :
     (earlyDataSharedV4_fields_VAL6 K).2.2.2.2.2.2.1 st j,
     (earlyDataSharedV4_stage_mean_VAL6 st j).1⟩
 
-/-- `Σ₁ ≤ ε₁/10⁴` (EDP01's numeric input from the same stage choice). -/
 theorem sig_zero_le_RGC : st.Sig 0 ≤ (earlyDataSharedV4 K).Ξ 0 (st.Γ 0) / 10000 :=
   (st.stage_bounds_RGC 0).2.2.2.2.2.1.le
 
 end ClosedStage
 
-/-! ### D66-5: the register's `C_ρ` dominates the chain's EDP01 constant -/
-
-/-- The first stage multiplicity is at least one. -/
 theorem one_le_stageNbAt_zero_RGC {D : ClosedEarlyData} (st : ClosedStage D) :
     1 ≤ stageNbAt_V4C st 0 := by
   unfold stageNbAt_V4C
@@ -312,11 +258,6 @@ theorem one_le_stageNbAt_zero_RGC {D : ClosedEarlyData} (st : ClosedStage D) :
     one_le_pow₀ (by linarith only [hb])
   exact h1.trans (Nat.le_ceil _)
 
-/-- **Domination of EDP01's chain constant by the register's `C_ρ`** (D66-5; derived at the stage,
-BEFORE `Δ, Λ`): with PR10's binding `T.Nb = maxNb_V4C`, `T.cw = maxCw_V4C`, the constant
-`100(L_gaf + 1)(1 + b_gaf + 1·c_w^{(0)}/Σ₀)` of `Gaf02Chain.edp01_GAF8` at the register's
-first-stage weight constant `c_w^{(0)} = stageCwAt_V4C st 0` is at most
-`closedScaleConstantV4 D T st`. -/
 theorem ClosedStage.chain_scaleConstant_le_RGC {K : ℕ}
     {T : ClosedThresholdsV4 (earlyDataSharedV4 K)} (hNb : T.Nb = maxNb_V4C)
     (hcw : T.cw = maxCw_V4C) (st : ClosedStage (earlyDataSharedV4 K)) :
@@ -350,8 +291,6 @@ theorem ClosedStage.chain_scaleConstant_le_RGC {K : ℕ}
     by linarith only [hL]
   exact mul_le_mul h2 h1 h0 (by linarith only [hLg, hL])
 
-/-- The stage radii increase: `Σ₀ < Σ₁ < Σ₂` (from `Σ_j < Γ_j/200`, `Γ_j ≤ c_j/16`,
-`c_j ≤ 3Σ_{j+1}/10`). -/
 theorem ClosedStage.sig_lt_RGC {K : ℕ} (st : ClosedStage (earlyDataSharedV4 K)) :
     st.Sig 0 < st.Sig 1 ∧ st.Sig 1 < st.Sig 2 := by
   obtain ⟨-, hc0S, -, -, -, hc1S, -, -, -⟩ := st.target_bounds_RGC
@@ -363,11 +302,6 @@ theorem ClosedStage.sig_lt_RGC {K : ℕ} (st : ClosedStage (earlyDataSharedV4 K)
   · linarith only [hS0, hΓ0, hc0S, h1]
   · linarith only [hS1, hΓ1, hc1S, h2]
 
-/-- **Domination of every stage output's (SMV) constant by the register's `C_ρ`** (D66-5): the
-native output of stage `j` (`ClosedStage.stageOutput_RGC`, weight constant `c_w^{(j)}`, radius
-`Σ_jρ ∘ sel`) has (SMV) `‖ℓ ∘ Da‖ ≤ 2c_w^{(j)}β/(Σ_jρ)`; its constant `2c_w^{(j)}/Σ_j` is at most
-`C_ρ/100`, `C_ρ = closedScaleConstantV4 D T st` with PR10's `T.Nb = maxNb_V4C`, `T.cw = maxCw_V4C`
-(fixed at the stage, before `Δ, Λ`). -/
 theorem ClosedStage.smv_le_scaleConstant_RGC {K : ℕ}
     {T : ClosedThresholdsV4 (earlyDataSharedV4 K)} (hNb : T.Nb = maxNb_V4C)
     (hcw : T.cw = maxCw_V4C) (st : ClosedStage (earlyDataSharedV4 K)) (j : Fin 3) :

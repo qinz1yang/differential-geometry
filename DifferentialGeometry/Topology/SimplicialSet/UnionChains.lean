@@ -13,7 +13,6 @@ namespace DifferentialGeometry.SSet
 variable {X : _root_.SSet.{u}} (A B : X.Subcomplex)
   {k : Type u} [Ring k] (R : ModuleCat.{u} k)
 
-
 theorem unionChainSquare :
     IsPushout
       (_root_.SSet.chainComplexMap (_root_.SSet.Subcomplex.homOfLE (show A ⊓ B ≤ A from inf_le_left)) R)
@@ -23,10 +22,8 @@ theorem unionChainSquare :
   have sq : _root_.SSet.Subcomplex.BicartSq (A ⊓ B) A B (A ⊔ B) := ⟨rfl, rfl⟩
   exact ((_root_.SSet.chainComplexFunctor (ModuleCat.{u} k)).obj R).map_isPushout sq.isPushout
 
-
 abbrev unionChainShortComplex : ShortComplex (ChainComplex (ModuleCat.{u} k) ℕ) :=
   DifferentialGeometry.ShortComplex.pushoutShortComplex (unionChainSquare A B R)
-
 
 theorem unionChainShortExact : (unionChainShortComplex A B R).ShortExact := by
   have : Mono (_root_.SSet.chainComplexMap
@@ -43,7 +40,6 @@ def unionRelativeChainIso :
   let sq := unionChainSquare A B R
   have := isIso_cokernel_map_of_isPushout sq
   exact asIso (cokernel.map _ _ _ _ sq.w)
-
 
 @[reassoc (attr := simp)]
 theorem unionRelativeChainIso_projection :

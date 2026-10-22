@@ -6,7 +6,7 @@ open Bundle Manifold Set Filter
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+namespace DifferentialGeometry.RicciFlow.Extinction.Families
 
 open Surgery.Topology Width CurveShortening
 
@@ -346,4 +346,4 @@ theorem rfs_family_deformation_of_windowExtension
       rfs_preparedFamilyFlowData_of_windowExtension B e L₀ Theta₀ omega hinitial hrampcont
         hexists hwindow hprojected, halt⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+end DifferentialGeometry.RicciFlow.Extinction.Families

@@ -1,7 +1,5 @@
 import DifferentialGeometry.Topology.Manifold.OneManifold.IntervalApplications
 
-/-! # Boundary degree of actual compact connected one-manifolds -/
-
 set_option autoImplicit false
 
 open Set

@@ -1,36 +1,23 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySphereCutRelAdapterNonsep
 
-/-!
-# Consumer of the side adapters: placing both cut spheres, whatever the number of components
-
-`exists_cutSpherePlacement`: for a sphere-cut-capped carrier of a connected carrier whose capped
-components carry raw presentations, and any two solid-torus ball charts, the shell charts of the two
-cut spheres (ball charts whose open unit balls contain the caps) are carried by one
-interior-supported diffeomorphism of the capped carrier onto the fills of the solid charts in two
-disjoint fibre tubes. The separating case (two components) is
-`exists_separatingPlacement`, the non-separating case (one component)
-`exists_nonseparatingPlacement`; `SphereCutCapped.components_count` splits the cases.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold Metric
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-/-- **Both cut spheres placed.** -/
 theorem exists_cutSpherePlacement (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
     {S : SphereSeam W} {n : ℕ} {E : BoundaryTori W n}
     (X : SphereCutCapped W S E) (DQ : X.Q.Components)
-    (R : ∀ i, RawGraphPresentation (GC.Topology.componentCarrier X.Q DQ i))
+    (R : ∀ i, RawGraphPresentation (DifferentialGeometry.Topology.componentCarrier X.Q DQ i))
     (v : Fin 2 → PartialDiffeomorph (𝓡 3) (𝓡∂ 3) E3 solidSet.{u} ∞)
     (hv : ∀ t, closedBall 0 2 ⊆ (v t).source)
     (hvI : ∀ t, (v t).target ⊆ (𝓡∂ 3).interior solidSet.{u}) :
@@ -58,4 +45,4 @@ theorem exists_cutSpherePlacement (W : CompactCarrier.{u}) [ConnectedSpace W.Car
     exact ⟨Ψ, K, φ, c, Θ, hK, hKI, hfix, h3, hφI, hdisj, hc,
       fun t => (hball t).symm ▸ subset_union_left, hmatch⟩
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

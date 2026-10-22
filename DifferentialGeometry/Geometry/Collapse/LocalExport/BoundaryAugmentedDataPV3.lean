@@ -1,22 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEnhancedPlaneSpecV3
 
-/-!
-# BCG03: the augmented data with the V3 enhanced plane specs, `BoundaryAugmentedDataPV3` (BAUG-D)
-
-Target A1 (text v3; lead decision (B)): `BoundaryAugmentedData S Φ` together with BAUG-C's V3 spec
-(`BoundaryEnhancedPlaneSpecV3 R Γ sg eg`: no `scale_kept`; `radius_mcb` and `preimage_comparable`
-for every stage) of each of the three stored stage tables, per-stage qualities `Γ j`, radius factors
-`Sg j`, normal errors `eg j`. Supersedes `BoundaryAugmentedDataP` (BAUG-D G2', on the AGZ spec with
-`scale_kept` at every stage — uninhabitable over the closed-tag slot `actualSlotsV2_BAUGD` once a
-later stage is involved).
-
-* `BoundaryAugmentedDataPV3 S Φ Γ Sg eg`, `BoundaryAugmentedDataPV3.spec` (the stage-indexed form
-  `D.EnhancedPlaneSpecV3 Γ Sg eg st`, the input of `boundaryStage_output_V3_BAUGC`), the uniform
-  accessors `preimage_comparable_BAUGD`, `cloud_subset_BAUGD`;
-* inhabitant on the ACTUAL v2 slot: `exists_boundaryStageTableV3_of_empty_BAUGD`,
-  `exists_boundaryAugmentedDataPV3_of_empty_BAUGD`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -24,8 +7,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -47,18 +30,11 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {δn : ℝ} {n : ℕ} {B : NearlyCuspidalBoundary W g K δn}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
 
-/-- **A1 v2: the augmented data with the enhanced plane specs** (draft 61 §1.4 `plane_spec`,
-D61-6): `BoundaryAugmentedData S Φ` and, for each stored stage table, BAUG-C's
-`BoundaryEnhancedPlaneSpec` on its OWN (PDEF) plane at quality `Γ j`, radius factor `Sg j` and
-normal error `eg j`. -/
 structure BoundaryAugmentedDataPV3 (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc
     Lmax τ γ δ εr e T V vs ζ Λz θ W g δn n B oM) (Φ : BoundaryInteriorSlots_BIF S)
     (Γ Sg eg : Fin 3 → ℝ) extends BoundaryAugmentedData S Φ where
-  /-- The circle table's spec. -/
   circle_spec : BoundaryEnhancedPlaneSpecV3 circle (Γ 0) (Sg 0) (eg 0)
-  /-- The revised-edge table's spec. -/
   edge_spec : BoundaryEnhancedPlaneSpecV3 edge (Γ 1) (Sg 1) (eg 1)
-  /-- The slim table's spec. -/
   slim_spec : BoundaryEnhancedPlaneSpecV3 slim (Γ 2) (Sg 2) (eg 2)
 
 namespace BoundaryAugmentedDataPV3
@@ -66,14 +42,11 @@ namespace BoundaryAugmentedDataPV3
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ
   Λz θ W g δn n B oM} {Φ : BoundaryInteriorSlots_BIF S} {Γ Sg eg : Fin 3 → ℝ}
 
-/-- The three specs in BAUG-C's stage-indexed form (the input of `boundaryStage_output_BAUGC`). -/
 theorem spec (DP : BoundaryAugmentedDataPV3 S Φ Γ Sg eg) (st : Fin 3) :
     DP.toBoundaryAugmentedData.EnhancedPlaneSpecV3 Γ Sg eg st := by
   exact Fin.cases DP.circle_spec
     (Fin.cases DP.edge_spec (Fin.cases DP.slim_spec (fun i => Fin.elim0 i))) st
 
-/-- **Two preimages of one enlarged-cloud point have comparable scales** (every stage; the V3
-field `preimage_comparable`). -/
 theorem preimage_comparable_BAUGD (DP : BoundaryAugmentedDataPV3 S Φ Γ Sg eg) (st : Fin 3) :
     ∀ x ∈ Φ.stageCloudEnlarged st, ∀ q₁ q₂ : W.pieceInterior ⊤,
       Φ.stageProj st (S.boundaryOriginalMap q₁.val) = x →
@@ -81,7 +54,6 @@ theorem preimage_comparable_BAUGD (DP : BoundaryAugmentedDataPV3 S Φ Γ Sg eg) 
   exact Fin.cases DP.circle_spec.preimage_comparable
     (Fin.cases DP.edge_spec.preimage_comparable (Fin.cases DP.slim_spec.preimage_comparable (fun i => Fin.elim0 i))) st
 
-/-- `A_j ⊆ Ã_j` (every stage; the V3 field `cloud_subset`). -/
 theorem cloud_subset_BAUGD (DP : BoundaryAugmentedDataPV3 S Φ Γ Sg eg) (st : Fin 3) :
     Φ.stageCore st ⊆ Φ.stageEnlargement st := by
   exact Fin.cases DP.circle_spec.cloud_subset
@@ -94,10 +66,6 @@ section Inhabitant
 variable (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ
   Λz θ W g δn n B oM)
 
-/-- **A stage table with the V3 enhanced plane spec on a slot with an empty stage**: if the stage
-core and enlargement of `Φ` at `st` are empty, every coordinate / row family
-has a stage table (the augmented (BM) model of the rows, `K_a = id`) with the spec at every
-`Γ, sg, eg` (all cloud clauses vacuous). -/
 theorem exists_boundaryStageTableV3_of_empty_BAUGD (Φ : BoundaryInteriorSlots_BIF S) (st : Fin 3)
     (hc : Φ.stageCore st = ∅) (he : Φ.stageEnlargement st = ∅)
     {E : Type} [NormedAddCommGroup E]
@@ -146,9 +114,6 @@ theorem exists_boundaryStageTableV3_of_empty_BAUGD (Φ : BoundaryInteriorSlots_B
       prune_boundary := fun _ _ _ => rfl }
   exact ⟨R₀, hspec R₀ (fun _ _ _ => rfl)⟩
 
-/-- **Inhabitant of A1 (V3) on the ACTUAL v2 slot**: a separated supply whose circle, `edgeB` and
-slim families are empty has augmented data with the enhanced plane specs over
-`actualSlotsV2_BAUGD S`, at every `Γ`, `Sg`, `eg` (stored rows / coordinates of `S`). -/
 theorem exists_boundaryAugmentedDataPV3_of_empty_BAUGD (hsep : S.SeparatedCollarZero_BIF)
     (hempty : ∀ st, S.stageCentres_BIF st = ∅) (Γ Sg eg : Fin 3 → ℝ) :
     Nonempty (BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg) := by

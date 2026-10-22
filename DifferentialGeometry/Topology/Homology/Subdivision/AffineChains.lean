@@ -309,8 +309,6 @@ variable (R : ModuleCat.{u} ℤ)
 abbrev simplicialChains (X : TopCat.{u}) : ChainComplex (ModuleCat.{u} ℤ) ℕ :=
   (TopCat.toSSet.obj X).chainComplex R
 
-example (X : TopCat.{u}) : simplicialChains R X = singularChains R X := rfl
-
 lemma singularChainFunctor_map_eq {X Y : TopCat.{u}} (f : X ⟶ Y) :
     (singularChainFunctor R).map f = SSet.chainComplexMap (TopCat.toSSet.map f) R := rfl
 

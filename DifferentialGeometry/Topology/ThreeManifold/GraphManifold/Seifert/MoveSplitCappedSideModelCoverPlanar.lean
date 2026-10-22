@@ -1,24 +1,13 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSideModelRegion
-
-/-!
-# Every pants point lies on a circle of the nested family
-
-Lane N2f, side model, step 6 (cover, planar part). For a point `z` of the pants and the host chart
-coordinate `w = hostInv l z`, `w` lies in the closed disc of the host circle
-(`norm_hostInv_le`) and outside the circle of the port of side `t` (`le_norm_sub_famC_of_mem`, the
-converse of `circleSign_port_aux`). By the intermediate value theorem `w` is a point of the nested
-circle family of side `t` at a parameter `ρ ∈ [3/2, 3]` (`exists_point_eq`).
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSideModelRegion
 
 set_option autoImplicit false
 
 noncomputable section
 open Set Function Metric Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.Seifert.SplitTube
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.SplitTube
 
 theorem circleSign_nonneg_of_mem {z : ℂ} (hz : z ∈ planarModel 3) (p : Fin 3) :
     0 ≤ circleSign p z :=
@@ -169,4 +158,4 @@ theorem exists_point_eq (l : Fin 3) (t : Bool) {z : ℂ} (hz : z ∈ planarModel
   have : ‖D.point q‖ = ‖hostInv l z‖ := by rw [show D.point q = hostInv l z from he]
   linarith
 
-end GC.Seifert.SplitTube
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.SplitTube

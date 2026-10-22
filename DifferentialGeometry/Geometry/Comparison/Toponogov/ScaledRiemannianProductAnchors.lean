@@ -2,26 +2,13 @@ import DifferentialGeometry.Geometry.Metric.Approximation.ScaledProductAnchorPar
 import DifferentialGeometry.Geometry.Comparison.Toponogov.MinimizingDirectionEstimates
 import DifferentialGeometry.Geometry.Comparison.SectionalLowerBound
 
-/-!
-# Long product anchors control every tested direction at scale `L` (LC78 at scale `L`)
-
-The scale-`L` metric anchor calculation `exists_scaled_product_anchor_parameters` and the
-scale-free buffered comparison of `MinimizingDirectionEstimates` give, on an actual complete
-smooth manifold with `sec ≥ -β²` on `B(q, β⁻¹)`, an anchor `a` outside `B(q, 2L)` whose
-distance function tracks the supplied real coordinate on `B(q, R L)` with error `τ L`, whose
-minimizing directions from `B(q, 2L)` have angular diameter below `τ`, and whose directions
-pair with EVERY minimizing direction of a tested segment of length greater than `L` like the
-coordinate slope, up to `τ`. This is LC78 (`exists_product_anchor_direction_parameters`) with
-the unit scale replaced by `L`; the anchor is produced inside.
--/
-
 set_option autoImplicit false
 noncomputable section
 open Set Bundle Manifold Filter
 open scoped Manifold ContDiff ENNReal Topology
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Comparison.Toponogov
 
@@ -30,7 +17,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 universe uE uH u v
 
-/-- **LC78 at scale `L`.** -/
 theorem exists_scaled_product_anchor_directions {L R τ : ℝ} (hL : 0 < L) (hR : 2 < R)
     (hτ : 0 < τ) :
     ∃ β₀ > 0, ∀ β : ℝ, 0 < β → β < β₀ →

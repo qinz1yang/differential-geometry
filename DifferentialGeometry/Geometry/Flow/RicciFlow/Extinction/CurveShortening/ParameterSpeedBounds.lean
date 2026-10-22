@@ -13,7 +13,7 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.CurveMap
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] {H : Type*} [TopologicalSpace H]
@@ -77,11 +77,11 @@ theorem exists_iterated_ds_q_bounds_on_Ico_of_curvature_le
   exact ((abs_add_le _ _).trans (add_le_add (hCH x t ht) (hbR x t ht))).trans
     (le_max_right _ _)
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.CurveMap
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
 
 open scoped Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -174,10 +174,9 @@ theorem exists_iteratedDeriv_speed_bounds_of_iterate_ds_q_bounds
   · exact fun j => ⟨0, le_rfl, fun x t ht => (hsT (ht.1.trans_lt ht.2)).elim⟩
 
 end CurveMap
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
-
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.CurveMap
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] {H : Type*} [TopologicalSpace H]
@@ -199,4 +198,4 @@ theorem exists_iteratedDeriv_speed_bounds_on_Ico_of_curvature_le
     B haT hTb hc hcurv s has j
   exact ⟨C, hC.le, fun x t ht => by simpa only [Real.norm_eq_abs] using hb x t ht⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.CurveMap
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap

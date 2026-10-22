@@ -7,31 +7,6 @@ import Mathlib.Analysis.Calculus.FDeriv.Mul
 import Mathlib.Analysis.Calculus.FDeriv.Add
 import Mathlib.Analysis.Calculus.Deriv.Support
 
-/-!
-# CFS22: a uniform one-axis cutoff with a zero-marker bound
-
-Blueprint `master207B.tex`, CFS22 (`lem:fibration-uniform-axis-cutoff`, lines 3264–3352), in the
-explicit finite-index form of external review 39, §5.2. The profile `χ` is any smooth function
-with values in `[0, 1]`, `χ = 0` on `(−∞, 0]`, `χ = 1` on `[1, ∞)` and `|χ'| ≤ P`, `P ≥ 1`;
-`χ_{a,b}(t) = χ((t − a)/(b − a))` (`cfsRamp`), `q = 1 − χ_{6.2, 6.8}`.
-
-For blocks `u_i : H → E_i`, `v_i : H → ℝ` (continuous linear, norm `≤ 1`; an orthogonal sum of
-`E_i ⊕ ℝ` blocks is a special case) the gate is `a_i = χ_{1/2,3/4}(v_i/R_i) q(|u_i|/(ℓ v_i))`
-(`cfsAxisGate`; for `v_i ≤ 0` the first factor vanishes) and the cutoff is
-`ψ_s = χ_{1/4,1/2}(Σ_i a_i)` (`cfsUniformAxisCutoff`).
-
-* `cfsAxisGate_contDiff`, `norm_fderiv_cfsAxisGate_le`: each gate is smooth with
-  `‖D a_i‖ ≤ 30 P / R_i` everywhere.
-* `cfs22_row`: with `κ = 1/(1000 (N+1) P²)`, `C₀ = 10⁴ (N+1)² P⁴`, the original blocks
-  `(u_i F, v_i F) = (R_i ζ_i η_i, R_i ζ_i)`, at most `N` positive markers at each point, scale
-  comparability and `|η_i| ≤ 9ℓ` on positive markers, `ζ_i = 1` where `|η_i| < 6ℓ` on `U_i`,
-  `ζ_i = 0` off `U_i`, the FULL perturbation bound `|f − F| ≤ (4κ/5) ρ` and the zero-marker bound
-  `ζ_i(p) = 0 ⇒ |v_i(f p)| ≤ R_i/32` (both explicit hypotheses, review §5.2): `ψ_s` is smooth with
-  values in `[0, 1]`, equals one at `f(p)` whenever some `|η_i(p)| < 6ℓ` on `U_i`, has
-  `f(p) ∈ tsupport ψ_s ⇒ ∃ i, p ∈ U_i ∧ |η_i(p)| < 7ℓ`, and `‖Dψ_s‖ ≤ C₀/ρ(p)` on the whole segment
-  from `F(p)` to `f(p)`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -39,11 +14,10 @@ noncomputable section
 open Set Filter Topology
 open scoped ContDiff BigOperators
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 section Ramp
 
-/-- `χ_{a,b}(t) = χ((t − a)/(b − a))`. -/
 def cfsRamp (χ : ℝ → ℝ) (a b t : ℝ) : ℝ := χ ((t - a) / (b - a))
 
 variable {χ : ℝ → ℝ}
@@ -75,7 +49,6 @@ theorem abs_deriv_cfsRamp_le (hχ : ContDiff ℝ ∞ χ) {P : ℝ} (hP : ∀ t, 
 
 end Ramp
 
-/-- Chain rule bound for a real profile after a real-valued map. -/
 theorem norm_fderiv_comp_real_le {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
     {g : ℝ → ℝ} {L : H → ℝ} {z : H} {B : ℝ} (hg : DifferentiableAt ℝ g (L z))
     (hL : DifferentiableAt ℝ L z) (hB : |deriv g (L z)| ≤ B) :
@@ -89,7 +62,6 @@ section Gate
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
 
-/-- The axis gate `a(z) = χ_{1/2,3/4}(v z / R) · q(‖u z‖ / (ℓ v z))`, `q = 1 − χ_{6.2,6.8}`. -/
 def cfsAxisGate (χ : ℝ → ℝ) (ℓ R : ℝ) (u : H →L[ℝ] E) (v : H →L[ℝ] ℝ) (z : H) : ℝ :=
   cfsRamp χ (1 / 2) (3 / 4) (v z / R) * (1 - cfsRamp χ (31 / 5) (34 / 5) (‖u z‖ / (ℓ * v z)))
 
@@ -164,7 +136,6 @@ theorem cfsAxisGate_contDiff (hR : 0 < R) (hℓ : 0 < ℓ) : ContDiff ℝ ∞ (c
   contDiff_iff_contDiffAt.mpr (cfsAxisGate_contDiffAt hχ hχ0 hχ1 u v hR hℓ)
 
 include hχ hχ0 hχ1 hχI in
-/-- `‖D a‖ ≤ 30 P / R` everywhere. -/
 theorem norm_fderiv_cfsAxisGate_le {P : ℝ} (hP1 : 1 ≤ P) (hP : ∀ t, |deriv χ t| ≤ P)
     (hu : ‖u‖ ≤ 1) (hv : ‖v‖ ≤ 1) (hR : 0 < R) (hℓ : 1 ≤ ℓ) (z : H) :
     ‖fderiv ℝ (cfsAxisGate χ ℓ R u v) z‖ ≤ 30 * P / R := by
@@ -178,7 +149,6 @@ theorem norm_fderiv_cfsAxisGate_le {P : ℝ} (hP1 : 1 ≤ P) (hP : ∀ t, |deriv
     rw [not_lt, le_div_iff₀ hR] at h1
     linarith
   have hvpos : 0 < v z := by linarith
-  -- the first factor through the linear map `R⁻¹ • v`
   set vR : H →L[ℝ] ℝ := R⁻¹ • v with hvRdef
   have hvRapply : ∀ w, v w / R = vR w := fun w => by
     simp [vR, div_eq_inv_mul]
@@ -214,7 +184,6 @@ theorem norm_fderiv_cfsAxisGate_le {P : ℝ} (hP1 : 1 ≤ P) (hP : ∀ t, |deriv
     intro h0
     rw [h0, norm_zero, zero_div] at h2
     norm_num at h2
-  -- the ratio `s = ‖u‖ · (ℓ v)⁻¹`
   have hd : ℓ * v z ≠ 0 := by positivity
   have hNdiff : DifferentiableAt ℝ (fun w => ‖u w‖) z :=
     ((contDiffAt_norm (n := ∞) ℝ hu0).differentiableAt (by simp)).comp z u.differentiableAt
@@ -262,7 +231,6 @@ theorem norm_fderiv_cfsAxisGate_le {P : ℝ} (hP1 : 1 ≤ P) (hP : ∀ t, |deriv
           ‖(ℓ * v z)⁻¹ • fderiv ℝ (fun w => ‖u w‖) z‖ := norm_add_le _ _
       _ ≤ 34 / 5 / v z + 1 / v z := add_le_add (e1.trans e3) (e2.trans e4)
       _ ≤ 78 / 5 / R := e5
-  -- the second factor `1 − χ_{6.2,6.8}(s)`
   have hdq : ∀ t, DifferentiableAt ℝ (cfsRamp χ (31 / 5) (34 / 5)) t := fun t =>
     (hasDerivAt_cfsRamp hχ _ _ t).differentiableAt
   have hsfun : (fun w => ‖u w‖ / (ℓ * v w)) = fun w => ‖u w‖ * (ℓ * v w)⁻¹ := by
@@ -325,12 +293,10 @@ variable {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
   {I : Type*} [Fintype I] {E : I → Type*} [∀ i, NormedAddCommGroup (E i)]
   [∀ i, InnerProductSpace ℝ (E i)]
 
-/-- The cutoff `ψ_s = χ_{1/4,1/2}(Σ_i a_i)` of CFS22. -/
 def cfsUniformAxisCutoff (χ : ℝ → ℝ) (ℓ : ℝ) (R : I → ℝ) (u : ∀ i, H →L[ℝ] E i)
     (v : I → H →L[ℝ] ℝ) (z : H) : ℝ :=
   cfsRamp χ (1 / 4) (1 / 2) (∑ i, cfsAxisGate χ ℓ (R i) (u i) (v i) z)
 
-/-- CFS22 (`lem:fibration-uniform-axis-cutoff`) in the explicit form of review 39, §5.2. -/
 theorem cfs22_row {χ : ℝ → ℝ} (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t ≤ 0, χ t = 0)
     (hχ1 : ∀ t, 1 ≤ t → χ t = 1) (hχI : ∀ t, χ t ∈ Icc (0 : ℝ) 1) {P : ℝ} (hP1 : 1 ≤ P)
     (hP : ∀ t, |deriv χ t| ≤ P) (N : ℕ)
@@ -371,7 +337,6 @@ theorem cfs22_row {χ : ℝ → ℝ} (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t �
       fun z => cfsRamp χ (1 / 4) (1 / 2) (∑ i, gate i z) := rfl
   have hsum : ContDiff ℝ ∞ (fun z => ∑ i, gate i z) :=
     ContDiff.sum fun i _ => hgsmooth i
-  -- block estimates for the perturbed map at a positive marker
   have hpertR : ∀ i p, 0 < ζ i p → ‖f p - F p‖ ≤ κ * R i := by
     intro i p hζ
     have hc := (hcomp i p hζ).2.1
@@ -392,13 +357,13 @@ theorem cfs22_row {χ : ℝ → ℝ} (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t �
       _ ≤ 1 * ‖f p - F p‖ := mul_le_mul_of_nonneg_right (hu i) (norm_nonneg _)
       _ = ‖f p - F p‖ := one_mul _
   refine ⟨?_, ?_, ?_, ?_, ?_⟩
-  · -- smoothness
+  ·
     rw [hψfun]
     exact (contDiff_cfsRamp hχ _ _).comp hsum
-  · -- values
+  ·
     intro z
     exact hχI _
-  · -- plateau on the `6ℓ` core
+  ·
     rintro p ⟨i, hpU, hη⟩
     have hζ1 := hplateau i p hpU hη
     have hζpos : 0 < ζ i p := by rw [hζ1]; norm_num
@@ -444,7 +409,7 @@ theorem cfs22_row {χ : ℝ → ℝ} (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t �
           Finset.single_le_sum (fun j _ => (hgmem j (f p)).1) (Finset.mem_univ i)
     rw [hψfun]
     exact cfsRamp_eq_one hχ1 (by norm_num) (by linarith)
-  · -- closed support inside the `7ℓ` set
+  ·
     intro p hsupp
     by_contra hnot0
     have hnot : ∀ i, p ∈ U i → 7 * ℓ ≤ ‖η i p‖ := fun i hi =>
@@ -506,7 +471,7 @@ theorem cfs22_row {χ : ℝ → ℝ} (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t �
       rw [hz]
       exact cfsRamp_eq_zero hχ0 (by norm_num) (by norm_num)
     exact (notMem_tsupport_iff_eventuallyEq.mpr hψ0) hsupp
-  · -- derivative bound along the segment
+  ·
     intro p t ht
     set z := (1 - t) • F p + t • f p with hz
     let S : Finset I := Finset.univ.filter fun i => 0 < ζ i p
@@ -569,4 +534,4 @@ theorem cfs22_row {χ : ℝ → ℝ} (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t �
 
 end Row
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

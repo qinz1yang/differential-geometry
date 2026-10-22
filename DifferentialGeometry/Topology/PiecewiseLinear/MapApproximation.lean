@@ -202,5 +202,4 @@ theorem exists_isPiecewiseAffineOn_dist_lt_eqOn
       (δ := 0) le_rfl (fun x _ => by rw [dist_self]) hε
   exact ⟨g, hg, hgQ, fun x hx => by simpa using hgd x hx⟩
 
-
 end DifferentialGeometry.Topology.PiecewiseLinear

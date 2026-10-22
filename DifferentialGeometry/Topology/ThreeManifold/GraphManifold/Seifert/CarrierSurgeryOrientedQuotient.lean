@@ -2,23 +2,15 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Carrier
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryOrientation
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
 
-/-!
-# Actual quotient orientation from the original cut orientation
-
-The orientation pushed through the actual quotient fold agrees on identified representatives.
-Actual inverse patch maps give smooth local representatives of this orientation field. Seam
-orientations supply the required representatives on the paired zero sections.
--/
-
 set_option autoImplicit false
 noncomputable section
 open Set Function Filter Topology TopologicalSpace
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
-open DifferentialGeometry.Topology.Manifold GC.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Topology.ThreeManifold.Seifert
 open scoped Manifold ContDiff
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 private theorem surgeryOrientation_reindex_cancel {F : Type*}
     [AddCommGroup F] [Module ℝ F] {n m : ℕ} (h : n = m)
@@ -77,10 +69,9 @@ private theorem surgeryOrientation_local_of_patch
 
 end Local
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert
 
-
-namespace GC.GraphManifold.TorusPairing
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.TorusPairing
 
 variable {C : CompactCarrier.{u}} (P : TorusPairing C) (D : C.Components) {n : ℕ}
   (E : BoundaryTori C n)
@@ -170,9 +161,8 @@ private theorem surgeryOrientation_seam_local
       (carrierSurgeryPatchTangentEquiv_congr s hz.2
         ((P.surgerySignedSeam_source hd j).symm.subset
           (P.surgerySeamInverseCoordinates_mem j hxs)) hg.symm)
-  obtain ⟨a, ha⟩ := GC.Seifert.surgeryOrientation_local_of_patch d (o j) f htransport
+  obtain ⟨a, ha⟩ := DifferentialGeometry.Topology.ThreeManifold.Seifert.surgeryOrientation_local_of_patch d (o j) f htransport
   exact ⟨⟨d.target, d.open_target⟩, htarget, a, ha⟩
-
 
 set_option backward.isDefEq.respectTransparency false in
 theorem exists_surgeryQuotientOrientation
@@ -217,7 +207,7 @@ theorem exists_surgeryQuotientOrientation
         rw [happly x hx, hf,
           P.surgeryOrientation_fold_patch D E hd he hb hpatch d happly hx]
         rfl
-      obtain ⟨a, ha⟩ := GC.Seifert.surgeryOrientation_local_of_patch d C.orientation f htransport
+      obtain ⟨a, ha⟩ := DifferentialGeometry.Topology.ThreeManifold.Seifert.surgeryOrientation_local_of_patch d C.orientation f htransport
       exact ⟨⟨d.target, d.open_target⟩, hdq, a, ha⟩
     · obtain ⟨j, hj⟩ := hs
       exact P.surgeryOrientation_seam_local D E hd he hb hpatch o ho f hf j q hj
@@ -242,7 +232,7 @@ theorem exists_surgeryQuotientOrientation
         rw [happly x hx, hf,
           P.surgeryOrientation_fold_patch D E hd he hb hpatch d happly hx]
         rfl
-      obtain ⟨a, ha⟩ := GC.Seifert.surgeryOrientation_local_of_patch d C.orientation f htransport
+      obtain ⟨a, ha⟩ := DifferentialGeometry.Topology.ThreeManifold.Seifert.surgeryOrientation_local_of_patch d C.orientation f htransport
       exact ⟨⟨d.target, d.open_target⟩, hdq, a, ha⟩
   let S := smoothOrientationOfOpenRestrictions k.model fRank hlocal
   obtain ⟨O, hO⟩ := exists_manifoldOrientation_eq_of_smoothOrientation k.model S
@@ -255,7 +245,7 @@ theorem exists_surgeryQuotientOrientation
       (finCongr finrank_euclideanSpace_fin) (O.orientation (P.quotientMap x))
   rw [hO]
   exact (hf x).symm.trans
-    (GC.Seifert.surgeryOrientation_reindex_cancel finrank_euclideanSpace_fin
+    (DifferentialGeometry.Topology.ThreeManifold.Seifert.surgeryOrientation_reindex_cancel finrank_euclideanSpace_fin
       (f (P.quotientMap x))).symm
 
-end GC.GraphManifold.TorusPairing
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.TorusPairing

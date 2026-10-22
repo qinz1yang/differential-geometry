@@ -17,11 +17,9 @@ def retraction : C(E, closedBall a r) := by
       ((DifferentialGeometry.Analysis.Calculus.lipschitzWith_ballRetraction hr).continuous.comp
         (continuous_id.sub continuous_const))).subtype_mk _
 
-
 @[simp]
 theorem retraction_apply (x : E) :
     (retraction a hr x : E) = a + min 1 (r / ‖x - a‖) • (x - a) := rfl
-
 
 theorem retraction_apply_of_mem {x : E} (hx : x ∈ closedBall a r) :
     (retraction a hr x : E) = x := by
@@ -30,15 +28,12 @@ theorem retraction_apply_of_mem {x : E} (hx : x ∈ closedBall a r) :
     (by simpa only [mem_closedBall, dist_eq_norm] using hx)]
   abel
 
-
 @[simp]
 theorem retraction_coe (x : closedBall a r) : retraction a hr (x : E) = x :=
   Subtype.ext (retraction_apply_of_mem a hr x.property)
 
-
 theorem retraction_leftInverse : Function.LeftInverse (retraction a hr)
     (Subtype.val : closedBall a r → E) := retraction_coe a hr
-
 
 theorem dist_retraction_center (x : E) :
     dist (retraction a hr x : E) a = min (dist x a) r := by
@@ -51,11 +46,9 @@ theorem dist_retraction_center (x : E) :
       norm_smul, Real.norm_of_nonneg (div_nonneg hr (norm_nonneg _)),
       div_mul_cancel₀ _ hnorm.ne', dist_eq_norm, min_eq_right hlt.le]
 
-
 theorem retraction_mem_sphere {x : E} (hx : r ≤ dist x a) :
     (retraction a hr x : E) ∈ sphere a r := by
   rw [mem_sphere, dist_retraction_center, min_eq_right hx]
-
 
 theorem retraction_mem_sphere_of_not_mem {x : E} (hx : x ∉ closedBall a r) :
     (retraction a hr x : E) ∈ sphere a r :=

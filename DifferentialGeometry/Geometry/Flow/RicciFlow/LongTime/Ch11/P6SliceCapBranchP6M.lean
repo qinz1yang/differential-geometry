@@ -1,17 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapWindowSliceComparison
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TowerInductionStep
 
-/-!
-# 窗口切片二分的 cap-window 分支（O-CH11-P6ANCH G2p，后缀 `_P6M`）
-
-G2 / G2v / G2w 的切片二分前提的第二条（CWP 点有标准帽嵌入）在 event slab 切片上由树内
-`RetainedCoreHistory.exists_capWindow_embedding_standard_close`（`ST/CapWindowSliceComparison:17`）给出：
-取 `CWP w := K.CapWindowPoint records e.castSucc w v Dw (1/2)`、切片度量
-`K.toHistory.stageMetric e.castSucc v`（= incoming slab `e` 的度量，`stageMetric_castSucc_apply`），
-`lam :=` record 的 neck scale。数据前提（canonical family、参数小性、初始 Hamilton–Ivey、birth 比较、
-slab 导数界）与树内引理逐字。剩下的非 CWP 分支（SLT 窗口版在 `(v, w)`）仍显式。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -19,13 +8,12 @@ noncomputable section
 open Set Function
 open scoped Manifold ContDiff NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 
-/-- **`_P6M`（切片二分 CWP 分支，event slab 切片形）**：树内 cap-window 嵌入引理的切片度量改写版。 -/
 theorem RetainedCoreHistory.capWindow_branch_of_records_P6M (C : ℝ≥0) :
     ∃ Cbirth : ℝ, 0 < Cbirth ∧
     ∀ (Dw D₂ η : ℝ), 0 < Dw → Dw < D₂ → 0 < η →
@@ -67,11 +55,4 @@ theorem RetainedCoreHistory.capWindow_branch_of_records_P6M (C : ℝ≥0) :
   rw [ObservedHistory.stageMetric_castSucc_apply]
   exact ⟨Ξ, hΞ, z₀, hinj, hz₀, hn, _, _, Q, τw, hτw, hcl⟩
 
-/-- consumer（常数层）：CWP 分支的常数 `Cbirth`、`Rr > D₂ + 1` 在 history 之前取（与 G2 / G2w 的
-`D₂ ≥ Dcap + 1 + …` 同序）。 -/
-example (C : ℝ≥0) : ∃ Cbirth : ℝ, 0 < Cbirth ∧
-    ∀ (Dw D₂ η : ℝ), 0 < Dw → Dw < D₂ → 0 < η → ∃ Rr : ℝ, D₂ + 1 < Rr := by
-  obtain ⟨Cb, hCb, h⟩ := RetainedCoreHistory.capWindow_branch_of_records_P6M.{0} C
-  exact ⟨Cb, hCb, fun Dw D₂ η h1 h2 h3 => (h Dw D₂ η h1 h2 h3).imp fun _ hR => hR.1⟩
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

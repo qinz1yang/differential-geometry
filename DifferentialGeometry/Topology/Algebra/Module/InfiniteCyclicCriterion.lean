@@ -121,7 +121,7 @@ theorem not_nonempty_linearEquiv_int_botSubmodule :
 
 end DifferentialGeometry.Algebra.Module
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 section ZsmulGenerator
 
@@ -159,7 +159,7 @@ theorem isUnit_apply_iff_isUnit_apply_of_linearEquiv_trans {B : Type*} [AddCommG
 
 end ZsmulGenerator
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open Lean in
 run_cmd do

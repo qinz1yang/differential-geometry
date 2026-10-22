@@ -1,45 +1,21 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.PreparedOverlapClosedBirth
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.PreparedDistanceData
-
-/-!
-# S-CH11-FIX12 patched-at-path `PreparedOverlapClosedSeam`
-
-来源：donor `PreparedOverlapClosedSeam.lean`（Jui-Hui `chapter11-astra` @ `a73e4bdbfd`）。
-donor 文本在本树 elaboration 失败；本文件只有 elaboration 层面修补（no statement / definition /
-proof idea altered；不加 `set_option`）。patched-at-path：下游 `PreparedSpatialStep` 对它做
-`open private … from` 原路径，故不做 PortC11P + shim（原路径文本 = 本文件）：
-* 陈述里 `PreparedDistanceClassProvider fixed recenter Cdist` 的 universe 被自动成 `u_1`，而证明体
-  里 `exists_prepared_two_overlap_extension_with_closed_seam_with_native_certificate` 要 `.{u}`
-  （l.1164 "Application type mismatch … `PreparedClassProviderWithNative.{u_1}` vs `.{u}`"）→ 陈述里
-  写 `PreparedDistanceClassProvider.{u}`；
-* `hHJ`：`add_lt_add_right hKB c`（本树左右约定相反，给 `c + K.horizon < c + B`）→
-  `add_lt_add_of_lt_of_le hKB le_rfl`；
-* 陈述里只出现、证明不引用的 binder（`I` / `IV` / `IL` / `hbuffer`）加 `_` 前缀
-  （unusedVariables；binder 名不改变陈述）；
-* 两处孤立 `·`（单独一行后接 `exact` / `obtain`）合并成 `· tactic`（风格 linter）。
--/
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.PreparedDistanceDataPortC11P
 
 set_option autoImplicit false
 noncomputable section
 
-open Set DifferentialGeometry DifferentialGeometry.PDE.RicciFlow
+open Set DifferentialGeometry DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff NNReal
 
-namespace GC.GeneralFlow
+namespace DifferentialGeometry.RicciFlow.Surgery
 
 open private exists_prepared_two_overlap_extension_with_closed_birth_with_native_certificate_with_reserve_quality from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.PreparedOverlapClosedBirth
 universe u
 
-/-- Attach closed-seam control to one existing prepared closed-birth extension.
-All future-class callbacks, reserves, actual records, markings and metric
-identities are retained. The stored original-metric zero bound closes the seam;
-no provider, class or geometric history is selected again. The literal midpoint
-restriction is queried both at H.time(last) and at H.horizon, including equality
-between those two times. -/
 private theorem exists_prepared_two_overlap_extension_with_closed_seam_with_native_certificate_with_reserve_quality
     (Dstar εReserve : ℝ) (hDstar : 0 < Dstar) (hεReserve : 0 < εReserve)
     (certificate : RetainedCoreHistory.{u} → Prop)
@@ -491,7 +467,6 @@ private theorem exists_prepared_two_overlap_extension_with_closed_seam_with_nati
           H.time_le_horizon.trans hHT.le⟩ le_rfl
     · exact closed T hbuffer ⟨H.horizon, H.horizon_nonneg, hHT.le⟩ H.time_le_horizon
 
-/-- Forget only the four reserve-quality bounds from the same selected native extension. -/
 private theorem exists_prepared_two_overlap_extension_with_closed_seam_with_native_certificate
     (certificate : RetainedCoreHistory.{u} → Prop)
     (fixed : StaticCapScaffold) (recenter : ℝ)
@@ -763,7 +738,6 @@ private theorem exists_prepared_two_overlap_extension_with_closed_seam_with_nati
   exact ⟨pNew, δNew, ρNew, εNew, κNewClass, κNew, qNew, qsNew,
     QzeroNew, QbirthNew, QallNew, r, κJ, hOld⟩
 
-/-- Compatibility projection of the same generic native construction. -/
 theorem exists_prepared_two_overlap_extension_with_closed_seam
     (fixed : StaticCapScaffold) (recenter : ℝ)
     (prepareClass :
@@ -1128,7 +1102,6 @@ theorem exists_prepared_two_overlap_extension_with_closed_seam
       nativeProjectionfield37, nativeProjectionfield38, nativeProjectionfield39, ?_⟩
     exact nativeProjectionh40.2
 
-/-- The same native construction retaining the actual event distance certificate. -/
 theorem exists_prepared_two_overlap_extension_with_closed_seam_with_distance_scalars
     (Cdist : ℝ≥0)
     (fixed : StaticCapScaffold) (recenter : ℝ)
@@ -1390,4 +1363,4 @@ theorem exists_prepared_two_overlap_extension_with_closed_seam_with_distance_sca
     hcontrolK oldExtension.toNative oldControl hZeroOld hQallOld c offset Aold hHhor hKB Bfuture R
     hBfuture hR
 
-end GC.GeneralFlow
+end DifferentialGeometry.RicciFlow.Surgery

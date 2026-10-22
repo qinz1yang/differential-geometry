@@ -13,10 +13,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
   [T2Space M]
 
-/-- Differentiate the actual area of a fixed map on a measurable subset of a
-compact parameter domain. Immersion is needed only almost everywhere; no
-regularity of the differential across a seam is required. The baseline area
-density is integrable, and all time domination is derived from the compact image. -/
 theorem hasDerivAt_riemannianArea_metric_of_ae_immersion
     {D : RealTimeInterval} {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
     (hG : MetricFamilySmoothOn D G) {t₀ : ℝ} (ht₀ : D.regular ∈ 𝓝 t₀)

@@ -1,25 +1,11 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsGeometry
 
-/-!
-# The isometries of the fold model used by the filled pants assembly
-
-Lane A5 (design `docs/geometrization/handoffs/20261004-design-a5-filled-pants-assembly.md`, §2).
-In the log chart `(x, y, s) ↦ x + i eʸ` of `H² × ℝ` (`Seifert/PantsGeometry.lean`) the side
-pairings, the cone screws and the fibre translations of the assembly are all of the form
-`pairingDiffeo g t = mobiusLogMap g t`: a Möbius map `g ∈ GL₂⁺(ℝ)` in the base and a translation
-by `t` in the fibre; they are isometries of `coordinateModelMetric .hyperbolicProduct`
-(`pullbackMetric_pairingDiffeo`, from `mobiusLogMap_coordinateInner`) and compose by
-`pairingDiffeo_trans`. The lift `(x, y, s) ↦ (-x, y, c - s)` of the wall-0 reflection is the
-affine map `foldFlip c`, an involutive isometry (`pullbackMetric_foldFlip`). The other wall lifts
-are `foldFlip` conjugated by Möbius maps and are introduced where they are used.
--/
-
 set_option autoImplicit false
 noncomputable section
-open DifferentialGeometry GC.Geometry
+open DifferentialGeometry DifferentialGeometry.Geometry
 open scoped Manifold ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 private abbrev coord (i : Fin 3) : ModelCoordinates →L[ℝ] ℝ :=
   PiLp.proj 2 (fun _ : Fin 3 => ℝ) i
@@ -123,4 +109,4 @@ theorem pullbackMetric_foldFlip (c : ℝ) :
   exact (coordinateModelMetric_inner _ _ _ _).trans
     ((coordinateInner_flipMap c x v w).trans (coordinateModelMetric_inner _ _ _ _).symm)
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

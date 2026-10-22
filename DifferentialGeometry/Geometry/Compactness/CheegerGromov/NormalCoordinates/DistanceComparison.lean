@@ -4,7 +4,6 @@ import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Metric.Pr
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalCoordinates.TransitionBounds
 import DifferentialGeometry.Geometry.Comparison.Convexity.Geodesic
 
-
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false

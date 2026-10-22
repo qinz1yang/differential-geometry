@@ -1,41 +1,21 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySublevelPieces
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySublevelPiecesApplications
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySublevelPiecesApplications
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyCertificateParts
-
-/-!
-# Draft 74, package S2 (loops), part 1: the piece of a clopen connected region of the interior
-
-Lane S-JUNCTIONS (suffix `_JN74`, group G4b). The loop components of the slim cut are the open
-compact (hence clopen) connected sets `O_j = f₃⁻¹(range loop_j)` of the interior of `W` (S-ZSP04
-G18 / G19). A clopen `O` is the sublevel `{f ≤ 0}` of the locally constant function
-`f = -1` on `O`, `+1` off `O`, which is smooth with no zero; the tree's `carrierSublevelPiece`
-(`AssemblySublevelPieces.lean`) of the component of a point of `O` is then a `PieceEmbedding` with
-image exactly `O` when `O` is connected, and empty model boundary when `O ⊆ int W`.
-
-* `clopenFn74 O`, `clopenFn74_smooth`;
-* `clopenPiece74 O hO hint x₀ hx₀ : PieceEmbedding W`, `range_clopenPiece74` (`= O`),
-  `clopenPiece74_boundary_empty` (`∂ = ∅`), `clopenPiece74_localDiffeo` (the piece map is a local
-  diffeomorphism at every point);
-* `contMDiff_of_comp_localDiffeo74`: a continuous map into a piece whose composite with the piece
-  map is smooth is smooth (the piece map is a local diffeomorphism).
--/
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 variable {W : CompactCarrier.{0}} (O : Set W.Carrier)
 
 open Classical in
-/-- The locally constant function `-1` on `O`, `+1` off `O`. -/
 def clopenFn74 (x : W.Carrier) : ℝ :=
   if x ∈ O then -1 else 1
 
@@ -79,18 +59,14 @@ theorem clopenFn74_reg (x : W.Carrier) (hx : clopenFn74 O x = 0) :
 theorem clopenFn74_int (x : W.Carrier) (hx : clopenFn74 O x = 0) : x ∈ W.interior :=
   (clopenFn74_ne_zero x hx).elim
 
-/-- The component index of a point of the clopen region. -/
 def clopenIdx74 {x₀ : W.Carrier} (hx₀ : x₀ ∈ O) :
     ConnectedComponents {x : W.Carrier // clopenFn74 O x ≤ 0} :=
   ConnectedComponents.mk ⟨x₀, (clopenFn74_le_zero_iff).2 hx₀⟩
 
-/-- **The piece of a clopen region**: the piece of the component of `x₀` of the sublevel
-`{clopenFn74 O ≤ 0} = O`. -/
 def clopenPiece74 (hO : IsClopen O) {x₀ : W.Carrier} (hx₀ : x₀ ∈ O) : PieceEmbedding W :=
   carrierSublevelPiece W (clopenFn74 O) 0 (clopenFn74_smooth hO) clopenFn74_reg clopenFn74_int
     (clopenIdx74 hx₀)
 
-/-- The piece of a CONNECTED clopen region has image exactly `O`. -/
 theorem range_clopenPiece74 (hO : IsClopen O) (hc : IsPreconnected O) {x₀ : W.Carrier}
     (hx₀ : x₀ ∈ O) : range (clopenPiece74 hO hx₀).map = O := by
   rw [clopenPiece74, range_carrierSublevelPiece]
@@ -113,7 +89,6 @@ theorem map_mem_clopenPiece74 (hO : IsClopen O) {x₀ : W.Carrier} (hx₀ : x₀
     (q : (clopenPiece74 hO hx₀).Piece) : (clopenPiece74 hO hx₀).map q ∈ O :=
   (clopenFn74_le_zero_iff).1 q.1.2
 
-/-- The map of the piece of a clopen region is a local diffeomorphism at every point. -/
 theorem clopenPiece74_localDiffeo (hO : IsClopen O) {x₀ : W.Carrier} (hx₀ : x₀ ∈ O)
     (q : (clopenPiece74 hO hx₀).Piece) :
     IsLocalDiffeomorphAt (𝓡∂ 3) W.model ∞ (clopenPiece74 hO hx₀).map q :=
@@ -124,7 +99,6 @@ theorem clopenPiece74_localDiffeo (hO : IsClopen O) {x₀ : W.Carrier} (hx₀ : 
       rw [h]
       norm_num)
 
-/-- A piece of a clopen region inside the interior has empty model boundary. -/
 theorem clopenPiece74_boundary_empty (hO : IsClopen O) (hint : O ⊆ W.interior)
     {x₀ : W.Carrier} (hx₀ : x₀ ∈ O) :
     (𝓡∂ 3).boundary (clopenPiece74 hO hx₀).Piece = ∅ := by
@@ -134,8 +108,6 @@ theorem clopenPiece74_boundary_empty (hO : IsClopen O) (hint : O ⊆ W.interior)
       (hint (map_mem_clopenPiece74 hO hx₀ q))) hb
   · exact clopenFn74_ne_zero _ hz
 
-/-- A continuous map into a piece whose composite with the piece map is smooth is smooth, when
-the piece map is a local diffeomorphism at every point. -/
 theorem contMDiff_of_comp_localDiffeo74 {E' H' N : Type*} [NormedAddCommGroup E']
     [NormedSpace ℝ E'] [TopologicalSpace H'] {J : ModelWithCorners ℝ E' H'} [TopologicalSpace N]
     [ChartedSpace H' N] (P : PieceEmbedding W) {g : N → P.Piece} (hg : Continuous g)
@@ -150,4 +122,4 @@ theorem contMDiff_of_comp_localDiffeo74 {E' H' N : Type*} [NormedAddCommGroup E'
   filter_upwards [hg.continuousAt.eventually h2] with y hy
   exact hy.symm
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

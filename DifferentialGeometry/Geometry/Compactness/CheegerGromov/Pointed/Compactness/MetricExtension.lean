@@ -207,7 +207,6 @@ theorem canonicalSourceData_derivNormSupOn_eq_of_pullback
       exact ⟨⟨x, hKU hx⟩, hx, rfl⟩
   rw [himage]
 
-
 theorem exists_canonicalMetricConvergenceData_of_metric_extension
     {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {P : PointedRiemannianManifold.{u, uE, uH} (I := I)} {phi : ℕ → ℕ}

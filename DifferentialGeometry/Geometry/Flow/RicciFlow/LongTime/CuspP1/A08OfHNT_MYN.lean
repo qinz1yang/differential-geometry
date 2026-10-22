@@ -1,22 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.A08ReductionHC2MY
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.HMYOfHNT_MYN
 
-/-!
-# S-MY-NT G3：A08 ⇐ `hNT`
-
-A08（`LongTime/CuspExteriorProducers.lean:34`，`exists_attained_leastExteriorDiskArea`）的**逐字**结论，
-唯一的几何前提是冻结的 `hNT`（`docs/geometrization/chapter8/sheet-MY-hNT-20261006.md` §1）：
-前提 = 冻结 `hMY` 的前提逐字，结论换成 K13 的 no-transverse 谓词（`diskExtension q`，模型 `𝓡 3`）。
-
-证明：`hMY_concl_of_hNT_MYN`（G2；rank = K16a、separation = `hseparate_of_HC2_MYN`、
-embedding = K13 `IsMorreyDisk.isEmbedding_of_no_transverse`）把 `hNT` 变成 `hMY`，再喂
-`exists_attained_leastExteriorDiskArea_of_hMY_MY`（`A08ReductionHC2MY`）。A08 原签名里的
-`hK δ hadm hdec` 本归约不需要，照 `A08ReductionHC2MY` 省略（"无未用假设" 规则）；`HNTConsumerMYN`
-里的 `example` 用 `type_of%` 把本定理的结论与 A08 的陈述对齐。
-
-这是 conditional theorem，**不经 skeleton admission**。REGISTRATION：只 import admission-free 模块（不经 skeleton），可登记。
--/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -24,18 +8,16 @@ open Bundle Filter Manifold Set TopologicalSpace
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Geometry.MinimalSurface
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology GC.Endpoint GC.LongTime
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.RicciFlow.LongTime
 open DifferentialGeometry.Geometry.Hyperbolic
 open scoped Manifold ContDiff Topology
 
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- **A08 ⇐ `hNT`.**  结论与 A08 逐字相同；唯一几何前提 `hNT`（= `hMY` 前提逐字 + K13 的
-no-transverse 结论）。证明不用 `hNT` 以外的任何几何义务。 -/
 theorem exists_attained_leastExteriorDiskArea_of_hNT_MYN
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g} {K : ℕ}
+    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
     {cores : PersistentHyperbolicCores F (K + 4)} (M : PrescribedCuspMeridian cores)
     (hNT : ∀ (t : ℝ) (ht : M.exterior.start ≤ t) (a : ℝ) (ha : 0 < a)
       (ρ : (postStage F.observation t).Carrier → ℝ) (hρ : ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ ρ),
@@ -88,4 +70,4 @@ theorem exists_attained_leastExteriorDiskArea_of_hNT_MYN
   exact hMY_concl_of_hNT_MYN t a ha ρ hρ hcvx γU q hsm hMor hneg hbd
     (hNT t ht a ha ρ hρ hreg hcpt hcvx γU q hγ hsm hMor hrange hint hneg hbd hweak hloc)
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

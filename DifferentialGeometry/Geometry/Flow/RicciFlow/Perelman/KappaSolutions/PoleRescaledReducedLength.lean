@@ -3,10 +3,10 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Regu
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Set
-open CanonicalNeighborhood (ancientTimeInterval)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood (ancientTimeInterval)
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Curvature
 open scoped _root_.Manifold ContDiff
@@ -33,5 +33,4 @@ theorem poleRescaledFlowSeq_redLength_one
     (inv_pos.mpr (hsigma i)) hbmem (hsigma i).le p x
   simpa only [parabolicBackward, sub_self, mul_zero, inv_mul_cancel₀ (hsigma i).ne'] using h
 
-
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

@@ -1,25 +1,11 @@
 import DifferentialGeometry.Geometry.Collapse.BoundaryScale.BoundaryRowBindingsIdx
 
-/-!
-# Consumers of the index-shifted BSA04 / BSA06 sequence forms (lane BDRY-IDX4)
-
-The accepted consumers `bsa04_standing_eventually` and `bsa06_scaled_ball_interior_eventually`
-(`BoundaryRowBindingsApplications.lean`) take a counterexample sequence at `δ_n` for ALL `n`, an
-EMPTY hypothesis (`δ_0 = 0`; lane FC39-BQ, `isEmpty_boundarySequence_ratio_IDX`). Restated on
-sequences at `δ_{n+1}` (BBR03's sequence), proofs re-run on lane BDRY-IDX3's
-`bsa04_row_counterexample_IDX` / `bsa06_row_eventually_IDX` (index changes only; `α = n` kept):
-
-* `bsa04_standing_eventually_IDX4`: the standing inequality at every point on a tail (BSA04.a);
-* `bsa06_scaled_ball_interior_eventually_IDX4`: for a fixed buffer `b`, on one tail every scaled
-  ball `B(p, b ρ_n(p))` at a center with `d > 10` lies in the interior (BSA06 exhaustion).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff ENNReal Topology
 
@@ -27,9 +13,6 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 universe u
 
-/-- BSA04.a consumer, index-shifted (lane BDRY-IDX4): along the counterexample ratios `δ_{n+1}`
-(BBR03's sequence; the accepted statement at `δ_n` is vacuous at `n = 0`), the standing inequality
-with `α = n` holds at every point on a tail. -/
 theorem bsa04_standing_eventually_IDX4 :
     ∃ δStar > 0, ∀ {δ₀ : ℝ}, 0 < δ₀ → δ₀ ≤ δStar → ∀ (K : ℕ), 2 ≤ K → ∀ (A : ℝ → ℝ)
       (W : ℕ → CompactCarrier.{u}) (g : ∀ n, SmoothRiemannianMetric (W n).model (W n).Carrier),
@@ -45,9 +28,6 @@ theorem bsa04_standing_eventually_IDX4 :
   filter_upwards [eventually_ge_atTop 3] with n hn p
   exact (h4 hδ₀ hδ₀S K hK A W g B hcoll hder n hn p).1
 
-/-- BSA06 consumer, index-shifted (lane BDRY-IDX4): for a fixed buffer `b`, on one tail of a
-counterexample sequence at `δ_{n+1}` (BBR03's sequence) every scaled ball `B(p, b ρ_n(p))` at a
-center with `d(p, ∂W) > 10` lies in the interior. -/
 theorem bsa06_scaled_ball_interior_eventually_IDX4 :
     ∃ δStar > 0, ∀ {δ₀ : ℝ}, 0 < δ₀ → δ₀ ≤ δStar → ∀ (K : ℕ), 2 ≤ K → ∀ (A : ℝ → ℝ),
       (∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) →

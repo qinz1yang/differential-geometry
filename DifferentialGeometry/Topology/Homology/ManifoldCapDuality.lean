@@ -81,7 +81,6 @@ theorem exists_integralSingularHomology_cap_bijective_of_simplyConnected
   exact ⟨(eqToHom (congrArg (fun j => integralSingularHomology j M) hkm.symm)) a,
     ha k m hkm⟩
 
-
 end DifferentialGeometry.Topology
 
 end

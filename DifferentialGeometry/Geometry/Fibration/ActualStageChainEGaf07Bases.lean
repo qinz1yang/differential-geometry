@@ -3,41 +3,16 @@ import DifferentialGeometry.Geometry.Fibration.ActualStageChainEGaf07Stage
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainGaf06Axis
 import DifferentialGeometry.Topology.Manifold.OneManifold.CircleConsequences
 
-/-!
-# GAF07 on BASES' open bases `B₁ = circleBase_BAS`, `B₃ = slimBase_BAS`
-
-Blueprint `master207B.tex`, GAF07 (`thm:fibration-whole-closed-fiber-bundles`, B:6049–6165).
-Lane C14-BASES defines GAF07's open bases on its embedded final bases `W₁`, `W₃`:
-`B₁ = W₁ ∩ ⋃_i {v_i > .9R_i, ‖u_i‖ < 4v_i}` (`Gaf02Chain.circleBase_BAS`) and, for the
-one-dimensional slim charts, `B₃ = W₃ ∩ ⋃_i {v_i > .9R_i, |axis u_i| < 4·10⁵Δ v_i}`
-(`Gaf02Chain.slimBase_BAS`, BASES' axis coordinate). This file proves GAF07's clauses on exactly
-these bases (lane C14-GAF-C did the slim stage for the full-norm ratio set; the axis base needs the
-axis form of GAF06, `Gaf02Chain.gaf06_slim_axis_final_GAFD`).
-
-* `Gaf02ChainE.circleBase_relOpen_GAFD`, `Gaf02ChainE.slimBase_relOpen_GAFD`: `B_j = W_j ∩ O_j`,
-  `O_j` open.
-* first inclusion `gaf07_circle_first_inclusion_base_GAFD`, `gaf07_slim_first_inclusion_base_GAFD`
-  (`{|η_i| ≤ 3.5ℓ_i} ⊂ X_j`); `X_j ⊂ U_j`: `gaf07_circle_total_subset_base_GAFD`,
-  `gaf07_slim_total_subset_base_GAFD`.
-* slim, axis base: `gaf07_slim_fibre_mem_Y_axis_GAFD`, `gaf07_slim_whole_fibre_axis_GAFD` (WHOLE
-  fibre = whole adjusted level, `≃ₜ` the original level, connected),
-  `Gaf02Chain.gaf07_slim_submersion_of_mem_GAFD` (submersion of `g_i` at every point of `Y_i`),
-  `gaf07_slim_stage_fibre_GAFD` (whole stage fibre = whole final fibre).
-* circle, SMOOTH type: `gaf07_circle_whole_fibre_smooth_GAFD` — every whole fibre over `B₁` is the
-  image of a smooth embedding of `Circle` (regular level of `g_i` on `Y_i`, compact and connected,
-  classification of compact connected 1-manifolds `nonempty_circle_diffeomorph_regularFiber`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open GC.GraphManifold GC.Endpoint
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -58,15 +33,10 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
 
-/-- The axis coordinate is bounded by the norm. -/
 theorem norm_axisCoord_le_GAFD (v : ℝ²) : ‖axisCoordCLM_BAS v‖ ≤ ‖v‖ :=
   (axisCoordCLM_BAS.le_opNorm v).trans
     (by nlinarith [norm_axisCoordCLM_le_BAS, norm_nonneg v, norm_nonneg axisCoordCLM_BAS])
 
-/-- **A compact connected regular level of codimension `dim − 1` on an open set is a smooth
-circle** (generic; classification of compact connected 1-manifolds): for `g : M → F` smooth, `U`
-open, `g` a submersion at every point of `{x ∈ U | g x = a}`, `dim E = dim F + 1`, and that level
-compact and connected, it is the image of a smooth embedding of `Circle`. -/
 theorem exists_circle_embedding_level_GAFD {E F M : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [FiniteDimensional ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
     [FiniteDimensional ℝ F] [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
@@ -138,9 +108,6 @@ variable {P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' 
     T V}
   {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-/-- **GAF07, submersion of the adjusted slim coordinate on the WHOLE original domain** (B:6118–6121;
-BASES-free): with `c₃ < 1/1000`, `g_i` has surjective differential at every point of
-`Y_i = {|η_i| < 5·10⁵Δ}` (LFR20.1's right inverse of gauge `≤ 4/3`, `‖Dg_i − Dη_i‖ < c₃`). -/
 theorem gaf07_slim_submersion_of_mem_GAFD (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 1000)
     (i : P.toLocalChartFamily.slim.finite_centres.toFinset) {p : X}
     (hp : p ∈ gaf07SlimY_GAFC P i) :
@@ -157,7 +124,6 @@ namespace Gaf02ChainE
 variable {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
     εr e T V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-/-- `π₃` keeps the slim marker and the slim axis coordinate. -/
 theorem slim_stageQ_GAFD (i : P.toLocalChartFamily.slim.finite_centres.toFinset)
     (y : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) :
     gafSlimMarker P.toLocalChartFamily P.zero i
@@ -172,7 +138,6 @@ theorem slim_stageQ_GAFD (i : P.toLocalChartFamily.slim.finite_centres.toFinset)
   exact congrArg axisCoordCLM_BAS
     (vector_stageQ_G47 P.toLocalChartFamily P.zero (st := 2) (t := .inr (.inl i)) ht y)
 
-/-- **`B₁` is relatively open in `W₁`**: `B₁ = W₁ ∩ R₁` with GAF47's open ratio set `R₁`. -/
 theorem circleBase_relOpen_GAFD (C : Gaf02ChainE P Kj Ξ Γ S eg c cw) :
     C.toChain.circleBase_BAS = C.toChain.finalBase_BAS 0 ∩
         gaf07CircleRatio_G47 P.toLocalChartPackets ∧
@@ -182,7 +147,6 @@ theorem circleBase_relOpen_GAFD (C : Gaf02ChainE P Kj Ξ Γ S eg c cw) :
   simp only [mul_one]
   rfl
 
-/-- **`B₃` is relatively open in `W₃`**: `B₃ = W₃ ∩ O₃`, `O₃` open (the axis ratio set). -/
 theorem slimBase_relOpen_GAFD (C : Gaf02ChainE P Kj Ξ Γ S eg c cw) :
     ∃ O : Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)), IsOpen O ∧
       C.toChain.slimBase_BAS = C.toChain.finalBase_BAS 2 ∩ O :=
@@ -192,8 +156,6 @@ theorem slimBase_relOpen_GAFD (C : Gaf02ChainE P Kj Ξ Γ S eg c cw) :
           (axisCoordCLM_BAS.comp (gafSlimVector P.toLocalChartFamily P.zero k)).continuous.norm
           (continuous_const.mul (gafSlimMarker P.toLocalChartFamily P.zero k).continuous)), rfl⟩
 
-/-- **GAF07, first inclusion, circle stage, on BASES' `B₁`** (B:6086–6089): an original point with
-`‖η_i(p)‖ ≤ 3.5` has `π₁E(p) ∈ B₁` (GAF02/CGP08 put it in `W₁`, the direct estimate in `R₁`). -/
 theorem gaf07_circle_first_inclusion_base_GAFD (C : Gaf02ChainE P Kj Ξ Γ S eg c cw)
     (hc : c 2 < 1 / 1000) (i : P.toLocalChartFamily.circle.finite_centres.toFinset) {p : X}
     (hpi : p ∈ ball i.1 (200 * ρ i.1))
@@ -204,9 +166,6 @@ theorem gaf07_circle_first_inclusion_base_GAFD (C : Gaf02ChainE P Kj Ξ Γ S eg 
   exact ⟨(C.final_mem_circleBase_GAFC i ⟨hpi, by linarith⟩).1,
     C.toChain.gaf07_circle_first_inclusion_G47 hc i hpi hη⟩
 
-/-- **GAF07, first inclusion, slim stage, on BASES' `B₃`** (B:6086–6089): an original point with
-`|η_i(p)| ≤ 3.5·10⁵Δ` has `π₃E(p) ∈ B₃` (`W₃` by CGP07 at threshold 5, the axis ratio from the
-full-norm estimate). -/
 theorem gaf07_slim_first_inclusion_base_GAFD (C : Gaf02ChainE P Kj Ξ Γ S eg c cw)
     (hc : c 2 < 1 / 1000) (i : P.toLocalChartFamily.slim.finite_centres.toFinset) {p : X}
     (hpi : p ∈ ball i.1 (1000000 * Δ * ρ i.1))
@@ -222,8 +181,6 @@ theorem gaf07_slim_first_inclusion_base_GAFD (C : Gaf02ChainE P Kj Ξ Γ S eg c 
   refine mem_iUnion.mpr ⟨k, hk.1, ?_⟩
   exact (norm_axisCoord_le_GAFD _).trans_lt hk.2
 
-/-- **GAF07, `X₁ ⊂ U₁`, on BASES' `B₁`** (B:6090–6094): every point of the WHOLE preimage of `B₁`
-has, for a witnessing index, `p ∈ B(c_i, 200ρ(c_i))`, `‖η_i(p)‖ < 4.01 < 5`, original cutoff one. -/
 theorem gaf07_circle_total_subset_base_GAFD (C : Gaf02ChainE P Kj Ξ Γ S eg c cw)
     (hc : c 2 < 1 / 1000) (p : X)
     (hp : (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.toChain.E p) ∈
@@ -234,9 +191,6 @@ theorem gaf07_circle_total_subset_base_GAFD (C : Gaf02ChainE P Kj Ξ Γ S eg c c
   rw [C.circleBase_relOpen_GAFD.1] at hp
   exact C.toChain.gaf07_circle_total_subset_G47 hc p hp.2
 
-/-- **GAF07, `X₃ ⊂ U₃`, on BASES' axis base `B₃`** (B:6090–6094; axis GAF06 at `τ = 1`): every point
-of the WHOLE preimage of `B₃` has, for a witnessing index, `p ∈ B(c_i, 10⁶Δρ(c_i))`,
-`|η_i(p)| < 4.01·10⁵Δ < 5·10⁵Δ` and original cutoff one. -/
 theorem gaf07_slim_total_subset_base_GAFD (C : Gaf02ChainE P Kj Ξ Γ S eg c cw)
     (hc : c 2 < 1 / 1000) (p : X)
     (hp : (gafStageQ P.toLocalChartFamily P.zero 2).starProjection (C.toChain.E p) ∈
@@ -254,8 +208,6 @@ theorem gaf07_slim_total_subset_base_GAFD (C : Gaf02ChainE P Kj Ξ Γ S eg c cw)
   rw [hm, hv] at h2
   exact ⟨i, C.toChain.gaf06_slim_axis_final_GAFD hc i p h1 h2.le⟩
 
-/-- GAF06 (axis form) at a point of a whole slim fibre over the axis ratio piece of `i`:
-`p ∈ Y_i`. -/
 theorem gaf07_slim_fibre_mem_Y_axis_GAFD (C : Gaf02ChainE P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 1000)
     (w : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))
     (i : P.toLocalChartFamily.slim.finite_centres.toFinset)
@@ -271,11 +223,6 @@ theorem gaf07_slim_fibre_mem_Y_axis_GAFD (C : Gaf02ChainE P Kj Ξ Γ S eg c cw) 
     (by rw [← hmk, ← hvk]; exact hr.le)
   exact ⟨hpi, by nlinarith⟩
 
-/-- **GAF07, WHOLE slim fibres over BASES' axis base `B₃`** (B:6104–6149): for `w ∈ W₃` in the axis
-ratio piece of `i` (`v_i(w) > .9R_i`, `|axis u_i(w)| < 4·10⁵Δ v_i(w)`), `a = proj₀(R_i⁻¹u_i(w))`
-has `|a| < 4·10⁵Δ`; the WHOLE fibre `(π₃E)⁻¹(w)` EQUALS the whole adjusted level
-`{p ∈ Y_i | g_i(p) = a}`, is homeomorphic to the original slim level `{p ∈ Y_i | η_i(p) = a}`, and
-is connected. -/
 theorem gaf07_slim_whole_fibre_axis_GAFD (C : Gaf02ChainE P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 1000)
     (w : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))
     (hW : w ∈ C.toChain.finalBase_BAS 2)
@@ -351,8 +298,6 @@ theorem gaf07_slim_whole_fibre_axis_GAFD (C : Gaf02ChainE P Kj Ξ Γ S eg c cw) 
   rw [heq]
   exact hlevel.2.1
 
-/-- **GAF07, whole stage fibre = whole final fibre, slim stage** (B:6150–6165): for `w ∈ W₃` in the
-axis ratio piece of `i`, `w ∈ V_i⁰` with `Θ₃ w = w` and `f₃⁻¹(w) = (π₃E)⁻¹(w)` as WHOLE subsets. -/
 theorem gaf07_slim_stage_fibre_GAFD (C : Gaf02ChainE P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 1000)
     (w : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))
     (hW : w ∈ C.toChain.finalBase_BAS 2)
@@ -372,10 +317,6 @@ theorem gaf07_slim_stage_fibre_GAFD (C : Gaf02ChainE P Kj Ξ Γ S eg c cw) (hc :
   ext p
   simp only [mem_preimage, mem_singleton_iff, C.stageMap_two_eq_GAFC]
 
-/-- **GAF07, `j = 1`: every WHOLE circle fibre over `B₁` is a SMOOTH circle** (B:6053–6055): for
-`w ∈ W₁` in the ratio piece of `i` (TCP01 range of the packet, `c₃ < 1/1000`), `(π₁E)⁻¹(w)` is the
-image of a smooth embedding of `Circle` (it is the regular level `{g_i = a}` of the submersion `g_i`
-on the open `Y_i`, compact and connected). -/
 theorem gaf07_circle_whole_fibre_smooth_GAFD (C : Gaf02ChainE P Kj Ξ Γ S eg c cw)
     (hc : c 2 < 1 / 1000) (hβ : β 2 ≤ 1 / 10000000) (hd : γ + β 2 < 1 / 10)
     (w : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))

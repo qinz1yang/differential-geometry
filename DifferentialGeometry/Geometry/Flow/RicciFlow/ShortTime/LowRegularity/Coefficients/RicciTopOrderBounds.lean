@@ -12,7 +12,7 @@ set_option backward.isDefEq.respectTransparency false
 open Bundle Manifold Set DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff BigOperators
 
-namespace DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral.RicciDeTurckLowOrder
+namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral.RicciDeTurckLowOrder
 
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Analysis.Parabolic
@@ -26,7 +26,7 @@ open DifferentialGeometry.Integral.Connection
 open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 open DifferentialGeometry.Analysis.Sobolev.TensorHilbert
-open DifferentialGeometry.PDE.DeTurck.RicciLinearization
+open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
 open DifferentialGeometry.Analysis.Spectral.CurvatureCoefficientDifferenceJetTower
 
@@ -390,6 +390,6 @@ theorem exists_topOrderKernel_path_riemannianFiberNormSq_le :
     Pi.add_apply] at hsum ⊢
   linarith
 
-end DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral.RicciDeTurckLowOrder
+end DifferentialGeometry.RicciFlow.IntrinsicSpectral.RicciDeTurckLowOrder
 
 end

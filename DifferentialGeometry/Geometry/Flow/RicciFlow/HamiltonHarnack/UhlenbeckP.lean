@@ -6,7 +6,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle
 open DifferentialGeometry.Geometry.Curvature
@@ -266,4 +266,4 @@ theorem exists_uhlenbeck_hamiltonP_on_interval
         gSource (S.family.metric t) (ι t) ((hι t ht).of_le (by norm_num)) x
         (hiso t ht x) basis gInv hmetric A B Z
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

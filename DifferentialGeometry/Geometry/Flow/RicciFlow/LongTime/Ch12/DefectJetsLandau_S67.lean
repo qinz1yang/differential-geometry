@@ -2,30 +2,17 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.DuhamelWindow_
 
 set_option autoImplicit false
 
-/-!
-# CH12-S67 / G2a: W-B2 reduced to a one-step interpolation (iteration + choice of `η₀`)
-
-The defect jets `d j r x := sqrt normSq0S h x (j+2) (defectJet_S57 S h j r x)` are small at every order `≤ N`
-once the `C⁰` defect is `≤ η₀ r` and (i) all orders `≤ N+1` are crudely bounded by `B r` (`hcrude`),
-(ii) the one-step Landau-Kolmogorov inequality `hstep` (order `j+1` from orders `j`, `j+2`, losing a neighbourhood
-`K j ⊇ K (j+1)`) holds.  This file is the *pure real* part: induction on the order with exponent `(1/2)^j`
-(`landau_induction_S67`), then the choice of `η₀` (`defectJet_small_of_landau_S67`).  `hstep` (the
-manifold Landau inequality for `∇_h`-derivatives of the tensor `g_r + 2 r Ric g_r`) and `hcrude`
-(Shi + `ric_bound_field_on`) are the geometric inputs (see `[FROZEN] CH12-S67 W-B2`).
--/
-
 noncomputable section
 open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.RicciFlow
 open DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff Topology
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 section Pure
 
 variable {M : Type*}
 
-/-- chain induction: `d 0 ≤ ε r` and the one-step inequality give `d j ≤ D_j ε^{(1/2)^j} r` on `K j`. -/
 theorem landau_induction_S67 (d : ℕ → ℝ → M → ℝ) (R : Set ℝ) (hR : ∀ r ∈ R, 0 < r)
     (K : ℕ → Set M) (hKm : ∀ j, K (j + 1) ⊆ K j) (N : ℕ) {C B : ℝ} (hC : 1 ≤ C) (hB : 1 ≤ B)
     (hstep : ∀ j, j < N → ∀ r ∈ R, ∀ α β : ℝ, 0 ≤ α → 0 ≤ β →
@@ -82,7 +69,6 @@ theorem landau_induction_S67 (d : ℕ → ℝ → M → ℝ) (R : Set ℝ) (hR :
           linarith
         _ = C * (Real.sqrt (D * B) + D) * ε ^ (q / 2) * r := by ring
 
-/-- the choice of `η₀`: for every `η > 0` there is `η₀ > 0` with `d 0 ≤ η₀ r ⇒ d N ≤ η r`. -/
 theorem landau_small_S67 (d : ℕ → ℝ → M → ℝ) (R : Set ℝ) (hR : ∀ r ∈ R, 0 < r)
     (K : ℕ → Set M) (hKm : ∀ j, K (j + 1) ⊆ K j) (N : ℕ) {C B : ℝ} (hC : 1 ≤ C) (hB : 1 ≤ B)
     (hstep : ∀ j, j < N → ∀ r ∈ R, ∀ α β : ℝ, 0 ≤ α → 0 ≤ β →
@@ -119,9 +105,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
 omit [I.Boundaryless] in
-/-- **W-B2 reduced** (the shape consumed by `rescaled_metricDerivNorm_duhamel_S57` as `hdef`).
-Inputs: `hstep` (one-step manifold Landau inequality for the defect tensor `g_r + 2 r Ric g_r`),
-`hcrude` (all defect jets of order `≤ N+1` are `≤ B r`); `hC0` (C⁰ defect `≤ η₀ r`) is the antecedent. -/
 theorem defectJet_small_of_landau_S67 {D : RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D) (h : SmoothRiemannianMetric I M)
     (R : Set ℝ) (hR : ∀ r ∈ R, 0 < r) (K : ℕ → Set M) (hKm : ∀ j, K (j + 1) ⊆ K j) (N : ℕ)
@@ -143,4 +126,4 @@ theorem defectJet_small_of_landau_S67 {D : RealTimeInterval}
 
 end Concrete
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

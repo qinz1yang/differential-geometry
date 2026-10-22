@@ -2,7 +2,6 @@ import DifferentialGeometry.Analysis.Sobolev.Nirenberg.SubstitutionIdentity.Subs
 import DifferentialGeometry.Analysis.Sobolev.Tools.Mollification.Basic
 import DifferentialGeometry.Analysis.Sobolev.Approximation.WeakSolution.H1
 
-
 noncomputable section
 
 open Bundle Manifold Set MeasureTheory Filter Topology Function

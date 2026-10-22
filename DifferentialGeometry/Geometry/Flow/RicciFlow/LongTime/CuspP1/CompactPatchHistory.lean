@@ -2,21 +2,15 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.CompactPatch
 
 set_option autoImplicit false
 
-/-!
-# CP1-D6 (2): transport of backward survivor domains between two histories related by a
-value-preserving index embedding (`SamePresentation` casts and `restrict` embeddings).
--/
-
 noncomputable section
-open Set Manifold DifferentialGeometry DifferentialGeometry.Topology GC.Topology
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology GC.Surgery GC.LongTime
+open Set Manifold DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.RicciFlow.Surgery DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff
 
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- The index embedding `j ↦ j` of `Fin (H.eventCount + 1)` into `Fin (K.eventCount + 1)`. -/
 def embIdx_CPD6 {H K : ObservedHistory.{u}} (hHK : H.eventCount ≤ K.eventCount)
     (j : Fin (H.eventCount + 1)) : Fin (K.eventCount + 1) :=
   Fin.castLE (Nat.succ_le_succ hHK) j
@@ -26,7 +20,6 @@ theorem embIdx_le_CPD6 {H K : ObservedHistory.{u}} (hHK : H.eventCount ≤ K.eve
   rw [Fin.le_iff_val_le_val] at h ⊢
   exact h
 
-/-- Data: `H` embeds into `K` along equal stages and transported regular crossings. -/
 structure HistEmb_CPD6 (H K : ObservedHistory.{u}) : Type _ where
   le : H.eventCount ≤ K.eventCount
   stage_eq : ∀ j : Fin (H.eventCount + 1), H.stage j = K.stage (embIdx_CPD6 le j)
@@ -42,17 +35,14 @@ namespace HistEmb_CPD6
 
 variable {H K : ObservedHistory.{u}} (E : HistEmb_CPD6 H K)
 
-/-- carrier identification at stage `j` -/
 def cst (j : Fin (H.eventCount + 1)) :
     (H.stage j).Carrier ≃ₜ (K.stage (embIdx_CPD6 E.le j)).Carrier :=
   carrierHomeo_CPD2 (E.stage_eq j)
 
-/-- preimage index of `j'` below the image of `last` -/
 def preIdx {last : Fin (H.eventCount + 1)} (j' : Fin (K.eventCount + 1))
     (hl : j' ≤ embIdx_CPD6 E.le last) : Fin (H.eventCount + 1) :=
   ⟨j'.val, lt_of_le_of_lt (Fin.le_iff_val_le_val.mp hl) last.isLt⟩
 
-/-- the transported backward trace -/
 def traceMap {first last : Fin (H.eventCount + 1)} {hle : first ≤ last}
     {x : (H.stage last).Carrier} (A : BackwardPointTrace H first last hle x) :
     BackwardPointTrace K (embIdx_CPD6 E.le first) (embIdx_CPD6 E.le last)
@@ -72,7 +62,6 @@ def traceMap {first last : Fin (H.eventCount + 1)} {hle : first ≤ last}
         simp only [Fin.val_succ, embIdx_CPD6, Fin.val_castLE] at this
         omega⟩ _ _ (A.crossing _ _ _)
 
-/-- the induced continuous map of survivor domains -/
 def domMap (first last : Fin (H.eventCount + 1)) (hle : first ≤ last) :
     C(H.backwardSurvivorDomain first last hle,
       K.backwardSurvivorDomain (embIdx_CPD6 E.le first) (embIdx_CPD6 E.le last)
@@ -84,7 +73,6 @@ theorem domMap_val (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
     (z : H.backwardSurvivorDomain first last hle) :
     (E.domMap first last hle z).val = E.cst last z.val := rfl
 
-/-- survivor maps commute with the transport -/
 theorem survivorMap_domMap (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
     (j : Fin (H.eventCount + 1)) (hj : first ≤ j) (hl : j ≤ last)
     (z : H.backwardSurvivorDomain first last hle) :
@@ -98,4 +86,4 @@ theorem survivorMap_domMap (first last : Fin (H.eventCount + 1)) (hle : first �
 
 end HistEmb_CPD6
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

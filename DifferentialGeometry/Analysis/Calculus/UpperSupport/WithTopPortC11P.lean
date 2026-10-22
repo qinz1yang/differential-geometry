@@ -1,28 +1,12 @@
 import DifferentialGeometry.Analysis.Calculus.UpperSupport.Monotonicity
 import Mathlib.Topology.Order.WithTop
 
-/-!
-# S-CH11-PORT-B1 port of `UpperSupport.WithTop` (`PortC11P`)
-
-Source: donor `DifferentialGeometry/Analysis/Calculus/UpperSupport/WithTop.lean` of the
-chapter-11 branch (ch11 HEAD a73e4bdbfd).  The donor file does not elaborate against this tree
-(same lakefile, Lean v4.35.0-rc3, same Mathlib).  One elaboration-level repair:
-* port line 51 (donor 37): `change (bound : WithTop ℝ) < capped t` inserted before
-  `rw [← hcoe t]`
-  (the goal is the beta-redex `(fun x1 x2 => capped x1 > x2) t ↑bound`, which hides `capped t`
-  from `rw`).
-No statement, definition or proof idea is altered.  The module `UpperSupport.WithTop` is a shim
-re-exporting this file.
--/
-
 set_option autoImplicit false
 noncomputable section
 
 open Set Filter
 open scoped Topology
 
-/-- Right upper supports below a finite guard propagate that guard and force
-antitonicity. The extended function is capped before taking its real value. -/
 theorem WithTop.antitoneOn_of_lowerSemicontinuousOn_of_upper_support_below
     (F : ℝ → WithTop ℝ) (a b c : ℝ)
     (hF : LowerSemicontinuousOn F (Icc a b))

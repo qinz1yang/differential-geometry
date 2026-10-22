@@ -1,17 +1,9 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Data
 
-/-!
-# Closed triangle arithmetic in an arbitrary actual cone order
-
-An equivalence with the actual cone index set preserves both invariant sums. Positive orbifold
-characteristic and the proved nonvanishing Euler number give exactly the arithmetic inputs of
-the spherical central extension consumer, without imposing an order on the filled ports.
--/
-
 set_option autoImplicit false
 open scoped BigOperators
 
-namespace GC.Seifert.SeifertData
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.SeifertData
 
 private theorem closedTriangle_sum_cones_of_equiv (d : SeifertData)
     (e : Fin 3 ≃ Fin d.cones.length) (f : ℕ × ℤ → ℚ) :
@@ -63,4 +55,4 @@ theorem closedTriangle_arithmetic_of_equiv (d : SeifertData) (hc : d.ports = 0)
   simp only [Fin.sum_univ_three, neg_eq_zero]
   exact hfrac
 
-end GC.Seifert.SeifertData
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.SeifertData

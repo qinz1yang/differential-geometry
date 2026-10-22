@@ -3,20 +3,12 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Dist.EndpointP
 
 set_option autoImplicit false
 
-/-!
-# CX-SPINE G19：Good 后缀与实际 cap scale 支付 trace 端点保护
-
-将原 trace 限制到每个实际 stage birth，使用同一终端标量与缩短的时间预算。
-包含候选起点和终端 birth；不用 incoming metric 代替 postmetric。
-绝对 cap accuracy 先于 history 选择；full Good、trace 和 record scale 仍须实际生产。
--/
-
 noncomputable section
 
 open Set DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.BackwardPointTrace
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.BackwardPointTrace
 
 universe u
 
@@ -33,7 +25,6 @@ private theorem scalar_eq_stage_CXSP
   subst j
   rfl
 
-/-- 同一实际 trace 的每个后缀 birth 标量界；允许 birth 等于候选时刻或终端。 -/
 theorem scalar_at_stage_time_le_two_mul_CXSP
     {H : ObservedHistory.{u}} {a t : Icc (0 : ℝ) H.horizon} (hat : a ≤ t)
     {p : (H.stageAt t).Carrier}
@@ -70,7 +61,6 @@ theorem scalar_at_stage_time_le_two_mul_CXSP
     (H.activeStage_stageTime j)] at hbound
   exact hbound
 
-/-- 绝对 accuracy 下，Good 后缀和同一 record 的 scale gap 生产 postpoint 保护。 -/
 theorem exists_trace_protection_of_good_suffix_CXSP :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
       ∀ {H : ObservedHistory.{u}} {a t : Icc (0 : ℝ) H.horizon} (hat : a ≤ t)
@@ -115,4 +105,4 @@ theorem exists_trace_protection_of_good_suffix_CXSP :
   rw [hzEq] at hRlow
   linarith
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.BackwardPointTrace
+end DifferentialGeometry.RicciFlow.Surgery.Topology.BackwardPointTrace

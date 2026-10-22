@@ -12,7 +12,7 @@ open DifferentialGeometry.TensorMetric (
 open DifferentialGeometry.Geometry.Connection.Realization
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.Analysis.Sobolev
+open DifferentialGeometry.RicciFlow DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
@@ -31,7 +31,7 @@ open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 open DifferentialGeometry.Analysis.Sobolev.TensorHilbert
 open DifferentialGeometry.Analysis.Spectral.DeTurck
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.PDE.DeTurck.RicciLinearization
+open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E] [NeZero (Module.finrank Real E)]
@@ -623,7 +623,7 @@ private lemma ricLow_eval (g gm : SmoothRiemannianMetric I M)
     unitModel (I := I) (M := M) g 3
         (metricLoweredConnectionDifferenceCoefficient (I := I) g gm) x
           (fun i => tangentSpaceModelContinuousLinearEquiv (I := I) x (m i)) =
-      g.inner x (PDE.DeTurck.connectionDifference (I := I) gm g x (m 0) (m 1))
+      g.inner x (RicciFlow.DeTurck.connectionDifference (I := I) gm g x (m 0) (m 1))
         (m 2) := by
   rw [ricLow_unitModel]
   rfl
@@ -766,20 +766,20 @@ theorem connRaise_eq (g gm : SmoothRiemannianMetric I M) :
   have hLHS :
       (show Tensor0SSpace 1 I x →L[Real] Tensor0SSpace 2 I x from
         connectionDifferenceFib (I := I) gm g x) om YZ =
-      g.inner x u (PDE.DeTurck.connectionDifference (I := I) gm g x (YZ 0) (YZ 1)) := by
+      g.inner x u (RicciFlow.DeTurck.connectionDifference (I := I) gm g x (YZ 0) (YZ 1)) := by
     rw [connectionDifferenceFib_apply_eval]
     rw [show om
           (fun _ : Fin 1 =>
-            PDE.DeTurck.connectionDifference (I := I) gm g x (YZ 0) (YZ 1)) =
+            RicciFlow.DeTurck.connectionDifference (I := I) gm g x (YZ 0) (YZ 1)) =
         cotangentToDual (I := I) (x := x) om
-          (PDE.DeTurck.connectionDifference (I := I) gm g x (YZ 0) (YZ 1)) from
+          (RicciFlow.DeTurck.connectionDifference (I := I) gm g x (YZ 0) (YZ 1)) from
       (cotangentToDual_apply (I := I) om _).symm]
     rw [show cotangentToDual (I := I) (x := x) om
-          (PDE.DeTurck.connectionDifference (I := I) gm g x (YZ 0) (YZ 1)) =
+          (RicciFlow.DeTurck.connectionDifference (I := I) gm g x (YZ 0) (YZ 1)) =
         cotangentToDualLinear (I := I) (x := x) om
-          (PDE.DeTurck.connectionDifference (I := I) gm g x (YZ 0) (YZ 1)) from rfl]
+          (RicciFlow.DeTurck.connectionDifference (I := I) gm g x (YZ 0) (YZ 1)) from rfl]
     rw [← inverseMetricSharpFib_inner (I := I) g x om
-      (PDE.DeTurck.connectionDifference (I := I) gm g x (YZ 0) (YZ 1)), ← hu]
+      (RicciFlow.DeTurck.connectionDifference (I := I) gm g x (YZ 0) (YZ 1)), ← hu]
   have hRHS :
       (show Tensor0SSpace 1 I x →L[Real] Tensor0SSpace 2 I x from
         cometricRaiseSlot0Fib (I := I) g 1 x D) om YZ =
@@ -827,7 +827,7 @@ theorem connRaise_eq (g gm : SmoothRiemannianMetric I M) :
     funext i
     fin_cases i <;> rfl]
   rw [g.symm x u
-    (PDE.DeTurck.connectionDifference (I := I) gm g x (YZ 0) (YZ 1))]
+    (RicciFlow.DeTurck.connectionDifference (I := I) gm g x (YZ 0) (YZ 1))]
   refine (ricLow_eval (I := I) (M := M) g gm x ![YZ 0, YZ 1, u]).symm.trans ?_
   congr 1
 

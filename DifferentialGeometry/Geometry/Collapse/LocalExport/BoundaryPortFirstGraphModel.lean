@@ -18,17 +18,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryWholeSupportCo
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryReplacementStrictBCF2K
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortRawAlignment
 
-/-!
-# Boundary port (lane B-PORT-A): ActualFirstGraphModel (circle-stage closure)
-
-GENERATED from `DifferentialGeometry/Geometry/Fibration/ActualFirstGraphModel.lean` by
-`build-logs/scratch/B-PORT-A/gen_circle.py` (engine `portlib2.py`); do
-not edit by hand, re-run the script. Closed family → boundary family (`LocalPacketsOnB` /
-`LocalPacketsOnBF`, complete σ-compact carrier, regional `…On` families, ACTIVE edge `edgeB`); every
-ported declaration `x` ↦ `x_BAUGP` (namespaced `T.m` ↦ `TOn.m_BAUGP`). Substitution table and
-failure points: `build-logs/resume/state-B-PORT-A.md`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -38,7 +27,7 @@ open scoped ContDiff Manifold Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-open DifferentialGeometry.Analysis DifferentialGeometry.Analysis.Calculus GC.MetricGeometry
+open DifferentialGeometry.Analysis DifferentialGeometry.Analysis.Calculus DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
@@ -47,8 +36,6 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-/-- The scalar action on a block `ℓ²(ℝ² × ℝ)` is continuous (given directly: the instance search
-for it times out). -/
 local instance instContinuousSMulPlaneBlock_KA6_BAUGP : ContinuousSMul ℝ (WithLp 2 (ℝ² × ℝ)) :=
   IsBoundedSMul.continuousSMul
 
@@ -71,8 +58,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   [∀ a, MetricSpace (C a)] {o : ∀ a, C a} {δ εr e T V : ℝ}
   {Lmax τ γ vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
 
-/-- The affine network input `U(a)`: `u_j`-coordinate `A1_j a + c1_j` (edge tag `j ∈ Se`) and
-`v`-coordinate `Bτ a + cτ`. -/
 def tcpEdgeInput_BAUGP (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax
     τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂)
@@ -83,8 +68,6 @@ def tcpEdgeInput_BAUGP (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σ
     WithLp.toLp 2 (fun o => Option.elim o cτ fun j => c1 (.inr (.inr (.inl j.1))))
 
 open Classical in
-/-- **The blocks of TCP05's model graph** at the circle reference `i` (see the module
-docstring). -/
 def tcpModelComponent_BAUGP (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
     Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (i : X)
@@ -120,7 +103,6 @@ def tcpModelComponent_BAUGP (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs
       fun a => blockLift_KC3 (tcpNetwork Δ (fun k : Se => ρ k.1.1 / ρ i)
         (tcpEdgeInput_BAUGP L Z Se A1 c1 Bτ cτ a) none)
 
-/-- **TCP05's model graph** `Φ_i : ℝ² → H`. -/
 def tcpModelGraph_BAUGP (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
     Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (i : X)
@@ -190,7 +172,6 @@ theorem tcpEdgeInput_eq_BAUGP (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ �
   rfl
 
 open Classical in
-/-- Every block of the model is smooth. -/
 theorem contDiff_tcpModelComponent_BAUGP
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
@@ -247,7 +228,6 @@ theorem contDiff_tcpModelGraph_BAUGP
   contDiff_orthogonalBlocks (f := tcpModelComponent_BAUGP L Z i S Se Ac cc A1 c1 Bτ cτ)
     (contDiff_tcpModelComponent_BAUGP L Z i S Se Ac cc A1 c1 Bτ cτ)
 
-/-- The own block of the model is `(a, 1)`. -/
 theorem tcpModelGraph_own_BAUGP
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
@@ -263,8 +243,6 @@ theorem tcpModelGraph_own_BAUGP
   simp only [hj, ite_true]
 
 open Classical in
-/-- The active tags of the model: the listed set `S`, the network edges `Se`, the scale and
-`E'` tags. -/
 def tcpModelActive_BAUGP (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
     Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂)
@@ -274,7 +252,6 @@ def tcpModelActive_BAUGP (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K 
       cgpEdgeTag_BAUGP L Z}
 
 open Classical in
-/-- Off the active tags every block of the model is the zero function (the own tag is in `S`). -/
 theorem tcpModelComponent_eq_zero_BAUGP
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
@@ -302,7 +279,6 @@ theorem tcpModelComponent_eq_zero_BAUGP
   · exact (ht (Finset.mem_union_right _ (by cases q <;> simp [cgpScaleTag_BAUGP,
       cgpEdgeTag_BAUGP]))).elim
 
-/-- Every network block of the model (edge `j ∈ Se` or `E'`) has `C²` bounds `tcpBlockBound`. -/
 theorem tcp_network_component_bounds_KA6_BAUGP
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
@@ -330,7 +306,6 @@ theorem tcp_network_component_bounds_KA6_BAUGP
     (WithLp.toLp 2 (fun o' => Option.elim o' cτ fun j => c1 (.inr (.inr (.inl j.1))))) o b
 
 open Classical in
-/-- Every active block of the model has `C²` bounds `tcpBlockBound`. -/
 theorem tcpModelComponent_bounds_KA6_BAUGP
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
@@ -380,7 +355,6 @@ theorem tcpModelComponent_bounds_KA6_BAUGP
     · exact hnet none b
 
 open Classical in
-/-- The active set of the model has at most `N + 3` tags. -/
 theorem tcpModelActive_card_le_KA6_BAUGP
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
@@ -404,10 +378,6 @@ theorem tcpModelActive_card_le_KA6_BAUGP
   linarith only [h5, hcount]
 
 open Classical in
-/-- **TCP05's model bounds (kernel form).** With `Δ ≥ 1`, the own tag in `S`, coisometric circle
-rows (`‖Ac‖ ≤ 1`, `s_j ∈ [1/2, 2]`), slim rows `‖A1‖ ≤ 1` with `s_j ≥ 99/100`, zero rows
-`‖A1‖ ≤ 1` with `R₀/ρ(i) ≥ 1`, edge input rows `‖A1‖ ≤ 2` with `s_j ∈ [1/2, 2]`, `‖Bτ‖ ≤ 2`, and
-`#S + #Se ≤ N + 1`, `#Se ≤ N` (`N = fc07ActiveBound`): `‖DΦ_i‖, ‖D²Φ_i‖ ≤ tcpGraphConst`. -/
 theorem tcp05_model_bounds_BAUGP
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
@@ -451,6 +421,5 @@ theorem tcp05_model_bounds_BAUGP
   exact ⟨hmain.1.trans hfin, hmain.2.trans hfin⟩
 
 end ModelFacts
-
 
 end DifferentialGeometry.Geometry.Collapse

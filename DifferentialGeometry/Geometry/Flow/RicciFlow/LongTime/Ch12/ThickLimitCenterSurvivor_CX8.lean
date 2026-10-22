@@ -4,22 +4,14 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegio
 
 set_option autoImplicit false
 
-/-!
-# CH12-CX8: normalized survivor flows with actual-history realizations
-
-Each time of the local flow is the pullback of the active stage of the observed history.
-The scalar bound and the deficit identity are transported from that same stage; no separate
-time-slice convergence or unlinked family of pointed limits is used.
--/
-
 noncomputable section
 open Set Filter TopologicalSpace
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 private local instance {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
@@ -33,11 +25,9 @@ open private ObservedHistory.isScaledSurvivorData
 open private ObservedHistory.mem_Icc_of_mem_window
   from DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimit
 
-/-- The survivor flow is linked to the actual history at every normalized time.
-The stage index is generalized so this applies directly at `Fin.last` for a regular slice. -/
 theorem survivor_realizations_of_traced_CX8 {P : OrientedThreeStage.{u}} {g₀ : P.Metric}
-    {F : GC.Interface.RawSurgery P g₀} {δ : ℝ → ℝ} (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
-    (s : GC.LongTime.RegularSlice F.observation)
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g₀} {δ : ℝ → ℝ} (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
+    (s : DifferentialGeometry.RicciFlow.LongTime.RegularSlice F.observation)
     (j : Fin (s.history.eventCount + 1)) (hj : s.history.activeStage (sliceTop_S8 s) = j)
     (p : (s.history.stage j).Carrier) {b θ K : ℝ}
     (hθ : 0 < θ) (hθ1 : θ < 1)
@@ -60,7 +50,7 @@ theorem survivor_realizations_of_traced_CX8 {P : OrientedThreeStage.{u}} {g₀ :
         (∀ x : X.Carrier, -3 / (2 * (s.time * (1 + σ) + Hp.scalarShift)) ≤
           metricScalarAt m x) ∧
         metricDeficit_O7 m Hp.scalarShift (s.time * (1 + σ)) =
-          metricDeficit_O7 (GC.LongTime.postMetric F.observation (s.time * (1 + σ)))
+          metricDeficit_O7 (DifferentialGeometry.RicciFlow.LongTime.postMetric F.observation (s.time * (1 + σ)))
             Hp.scalarShift (s.time * (1 + σ)) := by
   subst hj
   have ht := s.positive
@@ -104,4 +94,4 @@ theorem survivor_realizations_of_traced_CX8 {P : OrientedThreeStage.{u}} {g₀ :
   · exact (metricDeficit_postMetric_eq_O7 F.observation s.time ht.le
       (s.time * (1 + σ)) hpos hwin.2 Hp.scalarShift).symm
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

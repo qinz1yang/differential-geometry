@@ -80,7 +80,7 @@ structure MetricCInfConvergence
 end CheegerGromovCompactness
 end DifferentialGeometry
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff
@@ -94,4 +94,4 @@ theorem metricDerivNormSupOn_nonneg {E : Type*} [NormedAddCommGroup E] [NormedSp
   rw [metricDerivNormSupOn]
   exact Real.sSup_nonneg (by rintro r ⟨a, ha, x, hx, rfl⟩; rw [metricDerivNorm]; positivity)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

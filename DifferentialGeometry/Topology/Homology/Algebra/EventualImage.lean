@@ -10,7 +10,6 @@ namespace DifferentialGeometry.HomologicalComplex
 variable {k : Type u} [Ring k]
   {A K : ChainComplex (ModuleCat.{v} k) ℕ} (i : A ⟶ K)
 
-
 theorem quasiIso_of_isZero_cokernel_homology [Mono i]
     (hQ : ∀ n, IsZero ((cokernel i).homology n)) :
     _root_.QuasiIso i := by
@@ -29,7 +28,6 @@ theorem quasiIso_of_isZero_cokernel_homology [Mono i]
   exact isIso_of_mono_of_epi _
 
 variable (a : A ⟶ A) (b : End K) (hab : i ≫ b = a ≫ i)
-
 
 theorem cokernel_π_endomorphism_pow (N : ℕ) :
     cokernel.π i ≫ (End.of (cokernelEndomorphism i a b hab) ^ N) =

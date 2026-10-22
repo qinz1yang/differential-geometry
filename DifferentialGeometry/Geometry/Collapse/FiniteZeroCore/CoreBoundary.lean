@@ -3,26 +3,6 @@ import DifferentialGeometry.Topology.VectorBundle.DiscCoreTransport
 import DifferentialGeometry.Geometry.Operator.Gradient.Basic
 import DifferentialGeometry.Topology.OpenPartialHomeomorph.Images
 
-/-!
-# Boundaries of the closed cores: regular levels, disc cores, ambient transport
-
-Items (2) and (3) of review 43's checklist for the relative compact core packet of LFR49/LPA02:
-the boundary of the actual sublevel is the level set, the outward field is strictly transverse to
-it, and the ambient identification carries boundary onto boundary.
-
-* `mem_closure_superlevel_of_mfderiv_ne_zero`, `frontier_sublevel_eq_level_of_regular`: on a
-  boundaryless manifold, a continuous function that is `C¹` with nonzero differential at every
-  point of the level `{f = c}` has `frontier {f ≤ c} = {f = c}` (open mapping of a submersion,
-  `map_nhds_eq_of_mfderiv_surjective_at`).
-* `mfderiv_ne_zero_of_gradFun_ne_zero`, `mfderiv_gradFun_pos`: a nonzero gradient is a nonzero
-  differential, and the gradient is strictly transverse to the level, `df(∇f) = g(∇f, ∇f) > 0`.
-* `frontier_discCore_eq`: the frontier of a disc core `{‖(D⁻¹ x).2‖ ≤ T}`, `T > 0`, is the level
-  `{‖(D⁻¹ x).2‖ = T}` (radial rescaling in the fibres).
-* `partialDiffeomorph_image_frontier_of_subset_source`: a partial diffeomorphism carries the frontier
-  of a closed set inside its source onto the frontier of its (closed) image (adapter of the tree's
-  `OpenPartialHomeomorph.image_frontier_of_subset_source`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -38,7 +18,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [TopologicalSpace M] [ChartedSpace H M]
 
-/-- **A regular point is a limit of strictly higher values.** -/
 theorem mem_closure_superlevel_of_mfderiv_ne_zero {f : M → ℝ} {x : M}
     (hf : ContMDiffAt I 𝓘(ℝ, ℝ) 1 f x) (hd : mfderiv I 𝓘(ℝ, ℝ) f x ≠ 0) :
     x ∈ closure {y | f x < f y} := by
@@ -66,7 +45,6 @@ theorem mem_closure_superlevel_of_mfderiv_ne_zero {f : M → ℝ} {x : M}
     linarith)
   exact ⟨y, hyU, show f x < f y by rw [hy]; linarith⟩
 
-/-- **The boundary of a regular sublevel is the level set.** -/
 theorem frontier_sublevel_eq_level_of_regular {f : M → ℝ} (hfc : Continuous f) {c : ℝ}
     (hreg : ∀ x, f x = c → ContMDiffAt I 𝓘(ℝ, ℝ) 1 f x ∧ mfderiv I 𝓘(ℝ, ℝ) f x ≠ 0) :
     frontier {x | f x ≤ c} = {x | f x = c} := by
@@ -97,13 +75,11 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-/-- A nonzero gradient is a nonzero differential. -/
 theorem mfderiv_ne_zero_of_gradFun_ne_zero (g : SmoothRiemannianMetric I M) {f : M → ℝ} {x : M}
     (h : DifferentialGeometry.Geometry.Operator.gradFun (I := I) g f x ≠ 0) :
     mfderiv I 𝓘(ℝ, ℝ) f x ≠ 0 := fun hd =>
   h (DifferentialGeometry.Geometry.Operator.gradFun_eq_zero_of_mfderiv_eq_zero g f hd)
 
-/-- **Strict transversality of the gradient.** `df(∇f) = g(∇f, ∇f) > 0` where `∇f ≠ 0`. -/
 theorem mvfderiv_gradFun_pos (g : SmoothRiemannianMetric I M) {f : M → ℝ} {x : M}
     (h : DifferentialGeometry.Geometry.Operator.gradFun (I := I) g f x ≠ 0) :
     0 < mvfderiv I f x (DifferentialGeometry.Geometry.Operator.gradFun (I := I) g f x) := by
@@ -129,9 +105,6 @@ variable {EB F : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB]
   {N : Type*} [TopologicalSpace N] [ChartedSpace HN N]
 
 omit [NormedSpace ℝ F] [VectorBundle ℝ F V] in
-/-- **The boundary of a disc core is its top level.** For `T > 0` and a homeomorphism (here the
-carrier diffeomorphism) `D : TotalSpace F V ≃ N`, the frontier of `{‖(D⁻¹ x).2‖ ≤ T}` is
-`{‖(D⁻¹ x).2‖ = T}`. -/
 theorem frontier_discCore_eq (D : TotalSpace F V ≃ₜ N) (hu : Continuous fun x : N => ‖(D.symm x).2‖)
     {T : ℝ} (hT : 0 < T) :
     frontier {x : N | ‖(D.symm x).2‖ ≤ T} = {x : N | ‖(D.symm x).2‖ = T} := by
@@ -145,7 +118,6 @@ theorem frontier_discCore_eq (D : TotalSpace F V ≃ₜ N) (hu : Continuous fun 
   · intro hx
     have hx' : ‖(D.symm x).2‖ = T := hx
     refine ⟨le_of_eq hx', fun hint => ?_⟩
-    -- the radial curve `t ↦ D ⟨q, t v⟩` leaves the core for `t > 1`
     set z := D.symm x with hz
     have hcurve : Continuous fun t : ℝ => D (⟨z.proj, t • z.2⟩ : TotalSpace F V) :=
       D.continuous.comp ((FiberBundle.continuous_totalSpaceMk F V z.proj).comp
@@ -172,8 +144,6 @@ variable {E H M N : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [TopologicalSpace N] [ChartedSpace H N]
 
-/-- **Ambient transport of the boundary** (adapter of the tree's
-`OpenPartialHomeomorph.image_frontier_of_subset_source` to partial diffeomorphisms). -/
 theorem partialDiffeomorph_image_frontier_of_subset_source (Ψ : PartialDiffeomorph I I M N ∞)
     {A : Set M} (hA : IsClosed A) (hAs : A ⊆ Ψ.source) (hΨA : IsClosed (Ψ '' A)) :
     Ψ '' frontier A = frontier (Ψ '' A) :=

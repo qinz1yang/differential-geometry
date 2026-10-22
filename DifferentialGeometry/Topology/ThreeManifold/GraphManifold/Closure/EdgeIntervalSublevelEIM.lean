@@ -4,25 +4,6 @@ import DifferentialGeometry.Topology.Manifold.RegularLevel.HalfSpaceSliceImmersi
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
 import DifferentialGeometry.Topology.Embedding.Diffeomorph
 
-/-!
-# E3 kernel, part 1: regular sublevels with boundary inside a boundaryless manifold are embedded
-# disks / surfaces, and the boundary of an embedded copy is `{B = 0}` (lane S-EDGE-INT2)
-
-Draft 74, package E3. For a boundaryless ambient manifold `M` (model `𝓘(ℝ, E)`), smooth
-`Ψ : M → G`, `B : M → ℝ` with `dΨ` onto on `{Ψ = 0, 0 ≤ B}` and `d(Ψ, B)` onto on `{Ψ = 0, B = 0}`,
-the regular sublevel `N = {Ψ = 0, 0 ≤ B}` (`regularSublevelChartedSpace`, model `𝓡∂ (d + 1)`) is
-a smooth submanifold with boundary:
-
-* `regularSublevel_isSmoothEmbedding_val_EIM`: the inclusion `N → M` is a smooth embedding (in the
-  tree only the slices avoiding the boundary `{B = 0}` and the ambient-with-boundary variant
-  were available; here a slice chart of height `c` with positive first coordinate is
-  restricted around the point, `slice_isImmersionAtOfComplement_val_GARC`);
-* `isBoundaryPoint_iff_of_range_eq_regularSublevel_EIM`: a smooth embedding `D` of a manifold `X`
-  modelled on `𝓡∂ (d + 1)` into `M` whose range is exactly `N` has
-  `(𝓡∂ (d + 1)).IsBoundaryPoint x ↔ B (D x) = 0` (`IsSmoothEmbedding.diffeomorphOfRangeEq` and the
-  invariance of boundary points under a diffeomorphism).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -32,7 +13,7 @@ open Manifold
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Manifold.RegularLevel
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 section Sublevel
 
@@ -40,8 +21,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
   {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G] [FiniteDimensional ℝ G] {d : ℕ}
 
-/-- **Immersion at a point from a slice chart with positive first coordinate at the point**: the
-chart is restricted to the open set where its first coordinate is positive. -/
 theorem regularSublevel_isImmersionAt_of_chart_EIM
     (hdim : Module.finrank ℝ E = d + 1 + Module.finrank ℝ G)
     {Ψ : M → G} (hΨ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, G) ∞ Ψ)
@@ -75,8 +54,6 @@ theorem regularSublevel_isImmersionAt_of_chart_EIM
     (by rw [hsrc]; exact ⟨hx, hx, hxpos⟩)
     (fun y hy => by rw [hsrc] at hy; exact hy.2.2)
 
-/-- **The inclusion of a regular sublevel with boundary is a smooth embedding** into a boundaryless
-manifold. -/
 theorem regularSublevel_isSmoothEmbedding_val_EIM
     (hdim : Module.finrank ℝ E = d + 1 + Module.finrank ℝ G)
     {Ψ : M → G} (hΨ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, G) ∞ Ψ)
@@ -101,9 +78,6 @@ theorem regularSublevel_isSmoothEmbedding_val_EIM
     exact regularSublevel_isImmersionAt_of_chart_EIM hdim hΨ hB hreg hregb x Φ le_rfl hΦ hxΦ
       (hΦpos x.1 hxΦ)
 
-/-- **The boundary of an embedded copy of a regular sublevel** (a smooth embedding `D` of a
-manifold `X` modelled on `𝓡∂ (d + 1)` onto the sublevel `{Ψ = 0, 0 ≤ B}`): the boundary points of
-`X` are exactly the points over `{B = 0}`. -/
 theorem isBoundaryPoint_iff_of_range_eq_regularSublevel_EIM
     (hdim : Module.finrank ℝ E = d + 1 + Module.finrank ℝ G)
     {Ψ : M → G} (hΨ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, G) ∞ Ψ)
@@ -128,4 +102,4 @@ theorem isBoundaryPoint_iff_of_range_eq_regularSublevel_EIM
 
 end Sublevel
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

@@ -1,20 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryProductChartRecord
 import DifferentialGeometry.Topology.Manifold.OneManifold.CircleConsequences
 
-/-!
-# G17 kernel (d): the circle stage — a connected compact regular fibre is a smooth circle
-(S-BAUG-D2)
-
-* `exists_circle_embedding_of_connected_fibre_BAUGD` (generic): `g : N → ℝᵏ` smooth, `R ⊆ N` open,
-  the level `S = R ∩ g⁻¹{b₀}` compact, connected, `dg` onto at its points, `dim N = k + 1`:
-  there is a smooth embedding `ψ : S¹ → N` onto `S` (`nonempty_circle_diffeomorph_regularFiber` on
-  `g|R`, composed with the inclusion of the regular fibre).
-* `smoothProductChartAt_circle_of_record_BAUGD`: the circle-stage whole-fibre chart
-  `SmoothProductChartAt_BIFc IM (𝓡 1) (F := Circle) k f X B y` from the record of one chart, the
-  connectedness of the whole fibre and the submersion of the coordinate (`ψ` is produced, not
-  assumed: compactness of the fibre is the properness of `f|X` over `{y}`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -34,8 +20,6 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensiona
   [LocallyCompactSpace N] [SecondCountableTopology N]
 
 omit [SecondCountableTopology N] in
-/-- **A compact connected regular level of a smooth map `N → ℝᵏ` with `dim N = k + 1` is a smooth
-circle**: a smooth embedding `S¹ → N` onto the level. -/
 theorem exists_circle_embedding_of_connected_fibre_BAUGD {k : ℕ}
     (hdimE : Module.finrank ℝ E = k + 1)
     (g : N → EuclideanSpace ℝ (Fin k)) (hg : ContMDiff I (𝓡 k) ∞ g)
@@ -116,10 +100,6 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensiona
   {M : Type} [TopologicalSpace M] [ChartedSpace HM M] [IsManifold IM ∞ M]
   {H : Type} [NormedAddCommGroup H] [NormedSpace ℝ H]
 
-/-- **The circle-stage whole-fibre chart from the record of one chart** (see the module
-docstring): `SmoothProductChartAt_BIFc IM (𝓡 1) (F := Circle) k f X B y`. The hypotheses are those
-of `smoothProductChartAt_of_record_BAUGD`, with the standard fibre embedding `ψ` replaced by the
-connectedness of the whole fibre `{x | ι x ∈ X ∧ f (ι x) = y}` and `dim N = k + 1`. -/
 theorem smoothProductChartAt_circle_of_record_BAUGD {k : ℕ} (hk : 0 < k)
     (hdimE : Module.finrank ℝ E = k + 1)
     (ι : N → M) (hι : IsSmoothEmbedding I IM ∞ ι) (hιint : ∀ x, IM.IsInteriorPoint (ι x))

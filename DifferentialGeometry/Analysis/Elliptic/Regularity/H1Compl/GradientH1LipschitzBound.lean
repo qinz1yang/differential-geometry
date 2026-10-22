@@ -7,8 +7,8 @@ import DifferentialGeometry.Geometry.Operator.Gradient.NormSquared
 import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import Mathlib.MeasureTheory.Function.LpSpace.Basic
 import Mathlib.Analysis.Calculus.ContDiff.Basic
-open DifferentialGeometry.Geometry.Operator
 
+open DifferentialGeometry.Geometry.Operator
 
 noncomputable section
 

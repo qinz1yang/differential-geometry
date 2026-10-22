@@ -10,7 +10,7 @@ import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
 set_option autoImplicit false
 noncomputable section
 
-open DifferentialGeometry GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Geometry.Riemannian.Topology
 open scoped Manifold ContDiff
 
@@ -20,7 +20,7 @@ abbrev TorusCoverVector :=
   EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)
 
 theorem exists_flat_cover_projection (C : HyperbolicCusp) :
-    ∃ (p₀ : Torus) (q : TorusCoverVector → Torus),
+    ∃ (p₀ : Topology.Torus) (q : TorusCoverVector → Topology.Torus),
       IsCoveringMap q ∧ Function.Surjective q ∧
       IsLocalDiffeomorph 𝓘(ℝ, TorusCoverVector) torusModel ∞ q ∧
       ∀ (z : TorusCoverVector) (v w : TorusCoverVector),
@@ -31,20 +31,20 @@ theorem exists_flat_cover_projection (C : HyperbolicCusp) :
   let : LocallyPathConnectedSpace
       (ModelProd (EuclideanSpace ℝ (Fin 1)) (EuclideanSpace ℝ (Fin 1))) :=
     torusModel.toHomeomorph.isOpenEmbedding.locallyPathConnectedSpace
-  let : LocallyPathConnectedSpace Torus :=
+  let : LocallyPathConnectedSpace Topology.Torus :=
     ChartedSpace.locallyPathConnectedSpace
-      (ModelProd (EuclideanSpace ℝ (Fin 1)) (EuclideanSpace ℝ (Fin 1))) Torus
-  let : SemilocallySimplyConnectedSpace Torus :=
+      (ModelProd (EuclideanSpace ℝ (Fin 1)) (EuclideanSpace ℝ (Fin 1))) Topology.Torus
+  let : SemilocallySimplyConnectedSpace Topology.Torus :=
     manifold_semilocallySimplyConnectedSpace (I := torusModel)
-  let : Inhabited Torus := ⟨Classical.choice (inferInstance : Nonempty Torus)⟩
+  let : Inhabited Topology.Torus := ⟨Classical.choice (inferInstance : Nonempty Topology.Torus)⟩
   obtain ⟨p, F, hF⟩ := C.torus_hasEuclideanUniversalCover
-  let q : TorusCoverVector → Torus := UniversalCover.proj ∘ F
+  let q : TorusCoverVector → Topology.Torus := UniversalCover.proj ∘ F
   have hcover : IsCoveringMap q :=
     UniversalCover.proj_isCoveringMap.comp_homeomorph F.toHomeomorph
   have hsurj : Function.Surjective q := by
-    let : PathConnectedSpace Torus := PathConnectedSpace.of_locallyPathConnectedSpace
+    let : PathConnectedSpace Topology.Torus := PathConnectedSpace.of_locallyPathConnectedSpace
     intro x
-    let x' : UniversalCover Torus :=
+    let x' : UniversalCover Topology.Torus :=
       ⟨x, ⟦PathConnectedSpace.somePath default x⟧⟩
     refine ⟨F.symm x', ?_⟩
     change UniversalCover.proj (F (F.symm x')) = x
@@ -52,7 +52,7 @@ theorem exists_flat_cover_projection (C : HyperbolicCusp) :
     rfl
   have hlocal : IsLocalDiffeomorph 𝓘(ℝ, TorusCoverVector) torusModel ∞ q :=
     isLocalDiffeomorph_comp
-      (UniversalCover.proj_localDiffeo (I := torusModel) (M := Torus))
+      (UniversalCover.proj_localDiffeo (I := torusModel) (M := Topology.Torus))
       F.isLocalDiffeomorph
   refine ⟨UniversalCover.proj p, q, hcover, hsurj, hlocal, ?_⟩
   intro z v w
@@ -60,7 +60,7 @@ theorem exists_flat_cover_projection (C : HyperbolicCusp) :
       mfderiv 𝓘(ℝ, TorusCoverVector) torusModel q z a =
         mfderiv 𝓘(ℝ, TorusCoverVector) torusModel F z a := by
     change mfderiv 𝓘(ℝ, TorusCoverVector) torusModel
-      ((UniversalCover.proj : UniversalCover Torus → Torus) ∘ F) z a = _
+      ((UniversalCover.proj : UniversalCover Topology.Torus → Topology.Torus) ∘ F) z a = _
     rw [mfderiv_comp_apply z
       (UniversalCover.hasMFDerivAt_proj (I := torusModel) (F z)).mdifferentiableAt
       (F.mdifferentiable (by decide) z) a,

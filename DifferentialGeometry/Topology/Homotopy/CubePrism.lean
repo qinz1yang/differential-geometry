@@ -2,19 +2,12 @@ import DifferentialGeometry.Topology.Homotopy.CubeRadius
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 
-
-
-
-
-
-
 noncomputable section
 
 open Set Function
 open scoped Topology
 
 namespace DifferentialGeometry.Topology
-
 
 def cubePrismScale (n : ℕ) (z : unitInterval × (Fin (n + 1) → unitInterval)) : ℝ :=
   max (cubeRadius n z.2) (1 - z.1.val / 2)
@@ -35,7 +28,6 @@ theorem continuous_cubePrismScale (n : ℕ) : Continuous (cubePrismScale n) :=
   (continuous_cubeRadius n |>.comp continuous_snd).max
     (continuous_const.sub ((continuous_subtype_val.comp continuous_fst).div_const 2))
 
-
 def cubePrismTime (n : ℕ) (z : unitInterval × (Fin (n + 1) → unitInterval)) : unitInterval :=
   ⟨2 - (2 - z.1.val) / cubePrismScale n z, by
     have hr := cubePrismScale_pos n z
@@ -46,7 +38,6 @@ def cubePrismTime (n : ℕ) (z : unitInterval × (Fin (n + 1) → unitInterval))
     have hdiv1 : 1 ≤ (2 - z.1.val) / cubePrismScale n z :=
       (le_div_iff₀ hr).mpr (by linarith [z.1.property.2])
     exact ⟨by linarith, by linarith⟩⟩
-
 
 def cubePrismPosition (n : ℕ) (z : unitInterval × (Fin (n + 1) → unitInterval)) :
     Fin (n + 1) → unitInterval := fun i =>
@@ -61,11 +52,8 @@ def cubePrismPosition (n : ℕ) (z : unitInterval × (Fin (n + 1) → unitInterv
       (div_le_iff₀ hr).mpr (by linarith [hb.2])
     exact ⟨by linarith, by linarith⟩⟩
 
-
 def cubePrismRetract (n : ℕ) (z : unitInterval × (Fin (n + 1) → unitInterval)) :
     unitInterval × (Fin (n + 1) → unitInterval) := (cubePrismTime n z, cubePrismPosition n z)
-
-
 
 theorem continuous_cubePrismRetract (n : ℕ) : Continuous (cubePrismRetract n) := by
   apply Continuous.prodMk
@@ -80,7 +68,6 @@ theorem continuous_cubePrismRetract (n : ℕ) : Continuous (cubePrismRetract n) 
       (continuous_subtype_val.comp ((continuous_apply i).comp continuous_snd))).sub continuous_const).div
         (continuous_cubePrismScale n) (fun z => (cubePrismScale_pos n z).ne')).add
           continuous_const |>.div_const 2
-
 
 theorem cubePrismRetract_bottom (n : ℕ) (v : Fin (n + 1) → unitInterval) :
     cubePrismRetract n (0, v) = (0, v) := by
@@ -97,7 +84,6 @@ theorem cubePrismRetract_bottom (n : ℕ) (v : Fin (n + 1) → unitInterval) :
     change ((2 * (v i).val - 1) / cubePrismScale n (0, v) + 1) / 2 = (v i).val
     rw [hs]
     ring
-
 
 theorem cubePrismRetract_side (n : ℕ) (t : unitInterval)
     (v : Fin (n + 1) → unitInterval) (hv : v ∈ Cube.boundary (Fin (n + 1))) :

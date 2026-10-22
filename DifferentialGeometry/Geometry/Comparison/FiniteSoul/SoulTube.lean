@@ -1,20 +1,6 @@
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulFlag
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalTubeApplications
 
-/-!
-# LFR45 assembly: the finite soul and its normal tube for the SAME `S` (lane CMS3-FLOW2, G1)
-
-Design `docs/geometrization/chapter13/design-finite-soul-three-20261004.md` §4 §8 (frozen
-`exists_finite_soul_strict_outward_tube`), errata §11 and disposition D6 (same-witness corollaries).
-
-* `exists_finite_soul_strict_outward_tube`: the frozen statement, verbatim: SOUL3
-  (`exists_finite_soul_strict_outward`, CMS3-REL) and S3-TUBE (`exists_normalTube_finite_foot`, CMS3-FLOW)
-  for the same `S`.
-* `exists_finite_soul_strict_outward_tube_data`: the same witness `S` with ONE tube `(ε, ψ)` and the
-  derived interfaces of review §1 / D6: `relBoundary S = ∅`, `d_S` of class `C^(r−1)` on the punctured
-  tube, and the `C^(r−1)` foot projection `x ↦ π (ψ x)` into `S` realizing `d_S`. Nothing is chosen twice.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -34,9 +20,6 @@ attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddC
 
 variable {r : ℕ∞}
 
-/-- **LFR45, same-witness form** (`3 ≤ r`). One soul `S` (SOUL3) and ONE normal tube `(ε, ψ)` of it
-(S3-TUBE, foot form), with the derived interfaces: empty relative boundary, regularity of `d_S` on
-the punctured tube, and the foot projection. -/
 theorem exists_finite_soul_strict_outward_tube_data [NeZero (Module.finrank ℝ E)]
     [NoncompactSpace M] [ConnectedSpace M]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
@@ -67,8 +50,6 @@ theorem exists_finite_soul_strict_outward_tube_data [NeZero (Module.finrank ℝ 
   exact ⟨S, hSne, hSc, hSconn, hconv, hslice, hrel, hdim, htg, hout, ε, hε, ψ, hψs, hψ, hψexp,
     hψS, hdS, hfoot, hfootS⟩
 
-/-- **LFR45 (both clauses)** (`3 ≤ r`): SOUL3 + S3-TUBE for the SAME `S`. The frozen D-CMS3
-statement, verbatim. -/
 theorem exists_finite_soul_strict_outward_tube [NeZero (Module.finrank ℝ E)] [NoncompactSpace M]
     [ConnectedSpace M]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))

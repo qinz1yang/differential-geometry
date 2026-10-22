@@ -1,35 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPacketsB
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14Producer
 
-/-!
-# The FINAL boundary family `LocalPacketsOnBF` (lane BCG-3, review 51 P0-B)
-
-Review 51 (dispositions `docs/geometrization/chapter14/out/dispositions-task51-boundary-family-
-enrichment.md`, binding): "Final boundary family" is reserved for the object that carries P0-B (the
-same-chart certificates, bound to the same family) and P0-C (requests at the right construction
-time). `LocalPacketsOnBF … vs ζ Λz U₁ U₂ Ue₁ Ue₂` extends the enriched base family
-`LocalPacketsOnB` by the P0-B certificates as FIELDS (the conjuncts of BCG-2's T2B and of BZ-1's
-certified zero producer):
-* `circle_residual` (A2, LFR07's residual enclosure on the circle charts);
-* `edgeDiskB` (A1, LC84 disk packets of the REVISED edge charts `edgeB`, height on
-  `edgeB.smoothing`);
-* `edgeB_section` (A7, EGP05's inner sections of the revised edge charts on `(−8.5Δ, 8.5Δ)`);
-* `zero_local_comparison` (A3, LC62), `zero_shell_split` and `zero_adapted` (A5, X82 and LC73 of
-  quality `ζ`, ratios `λ ≥ Λz`), `zero_curvature` (A6, enlarged zero curvature on
-  `B(c, 400 r_c)`).
-The texts are those of the closed layers (`LocalChartPacketsD/R/Z/C14`) with the closed
-completeness proof replaced by the carrier's `CompleteSpace` and the edge clauses on `edgeB`
-(P0-A: every boundary construction consumes `edgeB`). P0-C is carried by the producers (requested
-zero cap before `V`, cusp requests before the height; modules `BoundaryPacketsBProducerV2`, `…T3`).
-
-* `LocalPacketsOnBF` (structure);
-* `LocalPacketsOnBF.ofClosedC14`: every closed `LocalChartPacketsC14` is a final boundary family
-  with all four regions `univ` (`edgeB = edge`);
-* `eventually_nonempty_localPacketsOnBF_closed_BCG3`: the closed producer
-  `eventually_nonempty_localChartPacketsC14` composed with the specialization (non-vacuous use: the
-  structure is inhabited on a tail of every closed standing sequence).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -37,7 +8,7 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
@@ -52,10 +23,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-- **The final boundary family** (review 51 P0-B): the enriched base family `LocalPacketsOnB`
-with the same-chart certificates as fields — LFR07's residual on the circle charts, LC84 disk
-packets and EGP05 sections on the revised edge charts `edgeB`, and on the zero family LC62, X82,
-LC73 (quality `ζ`, ratios `λ ≥ Λz`) and the enlarged zero curvature. -/
 structure LocalPacketsOnBF (X : Type) [mX : MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [hXc : CompleteSpace X] [SigmaCompactSpace X]
     (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
@@ -64,12 +31,10 @@ structure LocalPacketsOnBF (X : Type) [mX : MetricSpace X] [ChartedSpace E3 X]
     (σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ) (U₁ U₂ Ue₁ Ue₂ : Set X)
     extends LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs U₁ U₂ Ue₁ Ue₂ where
-  /-- LFR07's residual enclosure of the circle chart at `j` (A2; TCP01: `|η_j| ≤ 8 ⊂ D_j`). -/
   circle_residual : ∀ j (hj : j ∈ circle.centres),
     let c := circle.chart j hj
     letI := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))
     ∀ x ∈ ball j 200, ‖c.coord x‖ ≤ 8 → x ∈ ball j 10
-  /-- LC84's disk packet over every REVISED edge chart, height on `edgeB.smoothing` (A1). -/
   edgeDiskB : ∀ j (hj : j ∈ edgeB.centres),
     let c := edgeB.chart j hj
     let Fs := edgeB.smoothing
@@ -89,7 +54,6 @@ structure LocalPacketsOnBF (X : Type) [mX : MetricSpace X] [ChartedSpace E3 X]
     have hnR : IsMetricNorm (I := 𝓘(ℝ, E3)) (M := X) gR := isMetricNorm_of_riemannianBundle gR
     ∃ P : EdgeDiskPacket gR hnR Δ σc μ b γc βc A (fun x => ρ x / ρ j)
         (fun x => Fs x / ρ j), P.toEdgeChart = c
-  /-- EGP05's inner section of every REVISED edge chart, normalized there (A7). -/
   edgeB_section : ∀ j (hj : j ∈ edgeB.centres),
     let c := edgeB.chart j hj
     let Fs := edgeB.smoothing
@@ -105,10 +69,8 @@ structure LocalPacketsOnBF (X : Type) [mX : MetricSpace X] [ChartedSpace E3 X]
     ∃ sec : Ioo (-(17 / 2 * Δ)) (17 / 2 * Δ) → X, Continuous sec ∧
       ∀ a : Ioo (-(17 / 2 * Δ)) (17 / 2 * Δ), c.coord (sec a) = a ∧
         Fs (sec a) / ρ j / (ρ (sec a) / ρ j) < Δ / 100 ∧ dist (sec a) j < 10 * Δ
-  /-- LC62's neighbouring-scale bound at every zero centre (A3). -/
   zero_local_comparison : ∀ c (hc : c ∈ zero.centres), ∀ q,
     dist c q ≤ 10 * (zero.zero c hc).radius → T / 20 ≤ (zero.zero c hc).radius / ρ q
-  /-- X82 (LC70) at every point of the closed shell of every selected zero ball (A5). -/
   zero_shell_split : ∀ c (hc : c ∈ zero.centres), ∀ q, (zero.zero c hc).radius / 10 ≤ dist c q →
     dist c q ≤ 10 * (zero.zero c hc).radius →
     ∃ (Zf : Type) (mZ : MetricSpace Zf), letI := mZ
@@ -121,8 +83,6 @@ structure LocalPacketsOnBF (X : Type) [mX : MetricSpace X] [ChartedSpace E3 X]
           (mX.rescale (ρ q)⁻¹ (inv_pos.mpr (hρ q))) inferInstance
           q (WithLp.toLp 2 (0, z)) (β 1) F x).fst = WithLp.toLp 2
           (Function.const (Fin 1) ((ρ q)⁻¹ * (dist c x - dist c q)))
-  /-- LC73 at every point of the closed shell of every selected zero ball, every ratio `λ ≥ Λz`
-  (A5). -/
   zero_adapted : ∀ c (hc : c ∈ zero.centres), ∀ q, (zero.zero c hc).radius / 10 ≤ dist c q →
     dist c q ≤ 10 * (zero.zero c hc).radius →
     ∀ (lam : ℝ) (hlam : 0 < lam), Λz ≤ lam →
@@ -155,7 +115,6 @@ structure LocalPacketsOnBF (X : Type) [mX : MetricSpace X] [ChartedSpace E3 X]
           intrinsicGeodesic h hEnorm x u (dist x y) = y →
           |mvfderiv (I := I3) ψ x u -
             ((κ.toFun y).fst - (κ.toFun x).fst) / dist x y| < ζ
-  /-- The enlarged zero-ball curvature at every selected zero centre (A6). -/
   zero_curvature : ∀ c (hc : c ∈ zero.centres), ∀ y ∈ ball c (400 * (zero.zero c hc).radius),
     SectionalBoundedBelowAt g y (-((1 / 60) ^ 2 * ((zero.zero c hc).radius)⁻¹ ^ 2))
 
@@ -167,10 +126,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
 
-/-- **The closed specialization of the final boundary family**: every closed
-`LocalChartPacketsC14` is a `LocalPacketsOnBF` with all four regions `univ`; the revised edge
-family is the closed edge family, and every certificate is the closed field of the same name
-(`edgeDiskB` = `edgeDisk`, `edgeB_section` = `edge_section`). -/
 def LocalPacketsOnBF.ofClosedC14
     (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz) :
@@ -187,11 +142,6 @@ def LocalPacketsOnBF.ofClosedC14
 
 end Closed
 
-/-- **Non-vacuous use: the final boundary family on closed standing sequences.** The closed
-producer `eventually_nonempty_localChartPacketsC14` composed with `LocalPacketsOnBF.ofClosedC14`:
-on one tail of every closed standing sequence the final boundary family with regions `univ` exists
-on the same scale `ρ` with LC02's bounds, for every slim value tolerance `vs > 0`, every adapted
-quality `β₁ < ζ < 1` (ratios `λ ≥ Λ'`) and every requested zero cap. -/
 theorem eventually_nonempty_localPacketsOnBF_closed_BCG3 (K : ℕ) (hK : 10 ≤ K)
     (A : ℝ → ℝ → ℝ) (hA : ∀ C v, 0 < C → 0 < v → v < 4 * Real.pi / 3 → 0 < A C v) :
     ∃ a₂ : ℝ, 0 < a₂ ∧ ∀ γ : ℝ, 0 < γ → γ < 1 / 10 → ∃ β₀ : ℝ, 0 < β₀ ∧ β₀ ≤ a₂ ∧

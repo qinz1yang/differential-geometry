@@ -2,20 +2,12 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollarAlternat
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalization
 import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspCollarBalls
 
-/-!
-# Actual restricted boundary buffers
-
-The index is enlarged after every finite scale factor has been fixed. First exit in the
-original collar and boundary-distance comparison put every point of a meeting small ball
-in the same packet height band. The centre need not belong to a splitting stratum.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set
-open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.Geometry.Collapse

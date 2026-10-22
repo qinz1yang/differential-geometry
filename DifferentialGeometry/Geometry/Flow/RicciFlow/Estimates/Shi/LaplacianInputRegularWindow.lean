@@ -12,7 +12,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle Filter DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Tensor.Coordinates
@@ -29,12 +29,10 @@ def shiLocalCconn (d : ℕ) (T : Real) : Real :=
   (d : Real) * Real.exp (2 * (d : Real) ^ 2 * T) *
     (3 * Real.sqrt ((d : Real) ^ 5) * Real.exp (3 * (d : Real) ^ 2 * T))
 
-
 theorem shiLocalClap_nonneg (d : ℕ) (T : Real) {R : Real} (hR : 0 < R) :
     0 ≤ shiLocalClap d T R := by
   have h : (0 : Real) ≤ 4 / R := by positivity
   exact mul_nonneg (mul_nonneg (Nat.cast_nonneg _) (Real.exp_nonneg _)) (by linarith)
-
 
 theorem shiLocalCconn_nonneg (d : ℕ) (T : Real) : 0 ≤ shiLocalCconn d T := by
   unfold shiLocalCconn
@@ -58,7 +56,6 @@ theorem shiLocalCconn_eq (d : ℕ) (T : Real) :
 
 def shiLocalUniformBound (d m : ℕ) (T R : Real) : Real :=
   shiLocalAllOrdersConst d m T R (shiLocalClap d T R) (shiLocalCconn d T)
-
 
 theorem shiLocalUniformBound_nonneg (d m : ℕ) (T R : Real) :
     0 ≤ shiLocalUniformBound d m T R :=
@@ -151,8 +148,6 @@ private theorem tensor0S_apply_eq_sum_component {Idx : Type*} [Fintype Idx]
         rw [tensor0SBasis_repr (I := I) bas A slots]
 
 end Pointwise
-
-
 
 section RegularWindow
 
@@ -612,6 +607,6 @@ end Theorem
 
 end RegularWindow
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end

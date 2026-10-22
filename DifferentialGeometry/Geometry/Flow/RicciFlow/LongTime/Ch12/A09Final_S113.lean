@@ -16,36 +16,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.L862KappaCert_
 
 set_option autoImplicit false
 
-/-!
-# CH12-S113 (copy of CH12-S79): A09 terminal wiring (conditional theorem) with the `hZT` binder at `[FROZEN v2] CH12-S113` (three extra premises, constant `ε₀`) and `hptK_of_Z0_ZT_ZC_S113`; everything else verbatim
-
-`A09_of_supplies_S113` has the conclusion of `exists_late_cut_family`
-(`LateCutGeometry.lean:148`, binders `F K hK δ hadm hdec slices htimes hnonempty`, conclusion
-`Nonempty (LateCutFamily F K slices)`, verbatim), plus a profile `Hp` (as in S32 / S46 / S78) and
-explicit hypotheses.  Every proved piece is imported and substituted:
-
-* the cores `B` and the truncations `base` come from `exists_bufferedCores_v2_O21 F (K + 4) ...`
-  (O21 G4: both branches of S5), and are fed to `exists_late_cut_family_of_cores_v5_S69`
-  (S69 / S59 / S47 / O17 / S31 ...), which needs `BufferedPersistentCores F (K + 4)`;
-* `hslice` (the non-negative-scalar branch of O21) is `no_thick_slice_points_of_not_negative_S37`
-  (S37 G2 / G1) fed with the normalised zero-order bound `hW1`; the thick-limit negative branch
-  is entirely inside `hfam`;
-* `hW1` := `exists_normalized_bound_of_physical_W1` applied to `hW1_of_enhanced_K_S46`
-  (P1-P4, `macroWholeBall_of_G2_CX2`, `hMicroK` := `microWholeBallK_of_pointwise_S44` applied to
-  `hptK_of_Z0_ZT_ZC_S113`), with the same upstream pieces as `A13_of_supplies_S78`:
-  `hG2` := `hG2_of_kl82_kappa_O22` (O22) with `hpinchS_O16` (O16) and `hG2c_kappa_of_cert_O28`
-  (O28); `hKcap_S73` (S73), `hcore_O31` (O31 G2), `hcap_of_Kcap_O29` / `kcapPt_O29` (O29),
-  `hKcan_v2_of_branchesA_O23` and `micro_zero_order_doubled_v2_O23` (O23),
-  `micro_low_scalar_point_S33` (S33), `hZC_S64` (S64).
-
-Remaining explicit inputs.  External (ch8): `hHG03`.  ch11 supplies: `hP1`-`hP5`, `hStrong`,
-`hcompat`.  ch12 pieces not yet proved: `hfam` (the frozen O21 cover-form family, at order
-`K + 4`; produced by `hfam_O33` from the R3 family and the event-time cover R4e), `hKL82`,
-`hG2c` (kappa-certificate), `hKL70` (the KL70.2 core consumed by `hcore_O31`), `hZT`.
-`hMGL` and `hHG06` are not binders here: they enter only through the producer of `hfam`
-(S8 / S1 / S7 of the R3 family), see the delivery block.
--/
-
 noncomputable section
 
 open Set Filter TopologicalSpace Manifold
@@ -54,22 +24,18 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Integral.Measure
-open GC.LongTime
+open DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-/-- **A09 from the supplies (terminal conditional theorem).**  Conclusion = that of
-`exists_late_cut_family`; see the file header for the substituted pieces and the remaining
-explicit inputs.  `hfam` is the `hfam` binder of `exists_bufferedCores_v2_O21` at order `K + 4`,
-verbatim. -/
 theorem A09_of_supplies_S113 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (K : ℕ) (hK : lateDerivativeOrder ≤ K) (δ : ℝ → ℝ)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ) (hK : lateDerivativeOrder ≤ K) (δ : ℝ → ℝ)
     (hadm : hasAnalyticAdmissibility F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
     (slices : ℕ → RegularSlice F.observation)
@@ -264,7 +230,6 @@ theorem A09_of_supplies_S113 {P : OrientedThreeStage.{u}} {g : P.Metric}
               (C / (a * ρ) ^ 2))
     : Nonempty (LateCutFamily F K slices) := by
   classical
-  -- zero-order bound `hW1` (normalised form) exactly as in `A13_of_supplies_S78`
   have hG2 := hG2_of_kl82_kappa_O22 Hp hdec hKL82 (hpinchS_O16 Hp) (hG2c_kappa_of_cert_O28 Hp hG2c)
   have hKcap := hKcap_S73 Hp hdec hP3 hcompat Ctime hP2
   obtain ⟨Dcap, hD, hKL⟩ := hKL70
@@ -283,9 +248,8 @@ theorem A09_of_supplies_S113 {P : OrientedThreeStage.{u}} {g : P.Metric}
     hW1_of_enhanced_K_S46 F K δ Hp hdec hP1 Ctime hP2 hP3 hP4
       (macroWholeBall_of_G2_CX2 Hp hdec hG2) (fun _ _ _ => microWholeBallK_of_pointwise_S44 Hp hpt K)
   have hW1 := exists_normalized_bound_of_physical_W1 F K b T A hb hphys
-  -- S5: cores `B` and truncations `base` (O21), at order `K + 4`
   obtain ⟨B, ⟨base⟩⟩ := exists_bufferedCores_v2_O21 F (K + 4) hHG03
     (fun hn => no_thick_slice_points_of_not_negative_S37 Hp K hW1 hn) hfam
   exact exists_late_cut_family_of_cores_v5_S69 F K hK δ hadm hdec slices htimes hnonempty B base
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

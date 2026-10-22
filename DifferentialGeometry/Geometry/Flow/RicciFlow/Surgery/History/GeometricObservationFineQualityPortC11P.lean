@@ -1,37 +1,16 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.CommonScaffoldExtension
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.CommonScaffoldExtensionPortC11P
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.RegularObservationNoncollapse
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.BoundedHistoryEvents
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.BoundedHistoryEventsPortC11P
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.PreparedObservationData
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.PreparedDistanceData
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.PreparedDistanceDataPortC11P
 
-/-!
-# S-CH11-FIX11 port of astra `GeometricObservationFineQuality`（`PortC11P`）
-
-来源：donor `GeometricObservationFineQuality.lean`（Jui-Hui `chapter11-astra` @ `a73e4bdbfd`）。
-donor 文本在本树 elaboration 失败。本 port 只有 elaboration 层面修补
-（no statement / definition / proof idea altered；不加 `set_option`）：
-* `exists_common_prepared_geometric_observation_extension_before_quality_with_distance_scalars`
-  的陈述 `PreparedDistanceClassProvider fixed recenter Cdist` 的 universe 被自动成 `u_1`，而证明体里
-  全是 `.{u}`（"constant has level params [u, u_1] but expected [u_1]" 加 4 处
-  `ObservedHistory.{u}` vs `.{u_1}` 的 application mismatch）→ 陈述里写
-  `PreparedDistanceClassProvider.{u}`；
-* `hδi` / `hρi` 的 `have ht := A.time_eq i.succ`（目标里是 `J.time (A.eventIndex i).succ`，`ht` 里是
-  `J.time ⟨H.eventCount + ↑i.succ, _⟩`，`rw [ht]` 找不到）→ 给 `ht` 加类型 ascription
-  `J.time (A.eventIndex i).succ = K.time i.succ + c`（defeq）；
-* 3 个 unused binder（`IL`、`I`、`hp`）加 `_` 前缀。
-
-原路径 `GeometricObservationFineQuality` 是只 import 本文件的 re-export shim。
--/
-
-/-! A prepared coarse class is preserved while new events receive a finer
-model request. The original records are never upgraded. -/
 set_option autoImplicit false
 noncomputable section
-open Set DifferentialGeometry DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open Set DifferentialGeometry DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff NNReal ENNReal
-namespace GC.GeneralFlow
+namespace DifferentialGeometry.RicciFlow.Surgery
 universe u
 
 private local instance {P : OrientedThreeStage.{u}} {a s : ℝ}
@@ -96,10 +75,6 @@ private theorem splice_event_bounds
       exact ht.2.1
     exact ⟨hδ.le.trans (hNew i).1, hρ.le.trans (hNew i).2⟩
 
-/-- Choose one scaffold before every initial metric and prospective horizon.
-Each prepared class exports its genuine uniform noncollapse rule for all
-matching histories through that horizon, in addition to the same before-quality
-extension and all its actual native witnesses. -/
 theorem exists_common_prepared_geometric_observation_extension_before_quality_with_distance_scalars :
     ∃ Cdist : ℝ≥0, 1 ≤ Cdist ∧
     ∃ (fixed : StaticCapScaffold) (recenter : ℝ),
@@ -212,7 +187,6 @@ theorem exists_common_prepared_geometric_observation_extension_before_quality_wi
   exact ⟨J, A, I, hn, records, hp, IJ, hIJ, hJB, hcontrolJ, hncJ,
     hclassJ, hncSame, hstaticJ, hmetric, hpast, hwinJ, hOld, hTail⟩
 
-/-- Forget only the native distance certificate from this actual producer. -/
 theorem exists_common_prepared_geometric_observation_extension_before_quality :
     ∃ (fixed : StaticCapScaffold) (recenter : ℝ), 4 ≤ recenter ∧
     ∀ (P : OrientedThreeStage.{u}) (g : P.Metric) (B : ℝ), 0 < B →
@@ -263,8 +237,6 @@ theorem exists_common_prepared_geometric_observation_extension_before_quality :
   refine ⟨nativeProjectionfield27, nativeProjectionfield28, nativeProjectionfield29, ?_⟩
   exact PreparedGeometricObservationExtensionWithDistance.forget nativeProjectionh30
 
-/-- Compatibility projection retaining the prepared finite-class interface.
-The shared scaffold and universal class rule come from one global supplier. -/
 theorem exists_prepared_geometric_observation_extension_before_quality
     (P : OrientedThreeStage.{u}) (g : P.Metric) (B : ℝ) (hB : 0 < B) :
     ∃ ε κ : ℝ, 0 < ε ∧ ε < 1 / 11 ∧ 0 < κ ∧
@@ -360,10 +332,6 @@ theorem exists_prepared_geometric_observation_extension_before_quality
       hδcap hρcap hεcapRequest hDcapRequest
   exact ⟨p₀, δb, ρb, hδb, hδcap', hρb, hρcap', hacc, hD, hm, hcap, hrec, extend⟩
 
-/-- Prepare one finite-horizon coarse class before the supplied controlled
-prefix and all additional quality requests. One actual extension keeps that
-class, its old records and past parameters. Finer witnesses belong to its
-new events, on the same joined history and at the actual affine indices. -/
 theorem exists_geometric_observation_extension_with_fine_quality
     (P : OrientedThreeStage.{u}) (g : P.Metric) (B : ℝ) (hB : 0 < B) :
     ∃ (p₀ : CutoffParameters) (δb ρb ε κ : ℝ),
@@ -454,4 +422,4 @@ theorem exists_geometric_observation_extension_with_fine_quality
       (hTail i).2.2.1.trans (A.translateRecord_order_heq hc (native i)).symm,
       (hTail i).2.2.2.1.trans (A.translateRecord_neck_heq hc (native i)).symm⟩
 
-end GC.GeneralFlow
+end DifferentialGeometry.RicciFlow.Surgery

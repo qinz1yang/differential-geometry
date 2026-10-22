@@ -1,46 +1,12 @@
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4Staged
 
-/-!
-# Register V4: TCP01's Gram bound from the circle construction, and its downstream budgets
-(lane FC39-V4C(b); review 57, §4.2, dispositions item 4)
-
-Review 57 §4.2: `Tcp01GramOutV2` (`‖Dη w‖ ≤ 1 + γ` on normalized-unit `w`; every unit `ξ` has a unit
-`w` with `⟨Dη w, ξ⟩ > 1 − (γ + β₂)`) does NOT give the displayed `‖Dη(Dη)^* − I‖ < γ/4` at the SAME
-`γ` (counterexample `A = (1 − γ/2)π`). The circle construction of the tree (the packet's
-`(1 + γ)`-Lipschitz bound and its long derivative tests, `tcp01_gram`, Fibration/ActualCircleGram)
-records no sharper estimate than this two-sided singular-value bound; the Gram bound it gives is
-`2(γ + β₂) + γ²`. This file exports that bound in Gram form and re-proves the downstream budgets.
-
-**Gram form.** For a linear map `A` from the tangent space with its normalized metric `ρ(j)⁻² g` to
-`ℝ²`, `⟨A A^* ξ, ξ⟩ = ‖A^* ξ‖² = (sup_{|w| = 1} ⟨A w, ξ⟩)²` (dual norm; the tangent space carries no
-inner-product instance here, so the adjoint is expressed through this supremum). Hence
-`Tcp01GramQuadOutV4C P κ` — at every circle centre `j`, every `x ∈ B(j, 200ρ(j))` and every unit
-`ξ`: every normalized-unit `w` has `⟨Dη w, ξ⟩² ≤ 1 + κ`, and some normalized-unit `w` has
-`0 < ⟨Dη w, ξ⟩` and `1 − κ ≤ ⟨Dη w, ξ⟩²` — says exactly that the symmetric matrix `Dη(Dη)^*` has its
-quadratic form in `[1 − κ, 1 + κ]` on unit vectors, i.e. `‖Dη(Dη)^* − I‖ ≤ κ`.
-
-* `gram_quad_of_singular_V4C` (kernel): `‖A w‖ ≤ 1 + γ` and the lower witnesses at `γ + β` with
-  `β ≤ γ/2`, `γ ≤ 1/10` give the Gram form at `κ = 3γ`.
-* `tcp01_gram_quad_V4C`: on every family with `β₂ ≤ γ/2`, `β₂ ≤ 10⁻⁷`, `γ ≤ 1/10`:
-  `Tcp01GramQuadOutV4C P (3γ)`; so TCP01's display `‖Dη(Dη)^* − I‖ < γ_T/4` holds at
-  `γ_T = 16γ` (`3γ < 16γ/4`), and since the register caps `γ` below any prescribed value (slot
-  `circleUp`), every prescribed `γ_T` is met by `γ < γ_T/16` — a choice before `Δ`, as in TCP01.
-* Downstream budgets (B:5637, B:6121): `Tcp01GramQuadOutV4C.singular_norm_V4C`: `κ ≤ 1/10` gives
-  least singular value `> 9/10` (every unit `ξ` has a unit `w` with `⟨Dη w, ξ⟩ > 9/10`) and operator
-  norm `< 2` (`‖Dη w‖ < 2` on unit `w`).
-* Register: the cap `ClosedThresholdsV4.withGram_V4C` (`β₂Up ≤ min (γ/2) 10⁻⁷`, read at the circle
-  prefix BEFORE `β_c`; `circleUp ≤ 1/100`); at every register below it, every family instance
-  satisfies the Gram form at `3γ` and the two budgets; consumer
-  `exists_closed_realization_gram_V4C`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry GC.Endpoint GC.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -55,12 +21,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-! ### The kernel -/
-
-/-- **Gram form from the singular-value bounds** (kernel): if every `w ∈ S` has `‖A w‖ ≤ 1 + γ` and
-every unit `ξ` has a `w ∈ S` with `⟨A w, ξ⟩ > 1 − (γ + β)`, where `0 ≤ β ≤ γ/2` and `γ ≤ 1/10`, then
-for every unit `ξ` all `⟨A w, ξ⟩²` (`w ∈ S`) are at most `1 + 3γ` and some `w ∈ S` has
-`0 < ⟨A w, ξ⟩` and `1 − 3γ ≤ ⟨A w, ξ⟩²`. -/
 theorem gram_quad_of_singular_V4C {V : Type*} (S : Set V) (A : V → ℝ²) {γ β : ℝ}
     (hγ : 0 ≤ γ) (hγ1 : γ ≤ 1 / 10) (hβ : 0 ≤ β) (hβγ : β ≤ γ / 2)
     (hup : ∀ w ∈ S, ‖A w‖ ≤ 1 + γ)
@@ -84,8 +44,6 @@ theorem gram_quad_of_singular_V4C {V : Type*} (S : Set V) (A : V → ℝ²) {γ 
       pow_le_pow_left₀ hpos.le hlt.le 2
     nlinarith
 
-/-! ### The native `Out` -/
-
 section Out
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
@@ -94,11 +52,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
 
-/-- **TCP01's Gram clause in Gram form at tolerance `κ`** (B:5265–5268): at every circle centre `j`,
-every `x ∈ B(j, 200ρ(j))` and every unit `ξ ∈ ℝ²`, the quadratic form `⟨Dη(Dη)^* ξ, ξ⟩ =
-(sup_{|w| = 1} ⟨Dη w, ξ⟩)²` of the normalized metric `ρ(j)⁻² g` lies in `[1 − κ, 1 + κ]`: every
-normalized-unit `w` has `⟨Dη w, ξ⟩² ≤ 1 + κ` and some normalized-unit `w` has `0 < ⟨Dη w, ξ⟩`,
-`1 − κ ≤ ⟨Dη w, ξ⟩²`. Equivalently `‖Dη(Dη)^* − I‖ ≤ κ`. -/
 def Tcp01GramQuadOutV4C
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (κ : ℝ) : Prop :=
@@ -110,9 +63,6 @@ def Tcp01GramQuadOutV4C
       0 < inner ℝ (mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord P.toLocalChartFamily j hj) x w) ξ ∧
       1 - κ ≤ inner ℝ (mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord P.toLocalChartFamily j hj) x w) ξ ^ 2
 
-/-- **TCP01's Gram bound from the circle construction**: with `β₂ ≤ γ/2`, `β₂ ≤ 10⁻⁷` and
-`0 ≤ γ ≤ 1/10`, the family's circle coordinates satisfy the Gram form at `κ = 3γ` (from
-`tcp01_gram`: Lipschitz bound and long derivative tests of the SAME packet). -/
 theorem tcp01_gram_quad_V4C
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hγ : 0 ≤ γ) (hγ1 : γ ≤ 1 / 10) (hβ0 : 0 ≤ β 2) (hβγ : β 2 ≤ γ / 2)
@@ -123,13 +73,9 @@ theorem tcp01_gram_quad_V4C
     (mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord P.toLocalChartFamily j hj) x) hγ hγ1 hβ0 hβγ h.1
     (fun ξ hξ => (h.2 ξ hξ).imp fun _ hw => ⟨hw.1, hw.2.2⟩)
 
-/-- **TCP01's display at `γ_T = 16γ`**: `3γ < (16γ)/4` for `γ > 0`. -/
 theorem tcp01_gram_display_V4C {γ' : ℝ} (hγ : 0 < γ') : 3 * γ' < 16 * γ' / 4 := by
   linarith
 
-/-- **The downstream budgets** (B:5637, B:6121): a Gram form with `κ ≤ 1/10` gives least singular
-value `> 9/10` (every unit `ξ` has a normalized-unit `w` with `⟨Dη w, ξ⟩ > 9/10`) and operator norm
-`< 2` (`‖Dη w‖ < 2` for normalized-unit `w`). -/
 theorem Tcp01GramQuadOutV4C.singular_norm_V4C
     {P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V}
     {κ : ℝ} (hG : Tcp01GramQuadOutV4C P κ) (hκ : κ ≤ 1 / 10) {j : X} (hj : j ∈ P.circle.centres)
@@ -158,10 +104,6 @@ theorem Tcp01GramQuadOutV4C.singular_norm_V4C
 
 end Out
 
-/-! ### The register -/
-
-/-- **TCP01's Gram request as a strategy cap**: `β₂ ≤ min (γ/2) 10⁻⁷` (read at the circle prefix,
-before `β_c`) and `γ ≤ 1/100` (through `circleUp`). -/
 def ClosedThresholdsV4.withGram_V4C {D : ClosedEarlyData} (U : ClosedThresholdsV4 D) :
     ClosedThresholdsV4 D :=
   { U with
@@ -171,7 +113,6 @@ def ClosedThresholdsV4.withGram_V4C {D : ClosedEarlyData} (U : ClosedThresholdsV
     β₂Up_pos := fun st cp β₃ => lt_min (U.β₂Up_pos st cp β₃) (lt_min (posOr_pos_VAL3 _)
       (by norm_num)) }
 
-/-- The Gram cap only lowers two upper slots. -/
 theorem ClosedThresholdsV4.withGram_below_V4C {D : ClosedEarlyData} (U : ClosedThresholdsV4 D) :
     ClosedStrategyBelowV4 U.withGram_V4C U where
   lc18_le := le_rfl
@@ -191,8 +132,6 @@ theorem ClosedThresholdsV4.withGram_below_V4C {D : ClosedEarlyData} (U : ClosedT
   LmaxLow_ge := fun _ _ _ _ _ _ => le_rfl
   tailLow_ge := fun _ _ _ _ _ _ _ => le_rfl
 
-/-- **The Gram request at every register below the cap**: `0 < γ < 1/100`, `β₂ ≤ γ/2`,
-`β₂ ≤ 10⁻⁷`. -/
 theorem ClosedRegisterV4.gram_request_of_below_V4C {D : ClosedEarlyData}
     {T U : ClosedThresholdsV4 D} (h : ClosedStrategyBelowV4 T U.withGram_V4C)
     (R : ClosedRegisterV4 D T) :
@@ -212,9 +151,6 @@ theorem ClosedRegisterV4.gram_request_of_below_V4C {D : ClosedEarlyData}
   rw [R.β_two_VAL6]
   exact ⟨hγ, hγu, (h4.trans_le (min_le_left _ _)).le, (h4.trans_le (min_le_right _ _)).le⟩
 
-/-- **TCP01's Gram bound and its budgets on every C14 instance** at a register below the cap: the
-Gram form at `3γ` (so `‖Dη(Dη)^* − I‖ < (16γ)/4`), least singular value `> 9/10` and operator norm
-`< 2` at every circle centre and every point of `B(j, 200ρ(j))`. -/
 theorem ClosedFamilyInstanceV4.gram_V4C {K : ℕ} {D : ClosedEarlyData}
     {T U : ClosedThresholdsV4 D} (h : ClosedStrategyBelowV4 T U.withGram_V4C)
     {R : ClosedRegisterV4 D T} {W : CompactCarrier.{u}}
@@ -237,7 +173,6 @@ theorem ClosedFamilyInstanceV4.gram_V4C {K : ℕ} {D : ClosedEarlyData}
   exact ⟨hG, tcp01_gram_display_V4C hγ, fun j hj x hx =>
     hG.singular_norm_V4C (by linarith) hj hx⟩
 
-/-- The same on every C14D instance. -/
 theorem ClosedFamilyInstanceC14DV4.gram_V4C {K : ℕ} {D : ClosedEarlyData}
     {T U : ClosedThresholdsV4 D} (h : ClosedStrategyBelowV4 T U.withGram_V4C)
     {R : ClosedRegisterV4 D T} {W : CompactCarrier.{u}}
@@ -253,10 +188,6 @@ theorem ClosedFamilyInstanceC14DV4.gram_V4C {K : ℕ} {D : ClosedEarlyData}
           ‖mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord F.family.toLocalChartFamily j hj) x w‖ < 2 :=
   F.toC14_VAL6.gram_V4C h
 
-/-- **Consumer: TCP01's Gram bound realized.** For every threshold strategy `U`, the complete C14D
-realization of `U` with the Gram cap gives a common strategy `T` such that at every register, on
-every member of the tail, the final family's circle coordinates satisfy the Gram form at `3γ` and
-the two downstream budgets. -/
 theorem exists_closed_realization_gram_V4C (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ x, 0 < x → 0 < A x) (Wseq : ℕ → CompactCarrier.{u})
     (gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier)

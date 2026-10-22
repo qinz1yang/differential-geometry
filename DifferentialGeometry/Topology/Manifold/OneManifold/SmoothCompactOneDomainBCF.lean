@@ -3,29 +3,6 @@ import DifferentialGeometry.Topology.Manifold.OneManifold.ImmersedParamBCF
 import DifferentialGeometry.Topology.Manifold.OneManifold.IntervalOrCircle
 import DifferentialGeometry.Topology.Manifold.OpenSubtypeDifferential
 
-/-!
-# Compact smooth one-dimensional domains: finitely many arcs AND loops (lane B-BCF134; D74-9, K0)
-
-Review 74, D74-9: the shared `K₃` kernel outputs a compact smooth one-dimensional domain of the base
-`Bs` WITH its circle components and finite component parametrizations; the closed route keeps whole
-circle components (ZSP04), the boundary route excludes them in its own binding
-(`no_closed_base_component_BCF`), never in the kernel.
-
-* `SmoothCompactOneDomain_BCF Bs`: a carrier `⊆ Bs`, finitely many smooth regular embedded arcs
-  `[0, 1] → H` and finitely many smooth regular `1`-periodic loops, pairwise disjoint, covering the
-  carrier; arc interiors and loop ranges are relatively open in `Bs`; the relative frontier of the
-  carrier in `Bs` is exactly the set of arc endpoints.
-* `exists_smoothCompactOneDomain_BCF`: a COMPACT `T` with a half-chart cover
-  (`HalfChartCover_BCF Bs T`) is the carrier of such a domain. Route: the half charts make `↥T` a
-  compact smooth one-manifold with boundary (`HalfChartAtlasBCF`); the tree's classification
-  `finite_connectedComponents_and_Icc_or_circle` gives finitely many components, each diffeomorphic
-  to `[0, 1]` or to the circle; the inclusion into `H` is an injective immersion
-  (`mfderiv_val_injective_BCF`), so the parametrizations are smooth and regular
-  (`ImmersedParamBCF`); interior points of the manifold are the relative interior points of `T` in
-  `Bs` (`isInteriorPoint_iff_BCF`).
-* `segmentDomain_BCF`: the inhabitant `[0, 1] ⊆ ℝ` (one arc, no loop).
--/
-
 set_option autoImplicit false
 
 open Set Function Filter Topology
@@ -37,17 +14,11 @@ namespace DifferentialGeometry.Topology
 
 variable {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
 
-/-- **A compact smooth one-dimensional domain of `Bs`** with finitely many arc AND loop components. -/
 structure SmoothCompactOneDomain_BCF (Bs : Set H) where
-  /-- The carrier. -/
   carrier : Set H
-  /-- The number of arc (interval) components. -/
   m : ℕ
-  /-- The number of loop (circle) components. -/
   l : ℕ
-  /-- The arcs, parametrized on `[0, 1]`. -/
   arc : Fin m → ℝ → H
-  /-- The loops, `1`-periodic. -/
   loop : Fin l → ℝ → H
   arc_smooth : ∀ k, ContDiffOn ℝ ∞ (arc k) (Icc 0 1)
   arc_injOn : ∀ k, InjOn (arc k) (Icc 0 1)
@@ -70,7 +41,6 @@ namespace SmoothCompactOneDomain_BCF
 
 variable {Bs : Set H} (D : SmoothCompactOneDomain_BCF Bs)
 
-/-- The carrier is compact. -/
 theorem isCompact_carrier_BCF : IsCompact D.carrier := by
   rw [D.carrier_eq]
   refine (isCompact_iUnion fun k => isCompact_Icc.image_of_continuousOn
@@ -78,14 +48,12 @@ theorem isCompact_carrier_BCF : IsCompact D.carrier := by
   rw [← (D.loop_periodic j).image_Icc one_pos 0]
   exact isCompact_Icc.image (D.loop_smooth j).continuous
 
-/-- Arc endpoints are distinct. -/
 theorem arc_zero_ne_one_BCF (k : Fin D.m) : D.arc k 0 ≠ D.arc k 1 := fun h =>
   zero_ne_one (D.arc_injOn k (left_mem_Icc.mpr zero_le_one) (right_mem_Icc.mpr zero_le_one) h)
 
 end SmoothCompactOneDomain_BCF
 
 omit [NormedSpace ℝ H] in
-/-- An open subset `Z` of `T` inside the relative interior of `T` in `Bs` is relatively open in `Bs`. -/
 theorem relOpen_of_subset_relInterior_BCF {Bs T : Set H} {Z : Set T} (hZ : IsOpen Z)
     (hrel : Subtype.val '' Z ⊆ Subtype.val '' interior (Subtype.val ⁻¹' T : Set Bs)) :
     ∃ G : Set H, IsOpen G ∧ G ∩ Bs = Subtype.val '' Z := by
@@ -114,7 +82,6 @@ section Components
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanHalfSpace 1) M]
   [IsManifold (𝓡∂ 1) ∞ M]
 
-/-- The interior points of `[0, 1]` (as a manifold with boundary) are the points of `(0, 1)`. -/
 theorem interior_Icc_BCF : (𝓡∂ 1).interior (Icc (0 : ℝ) 1) = {p | p.val ∈ Ioo (0 : ℝ) 1} := by
   ext p
   constructor
@@ -129,13 +96,11 @@ theorem interior_Icc_BCF : (𝓡∂ 1).interior (Icc (0 : ℝ) 1) = {p | p.val �
   · intro hp
     exact Icc_isInteriorPoint_interior hp
 
-/-- A component diffeomorphic to the circle has no boundary point. -/
 theorem boundary_eq_empty_of_circle_BCF {N : Type*} [TopologicalSpace N]
     [ChartedSpace (EuclideanHalfSpace 1) N] (ψ : Circle ≃ₘ⟮𝓡 1, 𝓡∂ 1⟯ N) :
     (𝓡∂ 1).boundary N = ∅ := by
   rw [← ψ.image_boundary (by simp), ModelWithCorners.Boundaryless.boundary_eq_empty, image_empty]
 
-/-- Under a diffeomorphism `[0, 1] ≃ N`, the boundary points of `N` are the images of `0` and `1`. -/
 theorem mem_boundary_iff_of_Icc_BCF {N : Type*} [TopologicalSpace N]
     [ChartedSpace (EuclideanHalfSpace 1) N]
     (φ : Icc (0 : ℝ) 1 ≃ₘ⟮𝓡∂ 1, 𝓡∂ 1⟯ N) {p : N} :
@@ -147,7 +112,6 @@ theorem mem_boundary_iff_of_Icc_BCF {N : Type*} [TopologicalSpace N]
   · intro h
     exact ⟨φ.symm p, h, by simp⟩
 
-/-- Under a diffeomorphism `[0, 1] ≃ N`, the interior points of `N` are the images of `(0, 1)`. -/
 theorem mem_interior_iff_of_Icc_BCF {N : Type*} [TopologicalSpace N]
     [ChartedSpace (EuclideanHalfSpace 1) N]
     (φ : Icc (0 : ℝ) 1 ≃ₘ⟮𝓡∂ 1, 𝓡∂ 1⟯ N) {p : N} :
@@ -159,15 +123,12 @@ theorem mem_interior_iff_of_Icc_BCF {N : Type*} [TopologicalSpace N]
   · intro h
     exact ⟨φ.symm p, h, by simp⟩
 
-/-- `projIcc 0 1 0 = ⊥` and `projIcc 0 1 1 = ⊤`. -/
 theorem projIcc_zero_one_BCF :
     projIcc (0 : ℝ) 1 zero_le_one 0 = ⊥ ∧ projIcc (0 : ℝ) 1 zero_le_one 1 = ⊤ :=
   ⟨Subtype.ext (by simp), Subtype.ext (by simp)⟩
 
 end Components
 
-/-- **The core of the shared `K₃` kernel (D74-9, K0)**: a compact `T` with a half-chart cover is the
-carrier of a compact smooth one-dimensional domain of `Bs`, with interval AND circle components. -/
 theorem exists_smoothCompactOneDomain_BCF {Bs T : Set H} (A : HalfChartCover_BCF Bs T)
     (hT : IsCompact T) : ∃ D : SmoothCompactOneDomain_BCF Bs, D.carrier = T := by
   classical
@@ -187,7 +148,6 @@ theorem exists_smoothCompactOneDomain_BCF {Bs T : Set H} (A : HalfChartCover_BCF
     change y ∈ connectedComponent (rep c) ↔ _
     rw [← ConnectedComponents.coe_eq_coe' (α := T), hrep c]
   have memU : ∀ y : T, y ∈ U (y : ConnectedComponents T) := fun y => (memU_iff _ y).mpr rfl
-  -- the inclusion of a component into `H` is an injective immersion
   have hval := contMDiff_val_BCF hA
   have hιs : ∀ c, ContMDiff (𝓡∂ 1) 𝓘(ℝ, H) ∞ (fun p : U c => ((p : T) : H)) := fun c =>
     hval.comp contMDiff_subtype_val
@@ -199,11 +159,9 @@ theorem exists_smoothCompactOneDomain_BCF {Bs T : Set H} (A : HalfChartCover_BCF
       change Injective (mfderiv (𝓡∂ 1) 𝓘(ℝ, H) ((Subtype.val : T → H) ∘ (Subtype.val : U c → T)) p)
       rw [h]
       exact mfderiv_val_injective_BCF hA p.val
-  -- interior points of `T` are relative interior points of `T` in `Bs`
   have hrelInt : ∀ y : T, y ∈ (𝓡∂ 1).interior T →
       (y : H) ∈ Subtype.val '' interior (Subtype.val ⁻¹' T : Set Bs) := fun y hy =>
     (isInteriorPoint_iff_BCF hA).mp hy
-  -- disjointness of components
   have hdisjU : ∀ c c' : ConnectedComponents T, c ≠ c' →
       Disjoint (Subtype.val '' (U c : Set T)) (Subtype.val '' (U c' : Set T)) := by
     intro c c' hcc'
@@ -212,7 +170,6 @@ theorem exists_smoothCompactOneDomain_BCF {Bs T : Set H} (A : HalfChartCover_BCF
     have hy'y : y' = y := Subtype.ext hyy'
     subst hy'y
     exact hcc' (((memU_iff c y').mp hy).symm.trans ((memU_iff c' y').mp hy'))
-  -- arc and loop components
   set P : ConnectedComponents T → Prop :=
     fun c => Nonempty (U c ≃ₘ⟮𝓡∂ 1, 𝓡∂ 1⟯ Icc (0 : ℝ) 1) with hP
   have hcirc : ∀ c, ¬ P c → Nonempty (Circle ≃ₘ⟮𝓡 1, 𝓡∂ 1⟯ U c) := fun c h =>
@@ -226,7 +183,6 @@ theorem exists_smoothCompactOneDomain_BCF {Bs T : Set H} (A : HalfChartCover_BCF
     (((φ (eA k)) (projIcc 0 1 zero_le_one t) : T) : H)
   let loop : Fin (Nat.card {c // ¬ P c}) → ℝ → H := fun j t =>
     (((ψ (eL j)) (AddCircle.diffeomorphCircle (t : AddCircle (1 : ℝ))) : T) : H)
-  -- images
   have harc_img : ∀ k, arc k '' Icc 0 1 = Subtype.val '' (U (eA k).1 : Set T) := by
     intro k
     ext y
@@ -279,7 +235,6 @@ theorem exists_smoothCompactOneDomain_BCF {Bs T : Set H} (A : HalfChartCover_BCF
       exact Set.notMem_empty _
     rw [ModelWithCorners.interior_open] at hp
     exact hp
-  -- the relative frontier
   have hfront : T \ Subtype.val '' interior (Subtype.val ⁻¹' T : Set Bs) =
       ⋃ k, ({arc k 0, arc k 1} : Set H) := by
     ext y
@@ -327,7 +282,6 @@ theorem exists_smoothCompactOneDomain_BCF {Bs T : Set H} (A : HalfChartCover_BCF
       refine ⟨((φ (eA k)) s : T).2, fun hrel => ?_⟩
       have hint := (isInteriorPoint_iff_BCF hA (y := ((φ (eA k)) s : T))).mpr hrel
       exact (𝓡∂ 1).disjoint_interior_boundary.ne_of_mem hint hpb rfl
-  -- the carrier
   have hcarrier : T = (⋃ k, arc k '' Icc 0 1) ∪ ⋃ j, range (loop j) := by
     ext y
     constructor

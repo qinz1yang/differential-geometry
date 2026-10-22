@@ -1,23 +1,18 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgerySmoothPatches
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryOrientation
 
-/-!
-The actual inverse signed seam coordinates have invertible differentials on both original sides,
-including the identified zero tori. Their tangent equivalence is the actual manifold derivative.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Topology TopologicalSpace
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
-open DifferentialGeometry.Topology.Manifold GC.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Topology.ThreeManifold.Seifert
 open scoped Manifold ContDiff
 
 universe u
 
-namespace GC.GraphManifold.TorusPairing
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.TorusPairing
 
 variable {C : CompactCarrier.{u}}
 
@@ -136,4 +131,4 @@ theorem surgerySeamInverseCoordinatesTangentEquiv_apply (P : TorusPairing C)
     P.surgerySeamInverseCoordinatesTangentEquiv hd j hx v =
       mfderiv C.model signedCollarModel (P.surgerySeamInverseCoordinates j) x v := rfl
 
-end GC.GraphManifold.TorusPairing
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.TorusPairing

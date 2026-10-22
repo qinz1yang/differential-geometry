@@ -6,7 +6,7 @@ set_option autoImplicit false
 open Set Filter
 open scoped Topology
 
-namespace GC.MetricGeometry.EscapingPoint
+namespace DifferentialGeometry.MetricGeometry.EscapingPoint
 
 abbrev Carrier (n : ℕ) := {x : ℝ // x ∈ ({0, (n : ℝ) + 1} : Set ℝ)}
 
@@ -119,4 +119,4 @@ theorem not_tendsto_ghDist_zero :
   have hNnonneg : (0 : ℝ) ≤ (N : ℝ) := Nat.cast_nonneg N
   linarith
 
-end GC.MetricGeometry.EscapingPoint
+end DifferentialGeometry.MetricGeometry.EscapingPoint

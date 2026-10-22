@@ -6,7 +6,7 @@ noncomputable section
 open Set Manifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.SmoothCutCapTransition
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.SmoothCutCapTransition
 
 universe u
 
@@ -190,4 +190,4 @@ theorem discardedDesc_preservesTangentOrientationAt_cap (b : {b : E.trace.tubes.
   · simp only [hside, ite_true, one_smul] at hres
     exact hres
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.SmoothCutCapTransition
+end DifferentialGeometry.RicciFlow.Surgery.Topology.SmoothCutCapTransition

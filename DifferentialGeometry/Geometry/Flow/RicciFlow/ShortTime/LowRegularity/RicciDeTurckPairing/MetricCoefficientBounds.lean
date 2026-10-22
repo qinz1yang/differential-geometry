@@ -11,7 +11,7 @@ set_option backward.isDefEq.respectTransparency false
 open Bundle Manifold DifferentialGeometry.Tensor0SBundle
 open scoped BigOperators Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 open DifferentialGeometry.Analysis (sq_add_sq_le_sq_add_of_nonneg)
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq)
@@ -37,7 +37,7 @@ open DifferentialGeometry.Analysis.Spectral (ccOperatorFieldComp operatorFieldCo
   riemannianFiberNormSq_ccTensor02Symm_zero_le_fibreSmall slotExtend
   ccTensor02Symm_eq_self)
 open DifferentialGeometry.Geometry.Connection (endoSlotZeroCcTensor slotInsertEndoCc)
-open DifferentialGeometry.PDE.DeTurck.RicciLinearization
+open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
 open DifferentialGeometry.Analysis.Spectral.DeTurck
 open DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
@@ -681,4 +681,4 @@ theorem exists_pureTrace_one_covariantJetNormSq_difference_bound
 
 end RicciDeTurckLowOrder
 
-end DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.RicciFlow.IntrinsicSpectral

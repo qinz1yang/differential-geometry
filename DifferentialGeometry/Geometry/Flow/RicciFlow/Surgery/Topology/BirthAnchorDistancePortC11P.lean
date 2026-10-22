@@ -1,22 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurvatureAtDistanceAnchor
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BirthTimeZeroBound
-
-/-!
-# O-CH11-FIX3 port of astra `BirthAnchorDistance`（`PortC11P`）
-
-来源：donor `DifferentialGeometry/Geometry/Flow/RicciFlow/Surgery/Topology/BirthAnchorDistance.lean`
-（Jui-Hui `chapter11-astra` @ `a73e4bdbfd`）。G5 落地 `BirthTimeZeroBound`（port + shim）后
-overlay 试编的两处失败都来自 shim 结构与 Lean 4.35 的名字解析（elaboration only；
-no statement / definition / proof idea altered）：
-* `open private RetainedCoreHistory.exists_birth_persistence_inputs_eventually from …` 的模块名
-  `BirthTimeZeroBound` → `BirthTimeZeroBoundPortC11P`（private 名字按声明所在模块 mangle，
-  shim 模块里没有它）；
-* 调用处写全名 `RetainedCoreHistory.exists_birth_persistence_inputs_eventually` 并补
-  `(ρb := ρb)`（短名不再解析到 opened private 声明；implicit `ρb` 不出现在该定理陈述里，
-  同 `BirthTimeZeroBoundPortC11P` 的修补）。
-
-原路径 `BirthAnchorDistance` 是只 import 本文件的 re-export shim。
--/
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BirthTimeZeroBoundPortC11P
 
 set_option autoImplicit false
 
@@ -25,7 +8,7 @@ noncomputable section
 open Set Function Filter
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 
@@ -153,10 +136,6 @@ private theorem eventually_incoming_scalar_le_at_normalized_distance_before_birt
     exact ⟨Ξ, hΞ, z₀, hinj, hz₀, hn, _, _, Q, τw, hτw, hcl⟩
 
 include hεcone hκ hρ hphi hinit hrec hq hbirth hne hpar hscale hpinch hslabs hnc in
-/-- Uniform scalar control at normalized distance on actual slices strictly
-before a nonzero birth. The constant is chosen before the negative time shift;
-the eventual index may depend on that shift. Earlier surgery births are
-included through right-time continuity of their actual outgoing metrics. -/
 theorem eventually_scalar_le_at_normalized_distance_before_birth :
     ∀ A Dd : ℝ, 0 < A → 0 < Dd → ∃ C : ℝ, 1 ≤ C ∧ ∀ s : ℝ, s < 0 → ∀ᶠ n in atTop,
       ∀ v : Icc (0 : ℝ) (H n).toHistory.horizon, (v : ℝ) = (t n : ℝ) + s / R n →
@@ -216,4 +195,4 @@ theorem eventually_scalar_le_at_normalized_distance_before_birth :
 
 end RetainedCoreHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

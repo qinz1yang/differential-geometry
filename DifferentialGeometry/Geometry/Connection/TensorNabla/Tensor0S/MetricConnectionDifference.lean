@@ -3,7 +3,7 @@ import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.Metri
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Integral.Connection
@@ -19,7 +19,6 @@ variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
 variable [SigmaCompactSpace M] [T2Space M]
-
 
 section Flux
 
@@ -95,7 +94,6 @@ theorem nabla2_metric1 (g₁ g₂ : SmoothRiemannianMetric I M) :
 
 end Parallel
 
-
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end

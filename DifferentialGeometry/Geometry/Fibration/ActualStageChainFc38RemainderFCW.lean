@@ -1,29 +1,15 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainFc38SaturationFCW
 import DifferentialGeometry.Geometry.Collapse.EdgeDisk.CompactEdgePiece
 
-/-!
-# FDC03: compactness of the remainder and the set-level (Last) / (LastFaces)
-
-Lane S-FC-WRAP2, group G6 (suffix `_FCW`). Blueprint `master207B.tex`, FDC03 (B:7285–7365):
-"Compactness of `M₃` follows from (Last)" and `M₂ = M^edge ∪ M₃`, `M^edge ∩ M₃` the relative
-frontier of `M^edge` in `M₂` (the identification of this frontier with `V_e` needs EDP05's charts
-and is NOT here).
-
-`Gaf02ChainEJA.fdc03_remainder_compact_FCW` (final family): for ZSP04's `K₃` and the actual `Z`,
-`M₁`, `M₂`, edge piece `A`, `M₃ = M₂ ∖ int_{M₂} A`: `M₂` and `M₃` are compact, and, if the edge
-piece `A` is compact (FDC02's compactness, the output of FC37), `M₂ = A ∪ M₃` and
-`A ∩ M₃ = frontier_{M₂} A`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
-open GC.Endpoint
+open DifferentialGeometry.Topology.ThreeManifold
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -47,8 +33,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
 
 namespace Gaf02ChainEJA
 
-/-- **Compactness of the remainder and the set-level (Last) / (LastFaces)** (see the module
-docstring). -/
 theorem fdc03_remainder_compact_FCW {cadj : ℝ}
     {P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM}

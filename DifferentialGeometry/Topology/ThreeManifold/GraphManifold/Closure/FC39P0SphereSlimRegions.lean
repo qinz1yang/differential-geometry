@@ -1,41 +1,17 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0SphereSlimSeam
 
-/-!
-# FC39 producer, packet P0 (gate 1): the regions `M₁`, `M₂` of the S³ data
-
-The slim-and-zero clauses of `JunctionsV2` (§5.7) for the S³ data (zero kind
-`FC39P0SphereZero.lean`, slim kind `FC39P0SphereSlim.lean`), stereographic height
-`q₀ = (r² − 4)/(r² + 4)`:
-
-* `sphere_regionM1`: `M₁ = W \ int(Z ∪ C) = {−15/17 ≤ q₀ ≤ 3/5}`;
-* `sphere_relInt_slim`: `int_{M₁} S = {−15/17 ≤ q₀ < −3/5}` (the relative interior, §5.7);
-* `sphere_regionM2`: `M₂ = M₁ \ int_{M₁} S = {−3/5 ≤ q₀ ≤ 3/5}`;
-* `sphere_slim_M2` (`slim_M2`: `S ∩ M₂` = the new ends), `sphere_shared_removed` (`shared_removed`:
-  the shared face lies in `int_{M₁} S`), `sphere_frontier_M2` (`frontier_M2`:
-  `frontier M₂ = ∂M₂`);
-* the derived interface of review 49 "the relative collar of a shared face is removed":
-  `sphereSharedSeam_slimSide_removed` (the slim side `s ∈ [0, 1)` of the seam collar lies in
-  `int_{M₁} S`) and `sphereSharedSeam_target_disjoint_M2` (the whole seam collar misses `M₂`).
-
-Tool: a point with `|q₀| < 1` is a limit of points with `q₀` slightly above and slightly below
-(radial path `t ↦ ambient(t y)` in the stereographic chart), `mem_closure_height_above` /
-`mem_closure_height_below`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open DifferentialGeometry.Topology.Manifold Manifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
-
-/-! ## Points of a level are limits from both sides -/
 
 theorem stereoHeight_lt_stereoHeight {a b : ℝ} (ha : 0 ≤ a) (hab : a < b) :
     (a - 4) / (a + 4) < (b - 4) / (b + 4) := by
@@ -46,7 +22,6 @@ theorem continuous_ambient_false : Continuous (cycleBallAmbient false) := by
   rw [← continuousOn_univ, ← cycleBallAmbient_source]
   exact (cycleBallAmbient false).contMDiffOn_toFun.continuousOn
 
-/-- The radial path through a point off the poles, with its height. -/
 theorem exists_radial_path {x : sphereW.Carrier} (hx : |sphereHeight x| < 1) :
     ∃ y : E3, y ≠ 0 ∧ cycleBallAmbient false y = x ∧
       ∀ t : ℝ, 0 ≤ t → sphereHeight (cycleBallAmbient false (t • y)) =
@@ -58,7 +33,6 @@ theorem exists_radial_path {x : sphereW.Carrier} (hx : |sphereHeight x| < 1) :
     norm_num at hx
   · rw [sphereHeight_ambient_false, norm_smul, Real.norm_eq_abs, abs_of_nonneg ht, mul_pow]
 
-/-- **A point with `|q₀| < 1` is a limit of points with `q₀` slightly above.** -/
 theorem mem_closure_height_above {x : sphereW.Carrier} (hx : |sphereHeight x| < 1) {c : ℝ}
     (hc : sphereHeight x < c) :
     x ∈ closure {z | sphereHeight x < sphereHeight z ∧ sphereHeight z < c} := by
@@ -90,7 +64,6 @@ theorem mem_closure_height_above {x : sphereW.Carrier} (hx : |sphereHeight x| < 
     exact (hq.eventually (gt_mem_nhds hc)).filter_mono nhdsWithin_le_nhds
   exact hev1.and hev2
 
-/-- **A point with `|q₀| < 1` is a limit of points with `q₀` slightly below.** -/
 theorem mem_closure_height_below {x : sphereW.Carrier} (hx : |sphereHeight x| < 1) {c : ℝ}
     (hc : c < sphereHeight x) :
     x ∈ closure {z | c < sphereHeight z ∧ sphereHeight z < sphereHeight x} := by
@@ -124,14 +97,11 @@ theorem mem_closure_height_below {x : sphereW.Carrier} (hx : |sphereHeight x| < 
     exact (hq.eventually (lt_mem_nhds hc)).filter_mono nhdsWithin_le_nhds
   exact hev2.and hev1
 
-/-- A point of an open set that is a limit of points of `B` meets `B` inside it. -/
 theorem not_mem_interior_of_mem_closure {X : Type*} [TopologicalSpace X] {A B : Set X} {x : X}
     (hx : x ∈ closure B) (hAB : Disjoint A B) : x ∉ interior A := by
   intro hint
   obtain ⟨z, hzA, hzB⟩ := mem_closure_iff.1 hx (interior A) isOpen_interior hint
   exact Set.disjoint_left.1 hAB (interior_subset hzA) hzB
-
-/-! ## `M₁` -/
 
 theorem sphere_zero_union :
     (⋃ i, range (sphereZeroDomains.piece i).map) ∪
@@ -199,15 +169,12 @@ theorem sphere_interior_zero :
       (fun x hx => show 3 / 5 ≤ sphereHeight x from le_of_lt hx))
       ((isOpen_lt hc continuous_const).union (isOpen_lt continuous_const hc))
 
-/-- **`M₁` of the S³ data** is the band `−15/17 ≤ q₀ ≤ 3/5`. -/
 theorem sphere_regionM1 :
     regionM1 sphereZeroDomains sphereCuspCores =
       {x | -15 / 17 ≤ sphereHeight x ∧ sphereHeight x ≤ 3 / 5} := by
   rw [regionM1, sphere_zero_union, sphere_interior_zero]
   ext x
   simp only [mem_compl_iff, mem_union, mem_ofPred_eq, not_or, not_lt]
-
-/-! ## The relative interior of `S` in `M₁` and `M₂` -/
 
 theorem sphereSlimPieces_union :
     sphereSlimPieces.union = {x | -15 / 17 ≤ sphereHeight x ∧ sphereHeight x ≤ -3 / 5} := by
@@ -220,7 +187,6 @@ theorem sphereSlimPieces_union :
   · intro h
     exact ⟨(0 : Fin 1), h⟩
 
-/-- **`int_{M₁} S` of the S³ data** is `−15/17 ≤ q₀ < −3/5`. -/
 theorem sphere_relInt_slim :
     relInt (regionM1 sphereZeroDomains sphereCuspCores) sphereSlimPieces.union =
       {x | -15 / 17 ≤ sphereHeight x ∧ sphereHeight x < -3 / 5} := by
@@ -253,7 +219,6 @@ theorem sphere_relInt_slim :
     rintro ⟨z, hz⟩ (hz' : sphereHeight z < -3 / 5)
     exact ⟨hz.1, hz'.le⟩
 
-/-- **`M₂` of the S³ data** is the band `−3/5 ≤ q₀ ≤ 3/5` (`1 ≤ r ≤ 4`). -/
 theorem sphere_regionM2 :
     regionM2 sphereSlimPieces = {x | -3 / 5 ≤ sphereHeight x ∧ sphereHeight x ≤ 3 / 5} := by
   rw [regionM2, sphere_relInt_slim, sphere_regionM1]
@@ -265,9 +230,6 @@ theorem sphere_regionM2 :
   · rintro ⟨h1, h2⟩
     exact ⟨⟨by linarith, h2⟩, fun _ => h1⟩
 
-/-! ## The `JunctionsV2` clauses of the slim and zero kinds -/
-
-/-- **`slim_M2` for the S³ data**: `S ∩ M₂` is the new end. -/
 theorem sphere_slim_M2 :
     sphereSlimPieces.union ∩ regionM2 sphereSlimPieces =
       ⋃ e : sphereSlimPieces.NewEnd, sphereSlimPieces.endSet e.1 := by
@@ -285,7 +247,6 @@ theorem sphere_slim_M2 :
     rw [he]
     norm_num
 
-/-- **`shared_removed` for the S³ data**: the shared face lies in `int_{M₁} S`. -/
 theorem sphere_shared_removed (σ : ActualSharedFace sphereSlimPieces) :
     sphereSlimPieces.endSet σ.1 ⊆
       relInt (regionM1 sphereZeroDomains sphereCuspCores) sphereSlimPieces.union := by
@@ -327,7 +288,6 @@ theorem sphere_interior_M2 :
   · exact interior_maximal (fun x hx => ⟨le_of_lt hx.1, le_of_lt hx.2⟩)
       ((isOpen_lt continuous_const hc).inter (isOpen_lt hc continuous_const))
 
-/-- **`frontier_M2` for the S³ data**: `frontier M₂ = ∂M₂ = {q₀ = ±3/5}`. -/
 theorem sphere_frontier_M2 :
     frontier (regionM2 sphereSlimPieces) = sphereSlimPieces.boundaryM2 := by
   have hc := contMDiff_sphereHeight.continuous
@@ -343,10 +303,6 @@ theorem sphere_frontier_M2 :
     · exact Or.inl h'.symm
   · rintro (h | h) <;> rw [h] <;> norm_num
 
-/-! ## The relative collar of the shared face is removed -/
-
-/-- **The slim side of the seam collar lies in `int_{M₁} S`** (the relative inward collar of the
-shared face is removed with it). -/
 theorem sphereSharedSeam_slimSide_removed (z : ClosureSphere.{0}) {s : ℝ} (hs : 0 ≤ s)
     (hs' : s < 1) :
     sphereSharedSeam.collar (z, s) ∈
@@ -362,7 +318,6 @@ theorem sphereSharedSeam_slimSide_removed (z : ClosureSphere.{0}) {s : ℝ} (hs 
   rw [sphere_relInt_slim]
   exact ⟨hS.1, by linarith⟩
 
-/-- **The whole seam collar misses `M₂`.** -/
 theorem sphereSharedSeam_target_disjoint_M2 :
     Disjoint sphereSharedSeam.collar.target (regionM2 sphereSlimPieces) := by
   rw [sphere_regionM2, Set.disjoint_left]
@@ -370,4 +325,4 @@ theorem sphereSharedSeam_target_disjoint_M2 :
   have := sphereHeight_le_of_mem_sharedSeam hx
   linarith
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

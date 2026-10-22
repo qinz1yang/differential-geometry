@@ -20,13 +20,12 @@ open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 private local instance {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s) :
     SigmaCompactSpace G.terminalRegularOpen := isSigmaCompact_iff_sigmaCompactSpace.mp
       (Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)
-
 
 private theorem exists_horn_cutoff_record_at_scale_of_prepared_history_of_fineCutNecks :
     ∃ (fixed : StaticCapScaffold) (recenterConstant : ℝ), 4 ≤ recenterConstant ∧
@@ -288,7 +287,7 @@ private theorem exists_horn_cutoff_record_at_scale_of_prepared_history_of_fineCu
     hprotected, hretained, hscale, hsource, hNrecord, hTube,
     ⟨Record, hRecordDelta, hRecordOrder, hRecordNeck, hRecordScale, hRecordWindows⟩, hvol, hcapNew⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end
 
@@ -297,13 +296,12 @@ open Set Function Manifold
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff NNReal
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 private local instance : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
 private local instance {Q : OrientedThreeStage.{u}} {a s : ℝ} (G : Q.IncomingSlab a s) :
     SigmaCompactSpace G.terminalRegularOpen := isSigmaCompact_iff_sigmaCompactSpace.mp
       (Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)
-
 
 private theorem exists_horn_cutoff_record_with_uniform_volume_debit_of_fineCutNecks
     (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) :
@@ -512,7 +510,7 @@ private theorem exists_horn_cutoff_record_with_uniform_volume_debit_of_fineCutNe
     (fun j b => ((records j).static b).window_smooth) hzero hmark P hε hεc hεcε hεc₀ hfine
     Q hbase hnominal hQlarge.le le_rfl
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end
 
@@ -521,9 +519,9 @@ open Set Function TopologicalSpace Manifold
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Topology.ThreeManifold.Surgery
 open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Manifold
-open DifferentialGeometry.PDE.RicciFlow.StandardCap DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.RicciFlow.StandardCap DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff Topology ENNReal NNReal
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 private local instance {P : OrientedThreeStage.{u}} {a s : ℝ}
     (G : P.IncomingSlab a s) : SigmaCompactSpace G.terminalRegularOpen :=
@@ -585,7 +583,7 @@ private theorem exists_poincareStandardDiscarded_of_retainedEvent_heq_of_spatial
     ((H.toHistory.event i).transition.toSmoothCutCapCompletion (hKboundary.mpr hBoundary))
   exact ⟨hKstd.mp hstd, hstd⟩
 
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open OneStepIncoming in
 theorem exists_horn_cutoff_record_with_uniform_volume_debit_of_spatiallyCanonical_of_fineCutNecks
@@ -858,6 +856,6 @@ theorem exists_horn_cutoff_record_with_uniform_volume_debit_of_spatiallyCanonica
   · rw [hpρ]
     exact (hρle D.endTime (D.startTime_nonneg.trans D.startTime_lt_endTime.le)).trans hρold
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end

@@ -159,7 +159,7 @@ private theorem conformal_diffSec
       mvfderiv (I := I) F y (Y y) • Z y + mvfderiv (I := I) F y (Z y) • Y y -
         g.inner y (Y y) (Z y) • gradFun g F y := by
   funext y
-  change PDE.DeTurck.connectionDifference (conformalMetricOfContDiff g F hF) g y (Z y) (Y y) = _
+  change RicciFlow.DeTurck.connectionDifference (conformalMetricOfContDiff g F hF) g y (Z y) (Y y) = _
   rw [connectionDifference_conformalMetricOfContDiff, g.symm y (Z y) (Y y)]
 
 private theorem inner_covDerivDiff_conformalMetric
@@ -173,7 +173,7 @@ private theorem inner_covDerivDiff_conformalMetric
       g.inner x (Y x) (Z x) * hessFun g F x (X x) w := by
   let : CompleteSpace E := FiniteDimensional.complete ℝ E
   have hA : CovariantDerivative.difference (LeviCivita (conformalMetricOfContDiff g F hF)) (LeviCivita g) =
-      PDE.DeTurck.connectionDifference (conformalMetricOfContDiff g F hF) g := rfl
+      RicciFlow.DeTurck.connectionDifference (conformalMetricOfContDiff g F hF) g := rfl
   rw [covDerivDiff, conformal_diffSec]
   simp only [hA, connectionDifference_conformalMetricOfContDiff, map_sub]
   rw [inner_cov_difference_field g F hF Y Z x (X x) w]
@@ -213,7 +213,7 @@ theorem metricRm04StdAt_conformalMetric_plane
   rw [inner_covDerivDiff_conformalMetric g F hF U V V x u,
     inner_covDerivDiff_conformalMetric g F hF V U V x u] at hi
   have hA : CovariantDerivative.difference (LeviCivita (conformalMetricOfContDiff g F hF)) (LeviCivita g) =
-      PDE.DeTurck.connectionDifference (conformalMetricOfContDiff g F hF) g := rfl
+      RicciFlow.DeTurck.connectionDifference (conformalMetricOfContDiff g F hF) g := rfl
   simp only [diffSec, hA, connectionDifference_conformalMetricOfContDiff, hU, hV] at hi
   have hq := quadratic_difference_inner g F x u v
   dsimp only at hq

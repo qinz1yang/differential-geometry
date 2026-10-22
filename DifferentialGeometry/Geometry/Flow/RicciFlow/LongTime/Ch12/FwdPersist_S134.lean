@@ -2,32 +2,23 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HShiftReduce_S
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.BufferLowCurv_S77
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SliceKernelInputs_S53
 
-/-!
-# CH12-S134, group 1: forward persistence of the scalar curvature along a trace (the P2 half of hbirth)
-
-`fwd_scalar_lower_S134`: along any `BackwardPointTrace` `A` of a point `y` of the slice stage back to a stage
-`first`, P2 above a threshold `q₀ ≥ neckRadius(s.time)⁻²` gives
-`(max q₀ R(y))⁻¹ ≤ (max q₀ R(A.point first))⁻¹ + Ctime (s.time - time first)` (reciprocal form, forward direction).
-`maxlower_S134` turns it into `R(birth)/(1 + Ctime R(birth) age) ≤ max q₀ R(y)`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+  DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
   DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Topology.Manifold DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff ENNReal NNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ}
 
-theorem fwd_scalar_lower_S134 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
+theorem fwd_scalar_lower_S134 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (s : RegularSlice F.observation) (Ctime : ℝ≥0) (hP2 : P2_O2 Hp Ctime) {q₀ : ℝ} (hq₀ : 0 < q₀)
     (hq : (Hp.parameters.neckRadius s.time ^ 2)⁻¹ ≤ q₀)
     (first : Fin ((sliceHistoryR_O3 F s).eventCount + 1))
@@ -67,7 +58,6 @@ theorem fwd_scalar_lower_S134 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
   have h' := (abs_le.mp h).1
   linarith only [h']
 
-/-- Real core: `M_b⁻¹ ≤ M_a⁻¹ + C T` (`M = max q₀ ·`), `0 < a`, `a T ≤ 1` give `a/(1+C) ≤ max q₀ b`. -/
 theorem maxlower_S134 {q₀ a b C T : ℝ} (ha : 0 < a) (hq₀ : 0 < q₀) (hC : 0 ≤ C)
     (haT : a * T ≤ 1) (h : (max q₀ b)⁻¹ ≤ (max q₀ a)⁻¹ + C * T) :
     a / (1 + C) ≤ max q₀ b := by
@@ -82,4 +72,4 @@ theorem maxlower_S134 {q₀ a b C T : ℝ} (ha : 0 < a) (hq₀ : 0 < q₀) (hC :
   rw [h3]
   exact inv_le_of_inv_le₀ hM h2
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

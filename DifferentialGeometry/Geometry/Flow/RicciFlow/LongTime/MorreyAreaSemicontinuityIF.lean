@@ -2,34 +2,14 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ExteriorDiskFlow
 import DifferentialGeometry.Geometry.MinimalSurface.WeakDiskTransportK8
 import DifferentialGeometry.Geometry.MinimalSurface.MorreyLeastAreaSmoothAT
 
-/-!
-# IMS08′（Route W）：constrained Morrey 面积的单侧半连续性 ⇐ 显式 transport 数据（O-IFACE G1）
-
-设计见 `docs/geometrization/chapter8/design-IFACE-K-transport-20261006.md` §A（rev2：光滑类 + region）。
-竞争类（与 `morreyLeastAreaS` 逐字一致）：`DiskSmoothUpToBoundary v ∧ DiskWeakJordanTrace (γ t) v ∧
-range v ⊆ W t`。对一般函数 `A : ℝ → ℝ` 只用下确界性质 `hA_le`（`A t ≤` 每个竞争者的面积）。
-
-* `le_mul_of_smoothTransport_IF`（单对 kernel）：时刻 `s` 的竞争者 `v`（`area v ≤ A s`）落在开集 `K`
-  里，`φ : M s → M t` 满足 TPW（`K` 上 `C^∞`、`MapsTo φ (K ∩ W s) (W t)`、`φ ∘ γ_s = γ_t`、
-  `φ^* g_t ≤ c · g_s` on `K`）⇒ `A t ≤ c * A s`。证明：S-A14-KERNEL 的
-  `smoothCompetitor_transport_K8`。
-* `left_comparison_of_transport_IF`：HT-L ⇒ 乘法形式的 left lower semicontinuity
-  （`s ↑ t₀` 时 `A t₀ ≤ e^ε A s`）；`right_comparison_of_transport_IF`：HT-R ⇒ 乘法形式的
-  right upper semicontinuity（`s ↓ t₀` 时 `A s ≤ e^ε A t₀`）。
-* Consumer：`morreyAreaS_left_comparison_IF`，`A` 取 `morreyLeastAreaS` 的流版本。
-
-`K` 只出现在 transport 数据里：surgery 时刻的左侧取 survivor domain 的开集，其余取 `univ`。
-不引入新结构 / 新 Prop。
--/
-
 set_option autoImplicit false
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology Set
+open DifferentialGeometry.RicciFlow.Surgery.Topology Set
 open scoped Manifold ContDiff
 
-namespace GC.LongTime
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -39,8 +19,6 @@ variable {P : OrientedThreeStage.{u}} {g : P.Metric} (O : ObservationTower P g)
   (W : (t : ℝ) → Set (postStage O t).Carrier) (T : ℝ)
   (γ : (t : ℝ) → T ≤ t → freeLoop (postStage O t).Carrier) (A : ℝ → ℝ)
 
-/-- 单对 kernel：时刻 `s` 的一个竞争者（面积 `≤ A s`、range 在开集 `K` 里）沿 `K` 上的
-transport `φ` 送到时刻 `t`，得到 `A t ≤ c * A s`。 -/
 theorem le_mul_of_smoothTransport_IF {s t : ℝ} (hs : T ≤ s) (ht : T ≤ t)
     (hA_le : ∀ v : C(closedDisk, (postStage O t).Carrier),
       DiskSmoothUpToBoundary (E := EuclideanSpace ℝ (Fin 3)) v →
@@ -63,8 +41,6 @@ theorem le_mul_of_smoothTransport_IF {s t : ℝ} (hs : T ≤ s) (ht : T ≤ t)
     _ ≤ c * riemannianDiskArea (postMetric O s) v := harea
     _ ≤ c * A s := mul_le_mul_of_nonneg_left hvA hc.le
 
-/-- HT-L ⇒ left lower semicontinuity（乘法形式）：`s ↑ t₀` 时 `A t₀ ≤ e^ε A s`。
-这是唯一需要 `K ≠ univ` 的 transport（surgery 时刻的 pre-surgery 一侧）。 -/
 theorem left_comparison_of_transport_IF
     (hA_le : ∀ (t : ℝ) (ht : T ≤ t) (v : C(closedDisk, (postStage O t).Carrier)),
       DiskSmoothUpToBoundary (E := EuclideanSpace ℝ (Fin 3)) v →
@@ -92,8 +68,6 @@ theorem left_comparison_of_transport_IF
   exact le_mul_of_smoothTransport_IF O W T γ A hs ht₀ (hA_le t₀ ht₀) (Real.exp_pos ε)
     v hvs hv hvW hvA φ hK hvK hφ hW hγ hmetric
 
-/-- HT-R ⇒ right upper semicontinuity（乘法形式）：`s ↓ t₀` 时 `A s ≤ e^ε A t₀`。
-在 HG14 off-countable 变体里只在 event 时刻用；post-surgery stage 上 `K = univ` 可取。 -/
 theorem right_comparison_of_transport_IF
     (hA_le : ∀ (t : ℝ) (ht : T ≤ t) (v : C(closedDisk, (postStage O t).Carrier)),
       DiskSmoothUpToBoundary (E := EuclideanSpace ℝ (Fin 3)) v →
@@ -130,9 +104,6 @@ variable {P : OrientedThreeStage.{u}} {g : P.Metric} (O : ObservationTower P g)
   (W : (t : ℝ) → Set (postStage O t).Carrier) (T : ℝ)
   (γ : (t : ℝ) → T ≤ t → freeLoop (postStage O t).Carrier)
 
-/-- Consumer：`A` 取 `morreyLeastAreaS` 的流版本（`t < T` 时取 `0`），下确界性质由
-`morreyLeastAreaS_le` 给出；HT-L（竞争者面积 `≤ morreyLeastAreaS`）⇒ left lower
-semicontinuity of `morreyLeastAreaS`。 -/
 theorem morreyAreaS_left_comparison_IF
     (hL : ∀ (t₀ : ℝ) (ht₀ : T ≤ t₀), ∀ ε > (0 : ℝ), ∃ δ > (0 : ℝ),
       ∀ (s : ℝ) (hs : T ≤ s), t₀ - δ < s → s < t₀ →
@@ -176,4 +147,4 @@ theorem morreyAreaS_left_comparison_IF
 
 end Consumer
 
-end GC.LongTime
+end DifferentialGeometry.RicciFlow.LongTime

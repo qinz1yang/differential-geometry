@@ -2,13 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.Spli
 import DifferentialGeometry.Geometry.Metric.Pullback.FiniteRegularityProof
 import DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.CoerciveInverseRegularity
 
-/-!
-# Finite regularity of the actual splitting frame
-
-The original metric and coordinate differential determine the frame in each native tangent
-trivialization. The local metric inverse retains that same frame at every base point.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -28,7 +21,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [CompleteSpace M] {r : ℕ∞}
   {F Y : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
   [MetricSpace Y]
-
 
 local instance frameRegularityComplete : CompleteSpace E := FiniteDimensional.complete ℝ E
 

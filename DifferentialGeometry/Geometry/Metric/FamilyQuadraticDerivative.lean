@@ -1,8 +1,6 @@
 import DifferentialGeometry.Geometry.Metric.FamilySectionPairing
 import DifferentialGeometry.Geometry.Metric.ParameterDerivative
 
-
-
 noncomputable section
 
 open Set Function Bundle Manifold DifferentialGeometry
@@ -13,8 +11,6 @@ namespace DifferentialGeometry.Geometry
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
-
-
 
 theorem contMDiffAt_metricFamilyQuadratic
     {D : RealTimeInterval} {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
@@ -30,8 +26,6 @@ theorem contMDiffAt_metricFamilyQuadratic
       (fun q : ℝ × TangentBundle 𝓘(ℝ, E) M => TotalSpace.mk' E q.2.proj q.2.2) (t, p) := by
     exact contMDiffAt_snd
   exact contMDiffAt_metricFamilySectionPairing hG contMDiffAt_fst hbase ht hV hV
-
-
 
 theorem continuousAt_metricFamilyQuadratic_deriv
     {D : RealTimeInterval} {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M}

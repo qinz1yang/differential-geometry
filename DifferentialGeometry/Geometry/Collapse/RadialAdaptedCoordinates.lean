@@ -2,13 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.RankOneAdaptedCoordinates
 import DifferentialGeometry.Geometry.Comparison.AdaptedCoordinateTransfer
 import DifferentialGeometry.Geometry.Operator.Gradient.LipschitzBound
 
-/-!
-# Calibrated comparison with the prescribed radial coordinate
-
-All directional estimates use actual minimizing inward prefixes for the
-original distance function, and ambient distances on the same unit ball.
--/
-
 set_option autoImplicit false
 
 noncomputable section

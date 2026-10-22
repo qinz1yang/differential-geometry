@@ -12,7 +12,7 @@ open DifferentialGeometry.Topology.Handle (chartedSpaceOfHomeomorph isManifoldOf
   contMDiff_homeomorph_symm_of_chartedSpaceOfHomeomorph)
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 private theorem exists_ambient_spherical_region {P : OrientedThreeStage.{u}}
@@ -93,11 +93,10 @@ private theorem exists_ambient_spherical_region {P : OrientedThreeStage.{u}}
     change (D.symm (sphere (label.symm (label i)) y)).val = _
     rw [label.symm_apply_apply, hval]
 
-
 namespace OrientedThreeStage.IncomingSlab
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 variable {P : OrientedThreeStage.{u}} {a s : ℝ} {G : P.IncomingSlab a s}
 
@@ -182,9 +181,9 @@ theorem TerminalLimitMetric.exists_smoothSphericalRegion_terminal_component
 
 end OrientedThreeStage.IncomingSlab
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 theorem exists_smoothSphericalRegion_of_isOpen_isCompact_isConnected
@@ -232,4 +231,4 @@ theorem exists_smoothSphericalRegion_of_isCompact_connectedComponent
     (isConnected_connectedComponent.image Subtype.val continuous_subtype_val.continuousOn)
 
 end OrientedThreeStage.IncomingSlab
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -1,24 +1,12 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.LensGluing
 
-/-!
-# A raw graph presentation of the lens spaces
-
-For `p ≥ 1` and `q` coprime to `p`, the lens space `L(p, q)` of `lensSpaceFormGroup p q hpq` is the
-union of the images of the two solid tori `‖z₁‖ ≤ ‖z₂‖` and `‖z₂‖ ≤ ‖z₁‖` of the three-sphere.
-Each is a solid torus (`TwistedCover.pieceDiffeo`), the trivial circle bundle over the closed
-disc, and they are glued along their boundary tori by the linear map `lensMatching` with matrix
-`!![-q, a; p, b]`, `a p + b q = 1`, in their disc and circle coordinates. This gives the raw graph
-presentation `lensSpaceRawGraphPresentation p q hpq` with two pieces, one pairing torus and no
-external tori, the same shape as the presentation of the three-sphere.
--/
-
 set_option autoImplicit false
 noncomputable section
 open Set Function Metric Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 namespace TwistedCover
 
@@ -349,7 +337,7 @@ def lensInteriorDiffeomorph :
     (contMDiff_lensInteriorBackward_val p q hpq)
 
 def lensSpaceRawGraphPresentation :
-    RawGraphPresentation (NoCuts.carrier (GC.Seifert.lensSpaceFormGroup p q hpq).manifold) where
+    RawGraphPresentation (NoCuts.carrier (DifferentialGeometry.Topology.ThreeManifold.Seifert.lensSpaceFormGroup p q hpq).manifold) where
   cutCarrier := lensCutCarrier p q hpq
   components := lensComponents p q hpq
   fibration := lensFibration p q hpq
@@ -378,10 +366,10 @@ def lensSpaceRawGraphPresentation :
   seam_source _ := rfl
   seam_zero _ t := ((lensLeftCover p q hpq).torusPoint_val t).symm
   seam_positive _ t s hs hs1 :=
-    (lensFold_lensRightCollar p q hpq (t, halfPoint s hs) hs1).symm
+    (lensFold_lensRightCollar p q hpq (t, halfSpacePoint s hs) hs1).symm
   seam_negative _ t s hs hs1 := by
     change (lensLeftCover p q hpq).seamMap (t, s) =
-      (lensLeftCover p q hpq).seamMap (t, -(halfPoint (-s) (neg_nonneg.mpr hs)).val 0)
+      (lensLeftCover p q hpq).seamMap (t, -(halfSpacePoint (-s) (neg_nonneg.mpr hs)).val 0)
     rw [halfPoint_val_zero, neg_neg]
   seam_interior _ _ _ := BoundarylessManifold.isInteriorPoint
   seam_disjoint i j h := (h (Subsingleton.elim i j)).elim
@@ -413,7 +401,7 @@ theorem lensSpaceRawGraphPresentation_matching (t : Torus) :
 
 theorem lensSpaceRawGraphPresentation_matching_eq :
     (lensSpaceRawGraphPresentation p q hpq).pairing.matching (0 : Fin 1) =
-      GC.Seifert.linearTorusDiffeomorph (lensMatrixUnit p q hpq) := rfl
+      DifferentialGeometry.Topology.ThreeManifold.Seifert.linearTorusDiffeomorph (lensMatrixUnit p q hpq) := rfl
 
 omit [NeZero p] in
 theorem lensMatrixUnit_val :
@@ -455,4 +443,4 @@ theorem lensSpaceRawGraphPresentation_one_one_shape :
       (lensSpaceRawGraphPresentation 1 1 isCoprime_one_left).externalCount = 0 :=
   ⟨rfl, rfl, rfl⟩
 
-end GC.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

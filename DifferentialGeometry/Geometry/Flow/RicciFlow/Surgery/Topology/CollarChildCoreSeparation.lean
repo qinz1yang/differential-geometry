@@ -3,7 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Comparison
 open Set Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -41,7 +41,6 @@ theorem collarMap_notMem_childCore_range_of_recenter_mem_removedBand
       _ = x.1.1 := hx1.symm
   exact x.1.2 (Set.mem_iUnion.mpr ⟨b.1.1.1, hrem⟩)
 
-
 theorem collarMap_mem_childCore_range_imp_eq_zero_of_delta_inv_le_two
     (b : G.ChildBoundary c) (y : Sphere 2) (t : ↑(Icc (G.comparisonLevel c b) 0))
     (hδ : ((G.static b.1).delta)⁻¹ ≤ 2)
@@ -60,4 +59,4 @@ theorem collarMap_mem_childCore_range_imp_eq_zero_of_delta_inv_le_two
 
 end GeometricCutoffRecord
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

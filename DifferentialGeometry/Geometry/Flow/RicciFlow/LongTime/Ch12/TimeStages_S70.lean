@@ -3,24 +3,13 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.FirstFailure_S
 
 set_option autoImplicit false
 
-/-!
-# CH12-S70 / G1d: the active stage as a function of the real time (case split of the closed / open steps)
-
-* `actS_time_le_S70`, `le_actS_S70`, `actS_mono_S70`: the clamped `activeStage` for `r ∈ [0, horizon]`;
-* `actS_eq_left_or_event_S70`: at `s > 0`, either `s` is an event time (`time (actS s) = s`) or the active
-  stage is constant on a left neighbourhood `[s - ε, s]` (closed step at regular times);
-* `exists_actS_eq_right_S70`: for `s < horizon` the active stage is constant on a right neighbourhood
-  `[s, s + ε]` (open step; uses `exists_no_event_in_Ioo_S56`);
-* `exists_succ_of_time_actS_S70`: an event time `s > 0` (no range hypothesis) is `time i.succ` with `actS s = i.succ`.
--/
-
 noncomputable section
 
 open Set Filter Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
+  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -74,4 +63,4 @@ theorem exists_succ_of_time_actS_S70 (K : ObservedHistory.{u}) {s : ℝ} (hs0 : 
     exact hs0.ne h
   exact ⟨(actS_S70 K s).pred hne, (Fin.succ_pred _ _).symm⟩
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

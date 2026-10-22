@@ -2,10 +2,9 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.Uppe
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Hamilton.LinearCutoffIndex
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Ray.AdaptedFrame
 
-
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle Set
 open DifferentialGeometry.Geometry.Curvature
@@ -158,4 +157,4 @@ theorem exists_contMDiffOn_lCost_upper_support_hess_trace_le_hamilton
   exact ⟨P, Omega, hOmega, hsegment, hPsm, hDP, hON,
     U, hUopen, hyU, F, hFsm, hcontact, hupper, htrace⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

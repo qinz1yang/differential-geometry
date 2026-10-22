@@ -1,35 +1,15 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgePiecesFD4
 
-/-!
-# FDC04, clause "horizontal edge disks" (G2)
-
-Lane S-FDC04 (`_FD4`), group G2. Blueprint `master207B.tex`, FDC04 (B:7367-7435): "Every horizontal
-edge disk is a whole `f₂` fiber in one component of `∂M₂`, hence in an actual zero or slim
-boundary by (RF) and EDP05. Distinct disks are disjoint as fibers. Their boundary circles are the
-actual vertical-circle fibers by EDP06." With `H = ∂M₂ ∩ X₂` (the horizontal face of (EF)), `D(y)`
-the whole low fibre `{π₂E = π₂E y, T ≤ 4Δ}` of EDP04 and `R(y)` its rim `{π₂E = π₂E y, T = 4Δ}`:
-
-* `edge_horizontal_disks_FD4`, for the admissible `K₃, D₃` and `hcpt` (FDC02's compactness, the
-  tail of G3 discharges it): (a) over every `y ∈ H` the fibre `D(y)` is the image of a smooth
-  embedding of the closed 2-disk whose boundary circle is exactly `R(y)` (EDP04, whole disk with
-  its rim); (b) `D(y) ⊆ H` (`edge_frontier_H_EFE`: `H = f₂⁻¹(∂C₂) ∩ X₂`, so the whole disk lies in
-  `∂M₂`); (c) `H ⊆ M^edge`; (d) two disks are equal or disjoint (fibres of `π₂E`); (e) `D(y)` lies
-  in the ONE component of `∂M₂` through `y` (connectedness of the disk); (f) `H = ⋃_{y ∈ H} D(y)`.
-  NOT here: that the disk lies in a single zero face or slim fibre (`edge_disk_in_face_EFE`, group
-  G11 of S-EDP-FDC4: not delivered when this file was written) and that `R(y)` is an `E`-fibre of
-  the circle region (EDP06, `edp06_rim_eq_whole_fibre_EFE`, its own row).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Topology
-open GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -62,27 +42,23 @@ variable {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3} {cadj : ℝ}
   {P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
     T V vs ζ Λz oM}
 
-/-- The horizontal face `H = ∂M₂ ∩ X₂` of (EF) (low part of the edge source). -/
 abbrev edgeHorizontal_FD4
     (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
     (K₃ : SmoothCompactOneDomain_BCF C.slimBs_ZSP35) (Δ : ℝ) : Set X :=
   frontier (C.edgeM2_EFE K₃) ∩ Subtype.val '' {x : C.edgeSource_EFE | C.edgeHeight_EFE x ≤ 4 * Δ}
 
-/-- The whole low fibre `D(y) = {π₂E = π₂E y, T ≤ 4Δ}` through `y`. -/
 abbrev edgeDisk_FD4
     (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
     (Δ : ℝ) (y : X) : Set X :=
   {z | C.toGaf02ChainE.cutQ_R74 1 z = C.toGaf02ChainE.cutQ_R74 1 y ∧
     C.toGaf02ChainE.edgeHeightGlobal_EFE z ≤ 4 * Δ}
 
-/-- The rim `R(y) = {π₂E = π₂E y, T = 4Δ}` of the disk through `y`. -/
 abbrev edgeRim_FD4
     (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
     (Δ : ℝ) (y : X) : Set X :=
   {z | C.toGaf02ChainE.cutQ_R74 1 z = C.toGaf02ChainE.cutQ_R74 1 y ∧
     C.toGaf02ChainE.edgeHeightGlobal_EFE z = 4 * Δ}
 
-/-- **The horizontal edge disks** (see the module docstring). -/
 theorem edge_horizontal_disks_FD4
     (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
     (A : SmoothStageBasesOn74 C.toChain)
@@ -128,14 +104,12 @@ theorem edge_horizontal_disks_FD4
     hKs hKF hDreg hdD hcpt
   have hHeq : C.edgeHorizontal_FD4 K₃ Δ = Subtype.val '' {x : C.edgeSource_EFE |
       C.edgeHeight_EFE x ≤ 4 * Δ ∧ C.edgeProj_EFE x ∈ frontier (C.edgeC2_EFE K₃)} := hH
-  -- every point of `H` is a source point over a frontier point of `C₂`
   have hpt : ∀ y ∈ C.edgeHorizontal_FD4 K₃ Δ, ∃ x : C.edgeSource_EFE, (x : X) = y ∧
       C.edgeHeight_EFE x ≤ 4 * Δ ∧ C.edgeProj_EFE x ∈ frontier (C.edgeC2_EFE K₃) := by
     intro y hy
     rw [hHeq] at hy
     obtain ⟨x, hx, rfl⟩ := hy
     exact ⟨x, rfl, hx.1, hx.2⟩
-  -- the whole disk through a source point
   have hdisk : ∀ (x : C.edgeSource_EFE), C.edgeDisk_FD4 Δ (x : X) =
       Subtype.val '' {x' : C.edgeSource_EFE | C.edgeProj_EFE x' = C.edgeProj_EFE x ∧
         C.edgeHeight_EFE x' ≤ 4 * Δ} := fun x =>
@@ -164,7 +138,7 @@ theorem edge_horizontal_disks_FD4
       hσc hb hγc hγc1 hβc1 hw
     exact ⟨φ, hφ, hr, hrim⟩
   refine ⟨hdiskmap, hdisk_sub, ?_, ?_, ?_, ?_⟩
-  · -- `H ⊆ M^edge` (saturation of E1 and closedness of `C₂`)
+  ·
     intro y hy
     obtain ⟨x, rfl, hxT, hxf⟩ := hpt y hy
     have hsat : C.edgeA_FD4 K₃ Δ = Subtype.val '' {x : C.edgeSource_EFE | C.edgeProj_EFE x ∈

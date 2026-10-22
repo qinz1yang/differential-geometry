@@ -1,17 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.ParabolicTerminalBallFlow_P6L
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.HistorySurvivorIncomingCurvatureWindow_P6WA
 
-/-!
-# L6-B 叶子窗口版：`ParabolicTerminalBallFlow:461/561` 的时间窗形（`_P6WA`）
-
-P6WIN 接口约定：`hbound` / `hfinal` 加 guard `c ≤ t →`，`hpinch` / `hpinchFinal` 取
-`Ico … ∩ Ici c`，调 `HSICl:135` 的窗口版 `…_window_P6WA`。
-* `PTBF:108`（`exists_parabolically_controlled_incoming_terminal_ball`）：窗口起点 `c` 为参数，
-  `c < s` 由 `hwindow : ρ ^ 2 ≤ s - c` 与 `ρ > 0` 内部得出（陈述仍保留 `hcs : c ≤ s`）；
-* `PTBF:222`（`…_radius`）：窗口起点即 `s - θ / Q`（guard `s - θ / Q ≤ t`，`Ici (s - θ / Q)`）。
-结论逐字，证明体照抄 `_P6L`。consumer：`_P6L`（无 guard、`Ico`）由窗口版推回。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -19,10 +8,8 @@ open Set
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff ENNReal NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
-/-- **`_P6WA` 私有副本**：原 private `Perelman.exists_uniform_pinching_test_radius`
-（`ParabolicTerminalBallFlow:186`），陈述与证明逐字。 -/
 private theorem exists_uniform_pinching_test_radius_window_P6WA {Phi : ℝ → ℝ}
     (hPhi : AdmissiblePinchingFunction Phi) {θ : ℝ} (hθ : 0 < θ) :
     ∃ α : ℝ, 0 < α ∧ α ≤ 1 ∧ α ^ 2 ≤ θ ∧
@@ -72,7 +59,7 @@ private theorem exists_uniform_pinching_test_radius_window_P6WA {Phi : ℝ → �
     _ = (α ^ 2 * B) ^ 2 := heq
     _ ≤ 1 := by nlinarith [mul_nonneg (sq_nonneg α) hB.le]
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 noncomputable section
 open Set
@@ -80,7 +67,7 @@ open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff ENNReal NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 variable (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
@@ -103,10 +90,6 @@ private local instance (K : Set G.terminalRegularOpen) :
     (Geometry.isSigmaCompact_of_isOpen ThreeModel
       (H.backwardSurvivorIncomingFootprint first last hle G K).isOpen)
 
-/-- **`_window_P6WA`**：`_P6L` 的时间窗版；原
-`ObservedHistory.exists_parabolically_controlled_incoming_terminal_ball`
-（`ParabolicTerminalBallFlow:461`）。改动：`hbound`/`hfinal` 加 guard `c ≤ t`，pinching 取
-`Ico … ∩ Ici c`。结论逐字。 -/
 theorem exists_parabolically_controlled_incoming_terminal_ball_window_P6WA
     (hinit : G.flow.base.metric (H.time last) = H.initialMetric last)
     (x : G.terminalRegularOpen) {r : ℝ} (hr : 0 < r)
@@ -217,11 +200,6 @@ theorem exists_parabolically_controlled_incoming_terminal_ball_window_P6WA
   exact ⟨p, S, hp, hrange, hsol, hterminal, hslabs, hlast,
     B, rfl, rfl, htest, rfl, himage, hvolume, hcompact' ρ hρr⟩
 
-
-/-- **`_window_P6WA`**：`_P6L` 的时间窗版；原
-`ObservedHistory.exists_uniform_parabolically_controlled_incoming_terminal_ball_radius`
-（`ParabolicTerminalBallFlow:561`）。改动：guard `s - θ / Q ≤ t`，pinching 取 `Ici (s - θ / Q)`。
-结论逐字。 -/
 theorem exists_uniform_parabolically_controlled_incoming_terminal_ball_radius_window_P6WA
     {Phi : ℝ → ℝ} (hPhi : Perelman.AdmissiblePinchingFunction Phi)
     {θ : ℝ} (hθ : 0 < θ) :
@@ -301,20 +279,8 @@ theorem exists_uniform_parabolically_controlled_incoming_terminal_ball_radius_wi
     hinit x hr hcompact U hKU hq hqQ hPhi hbound hfinal hpinch hpinchFinal hscalar htrace hc hcs
     htime' hrho hradius hwindow (hchoice Q hQ).2
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-universe u in
-open ObservedHistory in
-/-- consumer：`_P6L`（`PTBF:461`）由窗口版丢 guard 推出。 -/
-example : type_of% @exists_parabolically_controlled_incoming_terminal_ball_P6L.{u} := by
-  intro H first last hle s G L hinit x r hr hcompact U hKU q Q C hq hqQ Phi hPhi hbound hfinal
-    hpinch hpinchFinal hscalar htrace c hc hcs htime ρ hρ hρr hwindow hscale
-  exact H.exists_parabolically_controlled_incoming_terminal_ball_window_P6WA first last hle G L
-    hinit x hr hcompact U hKU hq hqQ hPhi (fun j hf hl z hz A t ht _ => hbound j hf hl z hz A t ht)
-    (fun y hy t ht _ => hfinal y hy t ht)
-    (fun j hf hl t ht x => hpinch j hf hl t ht.1 x) (fun t ht x => hpinchFinal t ht.1 x) hscalar
-    htrace hc hcs htime hρ hρr hwindow hscale
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

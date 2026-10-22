@@ -3,18 +3,11 @@ import DifferentialGeometry.Geometry.Collapse.BoundaryScale.BoundaryChartDistanc
 import DifferentialGeometry.Geometry.Collapse.BoundaryScale.BoundaryHalfBallMeasure
 import DifferentialGeometry.Geometry.Collapse.BoundaryScale.FirstScaleInterior
 
-/-!
-# Small boundary balls on an actual compact carrier
-
-Metric-normalized half-space slices in a genuine boundary chart give the boundary
-half-ball lower coefficient. Chart paths and chart density are controlled locally.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry GC.Endpoint
+open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open scoped Manifold ContDiff Topology ENNReal

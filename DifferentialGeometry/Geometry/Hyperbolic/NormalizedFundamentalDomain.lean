@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Measure.LocalIsometrySection
-import DifferentialGeometry.Geometry.Hyperbolic.DeckRepresentation
+import DifferentialGeometry.Geometry.Hyperbolic.DeckRepresentationPortHGI
 import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Proper
 import DifferentialGeometry.Geometry.Metric.Isometry.Topology
 import DifferentialGeometry.Geometry.Measure.UniversalCover

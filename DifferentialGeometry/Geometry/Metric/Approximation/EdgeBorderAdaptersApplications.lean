@@ -1,21 +1,11 @@
 import DifferentialGeometry.Geometry.Metric.Approximation.EdgeBorderAdapters
 import DifferentialGeometry.Geometry.Metric.Approximation.CoarseBorderDistance
 
-/-!
-# Consumer: the edge predicates control the distance to the closed weak edge border (LFR32 → LFR25)
-
-The closed coarse border produced by LFR32 from the ACTUAL strong edge maps at `p` (normalized metric,
-`coarse_border_of_lipschitz_scale`) is fed into the LFR25 metric kernel: on `B(p, 70Δ)` the distance to
-`A = closure E'` differs from the actual composite height `G (v x)` by at most `2τΔ` (LFR25.2), and every
-`x ∈ B(p, 30Δ)` with `d_A(x) ≤ 12Δ` has an actual outward point (LFR25.3). No chart is assumed: all
-hypotheses are those of LFR29.1 on the original maps.
--/
-
 set_option autoImplicit false
 
 open Set Metric
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 universe u v
 variable {X : Type u} {Y : Type v} [mX : MetricSpace X] [MetricSpace Y]
@@ -56,4 +46,4 @@ theorem coarseBorder_distance_of_edge_maps {p : X} {q : Y} {C b s : ℝ} {hC : 0
   exact exists_coarseBorder_outward_point hΔ0 (by linarith) hQp hdist (fun x _ => hheight x)
     hcover' hpA hborder hbc' hx hxA
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

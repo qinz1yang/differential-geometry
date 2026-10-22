@@ -113,7 +113,6 @@ theorem contMDiffAt_linearMap_trace
       (fun y : M => LinearMap.trace ℝ (V y) (A y).toLinearMap) x := by
   exact hA.trace_bundle
 
-
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 theorem contMDiff_linearMap_trace
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]

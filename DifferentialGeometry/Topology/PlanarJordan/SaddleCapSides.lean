@@ -26,7 +26,6 @@ private theorem mem_closure_outside_inter_of_continuous_chord
   have h := hγ.mem_closure_connectedComponentIn_inter zero_lt_one hsub hW
   rwa [hC.connectedComponentIn_eq_outside hend] at h
 
-
 private theorem mem_closure_outside_saddle_sublevel_of_vertical_chord
     {C : Set Schoenflies.Plane} (hC : Schoenflies.IsSeparating C)
     (B : (ℝ × ℝ) ≃ₜ Schoenflies.Plane) {u v s c a : ℝ}
@@ -71,7 +70,6 @@ private theorem mem_closure_outside_saddle_sublevel_of_vertical_chord
     rw [B.symm_apply_apply]
     exact hstrict t ht
 
-
 private theorem mem_closure_outside_saddle_sublevel_of_saddleBandLevelCurve
     {C : Set Schoenflies.Plane} (hC : Schoenflies.IsSeparating C)
     (B : (ℝ × ℝ) ≃ₜ Schoenflies.Plane) {s τ σ u c R : ℝ}
@@ -89,7 +87,6 @@ private theorem mem_closure_outside_saddle_sublevel_of_saddleBandLevelCurve
   · intro y hy
     exact hcurve y ⟨by linarith [hy.1], hy.2.trans hR⟩
   · simpa only [saddleBandLevelCurve, neg_mul] using hopp
-
 
 private theorem fderiv_comp_inverse_ne_zero
     (B : (ℝ × ℝ) ≃ₘ[ℝ] Plane) (c s a : ℝ) {z : ℝ × ℝ}
@@ -129,7 +126,6 @@ private theorem eq_saddleBandLevelCurve_of_height
   · have hzneg : z.2 < 0 := by simpa only [neg_one_mul, neg_pos] using hzsign
     rw [abs_of_neg hzneg]
     ring
-
 
 private theorem exists_open_side_neighborhood_of_saddleBandLevelCurve_of_mem_closure
     {C : Set Plane} (hC : IsSeparating C) (B : (ℝ × ℝ) ≃ₘ[ℝ] Plane)
@@ -208,7 +204,6 @@ private theorem exists_open_side_neighborhood_of_saddleBandLevelCurve_of_mem_clo
   · intro z hz
     obtain ⟨u, hu⟩ := mem_iUnion.mp hz
     simpa only [f, B.symm_apply_apply, sub_nonneg] using hNcl u (B z) hu
-
 
 private theorem exists_open_side_neighborhood_of_saddleBandLevelCurve_local
     {C : Set Plane} (hC : IsSeparating C) (B : (ℝ × ℝ) ≃ₘ[ℝ] Plane)

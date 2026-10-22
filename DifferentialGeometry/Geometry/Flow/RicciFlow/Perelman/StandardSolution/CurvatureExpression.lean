@@ -5,10 +5,10 @@ set_option autoImplicit false
 noncomputable section
 open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.Geometry.Connection DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Tensor.RSTensor
 open scoped Manifold ContDiff BigOperators
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 inductive CurvatureExpression : ℕ → Type where
   | curvature (k : ℕ) : CurvatureExpression (4 + k)
@@ -89,4 +89,4 @@ theorem CurvatureExpression.eval_baseResidual {D : RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D) (t : ℝ) :
     CurvatureExpression.baseResidual.eval S t = e0Field S t := by
   rfl
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

@@ -9,7 +9,7 @@ noncomputable section
 open CategoryTheory CategoryTheory.Limits AlgebraicTopology Set
 open scoped Topology unitInterval Simplicial Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -47,7 +47,6 @@ theorem positiveHomotopyClass_hurewicz (o : TangentOrientationSection M) (q : M)
     hurewiczThree q (positiveHomotopyClass o q) = fundamentalClass o :=
   (Classical.choose_spec (exists_unique_positiveHomotopyClass o q)).1
 
-
 include hConnected
 
 theorem positiveHomotopyClass_infiniteOrder (o : TangentOrientationSection M) (q : M) :
@@ -70,4 +69,4 @@ theorem rfs_degree_class_transport (oM : TangentOrientationSection M)
   rw [hurewiczThree_natural, positiveHomotopyClass_hurewicz, orientedDegree_spec,
     hurewiczThree_zpow, positiveHomotopyClass_hurewicz]
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

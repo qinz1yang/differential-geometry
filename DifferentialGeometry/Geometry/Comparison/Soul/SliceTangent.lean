@@ -19,8 +19,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
-
-
 private theorem mem_of_hasDerivAt_of_eventually {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] {p : Submodule ℝ F} (hp : IsClosed (p : Set F)) {γ : ℝ → F}
     {c : F} (hγ : HasDerivAt γ c 0)
@@ -33,8 +31,6 @@ private theorem mem_of_hasDerivAt_of_eventually {F : Type*} [NormedAddCommGroup 
     rw [slope_def_module]
   rw [hslope]
   exact p.smul_mem _ ht
-
-
 
 def IsSliceVelocity (I : ModelWithCorners ℝ E H) (S : Set M) (x : M)
     (v : TangentSpace I x) : Prop :=
@@ -53,14 +49,11 @@ theorem mem_sliceTangent_of_curve {S : Set M} {x : M} {f : ℝ → M} (h0 : f 0 
       TangentSpace I x) ∈ sliceTangent I S x :=
   Submodule.subset_span ⟨f, h0, hS, hf, rfl⟩
 
-
 theorem sliceTangent_mono {S T : Set M} (h : S ⊆ T) (x : M) :
     sliceTangent I S x ≤ sliceTangent I T x := by
   apply Submodule.span_mono
   rintro v ⟨f, h0, hS, hf, hv⟩
   exact ⟨f, h0, hS.mono fun t ht => h ht, hf, hv⟩
-
-
 
 private theorem mfderiv_symm_apply_mfderiv
     {c : PartialDiffeomorph I 𝓘(ℝ, E) M E ∞} {x : M} (hxc : x ∈ c.source)
@@ -227,7 +220,6 @@ theorem mfderiv_mem_of_eventually_mem {S : Set M} {x : M}
     exact hres
   exact hle hv
 
-
 theorem mem_sliceTangent_chart_iff {S : Set M} {x : M} (hx : x ∈ S)
     {c : PartialDiffeomorph I 𝓘(ℝ, E) M E ∞} {A : AffineSubspace ℝ E}
     (hA : FiniteDimensional ℝ A.direction) (hxc : x ∈ c.source)
@@ -247,8 +239,6 @@ theorem finrank_sliceTangent {S : Set M} {d : ℕ} (hS : IsEmbeddedSlice I d S)
   rw [sliceTangent_eq_comap hx hA hxc himage, hmapeq,
     Submodule.comap_equiv_eq_map_symm, LinearEquiv.finrank_map_eq]
   exact hdim
-
-
 
 section OpenInSubspace
 
@@ -339,7 +329,6 @@ theorem IsEmbeddedSlice.preimage_val_mem_nhds {L : Submodule ℝ E} {S : Set E} 
   change ((πc (f u) : L) : E) ∈ S
   rw [hval]
   exact hfuS
-
 
 theorem IsEmbeddedSlice.isOpen_preimage_val {L : Submodule ℝ E} {S : Set E} {d : ℕ}
     (hS : IsEmbeddedSlice 𝓘(ℝ, E) d S) (hSL : S ⊆ (L : Set E))

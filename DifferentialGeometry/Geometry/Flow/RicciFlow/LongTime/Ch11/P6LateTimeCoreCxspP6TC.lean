@@ -2,42 +2,22 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6LateTimeCore
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6LateGoodCXSP
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SeedGoodWindowCXSP
 
-/-!
-# 时间版 late core 与 ch12 CXSP 的对接（O-CH11-P6TIME G3，后缀 `_P6TC`）
-
-* `lateGoodAt_of_timeCore_P6TC`：`CanonicalLateTimeCore_P6X` 在单个 `A > 0` 处的结论**逐字**就是
-  `lateGoodAt_of_selected_CXSP`（P6LateGoodCXSP.lean L78–85）的结论形——ch12 用到该结论处可直接换成
-  时间版，不再需要其 `hP6`。
-* **`seedGoodWindow_of_timeCore_P6TC`**（consumer）：时间版在 `A' = 51200·e⁵⁷·A` 处取 `K₁ T`，直接喂
-  ch12 `seedGoodWindow_of_lateGood_CXSP` 的 `hgood`（P6SeedGoodWindowCXSP.lean：其头注要求的上游"保留完整 Good
-  的 producer"），输出 seed 半深窗口上的完整 Good。
-* `canonicalLateTimeCore_of_selected_P6TC`：反向，CXSP 的条件 producer（原尺度 selected 形 `hP6`，binder 与
-  `canonicalLateCore_of_selected_P6X` 逐字相同）⇒ 时间版（`lateGoodAt_of_selected_CXSP` + `A` 单调）。
-`hP6` 形状差异（非同形，故不写 `example` 互推）：CXSP / `_P6X` 的 `hP6` 是**原尺度** selected 序列
-（种子 `Tn pT r` 于 `F.tower.history (ind k)`、`k+1 ≤ R·r²`、窗口含 `r k`）；jointD 链的 `hPN`（G2a）是
-**重标度**（`c = r²`、`r̃ = 1`）normalized-prefix 形，多 `T₀ Qt` 迟度、`Qt k < R k`、`R ≤ ρ̃(T̃n)⁻²`、`hroom`、
-ball `(A+1)·1`、`hdistσ` 与原尺度种子 `hsmall hvol`。两条 producer 都落到同一 `CanonicalLateTimeCore_P6X`。
-陈述由 build-logs/scratch/O-CH11-P6TIME/mk_g3.py 从 `P6LateCoreP6X.lean`（sha256 1d39d44b84a90d06…）与
-`P6SeedGoodWindowCXSP.lean`（sha256 524092a403cf767b…）逐字抽取生成。
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Geometry.Collapse Set Filter
 open scoped Manifold ContDiff ENNReal Topology NNReal
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- 时间版在单个 `A > 0` 处 = `lateGoodAt_of_selected_CXSP` 的结论形（无 `hP6`）。 -/
 theorem lateGoodAt_of_timeCore_P6TC {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     (h : CanonicalLateTimeCore_P6X F ε C1 C2 Ctime) {A : ℝ} (hA : 0 < A) :
     ∃ K₁ T : ℝ, 0 < K₁ ∧ 0 < T ∧
       ∀ n, let H := (F.tower.history n).toHistory;
@@ -49,10 +29,8 @@ theorem lateGoodAt_of_timeCore_P6TC {P : OrientedThreeStage.{u}} {g : P.Metric}
           H.HasSpatialCanonicalTimeControl ε C1 C2 Ctime t y :=
   h A hA
 
-/-- **consumer（ch12）**：时间版 ⇒ `seedGoodWindow_of_lateGood_CXSP` 的输出（`hgood` 由时间版在
-`A' = 51200·e⁵⁷·A` 处付清；`KG TG` 即该处的 `K₁ T`）。 -/
 theorem seedGoodWindow_of_timeCore_P6TC {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     (h : CanonicalLateTimeCore_P6X F ε C1 C2 Ctime) {A : ℝ} (hA : 0 < A) :
     ∃ KG TG : ℝ, 0 < KG ∧ 0 < TG ∧
       ∀ n, let H := (F.tower.history n).toHistory;
@@ -73,10 +51,8 @@ theorem seedGoodWindow_of_timeCore_P6TC {P : OrientedThreeStage.{u}} {g : P.Metr
   obtain ⟨KG, TG, hKG, hTG, hB⟩ := h (51200 * Real.exp 57 * A) (by positivity)
   exact ⟨KG, TG, hKG, hTG, seedGoodWindow_of_lateGood_CXSP hA hB⟩
 
-/-- **CXSP 条件 producer ⇒ 时间版**（binder 与 `canonicalLateCore_of_selected_P6X` 逐字相同；
-`A ≤ 2` 借 `max A 2`）。 -/
 theorem canonicalLateTimeCore_of_selected_P6TC {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     (hanti : AntitoneOn q.neckRadius (Ici 0))
     (hcan : HistoryCanonicalSupply_C11S F q.neckRadius ε C1 C2)
     (hder : TimeDerivativeSupply_C11E F q.neckRadius Ctime)
@@ -120,10 +96,4 @@ theorem canonicalLateTimeCore_of_selected_P6TC {P : OrientedThreeStage.{u}} {g :
   exact lateTimeCoreAt_mono_P6TC (lateGoodAt_of_selected_CXSP hanti hcan hder hA2 (hP6 _ hA2)) hA
     (le_max_left _ _)
 
-/-- 投影回旧形：`canonicalLateTimeCore_of_selected_P6TC` ⇒ `canonicalLateCore_of_selected_P6X` 的结论。 -/
-example : type_of% @canonicalLateCore_of_selected_P6X.{u} := by
-  intro P g F q ε C1 C2 Ctime hanti hcan hder hP6
-  exact canonicalLateCore_of_timeCore_P6TC
-    (canonicalLateTimeCore_of_selected_P6TC hanti hcan hder hP6)
-
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

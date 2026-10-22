@@ -1,21 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.CurvatureRadiusBounds
 import DifferentialGeometry.Geometry.Collapse.CurvatureScaleBalls
 
-/-!
-# Curvature-scale buffers from sectional bounds (BSA01 and BCP05.a kernels)
-
-Blueprint 207B, BSA01 (`B:7591`) and BCP05 (`B:8617`). In the nearly cuspidal collars the
-sectional curvature lies in `[-1/2, -1/8]`. The curvature-scale consequences are elementary and
-hold on every smooth manifold, with or without boundary:
-* a lower bound `sec ≥ -1` on the unit ball gives `1 ≤ R_p`;
-* one plane at a point `q` with `sec ≤ -κ` and `(s²)⁻¹ < κ`, `d(p, q) ≤ s`, gives `R_p ≤ s`;
-* hence `R_p < 3` at a point carrying a plane with `sec ≤ -1/8`, and `R_p ≤ D + 3` when such a
-  point lies within `D + 1.01` (BSA01.c), in particular `R_p < ∞`;
-* BCP05.a: a zero ball `B(z, R⁰)` with `R⁰ ≤ V ρ`, `n ρ < R_z`, `V < n` cannot contain a point with
-  a plane of curvature `≤ -1/8` unless `R_z < 3`, `ρ < 3/n` and `R⁰ < 3V/n`.
-Only ONE negative plane is assumed (the blueprint has the full upper bound `sec ≤ -1/8`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -31,7 +16,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-/-- BSA01: the sectional lower bound `-1` on the unit ball gives curvature scale at least `1`. -/
 theorem one_le_curvatureRadius_of_sectional_ball (g : SmoothRiemannianMetric I M) (p : M)
     (hsec : ∀ q ∈ riemannianBallOf g p 1, SectionalBoundedBelowAt g q (-1)) :
     1 ≤ curvatureRadius g p := by
@@ -40,8 +24,6 @@ theorem one_le_curvatureRadius_of_sectional_ball (g : SmoothRiemannianMetric I M
     simpa only [one_pow, inv_one] using hsec q hq)
   rwa [ENNReal.ofReal_one] at h
 
-/-- One plane at `q` with sectional curvature at most `-κ`, `(s²)⁻¹ < κ`, bounds the curvature
-scale of every point within `s` of `q`. -/
 theorem curvatureRadius_le_of_negative_plane (g : SmoothRiemannianMetric I M) {p q : M}
     {s κ : ℝ} (hs : 0 < s) (hq : riemannianEDistOf g p q ≤ ENNReal.ofReal s)
     (v w : TangentSpace I q)
@@ -55,7 +37,6 @@ theorem curvatureRadius_le_of_negative_plane (g : SmoothRiemannianMetric I M) {p
   have h := hsec v w
   nlinarith
 
-/-- BSA01.b, upper half: a plane with sectional curvature at most `-1/8` at `p` gives `R_p < 3`. -/
 theorem curvatureRadius_lt_three_of_negative_plane (g : SmoothRiemannianMetric I M) (p : M)
     (v w : TangentSpace I p)
     (hgram : 0 < g.inner p v v * g.inner p w w - g.inner p v w ^ 2)
@@ -68,8 +49,6 @@ theorem curvatureRadius_lt_three_of_negative_plane (g : SmoothRiemannianMetric I
   rw [show (3 : ℝ≥0∞) = ENNReal.ofReal 3 by norm_num]
   exact (ENNReal.ofReal_lt_ofReal_iff (by norm_num)).mpr (by norm_num)
 
-/-- BSA01.c: a point within `D + 1.01` carrying a plane with sectional curvature at most `-1/8`
-gives `R_p ≤ D + 3`. -/
 theorem curvatureRadius_le_add_three_of_negative_plane (g : SmoothRiemannianMetric I M)
     {p q : M} {D : ℝ} (hD : 0 ≤ D)
     (hq : riemannianEDistOf g p q ≤ ENNReal.ofReal (D + 101 / 100))
@@ -85,7 +64,6 @@ theorem curvatureRadius_le_add_three_of_negative_plane (g : SmoothRiemannianMetr
   calc ((D + 3) ^ 2)⁻¹ ≤ (9 : ℝ)⁻¹ := inv_anti₀ (by norm_num) h9
     _ < 1 / 8 := by norm_num
 
-/-- BSA01.c: such a point makes the curvature scale finite. -/
 theorem curvatureRadius_ne_top_of_negative_plane (g : SmoothRiemannianMetric I M)
     {p q : M} {D : ℝ} (hD : 0 ≤ D)
     (hq : riemannianEDistOf g p q ≤ ENNReal.ofReal (D + 101 / 100))
@@ -97,8 +75,6 @@ theorem curvatureRadius_ne_top_of_negative_plane (g : SmoothRiemannianMetric I M
   ne_top_of_le_ne_top ENNReal.ofReal_ne_top
     (curvatureRadius_le_add_three_of_negative_plane g hD hq v w hgram hneg)
 
-/-- BCP05.a: a ball `B(z, R⁰)` with `R⁰ ≤ V ρ`, `n ρ < R_z` and `V < n` that contains a point with
-a plane of sectional curvature at most `-1/8` forces `R_z < 3`, `ρ < 3/n` and `R⁰ < 3V/n`. -/
 theorem zeroBall_small_of_negative_plane (g : SmoothRiemannianMetric I M) {z x : M}
     {R₀ V ρ n : ℝ} (hx : x ∈ riemannianBallOf g z R₀) (hR₀ : R₀ ≤ V * ρ) (hρ : 0 < ρ)
     (hVn : V < n) (hscale : ENNReal.ofReal (n * ρ) < curvatureRadius g z)

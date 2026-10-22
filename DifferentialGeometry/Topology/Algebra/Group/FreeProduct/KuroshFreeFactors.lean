@@ -1,11 +1,12 @@
 import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.LargeFreeFactor
 import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.FiniteKurosh
 import Mathlib.GroupTheory.GroupAction.Basic
+
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 universe u v
-namespace GC.Group
+namespace DifferentialGeometry.GroupTheory
 open GraphCoveringTheory.Kurosh
 
 theorem treeVertexStabilizer_isFreeFactor {ι : Type v} (G : ι → Type u)
@@ -55,4 +56,4 @@ theorem factor_isFreeFactor_of_range_le {ι : Type} (G : ι → Type u)
   exact (intersectionFactorInH_isFreeFactor G H i 1).congr
     (MulEquiv.ofBijective f hf).symm (MulEquiv.refl H)
 
-end GC.Group
+end DifferentialGeometry.GroupTheory

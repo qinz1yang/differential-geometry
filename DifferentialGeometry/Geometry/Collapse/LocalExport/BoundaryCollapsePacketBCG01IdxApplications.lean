@@ -1,18 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollapsePacketBCG01Idx
 import DifferentialGeometry.Geometry.Collapse.StaticCounterexamples
 
-/-!
-# BCG01's index-shifted binding at BBR03's counterexample sequence (lane BDRY-IDX4)
-
-Consumer (non-vacuity) of `bcg01_boundary_support_lists_BCG1_IDX4`: the accepted
-`bcg01_boundary_support_lists_BCG1` takes a sequence at `δ_n` for ALL `n`, an EMPTY hypothesis
-(`isEmpty_boundarySequence_ratio_IDX`); the restated binding takes the sequence at `δ_{n+1}`, the
-TYPE produced by BBR03's framework `exists_boundary_counterexample_sequence_of_no_threshold`
-(`StaticCounterexamples.lean`, B:10624–10625). `bcg01_boundary_support_lists_bbr03_IDX4` applies
-it there without an adapter: for every certificate `Good` without a nonempty-boundary threshold,
-BBR03's counterexample sequence (no member satisfies `Good`) carries BCG01's whole tail.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -20,10 +8,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Analysis.Calculus
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -38,13 +26,6 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
   connectedSpace_interior_BDRY2
 
-/-- **BCG01's binding at BBR03's counterexample sequence (non-vacuity of
-`bcg01_boundary_support_lists_BCG1_IDX4`).** The statement of the restated binding with the sequence
-replaced by the one BBR03 produces: under the same prefix (with the request `β₁³·10⁶Δ < 1`), for
-every `0 < δ₀ ≤ δStar` and every certificate `Good` without a nonempty-boundary threshold, a
-connected counterexample sequence at the ratios `δ_{n+1}` (collapsed, derivative-controlled, no
-member satisfying `Good`) on which BCG01's whole tail holds (packet, scale, completion, packets,
-four-family cover, and the reference-domain clauses in the nonproduct case). -/
 theorem bcg01_boundary_support_lists_bbr03_IDX4
     {σs : ℝ} (hσs : 0 < σs) (hσs1 : σs ≤ 1 / 100) (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) :
@@ -112,14 +93,12 @@ theorem bcg01_boundary_support_lists_bbr03_IDX4
                 (fun x => ρ x) (fun x => hρpos x) Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
                 T V {x | ENNReal.ofReal 10 < distanceToBoundary (W n) (g n) x}
                 {x | ENNReal.ofReal 20 ≤ distanceToBoundary (W n) (g n) x},
-              -- ranks on U₀ = {D > 5}
               (∀ x : (W n).pieceInterior ⊤,
                 ENNReal.ofReal 5 < distanceToBoundary (W n) (g n) x →
                 scaledSplittingRank.{0, 0} (fun y : (W n).pieceInterior ⊤ => ρ y)
                     (fun y => hρpos y) β x =
                   @scaledSplittingRank.{0, 0} (W n).Carrier (inducedMetricSpace (g n)) ρ hρpos β
                     x) ∧
-              -- every per-centre consumer domain is an actual g-ball with the distances of W
               (∀ j : (W n).pieceInterior ⊤,
                 ENNReal.ofReal 10 < distanceToBoundary (W n) (g n) j →
                 Subtype.val '' Metric.ball j
@@ -132,11 +111,9 @@ theorem bcg01_boundary_support_lists_bbr03_IDX4
               (letI := F.instMetricN
               letI := F.instChartedN
               letI := F.instMetricC
-              -- the zero balls are actual g-balls of W
               (∀ z (hz : z ∈ F.zero.centres),
                 Subtype.val '' Metric.ball z (F.zero.zero z hz).radius =
                   riemannianBallOf (g n) z.val (F.zero.zero z hz).radius) ∧
-              -- weak-edge distance locality on the active edge domains
               (∀ j ∈ F.edge.centres, ∀ x ∈ Metric.ball j (200 * Δ * ρ j),
                 Metric.infDist x (closure {y : (W n).pieceInterior ⊤ |
                     @isEdgePoint.{0, 0} _ ((inducedMetricSpace ĝ).rescale (ρ y)⁻¹
@@ -145,7 +122,6 @@ theorem bcg01_boundary_support_lists_bbr03_IDX4
                     x.val (@closure (W n).Carrier _ {y : (W n).Carrier |
                       @isEdgePoint.{0, 0} _ ((inducedMetricSpace (g n)).rescale (ρ y)⁻¹
                         (inv_pos.mpr (hρpos y))) y Δ b' s'})) ∧
-              -- BCG01: the four-family cover on `D ≥ 35`
               (∀ x : (W n).pieceInterior ⊤,
                 ENNReal.ofReal 35 ≤ distanceToBoundary (W n) (g n) x →
                 (∃ z, ∃ hz : z ∈ F.zero.centres,
@@ -154,7 +130,7 @@ theorem bcg01_boundary_support_lists_bbr03_IDX4
                 (∃ j ∈ F.slim.centres, x ∈ Metric.ball j (2 * (Δ * ρ j))) ∨
                 ∃ j ∈ F.edge.centres, dist x j < 2 * Δ * ρ j) ∧
               ((∃ (i j : Fin P.cusp.count), i ≠ j ∧
-                ∃ D : Diffeomorph (torusModel.prod (𝓡∂ 1)) (W n).model (Torus × Icc (0 : ℝ) 1)
+                ∃ D : Diffeomorph (torusModel.prod (𝓡∂ 1)) (W n).model (Topology.Torus × Icc (0 : ℝ) 1)
                   (W n).Carrier ∞,
                   (∀ p, D p ∈ P.cusp.component i ↔ p.2.1 = 0) ∧
                     ∀ p, D p ∈ P.cusp.component j ↔ p.2.1 = 1) ∨
@@ -170,7 +146,6 @@ theorem bcg01_boundary_support_lists_bbr03_IDX4
               Disjoint (⋃ z, ⋃ hz : z ∈ F.zero.centres,
                   riemannianBallOf (g n) z.val (F.zero.zero z hz).radius)
                 (⋃ i, tsupport (P.toBoundaryCollarPacket.block i)) ∧
-              -- BCG01 on every reference domain meeting a boundary support
               ∀ (p : (W n).Carrier) (C : ℝ), C ≤ 95 / 100 * (1000000 * Δ) →
                 ∀ bb : Fin P.cusp.count,
                 (∃ x ∈ tsupport (P.toBoundaryCollarPacket.block bb),
@@ -204,7 +179,6 @@ theorem bcg01_boundary_support_lists_bbr03_IDX4
     hR β hβ2 hβ1 hβ1b hβ11 hβ3 hreq ζ hζ1 hζ2 εB hεB hεB1 hεBβ
   refine ⟨εr, δ', Λ', hεr, hεr1, hδ', hΛ', fun T hT hTΛ e he he1 Lmax hLmax δ₀ hδ₀ hδ₀S Good
     hno => ?_⟩
-  -- BBR03's counterexample sequence (universe `0`) at the ratios `δ_{n+1}` for THIS `δ₀`
   obtain ⟨W, hW, g, B, hseq⟩ :=
     exists_boundary_counterexample_sequence_of_no_threshold.{0} K A hδ₀ Good hno
   exact ⟨W, hW, g, B, fun n => (hseq n).1, fun n => (hseq n).2.1, fun n => (hseq n).2.2,

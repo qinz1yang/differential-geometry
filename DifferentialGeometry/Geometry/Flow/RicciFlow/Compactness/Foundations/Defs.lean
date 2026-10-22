@@ -1,7 +1,7 @@
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Defs
-
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.RicciNorm
-open DifferentialGeometry.PDE.RicciFlow
+
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
@@ -39,7 +39,7 @@ structure PointedFlowData
     letI : IsManifold I ((∞ : WithTop ℕ∞) + 1) M := by
       change IsManifold I ∞ M
       infer_instance
-    DifferentialGeometry.PDE.RicciFlow.SolutionOn (I := I) (M := M) D
+    DifferentialGeometry.RicciFlow.SolutionOn (I := I) (M := M) D
   isSolution :
     letI : IsManifold I 1 M :=
       IsManifold.of_le (I := I) (M := M) (n := ∞)
@@ -47,7 +47,7 @@ structure PointedFlowData
     letI : IsManifold I ((∞ : WithTop ℕ∞) + 1) M := by
       change IsManifold I ∞ M
       infer_instance
-    DifferentialGeometry.PDE.RicciFlow.IsSolutionOn (I := I) S
+    DifferentialGeometry.RicciFlow.IsSolutionOn (I := I) S
 
 namespace PointedFlowData
 

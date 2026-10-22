@@ -1,20 +1,12 @@
 import DifferentialGeometry.Analysis.Calculus.Periodic.MonotoneConvolution
 import DifferentialGeometry.Analysis.Calculus.Periodic.Derivative
 
-
-
-
-
-
-
 noncomputable section
 
 open Function MeasureTheory Metric
 open scoped ContDiff NNReal
 
 namespace DifferentialGeometry.Analysis
-
-
 
 theorem exists_smooth_affinePeriodic_approximation {ψ : ℝ → ℝ}
     (hc : Continuous ψ) (hm : Monotone ψ) (hp : ∀ t, ψ (t + 1) = ψ t + 1)

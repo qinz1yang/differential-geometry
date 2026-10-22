@@ -5,10 +5,10 @@ import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Defs
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Sections
 import DifferentialGeometry.Geometry.Connection.TensorNabla.Differentiability.Tensor
 import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
+
 open DifferentialGeometry.Geometry.Curvature
 
 open DifferentialGeometry.Geometry.Connection
-
 
 noncomputable section
 

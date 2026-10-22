@@ -4,22 +4,11 @@ import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusCircleMultiplicity
 import DifferentialGeometry.Geometry.Collapse.LocalExport.CircleFamily
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartCutoffProfiles
 
-/-!
-# The circle family of the flat torus (S-FIXTURE-C1b, F1, G3 file 3)
-
-`torCircleFamily_FXC1 : CircleFamily 𝓘(ℝ, E3) (Tor Λ) (fun _ => R) _ β`: the finite `R`-spaced
-centre net (`torCentres_FXC1`), at every centre the LC83 chart `torChart_FXC1`, and the formula
-cutoff `Φ_{8,9} ∘ η_j` (`CircleChart.formulaCutoff`). The support multiplicity is below
-`401² ≤ V(6·10⁶ + 2/3)/V(1/3)` (`torCentres_ncard_le_FXC1`, `circle_multiplicity_const_ge_FXC1`).
-All hypotheses are the numerical ones of the K1 kernel: `L₀ = L₁ = N R`, `L₂ ≤ R β₂`,
-`8R/β₂ ≤ L_p`, `0 < β₂ ≤ 10⁻⁷`, `β₃ ≤ 3/20`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-open Set Function Metric Bundle GC.MetricGeometry
+open Set Function Metric Bundle DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology ENNReal
@@ -40,13 +29,11 @@ variable (Λ : TorusPeriods_FXC1) {R : ℝ} (hR : 0 < R) {β : ℕ → ℝ} (hβ
   (hβ2s : β 2 ≤ 1 / 10 ^ 7) (hL2 : Λ.L 2 ≤ R * β 2) (hLp : 8 * R / β 2 ≤ planePeriod_FXC1 Λ)
 
 include hR hβ2 hβ2s hL2 hLp in
-/-- The formula cutoff `Φ_{8,9}(η_j)` of the chart at `j`. -/
 def torCutoff_FXC1 (j : Tor_FXC1 Λ) : Tor_FXC1 Λ → ℝ :=
   letI := (torMS_FXC1 Λ).rescale R⁻¹ (inv_pos.mpr hR)
   (torChart_FXC1 Λ hR hβ2 hβ2s hL2 hLp j).formulaCutoff
 
 include hR hβ2 hβ2s hL2 hLp in
-/-- The cutoff is supported in the physical ball `B(j, 200 R)`. -/
 theorem torCutoff_tsupport_FXC1 (j : Tor_FXC1 Λ) :
     tsupport (torCutoff_FXC1 Λ hR hβ2 hβ2s hL2 hLp j) ⊆ ball j (200 * R) := by
   intro x hx
@@ -61,7 +48,6 @@ theorem torCutoff_tsupport_FXC1 (j : Tor_FXC1 Λ) :
   linarith
 
 include hR hβ2 hβ2s hL2 hLp in
-/-- The cutoff is one on the physical ball `B(j, 2 R)`. -/
 theorem torCutoff_plateau_FXC1 (j : Tor_FXC1 Λ) {x : Tor_FXC1 Λ} (hx : x ∈ ball j (2 * R)) :
     torCutoff_FXC1 Λ hR hβ2 hβ2s hL2 hLp j x = 1 := by
   have hx' : dist x j < 2 * R := mem_ball.mp hx
@@ -97,7 +83,6 @@ theorem torL2_le_half_FXC1 : Λ.L 2 ≤ R / 2 := by
   linarith
 
 include hL0 hL1 in
-/-- Distinct centres are at least `R` apart. -/
 theorem torCentres_dist_ge_FXC1 (hR : 0 < R) {j j' : Tor_FXC1 Λ} (hj : j ∈ torCentres_FXC1 Λ R N)
     (hj' : j' ∈ torCentres_FXC1 Λ R N) (hne : j ≠ j') : R ≤ dist j j' := by
   rcases hj with ⟨⟨a, b⟩, ⟨ha, hb⟩, hj⟩
@@ -109,7 +94,6 @@ theorem torCentres_dist_ge_FXC1 (hR : 0 < R) {j j' : Tor_FXC1 Λ} (hj : j ∈ to
   exact torCentres_sep_FXC1 Λ N hL0 hL1 hR ha hb ha' hb' hab
 
 include hR hβ2 hβ2s hL2 hLp hL0 hL1 in
-/-- **The circle family of the flat torus** at the constant scale `ρ ≡ R`. -/
 def torCircleFamily_FXC1 (hβ3 : β 3 ≤ 3 / 20) :
     CircleFamily 𝓘(ℝ, E3) (Tor_FXC1 Λ) (fun _ => R) (fun _ => hR) β where
   centres := torCentres_FXC1 Λ R N

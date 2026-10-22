@@ -2,11 +2,6 @@ import DifferentialGeometry.Geometry.Exponential.Flat.EightDihedralRelations
 import DifferentialGeometry.Geometry.Exponential.Flat.DihedralFourTorsion
 import DifferentialGeometry.Geometry.Exponential.Flat.LargeHolonomyReduction
 
-/-!
-An actual eight-element point subgroup supplies actual dihedral motions and hence torsion.
-This excludes whole point groups of cardinal eight and twenty-four internally.
--/
-
 set_option autoImplicit false
 
 noncomputable section

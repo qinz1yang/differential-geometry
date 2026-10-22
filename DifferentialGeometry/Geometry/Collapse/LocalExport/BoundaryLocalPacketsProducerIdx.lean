@@ -1,20 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalPacketsProducer
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroFamilyIdx
 
-/-!
-# LC88 / BCP04: T2 on the index-shifted boundary sequence (lane BDRY-IDX)
-
-The accepted T2 `eventually_nonempty_boundaryLocalPackets_BDRY1` takes
-`B : ∀ n, NearlyCuspidalBoundary (W n) (g n) K (boundaryCounterexampleRatio δ₀ n)` for ALL `n`;
-`δ_0 = 0` and `NearlyCuspidalBoundary W g K 0` is empty (lane FC39-BQ), so it applies to no
-sequence. `eventually_nonempty_boundaryLocalPackets_BDRY1_IDX` is T2 with the sequence at
-`δ_{n+1}`, exactly the sequence of BBR03
-(`exists_boundary_counterexample_sequence_of_no_threshold`).
-The proof is T2's, run on the index-shifted inputs `bsa06_row_eventually_strict_BDRY4_IDX` and
-`eventually_zeroModelFamilyOn_gBalls_boundary_BDRY3_IDX`; the BSA04 parameter in the conclusion
-stays `α = n` (BCP04.a with `n`, a weakening of `α = n + 1`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -22,10 +8,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Analysis.Calculus
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -40,18 +26,6 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
   connectedSpace_interior_BDRY2
 
-/-- **T2 (frozen v2), index-shifted (lane BDRY-IDX).** The accepted T2 with the boundary sequence
-at `boundaryCounterexampleRatio δ₀ (n + 1)` (BBR03's sequence; the accepted hypothesis at `δ_n`
-is uninhabited at `n = 0`); everything else verbatim. Closed prefix verbatim (blueprint order),
-standing data `K ≥ 10`, `A > 0`, numerical `δStar`. On one tail:
-(i) ONE original scale `ρ` on `W_n` (smooth, `Λ`-Lipschitz for `g_n`, LC02 bounds with `g_n`'s first
-volume scales, collar smallness `ρ ≤ β₁³/2000` on `z ≤ 96`); (ii) ONE completion `ĝ` (complete,
-`= g°` on an open `O ⊇ {D ≥ 4}`, `≥ g°`); (iii) ONE packet assignment `F : LocalPacketsOn` on
-`(W°, d_ĝ)` with the scale `ρ ∘ ι`, centres in `U₁ = {D > 10}`, covers of `U₁`/`U₂ = {D ≥ 20}`;
-(iv) original-metric transport: ranks agree on `U₀ = {D > 5}`; every per-centre consumer domain
-`B(j, Cb ρ(j))`, `Cb = 4(201·10⁴ + 2·10⁶Δ + 400V + β₁⁻¹ + b⁻¹)`, at a centre `j ∈ U₁` is an actual
-`g`-ball with the distances of `W`; the zero balls are actual `g`-balls; the weak-edge distance of
-`ĝ` equals that of `g` on every active edge domain `B(j, 200Δρ(j))`. -/
 theorem eventually_nonempty_boundaryLocalPackets_BDRY1_IDX
     {σs : ℝ} (hσs : 0 < σs) (hσs1 : σs ≤ 1 / 100) (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) :
@@ -108,14 +82,12 @@ theorem eventually_nonempty_boundaryLocalPackets_BDRY1_IDX
                 (fun x => ρ x) (fun x => hρpos x) Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
                 T V {x | ENNReal.ofReal 10 < distanceToBoundary (W n) (g n) x}
                 {x | ENNReal.ofReal 20 ≤ distanceToBoundary (W n) (g n) x},
-              -- ranks on U₀ = {D > 5}
               (∀ x : (W n).pieceInterior ⊤,
                 ENNReal.ofReal 5 < distanceToBoundary (W n) (g n) x →
                 scaledSplittingRank.{0, 0} (fun y : (W n).pieceInterior ⊤ => ρ y)
                     (fun y => hρpos y) β x =
                   @scaledSplittingRank.{0, 0} (W n).Carrier (inducedMetricSpace (g n)) ρ hρpos β
                     x) ∧
-              -- every per-centre consumer domain is an actual g-ball with the distances of W
               (∀ j : (W n).pieceInterior ⊤,
                 ENNReal.ofReal 10 < distanceToBoundary (W n) (g n) j →
                 Subtype.val '' Metric.ball j
@@ -125,14 +97,12 @@ theorem eventually_nonempty_boundaryLocalPackets_BDRY1_IDX
                 ∀ y ∈ Metric.ball j ((2010000 + 2000000 * Δ + 400 * V + (β 1)⁻¹ + b⁻¹) * ρ j),
                   ∀ z ∈ Metric.ball j ((2010000 + 2000000 * Δ + 400 * V + (β 1)⁻¹ + b⁻¹) * ρ j),
                     riemannianEDistOf (g n) y.val z.val = edist y z) ∧
-              -- the zero balls are actual g-balls of W
               (letI := F.instMetricN
               letI := F.instChartedN
               letI := F.instMetricC
               ∀ z (hz : z ∈ F.zero.centres),
                 Subtype.val '' Metric.ball z (F.zero.zero z hz).radius =
                   riemannianBallOf (g n) z.val (F.zero.zero z hz).radius) ∧
-              -- weak-edge distance locality on the active edge domains
               (∀ j ∈ F.edge.centres, ∀ x ∈ Metric.ball j (200 * Δ * ρ j),
                 Metric.infDist x (closure {y : (W n).pieceInterior ⊤ |
                     @isEdgePoint.{0, 0} _ ((inducedMetricSpace ĝ).rescale (ρ y)⁻¹
@@ -170,17 +140,14 @@ theorem eventually_nonempty_boundaryLocalPackets_BDRY1_IDX
   refine ⟨1 / 8, δ', Λ', by norm_num, by norm_num, hδ', hΛ', fun T hT hTΛ e he he1 Lmax _ δ₀
     hδ₀ hδ₀S W _ g B hcoll hder => ?_⟩
   obtain ⟨L₀, hL₀, hbind⟩ := hbind β hβ2 hβ1 hβ1b hβ3 Lmax
-  -- ONE completion at cut height `4` for every `n`, before `V`
   have hT1 := fun n => exists_interior_completion_cut_BDRY1 (W n) (g n) (a := 4) (by norm_num)
   choose ĝ O hcomp hO hKO heqO hle using hT1
   have heq4 : ∀ n (x : (W n).pieceInterior ⊤),
       ENNReal.ofReal 4 ≤ distanceToBoundary (W n) (g n) x →
         (ĝ n).inner x = (pieceInteriorMetric (W n) (g n) ⊤).inner x :=
     fun n x hx => heqO n x (hKO n hx)
-  -- the ORIGINAL scale (strict BSA05 / BSA06)
   obtain ⟨ρ, hρev, hρcol⟩ := hR hδ₀ (hδ₀S.trans (min_le_right _ _)) K (by omega) A hA W g B
     hcoll hder hΛ hw (hww.trans_le (min_le_right _ _))
-  -- the zero family on the completion
   obtain ⟨V, hTV, δ, hδ, hδδ', hzero⟩ := hZ (εr := 1 / 8) (by norm_num) (by norm_num) hT hTΛ he
     he1 hΛ hw hwc hδ₀ (hδ₀S.trans (min_le_left _ _)) W g B hcoll hder ĝ hcomp heq4 hle
   refine ⟨V, hTV, δ, hδ, hδδ', ?_⟩
@@ -217,12 +184,10 @@ theorem eventually_nonempty_boundaryLocalPackets_BDRY1_IDX
         ENNReal.ofReal 5 < distanceToBoundary (W n) (g n) x := fun x hx =>
     lt_trans ((ENNReal.ofReal_lt_ofReal_iff (by norm_num : (0 : ℝ) < 10)).mpr
       (by norm_num : (5 : ℝ) < 10)) hx
-  -- the family of the regionalised kernel on `(W°, ĝ)`
   obtain ⟨hcN, L, ⟨hAd⟩⟩ := hbind Lbig (le_max_left _ _) (le_max_right _ _) (W n) (g n) (ĝ n)
     (hcomp n) (heq4 n) (hle n) (ρ n) hρpos hsm hlip (fun p => (hlc p).1) (n : ℝ)
     (by linarith only [h8]) (by linarith only [h13]) h16
     (fun p => ⟨(hdata p).1, (hdata p).2.1, (hdata p).2.2.1, (hdata p).2.2.2.1⟩)
-  -- the zero family for THIS scale
   obtain ⟨N, C, mN, cN, mC, o, Fz, hFz⟩ := hzn (ρ n) hρpos hsm.continuous (fun p => (hlc' p).2)
     hcn'
   let instM_BDRY5 : MetricSpace ((W n).pieceInterior ⊤) := inducedMetricSpace (ĝ n)

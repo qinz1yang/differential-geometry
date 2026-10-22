@@ -10,10 +10,10 @@ noncomputable section
 open Set Filter MeasureTheory Bundle
 open scoped Topology Manifold ContDiff Interval
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman
 open DifferentialGeometry.Geometry.Connection (trivToE)
 
 open private mem_regularizedStage_Ioo mem_regularizedStage_Icc LWindow.mem_range_of_mem_Icc
@@ -1133,4 +1133,4 @@ theorem exists_isOpen_superset_historyMinDomain_subset_historyLExpDomain
 
 end OpenPackage
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

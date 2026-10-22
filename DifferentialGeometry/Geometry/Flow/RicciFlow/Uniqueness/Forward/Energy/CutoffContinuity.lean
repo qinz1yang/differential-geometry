@@ -3,7 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Measure.D
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle _root_.Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor.Coordinates
 open DifferentialGeometry.Integral.Measure
@@ -75,4 +75,4 @@ theorem forward_uniqueness_cutoff_energy_tendsto_zero_initial
   simpa only [ContinuousWithinAt, density_eq_zero_of_eq (I := I) g₁ g₂ heq,
     mul_zero, integral_zero] using hc
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

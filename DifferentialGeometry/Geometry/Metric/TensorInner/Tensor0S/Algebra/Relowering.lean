@@ -414,5 +414,4 @@ theorem reLower_eq_trace (g₁ g₂ : SmoothRiemannianMetric I M) {s : ℕ}
           (tensor0SFieldProduct (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
             (∞ : WithTop ℕ∞) T (metricTensorField (I := I) g₁))) := rfl
 
-
 end DifferentialGeometry.TensorMetric

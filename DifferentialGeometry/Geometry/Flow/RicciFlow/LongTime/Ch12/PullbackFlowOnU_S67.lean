@@ -5,26 +5,15 @@ import DifferentialGeometry.Topology.Manifold.ImmersionRange
 
 set_option autoImplicit false
 
-/-!
-# CH12-S67 / G1: the pulled-back Ricci flow on `↥U`
-
-Given a Ricci flow `S` (`IsSolutionOn`) on a 3-manifold `N`, a smooth map `f : H.Carrier → N` which is
-a smooth embedding on an open `U` (hypothesis shape of `hLTF04`), the family
-`r ↦ (f|_U)^* (S r)` is a Ricci flow on the manifold `↥U` (`exists_solutionOn_pullbackRestrict_S67`).
-Route: `f|_U : U → N` is a smooth embedding between 3-manifolds, so its range `V` is open
-(`Manifold.isOpen_range_of_isSmoothEmbedding`) and `U ≃ₘ V`; then
-`solutionOnRestrictOpen S V` + `solutionOnPullback` (tree API) + `isSolutionOn_pullback`.
--/
-
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.RicciFlow DifferentialGeometry.Geometry.Curvature
 open Set TopologicalSpace
 open scoped Manifold ContDiff Topology
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -34,13 +23,11 @@ variable (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u} [TopologicalSpace N]
   [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N] [IsManifold (𝓡 3) ∞ N]
 
 omit [IsManifold (𝓡 3) ∞ N] in
-/-- a smooth embedding of the open set `U` into a 3-manifold has open range. -/
 theorem isOpen_range_restrict_S67 (f : H.Carrier → N) (U : Opens H.Carrier)
     (hemb : Manifold.IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => f x)) :
     IsOpen (Set.range (fun x : U => f x)) :=
   Manifold.isOpen_range_of_isSmoothEmbedding (I := 𝓡 3) (J := 𝓡 3) rfl hemb
 
-/-- `f|_U` is a diffeomorphism onto an open subset `V` of `N`. -/
 theorem exists_diffeo_onto_open_S67 (f : H.Carrier → N) (U : Opens H.Carrier)
     (hemb : Manifold.IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => f x)) :
     ∃ (V : Opens N) (Φ : Diffeomorph (𝓡 3) (𝓡 3) U V ∞), ∀ x : U, ((Φ x : V) : N) = f x := by
@@ -53,7 +40,6 @@ theorem exists_diffeo_onto_open_S67 (f : H.Carrier → N) (U : Opens H.Carrier)
     exact ⟨x, rfl⟩
   exact ⟨V, hf'.diffeomorphOfSurjective hsurj, fun x => rfl⟩
 
-/-- injectivity of the differential of `f` on `U`, from the embedding hypothesis. -/
 theorem injective_mfderiv_of_embedding_S67 (f : H.Carrier → N) (U : Opens H.Carrier)
     (hF : ContMDiffOn (𝓡 3) (𝓡 3) ∞ f U)
     (hemb : Manifold.IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => f x)) :
@@ -68,8 +54,6 @@ section Main
 
 variable [T2Space N] [SigmaCompactSpace N]
 
-/-- **G1 (flow on `↥U`).**  The pull-back family `r ↦ (f|_U)^* (S r)` of a Ricci flow `S` on `N`
-along a smooth embedding `f|_U : ↥U → N` is a Ricci flow on `↥U`. -/
 theorem exists_solutionOn_pullbackRestrict_S67 {D : RealTimeInterval}
     (S : SolutionOn (I := 𝓡 3) (M := N) D) (hS : IsSolutionOn (I := 𝓡 3) S)
     (f : H.Carrier → N) (U : Opens H.Carrier) (hF : ContMDiffOn (𝓡 3) (𝓡 3) ∞ f U)
@@ -115,4 +99,4 @@ end Main
 
 end FlowOnU
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

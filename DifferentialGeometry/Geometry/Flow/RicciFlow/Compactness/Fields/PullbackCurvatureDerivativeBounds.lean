@@ -3,7 +3,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Derivativ
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.PullbackMetricEquivalence
 import DifferentialGeometry.Geometry.Metric.Convergence.Metric.CompactEquivalence
 
-
 noncomputable section
 
 namespace DifferentialGeometry.CheegerGromovCompactness

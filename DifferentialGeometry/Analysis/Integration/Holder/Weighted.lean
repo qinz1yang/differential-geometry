@@ -3,7 +3,6 @@ import Mathlib.MeasureTheory.Integral.IntegrableOn
 import Mathlib.MeasureTheory.Integral.MeanInequalities
 import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
 
-
 noncomputable section
 
 open MeasureTheory Filter

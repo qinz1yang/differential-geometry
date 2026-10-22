@@ -80,7 +80,6 @@ theorem tame_forcing_contraction_bounds {R T D : ℝ}
       _ = ρ / 2 := by field_simp
       _ ≤ (1 - κ) * ρ := by dsimp only [ρ]; nlinarith
 
-
 variable {X Y Z : Type*}
   [NormedAddCommGroup X] [NormedSpace ℝ X]
   [NormedAddCommGroup Y] [NormedSpace ℝ Y] [CompleteSpace Y]

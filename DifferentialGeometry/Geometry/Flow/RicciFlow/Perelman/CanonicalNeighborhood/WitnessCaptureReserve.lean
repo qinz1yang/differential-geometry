@@ -1,18 +1,16 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WitnessSpatialBuffer
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CrossModelBallCapture
 
-
 set_option autoImplicit false
 
 noncomputable section
 open Set
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem modelRadius_sub_one_lt_captureRadius {eps : ℝ}
     (heps : 0 < eps) (heps1 : eps < 1) :
@@ -39,7 +37,6 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold I3 ∞ M] [T2Space M] {D : RealTimeInterval}
   {S : SolutionOn (I := I3) (M := M) D}
-
 
 theorem WindowedModelWitness.exists_source_capture_reserve
     {eps kappa : ℝ} {x : M} {t : ℝ} (W : WindowedModelWitness eps kappa S x t) :
@@ -95,6 +92,6 @@ theorem WindowedModelWitness.exists_source_capture_reserve
     hsource hlower
   simpa only [W.base_map] using hcapture
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 end

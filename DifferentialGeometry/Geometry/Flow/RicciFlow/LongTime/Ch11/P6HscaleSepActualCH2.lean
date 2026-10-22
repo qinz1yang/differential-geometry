@@ -6,33 +6,24 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6CeilOfOuterS
 
 set_option autoImplicit false
 
-/-!
-[CEILHN2：自 `P6HscaleSepActualCHN.lean` 机械克隆]
-# CHN G2d：hscaleSep 槽（HN ceiling）
-
-CEIL-HN 孪生（O-CH11-CEILHN，后缀 `_CHN`）：自 `P6HscaleSepActualS14CXW.lean` 机械克隆
-（生成器 `build-logs/scratch/CEILHN/gen/clone.py`），ceiling 常数换 HN 扩展。
--/
-
 noncomputable section
 open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold NNReal Topology ContDiff ENNReal
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 open Perelman.CanonicalNeighborhood.FiniteHorn
-open GC.GeneralFlow (ClosedBirthConstants)
-open GC.LongTime.Ch11 (epsW_CXOU2)
-open GC.LongTime.Ch11 (BlockTower_C11W capWindowRadius_C11E FineOf_C11G2
+open DifferentialGeometry.RicciFlow.Surgery (ClosedBirthConstants)
+open DifferentialGeometry.RicciFlow.LongTime (epsW_CXOU2)
+open DifferentialGeometry.RicciFlow.LongTime (BlockTower_C11W capWindowRadius_C11E FineOf_C11G2
   BudgetCertificate_C11GT2 SameConstructionRetentionSupplyPlus_C11GT6 chainDiagonal_C11A
   C1P6_C11GT6 C2P6_C11GT6 p6X1HN_CH2 p6X2HN_CH2 p6CtimeHN_CH2)
-open GC.LongTime.Ch11 (p6CoarseCH2_CH2 one_le_p6CoarseCH2_CH2 p6CoarseC_le_p6CoarseCH2_CH2)
+open DifferentialGeometry.RicciFlow.LongTime (p6CoarseCH2_CH2 one_le_p6CoarseCH2_CH2 p6CoarseC_le_p6CoarseCH2_CH2)
 
-/-- 局部 S14 直接付 scale separation / Direct actual late-record consumer. -/
 theorem hscaleSep_slot_of_actualLate_S14CXW_CH2 {P : OrientedThreeStage.{u}} {g : P.Metric}
     (εP6 : ClosedBirthConstants → ClosedBirthConstants → ℝ) :
       ∀ {pB : CutoffParameters} {Γ Γf : ClosedBirthConstants}, FineOf_C11G2.{u} Γf Γ →
@@ -42,10 +33,10 @@ theorem hscaleSep_slot_of_actualLate_S14CXW_CH2 {P : OrientedThreeStage.{u}} {g 
       (∀ j, BudgetCertificate_C11GT2 pB.recenterConstant Γf.Ctime j
         (T.block j) (T.lookahead j) (T.request j)) →
       SameConstructionRetentionSupplyPlus_C11GT6 T →
-      ∀ (F : GC.Interface.RawSurgery P g) (q : CutoffParameters), F.tower = T.toChain.tower →
+      ∀ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters), F.tower = T.toChain.tower →
       (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A T.toChain).delta t ∧
         q.neckRadius t = (chainDiagonal_C11A T.toChain).neckRadius t) →
-      GC.LongTime.Ch11.LateLinkedRecordsSupply_C11E F q →
+      DifferentialGeometry.RicciFlow.LongTime.LateLinkedRecordsSupply_C11E F q →
       pB.modelAccuracy ≤ εP6 Γ Γf → capWindowRadius_C11E + 1 ≤ pB.modelRadius →
       2 ≤ pB.modelOrder →
       ∀ {ε C1 C2 : ℝ} {Ctime : ℝ≥0}, ε = Γ.epsilon →
@@ -60,7 +51,7 @@ theorem hscaleSep_slot_of_actualLate_S14CXW_CH2 {P : OrientedThreeStage.{u}} {g 
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
@@ -99,4 +90,4 @@ theorem hscaleSep_slot_of_actualLate_S14CXW_CH2 {P : OrientedThreeStage.{u}} {g 
       (ObservedHistory.lateRecords_of_S14_P6SS hLate))
     (hceil_of_outerSupply_P6HC2_CH2 εP6 hfine hs hW Cdist εReserve T hcert hS F q hF hq
       hacc hrad hord hε hC1 hC2 hCt)
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

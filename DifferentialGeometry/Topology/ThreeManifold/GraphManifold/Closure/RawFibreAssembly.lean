@@ -5,21 +5,17 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.RawFibr
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FibreSeparatedWidth
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FibreRadialSquare
 
-/-!
-The same actual regular-fibre complements assemble a raw presentation retaining every old seam.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 private def radialBoundaryTori {C : CompactCarrier.{u}}
     (Γ : PartialDiffeomorph halfCollarModel C.model
@@ -198,4 +194,4 @@ def fibreExcisionRawPresentation : RawGraphPresentation L := by
 
 end RawGraphPresentation
 
-end GC.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

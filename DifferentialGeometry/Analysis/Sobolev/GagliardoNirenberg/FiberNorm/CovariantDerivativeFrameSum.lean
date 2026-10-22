@@ -17,7 +17,6 @@ open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Integral
 
-
 noncomputable section
 
 open MeasureTheory Set Filter Topology
@@ -77,7 +76,6 @@ private lemma fiberNormSqComponent_covGradBundleEquiv_symm_apply_eq_finCons
   congr 1
   exact (Fin.comp_cons e a J).symm
 
-
 omit [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
 theorem riemannianFiberNormSq_eq_sum_fiberNormSqComponent_sq_of_orthonormalFrame
@@ -116,7 +114,6 @@ theorem riemannianFiberNormSq_eq_sum_fiberNormSqComponent_sq_of_orthonormalFrame
     rfl hbse horth S S]
   refine Finset.sum_congr rfl (fun K _ => Finset.sum_congr rfl (fun J _ => ?_))
   rw [pow_two]
-
 
 omit [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in

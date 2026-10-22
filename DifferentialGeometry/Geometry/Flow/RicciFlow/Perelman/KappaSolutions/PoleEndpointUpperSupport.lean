@@ -13,9 +13,9 @@ open Filter Set TopologicalSpace
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.RicciFlow.Perelman
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff _root_.Topology
 
@@ -240,7 +240,6 @@ theorem exists_eventually_poleEndpoint_redLength_upper_support_on_time_interval_
     (fun s hs x hx ↦ (hindex s hs x hx).2.1)
     (fun s hs x hx ↦ (hindex s hs x hx).2.2)
     (fun r ↦ Φ.map (co.φ k) (beta r)) hmapGeo ⟨beta 0, hbetaJ, rfl⟩ hmapSpeed
-
 
 end FlowMetricConvergenceData
 

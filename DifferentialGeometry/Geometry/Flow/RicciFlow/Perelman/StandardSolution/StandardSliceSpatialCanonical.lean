@@ -14,12 +14,12 @@ noncomputable section
 open Set Filter Function Manifold MeasureTheory
 open scoped Manifold ContDiff Topology ENNReal InnerProductSpace
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 private theorem slice_inner_smul_left (g : SmoothRiemannianMetric (𝓡 3) ThreeSpace)
     (y : ThreeSpace) (a : ℝ) (v w : ThreeSpace) : g.inner y (a • v) w = a * g.inner y v w := by
@@ -747,4 +747,4 @@ theorem StandardSolution.exists_boundedCurvatureSpatiallyCanonical
     StandardSolution.exists_spatialCanonicalWitness_with_cap_neck_charts heps hsmall hΘ
   exact ⟨C, hC, fun S x t ht _ => hW S x t ⟨hτ₀.le.trans ht.1, ht.2⟩⟩
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

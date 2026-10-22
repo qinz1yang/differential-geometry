@@ -10,7 +10,6 @@ import Mathlib.MeasureTheory.Function.AEEqOfIntegral
 import Mathlib.MeasureTheory.Measure.OpenPos
 import Mathlib.Basic.ENNReal.Basic
 
-
 noncomputable section
 
 open Bundle Manifold Set MeasureTheory

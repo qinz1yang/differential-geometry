@@ -97,7 +97,6 @@ theorem closure_interior_range_closedCell_sphere (m : ℕ)
     interior_closedBall _ (by norm_num : (1 : ℝ) ≠ 0), ← closure_ball _ (one_ne_zero : (1 : ℝ) ≠ 0)]
   exact image_closure_subset_closure_image hopen.continuous
 
-
 theorem isConnected_interior_range_closedCell_sphere (m : ℕ)
     {u : ClosedCell (m + 1) →
       Metric.sphere (0 : EuclideanSpace ℝ (Fin ((m + 1) + 1))) 1}

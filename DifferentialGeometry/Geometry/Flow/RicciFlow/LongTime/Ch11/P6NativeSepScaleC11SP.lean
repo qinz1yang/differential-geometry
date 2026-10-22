@@ -5,23 +5,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.InitialW
 import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6NativeSepStaticC11SP
 
-/-!
-# O-CH11-NATIVE-SEP G2：`hSEP` chart-reach 的尺度匹配 M3（后缀 `_C11SP`，无 binder）
-
-在 `T(e₁⁺)`（stage `e₁.succ`，度量 = `e₁` 的 output metric）比较同一点
-`p₁ = (G₂.backward α).stageChart ⟨e₁+1⟩ w = window(e₁,b) x` 处的标量曲率两侧：
-
-* neck 侧：`metric_on_slab`（`j = e₁+1`，时刻 `T(e₂⁺) + r²v₁ = T(e₁⁺)`，`v₁ ∈ [−1/2, 0)`）+
-  `IncomingBackwardNeck.band_cyl_NK`（`R ≥ 3/5`，`δ ≤ 1/40000`）+ `chart_band_estimates_wide_NK2`（转运到
-  `range` 上）+ `metricScalarAt_scaleMetric` ⇒ `R_{g₁}(p₁) ≥ (3/5)·r₂⁻²`；
-* `e₁` 侧：`hasCanonicalWindow` 的 canonical witness +
-  `exists_uniform_window_image_scalar_bound_of_scaled_pullback` ⇒ `|R_{g₁}(window x)| ≤ C·q₁`
-  （`C` 绝对常数，`‖x‖ < modelRadius`）。
-
-结论 `exists_scale_match_C11SP`：`3/5 ≤ C·(q₁·r₂²)`，即 `r₂²q₁ ≥ 3/(5C)`——M2（neck band 出口长度
-`≥ r₂(δ₂⁻¹ − h₀)/√2`）与 M4（window 内 `x → tip` 长度 `≤ C′(D)/√q₁`）比较时需要的方向。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -29,15 +12,12 @@ noncomputable section
 open Set Manifold DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 namespace GeometricCutoffRecord
 
-/-- **M3（PROVED）尺度匹配**：`e₂` 的 backward neck（record neck `α`，nominal radius `r₂`）在 stage
-`e₁.succ` 的 chart 点 `w`（`|w.1.2| ≤ δ₂⁻¹`）若等于 `e₁` 的 static cap window 点 `x`（`‖x‖ < modelRadius`），且
-`0 < T(e₂⁺) − T(e₁⁺) ≤ r₂²/2`、`δ₂ ≤ 1/40000`，则 `3/5 ≤ C·(q₁·r₂²)`（`C` 绝对常数）。 -/
 theorem exists_scale_match_C11SP :
     ∃ C : ℝ, 0 < C ∧
     ∀ {H : ObservedHistory.{u}} {parameters : CutoffParameters} {e₁ e₂ : Fin H.eventCount}
@@ -113,43 +93,4 @@ theorem exists_scale_match_C11SP :
 
 end GeometricCutoffRecord
 
-/-- **consumer（G1 → G2）**：`hSEP` 语境下 G1 `sep_static_C11SP` 给出的 chart 点 `w`（高度
-`≤ 1 + (static δ₂)⁻¹ ≤ δ₂⁻¹`，用 `recenter_delta`、`Rc ≥ 4`、`δ₂ ≤ 1/40000`）喂 M3，得 `3/5 ≤ C·q₁·r₂²`。 -/
-example {H : ObservedHistory.{u}} {parameters : CutoffParameters} {e₁ e₂ : Fin H.eventCount}
-    (hl : e₁.succ ≤ e₂.castSucc)
-    (G₁ : GeometricCutoffRecord H e₁ parameters) (G₂ : GeometricCutoffRecord H e₂ parameters)
-    {y : (H.stage e₂.castSucc).Carrier} (A : BackwardPointTrace H e₁.succ e₂.castSucc hl y)
-    (b : (H.event e₁).RetainedBoundaryIndex) (x : standardCapWindow parameters.modelRadius)
-    (hxD : ‖x.val‖ < parameters.modelRadius)
-    (hanchor : A.point e₁.succ le_rfl hl = (G₁.static b).window x)
-    (hx0 : (0 : ThreeSpace) ∈ standardCapWindow parameters.modelRadius)
-    {y₂ : (H.stage e₂.succ).Carrier} (hcross : (H.event e₂).RegularCrossing y y₂)
-    (b₂ : (H.event e₂).RetainedBoundaryIndex) (z₂ : standardCapWindow parameters.modelRadius)
-    (heq : (G₂.static b₂).window z₂ = y₂)
-    (hcan : (G₁.static b).hasCanonicalWindow) (hε : parameters.modelAccuracy ≤ 1 / 2)
-    (hm : 2 ≤ parameters.modelOrder) (hδ : G₂.delta b₂.1.1 ≤ 1 / 40000)
-    (hlt : H.time e₁.succ < H.time e₂.succ)
-    (hhalf : H.time e₂.succ - H.time e₁.succ ≤ (G₂.nominalRadius ⟨b₂.1.1⟩) ^ 2 / 2) :
-    ∃ C : ℝ, 0 < C ∧
-      3 / 5 ≤ C * ((G₁.static b).neck.scale * (G₂.nominalRadius ⟨b₂.1.1⟩) ^ 2) := by
-  obtain ⟨C, hC, hM3⟩ := GeometricCutoffRecord.exists_scale_match_C11SP.{u}
-  have hr : 0 < G₂.nominalRadius ⟨b₂.1.1⟩ := G₂.nominal_pos ⟨b₂.1.1⟩
-  have hT : H.time e₂.succ - (G₂.nominalRadius ⟨b₂.1.1⟩) ^ 2 < H.time e₁.succ := by
-    nlinarith [pow_pos hr 2]
-  obtain ⟨hji, hn, w, hw, hpx, -⟩ :=
-    G₁.sep_static_C11SP hl G₂ A b x hanchor hx0 hcross b₂ z₂ heq hT
-  have hδpos := G₂.delta_pos b₂.1.1
-  have h4 : ((G₂.static b₂).delta)⁻¹ ≤ (4 * G₂.delta b₂.1.1)⁻¹ := by
-    rw [G₂.recenter_delta b₂]
-    exact inv_anti₀ (by positivity) (by nlinarith [parameters.recenterConstant_ge_four])
-  have h4' : (4 * G₂.delta b₂.1.1)⁻¹ = (G₂.delta b₂.1.1)⁻¹ / 4 := by
-    rw [mul_inv]
-    ring
-  have hbig : 40000 ≤ (G₂.delta b₂.1.1)⁻¹ := by
-    rw [le_inv_comm₀ (by norm_num) hδpos]
-    linarith
-  have hw' : |w.1.2| ≤ (G₂.delta b₂.1.1)⁻¹ := by
-    linarith
-  exact ⟨C, hC, hM3 G₁ G₂ b b₂.1.1 hcan hε hm hδ hji hlt hhalf hn w hw' x hxD hpx⟩
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

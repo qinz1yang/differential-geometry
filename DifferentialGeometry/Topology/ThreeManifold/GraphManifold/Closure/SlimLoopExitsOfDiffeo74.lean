@@ -3,24 +3,6 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39Car
 import DifferentialGeometry.Topology.Embedding.CrossModelHalfSpaceOCX
 import DifferentialGeometry.Topology.Manifold.SubmersionOpenMap
 
-/-!
-# Draft 74, S1 (loops): the loop exits of the slim stage from the source side
-
-Lane C14-REG-CHAIN (by S-REG-CHAIN3), G33. S-ZSP04's circle branch (`slim_loop_circle_ZSP35`, S1)
-lives on the original source `X` (model `𝓘(ℝ, E3)`): over a loop of `D₃` the whole preimage `O`
-is open and compact, `p : X → S¹` is smooth with onto differential on `O`, and the fibre over `1`
-is the range of a standard `S²` / `T²`. This file moves it to the member `W` along the carrier
-diffeomorphism `ψ : X ≃ W` (`M.ψ`) and produces the exit records of S-JUNCTIONS (G4):
-
-* `isPreconnected_of_circleSubmersion74` (X-side): an open compact `O` with a circle-valued
-  submersion `p` whose fibre over `1` is preconnected is preconnected (the image of the
-  complementary clopen part under `p` would be a proper clopen subset of `S¹`);
-* `isSmoothEmbedding_sphere_comp_carrier74` / `…_torus_…`: a smooth embedding of the standard
-  surface into `X` followed by `ψ` (a carrier of either kind; O-CROSS' `…toHalfSpace_OCX`);
-* `loopRegionOfDiffeo74`, `SphereLoopExit74.ofDiffeo74`, `TorusLoopExit74.ofDiffeo74`: the region
-  `ψ(O)`, `p ∘ ψ⁻¹`, the fibre `ψ ∘ emb`, on a carrier with empty boundary.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -28,9 +10,9 @@ noncomputable section
 open Set Function Manifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "I3" => 𝓘(ℝ, EuclideanSpace ℝ (Fin 3))
@@ -40,15 +22,11 @@ section Connected
 variable {X : Type} [TopologicalSpace X] [ChartedSpace E3 X] [IsManifold I3 ∞ X]
 
 omit [IsManifold I3 ∞ X] in
-/-- **Connectedness from a circle-valued submersion** (X-side): an open compact `O ⊆ X` with
-`p : X → S¹` smooth on `O` with onto differential and preconnected fibre `{x ∈ O | p x = 1}` is
-preconnected. -/
 theorem isPreconnected_of_circleSubmersion74 {O : Set X} (hO : IsOpen O) (hc : IsCompact O)
     {p : X → Circle} (hp : ContMDiffOn I3 (𝓡 1) ∞ p O)
     (hsub : ∀ x ∈ O, Surjective (mfderiv I3 (𝓡 1) p x))
     (hF : IsPreconnected {x | x ∈ O ∧ p x = 1}) : IsPreconnected O := by
   have hopen := (isOpenMap_of_mfderiv_surjective (hp.of_le (by norm_num)) hO hsub).1
-  -- the image of a compact open part is clopen in the circle
   have key : ∀ u v : Set X, IsOpen u → IsOpen v → O ⊆ u ∪ v → O ∩ (u ∩ v) = ∅ →
       {x | x ∈ O ∧ p x = 1} ⊆ u → O ⊆ u := by
     intro u v hu hv hcov hdis hFu
@@ -67,7 +45,6 @@ theorem isPreconnected_of_circleSubmersion74 {O : Set X} (hO : IsOpen O) (hc : I
     have hAcomp : IsCompact (O ∩ v) := by
       rw [hAeq]
       exact hc.diff hu
-    -- `p` maps `O ∩ v` onto a clopen subset of the circle
     have himg : IsOpen (p '' (O ∩ v)) := by
       have h1 : IsOpen ((Subtype.val : O → X) ⁻¹' (O ∩ v)) := hAopen.preimage continuous_subtype_val
       have h2 := hopen _ h1
@@ -120,8 +97,6 @@ variable {X : Type} [TopologicalSpace X] [ChartedSpace E3 X] [IsManifold I3 ∞ 
   {W : CompactCarrier.{0}}
 
 omit [IsManifold I3 ∞ X] in
-/-- **A boundaryless-modelled embedding followed by the carrier diffeomorphism** (either carrier
-kind; the source model needs one nonzero range-preserving translation `s₀`). -/
 theorem isSmoothEmbedding_comp_carrier_shift74 {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] (s₀ : E)
@@ -135,7 +110,6 @@ theorem isSmoothEmbedding_comp_carrier_shift74 {E : Type*} [NormedAddCommGroup E
     · exact hφ.diffeomorph_comp_toHalfSpace_OCX s₀ hs₀ hs₀I ψ
 
 omit [IsManifold I3 ∞ X] in
-/-- The standard sphere embedded in `X` followed by `ψ` is a smooth embedding into `W`. -/
 theorem isSmoothEmbedding_sphere_comp_carrier74 (ψ : X ≃ₘ⟮I3, W.model⟯ W.Carrier)
     {φ : ClosureSphere.{0} → X} (hφ : IsSmoothEmbedding (𝓡 2) I3 ∞ φ) :
     IsSmoothEmbedding (𝓡 2) W.model ∞ (ψ ∘ φ) :=
@@ -147,7 +121,6 @@ theorem isSmoothEmbedding_sphere_comp_carrier74 (ψ : X ≃ₘ⟮I3, W.model⟯ 
     (fun v => modelWithCornersSelf_shift_range_OCX _) ψ hφ
 
 omit [IsManifold I3 ∞ X] in
-/-- The standard torus embedded in `X` followed by `ψ` is a smooth embedding into `W`. -/
 theorem isSmoothEmbedding_torus_comp_carrier74 (ψ : X ≃ₘ⟮I3, W.model⟯ W.Carrier)
     {φ : Torus → X} (hφ : IsSmoothEmbedding torusModel I3 ∞ φ) :
     IsSmoothEmbedding torusModel W.model ∞ (ψ ∘ φ) :=
@@ -162,8 +135,6 @@ theorem isSmoothEmbedding_torus_comp_carrier74 (ψ : X ≃ₘ⟮I3, W.model⟯ W
 
 variable (ψ : X ≃ₘ⟮I3, W.model⟯ W.Carrier) (hW : W.model.boundary W.Carrier = ∅)
 
-/-- **The loop region `ψ(O)`** of an open compact preconnected `O ⊆ X` on a carrier with empty
-boundary. -/
 def loopRegionOfDiffeo74 {O : Set X} (hO : IsOpen O) (hc : IsCompact O)
     (hconn : IsPreconnected O) : LoopRegion74 W where
   O := ψ '' O
@@ -175,7 +146,6 @@ def loopRegionOfDiffeo74 {O : Set X} (hO : IsOpen O) (hc : IsCompact O)
   connected := hconn.image _ ψ.continuous.continuousOn
 
 omit [IsManifold I3 ∞ X] in
-/-- The circle map `p ∘ ψ⁻¹` is smooth with onto differential on `ψ(O)`. -/
 theorem loopProjOfDiffeo74_smooth {O : Set X} {p : X → Circle}
     (hp : ContMDiffOn I3 (𝓡 1) ∞ p O) :
     ContMDiffOn W.model (𝓡 1) ∞ (p ∘ ψ.symm) (ψ '' O) :=
@@ -197,7 +167,6 @@ theorem loopProjOfDiffeo74_sub {O : Set X} (hO : IsOpen O) {p : X → Circle}
   rw [mfderiv_comp y h1 h2, ContinuousLinearMap.coe_comp]
   exact Surjective.comp (hsub _ hyO) (mfderiv_diffeo_bijective_R74 ψ.symm y).2
 
-/-- **The sphere loop exit from the source side.** -/
 def SphereLoopExit74.ofDiffeo74 {O : Set X} (hO : IsOpen O) (hc : IsCompact O)
     (hconn : IsPreconnected O) {p : X → Circle} (hp : ContMDiffOn I3 (𝓡 1) ∞ p O)
     (hsub : ∀ x ∈ O, Surjective (mfderiv I3 (𝓡 1) p x)) {emb : ClosureSphere.{0} → X}
@@ -222,7 +191,6 @@ def SphereLoopExit74.ofDiffeo74 {O : Set X} (hO : IsOpen O) (hc : IsCompact O)
       obtain ⟨z, rfl⟩ := hx
       exact ⟨z, rfl⟩
 
-/-- **The torus loop exit from the source side.** -/
 def TorusLoopExit74.ofDiffeo74 {O : Set X} (hO : IsOpen O) (hc : IsCompact O)
     (hconn : IsPreconnected O) {p : X → Circle} (hp : ContMDiffOn I3 (𝓡 1) ∞ p O)
     (hsub : ∀ x ∈ O, Surjective (mfderiv I3 (𝓡 1) p x)) {emb : Torus → X}
@@ -248,7 +216,6 @@ def TorusLoopExit74.ofDiffeo74 {O : Set X} (hO : IsOpen O) (hc : IsCompact O)
       exact ⟨z, rfl⟩
 
 omit [IsManifold I3 ∞ X] in
-/-- The region of the sphere loop exit is `ψ(O)`. -/
 theorem SphereLoopExit74.ofDiffeo74_O {O : Set X} (hO : IsOpen O) (hc : IsCompact O)
     (hconn : IsPreconnected O) {p : X → Circle} (hp : ContMDiffOn I3 (𝓡 1) ∞ p O)
     (hsub : ∀ x ∈ O, Surjective (mfderiv I3 (𝓡 1) p x)) {emb : ClosureSphere.{0} → X}
@@ -257,7 +224,6 @@ theorem SphereLoopExit74.ofDiffeo74_O {O : Set X} (hO : IsOpen O) (hc : IsCompac
   rfl
 
 omit [IsManifold I3 ∞ X] in
-/-- The region of the torus loop exit is `ψ(O)`. -/
 theorem TorusLoopExit74.ofDiffeo74_O {O : Set X} (hO : IsOpen O) (hc : IsCompact O)
     (hconn : IsPreconnected O) {p : X → Circle} (hp : ContMDiffOn I3 (𝓡 1) ∞ p O)
     (hsub : ∀ x ∈ O, Surjective (mfderiv I3 (𝓡 1) p x)) {emb : Torus → X}
@@ -267,4 +233,4 @@ theorem TorusLoopExit74.ofDiffeo74_O {O : Set X} (hO : IsOpen O) (hc : IsCompact
 
 end Transport
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

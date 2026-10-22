@@ -4,7 +4,6 @@ import DifferentialGeometry.Geometry.Exponential.ChartFlow.Coordinates.VectorFie
 import DifferentialGeometry.Geometry.Exponential.Defs
 import DifferentialGeometry.Geometry.Geodesic.Flow.ChartPhase
 
-
 open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section

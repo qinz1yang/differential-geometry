@@ -5,7 +5,7 @@ open Set Filter MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 variable {E H M : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -28,7 +28,6 @@ private theorem action_minimum_le_join_of_carrier
   obtain ⟨γ, hγ, hγ0, _, hact⟩ := exists_lRegularizedAction_join_lt_on_carrier
     S hS.smoothMetric ⟨hS.scalarCont⟩ T 0 a b ha hab α β hα hβ hnode hclock hε
   exact (hmin γ hγ (hγ0.trans hstart)).trans hact.le
-
 
 private theorem action_minimum_time_bound
     (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S) (T : ℝ)
@@ -95,7 +94,6 @@ private theorem action_minimum_time_bound
   rw [abs_le]
   constructor <;> dsimp only [P] at * <;> linarith
 
-
 theorem exists_lipschitzOnWith_action_of_compact_free_endpoint_minimizers
     (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S) (T : ℝ)
     {b₀ b₁ : ℝ} (hb₀ : 0 < b₀)
@@ -138,4 +136,4 @@ theorem exists_lipschitzOnWith_action_of_compact_free_endpoint_minimizers
   · rw [Real.dist_eq, Real.dist_eq, abs_of_pos (sub_pos.mpr hba)]
     exact hord hb' ha hba
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

@@ -3,14 +3,13 @@ import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.Iterates
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.TensorCommutator
 import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.Commutator.GradientField
 import DifferentialGeometry.Geometry.Connection.ChartFrame.RicciIdentitySmoothFrame
+
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
-
 noncomputable section
-
 
 open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff BigOperators Matrix
@@ -23,7 +22,7 @@ namespace TensorSpectral
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.L2
 
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.Analysis.Sobolev
+open DifferentialGeometry.RicciFlow DifferentialGeometry.Analysis.Sobolev
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -33,7 +32,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [T2Space M] [SigmaCompactSpace M]
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
-
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 omit [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
@@ -45,7 +43,6 @@ private lemma unitModel_eq_toModel_unitEval
       Tensor0SSpace.eval
         ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from W.toSection x)
           (unitZeroSec (I := I) (M := M) x)) v := rfl
-
 
 omit [CompactSpace M] [SigmaCompactSpace M] in
 private lemma secondCovDeriv_frame_unitEval_eq_iteratedCovGrad
@@ -72,7 +69,6 @@ private lemma secondCovDeriv_frame_unitEval_eq_iteratedCovGrad
     (smoothOrthoFrame_smooth (I := I) g₀ x i) (smoothOrthoFrame_smooth (I := I) g₀ x i) x v
   rw [unitModel_eq_toModel_unitEval, hiter]
   exact hbridge.symm
-
 
 omit [CompactSpace M] [SigmaCompactSpace M] in
 private lemma unitModel_rawTensorConnLapSmooth_eq_frame_sum
@@ -111,7 +107,6 @@ private lemma unitModel_rawTensorConnLapSmooth_eq_frame_sum
   rw [Tensor0SSpace.eval_sum]
   refine Finset.sum_congr rfl (fun i _ => ?_)
   exact secondCovDeriv_frame_unitEval_eq_iteratedCovGrad (I := I) g₀ S x v i
-
 
 omit [SigmaCompactSpace M] in
 theorem rawTensorConnLapSmooth_eq_operatorFieldApplication_cometricDoubleTrace

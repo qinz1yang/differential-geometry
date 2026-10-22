@@ -5,7 +5,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FullPrep
 import DifferentialGeometry.Geometry.Measure.LocalIsometry
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticWindowVolume
 import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapQuotient
-
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.BallVolumeComparison
 
 set_option autoImplicit false
@@ -16,7 +15,7 @@ open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Integral.Measure MeasureTheory
 open scoped Manifold ContDiff Topology ENNReal
-namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.StandardCap
 private abbrev CurvGE3 := EuclideanSpace ℝ (Fin 3)
 private abbrev CurvGIC := (𝓡 2).prod 𝓘(ℝ)
 private local instance {B : ℝ} {hB : 0 < B} : ChartedSpace CurvGE3 (InsertionQuotient hB) :=
@@ -176,8 +175,6 @@ private theorem captured_ball_volume_lower_bound
   exact (riemannianEDistOf_triangle gN q p y).trans_lt
     ((ENNReal.add_lt_add_left hdist hy).trans_le hcapture)
 
-
-
 private theorem standard_cap_ball_volume_pos {ρ : ℝ} (hρ : 0 < ρ) :
     0 < (riemannianVolumeMeasure (𝓡 3) CurvGE3 metric
       (Metric.closedBall (0 : CurvGE3) ρ)).toReal := by
@@ -201,8 +198,6 @@ private theorem cubic_volume_bound_of_le_reserve
     v / R ^ 3 * r ^ 3 ≤ v / R ^ 3 * R ^ 3 :=
       mul_le_mul_of_nonneg_left hpow (by positivity)
     _ = v := div_mul_cancel₀ _ (pow_ne_zero _ hR.ne')
-
-
 
 theorem finiteFullPreparedMetric_captured_tip_ball_volume_ratio_ge [SigmaCompactSpace M]
     (b : CurvGB) (heps : ε ≤ 1 / 2) {ρ Rmax : ℝ}
@@ -267,10 +262,9 @@ theorem finiteFullPreparedMetric_captured_tip_ball_volume_ratio_ge [SigmaCompact
   exact cubic_volume_bound_of_le_reserve hr.le hRmax hrR hv.le
     (captured_ball_volume_lower_bound (S.base.metric t) _ q hcapture htip')
 
-
 section
 
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem finiteFullPreparedMetric_normalized_window_ball_volume_ge
  [SigmaCompactSpace M]
@@ -312,8 +306,6 @@ theorem finiteFullPreparedMetric_normalized_window_ball_volume_ge
   exact congrArg (fun a => Q * a)
     (finiteFullPreparedMetric_witness_inner I hδ f hf hdisj hs U g R hRet c hc
       x₀ order d₀ hOriginal hrec d hmap hside w b p v z).symm
-
-
 
 theorem exists_uniform_finiteFullPreparedMetric_window_ball_volume_lower (R₀ : ℝ) :
     ∃ ν : ℝ, 0 < ν ∧
@@ -382,12 +374,11 @@ theorem exists_uniform_finiteFullPreparedMetric_window_ball_volume_lower (R₀ :
     (finiteFullPreparedMetric_witness_inner I hδ f hf hdisj hs U g R hRet c hc
       x₀ order d₀ hOriginal hrec d hmap hside w b p v z).symm
 
-
 end
 
 section
 
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem exists_uniform_finiteFullPreparedMetric_window_ball_volume_lower_on_flow (R₀ : ℝ) :
     ∃ ν : ℝ, 0 < ν ∧
@@ -544,7 +535,7 @@ end
 
 section
 
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem exists_uniform_finiteFullPreparedMetric_window_ball_volume_lower_unscaled (R₀ : ℝ) :
     ∃ ν : ℝ, 0 < ν ∧
@@ -611,7 +602,6 @@ theorem exists_uniform_finiteFullPreparedMetric_window_ball_volume_lower_unscale
   have hdim : Module.finrank ℝ CurvGE3 = 3 := by simp [CurvGE3]
   simpa only [hdim] using (DifferentialGeometry.Geometry.Measure.riemannianVolumeMeasure_ball_ge_scaleMetric_iff
     gRet Q (d b).scalar_pos (F ((w b).window p)) r (ENNReal.ofReal ν)).mp (by simpa only [hdim] using hv)
-
 
 theorem exists_uniform_finiteFullPreparedMetric_ball_volume_lower_or_retained_ball :
     ∃ δ ν : ℝ, 0 < δ ∧ 0 < ν ∧
@@ -686,7 +676,6 @@ theorem exists_uniform_finiteFullPreparedMetric_ball_volume_lower_or_retained_ba
     exact hvolume I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w
       b heps x hx r hr hscale1 (by linarith)
   · exact Or.inr hold
-
 
 theorem exists_uniform_finiteFullPreparedMetric_small_ball_volume_lower_or_retained_neighborhood :
     ∃ ν : ℝ, 0 < ν ∧
@@ -775,7 +764,6 @@ theorem exists_uniform_finiteFullPreparedMetric_small_ball_volume_lower_or_retai
       hrec d hmap hside w b heps x hx r hr hscale1 (by linarith)
   · exact Or.inr hbuffer
 
-
 theorem exists_uniform_finiteFullPreparedMetric_small_ball_volume_lower_or_retained_ball :
     ∃ ν : ℝ, 0 < ν ∧
       ∀ {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E],
@@ -839,7 +827,6 @@ theorem exists_uniform_finiteFullPreparedMetric_small_ball_volume_lower_or_retai
   · exact Or.inl (hvolume r hr hrr)
   · exact Or.inr ((riemannianBallOf_mono _ _ (mul_le_mul_of_nonneg_left hrr (by norm_num))).trans hbuffer)
 
-
 end
 
-end DifferentialGeometry.PDE.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.StandardCap

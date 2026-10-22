@@ -42,7 +42,6 @@ theorem closure_image_subtype_val_positive_product
       exact hq
   · exact union_subset (image_closure_subset_closure_image continuous_subtype_val) hbase
 
-
 theorem frontier_image_subtype_val_positive_product
     {A : Type*} [TopologicalSpace A]
     {S : Set (univ ×ˢ Ioi (0 : ℝ) : Set (A × ℝ))}
@@ -72,7 +71,6 @@ theorem frontier_image_subtype_val_positive_product
     change z.val.2 = 0 at h
     exact (ne_of_gt hzpos) h
   rw [hbase]
-
 
 theorem interior_closure_image_subtype_val_positive_product
     {A : Type*} [TopologicalSpace A]

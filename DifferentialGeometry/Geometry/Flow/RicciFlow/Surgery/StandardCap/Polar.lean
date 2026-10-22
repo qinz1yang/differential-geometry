@@ -9,7 +9,7 @@ open Bundle DifferentialGeometry DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Metric
 open scoped Manifold ContDiff InnerProductSpace
 
-namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.StandardCap
 
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev Sphere2 := Metric.sphere (0 : E3) 1
@@ -43,4 +43,4 @@ theorem metric_polar_pullback_cylindrical (q : Sphere2 × ℝ)
     roundCylinderMetric_inner]
   exact congrArg (fun t : ℝ => 2 * t + v.2 * w.2) (roundMetric_inner q.1 v.1 w.1)
 
-end DifferentialGeometry.PDE.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.StandardCap

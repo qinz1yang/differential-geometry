@@ -2,13 +2,6 @@ import DifferentialGeometry.Geometry.Geodesic.Convergence.BufferedLiftFlow
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
 import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.OpenSubtype
 
-/-!
-# Actual limit geodesic-flow domain on a buffered open source
-
-The complete ambient geodesic remains in the original buffered image by its unit-speed bound.
-The native inverse equation then supplies the incomplete source flow on the entire interval.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -116,7 +109,6 @@ theorem bufferedOpenLimit_geodesicFlow_domain
     intrinsicGeodesic g hNorm ((j : U → M) q) (mfderiv I I (j : U → M) q v) t at heq
   rw [hjFun, DifferentialGeometry.mfderiv_subtype_val_apply] at heq
   exact heq
-
 
 private instance realFinrankPositive : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 

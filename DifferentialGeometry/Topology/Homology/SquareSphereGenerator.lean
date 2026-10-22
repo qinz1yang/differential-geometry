@@ -64,8 +64,6 @@ private theorem squareTriangleCenter_mem_cubeInterior :
   rw [cubeInterior_eq_compl_boundary]
   exact squareTriangleCenter_not_mem_boundary.{u}
 
-
-
 private theorem squareTriangleCoordinate_lower :
     (squareTriangleCoordinate.{u}.comp liftedSquareUp).comp
       (squareAffineMap 2 ![squareOrigin, squareEast, squareNorthEast]) =
@@ -142,8 +140,6 @@ private theorem squareTriangleCoordinate_fundamentalChain_relative :
     squareTriangleCoordinate_lower_chain,
     integralRelativeProjection_eq_zero_of_mem 2 _ _ squareTriangleCoordinate_upper_mem, sub_zero]
 
-
-
 private theorem integralCoefficients_hom_ext {M : ModuleCat.{u} ℤ}
     {f g : integralSingularCoefficients ⟶ M}
     (h : f (ULift.up (1 : ℤ)) = g (ULift.up (1 : ℤ))) : f = g := by
@@ -207,8 +203,6 @@ private theorem squareTriangleCoordinate_localClass :
     (by rw [squareTriangleCoordinate_localChain]; exact
       SimplexDegree.standardTriangleRelativeChain_boundary)).trans ?_
   exact integralRelativeClassOf_congr 1 _ squareTriangleCoordinate_localChain
-
-
 
 private theorem squareTriangleCollapse_mapsTo :
     MapsTo liftedSquareCollapse ({squareTriangleCenter}ᶜ : Set (liftedSquare.{u}))
@@ -281,6 +275,5 @@ theorem isSphereHomologyGenerator_squareSphereFundamentalClass :
     IsSphereHomologyGenerator 1 squareSphereFundamentalClass.{u} :=
   (isSphereHomologyGenerator_iff_exists_functional 1 _).mpr
     ⟨squareSphereLocalDegree, squareSphereLocalDegree_squareSphereFundamentalClass⟩
-
 
 end DifferentialGeometry.Topology

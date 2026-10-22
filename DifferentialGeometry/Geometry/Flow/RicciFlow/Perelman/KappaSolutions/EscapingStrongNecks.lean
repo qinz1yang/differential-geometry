@@ -9,12 +9,12 @@ noncomputable section
 open Filter Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
 open CanonicalNeighborhood CanonicalNeighborhood.FiniteHorn
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -90,7 +90,7 @@ theorem ancient_kappa_three_exists_escaping_strong_neck_centers_of_positive_sect
   exact ancient_kappa_three_exists_escaping_strong_neck_centers_of_diffeomorph_euclidean
     F hF he p hepsilon hepsilon1 heta
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end
 
@@ -99,12 +99,12 @@ noncomputable section
 open Filter Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
 open CanonicalNeighborhood CanonicalNeighborhood.FiniteHorn
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -195,6 +195,6 @@ theorem ancient_kappa_three_exists_disjoint_escaping_neckWitnesses_of_positive_s
   exact ancient_kappa_three_exists_disjoint_escaping_neckWitnesses_of_diffeomorph_euclidean
     F hF ⟨e⟩ p hepsilon hepsilon1 heta hetasmall
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

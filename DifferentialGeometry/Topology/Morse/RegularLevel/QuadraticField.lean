@@ -144,5 +144,4 @@ theorem exists_unitSpeedVectorField_radial_nhds_on_compact
       (fun _ => hCχ) hdisjoint
   exact ⟨V, hV, hsupp, hdf, hrate, hcoords Unit.unit⟩
 
-
 end DifferentialGeometry.Topology.Morse

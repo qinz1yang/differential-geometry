@@ -2,27 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRigidityContri
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeCollarExitsBC7C
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPacketsBFApplications
 
-/-!
-# BCG01 on the stored boundary supply (lane B-BCG-ROWS)
-
-Blueprint `master207B.tex`, BCG01 (B:8727–8820, "whole boundary support lists and their original
-domains"), on ONE `S : BoundarySupplyCore` (the stored T3B supply: packet, scale, completion and
-the final family `LocalPacketsOnBFRZ`), in BCP03's nonproduct case (`S.SeparatedCollarZero_BIF`),
-with the physical scale `r_∂ = β₁³/1000` of the stored collar smallness `ρ ≤ β₁³/2000`, `L = 10⁶Δ`,
-BCG01's request `r_∂ < 1/(1000L)` (`β₁³·10⁶Δ < 1`) and the unified register clause
-`10⁶ΔΛ < 10⁻⁵`, `1 ≤ Δ`, `0 < Λ`.
-
-**`BoundarySupplyCore.bcg01_row_BGR`**: for every reference domain `D = B_g(p, Cρ(p))`, `C ≤ .95L`:
-(a) at most ONE closed boundary support meets `D`; (b) if the `b`th does, `ρ(p) < 2r_∂` and
-`D ⊂ e_b{19 < z < 91} ∩ {19 < η_b < 91}` (the SAME height `η_b`); (c) then no selected zero ball
-meets `D`; (d) every boundary block is smooth on the whole carrier; (e) the revised edge selection
-gives the four-family cover on `D ≥ 35`; (f) every selected edge packet's radius-`100Δρ_j` domain
-lies in `D > 10` and has no `3`-splitting (BCG7-COLLAR exit 1; exits 2–3, the LFR38 circle-collar
-cover, are `LocalPacketsOnBFRZ.edgeB_collar_{twoStratum,coveredByCircle}_BC7C` on the SAME
-`S.family`). The three stage reference domains (`C_a = 10, 20Δ, 950000Δ`) are instances
-(`bcg01_stage_lists_BGR`). The derivative bound `‖DF‖ ≤ 1000(N+2)P²` is lane B-DFB's.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -30,8 +9,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -57,14 +36,10 @@ namespace BoundarySupplyCore
 variable (S : BoundarySupplyCore K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
   ζ Λz W g δn n B oM)
 
-/-- The unified register clause gives BCG-8b's `100ΔΛ ≤ 10⁻⁶`. -/
 theorem hundred_delta_lambda_le_BGR (hΛΔ : 1000000 * Δ * Λ < 1 / 100000) :
     100 * Δ * Λ ≤ 1 / 1000000 := by
   linarith
 
-/-- **BCG01 (a)–(c) at one reference domain** `D = B_g(p, Cρ(p))`, `C ≤ .95L`, in the nonproduct
-case: the whole boundary support list is a subsingleton; a member `b` has `ρ(p) < 2r_∂ = β₁³/500`,
-`D ⊂ e_b{19 < z < 91} ∩ {19 < η_b < 91}`, and `D` misses every selected zero ball. -/
 theorem bcg01_reference_domain_BGR (hsep : S.SeparatedCollarZero_BIF) (hΛ : 0 < Λ) (hΔ : 1 ≤ Δ)
     (hβ1 : 0 < β 1) (hΛΔ : 1000000 * Δ * Λ < 1 / 100000) (hreq : β 1 ^ 3 * (1000000 * Δ) < 1)
     (p : W.Carrier) {C : ℝ} (hC : C ≤ 95 / 100 * (1000000 * Δ)) :
@@ -106,9 +81,6 @@ theorem bcg01_reference_domain_BGR (hsep : S.SeparatedCollarZero_BIF) (hΛ : 0 <
     (fun z => (S.family.zero.zero z.1 z.2).radius) (fun z i => hsep.2.1 z.1 z.2 i) hi
   exact ⟨h.1, h.2.1, fun z hz => h.2.2 ⟨z, hz⟩⟩
 
-/-- **BCG01 (a)–(c) at the three stage reference domains** `D_a = B_g(a, C_aρ(a))`,
-`C_a = 10, 20Δ, 950000Δ` (BIFACE's `boundaryList_BIF`): `J_∂(a)` is a subsingleton and a member has
-`ρ(a) < 2r_∂`. -/
 theorem bcg01_stage_lists_BGR (hsep : S.SeparatedCollarZero_BIF) (hΛ : 0 < Λ) (hΔ : 1 ≤ Δ)
     (hβ1 : 0 < β 1) (hΛΔ : 1000000 * Δ * Λ < 1 / 100000) (hreq : β 1 ^ 3 * (1000000 * Δ) < 1)
     (st : Fin 3) (a : W.Carrier) :
@@ -121,11 +93,6 @@ theorem bcg01_stage_lists_BGR (hsep : S.SeparatedCollarZero_BIF) (hΛ : 0 < Λ) 
   obtain ⟨h1, h2⟩ := S.bcg01_reference_domain_BGR hsep hΛ hΔ hβ1 hΛΔ hreq a hC
   exact ⟨h1, fun i hi => (h2 i hi).1⟩
 
-/-- **BCG01 on the stored supply** (all clauses except `‖DF‖ ≤ 1000(N+2)P²`, lane B-DFB): (a)–(c)
-at every reference domain `B_g(p, Cρ(p))`, `C ≤ .95L`; (d) the boundary blocks are smooth on `W`;
-(e) the four-family cover of `{D ≥ 35}` by the revised edge selection; (f) every revised edge
-centre is in `{D > 20}` and its whole radius-`100Δρ_j` domain lies in `{D > 10}` without a
-`3`-splitting. -/
 theorem bcg01_row_BGR (hsep : S.SeparatedCollarZero_BIF) (hΛ : 0 < Λ) (hΔ : 1 ≤ Δ)
     (hβ1 : 0 < β 1) (hΛΔ : 1000000 * Δ * Λ < 1 / 100000) (hreq : β 1 ^ 3 * (1000000 * Δ) < 1) :
     letI := inducedMetricSpace S.completion.metric

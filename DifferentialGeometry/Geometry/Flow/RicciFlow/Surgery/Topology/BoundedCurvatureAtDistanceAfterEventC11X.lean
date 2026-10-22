@@ -1,38 +1,23 @@
 import Batteries.Tactic.OpenPrivate
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurvatureAtDistanceAfterEvent
 
-/-!
-# BoundedCurvatureAtDistanceAfterEventC11X（S-CH11-EXT2，extension of 已跟踪宿主
-`Topology/BoundedCurvatureAtDistanceAfterEvent.lean`）
-
-astra 新增 `RetainedCoreHistory.exists_scalar_bound_at_distance_of_not_capWindowPoint_`
-`{of_birth_metric_comparison,at_birth}`（在实际 post-event birth metric 上直接给 scalar bound，不需要
-surgery 之后的正时间）；
-旧 `…_after_event` 在 donor 里改写成它们的推论。W8 宿主保持不变；本文件逐字抄写两个新增定理。
-宿主私有的 `sqrt_two_mul_le_of_le_sqrt_exp_mul` 用 `open private` 取得，不重复声明。
-直接用户：`BirthTimeZeroBound`（EXT1 的 port）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter TopologicalSpace
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 open private sqrt_two_mul_le_of_le_sqrt_exp_mul from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurvatureAtDistanceAfterEvent
 
-/-- Scalar bounds on a normalized output ball follow from comparison with the
-actual surgery-birth metric. The incoming regular slices and actual survivor map
-supply the geometric proof; no positive elapsed time after surgery is needed. -/
 theorem RetainedCoreHistory.exists_scalar_bound_at_distance_of_not_capWindowPoint_of_birth_metric_comparison
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) (κ C1 C2 : ℝ) (hκ : 0 < κ) (Ctime Cgrad : ℝ≥0)
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) (A : ℝ) (hA : 0 < A)
@@ -248,10 +233,6 @@ theorem RetainedCoreHistory.exists_scalar_bound_at_distance_of_not_capWindowPoin
   rw [hKc] at hz1
   linarith only [hz1, hz2.1, hz2.2, hR0]
 
-/-- The same estimate on the actual post-event birth metric. Initial-time
-vacuity is not used: all incoming history hypotheses and the original cutoff
-records are retained, and the absence of a cap-window point forces the ball to
-survive through the event. -/
 theorem RetainedCoreHistory.exists_scalar_bound_at_distance_of_not_capWindowPoint_at_birth
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) (κ C1 C2 : ℝ) (hκ : 0 < κ) (Ctime Cgrad : ℝ≥0)
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) (A : ℝ) (hA : 0 < A)
@@ -289,4 +270,4 @@ theorem RetainedCoreHistory.exists_scalar_bound_at_distance_of_not_capWindowPoin
     exact le_mul_of_one_le_left (DifferentialGeometry.metric_inner_self_nonneg _ x v)
       (Real.one_le_exp (by norm_num))
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

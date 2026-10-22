@@ -1,38 +1,24 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspBoundaryBD.Length
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspBoundaryBD.LoopRegular
 
-/-!
-# IMS04 / G4d（S-A10-BOUNDARY, suffix `_BD`）：`γ_t = loopLift (M.transported t ht)` 光滑、周期、正则
-
-曲率估计与边界积分（G5）需要 `γ_t` 是 `ContMDiff ∞`、周期 1、速度处处非零：
-
-* `transported_contMDiff_BD`：`γ_t = cores.map ∘ cuspMap ∘ (loop, halfZero)`，`cores.map` 在开集
-  `domain` 上光滑，slice 点落在 `domain`（`ball ⊆ domain`）；
-* `transported_periodic_BD`：`γ_t (x + 1) = γ_t x`（`loopLift_add_intCast`）；
-* `transported_velocity_ne_zero_BD`：`accuracy t < 1` 时速度处处非零（G4c `loop` 正则 + 切线
-  `cuspIsometry` + G1 的 `pullback_inner_pos_BD`）。
--/
-
 set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology GC.Endpoint Set
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Topology.ThreeManifold Set
 open scoped Manifold ContDiff
-namespace GC.LongTime
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g} {K : ℕ}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
   {cores : PersistentHyperbolicCores F K}
 
-/-- `β = cuspMap ∘ (loop, halfZero)` 光滑。 -/
 theorem PrescribedCuspMeridian.slice_contMDiff_BD (M : PrescribedCuspMeridian cores) :
     ContMDiff 𝓘(ℝ, ℝ) (𝓡 3) ∞ (fun s : ℝ => (M.exterior.truncation M.model).cuspMap M.port
       (loopLift M.loop s, halfZero)) :=
   ((M.exterior.truncation M.model).cuspEmbedding M.port).contMDiff.comp
     (M.smooth.prodMk contMDiff_const)
 
-/-- `γ_t` 光滑。 -/
 theorem PrescribedCuspMeridian.transported_contMDiff_BD (M : PrescribedCuspMeridian cores)
     (t : ℝ) (ht : M.exterior.start ≤ t) :
     ContMDiff 𝓘(ℝ, ℝ) (𝓡 3) ∞ (loopLift (M.transported t ht)) := by
@@ -41,14 +27,12 @@ theorem PrescribedCuspMeridian.transported_contMDiff_BD (M : PrescribedCuspMerid
   exact (cores.smooth M.model t ht').comp_contMDiff M.slice_contMDiff_BD
     (fun s => cores.advertised_ball M.model t ht' (M.slice_mem_ball_BD t ht s))
 
-/-- `γ_t` 周期 `1`。 -/
 theorem PrescribedCuspMeridian.transported_periodic_BD (M : PrescribedCuspMeridian cores)
     (t : ℝ) (ht : M.exterior.start ≤ t) (x : ℝ) :
     loopLift (M.transported t ht) (x + 1) = loopLift (M.transported t ht) x := by
   have := loopLift_add_intCast (M.transported t ht) x 1
   rwa [Int.cast_one] at this
 
-/-- `accuracy t < 1` 时 `γ_t` 的速度处处非零。 -/
 theorem PrescribedCuspMeridian.transported_velocity_ne_zero_BD (M : PrescribedCuspMeridian cores)
     (t : ℝ) (ht : M.exterior.start ≤ t) (hacc : cores.accuracy t < 1) (s : ℝ) :
     mfderiv 𝓘(ℝ, ℝ) (𝓡 3) (loopLift (M.transported t ht)) s 1 ≠ 0 := by
@@ -83,4 +67,4 @@ theorem PrescribedCuspMeridian.transported_velocity_ne_zero_BD (M : PrescribedCu
   rw [h4] at hpos
   simp at hpos
 
-end GC.LongTime
+end DifferentialGeometry.RicciFlow.LongTime

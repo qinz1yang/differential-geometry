@@ -1,11 +1,10 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.RoundBackwardFlow
 import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.RoundMetric
 
-
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Filter Set
 open DifferentialGeometry.Geometry
@@ -32,7 +31,6 @@ local instance roundSpaceFormC1 : IsManifold I 1 F.M := IsManifold.of_le (n := �
 local instance roundSpaceFormT2 : T2Space F.M := F.t2
 local instance roundSpaceFormSigma : SigmaCompactSpace F.M := F.sigmaCompact
 
-
 def IsShrinkingSphericalSpaceFormFlow : Prop :=
   ∃ (T : ℝ) (hT : 0 < T),
     ∃ D : RoundSphereQuotient.{0, u} (EuclideanSpace ℝ (Fin 4)) 3,
@@ -49,7 +47,6 @@ local instance roundSpaceFormLimitSmooth : IsManifold I ∞ L.M := L.smooth
 local instance roundSpaceFormLimitC1 : IsManifold I 1 L.M := IsManifold.of_le (n := ∞) (by decide)
 local instance roundSpaceFormLimitT2 : T2Space L.M := L.t2
 local instance roundSpaceFormLimitSigma : SigmaCompactSpace L.M := L.sigmaCompact
-
 
 theorem ancient_sphericalSpaceFormFlow_of_round_backward_convergence
     (hdim : Module.finrank ℝ E = 3) (hconn : ConnectedSpace F.M)
@@ -97,4 +94,4 @@ theorem ancient_sphericalSpaceFormFlow_of_round_backward_convergence
   simp only [div_mul_eq_div_div]
   ring
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

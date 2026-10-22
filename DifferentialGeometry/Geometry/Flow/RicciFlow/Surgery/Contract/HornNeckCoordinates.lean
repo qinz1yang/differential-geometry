@@ -14,7 +14,7 @@ open Set Function TopologicalSpace Manifold
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -92,7 +92,7 @@ theorem neckCentralDomain_subset_horn_of_scalar_high
 
 end TerminalCorePresentation
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end
 
@@ -103,7 +103,7 @@ open Set Function TopologicalSpace Manifold
 open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -189,7 +189,7 @@ theorem exists_neck_coordinates_in_horn
   have hF : IsSmoothEmbedding NeckCylinderModel ThreeModel ∞ F :=
     isSmoothEmbedding_intoOpen NeckCylinderModel ThreeModel _ F hcomp
   have hΘ : IsSmoothEmbedding NeckCylinderModel NeckCylinderModel ∞ Θ :=
-    IsSmoothEmbedding.comp (DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.diffeomorph_isSmoothEmbedding (P.positiveHornDiffeomorph c e).symm) hF (by simp)
+    IsSmoothEmbedding.comp (DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.diffeomorph_isSmoothEmbedding (P.positiveHornDiffeomorph c e).symm) hF (by simp)
   refine ⟨Θ, hΘ, ?_⟩
   intro q
   exact diffeomorphOntoImage_symm_apply (P.positiveHornMap c e) (P.positiveHornMap_local c e)
@@ -197,7 +197,7 @@ theorem exists_neck_coordinates_in_horn
 
 end TerminalCorePresentation
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end
 
@@ -208,7 +208,7 @@ open Set Function TopologicalSpace Manifold
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.TerminalCorePresentation
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.TerminalCorePresentation
 
 universe u
 
@@ -258,6 +258,6 @@ theorem exists_scale_threshold_neck_coordinates_beyond_depth
     (le_div_iff₀ N.scale_pos).mp (by linarith)
   exact (not_lt_of_ge (hlower.trans hscalar)) hhigh
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.TerminalCorePresentation
+end DifferentialGeometry.RicciFlow.Surgery.Topology.TerminalCorePresentation
 
 end

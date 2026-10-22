@@ -5,23 +5,15 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegio
 
 set_option autoImplicit false
 
-/-!
-# CH12-CX8: applying O7 to actual local realizations
-
-This adapter discharges O7's metric comparison, scalar lower bound and deficit realization
-from a solution with bounded curvature and injective local isometries into the actual stages.
-Uniform canonical `C²` convergence is the remaining compactness input.
--/
-
 noncomputable section
 open Set Filter TopologicalSpace MeasureTheory
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 section Realized
@@ -33,7 +25,6 @@ private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 omit [SigmaCompactSpace M] in
-/-- Uniform comparison on a bounded-curvature closed backward window. -/
 theorem inner_comparison_of_curvature_CX8
     (L : ℝ → SmoothRiemannianMetric ThreeModel M) {θ K : ℝ} (hθ : 0 ≤ θ) (hK : 0 ≤ K)
     (hS : IsSolutionOn (flowOn_O7 L θ hθ))
@@ -53,12 +44,9 @@ theorem inner_comparison_of_curvature_CX8
   have habs : |(0 : ℝ) - s| ≤ θ := abs_le.mpr ⟨by linarith [hs.2], by linarith [hs.1]⟩
   nlinarith
 
-/-- All three analytic realization hypotheses of O7 follow from linked local pullbacks.
-The supremum-norm convergence supplied by local flow compactness also gives its fourth
-(`hconv`) hypothesis. -/
 theorem eventually_defect_lt_of_realized_limit_CX8
-    {P : OrientedThreeStage.{u}} {g₀ : P.Metric} {F : GC.Interface.RawSurgery P g₀}
-    {δ : ℝ → ℝ} (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
+    {P : OrientedThreeStage.{u}} {g₀ : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g₀}
+    {δ : ℝ → ℝ} (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (g : ℝ → SmoothRiemannianMetric ThreeModel M)
     (L : ℕ → ℝ → SmoothRiemannianMetric ThreeModel M)
     {θ K : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hK : 0 ≤ K)
@@ -75,7 +63,7 @@ theorem eventually_defect_lt_of_realized_limit_CX8
       L n s = scaleMetric (t n)⁻¹ (inv_pos.mpr (ht n)) (localPullMetric m f hf) ∧
       (∀ x : X.Carrier, -3 / (2 * (t n * (1 + s) + Hp.scalarShift)) ≤ metricScalarAt m x) ∧
       metricDeficit_O7 m Hp.scalarShift (t n * (1 + s)) =
-        metricDeficit_O7 (GC.LongTime.postMetric F.observation (t n * (1 + s)))
+        metricDeficit_O7 (DifferentialGeometry.RicciFlow.LongTime.postMetric F.observation (t n * (1 + s)))
           Hp.scalarShift (t n * (1 + s))) (q : M) :
     ∀ ε : ℝ, 0 < ε → ∀ᶠ n in atTop, sSup (defectSet_O5 (L n 0) q) < ε := by
   have hconv' : ∀ A : Set M, IsCompact A → ∀ ε : ℝ, 0 < ε →
@@ -97,7 +85,7 @@ theorem eventually_defect_lt_of_realized_limit_CX8
       (∀ y ∈ B, κ ≤ metricScalarAt (L n s) y +
         3 * t n / (2 * (t n * (1 + s) + Hp.scalarShift))) →
       Real.sqrt (t n) * κ * (riemannianVolumeMeasure ThreeModel M (L n s) B).toReal ≤
-        metricDeficit_O7 (GC.LongTime.postMetric F.observation (t n * (1 + s)))
+        metricDeficit_O7 (DifferentialGeometry.RicciFlow.LongTime.postMetric F.observation (t n * (1 + s)))
           Hp.scalarShift (t n * (1 + s)) := by
     intro n s hs _ B hB κ hκ hκB
     obtain ⟨X, m, f, hf, hinj, hm, hlow, hdef⟩ := hreal n s hs
@@ -119,4 +107,4 @@ theorem eventually_defect_lt_of_realized_limit_CX8
 
 end Realized
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

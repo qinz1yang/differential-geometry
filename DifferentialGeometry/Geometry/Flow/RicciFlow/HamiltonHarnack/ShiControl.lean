@@ -7,7 +7,7 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle
 open DifferentialGeometry.Geometry.Curvature
@@ -619,4 +619,4 @@ theorem exists_hamiltonPerturbedBlock_reaction_lower_bound
   rw [hPcomp, hMcomp] at hmain
   exact hmain
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

@@ -3,7 +3,7 @@ import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorN
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle
 open DifferentialGeometry.Geometry.Connection
@@ -85,4 +85,4 @@ theorem riemann_pullback_trace_normalized_components_hasDerivWithinAt_of_ricci_o
   dsimp [m]
   ring
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

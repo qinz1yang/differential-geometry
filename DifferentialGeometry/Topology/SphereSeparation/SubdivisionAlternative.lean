@@ -218,8 +218,6 @@ theorem sum_sign_barycentricFaceOfSingularSimplex_eq_zero
     (fun _ _ ↦ Finset.mem_univ _)
     (fun σ _ ↦ Equiv.mul_swap_involutive _ _ σ)
 
-
-
 noncomputable def appendLastPerm {n : ℕ}
     (r : Fin (n + 2)) (τ : Equiv.Perm (Fin (n + 1))) :
     Equiv.Perm (Fin (n + 2)) := by
@@ -371,7 +369,6 @@ private theorem stdSimplexMap_affineStandardSimplexMap
   apply Finset.sum_congr rfl
   intro i _
   rw [Finset.mul_sum]
-
 
 noncomputable def standardSimplexFaceMap {n : ℕ} (r : Fin (n + 2)) :
     C(coordinateSet ℝ (Fin (n + 1)), coordinateSet ℝ (Fin (n + 2))) :=

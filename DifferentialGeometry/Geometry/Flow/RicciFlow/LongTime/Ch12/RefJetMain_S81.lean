@@ -2,17 +2,13 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.RefJetWindow_S
 
 set_option autoImplicit false
 
-/-!
-# CH12-S81 / G2b: `refJets_window_S81` (general manifold form of `hReferenceJets`)
--/
-
 noncomputable section
 open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.RicciFlow
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Metric
 open scoped Manifold ContDiff Topology
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [CompleteSpace E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -165,4 +161,4 @@ theorem refJets_window_S81 (h : SmoothRiemannianMetric I M) {K V : Set M} (hKc :
         mul_le_mul_of_nonneg_left hterm hr0.le
     _ = _ := by ring
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

@@ -1,8 +1,6 @@
 import DifferentialGeometry.Geometry.Metric.ParameterPullbackPairing
 import DifferentialGeometry.Geometry.Metric.Family.Continuity
 
-
-
 noncomputable section
 
 open Set Function Bundle Manifold DifferentialGeometry

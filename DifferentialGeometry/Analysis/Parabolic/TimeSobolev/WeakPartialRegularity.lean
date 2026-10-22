@@ -64,5 +64,4 @@ theorem tendsto_wkpNorm_sub_toFun_of_weak_partial_tree
     (W m β).continuousOn_toFun (W (m + 1) (Fin.cons i β)).continuousOn_toFun
     (hweak m β i)
 
-
 end DifferentialGeometry.Analysis.Parabolic.TimeSobolev

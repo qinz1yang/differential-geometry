@@ -1,15 +1,13 @@
 import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianSequence
 import DifferentialGeometry.Geometry.Metric.Approximation.BoundedDiameterLimit
 
-/-! Actual Riemannian pointed limits retain compact uniformly bounded rank-one factors. -/
-
 set_option autoImplicit false
 
 open Set Metric Filter
 open scoped Manifold ContDiff ENNReal Topology
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Comparison.Toponogov
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.CheegerGromovCompactness
 

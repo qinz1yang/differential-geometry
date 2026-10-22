@@ -1,25 +1,13 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SeedsKL84TraceScalar_S74
 
-/-!
-# CH12-S138, group 1a: the backward trace with the scalar barrier, crossing supplied by the partial trace
-
-The same construction as `exists_trace_scalar_bound_S74`, but the existence of a regular crossing at an event is an
-abstract hypothesis `hcross` that may look at the *partial trace* `A` through the point (this is what the `hnc`
-clause of `hcore` needs: it is a statement about traces):
-
-* `event_step_nc_S138`: `event_step_S74` with the cap exclusion replaced by `hcross : ∃ p', RegularCrossing p' q`;
-* `exists_backwardTrace_of_step_tr_S138`: `exists_backwardTrace_of_step_S74` where `hstep` also gets the partial trace;
-* `exists_trace_scalar_bound_nc_S138`: `exists_trace_scalar_bound_S74`, with `hcross`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-open Set Filter DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
+open Set Filter DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
 open scoped Topology
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -186,4 +174,4 @@ theorem exists_trace_scalar_bound_nc_S138 (H : ObservedHistory.{u})
   exact hX (H.activeStage w) (H.activeStage_mono haw) (H.activeStage_mono hwu) w
     (H.activeStage_mem w) haw hwu
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

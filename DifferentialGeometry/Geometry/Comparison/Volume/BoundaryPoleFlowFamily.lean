@@ -2,11 +2,6 @@ import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryCompleteChart
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInwardSmooth
 import DifferentialGeometry.Geometry.Geodesic.Flow.CrossVectorFieldReduction
 
-/-!
-A genuine boundary-chart metric produces an actual velocity-and-time geodesic family.
-Its positive center ray and a jointly smooth neighborhood map into the original true interior.
--/
-
 set_option autoImplicit false
 
 noncomputable section

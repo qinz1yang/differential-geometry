@@ -3,11 +3,11 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.VolumeBridgeEv
 set_option autoImplicit false
 noncomputable section
 open Set Filter MeasureTheory DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Integral.Measure DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal Topology
 universe u
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 variable {P Q : OrientedThreeStage.{u}}
 
@@ -17,8 +17,6 @@ private local instance sigmaCompactTRO_S10 {a s : ℝ} (G : P.IncomingSlab a s) 
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel
       G.terminalRegularOpen.isOpen)
 
-/-- VB-D step: normalised volume does not increase across one event, given the explicit
-event input `hB` (VB-B) and `R ≥ -3/(2(t+c))` on the incoming slab. -/
 theorem event_step_gen_S10 {a s : ℝ} (E : MetricCutCapEvent P Q a s) {c : ℝ} (hc : 0 < c)
     (a' : ℝ) (haa : a ≤ a') (has' : a' < s) (ha : 0 ≤ a)
     (hR : ∀ t ∈ Ioo a s, ∀ x, -(3 / (2 * (t + c))) ≤
@@ -83,7 +81,6 @@ theorem event_step_gen_S10 {a s : ℝ} (E : MetricCutCapEvent P Q a s) {c : ℝ}
   rw [hrw]
   exact hout'
 
-/-- Smooth final slab: normalised volume does not increase. -/
 theorem closed_slab_step_gen_S10 {a b : ℝ} (G : P.ClosedSlab a b) {c : ℝ} (hc : 0 < c) (ha : 0 ≤ a)
     (a' : ℝ) (haa : a ≤ a') (hab' : a' < b)
     (hR : ∀ t ∈ Ioo a b, ∀ x, -(3 / (2 * (t + c))) ≤ metricScalarAt (G.flow.base.metric t) x) :
@@ -102,5 +99,4 @@ theorem closed_slab_step_gen_S10 {a b : ℝ} (G : P.ClosedSlab a b) {c : ℝ} (h
   simp only [flowVolume_S10, Real.rpow_neg hbp.le, Real.rpow_neg hap.le] at h
   simpa [div_eq_mul_inv] using h
 
-
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

@@ -4,7 +4,6 @@ import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.Bootstrap.Bootstr
 
 noncomputable section
 
-
 open Bundle Manifold Set Filter MeasureTheory
 open scoped Manifold Topology ContDiff BigOperators ENNReal NNReal
 
@@ -12,7 +11,6 @@ namespace DifferentialGeometry
 namespace Analysis
 namespace Laplacian
 namespace TensorRegularity
-
 
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.L2

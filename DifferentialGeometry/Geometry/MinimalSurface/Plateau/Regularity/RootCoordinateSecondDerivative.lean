@@ -10,9 +10,6 @@ open Set Metric Filter Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry DifferentialGeometry.Topology
 open scoped Topology ContDiff Manifold
 
-/-- The supplied literal coordinate of the original Morrey leading projection has
-bounded second derivative off the center. The original disk, gradient order,
-coefficient and coordinate are inputs throughout; no new coordinate is chosen. -/
 theorem DiskRegularity.ConsumerAudit.morrey_root_coordinate_second_derivative_bound
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] {M : Type*} [TopologicalSpace M]

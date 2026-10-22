@@ -1,25 +1,16 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.SolidTorusLocalFacesSTR
-
-/-!
-# S-SOLIDTORUS4 (suffix `_STR`), G7 part 6: `local_faces` of the circle base
-
-`localFaces_single_STR` (one active face), `localFaces_corner_STR` (the two corner faces
-`{labVert_STR, labBall_STR}`, independent differentials because `Im q ≠ 0`), the frontier
-dichotomy `frontier_active_STR`, and `local_faces_STR` by the four cases.
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.SolidTorusLocalFacesSTR
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology RealInnerProductSpace
 
-namespace GC.GraphManifold.Assembly.FC39P0.SolidTorusSTR
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.SolidTorusSTR
 
-open GC.GraphManifold.Assembly.FC39P0.SolidTorusSTI GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.SolidTorusSTI DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 local instance carrierCharts_LocalCasesSTR : ChartedSpace (EuclideanHalfSpace 3) Wc.Carrier := by
   change ChartedSpace (EuclideanHalfSpace 3) solidTorusSet.{0}
@@ -34,7 +25,6 @@ local instance decEqLab_STR : DecidableEq Lab_STR := Classical.decEq _
 theorem continuous_phiL_STR (f : Lab_STR) : Continuous (phiL_STR f) :=
   (contMDiff_phiL_STR f).continuous
 
-/-- The open set where two face functions are negative. -/
 def negOpen_STR (f g : Lab_STR) : TopologicalSpace.Opens rows_STR.circle.Base :=
   ⟨{c' | phiL_STR f c' < 0 ∧ phiL_STR g c' < 0},
     (isOpen_lt (continuous_phiL_STR f) continuous_const).inter
@@ -67,9 +57,6 @@ theorem frontier_active_STR (c : rows_STR.circle.Base) (hc : c ∈ frontier rows
     exact mem_cbase_L_STR.2 ⟨hc'.1.le, hc'.2.1.le, hc'.2.2.le⟩
   exact hc.2 (interior_maximal hsub ho ⟨hs1, hs2, hs3⟩)
 
-/-! ## One active face -/
-
-/-- The zero set of a face function on `U ∩ cbase`, described by the fibre test. -/
 private theorem zeroSet_phiL_STR (f : Lab_STR) (U : TopologicalSpace.Opens rows_STR.circle.Base) :
     {c' : rows_STR.circle.Base | c' ∈ U ∧ c' ∈ rows_STR.circle.cbase ∧ phiL_STR f c' = 0} =
       {c' : rows_STR.circle.Base | c' ∈ U ∧ c' ∈ rows_STR.circle.cbase ∧
@@ -115,8 +102,6 @@ theorem localFaces_single_STR (c : rows_STR.circle.Base) (f : Lab_STR)
       exact (hcb c' hU).1 hc'
     · rintro ⟨hU, hle⟩
       exact ⟨(hcb c' hU).2 (hle f (Finset.mem_singleton_self f)), hU⟩
-
-/-! ## The corner -/
 
 theorem labVert_ne_labBall_STR : labVert_STR ≠ labBall_STR := fun h => by
   cases h
@@ -200,4 +185,4 @@ theorem localFaces_corner_STR (c : rows_STR.circle.Base) (hV : phiVert_STR c = 0
       refine ⟨mem_cbase_L_STR.2 ⟨le_of_lt hU, hle _ (Finset.mem_insert_self _ _),
         hle _ (Finset.mem_insert_of_mem (Finset.mem_singleton_self _))⟩, hU⟩
 
-end GC.GraphManifold.Assembly.FC39P0.SolidTorusSTR
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.SolidTorusSTR

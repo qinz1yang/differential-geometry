@@ -100,7 +100,6 @@ theorem exists_proper_smooth_product_of_slabs_eq_on_first_slab
       exact ⟨(z, (n : ℝ) + t), ⟨mem_univ _, by linarith [ht.2.1], by linarith [ht.2.2]⟩,
         (hstrip n z t ht.2).trans htx⟩
 
-
 theorem exists_proper_smooth_product_of_slabs
     (P : ℕ → PartialDiffeomorph IC I (S2 × ℝ) M ∞)
     (η : ℕ → S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ S2)

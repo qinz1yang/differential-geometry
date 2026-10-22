@@ -7,7 +7,7 @@ import DifferentialGeometry.Geometry.Curvature.Product
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry.Geometry.Curvature
 open Filter
@@ -70,7 +70,6 @@ theorem metric_hasDerivWithinAt_fst_of_local_product
   simpa only [SolutionOn.ricciAt, SolutionFamily.ricciAt,
     metricRicciAt_apply_eq_ricciTensor, SolutionOn.family_metric] using hd
 
-
 omit [SigmaCompactSpace N] [SigmaCompactSpace P] in
 theorem metric_hasDerivWithinAt_snd_of_local_product
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
@@ -112,7 +111,6 @@ theorem metric_hasDerivWithinAt_snd_of_local_product
   simpa only [SolutionOn.ricciAt, SolutionFamily.ricciAt,
     metricRicciAt_apply_eq_ricciTensor, SolutionOn.family_metric] using hd
 
-
 omit [SigmaCompactSpace N] [SigmaCompactSpace P] in
 theorem metric_hasDerivAt_fst_of_local_product
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
@@ -126,7 +124,6 @@ theorem metric_hasDerivAt_fst_of_local_product
       (-2 * ricciTensor (g t) x u v) t :=
   (metric_hasDerivWithinAt_fst_of_local_product S hS Phi hPhi g h
     (mem_of_mem_nhds hA) htD hprod x y u v).hasDerivAt hA
-
 
 omit [SigmaCompactSpace N] [SigmaCompactSpace P] in
 theorem metric_hasDerivAt_snd_of_local_product
@@ -142,9 +139,9 @@ theorem metric_hasDerivAt_snd_of_local_product
   (metric_hasDerivWithinAt_snd_of_local_product S hS Phi hPhi g h
     (mem_of_mem_nhds hA) htD hprod x y u v).hasDerivAt hA
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle Set Filter
 open DifferentialGeometry.Geometry.Curvature
@@ -215,4 +212,4 @@ theorem isSolutionOn_fst_of_local_product
   exact metric_hasDerivWithinAt_fst_of_local_product S hS Phi hPhi g h
     ht (hreg ht) hprod x y₀ u v
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

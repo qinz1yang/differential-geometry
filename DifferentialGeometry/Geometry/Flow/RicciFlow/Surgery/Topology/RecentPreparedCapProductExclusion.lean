@@ -7,7 +7,7 @@ open Set Function Bundle Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff ENNReal NNReal
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 universe u uE uH uM
 
 theorem exists_uniform_recent_prepared_cap_product_exclusion_of_scalar_upper_bound
@@ -151,7 +151,6 @@ theorem exists_uniform_recent_prepared_cap_product_exclusion_of_scalar_upper_bou
     z x Atrace hz hanchor Q (2 * C₀ / c) hQ hratio hprod hdim O V Φ hcapture
     εprod hεquarter hεsmall hproduct
 
-
 theorem exists_uniform_recent_prepared_cap_product_exclusion_of_scalar_bounds
     (D r eps a₀ c B : ℝ) (C : ℝ≥0) (ha₀ : 0 < a₀) (hc : 0 < c) (hB : 0 < B)
     (heps : 0 < eps) (hepssmall : eps ≤ 1 / 1000)
@@ -221,7 +220,6 @@ theorem exists_uniform_recent_prepared_cap_product_exclusion_of_scalar_bounds
       D r eps a₀ B C ha₀ hB heps hepssmall hr hfit
   obtain ⟨Qmin,R,εprod,hQmin,hR,hεprod,hεquarter,hcase⟩ := hall c hc
   exact ⟨θ,Qmin,R,εprod,ε₀,δ₀,hθ,hQmin,hR,hεprod,hεquarter,hε₀,hεhalf,hδ₀,hcase⟩
-
 
 theorem exists_uniform_recent_prepared_cap_product_exclusion
     (D r eps a₀ : ℝ) (C : ℝ≥0) (ha₀ : 0 < a₀)
@@ -299,4 +297,4 @@ theorem exists_uniform_recent_prepared_cap_product_exclusion
     (by simpa only [hQeq] using hthreshold) hQlower (by simpa only [mul_one] using hqQ)
     hage hprod hdim O V Φ hcapture hproduct
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

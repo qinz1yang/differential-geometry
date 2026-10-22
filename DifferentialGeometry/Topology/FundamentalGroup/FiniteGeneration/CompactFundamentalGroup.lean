@@ -1,10 +1,11 @@
 import DifferentialGeometry.Topology.FundamentalGroup.FiniteGeneration.CoverConnectors
 import Mathlib.Geometry.Manifold.Metrizable
+
 set_option autoImplicit false
 noncomputable section
 open Set DifferentialGeometry.Topology
 open scoped Manifold
-namespace GC.Topology
+namespace DifferentialGeometry.Topology
 universe u v
 
 theorem compact_metric_fundamentalGroup_fg (X : Type u) [MetricSpace X]
@@ -26,4 +27,4 @@ theorem compact_normed_charts_fundamentalGroup_fg
   let : MetricSpace X := TopologicalSpace.metrizableSpaceMetric X
   exact compact_metric_fundamentalGroup_fg X x
 
-end GC.Topology
+end DifferentialGeometry.Topology

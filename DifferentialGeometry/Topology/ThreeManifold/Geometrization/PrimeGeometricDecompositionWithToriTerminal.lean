@@ -1,56 +1,21 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeSeifertNormalizationStep
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeSeifertNormalizationStep
 import DifferentialGeometry.Topology.ThreeManifold.Geometrization.HyperbolicPieceGroupFI
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusMappingClassConsumers
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTerminalPrimeNonneg
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TerminalUnionPrime
 import DifferentialGeometry.Topology.ThreeManifold.Geometrization.FiniteConnectedSum
 
-/-!
-# Terminal stages of the relative normalisation geometrize
-
-Lane BE, deliverable 2, consumer half (X38 survey row BE, reviews 20 §9 and 26 §1.2, §8.2). The
-relative normalisation of lane BR ends in terminal mixed stages `⟨Q, σ⟩` whose protected seam
-tori are π₁-injective in `Q` (the invariant (Inc), `stagePred`). Each terminal stage gives a
-prime decomposition of `Q` with geometric factors, in three branches:
-
-* Closed factor (`σ.prot = ∅`, `σ.frozen = ∅`): the move-free elementary presentation is P0a's
-  `TerminalPresentation` (`MixedStage.terminalPresentation`); `Q` is prime by P5's
-  `TerminalPresentation.isPrime_of_nonneg` (only the three-cone certificate `hnon` remains) and
-  has a geometric decomposition from its Seifert factor (`geometricDecomposition_of_seifertFactor`
-  with X30's `goodBlockUnionGeometry_unconditional hA hC`).
-* Closed hyperbolic stage (`σ.prot = ∅`, `σ.frozen ≠ ∅`): it has no seam
-  (`frozen_eq_empty_of_prot_eq_empty`), so its decomposition is a zero-cut decomposition with a
-  hyperbolic piece (K17's `exists_prime_geometric_decomposition_of_zeroCut_of_hyperbolic`).
-* Mixed stage (`σ.prot` nonempty): the relative terminal theory (Codex X57, explicit hypothesis
-  `hRT`, a producer of a presentation, never of primeness) regroups it into a torus presentation
-  `T` of `Q` with at least one seam, π₁-injective ports, and every vertex either a hyperbolic
-  piece or a good Seifert block with ports. The vertex groups are then freely indecomposable and
-  non-cyclic at every basepoint — hyperbolic vertices by BHD's
-  `TorusPresentation.indecomposableNoncyclic_of_hyperbolic`, good blocks by P4's
-  `SeifertBlock.indecomposableNoncyclic` — so `Q` is prime by P4
-  (`isPrime_of_torusPresentation`); the vertex geometries (the hyperbolic one, X30's open block
-  geometry `SeifertBlock.exists_openInteriorGeometry` moved to the piece) assemble along
-  `T.toTorusDecomposition` (`geometrizes_of_blockPresentation`).
-
-`geometrizes_of_terminalExpansion` assembles a terminal `Expansion` of BR: every terminal stage
-geometrizes, the `S² × S¹` summands are standard factors, and the oriented reconstruction carries
-a geometrization of the connected sum to the source. The invariant (Inc) of the source stage
-holds as soon as its protected seams track, by collar ledgers, π₁-injective seams of a
-presentation (`stagePred_of_collarLedger`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 open Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Topology GC.GraphManifold
-open GC.Seifert GC.Seifert.RelativeNormalization
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Endpoint
+namespace DifferentialGeometry.Topology.ThreeManifold
 
 theorem geometrizes_of_exists_prime_geometric_decomposition
     {Q : ConnectedClosedOrientedManifold.{u} 3}
@@ -225,4 +190,4 @@ theorem geometrizes_of_terminalExpansion
   obtain ⟨f⟩ := E.reconstruction
   exact geometrizes_of_orientedDiffeomorph f hsum
 
-end GC.Endpoint
+end DifferentialGeometry.Topology.ThreeManifold

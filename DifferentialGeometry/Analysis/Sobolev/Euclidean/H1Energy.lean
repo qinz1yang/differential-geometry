@@ -2,7 +2,6 @@ import DifferentialGeometry.Analysis.Sobolev.Euclidean.Density
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevSpace.IteratedSobolevQuant
 import Mathlib.MeasureTheory.Function.L2Space
 
-
 noncomputable section
 
 open MeasureTheory Set

@@ -11,7 +11,7 @@ open Bundle Manifold Set Function
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Topology.Manifold
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private abbrev NeckFour := EuclideanSpace ℝ (Fin 4)
 
@@ -377,4 +377,4 @@ theorem standardNeckTubeSystem_tube_isSmoothEmbedding :
         (standardNeckTubeSystem.tube a) :=
   standardNeckTubeSystem_tube_smooth standardNeckTubeIsSmoothEmbedding_holds
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

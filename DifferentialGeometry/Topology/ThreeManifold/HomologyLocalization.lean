@@ -5,7 +5,7 @@ noncomputable section
 open Set Module
 open scoped Manifold ContDiff Topology
 universe u
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem absoluteToRelative_family_injective
     {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
@@ -26,4 +26,4 @@ theorem absoluteToRelative_family_injective
       rw [(ULift.moduleEquiv (R := ℝ) (M := ThreeSpace)).finrank_eq]
       simp)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

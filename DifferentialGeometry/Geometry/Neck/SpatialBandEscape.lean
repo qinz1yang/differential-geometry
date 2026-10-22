@@ -4,10 +4,10 @@ import Mathlib.Order.Filter.AtTopBot.Basic
 open Set Manifold Filter
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem tendsto_spatial_neck_midpoint_cocompact_of_avoids_earlier_band
     {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
@@ -28,4 +28,4 @@ theorem tendsto_spatial_neck_midpoint_cocompact_of_avoids_earlier_band
     (fun n => p (s n)) (fun n => neck (s n)) hmem
   exact havoid (s i) (s j) (hs hij) hj
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

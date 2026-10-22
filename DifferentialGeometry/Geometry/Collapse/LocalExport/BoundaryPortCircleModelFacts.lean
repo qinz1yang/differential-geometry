@@ -1,25 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortCircleRow
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimModelFacts
 
-/-!
-# Block facts of the pruned circle model on the boundary family (lane O-PORT-A)
-
-The model-side steps of (FM*-int) and (ZB*-int) of `port_circle_interior_table_BAUGP`
-(PortTargets v3.1) for the pruned circle model `tcpPrunedModel_BPC` (TCP05's model graph pruned by
-CFS27), pointwise on the generic boundary family (no clouds). Closed twins: the last steps of
-`FirstStagePlanes_PLN.full_marker` (`ActualStagePlaneFullMarker.lean`) and
-`FirstStagePlanes_PLN.zero_block` (`ActualStagePlaneZeroBlock.lean`).
-
-* `tcpPrunedModel_marker_fderiv_BPC`: if the (TG) value bound holds at `u` against a point whose
-  circle block `j` is FULL (`(ρ_j η, ρ_j)`, `‖η‖ ≤ 351/49`)
-  and `ρ_j/ρ_i ≥ 99/100`, the circle marker
-  of `j` annihilates the derivative of the pruned model at `u` (the listed block is in the plateau
-  of its bump);
-* `tcpPrunedModel_zero_of_not_listed_BPC`: an unlisted zero tag has a zero block;
-* `zero_not_listed_BPC`: the zero support of `k` misses `D_i` when `ρ(i) > (80/3)R_k/T`
-  (LPA05 on the zero supports, `zero_cutoff_ratio_BPS`, and slow variation of `ρ`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -29,7 +10,7 @@ open scoped ContDiff Manifold Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-open DifferentialGeometry.Analysis DifferentialGeometry.Analysis.Calculus GC.MetricGeometry
+open DifferentialGeometry.Analysis DifferentialGeometry.Analysis.Calculus DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
@@ -58,10 +39,6 @@ variable (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s'
   (A1 : CGPTag_BAUGP L Z → ℝ² →L[ℝ] ℝ) (c1 : CGPTag_BAUGP L Z → ℝ) (Bτ : ℝ² →L[ℝ] ℝ) (cτ : ℝ)
 
 open Classical in
-/-- **The plateau step of (FM\*)** (closed `FirstStagePlanes_PLN.full_marker`, last step): if
-`‖ρ(i)⁻¹y − (K_iΦ_i)(u)‖ < e` (`0 ≤ e < 1/100`), the circle block `j` of `y` is the full block
-`(ρ_j·1 η, ρ_j·1)` with `‖η‖ ≤ 351/49` and `ρ_j/ρ_i ≥ 99/100`, then the circle marker of `j`
-annihilates `D(K_iΦ_i)(u)`. -/
 theorem tcpPrunedModel_marker_fderiv_BPC (j : L.circle.finite_centres.toFinset)
     {y : BlockSpace (fun _ : CGPTag_BAUGP L Z => ℝ²)} {η u : ℝ²} {eg : ℝ}
     (hs : 99 / 100 ≤ ρ j.1 / ρ i) (heg0 : 0 ≤ eg) (heg : eg < 1 / 100)
@@ -110,7 +87,6 @@ theorem tcpPrunedModel_marker_fderiv_BPC (j : L.circle.finite_centres.toFinset)
     (by simpa only [mul_one] using hnum.2)
 
 open Classical in
-/-- An unlisted zero tag has a zero block in the pruned model. -/
 theorem tcpPrunedModel_zero_of_not_listed_BPC (k : Z.finite_centres.toFinset)
     (habs : (.inr (.inr (.inr (.inl k))) : CGPTag_BAUGP L Z) ∉ tcpListedTags_BAUGP L Z i)
     (u : ℝ²) :
@@ -135,26 +111,21 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
   {U₁ U₂ Ue₁ Ue₂ : Set X}
 
-/-- The model metrics of `LocalPacketsOnBF`, as a named local instance. -/
 local instance instMetricN_BPCm
     (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
       ζ Λz U₁ U₂ Ue₁ Ue₂) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalPacketsOnBF`, as a named local instance. -/
 local instance instChartedN_BPCm
     (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
       ζ Λz U₁ U₂ Ue₁ Ue₂) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalPacketsOnBF`, as a named local instance. -/
 local instance instMetricC_BPCm
     (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
       ζ Λz U₁ U₂ Ue₁ Ue₂) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- **No zero support meets a large circle reference** (closed `zero_meet_absurd_PLN` with
-`C = 10`): if `ρ(i) > (80/3)R_k/T`, the zero tag `k` is not listed at `i`. -/
 theorem zero_not_listed_BPC
     (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
       ζ Λz U₁ U₂ Ue₁ Ue₂)

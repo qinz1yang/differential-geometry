@@ -9,36 +9,25 @@ import DifferentialGeometry.Geometry.Metric.PullbackScaling
 
 set_option autoImplicit false
 
-/-!
-# CX-SPINE：原 history 的实际 traced window 给统一 age-normalized pinching
-
-由同一 prepared chain 的实际 records 取 HI。
-真实 traced region 产生共同 flow，按 R*g(t+s/R) 归一化；全窗共用
-a_min=a0+t-theta/R 与 Lambda=a_min*R。a_min=a0+a>0 来自真实起点 a。
-同一个 normalized flow 同时保留 Rm bound 与 pinching，不增加 hpinch 输入。
-末叶只支付显式数值下界，不假定物理曲率尺度 R 本身趋于无穷。
--/
-
 noncomputable section
 
 open Set DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.RicciFlow.Perelman
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open GC.GeneralFlow
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- 同源 records 与 traced region 实际生产共用 Lambda 的 normalized window。 -/
 theorem exists_prepared_traced_window_pinching_CXSP
     (P : OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ (a₀ : ℝ) (Phi : ℝ → ℝ), 0 < a₀ ∧ AdmissiblePinchingFunction Phi ∧
       ∀ {pBase : CutoffParameters} {Γ : ClosedBirthConstants}
-        (chain : PreparedSpatialChain pBase Γ P g) (F : GC.Interface.RawSurgery P g),
+        (chain : PreparedSpatialChain pBase Γ P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g),
         F.tower = chain.tower → ∀ n : ℕ,
       let H := (F.tower.history n).toHistory
       ∀ (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier)
@@ -131,7 +120,6 @@ theorem exists_prepared_traced_window_pinching_CXSP
       exact (curvatureOperatorLowerBoundAt_localPullMetric_iff
         (scaleMetric R hR (H.stageMetric j.val v)) (f j) (hf j) x _).mpr hp
 
-/-- 实际 lower scalar band 与 seed 时间余量给 Lambda 的数值增长下界。 -/
 theorem traced_window_pinching_parameter_lower_CXSP
     {a₀ t θ H0 r R L : ℝ} (ha₀ : 0 ≤ a₀) (hr : 0 < r) (hR : 0 < R)
     (htime : 2 * r ^ 2 < t)
@@ -148,6 +136,6 @@ theorem traced_window_pinching_parameter_lower_CXSP
   rw [heq]
   nlinarith only [hl, ht, ha]
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime
 
 end

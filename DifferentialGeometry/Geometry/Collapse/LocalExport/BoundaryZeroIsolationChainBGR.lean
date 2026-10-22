@@ -2,30 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRigidityChainV
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortGlobalBlockMapBridge
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryWholeSupportCount
 
-/-!
-# ZSP01 on the boundary chain (slot v2, spec V3): zero blocks stay isolated (lane B-BCG-ROWS)
-
-Blueprint `master207B.tex`, ZSP01 (B:6323) in the boundary setting (BCG07, B:9518–9524:
-"ZSP01–ZSP02's zero-block isolation still uses the actual old support lists and retained blocks");
-the input of the boundary zero-domain producer `BoundaryActualZeroDomains_BIFc` (BCG07 F3, lane
-B-BCG-ROWS). For a zero index `k` (`J_k` = projection onto the WHOLE zero block of `H^∂`): (ZI)
-`ρ(p) > 200R_k/T ⟹ J_k g_j(p) = 0` for `j = 0, …, 3` (`g₀ = F_∂`), and (ZE) `‖J_k(g_j − F_∂)(p)‖ <
-δ₀R_k`, `δ₀ = 200c₃/T`, everywhere and on the segment `[F_∂ p, E p]`.
-
-* `BoundaryInteriorSlots_BIF.orthogonal_stageQ_le_ker_tag_BGR`: a kept interior tag is killed by
-  `(Q_j^∂)ᗮ`; `zeroTag_mem_stageTagsV2_BGR`: every zero tag is a tag of every v2 stage.
-* `BoundarySupply.zeroBlock_original_eq_zero_BGR`: the original half (`20R_k/T < ρ(p) ⟹
-  J_k F_∂(p) = 0`; boundary points: zero extension; interior points: LPA05's cutoff ratio on the
-  boundary family, `zsp01_original_zero_block_BGR`, through `interiorMapOn_eq_cgpGlobalMap_BAUGP`).
-* `BoundaryAugmentedDataPV3.contributor_zeroBlock_window_V3_BGR` (spec V3 field `zero_block`,
-  (ZB*)).
-* `BoundaryStageSlot_BIF.stage_zero_step_V3_BGR`: one stage keeps a zero block.
-* **`BoundaryGaf02Chain.zsp01_ZI_V3_BGR`**, **`zsp01_ZE_V3_BGR`** (kernel form: any slot with the
-  stage-core inclusion keeping the zero tags), **`zsp01_ZI_actualSlotsV2_BGR`**,
-  **`zsp01_ZE_actualSlotsV2_BGR`** (every chain over the ACTUAL slot v2 with the V3 specs = the type
-  of `BoundaryGaf02ChainE.toChain`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -33,8 +9,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -61,8 +37,6 @@ namespace BoundaryInteriorSlots_BIF
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ
   Λz θ W g δn n B oM} (Φ : BoundaryInteriorSlots_BIF S)
 
-/-- **A kept interior tag is killed by `(Q_j^∂)ᗮ`**: if `t` is a tag of stage `st`, the whole
-`t`-block of every `v ∈ (Q_j^∂)ᗮ` vanishes. -/
 theorem orthogonal_stageQ_le_ker_tag_BGR {st : Fin 3} {t : S.IntTag_BAUGA}
     (ht : t ∈ Φ.stageTags st) :
     (Φ.stageQ st)ᗮ ≤ LinearMap.ker ((blockProjCLM_PLN
@@ -83,8 +57,6 @@ theorem orthogonal_stageQ_le_ker_tag_BGR {st : Fin 3} {t : S.IntTag_BAUGA}
 
 end BoundaryInteriorSlots_BIF
 
-/-- **Every zero tag is a tag of every v2 stage** (`Q₁^∂` = all; `Q₂^∂`, `Q₃^∂` contain the zero
-blocks). -/
 theorem zeroTag_mem_stageTagsV2_BGR
     (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ
       W g δn n B oM) (st : Fin 3) (k : S.ZeroIdx_BAUGC) :
@@ -104,26 +76,21 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σcX μX bX sX b'X s'X εX γcX βcX LmaxX τX γX δX εrX eX TX VX vsX ζX ΛzX : ℝ}
   {U₁ U₂ Ue₁ Ue₂ : Set X}
 
-/-- The model metrics of `LocalPacketsOnBF`, as a named local instance. -/
 local instance instMetricNBF_BGR
     (P : LocalPacketsOnBF X gX hmetric ρ hρ ΛX βX ΔX σsX KX σcX μX bX sX b'X s'X εX γcX βcX LmaxX τX
       γX δX εrX eX TX VX vsX ζX ΛzX U₁ U₂ Ue₁ Ue₂) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalPacketsOnBF`, as a named local instance. -/
 local instance instChartedNBF_BGR
     (P : LocalPacketsOnBF X gX hmetric ρ hρ ΛX βX ΔX σsX KX σcX μX bX sX b'X s'X εX γcX βcX LmaxX τX
       γX δX εrX eX TX VX vsX ζX ΛzX U₁ U₂ Ue₁ Ue₂) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalPacketsOnBF`, as a named local instance. -/
 local instance instMetricCBF_BGR
     (P : LocalPacketsOnBF X gX hmetric ρ hρ ΛX βX ΔX σsX KX σcX μX bX sX b'X s'X εX γcX βcX LmaxX τX
       γX δX εrX eX TX VX vsX ζX ΛzX U₁ U₂ Ue₁ Ue₂) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- **LPA05 on the zero supports** of the boundary family: on the closed support of LC31's annular
-cutoff of the zero ball at `c`, `ρ(p) ≤ 20R_c/T` (`e < 1/40`). -/
 theorem zero_cutoff_ratio_BGR
     (P : LocalPacketsOnBF X gX hmetric ρ hρ ΛX βX ΔX σsX KX σcX μX bX sX b'X s'X εX γcX βcX LmaxX τX
       γX δX εrX eX TX VX vsX ζX ΛzX U₁ U₂ Ue₁ Ue₂) (hT : 0 < TX) (he : eX < 1 / 40) {c : X}
@@ -138,8 +105,6 @@ theorem zero_cutoff_ratio_BGR
   rw [le_div_iff₀ hT]
   linarith
 
-/-- **ZSP01 (ZI), original half, on the boundary family**: if `20R_c/T < ρ(p)` the WHOLE zero block
-of `𝓔⁰(p)` at the zero ball of `c` vanishes. -/
 theorem zsp01_original_zero_block_BGR
     (P : LocalPacketsOnBF X gX hmetric ρ hρ ΛX βX ΔX σsX KX σcX μX bX sX b'X s'X εX γcX βcX LmaxX τX
       γX δX εrX eX TX VX vsX ζX ΛzX U₁ U₂ Ue₁ Ue₂) (hT : 0 < TX) (he : eX < 1 / 40)
@@ -167,9 +132,6 @@ end ZeroFamily
 
 namespace BoundarySupply
 
-/-- **ZSP01 (ZI), original half, on `W`**: if `20R_k/T < ρ(y)` the WHOLE zero block of `F_∂(y)`
-at the zero index `k` vanishes (interior points: LPA05's cutoff ratio; boundary points:
-the zero extension of the interior slots). -/
 theorem zeroBlock_original_eq_zero_BGR
     (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ
       W g δn n B oM) (hT : 0 < T) (he : e < 1 / 40) (k : S.ZeroIdx_BAUGC)
@@ -202,9 +164,6 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
   Λz θ W g δn n B oM} {Φ : BoundaryInteriorSlots_BIF S} {Γ Sg eg : Fin 3 → ℝ}
   (DP : BoundaryAugmentedDataPV3 S Φ Γ Sg eg)
 
-/-- **ZSP01's contributor half on the three stored tables, spec V3** ((ZB*), field `zero_block`): a
-window contributor `y` of the anchor `x = π_j F_∂ q` with `ρ(q) > 200R_k/T` has zero `k`-block and
-`L_y ≤ ker J_k`. -/
 theorem contributor_zeroBlock_window_V3_BGR {Ξs : ℝ} (hΞ : 0 < Ξs) (st : Fin 3)
     (hsgΞ : Sg st ≤ Ξs / 10000) (k : S.ZeroIdx_BAUGC) {q : W.pieceInterior ⊤}
     (hx : Φ.stageProj st (S.boundaryOriginalMap q.val) ∈ Φ.stageCloud st)
@@ -232,9 +191,6 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
   Λz θ W g δn n B oM} {Φ : BoundaryInteriorSlots_BIF S} {Γ Sg eg : Fin 3 → ℝ}
   {DP : BoundaryAugmentedDataPV3 S Φ Γ Sg eg} {Kj : ℕ}
 
-/-- **The value step of one stage, spec V3** (A3b without any isolation input): for an input `z`
-within `3Σ_jρ(p)/5` of `F_∂ p` whose cutoff support localizes `π_j F_∂ p` into the stage cloud
-(with a preimage in `W°`), `‖Ψ_j z − z‖ ≤ ‖z − F_∂ p‖ + Ξ_j(5/3)Σ_jρ(p)`. -/
 private theorem stage_value_V3_BAUGD_inactive {st : Fin 3} {Ξs cws : ℝ}
     (hΞ : 0 < Ξs) (hsg : 0 < Sg st) (hψ : ∀ z, Φ.cutoff st z ∈ Icc (0 : ℝ) 1)
     (p : W.Carrier) (z : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count))
@@ -332,9 +288,6 @@ private theorem stage_value_V3_BAUGD_active {st : Fin 3} {Ξs cws : ℝ}
       positivity
     linarith [norm_nonneg (z - S.boundaryOriginalMap p)]
 
-/-- **The value step of one stage, spec V3** (A3b without any isolation input): for an input `z`
-within `3Σ_jρ(p)/5` of `F_∂ p` whose cutoff support localizes `π_j F_∂ p` into the stage cloud
-(with a preimage in `W°`), `‖Ψ_j z − z‖ ≤ ‖z − F_∂ p‖ + Ξ_j(5/3)Σ_jρ(p)`. -/
 theorem stage_value_V3_BGR {st : Fin 3} {Ξs cws : ℝ}
     (sl : BoundaryStageSlot_BIF DP.toBoundaryAugmentedData st Kj Ξs (Sg st) cws)
     (hΞ : 0 < Ξs) (hsg : 0 < Sg st) (hψ : ∀ z, Φ.cutoff st z ∈ Icc (0 : ℝ) 1)
@@ -351,9 +304,6 @@ theorem stage_value_V3_BGR {st : Fin 3} {Ξs cws : ℝ}
     rw [stage_value_V3_BAUGD_active_eq O]
     exact stage_value_V3_BAUGD_active hΞ hsg hψ p z hloc hz O
 
-/-- **One stage keeps a zero block, spec V3** (ZSP01's stage step): if the zero tag of `k` is a
-stage tag, `ρ(p) > 200R_k/T`, the input `z` is in the stage tube of `p` and `J_k z = 0`, then
-`J_k(Ψ_j z) = 0` (every window contributor has zero `k`-block and `L_y ≤ ker J_k`). -/
 theorem stage_zero_step_V3_BGR {st : Fin 3} {Ξs cws : ℝ}
     (sl : BoundaryStageSlot_BIF DP.toBoundaryAugmentedData st Kj Ξs (Sg st) cws)
     (hΞ : 0 < Ξs) (hsg : 0 < Sg st) (hSgΞ : Sg st ≤ Ξs / 10000)
@@ -412,8 +362,6 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
   (C : BoundaryGaf02Chain DP.toBoundaryAugmentedData Kj Ξ Sg eg c cw bcut bder κ)
 
 include C in
-/-- **A3b along the chain, spec V3, value part only**: `‖g_j − F_∂‖ < c_jρ` for `j = 1, 2, 3`, and
-the stage tubes `‖g_j − F_∂‖ < 3Σ_{j+1}ρ/5` for `j = 0, 1, 2`. -/
 theorem chain_values_V3_BGR
     (hcore : ∀ st, ⋃ m ∈ {m : S.MarkerIdx_BAUGC | S.markerStage_BAUGC m = st},
       S.markerCore7_BAUGC m ⊆ Φ.stageCore st) (p : W.Carrier) :
@@ -473,9 +421,6 @@ theorem chain_values_V3_BGR
   exact ⟨he0, he1, he2, hz1, hz2⟩
 
 include C in
-/-- **ZSP01 (ZI) on the boundary chain, spec V3** (kernel form: any slot with the stage-core
-inclusion whose stages keep the zero tag of `k`): `ρ(p) > 200R_k/T ⟹` the WHOLE `k`-block of
-`F_∂(p)`, `g₁(p)`, `g₂(p)`, `E(p)` vanishes. -/
 theorem zsp01_ZI_V3_BGR
     (hcore : ∀ st, ⋃ m ∈ {m : S.MarkerIdx_BAUGC | S.markerStage_BAUGC m = st},
       S.markerCore7_BAUGC m ⊆ Φ.stageCore st) (k : S.ZeroIdx_BAUGC)
@@ -520,9 +465,6 @@ theorem zsp01_ZI_V3_BGR
   exact ⟨h0, h1, h2, h3⟩
 
 include C in
-/-- **ZSP01 (ZE) on the boundary chain, spec V3**: with `δ₀ = 200c₃/T`,
-`‖J_k(g_j(p) − F_∂(p))‖ < δ₀R_k` for `j = 0, …, 3` and for every point of the segment
-`[F_∂ p, E p]`, at EVERY `p` (no global bound on `ρ/R_k`). -/
 theorem zsp01_ZE_V3_BGR
     (hcore : ∀ st, ⋃ m ∈ {m : S.MarkerIdx_BAUGC | S.markerStage_BAUGC m = st},
       S.markerCore7_BAUGC m ⊆ Φ.stageCore st) (k : S.ZeroIdx_BAUGC)
@@ -601,8 +543,6 @@ theorem zsp01_ZE_V3_BGR
 
 end BoundaryGaf02Chain
 
-/-- **ZSP01 (ZI) on every chain over the ACTUAL slot v2** with the V3 specs (= the type of
-`BoundaryGaf02ChainE.toChain`; register: `0 < T` from `1600·10⁶Δ ≤ T`, `e < 1/40`). -/
 theorem BoundaryGaf02Chain.zsp01_ZI_actualSlotsV2_BGR
     {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ
       W g δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
@@ -617,7 +557,6 @@ theorem BoundaryGaf02Chain.zsp01_ZI_actualSlotsV2_BGR
   C.zsp01_ZI_V3_BGR (fun st => (actualSlotsV2_stageCore_BAUGD S st).superset) k
     (fun st => zeroTag_mem_stageTagsV2_BGR S st k) hT he hρ
 
-/-- **ZSP01 (ZE) on every chain over the ACTUAL slot v2** with the V3 specs. -/
 theorem BoundaryGaf02Chain.zsp01_ZE_actualSlotsV2_BGR
     {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ
       W g δn n B oM} {Γ Sg eg : Fin 3 → ℝ}

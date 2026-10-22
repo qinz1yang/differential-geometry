@@ -3,26 +3,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeZeroFaceFu
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspBaseEquationOBD
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageHprimOBDe
 
-/-!
-# The endpoint primitive `hprim` for zero-face and cusp-front labels (lane S-BD2e, suffix `_OBDe`)
-
-Lane O-BD1 (by S-BD2e), hlift, corner facts: for rows `R` over the produced stages and an endpoint
-`e` whose horizontal label is a zero face `(i, Fm)`, the primitive of the closed kit (`hprim`):
-
-`b := zeroRatio_BG4 (σ i) ∘ ι_edge` (the zero ratio `u/v − 2/5` of the zero block of `i`, the zero
-tag being a tag of the edge stage), smooth where the zero marker is positive (a neighbourhood of
-`e`), regular at `e` (the face function is regular on the face), `h_F = b ∘ q₁` on the open set of
-`ratio_near` around the whole disk over `e`, and the sign model `C₂ ∩ U = {b ≥ 0}` from the face
-model of `M₂`.
-
-* `edge_M₂_subset_edgeSet_OBDe`: a point of the edge source below the level lying in `M₂` lies in
-  the edge set (`edgeSet = M₂ ∩ X₂`);
-* `hprim_zero_OBDe`: the primitive for a zero-face label;
-* `hprim_cusp_OBDe`: the primitive for a cusp-front label, `b := φ_b ∘ ι_edge` with the base cusp
-  functional `φ_b = J_b¹ − 40 J_b²` (every stage keeps every boundary slot,
-  `cuspBaseCLM_stageMap_OBD`; `cuspFn = u_b − 40 v_b` near the front, `cusp_link`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -30,10 +10,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Analysis DifferentialGeometry.Topology GC.GraphManifold
-  GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -68,7 +48,6 @@ variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
   (P : BoundaryStageGeometry74b zc) (R : StageCutRows74 P.stageGeometry P.cut)
 
 include C in
-/-- **A point of the edge source below the level that lies in `M₂` lies in the edge set.** -/
 theorem edge_M₂_subset_edgeSet_OBDe :
     ∀ x : R.edge.source, R.edge.height x ≤ R.edge.level →
       (x : W.Carrier) ∈ P.cut.M₂ → (x : W.Carrier) ∈ P.cut.edgeSet := by
@@ -89,8 +68,6 @@ theorem edge_M₂_subset_edgeSet_OBDe :
   exact ⟨hM, hS1⟩
 
 include C in
-/-- **The endpoint primitive `hprim` for a zero-face label**: `i` a zero piece whose ratio is the
-face function of the horizontal label of `e`. -/
 theorem hprim_zero_OBDe (geom : BoundaryGeometricExports74b C.toChain dec)
     (cov : CutCoverFacts74 P.stageGeometry P.cut)
     (hι : ContMDiff (𝓡 1) 𝓘(ℝ, BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)) ∞
@@ -171,8 +148,6 @@ theorem hprim_zero_OBDe (geom : BoundaryGeometricExports74b C.toChain dec)
     (C.hKR_OBDe geom P) (C.edge_M₂_subset_edgeSet_OBDe P R) e _ U₀ hmark hb N' hN' hdisk hNeq⟩
 
 include C in
-/-- **The endpoint primitive `hprim` for a cusp-front label**: `b` a cusp core whose cusp function
-is the face function of the horizontal label of `e`. -/
 theorem hprim_cusp_OBDe (geom : BoundaryGeometricExports74b C.toChain dec)
     (cov : CutCoverFacts74 P.stageGeometry P.cut)
     (hι : ContMDiff (𝓡 1) 𝓘(ℝ, BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)) ∞

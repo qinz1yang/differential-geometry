@@ -2,23 +2,6 @@ import DifferentialGeometry.Geometry.MinimalSurface.ExteriorDiskLiftDiffeoAT
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothTraceLift
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDisk
 
-/-!
-# S-A08-ATTAIN G1：嵌入的 Morrey 盘 ⇒ `isExteriorSpanningDisk`（精确迹）
-
-`IsMorreyDisk.trace` 只给弱 Jordan trace：`diskTrace u = γ ∘ σ`，`σ` 弱单调。
-在显式嵌入性假设下（`SmoothDiskExtension u U`、`IsEmbedding u`、`dU` 在闭盘上单射）：
-
-1. `DiskWeakJordanTrace.exists_smooth_signed_lift`：`σ` 有 smooth lift `ψ`；
-2. `deriv_lift_ne_zero_AT`：`U (exp (2π i t)) = γ (ψ t)` 对 `t` 求导，`dU` 单射 ⇒ `ψ' ≠ 0`；
-3. `exists_disk_diffeomorph_of_lift_AT`：由 lift 造 `Φ : ℂ ≃ₘ ℂ`，`Φ (exp (2π i t)) = exp (2π i ψ t)`；
-4. `σ` 单射（`u` 嵌入）+ 满射（lift 的 IVT）⇒ `σ` 是同胚；取 `φ := Φ.symm` 的限制，
-   则 `u ∘ φ` 的 trace 恰为 `γ`，光滑延拓 `U ∘ Φ.symm` 的导数仍单射
-   （沿用 `isExteriorSpanningDisk.comp_smooth_disk_reparametrization`）；
-5. 面积不变：`isExteriorSpanningDisk.area_comp_reparametrization`（`φ`、`φ.symm` 在闭盘上 Lipschitz）。
-
-不引入新结构：嵌入性只作为显式存在性假设 `hemb`。
--/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -27,8 +10,6 @@ open scoped Manifold ContDiff NNReal
 
 namespace DifferentialGeometry.Geometry.MinimalSurface
 
-/-- `ℂ` 的 diffeomorphism `Φ` 若保持 closed ball，则限制出 `closedDisk` 的同胚 `φ`，
-且 `φ`、`φ.symm` 都是 Lipschitz。 -/
 theorem exists_closedDisk_homeomorph_of_diffeomorph_AT (Φ : ℂ ≃ₘ[ℝ] ℂ)
     (hΦ : Φ '' Metric.closedBall (0 : ℂ) 1 = Metric.closedBall 0 1) :
     ∃ φ : closedDisk ≃ₜ closedDisk, (∀ z : closedDisk, Φ z = (φ z : ℂ)) ∧
@@ -58,8 +39,6 @@ theorem exists_closedDisk_homeomorph_of_diffeomorph_AT (Φ : ℂ ≃ₘ[ℝ] ℂ
   · obtain ⟨L, hL⟩ := hlip Φ.symm Φ.symm.contMDiff.contDiff
     exact ⟨L, (hL.to_restrict).subtype_mk _⟩
 
-
-/-- `t ↦ exp (2π i t)` 的导数不为零（作为 `mfderiv` 作用在 `1` 上）。 -/
 theorem mfderiv_diskBoundary_lift_ne_zero_AT (t : ℝ) :
     mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℂ) (fun s : ℝ => (diskBoundary (s : loopCircle) : ℂ)) t 1 ≠ 0 := by
   have hfun : (fun s : ℝ => (diskBoundary (s : loopCircle) : ℂ)) =
@@ -78,15 +57,12 @@ theorem mfderiv_diskBoundary_lift_ne_zero_AT (t : ℝ) :
   refine mul_ne_zero (Complex.exp_ne_zero _) (mul_ne_zero ?_ Complex.I_ne_zero)
   exact_mod_cast (by positivity : (2 * Real.pi : ℝ) ≠ 0)
 
-
 section Lift
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
 omit [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] in
-/-- 弱 Jordan trace 的 smooth lift `ψ` 处处有 `ψ' ≠ 0`：`u` 有光滑延拓 `U` 且 `dU` 在边界单射，
-`U (exp (2π i t)) = γ (ψ t)`，对 `t` 求导即得。 -/
 theorem deriv_lift_ne_zero_AT {γ : freeLoop M} (hγ : IsSmoothEmbeddedLoop (E := E) γ)
     {u : C(closedDisk, M)} {U : ℂ → M} (hU : SmoothDiskExtension (E := E) u U)
     (hinj : ∀ z ∈ Metric.closedBall (0 : ℂ) 1, Function.Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U z))
@@ -127,8 +103,6 @@ theorem deriv_lift_ne_zero_AT {γ : freeLoop M} (hγ : IsSmoothEmbeddedLoop (E :
   exact mfderiv_diskBoundary_lift_ne_zero_AT t
     (hinj _ hbt (hfin.trans (map_zero _).symm))
 
-
-/-- `diskBoundary` 是单射。 -/
 theorem diskBoundary_injective_AT :
     Function.Injective (diskBoundary : loopCircle → closedDisk) := by
   intro θ θ' h
@@ -136,7 +110,6 @@ theorem diskBoundary_injective_AT :
     congrArg Subtype.val h
   exact AddCircle.injective_toCircle one_ne_zero (Subtype.ext h1)
 
-/-- 带符号的单调 lift `ψ`（`ψ (t+1) = ψ t ± 1`）是满射。 -/
 theorem surjective_of_lift_sign_AT {ψ : ℝ → ℝ} (hc : Continuous ψ)
     (hsign : (Monotone ψ ∧ ∀ t, ψ (t + 1) = ψ t + 1) ∨
       (Antitone ψ ∧ ∀ t, ψ (t + 1) = ψ t - 1)) : Function.Surjective ψ := by
@@ -147,9 +120,6 @@ theorem surjective_of_lift_sign_AT {ψ : ℝ → ℝ} (hc : Continuous ψ)
       (fun t => by simp only [hp]; ring) (-y)
     exact ⟨t, by simpa using ht⟩
 
-/-- **精确迹 reparametrization 的几何数据**。`u` 有弱 Jordan trace（`diskTrace u = γ ∘ σ`）、
-光滑延拓 `U` 且 `dU` 在闭盘上单射、`u` 是嵌入时：`σ` 是 `loopCircle` 的同胚，
-且存在 `ℂ` 的 diffeomorphism `Φ`（保 closed ball）使其限制 `φ` 在边界上是 `σ⁻¹`。 -/
 theorem exists_exactTrace_reparametrization_AT {γ : freeLoop M}
     (hγ : IsSmoothEmbeddedLoop (E := E) γ) {u : C(closedDisk, M)}
     (hwj : DiskWeakJordanTrace γ u) {U : ℂ → M} (hU : SmoothDiskExtension (E := E) u U)
@@ -195,14 +165,11 @@ theorem exists_exactTrace_reparametrization_AT {γ : freeLoop M}
 
 end Lift
 
-
 section G1
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
   [IsManifold (𝓡 3) ∞ M] [T3Space M]
 
-/-- **G1.**  嵌入的 Morrey 盘 ⇒ 精确迹的 exterior spanning disk，且面积不变。
-`hemb` 是 O-A08 的 `hMY` 所隔离的嵌入性义务（光滑延拓、`IsEmbedding u`、闭盘上 `dU` 单射）。 -/
 theorem isExteriorSpanningDisk_of_morrey_AT
     (g : SmoothRiemannianMetric (𝓡 3) M) {W : Set M} {γ : freeLoop M}
     (hγ : IsSmoothEmbeddedLoop (E := EuclideanSpace ℝ (Fin 3)) γ) {u : C(closedDisk, M)}
@@ -226,8 +193,6 @@ theorem isExteriorSpanningDisk_of_morrey_AT
   rw [hγeq] at hE'
   exact ⟨u.comp ⟨φ, φ.continuous⟩, hE', hE.area_comp_reparametrization g φ hK hL⟩
 
-/-- Consumer of G1：嵌入的 Morrey 盘的面积给出 `leastExteriorDiskArea` 的上界
-（G1 的 `u'` 属于 exterior class，面积等于 `u` 的面积）。 -/
 theorem leastExteriorDiskArea_le_of_morrey_AT
     (g : SmoothRiemannianMetric (𝓡 3) M) {W : Set M} {γ : freeLoop M}
     (hγ : IsSmoothEmbeddedLoop (E := EuclideanSpace ℝ (Fin 3)) γ) {u : C(closedDisk, M)}

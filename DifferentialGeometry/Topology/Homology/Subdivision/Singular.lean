@@ -12,12 +12,10 @@ namespace DifferentialGeometry.Homology
 
 variable {k : Type u} [Ring k] (R : ModuleCat.{u} k) (X : TopCat.{u})
 
-
 def singularSimplexMap {n : ℕ} (σ : TopCat.toSSet.obj X _⦋n⦌) :
     SimplexCategory.toTop.obj ⦋n⦌ ⟶ X := σ.down
 
 local notation "K" => _root_.SSet.chainComplex (TopCat.toSSet.obj X) R
-
 
 @[reassoc]
 theorem fundamentalSimplexChain_pushforward {n : ℕ} (σ : TopCat.toSSet.obj X _⦋n⦌) :
@@ -39,11 +37,9 @@ private theorem pushforward_face {n : ℕ} (σ : TopCat.toSSet.obj X _⦋n + 1�
   rw [← Functor.map_comp, ← TopCat.toSSet.map_comp]
   rfl
 
-
 def singularSubdivisionMap (n : ℕ) : (K).X n ⟶ (K).X n :=
   Sigma.desc (fun σ : TopCat.toSSet.obj X _⦋n⦌ ↦ barycentricSimplexChain R n ≫
     (SSet.chainComplexMap (TopCat.toSSet.map (singularSimplexMap X σ)) R).f n)
-
 
 @[reassoc]
 theorem ι_singularSubdivisionMap {n : ℕ} (σ : TopCat.toSSet.obj X _⦋n⦌) :
@@ -52,14 +48,12 @@ theorem ι_singularSubdivisionMap {n : ℕ} (σ : TopCat.toSSet.obj X _⦋n⦌) 
         (SSet.chainComplexMap (TopCat.toSSet.map (singularSimplexMap X σ)) R).f n :=
   Sigma.ι_comp_desc _ _
 
-
 @[simp]
 theorem singularSubdivisionMap_zero : singularSubdivisionMap R X 0 = 𝟙 _ := by
   apply SSet.chainComplex_hom_ext
   intro σ
   rw [ι_singularSubdivisionMap, barycentricSimplexChain_zero,
     fundamentalSimplexChain_pushforward, Category.comp_id]
-
 
 theorem singularSubdivisionMap_comm (n : ℕ) :
     singularSubdivisionMap R X (n + 1) ≫ (K).d (n + 1) n =
@@ -77,7 +71,6 @@ theorem singularSubdivisionMap_comm (n : ℕ) :
   simp only [HomologicalComplex.comp_f] at h
   rw [h]
 
-
 def singularSubdivision : (K) ⟶ (K) where
   f := singularSubdivisionMap R X
   comm' i j hij := by
@@ -85,16 +78,13 @@ def singularSubdivision : (K) ⟶ (K) where
     subst i
     exact singularSubdivisionMap_comm R X j
 
-
 @[simp]
 theorem singularSubdivision_f (n : ℕ) :
     (singularSubdivision R X).f n = singularSubdivisionMap R X n := rfl
 
-
 def singularSubdivisionHomotopyMap (n : ℕ) : (K).X n ⟶ (K).X (n + 1) :=
   Sigma.desc (fun σ : TopCat.toSSet.obj X _⦋n⦌ ↦ barycentricSimplexHomotopyChain R n ≫
     (SSet.chainComplexMap (TopCat.toSSet.map (singularSimplexMap X σ)) R).f (n + 1))
-
 
 @[reassoc]
 theorem ι_singularSubdivisionHomotopyMap {n : ℕ} (σ : TopCat.toSSet.obj X _⦋n⦌) :
@@ -103,14 +93,12 @@ theorem ι_singularSubdivisionHomotopyMap {n : ℕ} (σ : TopCat.toSSet.obj X _�
         (SSet.chainComplexMap (TopCat.toSSet.map (singularSimplexMap X σ)) R).f (n + 1) :=
   Sigma.ι_comp_desc _ _
 
-
 @[simp]
 theorem singularSubdivisionHomotopyMap_zero : singularSubdivisionHomotopyMap R X 0 = 0 := by
   apply SSet.chainComplex_hom_ext
   intro σ
   rw [ι_singularSubdivisionHomotopyMap, barycentricSimplexHomotopyChain_zero,
     zero_comp, comp_zero]
-
 
 theorem singularSubdivisionHomotopyMap_comm (n : ℕ) :
     singularSubdivisionMap R X (n + 1) - 𝟙 _ =
@@ -135,7 +123,6 @@ theorem singularSubdivisionHomotopyMap_comm (n : ℕ) :
     rw [← Category.assoc ((TopCat.toSSet.obj X).ιChainComplex σ),
       ι_singularSubdivisionHomotopyMap, Category.assoc]
 
-
 def singularSubdivisionHomotopy : Homotopy (singularSubdivision R X) (𝟙 (K)) where
   hom i j := if h : i + 1 = j then
     singularSubdivisionHomotopyMap R X i ≫ eqToHom (congrArg (K).X h) else 0
@@ -155,7 +142,6 @@ def singularSubdivisionHomotopy : Homotopy (singularSubdivision R X) (𝟙 (K)) 
         singularSubdivision_f, HomologicalComplex.id_f]
       exact sub_eq_iff_eq_add.mp (singularSubdivisionHomotopyMap_comm R X n)
 
-
 @[simp]
 theorem singularSubdivisionHomotopy_hom (n : ℕ) :
     (singularSubdivisionHomotopy R X).hom n (n + 1) =
@@ -165,7 +151,6 @@ theorem singularSubdivisionHomotopy_hom (n : ℕ) :
   rw [dite_eq_left rfl, eqToHom_refl, Category.comp_id]
 
 variable {Y : TopCat.{u}} (f : X ⟶ Y)
-
 
 theorem singularSimplexMap_naturality {n : ℕ} (σ : TopCat.toSSet.obj X _⦋n⦌) :
     singularSimplexMap Y ((TopCat.toSSet.map f).app (op ⦋n⦌) σ) =
@@ -181,7 +166,6 @@ private theorem pushforward_postcomp {n : ℕ} (σ : TopCat.toSSet.obj X _⦋n�
     ((SSet.chainComplexFunctor _).obj R).map _
   rw [← Functor.map_comp, ← TopCat.toSSet.map_comp, singularSimplexMap_naturality]
 
-
 theorem singularSubdivisionMap_naturality (n : ℕ) :
     singularSubdivisionMap R X n ≫ (SSet.chainComplexMap (TopCat.toSSet.map f) R).f n =
       (SSet.chainComplexMap (TopCat.toSSet.map f) R).f n ≫ singularSubdivisionMap R Y n := by
@@ -194,14 +178,12 @@ theorem singularSubdivisionMap_naturality (n : ℕ) :
   simp only [HomologicalComplex.comp_f] at h
   rw [h]
 
-
 theorem singularSubdivision_naturality :
     singularSubdivision R X ≫ SSet.chainComplexMap (TopCat.toSSet.map f) R =
       SSet.chainComplexMap (TopCat.toSSet.map f) R ≫ singularSubdivision R Y := by
   apply HomologicalComplex.hom_f_injective
   funext n
   exact singularSubdivisionMap_naturality R X f n
-
 
 theorem singularSubdivisionHomotopyMap_naturality (n : ℕ) :
     singularSubdivisionHomotopyMap R X n ≫

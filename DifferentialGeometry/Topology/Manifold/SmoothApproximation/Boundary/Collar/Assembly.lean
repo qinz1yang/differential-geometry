@@ -3,26 +3,6 @@ import DifferentialGeometry.Topology.Manifold.Diffeomorph.OfHomeomorph
 import Mathlib.Topology.Homeomorph.Lemmas
 import Mathlib.Topology.Order.IntermediateValue
 
-/-!
-# Assembly of the collar straightening: from local pieces to a `C¹` diffeomorphism
-
-`eventually_exists_diffeomorph_of_collar_pieces`: let `h : A ≃ₜ B` be a homeomorphism of compact
-manifolds with boundary (model `𝓡∂ (n + 1)`) and `f j : A → B` be `C¹` maps such that
-
-* every point of `A` has an open neighbourhood on which eventually every `f j` is injective with
-  invertible `mfderiv` (local pieces), and `f j → h` locally uniformly;
-* `f j` maps boundary to boundary (read off defining functions `rA`, `rB`);
-* `f j = h` on `{rA > δ j}`, and `h` maps `{rA ≤ δ j}` into the collar `{rB < aB / 2}` of `B`.
-
-Then eventually every `f j` is a `C¹` diffeomorphism. Injectivity: the W2 argument (pieces and
-separation off the pieces). Surjectivity without a boundary inverse function theorem: the image of
-the interior is open (invariance of domain) and closed in the interior of `B`; a missed interior
-point `y` would lie in the collar `{rB < aB / 2}` (since `f j = h` far from `∂A`), but the whole
-collar segment through `y` up to height `aB` is connected and misses the image as well. Boundary
-points of `B` are limits of interior points along the collar. Finally
-`Homeomorph.toDiffeomorphOfIsInvertibleMFDeriv`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -54,7 +34,6 @@ variable {n : ℕ}
   {B : Type*} [TopologicalSpace B] [ChartedSpace (EuclideanHalfSpace (n + 1)) B]
   [IsManifold (𝓡∂ (n + 1)) ∞ B] [T2Space B]
 
-/-- **Assembly of the collar straightening.** -/
 theorem eventually_exists_diffeomorph_of_collar_pieces (h : A ≃ₜ B) {f : ℕ → A → B}
     (hf : ∀ j, ContMDiff (𝓡∂ (n + 1)) (𝓡∂ (n + 1)) 1 (f j))
     (hpiece : ∀ a : A, ∃ N : Set A, IsOpen N ∧ a ∈ N ∧ ∀ᶠ j in atTop,
@@ -76,14 +55,12 @@ theorem eventually_exists_diffeomorph_of_collar_pieces (h : A ≃ₜ B) {f : ℕ
     (hnear : ∀ j x, rA x ≤ δ j → rB (h x) < aB / 2) :
     ∀ᶠ j in atTop, ∃ Φ : A ≃ₘ^1⟮𝓡∂ (n + 1), 𝓡∂ (n + 1)⟯ B, ⇑Φ = f j := by
   have haB : (0 : ℝ) < aB := Fact.out
-  -- local pieces
   choose N hNo haN hNev using hpiece
   obtain ⟨t, ht⟩ := isCompact_univ.elim_finite_subcover N hNo
     (fun x _ => mem_iUnion.2 ⟨x, haN x⟩)
   have hpieces : ∀ᶠ j in atTop, ∀ a ∈ t,
       InjOn (f j) (N a) ∧ ∀ x ∈ N a, (mfderiv (𝓡∂ (n + 1)) (𝓡∂ (n + 1)) (f j) x).IsInvertible :=
     (eventually_all_finset t).2 fun a _ => hNev a
-  -- separation off the pieces
   set Z : Set (A × A) := univ \ ⋃ a ∈ t, N a ×ˢ N a with hZdef
   have hZ : IsCompact Z :=
     isCompact_univ.diff (isOpen_biUnion fun a _ => (hNo a).prod (hNo a))
@@ -115,7 +92,6 @@ theorem eventually_exists_diffeomorph_of_collar_pieces (h : A ≃ₜ B) {f : ℕ
         exact hz ⟨mem_univ _, hc⟩
       obtain ⟨a, ha, hxa, hxa'⟩ := mem_iUnion₂.1 hmem
       exact hne ((hpj a ha).1 hxa hxa' heq)
-  -- surjectivity
   have hfc : Continuous (f j) := (hf j).continuous
   set W : Set A := {x | 0 < rA x} with hWdef
   have hWo : IsOpen W := isOpen_lt continuous_const hrA
@@ -194,7 +170,6 @@ theorem eventually_exists_diffeomorph_of_collar_pieces (h : A ≃ₜ B) {f : ℕ
         rw [hrcB, projIcc_of_mem _ ⟨hs.1.le, hs.2.le⟩]
         exact hs.1
       exact hrange.mem_of_tendsto (h1.mono_left nhdsWithin_le_nhds) hev
-  -- the diffeomorphism
   let φ : A ≃ₜ B := hfc.homeoOfEquivCompactToT2 (f := Equiv.ofBijective (f j) ⟨hinj, hsurj⟩)
   exact ⟨φ.toDiffeomorphOfIsInvertibleMFDeriv (hf j) hinv, rfl⟩
 

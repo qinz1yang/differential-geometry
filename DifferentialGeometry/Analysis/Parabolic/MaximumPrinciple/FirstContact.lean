@@ -206,7 +206,6 @@ theorem derivWithin_sub_heatOperatorWithDrift_nonneg_of_lower_support
 
 end
 
-
 open Set Filter Topology in
 theorem exists_first_zero_on_compact_superlevel
     {M : Type*} [TopologicalSpace M]
@@ -280,6 +279,5 @@ theorem exists_first_zero_on_compact_superlevel
     · exact hout s hsab y hy
   exact ⟨p.1, ⟨hat, ht.2⟩, p.2, hx, hzgt,
     le_antisymm hfnonpos (hnonnegative p.1 ⟨hat.le, le_rfl⟩ p.2), hnonnegative⟩
-
 
 end DifferentialGeometry.Analysis.Parabolic

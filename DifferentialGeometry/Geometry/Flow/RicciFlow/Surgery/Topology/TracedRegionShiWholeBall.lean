@@ -4,27 +4,6 @@ import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Res
 import DifferentialGeometry.Geometry.Metric.Completeness
 import DifferentialGeometry.Topology.SigmaCompactOpen
 
-/-!
-# Whole-ball Shi estimates on a traced region (chapters 9–10, adapter A11b)
-
-Input: the M01 seed shape `isTracedRegion t p (2s) (τ s²) (C₀ s⁻²)`.  Output: the ambient bound on
-`B(p, s)` for every derivative order, with the constant of A11a in dimension three.
-
-Proof.  `exists_common_flow_with_compact_neighborhood_of_isTracedRegion` gives the common flow `S`
-on `U = B(p, 2s)` with `S(t) = g(t).restrictOpen U` and the curvature bound.  For `q ∈ B(p, s)`
-lifted to `q_U ∈ U`, the intrinsic closed ball `B̄_{S(t)}(q_U, s/2)` is compact:
-* lifting: the ambient closed ball `B̄_{g(t)}(q, s/2)` lies in `U` and is compact (stages are
-  compact), so its preimage in `U` is compact;
-* closedness: the intrinsic ball is closed in `U` and lies in that preimage, because the ambient
-  distance is at most the intrinsic one (`riemannianEDistOf_le_restrictOpen`).
-This is the public copy of the private `isCompact_riemannianClosedBallOf_restrictOpen`
-(`ST/TracedRegionAncientLimit.lean`).  Then the terminal Shi estimate at `q_U` with the shifted
-left end `t - τ s²/2`, the constant bookkeeping of A11a, and `curvDerivNorm_restrictOpen`.
-
-The zero-order bridge `curvDerivNormSq 0 g z = normSq0S g z 4 (metricRm04At g z)` is the public
-copy of the private lemma in `ST/TracedRegionWindowLimit.lean`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -37,7 +16,7 @@ namespace FILL910
 universe u
 
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.CheegerGromovCompactness
 
 section Bridges
@@ -45,17 +24,12 @@ section Bridges
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeModel ∞ M] [T2Space M]
 
-/-- The zero-order curvature derivative norm is the tensor norm of `Rm` (dimension three;
-public copy of the private bridge in `ST/TracedRegionWindowLimit.lean`). -/
 theorem curvDerivNormSq_zero_eq_normSq0S_metricRm04At
     (g : SmoothRiemannianMetric ThreeModel M) (z : M) :
     curvDerivNormSq 0 g z = normSq0S g z 4 (metricRm04At g z) := by
   have h0 : curvCovDeriv (I := ThreeModel) (M := M) g 0 = metricRm04 g := rfl
   rw [curvDerivNormSq, h0, metricRm04_apply]
 
-/-- Closed balls of a restricted metric are compact when the ambient closed ball of the same
-radius lies in the open set and the ambient manifold is compact (lifting + closedness; public
-copy of the private lemma in `ST/TracedRegionAncientLimit.lean`). -/
 theorem isCompact_riemannianClosedBallOf_restrictOpen_of_subset [CompactSpace M]
     (g : SmoothRiemannianMetric ThreeModel M) (U : Opens M) (p : U) (r : ℝ)
     (hsub : riemannianClosedBallOf g (p : M) r ⊆ U) :
@@ -70,9 +44,6 @@ theorem isCompact_riemannianClosedBallOf_restrictOpen_of_subset [CompactSpace M]
 
 end Bridges
 
-/-- A11b (I11 on a traced region, M): the WBD03 shape.  The input is exactly the M01 seed shape
-`isTracedRegion t p (2s) (τ s²) (C₀ s⁻²)`; the output is the ambient whole-ball bound for every
-order, with the A11a constant in dimension three. -/
 theorem A11b_shi_whole_ball_of_isTracedRegion (H : ObservedHistory.{u})
     (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier) {τ s C₀ : ℝ}
     (hτ : 0 < τ) (hs : 0 < s) (hC₀ : 0 < C₀)

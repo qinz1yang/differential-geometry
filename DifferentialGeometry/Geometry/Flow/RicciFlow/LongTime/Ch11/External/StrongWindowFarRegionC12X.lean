@@ -4,24 +4,6 @@ import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm
 import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.ReferenceChange
 import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Scaling
 
-/-!
-# Standard-solution far region, uniformly in time (C12X, S16 `hwin` far branch; O-C12X-S16J G4d)
-
-For `Θ < 1`, an order `p`, an accuracy `η > 0` and an axial half-length `L`, there is a radius
-`D` such that for every standard solution, every time `T ∈ [0, Θ]` and every point `x` with
-`‖x‖ ≥ D`, the pullback of the time-`T` metric by the radial chart
-`(ω, z) ↦ (‖x‖ + z) • rot_x ω` is `η`-close in `C^p` to the shrinking cylinder at the same time
-`T` on `S² × [-L, L]`, measured with the cylinder itself as reference.
-
-The proof is the contradiction argument of `StandardSolution.exists_far_radial_spatialNeck`
-(`SS/StandardFarRegion`): along a bad sequence the times converge, `t_n → s`, and the pulled-back
-metrics converge to the cylinder at `s`
-(`exists_standard_cylinder_metric_subsequence_at_tendsto_time`, built on the time-uniform
-closed limit `exists_standard_cylinder_closed_limit`).  Two cylinder slices differ by
-`2 (b - a)` times a fixed tensor, so `cyl t_n → cyl s`; the reference change
-`metric_deriv_norm_reference_change_le` then moves the reference from `cyl s` to `cyl t_n`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -29,18 +11,17 @@ noncomputable section
 open Set Filter Function Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.PDE.RicciFlow.StandardCap
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow.StandardCap
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 
 private local instance s16j_sphereDim : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
 
-/-- Two slices of the shrinking cylinder differ by `2 (b - a)` times a fixed tensor. -/
 private theorem s16j_metricTensorField_cyl_sub {a b : ℝ} (ha : a < 1) (hb : b < 1) :
     metricTensorField (shrinkingCylinderMetric (E := E3) a) -
         metricTensorField (shrinkingCylinderMetric (E := E3) b) =
@@ -55,7 +36,6 @@ private theorem s16j_metricTensorField_cyl_sub {a b : ℝ} (ha : a < 1) (hb : b 
     shrinkingCylinderMetric_inner (by norm_num : (1 / 2 : ℝ) < 1), smul_eq_mul]
   ring
 
-/-- The `C^q` distance of two cylinder slices, for any reference metric. -/
 theorem metricDerivNorm_shrinkingCylinder_slices_C12X (q : ℕ) {a b : ℝ} (ha : a < 1)
     (hb : b < 1) (R : SmoothRiemannianMetric SpatialNeckCylinderModel SpatialNeckCylinder)
     (z : SpatialNeckCylinder) :
@@ -73,11 +53,6 @@ theorem metricDerivNorm_shrinkingCylinder_slices_C12X (q : ℕ) {a b : ℝ} (ha 
   rw [key, key, s16j_metricTensorField_cyl_sub ha hb, covDerivOfField_smul]
   exact sqrt_normSq0S_smul R z (q + 2) _ _
 
-/-- **Far region of the standard solution, uniformly in time.**  For `Θ < 1`, an order `p`,
-`η > 0` and `L`, there is `D > 0` such that for every standard solution `S`, every
-`T ∈ [0, Θ]` and every `x` with `D ≤ ‖x‖`, the pullback `G` of `S.val.metric T` by the radial
-chart `F (ω, z) = (‖x‖ + z) • rot_x ω` (on an open `U ⊇ S² × [-L, L]` inside its source) is
-`η`-close in `C^p` to the shrinking cylinder at time `T`, with that cylinder as reference. -/
 theorem StandardSolution.exists_far_radial_cylinder_close_C12X
     {Θ : ℝ} (hΘ : Θ < 1) (p : ℕ) {η : ℝ} (hη : 0 < η) (L : ℝ) :
     ∃ D : ℝ, 0 < D ∧ ∀ (S : StandardSolution) (T : ℝ), T ∈ Icc 0 Θ →
@@ -170,4 +145,4 @@ theorem StandardSolution.exists_far_radial_cylinder_close_C12X
     (hKu hz) q hq
   linarith
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

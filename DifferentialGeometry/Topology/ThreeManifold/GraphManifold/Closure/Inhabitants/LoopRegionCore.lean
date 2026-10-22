@@ -1,16 +1,11 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopRegion
 
-/-!
-The actual circle region meets the deep core in precisely its whole torus face.
-This genuine frontier identification proves disjoint ambient interiors.
--/
-
 set_option autoImplicit false
 noncomputable section
-open Set Function Metric Manifold DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint
-open GC.GraphManifold
+open Set Function Metric Manifold DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 theorem loopCircleRegion_core_inter :
     loopCircleRegion ∩ Set.range loopComplementVertex.map = loopComplementFace := by
@@ -46,4 +41,4 @@ theorem loopCircleRegion_core_disjoint :
   rw [loopComplementFace_frontier] at hf
   exact hf.2 hc
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

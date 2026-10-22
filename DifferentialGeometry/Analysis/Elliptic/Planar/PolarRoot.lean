@@ -261,8 +261,6 @@ private theorem exists_continuous_polar_root_of_simple_angular_zero
       (fun r hr => hd r ⟨hr.1, hr.2.trans hρε⟩) (hRzero θ₀)
       (fun r hr => hReq r ⟨hr.1, hr.2.trans hρε⟩) hAne hθzero hθc' hθd hroot
 
-/-- A simple angular zero extends to a unique continuous polar root and a physical `C¹` arc.
-Only the positive-radius equation is `C¹`; no radial differentiability at zero is assumed. -/
 theorem exists_polar_root_arc_of_simple_angular_zero
     {ε : ℝ} (hε : 0 < ε) {W A R : ℝ × ℝ → ℝ} {θ₀ : ℝ}
     (hWc : ContinuousOn W (Ico 0 ε ×ˢ (univ : Set ℝ)))

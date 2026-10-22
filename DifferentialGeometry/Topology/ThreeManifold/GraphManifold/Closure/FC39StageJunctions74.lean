@@ -1,36 +1,19 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageGeometryH74
 
-/-!
-# Draft 74, package J0 (part 1): `JunctionsV2` from the stage geometry `A`, the cut `D`, the cut
-geometry `H`
-
-Lane S-JUNCTIONS (suffix `_JN74`). `junctions_of_actual_decomposition74 A D H` builds the
-`JunctionsV2` of the rows `(A.zero, A.cusp, H.rows.slim, H.rows.edge, H.rows.circle)`:
-
-* DERIVED from the cut facts (FDC04 and the relative interiors of §5.7):
-  `cover` (`W = Z ∪ C ∪ slimSet ∪ M₂` and `M₂ ⊆ M^edge ∪ M₃`), `interiors_disjoint` (the slim set
-  lies in `M₁`, the edge piece in `M₂`, the region is `M₃ ⊆ M₂ ∖ int_{M₂} M^edge`; `int A ⊆ int_S A`
-  for `A ⊆ S`), `region_eq` (`M₃` of the rows is the cut's `M₃`, the circle region by saturation);
-* TRANSPORTED along `S.union = slimSet`, `P.edgePiece = M^edge`, `R.region = M₃`,
-  `regionM2 S = M₂`: the face facts, the rim facts and the shared-end classification of `H`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
-
-/-! ## Relative interiors -/
 
 theorem relInt_subset_JN74 {X : Type*} [TopologicalSpace X] {A S : Set X} : relInt A S ⊆ S := by
   rintro _ ⟨x, hx, rfl⟩
@@ -44,13 +27,10 @@ theorem interior_subset_relInt_JN74 {X : Type*} [TopologicalSpace X] {A S : Set 
     fun y (hy : (y : X) ∈ interior S) => interior_subset (s := S) hy,
     isOpen_interior.preimage continuous_subtype_val, hx⟩
 
-/-! ## The slim pieces fill the slim set; the rows' regions are the cut's -/
-
 namespace SlimCutPieces74
 
 variable {A : SmoothStageGeometry74 W E} {D : StageCutChoice74 A} (S : SlimCutPieces74 A D)
 
-/-- The union of the slim pieces is `f₃⁻¹(D₃)`. -/
 theorem union_eq : S.pieces.union = D.slimSet := by
   ext x
   constructor
@@ -86,8 +66,6 @@ theorem regionM3_eq : regionM3 R.slimPieces R.edge = D.M₃ := by
 
 end StageCutRows74
 
-/-! ## The pieces of the decomposition and their position in `M₁ ⊇ M₂ ⊇ M₃` -/
-
 section Pieces
 
 variable {A : SmoothStageGeometry74 W E} {D : StageCutChoice74 A} (H : StageCutGeometry74 A D)
@@ -108,30 +86,24 @@ theorem region_subset_M₂_JN74 : H.rows.circle.region ⊆ D.M₂ := by
   rw [region_eq_M₃_JN74 H]
   exact D.M₃_subset_M₂
 
-/-- A set inside `M₁` has interior-disjoint position with the zero domain `i`. -/
 theorem disjoint_zero_interior_JN74 (i : Fin A.zero.count) {Y : Set W.Carrier}
     (hY : Y ⊆ regionM1 A.zero A.cusp) : Disjoint (interior (range (A.zero.piece i).map)) Y := by
   refine Set.disjoint_left.2 fun x hx hxY => ?_
   refine hY hxY (interior_mono ?_ hx)
   exact (subset_iUnion (fun i => range (A.zero.piece i).map) i).trans subset_union_left
 
-/-- A set inside `M₁` has interior-disjoint position with the cusp core `b`. -/
 theorem disjoint_cusp_interior_JN74 (b : Fin n) {Y : Set W.Carrier}
     (hY : Y ⊆ regionM1 A.zero A.cusp) : Disjoint (interior (range (A.cusp.piece b).map)) Y := by
   refine Set.disjoint_left.2 fun x hx hxY => ?_
   refine hY hxY (interior_mono ?_ hx)
   exact (subset_iUnion (fun b => range (A.cusp.piece b).map) b).trans subset_union_right
 
-/-- A set inside `M₂` is disjoint from the interior of the slim piece `j` (relative interior in
-`M₁` of the slim set). -/
 theorem disjoint_slim_interior_JN74 (j : Fin H.rows.slimPieces.count) {Y : Set W.Carrier}
     (hY : Y ⊆ D.M₂) : Disjoint (interior (range (H.rows.slimPieces.piece j).map)) Y := by
   refine Set.disjoint_left.2 fun x hx hxY => (hY hxY).2 ?_
   exact interior_subset_relInt_JN74 H.cover.slimSet_subset_M₁
     (interior_mono (slimRange_subset_slimSet_JN74 H j) hx)
 
-/-- A set inside `M₃` is disjoint from the interior of the edge piece (relative interior in `M₂`
-of the edge piece). -/
 theorem disjoint_edge_interior_JN74 {Y : Set W.Carrier} (hY : Y ⊆ D.M₃) :
     Disjoint (interior H.rows.edge.edgePiece) Y := by
   refine Set.disjoint_left.2 fun x hx hxY => (hY hxY).2 ?_
@@ -140,13 +112,10 @@ theorem disjoint_edge_interior_JN74 {Y : Set W.Carrier} (hY : Y ⊆ D.M₃) :
 
 end Pieces
 
-/-! ## The junctions -/
-
 section Junctions
 
 variable {A : SmoothStageGeometry74 W E} {D : StageCutChoice74 A} (H : StageCutGeometry74 A D)
 
-/-- **FDC04**: the pieces of the decomposition cover `W`. -/
 theorem cover_JN74 : (⋃ a, allPieces H.rows.slimPieces H.rows.edge H.rows.circle a) = univ := by
   refine eq_univ_of_univ_subset fun x _ => ?_
   have hx : x ∈ (((⋃ i, range (A.zero.piece i).map) ∪ ⋃ b, range (A.cusp.piece b).map) ∪
@@ -171,7 +140,6 @@ theorem cover_JN74 : (⋃ a, allPieces H.rows.slimPieces H.rows.edge H.rows.circ
       rw [region_eq_M₃_JN74 H]
       exact ⟨hm, hrel⟩
 
-/-- **FDC04**: the interiors of distinct pieces are disjoint. -/
 theorem interiors_disjoint_JN74 : Pairwise fun a a' =>
     Disjoint (interior (allPieces H.rows.slimPieces H.rows.edge H.rows.circle a))
       (interior (allPieces H.rows.slimPieces H.rows.edge H.rows.circle a')) := by
@@ -223,7 +191,6 @@ theorem interiors_disjoint_JN74 : Pairwise fun a a' =>
     · exact (disjoint_edge_interior_JN74 H hReM3).mono_right interior_subset
     · exact (hne rfl).elim
 
-/-- **J0 (`junctions_of_actual_decomposition74`)**: the `JunctionsV2` of the rows of the cut. -/
 def junctions_of_actual_decomposition74 (A : SmoothStageGeometry74 W E) (D : StageCutChoice74 A)
     (H : StageCutGeometry74 A D) :
     JunctionsV2 W E A.zero A.cusp H.rows.slimPieces H.rows.edge H.rows.circle where
@@ -260,4 +227,4 @@ def junctions_of_actual_decomposition74 (A : SmoothStageGeometry74 W E) (D : Sta
 
 end Junctions
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

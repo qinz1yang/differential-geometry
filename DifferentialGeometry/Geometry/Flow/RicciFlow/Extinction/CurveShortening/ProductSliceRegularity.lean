@@ -6,7 +6,7 @@ noncomputable section
 open Manifold Set
 open scoped ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.ProductCurve
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.ProductCurve
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E]
@@ -34,4 +34,4 @@ theorem sliceRegularity_of_immersedOn (c : ProductCurve M)
     by simpa only [hcurv] using hreg.curvatureSq_continuous,
     by simpa only [hcurv, hspeed] using hreg.curvatureSq_speed_periodic⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.ProductCurve
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.ProductCurve

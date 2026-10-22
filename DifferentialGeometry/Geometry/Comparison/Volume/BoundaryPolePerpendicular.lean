@@ -1,11 +1,6 @@
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPoleJacobiFrame
 import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Orthogonality
 
-/-!
-The actual pole angular field and its covariant derivative have their initial radial pairings.
-Initial directions orthogonal to the pole velocity therefore remain radial-orthogonal.
--/
-
 set_option autoImplicit false
 
 noncomputable section

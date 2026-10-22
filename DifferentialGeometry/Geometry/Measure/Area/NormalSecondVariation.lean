@@ -5,12 +5,6 @@ import DifferentialGeometry.Geometry.Measure.Area.SecondMetricDerivative
 import DifferentialGeometry.Geometry.Measure.Area.FlowFrameDensity
 import DifferentialGeometry.Geometry.MinimalSurface.Curvature.DiskTensionTrace
 
-/-! # Actual normal second variation of the original area density
-
-The original complex immersion, its induced metric and the same compact flow
-are retained. The acceleration term is explicit; no stationarity is assumed.
--/
-
 set_option autoImplicit false
 noncomputable section
 

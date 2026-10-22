@@ -57,9 +57,6 @@ private theorem hasFDerivAt_indicator_of_frontier_zero
         exact indicator_of_notMem (fun hys => hy (subset_closure hys)) f
       exact (hasFDerivAt_const (𝕜 := ℝ) (0 : F) x).congr_of_eventuallyEq heq
 
-/-- A section with zero value and first derivative on an arbitrary open side's
-frontier extends by zero as a `C¹` section. This statement does not identify the
-side with a half-plane or extend any differential equation to the other side. -/
 theorem contDiffOn_indicator_of_frontier_firstJet_zero
     {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -87,9 +84,6 @@ theorem contDiffOn_indicator_of_frontier_firstJet_zero
   exact ⟨fun z hz => (hd z hz).differentiableAt.differentiableWithinAt,
     by simp, by simpa only [contDiffOn_zero] using hdc⟩
 
-/-- The literal zero extension preserves a first-order differential inequality
-from the actual open side. Its complementary side has zero derivative by the
-proved `C¹` gluing; no PDE is assumed there. The side may have a curved seam. -/
 theorem complexDbar_indicator_of_frontier_firstJet_zero
     {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V]
     {U s : Set ℂ} (hU : IsOpen U) (hs : IsOpen s)

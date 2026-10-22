@@ -9,7 +9,7 @@ open Set Filter
 open scoped ContDiff Topology
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -94,7 +94,7 @@ theorem exists_continuous_compact_solution_family_of_localUniformDependence
     smoothCylinderTopology_continuousAt_congr e hagree hlocalcont.continuousAt
   exact (hVo i).isOpenEmbedding_subtypeVal.continuousAt_iff.mp hselected_sub
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 end
 end
@@ -105,7 +105,7 @@ open Set
 open scoped ContDiff
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -126,6 +126,6 @@ theorem exists_continuous_solution_family_of_compact
     (curveShorteningLocalUniformDependence_of_compact B)
     (curveShorteningLocalUniqueness_of_compact B) e initial hcontinuous
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 end

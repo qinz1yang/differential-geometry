@@ -3,29 +3,18 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39Sta
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageRows74
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GFinalClosed
 
-/-!
-# Consumer of the slim adapter (loops): the closed slim loop `S² × S¹` as the exit of a sphere loop
-
-Lane S-JUNCTIONS (suffix `_JN74`, group G4c). On the closed `S² × S¹` of the X136 inhabitant the
-loop region is the whole carrier, the circle map is the second factor, and the standard sphere is
-embedded onto the fibre over `1`. The slim piece built by the adapter (`sphereLoopPiece74`,
-`sphereLoopModel74`, through the piece of a clopen connected region) replaces the hand-built one:
-`slimLoopSlimCutOfExit74 : SlimCutPieces74 …` and the assembled rows of J1 on it.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
-open GC.GraphManifold.Assembly
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold.Assembly.FC39P0.X136
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X136
 
-/-- The total circle map of the loop: the second factor. -/
 def slimLoopFn74 (x : slimWc.Carrier) : Circle :=
   slimProjection (slimBack74 x)
 
@@ -39,7 +28,6 @@ theorem slimLoopFn74_submersion (x : slimWc.Carrier) :
     slimLoopFn74 (⊤ : TopologicalSpace.Opens slimWc.Carrier) ⟨x, trivial⟩
   exact h2 ▸ h
 
-/-- The standard sphere embedded onto the fibre over `1`, as a map into `W`. -/
 def slimLoopFibre74 : ClosureSphere.{0} → slimWc.Carrier :=
   slimBack74.symm ∘ slimSphereMap
 
@@ -82,7 +70,6 @@ theorem slimLoopFibre74_range :
       rw [hz]
       exact slimBack74.symm_apply_apply x⟩
 
-/-- **The exit of the sphere loop of `S² × S¹`.** -/
 def slimLoopExit74 : SphereLoopExit74 slimWc where
   region :=
     { O := univ
@@ -96,7 +83,6 @@ def slimLoopExit74 : SphereLoopExit74 slimWc where
   fibre_embedding := slimLoopFibre74_embedding
   fibre_range := slimLoopFibre74_range
 
-/-- **The slim exit of the `S² × S¹` cut choice**: one sphere loop over the single component. -/
 def slimLoopSlimExit74 : SlimExit74 slimLoopStageGeometry74 slimLoopCutChoice74 where
   count := 1
   exit := fun _ => .sphereLoop slimLoopExit74
@@ -106,8 +92,6 @@ def slimLoopSlimExit74 : SlimExit74 slimLoopStageGeometry74 slimLoopCutChoice74 
       ((slimLoopSlimCut74.piece_range j).symm.trans
         (wholePiece_range sphereTwoTimesCircleLift)).symm
 
-/-- **`SlimCutPieces74` of the `S² × S¹` loop from the adapter** (instead of the hand-built
-`slimLoopSlimCut74`). -/
 def slimLoopSlimCutOfExit74 : SlimCutPieces74 slimLoopStageGeometry74 slimLoopCutChoice74 :=
   slimCutPieces_of_exit74 slimLoopSlimExit74
 
@@ -133,7 +117,6 @@ instance slimLoopOfExit_shared_isEmpty :
     IsEmpty (ActualSharedFace slimLoopSlimCutOfExit74.pieces) :=
   ⟨fun e => slimLoopOfExit_end_isEmpty.false e.1⟩
 
-/-- **The cut geometry of the `S² × S¹` loop with the adapter's slim piece.** -/
 def slimLoopCutGeometryOfExit74 :
     StageCutGeometry74 slimLoopStageGeometry74 slimLoopCutChoice74 :=
   StageCutGeometry74.slimOnly74 slimZero slimCusps slimLoopStage74 slimLoopCutChoice74
@@ -142,19 +125,15 @@ def slimLoopCutGeometryOfExit74 :
     (fun x _ => slimRegionM1_c ▸ mem_univ x)
     (fun i _ => i.elim0) slimLoopOfExit_residual_isEmpty slimLoopOfExit_shared_isEmpty
 
-/-- **The rows of the `S² × S¹` loop with the adapter's slim piece.** -/
 def slimLoopRowsOfExit74 : FC39RowsV2 slimWc (BoundaryTori.empty slimWc) :=
   rowsOfStageGeometry74 slimLoopStageGeometry74 slimLoopCutChoice74 slimLoopCutGeometryOfExit74
 
-/-- The assembled rows have the slim piece of the adapter: one piece of image `univ`. -/
 theorem slimLoopRowsOfExit74_slim :
     slimLoopRowsOfExit74.slim.count = 1 ∧ slimLoopRowsOfExit74.slim.union = univ :=
   ⟨rfl, slimLoopSlimCutOfExit74_union⟩
 
-/-- **The end-to-end consumer**: the rows with the adapter's loop piece feed
-`exists_strongCertificate_of_rows_GFIN`. -/
 theorem slimLoopOfExit_strongCertificate_74 :
     Nonempty (StrongCertificate slimWc (BoundaryTori.empty slimWc)) :=
   exists_strongCertificate_of_rows_GFIN slimLoopRowsOfExit74
 
-end GC.GraphManifold.Assembly.FC39P0.X136
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X136

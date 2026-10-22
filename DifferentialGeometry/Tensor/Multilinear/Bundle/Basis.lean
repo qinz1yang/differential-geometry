@@ -8,7 +8,6 @@ import Mathlib.Topology.Algebra.Module.FiniteDimension
 
 namespace DifferentialGeometry.Tensor.Multilinear
 
-
 noncomputable section
 
 open _root_.Bundle Set

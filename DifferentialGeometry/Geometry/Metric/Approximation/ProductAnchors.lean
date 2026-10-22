@@ -7,7 +7,7 @@ set_option autoImplicit false
 
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 namespace KleinerLottApprox
 
@@ -57,9 +57,9 @@ theorem supplied_positive_anchor_value_bound {X Y : Type*}
   constructor <;> linarith
 
 end KleinerLottApprox
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 private theorem square_perturbation_bound {a b L η : ℝ}
     (ha : 0 ≤ a) (hb : 0 ≤ b) (hL : b ≤ L) (hη : |a - b| ≤ η) :
@@ -130,9 +130,9 @@ private theorem comparison_cosine_long_anchor_scalar_bound
       div_le_div_of_nonneg_left (by positivity) hs0 hdenlo
     _ = 20 * B ^ 2 / s + 4 * η := by field_simp
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 private theorem comparison_cosine_opposite_anchor_scalar_bound {H s A C L : ℝ}
     (hH : 0 ≤ H) (hs : 2 * H < s)
@@ -168,9 +168,9 @@ private theorem comparison_cosine_opposite_anchor_scalar_bound {H s A C L : ℝ}
       _ = 32 * H / s := by field_simp; ring
   linarith
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 private theorem product_positive_anchor_data {Y : Type*} [MetricSpace Y]
     (y₀ : Y) (x : WithLp 2 (ℝ × Y)) {B s : ℝ} (hs : 0 ≤ s)
@@ -229,9 +229,9 @@ theorem supplied_positive_anchor_comparison_cosine_bound {X Y : Type*}
   ring
 
 end KleinerLottApprox
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry
 
-namespace GC.MetricGeometry.KleinerLottApprox
+namespace DifferentialGeometry.MetricGeometry.KleinerLottApprox
 
 theorem supplied_negative_anchor_comparison_cosine_bound {X Y : Type*}
     [MetricSpace X] [MetricSpace Y] {q : X} {y₀ : Y} {ν R s : ℝ}
@@ -310,4 +310,4 @@ theorem supplied_opposite_anchor_comparison_cosine_bound {X Y : Type*}
     constructor <;> linarith
   exact comparison_cosine_opposite_anchor_scalar_bound (by linarith) hs hA hC hL
 
-end GC.MetricGeometry.KleinerLottApprox
+end DifferentialGeometry.MetricGeometry.KleinerLottApprox

@@ -4,30 +4,6 @@ import DifferentialGeometry.Geometry.Fibration.ActualGlobalDerivative
 import DifferentialGeometry.Analysis.InnerProductSpace.BlockNormBounds
 import DifferentialGeometry.Geometry.Fibration.ActualZeroMeetingClauses
 
-/-!
-# EGP06: the model graph `Φ_i : ℝ → Q₂` of an actual edge reference and its early bounds
-
-Blueprint `master207B.tex`, EGP06 (`thm:fibration-actual-edge-graph`, B:5088–5139): "Use the own
-block `(a, 1)`. For `j ≠ i` in the actual lists use `(λ_j(a) f(λ_j(a)/(s_jℓ_j)), s_j f(…))`,
-`ℓ_j = Δ` (`J_e`), `10⁵Δ` (`J_s`). For the possible zero block use FC05's `F_{s₀}(λ₀(a))`. All
-other blocks are zero; `Q₂` contains neither the weak-edge height block nor the scale or
-two-stratum blocks." "Each model block has its first two derivatives bounded by `50(P_* + 1)`; the
-zero radius satisfies `s₀ ≥ T₀/20 > 1`. Orthogonal square summation over at most `N† + 1` blocks
-plus the identity gives `C†`."
-
-* `blockGraph_bounds_KC3` (generic): a block graph `a ↦ (φ_t(a))_t` whose blocks vanish off a finite
-  active set `s` and have `C²` bounds `B` on `s` has `‖D‖, ‖D²‖ ≤ √#s · B`.
-* `blockLift_KC3`: the norm-preserving lift `(u, r) ↦ (planeAxis u, r)` of scalar blocks to the
-  blocks `ℝ² × ℝ` of `𝓔⁰`.
-* `egpModelComponent`, `egpModelGraph L Z i sgn c` (signs `sgn` and translations `c` per tag):
-  own edge tag `i` ↦ `(a, 1)`; listed edge `j` (`egpEdgeList`) ↦ `graphPacketModelBlock Δ s_j`;
-  listed slim `j` (`egpSlimList`) ↦ `sgpModelBlock (10⁵Δ) s_j`; zero `k` meeting `D_i` ↦
-  `zeroModelBlock (R₀/ρ(i))`, all at `sgn_t a + c_t`; all other tags `0`.
-* `egpGraphConst` (`C† = 1000(N† + 2)(P† + 1)`, `N† = egp02ListBound`, `P†` the maximum of the three
-  profile constants) and `egp06_model`: smoothness, own block, values in `Q₂`,
-  `‖DΦ_i‖, ‖D²Φ_i‖ ≤ C†` (kernel form `egp06_model_kernel`, count `egpModelListed_card_le`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -37,7 +13,7 @@ open scoped ContDiff Manifold Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-open DifferentialGeometry.Analysis DifferentialGeometry.Analysis.Calculus GC.MetricGeometry
+open DifferentialGeometry.Analysis DifferentialGeometry.Analysis.Calculus DifferentialGeometry.MetricGeometry
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
@@ -50,7 +26,6 @@ section Generic
 variable {κ : Type*} [Fintype κ] {V : κ → Type*} [∀ t, NormedAddCommGroup (V t)]
   [∀ t, InnerProductSpace ℝ (V t)]
 
-/-- The block graph `a ↦ (φ_t(a))_t`. -/
 def blockGraph_KC3 (φ : ∀ t, ℝ → V t) (a : ℝ) : PiLp 2 V :=
   WithLp.toLp 2 fun t => φ t a
 
@@ -65,7 +40,6 @@ theorem contDiff_blockGraph_KC3 {φ : ∀ t, ℝ → V t} {n : WithTop ℕ∞}
   exact (PiLp.continuousLinearEquiv 2 ℝ V).symm.contDiff.comp h
 
 omit [Fintype κ] in
-/-- The components of the derivative of a block graph are the derivatives of its blocks. -/
 theorem fderiv_blockGraph_apply_KC3 [Finite κ] {φ : ∀ t, ℝ → V t} (hφ : ∀ t, Differentiable ℝ (φ t))
     (a x : ℝ) (t : κ) :
     fderiv ℝ (blockGraph_KC3 φ) a x t = fderiv ℝ (φ t) a x := by
@@ -80,9 +54,6 @@ theorem fderiv_blockGraph_apply_KC3 [Finite κ] {φ : ∀ t, ℝ → V t} (hφ :
   rw [h.fderiv]
   rfl
 
-/-- **Orthogonal square summation over the active blocks.** If every block of `a ↦ (φ_t(a))_t`
-outside a finite set `s` is the zero function and every block in `s` has first and second
-derivatives at most `B`, the graph has first and second derivatives at most `√#s · B`. -/
 theorem blockGraph_bounds_KC3 {φ : ∀ t, ℝ → V t} (hφ : ∀ t, ContDiff ℝ 2 (φ t)) (s : Finset κ)
     {B : ℝ} (hB : 0 ≤ B) (hz : ∀ t, t ∉ s → φ t = 0)
     (h1 : ∀ t, t ∈ s → ∀ a, ‖fderiv ℝ (φ t) a‖ ≤ B)
@@ -90,7 +61,6 @@ theorem blockGraph_bounds_KC3 {φ : ∀ t, ℝ → V t} (hφ : ∀ t, ContDiff �
     ‖fderiv ℝ (blockGraph_KC3 φ) a‖ ≤ Real.sqrt (s.card : ℝ) * B ∧
       ‖fderiv ℝ (fderiv ℝ (blockGraph_KC3 φ)) a‖ ≤ Real.sqrt (s.card : ℝ) * B := by
   have hφd : ∀ t, Differentiable ℝ (φ t) := fun t => (hφ t).differentiable (by norm_num)
-  -- the components of the second derivative are those of the blocks
   have hcomp2 : ∀ (x y : ℝ) (t : κ),
       fderiv ℝ (fderiv ℝ (blockGraph_KC3 φ)) a x y t = fderiv ℝ (fderiv ℝ (φ t)) a x y := by
     intro x y t
@@ -143,7 +113,6 @@ end Generic
 
 section Lift
 
-/-- The lift `(u, r) ↦ (planeAxis u, r)` of a scalar block to a block `ℝ² × ℝ` of `𝓔⁰`. -/
 def blockLift_KC3 : WithLp 2 (ℝ × ℝ) →L[ℝ] WithLp 2 (ℝ² × ℝ) :=
   ((WithLp.prodContinuousLinearEquiv 2 ℝ ℝ² ℝ).symm : (ℝ² × ℝ) →L[ℝ] WithLp 2 (ℝ² × ℝ)).comp
     ((planeAxis.prodMap (ContinuousLinearMap.id ℝ ℝ)).comp
@@ -163,7 +132,6 @@ theorem norm_blockLift_le_KC3 : ‖blockLift_KC3‖ ≤ 1 :=
   ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun m => by
     rw [norm_blockLift_apply_KC3, one_mul]
 
-/-- Precomposition with an affine map `a ↦ σa + c`, `|σ| ≤ 1`, keeps `C²` bounds. -/
 theorem affine_comp_bounds_KC3 {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
     {W : ℝ → G} (hW : ContDiff ℝ 2 W) {B σ c : ℝ} (hσ : |σ| ≤ 1) (hB : 0 ≤ B)
     (h1 : ∀ y, ‖fderiv ℝ W y‖ ≤ B) (h2 : ∀ y, ‖fderiv ℝ (fderiv ℝ W) y‖ ≤ B) (a : ℝ) :
@@ -203,7 +171,6 @@ theorem affine_comp_bounds_KC3 {G : Type*} [NormedAddCommGroup G] [NormedSpace �
       nlinarith
     exact (mul_le_mul (h2 _) hA2 (sq_nonneg _) hB).trans (by linarith)
 
-/-- Postcomposition with a continuous linear map of norm at most one keeps `C²` bounds. -/
 theorem clm_comp_bounds_KC3 {G H : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
     [NormedAddCommGroup H] [NormedSpace ℝ H] (L : G →L[ℝ] H) (hL : ‖L‖ ≤ 1) {h : ℝ → G}
     (hh : ContDiff ℝ 2 h) {B : ℝ} (h1 : ∀ y, ‖fderiv ℝ h y‖ ≤ B)
@@ -227,7 +194,6 @@ theorem clm_comp_bounds_KC3 {G H : Type*} [NormedAddCommGroup G] [NormedSpace �
     rw [hDDL, norm_zero, zero_mul, zero_add, L.fderiv]
     exact (mul_le_mul hL (h2 a) (norm_nonneg _) zero_le_one).trans (by linarith)
 
-/-- A lifted model block along an affine input keeps the `C²` bounds of the scalar block. -/
 theorem lifted_affine_bounds_KC3 {W : ℝ → WithLp 2 (ℝ × ℝ)} (hW : ContDiff ℝ 2 W) {B σ c : ℝ}
     (hσ : |σ| ≤ 1) (hB : 0 ≤ B) (h1 : ∀ y, ‖fderiv ℝ W y‖ ≤ B)
     (h2 : ∀ y, ‖fderiv ℝ (fderiv ℝ W) y‖ ≤ B) (a : ℝ) :
@@ -252,11 +218,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   [∀ a, MetricSpace (C a)] {o : ∀ a, C a} {δ εr e T V : ℝ}
 
 open Classical in
-/-- **The blocks of EGP06's model graph** at the edge reference `i`, with signs `sgn` and
-translations `c` per tag (`λ_t(a) = sgn_t a + c_t`): own edge tag `i` ↦ `(a, 1)`; listed edge
-`j ≠ i` ↦ `graphPacketModelBlock Δ s_j (λ_t(a))`; listed slim `j` ↦ `sgpModelBlock (10⁵Δ) s_j
-(λ_t(a))`; zero `k` meeting `D_i` ↦ `zeroModelBlock (R₀/ρ(i)) (λ_t(a))` (`s_j = ρ(j)/ρ(i)`, scalar
-blocks on `planeAxis`); every other tag (circle, unlisted, scale, `E'`) ↦ `0`. -/
 def egpModelComponent (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (i : X)
     (sgn c : CGPTag L Z → ℝ) : (t : CGPTag L Z) → ℝ → WithLp 2 (ℝ² × ℝ)
@@ -280,13 +241,11 @@ def egpModelComponent (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σ
       else 0
   | .inr (.inr (.inr (.inr _))) => 0
 
-/-- **EGP06's model graph** `Φ_i : ℝ → 𝓔⁰`'s block space (values in `Q₂`). -/
 def egpModelGraph (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (i : X)
     (sgn c : CGPTag L Z → ℝ) : ℝ → BlockSpace (fun _ : CGPTag L Z => ℝ²) :=
   blockGraph_KC3 (egpModelComponent L Z i sgn c)
 
-/-- The listed tags of EGP06's model at `i` (where its block may be nonzero). -/
 def egpModelListed (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (i : X) : CGPTag L Z → Prop
   | .inl _ => False
@@ -295,16 +254,13 @@ def egpModelListed (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc �
   | .inr (.inr (.inr (.inl k))) => k.1 ∈ zeroMeetingList Z i (20 * Δ)
   | .inr (.inr (.inr (.inr _))) => False
 
-/-- EGP06's early profile constant `P†` (edge, slim and zero profiles). -/
 def egpProfileConst : ℝ := max edgeProfileDerivativeBound (max sgpProfileBound zeroProfileBound)
 
-/-- EGP06's early constant `C† = 1000(N† + 2)(P† + 1)`. -/
 def egpGraphConst : ℝ := 1000 * (egp02ListBound + 2) * (egpProfileConst + 1)
 
 theorem one_le_egpProfileConst : 1 ≤ egpProfileConst :=
   edgeProfileDerivativeBound_ge_one.trans (le_max_left _ _)
 
-/-- The scalar own block `a ↦ (a, 1)` has derivative norm one and second derivative zero. -/
 theorem own_block_bounds_KC3 :
     ContDiff ℝ ∞ (fun a : ℝ => (WithLp.toLp 2 (a, (1 : ℝ)) : WithLp 2 (ℝ × ℝ))) ∧
       ∀ a : ℝ, ‖fderiv ℝ (fun a : ℝ => (WithLp.toLp 2 (a, (1 : ℝ)) : WithLp 2 (ℝ × ℝ))) a‖ ≤ 1 ∧
@@ -336,7 +292,6 @@ theorem own_block_bounds_KC3 :
     exact zero_le_one
 
 open Classical in
-/-- Every unlisted block of the model is the zero function. -/
 theorem egpModelComponent_eq_zero
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (i : X)
@@ -353,7 +308,6 @@ theorem egpModelComponent_eq_zero
   · rfl
 
 open Classical in
-/-- Every block of the model is smooth. -/
 theorem contDiff_egpModelComponent
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (i : X)
@@ -384,7 +338,6 @@ theorem contDiff_egpModelGraph
     (sgn c : CGPTag L Z → ℝ) : ContDiff ℝ ∞ (egpModelGraph L Z i sgn c) :=
   contDiff_blockGraph_KC3 (contDiff_egpModelComponent L Z i sgn c)
 
-/-- The own block of the model is `(a, 1)`. -/
 theorem egpModelGraph_own
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (i : X)
@@ -395,7 +348,6 @@ theorem egpModelGraph_own
   rfl
 
 open Classical in
-/-- The model takes values in `Q₂` (no circle, scale or `E'` block). -/
 theorem blockRestrict_egpModelGraph
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (i : X)
@@ -418,10 +370,6 @@ theorem blockRestrict_egpModelGraph
     rfl
 
 open Classical in
-/-- **EGP06's model bounds (kernel form).** With `Δ ≥ 1`, signs `|sgn_t| ≤ 1`, ratios
-`s_j ≥ 99/100` for the listed edge and slim charts, zero ratios `R₀/ρ(i) ≥ 1` for the zero
-supports meeting `D_i`, and at most `N† + 2` listed tags, the model graph has first and second
-derivatives at most `C† = 1000(N† + 2)(P† + 1)`. -/
 theorem egp06_model_kernel
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) {i : X} (hi : i ∈ L.edge.centres)
@@ -481,7 +429,6 @@ theorem egp06_model_kernel
   have hmain := blockGraph_bounds_KC3
     (fun t => (contDiff_egpModelComponent L Z i sgn c t).of_le (by simp)) S hB hz
     (fun t ht a => (hblock t ht a).1) (fun t ht a => (hblock t ht a).2) a
-  -- the count
   have hown : (.inr (.inr (.inl ⟨i, (Set.Finite.mem_toFinset _).mpr hi⟩)) : CGPTag L Z) ∈ S :=
     Finset.mem_filter.mpr ⟨Finset.mem_univ _, Or.inl rfl⟩
   have hS1 : (1 : ℝ) ≤ S.card := by
@@ -511,27 +458,22 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
 
-/-- The model metrics of `LocalChartPacketsR`, as a named local instance. -/
 local instance instMetricN_KC3
     (P : LocalChartPacketsR X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPacketsR`, as a named local instance. -/
 local instance instChartedN_KC3
     (P : LocalChartPacketsR X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPacketsR`, as a named local instance. -/
 local instance instMetricC_KC3
     (P : LocalChartPacketsR X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
 open Classical in
-/-- EGP06's listed tags at an edge reference: at most `N† + 2` (EGP02's count, the own tag, and at
-most one zero support meeting `D_i`). -/
 theorem egpModelListed_card_le
     (P : LocalChartPacketsR X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (he : e < 1 / 40)
@@ -540,7 +482,6 @@ theorem egpModelListed_card_le
       egp02ListBound + 2 := by
   have hΔ0 : 0 < Δ := lt_of_lt_of_le zero_lt_one hΔ
   let L := P.toLocalChartFamily
-  -- the three kinds of listed tags
   let SS := Finset.univ.filter fun j : L.slim.finite_centres.toFinset => j.1 ∈ egpSlimList L i
   let SE := Finset.univ.filter fun j : L.edge.finite_centres.toFinset =>
     j.1 = i ∨ j.1 ∈ egpEdgeList L i
@@ -568,7 +509,6 @@ theorem egpModelListed_card_le
   have hcard := (Finset.card_le_card hsub).trans ((Finset.card_union_le _ _).trans
     (Nat.add_le_add_right (Finset.card_union_le _ _) _))
   rw [Finset.card_map, Finset.card_map, Finset.card_map] at hcard
-  -- slim
   have hSS : SS.card ≤ (egpSlimList L i).ncard := by
     have h : SS.card ≤ {y | y ∈ L.slim.centres ∧ y ∈ egpSlimList L i}.ncard := by
       rw [← Set.ncard_coe_finset, Finset.coe_filter]
@@ -577,7 +517,6 @@ theorem egpModelListed_card_le
         (p := fun y => y ∈ egpSlimList L i) (q := fun y => y ∈ egpSlimList L i) fun _ _ hy => hy
     refine h.trans (Set.ncard_le_ncard (fun y hy => hy.2) ?_)
     exact L.slim.finite_centres.subset fun y hy => hy.1
-  -- edge
   have hfinE : (egpEdgeList L i).Finite := L.edge.finite_centres.subset fun y hy => hy.1
   have hSE : SE.card ≤ (egpEdgeList L i).ncard + 1 := by
     have h : SE.card ≤ {y | y ∈ L.edge.centres ∧ (y = i ∨ y ∈ egpEdgeList L i)}.ncard := by
@@ -591,7 +530,6 @@ theorem egpModelListed_card_le
     rcases hy.2 with h1 | h1
     · exact Or.inl h1
     · exact Or.inr h1
-  -- zero
   have hT0 : 0 < T := by have : (0 : ℝ) < 1600 * (1000000 * Δ) := by positivity
                          linarith only [hT, this]
   have hc : ((Real.toNNReal Λ : NNReal) : ℝ) = Λ := Real.coe_toNNReal _ hΛ
@@ -622,9 +560,6 @@ theorem egpModelListed_card_le
   linarith only [hcardR, hSSR, hSER, hSZR, hlist]
 
 open Classical in
-/-- **EGP06's model on the actual family.** At an edge centre `i`, for signs `|sgn_t| ≤ 1` and any
-translations, the model graph `Φ_i` is smooth, has own block `(a, 1)`, takes values in `Q₂`, and has
-`‖DΦ_i‖, ‖D²Φ_i‖ ≤ C†` (early: `C†` depends on no parameter). -/
 theorem egp06_model
     (P : LocalChartPacketsR X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hμ : μ ≤ 1 / 100)
@@ -648,7 +583,6 @@ theorem egp06_model
   have hΔΛ0 : 0 ≤ Δ * Λ := mul_nonneg hΔ0.le hΛ
   have hΔΛ : 100 * Δ * Λ ≤ 1 / 100 := by nlinarith only [hLΛ]
   have hLΛ' : 1000000 * Δ * ((Real.toNNReal Λ : NNReal) : ℝ) < 1 / 100000 := by rwa [hc]
-  -- slim ratios
   have hS : ∀ j ∈ egpSlimList P.toLocalChartFamily i, 99 / 100 ≤ ρ j / ρ i := by
     intro j hj
     obtain ⟨hjc, y₀, hy1, hy2⟩ := hj
@@ -663,7 +597,6 @@ theorem egp06_model
       linarith only [e, hLΛ]
     exact (support_meeting_sharp_bounds hρL hri (hρ j) (a := 20 * Δ) (c := 910000 * Δ)
       (by positivity) (by positivity) (by rw [hc]; exact hΛ1) (by rw [hc]; exact hΛ2) hm).1.le
-  -- edge ratios
   have hE : ∀ j ∈ egpEdgeList P.toLocalChartFamily i, 99 / 100 ≤ ρ j / ρ i := by
     intro j hj
     obtain ⟨hjc, y₀, hy1, hy2⟩ := hj
@@ -672,7 +605,6 @@ theorem egp06_model
       refine ⟨y₀, closedBall_subset_closedBall ?_ h14, hy2⟩
       nlinarith only [hρ j, hΔ]
     exact (edge_comparison_list_edge_bounds hρL hri (hρ j) hΔ hLΛ' hm).1.le
-  -- zero ratios
   have hZ : ∀ k (hk : k ∈ P.zero.centres), k ∈ zeroMeetingList P.zero i (20 * Δ) →
       1 ≤ (P.zero.zero k hk).radius / ρ i := by
     intro k hk hmeet

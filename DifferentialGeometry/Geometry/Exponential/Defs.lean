@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Geodesic.Local.Existence
 import DifferentialGeometry.Geometry.Geodesic.Maximal.Interval
 import DifferentialGeometry.Geometry.Geodesic.Local.Uniqueness
 import Mathlib.Topology.Connected.Clopen
+
 open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section

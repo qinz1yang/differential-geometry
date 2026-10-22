@@ -13,7 +13,6 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.SphereSeparation
 
-
 abbrev integerDual (M : ModuleCat ℤ) := Module.Dual ℤ M
 
 def dualDifferential {M N : ModuleCat ℤ} (d : N ⟶ M) :
@@ -25,7 +24,6 @@ theorem dualDifferential_apply {M N : ModuleCat ℤ} (d : N ⟶ M)
     (f : integerDual M) (x : N) :
     dualDifferential d f x = f (d x) :=
   rfl
-
 
 noncomputable def dualCochainComplex (C : ChainComplex (ModuleCat ℤ) ℕ) :
     CochainComplex (ModuleCat ℤ) ℕ :=
@@ -44,7 +42,6 @@ noncomputable def dualCochainComplex (C : ChainComplex (ModuleCat ℤ) ℕ) :
       rw [hx]
       exact map_zero f)
 
-
 noncomputable def singularCochainComplex (X : TopCat) :
     CochainComplex (ModuleCat ℤ) ℕ :=
   dualCochainComplex
@@ -53,7 +50,6 @@ noncomputable def singularCochainComplex (X : TopCat) :
 
 noncomputable def singularCohomology (X : TopCat) (n : ℕ) : ModuleCat ℤ :=
   (singularCochainComplex X).homology n
-
 
 noncomputable def dualCochainMap {C D : ChainComplex (ModuleCat ℤ) ℕ}
     (f : C ⟶ D) :
@@ -69,7 +65,6 @@ noncomputable def dualCochainMap {C D : ChainComplex (ModuleCat ℤ) ℕ}
       have hcomm := f.comm (n + 1) n
       have hx := DFunLike.congr_fun (congrArg ModuleCat.Hom.hom hcomm) x
       exact congrArg φ hx.symm)
-
 
 noncomputable def singularCochainMap {X Y : TopCat} (f : X ⟶ Y) :
     singularCochainComplex Y ⟶ singularCochainComplex X :=
@@ -113,7 +108,6 @@ noncomputable def singularCochainIsoOfHomeomorph
     (((AlgebraicTopology.singularChainComplexFunctor (ModuleCat ℤ)).obj
       (ModuleCat.of ℤ ℤ)).mapIso (TopCat.isoOfHomeo e))
 
-
 noncomputable def singularCohomologyIsoOfHomeomorph
     {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
     (e : X ≃ₜ Y) (n : ℕ) :
@@ -121,8 +115,6 @@ noncomputable def singularCohomologyIsoOfHomeomorph
       singularCohomology (TopCat.of X) n :=
   (HomologicalComplex.homologyFunctor (ModuleCat ℤ) (ComplexShape.up ℕ) n).mapIso
     (singularCochainIsoOfHomeomorph e)
-
-
 
 noncomputable def finTwoAugmentationKernelEquivInt :
     LinearMap.ker (finsuppAugmentation (Fin 2)) ≃ₗ[ℤ] ℤ where
@@ -232,8 +224,6 @@ theorem standardSphere_hasAlexanderDualityH0Certificate :
   rw [hcompl]
   simpa only [X] using h
 
-
-
 def embeddedSphereInOnePoint (e : SphereTwo → EuclideanThree) :
     Set (OnePoint EuclideanThree) :=
   ((↑) : EuclideanThree → OnePoint EuclideanThree) '' Set.range e
@@ -290,14 +280,12 @@ theorem compl_alexanderDualityCompactum
   | infty => simp [alexanderDualityCompactum, embeddedSphereInOnePoint]
   | coe y => simp [alexanderDualityCompactum, embeddedSphereInOnePoint]
 
-
 theorem isCompact_alexanderDualityCompactum
     (e : SphereTwo → EuclideanThree)
     (he : Manifold.IsSmoothEmbedding
       (𝓘(ℝ, EuclideanSpace ℝ (Fin 2))) (𝓘(ℝ, EuclideanThree)) ∞ e) :
     IsCompact (alexanderDualityCompactum e) :=
   (isCompact_embeddedSphereInOnePoint e he).union isCompact_singleton
-
 
 theorem isClosed_alexanderDualityCompactum
     (e : SphereTwo → EuclideanThree)
@@ -306,11 +294,9 @@ theorem isClosed_alexanderDualityCompactum
     IsClosed (alexanderDualityCompactum e) :=
   (isCompact_alexanderDualityCompactum e he).isClosed
 
-
 def compactumInfinity (e : SphereTwo → EuclideanThree) :
     alexanderDualityCompactum e :=
   ⟨OnePoint.infty, Or.inr rfl⟩
-
 
 def compactumInfinityNeighborhood (e : SphereTwo → EuclideanThree) :
     Set (alexanderDualityCompactum e) :=
@@ -324,7 +310,6 @@ theorem isOpen_compactumInfinityNeighborhood
     IsOpen (compactumInfinityNeighborhood e) := by
   exact (isClosed_embeddedSphereInOnePoint e he).isOpen_compl.preimage
     continuous_subtype_val
-
 
 theorem compactumInfinityNeighborhood_eq_singleton
     (e : SphereTwo → EuclideanThree) :
@@ -350,7 +335,6 @@ noncomputable def homeomorphSumComplOfIsClopen
     (isOpenMap_sum.mpr
       ⟨hs.isOpen.isOpenMap_subtype_val,
         hs.isClosed.isOpen_compl.isOpenMap_subtype_val⟩)
-
 
 noncomputable def compactumInfinityNeighborhoodHomeomorphPUnit
     (e : SphereTwo → EuclideanThree) :

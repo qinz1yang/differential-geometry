@@ -6,7 +6,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle
 open DifferentialGeometry.Geometry.Curvature (RealTimeInterval laplacianAt ricciSharp)
@@ -191,4 +191,4 @@ theorem exists_uhlenbeck_hamiltonM_metricTrace_scalarHessian
       S hS Set.ordConnected_Ioo hsJ (fun _ hr => hr)
   exact ⟨ι clock.time, hι clock.time ht, hiso clock.time ht, htrace clock ht⟩
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

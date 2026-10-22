@@ -1,27 +1,6 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryHypDiscs
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryHypDiscs
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypCornerWalls
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPantsGeometryDomain
-
-/-!
-# The wall patches of a hyperbolic closed triangle fold
-
-Lane B3c (design `docs/geometrization/handoffs/20261004-design-b3c-hyperbolic-rows.md`, §3; the
-hyperbolic analogue of B3's `ClosedTriangleGeometryFlatPatches`). For a fold datum `D` on a
-hyperbolic triangle `σ`, with walls `wᵢ = σ.wallSide i`, reflections `rᵢ = σ.refl i` and the
-margin `κ = kap D` (at most half of `radOne · cOne`, `radTwo · cTwo`, `radThree · sin θ₃`, the
-constants of the cover), the wall patches have the seven conditions of the flat case:
-`patchZero`: `z ∈ V₀`, `κ < w₁, w₂` at `z` and at `r₀ z`, `Re f z < -3/2`, and the wedges
-`|arg (e^{-iθ₂} rotTwo z)| < θ₂/2`, `|arg z| < θ₃/2` in the discs about `v₂`, `0`; `patchOne`:
-`z ∈ V₁`, `κ < w₀, w₂` at `z` and `r₁ z`, `3/2 < Re f z`, wedges `|arg rotOne z| < θ₁/2`,
-`|arg (e^{-iθ₃} z)| < θ₃/2`; `patchTwo`: `z ∈ V₂`, `κ < w₀, w₁` at `z` and `r₂ z`,
-`-3/2 < Re f z < 3/2`, `|f z|² < 25/4`, wedges `|arg (e^{-iθ₁} rotOne z)| < θ₁/2`,
-`|arg rotTwo z| < θ₂/2`. The main set is the open triangle `σ.openTriangle` together with the
-three patches. Since `V i ⊆ U ⊆` the unit disc, where the Möbius maps `rotOne`, `rotTwo`, `r₂`
-are continuous, all pieces are open (`isOpen_mainSet`); each patch is stable under its
-reflection (`refl_mem_patchZero`, …), and a patch point outside the triangle reflects into the
-open triangle (`refl_mem_intT_of_patchZero`, …).
--/
 
 set_option autoImplicit false
 
@@ -30,7 +9,7 @@ noncomputable section
 open Set Complex
 open scoped ComplexConjugate ContDiff
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace ClosedTriangle
 
@@ -139,8 +118,6 @@ def patchTwo : Set ℂ :=
 
 def mainSet : Set ℂ := intT σ ∪ patchZero D ∪ patchOne D ∪ patchTwo D
 
-/-- Regroup an eight-fold conjunction so that its sixth conjunct joins the first, the shape in
-which `V 0 ∩ {z | D.f z ∈ S}` is pulled out of `patchZero` (and `V 1 ∩ ...` out of `patchOne`). -/
 private theorem and_regroup_six {p q r s t u v w : Prop} :
     p ∧ q ∧ r ∧ s ∧ t ∧ u ∧ v ∧ w ↔ (p ∧ u) ∧ q ∧ r ∧ s ∧ t ∧ v ∧ w := by
   constructor
@@ -149,8 +126,6 @@ private theorem and_regroup_six {p q r s t u v w : Prop} :
   · rintro ⟨⟨hp, hu⟩, hq, hr, hs, ht, hv, hw⟩
     exact ⟨hp, hq, hr, hs, ht, hu, hv, hw⟩
 
-/-- Regroup a ten-fold conjunction so that its sixth to eighth conjuncts join the first, the shape
-in which `V 2 ∩ {z | D.f z ∈ S}` is pulled out of `patchTwo`. -/
 private theorem and_regroup_ten {p q r s t u v w x y : Prop} :
     p ∧ q ∧ r ∧ s ∧ t ∧ u ∧ v ∧ w ∧ x ∧ y ↔
       (p ∧ u ∧ v ∧ w) ∧ q ∧ r ∧ s ∧ t ∧ x ∧ y := by
@@ -527,4 +502,4 @@ end Hyp
 
 end ClosedTriangle
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

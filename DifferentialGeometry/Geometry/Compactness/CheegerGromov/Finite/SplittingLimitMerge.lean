@@ -2,25 +2,6 @@ import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.QuasiInver
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.EventualBounds
 import DifferentialGeometry.Geometry.Metric.Approximation.BoundedDiameterLimit
 
-/-!
-# The L-CONS merge: one subsequence, one limit, curvature sign and exact splitting
-
-LFR15 (A:26086) and LFR16 (A:26159) need the conclusions of the L-CONS adapters (a) (coordinate
-pullback of the splittings `Φᵢ`), (b) (eventual curvature-derivative bounds) and (c) (`sec ≥ 0`
-from expanding-ball lower bounds) on ONE subsequence and ONE limit. No re-run of T0 is needed:
-* (a) already produces T0's package, the product `e : N ≃ᵢ F × W` and the coordinate convergence,
-  the latter along a further subsequence `χ`; T0's clauses are re-indexed by `χ`;
-* `sec ≥ 0` is a property of the limit metric, proved post hoc on T0's package
-  (`sectionalCurvature_nonneg_of_finite_comparison`);
-* eventual bounds become uniform ones (`exists_uniform_curvature_bound_of_eventual`);
-* a uniform diameter bound `D` on the residual factors passes to the factor limit `W`
-  (`PointedGHConverges.dist_le_of_uniform_bound`), which is then compact.
-
-* `exists_finite_cheeger_gromov_limit_with_nonneg_splitting` — the LFR15 merge (uniform bounds);
-* `exists_finite_cheeger_gromov_limit_with_compact_splitting` — the LFR16 merge (eventual bounds,
-  residual diameter `≤ D`; `W` compact with `diam W ≤ D`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -31,16 +12,11 @@ open scoped Manifold ContDiff Topology ENNReal
 namespace DifferentialGeometry.CheegerGromovCompactness
 
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.MetricSmoothing
-open DifferentialGeometry.Integral.Measure GC.MetricGeometry
+open DifferentialGeometry.Integral.Measure DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Topology DifferentialGeometry.Geometry.Riemannian
 
 universe u v w
 
-/-- **The LFR15 merge.** Under T0's hypotheses (uniform curvature-derivative bounds), the
-expanding-ball sectional lower bounds `sec ≥ -ηᵢ` on `B(pᵢ, Lᵢ)` (`ηᵢ → 0`, `Lᵢ → ∞`) and LFR15's
-splittings `Φᵢ` of the sources (errors `δᵢ → 0`), ONE subsequence `φ` and ONE limit `(N, G, q, j)`
-carry T0's package, `sec_G ≥ 0`, an exact product `e : N ≃ᵢ F × W` with `W` the pointed limit of
-the residual factors, and `(Φ_{φ i} ∘ jᵢ)_F → e_F` uniformly on bounded sets. -/
 theorem exists_finite_cheeger_gromov_limit_with_nonneg_splitting
     (n K : ℕ) (hn : 2 ≤ n) (hK : 3 ≤ K) {r v : ℝ} (hr : 0 < r) (hv : 0 < v)
     (A : ℝ → ℝ) (hA : ∀ R > 0, 0 < A R)
@@ -118,10 +94,6 @@ theorem exists_finite_cheeger_gromov_limit_with_nonneg_splitting
     fun R ε hε => hT.eventually (hdist R ε hε), fun a b ha hab => hT.eventually (hcov a b ha hab),
     hsecG, W, m, w, hWp, hWc, hzW, e, he, hcoord⟩
 
-/-- **The LFR16 merge.** Under T0's hypotheses with EVENTUAL ballwise curvature-derivative bounds,
-the expanding-ball lower bounds and LFR15's splittings with residual factors of diameter `≤ D`,
-ONE subsequence and ONE limit carry T0's package, `sec_G ≥ 0`, and an exact product
-`e : N ≃ᵢ F × W` with `W` COMPACT of diameter `≤ D`, tracked by the actual comparison maps. -/
 theorem exists_finite_cheeger_gromov_limit_with_compact_splitting
     (n K : ℕ) (hn : 2 ≤ n) (hK : 3 ≤ K) {r v : ℝ} (hr : 0 < r) (hv : 0 < v)
     (A : ℝ → ℝ)

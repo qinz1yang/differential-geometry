@@ -1,26 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.External.StrongUniformCoreC12X
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.External.StrongUniformCrossingC12X
 
-/-!
-# Strong necks of the cutoff class with uniform witness constants (C12X, S16F G4)
-
-R-S16 D-R-S16-1: `strong_necks_full_of_cutoff_class_C12X` (S16B) outputs `C1h = max C1 (max Cs Cx)`
-with the cap-window constant `Cs` chosen after `Dcap θcap`, hence after `B κ phi` and the native
-initial data; along a chain this only gives `∀ n ∃ C1h,n`.  Here the cover is split four ways
-(design `out/CH12X-S16-uniform-design.md` §3):
-
-* old points (`τmin ≤ R (t - time k)`): native `CanonicalBefore`, constants `C1 C2`;
-* core `CapWindowPoint … D₀ θ₀`: non-neck witness, constant `Cs₀(ε, D₀, θ₀)` (G2);
-* window minus core: explicit hypothesis `hwin` (uniform `Cu`, strong necks allowed);
-* young points outside the window: crossing continuation with `Cx(ε)` before `P₀ g₀` (G3).
-
-`strong_necks_full_uniform_of_window_C12X` therefore produces
-`C1* = max C1 (max Ccore Cu)`, `C2* = max C2 (max (max Ccore Cu) Cgrad)` with `Ccore` depending on
-`ε D₀ θ₀` only — the same pair for every `P₀ g₀ B κ phi qcan` (only `qh δmax ρmax εcap Dcap mcap`
-vary).  `hwin` is the open geometric input (Perelman II §5.4 / KL 63.1, design §6); until it is
-proved this theorem is conditional and does not count as S16 supplied.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -28,12 +8,10 @@ noncomputable section
 open Set
 open scoped NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- **Uniform witness constants** for the full strong-neck class theorem, conditional on the
-window-minus-core input `hwin` (stated inline, an explicit hypothesis). -/
 theorem strong_necks_full_uniform_of_window_C12X (ε : ℝ) (hε : 0 < ε)
     (hεS : ε ≤ εStrong_C12X.{u}) (D₀ θ₀ : ℝ) (hD₀ : 0 < D₀) (hθ₀ : θ₀ < 1) :
     ∃ Ccore : ℝ, 1 ≤ Ccore ∧ ∀ Cu : ℝ,
@@ -214,6 +192,6 @@ theorem strong_necks_full_uniform_of_window_C12X (ε : ℝ) (hε : 0 < ε)
       (fun y' t' ha _ _ hts hR' hτ' => hcanG' y' t' ⟨ha, hts⟩ hR' hτ')
     exact hwin' y t ht.1 le_rfl (by linarith only [hη]) ht.2 hR hyng hcw
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end

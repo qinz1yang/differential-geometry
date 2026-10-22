@@ -4,20 +4,6 @@ import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.Met
 import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.IntegrationByParts
 import DifferentialGeometry.Geometry.Operator.Gradient.NormSquared
 
-/-!
-# S-W-STAB G3：Gauss 形式的 stability inequality 与 `R ≥ σ` 弱化
-
-G2（`stability_inequality_regular_WS`）的 Ric 形式 `|∇φ|² − φ²(Ric(ν,ν) + |II|²)` 用 Gauss 方程
-`Ric(ν,ν) + |II|² = (R + |II|²)/2 − S_{gN}/2`（`normal_jacobi_coefficient_eq_scalar_gauss…`）改写成
-
-* `stability_inequality_gauss_WS`：存在光滑势 `VJ = K_Σ − q̃`（`K_Σ = S_{gN}/2`，`q̃ = (R∘U + |II|²)/2`，
-  任何 `gN`-标准正交标架下的公式），`VJ ≤ S_{gN}/2 − R∘U/2`，且对一切 `φ ∈ C_c^∞(N)`：
-  `0 ≤ ∫_N (|∇φ|² + VJ φ²) dμ_{gN}`（与 IMS03 `…_smooth_full_jacobi_potential` 同形，`N` 取任意
-  regular part）；
-* `stability_inequality_scalar_lower_WS`：`R∘U ≥ σ`（在 `φ ≠ 0` 处）⇒
-  `(σ/2) ∫ φ² ≤ ∫ (|∇φ|² + K_Σ φ²)`（IMS05 用的形式，`K_Σ = scalarCurv gN / 2`）。
--/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -40,7 +26,6 @@ private local instance (N : TopologicalSpace.Opens ℂ) : SigmaCompactSpace N :=
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M] [T2Space M]
 
-/-- 每点处存在 `gN`-标准正交基（重标为 `Fin 2`）。 -/
 theorem exists_orthonormal_basis_pullback_WS (N : TopologicalSpace.Opens ℂ)
     (gN : SmoothRiemannianMetric 𝓘(ℝ, ℂ) N) (q : N) :
     ∃ b : Module.Basis (Fin 2) ℝ (TangentSpace 𝓘(ℝ, ℂ) q),
@@ -54,7 +39,6 @@ theorem exists_orthonormal_basis_pullback_WS (N : TopologicalSpace.Opens ℂ)
   rw [Module.Basis.reindex_apply, Module.Basis.reindex_apply, hb]
   simp only [Equiv.apply_eq_iff_eq]
 
-/-- **G3a `stability_inequality_gauss_WS`.**  G2 的 Gauss 形式：存在光滑势 `VJ`（`= K_Σ − q̃`）。 -/
 theorem stability_inequality_gauss_WS (hdim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (W : Set M) (γ : freeLoop M)
     {u : C(closedDisk, M)} {U : ℂ → M} (hExt : SmoothDiskExtension (E := E) u U)
@@ -155,8 +139,6 @@ private theorem hasCompactSupport_gradSq_add_WS {N : TopologicalSpace.Opens ℂ}
   change gN.inner q (gradFun gN φ q) (gradFun gN φ q) + c q * φ q ^ 2 = 0
   rw [hgrad, hφq, map_zero, zero_pow (by decide : 2 ≠ 0), mul_zero, add_zero]
 
-/-- **G3b `stability_inequality_scalar_lower_WS`.**  `R∘U ≥ σ`（在 `φ ≠ 0` 处）⇒
-`(σ/2) ∫ φ² ≤ ∫ (|∇φ|² + K_Σ φ²)`，`K_Σ = scalarCurv gN / 2`。 -/
 theorem stability_inequality_scalar_lower_WS (hdim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (W : Set M) (γ : freeLoop M)
     {u : C(closedDisk, M)} {U : ℂ → M} (hExt : SmoothDiskExtension (E := E) u U)
@@ -236,8 +218,6 @@ theorem stability_inequality_scalar_lower_WS (hdim : Module.finrank ℝ E = 3)
   refine ⟨hFint, hφ2int, ?_⟩
   linarith
 
-/-- **G3 `IsMorreyDisk` 版（consumer）.**  `hmin`、`hmean` 自动（`IsMorreyDisk.area_eq_morreyLeastAreaS`、
-harmonic + conformal）。`R∘U ≥ σ`（`φ ≠ 0` 处）⇒ `(σ/2) ∫ φ² ≤ ∫ (|∇φ|² + K_Σ φ²)`。 -/
 theorem IsMorreyDisk.stability_inequality_scalar_lower_WS [T3Space M]
     (hdim : Module.finrank ℝ E = 3)
     {g : SmoothRiemannianMetric 𝓘(ℝ, E) M} {γ : freeLoop M}

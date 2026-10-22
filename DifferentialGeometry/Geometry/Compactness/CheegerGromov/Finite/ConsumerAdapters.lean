@@ -3,22 +3,6 @@ import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.EventualBo
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.CurvatureScaleBinding
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.ArbitraryCharts
 
-/-!
-# Consumers of the LFR14 consumer adapters (lane L-CONS)
-
-* `exists_pointedBallApprox_id`, `exists_quasiInverse_id` (adapter (a)): the identity maps of a
-  metric space have themselves as quasi-inverses, at one scale and along a sequence.
-* `exists_curvDerivNorm_bound_of_compactSpace` (adapter (b)): on a compact manifold the
-  curvature-derivative norms through order `K` are bounded.
-* `exists_finite_cheeger_gromov_limit_of_real_family` (adapter (c)): LPA02's phrasing — a family
-  over `α ∈ ℝ` whose bounds hold for `α` past radius-dependent thresholds; every sequence
-  `αᵢ → ∞` with any centres has the T0 + T2 package.
-* `exists_curvature_scale_of_ball_lower_bounds_tendsto` (adapter (d)): LFR49's curvature scale
-  for lower bounds `sec ≥ κᵢ`, `κᵢ → 0`, of any sign (e.g. positive curvature).
-* `exists_finite_cheeger_gromov_limit_C1_in_charts` (adapter (e)): LFR18's input — for `K ≥ 2`,
-  `C¹` convergence of `jᵢ^* gᵢ` in every `C^K` chart of the limit.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -29,12 +13,11 @@ open scoped Manifold ContDiff Topology ENNReal
 namespace DifferentialGeometry.CheegerGromovCompactness
 
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.MetricSmoothing
-open DifferentialGeometry.Integral.Measure GC.MetricGeometry
+open DifferentialGeometry.Integral.Measure DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Topology DifferentialGeometry.Geometry.Riemannian
 
 universe u
 
-/-- Adapter (a), one map: the identity is its own pointed ball approximation. -/
 theorem exists_pointedBallApprox_id {N : Type*} [MetricSpace N] (q : N) {R ε : ℝ}
     (hε : 0 < ε) (hεR : ε < R) :
     ∃ h : PointedBallApprox q q R ε, ∀ x : BallCarrier q R, h.toFun x = x.val := by
@@ -44,8 +27,6 @@ theorem exists_pointedBallApprox_id {N : Type*} [MetricSpace N] (q : N) {R ε : 
       rfl⟩)
   exact ⟨h, fun x => hh x.val (mem_ball.mpr (by linarith [x.2])) x.2⟩
 
-/-- Adapter (a), sequence: constant identity maps have quasi-inverses that are eventually the
-identity on every bounded set. -/
 theorem exists_quasiInverse_id {N : Type*} [MetricSpace N] (q : N) :
     ∃ R ε : ℕ → ℝ, Tendsto R atTop atTop ∧ Tendsto ε atTop (𝓝 0) ∧
       ∃ h : ∀ i, PointedBallApprox q q (R i) (ε i),
@@ -60,8 +41,6 @@ theorem exists_quasiInverse_id {N : Type*} [MetricSpace N] (q : N) :
       ⟨y, mem_ball.mpr (lt_trans (mem_ball.mp hy) hab), rfl⟩)
   exact ⟨R, ε, hR, hε, h, hinv⟩
 
-/-- Adapter (b): on a compact manifold the curvature-derivative norms through order `K` are
-bounded. -/
 theorem exists_curvDerivNorm_bound_of_compactSpace
     {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -71,9 +50,6 @@ theorem exists_curvDerivNorm_bound_of_compactSpace
   obtain ⟨B, hB⟩ := exists_curvDerivNorm_bound_of_isCompact g K isCompact_univ
   exact ⟨B, fun k hk x => hB k hk x (mem_univ x)⟩
 
-/-- Adapter (c), LPA02's phrasing: a family `M α`, `α ∈ ℝ`, whose volume, curvature-derivative
-(threshold depending on the radius) and sectional bounds hold for all `α` past thresholds, with
-`η α → 0`, `H α → ∞`. Then EVERY sequence `αᵢ → ∞` with ANY centres has the T0 + T2 package. -/
 theorem exists_finite_cheeger_gromov_limit_of_real_family
     (n K : ℕ) (hn : 2 ≤ n) (hK : 3 ≤ K) {r v : ℝ} (hr : 0 < r) (hv : 0 < v)
     (A : ℝ → ℝ)
@@ -129,8 +105,6 @@ theorem exists_finite_cheeger_gromov_limit_of_real_family
     (fun R hR => eventually_atTop.mpr ⟨αR R, hcurv R hR⟩) hη hH
     (eventually_atTop.mpr ⟨α₀, hsec⟩) α hα p
 
-/-- Adapter (d): LFR49's curvature scale for lower bounds `sec ≥ κᵢ` with `κᵢ → 0` of any sign
-(for instance positive curvature, which the nonnegative-error form does not accept). -/
 theorem exists_curvature_scale_of_ball_lower_bounds_tendsto
     {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -147,8 +121,6 @@ theorem exists_curvature_scale_of_ball_lower_bounds_tendsto
     (by simpa only [neg_zero] using hκ.neg)
     (fun i y hy => by simpa only [neg_neg] using hsec i y hy)
 
-/-- Adapter (e), LFR18's input: for `K ≥ 2`, the comparison maps of LFR14 have `C¹` metric
-convergence in every `C^K` chart parametrization of the limit. -/
 theorem exists_finite_cheeger_gromov_limit_C1_in_charts
     (n K : ℕ) (hn : 2 ≤ n) (hK : 2 ≤ K) {r v : ℝ} (hr : 0 < r) (hv : 0 < v)
     (A : ℝ → ℝ) (hA : ∀ R > 0, 0 < A R)

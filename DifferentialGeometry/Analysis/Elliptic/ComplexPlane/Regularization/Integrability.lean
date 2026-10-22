@@ -1,14 +1,10 @@
 import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Regularization.Limit
 
-
-
 noncomputable section
 
 open MeasureTheory Filter
 
 namespace DifferentialGeometry.Analysis
-
-
 
 theorem integrable_regularizedConformalWeight_comp_mul
     {X : Type*} [MeasurableSpace X] {μ : Measure X} {c : X → ℂ} {a f : ℂ → ℝ} {b : X → ℝ}

@@ -5,10 +5,10 @@ set_option autoImplicit false
 noncomputable section
 open Set Filter MeasureTheory TopologicalSpace Manifold
 open DifferentialGeometry DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal Topology
 universe u
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 private local instance sigmaCompactTRO4_S14 {P : OrientedThreeStage.{u}} {a s : ℝ}
     (G : P.IncomingSlab a s) : SigmaCompactSpace G.terminalRegularOpen :=
@@ -16,10 +16,6 @@ private local instance sigmaCompactTRO4_S14 {P : OrientedThreeStage.{u}} {a s : 
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel
       G.terminalRegularOpen.isOpen)
 
-/-- VB-B: every actual event carrying a `GeometricCutoffRecord` does not increase volume: the output
-stage volume is at most the terminal-limit volume of a compact set of the terminal regular open
-set.  No smallness hypothesis on `δ` is needed: the static cap is `1`-Lipschitz-collapsed from the
-removed band (`StaticCapWitness.collapse_length`). -/
 theorem event_volume_le_compact_S14 {H : ObservedHistory.{u}} {i : Fin H.eventCount}
     {parameters : CutoffParameters} (R : GeometricCutoffRecord H i parameters) :
     ∃ K : Set (H.event i).incoming.terminalRegularOpen, IsCompact K ∧
@@ -45,7 +41,6 @@ theorem event_volume_le_compact_S14 {H : ObservedHistory.{u}} {i : Fin H.eventCo
     (isCompact_range (H.event i).oldTerminal.continuous).union
       (isCompact_iUnion fun b => isCompact_band_S14 R b)
   refine ⟨K, hKc, ?_⟩
-  -- covering
   have hcov : (univ : Set (H.stage i.succ).Carrier) ⊆ T ∪ ⋃ b, (R.static b).inclusion ''
       ((R.static b).witness.collapse '' capBandDom_S14 (R.static b)) := by
     intro q _
@@ -93,4 +88,4 @@ theorem event_volume_le_compact_S14 {H : ObservedHistory.{u}} {i : Fin H.eventCo
     _ = _ := h3
     _ ≤ _ := measure_mono hsub
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

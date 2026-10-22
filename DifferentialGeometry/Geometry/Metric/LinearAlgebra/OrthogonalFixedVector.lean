@@ -14,7 +14,6 @@ lemma det_adjoint (f : E →ₗ[ℝ] E) : f.adjoint.det = f.det := by
     LinearMap.toMatrix_adjoint]
   simp
 
-
 theorem det_sub_one_eq_det_mul (A : E ≃ₗᵢ[ℝ] E) :
     (A.toLinearMap - 1).det = A.toLinearMap.det * (1 - A.toLinearMap).det := by
   have hfactor : A.toLinearMap - 1 =

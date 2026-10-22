@@ -1,15 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryStrongNeck
 
-/-!
-# Untruncated history strong necks (C12X, S16 G2a)
-
-`HistoryStrongNeck` (`Surgery/Topology/HistoryStrongNeck`) records a `TruncatedNeck … (1 / 5)` on
-the backward survivor flow.  Its two neck producers start from a depth-one `StrongNeck` and
-truncate.  `HistoryStrongNeckFull_C12X` keeps the depth-one `StrongNeck` (time window
-`[t - R⁻¹, t]`) and additionally records `H.time k ≤ t` and `H.time first ≤ t - R⁻¹`.
-Every full neck projects to the tree predicate (`toHistoryStrongNeck_C12X`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -17,15 +7,14 @@ noncomputable section
 open Set
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness (metricScalarAt_restrictOpen)
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 namespace ObservedHistory
 
-/-- Depth-one analogue of `HistoryStrongNeck`: a full `StrongNeck` on the survivor flow. -/
 def HistoryStrongNeckFull_C12X (H : ObservedHistory.{u}) (k : Fin (H.eventCount + 1)) {s : ℝ}
     (G : (H.stage k).IncomingSlab (H.time k) s) (eps : ℝ) (y : (H.stage k).Carrier) (t : ℝ) :
     Prop :=
@@ -48,7 +37,6 @@ def HistoryStrongNeckFull_C12X (H : ObservedHistory.{u}) (k : Fin (H.eventCount 
 variable {H : ObservedHistory.{u}} {k : Fin (H.eventCount + 1)} {s : ℝ}
   {G : (H.stage k).IncomingSlab (H.time k) s} {eps : ℝ} {y : (H.stage k).Carrier} {t : ℝ}
 
-/-- Accuracy monotonicity. -/
 theorem HistoryStrongNeckFull_C12X.mono_eps (h : H.HistoryStrongNeckFull_C12X k G eps y t)
     {eps' : ℝ} (heps : eps ≤ eps') (hsmall : eps' < 1 / 11) :
     H.HistoryStrongNeckFull_C12X k G eps' y t := by
@@ -56,8 +44,6 @@ theorem HistoryStrongNeckFull_C12X.mono_eps (h : H.HistoryStrongNeckFull_C12X k 
   exact ⟨first, hle, hts, gflow, htk, hfirst, hslab, hcur, hsol, z, hz,
     ⟨nk.mono heps hsmall⟩⟩
 
-/-- Depth monotonicity: a full neck yields the survivor-flow truncated neck of every depth
-`d ∈ (0, 1)`, with the matching start-time bound. -/
 theorem HistoryStrongNeckFull_C12X.truncate (h : H.HistoryStrongNeckFull_C12X k G eps y t)
     {d : ℝ} (hd : 0 < d) (hd1 : d < 1) :
     ∃ (first : Fin (H.eventCount + 1)) (hle : first ≤ k) (hts : H.time first < s)
@@ -103,13 +89,10 @@ theorem HistoryStrongNeckFull_C12X.truncate (h : H.HistoryStrongNeckFull_C12X k 
     ⟨TruncatedNeck.ofStrongNeck nk hd hd1.le fun b r hr w hw v =>
       nk.comparison_jet_differentiableWithinAt_of_lt_one hsol hd1 hreg b hr w hw v⟩⟩
 
-/-- Projection to the tree predicate (depth `1 / 5`). -/
 theorem HistoryStrongNeckFull_C12X.toHistoryStrongNeck_C12X
     (h : H.HistoryStrongNeckFull_C12X k G eps y t) : H.HistoryStrongNeck k G eps y t :=
   h.truncate (by norm_num) (by norm_num)
 
-/-- Slab producer: a depth-one strong neck of the incoming slab flow is a full history neck
-(`first := k`); untruncated analogue of `historyStrongNeck_of_strongNeck`. -/
 theorem historyStrongNeckFull_of_strongNeck_C12X (H : ObservedHistory.{u})
     (k : Fin (H.eventCount + 1)) {s : ℝ} (G : (H.stage k).IncomingSlab (H.time k) s)
     {eps : ℝ} {y : (H.stage k).Carrier} {t : ℝ} (nk : StrongNeck G.flow eps y t) :
@@ -131,6 +114,6 @@ theorem historyStrongNeckFull_of_strongNeck_C12X (H : ObservedHistory.{u})
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end

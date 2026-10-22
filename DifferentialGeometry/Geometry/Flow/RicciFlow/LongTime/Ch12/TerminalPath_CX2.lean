@@ -7,16 +7,15 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter Bundle Manifold MeasureTheory DifferentialGeometry
-  DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+  DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
   DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
   DifferentialGeometry.Geometry.Riemannian
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- Length agrees with ambient length for a path in an open submanifold. -/
 theorem pathLength_restrictOpen_CX2 {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold ThreeModel ∞ M] [T2Space M] (g : SmoothRiemannianMetric ThreeModel M)
     (U : TopologicalSpace.Opens M) (γ : ℝ → U)
@@ -32,8 +31,6 @@ theorem pathLength_restrictOpen_CX2 {M : Type u} [TopologicalSpace M] [ChartedSp
   rw [DifferentialGeometry.mfderiv_subtype_val]
   rfl
 
-/-- The terminal limit supplies a closed-interval solution on its actual
-regular open; the ambient compact stage is not extended through singular points. -/
 def terminalPathSolution_CX2 {P : OrientedThreeStage.{u}} {a b : ℝ}
     {G : P.IncomingSlab a b} (L : G.TerminalLimitMetric) :
     SolutionOn (I := ThreeModel) (M := G.terminalRegularOpen) (RealTimeInterval.closed a b G.lt.le) :=
@@ -47,8 +44,6 @@ theorem terminalPathSolution_isSolution_CX2 {P : OrientedThreeStage.{u}} {a b : 
   intro t ht x v w
   exact (L.extendedMetric_hasDerivAt ht x v w).hasDerivWithinAt
 
-/-- Backward path estimates with terminal-limit data at a singular top time.
-Only the moving ambient R-ball is assumed controlled before the top time. -/
 theorem incoming_path_estimate_CX2 {P : OrientedThreeStage.{u}} {a b : ℝ}
     (G : P.IncomingSlab a b) (L : G.TerminalLimitMetric)
     {c K ℓ R : ℝ} (hac : a ≤ c) (hcb : c ≤ b) (hK : 0 ≤ K) (hℓ : 0 ≤ ℓ)
@@ -113,4 +108,4 @@ theorem incoming_path_estimate_CX2 {P : OrientedThreeStage.{u}} {a b : ℝ}
     (metricRm04At (S.base.metric t) (γ z))) ≤ K at h
   rwa [heq, Perelman.CanonicalNeighborhood.rmNormSq_restrictOpen] at h
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

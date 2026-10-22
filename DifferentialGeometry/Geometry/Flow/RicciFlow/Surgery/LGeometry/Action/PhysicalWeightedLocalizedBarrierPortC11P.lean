@@ -2,38 +2,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.Phy
 import DifferentialGeometry.Geometry.Operator.Laplacian.Minimum
 import Mathlib.Analysis.Calculus.Deriv.Slope
 
-/-!
-# S-CH11-FIX8 port of astra `PhysicalWeightedLocalizedBarrier`（`PortC11P`）
-
-来源：donor `PhysicalWeightedLocalizedBarrier.lean`（Jui-Hui `chapter11-astra` @ `a73e4bdbfd`）。
-donor 文本在本树 elaboration 失败。本 port 只有 elaboration 层面修补
-（no statement / definition / proof idea altered；不加 `set_option`）：
-* 全文 6 处 `MDiffAt (T% fun y => gradientFun g X y) q`（陈述 1 处 + 证明体 5 处）：本树的 `T%`
-  elaborator 只在 local instances 里找 `(H.stage first).Carrier` 的 `ChartedSpace`，找不到 model with
-  corners。全部写成它的展开式（同一个项，仓库里 `NeckCylindricalChartBridge` 等已有此写法）：
-  `MDifferentiableAt ThreeModel ThreeModel.tangent
-    (fun y : (H.stage first).Carrier => (⟨y, gradientFun g X y⟩ : TangentBundle …)) q`；
-* `huSpace`：`hy.sub mdifferentiableAt_const` 的常数是 `A * (1 - 2 * tau (y, t0).2)`（含 `y` 的项，
-  高阶模式统一不了）→ 显式 `(c := A * (1 - 2 * tau t0))`；
-* `hsqrt`：`simpa only [hroot] using hs.sqrt …` 的 `hs` 里有 `id`（`id` 不是 reducible，`rw` 也匹配不上），
-  simp 只改一半 → 改为 `have h := …; simp only [id_eq] at h; rw [hroot] at h; exact h`；
-* `hzle`：`add_le_add_right hcostle (2 * r * …)` 在本树 Mathlib 里把加项放在左边（左右约定相反）→
-  `add_le_add hcostle le_rfl`；
-* `hweightedTime`：`HasDerivAt.mul` 的结论在本树是 Pi 乘法 `(phi ∘ f) * g`，后面 `rw [hweightedTime.deriv]`
-  匹配不上 `deriv (fun s ↦ weighted (q, s))` → 给 `hweightedTime` 显式类型
-  `HasDerivAt (fun s => weighted (q, s)) _ t0`（导数值由统一给出，defeq 展开 Pi 乘法）；
-* `hheatIdentity`：`rw [hweightedTime.deriv, …]` 之后目标里有未归约的 `(phi ∘ fun s ↦ u (q, s)) t0`，
-  `ring` 把它与 `phi (u (q, t0))` 当不同原子 → `ring` 前补 `simp only [Function.comp_apply]`；
-* `hheat` 末行 `add_le_add_right (add_le_add hfirst hsecond) _`（同一左右约定问题）→
-  `add_le_add (add_le_add hfirst hsecond) le_rfl`；
-* `huTime`：`convert … using 1 <;> ring` 只剩一个目标，`<;>` 触发 `unnecessarySeqFocus` 警告 → 换行写
-  `using 1` 与 `ring`；
-* `hZslice`：`contMDiffAt_const` 的函数是 `fun y => 2 * r * √(T - (y, t0).2)`，高阶模式不能把含 `y`
-  的项当常数 → 显式 `contMDiffAt_const (c := 2 * r * Real.sqrt (T - t0))`（`(y, t0).2` ≡ `t0`）。
-
-原路径 `PhysicalWeightedLocalizedBarrier` 是只 import 本文件的 re-export shim。
--/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -41,15 +9,12 @@ open Set Filter Bundle
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman
 open scoped Manifold ContDiff Topology BigOperators
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 universe u
 
-/-- The same physical cost support, weighted by a local distance support at an
-actual weighted minimum. The original endpoint velocity is retained and its
-relation to the cutoff gradient follows from that minimum. -/
 theorem weighted_physical_history_support_heat_lower_at_minimum
     (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
     (T Bfloor : ℝ) {v : ℝ} (hv : 0 < v)
@@ -457,4 +422,4 @@ theorem weighted_physical_history_support_heat_lower_at_minimum
   exact ⟨hweightedContact, hweightedUpper, hweightedTimeUpper, hweightedMin,
     hvelocity, hweightedTime.differentiableAt, hnonneg, hheat⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

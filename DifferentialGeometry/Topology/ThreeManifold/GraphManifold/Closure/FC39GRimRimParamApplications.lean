@@ -1,29 +1,18 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GRimRimParam
 
-/-!
-# FC39 GROUP G, RIMBOX route B: consumer of the rim parametrization (the RimProductAt core)
-
-Lane FC39-G-RIMBOX, D62-3 (b). If the handle is the flow of the end disk, `Hm (w, t) = Fl_t (D w)`,
-and the end disk agrees with the collar on the inner side, `D w = C w` for `1 − δ < ‖w‖` (POLAR-2's
-inner matching), then on the handle quadrant the rim parametrization IS the handle in a product
-collar: `F (θ, X, t) = Hm (w, t)` whenever `w = (1 + X/κ) • θ̂` lies in the disk and `−κ δ < X` — the short proof of
-`RimProductAt` with `ρ x = 1 + (λ/κ) x`, `A = id` (`rimParam_eq_handle_GRIM`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 variable {E H Y : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H} [TopologicalSpace Y] [ChartedSpace H Y]
 
-/-- **The rim parametrization is the flow handle on the handle quadrant** (RimProductAt core). -/
 theorem rimParam_eq_handle_GRIM {U : TopologicalSpace.Opens Y} (Fl : ℝ → U ≃ₘ⟮I, I⟯ U)
     (D : ClosedCell 2 → Y) (Hm : ClosedCell 2 × Icc (0 : ℝ) 1 → Y)
     (hHm : ∀ p, ∃ hp : D p.1 ∈ U, Hm p = (Fl (p.2 : ℝ) ⟨D p.1, hp⟩ : Y))
@@ -56,4 +45,4 @@ theorem rimParam_eq_handle_GRIM {U : TopologicalSpace.Opens Y} (Fl : ℝ → U �
   congr 2
   exact Subtype.ext hDw.symm
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

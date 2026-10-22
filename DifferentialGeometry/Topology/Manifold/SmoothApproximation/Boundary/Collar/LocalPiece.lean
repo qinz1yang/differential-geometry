@@ -3,18 +3,6 @@ import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 
-/-!
-# The local step of the collar straightening at a boundary point
-
-`eventually_injOn_isInvertible_of_collarBlend`: let `κ : E₁ → M` parametrise a neighbourhood of a
-point of a manifold `M` (possibly with boundary) by a convex set `S` (a half-space region in
-collar coordinates), and let maps `f j : M → N` satisfy `Γ ∘ f j ∘ κ = P ∘ X j` on `S`, where `Γ`
-is differentiable, `P` is `C¹` near `G z₀`, and the Euclidean maps `X j` converge to `G` in the
-sense of the blend kernel (`collarBlend_close`): derivatives uniformly close to `G' z₀` near `z₀`,
-values `o(δ j)`-close. If `G' z₀` is injective and `P` fixes `G` to first order, then on one fixed
-neighbourhood of `κ z₀` all `f j` are eventually injective with invertible `mfderiv`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -34,8 +22,6 @@ variable {E₁ : Type*} [NormedAddCommGroup E₁] [NormedSpace ℝ E₁] [Finite
   {N : Type*} [TopologicalSpace N] [ChartedSpace H' N]
 
 omit [FiniteDimensional ℝ E₁] [FiniteDimensional ℝ E] [FiniteDimensional ℝ E'] in
-/-- If a composite `L₃ ∘ L₂ ∘ L₁` of linear maps between spaces of the same finite dimension
-`dim E₁ = dim E = dim E'` is injective, then the middle factor is invertible. -/
 theorem isInvertible_of_injective_comp [FiniteDimensional ℝ E₁] [FiniteDimensional ℝ E]
     [FiniteDimensional ℝ E'] (hd₁ : Module.finrank ℝ E₁ = Module.finrank ℝ E)
     (hd₂ : Module.finrank ℝ E = Module.finrank ℝ E') (L₁ : E₁ →L[ℝ] E) (L₂ : E →L[ℝ] E')
@@ -51,8 +37,6 @@ theorem isInvertible_of_injective_comp [FiniteDimensional ℝ E₁] [FiniteDimen
   let e : E ≃ₗ[ℝ] E' := LinearMap.linearEquivOfInjective (L₂ : E →ₗ[ℝ] E') h2 hd₂
   exact ⟨e.toContinuousLinearEquiv, by ext v; rfl⟩
 
-
-/-- **Local step at a boundary point.** -/
 theorem eventually_injOn_isInvertible_of_collarBlend
     (hd₁ : Module.finrank ℝ E₁ = Module.finrank ℝ E)
     (hd₂ : Module.finrank ℝ E = Module.finrank ℝ E')
@@ -73,7 +57,6 @@ theorem eventually_injOn_isInvertible_of_collarBlend
     ∃ U ∈ 𝓝 (κ z₀), ∀ᶠ j in atTop,
       InjOn (f j) U ∧ ∀ x ∈ U, (mfderiv I J (f j) x).IsInvertible := by
   obtain ⟨r₁, hr₁, hev₁⟩ := comp_collarBlend_close hGc hδ hX hP' hPL (c / 2) (half_pos hc)
-  -- the blends stay in the ball where `P` is differentiable
   obtain ⟨r₂, hr₂, hGb⟩ := Metric.continuousWithinAt_iff.mp hGc (ρ₀ / 2) (half_pos hρ₀)
   obtain ⟨r₃, hr₃, hev₃⟩ := hX (ρ₀ / 2) (half_pos hρ₀)
   set r := min r₁ (min r₂ r₃) with hr
@@ -118,7 +101,6 @@ theorem eventually_injOn_isInvertible_of_collarBlend
   · rintro _ ⟨z, hz, rfl⟩
     have hDinj : Injective ((P' (X j z)).comp (X' j z)) :=
       injective_of_norm_sub_le hc hL (hclose z hz)
-    -- the composite `Γ ∘ f j ∘ κ` has derivative `D` within `T`
     have h1 : HasFDerivWithinAt (fun z => Γ (f j (κ z))) ((P' (X j z)).comp (X' j z)) T z :=
       (hD z hz).congr (fun w hw => hfac j w hw.1) (hfac j z hz.1)
     have h2 : HasMFDerivWithinAt 𝓘(ℝ, E₁) 𝓘(ℝ, F) (fun z => Γ (f j (κ z))) T z

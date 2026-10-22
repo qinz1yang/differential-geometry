@@ -3,7 +3,7 @@ import Mathlib.Topology.MetricSpace.HausdorffDistance
 
 set_option autoImplicit false
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 universe u v
 variable {X : Type u} {Y : Type v} [MetricSpace X] [MetricSpace Y]
@@ -96,4 +96,4 @@ noncomputable def toKleinerLott
     exact (Metric.infDist_le_dist_of_mem hmem).trans (by linarith)
 
 end PointedBallApprox
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

@@ -5,33 +5,19 @@ import DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
 
 set_option autoImplicit false
 
-/-!
-# native cone 点 flow（O-CH11-NATIVE-NJ G3，后缀 `_C11SP`）
-
-* `secondFlow_rescale_C11SP`：二次 blow-up 反向 flow 结论的 `×λ` 抛物 rescale
-  （ratio `→ λ`、base scalar `λ⁻¹` ⇒ ratio `→ 1`、base scalar `1`）。
-* `secondBlowup_flow_of_traced_scaled_C11SP`：A1 kernel `secondBlowup_flow_of_traced_C11SP` 的孪生，
-  `hRy` 换成 `R(y) · λ = R`（kernel 在 `λ` 倍 scalar 尺度上 blow up）。
-* `secondBlowup_assemble_neck_C11SP`：A1 `secondBlowup_assemble_C11SP` 的孪生，`hpay` 换成 S16 neck
-  （G47 `native_chosen_neck_traced_of_chain_CXSP`）的 traced region 形 `1/(2√R)`、`1/R`、`1200R`；
-  内部取 `λ = 4`、`θ = 4`、`K0 = 300` 喂 kernel，再 rescale 回 base scalar 1。
-* `native_coneFlow_of_neckTraced_C11SP`：native 第一层数据（无 `nr ≤ r`）+ 点列 `xW` 的映射点处
-  eventual G47 形 traced region ⇒ 冻结 hflowN flow 子句结论（对该 `xW`）。
--/
-
 noncomputable section
 
 open Set Filter DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.RicciFlow.Perelman
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
-open GC.GeneralFlow
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -39,7 +25,6 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
-/-- 时间 `×λ` 的区间端点换算。 -/
 theorem scaled_time_iff_C11SP {lam : ℝ} (hlam : 0 < lam) (tau s : ℝ) :
     ((-tau ≤ s * lam ↔ -(tau * lam⁻¹) ≤ s) ∧ (s * lam ≤ 0 ↔ s ≤ 0)) ∧
     ((-tau < s * lam ↔ -(tau * lam⁻¹) < s) ∧ (s * lam < 0 ↔ s < 0)) := by
@@ -64,7 +49,6 @@ theorem scaled_time_iff_C11SP {lam : ℝ} (hlam : 0 < lam) (tau s : ℝ) :
     · intro h
       nlinarith
 
-/-- 限制到开集与放缩交换。 -/
 theorem restrictOpen_scaleMetric_C11SP {N : Type*} [TopologicalSpace N]
     [ChartedSpace ThreeSpace N] [IsManifold ThreeModel ∞ N] [T2Space N]
     (g : SmoothRiemannianMetric ThreeModel N) {c : ℝ} (hc : 0 < c)
@@ -74,8 +58,6 @@ theorem restrictOpen_scaleMetric_C11SP {N : Type*} [TopologicalSpace N]
   intro x v w
   rfl
 
-/-- **`×λ` 抛物 rescale**：二次 blow-up flow 结论（ratio `→ λ`、base scalar `λ⁻¹`）⇒
-标准形（ratio `→ 1`、base scalar `1`）。`P₂' = λ⁻¹ P₂`，`g'(s) = λ⁻¹ g(λ s)`，`r' = √λ⁻¹ r`。 -/
 theorem secondFlow_rescale_C11SP (Pl : PointedRiemannianManifold.{u, 0, 0} ThreeModel)
     (W : TopologicalSpace.Opens Pl.M) (xW : ℕ → W) {lam : ℝ} (hlam : 0 < lam)
     (h : ∃ (j : ℕ → ℕ) (_ : StrictMono j) (A₂ : ℕ → ℝ) (hA₂ : ∀ n, 0 < A₂ n),
@@ -215,7 +197,6 @@ theorem secondFlow_rescale_C11SP (Pl : PointedRiemannianManifold.{u, 0, 0} Three
           mul_lt_mul_of_pos_left h1 hsq
       _ = eta := by field_simp
 
-/-- `4` 倍放缩的闭球 = 原度量半径减半的闭球。 -/
 theorem closedBall_scale_four_C11SP {N : Type*} [TopologicalSpace N] [ChartedSpace ThreeSpace N]
     [IsManifold ThreeModel ∞ N] (X : SmoothRiemannianMetric ThreeModel N) (y : N) (ρ : ℝ) :
     riemannianClosedBallOf (scaleMetric 4 four_pos X) y ρ = riemannianClosedBallOf X y (ρ / 2) := by
@@ -225,12 +206,10 @@ theorem closedBall_scale_four_C11SP {N : Type*} [TopologicalSpace N] [ChartedSpa
   rw [hsq4, show 2 * (ρ / 2) = ρ by ring] at h
   exact h
 
-/-- A1 kernel 的 `λ` 孪生：`R(y)·λ = R`（在 `λ` 倍 scalar 尺度 blow up），输出 ratio `→ λ`、
-base scalar `λ⁻¹`（其余逐字同 `secondBlowup_flow_of_traced_C11SP`）。 -/
 theorem secondBlowup_flow_of_traced_scaled_C11SP
     {P : OrientedThreeStage.{u}} {g : P.Metric}
     {pBase : CutoffParameters} {Γ : ClosedBirthConstants}
-    (chain : PreparedSpatialChain pBase Γ P g) (F : GC.Interface.RawSurgery P g)
+    (chain : PreparedSpatialChain pBase Γ P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (hTower : F.tower = chain.tower) (θ K0 : ℝ) (hθ : 0 < θ) (hK0 : 0 < K0)
     {lam : ℝ} (hlam : 0 < lam)
     (ε C1 C2 : ℝ)
@@ -362,14 +341,10 @@ theorem secondBlowup_flow_of_traced_scaled_C11SP
     hratio.comp hjN.tendsto_atTop, P₂, V, hp, hpath, θ / 2, half_pos hθ, G, hG0, hsol, hnn,
     hscalarOne, C, hC, r, hr, hcpt, hcap, hdist⟩
 
-
-/-- A1 `secondBlowup_assemble_C11SP` 的 neck 孪生：`hpay` 换成 S16 neck traced region 形
-（G47：半径 `1/(2√R)`、深度 `1/R`、界 `1200R`）；内部取 `λ = 4`、`θ = 4`、`K0 = 300` 喂
-`secondBlowup_flow_of_traced_scaled_C11SP`，再 `secondFlow_rescale_C11SP` 回 base scalar 1。 -/
 theorem secondBlowup_assemble_neck_C11SP
     {P : OrientedThreeStage.{u}} {g : P.Metric}
     {pBase : CutoffParameters} {Γf : ClosedBirthConstants} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
-    (S : PreparedSpatialChain pBase Γf P g) (F : GC.Interface.RawSurgery P g)
+    (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (hTower : F.tower = S.tower) (hb : CanonicalLateTimeCore_P6X F ε C1 C2 Ctime)
     (A : ℝ) (hA : 0 < A) (Hbase : ℝ) (hHpos : 0 < Hbase) (rho : ℝ)
     (hrhoH : rho / Real.sqrt Hbase ≤ A + 1 / 2)
@@ -658,16 +633,10 @@ theorem secondBlowup_assemble_neck_C11SP
   exact ⟨fun n => j n + N, fun a b hab => Nat.add_lt_add_right (hj hab) N, A₂, hA₂, hrat, P₂, V,
     hp, hpath, tau, htau, gV, h1, h2, h3, h4, C, hC, rr, hrr, h5, h6, h7⟩
 
-
-/-- **G3 native cone 点 flow**：native 第一层数据（同 A1 `guard_secondBlowupFlow_C11SP` 的输入，
-**无 `nr ≤ r`**）+ 点列 `xW` 的映射点处 eventual 的 S16 neck traced region（G47 形）⇒
-冻结 hflowN flow 子句对该 `xW` 的结论（`hneck` 只需对 `xW` 的尾段成立；内部平移 `N`）。
-`hneck` 是 kernel 输入槽（同 A1 的 `hpay`）：ray 点列上由
-G33（实际最短段双端 scalar gap ⇒ neck）+ G47 付，见 state §G3。 -/
 theorem native_coneFlow_of_neckTraced_C11SP
     {P : OrientedThreeStage.{u}} {g : P.Metric}
     {pBase : CutoffParameters} {Γf : ClosedBirthConstants} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
-    (S : PreparedSpatialChain pBase Γf P g) (F : GC.Interface.RawSurgery P g)
+    (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (hTower : F.tower = S.tower) (hb : CanonicalLateTimeCore_P6X F ε C1 C2 Ctime)
     (A : ℝ) (hA : 0 < A) (Hbase : ℝ) (hHbase : 4 ≤ Hbase) (rho : ℝ)
     (hrhoB : rho + 2 ≤ A * Real.sqrt Hbase + 3)
@@ -765,4 +734,4 @@ theorem native_coneFlow_of_neckTraced_C11SP
     hQW hQWlim hcompactW N ψ hψ
     (fun k hk m => hNm m (ψ (k m)) (hψN m (k m) (hk.id_le m)))
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

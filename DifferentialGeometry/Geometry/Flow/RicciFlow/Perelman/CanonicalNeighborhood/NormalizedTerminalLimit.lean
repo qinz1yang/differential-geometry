@@ -7,9 +7,9 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborho
 noncomputable section
 open Filter Set
 open scoped Topology Manifold ContDiff ENNReal
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
@@ -28,7 +28,6 @@ private theorem terminalCurvatureRescale_atTime_zero
     FlowSequence.terminalCurvatureRescale,
     NormalizedSequence.terminalCurvatureRescaledSequence, NormalizedSequence.reindex,
     PointedFlowData.atTime, SolutionOn.family, parabolicSolution_metric, parabolicTime_zero]
-
 
 theorem exists_noncompact_terminalLimit_of_not_boundedAtDistance
     {kappa : ℝ} (hkappa : 0 < kappa) :
@@ -81,4 +80,4 @@ theorem exists_noncompact_terminalLimit_of_not_boundedAtDistance
     ⟨kappa', hkappa', fun y r _ => hnc y r (mem_univ r)⟩ hconnected
   exact ⟨D, hD, f, hf, x, r, hQ, hr, hlarge, hQr, hcontrol, L, hnoncompact, hupper⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

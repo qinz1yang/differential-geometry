@@ -5,13 +5,11 @@ import Mathlib.Tactic.Ring
 
 noncomputable section
 
-
 open scoped BigOperators
 
 namespace DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients.LieCorrectionZeroNormalForm
 
 variable {n : ℕ}
-
 
 def metricDerivativeBlock (ig : Fin n → Fin n → ℝ)
     (dig ga1 ga0 : Fin n → Fin n → Fin n → ℝ)
@@ -24,12 +22,10 @@ def metricDerivativeBlock (ig : Fin n → Fin n → ℝ)
       ig a b * (dga1 j a b ρ - dga0 j a b ρ)) +
     ∑ σ, ga0 j σ ρ * (∑ a, ∑ b, ig a b * (ga1 a b σ - ga0 a b σ))) * f i ρ)
 
-
 def connectionSquareBlock (ig : Fin n → Fin n → ℝ) (ga1 ga0 : Fin n → Fin n → Fin n → ℝ)
     (f : Fin n → Fin n → ℝ) (i j : Fin n) : ℝ :=
   2 * ∑ ρ, ∑ σ, (∑ a, ∑ b, ig a b * (ga1 a b ρ - ga0 a b ρ)) *
     ((ga1 i j σ - ga0 i j σ) * f ρ σ)
-
 
 def mixedBackgroundConnectionBlock (ig cg : Fin n → Fin n → ℝ) (ga1 ga0 gbg : Fin n → Fin n → Fin n → ℝ)
     (f : Fin n → Fin n → ℝ) (i j : Fin n) : ℝ :=
@@ -40,14 +36,12 @@ def mixedBackgroundConnectionBlock (ig cg : Fin n → Fin n → ℝ) (ga1 ga0 gb
       ig a p * (ig b q * ((ga1 j p ρ - ga0 j p ρ) * (f ρ q *
         ((ga1 a b k - gbg a b k) * cg k i)))))
 
-
 def backgroundDeTurckConnectionBlock (ig : Fin n → Fin n → ℝ) (ga1 ga0 gbg : Fin n → Fin n → Fin n → ℝ)
     (f : Fin n → Fin n → ℝ) (i j : Fin n) : ℝ :=
   (- ∑ m, ∑ ρ, (∑ a, ∑ b, ig a b * (ga1 a b m - gbg a b m)) *
       ((ga1 m i ρ - ga0 m i ρ) * f ρ j)) +
   (- ∑ m, ∑ ρ, (∑ a, ∑ b, ig a b * (ga1 a b m - gbg a b m)) *
       ((ga1 m j ρ - ga0 m j ρ) * f i ρ))
-
 
 def connectionDifferenceDerivativeDefect (ig : Fin n → Fin n → ℝ) (dig ga1 ga0 gbg :
     Fin n → Fin n → Fin n → ℝ)
@@ -57,7 +51,6 @@ def connectionDifferenceDerivativeDefect (ig : Fin n → Fin n → ℝ) (dig ga1
     ((∑ a, ∑ b, (dig i a b * (ga1 a b p - ga0 a b p) +
         ig a b * (dga1 i a b p - dga0 i a b p))) +
       ∑ m, ga1 i m p * (∑ a, ∑ b, ig a b * (ga1 a b m - ga0 a b m)))
-
 
 def connectionDifferenceInsertion (ig : Fin n → Fin n → ℝ) (dig ga1 ga0 gbg :
     Fin n → Fin n → Fin n → ℝ)
@@ -76,7 +69,6 @@ private lemma a1_ga1_symm
   refine congrArg (fun t : ℝ => (1 / 2 : ℝ) * t) (Finset.sum_congr rfl (fun l _ => ?_))
   rw [hgb, hgb, hdgs a l b, hdgs b l a, hdgs l a b]
   ring
-
 
 theorem connectionDifferenceInsertion_decomposition
     (ig : Fin n → Fin n → ℝ) (dg gb dig ga1 ga0 gbg :
@@ -138,7 +130,6 @@ theorem connectionDifferenceInsertion_decomposition
   rw [metricDerivativeBlock, backgroundDeTurckConnectionBlock]
   ring
 
-
 def connectionDifferenceQuadraticBlock (ig cg : Fin n → Fin n → ℝ) (ga1 ga0 : Fin n → Fin n → Fin n → ℝ)
     (f : Fin n → Fin n → ℝ) (i j : Fin n) : ℝ :=
   2 * ∑ k, ∑ l, ig k l *
@@ -163,7 +154,6 @@ private lemma collapse_sum
     rw [ite_eq_right hk, zero_mul]
   · intro h
     exact absurd (Finset.mem_univ c) h
-
 
 theorem connectionDifferenceQuadraticBlock_eq
     (ig cg : Fin n → Fin n → ℝ) (dg gb ga1 ga0 : Fin n → Fin n → Fin n → ℝ)
@@ -232,7 +222,6 @@ theorem connectionDifferenceQuadraticBlock_eq
   rw [hga1s j i σ, hga0s j i σ]
   ring
 
-
 def mixedConnectionHalfBlock (ig cg : Fin n → Fin n → ℝ) (ga1 ga0 gbg : Fin n → Fin n → Fin n → ℝ)
     (f : Fin n → Fin n → ℝ) (i j : Fin n) : ℝ :=
   ∑ m, ∑ ml, ig m ml *
@@ -241,13 +230,11 @@ def mixedConnectionHalfBlock (ig cg : Fin n → Fin n → ℝ) (ga1 ga0 gbg : Fi
         (f k ml * (∑ c, (ga1 al i c - ga0 al i c) * cg c kl))) *
         (∑ d, (ga1 m a d - gbg m a d) * cg d j)))
 
-
 def mixedBackgroundHalfBlock (ig cg : Fin n → Fin n → ℝ) (ga1 ga0 gbg : Fin n → Fin n → Fin n → ℝ)
     (f : Fin n → Fin n → ℝ) (i j : Fin n) : ℝ :=
   ∑ a, ∑ p, ∑ b, ∑ q, ∑ ρ, ∑ k,
     ig a p * (ig b q * ((ga1 i p ρ - ga0 i p ρ) * (f ρ q *
       ((ga1 a b k - gbg a b k) * cg k j))))
-
 
 theorem mixedBackgroundHalfBlock_eq
     (ig cg : Fin n → Fin n → ℝ) (dg gb ga1 ga0 gbg : Fin n → Fin n → Fin n → ℝ)

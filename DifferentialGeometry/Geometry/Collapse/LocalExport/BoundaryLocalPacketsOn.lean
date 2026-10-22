@@ -1,32 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsFinal
 
-/-!
-# LC88 / BCP04, packet P0: the shared regionalised LC87 packets `LocalPacketsOn` (lane BDRY-2, G10)
-
-Review 45 §3.3 (binding): ONE shared regionalised kernel. The per-centre payloads are those of the
-closed LC87 structures (`LocalChartPackets`), now on a COMPLETE σ-compact carrier (no
-`CompactSpace`; the normalized-scale instance blocks take the carrier's own `CompleteSpace`); the
-admissible centres lie in a region `U₁`, and the cover obligations are stated on regions:
-* circle, slim, strong-edge centres and zero centres lie in `U₁`; the circle, slim and strong-edge
-  covers are the ELIGIBLE covers of `U₁` (the maximal-selection conclusions are kept);
-* the nonslim edge cover and the stratum exhaustion are asserted on `U₂`;
-* the curvature buffer is asserted at `p ∈ U₁`;
-* the zero family covers `U₁ ∩ Z₀` by tenth-radius balls; each selected ball MEETS `Z₀` (its centre
-  need not be a zero point).
-For LC88 (`T2`, `T3` of BDRY-1's frozen targets v2): `U₁ = {D > 10}`, `U₂ = {D ≥ 20}` on the
-completed interior `(W°, d_ĝ)`; the rank region `U₀ = {D > 5}` appears only in the transport
-clauses of `T2`.
-
-* the structures `CircleFamilyOn`, `SlimCentreOn`, `SlimFamilyOn`, `EdgeFamilyOn`, `ChartFamilyOn`,
-  `ChartFamilyQOn`, `ChartFamilyEOn`, `CircleAdaptedCentreOn`, `ZeroModelFamilyOn`,
-  `LocalPacketsOn` (verbatim the P0 draft of BDRY-1's `Targets.lean` v2);
-* the closed specialization `LocalPacketsOn.ofClosed` (`LocalChartPackets X … → LocalPacketsOn X …
-  univ univ`, `CompactSpace ⇒ CompleteSpace, SigmaCompactSpace`) and its per-family pieces;
-* consumer / producer: `eventually_nonempty_localPacketsOn_closed_BDRY2`, the closed producer
-  `eventually_nonempty_localChartPackets` composed with the specialization — on one tail of every
-  closed standing sequence the regionalised packets with `U₁ = U₂ = univ` exist.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -34,7 +7,7 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Geometry.Curvature
@@ -51,15 +24,12 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-! ## The regionalised structures -/
-
 section RegionCircle
 
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type uH} [TopologicalSpace H] (I : ModelWithCorners ℝ E H) [I.Boundaryless]
   (X : Type u) [mX : MetricSpace X] [ChartedSpace H X] [IsManifold I ∞ X]
 
-/-- `CircleFamily` with centres in `U₁` and the eligible cover of `U₁`. -/
 structure CircleFamilyOn (ρ : X → ℝ) (hρ : ∀ p, 0 < ρ p) (β : ℕ → ℝ) (U₁ U₂ : Set X) where
   centres : Set X
   finite_centres : centres.Finite
@@ -99,7 +69,6 @@ section RegionData
 variable (X : Type u) [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompleteSpace X] [SigmaCompactSpace X]
 
-/-- `SlimCentre` on a complete (not necessarily compact) carrier. -/
 structure SlimCentreOn (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
     (hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b))
     (ρ : X → ℝ) (hρ : ∀ p, 0 < ρ p) (β₁ Δ σs : ℝ) (K : ℕ) (j : X) where
@@ -135,7 +104,6 @@ structure SlimCentreOn (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
       (mX.rescale_completeSpace_iff (ρ j)⁻¹ (inv_pos.mpr (hρ j))).mpr hMc
     SlimProductModel packet.toSlimChart K
 
-/-- `SlimFamily` with centres in `U₁` and the eligible cover of `U₁`. -/
 structure SlimFamilyOn (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
     (hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b))
     (ρ : X → ℝ) (hρ : ∀ p, 0 < ρ p) (β : ℕ → ℝ) (Δ σs : ℝ) (K : ℕ) (U₁ U₂ : Set X) where
@@ -158,7 +126,6 @@ structure SlimFamilyOn (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
     modelVolume (-((1 / 2000000 : ℝ) ^ 2)) 3 (3 * 2000000 + 2 / 3) /
       modelVolume (-((1 / 2000000 : ℝ) ^ 2)) 3 (1 / 3)
 
-/-- `EdgeFamily` with centres in `U₁`, the strong cover of `U₁`, the nonslim cover of `U₂`. -/
 structure EdgeFamilyOn (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
     (hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b))
     (ρ : X → ℝ) (hρ : ∀ p, 0 < ρ p) (β : ℕ → ℝ) (Δ σc μ b s b' s' ε γc βc : ℝ)
@@ -216,7 +183,6 @@ structure EdgeFamilyOn (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
       (mX.rescale_completeSpace_iff (ρ j)⁻¹ (inv_pos.mpr (hρ j))).mpr hMc
     (chart j hj).center = j
 
-/-- `LocalChartFamily` with the exhaustion asserted on `U₂`. -/
 structure ChartFamilyOn (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
     (hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b))
     (ρ : X → ℝ) (hρ : ∀ p, 0 < ρ p) (Λ : ℝ) (β : ℕ → ℝ) (Δ σs : ℝ) (K : ℕ)
@@ -231,7 +197,6 @@ structure ChartFamilyOn (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
     (∃ j ∈ slim.centres, x ∈ ball j (2 * (Δ * ρ j))) ∨
     ∃ j ∈ edge.centres, dist x j < 2 * Δ * ρ j
 
-/-- `LocalChartFamilyQ` with the curvature buffer asserted at `p ∈ U₁`. -/
 structure ChartFamilyQOn (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
     (hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b))
     (ρ : X → ℝ) (hρ : ∀ p, 0 < ρ p) (Λ : ℝ) (β : ℕ → ℝ) (Δ σs : ℝ) (K : ℕ)
@@ -259,7 +224,6 @@ structure ChartFamilyQOn (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
   sectional_buffer : ∀ L, 0 < L → L ≤ Lmax → ∀ p ∈ U₁, ∀ y ∈ ball p (L * ρ p),
     SectionalBoundedBelowAt g y (-((L * ρ p) ^ 2)⁻¹)
 
-/-- `LocalChartFamilyE` (edge coarse-border composite), region form. -/
 structure ChartFamilyEOn (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
     (hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b))
     (ρ : X → ℝ) (hρ : ∀ p, 0 < ρ p) (Λ : ℝ) (β : ℕ → ℝ) (Δ σs : ℝ) (K : ℕ)
@@ -288,7 +252,6 @@ structure ChartFamilyEOn (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
       (∀ t : ℝ, (|t| ≤ 100 * Δ) → ∃ a ∈ A ∩ ball j (190 * Δ),
         dist (c.Qn a) (WithLp.toLp 2 (t, (0 : ℝ))) ≤ τ * Δ))
 
-/-- `CircleAdaptedCentre` on a complete carrier. -/
 structure CircleAdaptedCentreOn (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
     (hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b))
     (ρ : X → ℝ) (hρ : ∀ p, 0 < ρ p) (β : ℕ → ℝ) (γ : ℝ) (U₁ U₂ : Set X)
@@ -334,8 +297,6 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensiona
   {H : Type} [TopologicalSpace H] (I : ModelWithCorners ℝ E H)
   (M : Type) [mM : MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-/-- `ZeroModelFamily` with centres in `U₁` and the tenth-ball cover of `U₁ ∩ Z₀` (balls MEET the
-zero stratum). -/
 structure ZeroModelFamilyOn (g : SmoothRiemannianMetric I M) (ρ : M → ℝ)
     (hρ : ∀ p, 0 < ρ p) (β : ℕ → ℝ) {ι : Type} (N C : ι → Type) [∀ b, MetricSpace (N b)]
     [∀ b, ChartedSpace H (N b)] [∀ b, MetricSpace (C b)] (o : ∀ b, C b) (δ ε e T V : ℝ)
@@ -361,9 +322,6 @@ structure ZeroModelFamilyOn (g : SmoothRiemannianMetric I M) (ρ : M → ℝ)
 
 end RegionZero
 
-/-- **`LocalPacketsOn`** (P0): the shared regionalised LC87 packets — the family with circle
-adapted-coordinate packets and the zero family on the SAME data, centres in `U₁`, covers on
-`U₁`/`U₂`. The closed case is `U₁ = U₂ = univ` (`LocalPacketsOn.ofClosed`). -/
 structure LocalPacketsOn (X : Type) [mX : MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompleteSpace X] [SigmaCompactSpace X]
     (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
@@ -381,8 +339,6 @@ structure LocalPacketsOn (X : Type) [mX : MetricSpace X] [ChartedSpace E3 X]
   o : ∀ a, C a
   zero : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂
 
-/-! ## The closed specialization `U₁ = U₂ = univ` -/
-
 section Closed
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
@@ -391,19 +347,16 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
 
-/-- The closed circle family as a regionalised one over `univ`. -/
 def CircleFamilyOn.ofClosed (C : CircleFamily 𝓘(ℝ, E3) X ρ hρ β) :
     CircleFamilyOn 𝓘(ℝ, E3) X ρ hρ β univ univ :=
   { C with
     centres_subset := fun _ hj => ⟨mem_univ _, C.centres_subset hj⟩
     covers := fun p hp => C.covers p hp.2 }
 
-/-- A closed slim centre as a slim centre on the (complete) carrier. -/
 def SlimCentreOn.ofClosed {j : X} (S : SlimCentre X g hmetric ρ hρ (β 1) Δ σs K j) :
     SlimCentreOn X g hmetric ρ hρ (β 1) Δ σs K j :=
   { S with }
 
-/-- The closed slim family as a regionalised one over `univ`. -/
 def SlimFamilyOn.ofClosed (S : SlimFamily X g hmetric ρ hρ β Δ σs K) :
     SlimFamilyOn X g hmetric ρ hρ β Δ σs K univ univ :=
   { S with
@@ -411,7 +364,6 @@ def SlimFamilyOn.ofClosed (S : SlimFamily X g hmetric ρ hρ β Δ σs K) :
     covers := fun p hp => S.covers p hp.2
     centre := fun j hj => SlimCentreOn.ofClosed (S.centre j hj) }
 
-/-- The closed edge family as a regionalised one over `univ`. -/
 def EdgeFamilyOn.ofClosed (F : EdgeFamily X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc) :
     EdgeFamilyOn X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc univ univ :=
   { F with
@@ -419,7 +371,6 @@ def EdgeFamilyOn.ofClosed (F : EdgeFamily X g hmetric ρ hρ β Δ σc μ b s b'
     covers_strong := fun a _ ha => F.covers_strong a ha
     covers_nonslim := fun p hp => F.covers_nonslim p hp.2 }
 
-/-- The closed zero-model family as a regionalised one over `univ`. -/
 def ZeroModelFamilyOn.ofClosed {ι : Type} {N C : ι → Type} [∀ a, MetricSpace (N a)]
     [∀ a, ChartedSpace E3 (N a)] [∀ a, MetricSpace (C a)] {o : ∀ a, C a}
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) :
@@ -428,8 +379,6 @@ def ZeroModelFamilyOn.ofClosed {ι : Type} {N C : ι → Type} [∀ a, MetricSpa
     centres_subset := subset_univ _
     covers_stratum := fun _ hx => Z.covers_stratum hx.2 }
 
-/-- **The closed specialization** (review 45 §3.3): every closed `LocalChartPackets` is a
-`LocalPacketsOn` with `U₁ = U₂ = univ` (same centres, same per-centre payloads). -/
 def LocalPacketsOn.ofClosed
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V) :
     LocalPacketsOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
@@ -459,10 +408,6 @@ def LocalPacketsOn.ofClosed
 
 end Closed
 
-/-- **Consumer / closed producer.** The closed producer `eventually_nonempty_localChartPackets`
-composed with the closed specialization: on one tail of every closed standing sequence the
-regionalised packets `LocalPacketsOn … univ univ` exist, on the same scale `ρ` with LC02's
-bounds. -/
 theorem eventually_nonempty_localPacketsOn_closed_BDRY2
     {σs : ℝ} (hσs : 0 < σs) (hσs1 : σs ≤ 1 / 100) (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ → ℝ)
     (hA : ∀ C v, 0 < C → 0 < v → v < 4 * Real.pi / 3 → 0 < A C v) :

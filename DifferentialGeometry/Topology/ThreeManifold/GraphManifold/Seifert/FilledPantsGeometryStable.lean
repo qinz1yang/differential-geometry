@@ -1,23 +1,13 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPantsGeometryInvariance
 
-/-!
-# Stability of the pieces of the two-cone domain under the reflections
-
-Lane A5 (design `docs/geometrization/handoffs/20261004-design-a5-filled-pants-assembly.md`, §3.3).
-The wall patches are stable under their reflections (`refl_one_mem_patchOne`,
-`refl_two_mem_patchTwo`), the cone disc about `v₁` under `σ₁` and under the rotation `σ₁σ₂`,
-the cone disc about `v₂` under the rotation `σ₂σ₀`; the walls of the triangle minus the vertices
-lie in their patches (`mem_patchOne_of_wall`, `mem_patchTwo_of_wall`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 open Set Complex Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold GC.Geometry
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Geometry
 open scoped Topology ComplexConjugate ContDiff Manifold
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace TwoConeFold
 
@@ -142,4 +132,4 @@ end Fold
 
 end TwoConeFold
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

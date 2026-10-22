@@ -17,7 +17,6 @@ set_option autoImplicit false
 
 noncomputable section
 
-
 namespace DifferentialGeometry.Geometry.Curvature.DimensionThree
 
 open DifferentialGeometry.Analysis.Convex
@@ -119,7 +118,6 @@ theorem hamiltonIveyConvexMatrixRegion_orthogonal_conj
       rw [hQ2]
       simp only [Matrix.one_mul, Matrix.mul_one]
     simpa [Matrix.transpose_transpose, hmat] using hconj
-
 
 theorem hamiltonIveyBarrier_eq_mul_log_add_linear
     {K τ X : Real} (hK : 0 < K) :
@@ -690,8 +688,6 @@ theorem hamilton_ivey_reaction_ge_at_logarithmic_boundary
     nlinarith
   exact (mul_le_mul_iff_left₀ hq).mp hmul
 
-
-
 theorem hamiltonIveyBarrier_reaction_derivative_ge_on_boundary
     {l1 l2 l3 K τ : Real} (h21 : l2 ≤ l1) (h32 : l3 ≤ l2) (hl3 : l3 < 0)
     (hden : 0 < 1 + 2 * K * τ)
@@ -891,7 +887,6 @@ theorem hamiltonIveyBarrier_reaction_derivative_pos_on_boundary
       mul_pos (mul_pos two_pos hXpos) (sub_pos.mpr hgt)
     exact lt_of_lt_of_le hpos hgen
 
-
 def hamiltonIveyTangentLine (K τ a X : Real) : Real :=
   a * X - K * Real.exp (a + 2) / (1 + 2 * K * τ)
 
@@ -1050,7 +1045,6 @@ theorem hamiltonIveyConvexMatrixRegion_subset_tangent_halfspace
     (X := max (-DifferentialGeometry.Analysis.Convex.minimumRayleighQuotient3 A) 0)
     hK hτ (le_max_right _ _)).trans hA.2
 
-
 theorem mem_hamiltonIveyConvexMatrixRegion_of_forall_tangent_halfspace
     {K τ : Real} {A : Matrix (Fin 3) (Fin 3) Real}
     (hK : 0 < K) (hτ : 0 ≤ τ) (hA : A.IsHermitian)
@@ -1080,7 +1074,6 @@ theorem mem_hamiltonIveyConvexMatrixRegion_of_forall_tangent_halfspace
       exact hle
   unfold hamiltonIveyConvexBarrier
   exact max_le hscalar hbar
-
 
 def hamiltonIveySupportGap (K τ a X S : Real) : Real :=
   S - hamiltonIveyTangentLine K τ a X
@@ -1384,7 +1377,6 @@ theorem hamiltonIveyTangentHalfspace_reaction_nonneg_of_boundary
     nlinarith
   exact supportHalfspace_reaction_derivative_nonneg_of_boundary
     h21 h32 ha_low ha_sq hCpos hboundary'
-
 
 theorem diagonal_hamiltonIveyTangentHalfspace_reaction_nonneg_of_boundary
     {K τ a l1 l2 l3 : Real}
@@ -1729,7 +1721,6 @@ theorem convex_hamiltonIveyConvexMatrixRegionEuclidean {K τ : Real}
   change Convex Real (f ⁻¹' hamiltonIveyConvexMatrixRegion K τ)
   exact hpre
 
-
 lemma continuousOn_hamiltonIveyBarrier_nonneg_time
     {K T : ℝ} (hK : 0 < K) :
     ContinuousOn (fun p : ℝ × ℝ => hamiltonIveyBarrier K p.1 p.2)
@@ -1793,7 +1784,6 @@ lemma continuousOn_hamiltonIveyConvexBarrier_time_nonneg
       nlinarith [mul_nonneg (mul_pos (by norm_num : (0:ℝ) < 4) hK).le hτ]
     exact ne_of_gt hpos
   · exact continuousOn_hamiltonIveyBarrier_nonneg_time hK
-
 
 theorem hamilton_ivey_perturbed_boundary_slope_pos
     {r z η : ℝ} (hz : 0 < z) (hη : 0 < η)

@@ -1,22 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GGlobalFacesPatch
 
-/-!
-# FC39 GROUP G, global face functions (F3–F4): ONE face function with protected corner germs
-
-Lane FC39-G-GFF(b), external draft 58 §二 F3–F4, disposition D58-3. Generic statement on a
-boundaryless Hausdorff surface `M`:
-
-* `cornerPatch_GGFF` — the corner germ `−Z` of a corner chart `(Z, W)` (`K = {Z ≥ 0, W ≥ 0}` and
-  the face trace `= K ∩ {Z = 0}` on the chart domain): non-positive on `K` with zeros exactly the
-  trace, regular, and a one-face defining function of `K` near every non-corner trace point;
-* `exists_faceFunction_GGFF` — **one face function**: corner bumps times `−X_e` / `−Y_e`, bumps at
-  the non-corner points of the trace times regular local defining functions, minus a non-negative
-  background sum of bumps supported off the trace. The output is smooth on `M`, `≤ 0` on `K` with
-  zeros on `K` exactly the trace, regular and positive just outside `K` at every non-corner trace
-  point, and EQUAL to `−X_e` (resp. `−Y_e`) near every corner `p e` of the face (F3: the protected
-  canonical germs; the bumps of the other patches avoid the corner points).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -24,13 +7,10 @@ noncomputable section
 open Set Filter Function
 open scoped Manifold Topology ContDiff
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 2)) M]
 
-/-- **The corner germ** `−Z` of a corner chart `(Z, W)` on an open `U ⊆ V`: on `K` it is `≤ 0` with
-zeros exactly the trace; it is regular; near every trace point other than the corner it cuts out
-`K` as `{−Z ≤ 0}` (there `W > 0`). -/
 theorem cornerPatch_GGFF {K Bf V U : Set M} {Z W : M → ℝ} {p : M} (hV : IsOpen V) (hUV : U ⊆ V)
     (hW : ContMDiffOn (𝓡 2) 𝓘(ℝ, ℝ) ∞ W V)
     (hZr : ∀ c ∈ V, mfderiv (𝓡 2) 𝓘(ℝ, ℝ) Z c ≠ 0)
@@ -64,7 +44,6 @@ theorem cornerPatch_GGFF {K Bf V U : Set M} {Z W : M → ℝ} {p : M} (hV : IsOp
 
 variable [IsManifold (𝓡 2) ∞ M] [T2Space M]
 
-/-- **One face function (F3–F4).** See the module docstring. -/
 theorem exists_faceFunction_GGFF {ι ε : Type*} [Finite ε] {K : Set M} (hK : IsCompact K)
     {Bf : Set M} (hBc : IsClosed Bf) (hBK : Bf ⊆ K) (f : ι)
     (p : ε → M) (hp : Injective p) (a b : ε → ι) (hab : ∀ e, a e ≠ b e)
@@ -90,10 +69,8 @@ theorem exists_faceFunction_GGFF {ι ε : Type*} [Finite ε] {K : Set M} (hK : I
       (∀ e, b e = f → F =ᶠ[𝓝 (p e)] fun u => -Y e u) := by
   classical
   have : Fintype ε := Fintype.ofFinite ε
-  -- the corner points
   have hPc : IsClosed (range p) := (Set.finite_range p).isClosed
   have hpK : ∀ e, p e ∈ K := fun e => (hKV e (p e) (hpV e)).2 ⟨(hX0 e).ge, (hY0 e).ge⟩
-  -- corner domains: `V e` minus the other corner points
   let Uc : ε → Set M := fun e => V e ∩ (p '' {e' | e' ≠ e})ᶜ
   have hUc : ∀ e, IsOpen (Uc e) := fun e =>
     (hV e).inter ((Set.toFinite _).image p).isClosed.isOpen_compl
@@ -102,17 +79,14 @@ theorem exists_faceFunction_GGFF {ι ε : Type*} [Finite ε] {K : Set M} (hK : I
     exact he' (hp hpe)⟩
   have hUcV : ∀ e, Uc e ⊆ V e := fun e => inter_subset_left
   have hnotUc : ∀ e e', e' ≠ e → p e ∉ Uc e' := fun e e' hne h => h.2 ⟨e, hne.symm, rfl⟩
-  -- corner bumps
   have hbc : ∀ e, ∃ g : SmoothBumpFunction (𝓡 2) (p e), tsupport g ⊆ Uc e := fun e =>
     (SmoothBumpFunction.nhds_basis_support (I := 𝓡 2) ((hUc e).mem_nhds (hpUc e))).ex_mem
   choose bc hbc using hbc
-  -- the corner germs
   have hcpa : ∀ e, a e = f → _ := fun e he => cornerPatch_GGFF (K := K) (Bf := Bf) (hV e)
     (hUcV e) (hY e) (hXr e) (hXY0 e) (hKV e) (hBa e he)
   have hcpb : ∀ e, b e = f → _ := fun e he => cornerPatch_GGFF (K := K) (Bf := Bf) (hV e)
     (hUcV e) (hX e) (hYr e) (fun c hc h1 h2 => hXY0 e c hc h2 h1)
     (fun c hc => (hKV e c hc).trans and_comm) (hBb e he)
-  -- the non-corner part of the trace
   let Sc : Set M := (⋃ e ∈ {e | a e = f}, support (bc e)) ∪ ⋃ e ∈ {e | b e = f}, support (bc e)
   have hSc : IsOpen Sc := (isOpen_biUnion fun e _ => (bc e).isOpen_support).union
     (isOpen_biUnion fun e _ => (bc e).isOpen_support)
@@ -135,7 +109,6 @@ theorem exists_faceFunction_GGFF {ι ε : Type*} [Finite ε] {K : Set M} (hK : I
   choose! Us hUs hyUs hUsP φs hφs hφsr hφsK hφsB using hsing
   obtain ⟨t, βs, hβs, hβsnn, hβsU, htQ, hQcov⟩ :=
     exists_bump_cover_GGFF hQ Us fun y hy => (hUs y hy).mem_nhds (hyUs y hy)
-  -- the patches
   let J := {e // a e = f} ⊕ {e // b e = f} ⊕ {y // y ∈ t}
   let β : J → M → ℝ := Sum.elim (fun e => (bc e.1 : M → ℝ))
     (Sum.elim (fun e => (bc e.1 : M → ℝ)) fun y => βs y.1)
@@ -199,7 +172,6 @@ theorem exists_faceFunction_GGFF {ι ε : Type*} [Finite ε] {K : Set M} (hK : I
         exact mem_iUnion.2 ⟨Sum.inr (Sum.inl ⟨e, he⟩), hce⟩
     · obtain ⟨y, hyt, hcy⟩ := mem_iUnion₂.1 (hQcov ⟨hcB, hcS⟩)
       exact mem_iUnion.2 ⟨Sum.inr (Sum.inr ⟨y, hyt⟩), hcy⟩
-  -- the background
   let R : Set M := K \ ⋃ j, support (β j)
   have hR : IsCompact R :=
     hK.diff (isOpen_iUnion fun j => (hβ j).continuous.isOpen_support)
@@ -222,7 +194,6 @@ theorem exists_faceFunction_GGFF {ι ε : Type*} [Finite ε] {K : Set M} (hK : I
     intro c hc
     obtain ⟨y, hyt, hcy⟩ := mem_iUnion₂.1 (hRcov hc)
     exact Finset.sum_pos' (fun y _ => hγnn y c) ⟨y, hyt, lt_of_le_of_ne (hγnn y c) (Ne.symm hcy)⟩
-  -- the face function
   refine ⟨fun u => ∑ j, β j u * ψ j u - G u, ?_, fun c hcK => ?_, fun c hcK => ?_,
     fun c hcB hcP => ?_, fun c hcB hcP => ?_, fun e he => ?_, fun e he => ?_⟩
   · exact (contMDiff_finsetSum fun j _ =>
@@ -262,7 +233,7 @@ theorem exists_faceFunction_GGFF {ι ε : Type*} [Finite ε] {K : Set M} (hK : I
     have hGu' : G u = 0 := hGu
     rw [hGu', sub_zero]
     exact sum_mul_pos_GGFF β ψ hβnn (fun j hj => hu j huK hj) hu₀
-  · -- the protected germ `−X_e`
+  ·
     have hpB' : p e ∈ Bf := (hBa e he (p e) (hpV e)).2 ⟨hpK e, hX0 e⟩
     have hoff : ∀ j, j ≠ Sum.inl ⟨e, he⟩ → ∀ᶠ u in 𝓝 (p e), β j u = 0 := by
       rintro (⟨e', he'⟩ | ⟨e', he'⟩ | ⟨y, hy⟩) hj
@@ -285,7 +256,7 @@ theorem exists_faceFunction_GGFF {ι ε : Type*} [Finite ε] {K : Set M} (hK : I
       (fun j _ hj => by rw [hu j hj, zero_mul]) (fun h => absurd (Finset.mem_univ _) h)]
     change (bc e : M → ℝ) u * -X e u = -X e u
     rw [h1', one_mul]
-  · -- the protected germ `−Y_e`
+  ·
     have hpB' : p e ∈ Bf := (hBb e he (p e) (hpV e)).2 ⟨hpK e, hY0 e⟩
     have hoff : ∀ j, j ≠ Sum.inr (Sum.inl ⟨e, he⟩) → ∀ᶠ u in 𝓝 (p e), β j u = 0 := by
       rintro (⟨e', he'⟩ | ⟨e', he'⟩ | ⟨y, hy⟩) hj
@@ -309,4 +280,4 @@ theorem exists_faceFunction_GGFF {ι ε : Type*} [Finite ε] {K : Set M} (hK : I
     change (bc e : M → ℝ) u * -Y e u = -Y e u
     rw [h1', one_mul]
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

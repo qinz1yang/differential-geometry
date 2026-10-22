@@ -121,9 +121,6 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   [IsManifold 𝓘(ℝ, E) ∞ M] [T3Space M]
   [TopologicalSpace N] [ChartedSpace F N] [IsManifold 𝓘(ℝ, F) ∞ N] [T2Space N]
 
-/-- The supplied lift of the same Morrey disk is a Morrey disk for the literal
-pullback metric. The boundary compatibility and metric-Lipschitz bound belong
-to that same lift; interior smoothness and harmonicity are derived. -/
 theorem IsMorreyDisk.of_localDiffeomorph_lift
     {g : SmoothRiemannianMetric 𝓘(ℝ, F) N} {γ : freeLoop N} {u : C(closedDisk, N)}
     (hu : IsMorreyDisk g γ u) (p : M → N)

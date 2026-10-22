@@ -8,7 +8,7 @@ noncomputable section
 open Set Filter
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -138,4 +138,4 @@ theorem RetainedCoreHistory.tendsto_scalar_mul_earlier_time_atTop_of_inCutoffCla
   rw [mul_sub] at h
   linarith
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

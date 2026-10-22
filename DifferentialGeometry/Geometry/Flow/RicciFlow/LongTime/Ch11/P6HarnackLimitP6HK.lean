@@ -3,32 +3,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.TraceCorolla
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.RmNormFromEigenvalues
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Distance.FixedEndpoints
 
-/-!
-# maximal-depth 的有限年龄迹 Harnack（O-CH11-HARNACK G1，后缀 `_P6HK`）
-
-R-C11-22/23 后的修正目标（lead）：Perelman I.12.1 maximal-depth 论证用的**有限年龄迹 Harnack**
-`R_t ≥ -R/(t - t*)`，在 driver 的局部流极限（窗口 `(-T, 0]`，`t* = -T`）上。树内来源（均 PROVED，axioms standard）：
-* `hamilton_trace_harnack`（`HamiltonHarnack/TraceHarnack.lean:26`，有限 origin 的迹 Harnack）
-  及其推论
-  `hamilton_scalar_clock_monotoneOn`（`TraceCorollaries.lean`：`(s - t₀)·R(s, x)` 单调）；
-* 非负曲率算子：`curvatureOperator_nonnegative_of_local_pinching_limit_on_window`（Hamilton–Ivey + `Q → ∞`）；
-  完备：`complete_at_earlier_time_of_ricci_nonnegative`；`|Rm| ≤ √3·R`：
-  `sqrt_rmNormSq_le_sqrt_three_mul_scalar_of_curvatureOperatorNonneg`（3 维）。
-本文件：
-* §1 `scalar_shift_mul_le_of_window_harnack_P6HK`（核心，参数形：每个紧子 slab 上标量有界 `hbd`，供截短窗口
-  `(-T+ε, 0]` 的 `C(ε)` 路线用）：`(t + T)·R(t, x)` 在 `(-T, 0]` 上单调（origin `a → -T⁺` 极限 + 端点 `t → 0⁻`）；
-  推论 `scalar_le_div_of_window_harnack_P6HK`（`R(t,x) ≤ T·R(0,x)/(t+T)`）、
-  `neg_scalar_div_le_deriv_of_window_harnack_P6HK`（`-R/(t+T) ≤ ∂ₜR`，内部时刻）。
-* §2 `harnack_window_limit_P6HK`：window 引理
-  `exists_uniform_scalar_bound_of_local_flow_limit_on_window` 前提**逐字**（binder 块 sha256
-  = ab660c4a53c6390f…；hcone/hcomplete 证明前缀逐字 sha256 = e0cdf95cd744a821…）⇒ 原结论 ∧ 上述三形。
-* §3 example：新结论第一合取 = 旧结论逐字。
-**循环警告**：§2 的 `hbd` 来自 window 引理结论，后者要 `happrox`（整窗 `[-c k, 0]`、`C` 对 `k` 一致）= driver 内
-hbcadC 的 U 侧；所以 §2 本身**不**解决 hclosC 底部溢出。Perelman 次序用 §1 的参数形（截短窗口 + 对角极限），
-见 `build-logs/resume/state-O-CH11-HARNACK.md`"maximal-depth 的有限年龄 Harnack 路线"。
-无新具名 binder / 合同 Prop。由 `build-logs/scratch/O-CH11-HARNACK/gen/gen.py` 生成（逐字抽取 + assert）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -37,10 +11,10 @@ open Set Filter
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 universe u
 
@@ -48,13 +22,7 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
-/-! ## §1 有限年龄迹 Harnack：openClosed 窗口上的 origin → −T 极限形（核心，参数形 `hbd`） -/
-
 open Perelman.CanonicalNeighborhood in
-/-- 窗口 `(-T, 0]` 上的 Ricci flow（完备、非负曲率算子、每个紧子 slab 上标量有上界）满足
-有限年龄迹 Harnack 的积分形：`(t + T)·R(t, x)` 在 `(-T, 0]` 上单调不减（年龄原点 `t* = -T`）。
-证明 = 树内 `hamilton_scalar_clock_monotoneOn`（origin `a ∈ (-T, t₁)`）+ `a → -T⁺` 极限 +
-`t₂ → 0⁻` 端点连续性；`hcurv` 由 `|Rm| ≤ √3·R`（3 维非负曲率算子）与 `hbd` 给。 -/
 theorem scalar_shift_mul_le_of_window_harnack_P6HK
     {P : PointedRiemannianManifold.{u, 0, 0} I3} {T : ℝ} (hT : 0 < T)
     {G : ℝ → SmoothRiemannianMetric I3 P.M}
@@ -113,7 +81,6 @@ theorem scalar_shift_mul_le_of_window_harnack_P6HK
       metricAlgebraicCurvatureTensorAt (I := I3) (M := P.M) (S.base.metric t) y ∈
         algebraicCurvatureOperatorNonnegativeCone (I := I3) (M := P.M) :=
     fun t ht y => hcone t (by simpa only [hreg] using ht) y
-  -- interior case `t₂ < 0`
   have hinterior : ∀ s : ℝ, t₁ ≤ s → s < 0 →
       (t₁ + T) * metricScalarAt (G t₁) x ≤ (s + T) * metricScalarAt (G s) x := by
     intro s h1s hs0
@@ -145,7 +112,7 @@ theorem scalar_shift_mul_le_of_window_harnack_P6HK
   · exact hinterior t₂ h12 h2lt
   · subst h2eq
     rcases h12.lt_or_eq with h1lt | h1eq
-    · -- endpoint `t₂ = 0`：`s → 0⁻`
+    ·
       have hcont : ContinuousOn (fun s : ℝ => metricScalarAt (G s) x) (Ioc (-T) 0) := by
         have hmap : Continuous (fun s : ℝ => (s, x)) := continuous_id.prodMk continuous_const
         have h := hGsol.scalarCont.comp hmap.continuousOn
@@ -169,7 +136,6 @@ theorem scalar_shift_mul_le_of_window_harnack_P6HK
     · subst h1eq
       exact le_rfl
 
-/-- 推论（零阶形）：`R(t, x) ≤ T·R(0, x)/(t + T)`，`t ∈ (-T, 0]`。 -/
 theorem scalar_le_div_of_window_harnack_P6HK
     {P : PointedRiemannianManifold.{u, 0, 0} I3} {T : ℝ} (hT : 0 < T)
     {G : ℝ → SmoothRiemannianMetric I3 P.M}
@@ -189,8 +155,6 @@ theorem scalar_le_div_of_window_harnack_P6HK
   rw [le_div_iff₀ hpos]
   linarith
 
-/-- 推论（导数形，内部时刻）：`-R(t, x)/(t + T) ≤ ∂ₜR(t, x)`，`t ∈ (-T, 0)`。
-证明 = §1 单调形（其底层 = 树内 `hamilton_trace_harnack` 的 clock 推论）+ 右差商极限。 -/
 theorem neg_scalar_div_le_deriv_of_window_harnack_P6HK
     {P : PointedRiemannianManifold.{u, 0, 0} I3} {T : ℝ} (hT : 0 < T)
     {G : ℝ → SmoothRiemannianMetric I3 P.M}
@@ -207,8 +171,6 @@ theorem neg_scalar_div_le_deriv_of_window_harnack_P6HK
   have hpos : 0 < t + T := by linarith [ht.1]
   let D : RealTimeInterval := RealTimeInterval.openClosed (-T) 0 0 ⟨neg_lt_zero.mpr hT, le_rfl⟩
   have hreg : D.regular = Ioo (-T) 0 := rfl
-  -- 由 §1 单调形：对 `s ∈ (t, 0)`，`(t+T)R(t) ≤ (s+T)R(s)`；对 `s ∈ (-T, t)`，`(s+T)R(s) ≤ (t+T)R(t)`。
-  -- 于是 `φ(s) := (s + T)·R(s)` 在 `t` 可导且单调不减 ⇒ `φ'(t) ≥ 0`，`φ'(t) = R(t) + (t+T)·∂ₜR(t)`。
   have hdiff : HasDerivAt (fun s : ℝ => metricScalarAt (G s) x)
       (deriv (fun s : ℝ => metricScalarAt (G s) x) t) t := by
     have htr : t ∈ D.regular := by rw [hreg]; exact ht
@@ -234,11 +196,6 @@ theorem neg_scalar_div_le_deriv_of_window_harnack_P6HK
   rw [div_le_iff₀ hpos]
   linarith
 
-/-! ## §4 积分形距离漂移（I.8.3(b) 固定区间形 `riemannianEDistOf_le_add_of_endpoint_ricci_on_interval` 的
-四进分段求和）：`R ≤ K/(t + T)` ⇒ `d_t ≤ d_0 + 24·√K·(√T − √(t + T))` -/
-
-/-- 单步：`-T < a ≤ b ≤ 0`、`b + T ≤ 4(a + T)`，窗口上 `R ≤ K/(t + T)`、非负曲率算子、完备 ⇒
-`d_a ≤ d_b + 24·√K·(√(b+T) − √(a+T))`（及 `[a, b]` 上距离有限）。`ℓ := √(a+T)/√K`。 -/
 theorem edist_step_of_window_harnack_P6HK
     {P : PointedRiemannianManifold.{u, 0, 0} I3} {T : ℝ} (hT : 0 < T)
     {G : ℝ → SmoothRiemannianMetric I3 P.M}
@@ -290,7 +247,6 @@ theorem edist_step_of_window_harnack_P6HK
   obtain ⟨hfinI, hdist⟩ := riemannianEDistOf_le_add_of_endpoint_ricci_on_interval
     (I := I3) S hGsol (by simp) hab hℓ hcarrier hregular hcompl p x hfin hRic
   refine ⟨hfinI, hdist.trans (add_le_add le_rfl (ENNReal.ofReal_le_ofReal ?_))⟩
-  -- `(8/ℓ)(b − a) ≤ 24·√K·(√(b+T) − √(a+T))`
   have hv : 0 ≤ b + T := by linarith
   have hsv0 : 0 ≤ Real.sqrt (b + T) := Real.sqrt_nonneg _
   have hsvu : Real.sqrt (a + T) ≤ Real.sqrt (b + T) := Real.sqrt_le_sqrt (by linarith)
@@ -307,8 +263,6 @@ theorem edist_step_of_window_harnack_P6HK
   nlinarith only [mul_nonneg (mul_nonneg hsK.le (sub_nonneg.mpr hsvu)) (by linarith : (0 : ℝ) ≤
     2 * Real.sqrt (a + T) - Real.sqrt (b + T))]
 
-/-- 四进分段求和：窗口上 `R ≤ K/(t + T)` ⇒ `t ∈ (-T, 0]` 处
-`d_t(p, x) ≤ d_0(p, x) + 24·√K·(√T − √(t + T)) ≤ d_0(p, x) + 24·√K·√T`（可积距离漂移）。 -/
 theorem edist_le_add_of_window_harnack_P6HK
     {P : PointedRiemannianManifold.{u, 0, 0} I3} {T : ℝ} (hT : 0 < T)
     {G : ℝ → SmoothRiemannianMetric I3 P.M}
@@ -323,7 +277,6 @@ theorem edist_le_add_of_window_harnack_P6HK
     riemannianEDistOf (G t) p x ≤ riemannianEDistOf (G 0) p x +
       ENNReal.ofReal (24 * Real.sqrt K * Real.sqrt T) := by
   have hsK : 0 ≤ Real.sqrt K := Real.sqrt_nonneg K
-  -- 不变式：`T/4^N ≤ s + T`、`s ≤ 0` ⇒ 有限 ∧ `d_s ≤ d_0 + 24√K(√T − √(s+T))`
   have key : ∀ N : ℕ, ∀ s : ℝ, T / 4 ^ N ≤ s + T → s ≤ 0 →
       riemannianEDistOf (G s) p x ≠ ⊤ ∧
         riemannianEDistOf (G s) p x ≤ riemannianEDistOf (G 0) p x +
@@ -385,11 +338,6 @@ theorem edist_le_add_of_window_harnack_P6HK
   have : 0 ≤ Real.sqrt (t + T) := Real.sqrt_nonneg _
   nlinarith
 
-/-! ## §2 driver 窗口极限上的有限年龄 Harnack（window 引理前提逐字） -/
-
-/-- `exists_uniform_scalar_bound_of_local_flow_limit_on_window` 的**同一组前提（逐字）** ⇒ 其结论（标量界 `C`）
-∧ 极限流 `G` 上有限年龄迹 Harnack（年龄原点 `t* = -T`）的单调形、零阶形 `R ≤ T·R(0)/(t+T)`、导数形
-`∂ₜR ≥ -R/(t+T)`。非负曲率算子 / 完备性按 window 引理证明体的前两步（逐字）。无新 binder。 -/
 theorem harnack_window_limit_P6HK
     {X : PointedRiemannianSeq.{u, 0, 0} I3} {P : PointedRiemannianManifold.{u, 0, 0} I3}
     {W : ∀ (_ : ℕ) (n : ℕ), TopologicalSpace.Opens (X.obj n).M}
@@ -493,10 +441,6 @@ theorem harnack_window_limit_P6HK
     fun t ht x => scalar_le_div_of_window_harnack_P6HK hT hGsol hcompI hconeI hbd ht x,
     fun t ht x => neg_scalar_div_le_deriv_of_window_harnack_P6HK hT hGsol hcompI hconeI hbd ht x⟩
 
-/-! ## §2′ driver 窗口极限上的可积距离漂移（window 引理前提逐字） -/
-
-/-- window 引理同一组前提（逐字）⇒ 原结论 ∧ 极限流上 `d_t ≤ d_0 + 24·√(T·max C 1)·√T`（`t ∈ (-T, 0]`，
-`d_0` 有限的点对）：§1 零阶 Harnack `R ≤ T·C/(t+T)` + §4 四进求和。无新 binder。 -/
 theorem drift_window_limit_P6HK
     {X : PointedRiemannianSeq.{u, 0, 0} I3} {P : PointedRiemannianManifold.{u, 0, 0} I3}
     {W : ∀ (_ : ℕ) (n : ℕ), TopologicalSpace.Opens (X.obj n).M}
@@ -602,77 +546,4 @@ theorem drift_window_limit_P6HK
     edist_le_add_of_window_harnack_P6HK (P := P) (T := T) (G := G) (K := T * max C 1)
       hT hGsol hcomplete hconeI hK hRK p x hfin ht⟩
 
-/-! ## §3 形状对齐 -/
-
-/-- 消费点对齐：新定理的第一个合取 = window 引理结论逐字（同一组前提 ⇒ 旧结论）。 -/
-example
-    {X : PointedRiemannianSeq.{u, 0, 0} I3} {P : PointedRiemannianManifold.{u, 0, 0} I3}
-    {W : ∀ (_ : ℕ) (n : ℕ), TopologicalSpace.Opens (X.obj n).M}
-    {h : ∀ k n, ℝ → SmoothRiemannianMetric I3 (W k n)} {f : ℕ → ℕ} (hf : StrictMono f)
-    (F : PointedRiemannianConvergenceMaps X P f) (Cd : MetricConvergenceData F)
-    (hcan : ∀ n, Cd.domain n = CanonicalMetricCompactness.canonicalSourceData F n)
-    (hPc : MetricComplete P) (hconn : ConnectedSpace P.M) {V : ℕ → TopologicalSpace.Opens P.M}
-    (hV : ∀ k, (V k : Set P.M) = riemannianBallOf P.metric P.basepoint (((k + 1 : ℕ) : ℝ) / 2))
-    {N : ℕ → ℕ} (hVF : ∀ k j, N k ≤ j → (V k : Set P.M) ⊆ F.source j)
-    {φ : ∀ k j, N k ≤ j → V k → W k (f j)}
-    {hφ : ∀ k j (hj : N k ≤ j), IsLocalDiffeomorph I3 I3 ∞ (φ k j hj)}
-    (hφF : ∀ k j (hj : N k ≤ j) (z : V k),
-      ((φ k j hj z : W k (f j)) : (X.obj (f j)).M) = F.map j z)
-    (hWF : ∀ k, ∀ᶠ j in atTop, ((W k (f j) : Set (X.obj (f j)).M)) ⊆ F.target j)
-    {T : ℝ} (hT : 0 < T) {c τ : ℕ → ℝ} (hτ : ∀ k, 0 < τ k) (hcτ : ∀ k, c k < τ k)
-    (hcmono : Monotone c) (hcT : ∀ s ∈ Ioc (-T) 0, ∃ k, -c k < s)
-    {G : ℝ → SmoothRiemannianMetric I3 P.M} (hG0 : G 0 = P.metric)
-    (hGsol : IsSolutionOn ({ base.metric := G } : SolutionOn (I := I3) (M := P.M)
-      (RealTimeInterval.openClosed (-T) 0 0 ⟨neg_lt_zero.mpr hT, le_rfl⟩)))
-    {ψ : ℕ → ℕ} (hψ : StrictMono ψ)
-    (hconv : ∀ k (K : Set (V k)), IsCompact K → ∀ p : ℕ, ∀ η : ℝ, 0 < η →
-      ∃ j₀ : ℕ, ∀ i ≥ j₀, ∃ hi : N k ≤ ψ i, ∀ t ∈ Icc (-c k) 0,
-        metricDerivNormSupOn K p
-          (localPullMetric (h k (f (ψ i)) t) (φ k (ψ i) hi) (hφ k (ψ i) hi))
-          ((G t).restrictOpen (V k)) (P.metric.restrictOpen (V k)) < η)
-    (hsol : ∀ k : ℕ, ∀ᶠ n in atTop, IsSolutionOn ({ base.metric := h k n } :
-      SolutionOn (I := I3) (M := W k n)
-        (RealTimeInterval.closed (-τ k) 0 (neg_nonpos.mpr (hτ k).le))))
-    {Q : ℕ → ℝ} (hQ : Tendsto Q atTop atTop) {Phi : ℝ → ℝ}
-    (hPhi : Perelman.AdmissiblePinchingFunction Phi)
-    (hpinch : ∀ k : ℕ, ∀ᶠ n in atTop, ∀ t ∈ Icc (-c k) 0, ∀ x : W k n,
-      curvatureOperatorLowerBoundAt (h k n t) x (metricAlgebraicCurvatureTensorAt (h k n t) x)
-        (Perelman.rescalePinchingFunction (Q n) Phi (metricScalarAt (h k n t) x)))
-    (hLip : ∀ k p : ℕ, ∃ L : ℝ, ∀ᶠ n in atTop, ∀ σ ∈ Icc (-c k) 0,
-      ∀ σ' ∈ Icc (-c k) 0,
-        ∀ z : W k n, (z : (X.obj n).M) ∈
-            riemannianClosedBallOf (X.obj n).metric (X.obj n).basepoint ((k + 2 : ℕ) : ℝ) →
-          ∀ a : ℕ, a ≤ p → metricDerivNorm a (h k n σ) (h k n σ') (h k n 0) z ≤ L * |σ - σ'|)
-    {E : ℕ → Set ℝ} {ζ : ℕ → ℝ} (hζ : Tendsto ζ atTop (𝓝 0))
-    (hE : ∀ n, (E n \ Icc (-(ζ n)) 0).Finite)
-    {eps qW C2 qD Ctime κ : ℝ} (heps : eps ≤ crossingWindowNeckAccuracy.{u}) (hC2 : 1 ≤ C2)
-    (hκ : 0 < κ)
-    (hW : ∀ k : ℕ, ∀ᶠ n in atTop, ∀ s ∈ Icc (-c k) 0, s ∉ E n → ∀ z : W k n,
-      (z : (X.obj n).M) ∈
-        riemannianClosedBallOf (X.obj n).metric (X.obj n).basepoint ((k + 1 : ℕ) : ℝ) →
-      qW < metricScalarAt (h k n s) z →
-      Nonempty (SpatialNeck (h k n s) eps z) ∨
-        (∃ w : W k n, Nonempty (SpatialNeck (h k n s) eps w) ∧
-          metricScalarAt (h k n s) z ≤ C2 * metricScalarAt (h k n s) w ∧
-          metricScalarAt (h k n s) w ≤ C2 * metricScalarAt (h k n s) z ∧
-          riemannianEDistOf (h k n s) z w <
-            ENNReal.ofReal (C2 / Real.sqrt (metricScalarAt (h k n s) z))) ∨
-        IsCompact (connectedComponent z))
-    (hderiv : ∀ k : ℕ, ∀ᶠ n in atTop, ∀ s ∈ Ioo (-τ k) 0, s ∉ E n →
-      ∀ z : W k n, qD < metricScalarAt (h k n s) z →
-        |derivWithin (fun v => metricScalarAt (h k n v) z) (Iic s) s| ≤
-          Ctime * metricScalarAt (h k n s) z ^ 2)
-    (hpar : (∀ t ∈ Ioc (-T) 0, RiemannianMetricComplete (G t)) →
-      Perelman.ParabolicallyKappaNoncollapsedBelowScale ({ base.metric := G } :
-        SolutionOn (I := I3) (M := P.M)
-          (RealTimeInterval.openClosed (-T) 0 0 ⟨neg_lt_zero.mpr hT, le_rfl⟩)) κ 1)
-    (happrox : ∀ A Dd : ℝ, ∃ C : ℝ, ∀ k : ℕ, ∀ τ ∈ Icc (-c k) 0, τ < 0 → ∀ᶠ n in atTop,
-      ∀ z x : W k n, metricScalarAt (h k n τ) z ≤ A →
-        riemannianEDistOf (h k n τ) z x < ENNReal.ofReal Dd →
-        metricScalarAt (h k n τ) x ≤ C) :
-    ∃ C : ℝ, ∀ t ∈ Ioc (-T) 0, ∀ x : P.M, metricScalarAt (G t) x ≤ C := by
-  exact Exists.imp (fun _ h => h.1) (harnack_window_limit_P6HK hf F Cd hcan hPc hconn hV hVF hφF
-    hWF hT hτ hcτ hcmono hcT hG0 hGsol hψ hconv hsol hQ hPhi hpinch hLip hζ hE heps hC2 hκ hW
-    hderiv hpar happrox)
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

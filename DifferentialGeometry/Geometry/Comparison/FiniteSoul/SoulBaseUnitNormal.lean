@@ -1,22 +1,6 @@
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalTubeLocal
 import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.Finite.ChartMetric
 
-/-!
-# Local unit normal fields of a codimension-one finite-order slice (lane CMS3-FLOW, BASE-2, G3)
-
-Design `docs/geometrization/chapter13/design-finite-soul-three-20261004.md` §3 "BASE" (the tube data for
-W-SUB over the unit normals of a `C^r` hypersurface).
-
-* `exists_local_unitNormal_field`: near every point of a `C^r` slice `S` of codimension one there is a
-  `C^(r−1)` field `ν` of `g`-unit vectors, normal to `S` along `S`, spanning the normal line:
-  every normal vector `v` based in the chart domain is `g(v, ν) ν`. In the slice chart, `ν` is
-  `dc⁻¹ (κ^{-1/2} N e)` with `e` spanning `D^⊥`, `N` the raise of `c^* g` and `κ = ⟪e, N e⟫`.
-* `exists_local_unitNormal_field_through`: the same field through a prescribed unit normal vector.
-* `unit_normal_eq_or_neg`: two unit normal vectors at the same point agree up to sign.
-* helpers: `contMDiffAt_smul_tube` (fibrewise scaling along a map into `TM`) and
-  `contMDiffAt_inner_field_tube` (the metric on two fields along a map).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -35,7 +19,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {G : Type*} [TopologicalSpace G] {J : ModelWithCorners ℝ F G}
   {X : Type*} [TopologicalSpace X] [ChartedSpace G X]
 
-/-- **Fibrewise scaling along a map into `TM`** is `C^m`. -/
 theorem contMDiffAt_smul_tube {m : ℕ∞ω} {φ : X → TangentBundle I M} {f : X → ℝ} {x : X}
     (hφ : ContMDiffAt J I.tangent m φ x) (hf : ContMDiffAt J 𝓘(ℝ, ℝ) m f x) :
     ContMDiffAt J I.tangent m (fun y => (⟨(φ y).proj, f y • (φ y).snd⟩ : TangentBundle I M)) x := by
@@ -49,7 +32,6 @@ theorem contMDiffAt_smul_tube {m : ℕ∞ω} {φ : X → TangentBundle I M} {f :
   filter_upwards [hbase] with y hy
   exact (e.linear ℝ hy).2 (f y) (φ y).snd
 
-/-- **The metric on two fields along a map** is `C^m` (`m ≤ n`). -/
 theorem contMDiffAt_inner_field_tube {n m : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) (hmn : m ≤ n)
     {b : X → M} {v w : (y : X) → TangentSpace I (b y)} {x : X}
@@ -76,13 +58,11 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 variable {r : ℕ∞}
 
 omit [FiniteDimensional ℝ E] in
-/-- The metric is symmetric and bilinear: `g(λ v, v) = λ g(v, v)` in the form used below. -/
 theorem inner_smul_self_left_tube {n : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) (x : M) (a : ℝ)
     (v w : TangentSpace I x) : g.inner x (a • v) w = a * g.inner x v w := by
   rw [map_smul, smul_apply, smul_eq_mul]
 
-/-- **Local unit normal fields of a codimension-one slice.** -/
 theorem exists_local_unitNormal_field
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r) {S : Set M} {d : ℕ} (hcodim : Module.finrank ℝ E = d + 1)
@@ -102,7 +82,6 @@ theorem exists_local_unitNormal_field
   have hmr : m ≤ (r : ℕ∞ω) := (le_add_of_nonneg_right zero_le_one).trans hm1
   obtain ⟨c, A, hA, hs₀c, hdimA, himage⟩ := hS s₀ hs₀
   set D : Submodule ℝ E := A.direction with hD
-  -- a unit generator of the normal line `D^⊥`
   have hDperp : Module.finrank ℝ Dᗮ = 1 := by
     have h := Submodule.finrank_add_finrank_orthogonal D
     rw [hdimA, hcodim] at h
@@ -137,7 +116,6 @@ theorem exists_local_unitNormal_field
     change b * ‖N y e‖ * ‖N y e‖ ≤ κ y at this
     exact (mul_pos (mul_pos hb hpos) hpos).trans_le this
   set a : E → E := fun y => (Real.sqrt (κ y))⁻¹ • N y e with ha
-  -- smoothness of the coefficient field on the chart target
   have hBc := contDiffOn_slicePullbackFinite g c hmn hm1
   have hNc := contDiffOn_normalRaiseFinite hBc hBco
   have hac : ContDiffOn ℝ m a c.target := by
@@ -170,7 +148,7 @@ theorem exists_local_unitNormal_field
       _ = 1 := by
         rw [← mul_assoc q⁻¹ q q, inv_mul_cancel₀ hs0, one_mul, inv_mul_cancel₀ hs0]
   refine ⟨c.source, c.open_source, hs₀c, ν, ?_, hunit, ?_, ?_⟩
-  · -- smoothness
+  ·
     intro x hx
     have hxt : c x ∈ c.target := c.toPartialEquiv.map_source hx
     have hcs : ContMDiffAt 𝓘(ℝ, E) I (r : ℕ∞ω) c.symm (c x) :=
@@ -183,7 +161,7 @@ theorem exists_local_unitNormal_field
     refine (h.congr_of_eventuallyEq ?_).contMDiffWithinAt
     filter_upwards [c.open_source.mem_nhds hx] with x' hx'
     exact tangentBundle_mk_eq (c.toPartialEquiv.left_inv hx').symm rfl
-  · -- normal along `S`
+  ·
     rintro x ⟨hx, hxS⟩
     refine ⟨hxS, fun w hw => ?_⟩
     have hxt : c x ∈ c.target := c.toPartialEquiv.map_source hx
@@ -205,7 +183,7 @@ theorem exists_local_unitNormal_field
     change g.inner x (ν x) w = 0
     rw [hw']
     exact h2
-  · -- the normal line is spanned by `ν`
+  ·
     intro v hv hvO
     set x : M := v.proj with hx
     have hxS : x ∈ S := hv.1
@@ -251,7 +229,6 @@ theorem exists_local_unitNormal_field
     rw [hcoef]
     exact hv'
 
-/-- **Two unit normal vectors at the same point agree up to sign** (codimension one). -/
 theorem unit_normal_eq_or_neg
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r) {S : Set M} {d : ℕ} (hcodim : Module.finrank ℝ E = d + 1)
@@ -287,7 +264,6 @@ theorem unit_normal_eq_or_neg
   · right; rw [hw', hv', ha1, hb1, neg_smul, neg_neg]
   · left; rw [hw', hv', ha1, hb1]
 
-/-- **A local unit normal field through a prescribed unit normal vector.** -/
 theorem exists_local_unitNormal_field_through
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r) {S : Set M} {d : ℕ} (hcodim : Module.finrank ℝ E = d + 1)

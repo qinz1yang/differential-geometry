@@ -5,7 +5,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Back
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open DifferentialGeometry.CheegerGromovCompactness
 open CanonicalNeighborhood
@@ -64,4 +64,4 @@ theorem exists_backward_slice_centers_with_curvDerivNorm_bounds
   intro i x hx
   exact curvDerivNorm_le_of_rescaled_distance_le F hF p (q i) x (htau i) hR (hq i) hx m
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

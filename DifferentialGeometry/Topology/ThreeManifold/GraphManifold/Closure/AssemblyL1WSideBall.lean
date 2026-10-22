@@ -1,34 +1,17 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyL1WSideRadial
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyL1WSideBallGerm
 
-/-!
-# Chapter-14 assembly, item L1, group G3b, step T3: the balls
-
-`PieceEmbedding.exists_ballReparam_eq_necks` (sub-statement T3′ of lane ASM-L1b): a ball with two
-necks (ball side `{τ ≤ 0}`, disjoint targets, opposite chart-free relative signs `ballNeckDetAmb`) is
-reparametrized, after compressing the ball sides of both necks by one profile `compress l a`, to
-agree with the compressed necks on the two cap regions, with the same image.
-
-Route: the germs `F_b = φ_b⁻¹ ∘ capMap b` (`exists_ballGerm`: the neck read in the ball, extended
-across the sphere) satisfy the hypotheses of the two-disk normalization G2
-(`exists_closedCell_diffeomorph_eqOn_two_boundary_disks`) with the stereographic disk charts from
-the opposite poles; G2 gives `D` with `D = F_b` near the two caps; the radial compression `T`
-(`radialCompressDiffeo`) moves the fixed-depth cap regions into that neighbourhood, and
-`β = ballCell ∘ D ∘ T`. The sign hypothesis of G2 is the product of the two `ballNeckDetAmb`
-times `-det(J⁻¹ ∘ d capMap false)²` (the cap `true` is the mirror image of the cap `false`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
 open scoped Manifold ContDiff Topology InnerProductSpace
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 local instance ballCharts_ASML1bT : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 2
@@ -39,9 +22,6 @@ local instance ballSmooth_ASML1bT : IsManifold (𝓡∂ 3) ∞ (ClosedCell 3) :=
 local instance fact_finrank_three_ASML1bT :
     Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 
-/-! ## Stereographic disks and the caps -/
-
-/-- The height of the inverse stereographic projection from the north pole, against the south pole. -/
 theorem inner_stereoNorth_symm_south (x : EuclideanSpace ℝ (Fin 2)) :
     ⟪((DifferentialGeometry.Topology.Handle.stereoChart northPole).symm x :
         EuclideanSpace ℝ (Fin 3)),
@@ -72,7 +52,6 @@ theorem stereoHeight_lt_iff {s t : ℝ} (hs : 0 ≤ s) (ht : 0 ≤ t) :
   · intro h
     nlinarith [mul_lt_mul'' h h hs hs]
 
-/-- The cap chart `false` of an inverse stereographic point from the north pole. -/
 theorem capMap_false_stereoNorth_symm (x : EuclideanSpace ℝ (Fin 2)) :
     capMap false ((DifferentialGeometry.Topology.Handle.stereoChart northPole).symm x :
       EuclideanSpace ℝ (Fin 3)) = (x, 0) := by
@@ -108,7 +87,6 @@ theorem stereoHeight_injective {s t : ℝ} (hs : 0 ≤ s) (ht : 0 ≤ t)
   have hsq : s ^ 2 = t ^ 2 := by nlinarith
   nlinarith [sq_nonneg (s - t), sq_nonneg (s + t)]
 
-/-- The north pole, as the inverse stereographic image of `0` from the south pole. -/
 theorem stereoSouth_symm_zero :
     (DifferentialGeometry.Topology.Handle.stereoChart southPole).symm 0 = northPole := by
   apply Subtype.ext
@@ -141,8 +119,6 @@ theorem mem_capSource_true_stereoSouth_symm {x : EuclideanSpace ℝ (Fin 2)} (hx
   have h3 : (‖x‖ ^ 2 - 4) / (‖x‖ ^ 2 + 4) < 0 := div_neg_of_neg_of_pos (by linarith) h1
   linarith
 
-/-- The cap chart `true` of an inverse stereographic point from the south pole lies on the sphere
-level and has the same stereographic radius. -/
 theorem capMap_true_stereoSouth_symm (x : EuclideanSpace ℝ (Fin 2)) :
     (capMap true ((DifferentialGeometry.Topology.Handle.stereoChart southPole).symm x :
       EuclideanSpace ℝ (Fin 3))).2 = 0 ∧
@@ -193,8 +169,6 @@ theorem capMap_true_stereoSouth_symm (x : EuclideanSpace ℝ (Fin 2)) :
     rw [h3, h2] at h1
     exact stereoHeight_injective (norm_nonneg _) (norm_nonneg _) h1.symm
 
-/-! ## Determinants -/
-
 theorem det_reflectThree :
     LinearMap.det (reflectThree.toLinearEquiv : EuclideanSpace ℝ (Fin 3) →ₗ[ℝ]
       EuclideanSpace ℝ (Fin 3)) = -1 := by
@@ -221,8 +195,6 @@ theorem northPole_mem_capSource : ((northPole : sphere (0 : EuclideanSpace ℝ (
   rw [real_inner_self_eq_norm_sq, norm_eq_of_mem_sphere]
   norm_num
 
-/-- The derivative of the cap chart `true` at the north pole is that of the cap chart `false` at
-the south pole after the reflection. -/
 theorem fderiv_capMap_true_north :
     fderiv ℝ (capMap true) ((northPole : sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :
       EuclideanSpace ℝ (Fin 3)) =
@@ -239,7 +211,6 @@ theorem fderiv_capMap_true_north :
   rw [capMap_true_eq_comp]
   exact h
 
-/-- The derivative of the cap chart `false` at the south pole is invertible. -/
 theorem bijective_fderiv_capMap_south :
     Bijective (fderiv ℝ (capMap false) ((southPole : sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :
       EuclideanSpace ℝ (Fin 3))) := by
@@ -289,9 +260,6 @@ theorem mfderiv_neckSymm_comp {q : EuclideanSpace ℝ (Fin 2) × ℝ} (hq : q �
   rw [hev.mfderiv_eq, mfderiv_id] at hc
   exact (congrArg (fun L => L v) hc).symm
 
-/-- **The derivative of the ball germ.** If `φ` is the neck read in the ball near `q`
-(`exists_ballGerm`), the determinant of `d(φ⁻¹)_q ∘ D` is `ballNeckDetAmb` times
-`det (J⁻¹ ∘ D)`. -/
 theorem det_fderiv_germSymm_comp
     (φ : PartialDiffeomorph 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) 𝓘(ℝ, EuclideanSpace ℝ (Fin 2) × ℝ)
       (EuclideanSpace ℝ (Fin 3)) (EuclideanSpace ℝ (Fin 2) × ℝ) ∞)
@@ -323,7 +291,6 @@ theorem det_fderiv_germSymm_comp
       filter_upwards [φ.open_target.mem_nhds hqt] with x hx
       exact φ.right_inv hx
     exact ((hA.comp q hM).congr_of_eventuallyEq hev.symm).unique (hasFDerivAt_id q)
-  -- the explicit inverse
   let DB := LinearEquiv.ofBijective (mfderiv (𝓡∂ 3) W.model B.map (e.symm y)).toLinearMap
     (B.mfderiv_bijective (e.symm y))
   let L₀ : (EuclideanSpace ℝ (Fin 2) × ℝ) →ₗ[ℝ] EuclideanSpace ℝ (Fin 3) :=
@@ -382,8 +349,6 @@ theorem det_fderiv_germSymm_comp
 
 end GermDet
 
-/-! ## Geometry of the cap regions -/
-
 theorem mem_thickening_ballSideBox {ε δ : ℝ} (hε : 0 ≤ ε) (hδ : 0 < δ)
     {x : EuclideanSpace ℝ (Fin 2)} (hx : ‖x‖ ≤ 1 + 2 * ε + δ / 2) :
     (x, (0 : ℝ)) ∈ thickening δ (closedNeckDomain ε ∩ {q | q.2 ≤ 0}) := by
@@ -403,8 +368,6 @@ theorem mem_thickening_ballSideBox {ε δ : ℝ} (hε : 0 ≤ ε) (hδ : 0 < δ)
       div_mul_cancel₀ _ hn.ne']
     exact max_lt (by linarith) hδ
 
-/-- A point of the cap region `b` is a positive multiple of a unit vector whose height against the
-pole `b` is the stereographic height of its cap coordinate. -/
 theorem exists_dir_of_mem_neckCapRegion {ε : ℝ} {b : Bool} {x : ClosedCell 3}
     (hx : x ∈ neckCapRegion ε b) :
     ∃ θ : sphere (0 : EuclideanSpace ℝ (Fin 3)) 1,
@@ -470,8 +433,6 @@ theorem stereoHeight_lt_one {r : ℝ} (hr : 0 < r) : (4 - r ^ 2) / (r ^ 2 + 4) <
 theorem stereoHeight_pos {r : ℝ} (hr : 0 ≤ r) (hr2 : r < 2) : 0 < (4 - r ^ 2) / (r ^ 2 + 4) :=
   div_pos (by nlinarith) (by positivity)
 
-/-- Points of the closed south cap `{a ≤ ⟪θ, south⟫}` are inverse stereographic images (from the
-north pole) of the closed disk of radius `r`, `a = (4 - r²)/(r² + 4)`. -/
 theorem exists_stereoNorth_of_cap {r : ℝ} (hr : 0 ≤ r) (θ : sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)
     (hθ : (4 - r ^ 2) / (r ^ 2 + 4) ≤ ⟪(θ : EuclideanSpace ℝ (Fin 3)),
       ((southPole : sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) : EuclideanSpace ℝ (Fin 3))⟫_ℝ) :
@@ -523,8 +484,6 @@ theorem exists_stereoSouth_of_cap {r : ℝ} (hr : 0 ≤ r) (θ : sphere (0 : Euc
   by_contra hlt
   exact (not_lt.mpr hθ) ((stereoHeight_lt_iff hr (norm_nonneg x)).mpr (not_le.mp hlt))
 
-/-! ## T3′ -/
-
 theorem monotone_compress {l a : ℝ} (hl : 0 < l) (ha : 0 ≤ a) : Monotone (compress l ha) := by
   apply StrictMono.monotone
   apply strictMono_of_deriv_pos
@@ -533,9 +492,6 @@ theorem monotone_compress {l a : ℝ} (hl : 0 < l) (ha : 0 ≤ a) : Monotone (co
   rw [hD.deriv]
   exact hd
 
-/-- After the radial compression with `compress l a (-2ε) = -δ/2`, a point of the cap region `b`
-lies within `δ` of the closed spherical cap `{a' ≤ ⟪θ, capPole b⟫}` (`a'` the stereographic height
-of a radius `≥ 1 + 2ε`). -/
 theorem radialCompress_mem_thickening_cap {ε l a r δ : ℝ} (hε' : ε ≤ 1 / 8) (hl : 0 < l)
     (ha : 0 ≤ a) (hla : l * (1 / 2 + a) ≤ 3 / 4) (hr : 1 + 2 * ε ≤ r) (hδ : 0 < δ)
     (hc : -(δ / 2) ≤ compress l ha (-(2 * ε))) {b : Bool} {x : ClosedCell 3}
@@ -610,10 +566,6 @@ private theorem exists_det_fderiv_germSymm_capMap {W : CompactCarrier.{u}} (B : 
   exact det_fderiv_germSymm_comp B e N φ h0φ h0N hy (hrel y hy hBy)
     (fderiv ℝ (capMap b) p)
 
-/-- **T3′ (balls).** A ball with two necks (ball side `{τ ≤ 0}`, disjoint targets, opposite
-chart-free relative signs) is reparametrized, after compressing the ball sides of the necks by the
-profile `compress l a`, to agree with the compressed necks on the two cap regions, with the same
-image. (The interior hypothesis `hint` of the frozen draft is not needed.) -/
 theorem PieceEmbedding.exists_ballReparam_eq_necks {W : CompactCarrier.{u}} (B : PieceEmbedding W)
     (e : B.Piece ≃ₘ⟮𝓡∂ 3, 𝓡∂ 3⟯ ClosedCell 3) {ε : ℝ} (hε : 0 < ε) (hε' : ε ≤ 1 / 8)
     (N : Bool → PartialDiffeomorph 𝓘(ℝ, EuclideanSpace ℝ (Fin 2) × ℝ) W.model
@@ -632,7 +584,6 @@ theorem PieceEmbedding.exists_ballReparam_eq_necks {W : CompactCarrier.{u}} (B :
         β x = N b ((capMap b (x : EuclideanSpace ℝ (Fin 3))).1,
           compress l ha (capMap b (x : EuclideanSpace ℝ (Fin 3))).2) := by
   classical
-  -- the ball side of the closed neck box
   set C : Set (EuclideanSpace ℝ (Fin 2) × ℝ) := closedNeckDomain ε ∩ {q | q.2 ≤ 0} with hCdef
   have hCc : IsCompact C :=
     (isCompact_closedNeckDomain ε).inter_right (isClosed_le continuous_snd continuous_const)
@@ -671,7 +622,6 @@ theorem PieceEmbedding.exists_ballReparam_eq_necks {W : CompactCarrier.{u}} (B :
   have hr₀pos : 0 < r₀ := by rw [hr₀def]; linarith only [hε, hδpos]
   have hkey : ∀ b (x : EuclideanSpace ℝ (Fin 2)), ‖x‖ ≤ R → (x, (0 : ℝ)) ∈ Ω b := fun b x hx =>
     hthick b (mem_thickening_ballSideBox hε.le hδpos hx)
-  -- the germs of the two caps
   let F : Bool → PartialDiffeomorph (𝓡 3) (𝓡 3) (EuclideanSpace ℝ (Fin 3))
       (EuclideanSpace ℝ (Fin 3)) ∞ := fun b =>
     (capPD b).trans (restrictNeck (φ b).symm (Ω b) (hΩ b))
@@ -683,7 +633,6 @@ theorem PieceEmbedding.exists_ballReparam_eq_necks {W : CompactCarrier.{u}} (B :
       exact ⟨hp, hq.2⟩
     · rintro ⟨hp, hq⟩
       exact ⟨hp, hΩt b hq, hq⟩
-  -- the disk charts of the sphere and the caps
   set a := (4 - r₀ ^ 2) / (r₀ ^ 2 + 4) with hadef
   have ha1 : -1 < a := stereoHeight_gt_neg_one r₀
   have ha2 : a < 1 := stereoHeight_lt_one hr₀pos
@@ -760,7 +709,6 @@ theorem PieceEmbedding.exists_ballReparam_eq_necks {W : CompactCarrier.{u}} (B :
     have h3 : (‖x‖ ^ 2 - 4) / (‖x‖ ^ 2 + 4) < 0 :=
       div_neg_of_neg_of_pos (by linarith only [h2]) h1
     linarith only [h3, ha0]
-  -- the end-disk points read in the cell
   have hcell : ∀ b p, p ∈ (F b).source → p ∈ sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 →
       ∃ y : ClosedCell 3, F b p = y.val ∧ ballCell B e y ∈ (N b).target := by
     intro b p hp hp1
@@ -786,7 +734,6 @@ theorem PieceEmbedding.exists_ballReparam_eq_necks {W : CompactCarrier.{u}} (B :
     have hyy : y₁ = y₀ := Subtype.ext (by rw [← hy₀, ← hy₁, heq])
     rw [hyy] at hN₁
     exact Set.disjoint_left.mp hdisj hN₀ hN₁
-  -- the orientation hypothesis of G2
   have hcap0 : capMap false ((southPole : sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :
       EuclideanSpace ℝ (Fin 3)) = 0 := by
     rw [← stereoNorth_symm_zero, capMap_false_stereoNorth_symm]
@@ -867,7 +814,6 @@ theorem PieceEmbedding.exists_ballReparam_eq_necks {W : CompactCarrier.{u}} (B :
       (by rw [hRdef]; linarith only [hε, hδpos]) hφ₀src hφ₁src hF₀ hF₁
       (hbd false) (hbd true) (hsd false) (hsd true) southPole ha1 ha2 hcap hφ₁cap hdisj' hori
       hK₁c hK₁φ
-  -- the compression
   set σ₀ : Set (EuclideanSpace ℝ (Fin 3)) := Subtype.val '' {θ : sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 |
       a ≤ ⟪(θ : EuclideanSpace ℝ (Fin 3)),
         ((southPole : sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) : EuclideanSpace ℝ (Fin 3))⟫_ℝ}
@@ -923,7 +869,6 @@ theorem PieceEmbedding.exists_ballReparam_eq_necks {W : CompactCarrier.{u}} (B :
     have hxn2 : 1 - 2 * ε < ‖(x : EuclideanSpace ℝ (Fin 3))‖ := hx.1
     have hthk := radialCompress_mem_thickening_cap hε' hδc ha' hla
       (show 1 + 2 * ε ≤ r₀ by rw [hr₀def]; linarith only [hδpos]) hδc hc2 hx
-    -- `T x` lies in the open set where `D` is the germ
     have hgerm : (T x : EuclideanSpace ℝ (Fin 3)) ∈ (F b).source ∧
         ((D (T x) : ClosedCell 3) : EuclideanSpace ℝ (Fin 3)) = F b (T x) := by
       cases b
@@ -954,4 +899,4 @@ theorem PieceEmbedding.exists_ballReparam_eq_necks {W : CompactCarrier.{u}} (B :
     change ballCell B e (D (T x)) = _
     rw [hDy, hBy]
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

@@ -3,22 +3,14 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.WeakEvent_S85
 
 set_option autoImplicit false
 
-/-!
-# CH12-S85 / G2b: the vector defect passes to the terminal metric of an incoming slab
-
-If the flow metrics `g_t` (restricted to the terminal regular open set) satisfy the vector defect
-`|2 t Ric(V,V) + g_t(V,V)| ≤ η g_t(V,V)` for `t ∈ [a', s)` at a point `z`, then the terminal limit metric
-`gbar` satisfies it at `z` with `t = s` (`TerminalMetricConverges` gives `C²` convergence at `z`).
--/
-
 noncomputable section
 
 open Set Filter Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
+  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
   DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff Topology
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -83,4 +75,4 @@ theorem terminal_defect_of_flow_defect_S85 {P : OrientedThreeStage.{u}} {a s : �
     exact sub_nonneg.mpr (hdef t ht)
   exact sub_nonneg.mp (ge_of_tendsto hF hnn)
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

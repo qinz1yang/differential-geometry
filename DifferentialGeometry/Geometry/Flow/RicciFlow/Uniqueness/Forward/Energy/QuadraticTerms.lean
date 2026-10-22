@@ -7,7 +7,7 @@ set_option autoImplicit false
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry.TensorMetric
   (metricDiffSq metricDiffSq_def traceNormSq_le)
@@ -600,4 +600,4 @@ theorem curvatureQuadraticCombination_difference_norm_sq_le (g₁ g₂ : SmoothR
     _ = 16 * K := by ring
     _ = _ := by rfl
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

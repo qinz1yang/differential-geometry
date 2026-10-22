@@ -1,10 +1,9 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientRoundPinchingRigidity
 
-
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Filter Set
 open DifferentialGeometry.Geometry
@@ -87,7 +86,6 @@ theorem backward_homothetic_einstein3
   convert hcoef v w using 1
   ring
 
-
 theorem ancient_sphericalSpaceFormFlow_of_backward_homothety
     (hdim : Module.finrank ℝ E = 3) (hconn : ConnectedSpace F.M)
     (hcompact : CompactSpace F.M) (g : SmoothRiemannianMetric I F.M)
@@ -137,4 +135,4 @@ theorem ancient_sphericalSpaceFormFlow_of_backward_homothety
   exact ancient_sphericalSpaceFormFlow_of_backward_pinching F hdim hconn hcompact
     htimes hc hcUpper hpositive hpinch
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

@@ -8,7 +8,7 @@ import DifferentialGeometry.Geometry.Metric.Family.TensorNorm
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle Set
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
@@ -39,7 +39,6 @@ private theorem exists_curvature_bound_on_closed_interval_of_innerProductSpace
       (D.regular_isOpen.mem_nhds (hreg hp.1))).contMDiffWithinAt
   have hgram := chartGramMatrix_joint_contMDiffOn S.family.metric (Icc a b) hmetric
   exact rm04SlabSup S.family.metric S.family.metric S.family.metric hgram hgram hgram
-
 
 end
 
@@ -98,4 +97,4 @@ theorem exists_curvature_bound_on_carrier_interval_of_isSolutionOn
     (le_abs_self _).trans (h.trans (le_max_left _ _))
   simpa only [SolutionFamily.rm04, metricRm04_apply, SolutionOn.family_metric] using hfin
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

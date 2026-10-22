@@ -1,7 +1,6 @@
 import DifferentialGeometry.Analysis.Parabolic.Harnack.LiYau
 import DifferentialGeometry.Analysis.Parabolic.Harnack.LiYauHarnack
 
-
 noncomputable section
 
 open Set Filter Bundle Manifold MeasureTheory DifferentialGeometry

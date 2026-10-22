@@ -1,27 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.Globalization
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.GraphIsotopy
 
-/-!
-# LC35: smooth radial graph isotopy
-
-Blueprint LC35 (master207A:21535). Let `Φ` be the product flow of LC46 (LC33) on the band
-`K = f⁻¹[a,b]` of `f`, with base level `Σ = f⁻¹(c)`, and let `h` be smooth near `Σ` with
-`a < h < b` on `Σ`. For `ρ ∈ (a,b)` the domain
-`D_h = {f ≤ a} ∪ {Φ (u - c) x : x ∈ Σ, a ≤ u ≤ h x}` is carried onto the sublevel `{f ≤ ρ}` by a
-smooth ambient isotopy whose support is one compact subset of `f⁻¹(a,b)`.
-
-The isotopy moves each point along its own flow line: with `R y = Φ (c - f y) y ∈ Σ` and the
-one-dimensional flow `φ` of `exists_real_flow_translating` (W3-F5b, `GraphIsotopy.lean`),
-`G t y = Φ (φ (t (ρ - h (R y))) (f y) - f y) y`. In product coordinates this is the graph-to-level
-isotopy `(x, u) ↦ (x, φ_{t(ρ - h x)} u)`.
-
-* `exists_band_graph_isotopy`: kernel form (globally smooth `f`, supplied product flow `Φ`).
-* `exists_band_graph_isotopy_of_contMDiffOn`: binding form for a function smooth only near its
-  band (the LC30 radial function), with the product flow of LC46/LC33.
-* `exists_band_sublevel_isotopy`: constant heights; all `{f ≤ ρ}`, `ρ ∈ (a,b)`, are smoothly
-  ambient isotopic.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -31,8 +10,6 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-/-- A strictly monotone map of `ℝ` fixing every point outside `[a', b']` maps `[a', b']` into
-itself. -/
 private theorem mem_Icc_of_strictMono_fix {ψ : ℝ → ℝ} (hψ : StrictMono ψ) {a' b' : ℝ}
     (hfix : ∀ u, u ∉ Icc a' b' → ψ u = u) {u : ℝ} (hu : u ∈ Icc a' b') : ψ u ∈ Icc a' b' := by
   constructor
@@ -53,7 +30,6 @@ private theorem mem_Icc_of_strictMono_fix {ψ : ℝ → ℝ} (hψ : StrictMono �
     have h3 : v < ψ u := by rw [hvdef]; linarith
     linarith
 
-/-- The translation region of the one-dimensional flow lies in its support interval. -/
 private theorem Icc_subset_of_translating {φ : ℝ → ℝ → ℝ} {a' b' m₁ m₂ : ℝ} (hm : m₁ < m₂)
     (hfix : ∀ s u, u ∉ Icc a' b' → φ s u = u)
     (htr : ∀ s u, u ∈ Icc m₁ m₂ → u + s ∈ Icc m₁ m₂ → φ s u = u + s) :
@@ -74,7 +50,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
-/-- LC35, kernel form. -/
 theorem exists_band_graph_isotopy {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {a b c ρ : ℝ}
     (hc : c ∈ Icc a b) (hρ : ρ ∈ Ioo a b) (hB : IsCompact (f ⁻¹' Icc a b))
     (Φ : ℝ → Diffeomorph I I M M ∞)
@@ -93,7 +68,6 @@ theorem exists_band_graph_isotopy {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, �
       G 1 '' ({x | f x ≤ a} ∪ {y | ∃ x, f x = c ∧ ∃ u ∈ Icc a (h x), y = Φ (u - c) x}) =
         {x | f x ≤ ρ} := by
   classical
-  -- The level `Σ = f⁻¹(c)` and the range of the heights.
   set Sg : Set M := f ⁻¹' {c} with hSgdef
   have hSgB : Sg ⊆ f ⁻¹' Icc a b := by
     intro x hx
@@ -142,7 +116,6 @@ theorem exists_band_graph_isotopy {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, �
     intro x hx
     have := hmem (h x) (mem_insert_of_mem ρ ⟨x, hx, rfl⟩)
     exact ⟨by linarith [this.1], by linarith [this.2]⟩
-  -- Flow-line bookkeeping on the band.
   let R : M → M := fun y => Φ (c - f y) y
   have hshift : ∀ y, f y ∈ Icc a b → ∀ s, f y + s ∈ Icc a b → f (Φ s y) = f y + s := by
     intro y hy s hs
@@ -171,7 +144,6 @@ theorem exists_band_graph_isotopy {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, �
     intro t y hy
     change Φ (φ (-(t * δ y)) (f y) - f y) y = y
     rw [hφfix _ _ hy, sub_self, hΦ0]
-  -- Inside the support interval: values and flow lines.
   have hin : ∀ s y, f y ∈ Icc a' b' →
       f (Φ (φ s (f y) - f y) y) = φ s (f y) ∧ R (Φ (φ s (f y) - f y) y) = R y ∧
         φ s (f y) ∈ Icc a' b' := by
@@ -210,7 +182,6 @@ theorem exists_band_graph_isotopy {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, �
       rw [hinv', ← hΦadd,
         show φ (-(t * δ y)) (f y) - f y + (f y - φ (-(t * δ y)) (f y)) = 0 by ring, hΦ0]
     · rw [hout1 t y hy, hout0 t y hy]
-  -- Smoothness.
   have hR : ContMDiff I I ∞ R :=
     hΦc.comp ((contMDiff_const.sub hf).prodMk contMDiff_id)
   have hφm : ContMDiff 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, ℝ) ∞ (fun p : ℝ × ℝ => φ p.1 p.2) := hφ.contMDiff
@@ -251,7 +222,6 @@ theorem exists_band_graph_isotopy {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, �
       right_inv := hG01 t
       contMDiff_toFun := hG0c.comp (contMDiff_const.prodMk contMDiff_id)
       contMDiff_invFun := hG1c.comp (contMDiff_const.prodMk contMDiff_id) }
-  -- Membership in `D_h`.
   set D : Set M := {x | f x ≤ a} ∪ {y | ∃ x, f x = c ∧ ∃ u ∈ Icc a (h x), y = Φ (u - c) x}
     with hDdef
   have hD : ∀ y, y ∈ D ↔ f y ≤ a ∨ (f y ∈ Icc a b ∧ f y ≤ h (R y)) := by
@@ -337,8 +307,6 @@ theorem exists_band_graph_isotopy {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, �
       rw [hG01]
       exact hz
 
-/-- LC35, last assertion: all sublevels `{f ≤ ρ}`, `ρ ∈ (a,b)`, are smoothly ambient isotopic
-(constant heights). -/
 theorem exists_band_sublevel_isotopy {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {a b c ρ ρ' : ℝ}
     (hc : c ∈ Icc a b) (hρ : ρ ∈ Ioo a b) (hρ' : ρ' ∈ Ioo a b)
     (hB : IsCompact (f ⁻¹' Icc a b)) (Φ : ℝ → Diffeomorph I I M M ∞)
@@ -379,10 +347,6 @@ section Binding
 
 variable [FiniteDimensional ℝ E] [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
 
-/-- LC35, binding form: `η` smooth only on an open `W ⊇ η⁻¹[a,b]` (the LC30 radial function),
-`Φ` a product flow for `η` as produced by LC46/LC33. The domain
-`D_h = {η ≤ a} ∪ {Φ (u - c) x : η x = c, a ≤ u ≤ h x}` is smoothly ambient isotopic to
-`{η ≤ ρ}` through diffeomorphisms supported in one compact subset of `η⁻¹(a,b)`. -/
 theorem exists_band_graph_isotopy_of_contMDiffOn {η : M → ℝ} (hη : Continuous η) {W : Set M}
     (hW : IsOpen W) (hηW : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ η W) {a b c ρ : ℝ} (hab : a < b)
     (hc : c ∈ Icc a b) (hρ : ρ ∈ Ioo a b) (hK : IsCompact (η ⁻¹' Icc a b))
@@ -430,8 +394,6 @@ theorem exists_band_graph_isotopy_of_contMDiffOn {η : M → ℝ} (hη : Continu
     ext y
     exact hle ρ (Ioo_subset_Icc_self hρ) y
 
-/-- LC35, last assertion, binding form: the sublevels `{η ≤ ρ}`, `ρ ∈ (a,b)`, of a radial
-function are smoothly ambient isotopic to one another. -/
 theorem exists_band_sublevel_isotopy_of_contMDiffOn {η : M → ℝ} (hη : Continuous η)
     {W : Set M} (hW : IsOpen W) (hηW : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ η W) {a b c ρ ρ' : ℝ}
     (hab : a < b) (hc : c ∈ Icc a b) (hρ : ρ ∈ Ioo a b) (hρ' : ρ' ∈ Ioo a b)

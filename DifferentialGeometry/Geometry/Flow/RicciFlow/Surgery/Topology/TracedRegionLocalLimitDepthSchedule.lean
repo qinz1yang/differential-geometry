@@ -10,7 +10,7 @@ open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open private ObservedHistory.isScaledSurvivorData
   ObservedHistory.exists_isScaledSurvivorData_of_isTracedRegion from
@@ -732,4 +732,4 @@ theorem exists_local_pointed_flow_limits_with_time_lipschitz_survivor_maps_of_de
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

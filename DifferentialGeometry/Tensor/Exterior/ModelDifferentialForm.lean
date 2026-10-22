@@ -1,6 +1,5 @@
 import DifferentialGeometry.Tensor.Exterior.Model
 
-
 noncomputable section
 
 open ContinuousAlternatingMap Set

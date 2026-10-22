@@ -156,7 +156,6 @@ theorem metricRm04StandardAt_lower_bound_on_range_of_riemannOp_sub_le
     _ ≤ metricRm04StandardAt g x (e u) (e v) (e v) (e u) := by
       nlinarith only [hsmall', hlow, herr']
 
-
 theorem metricRm04StandardAt_lower_bound_of_riemannOp_sub_le
     (g G : SmoothRiemannianMetric I M) (x : M) {delta R K c c' L : ℝ}
     (hdelta : 0 ≤ delta) (hc' : 0 ≤ c') (hL : 0 ≤ L)
@@ -221,7 +220,6 @@ theorem metricRm04StandardAt_lower_bound_on_range_of_small_metric_derivatives
     have hnonneg := metric_inner_self_nonneg G x u
     nlinarith [(abs_le.mp h).2]
   · nlinarith [mul_nonneg hε0 (show 0 ≤ 1 / 2 - ε by linarith)]
-
 
 end
 
@@ -413,7 +411,6 @@ theorem metricRm04_lt_mul_gram_of_curvature_null_pair
     nlinarith [mul_pos (sub_pos.mpr hc) hAB]
   exact hupper.trans_lt (hstrict.trans_le (mul_le_mul_of_nonneg_left hhalf hc0.le))
 
-
 theorem metricRm04_lt_mul_gram_product_vertical_of_small_metric_derivatives
     (h : SmoothRiemannianMetric I M)
     (g : SmoothRiemannianMetric (I.prod 𝓘(ℝ)) (M × ℝ)) (x : M × ℝ)
@@ -442,7 +439,6 @@ theorem metricRm04_lt_mul_gram_product_vertical_of_small_metric_derivatives
         rw [map_zero ((euclideanMetric (E := ℝ)).inner x.2)]
         rfl)).trans (zero_add _)
   · exact riemannOp_productReal_vertical_eq_zero h x (u, 0) (0, 1) 1
-
 
 end
 

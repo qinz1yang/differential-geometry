@@ -2,29 +2,6 @@ import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalFlowGradient
 import DifferentialGeometry.Geometry.Exponential.FiniteMetric.UniformNormalCharts
 import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.ShortSegment
 
-/-!
-# Transport of finite minimizing directions and of the LFR46.2 margin (lane CMS3-FLOW2, G4)
-
-LFR49 consumer item (b) (`build-logs/resume/state-LFR49.md`): LFR46.2's point margin
-`g(X, u) ≤ −1/4` must hold in the transported carrier of LFR47 against the carrier metric's FINITE
-minimizing directions. `finiteMinimizingDirectionsTo` reads the endpoint through `expMap`, so the
-transport needs "geodesics go to geodesics" under the `C^k` isometric identity transition. It is
-proved here METRICALLY, without a spray naturality computation:
-
-* `eq_expMap_of_segment`: a `C¹` unit-speed metric segment `c : [0, d] → M` (`d(c s, c t) = |s − t|`) of
-  a complete finite metric (order `≥ 3`) is the radial geodesic `t ↦ exp(t c'(0))`, `|c'(0)| = 1`.
-  Short pieces are radial geodesics by the short-segment lemma (`eq_expMap_of_short_segment`, uniform
-  radius on the compact image); their velocities are those of `c`; so the lift `(c, c')` is an
-  integral curve of the geodesic spray on `(0, d)` and ODE uniqueness glues the pieces.
-* `mfderiv_mem_finiteMinimizingDirectionsTo_of_isometry`: for a `C¹` distance-preserving map
-  `F : N → M` with `G = F^* g` (inner products through `dF`), `dF` maps `G`'s minimizing directions to
-  a set `T` into `g`'s minimizing directions to `F '' T` (the `G`-geodesic is a segment, its image is a
-  `C¹` unit-speed `g`-segment).
-* `inner_le_of_finiteMinimizingDirectionsTo_of_isometry`: the transported margin — a field `W` on
-  `N` with `dF W = X ∘ F` has margin `≤ −κ` against `G`'s minimizing directions to `{n}` wherever `X`
-  has it against `g`'s minimizing directions to `{F n}`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -50,7 +27,6 @@ variable {EN : Type*} [NormedAddCommGroup EN] [NormedSpace ℝ EN]
   {HN : Type*} [TopologicalSpace HN] {IN : ModelWithCorners ℝ EN HN}
   {N : Type*} [TopologicalSpace N] [ChartedSpace HN N]
 
-/-- A shift of the parameter keeps the velocity. -/
 theorem hasMFDerivAt_comp_add_transport {γ : ℝ → N} {a s : ℝ} {v : TangentSpace IN (γ (a + s))}
     (h : HasMFDerivAt 𝓘(ℝ, ℝ) IN γ (a + s) ((1 : ℝ →L[ℝ] ℝ).smulRight v)) :
     HasMFDerivAt 𝓘(ℝ, ℝ) IN (fun τ => γ (a + τ)) s ((1 : ℝ →L[ℝ] ℝ).smulRight v) := by
@@ -58,7 +34,6 @@ theorem hasMFDerivAt_comp_add_transport {γ : ℝ → N} {a s : ℝ} {v : Tangen
     hasMFDerivAt_iff_hasFDerivAt.mpr ((hasFDerivAt_id s).const_add a)
   exact (h.comp s hshift).congr_mfderiv (ContinuousLinearMap.ext fun x => rfl)
 
-/-- Two velocities of the same curve coincide. -/
 theorem eq_of_hasMFDerivAt_curve_transport {γ : ℝ → N} {s : ℝ} {v w : TangentSpace IN (γ s)}
     (hv : HasMFDerivAt 𝓘(ℝ, ℝ) IN γ s ((1 : ℝ →L[ℝ] ℝ).smulRight v))
     (hw : HasMFDerivAt 𝓘(ℝ, ℝ) IN γ s ((1 : ℝ →L[ℝ] ℝ).smulRight w)) : v = w := by
@@ -67,7 +42,6 @@ theorem eq_of_hasMFDerivAt_curve_transport {γ : ℝ → N} {s : ℝ} {v w : Tan
   change (1 : ℝ →L[ℝ] ℝ) 1 • v = (1 : ℝ →L[ℝ] ℝ) 1 • w at h1
   rwa [one_apply_eq_self, one_smul, one_smul] at h1
 
-/-- A point of `TN` is the pair of any base point equal to its projection and its vector. -/
 theorem mk_snd_eq_of_proj_eq_transport (p : TangentBundle IN N) {y : N} (h : p.proj = y) :
     (⟨y, p.snd⟩ : TangentBundle IN N) = p := by
   obtain ⟨a, b⟩ := p
@@ -76,7 +50,6 @@ theorem mk_snd_eq_of_proj_eq_transport (p : TangentBundle IN N) {y : N} (h : p.p
 
 end Curves
 
-/-- **A `C¹` unit-speed metric segment is the radial geodesic.** -/
 theorem eq_expMap_of_segment [NeZero (Module.finrank ℝ E)]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -97,7 +70,6 @@ theorem eq_expMap_of_segment [NeZero (Module.finrank ℝ E)]
       g.expMap (⟨x, τ • w⟩ : TangentBundle I M) =
         (g.geodesicFlow (⟨x, w⟩ : TangentBundle I M) τ).proj := fun x w τ =>
     g.expMap_smul_eq_proj_geodesicFlow hr1 x w τ (hdom _)
-  -- short pieces are radial geodesics
   have hloc : ∀ a ∈ Icc 0 d, a < d → ∃ ℓ > 0, a + ℓ ≤ d ∧ min (ρ / 2) (d - a) ≤ ℓ ∧ ∃ w : E,
       g.inner (c a) w w = 1 ∧ ∀ s ∈ Icc 0 ℓ, c (a + s) = g.expMap (⟨c a, s • w⟩ : TangentBundle I M) := by
     intro a ha had
@@ -112,7 +84,6 @@ theorem eq_expMap_of_segment [NeZero (Module.finrank ℝ E)]
         congr 1
         ring)
     exact ⟨ℓ, hℓ0, by linarith [min_le_right (ρ / 2) (d - a)], le_rfl, w, hw1, hw⟩
-  -- on a piece, the lift `(c, c')` is the geodesic flow
   have hvel : ∀ a ℓ, ∀ w : E, (∀ s ∈ Icc 0 ℓ, c (a + s) = g.expMap (⟨c a, s • w⟩ : TangentBundle I M)) →
       ∀ s ∈ Ioo 0 ℓ, (⟨c (a + s), c' (a + s)⟩ : TangentBundle I M) =
         g.geodesicFlow (⟨c a, w⟩ : TangentBundle I M) s := by
@@ -131,7 +102,6 @@ theorem eq_expMap_of_segment [NeZero (Module.finrank ℝ E)]
       eq_of_hasMFDerivAt_curve_transport (γ := fun τ => c (a + τ)) h1 h2'
     rw [← mk_snd_eq_of_proj_eq_transport (g.geodesicFlow (⟨c a, w⟩ : TangentBundle I M) s) hproj.symm]
     congr 1
-  -- the lift is an integral curve of the spray on `(0, d)`
   set Γ : ℝ → TangentBundle I M := fun t => ⟨c t, c' t⟩ with hΓ
   have hcurve : IsMIntegralCurveOn Γ g.geodesicSpray (Ioo 0 d) := by
     intro t ht
@@ -180,7 +150,6 @@ theorem eq_expMap_of_segment [NeZero (Module.finrank ℝ E)]
       congrArg TotalSpace.proj (heq ht)
     have h2 := h1.closure hcc hc2
     rwa [closure_Ioo hd.ne] at h2
-  -- the initial velocity, by one-sided uniqueness at `0`
   have hU : UniqueMDiffWithinAt 𝓘(ℝ, ℝ) (Ici (0 : ℝ)) 0 :=
     uniqueMDiffWithinAt_iff_uniqueDiffWithinAt.mpr (uniqueDiffWithinAt_Ici 0)
   have hA := (hc 0).hasMFDerivWithinAt (s := Ici 0)
@@ -208,8 +177,6 @@ variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [FiniteDimens
   {N : Type*} [MetricSpace N] [ChartedSpace H' N] [IsManifold I' ∞ N]
   [RiemannianBundle (fun x : N => TangentSpace I' x)] [IsRiemannianManifold I' N] [CompleteSpace N]
 
-/-- **A `C¹` isometry with pulled-back inner products maps finite minimizing directions to finite
-minimizing directions.** -/
 theorem mfderiv_mem_finiteMinimizingDirectionsTo_of_isometry
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -243,7 +210,7 @@ theorem mfderiv_mem_finiteMinimizingDirectionsTo_of_isometry
   have hγ : ∀ τ : ℝ, G.expMap (⟨y, τ • v⟩ : TangentBundle I' N) = (G.geodesicFlow p τ).proj :=
     fun τ => G.expMap_smul_eq_proj_geodesicFlow hr1' y v τ (hdomG _)
   rcases eq_or_lt_of_le (infDist_nonneg : 0 ≤ d) with hd0 | hdpos
-  · -- `d = 0`: `y ∈ T`
+  ·
     have hd0' : d = 0 := hd0.symm
     have hyT : y ∈ T := by
       have h := hvT
@@ -252,7 +219,7 @@ theorem mfderiv_mem_finiteMinimizingDirectionsTo_of_isometry
       exact h
     rw [hd0', zero_smul, g.expMap_zero (one_le_two.trans hr)]
     exact mem_image_of_mem F hyT
-  · -- the `G`-geodesic is a segment
+  ·
     set γ : ℝ → N := fun τ => (G.geodesicFlow p τ).proj with hγdef
     have hγ0 : γ 0 = y := by
       simp only [hγdef, G.geodesicFlow_zero hr1', hp]
@@ -284,7 +251,6 @@ theorem mfderiv_mem_finiteMinimizingDirectionsTo_of_isometry
       · rw [hle s hs t ht hst, abs_of_nonpos (sub_nonpos.mpr hst)]
         ring
       · rw [dist_comm, hle t ht s hs hts, abs_of_nonneg (sub_nonneg.mpr hts)]
-    -- its image is a `C¹` unit-speed `g`-segment
     set c : ℝ → M := fun τ => F (γ τ) with hcdef
     set c' : (τ : ℝ) → TangentSpace I (c τ) := fun τ =>
       mfderiv I' I F (γ τ) (G.geodesicFlow p τ).snd with hc'def
@@ -316,9 +282,6 @@ theorem mfderiv_mem_finiteMinimizingDirectionsTo_of_isometry
     rw [← hend]
     exact mem_image_of_mem F hγd
 
-/-- **The transported margin (LFR49 item (b), kernel).** If `dF W = X ∘ F` and `X` has margin `≤ −κ`
-against `g`'s minimizing directions to `{F n}` beyond distance `A`, then `W` has the same margin
-against `G`'s FINITE minimizing directions to `{n}`. -/
 theorem inner_le_of_finiteMinimizingDirectionsTo_of_isometry
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)

@@ -3,41 +3,16 @@ import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeCornerExitFCW
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeInteriorApplications
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainRemainderCircleApplications
 
-/-!
-# FDC03 on ZSP04's GIVEN `K₃, D₃`: EDP05's relative-interior inclusion (hint') is a theorem
-
-Lane S-FC-WRAP4, group G12 (suffix `_FCW`). Blueprint `master207B.tex`, FDC03 (B:7285–7365) and
-EDP05 (B:7040–7090). `fdc03_saturation_half_FCW` (group G6b) produces its OWN `K₃`, whereas the
-EDP05 / EDP06 lemmas (`edge_corner_exit_FCW`, `edp06_saturation_EFE`, the faces) are stated for a
-`K₃, D₃` carrying the five properties of `zsp04_D3_ZSP35`. This module states FDC03's saturation
-for such a GIVEN `K₃, D₃`:
-
-* `Gaf02ChainEJA.fdc03_hint_given_FCW` — (hint'): `int_{M₂} A ⊆ X₂°`, where `A = M₂ ∩ V ∩ W` is
-  the edge piece, `X₂° = {T < 4Δ} ∩ {∃ k, v_k(E) = R_k, |u_k(E)| < 4ΔR_k}` and `M₂ = M₁ ∖
-  int_{M₁} M^slim(K₃)`. Proof: `A ⊆ {T ≤ 4Δ}` (`vertical_eq_FDC`), and the witness part of `X₂°`
-  is `A`'s own. At a point `x` of `int_{M₂} A` with `T x = 4Δ`: if `x ∈ int M₂`, then
-  `x ∈ int (V ∩ W)` (`mem_relInterior_iff_of_mem_interior_EFC`) and EDP04's rank excludes a local
-  maximum of `T` (`height_lt_of_mem_interior_EFC`); if `x ∈ ∂M₂`, then `x` is in the edge source
-  (`mem_edgeSource_EFE`) and the regular horizontal–vertical corner of EDP05
-  (`edge_corner_exit_FCW`) puts points of `M₂ ⊆ A` with `T > 4Δ` in every neighbourhood of `x`.
-* `Gaf02ChainEJA.fdc03_saturation_given_FCW` — the saturation `M₃ = (π₁E)⁻¹(C₁) ∩ X₁`,
-  `C₁ = π₁E(M₃) ⊆ B₁` for the given `K₃, D₃`, with ONLY (hsat) (EDP06's saturation of `M₂ ∩ X₁`
-  by whole circle fibres, `edp06_saturation_EFE`) as hypothesis.
-
-READING (review 77, R13 / D77-3): everything is stated in the full-norm system of EDP02 (the sets
-`X₂`, `X₂°` use the full vector norm `|u_k|`); no claim is made for an axis-coordinate reading.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 open DifferentialGeometry.Topology
-open GC.Endpoint
+open DifferentialGeometry.Topology.ThreeManifold
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -64,8 +39,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
 
 namespace Gaf02ChainEJA
 
-/-- **EDP05's relative-interior inclusion (hint') for the given `K₃, D₃`** (see the module
-docstring). -/
 theorem fdc03_hint_given_FCW {cadj : ℝ}
     {P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM}
@@ -175,9 +148,6 @@ theorem fdc03_hint_given_FCW {cadj : ℝ}
         exact h
       exact absurd hyT (not_lt.mpr hTy)
 
-/-- **FDC03's saturation of the remainder for ZSP04's GIVEN `K₃, D₃`** (see the module
-docstring): (hint') is proved (`fdc03_hint_given_FCW`); the only hypothesis on the pieces is
-(hsat), EDP06's saturation of `M₂ ∩ X₁` by whole circle fibres of `π₁E`. -/
 theorem fdc03_saturation_given_FCW {cadj : ℝ}
     {P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM}

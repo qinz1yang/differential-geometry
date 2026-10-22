@@ -1,25 +1,7 @@
 import DifferentialGeometry.Topology.PiecewiseLinear.SimplexParametrisation
 import DifferentialGeometry.Topology.ThreeManifold.OrientationParity
 import DifferentialGeometry.Topology.ThreeManifold.TorusCut.Taming
--- P0-PORT: dg-ch15 `TangentOrientationSection` is a structure (ch5: an abbrev for
--- `ManifoldOrientation ThreeModel M 3`); the bridge `ofManifoldOrientation` lives here.
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ClosedOrientedStage
-/-!
-# Triangulations of oriented smooth 3-manifolds are orientable
-
-Step A5 of route A' in `docs/geometrization/handoffs/20261003-survey-r05-orientation-bridge.md`.
-Let `h : |K| ≃ₜ M` be a homeomorphism from a finite combinatorial 3-manifold onto a smooth
-3-manifold with a tangent orientation `o`. The sign `simplexSign o h r S` of a 3-simplex `S` is
-read off from the orientation parity of `h ∘ simplexParam r S` on the open standard simplex.
-That parity is constant there (`simplexSign_eq_at`). On the flattened bipyramid over a shared
-2-face, the parity of `h ∘ Φ` is constant, and the two affine charts change it by their
-determinant signs. So the signs of the two cofaces cancel against the boundary coefficients
-(`simplexSign_pair_cancel`), and `CoherentOrientation.ofPairCancel` gives a coherent orientation
-of `K`. In particular every combinatorial triangulation of a closed oriented smooth 3-manifold is
-orientable (`isTriangulationOrientable_carrier`). This discharges the orientation input of the
-compressing-disc criterion for the seam tori of a smooth torus assembly
-(`SmoothAssembly.incompressible_iff_isCompressingDisk`).
--/
 
 set_option autoImplicit false
 
@@ -28,7 +10,7 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Topology
 
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Topology.PiecewiseLinear
 
 universe u
@@ -166,7 +148,7 @@ end DifferentialGeometry.Topology.PiecewiseLinear
 
 namespace DifferentialGeometry.Topology
 
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Topology.PiecewiseLinear
 
 universe u
@@ -262,7 +244,7 @@ theorem isOrientable_of_homeomorph_tangentOrientation [FiniteDimensional ℝ E]
 
 end DifferentialGeometry.Topology
 
-namespace GC.Topology
+namespace DifferentialGeometry.Topology
 
 open DifferentialGeometry.Topology
 
@@ -272,15 +254,15 @@ theorem isTriangulationOrientable_carrier (P : ConnectedClosedOrientedManifold.{
     IsTriangulationOrientable P.Carrier := by
   intro N K _ hK ⟨h⟩
   exact isOrientable_of_homeomorph_tangentOrientation
-    (DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.TangentOrientationSection.ofManifoldOrientation
+    (DifferentialGeometry.RicciFlow.Surgery.Topology.TangentOrientationSection.ofManifoldOrientation
       P.orientation) hK h
 
-end GC.Topology
+end DifferentialGeometry.Topology
 
-namespace GC.Endpoint
+namespace DifferentialGeometry.Topology.ThreeManifold
 namespace SmoothAssembly
 
-open GC.Topology DifferentialGeometry.Topology
+open DifferentialGeometry.Topology DifferentialGeometry.Topology
 
 universe u
 
@@ -292,4 +274,4 @@ theorem incompressible_iff_isCompressingDisk (A : SmoothAssembly G)
   A.incompressible_iff_of_isTriangulationOrientable r (isTriangulationOrientable_carrier P)
 
 end SmoothAssembly
-end GC.Endpoint
+end DifferentialGeometry.Topology.ThreeManifold

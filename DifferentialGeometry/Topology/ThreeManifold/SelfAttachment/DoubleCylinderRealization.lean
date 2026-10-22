@@ -62,7 +62,6 @@ def ambientMappingTorusHomeomorph : M ≃ₜ SphereMappingTorus f :=
 
 end DifferentialGeometry.Topology.DoubleCylinder
 
-
 set_option autoImplicit false
 noncomputable section
 open Set Function

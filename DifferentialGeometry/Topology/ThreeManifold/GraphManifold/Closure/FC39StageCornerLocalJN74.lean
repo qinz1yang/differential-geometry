@@ -2,44 +2,22 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39Sta
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageTubes74
 import DifferentialGeometry.Geometry.Collapse.EdgeDisk.CornerRelativeInterior
 
-/-!
-# Draft 74, G7 (FDC03 corner model), step 2: the corner sign data from local primitives
-
-Lane S-JUNCTIONS2 (suffix `_JN74`). `exists_cornerRank_descended_of_local_JN74` builds the
-`CornerRank74` and `CornerDescended74` of an endpoint `e` from
-
-* the descent patch `CornerDescent74 F G e` (D74-14 layer 1; S-EDP-FDC4 G10),
-* a point of the rim fibre and the descended face equation `b` with `db(e) ≠ 0` (EDP05),
-* ONE open set `N` of the circle domain containing the WHOLE rim fibre, inside the edge source and
-  the residual buffer, on which: `h_F = b ∘ q₁`; `M₂ = {h_F ≥ 0}` (EDP05 / ZSP05 local `M₂`);
-  `M^edge = {h_F ≥ 0, T ≤ 0}` (FDC02's set equality with `C₂ = {b ≥ 0}` near the endpoint); the
-  component of `e` is `{b ≥ 0}` near `e`.
-
-The rank is DERIVED (`cornerRank_surjective_JN74`), the vertex side of the sign model is structural
-(`SlimPiecesV2.vertexSide_JN74`), the edge side follows from the primitives, and the region side
-`R ⇔ {x ≥ 0, y ≥ 0}` from FDC03's corner kernel (`fdc03_relInterior_of_wholeCornerTube_EFC`: R0
-chart `(T̄, h̄)`, open circle projection, closed circle projection, whole-tube shrinking) and the
-comparison of relative interiors in the open circle domain.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open DifferentialGeometry.Geometry.Collapse.EdgeDisk
 open Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
 
-/-- The relative interior in an open subset is the relative interior in the ambient space, at
-points of the open subset. -/
 theorem relInt_open_JN74 {X : Type*} [TopologicalSpace X] {Q : TopologicalSpace.Opens X}
     {M Ed : Set X} {x : Q} :
     (x : X) ∈ relInt M Ed ↔
@@ -55,8 +33,6 @@ theorem relInt_open_JN74 {X : Type*} [TopologicalSpace X] {Q : TopologicalSpace.
     rintro _ ⟨⟨y, hy, rfl⟩, hyM⟩
     exact hO'E ⟨hy, hyM⟩
 
-/-- **Corner rank and descended data of an endpoint from local primitives** (see the module
-docstring for the list of primitives). -/
 theorem exists_cornerRank_descended_of_local_JN74 {A : SmoothStageGeometry74 W E}
     {D : StageCutChoice74 A} {R : StageCutRows74 A D} {F : JunctionFaceFacts74 A D R}
     {G : JunctionRimFacts74 A D R} (e : R.edge.EdgeEnd) (d : CornerDescent74 F G e)
@@ -141,4 +117,4 @@ theorem exists_cornerRank_descended_of_local_JN74 {A : SmoothStageGeometry74 W E
       descended_regular := hbreg
       descended_eq := fun x hx => hNeq x hx.1 }
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

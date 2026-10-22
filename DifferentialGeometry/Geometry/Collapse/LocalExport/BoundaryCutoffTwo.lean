@@ -1,31 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCutoffOne
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainChoice
 
-/-!
-# BCG03: CFS22's slim cutoff `ψ₂` of the boundary chain, bound to the actual map (lane BAUG-PSI)
-
-Part (a) of target A2-mk, second half: the third component of `BoundaryGaf02Chain.cutoff_bindings`
-on the ACTUAL slot (`actualSlotsV2_BAUGD`, cutoff `ψ₂ = cutoffTwo_BAUGD`, CFS22's uniform one-axis
-cutoff on the slim blocks of `H^∂`, `ℓ = 10⁵Δ`), stated — as on the closed side
-(`gaf02_stageThree_cutoff`) — for ANY map `f` with `‖f − F_∂‖ ≤ (4κ/5)ρ` and the zero-marker clause,
-at the actual augmented map `F_∂` on the WHOLE original carrier `W` (kernel `cfs22_row`).
-
-* FC27 (slim) on a regional slim centre: `SlimCentreOn.cutoff_eq_one_of_abs_coord_le_BAUGP2`
-  (plateau `|η_j| ≤ 8·10⁵Δ` on `B(j, 10⁶Δρ_j)`), `SlimCentreOn.abs_coord_le_of_mem_tsupport_BAUGP2`
-  (`|η_j| ≤ 89·10⁴Δ` on the closed support) — the closed `SlimCentre` lemmas with the carrier's own
-  completeness;
-* the slim blocks of `F_∂` on `W`: `slimCutoffW_BAUGP2`, `slimCoordW_BAUGP2` (zero extensions),
-  `slimBlock_boundaryOriginalMap_BAUGP2`, the count `slim_count_BAUGP2` (the slim family's own
-  `multiplicity`), the comparability `slim_scale_comparable_BAUGP2`, the plateau
-  `slimCutoffW_eq_one_BAUGP2`;
-* **`cutoffTwo_binding_BAUGP2`** (the chain's `cutoff_bindings.2.2` verbatim with `f` for the stage
-  input, at every `b_cut ≥ b₂`);
-* consumer **`boundaryChain_choice_cutoffs_BAUGP2`**: BAUG-D's CHOICE `boundaryChain_choice_BAUGD`
-  at `b_cut = max(b₀, b₁, b₂)` and `κ = cutoffKappa_BAUGP2`; on every supply with the six register
-  premises the three cutoff bindings hold for any stage inputs with value errors `< c₀ρ`, `< c₁ρ`
-  and the zero-marker clause (part (b)).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -33,8 +8,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 
@@ -59,8 +34,6 @@ namespace SlimCentreOn
 
 variable {β₁ Δ σs : ℝ} {K : ℕ} {j : X}
 
-/-- FC27 (slim) on a regional slim centre: the cutoff is one where `|η_j| ≤ 8·10⁵Δ` in
-`B(j, 10⁶Δρ(j))`. -/
 theorem cutoff_eq_one_of_abs_coord_le_BAUGP2 (c : SlimCentreOn X g hmetric ρ hρ β₁ Δ σs K j)
     {x : X} (hx : x ∈ ball j (10 ^ 6 * Δ * ρ j)) (hc : |c.coord_BCG2 x| ≤ 8 * 10 ^ 5 * Δ) :
     c.cutoff_BCNT x = 1 := by
@@ -77,8 +50,6 @@ theorem cutoff_eq_one_of_abs_coord_le_BAUGP2 (c : SlimCentreOn X g hmetric ρ h�
   let kR : CompleteSpace X := (mX.rescale_completeSpace_iff (ρ j)⁻¹ (inv_pos.mpr (hρ j))).mpr hMc
   exact P.cutoff_eq_one x hd hc
 
-/-- FC27 (slim) on a regional slim centre: on the closed support of the cutoff
-`|η_j| ≤ 89·10⁴Δ`. -/
 theorem abs_coord_le_of_mem_tsupport_BAUGP2 (c : SlimCentreOn X g hmetric ρ hρ β₁ Δ σs K j)
     {x : X} (hx : x ∈ tsupport c.cutoff_BCNT) : |c.coord_BCG2 x| ≤ 89 * 10 ^ 4 * Δ := by
   let P := c.packet
@@ -111,22 +82,17 @@ namespace BoundarySupplyCore
 variable (S : BoundarySupplyCore K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
   ζ Λz W g δn n B oM)
 
-/-! ### The slim blocks of `F_∂` on `W` -/
-
-/-- The slim cutoff `ζ_j` on `W` (zero extension from `W°`). -/
 def slimCutoffW_BAUGP2 (j : S.SlimIdx_BAUGD) : W.Carrier → ℝ :=
   letI := inducedMetricSpace S.completion.metric
   letI := S.completion.complete
   Subtype.val.extend (S.family.slim.cutoff_BCNT j.1) 0
 
-/-- The slim coordinate `η_j` on the axis of `ℝ²`, on `W` (zero extension from `W°`). -/
 def slimCoordW_BAUGP2 (j : S.SlimIdx_BAUGD) : W.Carrier → ℝ² :=
   letI := inducedMetricSpace S.completion.metric
   letI := S.completion.complete
   Subtype.val.extend (fun x => planeAxis
     ((S.family.slim.centre j.1 ((Set.Finite.mem_toFinset _).mp j.2)).coord_BCG2 x)) 0
 
-/-- The slim chart domain `B(j, 10⁶Δρ_j)` (in `d_ĝ`) as a subset of `W`. -/
 def slimDomW_BAUGP2 (j : S.SlimIdx_BAUGD) : Set W.Carrier :=
   letI := inducedMetricSpace S.completion.metric
   Subtype.val '' ball j.1 (1000000 * Δ * S.rho j.1)
@@ -157,7 +123,6 @@ theorem slimCoordW_of_notMem_BAUGP2 (j : S.SlimIdx_BAUGD) {p : W.Carrier}
   rw [Function.extend_apply' _ _ _ hp]
   rfl
 
-/-- The slim reference coordinate is the slim block coordinate on `W°`. -/
 theorem slimEta_eq_coord_BAUGP2 (j : S.SlimIdx_BAUGD) (q : W.pieceInterior ⊤) :
     S.slimEta_BIF j.1 q =
       (letI := inducedMetricSpace S.completion.metric
@@ -168,13 +133,10 @@ theorem slimEta_eq_coord_BAUGP2 (j : S.SlimIdx_BAUGD) (q : W.pieceInterior ⊤) 
   have hj := (Set.Finite.mem_toFinset _).mp j.2
   simp only [slimEta_BIF, hj, ↓reduceDIte]
 
-/-- `‖η_j‖ = |slimEta_j|` at an interior point. -/
 theorem norm_slimCoordW_val_BAUGP2 (j : S.SlimIdx_BAUGD) (q : W.pieceInterior ⊤) :
     ‖S.slimCoordW_BAUGP2 j q.val‖ = |S.slimEta_BIF j.1 q| := by
   rw [S.slimCoordW_val_BAUGP2, norm_planeAxis, S.slimEta_eq_coord_BAUGP2]
 
-/-- **The slim blocks of `F_∂` on `W`**: `u_j(F_∂ p) = (ρ_j ζ_j(p)) • η_j(p)` and
-`v_j(F_∂ p) = ρ_j ζ_j(p)` (both zero at boundary points). -/
 theorem slimBlock_boundaryOriginalMap_BAUGP2 (j : S.SlimIdx_BAUGD) (p : W.Carrier) :
     S.slimVector_BAUGD j (S.boundaryOriginalMap p) =
         (S.rho j.1 * S.slimCutoffW_BAUGP2 j p) • S.slimCoordW_BAUGP2 j p ∧
@@ -199,7 +161,6 @@ theorem slimBlock_boundaryOriginalMap_BAUGP2 (j : S.SlimIdx_BAUGD) (p : W.Carrie
       blockMarkerCLM_apply, hslot, Pi.zero_apply, mul_zero, zero_smul]
     exact ⟨rfl, rfl⟩
 
-/-- A point of the closed support of a slim cutoff lies in `B(j, 10⁶Δρ_j)`. -/
 theorem mem_ball_of_mem_tsupport_slim_BAUGP2 (hΔ : 0 < Δ) (j : S.SlimIdx_BAUGD)
     {q : W.pieceInterior ⊤}
     (hq : q ∈ (letI := inducedMetricSpace S.completion.metric
@@ -217,7 +178,6 @@ theorem mem_ball_of_mem_tsupport_slim_BAUGP2 (hΔ : 0 < Δ) (j : S.SlimIdx_BAUGD
     nlinarith
   exact h.trans_lt hlt
 
-/-- The slim cutoff vanishes off its chart domain. -/
 theorem slimCutoffW_eq_zero_BAUGP2 (hΔ : 0 < Δ) (j : S.SlimIdx_BAUGD) (p : W.Carrier)
     (hp : p ∉ S.slimDomW_BAUGP2 j) : S.slimCutoffW_BAUGP2 j p = 0 := by
   let _ := inducedMetricSpace S.completion.metric
@@ -229,7 +189,6 @@ theorem slimCutoffW_eq_zero_BAUGP2 (hΔ : 0 < Δ) (j : S.SlimIdx_BAUGD) (p : W.C
     exact hp ⟨q, S.mem_ball_of_mem_tsupport_slim_BAUGP2 hΔ j (subset_tsupport _ h), rfl⟩
   · exact S.slimCutoffW_of_notMem_BAUGP2 j hq
 
-/-- The slim cutoffs on `W` take values in `[0, 1]`. -/
 theorem slimCutoffW_mem_Icc_BAUGP2 (j : S.SlimIdx_BAUGD) (p : W.Carrier) :
     S.slimCutoffW_BAUGP2 j p ∈ Icc (0 : ℝ) 1 := by
   let _ := inducedMetricSpace S.completion.metric
@@ -243,8 +202,6 @@ theorem slimCutoffW_mem_Icc_BAUGP2 (j : S.SlimIdx_BAUGD) (p : W.Carrier) :
   · rw [S.slimCutoffW_of_notMem_BAUGP2 j hq]
     exact ⟨le_rfl, zero_le_one⟩
 
-/-- **The slim count**: at every point of `W` at most `N₂` slim cutoffs are positive (the family's
-own `multiplicity` field). -/
 theorem slim_count_BAUGP2 (hΔ : 0 < Δ) (p : W.Carrier) :
     (Finset.univ.filter fun j : S.SlimIdx_BAUGD => 0 < S.slimCutoffW_BAUGP2 j p).card ≤
       slimCount_BAUGP2 := by
@@ -285,8 +242,6 @@ theorem slim_count_BAUGP2 (hΔ : 0 < Δ) (p : W.Carrier) :
     exact_mod_cast this
   exact Nat.le_floor (hcard.trans hM)
 
-/-- **Comparability on the slim supports**: `ζ_j(p) > 0 ⟹ 3ρ_j/4 ≤ ρ(p) ≤ 5ρ_j/4` and
-`‖η_j(p)‖ ≤ 9·10⁵Δ`. -/
 theorem slim_scale_comparable_BAUGP2 (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ)
     (hΛΔ : 1000000 * Δ * Λ < 1 / 100000) (hV : 0 ≤ V) (hβ1 : 0 < β 1) (hb : 0 < b)
     (j : S.SlimIdx_BAUGD) (p : W.Carrier) (hpos : 0 < S.slimCutoffW_BAUGP2 j p) :
@@ -315,7 +270,6 @@ theorem slim_scale_comparable_BAUGP2 (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ)
   rw [S.slimCoordW_val_BAUGP2, norm_planeAxis]
   linarith
 
-/-- **The slim plateau**: on the chart domain, `‖η_j‖ < 6·10⁵Δ ⟹ ζ_j = 1`. -/
 theorem slimCutoffW_eq_one_BAUGP2 (hΔ : 0 < Δ) (j : S.SlimIdx_BAUGD) (p : W.Carrier)
     (hp : p ∈ S.slimDomW_BAUGP2 j) (hη : ‖S.slimCoordW_BAUGP2 j p‖ < 6 * (10 ^ 5 * Δ)) :
     S.slimCutoffW_BAUGP2 j p = 1 := by
@@ -337,8 +291,6 @@ namespace BoundarySupply
 variable (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
   θ W g δn n B oM)
 
-/-- **`ψ₂` bound to the actual map** (CFS22 on the actual slim blocks of `F_∂`, `ℓ = 10⁵Δ`; the
-chain's `cutoff_bindings.2.2` verbatim with `f` for the stage input, at every `b_cut ≥ b₂`). -/
 theorem cutoffTwo_binding_BAUGP2 (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ)
     (hΛΔ : 1000000 * Δ * Λ < 1 / 100000) (hV : 0 ≤ V) (hβ1 : 0 < β 1) (hb : 0 < b)
     (f : W.Carrier → BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count))
@@ -400,12 +352,6 @@ theorem cutoffTwo_binding_BAUGP2 (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ)
 
 end BoundarySupply
 
-/-- **Consumer under BAUG-D's CHOICE**: with `b_cut = max(b₀, b₁, b₂)` and `κ = cutoffKappa_BAUGP2`
-the numbers are chosen once (the `numbers` clause of `BoundaryGaf02Chain` for every `c_w ≥ 0`,
-`c₂ < c_adj`); then on EVERY supply with the six register premises the three cutoff bindings hold:
-`ψ₀` at `F_∂`, `ψ₁` for any stage input with value error `< c₀ρ` and the `edgeB` zero-marker clause,
-`ψ₂` for any stage input with value error `< c₁ρ` and the slim zero-marker clause (derivative
-budgets `≤ b_cut/ρ` along the segments from `F_∂`). -/
 theorem boundaryChain_choice_cutoffs_BAUGP2 (Kj : ℕ) {cadj L₀ : ℝ} (hcadj : 0 < cadj)
     (hL : 0 ≤ L₀) :
     ∃ (Ξ c Sg eg : Fin 3 → ℝ),

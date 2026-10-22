@@ -1,10 +1,10 @@
 import DifferentialGeometry.Geometry.Connection.LeviCivita.Variation.RicciCoord
+
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
 noncomputable section
-
 
 namespace DifferentialGeometry.Geometry.Connection
 
@@ -129,7 +129,6 @@ theorem gammaTraceCovVar
           rw [hsum_half]
           ring
 
-
 def scalarFirstVarCoordAt
     (f : Real -> M -> Real) (h : M -> Real)
     (timeSet : Set Real) (base : Real) (x0 : M) : Prop :=
@@ -139,7 +138,6 @@ def scalarFirstVarCoordAt
       (scalarCoordDerivAt (I := I) h x0 p)
       timeSet
       base
-
 
 def scalarSecondVarCoordAt
     (f : Real -> M -> Real) (h : M -> Real)

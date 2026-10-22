@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.GraphicalCurveShortening.Adapter
 import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.AddCircleShiftedCoefficients
+
 noncomputable section
 open scoped Manifold ContDiff
 namespace DifferentialGeometry.Analysis.Parabolic.QuasiLinear

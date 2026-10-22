@@ -8,11 +8,11 @@ import Mathlib.Algebra.Order.Floor.Semiring
 set_option autoImplicit false
 noncomputable section
 open Set DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff NNReal ENNReal Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 universe u
 
 private theorem floor_div_lt_floor_div_of_two_mul_le {K R R' : Real}
@@ -39,8 +39,6 @@ private theorem floor_div_lt_floor_div_of_two_mul_le {K R R' : Real}
     linarith
   omega
 
-/-- The spatial canonical witness and the actual one-sided scalar time bound.
-The time bound is required only at positive stage age below the observation horizon. -/
 def HasSpatialCanonicalTimeControl
     (H : ObservedHistory.{u}) (eps C1 C2 : ℝ) (Ctime : ℝ≥0)
     (v : Icc (0 : ℝ) H.horizon) (z : (H.stageAt v).Carrier) : Prop :=
@@ -132,7 +130,6 @@ private theorem select_localized_time_control
       by_contra hnot
       exact hex ⟨v, hav, hvs, z, htime', hdist', hfour, hnot⟩
 
-/-- Finite moving-seed selection for the full produced spatial and time predicate. -/
 theorem exists_localized_canonical_time_control_point_selection
     (H : ObservedHistory.{u}) (q : CutoffParameters)
     {eps C1 C2 C1' C2' : ℝ} (hC1 : C1 ≤ C1') (hC2 : C2 ≤ C2')
@@ -198,7 +195,6 @@ theorem exists_localized_canonical_time_control_point_selection
     riemannianEDistOf (H.stageMetric (H.activeStage v) v)
       (seedTrace.point (H.activeStage v) (H.activeStage_mono hav)
         (H.activeStage_mono hvT)) z
-  -- Only bad points need the global ceiling. It is used solely for termination.
   have hceiling (v : Icc (0 : ℝ) H.horizon) (hvT : v ≤ T)
       (z : (H.stageAt v).Carrier) (hb : ¬ Good v z) : R v z ≤ K := by
     have hlocal : R v z ≤ (q.neckRadius v ^ 2)⁻¹ := by
@@ -217,8 +213,6 @@ theorem exists_localized_canonical_time_control_point_selection
     have hsq : q.neckRadius T ^ 2 ≤ q.neckRadius v ^ 2 := by
       nlinarith only [hrad, hrv, hrT]
     exact hlocal.trans ((inv_le_inv₀ (sq_pos_of_pos hrv) (sq_pos_of_pos hrT)).mpr hsq)
-  -- Strong induction is the existing floor-descent proof, with the same trace
-  -- and both quantitative debts retained at every recursive choice.
   have hselect := select_localized_time_control
     (fun v : Icc (0 : ℝ) H.horizon => (v : ℝ))
     (fun v : Icc (0 : ℝ) H.horizon => (H.stageAt v).Carrier)
@@ -254,4 +248,4 @@ theorem exists_localized_canonical_time_control_point_selection
       ((ENNReal.ofReal_lt_ofReal_iff (by positivity)).mpr (by nlinarith only [hr]))
   · simpa only [R, Good, d] using hgood
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

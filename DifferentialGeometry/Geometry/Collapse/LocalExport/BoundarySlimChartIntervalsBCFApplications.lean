@@ -1,16 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimChartIntervalsBCF
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimAtlasBCF
 
-/-!
-# Consumers of BCF01 G1a: the composed producer G1 and the face identities (lane S-BCF134c)
-
-* `exists_boundaryCompactSlimChoiceV2_BCF01` (v3.1 §G G1, composed): G1a at the graph atlas of `B₃`
-  from `WF` (`slimBase_graphAtlas_BCF`), then G1b (`exists_compactSlimChoiceV2_of_intervals_BCF01`):
-  a compact slim choice on every enhanced chain with whole-fibre layer and actual zero domains;
-* `exists_boundaryCompactSlimChoiceV2_faces_BCF01`: the same choice together with G3's three face
-  identities for ITS slim piece and `M₂` (`bcf01_faces_BCF01`, on the arc form's `K₃`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -18,8 +8,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -48,8 +38,6 @@ namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-/-- **G1 BCF01 producer, composed** (v3.1 §G; numerical premises of F4c / F5 / F5z, named revision
-v3.2): a compact slim choice, from G1a over `B₃`'s own graph atlas and G1b. -/
 theorem exists_boundaryCompactSlimChoiceV2_BCF01 {Bs : BoundaryGaf02BasesV2 C.toChain}
     (WF : BoundaryWholeFiberSpecV2 C.toChain Bs) (Z : BoundaryActualZeroDomains_BIFc C.toChain Bs)
     {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
@@ -61,8 +49,6 @@ theorem exists_boundaryCompactSlimChoiceV2_BCF01 {Bs : BoundaryGaf02BasesV2 C.to
   obtain ⟨Kc, -, -⟩ := exists_compactSlimChoiceV2_of_intervals_BCF01 WF Ki
   exact ⟨Kc⟩
 
-/-- **G1 and G3 together**: a compact slim choice whose slim piece and `M₂` satisfy BCF01's three
-face identities (`S ∩ M₂ = ∂S \ ∂M₁`, `∂M₂ = (∂M₁ \ S) ∪ (∂S \ ∂M₁)`, and their disjointness). -/
 theorem exists_boundaryCompactSlimChoiceV2_faces_BCF01 {Bs : BoundaryGaf02BasesV2 C.toChain}
     (WF : BoundaryWholeFiberSpecV2 C.toChain Bs) (Z : BoundaryActualZeroDomains_BIFc C.toChain Bs)
     {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)

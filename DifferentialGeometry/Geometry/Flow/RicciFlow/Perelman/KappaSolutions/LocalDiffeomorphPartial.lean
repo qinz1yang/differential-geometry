@@ -7,7 +7,7 @@ noncomputable section
 open Filter Manifold Set Topology
 open scoped ContDiff Manifold _root_.Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -46,20 +46,17 @@ def partialDiffeomorphOfInjectiveLocalDiffeomorph (f : M → N)
   have hInv := Ψ.contMDiffOn_invFun.contMDiffAt (Ψ.open_target.mem_nhds htarget)
   exact (hInv.congr_of_eventuallyEq heq).contMDiffWithinAt
 
-
 @[simp] theorem partialDiffeomorphOfInjectiveLocalDiffeomorph_apply (f : M → N)
     (hf : IsLocalDiffeomorph I J ∞ f) (hinj : Function.Injective f) (x : M) :
     partialDiffeomorphOfInjectiveLocalDiffeomorph f hf hinj x = f x := rfl
 
-
 @[simp] theorem partialDiffeomorphOfInjectiveLocalDiffeomorph_source (f : M → N)
     (hf : IsLocalDiffeomorph I J ∞ f) (hinj : Function.Injective f) :
     (partialDiffeomorphOfInjectiveLocalDiffeomorph f hf hinj).source = univ := rfl
-
 
 @[simp] theorem partialDiffeomorphOfInjectiveLocalDiffeomorph_target (f : M → N)
     (hf : IsLocalDiffeomorph I J ∞ f) (hinj : Function.Injective f) :
     (partialDiffeomorphOfInjectiveLocalDiffeomorph f hf hinj).target = range f := by
   exact (hf.isLocalHomeomorph.isOpenEmbedding_of_injective hinj).toOpenPartialHomeomorph_target f
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

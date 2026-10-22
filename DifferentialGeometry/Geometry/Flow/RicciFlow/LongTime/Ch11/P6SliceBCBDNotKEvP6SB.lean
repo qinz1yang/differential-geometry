@@ -1,19 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SliceBCBDNotKP6SB
 
-/-!
-# 切片 BCBD：surgery 避让只需 eventually（O-CH11-SLICE-BCBD G5，后缀 `_P6SB`）
-
-G4 的 `hceil` 上游（CXJD 跨 slab ceiling）只能 eventually 成立（`haS / haL` 走 `hwin`、`L → ∞`），
-但 G2 / G3 的 kernel 帧 `hnotK` 写成 `∀ n`。WA2 窗口核只在 `filter_upwards` 里用 `hnot n`，所以三层机械孪生
-就能把它换成 `∀ᶠ n`：
-* `RetainedCoreHistory.eventually_scalar_bound_at_distance_window_local_star_ev_P6SB`（WBADAPT 窗口核）；
-* `RetainedCoreHistory.hanchor0_lateW_local_star_theta_ev_P6SB`（G3 θ kernel）；
-* **`ObservedHistory.sliceBCBD_kernel_fresh_theta_ev_P6SB`**（G3 主定理）。
-consumer：G4 的结论（`∀ n`）经 `Filter.Eventually.of_forall` 喂进来；G3 主定理由本文件推出（`example`）。
-生成器 `build-logs/scratch/O-CH11-SLICE-BCBD/gen/gen5.py`（WBADAPT `P6WBAdaptStarP6WA2` + 本车道 G3
-切片，assert）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -21,18 +7,15 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- **SLT 窗口核，`hnot` 只需 eventually（`_P6SB`）**：WBADAPT
-`eventually_scalar_bound_at_distance_window_local_star_P6WA2` 逐字，`hnot : ∀ n` → `∀ᶠ n`（原证明只在
-`filter_upwards` 内用 `hnot n`，故并入过滤列表）。 -/
 theorem RetainedCoreHistory.eventually_scalar_bound_at_distance_window_local_star_ev_P6SB
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {Cq θ₀ : ℝ} (hθ₀ : 0 < θ₀)
@@ -143,8 +126,6 @@ theorem RetainedCoreHistory.eventually_scalar_bound_at_distance_window_local_sta
   exact mul_le_mul_of_nonneg_right (hθ n)
     (inv_nonneg.mpr ((records n j hT).static b).neck.scale_pos.le)
 
-/-- **anchor 核，任意 `θ₀`、`hnot` eventually（`_P6SB`）**：G3 `hanchor0_lateW_local_star_theta_P6SB` 逐字，
-`hnot : ∀ n` → `∀ᶠ n`，内层换 `…_window_local_star_ev_P6SB`。 -/
 theorem RetainedCoreHistory.hanchor0_lateW_local_star_theta_ev_P6SB
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {θ₀ : ℝ} (hθ₀ : 0 < θ₀)
@@ -266,9 +247,6 @@ theorem RetainedCoreHistory.hanchor0_lateW_local_star_theta_ev_P6SB
 
 namespace ObservedHistory
 
-/-- **切片 BCBD，任意 `θ₀`、`hnotK` eventually（`_P6SB`）**：G3 `sliceBCBD_kernel_fresh_theta_P6SB` 逐字，
-kernel 帧 `hnotK : ∀ n` → `∀ᶠ n`。结论 = G3d 结论逐字。PROVISIONAL[同 G3；`hnotK` 只要 eventually、
-年龄 `≤ θ₀/scale`]。 -/
 theorem sliceBCBD_kernel_fresh_theta_ev_P6SB
     {ε C1' C2' : ℝ} {Ctime' : ℝ≥0} (hεcone : ε ≤ coneAccuracy) (hC20 : 0 ≤ C2')
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {θ₀ : ℝ} (hθ₀ : 0 < θ₀)
@@ -337,7 +315,7 @@ theorem sliceBCBD_kernel_fresh_theta_ev_P6SB
                 ((Kh n).activeStage_mono (hsT n))) (y n) +
             ENNReal.ofReal (L n / Real.sqrt (R n)))
     {r : ℝ} (hr : 0 < r)
-    (hsmall : ∀ n, GC.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) r)
+    (hsmall : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) r)
     (hclock : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - r ^ 2)
     (a₀ : ℕ → ℝ) (ha₀ : ∀ n, 0 ≤ a₀ n)
     (hpin : ∀ n (s : Icc (0 : ℝ) (Kh n).horizon)
@@ -483,24 +461,4 @@ theorem sliceBCBD_kernel_fresh_theta_ev_P6SB
 
 end ObservedHistory
 
-/-- consumer：`∀ n` 形 `hnotK`（G3）⇒ eventually 形（`Filter.Eventually.of_forall`），
-故 G3 主定理由本文件推出。 -/
-example : type_of% @ObservedHistory.sliceBCBD_kernel_fresh_theta_P6SB.{u} := by
-  intro ε C1' C2' Ctime' hεcone hC20 phi hphi θ₀ hθ₀ K j t hjt htj T₀ p recordsK yG hcanK hacc hrad
-    hord hpinchK0 hnotK Kh hKh σ hσ y hyG R hRpos hRn hRlt hT₀ Tn aSeed haT hsT has pT seedTrace L
-    hL Cg hCg hgood hwin hdistW r hr hsmall hclock a₀ ha₀ hpin hRa qX T₀X hT₀X recordsX hOldX hcanX
-    haccX hDmX hprotC hdσ nr Aκ κ Tκ hκ hWK hTκ htimeS hvolS hnrS hwinF hgate
-  exact ObservedHistory.sliceBCBD_kernel_fresh_theta_ev_P6SB (hεcone := hεcone) (hC20 := hC20)
-    (hphi := hphi) (hθ₀ := hθ₀) (hjt := hjt) (htj := htj) (hcanK := hcanK) (hacc := hacc)
-    (hrad := hrad) (hord := hord) (hpinchK0 := hpinchK0)
-    (hnotK := Filter.Eventually.of_forall hnotK) (Kh := Kh) (hKh := hKh) (σ := σ) (hσ := hσ)
-    (y := y) (hyG := hyG) (R := R) (hRpos := hRpos) (hRn := hRn) (hRlt := hRlt) (hT₀ := hT₀)
-    (Tn := Tn) (aSeed := aSeed) (haT := haT) (hsT := hsT) (has := has) (pT := pT)
-    (seedTrace := seedTrace) (L := L) (hL := hL) (hCg := hCg) (hgood := hgood) (hwin := hwin)
-    (hdistW := hdistW) (hr := hr) (hsmall := hsmall) (hclock := hclock) (a₀ := a₀) (ha₀ := ha₀)
-    (hpin := hpin) (hRa := hRa) (qX := qX) (T₀X := T₀X) (hT₀X := hT₀X) (recordsX := recordsX)
-    (hOldX := hOldX) (hcanX := hcanX) (haccX := haccX) (hDmX := hDmX) (hprotC := hprotC)
-    (hdσ := hdσ) (hκ := hκ) (hWK := hWK) (hTκ := hTκ) (htimeS := htimeS) (hvolS := hvolS)
-    (hnrS := hnrS) (hwinF := hwinF) (hgate := hgate)
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

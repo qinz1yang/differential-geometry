@@ -2,42 +2,19 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GGl
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GTraceAtlas
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0CornersV2
 
-/-!
-# FC39 GROUP G: existence of the global face functions V2 (F6, `stub_exists_globalFaceFunctions`)
-
-Lane FC39-G-GFF(b), external draft 58 §二 F6, dispositions D58-1 / D58-3. The frozen target
-`stub_exists_globalFaceFunctions` over the revised structure `GlobalFaceFunctionsV2` (D58-1):
-
-* `chart_coords_regular_GGFF` — the two coordinates of a chart `κ : PartialDiffeomorph (𝓡 2)
-  𝓘(ℝ, ℝ × ℝ)` have nonzero differentials on the source and jointly onto differentials;
-* `exists_globalFaceFunctions_GGFF (Rw) : Nonempty (GlobalFaceFunctionsV2 Rw)` — **the target**:
-  the kernel `exists_globalFaceFunctions_kernel_GGFF` on the circle base `M = Rw.circle.Base` with
-  `K = C₁`, labels = ALL actual faces `Rw.CircleFace` (finite, `finite_circleFace_GTR`; a label
-  with empty trace gets a negative function), traces `B f = Rw.baseTrace f` (compact,
-  `isCompact_baseTrace_GTR`), corners = the registered rim base points (`rimBase_injective_GSAFE`,
-  `finite_edgeEnd_GSAFE`) with labels `vertical e.component`, `horizontal (horizontal e)` and the
-  corner chart `X = κ_e¹`, `Y = κ_e²` of the labelled tube on the shrunk corner atlas neighbourhood
-  of `exists_corner_atlas_GTR`; `K \ ⋃ B ⊆ int K` from `frontier_cbase_eq_iUnion_baseTrace_GTR`;
-  two labels only at rim base points (`label_classification_GTR`); the single-label local defining
-  function from `labelled_baseTrace_atlas_GTR`. `Face := Rw.CircleFace`, `actualFace := refl`;
-* `exists_preparedV2_GGFF` — every row tuple extends to prepared rows V2.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
-/-- **The coordinates of a chart** `κ : N → ℝ × ℝ` are regular on the source, with jointly
-surjective differentials. -/
 theorem chart_coords_regular_GGFF {N : Type*} [TopologicalSpace N]
     [ChartedSpace (EuclideanSpace ℝ (Fin 2)) N]
     (κ : PartialDiffeomorph (𝓡 2) 𝓘(ℝ, ℝ × ℝ) N (ℝ × ℝ) ∞) {c : N} (hc : c ∈ κ.source) :
@@ -79,14 +56,11 @@ theorem chart_coords_regular_GGFF {N : Type*} [TopologicalSpace N]
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
 
-/-- **GROUP G, `stub_exists_globalFaceFunctions` over V2 (D58-1).** Every row tuple has global
-face functions V2. -/
 theorem exists_globalFaceFunctions_GGFF (Rw : FC39RowsV2 W E) :
     Nonempty (GlobalFaceFunctionsV2 Rw) := by
   classical
   have hfin := Rw.finite_circleFace_GTR
   have hfinE := Rw.finite_edgeEnd_GSAFE
-  -- the corner atlas
   have hatl := fun e => Rw.exists_corner_atlas_GTR e
   choose V hpV hVb hVK hVa hVb' hVo using hatl
   set X : Rw.edge.EdgeEnd → Rw.circle.Base → ℝ := fun e c => (Rw.labelledTubes.chart e c).1
@@ -180,8 +154,7 @@ theorem exists_globalFaceFunctions_GGFF (Rw : FC39RowsV2 W E) :
       obtain ⟨O, hpO, hOsub, hOF⟩ := hcan e
       exact ⟨O, hpO, fun c hc => ⟨(hOsub hc).1, hVb e (hOsub hc).2⟩, hOF⟩ }⟩
 
-/-- **The prepared rows V2 exist over every row tuple.** -/
 theorem exists_preparedV2_GGFF (Rw : FC39RowsV2 W E) : ∃ Pr : FC39PreparedV2 W E, Pr.rows = Rw :=
   ⟨⟨Rw, (exists_globalFaceFunctions_GGFF Rw).some⟩, rfl⟩
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

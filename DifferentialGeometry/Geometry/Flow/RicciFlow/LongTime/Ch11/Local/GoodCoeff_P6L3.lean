@@ -1,23 +1,15 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.EarlierGoodTraceLocal_P6N
 
-/-!
-# L9 / L10 / L11 的阈值系数参数化（`4Q` → `Cg·Q`；O-CH11-P6ANCH3 G5，后缀 `_P6L3`）
-
-`Local/EarlierGoodTraceLocal_P6N` 的三个 selection 引理逐字副本，只把 `hgood` 与结论里的阈值 `4 * Q`
-换成任意系数 `Cg * Q`（证明体逐字：阈值只是透传）。用途：P6BND2 左移重跑给出的 `hgood` 阈值是 `8R`，
-冻结主形与 P6M 级 selection 引理写死 `4R`（lead 派 G5）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped NNReal Topology Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -25,9 +17,6 @@ namespace ObservedHistory
 
 variable (H : ObservedHistory.{u})
 
-/-- **L9（`_Cg_P6L3`，阈值 `Cg·Q`）**：selection 末项 `hgood` + 显式 `hdist` ⇒ 窗口 `[s − θ/Q, s]` 内、
-`U = B_s(y, Rad/√Q)`
-中点的 backward trace 点（`R ≥ 4Q`）全 Good。 -/
 theorem hasSpatialCanonicalTimeControl_on_window_traces_Cg_P6L3
     {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
     {T aSeed s : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ T) (hsT : s ≤ T) (has : aSeed ≤ s)
@@ -72,8 +61,6 @@ theorem hasSpatialCanonicalTimeControl_on_window_traces_Cg_P6L3
     sub_le_sub_left (div_le_div_of_nonneg_right hθ hQ.le) _
   exact hgood v hav hvs (hLθ.trans hθv) _ (hdist x hx v hav hvs hθv tr) hR
 
-/-- **L10（`_Cg_P6L3`，阈值 `Cg·Q`）**：L9 的时间导数分量 = 窗口形 footprint `hslabs`/`hder`（ObservedHistory 形，
-stage 度量；`4Q < R`、`time (activeStage v) < v < horizon`）。 -/
 theorem derivative_footprint_on_window_traces_Cg_P6L3
     {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ} {s : Icc (0 : ℝ) H.horizon}
     (y : (H.stageAt s).Carrier) {Q θ Rad : ℝ}
@@ -96,8 +83,6 @@ theorem derivative_footprint_on_window_traces_Cg_P6L3
             (tr.point (H.activeStage v) le_rfl (H.activeStage_mono hvs)) ^ 2 :=
   fun x hx v hvs hθv tr hage htop hR => (hgoodW x hx v hvs hθv tr hR.le).2 hage htop
 
-/-- **L11（`_Cg_P6L3`，阈值 `Cg·Q`）**：终端时刻 `s`，`U = B_s(y, Rad/√Q)` 中 `R ≥ 4Q` 的点 Good——**不需 `hdist`**：
-`Rad ≤ L` 时 `d_s(O, x) ≤ d_s(O, y) + d_s(y, x) < d_s(O, y) + L/√Q`。 -/
 theorem hasSpatialCanonicalTimeControl_at_terminal_of_selection_Cg_P6L3
     {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
     {T aSeed s : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ T) (hsT : s ≤ T) (has : aSeed ≤ s)
@@ -133,4 +118,4 @@ theorem hasSpatialCanonicalTimeControl_at_terminal_of_selection_Cg_P6L3
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

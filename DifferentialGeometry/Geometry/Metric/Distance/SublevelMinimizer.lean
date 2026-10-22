@@ -95,7 +95,6 @@ private theorem exists_closest_level_in_complete_extension
   exact ⟨g', U, q, hcomplete, hU, hKU, heq, hmono, hq, hfinq, heqdist,
     heqdist ▸ hnearOriginal z hz, hnearest⟩
 
-
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace in
 theorem exists_minimizing_segment_to_level_of_isCompact_sublevel

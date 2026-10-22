@@ -2,7 +2,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.Defs
 import DifferentialGeometry.Geometry.Metric.Convergence.Defs
 import DifferentialGeometry.Topology.Exhaustion
 
-
 set_option autoImplicit false
 
 noncomputable section
@@ -1392,7 +1391,7 @@ def RicNormPullback
         (X.term (subseq k)).sigmaCompact
       letI : T2Space (X.term (subseq k)).M :=
         (X.term (subseq k)).t2
-      PDE.RicciFlow.ricciNorm (I := I) (X.term (subseq k)).S t x)
+      DifferentialGeometry.RicciFlow.ricciNorm (I := I) (X.term (subseq k)).S t x)
     (fun t x =>
       letI : TopologicalSpace L.M := L.topology
       letI : ChartedSpace H L.M := L.charted
@@ -1402,7 +1401,7 @@ def RicNormPullback
         infer_instance
       letI : SigmaCompactSpace L.M := L.sigmaCompact
       letI : T2Space L.M := L.t2
-      PDE.RicciFlow.ricciNorm (I := I) L.S t x)
+      DifferentialGeometry.RicciFlow.ricciNorm (I := I) L.S t x)
 
 structure PointedCGConverges
     (X : PointedFlowSeq (I := I))

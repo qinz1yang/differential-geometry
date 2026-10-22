@@ -1,8 +1,8 @@
 import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Components
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
-noncomputable section
 
+noncomputable section
 
 open Bundle Manifold Set
 open scoped Manifold Topology ContDiff BigOperators RealInnerProductSpace

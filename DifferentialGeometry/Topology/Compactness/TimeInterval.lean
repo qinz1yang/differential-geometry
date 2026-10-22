@@ -2,7 +2,6 @@ import Mathlib.Topology.Compactness.Compact
 import Mathlib.Topology.Order.Compact
 import Mathlib.Topology.Instances.Real.Lemmas
 
-
 open Set Filter
 open scoped Topology
 

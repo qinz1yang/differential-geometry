@@ -10,7 +10,7 @@ noncomputable section
 
 open Bundle DifferentialGeometry DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Tensor.RSTensor DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.RicciFlow DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open scoped Manifold ContDiff BigOperators
 

@@ -3,11 +3,6 @@ import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPhaseJacobiLinear
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryJointJacobiFrame
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorEquation
 
-/-!
-Actual interior birth families have common native phase seeds and linear angular continuation.
-One neighborhood and time interval precede all directions; Jacobi fields extend to existing times.
--/
-
 set_option autoImplicit false
 
 noncomputable section

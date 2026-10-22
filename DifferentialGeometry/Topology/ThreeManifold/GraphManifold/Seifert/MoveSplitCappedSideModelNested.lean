@@ -2,20 +2,6 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSpl
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BundleOverAnnulus
 import DifferentialGeometry.Topology.Manifold.OpenCoverLocalDiffeomorph
 
-/-!
-# Nested circles
-
-Lane N2d, side model, step 3 (generic part). A family of circles `c ρ + r ρ · S¹` is strictly
-nested on `[0, 3]` (`NestedOn`) if `‖c ρ₂ - c ρ₁‖ < r ρ₁ - r ρ₂` for `ρ₁ < ρ₂`. Parametrized
-through a rotation `μ ρ` and a real Blaschke factor `blaschke (a ρ) u = (u + a) / (1 + a u)`
-(`|a| < 1`), the map `nestedPoint (u, ρ) = c ρ + r ρ · μ ρ · blaschke (a ρ) u` is injective on
-`S¹ × [0, 3]` (`nestedPoint_injOn`), maps onto the closed region between the outer circle `ρ = 0`
-and the inner circle `ρ = 3` (`nestedPoint_mem`, `exists_nestedPoint_eq`), and is a local
-diffeomorphism where `‖c'‖ < -r'` (`isLocalDiffeomorphAt_nestedPoint`): it is the map
-`(v, ρ) ↦ c ρ + r ρ · v` composed with the diffeomorphism `(u, ρ) ↦ (μ ρ · blaschke (a ρ) u, ρ)`
-of the cylinder, whose Jacobian is `r · (Re (v̄ c') + r')`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -23,9 +9,9 @@ open Set Function Metric Filter
 open DifferentialGeometry DifferentialGeometry.Topology
 open scoped Manifold ContDiff Topology
 
-namespace GC.Seifert.SplitTube
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.SplitTube
 
-open GC.GraphManifold
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 theorem norm_add_real_eq_norm_one_add {a : ℝ} (u : Circle) :
     ‖(u : ℂ) + a‖ = ‖1 + (a : ℂ) * u‖ := by
@@ -188,10 +174,9 @@ theorem exists_nestedPoint_eq (hc : ContinuousOn c (Icc 0 3)) (hrc : ContinuousO
   rw [this]
   ring
 
-
 section LocalDiffeo
 
-open GC.Seifert.AnnulusStraightening
+open DifferentialGeometry.Topology.ThreeManifold.Seifert.AnnulusStraightening
 
 theorem isLocalDiffeomorphAt_of_comp_left {E F G H H' H'' M N P : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -257,7 +242,6 @@ theorem injective_of_im_ne {A B : ℂ} (hA : A ≠ 0) (h : (starRingEnd ℂ A * 
     ContinuousLinearMap.coe_fst', ContinuousLinearMap.coe_snd'] at h0
   obtain ⟨h1, h2⟩ := H _ _ h0
   exact Prod.ext (sub_eq_zero.mp h1) (sub_eq_zero.mp h2)
-
 
 theorem im_conj_mul_aux (R : ℝ) (w c' : ℂ) (r' : ℝ) (hw : starRingEnd ℂ w * w = 1) :
     (starRingEnd ℂ ((R : ℂ) * (2 * Real.pi * Complex.I * w)) * (c' + (r' : ℂ) * w)).im =
@@ -425,4 +409,4 @@ theorem isLocalDiffeomorphAt_nestedPoint {O : Set ℝ} (hO : IsOpen O)
 
 end LocalDiffeo
 
-end GC.Seifert.SplitTube
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.SplitTube

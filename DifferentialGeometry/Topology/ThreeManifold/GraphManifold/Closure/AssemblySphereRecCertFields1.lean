@@ -1,32 +1,17 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySphereRecCertIndex
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySphereRecCertCircleApplications
 
-/-!
-# FC42 sphere recursion, packet S4 (group G4): the inherited data and the first fields
-
-Lane ASM-SPH2b (review 40 §2.4 "third layer"). On the component `i` of the capped carrier (indices
-of `AssemblySphereRecCertIndex`):
-
-* the data: handles `ccHandle`, edge-circle pieces `ccEdgeCircle`, the circle region `ccCirc`
-  (the lifted circle region restricted to the component), torus seams `ccTorusSeam` with sides
-  `ccTorusSide`, the other sphere seams `ccSphereSeam` with sides `ccSphereSide`, the owners of the
-  ports `ccExternalOwner`;
-* base points of the component circle region (`ccCirc_proj`, `val_image_ccCirc_proj_preimage`);
-* the certificate fields: `cover`, the nine disjointness clauses, `vertical_fibre`,
-  `edgeCircle_vertical`, the torus and sphere seam sides, `external_owned`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 local instance diskChartsF1_ASMSPH2b : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
@@ -34,13 +19,11 @@ local instance diskChartsF1_ASMSPH2b : ChartedSpace (EuclideanHalfSpace 2) (Clos
 local instance diskSmoothF1_ASMSPH2b : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellIsManifold 1
 
-/-! ## Traces in the component -/
-
 section Trace
 
 variable {Q : CompactCarrier.{u}} {DQ : Q.Components} {i : Fin DQ.count}
 
-theorem range_eq_preimage_val {α : Type*} {g : α → (GC.Topology.componentCarrier Q DQ i).Carrier}
+theorem range_eq_preimage_val {α : Type*} {g : α → (DifferentialGeometry.Topology.componentCarrier Q DQ i).Carrier}
     {g₀ : α → Q.Carrier} (h : ∀ a, (g a).val = g₀ a) :
     range g = Subtype.val ⁻¹' range g₀ := by
   ext x
@@ -52,8 +35,8 @@ theorem range_eq_preimage_val {α : Type*} {g : α → (GC.Topology.componentCar
 
 theorem disjoint_interior_preimage_val {P P' : Set Q.Carrier}
     (h : Disjoint (interior P) (interior P')) :
-    Disjoint (interior (Subtype.val ⁻¹' P : Set (GC.Topology.componentCarrier Q DQ i).Carrier))
-      (interior (Subtype.val ⁻¹' P' : Set (GC.Topology.componentCarrier Q DQ i).Carrier)) := by
+    Disjoint (interior (Subtype.val ⁻¹' P : Set (DifferentialGeometry.Topology.componentCarrier Q DQ i).Carrier))
+      (interior (Subtype.val ⁻¹' P' : Set (DifferentialGeometry.Topology.componentCarrier Q DQ i).Carrier)) := by
   rw [interior_preimage_val, interior_preimage_val]
   exact h.preimage _
 
@@ -65,20 +48,15 @@ variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} (D : Decompos
   (c : Fin D.sphereSeamCount) (X : SphereCutCapped W (D.sphereSeam c) E) (DQ : X.Q.Components)
   (i : Fin DQ.count)
 
-/-! ## The inherited data -/
-
-/-- The handles of the component. -/
 def ccHandle (h' : Fin (Nat.card {h // D.ccH c X DQ i h})) :
-    EdgeHandle (GC.Topology.componentCarrier X.Q DQ i) :=
+    EdgeHandle (DifferentialGeometry.Topology.componentCarrier X.Q DQ i) :=
   (D.liftHandle c X (ccEquiv _ h').1).toComponent (ccEquiv _ h').2
 
-/-- The edge-circle pieces of the component. -/
 def ccEdgeCircle (e' : Fin (Nat.card {e // D.ccE c X DQ i e})) :
-    EdgeCirclePiece (GC.Topology.componentCarrier X.Q DQ i) :=
+    EdgeCirclePiece (DifferentialGeometry.Topology.componentCarrier X.Q DQ i) :=
   (D.liftEdgeCircle c X (ccEquiv _ e').1).toComponent (ccEquiv _ e').2
 
-/-- The circle region of the component. -/
-def ccCirc : CircleRegion (GC.Topology.componentCarrier X.Q DQ i) :=
+def ccCirc : CircleRegion (DifferentialGeometry.Topology.componentCarrier X.Q DQ i) :=
   (D.liftCircleRegion c X).toComponent DQ i
 
 theorem liftTorusSeam_target (d : Fin D.torusSeamCount) :
@@ -92,31 +70,26 @@ theorem liftOtherSphereSeam_target {c' : Fin D.sphereSeamCount} (hc : c' ≠ c) 
   X.liftPartialDiffeomorph_target (D.sphereSeam c').collar
     (D.subset_compl_zeroSphere_of_disjoint (D.sphereSeam_disjoint hc))
 
-/-- The torus seams of the component. -/
 def ccTorusSeam (d' : Fin (Nat.card {d // D.ccT c X DQ i d})) :
-    TorusSeam (GC.Topology.componentCarrier X.Q DQ i) :=
+    TorusSeam (DifferentialGeometry.Topology.componentCarrier X.Q DQ i) :=
   (D.liftTorusSeam c X (ccEquiv _ d').1).toComponent
     (by rw [liftTorusSeam_target]; exact (ccEquiv _ d').2)
 
-/-- The other sphere seams of the component. -/
 def ccSphereSeam (c'' : Fin (Nat.card {c' // D.ccS c X DQ i c'})) :
-    SphereSeam (GC.Topology.componentCarrier X.Q DQ i) :=
+    SphereSeam (DifferentialGeometry.Topology.componentCarrier X.Q DQ i) :=
   (D.liftOtherSphereSeam c X (ccEquiv _ c'').2.1).toComponent
     (by rw [liftOtherSphereSeam_target]; exact (ccEquiv _ c'').2.2)
 
 open Classical in
-/-- The index in the component of an old vertex (`none` outside the component). -/
 def ccVIdx (k : Fin D.vertexCount) : Option (Fin (Nat.card {k // D.ccV c X DQ i k})) :=
   if h : D.ccV c X DQ i k then some ((ccEquiv _).symm ⟨k, h⟩) else none
 
-/-- The torus seam sides of the component. -/
 def ccTorusSide (d' : Fin (Nat.card {d // D.ccT c X DQ i d})) (b : Bool) :
     Option (Fin (Nat.card {k // D.ccV c X DQ i k})) :=
   (D.torusSide (ccEquiv _ d').1 b).bind (D.ccVIdx c X DQ i)
 
 variable {D c X DQ i}
 
-/-- A side vertex of a sphere seam of the component is a vertex of the component. -/
 theorem ccV_sphereSide {c' : Fin D.sphereSeamCount} (hc : D.ccS c X DQ i c') (b : Bool) :
     D.ccV c X DQ i (D.sphereSide c' b) := by
   let z₀ : ClosureSphere.{u} :=
@@ -125,7 +98,6 @@ theorem ccV_sphereSide {c' : Fin D.sphereSeamCount} (hc : D.ccS c X DQ i c') (b 
   exact ccV_of_transport_mem (D.zeroSphere_subset_image c' b ⟨z₀, rfl⟩)
     (D.sphereTarget_subset_compl hc.1 hT) (hc.2 ⟨_, hT, rfl⟩)
 
-/-- The owner of an external port of the component is a vertex of the component. -/
 theorem ccV_externalOwner
     (a : Fin (Fintype.card (PortRestriction.ComponentPorts X.capping.retained DQ i))) :
     D.ccV c X DQ i (D.externalOwner
@@ -144,20 +116,16 @@ theorem ccV_externalOwner
 
 variable (D c X DQ i)
 
-/-- The sphere seam sides of the component. -/
 def ccSphereSide (c'' : Fin (Nat.card {c' // D.ccS c X DQ i c'})) (b : Bool) :
     Fin (Nat.card {k // D.ccV c X DQ i k}) :=
   (ccEquiv _).symm ⟨D.sphereSide (ccEquiv _ c'').1 b, ccV_sphereSide (ccEquiv _ c'').2 b⟩
 
-/-- The owners of the ports of the component. -/
 def ccExternalOwner
     (a : Fin (Fintype.card (PortRestriction.ComponentPorts X.capping.retained DQ i))) :
     Fin (Nat.card {k // D.ccV c X DQ i k}) :=
   (ccEquiv _).symm ⟨_, ccV_externalOwner a⟩
 
 variable {D c X DQ i}
-
-/-! ## Shapes of the inherited objects -/
 
 theorem range_ccHandle (h' : Fin (Nat.card {h // D.ccH c X DQ i h})) :
     range (D.ccHandle c X DQ i h').map =
@@ -212,8 +180,6 @@ theorem ccSphereSeam_target (c'' : Fin (Nat.card {c' // D.ccS c X DQ i c'})) :
 
 end DecompositionCertificate
 
-/-! ## Vertex indices, sides, and the circle base -/
-
 namespace DecompositionCertificate
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} {D : DecompositionCertificate W E}
@@ -258,7 +224,6 @@ theorem edgeCircle_subset_compl (e : Fin D.edgeCircleCount) :
 theorem region_subset_compl : D.circ.region ⊆ (D.sphereSeam c).zeroSphereᶜ :=
   D.subset_compl_zeroSphere_of_disjoint (D.sphereSeam_region_disjoint c).symm
 
-/-- A torus seam side of a torus seam of the component is a vertex of the component. -/
 theorem ccV_torusSide {d : Fin D.torusSeamCount} (hd : D.ccT c X DQ i d) {b : Bool}
     {k : Fin D.vertexCount} (h : D.torusSide d b = some k) : D.ccV c X DQ i k := by
   let t : Torus := (1, 1)
@@ -295,7 +260,6 @@ theorem ccTorusSide_eq_none_iff {d' : Fin (Nat.card {d // D.ccT c X DQ i d})} {b
     rw [h] at hk
     cases hk
 
-/-- **The cut circle region lifted**: base points and projections. -/
 theorem liftCirc_proj_eq {y : D.circ.domain} (hy : D.circ.proj y ∈ D.seamAvoidingBase c) :
     ∃ hx : X.transport y.val ∈ (D.liftCircleRegion c X).domain,
       (D.liftCircleRegion c X).proj ⟨_, hx⟩ = ⟨D.circ.proj y, hy⟩ := by
@@ -305,9 +269,8 @@ theorem liftCirc_proj_eq {y : D.circ.domain} (hy : D.circ.proj y ∈ D.seamAvoid
   congr 1
   exact Subtype.ext (X.transport_symm_transport hyS)
 
-/-- **Base points of the component circle region.** -/
 theorem ccCirc_proj {y : D.circ.domain} (hy : D.circ.proj y ∈ D.seamAvoidingBase c)
-    {x : (GC.Topology.componentCarrier X.Q DQ i).Carrier} (hx : x.val = X.transport y.val) :
+    {x : (DifferentialGeometry.Topology.componentCarrier X.Q DQ i).Carrier} (hx : x.val = X.transport y.val) :
     ∃ (hb : (⟨D.circ.proj y, hy⟩ : D.seamAvoidingBase c) ∈
         (D.liftCircleRegion c X).compBase DQ i)
       (hxd : x ∈ (D.ccCirc c X DQ i).domain),
@@ -325,7 +288,6 @@ theorem ccCirc_proj {y : D.circ.domain} (hy : D.circ.proj y ∈ D.seamAvoidingBa
   refine ⟨hb, hxd, Subtype.ext ?_⟩
   exact hproj.trans hp
 
-/-- **Fibres of the component circle region** over a set of base points avoiding the seam. -/
 theorem val_image_ccCirc_proj_preimage {A : Set D.circ.Base} (hA : A ⊆ D.seamAvoidingBase c) :
     Subtype.val '' ((D.ccCirc c X DQ i).proj ⁻¹' {b | b.val.val ∈ A}) =
       Subtype.val ⁻¹' (X.transport '' (Subtype.val '' (D.circ.proj ⁻¹' A))) := by
@@ -338,8 +300,6 @@ theorem val_image_ccCirc_proj_preimage {A : Set D.circ.Base} (hA : A ⊆ D.seamA
   exact h1.trans (congrArg (Subtype.val ⁻¹' ·) (h2.trans (congrArg (X.transport '' ·) h3)))
 
 end DecompositionCertificate
-
-/-! ## The first fields -/
 
 namespace DecompositionCertificate
 
@@ -362,7 +322,7 @@ theorem boundaryImage_ccVertex (k' : Fin (Nat.card {k // D.ccV c X DQ i k})) :
 variable {D c X DQ i} in
 theorem mem_image_ccVertex {k' : Fin (Nat.card {k // D.ccV c X DQ i k})} {y : W.Carrier}
     (hy : y ∈ (D.vertex (ccEquiv _ k').1).image) (hyS : y ∉ (D.sphereSeam c).zeroSphere)
-    {x : (GC.Topology.componentCarrier X.Q DQ i).Carrier} (hx : x.val = X.transport y) :
+    {x : (DifferentialGeometry.Topology.componentCarrier X.Q DQ i).Carrier} (hx : x.val = X.transport y) :
     x ∈ (D.ccVertex c X DQ i hcap k').image := by
   rw [image_ccVertex]
   exact Or.inl ⟨y, ⟨hy, hyS⟩, hx.symm⟩
@@ -370,7 +330,7 @@ theorem mem_image_ccVertex {k' : Fin (Nat.card {k // D.ccV c X DQ i k})} {y : W.
 variable {D c X DQ i} in
 theorem mem_image_ccVertex_symm {k : Fin D.vertexCount} (hk : D.ccV c X DQ i k) {y : W.Carrier}
     (hy : y ∈ (D.vertex k).image) (hyS : y ∉ (D.sphereSeam c).zeroSphere)
-    {x : (GC.Topology.componentCarrier X.Q DQ i).Carrier} (hx : x.val = X.transport y) :
+    {x : (DifferentialGeometry.Topology.componentCarrier X.Q DQ i).Carrier} (hx : x.val = X.transport y) :
     x ∈ (D.ccVertex c X DQ i hcap ((ccEquiv _).symm ⟨k, hk⟩)).image :=
   mem_image_ccVertex hcap (by rw [Equiv.apply_symm_apply]; exact hy) hyS hx
 
@@ -379,7 +339,6 @@ theorem ccCapPart_side (b : Bool) :
   unfold ccCapPart
   rw [D.vertexSide_sphereSide, ite_eq_left rfl]
 
-/-- **Field `cover`.** -/
 theorem cc_cover :
     (⋃ k', (D.ccVertex c X DQ i hcap k').image) ∪ (⋃ h', range (D.ccHandle c X DQ i h').map) ∪
       (⋃ e', range (D.ccEdgeCircle c X DQ i e').piece.map) ∪ (D.ccCirc c X DQ i).region = univ := by
@@ -440,8 +399,6 @@ theorem cc_cover :
       rw [region_ccCirc]
       exact ⟨y, hr, hTy⟩
 
-/-! ### Disjointness -/
-
 theorem ccShape_handle (h' : Fin (Nat.card {h // D.ccH c X DQ i h})) :
     range (D.ccHandle c X DQ i h').map = Subtype.val ⁻¹' (X.transport ''
       (range (D.handle (ccEquiv _ h').1).map \ (D.sphereSeam c).zeroSphere) ∪ ∅) := by
@@ -461,7 +418,6 @@ theorem ccEquiv_val_ne {α : Type*} [Finite α] {P : α → Prop} {k k' : Fin (N
     (h : k ≠ k') : (ccEquiv P k).1 ≠ (ccEquiv P k').1 :=
   fun h' => h ((ccEquiv P).injective (Subtype.ext h'))
 
-/-- **Field `vertex_disjoint`.** -/
 theorem cc_vertex_disjoint : Pairwise fun k k' : Fin (Nat.card {k // D.ccV c X DQ i k}) =>
     Disjoint (interior (D.ccVertex c X DQ i hcap k).image)
       (interior (D.ccVertex c X DQ i hcap k').image) := by
@@ -471,7 +427,6 @@ theorem cc_vertex_disjoint : Pairwise fun k k' : Fin (Nat.card {k // D.ccV c X D
     (D.ccCapPart_subset_capSet c X _) (D.disjoint_ccCapPart c X (ccEquiv_val_ne hkk))
     (D.vertex_disjoint (ccEquiv_val_ne hkk)))
 
-/-- **Field `handle_disjoint`.** -/
 theorem cc_handle_disjoint : Pairwise fun h h' : Fin (Nat.card {h // D.ccH c X DQ i h}) =>
     Disjoint (interior (range (D.ccHandle c X DQ i h).map))
       (interior (range (D.ccHandle c X DQ i h').map)) := by
@@ -480,7 +435,6 @@ theorem cc_handle_disjoint : Pairwise fun h h' : Fin (Nat.card {h // D.ccH c X D
   exact disjoint_interior_preimage_val (X.disjoint_interior_lift (empty_subset _) (empty_subset _)
     (disjoint_empty _) (D.handle_disjoint (ccEquiv_val_ne hhh)))
 
-/-- **Field `edgeCircle_disjoint`.** -/
 theorem cc_edgeCircle_disjoint : Pairwise fun e e' : Fin (Nat.card {e // D.ccE c X DQ i e}) =>
     Disjoint (range (D.ccEdgeCircle c X DQ i e).piece.map)
       (range (D.ccEdgeCircle c X DQ i e').piece.map) := by
@@ -489,7 +443,6 @@ theorem cc_edgeCircle_disjoint : Pairwise fun e e' : Fin (Nat.card {e // D.ccE c
   exact (X.disjoint_transport_image (D.edgeCircle_subset_compl _) (D.edgeCircle_subset_compl _)
     (D.edgeCircle_disjoint (ccEquiv_val_ne hee))).preimage _
 
-/-- **Field `vertex_handle_disjoint`.** -/
 theorem cc_vertex_handle_disjoint (k : Fin (Nat.card {k // D.ccV c X DQ i k}))
     (h : Fin (Nat.card {h // D.ccH c X DQ i h})) :
     Disjoint (interior (D.ccVertex c X DQ i hcap k).image)
@@ -498,7 +451,6 @@ theorem cc_vertex_handle_disjoint (k : Fin (Nat.card {k // D.ccV c X DQ i k}))
   exact disjoint_interior_preimage_val (X.disjoint_interior_lift (D.ccCapPart_subset_capSet c X _)
     (empty_subset _) (disjoint_empty _) (D.vertex_handle_disjoint _ _))
 
-/-- **Field `edgeCircle_vertex_disjoint`.** -/
 theorem cc_edgeCircle_vertex_disjoint (e : Fin (Nat.card {e // D.ccE c X DQ i e}))
     (k : Fin (Nat.card {k // D.ccV c X DQ i k})) :
     Disjoint (interior (range (D.ccEdgeCircle c X DQ i e).piece.map))
@@ -507,7 +459,6 @@ theorem cc_edgeCircle_vertex_disjoint (e : Fin (Nat.card {e // D.ccE c X DQ i e}
   exact disjoint_interior_preimage_val (X.disjoint_interior_lift (empty_subset _)
     (D.ccCapPart_subset_capSet c X _) (empty_disjoint _) (D.edgeCircle_vertex_disjoint _ _))
 
-/-- **Field `edgeCircle_handle_disjoint`.** -/
 theorem cc_edgeCircle_handle_disjoint (e : Fin (Nat.card {e // D.ccE c X DQ i e}))
     (h : Fin (Nat.card {h // D.ccH c X DQ i h})) :
     Disjoint (interior (range (D.ccEdgeCircle c X DQ i e).piece.map))
@@ -516,7 +467,6 @@ theorem cc_edgeCircle_handle_disjoint (e : Fin (Nat.card {e // D.ccE c X DQ i e}
   exact disjoint_interior_preimage_val (X.disjoint_interior_lift (empty_subset _) (empty_subset _)
     (empty_disjoint _) (D.edgeCircle_handle_disjoint _ _))
 
-/-- **Field `circ_vertex_disjoint`.** -/
 theorem cc_circ_vertex_disjoint (k : Fin (Nat.card {k // D.ccV c X DQ i k})) :
     Disjoint (interior (D.ccCirc c X DQ i).region)
       (interior (D.ccVertex c X DQ i hcap k).image) := by
@@ -524,7 +474,6 @@ theorem cc_circ_vertex_disjoint (k : Fin (Nat.card {k // D.ccV c X DQ i k})) :
   exact disjoint_interior_preimage_val (X.disjoint_interior_lift (empty_subset _)
     (D.ccCapPart_subset_capSet c X _) (empty_disjoint _) (D.circ_vertex_disjoint _))
 
-/-- **Field `circ_handle_disjoint`.** -/
 theorem cc_circ_handle_disjoint (h : Fin (Nat.card {h // D.ccH c X DQ i h})) :
     Disjoint (interior (D.ccCirc c X DQ i).region)
       (interior (range (D.ccHandle c X DQ i h).map)) := by
@@ -532,7 +481,6 @@ theorem cc_circ_handle_disjoint (h : Fin (Nat.card {h // D.ccH c X DQ i h})) :
   exact disjoint_interior_preimage_val (X.disjoint_interior_lift (empty_subset _) (empty_subset _)
     (empty_disjoint _) (D.circ_handle_disjoint _))
 
-/-- **Field `circ_edgeCircle_disjoint`.** -/
 theorem cc_circ_edgeCircle_disjoint (e : Fin (Nat.card {e // D.ccE c X DQ i e})) :
     Disjoint (interior (D.ccCirc c X DQ i).region)
       (interior (range (D.ccEdgeCircle c X DQ i e).piece.map)) := by
@@ -542,10 +490,8 @@ theorem cc_circ_edgeCircle_disjoint (e : Fin (Nat.card {e // D.ccE c X DQ i e}))
 
 end DecompositionCertificate
 
-/-! ## Vertical fibres, seams and ports -/
-
 theorem image_eq_preimage_val {Q : CompactCarrier.{u}} {DQ : Q.Components} {i : Fin DQ.count}
-    {α : Type*} {g : α → (GC.Topology.componentCarrier Q DQ i).Carrier} {g₀ : α → Q.Carrier}
+    {α : Type*} {g : α → (DifferentialGeometry.Topology.componentCarrier Q DQ i).Carrier} {g₀ : α → Q.Carrier}
     (h : ∀ a, (g a).val = g₀ a) (A : Set α) : g '' A = Subtype.val ⁻¹' (g₀ '' A) := by
   ext x
   constructor
@@ -572,7 +518,6 @@ theorem singleton_ccBase {b₀ : D.circ.Base} {b : (D.ccCirc c X DQ i).Base}
   · intro h
     exact Subtype.ext (Subtype.ext (h.trans hb.symm))
 
-/-- **Field `vertical_fibre`.** -/
 theorem cc_vertical_fibre (h' : Fin (Nat.card {h // D.ccH c X DQ i h})) (t : Icc (0 : ℝ) 1) :
     ∃ b : (D.ccCirc c X DQ i).Base,
       (fun x : ClosedCell 2 => (D.ccHandle c X DQ i h').map (x, t)) '' diskRim =
@@ -604,7 +549,6 @@ theorem cc_vertical_fibre (h' : Fin (Nat.card {h // D.ccH c X DQ i h})) (t : Icc
   exact e3.trans ((congrArg (fun A => Subtype.val ⁻¹' (X.transport '' A)) hb).trans
     (e2.symm.trans (congrArg (fun B => Subtype.val '' ((D.ccCirc c X DQ i).proj ⁻¹' B)) e1.symm)))
 
-/-- **Field `edgeCircle_vertical`.** -/
 theorem cc_edgeCircle_vertical (e' : Fin (Nat.card {e // D.ccE c X DQ i e})) :
     (D.ccEdgeCircle c X DQ i e').piece.map '' {q | (𝓡∂ 3).IsBoundaryPoint q} ⊆
       (D.ccCirc c X DQ i).region := by
@@ -638,7 +582,6 @@ theorem cc_torusSide_mem (d' : Fin (Nat.card {d // D.ccT c X DQ i d})) (b : Bool
     rw [hs]
     exact mem_image_ccVertex_symm hcap hkc h0 (D.torusTarget_subset_compl _ hT) hx
 
-/-- **Field `torusSide_neg`.** -/
 theorem cc_torusSide_neg (d' : Fin (Nat.card {d // D.ccT c X DQ i d})) (t : Torus) (s : ℝ)
     (h1 : -1 < s) (h2 : s ≤ 0) :
     (D.ccTorusSeam c X DQ i d').collar (t, s) ∈
@@ -647,7 +590,6 @@ theorem cc_torusSide_neg (d' : Fin (Nat.card {d // D.ccT c X DQ i d})) (t : Toru
   D.cc_torusSide_mem c X DQ i hcap d' true
     (by rw [(D.torusSeam _).source_eq]; exact ⟨h1, by linarith⟩) (D.torusSide_neg _ t s h1 h2)
 
-/-- **Field `torusSide_pos`.** -/
 theorem cc_torusSide_pos (d' : Fin (Nat.card {d // D.ccT c X DQ i d})) (t : Torus) (s : ℝ)
     (h1 : 0 ≤ s) (h2 : s < 1) :
     (D.ccTorusSeam c X DQ i d').collar (t, s) ∈
@@ -656,7 +598,6 @@ theorem cc_torusSide_pos (d' : Fin (Nat.card {d // D.ccT c X DQ i d})) (t : Toru
   D.cc_torusSide_mem c X DQ i hcap d' false
     (by rw [(D.torusSeam _).source_eq]; exact ⟨by linarith, h2⟩) (D.torusSide_pos _ t s h1 h2)
 
-/-- **Field `torusSeam_disjoint`.** -/
 theorem cc_torusSeam_disjoint : Pairwise fun d d' : Fin (Nat.card {d // D.ccT c X DQ i d}) =>
     Disjoint (D.ccTorusSeam c X DQ i d).collar.target (D.ccTorusSeam c X DQ i d').collar.target := by
   intro d d' hdd
@@ -675,7 +616,6 @@ theorem cc_sphereSide_mem (c'' : Fin (Nat.card {c' // D.ccS c X DQ i c'})) (b : 
       ((D.sphereSeam (ccEquiv _ c'').1).collar.map_source hp))
     (ccSphereSeam_collar_val c'' hp)
 
-/-- **Field `sphereSide_neg`.** -/
 theorem cc_sphereSide_neg (c'' : Fin (Nat.card {c' // D.ccS c X DQ i c'})) (z : ClosureSphere.{u})
     (s : ℝ) (h1 : s ≤ 0) (h2 : -1 < s) :
     (D.ccSphereSeam c X DQ i c'').collar (z, s) ∈
@@ -683,7 +623,6 @@ theorem cc_sphereSide_neg (c'' : Fin (Nat.card {c' // D.ccS c X DQ i c'})) (z : 
   D.cc_sphereSide_mem c X DQ i hcap c'' true
     ((D.sphereSeam _).mem_source_iff.mpr ⟨h2, by linarith⟩) (D.sphereSide_neg _ z s h1 h2)
 
-/-- **Field `sphereSide_pos`.** -/
 theorem cc_sphereSide_pos (c'' : Fin (Nat.card {c' // D.ccS c X DQ i c'})) (z : ClosureSphere.{u})
     (s : ℝ) (h1 : 0 ≤ s) (h2 : s < 1) :
     (D.ccSphereSeam c X DQ i c'').collar (z, s) ∈
@@ -691,7 +630,6 @@ theorem cc_sphereSide_pos (c'' : Fin (Nat.card {c' // D.ccS c X DQ i c'})) (z : 
   D.cc_sphereSide_mem c X DQ i hcap c'' false
     ((D.sphereSeam _).mem_source_iff.mpr ⟨by linarith, h2⟩) (D.sphereSide_pos _ z s h1 h2)
 
-/-- **Field `sphereSeam_disjoint`.** -/
 theorem cc_sphereSeam_disjoint : Pairwise fun d d' : Fin (Nat.card {c' // D.ccS c X DQ i c'}) =>
     Disjoint (D.ccSphereSeam c X DQ i d).collar.target
       (D.ccSphereSeam c X DQ i d').collar.target := by
@@ -701,7 +639,6 @@ theorem cc_sphereSeam_disjoint : Pairwise fun d d' : Fin (Nat.card {c' // D.ccS 
     (D.sphereTarget_subset_compl (ccEquiv _ d').2.1)
     (D.sphereSeam_disjoint (ccEquiv_val_ne hdd))).preimage _
 
-/-- **Field `sphere_torus_seam_disjoint`.** -/
 theorem cc_sphere_torus_seam_disjoint (d : Fin (Nat.card {c' // D.ccS c X DQ i c'}))
     (d' : Fin (Nat.card {d // D.ccT c X DQ i d})) :
     Disjoint (D.ccSphereSeam c X DQ i d).collar.target (D.ccTorusSeam c X DQ i d').collar.target := by
@@ -709,7 +646,6 @@ theorem cc_sphere_torus_seam_disjoint (d : Fin (Nat.card {c' // D.ccS c X DQ i c
   exact (X.disjoint_transport_image (D.sphereTarget_subset_compl (ccEquiv _ d).2.1)
     (D.torusTarget_subset_compl _) (D.sphere_torus_seam_disjoint _ _)).preimage _
 
-/-- The collar targets of the ports of the component. -/
 theorem componentTori_target_eq
     (a : Fin (Fintype.card (PortRestriction.ComponentPorts X.capping.retained DQ i))) :
     ((X.componentTori DQ i).collar a).target = Subtype.val ⁻¹' (X.transport ''
@@ -717,7 +653,6 @@ theorem componentTori_target_eq
   rw [PortRestriction.restrictComponent_collar_target, X.transport_image_externalTarget]
   rfl
 
-/-- **Field `external_owned`.** -/
 theorem cc_external_owned
     (a : Fin (Fintype.card (PortRestriction.ComponentPorts X.capping.retained DQ i))) :
     ((X.componentTori DQ i).collar a).target ⊆
@@ -728,8 +663,6 @@ theorem cc_external_owned
     hyx.symm
 
 end DecompositionCertificate
-
-/-! ## The face fields -/
 
 namespace DecompositionCertificate
 
@@ -751,7 +684,6 @@ theorem ccFaceOwner_symm {f : Fin D.faceCount} (hf : D.ccF c X DQ i f) :
     D.ccFaceOwner c X DQ i ((ccEquiv _).symm ⟨f, hf⟩) = (ccEquiv _).symm ⟨D.faceOwner f, hf.2⟩ := by
   rw [ccFaceOwner_eq_iff, Equiv.apply_symm_apply, Equiv.apply_symm_apply]
 
-/-- **Field `face_exhausted`.** -/
 theorem cc_face_exhausted (k : Fin (Nat.card {k // D.ccV c X DQ i k})) :
     (⋃ (f : Fin (Nat.card {f // D.ccF c X DQ i f})) (_ : D.ccFaceOwner c X DQ i f = k),
       D.ccFace c X DQ i f) = (D.ccVertex c X DQ i hcap k).boundaryImage := by
@@ -770,7 +702,6 @@ theorem cc_face_exhausted (k : Fin (Nat.card {k // D.ccV c X DQ i k})) :
     · rw [ccFace_symm]
       exact ⟨y, hyf, hyx⟩
 
-/-- **Field `face_disjoint`.** -/
 theorem cc_face_disjoint (f f' : Fin (Nat.card {f // D.ccF c X DQ i f})) (hne : f ≠ f')
     (hs : ∀ c'' b, ¬ (D.ccFaceKind c X DQ i f = .sphereSeam c'' b ∧
       D.ccFaceKind c X DQ i f' = .sphereSeam c'' (!b)))
@@ -798,7 +729,6 @@ theorem range_componentTori_torusMap
   rw [X.transport_image_range_torusMap]
   exact range_eq_preimage_val (PortRestriction.restrictComponent_torusMap _ DQ i a)
 
-/-- **Field `face_external`.** -/
 theorem cc_face_external (f : Fin (Nat.card {f // D.ccF c X DQ i f}))
     (a : Fin (Fintype.card (PortRestriction.ComponentPorts X.capping.retained DQ i)))
     (h : D.ccFaceKind c X DQ i f = .external a) :
@@ -813,7 +743,6 @@ theorem cc_face_external (f : Fin (Nat.card {f // D.ccF c X DQ i f}))
     congr 1
     exact Subtype.ext h2
 
-/-- **Field `external_face`.** -/
 theorem cc_external_face
     (a : Fin (Fintype.card (PortRestriction.ComponentPorts X.capping.retained DQ i))) :
     ∃ f, D.ccFaceKind c X DQ i f = .external a := by
@@ -843,7 +772,6 @@ theorem range_ccSphereSeam_zero (d : Fin (Nat.card {c' // D.ccS c X DQ i c'})) :
   rw [← range_comp]
   exact range_eq_preimage_val fun z => ccSphereSeam_collar_val d ((D.sphereSeam _).zero_mem_source z)
 
-/-- **Field `face_torusSeam`.** -/
 theorem cc_face_torusSeam (f : Fin (Nat.card {f // D.ccF c X DQ i f}))
     (d : Fin (Nat.card {d // D.ccT c X DQ i d})) (b : Bool)
     (h : D.ccFaceKind c X DQ i f = .torusSeam d b) :
@@ -857,7 +785,6 @@ theorem cc_face_torusSeam (f : Fin (Nat.card {f // D.ccF c X DQ i f}))
   · rw [ccTorusSide_eq_some_iff, ccFaceOwner, Equiv.apply_symm_apply]
     exact h2
 
-/-- **Field `torusSeam_face`.** -/
 theorem cc_torusSeam_face (d : Fin (Nat.card {d // D.ccT c X DQ i d})) (b : Bool)
     (k : Fin (Nat.card {k // D.ccV c X DQ i k})) (h : D.ccTorusSide c X DQ i d b = some k) :
     ∃ f, D.ccFaceOwner c X DQ i f = k ∧ D.ccFaceKind c X DQ i f = .torusSeam d b := by
@@ -868,7 +795,6 @@ theorem cc_torusSeam_face (d : Fin (Nat.card {d // D.ccT c X DQ i d})) (b : Bool
     exact hfo
   · rw [ccFaceKind_symm, hfk, ccKind_torusSeam (ccEquiv _ d).2, ccEquiv_symm_val]
 
-/-- **Field `face_sphereSeam`.** -/
 theorem cc_face_sphereSeam (f : Fin (Nat.card {f // D.ccF c X DQ i f}))
     (d : Fin (Nat.card {c' // D.ccS c X DQ i c'})) (b : Bool)
     (h : D.ccFaceKind c X DQ i f = .sphereSeam d b) :
@@ -883,7 +809,6 @@ theorem cc_face_sphereSeam (f : Fin (Nat.card {f // D.ccF c X DQ i f}))
     congr 1
     exact Subtype.ext h2
 
-/-- **Field `sphereSeam_face`.** -/
 theorem cc_sphereSeam_face (d : Fin (Nat.card {c' // D.ccS c X DQ i c'})) (b : Bool) :
     ∃ f, D.ccFaceOwner c X DQ i f = D.ccSphereSide c X DQ i d b ∧
       D.ccFaceKind c X DQ i f = .sphereSeam d b := by
@@ -903,25 +828,19 @@ theorem cc_sphereSeam_face (d : Fin (Nat.card {c' // D.ccS c X DQ i c'})) (b : B
 
 end DecompositionCertificate
 
-/-! ## Consumer (G4) -/
-
 namespace DecompositionCertificate
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} (D : DecompositionCertificate W E)
   (c : Fin D.sphereSeamCount) (X : SphereCutCapped W (D.sphereSeam c) E) (DQ : X.Q.Components)
   (i : Fin DQ.count)
 
-/-- **Consumer (G4).** On a capped component all of whose caps belong to `S² × I` sides, the
-inherited vertices, handles, edge-circle pieces and circle region cover the component carrier, the
-vertices have pairwise disjoint interiors, and every port of the component is owned by an inherited
-vertex. -/
 theorem exists_ccCover
     (hcap : ∀ b, X.spherePiece DQ (Fin.cast X.h2.symm (sideCopy b)) = i →
       D.SideSphereInterval c b) :
-    ∃ (m : ℕ) (V : Fin m → Vertex (GC.Topology.componentCarrier X.Q DQ i)) (mh : ℕ)
-      (H : Fin mh → EdgeHandle (GC.Topology.componentCarrier X.Q DQ i)) (me : ℕ)
-      (C : Fin me → EdgeCirclePiece (GC.Topology.componentCarrier X.Q DQ i))
-      (R : CircleRegion (GC.Topology.componentCarrier X.Q DQ i)),
+    ∃ (m : ℕ) (V : Fin m → Vertex (DifferentialGeometry.Topology.componentCarrier X.Q DQ i)) (mh : ℕ)
+      (H : Fin mh → EdgeHandle (DifferentialGeometry.Topology.componentCarrier X.Q DQ i)) (me : ℕ)
+      (C : Fin me → EdgeCirclePiece (DifferentialGeometry.Topology.componentCarrier X.Q DQ i))
+      (R : CircleRegion (DifferentialGeometry.Topology.componentCarrier X.Q DQ i)),
       (⋃ k, (V k).image) ∪ (⋃ h, range (H h).map) ∪ (⋃ e, range (C e).piece.map) ∪ R.region =
         univ ∧
       (Pairwise fun k k' => Disjoint (interior (V k).image) (interior (V k').image)) ∧
@@ -932,4 +851,4 @@ theorem exists_ccCover
 
 end DecompositionCertificate
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

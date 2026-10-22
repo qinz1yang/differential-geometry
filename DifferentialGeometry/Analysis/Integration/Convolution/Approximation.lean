@@ -78,7 +78,6 @@ private theorem fderiv_fderiv_convolution_rescale
       rw [hscale]
       ring
 
-
 private theorem tendsto_fderiv_fderiv_convolution_rescale_zero
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure]
@@ -106,7 +105,6 @@ private theorem tendsto_fderiv_fderiv_convolution_rescale_zero
   rw [fderiv_fderiv_convolution_rescale hκ hc hu hr]
   rfl
 
-
 private theorem integral_hessian_mul_quadratic
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure]
@@ -132,7 +130,6 @@ private theorem integral_hessian_mul_quadratic
   apply integral_congr_ae
   filter_upwards with z
   exact mul_comm _ _
-
 
 private theorem integrable_mul_comp_const_sub_smul
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -210,7 +207,6 @@ private theorem tendsto_fderiv_fderiv_convolution_rescale_apply_of_isLittleO
   rw [integral_sub (hint u hu) (hint P hP.continuous.locallyIntegrable), hPint]
   field_simp [hr.ne']
   ring
-
 
 theorem DifferentialGeometry.Analysis.tendsto_fderiv_fderiv_convolution_rescale_of_isLittleO
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]

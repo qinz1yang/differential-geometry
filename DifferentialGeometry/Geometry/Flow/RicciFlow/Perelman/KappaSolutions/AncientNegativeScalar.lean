@@ -5,7 +5,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Filter Set
 open DifferentialGeometry.CheegerGromovCompactness
@@ -82,6 +82,6 @@ theorem exists_neg_time_rmNormSq_ne_zero_of_ancient
   have habs : |F.S.scalar b x| = 0 := le_antisymm hbound (abs_nonneg _)
   exact (ne_of_gt hx) (abs_eq_zero.mp habs)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

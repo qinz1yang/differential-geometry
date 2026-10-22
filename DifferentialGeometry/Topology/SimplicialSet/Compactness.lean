@@ -24,7 +24,6 @@ private theorem compactSpace_pushout {A D X P : TopCat.{u}} {f : A ⟶ D} {g : A
   · exact ⟨Sum.inl d, hd⟩
   · exact ⟨Sum.inr x, hx⟩
 
-
 instance compactSpace_realization (X : _root_.SSet.{u}) [X.Finite] :
     CompactSpace (_root_.SSet.toTop.obj X) := by
   apply finite_cell_induction (fun Y ↦ CompactSpace (_root_.SSet.toTop.obj Y)) ?_ ?_ X

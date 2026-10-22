@@ -72,10 +72,6 @@ private theorem norm_fderiv_order_of_hessian_order
     (show z ∈ closedBall a ‖z - a‖ by simp only [mem_closedBall, dist_eq_norm, le_refl])
   simpa only [ha, sub_zero, pow_succ, mul_assoc] using hmean
 
-/-- A height whose original Hessian vanishes at positive order remains `C²`
-through the center after the supplied `C¹` coordinate change. Only its actual
-punctured Hessian is bounded; no second differentiability of the coordinate
-change at the center is assumed. -/
 theorem contDiffAt_comp_of_vanishing_hessian
     {h : ℂ → ℝ} {a : ℂ} {m : ℕ} (hm : 1 ≤ m)
     (hh : ContDiffAt ℝ 2 h a) (hha : fderiv ℝ h a = 0)

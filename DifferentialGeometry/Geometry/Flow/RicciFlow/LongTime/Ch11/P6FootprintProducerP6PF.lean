@@ -1,35 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HbdLateP6HB2
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6FootprintP6ST3
 
-/-!
-# P-F surviving footprint：`hfoot` 的 producer 分解（O-CH11-HFOOT G1，后缀 `_P6PF`）
-
-R-C11-10 D-11 / D-21：`hfoot`（`hbd_stage_late_P6HB2` 的显式前提，结论
-`Nonempty (BufferedFootprintData_P6ST2 p' q ε C1f C2f m kk)`）须同时覆盖 recovery 与 transfer
-两种定量 footprint。
-STAB3 已把合同的 `J`/`comparison`/`scalar_tendsto`/`gradient_tendsto`/`v` 全部生产，`footprint` 归约到 terminal
-BCD（`nonempty_footprintData_of_scalarBound_P6ST3`）。本文件：
-* **obstruction（PROVED）**：`SpatialCanonicalWitness.Q_pos` ⇒ `R ≤ 0` 处 `¬Good` 自动成立
-  （`not_good_of_scalar_nonpos_P6PF`），而合同有 `Q_pos` 字段（`isEmpty_footprintData_of_scalar_nonpos_P6PF`）；
-  故冻结 `hfoot` 槽 ⇒ 每个 rescaled tower event 的**每个** RegularCrossing 目标 `R⁺(q) > 0`
-  （`scalar_pos_of_hfoot_P6PF`）——一般 `F` 不成立，冻结槽不可填（lead 18:5x 裁定收窄为 `hfootE`）。
-* **recovery 桥（PROVED）**：`recoveryFootprint_of_footprintData_P6PF`——同一 `D` 在 `2C+1 ≤ c`
-  （`c = 8C1 + 3((ηout/2)⁻¹+7)√C2`；推论 `_le_`：`C ≤ C1`、`ηout > 0`）时 eventually 给出 P-W(a)
-  `exists_spatialCanonicalWitness_of_canonicalWitness_restrictOpen(_margins_P6ST4)` 的 `hball`
-  `B̄_{Q_n·g(v_n)}(p, 2C+1) ⊆ D.U`。recovery footprint 不是独立义务，"同时受控" = 常数序 `C_rec ≤ C1f`。
-* **reduction（PROVISIONAL）**：`footprintData_of_terminalBCD_P6PF`（单 history）；
-  `hfoot_of_selection_P6PF`：结论 = `hfoot` 槽逐字，binder `hQF`（crossing 处 `R⁺ > 0`；obstruction 表明它对
-  `hfoot` 必要，owner = lead 收窄裁定，已裁为 `hfootE`）+ `hBCDF`（record + terminal BCD，owner = 分析车道）。
-* **`hfootE`（lead 裁定的收窄槽，文本 build-logs/scratch/O-CH11-HFOOT/hfootE.txt）**：
-  `hfootE_of_hfoot_P6PF`（旧槽 ⇒ 新槽，平凡桥，PROVED）；`hfootE_of_terminalBCD_P6PF`（PROVISIONAL，
-  唯一 binder `hBCDE`：selected family 上 eventual 的 record + terminal BCD；`Q_pos` 由 `hRpos` + `hRdef` +
-  `scalar_eq_of_heq_P6PF` 免费）；`hBCDE_of_localBCD_P6PF`（PROVED 相对两条分析 binder）：`hBCDE` ⇐
-  `hlocBCD`（incoming-slab terminal localized BCD：`∀ A, ∃ Q_A`，`R_ḡ ≤ Q_A·R_k` 于 `B_ḡ(p', A/√R_k)`）+
-  `hscaleSep`（尺度分离：`Q_A·R_k < (1 − 4323δ_j)·scale_j`，`δ_j ≤ 1/2`）。
-陈述由 build-logs/scratch/O-CH11-HFOOT/gen.py 从 `P6HbdLateP6HB2.lean`（hfoot 槽）与
-`O-CH11-SFPFIX/hcenE.txt`（selected-family 前提）逐字生成。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -37,11 +8,11 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -52,14 +23,11 @@ namespace MetricCutCapEvent
 variable {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : MetricCutCapEvent P Q a s}
   {p : P.Carrier} {q : Q.Carrier} {ηout C1 C2 m : ℝ} {k : ℕ}
 
-/-- **obstruction（event 层）**：`R⁺(q) ≤ 0` ⇒ footprint 合同为空（`Q_pos` 字段）。 -/
 theorem isEmpty_footprintData_of_scalar_nonpos_P6PF
     (hle : metricScalarAt E.outputMetric q ≤ 0) :
     IsEmpty (E.BufferedFootprintData_P6ST2 p q ηout C1 C2 m k) :=
   ⟨fun D => absurd D.Q_pos (not_lt.mpr hle)⟩
 
-/-- **recovery footprint ⇐ transfer footprint**：`D` 的 footprint 半径常数 `c ≥ 2C + 1` ⇒ eventually
-`Q_n > 0` 且 P-W(a) 的 `hball`：`B̄_{Q_n·g(v_n)}(p, 2C+1) = B̄_{g(v_n)}(p, (2C+1)/√Q_n) ⊆ D.U`。 -/
 theorem recoveryFootprint_of_footprintData_P6PF
     (D : E.BufferedFootprintData_P6ST2 p q ηout C1 C2 m k) {C : ℝ}
     (hC : 2 * C + 1 ≤ 8 * C1 + 3 * ((ηout / 2)⁻¹ + 7) * Real.sqrt C2) :
@@ -84,7 +52,6 @@ theorem recoveryFootprint_of_footprintData_P6PF
   rw [h]
   exact (riemannianClosedBallOf_mono _ p ((div_le_div_iff_of_pos_right hs).mpr hC)).trans hfp
 
-/-- **recovery 桥（常数序版）**：`C ≤ C1`、`ηout > 0` ⇒ `2C + 1 ≤ c`，同上结论。 -/
 theorem recoveryFootprint_of_footprintData_le_P6PF
     (D : E.BufferedFootprintData_P6ST2 p q ηout C1 C2 m k) {C : ℝ} (hη0 : 0 < ηout)
     (hC : C ≤ C1) :
@@ -102,7 +69,6 @@ end MetricCutCapEvent
 
 namespace ObservedHistory
 
-/-- 选点时刻 `σ = time i.succ`、`y ≍ q` ⇒ `R(σ, y) = R⁺(q)`。 -/
 theorem scalar_eq_of_heq_P6PF (H : ObservedHistory.{u}) (i : Fin H.eventCount)
     {σ : Icc (0 : ℝ) H.horizon} (hσ : (σ : ℝ) = H.time i.succ) {y : (H.stageAt σ).Carrier}
     {q : (H.stage i.succ).Carrier} (hq : HEq y q) :
@@ -117,8 +83,6 @@ theorem scalar_eq_of_heq_P6PF (H : ObservedHistory.{u}) (i : Fin H.eventCount)
       (heq_of_eq ((H.stageMetric_initial i.succ).trans (H.event_output i).symm))
   exact scalar_heq_P6ST2 hP hg hq
 
-/-- **obstruction（history 层）**：`R(v, z) ≤ 0` ⇒ `¬ HasSpatialCanonicalTimeControl`
-（witness 带 `Q_pos`）。 -/
 theorem not_good_of_scalar_nonpos_P6PF (H : ObservedHistory.{u}) {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     {v : Icc (0 : ℝ) H.horizon} {z : (H.stageAt v).Carrier}
     (hle : metricScalarAt (H.stageMetric (H.activeStage v) v) z ≤ 0) :
@@ -126,9 +90,6 @@ theorem not_good_of_scalar_nonpos_P6PF (H : ObservedHistory.{u}) {ε C1 C2 : ℝ
   rintro ⟨⟨W, -⟩, -⟩
   exact absurd W.Q_pos (not_lt.mpr hle)
 
-/-- **P-F reduction（单 history）**：crossing `p' ↦ q`、`Q₊ > 0`、record `Rc`（`δ_j ≤ 1/2`）、
-`Lb` 低于 cut-neck 阈值、`R' > (17/16)c/√Q₊`、terminal BCD `R_ḡ ≤ Lb` 于 `B_ḡ(p', R')` ⇒
-footprint 合同（STAB3 G3 单 binder 版）。 -/
 theorem footprintData_of_terminalBCD_P6PF (H : ObservedHistory.{u}) (i : Fin H.eventCount)
     {ε C1f C2f m : ℝ} {kk : ℕ}
     (hε0 : 0 < ε) (hε : ε < 1 / 11) (hC1f : 1 ≤ C1f) (hC2f : 1 ≤ C2f) (hm0 : 0 < m)
@@ -149,11 +110,8 @@ theorem footprintData_of_terminalBCD_P6PF (H : ObservedHistory.{u}) (i : Fin H.e
     (p := ⟨p', hcross.mem_terminalRegularRegion (H.event i)⟩) hε0 hε hC1f hC2f hm0 hm1 hkk hδ hsc
     hcross hQ hR' hLb
 
-/-- **obstruction（槽层，PROVED）**：冻结 `hfoot` 槽 ⇒ 每个 rescaled tower history 的每个 event 的每个
-RegularCrossing 目标 `R⁺(q) > 0`（取 `σ := stageTime i.succ`、`y := cast q`；`R⁺(q) ≤ 0` 时 `¬Good` 自动成立而
-合同要 `Q_pos`）。即 `hQF` 是 `hfoot` 的必要条件。 -/
 theorem scalar_pos_of_hfoot_P6PF {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {C1f C2f m : ℝ} {kk : ℕ}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {C1f C2f m : ℝ} {kk : ℕ}
     (hfoot :
       ∀ (nn : ℕ) (cc : ℝ) (hcc : 0 < cc),
       let H : ObservedHistory.{u} := ((F.tower.history nn).rescale_P6N cc hcc).toHistory
@@ -180,11 +138,8 @@ theorem scalar_pos_of_hfoot_P6PF {P : OrientedThreeStage.{u}} {g : P.Metric}
     (H.not_good_of_scalar_nonpos_P6PF hle) p' q hq hcross
   exact hneg D.Q_pos
 
-/-- **`hfoot` producer（槽层，PROVISIONAL）**：结论 = `hfoot` 槽逐字（`P6HbdLateP6HB2.lean` L170–176）。
-binder：`hQF`（crossing 目标 `R⁺ > 0`；由 `scalar_pos_of_hfoot_P6PF` 它对 `hfoot` 必要；owner = lead 收窄裁定，
-已裁为 `hfootE`）、`hBCDF`（record + terminal BCD，owner = 分析车道）；其余全部由 STAB3 生产。 -/
 theorem hfoot_of_selection_P6PF {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {C1f C2f m : ℝ} {kk : ℕ}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {C1f C2f m : ℝ} {kk : ℕ}
     (hε0 : 0 < ε) (hε : ε < 1 / 11) (hC1f : 1 ≤ C1f) (hC2f : 1 ≤ C2f) (hm0 : 0 < m)
     (hm1 : m ≤ 1 / 2) (hkk : max 2 ⌈ε⁻¹⌉₊ ≤ kk)
     (hQF :
@@ -219,10 +174,8 @@ theorem hfoot_of_selection_P6PF {P : OrientedThreeStage.{u}} {g : P.Metric}
   exact H.footprintData_of_terminalBCD_P6PF i hε0 hε hC1f hC2f hm0 hm1 hkk hcross
     (hQF nn cc hcc i p' q hcross) (hBCDF nn cc hcc i σ y hσ hsel p' q hq hcross)
 
-/-- **桥（PROVED）**：旧 `hfoot` 槽 ⇒ lead 裁定的收窄槽 `hfootE`（hfootE.txt 逐字；selected family 上逐 `k`
-实例化旧槽，`∀ᶠ k` 由 `Eventually.of_forall`）。 -/
 theorem hfootE_of_hfoot_P6PF {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {C1f C2f m : ℝ} {kk : ℕ}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {C1f C2f m : ℝ} {kk : ℕ}
     (hfoot :
       ∀ (nn : ℕ) (cc : ℝ) (hcc : 0 < cc),
       let H : ObservedHistory.{u} := ((F.tower.history nn).rescale_P6N cc hcc).toHistory
@@ -238,7 +191,7 @@ theorem hfootE_of_hfoot_P6PF {P : OrientedThreeStage.{u}} {g : P.Metric}
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
@@ -274,11 +227,8 @@ theorem hfootE_of_hfoot_P6PF {P : OrientedThreeStage.{u}} {g : P.Metric}
   exact Eventually.of_forall fun k p' q hq hcross =>
     hfoot (ind k) (c k) (hc k) (i k) (σ k) (y k) (hi k) (hsel k) p' q hq hcross
 
-/-- **`hfootE` producer（PROVISIONAL）**：结论 = `hfootE`（hfootE.txt 逐字）；唯一 binder `hBCDE`
-（selected family 上 eventual：record `Rc`（`δ_j ≤ 1/2`）、`Lb` 低于 cut-neck 阈值、`R' > (17/16)c/√R_k`、
-terminal BCD `R_ḡ ≤ Lb` 于 `B_ḡ(p', R')`）。`Q_pos` 免费：`R⁺(q) = R(σ_k, y_k) = R_k > 0`。 -/
 theorem hfootE_of_terminalBCD_P6PF {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {C1f C2f m : ℝ} {kk : ℕ}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {C1f C2f m : ℝ} {kk : ℕ}
     (hε0 : 0 < ε) (hε : ε < 1 / 11) (hC1f : 1 ≤ C1f) (hC2f : 1 ≤ C2f) (hm0 : 0 < m)
     (hm1 : m ≤ 1 / 2) (hkk : max 2 ⌈ε⁻¹⌉₊ ≤ kk)
     (hBCDE :
@@ -289,7 +239,7 @@ theorem hfootE_of_terminalBCD_P6PF {P : OrientedThreeStage.{u}} {g : P.Metric}
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
@@ -333,7 +283,7 @@ theorem hfootE_of_terminalBCD_P6PF {P : OrientedThreeStage.{u}} {g : P.Metric}
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
@@ -377,12 +327,8 @@ theorem hfootE_of_terminalBCD_P6PF {P : OrientedThreeStage.{u}} {g : P.Metric}
   exact (Kh k).footprintData_of_terminalBCD_P6PF (i k) hε0 hε hC1f hC2f hm0 hm1 hkk hcross
     (lt_of_lt_of_eq (hRpos k) hRq) ⟨pp, Rc, Lb, R', hδ, hsc, hR', hLb⟩
 
-/-- **`hBCDE` ⇐ 两条分析命题（PROVED 相对 binder）**：`hlocBCD`（incoming-slab terminal localized BCD，
-`∀ A > 0, ∃ Q_A > 0`，selected family 上 eventually `R_ḡ ≤ Q_A·R_k` 于 `B_ḡ(p', A/√R_k)`）+ `hscaleSep`
-（`∀ Q_A > 0`，eventually 有 record `Rc`，`δ_j ≤ 1/2` 且 `Q_A·R_k < (1 − 4323δ_j)·scale_j`）。取
-`A := |17/16·c| + 1`、`Lb := Q_A·R_k`、`R' := A/√R_k`。 -/
 theorem hBCDE_of_localBCD_P6PF {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {C1f C2f : ℝ}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {C1f C2f : ℝ}
     (hlocBCD :
       ∀ A : ℝ, 0 < A → ∃ QA : ℝ, 0 < QA ∧
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
@@ -392,7 +338,7 @@ theorem hBCDE_of_localBCD_P6PF {P : OrientedThreeStage.{u}} {g : P.Metric}
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
@@ -434,7 +380,7 @@ theorem hBCDE_of_localBCD_P6PF {P : OrientedThreeStage.{u}} {g : P.Metric}
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
@@ -471,7 +417,7 @@ theorem hBCDE_of_localBCD_P6PF {P : OrientedThreeStage.{u}} {g : P.Metric}
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
@@ -529,4 +475,4 @@ theorem hBCDE_of_localBCD_P6PF {P : OrientedThreeStage.{u}} {g : P.Metric}
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

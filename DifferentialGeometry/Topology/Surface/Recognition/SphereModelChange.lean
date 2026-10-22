@@ -3,16 +3,6 @@ import DifferentialGeometry.Topology.Manifold.SmoothModelTransport
 import DifferentialGeometry.Topology.Manifold.SmoothModelTransportSource
 import DifferentialGeometry.Topology.FundamentalGroup.Sphere
 
-/-!
-# Smooth recognition of the two-sphere for surfaces modelled on `Fin k → ℝ`
-
-`Homeomorph.nonempty_diffeomorph_sphere` recognizes a smooth closed surface homeomorphic to `S²` as
-diffeomorphic to `S²`, for surfaces modelled on the Euclidean plane `𝓡 2`.  Regular level sets in this
-tree (`regularFiberChartedSpace`) are modelled on `Fin k → ℝ`.  Transporting the atlas along a linear
-isomorphism `(Fin k → ℝ) ≃L EuclideanSpace ℝ (Fin 2)` (the tree's `chartedSpaceTransHomeomorph`) gives
-the same recognition for such surfaces.
--/
-
 set_option autoImplicit false
 
 open Set Metric
@@ -22,9 +12,6 @@ namespace DifferentialGeometry.Topology.Surface
 
 open DifferentialGeometry.Topology DifferentialGeometry.Manifold
 
-/-- **Smooth `S²` recognition, model `Fin k → ℝ`.** A smooth closed surface modelled on
-`Fin 2 → ℝ` (written `Fin k → ℝ` with `k = 2`) that is homeomorphic to the two-sphere is
-diffeomorphic to it. -/
 theorem nonempty_diffeomorph_sphereTwo_of_homeomorph {k : ℕ} (hk : k = 2) {S : Type*}
     [TopologicalSpace S] [T2Space S] [ChartedSpace (Fin k → ℝ) S]
     [IsManifold 𝓘(ℝ, Fin k → ℝ) ∞ S] (h : S ≃ₜ SphereTwo) :

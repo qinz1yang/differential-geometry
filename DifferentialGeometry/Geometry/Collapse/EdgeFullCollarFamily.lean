@@ -3,26 +3,6 @@ import DifferentialGeometry.Geometry.Collapse.EdgeSharedLowCollar
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.ScaledMinimizingDirections
 import DifferentialGeometry.Geometry.Collapse.StrongEdgeDiskCover
 
-/-!
-# LFR38 for a finite family: one smoothing, the full collar at every centre
-
-Blueprint 207A, LFR38 (A:28243–28320), second paragraph of the statement and last paragraph of the
-proof. The physical shared smoothing (`exists_shared_low_collar_smoothing`) is transported to the
-normalization `(M, ρ(p)⁻¹ d, ρ(p)⁻² g)` of every centre, realized by the instances
-`m.rescale ρ(p)⁻¹`, `radialScaledBundle`, `radialScaledContinuous`, `radialScaledManifold`, and
-`exists_edge_full_collar_parameters` is applied there with `F/ρ(p)`, `ρ/ρ(p)` and the normalized
-chart `ρ(p)⁻¹ Q_p`. Note `(F/ρ(p))/(ρ/ρ(p)) = F/ρ`: the SAME `η` at every centre.
-
-Transport lemmas:
-* `radialScaled_low_collar_gradient`: the nearest-direction gradient clause of `F` becomes that of
-  `F/R` in the normalized metric (same `ε`);
-* `radialScaled_chart_clauses`: a coarse-border chart at physical scale `ΔR` becomes the chart
-  `R⁻¹ Q` at scale `Δ` of the normalized metric;
-* `radialScaled_div_lipschitzWith`: `(1+ε)`-Lipschitz `F` gives `(1+ε)`-Lipschitz `F/R` for `R⁻¹ d`.
-
-Main theorem: `exists_edge_full_collar_family`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -33,14 +13,13 @@ open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Topology
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-/-- A `K`-Lipschitz function divided by `R` is `K`-Lipschitz for the rescaled distance `R⁻¹ d`. -/
 theorem radialScaled_div_lipschitzWith {X : Type*} [m : MetricSpace X] {F : X → ℝ} {K : ℝ≥0}
     (hF : LipschitzWith K F) {R : ℝ} (hR : 0 < R) :
     letI := m.rescale R⁻¹ (inv_pos.mpr hR)
@@ -56,8 +35,6 @@ theorem radialScaled_div_lipschitzWith {X : Type*} [m : MetricSpace X] {F : X �
       div_le_div_of_nonneg_right h hR.le
     _ = K * (R⁻¹ * @dist X m.toDist x y) := by field_simp
 
-/-- A coarse-border chart at physical scale `ΔR` is, after division by `R`, a coarse-border chart at
-scale `Δ` of the rescaled distance `R⁻¹ d`. -/
 theorem radialScaled_chart_clauses {X : Type*} [m : MetricSpace X] {Q : X → WithLp 2 (ℝ × ℝ)}
     {p : X} {A : Set X} {Δ τ R : ℝ} (hR : 0 < R) (hQp : Q p = 0)
     (hdist : ∀ x ∈ ball p (200 * (Δ * R)), ∀ y ∈ ball p (200 * (Δ * R)),
@@ -155,7 +132,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsRiemannianManifold I M] [hM : CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
-/-- The nearest-direction gradient clause transported to the normalization at scale `R`. -/
 theorem radialScaled_low_collar_gradient (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g) {R : ℝ} (hR : 0 < R) {F : M → ℝ} {A : Set M}
     {y : M} {ε : ℝ} (hF : MDifferentiableAt I 𝓘(ℝ, ℝ) F y)
@@ -215,7 +191,6 @@ theorem radialScaled_low_collar_gradient (g : SmoothRiemannianMetric I M)
   rw [hsplit, hval]
   exact hgrad _ hv'
 
-/-- The value clause transported to the normalization at scale `R`. -/
 theorem radialScaled_value_clause {X : Type*} [m : MetricSpace X] {F : X → ℝ} {A : Set X}
     {μ Δ R : ℝ} (hR : 0 < R) (hval : ∀ x, |F x - infDist x A| < μ * (Δ * R)) :
     letI := m.rescale R⁻¹ (inv_pos.mpr hR)
@@ -226,8 +201,6 @@ theorem radialScaled_value_clause {X : Type*} [m : MetricSpace X] {F : X → ℝ
   rw [← div_eq_inv_mul, div_le_iff₀ hR]
   linarith
 
-/-- The smoothing collar `C⁺` at physical scale `ΔR` is the collar `C⁺` at scale `Δ` of the
-normalized distance. -/
 theorem radialScaled_collar_subset {X : Type*} [m : MetricSpace X] {A O : Set X} {p : X}
     {Δ R : ℝ} (hR : 0 < R)
     (hCO : closedBall p (20 * (Δ * R)) ∩ {x | Δ * R / 25 ≤ infDist x A ∧
@@ -253,7 +226,6 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
   [SigmaCompactSpace M] [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] hM
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)] in
-/-- The normalized lower curvature bound at scale `R`. -/
 theorem radialScaled_sectional_bound (g : SmoothRiemannianMetric I M) {p : M} {R κ r : ℝ}
     (hR : 0 < R)
     (hsec : ∀ z ∈ ball p (r * R), SectionalBoundedBelowAt g z (-(κ / R) ^ 2)) :
@@ -281,13 +253,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 universe uE uH uM uY
 
-/-- **LFR38, finite family.** With the ordered parameters of `exists_edge_full_collar_parameters`
-(the strong tolerance `b₀` is fixed BEFORE the family), a finite family `P` of centres with
-coarse-border charts for the SAME closed set at their physical scales `Δρ(p)` and the normalized
-curvature bound gets ONE smoothing `F`: `0 ≤ F`, `(1+ε)`-Lipschitz, `μΔρ(p)`-close to `d_A`; and at
-every centre, in its normalization `(ρ(p)⁻¹ d, ρ(p)⁻² g)`, for every actual `(1, b)`-splitting `α`
-whose first coordinate is the chart's and every LFR19-type `f` for `α`, the original pair
-`(f, (F/ρ(p))/(ρ/ρ(p))) = (f, F/ρ)` has the full adapted collar of quality `γ` on the whole band. -/
 theorem exists_edge_full_collar_family {β γ : ℝ} (hβ : 0 < β) (hβγ : β < γ / 1000)
     (hγ : 0 < γ) (hγ1 : γ < 1 / 100) :
     ∃ σ₀ : ℝ, 0 < σ₀ ∧ ∃ Δ₀ : ℝ, 0 < Δ₀ ∧ ∀ Δ : ℝ, Δ₀ ≤ Δ →

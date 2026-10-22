@@ -4,8 +4,6 @@ import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Gradient
 import DifferentialGeometry.Geometry.Measure.Area.Riemannian
 import DifferentialGeometry.Geometry.Curvature.Coordinates.RiemannTensorBridge
 
-
-
 noncomputable section
 
 open Bundle Manifold InnerProductSpace
@@ -66,8 +64,6 @@ private theorem constant_field_bracket (v w z : ℂ) :
     VectorField.mlieBracketWithin_eq_lieBracketWithin]
   simp [VectorField.lieBracketWithin]
   rfl
-
-
 
 theorem riemann_conformalPlane_re {f : ℂ → ℝ} (hf : ContDiff ℝ ∞ f) (z : ℂ) :
     (riemannOp (LeviCivita (conformalEuclideanMetric f hf))
@@ -130,13 +126,10 @@ theorem riemann_conformalPlane_re {f : ℂ → ℝ} (hf : ContDiff ℝ ∞ f) (z
   dsimp [a, b] at hΔ ⊢
   linarith
 
-
-
 def planeGaussianCurvature (g : SmoothRiemannianMetric 𝓘(ℝ, ℂ) ℂ) (z : ℂ) : ℝ :=
   metricRm04StandardAt g z (1 : ℂ) Complex.I Complex.I (1 : ℂ) /
     (g.inner z (1 : ℂ) (1 : ℂ) * g.inner z Complex.I Complex.I -
       g.inner z (1 : ℂ) Complex.I ^ 2)
-
 
 theorem planeGaussianCurvature_conformal {f : ℂ → ℝ} (hf : ContDiff ℝ ∞ f) (z : ℂ) :
     planeGaussianCurvature (conformalEuclideanMetric f hf) z =
@@ -149,7 +142,6 @@ theorem planeGaussianCurvature_conformal {f : ℂ → ℝ} (hf : ContDiff ℝ �
   rw [show -2 * f z = -(2 * f z) by ring, Real.exp_neg]
   field_simp
 
-
 theorem tangentTwoJacobian_conformalPlane {f : ℂ → ℝ}
     (hf : ContDiff ℝ ∞ f) (z : ℂ) :
     tangentTwoJacobian (conformalEuclideanMetric f hf) (x := z) (1 : ℂ) Complex.I =
@@ -158,8 +150,6 @@ theorem tangentTwoJacobian_conformalPlane {f : ℂ → ℝ}
   · simp [conformalEuclideanMetric_inner]
   · simp [conformalEuclideanMetric_inner]
   · simp [conformalEuclideanMetric_inner]
-
-
 
 theorem planeGaussianCurvature_mul_areaDensity {f : ℂ → ℝ}
     (hf : ContDiff ℝ ∞ f) (z : ℂ) :

@@ -2,18 +2,11 @@ import DifferentialGeometry.Topology.LoopSpace.Lipschitz
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 
-
-
-
-
-
-
 noncomputable section
 
 open scoped NNReal
 
 namespace DifferentialGeometry.Topology
-
 
 theorem toCircle_chord_sub (x y : loopCircle) :
     ‖(AddCircle.toCircle (x - y) : ℂ) - 1‖ =
@@ -27,7 +20,6 @@ theorem toCircle_chord_sub (x y : loopCircle) :
     rw [sub_mul, mul_inv_cancel₀ hy]
   rw [heq, norm_mul, norm_inv, Circle.norm_coe, inv_one, mul_one]
 
-
 theorem loopCircle_exists_minimal_lift (θ : loopCircle) :
     ∃ t : ℝ, (t : loopCircle) = θ ∧ |t| = ‖θ‖ := by
   obtain ⟨x, rfl⟩ := QuotientAddGroup.mk_surjective θ
@@ -36,7 +28,6 @@ theorem loopCircle_exists_minimal_lift (θ : loopCircle) :
       (AddCircle.coe_eq_zero_iff (1 : ℝ)).mpr ⟨round x, by simp⟩
     rw [AddCircle.coe_sub, hi, sub_zero]
   · simp only [AddCircle.norm_eq, inv_one, one_mul, mul_one]
-
 
 theorem loopCircle_chord_le (θ : loopCircle) :
     ‖(AddCircle.toCircle θ : ℂ) - 1‖ ≤ (2 * Real.pi) * ‖θ‖ := by
@@ -49,15 +40,12 @@ theorem loopCircle_chord_le (θ : loopCircle) :
       rw [Real.norm_eq_abs, abs_mul, abs_of_pos (by positivity : 0 < 2 * Real.pi),
         hnorm, ht]
 
-
-
 theorem circle_boundary_lipschitz :
     LipschitzWith ⟨2 * Real.pi, by positivity⟩ (fun θ : loopCircle => (AddCircle.toCircle θ : ℂ)) := by
   apply LipschitzWith.of_dist_le_mul
   intro x y
   rw [dist_eq_norm, dist_eq_norm, ← toCircle_chord_sub]
   exact loopCircle_chord_le (x - y)
-
 
 theorem four_mul_loopCircle_norm_le_chord (θ : loopCircle) :
     4 * ‖θ‖ ≤ ‖(AddCircle.toCircle θ : ℂ) - 1‖ := by
@@ -83,8 +71,6 @@ theorem four_mul_loopCircle_norm_le_chord (θ : loopCircle) :
   have heq : 2 * Real.pi * t / 2 = Real.pi * t := by ring
   rw [heq, Real.norm_eq_abs, abs_mul, abs_of_pos (by norm_num : (0 : ℝ) < 2)]
   linarith
-
-
 
 theorem circle_parameter_lipschitz :
     LipschitzWith 1 (AddCircle.homeomorphCircle (T := (1 : ℝ)) one_ne_zero).symm := by

@@ -7,7 +7,7 @@ noncomputable section
 open Bundle Manifold Set Filter Function
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 open Surgery.Topology
 
@@ -298,4 +298,4 @@ theorem loopFamilyVelocityExtensionProducer_holds (a b : ℝ) :
     LoopFamilyVelocityExtensionProducer (I := I) (M := M) a b :=
   fun _ hγ hi hemb => loopFamilyVelocityExtension_of_smoothOn (I := I) hγ hi hemb
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening

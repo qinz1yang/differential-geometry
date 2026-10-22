@@ -1,15 +1,6 @@
 import DifferentialGeometry.Analysis.Elliptic.Euclidean.EigenfunctionPositive_EG
 import DifferentialGeometry.Analysis.InnerProductSpace.Laplacian
 
-/-!
-# The positive first Dirichlet eigenfunction on a domain in `ℂ` (S-W-EIG, G3)
-
-Transfer of `exists_positive_first_eigenfunction_EG` along the isometry
-`Complex.orthonormalBasisOneI.repr : ℂ ≃ₗᵢ[ℝ] ℝ²`.  The conformal coordinate of a Morrey disk is a
-point of `ℂ` and `|∇φ|² = (∂ₓφ)² + (∂ᵧφ)² = (fderiv φ z 1)² + (fderiv φ z I)²`, so the statement is
-the weighted problem `-Δ₀ u + W u = μ ρ u` with `ρ = λ`, `W = λ(K_Σ - q)` of the blueprint.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -21,7 +12,6 @@ namespace DifferentialGeometry.Analysis.Sobolev.Euclidean
 
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 
-/-- The orthonormal-basis identification `ℂ ≃ₗᵢ[ℝ] ℝ²`, `z ↦ (re z, im z)`. -/
 def cplxEquiv_EG : ℂ ≃ₗᵢ[ℝ] E2 := Complex.orthonormalBasisOneI.repr
 
 theorem cplxEquiv_symm_single_zero_EG :

@@ -8,7 +8,7 @@ open Bundle Set
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -41,9 +41,9 @@ theorem ricci_flow_pullback_eq_of_initial_isometry
     DifferentialGeometry.CheegerGromovCompactness.ricciTensor_pullback] using
     hpde t ht (Φ x) (mfderiv I I Φ x v) (mfderiv I I Φ x w)
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness
@@ -79,4 +79,4 @@ theorem ricci_flow_pullback_eq_on_slab_of_initial_isometry
     hcurv hcurvPull hRic hinitial.symm
   exact fun t ht => (he t ht).symm
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

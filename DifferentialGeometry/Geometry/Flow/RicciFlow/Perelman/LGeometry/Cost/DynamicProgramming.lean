@@ -3,7 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.Appr
 
 set_option autoImplicit false
 noncomputable section
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 open Set MeasureTheory
 open scoped ContDiff Manifold Topology
 open DifferentialGeometry.Geometry.Curvature
@@ -41,4 +41,4 @@ theorem lCost_le_add_lRegularizedAction_of_curvature_bound_on_carrier
   rw [hbeta0] at hjoin
   linarith
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

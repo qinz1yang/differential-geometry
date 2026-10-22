@@ -9,15 +9,6 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 
-/-! # Buffered C1 convergence of local metric isometries
-
-The coefficient fields and maps are the supplied ones on their original open
-coordinate domains. Uniform coercivity and first coefficient derivative bounds
-bound the Hessian through the differentiated metric law. Two mean value estimates
-then upgrade uniform C0 convergence to C1 on a fixed inner buffer. No convergence
-of derivatives, all-order regularity, or choice of a new map is an input.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -225,9 +216,6 @@ section FiniteDimensional
 
 variable [FiniteDimensional ℝ E] [CompleteSpace E]
 
-/-- The same C2 local metric isometry satisfies a quantitative C1 identity
-estimate on any genuine closed-ball buffer. The Hessian constant is derived
-from the actual coefficient fields, not assumed as an input. -/
 theorem norm_fderiv_sub_id_le_of_metric_isometry
     (B C : E → E →L[ℝ] E →L[ℝ] ℝ) (f : E → E)
     {U V : Set E} (hU : IsOpen U) (hV : IsOpen V)
@@ -267,9 +255,6 @@ theorem norm_fderiv_sub_id_le_of_metric_isometry
     (hCsym (f y) (hmap (hfit hy))) (hBlower y (hfit hy)) (hBupper y (hfit hy))
     (hClower (f y) (hmap (hfit hy))) (hdB y (hfit hy)) (hdC (f y) (hmap (hfit hy)))
 
-/-- Uniform C0 convergence of the original metric isometries, with eventual
-uniform first coefficient bounds and a fixed source buffer, implies order-one
-convergence of that same entire sequence. No subsequence is selected. -/
 theorem mapCPConvergenceOn_one_of_metric_isometries
     (B C : ℕ → E → E →L[ℝ] E →L[ℝ] ℝ) (f : ℕ → E → E)
     {U V K : Set E} (hU : IsOpen U) (hV : IsOpen V)

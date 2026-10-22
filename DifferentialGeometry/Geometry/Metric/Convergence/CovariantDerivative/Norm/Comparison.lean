@@ -22,7 +22,7 @@ namespace CheegerGromovCompactness
 
 open scoped Manifold ContDiff Topology BigOperators
 open Bundle DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Tensor.Coordinates
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -513,7 +513,7 @@ open Bundle
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Tensor.Coordinates
 open scoped Manifold ContDiff Topology BigOperators
 

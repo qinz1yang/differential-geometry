@@ -1,32 +1,18 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalScalarBall
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.LocalPropagation_P6L
 
-/-!
-# L6-A 第 2 层：`TerminalScalarBall` 的梯度小球界局部化（`_P6L`）
-
-局部化合同 `docs/geometrization/chapter8/design-C11-P6-localization-contract-20261006.md` §2 (G)：
-原 `ST/TerminalScalarBall.lean:47`（时间窗版）与 `:110` 的 `hgradient : ∀ x : P.Carrier, …`（carrier 全局）
-在证明里只经 `scalar_le_on_ball_of_gradient_bound`（`CN/LocalPropagation:347`）于时刻 `t ∈ 𝓝[<] s`、
-`B_t(x, 2·rad)` 内的路径点求值。这里 `hgradient` 只要求在 `U` 上，并加移动球包含前提
-`hU : ∀ᶠ t in 𝓝[<] s, B_t(x, 2·localPropagationRadius C/√(2Q)) ⊆ U`（ClosedSlab 调用方由
-`exists_pos_moving_closedBall_subset_terminal_ball`（`RF/Estimates/TerminalBallProtection`）给）。
-证明体照抄，叶子换成 `scalar_le_on_ball_of_gradient_bound_P6L`。
--/
-
 set_option autoImplicit false
 
 open Filter Set Bundle Manifold
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 
 universe u
 
-/-- **`_P6L`**：原 `TerminalLimitMetric.scalar_le_on_small_ball_of_gradient_bound_on_time_window`
-（`TerminalScalarBall:47`），`hgradient` 限于 `U`，加 `hU`；结论逐字。 -/
 theorem TerminalLimitMetric.scalar_le_on_small_ball_of_gradient_bound_on_time_window_P6L
     {P : OrientedThreeStage.{u}} {a s c : ℝ} {G : P.IncomingSlab a s}
     (L : G.TerminalLimitMetric) {q Q : ℝ} (C : ℝ≥0)
@@ -75,8 +61,6 @@ theorem TerminalLimitMetric.scalar_le_on_small_ball_of_gradient_bound_on_time_wi
   change G.flow.scalar t y.val ≤ 6 * Q
   simpa only [show (3 : ℝ) * (2 * Q) = 6 * Q by ring] using hh
 
-
-/-- **`_P6L`**：原 `TerminalLimitMetric.scalar_le_on_small_ball_of_gradient_bound`（`:110`，无时间窗）。 -/
 theorem TerminalLimitMetric.scalar_le_on_small_ball_of_gradient_bound_P6L
     {P : OrientedThreeStage.{u}} {a s : ℝ} {G : P.IncomingSlab a s}
     (L : G.TerminalLimitMetric) {q Q : ℝ} (C : ℝ≥0)
@@ -96,20 +80,4 @@ theorem TerminalLimitMetric.scalar_le_on_small_ball_of_gradient_bound_P6L
   L.scalar_le_on_small_ball_of_gradient_bound_on_time_window_P6L C hQ hqQ G.lt U
     (fun x hx t ht _ => hgradient x hx t ht) x hU hx y hy
 
-/-- consumer：原 `:110`（全局 `hgradient`）由 `_P6L` 版（`U = univ`）推出。 -/
-example {P : OrientedThreeStage.{u}} {a s : ℝ} {G : P.IncomingSlab a s}
-    (L : G.TerminalLimitMetric) {q Q : ℝ} (C : ℝ≥0)
-    (hQ : 0 < Q) (hqQ : q ≤ Q)
-    (hgradient : ∀ x : P.Carrier, ∀ t ∈ Ioo a s, q < G.flow.scalar t x →
-      ∀ v : TangentSpace ThreeModel x,
-        |scalarDifferential G.flow t x v| ≤ C * G.flow.scalar t x *
-          Real.sqrt (G.flow.scalar t x) * Real.sqrt ((G.flow.base.metric t).inner x v v))
-    (x : G.terminalRegularOpen) (hx : metricScalarAt L.metric x ≤ Q)
-    (y : G.terminalRegularOpen)
-    (hy : y ∈ riemannianClosedBallOf L.metric x
-      (localPropagationRadius C / (2 * Real.sqrt (2 * Q)))) :
-    metricScalarAt L.metric y ≤ 6 * Q :=
-  L.scalar_le_on_small_ball_of_gradient_bound_P6L C hQ hqQ univ
-    (fun x _ => hgradient x) x (Eventually.of_forall fun _ => subset_univ _) hx y hy
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab

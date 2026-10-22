@@ -3,21 +3,6 @@ import Mathlib.Analysis.Calculus.ParametricIntegral
 import Mathlib.Analysis.Calculus.ContDiff.FTaylorSeries
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
 
-/-!
-# F3-b (b2)：Gaussian mollifier 的 `C^∞` 一致收敛（S-MY-F3B1 G2，后缀 `_F3B1`）
-
-`f : E → F` 光滑紧支撑（`E` 有限维实内积空间，`F` 赋范空间）：
-- `tendstoUniformly_gaussMollify_F3B1`：`h` 连续紧支撑 ⇒ `M_δ h → h` 在 `E` 上一致（`δ → 0⁺`）。
-  证明：approximate identity，`‖M_δ h x - h x‖ ≤ ε' + 2B · ∫_{‖w‖>ρ} φ`，尾项 `→ 0`（dominated convergence）；
-- `hasFDerivAt_gaussMollify_F3B1`：`h` 是 `C¹` 紧支撑 ⇒ `D(M_δ h) = M_δ (D h)`
-  （`hasFDerivAt_integral_of_dominated_of_fderiv_le`，bound = `φ · sup‖Dh‖`）；
-- `iteratedFDeriv_gaussMollify_F3B1`：`iteratedFDeriv ℝ k (M_δ f) = M_δ (iteratedFDeriv ℝ k f)`
-  （对 `k` 归纳，
-  `iteratedFDeriv_succ_eq_comp_left` 的 curry 等距同构与积分交换）；
-- **G2 `tendstoUniformly_iteratedFDeriv_gaussMollify_F3B1`**：`∀ k`，
-  `iteratedFDeriv ℝ k (M_δ f) → iteratedFDeriv ℝ k f` 在整个 `E` 上一致（`δ → 0⁺`），再给序列版（`δ = 1/(n+1)`）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -32,7 +17,6 @@ section Tail
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E]
 
-/-- 尾部质量 `∫_{‖w‖>ρ} φ`（用 indicator 写）。 -/
 def gaussTailF3B1 (ρ : ℝ) : ℝ := ∫ w : E, {w : E | ρ < ‖w‖}.indicator gaussProfileF3B1 w
 
 theorem gaussTailF3B1_nonneg (ρ : ℝ) : 0 ≤ gaussTailF3B1 (E := E) ρ :=
@@ -66,12 +50,10 @@ variable {E G : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteD
   [MeasurableSpace E] [BorelSpace E] [NormedAddCommGroup G] [NormedSpace ℝ G] [CompleteSpace G]
 
 omit [CompleteSpace G] in
-/-- 有界连续函数乘 `φ` 可积。 -/
 theorem integrable_gaussProfile_smul_F3B1 {k : E → G} (hk : Continuous k) {C : ℝ}
     (hC : ∀ w, ‖k w‖ ≤ C) : Integrable (fun w => gaussProfileF3B1 w • k w) :=
   integrable_gaussProfileF3B1.smul_bdd C hk.aestronglyMeasurable (Eventually.of_forall hC)
 
-/-- **approximate identity（一致版）**：`h` 连续紧支撑 ⇒ `M_δ h → h` 在 `E` 上一致（`δ → 0⁺`）。 -/
 theorem tendstoUniformly_gaussMollify_F3B1 {h : E → G} (hc : Continuous h)
     (hs : HasCompactSupport h) :
     TendstoUniformly (fun δ : ℝ => gaussMollifyF3B1 δ h) h (𝓝[>] (0 : ℝ)) := by
@@ -90,7 +72,6 @@ theorem tendstoUniformly_gaussMollify_F3B1 {h : E → G} (hc : Continuous h)
   have hδρ : δ * ρ < η := by
     have := hδ.2
     rwa [lt_div_iff₀ hρpos] at this
-  -- 积分表示
   have hshift : Continuous fun w : E => h (x - δ • w) :=
     hc.comp (continuous_const.sub (continuous_const.smul continuous_id))
   have hint1 : Integrable (fun w : E => gaussProfileF3B1 w • h (x - δ • w)) :=
@@ -104,7 +85,6 @@ theorem tendstoUniformly_gaussMollify_F3B1 {h : E → G} (hc : Continuous h)
     simp_rw [smul_sub]
     rw [integral_sub hint1 hint2, h2]
     rfl
-  -- 被积函数的控制函数
   set b : E → ℝ := fun w => gaussProfileF3B1 w * (ε / 4) +
     2 * B * {w : E | ρ < ‖w‖}.indicator gaussProfileF3B1 w with hb
   have hind : Integrable ({w : E | ρ < ‖w‖}.indicator gaussProfileF3B1) :=
@@ -156,7 +136,6 @@ variable {E G : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteD
   [MeasurableSpace E] [BorelSpace E] [NormedAddCommGroup G] [NormedSpace ℝ G] [CompleteSpace G]
 
 omit [CompleteSpace G] in
-/-- **求导与 mollifier 交换**：`h` 是 `C¹` 紧支撑 ⇒ `D(M_δ h) = M_δ (Dh)`。 -/
 theorem hasFDerivAt_gaussMollify_F3B1 (δ : ℝ) {h : E → G} (hd : ContDiff ℝ 1 h)
     (hs : HasCompactSupport h) (x : E) :
     HasFDerivAt (gaussMollifyF3B1 δ h) (gaussMollifyF3B1 δ (fun y => fderiv ℝ h y) x) x := by
@@ -196,7 +175,6 @@ section Iterated
 variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
 
-/-- mollifier 与线性等距同构交换。 -/
 theorem gaussMollify_comp_linearIsometryEquiv_F3B1 {G G' : Type*} [NormedAddCommGroup G]
     [NormedSpace ℝ G] [CompleteSpace G] [NormedAddCommGroup G'] [NormedSpace ℝ G']
     [CompleteSpace G'] (e : G ≃ₗᵢ[ℝ] G') (δ : ℝ)
@@ -210,7 +188,6 @@ theorem gaussMollify_comp_linearIsometryEquiv_F3B1 {G G' : Type*} [NormedAddComm
   refine integral_congr_ae (Eventually.of_forall fun w => ?_)
   simp [map_smul]
 
-/-- `D^k (M_δ f) = M_δ (D^k f)`（`f` 光滑紧支撑）。 -/
 theorem iteratedFDeriv_gaussMollify_F3B1 (δ : ℝ) {f : E → F} (hd : ContDiff ℝ ∞ f)
     (hs : HasCompactSupport f) (k : ℕ) :
     iteratedFDeriv ℝ k (gaussMollifyF3B1 δ f) = gaussMollifyF3B1 δ (iteratedFDeriv ℝ k f) := by
@@ -231,7 +208,6 @@ theorem iteratedFDeriv_gaussMollify_F3B1 (δ : ℝ) {f : E → F} (hd : ContDiff
       (continuousMultilinearCurryLeftEquiv ℝ (fun _ : Fin (k + 1) => E) F).symm δ
       (fun y => fderiv ℝ (iteratedFDeriv ℝ k f) y) x).symm
 
-/-- **G2**：`f` 光滑紧支撑 ⇒ 每阶导数在整个 `E` 上一致收敛（`δ → 0⁺`）。 -/
 theorem tendstoUniformly_iteratedFDeriv_gaussMollify_F3B1 {f : E → F} (hd : ContDiff ℝ ∞ f)
     (hs : HasCompactSupport f) (k : ℕ) :
     TendstoUniformly (fun δ : ℝ => iteratedFDeriv ℝ k (gaussMollifyF3B1 δ f))
@@ -244,7 +220,6 @@ theorem tendstoUniformly_iteratedFDeriv_gaussMollify_F3B1 {f : E → F} (hd : Co
   rw [e]
   exact h
 
-/-- G2 的序列版：`δₙ = 1/(n+1)`。 -/
 theorem tendstoUniformly_iteratedFDeriv_gaussMollify_seq_F3B1 {f : E → F} (hd : ContDiff ℝ ∞ f)
     (hs : HasCompactSupport f) (k : ℕ) :
     TendstoUniformly (fun n : ℕ => iteratedFDeriv ℝ k (gaussMollifyF3B1 (1 / ((n : ℝ) + 1)) f))

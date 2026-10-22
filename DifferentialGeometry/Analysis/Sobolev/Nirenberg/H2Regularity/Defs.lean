@@ -2,7 +2,6 @@ import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotient
 import DifferentialGeometry.External.DeGiorgi.SobolevSpace.WeakDerivatives
 import DifferentialGeometry.External.DeGiorgi.EllipticCoefficients
 
-
 noncomputable section
 
 open MeasureTheory Metric Filter Topology Set Function

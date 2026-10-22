@@ -1,48 +1,20 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialBirthVolumeOrReserve
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialPhysicalVolumeOrReserve
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallTestLargeReserveVolume
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallTestLargeReserveVolumePortC11P
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialClosedEventRestart
-
-/-!
-# S-CH11-FIX11 patched-at-path `PreparedSpatialPhysicalVolumeEvent`
-
-来源：donor `PreparedSpatialPhysicalVolumeEvent.lean`（Jui-Hui `chapter11-astra` @ `a73e4bdbfd`）。
-donor 文本在本树 elaboration 失败；下游模块对本路径 `open private … from`，
-所以修补文本就放在原路径（patched-at-path）。只有 elaboration 层面修补
-（no statement / definition / proof idea altered；不加 `set_option`）：
-* 陈述里 `SpatialCanonicalWitness`（l.312/1209）、`normalizedDatum`（l.424/497/1321/1394）
-  unknown identifier（statement 级；`autoImplicit false`）→ header 补
-  `open DifferentialGeometry.Geometry.Neck` 与
-  `open …Perelman.CanonicalNeighborhood.FiniteHorn`（同 FIX12 / FIX11 G8 对
-  `PreparedSpatialPhysicalVolumeOrReserve` / `PreparedSpatialBirthVolumeOrReserve` 补的那批）；
-* `open private GC.GeneralFlow.closed_pole_volume_or_reserve_with_saved_window_scale_bound from
-  …PreparedSpatialBirthVolumeOrReserve` 的 `GC.GeneralFlow.` 前缀在本树不生效 → 去前缀；
-* `S.exists_query_activation_class …` 点记号：它是 `PreparedSpatialQueryReserve` 里
-  `namespace PreparedSpatialChain` 的 private 定理，`open private … from` 只开放全名 →
-  `PreparedSpatialChain.exists_query_activation_class S …`（同 G4 / G5）；
-* `hObservation` 里 `unfold ObservationTower.observe; rw [Nat.ceil_natCast]; rfl`：motive 不
-  type correct（`atIndex _a ↑n ⋯ ⋯` 的证明项依赖 `_a`）→
-  `simp only [ObservationTower.observe, Nat.ceil_natCast]; rfl`（同 FIX12 / G8）；
-* **heartbeat 例外（lead 预裁：{300000, 400000, 600000} 取实测最小通过值，≤ 600000）**：
-  两条声明各约 900 / 720 行，陈述不可拆（donor 陈述原样），逐声明加
-  `set_option maxHeartbeats N in`（不整文件），注释置于 docstring 之前。实测（同一份修补文本，
-  只改值）：两条声明在 300000 与 400000 均超限（`whnf` / `isDefEq` timeout），两条同为
-  600000 通过 → 两处都取 600000；
-* 12 个陈述 / 中间 binder（`hf` / `hl` / `hle` / `hstart`）不被引用 → 加 `_` 前缀。
--/
 
 set_option autoImplicit false
 noncomputable section
-open Set Filter Manifold MeasureTheory DifferentialGeometry DifferentialGeometry.PDE.RicciFlow
+open Set Filter Manifold MeasureTheory DifferentialGeometry DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.RicciFlow.Perelman
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Neck
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff NNReal ENNReal Topology BigOperators
-namespace GC.GeneralFlow
+namespace DifferentialGeometry.RicciFlow.Surgery
 universe u
 private local instance : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
 
@@ -60,8 +32,6 @@ open private closed_pole_volume_or_reserve_with_saved_window_scale_bound from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialBirthVolumeOrReserve
 
 set_option maxHeartbeats 600000 in
--- heartbeat exception 600000 (measured 300000/400000 fail, 600000 pass), lead 04:5x
-/-- One original surgery carries the two volume branches and its saved positive-event restart. -/
 theorem exists_surgery_with_same_flow_volume_or_reserve_and_positive_event_restart_with_closed_support_and_window_scale_bound
     (Dstar : ℝ) (hDstar : StandardCap.transitionEnd < Dstar) :
     ∃ εcap cBG : ℝ, 0 < εcap ∧ 0 < cBG ∧
@@ -98,7 +68,7 @@ theorem exists_surgery_with_same_flow_volume_or_reserve_and_positive_event_resta
       (∀ (Aact Ebound rTerm qDeriv ρ : ℝ),
     0 ≤ Ebound → 0 < rTerm → 0 < qDeriv → 0 < ρ →
   let req := request Aact Ebound rTerm qDeriv ρ
-  ∀ {P Q : OrientedThreeStage.{u}} {a s : ℝ} (event : MetricCutCapEvent P Q a s)
+  ∀ {P Q : OrientedThreeStage.{u}} {a s : ℝ} (event : Topology.MetricCutCapEvent P Q a s)
     {fixed : StaticCapScaffold} {Dbig ζ : ℝ} {m : ℕ},
     req.2.1 ≤ Dbig → req.2.2.1 ≤ m → ζ ≤ req.1 →
     ∀ {b : event.RetainedBoundaryIndex}
@@ -313,7 +283,7 @@ theorem exists_surgery_with_same_flow_volume_or_reserve_and_positive_event_resta
     let mcut : ℕ → ℕ := fun n => (preparedSpatialPhysicalQualityRequest request n (rNext n)).2.2.1
     ∃ W : ∀ n, PreparedSpatialStepRetention (S.state n) (S.state (n + 1))
       (S.accuracy n) (1 / ((n : ℝ) + 2)) (εcut n) (Dcut n) (mcut n),
-    ∃ (F : GC.Interface.RawSurgery P g) (q : CutoffParameters) (κ : ℝ → ℝ)
+    ∃ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters) (κ : ℝ → ℝ)
       (records : ∀ n, ∀ i : Fin (F.tower.history n).eventCount,
         GeometricCutoffRecord (F.tower.history n).toHistory i q),
       (
@@ -718,7 +688,7 @@ theorem exists_surgery_with_same_flow_volume_or_reserve_and_positive_event_resta
            c ^ 2 / M < T - (S.state j).shift) ∧
           ∀ (A : ℝ), 0 < A →
           ∀ (p x : (H.stageAt T).Carrier),
-            GC.LongTime.hasSmallParabolicCurvature H T p r →
+            DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature H T p r →
             ENNReal.ofReal (A⁻¹ * r ^ 3) ≤
               riemannianVolumeMeasure ThreeModel (H.stageAt T).Carrier
                 (H.stageMetric (H.activeStage T) T)
@@ -761,7 +731,7 @@ theorem exists_surgery_with_same_flow_volume_or_reserve_and_positive_event_resta
            0 < c ∧ c ≤ cMargin ∧ σ / 100 = c / Real.sqrt M) ∧
           ∀ (A : ℝ), 0 < A →
           ∀ (p x : (H.stageAt T).Carrier),
-            GC.LongTime.hasSmallParabolicCurvature H T p r →
+            DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature H T p r →
             ENNReal.ofReal (A⁻¹ * r ^ 3) ≤
               riemannianVolumeMeasure ThreeModel (H.stageAt T).Carrier
                 (H.stageMetric (H.activeStage T) T)
@@ -940,7 +910,7 @@ theorem exists_surgery_with_same_flow_volume_or_reserve_and_positive_event_resta
     let xR := cast_point hstage.symm x
     have hpR : HEq pR p := cast_point_heq hstage.symm p
     have hxR : HEq xR x := cast_point_heq hstage.symm x
-    have hseedR : GC.LongTime.hasSmallParabolicCurvature (H.restrict u) tR pR r :=
+    have hseedR : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (H.restrict u) tR pR r :=
       restricted_small_parabolic_curvature H u tR pR p hpR hseed
     have htestR : (H.restrict u).isParabolicallyRmControlledBall tR xR ρ :=
       restricted_controlled_ball H u tR xR x hxR htest
@@ -974,7 +944,6 @@ theorem exists_surgery_with_same_flow_volume_or_reserve_and_positive_event_resta
       (mul_le_mul_of_nonneg_right hcoef (pow_nonneg htest.1.le 3))).trans hvolumeLarge
 
 set_option maxHeartbeats 600000 in
--- heartbeat exception 600000 (measured 300000/400000 fail, 600000 pass), lead 04:5x
 theorem exists_surgery_with_same_flow_volume_or_reserve_and_positive_event_restart
     (Dstar : ℝ) (hDstar : StandardCap.transitionEnd < Dstar) :
     ∃ εcap cBG : ℝ, 0 < εcap ∧ 0 < cBG ∧
@@ -1212,7 +1181,7 @@ theorem exists_surgery_with_same_flow_volume_or_reserve_and_positive_event_resta
     let mcut : ℕ → ℕ := fun n => (preparedSpatialPhysicalQualityRequest request n (rNext n)).2.2.1
     ∃ W : ∀ n, PreparedSpatialStepRetention (S.state n) (S.state (n + 1))
       (S.accuracy n) (1 / ((n : ℝ) + 2)) (εcut n) (Dcut n) (mcut n),
-    ∃ (F : GC.Interface.RawSurgery P g) (q : CutoffParameters) (κ : ℝ → ℝ)
+    ∃ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters) (κ : ℝ → ℝ)
       (records : ∀ n, ∀ i : Fin (F.tower.history n).eventCount,
         GeometricCutoffRecord (F.tower.history n).toHistory i q),
       (
@@ -1617,7 +1586,7 @@ theorem exists_surgery_with_same_flow_volume_or_reserve_and_positive_event_resta
            c ^ 2 / M < T - (S.state j).shift) ∧
           ∀ (A : ℝ), 0 < A →
           ∀ (p x : (H.stageAt T).Carrier),
-            GC.LongTime.hasSmallParabolicCurvature H T p r →
+            DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature H T p r →
             ENNReal.ofReal (A⁻¹ * r ^ 3) ≤
               riemannianVolumeMeasure ThreeModel (H.stageAt T).Carrier
                 (H.stageMetric (H.activeStage T) T)
@@ -1660,7 +1629,7 @@ theorem exists_surgery_with_same_flow_volume_or_reserve_and_positive_event_resta
            0 < c ∧ c ≤ cMargin ∧ σ / 100 = c / Real.sqrt M) ∧
           ∀ (A : ℝ), 0 < A →
           ∀ (p x : (H.stageAt T).Carrier),
-            GC.LongTime.hasSmallParabolicCurvature H T p r →
+            DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature H T p r →
             ENNReal.ofReal (A⁻¹ * r ^ 3) ≤
               riemannianVolumeMeasure ThreeModel (H.stageAt T).Carrier
                 (H.stageMetric (H.activeStage T) T)
@@ -1702,4 +1671,4 @@ theorem exists_surgery_with_same_flow_volume_or_reserve_and_positive_event_resta
   exact hSupport H parameters records hrecenter hfixed hscalar t p x r A hr hA hT hseed
     aSeed hSeedTime hSeedClock seedTrace a has hat v hv hhalf hclock
 
-end GC.GeneralFlow
+end DifferentialGeometry.RicciFlow.Surgery

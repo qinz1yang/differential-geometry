@@ -641,7 +641,6 @@ theorem exists_parameterSecondDerivative_forcing_lift_of_principal_norm_lt_one
   exact exists_normalized_parameterDerivative_forcing_lift g (2 : ℝ) hT a ham C2h C2l G R
     hC2h hC2l hC2hlt hC2llt hfLeq
 
-
 section ResidualSource
 
 attribute [local instance] vectorTensorHsNormedSpace
@@ -669,7 +668,6 @@ private abbrev circleResidualCore
       (by infer_instance) (by infer_instance) (by infer_instance) (by infer_instance)
       (by infer_instance) (by infer_instance) g 0 0 q T
 
-
 private abbrev circleResidualInclusionCore
     {ι : Type*} [Fintype ι]
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) {T : ℝ} (hT : 0 < T) :=
@@ -695,7 +693,6 @@ private abbrev circleResidualInclusionCore
       (by norm_num) hT
       (tensorResolventL2_isCompactOperator (I := 𝓘(ℝ, ℝ))
         (M := AddCircle (1 : ℝ)) g 0 0)
-
 
 section ResidualInclusion
 
@@ -791,7 +788,6 @@ private abbrev circleResidualHeatCore
       (by infer_instance) (by infer_instance) g 0 0 ((0 : ℕ) : ℝ) T hT
       (tensorResolventL2_isCompactOperator (I := 𝓘(ℝ, ℝ))
         (M := AddCircle (1 : ℝ)) g 0 0)
-
 
 section ResidualHeat
 
@@ -994,7 +990,6 @@ private abbrev referenceForcingStabilityCore
       (tensorResolventL2_isCompactOperator (I := 𝓘(ℝ, ℝ))
         (M := AddCircle (1 : ℝ)) g 0 0)
 
-
 section
 
 variable
@@ -1096,7 +1091,6 @@ private abbrev referenceResidualCongrCore
       (by infer_instance) (by infer_instance) (by infer_instance) (by infer_instance)
       (by infer_instance) (by infer_instance) g 0 0 ((1 : ℕ) : ℝ) T hT
 
-
 section ResidualCongruence
 
 variable {ι : Type*} [Fintype ι]
@@ -1140,7 +1134,6 @@ private theorem reference_residual_congr_ae :
   exact referenceResidualCongrValue g hT a₁ a₂ b₁ b₂ ha₁ ha₂ hb₁ hb₂ C₁ C₂ hC₁ hC₂ hae hbe
 
 end ResidualCongruence
-
 
 private theorem reference_residual_tendsto_of_coefficient_representatives
     {X ι : Type*} [Fintype ι] {l : Filter X}

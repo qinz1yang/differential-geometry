@@ -9,7 +9,7 @@ open Set Function Manifold DifferentialGeometry.Geometry.Neck
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Manifold
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -153,4 +153,4 @@ theorem standardNeckTubeSystem_iUnion_range_coreBoundarySphere_nonempty :
 
 end StandardNeck
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

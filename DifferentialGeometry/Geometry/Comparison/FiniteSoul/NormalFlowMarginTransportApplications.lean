@@ -1,24 +1,6 @@
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalFlowMarginTransport
 import DifferentialGeometry.Geometry.Metric.Pullback.TransportedCarrier
 
-/-!
-# LFR46.2 in the transported carrier of LFR47 (lane CMS3-FLOW2, G4; LFR49 item (b))
-
-The carrier `N' = TransportedCarrier e` of LFR47 (the points of `M` with the smooth structure of
-the total space, transported along LFR46's `C^(r−2)` diffeomorphism `e`) carries the UNCHANGED metric
-`G = TransportedCarrier.metric e g` and LFR47's smooth field `W` reading as `X` through the identity
-transition (`exists_smooth_carrierFlow`). The identity transition is a `C¹` isometry with
-`G = id^* g`, so `G`'s finite minimizing directions go to `g`'s
-(`mfderiv_mem_finiteMinimizingDirectionsTo_of_isometry`), and LFR46.2's margin of `X` becomes the
-margin of `W` against `G`'s FINITE minimizing directions, as LFR49's kernel T4 (`hVdir`) consumes.
-
-The Riemannian-bundle structure of `N'` whose norm is `G` (and `IsRiemannianManifold`) is an
-instance argument here: installing it is part of LFR49's item (a) (the carrier rechart).
-
-* `inner_le_carrierMargin`: the margin of `W` against `G`'s finite minimizing directions to the
-  carrier point of `p`, beyond `A₂`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -48,12 +30,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 variable {r : ℕ∞}
 
-/-- **LFR46.2 in the carrier (LFR49 item (b)).** Let `e` be LFR46's `C^(r−2)` diffeomorphism
-(`3 ≤ r`), `G = TransportedCarrier.metric e g` the unchanged metric read in the carrier (order
-`r' + 1`, `2 ≤ r'`), Riemannian on the carrier (`hGnorm`), and `W` a field on the carrier reading
-as `X` through the identity transition. If `X` has LFR46.2's margin `−1/4` against `g`'s minimizing
-directions to `p` beyond `A₂`, then `W` has it against `G`'s FINITE minimizing directions to the
-carrier point of `p`. -/
 theorem inner_le_carrierMargin
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 3 ≤ r)
@@ -97,10 +73,6 @@ section Interface
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-/-- **LFR49 item (b), the binding interface** (`build-logs/scratch/LFR49/Assembly.lean`, verbatim
-statement): a `C¹` distance-preserving `κ` with `G' = κ^* g` carries the finite minimizing
-directions of `G'` to a set `T` into those of `g` to `κ '' T`. One line from the cross-model kernel
-`mfderiv_mem_finiteMinimizingDirectionsTo_of_isometry`. -/
 theorem cms3flow2_finiteMinimizingDirectionsTo_map
     {N' M : Type*} [MetricSpace N'] [ChartedSpace H N'] [IsManifold I ∞ N']
     [RiemannianBundle (fun x : N' => TangentSpace I x)] [IsRiemannianManifold I N']

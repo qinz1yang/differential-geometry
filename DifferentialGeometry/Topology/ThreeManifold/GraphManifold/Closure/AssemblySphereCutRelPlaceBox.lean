@@ -4,39 +4,20 @@ import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Chart
 import Mathlib.LinearAlgebra.Complex.Determinant
 import Mathlib.Geometry.Manifold.Instances.Sphere
 
-/-!
-# Chapter-14 assembly, relative COMPARE G2: a conjugation-symmetric Euclidean box in the solid torus
-
-Lane ASM-L2e, group G2 (first part). The placement of a ball chart into a fibre tube compares two
-balls inside ONE Euclidean chart of the solid torus `solidSet` in which the conjugation
-`(w, θ) ↦ (w̄, θ)` is a linear reflection; the orientation choice is then a determinant sign.
-
-* `planeCircleConj`, `solidConj ε`: the conjugation of `PlaneLift × Circle` and of `solidSet`
-  (`ε = false`: the identity).
-* `solidInteriorPD`: the inclusion of the interior of `solidSet`, a partial diffeomorphism.
-* `planeCircleBox`: a Euclidean chart `E³ ⊇ V → PlaneLift × Circle` (`V` open and convex), with
-  `planeCircleBox_conj`: `conj (box x) = box (R x)` for a linear `R` with `det R = -1`
-  (`boxReflection_det`), `R V = V`; its image has plane radius `< 1/4`.
-* `solidBox`: the same chart into `solidSet`, and `tubeBox φ`: the chart pushed into a manifold
-  through a tube chart `φ` scaled by `1/3`, with `solidTubeFill φ (solidBox x) = tubeBox φ x`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold Metric
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "E1" => EuclideanSpace ℝ (Fin 1)
-
-/-! ### Conjugation -/
 
 theorem contMDiff_planeCircleConj :
     ContMDiff (𝓘(ℝ, ℂ).prod (𝓡 1)) (𝓘(ℝ, ℂ).prod (𝓡 1)) ∞
@@ -44,7 +25,6 @@ theorem contMDiff_planeCircleConj :
   (contMDiff_planeLift_up.comp (Complex.conjCLE.contDiff.contMDiff.comp
     (contMDiff_planeLift_down.comp contMDiff_fst))).prodMk contMDiff_snd
 
-/-- Complex conjugation on the plane factor of `PlaneLift × Circle`. -/
 def planeCircleConj : (PlaneLift.{u} × Circle) ≃ₘ⟮𝓘(ℝ, ℂ).prod (𝓡 1), 𝓘(ℝ, ℂ).prod (𝓡 1)⟯
     (PlaneLift.{u} × Circle) where
   toFun p := (ULift.up (Complex.conjCLE p.1.down), p.2)
@@ -70,7 +50,6 @@ theorem planeCircleConj_norm (p : PlaneLift.{u} × Circle) :
   change ‖(starRingEnd ℂ) p.1.down‖ = _
   exact Complex.norm_conj _
 
-/-- The conjugation of the solid torus (`ε = true`) or the identity (`ε = false`). -/
 def solidConj : Bool → (solidSet.{u} ≃ₘ⟮𝓡∂ 3, 𝓡∂ 3⟯ solidSet.{u})
   | true => solidAtlas.diffeomorphOfAmbient solidAtlas planeCircleConj (fun x => by
       rw [mem_solidSet_iff, mem_solidSet_iff, planeCircleConj_norm])
@@ -90,15 +69,12 @@ theorem solidConj_norm (ε : Bool) (x : solidSet.{u}) :
   · rfl
   · exact Complex.norm_conj _
 
-/-! ### The interior of the solid torus -/
-
 theorem mem_interior_solidSet {p : PlaneLift.{u} × Circle} (hp : ‖p.1.down‖ < 3) :
     p ∈ interior solidSet.{u} := by
   have hopen : IsOpen {q : PlaneLift.{u} × Circle | ‖q.1.down‖ < 3} :=
     isOpen_lt (continuous_norm.comp (continuous_uliftDown.comp continuous_fst)) continuous_const
   exact interior_maximal (fun q hq => (mem_solidSet_iff q).mpr (le_of_lt hq)) hopen hp
 
-/-- The inclusion of the interior of the solid torus. -/
 def solidInteriorPD : PartialDiffeomorph (𝓡∂ 3) (𝓘(ℝ, ℂ).prod (𝓡 1)) solidSet.{u}
     (PlaneLift.{u} × Circle) ∞ :=
   solidAtlas.interiorPartialDiffeomorph (Classical.arbitrary solidSet.{u})
@@ -111,15 +87,11 @@ theorem solidInteriorPD_symm_val {p : PlaneLift.{u} × Circle} (hp : p ∈ inter
     (solidInteriorPD.symm p).val = p :=
   solidInteriorPD.right_inv hp
 
-/-! ### The Euclidean box -/
-
-/-- A linear identification of `E³` with `ℂ × E¹`. -/
 def boxLinear : E3 ≃L[ℝ] ℂ × E1 :=
   ContinuousLinearEquiv.ofFinrankEq (by
     rw [finrank_euclideanSpace_fin, Module.finrank_prod, Complex.finrank_real_complex,
       finrank_euclideanSpace_fin])
 
-/-- The chart of the circle at `1`. -/
 def circleChart : PartialDiffeomorph (𝓡 1) 𝓘(ℝ, E1) Circle E1 ∞ :=
   DifferentialGeometry.PartialDiffeomorph.extChartAt (𝓡 1) ∞ (1 : Circle)
 
@@ -129,7 +101,6 @@ theorem circleChart_one_mem : (1 : Circle) ∈ circleChart.source :=
 theorem exists_circleBox : ∃ ρ > (0 : ℝ), ball (circleChart (1 : Circle)) ρ ⊆ circleChart.target :=
   Metric.isOpen_iff.mp circleChart.open_target _ (circleChart.map_source circleChart_one_mem)
 
-/-- The radius of the circle factor of the box. -/
 def circleBoxRadius : ℝ := exists_circleBox.choose
 
 theorem circleBoxRadius_pos : 0 < circleBoxRadius := exists_circleBox.choose_spec.1
@@ -137,10 +108,8 @@ theorem circleBoxRadius_pos : 0 < circleBoxRadius := exists_circleBox.choose_spe
 theorem circleBox_subset : ball (circleChart (1 : Circle)) circleBoxRadius ⊆ circleChart.target :=
   exists_circleBox.choose_spec.2
 
-/-- The box in `ℂ × E¹`. -/
 def boxCoord : Set (ℂ × E1) := ball (0 : ℂ) (1 / 4) ×ˢ ball (circleChart (1 : Circle)) circleBoxRadius
 
-/-- The box in `E³`. -/
 def boxSet : Set E3 := boxLinear ⁻¹' boxCoord
 
 theorem isOpen_boxCoord : IsOpen boxCoord := isOpen_ball.prod isOpen_ball
@@ -156,7 +125,6 @@ theorem boxSet_nonempty : boxSet.Nonempty :=
     rw [ContinuousLinearEquiv.apply_symm_apply]
     exact ⟨mem_ball_self (by norm_num), mem_ball_self circleBoxRadius_pos⟩⟩
 
-/-- The box chart of `PlaneLift × Circle`. -/
 def planeCircleBox : PartialDiffeomorph 𝓘(ℝ, E3) (𝓘(ℝ, ℂ).prod (𝓡 1)) E3
     (PlaneLift.{u} × Circle) ∞ where
   toFun x := (ULift.up (boxLinear x).1, circleChart.symm (boxLinear x).2)
@@ -217,7 +185,6 @@ theorem planeCircleBox_source : (planeCircleBox.{u}).source = boxSet := rfl
 theorem planeCircleBox_norm {x : E3} (hx : x ∈ boxSet) : ‖(planeCircleBox.{u} x).1.down‖ < 1 / 4 :=
   mem_ball_zero_iff.mp hx.1
 
-/-- The linear reflection of the box induced by the conjugation. -/
 def boxReflection : E3 ≃L[ℝ] E3 :=
   boxLinear.trans ((Complex.conjCLE.prodCongr (ContinuousLinearEquiv.refl ℝ E1)).trans
     boxLinear.symm)
@@ -237,7 +204,6 @@ theorem boxReflection_mem {x : E3} (hx : x ∈ boxSet) : boxReflection x ∈ box
   change ‖(starRingEnd ℂ) (boxLinear x).1‖ < 1 / 4
   rwa [Complex.norm_conj]
 
-/-- **Equivariance.** The conjugation acts on the box chart through the linear reflection. -/
 theorem planeCircleBox_conj (x : E3) :
     planeCircleConj (planeCircleBox.{u} x) = planeCircleBox.{u} (boxReflection x) := by
   rw [planeCircleBox_apply, planeCircleBox_apply, boxLinear_boxReflection]
@@ -257,9 +223,6 @@ theorem boxReflection_det : LinearMap.det (boxReflection : E3 →ₗ[ℝ] E3) = 
     LinearMap.ext fun x => rfl
   rw [h, LinearMap.det_conj, hK]
 
-/-! ### The box in the solid torus and in a tube -/
-
-/-- The box chart of the solid torus. -/
 def solidBox : PartialDiffeomorph 𝓘(ℝ, E3) (𝓡∂ 3) E3 solidSet.{u} ∞ :=
   planeCircleBox.trans solidInteriorPD.symm
 
@@ -299,7 +262,6 @@ theorem solidBox_target_norm {y : solidSet.{u}} (hy : y ∈ (solidBox.{u}).targe
   rw [← he]
   exact solidBox_norm hs
 
-/-- **Equivariance in the solid torus.** -/
 theorem solidConj_solidBox (ε : Bool) {x : E3} (hx : x ∈ boxSet) :
     solidConj ε (solidBox.{u} x) = solidBox.{u} (if ε then boxReflection x else x) := by
   cases ε
@@ -316,7 +278,6 @@ theorem contMDiff_planeCircleScale (a : ℝ) :
     (((a • (ContinuousLinearMap.id ℝ ℂ)).contDiff.contMDiff).comp
       (contMDiff_planeLift_down.comp contMDiff_fst))).prodMk contMDiff_snd
 
-/-- The scaling `w ↦ w / 3` of the plane factor. -/
 def planeCircleThird : (PlaneLift.{u} × Circle) ≃ₘ⟮𝓘(ℝ, ℂ).prod (𝓡 1), 𝓘(ℝ, ℂ).prod (𝓡 1)⟯
     (PlaneLift.{u} × Circle) where
   toFun p := (ULift.up ((1 / 3 : ℝ) • p.1.down), p.2)
@@ -334,7 +295,6 @@ def planeCircleThird : (PlaneLift.{u} × Circle) ≃ₘ⟮𝓘(ℝ, ℂ).prod (�
   contMDiff_toFun := contMDiff_planeCircleScale (1 / 3)
   contMDiff_invFun := contMDiff_planeCircleScale 3
 
-/-- The radius-three solid torus filled into the unit tube of a tube chart. -/
 def solidTubeFill {H M : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E3 H}
     [TopologicalSpace M] [ChartedSpace H M]
     (φ : PartialDiffeomorph (𝓘(ℝ, ℂ).prod (𝓡 1)) I (PlaneLift.{u} × Circle) M ∞)
@@ -347,7 +307,6 @@ variable {H M : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E3 H}
   [TopologicalSpace M] [ChartedSpace H M]
   (φ : PartialDiffeomorph (𝓘(ℝ, ℂ).prod (𝓡 1)) I (PlaneLift.{u} × Circle) M ∞)
 
-/-- The box chart pushed into a manifold through a tube chart. -/
 def tubeBox : PartialDiffeomorph 𝓘(ℝ, E3) I E3 M ∞ :=
   (planeCircleBox.trans planeCircleThird.toPartialDiffeomorph).trans φ
 
@@ -369,7 +328,6 @@ theorem tubeBox_source (h3 : {p : PlaneLift.{u} × Circle | ‖p.1.down‖ ≤ 3
 
 theorem tubeBox_target_subset : (tubeBox φ).target ⊆ φ.target := fun _ hy => hy.1
 
-/-- The fill of the solid box is the tube box. -/
 theorem solidTubeFill_solidBox {x : E3} (hx : x ∈ boxSet) :
     solidTubeFill φ (solidBox.{u} x) = tubeBox φ x := by
   rw [solidTubeFill, solidBox_val hx, tubeBox_apply]
@@ -380,4 +338,4 @@ theorem solidTubeFill_solidBox {x : E3} (hx : x ∈ boxSet) :
 
 end Tube
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

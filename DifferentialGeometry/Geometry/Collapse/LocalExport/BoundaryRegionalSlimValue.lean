@@ -1,23 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRegionalSlim
 import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimChartValueTolerance
 
-/-!
-# The regional slim family with LFR19's separate value tolerance `vs` (lane BCG-2, review 51 Q4)
-
-Review 51, question 4 (binding): the boundary slim value clause of BCG02 (`|η_j − u_j| < vs` with
-`vs < min(v_closed, ϑ₃/4)`, register R17) is produced inside the REGIONAL slim producer by the
-general LC85 producer with a separate value tolerance, `exists_slimChart_vs` (complete, σ-compact,
-boundaryless carrier; no compactness), with ONE `choose` over the whole existence statement
-(chart → formula cutoff → packet equality → `SlimCentreOn` with value and cutoff clauses). The
-value clause is stated on `B(j, 10⁶Δρ(j))` only (not extrapolated beyond `L = 10⁶Δ`).
-
-* `SlimCentreOn.coord_BCG2`: the slim coordinate `η_j` of a regional slim centre as a function on
-  the carrier (packet projection; the twin of the closed `SlimCentre.coord`);
-* `exists_regional_slimFamily_vs_BCG2`: `exists_regional_slimFamily_BDRY4` (same hypotheses, `vs`
-  after `σs`) whose centres carry, besides the formula cutoff, the value clause.
-The consumer is the enriched base family kernel (`LocalPacketsOnB`, LE/BoundaryPacketsB.lean).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -28,7 +11,7 @@ open DifferentialGeometry.Topology.Ehresmann
 open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
-open GC.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
+open DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Integral.Measure DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Analysis
@@ -49,8 +32,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p}
 
-/-- The slim coordinate `η_j` of a regional slim centre, as a function on the carrier (the packet's
-coordinate; twin of `SlimCentre.coord` with the carrier's own completeness). -/
 def SlimCentreOn.coord_BCG2 {β₁ Δ σs : ℝ} {K : ℕ} {j : X}
     (S : SlimCentreOn X g hmetric ρ hρ β₁ Δ σs K j) : X → ℝ :=
   let P := S.packet
@@ -68,12 +49,6 @@ def SlimCentreOn.coord_BCG2 {β₁ Δ σs : ℝ} {K : ℕ} {j : X}
 
 end SlimCoord
 
-/-- **The regional slim family with formula cutoffs and LFR19's separate value tolerance `vs`.**
-`exists_regional_slimFamily_BDRY4` with the slim chart of `exists_slimChart_vs` (LFR19 at
-`min vs (Δ/100)`): at every selected centre `j`, besides the formula cutoff, the slim coordinate
-`η_j` stays within `vs` of the real component of the actual splitting on `B(j, 10⁶Δρ(j))`. Chart,
-formula cutoff, packet equality and the centre with both clauses are produced inside ONE
-existence statement, chosen once. The threshold `βS` depends only on `Δ, σs, vs, K, v, A`. -/
 theorem exists_regional_slimFamily_vs_BCG2 {Δ σs vs : ℝ} (hΔ1 : 1 ≤ Δ) (hσs : 0 < σs)
     (hσs1 : σs ≤ 1 / 100) (hvs : 0 < vs) (K : ℕ) (hK : 5 ≤ K) {v : ℝ} (hv : 0 < v)
     (Aprof : ℝ → ℝ) :
@@ -125,7 +100,6 @@ theorem exists_regional_slimFamily_vs_BCG2 {Δ σs vs : ℝ} (hΔ1 : 1 ≤ Δ) (
   have hβ1s : β 1 < βs₀ := hβ1b.trans_le (min_le_left _ _)
   have hβf1 : β 1 < βf := hβ1b.trans_le ((min_le_right _ _).trans (min_le_left _ _))
   have hβm1 : β 1 < βm := hβ1b.trans_le ((min_le_right _ _).trans (min_le_right _ _))
-  -- the Riemannian instances of the aligned metric
   let instRB : RiemannianBundle (fun x : X => TangentSpace 𝓘(ℝ, E3) x) := ⟨g.toRiemannianMetric⟩
   have instCRB : IsContinuousRiemannianBundle E3 (fun x : X => TangentSpace 𝓘(ℝ, E3) x) :=
     isContinuousRiemannianBundle_of_smoothRiemannianMetric g
@@ -137,7 +111,6 @@ theorem exists_regional_slimFamily_vs_BCG2 {Δ σs vs : ℝ} (hΔ1 : 1 ≤ Δ) (
   have hEnorm : IsMetricNorm (I := 𝓘(ℝ, E3)) g := isMetricNorm_of_riemannianBundle g
   have instM1 : IsManifold 𝓘(ℝ, E3) 1 X := IsManifold.of_le (by decide : (1 : WithTop ℕ∞) ≤ ∞)
   have instT2 : T2Space (TangentBundle 𝓘(ℝ, E3) X) := inferInstance
-  -- the support-cover selection with `r = Δ ρ` among the slim points of `U₁ ∩ Z₁`
   have hrlip : LipschitzWith (Real.toNNReal (Δ * Λ)) (fun p => Δ * ρ p) := by
     refine LipschitzWith.of_dist_le_mul fun x y => ?_
     have h := hρlip.dist_le_mul x y
@@ -158,7 +131,6 @@ theorem exists_regional_slimFamily_vs_BCG2 {Δ σs vs : ℝ} (hΔ1 : 1 ≤ Δ) (
             (mX.rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))) _ p (WithLp.toLp 2 ((0 : ℝ), z)) (β 1)))}
       (fun x hx => hU₁ hx.1) hrlip (fun p => mul_pos hΔpos (hρpos p)) hsmall
       (fun p hp => hsecs p hp.1)
-  -- the slim centres (as in the closed producer)
   have hscent : ∀ j ∈ Js, ∃ S : SlimCentreOn X g hmetric ρ hρpos (β 1) Δ σs K j,
       (let P := S.packet
       letI := S.instZ

@@ -2,22 +2,17 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FibrePl
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.SphereCutCarrier
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.SphereCapCapping
 
-/-!
-The actual bounded fibre plug has its canonical spherical cut and standard oriented ball caps,
-with both original external collars retained at one common scale.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 theorem exists_fibrePlugCapping :
     ∃ (W : CompactCarrier.{u}) (E : ElementaryPresentation W)
@@ -42,7 +37,7 @@ theorem exists_fibrePlugCapping :
           fold (B.tori.collar (Fin.cast hn.symm r) p) =
             (E.toTorus.external.shrink hδ hδ1).collar r p) ∧
         (∀ i z s (hs0 : 0 ≤ s), s < 1 →
-          fold (B.sphere (Fin.cast h2.symm i) (z, halfPoint s hs0)) =
+          fold (B.sphere (Fin.cast h2.symm i) (z, halfSpacePoint s hs0)) =
             d (z, if i.val = 0 then s else -s)) ∧
         (∀ x y, fold x = fold y ↔ x = y ∨ ∃ z,
           (x = B.sphere (Fin.cast h2.symm 0) (z, halfZero) ∧
@@ -68,4 +63,4 @@ theorem exists_fibrePlugCapping :
   exact ⟨W, E, j, h, hlin, d, hW, hC, hP, hE, hs, hI, heq, δ, hδ, hδ1,
     C, B, hn, h2, fold, hk, hsm, hsurj, ho, ht, hf, hrel, hq, ⟨B.sphereCapRelativeCapping⟩⟩
 
-end GC.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

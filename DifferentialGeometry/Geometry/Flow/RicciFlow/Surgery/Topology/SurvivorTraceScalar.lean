@@ -8,7 +8,7 @@ open Set TopologicalSpace
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -48,4 +48,4 @@ theorem ObservedHistory.scalar_backwardPointTrace_eq_of_survivor_identity
   rw [hpt, hid j₀ hdom, metricScalarAt_scaleMetric, metricScalarAt_localPull, ← hσ,
     mul_inv_cancel_left₀ hR.ne']
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

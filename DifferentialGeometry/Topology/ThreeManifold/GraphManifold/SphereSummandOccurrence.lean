@@ -1,37 +1,21 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SphereSummandConditional
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Opposite
 
-/-!
-# Prime summands of graph manifolds, conditionally on structure and factor occurrence
-
-`NonsphereFactorOccurrence` states that every non-sphere prime factor of one oriented connected
-sum decomposition of a closed oriented `3`-manifold is diffeomorphic, with no condition on
-orientations, to a non-sphere prime factor of any other such decomposition. It is weaker than
-`PrimeDecompositionUnique`, which asks for oriented diffeomorphisms, and it says nothing about
-multiplicities.
-
-Since a raw graph presentation of a connected closed oriented manifold transports along every
-diffeomorphism (`rawGraphPresentation_of_diffeomorph`), this weaker input suffices: a prime
-summand `P` of a closed oriented `3`-manifold `M` with a raw graph presentation has a raw graph
-presentation, given `GraphPrimeStructure`, `NonsphereFactorOccurrence` and a raw graph
-presentation of the standard sphere.
--/
-
 set_option autoImplicit false
 
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff
 
 universe u
 
-namespace GC.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 def NonsphereFactorOccurrence : Prop :=
   ∀ (M : ConnectedClosedOrientedManifold.{u} 3)
     (L K : List (ConnectedClosedOrientedManifold.{u} 3)),
-    (∀ Q ∈ L, GC.Endpoint.IsPrime Q ∧
+    (∀ Q ∈ L, DifferentialGeometry.Topology.ThreeManifold.IsPrime Q ∧
       ¬ Nonempty (Q.Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯ standardThreeSphereLift.{u}.Carrier)) →
-    (∀ Q ∈ K, GC.Endpoint.IsPrime Q ∧
+    (∀ Q ∈ K, DifferentialGeometry.Topology.ThreeManifold.IsPrime Q ∧
       ¬ Nonempty (Q.Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯ standardThreeSphereLift.{u}.Carrier)) →
     ClosedOrientedManifold.OrientedDiffeomorph
       (finiteConnectedSum L).toClosedOrientedManifold M.toClosedOrientedManifold →
@@ -49,8 +33,8 @@ theorem rawGraphPresentation_of_sphere_summand_of_structure_of_occurrence
     (hS : GraphPrimeStructure.{u}) (hO : NonsphereFactorOccurrence.{u})
     (G₀ : RawGraphPresentation (NoCuts.carrier standardThreeSphereLift.{u}))
     {M P : ConnectedClosedOrientedManifold.{u} 3}
-    (G : RawGraphPresentation (NoCuts.carrier M)) (S : GC.Topology.SphereSummand M P)
-    (hP : GC.Endpoint.IsPrime P) :
+    (G : RawGraphPresentation (NoCuts.carrier M)) (S : DifferentialGeometry.Topology.SphereSummand M P)
+    (hP : DifferentialGeometry.Topology.ThreeManifold.IsPrime P) :
     Nonempty (RawGraphPresentation (NoCuts.carrier P)) := by
   by_cases hsph :
       Nonempty (P.Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯ standardThreeSphereLift.{u}.Carrier)
@@ -95,8 +79,8 @@ theorem rawGraphPresentation_of_sphere_summand_of_assumptions'
     (G₀ : RawGraphPresentation (NoCuts.carrier standardThreeSphereLift.{u}))
     {M P : ConnectedClosedOrientedManifold.{u} 3}
     (G : RawGraphPresentation (NoCuts.carrier M))
-    (S : GC.Topology.SphereSummand M P) (hP : IsPrime P) :
+    (S : DifferentialGeometry.Topology.SphereSummand M P) (hP : IsPrime P) :
     Nonempty (RawGraphPresentation (NoCuts.carrier P)) :=
   rawGraphPresentation_of_sphere_summand_of_structure_of_occurrence hS hO G₀ G S hP
 
-end GC.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

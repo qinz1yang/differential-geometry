@@ -1,26 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesStageSubmersion
 
-/-!
-# A4 / G11 (lane S-BASES-PORT), group G1b: the slim stage submersion on the boundary chain
-
-Completes the slim half of C14-BASES G5 (`Gaf02Chain.stage_submersion_slim_BAS`) on
-`C : BoundaryGaf02ChainE DP …` by the chart route of `LE/BoundaryBasesStageSubmersion.lean`
-(B-BASES-PORT G1; its timed-out slim draft split into small declarations):
-
-* `slim_plateau_cutoff_BBP`: the binding `ψ₂(g₂ q') = 1` on the threshold-6 slim plateau, converted
-  from the chain's `cutoff_bindings` through `g₂_apply_V2_BAUGD` / `g₁_apply_V2_BAUGD`;
-* `chain_c_one_nonneg_BBP`, `slim_stage_tube_BBP`: `0 ≤ c₁` and the stage-2 tube
-  `π₂ g₂ q ∈ B(π₂ F_∂ q, r)`;
-* `slimKappa_stageProj_BBP`, `slim_native_mvfderiv_BBP`: `κ_j ∘ π₂ = κ_j` and the native
-  derivative `D(κ_j ∘ f₂⁰)(dι u) = κ_j(Da₂(π₂ g₂)(π₂ Dg₂(dι u)))`;
-* `slim_budget_BBP`, `slim_deriv_close_BBP`, `slim_unit_norm_BBP`: the CHOICE budget
-  `Ξ₂(b_der + H₁) + H₁ + e₂ < 1/512`, the derivative error `≤ 1/512` on `|v|_g = ρ_j`, and
-  `|dι u|_g = ρ_j`;
-* **`BoundaryGaf02ChainE.stage_submersion_slim_BBP`** (no numeric premise: LFR20.1 gives
-  `dη_j(u) > 3/4`) and its final-map form `stage_submersion_slim_final_BBP`
-  (`nativeStageMap 2 = stageMap 2`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -28,10 +7,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Analysis
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open scoped ENNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -61,7 +40,6 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
   (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-/-- The slim cutoff `ψ₂` is `1` at the stage input `g₂ q'` on the threshold-`6` slim plateau. -/
 theorem slim_plateau_cutoff_BBP (j : S.SlimIdx_BAUGD) {q' : W.pieceInterior ⊤}
     (hq : letI := inducedMetricSpace S.completion.metric;
       dist q' j.1 < 1000000 * Δ * S.rho j.1)
@@ -78,7 +56,6 @@ theorem slim_plateau_cutoff_BBP (j : S.SlimIdx_BAUGD) {q' : W.pieceInterior ⊤}
   exact (congrArg ((actualSlotsV2_BAUGD S).cutoff 2) (e1.trans e2)).trans h
 
 include C in
-/-- `0 ≤ c₁` from the CHOICE inequalities. -/
 theorem chain_c_one_nonneg_BBP : 0 ≤ c 1 := by
   have hN := C.toChain.numbers
   have h0 : 0 < 5 / 3 * Ξ 0 * Sg 0 := by
@@ -89,8 +66,6 @@ theorem chain_c_one_nonneg_BBP : 0 ≤ c 1 := by
     positivity
   linarith only [h0, h1, hN.2.1, hN.2.2.2.2.2.2.1]
 
-/-- **The stage-`2` tube at a slim plateau point**: the plateau is core, and
-`π₂ g₂ q ∈ B(π₂ F_∂ q, r)`. -/
 theorem slim_stage_tube_BBP (j : S.SlimIdx_BAUGD) {q : W.pieceInterior ⊤}
     (hq : letI := inducedMetricSpace S.completion.metric;
       dist q j.1 < 1000000 * Δ * S.rho j.1)
@@ -105,7 +80,6 @@ theorem slim_stage_tube_BBP (j : S.SlimIdx_BAUGD) {q : W.pieceInterior ⊤}
       c 1 * S.rho q.val := (C.stage_error_lt_BAUGD 1 q.val).le
   exact C.stage_tube_BBP 2 hcore C.chain_c_one_nonneg_BBP hN.2.2.2.2.2.2.2.2.2.2.1 hyv
 
-/-- `κ_j ∘ π₂ = κ_j` (the slim chart coordinate only reads the slim tag's block). -/
 theorem slimKappa_stageProj_BBP (j : S.SlimIdx_BAUGD)
     (y : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)) :
     S.slimKappa_BBP j ((actualSlotsV2_BAUGD S).stageProj 2 y) = S.slimKappa_BBP j y := by
@@ -114,8 +88,6 @@ theorem slimKappa_stageProj_BBP (j : S.SlimIdx_BAUGD)
   unfold BoundarySupplyCore.slimVector_BAUGD
   rw [blockVector_stageProj_BBP S 2 (S.slimTag_mem_stageTagsV2_BAUGD 2 j)]
 
-/-- **The slim native derivative** on the plateau: `D(κ_j ∘ f₂⁰)(dι u) = κ_j(Da₂(π₂ g₂)(π₂ Dg₂
-(dι u)))`. -/
 theorem slim_native_mvfderiv_BBP (j : S.SlimIdx_BAUGD) {q : W.pieceInterior ⊤}
     (hq : letI := inducedMetricSpace S.completion.metric;
       dist q j.1 < 1000000 * Δ * S.rho j.1)
@@ -140,8 +112,6 @@ theorem slim_native_mvfderiv_BBP (j : S.SlimIdx_BAUGD) {q : W.pieceInterior ⊤}
     hda u
 
 include C in
-/-- **The CHOICE budget of the last stage**: `Ξ₂(b_der + H₁) + H₁ + e₂ < 1/512` for the prior
-derivative error `H₁ < c₁` (`C.stage_derivative_lt_BAUGD 1`). -/
 theorem slim_budget_BBP {Hd : ℝ} (hHd : Hd < c 1) (q : W.Carrier) :
     Ξ 2 * (bder + Hd) + Hd + eg 2 < 1 / 512 := by
   have hN := C.toChain.numbers
@@ -159,8 +129,6 @@ theorem slim_budget_BBP {Hd : ℝ} (hHd : Hd < c 1) (q : W.Carrier) :
   linarith only [hc1, h1, h2, hHd, hN.2.2.2.2.2.2.2.2.2.2.2.2.1,
     hN.2.2.2.2.2.2.2.2.2.2.2.2.2]
 
-/-- **The slim stage derivative error on the plateau**: for `v` with `|v|_g = ρ_j`,
-`‖κ_j(Da₂(π₂ g₂)(π₂ Dg₂ v)) − κ_j(π₂ DF_∂ v)‖ ≤ 1/512`. -/
 theorem slim_deriv_close_BBP (j : S.SlimIdx_BAUGD) {q : W.pieceInterior ⊤}
     (hq : letI := inducedMetricSpace S.completion.metric;
       dist q j.1 < 1000000 * Δ * S.rho j.1)
@@ -190,8 +158,6 @@ theorem slim_deriv_close_BBP (j : S.SlimIdx_BAUGD) {q : W.pieceInterior ⊤}
   exact (hcl.trans (le_of_eq hcl')).trans hbud.le
 
 include C in
-/-- **The normalized tangent vector of a slim plateau point**: for the unit `u` of `ρ_j⁻²ĝ`,
-`|dι u|_g = ρ_j` (`ĝ = g` on `D ≥ 4`). -/
 theorem slim_unit_norm_BBP (j : S.SlimIdx_BAUGD) {q : W.pieceInterior ⊤}
     (hq : letI := inducedMetricSpace S.completion.metric;
       dist q j.1 < 1000000 * Δ * S.rho j.1)
@@ -215,13 +181,6 @@ theorem slim_unit_norm_BBP (j : S.SlimIdx_BAUGD) {q : W.pieceInterior ⊤}
     rw [hu, ← mul_pow, inv_mul_cancel₀ hr.ne', one_pow]
   rw [hgv, hI, Real.sqrt_sq hr.le]
 
-/-- **G1b, slim: the stage submersion** (closed twin `Gaf02Chain.stage_submersion_slim_BAS`;
-chart route): at every point `q` of the slim chart `j`'s ORIGINAL threshold-`6` plateau,
-`D(κ_j ∘ f₂⁰)(q)` is onto `ℝ` (`κ_j = ρ_j⁻¹ proj₀ u_j`, `f₂⁰ = π₂E` the native last-stage map).
-Inputs: LFR20.1 of the slim chart (`dη_j(u) > 3/4` for a unit `u`), `κ_j ∘ F_∂ = η_j` on the
-plateau, `ψ₂ = 1` on the plateau (`C.cutoff_bindings`), the CFS15 derivative `‖Da₂ − π_L‖ ≤ Ξ₂`,
-V3 `normal`, A3c's prior error `H₁ < c₁` and the CHOICE budget `< c₂ ≤ 1/512`. No further
-premise. -/
 theorem stage_submersion_slim_BBP (j : S.SlimIdx_BAUGD) {q : W.pieceInterior ⊤}
     (hq : letI := inducedMetricSpace S.completion.metric;
       dist q j.1 < 1000000 * Δ * S.rho j.1)
@@ -251,8 +210,6 @@ theorem stage_submersion_slim_BBP (j : S.SlimIdx_BAUGD) {q : W.pieceInterior ⊤
   rw [h0] at hcl
   linarith only [hcl.1, hu2]
 
-/-- **G1b, slim, final-map form**: the native last-stage map is the final stage map
-(`nativeStageMap_two_BIFc`), so `D(κ_j ∘ f₂)(q)` is onto `ℝ` at every slim plateau point. -/
 theorem stage_submersion_slim_final_BBP (j : S.SlimIdx_BAUGD) {q : W.pieceInterior ⊤}
     (hq : letI := inducedMetricSpace S.completion.metric;
       dist q j.1 < 1000000 * Δ * S.rho j.1)

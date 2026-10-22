@@ -1,18 +1,6 @@
 import DifferentialGeometry.Geometry.Metric.Cfs15BoundaryConstantsBLOC
 import DifferentialGeometry.Geometry.Metric.Cfs15StageOutputBlendBLOCApplications
 
-/-!
-# Consumers of the BCG04 / BCG05 constant chain
-
-* `flat_contributor_near_BLOC`: the contributor chain (BCG05.a) on the actual contributors of the flat
-  inhabitant (radius `1`, `Σ = ε/10000`, `ρ = 6000/ε`): every contributor of the window at `x` lies
-  within `150 ε⁻¹ = ρ/40` of `x`.
-* `marker_band_of_block_BLOC`: BCG05's marker division, height shift and height band composed at
-  `r_∂ ≤ 10⁻⁴`: a block value within `r_∂` of `(η_p, 1)` with `32 ≤ η_p ≤ 78` has height in `(31, 79)`.
-* `plane_chain3_error_BLOC`: BCG04's error lemma and its segment form on the explicit `ℝ²` chain of
-  `Cfs15StageOutputBlendBLOCApplications` (the exact branch: the second coordinate never moves).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -20,11 +8,8 @@ noncomputable section
 open Set Metric
 open DifferentialGeometry.Analysis
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
-/-- **BCG05.a on the flat inhabitant**: for the flat output (radius `1`) and `x` in the cloud, every
-contributor `i` of the whole window at `x` satisfies `dist i x < 150 ε⁻¹`, and
-`150 ε⁻¹ ≤ (6000/ε)/40` (the chain with `Σ = ε/10000`, `ρ = 6000/ε`). -/
 theorem flat_contributor_near_BLOC {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
     [FiniteDimensional ℝ H] {k K : ℕ} {ε cw : ℝ} (L : Submodule ℝ H)
     (O : Cfs15StageOutput k K ε cw ((L : Set H) ∩ closedBall 0 1) (L : Set H) (fun _ => 1)
@@ -40,17 +25,11 @@ theorem flat_contributor_near_BLOC {H : Type*} [NormedAddCommGroup H] [InnerProd
   rw [h150] at h
   exact ⟨h.1, h.2.1⟩
 
-/-- **BCG05's marker chain at `r_∂ ≤ 10⁻⁴`**: if the boundary block of `q_y`, written `(u, v)`, is
-within `r_∂` of `(η_p, 1)` coordinatewise and `32 ≤ η_p ≤ 78`, then the divided height `u/v` lies
-in `(31, 79)`. -/
 theorem marker_band_of_block_BLOC {u v ηp rb : ℝ} (hrb : rb ≤ 1 / 10000) (hu : |u - ηp| < rb)
     (hv : |v - 1| < rb) (hp₀ : 32 ≤ ηp) (hp₁ : ηp ≤ 78) : 31 < u / v ∧ u / v < 79 :=
   height_band_BLOC hp₀ hp₁ ((marker_division_BLOC hu hv (by linarith) hp₁ (by linarith)).trans
     (height_shift_lt_BLOC hrb))
 
-/-- **BCG04's error on the explicit `ℝ²` chain**: for the chain of `plane_chain3_kernel_BLOC` and
-every `r_∂ > 0`, `c₃ > 0`, the second coordinate of `g₃ − u` has size `< 20c₃r_∂`, along the whole
-segment `[u, g₃]` (here through the exact branch). -/
 theorem plane_chain3_error_BLOC (K : ℕ) (ε : ℝ) (hε : 0 < ε) (hεsmall : ε ≤ 1 / 10) :
     ∃ cw : ℝ, 0 ≤ cw ∧ ∃ O : Cfs15StageOutput 1 K ε cw
         ((planeAxisZero_BLOC : Set (EuclideanSpace ℝ (Fin 2))) ∩ closedBall 0 1)
@@ -79,4 +58,4 @@ theorem plane_chain3_error_BLOC (K : ℕ) (ε : ℝ) (hε : 0 < ε) (hεsmall : 
     (by positivity)
   exact segment_error_lt_BLOC (EuclideanSpace.proj (1 : Fin 2)) herr
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

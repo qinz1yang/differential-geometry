@@ -12,7 +12,7 @@ open DifferentialGeometry.Analysis.Measure
 open DifferentialGeometry.Integral.Measure
 open scoped ContDiff Manifold ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open CanonicalNeighborhood
 
@@ -123,5 +123,4 @@ theorem ancient_lintegral_terminal_gaussian_ne_top
       exact smul_le_smul_left _ hAint
     _ = _ := by simp only [smul_eq_mul]
 
-
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

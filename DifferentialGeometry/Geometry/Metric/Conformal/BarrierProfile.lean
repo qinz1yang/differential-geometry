@@ -18,8 +18,6 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.Metric.BarrierProfile
 
-/-- The cutoff is one on a neighborhood of the closed interior region and
-has a flat zero at the outer edge. -/
 def cutoff (a r : ℝ) : ℝ := 1 - Real.smoothTransition (2 * r / a - 1)
 
 def logWeight (a r : ℝ) : ℝ := -Real.log (cutoff a r)
@@ -156,8 +154,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [I.Boundaryless] [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M]
 
-/-- Local scalar smoothness on an actual open domain suffices for the
-canonical Hessian chain rule. -/
 theorem hessFun_comp_of_contDiffOn
     (g : SmoothRiemannianMetric I M) {f : ℝ → ℝ} {s : Set ℝ}
     (hs : IsOpen s) (hf : ContDiffOn ℝ ∞ f s)
@@ -208,14 +204,11 @@ private theorem conformal_hessian_diagonal
   change hessFun (conformalMetricOfContDiff g F hF) f x v v -
       hessFun g f x v v =
     -mvfderiv I f x
-      (PDE.DeTurck.connectionDifference (conformalMetricOfContDiff g F hF) g x v v) at hh
+      (RicciFlow.DeTurck.connectionDifference (conformalMetricOfContDiff g F hF) g x v v) at hh
   rw [connectionDifference_conformalMetricOfContDiff] at hh
   simp only [map_sub, map_add, map_smul, smul_eq_mul] at hh
   linarith
 
-
-/-- The conformal metric of the actual profile, defined on a carrier whose
-original defining function takes values below the outer edge. -/
 def profileMetric (g : SmoothRiemannianMetric I M) (a : ℝ) (ha : 0 < a)
     (ρ : M → ℝ) (hρ : ContMDiff I 𝓘(ℝ) ∞ ρ) (hρa : ∀ x, ρ x < a) :
     SmoothRiemannianMetric I M :=
@@ -240,8 +233,6 @@ theorem barrier_comp_smooth
     ContMDiff I 𝓘(ℝ) ∞ (fun x => barrier a (ρ x)) :=
   contMDiff_comp_of_contDiffOn isOpen_Iio (barrier_smoothOn ha) hρ hρa
 
-/-- The actual profile cancels the radial Hessian error of the conformal
-change. No Hessian identity or inequality is assumed. -/
 theorem hess_profileMetric_barrier
     (g : SmoothRiemannianMetric I M) (a : ℝ) (ha : 0 < a)
     (ρ : M → ℝ) (hρ : ContMDiff I 𝓘(ℝ) ∞ ρ) (hρa : ∀ x, ρ x < a)
@@ -273,8 +264,6 @@ theorem hess_profileMetric_barrier
   ring
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [T2Space M] in
-/-- Both the original metric and the original defining function are preserved
-as germs on the actual open region below the start of the transition. -/
 theorem profile_preserved_germs
     (g : SmoothRiemannianMetric I M) (a : ℝ) (ha : 0 < a)
     (ρ : M → ℝ) (hρ : ContMDiff I 𝓘(ℝ) ∞ ρ) (hρa : ∀ x, ρ x < a)

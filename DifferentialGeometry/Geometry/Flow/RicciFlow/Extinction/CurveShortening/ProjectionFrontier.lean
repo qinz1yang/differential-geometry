@@ -6,7 +6,7 @@ open Bundle Manifold Set MeasureTheory
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 open Surgery.Topology
 
@@ -16,7 +16,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [SigmaCompactSpace M] [T2Space M] [CompactSpace M] [Nonempty M] [I.Boundaryless]
 variable {D : RealTimeInterval} {a b : ℝ}
-
 
 def curveShorteningLeastAreaSlope (B : RicciBackground (I := I) (M := M) D a b) : Prop :=
   ∀ (γ : ℝ → ContinuousFreeLoop M),
@@ -82,4 +81,4 @@ theorem totalCurvature_le_mul_exp_of_growth_bound
         h1.trans (mul_le_mul_of_nonneg_left hinit (Real.exp_pos _).le)
     _ = (Theta₀ + L₀) * Real.exp ((B.C + B.B₀) * (b - a)) := by ring
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening

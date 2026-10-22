@@ -14,9 +14,9 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.CheegerGromovCompactness
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted

@@ -47,24 +47,13 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeight
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryWholeSupportCount
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryReplacementStrictBCF2K
 
-/-!
-# Boundary port (lane B-PORT-A): ActualStagePlaneFullMarker (circle-stage closure)
-
-GENERATED from `DifferentialGeometry/Geometry/Fibration/ActualStagePlaneFullMarker.lean` by
-`build-logs/scratch/B-PORT-A/gen_circle.py` (engine `portlib2.py`); do
-not edit by hand, re-run the script. Closed family → boundary family (`LocalPacketsOnB` /
-`LocalPacketsOnBF`, complete σ-compact carrier, regional `…On` families, ACTIVE edge `edgeB`); every
-ported declaration `x` ↦ `x_BAUGP` (namespaced `T.m` ↦ `TOn.m_BAUGP`). Substitution table and
-failure points: `build-logs/resume/state-B-PORT-A.md`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -77,7 +66,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-- The model metrics of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instMetricNC14_PLNm_BAUGP {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompleteSpace X] [SigmaCompactSpace X] {g : SmoothRiemannianMetric
         𝓘(ℝ, E3) X}
@@ -88,7 +76,6 @@ local instance instMetricNC14_PLNm_BAUGP {X : Type} [MetricSpace X] [ChartedSpac
         ζ Λz U₁ U₂ Ue₁ Ue₂) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instChartedNC14_PLNm_BAUGP {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompleteSpace X] [SigmaCompactSpace X] {g : SmoothRiemannianMetric
         𝓘(ℝ, E3) X}
@@ -99,7 +86,6 @@ local instance instChartedNC14_PLNm_BAUGP {X : Type} [MetricSpace X] [ChartedSpa
         ζ Λz U₁ U₂ Ue₁ Ue₂) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instMetricCC14_PLNm_BAUGP {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompleteSpace X] [SigmaCompactSpace X] {g : SmoothRiemannianMetric
         𝓘(ℝ, E3) X}
@@ -126,11 +112,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
   {U₁ U₂ Ue₁ Ue₂ : Set X}
 
-/-- **(FM\*), first stage, first half** (FD with the radius preimages, transfer to the model
-preimage): for a circle chart `i` with a threshold-`7` core point `p` (`p ∈ B(i, 200ρ(i))`,
-`‖η_i(p)‖ ≤ 7`), `x = 𝓔⁰(p)` and `y ∈ S₁` in the contributor window of the radius
-`Σρ ∘ A.rsel x₀` (`0 ≤ Σ ≤ ε_c/10000`): the model preimage `q = A.pre y` lies in the plateau of `i`
-(cutoff one, `q ∈ B(i, 200ρ(i))`, `‖η_i(q)‖ < 351/49`). -/
 theorem FirstStagePlanes_PLN_BAUGP.pre_plateau_PLN_BAUGP
     {P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         ζ Λz U₁ U₂ Ue₁ Ue₂} {Γ sg eg : ℝ} (A : FirstStagePlanes_PLN_BAUGP P Γ sg eg) (hΔ : 1 ≤ Δ)
@@ -223,11 +204,6 @@ theorem FirstStagePlanes_PLN_BAUGP.pre_plateau_PLN_BAUGP
   exact ⟨hcutq, hdom, lt_of_lt_of_eq hv (mul_one _)⟩
 
 open Classical in
-/-- **(FM\*) at the first stage** (stage `0`): for a circle chart `i` with a threshold-`7` core
-point `p` (`p ∈ B(i, 200ρ(i))`, `‖η_i(p)‖ ≤ 7`), `x = 𝓔⁰(p)` and `y ∈ S₁` in the contributor window
-of the radius `Σρ ∘ A.rsel x₀`
-    (`0 ≤ Σ ≤ ε_c/10000`): the circle marker of `i` is full at `y` and the
-plane `A.plane y = im D(K_a ∘ Φ_a)(η_a q)` lies in its kernel (through the SAME pruning `K_a`). -/
 theorem FirstStagePlanes_PLN_BAUGP.full_marker_BAUGP
     {P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         ζ Λz U₁ U₂ Ue₁ Ue₂} {Γ sg eg : ℝ} (A : FirstStagePlanes_PLN_BAUGP P Γ sg eg) (hΔ : 1 ≤ Δ)
@@ -309,6 +285,5 @@ theorem FirstStagePlanes_PLN_BAUGP.full_marker_BAUGP
     (by simpa using hnum.2)
 
 end C14
-
 
 end DifferentialGeometry.Geometry.Collapse

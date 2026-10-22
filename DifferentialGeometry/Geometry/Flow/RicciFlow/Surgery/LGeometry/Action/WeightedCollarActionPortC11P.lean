@@ -2,28 +2,15 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.Col
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.SmallPrefixTrace
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.SmoothCollarCompetitors
 
-/-!
-# S-CH11-FIX8 port of astra `WeightedCollarAction`（`PortC11P`）
-
-来源：donor `WeightedCollarAction.lean`（Jui-Hui `chapter11-astra` @ `a73e4bdbfd`）。
-donor 文本在本树 elaboration 失败（1 个 error）。本 port 只有 elaboration 层面修补
-（no statement / definition / proof idea altered）：
-* `htransfer` 里 `intervalIntegral.integral_congr_uIoo` 之后目标是未 beta 归约的
-  `(fun x ↦ weight x * …) t = (fun x ↦ …) t`，`rw [← hlag]` 找不到模式；
-  在 `intro t ht` 之后补 `dsimp only`（只做 beta）。
-
-原路径 `WeightedCollarAction` 是只 import 本文件的 re-export shim。
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 open Set Filter _root_.MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman
 open scoped _root_.Manifold ContDiff _root_.Topology BigOperators Interval
 
 universe u v
@@ -295,10 +282,6 @@ private theorem smooth_survivor_weighted_action_eq_of_projections
       (intervalIntegral.integral_add_adjacent_intervals hintLeft hintRight).symm
     _ = _ := congrArg₂ (fun x y : ℝ => x + y) hleft hright
 
-/-- The weighted action of the original history is exactly the weighted sum of
-its actual smooth ordinary, survivor, and tail curves. The survivor split is
-derived from the actual pullback metrics and original projected curves.
-No weighted seam identity or minimum is an input. -/
 theorem sum_weighted_stage_action_eq_smooth_collar_action_of_physical_projections
     (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
     {T a v : ℝ} (ha : 0 ≤ a) (hav : a ≤ v)
@@ -394,4 +377,4 @@ theorem sum_weighted_stage_action_eq_smooth_collar_action_of_physical_projection
     lo hi gamma hbounds hlo hInt weight hweight W DS SS eta hseam
     DO DT SO ST beta tail hmetricO hmetricT hbeta htail
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

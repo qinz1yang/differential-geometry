@@ -2,49 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimPacket
 import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimChartApplications
 import DifferentialGeometry.Topology.Ehresmann.CompactTransverseTransport
 
-/-!
-# The smooth fibre type of an original slim piece (GAF07's smooth-type bridge)
-
-Lane C14-FIBRE-PRE, class-(b) derived lemma of dispositions-task53 / review 53 §2.1 (GAF07 remark:
-`SlimPacket.zeroLevel_type` is a HOMEOMORPHISM, not a `Diffeomorph`; the smooth identification is
-a separate lemma and the homeomorphism field is never used as a diffeomorphism). Blueprint GAF07
-(`thm:fibration-whole-closed-fiber-bundles`, master207B B:6049–6170): "It identifies `h₁⁻¹(a)` with
-the original smooth fiber, which is … `S²` or `T²`".
-
-For a slim chart `c` (`L = 10⁶Δ`, `a' = 905·10³Δ`) and `r ≤ a'`, the restricted coordinate
-`η : {x ∈ B(p, L) | |η x| < r} → (-r, r)` is a smooth submersion (`slabMap_FPRE`); its fibre over
-`a` carries the regular-fibre smooth structure (`fibreChartedSpace_FPRE`).
-
-* `nonempty_diffeomorph_regularFiber_of_iff_FPRE` (generic): regular fibres with the same points are
-  diffeomorphic.
-* `SlimChart.nonempty_diffeomorph_fibre_FPRE`: EVERY whole fibre of EVERY slab is diffeomorphic to
-  the zero fibre `F₀` of the `a'`-slab (LFR20's trivialization restricted to `F₀ × {a}`, then the
-  slab inclusion `nonempty_diffeomorph_fibre_slab_FPRE`).
-* `SlimChart.zeroFibreHomeomorph_FPRE`: `F₀` and the zero level `{x ∈ B(p, L) | η x = 0}` of
-  `zeroLevel_type` are the same points (a homeomorphism of subtypes, nothing smooth is claimed).
-* `SlimChart.range_fibre_FPRE`: the points of the fibre over `a` are the WHOLE level set.
-* `SlimChart.exists_embedding_fibre_FPRE`: every whole level set `{x ∈ B(p, L) | η x = a}`,
-  `|a| < a'`, is the image of a smooth embedding of `F₀` (smooth, topological embedding, injective
-  differential).
-* `SlimChart.closedSlab_product_FPRE` (relative version, with boundary): the closed slab
-  `{|η| ≤ r}` is `Θ(F₀ × [-r, r])` and its boundary fibres `{|η| = r}` are `Θ(F₀ × {±r})` for
-  LFR20's diffeomorphism `Θ : F₀ × (-R, R) ≅ {|η| < R}`, `r < R < a'`.
-* `SlimPacket.smooth_fibre_type_FPRE` (the bridge): every whole fibre `F_a` is a smooth manifold
-  diffeomorphic to `F₀`, compact, connected and homeomorphic to `S²` or `T²`, with the whole level
-  set as its points.
-* consumer `SlimPacket.gaf07_slim_fibre_type_FPRE`: with FC34a
-  (`nonempty_diffeomorph_levelSet_of_compact_transport`), the whole end level of a regular family
-  starting at the original coordinate with compact trace (GAF07's straight line) is diffeomorphic to
-  `F₀`, compact, connected, `S²` or `T²`.
-
-NOT provided (obstruction, recorded in `build-logs/resume/sheet-C14-FIBRE-PRE.md`): a
-DIFFEOMORPHISM `F₀ ≃ₘ S²` or `F₀ ≃ₘ T²`. It needs the smooth classification of closed surfaces
-(homeomorphic closed surfaces are diffeomorphic), which is in neither the tree nor Mathlib; the
-producer of `zeroLevel_type` (`SlimFibreTypeSequence`, flow of LFR18's vertical field of a
-finite-order limit metric) yields only a homeomorphism, and `SlimProductModel`'s factor `W` is a
-metric space only.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -53,7 +10,7 @@ open Bundle Filter Manifold Set Metric Function
 open scoped Topology ContDiff Manifold
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -68,9 +25,6 @@ variable {E₁ H₁ F₁ G₁ G₂ Y₁ N₁ N₂ : Type*} [NormedAddCommGroup E
   [TopologicalSpace N₁] [ChartedSpace G₁ N₁] [IsManifold J₁ ∞ N₁]
   [TopologicalSpace N₂] [ChartedSpace G₂ N₂] [IsManifold J₂ ∞ N₂]
 
-/-- **Regular fibres with the same points are diffeomorphic**: two smooth maps `f₁ : Y → N₁`,
-`f₂ : Y → N₂` (same model fibre `F`) regular along levels `b₁`, `b₂` with
-`f₁ y = b₁ ↔ f₂ y = b₂` have diffeomorphic regular fibres (identity on points). -/
 theorem nonempty_diffeomorph_regularFiber_of_iff_FPRE (f₁ : Y₁ → N₁) (b₁ : N₁)
     (hf₁ : ContMDiff I₁ J₁ ∞ f₁) (hr₁ : ∀ y, f₁ y = b₁ → Surjective (mfderiv I₁ J₁ f₁ y))
     (f₂ : Y₁ → N₂) (b₂ : N₂) (hf₂ : ContMDiff I₁ J₂ ∞ f₂)
@@ -111,24 +65,20 @@ variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   {Y : Type*} [MetricSpace Y] {p : M} {y₀ : Y} {β : ℝ}
   {α : KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), y₀)) β}
 
-/-- The model of the fibres (`dim M - 1`). -/
 local notation "𝓘F" => 𝓘(ℝ, Fin (Module.finrank ℝ E - Module.finrank ℝ ℝ) → ℝ)
 
 namespace SlimChart
 
-/-- The restricted coordinate `η : {x ∈ B(p, L) | |η x| < r} → (-r, r)` of a slim chart. -/
 abbrev slabMap_FPRE (c : SlimChart g hEnorm Δ σ α) (r : ℝ) :
     realSlabOpens (ball p (10 ^ 6 * Δ)) isOpen_ball c.coord c.lipschitz.continuous.continuousOn r →
       lineBallOpens r :=
   realSlabMap (ball p (10 ^ 6 * Δ)) isOpen_ball c.coord c.lipschitz.continuous.continuousOn r
 
-/-- The restricted coordinate is smooth. -/
 theorem contMDiff_slabMap_FPRE (c : SlimChart g hEnorm Δ σ α) (r : ℝ) :
     ContMDiff I 𝓘(ℝ, ℝ) ∞ (c.slabMap_FPRE r) :=
   contMDiff_realSlabMap isOpen_ball
     (c.contMDiffOn_coord.mono (ball_subset_closedBall.trans c.closedBall_subset_domain)) r
 
-/-- The restricted coordinate is a submersion for `r ≤ 905·10³Δ`. -/
 theorem surjective_mfderiv_slabMap_FPRE (c : SlimChart g hEnorm Δ σ α) {r : ℝ}
     (hr : r ≤ 905 * 10 ^ 3 * Δ)
     (x : realSlabOpens (ball p (10 ^ 6 * Δ)) isOpen_ball c.coord
@@ -138,7 +88,6 @@ theorem surjective_mfderiv_slabMap_FPRE (c : SlimChart g hEnorm Δ σ α) {r : �
     (c.contMDiffOn_coord.mono (ball_subset_closedBall.trans c.closedBall_subset_domain))
     (fun y hy hyr => c.regular y hy (hyr.trans_le hr)) x
 
-/-- The regular-fibre smooth structure on the whole fibre `{x ∈ B(p, L) | |η x| < r, η x = a}`. -/
 abbrev fibreChartedSpace_FPRE (c : SlimChart g hEnorm Δ σ α) {r : ℝ}
     (hr : r ≤ 905 * 10 ^ 3 * Δ) (a : lineBallOpens r) :
     ChartedSpace (Fin (Module.finrank ℝ E - Module.finrank ℝ ℝ) → ℝ)
@@ -146,16 +95,12 @@ abbrev fibreChartedSpace_FPRE (c : SlimChart g hEnorm Δ σ α) {r : ℝ}
   regularFiberChartedSpace (c.slabMap_FPRE r) a (c.contMDiff_slabMap_FPRE r)
     (fun x _ => c.surjective_mfderiv_slabMap_FPRE hr x)
 
-/-- The base point `0 ∈ (-905·10³Δ, 905·10³Δ)`. -/
 abbrev zeroPoint_FPRE (hΔ : 0 < Δ) : lineBallOpens (905 * 10 ^ 3 * Δ) :=
   ⟨0, zero_mem_lineBallOpens (by positivity)⟩
 
-/-- A point of `(-r, r)` as a point of `(-r', r')`, `r ≤ r'`. -/
 abbrev liftPoint_FPRE {r r' : ℝ} (h : r ≤ r') (a : lineBallOpens r) : lineBallOpens r' :=
   ⟨a.1, mem_lineBallOpens_iff.mpr ((mem_lineBallOpens_iff.mp a.2).trans_le h)⟩
 
-/-- Every slab `{x ∈ B(p, L) | |η x| < r}` is σ-compact (open in a σ-compact finite-dimensional
-manifold). -/
 theorem sigmaCompactSpace_slab_FPRE (c : SlimChart g hEnorm Δ σ α) (r : ℝ) :
     SigmaCompactSpace (realSlabOpens (ball p (10 ^ 6 * Δ)) isOpen_ball c.coord
       c.lipschitz.continuous.continuousOn r) := by
@@ -165,8 +110,6 @@ theorem sigmaCompactSpace_slab_FPRE (c : SlimChart g hEnorm Δ σ α) (r : ℝ) 
     (realSlabOpens _ _ _ _ r).isOpen.locallyCompactSpace
   infer_instance
 
-/-- **The whole-fibre slab inclusion**: for `r ≤ r' ≤ 905·10³Δ` and `|a| < r`, the fibre of the
-`r`-slab over `a` and the fibre of the `r'`-slab over `a` are diffeomorphic (identity on points). -/
 theorem nonempty_diffeomorph_fibre_slab_FPRE (c : SlimChart g hEnorm Δ σ α) {r r' : ℝ}
     (hrr : r ≤ r') (hr' : r' ≤ 905 * 10 ^ 3 * Δ) (a : lineBallOpens r) :
     letI := c.fibreChartedSpace_FPRE (hrr.trans hr') a
@@ -214,8 +157,6 @@ theorem nonempty_diffeomorph_fibre_slab_FPRE (c : SlimChart g hEnorm Δ σ α) {
            contMDiff_toFun := hφ
            contMDiff_invFun := hψ }⟩
 
-/-- **The whole fibres of the `905·10³Δ`-slab are diffeomorphic to the zero fibre** (LFR20's
-trivialization `Θ : F₀ × (-R, R) ≅ U`, restricted to `F₀ × {a}`; `|a| < R < 905·10³Δ`). -/
 theorem nonempty_diffeomorph_zeroFibre_FPRE (c : SlimChart g hEnorm Δ σ α) (hΔ : 0 < Δ)
     (a : lineBallOpens (905 * 10 ^ 3 * Δ)) :
     letI := c.fibreChartedSpace_FPRE le_rfl (zeroPoint_FPRE hΔ)
@@ -268,9 +209,6 @@ theorem nonempty_diffeomorph_zeroFibre_FPRE (c : SlimChart g hEnorm Δ σ α) (h
     have : (q.1, (⟨a, haR⟩ : lineBallInner _ _)) = q := by rw [← hq2]
     rw [this, hq, Θ.apply_symm_apply]
 
-/-- **Every whole fibre of every slab is diffeomorphic to the zero fibre**: for `r ≤ 905·10³Δ` and
-`|a| < r`, the fibre `{x ∈ B(p, L) | |η x| < r, η x = a}` with its regular-fibre structure is
-diffeomorphic to the zero fibre `F₀` of the `905·10³Δ`-slab. -/
 theorem nonempty_diffeomorph_fibre_FPRE (c : SlimChart g hEnorm Δ σ α) (hΔ : 0 < Δ) {r : ℝ}
     (hr : r ≤ 905 * 10 ^ 3 * Δ) (a : lineBallOpens r) :
     letI := c.fibreChartedSpace_FPRE le_rfl (zeroPoint_FPRE hΔ)
@@ -284,9 +222,6 @@ theorem nonempty_diffeomorph_fibre_FPRE (c : SlimChart g hEnorm Δ σ α) (hΔ :
   obtain ⟨Ψ⟩ := c.nonempty_diffeomorph_fibre_slab_FPRE hr le_rfl a
   exact ⟨Φ.trans Ψ.symm⟩
 
-/-- The zero fibre `F₀` of the slab map, as a subtype of the slab, is homeomorphic to the zero
-level `{x ∈ B(p, L) | η x = 0}` (the subtype of `SlimPacket.zeroLevel_connected` /
-`zeroLevel_type`); identity on points. -/
 def zeroFibreHomeomorph_FPRE (c : SlimChart g hEnorm Δ σ α) (hΔ : 0 < Δ) :
     {x // c.slabMap_FPRE (905 * 10 ^ 3 * Δ) x = zeroPoint_FPRE hΔ} ≃ₜ
       {x // x ∈ ball p (10 ^ 6 * Δ) ∧ c.coord x = 0} where
@@ -298,8 +233,6 @@ def zeroFibreHomeomorph_FPRE (c : SlimChart g hEnorm Δ σ α) (hΔ : 0 < Δ) :
   continuous_toFun := (continuous_subtype_val.comp continuous_subtype_val).subtype_mk _
   continuous_invFun := (continuous_subtype_val.subtype_mk _).subtype_mk _
 
-/-- **The whole fibre is the whole level set**: for `|a| < r`, the points of the fibre of the
-`r`-slab over `a` are exactly the points of `B(p, L)` where `η = a`. -/
 theorem range_fibre_FPRE (c : SlimChart g hEnorm Δ σ α) {r : ℝ} (a : lineBallOpens r) :
     range (fun x : {x // c.slabMap_FPRE r x = a} => (x.1 : M)) =
       {x | x ∈ ball p (10 ^ 6 * Δ) ∧ c.coord x = a} := by
@@ -313,16 +246,12 @@ theorem range_fibre_FPRE (c : SlimChart g hEnorm Δ σ α) {r : ℝ} (a : lineBa
       mem_realSlabOpens_iff.mpr ⟨hx, by rw [hxa]; exact mem_lineBallOpens_iff.mp a.2⟩
     exact ⟨⟨⟨x, hxS⟩, Subtype.ext hxa⟩, rfl⟩
 
-/-- The part `{|η| < R}` of the `905·10³Δ`-slab, as an open subset of the slab (the codomain of
-LFR20's trivialization over `(-R, R)`). -/
 abbrev slabInner_FPRE (c : SlimChart g hEnorm Δ σ α) (R : ℝ) :
     TopologicalSpace.Opens (realSlabOpens (ball p (10 ^ 6 * Δ)) isOpen_ball c.coord
       c.lipschitz.continuous.continuousOn (905 * 10 ^ 3 * Δ)) :=
   ⟨c.slabMap_FPRE (905 * 10 ^ 3 * Δ) ⁻¹' lineBallInner (905 * 10 ^ 3 * Δ) R,
     (lineBallInner (905 * 10 ^ 3 * Δ) R).isOpen.preimage (continuous_realSlabMap isOpen_ball _ _)⟩
 
-/-- Images of `F₀ × {t : P t}` under a trivialization over `(-R, R)`: if `P t → |t| < R`, the image
-is exactly `{x ∈ B(p, L) | P (η x)}` (WHOLE level sets, no point of the ball is missed). -/
 theorem image_trivialization_FPRE (c : SlimChart g hEnorm Δ σ α) (hΔ : 0 < Δ) {R : ℝ}
     (hRr : R < 905 * 10 ^ 3 * Δ)
     (Θ : {x // c.slabMap_FPRE (905 * 10 ^ 3 * Δ) x = zeroPoint_FPRE hΔ} ×
@@ -355,12 +284,6 @@ theorem image_trivialization_FPRE (c : SlimChart g hEnorm Δ σ α) (hΔ : 0 < �
     · change ((Θ (Θ.symm ⟨⟨x, hxS⟩, hxU⟩)).1 : M) = x
       rw [Θ.apply_symm_apply]
 
-/-- **Relative (boundary) version of the slab bundle**: for `0 ≤ r < 905·10³Δ` there are
-`r < R < 905·10³Δ` and LFR20's diffeomorphism `Θ : F₀ × (-R, R) ≅ {|η| < R}` (`η ∘ Θ = pr₂`,
-`Θ(·, 0)` the inclusion of `F₀`) carrying `F₀ × [-r, r]` ONTO the whole closed slab
-`{x ∈ B(p, L) | |η x| ≤ r}` and `F₀ × {±r}` ONTO its boundary fibres `{x ∈ B(p, L) | |η x| = r}`;
-so the closed slab is the image of `F₀ × [-r, r]` under a diffeomorphism defined on the open
-neighbourhood `F₀ × (-R, R)`. -/
 theorem closedSlab_product_FPRE (c : SlimChart g hEnorm Δ σ α) (hΔ : 0 < Δ) {r : ℝ}
     (hr0 : 0 ≤ r) (hr : r < 905 * 10 ^ 3 * Δ) :
     letI := c.fibreChartedSpace_FPRE le_rfl (zeroPoint_FPRE hΔ)
@@ -385,9 +308,6 @@ theorem closedSlab_product_FPRE (c : SlimChart g hEnorm Δ σ α) (hΔ : 0 < Δ)
   · exact c.image_trivialization_FPRE hΔ hRr Θ.toEquiv hΘ1 (P := fun t => |t| = r)
       (fun t ht => by linarith)
 
-/-- **Every whole fibre is a smoothly embedded copy of the zero fibre**: for `|a| < 905·10³Δ` there
-is a smooth embedding `ι : F₀ → M` (smooth, topological embedding, injective differential) whose
-image is the WHOLE level set `{x ∈ B(p, L) | η x = a}`. -/
 theorem exists_embedding_fibre_FPRE (c : SlimChart g hEnorm Δ σ α) (hΔ : 0 < Δ)
     (a : lineBallOpens (905 * 10 ^ 3 * Δ)) :
     letI := c.fibreChartedSpace_FPRE le_rfl (zeroPoint_FPRE hΔ)
@@ -436,12 +356,6 @@ end SlimChart
 
 namespace SlimPacket
 
-/-- **GAF07's smooth-type bridge for an original slim piece** (review 53 §2.1, GAF07 remark: the
-field `zeroLevel_type` is a homeomorphism and is NOT used as a diffeomorphism). For `r ≤ 905·10³Δ`
-and `|a| < r`, the WHOLE fibre `F_a = {x ∈ B(p, L) | |η x| < r, η x = a}` with its regular-fibre
-smooth structure is a smooth manifold DIFFEOMORPHIC to the zero fibre `F₀` (via LFR20's
-trivialization); `F_a` is compact, connected and homeomorphic to `S²` or to `T²`; and the points of
-`F_a` are exactly the level set `{x ∈ B(p, L) | η x = a}`. -/
 theorem smooth_fibre_type_FPRE (P : SlimPacket g hEnorm Δ σ α) (hΔ : 0 < Δ) {r : ℝ}
     (hr : r ≤ 905 * 10 ^ 3 * Δ) (a : lineBallOpens r) :
     letI := P.fibreChartedSpace_FPRE le_rfl (SlimChart.zeroPoint_FPRE hΔ)
@@ -470,12 +384,6 @@ theorem smooth_fibre_type_FPRE (P : SlimPacket g hEnorm Δ σ α) (hΔ : 0 < Δ)
   · exact Or.inl ⟨ψ.symm.trans d⟩
   · exact Or.inr ⟨ψ.symm.trans d⟩
 
-/-- **Consumer: GAF07's slim fibre type through FC34a.** Let `h : Y × ℝ → ℝ` be a smooth family on
-the slab `Y = {x ∈ B(p, L) | |η x| < r}` (`r ≤ 905·10³Δ`) starting at the ORIGINAL coordinate
-(`h(·, 0) = η`), regular along the level `a` (`|a| < r`) for `τ ∈ [0, 1]`, with its whole trace in
-one compact `Q` (GAF07's straight line `h_τ = (1-τ)η + τg` with these inputs). Then the WHOLE level
-`{h(·, 1) = a}` with its regular-fibre structure is diffeomorphic to the original zero fibre `F₀`,
-and is compact, connected and homeomorphic to `S²` or `T²`. -/
 theorem gaf07_slim_fibre_type_FPRE (P : SlimPacket g hEnorm Δ σ α) (hΔ : 0 < Δ) {r : ℝ}
     (hr : r ≤ 905 * 10 ^ 3 * Δ) (a : lineBallOpens r)
     (h : realSlabOpens (ball p (10 ^ 6 * Δ)) isOpen_ball P.coord

@@ -12,7 +12,6 @@ open scoped Manifold _root_.Topology
 
 noncomputable section
 
-
 variable {m : ℕ} {H : Type*} [TopologicalSpace H] {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 variable (I : ModelWithCorners ℝ (MorseModel (m + 1)) H)
 

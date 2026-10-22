@@ -1,22 +1,17 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusPresentation
 import DifferentialGeometry.Topology.Manifold.OpenSubtypeDiffeomorph
 
-/-!
-Actual partial charts in a cut carrier's interior transport through its intrinsic reconstruction,
-with their original source and literal quotient square retained.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
 open scoped Manifold ContDiff Topology
 
 universe u v w z
 
-namespace GC.Seifert.TorusPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.TorusPresentation
 
 variable {W : CompactCarrier.{u}} (T : TorusPresentation W)
 
@@ -100,4 +95,4 @@ theorem transportInteriorPatch_image (A : Set X) (hA : A ⊆ p.source) :
   · rintro ⟨b, ⟨a, ha, rfl⟩, rfl⟩
     exact ⟨a, ha, T.transportInteriorPatch_apply I p x hx hI a (hA ha)⟩
 
-end GC.Seifert.TorusPresentation
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.TorusPresentation

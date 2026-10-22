@@ -1,23 +1,4 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySphSectors
-
-/-!
-# The spherical base layout: cover of the triangle and existence
-
-Lane B3d2 (design `docs/geometrization/handoffs/20261004-design-b3d-spherical-row.md`, §5, with
-review 32 §5.4; the spherical analogue of B3c's `ClosedTriangleGeometryHypCover`). Every point of
-the spherical triangle other than the outer vertex lies in the main set or in a vertex disc
-(`cover`): interior points are in the open triangle, the vertices `v₁`, `v₂` are the centres of
-their discs, and every other point of wall `i` satisfies all conditions of patch `i` strictly.
-Indeed the two other side functions vanish together with `wᵢ` only at the vertices of the wall,
-the gauges have positive real part on the triangle, the wall images of `f` come from CF's generic
-wall facts, the rotated coordinates of the wall's vertices are positive real multiples of the
-wedge axes (`mem_wedge_of_real`), `rᵢ` fixes the wall, and on wall 2 the gauge defect is exactly
-`2 arg (1 + v₂ v₁)` (`psiS_sub_psiS_of_wall`, since there `1 + w̄₁ w = 1 + t₁₂ rotTwo z > 0`).
-No uniform margin is used. In the coordinate of `v₂` the vertex `v₁` lies on the axis of wall 2
-(`rotTwo_vertexOne_real`). Collecting the fields of `SphDiscs`, `SphPatches` and `SphSectors`
-gives a base layout for every spherical datum (`exists_sphLayout`).
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySphSectors
 
 set_option autoImplicit false
 
@@ -26,7 +7,7 @@ noncomputable section
 open Set Complex
 open scoped ComplexConjugate
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace ClosedTriangle
 
@@ -360,4 +341,4 @@ end Sph
 
 end ClosedTriangle
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

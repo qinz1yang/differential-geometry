@@ -11,8 +11,6 @@ open scoped Topology
 
 namespace DifferentialGeometry.Topology.Covering
 
-/-- A covering near a unique central fiber has path connected total source.
-The source and target radii are the original fixed radii. -/
 theorem pathConnectedSpace_preimage_puncturedBall_of_isCoveringMap
     {F : ℂ → ℂ} {a : ℂ} {r δ : ℝ}
     (hr : 0 < r) (hδ : 0 < δ)

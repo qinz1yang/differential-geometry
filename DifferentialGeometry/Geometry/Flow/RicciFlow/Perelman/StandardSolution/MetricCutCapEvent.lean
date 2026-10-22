@@ -6,10 +6,10 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
 set_option autoImplicit false
 noncomputable section
 open Set Function TopologicalSpace Manifold DifferentialGeometry
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Topology.Manifold DifferentialGeometry.Topology.ThreeManifold.Surgery
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev E2 := EuclideanSpace ℝ (Fin 2)
 private abbrev IC := (𝓡 2).prod 𝓘(ℝ)
@@ -82,4 +82,4 @@ theorem metricCutCapEventOn_of_retained_identity
   apply SmoothRiemannianMetric.ext_inner
   intro p v w
   exact (hEmpty.false p).elim
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

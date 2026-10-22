@@ -2,23 +2,18 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FibrePl
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FibrePlugCutComponents
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Piece
 
-/-!
-Actual positive cap ball charts in the same canonical capped plug components, with their
-unchanged ambient cap images and spherical attachment maps.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Topology Manifold Metric
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold GC.Seifert
-open GC.GraphManifold.MixedBoundaryCertificate
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.MixedBoundaryCertificate
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert.ElementaryPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
 
 variable {W : CompactCarrier.{u}} (E : ElementaryPresentation W)
   {j : Fin E.toTorus.pairing.count} {b : Bool} (h : E.IsSplitSeam j b)
@@ -32,7 +27,7 @@ variable {W : CompactCarrier.{u}} (E : ElementaryPresentation W)
   (havρ : ∀ r, Disjoint ((E.toTorus.external.shrink hρ hρ1).collar r).target d.target)
 
 abbrev plugComponentCapCarrier (i : Fin 2) : CompactCarrier.{u} :=
-  GC.Topology.componentCarrier (E.fibrePlugCutBoundary d hs hρ hρ1 hI havρ).sphereCapCarrier
+  DifferentialGeometry.Topology.componentCarrier (E.fibrePlugCutBoundary d hs hρ hρ1 hI havρ).sphereCapCarrier
     (E.fibrePlugCapComponents h hlin hc hn d hs heq hρ hρ1 hI havρ) i
 
 abbrev plugCapAmbientChart (i : Fin 2) :=
@@ -194,4 +189,4 @@ def plugComponentCapBallChart (i : Fin 2) :
     have hnorm := mem_closedBall_zero_iff.mp hx
     linarith
 
-end GC.Seifert.ElementaryPresentation
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation

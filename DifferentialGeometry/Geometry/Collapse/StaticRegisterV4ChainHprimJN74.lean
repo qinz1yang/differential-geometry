@@ -2,30 +2,16 @@ import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainHprimZeroJN74
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainHprimSlimJN74
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainGate7JN74
 
-/-!
-# Draft 74, the endpoint primitives `hprim` at `D_R` PRODUCED (exit `slimExitAt3_OCL`)
-
-Lane S-JUNCTIONS (by S-JUNCTIONS5), G32 (suffix `_JN74`). For every endpoint `e` of the edge base of
-the rows at `D_R`, with the label `F.horizontal e` of the produced face facts:
-
-* `exists_faceEq_JN74`: the face function of any residual face containing the end disk equals
-  `b ∘ q₁` on the face neighbourhood, with `b` smooth near `e` (zero face: `b_k ∘ ι`; new slim
-  end: `e_en ∘ Q₂ ∘ ι`);
-* **`hprim_at_JN74`**: `hprim` of `closed_rows_gate7_JN74` (G30): `hprim_of_eq_JN74` (the face
-  model, the tube lemma, regularity of the face function) with `C₂ ∩ U = {b ≥ 0}` from
-  `mem_cbase_iff_disk_JN74`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry GC.Endpoint GC.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Analysis
 open DifferentialGeometry.Topology.Manifold
-open GC.GraphManifold GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -49,7 +35,6 @@ variable (S : ClosedChainEZRowsSource_RGC K R M δ εr Λz) (B : ClosedBases74 S
   (edge : EDP04WholeDiskExitU74 (S.stagesAtZ_OCL B hT hεr A))
   (final : FDC03ActualRemainderU74 (S.stagesAtZ_OCL B hT hεr A))
 
-/-- **The face equation of any residual face containing the end disk.** -/
 theorem exists_faceEq_JN74 (e : (S.rows3_JN74 B hT hεr A hK edge final).edge.EdgeEnd)
     (Fl : (S.rows3_JN74 B hT hεr A hK edge final).slimPieces.ResidualFace)
     (hdisk : (S.rows3_JN74 B hT hεr A hK edge final).edge.disk e.1 ⊆
@@ -79,9 +64,6 @@ theorem exists_faceEq_JN74 (e : (S.rows3_JN74 B hT hεr A hK edge final).edge.Ed
     exact (heq x hn).trans (S.slim_eq_JN74 B hT hεr A (S.zsp02SmoothExit74 hεr)
       (S.rows3_JN74 B hT hεr A hK edge final).edgeFacts ee x hx)
 
-/-- **`hprim` at `D_R`, produced**: for the face facts `facesAt3_JN74` and every endpoint `e` of
-the edge base of the rows `rows3At_JN74`, the EDP05 primitives (the hypothesis `hprim` of
-`closed_rows_gate7_JN74`). -/
 theorem hprim_at_JN74 (hNb : T.Nb = maxNb_V4C) (hcw : T.cw = maxCw_V4C)
     (Htail : ClosedFdcFacts74 (S.goodCut_OCL B hT hεr)) :
     ∀ e : (S.rows3At_JN74 B hT hεr A hK hNb hcw Htail).edge.EdgeEnd,

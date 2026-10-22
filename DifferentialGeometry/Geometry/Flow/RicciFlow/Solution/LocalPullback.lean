@@ -11,7 +11,7 @@ section
 open Manifold Set Filter MeasureTheory
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -43,7 +43,7 @@ theorem SolutionOn.localPullback_scalar
     (S.localPullback p hp).scalar t x = S.scalar t (p x) := by
   exact metricScalarAt_localPull (S.base.metric t) p hp x
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end
 
@@ -52,7 +52,7 @@ section
 open Set Filter TopologicalSpace
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 
@@ -110,7 +110,7 @@ theorem IsSolutionOn.localPullback
   exact (IsSolutionOn.pullback (solutionOnRestrictOpen S V')
     (isSolutionOn_restrictOpen S hS V') e).congr_metric (fun t _ => heq t)
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end
 
@@ -122,7 +122,7 @@ open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor.Coordinates
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 variable {E F H G M N : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -152,4 +152,4 @@ theorem SolutionOn.localPullback_chartGramMatrix_joint_contMDiffOn
     (fun t => (S.localPullback p hp).base.metric t) p hp.contMDiff
     (fun _ _ x v w => localPullMetric_inner _ p hp x v w) x₀ i j
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

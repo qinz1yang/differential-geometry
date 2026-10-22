@@ -4,25 +4,6 @@ import DifferentialGeometry.Geometry.Metric.Approximation.StrongEdgeSelection
 import DifferentialGeometry.Geometry.Collapse.InducedVolumeComparison
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPairData
 
-/-!
-# LC88 / BCP04, packet P4: finite selections on a compact candidate envelope (BDRY-3)
-
-Review 45 §3.4 (P4) and sheet-BDRY-2 §P0: the circle, slim and strong-edge selections of the
-closed LC87 producer use compactness of the carrier only for (a) total boundedness of the
-candidate set and the two-sided bounds of the scale on it and (b) finite volume of balls. On the
-completed interior `(W°, d_ĝ)` the candidates lie in the compact set `{D ≥ 10}` and the carrier is
-proper. Here, for a candidate set `E` inside a compact `K`:
-* `exists_finite_disjoint_lipschitz_scale_selection_of_compact_BDRY3` (LFR51's Lipschitz-scale
-  selection), `exists_finite_strong_edge_selection_of_compact_BDRY3` (LFR44's edge selection),
-  `exists_finite_scale_cover_with_multiplicity_of_compact_BDRY3` (selection + packing);
-* on a PROPER σ-compact Riemannian carrier: `exists_finite_scale_cover_of_ricci_bound_proper_BDRY3`,
-  `exists_simultaneous_support_cover_proper_BDRY3` (the circle-family cover with LC87's
-  multiplicity), `ncard_supports_meeting_ball_le_of_ricci_bound_proper_BDRY3` and
-  `ncard_disjoint_family_balls_le_proper_BDRY3` (the edge multiplicity);
-* consumer `exists_support_cover_completion_BDRY3`: the circle-family cover on `((W)°, d_ĝ)` for a
-  candidate set inside `U₁ = {D > 10}`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -32,22 +13,17 @@ open scoped ENNReal Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-open DifferentialGeometry DifferentialGeometry.Geometry.Riemannian GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
-open DifferentialGeometry.Integral.Measure GC.MetricGeometry
+open DifferentialGeometry.Integral.Measure DifferentialGeometry.MetricGeometry
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
-
-/-! ### Metric selections with a compact candidate envelope -/
 
 section Metric
 
 variable {X : Type*} [MetricSpace X]
 
-/-- **LFR51's Lipschitz-scale selection on a compact candidate envelope.** The selection of
-`Metric.exists_finite_disjoint_lipschitz_scale_selection` for a candidate set `E` contained in a
-compact set `K` (no compactness of the carrier). -/
 theorem exists_finite_disjoint_lipschitz_scale_selection_of_compact_BDRY3
     {K : Set X} (hK : IsCompact K) (E : Set X) (hEK : E ⊆ K) {ρ : X → ℝ} {Λ : NNReal} {Δ : ℝ}
     (hρ : LipschitzWith Λ ρ) (hρpos : ∀ p, 0 < ρ p)
@@ -78,8 +54,6 @@ theorem exists_finite_disjoint_lipschitz_scale_selection_of_compact_BDRY3
   have hr' := mul_lt_mul_of_pos_left hr hΔ
   nlinarith only [htri, hx, hd, hr', mul_pos hΔ (hρpos i)]
 
-/-- **LFR44's strong-edge selection on a compact candidate envelope** (the strong edges `E` inside
-a compact `K`). -/
 theorem exists_finite_strong_edge_selection_of_compact_BDRY3 {K : Set X} (hK : IsCompact K)
     {E N W : Set X} (hEK : E ⊆ K) {ρ : X → ℝ} {Λ : NNReal} {Δ : ℝ} (hρ : LipschitzWith Λ ρ)
     (hρpos : ∀ x, 0 < ρ x) (hΔ : 1 ≤ Δ) (hsmall : (Λ : ℝ) * Δ ≤ 1 / 100)
@@ -109,8 +83,6 @@ theorem exists_finite_strong_edge_selection_of_compact_BDRY3 {K : Set X} (hK : I
 
 variable [MeasurableSpace X] [BorelSpace X]
 
-/-- **Selection with packing on a compact candidate envelope** (the measure form of
-`exists_finite_scale_cover_with_multiplicity`). -/
 theorem exists_finite_scale_cover_with_multiplicity_of_compact_BDRY3
     (μ : Measure X) {K : Set X} (hK : IsCompact K) (E : Set X) (hEK : E ⊆ K) {ρ : X → ℝ}
     {Λ : NNReal} {Δ C b : ℝ} (hρ : LipschitzWith Λ ρ) (hρpos : ∀ p, 0 < ρ p)
@@ -153,8 +125,6 @@ theorem exists_finite_scale_cover_with_multiplicity_of_compact_BDRY3
 
 end Metric
 
-/-! ### Riemannian packing on a proper carrier -/
-
 section Proper
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -167,8 +137,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
   [ConnectedSpace M] [ProperSpace M] [SigmaCompactSpace M]
 
-/-- **LC87's scale cover with Bishop–Gromov packing on a proper carrier** (candidates inside a
-compact `K`; `exists_finite_scale_cover_of_ricci_bound` without `CompactSpace`). -/
 theorem exists_finite_scale_cover_of_ricci_bound_proper_BDRY3
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
     {K : Set M} (hK : IsCompact K) (S : Set M) (hSK : S ⊆ K) {ρ : M → ℝ} {Λ : NNReal}
@@ -220,8 +188,6 @@ theorem exists_finite_scale_cover_of_ricci_bound_proper_BDRY3
     have hid : (Δ / 3) * ρ p = Δ * ρ p / 3 := by ring
     simpa only [hid, D, Measure.real] using hc'
 
-/-- **The circle-family cover with LC87's multiplicity on a proper carrier** (candidates inside a
-compact `K`; `exists_simultaneous_support_cover` without `CompactSpace`). -/
 theorem exists_simultaneous_support_cover_proper_BDRY3 (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) g) (hdim : Module.finrank ℝ E = 3)
     {K : Set M} (hK : IsCompact K) (S : Set M) (hSK : S ⊆ K) {r : M → ℝ} {Λ : NNReal}
@@ -259,7 +225,6 @@ theorem exists_simultaneous_support_cover_proper_BDRY3 (g : SmoothRiemannianMetr
   · simpa only [one_mul, mul_one] using hcover
   · convert hmulti using 1; norm_num [hdim]
 
-/-- FC08's meeting-ball count on a PROPER carrier (balls have finite volume). -/
 theorem ncard_supports_meeting_ball_le_of_ricci_bound_proper_BDRY3
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
     {ι : Type*} (J : Finset ι) (c : ι → M) (S : ι → Set M) {ρ : M → ℝ} {Λ : NNReal}
@@ -288,7 +253,7 @@ theorem ncard_supports_meeting_ball_le_of_ricci_bound_proper_BDRY3
     ext y
     rw [mem_ofPred_eq, ← IsRiemannianManifold.out (I := I), edist_lt_ofReal]
     exact dist_comm x y ▸ Iff.rfl
-  apply GC.MetricGeometry.card_supports_meeting_ball_le μ J c S hρ hρpos hR hC ha.le
+  apply DifferentialGeometry.MetricGeometry.card_supports_meeting_ball_le μ J c S hρ hρpos hR hC ha.le
     (div_nonneg (hm D (ha.trans_le haD)).le (hm a ha).le) hbudget hS hdisj p
   · intro j _ _
     exact ENNReal.toReal_pos (measure_ball_pos μ (c j) (mul_pos ha (hρpos (c j)))).ne'
@@ -308,7 +273,6 @@ theorem ncard_supports_meeting_ball_le_of_ricci_bound_proper_BDRY3
       (div_nonneg (hm D (ha.trans_le haD)).le (hm a ha).le)] at hcmp'
     simpa only [D, Measure.real] using hcmp'
 
-/-- The scaled form (radii `R Δ, C Δ, a Δ`) on a proper carrier. -/
 theorem ncard_supports_meeting_ball_le_of_scaled_ricci_bound_proper_BDRY3
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
     {ι : Type*} (J : Finset ι) (c : ι → M) (S : ι → Set M) {ρ : M → ℝ} {Λ : NNReal}
@@ -340,8 +304,6 @@ theorem ncard_supports_meeting_ball_le_of_scaled_ricci_bound_proper_BDRY3
     mul_div_mul_left _ _ (pow_ne_zero _ hΔ.ne')] at h
   exact h
 
-/-- **The edge multiplicity on a proper carrier** (`ncard_disjoint_family_balls_le` without
-`CompactSpace`). -/
 theorem ncard_disjoint_family_balls_le_proper_BDRY3 (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) g) (hdim : Module.finrank ℝ E = 3)
     {ρ : M → ℝ} {Λ : NNReal} (hρ : LipschitzWith Λ ρ) (hρpos : ∀ x, 0 < ρ x) {Δ : ℝ}
@@ -395,16 +357,9 @@ theorem ncard_disjoint_family_balls_le_proper_BDRY3 (g : SmoothRiemannianMetric 
 
 end Proper
 
-/-! ### Consumer: the circle-family cover on the completed interior -/
-
 attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
   connectedSpace_interior_BDRY2
 
-/-- **Consumer: LC87's circle-family cover on `(W°, d_ĝ)`.** For a complete completion `ĝ` and a
-candidate set `S ⊆ U₁ = {D > 10}` with LC87's curvature buffer at its points, a Lipschitz scale `r`
-on `W°` gives a finite `r/3`-disjoint selection `J ⊆ S` whose doubled balls cover the `r`-balls of
-`S`, with LC87's multiplicity (no compactness of `W°`; the candidates lie in the compact
-`{D ≥ 10}` and `(W°, d_ĝ)` is proper). -/
 theorem exists_support_cover_completion_BDRY3 (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier]
     (g : SmoothRiemannianMetric W.model W.Carrier)
     (ĝ : SmoothRiemannianMetric (𝓡 3) (W.pieceInterior ⊤))

@@ -3,24 +3,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.NeckRmBoundCXC
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6FineMarginImproveP6ST4
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.NoncollapseLocalization
 
-/-!
-# CX-CAPCORE G1：cap 型 witness 创造 margins（后缀 `_CXCC`）
-
-STAB4 G1′ / SCFIN G2 的 cap BLOCKED（深度余量 `(10000+m)/√Q` 不可由定义导出）由 **core-collar 延伸**
-（route (i)）解除：cap witness `W`（`(η, C1, C2)`，tube chart = `η`-neck `nk`，中心 `v`）+
-`13000 η ≤ η' < 1/11` ⇒ witness `W'`（`(η', C1 + √C2, 1200·C2)`），`HasMargins m` 对一切
-`m ≤ 1/(10 · C1 · √C2)`：
-* `core' = Ψ(core) = core ∪ tube`，`tube' = nk(S² × [1,2])`，`U' = Ψ(U) ⊇ U`（`CapCollarExtendCXCC`）；
-* 深度：`∂core` 到 level `≥ 1` 的 neck 距离 `≥ (4/5)/√R(v) ≥ (4/5)/√(C2 Q)`（frontier split）；
-* 半径 `R := (r + γ)/(1 + m₀)`，`γ = (4/5)/√R(v)`：内侧 `B(x, r + γ) ⊆ U'`（`∂U'` = level 2，
-  经 `∂U` split），外侧 `U' ⊆ B(x, 2r + δ)`（`δ = (101/100)/√R(v)`，轴向上界），`2γ > δ`；
-  比值余量 `∝ γ / r ≥ 1/(C1 √C2)`——`C1` 进入 margin 上界是本质的（旧 witness 只给
-  `B(r) ⊆ U ⊆ B(2r)`，比值 2 无余量，延伸量是一个 neck 单位而 `r ≤ C1/√Q`）。
-* 新 domain 的 `scalar_bounds`（neck window 上 `R ≈ R(v)`）、`rm_bound`（`NeckRmBoundCXCC`：
-  `√|Rm|² ≤ 1200 R(v)`）、`volume`（`U ⊆ U'`）、`gradient`（只在 `x`）全部重验。
-孪生改善定理 `fineGood_implies_fineMarginGood_CXCC`：余项只剩 whole-component（positive / round）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -28,10 +10,10 @@ noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Tensor0SBundle
@@ -41,8 +23,6 @@ universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
   [T2Space M] [SigmaCompactSpace M] {g : SmoothRiemannianMetric I3 M} {x : M}
 
-/-- 数值核：`a = 1/√Q`、`b = 1/√R(v)`、`a ≤ r ≤ C1 a`、`m₀ r ≤ b/10`、`0 < m₀ ≤ 1/10` ⇒
-半径 `R = (r + 4b/5)/(1 + m₀)` 的四个不等式。 -/
 private theorem margin_numerics_CXCC {a b r m0 : ℝ} (ha : 0 < a) (hb : 0 < b) (har : a ≤ r)
     (hmr : m0 * r ≤ b / 10) (hm0 : 0 < m0) (hm1 : m0 ≤ 1 / 10) :
     (1 + m0) * a ≤ (r + 4 / 5 * b) / (1 + m0) ∧
@@ -68,8 +48,6 @@ private theorem margin_numerics_CXCC {a b r m0 : ℝ} (ha : 0 < a) (hb : 0 < b) 
     linarith
 
 omit [SigmaCompactSpace M] in
-/-- depth：level `t ∈ [1,2]` 点到 `x` 的距离 `≥ D + (4/5)/√R(v)`（`D` = 原 tube 深度，frontier split
-经 `∂core` = level 0）。 -/
 theorem SpatialLocalCap.depth_add_of_level_CXCC {eps eta D : ℝ} {U : Set M} {v : M}
     (L : SpatialLocalCap g eps x U) (nk : SpatialNeck g eta v)
     (hnk : ∀ z, L.tubeMap z = nk.map z) (heta : 13000 * eta < 1 / 11) (hD : 0 < D)
@@ -122,8 +100,6 @@ theorem SpatialLocalCap.depth_add_of_level_CXCC {eps eta D : ℝ} {U : Set M} {v
   rw [← ENNReal.ofReal_add hD.le hγ0] at hsplit
   exact (ENNReal.ofReal_le_iff_le_toReal hfin).mp hsplit
 
-/-- 内侧：`B(x, r) ⊆ U`、`∂U' = nk(S² × {2})`、`x ∈ int U'` ⇒ `B(x, r + (4/5)/√R(v)) ⊆ U'`
-（frontier split 经 `∂U` = level 1）。 -/
 theorem SpatialLocalCap.ball_subset_of_level_two_CXCC {eps eta r : ℝ} {U U' : Set M} {v : M}
     (L : SpatialLocalCap g eps x U) (nk : SpatialNeck g eta v)
     (hnk : ∀ z, L.tubeMap z = nk.map z) (heta : 13000 * eta < 1 / 11) (hUc : IsClosed U)
@@ -161,8 +137,6 @@ theorem SpatialLocalCap.ball_subset_of_level_two_CXCC {eps eta r : ℝ} {U U' : 
   rwa [← ENNReal.ofReal_add hr hγ0] at hsplit
 
 omit [T2Space M] [SigmaCompactSpace M] in
-/-- 外侧：`U ⊆ B(x, 2r)`、level 1 ⊆ `U`、`U' ⊆ U ∪ nk(S² × [1,2])` ⇒
-`U' ⊆ B(x, 2r + (101/100)/√R(v))`（轴向上界）。 -/
 theorem SpatialNeck.subset_ball_of_levels_CXCC {eta r : ℝ} {U U' : Set M} {v : M}
     (nk : SpatialNeck g eta v) (heta : 13000 * eta < 1 / 11) (hr : 0 ≤ r)
     (hU : U ⊆ riemannianBallOf g x (2 * r)) (hlevel1 : ∀ θ : Sphere 2, nk.map (θ, 1) ∈ U)
@@ -209,8 +183,6 @@ theorem SpatialNeck.subset_ball_of_levels_CXCC {eta r : ℝ} {U U' : Set M} {v :
           ENNReal.add_lt_add_right ENNReal.ofReal_ne_top hxz
 
 omit [SigmaCompactSpace M] in
-/-- 新 domain 的 `scalar_bounds` / `rm_bound`（常数 `1200 C2`）：旧点沿用，neck 点用
-`scalar_bounds_on_image_window` 与 `sqrt_rmNormSq_map_le_CXCC`。 -/
 theorem SpatialNeck.extension_bounds_CXCC {eta C2 : ℝ} {U U' : Set M} {v : M}
     (nk : SpatialNeck g eta v) (heta : 13000 * eta < 1 / 11) (hC2 : 1 ≤ C2)
     (hQ : 0 < metricScalarAt g x)
@@ -261,9 +233,6 @@ theorem SpatialNeck.extension_bounds_CXCC {eta C2 : ℝ} {U U' : Set M} {v : M}
       have h := nk.sqrt_rmNormSq_map_le_CXCC (hw θ ht)
       linarith [hvb.2]
 
-/-- **cap 型创造 margins（core-collar 延伸）**：cap witness `(η, C1, C2)`（带 neck tube chart）+
-`13000 η ≤ η' < 1/11` ⇒ witness `(η', C1 + √C2, 1200 C2)`，`HasMargins m`（`m ≤ 1/(10 C1 √C2)`），
-domain 包含原 domain。 -/
 theorem exists_hasMargins_of_cap_CXCC {η η' C1 C2 m : ℝ} (hη : 13000 * η ≤ η')
     (hη' : η' < 1 / 11) (W : SpatialCanonicalWitness g η C1 C2 x)
     (hW : W.capTubeHasNeckChart η) (hcap : ∃ c d, W.alternative = .cap c d)
@@ -344,7 +313,6 @@ theorem exists_hasMargins_of_cap_CXCC {η η' C1 C2 m : ℝ} (hη : 13000 * η �
     rw [hb_def, ← div_eq_mul_inv]
   obtain ⟨R, hR_def⟩ : ∃ R : ℝ, R = (r + 4 / 5 * b) / (1 + m0) := ⟨_, rfl⟩
   rw [← hR_def] at hN1 hN2 hN5
-  -- geometric inputs
   have hxint : x ∈ interior (Ψ '' W.domain.carrier) :=
     L'.core_inside (interior_subset L'.center_inside)
   have hinner : riemannianBallOf g x (r + 4 / 5 * b) ⊆ Ψ '' W.domain.carrier := by
@@ -376,7 +344,6 @@ theorem exists_hasMargins_of_cap_CXCC {η η' C1 C2 m : ℝ} (hη : 13000 * η �
     (div_le_div_of_nonneg_right (by linarith only [hm0]) hsQ.le).trans (hdepth y hy)
   have hvol : W.alternative.requiresVolume := by rw [hA]; trivial
   obtain ⟨hsc, hrm⟩ := nk.extension_bounds_CXCC heta hC2 hQ hQvb W.scalar_bounds W.rm_bound hΨU
-  -- the new witness
   let D' : CompactDomain M := W.domain.map Ψ.toPartialDiffeomorph (fun y _ => mem_univ y)
   have hD'c : D'.carrier = Ψ '' W.domain.carrier := rfl
   have hR0 : 0 ≤ R := le_trans (mul_pos (by linarith only [hm0]) ha).le hN1
@@ -451,4 +418,4 @@ theorem exists_hasMargins_of_cap_CXCC {η η' C1 C2 m : ℝ} (hη : 13000 * η �
   cases heq
   exact ⟨v', nk', hnk'⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

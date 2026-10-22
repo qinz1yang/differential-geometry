@@ -1,15 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusBigonPush
 
-/-!
-# Jordan facts for bigons
-
-For an arc `γ '' [t₁, t₂]` lying strictly above the horizontal line `y = c` except at its two
-distinct ends on that line, the arc and the segment between the ends form a Jordan curve. Its
-closed region `bigonRegion γ t₁ t₂` lies between `y = c` and the top of the arc, meets the
-line only in the segment, and contains a whole upper half-disc around every interior point of
-the segment. A connected set off the curve that meets the inside lies in the inside.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -17,7 +7,7 @@ noncomputable section
 open Set Filter Metric
 open scoped Manifold ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 theorem segment_horizontal {c x₁ x₂ : ℝ} :
     segment ℝ ((x₁, c) : ℝ × ℝ) (x₂, c) = segment ℝ x₁ x₂ ×ˢ {c} := by
@@ -420,4 +410,4 @@ theorem upper_halfBall (h : IsUpperBigon γ c t₁ t₂) {x : ℝ}
 
 end IsUpperBigon
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

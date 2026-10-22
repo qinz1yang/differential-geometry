@@ -5,7 +5,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle Set MeasureTheory
 open scoped Manifold ContDiff Topology
@@ -80,4 +80,4 @@ theorem lRegularizedKinetic_bound
       simpa only [Set.uIcc_of_le hab] using hs) (alpha s))
     hkin hLag hA
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

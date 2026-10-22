@@ -19,7 +19,6 @@ theorem flatPhaseCLM_apply (z : E × E) :
     flatPhaseCLM (E := E) z = (z.2, 0) := by
   simp [flatPhaseCLM]
 
-
 def flatPhaseFlowCLM (t : Real) : (E × E) →L[Real] (E × E) :=
   (ContinuousLinearMap.fst Real E E +
       t • ContinuousLinearMap.snd Real E E).prod
@@ -34,7 +33,6 @@ theorem flatPhaseFlowCLM_apply (t : Real) (z : E × E) :
 theorem flatPhaseFlowCLM_zero :
     flatPhaseFlowCLM (E := E) 0 = ContinuousLinearMap.id Real (E × E) := by
   ext z <;> simp
-
 
 theorem flatPhaseFlow_hasDerivAt (z : E × E) (t : Real) :
     HasDerivAt (fun s : Real => flatPhaseFlowCLM (E := E) s z)

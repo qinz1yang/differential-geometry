@@ -1,9 +1,8 @@
 import DifferentialGeometry.Geometry.Connection.Laplacian.TensorConnLaplacian
+
 open DifferentialGeometry.Geometry.Connection
 
-
 noncomputable section
-
 
 open Bundle Manifold Set IsManifold ContinuousLinearMap Filter
 open MeasureTheory

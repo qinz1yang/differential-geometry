@@ -1,20 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimArcEndsOBDd
 
-/-!
-# The slim piece exit over a base arc, with the end data of `rel3` (lane S-BD2d2, `_OBDd`), G10e
-
-Lane O-BD1 (by S-BD2d2), hlift, `SlimCutPieces74`. Boundary twin of `exists_slimArcExit3_OCL`
-(closed route): over ANY smooth embedded base arc `γ` of `B₃` the slim piece exit of the whole
-preimage `X₃ ∩ f₃⁻¹(γ [0, 1])`, a sphere or torus arc exit `a` with
-
-* the projection identity `f₃ (a.F z) = γ z.2` and both end slices the whole end fibres
-  `X₃ ∩ f₃⁻¹{γ (iccEnd b)}`;
-* (rel3, clause 1) for every free end `b` (`a.ends.kind b = none`) a smooth `e` on an open `Ne ∋`
-  `f₃ y` (`y ∈ a.ends.near b`) with `a.ends.fn b y = e (f₃ y)` (here `Ne = univ`);
-* (rel3, clause 3) the end `b` is free iff the end value is not a face point
-  `f₃(∂M₁ ∩ X₃)` (zero faces and cusp fronts).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -22,10 +7,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Analysis DifferentialGeometry.Topology GC.GraphManifold
-  GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -39,7 +24,6 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
   connectedSpace_interior_BDRY2
 
-/-- `ClosureSphere` is connected. -/
 local instance closureSphereConnected_OBDd : ConnectedSpace ClosureSphere.{0} :=
   have hS : ConnectedSpace (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :=
     isConnected_iff_connectedSpace.mp (isConnected_sphere (by
@@ -62,7 +46,6 @@ namespace BoundaryGaf02ChainE
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
 include C in
-/-- **The slim exit of a sphere interval product over a base arc** with the `rel3` end data. -/
 theorem sphereArcExit_of_product_OBDd (dec : BoundaryActualDecompositionV2b C.toChain)
     (P : ProperSmoothSurfaceSubmersion_EFE (𝓡 3) (W.pieceInterior ⊤)
       (dec.bases.base 2) (dec.bases.base 2))
@@ -119,7 +102,6 @@ theorem sphereArcExit_of_product_OBDd (dec : BoundaryActualDecompositionV2b C.to
   exact ⟨univ, e', isOpen_univ, he.contDiffOn, fun _ _ => trivial, fun y _ => hfe y⟩
 
 include C in
-/-- **The torus arc exit of a torus interval product over a base arc** with the `rel3` end data. -/
 theorem torusArcExit_of_product_OBDd (dec : BoundaryActualDecompositionV2b C.toChain)
     (P : ProperSmoothSurfaceSubmersion_EFE (𝓡 3) (W.pieceInterior ⊤)
       (dec.bases.base 2) (dec.bases.base 2))
@@ -177,7 +159,6 @@ theorem torusArcExit_of_product_OBDd (dec : BoundaryActualDecompositionV2b C.toC
   exact ⟨univ, e', isOpen_univ, he.contDiffOn, fun _ _ => trivial, fun y _ => hfe y⟩
 
 include C in
-/-- **The slim piece exit over a base arc** (sphere or torus arc exit), with the `rel3` end data. -/
 theorem exists_slimArcExit_OBDd (dec : BoundaryActualDecompositionV2b C.toChain)
     (P : ProperSmoothSurfaceSubmersion_EFE (𝓡 3) (W.pieceInterior ⊤)
       (dec.bases.base 2) (dec.bases.base 2))

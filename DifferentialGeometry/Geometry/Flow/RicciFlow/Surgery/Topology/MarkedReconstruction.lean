@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ReconstructionSlots
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.LateOrEmpty
-namespace GC.Surgery
+
+namespace DifferentialGeometry.RicciFlow.Surgery
 open DifferentialGeometry.Topology
 set_option autoImplicit false
 universe u
@@ -26,10 +27,10 @@ theorem exists_classified_reconstruction
   exact ⟨R, actual_target_slot_bijective R,
     fun s => cap_component_retained_or_discarded E (componentSlot R s)⟩
 
-end GC.Surgery
+end DifferentialGeometry.RicciFlow.Surgery
 
-namespace GC.Surgery
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 set_option autoImplicit false
 universe u
 
@@ -52,4 +53,4 @@ theorem marked_late_or_empty_prefixes
     obtain ⟨t, ht, hB, hn, hs, hnonempty⟩ := hlate B
     exact ⟨t, ht, T.observeInitial t ht.le, hB, hn, hs, rfl, hnonempty⟩
 
-end GC.Surgery
+end DifferentialGeometry.RicciFlow.Surgery

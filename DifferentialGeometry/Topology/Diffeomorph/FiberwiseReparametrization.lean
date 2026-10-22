@@ -358,5 +358,4 @@ theorem exists_diffeomorph_straightening_family_eqOn
     change T (T.symm q) = T q
     exact (T.apply_symm_apply q).trans (hcore hq).symm
 
-
 end Diffeomorph

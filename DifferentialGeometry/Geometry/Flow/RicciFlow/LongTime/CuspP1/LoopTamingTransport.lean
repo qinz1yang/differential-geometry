@@ -2,20 +2,13 @@ import DifferentialGeometry.Topology.ThreeManifold.TorusCut.Taming
 
 set_option autoImplicit false
 
-/-!
-# Set-level transport and presentation lemmas for PL piece atlases (LT-P2)
-
-Set-level (`Y : Set X`) versions of the torus-specific lemmas of `TorusCut/CompressionTransport`
-and `TorusCut/Compression`. Private helpers are copied verbatim since they are not exported.
--/
-
 noncomputable section
 open Set Topology
 open DifferentialGeometry DifferentialGeometry.Topology
 open DifferentialGeometry.Topology.PiecewiseLinear
 
-namespace GC.LongTime.CuspP1
-open GC.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime
+open DifferentialGeometry.Topology
 universe u
 
 private theorem hasGroupoid_chartedSpaceOfHomeomorph {n : ℕ} {X X' : Type*} [TopologicalSpace X]
@@ -86,7 +79,6 @@ private theorem nonempty_plPieceIn_chartedSpaceOfHomeomorph {n : ℕ} {E : Type*
       simp [haw]
     simp only [Function.comp_apply]
     rw [h1, hinj.leftInvOn_invFunOn ha, ← haw, S.bijOn.injOn.leftInvOn_invFunOn ha]
-
 
 theorem plPieceAtlas_of_homeomorph_set_LTP2 {X : Type u} [TopologicalSpace X] (G : X ≃ₜ X)
     {Y Y' : Set X} (hY : G ⁻¹' Y' = Y)
@@ -202,7 +194,6 @@ theorem plPieceAtlas_of_isPLHomeomorphInto_set_LTP2 {X : Type u} [TopologicalSpa
   rw [hτ.symm] at T
   exact ⟨A, hA, 3, ⟨T⟩⟩
 
-
 theorem plPresentation_of_plPieceAtlas_set_LTP2 {X : Type u} [TopologicalSpace X] [T2Space X]
     [CompactSpace X] [Nonempty X] {Y : Set X}
     (hA : ∃ A : ChartedSpace (EuclideanSpace ℝ (Fin 3)) X,
@@ -244,5 +235,4 @@ theorem plPresentation_of_plPieceAtlas_set_LTP2 {X : Type u} [TopologicalSpace X
   rw [heq, ← htr.1.image_eq]
   exact (isPolyhedron_space S.complex).image_of_isPiecewiseAffineOn htr.2.1 htr.1.injOn
 
-
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

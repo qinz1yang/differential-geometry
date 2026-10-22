@@ -3,58 +3,23 @@ import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ApproximatesLinearOn
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.LocallyConvex.Separation
 
-/-!
-# FC42 packet G1: interior / boundary image criteria and the half-space normal form
-
-Lane ASM-CYC2, review 40 §3.4 and §4.1 (packet G1). For a smooth map `F : M → W` of a
-three-dimensional manifold with corners `M` (model `I`, any convex model range) with bijective
-differential everywhere:
-
-* **interior criterion** `map_mem_interior_range_of_isInteriorPoint`: a model-interior point maps
-  to an ambient interior point of the image (inverse function theorem at interior points);
-* **boundary criterion** `not_mem_interior_range_of_isBoundaryPoint`: if `M` is compact, `F`
-  injective and `q` a model-boundary point with `F q ∈ W.interior`, then `F q` is NOT in the ambient
-  interior of `range F`. The restriction to `W.interior` matters (`P = W` is a counterexample
-  otherwise). Proof: a supporting functional `ℓ` of the convex model range at the chart point
-  (Hahn–Banach), the exterior estimate `halfSpace_exterior_estimate` (only differentiability within
-  the model range is used, so corners are allowed), the points `ψ (F q) - s • A n` and the closed
-  embedding `F`;
-* **half-space normal form (entering cone)** `exists_entering_of_halfSpace`: at a point whose chart
-  image is a half-space boundary point of the model range (`range I = {ℓ ≥ 0}` near it), there is a
-  nonzero functional `κ` on the ambient chart such that every point of the cone
-  `κ (y - y₀) > ε ‖y - y₀‖` near `y₀` is (in the chart) an ambient interior point of `range F`.
-
-The Banach-level kernels are `halfSpace_cone_estimate`, `halfSpace_exterior_estimate` and
-`halfSpace_entering` (the last one adapts the Lipschitz extension of
-`Analysis/Calculus/Inverse/HalfSpaceLocalOnto.lean`: no target half-space is assumed).
-Instances: `PieceFold` (vertex pieces, `𝓡∂ 3`) at model boundary points; `EdgeHandle` at vertical
-points (rim × open interval) and at end-disk points (open disk × end).
-
-Check of the tree (exists / new): the interior criterion is the core of
-`exists_mem_inter_interior_range` (`AssemblyRimQuadrantProducer.lean`), restated pointwise; the
-boundary criterion and the entering cone are NEW (`BoundaryLocalInverse.lean` needs a
-smooth-boundary model and `C^∞` data; `HalfSpaceLocalOnto.lean` needs a target half-space).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Filter Metric
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
 open scoped Manifold ContDiff Topology NNReal
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 section Banach
 
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F]
   [NormedSpace ℝ F]
 
-/-- The basic estimate behind both cone statements: if `‖d - A v‖ ≤ c ‖v‖` with `‖A⁻¹‖ c ≤ 1/2`,
-then `‖v‖ ≤ 2 ‖A⁻¹‖ ‖d‖` and `|ℓ (A⁻¹ d) - ℓ v| ≤ 2 ‖ℓ‖ ‖A⁻¹‖² c ‖d‖`. -/
 theorem halfSpace_cone_estimate {ℓ : E →L[ℝ] ℝ} {A : E ≃L[ℝ] F} {v : E} {d : F} {c : ℝ}
     (hc : 0 ≤ c) (hNc : ‖(A.symm : F →L[ℝ] E)‖ * c ≤ 1 / 2)
     (hd : ‖d - (A : E →L[ℝ] F) v‖ ≤ c * ‖v‖) :
@@ -87,9 +52,6 @@ theorem halfSpace_cone_estimate {ℓ : E →L[ℝ] ℝ} {A : E ≃L[ℝ] F} {v :
           (norm_nonneg ℓ)
     _ = 2 * ‖ℓ‖ * N ^ 2 * c * ‖d‖ := by ring
 
-/-- **Exterior estimate.** Let `ℓ` support a set `Q` at `x₀` (`ℓ x₀ ≤ ℓ` on `Q`) and let `f` be
-differentiable within `Q` at `x₀` with invertible derivative `A`. Then near `x₀` inside `Q`, the
-values of `f` lie in the cone `ℓ (A⁻¹ (f x - f x₀)) ≥ -ε ‖f x - f x₀‖`. -/
 theorem halfSpace_exterior_estimate {Q : Set E} {ℓ : E →L[ℝ] ℝ} {f : E → F} {A : E ≃L[ℝ] F}
     {x₀ : E} (hQ : ∀ z ∈ Q, ℓ x₀ ≤ ℓ z) (hf : HasFDerivWithinAt f (A : E →L[ℝ] F) Q x₀)
     {ε : ℝ} (hε : 0 < ε) :
@@ -125,14 +87,6 @@ theorem halfSpace_exterior_estimate {Q : Set E} {ℓ : E →L[ℝ] ℝ} {f : E �
 
 variable [CompleteSpace E]
 
-/-- **Entering cone at a half-space boundary point.** Let `S = {ℓ ≥ 0}` near `x₀` (`ℓ x₀ = 0`,
-`ℓ n = 1`), let `f` be differentiable within `S ∩ O` with derivative `f'` continuous within
-`S ∩ O` at `x₀` and invertible there (`f' x₀ = A`). For every `ε > 0`, every `y` near `f x₀` in the
-cone `ℓ (A⁻¹ (y - f x₀)) > ε ‖y - f x₀‖` is a value `f x` at a point `x ∈ O` with `ℓ x > 0`.
-Proof: the Lipschitz extension `G x = f (π x) + min (ℓ x) 0 • A n` (`π` the projection onto `S`
-along `n`) approximates `A` on a small ball (as in `HalfSpaceLocalOnto.lean`), hence is onto a
-ball around `f x₀`; the quantitative estimate `halfSpace_cone_estimate` puts the preimage of a cone
-point inside `{ℓ > 0}`, where `G = f`. -/
 theorem halfSpace_entering {ℓ : E →L[ℝ] ℝ} {n : E} (hn : ℓ n = 1) {f : E → F}
     {f' : E → E →L[ℝ] F} {A : E ≃L[ℝ] F} {O : Set E} {x₀ : E} (hO : IsOpen O) (hx₀O : x₀ ∈ O)
     (hx₀ : ℓ x₀ = 0) (hf : ∀ x ∈ O, 0 ≤ ℓ x → HasFDerivWithinAt f (f' x) ({x | 0 ≤ ℓ x} ∩ O) x)
@@ -169,7 +123,6 @@ theorem halfSpace_entering {ℓ : E →L[ℝ] ℝ} {n : E} (hn : ℓ n = 1) {f :
       _ ≤ ε := h2
   set ε' : ℝ := c / L with hε'
   have hε'pos : 0 < ε' := div_pos hcpos hLpos
-  -- a radius on which the derivative is `ε'`-close to `A` and which lies in `O`
   obtain ⟨r₀, hr₀, hr₀O⟩ := Metric.isOpen_iff.mp hO x₀ hx₀O
   obtain ⟨r₁, hr₁, hr₁d⟩ := Metric.continuousWithinAt_iff.mp hf' ε' hε'pos
   set r' : ℝ := min r₀ r₁ with hr'
@@ -184,7 +137,6 @@ theorem halfSpace_entering {ℓ : E →L[ℝ] ℝ} {n : E} (hn : ℓ n = 1) {f :
       (hSc.inter (convex_ball x₀ r')) hx hy
     rw [← hA, ← dist_eq_norm]
     exact (hr₁d ⟨hz.1, hballO hz.2⟩ (lt_of_lt_of_le (mem_ball.mp hz.2) (min_le_right _ _))).le
-  -- the projection onto `S` and the extension
   let π : E → E := fun x => x - min (ℓ x) 0 • n
   have hπℓ : ∀ x, ℓ (π x) = max (ℓ x) 0 := by
     intro x
@@ -293,7 +245,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {W : CompactCarrier.{u}} {F : M → W.Carrier}
 
 omit [IsManifold I ∞ M] in
-/-- The differential of a full-rank map, as a continuous linear equivalence. -/
 theorem exists_continuousLinearEquiv_mfderiv (hbij : ∀ q, Bijective (mfderiv I W.model F q))
     (q : M) : ∃ A : E ≃L[ℝ] EuclideanSpace ℝ (Fin 3),
       (A : E →L[ℝ] EuclideanSpace ℝ (Fin 3)) = mfderiv I W.model F q :=
@@ -302,8 +253,6 @@ theorem exists_continuousLinearEquiv_mfderiv (hbij : ∀ q, Bijective (mfderiv I
     ContinuousLinearMap.ext fun _ => rfl⟩
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
-/-- The chart expression of a smooth map is differentiable within the model range, with derivative
-the manifold derivative. -/
 theorem hasFDerivWithinAt_writtenInExtChartAt (hF : ContMDiff I W.model ∞ F) (q : M) :
     HasFDerivWithinAt (writtenInExtChartAt I W.model q F) (mfderiv I W.model F q) (range I)
       (extChartAt I q q) := by
@@ -317,7 +266,6 @@ theorem writtenInExtChartAt_self (q : M) :
   simp only [writtenInExtChartAt, Function.comp_apply, extChartAt_to_inv]
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
-/-- A neighbourhood of the chart point on which the chart expression is defined. -/
 theorem exists_isOpen_chart_nhds (hF : Continuous F) (q : M) :
     ∃ V : Set E, IsOpen V ∧ extChartAt I q q ∈ V ∧ ∀ x ∈ V ∩ range I,
       x ∈ (extChartAt I q).target ∧
@@ -331,8 +279,6 @@ theorem exists_isOpen_chart_nhds (hF : Continuous F) (q : M) :
   obtain ⟨V, hV, hqV, hVsub⟩ := mem_nhdsWithin.mp (inter_mem h1 (mem_nhdsWithin_of_mem_nhds h2))
   exact ⟨V, hV, hqV, fun x hx => hVsub hx⟩
 
-/-- **Interior criterion.** A model-interior point is mapped to an ambient interior point of the
-image. -/
 theorem map_mem_interior_range_of_isInteriorPoint (hdim : Module.finrank ℝ E = 3)
     (hF : ContMDiff I W.model ∞ F) (hbij : ∀ q, Bijective (mfderiv I W.model F q)) {q : M}
     (hq : I.IsInteriorPoint q) : F q ∈ interior (range F) := by
@@ -340,13 +286,11 @@ theorem map_mem_interior_range_of_isInteriorPoint (hdim : Module.finrank ℝ E =
     (hF.mdifferentiableAt (by simp)).isInteriorPoint_of_surjective_mfderiv (hbij q).2 hq
   have hdim' : Module.finrank ℝ E = Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) := by
     rw [hdim, finrank_euclideanSpace_fin]
-  have hnhds := GC.Seifert.image_mem_nhds_of_mfderiv_injective hF hq hint (hbij q).1 hdim'
+  have hnhds := DifferentialGeometry.Topology.ThreeManifold.Seifert.image_mem_nhds_of_mfderiv_injective hF hq hint (hbij q).1 hdim'
     Filter.univ_mem
   rw [image_univ] at hnhds
   exact mem_interior_iff_mem_nhds.mpr hnhds
 
-/-- A chart point in the interior of the model range, inside the chart domain, is mapped (through
-the chart expression and back) to an ambient interior point of the image. -/
 theorem symm_writtenInExtChartAt_mem_interior_range (hdim : Module.finrank ℝ E = 3)
     (hF : ContMDiff I W.model ∞ F) (hbij : ∀ q, Bijective (mfderiv I W.model F q)) {q : M}
     {x : E} (hxT : x ∈ (extChartAt I q).target)
@@ -375,7 +319,6 @@ theorem symm_writtenInExtChartAt_mem_interior_range (hdim : Module.finrank ℝ E
   · exact hxI
 
 omit [FiniteDimensional ℝ E] in
-/-- A supporting functional of the (convex, closed, solid) model range at a frontier point. -/
 theorem exists_support_of_mem_frontier_range {x₀ : E} (hx : x₀ ∈ frontier (range I)) :
     ∃ ℓ : E →L[ℝ] ℝ, ℓ ≠ 0 ∧ ∀ z ∈ range I, ℓ x₀ ≤ ℓ z := by
   have hconv : Convex ℝ (interior (range I)) := I.convex_range.interior
@@ -394,9 +337,6 @@ theorem exists_support_of_mem_frontier_range {x₀ : E} (hx : x₀ ∈ frontier 
     simpa using this
 
 omit [IsManifold I ∞ M] in
-/-- **Boundary criterion.** For an injective full-rank map of a compact manifold with corners, the
-image of a model-boundary point lying in `W.interior` is not an ambient interior point of the
-image. -/
 theorem not_mem_interior_range_of_isBoundaryPoint [CompactSpace M]
     (hF : ContMDiff I W.model ∞ F) (hbij : ∀ q, Bijective (mfderiv I W.model F q))
     (hinj : Injective F) {q : M} (hq : I.IsBoundaryPoint q) (hqW : F q ∈ W.interior) :
@@ -475,10 +415,6 @@ theorem not_mem_interior_range_of_isBoundaryPoint [CompactSpace M]
       _ = s := by ring
   exact absurd hsle (not_le.mpr hslt)
 
-/-- **Half-space normal form (entering cone).** At a point whose chart image is a boundary point of
-a local half-space `{ℓ ≥ 0}` of the model range, there is a nonzero functional `κ` on the ambient
-chart such that, for every `ε > 0`, the points `y` near `y₀ = ψ (F q)` with
-`κ (y - y₀) > ε ‖y - y₀‖` are (through the chart) ambient interior points of `range F`. -/
 theorem exists_entering_of_halfSpace (hdim : Module.finrank ℝ E = 3)
     (hF : ContMDiff I W.model ∞ F) (hbij : ∀ q, Bijective (mfderiv I W.model F q)) {q : M}
     {ℓ : E →L[ℝ] ℝ} (hℓ : ℓ ≠ 0) {O : Set E} (hO : IsOpen O) (hqO : extChartAt I q q ∈ O)
@@ -493,12 +429,10 @@ theorem exists_entering_of_halfSpace (hdim : Module.finrank ℝ E = 3)
   set x₀ := φ q with hx₀
   obtain ⟨A, hA⟩ := exists_continuousLinearEquiv_mfderiv hbij q
   have hx₀I : x₀ ∈ range I := extChartAt_target_subset_range q (mem_extChartAt_target q)
-  -- `C¹` data of the chart expression near `x₀` within the model range
   have hcd : ContDiffWithinAt ℝ ∞ g (range I) x₀ := (contMDiffAt_iff.mp (hF q)).2
   obtain ⟨u, hu, hx₀u, hgu⟩ := hcd.contDiffOn' (m := 1) (by exact_mod_cast le_top) (by simp)
   rw [insert_eq_of_mem hx₀I] at hgu
   have hT : UniqueDiffOn ℝ (range I ∩ u) := I.uniqueDiffOn.inter hu
-  -- the chart domains
   obtain ⟨V, hVo, hx₀V, hVsub⟩ := exists_isOpen_chart_nhds (I := I) hF.continuous q
   set O' := u ∩ O ∩ V with hO'
   have hO'o : IsOpen O' := (hu.inter hO).inter hVo
@@ -549,8 +483,6 @@ theorem exists_entering_of_halfSpace (hdim : Module.finrank ℝ E = 3)
 
 end Manifold
 
-/-! ## The certificate pieces: vertex pieces (`𝓡∂ 3`) and product disk handles -/
-
 section Pieces
 
 local instance diskChartsG1_ASMCYC2 : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
@@ -561,7 +493,6 @@ local instance diskSmoothG1_ASMCYC2 : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) 
 
 variable {W : CompactCarrier.{u}}
 
-/-- The first coordinate of a model-boundary point of a half-space manifold vanishes. -/
 theorem extChartAt_coord_eq_zero_of_isBoundaryPoint {m : ℕ} [NeZero m] {X : Type*}
     [TopologicalSpace X] [ChartedSpace (EuclideanHalfSpace m) X] {q : X}
     (hq : (𝓡∂ m).IsBoundaryPoint q) : extChartAt (𝓡∂ m) q q 0 = 0 := by
@@ -569,7 +500,6 @@ theorem extChartAt_coord_eq_zero_of_isBoundaryPoint {m : ℕ} [NeZero m] {X : Ty
   rw [ModelWithCorners.isBoundaryPoint_iff, frontier_range_modelWithCornersEuclideanHalfSpace] at h
   exact h.symm
 
-/-- The first coordinate of a model-interior point of a half-space manifold is positive. -/
 theorem extChartAt_coord_pos_of_isInteriorPoint {m : ℕ} [NeZero m] {X : Type*}
     [TopologicalSpace X] [ChartedSpace (EuclideanHalfSpace m) X] {q : X}
     (hq : (𝓡∂ m).IsInteriorPoint q) : 0 < extChartAt (𝓡∂ m) q q 0 := by
@@ -583,20 +513,16 @@ theorem euclideanSpace_proj_ne_zero {m : ℕ} (i : Fin m) :
   have := congrArg (fun L : EuclideanSpace ℝ (Fin m) →L[ℝ] ℝ => L (EuclideanSpace.single i 1)) h
   simp at this
 
-/-- **Interior criterion for a piece.** -/
 theorem PieceFold.map_mem_interior_range (P : PieceFold W) {q : P.Piece}
     (hq : (𝓡∂ 3).IsInteriorPoint q) : P.map q ∈ interior (range P.map) :=
   map_mem_interior_range_of_isInteriorPoint finrank_euclideanSpace_fin P.smooth
     P.mfderiv_bijective hq
 
-/-- **Boundary criterion for an injective piece.** -/
 theorem PieceEmbedding.map_not_mem_interior_range (P : PieceEmbedding W) {q : P.Piece}
     (hq : (𝓡∂ 3).IsBoundaryPoint q) (hqW : P.map q ∈ W.interior) :
     P.map q ∉ interior (range P.map) :=
   not_mem_interior_range_of_isBoundaryPoint P.smooth P.mfderiv_bijective P.injective hq hqW
 
-/-- For an injective piece and a point of `W.interior` in its image: the point is an ambient
-interior point of the image iff it is the image of a model-interior point. -/
 theorem PieceEmbedding.map_mem_interior_range_iff {P : PieceEmbedding W} {q : P.Piece}
     (hqW : P.map q ∈ W.interior) :
     P.map q ∈ interior (range P.map) ↔ (𝓡∂ 3).IsInteriorPoint q := by
@@ -604,7 +530,6 @@ theorem PieceEmbedding.map_mem_interior_range_iff {P : PieceEmbedding W} {q : P.
   rw [(𝓡∂ 3).isInteriorPoint_iff_not_isBoundaryPoint]
   exact fun hb => P.map_not_mem_interior_range hb hqW h
 
-/-- **Half-space normal form for a piece** at a model-boundary point. -/
 theorem PieceFold.exists_entering (P : PieceFold W) {q : P.Piece}
     (hq : (𝓡∂ 3).IsBoundaryPoint q) :
     ∃ κ : EuclideanSpace ℝ (Fin 3) →L[ℝ] ℝ, κ ≠ 0 ∧ ∀ ε : ℝ, 0 < ε →
@@ -617,8 +542,6 @@ theorem PieceFold.exists_entering (P : PieceFold W) {q : P.Piece}
     (mem_univ _) (extChartAt_coord_eq_zero_of_isBoundaryPoint hq) ?_
   rw [inter_univ, inter_univ, range_modelWithCornersEuclideanHalfSpace]
   rfl
-
-/-! ### Product disk handles -/
 
 theorem finrank_handleModel :
     Module.finrank ℝ (EuclideanSpace ℝ (Fin 2) × EuclideanSpace ℝ (Fin 1)) = 3 := by
@@ -645,7 +568,6 @@ theorem isBoundaryPoint_iccEnd (b : Bool) : (𝓡∂ 1).IsBoundaryPoint (iccEnd 
   · rw [iccEnd_true_eq_top]
     exact Icc_isBoundaryPoint_top
 
-/-- The model boundary of a product disk handle: the vertical face and the two end disks. -/
 theorem handle_isBoundaryPoint_iff {p : ClosedCell 2 × Icc (0 : ℝ) 1} :
     ((𝓡∂ 2).prod (𝓡∂ 1)).IsBoundaryPoint p ↔
       p.1 ∈ diskRim ∨ p.2 = iccEnd false ∨ p.2 = iccEnd true := by
@@ -658,20 +580,16 @@ theorem handle_isBoundaryPoint_iff {p : ClosedCell 2 × Icc (0 : ℝ) 1} :
   change (p.2 = ⊥ ∨ p.2 = ⊤) ∨ p.1 ∈ diskRim ↔ _
   tauto
 
-/-- **Interior criterion for a handle.** -/
 theorem EdgeHandle.map_mem_interior_range (H : EdgeHandle W) {p : ClosedCell 2 × Icc (0 : ℝ) 1}
     (hp : ((𝓡∂ 2).prod (𝓡∂ 1)).IsInteriorPoint p) : H.map p ∈ _root_.interior (range H.map) :=
   map_mem_interior_range_of_isInteriorPoint finrank_handleModel H.smooth H.mfderiv_bijective hp
 
-/-- **Boundary criterion for a handle** (vertical face, end disks and corners). -/
 theorem EdgeHandle.map_not_mem_interior_range (H : EdgeHandle W)
     {p : ClosedCell 2 × Icc (0 : ℝ) 1} (hp : ((𝓡∂ 2).prod (𝓡∂ 1)).IsBoundaryPoint p) :
     H.map p ∉ _root_.interior (range H.map) :=
   not_mem_interior_range_of_isBoundaryPoint H.smooth H.mfderiv_bijective H.injective hp
     (H.interior ⟨p, rfl⟩)
 
-/-- A handle point is an ambient interior point of the handle image iff it is a model-interior
-point. -/
 theorem EdgeHandle.map_mem_interior_range_iff (H : EdgeHandle W)
     {p : ClosedCell 2 × Icc (0 : ℝ) 1} :
     H.map p ∈ _root_.interior (range H.map) ↔ ((𝓡∂ 2).prod (𝓡∂ 1)).IsInteriorPoint p := by
@@ -679,7 +597,6 @@ theorem EdgeHandle.map_mem_interior_range_iff (H : EdgeHandle W)
   rw [ModelWithCorners.isInteriorPoint_iff_not_isBoundaryPoint]
   exact fun hb => H.map_not_mem_interior_range hb h
 
-/-- **Half-space normal form at a vertical point** (rim of the disk, interior time). -/
 theorem EdgeHandle.exists_entering_vertical (H : EdgeHandle W) {x : ClosedCell 2}
     (hx : x ∈ diskRim) {t : Icc (0 : ℝ) 1} (ht0 : 0 < (t : ℝ)) (ht1 : (t : ℝ) < 1) :
     ∃ κ : EuclideanSpace ℝ (Fin 3) →L[ℝ] ℝ, κ ≠ 0 ∧ ∀ ε : ℝ, 0 < ε →
@@ -713,7 +630,6 @@ theorem EdgeHandle.exists_entering_vertical (H : EdgeHandle W) {x : ClosedCell 2
     · rintro ⟨h1, h2⟩
       exact ⟨⟨h1, h2.le⟩, h2⟩
 
-/-- **Half-space normal form at an end-disk point** (interior of the disk, end time). -/
 theorem EdgeHandle.exists_entering_endDisk (H : EdgeHandle W) {x : ClosedCell 2}
     (hx : x ∉ diskRim) (b : Bool) :
     ∃ κ : EuclideanSpace ℝ (Fin 3) →L[ℝ] ℝ, κ ≠ 0 ∧ ∀ ε : ℝ, 0 < ε →
@@ -750,4 +666,4 @@ theorem EdgeHandle.exists_entering_endDisk (H : EdgeHandle W) {x : ClosedCell 2}
 
 end Pieces
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

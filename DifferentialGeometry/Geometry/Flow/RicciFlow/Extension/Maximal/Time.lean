@@ -10,7 +10,8 @@ import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.Product
 import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Calculus.CovariantDerivative
 import DifferentialGeometry.Geometry.Curvature.Metric.LeviCivita
 import Mathlib.Analysis.Calculus.FDeriv.Extend
-open DifferentialGeometry.PDE.RicciFlow
+
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
@@ -18,10 +19,9 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open scoped _root_.Manifold ContDiff
-
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 variable [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -241,7 +241,7 @@ theorem extends_of_rmBounded
         hwide) :=
     { base := { metric := g_ext } }
   refine ⟨ε, hε, hwide, Shat, ?_, ?_⟩
-  · exact DifferentialGeometry.PDE.RicciFlow.isSolutionOn_of_metric_extension
+  · exact DifferentialGeometry.RicciFlow.isSolutionOn_of_metric_extension
       hwide hαω g_ext S _hS hagree _hsmooth _hcont hpde
   · intro t ht
     have htlt : t < omega := ht.2
@@ -315,4 +315,4 @@ def SingularIffMaximalAtEndpoint
   FormsSingularityAt (I := I) S ↔
     IsMaximalAtEndpoint (I := I) hαω S
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

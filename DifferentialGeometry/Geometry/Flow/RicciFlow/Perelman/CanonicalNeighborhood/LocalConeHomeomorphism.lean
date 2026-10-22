@@ -11,7 +11,7 @@ noncomputable section
 open Set
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 variable {E H M Y : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -51,7 +51,7 @@ theorem exists_local_distance_cone_of_scaled_embedding
     obtain ⟨y, hy, hey⟩ := heforward x hx
     exact ⟨y, hy, (heEval x).trans (congrArg (fun z : ℝ × Y => (lambda * z.1, z.2)) hey)⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 end
 
@@ -63,10 +63,10 @@ noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u v
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
@@ -140,7 +140,7 @@ theorem RealizedFiniteHorn.exists_marked_original_source_local_distance_cone
   refine ⟨e, he, ?_, hpos, hmetric⟩
   simpa only [o, mul_one] using heo
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 end
 

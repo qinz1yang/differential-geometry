@@ -247,7 +247,6 @@ private theorem cutoff_gradient_hessian_term_ge
   have hh := mul_le_mul_of_nonneg_left hlower (mul_nonneg (by norm_num : (0 : ℝ) ≤ 8) hη)
   linarith only [hsum, hh]
 
-
 private theorem scalarEllipticOperator_gradient_sq_lower_bound
     (A : V → Matrix (Fin 2) (Fin 2) ℝ) (b : V → Fin 2 → ℝ)
     {u : V → ℝ} {x : V} (hu : ContDiffAt ℝ 3 u x)

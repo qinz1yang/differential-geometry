@@ -1,34 +1,19 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.GeometricObservationStep
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.GeometricObservationStepPortC11P
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.FiniteObservationContinuation
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.SurgeryEventControl
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryEventVolumeBound
-
-/-!
-# S-CH11-FIX8 patched-at-path astra `GeometricObservationExtension`
-
-来源：donor `GeometricObservationExtension.lean`（Jui-Hui `chapter11-astra` @ `a73e4bdbfd`）。
-donor 文本在本树 heartbeat 超限（`observation_initial_budget_eq` 末尾 `exact congrArg f (Sigma.ext hs hm)`
-的 `isDefEq`）。本 port 只有 elaboration 层面修补（no statement / definition / proof idea altered；
-不加 `set_option`）：
-* `observation_initial_budget_eq` 的证明：不再对 `Sigma` 对用 `congrArg f`（要让 elaborator 展开 `f` 去
-  匹配带 instance 的目标），改为对一般的 `P Q : OrientedThreeStage`、`g : P.Metric`、`g' : Q.Metric`
-  先证同一等式（`subst` + `cases` 后 `rfl`），再 `exact key _ _ _ _ hs hm`。
-
-本文件在原路径（patched-at-path）：下游 `NoncollapsedGeometricObservation` / `CommonScaffoldObservation`
-有 `open private observation_initial_budget_eq from …GeometricObservationExtension`，所以不用 shim。
--/
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace GC.GeneralFlow
+namespace DifferentialGeometry.RicciFlow.Surgery
 
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open Set MeasureTheory
-open scoped Manifold ContDiff ENNReal NNReal
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open Set _root_.MeasureTheory
+open scoped _root_.Manifold ContDiff ENNReal NNReal
 
 universe u
 
@@ -68,7 +53,6 @@ private theorem observation_initial_budget_eq {H K : ObservedHistory.{u}}
     rfl
   exact key _ _ _ _ hs hm
 
-/-- Extend the selected records and preserve surgery control on the same finite observation. -/
 theorem exists_geometric_observation_extension_preserving_control
     (P : OrientedThreeStage.{u}) (g : P.Metric) (B : ℝ) (hB : 0 < B) :
     ∃ (p₀ : CutoffParameters) (δbound ρbound v : ℝ),
@@ -213,7 +197,6 @@ theorem exists_geometric_observation_extension_preserving_control
     obtain ⟨h1, h2, h3, h4, h5, h6, h7, h8⟩ := hclass
     exact ⟨h1, h2, h3, h4, h5, h6, h7, h8⟩
 
-/-- Extend the actual observation within one finite-horizon canonical class, retaining its records. -/
 theorem exists_geometric_observation_extension
     (P : OrientedThreeStage.{u}) (g : P.Metric) (B : ℝ) (hB : 0 < B) :
     ∃ (p₀ : CutoffParameters) (δbound ρbound v : ℝ),
@@ -258,6 +241,6 @@ theorem exists_geometric_observation_extension
     extend H A p old hHB hold w hw hdebitOld
   exact ⟨K, A', q, records, hc, hKB, hA, hclass, hOld, hdebit⟩
 
-end GC.GeneralFlow
+end DifferentialGeometry.RicciFlow.Surgery
 
 end

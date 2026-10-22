@@ -1,21 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.ChartDistanceDini
 
-/-!
-# Local smoothing of a distance function with a Lipschitz difference (LC28, tier T2)
-
-`exists_local_distance_approximation`: let `Y` be closed and nonempty, `U` open and disjoint from
-`Y`, and suppose the minimizing directions `V_q(Y)` have chordal diameter `< θ` at every `q ∈ U`.
-For every `L > 2θ` and every `b ∈ U` there is an open, relatively compact `W ∋ b` inside `U` such
-that for every `η > 0` some `f'`, smooth on `W`, satisfies `|f' - d_Y| ≤ η` on `W` and
-`|(f' - d_Y) x - (f' - d_Y) x'| ≤ L dist x x'` for `x, x' ∈ W`.
-
-Proof: in the chart `φ` at `b`, with `ℓ = -g_b(u₀, ·)` for a fixed `u₀ ∈ V_b(Y)`, the function
-`h = d_Y ∘ φ.symm - ℓ` has right directional increments below `a N_b(w)` for any `a > θ`
-(upper supports + upper semicontinuity of `V(Y)`), hence is `a`-Lipschitz for `N_b` on a
-coordinate ball (tier T1). Mollify `h` (tier T1) and return `f' = (h' + ℓ) ∘ φ`; the chart
-Lipschitz bound converts `2a N_b` into `2aκ · dist = L · dist`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -40,7 +24,6 @@ variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
-/-- Local smoothing of the distance to a closed set with a Lipschitz difference. -/
 theorem exists_local_distance_approximation (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm g) {Y U : Set M} (hY : IsClosed Y) (hYne : Y.Nonempty)
     (hU : IsOpen U) (hUY : Disjoint U Y) {θ L : ℝ} (hθL : 2 * θ < L)
@@ -71,12 +54,9 @@ theorem exists_local_distance_approximation (g : SmoothRiemannianMetric I M)
   set N := metricSeminormAt g b with hN
   set φ := extChartAt I b with hφ
   set ℓ : E →L[ℝ] ℝ := -metricFormAt g b u₀ with hℓ
-  -- upper semicontinuity of the minimizing directions at `b`
   have husc := eventually_minimizingDirectionsTo_chart_close g hEnorm hY b (u₀ := u₀) (a := a)
     (fun u hu => (hdiam b hb u hu u₀ hu₀).trans hθa)
-  -- chart Lipschitz bound
   obtain ⟨r₁, hr₁, hr₁src, hchart⟩ := exists_ball_metricSeminormAt_chart_sub_le g hEnorm b hκ1
-  -- the good set
   set A : Set M := {z | z ∈ U ∧ z ∈ (chartAt H b).source ∧
     ∀ u ∈ minimizingDirectionsTo g hEnorm Y z, ∀ w : E,
       |g.inner z u ((trivializationAt E (TangentSpace I) b).symmL ℝ z w) -

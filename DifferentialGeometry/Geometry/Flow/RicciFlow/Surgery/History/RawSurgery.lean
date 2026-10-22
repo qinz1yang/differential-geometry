@@ -4,20 +4,20 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.LateOrEmpty
 set_option autoImplicit false
 noncomputable section
 
-namespace GC.Interface
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology Set
+namespace DifferentialGeometry.RicciFlow.Surgery
+open DifferentialGeometry.RicciFlow.Surgery.Topology Set
 universe u
 
 structure RawSurgery (P : OrientedThreeStage.{u}) (g : P.Metric) where
   tower : RetainedCoreObservationTower P g
-  event_control : ∀ n, GC.GeneralFlow.HistoryEventControl (tower.history n)
+  event_control : ∀ n, DifferentialGeometry.RicciFlow.Surgery.HistoryEventControl (tower.history n)
 
 namespace RawSurgery
 variable {P : OrientedThreeStage.{u}} {g : P.Metric}
 
 def ofInitial (P : OrientedThreeStage.{u}) (g : P.Metric) : RawSurgery P g where
-  tower := GC.GeneralFlow.general_retained_core_tower P g
-  event_control := GC.GeneralFlow.general_retained_core_tower_control P g
+  tower := DifferentialGeometry.RicciFlow.Surgery.general_retained_core_tower P g
+  event_control := DifferentialGeometry.RicciFlow.Surgery.general_retained_core_tower_control P g
 
 abbrev observation (F : RawSurgery P g) : ObservationTower P g :=
   F.tower.toObservationTower
@@ -32,16 +32,16 @@ theorem finite_events (F : RawSurgery P g) (a b : ℝ) :
 
 theorem event_geometry (F : RawSurgery P g) (n : ℕ)
     (i : Fin (F.tower.history n).eventCount) :
-    GC.Surgery.ActualMetricEventGeometry
+    DifferentialGeometry.RicciFlow.Surgery.ActualMetricEventGeometry
       ((F.tower.history n).coreEvent i).toMetricCutCapEvent :=
-  GC.GeneralFlow.controlled_event_geometry _ (F.event_control n i)
+  DifferentialGeometry.RicciFlow.Surgery.controlled_event_geometry _ (F.event_control n i)
 
 theorem regular_prefix (F : RawSurgery P g) (B : ℝ) :
     ∃ (t : ℝ) (ht : 0 < t), B < t ∧ t ∉ F.observation.eventTimes ∧
       (F.observation.observe t ht.le).time
         (Fin.last (F.observation.observe t ht.le).eventCount) < t ∧
       Nonempty (InitialIdentification P g (F.observation.observe t ht.le)) :=
-  GC.Surgery.late_prefix_with_initial F.observation B
+  DifferentialGeometry.RicciFlow.Surgery.late_prefix_with_initial F.observation B
 
 end RawSurgery
-end GC.Interface
+end DifferentialGeometry.RicciFlow.Surgery

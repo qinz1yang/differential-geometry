@@ -4,34 +4,17 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Assembl
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Piece
 import DifferentialGeometry.Topology.Manifold.OpenTarget
 
-/-!
-# FC42 sphere recursion, packet S4 (group G1): pieces and vertices along a new map; restriction to a
-component carrier
-
-Lane ASM-SPH2 (review 40 §2.4 "third layer", §2.5 "restriction along an actual clopen component").
-
-* `PieceEmbedding.ofMap`, `ZeroModel.ofMap`, `SlimFibre.ofMap`, `SlimModel.ofMap`,
-  `ClosedZeroPiece.ofMap`, `Vertex.ofMap`: the same piece manifold and the same model, with a new map
-  into another carrier (`image_ofMap`, `boundaryImage_ofMap`, `IsBall.ofMap`, `ofMap_ne_closedZero`).
-* Restriction to `componentCarrier Q DQ i`: `componentRestrict` (codomain restriction of a map with
-  range in the piece), `PieceEmbedding.toComponent`, `Vertex.toComponent`, `EdgeHandle.toComponent`,
-  `EdgeCirclePiece.toComponent`, `SphereSeam.toComponent`, `TorusSeam.toComponent`; interior points of
-  the component (`mem_componentInterior_iff`), interiors of preimages, the component of a point
-  (`pointComp`, `subset_piece_pointComp`), the homeomorphism `val ⁻¹' A ≃ₜ A`.
-* `OpenPartialHomeomorph`: images of interiors inside the source.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 local instance diskCharts_ASMSPH2R : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
@@ -39,13 +22,10 @@ local instance diskCharts_ASMSPH2R : ChartedSpace (EuclideanHalfSpace 2) (Closed
 local instance diskSmooth_ASMSPH2R : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellIsManifold 1
 
-/-! ## The same piece and model with a new map -/
-
 section OfMap
 
 variable {W W' : CompactCarrier.{u}}
 
-/-- The same piece manifold with a new embedding into another carrier. -/
 def PieceEmbedding.ofMap (P : PieceEmbedding W) (g : P.Piece → W'.Carrier)
     (hs : ContMDiff (𝓡∂ 3) W'.model ∞ g) (hb : ∀ q, Bijective (mfderiv (𝓡∂ 3) W'.model g q))
     (hi : Injective g) : PieceEmbedding W' where
@@ -55,7 +35,6 @@ def PieceEmbedding.ofMap (P : PieceEmbedding W) (g : P.Piece → W'.Carrier)
   mfderiv_bijective := hb
   injective := hi
 
-/-- The same zero model on the re-embedded piece. -/
 def ZeroModel.ofMap {P : PieceEmbedding W} {g : P.Piece → W'.Carrier}
     {hs : ContMDiff (𝓡∂ 3) W'.model ∞ g} {hb : ∀ q, Bijective (mfderiv (𝓡∂ 3) W'.model g q)}
     {hi : Injective g} : ZeroModel P → ZeroModel (P.ofMap g hs hb hi)
@@ -64,14 +43,12 @@ def ZeroModel.ofMap {P : PieceEmbedding W} {g : P.Piece → W'.Carrier}
   | .twistedIBundle e => .twistedIBundle e
   | .puncturedRP3 c f hf hr => .puncturedRP3 c f hf hr
 
-/-- The same slim fibre on the re-embedded piece. -/
 def SlimFibre.ofMap {P : PieceEmbedding W} {g : P.Piece → W'.Carrier}
     {hs : ContMDiff (𝓡∂ 3) W'.model ∞ g} {hb : ∀ q, Bijective (mfderiv (𝓡∂ 3) W'.model g q)}
     {hi : Injective g} {p : P.Piece → Circle} : SlimFibre P p → SlimFibre (P.ofMap g hs hb hi) p
   | .sphere f hf hr => .sphere f hf hr
   | .torus f hf hr => .torus f hf hr
 
-/-- The same slim model on the re-embedded piece. -/
 def SlimModel.ofMap {P : PieceEmbedding W} {g : P.Piece → W'.Carrier}
     {hs : ContMDiff (𝓡∂ 3) W'.model ∞ g} {hb : ∀ q, Bijective (mfderiv (𝓡∂ 3) W'.model g q)}
     {hi : Injective g} : SlimModel P → SlimModel (P.ofMap g hs hb hi)
@@ -79,7 +56,6 @@ def SlimModel.ofMap {P : PieceEmbedding W} {g : P.Piece → W'.Carrier}
   | .torusInterval e => .torusInterval e
   | .overCircle p hp hsub fibre hclosed => .overCircle p hp hsub fibre.ofMap hclosed
 
-/-- The same closed zero piece with a new map. -/
 def ClosedZeroPiece.ofMap (C : ClosedZeroPiece W) (g : C.piece.Piece → W'.Carrier)
     (hs : ContMDiff (𝓡∂ 3) W'.model ∞ g) (hb : ∀ q, Bijective (mfderiv (𝓡∂ 3) W'.model g q))
     (hi : Injective g) : ClosedZeroPiece W' where
@@ -90,7 +66,6 @@ def ClosedZeroPiece.ofMap (C : ClosedZeroPiece W) (g : C.piece.Piece → W'.Carr
   nonneg := C.nonneg
   ident := C.ident
 
-/-- **The same vertex (piece manifold and model) with a new map into another carrier.** -/
 def Vertex.ofMap : (v : Vertex W) → (g : v.piece.Piece → W'.Carrier) →
     ContMDiff (𝓡∂ 3) W'.model ∞ g → (∀ q, Bijective (mfderiv (𝓡∂ 3) W'.model g q)) →
     Injective g → Vertex W'
@@ -132,8 +107,6 @@ end Vertex
 
 end OfMap
 
-/-! ## Images of interiors under an open partial homeomorphism -/
-
 theorem OpenPartialHomeomorph.image_interior_of_subset_source {X Y : Type*} [TopologicalSpace X]
     [TopologicalSpace Y] (e : OpenPartialHomeomorph X Y) {A : Set X} (hA : A ⊆ e.source) :
     e '' interior A = interior (e '' A) := by
@@ -153,15 +126,12 @@ theorem OpenPartialHomeomorph.image_interior_of_subset_source {X Y : Type*} [Top
       exact hx
     refine ⟨e.symm y, interior_maximal hsub hopen ⟨y, hy, rfl⟩, e.right_inv (hyT hy)⟩
 
-/-! ## Restriction to a component carrier -/
-
 section Component
 
 variable {Q : CompactCarrier.{u}} (DQ : Q.Components) (i : Fin DQ.count)
 
-/-- The codomain restriction of a map whose range lies in the piece `i`. -/
 def componentRestrict {M : Type*} (f : M → Q.Carrier) (h : range f ⊆ (DQ.piece i : Set Q.Carrier)) :
-    M → (GC.Topology.componentCarrier Q DQ i).Carrier :=
+    M → (DifferentialGeometry.Topology.componentCarrier Q DQ i).Carrier :=
   fun q => ⟨f q, h ⟨q, rfl⟩⟩
 
 variable {DQ i}
@@ -204,44 +174,41 @@ variable {EM HM : Type*} [NormedAddCommGroup EM] [NormedSpace ℝ EM] [Topologic
 
 theorem contMDiff_componentRestrict {f : M → Q.Carrier}
     (h : range f ⊆ (DQ.piece i : Set Q.Carrier)) (hf : ContMDiff IM Q.model ∞ f) :
-    ContMDiff IM (GC.Topology.componentCarrier Q DQ i).model ∞ (componentRestrict DQ i f h) :=
+    ContMDiff IM (DifferentialGeometry.Topology.componentCarrier Q DQ i).model ∞ (componentRestrict DQ i f h) :=
   (DifferentialGeometry.Topology.contMDiff_subtypeVal_comp_iff (J := Q.model) (DQ.piece i)
     (componentRestrict DQ i f h)).mp hf
 
 theorem mfderiv_componentRestrict {f : M → Q.Carrier}
     (h : range f ⊆ (DQ.piece i : Set Q.Carrier)) (q : M) :
-    mfderiv IM (GC.Topology.componentCarrier Q DQ i).model (componentRestrict DQ i f h) q =
+    mfderiv IM (DifferentialGeometry.Topology.componentCarrier Q DQ i).model (componentRestrict DQ i f h) q =
       mfderiv IM Q.model f q :=
   (mfderiv_subtypeVal_comp (J := Q.model) (DQ.piece i) (componentRestrict DQ i f h) q).symm
 
 theorem bijective_mfderiv_componentRestrict {f : M → Q.Carrier}
     (h : range f ⊆ (DQ.piece i : Set Q.Carrier)) {q : M}
     (hq : Bijective (mfderiv IM Q.model f q)) :
-    Bijective (mfderiv IM (GC.Topology.componentCarrier Q DQ i).model
+    Bijective (mfderiv IM (DifferentialGeometry.Topology.componentCarrier Q DQ i).model
       (componentRestrict DQ i f h) q) := by
   rw [mfderiv_componentRestrict]
   exact hq
 
 end Smooth
 
-/-- Interior points of the component carrier are the interior points of `Q` in the piece. -/
-theorem mem_componentInterior_iff {x : (GC.Topology.componentCarrier Q DQ i).Carrier} :
-    x ∈ (GC.Topology.componentCarrier Q DQ i).interior ↔ x.val ∈ Q.interior :=
+theorem mem_componentInterior_iff {x : (DifferentialGeometry.Topology.componentCarrier Q DQ i).Carrier} :
+    x ∈ (DifferentialGeometry.Topology.componentCarrier Q DQ i).interior ↔ x.val ∈ Q.interior :=
   ModelWithCorners.isInteriorPoint_iff_isInteriorPoint_val (I := Q.model) (u := DQ.piece i)
 
 theorem preimage_val_subset_componentInterior {A : Set Q.Carrier} (hA : A ⊆ Q.interior) :
-    (Subtype.val ⁻¹' A : Set (GC.Topology.componentCarrier Q DQ i).Carrier) ⊆
-      (GC.Topology.componentCarrier Q DQ i).interior :=
+    (Subtype.val ⁻¹' A : Set (DifferentialGeometry.Topology.componentCarrier Q DQ i).Carrier) ⊆
+      (DifferentialGeometry.Topology.componentCarrier Q DQ i).interior :=
   fun _ hx => mem_componentInterior_iff.mpr (hA hx)
 
-/-- The interior of a preimage in the (open) piece is the preimage of the interior. -/
 theorem interior_preimage_val (A : Set Q.Carrier) :
-    interior (Subtype.val ⁻¹' A : Set (GC.Topology.componentCarrier Q DQ i).Carrier) =
+    interior (Subtype.val ⁻¹' A : Set (DifferentialGeometry.Topology.componentCarrier Q DQ i).Carrier) =
       Subtype.val ⁻¹' interior A :=
   ((DQ.piece i).isOpen.isOpenMap_subtype_val.preimage_interior_eq_interior_preimage
     continuous_subtype_val A).symm
 
-/-- The homeomorphism between a preimage in the piece and the set itself. -/
 def preimageValHomeomorph {A : Set Q.Carrier} (hA : A ⊆ (DQ.piece i : Set Q.Carrier)) :
     ((Subtype.val : DQ.piece i → Q.Carrier) ⁻¹' A) ≃ₜ A where
   toFun x := ⟨x.val.val, x.2⟩
@@ -251,11 +218,8 @@ def preimageValHomeomorph {A : Set Q.Carrier} (hA : A ⊆ (DQ.piece i : Set Q.Ca
   continuous_toFun := (continuous_subtype_val.comp continuous_subtype_val).subtype_mk _
   continuous_invFun := (continuous_subtype_val.subtype_mk _).subtype_mk _
 
-/-! ### Pieces, vertices, handles, edge circles and seams in the component -/
-
-/-- **A piece of `Q` inside the piece `i`, as a piece of the component carrier.** -/
 def PieceEmbedding.toComponent (P : PieceEmbedding Q) (h : range P.map ⊆ (DQ.piece i : Set Q.Carrier)) :
-    PieceEmbedding (GC.Topology.componentCarrier Q DQ i) :=
+    PieceEmbedding (DifferentialGeometry.Topology.componentCarrier Q DQ i) :=
   P.ofMap (componentRestrict DQ i P.map h) (contMDiff_componentRestrict h P.smooth)
     (fun q => bijective_mfderiv_componentRestrict h (P.mfderiv_bijective q))
     (componentRestrict_injective h P.injective)
@@ -275,9 +239,8 @@ theorem Vertex.range_piece_subset {v : Vertex Q} (h : v.image ⊆ (DQ.piece i : 
   rw [← Vertex.image_eq_range_piece]
   exact h
 
-/-- **A vertex of `Q` inside the piece `i`, as a vertex of the component carrier.** -/
 def Vertex.toComponent (v : Vertex Q) (h : v.image ⊆ (DQ.piece i : Set Q.Carrier)) :
-    Vertex (GC.Topology.componentCarrier Q DQ i) :=
+    Vertex (DifferentialGeometry.Topology.componentCarrier Q DQ i) :=
   v.ofMap (componentRestrict DQ i v.piece.map (Vertex.range_piece_subset h))
     (contMDiff_componentRestrict _ v.piece.smooth)
     (fun q => bijective_mfderiv_componentRestrict _ (v.piece.mfderiv_bijective q))
@@ -299,12 +262,11 @@ theorem Vertex.IsBall.toComponent {v : Vertex Q} (hv : v.IsBall)
 
 theorem Vertex.toComponent_ne_closedZero {v : Vertex Q} (hv : ∀ C, v ≠ .closedZero C)
     (h : v.image ⊆ (DQ.piece i : Set Q.Carrier))
-    (C' : ClosedZeroPiece (GC.Topology.componentCarrier Q DQ i)) : v.toComponent h ≠ .closedZero C' :=
+    (C' : ClosedZeroPiece (DifferentialGeometry.Topology.componentCarrier Q DQ i)) : v.toComponent h ≠ .closedZero C' :=
   Vertex.ofMap_ne_closedZero hv _ _ _ _ C'
 
-/-- **A handle of `Q` inside the piece `i`, in the component carrier.** -/
 def EdgeHandle.toComponent (H : EdgeHandle Q) (h : range H.map ⊆ (DQ.piece i : Set Q.Carrier)) :
-    EdgeHandle (GC.Topology.componentCarrier Q DQ i) where
+    EdgeHandle (DifferentialGeometry.Topology.componentCarrier Q DQ i) where
   map := componentRestrict DQ i H.map h
   smooth := contMDiff_componentRestrict h H.smooth
   mfderiv_bijective p := bijective_mfderiv_componentRestrict h (H.mfderiv_bijective p)
@@ -333,10 +295,9 @@ theorem EdgeHandle.endDisk_toComponent (H : EdgeHandle Q)
   · rintro ⟨y, hy⟩
     exact ⟨y, Subtype.ext hy⟩
 
-/-- **An edge-circle piece of `Q` inside the piece `i`, in the component carrier.** -/
 def EdgeCirclePiece.toComponent (P : EdgeCirclePiece Q)
     (h : range P.piece.map ⊆ (DQ.piece i : Set Q.Carrier)) :
-    EdgeCirclePiece (GC.Topology.componentCarrier Q DQ i) where
+    EdgeCirclePiece (DifferentialGeometry.Topology.componentCarrier Q DQ i) where
   piece := P.piece.toComponent h
   proj := P.proj
   proj_smooth := P.proj_smooth
@@ -364,9 +325,8 @@ variable (DQ i) in
 theorem nonempty_piece : Nonempty (DQ.piece i) :=
   (DQ.connected i).toNonempty
 
-/-- **A sphere seam of `Q` inside the piece `i`, in the component carrier.** -/
 def SphereSeam.toComponent (S : SphereSeam Q) (h : S.collar.target ⊆ (DQ.piece i : Set Q.Carrier)) :
-    SphereSeam (GC.Topology.componentCarrier Q DQ i) where
+    SphereSeam (DifferentialGeometry.Topology.componentCarrier Q DQ i) where
   collar := codRestrictOpens (J := Q.model) S.collar (DQ.piece i) (nonempty_piece DQ i)
   source_eq := (codRestrictOpens_source _ _ _ h).trans S.source_eq
   target_interior := by
@@ -383,9 +343,8 @@ theorem SphereSeam.toComponent_collar_target (S : SphereSeam Q)
     (S.toComponent h).collar.target = Subtype.val ⁻¹' S.collar.target :=
   codRestrictOpens_target S.collar (DQ.piece i) _
 
-/-- **A torus seam of `Q` inside the piece `i`, in the component carrier.** -/
 def TorusSeam.toComponent (T : TorusSeam Q) (h : T.collar.target ⊆ (DQ.piece i : Set Q.Carrier)) :
-    TorusSeam (GC.Topology.componentCarrier Q DQ i) where
+    TorusSeam (DifferentialGeometry.Topology.componentCarrier Q DQ i) where
   collar := codRestrictOpens (J := Q.model) T.collar (DQ.piece i) (nonempty_piece DQ i)
   source_eq := (codRestrictOpens_source _ _ _ h).trans T.source_eq
   target_interior := by
@@ -404,13 +363,10 @@ theorem TorusSeam.toComponent_collar_target (T : TorusSeam Q)
 
 end Component
 
-/-! ## The component of a point -/
-
 section PointComp
 
 variable {Q : CompactCarrier.{u}} (DQ : Q.Components)
 
-/-- The component containing a point. -/
 def pointComp (x : Q.Carrier) : Fin DQ.count :=
   (mem_iUnion.mp (DQ.covers ▸ mem_univ x)).choose
 
@@ -427,7 +383,6 @@ theorem pointComp_eq_of_mem {x : Q.Carrier} {j : Fin DQ.count} (hx : x ∈ DQ.pi
 theorem pointComp_eq_iff {x : Q.Carrier} {j : Fin DQ.count} : pointComp DQ x = j ↔ x ∈ DQ.piece j :=
   ⟨fun h => h ▸ mem_pointComp DQ x, pointComp_eq_of_mem⟩
 
-/-- A preconnected set lies in the component of each of its points. -/
 theorem subset_piece_pointComp {S : Set Q.Carrier} (hS : IsPreconnected S) {x : Q.Carrier}
     (hx : x ∈ S) : S ⊆ DQ.piece (pointComp DQ x) :=
   hS.subset_isClopen ⟨DQ.closed _, (DQ.piece _).isOpen⟩ ⟨x, hx, mem_pointComp DQ x⟩
@@ -438,4 +393,4 @@ theorem pointComp_eq_of_isPreconnected {S : Set Q.Carrier} (hS : IsPreconnected 
 
 end PointComp
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

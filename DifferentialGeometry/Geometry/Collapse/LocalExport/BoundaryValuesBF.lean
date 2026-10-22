@@ -1,27 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPacketsBFApplications
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightBinding
 
-/-!
-# BCG02 value clauses on the ONE family of T3B (lane BCG-4)
-
-Sequence-level binding of BCG02's value clause (blueprint 207B, `B:8822–8889`) on the output of T3B
-(`lc88_boundary_packets_BF_BCG3`, the boundary local-packet producer on the final boundary family
-`LocalPacketsOnBF`). `lc88_boundary_values_BF_BCG4` is T3B re-run on its own output: the SAME
-packet `P`, scale `ρ`, completion `ĝ` and family `F` carry every clause of T3B and, in addition,
-* BCG02's value clause at every CIRCLE reference (`bcg02_circle_value_BCG1`, lane BCG-1 G2): if the
-  `b`th closed boundary support meets `B_g(j, 10ρ(j))`, one unit row `A_b` with
-  `‖U_b − A_b(η_j(y) − η_j(j))‖ < θ` on `B(j, 10ρ(j))`, `U_b = (η_b − η_b(j))/ρ(j)`;
-* BCG02's value clause at every REVISED edge reference `F.edgeB` (review 51 P0-A: the active edge
-  family; `bcg02_edge_value_on_BCG2`, lane BCG-2 G1): if the `b`th closed boundary support meets
-  `B_g(j, 20Δρ(j))`, one sign `a_b` with `|U_b − a_b(u_j(y) − u_j(j))| < θ` on `B(j, 20Δρ(j))`.
-
-Parameter requests (all on parameters chosen BEFORE the tail, in the producer's order): `θ, ν` at
-the front with the circle constants `σC, ηC`; `γ ≤ θ/4`; `3β₂ ≤ σC`; the edge constants `σE, ηE`
-right after `Δ`; `μΔ ≤ θ/4`; `3b ≤ σE`; `3ν ≤ β₃`, `2β₁ ≤ ηC, ηE`, `22Δβ₁³ < 1`;
-`σC⁻¹, σE⁻¹ ≤ Lmax`. Everything else (`n ≥ 32η⁻¹` on the tail, the scale and Lipschitz bounds,
-`w₀, ε_B ≤ β₁²/1000`, `U₁ ⊆ {D > 5}`, `F.edgeB.centres ⊆ U₁`) is derived from T3B's clauses.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -29,10 +8,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Analysis.Calculus
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Riemannian.Geodesic
@@ -49,7 +28,6 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
   connectedSpace_interior_BDRY2
 
--- Scalar side conditions are proved before entering the large producer context.
 private theorem delta_ge_one_BCG4 {β₂ Δ : ℝ} (hβ₂ : 0 < β₂)
     (hβ₂small : β₂ < 1 / 100) (hΔ : 100 / β₂ < Δ) : 1 ≤ Δ := by
   have h100 : 1 < 100 / β₂ := by
@@ -87,9 +65,6 @@ private theorem interior_value_threshold_BCG4 :
     ENNReal.ofReal 5 < ENNReal.ofReal 10 := by
   exact (ENNReal.ofReal_lt_ofReal_iff (by norm_num)).mpr (by norm_num)
 
-/-- **BCG02's value clauses on the ONE family of T3B** (lane BCG-4). T3B's prefix with the value
-requests; on one tail every clause of T3B for the SAME `P`, `ρ`, `ĝ`, `F`, and BCG02's value
-clause at every circle reference and at every revised edge reference `F.edgeB`. -/
 theorem lc88_boundary_values_BF_BCG4
     (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) {θ ν : ℝ} (hθ : 0 < θ)
@@ -141,7 +116,6 @@ theorem lc88_boundary_values_BF_BCG4
             ρ p < 2 * firstVolumeScale (g n) p (w / (2 * (1 + 2 * Λ⁻¹) ^ 3))) ∧
           (∀ (i : Fin P.cusp.count) (q : CuspHalfSpace), q.2.val 0 ≤ 96 →
             ρ ((P.cusp.collar i).toFun q) ≤ β 1 ^ 3 / 2000) ∧
-          -- BCUSP-1: the late `ρ` certificate and the cusp certificates B3–B5 on the SAME `P`, `ρ`
           (∀ r : ℝ, 0 < r →
             1000 * boundaryCounterexampleRatio δ₀ n ^ 2 <
               w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (r / 4) ^ 2 →
@@ -158,7 +132,7 @@ theorem lc88_boundary_values_BF_BCG4
               letI := (inducedMetricSpace (P.cusp.collar i).cusp.torusMetric).rescale
                 ((ρ ((P.cusp.collar i).toFun q₀))⁻¹ * Real.exp (-(q₀.2.val 0) / 2))
                 (mul_pos (inv_pos.mpr (hρpos _)) (Real.exp_pos _));
-              ∃ t₀ : Torus, t₀ = q₀.1 ∧ ∃ f : KleinerLottApprox ((P.cusp.collar i).toFun q₀)
+              ∃ t₀ : Topology.Torus, t₀ = q₀.1 ∧ ∃ f : KleinerLottApprox ((P.cusp.collar i).toFun q₀)
                   (WithLp.toLp 2 ((0 : ℝ), t₀)) βd,
                 (∀ x, (f.toFun x).fst = (P.height i x - P.height i ((P.cusp.collar i).toFun q₀)) /
                   ρ ((P.cusp.collar i).toFun q₀)) ∧
@@ -234,14 +208,12 @@ theorem lc88_boundary_values_BF_BCG4
                 {x | ENNReal.ofReal 20 ≤ distanceToBoundary (W n) (g n) x}
                 {x | ENNReal.ofReal 20 < distanceToBoundary (W n) (g n) x}
                 {x | ENNReal.ofReal 35 ≤ distanceToBoundary (W n) (g n) x},
-              -- ranks on U₀ = {D > 5}
               (∀ x : (W n).pieceInterior ⊤,
                 ENNReal.ofReal 5 < distanceToBoundary (W n) (g n) x →
                 scaledSplittingRank.{0, 0} (fun y : (W n).pieceInterior ⊤ => ρ y)
                     (fun y => hρpos y) β x =
                   @scaledSplittingRank.{0, 0} (W n).Carrier (inducedMetricSpace (g n)) ρ hρpos β
                     x) ∧
-              -- every per-centre consumer domain is an actual g-ball with the distances of W
               (∀ j : (W n).pieceInterior ⊤,
                 ENNReal.ofReal 10 < distanceToBoundary (W n) (g n) j →
                 Subtype.val '' Metric.ball j
@@ -251,14 +223,12 @@ theorem lc88_boundary_values_BF_BCG4
                 ∀ y ∈ Metric.ball j ((2010000 + 2000000 * Δ + 400 * V + (β 1)⁻¹ + b⁻¹) * ρ j),
                   ∀ z ∈ Metric.ball j ((2010000 + 2000000 * Δ + 400 * V + (β 1)⁻¹ + b⁻¹) * ρ j),
                     riemannianEDistOf (g n) y.val z.val = edist y z) ∧
-              -- the zero balls are actual g-balls of W
               (letI := F.instMetricN
               letI := F.instChartedN
               letI := F.instMetricC
               ∀ z (hz : z ∈ F.zero.centres),
                 Subtype.val '' Metric.ball z (F.zero.zero z hz).radius =
                   riemannianBallOf (g n) z.val (F.zero.zero z hz).radius) ∧
-              -- weak-edge distance locality on the active edge domains
               (∀ j ∈ F.edge.centres, ∀ x ∈ Metric.ball j (200 * Δ * ρ j),
                 Metric.infDist x (closure {y : (W n).pieceInterior ⊤ |
                     @isEdgePoint.{0, 0} _ ((inducedMetricSpace ĝ).rescale (ρ y)⁻¹
@@ -267,7 +237,6 @@ theorem lc88_boundary_values_BF_BCG4
                     x.val (@closure (W n).Carrier _ {y : (W n).Carrier |
                       @isEdgePoint.{0, 0} _ ((inducedMetricSpace (g n)).rescale (ρ y)⁻¹
                         (inv_pos.mpr (hρpos y))) y Δ b' s'})) ∧
-              -- weak-edge distance locality on the revised (active) edge domains
               (∀ j ∈ F.edgeB.centres, ∀ x ∈ Metric.ball j (200 * Δ * ρ j),
                 Metric.infDist x (closure {y : (W n).pieceInterior ⊤ |
                     @isEdgePoint.{0, 0} _ ((inducedMetricSpace ĝ).rescale (ρ y)⁻¹
@@ -276,23 +245,19 @@ theorem lc88_boundary_values_BF_BCG4
                     x.val (@closure (W n).Carrier _ {y : (W n).Carrier |
                       @isEdgePoint.{0, 0} _ ((inducedMetricSpace (g n)).rescale (ρ y)⁻¹
                         (inv_pos.mpr (hρpos y))) y Δ b' s'})) ∧
-              -- BZ-1: the original-metric zero certificates of the producer v2 on `F.zero`
               (letI := F.instMetricN
               letI := F.instChartedN
               letI := F.instMetricC
-              -- (A6') enlarged zero curvature of the ORIGINAL metric
               (∀ c (hc : c ∈ F.zero.centres),
                 ∀ y ∈ riemannianBallOf (g n) c.val (400 * (F.zero.zero c hc).radius),
                 SectionalBoundedBelowAt (g n) y
                   (-((1 / 60) ^ 2 * ((F.zero.zero c hc).radius)⁻¹ ^ 2))) ∧
-              -- (I) `ĝ` is `g` on the enlarged zero balls
               (∀ c (hc : c ∈ F.zero.centres),
                 Subtype.val '' Metric.ball c (400 * (F.zero.zero c hc).radius) =
                   riemannianBallOf (g n) c.val (400 * (F.zero.zero c hc).radius) ∧
                 ∀ y ∈ Metric.ball c (400 * (F.zero.zero c hc).radius),
                   ∀ z ∈ Metric.ball c (400 * (F.zero.zero c hc).radius),
                     riemannianEDistOf (g n) y.val z.val = edist y z) ∧
-              -- (TD) test domains inside `B(c, 11 r_c)`
               (∀ c (hc : c ∈ F.zero.centres), ∀ q, (F.zero.zero c hc).radius / 10 ≤ dist c q →
                 dist c q ≤ 10 * (F.zero.zero c hc).radius →
                 (∀ x ∈ @Metric.ball _ ((inducedMetricSpace ĝ).rescale (ρ q)⁻¹
@@ -304,17 +269,15 @@ theorem lc88_boundary_values_BF_BCG4
                       (inv_pos.mpr (F.zero.zero c hc).radius_pos)).rescale lam
                       hlam).toPseudoMetricSpace q ζ⁻¹,
                     x ∈ Metric.ball c (11 * (F.zero.zero c hc).radius)) ∧
-              -- (A3') LC62 for the points of `W`
               ∀ c (hc : c ∈ F.zero.centres), ∀ q : (W n).Carrier,
                 riemannianEDistOf (g n) c.val q ≤
                   ENNReal.ofReal (10 * (F.zero.zero c hc).radius) →
                 T / 20 ≤ (F.zero.zero c hc).radius / ρ q) ∧
-              -- T3: the labelled product alternative OR the separation of zero balls and collars
               (letI := F.instMetricN
               letI := F.instChartedN
               letI := F.instMetricC
               (∃ (i j : Fin P.cusp.count), i ≠ j ∧
-                ∃ D : Diffeomorph (torusModel.prod (𝓡∂ 1)) (W n).model (Torus × Icc (0 : ℝ) 1)
+                ∃ D : Diffeomorph (torusModel.prod (𝓡∂ 1)) (W n).model (Topology.Torus × Icc (0 : ℝ) 1)
                   (W n).Carrier ∞,
                   (∀ p, D p ∈ P.cusp.component i ↔ p.2.1 = 0) ∧
                     ∀ p, D p ∈ P.cusp.component j ↔ p.2.1 = 1) ∨
@@ -330,7 +293,6 @@ theorem lc88_boundary_values_BF_BCG4
               Disjoint (⋃ z, ⋃ hz : z ∈ F.zero.centres,
                   riemannianBallOf (g n) z.val (F.zero.zero z hz).radius)
                 (⋃ i, tsupport (P.toBoundaryCollarPacket.block i)))) ∧
-              -- BCG02 value at the circle references (BCG-1 G2) on the SAME `F`
               (∀ (j : (W n).pieceInterior ⊤) (hj : j ∈ F.circle.centres) (bb : Fin P.cusp.count),
                 (∃ x ∈ tsupport (P.toBoundaryCollarPacket.block bb),
                   riemannianEDistOf (g n) j.val x < ENNReal.ofReal (10 * ρ j)) →
@@ -344,7 +306,6 @@ theorem lc88_boundary_values_BF_BCG4
                         (let c := F.circle.chart j hj;
                           letI := (inducedMetricSpace ĝ).rescale (ρ j)⁻¹ (inv_pos.mpr (hρpos j));
                           c.coord j))‖ < θ) ∧
-              -- BCG02 value at the REVISED (active) edge references `F.edgeB` (review 51 P0-A)
               ∀ (j : (W n).pieceInterior ⊤) (hj : j ∈ F.edgeB.centres) (bb : Fin P.cusp.count),
                 (∃ x ∈ tsupport (P.toBoundaryCollarPacket.block bb),
                   riemannianEDistOf (g n) j.val x < ENNReal.ofReal (20 * Δ * ρ j)) →
@@ -352,8 +313,6 @@ theorem lc88_boundary_values_BF_BCG4
                   ∀ y : (W n).pieceInterior ⊤, dist y j < 20 * Δ * ρ j →
                     |(P.height bb y - P.height bb j) / ρ j -
                       a * (F.edgeB.coord_BCG1 j hj y - F.edgeB.coord_BCG1 j hj j)| < θ := by
-  -- every supplier is destructured by `Exists.elim` and projections (BCG-3's pitfall: no
-  -- `obtain`/`rintro`/`filter_upwards` on the large goal)
   refine (bcg02_circle_value_BCG1 hθ hν (by linarith only [hν1])).elim fun σC c1 => ?_
   refine c1.2.2.elim fun ηC c2 => ?_
   refine (lc88_boundary_packets_BF_BCG3 K hK A hA).elim fun δStar t0 => ?_
@@ -391,7 +350,6 @@ theorem lc88_boundary_values_BF_BCG4
   refine (t15.2.2.2.2.2 T hT hTΛ e he he1 δ₀ hδ₀ hδ₀S W g B hcoll hder).elim fun V t16 => ?_
   refine t16.2.elim fun δ t17 => ?_
   refine ⟨V, t16.1, δ, t17.1, t17.2.1, fun Lmax hLmax hσCL hσEL => ?_⟩
-  -- the parameter facts used by both value clauses
   have hK1 : 1 ≤ K := le_trans (by norm_num) hK
   have hβsq : 0 < β 1 ^ 2 / 1000 := div_pos (pow_pos hβ1 2) (by norm_num)
   have hΛbounds := lambda_value_bounds_BCG4 hΔ1 hΛ k3
@@ -406,7 +364,6 @@ theorem lc88_boundary_values_BF_BCG4
   have hs6 : s < 1 / 1000000 := hscale.2.2
   have hεB := cuspTolerance_le_beta_BCUSP1 (β 1) βd εN
   have hnR : Tendsto (fun n : ℕ => (n : ℝ)) atTop atTop := tendsto_natCast_atTop_atTop
-  -- `filter_upwards` would `dsimp` the (large) goal: combine the tail facts by hand instead
   have hev := (t17.2.2 Lmax hLmax).and ((hnR.eventually_ge_atTop (32 * ηC⁻¹)).and
     ((hnR.eventually_ge_atTop (32 * ηE⁻¹)).and ((hnR.eventually_ge_atTop 1).and
     (hnR.eventually_ge_atTop (1 / (16 * (β 1 ^ 2 / 1000)))))))
@@ -415,7 +372,6 @@ theorem lc88_boundary_values_BF_BCG4
   have hw : boundaryCounterexampleRatio δ₀ n ≤ β 1 ^ 2 / 1000 :=
     boundaryCounterexampleRatio_le_of_BDRY5 δ₀ hβsq hn1
       (one_le_sixteen_mul_of_ge_BDRY5 hβsq hn.2.2.2.2)
-  -- T3B's data at `n`
   refine Exists.elim hn.1 fun P v1 => ?_
   refine Exists.elim v1.2.2 fun ρ v2 => ?_
   refine Exists.elim v2 fun hρpos v3 => ?_
@@ -434,12 +390,12 @@ theorem lc88_boundary_values_BF_BCG4
     v3.2.2.2.2.2.1, v3.2.2.2.2.2.2.1, v3.2.2.2.2.2.2.2.1, v3.2.2.2.2.2.2.2.2.1,
     v3.2.2.2.2.2.2.2.2.2.1, hconn, ĝ, O, v6.1, v6.2.1, v6.2.2.1, v6.2.2.2.1, hcN, F, v8.1,
     v8.2.1, v8.2.2.1, v8.2.2.2.1, v8.2.2.2.2.1, v8.2.2.2.2.2.1, v8.2.2.2.2.2.2, ?_, ?_⟩
-  · -- BCG02 value at the circle references (BCG-1 G2)
+  ·
     exact fun j hj bb hmeet => c2.2.2 (W n) (g n) P.toBoundaryCollarPacket ρ hρpos ĝ hK1 hΛ.le
       v3.2.1 v3.2.2.2.1 heq v3.2.2.2.2.2.2.2.2.2.1 hn.2.1 hβ1 hβηC hw hεB hΛ10 hνβ hβ31 hβ₂3 hσCL
       hγθ hcN {x | ENNReal.ofReal 10 < distanceToBoundary (W n) (g n) x}
       {x | ENNReal.ofReal 20 ≤ distanceToBoundary (W n) (g n) x} hU₁ F.toLocalPacketsOn j hj bb hmeet
-  · -- BCG02 value at the revised edge references `F.edgeB` (BCG-2 G1)
+  ·
     exact fun j hj bb hmeet => e2.2.2 (W n) (g n) P.toBoundaryCollarPacket ρ hρpos ĝ hK1 hΛ.le
       v3.2.1 v3.2.2.2.1 heq v3.2.2.2.2.2.2.2.2.2.1 hn.2.2.1 hβ1 hβηE hw hεB hΛ20 hβΔ hσEL l6 hbΔ
       hb6 hs6 hμθ hcN {x | ENNReal.ofReal 10 < distanceToBoundary (W n) (g n) x}
@@ -448,10 +404,6 @@ theorem lc88_boundary_values_BF_BCG4
       {x | ENNReal.ofReal 35 ≤ distanceToBoundary (W n) (g n) x} hU₁ F.toLocalPacketsOn F.edgeB
       (F.edgeB_centres_subset_BCG3 hΔ0) j hj bb hmeet
 
-/-- **Consumer of the edge value clause** (the oscillation bound BCG03's model blocks read off):
-if `|U(y) − a(u(y) − u(j))| < θ` on `S` for a sign `a`, then `|U(y) − U(y')| < |u(y) − u(y')| + 2θ`
-on `S`. Applied to the edge clause of `lc88_boundary_values_BF_BCG4` with
-`U = (η_b − η_b(j))/ρ(j)`, `u = F.edgeB.coord_BCG1 j hj`, `S = B(j, 20Δρ(j))`. -/
 theorem value_oscillation_of_sign_BCG4 {Y : Type} {S : Set Y} {U u : Y → ℝ} {j : Y} {a θ : ℝ}
     (ha : a = 1 ∨ a = -1) (h : ∀ y ∈ S, |U y - a * (u y - u j)| < θ) :
     ∀ y ∈ S, ∀ y' ∈ S, |U y - U y'| < |u y - u y'| + 2 * θ := by

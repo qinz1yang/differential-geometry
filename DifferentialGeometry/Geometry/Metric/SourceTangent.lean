@@ -3,8 +3,6 @@ import Mathlib.Analysis.Calculus.Deriv.Basic
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.Calculus.Deriv.Add
 
-
-
 noncomputable section
 
 open Set Function Bundle Manifold
@@ -18,7 +16,6 @@ variable {E V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
 set_option backward.isDefEq.respectTransparency false in
-
 
 theorem continuousOn_source_tangentMap {r : V → M} {U : Set V} (hU : IsOpen U)
     (hr : ContMDiffOn 𝓘(ℝ, V) I 1 r U) :

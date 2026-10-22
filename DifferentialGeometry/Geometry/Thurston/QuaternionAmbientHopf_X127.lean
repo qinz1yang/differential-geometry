@@ -5,45 +5,45 @@ set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Topology GC.Geometry GC.GraphManifold
-open GC.Geometry.QuaternionProjectiveX127
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry.Geometry.QuaternionProjectiveX127
 open scoped Manifold ContDiff
 
 local notation "E4" => EuclideanSpace ℝ (Fin 4)
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-namespace GC.Geometry.QuaternionAmbientHopfX127
+namespace DifferentialGeometry.Geometry.QuaternionAmbientHopfX127
 
 def quaternionHopfBase_X127 (z : Quaternion ℝ) : E3 :=
-  !₂[(z * GC.Geometry.QuaternionProjectiveX127.quaternionEightHopfAxis_X127 *
+  !₂[(z * DifferentialGeometry.Geometry.QuaternionProjectiveX127.quaternionEightHopfAxis_X127 *
       star z).imI,
-    -(z * GC.Geometry.QuaternionProjectiveX127.quaternionEightHopfAxis_X127 *
+    -(z * DifferentialGeometry.Geometry.QuaternionProjectiveX127.quaternionEightHopfAxis_X127 *
       star z).imJ,
-    (z * GC.Geometry.QuaternionProjectiveX127.quaternionEightHopfAxis_X127 *
+    (z * DifferentialGeometry.Geometry.QuaternionProjectiveX127.quaternionEightHopfAxis_X127 *
       star z).imK]
 
 theorem ambientHopf_s3Quat_X127 (z : Quaternion ℝ) :
-    GC.Geometry.QuaternionProjectiveX127.ambientHopf_X127 (s3Quat.symm z) =
+    DifferentialGeometry.Geometry.QuaternionProjectiveX127.ambientHopf_X127 (s3Quat.symm z) =
       quaternionHopfBase_X127 z := by
-  change GC.Geometry.QuaternionProjectiveX127.ambientHopf_X127
+  change DifferentialGeometry.Geometry.QuaternionProjectiveX127.ambientHopf_X127
       (!₂[z.re, -z.imK, z.imJ, -z.imI]) = quaternionHopfBase_X127 z
   ext i
   fin_cases i <;>
-    simp [GC.Geometry.QuaternionProjectiveX127.ambientHopf_X127,
+    simp [DifferentialGeometry.Geometry.QuaternionProjectiveX127.ambientHopf_X127,
       quaternionHopfBase_X127,
-      GC.Geometry.QuaternionProjectiveX127.quaternionEightHopfAxis_X127] <;> ring
+      DifferentialGeometry.Geometry.QuaternionProjectiveX127.quaternionEightHopfAxis_X127] <;> ring
 
 theorem quaternionHopfBase_right_normalizer_X127 (z r : Quaternion ℝ)
-    (h : r * GC.Geometry.QuaternionProjectiveX127.quaternionEightHopfAxis_X127 * star r =
-          GC.Geometry.QuaternionProjectiveX127.quaternionEightHopfAxis_X127 ∨
-      r * GC.Geometry.QuaternionProjectiveX127.quaternionEightHopfAxis_X127 * star r =
-          -GC.Geometry.QuaternionProjectiveX127.quaternionEightHopfAxis_X127) :
+    (h : r * DifferentialGeometry.Geometry.QuaternionProjectiveX127.quaternionEightHopfAxis_X127 * star r =
+          DifferentialGeometry.Geometry.QuaternionProjectiveX127.quaternionEightHopfAxis_X127 ∨
+      r * DifferentialGeometry.Geometry.QuaternionProjectiveX127.quaternionEightHopfAxis_X127 * star r =
+          -DifferentialGeometry.Geometry.QuaternionProjectiveX127.quaternionEightHopfAxis_X127) :
     quaternionHopfBase_X127 (z * r) = quaternionHopfBase_X127 z ∨
       quaternionHopfBase_X127 (z * r) = -quaternionHopfBase_X127 z := by
   have hfactor :
-      (z * r) * GC.Geometry.QuaternionProjectiveX127.quaternionEightHopfAxis_X127 *
+      (z * r) * DifferentialGeometry.Geometry.QuaternionProjectiveX127.quaternionEightHopfAxis_X127 *
           star (z * r) =
-        z * (r * GC.Geometry.QuaternionProjectiveX127.quaternionEightHopfAxis_X127 *
+        z * (r * DifferentialGeometry.Geometry.QuaternionProjectiveX127.quaternionEightHopfAxis_X127 *
           star r) * star z := by
     rw [star_mul]
     noncomm_ring
@@ -59,47 +59,47 @@ theorem quaternionHopfBase_right_normalizer_X127 (z r : Quaternion ℝ)
 
 theorem quaternionEightAmbientHopf_invariant_or_neg_X127 (q : QuaternionGroup 2)
     (x : E4) :
-    GC.Geometry.QuaternionProjectiveX127.ambientHopf_X127
-        (GC.Geometry.QuaternionProjectiveX127.conjugateAmbient_X127
+    DifferentialGeometry.Geometry.QuaternionProjectiveX127.ambientHopf_X127
+        (DifferentialGeometry.Geometry.QuaternionProjectiveX127.conjugateAmbient_X127
           ((quaternionEightSpaceFormEquiv q).val x)) =
-        GC.Geometry.QuaternionProjectiveX127.ambientHopf_X127
-          (GC.Geometry.QuaternionProjectiveX127.conjugateAmbient_X127 x) ∨
-      GC.Geometry.QuaternionProjectiveX127.ambientHopf_X127
-        (GC.Geometry.QuaternionProjectiveX127.conjugateAmbient_X127
+        DifferentialGeometry.Geometry.QuaternionProjectiveX127.ambientHopf_X127
+          (DifferentialGeometry.Geometry.QuaternionProjectiveX127.conjugateAmbient_X127 x) ∨
+      DifferentialGeometry.Geometry.QuaternionProjectiveX127.ambientHopf_X127
+        (DifferentialGeometry.Geometry.QuaternionProjectiveX127.conjugateAmbient_X127
           ((quaternionEightSpaceFormEquiv q).val x)) =
-        -GC.Geometry.QuaternionProjectiveX127.ambientHopf_X127
-          (GC.Geometry.QuaternionProjectiveX127.conjugateAmbient_X127 x) := by
+        -DifferentialGeometry.Geometry.QuaternionProjectiveX127.ambientHopf_X127
+          (DifferentialGeometry.Geometry.QuaternionProjectiveX127.conjugateAmbient_X127 x) := by
   let qh : Quaternion ℝ := quaternionEightHom q
   let z : Quaternion ℝ := star (s3Quat x)
   let r : Quaternion ℝ := star qh
   have hγ : (quaternionEightSpaceFormEquiv q).val =
       quaternionLeftHom (quaternionEightHom q) := rfl
   have hconj :
-      s3Quat (GC.Geometry.QuaternionProjectiveX127.conjugateAmbient_X127
+      s3Quat (DifferentialGeometry.Geometry.QuaternionProjectiveX127.conjugateAmbient_X127
         ((quaternionEightSpaceFormEquiv q).val x)) =
       star (s3Quat x) * star (quaternionEightHom q : Quaternion ℝ) := by
-    rw [GC.Geometry.QuaternionProjectiveX127.conjugateAmbient_quaternion_X127,
+    rw [DifferentialGeometry.Geometry.QuaternionProjectiveX127.conjugateAmbient_quaternion_X127,
       hγ, quaternionLeftHom_apply, star_mul]
   have hpoint :
-      GC.Geometry.QuaternionProjectiveX127.conjugateAmbient_X127
+      DifferentialGeometry.Geometry.QuaternionProjectiveX127.conjugateAmbient_X127
           ((quaternionEightSpaceFormEquiv q).val x) =
         s3Quat.symm
           (star (s3Quat x) * star (quaternionEightHom q : Quaternion ℝ)) := by
     apply s3Quat.injective
     rw [s3Quat.apply_symm_apply]
     exact hconj
-  have hx : GC.Geometry.QuaternionProjectiveX127.conjugateAmbient_X127 x =
+  have hx : DifferentialGeometry.Geometry.QuaternionProjectiveX127.conjugateAmbient_X127 x =
       s3Quat.symm (star (s3Quat x)) := by
     apply s3Quat.injective
     rw [s3Quat.apply_symm_apply]
-    exact GC.Geometry.QuaternionProjectiveX127.conjugateAmbient_quaternion_X127 x
+    exact DifferentialGeometry.Geometry.QuaternionProjectiveX127.conjugateAmbient_quaternion_X127 x
   have haxis :=
-    GC.Geometry.QuaternionProjectiveX127.quaternionEightHom_star_normalizes_hopf_axis_X127 q
+    DifferentialGeometry.Geometry.QuaternionProjectiveX127.quaternionEightHom_star_normalizes_hopf_axis_X127 q
   have hnorm :
-      r * GC.Geometry.QuaternionProjectiveX127.quaternionEightHopfAxis_X127 * star r =
-          GC.Geometry.QuaternionProjectiveX127.quaternionEightHopfAxis_X127 ∨
-        r * GC.Geometry.QuaternionProjectiveX127.quaternionEightHopfAxis_X127 * star r =
-          -GC.Geometry.QuaternionProjectiveX127.quaternionEightHopfAxis_X127 := by
+      r * DifferentialGeometry.Geometry.QuaternionProjectiveX127.quaternionEightHopfAxis_X127 * star r =
+          DifferentialGeometry.Geometry.QuaternionProjectiveX127.quaternionEightHopfAxis_X127 ∨
+        r * DifferentialGeometry.Geometry.QuaternionProjectiveX127.quaternionEightHopfAxis_X127 * star r =
+          -DifferentialGeometry.Geometry.QuaternionProjectiveX127.quaternionEightHopfAxis_X127 := by
     simpa [r, qh] using haxis
   rw [hpoint, hx, ambientHopf_s3Quat_X127, ambientHopf_s3Quat_X127]
   simpa [z, r, qh] using quaternionHopfBase_right_normalizer_X127 z r hnorm
@@ -166,4 +166,4 @@ theorem quaternionEightProjectedHopf_surjective_X127 :
   exact ⟨quaternionEightSpaceForm.projection x,
     (quaternionEightProjectedHopf_projection_X127 x).trans hx⟩
 
-end GC.Geometry.QuaternionAmbientHopfX127
+end DifferentialGeometry.Geometry.QuaternionAmbientHopfX127

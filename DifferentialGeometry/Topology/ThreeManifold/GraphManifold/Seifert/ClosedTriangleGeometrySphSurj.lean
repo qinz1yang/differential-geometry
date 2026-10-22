@@ -1,31 +1,16 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySphFold
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatSurj
-
-/-!
-# The fold of a spherical closed triangle block is onto
-
-Lane B3d3, for B3d (design `docs/geometrization/handoffs/20261004-design-b3d-spherical-row.md`,
-§2, with DB3 §4). On the spherical triangle minus the outer vertex the fold is `P ∘ liftP` and on
-its mirror `P ∘ liftM` (`sphFoldMap_of_triangle`, `sphFoldMap_of_conjTriangle`): points of a
-vertex disc lie in its closed sector (`SphLayout.triangle_sector_*`), inside the good window.
-Every point of the block is `P (u, ζ)` with `|u| < 7/2`, `u ≠ ± 3/2`, or on a core circle: for
-`Im u ≥ 0` take the preimage of `u` in the triangle and the fibre coordinate solving
-`e(t/ℓ) Ψ = ζ`, for `Im u < 0` the mirror point, and a core circle is the image of the fibre over
-its vertex (`surjective_sphFoldMap`).
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySphFold
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatSurj
 
 set_option autoImplicit false
 
 noncomputable section
 open Set Complex
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold GC.Geometry
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Geometry
 open scoped Topology ComplexConjugate ContDiff Manifold
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace ClosedTriangle
 
@@ -243,4 +228,4 @@ end Sph
 
 end ClosedTriangle
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

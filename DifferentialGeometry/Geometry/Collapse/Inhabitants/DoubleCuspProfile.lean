@@ -1,18 +1,13 @@
 import DifferentialGeometry.Geometry.Collapse.Inhabitants.CuspTruncation
 import DifferentialGeometry.Analysis.Calculus.Cutoff.IntervalProfiles
 
-/-!
-A fixed smooth height profile has two exact inward exponential ends. Its positive warped
-metric pulls back to the original compact annulus circle carrier at physical height 240.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Manifold.Interval
-open GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -45,7 +40,7 @@ theorem doubleCuspWarp_pos {a : ℝ} (ha : 0 < a) (r : ℝ) : 0 < doubleCuspWarp
   mul_pos ha (Real.exp_pos (doubleCuspLogProfile r))
 
 def doubleCuspRealMetric (a : ℝ) (ha : 0 < a) :
-    SmoothRiemannianMetric (𝓘(ℝ, ℝ).prod torusModel) (ℝ × Torus) :=
+    SmoothRiemannianMetric (𝓘(ℝ, ℝ).prod torusModel) (ℝ × Topology.Torus) :=
   (DifferentialGeometry.euclideanMetric (E := ℝ)).warpedProduct standardCuspTorusMetric
     (doubleCuspWarp a) (doubleCuspWarp_smooth a).contMDiff (doubleCuspWarp_pos ha)
 
@@ -69,7 +64,7 @@ theorem doubleCuspHeight_immersion (r : unitInterval) :
   apply congrArg (NormedSpace.fromTangentSpace (r : ℝ))
   exact (smul_right_injective _ (by norm_num : (240 : ℝ) ≠ 0)) h
 
-def doubleCuspCylinderCoordinate (p : Torus × unitInterval) : ℝ × Torus :=
+def doubleCuspCylinderCoordinate (p : Topology.Torus × unitInterval) : ℝ × Topology.Torus :=
   (doubleCuspHeight p.2, p.1)
 
 theorem doubleCuspCylinderCoordinate_smooth :
@@ -77,13 +72,13 @@ theorem doubleCuspCylinderCoordinate_smooth :
       doubleCuspCylinderCoordinate :=
   (doubleCuspHeight_smooth.comp contMDiff_snd).prodMk contMDiff_fst
 
-theorem doubleCuspCylinderCoordinate_immersion (p : Torus × unitInterval) :
+theorem doubleCuspCylinderCoordinate_immersion (p : Topology.Torus × unitInterval) :
     Injective (mfderiv torusMonodromyCylinderModel (𝓘(ℝ, ℝ).prod torusModel)
       doubleCuspCylinderCoordinate p) := by
   change Injective (mfderiv torusMonodromyCylinderModel (𝓘(ℝ, ℝ).prod torusModel)
-    (fun p : Torus × unitInterval => (doubleCuspHeight p.2, p.1)) p)
+    (fun p : Topology.Torus × unitInterval => (doubleCuspHeight p.2, p.1)) p)
   have hd : mfderiv torusMonodromyCylinderModel (𝓘(ℝ, ℝ).prod torusModel)
-      (fun p : Torus × unitInterval => (doubleCuspHeight p.2, p.1)) p = _ :=
+      (fun p : Topology.Torus × unitInterval => (doubleCuspHeight p.2, p.1)) p = _ :=
     mfderiv_prodMk (I := torusMonodromyCylinderModel)
     ((doubleCuspHeight_smooth.comp contMDiff_snd).mdifferentiableAt (by simp))
     ((contMDiff_fst (n := ∞)).mdifferentiableAt (by simp)) (x := p)
@@ -92,14 +87,14 @@ theorem doubleCuspCylinderCoordinate_immersion (p : Torus × unitInterval) :
     ((mfderiv torusMonodromyCylinderModel 𝓘(ℝ, ℝ)
       (doubleCuspHeight ∘ Prod.snd) p).prod
       (mfderiv torusMonodromyCylinderModel torusModel
-        (Prod.fst : Torus × unitInterval → Torus) p))
+        (Prod.fst : Topology.Torus × unitInterval → Topology.Torus) p))
   rw [mfderiv_comp p (doubleCuspHeight_smooth.mdifferentiableAt (by simp))
     mdifferentiableAt_snd, mfderiv_snd, mfderiv_fst]
   intro v w h
   exact Prod.ext (congrArg Prod.snd h)
     (doubleCuspHeight_immersion p.2 (congrArg Prod.fst h))
 
-def doubleCuspCoordinate : (productSet.{u} 2) → ℝ × Torus :=
+def doubleCuspCoordinate : (productSet.{u} 2) → ℝ × Topology.Torus :=
   doubleCuspCylinderCoordinate ∘ torusMonodromyPolarDiffeomorph.{u}
 
 theorem doubleCuspCoordinate_smooth :

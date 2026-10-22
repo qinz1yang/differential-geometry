@@ -10,7 +10,6 @@ import DifferentialGeometry.Tensor.Exterior.Model
 import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
 import Mathlib.Geometry.Manifold.VectorBundle.Tangent
 
-
 noncomputable section
 
 open Bundle Set ContinuousAlternatingMap Function Filter

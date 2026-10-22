@@ -4,11 +4,11 @@ import DifferentialGeometry.Tensor.Multilinear.Bundle.Evaluation
 import DifferentialGeometry.Geometry.Connection.Realization.SmoothSections
 import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
 import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
+
 open DifferentialGeometry.Geometry.Connection.Realization
 open DifferentialGeometry.Geometry.Operator
 
 noncomputable section
-
 
 open Bundle Manifold Set
 open scoped Manifold Topology ContDiff BigOperators
@@ -21,7 +21,6 @@ open DifferentialGeometry.TensorMultilinear (contMDiffAt_section_apply contMDiff
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Module.Finite ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-
 
 variable [NeZero (Module.finrank ℝ E)]
   [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] [BoundarylessManifold I M]

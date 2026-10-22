@@ -10,7 +10,7 @@ open scoped Manifold ContDiff Topology NNReal ENNReal
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+namespace DifferentialGeometry.RicciFlow.Extinction.Width
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -299,7 +299,6 @@ structure SmoothWeaklyMonotoneCircleMap where
   increment : ∀ t, lift (t + 1) = lift t + 1
   lift_eq : ∀ t : ℝ, map (t : Surgery.Topology.Circle) = (lift t : Surgery.Topology.Circle)
 
-
 theorem SmoothWeaklyMonotoneCircleMap.isWeaklyMonotone
     (σ : SmoothWeaklyMonotoneCircleMap) : IsWeaklyMonotoneCircleMap σ.map :=
   ⟨σ.lift, σ.smooth_lift.continuous, σ.monotone_lift, σ.increment, σ.lift_eq⟩
@@ -315,7 +314,6 @@ private theorem periodic_lift_continuous {f : ℝ → ℝ}
   apply isQuotientMap_quotient_mk'.continuous_iff.mpr
   change Continuous (fun x : ℝ => hf.lift (x : Surgery.Topology.Circle))
   simpa only [Function.Periodic.lift_coe] using! hc
-
 
 private theorem periodic_smooth_lift_lipschitz {f : ℝ → ℝ}
     (hf : ContDiff ℝ ∞ f) (hp : Function.Periodic f 1) :
@@ -627,7 +625,6 @@ theorem smooth_exact_disk_density (g : SmoothRiemannianMetric I Q)
       harea (vj j)
     simpa only [hw, hlim] using htend
 
-
 def IsSignedWeaklyMonotoneTrace (u : Disk → Q) (γ : Surgery.Topology.ContinuousFreeLoop Q) : Prop :=
   ∃ φ : ℝ → ℝ, Continuous φ ∧
     ((Monotone φ ∧ ∀ t, φ (t + 1) = φ t + 1) ∨
@@ -637,7 +634,6 @@ def IsSignedWeaklyMonotoneTrace (u : Disk → Q) (γ : Surgery.Topology.Continuo
 omit boundarylessI t2Q compactQ in
 def diskReflection (z : Disk) : Disk :=
   ⟨star (z : ℂ), by simpa only [Metric.mem_closedBall, dist_zero_right, norm_star] using z.property⟩
-
 
 section PlateauTracedisk
 
@@ -1140,7 +1136,6 @@ private theorem contDiff_signed_trace_lift (γ : RegularLoop I Q)
 
 end MonotoneTraceLift
 
-
 end PlateauTracedisk
 
 theorem smooth_monotone_trace (g : SmoothRiemannianMetric I Q)
@@ -1220,5 +1215,4 @@ theorem conformal_disk_attains_exact_area (g : SmoothRiemannianMetric I Q)
     have hle := leastArea_le_competitor g γ.toContinuousLoop hctr (γ.isLipschitz g) v
     simpa only [hv, hulip] using hle
 
-
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+end DifferentialGeometry.RicciFlow.Extinction.Width

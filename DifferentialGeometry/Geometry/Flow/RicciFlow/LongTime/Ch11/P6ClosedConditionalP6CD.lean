@@ -2,21 +2,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6KRouteCondP6
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6CloseLateCgP6S3
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HUVCondCgP6S3
 
-/-!
-# 条件化 closed 主形（O-CH11-P6COND G1，后缀 `_P6CD`）
-
-`false_of_selection_eventSlab_late_closed_cond_P6CD`：`hdistQ`（全局 traced 后果）→ `hdistC`（HDISTC
-`hdistC_of_traced_anySeed_C11G3` 结论形，`L := L/4`）+ `hdistW`（(TR₀)：同 slab 基点窗口的 seed 距离，只喂
-基点 anchor 的 `hgrad`）。证明 = tracked closed 主形 + G5 证明体的合并：
-* `hwitC / hderivKC` ⇐ `hgood` + `hdistC`（`hwitC_hderivC_of_hdistC_Cg_P6CD`）；
-* `hbcadC` ⇐ `hbcadC_lateHI_of_slice_data_P6S3`（`hUVC` ⇐ `hUVC_of_selection_Cg_P6S3`，
-  `hclosC` ⇐ `hclosG`）；
-* 基点 anchor 的 `hgrad` ⇐ `hgrad_of_selection_sameSlab_Cg_P6CD`（`hdistW`）；
-* 收口 = 条件形 prefix 主形 `false_of_selection_eventSlab_late_prefix_cond_P6CD`（G4′ driver）。
-文件末 `example`：旧前提 ⇒ 新前提（`hdistQ` ⇒ `hdistC`、`hdistW`），即新主形推出 tracked 主形。
-由 build-logs/scratch/O-CH11-P6COND/mk_g1c.py 从 tracked 文本生成。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -24,21 +9,17 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
 namespace ObservedHistory
 
-/-- **条件化 closed 主形（`_P6CD`）**：tracked `false_of_selection_eventSlab_late_closed_Cg_P6S3` 的 binder
-逐字，只把全局 `hdistQ` 换成 HDISTC 条件形 `hdistC`（余量 `L/4`，traced `(2D, T, Kc)` 沿子列 `φ`）+ 基点窗口
-(TR₀) `hdistW`（同 slab）。`hbcad` 不再由全局距离造：`hbcadC_lateHI_of_slice_data_P6S3` 产条件形，由 G4′ driver
-在 maximal-depth 归纳里只在已控深度取值；(TR) 循环消失。 -/
 theorem false_of_selection_eventSlab_late_closed_cond_P6CD :
     ∃ epsW : ℝ, 0 < epsW ∧ ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW →
     ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} → ε ≤ coneAccuracy →
@@ -80,7 +61,7 @@ theorem false_of_selection_eventSlab_late_closed_cond_P6CD :
       (R : ℕ → ℝ) → (hσ : ∀ n, (σ n : ℝ) = t n) → (hyG : ∀ n, HEq (y n) (yG n)) →
       (hRn : ∀ n, R n = ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n)) →
       (hRpos : ∀ n, 0 < R n) →
-      (d : GC.LongTime.Ch11.Pre841Data_C11K Kh σ y R hRpos) →
+      (d : DifferentialGeometry.RicciFlow.LongTime.Pre841Data_C11K Kh σ y R hRpos) →
       (hT₀ : ∀ B : ℝ, ∀ᶠ n in atTop, T₀ n ≤ (σ n : ℝ) - B / R n) →
       (Tn aSeed : ∀ n, Icc (0 : ℝ) (Kh n).horizon) → (haT : ∀ n, aSeed n ≤ Tn n) →
       (hsT : ∀ n, σ n ≤ Tn n) → (has : ∀ n, aSeed n ≤ σ n) →
@@ -205,7 +186,6 @@ theorem false_of_selection_eventSlab_late_closed_cond_P6CD :
     hord hscaleK hpinchK0 hslabK hqR hnotK Kh hKh σ y R hσ hyG hRn hRpos d hT₀ Tn aSeed haT hsT has
     pT seedTrace L hL Cg hCg hgood hwin hdistC hdistW κ Aκ hκ r ρV hρV hroom hdistσ hκR hclosG hsel
   have hC2' : 0 ≤ C2' := by linarith
-  -- (1b) 条件形 witness / 导数界（`hdistC` 余量 `L/4 ≤ L`）
   obtain ⟨hwitC, hderivKC⟩ := hwitC_hderivC_of_hdistC_Cg_P6CD Kh Tn aSeed σ haT hsT has pT seedTrace
     y R L hRpos hL hgood hwin (fun φ hφ D T Kc hD hT hKc htr => by
       filter_upwards [hdistC φ hφ D T Kc hD hT hKc htr,
@@ -213,7 +193,6 @@ theorem false_of_selection_eventSlab_late_closed_cond_P6CD :
       intro x hx v hav hvs hvT tr
       refine (hn x hx v hav hvs hvT tr).trans (add_le_add le_rfl (ENNReal.ofReal_le_ofReal ?_))
       exact div_le_div_of_nonneg_right (by linarith) (Real.sqrt_nonneg _))
-  -- (2) 条件形 BCAD：`hUVC`（`hclosC` ⇐ 全局 `hclosG`）+ 条件形 `hdistC`
   have hqRm : ∀ n : ℕ, max ((n : ℝ) + 1) (Q n) ≤ R n := fun n => (hqR n).le.trans_eq (hRn n).symm
   have hUVC := ObservedHistory.hUVC_of_selection_Cg_P6S3 (Ctime' := Ctime') (Cg := Cg) hC2' Kh Tn
     aSeed σ haT hsT has pT seedTrace y R L r ρV hRpos hL hgood hwin hroom hdistσ hκR
@@ -242,10 +221,8 @@ theorem false_of_selection_eventSlab_late_closed_cond_P6CD :
     (by linarith) htj recordsF hHI hcanK hδF hacc hrad hord hscaleK hbirthA hpinchW hslabK Kh hKh σ
     y
     R hσ hRpos hqRm hT₀ Tn aSeed haT hsT has pT seedTrace L hL hwin ρV hρV hdistC hUVC
-  -- (1a) + G5 段（`false_of_selection_eventSlab_late_Cg_P6M3` 证明体，`hgrad` 换 (TR₀) 版）
   have hRt := tendsto_scalar_mul_time_of_window_P6LS hσ hRn hRpos hwin
   obtain ⟨qcan, θcap, D, hqc, hθ, hD, hqcan, hQq, hθcap, hDn⟩ := exists_params_P6D Q
-  -- K 层 → prefix 形
   have hpar : ∀ n : ℕ, (p n).modelAccuracy ≤ 1 / ((n : ℝ) + 1) ∧ (n : ℝ) + 1 ≤ D n ∧
       D n ≤ (p n).modelRadius ∧ n + 2 ≤ (p n).modelOrder ∧
       (1 : ℝ) / ((n : ℝ) + 1) ≤ 1 / ((n : ℝ) + 1) :=
@@ -314,7 +291,6 @@ theorem false_of_selection_eventSlab_late_closed_cond_P6CD :
       T₀ n ≤ ((K n).prefixAt (j n).castSucc).time i.succ →
       (pF n).delta (((K n).prefixAt (j n).castSucc).time i.succ) ≤ 1 / ((n : ℝ) + 1) :=
     fun n i hi => hδF n (Fin.castLE (Nat.le_of_lt_succ (j n).castSucc.isLt) i) hi
-  -- selection / `Pre841` 侧（同 G1y / G4b / G5c）
   have hk := exists_tracedKappa_of_kseq_P6D2 d.volume_ge
   obtain ⟨ρnc, hradii, hkappa⟩ := hk
   obtain ⟨Phi, hPhi, hpinchK⟩ := exists_tracedPinching_of_pre841_P6M d
@@ -361,27 +337,6 @@ theorem false_of_selection_eventSlab_late_closed_cond_P6CD :
     (qd := fun n => Cg * R n)
     (fun _ => le_rfl) (fun _ => le_rfl) hwitC hderivKC hbcadC hsel
 
-/-- consumer（方向核）：旧前提 ⇒ 新前提——`hdistQ` 忽略 traced 条件给 `hdistC`，丢同 slab 前件、
-`L/4 ≤ L` 给 `hdistW`；故新主形推出 tracked `false_of_selection_eventSlab_late_closed_Cg_P6S3`。 -/
-example : type_of% @false_of_selection_eventSlab_late_closed_Cg_P6S3.{u} := by
-  obtain ⟨epsW, hepsW, hB⟩ := false_of_selection_eventSlab_late_closed_cond_P6CD.{u}
-  refine ⟨epsW, hepsW, fun ε hε hsmall hεW hεX hεN hεcone => ?_⟩
-  obtain ⟨C, hC, hB'⟩ := hB ε hε hsmall hεW hεX hεN hεcone
-  refine ⟨C, hC, fun {C1' C2' Ctime'} hC1 hC2 hCt => ?_⟩
-  intro Ctime phi hphi K j t hjt htj Q T₀ p pF recordsK recordsF yG a₀ ha₀ hHI hcanK hδF hacc hrad
-    hord hscaleK hpinchK0 hslabK hqR hnotK Kh hKh σ y R hσ hyG hRn hRpos d hT₀ Tn aSeed haT hsT has
-    pT seedTrace L hL Cg hCg hgood hwin hdistQ κ Aκ hκ r ρV hρV hroom hdistσ hκR hclosG hsel
-  exact hB' hC1 hC2 hCt hphi hjt htj recordsF ha₀ hHI hcanK hδF hacc hrad hord hscaleK hpinchK0
-    hslabK hqR hnotK Kh hKh σ y R hσ hyG hRn hRpos d hT₀ Tn aSeed haT hsT has pT seedTrace L hL Cg
-    hCg hgood hwin
-    (fun φ hφ D T _ hD hT _ _ => (hdistQ D T hD hT).filter_mono hφ.tendsto_atTop)
-    (fun D T hD hT => by
-      filter_upwards [hdistQ D T hD hT, hL.eventually_ge_atTop 0] with n hn hL0
-      intro x hx v hav hvs hvT _ tr
-      refine (hn x hx v hav hvs hvT tr).trans (add_le_add le_rfl (ENNReal.ofReal_le_ofReal ?_))
-      exact div_le_div_of_nonneg_right (by linarith) (Real.sqrt_nonneg _))
-    hκ r ρV hρV hroom hdistσ hκR hclosG hsel
-
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

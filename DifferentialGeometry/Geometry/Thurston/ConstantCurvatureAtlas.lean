@@ -10,25 +10,6 @@ import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.PartialDiffeo
 import DifferentialGeometry.Geometry.Metric.RicciSoliton.Models
 import DifferentialGeometry.Geometry.Curvature.WarpedProduct.Exponential
 
-/-!
-# Constant curvature and the three isotropic Thurston models
-
-Chapter 7, survey packet P4. A complete metric on a manifold modeled on `ℝ³` has constant
-sectional curvature `κ ∈ {1, 0, -1}` (`HasConstantSectionalCurvature`, stated with
-`Riemannian.sectionalCurvature` on linearly independent pairs) iff it has a Thurston atlas of
-`constantCurvatureModel κ` (round `S³`, `E³`, coordinate `H³`):
-`hasThurstonAtlas_iff_hasConstantSectionalCurvature`. The converse direction
-`hasConstantSectionalCurvature_of_hasThurstonAtlas` needs no completeness.
-
-The forward direction is the Cartan theorem `modelAtlas_of_riemannOp_eq_smul`, the
-`R(X, Y) Z = κ (⟨Y, Z⟩ X - ⟨X, Z⟩ Y)` version of the library's `κ = 1` Jacobi transfer
-(`expDiff_sq_xfer_smul`, `cartanPartialDiffeomorph_inner_smul`); completeness is used because
-the library's exponential maps are global. The coordinate hyperbolic metric has curvature `-1`
-(`coordinateModelMetric_hyperbolic_hasConstantSectionalCurvature`) as the pullback of the warped
-product `dt² + e^{-2t} g_{ℝ²}` over the whole line, a line version of
-`Curvature/WarpedProduct/Exponential.lean`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -42,7 +23,7 @@ open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
 open DifferentialGeometry.Geometry.Riemannian.Variation
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection
 
-namespace GC.Geometry
+namespace DifferentialGeometry.Geometry
 
 section Cartan
 
@@ -1048,7 +1029,6 @@ private theorem exponential_sectional_scalar (κ t a b A B C Q : ℝ) :
       t * Q - κ ^ 2 * ((a * a + t * A) * (b * b + t * B) -
         (a * b + t * C) ^ 2) := by ring
 
-
 variable {F K N : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   [FiniteDimensional ℝ F] [TopologicalSpace K] {J : ModelWithCorners ℝ F K}
   [TopologicalSpace N] [ChartedSpace K N] [IsManifold J ∞ N] [T2Space N]
@@ -1378,4 +1358,4 @@ theorem hasThurstonAtlas_iff_hasConstantSectionalCurvature [SigmaCompactSpace M]
 
 end Thurston
 
-end GC.Geometry
+end DifferentialGeometry.Geometry

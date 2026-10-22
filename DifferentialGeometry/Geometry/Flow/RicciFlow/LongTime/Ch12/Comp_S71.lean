@@ -3,26 +3,13 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.CompLocalDiffe
 
 set_option autoImplicit false
 
-/-!
-# CH12-S71 / G3: `hcomp_S71` (the composition lemma for `ckErr_S45`, S55 frozen shape)
-
-`[FROZEN] CH12-S71` in DELIVERIES: the `hcomp` of `[FROZEN] CH12-S55` with `E` merely `ContMDiff`
-(no global diffeomorphism), plus the inline binders `hinj : Set.InjOn E (ball R)` and
-`hf : ContMDiffOn f (E '' ball R)` (S60 G2 ruling); `δ` depends only on `(k, ε)`.
-
-Proof: order-0 smallness gives `c > 0`, the immersion property of `f` (`ckErr0_immersion_S60`) and a
-partial diffeomorphism `Φ` with source `ball R` and underlying map `E` (`CompLocalDiffeo_S71`); then
-`ckErr_comp_bridge_S71` (local naturality `metricDerivNorm_localPullback_S71`) +
-`ckComp_abstract_S60`.
--/
-
 noncomputable section
 
 open Set Filter Topology DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology Manifold GC.LongTime
+open DifferentialGeometry.RicciFlow.Surgery.Topology Manifold DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -75,4 +62,4 @@ theorem hcomp_S71 (H : FiniteVolumeHyperbolicModel.{u}) (k : ℕ) {ε : ℝ} (h�
   have := ckErr_comp_bridge_S71 H g' c hc f Φ U hU hmf hf hinj habs' hE hF k le_rfl p hp
   linarith
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

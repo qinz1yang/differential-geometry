@@ -1,32 +1,14 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockGeometryEuclideanTwisted
-
-/-!
-# Route R: a one-cone block is interior-diffeomorphic to the standard filled carrier
-
-Lane A5 (design `docs/geometrization/handoffs/20261004-design-a5-filled-pants-assembly.md`, §0
-route R). For Seifert data of the one-cone family (`ports = 2`, `cones = [(p, q)]`) the data equal
-`oneConeData p q` (`eq_oneConeData`). Given charts `C` of such a block, the hole relabelling
-`exists_pantsReindexedCharts` moves the cone to hole `1`, i.e. to the port equivalence `portEquiv`
-of the standard carrier (`exists_oneConePortCharts`); two Bézout pairs for the same slope differ by
-a multiple of `(p, q)`, so one `rebasis` makes the matrices equal to those of `filledCharts`
-(`exists_oneConeNormalisedCharts`); `compareInterior` then identifies the interior of the block with
-the interior of `(coneFillingOf p q).filledCarrier` (`exists_oneConeInteriorDiffeomorph`). Any
-interior geometry of the standard carrier transports to the block with the same model
-(`oneConeInteriorGeometryOfCharts`, `_model` by `rfl`). The standard carrier is wrapped in the
-definition `oneConeStandardCarrier` (equal to `filledCarrier` by `rfl`) so that the interior
-instances of `CompactCarrier` are found syntactically in model statements.
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockGeometryEuclideanTwisted
 
 set_option autoImplicit false
 
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold GC.Geometry
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Geometry
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 variable {W : CompactCarrier.{u}} {d : SeifertData}
 
@@ -147,4 +129,4 @@ theorem oneConeInteriorGeometryOfCharts_model (C : SeifertBlockCharts W d) (hpor
 
 end Standard
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

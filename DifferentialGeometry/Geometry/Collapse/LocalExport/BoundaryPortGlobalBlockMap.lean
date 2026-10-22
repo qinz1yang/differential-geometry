@@ -1,36 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedInteriorKernels
 
-/-!
-# CGP01 on the boundary family: the `…On` global block map (lane B-PORT-A, G1)
-
-GENERATED from `Geometry/Fibration/ActualGlobalBlockMap.lean` (sections `GlobalMap`, `Wrapper`) by
-`build-logs/scratch/B-PORT-A/gen_g1.py` (substitution table `portlib.FAMILY_TABLE`); do not edit by
-hand, re-run the script.
-
-The closed CGP01 layer `cgpGlobalMap L Z` (`L : LocalChartFamily` on a compact carrier) on the
-enriched boundary base family `L : LocalPacketsOnB X …` (complete σ-compact carrier, regional
-families) and a regional zero family `Z : ZeroModelFamilyOn …`, with the ACTIVE edge family
-`L.edgeB` (never the inherited `L.edge`):
-
-* substitution table: `[CompactSpace X]` ↦ `[CompleteSpace X] [SigmaCompactSpace X]`;
-  `LocalChartFamily …` ↦ `LocalPacketsOnB … Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂`;
-  `ZeroModelFamily …` ↦ `ZeroModelFamilyOn … U₁ U₂`; `L.edge` ↦ `L.edgeB`; `EdgeFamily.cutoff /
-  coord / contMDiffOn_coord / cutoff_eq_formula / contMDiffAt_height_of_collar /
-  contMDiff_cutoff_of_margin / mem_of_cutoff_ne_zero` ↦ the `…_BAUGA` copies on `EdgeFamilyOn`
-  (BAUG-A); `SlimFamily.cutoff` ↦ `SlimFamilyOn.cutoff_BCNT`; `SlimCentre.coord /
-  contMDiffOn_coord` ↦ `SlimCentreOn.coord_BCG2 / contMDiffOn_coord_BAUGA`; every declaration
-  `x` of the ported sections ↦ `x_BAUGP`;
-* reused unchanged (generic): `planeAxis`, `cgpEdgeH` and their lemmas, `lc87EdgeTransition`, the
-  edge profiles (`Transition` section of the closed file);
-* proof patches: slim cutoff smoothness = `SlimFamilyOn.contMDiff_cutoff_BCNT`; slim support
-  margin = `SlimFamilyOn.tsupport_cutoff_subset_BCNT` (`0.91·10⁶Δρ(j) < 10⁶Δρ(j)`), in place of
-  the closed `fc18_slim_row`; the wrapper `cgpGlobalMap'_BAUGP W = cgpGlobalMap_BAUGP W W.zero`.
-
-The bridge to BAUG-A's interior formula (`S.interiorMapOn_BAUGA = cgpGlobalMap_BAUGP
-S.family.toLocalPacketsOnB S.family.zero`) and the margin-free smoothness are in
-`BoundaryPortGlobalBlockMapBridge.lean`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -38,7 +7,7 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Analysis
 
@@ -62,29 +31,23 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {N C : X → Type} [∀ a, MetricSpace (N a)] [∀ a, ChartedSpace E3 (N a)]
   [∀ a, MetricSpace (C a)] {o : ∀ a, C a} {δ εr e T V : ℝ}
 
-/-- The tags of `𝓔⁰`: circle, slim, edge and zero centres, and the two special tags
-(`false` = `ρ`, `true` = `E'`). -/
 abbrev CGPTag_BAUGP (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) : Type :=
   L.circle.finite_centres.toFinset ⊕ L.slim.finite_centres.toFinset ⊕
     L.edgeB.finite_centres.toFinset ⊕ Z.finite_centres.toFinset ⊕ Bool
 
-/-- The normalized edge height `t = F/ρ` of the ONE shared smoothing. -/
 def cgpHeight_BAUGP (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (x : X) : ℝ :=
   L.edgeB.smoothing x / ρ x
 
-/-- The sum `Σ_{i ∈ I_e} ζ_i` of the actual edge cutoffs. -/
 def cgpEdgeSum_BAUGP (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (x : X) : ℝ :=
   ∑ j : L.edgeB.finite_centres.toFinset, L.edgeB.cutoff_BAUGA j x
 
-/-- The `E'` marker `z₀ = h(t/Δ) χ_{1/2,1}(Σ_{I_e} ζ_i)` of CGP01. -/
 def cgpEdgeMarker_BAUGP (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (x : X) : ℝ :=
   cgpEdgeH (cgpHeight_BAUGP L x / Δ) * cfsRamp lc87EdgeTransition (1 / 2) 1 (cgpEdgeSum_BAUGP L x)
 
-/-- The block radii `R_i`. -/
 def cgpRadius_BAUGP (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) : CGPTag_BAUGP L Z → X → ℝ
   | .inl j => fun _ => ρ j
@@ -94,7 +57,6 @@ def cgpRadius_BAUGP (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc �
       (Z.zero i.1 ((Set.Finite.mem_toFinset _).mp i.2)).radius
   | .inr (.inr (.inr (.inr _))) => ρ
 
-/-- The block cutoffs `ζ_i` (LC87's actual cutoffs, LC31's annular cutoffs, `1`, `z₀`). -/
 def cgpCutoff_BAUGP (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) : CGPTag_BAUGP L Z → X → ℝ
   | .inl j => L.circle.cutoff j
@@ -105,7 +67,6 @@ def cgpCutoff_BAUGP (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc �
   | .inr (.inr (.inr (.inr false))) => fun _ => 1
   | .inr (.inr (.inr (.inr true))) => cgpEdgeMarker_BAUGP L
 
-/-- The block coordinates `η_i` (scalar coordinates on the axis of `ℝ²`). -/
 def cgpCoord_BAUGP (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) : CGPTag_BAUGP L Z → X → ℝ²
   | .inl j =>
@@ -120,9 +81,6 @@ def cgpCoord_BAUGP (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ
   | .inr (.inr (.inr (.inr false))) => fun _ => 0
   | .inr (.inr (.inr (.inr true))) => fun x => planeAxis (cgpHeight_BAUGP L x)
 
-/-- **CGP01: the actual original global block map `𝓔⁰ = F`** (FC01's block map on the actual LC87
-families and the LC80 zero family, with the source profiles). Defined ONCE on the pair
-`(L, Z)`; `cgpGlobalMap'_BAUGP` is the same map on `LocalChartFamilyWithZero`. -/
 def cgpGlobalMap_BAUGP (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) :
     X → BlockSpace (fun _ : CGPTag_BAUGP L Z => ℝ²) :=
@@ -133,12 +91,10 @@ section Domains
 variable (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
   (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂)
 
-/-- The open collar region where the `E'` height is smooth. -/
 def cgpEdgeDomain_BAUGP : Set X :=
   {x | ∃ j ∈ L.edgeB.centres, x ∈ ball j (100 * Δ * ρ j) ∧ |L.edgeB.coord_BAUGA j x| < 10 * Δ ∧
     Δ / 10 < cgpHeight_BAUGP L x ∧ cgpHeight_BAUGP L x < 10 * Δ}
 
-/-- The open smooth domains `U_i` of the blocks. -/
 def cgpDomain_BAUGP : CGPTag_BAUGP L Z → Set X
   | .inl j => ball j.1 (200 * ρ j.1)
   | .inr (.inl j) => ball j.1 (10 ^ 6 * Δ * ρ j.1)
@@ -182,14 +138,12 @@ theorem continuous_cgpEdgeSum_BAUGP (hΔ : 0 < Δ)
   exact L.edgeB.contMDiff_cutoff_of_margin_BAUGA hΔ L.contMDiff_scale.continuous
     (hmargin j.1 ((Set.Finite.mem_toFinset _).mp j.2))
 
-/-- Where the edge sum is at least `1/2`, some actual edge cutoff is nonzero. -/
 theorem exists_edge_cutoff_ne_zero_of_half_le_BAUGP {x : X} (hx : 1 / 2 ≤ cgpEdgeSum_BAUGP L x) :
     ∃ j ∈ L.edgeB.centres, L.edgeB.cutoff_BAUGA j x ≠ 0 := by
   have hne : cgpEdgeSum_BAUGP L x ≠ 0 := by linarith only [hx]
   obtain ⟨j, -, hj⟩ := Finset.exists_ne_zero_of_sum_ne_zero hne
   exact ⟨j.1, (Set.Finite.mem_toFinset _).mp j.2, hj⟩
 
-/-- A point with an active edge cutoff and height in `[Δ/5, 9Δ]` lies in the collar domain. -/
 theorem mem_cgpEdgeDomain_of_BAUGP (hΔ : 0 < Δ) {j x : X} (hjx : L.edgeB.cutoff_BAUGA j x ≠ 0)
     (h1 : Δ / 5 ≤ cgpHeight_BAUGP L x) (h2 : cgpHeight_BAUGP L x ≤ 9 * Δ) : x ∈ cgpEdgeDomain_BAUGP L := by
   obtain ⟨hj, hball, hcoord, -⟩ := L.edgeB.mem_of_cutoff_ne_zero_BAUGA hΔ hjx
@@ -200,8 +154,6 @@ theorem mem_cgpEdgeDomain_of_BAUGP (hΔ : 0 < Δ) {j x : X} (hjx : L.edgeB.cutof
   rw [mem_ball]
   linarith only [h]
 
-/-- The `E'` marker `z₀` is smooth on all of `X` and its closed support lies in the collar
-domain. -/
 theorem contMDiff_cgpEdgeMarker_BAUGP (hΔ : 0 < Δ)
     (hmargin : ∀ j ∈ L.edgeB.centres, tsupport (L.edgeB.cutoff_BAUGA j) ⊆ ball j (100 * Δ * ρ j)) :
     ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ (cgpEdgeMarker_BAUGP L) := by
@@ -347,9 +299,6 @@ private theorem cgpBlockConditions_BAUGP
       obtain ⟨k, hk, hxk, hck, h1, h2⟩ := hx
       exact (L.edgeB.contMDiffAt_height_of_collar_BAUGA hk hxk hck.le h1.le h2.le).contMDiffWithinAt
 
-/-- **CGP01, smoothness**: with LC87's packet-(iv) margin `hmargin` (closed edge supports inside the
-OPEN chart balls) and the zero-shell tolerance `e ≤ 1/8`, the actual global block map is smooth;
-every block's closed support lies in its open smooth domain (FC01's construction check). -/
 theorem contMDiff_cgpGlobalMap_BAUGP
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (hΔ : 0 < Δ) (he : e ≤ 1 / 8)
@@ -365,13 +314,10 @@ section Identities
 variable (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
   (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂)
 
-/-- The tag of the scale block. -/
 abbrev cgpScaleTag_BAUGP : CGPTag_BAUGP L Z := .inr (.inr (.inr (.inr false)))
 
-/-- The tag of the `E'` block. -/
 abbrev cgpEdgeTag_BAUGP : CGPTag_BAUGP L Z := .inr (.inr (.inr (.inr true)))
 
-/-- The tag of the edge block at `j`. -/
 abbrev cgpEdgeBlockTag_BAUGP (j : L.edgeB.finite_centres.toFinset) : CGPTag_BAUGP L Z := .inr (.inr (.inl j))
 
 theorem cgpGlobalMap_scale_BAUGP (p : X) : (cgpGlobalMap_BAUGP L Z p (cgpScaleTag_BAUGP L Z)).snd = ρ p := by
@@ -422,7 +368,6 @@ theorem cgpEdgeMarker_mem_Icc_BAUGP (p : X) : cgpEdgeMarker_BAUGP L p ∈ Icc (0
     (mul_le_mul_of_nonneg_right h1.2 h2.1).trans (by
       simpa only [one_mul] using h2.2)⟩
 
-/-- The `E'` block of `𝓔⁰` is `(ρ t z₀, ρ z₀)` with `‖x'‖ = ρ t z₀` (CFS23's block identity). -/
 theorem norm_cgpGlobalMap_edgeCoord_BAUGP (p : X) :
     ‖(cgpGlobalMap_BAUGP L Z p (cgpEdgeTag_BAUGP L Z)).fst‖ = ρ p * cgpHeight_BAUGP L p * cgpEdgeMarker_BAUGP L p := by
   rw [cgpGlobalMap_edgeCoord_BAUGP, norm_smul, norm_planeAxis, Real.norm_eq_abs,
@@ -430,8 +375,6 @@ theorem norm_cgpGlobalMap_edgeCoord_BAUGP (p : X) :
     abs_of_nonneg (cgpHeight_nonneg_BAUGP L p)]
   exact mul_right_comm _ _ _
 
-/-- **CFS23's joint edge identity on the original domain**: on the chart ball, where
-`|η_j| < 8Δ`, the actual edge cutoff is `g(t/Δ) = 1 − χ_{8,9}(t/Δ)`. -/
 theorem cgp01_edge_identity_BAUGP {j : X} (hj : j ∈ L.edgeB.centres) {p : X}
     (hp : p ∈ ball j (100 * Δ * ρ j)) (hη : |L.edgeB.coord_BAUGA j p| < 8 * Δ) (hΔ : 0 < Δ) :
     L.edgeB.cutoff_BAUGA j p = 1 - cfsRamp lc87EdgeTransition 8 9 (cgpHeight_BAUGP L p / Δ) := by
@@ -444,7 +387,6 @@ theorem cgp01_edge_identity_BAUGP {j : X} (hj : j ∈ L.edgeB.centres) {p : X}
   rw [h0, sub_zero, one_mul]
   rfl
 
-/-- Outside the chart ball the actual edge cutoff vanishes (CFS23's `ζ_i = 0` off `U_i`). -/
 theorem edgeCutoff_eq_zero_of_not_mem_BAUGP (hΔ : 0 < Δ) {j p : X}
     (hp : p ∉ ball j (100 * Δ * ρ j)) : L.edgeB.cutoff_BAUGA j p = 0 := by
   by_contra h
@@ -456,14 +398,6 @@ theorem edgeCutoff_eq_zero_of_not_mem_BAUGP (hΔ : 0 < Δ) {j p : X}
 
 end Identities
 
-/-- **CGP01** (`prop:fibration-source-profile-binding`) on the actual LC87 families and LC80 zero
-family: the global block map `𝓔⁰ = cgpGlobalMap_BAUGP L Z` (FC01 with the source profiles) is smooth,
-its scale block is `ρ`, its `E'` block is `(ρ t z₀, ρ z₀)` with `t = F/ρ ≥ 0` and
-`z₀ = h(t/Δ) χ_{1/2,1}(Σ_{I_e} ζ_i) ∈ [0, 1]`, `h ∈ [0, 1]`, `h = 1 − χ_{8,9}` on `[3/10, ∞)`,
-every edge block is `(R_j ζ_j η_j, R_j ζ_j)` with `ζ_j ∈ [0, 1]` zero off its chart ball, and on the
-chart ball where `|η_j| < 8Δ` the joint identity `ζ_j = 1 − χ_{8,9}(t/Δ)` holds (`χ = χ_E`, the
-increasing profile of CFS22). Input beyond the families: the edge zero-extension margin `hmargin`
-(LC87 packet (iv)) and the zero-shell tolerance `e ≤ 1/8`. -/
 theorem cgp01_row_BAUGP (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (hΔ : 0 < Δ) (he : e ≤ 1 / 8)
     (hmargin : ∀ j ∈ L.edgeB.centres, tsupport (L.edgeB.cutoff_BAUGA j) ⊆ ball j (100 * Δ * ρ j)) :
@@ -511,31 +445,26 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
 
-/-- The model metrics of the zero kind, as a named local instance. -/
 local instance instMetricN_C14KA_BAUGP
     (W : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (a : X) : MetricSpace (W.N a) :=
   W.instMetricN a
 
-/-- The model charts of the zero kind, as a named local instance. -/
 local instance instChartedN_C14KA_BAUGP
     (W : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (a : X) : ChartedSpace E3 (W.N a) :=
   W.instChartedN a
 
-/-- The cone metrics of the zero kind, as a named local instance. -/
 local instance instMetricC_C14KA_BAUGP
     (W : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (a : X) : MetricSpace (W.C a) :=
   W.instMetricC a
 
-/-- The SAME map `𝓔⁰` on `LocalChartFamilyWithZero` (through its two projections). -/
 abbrev cgpGlobalMap'_BAUGP
     (W : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂) :
     X → BlockSpace (fun _ : CGPTag_BAUGP W W.zero => ℝ²) :=
   cgpGlobalMap_BAUGP W W.zero
 
-/-- CGP01's smoothness on `LocalChartFamilyWithZero`. -/
 theorem contMDiff_cgpGlobalMap'_BAUGP
     (W : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (hΔ : 0 < Δ) (he : e ≤ 1 / 8)

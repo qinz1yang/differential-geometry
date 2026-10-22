@@ -5,7 +5,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle Set
 open DifferentialGeometry.Geometry.Curvature
@@ -158,7 +158,6 @@ theorem fiberInner_compUhlenbeck_isometry
         (Y : Tensor04At (I := I) (M := M) x) := by
           rw [hright]
 
-
 omit [FiniteDimensional Real E] [CompleteSpace E] [IsManifold I ∞ M] [IsManifold I 1 M] [IsManifold I 2 M] [IsManifold I 3 M] [SigmaCompactSpace M] [T2Space M] in
 private theorem uhlenbeckEndomorphism_zero_eq_id
     {x : M}
@@ -215,7 +214,6 @@ theorem uhlenbeckPulledRm04At_zero_eq_rm04
     uhlenbeckEndomorphism_zero_eq_id basisAt iota hiota0]
   simp
 
-
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end

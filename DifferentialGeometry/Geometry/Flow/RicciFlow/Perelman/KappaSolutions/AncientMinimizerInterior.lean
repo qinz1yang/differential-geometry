@@ -5,7 +5,7 @@ import DifferentialGeometry.Topology.Manifold.CurveIntervalExtension
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Filter MeasureTheory Set
 open DifferentialGeometry.CheegerGromovCompactness CanonicalNeighborhood
@@ -78,12 +78,12 @@ theorem exists_lRegularizedMin_contMDiffOn_one_regularizedGeodesicOn_of_ancient
   exact ⟨gamma, m, t, p, u, hc1, hgeo, hgamma, hga, hgb, ht, ht0, htl,
     hsrc, hrep, hint, heq, hmin⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Filter MeasureTheory Set
 open DifferentialGeometry.CheegerGromovCompactness CanonicalNeighborhood
@@ -135,6 +135,6 @@ theorem exists_lRegularizedMin_contMDiff_one_regularizedGeodesicOn_of_ancient
   rw [hact]
   exact hmin delta hd hda hdb
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

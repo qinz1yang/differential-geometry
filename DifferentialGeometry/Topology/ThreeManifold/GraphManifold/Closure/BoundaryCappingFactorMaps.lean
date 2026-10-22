@@ -5,23 +5,18 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.PlugCom
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FibreMarkedRestoration
 import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Collar
 
-/-!
-The original positive-height boundary collar provides a real interior point of the left factor.
-Its image in the same capped torus quotient avoids all closed cap balls, including their boundary.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert
-open GC.Endpoint.CompactCarrier GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry.Topology.ThreeManifold.CompactCarrier DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.RelativeSphereCapping
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RelativeSphereCapping
 
 variable (C1 C2 S : CompactCarrier.{u})
   (hC1 : C1.kind = .withBoundary) (hC2 : C2.kind = .withBoundary)
@@ -45,12 +40,12 @@ local notation "core" => boundaryCappingCore C1 C2 S hC1 hC2 hS B ht K E1 f hr0 
 local notation "cap" => boundaryCappingCap C1 C2 S hC1 hS B ht K E1 f hr1
 
 def boundaryCappingFactorLeftPoint : C1.Carrier :=
-  E1.collar 0 (torusBase, halfPoint (1 / 2) (by norm_num))
+  E1.collar 0 (torusBase, halfSpacePoint (1 / 2) (by norm_num))
 
 omit [Nonempty C1.Carrier] in
 theorem boundaryCappingFactorLeftPoint_interior :
     C1.model.IsInteriorPoint (boundaryCappingFactorLeftPoint C1 E1) := by
-  let p : Torus × EuclideanHalfSpace 1 := (torusBase, halfPoint (1 / 2) (by norm_num))
+  let p : Torus × EuclideanHalfSpace 1 := (torusBase, halfSpacePoint (1 / 2) (by norm_num))
   have hp : p ∈ (E1.collar 0).source := by
     rw [E1.source_eq]
     change (1 / 2 : ℝ) < 1
@@ -93,9 +88,9 @@ theorem boundaryCappingFactorLeftPoint_avoidsClosedCaps :
   boundaryCappingLeftInterior_avoidsClosedCaps C1 C2 S hC1 hC2 hS B ht K E1 f hr0 hr1
     (boundaryCappingFactorLeftPoint C1 E1) (boundaryCappingFactorLeftPoint_interior C1 E1)
 
-end GC.GraphManifold.RelativeSphereCapping
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RelativeSphereCapping
 
-namespace GC.Seifert.ElementaryPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
 
 variable {W : CompactCarrier.{u}} (E : ElementaryPresentation W)
   {j : Fin E.toTorus.pairing.count} {b : Bool} (h : E.IsSplitSeam j b)
@@ -112,11 +107,9 @@ variable {W : CompactCarrier.{u}} (E : ElementaryPresentation W)
     (PlaneLift.{u} × Circle) M.Carrier ∞)
   (h3 : {p : PlaneLift.{u} × Circle | ‖p.1.down‖ ≤ 3} ⊆ φ.source)
 
-
 variable (g : solidSet.{u} ≃ₘ⟮𝓡∂ 3, (E.plugComponentCapCarrier h hlin d hs hI heq hc hn hρ hρ1
   havρ i).model⟯ (E.plugComponentCapCarrier h hlin d hs hI heq hc hn hρ hρ1 havρ i).Carrier) (ε :
   Bool)
-
 
 include h3 g in
 theorem exists_restoredPlugCapBallChart :
@@ -167,4 +160,4 @@ theorem exists_restoredPlugCapBallChart :
     rw [hnorm] at hn0
     norm_num at hn0
 
-end GC.Seifert.ElementaryPresentation
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation

@@ -5,7 +5,6 @@ import Mathlib.MeasureTheory.Integral.Prod
 
 noncomputable section
 
-
 open Set MeasureTheory Filter intervalIntegral
 open scoped Topology ContDiff
 

@@ -2,10 +2,9 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Regu
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Minimizer.CompleteManifoldExistence
 import DifferentialGeometry.Bundle.FiberBundleHausdorff
 
-
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Set
 open DifferentialGeometry.Geometry.Curvature
@@ -109,4 +108,4 @@ theorem exists_lMinimizingVector_curvatureNormalizedSolution_redLength_upper_sup
   exact ⟨P, Omega, hOmega, hsegment, hPsm, hDP, hON,
     U, hUopen, hyU, phi, hphism, hcontact, hupper, hgrad, htrace⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

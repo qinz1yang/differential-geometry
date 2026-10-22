@@ -1,18 +1,5 @@
 import DifferentialGeometry.Geometry.Analytic.ChartIndependenceF3A
 
-/-!
-# F3-a：analytic metric 的 Christoffel 系数 analytic（O-MY-F3A G2b，后缀 `_F3A`）
-
-R8-AR 的 analytic `Γ` 来源链（ANDIG §D(5)(ii) 的核对）：
-`IsAnalyticMetricOn_F3A`（chart 系数 analytic）
-→ Gram 矩阵 `metricGram_F3A` 的 entries analytic、`det ≠ 0`（`G` 正定 + `D(e.symm)` 单射）
-→ 逆矩阵 entries analytic（`Matrix.inv_def` = `Ring.inverse det • adjugate`；`det`/`adjugate` 是
-  entries 的多项式）
-→ `AnalyticOnNhd.fderiv` 给系数的偏导 analytic
-→ `christoffel_F3A G e b i j k` 在 `e '' (P ∩ e.source)` 上 `AnalyticOnNhd`。
-与树里 `chartChristoffel`（`extChartAt` 版）的对齐见 `ChristoffelBridgeF3A.lean`。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -26,14 +13,12 @@ section Matrix
 
 variable {E ι : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Fintype ι] [DecidableEq ι]
 
-/-- entries 解析 ⇒ `det` 解析（`Matrix.det_apply'`：entries 的多项式）。 -/
 theorem analyticAt_det_F3A {A : E → Matrix ι ι ℝ} {y : E}
     (h : ∀ i j, AnalyticAt ℝ (fun z => A z i j) y) : AnalyticAt ℝ (fun z => (A z).det) y := by
   simp_rw [Matrix.det_apply']
   exact Finset.analyticAt_fun_sum _ fun σ _ =>
     analyticAt_const.mul (Finset.analyticAt_fun_prod _ fun i _ => h (σ i) i)
 
-/-- entries 解析、`det ≠ 0` ⇒ 逆矩阵 entries 解析（`A⁻¹ = Ring.inverse det • adjugate`）。 -/
 theorem analyticAt_inv_apply_F3A {A : E → Matrix ι ι ℝ} {y : E}
     (h : ∀ i j, AnalyticAt ℝ (fun z => A z i j) y) (hdet : (A y).det ≠ 0) (k l : ι) :
     AnalyticAt ℝ (fun z => (A z)⁻¹ k l) y := by
@@ -60,14 +45,10 @@ section Christoffel
 variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace M]
   [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-/-- chart `e` 中、相对 basis `b` 的 Gram 矩阵 `g_{ij}(y) = metricCoeff_F3A G e (b i) (b j) y`。 -/
 def metricGram_F3A {ι : Type*} (G : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (e : OpenPartialHomeomorph M E) (b : Module.Basis ι ℝ E) (y : E) : Matrix ι ι ℝ :=
   Matrix.of fun i j => metricCoeff_F3A G e (b i) (b j) y
 
-/-- chart `e` 中、相对 basis `b` 的第二类 Christoffel 系数
-`Γ^k_{ij} = ½ ∑_l g^{kl} (∂_i g_{lj} + ∂_j g_{li} − ∂_l g_{ij})`（`∂_i = fderiv · · (b i)`；
-与树里 `chartChristoffel` 同一公式）。 -/
 def christoffel_F3A {ι : Type*} [Fintype ι] [DecidableEq ι]
     (G : SmoothRiemannianMetric 𝓘(ℝ, E) M) (e : OpenPartialHomeomorph M E)
     (b : Module.Basis ι ℝ E) (i j k : ι) (y : E) : ℝ :=
@@ -77,7 +58,6 @@ def christoffel_F3A {ι : Type*} [Fintype ι] [DecidableEq ι]
       fderiv ℝ (metricCoeff_F3A G e (b i) (b j)) y (b l))
 
 omit [IsManifold 𝓘(ℝ, E) ∞ M] in
-/-- maximal `C^∞` atlas 的 chart：`D(e.symm)_y` 在 `y ∈ e.target` 单射。 -/
 theorem mfderiv_symm_injective_F3A {e : OpenPartialHomeomorph M E}
     (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, E) ∞ M) {y : E} (hy : y ∈ e.target) :
     Function.Injective (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) e.symm y) := by
@@ -87,7 +67,6 @@ theorem mfderiv_symm_injective_F3A {e : OpenPartialHomeomorph M E}
       fun z hz => (mdifferentiableAt_symm_of_mem_maximalAtlas he1 hz).mdifferentiableWithinAt⟩
   exact hmd.symm.mfderiv_injective hy
 
-/-- Gram 矩阵在 `e.target` 上可逆（`G` 正定、`D(e.symm)` 单射）。 -/
 theorem metricGram_F3A_det_ne_zero {ι : Type*} [Fintype ι] [DecidableEq ι]
     (G : SmoothRiemannianMetric 𝓘(ℝ, E) M) {e : OpenPartialHomeomorph M E}
     (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, E) ∞ M) (b : Module.Basis ι ℝ E) {y : E}
@@ -113,8 +92,6 @@ theorem metricGram_F3A_det_ne_zero {ι : Type*} [Fintype ι] [DecidableEq ι]
   rw [hquad, hMv, dotProduct_zero] at hpos
   exact lt_irrefl 0 hpos
 
-/-- **analytic Γ**：`G` 在 `P`（开）上对 compatible atlas `𝒜` 解析 ⇒ 每个 chart `e ∈ 𝒜` 中
-Christoffel 系数在 `e '' (P ∩ e.source)` 上 `AnalyticOnNhd`。 -/
 theorem IsAnalyticMetricOn_F3A.analyticOnNhd_christoffel {ι : Type*} [Fintype ι] [DecidableEq ι]
     {𝒜 : Set (OpenPartialHomeomorph M E)} {P : Set M} {G : SmoothRiemannianMetric 𝓘(ℝ, E) M}
     (hG : IsAnalyticMetricOn_F3A 𝒜 P G) (hP : IsOpen P)
@@ -138,7 +115,6 @@ theorem IsAnalyticMetricOn_F3A.analyticOnNhd_christoffel {ι : Type*} [Fintype �
   refine analyticAt_const.mul (Finset.analyticAt_fun_sum _ fun l _ => (hinv l).mul ?_)
   exact ((hD _ _ _ y hy).add (hD _ _ _ y hy)).sub (hD _ _ _ y hy)
 
-/-- compatible atlas 版（`h𝒜` 取自 `IsAnalyticCompatibleAtlas_F3A.mem_maximalAtlas`）。 -/
 theorem IsAnalyticCompatibleAtlas_F3A.analyticOnNhd_christoffel {ι : Type*} [Fintype ι]
     [DecidableEq ι] {𝒜 : Set (OpenPartialHomeomorph M E)} {P : Set M}
     (h : IsAnalyticCompatibleAtlas_F3A P 𝒜) (hP : IsOpen P)

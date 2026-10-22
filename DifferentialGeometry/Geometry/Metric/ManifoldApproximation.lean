@@ -3,15 +3,6 @@ import DifferentialGeometry.Analysis.Calculus.Retraction.Approximation
 import DifferentialGeometry.Geometry.Measure.Area.ManifoldLipschitz
 import Mathlib.Geometry.Manifold.SmoothApprox
 
-
-
-
-
-
-
-
-
-
 noncomputable section
 
 open Set Filter Function Manifold Bundle DifferentialGeometry
@@ -49,8 +40,6 @@ theorem exists_smooth_riemannian_approximation
       hw.contMDiff.contMDiffAt
   · intro x
     exact (hδr (u x) (w x) (hwu x)).2
-
-
 
 theorem exists_smooth_disk_approximation (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (u : C(closedDisk, M)) {ε : ℝ} (hε : 0 < ε) :

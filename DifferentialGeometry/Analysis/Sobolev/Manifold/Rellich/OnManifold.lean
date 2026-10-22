@@ -1,7 +1,6 @@
 import DifferentialGeometry.Analysis.Sobolev.Manifold.Rellich.Compactness
 import DifferentialGeometry.Analysis.Sobolev.Manifold.Measure.UniformChartComparison
 
-
 noncomputable section
 
 open MeasureTheory Set Filter Topology Bundle Manifold Function
@@ -599,7 +598,6 @@ end DifferentialGeometry
 
 noncomputable section
 
-
 namespace DifferentialGeometry
 namespace Analysis
 namespace Sobolev
@@ -1152,7 +1150,6 @@ private lemma exists_riemannianMeasure_limit_pou_mul
     rw [this, hx]
   rw [h_eLpFn_eq] at h_eLp_tendsto
   exact h_eLp_tendsto
-
 
 theorem rellich_kondrachov_chart_seq
     {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]

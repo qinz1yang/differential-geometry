@@ -2,43 +2,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6J10WireCeilP
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6J10WireStayProdP6JW
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6WindowScaleP6HS
 
-/-!
-# J10WIRE2 G1：链 2 塔层打包——FOOT3 `hstayΩ` ⇐ 塔层 `hstopE`（O-CH11-J10WIRE2，后缀 `_P6JW2`）
-
-J10WIRE G4 `ObservedHistory.hstopE_body_of_firstExit_P6JW` 只给单个 `k` 的体；本文件把它的 binder 族提升到
-FOOT3 `hstayΩ` 前缀那一层（`∀ ind c hc`、`Kh k = (F.tower.history (ind k)).rescale_P6N (c k)`，∀ᶠ k），
-并把 CXJD `hscale` 槽接 HSCALE `hscale_eventually_rescale_P6HS`（合同 `WindowNeckScaleBudget_P6HS` 显式）。
-* **G1a `hstopE_short_tower_P6JW2`**（PROVISIONAL）：短深度 `2·Ctime·Q_b·T ≤ 1`
-  （`Q_b := max (max (Cball r) 4) 1`）的塔层 `hstopE`。逐 `k` 实例化 G4（seed 半径 `1`、`ρ_b := r`、
-  `Cg := 4`、`hRy := hRdef`）；**内部付清**：`ℓ, K` 与三条数值（`crossSlab_numerics_P6JW` 取 `L/2`、
-  `D := r`）、`T ≤ (L/2)²`、`0 ≤ L`（`L → ∞`）、`hRa : 1 ≤ R·aSeed`（`R_k ≥ k+1`、`aSeed ≥ 1`）、
-  `aSeed < σ`（`haS`）、`hscale`（`hscale_eventually_rescale_P6HS`：`c_k·aSeed_k ≥ (k+1)/2 → ∞` 由
-  `k+1 ≤ c·Tn` 与 `aSeed = Tn − 1 ≥ 1` 付，`R_k → ∞` 由 `k+1 ≤ R_k` 付），`ε₀` = G4 的全局常数
-  （`rescale_P6N` 定义上保留 `modelAccuracy / modelOrder / modelRadius`，故 `hacc`、`hm`、`hDm` 各一条）。
-* **G1b `hstopE_tower_P6JW2`**（PROVISIONAL）：J10WIRE G2 `hstayΩ_of_hstop_P6JW` 的 binder `hstopE`
-  **逐字**（∀ T）。短深度由 G1a 付；深度 `1 < 2·Ctime·Q_b·T` 留显式残余 `hdeep`。
-* **G1 `hderivL_of_hgood_firstExit_tower_P6JW2`**（PROVISIONAL）：FOOT3 `hderivL` **逐字**，
-  `hstayΩ` 由 G1b 付。
-* **G1-short `hderivL_short_tower_P6JW2`**（PROVISIONAL，无 `hdeep`）：FOOT3 `hderivL` 限短深度。
-binder（塔层）：
-* `hfamT`（前缀 `∀ ind c hc … hradii` 之后，∃ 见证）：Hamilton–Ivey `a₀`（`hpin`，owner = K0 / pinching）、
-  records 族 `T₀`、`records`（参数 `qp.rescale_P6N c_k`）、`hOld`、`hcan`（owner = records / P6GEO）、
-  `T₀ ≤ aSeed`、端点距离有限 `hfin`（owner = selection），合同 `∀ᶠ k WindowNeckScaleBudget_P6HS`
-  （owner = selection / P6GEO records）。常数层：`0 ≤ C2`、`hDm`、`hacc ≤ ε₀`、`hm`、`hδlim`（HRECDELTA）。
-* `hballT`：端点球控制 `B_t(p′, r/√R_k)` 上 `R ≤ Cball(r)·R_k`（`t ↑ σ`）。**不能内部付**：hgood 的 spatial witness
-  只给 `B(z, R(z)^{-1/2})` 上的 `C2` 可比，前缀 `r` 任意 ⇒ 即 bounded-curvature-at-bounded-distance，等于 BCDT
-  terminal kernel 的结论本身（循环）。
-* `hdeep`（只在 G1b / G1）：`hstopE` 限 `1 < 2·Ctime·Q_b·T`（`Q_b` 随 `r`）。CXJD `hstep` 是
-  ODE ceiling 的本质限制（只用 `|∂ₜR| ≤ Ctime·R²` 时 backward blow-up 时间 `~ 1/(Ctime·Q_b·R)`）。
-  **repair target**：**SUPERSEDED（见 J10WIRE2 勘误：格点整球 anchor）**。旧句「（owner = FOOT4 G3
-  窗口适配）P6LS3 终端核 `∃ Bw` 可取 `6·Ctime·Q_b·Bw ≤ 1`；成立则 FOOT3 消费端（`T = 3·Bw`）只用
-  G1-short」作废；现 repair target = 格点 `s_j = t − j·β/R_k` 上的独立曲率 anchor（`hballT` 在格点时刻
-  成立）+ `hderivL_short_tower_P6JW2` 逐段 + FOOT4 `window_cover_P6F4`，owner = BCD 时间 bootstrap。
-非循环：只用前缀里的 `hgood`、`haS`、`hL`、`hRdef`、`hRr`、`hTc`、`hclock`、`hone`、`hsm`；不含 HU / hclosG /
-hscalU / CanonicalLateCore / hspine / `hderivKC` / 全局 `EventSlabsDerivative`；无 `qcap < R`、无
-`isTracedRegion` 前提。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -46,24 +9,18 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- **G1a（`_P6JW2`，PROVISIONAL：塔层 CXJD 族 `hfamT` + 端点球 `hballT` + 合同）**：短深度
-（`2·Ctime·Q_b·T ≤ 1`，`Q_b := max (max (Cball r) 4) 1`）的塔层 `hstopE`：
-`ObservedHistory.hstopE_body_of_firstExit_P6JW`（G4）
-在 `Kh k`、seed 半径 `1`、`ρ_b := r`、`Cg := 4` 处逐 `k` 实例化；数值 `ℓ, K` 由 `crossSlab_numerics_P6JW`
-（`L/2`、`D := r`）付，`hscale` 由 HSCALE `hscale_eventually_rescale_P6HS` 付（`hca`、`hRlim` 内部付），
-`hRa`、`haσ`、`T ≤ (L/2)²`、`0 ≤ L` 内部付。 -/
 theorem hstopE_short_tower_P6JW2 :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
-    ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+    ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
       {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {Cball : ℝ → ℝ} {qp : CutoffParameters},
     0 ≤ C2 → StandardCap.transitionEnd + 10 < qp.modelRadius → qp.modelAccuracy ≤ ε₀ →
     2 ≤ qp.modelOrder → Tendsto qp.delta atTop (𝓝 0) →
@@ -75,7 +32,7 @@ theorem hstopE_short_tower_P6JW2 :
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
@@ -128,7 +85,7 @@ theorem hstopE_short_tower_P6JW2 :
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
@@ -172,7 +129,7 @@ theorem hstopE_short_tower_P6JW2 :
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
@@ -286,12 +243,9 @@ theorem hstopE_short_tower_P6JW2 :
     (records k) (hOld k) (hcan k) hDm hacc hm hsck (hfin k) (i k) (hi k) p' q hq hcross
     (hbk p' q hq hcross)
 
-/-- **G1b（`_P6JW2`，PROVISIONAL：`hfamT` + `hballT` + 合同 + 深度残余 `hdeep`）**：J10WIRE G2
-`hstayΩ_of_hstop_P6JW` 的 binder `hstopE` **逐字**（∀ T）：短深度由 G1a 付，深度 `1 < 2·Ctime·Q_b·T`
-留显式残余 `hdeep`（repair target：P6LS3 终端核 ∃Bw 可取 `6·Ctime·Q_b·Bw ≤ 1` ⇒ FOOT3 消费端只用短深度）。 -/
 theorem hstopE_tower_P6JW2 :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
-    ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+    ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
       {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {Cball : ℝ → ℝ} {qp : CutoffParameters},
     0 ≤ C2 → StandardCap.transitionEnd + 10 < qp.modelRadius → qp.modelAccuracy ≤ ε₀ →
     2 ≤ qp.modelOrder → Tendsto qp.delta atTop (𝓝 0) →
@@ -303,7 +257,7 @@ theorem hstopE_tower_P6JW2 :
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
@@ -356,7 +310,7 @@ theorem hstopE_tower_P6JW2 :
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
@@ -401,7 +355,7 @@ theorem hstopE_tower_P6JW2 :
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
@@ -461,7 +415,7 @@ theorem hstopE_tower_P6JW2 :
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
@@ -519,12 +473,9 @@ theorem hstopE_tower_P6JW2 :
   · exact @hS P g F ε C1 C2 Ctime Cball qp hC2 hDm hacc hm hδlim hfamT hballT T r hT hr hs
   · exact hdeep T r hT hr hd
 
-/-- **G1（`_P6JW2`，PROVISIONAL：`hfamT` + `hballT` + 合同 + `hdeep`）**：FOOT3 G3
-`hderivL_of_hgood_P6F3` 的 `hstayΩ` 由塔层 `hstopE`（G1b）经 J10WIRE `hderivL_of_hgood_firstExit_P6JW`
-付清；结论 = FOOT3 `hderivL` **逐字**（`Cg := 4`、`Cder := Ctime`）。 -/
 theorem hderivL_of_hgood_firstExit_tower_P6JW2 :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
-    ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+    ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
       {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {Cball : ℝ → ℝ} {qp : CutoffParameters},
     0 ≤ C2 → StandardCap.transitionEnd + 10 < qp.modelRadius → qp.modelAccuracy ≤ ε₀ →
     2 ≤ qp.modelOrder → Tendsto qp.delta atTop (𝓝 0) →
@@ -536,7 +487,7 @@ theorem hderivL_of_hgood_firstExit_tower_P6JW2 :
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
@@ -589,7 +540,7 @@ theorem hderivL_of_hgood_firstExit_tower_P6JW2 :
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
@@ -634,7 +585,7 @@ theorem hderivL_of_hgood_firstExit_tower_P6JW2 :
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
@@ -694,7 +645,7 @@ theorem hderivL_of_hgood_firstExit_tower_P6JW2 :
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
@@ -750,12 +701,9 @@ theorem hderivL_of_hgood_firstExit_tower_P6JW2 :
   intro P g F ε C1 C2 Ctime Cball qp hC2 hDm hacc hm hδlim hfamT hballT hdeep
   exact hderivL_of_hgood_firstExit_P6JW (hV hC2 hDm hacc hm hδlim hfamT hballT hdeep)
 
-/-- **G1-short（`_P6JW2`，PROVISIONAL：`hfamT` + `hballT` + 合同；无深度残余）**：FOOT3 `hderivL`
-限短深度 `2·Ctime·Q_b·T ≤ 1`（其余逐字）。证明 = J10WIRE 索引桥 `stay_of_hstop_bridge_P6JW` + FOOT3
-单点核 `deriv_incoming_of_hgood_stay_P6F3`，在 G1a 上逐 `T` 复演 FOOT3 G3。 -/
 theorem hderivL_short_tower_P6JW2 :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
-    ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+    ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
       {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {Cball : ℝ → ℝ} {qp : CutoffParameters},
     0 ≤ C2 → StandardCap.transitionEnd + 10 < qp.modelRadius → qp.modelAccuracy ≤ ε₀ →
     2 ≤ qp.modelOrder → Tendsto qp.delta atTop (𝓝 0) →
@@ -767,7 +715,7 @@ theorem hderivL_short_tower_P6JW2 :
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
@@ -820,7 +768,7 @@ theorem hderivL_short_tower_P6JW2 :
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
@@ -864,7 +812,7 @@ theorem hderivL_short_tower_P6JW2 :
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
@@ -986,4 +934,4 @@ theorem hderivL_short_tower_P6JW2 :
         (BackwardPointTrace.singleton (Kh k) (i k).castSucc z) (i k).castSucc le_rfl le_rfl v hav
         hvt hlo hvm zz hzz)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

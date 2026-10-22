@@ -8,19 +8,17 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter Bundle Manifold MeasureTheory DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+  DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
   DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
   DifferentialGeometry.Geometry.Riemannian
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-/-- P1: a globally `C^1`, clipped path of length `< r` from `d(x,y) < r`
-(copy of `exists_global_seed_path_CX2` with `exists_lt_of_edistOf_lt`). -/
 theorem exists_clipped_path_S147 (P : OrientedThreeStage.{u}) (g : P.Metric)
     {x y : P.Carrier} {r : ℝ≥0∞} (h : riemannianEDistOf g x y < r) :
     ∃ γ : ℝ → P.Carrier, γ 0 = x ∧ γ 1 = y ∧
@@ -49,8 +47,6 @@ theorem exists_clipped_path_S147 (P : OrientedThreeStage.{u}) (g : P.Metric)
           hβ.mdifferentiableOn (by norm_num)
     exact heq.trans_lt hlen
 
-/-- Forward dual of `compact_backward_first_exit_CX2`: take the least time of the compact
-set `{R ≤ f}`; if control on `[a,v)` improves `f v` to `L < R`, the set is empty. -/
 theorem compact_forward_first_exit_S147 {a b : ℝ} {f : ℝ → ℝ≥0∞} {L R : ℝ≥0∞}
     (hcont : ContinuousOn f (Icc a b)) (hLR : L < R) (hinit : f a < R)
     (hboost : ∀ v ∈ Icc a b, (∀ w ∈ Ico a v, f w < R) → f v ≤ L) :
@@ -71,7 +67,6 @@ theorem compact_forward_first_exit_S147 {a b : ℝ} {f : ℝ → ℝ≥0∞} {L 
     exact (not_le_of_gt hw.2) (hmin ⟨⟨hw.1, hw.2.le.trans ht.1.2⟩, le_of_not_gt hbad⟩)
   exact (not_le_of_gt hLR) (ht.2.trans (hboost t ht.1 hbefore))
 
-/-- A `C^1` path of length `< R` stays in the `R`-ball around its initial point. -/
 theorem path_mem_ball_S147 {P : OrientedThreeStage.{u}} (g : P.Metric) {γ : ℝ → P.Carrier}
     (hγ : ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 γ) {R : ℝ}
     (hshort : metricPathELength g γ 0 1 < ENNReal.ofReal R) {z : ℝ} (hz : z ∈ Icc (0 : ℝ) 1) :
@@ -80,8 +75,6 @@ theorem path_mem_ball_S147 {P : OrientedThreeStage.{u}} (g : P.Metric) {γ : ℝ
     (hγ.contMDiffOn.mono (Icc_subset_Icc le_rfl hz.2))
   exact (hd.trans (metricPathELength_mono _ γ le_rfl hz.2)).trans_lt hshort
 
-/-- A path of `R`-ball-controlled curvature along the incoming slab: the flow length stays
-`≤ e^{9Kb(s-a)} ℓ` for all `t ∈ [a,s)` (forward first exit + `pathLength_exp_CX2`). -/
 theorem slab_path_length_S147 {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s)
     {Kb ℓ R : ℝ} (hK : 0 ≤ Kb) (hℓ : 0 ≤ ℓ)
     (hroom : Real.exp (9 * Kb * (s - a)) * ℓ < R)
@@ -141,9 +134,6 @@ theorem slab_path_length_S147 {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.In
   exact hboost t ⟨ht.1, le_rfl⟩ (fun w hw =>
     compact_forward_first_exit_S147 hc hLR hinit hboost w ⟨hw.1, hw.2.le⟩)
 
-/-- G1 (frozen `[FROZEN] CH12-S137 slab_forward`, = S140 G1b): forward slab length lemma.
-A point `w` within `ℓ` of `u` at time `a`, with a curvature tube `Kb` on the moving `R`-balls
-around `u`, is terminal regular, and `d_term(u,w) ≤ e^{9Kb(s-a)} ℓ`. -/
 theorem slab_forward_ball_S147 {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s)
     (L : G.TerminalLimitMetric) {u w : P.Carrier} {Kb ℓ R : ℝ} (hK : 0 ≤ Kb) (hℓ : 0 ≤ ℓ)
     (hroom : Real.exp (9 * Kb * (s - a)) * ℓ < R)
@@ -163,7 +153,6 @@ theorem slab_forward_ball_S147 {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.I
     rw [lt_div_iff₀ hcpos] at hρR
     simpa only [mul_comm] using hρR
   have hR : 0 < R := (mul_nonneg hcpos.le hρ0).trans_lt hρroom
-  -- every point of `U = B_a(u, ρ)` has controlled curvature up to time `s`
   have key : ∀ y ∈ riemannianBallOf (G.flow.base.metric a) u ρ, ∀ t ∈ Ico a s,
       Real.sqrt (normSq0S (G.flow.base.metric t) y 4 (G.flow.base.rm04 t y)) ≤ Kb := by
     intro y hy t ht
@@ -213,4 +202,4 @@ theorem slab_forward_ball_S147 {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.I
         rw [L.extendedMetric_terminal]
     _ ≤ _ := hterm
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

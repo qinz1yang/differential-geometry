@@ -1,19 +1,6 @@
 import DifferentialGeometry.Analysis.ODE.GeodesicLimits.MetricChristoffel
 import DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.CoerciveBilinearInverse
 
-/-!
-# Consumer of CM4.a/CM4.c: geodesics of metrics `C¹`-close to Euclidean converge to straight lines
-
-On a finite-dimensional real inner product space `F`, let chart metrics `b i` converge in `C¹` on
-compact sets to the Euclidean metric `innerSL ℝ`. Then
-
-* `tendstoUniformlyOn_line_of_metric_tendsto_euclidean` (CM4.c): every sequence of `b i`-geodesics with
-  initial data `(x i, v i) → (x, v)` converges uniformly on `[0,T]`, with velocities, to the straight
-  line `t ↦ x + t • v`;
-* `exists_C1_subseq_line_limit_of_metric_tendsto_euclidean` (CM4.a): geodesics staying in a compact set
-  with bounded speed have a subsequence converging in `C¹` to a curve with zero acceleration.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -29,7 +16,6 @@ omit [FiniteDimensional ℝ F] in
 theorem isCoercive_innerSL : IsCoercive (innerSL ℝ : F →L[ℝ] F →L[ℝ] ℝ) :=
   ⟨1, one_pos, fun u => by rw [one_mul, innerSL_apply_apply, real_inner_self_eq_norm_mul_norm]⟩
 
-/-- The Christoffel operator of the Euclidean metric vanishes. -/
 theorem raisedKoszulOp_innerSL_fderiv_const (x : F) :
     raisedKoszulOp (innerSL ℝ : F →L[ℝ] F →L[ℝ] ℝ)
       (fderiv ℝ (fun _ : F => (innerSL ℝ : F →L[ℝ] F →L[ℝ] ℝ)) x) = 0 := by
@@ -40,7 +26,6 @@ theorem raisedKoszulOp_innerSL_fderiv_const (x : F) :
   ext w
   simp [koszulCov]
 
-/-- **Straight lines as limits (CM4.c).** -/
 theorem tendstoUniformlyOn_line_of_metric_tendsto_euclidean
     (b : ℕ → F → F →L[ℝ] F →L[ℝ] ℝ) (hb : ∀ i, ContDiff ℝ 1 (b i))
     (hconv : ∀ C : Set F, IsCompact C → MapCPConvergenceOn C 1 b (fun _ => innerSL ℝ))
@@ -64,7 +49,6 @@ theorem tendstoUniformlyOn_line_of_metric_tendsto_euclidean
     (fun C hC _ => hconv C hC) (fun t => x + t • v) (fun _ => v) (fun _ _ => mem_univ _)
     hc hc' γ γ' hvel hacc (by simpa using h0) h0'
 
-/-- **Zero-acceleration limits (CM4.a).** -/
 theorem exists_C1_subseq_line_limit_of_metric_tendsto_euclidean
     (b : ℕ → F → F →L[ℝ] F →L[ℝ] ℝ) (hb : ∀ i, ContDiff ℝ 1 (b i))
     {K : Set F} (hK : IsCompact K) (hconv : MapCPConvergenceOn K 1 b (fun _ => innerSL ℝ))

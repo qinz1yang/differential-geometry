@@ -1,20 +1,16 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FibrePairing
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CollarGermAdapter
 
-/-!
-# Actual retained signed seams and quotient differentials after fibre excision
--/
-
 set_option autoImplicit false
 
 noncomputable section
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.RawGraphPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RawGraphPresentation
 
 variable {W : CompactCarrier.{u}} (G : RawGraphPresentation W)
 variable (φ : PartialDiffeomorph (𝓘(ℝ, ℂ).prod (𝓡 1)) G.cutCarrier.model
@@ -75,7 +71,7 @@ private theorem shrunkSigned_positive (j : Fin G.pairing.count) (t : Torus)
     (s : ℝ) (hs : 0 ≤ s) (hs1 : s < 1) :
     shrinkSignedCollar hδ (G.seam j) (t, s) =
       G.reconstruction (G.pairing.quotientMap (G.pairing.rightCollar j
-        (G.pairing.matching j t, halfSpaceScale hδ (halfPoint s hs)))) := by
+        (G.pairing.matching j t, halfSpaceScale hδ (halfSpacePoint s hs)))) := by
   rw [shrinkSignedCollar_apply, halfSpaceScale_halfPoint]
   exact G.seam_positive j t (δ * s) (mul_nonneg hδ.le hs) (by nlinarith)
 
@@ -84,10 +80,10 @@ private theorem shrunkSigned_negative (j : Fin G.pairing.count) (t : Torus)
     (s : ℝ) (hs : s ≤ 0) (hs1 : -1 < s) :
     shrinkSignedCollar hδ (G.seam j) (t, s) =
       G.reconstruction (G.pairing.quotientMap (G.pairing.leftCollar j
-        (t, halfSpaceScale hδ (halfPoint (-s) (neg_nonneg.mpr hs))))) := by
+        (t, halfSpaceScale hδ (halfSpacePoint (-s) (neg_nonneg.mpr hs))))) := by
   rw [shrinkSignedCollar_apply, halfSpaceScale_halfPoint]
-  have he : halfPoint (δ * -s) (mul_nonneg hδ.le (neg_nonneg.mpr hs)) =
-      halfPoint (-(δ * s)) (neg_nonneg.mpr (mul_nonpos_of_nonneg_of_nonpos hδ.le hs)) := by
+  have he : halfSpacePoint (δ * -s) (mul_nonneg hδ.le (neg_nonneg.mpr hs)) =
+      halfSpacePoint (-(δ * s)) (neg_nonneg.mpr (mul_nonpos_of_nonneg_of_nonpos hδ.le hs)) := by
     congr 1
     ring
   rw [he]
@@ -114,7 +110,7 @@ private theorem retainedSigned_map_source (j : Fin G.pairing.count)
   change -1 < s ∧ s < 1 at hp
   by_cases hs : 0 ≤ s
   · rw [G.shrunkSigned_positive hδ hδ1 j t s hs hp.2]
-    have hz : (G.pairing.matching j t, halfPoint s hs) ∈ halfCollarSource := hp.2
+    have hz : (G.pairing.matching j t, halfSpacePoint s hs) ∈ halfCollarSource := hp.2
     have hsrc := shrinkHalfCollar_source hδ hδ1 (G.pairing.right_source j)
     have ho := hright j ((shrinkHalfCollar hδ (G.pairing.rightCollar j)).map_source
       (by rw [hsrc]; exact hz))
@@ -122,7 +118,7 @@ private theorem retainedSigned_map_source (j : Fin G.pairing.count)
     exact (not_congr (G.fibreClosedAmbient_mem_iff φ h3 hI _)).mpr ho
   · have hs' : s ≤ 0 := (lt_of_not_ge hs).le
     rw [G.shrunkSigned_negative hδ hδ1 j t s hs' hp.1]
-    have hz : (t, halfPoint (-s) (neg_nonneg.mpr hs')) ∈ halfCollarSource := by
+    have hz : (t, halfSpacePoint (-s) (neg_nonneg.mpr hs')) ∈ halfCollarSource := by
       change -s < 1
       linarith
     have hsrc := shrinkHalfCollar_source hδ hδ1 (G.pairing.left_source j)
@@ -293,7 +289,6 @@ variable (hηor : ∀ x, Orientation.map (Fin 3)
   (L.orientation.orientation x) = W.orientation.orientation (η x))
 variable (hO_L : ∀ x, x ∈ O_L.source → η (O_L x) = x)
 
-
 variable (ρ : (G.fibreRetainedPairing φ h3 hI K ι hι hrange hsm hbij ho O hO
       hδ hδ1 hleft hright).QuotientSpace ≃ₜ L.Carrier)
 variable (hρ : ∀ x : K.Carrier,
@@ -314,14 +309,14 @@ theorem fibreRetainedSeam_positive (j : Fin G.pairing.count) (t : Torus)
       ρ ((G.fibreRetainedPairing φ h3 hI K ι hι hrange hsm hbij ho O hO
       hδ hδ1 hleft hright).quotientMap
         ((G.fibreRetainedPairing φ h3 hI K ι hι hrange hsm hbij ho O hO
-      hδ hδ1 hleft hright).rightCollar j (G.pairing.matching j t, halfPoint s hs))) := by
+      hδ hδ1 hleft hright).rightCollar j (G.pairing.matching j t, halfSpacePoint s hs))) := by
   apply hη.isEmbedding.injective
   have hp : (t, s) ∈ signedCollarSource := ⟨by linarith, hs1⟩
   rw [G.fibreRetainedSeam_ambient φ h3 hI hδ hδ1 K O hOs hleft hright L O_L
     hO_Ls η hO_L j (t, s) hp]
   rw [G.shrunkSigned_positive hδ hδ1 j t s hs hs1, hρ]
   rw [G.fibreRetainedPairing_rightCollar φ h3 hI K ι hι hrange hsm hbij ho O hO
-    hδ hδ1 hleft hright j (G.pairing.matching j t, halfPoint s hs) hs1]
+    hδ hδ1 hleft hright j (G.pairing.matching j t, halfSpacePoint s hs) hs1]
 
 include hη hOs hO_Ls hO_L hρ in
 theorem fibreRetainedSeam_negative (j : Fin G.pairing.count) (t : Torus)
@@ -330,17 +325,17 @@ theorem fibreRetainedSeam_negative (j : Fin G.pairing.count) (t : Torus)
       ρ ((G.fibreRetainedPairing φ h3 hI K ι hι hrange hsm hbij ho O hO
       hδ hδ1 hleft hright).quotientMap
         ((G.fibreRetainedPairing φ h3 hI K ι hι hrange hsm hbij ho O hO
-      hδ hδ1 hleft hright).leftCollar j (t, halfPoint (-s) (neg_nonneg.mpr hs)))) := by
+      hδ hδ1 hleft hright).leftCollar j (t, halfSpacePoint (-s) (neg_nonneg.mpr hs)))) := by
   apply hη.isEmbedding.injective
   have hp : (t, s) ∈ signedCollarSource := ⟨hs1, by linarith⟩
   rw [G.fibreRetainedSeam_ambient φ h3 hI hδ hδ1 K O hOs hleft hright L O_L
     hO_Ls η hO_L j (t, s) hp]
   rw [G.shrunkSigned_negative hδ hδ1 j t s hs hs1, hρ]
-  have hh : (t, halfPoint (-s) (neg_nonneg.mpr hs)) ∈ halfCollarSource := by
+  have hh : (t, halfSpacePoint (-s) (neg_nonneg.mpr hs)) ∈ halfCollarSource := by
     change -s < 1
     linarith
   rw [G.fibreRetainedPairing_leftCollar φ h3 hI K ι hι hrange hsm hbij ho O hO
-    hδ hδ1 hleft hright j (t, halfPoint (-s) (neg_nonneg.mpr hs)) hh]
+    hδ hδ1 hleft hright j (t, halfSpacePoint (-s) (neg_nonneg.mpr hs)) hh]
 
 include hη hOs hO_Ls hO_L hρ in
 theorem fibreRetainedSeam_zero (j : Fin G.pairing.count) (t : Torus) :
@@ -351,7 +346,7 @@ theorem fibreRetainedSeam_zero (j : Fin G.pairing.count) (t : Torus) :
       hδ hδ1 hleft hright).leftParam j t)) := by
   have hp := G.fibreRetainedSeam_negative φ h3 hI hδ hδ1 K O hOs hleft hright L O_L
     hO_Ls ι hι hrange hsm hbij ho hO η hη hO_L ρ hρ j t 0 le_rfl (by norm_num)
-  have hz : halfPoint (-0) (neg_nonneg.mpr (le_refl (0 : ℝ))) = halfZero :=
+  have hz : halfSpacePoint (-0) (neg_nonneg.mpr (le_refl (0 : ℝ))) = halfZero :=
     halfPoint_eq_self halfZero _ (by change -(0 : ℝ) = 0; simp)
   rw [hz] at hp
   let P := G.fibreRetainedPairing φ h3 hI K ι hι hrange hsm hbij ho O hO
@@ -461,14 +456,14 @@ private theorem shrunkSigned_avoids_radiusTwo (j : Fin G.pairing.count)
   change -1 < s ∧ s < 1 at hp
   by_cases hs : 0 ≤ s
   · rw [G.shrunkSigned_positive hδ hδ1 j t s hs hp.2]
-    have hz : (G.pairing.matching j t, halfPoint s hs) ∈ halfCollarSource := hp.2
+    have hz : (G.pairing.matching j t, halfSpacePoint s hs) ∈ halfCollarSource := hp.2
     have hsrc := shrinkHalfCollar_source hδ hδ1 (G.pairing.right_source j)
     have ha := haR j ((shrinkHalfCollar hδ (G.pairing.rightCollar j)).map_source
       (by rw [hsrc]; exact hz))
     exact (not_congr (G.fibreRadiusTwoAmbient_mem_iff φ h3 hI _)).mpr ha
   · have hs' : s ≤ 0 := (lt_of_not_ge hs).le
     rw [G.shrunkSigned_negative hδ hδ1 j t s hs' hp.1]
-    have hz : (t, halfPoint (-s) (neg_nonneg.mpr hs')) ∈ halfCollarSource := by
+    have hz : (t, halfSpacePoint (-s) (neg_nonneg.mpr hs')) ∈ halfCollarSource := by
       change -s < 1
       linarith
     have hsrc := shrinkHalfCollar_source hδ hδ1 (G.pairing.left_source j)
@@ -510,4 +505,4 @@ theorem fibreRetainedSeam_disjoint_radial
     linarith
   exact G.shrunkSigned_avoids_radiusTwo φ h3 hI hδ hδ1 haL haR j (S.symm y) hs (he ▸ hm)
 
-end GC.GraphManifold.RawGraphPresentation
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RawGraphPresentation

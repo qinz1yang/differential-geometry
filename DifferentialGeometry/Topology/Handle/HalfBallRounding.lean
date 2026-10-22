@@ -170,7 +170,6 @@ noncomputable def halfBallCorner (r : ℝ) (v : sphere (0 : E) 1) :
 
 end PartialDiffeomorph
 
-
 namespace DifferentialGeometry.Topology.Handle
 
 noncomputable def halfBallRounding {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

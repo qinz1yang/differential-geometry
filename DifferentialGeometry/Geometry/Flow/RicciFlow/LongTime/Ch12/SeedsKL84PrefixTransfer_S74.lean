@@ -2,34 +2,24 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SeedsKL84Sub86
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.TraceRestrictionBack_CX2
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SeedsKL84Sub86RmBoundSlice_O22
 
-/-!
-# CH12-S74: static input (s2) on the slice's tower history over the whole earlier prefix
-
-`rm_bound_prefix_S74`: (b3) `|Rm| ≤ C·Mb` wherever `R ≤ Mb`, `1 ≤ Mb` on the same prefix.
-`canonical_prefix_S74`: `Hp.canonical` holds on `N.stageMetric (N.activeStage v) v` for every
-`v ≤ s.time` (R4 D-R4-5 (2)), `N := sliceTowerHistory_CX2 s`; obtained from the slice form
-`slice_canonical_S63` through the identification `s.history = N.restrict …`
-(`restrict_stageAt`, `restrict_sliceMetric`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
+  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
   DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
 variable {P : OrientedThreeStage.{u}} {g : P.Metric}
 
-theorem canonical_prefix_core_S74 {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ}
+theorem canonical_prefix_core_S74 {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ}
     (Hp : AnalyticSurgeryProfile F δ) (s : RegularSlice F.observation)
     (v : Icc (0 : ℝ) s.history.horizon) :
     ∀ x : ((sliceTowerHistory_CX2 s).stage ((sliceTowerHistory_CX2 s).activeStage
@@ -55,8 +45,7 @@ theorem canonical_prefix_core_S74 {F : GC.Interface.RawSurgery P g} {δ : ℝ �
       Nonempty (SpatialCanonicalWitness m Hp.epsilon Hp.C1 Hp.C2 x))
     (slice_canonical_S63 Hp s v)
 
-/-- (s2) on the tower history over the whole prefix `v ≤ s.time`. -/
-theorem canonical_prefix_S74 {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ}
+theorem canonical_prefix_S74 {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ}
     (Hp : AnalyticSurgeryProfile F δ) (s : RegularSlice F.observation)
     (v : Icc (0 : ℝ) (sliceTowerHistory_CX2 s).horizon) (hvs : (v : ℝ) ≤ s.time) :
     ∀ x : ((sliceTowerHistory_CX2 s).stage ((sliceTowerHistory_CX2 s).activeStage v)).Carrier,
@@ -68,8 +57,7 @@ theorem canonical_prefix_S74 {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ
   obtain ⟨v1, h0, h1⟩ := v
   exact canonical_prefix_core_S74 Hp s ⟨v1, h0, hvs⟩
 
-/-- (b3) on the tower history over the whole prefix `v ≤ s.time`, one constant `C` for all slices. -/
-theorem rm_bound_prefix_S74 {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ}
+theorem rm_bound_prefix_S74 {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ}
     (Hp : AnalyticSurgeryProfile F δ) :
     ∃ C : ℝ, 0 < C ∧ ∀ (s : RegularSlice F.observation)
       (v : Icc (0 : ℝ) (sliceTowerHistory_CX2 s).horizon), (v : ℝ) ≤ s.time →
@@ -97,4 +85,4 @@ theorem rm_bound_prefix_S74 {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ}
       Real.sqrt (normSq0S m x 4 (metricRm04At m x)) ≤ C * Mb)
     (hb s v' hvs)
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

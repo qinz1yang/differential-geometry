@@ -18,47 +18,21 @@ import DifferentialGeometry.Geometry.Operator.Laplacian.Pullback
 import DifferentialGeometry.Analysis.Integration.Measure.Pullback
 import DifferentialGeometry.Geometry.Operator.Pullback
 
-/-!
-# The limit of the potential gauge has curvature two
-
-Chapter 7, packet P8, surface lemma U1, route (a), step a5.2 (design D18 (v)–(vi), review 18 §5).
-
-* `scalar_eq_two_of_tracelessHess_eq_zero`: if `Δ_k f = R(k) − 2` and the traceless Hessian of `f`
-  vanishes, then `k` is a gradient shrinking soliton with potential `−f` and `σ = 2`, so the surface
-  classification `complete_surface_shrinker_compact_constant_scalar` gives `R(k) ≡ 2`.
-* `tracelessHess_eq_zero_of_limit`: along a sequence `k j → kInf` in the fixed-background `C²` sense
-  with mean-zero potentials, `∫ |M(k j, f j)|² → 0` forces `M(kInf, fInf) = 0`. The integrated
-  Bochner identity `∫ |M|² = ½ ∫ (Δf)² − ½ ∫ R |∇f|²` is passed to the limit with the volume
-  densities
-  `dμ_{k j} / dμ_{kInf} → 1`, the uniform convergence of the scalar curvature
-  (`exists_abs_metricScalarAt_sub_le`) and the strong `H¹` convergence of the potentials from
-  `tendsto_meanZero_poisson_of_metric_tendsto`.
-* `surfaceFlow_gauge_limit_round` (D18 (v)+(vi)): for the gauge `k t = ψ_t^* ĝ(t)` of the
-  normalized flow, whose velocity `(T* − t)⁻¹ ψ_t^* M` has all intrinsic derivatives decaying,
-  the integrable-velocity lemma `exists_metric_limit_of_exp_decay_velocity` is applied twice: in the
-  normalized time `s` on `[t₁, T)` and in `σ` with `t = t₀ + (t₁ − t₀) e^{−σ}` on `(t₀, t₁]`
-  (the gauge is smooth only on `(t₀, T)`). This gives a uniform lower bound and background bounds
-  against `g(0)` on `[t₀, T)` and a smooth limit `kInf` with rate `(T* − t)^β`. The pulled-back
-  potentials `f(t) ∘ ψ_t` solve `Δ_k f = R(k) − 2`, their traceless Hessians tend to `0` in `L²`,
-  so `tracelessHess_eq_zero_of_limit` and `scalar_eq_two_of_tracelessHess_eq_zero` give
-  `R(kInf) ≡ 2`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Analysis.Parabolic
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Perelman
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open DifferentialGeometry.Integral.Measure DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Integral.DivergenceTheorem
 open Bundle MeasureTheory Filter Topology Set
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.Geometry
+namespace DifferentialGeometry.Geometry
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [NeZero (Module.finrank ℝ E)]
@@ -930,7 +904,6 @@ theorem tracelessHess_eq_zero_of_limit (hdim : Module.finrank ℝ E = 2)
     continuous_const).1 hae
   intro x
   exact (normSq0S_eq_zero_iff (I := I) kInf x 2 _).1 (congrFun heq x)
-
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
   [T2Space M] [CompactSpace M] [ConnectedSpace M] in
@@ -1911,4 +1884,4 @@ theorem surfaceFlow_gauge_limit_round (hdim : Module.finrank ℝ E = 2)
   obtain ⟨B, -, hB⟩ := hbd q
   exact ⟨B, hB⟩
 
-end GC.Geometry
+end DifferentialGeometry.Geometry

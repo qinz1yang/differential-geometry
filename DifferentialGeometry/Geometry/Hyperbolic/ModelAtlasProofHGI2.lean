@@ -9,23 +9,6 @@ import DifferentialGeometry.Geometry.Curvature.Riemann.SectionalRestriction
 import DifferentialGeometry.Geometry.Thurston.Transport
 import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Scaling
 
-/-!
-# `ModelAtlas` proved: twin of the W8 skeleton `Hyperbolic/ModelAtlas.lean` (S-HG-INTAKE-2, `_HGI2`)
-
-The former `Hyperbolic/ModelAtlas.lean` declaration `has_hyperbolic_atlas_of_curvature_neg_one`
-has been removed. This file is the donor file
-`Geometry/Hyperbolic/ModelAtlas.lean` of the branch `codex/della-mostow-smooth-adapter-20261004`
-(467465bc6c), byte for byte, with two kinds of edits:
-
-* one extra `import` of the canonical model-atlas module;
-* the three declarations the tracked file also declares carry the suffix `_HGI2`:
-  `has_hyperbolic_atlas_of_curvature_neg_one_HGI2`, `hyperbolicGeometricStructure_HGI2`,
-  `hyperbolicGeometricStructure_HGI2_model`.
-
-The other donor declarations (`has_hyperbolic_atlas_scaleMetric`, …) keep their names.  The explicit original contract below checks the proved local atlas without referring to the
-removed declaration.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -210,7 +193,7 @@ private theorem modelAtlas_of_curvature_neg_one_sigmaCompact
     (g : SmoothRiemannianMetric I₃ M)
     (hsec : ∀ q (v w : TangentSpace I₃ q), LinearIndependent ℝ ![v, w] →
       Riemannian.sectionalCurvature g q v w = -1) :
-    GC.Geometry.ModelAtlas g (Hyperboloid.riemannianMetric (E := E₃)) := by
+    DifferentialGeometry.Geometry.ModelAtlas g (Hyperboloid.riemannianMetric (E := E₃)) := by
   intro p
   obtain ⟨g', W, hg', hW, hpW, heq, _⟩ :=
     exists_riemannianMetricComplete_eqOn_of_isCompact g (isCompact_singleton (x := p))
@@ -231,7 +214,7 @@ private theorem has_hyperbolic_atlas_of_curvature_neg_one_sigmaCompact
     (g : SmoothRiemannianMetric I₃ M)
     (hsec : ∀ q (v w : TangentSpace I₃ q), LinearIndependent ℝ ![v, w] →
       Riemannian.sectionalCurvature g q v w = -1) :
-    GC.Geometry.HasThurstonAtlas g .hyperbolic := by
+    DifferentialGeometry.Geometry.HasThurstonAtlas g .hyperbolic := by
   intro x
   obtain ⟨φ, hx, hφ⟩ := modelAtlas_of_curvature_neg_one_sigmaCompact g hsec x
   obtain ⟨e, he, hmetric⟩ := Hyperboloid.hasThurstonAtlas_riemannianMetric (φ.symm x)
@@ -242,7 +225,7 @@ private theorem has_hyperbolic_atlas_of_curvature_neg_one_sigmaCompact
   have hφd : MDifferentiableAt I₃ I₃ φ (e p) := φ.mdifferentiableAt (by decide) hep
   change g.inner (φ (e p))
     (mfderiv I₃ I₃ (φ ∘ e) p v) (mfderiv I₃ I₃ (φ ∘ e) p w) =
-    GC.Geometry.coordinateInner .hyperbolic p
+    DifferentialGeometry.Geometry.coordinateInner .hyperbolic p
       (NormedSpace.fromTangentSpace (𝕜 := ℝ) p v) (NormedSpace.fromTangentSpace (𝕜 := ℝ) p w)
   rw [mfderiv_comp_apply p hφd hed, mfderiv_comp_apply p hφd hed,
     hφ (e p) hep]
@@ -265,7 +248,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace E₃ M] [IsManifold I₃
 theorem has_hyperbolic_atlas_of_curvature_neg_one_HGI2
     (g : SmoothRiemannianMetric I₃ M)
     (hcurvature : hasConstantSectionalCurvature g (-1)) :
-    GC.Geometry.HasThurstonAtlas g .hyperbolic := by
+    DifferentialGeometry.Geometry.HasThurstonAtlas g .hyperbolic := by
   intro x
   let U : TopologicalSpace.Opens M := ⟨(chartAt E₃ x).source, (chartAt E₃ x).open_source⟩
   let xU : U := ⟨x, mem_chart_source E₃ x⟩
@@ -300,7 +283,7 @@ theorem has_hyperbolic_atlas_of_curvature_neg_one_HGI2
     change g.inner (e p : M)
       (mfderiv I₃ I₃ ((Subtype.val : U → M) ∘ e) p v)
       (mfderiv I₃ I₃ ((Subtype.val : U → M) ∘ e) p w) =
-      GC.Geometry.coordinateInner .hyperbolic p
+      DifferentialGeometry.Geometry.coordinateInner .hyperbolic p
         (NormedSpace.fromTangentSpace (𝕜 := ℝ) p v) (NormedSpace.fromTangentSpace (𝕜 := ℝ) p w)
     rw [mfderiv_comp_apply p hjD heD, mfderiv_comp_apply p hjD heD,
       mfderiv_subtype_val_apply, mfderiv_subtype_val_apply]
@@ -323,7 +306,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace E₃ M] [IsManifold I₃
 theorem has_hyperbolic_atlas_scaleMetric
     (g : SmoothRiemannianMetric I₃ M) (κ : ℝ) (hκ : κ < 0)
     (hcurvature : hasConstantSectionalCurvature g κ) :
-    GC.Geometry.HasThurstonAtlas (scaleMetric (-κ) (neg_pos.mpr hκ) g) .hyperbolic := by
+    DifferentialGeometry.Geometry.HasThurstonAtlas (scaleMetric (-κ) (neg_pos.mpr hκ) g) .hyperbolic := by
   apply has_hyperbolic_atlas_of_curvature_neg_one_HGI2
   intro p v w hvw
   let U : TopologicalSpace.Opens M := ⟨(chartAt E₃ p).source, (chartAt E₃ p).open_source⟩
@@ -377,7 +360,7 @@ def hyperbolicGeometricStructure_HGI2
     (hcurvature : hasConstantSectionalCurvature g (-(1 / 4 : ℝ)))
     (hcomplete : RiemannianMetricComplete g)
     (hvolume : Integral.Measure.riemannianVolumeMeasure (𝓡 3) M g Set.univ < ⊤) :
-    GC.Geometry.GeometricStructure (𝓡 3) M where
+    DifferentialGeometry.Geometry.GeometricStructure (𝓡 3) M where
   model := .hyperbolic
   metric := scaleMetric (1 / 4 : ℝ) (by norm_num) g
   complete := hcomplete.scaleMetric _ (by norm_num)
@@ -407,14 +390,5 @@ namespace DifferentialGeometry.Geometry.Hyperbolic
 universe u
 
 open scoped _root_.Manifold _root_.ContDiff
-
-/-- The proved local atlas satisfies the original contract without completeness or separation
-assumptions on the ambient manifold. -/
-example {M : Type u} [TopologicalSpace M]
-    [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [IsManifold (𝓡 3) ∞ M]
-    (g : SmoothRiemannianMetric (𝓡 3) M)
-    (hcurvature : hasConstantSectionalCurvature g (-1)) :
-    GC.Geometry.HasThurstonAtlas g .hyperbolic :=
-  has_hyperbolic_atlas_of_curvature_neg_one_HGI2 g hcurvature
 
 end DifferentialGeometry.Geometry.Hyperbolic

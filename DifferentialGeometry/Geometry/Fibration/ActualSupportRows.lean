@@ -2,29 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyBindin
 import DifferentialGeometry.Geometry.Metric.Approximation.EdgeBorderAdapters
 import DifferentialGeometry.Geometry.Metric.WeakEdgeLocalization
 
-/-!
-# FC18 (slim), FC14 and FC17 on the actual LC87 local chart family
-
-Blueprint `master207B.tex`: FC14 (`lem:fibration-weak-edge-domain`, B:839), FC17
-(`lem:fibration-padded-edge`, B:1139), FC18 (`prop:fibration-support-enclosures`, B:1199). The
-actual data are LC87's `LocalChartFamily` (`LocalExport/LocalChartFamily.lean`): one smooth
-`Λ`-Lipschitz scale `ρ`, the slim family (LC85 packets), the strong-edge family with ONE shared
-smoothing `F` of the distance to the closed weak edge set and an LC84 `EdgeChart` at every centre.
-
-* `fc18_slim_row` (FC18 (i)): the closed support of every actual slim cutoff lies in
-  `B̄(j, 910000Δρ(j)) ⊆ B(j, 950000Δρ(j)) ⊆ B(j, 10⁶Δρ(j))`, where `η_j` is smooth.
-* `fc14_row` (FC14): the weak-edge alternative for the actual normalized height
-  `v = F/ρ`; in case (i) every actual edge cutoff equals its coordinate factor `f(η_j/Δ)`.
-* `fc17_row` (FC17): at every actual strong-edge centre `j` the original composite
-  `Q = (u, h)` of KL (9.5) (LFR30's strip map of the centre's two KL maps) is pointed, has
-  `h ≥ 0`, distortion `≤ τΔ` on `B(j, 200Δ)` (normalized metric `d/ρ(j)`), covers the strip,
-  and EVERY point of the closed weak edge set in `B(j, 120Δ)` has `h < Δ/10` (even `≤ τΔ`).
-  Producer: LFR32 `coarse_border_of_physical_lipschitz_scale`.
-
-Deviation (FC18 (i)): the enclosure radius is LFR20's `0.91·10⁶Δ` (LC87 `tsupport_cutoff_subset`)
-instead of the blueprint's `901002Δ`; both lie strictly inside `950000Δ`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -32,7 +9,7 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Analysis
 
@@ -53,7 +30,6 @@ variable {X : Type u} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p}
   {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ} {σc μ b s b' s' ε γc βc : ℝ}
 
-/-- **FC18 (i)** on the actual slim family. -/
 theorem fc18_slim_row (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (hΔ : 0 < Δ) {j : X} (hj : j ∈ L.slim.centres) :
     tsupport (L.slim.cutoff j) ⊆ closedBall j (910000 * Δ * ρ j) ∧
@@ -74,8 +50,6 @@ theorem fc18_slim_row (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σ
   · have := mul_pos hΔ hrj
     nlinarith
 
-/-- The actual edge cutoff at `j` equals its coordinate factor `f(η_j/Δ)` wherever the actual
-normalized height `F/ρ` is at most `8Δ`. -/
 theorem EdgeFamily.cutoff_eq_coordinateProfile_of_le
     (F : EdgeFamily X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc) (hΔ : 0 < Δ) {j : X}
     (hj : j ∈ F.centres) {x : X} (hx : x ∈ ball j (100 * Δ * ρ j))
@@ -121,10 +95,6 @@ theorem EdgeFamily.cutoff_eq_coordinateProfile_of_le
   rw [Subtype.val_injective.extend_apply]
   simp only [hh, mul_one]
 
-/-- **FC14** on the actual edge family: for the ONE shared smoothing `F` (`(1+ε)`-Lipschitz,
-`ε ≤ 1`) and the actual scale, the weak-edge alternative holds on `D = B(p, Rρ(p))`; in case (i)
-every actual edge cutoff whose chart domain contains a point of `D` equals its coordinate factor
-there. -/
 theorem fc14_row (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (hΛ : 0 ≤ Λ) (hε : 0 ≤ ε) (hε1 : ε ≤ 1) {p q : X} {R : ℝ} (hR : 0 < R) (hΔR : 120 * R ≤ Δ)
     (hsmall : Δ * Λ ≤ 1 / 100) (hRsmall : R * Λ ≤ 1 / 4) (hq : q ∈ ball p (R * ρ p))
@@ -146,7 +116,7 @@ theorem fc14_row (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ 
     rwa [Real.coe_toNNReal _ hΛ]
   have hRsmall' : R * ((Real.toNNReal Λ : NNReal) : ℝ) ≤ 1 / 4 := by
     rwa [Real.coe_toNNReal _ hΛ]
-  rcases GC.MetricGeometry.weak_edge_quotient_alternative L.edge.lipschitz_smoothing
+  rcases DifferentialGeometry.MetricGeometry.weak_edge_quotient_alternative L.edge.lipschitz_smoothing
       L.lipschitz_scale hK L.edge.smoothing_nonneg hρ hR hΔR hsmall' hRsmall' hq hvq
       hnear with hlow | hhigh
   · left
@@ -155,11 +125,6 @@ theorem fc14_row (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ 
     exact L.edge.cutoff_eq_coordinateProfile_of_le hΔ hj hxj (by linarith [hlow x hx])
   · exact Or.inr hhigh
 
-/-- **FC17** on the actual edge family: at every strong-edge centre `j` the original composite
-`Q = (u, h)` of its two KL maps (normalized metric `d/ρ(j)`) is pointed, has `h ≥ 0`, distortion
-at most `τΔ` on `B(j, 200Δ)`, covers the strip `[-100Δ, 100Δ] × [0, 100Δ]` to error `τΔ`, and every
-point of the closed weak edge set `E'` (each point at its own scale) in `B(j, 120Δ)` has
-`h < Δ/10`; the parameter inequalities are those of LFR32. -/
 theorem fc17_row (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (hΛ : 0 ≤ Λ) {j : X} (hj : j ∈ L.edge.centres) {τ : ℝ} (hΔ : 1 ≤ Δ) (hτ : 0 < τ)
     (hτsmall : τ < 1 / 10000) (hscale : Λ < 1 / (1000000 * Δ))
@@ -179,7 +144,7 @@ theorem fc17_row (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ 
     rwa [Real.coe_toNNReal _ hΛ]
   have hend' : ((Real.toNNReal Λ : NNReal) : ℝ) < s' / (100000000 * Δ ^ 2) := by
     rwa [Real.coe_toNNReal _ hΛ]
-  have hcb := @GC.MetricGeometry.coarse_border_of_physical_lipschitz_scale X Y mX mY j q C b s hC
+  have hcb := @DifferentialGeometry.MetricGeometry.coarse_border_of_physical_lipschitz_scale X Y mX mY j q C b s hC
     Δ τ b' s' (Real.toNNReal Λ) ρ L.lipschitz_scale hρ F G hΔ hτ hτsmall hscale' hend'
     hb'domain hs'domain hb'error hs'error hsb' hss' hbs hlen.le
   dsimp only at hcb

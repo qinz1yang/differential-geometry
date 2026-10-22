@@ -1,28 +1,16 @@
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainCornerDescentAt3JN74
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageCornerRankPrimJN74
 
-/-!
-# Draft 74, the gate with `hdesc` and `hrank` produced from the endpoint primitives
-
-Lane S-JUNCTIONS (by S-JUNCTIONS5), G31 exit-3 copy of G29's consumer (suffix `_JN74`).
-`cornerRankDescended_of_prim_JN74` with `hKR` produced (`zeroFace_slim_relInt_at_JN74`) and `hdesc`
-produced (`cornerDescent_at3_JN74`, G27):
-
-* `closed_rows_gate_prim3_JN74`: `closed_rows_gate6d_JN74` whose residual inputs are the faces (g),
-  the rims (h) and the per-endpoint EDP05 primitives `hprim` (the data of
-  `exists_rims_of_faces3_JN74`, G26): `hdesc` and `hrank` are PRODUCED.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry GC.Endpoint GC.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Analysis
 open DifferentialGeometry.Topology.Manifold
-open GC.GraphManifold GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -41,7 +29,6 @@ variable (S : ClosedChainEZRowsSource_RGC K R M δ εr Λz) (B : ClosedBases74 S
   (hT : ClosedStrategyBelowV4 T (closedStrategyCompleteV4C (earlyDataSharedV4 K)))
   (hεr : εr < 1 / 2) (A : SmoothStageBases74 S) (hK : 5 ≤ K)
 
-/-- The rows of the gate with the exit `slimExitAt3_OCL`. -/
 abbrev rows3At_JN74 (hNb : T.Nb = maxNb_V4C) (hcw : T.cw = maxCw_V4C)
     (Htail : ClosedFdcFacts74 (S.goodCut_OCL B hT hεr)) :
     StageCutRows74 (S.stagesAtZ_OCL B hT hεr A).A (S.stagesAtZ_OCL B hT hεr A).cut :=
@@ -51,7 +38,6 @@ abbrev rows3At_JN74 (hNb : T.Nb = maxNb_V4C) (hcw : T.cw = maxCw_V4C)
     (S.finalExitAtZ_OCL B hT hNb hcw hεr A Htail
       (S.cut_M₃_eq_circleRegion_JN74 B hT hεr A (S.zsp02SmoothExit74 hεr) hNb hcw))
 
-/-- **The gate with `hdesc` and `hrank` produced from the endpoint primitives.** -/
 theorem closed_rows_gate_prim3_JN74 (hNb : T.Nb = maxNb_V4C) (hcw : T.cw = maxCw_V4C)
     (Htail : ClosedFdcFacts74 (S.goodCut_OCL B hT hεr))
     (faces : EDP05HorizontalExitU74 (S.stagesAtZ_OCL B hT hεr A)

@@ -13,8 +13,8 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.PDE.RicciFlow.Perelman
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Analysis.Calculus
 open scoped ContDiff _root_.Manifold _root_.Topology BigOperators
@@ -176,7 +176,6 @@ theorem eventually_integral_poleEndpoint_redLength_chart_laplacian_nonneg
     (fun i j p => chartDensityOnE (metric p.1) a p.2 *
       chartInvGramOnE (metric p.1) a i j p.2)
     hC (B) hB hcontact φ hφ hφc hφV hφn
-
 
 theorem eventually_exists_nhds_integral_poleEndpoint_redLength_chart_laplacian_nonneg
     (Phi : PointedCGHMaps Y P phi) (R : SmoothRiemannianMetric I P.M)

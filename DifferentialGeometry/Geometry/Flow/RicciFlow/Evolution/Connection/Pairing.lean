@@ -1,12 +1,13 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Connection.Components
-open DifferentialGeometry.PDE.RicciFlow
+
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle
 open scoped Manifold ContDiff BigOperators
@@ -222,4 +223,4 @@ theorem connectionVariationPairing_of_koszul
 
 end Components
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

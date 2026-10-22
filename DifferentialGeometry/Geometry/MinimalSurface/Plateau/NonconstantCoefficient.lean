@@ -2,8 +2,6 @@ import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskMetricCoefficien
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension
 import DifferentialGeometry.Geometry.Metric.ZeroDerivative
 
-
-
 noncomputable section
 
 open Set Bundle Manifold DifferentialGeometry
@@ -15,10 +13,6 @@ namespace DifferentialGeometry.Geometry
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
   [T3Space M]
-
-
-
-
 
 theorem SmoothDiskExtension.exists_pos_coefficient
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {u : C(closedDisk, M)} {U : ℂ → M}

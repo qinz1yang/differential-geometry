@@ -1,37 +1,15 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementarizeWiringRefinement
-
-/-!
-# `ElementarizeOnSubCollar` for orientable bases, and the Möbius branch
-
-Lane P1W (P1 wiring), tiers T3 and T4.
-
-T3. For a raw graph presentation all of whose pieces have orientable bases, the component
-refinements of `exists_componentRefinement_of_orientable` for one common `δ` (the minimum over the
-components, capped at `1`) form a `PieceRefinement` of `(G.toTorusPresentation.reparam id).shrink δ`
-(`exists_pieceRefinement_of_orientable`). So `elementarizeOnSubCollar_of_pieceRefinement` gives
-`ElementarizeOnSubCollar` when every base is orientable
-(`elementarizeOnSubCollar_of_orientable`), and every such presentation alone has the clause of
-`ElementarizeOnSubCollar` (`elementarizeOnSubCollar_rawGraph_of_orientable`, through the
-straightening `ElementaryPresentation.exists_transport_subCollar`).
-
-T4. The general statement is reduced to the pieces with a non-orientable base: if every component
-with a non-orientable base has component refinements of `(G.toTorusPresentation.reparam id).shrink
-δ` for all small `δ`, then `ElementarizeOnSubCollar` holds
-(`elementarizeOnSubCollar_of_nonorientable`). The hypothesis is about those components only; the
-orientable ones are discharged by T2.
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementarizeWiringRefinement
 
 set_option autoImplicit false
 
 noncomputable section
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert.Wiring
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.Wiring
 
 variable {W : CompactCarrier.{u}}
 
@@ -116,4 +94,4 @@ theorem elementarizeOnSubCollar_of_nonorientable
       exists_componentRefinement_of_orientable G i h.some
   exact ⟨_, δ, hδ, hδ1, hR⟩
 
-end GC.Seifert.Wiring
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.Wiring

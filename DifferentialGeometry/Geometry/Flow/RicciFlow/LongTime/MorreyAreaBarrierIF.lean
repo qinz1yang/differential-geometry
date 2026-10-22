@@ -3,42 +3,16 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ExteriorDiskBarrier
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MorreyAreaFlowAT
 import DifferentialGeometry.Analysis.ODE.AreaUpperBarrierOffCountableDV
 
-/-!
-# IMS09′ / IMS10′（Route W）：window 数据 ⇒ C¹ barrier；transport 数据 ⇒ 矛盾（O-IFACE G2）
-
-设计见 `docs/geometrization/chapter8/design-IFACE-K-transport-20261006.md` §A.4–A.5。
-
-* `exists_C1_barrier_of_window_IF`（IMS09′，t₀ ∉ E）：window 数据——event-free 开区间 `I ∋ t₀`、
-  固定流形 `M t₀` 上的 metric family `G`（`MetricFamilySmoothOn`，`G t₀ = postMetric O t₀`）、
-  ambient isotopy `Φ`（joint `C^∞`，`Φ t₀ = refl`）、以及**对每个 `t ∈ I` 存在**的 stage 识别
-  `ι : M t₀ ≃ₘ M t`（`G t = ι^* g(t)`、`ι ∘ Φ t ∘ γ_{t₀} = γ_t`、`ι ∘ Φ t` 保 region）——
-  加上 `t₀` 处的 conformal harmonic 光滑类盘 `u`（`A t₀ = Area u`）与导数界 `m − f < b`
-  ⇒ S-A10-DERIV G3alt 形状的 C¹ barrier。与 `exists_C1_barrier_of_transport_DV` 的区别：
-  这里 `ι` 只需在 `t ∈ I` 时存在（不要求对所有 `t` 的整体 diffeo 族——不同 stage 的
-  carrier 之间一般没有 diffeo），证明直接调用 DERIV 的固定流形版本
-  `SmoothDiskExtension.exists_C1_barrier_of_area_two_parameter_DV`。
-* `false_of_morreyAreaS_transport_IF`（IMS10′ 核心）：`A = morreyAreaS`（Route W 的 A′），
-  可数 event 集 `E`；HT-L（处处）+ HT-R（`E` 上）+ C¹ barrier（`E` 外）⇒ `False`。
-  证明：O-IFACE G1 的 `left_comparison_of_transport_IF` / `le_mul_of_smoothTransport_IF` +
-  S-A10-DERIV 的 `not_nonnegative_of_C1_majorants_off_countable_pi_shift_DV`。
-* Consumer：`morreyAreaS_barrier_of_window_IF`：`A = morreyAreaS`、`b = 3A/(4(t₀+c)) − π`，
-  `m − f` 的界取 S-A10-GAUSS / S-A10-BOUNDARY 的形状 `≤ 3A/(4(t₀+c)) − 2π + β`、`β < π`
-  （经 `lt_pi_shift_bound_of_estimate_DV`），恰好产出 `false_of_morreyAreaS_transport_IF` 的
-  `hbar` 子句。
-
-不引入新结构 / 新 Prop。
--/
-
 set_option autoImplicit false
 noncomputable section
 
 open Set Function Filter MeasureTheory
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.MinimalSurface
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Topology ContDiff Manifold
 
-namespace GC.LongTime
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -48,7 +22,6 @@ variable {P : OrientedThreeStage.{u}} {g : P.Metric} (O : ObservationTower P g)
   (W : (t : ℝ) → Set (postStage O t).Carrier) (T : ℝ)
   (γ : (t : ℝ) → T ≤ t → freeLoop (postStage O t).Carrier) (A : ℝ → ℝ)
 
-/-- IMS09′：window 数据（t₀ ∉ E）+ `t₀` 处的 conformal harmonic 光滑类盘 ⇒ C¹ barrier。 -/
 theorem exists_C1_barrier_of_window_IF {t₀ : ℝ} (ht₀ : T ≤ t₀)
     (hA_le : ∀ (t : ℝ) (ht : T ≤ t) (v : C(closedDisk, (postStage O t).Carrier)),
       DiskSmoothUpToBoundary (E := EuclideanSpace ℝ (Fin 3)) v →
@@ -108,8 +81,6 @@ theorem exists_C1_barrier_of_window_IF {t₀ : ℝ} (ht₀ : T ≤ t₀)
         rw [hGι]
         exact SmoothDiskExtension.area_comp_pullbackMetricCross_DV ι (postMetric O s) hw
 
-/-- IMS10′ 核心：`A = morreyAreaS`；HT-L（处处）+ HT-R（可数 event 集 `E` 上）+ `E` 外的
-C¹ barrier（`b = 3A/(4(t+c)) − π`）⇒ `False`。 -/
 theorem false_of_morreyAreaS_transport_IF (c : ℝ) (hT : 0 < T + c) (E : Set ℝ)
     (hE : E.Countable)
     (hL : ∀ (t₀ : ℝ) (ht₀ : T ≤ t₀), ∀ ε > (0 : ℝ), ∃ δ > (0 : ℝ),
@@ -170,9 +141,6 @@ variable {P : OrientedThreeStage.{u}} {g : P.Metric} (O : ObservationTower P g)
   (W : (t : ℝ) → Set (postStage O t).Carrier) (T : ℝ)
   (γ : (t : ℝ) → T ≤ t → freeLoop (postStage O t).Carrier)
 
-/-- Consumer：`A = morreyAreaS`，`b = 3A/(4(t₀+c)) − π`；`m − f` 的界取 S-A10-GAUSS/BOUNDARY 的
-形状（`≤ 3A/(4(t₀+c)) − 2π + β`，`β < π`）。结论恰为 `false_of_morreyAreaS_transport_IF` 的
-`hbar` 子句（在 `t₀` 处）。 -/
 theorem morreyAreaS_barrier_of_window_IF {t₀ : ℝ} (ht₀ : T ≤ t₀) (c β : ℝ)
     {I : Set ℝ} (hI : IsOpen I) (ht₀I : t₀ ∈ I)
     {G : ℝ → SmoothRiemannianMetric (𝓡 3) (postStage O t₀).Carrier}
@@ -210,4 +178,4 @@ theorem morreyAreaS_barrier_of_window_IF {t₀ : ℝ} (ht₀ : T ≤ t₀) (c β
 
 end Consumer
 
-end GC.LongTime
+end DifferentialGeometry.RicciFlow.LongTime

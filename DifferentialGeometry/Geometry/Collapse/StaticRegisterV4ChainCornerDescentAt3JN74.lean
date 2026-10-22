@@ -1,28 +1,16 @@
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainLocalFacesAssemble3JN74
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainGate6dJN74
 
-/-!
-# Draft 74, the corner descent `hdesc` at `D_R`
-
-Lane S-JUNCTIONS (by S-JUNCTIONS5), G31 exit-3 copy of G27 (suffix `_JN74`). The input
-`hdesc : ∀ e, CornerDescent74 faces.facts rims e` of the gate at `D_R` for the rows with exit
-`slimExitAt3_OCL`: for every
-endpoint `e`, `cornerDescent_ofFibreConst_JN74` (G18) with the whole-fibre patch
-`exists_cornerPatch_JN74` (G19), the fibre constancy of `T` (`cornerT_fibreConst_at_JN74`, G19) and
-of the face function of the label `F.horizontal e` (`hconstH_atExit3_JN74`, G24: zero faces and new
-slim ends), and a point of the rim fibre (every circle fibre is non-empty, G23).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry GC.Endpoint GC.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Analysis
 open DifferentialGeometry.Topology.Manifold
-open GC.GraphManifold GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -43,7 +31,6 @@ variable (S : ClosedChainEZRowsSource_RGC K R M δ εr Λz) (B : ClosedBases74 S
   (edge : EDP04WholeDiskExitU74 (S.stagesAtZ_OCL B hT hεr A))
   (final : FDC03ActualRemainderU74 (S.stagesAtZ_OCL B hT hεr A))
 
-/-- **`CornerDescent74` at every endpoint of `D_R`** (exit `slimExitAt3_OCL`). -/
 def cornerDescent_at3_JN74
     (Rw : StageCutRows74 (S.stagesAtZ_OCL B hT hεr A).A (S.stagesAtZ_OCL B hT hεr A).cut)
     (hRw : Rw = (S.stagesAtZ_OCL B hT hεr A).rows
@@ -64,9 +51,6 @@ def cornerDescent_at3_JN74
       obtain ⟨_, p, hp, rfl⟩ := Rw.fibre_nonempty_JN74 (G.rimBase e.1)
       exact ⟨p, hp⟩)
 
-/-- **FC39 gate 1A at `D_R`, seventh form**: `closed_rows_gate6d_JN74` with the corner descent
-`hdesc` produced; the residual inputs are the faces (g), the rims (h) and the corner rank data
-(i, `hrank`). -/
 theorem closed_rows_gate6e_JN74 (hNb : T.Nb = maxNb_V4C) (hcw : T.cw = maxCw_V4C)
     (Htail : ClosedFdcFacts74 (S.goodCut_OCL B hT hεr))
     (faces : EDP05HorizontalExitU74 (S.stagesAtZ_OCL B hT hεr A)

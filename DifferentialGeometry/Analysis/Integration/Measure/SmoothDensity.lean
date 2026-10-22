@@ -1,16 +1,12 @@
 import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
 import Mathlib.MeasureTheory.Integral.Bochner.Set
 
-
-
 noncomputable section
 
 open Set MeasureTheory
 open scoped Topology ContDiff
 
 namespace DifferentialGeometry.Analysis
-
-
 
 theorem exists_smooth_nonneg_density
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]

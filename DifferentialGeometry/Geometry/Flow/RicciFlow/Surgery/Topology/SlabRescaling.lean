@@ -8,7 +8,7 @@ open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.CheegerGromovCompactness
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage
 
 universe u
 variable {P : OrientedThreeStage.{u}}
@@ -224,4 +224,4 @@ def IncomingSlab.TerminalLimitMetric.rescale {a b : ℝ}
     (G.rescale_terminalRegularOpen μ hμ).symm ▸ old
   exact ⟨new.1, new.2⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage
+end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage

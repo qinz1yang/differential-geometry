@@ -1,20 +1,12 @@
 import DifferentialGeometry.Geometry.Metric.Approximation.SplittingRank
 
-/-!
-A metric approximation based at the endpoint of a half-ray excludes every positive Euclidean
-splitting at sufficiently small error. Opposite unit vectors in the proposed Euclidean factor
-would lift to two points almost one unit from the basepoint and almost two units apart, while
-their half-ray coordinates are almost equal. The finite rank-zero consumer uses the original
-rank tolerances and does not assert the existence of a geometric zero-model family.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Metric
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 universe u v
 
@@ -88,4 +80,4 @@ theorem splittingRank_zero_of_endpoint_ray {X : Type u} [mX : MetricSpace X]
   intro k hk hk3
   exact not_hasEuclideanSplitting_of_endpoint_ray F hδ (hβ k hk hk3) hk
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

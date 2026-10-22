@@ -1,24 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeChart
 import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
 
-/-!
-# The quantitative rank of an edge chart's collar pair (`(η, F/ρ)`, singular margin)
-
-Lane C14-FAM, register R8 of external review 48 (design `build-logs/resume/design-C14-FAM.md` (e)):
-TCP04 / EDP03 need a joint singular margin `> .9` of the SAME pair `J = (η_j, P/ρ)` (blueprint 207B,
-B:6938–6945: "least singular value greater than .95 in the point's own scale … leaving the asserted
-.9"; PBR01 PR26–28, B:10233). It is a LEMMA from the collar clause `EdgeChart.collar` (LFR38: the
-pair is adapted of quality `γ` to an actual `β`-Kleiner–Lott plane map, with long derivative tests),
-by the mechanism of TCP01's circle lower bound (`circleAdapted_gram_lower_KA2`): a coverage point of
-the plane map at distance `1000` in the direction `ξ`, a minimizing geodesic toward it, the test.
-
-* `EdgeChart.collar_lower_FAM`: at a collar point `x` (`|η(x)| ≤ 10Δ`, `Δ/10 ≤ F(x)/ρ(x) ≤ 10Δ`) and
-  every `y ∈ B(x, 100ρ(x))`, for every unit `ξ ∈ ℝ²` some `g`-unit `W` at `y` has
-  `‖ρ(x) DJ(y) W − ξ‖ < γ + β` (for `0 < γ ≤ 1/100`, `β ≤ 10⁻⁵`).
-* `EdgeChart.collar_singular_margin_FAM`: hence `⟨ρ(x) DJ(y) W, ξ⟩ > 1 − (γ + β) > 9/10`, i.e. the
-  least singular value of `ρ(x) DJ(y)` exceeds `9/10` (the adjoint has `‖(ρ(x)DJ(y))* ξ‖ > 9/10`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -27,7 +9,7 @@ open Bundle Filter Manifold Set Metric
 open scoped Topology ContDiff Manifold NNReal
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
-open GC.MetricGeometry DifferentialGeometry.Analysis
+open DifferentialGeometry.MetricGeometry DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -44,9 +26,6 @@ variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
-/-- **The collar lower bound** (R8): at a collar point `x` of an edge chart and at every
-`y ∈ B(x, 100ρ(x))`, every unit `ξ ∈ ℝ²` is reached within `γ + β` by `ρ(x) DJ(y) W` for a `g`-unit
-`W`, `J = (η, F/ρ)`. -/
 theorem EdgeChart.collar_lower_FAM {g : SmoothRiemannianMetric I M} {hEnorm : IsMetricNorm g}
     {Δ σ μ b γ β : ℝ} {A : Set M} {ρ F : M → ℝ}
     (c : EdgeChart g hEnorm Δ σ μ b γ β A ρ F) (hγ : 0 < γ) (hγ1 : γ ≤ 1 / 100)
@@ -58,7 +37,6 @@ theorem EdgeChart.collar_lower_FAM {g : SmoothRiemannianMetric I M} {hEnorm : Is
         ξ‖ < γ + β := by
   obtain ⟨hq, ⟨Φ, hΦ⟩, -, -, -, -, -, htest⟩ := c.collar x hx hη hF1 hF2
   have hρx : 0 < ρ x := lt_of_lt_of_le (by norm_num) hq.1
-  -- the plane map `f = Φ` of the rescaled metric `ρ(x)⁻¹ d`, its facts read off once
   let q₀ : WithLp 2 (ℝ × ℝ) := WithLp.toLp 2 ((0 : ℝ), (0 : ℝ))
   let f : M → WithLp 2 (ℝ × ℝ) := @KleinerLottApprox.toFun M (WithLp 2 (ℝ × ℝ))
     (mM.rescale (ρ x)⁻¹ (inv_pos.mpr hρx)) _ x q₀ β Φ
@@ -209,10 +187,6 @@ theorem EdgeChart.collar_lower_FAM {g : SmoothRiemannianMetric I M} {hEnorm : Is
             ξ‖ := norm_sub_le_norm_sub_add_norm_sub _ _ _
     _ < γ + β := add_lt_add_of_lt_of_le hT (hkey.trans hsmall)
 
-/-- **The joint singular margin of the collar pair** (R8; TCP04, EDP03): at a collar point `x` and
-every `y ∈ B(x, 100ρ(x))`, every unit `ξ ∈ ℝ²` has a `g`-unit `W` with
-`⟨ρ(x) DJ(y) W, ξ⟩ > 1 − (γ + β) > 9/10`; so the least singular value of `ρ(x) DJ(y)` exceeds
-`9/10`. -/
 theorem EdgeChart.collar_singular_margin_FAM {g : SmoothRiemannianMetric I M}
     {hEnorm : IsMetricNorm g} {Δ σ μ b γ β : ℝ} {A : Set M} {ρ F : M → ℝ}
     (c : EdgeChart g hEnorm Δ σ μ b γ β A ρ F) (hγ : 0 < γ) (hγ1 : γ ≤ 1 / 100)

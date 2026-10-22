@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.RicciTrace.Basic
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.RicciEndomorphism
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Calculus.Covariant
+
 open DifferentialGeometry.Geometry.Connection.Realization
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Curvature
@@ -34,10 +35,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
--- Local instance cache (same instance terms the elaborator would synthesize,
--- scoped to this file): `Tensor0SSpace s I x` takes `[IsManifold I 1 M]` as an
--- instance argument, and every tensor/tangent bundle instance re-synthesizes
--- the tangent total-space topology, so both are looked up on nearly every line.
 private local instance : IsManifold I 1 M := inferInstance
 private local instance : TopologicalSpace (TotalSpace E (TangentSpace I : M → Type _)) := inferInstance
 private local instance : Module ℝ E := inferInstance
@@ -46,9 +43,6 @@ private local instance : AddCommGroup E := inferInstance
 private local instance : SeminormedAddCommGroup E := inferInstance
 private local instance : NormedSpace ℝ E := inferInstance
 
--- Fibre instance cache: the tensor/tangent fibres and their continuous-linear-map
--- spaces are looked up on nearly every line of this file, and each lookup would
--- otherwise re-derive the same instance through the bundle hierarchy.
 private local instance (x : M) : TopologicalSpace (TangentSpace I x) := inferInstance
 private local instance (x : M) : AddCommGroup (TangentSpace I x) := instAddCommGroupTangentSpace I x
 private local instance (x : M) : NormedAddCommGroup (TangentSpace I x) := tangentSpaceNormedAddCommGroup x

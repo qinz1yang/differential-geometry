@@ -2,32 +2,13 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreSpec
 import DifferentialGeometry.Topology.Manifold.FiniteOrderFlow.RegularSublevelIsotopy
 import DifferentialGeometry.Topology.Manifold.MFDeriv.Interior
 
-/-!
-# BCG06, G4b: the relative supported move of the inner collar (lane BCG6-K, review 65 M3)
-
-Review 65 (D65-4): E6 gives the labelled pair `(C_b, ∂_b W) ≅ (T² × [a, 40], T² × {a})` but not a
-move supported away from `∂_b W`. Here the original level-40 inner collar `{level_b ≤ 40}` (the
-retained certificate's sublevel) is carried onto the core by an ambient diffeomorphism of the
-interior `W° = W.pieceInterior ⊤` (interior atlas `interiorCharted_BDRY1`) which is the identity off
-a compact set lying in the strip `band ∩ {38 < η_b < 42}` — in particular near `∂W`.
-
-Construction: the moving level `G_τ = level_b + τ Q` (`coreLevelT_BCG6K`, `Q` the strip correction
-of G3), `τ = s(t)` with `s = Real.smoothTransition`, is regular on its level `40` for every
-`τ ∈ [0, 1]` under (R) (`mfderiv_coreLevelT_ne_zero_BCG6K`), and all these levels lie in the compact
-`e(37 ≤ z ≤ 43) ∩ {39.9 ≤ η_b ≤ 40.1}` (`coreLevelT_eq_forty_mem_BCG6K`). The tree's compactly
-supported isotopy of a moving regular level (`exists_isotopy_regularSublevel_smooth`, defining pair
-`Ψ(t, x) = G_{s(t)}(x) - 40`, `B ≡ 1`) carries `{level_b = 40}` onto `H_b`; the sides follow from the
-connectedness of `{level_b < 40} ∩ W°` and `{G < 40} ∩ W°` (the two product certificates) and from a
-fixed point near `∂_b W`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Filter
 open scoped Manifold ContDiff Topology ENNReal
-open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold
   DifferentialGeometry.Analysis DifferentialGeometry.Geometry.Riemannian
   DifferentialGeometry.Topology.Manifold
 
@@ -42,7 +23,6 @@ namespace BoundaryCollarPacket
 
 variable (P : BoundaryCollarPacket W g K A w₀ ε) (b : Fin P.cusp.count)
 
-/-- The moving level `G_τ = level_b + τ Q`. -/
 def coreLevelT_BCG6K (u : W.Carrier → ℝ) (τ : ℝ) (x : W.Carrier) : ℝ :=
   P.level b x + τ * P.coreCorrection_BCG6K b u x
 
@@ -63,7 +43,6 @@ theorem contMDiff_coreCorrection_BCG6K {u : W.Carrier → ℝ}
   funext x
   simp [coreLevel_BCG6K]
 
-/-- On the strip, `G_τ = η_b + τ κ(η_b) (u - η_b)`. -/
 theorem coreLevelT_eq_on_strip_BCG6K (u : W.Carrier → ℝ) (τ : ℝ) {x : W.Carrier}
     (hx : x ∈ P.coreStrip_BCG6K b) :
     P.coreLevelT_BCG6K b u τ x =
@@ -75,8 +54,6 @@ theorem coreLevelT_eq_on_strip_BCG6K (u : W.Carrier → ℝ) (τ : ℝ) {x : W.C
 
 variable {b}
 
-/-- **Where the moving level equals `40`** (`τ ∈ [0, 1]`): only at strip points of height
-`37 ≤ z ≤ 43` with `|η_b - 40| ≤ 1/10`. -/
 theorem coreLevelT_eq_forty_mem_BCG6K {u : W.Carrier → ℝ} {εd : ℝ} (hεd : εd < 1 / 10)
     (hBIu : ∀ x ∈ P.safeBand_BAUGA b, |u x - (P.block b x).1| < εd) {τ : ℝ} (hτ0 : 0 ≤ τ)
     (hτ1 : τ ≤ 1) {x : W.Carrier} (hx : P.coreLevelT_BCG6K b u τ x = 40) :
@@ -136,7 +113,6 @@ theorem coreLevelT_eq_forty_mem_BCG6K {u : W.Carrier → ℝ} {εd : ℝ} (hεd 
       linarith [P.level_lt_of_height_le_two_BCG6K b hpd hz2]
     · linarith [P.level_gt_ninety_of_notMem_BCG6K b hband hlow]
 
-/-- **Regularity of the moving level on its level `40`** (`τ ∈ [0, 1]`, condition (R)). -/
 theorem mfderiv_coreLevelT_ne_zero_BCG6K (hε : ε ≤ 1 / 1000) {u : W.Carrier → ℝ}
     (hu : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ u) {εd c₃ : ℝ} (hc₃ : 0 ≤ c₃)
     (hR : 80 * εd + 102 / 100 * c₃ < 1)
@@ -238,14 +214,12 @@ attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
 variable (W) in
-/-- The inclusion `W° → W` is smooth from the interior atlas. -/
 theorem contMDiff_val_interior_BCG6K :
     ContMDiff (𝓡 3) W.model ∞ (Subtype.val : W.pieceInterior ⊤ → W.Carrier) :=
   (contMDiff_subtype_val (I := W.model) (U := W.pieceInterior ⊤)).comp
     (DifferentialGeometry.Manifold.contMDiff_interiorAtlas_id W.model ∞
       (M := W.pieceInterior ⊤))
 
-/-- The points of `W°` are interior points of `W`. -/
 theorem isInteriorPoint_of_mem_interior_BCG6K (x : W.pieceInterior ⊤) :
     W.model.IsInteriorPoint (x : W.Carrier) := by
   have h : (x : W.Carrier) ∈ ((W.pieceInterior ⊤ : TopologicalSpace.Opens W.Carrier) :
@@ -253,14 +227,12 @@ theorem isInteriorPoint_of_mem_interior_BCG6K (x : W.pieceInterior ⊤) :
   rw [coe_pieceInterior_top_BDRY1] at h
   exact h
 
-/-- An interior point of `W` is a point of `W°`. -/
 theorem mem_pieceInterior_of_isInteriorPoint_BCG6K {y : W.Carrier}
     (hy : W.model.IsInteriorPoint y) :
     y ∈ ((W.pieceInterior ⊤ : TopologicalSpace.Opens W.Carrier) : Set W.Carrier) := by
   rw [coe_pieceInterior_top_BDRY1]
   exact hy
 
-/-- A nonzero differential on `W` stays nonzero in the interior atlas of `W°`. -/
 theorem mfderiv_comp_val_ne_zero_BCG6K {f : W.Carrier → ℝ}
     (hf : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ f) (x : W.pieceInterior ⊤)
     (h : mfderiv W.model 𝓘(ℝ, ℝ) f (x : W.Carrier) ≠ 0) :
@@ -277,7 +249,6 @@ theorem mfderiv_comp_val_ne_zero_BCG6K {f : W.Carrier → ℝ}
     exact h0
   exact e3
 
-/-- A nonzero real linear functional is surjective. -/
 theorem surjective_of_ne_zero_BCG6K {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
     {L : V →L[ℝ] ℝ} (hL : L ≠ 0) : Surjective L := by
   obtain ⟨v, hv⟩ : ∃ v, L v ≠ 0 := by
@@ -292,9 +263,6 @@ namespace BoundaryCollarPacket
 
 variable {P : BoundaryCollarPacket W g K A w₀ ε} {b : Fin P.cusp.count}
 
-/-- **The isotopy of the moving level** (tree kernel `exists_isotopy_regularSublevel_smooth` on
-`W°`): compactly supported in `band ∩ {38 < η_b < 42}`, carrying the `40`-level of `G_{s(s)}` onto
-that of `G_{s(t)}`. -/
 theorem exists_level_isotopy_BCG6K (hε : ε ≤ 1 / 1000) {u : W.Carrier → ℝ}
     (hu : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ u) {εd c₃ : ℝ} (hc₃ : 0 ≤ c₃)
     (hR : 80 * εd + 102 / 100 * c₃ < 1)
@@ -413,7 +381,6 @@ theorem exists_level_isotopy_BCG6K (hε : ε ≤ 1 / 1000) {u : W.Carrier → �
     exact himg s t
 
 variable (P b) in
-/-- The points of `∂_b W` are not interior points of `W`. -/
 theorem not_isInteriorPoint_of_mem_component_BCG6K {y : W.Carrier}
     (hy : y ∈ P.cusp.component b) : ¬ W.model.IsInteriorPoint y := by
   obtain ⟨t, rfl⟩ := (Set.ext_iff.mp (P.cusp.collar b).boundary_image y).mpr hy
@@ -423,7 +390,6 @@ theorem not_isInteriorPoint_of_mem_component_BCG6K {y : W.Carrier}
   exact (W.model.isInteriorPoint_iff_not_isBoundaryPoint _).mp hint hb
 
 variable (P b) in
-/-- A non-interior point of the retained sublevel lies in `∂_b W`. -/
 theorem mem_component_of_level_le_of_not_interior_BCG6K {y : W.Carrier}
     (hy : P.level b y ≤ 90) (hint : ¬ W.model.IsInteriorPoint y) : y ∈ P.cusp.component b := by
   have hyl : y ∈ {y | P.level b y ≤ 90} := hy
@@ -435,11 +401,8 @@ theorem mem_component_of_level_le_of_not_interior_BCG6K {y : W.Carrier}
   rw [cusp_eq_halfZero_of_height_eq_zero hz]
   exact (Set.ext_iff.mp (P.cusp.collar b).boundary_image _).mp ⟨q.1, rfl⟩
 
-/-- **Connectedness of an open sublevel in `W°`** from a product certificate
-`D : T² × [a, r] → {f ≤ r}` (`f ∘ D = pr₂`, `D p ∈ X ↔ p.2 = a`, `X` outside `W°`, the
-non-interior points of `{f ≤ r}` in `X`): `{f < c} ∩ W°` is preconnected for `a < c ≤ r`. -/
 theorem isPreconnected_lt_interior_BCG6K {f : W.Carrier → ℝ} {X : Set W.Carrier} {a r c : ℝ}
-    (D : Torus × Icc a r → {x : W.Carrier // f x ≤ r}) (hDc : Continuous D)
+    (D : Topology.Torus × Icc a r → {x : W.Carrier // f x ≤ r}) (hDc : Continuous D)
     (hDs : Surjective D) (hDF : ∀ p, f (D p : W.Carrier) = p.2)
     (hDX : ∀ p, (D p : W.Carrier) ∈ X ↔ (p.2 : ℝ) = a) (hac : a < c) (hcr : c ≤ r)
     (hXW : ∀ y ∈ X, ¬ W.model.IsInteriorPoint y)
@@ -449,7 +412,7 @@ theorem isPreconnected_lt_interior_BCG6K {f : W.Carrier → ℝ} {X : Set W.Carr
   rw [← Topology.IsInducing.subtypeVal.isPreconnected_image]
   have himage : (Subtype.val : W.pieceInterior ⊤ → W.Carrier) ''
       {x : W.pieceInterior ⊤ | f x < c} =
-      (fun q : Torus × ℝ => (D (q.1, Set.projIcc a r har q.2) : W.Carrier)) ''
+      (fun q : Topology.Torus × ℝ => (D (q.1, Set.projIcc a r har q.2) : W.Carrier)) ''
         (univ ×ˢ Ioo a c) := by
     ext y
     constructor
@@ -480,7 +443,7 @@ theorem isPreconnected_lt_interior_BCG6K {f : W.Carrier → ℝ} {X : Set W.Carr
       change ((Set.projIcc a r har q.2 : Icc a r) : ℝ) < c
       rw [hp2]
       exact hq2
-  have hcont : Continuous fun q : Torus × ℝ => (D (q.1, Set.projIcc a r har q.2) : W.Carrier) :=
+  have hcont : Continuous fun q : Topology.Torus × ℝ => (D (q.1, Set.projIcc a r har q.2) : W.Carrier) :=
     continuous_subtype_val.comp (hDc.comp (continuous_fst.prodMk
       (continuous_projIcc.comp continuous_snd)))
   have h := (isPreconnected_univ.prod (isPreconnected_Ioo (a := a) (b := c))).image _
@@ -488,10 +451,6 @@ theorem isPreconnected_lt_interior_BCG6K {f : W.Carrier → ℝ} {X : Set W.Carr
   rw [← himage] at h
   exact h
 
-/-- **The relative supported move (G4b, review 65 M3)**: an ambient diffeomorphism `Φ` of `W°`,
-the identity off a compact set lying in the strip `band ∩ {38 < η_b < 42}` (hence near `∂W`),
-carries the original level-`40` inner collar `{level_b ≤ 40}` onto the core and its level torus
-onto the front. -/
 theorem cuspCore_relative_move_BCG6K (hε : ε ≤ 1 / 1000)
     {u v : Fin P.cusp.count → W.Carrier → ℝ} (hu : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ (u b))
     {εd c₃ : ℝ} (hεd : εd < 1 / 1000000) (hc₃ : 0 ≤ c₃) (hR : 80 * εd + 102 / 100 * c₃ < 1)
@@ -521,8 +480,7 @@ theorem cuspCore_relative_move_BCG6K (hε : ε ≤ 1 / 1000)
     simp only [Real.smoothTransition.zero, Real.smoothTransition.one, coreLevelT_zero_BCG6K,
       coreLevelT_one_BCG6K] at h
     exact h
-  -- the fixed point near `∂_b W`
-  obtain ⟨θ₀⟩ := (inferInstance : Nonempty Torus)
+  obtain ⟨θ₀⟩ := (inferInstance : Nonempty Topology.Torus)
   set q₀ : CuspHalfSpace := (θ₀, halfSpaceOneLift 1) with hq₀
   have hz₀ : q₀.2.val 0 = 1 := by
     rw [hq₀]
@@ -549,7 +507,6 @@ theorem cuspCore_relative_move_BCG6K (hε : ε ≤ 1 / 1000)
     P.level_lt_of_height_le_two_BCG6K b hq₀d (by rw [hz₀]; norm_num)
   have hG₀ : G (x₀ : W.Carrier) = P.level b (x₀ : W.Carrier) := by
     rw [hG, coreLevel_BCG6K, coreCorrection_BCG6K, indicator_of_notMem hx₀band, add_zero]
-  -- connectedness of the two open sides
   have ha39 := P.levelBase_lt_thirtyNine_BCG6K b
   have hA₀ : IsPreconnected {x : W.pieceInterior ⊤ | P.level b x < 40} := by
     have : Fact (P.levelBase b < 90) := ⟨P.levelBase_lt b⟩
@@ -592,7 +549,6 @@ theorem cuspCore_relative_move_BCG6K (hε : ε ≤ 1 / 1000)
     change f _ < 40 at h1
     change 40 < f _ at h2
     exact lt_asymm h1 h2
-  -- `Φ` maps the lower side onto the lower side
   have hfwd : Φ '' {x : W.pieceInterior ⊤ | P.level b x < 40} ⊆
       {x : W.pieceInterior ⊤ | G x < 40} := by
     refine (hA₀.image _ Φ.continuous.continuousOn).subset_left_of_subset_union

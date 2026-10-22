@@ -4,7 +4,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.Pullba
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Set
 open DifferentialGeometry.Tensor0SBundle
@@ -44,4 +44,4 @@ theorem pullbackMetricCross_eq_of_initial_isometry_of_complete_bounded_curvature
     (fun t ht => hregular ⟨ha.trans ht.1, ht.2⟩) hregular hcomplete hK hK
     (fun t ht => hcurvatureP t ⟨ha.le.trans ht.1, ht.2⟩) hcurvature hinitial
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

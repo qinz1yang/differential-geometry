@@ -7,15 +7,14 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
+  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
   DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- The dimension-three scalar threshold implied by G3a's Riemann bound. -/
 theorem scalar_le_nine_rm_bound_CX2 (P : OrientedThreeStage.{u}) (g : P.Metric)
     (x : P.Carrier) {K r : ℝ}
     (hRm : Real.sqrt (normSq0S g x 4 (metricRm04At g x)) ≤ K / r ^ 2) :
@@ -29,10 +28,8 @@ theorem scalar_le_nine_rm_bound_CX2 (P : OrientedThreeStage.{u}) (g : P.Metric)
     _ ≤ 9 * (K / r ^ 2) := mul_le_mul_of_nonneg_left hRm (by norm_num)
     _ = (9 * K) / r ^ 2 := by ring
 
-/-- Uniform surgery avoidance for paths in the late half interval, using
-exactly the actual records and nominal-radius clause of W2. -/
 theorem exists_recent_path_lift_CX2
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
     (K Λ₀ : ℝ) :
@@ -69,4 +66,4 @@ theorem exists_recent_path_lift_CX2
     ((F.tower.history n).toHistory.event i) (p := η s) (hcrossη s hs)
   exact (congrArg Real.sqrt heq).trans_le (hRm s hs)
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

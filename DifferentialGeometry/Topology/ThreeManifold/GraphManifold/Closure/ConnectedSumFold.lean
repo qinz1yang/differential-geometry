@@ -1,10 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Construction
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.OpenCodRestrict
 
-/-!
-Actual punctured-factor maps and their local collar geometry identify the whole connected sum.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -15,7 +11,7 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 variable (M N Q : ConnectedClosedOrientedManifold.{u} 3)
   (c : OrientedBallChart M.toClosedOrientedManifold)
@@ -138,4 +134,4 @@ theorem connectedSumFoldDiffeomorph_right (x : d.toBallChart.Punctured) :
     connectedSumFoldDiffeomorph M N Q c d a fL fR hcross hiL hiR hcover hsL hsR hsC
       (ConnectedSumQuotient.inr c.toBallChart d.toBallChart a.1.toHomeomorph x) = fR x := rfl
 
-end GC.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

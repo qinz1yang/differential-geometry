@@ -1,33 +1,16 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryHypFold
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatSurj
-
-/-!
-# The fold of a hyperbolic closed triangle block is onto
-
-Lane B3c (design `docs/geometrization/handoffs/20261004-design-b3c-hyperbolic-rows.md`, §3; the
-hyperbolic analogue of B3's `ClosedTriangleGeometryFlatSurj`). In the closed hyperbolic triangle
-every point other than a vertex lies in the good sector of the vertex discs (`triangle_sector_one`,
-`triangle_sector_two`, `triangle_sector_three`, from CF-H2's `HypFold.sector_one/two/three`), so on
-the triangle minus the outer vertex the fold is `P ∘ liftP` and on its mirror `P ∘ liftM`
-(`hypMap_of_triangle`, `hypMap_of_conjTriangle`). Every point of the block is `P (u, ζ)` with
-`|u| < 7/2` or on a core circle: for `Im u ≥ 0` take the preimage of `u` in the triangle, the
-model point over it (`hypVertex`-type point `ofPlane (hypDiscInv z) t`, `hb = z`) and the fibre
-coordinate solving `e(t/ℓ) Ψ = ζ`; for `Im u < 0` the mirror point; a core circle is the image of
-the fibre over its vertex (`surjective_hypMap`).
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryHypFold
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatSurj
 
 set_option autoImplicit false
 
 noncomputable section
 open Set Complex
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold GC.Geometry
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Geometry
 open scoped Topology ComplexConjugate ContDiff Manifold
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace ClosedTriangle
 
@@ -272,4 +255,4 @@ end Hyp
 
 end ClosedTriangle
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

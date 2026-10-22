@@ -10,10 +10,10 @@ noncomputable section
 open Set Bundle Manifold DifferentialGeometry
 open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.RicciFlow DifferentialGeometry.CheegerGromovCompactness
 open scoped ContDiff Manifold Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 variable {E H M : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -152,6 +152,6 @@ theorem metric_scalar_bounds_from_initial_complete
   exact hs'.trans (mul_le_mul_of_nonneg_left
     (Real.sqrt_le_sqrt (hcurv t ht x)) (sq_nonneg _))
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end

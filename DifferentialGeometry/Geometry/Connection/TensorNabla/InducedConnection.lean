@@ -1,12 +1,10 @@
 import DifferentialGeometry.Geometry.LieDerivative.Tensor
 import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
 
-
 namespace DifferentialGeometry
 namespace TensorLieDeriv
 
 noncomputable section
-
 
 open Bundle Set IsManifold ContinuousLinearMap VectorField Filter
     DifferentialGeometry.Tensor0SBundle Function
@@ -851,7 +849,6 @@ end TensorLieDeriv
 namespace Tensor0SBundle
 
 noncomputable section
-
 
 open Bundle Set IsManifold ContinuousLinearMap VectorField Filter Function
     DifferentialGeometry.TensorLieDeriv

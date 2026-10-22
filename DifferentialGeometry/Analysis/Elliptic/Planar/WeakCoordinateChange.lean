@@ -42,10 +42,6 @@ private theorem exists_compact_contDiff_test_pullback
   exact ⟨ψ, hψ.contDiff_of_tsupport_subset e.open_source (hts.trans hKs),
     hK.of_isClosed_subset (isClosed_tsupport ψ) hts, hts.trans hKs, heq⟩
 
-/-- A determinant-normalized C1 coordinate map carries the weak divergence
-identity to the weak scalar Laplacian. The drift uses only the first coordinate
-derivative. The transported scalar is literally the supplied scalar composed
-with the inverse of this same chart. -/
 theorem planar_weak_divergence_pushforward
     (A : ℂ → Matrix (Fin 2) (Fin 2) ℝ) (d : ℂ → Fin 2 → ℝ) (c w : ℂ → ℝ)
     (e : OpenPartialHomeomorph ℂ ℂ)

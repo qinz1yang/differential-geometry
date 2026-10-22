@@ -1,15 +1,6 @@
 import Mathlib.Topology.Compactness.Compact
 import Mathlib.Topology.Maps.Basic
 
-/-!
-# The tube lemma for circle charts (lane O-G6C, G2 step L1)
-
-For a map `f : Wt → H` with a local product chart `φ : E × Q → Wt` over an embedded piece
-`σ : E → H` of the base (`range φ = X ∩ f⁻¹(range σ)`, `f ∘ φ = σ ∘ fst`) and a COMPACT fibre
-model `Q`: every open set `U` containing the whole fibre `X ∩ f⁻¹{y}` contains the whole fibres
-over all base points near `y` (`exists_open_fibre_subset_of_chart_G6C`).
--/
-
 set_option autoImplicit false
 
 open Set Function Topology
@@ -19,7 +10,6 @@ namespace DifferentialGeometry.Topology
 variable {E Q Wt H : Type*} [TopologicalSpace E] [TopologicalSpace Q] [CompactSpace Q]
   [TopologicalSpace Wt] [TopologicalSpace H]
 
-/-- **Tube lemma for a fibre chart.** -/
 theorem exists_open_fibre_subset_of_chart_G6C {X : Set Wt} {f : Wt → H} {Bs : Set H} {y : H}
     {σ : E → H} {φ : E × Q → Wt} {O : Set H} {x₀ : E} (hx₀ : σ x₀ = y) (hσ : IsEmbedding σ)
     (hO : IsOpen O) (hσr : range σ = Bs ∩ O) (hφc : Continuous φ)

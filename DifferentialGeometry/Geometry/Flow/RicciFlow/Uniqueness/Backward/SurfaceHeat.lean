@@ -11,7 +11,7 @@ open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Opera
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Integral.Measure DifferentialGeometry.Integral.DivergenceTheorem
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -100,4 +100,4 @@ theorem heat_potential_eq_zero_of_terminal_eq_zero_on_surface
   have hall := congrFun (MeasureTheory.Measure.eq_of_ae_eq hae (huc.pow 2) continuous_const) x
   exact sq_eq_zero_iff.mp hall
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

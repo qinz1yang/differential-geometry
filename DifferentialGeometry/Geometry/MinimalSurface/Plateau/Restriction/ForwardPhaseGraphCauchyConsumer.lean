@@ -37,8 +37,6 @@ private theorem graph_cauchy_halfdisk_uniqueMDiff :
   · rw [Metric.mem_ball, dist_eq_norm, Complex.ofReal_zero, sub_zero]
     norm_num [norm_mul, norm_div]
 
-/-- Normalize using the original conformal disk, then compose only its source
-derivative with the supplied regular planar map. -/
 private theorem original_projection_after_regular_source_map
     {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]
@@ -113,9 +111,6 @@ private theorem original_projection_after_regular_source_map
     (LinearEquiv.ofBijective (fderiv ℝ ψ 0).toLinearMap hbijψ).toContinuousLinearEquiv
   exact ⟨L, by ext v; rfl⟩
 
-/-- The original minimum and the retained equal-area splice supply a cancelled
-arc, then one original-metric graph chart and its actual one-sided Cauchy data.
-The outer section retains H and lands in the proper original subdisk. -/
 theorem actual_morrey_forward_phase_graph_cauchy_data
     {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]

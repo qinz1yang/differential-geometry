@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching.Evolution.Solution
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.PositiveRicci
-open DifferentialGeometry.PDE.RicciFlow
+
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 
@@ -8,7 +9,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open scoped Manifold ContDiff BigOperators
 open DifferentialGeometry.Tensor0SBundle
@@ -105,24 +106,24 @@ theorem pinchEigen3Unordered_of_pinchTensor_nonneg
     (hdiag : DifferentialGeometry.Geometry.Curvature.RicciDiagAt
       (I := I) (S.ricciAt t x) (S.scalar t x) l1 l2 l3 basis)
     (hric :
-      DifferentialGeometry.PDE.RicciFlow.TwoTensorNonnegativeAt (I := I) (M := M)
-        (DifferentialGeometry.PDE.RicciFlow.twoTensorSecToFamily (I := I) (M := M) S.ricci t)
+      DifferentialGeometry.RicciFlow.TwoTensorNonnegativeAt (I := I) (M := M)
+        (DifferentialGeometry.RicciFlow.twoTensorSecToFamily (I := I) (M := M) S.ricci t)
           x)
     (hpinch :
-      DifferentialGeometry.PDE.RicciFlow.TwoTensorNonnegativeAt (I := I) (M := M)
+      DifferentialGeometry.RicciFlow.TwoTensorNonnegativeAt (I := I) (M := M)
         (pinchTensor (I := I) (M := M)
           (fun t : Real => S.base.metric t)
-          (DifferentialGeometry.PDE.RicciFlow.twoTensorSecToFamily (I := I) (M := M) S.ricci)
+          (DifferentialGeometry.RicciFlow.twoTensorSecToFamily (I := I) (M := M) S.ricci)
           S.scalar delta t) x)
     (hdelta0 : 0 <= delta) :
     DifferentialGeometry.Geometry.Curvature.PinchEigen3Unordered l1 l2 l3 delta := by
   refine pinchEigen3Unordered_of_ricci_nonneg_and_shifted_pinch
     (I := I) (M := M) horth hdiag ?_ ?_ hdelta0
   · intro v
-    simpa [DifferentialGeometry.PDE.RicciFlow.twoTensorSecToFamily, SolutionOn.ricciAt] using
+    simpa [DifferentialGeometry.RicciFlow.twoTensorSecToFamily, SolutionOn.ricciAt] using
       hric v
   · intro v
-    simpa [pinchTensor, DifferentialGeometry.PDE.RicciFlow.twoTensorSecToFamily,
+    simpa [pinchTensor, DifferentialGeometry.RicciFlow.twoTensorSecToFamily,
       SolutionOn.ricciAt]
       using hpinch v
 
@@ -137,16 +138,16 @@ theorem cubic_reaction_sub_pinching_term_nonneg_at
     (hdelta0 : 0 <= delta)
     (hepsilon : epsilon <= 2 * delta ^ 2)
     (hric :
-      DifferentialGeometry.PDE.RicciFlow.TwoTensorNonnegativeAt
+      DifferentialGeometry.RicciFlow.TwoTensorNonnegativeAt
         (I := I) (M := M)
-        (DifferentialGeometry.PDE.RicciFlow.twoTensorSecToFamily (I := I) (M := M) S.ricci t)
+        (DifferentialGeometry.RicciFlow.twoTensorSecToFamily (I := I) (M := M) S.ricci t)
           x)
     (hpinch :
-      DifferentialGeometry.PDE.RicciFlow.TwoTensorNonnegativeAt
+      DifferentialGeometry.RicciFlow.TwoTensorNonnegativeAt
         (I := I) (M := M)
         (pinchTensor (I := I) (M := M)
           (fun t : Real => S.base.metric t)
-          (DifferentialGeometry.PDE.RicciFlow.twoTensorSecToFamily (I := I) (M := M) S.ricci)
+          (DifferentialGeometry.RicciFlow.twoTensorSecToFamily (I := I) (M := M) S.ricci)
           S.scalar delta t) x) :
     0 <=
       cubicQ S.scalar (ricciNorm (I := I) S) (ricciCube (I := I) S) t x
@@ -220,4 +221,4 @@ theorem cubic_reaction_sub_pinching_term_nonneg_at
     traceFreeRicciNormSqAtOf, SolutionOn.scalar_eq_metricTrace,
     hscalarMetric, hnorm, hcube] using hq_fields
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

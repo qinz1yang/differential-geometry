@@ -1,29 +1,6 @@
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PairedSubdiskReplacement
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CorneredRadialR13
 
-/-!
-# O-MY-R13 G6a：bi-Lipschitz paired replacement 引擎（R13 的面积换元，cornered 版）
-
-IMS03 `exists_paired_subdisk_replacement`（`Plateau/PairedSubdiskReplacement.lean:80`）要求两个子盘是
-`PartialDiffeomorph … 1` 的 chart 盘 `eᵢ '' D̄`，从而 `φ = e₁ ∘ e₂⁻¹` 是 `C¹`。R13 的 cornered 子盘没有
-这样的 chart；外审 D-25/26 的替代是 bi-Lipschitz Schoenflies 映射 `B : Ω₂ → Ω₁`（R13-S，`B = b` on `∂Ω₂`），
-面积换元只需 `riemannianArea_precomp_on`（bi-Lipschitz，D-26）。本文件把引擎改写成**只要**：
-
-* `K₁ K₂ ⊆ D°`、`K₂` 紧（`K₁ = B '' K₂` 自动紧）、`volume (frontier Kᵢ) = 0`；
-* `B` 在 `K₂` 上 bi-Lipschitz（`BilipschitzOn_R13`）、`BijOn B K₂ K₁`、`BijOn B (∂K₂) (∂K₁)`；
-* 边界上 `U ∘ B = U`（`U = diskExtension u`）。
-
-结论与 IMS03 引擎同形：competitor `v`（metric-Lipschitz、同 `diskTrace`、`range ⊆ W`、`K₂` 上
-`v = U ∘ B`、`interior K₂` 外 `v = u`），面积公式 `A(v) = A(u) − A(U|K₂) + A(U|K₁)`。允许 `K₁ ∩ K₂ ≠ ∅`、
-允许 `K₁ = K₂`。证明逐段照搬 IMS03 引擎（`φ := B`、`ψ := invFunOn B K₂`），只把 chart 性质换成上面的前提；
-`B '' interior K₂ = interior K₁` 由 `interior K = K \ ∂K`（`K` 闭）与两个 `BijOn` 得到。
-
-* `BilipschitzOn_R13.lipschitzOnWith`、`BilipschitzOn_R13.lipschitzOnWith_invFunOn`：bi-Lipschitz 双射
-  及其逆的 Lipschitz 常数。
-* `image_interior_of_bijOn_frontier_R13`：`B '' interior K₂ = interior K₁`。
-* **`exists_bilipschitz_paired_replacement_R13`**（G6a 主定理）。
--/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -33,7 +10,6 @@ open scoped Topology ContDiff Manifold NNReal ENNReal
 
 namespace DifferentialGeometry.Geometry
 
-/-- bi-Lipschitz ⇒ Lipschitz（同一常数）。 -/
 theorem BilipschitzOn_R13.lipschitzOnWith {b : ℂ → ℂ} {S : Set ℂ} (hb : BilipschitzOn_R13 b S) :
     ∃ K : ℝ≥0, LipschitzOnWith K b S ∧
       ∀ x ∈ S, ∀ y ∈ S, dist x y ≤ K * dist (b x) (b y) := by
@@ -41,7 +17,6 @@ theorem BilipschitzOn_R13.lipschitzOnWith {b : ℂ → ℂ} {S : Set ℂ} (hb : 
   exact ⟨K, LipschitzOnWith.of_dist_le_mul fun x hx y hy => (hK x hx y hy).1,
     fun x hx y hy => (hK x hx y hy).2⟩
 
-/-- bi-Lipschitz 双射 `S → T` 的逆 `Function.invFunOn b S` 在 `T` 上 Lipschitz。 -/
 theorem BilipschitzOn_R13.lipschitzOnWith_invFunOn {b : ℂ → ℂ} {S T : Set ℂ}
     (hb : BilipschitzOn_R13 b S) (hbij : BijOn b S T) :
     ∃ K : ℝ≥0, LipschitzOnWith K b S ∧ LipschitzOnWith K (Function.invFunOn b S) T := by
@@ -53,7 +28,6 @@ theorem BilipschitzOn_R13.lipschitzOnWith_invFunOn {b : ℂ → ℂ} {S T : Set 
   have h := (hK _ hx' _ hy').2
   rwa [hbij.surjOn.rightInvOn_invFunOn hx, hbij.surjOn.rightInvOn_invFunOn hy] at h
 
-/-- `K₂` 闭、`BijOn B K₂ K₁`、`BijOn B (∂K₂) (∂K₁)` ⇒ `B '' interior K₂ = interior K₁`。 -/
 theorem image_interior_of_bijOn_frontier_R13 {B : ℂ → ℂ} {K₁ K₂ : Set ℂ}
     (hK₂ : IsClosed K₂) (hBK : BijOn B K₂ K₁)
     (hBfr : BijOn B (frontier K₂) (frontier K₁)) : B '' interior K₂ = interior K₁ := by
@@ -75,10 +49,6 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-/-- **G6a 主定理：bi-Lipschitz paired replacement。**  `K₁ K₂ ⊆ D°` 紧、边界 Lebesgue-null；
-`B : K₂ → K₁` bi-Lipschitz 双射、边界到边界双射、边界上 `U ∘ B = U`。则把 `u` 在 `K₂` 上换成
-`U ∘ B` 得到 metric-Lipschitz competitor `v`：同 `diskTrace`、`range v ⊆ W`、`K₂` 上 `v = U ∘ B`、
-`interior K₂` 外 `v = u`，且 `A(v) = A(u) − A(U|K₂) + A(U|K₁)`。允许 `K₁`、`K₂` 相交或相等。 -/
 theorem exists_bilipschitz_paired_replacement_R13
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (u : C(closedDisk, M))
     {Uext : ℂ → M} (hUext : SmoothDiskExtension (E := E) u Uext)

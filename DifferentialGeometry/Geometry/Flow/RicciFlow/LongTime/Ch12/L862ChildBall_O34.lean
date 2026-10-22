@@ -2,33 +2,23 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.L862Base_O34
 import DifferentialGeometry.Geometry.Comparison.SectionalLowerBound
 import DifferentialGeometry.Geometry.Metric.Distance.Basic
 
-/-!
-# CH12-O34 G3: restart sub-balls (S2 of KL Lemma 86.2, halved centres, R4 D-R4-5 (2))
-
-A ball `B(z, θ r)` with centre `z ∈ B(x, r / 2)` and `θ ≤ 1 / 2` lies in `B(x, r)`, so the
-sectional lower bound (with the larger bound `-((θ r) ^ 2)⁻¹`) and the Euclidean-subball volume
-premise of the parent pass to it.  This is the "same time" part of the Child conditions of the
-STEP clause of `[FROZEN v4] CH12-O34`.
--/
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
+  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
   DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Riemannian
   DifferentialGeometry.Geometry.Riemannian.VolumeComparison DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- Restart sub-balls: `z ∈ B(x, r/2)`, `0 < θ ≤ 1/2` ⇒ the parent's sec/vol premises hold on
-`B(z, θ r)` at radius `θ r`. -/
 theorem child_ball_O34 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} (s : RegularSlice F.observation)
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} (s : RegularSlice F.observation)
     (u : Icc (0 : ℝ) (sliceTowerHistory_CX2 s).horizon) (x z : ((sliceTowerHistory_CX2 s).stageAt u).Carrier) {r θ ε : ℝ}
     (hr : 0 < r) (hθ : 0 < θ) (hθ2 : θ ≤ 1 / 2)
     (hz : z ∈ riemannianBallOf ((sliceTowerHistory_CX2 s).stageMetric ((sliceTowerHistory_CX2 s).activeStage u) u) x (r / 2))
@@ -57,4 +47,4 @@ theorem child_ball_O34 {P : OrientedThreeStage.{u}} {g : P.Metric}
   refine ⟨fun q hq => (hsec q (hin q hq)).mono (neg_le_neg (inv_anti₀ (by positivity) hsq)),
     fun w hw ρ hρ hρr => hvol w (hin w hw) ρ hρ (le_trans hρr hθr)⟩
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

@@ -1,11 +1,6 @@
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorEquation
 import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Basic
 
-/-!
-An actual original interior geodesic agrees locally with the native incomplete maximal flow.
-The flow seed uses the curve's actual initial velocity and its existence time is derived.
--/
-
 set_option autoImplicit false
 
 noncomputable section

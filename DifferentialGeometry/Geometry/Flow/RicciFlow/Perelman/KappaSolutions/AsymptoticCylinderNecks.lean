@@ -1,16 +1,15 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CylindricalComparisonRestriction
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CylinderScalarFromConnection
 
-
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle _root_.DifferentialGeometry.Manifold Set Filter
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
 open CanonicalNeighborhood CanonicalNeighborhood.FiniteHorn
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 universe u
@@ -33,7 +32,6 @@ private local instance asymptoticCylinderBufferSigma (epsilon : ℝ) :
     SigmaCompactSpace (spatialNeckBuffer epsilon) :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (Geometry.isSigmaCompact_of_isOpen SpatialNeckCylinderModel (spatialNeckBuffer epsilon).isOpen)
-
 
 theorem backwardCylinderLimit_eventually_strongNeckWitness
     (F : PointedFlowData.{u, 0, 0} (I := I3) ancientTimeInterval)
@@ -84,7 +82,6 @@ theorem backwardCylinderLimit_eventually_strongNeckWitness
     ((image_mono hUbuffer).trans hsource_i)
     (fun x => ⟨x, hUbuffer x.property, rfl⟩) hlocalMetric⟩
 
-
 theorem asymptoticCylinder_eventually_isStrongNeckCenter
     (F : PointedFlowData.{u, 0, 0} (I := I3) ancientTimeInterval)
     (tau : ℕ → ℝ) (htau : ∀ i, 0 < tau i) (q : ℕ → F.M)
@@ -117,7 +114,6 @@ theorem asymptoticCylinder_eventually_isStrongNeckCenter
     hcanonical hscalar h hconvergence e yStar hmarked hmetric epsilon hepsilon hepsilon_one]
     with i hi
   exact ⟨hi.choose⟩
-
 
 theorem cylindricalAsymptoticLimit_eventually_strongNecks
     (F : PointedFlowData.{u, 0, 0} (I := I3) ancientTimeInterval)
@@ -183,4 +179,4 @@ theorem cylindricalAsymptoticLimit_eventually_strongNecks
   exact asymptoticCylinder_eventually_isStrongNeckCenter F tau htau q Phi C hcanonical
     h htimeOne hconvergence e pStar.1 hmarked hmetric_e epsilon hepsilon hepsilon_one
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

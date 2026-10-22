@@ -8,7 +8,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle Filter Set
 open scoped Manifold ContDiff _root_.Topology
@@ -418,4 +418,4 @@ theorem ae_laplacian_add_scalar_eq_of_redVolume_eq
   exact (lReducedJacobian_deriv_eq_zero_iff_laplacian_add_scalar_eq S hS T x
     (ha.trans htau.1) hmem).mp (hZ tau htau)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

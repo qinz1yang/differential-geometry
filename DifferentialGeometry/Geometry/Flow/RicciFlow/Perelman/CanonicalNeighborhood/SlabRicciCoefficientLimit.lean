@@ -7,11 +7,11 @@ set_option autoImplicit false
 noncomputable section
 open scoped Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open Bundle Filter Set DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology (ThreeSpace)
+open DifferentialGeometry.RicciFlow.Surgery.Topology (ThreeSpace)
 open scoped _root_.Manifold ContDiff
 
 universe u
@@ -229,13 +229,13 @@ theorem slabComparison_ricciCoeff_tendstoUniformlyOn
   apply abs_lt.mpr
   constructor <;> linarith
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open Filter Set DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology (ThreeSpace)
+open DifferentialGeometry.RicciFlow.Surgery.Topology (ThreeSpace)
 open scoped _root_.Manifold ContDiff
 
 universe u
@@ -328,7 +328,7 @@ private theorem exists_slice_convergence_of_comparison
   obtain ⟨Q⟩ := hN i (le_trans (le_max_left N m) hi)
   let D : MetricSourceData Ft i := CanonicalMetricCompactness.canonicalSourceData Ft i
   let : TopologicalSpace (MetricSourceDomain Ft i) := D.topology
-  let : ChartedSpace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ThreeSpace
+  let : ChartedSpace DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeSpace
       (MetricSourceDomain Ft i) := D.charted
   let : IsManifold I3 ∞ (MetricSourceDomain Ft i) := D.smooth
   let : T2Space (MetricSourceDomain Ft i) := D.t2
@@ -415,4 +415,4 @@ theorem slabComparison_exists_canonical_metric_convergence
     simpa only [heq] using ht
   exact hcomp K hK t t le_rfl hsub p eps heps
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

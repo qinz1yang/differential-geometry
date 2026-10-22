@@ -9,10 +9,10 @@ noncomputable section
 open Set Filter
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Tensor0SBundle
 
 universe u
 
@@ -233,4 +233,4 @@ def TruncatedNeck.ofStrongNeck {x : M} (nk : StrongNeck S eps x t) (hd : 0 < dep
   comparison := nk.comparison.restrictTimes (Icc_subset_Icc (neg_le_neg hd1) le_rfl)
     (uniqueDiffOn_Icc (neg_lt_zero.mpr hd)) hdiff
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

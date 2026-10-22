@@ -10,8 +10,6 @@ noncomputable section
 open Set Function
 open scoped Manifold ContDiff
 
-
-
 namespace DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover
 
 open DifferentialGeometry.Geometry.Riemannian
@@ -58,7 +56,7 @@ theorem liftedMetric_transContinuousLinearEquiv_symm
 
 end DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Topology
@@ -246,6 +244,6 @@ theorem nonempty_terminalSurfaceProduct_euclideanSpace_of_morseModelSurfaceProdu
   nonempty_terminalSurfaceProduct_of_morseModel_hasCurvatureSurfaceProductSplitting
     (morseModelEuclideanModelEquiv 3).symm g hS
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

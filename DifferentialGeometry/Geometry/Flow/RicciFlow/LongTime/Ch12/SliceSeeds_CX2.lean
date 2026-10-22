@@ -7,17 +7,15 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+  DifferentialGeometry.RicciFlow.Surgery.Topology
   DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
   DifferentialGeometry.Geometry.Collapse
 open scoped Manifold ContDiff
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- The entire parabolic seed, including its traces through surgery seams,
-lifts to the history of which it is an actual prefix. -/
 theorem smallParabolicCurvature_of_restriction_CX2 (H : ObservedHistory.{u})
     (cut : Icc (0 : ℝ) H.horizon) (t : Icc (0 : ℝ) (H.restrict cut).horizon)
     (p : ((H.restrict cut).stageAt t).Carrier) {r : ℝ}
@@ -36,10 +34,9 @@ theorem smallParabolicCurvature_of_restriction_CX2 (H : ObservedHistory.{u})
   exact traceAtOfRestriction_bounded_CX2 H cut A
     ((A.isRmControlled_iff_isRmBoundedBy hscale).mp hA)
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {δ : ℝ → ℝ}
 
-/-- The tower index actually used by `observe`. -/
 def sliceTowerIndex_CX2 (s : RegularSlice F.observation) : ℕ := Nat.ceil s.time
 
 def sliceTowerHistory_CX2 (s : RegularSlice F.observation) : ObservedHistory.{u} :=
@@ -52,12 +49,9 @@ def sliceTowerTime_CX2 (s : RegularSlice F.observation) :
     rw [F.tower.horizon_eq]
     exact Nat.le_ceil _⟩
 
-/-- This equality uses the definition of observation; no unrelated history
-with a matching horizon is substituted. -/
 theorem slice_history_restrict_CX2 (s : RegularSlice F.observation) :
     s.history = (sliceTowerHistory_CX2 s).restrict (sliceTowerTime_CX2 s) := rfl
 
-/-- The actual slice/tower equivalence of buffered traced regions. -/
 theorem slice_isTracedRegion_iff_CX2 (s : RegularSlice F.observation)
     (t : Icc (0 : ℝ) s.history.horizon) (p : (s.history.stageAt t).Carrier) (ρ τ K : ℝ) :
     s.history.isTracedRegion t p ρ τ K ↔
@@ -66,8 +60,6 @@ theorem slice_isTracedRegion_iff_CX2 (s : RegularSlice F.observation)
         (restrictPoint_CX2 (sliceTowerHistory_CX2 s) (sliceTowerTime_CX2 s) t p) ρ τ K :=
   isTracedRegion_restrict_iff_CX2 (sliceTowerHistory_CX2 s) (sliceTowerTime_CX2 s) t p ρ τ K
 
-/-- G3a on precisely the slice histories occurring in the frozen G2 input.
-The constants remain uniform in the slice, its time, and the centre. -/
 theorem enlarged_rm_bound_of_slice_seed_CX2 (Hp : AnalyticSurgeryProfile F δ)
     {a c₁ : ℝ} (ha : 0 < a) (hc₁ : 0 < c₁) :
     ∃ T₀ ρ₀ K₀ : ℝ, 0 < T₀ ∧ 0 < ρ₀ ∧ 0 < K₀ ∧
@@ -99,4 +91,4 @@ theorem enlarged_rm_bound_of_slice_seed_CX2 (Hp : AnalyticSurgeryProfile F δ)
     (restrictPoint_heq_CX2 H cut v q).symm
   exact (congrArg Real.sqrt heq).trans_le hb
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

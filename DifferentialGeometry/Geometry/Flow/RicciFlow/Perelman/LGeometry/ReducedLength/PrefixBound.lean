@@ -3,7 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedLe
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open MeasureTheory Set
 open DifferentialGeometry.Geometry.Curvature
@@ -76,4 +76,4 @@ theorem redLength_squareRootReparametrization_le_of_action_eq_lCost
       unfold redLength
       field_simp [hsqrt.ne', htauSqrt.ne']
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

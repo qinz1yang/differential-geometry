@@ -1,16 +1,6 @@
 import DifferentialGeometry.Topology.Morse.Strip.Foundations.GradientLike
 import DifferentialGeometry.Topology.Manifold.BoundaryVectorField
 
-/-!
-# Gradient-like strips with prescribed Morse charts
-
-Lane RG03c. `exists_gradientLikeStrip_of_charts` is `exists_gradientLikeStrip` of
-`Morse/Strip/Foundations/GradientLike.lean` with the chart family given as input, so that two
-different surfaces can be equipped with charts of the same small radius `r₀`; the regular part
-of the field comes from `Manifold.exists_contMDiff_boundary_tangent_vector_field`, so no
-`SigmaCompactSpace` is needed.
--/
-
 set_option autoImplicit false
 
 namespace DifferentialGeometry.Topology

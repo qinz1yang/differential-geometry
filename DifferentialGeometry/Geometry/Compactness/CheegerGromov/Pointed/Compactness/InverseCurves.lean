@@ -223,7 +223,6 @@ theorem exists_compact_eventually_inverse_rescaled_segment_tail_bound
     (fun m s => gamma m (start m + (length m - start m) * s / ell))
     0 T A 2 hAL hlip hmem G
 
-
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in

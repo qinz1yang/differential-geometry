@@ -5,20 +5,16 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.MeridianTopB
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.LoopTheoremCore
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.MeridianTopAssemblyV4
 
-/-!
-# CP1-A3 (G3): `hshort_CPA3`, the `hshort` input of `MeridianTopAssemblyV4`
--/
-
 set_option autoImplicit false
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold GC.Seifert GC.Topology
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.MinimalSurface
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology Set
+open DifferentialGeometry.RicciFlow.Surgery.Topology Set
 open scoped Manifold ContDiff
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-theorem hshort_CPA3 {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+theorem hshort_CPA3 {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     {K : ℕ} {slices : ℕ → RegularSlice F.observation} (L : LateCutFamily F K slices)
     (j : ℕ) (hj : L.first ≤ j) :
     ∀ (E : PersistentCuspExterior L.cores), E = persistentExterior_CPE2 L j hj →
@@ -57,7 +53,6 @@ theorem hshort_CPA3 {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interfac
     ContinuousMap.ext fun z => Subtype.ext (hφ z)
   subst hφeq
   have hk' := hmono_CPD8 E i q (γ 0) le_rfl hEt hk
-  -- null-homotopy of the loop in the region of E at time E'.start
   have hnull : ((portLoopRegionMap_CPD3 E i q E'.start hEt).comp γ).Nullhomotopic := by
     apply nullhomotopic_of_loopDegreeClass_eq_one_CPQ
     have h : loopDegreeClass ((portLoopRegionMap_CPD3 E i q E'.start hEt).comp γ) 1 =
@@ -77,4 +72,4 @@ theorem hshort_CPA3 {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interfac
   exact ⟨E', i, q, loop, hemb, hsm, hgeo', hprim', hshort,
     portLoopRegionMap_CPD3 E' i q E'.start le_rfl, fun z => rfl, hker'⟩
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

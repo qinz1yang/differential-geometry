@@ -1,38 +1,14 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialStepDerivative
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.NativeObservationDerivativeBounds
-
-/-!
-# S-CH11-FIX9 patched-at-path of astra `PreparedSpatialOwnThresholdDerivatives`
-
-来源：donor `PreparedSpatialOwnThresholdDerivatives.lean`（Jui-Hui `chapter11-astra` @ `a73e4bdbfd`）。
-donor 文本在本树 elaboration 失败（`open private … from` 指向的 `PreparedSpatialStepDerivative`
-已由 FIX6 patched-at-path 落地，`NativeObservationDerivativeBounds` 由 FIX8 port+shim 落地）。
-本文件只有 elaboration 层面修补（no statement / definition / proof idea altered；不加
-`set_option`）。修法与同族 `PreparedSpatialStepDerivative`（FIX6 G5）的 `.toHistory.time` /
-`.time` / `.horizon` 两种 head 的 `rw` 不匹配一致：
-* `own_threshold_native_tail_stageMetric` 的 `hTime`、`hEnd`（prefix 情形）、`hEnd`（`last` 情形的
-  `horizon_eq`、`cast` 情形的 `stageIndex_time`）前补 `change` 到对应 head（`J.toHistory.time` /
-  `J.time` / `J.horizon`）；
-* `hMetric` 里 `simpa only [hk, sub_add_cancel, hclock] using …`：simp 进不了 `stageMetric` 的
-  依赖 index 位 → `rw [hk] at hFull; simp only [sub_add_cancel] at hFull;
-  simp only [hclock] at hNative; exact hFull.trans hNative.symm`；
-* 主定理里 `apply derivative_bound_of_translated_germ hGerm`：`fun u => ?g (u - ?c)` 的高阶模式
-  统一不了 → 显式 `(g := fun w => metricScalarAt (W.oldNative.toHistory.stageMetric k w) z)
-  (c := L.shift)`。
-
-下游 `PreparedSpatialReserveTransport` 有
-`open private own_threshold_native_tail_stageMetric from` 本路径，故直接在原路径修补
-（不另建 PortC11P / shim）。
--/
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.NativeObservationDerivativeBoundsPortC11P
 
 set_option autoImplicit false
 noncomputable section
-open Set Filter DifferentialGeometry DifferentialGeometry.PDE.RicciFlow
+open Set Filter DifferentialGeometry DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff NNReal Topology Pointwise
-namespace GC.GeneralFlow
+namespace DifferentialGeometry.RicciFlow.Surgery
 universe u
 
 open private event_samePresentation_of_prefix derivative_bound_of_translated_germ from
@@ -42,7 +18,6 @@ open private overlapCastPoint overlapCastPoint_heq overlap_scalar_eq from
 open private retained_event_incoming_heq from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.CutoffRecordConcatenation
 
-/-- Match the same actual native-tail stages and metrics, including the left endpoint. -/
 private theorem own_threshold_native_tail_stageMetric
     {pBase : CutoffParameters} {C : ClosedBirthConstants}
     {P : OrientedThreeStage.{u}} {g : P.Metric}
@@ -184,7 +159,6 @@ private theorem own_threshold_native_tail_stageMetric
       exact hFull.trans hNative.symm
     exact ⟨kK, hStage, hTime, hEnd, fun u _ => hMetric u⟩
 
-/-- Transport the intrinsic gradient at the same stage, metric and point. -/
 private theorem own_threshold_gradient_of_same_metric
     {P Q : OrientedThreeStage.{u}} (hP : P = Q)
     {g : P.Metric} {g' : Q.Metric} (hg : HEq g g')
@@ -202,8 +176,6 @@ private theorem own_threshold_gradient_of_same_metric
   cases eq_of_heq hx
   exact hgrad
 
-/-- The same retained native history supplies the original coefficients at its
-own prepared threshold, including the actual gradient at a surgery birth. -/
 theorem PreparedSpatialStepRetention.own_threshold_native_certificates
     {pBase : CutoffParameters} {C : ClosedBirthConstants}
     {P : OrientedThreeStage.{u}} {g : P.Metric}
@@ -269,8 +241,6 @@ theorem PreparedSpatialStepRetention.own_threshold_native_certificates
     exact W.oldNative_estimates.time_derivative_gradient_on_stage L.prepared.qcan_pos
       (W.oldNative.toHistory.activeStage t) t hdom y (hq.trans_lt hy)
 
-/-- The own-threshold native estimates transport along the actual retained
-prefix and tail. Time derivatives use an open germ; gradients include births. -/
 theorem PreparedSpatialStepRetention.time_derivative_gradient_on_old_native_tail_at_own_threshold
     {pBase : CutoffParameters} {C : ClosedBirthConstants}
     {P : OrientedThreeStage.{u}} {g : P.Metric}
@@ -328,4 +298,4 @@ theorem PreparedSpatialStepRetention.time_derivative_gradient_on_old_native_tail
     linarith
   · exact own_threshold_gradient_of_same_metric hStage (hMetric s hs) hPoint hBoth.2
 
-end GC.GeneralFlow
+end DifferentialGeometry.RicciFlow.Surgery

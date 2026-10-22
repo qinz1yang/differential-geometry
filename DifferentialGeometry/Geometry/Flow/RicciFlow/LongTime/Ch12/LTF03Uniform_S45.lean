@@ -2,27 +2,16 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ThickLimitInte
 
 set_option autoImplicit false
 
-/-!
-# CH12-S45 / G1: uniform-threshold form of LTF03
-
-`SeedHyperbolicOnFixedBallsSeq_S13` is stated along late point sequences.  The forward-window
-argument of `hLTF04` needs it as a threshold statement over all late regular slices: a
-macroscopic seed `(a, v)` at `p` on a slice with `time ≥ T` forces the normalized Ricci defect
-to be `< ε` on the whole normalized ball `B(p, L)`.  The proof is the usual contradiction with a
-sequence of bad slices.
--/
-
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open GC.LongTime Set Filter
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.LongTime Set Filter
 open scoped Manifold ContDiff ENNReal Topology
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-/-- LTF03, threshold form: from the sequential statement for every late point sequence. -/
 theorem ltf03_threshold_S45 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
     (hneg : EventuallyNegativeScalar_S13 F)
     (hLTF03 : ∀ (S : LatePointSequence_S13 F) (a v L : ℝ),
@@ -42,4 +31,4 @@ theorem ltf03_threshold_S45 {P : OrientedThreeStage.{u}} {g : P.Metric}
   obtain ⟨j, hj⟩ := hev.exists
   exact absurd (hj (q (j : ℝ)) (hqL (j : ℝ))) (not_lt.mpr (hq (j : ℝ)))
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

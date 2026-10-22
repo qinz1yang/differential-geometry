@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Operator.Hessian.TraceFormula
-open DifferentialGeometry.Geometry.Operator
 
+open DifferentialGeometry.Geometry.Operator
 
 noncomputable section
 
@@ -8,8 +8,7 @@ open Bundle Manifold Set
 open scoped Manifold Topology ContDiff Matrix
 
 namespace DifferentialGeometry
-namespace PDE
-namespace DeTurck
+namespace RicciFlow.DeTurck
 
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.DivergenceTheorem
@@ -248,6 +247,5 @@ theorem laplacianSymbol_neg_of_ne_zero (g : SmoothRiemannianMetric I M) (x : M)
   ⟨laplacianSymbol_apply_eq (I := I) g x ξ,
     metricCovectorNormSq_pos (I := I) g x hξ⟩
 
-end DeTurck
-end PDE
+end RicciFlow.DeTurck
 end DifferentialGeometry

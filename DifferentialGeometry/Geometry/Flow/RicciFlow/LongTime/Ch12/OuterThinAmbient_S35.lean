@@ -8,18 +8,14 @@ open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology Set
-open Manifold GC.LongTime
+open DifferentialGeometry.RicciFlow.Surgery.Topology Set
+open Manifold DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff ENNReal
 universe u
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-/-- **(G1d)** Outer thinness in the ambient normalized metric.  Inline hypothesis `hTrans` is the
-frozen G2 transfer: for late `t`, at every point `φ_i(y)` with `y ∈ B(x_i, n)` the curvature radius
-`r` of the normalized metric satisfies `1 ≤ r` and
-`vol B_ḡ(φ y, r) ≤ 2 · vol B_H(y, 3)`. -/
 theorem outerThin_ambient_S35 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {K : ℕ} (B : BufferedPersistentCores F K)
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ} (B : BufferedPersistentCores F K)
     (base : ∀ i : Fin B.count, HyperbolicTruncation (B.model i))
     (hTrans : ∃ T₁ : ℝ, ∀ t (ht : B.start ≤ t), T₁ ≤ t → ∀ i : Fin B.count,
       ∀ y ∈ riemannianBallOf (B.model i).metric (B.model i).basepoint (B.accuracy t)⁻¹,
@@ -88,4 +84,4 @@ theorem outerThin_ambient_S35 {P : OrientedThreeStage.{u}} {g : P.Metric}
             _ ≤ w * r ^ 3 := mul_le_mul_of_nonneg_left (one_le_pow₀ hr1) hw.le
   · exact hTc t ht hTc' x hcov
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

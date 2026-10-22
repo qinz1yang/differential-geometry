@@ -2,21 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.ZeroModel.SpaceFormDescend
 import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardDiscardedModels
 import DifferentialGeometry.Topology.VectorBundle.RankOneQuotient.Descend
 
-/-!
-# The equatorial band of `ℝP³` and the antipodal parametrisation
-
-Lane LFR54-QUOT (Q1, the closed `ℝP³` clause of LFR52, (LFR52.1)). On `P = projectiveThreeSpaceLift`
-(the universe lift of `S³ / ±1`):
-* `bandFn [w] = w₃²` is smooth (`contMDiff_bandFn`) with regular level `½`
-  (`mfderiv_bandFn_ne_zero`), so the equatorial band `{w₃² ≤ ½}` is a regular sublevel;
-* `projTheta (x, t) = [(x, t) / √(1 + t²)]` is a smooth map `S² × ℝ → P`, invariant under
-  `(x, t) ↦ (-x, -t)` (`projTheta_neg`), with `w₃² ≤ ½ ↔ |t| ≤ 1`
-  (`bandFn_projTheta_le_half_iff`);
-* for an antipodally equivariant unit map `ν : S² → TotalSpace F V`, `projInvMap ν` inverts it:
-  `[w] ↦ (w₃ / ‖w'‖) • ν (w' / ‖w'‖)` with `w' = (w₀, w₁, w₂)`, smooth off `{w' = 0}`
-  (`contMDiffAt_projInvMap`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -36,18 +21,12 @@ local notation "E4" => EuclideanSpace ℝ (Fin 4)
 local notation "S2" => sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 local notation "S3" => sphere (0 : EuclideanSpace ℝ (Fin 4)) 1
 
-/-- The antipodal group `±1` of `S³`. -/
 abbrev rpGroup : SphericalSpaceFormGroup := SphericalSpaceFormGroup.antipodal
 
-/-- `ℝ⁴` has dimension `3 + 1`. -/
 local instance finrankFourFactProj_LFR54QUOT : Fact (finrank ℝ E4 = 3 + 1) := ⟨by simp⟩
 
-/-! ### `ℝ⁴ = ℝ³ × ℝ` -/
-
-/-- `(v, s) ∈ ℝ³ × ℝ` as a point of `ℝ⁴`. -/
 def e4Join (v : E3) (s : ℝ) : E4 := !₂[v 0, v 1, v 2, s]
 
-/-- The first three coordinates of a point of `ℝ⁴`. -/
 def e4Head (w : E4) : E3 := !₂[w 0, w 1, w 2]
 
 theorem norm_sq_e4Join (v : E3) (s : ℝ) : ‖e4Join v s‖ ^ 2 = ‖v‖ ^ 2 + s ^ 2 := by
@@ -107,8 +86,6 @@ theorem norm_sq_e4Head_sphere (x : S3) : ‖e4Head (x : E4)‖ ^ 2 = 1 - (x : E4
 
 theorem norm_sphere_two (x : S2) : ‖(x : E3)‖ = 1 := mem_sphere_zero_iff_norm.mp x.2
 
-/-! ### The antipodal quotient and its universe lift -/
-
 theorem antipodal_neg_mem : (LinearIsometryEquiv.neg ℝ : E4 ≃ₗᵢ[ℝ] E4) ∈ rpGroup.group :=
   Or.inr rfl
 
@@ -133,11 +110,9 @@ theorem eq_or_eq_neg_of_rp_projection_eq {x y : S3} (h : rpGroup.projection x = 
     rw [DifferentialGeometry.Geometry.sphereDiffeo_coe, h1]
     rfl
 
-/-- `S³ / ±1` into its universe lift `projectiveThreeSpaceLift`. -/
 def rpUp (q : rpGroup.Orbit) : projectiveThreeSpaceLift.{u}.Carrier :=
   ClosedOrientedManifold.uliftDiffeomorph.{0, u} rpGroup.manifold.toClosedOrientedManifold q
 
-/-- The inverse of `rpUp`. -/
 def rpDown (y : projectiveThreeSpaceLift.{u}.Carrier) : rpGroup.Orbit :=
   (ClosedOrientedManifold.uliftDiffeomorph.{0, u} rpGroup.manifold.toClosedOrientedManifold).symm y
 
@@ -165,7 +140,6 @@ theorem contMDiff_rpUp_projection :
     ContMDiff (𝓡 3) (𝓡 3) ∞ (fun x : S3 => rpUp.{u} (rpGroup.projection x)) :=
   contMDiff_rpUp.comp rpGroup.projection_isLocalDiffeomorph.contMDiff
 
-/-- Descent of a fibrewise constant map on `S³` to `P`, smooth where the original map is. -/
 theorem contMDiffAt_orbitLift_rpDown {EN : Type*} [NormedAddCommGroup EN] [NormedSpace ℝ EN]
     {HN : Type*} [TopologicalSpace HN] {J : ModelWithCorners ℝ EN HN} {N : Type*}
     [TopologicalSpace N] [ChartedSpace HN N] (f : S3 → N)
@@ -177,9 +151,6 @@ theorem contMDiffAt_orbitLift_rpDown {EN : Type*} [NormedAddCommGroup EN] [Norme
   rw [← rpDown_rpUp.{u} (rpGroup.projection x)] at h
   exact h.comp _ (contMDiff_rpDown _)
 
-/-! ### The band function -/
-
-/-- `w₃²` on `S³`. -/
 def bandSphere (x : S3) : ℝ := (x : E4) 3 ^ 2
 
 theorem bandSphere_invariant (x y : S3) (h : rpGroup.projection x = rpGroup.projection y) :
@@ -188,7 +159,6 @@ theorem bandSphere_invariant (x y : S3) (h : rpGroup.projection x = rpGroup.proj
   · rfl
   · simp [bandSphere]
 
-/-- `[w] ↦ w₃²` on `P`. -/
 def bandFn (y : projectiveThreeSpaceLift.{u}.Carrier) : ℝ :=
   orbitLift rpGroup bandSphere bandSphere_invariant (rpDown y)
 
@@ -206,7 +176,6 @@ theorem contMDiff_bandFn : ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ bandFn.{u} := b
 
 theorem continuous_bandFn : Continuous bandFn.{u} := contMDiff_bandFn.continuous
 
-/-- The level `½` of `bandFn` is regular (for any linear change of the model). -/
 theorem mfderiv_bandFn_ne_zero {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
     (e : E3 ≃L[ℝ] E') (y : projectiveThreeSpaceLift.{u}.Carrier) (hy : bandFn y = 1 / 2) :
     mfderiv ((𝓡 3).transContinuousLinearEquiv e) 𝓘(ℝ, ℝ) bandFn y ≠ 0 := by
@@ -278,8 +247,6 @@ theorem mfderiv_bandFn_ne_zero {E' : Type*} [NormedAddCommGroup E'] [NormedSpace
     ((e.contMDiff_transContinuousLinearEquiv_right.mpr hγ).mdifferentiable (by simp) 0) hD
   exact mul_ne_zero (mul_ne_zero two_ne_zero hw₃) hhpos.ne'
 
-/-! ### The antipodal parametrisation `S² × ℝ → P` -/
-
 theorem projParam_mem (x : S2) (t : ℝ) : (√(1 + t ^ 2))⁻¹ • e4Join x t ∈ S3 := by
   rw [mem_sphere_zero_iff_norm, norm_smul, norm_inv, Real.norm_eq_abs,
     abs_of_nonneg (Real.sqrt_nonneg _)]
@@ -288,10 +255,8 @@ theorem projParam_mem (x : S2) (t : ℝ) : (√(1 + t ^ 2))⁻¹ • e4Join x t 
   rw [← Real.sqrt_sq (norm_nonneg (e4Join (x : E3) t)), h]
   exact inv_mul_cancel₀ (Real.sqrt_pos.mpr (by positivity)).ne'
 
-/-- The point `(x, t) / √(1 + t²)` of `S³`. -/
 def projParamSphere (q : S2 × ℝ) : S3 := ⟨_, projParam_mem q.1 q.2⟩
 
-/-- **The antipodal parametrisation** `(x, t) ↦ [(x, t) / √(1 + t²)]`. -/
 def projTheta (q : S2 × ℝ) : projectiveThreeSpaceLift.{u}.Carrier :=
   rpUp (rpGroup.projection (projParamSphere q))
 
@@ -331,9 +296,6 @@ theorem bandFn_projTheta_lt_one (q : S2 × ℝ) : bandFn.{u} (projTheta q) < 1 :
   rw [bandFn_projTheta, div_lt_one (by positivity)]
   linarith
 
-/-! ### The unit vector of a nonzero vector of `ℝ³` -/
-
-/-- `v / ‖v‖` (and a fixed point at `0`). -/
 def unitS2 (v : E3) : S2 :=
   if hv : v = 0 then ⟨EuclideanSpace.single 0 1, by simp⟩ else
     ⟨‖v‖⁻¹ • v, by
@@ -377,8 +339,6 @@ theorem contMDiffAt_unitS2 {v : E3} (hv : v ≠ 0) :
     rfl
   exact contMDiffAt_subtype_iff.mp (hc ⟨v, hv⟩)
 
-/-! ### The inverse map `P → TotalSpace F V` -/
-
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   {EB : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB] {HB : Type*} [TopologicalSpace HB]
   {IB : ModelWithCorners ℝ EB HB}
@@ -387,7 +347,6 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   [∀ b, NormedAddCommGroup (V b)] [∀ b, InnerProductSpace ℝ (V b)]
   [FiberBundle F V] [VectorBundle ℝ F V]
 
-/-- On `S³`: `(w₃ / ‖w'‖) • ν (w' / ‖w'‖)`, `w' = (w₀, w₁, w₂)` (a constant at `w' = 0`). -/
 def projSphereMap (ν : S2 → TotalSpace F V) (x : S3) : TotalSpace F V :=
   if e4Head (x : E4) = 0 then ν (unitS2 0)
   else rankOneParam ν (unitS2 (e4Head (x : E4)), (x : E4) 3 / ‖e4Head (x : E4)‖)
@@ -421,7 +380,6 @@ theorem projSphereMap_invariant (ν : S2 → TotalSpace F V)
     rw [h1, h2]
     exact (rankOneParam_deck ν (fun p => -p) hνneg _ _).symm
 
-/-- **The inverse map** `P → TotalSpace F V`. -/
 def projInvMap (ν : S2 → TotalSpace F V) (hνneg : ∀ x, ν (-x) = ⟨(ν x).proj, -(ν x).2⟩)
     (y : projectiveThreeSpaceLift.{u}.Carrier) : TotalSpace F V :=
   orbitLift rpGroup (projSphereMap ν) (projSphereMap_invariant ν hνneg) (rpDown y)
@@ -463,7 +421,6 @@ theorem contMDiffAt_projInvMap (ν : S2 → TotalSpace F V)
 
 omit [NormedAddCommGroup F] [NormedSpace ℝ F] [TopologicalSpace B]
   [TopologicalSpace (TotalSpace F V)] [FiberBundle F V] [VectorBundle ℝ F V] in
-/-- `projInvMap ∘ projTheta = Φ`. -/
 theorem projInvMap_projTheta (ν : S2 → TotalSpace F V)
     (hνneg : ∀ x, ν (-x) = ⟨(ν x).proj, -(ν x).2⟩) (q : S2 × ℝ) :
     projInvMap.{u} ν hνneg (projTheta q) = rankOneParam ν q := by
@@ -483,7 +440,6 @@ theorem projInvMap_projTheta (ν : S2 → TotalSpace F V)
     mul_one, smul_eq_mul]
   field_simp
 
-/-- `projTheta` inverts `projInvMap` off `{w' = 0}`. -/
 theorem projTheta_coords {x : S3} (hx : e4Head (x : E4) ≠ 0) :
     projTheta.{u} (unitS2 (e4Head (x : E4)), (x : E4) 3 / ‖e4Head (x : E4)‖) =
       rpUp (rpGroup.projection x) := by
@@ -501,7 +457,6 @@ theorem projTheta_coords {x : S3} (hx : e4Head (x : E4) ≠ 0) :
     mul_inv_cancel₀ hn.ne', one_smul, mul_div_cancel₀ _ hn.ne']
   exact e4Join_head_last _
 
-/-- Points of `{w₃² < 1}` have `w' ≠ 0`. -/
 theorem e4Head_ne_zero_of_bandFn_lt {x : S3} (hx : bandFn.{u} (rpUp (rpGroup.projection x)) < 1) :
     e4Head (x : E4) ≠ 0 := by
   rw [bandFn_rpUp] at hx
@@ -512,7 +467,6 @@ theorem e4Head_ne_zero_of_bandFn_lt {x : S3} (hx : bandFn.{u} (rpUp (rpGroup.pro
 
 omit [NormedAddCommGroup F] [NormedSpace ℝ F] [TopologicalSpace B]
   [TopologicalSpace (TotalSpace F V)] [FiberBundle F V] [VectorBundle ℝ F V] in
-/-- On the band the radial coordinate has absolute value at most one. -/
 theorem abs_coord_le_one_of_bandFn_le {x : S3}
     (hx : bandFn.{u} (rpUp (rpGroup.projection x)) ≤ 1 / 2) :
     |(x : E4) 3 / ‖e4Head (x : E4)‖| ≤ 1 := by

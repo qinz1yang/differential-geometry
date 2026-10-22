@@ -5,7 +5,7 @@ import Mathlib.Topology.MetricSpace.Lipschitz
 set_option autoImplicit false
 open Set Metric DifferentialGeometry.Analysis
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 variable {X : Type*} [MetricSpace X]
 
@@ -97,4 +97,4 @@ theorem tsupport_edge_chart_cutoff_subset {p : X} {Δ δ C : ℝ} {Λ : NNReal}
   change dist y.val p ≤ 15 * Δ
   linarith
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

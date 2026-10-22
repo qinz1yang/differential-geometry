@@ -3,10 +3,6 @@ import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCoreC
 import DifferentialGeometry.Topology.VanKampen.BoundaryCollarInjection
 import DifferentialGeometry.Topology.Sphere.SphereSimplyConnected
 
-/-!
-# SelectedCoreAmbientFundamentalGroup
--/
-
 set_option autoImplicit false
 noncomputable section
 open Set Function TopologicalSpace

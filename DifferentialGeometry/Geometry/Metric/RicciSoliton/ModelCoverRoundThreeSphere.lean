@@ -45,7 +45,6 @@ theorem solitonModelCovering_roundThreeSphere_potential
   rw [← solitonModelCovering_potential hπ]
   exact roundThreeSphereShrinkerPotential_apply y
 
-
 theorem solitonModelCovering_roundThreeSphere_finite_deckGroup
     {g : SmoothRiemannianMetric I M} {f : C^∞⟮I, M; ℝ⟯}
     {p : sphere (0 : EuclideanSpace ℝ (Fin 4)) 1 → M}
@@ -56,7 +55,6 @@ theorem solitonModelCovering_roundThreeSphere_finite_deckGroup
     Subtype.preconnectedSpace (isPreconnected_sphere
       (Module.one_lt_rank_of_one_lt_finrank (by norm_num)) 0 1)
   exact finite_coveringDeckGroup_of_compactSpace (solitonModelCovering_isCoveringMap hπ)
-
 
 theorem solitonModelCovering_roundThreeSphere_quotient
     {g : SmoothRiemannianMetric I M} {f : C^∞⟮I, M; ℝ⟯}
@@ -91,7 +89,6 @@ theorem solitonModelCovering_roundThreeSphere_quotient
     hp.orbitRelQuotientDiffeomorph_apply _, hp.orbitRelQuotientDiffeomorph_symm_apply _,
     solitonModelCovering_quotient_metric hπ hp, solitonModelCovering_quotient_potential hπ hp,
     solitonModelCovering_roundThreeSphere_potential hπ⟩
-
 
 theorem solitonModelCovering_roundThreeSphere_of_quotient_isometry
     {G : Type*} [Group G] [Finite G]
@@ -136,7 +133,6 @@ theorem solitonModelCovering_roundThreeSphere_of_quotient_isometry
   · intro x
     rw [hf]
     exact roundThreeSphereShrinkerPotential_apply x
-
 
 theorem exists_solitonModelCovering_roundThreeSphere_iff
     {g : SmoothRiemannianMetric I M} {f : C^∞⟮I, M; ℝ⟯}

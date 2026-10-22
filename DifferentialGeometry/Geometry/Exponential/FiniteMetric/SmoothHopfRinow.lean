@@ -1,16 +1,6 @@
 import DifferentialGeometry.Geometry.Exponential.FiniteMetric.SmoothDirections
 import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Completeness
 
-/-!
-# Hopf–Rinow for a complete smooth metric, in the ported (finite-order) language
-
-The frozen CM2.b statement `hopfRinow_finite` for a SMOOTH metric, obtained by calling the
-existing smooth development through the row-3 bridge instead of re-proving it: minimizing unit
-directions from the soul toolkit (`soul_unit_minimizing_initial`, smooth `minExp`), translated by
-`expMap_smul_eq_intrinsicGeodesic`, plus the finite-order speed bound and completeness of the flow
-(`Completeness.lean`). Lane CM-H, 2026-10-04.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -32,9 +22,6 @@ variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
-/-- **Hopf–Rinow for a complete smooth metric** (the frozen CM2.b statement at `n = ∞`), through the
-smooth API: proper, flow complete, and every two points joined by a minimizing radial geodesic of
-the ported exponential map. -/
 theorem hopfRinow_smooth (g : DifferentialGeometry.SmoothRiemannianMetric I M)
     (hEnorm : DifferentialGeometry.Geometry.Riemannian.IsMetricNorm g) :
     ProperSpace M ∧ g.geodesicFlowDomain = univ ∧

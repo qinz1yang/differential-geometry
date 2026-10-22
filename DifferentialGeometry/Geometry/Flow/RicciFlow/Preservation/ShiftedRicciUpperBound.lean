@@ -1,26 +1,10 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.NonnegativeCurvatureOperator
 
-/-!
-# Preservation of a time-dependent shift of the three-dimensional Ricci upper bound
-
-For a smooth Ricci flow on a compact boundaryless 3-manifold let
-`A = ricciUpperBoundSec S = (R / 2) g - Ric`. For a differentiable `f` with
-`2 f(t) Ric ≤ f'(t) g` on `[0, T]`, the tensor `A + f(t) g(t)` stays nonnegative on `[0, T]` if it
-is nonnegative at `t = 0`.
-
-The proof is the weak tensor maximum principle (`tensor_weak_maximum_principle`) applied to the
-section family `A + f(t) g(t)` with reaction `N(A) + f'(t) g - 2 f(t) Ric`, where `N` is the
-reaction `ricciUpperBoundReact` of `NonnegativeCurvatureOperator.lean`. Its quadratic form is
-invariant under adding multiples of the metric (re-proved here for an arbitrary shift), which
-gives the null-eigenvector condition, the parabolic inequality and a zero Lipschitz constant for
-the maximum principle's internal barrier. With `f ≡ 0` this is `ricci_upper_bound_preserved`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
@@ -33,8 +17,6 @@ variable {H : Type*} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 variable [IsManifold I ∞ M]
-
-/-! ### Quadratic shift invariance of the reaction -/
 
 private theorem reactAt_eq_neg_shiftNAt
     (g : SmoothRiemannianMetric I M) {x : M}
@@ -115,8 +97,6 @@ private theorem reactAt_add_smul_metric
   rw [h1, h2, hneg]
   exact congrArg Neg.neg hshift'
 
-/-- The quadratic form of `ricciUpperBoundReact` is unchanged when a multiple of the metric is
-added to a symmetric bilinear input. -/
 theorem ricciUpperBoundReact_add_smul_metric
     (t : Real) (g : SmoothRiemannianMetric I M)
     {A : RawTwoTensorField (I := I) (M := M)} {x : M}
@@ -189,8 +169,6 @@ theorem ricciUpperBoundReact_add_smul_metric
   rw [hT]
   exact reactAt_add_smul_metric (I := I) g hdim TA c v
 
-/-! ### The shifted family and its reaction -/
-
 private noncomputable def shiftSec
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     [T2Space M]
@@ -252,8 +230,6 @@ private theorem shiftReact_shiftSec
   ricciUpperBoundReact_add_smul_metric (I := I) t (S.base.metric t) hdim
     ((ricci_upper_bound_sec_symm (I := I) S Set.univ) t (Set.mem_univ t) x)
     (twoTensorSecToFamily_bilin (I := I) (M := M) (ricciUpperBoundSec S) t x) c v
-
-/-! ### Regularity of the shifted family -/
 
 private theorem shiftSec_symm
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
@@ -374,8 +350,6 @@ private theorem shiftSec_barrierRegularity
     simp only [shiftReact]
     rw [hbar, shiftSec_raw (I := I) S f t, hS1, hS2]
     simp
-
-/-! ### Parabolic inequality, null condition and spatial derivatives -/
 
 private theorem shiftSec_parabolic
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
@@ -498,10 +472,6 @@ private theorem shiftSpatial
   · intro t
     exact hA.second t
 
-/-! ### The preservation theorem -/
-
-/-- Preservation of `(R / 2) g - Ric + f(t) g ≥ 0` along a smooth Ricci flow on a compact
-boundaryless 3-manifold, for a differentiable `f` with `2 f(t) Ric ≤ f'(t) g` on `[0, T]`. -/
 theorem ricci_upper_bound_add_smul_metric_preserved
     [I.Boundaryless] [T2Space M]
     [VectorBundle Real E (TangentSpace I : M -> Type _)]
@@ -561,4 +531,4 @@ theorem ricci_upper_bound_add_smul_metric_preserved
   rw [shiftSec_apply (I := I) S f t x v v, twoTensorSecToFamily_apply] at h
   exact h
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

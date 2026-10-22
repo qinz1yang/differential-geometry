@@ -1,13 +1,5 @@
 import DifferentialGeometry.Analysis.InnerProductSpace.AnchorAlignment
 
-/-!
-# Consumers of FC20 and FC21
-
-With zero distortion, FC20 says that a distance-preserving map of the ball of radius `2a` fixing
-the origin agrees with one linear isometry on the ball of radius `a`; FC21 then turns an exact
-raw factor identity `Ψ = f(Pu - c) + d` into an exact affine coisometry identity.
--/
-
 set_option autoImplicit false
 
 open Module
@@ -45,8 +37,6 @@ theorem exists_coisometry_eq_of_exact_raw_factor {X : Type*} (u : X → F) (Ψ :
   rw [sub_sub, sub_eq_zero] at h
   exact h
 
-/-- FC20 for `n = 1` in W4-EGP's real form (`RealAnchorAlignment.exists_sign_of_real_anchor_alignment`
-has the same conclusion without the bound `20δ ≤ a`). -/
 theorem exists_sign_of_anchor_alignment_real {a δ : ℝ} (ha : 0 < a) (hδ : 0 ≤ δ)
     (hδa : 20 * δ ≤ a) (f : ℝ → ℝ) (h0 : f 0 = 0)
     (hdist : ∀ v w, |v| < 2 * a → |w| < 2 * a → |(|f v - f w| - |v - w|)| ≤ δ) :

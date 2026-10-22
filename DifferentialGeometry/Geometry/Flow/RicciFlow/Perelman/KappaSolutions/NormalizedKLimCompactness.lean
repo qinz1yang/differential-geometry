@@ -8,7 +8,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Filter _root_.Manifold
 open DifferentialGeometry.Geometry.Curvature
@@ -158,6 +158,6 @@ theorem exists_normalized_klim_canonical_slice_limit
   exact ⟨L, phi, hphi, Phi, hconnected, hcomplete, hscalarBase, hnotflat,
     hoperator, hnoncollapsed, hconv⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

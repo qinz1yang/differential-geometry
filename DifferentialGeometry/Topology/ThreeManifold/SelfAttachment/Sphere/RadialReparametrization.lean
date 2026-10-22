@@ -28,7 +28,6 @@ theorem exists_stereographic_cylinder_reparametrization :
       (by norm_num) (by norm_num) (by rw [hd₀]; norm_num) (by rw [hd₁]; norm_num)
   exact ⟨D, hm, himg, hlow, hupp⟩
 
-
 def unitIntervalRestriction (D : ℝ ≃ₘ[ℝ] ℝ) (hI : D '' Icc (0 : ℝ) 1 = Icc (0 : ℝ) 1) :
     Diffeomorph (𝓡∂ 1) (𝓡∂ 1) (Icc (0 : ℝ) 1) (Icc (0 : ℝ) 1) ∞ := by
   let H := (D.toHomeomorph.image (Icc (0 : ℝ) 1)).trans (Homeomorph.setCongr hI)

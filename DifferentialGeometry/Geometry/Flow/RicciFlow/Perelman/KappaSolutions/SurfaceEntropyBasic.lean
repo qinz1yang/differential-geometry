@@ -5,7 +5,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
@@ -23,18 +23,14 @@ private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 private local instance : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
 
-
 def surfaceArea (g : SmoothRiemannianMetric I M) : ℝ :=
   (riemannianVolumeMeasure (I := I) (M := M) g).real Set.univ
-
 
 def totalScalarCurvature (g : SmoothRiemannianMetric I M) : ℝ :=
   ∫ x, metricScalarAt (I := I) g x ∂(riemannianVolumeMeasure (I := I) (M := M) g)
 
-
 def meanScalarCurvature (g : SmoothRiemannianMetric I M) : ℝ :=
   totalScalarCurvature g / surfaceArea g
-
 
 def surfaceEntropy (g : SmoothRiemannianMetric I M) : ℝ :=
   ∫ x, metricScalarAt (I := I) g x *
@@ -72,7 +68,6 @@ theorem surfaceArea_scaleMetric
   rw [surfaceVolume_scaleMetric g hdim c hc, measureReal_ennreal_smul_apply,
     ENNReal.toReal_ofReal hc.le]
 
-
 theorem totalScalarCurvature_scaleMetric
     (g : SmoothRiemannianMetric I M) (hdim : Module.finrank ℝ E = 2)
     (c : ℝ) (hc : 0 < c) :
@@ -82,7 +77,6 @@ theorem totalScalarCurvature_scaleMetric
   rw [surfaceVolume_scaleMetric g hdim c hc, integral_smul_measure,
     ENNReal.toReal_ofReal hc.le, smul_eq_mul, integral_const_mul,
     ← mul_assoc, mul_inv_cancel₀ hc.ne', one_mul]
-
 
 theorem surfaceEntropy_scaleMetric
     (g : SmoothRiemannianMetric I M) (hdim : Module.finrank ℝ E = 2)
@@ -100,7 +94,6 @@ theorem surfaceEntropy_scaleMetric
   simp_rw [mul_assoc]
   rw [integral_const_mul, ← mul_assoc, mul_inv_cancel₀ hc.ne', one_mul]
 
-
 theorem surfaceEntropy_lower_and_eq_iff_constant [Nonempty M]
     (g : SmoothRiemannianMetric I M)
     (hpositive : ∀ x : M, 0 < metricScalarAt (I := I) g x) :
@@ -109,6 +102,6 @@ theorem surfaceEntropy_lower_and_eq_iff_constant [Nonempty M]
         ∃ c : ℝ, ∀ x : M, metricScalarAt (I := I) g x = c) :=
   surfaceEntropy_minimum g hpositive
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

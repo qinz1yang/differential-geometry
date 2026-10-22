@@ -29,7 +29,7 @@ theorem rescale_inv_ratio (m : MetricSpace X) {a b : ℝ} (ha : 0 < a) (hb : 0 <
 
 end MetricSpace
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 theorem lipschitzWith_normalized_scale {X : Type*} [m : MetricSpace X]
     {ρ : X → ℝ} {Λ : NNReal} (hρ : LipschitzWith Λ ρ) {p : X} (hp : 0 < ρ p) :
@@ -47,4 +47,4 @@ theorem lipschitzWith_normalized_scale {X : Type*} [m : MetricSpace X]
     _ ≤ ((Λ : ℝ) * @dist X m.toDist x y) / ρ p := div_le_div_of_nonneg_right hh hp.le
     _ = _ := by ring
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

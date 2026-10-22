@@ -2,22 +2,6 @@ import DifferentialGeometry.Geometry.Thurston.EquivariantRoundMetricA5EvolutionC
 import DifferentialGeometry.Geometry.Operator.Hessian.TimeDerivative
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Connection.Intrinsic
 
-/-!
-# The time derivative of the Hessian along a surface Ricci flow
-
-Chapter 7, packet P8, surface lemma U1, route (a), step a5.2 (potential gauge, design D18 (ii),
-review 18 §1.2, second input).
-
-Along a Ricci flow `∂ₜ g = -2 Ric = -R g` of surfaces, for a function family `f` jointly smooth on
-`(0, T) × M` with time derivative `fₜ` at `t`:
-* `surfaceFlow_nablaRicci_eq`: `∇Ric = ½ dR ⊗ g` (`covStep_two_of_eq_smul_metric`);
-* `surfaceFlow_leviCivitaVariation_pair`: `g(∂ₜΓ(w, v), z) = ½ (-dR(v) g(w, z) - dR(w) g(v, z)
-  + dR(z) g(v, w))` (`leviCivita_variation_pair_eq_neg_ricci_cov_deriv`);
-* `surfaceFlow_hessFun_hasDerivAt`: `∂ₜ ∇²f = ∇²fₜ + 𝔅` with
-  `𝔅(v, w) = ½ (dR(v) df(w) + df(v) dR(w) - ⟨∇R, ∇f⟩ g(v, w))`, from
-  `hessianSec_leviCivita_hasDerivAt` (`∂ₜ Hess = Hess(∂ₜ f) - df(∂ₜΓ)`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -25,11 +9,11 @@ noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open Bundle Filter Topology Set
 open scoped Manifold ContDiff
 
-namespace GC.Geometry
+namespace DifferentialGeometry.Geometry
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -148,4 +132,4 @@ theorem surfaceFlow_hessFun_hasDerivAt (hdim : Module.finrank ℝ E = 2)
   rw [surfaceFlow_leviCivitaVariation_pair hdim S hS ht x v w]
   ring
 
-end GC.Geometry
+end DifferentialGeometry.Geometry

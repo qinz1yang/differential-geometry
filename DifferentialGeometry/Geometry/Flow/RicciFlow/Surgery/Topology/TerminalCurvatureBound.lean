@@ -9,7 +9,7 @@ open Set
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -36,9 +36,9 @@ theorem mapsTo_terminalRegularRegion_of_isSolutionOn_closedInterval
   rw [terminalRegularRegion_eq_top_of_isSolutionOn_closedInterval S hS hab hsub]
   exact fun _ _ => Set.mem_univ _
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -124,7 +124,6 @@ theorem IncomingSlab.not_isCompact_connectedComponent_of_singularEndpoint
     (U := (G.terminalRegularOpen : Set P.Carrier)) G.terminalRegularOpen.isOpen x hcompact
   exact G.terminalRegularRegion_ne_univ_of_singularEndpoint hsingular htop
 
-
 end OrientedThreeStage
 
 theorem GeometricCutoffRecord.terminalRegularRegion_ne_univ
@@ -134,4 +133,4 @@ theorem GeometricCutoffRecord.terminalRegularRegion_ne_univ
   OrientedThreeStage.IncomingSlab.terminalRegularRegion_ne_univ_of_singularEndpoint _
     R.singular
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

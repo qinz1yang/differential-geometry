@@ -2,13 +2,11 @@ import DifferentialGeometry.Geometry.Metric.LargeCloudNearestAllJets
 import DifferentialGeometry.Topology.Manifold.NearestNormalGraphConverse
 import DifferentialGeometry.Topology.Manifold.NearestNormalDiscCoordinates
 
-/-! The original cloud nearest map gives a whole buffered normal-disc homeomorphism. -/
-
 set_option autoImplicit false
 noncomputable section
 open Set Metric DifferentialGeometry.Analysis
 open scoped BigOperators NNReal ContDiff Manifold
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 universe u
 
 theorem exists_uniform_large_cloud_nearest_normal_disc_coordinates
@@ -177,4 +175,4 @@ theorem exists_uniform_large_cloud_nearest_normal_disc_coordinates
   intro z
   rfl
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

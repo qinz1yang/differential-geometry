@@ -1,20 +1,5 @@
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftRegularity
 
-/-!
-# The transverse shift of a geodesic and its Gauss lemma (S-SHIFT2)
-
-For a point `p` of the tangent bundle and a vector field `ξ` along the geodesic `γ t = π φ_t(p)`,
-the transverse shift is `α(t, h) = π φ_h(γ t, ξ t)` (`transverseShift`; it equals
-`exp_{γ t}(h ξ t)` on the flow domain), and `G(t, h) = |∂ₜα|²` is its transverse speed
-(`transverseSpeedSq`).
-
-* `hasDerivAt_gauss_pairing_curve`: for a `C^r` curve `c` in the tangent bundle along which
-  `|c|_g = 1`, the pairing of `∂ₕ` with `∂ₛ` of `(s, h) ↦ π φ_h(c s)` is constant in `h` (the chart
-  kernel `MetricKoszul.hasDerivAt_gauss_chart` with a moving base point).
-* `inner_transverseShift_gauss`: if `ξ` is a unit field orthogonal to `γ'` and `t ↦ (γ t, ξ t)` is
-  differentiable at `t₀`, then `⟨∂ₕα, ∂ₜα⟩(t₀, h) = 0` for every `h`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -28,13 +13,11 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-/-- The transverse shift `α(t, h) = π φ_h(γ t, ξ t)` of the geodesic `γ t = π φ_t(p)` along `ξ`. -/
 def transverseShift {n : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) (p : TangentBundle I M)
     (ξ : ℝ → E) (z : ℝ × ℝ) : M :=
   (g.geodesicFlow (⟨(g.geodesicFlow p z.1).proj, ξ z.1⟩ : TangentBundle I M) z.2).proj
 
-/-- The transverse speed `G(t, h) = |∂ₜ α(t, h)|²_g` of the transverse shift. -/
 def transverseSpeedSq {n : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) (p : TangentBundle I M)
     (ξ : ℝ → E) (z : ℝ × ℝ) : ℝ :=
@@ -43,7 +26,6 @@ def transverseSpeedSq {n : ℕ∞ω}
     (mfderiv 𝓘(ℝ, ℝ) I (fun s => transverseShift g p ξ (s, z.2)) z.1 1)
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M] in
-/-- Translating the parameter of a curve does not change its velocity. -/
 theorem mfderiv_comp_const_add_apply {f : ℝ → M} {s₀ : ℝ}
     (hf : MDifferentiableAt 𝓘(ℝ, ℝ) I f s₀) :
     mfderiv 𝓘(ℝ, ℝ) I (fun s => f (s₀ + s)) 0 1 = mfderiv 𝓘(ℝ, ℝ) I f s₀ 1 := by
@@ -103,7 +85,6 @@ private theorem gauss_pairing_eq_chart (hr1 : 1 ≤ r)
   rw [h1, h2]
   rfl
 
-/-- **Gauss pairing along a moving base point.** -/
 theorem hasDerivAt_gauss_pairing_curve (hr : 2 ≤ r) {c : ℝ → TangentBundle I M}
     (hc : ContMDiffAt 𝓘(ℝ, ℝ) I.tangent r c 0) (hdom : g.geodesicFlowDomain = univ)
     (hspeed : ∀ᶠ s in 𝓝 (0 : ℝ), g.inner (c s).proj (c s).snd (c s).snd = 1) (t₀ : ℝ) :
@@ -181,7 +162,6 @@ theorem hasDerivAt_gauss_pairing_curve (hr : 2 ≤ r) {c : ℝ → TangentBundle
   obtain ⟨htsrc, htd⟩ := ht
   exact gauss_pairing_eq_chart g hr1 (hΦc t) htsrc htd
 
-/-- **Gauss lemma for the transverse shift.** -/
 theorem inner_transverseShift_gauss (hr : 2 ≤ r) (hdom : g.geodesicFlowDomain = univ)
     (p : TangentBundle I M) {ξ : ℝ → E} {t₀ : ℝ}
     (hV : ContMDiffAt 𝓘(ℝ, ℝ) I.tangent r
@@ -207,13 +187,11 @@ theorem inner_transverseShift_gauss (hr : 2 ≤ r) (hdom : g.geodesicFlowDomain 
         tendsto_const_nhds.add tendsto_id
       rwa [add_zero] at h
     exact htend.eventually hunit
-  -- the pairing is constant in `h`
   set P : ℝ → ℝ := fun h => g.inner (g.geodesicFlow (c 0) h).proj (g.geodesicFlow (c 0) h).snd
     (mfderiv 𝓘(ℝ, ℝ) I (fun s : ℝ => (g.geodesicFlow (c s) h).proj) 0 1) with hP
   have hPd : ∀ h, HasDerivAt P 0 h := fun h => hasDerivAt_gauss_pairing_curve g hr hc hdom hspeed h
   have hconst : P h = P 0 := is_const_of_deriv_eq_zero (f := P)
     (fun h => (hPd h).differentiableAt) (fun h => (hPd h).deriv) h 0
-  -- the value at `h = 0`
   have hP0 : P 0 = 0 := by
     have hfun : (fun s : ℝ => (g.geodesicFlow (c s) 0).proj) =
         fun s => (g.geodesicFlow p (t₀ + s)).proj := by
@@ -245,7 +223,6 @@ theorem inner_transverseShift_gauss (hr : 2 ≤ r) (hdom : g.geodesicFlowDomain 
       _ = g.inner (g.geodesicFlow (c 0) 0).proj (g.geodesicFlow (c 0) 0).snd
           (g.geodesicFlow p t₀).snd := hkey2 _ _ _ _ (htr.trans hvel)
       _ = 0 := by rw [hbase]; exact hperp
-  -- identification with the transverse shift
   have hαd : MDifferentiableAt 𝓘(ℝ, ℝ) I (fun s => transverseShift g p ξ (s, h)) t₀ := by
     have hin : ContMDiffAt 𝓘(ℝ, ℝ) (I.tangent.prod 𝓘(ℝ, ℝ)) r (fun s : ℝ => (V s, h)) t₀ :=
       hV.prodMk contMDiffAt_const

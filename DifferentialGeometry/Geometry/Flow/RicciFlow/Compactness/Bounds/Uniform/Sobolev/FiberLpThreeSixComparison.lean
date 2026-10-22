@@ -1,5 +1,4 @@
 import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.OperatorField.LpProduct
-
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Uniform.Sobolev.GagliardoNirenberg
 
 set_option autoImplicit false
@@ -10,7 +9,6 @@ open Bundle Manifold MeasureTheory Set DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal NNReal
 
 namespace DifferentialGeometry
-namespace PDE
 namespace RicciFlow
 
 open DifferentialGeometry.CheegerGromovCompactness
@@ -74,7 +72,6 @@ theorem fiber_lp_three_le_uniform_constant_mul_lp_six
       mul_le_mul_of_nonneg_right hroot lpNorm_nonneg
 
 end RicciFlow
-end PDE
 end DifferentialGeometry
 
 end

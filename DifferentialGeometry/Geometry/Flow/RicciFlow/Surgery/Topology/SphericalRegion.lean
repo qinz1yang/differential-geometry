@@ -4,14 +4,12 @@ import DifferentialGeometry.Topology.SphereSeparation.SideClosureDisjoint
 import DifferentialGeometry.Topology.SphereSeparation.HalfSpaceClosure
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventData
 
-
-
 noncomputable section
 
 open Set Bundle Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -237,7 +235,6 @@ theorem exists_unique_exterior_of_notMem_region (P : OrientedThreeStage.{u})
     fun _ hd => exterior_branch_eq_of_mem P C E hd
       (Classical.choose_spec (exists_exterior_of_notMem_region P C E hx))⟩
 
-
 theorem sphereEmbedding_of_region (P : OrientedThreeStage.{u}) (C : SmoothSphericalRegion P)
     (b : C.Boundary) :
     IsSmoothEmbedding (𝓡 2) ThreeModel ∞ (fun y : Sphere 2 => (C.sphere b y).1) :=
@@ -392,4 +389,4 @@ theorem smoothSphericalRegion_of_collar_side (P : OrientedThreeStage.{u})
            sphere_disjoint := fun b d h => absurd (Subsingleton.elim b d) h
            boundary_eq := hbdy }⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

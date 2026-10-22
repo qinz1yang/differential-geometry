@@ -53,7 +53,6 @@ theorem integral_weak_deriv_fderiv_comm
   filter_upwards [] with x
   rw [fderiv_fderiv_apply_comm hφ x w v]
 
-
 theorem integral_weak_deriv_divergence
     {ι : Type*} (s : Finset ι)
     (U W R DR : E → ℝ) (V H : ι → E → ℝ) (v w : E) (e : ι → E)
@@ -166,7 +165,6 @@ theorem integral_weak_product_deriv
   simp_rw [add_mul]
   rw [integral_add hK hJ]
   linarith
-
 
 theorem integral_weak_deriv_weighted_divergence
     {ι : Type*} (s : Finset ι) (hΩ : IsOpen Ω)
@@ -419,6 +417,5 @@ theorem ae_eq_of_weak_second_deriv_comm [FiniteDimensional ℝ E] [BorelSpace E]
   have hi := hVw φ hφ hφc hφs
   have hk := hWv φ hφ hφc hφs
   linarith
-
 
 end DifferentialGeometry.Analysis.Sobolev

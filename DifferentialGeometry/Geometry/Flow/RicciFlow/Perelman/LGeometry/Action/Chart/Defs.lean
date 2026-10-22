@@ -6,7 +6,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open MeasureTheory
 open scoped ContDiff Manifold
@@ -39,6 +39,6 @@ noncomputable def lChartAction
     {L : Real} (u : timeH1 E L) : Real :=
   ∫ r in (0 : Real)..L, lChartLagrangian S T a p u r
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end

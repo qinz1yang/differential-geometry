@@ -7,10 +7,10 @@ set_option autoImplicit false
 noncomputable section
 
 open Set
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -116,4 +116,4 @@ theorem RetainedCoreHistory.exists_scalar_bound_at_distance_of_not_capWindowPoin
     (fun T hT hTs hTle => hnc T hT hTs (hTle.trans hσt₀.le)) (by linarith)
     (fun hcw => hnot (hcw.of_le_time hσt₀.le hSb (by linarith)))) z hz
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

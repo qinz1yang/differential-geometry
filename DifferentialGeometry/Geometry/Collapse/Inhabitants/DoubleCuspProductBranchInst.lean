@@ -1,41 +1,23 @@
 import DifferentialGeometry.Geometry.Collapse.Inhabitants.DoubleCuspStandingSequenceInstApplications
 
-/-!
-# The double-cusp instance takes the PRODUCT branch (lane BDRY-INST2)
-
-The boundary producers conclude "product OR separation": either `W ≅ T² × [0, 1]` by a
-diffeomorphism carrying two labelled boundary components `i ≠ j` to the two ends, or the cusp
-collars are separated. For the double cusp `T² × [0, 240]` the product alternative holds with the
-ORIGINAL labels `0, 1` and the tree's polar diffeomorphism `torusMonodromyPolarDiffeomorph`.
-
-* `doubleCusp_product_alternative_INST2`: any nearly cuspidal boundary on `annulusCircleCarrier`
-  (any metric) whose components are `doubleCuspBoundary` satisfies the product alternative;
-* `exists_doubleCusp_standing_sequence_product_INST2`: the corrected standing sequence of
-  `exists_doubleCusp_standing_sequence_ratio_INST`, with the product alternative for each member.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 universe u
 
-/-- **The product alternative for the double cusp.** For every metric `g` on the carrier
-`T² × [0, 240]` and every nearly cuspidal boundary whose two components are the two ends
-`doubleCuspBoundary`, the labels `0 ≠ 1` and the inverse polar diffeomorphism
-`Torus × [0, 1] ≅ T² × [0, 240]` carry component `0` to `{t = 0}` and component `1` to `{t = 1}`. -/
 theorem doubleCusp_product_alternative_INST2
     {g : SmoothRiemannianMetric annulusCircleCarrier.{u}.model annulusCircleCarrier.{u}.Carrier}
     {K : ℕ} {δ : ℝ} (B : NearlyCuspidalBoundary annulusCircleCarrier.{u} g K δ)
     (hc : B.count = 2) (hcomp : ∀ i, B.component i = doubleCuspBoundary.{u} (Fin.cast hc i)) :
     ∃ (i j : Fin B.count), i ≠ j ∧
       ∃ D : Diffeomorph (torusModel.prod (𝓡∂ 1)) annulusCircleCarrier.{u}.model
-          (Torus × Set.Icc (0 : ℝ) 1) annulusCircleCarrier.{u}.Carrier ∞,
+          (Topology.Torus × Set.Icc (0 : ℝ) 1) annulusCircleCarrier.{u}.Carrier ∞,
         (∀ p, D p ∈ B.component i ↔ p.2.1 = 0) ∧ ∀ p, D p ∈ B.component j ↔ p.2.1 = 1 := by
   refine ⟨Fin.cast hc.symm 0, Fin.cast hc.symm 1, fun h => ?_,
     torusMonodromyPolarDiffeomorph.{u}.symm, fun p => ?_, fun p => ?_⟩
@@ -53,10 +35,6 @@ theorem doubleCusp_product_alternative_INST2
       Subtype.ext_iff]
     rfl
 
-/-- **The corrected standing sequence, in the product branch.** One `A` (positive everywhere),
-then for every `δ₀ > 0` connected universe-`0` double cusps with the three standing hypotheses at
-`δ_{n+1}` (two boundary components each) AND, for each member, the product alternative of the
-boundary producers for the same `B n` with its original labels. -/
 theorem exists_doubleCusp_standing_sequence_product_INST2 (K : ℕ) :
     ∃ A : ℝ → ℝ, (∀ w, 0 < A w) ∧ ∀ δ₀ : ℝ, 0 < δ₀ →
       ∃ (W : ℕ → CompactCarrier.{0}) (_ : ∀ n, ConnectedSpace (W n).Carrier)
@@ -64,7 +42,7 @@ theorem exists_doubleCusp_standing_sequence_product_INST2 (K : ℕ) :
         (B : ∀ n, NearlyCuspidalBoundary (W n) (g n) K (boundaryCounterexampleRatio δ₀ (n + 1))),
         (∀ n, (B n).count = 2) ∧
         (∀ n, ∃ (i j : Fin (B n).count), i ≠ j ∧
-          ∃ D : Diffeomorph (torusModel.prod (𝓡∂ 1)) (W n).model (Torus × Set.Icc (0 : ℝ) 1)
+          ∃ D : Diffeomorph (torusModel.prod (𝓡∂ 1)) (W n).model (Topology.Torus × Set.Icc (0 : ℝ) 1)
             (W n).Carrier ∞,
             (∀ p, D p ∈ (B n).component i ↔ p.2.1 = 0) ∧
               ∀ p, D p ∈ (B n).component j ↔ p.2.1 = 1) ∧

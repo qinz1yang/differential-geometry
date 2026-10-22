@@ -25,7 +25,6 @@ import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.CurvatureCom
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
-
 noncomputable section
 
 open Set Function Filter Manifold Bundle MeasureTheory intervalIntegral

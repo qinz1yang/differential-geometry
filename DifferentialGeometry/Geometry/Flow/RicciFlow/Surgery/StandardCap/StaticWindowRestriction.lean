@@ -4,14 +4,14 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.Canonica
 set_option autoImplicit false
 noncomputable section
 open Set Manifold TopologicalSpace DifferentialGeometry
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Topology.Manifold.Attachment
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.StandardCap
 
 private local instance : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp⟩
 private local instance quotientChartedSpace {B : ℝ} {hB : 0 < B} :
@@ -143,4 +143,4 @@ def restrictWindow (hD' : 0 < D') (hD'D : D' ≤ D) :
     (add_le_add hD'D (le_refl 1)) w.properties.window_fit _
 
 end CanonicalStaticInsertionWitness
-end DifferentialGeometry.PDE.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.StandardCap

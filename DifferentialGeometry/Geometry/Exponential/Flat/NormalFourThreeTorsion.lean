@@ -1,12 +1,6 @@
 import DifferentialGeometry.Geometry.Exponential.Flat.NormalKleinThreeTorsion
 import DifferentialGeometry.Geometry.Exponential.Flat.SmallHolonomyClassification
 
-/-!
-No actual normal four-element point subgroup can coexist with a nontrivial cubic motion in
-free positive lattice affine holonomy. The involutive branch gives genuine tetrahedral
-torsion; the cyclic-four branch forces cyclic holonomy with incompatible actual orders.
--/
-
 set_option autoImplicit false
 
 noncomputable section

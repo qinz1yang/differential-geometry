@@ -7,7 +7,7 @@ open Bundle Manifold Set MeasureTheory
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+namespace DifferentialGeometry.RicciFlow.Extinction.Families
 
 open CurveShortening
 
@@ -31,4 +31,4 @@ theorem ramp_length_evolution (B : RicciBackground (I := I) (M := Q) D a b) :
   intro v hv
   exact (h.2.2 s hs v ⟨hv.1, hv.2.trans htb⟩).1
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+end DifferentialGeometry.RicciFlow.Extinction.Families

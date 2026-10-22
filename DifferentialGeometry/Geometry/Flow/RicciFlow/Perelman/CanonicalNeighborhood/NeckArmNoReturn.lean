@@ -2,16 +2,15 @@ import DifferentialGeometry.Geometry.Metric.Distance.Basic
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CylinderBallCapture
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TransverseGeometry
 
-
 set_option autoImplicit false
 noncomputable section
 open Manifold Set
 open scoped Topology Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private theorem distance_toReal_oscillation_le
     {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
@@ -40,19 +39,16 @@ universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold I3 ∞ M]
 
-
 theorem rescaledMetric_zero {J : RealTimeInterval} (S : SolutionOn (I := I3) (M := M) J)
     (t Q : ℝ) (hQ : 0 < Q) :
     rescaledMetric S t Q hQ 0 = scaleMetric Q hQ (S.base.metric t) := by
   simp only [rescaledMetric, parabolicTime_zero]
-
 
 theorem edistOf_rescaledMetric_zero {J : RealTimeInterval}
     (S : SolutionOn (I := I3) (M := M) J) (t Q : ℝ) (hQ : 0 < Q) (y z : M) :
     riemannianEDistOf (rescaledMetric S t Q hQ 0) y z =
       ENNReal.ofReal (Real.sqrt Q) * riemannianEDistOf (S.base.metric t) y z := by
   rw [rescaledMetric_zero S t Q hQ, edistOf_scale]
-
 
 theorem MinimizingArm.edistOf_start {g : SmoothRiemannianMetric I3 M} {x : M}
     (a : MinimizingArm g x) {s : ℝ} (hs : s ∈ Icc (0 : ℝ) a.length) :
@@ -68,7 +64,6 @@ theorem MinimizingArm.edistOf_start {g : SmoothRiemannianMetric I3 M} {x : M}
     rw [← hd, a.start, riemannianEDistOf_self] at htop
     exact (by simp : (0 : ℝ≥0∞) ≠ ⊤) htop
   · exact (ENNReal.ofReal_toReal hne).symm.trans (congrArg ENNReal.ofReal hd)
-
 
 theorem exists_fixed_neck_central_diameter :
     ∃ Dc : ℝ, 0 < Dc ∧ ∀ (J : RealTimeInterval) (S : SolutionOn (I := I3) (M := M) J)
@@ -92,7 +87,6 @@ theorem exists_fixed_neck_central_diameter :
     (rescaledMetric S t (S.scalar t x) neck.Q_pos 0) (by norm_num : (0 : ℝ) ≤ 1) hgamma
   rw [hstart, hend] at hdist
   exact hdist.trans hlen
-
 
 theorem StrongNeck.centralSphere_distance_sub_center_le
     {J : RealTimeInterval} {S : SolutionOn (I := I3) (M := M) J}
@@ -122,8 +116,6 @@ theorem StrongNeck.centralSphere_distance_sub_center_le
     apply (le_div_iff₀ hsqrt).mpr
     simpa only [mul_comm] using hreal
   exact (distance_toReal_oscillation_le (S.base.metric t) p v (neck.map y) hfinite).trans hbound
-
-
 
 theorem StrongNeck.le_edistOf_of_height [T2Space M] {J : RealTimeInterval}
     {S : SolutionOn (I := I3) (M := M) J} {eps : ℝ} {x : M} {t : ℝ}
@@ -160,7 +152,6 @@ theorem StrongNeck.le_edistOf_of_height [T2Space M] {J : RealTimeInterval}
   have hb : |l| ≤ R := abs_le.mpr ⟨hz.2.1, hz.2.2⟩
   linarith
 
-
 theorem MinimizingArm.not_mem_centralSphere_of_far [T2Space M] {J : RealTimeInterval}
     {S : SolutionOn (I := I3) (M := M) J} {eps : ℝ} {x : M} {t : ℝ}
     (a : MinimizingArm (S.base.metric t) x) (neck : StrongNeck S eps x t)
@@ -192,7 +183,6 @@ theorem MinimizingArm.not_mem_centralSphere_of_far [T2Space M] {J : RealTimeInte
     mul_le_mul_of_nonneg_left hw.1 (Real.sqrt_nonneg (S.scalar t x))
   linarith
 
-
 theorem exists_fixed_neck_arm_no_return_depth [T2Space M] :
     ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (J : RealTimeInterval) (S : SolutionOn (I := I3) (M := M) J)
       (eps : ℝ) (x : M) (t : ℝ) (neck : StrongNeck S eps x t)
@@ -204,7 +194,6 @@ theorem exists_fixed_neck_arm_no_return_depth [T2Space M] :
   intro J S eps x t neck a s₀ hs₀ q l hpt hl hl'
   exact a.not_mem_centralSphere_of_far neck hDc.le (hdiam J S eps x t neck) hs₀ hpt
     (by linarith) hl'
-
 
 theorem exists_fixed_neck_two_arm_no_return_depth [T2Space M] :
     ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (J : RealTimeInterval) (S : SolutionOn (I := I3) (M := M) J)
@@ -222,4 +211,4 @@ theorem exists_fixed_neck_two_arm_no_return_depth [T2Space M] :
   exact ⟨hone J S eps x t neck a s hs p k hak hk hk',
     hone J S eps x t neck b v hv q l hbl hl hl'⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

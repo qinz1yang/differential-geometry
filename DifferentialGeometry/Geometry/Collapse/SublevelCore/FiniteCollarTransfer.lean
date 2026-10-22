@@ -1,26 +1,6 @@
 import DifferentialGeometry.Geometry.Geodesic.Convergence.FiniteMinimizingLimit
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.FiniteUniformCollar
 
-/-!
-# The uniform source collar for a finite-order limit (B4 and LC51′)
-
-LC51 (A:22607–22660, X84/LC5X's `exists_collar_constants_core_isotopy`) needs, besides LC49, the
-transfer of a model directional margin to EVERY source minimizing direction on one tail; its proof
-uses LC50. For the finite-order limit of LFR14 this is done here with LC50′
-(`exists_subseq_inward_direction_limit_finite`). Lane F8-NEW2, task 4.
-
-* `pullbackMetricCoefficients_extChartAt_mfderiv`: the pulled-back chart coefficients of `j` read
-  the source metric on pushed vectors.
-* `tendsto_pushforward_inner_of_tendsto`: if `⟨x k, ξ k⟩ → ⟨x₀, ξ₀⟩` and `⟨x k, ζ k⟩ → ⟨x₀, ζ₀⟩` in
-  `TN`, then `g_k(dj_k ξ_k, dj_k ζ_k) → G(ξ₀, ζ₀)` (only the `C⁰` coefficient convergence is used).
-* `eventually_pushforward_inner_le_of_finite_limit` (**B4**): a field with `G(V, v) ≤ -a` for
-  every limit minimizing direction to `n` and `G(V, V) ≤ B²` along a compact `C` has, on one tail,
-  `|(j_i)_* V| ≤ 2B` and `g_i((j_i)_* V, w) ≤ -α` for EVERY `α < a` and EVERY source minimizing
-  direction `w` to `j_i n`.
-* `exists_uniform_collar_finite_limit` (**LC51′**, collar half): LC49′ followed by B4 for a core
-  `D` with `B̄(n, 1/2) ⊆ int D`, `D ⊆ B(n, 2)` and strict negativity on `∂D`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -72,8 +52,6 @@ section Approximant
 variable {M' : Type*} [MetricSpace M'] [ChartedSpace H M'] [IsManifold I ∞ M']
 
 omit [FiniteDimensional ℝ E] in
-/-- The pulled-back chart coefficients of `j` at the chart reading of `y` evaluate the source
-metric on the pushed vectors. -/
 theorem pullbackMetricCoefficients_extChartAt_mfderiv (g : SmoothRiemannianMetric I M')
     {K : ℕ} (hK : 1 ≤ K) (j : PartialDiffeomorph I I N M' K) (x₀ : N) {y : N}
     (hy : y ∈ (extChartAt I x₀).source) (hyj : y ∈ j.source) (ξ ζ : TangentSpace I y) :
@@ -100,9 +78,6 @@ theorem pullbackMetricCoefficients_extChartAt_mfderiv (g : SmoothRiemannianMetri
 
 end Approximant
 
-/-- **Pushed inner products converge.** Under LFR14-shaped chart convergence (`C⁰` suffices),
-if `⟨x k, ξ k⟩ → ⟨x₀, ξ₀⟩` and `⟨x k, ζ k⟩ → ⟨x₀, ζ₀⟩` in `TN` with `x k` in a compact set, then
-`g_k(dj_k ξ_k, dj_k ζ_k) → G(ξ₀, ζ₀)`. -/
 theorem tendsto_pushforward_inner_of_tendsto {r : ℕ∞} (hr : 1 ≤ r)
     (G : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : N → Type _))
     (g : ∀ i, SmoothRiemannianMetric I (M i)) {K : ℕ} (hK : 1 ≤ K)
@@ -128,7 +103,6 @@ theorem tendsto_pushforward_inner_of_tendsto {r : ℕ∞} (hr : 1 ≤ r)
   have hjsrc : ∀ᶠ k in atTop, x k ∈ (j k).source := by
     filter_upwards [hexh C hC] with k hk
     exact hk (hx k)
-  -- the readings in the tangent chart at `⟨x₀, 0⟩`
   have hread : ∀ (p₀ : TangentSpace I x₀) (p : ∀ k, TangentSpace I (x k)),
       Tendsto (fun k => (⟨x k, p k⟩ : TangentBundle I N)) atTop
         (𝓝 (⟨x₀, p₀⟩ : TangentBundle I N)) →
@@ -146,7 +120,6 @@ theorem tendsto_pushforward_inner_of_tendsto {r : ℕ∞} (hr : 1 ≤ r)
     filter_upwards [hxsrc] with k hk
     simp only [Function.comp_apply]
     rw [extChartAt_tangent_apply_eq_mfderiv (⟨x₀, 0⟩ : TangentBundle I N) ⟨x k, p k⟩ hk]
-  -- the coefficients at the moving reading converge to the limit coefficients
   have hz₀t : extChartAt I x₀ x₀ ∈ (extChartAt I x₀).target := mem_extChartAt_target x₀
   have htgt : (extChartAt I x₀).target ∈ 𝓝 (extChartAt I x₀ x₀) :=
     (isOpen_extChartAt_target x₀).mem_nhds hz₀t
@@ -177,17 +150,11 @@ theorem tendsto_pushforward_inner_of_tendsto {r : ℕ∞} (hr : 1 ≤ r)
   exact pullbackMetricCoefficients_extChartAt_mfderiv (g k) hK (j k) x₀
     (by rwa [extChartAt_source]) hkj (ξ k) (ζ k)
 
-
 section Limit
 
 variable [ProperSpace N] [RiemannianBundle (fun x : N => TangentSpace I x)]
   [IsRiemannianManifold I N] [∀ i, CompleteSpace (M i)]
 
-/-- **B4: pushed-field margin and norm bound (the LC50′ step of LC51).** LFR14-shaped data. A field
-`V`, continuous along the compact `C`, with `G(V, v) ≤ -a` for every limit minimizing direction `v`
-to `n` and `G(V, V) ≤ B²` on `C`. Then for every `α < a`, on one tail, the pushed fields satisfy
-`g_i((j_i)_* V, (j_i)_* V) ≤ (2B)²` and `g_i((j_i)_* V, w) ≤ -α` for EVERY source minimizing unit
-direction `w` from `j_i x` to `j_i n`. -/
 theorem eventually_pushforward_inner_le_of_finite_limit {r : ℕ∞} (hr : 1 ≤ r)
     (G : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : N → Type _))
     (hGnorm : ∀ (x : N) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (G.inner x w w)))
@@ -218,7 +185,6 @@ theorem eventually_pushforward_inner_le_of_finite_limit {r : ℕ∞} (hr : 1 ≤
       Tendsto (fun k => (⟨y k, V (y k)⟩ : TangentBundle I N)) atTop
         (𝓝 (⟨y₀, V y₀⟩ : TangentBundle I N)) := fun y y₀ hy₀ hy hylim =>
     (hV y₀ hy₀).tendsto.comp (tendsto_nhdsWithin_iff.mpr ⟨hylim, Eventually.of_forall hy⟩)
-  -- the norm bound
   have hnorm : ∀ᶠ i in atTop, ∀ x ∈ C,
       (g i).inner (j i x) (mfderiv I I (j i : N → M i) x (V x))
         (mfderiv I I (j i : N → M i) x (V x)) ≤ (2 * B) ^ 2 := by
@@ -246,7 +212,6 @@ theorem eventually_pushforward_inner_le_of_finite_limit {r : ℕ∞} (hr : 1 ≤
       ge_of_tendsto hL (Eventually.of_forall fun k => (hy (φ k)).le)
     have hle := hVB y₀ hy₀C
     nlinarith
-  -- the directional margin
   have hdir : ∀ᶠ i in atTop, ∀ x ∈ C,
       ∀ w ∈ ContMDiffRiemannianMetric.finiteMinimizingDirectionsTo (g i) {j i n} (j i x),
         (g i).inner (j i x) (mfderiv I I (j i : N → M i) x (V x)) w ≤ -α := by
@@ -291,12 +256,6 @@ theorem eventually_pushforward_inner_le_of_finite_limit {r : ℕ∞} (hr : 1 ≤
   filter_upwards [hnorm, hdir] with i hi hi'
   exact fun x hx => ⟨hi x hx, hi' x hx⟩
 
-/-- **LC51′ (collar half) for a finite-order limit.** LFR14-shaped data with `2 ≤ r`. For a
-compact model core `D` with `B̄(n, 1/2) ⊆ int D`, `D ⊆ B(n, 2)` and a field `V`, continuous on an
-open `O ⊇ ∂D`, strictly negative against every limit minimizing direction to `n` along `∂D`,
-there are `α, B > 0` and an open collar `U ⊇ ∂D` with compact closure in `(B(n, 3) ∖ {n}) ∩ O`
-such that, on one tail, `|(j_i)_* V| ≤ 2B` and `g_i((j_i)_* V, w) ≤ -α` on `closure U` for EVERY
-source minimizing unit direction `w` to `j_i n`. -/
 theorem exists_uniform_collar_finite_limit {r : ℕ∞} (hr : 2 ≤ r)
     (G : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : N → Type _))
     (hGnorm : ∀ (x : N) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (G.inner x w w)))

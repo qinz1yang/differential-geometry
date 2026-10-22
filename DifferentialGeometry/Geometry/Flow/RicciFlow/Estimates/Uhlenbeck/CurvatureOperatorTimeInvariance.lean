@@ -5,7 +5,7 @@ import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ExteriorPositiv
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle CovariantDerivative Set
 open DifferentialGeometry.Geometry.Connection
@@ -125,7 +125,6 @@ theorem traceNormalizedCurvatureEndomorphism_pullback_kernel_and_range_eq_of_con
     hs ht (x := x)
   rw [hA' s hs x, hA' t ht x] at h
   exact h
-
 
 theorem exists_uhlenbeck_isometry_with_constant_curvatureOperator_kernel_and_range
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
@@ -298,4 +297,4 @@ theorem traceNormalizedCurvatureEndomorphism_pullback_kernel_and_range_eq_on_int
   have horthorth := congrArg (fun K : Submodule ℝ (⋀[ℝ]^2 (V x)) => Kᗮ) horth
   simpa using horthorth
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

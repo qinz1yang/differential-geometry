@@ -2,29 +2,6 @@ import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalTubeDefs
 import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Completeness
 import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.ManifoldDerivative
 
-/-!
-# The local normal tube of a finite-order slice (lane CMS3-FLOW, S3-TUBE, G1)
-
-Design `docs/geometrization/chapter13/design-finite-soul-three-20261004.md` §3 "S3-TUBE".
-
-Let `S` be a `C^r` slice (`r ≥ 2`) of a complete manifold with a `C^(r+1)` metric `g`, `s₀ ∈ S`, and
-`c` a slice chart at `s₀` carrying `S` onto the affine subspace `A` (direction `D`). With `P` the
-orthogonal projection onto `D`, `y₀ = c s₀`, `B = (c.symm)^* g` and `N y = normalRaiseFinite (B y)`,
-the vector `N y w` (`w ⊥ D`) is `B y`-orthogonal to `D`, so
-
-  `sliceTubeParam z = ⟨c.symm (y₀ + P z), dc.symm (N (y₀ + P z) (z − P z))⟩`
-
-parametrizes the normal vectors of `S` near `⟨s₀, 0⟩` by `z ∈ E = D ⊕ D^⊥`.
-
-* `contMDiffAt_sliceTubeParam`: the parametrization is `C^(r−1)` into `TM`.
-* `exists_local_normalTube` (**main**): there are an open `U ⊆ M`, a map `ψ₀ : M → TM` of class
-  `C^(r−1)` on `U`, and `δ > 0` such that every normal vector `v` based within `δ` of `s₀` and of
-  `g`-length `< δ` has `exp v ∈ U` and `ψ₀ (exp v) = v`. Route: `exp ∘ sliceTubeParam` has invertible
-  differential `dc.symm ∘ (P + N y₀ (1 − P))` at `0` (`B`-orthogonality); IFT at order one, invertibility
-  on an open set, IFT at order `r − 1`; `ψ₀ = sliceTubeParam ∘ (local inverse)`; every normal vector
-  `v` near `⟨s₀, 0⟩` is `sliceTubeParam` of `(c v.proj − y₀) + gramOpFinite (B (c v.proj)) (dc v)`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -40,15 +17,12 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-/-- The local normal-tube parametrization in a slice chart `c` (base point `y₀`, slice direction
-`D`). -/
 def sliceTubeParam {n k : ℕ∞ω} (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _))
     (c : PartialDiffeomorph I 𝓘(ℝ, E) M E k) (y₀ : E) (D : Submodule ℝ E)
     [D.HasOrthogonalProjection] (z : E) : TangentBundle I M :=
   ⟨c.symm (y₀ + D.starProjection z), mfderiv 𝓘(ℝ, E) I c.symm (y₀ + D.starProjection z)
     (normalRaiseFinite (slicePullbackFinite g c (y₀ + D.starProjection z)) (z - D.starProjection z))⟩
 
-/-- The tube parametrization is `C^m` on the preimage of the chart target (`m + 1 ≤ k`, `m ≤ n`). -/
 theorem contMDiffAt_sliceTubeParam {n k m : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _))
     (c : PartialDiffeomorph I 𝓘(ℝ, E) M E k) (hmn : m ≤ n) (hmk : m + 1 ≤ k) (hk : k ≠ 0)
@@ -353,7 +327,6 @@ private theorem normalTube_reconstruct
     (isCoercive_slicePullbackFinite g hk0 hyt), hdcsa]
   exact tangentBundle_mk_eq hcyx rfl
 
-/-- **The local normal tube at a point of a `C^r` slice.** -/
 theorem exists_local_normalTube
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -401,12 +374,10 @@ theorem exists_local_normalTube
     contMDiffAt_sliceTubeParam g c hmn hm1 hk0 y₀ D hz
   have hTs : ∀ z ∈ V₀, ContMDiffAt 𝓘(ℝ, E) I m T z := fun z hz =>
     (hexp.of_le hmr).contMDiffAt.comp z (hJs z hz)
-  -- the differential at `0`
   set dcs : E →L[ℝ] E := mfderiv 𝓘(ℝ, E) I c.symm y₀ with hdcs
   have hTd : MDifferentiableAt 𝓘(ℝ, E) I T 0 := (hTs 0 h0V₀).mdifferentiableAt hm0
   set L : E →L[ℝ] E := mfderiv 𝓘(ℝ, E) I T 0 with hL
   obtain ⟨hLD, hLN⟩ := normalTube_ray_derivatives g hr1 c hk0 y₀ hy₀t hcy₀ D hTd
-  -- invertibility
   have hdcs_inj : ∀ a : E, dcs a = 0 → a = 0 := by
     intro a ha
     have h := mfderiv_apply_mfderiv_symm_tube hk0 hy₀t a
@@ -421,10 +392,8 @@ theorem exists_local_normalTube
   have hLinv : L.IsInvertible :=
     ⟨(LinearEquiv.ofBijective (L : E →ₗ[ℝ] E) ⟨hLinj, hLsurj⟩).toContinuousLinearEquiv,
       by ext v; rfl⟩
-  -- inverse function theorem
   obtain ⟨Φ, h0Φ, hEq⟩ :=
     normalTube_localDiffeomorph (r - 1) hm_ge T V₀ hV₀o h0V₀ hTs hLinv
-  -- the local inverse
   set W : Set M := Φ.target ∩ (Φ.symm : M → E) ⁻¹' (Φ.source ∩ V₀) with hW
   have hWo : IsOpen W := Φ.symm.contMDiffOn.continuousOn.isOpen_inter_preimage Φ.open_target
     (Φ.open_source.inter hV₀o)
@@ -434,7 +403,6 @@ theorem exists_local_normalTube
     have hsymm : ContMDiffAt I 𝓘(ℝ, E) m (Φ.symm : M → E) x :=
       Φ.symm.contMDiffOn.contMDiffAt (Φ.open_target.mem_nhds hx.1)
     exact ((hJs _ hx.2.2).comp x hsymm).contMDiffWithinAt
-  -- the inverse parameter of a normal vector
   set prm : TangentBundle I M → E := fun v =>
     (c v.proj - y₀) + gramOpFinite (B (c v.proj)) (mfderiv I 𝓘(ℝ, E) c v.proj v.snd) with hprm
   have hprm0 : prm (⟨s₀, 0⟩ : TangentBundle I M) = 0 := by
@@ -454,7 +422,6 @@ theorem exists_local_normalTube
   obtain ⟨δ, hδ, hδO⟩ := exists_forall_mem_of_mem_nhds_zero g s₀ hO
   refine ⟨W, hWo, ψ₀, hψ₀s, δ, hδ, fun v hv hvd hvg => ?_⟩
   obtain ⟨⟨hprmΦ, hprmV⟩, hvc⟩ := hδO v hvd hvg
-  -- `v` is the parametrization of its inverse parameter
   set x : M := v.proj with hx
   have hxS : x ∈ S := hv.1
   have hxc : x ∈ c.source := hvc

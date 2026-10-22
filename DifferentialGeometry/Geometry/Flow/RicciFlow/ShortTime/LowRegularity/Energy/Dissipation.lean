@@ -6,7 +6,7 @@ set_option backward.isDefEq.respectTransparency false
 open Bundle Manifold DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff BigOperators
 
-namespace DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 open DifferentialGeometry.Integral.Connection
 open DifferentialGeometry.Integral.L2
@@ -216,6 +216,6 @@ theorem n_diff_h1_rung
   rw [ccTensorToHs_add (I := I) (M := M) g₀ 2 (1 : ℝ)]
   exact (norm_add_le _ _).trans (add_le_add ha2 ha1norm)
 
-end DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 end

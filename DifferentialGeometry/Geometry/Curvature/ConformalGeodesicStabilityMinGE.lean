@@ -1,19 +1,6 @@
 import DifferentialGeometry.Geometry.Curvature.ConformalIndexFormGE
 import DifferentialGeometry.Geometry.Curvature.ConformalGeodesicStabilityConsumerGE
 
-/-!
-# IMS05′ 第 (5) 步：极小曲线 ⇒ 一维稳定性不等式 ⇒ 半径界（S-W-GEO G2 收口）
-
-`ConformalIndexFormGE.index_form_nonneg_GE`（极小性 ⇒ 指标形式非负，`ρ` 全局 `C²` 且为正）与
-G1 的 `weighted_stability_of_second_variation_GE` / `radius_le_of_second_variation_GE`（指标形式 ⇒
-`g_Σ` 弧长下的 `hstab` ⇒ `r ≤ 2π√(2/(3σ))`）串联：
-
-* `ρ̃`（`hρt`）是全局 `C²` 正函数，**只在 `c([0, L])` 的邻域上等于 `u √lam`**（`hloc`）——
-  这正是 complete-ification（`ρ̃ ≥ δ > 0` 截断延拓）给出的形状；
-* `c` 为全局 `C²` 正则曲线，在 `g_Σ` 弧长参数化（`lam(c)‖c′‖² = 1` 在 `[0, L]` 上），
-  在 `C¹` 曲线类里（固定端点）`ℓ_ρ̃` 极小（`hmin`）。
--/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -22,7 +9,6 @@ open scoped Topology ContDiff
 
 namespace DifferentialGeometry.Geometry
 
-/-- 极小性 ⇒ 以 `ρ = u √lam` 表述的指标形式非负（`hρt` 与 `u √lam` 在 `c([0,L])` 邻域上相等）。 -/
 theorem index_form_of_minimizing_GE {u lam ρt : ℂ → ℝ} {L : ℝ} {c : ℝ → ℂ} (hL : 0 ≤ L)
     (hρt : ContDiff ℝ 2 ρt) (hρtpos : ∀ z, 0 < ρt z)
     (hloc : ∀ s ∈ Icc 0 L, ρt =ᶠ[𝓝 (c s)] fun p => u p * Real.sqrt (lam p))
@@ -46,7 +32,6 @@ theorem index_form_of_minimizing_GE {u lam ρt : ℂ → ℝ} {L : ℝ} {c : ℝ
     rw [hp]
   rw [e1, e2]
 
-/-- 收口：`ρ̃ = u√lam`（局部）下，`g_Σ` 弧长参数化的 `ĝ`-极小曲线满足 `hstab`（O-IFACE G3 的第一输入）。 -/
 theorem weighted_stability_of_minimizing_GE
     {u lam q ρt : ℂ → ℝ} {μ L : ℝ} {c : ℝ → ℂ} {v Q : ℝ → ℝ} (hL : 0 ≤ L)
     (hρt : ContDiff ℝ 2 ρt) (hρtpos : ∀ z, 0 < ρt z)
@@ -71,7 +56,6 @@ theorem weighted_stability_of_minimizing_GE
     (fun _ => rfl) hu0 hlam0 hu hlam hpde harc hv hQ
     (index_form_of_minimizing_GE hL hρt hρtpos hloc hc hreg hmin)
 
-/-- 全链 consumer：极小曲线 ⇒ `r ≤ 2π √(2/(3σ))`（IMS05 的 (5) ⇒ (6)，唯一的输入是 `ĝ`-极小性）。 -/
 theorem radius_le_of_minimizing_GE
     {u lam q ρt : ℂ → ℝ} {μ σ r L : ℝ} {c : ℝ → ℂ}
     (hL : 0 < L) (hσ : 0 < σ) (hrL : r ≤ L) (hμ : 0 ≤ μ)

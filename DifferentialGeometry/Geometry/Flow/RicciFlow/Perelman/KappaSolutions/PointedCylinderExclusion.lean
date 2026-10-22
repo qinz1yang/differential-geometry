@@ -5,7 +5,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Set _root_.Topology
 open DifferentialGeometry.CheegerGromovCompactness
@@ -50,6 +50,6 @@ theorem pointedLimit_not_nontrivialCylinderQuotient
     exact hlimit (d ∘ CylinderDiagonalQuotient.projectiveSlice)
       (d.isEmbedding.comp CylinderDiagonalQuotient.isClosedEmbedding_projectiveSlice.isEmbedding)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

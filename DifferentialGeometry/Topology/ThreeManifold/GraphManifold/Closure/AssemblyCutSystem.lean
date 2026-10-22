@@ -2,60 +2,18 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Assembl
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySeams
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementarizeProof
 
-/-!
-# Chapter-14 assembly, bridge B3: regular cut data → `EmbeddedCutSystem` → `TorusPresentation`
-
-Lane ASM-B3 of `docs/geometrization/chapter14/design-fc39-fc42-assembly-20261004.md` (§3 B3, §4 row §2;
-external draft §(b) B3). The producer of the EXISTING `GC.Seifert.EmbeddedCutSystem W .withBoundary`
-(`Seifert/EmbeddedPieces.lean:260–298`) from `RegularCutData`: finitely many `PieceFold`s covering `W`,
-whole interior torus seams (`TorusSeam`) with the half collars they induce in their side pieces
-(the two-sided equalities of B2 on all of `0 ≤ s < 1`), external half collars pulled back from the
-ports `E` (`externalLift_eq` on the whole half-collar source), boundary exhaustion and the overlap law.
-A self-seam (`side c true = side c false`) is allowed, so the piece maps need not be injective.
-
-* `RegularCutData.toCutSystem`: the ports of a piece are the seam sides and external tori it owns,
-  numbered by `Fintype.equivFin`; `sides_bijective` is the bijectivity of an equivalence; the
-  matchings are identities and the seams are the given collars (no shrinking).
-* `collar_disjoint`: two different seams by `seam_disjoint`; the two sides of ONE seam (also a
-  self-seam) by injectivity of the seam on its source after a push to positive height
-  (`portPoint_not_mem_portTarget_flip`); seam side against external torus by the port protection
-  `external_seam_disjoint`; two external tori by `E.disjoint`.
-* `external_local` (`isLocalDiffeomorphAt_externalLift`) from `externalLift_eq`: on the target of the
-  external lift the piece map is `E.collar ∘ externalLift⁻¹` (a half-space local inverse), not from
-  full rank.
-* `cutMap_eq_cutMap_iff`: the kernel of the fold is exactly the seam relation (no third preimage).
-* `exists_torusPresentation_of_regularCutData`: the frozen B3 statement, through
-  `EmbeddedCutSystem.toTorusPresentation` (`:1297`) and `pieceDiffeomorph` (`:1443`).
-
-Deviations from the frozen interface: `RegularCutData` has the extra field `external_seam_disjoint`
-(port protection; design erratum E2, main's decision 2026-10-04), and `boundary_exhausted` is stated
-as the equality of the boundary with the set of port tori instead of a pointwise iff (same content;
-an iff field fails the `explicitVarsOfIff` linter on its projection). The B3 theorem text is
-verbatim.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-/-- The producer-side data of B3: pieces, their seam half collars (B2-side outputs) and their
-external half collars (pulled back from `E`), with the actual overlap law.
-
-The last field `external_seam_disjoint` is not in the frozen interface (design erratum E2). Without
-it B3 is false: on `W = T² × [0, 3]` take the pieces `T² × [0, 2]` and `T² × [2, 3]`, one seam
-`(t, s) ↦ (t, 2 + s)` with target `T² × (1, 3)`, lifts `(t, h) ↦ (t, 2 ∓ h)`, ports
-`E.collar 0 (t, h) = (t, 3h/2)`, `E.collar 1 (t, h) = (t, 3 − h/2)` and the same external lifts.
-Every other field holds, but in any `TorusPresentation` some external collar has an open target
-containing a point of `T² × {3}`, which meets the seam target `T² × (1, 3)`, against
-`TorusPresentation.external_seam_disjoint`; no shrinking of the external collars avoids this. -/
 structure RegularCutData (W : CompactCarrier.{u}) {n : ℕ} (E : BoundaryTori W n) where
   count : ℕ
   count_pos : 0 < count
@@ -70,7 +28,7 @@ structure RegularCutData (W : CompactCarrier.{u}) {n : ℕ} (E : BoundaryTori W 
       (piece (side c b)).Piece ∞
   lift_source : ∀ c b, (lift c b).source = halfCollarSource
   lift_eq : ∀ c b t s (hs : 0 ≤ s), s < 1 →
-    (piece (side c b)).map (lift c b (t, halfPoint s hs)) =
+    (piece (side c b)).map (lift c b (t, halfSpacePoint s hs)) =
       (seam c).collar (t, if b then -s else s)
   externalOwner : Fin n → Fin count
   externalLift : (i : Fin n) →
@@ -91,15 +49,12 @@ namespace RegularCutData
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} (D : RegularCutData W E)
 
-/-- The ports: the two sides of every seam, then the external tori. -/
 abbrev Port := Fin D.seamCount × Bool ⊕ Fin n
 
-/-- The piece owning a port. -/
 def owner : D.Port → Fin D.count
   | .inl p => D.side p.1 p.2
   | .inr i => D.externalOwner i
 
-/-- The half collar of a port, in its owning piece. -/
 def portLift : (x : D.Port) →
     PartialDiffeomorph halfCollarModel (𝓡∂ 3) (Torus × EuclideanHalfSpace 1)
       (D.piece (D.owner x)).Piece ∞
@@ -111,23 +66,18 @@ theorem portLift_source (x : D.Port) : (D.portLift x).source = halfCollarSource 
   · exact D.lift_source c b
   · exact D.externalLift_source i
 
-/-- The ports owned by the piece `j`. -/
 abbrev OwnedPort (j : Fin D.count) := {x : D.Port // D.owner x = j}
 
-/-- The number of boundary tori of the piece `j`. -/
 def torusCount (j : Fin D.count) : ℕ := Fintype.card (D.OwnedPort j)
 
-/-- The numbering of the ports of `j`. -/
 def portEquiv (j : Fin D.count) : D.OwnedPort j ≃ Fin (D.torusCount j) :=
   Fintype.equivFin _
 
-/-- The half collar of an owned port, in the piece `j`. -/
 def ownedLift (j : Fin D.count) (y : D.OwnedPort j) :
     PartialDiffeomorph halfCollarModel (𝓡∂ 3) (Torus × EuclideanHalfSpace 1) (D.piece j).Piece ∞ :=
   Eq.rec (motive := fun k _ => PartialDiffeomorph halfCollarModel (𝓡∂ 3)
     (Torus × EuclideanHalfSpace 1) (D.piece k).Piece ∞) (D.portLift y.1) y.2
 
-/-- The numbered half collars of the piece `j`. -/
 def collar (j : Fin D.count) (l : Fin (D.torusCount j)) :
     PartialDiffeomorph halfCollarModel (𝓡∂ 3) (Torus × EuclideanHalfSpace 1) (D.piece j).Piece ∞ :=
   D.ownedLift j ((D.portEquiv j).symm l)
@@ -140,7 +90,6 @@ theorem collar_portEquiv_mk (x : D.Port) :
     D.collar (D.owner x) (D.portEquiv (D.owner x) ⟨x, rfl⟩) = D.portLift x :=
   D.collar_portEquiv _ _
 
-/-- The side numbering of a port. -/
 def portSide (x : D.Port) : Σ j, Fin (D.torusCount j) :=
   ⟨D.owner x, D.portEquiv (D.owner x) ⟨x, rfl⟩⟩
 
@@ -162,19 +111,13 @@ theorem collar_source (j : Fin D.count) (l : Fin (D.torusCount j)) :
   obtain ⟨x, rfl⟩ := y
   exact D.portLift_source x
 
-/-! ### The cut space and the targets of the ports -/
-
-/-- The disjoint union of the pieces. -/
 abbrev Cut := Σ j, (D.piece j).Piece
 
-/-- The fold of the pieces into `W`. -/
 def cutMap (z : D.Cut) : W.Carrier := (D.piece z.1).map z.2
 
-/-- A point of the half collar of a port, in the cut space. -/
 def portPoint (x : D.Port) (p : Torus × EuclideanHalfSpace 1) : D.Cut :=
   ⟨D.owner x, D.portLift x p⟩
 
-/-- The half collar of a port, as a subset of the cut space. -/
 def portTarget (x : D.Port) : Set D.Cut := D.portPoint x '' halfCollarSource
 
 theorem portTarget_eq (x : D.Port) :
@@ -226,9 +169,6 @@ theorem cutMap_portPoint_inr_mem (i : Fin n) {p : Torus × EuclideanHalfSpace 1}
   rw [D.cutMap_portPoint_inr i hp]
   exact (E.collar i).map_source' ((E.source_eq i).symm ▸ hp)
 
-/-- The two half collars of one seam meet nowhere in the cut space, also for a self-seam: a common
-point would give, after a push to positive height, one point of the seam at heights of opposite
-signs. -/
 theorem portPoint_not_mem_portTarget_flip (c : Fin D.seamCount) {b b' : Bool} (hb : b ≠ b')
     {p : Torus × EuclideanHalfSpace 1} (hp : p ∈ halfCollarSource) :
     D.portPoint (.inl (c, b)) p ∉ D.portTarget (.inl (c, b')) := by
@@ -339,8 +279,6 @@ theorem boundary_eq (j : Fin D.count) :
     · exact Or.inl ⟨c, b, t, rfl, rfl⟩
     · exact Or.inr ⟨i, t, rfl, rfl⟩
 
-/-- `external_local` from the external half-collar equality: on the target of the external lift
-the piece map is the external collar of `W` composed with the inverse lift. -/
 theorem isLocalDiffeomorphAt_externalLift (i : Fin n) {p : Torus × EuclideanHalfSpace 1}
     (hp : p ∈ halfCollarSource) :
     IsLocalDiffeomorphAt (𝓡∂ 3) W.model ∞ (D.piece (D.externalOwner i)).map
@@ -366,9 +304,6 @@ theorem sumElim_portSide :
   funext x
   rcases x with ⟨c, b⟩ | i <;> rfl
 
-/-- **B3, the cut system.** The existing `EmbeddedCutSystem` (`Seifert/EmbeddedPieces.lean:260`)
-of a regular cut: the ports of a piece are the seam sides and external tori it owns, numbered by
-`portEquiv`; the matchings are identities. -/
 def toCutSystem : EmbeddedCutSystem W .withBoundary where
   count := D.count
   count_pos := D.count_pos
@@ -427,10 +362,6 @@ theorem cutMap_portPoint_seam_zero (c : Fin D.seamCount) (b : Bool) (t : Torus) 
     rw [neg_zero]
 
 variable {D} in
-/-- **The kernel of the fold is the seam relation** (review D6 (4)): two points of the cut space
-have the same image in `W` iff they are equal or are the two sides of one seam over one torus
-point; in particular no point of `W` has three preimages. From `EmbeddedCutSystem.fold_eq_fold`
-(boundary exhaustion, the local inverse at interior points and full rank). -/
 theorem cutMap_eq_cutMap_iff {z z' : D.Cut} :
     D.cutMap z = D.cutMap z' ↔ z = z' ∨ ∃ c t,
       (z = D.portPoint (.inl (c, true)) (t, halfZero) ∧
@@ -452,8 +383,6 @@ theorem cutMap_eq_cutMap_iff {z z' : D.Cut} :
     · rw [D.cutMap_portPoint_seam_zero, D.cutMap_portPoint_seam_zero]
     · rw [D.cutMap_portPoint_seam_zero, D.cutMap_portPoint_seam_zero]
 
-/-- **B3, the torus presentation** (`EmbeddedCutSystem.toTorusPresentation`,
-`Seifert/EmbeddedPieces.lean:1297`). -/
 def toTorusPresentation : TorusPresentation W := D.toCutSystem.toTorusPresentation
 
 @[simp]
@@ -488,7 +417,6 @@ theorem toTorusPresentation_matching (c : Fin D.seamCount) :
     D.toTorusPresentation.pairing.matching c = Diffeomorph.refl torusModel Torus ∞ :=
   rfl
 
-/-- The external tori of the presentation are those of `E`, on the whole half collar. -/
 theorem toTorusPresentation_external_collar (i : Fin n) {p : Torus × EuclideanHalfSpace 1}
     (hp : p ∈ halfCollarSource) : D.toTorusPresentation.external.collar i p = E.collar i p := by
   refine (D.toCutSystem.toTorusPresentation_external_collar i p).trans
@@ -498,8 +426,6 @@ theorem toTorusPresentation_external_collar (i : Fin n) {p : Torus × EuclideanH
   rw [D.collar_portSide]
   exact D.externalLift_eq i p hp
 
-/-- The component `j` of the presentation is the piece `j`
-(`EmbeddedCutSystem.pieceDiffeomorph`, `Seifert/EmbeddedPieces.lean:1443`). -/
 def pieceDiffeomorph (j : Fin D.count) :
     (D.piece j).Piece ≃ₘ⟮𝓡∂ 3, (D.toTorusPresentation.Component j).model⟯
       (D.toTorusPresentation.Component j).Carrier :=
@@ -511,11 +437,6 @@ theorem pieceDiffeomorph_apply (j : Fin D.count) (q : (D.piece j).Piece) :
 
 end RegularCutData
 
-/-- **B3 (producer of the existing `EmbeddedCutSystem`, `EmbeddedPieces.lean:260–298`).** Proves
-`collar_disjoint`, `boundary_exhausted`, `sides_bijective` and `external_local` (the latter from
-`externalLift_eq` and the half-space local inverse, NOT from full rank plus disjoint interiors);
-self-seams (`side c true = side c false`) are allowed. Output through `toTorusPresentation`
-(`:1297`) and `pieceDiffeomorph` (`:1443`), with each component identified with its piece. -/
 theorem exists_torusPresentation_of_regularCutData {W : CompactCarrier.{u}} {n : ℕ}
     {E : BoundaryTori W n} (D : RegularCutData W E) :
     ∃ (T : TorusPresentation W) (hc : T.components.count = D.count),
@@ -526,4 +447,4 @@ theorem exists_torusPresentation_of_regularCutData {W : CompactCarrier.{u}} {n :
   ⟨D.toTorusPresentation, rfl, rfl, rfl, fun i => ⟨(D.pieceDiffeomorph i).symm⟩,
     fun c => ⟨c, rfl⟩⟩
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

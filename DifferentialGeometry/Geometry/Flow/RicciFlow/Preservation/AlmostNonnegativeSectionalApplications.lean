@@ -2,23 +2,11 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.AlmostNonnegati
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CompactCommonExistence
 import DifferentialGeometry.Geometry.Comparison.SectionalLowerBound
 
-/-!
-# Applications of the quantitative sectional-curvature preservation (LFR50, B and C)
-
-* Regressions at `ε = 0`. The generic shifted barrier with `f ≡ 0`, and the exponential theorem at
-  `ε = 0`, both give back the conclusion of `metric_curvature_operator_nonnegative_preserved`
-  (nonnegative curvature operator, same sign conventions).
-* Consumer for `ε > 0`, combined with part B. A metric on a compact 3-manifold with `|Rm| ≤ B` and
-  `sec ≥ -ε` starts a Ricci flow on `[0, T]`, `T = compactCurvatureControlTime 3 B`. Along it
-  `|Rm| ≤ B* = √(2B² + 1)` and `sec ≥ -ε e^{6 B* t}`, hence `sec ≥ -ε e^{6 B* T}` uniformly.
-  The same holds for a sequence of metrics with one bound `B` and errors `εₙ` (the LFR50 use).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Set
 open DifferentialGeometry.Geometry.Curvature
@@ -35,8 +23,6 @@ variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 variable [IsManifold I ∞ M]
 
-/-- Regression (`f ≡ 0`): the shifted barrier gives back exact preservation of a nonnegative
-curvature operator, with the conclusion of `metric_curvature_operator_nonnegative_preserved`. -/
 theorem metric_curvature_operator_nonnegative_preserved_of_shifted_barrier
     [I.Boundaryless] [T2Space M]
     [VectorBundle Real E (TangentSpace I : M -> Type _)]
@@ -74,9 +60,6 @@ theorem metric_curvature_operator_nonnegative_preserved_of_shifted_barrier
       rw [ricci_upper_bound_sec_apply (I := I) S t x v v] at h
       linarith)
 
-/-- Regression (`ε = 0`): the exponential sectional estimate at `ε = 0` gives back exact
-preservation of a nonnegative curvature operator, with the conclusion of
-`metric_curvature_operator_nonnegative_preserved`. -/
 theorem metric_curvature_operator_nonnegative_preserved_of_exp_bound
     [I.Boundaryless] [T2Space M]
     [VectorBundle Real E (TangentSpace I : M -> Type _)]
@@ -129,9 +112,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Finit
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [CompactSpace M] [T2Space M]
   [BoundarylessManifold I M]
 
-/-- LFR50 B and C together: a metric with `|Rm| ≤ B` and `sec ≥ -ε` (`ε ≥ 0`) on a compact
-boundaryless 3-manifold has a Ricci flow beyond `T = compactCurvatureControlTime 3 B`. On `[0, T]`
-it keeps `|Rm| ≤ B* = √(2B² + 1)`, `sec ≥ -ε e^{6 B* t}` and `sec ≥ -ε e^{6 B* T}`. -/
 theorem exists_flowTo_sectional_exp_lower_bound
     (g₀ : SmoothRiemannianMetric I M) (hdim : Module.finrank ℝ E = 3) (B ε : ℝ) (hε : 0 ≤ ε)
     (hRm : ∀ x : M, Real.sqrt (normSq0S g₀ x 4 (metricRm04 g₀ x)) ≤ B)
@@ -159,9 +139,6 @@ theorem exists_flowTo_sectional_exp_lower_bound
     Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_left ht.2 hBs)
   nlinarith [mul_le_mul_of_nonneg_left hmono hε]
 
-/-- Sequence form used by LFR50: metrics `gSeq n` with one bound `|Rm| ≤ B` and
-`sec(gSeq n) ≥ -ε n` (`ε n ≥ 0`) have Ricci flows on a common interval `[0, T]`, `T > 0`, each
-existing beyond `T`, with `|Rm| ≤ √(2B² + 1)` and `sec ≥ -ε n · e^{6 √(2B² + 1) t}` there. -/
 theorem exists_common_flows_sectional_exp_lower_bound
     (hdim : Module.finrank ℝ E = 3) (B : ℝ)
     (gSeq : ℕ → SmoothRiemannianMetric I M) (ε : ℕ → ℝ) (hε : ∀ n, 0 ≤ ε n)
@@ -180,4 +157,4 @@ theorem exists_common_flows_sectional_exp_lower_bound
 
 end Consumer
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

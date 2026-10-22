@@ -1,21 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.DistinctPoleWeightedStagePropagation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.DistinctPoleBirthWeightedMinimum
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.DistinctPoleBirthWeightedMinimumPortC11P
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.NonnegativeEventWindowEndpointPair
-
-/-!
-# S-CH11-FIX11 port of astra `DistinctPoleBirthStagePropagation`（`PortC11P`）
-
-来源：donor `DistinctPoleBirthStagePropagation.lean`（Jui-Hui `chapter11-astra` @ `a73e4bdbfd`）。
-donor 文本在本树 elaboration 失败。本 port 只有 elaboration 层面修补
-（no statement / definition / proof idea altered；不加 `set_option`）：
-* `exists_old_seed_and_endpoint_outside_retained_cap_windows_of_nonneg_clock … r 0 Aact rTerm hr
-  le_rfl (by positivity) …` 的 `hhalf : 0 ^ 2 ≤ r ^ 2 / 2`：目标是 `0 ^ 2 ≤ …`，positivity 报
-  "not a positivity goal" → `(by rw [zero_pow two_ne_zero]; positivity)`；
-* 陈述里 `(hf : …) (hl : …)` 在 `∀ i, hf → hl → …` 前缀里不被引用 → `_hf` / `_hl`；
-* 1 处命令内空行（`linter.style.emptyLine`）删除。
-
-原路径 `DistinctPoleBirthStagePropagation` 是只 import 本文件的 re-export shim。
--/
 
 set_option autoImplicit false
 noncomputable section
@@ -23,10 +8,10 @@ noncomputable section
 open Set Filter MeasureTheory Manifold
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman
 open scoped Manifold ContDiff Topology NNReal BigOperators
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 universe u
 
 private local instance : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
@@ -128,10 +113,6 @@ private theorem actual_zero_clock_pair_receives_no_shortcut
     (H.event i).oldTerminal_edist_le_of_outside_canonical_cap_windows S
       (records i).old_eq_retained hcanonical hε hD O z hOoutside hzoutside⟩
 
-
-/-- The first incoming-stage continuation keeps the selected request, actual birth
-cap family, full trace and original weighted infimum. Clock zero is reached by
-the genuine right limit; all continuation strips have positive entry clocks. -/
 theorem distinct_pole_birth_minimum_receives_first_incoming_stage
     (a₀ c : ℝ) (Cderiv : ℝ≥0) (ha₀ : 0 < a₀)
     (request : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ × ℝ × ℕ × ℝ)
@@ -576,4 +557,4 @@ theorem distinct_pole_birth_minimum_receives_first_incoming_stage
     have hs := hstage a ha.1 (ha.2.le.trans hw.2) hfinite hsmall
     exact hs.2.2 w ⟨ha.2.le, hw.2⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

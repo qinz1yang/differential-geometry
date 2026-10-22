@@ -5,7 +5,6 @@ import Mathlib.Topology.Sequences
 
 noncomputable section
 
-
 open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal NNReal BigOperators
   RealInnerProductSpace InnerProductSpace
@@ -29,7 +28,6 @@ private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
-
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -60,7 +58,6 @@ lemma norm_TensorH1ComplToTensorL2_apply_le
     rw [h_coe_norm]
     exact SmoothCcTensorH1.l2Norm_le_h1Norm (I := I) (M := M) a
 
-
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 lemma denseRange_smoothToTensorH1Compl
@@ -74,7 +71,6 @@ lemma denseRange_smoothToTensorH1Compl
         UniformSpace.Completion (SmoothCcTensorH1 g r s)) from
       UniformSpace.Completion.coe_toComplL]
   exact UniformSpace.Completion.denseRange_coe
-
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in

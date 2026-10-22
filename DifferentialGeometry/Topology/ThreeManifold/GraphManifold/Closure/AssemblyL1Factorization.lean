@@ -3,30 +3,18 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SolidTorus
 import DifferentialGeometry.Geometry.Boundary.FullRankFactorization
 import DifferentialGeometry.Geometry.Boundary.Model.EuclideanHalfSpace
 
-/-!
-# Chapter-14 assembly, item L1, group G3c: from a parametrization of the union to a diffeomorphism
-
-`nonempty_diffeomorph_of_range_eq`: a smooth injective map of the standard solid torus into the
-carrier, with injective differential everywhere and the same image as a piece embedding, gives a
-diffeomorphism of the solid torus onto the piece. Both maps are topological embeddings with injective
-differential between manifolds with smooth boundary, so a map into either source is smooth as soon
-as its composite into the carrier is (`contMDiff_iff_comp_of_fullRank_embedding`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-/-- **G3c, factorization.** A smooth injective immersion of the solid torus with the image of a
-piece embedding is a diffeomorphism onto the piece. -/
 theorem nonempty_diffeomorph_of_range_eq {W : CompactCarrier.{u}} (P : PieceEmbedding W)
     (F : solidTorusSet.{u} → W.Carrier) (hF : ContMDiff (𝓡∂ 3) W.model ∞ F) (hinj : Injective F)
     (hd : ∀ p, Injective (mfderiv (𝓡∂ 3) W.model F p)) (hrange : range F = range P.map) :
@@ -58,4 +46,4 @@ theorem nonempty_diffeomorph_of_range_eq {W : CompactCarrier.{u}} (P : PieceEmbe
         exact P.smooth }
   exact ⟨D⟩
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

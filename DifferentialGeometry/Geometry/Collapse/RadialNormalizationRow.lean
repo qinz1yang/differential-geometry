@@ -1,13 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.RadialFunction
 import DifferentialGeometry.Geometry.Collapse.RadialNormalization
 
-/-!
-# One buffered radial witness with all centered normalization clauses
-
-Ambient distances are identified with the actual metric length distance. The same
-buffered smoothing works for every point of the closed shell and every scale at least eighty.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -16,7 +9,7 @@ open Bundle Manifold Set
 open scoped Topology ContDiff Manifold
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Operator
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 

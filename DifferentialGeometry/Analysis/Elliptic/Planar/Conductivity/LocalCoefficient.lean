@@ -14,9 +14,6 @@ open Laplacian.MetricExtension
 
 local notation "V" => EuclideanSpace ℝ (Fin 2)
 
-/-- Extend a locally continuous matrix coefficient by the identity outside the
-closed unit ball. The ellipticity constants are the caller's prescribed values,
-and agreement with the original coefficient includes the sphere. -/
 theorem exists_ellipticCoeff_of_closedBall_continuous
     (K : V → Matrix (Fin 2) (Fin 2) ℝ)
     (hK : ∀ i j, ContinuousOn (fun x => K x i j) (Metric.closedBall (0 : V) 1))

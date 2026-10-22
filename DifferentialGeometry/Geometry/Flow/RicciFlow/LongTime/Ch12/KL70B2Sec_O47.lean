@@ -2,18 +2,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurv
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.MicroGlueSliceTransfer
 import DifferentialGeometry.Geometry.Comparison.RadialHessianLowerBound
 
-/-!
-# CH12-O47, group 2: KL70.2 B2 — `Rm ≥ 0` on the escape limit, in O38's form
-
-`[FROZEN] CH12-O47` G2.  `escape_sec_nonneg_O47`: the tree theorem
-`metricRm04StandardAt_nonneg_of_normalized_terminal_pinching` (pinching on the slab flows, curvature
-normalised by `R(x_i) → ∞`) rewritten as O38's `∀ z, SectionalBoundedBelowAt gL z 0` (the `hsec0`
-input of `cone_end_of_ray_necks_O39`).  `slice_escape_sec_nonneg_O47`: the same on the slice slabs
-`sliceSlabR_O3 F (s i)` of a sequence of regular slices, the pinching coming from the profile
-(`slice_pinching_O3 Hp`, the slice-slab form of the profile pinching used by `hpinchS_O16`), so no
-pinching binder remains.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -21,12 +9,12 @@ noncomputable section
 open Set Filter Topology
 open DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff NNReal ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -39,8 +27,6 @@ private local instance {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingS
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)
 
-/-- **B2 (`Rm ≥ 0`) on the escape limit**, O38 form; binders of
-`metricRm04StandardAt_nonneg_of_normalized_terminal_pinching` verbatim. -/
 theorem escape_sec_nonneg_O47
     (P : ℕ → OrientedThreeStage.{u}) (a s : ℕ → ℝ) (A : ∀ i, (P i).ClosedSlab (a i) (s i))
     (x : ∀ i, ((A i).restrictIncoming le_rfl (A i).lt le_rfl).terminalRegularOpen)
@@ -65,9 +51,8 @@ theorem escape_sec_nonneg_O47
     Pl F M hcanonical hQlim z v w
   simpa only [zero_mul] using h
 
-/-- **B2 on the slice slabs**: pinching from the profile (no binder). -/
 theorem slice_escape_sec_nonneg_O47 {P₀ : OrientedThreeStage.{u}} {g₀ : P₀.Metric}
-    {Fs : GC.Interface.RawSurgery P₀ g₀} {δ : ℝ → ℝ} (Hp : GC.LongTime.AnalyticSurgeryProfile Fs δ)
+    {Fs : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P₀ g₀} {δ : ℝ → ℝ} (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile Fs δ)
     (sl : ℕ → RegularSlice Fs.observation)
     (x : ∀ i, ((sliceSlabR_O3 Fs (sl i)).restrictIncoming le_rfl
       (sliceSlabR_O3 Fs (sl i)).lt le_rfl).terminalRegularOpen)
@@ -95,4 +80,4 @@ theorem slice_escape_sec_nonneg_O47 {P₀ : OrientedThreeStage.{u}} {g₀ : P₀
     (fun i => (sl i).time) (fun i => sliceSlabR_O3 Fs (sl i)) x hQ hadm
     (fun i => (hphi (sl i)).2.2) Pl F M hcanonical hQlim
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

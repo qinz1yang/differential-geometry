@@ -1,30 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6LimitNoncollapseP6B
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimitTimeControl
 
-/-!
-# TimeControl 的局部化副本：time-Lipschitz survivor-map 古代极限（O-CH11-P6D G2，后缀 `_P6L`）
-
-原定理：private
-`ObservedHistory.exists_ancient_pointed_flow_limit_of_isTracedRegion_of_admissible_times`
-（`ST/TracedRegionAncientLimitTimeControl.lean:345`）及其包装
-`exists_ancient_pointed_flow_limit_with_time_lipschitz_survivor_maps_of_noncollapsed_before`
-（`:781`），合并成一个公开定理（名字照 P6B L8c 用 `…_of_traced_seed_P6L`：原名 + `_P6L` 超
-100 列）。它是 `TracedRegionAncientLimitScalarBound:42` 的输入（`hlip` / `hscal` / `hlow`）。
-
-**改动的前提（只有两类，与 P6B 的 M8 装配 `exists_local_ancient_limit_kappa_noncollapsed_P6B`
-逐字同形）**：
-* 全局 `hnc`（`∀ v < t₀`, `∀ p`）→ 基点种子体积 `hseed` + trace-local `hkappa`（尺度 `≤ ρnc n`，
-  `ρnc n √R n → ∞`）。原证明用 `hnc` 的三处：(1) `hvolX` → 树内 `FILL910.hvol_of_traced_seed`（照
-  P6B L8c）；(2) 输出 block 的局部 `hnc` 与 (3) `hncW`（`κ/250` 用）→ P6B 单步
-  `volume_ball_ge_of_survivor_maps_of_traced_kappa_P6B`；`κ/250` 结论按 P6B M8 走
-  `isKappaNoncollapsed_of_local_flow_limit_of_time_lt`（`radii = ρnc n √R n`）。
-* 全局 `hpinch`（`∀ v ≤ t n`, `∀ x`）→ trace-local `hpinch`：原证明只在 survivor 点 `f j x` 用
-  （`hpinchW`），成员关系 = survivor maps 本身给出的 backward trace（`tr0.restrictFirst`），
-  `x ∈ W k n = B(y n, (k+3)/√R n)`，`v ≥ t n − 2(k+2)/R n`。
-`t₀` / admissible-times 参数 `A` 消失（输出 block 的 `t n + σ/R n < t₀ n` 子句随之删去，同 P6B L8c）。
-`hlipW` / `hscalW` / `hlowW` 证明体逐字照抄（只用 survivor data 的曲率界与上面的 `hpinchW`）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -34,7 +10,7 @@ open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open private ObservedHistory.isScaledSurvivorData
   ObservedHistory.exists_isScaledSurvivorData_of_isTracedRegion from
@@ -113,10 +89,6 @@ private theorem metric_inner_le_exp_two_of_pinching_le_P6L {M : Type*} [Topologi
   have : -s / T ≤ 1 := (div_le_one hT).mpr hs1
   linarith only [this]
 
-
-/-- TimeControl:345 + :781 的局部化（`_P6L`）：traced regions + 基点种子体积 + trace-local κ +
-trace-local pinching ⇒ 带 survivor maps、局部 `hnc`、时间 Lipschitz / 标量 / 度量比较界的古代
-pointed 极限，且极限流对每个 `ρ' > 0` 是 `κ/250`-noncollapsed。无任何全局假设。 -/
 theorem exists_ancient_pointed_flow_limit_with_time_lipschitz_survivor_maps_of_traced_seed_P6L
     (H : ℕ → ObservedHistory.{u}) (t : ∀ n, Icc (0 : ℝ) (H n).horizon)
     (y : ∀ n, ((H n).stageAt (t n)).Carrier) (R : ℕ → ℝ) (hR : ∀ n, 0 < R n)
@@ -359,7 +331,6 @@ theorem exists_ancient_pointed_flow_limit_with_time_lipschitz_survivor_maps_of_t
       (ObservedHistory.comp_inclusion_eq_of_backward_maps (H n) hat₁ hat₂ f₁ hc₁ hl₁ f₂ hc₂ hl₂ _
         hja₁ hja₂
         hjt)
-  -- (1) 局部化：终端体积由基点种子 + traced region 给出（A13b 的 L3）
   have hvolX := FILL910.hvol_of_traced_seed H t y R hR (fun k => 2 * ((k + 2 : ℕ) : ℝ)) K
     (fun k => hKev k) hr₀ hw hseed
   have hlipW : ∀ k p : ℕ, ∃ L : ℝ, ∀ᶠ n in atTop, ∀ σ ∈ Icc (-((k + 1 : ℕ) : ℝ)) 0,
@@ -415,7 +386,6 @@ theorem exists_ancient_pointed_flow_limit_with_time_lipschitz_survivor_maps_of_t
         have hs1 := hs.1
         push_cast at hs1 ⊢
         linarith only [hs1, show (0 : ℝ) ≤ (k : ℝ) from Nat.cast_nonneg _], hs.2⟩ x)
-  -- 局部化：pinching 只在 survivor maps 给出的 backward trace 点上用
   have hpinchW : ∀ k : ℕ, ∀ᶠ n in atTop, ∀ q ∈ Icc (-(2 * ((k + 2 : ℕ) : ℝ))) 0,
       ∀ x : W k n, curvatureOperatorLowerBoundAt (h k n q) x
         (metricAlgebraicCurvatureTensorAt (h k n q) x)
@@ -490,7 +460,6 @@ theorem exists_ancient_pointed_flow_limit_with_time_lipschitz_survivor_maps_of_t
           linarith only [hs1, hq.1, show (0 : ℝ) ≤ (k : ℝ) from Nat.cast_nonneg _], hq.2.le⟩
       exact hδ _ (metricScalarAt_le_of_curvDerivNormSq_zero_le_P6L (h k n q) x
         (hn.2.2.2.1 q hqθ x))
-  -- 局部化：输出 `hnc`（及 `κ/250` 用的 `hncW`）由 trace-local κ 给出（P6B M8 单步）
   have hncW : ∀ k : ℕ, ∀ᶠ n in atTop, ∀ σ ∈ Icc (-((k + 1 : ℕ) : ℝ)) 0, ∀ z : W k n,
       ∀ r : ℝ, 0 < r → r ≤ ρnc n * Real.sqrt (R n) →
       Icc (σ - r ^ 2) σ ⊆ Icc (-((k + 2 : ℕ) : ℝ)) 0 →
@@ -524,7 +493,7 @@ theorem exists_ancient_pointed_flow_limit_with_time_lipschitz_survivor_maps_of_t
   refine ⟨W, h, fun k => ?_, hlipW, hscalW, hlowW, f, hf, P, F, hCd, hPc, hconn, hballF, V, N,
     hV, hVF, φ, hφ, hφF, G, hG0, hG, ψ, hψ, hconv, fun ρ' hρ' => ?_⟩
   swap
-  · -- `κ/250`：照 P6B M8（`radii = ρnc n √R n`）
+  ·
     have hmono : Monotone V := by
       intro k l hkl z hz
       change z ∈ (V l : Set P.M)
@@ -567,4 +536,4 @@ theorem exists_ancient_pointed_flow_limit_with_time_lipschitz_survivor_maps_of_t
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

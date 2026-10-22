@@ -9,9 +9,9 @@ set_option autoImplicit false
 noncomputable section
 open Set Filter Function Bundle Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.Metric DifferentialGeometry.PDE.RicciFlow.StandardCap
+open DifferentialGeometry.Geometry.Metric DifferentialGeometry.RicciFlow.StandardCap
 open scoped Manifold ContDiff Topology ENNReal
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev Q := cylinderReferenceCopy.Q
 private abbrev C := Metric.sphere (0 : E3) 1 × ℝ
@@ -123,4 +123,4 @@ theorem exists_standard_cylinder_metric_subsequence_at_tendsto_time
           ((S (ψ n)).val.metric (time (ψ n))).inner (F n z) a b)
             (hd v).symm (hd w).symm
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

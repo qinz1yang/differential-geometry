@@ -3,41 +3,19 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Assembl
 import DifferentialGeometry.Topology.Manifold.SpherePolarCoordinates
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Product
 
-/-!
-# FC42 normalization, packet N2a (tools): the radial push, the thin shell, the chart radius
-
-Lane ASM-NRM4 (design of lane ASM-NRM3, `build-logs/resume/state-ASM-NRM3.md` §2, approved by
-main). Euclidean and chart-level tools for splitting a punctured `ℝP³` vertex along the sphere of
-chart radius `1 + η`:
-
-* the derivative of `Real.smoothTransition` is bounded (`exists_deriv_smoothTransition_bound`);
-* the radial push profile `radialPushProfile η r = r + η (1 - τ (2 (r - 1)))` (`r + η` on
-  `r ≤ 1`, the identity on `r ≥ 3/2`, strictly monotone with derivative `≥ 1/2` for small `η`), the
-  radial push `radialPush η` of `ℝ³` (a local diffeomorphism off `0`, injective on `{0}ᶜ`) and its
-  reading `chartPush c η` in a chart `c` defined on the closed ball of radius `2` (a local
-  diffeomorphism and injective off `c (B̄^{1/2})`, mapping the complement of `c (B¹)` ONTO the
-  complement of `c (B^{1+η})`);
-* the thin shell `pushShellRadial η : S² × [0, 1] → ℝ³`, `(z, t) ↦ (1 + η t) z` (smooth, injective,
-  bijective differential), and the collar radial map `pushCollarRadial η`, `(z, s) ↦
-  (1 + η + η s / 4) z` (a local diffeomorphism where the radius is positive);
-* the chart radius `chartRadius c y = min ‖c⁻¹ y‖ (3/2)` (`3/2` off the chart ball of radius `2`),
-  continuous.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 local instance sphereDim_ASMNRM4 : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) :=
   ⟨by simp⟩
 
-/-- The derivative of the smooth transition is bounded. -/
 theorem exists_deriv_smoothTransition_bound :
     ∃ B : ℝ, 0 < B ∧ ∀ x, |deriv Real.smoothTransition x| ≤ B := by
   have hc : Continuous (deriv Real.smoothTransition) :=
@@ -63,10 +41,6 @@ theorem exists_deriv_smoothTransition_bound :
     rw [h0, abs_zero]
     exact le_trans zero_le_one (le_max_right _ _)
 
-/-! ## The radial push profile -/
-
-/-- The radial push profile `r ↦ r + η (1 - τ (2 (r - 1)))`: `r + η` for `r ≤ 1`, `r` for
-`r ≥ 3/2`. -/
 def radialPushProfile (η r : ℝ) : ℝ :=
   r + η * (1 - Real.smoothTransition (2 * (r - 1)))
 
@@ -103,7 +77,6 @@ theorem hasDerivAt_radialPushProfile (η r : ℝ) :
   convert h using 1
   ring
 
-/-- With `η ≤ 1/(4B)` the profile has derivative at least `1/2`. -/
 theorem half_le_deriv_radialPushProfile {B η : ℝ} (hB : ∀ x, |deriv Real.smoothTransition x| ≤ B)
     (hη : 0 ≤ η) (hηB : η * B ≤ 1 / 4) (r : ℝ) :
     1 / 2 ≤ 1 - η * (deriv Real.smoothTransition (2 * (r - 1)) * 2) := by
@@ -138,9 +111,6 @@ theorem isLocalDiffeomorphAt_radialPushProfile {B η : ℝ}
   exact Topology.Manifold.isLocalDiffeomorphAt_of_contMDiffOn_of_hasMFDerivAt_equiv
     _ (contDiff_radialPushProfile η).contMDiff.contMDiffOn isOpen_univ r (mem_univ r) A hder
 
-/-! ## The radial push of Euclidean space -/
-
-/-- The radial push `v ↦ g (‖v‖) • v / ‖v‖`. -/
 def radialPush (η : ℝ) (v : EuclideanSpace ℝ (Fin 3)) : EuclideanSpace ℝ (Fin 3) :=
   (radialPushProfile η ‖v‖ / ‖v‖) • v
 
@@ -228,12 +198,9 @@ theorem norm_radialPush_lt_two {B η : ℝ} (hB : ∀ x, |deriv Real.smoothTrans
     rw [radialPushProfile_three_halves] at this
     linarith
 
-/-- On the unit sphere the push is the dilation by `1 + η`. -/
 theorem radialPush_of_norm_eq_one (η : ℝ) {v : EuclideanSpace ℝ (Fin 3)} (hv : ‖v‖ = 1) :
     radialPush η v = (1 + η) • v := by
   rw [radialPush, hv, radialPushProfile_of_le_one η le_rfl, div_one]
-
-/-! ## The push in a chart -/
 
 section ChartPush
 
@@ -241,7 +208,6 @@ variable {Y : Type*} [TopologicalSpace Y] [ChartedSpace (EuclideanSpace ℝ (Fin
   (c : PartialDiffeomorph 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) (𝓡 3) (EuclideanSpace ℝ (Fin 3)) Y ∞)
 
 open Classical in
-/-- The radial push read in the chart `c`, the identity off the chart ball of radius `2`. -/
 def chartPush (η : ℝ) (y : Y) : Y :=
   if y ∈ c.target ∧ ‖c.symm y‖ < 2 then c (radialPush η (c.symm y)) else y
 
@@ -361,8 +327,6 @@ theorem injOn_chartPush (hc : Metric.closedBall 0 2 ⊆ c.source) {B η : ℝ}
     exact (hin hm).elim
   · rwa [chartPush_of_not_mem η hin, chartPush_of_not_mem η hin'] at h
 
-/-- The push maps the complement of the unit chart ball into the complement of the chart ball of
-radius `1 + η`. -/
 theorem chartPush_not_mem (hc : Metric.closedBall 0 2 ⊆ c.source) {B η : ℝ}
     (hB : ∀ x, |deriv Real.smoothTransition x| ≤ B) (hη : 0 ≤ η) (hηB : η * B ≤ 1 / 4)
     (hη2 : η < 1 / 2) {y : Y} (hy : y ∉ c '' Metric.ball 0 1) :
@@ -392,8 +356,6 @@ theorem chartPush_not_mem (hc : Metric.closedBall 0 2 ⊆ c.source) {B η : ℝ}
   · rw [chartPush_of_not_mem η hin]
     exact fun h => hin (image_mono (Metric.ball_subset_ball (by linarith)) h)
 
-/-- The push maps the complement of the unit chart ball ONTO the complement of the chart ball of
-radius `1 + η`. -/
 theorem exists_chartPush_eq (hc : Metric.closedBall 0 2 ⊆ c.source) {η : ℝ} (hη : 0 ≤ η)
     {y : Y} (hy : y ∉ c '' Metric.ball 0 (1 + η)) :
     ∃ y', y' ∉ c '' Metric.ball 0 1 ∧ chartPush c η y' = y := by
@@ -436,9 +398,6 @@ theorem exists_chartPush_eq (hc : Metric.closedBall 0 2 ⊆ c.source) {η : ℝ}
 
 end ChartPush
 
-/-! ## The thin shell and the collar radial map -/
-
-/-- The affine diffeomorphism `t ↦ a + b t` of the line (`b ≠ 0`). -/
 def pushAffine (a b : ℝ) (hb : b ≠ 0) : Diffeomorph 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ℝ ℝ ∞ where
   toFun t := a + b * t
   invFun t := (t - a) / b
@@ -453,7 +412,6 @@ def pushAffine (a b : ℝ) (hb : b ≠ 0) : Diffeomorph 𝓘(ℝ, ℝ) 𝓘(ℝ,
   contMDiff_toFun := (contDiff_const.add (contDiff_const.mul contDiff_id)).contMDiff
   contMDiff_invFun := ((contDiff_id.sub contDiff_const).div_const b).contMDiff
 
-/-- The thin shell `(z, t) ↦ (1 + η t) z` between the spheres of radius `1` and `1 + η`. -/
 def pushShellRadial (η : ℝ) (p : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × Icc (0 : ℝ) 1) :
     EuclideanSpace ℝ (Fin 3) :=
   (1 + η * (p.2 : ℝ)) • (p.1 : EuclideanSpace ℝ (Fin 3))
@@ -528,7 +486,6 @@ theorem mfderiv_pushShellRadial_bijective {η : ℝ} (hη : 0 < η)
   rw [hcomp, mfderiv_comp p (hg.mdifferentiableAt (by simp)) (he.mdifferentiableAt (by simp))]
   exact hBg.comp hBe
 
-/-- The collar radial map `(z, s) ↦ (1 + η + η s / 4) z`. -/
 def pushCollarRadial (η : ℝ) (q : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × ℝ) :
     EuclideanSpace ℝ (Fin 3) :=
   (1 + η + η / 4 * q.2) • (q.1 : EuclideanSpace ℝ (Fin 3))
@@ -551,15 +508,12 @@ theorem isLocalDiffeomorphAt_pushCollarRadial {η : ℝ} (hη : 0 < η)
   exact (R.isLocalDiffeomorph q).comp (𝓡 3) (EuclideanSpace ℝ (Fin 3))
     (DifferentialGeometry.Topology.Manifold.isLocalDiffeomorphAt_sphere_smul (R q) hpos)
 
-/-! ## The chart radius -/
-
 section ChartRadius
 
 variable {Y : Type*} [TopologicalSpace Y] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) Y]
   (c : PartialDiffeomorph 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) (𝓡 3) (EuclideanSpace ℝ (Fin 3)) Y ∞)
 
 open Classical in
-/-- The chart radius `min ‖c⁻¹ y‖ (3/2)` on the chart ball of radius `2`, `3/2` off it. -/
 def chartRadius (y : Y) : ℝ :=
   if y ∈ c '' Metric.ball 0 2 then min ‖c.symm y‖ (3 / 2) else 3 / 2
 
@@ -578,7 +532,6 @@ theorem chartRadius_le (y : Y) : chartRadius c y ≤ 3 / 2 := by
   · exact min_le_right _ _
   · exact le_rfl
 
-/-- A point of chart radius below `3/2` is a chart point of that norm. -/
 theorem exists_chart_of_chartRadius_lt (hc : Metric.closedBall 0 2 ⊆ c.source) {y : Y}
     (hy : chartRadius c y < 3 / 2) :
     ∃ v : EuclideanSpace ℝ (Fin 3), ‖v‖ < 3 / 2 ∧ c v = y ∧ chartRadius c y = ‖v‖ := by
@@ -628,4 +581,4 @@ theorem continuous_chartRadius [T2Space Y] (hc : Metric.closedBall 0 2 ⊆ c.sou
 
 end ChartRadius
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

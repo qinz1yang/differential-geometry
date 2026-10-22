@@ -83,7 +83,6 @@ def selfAttachmentConnectedSumHomeomorph :
       (SelfAttachment.tripleAttachingMap e.toBallChart c.toBallChart d.toBallChart hec hed hcd b)).trans
         (selfAttachmentFlatTargetHomeomorph m e c d a hec hed hcd b e' he'))
 
-
 theorem selfAttachmentConnectedSumHomeomorph_band (p : SelfAttachment.Band (n := 3)) :
     selfAttachmentConnectedSumHomeomorph m e c d a hec hed hcd c' d' hc' hd' hcd' b e' he'
       (SelfAttachment.bandInclusion c'.toBallChart d'.toBallChart hcd' b p) =
@@ -141,7 +140,6 @@ theorem selfAttachmentConnectedSumHomeomorph_commonCore
   rw [Homeomorph.symm_apply_apply, adjunctionAttachmentsHomeomorphComm_lower_lower]
   rfl
 
-
 def connectedSumCoreCollar (p : ConnectedSumQuotient.CollarDomain) : c'.toBallChart.DoublePunctured d'.toBallChart :=
   if ht : 0 ≤ p.2.val then
     ConnectedSumQuotient.puncturedPairHomeomorph m e c d a hec hed c' d' hc' hd'
@@ -185,7 +183,6 @@ theorem selfAttachmentConnectedSumHomeomorph_outerCollar (p : ConnectedSumQuotie
         BallChart.norm_radial (a.val p.1) (by linarith)]
       linarith [p.2.property.1])
     exact hmap.symm
-
 
 private def tripleRadialSecond (z : S2) (r : ℝ) (hr : r ∈ Icc 1 2) :
     e.toBallChart.TriplePunctured c.toBallChart d.toBallChart :=
@@ -262,7 +259,6 @@ theorem selfAttachmentConnectedSumHomeomorph_lowerCollar (p : SelfAttachment.Col
     rw [innerLowerCollarPunctured, dite_eq_left ht]
   · rw [SelfAttachment.lowerCollar_of_pos c'.toBallChart d'.toBallChart hcd' b p (not_le.mp ht),
       selfAttachmentConnectedSumHomeomorph_band, innerLowerCollarPunctured, dite_eq_right ht]
-
 
 def innerUpperCollarPunctured (p : SelfAttachment.CollarDomain) : e'.Punctured :=
   if ht : 0 ≤ p.2.val then

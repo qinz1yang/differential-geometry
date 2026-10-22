@@ -2,35 +2,15 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspBoundaryBD.Metr
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspExterior
 import DifferentialGeometry.Geometry.Metric.CurveLength
 
-/-!
-# IMS04 / G2（S-A10-BOUNDARY, suffix `_BD`）：prescribed 曲线 `γ_t` 的 speed 与 length 界
-
-`γ_t = M.transported t = cores.map model t ∘ cuspMap port ∘ (loop, halfZero)`。
-
-* `truncation_slice_inner_eq_BD`：`cuspIsometry` + cusp 度量 `dr² + e^{-r} g_T` 在 slice `r = 0`
-  （`halfZero`）上 ⇒ `h(D(cuspMap ∘ (loop, halfZero)), ·) = g_T(loop', loop')`（等式，无误差）；
-* `speed_transported_le_BD`：`|γ_t'(s)|_{g(t)} ≤ √(t (1 + acc t)) · L`，`L < 1` 来自 `short`（G1 +
-  chain rule）；
-* `length_transported_le_BD`：`L_{g(t)}(γ_t) ≤ √(t (1 + acc t)) · L`（`riemannianCurveLength`，
-  `[0,1]` 一周）；
-* `eventually_length_transported_le_BD`：对任意 `ℓ > L`，`t` 足够大时 `L_{g(t)}(γ_t) ≤ ℓ √t`
-  （取 `ℓ = (1+L)/2 < 1`：长度 `< √t`）。
-
-无新增假设：`ball ⊆ domain`（`advertised_ball`）、`range inclusion ⊆ ball`（`in_ball`）、
-`cusp_zero`、`cuspIsometry`、`short` 都是 `PrescribedCuspMeridian` / `PersistentHyperbolicCores`
-已有字段。
--/
-
 set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology GC.Endpoint Set
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Topology.ThreeManifold Set
 open scoped Manifold ContDiff
-namespace GC.LongTime
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-/-- cusp slice `r = 0` 上的度量：`h` 沿 `cuspMap ∘ (loop, halfZero)` 的速度等于 `torusMetric` 下 `loop` 的速度。 -/
 theorem truncation_slice_inner_eq_BD {H : FiniteVolumeHyperbolicModel.{u}}
     (τ : HyperbolicTruncation H) (j : Fin τ.count) (loop : freeLoop Torus)
     (hs : ContMDiff 𝓘(ℝ, ℝ) torusModel ∞ (loopLift loop)) (s : ℝ) :
@@ -79,10 +59,9 @@ theorem truncation_slice_inner_eq_BD {H : FiniteVolumeHyperbolicModel.{u}}
   rw [e, τ.cuspIsometry j _ _ _, (τ.cusp j).metric_formula, hv1, hv2]
   simp [hz]
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g} {K : ℕ}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
   {cores : PersistentHyperbolicCores F K}
 
-/-- `γ_t = cores.map ∘ cuspMap ∘ (loop, halfZero)`：`prescribed` 的函数形式（提升到 `ℝ`）。 -/
 theorem PrescribedCuspMeridian.transported_eq_comp_BD (M : PrescribedCuspMeridian cores)
     (t : ℝ) (ht : M.exterior.start ≤ t) :
     ⇑(loopLift (M.transported t ht)) =
@@ -93,7 +72,6 @@ theorem PrescribedCuspMeridian.transported_eq_comp_BD (M : PrescribedCuspMeridia
   rw [loopLift_apply, M.prescribed t ht]
   rfl
 
-/-- 环面 slice 上的点落在 `PersistentCuspExterior.in_ball` 给出的 ball 内（`cusp_zero`）。 -/
 theorem PrescribedCuspMeridian.slice_mem_ball_BD (M : PrescribedCuspMeridian cores)
     (t : ℝ) (ht : M.exterior.start ≤ t) (s : ℝ) :
     (M.exterior.truncation M.model).cuspMap M.port (loopLift M.loop s, halfZero) ∈
@@ -103,10 +81,6 @@ theorem PrescribedCuspMeridian.slice_mem_ball_BD (M : PrescribedCuspMeridian cor
   rw [(M.exterior.truncation M.model).cusp_zero M.port]
   exact ⟨_, rfl⟩
 
-/-- **IMS04 逐点 speed 界**：`|γ_t'(s)|_{g(t)} ≤ √(t (1 + acc t)) · L`，`L < 1` 来自 `short`。
-
-`L` 只依赖 `M`（不依赖 `t`、`s`）。证明：chain rule `D(map ∘ cuspMap ∘ (loop, halfZero))`，
-G1 的 `sqrt_pullback_inner_le_BD`，`slice_inner_eq_BD`（slice `r = 0` 上 `h = torusMetric`），`short`。 -/
 theorem PrescribedCuspMeridian.speed_transported_le_BD (M : PrescribedCuspMeridian cores) :
     ∃ L : ℝ, 0 < L ∧ L < 1 ∧ ∀ (t : ℝ) (ht : M.exterior.start ≤ t) (s : ℝ),
       riemannianCurveSpeed (postMetric F.observation t) (loopLift (M.transported t ht)) s ≤
@@ -144,9 +118,6 @@ theorem PrescribedCuspMeridian.speed_transported_le_BD (M : PrescribedCuspMeridi
       _ = L := Real.sqrt_sq hL0.le
   exact h1.trans (mul_le_mul_of_nonneg_left h4 (Real.sqrt_nonneg _))
 
-/-- **G2 主定理**：`L_{g(t)}(γ_t) ≤ √(t (1 + acc t)) · L`，`0 < L < 1`（`short`），环参数 `[0,1]` 一周。
-
-`riemannianCurveLength g γ 0 1 = ∫_{[0,1]} |γ'|_g`（`Geometry/Metric/CurveLength.lean`）。 -/
 theorem PrescribedCuspMeridian.length_transported_le_BD (M : PrescribedCuspMeridian cores) :
     ∃ L : ℝ, 0 < L ∧ L < 1 ∧ ∀ (t : ℝ) (ht : M.exterior.start ≤ t),
       Geometry.riemannianCurveLength (postMetric F.observation t)
@@ -163,8 +134,6 @@ theorem PrescribedCuspMeridian.length_transported_le_BD (M : PrescribedCuspMerid
   rw [sub_zero, ENNReal.ofReal_one, mul_one] at hE
   exact ENNReal.toReal_le_of_le_ofReal hC hE
 
-/-- **consumer（IMS04 长度形式）**：对任意 `ℓ > L`，`t` 足够大时 `L_{g(t)}(γ_t) ≤ ℓ √t`。
-特别地取 `ℓ = (1 + L)/2 < 1`：长度 `< √t`（`short` 的 `L < 1` 与 `accuracy → 0` 合起来）。 -/
 theorem PrescribedCuspMeridian.eventually_length_transported_le_BD
     (M : PrescribedCuspMeridian cores) :
     ∃ L : ℝ, 0 < L ∧ L < 1 ∧ ∀ ℓ : ℝ, L < ℓ → ∃ T : ℝ, ∀ (t : ℝ) (ht : M.exterior.start ≤ t),
@@ -190,4 +159,4 @@ theorem PrescribedCuspMeridian.eventually_length_transported_le_BD
   rw [mul_pow, mul_pow, Real.sq_sqrt (by positivity), Real.sq_sqrt htpos.le]
   nlinarith
 
-end GC.LongTime
+end DifferentialGeometry.RicciFlow.LongTime

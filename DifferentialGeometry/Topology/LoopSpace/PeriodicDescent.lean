@@ -1,7 +1,5 @@
 import DifferentialGeometry.Topology.LoopSpace.UniformSmoothing
 
-
-
 noncomputable section
 
 open ContinuousMap Function
@@ -11,14 +9,11 @@ namespace DifferentialGeometry.Topology
 
 variable {K Q : Type*} [TopologicalSpace K] [TopologicalSpace Q]
 
-
 def periodicLoop (f : ℝ → Q) (hp : Periodic f 1) (hc : Continuous f) : freeLoop Q :=
   ⟨hp.lift, hc.quotient_liftOn' _⟩
 
 @[simp] theorem periodicLoop_coe (f : ℝ → Q) (hp : Periodic f 1) (hc : Continuous f) (t : ℝ) :
     periodicLoop f hp hc (t : loopCircle) = f t := rfl
-
-
 
 theorem continuous_periodic_family {f : K × ℝ → Q} (hf : Continuous f)
     (hp : ∀ k, Periodic (fun t => f (k, t)) 1) :
@@ -27,7 +22,6 @@ theorem continuous_periodic_family {f : K × ℝ → Q} (hf : Continuous f)
     (QuotientAddGroup.isOpenQuotientMap_mk (N := AddSubgroup.zmultiples (1 : ℝ)))
   apply hq.isQuotientMap.continuous_iff.mpr
   exact hf
-
 
 theorem continuous_periodicLoop_family {f : K × ℝ → Q} (hf : Continuous f)
     (hp : ∀ k, Periodic (fun t => f (k, t)) 1) :
@@ -123,7 +117,6 @@ theorem continuous_of_continuousOn_Icc_of_add_one {K X : Type*} [TopologicalSpac
   exact ⟨trivial, le_of_lt ht.1, le_of_lt ht.2⟩
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
-
 
 def averagedLoop (φ : ContDiffBump (0 : ℝ)) (γ : freeLoop F) : freeLoop F :=
   periodicLoop (DifferentialGeometry.Analysis.smoothPeriodic φ (fun t : ℝ => γ (t : loopCircle)))

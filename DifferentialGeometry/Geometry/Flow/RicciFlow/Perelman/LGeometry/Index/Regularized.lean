@@ -4,7 +4,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle Filter Set
 open scoped Manifold ContDiff Topology
@@ -619,4 +619,4 @@ theorem lRegularizedIndex_eq_half_boundary_of_isLRegularizedJacobi
   rw [hJintegral] at hgreen
   simpa only [sub_zero] using hgreen
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

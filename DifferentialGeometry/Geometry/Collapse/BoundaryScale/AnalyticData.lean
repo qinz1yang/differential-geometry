@@ -2,28 +2,12 @@ import DifferentialGeometry.Geometry.Collapse.BoundaryScale.StandingSequence
 import DifferentialGeometry.Geometry.Collapse.NormalizedCenterData
 import DifferentialGeometry.Geometry.Comparison.Volume.BishopGromovBoundaryBuffer
 
-/-!
-# Boundary analytic data (BSA06 kernels) and the metric envelope MC19 (BSA05 kernel)
-
-Blueprint 207B, BSA06 (`B:7979`) and BSA05 (`B:7915`). Along the standing inequality
-`2 n r_p(1/n) < R_p` (BSA04.a), with `u = r_p(w')`, `1/n ≤ w'`, and any `0 < ρ ≤ 2u` (the smooth
-scale of BSA05 is DATA here), the LPA01 conclusions hold for the normalized metric `ρ⁻² g`:
-* the sectional buffer on the scaled ball of radius `n/4`, at EVERY point (boundary included);
-* the whole-ball derivative bounds `2^{K+2} A'(2R + 2, w')` for `2R + 2 < n`, at EVERY point;
-* the LC04 volume lower bound `w'/(24 ∫₀¹ sinh²) ≤ vol B(p, ρ)/ρ³` at centers with
-  `u < d(p, ∂W)`, in particular at centers with `d(p, ∂W) > 10` once BSA01.c (`R_p ≤ d + 3`) holds.
-  Near the boundary this clause needs the convex-boundary comparison BSA02 (not available).
-A positive first volume scale is attained exactly (`ballVolume_firstVolumeScale_eq_of_pos`), on
-any compact manifold. MC19: a pairwise envelope inequality gives a Lipschitz function between the
-two scales (`exists_lipschitz_between_of_envelope`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter
-open DifferentialGeometry DifferentialGeometry.Geometry.Riemannian GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff ENNReal Topology NNReal
 
@@ -31,8 +15,6 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 universe u
 
-/-- MC19: if `l p - K d(p, q) ≤ u q` for all `p, q`, the envelope
-`f p = sup_q (l q - K d(p, q))` is `K`-Lipschitz with `l ≤ f ≤ u`. -/
 theorem exists_lipschitz_between_of_envelope {X : Type*} [PseudoMetricSpace X]
     {l v : X → ℝ} {K : ℝ} (hK : 0 ≤ K) (henv : ∀ p q, l p - K * dist p q ≤ v q) :
     ∃ f : X → ℝ, LipschitzWith (Real.toNNReal K) f ∧ ∀ p, l p ≤ f p ∧ f p ≤ v p := by
@@ -72,8 +54,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
 
 omit [CompleteSpace E] in
-/-- A positive first volume scale is attained exactly, on any compact manifold (boundary allowed;
-no small-ball estimate is used). -/
 theorem ballVolume_firstVolumeScale_eq_of_pos (g : SmoothRiemannianMetric I M) (p : M)
     {w : ℝ} (hw : 0 < w) (hpos : 0 < firstVolumeScale g p w) :
     ballVolume g p (firstVolumeScale g p w) =
@@ -96,7 +76,6 @@ theorem ballVolume_firstVolumeScale_eq_of_pos (g : SmoothRiemannianMetric I M) (
     le_antisymm hle hge]
 
 omit [CompactSpace M] [CompleteSpace E] in
-/-- The standing inequality bounds the curvature scale below by `n r_p(w')` for `1/n ≤ w'`. -/
 theorem ofReal_mul_firstVolumeScale_le_of_standing [CompactSpace M]
     (g : SmoothRiemannianMetric I M) (p : M) {n w' : ℝ} (hn : 0 < n)
     (hstand : ENNReal.ofReal (2 * n * firstVolumeScale g p n⁻¹) < curvatureRadius g p)
@@ -107,8 +86,6 @@ theorem ofReal_mul_firstVolumeScale_le_of_standing [CompactSpace M]
   refine (ENNReal.ofReal_le_ofReal ?_).trans_lt hstand
   nlinarith
 
-/-- BSA06, sectional clause at EVERY point: the normalized metric `ρ⁻² g` has sectional curvature
-at least `-(n/4)⁻²` on its ball of radius `n/4`. -/
 theorem normalizedCenterMetric_sectional_of_standing (g : SmoothRiemannianMetric I M) (p : M)
     {n w' ρ : ℝ} (hn : 0 < n)
     (hstand : ENNReal.ofReal (2 * n * firstVolumeScale g p n⁻¹) < curvatureRadius g p)
@@ -119,8 +96,6 @@ theorem normalizedCenterMetric_sectional_of_standing (g : SmoothRiemannianMetric
   exact normalizedCenterMetric_sectional_buffer g p hn hu hρ hρu
     (ofReal_mul_firstVolumeScale_le_of_standing g p hn hstand hwn).le
 
-/-- BSA06, derivative clause at EVERY point: the whole-ball bounds
-`2^{K+2} A'(2R + 2, w')` for `ρ⁻² g` on its balls of radius `R`, `2R + 2 < n`. -/
 theorem normalizedCenterMetric_derivative_bounds_of_standing
     (g : SmoothRiemannianMetric I M) (p : M) {K : ℕ} {A : ℝ → ℝ} {δ n w' ρ : ℝ}
     (hderiv : curvatureDerivativesControlled g K A δ)
@@ -159,8 +134,6 @@ section Carrier
 
 variable (W : CompactCarrier.{u}) (g : SmoothRiemannianMetric W.model W.Carrier)
 
-/-- BSA06, volume clause at buffered centers: if `u = r_p(w') < d(p, ∂W)`, the LC04 lower bound
-`w'/(24 ∫₀¹ sinh²) ≤ vol B(p, ρ)/ρ³` holds for `0 < ρ ≤ 2u`. -/
 theorem volume_lower_at_modified_scale_of_standing (p : W.Carrier) {n w' ρ : ℝ}
     (hn : 1 ≤ n)
     (hstand : ENNReal.ofReal (2 * n * firstVolumeScale g p n⁻¹) < curvatureRadius g p)
@@ -179,7 +152,6 @@ theorem volume_lower_at_modified_scale_of_standing (p : W.Carrier) {n w' ρ : �
     (ballVolume_firstVolumeScale_eq_of_pos g p hw' hu)
     (fun q hq => sectionalBoundedBelowAt_of_lt_curvatureRadius g hscale hq)
 
-/-- BSA06, volume clause at centers with `d(p, ∂W) > 10`, given BSA01.c (`R_p ≤ d + 3`). -/
 theorem volume_lower_at_modified_scale_of_standing_of_ten_lt (p : W.Carrier) {n w' ρ : ℝ}
     (hn : 1 ≤ n)
     (hstand : ENNReal.ofReal (2 * n * firstVolumeScale g p n⁻¹) < curvatureRadius g p)

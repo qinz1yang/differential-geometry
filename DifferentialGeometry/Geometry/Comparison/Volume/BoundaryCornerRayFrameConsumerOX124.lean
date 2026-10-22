@@ -3,17 +3,6 @@ import DifferentialGeometry.Geometry.Boundary.Model.EuclideanHalfSpace
 import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
 import DifferentialGeometry.Geometry.Metric.Euclidean
 
-/-!
-# Consumer of O-X124 G1 on the actual Euclidean half-space
-
-The original corner metric is the Euclidean metric on `EuclideanHalfSpace 3` (pulled back by the
-model embedding), the pole is the boundary point `0`, the velocity is the genuinely inward unit
-vector (normalized `inwardCoordE`), and the orthonormal normal family is any one produced by
-`exists_perp_pos` for the actual complete chart metric. The binding then yields an actual
-`k`-parallel orthonormal frame normal to the actual phase curve on a positive phase interval
-around the seed time.
--/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -53,9 +42,6 @@ private abbrev halfY_OX124 : EuclideanSpace ℝ (Fin 3) :=
 private abbrev halfV_OX124 : EuclideanSpace ℝ (Fin 3) :=
   HasSmoothBoundary.inwardCoordE (𝓡∂ 3)
 
-/-- On the actual half-space corner, a genuinely inward unit ray from the boundary pole carries a
-`k`-parallel orthonormal frame normal to its velocity on a positive phase interval containing the
-seed time `0` (the pole being at phase time `-a`). -/
 theorem halfSpace_corner_ray_pole_frame_OX124 :
     let _interiorCharts := Manifold.interiorChartedSpace (𝓡∂ 3) ∞ (M := halfInterior_OX124)
     let _interiorSmooth := Manifold.interiorIsManifold (𝓡∂ 3) ∞ (M := halfInterior_OX124)

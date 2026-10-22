@@ -1,28 +1,6 @@
 import DifferentialGeometry.Geometry.Fibration.RiemannianDerivativeTools
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamily
 
-/-!
-# FC11 on the actual manifold: freezing the variable scale `ρ` at `R = ρ(p)`
-
-Blueprint `master207B.tex`, FC11 (`lem:fibration-freeze-scale`, B:665–699): with `R = ρ(p)`,
-`D = B(p, LR)`, `ρ` smooth, positive and `Λ`-Lipschitz, all derivatives in `R⁻² g`, `σ = ρ/R`:
-`|σ − 1| ≤ LΛ`, `|dσ| ≤ Λ`, `1/2 ≤ σ ≤ 3/2` (for `LΛ ≤ 1/2`), the product estimate
-`‖σF − F‖_{C¹} ≤ Λ((L+1)VΔ + LA)` and the quotient estimate
-`‖u/σ − u‖_{C¹} ≤ Λ((2L+4)CΔ + 2LD₁)`. The normed-space kernels are `freeze_scale_product_c1_le`,
-`freeze_scale_quotient_c1_le` (`Analysis/Calculus/FreezeScale.lean`) and
-`finite_packet_freeze_actual_scale`; this module states FC11 on the actual Riemannian manifold
-(convention T0: `riemannianEDistOf g = d`), pointwise in the tangent vector `v`, with the norm
-`√(R⁻² g(v, v))` of the normalized metric written out.
-
-* `fc11_actual_scale`: the three scale clauses.
-* `fc11_actual_product`: the product estimate (value and differential).
-* `fc11_actual_quotient`: the quotient estimate (value and differential).
-* `fc11_scale_packets`: consumer — the scale clauses on every comparison ball `B(p, Lρ(p))` of an
-  actual LC87 family (`LocalChartFamily`, smooth `Λ`-Lipschitz scale).
-
-Dropped (unused): `L > 0` (implied by `x ∈ B(p, LR)`), `Δ ≥ 1`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -44,22 +22,18 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [CompleteSpace M]
   [SigmaCompactSpace M]
 
-/-- `√(R⁻² a) = R⁻¹ √a` for `R > 0`. -/
 theorem sqrt_inv_sq_mul_FC19 {R : ℝ} (hR : 0 < R) (a : ℝ) :
     Real.sqrt (R⁻¹ ^ 2 * a) = R⁻¹ * Real.sqrt a := by
   rw [Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq (inv_pos.mpr hR).le]
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [IsManifold I ∞ M]
   [CompleteSpace M] [SigmaCompactSpace M] in
-/-- The differential of `σ = ρ/R` at `x`: `dσ(v) = dρ(v)/R`. -/
 theorem mvfderiv_div_const_FC19 {ρ : M → ℝ} {x : M} (hρ : MDifferentiableAt I 𝓘(ℝ, ℝ) ρ x)
     (R : ℝ) (v : TangentSpace I x) :
     mvfderiv I (fun y => ρ y / R) x v = R⁻¹ * mvfderiv I ρ x v := by
   have h := mvfderiv_comp_hasDerivAt hρ ((hasDerivAt_id' (ρ x)).div_const R) v
   exact h.trans (by ring)
 
-/-- **FC11, scale clauses** on the actual manifold: for `x ∈ B(p, Lρ(p))` and `σ = ρ/ρ(p)`,
-`|σ(x) − 1| ≤ LΛ`, `|dσ_x(v)| ≤ Λ √(ρ(p)⁻² g(v, v))`, and `σ(x) ∈ [1/2, 3/2]` when `LΛ ≤ 1/2`. -/
 theorem fc11_actual_scale (g : SmoothRiemannianMetric I M)
     (hmetric : ∀ a b : M, riemannianEDistOf g a b = ENNReal.ofReal (dist a b))
     {ρ : M → ℝ} (hρ : ∀ q, 0 < ρ q) (hsm : ContMDiff I 𝓘(ℝ, ℝ) ∞ ρ) {Λ : ℝ} (hΛ : 0 ≤ Λ)
@@ -96,9 +70,6 @@ theorem fc11_actual_scale (g : SmoothRiemannianMetric I M)
   · have h := abs_le.mp hclose
     constructor <;> linarith [h.1, h.2]
 
-/-- **FC11, product estimate** on the actual manifold: a block `F` with `‖F(x)‖ ≤ VΔ` and
-`‖dF_x(v)‖ ≤ A √(ρ(p)⁻² g(v, v))` (`A ≥ 0`) has `‖σF − F‖ ≤ Λ((L+1)VΔ + LA)` at `x` and the same
-bound, times `√(ρ(p)⁻² g(v, v))`, for the differential. -/
 theorem fc11_actual_product (g : SmoothRiemannianMetric I M)
     (hmetric : ∀ a b : M, riemannianEDistOf g a b = ENNReal.ofReal (dist a b))
     {ρ : M → ℝ} (hρ : ∀ q, 0 < ρ q) (hsm : ContMDiff I 𝓘(ℝ, ℝ) ∞ ρ) {Λ : ℝ} (hΛ : 0 ≤ Λ)
@@ -154,10 +125,6 @@ theorem fc11_actual_product (g : SmoothRiemannianMetric I M)
     _ ≤ Λ * ((L + 1) * V * Δ + L * A) * ν := by
         nlinarith [mul_nonneg (mul_nonneg hΛ hν0) (mul_nonneg hL hVΔ)]
 
-/-- **FC11, quotient estimate** on the actual manifold: for `LΛ ≤ 1/2`, a scalar `u` with
-`|u(x)| ≤ CΔ` and `|du_x(v)| ≤ D₁ √(ρ(p)⁻² g(v, v))` (`D₁ ≥ 0`) has
-`|u/σ − u| ≤ Λ((2L+4)CΔ + 2LD₁)` at `x` and the same bound, times `√(ρ(p)⁻² g(v, v))`, for the
-differential. -/
 theorem fc11_actual_quotient (g : SmoothRiemannianMetric I M)
     (hmetric : ∀ a b : M, riemannianEDistOf g a b = ENNReal.ofReal (dist a b))
     {ρ : M → ℝ} (hρ : ∀ q, 0 < ρ q) (hsm : ContMDiff I 𝓘(ℝ, ℝ) ∞ ρ) {Λ : ℝ} (hΛ : 0 ≤ Λ)
@@ -252,9 +219,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc : ℝ}
 
-/-- **Consumer: FC11 on the actual LC87 scale.** On every comparison ball `B(p, Lρ(p))` of an
-actual family with `LΛ ≤ 1/2`, the frozen scale `σ = ρ/ρ(p)` is within `LΛ` of one, lies in
-`[1/2, 3/2]`, and its differential is bounded by `Λ` in the normalized metric `ρ(p)⁻² g`. -/
 theorem fc11_scale_packets
     (P : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc) (hΛ : 0 ≤ Λ)
     {p x : X} {L : ℝ} (hx : x ∈ ball p (L * ρ p)) (hsmall : L * Λ ≤ 1 / 2) :

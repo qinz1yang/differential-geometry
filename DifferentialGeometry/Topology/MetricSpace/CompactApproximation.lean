@@ -149,5 +149,4 @@ theorem exists_isometryEquiv_mapClusterPt_of_approx_relations
     exact hcluster
   · exact hpq
 
-
 end Metric

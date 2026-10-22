@@ -1,22 +1,15 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveTerminal
 
-/-!
-# Exhaustion and slope arithmetic for an actual genus-one presentation
-
-Two incident solid pieces exhaust a connected closed presentation. The lens parameter compares
-with the meridian, while the filling distance compares with the fibre.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace TorusPresentation
 
@@ -154,4 +147,4 @@ theorem lensDistance_eq_one_of_zero_fillingDistance (h0 : E.fillingDistance j tr
 
 end ElementaryPresentation
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

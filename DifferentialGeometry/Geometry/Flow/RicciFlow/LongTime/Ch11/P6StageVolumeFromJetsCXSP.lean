@@ -4,26 +4,17 @@ import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactne
 
 set_option autoImplicit false
 
-/-!
-# CX-SPINE：原 compact stage 上由 normalized jets 生产 inner-ball volume
-
-先把实际 canonical witness 和同 component scalar gap
-搬到 scaleMetric Q，再直接调用 G11；不经过 ClosedSlab、RegularSlice 或 prefix。
-序列 consumer 的 a/κ 在 n 之前选择，量词与 IncompleteLocal 的 hvol 相同。
-只在给定 rho 内消费较大内球的 jets，不扩大 seed window 或冒领原 seed κ。
--/
-
 noncomputable section
 
 open Set Filter DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -31,7 +22,6 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact
 
-/-- 实际 stage 的 scaled canonical base 与曲率界给全部内球中心 volume。 -/
 theorem exists_stage_scaled_inner_volume_CXSP (ε C1 C2 : ℝ) {S R J C : ℝ}
     (hS : 0 ≤ S) (hSR : S < R) (hJ : 0 ≤ J) (hC : 0 ≤ C) :
     ∃ a κ : ℝ, 0 < a ∧ 0 < κ ∧ S + a ≤ R ∧ a ^ 4 * C ^ 2 ≤ 1 ∧
@@ -58,7 +48,6 @@ theorem exists_stage_scaled_inner_volume_CXSP (ε C1 C2 : ℝ) {S R J C : ℝ}
       _ < _ := mul_lt_mul_of_pos_left hgap (inv_pos.mpr hQ)
   exact hvol (W.scaleMetric Q hQ) (hchart.scaleMetric Q hQ) y hy hgapQ hRm x hx
 
-/-- normalized stage 序列的实际 jets 支付 IncompleteLocal 的 hvol，常数先于 n。 -/
 theorem stage_volume_window_of_jets_CXSP
     (P : ℕ → OrientedThreeStage.{u}) (g : ∀ n, (P n).Metric)
     (Q : ℕ → ℝ) (hQ : ∀ n, 0 < Q n) (x : ∀ n, (P n).Carrier)
@@ -101,6 +90,6 @@ theorem stage_volume_window_of_jets_CXSP
   have hv := hvol (Q n) (hQ n) (x n) W hchart y hy hgap hRm
   simpa only [ThreeSpace, finrank_euclideanSpace, Fintype.card_fin] using hv
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime
 
 end

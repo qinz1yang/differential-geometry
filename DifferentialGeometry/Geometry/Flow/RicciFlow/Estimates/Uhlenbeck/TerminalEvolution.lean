@@ -10,7 +10,7 @@ open DifferentialGeometry.Geometry.Curvature.DimensionThree
 open DifferentialGeometry.Tensor0SBundle
 open scoped Bundle Manifold ContDiff RealInnerProductSpace
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -97,4 +97,4 @@ theorem traceNormalizedCurvatureSelfAdjoint_pullback_hasDerivWithinAt_terminal_o
   exact traceNormalizedCurvatureSelfAdjoint_pullback_hasDerivWithinAt_of_evolution S b ι hι hmetric x hdim
     (riemann_tensor_hasDerivWithinAt_terminal_of_solution S hS hab hslab hreg x) hode
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

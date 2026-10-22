@@ -7,7 +7,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle DifferentialGeometry.Tensor0SBundle _root_.MeasureTheory
 open DifferentialGeometry.CheegerGromovCompactness
@@ -88,9 +88,9 @@ theorem kappaNoncollapsedOnAllScales_of_pointedFlowNoncollapsedAllScales
 
 end CanonicalNeighborhood
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Filter _root_.DifferentialGeometry.Manifold Set _root_.MeasureTheory
 open DifferentialGeometry.CheegerGromovCompactness
@@ -170,15 +170,15 @@ theorem modelCurvatureBoundNearBase_of_seedAncientLimit_and_ballBound
   FiniteHorn.modelCurvatureBoundNearBase_of_harnackCollapseBound (I := I) hdim
     (kLimHarnackCollapseBound_of_seedAncientLimit_and_ballBound (I := I) hdim hseed hcollapse)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open CanonicalNeighborhood.FiniteHorn
 open scoped _root_.DifferentialGeometry.Manifold ContDiff _root_.Topology ENNReal
 
@@ -206,6 +206,6 @@ theorem not_pointedFlowNoncollapsedAllScales_euclideanFlatFlow_of_nonpos
     norm_num
   exact absurd (hnc time B hctrl).1 (not_lt.mpr h)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 end

@@ -1,36 +1,19 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0SphereCircleBase
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0SphereCornersFn
 
-/-!
-# FC39 producer, packet P0 (gate 1): the S³ circle kind, the four defining functions
-
-Part B of the circle kind of the S³ inhabitant: the four faces of `C₁ = [1, 4]²` in the base
-`(1/2, 8)²` of `sphereCircleBundle`, with the ADAPTED defining functions (lead decision 02:45):
-in the draft order `N, S, B, T` (`circFaceEquiv`, index `(axis, side)`)
-
-  `N = 1 − 16/ψ²`, `S = 1 − ψ²`, `B = −(q₀ + 3/5)`, `T = q₀ − 3/5`  (`q₀ = (r² − 4)/(r² + 4)`),
-
-i.e. `circFaceFn a σ = −circSlack a σ ∘ (axis a coordinate)`. Smooth on the whole base, every
-derivative nonzero (`circFaceFn_mfderiv_ne_zero`), at most two zeros at a point, the two active
-differentials independent, and `C₁ = {all ≤ 0}` (`sphereCircleCbase_eq`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 
-/-! ## The two coordinate functionals -/
-
-/-- The coordinate functional of the axis `a` (`false` = `ψ`, `true` = `r`). -/
 def circCoordL : Bool → (E2 →L[ℝ] ℝ)
   | false => (ContinuousLinearMap.fst ℝ ℝ ℝ).comp sphereCircleEquiv.toContinuousLinearMap
   | true => (ContinuousLinearMap.snd ℝ ℝ ℝ).comp sphereCircleEquiv.toContinuousLinearMap
@@ -54,8 +37,6 @@ theorem circCoordL_symm (a : Bool) (u v : ℝ) :
     circCoordL a (sphereCircleEquiv.symm (u, v)) = if a then v else u := by
   cases a <;> simp [circCoordL]
 
-/-- Two functionals `α • L_a`, `β • L_a'` on different axes with nonzero coefficients are jointly
-onto `ℝ × ℝ`. -/
 theorem surjective_circCoordL_pair {a a' : Bool} (h : a ≠ a') {α β : ℝ} (hα : α ≠ 0)
     (hβ : β ≠ 0) : Surjective fun w : E2 => ((α • circCoordL a) w, (β • circCoordL a') w) := by
   intro q
@@ -71,7 +52,6 @@ theorem surjective_circCoordL_pair {a a' : Bool} (h : a ≠ a') {α β : ℝ} (h
     rw [mul_div_cancel₀ _ hα, mul_div_cancel₀ _ hβ]
   · exact absurd rfl h
 
-/-- A combination `α • L_ψ + β • L_r` vanishes only for `α = β = 0`. -/
 theorem circCoordL_combination_eq_zero {α β : ℝ}
     (h : α • circCoordL false + β • circCoordL true = 0) : α = 0 ∧ β = 0 := by
   have h1 := congrArg (fun L : E2 →L[ℝ] ℝ => L (sphereCircleEquiv.symm (1, 0))) h
@@ -88,9 +68,6 @@ theorem circCoordL_smul_ne_zero (a : Bool) {α : ℝ} (hα : α ≠ 0) : α • 
   · have := (circCoordL_combination_eq_zero (α := 0) (β := α) (by rw [h, zero_smul, zero_add])).2
     exact hα this
 
-/-! ## Base functions of one axis -/
-
-/-- The derivative of a function of one axis on the base. -/
 theorem hasMFDerivAt_circAxis (g : ℝ → ℝ) (a : Bool) (c : sphereCircleBaseOpens) {g' : ℝ}
     (hg : HasDerivAt g g' (circCoordL a c.val)) :
     HasMFDerivAt (𝓡 2) 𝓘(ℝ, ℝ) (fun c : sphereCircleBaseOpens => g (circCoordL a c.val)) c
@@ -104,7 +81,6 @@ theorem hasMFDerivAt_circAxis (g : ℝ → ℝ) (a : Bool) (c : sphereCircleBase
       (g' • circCoordL a) := hasMFDerivAt_iff_hasFDerivAt.2 hF
   exact hM.comp c (hasMFDerivAt_subtype_val (I := 𝓡 2) sphereCircleBaseOpens c)
 
-/-- Smoothness of a function of one axis on the base. -/
 theorem contMDiffAt_circAxis (g : ℝ → ℝ) (a : Bool) (c : sphereCircleBaseOpens)
     (hg : ContDiffAt ℝ ∞ g (circCoordL a c.val)) :
     ContMDiffAt (𝓡 2) 𝓘(ℝ, ℝ) ∞ (fun c : sphereCircleBaseOpens => g (circCoordL a c.val)) c := by
@@ -112,9 +88,6 @@ theorem contMDiffAt_circAxis (g : ℝ → ℝ) (a : Bool) (c : sphereCircleBaseO
     hg.comp c.val (circCoordL a).contDiff.contDiffAt
   exact (contMDiffAt_iff_contDiffAt.2 hF).comp c contMDiff_subtype_val.contMDiffAt
 
-/-! ## The four defining functions -/
-
-/-- **The defining function of the face `(a, σ)`**: `−slack` of the axis `a` at the side `σ`. -/
 def circFaceFn (a σ : Bool) (c : sphereCircleBaseOpens) : ℝ :=
   -circSlack a σ (circCoordL a c.val)
 
@@ -148,9 +121,6 @@ theorem circFaceFn_nonpos_true {a : Bool} {c : sphereCircleBaseOpens} :
   rw [circFaceFn, neg_nonpos]
   exact circSlack_true_nonneg_iff a (circCoordL_pos a c)
 
-/-! ## The face index `Fin 4 ≃ (axis, side)` in the draft order `N, S, B, T` -/
-
-/-- The face index: `N = (ψ, 4) ↦ 0`, `S = (ψ, 1) ↦ 1`, `B = (r, 1) ↦ 2`, `T = (r, 4) ↦ 3`. -/
 def circFaceEquiv : Bool × Bool ≃ Fin 4 where
   toFun p := ⟨(if p.1 then 2 else 0) + (if p.1 = p.2 then 1 else 0), by
     rcases p with ⟨_ | _, _ | _⟩ <;> decide⟩
@@ -158,7 +128,6 @@ def circFaceEquiv : Bool × Bool ≃ Fin 4 where
   left_inv := by decide
   right_inv := by decide
 
-/-- **The four defining functions** of the S³ circle region, in the draft order `N, S, B, T`. -/
 def circDefining (l : Fin 4) : sphereCircleBaseOpens → ℝ :=
   circFaceFn (circFaceEquiv.symm l).1 (circFaceEquiv.symm l).2
 
@@ -176,7 +145,6 @@ theorem circDefining_regular (l : Fin 4) (c : sphereCircleBaseOpens) :
 theorem circEndVal_eq_four_iff {σ : Bool} : circEndVal σ = 4 ↔ σ = true := by
   cases σ <;> norm_num [circEndVal]
 
-/-- A zero of the face `l` fixes its side: `l = (a, [coordinate a = 4])`. -/
 theorem circDefining_zero_index {l : Fin 4} {c : sphereCircleBaseOpens}
     (h : circDefining l c = 0) :
     l = circFaceEquiv ((circFaceEquiv.symm l).1,
@@ -187,7 +155,6 @@ theorem circDefining_zero_index {l : Fin 4} {c : sphereCircleBaseOpens}
     rcases (circFaceEquiv.symm l).2 with _ | _ <;> norm_num [circEndVal]
   rw [hσ, Prod.mk.eta, Equiv.apply_symm_apply]
 
-/-- **Depth `≤ 2`**: one zero per axis at most. -/
 theorem circDefining_depth (c : sphereCircleBaseOpens) :
     (Finset.univ.filter fun l => circDefining l c = 0).card ≤ 2 := by
   classical
@@ -201,7 +168,6 @@ theorem circDefining_depth (c : sphereCircleBaseOpens) :
   refine (Finset.card_le_card hsub).trans ?_
   exact (Finset.card_insert_le _ _).trans (by simp)
 
-/-- Two distinct zeros lie on different axes. -/
 theorem circDefining_axes_ne {l l' : Fin 4} {c : sphereCircleBaseOpens} (hne : l ≠ l')
     (h : circDefining l c = 0) (h' : circDefining l' c = 0) :
     (circFaceEquiv.symm l).1 ≠ (circFaceEquiv.symm l').1 := by
@@ -211,7 +177,6 @@ theorem circDefining_axes_ne {l l' : Fin 4} {c : sphereCircleBaseOpens} (hne : l
   rw [ha] at e
   exact hne (e.trans e'.symm)
 
-/-- **Independence** of the two active differentials. -/
 theorem circDefining_independent (c : sphereCircleBaseOpens) (l l' : Fin 4) (hne : l ≠ l')
     (h : circDefining l c = 0) (h' : circDefining l' c = 0) :
     Surjective fun w : TangentSpace (𝓡 2) c =>
@@ -224,7 +189,6 @@ theorem circDefining_independent (c : sphereCircleBaseOpens) (l l' : Fin 4) (hne
     (neg_ne_zero.2 (circSlackDeriv_ne_zero _ _ (circCoordL_pos _ c)))
     (neg_ne_zero.2 (circSlackDeriv_ne_zero _ _ (circCoordL_pos _ c)))
 
-/-- **`C₁ = [1, 4]²` is the set where all four defining functions are `≤ 0`.** -/
 theorem sphereCircleCbase_eq :
     sphereCircleCbase = {c | ∀ l, circDefining l c ≤ 0} := by
   ext c
@@ -245,4 +209,4 @@ theorem sphereCircleCbase_eq :
       circFaceFn_nonpos_false.1 (h true false),
       circFaceFn_nonpos_true.1 (h true true)⟩
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

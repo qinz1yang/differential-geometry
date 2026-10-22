@@ -1,20 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryMarkerContributorBGR
 
-/-!
-# BCG05 on the boundary chain, part 2: (BFM) and E1's whole-block exit (lane B-BCG-ROWS)
-
-Blueprint `master207B.tex`, BCG05 (B:9202) and BCG04 (B:9132); frozen targets E3 and E1 of
-`docs/geometrization/chapter14/evidence/boundary/TargetsBoundary.lean.txt` (register clause and
-`θ < 1 / 100` approved by the lead 2026-10-05; review 69 D69-8).
-
-* `BoundaryStageSlot_BIF.stage_marker_BGR`: one stage keeps `v_b = 1` (every window contributor).
-* **`BoundaryGaf02Chain.bcg05_kernel_BGR`**: E3 — on `Safe_b`, `v_b(g_j p) = 1` for `j = 0, …, 3`,
-on any
-  slot with the stage-core inclusion; `bcg05_BFM_BGR`: BCG06's (BFM) premise at `C.E`.
-* **`BoundaryGaf02Chain.bcg04_block_norm_BGR`**: E1's whole-block exit `‖J_b(g_j − F_∂)‖ < 20c₃r_∂`
-  (D69-8; the scalar estimates of `bcg04_kernel_BGR` are its coordinates).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -22,8 +7,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -50,10 +35,6 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
   Λz θ W g δn n B oM} {Φ : BoundaryInteriorSlots_BIF S} {D : BoundaryAugmentedData S Φ}
   {Γc Γe Γs ec ee es : ℝ} {Sg : Fin 3 → ℝ} {Kj : ℕ}
 
-/-- **One stage keeps the boundary marker** (BCG05 at one stage, blueprint B:9218–9288): for
-`p ∈ Safe_b` and an input `z` within `Σ_jρ(p)` of `F_∂ p` whose cutoff support localizes
-`π_j F_∂ p` into the cloud, `v_b z = 1 ⟹ v_b(Ψ_j z) = 1` — EVERY window contributor has
-`v_b y = 1` and `L_y ≤ ker v_b`. -/
 theorem stage_marker_BGR (hc : BoundaryEnhancedPlaneSpec D.circle Γc (Sg 0) ec)
     (he : BoundaryEnhancedPlaneSpec D.edge Γe (Sg 1) ee)
     (hs : BoundaryEnhancedPlaneSpec D.slim Γs (Sg 2) es) (hθ : θ < 1 / 100)
@@ -121,10 +102,6 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
   (C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ) {Γc Γe Γs ec ee es : ℝ}
 
 include C in
-/-- **BCG05 (BFM) on the boundary chain, kernel form** (frozen target E3, register clause and
-`θ < 1/100` approved 2026-10-05): on `Safe_b` the boundary marker of EVERY stage output is exactly
-`1` — `v_b(g_j p) = 1`, `j = 0, …, 3` (every window contributor of every active stage has
-`v_b = 1` and `L_y ≤ ker v_b`). -/
 theorem bcg05_kernel_BGR
     (hcore : ∀ st, ⋃ m ∈ {m : S.MarkerIdx_BAUGC | S.markerStage_BAUGC m = st},
       S.markerCore7_BAUGC m ⊆ Φ.stageCore st)
@@ -178,7 +155,6 @@ theorem bcg05_kernel_BGR
   · exact hv3
 
 include C in
-/-- **BCG06's (BFM) premise from E3**: `v_b(C.E) = 1` on `Safe_b`. -/
 theorem bcg05_BFM_BGR
     (hcore : ∀ st, ⋃ m ∈ {m : S.MarkerIdx_BAUGC | S.markerStage_BAUGC m = st},
       S.markerCore7_BAUGC m ⊆ Φ.stageCore st)
@@ -193,8 +169,6 @@ theorem bcg05_BFM_BGR
   C.bcg05_kernel_BGR hcore hc he hs hθ hrd hrd4 hprem hΛ hΔ hΛΔ 3 i
 
 include C in
-/-- **E1's whole-block exit** (review 69 D69-8): `‖J_b(g_j − F_∂)‖ < ε_∂ = 20c₃r_∂` for the WHOLE
-physical block (the two scalar estimates of `bcg04_kernel_BGR` follow from it). -/
 theorem bcg04_block_norm_BGR
     (hcore : ∀ st, ⋃ m ∈ {m : S.MarkerIdx_BAUGC | S.markerStage_BAUGC m = st},
       S.markerCore7_BAUGC m ⊆ Φ.stageCore st)
@@ -260,4 +234,3 @@ theorem bcg04_block_norm_BGR
 end BoundaryGaf02Chain
 
 end DifferentialGeometry.Geometry.Collapse
-

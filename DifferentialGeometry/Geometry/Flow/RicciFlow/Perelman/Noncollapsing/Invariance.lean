@@ -8,7 +8,7 @@ open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 private theorem sub_mem_Icc {a r x τ : Real} (h : x ∈ Set.Icc (a - r ^ 2) a) :
     x - τ ∈ Set.Icc ((a - τ) - r ^ 2) (a - τ) := by
@@ -526,4 +526,4 @@ theorem spatiallyKappaNoncollapsedBelowScale_of_metric_eqOn
 
 end
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

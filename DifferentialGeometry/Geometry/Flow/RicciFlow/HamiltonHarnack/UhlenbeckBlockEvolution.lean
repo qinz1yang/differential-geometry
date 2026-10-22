@@ -13,7 +13,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Tensor.Coordinates
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Operator
@@ -71,7 +71,6 @@ private theorem tensor0S_hasDerivAt_of_pullback_of_endomorphism
     exact (e (A t)).map_coord_zero i (Function.update_self i 0 v)
   rw [hz, add_zero] at hd
   convert hd using 1 <;> rfl
-
 
 private theorem tensor0S_hasDerivAt_laplacian_of_pullback
     [I.Boundaryless] [T2Space M] {k : ℕ} {t : ℝ}
@@ -212,7 +211,6 @@ private theorem hamilton_test_jets_of_pullback
       φ hφ x (ricciEndAt g Ric).toContinuousLinearMap hode
       (fun v => by simpa only [map_smul, Tensor0SSpace.smul_apply, smul_eq_mul] using hWt v)
 
-
 private theorem hamilton_harnack_block_evolution_of_pulled_test_jets
     [I.Boundaryless] [T2Space M]
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
@@ -332,7 +330,6 @@ private theorem hamilton_block_tensor_contraction_pullback {x y : M}
   rw [DifferentialGeometry.Tensor0SBundle.inner0S_tensor0SPullbackCLE gSource gTarget x y 4 e hiso,
     DifferentialGeometry.Tensor0SBundle.inner0S_tensor0SPullbackCLE gSource gTarget x y 3 e hiso,
     DifferentialGeometry.Tensor0SBundle.inner0S_tensor0SPullbackCLE gSource gTarget x y 2 e hiso]
-
 
 theorem hamilton_harnack_block_evolution_pullback
     [I.Boundaryless] [T2Space M]
@@ -809,7 +806,6 @@ theorem exists_uhlenbeck_isometry_with_hamilton_block_heat_nonneg [I.Boundaryles
   simpa only [hM, hamiltonPField_apply, tensor04StandardAt_apply, hBapply,
     hv2, hv3] using hreaction
 
-
 private theorem hamilton_perturbed_harnack_block_evolution_within_of_pulled_test_jets
     [I.Boundaryless] [T2Space M]
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
@@ -934,7 +930,6 @@ private theorem hamilton_perturbed_harnack_block_evolution_within_of_pulled_test
   exact hamilton_perturbed_harnack_block_exact_evolution_of_phi
     (I := I) S hS clock ht x B hB U W hskew hDW' hDU' hUt' hWt'
       hT phi psi phi' psi' hphi hpsi hh
-
 
 theorem hamilton_perturbed_harnack_block_evolution_within_pullback
     [I.Boundaryless] [T2Space M]
@@ -1658,4 +1653,4 @@ theorem exists_uhlenbeck_isometry_with_perturbed_hamilton_block_upper_support
     linarith only [hscaled]
   · simpa only [hcontact] using hoper
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

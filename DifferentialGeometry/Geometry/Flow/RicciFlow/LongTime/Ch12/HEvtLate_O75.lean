@@ -2,34 +2,22 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HEvt_O75
 
 set_option autoImplicit false
 
-/-!
-# CH12-O75 G3a: `hEvt` from the LATE old right-regularisation `hRRlate` ([FROZEN v5] CH12-O75)
-
-`hEvtLate_O75` (= `hEvt_O75` with `hRR` only at late times `t ≥ T i ρ`, the true form): the regular-slice version of the new-limit statement implies the version at arbitrary
-times.  Each late time `t m` is replaced by a regular slice `s_m ∈ [t m, t m + δ_m)` with the same
-post stage (`hRegRight_O75`); `δ_m` is below the forward C^k transfer step (admissibility at
-`s_m`, `ckTransfer_O75`), the backward steps for all orders/accuracies `≤ m` (diagonal convergence
-back at `t (σ m)`), and the `hRR` steps for all old models and integer radii `≤ m` (escape at
-`s_m`).  Maps are moved between the equal stages by `cast`.
--/
-
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology Set
-open Manifold GC.LongTime DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.RicciFlow.Surgery.Topology Set
+open Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.CheegerGromovCompactness
 open TopologicalSpace Filter
 open scoped Manifold ContDiff ENNReal Topology
 
 universe u
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-/-- `[FROZEN v5] CH12-O75`: the O68 `hEvt` (regular version ⇒ full) from `hRRlate` only. -/
 theorem hEvtLate_O75 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) (wstar : ℝ)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) (wstar : ℝ)
     (old : ℕ) (Hold : Fin old → FiniteVolumeHyperbolicModel.{u}) (sold : Fin old → ℝ)
     (mold : ∀ i (t : ℝ), sold i ≤ t → (Hold i).Carrier → (postStage F.observation t).Carrier)
     (hRR :
@@ -125,12 +113,10 @@ theorem hEvtLate_O75 {P : OrientedThreeStage.{u}} {g : P.Metric}
   choose δB hδB hTB using hB
   refine ⟨δF, R, k, hδF, hR, ?_⟩
   intro t ht q hadm hesc
-  -- drop the finitely many non-positive times
   obtain ⟨M₀, hM₀⟩ := eventually_atTop.1 (ht.eventually_gt_atTop 0)
   set u : ℕ → ℝ := fun m => t (m + M₀) with hudef
   have hu : ∀ m, 0 < u m := fun m => hM₀ (m + M₀) (Nat.le_add_left _ _)
   have hutend : Tendsto u atTop atTop := ht.comp (tendsto_add_atTop_nat M₀)
-  -- step sizes
   have hF' : ∀ m, ∃ τ : ℝ, 0 < τ ∧ ∀ s : ℝ, u m ≤ s → s < u m + τ →
       ∀ (H₁ : FiniteVolumeHyperbolicModel.{u}) (U : TopologicalSpace.Opens H₁.Carrier)
         (q : H₁.Carrier → (postStage F.observation (u m)).Carrier)
@@ -176,14 +162,12 @@ theorem hEvtLate_O75 {P : OrientedThreeStage.{u}} {g : P.Metric}
     obtain ⟨x, hx0, hx1, hx2, hx3⟩ := (eventually_mem_nhdsWithin.and (h1.and (h2.and h3))).exists
     exact ⟨x, hx0, hx1, hx2, hx3⟩
   choose δm hδm0 hδm1 hδm2 hδm3 using hev
-  -- regular slices just to the right
   choose sl hsl1 hsl2 hsl3 using fun m => hRegRight_O75 F.observation (u m) (hu m) (δm m) (hδm0 m)
   set t' : ℕ → ℝ := fun m => (sl m).time with ht'def
   let q' : (m : ℕ) → H.Carrier → (postStage F.observation (t' m)).Carrier := fun m x =>
     cast (congrArg OrientedThreeStage.Carrier (hsl3 m)) (q (m + M₀) x)
   have hqq' : ∀ m, HEq (q (m + M₀)) (q' m) := fun m => heq_cast_comp_O75 (hsl3 m) (q (m + M₀))
   have ht'tend : Tendsto t' atTop atTop := tendsto_atTop_mono (fun m => hsl1 m) hutend
-  -- admissibility at the regular times
   have hadm' : ∀ m, ∃ R'' : ℝ, R ≤ R'' ∧
       ContMDiffOn (𝓡 3) (𝓡 3) ∞ (q' m) (riemannianBallOf H.metric H.basepoint (4 * R'')) ∧
       Set.InjOn (q' m) (riemannianBallOf H.metric H.basepoint (4 * R'')) ∧
@@ -199,7 +183,6 @@ theorem hEvtLate_O75 {P : OrientedThreeStage.{u}} {g : P.Metric}
     exact ⟨R'', hR'', contMDiffOn_heq_O75 (hsl3 m) (hqq' m) _ hsm,
       injOn_heq_O75 (hsl3 m) (hqq' m) _ hinj,
       fun j hj x hx => (htr j hj x hx).trans_lt (half_lt_self hεr)⟩
-  -- escape at the regular times
   have hesc' : ∀ (i : Fin old) (ρ : ℝ), ∃ M : ℕ, ∀ m, M ≤ m → ∀ hi : sold i ≤ t' m,
       q' m H.basepoint ∉ mold i (t' m) hi '' riemannianBallOf (Hold i).metric (Hold i).basepoint ρ := by
     intro i ρ
@@ -252,4 +235,4 @@ theorem hEvtLate_O75 {P : OrientedThreeStage.{u}} {g : P.Metric}
     refine ⟨U, hU, hsm', isSmoothEmbedding_heq_O75 (hsl3 (σ' m)).symm
       (heq_cast_comp_O75 (hsl3 (σ' m)).symm (ψ' m)) U hemb, fun j hj x hx => (htr j hj x hx).trans_lt hN⟩
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

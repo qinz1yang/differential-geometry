@@ -2,32 +2,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.Crossing
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6LimitKappaP6B
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimit
 
-/-!
-# 深度 driver 的 κ 条件形孪生 `hkappaC`（O-CH11-KAPPA-ADAPT G3，后缀 `_P6KA`）
-
-P6ANCH2 G4′ 的 maximal-depth driver `exists_subseq_forall_depthExtendable_bcadC_P6L2` 里，`hwitC` /
-`hderivC` / `hbcadC` 已是"traced region ⇒ …"条件形，`hkappa` 仍是**全局**（`∀ D T`，任意深度的 trace 上
-κ）。本文件把它换成**条件形** `hkappaC`（与 `hwitC` 同形：子列 `φ` 前，traced region `(2D, T, K)` ⇒
-`D`-球出发、深度 `T` 的 trace 上 κ），即 driver 自举的归纳假设：延伸一步时只用当前深度的 traced region。
-* **schedule 分支**：`exists_subseq_scalar_le_on_normalized_balls_of_depth_schedule_P6L2`
-  **没有 `hradii`**，取 `ρnc := 0` 后其 `hkappa` 空真（`0 < r'' ≤ 0` 矛盾）⇒ 初始正深度**完全不用 κ**。
-* **Tstar 分支**：window anchor 引理只经局部流极限
-  `exists_local_pointed_flow_limits_of_depth_schedule_P6L` 的 κ 子句（block 的 `hnc` 与 `hncW`）用 κ，且只在
-  `(D, T) = (k + 3, τ k)`。⇒ (a) **wrapper**
-  `exists_local_pointed_flow_limits_of_depth_schedule_kS_P6KA`：调原引理时取 `ρnc := 0`（κ 输入空真），
-  再用输出 block 里的 survivor-map 数据 + `volume_ball_ge_of_survivor_maps_of_traced_kappa_P6B` +
-  **实例形** `hkappaS`（`∀ k`，`(k + 3, τ k)`）
-  重建两个 κ 子句（原证明 hncB 逐字）；(b) **anchor 孪生** `…_kappaC_P6KA`（原文逐字，κ 实例由
-  `hkappaC σ` + `hext`（深度 `τ k < Tstar`、半径 `2(k + 3)`）给）；(c) **driver 孪生**
-  `exists_subseq_forall_depthExtendable_kappaC_P6KA`。
-* consumer `exists_subseq_forall_depthExtendable_bcadC_viaKappaC_P6KA`：原 driver 签名**逐字**
-  （全局 `hkappa`）⇒ 原结论，经 driver 孪生（全局 ⇒ 条件形是平凡的）——条件形严格更弱。
-无新 binder / 合同 Prop：`hkappaC` 是 driver 前提的条件形（同 `hwitC`），不是新具名合同。
-塔层产出 `hkappaC`（不循环）= G2 `hfpL_of_TR_P6KA` 的逐深度孪生（DISTLA2 G1 / BCDBOOT
-`hstopE_deep_tower_P6BB` 的 depth-capped 孪生）+ R4 中心对齐，见 state HANDOVER。
-陈述 / 证明由 build-logs/scratch/O-CH11-KAPPA-ADAPT/gen/gen_g3.py 从源文件逐字抽取（assert）+ 定点替换生成。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -38,14 +12,13 @@ open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open private ObservedHistory.riemannianBallOf_scaleMetric_eq from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimit
 
 universe u
 
-/-- 深度 schedule 的数值事实（`CrossingWindowAnchorBound2C_P6L2` 私有引理逐字副本，改名）。 -/
 private theorem depth_schedule_facts_P6KA {T : ℝ} (hT : 0 < T) :
     (∀ k : ℕ, 0 < T * ((k + 1 : ℕ) : ℝ) / ((k + 2 : ℕ) : ℝ)) ∧
     (∀ k : ℕ, T * ((k + 1 : ℕ) : ℝ) / ((k + 2 : ℕ) : ℝ) < T) ∧
@@ -114,10 +87,6 @@ attribute [local instance] CheegerGromovCompactness.PointedRiemannianManifold.to
   CheegerGromovCompactness.PointedRiemannianManifold.t2
   CheegerGromovCompactness.PointedRiemannianManifold.sigmaCompact
 
-/-- **局部流极限 wrapper（`_P6KA`，PROVED）**：原引理
-`exists_local_pointed_flow_limits_of_depth_schedule_P6L` 的结论**逐字**，κ 输入只要实例形 `hkappaS`
-（`D = k + 3`、`T = τ k`，即 `htraced` 已控的深度与半径）。证明：原引理取 `ρnc := 0`（κ 输入空真）得
-全部非 κ 输出 + block 的 survivor-map 数据，再按原 hncB 重建 κ 子句。 -/
 theorem exists_local_pointed_flow_limits_of_depth_schedule_kS_P6KA
     (H : ℕ → ObservedHistory.{u}) (t : ∀ n, Icc (0 : ℝ) (H n).horizon)
     (y : ∀ n, ((H n).stageAt (t n)).Carrier) (R : ℕ → ℝ) (hR : ∀ n, 0 < R n)
@@ -268,7 +237,6 @@ theorem exists_local_pointed_flow_limits_of_depth_schedule_kS_P6KA
     exists_local_pointed_flow_limits_of_depth_schedule_P6L H t y R hR hRlim τ hτ htraced hr₀ hw
       hseed hκ (fun _ => 0) (fun _ _ _ _ => Eventually.of_forall fun _ _ _ _ _ _ _ _ hr'' hρ _ =>
         (lt_irrefl (0 : ℝ) (hr''.trans_le hρ)).elim) hPhi hpinch
-  -- κ 子句重建（原证明 hncB 逐字；ball 成员由输出 block 的 `W = B(basepoint, k + 3)` 换回原尺度）
   have hncB : ∀ k : ℕ, ∀ᶠ n in atTop,
       ∀ σ ∈ Icc (-(((k + 1 : ℕ) : ℝ) / ((k + 2 : ℕ) : ℝ) * τ k)) 0, ∀ z : W k n, ∀ r : ℝ,
         0 < r → r ≤ ρnc n * Real.sqrt (R n) → Icc (σ - r ^ 2) σ ⊆ Icc (-τ k) 0 →
@@ -301,10 +269,6 @@ theorem exists_local_pointed_flow_limits_of_depth_schedule_kS_P6KA
   filter_upwards [hblock k, hncB k] with n hn hnc
   exact ⟨hn.1, hn.2.1, hn.2.2.1, hn.2.2.2.1, hnc⟩
 
-/-- **window anchor 的 κ 条件形孪生（`_P6KA`，PROVED）**：
-`exists_subseq_windowAnchorBound_of_depthExtendable_bcadC_P6L2` 逐字，只把全局 `hkappa` 换成条件形
-`hkappaC`（同 `hwitC` 形）。κ 只在 `(k + 3, τ k)`、`τ k < Tstar` 用，traced region（半径 `2(k + 3)`）
-由 `hext` 给。 -/
 theorem exists_subseq_windowAnchorBound_of_depthExtendable_kappaC_P6KA
     (Hs : ℕ → ObservedHistory.{u}) (ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon)
     (ys : ∀ n, ((Hs n).stageAt (ts n)).Carrier) (R : ℕ → ℝ) (hR : ∀ n, 0 < R n)
@@ -467,7 +431,6 @@ theorem exists_subseq_windowAnchorBound_of_depthExtendable_kappaC_P6KA
       SolutionOn (I := ThreeModel) (M := W k n)
         (RealTimeInterval.closed (-(Tstar * ((k + 1 : ℕ) : ℝ) / ((k + 2 : ℕ) : ℝ))) 0
           (neg_nonpos.mpr (hτs0 k).le))) := fun k => (hblock k).mono fun _ hn => hn.2.1
-  -- 局部化：`t₀ := t n`，例外时刻集 = `{0}` ∪ event 时刻（`ζ = 0`）
   let E' : ℕ → Set ℝ := fun m => Iic 0 ∩
     ({s | (ts (σ m) : ℝ) ≤ (ts (σ m) : ℝ) + s / R (σ m)} ∪
       {s | ∃ i, (ts (σ m) : ℝ) + s / R (σ m) = (Hs (σ m)).time i})
@@ -511,7 +474,6 @@ theorem exists_subseq_windowAnchorBound_of_depthExtendable_kappaC_P6KA
   have hqWs : Cs ≤ qW := hqW ▸ le_max_left _ _
   have hqs' : ∀ m, qs (σ m) ≤ R (σ m) * qW := fun m =>
     (hqs (σ m)).trans ((mul_le_mul_of_nonneg_right hqWs (hRpos m).le).trans_eq (mul_comm _ _))
-  -- 局部化：witness / 导数 / BCAD 都是 trace-local（G1 的 `_P6L`）
   have hW := hL1 (Hs := fun m => Hs (σ m)) (ts := fun m => ts (σ m)) (ys := fun m => ys (σ m))
     (hR := hRpos) (W := W) (h := h)
     (c := fun k => ((k + 1 : ℕ) : ℝ) / ((k + 2 : ℕ) : ℝ) *
@@ -578,10 +540,6 @@ theorem exists_subseq_windowAnchorBound_of_depthExtendable_kappaC_P6KA
     (fun k => (hblock k).mono fun _ hn => hn.2.2.2.1) hf F Cd hcan hPc hV hφF
     (fun k => (hcτ k).le) hcmono hcT hψ₁ hconvG hC₀ hT' hT'T hA
 
-/-- **maximal-depth driver 的 κ 条件形孪生（`_P6KA`，PROVED）**：
-`exists_subseq_forall_depthExtendable_bcadC_P6L2` 逐字，`hkappa` → `hkappaC`。schedule 分支取
-`ρnc := 0`（κ 空真）；Tstar 分支走 anchor 孪生。至此 driver 的 trace-local 前提里 `hwitC` / `hderivC` /
-`hbcadC` / `hkappaC` 全是条件形；`hseed` / `hpinch` 仍全局。 -/
 theorem exists_subseq_forall_depthExtendable_kappaC_P6KA
     (Hs : ℕ → ObservedHistory.{u}) (ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon)
     (ys : ∀ n, ((Hs n).stageAt (ts n)).Carrier) (R : ℕ → ℝ) (hR : ∀ n, 0 < R n)
@@ -707,7 +665,6 @@ theorem exists_subseq_forall_depthExtendable_kappaC_P6KA
               (tr₂.point ((Hs n).activeStage v) le_rfl ((Hs n).activeStage_mono hvt)) ≤ C * R n) :
     ∃ σ : ℕ → ℕ, StrictMono σ ∧ ∀ T : ℝ, 0 < T → DepthExtendable Hs ts ys R σ T := by
   have hC0 : (0 : ℝ) ≤ Cst := Cst.coe_nonneg
-  -- (1) 深度 schedule：基点 anchor（L6 形，`Q` 依赖半径）+ 单窗口 survival
   choose Q hQ2 hQev using fun k : ℕ => hanchor0 (2 * ((k + 3 : ℕ) : ℝ)) (by positivity)
   have hτs0 : ∀ k : ℕ, 0 < 1 / (4 * ((Cst : ℝ) + 1) * Q k) := fun k => by
     have := hQ2 k
@@ -723,7 +680,6 @@ theorem exists_subseq_forall_depthExtendable_kappaC_P6KA
       (Cst : ℝ) / ((Cst : ℝ) + 1) by field_simp]
     rw [div_le_one (by positivity)]
     linarith only []
-  -- 条件形：traced region 取在半径 `2(k + 3)`（`hwitC` 的条件），再缩到 `k + 3` 喂 schedule
   have htr2 : ∀ k : ℕ, ∃ K : ℝ, 0 ≤ K ∧ ∀ᶠ n in atTop,
       (Hs n).isTracedRegion (ts n) (ys n) (2 * ((k + 3 : ℕ) : ℝ) / Real.sqrt (R n))
         (1 / (4 * ((Cst : ℝ) + 1) * Q k) / R n) (K * R n) := by
@@ -756,7 +712,6 @@ theorem exists_subseq_forall_depthExtendable_kappaC_P6KA
     obtain ⟨K, hK, hev⟩ := htr2 k
     exact Filter.eventually_map.mp (hwitC id strictMono_id ((k + 3 : ℕ) : ℝ) _ K (by positivity)
       (hτs0 k) hK (Filter.eventually_map.mpr hev))
-  -- (2) 基点时刻一致界（局部化的 `TimeZeroScalarBound`）⇒ 初始正深度
   have hqsN : ∀ n, qs n ≤ R n * Cs := fun n => (hqs n).trans_eq (mul_comm _ _)
   obtain ⟨ψ, hψ, C₀, -, hball⟩ :=
     exists_subseq_scalar_le_on_normalized_balls_of_depth_schedule_P6L2
@@ -776,7 +731,6 @@ theorem exists_subseq_forall_depthExtendable_kappaC_P6KA
     filter_upwards [hball A hA, hψ.tendsto_atTop.eventually hev] with i hi hn
     exact hn fun z hz => (hi z hz).trans
       (mul_le_mul_of_nonneg_right (le_max_left _ _) (hR (ψ i)).le)
-  -- (3) maximal-depth 二分（`CrossingContinuationLeaf:130` 的驱动段）
   obtain ⟨ψ', hψ', hdich⟩ := exists_strictMono_maximal_depth
     (fun σ T => DepthExtendable Hs ts ys R σ T)
     (fun _ _ _ hT' hle h => DepthExtendable.mono_depth h hR hT' hle)
@@ -785,7 +739,7 @@ theorem exists_subseq_forall_depthExtendable_kappaC_P6KA
     ⟨ψ, hψ, _, by positivity, hbase⟩
   rcases hdich with hall | ⟨Tstar, hT, hall, hmax⟩
   · exact ⟨id ∘ ψ', strictMono_id.comp hψ', hall⟩
-  · -- Tstar 分支：已控深度（`< Tstar`）的 window anchor（G2 `:555_P6L`）+ 延伸 ⇒ 与极大性矛盾
+  ·
     exfalso
     obtain ⟨ψ₂, hψ₂, M, hM, hanc⟩ :=
       exists_subseq_windowAnchorBound_of_depthExtendable_kappaC_P6KA
@@ -796,8 +750,6 @@ theorem exists_subseq_forall_depthExtendable_kappaC_P6KA
     exact hextend ((id ∘ ψ') ∘ ψ₂) ((strictMono_id.comp hψ').comp hψ₂) Tstar M hT hM
       (fun T hT0 hTT => DepthExtendable.comp (hall T hT0 hTT) hψ₂) hanc
 
-/-- **consumer（`_P6KA`）**：原 driver 签名**逐字**（全局 `hkappa`）⇒ 原结论，经 driver 孪生
-（全局 κ ⇒ 条件形：丢掉 traced-region 前提，沿子列 `φ` 搬运）。 -/
 theorem exists_subseq_forall_depthExtendable_bcadC_viaKappaC_P6KA
     (Hs : ℕ → ObservedHistory.{u}) (ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon)
     (ys : ∀ n, ((Hs n).stageAt (ts n)).Carrier) (R : ℕ → ℝ) (hR : ∀ n, 0 < R n)
@@ -928,4 +880,4 @@ theorem exists_subseq_forall_depthExtendable_bcadC_viaKappaC_P6KA
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -2,26 +2,6 @@ import Batteries.Tactic.OpenPrivate
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.PoincareHornCutoffRecordOfFineCutNecks
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornFineCutoffRecordC11X
 
-/-!
-# PoincareHornCutoffRecordOfFineCutNecksC11X（S-CH11-EXT1）
-
-extension of 已跟踪 `Contract/PoincareHornCutoffRecordOfFineCutNecks`。
-
-宿主（W8，796 行）不变；本文件放 donor 新增 / 加强的 radial-coordinate 版本：
-
-* `exists_horn_cutoff_record_at_scale_of_prepared_history_of_fineCutNecks_C11X`
-  （宿主私有同名定理的 SIG 加强，结论多 `HasRadialCoordinates`；改名 `_C11X`）；
-* `exists_horn_cutoff_record_with_uniform_volume_debit_of_fineCutNecks_`
-  `with_radial_coordinates`（donor 新增，私有；名字在此处折行）；
-* `exists_horn_cutoff_record_with_uniform_volume_debit_of_spatiallyCanonical_of_fineCutNecks_`
-  `with_radial_coordinates`（donor 新增，public；名字在此处折行）。
-
-**偏差**：donor 的 at-scale 加强版是由 `…_with_distance_scalars` 版 forget 得到的，而后者依赖未落地的
-`Topology.FiniteOutputDistanceScalar`（`C11-B1-LANDED.txt` 里 `SKIP`）；这里取 donor
-`…_with_distance_scalars` 的证明体，删去 distance 相关的 4 处（`Cdist`、`hDistance` 及合取项），其余逐字，
-statement 与 donor 的 at-scale 版逐字相同（脚本比对）。`…_with_distance_scalars` 本身记 reference-only。
--/
-
 open private exists_uniform_selected_neck_retained_append_backward
   nonempty_incomingBackwardNeck_record_of_selected_restrictions from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.PreparedHistoryCutoff
@@ -34,7 +14,6 @@ open private spatiallyCanonicalBefore_of_incoming_heq derivativeBoundBefore_of_i
   exists_poincareStandardDiscarded_of_retainedEvent_heq_of_spatiallyCanonical from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.PoincareHornCutoffRecordOfFineCutNecks
 
-
 set_option autoImplicit false
 
 noncomputable section
@@ -43,13 +22,12 @@ open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 private local instance {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s) :
     SigmaCompactSpace G.terminalRegularOpen := isSigmaCompact_iff_sigmaCompactSpace.mp
       (Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)
-
 
 private theorem exists_horn_cutoff_record_at_scale_of_prepared_history_of_fineCutNecks_C11X :
     ∃ (fixed : StaticCapScaffold) (recenterConstant : ℝ), 4 ≤ recenterConstant ∧
@@ -277,8 +255,7 @@ private theorem exists_horn_cutoff_record_at_scale_of_prepared_history_of_fineCu
     hprotected, hretained, hscale, hsource, hNrecord, hTube,
     ⟨Record, hRecordDelta, hRecordOrder, hRecordNeck, hRecordScale, hRecordWindows, hRecordCoordinates⟩, hvol, hcapNew⟩
 
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end
 
@@ -287,14 +264,12 @@ open Set Function Manifold
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff NNReal
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 private local instance : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
 private local instance {Q : OrientedThreeStage.{u}} {a s : ℝ} (G : Q.IncomingSlab a s) :
     SigmaCompactSpace G.terminalRegularOpen := isSigmaCompact_iff_sigmaCompactSpace.mp
       (Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)
-
-
 
 private theorem exists_horn_cutoff_record_with_uniform_volume_debit_of_fineCutNecks_with_radial_coordinates
     (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) :
@@ -504,8 +479,7 @@ private theorem exists_horn_cutoff_record_with_uniform_volume_debit_of_fineCutNe
     (fun j b => ((records j).static b).window_smooth) hzero hmark P hε hεc hεcε hεc₀ hfine
     Q hbase hnominal hQlarge.le le_rfl
 
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end
 
@@ -514,16 +488,16 @@ open Set Function TopologicalSpace Manifold
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Topology.ThreeManifold.Surgery
 open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Manifold
-open DifferentialGeometry.PDE.RicciFlow.StandardCap DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.RicciFlow.StandardCap DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff Topology ENNReal NNReal
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 private local instance {P : OrientedThreeStage.{u}} {a s : ℝ}
     (G : P.IncomingSlab a s) : SigmaCompactSpace G.terminalRegularOpen :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)
 
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 private theorem horn_cutoff_record_map_right {p q r : Prop}
     (h : q → r) (hpq : p ∧ q) : p ∧ r :=
@@ -793,7 +767,6 @@ theorem exists_horn_cutoff_record_with_uniform_volume_debit_of_spatiallyCanonica
     hδOriginal, rotation, hmark, side, horder, hδ1', Nrecord, eOriginal,
     (horn_cutoff_record_map_right (horn_cutoff_record_map_right (horn_cutoff_record_map_right (horn_cutoff_record_map_right (horn_cutoff_record_map_right (horn_cutoff_record_map_right (horn_cutoff_record_map_right (horn_cutoff_record_map_right (horn_cutoff_record_map_right (horn_cutoff_record_map_right (horn_cutoff_record_map_right (horn_cutoff_record_map_right (horn_cutoff_record_map_right (horn_cutoff_record_map_right (horn_cutoff_record_map_right (horn_cutoff_record_map_right (horn_cutoff_record_map_right (horn_cutoff_record_map_right (horn_cutoff_record_map_right (horn_cutoff_record_map_right (horn_cutoff_record_map_right (horn_cutoff_record_map_right (horn_cutoff_record_map_right (horn_cutoff_record_map_right (horn_cutoff_record_map_right (horn_cutoff_record_map_right (horn_cutoff_record_map_right (horn_cutoff_record_map_right (horn_cutoff_record_map_right (horn_cutoff_record_map_right (horn_cutoff_record_map_right (fun htail => ⟨hrecordNew, htail.2⟩)))))))))))))))))))))))))))))))) hdata⟩
 
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end

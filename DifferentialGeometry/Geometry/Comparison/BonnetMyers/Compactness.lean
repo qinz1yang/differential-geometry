@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Comparison.BonnetMyers.Diameter
 import Mathlib.Topology.Compactness.Compact
 import Mathlib.Topology.MetricSpace.ProperSpace
 import Mathlib.Analysis.Normed.Module.FiniteDimension
+
 open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section

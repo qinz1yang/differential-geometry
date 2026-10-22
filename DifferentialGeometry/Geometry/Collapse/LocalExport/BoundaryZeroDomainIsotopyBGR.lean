@@ -1,21 +1,13 @@
 import DifferentialGeometry.Geometry.Fibration.ActualZeroDomainIsotopy
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroDomainEstimatesBGR
 
-/-!
-# ZSP02 on the boundary family (lane B-BCG-ROWS): ZSP02 kernel pieces (radial facts, q, (ZH) transversality, sublevel identity, defining function)
-
-GENERATED from `DifferentialGeometry/Geometry/Fibration/ActualZeroDomainIsotopy.lean` by `build-logs/scratch/B-BCG-ROWSb/gen_zsp02.py` (engine B-PORT-A's
-`portlib2.py`). Closed family → boundary family (`LocalPacketsOnB`, `ZeroModelFamilyOn`, complete
-σ-compact carrier); every ported declaration `x` ↦ `x_BGR`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Analysis
 
@@ -39,9 +31,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {Lmax τ γ vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
 
 omit [CompleteSpace X] [SigmaCompactSpace X] in
-/-- **The radial function of a zero ball near its faces** (from `radial_spec`): `η` is continuous;
-`|η − R⁻¹d(·, c)| < e`; it is smooth on an open `O' ⊇ η⁻¹[1/5, 2]`; its `R⁻²g`-gradient has length
-at least `1 − ε` on `η⁻¹[1/5, 2]`; the annular cutoff is `1` on `η⁻¹[3/10, 4/5]`. -/
 theorem zsp_radial_facts_ZSP35_BGR (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂)
     (k : Z.finite_centres.toFinset) :
     Continuous (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial ∧
@@ -76,8 +65,6 @@ theorem zsp_radial_facts_ZSP35_BGR (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ h
     ((Set.Finite.mem_toFinset _).mp k.2)).radius)⁻¹ (inv_pos.mpr hR)).toPseudoMetricSpace] at h1
   exact h1
 
-/-- ZSP02's linear functional `w ↦ R⁻¹(u_k(w) − .4 v_k(w))` on the block space (`u_k = (w_k)_vec 0`,
-`v_k = (w_k)_mark`): the adjusted defining quantity, `q = ℓ ∘ f + 2/5` (`q ≤ .4 ⟺ u ≤ .4v`). -/
 def zspQCLM_ZSP35_BGR (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (k : Z.finite_centres.toFinset) :
     BlockSpace (fun _ : CGPTag_BAUGP L Z => ℝ²) →L[ℝ] ℝ :=
@@ -95,7 +82,6 @@ theorem zspQCLM_apply_ZSP35_BGR
         2 / 5 * (y (.inr (.inr (.inr (.inl k))))).snd) := by
   simp [zspQCLM_ZSP35_BGR, blockVectorCLM_apply, blockMarkerCLM_apply]
 
-/-- `|ℓ(y)| ≤ (7/5)R⁻¹‖y_k‖ ≤ (7/5)R⁻¹‖y‖`. -/
 theorem abs_zspQCLM_le_ZSP35_BGR
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (k : Z.finite_centres.toFinset)
@@ -123,8 +109,6 @@ theorem abs_zspQCLM_le_ZSP35_BGR
   refine ⟨hmain, hmain.trans ?_⟩
   exact mul_le_mul_of_nonneg_left hk (mul_nonneg (by norm_num) (inv_nonneg.mpr hR.le))
 
-/-- On the band `3/10 ≤ η_k ≤ 4/5` (cutoff one) the original block is `(Rη, R)`, so
-`ℓ(𝓔⁰ p) + 2/5 = η_k(p)`. -/
 theorem zspQCLM_globalMap_ZSP35_BGR
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (k : Z.finite_centres.toFinset)
@@ -142,7 +126,6 @@ theorem zspQCLM_globalMap_ZSP35_BGR
   field_simp
   ring
 
-/-- On the band, ZSP01's (ZE) gives `|q − η| < (7/5)δ₀` for `q = ℓ ∘ f + 2/5`. -/
 theorem zsp_q_close_ZSP35_BGR
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (k : Z.finite_centres.toFinset)
@@ -172,9 +155,6 @@ theorem zsp_q_close_ZSP35_BGR
       _ = 7 / 5 * δ₀ := by field_simp
   linarith only [h1, h3]
 
-/-- **(ZC) for the adjusted defining quantity** (B:6425–6442, linear form): on the open band
-`3/10 < η_k < 4/5`, for every tangent vector `W`,
-`|d(ℓ ∘ f)(W) − dη_k(W)| ≤ (7/5)H √(R⁻²g(W, W))`, where `H` bounds `‖df − d𝓔⁰‖` against `√g`. -/
 theorem zsp_q_deriv_ZSP35_BGR
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (k : Z.finite_centres.toFinset)
@@ -227,10 +207,6 @@ theorem zsp_q_deriv_ZSP35_BGR
     _ ≤ _ := h4
     _ = _ := by ring
 
-/-- **Transversality of the whole isotopy family (ZH) at its level `.4`** (B:6462–6465): for
-`τ ∈ [0, 1]` and every point `p` with `h_τ(p) = .4`, where
-`h_τ = ψ(η_k) + τχ(η_k)(q − η_k)`, `q = ℓ ∘ f + 2/5`, the differential of `h_τ` at `p` is onto
-(given (ZE) with `δ₀ < 1/1000`, the derivative bound `H < 1/100` and LC29's `εr < 1/2`). -/
 theorem zsp_level_transversal_ZSP35_BGR
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (k : Z.finite_centres.toFinset)
@@ -262,7 +238,6 @@ theorem zsp_level_transversal_ZSP35_BGR
   have hR := Zk.radius_pos
   obtain ⟨hηc, -, ⟨O', hO'o, hO'sub, hO'sm⟩, hgrad, -⟩ := zsp_radial_facts_ZSP35_BGR Z k
   rw [← hZk] at hηc hO'sub hO'sm hgrad
-  -- the level lies where `ψ = id` and `χ = 1`
   have hloc : |Zk.radial p - 2 / 5| < 1 / 500 :=
     zsp_level_location_ZSP35 hτ (fun h1 h2 => by
       rw [hZk] at h1 h2
@@ -346,8 +321,6 @@ theorem zsp_level_transversal_ZSP35_BGR
   linarith only [hpos, h00]
 
 omit [CompleteSpace X] [SigmaCompactSpace X] in
-/-- `h₀ = ψ ∘ η_k` is smooth on the whole carrier (`ψ` is constant near the possibly nonsmooth
-core and far region; elsewhere `η_k` is in its smooth window). -/
 theorem contMDiff_zspH0_ZSP35_BGR (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂)
     (k : Z.finite_centres.toFinset) :
     ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞
@@ -373,8 +346,6 @@ theorem contMDiff_zspH0_ZSP35_BGR (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ h�
   exact contDiff_zspPsi_ZSP35.contMDiff.contMDiffAt.comp p
     (hO'sm.contMDiffAt (hO'o.mem_nhds hpO))
 
-/-- `k_f = χ(η_k)(q − η_k)` is smooth on the whole carrier (`χ ∘ η_k` vanishes near every point
-outside the smooth window of `η_k`). -/
 theorem contMDiff_zspK_ZSP35_BGR
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (k : Z.finite_centres.toFinset)
@@ -414,8 +385,6 @@ theorem contMDiff_zspK_ZSP35_BGR
   exact (contDiff_zspChi_ZSP35.contMDiff.contMDiffAt.comp p hη).mul
     ((hq.add contMDiffAt_const).sub hη)
 
-/-- **ZSP02's actual zero domain** (ZD): `Z_k = B(c_k, .35R_k) ∪ f⁻¹{v_k ≥ .9R_k, u_k ≤ .4v_k}`
-(`u_k/v_k ≤ .4` written as `u_k ≤ .4v_k` on `v_k ≥ .9R_k > 0`). -/
 def zspDomain_ZSP35_BGR (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (k : Z.finite_centres.toFinset)
     (f : X → BlockSpace (fun _ : CGPTag_BAUGP L Z => ℝ²)) : Set X :=
@@ -426,7 +395,6 @@ def zspDomain_ZSP35_BGR (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K �
       ((f p (.inr (.inr (.inr (.inl k))))).fst : ℝ²) 0 ≤
         2 / 5 * (f p (.inr (.inr (.inr (.inl k))))).snd}
 
-/-- **ZSP02's face set** (ZF): `f⁻¹{v_k ≥ .9R_k, u_k = .4v_k}`. -/
 def zspFace_ZSP35_BGR (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (k : Z.finite_centres.toFinset)
     (f : X → BlockSpace (fun _ : CGPTag_BAUGP L Z => ℝ²)) : Set X :=
@@ -445,9 +413,6 @@ private theorem zsp_blend_bounds_ZSP35_BGR {a b t : ℝ} (h0 : 0 ≤ t) (h1 : t 
     have hright := mul_nonneg h0 (sub_nonneg.mpr (le_max_right a b))
     nlinarith only [hleft, hright]
 
-/-- **The two ends of (ZH)** (B:6466–6472): with (ZE) (`δ₀ < 1/1000`) and `e < 1/40`, the sublevel
-and level of `h₁ = ψ(η_k) + χ(η_k)(q − η_k)` at `.4` are exactly ZSP02's domain `Z_k` and its face
-set (ZF). -/
 theorem zsp_sublevel_eq_ZSP35_BGR
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (k : Z.finite_centres.toFinset)
@@ -478,7 +443,6 @@ theorem zsp_sublevel_eq_ZSP35_BGR
   have hann := zsp02_original_annulus_BGR L Z k f hδ₀ hZE'
   rw [← hZk] at hann
   have h45 : (4 / 10 : ℝ) = 2 / 5 := by norm_num
-  -- pointwise facts
   have hq : ∀ z, zspQCLM_ZSP35_BGR L Z k (f z) + 2 / 5 - 2 / 5 =
       (Zk.radius)⁻¹ *
         (((f z (.inr (.inr (.inr (.inl k))))).fst : ℝ²) 0 -
@@ -521,7 +485,6 @@ theorem zsp_sublevel_eq_ZSP35_BGR
         dist z Zk.center < 35 / 100 := fun z => by
     rw [mem_ball, inv_mul_lt_iff₀ hR]
     simpa only [mul_comm]
-  -- the domain
   have hdom : ∀ z, zspPsi_ZSP35 (Zk.radial z) +
       zspChi_ZSP35 (Zk.radial z) *
         (zspQCLM_ZSP35_BGR L Z k (f z) + 2 / 5 -
@@ -621,7 +584,6 @@ theorem zsp_sublevel_eq_ZSP35_BGR
       zspChi_eq_one_ZSP35 (by linarith only [hl1]) (by linarith only [hl2]), one_mul, add_sub_cancel]
     exact (hqeq z).mpr hu
 
-/-- On the band (cutoff one), (ZE) keeps the adjusted marker above `(1 − δ₀)R_k`. -/
 theorem zsp_band_marker_ZSP35_BGR
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (k : Z.finite_centres.toFinset)
@@ -644,8 +606,6 @@ theorem zsp_band_marker_ZSP35_BGR
   have := (abs_lt.mp (hc2.trans_lt (hZE z))).1
   linarith only [this]
 
-/-- On the band `3/10 < η_k < 4/5`, the adjusted functional increases strictly along the
-`R⁻²g`-gradient of `η_k`: `d(ℓ ∘ f)(∇η_k) > 0` (given `H < 1/100`, `εr < 1/2`). -/
 theorem zsp_q_grad_pos_ZSP35_BGR
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (k : Z.finite_centres.toFinset)
@@ -686,9 +646,6 @@ theorem zsp_q_grad_pos_ZSP35_BGR
   obtain ⟨hd1, -⟩ := abs_le.mp hdq
   nlinarith only [hn, hn0, hHd, hεr, hd1]
 
-/-- **ZSP02's defining function** (B:6392–6393): on the open neighbourhood `{.39 < η_k < .41}` of
-the face, `v_k > .99R_k`, `r_k = u_k/v_k − .4` is smooth and `Z_k` is `{r_k ≤ 0}` there; at every
-face point the differential of `r_k` is nonzero. -/
 theorem zsp_defining_ZSP35_BGR
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (k : Z.finite_centres.toFinset)
@@ -760,7 +717,7 @@ theorem zsp_defining_ZSP35_BGR
       div_le_iff₀ hv0]
     exact ⟨fun h => h.2, fun h =>
       ⟨(mul_le_mul_of_nonneg_right (by linarith only [hδ₀] : (9 : ℝ) / 10 ≤ 1 - δ₀) hR.le).trans hvz.le, h⟩⟩
-  · -- the defining function has nonzero differential on the face
+  ·
     obtain ⟨h1, h2⟩ := abs_lt.mp (hface z hz)
     have hvz := zsp_band_marker_ZSP35_BGR L Z k f hZE' (z := z)
       (by rw [← hZk]; exact ⟨by linarith only [h1], by linarith only [h2]⟩)
@@ -809,6 +766,5 @@ theorem zsp_defining_ZSP35_BGR
       mul_pos hRv0 hpos
     simp only [FunLike.coe_smul, Pi.smul_apply, smul_eq_mul] at h00
     linarith only [h00, this]
-
 
 end DifferentialGeometry.Geometry.Collapse

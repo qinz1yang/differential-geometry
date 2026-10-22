@@ -54,7 +54,6 @@ theorem nativeBoundaryHomeomorph_inclusion (n : ℕ) :
   exact congrArg (fun p => DifferentialGeometry.Simplex.uliftHomeomorph (Fin (n + 1))
     (simplexCoordinateULiftHomeomorph n p)) (boundaryRealizationHomeomorph_ambient n x).symm
 
-
 theorem nativeSimplexHomeomorph_mem_boundary (n : ℕ)
     (x : _root_.SSet.toTop.obj (Δ[n] : _root_.SSet.{u})) :
     x ∈ Set.range (_root_.SSet.toTop.map (_root_.SSet.boundary n).ι) ↔
@@ -71,7 +70,6 @@ theorem nativeSimplexHomeomorph_mem_boundary (n : ℕ)
     refine ⟨(nativeBoundaryHomeomorph n).symm ⟨nativeSimplexHomeomorph n x, hx⟩, ?_⟩
     apply (nativeSimplexHomeomorph n).injective
     rw [he, Homeomorph.apply_symm_apply]
-
 
 theorem isClosedEmbedding_toTop_boundaryι (n : ℕ) :
     IsClosedEmbedding (_root_.SSet.toTop.map (_root_.SSet.boundary n :
@@ -101,11 +99,9 @@ def nativeSimplexRelativeChainIso (n : ℕ) :
 variable {n : ℕ} {X Y : _root_.SSet.{u}}
   (g : (_root_.SSet.boundary n : _root_.SSet.{u}) ⟶ X) (r : Δ[n] ⟶ Y)
 
-
 def nativeAttachingMap :
     TopCat.of (DifferentialGeometry.Simplex.boundary (ULift.{u} (Fin (n + 1)))) ⟶ _root_.SSet.toTop.obj X :=
   (TopCat.isoOfHomeo (nativeBoundaryHomeomorph n)).inv ≫ _root_.SSet.toTop.map g
-
 
 def nativeCellMap :
     TopCat.of (coordinateSet ℝ (ULift.{u} (Fin (n + 1)))) ⟶ _root_.SSet.toTop.obj Y :=
@@ -145,7 +141,6 @@ theorem isClosedEmbedding_toTop_attachment : IsClosedEmbedding (_root_.SSet.toTo
   DifferentialGeometry.TopCat.Pushout.isClosedEmbedding_inr (nativeAttachment_isPushout h)
     DifferentialGeometry.Simplex.Attachment.isClosedEmbedding_boundaryι
 
-
 theorem realizedCell_mapsTo_range :
     Set.MapsTo (_root_.SSet.toTop.map r)
       (Set.range (_root_.SSet.toTop.map (_root_.SSet.boundary n).ι))
@@ -153,7 +148,6 @@ theorem realizedCell_mapsTo_range :
   rintro x ⟨a, rfl⟩
   exact ⟨(_root_.SSet.toTop.map g) a,
     (ConcreteCategory.congr_hom (h.map _root_.SSet.toTop).w a).symm⟩
-
 
 def realizedCellRelativeChainMap :
     DifferentialGeometry.Homology.relativeChainComplex (_root_.SSet.toTop.obj (Δ[n] : _root_.SSet.{u}))

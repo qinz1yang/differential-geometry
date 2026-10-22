@@ -2,19 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRowsOfExitsLND
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRowsLandingApplicationsLND
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageRows74
 
-/-!
-# The boundary landing, unconditional on the assembler: `J1` plugged in
-
-Lane S-LANDING (`_LND74`), G3c. With `J1 = rows_of_smooth_stage_geometry74` (lane S-JUNCTIONS):
-
-* **`boundary_rows_of_actual_decomposition74_of_exits C dec geom X`**: the landing of D74-16
-  (tori with the packet's labels and rows linked to `dec`) from the chain `C` (the enhanced chain,
-  through its plain chain `C.toChain`), the decomposition, the frozen exports and the exits;
-* consumer **`boundary_graphPresentation_of_actual_decomposition_BCF04_of_exits`**: with G8b
-  (`exists_strongCertificate_of_rows_GFIN`) the certificate with the rim-product clause on the SAME
-  tori, whose range equations are the labels FC42 form (b) takes.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -22,10 +9,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Analysis DifferentialGeometry.Topology GC.GraphManifold
-  GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -45,7 +32,6 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {δn : ℝ} {n : ℕ} {B : NearlyCuspidalBoundary W g K δn}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
 
-/-- **D74-16 landing from the exits** (assembler plugged in). -/
 theorem boundary_rows_of_actual_decomposition74_of_exits {S : BoundarySupply K A β βd εN Λ w Δ σs σc
     μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ W g δn n B oM}
     {Φ : BoundaryInteriorSlots_BIF S} {D : BoundaryAugmentedData S Φ} {Kj : ℕ}
@@ -58,8 +44,6 @@ theorem boundary_rows_of_actual_decomposition74_of_exits {S : BoundarySupply K A
   boundary_rows_of_actual_decomposition74_of_assembler
     (fun _ Ag Dc H => rows_of_smooth_stage_geometry74 Ag Dc H) C dec geom X
 
-/-- **Consumer** (the frozen second head, composed): the landing's rows give the certificate with
-the rim-product clause on tori whose range equations are the packet's labels. -/
 theorem boundary_graphPresentation_of_actual_decomposition_BCF04_of_exits {S : BoundarySupply K A β
     βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ W g δn n B oM}
     {Φ : BoundaryInteriorSlots_BIF S} {D : BoundaryAugmentedData S Φ} {Kj : ℕ}

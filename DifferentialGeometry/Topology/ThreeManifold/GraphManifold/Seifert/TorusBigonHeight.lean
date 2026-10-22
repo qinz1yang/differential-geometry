@@ -2,33 +2,15 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusBi
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusBigonInnermost
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusBigonLift
 
-/-!
-# Removing two crossings with a level circle
-
-For `φ` with matrix one and a regular height `s` attained by `φ ∘ alphaCircle`, the number of
-crossings of `φ (α)` with the level circle `α_s` drops by exactly two after composing with a
-diffeomorphism isotopic to the identity, and `s` stays regular (`exists_isotopic_height_push`);
-the frozen `exists_isotopic_ncard_lt` follows.
-
-Proof. Lift `φ` to `Φ` commuting with `ℤ²`, put `γ t = Φ (t, 0)`, `σ` a real angle of `s` and
-`g = γ₂ - σ`, a periodic function crossing the integers transversally. A minimal upper arc
-`[a, b]` of `g` (`exists_minimal_upperArc`, minimal horizontal extent) bounds an upper bigon at
-level `c = σ + k`; it is empty for the lifted family `t ↦ Φ (t, n)`
-(`IsUpperBigon.family_mem_region`), has `b - a < 1`, and is disjoint from its non-zero integer
-translates (`IsUpperBigon.disjoint_region` for horizontal ones, the strip `c ≤ y < c + 1` for the
-others). So `torusCover` is injective near the bigon, which gives the neighbourhood `N` of the
-torus push `exists_torus_bigon_push`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter Metric
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 open AnnulusStraightening
 
@@ -492,4 +474,4 @@ theorem exists_isotopic_ncard_lt (φ : TDiff) (h : torusMatrix φ = 1) {s : Circ
   obtain ⟨ψ, hψ, hreg, hcard⟩ := exists_isotopic_height_push φ h hs hne
   exact ⟨ψ, hψ, hreg, by omega⟩
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

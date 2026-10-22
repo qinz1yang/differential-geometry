@@ -1,37 +1,20 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.Ims05RadiusHC2IM6
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SurvivorConfinementIM6
 
-/-!
-# c3 ⇒ IMS06′ ⇒ c5：`_HC2` 盘的 survivor confinement（O-W-IMS06 G2 第 2 部分，后缀 `_IM6`）
-
-把 G1（c3，`ims05_radius_bound_HC2_IM6`）、S-W-NECK G4（IMS06′：不碰中间球面）与 G2 的分离引理
-（`confined_in_survivor_of_neck_exclusion_IM6`）串起来：开子流形 `U` 上的 Morrey 盘 `q`
-（`_HC2` 形：`IsMorreyDisk G γU q` + locality `G = g` near `q`）的 ambient 像 `ι ∘ q`
-落在 `K₀` 里。
-
-显式前提（均为尚未到的输入，到后收缩）：
-* `hlam`：共形 IMS05′（`lam` 形，σ = 1/2；S-W-STAB/S-W-EIG/O-W-GEO-MIN 合成，见 G1）；
-* `hNECK`：逐 neck 的 "IMS05′ 结论（NECK G4 的 `hIMS05` 形状）⇒ 不碰中间球面"，即
-  `not_mem_middle_sphere_of_stability_bound_NK` 吃掉 c4（S-W-NECK G5：pre-surgery 时刻的 band 估计
-  `hN hZ hcl hdz hR`）与 `htrace` 之后的形状；
-* `hsep`、`hUK`、`hγ`：R3 分离事实（S-A14-SURGERY 认领）。
--/
-
 set_option autoImplicit false
 noncomputable section
 
 open Set Filter Manifold
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.MinimalSurface
-open GC.LongTime
+open DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff ENNReal NNReal Topology
 
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {X : Type*} [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℝ, E) ∞ X] [T2Space X]
 
-/-- **c3 ⇒ IMS06′ ⇒ c5**：`_HC2` 形 Morrey 盘的像 `ι ∘ q` 落在 `K₀`。 -/
 theorem confined_of_ims05_HC2_IM6 (g : SmoothRiemannianMetric 𝓘(ℝ, E) X)
     {U : TopologicalSpace.Opens X} (G : SmoothRiemannianMetric 𝓘(ℝ, E) U)
     {γU : freeLoop U} {q : C(closedDisk, U)} (hMor : IsMorreyDisk G γU q)
@@ -69,4 +52,4 @@ theorem confined_of_ims05_HC2_IM6 (g : SmoothRiemannianMetric 𝓘(ℝ, E) X)
   confined_in_survivor_of_neck_exclusion_IM6 _ N Z hUs hV hUV hsep hUK hγ htr fun b =>
     hNECK b (ims05_radius_bound_HC2_IM6 g G hMor hloc (by norm_num) hlam)
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

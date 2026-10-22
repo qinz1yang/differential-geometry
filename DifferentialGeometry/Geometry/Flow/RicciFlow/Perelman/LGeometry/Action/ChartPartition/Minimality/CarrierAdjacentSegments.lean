@@ -5,7 +5,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle Filter Function MeasureTheory Set
 open scoped ContDiff Manifold Topology
@@ -355,6 +355,6 @@ theorem lChartAction_adjacent_pair_le_of_lRegularizedAction_minimizer_of_carrier
   dsimp only [F] at hsum
   linarith
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end

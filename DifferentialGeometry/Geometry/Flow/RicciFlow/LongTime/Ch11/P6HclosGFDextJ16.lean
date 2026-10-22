@@ -1,17 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HclosGDextJ16
 
-/-!
-# final 帧 hclosGF ⇐ `hdistQ` + `hDext` + HI（J16PT G5a，后缀 `_J16`）
-
-KT2c final producer（P6GapProducersFinalLocP6KT2c）`hOpenFJ` / `hOpenF8J` 的 `hclosGF` 合取（final slab
-`Fin.last` 上的 seed closure）⇐ 同一 binder 的 `hdistQ` 合取（∀ D T，余量 `L/4`）+ hPN 中心 driver 输出
-`hDext` + `hpin`。证明同 G4（`hclosG_of_depthExt_HI_J16`），stage 换 `Fin.last`（stageDomain = `Icc`）。
-陈述文本由生成器 `build-logs/scratch/J16PT/gen/gen_g5.py` 从源 binder 切片（括号配平 + assert）。
-* `edist_stage_heq_J16`：stage 指标相等 + HEq 点 ⇒ 距离相等（通用搬运）。
-* `seed_closure_final_of_survival_HI_J16`：final slab 单 history closure。
-* **`hclosGF_of_depthExt_HI_J16`**：结论 = `hclosGF` 合取逐字。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -21,11 +9,10 @@ open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measu
 open DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- stage 指标相等 + HEq 点 ⇒ 同一时刻距离相等（`_J16`）。 -/
 theorem edist_stage_heq_J16 (H : ObservedHistory.{u}) {k k' : Fin (H.eventCount + 1)} (h : k = k')
     (t : ℝ) (a b : (H.stage k).Carrier) (a' b' : (H.stage k').Carrier) (ha : HEq a a')
     (hb : HEq b b') :
@@ -35,7 +22,6 @@ theorem edist_stage_heq_J16 (H : ObservedHistory.{u}) {k k' : Fin (H.eventCount 
   cases hb
   rfl
 
-/-- **final slab seed closure ⇐ 单侧 survival + 相对 hdist（单 history，`_J16`）**。 -/
 theorem seed_closure_final_of_survival_HI_J16 (H : ObservedHistory.{u})
     {Tn aSeed σ : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ Tn) (hsT : σ ≤ Tn)
     (has : aSeed ≤ σ) {pT : (H.stageAt Tn).Carrier}
@@ -101,8 +87,6 @@ theorem seed_closure_final_of_survival_HI_J16 (H : ObservedHistory.{u})
   rw [edist_stage_heq_J16 H hact τ _ _ _ x hs hpt] at h
   exact h
 
-/-- **hclosGF ⇐ `hdistQ` + `hDext` + HI（`_J16`，PROVED 相对 `hdistQ`、`hDext`、`hpin`）**：结论 =
-KT2c final `hOpenFJ` 的 `hclosGF` 合取逐字。 -/
 theorem ObservedHistory.hclosGF_of_depthExt_HI_J16 (Kh : ℕ → ObservedHistory.{u})
     (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
@@ -319,4 +303,4 @@ theorem ObservedHistory.hclosGF_of_depthExt_HI_J16 (Kh : ℕ → ObservedHistory
     exact div_le_div_of_nonneg_right (by linarith) (Real.sqrt_nonneg _))
   exact hfin
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

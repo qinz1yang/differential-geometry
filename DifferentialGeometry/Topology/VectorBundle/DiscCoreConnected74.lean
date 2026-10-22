@@ -1,15 +1,5 @@
 import DifferentialGeometry.Topology.VectorBundle.DiscCoreTransport
 
-/-!
-# Draft 74, G32: connectedness of a disc core
-
-Lane C14-REG-CHAIN (by S-REG-CHAIN3), G32. A closed disc bundle `{z | ‖z.2‖ ≤ T}` over a
-connected base is connected (every point is joined to the zero section by the ray `s ↦ s • z`,
-and the zero section is the continuous image of the base); hence so is the disc core
-`{x : N // ‖(e.symm x).2‖ ≤ T}` carried by a homeomorphism `e` of the total space onto `N`.
-The row `SolidParam74` needs a connected piece for every non-closed branch of LFR54.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -25,7 +15,6 @@ variable {B : Type*} [TopologicalSpace B] [ConnectedSpace B]
   [∀ b, NormedAddCommGroup (V b)] [∀ b, NormedSpace ℝ (V b)]
   [FiberBundle F V] [VectorBundle ℝ F V]
 
-/-- **A closed disc bundle over a connected base is preconnected.** -/
 theorem isPreconnected_closedDiscBundle_R74 (T : ℝ) :
     IsPreconnected {z : TotalSpace F V | ‖z.2‖ ≤ T} := by
   obtain ⟨b₀⟩ := (inferInstance : Nonempty B)
@@ -62,7 +51,6 @@ variable {EB : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB]
   {HN : Type*} [TopologicalSpace HN] {IN : ModelWithCorners ℝ EN HN}
   {N : Type*} [TopologicalSpace N] [ChartedSpace HN N] [ChartedSpace HB B]
 
-/-- **A disc core over a connected base is connected** (`0 ≤ T`). -/
 theorem connectedSpace_discCore_R74
     (e : Diffeomorph (IB.prod 𝓘(ℝ, F)) IN (TotalSpace F V) N ∞) {T : ℝ} (hT : 0 ≤ T) :
     ConnectedSpace {x : N // ‖(e.symm x).2‖ ≤ T} := by

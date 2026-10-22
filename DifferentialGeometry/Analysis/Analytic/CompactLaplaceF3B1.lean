@@ -7,20 +7,6 @@ import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import Mathlib.MeasureTheory.Function.LocallyIntegrable
 import Mathlib.Topology.ContinuousMap.Bounded.Normed
 
-/-!
-# F3-b (b1) 之一：紧支撑函数的 Laplace 变换是整函数（S-MY-F3B1 G1，后缀 `_F3B1`）
-
-`g : E → F` 连续紧支撑 ⇒ `a ↦ ∫ y, exp ⟪a, y⟫ • g y ∂μ` 在 `E` 上 `AnalyticOnNhd ℝ`。
-
-Mathlib 没有"参数积分的解析性"，这里用 Banach 代数技巧绕开幂级数的多线性簿记：
-- `Φ : E →L[ℝ] (E →ᵇ ℝ)`，`a ↦ (y ↦ ⟪a, r y⟫)`，其中 `r` 是径向 clip 到 `closedBall 0 R`
-  （`supp g ⊆ closedBall 0 R`，所以在 `supp g` 上 `r y = y`）；
-- `NormedSpace.exp : (E →ᵇ ℝ) → (E →ᵇ ℝ)` 解析（Banach 代数的 exp，`NormedSpace.exp_analytic`），
-  且逐点 `exp h y = Real.exp (h y)`；
-- `ψ : (E →ᵇ ℝ) →L[ℝ] F`，`h ↦ ∫ y, h y • g y ∂μ`。
-于是 `a ↦ ∫ exp⟪a,y⟫ • g y = ψ (exp (Φ a))` 是解析映射的复合。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -34,7 +20,6 @@ section Clip
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- 径向 clip：`clipF3B1 R y = (R / max R ‖y‖) • y`，像落在 `closedBall 0 R`，在该球上是恒等。 -/
 def clipF3B1 (R : ℝ) (y : E) : E := (R / max R ‖y‖) • y
 
 theorem continuous_clipF3B1 {R : ℝ} (hR : 0 < R) : Continuous (clipF3B1 (E := E) R) := by
@@ -60,7 +45,6 @@ section InnerClip
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- 线性嵌入 `a ↦ (y ↦ ⟪a, clip y⟫)` 进有界连续函数代数。 -/
 def innerClipCLM_F3B1 {R : ℝ} (hR : 0 < R) : E →L[ℝ] (E →ᵇ ℝ) :=
   LinearMap.mkContinuous
     { toFun := fun a =>
@@ -92,7 +76,6 @@ variable {E F : Type*} [NormedAddCommGroup E] [MeasurableSpace E] [OpensMeasurab
   [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F] (μ : Measure E)
   [IsFiniteMeasureOnCompacts μ]
 
-/-- 积分泛函 `h ↦ ∫ y, h y • g y ∂μ` 是 `(E →ᵇ ℝ) →L[ℝ] F`（`g` 连续紧支撑）。 -/
 def integralSmulCLM_F3B1 {g : E → F} (hg : Continuous g)
     (hc : HasCompactSupport g) : (E →ᵇ ℝ) →L[ℝ] F :=
   LinearMap.mkContinuous
@@ -128,7 +111,6 @@ section ExpEval
 
 variable {E : Type*} [TopologicalSpace E]
 
-/-- Banach 代数 `E →ᵇ ℝ` 里的 `exp` 逐点就是 `Real.exp`。 -/
 theorem exp_apply_F3B1 (h : E →ᵇ ℝ) (y : E) : NormedSpace.exp h y = Real.exp (h y) := by
   have h1 := NormedSpace.exp_series_hasSum_exp' (𝕂 := ℝ) h
   have h2 := h1.mapL (BoundedContinuousFunction.evalCLM ℝ y)
@@ -147,8 +129,6 @@ variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [ProperS
   [CompleteSpace F] (μ : Measure E) [IsFiniteMeasureOnCompacts μ]
 
 omit [ProperSpace E] [CompleteSpace F] in
-/-- **紧支撑函数的 Laplace 变换是整函数**：`g` 连续紧支撑 ⇒
-`a ↦ ∫ y, Real.exp ⟪a, y⟫ • g y ∂μ` 在 `univ` 上 `AnalyticOnNhd ℝ`。 -/
 theorem analyticOnNhd_integral_exp_inner_smul_F3B1 {g : E → F} (hg : Continuous g)
     (hc : HasCompactSupport g) :
     AnalyticOnNhd ℝ (fun a : E => ∫ y, Real.exp (inner ℝ a y) • g y ∂μ) univ := by

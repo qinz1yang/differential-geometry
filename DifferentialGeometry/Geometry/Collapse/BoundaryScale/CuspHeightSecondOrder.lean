@@ -2,28 +2,12 @@ import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspHeightDifferenti
 import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspBoundaryApplications
 import DifferentialGeometry.Topology.Manifold.Diffeomorph.InvFunOnSmoothTwo
 
-/-!
-# The collar height is `C²` up to the boundary
-
-For a cusp embedding `e : CuspEmbedding W g K δ X` with `K ≥ 1` (so `e` is `C²`):
-
-* `CuspEmbedding.contMDiffOn_invFunOn_two`: the inverse `invFunOn e.toFun cuspDomain` is `C²` on
-  the open collar `e '' cuspDomain`, boundary points included;
-* `CuspEmbedding.contMDiffOn_height_invFunOn_two`: hence so is the collar height
-  `ζ = z ∘ e⁻¹`;
-* `CuspEmbedding.mfderiv_invFunOn_inverse`, `CuspEmbedding.mpullback_invFunOn_apply`: the
-  derivative of the inverse at `e q` is `(De q)⁻¹`, so the pullback by the inverse of a vector
-  field `V` on the cusp is its pushforward, `(e⁻¹)^* V (e q) = De q (V q)`;
-* `CuspEmbedding.contMDiffAt_pullback_inner`: `q ↦ g(De q U q, De q U' q)` is `C¹` for `C¹`
-  vector fields `U, U'`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Bundle Set Filter Function DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
-open GC.Endpoint
+open DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -35,7 +19,6 @@ local notation "Ec" => (EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)
 variable {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ}
   {δ : ℝ} {X : Set W.Carrier}
 
-/-- **The inverse coordinate is `C²` up to the boundary** (`K ≥ 1`). -/
 theorem CuspEmbedding.contMDiffOn_invFunOn_two (e : CuspEmbedding W g K δ X) (hK : 1 ≤ K) :
     ContMDiffOn W.model halfCollarModel 2 (invFunOn e.toFun cuspDomain)
       (e.toFun '' cuspDomain) :=
@@ -43,7 +26,6 @@ theorem CuspEmbedding.contMDiffOn_invFunOn_two (e : CuspEmbedding W g K δ X) (h
     (e.contMDiffOn.of_le (by exact_mod_cast Nat.add_le_add_right hK 1)) e.injOn_cuspDomain
     (fun _ hV hVo => e.isOpen_image hVo hV) fun _ hp => e.isInvertible_mfderiv hp
 
-/-- **The collar height `z ∘ e⁻¹` is `C²` on the open collar**, boundary included (`K ≥ 1`). -/
 theorem CuspEmbedding.contMDiffOn_height_invFunOn_two (e : CuspEmbedding W g K δ X)
     (hK : 1 ≤ K) :
     ContMDiffOn W.model 𝓘(ℝ, ℝ) 2 (fun y => (invFunOn e.toFun cuspDomain y).2.val 0)
@@ -52,10 +34,9 @@ theorem CuspEmbedding.contMDiffOn_height_invFunOn_two (e : CuspEmbedding W g K �
       ((EuclideanSpace.proj (0 : Fin 1) : EuclideanSpace ℝ (Fin 1) →L[ℝ] ℝ) ∘ (𝓡∂ 1) ∘
         Prod.snd) :=
     (ContinuousLinearMap.contMDiff _).comp ((𝓡∂ 1).contMDiff.comp
-      (contMDiff_snd (M := Torus) (N := EuclideanHalfSpace 1)))
+      (contMDiff_snd (M := Topology.Torus) (N := EuclideanHalfSpace 1)))
   exact hz.comp_contMDiffOn (e.contMDiffOn_invFunOn_two hK)
 
-/-- The derivative of the inverse coordinate at `e q` is a left inverse of `De q`. -/
 theorem CuspEmbedding.mfderiv_invFunOn_comp_mfderiv (e : CuspEmbedding W g K δ X)
     {q : CuspHalfSpace} (hq : q ∈ cuspDomain) (v : TangentSpace halfCollarModel q) :
     mfderiv W.model halfCollarModel (invFunOn e.toFun cuspDomain) (e.toFun q)
@@ -74,8 +55,6 @@ theorem CuspEmbedding.mfderiv_invFunOn_comp_mfderiv (e : CuspEmbedding W g K δ 
   rw [hloc.mfderiv_eq, mfderiv_id] at h
   exact h.symm
 
-/-- The inverse of the derivative of the inverse coordinate at `e q` is `De q` (as maps between
-the model spaces). -/
 theorem CuspEmbedding.mfderiv_invFunOn_inverse (e : CuspEmbedding W g K δ X)
     {q : CuspHalfSpace} (hq : q ∈ cuspDomain) :
     (mfderiv W.model halfCollarModel (invFunOn e.toFun cuspDomain) (e.toFun q) :
@@ -105,8 +84,6 @@ theorem CuspEmbedding.mfderiv_invFunOn_inverse (e : CuspEmbedding W g K δ X)
   rw [hMi, ContinuousLinearMap.inverse_equiv, ContinuousLinearEquiv.symm_symm]
   exact hAL
 
-/-- The pullback of a vector field on the cusp by the inverse coordinate is its pushforward
-by `e`. -/
 theorem CuspEmbedding.mpullback_invFunOn_apply (e : CuspEmbedding W g K δ X)
     {q : CuspHalfSpace} (hq : q ∈ cuspDomain)
     (V : (r : CuspHalfSpace) → TangentSpace halfCollarModel r) :
@@ -121,8 +98,6 @@ theorem CuspEmbedding.mpullback_invFunOn_apply (e : CuspEmbedding W g K δ X)
       (V (invFunOn e.toFun cuspDomain (e.toFun q))) = _
   rw [e.mfderiv_invFunOn_inverse hq, hinvq]
 
-/-- The pushforward by `e` of a `C¹` vector field on the cusp, as a map into the tangent bundle of
-the carrier, is `C¹` (`K ≥ 1`). -/
 theorem CuspEmbedding.contMDiffAt_tangent_pushforward (e : CuspEmbedding W g K δ X) (hK : 1 ≤ K)
     {p : CuspHalfSpace} (hp : p ∈ cuspDomain)
     {V : (q : CuspHalfSpace) → TangentSpace halfCollarModel q}
@@ -156,7 +131,6 @@ theorem CuspEmbedding.contMDiffAt_tangent_pushforward (e : CuspEmbedding W g K �
     Bundle.Trivialization.symmL_continuousLinearMapAt (R := ℝ) _ hq,
     ← Bundle.Trivialization.continuousLinearMapAt_apply_of_mem ℝ _ hq']
 
-/-- **The pulled-back inner product of two `C¹` vector fields is `C¹`** (`K ≥ 1`). -/
 theorem CuspEmbedding.contMDiffAt_pullback_inner (e : CuspEmbedding W g K δ X) (hK : 1 ≤ K)
     {p : CuspHalfSpace} (hp : p ∈ cuspDomain)
     {U U' : (q : CuspHalfSpace) → TangentSpace halfCollarModel q}
@@ -192,14 +166,12 @@ theorem CuspEmbedding.contMDiffAt_pullback_inner (e : CuspEmbedding W g K δ X) 
   rw [contMDiffAt_totalSpace] at h_total
   exact h_total.2
 
-/-- The inverse coordinate is `C²` at every point of the open collar (`K ≥ 1`). -/
 theorem CuspEmbedding.contMDiffAt_invFunOn_two (e : CuspEmbedding W g K δ X) (hK : 1 ≤ K)
     {q : CuspHalfSpace} (hq : q ∈ cuspDomain) :
     ContMDiffAt W.model halfCollarModel 2 (invFunOn e.toFun cuspDomain) (e.toFun q) :=
   (e.contMDiffOn_invFunOn_two hK).contMDiffAt
     (e.isOpen_image_cuspDomain.mem_nhds (mem_image_of_mem _ hq))
 
-/-- The derivative of the inverse coordinate is invertible on the open collar. -/
 theorem CuspEmbedding.isInvertible_mfderiv_invFunOn (e : CuspEmbedding W g K δ X)
     {q : CuspHalfSpace} (hq : q ∈ cuspDomain) :
     (mfderiv W.model halfCollarModel (invFunOn e.toFun cuspDomain) (e.toFun q)).IsInvertible := by
@@ -218,7 +190,6 @@ theorem CuspEmbedding.isInvertible_mfderiv_invFunOn (e : CuspEmbedding W g K δ 
   have h2 : Mi (A (A.symm u)) = Mi u := congrArg Mi (A.apply_symm_apply u)
   exact (h.symm.trans h2)
 
-/-- Chain rule through the inverse coordinate: `d(φ ∘ e⁻¹)(De q a) = dφ(a)`. -/
 theorem CuspEmbedding.mvfderiv_comp_invFunOn (e : CuspEmbedding W g K δ X)
     {q : CuspHalfSpace} (hq : q ∈ cuspDomain) {φ : CuspHalfSpace → ℝ}
     (hφ : MDifferentiableAt halfCollarModel 𝓘(ℝ, ℝ) φ q) (a : TangentSpace halfCollarModel q) :

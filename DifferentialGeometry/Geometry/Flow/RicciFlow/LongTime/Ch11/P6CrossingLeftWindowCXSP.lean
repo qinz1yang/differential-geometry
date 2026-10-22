@@ -1,20 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Dist.SurgeryNoShortcutC11D
 
-/-!
-# CX-SPINE G8: a strict left window across a protected surgery crossing
-
-The geometric input is exactly `ObservedHistory.surgery_no_shortcut_C11D`
-(`Dist/SurgeryNoShortcutC11D.lean`, lines 80–109), together with a strict
-post-surgery distance budget. Source SHA-256:
-`ade65ab095132cccee5b96b21b284d03b5847594438f89e0d46dc2ee346dc197`.
-
-An ENNReal positive margin converts the existing eventual no-shortcut estimate
-to an eventual strict bound. The left-neighborhood basis then supplies one
-interval on which every incoming time satisfies that bound. The incoming
-metric is only evaluated strictly before the surgery time; at the surgery
-time the hypothesis uses the actual post-stage metric. No trace is created.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -22,12 +7,10 @@ noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- Protected regular crossings and a strict post-stage distance budget give
-an entire incoming left window with the same strict budget. -/
 theorem ObservedHistory.exists_left_window_of_protected_crossing_CXSP
     (H : ObservedHistory.{u}) (e : Fin H.eventCount)
     {fixed : StaticCapScaffold} {Dc εc : ℝ} {mc : ℕ}
@@ -57,4 +40,4 @@ theorem ObservedHistory.exists_left_window_of_protected_crossing_CXSP
   exact (mem_nhdsLT_iff_exists_mem_Ico_Ioo_subset
     (H.time_strictMono e.castSucc_lt_succ)).mp hstrict
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

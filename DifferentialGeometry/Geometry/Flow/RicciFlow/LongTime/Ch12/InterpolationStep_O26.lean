@@ -1,21 +1,11 @@
 import Mathlib.Analysis.Calculus.MeanValue
 
-/-!
-# CH12-O26 L2: one-step interpolation (C⁰ small + C² bounded ⇒ C¹ small)
-
-On a closed ball `closedBall x t` (`t > 0`), if `‖g‖ ≤ S` and `‖g''‖ ≤ M` then
-`‖g' x‖ ≤ 2 S / t + t M`.  Building block of the single-model core `L1` of `[FROZEN] CH12-O26`
-(route: bounded `C^{k+1}` from the chart connection identity + small `C⁰` ⇒ small `C^k`, by
-iterating this step on `D^{j-1}(Ψ̃ - id)`); also usable for S57's W-B2 interpolation.
--/
-
 set_option autoImplicit false
 
 open Metric Set
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-/-- **One-step interpolation.**  First-order Taylor with the mean-value bound on a closed ball. -/
 theorem norm_fderiv_le_interp_O26 {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup F] [NormedSpace ℝ F] {g : E → F} {g' : E → E →L[ℝ] F}
     {g'' : E → E →L[ℝ] E →L[ℝ] F} {x : E} {t S M : ℝ} (ht : 0 < t)
@@ -26,11 +16,9 @@ theorem norm_fderiv_le_interp_O26 {E F : Type*} [NormedAddCommGroup E] [NormedSp
   have hx : x ∈ closedBall x t := mem_closedBall_self ht.le
   have hconv : Convex ℝ (closedBall x t) := convex_closedBall x t
   have hM0 : 0 ≤ M := (norm_nonneg _).trans (hM x hx)
-  -- `‖g' y - g' x‖ ≤ M t` on the ball
   have hd : ∀ y ∈ closedBall x t, ‖g' y - g' x‖ ≤ M * t := fun y hy =>
     (hconv.norm_image_sub_le_of_norm_hasFDerivWithin_le hg' hM hx hy).trans
       (mul_le_mul_of_nonneg_left (by rw [← dist_eq_norm]; exact hy) hM0)
-  -- φ y := g y - g' x y has derivative g' y - g' x
   have hφ : ∀ y ∈ closedBall x t, HasFDerivWithinAt (fun z => g z - g' x z) (g' y - g' x)
       (closedBall x t) y := fun y hy => (hg y hy).sub (g' x).hasFDerivWithinAt
   have hS0 : 0 ≤ S := (norm_nonneg _).trans (hS x hx)
@@ -64,4 +52,4 @@ theorem norm_fderiv_le_interp_O26 {E F : Type*} [NormedAddCommGroup E] [NormedSp
   calc ‖g' x v‖ ≤ (2 * S + M * t * t) * ‖v‖ / t := key
     _ = (2 * S / t + t * M) * ‖v‖ := by field_simp
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

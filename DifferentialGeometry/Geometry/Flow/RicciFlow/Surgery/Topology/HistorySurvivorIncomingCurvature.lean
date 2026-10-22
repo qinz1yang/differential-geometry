@@ -7,7 +7,7 @@ open Set Filter Manifold
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff Topology NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private theorem scalar_le_four_mul_of_reciprocal_bound
     {q Q R Rlast Δ : ℝ} {C : ℝ≥0} (hq : 0 < q) (hqQ : q ≤ Q)
@@ -96,7 +96,6 @@ theorem riemannNorm_le_of_incoming_terminal_scalar_le
   exact incoming_riemannNorm_le_of_scalar_le (H.event j).incoming hPhi (hpinch j hf hl)
     (hq.trans_le hqQ) ht _ (scalar_le_four_mul_of_reciprocal_bound hq hqQ hscalar hrec htime)
 
-
 include hinit hq hqQ hderiv hfinal in
 theorem riemannNorm_terminal_le_of_incoming_terminal_scalar_le
     (hscalar : metricScalarAt L.metric x ≤ 2 * Q)
@@ -128,7 +127,6 @@ theorem riemannNorm_terminal_le_of_incoming_terminal_scalar_le
 
 end BackwardPointTrace
 
-
 private theorem incoming_extended_riemannNorm_le_of_terminal_scalar_le
     {P : OrientedThreeStage} {a s : ℝ} (G : P.IncomingSlab a s) (L : G.TerminalLimitMetric)
     (x : G.terminalRegularOpen) {q Q : ℝ} {C : ℝ≥0} (hq : 0 < q) (hqQ : q ≤ Q)
@@ -158,7 +156,6 @@ private theorem incoming_extended_riemannNorm_le_of_terminal_scalar_le
     apply le_of_tendsto (L.tendsto_riemannNorm x)
     filter_upwards [hnear, Ioo_mem_nhdsLT G.lt] with u htimeu hu
     exact hpast u ⟨hu.1.le, hu.2⟩ htimeu
-
 
 namespace ObservedHistory
 
@@ -316,7 +313,6 @@ theorem riemannNorm_le_of_incoming_terminal_scalar_le_on_time_window
   exact incoming_riemannNorm_le_of_scalar_le (H.event j).incoming hPhi (hpinch j hf hl)
     (hq.trans_le hqQ) ht _ (scalar_le_four_mul_of_reciprocal_bound hq hqQ hscalar hrec htime)
 
-
 theorem riemannNorm_terminal_le_of_incoming_terminal_scalar_le_on_time_window
     {H : ObservedHistory.{u}} {first last : Fin (H.eventCount + 1)} {hle : first ≤ last}
     {s c : ℝ} (G : (H.stage last).IncomingSlab (H.time last) s) (L : G.TerminalLimitMetric)
@@ -391,7 +387,6 @@ private theorem incoming_extended_riemannNorm_le_of_terminal_scalar_le_on_time_w
     apply le_of_tendsto (L.tendsto_riemannNorm x)
     filter_upwards [hnear, Ioo_mem_nhdsLT G.lt, Ioo_mem_nhdsLT hcs] with u htimeu hu hcu
     exact hpast u ⟨hu.1.le, hu.2⟩ hcu.1.le htimeu
-
 
 namespace ObservedHistory
 
@@ -529,7 +524,6 @@ theorem exists_backwardSurvivorIncomingFootprint_curvature_bound_on_time_window
         exact A.riemannNorm_terminal_le_of_incoming_terminal_scalar_le_on_time_window G L hinit x hq hqQ hbound
           (hfinal x hx) (hscalar x hx) hPhi hpinch j hf hl y hy (hcrossTime j hf hl) htime6
 
-
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

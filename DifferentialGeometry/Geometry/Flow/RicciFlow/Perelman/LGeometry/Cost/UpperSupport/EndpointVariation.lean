@@ -8,7 +8,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Set Filter MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
@@ -152,7 +152,6 @@ theorem redLength_upper_support_of_fixed_germ_variation
       (fun u ↦ (hfix u).self_of_nhds.trans (hfix 0).self_of_nhds.symm)
     convert (hd.const_add (lRegularizedAction S T alpha 0 c)).div_const (2 * b) using 1
 
-
 theorem exists_redLength_upper_support_of_fixed_germ_variation
     (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
     (T b : ℝ) {c : ℝ} (hc : 0 < c) (hcb : c < b)
@@ -177,5 +176,4 @@ theorem exists_redLength_upper_support_of_fixed_germ_variation
   exact (redLength_upper_support_of_fixed_germ_variation (I := I) S hS T b hc hcb
     alpha halpha hmin f hf hcenter hgeo hfix hback hRm).2
 
-
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

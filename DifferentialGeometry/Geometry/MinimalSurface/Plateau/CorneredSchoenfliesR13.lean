@@ -1,24 +1,6 @@
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CorneredRadialSeamR13
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CorneredSeamChartR13
 
-/-!
-# O-MY-R13 G5：bi-Lipschitz Schoenflies（seam 光滑），由 cornered straightening 数据拼装
-
-MYD3 合同 `bilipschitz_schoenflies_seam_MYD3`（`R10R14.lean:367`）：`B = F₁ ∘ E_β ∘ F₂⁻¹`，
-`β = F₁⁻¹ ∘ b ∘ F₂`（D-25/27）。本文件**由 straightening 数据** `F₁ F₂`（G3 的输出形）拼出 `B`：
-
-* 全局部分（`B` bi-Lipschitz、`BijOn B Ω₂ Ω₁`、`B = b` on `∂Ω₂`）只用 `Fᵢ` 的 bi-Lipschitz 双射性 + G1。
-* seam 部分（`B` 在 `w = c₂ t₀` 附近 `Ω₂` 一侧 `C^∞`、`fderivWithin` 单射）用：`Fᵢ` 在选定点的**开**邻域上
-  `C^∞`、`fderiv` 单射（局部逆 `exists_local_inverse_R13`）；`F₂(e^{it})` 沿 `∂Ω₂` 的光滑重参数化
-  `F₂(e^{it}) = c₂(s(t))`（经 G6b 的 tube chart）；`(b ∘ c₂)′(t₀) ≠ 0` 由 `b` 的 lower Lipschitz bound 与
-  `c₂′(t₀) ≠ 0` 推出（外审 R-MY3 的说明，`norm_deriv_le_of_lower_lipschitz_R13`）；再用 G2 的 radial extension
-  seam smoothness（开集版 `radial_extension_seam_smooth_open_R13`）。
-
-偏差（记录）：MYD3 G3 的 straightening 只要求在 `ball ξ₀ δ ∩ D̄` 上（单侧）光滑；这里要求在 `ξ₀` 的一个**开**
-邻域上光滑、`fderiv` 单射（单侧 → 开邻域需要 Seeley/Whitney 型延拓或单侧 IFT，tree 中没有现成的；
-任何经 smooth collar 的构造自然给出开邻域版）。`B` 的结论与 MYD3 G5 逐字同形。
--/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -27,9 +9,6 @@ open scoped Topology ContDiff Manifold NNReal ComplexConjugate
 
 namespace DifferentialGeometry.Geometry
 
-/-! ## bi-Lipschitz 代数 -/
-
-/-- bi-Lipschitz 的复合（`MapsTo`）。 -/
 theorem BilipschitzOn_R13.comp_R13 {f g : ℂ → ℂ} {S T : Set ℂ} (hg : BilipschitzOn_R13 g T)
     (hf : BilipschitzOn_R13 f S) (hST : MapsTo f S T) : BilipschitzOn_R13 (g ∘ f) S := by
   obtain ⟨K₁, hK₁⟩ := hf
@@ -47,7 +26,6 @@ theorem BilipschitzOn_R13.comp_R13 {f g : ℂ → ℂ} {S T : Set ℂ} (hg : Bil
       _ = ((K₂ * K₁ : ℝ≥0) : ℝ) * dist ((g ∘ f) x) ((g ∘ f) y) := by
         simp only [Function.comp_apply]; push_cast; ring
 
-/-- bi-Lipschitz 双射 `S → T` 的逆 `invFunOn f S` 在 `T` 上 bi-Lipschitz，且 `BijOn _ T S`。 -/
 theorem BilipschitzOn_R13.inv_R13 {f : ℂ → ℂ} {S T : Set ℂ} (hf : BilipschitzOn_R13 f S)
     (hbij : BijOn f S T) :
     BilipschitzOn_R13 (Function.invFunOn f S) T ∧ BijOn (Function.invFunOn f S) T S := by
@@ -60,12 +38,10 @@ theorem BilipschitzOn_R13.inv_R13 {f : ℂ → ℂ} {S T : Set ℂ} (hf : Bilips
   rw [hright x hx, hright y hy] at h
   exact ⟨h.2, h.1⟩
 
-/-- `f` 在 `S` 上单射、`f x = y`、`x ∈ S` ⇒ `invFunOn f S y = x`。 -/
 theorem invFunOn_eq_of_injOn_R13 {f : ℂ → ℂ} {S : Set ℂ} (hf : InjOn f S) {x : ℂ} (hx : x ∈ S) :
     Function.invFunOn f S (f x) = x :=
   hf.leftInvOn_invFunOn hx
 
-/-- `F` 在 `D̄` 上单射、`BijOn F S¹ ∂Ω` ⇒ `BijOn (invFunOn F D̄) ∂Ω S¹`。 -/
 theorem bijOn_invFunOn_sphere_R13 {F : ℂ → ℂ} {Ω : Set ℂ}
     (hinj : InjOn F (Metric.closedBall 0 1)) (hs : BijOn F (Metric.sphere 0 1) (frontier Ω)) :
     BijOn (Function.invFunOn F (Metric.closedBall 0 1)) (frontier Ω) (Metric.sphere 0 1) := by
@@ -83,17 +59,13 @@ theorem bijOn_invFunOn_sphere_R13 {F : ℂ → ℂ} {Ω : Set ℂ}
   · intro ξ hξ
     exact ⟨F ξ, hs.mapsTo hξ, invFunOn_eq_of_injOn_R13 hinj (hSD hξ)⟩
 
-/-- 边界映射 `β = F₁⁻¹ ∘ b ∘ F₂`（`F₁⁻¹ = invFunOn F₁ D̄`）。 -/
 def schoenfliesBoundary_R13 (F₁ F₂ b : ℂ → ℂ) (ξ : ℂ) : ℂ :=
   Function.invFunOn F₁ (Metric.closedBall 0 1) (b (F₂ ξ))
 
-/-- Schoenflies 映射 `B = F₁ ∘ E_β ∘ F₂⁻¹`。 -/
 def schoenfliesMap_R13 (F₁ F₂ b : ℂ → ℂ) (y : ℂ) : ℂ :=
   F₁ (radialExtension_R13 (schoenfliesBoundary_R13 F₁ F₂ b)
     (Function.invFunOn F₂ (Metric.closedBall 0 1) y))
 
-/-- **全局拼装**：`β` 是 `S¹` 的 bi-Lipschitz 双射；`B` 是 `Ω₂ → Ω₁` 的 bi-Lipschitz 双射，`B = b` on
-`∂Ω₂`。 -/
 theorem schoenfliesMap_global_R13 {Ω₁ Ω₂ : Set ℂ} {F₁ F₂ b : ℂ → ℂ}
     (hF₁ : BilipschitzOn_R13 F₁ (Metric.closedBall 0 1))
     (hF₁b : BijOn F₁ (Metric.closedBall 0 1) Ω₁)
@@ -134,14 +106,10 @@ theorem schoenfliesMap_global_R13 {Ω₁ Ω₂ : Set ℂ} {F₁ F₂ b : ℂ →
     rw [h1, hEs hξ]
     exact hF₁b.surjOn.rightInvOn_invFunOn (hfr₁ (hbij.mapsTo (hF₂s.mapsTo hξ)))
 
-/-! ## 局部逆、导数下界、弧重参数化、开集版 G2 -/
-
-/-- `ℂ →L[ℝ] ℂ` 单射 ⇒ 满射。 -/
 theorem surjective_of_injective_R13 {L : ℂ →L[ℝ] ℂ} (h : Function.Injective L) :
     Function.Surjective L :=
   LinearMap.injective_iff_surjective (f := L.toLinearMap).mp h
 
-/-- `C^∞` partial diffeomorphism 在 source 点的 `fderiv` 单射。 -/
 theorem fderiv_injective_of_partialDiffeomorph_R13
     (Ψ : PartialDiffeomorph 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ℂ ℂ ∞) {x : ℂ} (hx : x ∈ Ψ.source) :
     Function.Injective (fderiv ℝ (Ψ : ℂ → ℂ) x) := by
@@ -151,9 +119,6 @@ theorem fderiv_injective_of_partialDiffeomorph_R13
   rw [mfderiv_eq_fderiv] at h
   exact h.injective
 
-/-- **局部逆**：`F : D̄ → Ω` bi-Lipschitz 双射，在 `ξ ∈ D̄` 的开邻域 `V` 上 `C^∞`、`fderiv` 单射 ⇒
-`F ξ` 的开邻域 `N` 上有 `C^∞` 局部逆 `φ`（`fderiv` 单射、`φ N ⊆ V`、`F ∘ φ = id`、`φ (F ξ) = ξ`），且在
-`N ∩ Ω` 上 `φ = invFunOn F D̄`。 -/
 theorem exists_local_inverse_R13 {F : ℂ → ℂ} {Ω : Set ℂ}
     (hF : BilipschitzOn_R13 F (Metric.closedBall 0 1)) (hFb : BijOn F (Metric.closedBall 0 1) Ω)
     {ξ : ℂ} (hξ : ξ ∈ Metric.closedBall (0 : ℂ) 1) {V : Set ℂ} (hV : IsOpen V) (hξV : ξ ∈ V)
@@ -225,8 +190,6 @@ theorem exists_local_inverse_R13 {F : ℂ → ℂ} {Ω : Set ℂ}
     change Ψ.symm y = x
     rw [← hΨx, hleft x hxs]
 
-/-- **导数下界**（外审 R-MY3：`(b∘c₂)′(t₀) ≠ 0` 由 lower Lipschitz + `c₂` regular 推出）：
-`‖g s − g t₀‖ ≤ K ‖f s − f t₀‖` 对所有 `s` ⇒ `‖g′(t₀)‖ ≤ K ‖f′(t₀)‖`。 -/
 theorem norm_deriv_le_of_lower_lipschitz_R13 {f g : ℝ → ℂ} {t₀ : ℝ} {D v : ℂ} {K : ℝ}
     (hf : HasDerivAt f D t₀) (hg : HasDerivAt g v t₀)
     (hK : ∀ s, ‖g s - g t₀‖ ≤ K * ‖f s - f t₀‖) : ‖v‖ ≤ K * ‖D‖ := by
@@ -238,9 +201,6 @@ theorem norm_deriv_le_of_lower_lipschitz_R13 {f g : ℝ → ℂ} {t₀ : ℝ} {D
         mul_le_mul_of_nonneg_left (hK s) (inv_nonneg.mpr (abs_nonneg _))
     _ = K * (|s - t₀|⁻¹ * ‖f s - f t₀‖) := by ring
 
-/-- **弧重参数化**：`γ` 落在 `∂Ω` 里、在 `t₂` 附近 `C^∞`、`γ t₂ = c t₀`（`t₀` 非 corner）⇒ 存在
-`0 < ε ≤ ε₀` 与在 `ball t₂ ε` 上 `C^∞` 的 `s`，`s t₂ = t₀`，`γ t = c (s t)`（经 G6b 的 tube chart：
-`s t = t₀ + re (Φ⁻¹ (γ t))`）。 -/
 theorem exists_arc_reparam_R13 {Ω : Set ℂ} {c : ℝ → ℂ} {Cr : Finset ℝ}
     (h : IsCorneredJordanDisk_R13 Ω c Cr) {t₀ : ℝ} (ht₀ : ∀ s ∈ Cr, ∀ m : ℤ, t₀ ≠ s + m)
     {γ : ℝ → ℂ} {t₂ ε₀ : ℝ} (hε₀ : 0 < ε₀) (hγ : ∀ t, γ t ∈ frontier Ω)
@@ -282,8 +242,6 @@ theorem exists_arc_reparam_R13 {Ω : Set ℂ} {c : ℝ → ℂ} {Cr : Finset ℝ
     rw [← hΦx, hleft _ hxs, ofReal_re, hΦx]
     exact hxc
 
-/-- **开集版 G2**：`β` 沿角参数在 `t₀` 附近 `C^∞`、导数非零、`MapsTo β S¹ S¹` ⇒ `E_β` 在 `e^{it₀}` 的一个
-**开**球上逐点 `C^∞` 且 `fderiv` 单射（G2 证明的开集部分）。 -/
 theorem radial_extension_seam_smooth_open_R13 {β : ℂ → ℂ} {t₀ ε : ℝ} (hε : 0 < ε)
     (hβS : MapsTo β (Metric.sphere 0 1) (Metric.sphere 0 1))
     (hβs : ContDiffOn ℝ ∞ (fun t : ℝ => β (exp (t * I))) (Ioo (t₀ - ε) (t₀ + ε)))
@@ -319,7 +277,6 @@ theorem radial_extension_seam_smooth_open_R13 {β : ℂ → ℂ} {t₀ ε : ℝ}
   exact ⟨hCD, injective_fderiv_radialExtension_R13 hβS h0 (hCD.differentiableAt (by simp))
     (exp_seamAngle_R13 t₀ h0) hgd hd⟩
 
-/-- `f` 在有限 corner 集 `Cb + ℤ` 之外 `C^∞`、在 `t₀` 也 `C^∞` ⇒ 在 `t₀` 的一个球上处处 `C^∞`。 -/
 theorem exists_ball_contDiffAt_of_finite_R13 {f : ℝ → ℂ} {t₀ : ℝ} (Cb : Finset ℝ)
     (hpw : ∀ t, (∀ s ∈ Cb, ∀ m : ℤ, t ≠ s + m) → ContDiffAt ℝ ∞ f t)
     (ht₀ : ContDiffAt ℝ ∞ f t₀) : ∃ ε > 0, ∀ t ∈ Metric.ball t₀ ε, ContDiffAt ℝ ∞ f t := by
@@ -350,10 +307,6 @@ theorem exists_ball_contDiffAt_of_finite_R13 {f : ℝ → ℂ} {t₀ : ℝ} (Cb 
       omega
     exact htt (hm.trans (this ▸ hm₀.symm))
 
-/-- **G5（由 straightening 数据拼装）**：`F₂`（`Ω₂` 的 straightening，在 `ξ₂`（`F₂ ξ₂ = c₂ t₀`）的开邻域
-`V₂` 上 `C^∞`、`fderiv` 单射）与 `F₁`（`Ω₁` 的 straightening，在 `ξ₁`（`F₁ ξ₁ = b (c₂ t₀)`）的开邻域上同样
-光滑）给出 MYD3 `bilipschitz_schoenflies_seam_MYD3` 的结论：`B = F₁ ∘ E_β ∘ F₂⁻¹` bi-Lipschitz、
-`BijOn B Ω₂ Ω₁`、`B = b` on `∂Ω₂`，且在 `c₂ t₀` 附近 `Ω₂` 一侧 `C^∞`、`fderivWithin` 单射。 -/
 theorem bilipschitz_schoenflies_seam_of_straightening_R13
     {Ω₁ Ω₂ : Set ℂ} {c₂ : ℝ → ℂ} {C₂ : Finset ℝ} (h₂ : IsCorneredJordanDisk_R13 Ω₂ c₂ C₂)
     {b : ℂ → ℂ} (hb : BilipschitzOn_R13 b (frontier Ω₂))
@@ -387,14 +340,12 @@ theorem bilipschitz_schoenflies_seam_of_straightening_R13
     obtain ⟨ξ, hξ, rfl⟩ := hF₁s.surjOn hy
     exact hF₁b.mapsTo (hSD hξ)
   have hwfr : w ∈ frontier Ω₂ := by rw [h₂.2.2.1]; exact mem_range_self t₀
-  -- 局部逆
   obtain ⟨N₂, hN₂, hwN₂, φ₂, hφ₂, hφ₂V, hFφ₂, hφ₂w, hφ₂c⟩ :=
     exists_local_inverse_R13 hF₂ hF₂b (hSD hξ₂) hV₂ hξV₂ hF₂sm hF₂i
   rw [hF₂ξ] at hwN₂ hφ₂w
   obtain ⟨N₁, hN₁, hbwN₁, φ₁, hφ₁, -, -, hφ₁bw, hφ₁c⟩ :=
     exists_local_inverse_R13 hF₁ hF₁b (hSD hξ₁) hV₁ hξV₁ hF₁sm hF₁i
   rw [hF₁ξ] at hbwN₁ hφ₁bw
-  -- 角参数
   set t₂ : ℝ := arg ξ₂ with ht₂def
   have hξ₂e : exp (t₂ * I) = ξ₂ := by
     have h := norm_mul_exp_arg_mul_I ξ₂
@@ -406,7 +357,6 @@ theorem bilipschitz_schoenflies_seam_of_straightening_R13
   obtain ⟨ε₀, hε₀, hε₀sub⟩ := Metric.mem_nhds_iff.mp
     (hexp.continuous.continuousAt (x := t₂) |>.preimage_mem_nhds
       (by rw [hξ₂e]; exact hV₂.mem_nhds hξV₂))
-  -- 边界曲线 `γ t = F₂ (e^{it})`
   set γ : ℝ → ℂ := fun t => F₂ (exp (t * I)) with hγdef
   have hγfr : ∀ t, γ t ∈ frontier Ω₂ := fun t => hF₂s.mapsTo (hexpS t)
   have hγs : ContDiffOn ℝ ∞ γ (Metric.ball t₂ ε₀) :=
@@ -415,7 +365,6 @@ theorem bilipschitz_schoenflies_seam_of_straightening_R13
     change F₂ (exp (t₂ * I)) = c₂ t₀
     rw [hξ₂e, hF₂ξ]
   obtain ⟨ε₁, hε₁, hε₁le, sp, hsp, hspt, hγsp⟩ := exists_arc_reparam_R13 h₂ ht₀ hε₀ hγfr hγs hγt
-  -- `b ∘ c₂` 在 `t₀` 附近 `C^∞`
   obtain ⟨Cb, hCb⟩ := hbpw
   obtain ⟨εb, hεb, hbsm⟩ := exists_ball_contDiffAt_of_finite_R13 Cb hCb hbt₀
   have hspc : ContinuousAt sp t₂ := (hsp.contDiffAt (Metric.ball_mem_nhds t₂ hε₁)).continuousAt
@@ -430,7 +379,6 @@ theorem bilipschitz_schoenflies_seam_of_straightening_R13
       (hbcc.preimage_mem_nhds (hN₁.mem_nhds hbN)))
   have hball₂ : ∀ t ∈ Metric.ball t₂ ε₂, t ∈ Metric.ball t₂ ε₁ ∧ sp t ∈ Metric.ball t₀ εb ∧
       b (c₂ (sp t)) ∈ N₁ := fun t ht => ⟨(hε₂sub ht).1.1, (hε₂sub ht).1.2, (hε₂sub ht).2⟩
-  -- `g t = β (e^{it}) = φ₁ (b (c₂ (sp t)))`
   have hgeq : ∀ t ∈ Metric.ball t₂ ε₂, β (exp (t * I)) = φ₁ (b (c₂ (sp t))) := by
     intro t ht
     obtain ⟨h1, -, h3⟩ := hball₂ t ht
@@ -453,7 +401,6 @@ theorem bilipschitz_schoenflies_seam_of_straightening_R13
     refine ((hhsm t ht).congr_of_eventuallyEq ?_).contDiffWithinAt
     filter_upwards [Metric.isOpen_ball.mem_nhds ht] with t' ht'
     exact hgeq t' ht'
-  -- `(b∘c₂)′(t₀) ≠ 0`（lower Lipschitz）
   have hc₂d : DifferentiableAt ℝ c₂ t₀ :=
     (h₂.2.2.2.2.2.2.2.1 t₀ ht₀).1.differentiableAt (by simp)
   have hc₂' : deriv c₂ t₀ ≠ 0 := (h₂.2.2.2.2.2.2.2.1 t₀ ht₀).2
@@ -469,7 +416,6 @@ theorem bilipschitz_schoenflies_seam_of_straightening_R13
     intro h0
     rw [h0, norm_zero, mul_zero] at hle
     exact hc₂' (norm_le_zero_iff.mp hle)
-  -- `sp′(t₂) ≠ 0`
   have hspd : DifferentiableAt ℝ sp t₂ :=
     (hsp.contDiffAt (Metric.ball_mem_nhds t₂ hε₁)).differentiableAt (by simp)
   have hsp' : deriv sp t₂ ≠ 0 := by
@@ -496,7 +442,6 @@ theorem bilipschitz_schoenflies_seam_of_straightening_R13
       rintro rfl
       simp at hξ₂
     exact mul_ne_zero hξ0 I_ne_zero hξI
-  -- `deriv g t₂ ≠ 0`
   have hβ' : deriv (fun t : ℝ => β (exp (t * I))) t₂ ≠ 0 := by
     have heq : (fun t : ℝ => β (exp (t * I))) =ᶠ[𝓝 t₂] fun t => φ₁ (b (c₂ (sp t))) := by
       filter_upwards [Metric.ball_mem_nhds t₂ hε₂] with t ht
@@ -515,7 +460,6 @@ theorem bilipschitz_schoenflies_seam_of_straightening_R13
     intro h0
     have h3 := (hφ₁ _ hbwN₁).2 (h0.trans (map_zero _).symm)
     exact smul_ne_zero hsp' hD h3
-  -- 开集版 G2：`E_β` 在 `ξ₂` 的开球上光滑、导数单射
   obtain ⟨δE, hδE, hE⟩ := radial_extension_seam_smooth_open_R13 hε₂ hβbij.mapsTo hβs hβ'
   rw [hξ₂e] at hE
   set E : ℂ → ℂ := radialExtension_R13 β with hEdef
@@ -536,7 +480,6 @@ theorem bilipschitz_schoenflies_seam_of_straightening_R13
     have h2' : φ₂ y ∈ Metric.ball ξ₂ (min δE δa) := h2
     exact ⟨h1, Metric.ball_subset_ball (min_le_left _ _) h2',
       hδasub (Metric.ball_subset_ball (min_le_right _ _) h2')⟩
-  -- 局部模型 `B̃ = F₁ ∘ E_β ∘ φ₂`
   set Bt : ℂ → ℂ := fun y => F₁ (E (φ₂ y)) with hBtdef
   have hBt : ∀ y ∈ Metric.ball w δ, ContDiffAt ℝ ∞ Bt y ∧ Function.Injective (fderiv ℝ Bt y) := by
     intro y hy

@@ -4,11 +4,11 @@ set_option autoImplicit false
 noncomputable section
 open scoped Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped _root_.DifferentialGeometry.Manifold ContDiff ENNReal
 
 universe u
@@ -59,7 +59,7 @@ theorem ancientExtension_nonempty_of_halfLineSlabAnalyticInputs
       (flowOfMetric ancientTimeInterval L.space g hsol) 1 :=
     pointedFlowScalarAtBase_flowOfMetric hlim.1 hsol
   obtain ⟨Cr, _hCrs, hCr⟩ :=
-    DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.ancientKappa_rmNormSqBounded
+    DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.ancientKappa_rmNormSqBounded
       (I := I3) (flowOfMetric ancientTimeInterval L.space g hsol) (by simp [ThreeSpace]) hanc1
   refine ⟨{ extension :=
               { solution := ({ base := { metric := g } } :
@@ -80,4 +80,4 @@ theorem ancientExtension_nonempty_of_halfLineSlabAnalyticInputs
             normalized := hanc2
             global_rm := ⟨(Real.sqrt 3 * Cr) ^ 2, fun t ht x => hCr t ht x⟩ }⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

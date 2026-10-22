@@ -3,7 +3,7 @@ import DifferentialGeometry.Geometry.Metric.Approximation.Transport
 
 set_option autoImplicit false
 
-namespace GC.MetricGeometry.PointedBallApprox
+namespace DifferentialGeometry.MetricGeometry.PointedBallApprox
 
 variable {X Y : Type*} [MetricSpace X] [MetricSpace Y]
 variable {p : X} {q : Y} {R ε η : ℝ}
@@ -55,4 +55,4 @@ theorem repairTarget_dist_le (f : PointedBallApprox p q R ε) (b : Y)
   · rw [f.repairTarget_apply_of_ne b hη hqb hE x hx, dist_self]
     exact hη
 
-end GC.MetricGeometry.PointedBallApprox
+end DifferentialGeometry.MetricGeometry.PointedBallApprox

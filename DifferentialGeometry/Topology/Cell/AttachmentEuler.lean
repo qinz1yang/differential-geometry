@@ -10,19 +10,15 @@ open Convexity.StdSimplex
 namespace DifferentialGeometry.Cell
 variable {X : TopCat.{0}} (n : ℕ) (φ : C(CellBoundary n, X))
 
-
 def boundaryInclusion : TopCat.of (CellBoundary n) ⟶ TopCat.of (ClosedCell n) :=
   TopCat.ofHom ⟨cellBoundaryInclusion n, continuous_cellBoundaryInclusion n⟩
-
 
 def simplexAttachingMap : TopCat.of (DifferentialGeometry.Simplex.boundary (Fin (n + 1))) ⟶ X :=
   (TopCat.isoOfHomeo (stdSimplexCellBoundaryHomeomorph n)).hom ≫ TopCat.ofHom φ
 
-
 def simplexCellMap : TopCat.of (coordinateSet ℝ (Fin (n + 1))) ⟶ TopCat.of (CellAdjunctionSpace n φ) :=
   (TopCat.isoOfHomeo (stdSimplexClosedCellHomeomorph n)).hom ≫
     DifferentialGeometry.TopCat.Adjunction.cellMap (boundaryInclusion n) (TopCat.ofHom φ)
-
 
 theorem simplexAttachment_isPushout : IsPushout DifferentialGeometry.Simplex.Attachment.boundaryι
     (simplexAttachingMap n φ) (simplexCellMap n φ)
@@ -36,12 +32,10 @@ theorem simplexAttachment_isPushout : IsPushout DifferentialGeometry.Simplex.Att
   · exact (Category.comp_id _).symm
   · simp
 
-
 theorem finiteHomologyType_cellAdjunction (k : Type) [Field k]
     (hX : DifferentialGeometry.Homology.finiteHomologyType k X) :
     DifferentialGeometry.Homology.finiteHomologyType k (TopCat.of (CellAdjunctionSpace n φ)) :=
   DifferentialGeometry.Simplex.Attachment.finiteHomologyType_of_attachment k (simplexAttachment_isPushout n φ) hX
-
 
 theorem eulerChar_cellAdjunction (k : Type) [Field k]
     (hX : DifferentialGeometry.Homology.finiteHomologyType k X) :

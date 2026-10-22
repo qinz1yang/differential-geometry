@@ -222,7 +222,6 @@ theorem norm_ofContinuousOn_le_of_bound (hf : ContinuousOn f (Set.Icc (0 : ℝ) 
 
 end ContinuousEmbedding
 
-
 section HilbertDuality
 
 variable {Y : Type*} [NormedAddCommGroup Y] [InnerProductSpace ℝ Y]

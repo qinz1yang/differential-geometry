@@ -3,24 +3,15 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalTi
 
 set_option autoImplicit false
 
-/-!
-# CX-SPINE G8：已有 trace 上尚未出界的 Good 后缀给跨手术标量界
-
-复用 TimeLocal:99 的实际整史截断倒数控制。对于 s<u≤t，把同一 trace 限制到 [u,t]；
-所有低于 t 的测试点都严格晚于 s，终端 t 的高曲率导数前提由 R(t)≤M 排除。
-总预算始终为 Ctime*M*(t-s)，不随手术次数反复放大 M。此处不生产 trace 存在性。
--/
-
 noncomputable section
 
 open Set DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.BackwardPointTrace
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.BackwardPointTrace
 
 universe u
 
-/-- 对已有 trace，开后缀上的完整 Good 足以给全部严格后缀点的统一标量上界。 -/
 theorem scalar_le_two_mul_of_good_suffix_CXSP
     {H : ObservedHistory.{u}} {a t : Icc (0 : ℝ) H.horizon} (hat : a ≤ t)
     {y : (H.stageAt t).Carrier}
@@ -54,8 +45,6 @@ theorem scalar_le_two_mul_of_good_suffix_CXSP
         exact False.elim (not_lt_of_ge hscalar hRt)) hscalar htimeU
   exact hcontrol u le_rfl hut
 
-/-- 窗口起点是 stage 出生时刻时，开后缀 Good 同样控制出生点本身。
-该点的导数请求由正 stage-age guard 排除，未向过去假设额外 Good。 -/
 theorem scalar_le_two_mul_at_birth_of_good_suffix_CXSP
     {H : ObservedHistory.{u}} {a t : Icc (0 : ℝ) H.horizon} (hat : a ≤ t)
     {y : (H.stageAt t).Carrier}
@@ -86,4 +75,4 @@ theorem scalar_le_two_mul_at_birth_of_good_suffix_CXSP
         exact False.elim (not_lt_of_ge hbirth.ge hage)) hscalar htime
   exact hcontrol a le_rfl hat
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.BackwardPointTrace
+end DifferentialGeometry.RicciFlow.Surgery.Topology.BackwardPointTrace

@@ -6,7 +6,7 @@ noncomputable section
 open DifferentialGeometry
 open scoped Manifold ContDiff
 
-namespace GC.Geometry
+namespace DifferentialGeometry.Geometry
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -63,4 +63,4 @@ structure GeometricStructure (I : ModelWithCorners ℝ E H) (M : Type*)
   hyperbolic_finite_volume : model = .hyperbolic →
     Integral.Measure.riemannianVolumeMeasure I M metric Set.univ < ⊤
 
-end GC.Geometry
+end DifferentialGeometry.Geometry

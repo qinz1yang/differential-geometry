@@ -1,11 +1,5 @@
 import DifferentialGeometry.Geometry.Measure.Area.ManifoldLipschitz
 
-/-! # Area comparison from metric bounds along the image
-
-Quadratic-form bounds are needed only at points visited by the parametrization.
-In dimension two the area multiplier is the quadratic-form multiplier itself.
--/
-
 noncomputable section
 
 open Bundle Manifold DifferentialGeometry Set MeasureTheory Filter

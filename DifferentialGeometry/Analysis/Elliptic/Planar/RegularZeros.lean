@@ -394,7 +394,6 @@ private theorem positive_on_ball_of_positive
     hx (mem_ball_self hr) hw ⟨hneg.le, hp.le⟩
   exact hne z hz hzero
 
-
 end DifferentialGeometry.Analysis
 
 open DifferentialGeometry.Analysis

@@ -5,21 +5,6 @@ import Mathlib.Topology.Algebra.Module.FiniteDimension
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
 
-/-!
-# The orientation induced on a complement of an ordered frame
-
-Let `L : F × V ≃ₗ E` be a linear equivalence and `bF` an ordered basis of `F` (the "ordered
-Euclidean factor"). An orientation `oE` of `E` induces an orientation of `V`: the unique `oV` such
-that, for every basis `b` of `V` with orientation `oV`, the frame `(L (bF a, 0))_a, (L (0, b i))_i`
-(in this order, reindexed by `σ`) is positively oriented for `oE`
-(`splitInducedOrientation`, characterised by `splitInducedOrientation_eq_iff`). This is the
-general-rank version of `normalFirstOrientation` (which is hard-wired to `ℝ × F`, `Fin 3`, `Fin 2`).
-
-Naturality in `E` (`splitInducedOrientation_map`) and in `V` (`splitInducedOrientation_change`),
-and constancy along continuous families (`splitInducedOrientation_eventually_eq`) are the inputs of
-the chart arguments in `AmbientSplitOrientation`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -35,7 +20,6 @@ variable {F V E : Type*} [AddCommGroup F] [Module ℝ F] [AddCommGroup V] [Modul
   [AddCommGroup E] [Module ℝ E]
   {ιF ιV ιE : Type*}
 
-/-- The ordered frame `(L (bF a, 0))_a, (L (0, bV i))_i` of `E`, reindexed by `σ`. -/
 def splitFrameBasis (bF : Basis ιF ℝ F) (bV : Basis ιV ℝ V) (σ : ιF ⊕ ιV ≃ ιE)
     (L : (F × V) ≃ₗ[ℝ] E) : Basis ιE ℝ E :=
   ((bF.prod bV).reindex σ).map L
@@ -59,7 +43,6 @@ private theorem prod_toMatrix_eq_fromBlocks [DecidableEq ιF] (bF : Basis ιF �
 
 variable [Fintype ιV] [DecidableEq ιV] [Fintype ιE] [DecidableEq ιE]
 
-/-- The determinant of one ordered frame against another with the same `F`-part. -/
 theorem splitFrameBasis_det (bF : Basis ιF ℝ F) (bV bV' : Basis ιV ℝ V) (σ : ιF ⊕ ιV ≃ ιE)
     (L : (F × V) ≃ₗ[ℝ] E) :
     (splitFrameBasis bF bV σ L).det (splitFrameBasis bF bV' σ L) = bV.det bV' := by
@@ -79,9 +62,6 @@ theorem splitFrameBasis_det (bF : Basis ιF ℝ F) (bV bV' : Basis ιV ℝ V) (�
     Matrix.det_fromBlocks_zero₂₁, Matrix.det_one, one_mul]
 
 open Classical in
-/-- **The orientation induced on `V`** by an orientation `oE` of `E`, the ordered frame `bF` of
-`F` and the identification `L : F × V ≃ E`; computed with the reference basis `bV` (the result does
-not depend on it: `splitInducedOrientation_basis_independent`). -/
 def splitInducedOrientation (bF : Basis ιF ℝ F) (bV : Basis ιV ℝ V) (σ : ιF ⊕ ιV ≃ ιE)
     (L : (F × V) ≃ₗ[ℝ] E) (oE : Orientation ℝ E ιE) : Orientation ℝ V ιV :=
   if (splitFrameBasis bF bV σ L).orientation = oE then bV.orientation else -bV.orientation
@@ -104,7 +84,7 @@ theorem splitInducedOrientation_basis_independent (bF : Basis ιF ℝ F) (bV bV'
   have hne : bV.det bV' ≠ 0 := (bV.isUnit_det bV').ne_zero
   unfold splitInducedOrientation
   rcases lt_or_gt_of_ne hne with hneg | hpos
-  · -- opposite orientations
+  ·
     have hV : bV'.orientation = -bV.orientation := by
       rw [← Basis.orientation_ne_iff_eq_neg]
       intro h
@@ -130,9 +110,6 @@ theorem splitInducedOrientation_basis_independent (bF : Basis ιF ℝ F) (bV bV'
       (Basis.orientation_eq_iff_det_pos _ _).mpr (hdet ▸ hpos)
     rw [hE, hV]
 
-/-- **Characterisation (compatibility with the product orientation).** A basis `b` of `V` is
-positive for the induced orientation iff the ordered frame `(L (bF a, 0), L (0, b i))` is positive
-for `oE`. -/
 theorem splitInducedOrientation_eq_iff {bF : Basis ιF ℝ F} (bV : Basis ιV ℝ V) {b : Basis ιV ℝ V}
     {σ : ιF ⊕ ιV ≃ ιE} {L : (F × V) ≃ₗ[ℝ] E} {oE : Orientation ℝ E ιE} :
     b.orientation = splitInducedOrientation bF bV σ L oE ↔
@@ -163,7 +140,6 @@ theorem splitInducedOrientation_neg (bF : Basis ιF ℝ F) (bV : Basis ιV ℝ V
 
 variable {G : Type*} [AddCommGroup G] [Module ℝ G]
 
-/-- **Naturality in `E`.** -/
 theorem splitInducedOrientation_map (bF : Basis ιF ℝ F) (bV : Basis ιV ℝ V)
     (σ : ιF ⊕ ιV ≃ ιE) (L : (F × V) ≃ₗ[ℝ] E) (g : E ≃ₗ[ℝ] G) (oE : Orientation ℝ E ιE) :
     splitInducedOrientation bF bV σ (L.trans g) (Orientation.map ιE g oE) =
@@ -182,8 +158,6 @@ theorem splitInducedOrientation_map (bF : Basis ιF ℝ F) (bV : Basis ιV ℝ V
   · rw [ite_eq_left (hinj.mpr h), ite_eq_left h]
   · rw [ite_eq_right (fun h' => h (hinj.mp h')), ite_eq_right h]
 
-/-- **Naturality in `V`.** Precomposing the identification with `id × A⁻¹` maps the induced
-orientation by `A`. -/
 theorem splitInducedOrientation_change (bF : Basis ιF ℝ F) (bV : Basis ιV ℝ V)
     (σ : ιF ⊕ ιV ≃ ιE) (L : (F × V) ≃ₗ[ℝ] E) (A : V ≃ₗ[ℝ] V) (oE : Orientation ℝ E ιE) :
     splitInducedOrientation bF bV σ (((LinearEquiv.refl ℝ F).prodCongr A.symm).trans L) oE =
@@ -215,7 +189,6 @@ variable {X F V E : Type*} [TopologicalSpace X]
   [NormedAddCommGroup E] [NormedSpace ℝ E]
   {ιF ιV ιE : Type*} [Fintype ιV] [DecidableEq ιV] [Fintype ιE] [DecidableEq ιE]
 
-/-- **Constancy along continuous families.** -/
 theorem splitInducedOrientation_eventually_eq (bF : Basis ιF ℝ F) (bV : Basis ιV ℝ V)
     (σ : ιF ⊕ ιV ≃ ιE) (L : X → (F × V) ≃L[ℝ] E) (x : X)
     (hL : ContinuousAt (fun y => (L y : (F × V) →L[ℝ] E)) x) (oE : Orientation ℝ E ιE) :

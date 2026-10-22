@@ -8,30 +8,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SurvivorCha
 
 set_option autoImplicit false
 
-/-!
-# O-CH11-REPROVE-O (G1)：noncollapse 在 same presentation / prefix 下的传递（S6 零件）
-
-S6 `NoncollapseSupply_C11S` 的 astra producer（narrow tuple 的 `hnc` 条款）在 tower 的不同层
-`n ≤ m` 之间搬运 `NoncollapsedBefore`：history `n` 是 history `m` 的 prefix，`m` 上已有的
-noncollapse 要回到 `n`，`n` 上的 noncollapse 要推到 extension `m` 的早期时刻。astra 的两份文件
-`ST/HistoryNoncollapsingPresentation/Basic.lean`、`ST/HistoryNoncollapsePrefix/Basic.lean`
-不在 W8 树里（reference-only），这里按其证明思路用树内 API **重证**（新名字，后缀 `_C11RO`）：
-
-* `RetainedCoreHistory.noncollapsedBefore_iff_of_samePresentation_C11RO`：两个 history 有
-  `ObservedHistory.SamePresentation` ⇒ `NoncollapsedBefore κ ρ t₀` 等价。W8 的
-  `SamePresentation` 在 `time_eq / stage_eq / event_eq / metric_heq` 里带 `Fin.cast`，
-  `subst` 之后 `Fin.cast rfl j` 与 `j` definitional（structure eta），所以按 reference 直接 `subst`。
-* `RetainedCoreHistory.noncollapsedBefore_of_isPrefixOf_C11RO`：`H.toHistory.IsPrefixOf J.toHistory`、
-  `t₀ ≤ H.horizon`、`H.NoncollapsedBefore κ ρ t₀` ⇒ `J.NoncollapsedBefore κ ρ t₀`。证明：在
-  `J.restrict ⟨H.horizon, _⟩` 上用上一条，再把 `J` 上的 parabolically controlled ball 限制到
-  `J.restrict`（backward trace 沿 `Fin.castLE` 回读，active-stage 与 crossed-terminal 两类曲率
-  控制都保留），体积沿 `restrict_sliceMetric` 的 HEq 原样搬回。
-astra 只用 prefix ⇒ extension 这一个方向（`SH/PreparedSpatialSurgery.lean:176`、
-`SH/CommonScaffoldSurgery.lean:109`、`SN/AffineJoinNoncollapse.lean:71`）。
-
-只用树内类型；没有新结构、没有额外前提。
--/
-
 noncomputable section
 
 open Set
@@ -39,11 +15,9 @@ open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
-
-/-! ## HEq 搬运的小引理 -/
 
 private def castPoint_C11RO {P Q : OrientedThreeStage.{u}} (h : P = Q) (p : P.Carrier) :
     Q.Carrier := h ▸ p
@@ -83,8 +57,6 @@ private theorem curvature_sq_eq_of_metric_heq_C11RO
   cases eq_of_heq hg
   cases eq_of_heq hx
   rfl
-
-/-! ## same presentation ⇒ 同一 noncollapse -/
 
 private theorem regularCrossing_iff_of_samePresentation_C11RO
     {P Q : OrientedThreeStage.{u}} {a s : ℝ}
@@ -199,8 +171,6 @@ private theorem noncollapsedBefore_of_samePresentation_C11RO
   have hvolume := hnc t p r ht hr hballL
   rw [hmetric (L.activeStage t) t (L.activeStage_mem t)] at hvolume
   exact hvolume
-
-/-! ## restrict：controlled ball 从 `H` 限制到 `H.restrict a` -/
 
 private theorem trace_point_heq_of_index_eq_C11RO
     {H : ObservedHistory.{u}} {first last : Fin (H.eventCount + 1)} {hle : first ≤ last}
@@ -329,15 +299,12 @@ private theorem restrictedControlledBall_C11RO (H : ObservedHistory.{u})
 
 namespace RetainedCoreHistory
 
-/-- same presentation 的两个 retained-core history 有同样的 `NoncollapsedBefore`。 -/
 theorem noncollapsedBefore_iff_of_samePresentation_C11RO
     {H K : RetainedCoreHistory.{u}} (R : H.toHistory.SamePresentation K.toHistory)
     {κ ρ t₀ : ℝ} : H.NoncollapsedBefore κ ρ t₀ ↔ K.NoncollapsedBefore κ ρ t₀ :=
   ⟨noncollapsedBefore_of_samePresentation_C11RO R,
     noncollapsedBefore_of_samePresentation_C11RO R.symm⟩
 
-/-- **prefix ⇒ extension**：`H` 是 `J` 的 prefix 且 `t₀ ≤ H.horizon` 时，`H` 上的
-`NoncollapsedBefore κ ρ t₀` 推出 `J` 上的同一条（早期 ball 的曲率控制在 `J.restrict` 上保留）。 -/
 theorem noncollapsedBefore_of_isPrefixOf_C11RO
     {H J : RetainedCoreHistory.{u}} (hp : H.toHistory.IsPrefixOf J.toHistory)
     {κ ρ t₀ : ℝ} (ht : t₀ ≤ H.horizon) (hnc : H.NoncollapsedBefore κ ρ t₀) :
@@ -363,4 +330,4 @@ theorem noncollapsedBefore_of_isPrefixOf_C11RO
 
 end RetainedCoreHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

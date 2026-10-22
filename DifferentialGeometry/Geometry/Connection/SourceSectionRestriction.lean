@@ -1,7 +1,5 @@
 import DifferentialGeometry.Geometry.Connection.SourceSectionPairing
 
-
-
 noncomputable section
 
 open Set Function Bundle Manifold DifferentialGeometry
@@ -13,8 +11,6 @@ namespace DifferentialGeometry.Geometry
 variable {A E : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A]
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
-
-
 
 theorem sourceSectionCovariantDerivative_parameter_slice
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (F : ℝ × A → M)
@@ -29,8 +25,6 @@ theorem sourceSectionCovariantDerivative_parameter_slice
     (fun r => W ((fun r : ℝ => (t, z) + r • (0, v)) r)) 0 = _
   rw [hline]
   rfl
-
-
 
 theorem sourceSectionCovariantDerivative_congr
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (U : A → M)

@@ -1,13 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.CapScalarLowerAbs_S53
 
-/-!
-# CH12-S53, group 1c: the initial scalar lower bound on the restricted window
-
-`window_init_scalar_S53`: for a canonical static insertion witness `w` of radius `Dbig`, order
-`m ≥ 2` and accuracy `ζ ≤ ε₁` (`ε₁` universal), the restriction of `w.windowMetric` to the radius-`D`
-window (`D ≤ Dbig`) has `R ≥ 1/2` on `‖z‖ < D`.  (`S.base.metric 0` of the cap-window kernel.)
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -16,11 +8,11 @@ open Set Filter
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.Topology.Manifold Manifold
-open DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff Topology
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -62,8 +54,6 @@ theorem window_init_scalar_S53 :
   rw [metricScalarAt_restrictOpenOfSubset_S53]
   exact hb w hζ hm _ (by simpa using hz.trans_le hDD)
 
-/-- The kernel's `map ∘ Ξ` (`map = backwardSurvivorIncomingMap`) is an injective local
-diffeomorphism, as needed by `cap_scalar_lower_S53`. -/
 theorem incoming_comp_isLocalDiffeo_S53 {M : Type*} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M]
     (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last) {s : ℝ}
@@ -76,4 +66,4 @@ theorem incoming_comp_isLocalDiffeo_S53 {M : Type*} [TopologicalSpace M]
   ⟨isLocalDiffeomorph_comp (H.backwardSurvivorIncomingMap_isLocalDiffeomorph first last hle G) hΞ,
     (H.backwardSurvivorIncomingMap_injective first last hle G).comp hΞs.isEmbedding.injective⟩
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

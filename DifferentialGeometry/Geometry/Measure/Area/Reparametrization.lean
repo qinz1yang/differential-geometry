@@ -2,15 +2,6 @@ import DifferentialGeometry.Analysis.Integration.Measure.LipschitzChangeOfVariab
 import DifferentialGeometry.Geometry.Measure.Area.ChangeOfFrame
 import DifferentialGeometry.Geometry.Measure.Area.ManifoldRademacher
 
-
-
-
-
-
-
-
-
-
 noncomputable section
 
 open Bundle Manifold DifferentialGeometry Filter Set MeasureTheory
@@ -20,7 +11,6 @@ open scoped Bundle Manifold ContDiff Topology ENNReal NNReal
 namespace DifferentialGeometry.Geometry
 
 open scoped ComplexConjugate
-
 
 def diskReflection : closedDisk ≃ₜ closedDisk where
   toFun z := ⟨conj (z : ℂ), by
@@ -60,8 +50,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
   [T3Space M]
 
-
-
 theorem riemannianArea_precomp (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {u : ℂ → M} {φ ψ : ℂ → ℂ} {C K L : ℝ≥0}
     (hu : ∀ x y, riemannianEDistOf g (u x) (u y) ≤ (C : ℝ≥0∞) * edist x y)
@@ -79,8 +67,6 @@ theorem riemannianArea_precomp (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     ae_restrict_of_ae (hφ.ae_differentiableAt (μ := volume)),
     ae_restrict_mem hs] with z hz hzd hzs
   exact riemannianAreaDensity_precomp g (hz hzs) hzd
-
-
 
 theorem riemannianDiskArea_reparametrize (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {u : closedDisk → M} {C K L : ℝ≥0}

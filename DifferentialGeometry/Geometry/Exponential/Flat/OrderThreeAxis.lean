@@ -4,13 +4,6 @@ import Mathlib.RepresentationTheory.Character
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.GroupTheory.SpecificGroups.Cyclic
 
-/-!
-An actual nontrivial positive order-three rotation has a one-dimensional fixed space.
-Its actual cyclic representation has character average one, and the existing invariant
-projection theorem gives the rank. A normalizing motion preserves that fixed line up to
-sign, and an actual free affine lift supplies a nonzero vector without an axis premise.
--/
-
 set_option autoImplicit false
 
 noncomputable section

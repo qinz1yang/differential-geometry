@@ -6,11 +6,10 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Nonn
 import Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform
 import Mathlib.MeasureTheory.Group.Integral
 
-
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Filter
 open DifferentialGeometry.Geometry
@@ -37,18 +36,15 @@ local instance ancientReducedVolumeT2 : T2Space F.M := F.t2
 local instance ancientReducedVolumeTangentT2 : T2Space (TangentBundle I F.M) := F.t2TangentBundle
 local instance ancientReducedVolumeSigma : SigmaCompactSpace F.M := F.sigmaCompact
 
-
 theorem not_Icc_subset_ancientTimeInterval_regular
     {T : ℝ} (hT : T ∉ ancientTimeInterval.regular) {tau : ℝ} (htau : 0 ≤ tau) :
     ¬ (Set.Icc (T - tau) T ⊆ ancientTimeInterval.regular) := by
   intro hsub
   exact hT (hsub ⟨by linarith, le_rfl⟩)
 
-
 theorem not_ancientTimeInterval_zero_mem_regular :
     (0 : ℝ) ∉ ancientTimeInterval.regular := by
   simp only [ancientTimeInterval_regular, Set.mem_Iio, lt_self_iff_false, not_false_eq_true]
-
 
 omit [I.Boundaryless] in
 private theorem exists_rmNormSq_le_of_isAncientKappaSolution
@@ -76,7 +72,6 @@ private theorem exists_rmNormSq_le_of_isAncientKappaSolution
   have hs := hsqrt.trans (mul_le_mul_of_nonneg_left hscalar hn2)
   exact (Real.sqrt_le_left (mul_nonneg hn2 hnonnegC)).mp hs
 
-
 theorem ancient_reducedVolume_antitone_of_regular_base
     [NeZero (Module.finrank ℝ E)]
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F) (p : F.M)
@@ -93,7 +88,7 @@ theorem ancient_reducedVolume_antitone_of_regular_base
     intro t ht
     simp only [ancientTimeInterval_regular, Set.mem_Iio]
     exact ht.2.trans_lt hTneg
-  have h := DifferentialGeometry.PDE.RicciFlow.Perelman.redVolume_anti_of_rm
+  have h := DifferentialGeometry.RicciFlow.Perelman.redVolume_anti_of_rm
     (I := I) (M := F.M) (D := ancientTimeInterval)
     F.S F.isSolution T hcomplete p
     (fun sigma _ _ => exists_rmNormSq_le_of_isAncientKappaSolution F hF hC hTneg.le)
@@ -118,7 +113,6 @@ attribute [local instance]
   ancientReducedVolumeTangentT2
   ancientReducedVolumeSigma
 
-
 theorem ancient_reducedVolume_antitone_of_terminal_extension
     [NeZero (Module.finrank ℝ E)]
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F) (p : F.M)
@@ -142,13 +136,12 @@ theorem ancient_reducedVolume_antitone_of_terminal_extension
   have hslab : Set.Icc (0 - tau₂) 0 ⊆ D'.regular := by
     intro t ht
     exact hcover ht.2
-  have h := DifferentialGeometry.PDE.RicciFlow.Perelman.redVolume_anti_of_rm_Ico_of_base_eq
+  have h := DifferentialGeometry.RicciFlow.Perelman.redVolume_anti_of_rm_Ico_of_base_eq
     (I := I) (M := F.M) (D := ancientTimeInterval) (D' := D')
     F.S S' hbase hS' 0 p hcomplete
     (fun sigma _ _ => exists_rmNormSq_le_of_isAncientKappaSolution F hF hC le_rfl)
     h₁ h₁₂ hslab
   exact h
-
 
 theorem ancient_reducedVolume_antitone_of_exists_terminal_extension
     [NeZero (Module.finrank ℝ E)]
@@ -159,13 +152,11 @@ theorem ancient_reducedVolume_antitone_of_exists_terminal_extension
   obtain ⟨D', S', hcover, hbase, hS'⟩ := hext
   exact ancient_reducedVolume_antitone_of_terminal_extension F hF p D' hcover S' hbase hS'
 
-
 theorem exists_interval_Iic_subset_regular :
     ∃ D' : RealTimeInterval, Set.Iic (0 : ℝ) ⊆ D'.regular :=
   ⟨RealTimeInterval.infiniteOpen 1 0 one_pos, fun t ht => by
     change t < 1
     exact lt_of_le_of_lt ht one_pos⟩
-
 
 section GaussianDensity
 
@@ -207,5 +198,4 @@ end GaussianDensity
 
 end TerminalExtension
 
-
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

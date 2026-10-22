@@ -6,11 +6,11 @@ set_option autoImplicit false
 noncomputable section
 open Set
 open scoped Manifold ContDiff
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
 open CanonicalNeighborhood
-open CanonicalNeighborhood.FiniteHorn (I3)
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (I3)
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
@@ -41,4 +41,4 @@ theorem exists_universal_normalized_ancient_curvature_bounds :
     exact h.trans (mul_le_mul_of_nonneg_left
       (pow_le_pow_left₀ (hB A).le (le_max_right 1 (B A)) 2) (by norm_num))
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

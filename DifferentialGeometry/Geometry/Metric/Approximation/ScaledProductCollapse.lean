@@ -60,7 +60,7 @@ theorem tendsto_ghDist_scaledProduct [CompactSpace Y] [CompactSpace F]
 
 end GromovHausdorff
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 theorem pointedGHConverges_scaledProduct
     {Y F : Type*} [mY : MetricSpace Y] [mF : MetricSpace F]
@@ -78,4 +78,4 @@ theorem pointedGHConverges_scaledProduct
   let : MetricSpace F := mF.rescale (t n) (ht n)
   exact ⟨productFstApprox p q hε hεR (hdiam.trans_lt hn)⟩
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

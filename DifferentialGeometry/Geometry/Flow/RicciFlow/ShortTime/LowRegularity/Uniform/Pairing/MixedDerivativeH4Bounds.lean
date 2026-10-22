@@ -8,7 +8,7 @@ noncomputable section
 open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff BigOperators RealInnerProductSpace
 
-namespace DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 open DifferentialGeometry.TensorMetric
   (abs_tensorInnerPointwise_le_mul riemannianFiberNormSq
@@ -27,7 +27,7 @@ open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.Connection
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.PDE.DeTurck.RicciLinearization
+open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -326,7 +326,7 @@ theorem mixed_derivative_action_pairing_h4_uniform_bound
           ∀ {a : ℝ}, a ∈ Set.Icc (0 : ℝ) 1 →
           ∀ {R : ℝ}, 0 ≤ R → R ≤ rho →
           ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ ≤ R →
-          let gm := DifferentialGeometry.PDE.DeTurck.RicciLinearization.metricPerturbationPath
+          let gm := DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization.metricPerturbationPath
             (I := I) g T 0 hdelta hdeltaZ a
           let B : SmoothCcTensor g 4 2 :=
             lieDecomposition2 (I := I) (M := M) g T hdelta hdeltaZ a +
@@ -396,7 +396,7 @@ theorem mixed_derivative_action_pairing_h4_uniform_bound
   intro g hEq hjet T hTsymm delta hdelta_le hdelta0 hdelta hdeltaZ
     a ha R hR hRrho hT2
   let gm : SmoothRiemannianMetric I M :=
-    DifferentialGeometry.PDE.DeTurck.RicciLinearization.metricPerturbationPath
+    DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization.metricPerturbationPath
       (I := I) g T 0 hdelta hdeltaZ a
   let B : SmoothCcTensor g 4 2 :=
     lieDecomposition2 (I := I) (M := M) g T hdelta hdeltaZ a +
@@ -755,6 +755,6 @@ theorem mixed_derivative_action_pairing_h4_uniform_bound
       dsimp only [C]
       ring
 
-end DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 end

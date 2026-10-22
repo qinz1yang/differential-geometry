@@ -17,7 +17,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-/-- An injective differential has strictly positive two-dimensional area density. -/
 theorem riemannianAreaDensity_pos_of_injective_mfderiv
     (g : SmoothRiemannianMetric I M) {u : ℂ → M} {z : ℂ}
     (hu : Function.Injective (mfderiv 𝓘(ℝ, ℂ) I u z)) :
@@ -34,8 +33,6 @@ theorem riemannianAreaDensity_pos_of_injective_mfderiv
   rw [twoJacobian_eq_sqrt_det_gram]
   exact Real.sqrt_pos.mpr (Matrix.posDef_gram_of_linearIndependent hli).det_pos
 
-/-- A `C¹` parametrized surface on a compact domain has positive area if it is
-immersed at one interior point. No minimizing property is required. -/
 theorem riemannianArea_pos_of_injective_mfderiv
     (g : SmoothRiemannianMetric I M) {u : ℂ → M} {s K : Set ℂ} {z : ℂ}
     (hs : IsOpen s) (hu : ContMDiffOn 𝓘(ℝ, ℂ) I 1 u s)

@@ -19,8 +19,6 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-/-- Pasting a metric Lipschitz filling into an interior source ball preserves the
-original trace and gives the subtraction/addition identity for actual area. -/
 theorem exists_disk_area_replacement_of_eqOn_sphere
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (u : C(closedDisk, M)) {v : ℂ → M} {K L : ℝ≥0}
@@ -119,9 +117,6 @@ theorem exists_disk_area_replacement_of_eqOn_sphere
         ∫ z in closedBall b r, riemannianAreaDensity g v z
   linarith
 
-/-- A metric Lipschitz Morrey disk minimizes the original-metric area on every
-interior source ball against metric Lipschitz fillings with the same sphere trace.
-No immersion or branch exclusion is needed for this local comparison. -/
 theorem IsMorreyDisk.area_closedBall_le_of_eqOn_sphere
     {g : SmoothRiemannianMetric 𝓘(ℝ, E) M} {γ : freeLoop M}
     {u : C(closedDisk, M)} (hu : IsMorreyDisk g γ u) {K : ℝ≥0}

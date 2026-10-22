@@ -7,7 +7,7 @@ open Set Manifold
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 
@@ -55,4 +55,4 @@ theorem exists_footprint_point_isCompact_terminal_closedBall
       (riemannianClosedBallOf (H.event i).terminal.metric x R)) x hR hcompact hball
   exact ⟨p, hp, fun r hr => hg.symm ▸ hc r hr⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

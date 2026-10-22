@@ -1,39 +1,13 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageCoreExports
 import DifferentialGeometry.Geometry.Metric.Cfs15StageOutput
 
-/-!
-# GAF02 CORE as a chain object: `Gaf02Chain`
-
-Blueprint `master207B.tex`, GAF02 (B:5797); external draft 59 §3 (dispositions D59-4). The object
-stores the data chosen by the proof — per-stage selections, the per-stage planes (until the enhanced
-plane witnesses of lane C14-PLANES land: the conclusions of the present stage tests, FC27 first /
-edge / slim with (PP), the first one with the scale clause), and per stage a smoothing slot
-`Gaf02StageSlot`: `active` (a `Cfs15StageOutput` of lane C14-CFS15OUT on the stage cloud, radius
-`Σρ ∘ sel`, accuracy `Ξ`, with the stage plane in its plane slot; the smoothing map is its OWN
-ambient
-nearest map `a = ι ∘ p`, whose smoothness, value / derivative bounds, GAF03 locality and (SMV) come
-from the output) or `inactive` (the stage family is empty; smoothing map `id`, `Ψ_j = id`). The
-cutoffs are the actual CFS31 formulas `ψ₁` (source), `ψ₂` (CFS23), `ψ₃` (CFS22).
-
-DEFINITIONS (ADJ, CHAIN): `P_j = π_{Q_j} ∘ a_j`, `Ψ_j z = z + ψ_j z • (P_j (π_j z) − π_j z)`,
-`g₁ = Ψ₁ ∘ 𝓔⁰`, `g₂ = Ψ₂ ∘ g₁`, `E = g₃ = Ψ₃ ∘ g₂`, `s = ℓ_ρ ∘ E`. The stage outputs `g₁, g₂, g₃`
-are named apart from `E`'s projections `h_j = π_j E`; nothing here identifies `π₂ g₂` with `π₂ E`.
-
-THEOREMS about `C.E` (the induction `g₀ → g₁ → ZM(g₁) → g₂ → ZM(g₂) → g₃` is the kernel's,
-run on the object's own data in `stage_one_core`, `stage_two_core`, `stage_three_core`):
-`core_analytic`, `stage_smooth`, `stage_error_lt`, `stage_derivative_lt`, `stage_small_markers`,
-`prefix_am0`, `segment_am0`, `keeps_orthogonal_coordinates`, `keeps_earlier_family_blocks`,
-`scale_eq_first_blend`, `scale_pos`, `stage_input_mem_tube`, `cutoff_bindings`, `stage_formula`,
-`stage_id_off_support`, `inactive_stage_id`, `empty_family_stage_id`, and the summary `core`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -50,31 +24,26 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
 
-/-- The model metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricN_GAF8c
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPackets`, as a named local instance. -/
 local instance instChartedN_GAF8c
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricC_GAF8c
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- The centre sets of the three stage families (circle, edge, slim). -/
 def gafStageCentres (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax
     τ γ δ εr e T V) :
     Fin 3 → Set X :=
   ![P.circle.centres, P.edge.centres, P.slim.centres]
 
-/-- An empty stage family has an empty stage core, hence an empty stage cloud. -/
 theorem gafCloud_eq_empty_GAF8 (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε
     γc βc Lmax τ γ δ εr e T V)
     {st : Fin 3} (h : gafStageCentres P st = ∅) : gafCloud P.toLocalChartFamily P.zero st = ∅ := by
@@ -97,10 +66,6 @@ theorem gafCloud_eq_empty_GAF8 (P : LocalChartPackets X g hmetric ρ hρ Λ β �
       simp_all
   simp [gafCloud, hcore]
 
-/-- **GAF02's per-stage smoothing slot** (draft 59 §3.5, D59-4): `active` — CFS15's native stage
-output (`Cfs15StageOutput`, model dimension `k_st`, jet order `Kj`, accuracy `Ξ`, weight constant
-`c_w`, cloud `S_st ⊆ S̃_st`, radius `Σρ ∘ sel`, plane slot `plane`); `inactive` — the stage family
-is empty. -/
 inductive Gaf02StageSlot (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
     Lmax τ γ δ εr e T V)
     (st : Fin 3) (Kj : ℕ) (sel : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) → X)
@@ -121,15 +86,12 @@ variable {P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' 
     Submodule ℝ (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))}
   {Ξ sg cw : ℝ}
 
-/-- The smoothing map of a slot: the output's ambient nearest map `a = ι ∘ p` of an active slot,
-the identity otherwise (so that `π_Q ∘ id` makes the stage adjustment the identity). -/
 def map : Gaf02StageSlot P st Kj sel plane Ξ sg cw → BlockSpace (fun _ : CGPTag
     P.toLocalChartFamily P.zero => ℝ²) →
     BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
   | .active O => O.ambient
   | .inactive _ => fun y => y
 
-/-- Smoothness of the slot's map on `Ω` (vacuous for an inactive slot: empty cloud). -/
 theorem smooth (σ : Gaf02StageSlot P st Kj sel plane Ξ sg cw) :
     ContDiffOn ℝ ∞ σ.map (⋃ x ∈ gafCloud P.toLocalChartFamily P.zero st, ball x (sg * ρ (sel x)))
         := by
@@ -139,7 +101,6 @@ theorem smooth (σ : Gaf02StageSlot P st Kj sel plane Ξ sg cw) :
     rw [gafCloud_eq_empty_GAF8 P h]
     simp
 
-/-- CFS14 (3)'s value / derivative bounds and GAF03's locality for the slot's map. -/
 theorem bounds (σ : Gaf02StageSlot P st Kj sel plane Ξ sg cw) :
     ∀ x ∈ gafCloud P.toLocalChartFamily P.zero st, ∀ z ∈ ball x (sg * ρ (sel x)),
       ‖σ.map z - (x + (plane x).starProjection (z - x))‖ ≤ Ξ * (sg * ρ (sel x)) ∧
@@ -161,7 +122,6 @@ theorem bounds (σ : Gaf02StageSlot P st Kj sel plane Ξ sg cw) :
     rw [gafCloud_eq_empty_GAF8 P h] at hx
     exact absurd hx (Set.notMem_empty x)
 
-/-- (SMV) for the slot's map (EDP01's mean-value input). -/
 theorem mean (σ : Gaf02StageSlot P st Kj sel plane Ξ sg cw) :
     ∀ x ∈ gafCloud P.toLocalChartFamily P.zero st, ∀ z ∈ ball x (sg * ρ (sel x)),
       ∀ ℓ : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ,
@@ -187,20 +147,12 @@ theorem mean (σ : Gaf02StageSlot P st Kj sel plane Ξ sg cw) :
 
 end Gaf02StageSlot
 
-/-- **GAF02 CORE, the chain object** (draft 59 §3.1, the present-test version). Parameters: the
-packet `P`, the jet order `Kj` of the stage outputs and the per-stage numbers `Ξ_j = Ξ_j(Γ_j)`,
-`Γ_j`, `Σ_j = S j`, `e_j = eg j`, `c_j`,
-`c_w`; fields: the packet hypotheses, the numbers inequalities of GAF01's CHOICE in the kernel's
-form, the selections, the planes with the stage tests' conclusions, the smoothing slots. -/
 structure Gaf02Chain (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax
     τ γ δ εr e T V)
     (Kj : ℕ) (Ξ Γ S eg c cw : Fin 3 → ℝ) : Type where
-  /-- The packet hypotheses (GAF01 / CFS31). -/
   std : 0 ≤ Λ ∧ 1 ≤ Δ ∧ μ ≤ 1 / 100 ∧ τ ≤ 1 / 100 ∧ 1000000 * Δ * Λ < 1 / 100000 ∧
     4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax ∧ e < 1 / 40 ∧ 1600 * (1000000 * Δ) ≤ T ∧
     0 ≤ σs ∧ σs ≤ 1 / 100 ∧ σc ∈ Icc (0 : ℝ) 1 ∧ γc ∈ Icc (0 : ℝ) 1 ∧ εr ∈ Icc (0 : ℝ) 1
-  /-- The numbers: positivity, `128Ξ⁻¹Σ ≤ 1/5`, and GAF01's CHOICE inequalities used by the stages.
-  -/
   numbers : (∀ j, 0 < Ξ j ∧ 0 < S j ∧ 128 * (Ξ j)⁻¹ * S j ≤ 1 / 5 ∧ 0 ≤ eg j) ∧
     5 / 3 * Ξ 0 * S 0 < c 0 ∧ c 0 ≤ 1 / 512 ∧
     (5 / 3 * Ξ 0 * S 0 * gafCutoffConstant * gafDerivativeBound +
@@ -213,15 +165,12 @@ structure Gaf02Chain (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σ
     (c 1 + (5 / 3 * Ξ 2 * S 2 + (1 + Ξ 2) * c 1)) < c 2 ∧ c 2 ≤ 1 / 512 ∧
     ((5 / 3 * Ξ 2 * S 2 + (1 + Ξ 2) * c 1) * gafCutoffConstant * (gafDerivativeBound + c 1) +
         Ξ 2 * (gafDerivativeBound + c 1) + eg 2 + 2 * c 1) < c 2
-  /-- The per-stage selections of original preimages over the enlarged clouds. -/
   sel : Fin 3 → BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) → X
   hsel : ∀ st, ∀ x ∈ gafCloudEnlarged P.toLocalChartFamily P.zero st,
     cgpProjMap P.toLocalChartFamily P.zero (gafStageTags P.toLocalChartFamily P.zero st)
       (sel st x) = x
-  /-- The per-stage planes. -/
   plane : Fin 3 → BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →
     Submodule ℝ (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))
-  /-- FC27's first-cloud test with (PP) and the scale clause, at `(Γ 0, Σ 0, e 0)`. -/
   test0 : (∀ x ∈ gafCloud P.toLocalChartFamily P.zero 0,
       Module.finrank ℝ (plane 0 x) = gafStageDim 0 ∧
         plane 0 x ≤ gafStageQ P.toLocalChartFamily P.zero 0) ∧
@@ -262,7 +211,6 @@ structure Gaf02Chain (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σ
           (cgpMarkerTag P.toLocalChartFamily P.zero a) :
             BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ) :
           BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] ℝ))
-  /-- FC27's edge test with (PP), at `(Γ 1, Σ 1, e 1)`. -/
   test1 : (∀ x ∈ gafCloud P.toLocalChartFamily P.zero 1,
       Module.finrank ℝ (plane 1 x) = gafStageDim 1 ∧
         plane 1 x ≤ gafStageQ P.toLocalChartFamily P.zero 1) ∧
@@ -307,7 +255,6 @@ structure Gaf02Chain (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σ
           (cgpMarkerTag P.toLocalChartFamily P.zero a) :
             BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ) :
           BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] ℝ))
-  /-- FC27's slim test with (PP), at `(Γ 2, Σ 2, e 2)`. -/
   test2 : (∀ x ∈ gafCloud P.toLocalChartFamily P.zero 2,
       Module.finrank ℝ (plane 2 x) = gafStageDim 2 ∧
         plane 2 x ≤ gafStageQ P.toLocalChartFamily P.zero 2) ∧
@@ -344,7 +291,6 @@ structure Gaf02Chain (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σ
           (cgpMarkerTag P.toLocalChartFamily P.zero a) :
             BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ) :
           BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] ℝ))
-  /-- The per-stage smoothing slots. -/
   slot : ∀ st, Gaf02StageSlot P st Kj (sel st) (plane st) (Ξ st) (S st) (cw st)
 
 namespace Gaf02Chain
@@ -353,7 +299,6 @@ variable {P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' 
     T V}
   {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-/-- (ADJ) stage one: `Ψ₁ = adjustmentMap Q₁ (π_{Q₁} ∘ a₀) ψ₁`. -/
 def Ψ₁ (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
     BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →
       BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) :=
@@ -362,7 +307,6 @@ def Ψ₁ (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
     (markerLocalitySourceCutoff lc87EdgeTransition (fun j => ρ j.1) (gafCircleVector P)
       (gafCircleMarker P))
 
-/-- (ADJ) stage two: `Ψ₂ = adjustmentMap Q₂ (π_{Q₂} ∘ a₁) ψ₂`. -/
 def Ψ₂ (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
     BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →
       BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) :=
@@ -370,7 +314,6 @@ def Ψ₂ (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
     (fun y => (gafStageQ P.toLocalChartFamily P.zero 1).starProjection ((C.slot 1).map y))
     (gafStageTwoCutoff P.toLocalChartFamily P.zero)
 
-/-- (ADJ) stage three: `Ψ₃ = adjustmentMap Q₃ (π_{Q₃} ∘ a₂) ψ₃`. -/
 def Ψ₃ (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
     BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →
       BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) :=
@@ -378,34 +321,27 @@ def Ψ₃ (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
     (fun y => (gafStageQ P.toLocalChartFamily P.zero 2).starProjection ((C.slot 2).map y))
     (gafStageThreeCutoff P.toLocalChartFamily P.zero)
 
-/-- (CHAIN) the first stage output `g₁ = Ψ₁ ∘ 𝓔⁰`. -/
 def g₁ (C : Gaf02Chain P Kj Ξ Γ S eg c cw) : X → BlockSpace (fun _ : CGPTag P.toLocalChartFamily
     P.zero => ℝ²) :=
   C.Ψ₁ ∘ cgpGlobalMap P.toLocalChartFamily P.zero
 
-/-- (CHAIN) the second stage output `g₂ = Ψ₂ ∘ g₁`. -/
 def g₂ (C : Gaf02Chain P Kj Ξ Γ S eg c cw) : X → BlockSpace (fun _ : CGPTag P.toLocalChartFamily
     P.zero => ℝ²) :=
   C.Ψ₂ ∘ C.g₁
 
-/-- (CHAIN) the final map `E = g₃ = Ψ₃ ∘ g₂`. -/
 def E (C : Gaf02Chain P Kj Ξ Γ S eg c cw) : X → BlockSpace (fun _ : CGPTag P.toLocalChartFamily
     P.zero => ℝ²) :=
   C.Ψ₃ ∘ C.g₂
 
-/-- The scale exit `s = ℓ_ρ ∘ E`. -/
 def scale (C : Gaf02Chain P Kj Ξ Γ S eg c cw) : X → ℝ :=
   fun p => gafScaleMarker P.toLocalChartFamily P.zero (C.E p)
 
-
-/-- `g₁` unfolded: `Ψ₁ ∘ 𝓔⁰` with `Ψ₁`'s formula (the kernel's form). -/
 theorem g₁_eq (C : Gaf02Chain P Kj Ξ Γ S eg c cw) : C.g₁ =
     adjustmentMap (gafStageQ P.toLocalChartFamily P.zero 0)
       (fun y => (gafStageQ P.toLocalChartFamily P.zero 0).starProjection ((C.slot 0).map y))
       (markerLocalitySourceCutoff lc87EdgeTransition (fun j => ρ j.1) (gafCircleVector P)
         (gafCircleMarker P)) ∘ cgpGlobalMap P.toLocalChartFamily P.zero := rfl
 
-/-- `g₂` unfolded (the kernel's form). -/
 theorem g₂_eq (C : Gaf02Chain P Kj Ξ Γ S eg c cw) : C.g₂ =
     adjustmentMap (gafStageQ P.toLocalChartFamily P.zero 1)
       (fun y => (gafStageQ P.toLocalChartFamily P.zero 1).starProjection ((C.slot 1).map y))
@@ -415,7 +351,6 @@ theorem g₂_eq (C : Gaf02Chain P Kj Ξ Γ S eg c cw) : C.g₂ =
         (markerLocalitySourceCutoff lc87EdgeTransition (fun j => ρ j.1) (gafCircleVector P)
           (gafCircleMarker P)) ∘ cgpGlobalMap P.toLocalChartFamily P.zero) := rfl
 
-/-- `E` unfolded (the kernel's form). -/
 theorem E_eq (C : Gaf02Chain P Kj Ξ Γ S eg c cw) : C.E =
     adjustmentMap (gafStageQ P.toLocalChartFamily P.zero 2)
       (fun y => (gafStageQ P.toLocalChartFamily P.zero 2).starProjection ((C.slot 2).map y))
@@ -428,7 +363,6 @@ theorem E_eq (C : Gaf02Chain P Kj Ξ Γ S eg c cw) : C.E =
           (markerLocalitySourceCutoff lc87EdgeTransition (fun j => ρ j.1) (gafCircleVector P)
             (gafCircleMarker P)) ∘ cgpGlobalMap P.toLocalChartFamily P.zero)) := rfl
 
-/-- `Ψ₁`, `Ψ₂`, `Ψ₃` unfolded (the exports' form). -/
 theorem Ψ_eq (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
     C.Ψ₁ = adjustmentMap (gafStageQ P.toLocalChartFamily P.zero 0)
       (fun y => (gafStageQ P.toLocalChartFamily P.zero 0).starProjection ((C.slot 0).map y))
@@ -441,8 +375,6 @@ theorem Ψ_eq (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
       (fun y => (gafStageQ P.toLocalChartFamily P.zero 2).starProjection ((C.slot 2).map y))
       (gafStageThreeCutoff P.toLocalChartFamily P.zero) := ⟨rfl, rfl, rfl⟩
 
-/-- (ADJ) and (CHAIN) pointwise: `Ψ_j z = z + ψ_j z • (P_j (π_j z) − π_j z)` with
-`P_j = π_j ∘ a_j`, and `g₁ = Ψ₁ ∘ 𝓔⁰`, `g₂ = Ψ₂ ∘ g₁`, `E = Ψ₃ ∘ g₂`. -/
 theorem stage_formula (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (z : BlockSpace (fun _ : CGPTag
     P.toLocalChartFamily P.zero => ℝ²)) (p : X) :
     C.Ψ₁ z = z + (markerLocalitySourceCutoff lc87EdgeTransition (fun j => ρ j.1) (gafCircleVector P)
@@ -473,9 +405,6 @@ theorem stage_formula (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (z : BlockSpace (fun
     · simp only [hg₂, hΨ.2.1, hg₁, Function.comp_apply]
     · simp only [hE, hΨ.2.2, hg₂, Function.comp_apply]
 
-/-- **Stage one on the object** (`gaf02_core_stageOne_GAF8` on the chain's data): `g₁` smooth,
-`‖g₁ − 𝓔⁰‖ < c₀ρ`,
-the derivative budget, small markers vanish at `g₁`, (AM0) on `[𝓔⁰ p, g₁ p]`. -/
 theorem stage_one_core (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
     ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) ∞
       C.g₁ ∧
@@ -510,9 +439,6 @@ theorem stage_one_core (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
   rw [C.g₁_eq]
   exact k
 
-/-- **Stage two on the object** ((ZM) at `g₁` from the stage-one prefix): `g₂` smooth,
-`‖g₂ − 𝓔⁰‖ < c₁ρ`,
-the derivative budget, small markers vanish at `g₂`, (AM0) on `[𝓔⁰ p, g₂ p]`. -/
 theorem stage_two_core (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
     ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) ∞
       C.g₂ ∧
@@ -553,9 +479,6 @@ theorem stage_two_core (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
   rw [C.g₂_eq]
   exact k
 
-/-- **Stage three on the object** ((ZM) at `g₂` from the two-stage prefix): `E` smooth,
-`‖E − 𝓔⁰‖ < c₂ρ`,
-the derivative budget, small markers vanish at `E`, (AM0) on `[𝓔⁰ p, E p]`. -/
 theorem stage_three_core (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
     ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) ∞
       C.E ∧
@@ -602,10 +525,6 @@ theorem stage_three_core (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
   rw [C.E_eq]
   exact k
 
-/-- **The GAF02 CORE kernel on the object** (the induction `g₀ → g₁ → ZM(g₁) → g₂ → ZM(g₂) → g₃`
-on the chain's own selections, planes, nearest maps and cutoffs): smoothness of `g₁, g₂, E`; strict
-cumulative value errors `< c_jρ`; derivative errors `≤ H√g` with `H < c_j`; small markers vanish at
-every stage; (AM0) at `g₁, g₂, E` and on `[𝓔⁰ p, E p]`. -/
 theorem core_analytic (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
     ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) ∞ C.g₁ ∧
     ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) ∞ C.g₂ ∧
@@ -658,7 +577,6 @@ theorem core_analytic (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
     fun a p hp => s2.2.2.2.2 a p hp _ (right_mem_segment ℝ _ _),
     fun a p hp => s3.2.2.2.2 a p hp _ (right_mem_segment ℝ _ _), s3.2.2.2.2⟩
 
-/-- **Stage smoothness**: `g₁`, `g₂` and `E` are smooth. -/
 theorem stage_smooth (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
     ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) ∞ C.g₁ ∧
     ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) ∞ C.g₂ ∧
@@ -667,7 +585,6 @@ theorem stage_smooth (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
   obtain ⟨k1, k2, k3, k4, k5, k6, k7, k8, k9, k10, k11, k12, k13, k14, k15, k16⟩ := C.core_analytic
   exact ⟨k1, k2, k3⟩
 
-/-- **Strict cumulative value errors**: `‖g_j − 𝓔⁰‖ < c_jρ`. -/
 theorem stage_error_lt (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
     (∀ p, ‖C.g₁ p - cgpGlobalMap P.toLocalChartFamily P.zero p‖ < c 0 * ρ p) ∧
     (∀ p, ‖C.g₂ p - cgpGlobalMap P.toLocalChartFamily P.zero p‖ < c 1 * ρ p) ∧
@@ -675,7 +592,6 @@ theorem stage_error_lt (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
   obtain ⟨k1, k2, k3, k4, k5, k6, k7, k8, k9, k10, k11, k12, k13, k14, k15, k16⟩ := C.core_analytic
   exact ⟨k4, k5, k6⟩
 
-/-- **Derivative errors**: `‖dg_j w − d𝓔⁰ w‖ ≤ H_j√g(w, w)` with `H_j < c_j`. -/
 theorem stage_derivative_lt (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
     (∃ Hd : ℝ, Hd < c 0 ∧ ∀ p w, ‖mvfderiv 𝓘(ℝ, E3) C.g₁ p w -
       mvfderiv 𝓘(ℝ, E3) (cgpGlobalMap P.toLocalChartFamily P.zero) p w‖ ≤ Hd * Real.sqrt (g.inner p
@@ -689,7 +605,6 @@ theorem stage_derivative_lt (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
   obtain ⟨k1, k2, k3, k4, k5, k6, k7, k8, k9, k10, k11, k12, k13, k14, k15, k16⟩ := C.core_analytic
   exact ⟨k7, k8, k9⟩
 
-/-- **Small markers vanish** at `g₁`, `g₂`, `E` (`ρ(c_a) < ρ(q)/16`). -/
 theorem stage_small_markers (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
     (∀ q (a : CGPMarkerIndex P.toLocalChartFamily),
       ρ (cgpMarkerCentre P.toLocalChartFamily a) < ρ q / 16 →
@@ -703,7 +618,6 @@ theorem stage_small_markers (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
   obtain ⟨k1, k2, k3, k4, k5, k6, k7, k8, k9, k10, k11, k12, k13, k14, k15, k16⟩ := C.core_analytic
   exact ⟨k10, k11, k12⟩
 
-/-- **(AM0) at every prefix**: off the support of `ζ_a`, `|v_a(g_j p)| ≤ ρ(c_a)/32`. -/
 theorem prefix_am0 (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
     (∀ (a : CGPMarkerIndex P.toLocalChartFamily) p,
       cgpMarkerCutoff P.toLocalChartFamily a p = 0 →
@@ -720,7 +634,6 @@ theorem prefix_am0 (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
   obtain ⟨k1, k2, k3, k4, k5, k6, k7, k8, k9, k10, k11, k12, k13, k14, k15, k16⟩ := C.core_analytic
   exact ⟨k13, k14, k15⟩
 
-/-- **(AM0) on the segment** `[𝓔⁰ p, E p]`. -/
 theorem segment_am0 (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
     ∀ (a : CGPMarkerIndex P.toLocalChartFamily) p,
       cgpMarkerCutoff P.toLocalChartFamily a p = 0 →
@@ -730,8 +643,6 @@ theorem segment_am0 (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
   obtain ⟨k1, k2, k3, k4, k5, k6, k7, k8, k9, k10, k11, k12, k13, k14, k15, k16⟩ := C.core_analytic
   exact k16
 
-/-- **Kept orthogonal coordinates** (draft 59 §3.4, from (ADJ)): `Ψ_j z − z ∈ Q_j`, hence
-`proj_{Q_j^⊥} Ψ_j z = proj_{Q_j^⊥} z`, and every block whose tag is not a stage tag is kept. -/
 theorem keeps_orthogonal_coordinates (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (z : BlockSpace (fun _ :
     CGPTag P.toLocalChartFamily P.zero => ℝ²)) :
     C.Ψ₁ z - z ∈ (gafStageQ P.toLocalChartFamily P.zero 0) ∧ C.Ψ₂ z - z ∈ (gafStageQ
@@ -760,8 +671,6 @@ theorem keeps_orthogonal_coordinates (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (z : 
   · have h3t := gafStageQ_apply_eq_zero_GAF8 P.toLocalChartFamily P.zero (st := 2) h3 ht
     rwa [PiLp.sub_apply, sub_eq_zero] at h3t
 
-/-- **Later stages keep the earlier family blocks** (draft 59 §3.4): `E` keeps the scale block,
-the `E'` block and every circle block of `g₁`, and every edge block of `g₂`. -/
 theorem keeps_earlier_family_blocks (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (p : X) :
     C.E p (cgpScaleTag P.toLocalChartFamily P.zero) = C.g₁ p (cgpScaleTag P.toLocalChartFamily
         P.zero) ∧
@@ -781,9 +690,6 @@ theorem keeps_earlier_family_blocks (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (p : X
   exact ⟨(k3 _ hs2).trans (k2 _ hs1), (k3 _ he2).trans (k2 _ he1),
     fun j => (k3 _ (hc j).2).trans (k2 _ (hc j).1), fun j => k3 _ (hed j)⟩
 
-/-- **The scale exit** (SCALE-EXIT, draft 59 §3.4): `s = ℓ_ρ(E) = ℓ_ρ(g₁)`, the exact first-stage
-blend `s = (1 − χ)ρ + χ z_ρ` with `χ = ψ₁ ∘ 𝓔⁰`, `z_ρ = ℓ_ρ(a₀ ∘ 𝓔⁰)`, and `s = ℓ_ρ(g₁)`
-(never `s = ρ` in general). -/
 theorem scale_eq_first_blend (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (p : X) :
     C.scale p = gafScaleMarker P.toLocalChartFamily P.zero (C.g₁ p) ∧
     C.scale p = (1 - (markerLocalitySourceCutoff lc87EdgeTransition (fun j => ρ j.1)
@@ -805,8 +711,6 @@ theorem scale_eq_first_blend (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (p : X) :
       (gafCircleMarker P)) p
   exact ⟨hx.1, hx.1.trans hb⟩
 
-/-- **The scale is positive** (draft 59 §3.4: coarse error and `c₀ < 1`): `|s − ρ| < c₀ρ`, `s > 0`.
--/
 theorem scale_pos (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (p : X) :
     |C.scale p - ρ p| < c 0 * ρ p ∧ 0 < C.scale p := by
   have hkeep : ∀ q, C.E q (cgpScaleTag P.toLocalChartFamily P.zero) = C.g₁ q (cgpScaleTag
@@ -818,8 +722,6 @@ theorem scale_pos (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (p : X) :
   have hx := gafScale_exit_GAF8 P.toLocalChartFamily P.zero hc01 C.g₁ C.E C.stage_error_lt.1 hkeep p
   exact hx.2
 
-/-- **Inactive slots are identity stages** (draft 59 §3.5): an `inactive` slot has smoothing map
-`id`, so `Ψ_j = adjustmentMap Q_j π_{Q_j} ψ_j = id`. -/
 theorem inactive_stage_id (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
     (∀ h, C.slot 0 = .inactive h → C.Ψ₁ = id) ∧ (∀ h, C.slot 1 = .inactive h → C.Ψ₂ = id) ∧
     ∀ h, C.slot 2 = .inactive h → C.Ψ₃ = id := by
@@ -831,8 +733,6 @@ theorem inactive_stage_id (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
   · rw [Gaf02Chain.Ψ₃, hs]
     exact adjustmentMap_starProjection_eq_id_GAF8 _ _
 
-/-- **Empty families give identity stages** (draft 59 §3.5): the actual cutoff `ψ_j` vanishes
-identically on an empty circle / edge / slim family, so `Ψ_j = id` whatever the slot. -/
 theorem empty_family_stage_id (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
     (P.circle.centres = ∅ → C.Ψ₁ = id) ∧ (P.edge.centres = ∅ → C.Ψ₂ = id) ∧
     (P.slim.centres = ∅ → C.Ψ₃ = id) :=
@@ -840,8 +740,6 @@ theorem empty_family_stage_id (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
     fun h => adjustmentMap_eq_id_of_cutoff_GAF8 _ _ ((gafStage_cutoff_empty_GAF8 P).2.1 h),
     fun h => adjustmentMap_eq_id_of_cutoff_GAF8 _ _ ((gafStage_cutoff_empty_GAF8 P).2.2 h)⟩
 
-/-- **Off the closed support the stage is the identity nearby** (CFS31: no global smooth ambient
-extension is needed). -/
 theorem stage_id_off_support (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (z : BlockSpace (fun _ : CGPTag
     P.toLocalChartFamily P.zero => ℝ²)) :
     (z ∉ tsupport (markerLocalitySourceCutoff lc87EdgeTransition (fun j => ρ j.1) (gafCircleVector
@@ -853,9 +751,6 @@ theorem stage_id_off_support (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (z : BlockSpa
     fun h => adjustmentMap_eventuallyEq_id_GAF5 _ _ h,
     fun h => adjustmentMap_eventuallyEq_id_GAF5 _ _ h⟩
 
-/-- **Stage inputs lie in the stage tubes** (CFS16 at the chain's prefixes): if the stage input
-`g_{j−1} p` (`g₀ = 𝓔⁰`) lies in the closed support of `ψ_j`, then `x = π_j 𝓔⁰ p` is in the stage
-cloud `S_j` and `π_j g_{j−1} p ∈ B(x, Σ_j ρ(sel_j x))`, a ball on which `a_j` is controlled. -/
 theorem stage_input_mem_tube (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (p : X) :
     (cgpGlobalMap P.toLocalChartFamily P.zero p ∈ tsupport (markerLocalitySourceCutoff
         lc87EdgeTransition (fun j => ρ j.1) (gafCircleVector P)
@@ -913,10 +808,6 @@ theorem stage_input_mem_tube (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (p : X) :
       (gafCloud_preimage_ratio_two_GAF5 P.toLocalChartFamily P.zero hΔ hΛ hsmall 2 (C.sel 2)
           (C.hsel 2)) (k5 p).le⟩
 
-/-- **CFS31 cutoff bindings at the chain's stage inputs** (draft 59 §3.2): `ψ₁` (source cutoff),
-`ψ₂` (CFS23) at `g₁`, `ψ₃` (CFS22) at `g₂`: smoothness, values in `[0, 1]`, the plateau, the closed
-support localizing the original point, and `‖Dψ_j‖ ≤ b_cut/ρ` along `[𝓔⁰ p, g_{j−1} p]` (with a
-positive scale for `ψ₂`); the prior errors and (ZM) used are the chain's own. -/
 theorem cutoff_bindings (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
     (ContDiff ℝ ∞ (markerLocalitySourceCutoff lc87EdgeTransition (fun j => ρ j.1) (gafCircleVector
         P)
@@ -979,10 +870,6 @@ theorem cutoff_bindings (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
     gaf02_stageThree_cutoff P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 _ hpert₂
       (gaf02_familyZM_GAF7 P _ k14).2⟩
 
-/-- **GAF02 CORE on the chain object** (draft 59 §3.3): the analytic core of `C.E` (smoothness,
-strict value and derivative errors, small markers, (AM0) at every prefix and on `[𝓔⁰ p, E p]`)
-together with the scale exit `s = ℓ_ρ(E) = ℓ_ρ(g₁)`, `|s − ρ| < c₀ρ`, `s > 0`, and the kept earlier
-blocks; every conclusion is about the object's own `E`. -/
 theorem core (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
     ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) ∞ C.g₁ ∧
     ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) ∞ C.g₂ ∧

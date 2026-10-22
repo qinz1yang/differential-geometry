@@ -1,28 +1,15 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryNoncollapsePrefix.Basic
 
-/-!
-S-CH11-FIX6 patched-at-path（astra `History/HistoryParabolicBallPrefixTransport` 的 elaboration 修补；
-下游 `PreparedSpatialBirthVolumeOrReserve` / `PreparedSpatialReserveTransport` /
-`PreparedSpatialPhysicalVolumeOrReserve` 有 `open private … from` 本路径）。陈述 / 证明思路逐字不变：
-(a) `controlled_ball_of_samePresentation` 里 `let B : BackwardPointTrace … where …`
-    → 结构实例 `:= { point := fun … , endpoint_eq := …, crossing := fun … }`（design-C11-S6 §3.1(a)）；
-(b) 同一证明里 `hxK` 的 `rw [← hmetric (L.activeStage t) …]` 前加 `change`（K/L 的 `activeStage`
-    只 defeq，motive 不良；§3.1(b)）；
-(c) 6 处 `rw [congrArg Fin.val (H.restrict_activeStage a s/t)]; exact hf/hl`（`Fin.castLE` 的 val 与目标
-    非 syntactic 一致）→ `exact (congrArg Fin.val …).trans_le (Fin.le_def.mp hf)` /
-    `exact (Fin.le_def.mp hl).trans_eq (congrArg Fin.val …).symm`。
--/
-
 set_option autoImplicit false
 noncomputable section
 
 open Set
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.GeneralFlow
+namespace DifferentialGeometry.RicciFlow.Surgery
 
 universe u
 
@@ -36,7 +23,7 @@ open private regularCrossing_iff_of_samePresentation
 
 private theorem regularCrossing_iff_of_samePresentation_heq
     {P Q P' Q' : OrientedThreeStage.{u}} {a s a' s' : ℝ}
-    {E : MetricCutCapEvent P Q a s} {F : MetricCutCapEvent P' Q' a' s'}
+    {E : Topology.MetricCutCapEvent P Q a s} {F : Topology.MetricCutCapEvent P' Q' a' s'}
     (R : E.SamePresentation F)
     {p : P.Carrier} {q : Q.Carrier} {p' : P'.Carrier} {q' : Q'.Carrier}
     (hp : HEq p p') (hq : HEq q q') :
@@ -289,4 +276,4 @@ private theorem controlled_ball_iff_of_prefix
   · intro hball
     exact extended_restricted_controlled_ball J a tR pR q hRq (hpres.mpr hball)
 
-end GC.GeneralFlow
+end DifferentialGeometry.RicciFlow.Surgery

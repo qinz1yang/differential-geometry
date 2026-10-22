@@ -12,10 +12,10 @@ noncomputable section
 open Set Manifold
 open DifferentialGeometry.Topology
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 
 universe u
 variable {P : OrientedThreeStage.{u}} {a s : ℝ} {G : P.IncomingSlab a s}
@@ -304,18 +304,17 @@ theorem TerminalLimitMetric.exists_disjoint_spherical_region_with_boundary_atlas
     obtain ⟨i, hi, q, hq⟩ := mem_iUnion₂.mp (hfrontier ▸ hx)
     exact mem_iUnion.mpr ⟨⟨i, hi⟩, q, hq⟩
 
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 
 noncomputable section
 
 open Set Manifold
 open DifferentialGeometry.Topology
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 
 universe u
 
@@ -448,10 +447,9 @@ theorem TerminalLimitMetric.exists_connected_spherical_region
   obtain ⟨hlevel, hsmooth, hscalar, hclose, hsource, _⟩ := hnecks i (hb'sub hi)
   exact ⟨hlevel, hsmooth, hscalar, hclose, hsource⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 
-
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 
 universe u
 variable {P : OrientedThreeStage.{u}} {a s : ℝ} {G : P.IncomingSlab a s}
@@ -560,7 +558,6 @@ theorem exists_uniform_disjoint_spherical_region_with_low_anchors_of_le :
     obtain ⟨hside', hinside'⟩ := hcollars ⟨i, hib⟩ hia r σ hsrc hside hinside
     exact ⟨hl, hembed, hband, hclose, hdomain, r, σ, hr, hr1, hσ, hsrc, hside', hinside'⟩
 
-
 theorem TerminalLimitMetric.exists_disjoint_spherical_region_with_low_anchors_of_le
     (L : G.TerminalLimitMetric) :
     ∃ η : ℝ, 0 < η ∧ ∀ δ : ℝ, 0 < δ → δ ≤ η →
@@ -641,8 +638,6 @@ theorem TerminalLimitMetric.exists_disjoint_spherical_region_with_low_anchors
   exact ⟨C2, q, hC2, hq, fun A y hA hqA hyA hnoncompact =>
     hregion A A y hA le_rfl hqA hyA hnoncompact⟩
 
-
-
 theorem exists_uniform_disjoint_spherical_region_with_scalar_gap :
     ∃ η : ℝ, 0 < η ∧ ∀ δ : ℝ, 0 < δ → δ ≤ η →
       ∃ C2 : ℝ, 1 ≤ C2 ∧ ∀ C : ℝ, 1 ≤ C → ∀ (P : OrientedThreeStage.{u}) (a s : ℝ)
@@ -701,4 +696,4 @@ theorem exists_uniform_disjoint_spherical_region_with_scalar_gap :
   have hmul := mul_le_mul_of_nonneg_left hzA (zero_le_one.trans hC)
   exact hmul.trans_lt (lt_trans (by linarith : C * A < 2 * (C * A)) (hfrontscalar w hw))
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab

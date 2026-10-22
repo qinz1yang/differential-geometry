@@ -5,9 +5,9 @@ noncomputable section
 open Bundle Manifold Set
 open scoped Topology Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
@@ -21,7 +21,6 @@ theorem metricPathELength_add (g : SmoothRiemannianMetric I3 M)
       metricPathELength g gamma a b := by
   let : RiemannianBundle (fun x : M => TangentSpace I3 x) := ⟨g.toRiemannianMetric⟩
   exact Manifold.pathELength_add has hsb
-
 
 theorem collar_return_length_lower (C : CylinderReference)
     (g : ℝ → SmoothRiemannianMetric I3 M) (F : PartialDiffeomorph IC I3 Cylinder M ∞)
@@ -97,4 +96,4 @@ theorem exists_fixed_collar_shortening_constants :
       ENNReal.ofReal_le_ofReal hcost
     _ ≤ _ := collar_return_length_lower C g F cmp hmetric heps heps1 hzero hsource hgamma hU hstart hend hs
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

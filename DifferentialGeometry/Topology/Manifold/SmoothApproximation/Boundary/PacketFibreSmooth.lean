@@ -1,24 +1,6 @@
 import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.PacketFibreBinding
 import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.LFR04
 
-/-!
-# LFR05: smooth type of the source fibre with boundary
-
-Blueprint LFR05 (`master207A.tex`, label `prop:collapse-finite-packet-consumer`), fibre clause in
-the smooth category, for fibres with boundary (side boundary `{β = 0}`):
-
-* `lfr05_nonempty_smooth_diffeomorph` — for `3 ≤ r` (the blueprint's hypothesis), a compact fibre
-  `Hf` that is `C^{r-1}` diffeomorphic to the model fibre `{φ ∘ F (0, ·) = 0, β ∘ F (0, ·) ≥ 0}` is
-  SMOOTHLY diffeomorphic to the entire source fibre `{φ ∘ f = 0, β ∘ f ≥ 0}` (both with lane
-  SUB-BDY's manifold-with-boundary structure). Proof: the `C^{r-1}` fibre diffeomorphism
-  (`lfr05_nonempty_diffeomorph_fibre_type`) and LFR04 with boundary
-  (`nonempty_diffeomorph_of_diffeomorph_boundary`, `2 ≤ r - 1`). This removes the hypothesis
-  `∂Hf = ∅` of `lfr05_nonempty_smooth_diffeomorph_of_boundary_eq_empty`.
-* consumer `lfr05_nonempty_smooth_diffeomorph_model_fibre` — the source fibre is smoothly
-  diffeomorphic to the model fibre itself (`Hf` = the model fibre, compact because it lies in the
-  compact set `Q`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -35,7 +17,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G] [FiniteDimensional ℝ G]
   {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
 
-/-- **LFR05, smooth fibre type (fibres with boundary, `3 ≤ r`).** -/
 theorem lfr05_nonempty_smooth_diffeomorph
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
     [T2Space M] [SigmaCompactSpace M]
@@ -83,8 +64,6 @@ theorem lfr05_nonempty_smooth_diffeomorph
     htrans htransb hQ hencl henc ψ
   exact nonempty_diffeomorph_of_diffeomorph_boundary (n := d) (k := r - 1) (by omega) e
 
-/-- **Consumer: the source fibre has the smooth type of the model fibre** (`3 ≤ r`, fibres with
-boundary allowed). -/
 theorem lfr05_nonempty_smooth_diffeomorph_model_fibre
     {M : Type} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
     [T2Space M] [SigmaCompactSpace M]

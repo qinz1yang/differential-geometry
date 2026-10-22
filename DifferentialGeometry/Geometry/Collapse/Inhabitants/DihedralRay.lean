@@ -1,20 +1,13 @@
 import DifferentialGeometry.Geometry.Collapse.Inhabitants.DihedralAxis
 import DifferentialGeometry.Geometry.Metric.Approximation.RayZeroRank
 
-/-!
-Both real tips of the thin projective-sum metric have actual endpoint half-ray approximations.
-The sphere scale and long axis are selected internally from the common distortion bound.
-The original finite rank tolerances then give two genuine rank-zero points in the same metric;
-this does not assert a selected zero-model family or its smooth model-chart obligations.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Metric Set Manifold
 open DifferentialGeometry DifferentialGeometry.Topology
-open GC.Endpoint GC.Geometry.SphericalProduct GC.MetricGeometry
+open DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.SphericalProduct DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -54,7 +47,7 @@ theorem exists_dihedralTips_rayApprox_scale (δ : ℝ) (hδ : 0 < δ) (hδ1 : δ
         (add_nonneg (abs_nonneg _) (mul_nonneg hε.le hD))).mp hi⟩
   have pointAxis (t : ℝ) (ht : 0 ≤ t) (htL : t ≤ L) :
       dihedralAxis.{u} L (dihedralProjection
-        (sphereCylinderRechartDiffeomorph (GC.GraphManifold.Assembly.northPole, t / (2 * L)))) =
+        (sphereCylinderRechartDiffeomorph (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.northPole, t / (2 * L)))) =
       t := by
     rw [dihedralAxis_projection, sphereCylinderRechartDiffeomorph.symm_apply_apply]
     have hL2 : 0 < 2 * L := mul_pos (by norm_num) hL
@@ -116,7 +109,7 @@ theorem exists_dihedralTips_rayApprox_scale (δ : ℝ) (hδ : 0 < δ) (hδ1 : δ
           · change L - y.val ≤ L
             linarith
         let q := dihedralProjection (sphereCylinderRechartDiffeomorph
-          (GC.GraphManifold.Assembly.northPole, t / (2 * L)))
+          (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.northPole, t / (2 * L)))
         have hqaxis : dihedralAxis L q = t := pointAxis t ht0 htL
         have hfq : f b q = y.val := by
           cases b

@@ -4,9 +4,9 @@ set_option autoImplicit false
 noncomputable section
 open Set Bundle Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Perelman
 open scoped ContDiff Manifold Topology NNReal
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 variable {E H M : Type*}
   [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -75,4 +75,4 @@ theorem lRampAct_slab_of_compact_chart
       ⟨htime r hr, hpoint⟩
     rw [Real.norm_eq_abs] at hb
     exact hb.trans (le_max_left Cs0 0)
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

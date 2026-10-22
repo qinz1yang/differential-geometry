@@ -1,34 +1,12 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreMove
 
-/-!
-# BCG06, G3 (part 1): the all-level flow of the moving level on `W°` (lane BCG6-Kb, review 65 M3)
-
-Review 65 (D65-4) asked for the parametrized comparison `G_t ∘ Φ_t = F` at ALL levels (the
-G2 delivery transported only the `40`-level and recovered the two sides by connectedness). Here
-the moving level `G_τ = level_b + τ Q` (`coreLevelT_BCG6K`, `Q` the strip correction) is followed
-by the flow of a time-dependent field `V` with `∂_t G_{s(t)} + dG_{s(t)}(V_t) = 0` everywhere
-(`s = Real.smoothTransition`), so `G_{s(t)} ∘ Φ_t = level_b` at every point of `W°`.
-
-* `exists_allLevels_timeLift_BCG6K` (generic): `dΨ (1, V) = 0` everywhere from regularity of the
-  slices on a compact `S` and time-independence off `S`;
-* `flow_preserves_of_timeLift_BCG6K` (generic): the flow keeps `Ψ`;
-* `mfderiv_coreLevelT_ne_zero_of_mem_closedStrip_BCG6K`: every `G_τ`, `τ ∈ [0, 1]`, is regular
-  on the closed strip `K = e{37.5 ≤ z ≤ 42.5} ∩ {38.5 ≤ η_b ≤ 41.5}` ⊇ `tsupport Q` at every
-  level (condition (R) `80 ε∂ + 1.02 c₃ < 1`);
-* `exists_coreLevel_flow_interior_BCG6K`: on `W° = W.pieceInterior ⊤` (interior atlas) a jointly
-  smooth family `Φ t` of diffeomorphisms, `Φ 0 = id`, identity off a compact set in
-  `band ∩ {38 < η_b < 42}`, with `G_{s(t)} ∘ Φ t = level_b`.
-
-No new structure, no named hypothesis.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Filter Bundle
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold
   DifferentialGeometry.Analysis DifferentialGeometry.Geometry.Riemannian
   DifferentialGeometry.Topology.Manifold
 
@@ -42,13 +20,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-/-- **All-level time lift** (generic). Let `Ψ : ℝ × M → ℝ` be smooth, with every slice
-`Ψ (t, ·)` regular on a compact `S ⊆ N` (`N` open) and `Ψ` independent of time to first order
-off `S` (`dΨ (1, 0) = 0`). Then there is a jointly smooth time-dependent field `V`, vanishing off a
-compact `K ⊆ N`, with `dΨ (1, V) = 0` at EVERY point of `ℝ × M` (not only near one level): a
-partition of unity on `ℝ × M` of local time lifts (on `S`) and of `(1, 0)` (off `S`) under the
-affine constraint `{w | w.1 = 1, dΨ w = 0}`, then a spatial cutoff `χ` equal to `1` near `S`
-(`(1, χ Y₂) = (1 - χ) (1, 0) + χ Y`). The pattern is the tree's `exists_timeLift_field_Cn`. -/
 theorem exists_allLevels_timeLift_BCG6K [T2Space M] [SigmaCompactSpace M]
     {Ψ : ℝ × M → ℝ} (hΨ : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞ Ψ)
     {S : Set M} (hS : IsCompact S) {N : Set M} (hN : IsOpen N) (hSN : S ⊆ N)
@@ -136,9 +107,6 @@ theorem exists_allLevels_timeLift_BCG6K [T2Space M] [SigmaCompactSpace M]
         rw [smul_zero, zero_add]
 
 omit [FiniteDimensional ℝ E] in
-/-- **The flow of an all-level time lift keeps `Ψ`**: if `dΨ (1, V) = 0` everywhere, then
-`Ψ (t, Φ_{s,t} x) = Ψ (s, x)` for the compactly supported flow `Φ_{s,t} = finiteOrderFlow V s t`
-(clopen argument in `ℝ` with the tree's `isOpen_graph_preimage_inter_of_transport`). -/
 theorem flow_preserves_of_timeLift_BCG6K [CompleteSpace E] [T2Space M]
     [BoundarylessManifold I M]
     (V : ℝ → (x : M) → TangentSpace I x)
@@ -182,8 +150,6 @@ namespace BoundaryCollarPacket
 
 variable (P : BoundaryCollarPacket W g K A w₀ ε) {b : Fin P.cusp.count}
 
-/-- **Regularity of every moving level on the closed strip `K`** (`τ ∈ [0, 1]`, condition (R)):
-the support of the correction carries no critical point of any `G_τ`, at any level. -/
 theorem mfderiv_coreLevelT_ne_zero_of_mem_closedStrip_BCG6K (hε : ε ≤ 1 / 1000)
     {u : W.Carrier → ℝ} (hu : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ u) {εd c₃ : ℝ} (hc₃ : 0 ≤ c₃)
     (hR : 80 * εd + 102 / 100 * c₃ < 1)
@@ -279,10 +245,6 @@ namespace BoundaryCollarPacket
 
 variable {P : BoundaryCollarPacket W g K A w₀ ε} {b : Fin P.cusp.count}
 
-/-- **The all-level flow of the moving level on `W°`** (review 65 M3, the form
-`G_t ∘ Φ_t = F`): a jointly smooth family of diffeomorphisms `Φ t` of `W°`, `Φ 0 = id`, the
-identity off a compact set inside `band ∩ {38 < η_b < 42}`, with
-`G_{s(t)} ∘ Φ t = level_b` at EVERY point (all levels), `s = Real.smoothTransition`. -/
 theorem exists_coreLevel_flow_interior_BCG6K (hε : ε ≤ 1 / 1000) {u : W.Carrier → ℝ}
     (hu : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ u) {εd c₃ : ℝ} (hc₃ : 0 ≤ c₃)
     (hR : 80 * εd + 102 / 100 * c₃ < 1)

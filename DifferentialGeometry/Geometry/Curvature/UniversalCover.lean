@@ -5,8 +5,6 @@ import DifferentialGeometry.Topology.Covering.Smooth.LocalDiffeomorph
 import DifferentialGeometry.Geometry.Metric.Pullback.Local
 import DifferentialGeometry.Geometry.Metric.Basic
 
-
-
 noncomputable section
 open Bundle Manifold
 open scoped Manifold ContDiff

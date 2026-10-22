@@ -7,7 +7,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Filter
 open DifferentialGeometry.Geometry.Curvature
@@ -74,6 +74,6 @@ theorem ancientKappaSurface_roundScaling
   exact ancientSurfaceFlow_roundScaling_of_spatially_constant F.S F.isSolution hdim
     hpositive (fun t ht => (hrigid t ht).2)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

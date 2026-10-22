@@ -13,9 +13,6 @@ open scoped ContDiff
 
 namespace DifferentialGeometry.Analysis
 
-/-- A single derivative constant suffices to interpolate monotone heights at any
-strictly increasing cofinal sequence of real knots. The interpolation is constant
-on a neighborhood of each knot. -/
 theorem exists_uniform_smooth_monotone_interpolation :
     ∃ D : ℝ, 0 < D ∧ ∀ (a b : ℕ → ℝ),
       StrictMono a → Tendsto a atTop atTop → Monotone b →
@@ -133,8 +130,6 @@ theorem exists_uniform_smooth_monotone_interpolation :
         rw [hwidth, div_div_eq_mul_div]
         ring
 
-/-- A point beyond a specified knot belongs to a later consecutive interval of
-a nondecreasing cofinal sequence of real knots. -/
 theorem exists_mem_Ico_of_tendsto_atTop {a : ℕ → ℝ} (ha : Monotone a)
     (hato : Tendsto a atTop atTop) (N : ℕ) {x : ℝ} (hx : a N ≤ x) :
     ∃ n : ℕ, N ≤ n ∧ x ∈ Ico (a n) (a (n + 1)) := by
@@ -158,8 +153,6 @@ theorem exists_mem_Ico_of_tendsto_atTop {a : ℕ → ℝ} (ha : Monotone a)
     exact (not_lt_of_ge ((ha hnN).trans hx)) hxn
   exact ⟨n, hNn, hnx, hxn⟩
 
-/-- Bounds tending to zero on all sufficiently late consecutive knot intervals
-force the function itself to tend to zero. -/
 theorem tendsto_zero_of_eventual_interval_bounds {a : ℕ → ℝ} (ha : Monotone a)
     (hato : Tendsto a atTop atTop) {u : ℕ → ℝ} (hu : Tendsto u atTop (𝓝 0))
     {f : ℝ → ℝ}
@@ -173,9 +166,6 @@ theorem tendsto_zero_of_eventual_interval_bounds {a : ℕ → ℝ} (ha : Monoton
   have hfx : |f x| < ε := ((hN n hNn).2 x ⟨hn.1, hn.2.le⟩).trans_lt (hN n hNn).1
   simpa only [dist_zero_right, Real.norm_eq_abs] using hfx
 
-/-- Interpolate the prescribed heights at the same positive times, with plateaus
-near the joining times and a vanishing logarithmic speed. The numerical slopes
-in logarithmic time, rather than derivatives of an assumed interpolant, are inputs. -/
 theorem exists_slow_log_interpolation
     (T b : ℕ → ℝ) (hpos : ∀ n, 0 < T n)
     (hT : StrictMono T) (hTinf : Tendsto T atTop atTop)

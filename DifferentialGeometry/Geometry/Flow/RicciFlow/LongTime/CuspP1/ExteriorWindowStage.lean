@@ -1,17 +1,12 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.ExteriorWindowBuild
 
-/-!
-# CP1-D7 (5): the active stage is locally constant away from surgery times
--/
-
 set_option autoImplicit false
 noncomputable section
 open Set Metric DifferentialGeometry DifferentialGeometry.Topology
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology GC.LongTime
-namespace GC.LongTime.CuspP1
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-/-- `τ` is not the time of any event of any history of the tower -/
 def NonSurgeryTime_CPD7 {P : OrientedThreeStage.{u}} {g : P.Metric} (T : ObservationTower P g)
     (τ : ℝ) : Prop :=
   ∀ (N : ℕ) (k : Fin ((T.history N).eventCount + 1)), (T.history N).time k ≠ τ
@@ -46,8 +41,6 @@ theorem exists_const_activeStage_CPD7 (H : ObservedHistory.{u}) {τ : ℝ} (h0 :
     constructor <;> linarith
   exact le_antisymm (H.le_activeStage ⟨τ, h0, h1⟩ j' hjτ) (H.le_activeStage ⟨t, h0', h1'⟩ j hjt)
 
-
-/-- the active stage is right-continuous: it is constant on `[τ, τ + δ)` (event times allowed) -/
 theorem exists_right_const_activeStage_CPD7 (H : ObservedHistory.{u}) {τ : ℝ} (h0 : 0 ≤ τ)
     (h1 : τ ≤ H.horizon) :
     ∃ δ : ℝ, 0 < δ ∧ ∀ (t : ℝ) (h0' : 0 ≤ t) (h1' : t ≤ H.horizon), τ ≤ t → t < τ + δ →
@@ -79,4 +72,4 @@ theorem exists_right_const_activeStage_CPD7 (H : ObservedHistory.{u}) {τ : ℝ}
       exact hemp ⟨_, ⟨_, rfl⟩, hcon⟩
     · exact H.activeStage_mono (a := ⟨τ, h0, h1⟩) (b := ⟨t, h0', h1'⟩) hτt
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

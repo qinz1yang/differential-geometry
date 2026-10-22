@@ -15,12 +15,11 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Harn
 import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.Positivity
 import DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature
 
-
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian
@@ -44,9 +43,7 @@ local instance terminalTrichotomyC1 : IsManifold I 1 F.M :=
 local instance terminalTrichotomyT2 : T2Space F.M := F.t2
 local instance terminalTrichotomySigma : SigmaCompactSpace F.M := F.sigmaCompact
 
-
 local instance terminalTrichotomyInhabited : Inhabited F.M := ⟨F.basepoint⟩
-
 
 local instance terminalTrichotomyLocallyPathConnected :
     LocallyPathConnectedSpace F.M := by
@@ -54,12 +51,9 @@ local instance terminalTrichotomyLocallyPathConnected :
     I.toHomeomorph.isOpenEmbedding.locallyPathConnectedSpace
   exact ChartedSpace.locallyPathConnectedSpace H F.M
 
-
 local instance terminalTrichotomySemilocallySimplyConnected :
     SemilocallySimplyConnectedSpace F.M :=
   manifold_semilocallySimplyConnectedSpace (I := I) (M := F.M)
-
-
 
 section TerminalNullPlaneDichotomy
 
@@ -404,6 +398,6 @@ theorem klim_terminal_curvature_trichotomy {kappa : ℝ} (hK : KLim (I := I) kap
       F.S F.isSolution hdim hK.carrier_eq hK.regular_eq hR hnotflat x hzero
   exact Or.inr (Or.inr (terminal_surface_product_of_rank_one_on_interval F hK hdim hs hrank))
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

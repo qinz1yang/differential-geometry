@@ -20,7 +20,7 @@ open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 
@@ -144,7 +144,7 @@ theorem standard_curvature_derivative_bounds_of_terminal_scalar_bound
   · exact pow_pos (Real.sqrt_pos.mpr (half_pos htau)) _
   · exact pow_le_pow_left₀ (Real.sqrt_nonneg _) (Real.sqrt_le_sqrt hs_a) _
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 end
 
 set_option autoImplicit false
@@ -152,10 +152,10 @@ noncomputable section
 open Set Filter Bundle Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 private local instance : NeZero (Module.finrank ℝ E3) := ⟨by simp⟩
 
@@ -225,7 +225,7 @@ theorem standard_injectivity_radius_lower_of_terminal_scalar_bound
   exact hasInjRadiusAt_of_expMap_injOn (S.pointedFlow.atTime t) y (mul_pos hiota hrho)
     (hinj E3 (S.metric t) (S.complete t ht) y rho hrho hcurv hvol')
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 end
 
 set_option autoImplicit false
@@ -234,7 +234,7 @@ open Set Filter Bundle Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
@@ -385,5 +385,5 @@ theorem exists_standard_terminal_pointed_convergence_within_radius
       filter_upwards [eventually_ge_atTop N] with k hk
       exact fun x hx v => (hN k hk x hx v).2
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 end

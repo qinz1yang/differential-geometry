@@ -2,19 +2,9 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.DefectJetsLand
 
 set_option autoImplicit false
 
-/-!
-# CH12-S82 / G2: the Landau chain with an explicit, `d`-independent threshold
-
-`landau_small_all_S67` has the quantifier order `∀ d … ∃ η₀`; the `hWB` shape needs `η₀` BEFORE the
-window data `(t, U, f, S')`.  The constants of the chain of S67 are explicit
-(`D₀ = 1`, `D_{j+1} = C (√(D_j B) + D_j)`), so we restate it with the closed formula
-`landauEta_S82 C B η N` (depends only on `C B η N`).
--/
-
 noncomputable section
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-/-- the constants `D_j` of the Landau chain. -/
 def landauD_S82 (C B : ℝ) : ℕ → ℝ
   | 0 => 1
   | j + 1 => C * (Real.sqrt (landauD_S82 C B j * B) + landauD_S82 C B j)
@@ -28,7 +18,6 @@ theorem one_le_landauD_S82 {C B : ℝ} (hC : 1 ≤ C) : ∀ j, 1 ≤ landauD_S82
     simp only [landauD_S82]
     nlinarith
 
-/-- the explicit threshold. -/
 def landauEta_S82 (C B η : ℝ) (N : ℕ) : ℝ :=
   min 1 ((η / ∑ j ∈ Finset.range (N + 1), landauD_S82 C B j) ^ (2 ^ N))
 
@@ -97,7 +86,6 @@ theorem landauEta_pos_S82 {C B : ℝ} (hC : 1 ≤ C) {η : ℝ} (hη : 0 < η) (
       ⟨0, by simp⟩
   exact lt_min one_pos (pow_pos (div_pos hη hs) _)
 
-/-- **uniform Landau chain**: threshold `landauEta_S82 C B η N` independent of `d, R, K`. -/
 theorem landau_small_uniform_S82 (d : ℕ → ℝ → M → ℝ) (R : Set ℝ) (hR : ∀ r ∈ R, 0 < r)
     (K : ℕ → Set M) (hKm : ∀ j, K (j + 1) ⊆ K j) (N : ℕ) {C B : ℝ} (hC : 1 ≤ C) (hB : 1 ≤ B)
     (hstep : ∀ j, j < N → ∀ r ∈ R, ∀ α β : ℝ, 0 ≤ α → 0 ≤ β →
@@ -139,4 +127,4 @@ theorem landau_small_uniform_S82 (d : ℕ → ℝ → M → ℝ) (R : Set ℝ) (
         exact mul_le_mul hDj (hexp.trans hpow) (by positivity) hDmpos.le
     _ = η * r := by field_simp
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

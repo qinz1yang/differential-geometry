@@ -3,23 +3,18 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Carrier
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FibreCoordinate
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CliffordReversal
 
-/-!
-The signed torus collar inherits a smooth orientation from the original two half collars.
-Boundary reversal identifies their induced orientations after reflection of the normal coordinate.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Topology TopologicalSpace
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
-open DifferentialGeometry.Topology.Manifold GC.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Topology.ThreeManifold.Seifert
 open scoped Manifold ContDiff
 
 universe u
 
-namespace GC.GraphManifold.TorusPairing
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.TorusPairing
 
 def surgeryHalfDomain : Opens (Torus × EuclideanHalfSpace 1) :=
   ⟨halfCollarSource, by
@@ -515,4 +510,4 @@ theorem surgerySignedOrientation_map (P : TorusPairing C)
       ⟨P.surgerySeamInverseCoordinates j x, P.surgerySeamInverseCoordinates_mem j hx⟩ :=
   (P.exists_surgerySignedOrientation hd j).choose_spec x hx
 
-end GC.GraphManifold.TorusPairing
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.TorusPairing

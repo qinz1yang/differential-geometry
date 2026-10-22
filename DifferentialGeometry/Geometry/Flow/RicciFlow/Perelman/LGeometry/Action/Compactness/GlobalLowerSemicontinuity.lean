@@ -6,7 +6,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle Filter Function MeasureTheory Set
 open scoped ContDiff Manifold Topology Interval
@@ -227,4 +227,4 @@ theorem lAction_liminf
     hsrc hrep hreg]
   exact hchart
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

@@ -9,17 +9,14 @@ open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Coll
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology Set Filter
-open Manifold GC.LongTime DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry.RicciFlow.Surgery.Topology Set Filter
+open Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff ENNReal Topology
 universe u
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-/-- **(G2, hLow)** Uniform lower sectional bound `-1/c₀²` on `B_ḡ(φ y, c₀)` for `y ∈ B(x_i, n)`,
-from the C² buffer error and the universal curvature perturbation bound; `hC0` is the C⁰
-comparison (frozen shape, supplied by S40's S2). -/
 theorem hLow_S41 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {K : ℕ} (B : BufferedPersistentCores F K)
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ} (B : BufferedPersistentCores F K)
     (hC0 : ∃ T₀ : ℝ, ∀ t (ht : B.start ≤ t), T₀ ≤ t → ∀ i : Fin B.count,
       ∀ y ∈ riemannianBallOf (B.model i).metric (B.model i).basepoint (B.accuracy t)⁻¹,
       ∀ x ∈ riemannianClosedBallOf (B.model i).metric y 4, ∀ v : TangentSpace (𝓡 3) x,
@@ -61,7 +58,6 @@ theorem hLow_S41 {P : OrientedThreeStage.{u}} {g : P.Metric}
   have hk : 2 ≤ max K ⌈(B.accuracy t)⁻¹⌉₊ := hceil.trans (le_max_right _ _)
   have hyd : y ∈ B.domain i t := B.buffer_domain i t ht
     (riemannianBallOf_mono _ _ (by linarith) hy)
-  -- first exit
   have hsource : riemannianClosedBallOf (B.model i).metric y 4 ⊆ (B.domain i t : Set _) := by
     intro z hz
     apply B.buffer_domain i t ht
@@ -107,7 +103,6 @@ theorem hLow_S41 {P : OrientedThreeStage.{u}} {g : P.Metric}
       ext a b
       simp only [localPullInner_apply, scaleMetric_inner, smul_apply, smul_eq_mul])
     z hz2 hk
-  -- reference norm bound
   have hsec : ∀ a b : TangentSpace (𝓡 3) z,
       metricRm04StandardAt (B.model i).metric z a b b a =
         -(1 / 4 : ℝ) * ((B.model i).metric.inner z a a * (B.model i).metric.inner z b b -
@@ -134,11 +129,10 @@ theorem hLow_S41 {P : OrientedThreeStage.{u}} {g : P.Metric}
     rw [h0] at hbd
     have := Real.sqrt_le_left (hCpos i).le |>.mp hbd
     exact this
-  have hsecq := DifferentialGeometry.PDE.RicciFlow.sectionalBoundedBelowAt_neg_sqrt_of_normSq0S_le
+  have hsecq := DifferentialGeometry.RicciFlow.sectionalBoundedBelowAt_neg_sqrt_of_normSq0S_le
     (I := 𝓡 3) q' z hbd'
   rw [Real.sqrt_sq (hCpos i).le] at hsecq
   refine ((hiff _).mp hsecq).mono ?_
-  -- `Cs ≤ (c₀²)⁻¹`
   have hc0 : 0 < min 1 (1 / Cs) := lt_min one_pos (by positivity)
   have hc1' : min 1 (1 / Cs) ≤ 1 := min_le_left _ _
   have hc2 : min 1 (1 / Cs) ≤ 1 / Cs := min_le_right _ _
@@ -148,4 +142,4 @@ theorem hLow_S41 {P : OrientedThreeStage.{u}} {g : P.Metric}
     simpa [one_div] using hsq
   linarith [hCle i]
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

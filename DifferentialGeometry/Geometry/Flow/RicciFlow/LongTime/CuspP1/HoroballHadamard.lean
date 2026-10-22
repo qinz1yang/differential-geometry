@@ -4,7 +4,7 @@ set_option autoImplicit false
 noncomputable section
 open Set Function Bundle
 open scoped Manifold ContDiff Topology
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Riemannian
   DifferentialGeometry.Geometry.Riemannian.Exponential
@@ -24,10 +24,6 @@ variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
 
-/-- **Hadamard: no null-homotopic geodesic loops** (frozen CP1-F3, step 1).  On a complete connected
-manifold with `⟪R(v,Y)Y,v⟫ ≤ 0`, a geodesic `c` on `(-a,a)`, continuous on `[-a,a]`, with
-`c a = c (-a)` and whose reparametrised loop `P : [0,1] → M`, `P s = c(-a+2as)`, is null-homotopic
-rel endpoints, is constant on `[-a,a]`. -/
 theorem geodesic_loop_const_of_nullhomotopic_CPF3 [ConnectedSpace M]
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
     (hR : ∀ (x : M) (v Y : TangentSpace I x),
@@ -53,10 +49,9 @@ theorem geodesic_loop_const_of_nullhomotopic_CPF3 [ConnectedSpace M]
     refine hEq.of_subset_closure hcont
       (intrinsicGeodesic_continuous (I := I) g hEnorm q v).continuousOn hsub ?_
     rw [closure_Ioo (by linarith)]
-  -- the straight lift
   let z : E := (normalFrame (I := I) g q).symm v
   have hcov : IsCoveringMap (framedExpMap (I := I) g q) :=
-    GC.Geometry.framedExpMap_isCoveringMap_of_nonpos g hEnorm q hR
+    DifferentialGeometry.Geometry.framedExpMap_isCoveringMap_of_nonpos g hEnorm q hR
   have hlift : ∀ r : ℝ, framedExpMap (I := I) g q (r • z) = Γ₂ r := by
     intro r
     rw [framedExpMap_apply, map_smul]
@@ -106,4 +101,4 @@ theorem geodesic_loop_const_of_nullhomotopic_CPF3 [ConnectedSpace M]
     rw [this]; simp [hΓ₂]
   rw [hconst]
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

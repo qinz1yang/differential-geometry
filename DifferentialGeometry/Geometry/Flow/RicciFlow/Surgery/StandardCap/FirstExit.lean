@@ -14,11 +14,11 @@ open Set Function TopologicalSpace Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Metric DifferentialGeometry.Topology.ThreeManifold.Surgery DifferentialGeometry.Topology.Manifold.Attachment
 open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology ENNReal
-namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.StandardCap
 private abbrev ModelGE3 := EuclideanSpace ℝ (Fin 3)
 private abbrev ModelGIC := (𝓡 2).prod 𝓘(ℝ)
 private local instance {B : ℝ} {hB : 0 < B} : ChartedSpace ModelGE3 (InsertionQuotient hB) :=
@@ -97,7 +97,6 @@ variable (hside : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdi
 variable {A D ε : ℝ} {hA : 0 < A} {m : ℕ}
 variable (w : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, CanonicalStaticInsertionWitness (d b) A hA D m ε)
 
-
 theorem finiteFullPreparedMetric_exists_window_first_exit_distance
     (b : ModelGB) (heps : ε ≤ 1 / 2) {ρ : ℝ} (hρ : 0 < ρ) (hρD : ρ < D) :
     let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
@@ -164,4 +163,4 @@ theorem finiteFullPreparedMetric_exists_window_first_exit_distance
   rw [hr4] at hdist hdistENN
   exact ⟨τ, hτ, hstay, hfront, hdistENN, hfinite, hdist⟩
 
-end DifferentialGeometry.PDE.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.StandardCap

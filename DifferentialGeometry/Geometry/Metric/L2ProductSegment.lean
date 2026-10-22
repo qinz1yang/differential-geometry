@@ -2,30 +2,14 @@ import DifferentialGeometry.Geometry.Metric.L2Product
 import Mathlib.Analysis.Convex.StrictConvexSpace
 import Mathlib.Analysis.InnerProductSpace.Convex
 
-/-!
-# Segments of an `ℓ²` product project to affine curves in an inner-product factor (LFR11, K4)
-
-Blueprint LFR11 (A:25566–25672), proof, second paragraph: for a distance isometry
-`I : N → ℝ^j × Y` (`ℓ²` product), a (constant-speed) metric segment of `N` has an AFFINE Euclidean
-component. Here: if `c : ℝ → WithLp 2 (F × Y)` satisfies `d(c s, c s') = λ |s - s'|` on `[a, b]`
-and `F` is a real inner-product space, then `(c s).fst` is the affine interpolation of its
-endpoint values (`fst_eq_affine_of_dist_eq_mul`).
-
-Route: equality in the triangle inequality for `d = √(d_F² + d_Y²)` forces equality in both
-factor triangle inequalities and in Cauchy–Schwarz for `(d_F, d_Y)`; strict convexity of `F`
-(`sameRay_iff_norm_add`) then aligns the increments.
--/
-
 set_option autoImplicit false
 
 open Set WithLp
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 variable {F Y : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [MetricSpace Y]
 
-/-- **Kernel K4.** The Euclidean component of a constant-speed segment of an `ℓ²` product with an
-inner-product factor is affine. -/
 theorem fst_eq_affine_of_dist_eq_mul {c : ℝ → WithLp 2 (F × Y)} {a b lam : ℝ} (hab : a < b)
     (hseg : ∀ s ∈ Icc a b, ∀ s' ∈ Icc a b, dist (c s) (c s') = lam * |s - s'|)
     {s : ℝ} (hs : s ∈ Icc a b) :
@@ -35,7 +19,6 @@ theorem fst_eq_affine_of_dist_eq_mul {c : ℝ → WithLp 2 (F × Y)} {a b lam : 
   set p := c a with hp
   set q := c s with hq
   set r := c b with hr
-  -- the three distances
   have hA : dist p q = lam * (s - a) := by
     rw [hseg a ha s hs, abs_sub_comm, abs_of_nonneg (by linarith [hs.1])]
   have hB : dist q r = lam * (b - s) := by
@@ -46,7 +29,6 @@ theorem fst_eq_affine_of_dist_eq_mul {c : ℝ → WithLp 2 (F × Y)} {a b lam : 
     have h0 := dist_nonneg (x := p) (y := r)
     rw [hD] at h0
     exact nonneg_of_mul_nonneg_left h0 (by linarith)
-  -- factor distances
   set x₁ := dist p.fst q.fst with hx₁
   set x₂ := dist q.fst r.fst with hx₂
   set X := dist p.fst r.fst with hX
@@ -72,7 +54,6 @@ theorem fst_eq_affine_of_dist_eq_mul {c : ℝ → WithLp 2 (F × Y)} {a b lam : 
   rw [hAB] at hD2
   have e1 : X ^ 2 ≤ (x₁ + x₂) ^ 2 := pow_le_pow_left₀ hX0 hXle 2
   have e2 : Yd ^ 2 ≤ (y₁ + y₂) ^ 2 := pow_le_pow_left₀ hYd0 hYle 2
-  -- Cauchy–Schwarz in `ℝ²` and the triangle inequalities give equality everywhere
   have hCS : x₁ * x₂ + y₁ * y₂ ≤ A * B := by
     have hsq : (x₁ * x₂ + y₁ * y₂) ^ 2 ≤ (A * B) ^ 2 := by
       rw [mul_pow A B 2, hA2, hB2]
@@ -106,7 +87,6 @@ theorem fst_eq_affine_of_dist_eq_mul {c : ℝ → WithLp 2 (F × Y)} {a b lam : 
       rw [mul_pow x₁ B 2, mul_pow x₂ A 2, hA2, hB2]
       linear_combination (x₁ * y₂ + x₂ * y₁) * hpar
     exact (sq_eq_sq₀ (mul_nonneg hx₁0 hB0) (mul_nonneg hx₂0 hA0)).mp h1
-  -- the Euclidean increments lie on one ray
   set u := q.fst - p.fst with hu
   set w := r.fst - q.fst with hw
   have hnu : ‖u‖ = x₁ := by rw [hu, ← dist_eq_norm, dist_comm]
@@ -118,7 +98,6 @@ theorem fst_eq_affine_of_dist_eq_mul {c : ℝ → WithLp 2 (F × Y)} {a b lam : 
     have h1 := hray.norm_smul_eq
     rw [hnu, hnw] at h1
     rw [← huw, smul_add, h1, ← add_smul, hXeq]
-  -- conclusion
   by_cases hdeg : lam = 0 ∨ X = 0
   · have hx₁z : x₁ = 0 ∧ X = 0 := by
       rcases hdeg with h | h
@@ -142,7 +121,6 @@ theorem fst_eq_affine_of_dist_eq_mul {c : ℝ → WithLp 2 (F × Y)} {a b lam : 
   · push Not at hdeg
     obtain ⟨hlam0, hX0'⟩ := hdeg
     have hba : 0 < b - a := by linarith
-    -- `x₁ (A + B) = A X`, i.e. `(b - a) x₁ = (s - a) X`
     have hx₁X : (b - a) * x₁ = (s - a) * X := by
       have h1 : x₁ * (A + B) = A * X := by rw [hXeq]; linear_combination hratio
       rw [hAdef, hBdef] at h1
@@ -158,4 +136,4 @@ theorem fst_eq_affine_of_dist_eq_mul {c : ℝ → WithLp 2 (F × Y)} {a b lam : 
     rw [← hgoal]
     abel
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

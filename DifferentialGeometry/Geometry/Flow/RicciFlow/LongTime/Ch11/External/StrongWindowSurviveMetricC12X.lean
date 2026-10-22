@@ -2,23 +2,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.External.Stron
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.External.StrongWindowCommonC12X
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorAction
 
-/-!
-# `hwin` Survive: metric identification of the pulled-in tube (C12X, S16I G2)
-
-For a survivor pull-in `Sv : SpliceSurvivor_C12X D k hik` (`StrongWindowSurviveC12X`) and any
-survivor package `P` with start `Sv.first` (`StrongWindowCommonC12X`):
-
-* `metric_pre`: on the whole deep window `v ∈ [-θ, 0]` the parabolically rescaled package metric
-  pulled back by `Ψ` is the deep backward-neck metric,
-  `Ψ^*((r²)⁻¹ · gflow (t_i + r² v)) = D.metric v` on `U` (per slab by `deep_metric_on_slab`, at
-  `v = 0` by the normalized terminal neck);
-* `metric_surgery`: at the surgery time the same pullback is the output initial metric pulled back
-  through the output-stage survivor image `π_{i.succ} ∘ Ψ` (the other side of the surgery);
-* `gflow_eq_restrict_C12X`: two packages with nested starts agree after the later start (domain
-  inclusion); `metric_post`: hence after the surgery `Ψ` reads any package started at `i.succ`
-  (e.g. the window package of the Birth lane) through `inclusion ∘ Ψ`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -26,11 +9,10 @@ noncomputable section
 open Set TopologicalSpace
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- The slab of a time `τ ∈ [time a, time b)`. -/
 private theorem s16i_exists_slab (H : ObservedHistory.{u}) {a b : Fin (H.eventCount + 1)} {τ : ℝ}
     (h1 : H.time a ≤ τ) (h2 : τ < H.time b) :
     ∃ j : Fin H.eventCount, a ≤ j.castSucc ∧ j.succ ≤ b ∧ H.time j.castSucc ≤ τ ∧
@@ -66,7 +48,6 @@ private theorem s16i_exists_slab (H : ObservedHistory.{u}) {a b : Fin (H.eventCo
   · rw [heq] at hle
     linarith
 
-/-- An equal-dimensional smooth embedding of the neck buffer is a local diffeomorphism. -/
 private theorem s16i_isLocalDiffeomorph {δ : ℝ}
     {Y : Type*} [TopologicalSpace Y] [ChartedSpace ThreeSpace Y]
     {c : neckBuffer δ → Y} (hc : Manifold.IsSmoothEmbedding NeckCylinderModel ThreeModel ∞ c) :
@@ -83,7 +64,6 @@ private theorem s16i_pull_congr {δ : ℝ} {U : Opens (neckBuffer δ)}
   subst e
   rfl
 
-/-- Pulling back a pulled-back metric along `Ψ` when the composite is a chart `c` on `U`. -/
 private theorem s16i_pull_eq {δ : ℝ} (U : Opens (neckBuffer δ))
     {X : Type*} [TopologicalSpace X] [ChartedSpace ThreeSpace X] [IsManifold ThreeModel ∞ X]
     [T2Space X]
@@ -105,8 +85,6 @@ namespace ObservedHistory
 variable {H : ObservedHistory.{u}} {k : Fin (H.eventCount + 1)} {s : ℝ}
   {G : (H.stage k).IncomingSlab (H.time k) s}
 
-/-- Two survivor packages with nested starts `first ≤ first'` agree on `[time first', s)`, the
-earlier one being the restriction of the later one to the smaller survivor domain. -/
 theorem SurvivorNeckPackage_C12X.gflow_eq_restrict_C12X {first first' : Fin (H.eventCount + 1)}
     {hle : first ≤ k} {hle' : first' ≤ k} (P : H.SurvivorNeckPackage_C12X k G first hle)
     (P' : H.SurvivorNeckPackage_C12X k G first' hle') (hff : first ≤ first') {τ : ℝ}
@@ -133,8 +111,6 @@ variable {i : Fin H.eventCount} {δ : ℝ} {kk : ℕ}
   {D : IncomingBackwardNeckDeep_C12X H i neck r θ} {hik : i.succ ≤ k}
   (Sv : H.SpliceSurvivor_C12X D k hik)
 
-/-- **Pre-surgery identification.** On the whole deep window `v ∈ [-θ, 0]`, the parabolically
-rescaled package metric pulled back by `Ψ` is the deep backward-neck metric on `U`. -/
 theorem metric_pre (hscale : neck.scale = (r ^ 2)⁻¹)
     (P : H.SurvivorNeckPackage_C12X k G Sv.first Sv.hle) {v : ℝ} (hv : v ∈ Icc (-θ) 0) :
     localPullMetric (scaleMetric (r ^ 2)⁻¹ (inv_pos.mpr (pow_pos D.radius_pos 2))
@@ -178,8 +154,6 @@ theorem metric_pre (hscale : neck.scale = (r ^ 2)⁻¹)
       SmoothRiemannianMetric.restrictOpen_inner, D.terminal_metric]
     erw [localPullMetric_inner, neck.normalized_inner, hscale]
 
-/-- **Surgery time, output side.** At `time i.succ` the package metric pulled back by `Ψ` is the
-output initial metric pulled back through the output-stage survivor image `π_{i.succ} ∘ Ψ`. -/
 theorem metric_surgery (P : H.SurvivorNeckPackage_C12X k G Sv.first Sv.hle) :
     localPullMetric (P.gflow (H.time i.succ)) Sv.Ψ Sv.Ψ_diffeo =
       localPullMetric (H.initialMetric i.succ)
@@ -191,8 +165,6 @@ theorem metric_surgery (P : H.SurvivorNeckPackage_C12X k G Sv.first Sv.hle) :
     H.backwardSurvivorSlabMetric_terminal]
   exact localPullMetric_comp _ _ _ _ _ _
 
-/-- **After the surgery.** For `τ ∈ [time i.succ, s)`, `Ψ` reads any package started at
-`i.succ` (e.g. the window package) through the domain inclusion. -/
 theorem metric_post (P : H.SurvivorNeckPackage_C12X k G Sv.first Sv.hle)
     (P' : H.SurvivorNeckPackage_C12X k G i.succ hik) {τ : ℝ} (hτ : τ ∈ Ico (H.time i.succ) s) :
     localPullMetric (P.gflow τ) Sv.Ψ Sv.Ψ_diffeo =
@@ -209,6 +181,6 @@ end SpliceSurvivor_C12X
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end

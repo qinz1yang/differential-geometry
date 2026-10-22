@@ -3,39 +3,18 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.External.Stron
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.AffineHistoryParabolicBall
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.EventTimeTranslation
 
-/-!
-# Full history strong necks along an affine event prefix (C12X, S16 G4 / G3: TC)
-
-`AffineEventPrefix K J c offset (last K)` presents the native history `K` as the translated tail of
-the full history `J` (shift `c`, offset `offset`). A full neck of `K` at `(k, G, y, t)` is a full
-neck of `J` at `(stageIndex k, G translated by c, y, t + c)`:
-
-* survivor domains correspond through `AffineEventPrefix.traceEquiv` (the same points and
-  crossings; `s16d_opens_heq`), and so do the actual survivor maps (R-S16 D-6);
-* event slab metrics: `J`'s event at `eventIndex i` is the translated `K` event, whose
-  `extendedMetric` at `τ` is `K`'s at `τ - c` (`s16d_translated_terminal`);
-* the survivor flow, its `IsSolutionOn` and the depth-one `StrongNeck` are time-translated
-  (`s16d_shift_core`, `s16d_strongNeck_shift`).
-
-Main results: `AffineEventPrefix.historyStrongNeckFull_affine_C12X`,
-`AffineEventPrefix.stronglyCanonicalAtFull_affine_C12X` (witness + neck clause) and
-`AffineEventPrefix.incomingAgree_affine_C12X` (slab agreement clause).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set TopologicalSpace
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
-
-/-! ## Generic casts -/
 
 theorem s16d_opens_heq {P P' : OrientedThreeStage.{u}} (h : P' = P) {O' : Opens P'.Carrier}
     {O : Opens P.Carrier} (hmem : ∀ q : P.Carrier, s16d_castPoint h.symm q ∈ O' ↔ q ∈ O) :
@@ -81,7 +60,6 @@ theorem s16d_castSlab_metric_heq {P Q : OrientedThreeStage.{u}} {a a' s : ℝ} (
   subst ha
   rfl
 
-/-- Change the endpoint of a backward trace along an equality. -/
 def s16d_traceEndpoint {H : ObservedHistory.{u}} {first last : Fin (H.eventCount + 1)}
     {hle : first ≤ last} {p p' : (H.stage last).Carrier}
     (B : BackwardPointTrace H first last hle p) (h : p = p') :
@@ -90,9 +68,6 @@ def s16d_traceEndpoint {H : ObservedHistory.{u}} {first last : Fin (H.eventCount
   endpoint_eq := B.endpoint_eq.trans h
   crossing := B.crossing
 
-/-! ## Time translation of the analytic part -/
-
-/-- A depth-one strong neck of a time-translated solution. -/
 def s16d_strongNeck_shift {P : OrientedThreeStage.{u}} {O : Opens P.Carrier}
     {D D' : RealTimeInterval} {S : SolutionOn (I := ThreeModel) (M := O) D}
     {S' : SolutionOn (I := ThreeModel) (M := O) D'} {eps t c : ℝ} {x : O}
@@ -131,8 +106,6 @@ def s16d_strongNeck_shift {P : OrientedThreeStage.{u}} {O : Opens P.Carrier}
   · rw [key _ _ nk.Q_pos hQpos hQ]
     exact nk.comparison
 
-/-- The analytic part of a full neck (window, current slab, solution, strong neck) moves along a
-stage equality and a time translation by `c`. -/
 theorem s16d_shift_core {P P' : OrientedThreeStage.{u}} (hP : P' = P) {O : Opens P.Carrier}
     {O' : Opens P'.Carrier} (hO : HEq O' O) {a s f t c eps a' s' f' : ℝ}
     (ha : a' = a + c) (hs : s' = s + c) (hf : f' = f + c)
@@ -186,25 +159,21 @@ theorem s16d_shift_core {P P' : OrientedThreeStage.{u}} (hP : P' = P) {O : Opens
     change f + c ≤ τ + c ∧ τ + c < s + c
     exact ⟨by linarith [h.1], by linarith [h.2]⟩
 
-/-! ## Translated events -/
-
 theorem s16d_rec_heq {P : OrientedThreeStage.{u}} {T T' : Opens P.Carrier} (h : T = T')
     (m : SmoothRiemannianMetric ThreeModel T) :
     HEq (h ▸ m : SmoothRiemannianMetric ThreeModel T') m := by
   subst h
   rfl
 
-/-- A translated event has the same terminal region, and its extended metric at `τ` is the
-original one at `τ - c`. -/
 theorem s16d_translated_terminal {P Q P' Q' : OrientedThreeStage.{u}} {a s a' s' : ℝ}
     (E : RetainedCoreEvent P Q a s) (c : ℝ) {E' : RetainedCoreEvent P' Q' a' s'}
     (hP : P' = P) (hQ : Q' = Q) (ha : a' = a + c) (hs : s' = s + c)
-    (hE : HEq E' (GC.GeneralFlow.translate_retained_event E c)) (τ : ℝ) :
+    (hE : HEq E' (DifferentialGeometry.RicciFlow.Surgery.translate_retained_event E c)) (τ : ℝ) :
     HEq E'.incoming.terminalRegularOpen E.incoming.terminalRegularOpen ∧
       HEq (E'.terminal.extendedMetric τ) (E.terminal.extendedMetric (τ + -c)) := by
   subst hP hQ ha hs
   cases eq_of_heq hE
-  have hT := GC.GeneralFlow.translated_terminal_open E.incoming c
+  have hT := DifferentialGeometry.RicciFlow.Surgery.translated_terminal_open E.incoming c
   refine ⟨heq_of_eq hT, ?_⟩
   by_cases hτ : τ < s + c
   · rw [OrientedThreeStage.IncomingSlab.TerminalLimitMetric.extendedMetric_before _ hτ,
@@ -219,18 +188,17 @@ theorem s16d_translated_terminal {P Q P' Q' : OrientedThreeStage.{u}} {a s a' s'
       ↓reduceIte]
     exact s16d_rec_heq hT.symm E.terminal.metric
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
-namespace GC.GeneralFlow.AffineEventPrefix
+namespace DifferentialGeometry.RicciFlow.Surgery.AffineEventPrefix
 
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 variable {K J : RetainedCoreHistory.{u}} {c : ℝ} {offset : ℕ}
-  (A : GC.GeneralFlow.AffineEventPrefix K J c offset (Fin.last K.eventCount))
+  (A : DifferentialGeometry.RicciFlow.Surgery.AffineEventPrefix K J c offset (Fin.last K.eventCount))
 
-/-- The translated incoming slab in `J`. -/
 def s16d_slab (k : Fin (K.eventCount + 1)) {s : ℝ} (G : (K.stage k).IncomingSlab (K.time k) s) :
     (J.stage (A.stageIndex k)).IncomingSlab (J.time (A.stageIndex k)) (s + c) :=
   s16d_castSlab (A.stageIndex_stage k).symm (A.stageIndex_time k).symm (G.timeTranslate c)
@@ -248,8 +216,6 @@ theorem s16d_exists_eventIndex {first : Fin (K.eventCount + 1)} (j : Fin J.event
   change offset + (j.val - offset) = j.val
   omega
 
-/-- **TC**：a full neck of `K` at `(k, G, y, t)` is a full neck of `J` at
-`(stageIndex k, G translated, y, t + c)`. -/
 theorem historyStrongNeckFull_affine_C12X (k : Fin (K.eventCount + 1)) {s : ℝ}
     (G : (K.stage k).IncomingSlab (K.time k) s) {eps : ℝ} {y : (K.stage k).Carrier} {t : ℝ}
     (h : K.toHistory.HistoryStrongNeckFull_C12X k G eps y t) :
@@ -299,7 +265,6 @@ theorem historyStrongNeckFull_affine_C12X (k : Fin (K.eventCount + 1)) {s : ℝ}
       (heq_of_eq (K.toHistory.backwardSurvivorMap_eq_point first k hle _ hi1
         (i.castSucc_lt_succ.le.trans hi2) x B).symm))
 
-/-- Witness and neck clause (`StronglyCanonicalAtFull_C12X`) along the affine prefix. -/
 theorem stronglyCanonicalAtFull_affine_C12X (k : Fin (K.eventCount + 1)) {s : ℝ}
     (G : (K.stage k).IncomingSlab (K.time k) s) {ε ε₁ C1 C2 : ℝ} {y : (K.stage k).Carrier}
     {t : ℝ} (h : K.StronglyCanonicalAtFull_C12X k G ε ε₁ C1 C2 y t) :
@@ -314,7 +279,6 @@ theorem stronglyCanonicalAtFull_affine_C12X (k : Fin (K.eventCount + 1)) {s : �
   refine ⟨W', hW', fun ⟨n', hn'⟩ => ?_⟩
   exact A.historyStrongNeckFull_affine_C12X k G (himp (hrefl n' hn'))
 
-/-- Incoming-slab agreement clause along the affine prefix (needs the final-metric identity). -/
 theorem incomingAgree_affine_C12X
     (hfinal : ∀ t : ℝ,
       HEq (J.toHistory.stageMetric (Fin.last J.eventCount) (t + c))
@@ -331,6 +295,6 @@ theorem incomingAgree_affine_C12X
   rw [G.timeTranslate_metric, hagree (τ - c) ⟨by linarith [hτ.1], by linarith [hτ.2]⟩]
   exact hm.symm
 
-end GC.GeneralFlow.AffineEventPrefix
+end DifferentialGeometry.RicciFlow.Surgery.AffineEventPrefix
 
 end

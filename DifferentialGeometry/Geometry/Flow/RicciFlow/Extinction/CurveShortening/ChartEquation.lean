@@ -17,7 +17,7 @@ open Manifold
 open scoped ContDiff
 open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.CurveMap
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -81,7 +81,7 @@ theorem curvatureVector_eq_speed_inv_sq_Dx_sub_tangent
       ((c.speed g x t)⁻¹ * (c.speed g x t)⁻¹) • c.Dx g c.X x t = _
     abel
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.CurveMap
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
 
 end
 
@@ -92,7 +92,7 @@ open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Riemannian.AlongCurve
 open DifferentialGeometry.Geometry.Riemannian.Geodesic
 open DifferentialGeometry.Geometry.Riemannian.MFDerivAlongCurve
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
@@ -127,7 +127,7 @@ theorem trivToE_Dx_X_eq_chart (g : ℝ → SmoothRiemannianMetric I M) (c : Curv
   rfl
 
 end CurveMap
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 end
 
@@ -138,7 +138,7 @@ open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Riemannian.AlongCurve
 open DifferentialGeometry.Geometry.Riemannian.Geodesic
 open DifferentialGeometry.Geometry.Riemannian.MFDerivAlongCurve
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
@@ -158,7 +158,6 @@ private theorem chartGramBilin_trivToE
     chartCoord (E := E) i (trivToE I β b V) * chartCoord (E := E) j (trivToE I β b W)) = _
   rw [← inner_eq_chartGramOnE_bilinear_on_baseSet g β (trivToE I β b V) (trivToE I β b W)]
   exact congrArg₂ (fun v w => g.inner b v w) hV hW
-
 
 namespace CurveMap
 variable [I.Boundaryless] [T2Space M]
@@ -216,7 +215,7 @@ theorem trivToE_curvatureVector_eq_chart
   rw [map_sub, map_smul, map_smul, hA, hp, hz, hscalar]
 
 end CurveMap
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 end
 
@@ -228,7 +227,7 @@ open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Riemannian.Geodesic
 open DifferentialGeometry.Tensor.Coordinates (chartGramBilin chartCoordCLM)
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E]
@@ -339,7 +338,6 @@ theorem contDiffOn_curveShorteningChartRhs
   have hA := hr.add hΓ
   exact ((hσ.smul hA).sub (((hσ.pow 2).mul ((hG.clm_apply hA).clm_apply hp)).smul hp)).contDiffWithinAt
 
-
 def curveShorteningChartRhsJet (g : ℝ → SmoothRiemannianMetric I M) (β : M)
     (p : (ℝ × ℝ) × E × (ℝ →L[ℝ] E) × (ℝ →L[ℝ] (ℝ →L[ℝ] E))) : E :=
   curveShorteningChartRhs g β (p.1.1, p.2.1, p.2.2.1 1, p.2.2.2 1 1)
@@ -375,7 +373,7 @@ theorem contDiffOn_curveShorteningChartRhsJet
     (contDiffOn_curveShorteningChartRhs hg β)
     jet2_adapter_smooth.contDiffOn (fun _ h => h)
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 end
 
@@ -385,7 +383,7 @@ open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Riemannian.Geodesic
 open DifferentialGeometry.Geometry.Riemannian.MFDerivAlongCurve
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.CurveMap
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
@@ -424,7 +422,7 @@ theorem IsSolutionOn.hasDerivWithinAt_chart
   rw [← hcurv, ← hvel]
   exact hcoord.hasDerivWithinAt
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.CurveMap
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
 
 end
 
@@ -432,7 +430,7 @@ section
 
 open Set Filter
 open scoped ContDiff Manifold Topology
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -485,7 +483,7 @@ theorem CurveMap.IsSolutionOn.hasDerivAt_chartRhsJet
   (hc.hasDerivWithinAt_chartRhsJet β x t (mem_of_mem_nhds hJ)
     (uniqueDiffWithinAt_of_mem_nhds hJ) hchart).hasDerivAt hJ
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 end
 
@@ -498,7 +496,7 @@ open scoped Manifold ContDiff Topology BigOperators
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian.Geodesic
 open DifferentialGeometry.Tensor.Coordinates (chartGramBilin)
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -550,7 +548,7 @@ theorem chartJet_mem_curveShorteningChartDomainJet
     exact (g t).pos (c.lift x t) (c.X x t) himm
 
 end CurveMap
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 end
 
@@ -564,7 +562,7 @@ open DifferentialGeometry.Geometry.Riemannian.Geodesic
 open DifferentialGeometry.Geometry.Riemannian.MFDerivAlongCurve
 open DifferentialGeometry.Tensor.Coordinates (chartGramBilin)
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -689,7 +687,6 @@ theorem chartDiffusionCoefficient_eq_speed_inv_sq
   congr 1
   exact (Real.sq_sqrt (metric_inner_self_nonneg (g t) (c.lift x t) (c.X x t))).symm
 
-
 variable [T2Space M]
 
 theorem trivToE_parametric_acceleration_eq_chart
@@ -706,7 +703,6 @@ theorem trivToE_parametric_acceleration_eq_chart
   simp only [curveShorteningParametricChartRhs, curveShorteningParametricChartReaction, smul_add]
 
 end CurveMap
-
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] {H : Type*} [TopologicalSpace H]
@@ -749,7 +745,7 @@ theorem contDiffOn_one_of_parametric_chart_equation
     (contDiffOn_zero.mpr hR) (contDiffOn_zero.mpr hW)
   simpa only [Nat.cast_zero, zero_add, Function.uncurry_def] using h
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 end
 
@@ -757,7 +753,7 @@ noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Curvature
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -815,7 +811,7 @@ theorem contDiffOn_of_parametric_chart_equation_spatial_jets
   exact (Analysis.contDiffOn_and_equation_Icc_of_time_dependent_spatial_jets
     G a b hab V hV Φ Ω hΩ hΦ hmap hGs hjets hpde').1
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 end
 
@@ -825,7 +821,7 @@ open Set Filter
 open DifferentialGeometry.Geometry.Curvature
 open scoped ContDiff Manifold Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.CurveMap
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] {H : Type*} [TopologicalSpace H]
@@ -854,7 +850,6 @@ theorem neg_deriv_speed_div_sq_div_speed_eq_half_deriv_chartDiffusionCoefficient
   rw [heq.deriv_eq]
   exact neg_deriv_speed_div_sq_div_speed_eq hc hi ht x
 
-
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.CurveMap
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
 
 end

@@ -2,35 +2,6 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Compact
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldConeCorner
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldCornerInf
 
-/-!
-# The three corners of the hyperbolic compact fold
-
-Lane CF-H, tier 2 (design
-`docs/geometrization/handoffs/20261004-design-cf-compact-triangle-fold.md`, §4, curvature `-1`).
-All three corners are polar maps `c + S(ϖ) e^{iΘ}` about the image of their vertex, with a radial
-profile depending only on the pseudo-hyperbolic distance `ϖ = ‖mob vⱼ z‖` to the vertex and an
-angle blending the apex angle with the bridge angles of `CompactFoldHypAngles`:
-* at `v₁` (about `+3/2`): `S = hypInnerRadial p₁ a b τ₁ ϖ₁`, the blend of the apex modulus
-  `ϖ^{p}/2` with `modOne = 3/2 + κ canonForm τ₁ ϖ₁`, and `Θ = (1 - τ) p₁ ψ₁ +
-  τ (s angleOneAtOne + (1 - s) angleTwoAtOne)`, `ψ₁ = discAngle rotOne`, with the lens switch
-  `s = coneStep β β' lensCoord`, where `lensCoord = 2 Im rotTwo/(1 - |rotTwo|²)` is the hyperbolic
-  sine of the signed distance to the geodesic of wall 2 (`lensForm_mob`: it is invariant under
-  the translations along that geodesic, so it is the same function in the coordinate at `v₁`);
-* at `v₂` (about `-3/2`): the mirror, with `angleTwoAtTwo` (weight `1 - s`), `angleZeroAtTwo`;
-* at `v₃ = 0` (about `0`): `S = hypOuterRadial p₃ a b τ₃ ‖z‖`, decreasing, the blend of the outer
-  germ modulus `7/2 - ϖ^{p}/2` with `modThree`, and `Θ = (1 - τ)(π - p₃ ψ₃) +
-  τ ((1 - ν) angleZeroAtThree + ν angleOneAtThree)`, `ν = coneStep (-w) w blendThree` with
-  `blendThree = w (2ψ₃/θ₃ - 1) + (w/δ)(canon 1 - canon 0)`.
-Near the vertex each corner is its apex model (`cornerOne_eq_apexOne`, `cornerTwo_eq_apexTwo`,
-`cornerThree_eq_outerGerm`); where the radial weight is `1` and the angular weight `0` or `1` it
-is the corresponding bridge (`cornerOne_eq_bridgeOne`, …). The Jacobian is positive off the
-vertex (`det_fderiv_cornerOne_pos`, …) by A4's polar formula `det_fderiv_polar` with the
-hyperbolic circle `hcirc vⱼ z` and the radial vector `hrad vⱼ z` (velocity `I · hrad`): the
-profile is strictly monotone in `ϖ`, the angle strictly monotone along the circle (the bridge
-angles are, the lens coordinate and the blend move in the right direction under the stated
-sector conditions, and the bridge angles are ordered).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -38,7 +9,7 @@ noncomputable section
 open Complex Set Filter
 open scoped ComplexConjugate ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace HypFold
 
@@ -1225,4 +1196,4 @@ end Hyp
 
 end HypFold
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

@@ -10,37 +10,25 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HFEVol_S127
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ZTAssembly_S113
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SeedsKL82ClaimMain_O36
 
-/-!
-# CH12-S150 G2: wiring of `hsurv_core_S146` into `hTS` / `hFE` / `hZT` (`[FROZEN] CH12-S150 G1/G2`)
-
-GENERATED (statement texts) by `build-logs/ch12/scratch/S150gen/gen_g2.py`; the proofs are the wiring terms of the freeze block:
-`hbirth_S150 := hbirth_of_hsurvT_S150 … (hsurv_core_S146 …)`, `hshift_S150 := hshift_of_hbirthT_S150 … hbirth_S150`
-(`hshift_v4_S150` for the v4 / `hFE` side), `hTS_wired_S150 := hTS_S150 … hshift_S150`,
-`hFE_S150 := hFE_of_core_S127 Hp (hFEcore_of_trace_T_S150 … hshift_v4_S150 (hTrace_S150 … (hBall_S150 Hp)))`,
-`hZT_S150 := hZT_of_kl82_S113 … kl82_1_O36 hFE_S150 hTS_wired_S150`.
-Open inputs (binders): `hFront` (→ `hFront_S148 Hp hRFCa`), `hCapWin` (ch11 cap-window clause), `hP2`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-  DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+  DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
+  DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
   DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Curvature
   DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff ENNReal NNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ}
 
-/-- `hbirth` (60-tube, c₀-clause) from `hsurv_core_S146`: `hbirth_of_hsurvT_S150` applied to the core. -/
 theorem hbirth_S150
-    (Hp : GC.LongTime.AnalyticSurgeryProfile F δ) (Ctime : ℝ≥0) (hP2 : P2_O2 Hp Ctime)
+    (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ) (Ctime : ℝ≥0) (hP2 : P2_O2 Hp Ctime)
     (hFront : ∀ (θ Dcap : ℝ), StandardCap.transitionEnd + 3 < Dcap → ∃ (Tf εFr : ℝ), 0 < εFr ∧
       ∀ s : RegularSlice F.observation, Tf ≤ s.time → ∀ T₀ : ℝ, Tf ≤ T₀ → T₀ ≤ s.time →
       ∀ (pp : CutoffParameters)
@@ -127,9 +115,8 @@ theorem hbirth_S150
             ((records j hj).static b).neck.scale ≤ Cb / ρ ^ 2 :=
   hbirth_of_hsurvT_S150 Hp Ctime hP2 (hsurv_core_S146 Hp Ctime hP2 hFront)
 
-/-- old-scale `hshift` (the `hshift` binder of `hTS_S150`). -/
 theorem hshift_S150
-    (Hp : GC.LongTime.AnalyticSurgeryProfile F δ) (Ctime : ℝ≥0) (hP2 : P2_O2 Hp Ctime)
+    (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ) (Ctime : ℝ≥0) (hP2 : P2_O2 Hp Ctime)
     (hFront : ∀ (θ Dcap : ℝ), StandardCap.transitionEnd + 3 < Dcap → ∃ (Tf εFr : ℝ), 0 < εFr ∧
       ∀ s : RegularSlice F.observation, Tf ≤ s.time → ∀ T₀ : ℝ, Tf ≤ T₀ → T₀ ≤ s.time →
       ∀ (pp : CutoffParameters)
@@ -216,9 +203,8 @@ theorem hshift_S150
             40 * (θ' * ρ) * Real.sqrt ((records j hj).static b).neck.scale ≤ 1 :=
   hshift_of_hbirthT_S150 Hp (hbirth_S150 Hp Ctime hP2 hFront)
 
-/-- v4 `hshift` (the `hshift` binder of `hFEcore_of_trace_T_S150`). -/
 theorem hshift_v4_S150
-    (Hp : GC.LongTime.AnalyticSurgeryProfile F δ) (Ctime : ℝ≥0) (hP2 : P2_O2 Hp Ctime)
+    (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ) (Ctime : ℝ≥0) (hP2 : P2_O2 Hp Ctime)
     (hFront : ∀ (θ Dcap : ℝ), StandardCap.transitionEnd + 3 < Dcap → ∃ (Tf εFr : ℝ), 0 < εFr ∧
       ∀ s : RegularSlice F.observation, Tf ≤ s.time → ∀ T₀ : ℝ, Tf ≤ T₀ → T₀ ≤ s.time →
       ∀ (pp : CutoffParameters)
@@ -305,9 +291,8 @@ theorem hshift_v4_S150
             40 * (θ' * ρ / 40) * Real.sqrt ((records j hj).static b).neck.scale ≤ 1 :=
   hshift_of_hbirthT_v4_S150 Hp (hbirth_S150 Hp Ctime hP2 hFront)
 
-/-- `hTS` (the `hTS` binder of `hZT_of_kl82_S113`) from the core: `hTS_S150 Hp hFront hshift_S150`. -/
 theorem hTSwired_S150
-    (Hp : GC.LongTime.AnalyticSurgeryProfile F δ) (Ctime : ℝ≥0) (hP2 : P2_O2 Hp Ctime)
+    (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ) (Ctime : ℝ≥0) (hP2 : P2_O2 Hp Ctime)
     (hFront : ∀ (θ Dcap : ℝ), StandardCap.transitionEnd + 3 < Dcap → ∃ (Tf εFr : ℝ), 0 < εFr ∧
       ∀ s : RegularSlice F.observation, Tf ≤ s.time → ∀ T₀ : ℝ, Tf ≤ T₀ → T₀ ≤ s.time →
       ∀ (pp : CutoffParameters)
@@ -378,9 +363,8 @@ theorem hTSwired_S150
             (K₀ / (θ' * ρ) ^ 2) :=
   hTS_S150 Hp hFront (hshift_S150 Hp Ctime hP2 hFront)
 
-/-- `hFE` (the `hFE` binder of `hZT_of_kl82_S113`) from the core. -/
 theorem hFE_S150
-    (Hp : GC.LongTime.AnalyticSurgeryProfile F δ) (Ctime : ℝ≥0) (hP2 : P2_O2 Hp Ctime)
+    (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ) (Ctime : ℝ≥0) (hP2 : P2_O2 Hp Ctime)
     (hFront : ∀ (θ Dcap : ℝ), StandardCap.transitionEnd + 3 < Dcap → ∃ (Tf εFr : ℝ), 0 < εFr ∧
       ∀ s : RegularSlice F.observation, Tf ≤ s.time → ∀ T₀ : ℝ, Tf ≤ T₀ → T₀ ≤ s.time →
       ∀ (pp : CutoffParameters)
@@ -471,10 +455,8 @@ by
     Hp hFront hshift htrace
   exact hFE_of_core_S127.{u} (P := P) (g := g) (F := F) (δ := δ) Hp hcore
 
-/-- **`hZT` from the survival core**: `hZT_of_kl82_S113` fed with `kl82_1_O36`, `hFE_S150` and `hTSwired_S150`.
-Open inputs: `hFront`, `hCapWin`, `hP2`, `hdec`. -/
 theorem hZT_S150
-    (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
+    (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε) (Ctime : ℝ≥0) (hP2 : P2_O2 Hp Ctime)
     (hFront : ∀ (θ Dcap : ℝ), StandardCap.transitionEnd + 3 < Dcap → ∃ (Tf εFr : ℝ), 0 < εFr ∧
       ∀ s : RegularSlice F.observation, Tf ≤ s.time → ∀ T₀ : ℝ, Tf ≤ T₀ → T₀ ≤ s.time →
@@ -550,4 +532,4 @@ theorem hZT_S150
   hZT_of_kl82_S113 Hp hdec Ctime hP2 kl82_1_O36.{u} (hFE_S150 Hp Ctime hP2 hFront hCapWin)
     (hTSwired_S150 Hp Ctime hP2 hFront)
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

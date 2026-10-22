@@ -3,29 +3,16 @@ import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainSlimEndCoordO
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainCornerDescentJN74
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageLocalFacesHorizJN74
 
-/-!
-# Draft 74, `local_faces` at `D_R`: the horizontal points
-
-Lane S-JUNCTIONS (by S-JUNCTIONS4), G24 consumer (suffix `_JN74`). On the rows of the gate with the
-exit `slimExitAt2_OCL` (the stage geometry of `closedStagesAt_OCL`, any edge and remainder exits):
-
-* `hconstH_atExit2_JN74`: every residual face function is constant on the `q₀`-fibres of its
-  neighbourhood: zero face by `zero_ratio_fibreConst_JN74` (the ratio is a function of `E`),
-  new slim end by `slimEnd_circleFibreConst_OCL` (S-REG-CHAIN6), no cusp faces (`n = 0`);
-* `localFaces_horizontal_at_JN74`: `localFaces_horizontal_JN74` with `hKR` produced
-  (`zeroFace_slim_relInt_at_JN74`) and `hconstH` produced.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry GC.Endpoint GC.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Analysis
 open DifferentialGeometry.Topology.Manifold
-open GC.GraphManifold GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -46,7 +33,6 @@ variable (S : ClosedChainEZRowsSource_RGC K R M δ εr Λz) (B : ClosedBases74 S
   (edge : EDP04WholeDiskExitU74 (S.stagesAtZ_OCL B hT hεr A))
   (final : FDC03ActualRemainderU74 (S.stagesAtZ_OCL B hT hεr A))
 
-/-- **Two points of the circle domain over the same base point have the same `E`.** -/
 theorem circle_fibre_E_eq_JN74 (zero : ZSP02SmoothExit74 S)
     (Rw : StageCutRows74 (S.closedStagesAt_OCL B hT hεr A zero).A
       (S.closedStagesAt_OCL B hT hεr A zero).cut)
@@ -73,7 +59,6 @@ theorem circle_fibre_E_eq_JN74 (zero : ZSP02SmoothExit74 S)
   rw [hπ0, hπ0] at h
   exact h.symm
 
-/-- **The face functions are constant on the `q₀`-fibres, for the exit `slimExitAt2_OCL`.** -/
 theorem hconstH_atExit2_JN74
     (Fl : ((S.stagesAtZ_OCL B hT hεr A).rows
       (S.zsp04ExitAt_OCL B hT hεr A (S.zsp02SmoothExit74 hεr)
@@ -108,8 +93,6 @@ theorem hconstH_atExit2_JN74
     exact (IsEmpty.false b).elim
   · exact S.slimEnd_circleFibreConst_OCL B hT hεr A hK edge final en x y hx hy hxy
 
-/-- **`local_faces` at a horizontal point, on the actual rows at `D_R`** (exit
-`slimExitAt2_OCL`). -/
 theorem localFaces_horizontal_at_JN74
     (Rw : StageCutRows74 (S.stagesAtZ_OCL B hT hεr A).A (S.stagesAtZ_OCL B hT hεr A).cut)
     (hRw : Rw = (S.stagesAtZ_OCL B hT hεr A).rows

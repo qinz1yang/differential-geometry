@@ -1,23 +1,15 @@
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainSlimLoopExits74
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.SlimPiecesOfExits74
 
-/-!
-# Consumer of `slim_loop_exit74`: the slim pieces over all the loops of a domain
-
-The exits over all loops `j` of a domain `D` assemble to a `SlimPiecesV2` (no end data are needed:
-a loop has no end) as soon as the images are disjoint, which holds because the loops of `D` are
-pairwise disjoint and `φ` is injective.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Topology GC.GraphManifold GC.Endpoint GC.GraphManifold.Assembly
-open GC.GraphManifold.Assembly.FC39P0
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry DifferentialGeometry.Analysis
+open DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -41,8 +33,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
     T V vs ζ Λz oM}
 
-/-- **The slim pieces over the loops of a domain**: one exit per loop, pairwise disjoint images,
-a `SlimPiecesV2`. -/
 theorem Gaf02ChainEJA.exists_slimPiecesOfLoops74
     (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
     (hK : 5 ≤ K) {W : CompactCarrier.{0}} (φ : X ≃ₘ⟮𝓘(ℝ, E3), W.model⟯ W.Carrier)

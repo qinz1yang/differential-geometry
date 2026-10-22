@@ -36,10 +36,6 @@ private abbrev I_half (n : ℕ) [NeZero n] :
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
--- Performance-only local instance caches, no public API/attribute/priority change: every
--- `TangentSpace`/`EuclideanSpace`-typed expression in this module re-synthesizes the same deep
--- bundle and model-space instances (about fifteen 0.5-0.8 s searches for the tangent-bundle
--- topology alone).  Binding the canonical instances once, locally, removes that repeated search.
 private local instance : TopologicalSpace
     (TotalSpace (EuclideanSpace ℝ (Fin n)) (TangentSpace (I_half n) : M → Type _)) :=
   inferInstance
@@ -47,13 +43,6 @@ private local instance : NormedSpace ℝ (EuclideanSpace ℝ (Fin n)) := inferIn
 private local instance : Module.Finite ℝ (EuclideanSpace ℝ (Fin n)) := inferInstance
 private local instance : FiniteDimensional ℝ (EuclideanSpace ℝ (Fin n)) := inferInstance
 
--- Second performance-only cache block: the unchanged-source profile shows the repeated
--- remaining searches are the `Lp`-type L2 topology/normed-group instances (about eleven
--- 0.3-0.5 s searches for the L2 space of `riemannianVolumeMeasure`), the H1 completion's
--- normed/inner-product instances, the `SmoothScalarDirichlet` seminorm, and the model-space
--- instances of ℝ and of `ℝ × EuclideanSpace ℝ (Fin n)`.  Each entry below binds the canonical
--- instance once via `inferInstance`; all are file-private and section-local, and no existing
--- declaration, statement, attribute, import, option or instance priority is changed.
 private local instance (μ : Measure M) : TopologicalSpace (Lp ℝ 2 μ) := inferInstance
 private local instance (μ : Measure M) : NormedAddCommGroup (Lp ℝ 2 μ) := inferInstance
 private local instance (q : SmoothRiemannianMetric (I_half n) M) :
@@ -714,7 +703,6 @@ theorem IsWeakEvolutionSolution.exists_continuous_l2_representative_with_mass_en
   filter_upwards [hwi] with t ht
   rw [ht, real_inner_comm, InnerProductSpace.toDual_symm_apply]
   rfl
-
 
 theorem IsWeakEvolutionSolution.exists_continuous_l2_representative
     {q : SmoothRiemannianMetric (I_half n) M}

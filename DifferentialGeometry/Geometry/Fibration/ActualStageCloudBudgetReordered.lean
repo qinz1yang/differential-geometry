@@ -2,27 +2,13 @@ import DifferentialGeometry.Geometry.Fibration.ActualStageCloudTestsReordered
 import DifferentialGeometry.Geometry.Fibration.ActualStageCloudBudgetApplications
 import DifferentialGeometry.Geometry.Fibration.ActualStageCloudBudgetInteriorApplications
 
-/-!
-# `N_b` and `c_w` on FC27's planes, with `β₂` after the first-test thresholds (C14-CHAIN-INST, G6)
-
-The two consumers of `fc27_row_GAF2` (`fc27_row_nb_cw_GAFS3`, `fc27_row_nb_cw_interior_GAFS3`)
-inherit its quantifier order (`β₂` before `σ, η₂`, premises `3 * β 2 ≤ σ`, `β 2 ≤ η₂`,
-`β 2 = β₂`). Here the same rows on `fc27_row_reordered_CHI`: the weight constants `c_w`, then
-TCP06's thresholds, then `β₂ ∈ (0, 10⁻⁶)`, then SGP06's / EGP07's thresholds; hypotheses and
-conclusions verbatim, proofs those of the old rows.
-
-* `fc27_row_nb_cw_reordered_CHI` (replaces `fc27_row_nb_cw_GAFS3`, (DS) buffers).
-* `fc27_row_nb_cw_interior_reordered_CHI` (replaces `fc27_row_nb_cw_interior_GAFS3`, CFS12's
-  interior condition).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -35,7 +21,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-- The model metrics of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instMetricNC14SBA_CHIR2 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -45,7 +30,6 @@ local instance instMetricNC14SBA_CHIR2 {X : Type} [MetricSpace X] [ChartedSpace 
       V vs ζ Λz) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instChartedNC14SBA_CHIR2 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -55,7 +39,6 @@ local instance instChartedNC14SBA_CHIR2 {X : Type} [MetricSpace X] [ChartedSpace
       V vs ζ Λz) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instMetricCC14SBA_CHIR2 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -65,8 +48,6 @@ local instance instMetricCC14SBA_CHIR2 {X : Type} [MetricSpace X] [ChartedSpace 
       V vs ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- **`fc27_row_nb_cw_GAFS3`, reordered**: `c_w` and TCP06's thresholds first, then every
-`β₂ ∈ (0, 10⁻⁶)`, then SGP06's / EGP07's thresholds; hypotheses and conclusion verbatim. -/
 theorem fc27_row_nb_cw_reordered_CHI {Δ ν : ℝ} (hΔ : 1200 ≤ Δ) (hν : 0 < ν) (hν1 : ν < 1)
     (Γ sg eg : Fin 3 → ℝ)
     (hΓ : ∀ st, 0 < Γ st ∧ Γ st < 1)
@@ -88,7 +69,6 @@ theorem fc27_row_nb_cw_reordered_CHI {Δ ν : ℝ} (hΔ : 1200 ≤ Δ) (hν : 0 
         (σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ)
         (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
           εr e T V vs ζ Λz),
-        -- TCP06
         0 ≤ Λ → μ ≤ 1 / 100 → τ ≤ 1 / 100 → 1000000 * Δ * Λ < 1 / 100000 →
         4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax → e < 1 / 40 → 1600 * (1000000 * Δ) ≤ T →
         0 ≤ ε → ε ≤ 1 → 0 ≤ σc → σc ≤ θ ^ 2 / 1000 → μ * Δ ≤ θ / 100 →
@@ -96,11 +76,9 @@ theorem fc27_row_nb_cw_reordered_CHI {Δ ν : ℝ} (hΔ : 1200 ≤ Δ) (hν : 0 
         βc ≤ ηc → b ≤ η₁ → β 1 ≤ η₁ → 0 < σs → σs ≤ θ ^ 2 / 1000 → vs ≤ θ / 100 → 0 < ζ →
         ζ ≤ θ ^ 2 / 1000 → εr ≤ θ / 100 → 20 * Λz ≤ T → σ⁻¹ ≤ Lmax →
         1000 * tcpGraphConst * Δ * Λ < eg 0 →
-        -- SGP06
         β 2 = β₂ → β 1 ≤ η₀ → Lc ≤ Lmax → σs < θs ^ 2 / 10 ^ 6 → vs < θs / 100 →
         ζ < θs ^ 2 / 10 ^ 6 → ζ < 1 / (100 * (1000000 * Δ)) →
         εr < θs / (100 * (1000000 * Δ)) →
-        -- EGP07
         b ≤ η₀' → s < 1 / 1000000 → β 1 ≤ η₀' → Lc' ≤ Lmax →
         σc ≤ (eg 1 / (20 * egpGraphConst)) ^ 2 / 10 ^ 8 →
         μ * Δ < eg 1 / (20 * egpGraphConst) / 100 →
@@ -181,8 +159,6 @@ theorem fc27_row_nb_cw_reordered_CHI {Δ ν : ℝ} (hΔ : 1200 ≤ Δ) (hν : 0 
     (hsg st).1 hsgb (Γ st) (hΓ st).1 (hΓb st) (plane st) (fun x hx => (hplane st x hx).1)
     (fun x hx => (hplane st x hx).2.2)
 
-/-- **`fc27_row_nb_cw_interior_GAFS3`, reordered**: `c_w` and TCP06's thresholds first, then
-every `β₂ ∈ (0, 10⁻⁶)`, then SGP06's / EGP07's thresholds; hypotheses and conclusion verbatim. -/
 theorem fc27_row_nb_cw_interior_reordered_CHI {Δ ν : ℝ} (hΔ : 1200 ≤ Δ) (hν : 0 < ν) (hν1 : ν < 1)
     (Γ sg eg : Fin 3 → ℝ)
     (hΓ : ∀ st, 0 < Γ st ∧ Γ st < 1)
@@ -203,7 +179,6 @@ theorem fc27_row_nb_cw_interior_reordered_CHI {Δ ν : ℝ} (hΔ : 1200 ≤ Δ) 
         (σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ)
         (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
           εr e T V vs ζ Λz),
-        -- TCP06
         0 ≤ Λ → μ ≤ 1 / 100 → τ ≤ 1 / 100 → 1000000 * Δ * Λ < 1 / 100000 →
         4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax → e < 1 / 40 → 1600 * (1000000 * Δ) ≤ T →
         0 ≤ ε → ε ≤ 1 → 0 ≤ σc → σc ≤ θ ^ 2 / 1000 → μ * Δ ≤ θ / 100 →
@@ -211,11 +186,9 @@ theorem fc27_row_nb_cw_interior_reordered_CHI {Δ ν : ℝ} (hΔ : 1200 ≤ Δ) 
         βc ≤ ηc → b ≤ η₁ → β 1 ≤ η₁ → 0 < σs → σs ≤ θ ^ 2 / 1000 → vs ≤ θ / 100 → 0 < ζ →
         ζ ≤ θ ^ 2 / 1000 → εr ≤ θ / 100 → 20 * Λz ≤ T → σ⁻¹ ≤ Lmax →
         1000 * tcpGraphConst * Δ * Λ < eg 0 →
-        -- SGP06
         β 2 = β₂ → β 1 ≤ η₀ → Lc ≤ Lmax → σs < θs ^ 2 / 10 ^ 6 → vs < θs / 100 →
         ζ < θs ^ 2 / 10 ^ 6 → ζ < 1 / (100 * (1000000 * Δ)) →
         εr < θs / (100 * (1000000 * Δ)) →
-        -- EGP07
         b ≤ η₀' → s < 1 / 1000000 → β 1 ≤ η₀' → Lc' ≤ Lmax →
         σc ≤ (eg 1 / (20 * egpGraphConst)) ^ 2 / 10 ^ 8 →
         μ * Δ < eg 1 / (20 * egpGraphConst) / 100 →

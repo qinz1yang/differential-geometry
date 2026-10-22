@@ -7,7 +7,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -21,7 +21,7 @@ theorem exists_closed_graph_threshold_disj (K : ℕ) (hK : staticDerivativeOrder
         (g : SmoothRiemannianMetric W.model W.Carrier),
         closedCollapseHypotheses W g K A w₀ →
           Nonempty (RawGraphPresentation W) ∨
-            ∃ G : GC.Geometry.GeometricStructure W.model W.Carrier,
+            ∃ G : DifferentialGeometry.Geometry.GeometricStructure W.model W.Carrier,
               G.model = .spherical ∨ G.model = .sphericalProduct ∨ G.model = .euclidean := by
   have _ := hA
   exact exists_closed_graph_threshold_disj_of_finite_scales_disj
@@ -35,7 +35,7 @@ theorem exists_graph_threshold_disj (K : ℕ) (hK : staticDerivativeOrder ≤ K)
         staticCollapseHypotheses W g K A w₀ →
           Nonempty (RawGraphPresentation W) ∨
             (W.model.boundary W.Carrier = ∅ ∧
-              ∃ G : GC.Geometry.GeometricStructure W.model W.Carrier,
+              ∃ G : DifferentialGeometry.Geometry.GeometricStructure W.model W.Carrier,
                 G.model = .spherical ∨ G.model = .sphericalProduct ∨ G.model = .euclidean) :=
   exists_graph_threshold_disj_of_closed_disj (exists_closed_graph_threshold_disj K hK A hA)
     (a01_boundary_univ_UL.{u} K hK A hA)

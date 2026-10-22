@@ -1,28 +1,17 @@
 import DifferentialGeometry.Geometry.Collapse.FixtureC2.SphereLoopRowsRegister
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV2BranchOuts
 
-/-!
-# SGP04 and SGP06 on ONE threshold triple (S-FIXTURE-C2c, R2, G6 file 2)
-
-`loopSgp46_FXC2`: the graph rows `sgp04_row_out_VAL3` (as `Sgp04OutV2`) and `sgp06_row_C14_out_VAL3`
-(as `Sgp06OutV2`) have their own thresholds `(θ, L_c, η₀)`; for every `Δ ≥ 1`, `β₂ ∈ (0, 1)` and
-every admissible accuracy parameters there is ONE triple `(θ, L_c, η)` (`θ = min`, `L_c = sum`,
-`η = min`) under which BOTH conclusions hold on every `LocalChartPacketsC14`. This is the form
-in which the two rows join the register of the chain row on a fixture packet.
--/
-
 set_option autoImplicit false
 noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-/-- **SGP04 and SGP06 on one threshold triple.** -/
 theorem loopSgp46_FXC2 {Δ β₂ eg Γ sg eg₆ : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1)
     (heg : 0 < eg) (heg1 : eg < 1 / 100) (hΓ : 0 < Γ) (hΓ1 : Γ < 1) (hsg : 0 < sg)
     (hsgΓ : sg < Γ / 200) (hsgC : sg < Γ ^ 3 / (100 * sgpGraphBound)) (heg6 : 0 < eg₆)

@@ -20,14 +20,12 @@ private theorem isolatingBallMap_mapsTo :
   intro y hy
   exact hR.nonzero y (ball_subset_closedBall y.property) (fun he => hy (Subtype.ext he))
 
-
 def IsolatingRadius.relativeHomologyMap {k : Type u} [Ring k] (A : ModuleCat.{u} k) (n : ℕ) :
     relativeHomology (TopCat.of (ball x R))
       ({(⟨x,mem_ball_self hR.pos⟩ : ball x R)}ᶜ : Set (ball x R)) A n ⟶
     relativeHomology (TopCat.of F) ({0}ᶜ : Set F) A n :=
   DifferentialGeometry.Homology.relativeHomologyMap A (X := TopCat.of (ball x R)) (Y := TopCat.of F)
     (TopCat.ofHom (isolatingBallMap hR)) (isolatingBallMap_mapsTo hR) n
-
 
 theorem IsolatingRadius.relativeHomologyMap_eq {k : Type u} [Ring k] (A : ModuleCat.{u} k) (n : ℕ) :
     hR.relativeHomologyMap A n =
@@ -86,7 +84,6 @@ private theorem homologyMap_sphere_comparison (r : ℝ) (hr : 0 < r) (hrR : r < 
     ← reducedSingularHomologyMap_comp, ← reducedSingularHomologyMap_comp]
   exact congrArg (fun g => reducedSingularHomologyMap (ModuleCat.of ℤ ℤ)
     (TopCat.ofHom g) d) (isolatingBallSphereMap_eq hR r hr hrR)
-
 
 theorem euclideanLocalDegree_relativeHomology :
     hR.relativeHomologyMap (ModuleCat.of ℤ ℤ) (d + 1) (euclideanBallLocalGenerator x R hR.pos) =

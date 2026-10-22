@@ -1,22 +1,6 @@
 import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.CrossSpaceTransition
 import DifferentialGeometry.Analysis.FiniteDimensional.Coercivity
 
-/-!
-# The finite Gauss identity for a totally geodesic affine slice (lane CMS3-CARRIER, group G3)
-
-EXIT-51's curvature leaf (review §14, disposition D10). For a `C²` coefficient field `c` on an open
-set of `V`, an affine slice `ι z = a₀ + J z` (`J : P →L V` injective) and the restricted field
-`c_A z = c (ι z) ∘ (J × J)`: if the Christoffel form of `c` maps `J`-pairs into `range J` along the
-slice (vanishing second fundamental form), then
-`coefficientRm04 c_A z X Y Z T = coefficientRm04 c (ι z) (J X) (J Y) (J Z) (J T)`
-(`coefficientRm04_affineSliceCoeff`) and the same for the coefficient sectional curvature
-(`coefficientSectional_affineSliceCoeff`).
-
-Route (template: `ProductCurvature.lean`): by the Koszul formula the Christoffel form of `c_A` is
-`J⁻¹ Γ_c (J ·, J ·)` (`raisedKoszulOp_affineSliceCoeff`), so the constant map `J` is parallel and the
-connection-form curvature intertwines (`connectionFormCurvatureCLM_intertwines_of_parallel`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -35,7 +19,6 @@ local instance continuousDualEquivV_CMS3CARRIER : DifferentialGeometry.Continuou
 local instance continuousDualEquivP_CMS3CARRIER : DifferentialGeometry.ContinuousDualEquiv P :=
   IsCoercive.continuousDualEquivOfFiniteDimensional
 
-/-- The coefficient field restricted along the affine slice `z ↦ a₀ + J z`. -/
 def affineSliceCoeff (c : V → V →L[ℝ] V →L[ℝ] ℝ) (a₀ : V) (J : P →L[ℝ] V) (z : P) :
     P →L[ℝ] P →L[ℝ] ℝ :=
   ((((c (a₀ + J z)).comp J).flip.comp J).flip)
@@ -46,7 +29,6 @@ omit [FiniteDimensional ℝ V] [FiniteDimensional ℝ P] in
   simp [affineSliceCoeff]
 
 omit [FiniteDimensional ℝ V] [FiniteDimensional ℝ P] in
-/-- The restricted field is as regular as `c`. -/
 theorem contDiffOn_affineSliceCoeff {c : V → V →L[ℝ] V →L[ℝ] ℝ} {U : Set V} {n : ℕ∞ω}
     (hc : ContDiffOn ℝ n c U) (a₀ : V) (J : P →L[ℝ] V) {W : Set P}
     (hWU : MapsTo (fun z => a₀ + J z) W U) : ContDiffOn ℝ n (affineSliceCoeff c a₀ J) W := by
@@ -61,7 +43,6 @@ theorem contDiffOn_affineSliceCoeff {c : V → V →L[ℝ] V →L[ℝ] ℝ} {U :
   exact (ContinuousLinearMap.flipₗᵢ ℝ P P ℝ).contDiff.comp_contDiffOn hC
 
 omit [FiniteDimensional ℝ V] [FiniteDimensional ℝ P] in
-/-- The derivative of the restricted field is the derivative of `c` in `J`-directions. -/
 theorem fderiv_affineSliceCoeff_apply {c : V → V →L[ℝ] V →L[ℝ] ℝ} {a₀ : V} {J : P →L[ℝ] V}
     {z : P} (hc : DifferentiableAt ℝ c (a₀ + J z)) (X u w : P) :
     fderiv ℝ (affineSliceCoeff c a₀ J) z X u w = fderiv ℝ c (a₀ + J z) (J X) (J u) (J w) := by
@@ -91,8 +72,6 @@ theorem fderiv_affineSliceCoeff_apply {c : V → V →L[ℝ] V →L[ℝ] ℝ} {a
   have h := congrArg (fun L : P →L[ℝ] ℝ => L X) (h1.unique h2)
   simpa [ev, evV] using h
 
-/-- **Christoffel form of the restricted field** when the slice is totally geodesic: the
-Christoffel form of `c_A` is `J⁻¹ Γ_c (J ·, J ·)`. -/
 theorem raisedKoszulOp_affineSliceCoeff {c : V → V →L[ℝ] V →L[ℝ] ℝ} {a₀ : V} {J : P →L[ℝ] V}
     (hJ : Function.Injective J) {z : P} (hc : DifferentiableAt ℝ c (a₀ + J z))
     (hcco : IsCoercive (c (a₀ + J z))) (X u : P) {Z : P}
@@ -118,7 +97,6 @@ theorem raisedKoszulOp_affineSliceCoeff {c : V → V →L[ℝ] V →L[ℝ] ℝ} 
   simp only [MetricKoszul.koszul_cov_apply] at hcy
   exact hcy.symm
 
-/-- **The finite Gauss identity with vanishing second fundamental form**, coefficient form. -/
 theorem coefficientRm04_affineSliceCoeff {U : Set V} (hU : IsOpen U)
     {c : V → V →L[ℝ] V →L[ℝ] ℝ} (hc : ContDiffOn ℝ 2 c U)
     (hcsymm : ∀ y ∈ U, ∀ u v : V, c y u v = c y v u) (hcco : ∀ y ∈ U, IsCoercive (c y))
@@ -143,7 +121,6 @@ theorem coefficientRm04_affineSliceCoeff {U : Set V} (hU : IsOpen U)
     exact lt_of_lt_of_le (mul_pos (mul_pos hκ (norm_pos_iff.mpr hJv)) (norm_pos_iff.mpr hJv))
       (hκu _)
   have hy₀ : a₀ + J z₀ ∈ U := hWU hz₀
-  -- the slice map and its constant derivative
   let ι : P → V := fun z => a₀ + J z
   have hιd : ∀ z, HasFDerivAt ι J z := fun z => (J.hasFDerivAt).const_add a₀
   have hfι : fderiv ℝ ι = fun _ => J := funext fun z => (hιd z).fderiv
@@ -196,7 +173,6 @@ theorem coefficientRm04_affineSliceCoeff {U : Set V} (hU : IsOpen U)
     c (ι z₀) (Geometry.Connection.connectionFormCurvature Γ (ι z₀) (J X) (J Y) (J Z)) (J T)
   rw [← h3, hZ]
 
-/-- **The finite Gauss identity, sectional form.** -/
 theorem coefficientSectional_affineSliceCoeff {U : Set V} (hU : IsOpen U)
     {c : V → V →L[ℝ] V →L[ℝ] ℝ} (hc : ContDiffOn ℝ 2 c U)
     (hcsymm : ∀ y ∈ U, ∀ u v : V, c y u v = c y v u) (hcco : ∀ y ∈ U, IsCoercive (c y))

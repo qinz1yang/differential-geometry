@@ -3,29 +3,20 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.MicroPointwise
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SeedsKL84Pinch_O16
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.WindowConstants_CX2
 
-/-!
-# CH12-S113, group 1: `hZT_of_kl82_S113` (= `hZT_of_kl82_S96` with the three premises of `[FROZEN v2] CH12-S113`)
-
-`hZT v2` carries (i) `StandardCap.transitionEnd + 3 < Dcap` (before the `∃`, as `hZC`), (ii) `pp.modelAccuracy ≤ ε₀`
-with `ε₀` one of the produced constants (absolute in practice: `min (3/4) ε₀'` of `hscale_of_record_S105`), and
-(iii) `4 ≤ pp.modelOrder`.  The `hFE` / `hTS` binders get the same premises and one extra produced constant each
-(`εF`, `εT`); the output constant is `min εF εT`.  Proof text of S96 otherwise unchanged.
--/
-
 set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian Set
 open scoped Manifold ContDiff ENNReal NNReal
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ}
 
-theorem hZT_of_kl82_S113 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
+theorem hZT_of_kl82_S113 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (_hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε) (Ctime : ℝ≥0) (_hP2 : P2_O2 Hp Ctime)
     (hKL82 : ∀ w : ℝ, 0 < w → ∃ τ₀ K₀ : ℝ, 0 < τ₀ ∧ τ₀ ≤ 1 ∧ 0 < K₀ ∧
       ∀ (H : ObservedHistory.{u}) (top : Icc (0 : ℝ) H.horizon) (x0 : (H.stageAt top).Carrier)
@@ -240,4 +231,4 @@ theorem hZT_of_kl82_S113 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
       (show v.val ∈ Icc (s.time - τ * (a * ρ) ^ 2) s.time from ⟨hv, v.property.2⟩)
     exact ⟨by linarith [hvw.1], hvw.2.2⟩
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

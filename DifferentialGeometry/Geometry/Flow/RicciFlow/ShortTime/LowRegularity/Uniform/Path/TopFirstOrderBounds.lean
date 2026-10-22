@@ -10,7 +10,7 @@ set_option backward.isDefEq.respectTransparency false
 open Bundle Manifold Set DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff BigOperators
 
-namespace DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 open _root_.DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Analysis.Parabolic
@@ -88,6 +88,6 @@ theorem top_path_h1_uniform
   simpa only [mul_assoc, iteratedCovGrad_zero] using
     (norm_add_le _ _).trans (add_le_add htop hlow')
 
-end DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 end

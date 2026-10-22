@@ -5,7 +5,7 @@ noncomputable section
 open Set Manifold Bundle
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private theorem isClosed_diffeomorph_orientation_locus
     {M Y : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
@@ -57,7 +57,6 @@ private theorem isClosed_diffeomorph_orientation_locus
     erw [e.symm_apply_apply]
     rfl
   exact heq ▸ hpre
-
 
 namespace SmoothCutCapTransition
 
@@ -180,4 +179,4 @@ theorem discardedDesc_preservesTangentOrientation_of_piece_orientations
 
 end SmoothCutCapTransition
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

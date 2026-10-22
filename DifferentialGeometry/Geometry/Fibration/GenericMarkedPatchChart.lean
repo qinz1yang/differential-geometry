@@ -2,49 +2,6 @@ import DifferentialGeometry.Analysis.InnerProductSpace.RetainedCoordinateOrthogo
 import DifferentialGeometry.Topology.FixedPoint.NearIdentityHitsCenter
 import DifferentialGeometry.Geometry.Collapse.OneSheetBudget
 
-/-!
-# CGP07 on naive data: one sheet, Brouwer surjectivity, threshold-6 exhaustion, chart inverse
-
-Blueprint `master207B.tex`, CGP07 (`thm:fibration-marked-base-one-sheet`, B:4176–4247); external
-draft 59 §4, fourth and fifth steps (disposition D59-5). Everything is stated on naive data: a set
-`Z ⊆ H` (the native zero set), coordinates `u : H →L E` (the vector block, `‖u‖ ≤ 1`) and
-`v : H →L ℝ` (the marker), a radius `R > 0`, `ℓ`, local graphs in orthogonal-sum form with the
-two-sided set equality `Z ∩ B(x, ρ) = graph ∩ B(x, ρ)`, a stage map `f`, a source map `F'`, an
-inner section `s`. Nothing refers to a chain object; C14-BASES instantiates the fields.
-
-* `markedPatch_BPRE Z u v R ℓ` (PATCH): `V_i⁰ = {w ∈ Z | v w > .9R, |u w| < 5.5ℓR}`; it is `Z ∩ O`
-  with `O` open (`markedPatch_eq_inter_BPRE`, `isOpen_markedCondition_BPRE`), and `u/R` maps it into
-  `B(0, 5.5ℓ)` (`mapsTo_markedPatch_BPRE`).
-* Uniqueness. `injOn_zeroSet_inter_ball_of_graph_BPRE`: the two-sided set equality puts every point
-  of `Z ∩ B(x, ρ)` on the one graph `G_x`, and CGP06 makes the coordinate injective there.
-  `sn_proximity_BPRE` / `sn_lt_quarter_radius_BPRE` ((SN)): from a witness `y` with
-  `|w - y| ≤ δR`, `u y = R s` and the rough-graph comparison `|R⁻¹y - Φ s|, |R⁻¹x - Φ a| ≤ e`
-  (`‖DΦ‖ ≤ Ω` on a convex set), `|w - x| ≤ (2e + (1 + Ω)δ)R`, and under (OS) with
-  `δ = (25/12)εΣ` this is `< ΣR/100 < r_x/4`. `injOn_of_local_injOn_BPRE`: all candidates over the
-  same target lie in one ball on which the coordinate is injective, so it is injective on `V`.
-* Surjectivity. `exists_section_coordinate_eq_BPRE` (Brouwer, any finite dimension, so also the
-  one-dimensional IVT case): `H(b) = R⁻¹u(f(s b))` moves points by at most `(5/4)c ≤ r₀` on the
-  closed ball, so it hits the center. `marker_gt_of_err_BPRE`: the marker stays `> .9R`.
-  `cgp07_existence_BPRE`: the constructed point is a threshold-6 image in `V`.
-* Exhaustion. `bijOn_and_exhaustion_BPRE`: injectivity + existence over the WHOLE ball give
-  `u/R : V ≅ B(0, 5.5ℓ)` as sets and `V ⊆ f(B⁶)` (every point of `V` has a preimage in the
-  ORIGINAL threshold-6 source domain), with no smaller domain substituted.
-* Chart. `exists_local_section_of_graph_BPRE`: CGP06's smooth inverse on a graph gives a smooth local
-  section `γ` of the coordinate through every point of `Z ∩ B(x, ρ)`.
-  `exists_smooth_inverse_of_local_sections_BPRE`: a bijection `Z ∩ O → D` (`O`, `D` open) with
-  smooth local sections has a global inverse `φ : E → H`, smooth on `D` (bijective local
-  diffeomorphism ⇒ diffeomorphism). `isCompact_inter_preimage_BPRE`: compact sets have compact full
-  preimages in `V` (properness of the chart).
-* Assemblies. `cgp07_marked_patch_chart_BPRE` (graph data and (SN) containment for every target,
-  existence over every target); `cgp07_existence_all_BPRE` (existence over every target from the
-  inner section, the cumulative error, the scale bound and the plateau); `cgp07_one_sheet_BPRE`
-  (the CGP07 statement on primitive data: rough graph `Φ` with (OS), centers `x_a` with
-  `|R⁻¹x_a - Φ a| ≤ e` and `r_{x_a} ≥ (9/20)ΣR`, local graphs on `B(x_a, ρ_a)` with
-  `r_{x_a}/4 ≤ ρ_a`, CGP05's (MW) witnesses for every point of `V`, and the inner-section data).
-
-The marker condition is `v > .9R` only: GAF05's exact marker is NOT used (draft 59 §4 fifth step).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -62,11 +19,9 @@ theorem clm_smul_apply_BPRE {H E : Type*} [NormedAddCommGroup H] [NormedSpace �
     [NormedAddCommGroup E] [NormedSpace ℝ E] (c : ℝ) (u : H →L[ℝ] E) (w : H) :
     (c • u) w = c • u w := rfl
 
-/-- (PATCH) The marked patch `V_i⁰ = {w ∈ Z | v_i(w) > .9R_i, |u_i(w)| < 5.5ℓ_iR_i}`. -/
 def markedPatch_BPRE {H E : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H] [NormedAddCommGroup E] [NormedSpace ℝ E] (Z : Set H) (u : H →L[ℝ] E) (v : H →L[ℝ] ℝ) (R ℓ : ℝ) : Set H :=
   {w | w ∈ Z ∧ 9 / 10 * R < v w ∧ ‖u w‖ < 11 / 2 * ℓ * R}
 
-/-- The ambient marked condition `{v > .9R, |u| < 5.5ℓR}`. -/
 def markedCondition_BPRE {H E : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H] [NormedAddCommGroup E] [NormedSpace ℝ E] (u : H →L[ℝ] E) (v : H →L[ℝ] ℝ) (R ℓ : ℝ) : Set H :=
   {w | 9 / 10 * R < v w ∧ ‖u w‖ < 11 / 2 * ℓ * R}
 
@@ -81,7 +36,6 @@ theorem isOpen_markedCondition_BPRE {H E : Type*} [NormedAddCommGroup H] [Normed
   (isOpen_lt continuous_const v.continuous).inter
     (isOpen_lt (continuous_norm.comp u.continuous) continuous_const)
 
-/-- `u/R` maps the marked patch into the full ball `B(0, 5.5ℓ)`. -/
 theorem mapsTo_markedPatch_BPRE {H E : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H] [NormedAddCommGroup E] [NormedSpace ℝ E]
     (Z : Set H) (u : H →L[ℝ] E) (v : H →L[ℝ] ℝ) {R : ℝ} (ℓ : ℝ)
     (hR : 0 < R) : MapsTo (R⁻¹ • u) (markedPatch_BPRE Z u v R ℓ) (ball 0 (11 / 2 * ℓ)) := by
@@ -94,9 +48,6 @@ end Patch
 
 section Uniqueness
 
-/-- **Same-graph uniqueness.** If the two-sided set equality puts `Z ∩ B(x, ρ)` on the graph of
-`g : L → Lᗮ` over `B_L(0, R₀)` and CGP06's hypotheses hold, the coordinate is injective on
-`Z ∩ B(x, ρ)`. -/
 theorem injOn_zeroSet_inter_ball_of_graph_BPRE {H E : Type*} [NormedAddCommGroup H]
     [InnerProductSpace ℝ H] [NormedAddCommGroup E] [NormedSpace ℝ E] (Z : Set H) (L : Submodule ℝ H) (π : H →L[ℝ] E)
     (hπ : ‖π‖ ≤ 1) {m a R₀ ρ : ℝ} (hm : ∀ v ∈ L, m * ‖v‖ ≤ ‖π v‖) (hma : a < m) (g : L → Lᗮ)
@@ -117,9 +68,6 @@ theorem injOn_zeroSet_inter_ball_of_graph_BPRE {H E : Type*} [NormedAddCommGroup
     exact heq)
   rw [h]
 
-/-- **(SN), triangle form.** A witness `y` with `|w - y| ≤ δR`, `u y = R s`, `u w = R a`, and the
-rough graph `Φ` (slope `≤ Ω` on a convex set containing `s, a`) with `|R⁻¹y - Φ s| ≤ e`,
-`|R⁻¹x - Φ a| ≤ e`, give `|w - x| ≤ (2e + (1 + Ω)δ)R`. -/
 theorem sn_proximity_BPRE {H E : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H] [NormedAddCommGroup E] [NormedSpace ℝ E] {Φ : E → H} {C : Set E} (hC : Convex ℝ C) {Ω e δ R : ℝ} (hR : 0 < R)
     (hΦ : ∀ b ∈ C, DifferentiableAt ℝ Φ b) (hDΦ : ∀ b ∈ C, ‖fderiv ℝ Φ b‖ ≤ Ω)
     (u : H →L[ℝ] E) (hu : ‖u‖ ≤ 1) {w y x : H} {s a : E} (hs : s ∈ C) (ha : a ∈ C)
@@ -156,8 +104,6 @@ theorem sn_proximity_BPRE {H E : Type*} [NormedAddCommGroup H] [NormedSpace ℝ 
     _ ≤ δ * R + (2 * e + Ω * δ) * R := add_le_add hwy hyx'
     _ = (2 * e + (1 + Ω) * δ) * R := by ring
 
-/-- **(SN) under (OS).** With `δ = (25/12)εΣ`, `Ω ≥ 1`, `e ≤ Σ/1000`, `0 ≤ ε ≤ 1/(1000(Ω+1))` and
-`r_x ≥ (9/20)ΣR`, every such candidate satisfies `|w - x| < ΣR/100 < r_x/4`. -/
 theorem sn_lt_quarter_radius_BPRE {H E : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H] [NormedAddCommGroup E] [NormedSpace ℝ E]
     {Φ : E → H} {C : Set E} (hC : Convex ℝ C) {Ω e ε S R rx : ℝ}
     (hR : 0 < R) (hΦ : ∀ b ∈ C, DifferentiableAt ℝ Φ b) (hDΦ : ∀ b ∈ C, ‖fderiv ℝ Φ b‖ ≤ Ω)
@@ -175,8 +121,6 @@ theorem sn_lt_quarter_radius_BPRE {H E : Type*} [NormedAddCommGroup H] [NormedSp
         ring
     _ < S * R / 100 := h1
 
-/-- **No second sheet.** If every two candidates over the same target lie in one ball on which the
-coordinate is injective, the coordinate is injective on `V ⊆ Z`. -/
 theorem injOn_of_local_injOn_BPRE {H α : Type*} [PseudoMetricSpace H] (V Z : Set H) (hVZ : V ⊆ Z) (κ : H → α)
     (hloc : ∀ w ∈ V, ∃ x : H, ∃ ρ : ℝ, InjOn κ (Z ∩ ball x ρ) ∧
       ∀ w' ∈ V, κ w' = κ w → w' ∈ ball x ρ) :
@@ -189,9 +133,6 @@ end Uniqueness
 
 section Existence
 
-/-- **CGP07 existence (Brouwer / IVT).** On the closed ball of radius `r₀ ≥ (5/4)c` about `a`, the
-map `H(b) = R⁻¹u(f(s b))` moves points by at most `(5/4)c`, because `u(F'(s b)) = R b`, the
-cumulative error is `≤ cρ` and `ρ ≤ (5/4)R` there. Hence `u(f(s b)) = R a` for some `b`. -/
 theorem exists_section_coordinate_eq_BPRE {H E : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H] [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] {M : Type*} (f F' : M → H) (s : E → M)
     (u : H →L[ℝ] E) (hu : ‖u‖ ≤ 1) (ρ : M → ℝ) {R c r₀ : ℝ} (hR : 0 < R) (hc : 0 ≤ c) (a : E)
@@ -222,8 +163,6 @@ theorem exists_section_coordinate_eq_BPRE {H E : Type*} [NormedAddCommGroup H] [
   have h := congrArg (fun z => R • z) hHb
   simpa only [smul_smul, mul_inv_cancel₀ hR.ne', one_smul] using h
 
-/-- The marker stays above `.9R`: `v(F'(p)) = R`, `‖v‖ ≤ 1`, error `≤ cρ ≤ (5/4)cR`,
-`(5/4)c < 1/10`. -/
 theorem marker_gt_of_err_BPRE {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H] {M : Type*} (f F' : M → H) (v : H →L[ℝ] ℝ) (hv : ‖v‖ ≤ 1)
     (ρ : M → ℝ) {R c : ℝ} (hR : 0 < R) (hc : 0 ≤ c) {p : M} (hvF : v (F' p) = R)
     (herr : ‖f p - F' p‖ ≤ c * ρ p) (hρ : ρ p ≤ 5 / 4 * R) (hsmall : 5 / 4 * c < 1 / 10) :
@@ -236,11 +175,6 @@ theorem marker_gt_of_err_BPRE {H : Type*} [NormedAddCommGroup H] [NormedSpace �
   rw [hvF] at h1 h2
   nlinarith
 
-/-- **CGP07 existence, the constructed point is a threshold-6 image in `V`.** For a target `a` of
-the full ball `B(0, 5.5ℓ)`, the inner section `s` on `closedBall a r₀` (values `u = R b`,
-marker `v = R` for the source map `F'`), cumulative error `≤ cρ`, `ρ ≤ (5/4)R`, the plateau
-(`s b ∈ B⁶` and `f(s b) ∈ Z`, i.e. (PLAT)) and `(5/4)c ≤ r₀`, `(5/4)c < 1/10` give a point of the
-ORIGINAL threshold-6 domain whose image lies in the marked patch with coordinate `a`. -/
 theorem cgp07_existence_BPRE {H E : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H] [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] {M : Type*} (Z : Set H) (u : H →L[ℝ] E) (hu : ‖u‖ ≤ 1)
     (v : H →L[ℝ] ℝ) (hv : ‖v‖ ≤ 1) (f F' : M → H) (s : E → M) (ρ : M → ℝ) (B6 : Set M)
@@ -261,10 +195,6 @@ theorem cgp07_existence_BPRE {H E : Type*} [NormedAddCommGroup H] [NormedSpace �
     nlinarith
   · rw [clm_smul_apply_BPRE, hub, smul_smul, inv_mul_cancel₀ hR.ne', one_smul]
 
-/-- **Threshold-6 exhaustion.** Injectivity on `V`, `κ(V) ⊆ D` and, for EVERY target of `D`, a
-source point of `B⁶` whose image lies in `V` over that target, give `κ : V → D` bijective and
-`V ⊆ f(B⁶)`: every point of the whole marked patch has a preimage in the original threshold-6
-domain. -/
 theorem bijOn_and_exhaustion_BPRE {H M α : Type*} (V : Set H) (κ : H → α) (D : Set α) (f : M → H)
     (B6 : Set M) (hinj : InjOn κ V) (hmaps : MapsTo κ V D)
     (hex : ∀ a ∈ D, ∃ p ∈ B6, f p ∈ V ∧ κ (f p) = a) :
@@ -279,9 +209,6 @@ end Existence
 
 section Chart
 
-/-- **Local smooth section from one graph.** Under CGP06's hypotheses and the two-sided set
-equality on `B(x, ρ)`, through every `w ∈ Z ∩ B(x, ρ)` the coordinate `R⁻¹π` has a smooth local
-section with values in `Z`. -/
 theorem exists_local_section_of_graph_BPRE {H E : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
     [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] (Z : Set H) (L : Submodule ℝ H) (π : H →L[ℝ] E)
     (hπ : ‖π‖ ≤ 1) {m a R₀ ρ R : ℝ} (hR : 0 < R) (hm : ∀ v ∈ L, m * ‖v‖ ≤ ‖π v‖) (hma : a < m)
@@ -339,9 +266,6 @@ theorem exists_local_section_of_graph_BPRE {H E : Type*} [NormedAddCommGroup H] 
   · change G (σ (R • (R⁻¹ • π) w)) = w
     rw [hRR, hσw, hwt]
 
-/-- **Chart (bijective local diffeomorphism ⇒ diffeomorphism).** If `κ` is a bijection from
-`Z ∩ O` (`O` open) onto an open `D`, and through every point of `Z ∩ O` it has a smooth local
-section with values in `Z`, then its inverse `φ : E → H` is smooth on `D`. -/
 theorem exists_smooth_inverse_of_local_sections_BPRE {H E : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H] [NormedAddCommGroup E] [NormedSpace ℝ E]
     (Z O : Set H) (hO : IsOpen O) (κ : H → E)
     (D : Set E) (hD : IsOpen D) (hbij : BijOn κ (Z ∩ O) D)
@@ -364,8 +288,6 @@ theorem exists_smooth_inverse_of_local_sections_BPRE {H E : Type*} [NormedAddCom
     exact hbij.injOn (hmaps hb'D) h1 ((hinv.2 hb'D).trans (hγZ b' hb'U).2.symm)
   exact hγb.congr_of_eventuallyEq heq
 
-/-- **Properness of the chart.** For a continuous inverse `φ` on `D`, compact subsets of `D` have
-compact full preimages in `V`. -/
 theorem isCompact_inter_preimage_BPRE {H E : Type*} [TopologicalSpace H] [TopologicalSpace E]
     (V : Set H) (κ : H → E) (D : Set E) (φ : E → H)
     (hφ : ContinuousOn φ D) (hinv : InvOn φ κ V D) (hmaps : MapsTo φ D V) {K : Set E}
@@ -384,12 +306,6 @@ end Chart
 
 section Assembly
 
-/-- **CGP07 on naive data (assembly).** For every target `a` of the full ball `B(0, 5.5ℓ)` suppose
-there is a local graph (orthogonal-sum form over `L` with CGP06's hypotheses for the coordinate `u`,
-the two-sided set equality on `B(x, ρ)`) containing every candidate of `V = V_i⁰` over `a` ((SN)
-containment), and a source point of the threshold-6 domain `B⁶` whose image is in `V` over `a`.
-Then `u/R : V → B(0, 5.5ℓ)` is bijective, `V ⊆ f(B⁶)`, its inverse is smooth on the ball, and
-compact subsets of the ball have compact preimages in `V`. -/
 theorem cgp07_marked_patch_chart_BPRE {H E : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
     [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] {M : Type*} (Z : Set H) (u : H →L[ℝ] E) (hu : ‖u‖ ≤ 1)
     (v : H →L[ℝ] ℝ) {R ℓ : ℝ} (hR : 0 < R) (f : M → H) (B6 : Set M)
@@ -412,7 +328,6 @@ theorem cgp07_marked_patch_chart_BPRE {H E : Type*} [NormedAddCommGroup H] [Inne
   set V := markedPatch_BPRE Z u v R ℓ with hV
   have hmapsV := mapsTo_markedPatch_BPRE Z u v ℓ hR
   have hVZ : V ⊆ Z := fun w hw => hw.1
-  -- uniqueness: all candidates over one target lie on one graph
   have hinj : InjOn (R⁻¹ • u) V := by
     refine injOn_of_local_injOn_BPRE V Z hVZ _ fun w hw => ?_
     obtain ⟨x, ρ, R₀, m, s, L, g, hm, hsm, -, hg, hDg, hZ, hball⟩ := hgraph _ (hmapsV hw)
@@ -425,7 +340,6 @@ theorem cgp07_marked_patch_chart_BPRE {H E : Type*} [NormedAddCommGroup H] [Inne
     simpa only [clm_smul_apply_BPRE, smul_smul, mul_inv_cancel₀ hR.ne', one_smul]
       using h
   obtain ⟨hbij, hexh⟩ := bijOn_and_exhaustion_BPRE V (R⁻¹ • u) _ f B6 hinj hmapsV hex
-  -- chart: local sections from the graphs
   have hloc : ∀ w ∈ Z ∩ markedCondition_BPRE u v R ℓ, ∃ U : Set E, IsOpen U ∧ (R⁻¹ • u) w ∈ U ∧
       ∃ γ : E → H, ContDiffOn ℝ ∞ γ U ∧ (∀ b ∈ U, γ b ∈ Z ∧ (R⁻¹ • u) (γ b) = b) ∧
         γ ((R⁻¹ • u) w) = w := by
@@ -441,8 +355,6 @@ theorem cgp07_marked_patch_chart_BPRE {H E : Type*} [NormedAddCommGroup H] [Inne
   refine ⟨hbij, hexh, φ, hφ, hinvφ, hmapsφ, fun K hKD hK => ?_⟩
   exact isCompact_inter_preimage_BPRE V _ _ φ hφ.continuousOn hinvφ hmapsφ hKD hK
 
-/-- Existence over every target from the inner section (the hypothesis `hex` of the assembly):
-`cgp07_existence_BPRE` for every `a ∈ B(0, 5.5ℓ)`. -/
 theorem cgp07_existence_all_BPRE {H E : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H] [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] {M : Type*} (Z : Set H) (u : H →L[ℝ] E) (hu : ‖u‖ ≤ 1)
     (v : H →L[ℝ] ℝ) (hv : ‖v‖ ≤ 1) (f F' : M → H) (s : E → M) (ρ : M → ℝ) (B6 : Set M)
@@ -460,13 +372,6 @@ theorem cgp07_existence_all_BPRE {H E : Type*} [NormedAddCommGroup H] [NormedSpa
   cgp07_existence_BPRE Z u hu v hv f F' s ρ B6 hR hc hsmall hsmall' ha (hcont a ha) (hsec a ha)
     (herr a ha) (hρ a ha) (hplat a ha)
 
-/-- **CGP07 on primitive data.** Rough graph `Φ` (slope `≤ Ω` on a convex `C`), (OS)
-`Ω ≥ 1`, `e ≤ Σ/1000`, `0 ≤ ε ≤ 1/(1000(Ω+1))`; for every target `a ∈ B(0, 5.5ℓ)` a center `x a`
-with `a ∈ C`, `|R⁻¹ x a - Φ a| ≤ e`, `r(a) ≥ (9/20)ΣR`, `r(a)/4 ≤ ρ(a)`, and a local graph (CGP06's
-hypotheses for `u`, two-sided set equality on `B(x a, ρ a)`); CGP05's (MW) witness for every point of
-`V = V_i⁰`; and the inner-section data on the closed balls `B̄(a, r₀)` (values, cumulative error,
-scale, plateau). Then `u/R : V → B(0, 5.5ℓ)` is bijective, `V ⊆ f(B⁶)`, the inverse is smooth on the
-ball and compact sets have compact preimages in `V`. -/
 theorem cgp07_one_sheet_BPRE {H E : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
     [FiniteDimensional ℝ H] [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
     {M : Type*} (Z : Set H) (u : H →L[ℝ] E) (hu : ‖u‖ ≤ 1) (v : H →L[ℝ] ℝ) (hv : ‖v‖ ≤ 1)

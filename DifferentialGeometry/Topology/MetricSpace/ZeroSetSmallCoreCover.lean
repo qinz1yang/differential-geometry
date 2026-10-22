@@ -1,17 +1,5 @@
 import DifferentialGeometry.Topology.MetricSpace.VariableRadiusCover
 
-/-!
-# The zero-set cover with maximal selected centers (LC64)
-
-Blueprint `master207A.tex`, LC64 (`thm:collapse-zero-small-core-cover`, lines 23621–23673).
-On a compact metric space, a radius assignment squeezed between two multiples of a positive
-continuous scale admits a finite selection of centers which are maximal candidates in the sense
-of LC62. Their open balls are pairwise disjoint and meet the set `Z`, the neighboring radius
-and scale-ratio bounds hold on the closed ten-radius balls, the five-radius balls cover `Z`, and,
-whenever every selected center satisfies the closed annular exclusion, the open tenth-radius
-balls cover `Z`. The radius assignment is never changed after the selection.
--/
-
 set_option autoImplicit false
 
 open Set Metric
@@ -20,8 +8,6 @@ namespace Metric
 
 variable {X : Type*} [MetricSpace X]
 
-/-- LC64 with the maximality of the selected centers (LC62) exported, for an arbitrary
-totally bounded space with a positive floor and a finite ceiling on the radii. -/
 theorem exists_finite_maximal_ball_cover_of_bounded_radii
     (htot : TotallyBounded (Set.univ : Set X)) (Z : Set X) (r : X → ℝ)
     {rmin R : ℝ} (hmin : 0 < rmin) (hlower : ∀ p, rmin ≤ r p) (hupper : ∀ p, r p ≤ R) :
@@ -50,10 +36,6 @@ theorem exists_finite_maximal_ball_cover_of_bounded_radii
     obtain ⟨i, hi, _, _, _, hsub⟩ := hcover v ⟨hvZ, hmax⟩
     exact mem_iUnion₂.mpr ⟨i, hi, hsub hzball⟩
 
-/-- **LC64.** Zero-set cover from annular exclusion. The selected centers are maximal
-candidates (LC62), the selected open balls are disjoint and meet `Z`, the neighboring radius and
-scale-ratio bounds hold on the closed ten-radius balls, the five-radius balls cover `Z`, and the
-closed annular exclusion at every selected center gives the open tenth-radius cover. -/
 theorem exists_zero_set_small_core_cover [CompactSpace X]
     (Z : Set X) (r ρ : X → ℝ) (hρ : Continuous ρ) (hρpos : ∀ p, 0 < ρ p)
     {T U : ℝ} (hT : 0 < T) (hTU : T ≤ U)

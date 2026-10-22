@@ -1,20 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6J10DepthExtendCXJP
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6KRouteNoJ10CeilP6JG
 
-/-!
-# J10GEN2A G1a：具名合成 driver（O-CH11-J10GEN2A，后缀 `_P6JA`）
-
-`kRouteHICond_noJ10_full_P6JA` = J10GEN G1b `kRouteHICond_noJ10_firstExit_P6JG` 的 `hextend` 槽
-由 CX-J10DEPTH G3 `crossingDepthHI_extend_noJ10_CXJP` 填入（`Cext := Ctime′·max(Cg,1)`）。
-无 `hqR`、无 `hceilQ` 槽、无 `hextend` 槽；binder 与 CXJP G4 consumer example 逐字
-（= G1b 删 `hextend` / `Cext`），全部按名传参。结论 = KRouteHICond driver 结论逐字
-（`∃ σ, StrictMono σ ∧ ∀ T > 0, DepthExtendable Hs ts ys R σ T`）。
-PROVISIONAL[E 层 binder：`hdistC`（HDISTC2 / FINCOND；K→E 桥 `hdistC_seq_of_eventPrefix_P6JA`）、
-J10WIRE (B) 族（`hsmall` `hclock` `a₀X` `hpinX` `hRa` records-X 族 `hfinX`）、
-`hsepX`（HSCALE `WindowNeckScaleBudget_P6HS`）]。
-由 build-logs/scratch/O-CH11-J10GEN2A/gen0.py 从 `P6J10DepthConsumerCXJP.lean` 的 example 生成。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -22,23 +8,18 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
 namespace ObservedHistory
 
-/-- **G1a（`_P6JA`，PROVISIONAL：E 层 `hdistC` / J10WIRE (B) 族 / `hsepX`）**：
-KRouteHICond driver 的无 J10 合成形（G1b + CXJP hextend）。
-相对旧 driver `exists_subseq_htraced_extendAt_lateHI_cond_P6CD`：删 `hqR`、`hqcan2`、
-`hderivC`（由 hgood + `hdistC` 产）、`hsurvive`（J10CORE 核 + first-exit ceiling）、
-`hextend`（CXJP）；加 `hR` / `hRlim` / hgood 族 / (B) 族 / `hsepX`。 -/
 theorem kRouteHICond_noJ10_full_P6JA
     {Ctime : ℝ≥0}
     {phi : ℝ → ℝ}
@@ -212,7 +193,7 @@ theorem kRouteHICond_noJ10_full_P6JA
     {r : ℝ}
     (hC2 : 0 ≤ C2')
     (hr : 0 < r)
-    (hsmall : ∀ n, GC.LongTime.hasSmallParabolicCurvature (Hs n) (Tn n) (pT n) r)
+    (hsmall : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Hs n) (Tn n) (pT n) r)
     (hclock : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - r ^ 2)
     (a₀X : ℕ → ℝ)
     (ha₀X : ∀ n, 0 ≤ a₀X n)
@@ -259,4 +240,4 @@ theorem kRouteHICond_noJ10_full_P6JA
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

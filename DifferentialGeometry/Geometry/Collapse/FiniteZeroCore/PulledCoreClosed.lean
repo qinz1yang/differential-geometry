@@ -1,23 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.PulledCoreType
 
-/-!
-# LC38, closed form, for a finite model: the source sublevel is a model core
-
-Frozen blueprint master207A, LFR54 (A:29526) / LPA05 (A:30555): the identifications "apply to the
-ACTUAL sublevels and include their boundary". `PulledCoreType` (statement T3 of lane LFR49) moves
-the pulled-back source core `D = B̄(n, 3) ∩ (η_i ∘ j_i)⁻¹(-∞, ρ]` onto the constant-height core
-`{u ≤ ρ'}` by LC47's isotopy `K`, and records only the OPEN-ball consequence. The closed sublevel is
-already carried: `j_i '' D = {η_i ≤ ρ}` and `K 1 '' D = {u ≤ ρ'}`, so the ambient partial
-diffeomorphism `j_i⁻¹ ≫ K 1 : M_i ⇀ N` sends the ACTUAL source sublevel `{η_i ≤ ρ}` (with its
-boundary) onto the model core `{u ≤ ρ'}`.
-
-`eventually_closed_core_of_pulled_core` states this for EVERY radial function satisfying the
-LC30-type bounds on one tail (the function is quantified inside the tail, after the threshold
-`T₁`), so it applies to radial functions chosen afterwards (LPA02's LC67 function). Only the
-bounds used by the isotopy are assumed (closeness `< 1/40`, `ε`-Lipschitz error, smoothness on the
-annulus `1/10 ≤ d ≤ 10`); the gradient bound of T3 is used only for its open-ball clause.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -42,14 +24,6 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [rmM : ∀ i, IsRiemannianManifold I (M i)] [cM : ∀ i, CompleteSpace (M i)]
   [crM : ∀ i, IsContinuousRiemannianBundle E (fun x : M i => TangentSpace I x)]
 
-/-- **LC38, closed form (finite model, normalized scale).** In the setting of
-`eventually_open_ball_core_type_of_pulled_core` (smooth comparison maps `j_i` with buffer,
-distortion `< 1/40` and coverage; the pushed field `dj_i V` with LC44's source margins; a proper
-core coordinate `u` with `du(V) > 0` beyond `T₀` and `{u ≤ T₀} ⊆ B(n, 1/20)`): there is `T₁ > T₀`
-such that one tail has, for EVERY radial function `η` with `|η - d(j_i n, ·)| < e_η < 1/40`,
-`ε`-Lipschitz error and smooth near `{1/10 ≤ d(j_i n, ·) ≤ 10}`, every `ρ ∈ [1/5, 2]` and every
-`ρ' ∈ (T₀, T₁)`, an ambient partial diffeomorphism `Ψ : M_i ⇀ N` whose source contains the actual
-sublevel `{η ≤ ρ}` and maps it onto the model core `{u ≤ ρ'}`. -/
 theorem eventually_closed_core_of_pulled_core
     {N : Type} [mN : MetricSpace N] [ChartedSpace H N] [IsManifold I ∞ N] [pN : ProperSpace N]
     (gSeq : ∀ i, SmoothRiemannianMetric I (M i)) (hSeqNorm : ∀ i, IsMetricNorm (gSeq i))
@@ -80,7 +54,6 @@ theorem eventually_closed_core_of_pulled_core
       ∀ ρ ∈ Icc (1 / 5 : ℝ) 2, ∀ ρ' ∈ Ioo T₀ T₁,
         ∃ Ψ : PartialDiffeomorph I I (M i) N ∞,
           {y | η y ≤ ρ} ⊆ Ψ.source ∧ Ψ '' {y | η y ≤ ρ} = {x | u x ≤ ρ'} := by
-  -- the height bound of the model core region `B̄(n, 3)`
   obtain ⟨Tb, hTb⟩ : ∃ Tb : ℝ, ∀ x ∈ closedBall n 3, u x < Tb := by
     obtain ⟨c, hc⟩ := ((isCompact_closedBall n 3).image hu).isBounded.bddAbove
     exact ⟨c + 1, fun x hx => by linarith [hc (mem_image_of_mem u hx)]⟩
@@ -96,7 +69,6 @@ theorem eventually_closed_core_of_pulled_core
   have hn4 : n ∈ ball n 4 := mem_ball_self (by norm_num)
   have hb4 : ball n 4 ⊆ (j i).source := ball_subset_closedBall.trans hsrci
   have hb3 : closedBall n 3 ⊆ ball n 4 := closedBall_subset_ball (by norm_num)
-  -- the pulled-back core
   set D : Set N := closedBall n 3 ∩ {x | η (j i x) ≤ ρ} with hDdef
   have hDsrc : D ⊆ (j i).source := fun x hx => hb4 (hb3 hx.1)
   have hsmall : ∀ x ∈ ball n 4, η (j i x) ≤ ρ → dist x n < 3 := by
@@ -121,7 +93,6 @@ theorem eventually_closed_core_of_pulled_core
   have hηjc : ContinuousOn (fun x => η (j i x)) (closedBall n 3) :=
     hηc.comp_continuousOn ((j i).contMDiffOn.continuousOn.mono fun x hx => hb4 (hb3 hx))
   have hDcl : IsClosed D := hηjc.preimage_isClosed_of_isClosed isClosed_closedBall isClosed_Iic
-  -- the open part `{η ∘ j < ρ}` of the core
   set O : Set N := ((j i).source ∩ ball n 4) ∩ (fun x => η (j i x)) ⁻¹' Iio ρ with hOdef
   have hOo : IsOpen O :=
     (hηc.comp_continuousOn ((j i).contMDiffOn.continuousOn.mono inter_subset_left)).isOpen_inter_preimage
@@ -129,7 +100,6 @@ theorem eventually_closed_core_of_pulled_core
   have hOD : O ⊆ D := fun x hx => by
     have hlt : η (j i x) < ρ := hx.2
     exact ⟨mem_closedBall.mpr (hsmall x hx.1.2 hlt.le).le, show η (j i x) ≤ ρ from hlt.le⟩
-  -- LC47 hypotheses
   have hAD : {x | u x ≤ T₀} ⊆ interior D := by
     intro x hx
     have hxn : x ∈ ball n (1 / 20) := hT₀ hx
@@ -202,10 +172,8 @@ theorem eventually_closed_core_of_pulled_core
       have h := sub_mul_le_mvfderiv_of_lipschitz_sub_dist (I := I) (gSeq i) (hSeqNorm i) hpq
         hηd hlipη hZB hdir
       linarith
-  -- LC47: the model isotopy onto the constant-height core
   obtain ⟨K, -, -, -, -, hK1⟩ := exists_isotopy_of_common_outward_field hu hWu huW
     (⟨hρ'.1, hρ'.2⟩ : ρ' ∈ Ioo T₀ T₁) hKc hKW V hVW hpos hDcl hAD hDb hdef
-  -- the ambient map `j_i⁻¹ ≫ K 1`
   refine ⟨(j i).symm.trans (K 1).toPartialDiffeomorph, ?_, ?_⟩
   · rw [PartialDiffeomorph.trans_source, PartialDiffeomorph.symm_source, ← hjD]
     rintro _ ⟨x, hx, rfl⟩

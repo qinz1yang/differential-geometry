@@ -3,30 +3,21 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.SurgerySupplie
 
 set_option autoImplicit false
 
-/-!
-# CX-SPINE G10：native canonical 供给给实际高中心测试球 κ
-
-同一 history / time / metric 上，native S5 供给中心 witness，低曲率同分支点排除 round。
-受控球的实际 terminal curvature bound 支付 static volume theorem 的中心 Rm 条件。
-κ 在 F/q/history/time/points/radius 之前选定；未声称覆盖低于 native threshold 的中心。
--/
-
 noncomputable section
 
 open Set DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- native S5 和同分支 scalar gap 给实际受控球的统一 κ 下界。 -/
 theorem native_tested_kappa_of_scalar_gap_CXSP (ε C1 C2 : ℝ) :
     ∃ κ : ℝ, 0 < κ ∧ ∀ {P : OrientedThreeStage.{u}} {g : P.Metric}
-      {F : GC.Interface.RawSurgery P g} {q : CutoffParameters},
+      {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters},
       HistoryCanonicalSupply_C11S F q.neckRadius ε C1 C2 →
       ∀ n, let H := (F.tower.history n).toHistory;
       ∀ (v : Icc (0 : ℝ) H.horizon) (x p : (H.stageAt v).Carrier),
@@ -48,10 +39,9 @@ theorem native_tested_kappa_of_scalar_gap_CXSP (ε C1 C2 : ℝ) :
   exact hvol W hchart p hp hgap b hball.1
     (ObservedHistory.isParabolicallyRmControlledBall.terminal_curvature_bound H hball x hx)
 
-/-- 实际 native 小种子支付 scalar gap，故同分支全部高中心都有 κ-tested volume。 -/
 theorem native_small_seed_tested_kappa_CXSP (ε C1 C2 : ℝ) :
     ∃ κ : ℝ, 0 < κ ∧ ∀ {P : OrientedThreeStage.{u}} {g : P.Metric}
-      {F : GC.Interface.RawSurgery P g} {q : CutoffParameters},
+      {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters},
       HistoryCanonicalSupply_C11S F q.neckRadius ε C1 C2 →
       ∀ n, let H := (F.tower.history n).toHistory;
       ∀ (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier) (r : ℝ),
@@ -93,4 +83,4 @@ theorem native_small_seed_tested_kappa_CXSP (ε C1 C2 : ℝ) :
     exact mem_connectedComponent
   exact hvol hcan n t x p hp hnative hgap b hball
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

@@ -1,9 +1,9 @@
 import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.Control
 import DifferentialGeometry.Geometry.Curvature.Riemann.Basic.Sections
-
 import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.MetricComparison
 import Mathlib.Topology.Instances.Matrix
 import Mathlib.LinearAlgebra.QuadraticForm.Basic
+
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
@@ -11,7 +11,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Tensor.Coordinates
@@ -640,7 +640,6 @@ theorem sqrt_tower_le_compL2
               frame hframe y')
             (frameComp0S (I := I) T frame) j y)) from rfl, hsq]
 
-
 omit [I.Boundaryless] [IsManifold I 2 M] [ContMDiffVectorBundle 1 E (TangentSpace I : M → Type _) I]
     [Fintype Idx] [DecidableEq Idx] in
 omit [SigmaCompactSpace M] in
@@ -757,4 +756,4 @@ theorem movingGinv_le
     _ = Real.sqrt (Fintype.card Idx) * (2 * Beq) := by
         rw [one_div, div_eq_mul_inv, inv_inv]
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

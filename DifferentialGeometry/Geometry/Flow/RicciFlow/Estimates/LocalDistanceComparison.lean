@@ -7,7 +7,7 @@ open Set
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H]
@@ -113,4 +113,4 @@ theorem isCompact_intrinsic_closedBall_of_terminal_ball
   exact (DifferentialGeometry.riemannianEDistOf_le_restrictOpen g W p x).trans
     (hbound.trans (hmul.trans hfit))
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

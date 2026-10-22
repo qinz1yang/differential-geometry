@@ -2,34 +2,13 @@ import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4Chain
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4Complete
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdp01
 
-/-!
-# Register V4 yields the chain: the final consumer (lane C14-REG-CHAIN, G2)
-
-`register_yields_chain_RGC` is lane FC39-V4C(b)'s final consumer `exists_closed_complete_V4C` with
-ONE more cap layer (`exists_chainStrategy_RGC` at `closedStrategyCompleteV4C`: FC27's three test
-thresholds in the register's slots) and ONE more exit on every member of every register's tail:
-at the SAME instance `F` of the final family (C14D, projected to `LocalChartPacketsC14`), every
-selection `sel` of original preimages carries a chain
-
-`C : Gaf02Chain F.family.toLocalChartPackets K (Ξ_j(Γ_j)) Γ Σ e c (stageCwAt_V4C R.stage)`,
-`C.sel = sel`,
-
-whose numbers are the register's stage values field by field (they index its type), and whose
-scale `s = C.scale = ℓ_ρ(C.E)` satisfies EDP01's (SD) with the REGISTER'S
-`C_ρ = closedScaleConstantV4 D T R.stage` (D66-5: the chain constant
-`100(L_gaf+1)(1 + b_gaf + c_w^{(0)}/Σ₀)` of `Gaf02Chain.edp01_GAF8` is dominated by the register's
-`C_ρ`, fixed at the stage, before `Δ, Λ`, with `C_ρΔΛ < 10⁻⁶` at every register). `T` still
-refines `closedStrategyCompleteV4C` (the chain caps keep `N_b, c_w, I₁, LmaxLow, endpointUp`), so
-every register-level request and every native exit of `exists_closed_complete_V4C` holds verbatim.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry GC.Endpoint GC.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -44,10 +23,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-- **Register V4 yields the chain** (G2, see the module header): every conclusion of
-`exists_closed_complete_V4C` at a strategy refining `closedStrategyCompleteV4C`, and on every member
-of every register's tail, at the same instance of the final family, the chain object on the
-register's own stage data for every selection, with EDP01's (SD) at the register's `C_ρ`. -/
 theorem register_yields_chain_RGC (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ x, 0 < x → 0 < A x) (Wseq : ℕ → CompactCarrier.{u})
     (gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier)
@@ -170,6 +145,5 @@ theorem register_yields_chain_RGC (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     refine ⟨hdiff, hval.trans ?_, fun v => (hder v).trans ?_, hpos⟩
     · exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hdom hΛ) hρp.le
     · exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hdom hΛ) (Real.sqrt_nonneg _)
-
 
 end DifferentialGeometry.Geometry.Collapse

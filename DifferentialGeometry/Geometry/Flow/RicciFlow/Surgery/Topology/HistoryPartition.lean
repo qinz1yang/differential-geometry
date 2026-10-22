@@ -3,7 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySlic
 noncomputable section
 open Set
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 variable (H : ObservedHistory.{u})
@@ -58,4 +58,4 @@ theorem pairwise_disjoint_stageDomain :
   exact hij (((H.mem_stageDomain_iff a i).mp hti).symm.trans
     ((H.mem_stageDomain_iff a j).mp htj))
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

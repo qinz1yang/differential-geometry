@@ -10,12 +10,12 @@ import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
 set_option autoImplicit false
 noncomputable section
 
-open DifferentialGeometry GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff BigOperators
 
 namespace DifferentialGeometry.Geometry.Hyperbolic.HyperbolicCusp
 
-theorem exists_torus_metric_frame (C : HyperbolicCusp) (p : Torus) :
+theorem exists_torus_metric_frame (C : HyperbolicCusp) (p : Topology.Torus) :
     ∃ L : (Fin 2 → ℝ) ≃L[ℝ] TorusCoverVector,
       ∀ v w, C.torusMetric.inner p (L v) (L w) =
         v 0 * w 0 + v 1 * w 1 := by
@@ -43,7 +43,7 @@ theorem exists_torus_metric_frame (C : HyperbolicCusp) (p : Torus) :
   ring
 
 theorem exists_orthonormal_cover_projection (C : HyperbolicCusp) :
-    ∃ q : (Fin 2 → ℝ) → Torus,
+    ∃ q : (Fin 2 → ℝ) → Topology.Torus,
       IsCoveringMap q ∧ Function.Surjective q ∧
       IsLocalDiffeomorph 𝓘(ℝ, Fin 2 → ℝ) torusModel ∞ q ∧
       ∀ (z v w : Fin 2 → ℝ),
@@ -53,7 +53,7 @@ theorem exists_orthonormal_cover_projection (C : HyperbolicCusp) :
           v 0 * w 0 + v 1 * w 1 := by
   obtain ⟨p, q₀, hcover, hsurj, hlocal, hmetric⟩ := C.exists_flat_cover_projection
   obtain ⟨L, hL⟩ := C.exists_torus_metric_frame p
-  let q : (Fin 2 → ℝ) → Torus := q₀ ∘ L
+  let q : (Fin 2 → ℝ) → Topology.Torus := q₀ ∘ L
   refine ⟨q, hcover.comp_homeomorph L.toHomeomorph, hsurj.comp L.surjective,
     isLocalDiffeomorph_comp hlocal L.toDiffeomorph.isLocalDiffeomorph, ?_⟩
   intro z v w

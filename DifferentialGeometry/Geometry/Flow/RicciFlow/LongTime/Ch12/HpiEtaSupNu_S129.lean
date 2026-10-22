@@ -1,34 +1,22 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HpiEndS_O32
 
-
 set_option autoImplicit false
-
-/-! CH12-S129 G1: `hpi03_discrete_from_beta_O54` with ONE extra output conjunct
-`∀ j, (βη T)⁻¹ ≤ (ν j : ℝ) + 1` (i.e. `n(T) + 1 ≤ ν j + 1`, the bound `hn` the O54 proof already proves for the
-sup clause).  Reason: S101 HDd v4 needs the all-`j` Ioo lift clause, whose scalar-sign producer needs `2 ≤ ν j` for ALL `j`
-(the abstract tuple of O54 forgets `ν`'s lower bound).  Text cut mechanically from HpiEtaSup_O54.lean l.1-231;
-edits: name suffix, the output conjunct (statement), one extra bullet (proof). -/
 
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology Set
-open Manifold GC.LongTime DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.RicciFlow.Surgery.Topology Set
+open Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff ENNReal
 
 universe u
 
-namespace GC.LongTime.Ch12
-
-/-! CH12-O54: η-sup copies of `hpi03_discrete_from_beta_O32` / `hpi03_discrete_from_endS_O32`
-(same statements and proofs, plus an output bound `∀ j, η j ≤ βη T` with `βη → 0`; the level
-index is `ν j := findGreatest (Th n ≤ 2 ^ j T) (j + n(T))`, `n(T) := findGreatest (Th n ≤ T) ⌊T⌋₊`).
-Needed by S101 HDd v4 (`∀ j, η j ≤ ε₀` for large slices). -/
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 theorem hpi03_discrete_from_beta_S129 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) (wstar a : ℝ)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) (wstar a : ℝ)
     (β : ℝ → ℝ)
     (hreq :
       ∀ (ε R : ℝ) (k : ℕ), 0 < ε → 0 < R → ∃ Tth : ℝ,
@@ -242,4 +230,4 @@ theorem hpi03_discrete_from_beta_S129 {P : OrientedThreeStage.{u}} {g : P.Metric
   · intro h0 p hp
     exact ((hSj 0).2.1 h0 p hp).trans (congrFun hst0 p)
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

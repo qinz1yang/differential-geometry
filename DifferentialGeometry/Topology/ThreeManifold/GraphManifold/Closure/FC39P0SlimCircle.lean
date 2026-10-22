@@ -3,21 +3,16 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SphereProduct
 import DifferentialGeometry.Topology.Manifold.ProductSectionEmbedding
 import DifferentialGeometry.Topology.Manifold.ImmersionCriterionInteriorTarget
 
-/-!
-The X136 closed slim singleton on the actual closed model S²×S¹. The second-factor map and the
-sphere over Circle1 use the same product diffeomorphism and the actual empty model boundary.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold.Assembly.FC39P0.X136
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X136
 
 def slimW : CompactCarrier.{0} := NoCuts.carrier sphereTwoTimesCircleLift
 
@@ -111,4 +106,4 @@ def slimModel : SlimModel slimPiece :=
   .overCircle slimProjection slimProjection_smooth slimProjection_submersion slimFibre
     (wholePiece_boundary sphereTwoTimesCircleLift)
 
-end GC.GraphManifold.Assembly.FC39P0.X136
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X136

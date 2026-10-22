@@ -73,7 +73,6 @@ private theorem comparison_transport
     exact (f.apply_symm_apply (Φ p)).symm
   simpa only [hd] using he
 
-
 theorem exists_isometry_close_of_homotopyEquiv
     (g : SmoothRiemannianMetric (𝓡 3) M) (K : ℝ) (hK : K < 0)
     (hgcurvature : hasConstantSectionalCurvature g K)

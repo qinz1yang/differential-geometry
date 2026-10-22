@@ -5,8 +5,9 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching.Defini
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.SmoothCheegerGromovLimit
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedGlobal
 import DifferentialGeometry.Geometry.Curvature.Metric.Conditions
+
 open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
@@ -17,7 +18,7 @@ noncomputable section
 
 universe u
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 namespace HamiltonPositiveRicci
 
 open Bundle
@@ -32,7 +33,7 @@ variable [SigmaCompactSpace M] [T2Space M]
 
 def hamiltonMetricConnectionFamilyCore
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : DifferentialGeometry.PDE.RicciFlow.SolutionOn (I := I) (M := M) D)
+    (S : DifferentialGeometry.RicciFlow.SolutionOn (I := I) (M := M) D)
     (g0 : SmoothRiemannianMetric I M) :
     DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real where
   metric := fun t => by
@@ -54,8 +55,8 @@ def hamiltonMetricConnectionFamilyCore
 
 structure HamiltonFiniteTimeFlow (g0 : SmoothRiemannianMetric I M) where
   D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval
-  S : DifferentialGeometry.PDE.RicciFlow.SolutionOn (I := I) (M := M) D
-  isSmooth : DifferentialGeometry.PDE.RicciFlow.IsSmoothSolutionOn (I := I) (M := M) S
+  S : DifferentialGeometry.RicciFlow.SolutionOn (I := I) (M := M) D
+  isSmooth : DifferentialGeometry.RicciFlow.IsSmoothSolutionOn (I := I) (M := M) S
   startsAt : S.family.metric D.initial = g0
   curvUnbounded : forall K : Real, exists t : Real, exists x : M,
     t ∈ D.carrier /\
@@ -65,21 +66,21 @@ structure HamiltonFiniteTimeFlow (g0 : SmoothRiemannianMetric I M) where
 abbrev hamiltonSolution
     {g0 : SmoothRiemannianMetric I M}
     (P : HamiltonFiniteTimeFlow (I := I) (M := M) g0) :
-    DifferentialGeometry.PDE.RicciFlow.SolutionOn (I := I) (M := M) P.D :=
+    DifferentialGeometry.RicciFlow.SolutionOn (I := I) (M := M) P.D :=
   P.S
 
 def hamiltonScalar
     {g0 : SmoothRiemannianMetric I M}
     (P : HamiltonFiniteTimeFlow (I := I) (M := M) g0) :
     Real -> M -> Real :=
-  DifferentialGeometry.PDE.RicciFlow.SolutionOn.scalar (I := I) (hamiltonSolution (I := I) P)
+  DifferentialGeometry.RicciFlow.SolutionOn.scalar (I := I) (hamiltonSolution (I := I) P)
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
 theorem hamilton_scalar_space_time_continuous
     {g0 : SmoothRiemannianMetric I M}
     (P : HamiltonFiniteTimeFlow (I := I) (M := M) g0) :
-    DifferentialGeometry.PDE.RicciFlow.ScalarSTContOn
+    DifferentialGeometry.RicciFlow.ScalarSTContOn
       (I := I) (M := M) (hamiltonSolution (I := I) (M := M) P) := by
   exact P.isSmooth.scalarSTCont
 
@@ -132,8 +133,8 @@ structure HamiltonCGHLimit (I : ModelWithCorners Real E H) (M : Type u)
   [t2TangentBundle : T2Space (TangentBundle I N)]
   basepoint : N
   D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval
-  S : DifferentialGeometry.PDE.RicciFlow.SolutionOn (I := I) (M := N) D
-  isSolution : DifferentialGeometry.PDE.RicciFlow.IsSolutionOn (I := I) S
+  S : DifferentialGeometry.RicciFlow.SolutionOn (I := I) (M := N) D
+  isSolution : DifferentialGeometry.RicciFlow.IsSolutionOn (I := I) S
   sourceTerm : Nat ->
     DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.{u} (I := I) D
   origIndex : Nat -> Nat
@@ -220,8 +221,8 @@ def limitTracefreeRicciZeroAt (L : HamiltonCGHLimit (I := I) M) (t : Real) : Pro
   letI : SigmaCompactSpace L.N := L.sigmaCompact
   letI : T2Space L.N := L.t2
   forall x : L.N,
-    DifferentialGeometry.PDE.RicciFlow.traceFreeRicciNormSq L.S.scalar
-      (DifferentialGeometry.PDE.RicciFlow.ricciNorm (I := I) L.S) t x = 0
+    DifferentialGeometry.RicciFlow.traceFreeRicciNormSq L.S.scalar
+      (DifferentialGeometry.RicciFlow.ricciNorm (I := I) L.S) t x = 0
 
 def limitTracefreeRicciDecayAt (L : HamiltonCGHLimit (I := I) M) (t : Real) : Prop :=
   letI : TopologicalSpace L.N := L.topology
@@ -231,8 +232,8 @@ def limitTracefreeRicciDecayAt (L : HamiltonCGHLimit (I := I) M) (t : Real) : Pr
   letI : SigmaCompactSpace L.N := L.sigmaCompact
   letI : T2Space L.N := L.t2
   forall x : L.N, forall η : Real, 0 < η ->
-    DifferentialGeometry.PDE.RicciFlow.traceFreeRicciNormSq L.S.scalar
-      (DifferentialGeometry.PDE.RicciFlow.ricciNorm (I := I) L.S) t x <= η
+    DifferentialGeometry.RicciFlow.traceFreeRicciNormSq L.S.scalar
+      (DifferentialGeometry.RicciFlow.ricciNorm (I := I) L.S) t x <= η
 
 def limitEinsteinAt (L : HamiltonCGHLimit (I := I) M) (t : Real) : Prop :=
   letI : TopologicalSpace L.N := L.topology
@@ -260,6 +261,5 @@ def limitRoundAt (L : HamiltonCGHLimit (I := I) M) (t : Real) : Prop :=
           (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) v v)) /\
     constantPositiveSectionalCurvatureMetric (I := I) (M := L.N) g
 
-
 end HamiltonPositiveRicci
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

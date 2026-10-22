@@ -7,7 +7,7 @@ open Bundle Manifold Set
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.ProductCurve
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.ProductCurve
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -199,5 +199,4 @@ theorem map_iteratedDs_curvature_normSq (c : ProductCurve M) (A : QuotientProduc
       (c.coverProjection_lift x t)
   exact (he _).symm.trans (hinner.trans hcover)
 
-
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.ProductCurve
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.ProductCurve

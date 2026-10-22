@@ -7,7 +7,7 @@ open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 open Surgery.Topology
 
@@ -23,7 +23,6 @@ variable [SigmaCompactSpace M]
 variable {D : RealTimeInterval} {a b : ℝ}
 
 include hBoundary hT2 hCompact hNonempty
-
 
 theorem rfs_csf_embedded_area (B : RicciBackground (I := I) (M := M) D a b)
     (hdim : Module.finrank ℝ E = 3) (γ : ℝ → ContinuousFreeLoop M)
@@ -49,5 +48,4 @@ theorem rfs_csf_embedded_area (B : RicciBackground (I := I) (M := M) D a b)
   exact leastArea_slope_le_of_conformal_minimizing_disk B hdim γ hγ hi hemb t ht
     (hctr t htcc) u sigma htrace hconf hharm hmin
 
-
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening

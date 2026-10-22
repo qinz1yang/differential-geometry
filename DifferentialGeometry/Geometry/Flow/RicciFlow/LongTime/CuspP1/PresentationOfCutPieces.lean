@@ -5,12 +5,12 @@ set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology
 open DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology GC.Endpoint GC.Topology Set
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology Set
 open scoped Manifold ContDiff
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {K : ℕ} {slices : ℕ → RegularSlice F.observation}
 
 def slicePhi_CPG (s : RegularSlice F.observation) :
@@ -26,7 +26,6 @@ theorem continuous_val_CPG (s : RegularSlice F.observation) (C : ConnectedCompon
     Continuous (Subtype.val : (s.stage.toClosedOrientedManifold.component C).Carrier → s.stage.Carrier) :=
   continuous_subtype_val
 
-/-- The cut carrier of the decomposition of component `C` mapped into the stage at the slice time. -/
 def psi_CPG (L : LateCutFamily F K slices) (j : ℕ) (C : ConnectedComponents (slices j).stage.Carrier) :
     C((L.decomposition j C).carrier.Carrier, (postStage F.observation (slices j).time).Carrier) :=
   ⟨fun x => (slicePhi_CPG (slices j)).symm
@@ -127,4 +126,4 @@ theorem piece_dichotomy_CPG (L : LateCutFamily F K slices) (j : ℕ) (hj : L.fir
     obtain ⟨i, hi⟩ := Set.mem_iUnion.mp hmem
     exact (hV hy) (Set.mem_iUnion.mpr ⟨i, coreInteriorImage_subset_range_CPG L j hj i hi⟩)
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

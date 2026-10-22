@@ -2,18 +2,6 @@ import DifferentialGeometry.Topology.Manifold.OneManifold.CircleClassification
 import DifferentialGeometry.Topology.Manifold.CircleComponents
 import DifferentialGeometry.Topology.Manifold.SubmersionFiber
 
-/-!
-# Consumer forms of the classification of compact boundaryless one-manifolds
-
-* `nonempty_diffeomorph_circle`: the form requested by lane W4-FCb (model `𝓡 1`).
-* `exists_circle_embedding_connectedComponent'` and
-  `finite_connectedComponents_and_exists_circle_embedding`: every component of a compact
-  boundaryless one-manifold is a smoothly embedded circle, and there are finitely many; no
-  vector field is assumed (compare `CircleComponents.lean`).
-* `nonempty_circle_diffeomorph_regularFiber`: a compact connected regular fibre of a submersion
-  whose source has one dimension more than its target is a circle (the circle clause of LC83).
--/
-
 set_option autoImplicit false
 
 open Set Manifold

@@ -2,24 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimGraph
 import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.SplittingFrame
 import DifferentialGeometry.Geometry.Comparison.FiniteMetric.MinimizingDirections
 
-/-!
-# LFR20 step 4: the ENTIRE zero fibre is the graph over the factor
-
-Blueprint LFR20 (master207A:26358), steps 3–4 ("the whole fiber is the graph over `Z` … this gives
-connectedness as well as its type").
-
-* `nonempty_homeomorph_zeroLevel_of_graph` (topological kernel): let `P : ℝ × Z → X` be continuous
-  and injective on the cylinder `[-b, b] × Z`, `Z` compact, `X` Hausdorff, and let `η` be continuous
-  with `t ↦ η(P(t, z))` strictly increasing on `[-b, b]` and `|η(P(t, z)) - t| < c ≤ b`. If every
-  point of a set `S` with `η = 0` is `P` of a cylinder point, and the cylinder's zero points lie in
-  `S`, then `{x ∈ S | η x = 0} ≃ₜ Z` (by `z ↦ P(T(0, z), z)`, `T` the root of `exists_continuousOn_root`).
-* `hasDerivAt_comp_splitting_line` (the line velocity): on a complete finite-order Riemannian
-  manifold with an exact splitting `Φ : N ≃ᵢ ℓ²(ℝ × W)` and LFR18's vertical field `V` (the unique
-  minimizing direction to the shifted point), every coordinate line `s ↦ Φ⁻¹(s, w)` has velocity `V`:
-  `d/ds f(Φ⁻¹(s, w)) = df(V)` for every `f` differentiable on the line. This turns (LFR20.1) into
-  the strict monotonicity used by the kernel.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -29,8 +11,6 @@ open scoped Topology Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-/-- **LFR20 step 4, topological kernel.** The zero level of `η` in `S` is homeomorphic to `Z`
-through the graph of the root `T(0, ·)`. -/
 theorem nonempty_homeomorph_zeroLevel_of_graph {Z X : Type*} [TopologicalSpace Z] [CompactSpace Z]
     [TopologicalSpace X] [T2Space X] {P : ℝ × Z → X} {b c : ℝ}
     (hP : ContinuousOn P (Icc (-b) b ×ˢ univ)) (hPinj : InjOn P (Icc (-b) b ×ˢ univ))
@@ -98,7 +78,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [CompleteSpace N] {r : ℕ∞} {W : Type*} [MetricSpace W]
 
 omit [CompleteSpace N] in
-/-- The shifted point of a coordinate line is at distance `ℓ`. -/
 theorem dist_splitting_shift (Φ : N ≃ᵢ WithLp 2 (ℝ × W)) (x : N) {ℓ : ℝ} (hℓ : 0 ≤ ℓ) :
     dist x (Φ.symm (toLp 2 ((Φ x).fst + ℓ, (Φ x).snd))) = ℓ := by
   rw [← Φ.dist_eq, Φ.apply_symm_apply]
@@ -110,9 +89,6 @@ theorem dist_splitting_shift (Φ : N ≃ᵢ WithLp 2 (ℝ × W)) (x : N) {ℓ : 
   have := dist_nonneg (x := Φ x) (y := toLp 2 ((Φ x).fst + ℓ, (Φ x).snd))
   nlinarith
 
-/-- **The coordinate lines have velocity `V`.** With LFR18's vertical field `V` (the unique
-minimizing direction to the `ℓ`-shifted point), the line `s ↦ Φ⁻¹(s, w)` satisfies
-`d/ds f(Φ⁻¹(s, w)) = df(V)` at every `t` where `f` is differentiable. -/
 theorem hasDerivAt_comp_splitting_line
     (G : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : N → Type _))
     (hr : 2 ≤ r)
@@ -129,7 +105,6 @@ theorem hasDerivAt_comp_splitting_line
   have hΦx : Φ x = toLp 2 (t, w₀) := Φ.apply_symm_apply _
   have hfst : (Φ x).fst = t := by rw [hΦx]; rfl
   have hsnd : (Φ x).snd = w₀ := by rw [hΦx]; rfl
-  -- the forward line vector is `V x`
   obtain ⟨w, hw1, hdw, hline⟩ := exists_unit_line_expMap_forall G hr hnorm Φ x
     (u := (1 : ℝ)) (by simp)
   have hwV : w = V x := by
@@ -142,7 +117,6 @@ theorem hasDerivAt_comp_splitting_line
       exact mem_singleton _
     rw [hVdir x] at hmem
     exact hmem
-  -- the backward line vector is `-V x`
   obtain ⟨w', hw'1, hdw', hline'⟩ := exists_unit_line_expMap_forall G hr hnorm Φ x
     (u := (-1 : ℝ)) (by simp)
   have hw'V : w' = -w := by
@@ -156,7 +130,6 @@ theorem hasDerivAt_comp_splitting_line
   have hD : ∀ s : ℝ, ((⟨x, V x⟩ : TangentBundle I N), s) ∈ G.geodesicFlowDomain := by
     rw [G.geodesicFlowDomain_eq_univ hr hnorm]
     exact fun _ => mem_univ _
-  -- the geodesic from `x` in direction `V x` is the line
   have hγ : ∀ s : ℝ, (G.geodesicFlow (⟨x, V x⟩ : TangentBundle I N) s).proj =
       Φ.symm (toLp 2 (t + s, w₀)) := by
     intro s

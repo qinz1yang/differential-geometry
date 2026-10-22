@@ -1,31 +1,13 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamily
 import DifferentialGeometry.Geometry.Metric.Approximation.EdgeCenterSplittingExclusion
 
-/-!
-# FDC01: an edge centre outside the zero stratum is a one-stratum point (kernel)
-
-Blueprint `master207B.tex`, FDC01 (`lem:fibration-actual-replacement-edge-chart`, B:7186–7190):
-"EGP01 excludes a two-splitting at `p_i`, and LC18 excludes the three-stratum. The exhaustive LC16
-stratification therefore makes `p_i` a one-stratum point."
-
-* `EdgeFamily.mem_stratum_one_of_not_zero_FDC2` (kernel): at a selected edge centre `j` of an
-  `EdgeFamily` (a strong edge point at its own scale, field `strong`) with qualities `b, s < 10⁻⁶`
-  and `β 2 < 10⁻⁶`, the LC18 input "no `(3, β 3)`-splitting at the scale `ρ(j)`" and `j` outside
-  the zero stratum give `j ∈ scaledSplittingStratum ρ hρ β 1`: the LC16 rank is at most two
-  (`splittingRank_le_two_of_no_three`), not two (EGP01, `scaledSplittingRank_ne_two_of_scaled_edge`)
-  and not zero.
-
-The LC18 input is supplied on the producer's tail in `ActualEdgeCentreStratumApplications.lean`
-(`eventually_edge_centre_one_stratum_FDC2`, from `exists_eventual_rank_exclusion`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -41,9 +23,6 @@ variable {X : Type u} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(
   {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {β : ℕ → ℝ} {Δ σc μ b s b' s' ε γc βc : ℝ}
 
-/-- **FDC01's stratum step** (B:7186–7190, kernel): a selected edge centre with qualities
-`b, s < 10⁻⁶`, `β 2 < 10⁻⁶`, no `(3, β 3)`-splitting at its own scale (LC18's input) and not in the
-zero stratum is a one-stratum point (EGP01 excludes rank two). -/
 theorem EdgeFamily.mem_stratum_one_of_not_zero_FDC2
     (F : EdgeFamily X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc)
     (hb : b < 1 / 1000000) (hs : s < 1 / 1000000) (hβ2 : β 2 < 1 / 1000000)

@@ -10,14 +10,13 @@ open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle MeasureTheor
 open scoped BigOperators Manifold Topology ContDiff
 
 namespace DifferentialGeometry
-namespace PDE
 namespace RicciFlow
 namespace IntrinsicSpectral
 
 open DifferentialGeometry.Integral.Connection
 open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.PDE.DeTurck.RicciLinearization
+open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
 open DifferentialGeometry.Analysis.Spectral.DeTurck
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
 open DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients
@@ -645,7 +644,6 @@ theorem rhs_sub_zero_decomposition
 
 end IntrinsicSpectral
 end RicciFlow
-end PDE
 end DifferentialGeometry
 
 end

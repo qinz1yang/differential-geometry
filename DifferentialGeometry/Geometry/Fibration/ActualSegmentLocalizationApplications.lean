@@ -2,24 +2,13 @@ import DifferentialGeometry.Geometry.Fibration.ActualSegmentLocalization
 import DifferentialGeometry.Geometry.Fibration.ActualZeroDomainEstimates
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14
 
-/-!
-# Consumers on the final family `LocalChartPacketsC14`: GAF06 cutoffs and ZSP02's localization
-
-* `gaf06_circle_cutoff_one_C14`, `gaf06_slim_cutoff_one_C14`: GAF06's "for circles and slim charts
-  its original cutoff is consequently one" (blueprint B:6021–6022), with the chart scales
-  `ℓ = 1` (circle plateau `|η| ≤ 8`) and `ℓ = 10⁵Δ` (slim plateau `|η| ≤ 8·10⁵Δ`).
-* `zsp02_zero_domain_localization_C14`: ZSP02's localization of the second set of (ZD)
-  `{v ≥ .9R, u ≤ .4v}` and of the boundary set (ZF) `{v ≥ .9R, u = .4v}` in the original radial
-  coordinate, for every map with (ZE), on the final family.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -38,26 +27,21 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
 
-/-- The model metrics of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instMetricNC14_GAF2
     (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instChartedNC14_GAF2
     (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instMetricCC14_GAF2
     (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- **GAF06, circle charts** on the final family: (RP) on the segment with `ℓ = 1` forces the
-original circle cutoff to be exactly one. -/
 theorem gaf06_circle_cutoff_one_C14
     (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (hΔ : 1 ≤ Δ) (hσs : 0 ≤ σs) (hσs1 : σs ≤ 1 / 100) (hΛ : 0 ≤ Λ)
@@ -85,8 +69,6 @@ theorem gaf06_circle_cutoff_one_C14
   have hη' : ‖cgpCoord P.toLocalChartFamily P.zero (.inl j) p‖ < 401 / 100 * 1 := hη
   exact circle_cutoff_eq_one_of_coord_le_GAF P.toLocalChartFamilyQ P.zero j hp (by linarith)
 
-/-- **GAF06, slim charts** on the final family: (RP) on the segment with `ℓ = 10⁵Δ` forces the
-original slim cutoff to be exactly one. -/
 theorem gaf06_slim_cutoff_one_C14
     (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (hΔ : 1 ≤ Δ) (hσs : 0 ≤ σs) (hσs1 : σs ≤ 1 / 100) (hΛ : 0 ≤ Λ)
@@ -121,10 +103,6 @@ theorem gaf06_slim_cutoff_one_C14
     norm_num
   · nlinarith
 
-/-- **ZSP02's localization** of the zero domain on the final family: for every map `f` with (ZE)
-(`δ₀ < 1/1000`), the second set of (ZD) lies in `{ζ_k > .899, η_k < .402}`, the boundary set (ZF)
-in `{.398 < η_k < .402}`, and the closed band `.3 ≤ η_k < .381` lies strictly inside the second set
-(marker `> .999R_k`, ratio `< .4`). -/
 theorem zsp02_zero_domain_localization_C14
     (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (k : P.zero.finite_centres.toFinset)

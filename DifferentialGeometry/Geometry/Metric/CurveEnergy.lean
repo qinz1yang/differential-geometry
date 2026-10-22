@@ -70,11 +70,9 @@ theorem riemannianEDistOf_toReal_sq_le_curveEnergy
     _ = (b - a) * curveEnergy (I := I) g γ a b := by
       rw [mul_pow, Real.sq_sqrt hlen, Real.sq_sqrt henergy]
 
-
 theorem arcLength_nonneg (g : SmoothRiemannianMetric I M) {γ : ℝ → M} {a b : ℝ}
     (hab : a ≤ b) : 0 ≤ Variation.arcLength (I := I) g γ a b :=
   intervalIntegral.integral_nonneg hab (fun _ _ => Real.sqrt_nonneg _)
-
 
 theorem arcLength_sq_le_curveEnergy (g : SmoothRiemannianMetric I M)
     {γ : ℝ → M} {a b : ℝ} (hab : a ≤ b)

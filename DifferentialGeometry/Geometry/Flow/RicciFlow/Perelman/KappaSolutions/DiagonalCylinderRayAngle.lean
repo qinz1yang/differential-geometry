@@ -5,12 +5,12 @@ noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Metric
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open CanonicalNeighborhood CanonicalNeighborhood.FiniteHorn
 
 universe u
@@ -45,4 +45,4 @@ theorem ShrinkingCylinderCover.not_eventually_comparisonAngle_lower_of_diagonalM
   have hh : theta ≤ 0 := ge_of_tendsto hlim hbound
   exact (not_le_of_gt htheta) hh
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

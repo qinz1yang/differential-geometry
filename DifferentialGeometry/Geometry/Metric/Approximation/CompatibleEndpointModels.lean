@@ -6,7 +6,7 @@ import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottIsometryTra
 set_option autoImplicit false
 open Set Metric
 open DifferentialGeometry.Geometry.Comparison.Toponogov
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 universe u v w
 
@@ -82,4 +82,4 @@ theorem exists_compatible_endpoint_model_parameters
     · intro x hx
       exact (fY.dist_eq _ _).trans_lt (hG x hx)
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

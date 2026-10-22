@@ -3,7 +3,7 @@ import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.Ricc
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry.Geometry.Curvature
 open Set
@@ -74,4 +74,4 @@ theorem uhlenbeck_section_eq_and_inner_eq_of_ricciSharp_eq_zero
       _ = (S.family.metric t).inner x (Z t) w := hconstMetric ⟨s, hs⟩ ⟨t, ht⟩
   exact ⟨hconstZ, hdual⟩
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

@@ -10,7 +10,7 @@ open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovC
 open DifferentialGeometry.Geometry.Connection
 open scoped Manifold ContDiff BigOperators
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -265,7 +265,6 @@ theorem exists_metricDerivNormSupOn_time_lipschitz_of_initial_bounds
     hθ hθT hK hslab hreg hinit (fun r hr x hx => hRic 0 (Nat.zero_le N) 0 r hr x hx)
   exact hbound D θ hθ hθT hreg S hS hgram hequiv hjet hRic V hVU s hs t ht
 
-
 theorem exists_uniform_initial_metric_derivative_stability
     (U : Set M) (hU : IsOpen U) (R : SmoothRiemannianMetric I M)
     (N : ℕ) (T Λ K ε : ℝ) (hT : 0 < T) (hΛ : 1 ≤ Λ) (hK : 0 ≤ K) (hε : 0 < ε)
@@ -299,4 +298,4 @@ theorem exists_uniform_initial_metric_derivative_stability
   have hprod : t * (2*(L+1)) ≤ ε := (le_div_iff₀ (by positivity)).mp htle
   nlinarith
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

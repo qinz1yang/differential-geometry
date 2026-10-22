@@ -2,7 +2,7 @@ import DifferentialGeometry.Geometry.Metric.Pullback.Evaluation.Derivative
 import DifferentialGeometry.Tensor.RSTensor.Defs
 import Mathlib.Geometry.Manifold.MFDeriv.Basic
 
-namespace DifferentialGeometry.PDE.RicciFlow.Pullback
+namespace DifferentialGeometry.RicciFlow.Pullback
 
 open Bundle
 open scoped Manifold ContDiff
@@ -91,4 +91,4 @@ theorem pullback_time_derivative_chain_rule
       (G' + L') t :=
   combine_pullback_derivative_pieces g_fam Φ_fam t x v w G' L' h_chain_eval
 
-end DifferentialGeometry.PDE.RicciFlow.Pullback
+end DifferentialGeometry.RicciFlow.Pullback

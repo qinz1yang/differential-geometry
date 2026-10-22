@@ -1,39 +1,15 @@
 import DifferentialGeometry.Topology.ThreeManifold.Geometrization.HyperbolicPieceGroupFI
 
-/-!
-# The piece profile of admission (b) and the inputs of the initial relative stage
-
-Lane BE, deliverable 1 (X38 survey row BE, review 20 §9.1, review 26 §1.2). Admission (b) of
-`GM/Refinement.lean` gives every piece of a torus decomposition `D` as a value of the frozen
-inductive `HyperbolicOrGraph`: an interior geometry of the piece of model `.hyperbolic`, or a raw
-graph presentation of the actual component carrier. Proof files may not import that file (D6), so
-`PieceProfile` mirrors it constructor by constructor; the admission file converts by
-`.hyperbolic g hg ↦ .hyperbolic g hg`, `.graph G ↦ .graph G`. `PieceProfile.toOr` is the inline
-proposition consumed by K17b's endpoints.
-
-The initial stage of the relative normalisation starts from B0's presentation `T₀` of `D`
-(`decompositionPresentationOfWidth`: same cut carrier and components, seams
-`primeSeam j (t, δ s)`) and needs, for every piece, either the geometry of the actual compact
-carrier `componentCarrier T₀.cutCarrier T₀.components i` on its whole interior or a raw
-presentation of that carrier. A hyperbolic piece is never cut: its geometry is moved to the whole
-interior by `D.componentGeometry i g`, keeping the model (`D.componentGeometry_model`); a graph
-piece keeps its raw presentation. `exists_initialStageInputs` packages this together with the
-invariant (Inc) of the normalisation at the start — every seam torus of `T₀` is π₁-injective in
-`M` at every basepoint, because it is the zero torus `torusInPrime j` of the incompressible
-`D` (`DecompositionPresentation.seamTorus_eq`) — and B0's port bridge (every port of every piece
-is π₁-injective in the piece).
--/
-
 set_option autoImplicit false
 
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Topology GC.GraphManifold
-open GC.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry.Topology.ThreeManifold.Seifert
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Endpoint
+namespace DifferentialGeometry.Topology.ThreeManifold
 
 inductive PieceProfile (C : CompactCarrier.{u}) (D : C.Components) (i : Fin D.count)
   | hyperbolic (geometry : C.InteriorGeometry (D.piece i))
@@ -68,9 +44,9 @@ theorem exists_hyperbolic_of_forall_ne_graph (p : PieceProfile C D i)
 
 end PieceProfile
 
-end GC.Endpoint
+end DifferentialGeometry.Topology.ThreeManifold
 
-namespace GC.Topology.TorusDecomposition
+namespace DifferentialGeometry.Topology.TorusDecomposition
 
 variable {M : ConnectedClosedOrientedManifold.{u} 3} {D : TorusDecomposition M}
 
@@ -89,9 +65,9 @@ theorem DecompositionPresentation.injective_seamTorus (P : DecompositionPresenta
   rw [P.seamTorus_eq j]
   exact hinj j t₀
 
-end GC.Topology.TorusDecomposition
+end DifferentialGeometry.Topology.TorusDecomposition
 
-namespace GC.Endpoint
+namespace DifferentialGeometry.Topology.ThreeManifold
 
 theorem exists_initialStageInputs (M : ConnectedClosedOrientedManifold.{u} 3)
     (D : TorusDecomposition M)
@@ -123,4 +99,4 @@ theorem exists_initialStageInputs (M : ConnectedClosedOrientedManifold.{u} 3)
     exact Or.inl ⟨D.componentGeometry i g, (D.componentGeometry_model i g).trans hg⟩
   | graph G => exact Or.inr ⟨G⟩
 
-end GC.Endpoint
+end DifferentialGeometry.Topology.ThreeManifold

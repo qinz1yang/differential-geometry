@@ -1,29 +1,22 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.UnionGeometry
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockGeometryEuclidean
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockGeometryEuclideanTwisted
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockGeometryEuclideanNormal
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockGeometryEuclideanSolid
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockGeometryEuclideanUnfilled
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsBlockGeometry
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveMergeProduct
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.LensCarrierClassification
-
-/-!
-# Shape dispatch for good unions of Seifert blocks
-
-The ten positive-port shapes consume whole interior geometries. Zero-port blocks are handled
-on their whole compact carrier before the componentwise open assembly. Closed blocks with at
-most two cones contract to an actual two-solid-torus presentation; the final dispatch consumes
-only the existing torus mapping-class, filled-pants and closed-triangle geometry inputs.
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.LensCarrierClassification
 
 set_option autoImplicit false
 
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Topology GC.GraphManifold
-open GC.Geometry
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry.Geometry
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace SeifertData
 
@@ -372,7 +365,6 @@ theorem goodBlockUnionGeometry_or_closedSmallBlock
       exact Nat.pos_of_ne_zero (fun hi => hz ⟨i, hi⟩)
     exact Or.inl ⟨B.geometricDecomposition_of_positivePorts hB hp hT hA⟩
 
-
 namespace TorusPresentation
 
 variable {W : CompactCarrier.{u}}
@@ -389,9 +381,9 @@ theorem exists_elementary_of_pieces_diffeomorph_counts (T : TorusPresentation W)
   have hport := fun i => T.exists_port_of_diffeomorph i (base i) (hcard i) (e i)
   choose port ψ hzero using hport
   let ψ' : ∀ i, T.OwnedSide i →
-      (GC.Endpoint.Torus ≃ₘ⟮torusModel, torusModel⟯ GC.Endpoint.Torus) :=
+      (DifferentialGeometry.Topology.Torus ≃ₘ⟮torusModel, torusModel⟯ DifferentialGeometry.Topology.Torus) :=
     fun i s => ψ i ((port i).symm s)
-  let Ψ : T.Side → (GC.Endpoint.Torus ≃ₘ⟮torusModel, torusModel⟯ GC.Endpoint.Torus) :=
+  let Ψ : T.Side → (DifferentialGeometry.Topology.Torus ≃ₘ⟮torusModel, torusModel⟯ DifferentialGeometry.Topology.Torus) :=
     fun s => ψ' (T.sidePiece s) ⟨s, rfl⟩
   have hΨ : ∀ i (s : T.OwnedSide i), Ψ s.val = ψ' i s := by
     rintro i ⟨s, hs⟩
@@ -752,4 +744,4 @@ theorem goodBlockUnionGeometry (hT : TorusMappingClassLinear)
   · exact hG
   · exact B.some.geometricDecomposition_of_closed_small hp hc hT
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

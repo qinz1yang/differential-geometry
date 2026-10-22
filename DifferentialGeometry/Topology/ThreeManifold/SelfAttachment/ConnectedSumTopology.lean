@@ -54,7 +54,6 @@ theorem nonempty_orientedDiffeomorph_smoothConnectedSum_sphere_right
   obtain ⟨h₂⟩ := hsphere
   exact ⟨h₁.trans h₂⟩
 
-
 theorem nonempty_selfAttachment_homeomorph_connectedSum_sphereProduct
     (p q : OrientedBallChart M.toClosedOrientedManifold)
     (hpq : Disjoint (p.chart '' Metric.closedBall 0 2) (q.chart '' Metric.closedBall 0 2)) :

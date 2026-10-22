@@ -1,16 +1,5 @@
 import DifferentialGeometry.Geometry.Metric.UniformCutoffConsumer
 
-/-!
-# Consumers of CFS25
-
-* `cfs25_parameter_choice_identity_modulus`: the numerical clause is non-vacuous (identity
-  smoothing modulus): stage targets with preceding errors `≤ 4κ/5` and `≤ 3Σ_j/10` exist.
-* `cfs25_scalar_zero_marker`: the (ZL) route for a scalar marker `⟪e₀, ·⟫`: an originally zero
-  marker stays zero through every adjustment stage, which gives (ZM) `|⟪e₀, g_k p⟫| ≤ r/32`.
-* `cfs25_edge_tube_mem`: on the closed support of the edge cutoff, the perturbed point lies in the
-  projected tube around the original threshold-`7Δ` centres (the CFS18 input set).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -18,9 +7,8 @@ noncomputable section
 open Set Filter Topology Metric
 open scoped ContDiff BigOperators InnerProductSpace
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
-/-- The CFS25 numerical clause with the identity smoothing modulus. -/
 theorem cfs25_parameter_choice_identity_modulus {cadj L₀ Ω P : ℝ} (N : ℕ) (C : Fin 3 → ℝ)
     (hcadj : 0 < cadj) (hP1 : 1 ≤ P) (hL : 0 ≤ L₀) (hΩ : 1 ≤ Ω) (hC : ∀ j, 0 < C j) :
     ∃ c S : Fin 3 → ℝ,
@@ -33,7 +21,6 @@ theorem cfs25_parameter_choice_identity_modulus {cadj L₀ Ω P : ℝ} (N : ℕ)
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
 
-/-- The (ZL) route of CFS25 for the scalar marker `⟪e₀, ·⟫`. -/
 theorem cfs25_scalar_zero_marker (e₀ : H) (Q : ℕ → Submodule ℝ H)
     [∀ k, (Q k).HasOrthogonalProjection] [∀ k, (Q k)ᗮ.HasOrthogonalProjection]
     (Pm : ℕ → H → H) (hPm : ∀ k z, Pm k z ∈ Q k) (ψ : ℕ → H → ℝ) {X : Type*} (g : ℕ → X → H)
@@ -63,8 +50,6 @@ variable {I : Type*} [Fintype I] {E : I → Type*} [∀ i, NormedAddCommGroup (E
   {E' : Type*} [NormedAddCommGroup E'] [InnerProductSpace ℝ E']
   {Hq : Type*} [NormedAddCommGroup Hq] [NormedSpace ℝ Hq]
 
-/-- On the closed support of the CFS23 edge cutoff, the perturbed point lies in the projected
-tube around the original threshold-`7Δ` centres with radii `σ ρ(sel p)` (the set `U` of CFS18). -/
 theorem cfs25_edge_tube_mem {χ : ℝ → ℝ} (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t ≤ 0, χ t = 0)
     (hχ1 : ∀ t, 1 ≤ t → χ t = 1) (hχI : ∀ t, χ t ∈ Icc (0 : ℝ) 1) (hχmono : Monotone χ)
     {P : ℝ} (hP1 : 1 ≤ P) (hP : ∀ t, |deriv χ t| ≤ P) (N : ℕ) (u : ∀ i, H →L[ℝ] E i)
@@ -100,4 +85,4 @@ theorem cfs25_edge_tube_mem {χ : ℝ → ℝ} (hχ : ContDiff ℝ ∞ χ) (hχ0
       rw [dist_eq_norm]
       exact lt_of_le_of_lt hd (half_lt_self (mul_pos hσ (hρ (sel p)))))⟩
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

@@ -1,22 +1,12 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainFc38SaturationGivenFCW
 
-/-!
-# Consumer of G12: FDC03's saturation on ZSP04's PRODUCED `K₃, D₃`
-
-Lane S-FC-WRAP4, group G12 (suffix `_FCW`). `fdc03_saturation_zsp04_FCW`: on the final closed
-family, for an enhanced chain with (JA), stage bases `A4` and the register numerics, ZSP04's pair
-`K₃, D₃` (`zsp04_D3_ZSP35`, the five properties) satisfies `fdc03_saturation_given_FCW`: the
-only hypothesis left on the pieces is (hsat), EDP06's saturation of `M₂ ∩ X₁`. Full-norm reading
-of EDP02 (review 77, R13 / D77-3).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 open DifferentialGeometry.Topology
 
@@ -44,7 +34,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
 
 namespace Gaf02ChainEJA
 
-/-- **FDC03's saturation on ZSP04's produced `K₃, D₃`** (see the module docstring). -/
 theorem fdc03_saturation_zsp04_FCW {cadj : ℝ}
     {P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM}

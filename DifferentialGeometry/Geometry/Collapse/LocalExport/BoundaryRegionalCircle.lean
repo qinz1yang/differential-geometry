@@ -1,27 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalPacketsOn
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySelections
 
-/-!
-# LC88 / BCP04, packets P4c / P5: the regional circle family with adapted packets (BDRY-4)
-
-Review 45 §3.3–3.4: the shared regionalised kernel on ONE complete σ-compact carrier. The closed
-producer `eventually_nonempty_localChartFamilyEA` builds the circle family from (i) the eligible
-maximal selection among the two-stratum points, (ii) at every centre the LC87 at-scale kernel
-`exists_circleChart_with_tests_at_scale_LC87` (chart, formula cutoff, adapted packet against the
-SAME `(2, β₂)`-splitting). Both steps use compactness of the carrier only for completeness and for
-the finiteness of the selection; here:
-
-* `exists_circleChart_with_tests_at_scale_complete_BDRY4`: the at-scale kernel on a COMPLETE
-  σ-compact carrier (the instance blocks take the carrier's own `CompleteSpace`);
-* `exists_regional_circleFamily_BDRY4`: on a complete, proper, σ-compact, connected carrier with a
-  Lipschitz scale `ρ`, regions `U₁ ⊆ Kc` (`Kc` compact), the collapsed model at every point of `U₁`
-  and the two sectional buffers at every point of `U₁`: a `CircleFamilyOn … U₁ U₂` (candidates
-  `U₁ ∩ Z₂`, G14's proper selection) with the formula cutoffs and a `CircleAdaptedCentreOn` at
-  every centre;
-* consumer `exists_regional_circleFamily_centres_BDRY4`: the centres lie in `U₁ ∩ Z₂` and cover
-  every eligible ball.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -32,7 +11,7 @@ open DifferentialGeometry.Topology.Ehresmann
 open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
-open GC.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
+open DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Analysis.Calculus
@@ -48,9 +27,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-- **The LC87 at-scale circle kernel on a complete carrier.**
-`exists_circleChart_with_tests_at_scale_LC87` with `[CompleteSpace X] [SigmaCompactSpace X]` instead
-of `[CompactSpace X]` (compactness was used only for completeness). -/
 theorem exists_circleChart_with_tests_at_scale_complete_BDRY4 :
     ∃ a₂ : ℝ, 0 < a₂ ∧ ∀ γ : ℝ, 0 < γ → γ < 1 / 10 → ∃ β₀ : ℝ, 0 < β₀ ∧ β₀ ≤ a₂ ∧
       ∀ (X : Type u) [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
@@ -147,11 +123,6 @@ theorem exists_circleChart_with_tests_at_scale_complete_BDRY4 :
     have hbound : 102 * r < 200 * r := mul_lt_mul_of_pos_right (by norm_num) hr
     exact lt_of_le_of_lt (by simpa only [mul_comm] using h102') hbound
 
-/-- **The regional circle family with formula cutoffs and adapted packets.** On a complete,
-proper, σ-compact, connected carrier with a `Λ`-Lipschitz scale (`2·10⁶ Λ ≤ 1/100`), regions
-`U₁ ⊆ Kc` with `Kc` compact, at every `p ∈ U₁` the collapsed model of quality `σ ≤ a₂` and the
-sectional buffers on `B(p, β₂⁻¹ρ(p))` and `B(p, (3·2·10⁶ + 2/3) ρ(p))`: a `CircleFamilyOn … U₁ U₂`
-whose cutoffs are the formula cutoffs, with a `CircleAdaptedCentreOn` at every centre. -/
 theorem exists_regional_circleFamily_BDRY4 :
     ∃ a₂ : ℝ, 0 < a₂ ∧ ∀ γ : ℝ, 0 < γ → γ < 1 / 10 → ∃ β₀ : ℝ, 0 < β₀ ∧ β₀ ≤ a₂ ∧
       ∀ (X : Type) [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
@@ -187,7 +158,6 @@ theorem exists_regional_circleFamily_BDRY4 :
   obtain ⟨β₀, hβ₀, hβ₀a, hK2⟩ := hK2 γ hγ hγ1
   refine ⟨β₀, hβ₀, hβ₀a, fun X mX _ _ _ _ _ _ g hmetric ρ hρpos Λ hΛ hρlip hΛs β σ hσ hβ U₁ U₂
     Kc hKc hU₁ hmodel hsec1 hsec2 => ?_⟩
-  -- the Riemannian instances of the aligned metric
   let instRB : RiemannianBundle (fun x : X => TangentSpace 𝓘(ℝ, E3) x) := ⟨g.toRiemannianMetric⟩
   have instCRB : IsContinuousRiemannianBundle E3 (fun x : X => TangentSpace 𝓘(ℝ, E3) x) :=
     isContinuousRiemannianBundle_of_smoothRiemannianMetric g
@@ -199,7 +169,6 @@ theorem exists_regional_circleFamily_BDRY4 :
   have hEnorm : IsMetricNorm (I := 𝓘(ℝ, E3)) g := isMetricNorm_of_riemannianBundle g
   have instM1 : IsManifold 𝓘(ℝ, E3) 1 X := IsManifold.of_le (by decide : (1 : WithTop ℕ∞) ≤ ∞)
   have instT2 : T2Space (TangentBundle 𝓘(ℝ, E3) X) := inferInstance
-  -- the eligible selection among the candidates `U₁ ∩ Z₂`
   have hΛ' : ((Real.toNNReal Λ : NNReal) : ℝ) * 2000000 ≤ 1 / 100 := by
     rw [Real.coe_toNNReal _ hΛ]
     exact hΛs
@@ -207,7 +176,6 @@ theorem exists_regional_circleFamily_BDRY4 :
     exists_simultaneous_support_cover_proper_BDRY3 g hEnorm finrank_euclideanSpace_fin hKc
       (U₁ ∩ scaledSplittingStratum.{0, 0} ρ hρpos β 2)
       (fun x hx => hU₁ hx.1) hρlip hρpos hΛ' (fun p hp => hsec2 p hp.1)
-  -- the chart, formula cutoff and adapted packet at every centre
   have hcdata : ∀ j ∈ J, ∃ c : (letI := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρpos j));
       CircleChart 𝓘(ℝ, E3) X), ∃ ζc : X → ℝ,
       (letI := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρpos j));
@@ -287,8 +255,6 @@ theorem exists_regional_circleFamily_BDRY4 :
   change cutoff j = _
   exact (hcc j hj).1.2.2.2.2
 
-/-- **Consumer: the regional circle centres.** Every centre of the regional circle family lies in
-`U₁ ∩ Z₂` and every eligible `ρ`-ball of `U₁ ∩ Z₂` lies in a doubled centre ball. -/
 theorem exists_regional_circleFamily_centres_BDRY4 :
     ∃ a₂ : ℝ, 0 < a₂ ∧ ∀ γ : ℝ, 0 < γ → γ < 1 / 10 → ∃ β₀ : ℝ, 0 < β₀ ∧ β₀ ≤ a₂ ∧
       ∀ (X : Type) [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]

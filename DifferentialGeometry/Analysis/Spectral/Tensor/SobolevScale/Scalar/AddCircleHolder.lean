@@ -72,7 +72,6 @@ private theorem exists_scalar0_sub_le
   rw [hu hx, hu hy, Real.norm_eq_abs] at h
   exact h.trans ((mul_le_mul_of_nonneg_left hd (Real.sqrt_nonneg _)).trans_eq (by ring))
 
-
 theorem exists_scalarH1ToContinuous_coe_sub_le
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (u : TensorHs g 0 0 1) (x y : ℝ),

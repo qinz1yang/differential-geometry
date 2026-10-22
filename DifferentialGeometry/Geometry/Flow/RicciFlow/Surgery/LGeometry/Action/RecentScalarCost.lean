@@ -8,13 +8,10 @@ noncomputable section
 open Set
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 
-/-- The original globally lower-bounded action has the sharper recent-time
-lower bound. The change of scalar floor preserves its entire action-value set,
-including infinite actions and the case of no admissible competitor. -/
 theorem regularizedCost_ge_recent_half_time_of_cutoff_records
     (H : ObservedHistory.{u}) {parameters : CutoffParameters}
     (records : ∀ i : Fin H.eventCount, GeometricCutoffRecord H i parameters)
@@ -85,4 +82,4 @@ theorem regularizedCost_ge_recent_half_time_of_cutoff_records
   exact (WithTop.coe_le_coe.mpr harith).trans
     (H.regularizedCost_ge first last hle T B 0 v p q)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

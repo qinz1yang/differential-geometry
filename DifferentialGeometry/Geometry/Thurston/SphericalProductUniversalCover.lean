@@ -5,35 +5,15 @@ import DifferentialGeometry.Geometry.Metric.LocalIsometryCovering
 import DifferentialGeometry.Topology.Covering.CylindricalModel
 import DifferentialGeometry.Topology.Covering.SmoothLift
 
-/-!
-# Closed `S² × ℝ` manifolds are quotients of the model
-
-Chapter 7, packet P8b, tier 3. Let `f : S² × ℝ → P` be a local isometry from the model
-`sphericalProductModelMetric` to a closed connected oriented `3`-manifold (a developing map).
-
-* `isCoveringMap_of_developing`: `f` is a surjective covering map, since the model is complete
-  (`isCoveringMap_of_isLocalIsometry`).
-* `exists_deck_of_eq`: two points with the same image are related by a product isometry `γ`
-  with `f ∘ cylinderAct γ = f`. The model is simply connected, so `f` lifts through itself
-  (`exists_smooth_lift_of_simplyConnected`); the lift is an isometry of the model, hence a
-  product isometry (`exists_cylinderIsometry_of_isometry`).
-* `developingDeckGroup f`, the product isometries commuting with `f`, acts freely (lifts of `f`
-  agreeing at a point agree) and preserves orientation (`det_eq_lineSign_of_comp_eq`), and `f`
-  is a `CylinderQuotientPresentation` of `P` by it
-  (`exists_cylinderQuotientPresentation_of_developing`).
-* `sphericalProductUniversalCover`: the named statement `SphericalProductUniversalCover`, with
-  the developing map of `exists_developing_of_modelAtlas`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open scoped Manifold ContDiff
 
-namespace GC.Geometry.SphericalProduct
+namespace DifferentialGeometry.Geometry.SphericalProduct
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "CI" => SpatialNeckCylinderModel
@@ -173,8 +153,8 @@ end Developing
 
 theorem sphericalProductUniversalCover : SphericalProductUniversalCover.{u} := by
   intro P g hg
-  have hA : GC.Geometry.HasThurstonAtlas g.metric .sphericalProduct := hg ▸ g.atlas
+  have hA : DifferentialGeometry.Geometry.HasThurstonAtlas g.metric .sphericalProduct := hg ▸ g.atlas
   obtain ⟨f, hf, hiso⟩ := exists_developing_of_modelAtlas g.metric g.complete hA
   exact exists_cylinderQuotientPresentation_of_developing g.metric hf hiso P.orientation
 
-end GC.Geometry.SphericalProduct
+end DifferentialGeometry.Geometry.SphericalProduct

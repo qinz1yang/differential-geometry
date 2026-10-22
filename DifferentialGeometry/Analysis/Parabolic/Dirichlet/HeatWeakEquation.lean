@@ -90,7 +90,6 @@ theorem integral_spacetime_test_of_heat_weak_solution
   rw [hzdt]
   exact (heqt (v t)).symm
 
-
 private theorem contMDiff_mul_volumeDensity_of_tsupport_subset
     (q : SmoothRiemannianMetric I_hs M) (g : ℝ → SmoothRiemannianMetric I_hs M)
     {D : RealTimeInterval} (hG : MetricFamilySmoothOn (I := I_hs) (M := M) D g)
@@ -178,7 +177,6 @@ private theorem integral_heat_test_mul_volumeDensity
       · apply integral_congr_ae
         exact Eventually.of_forall fun x => by dsimp only [ψ, smul_eq_mul]; ring
 
-
 theorem integral_spacetime_test_evolving_volume_of_heat_weak_solution
     (q : SmoothRiemannianMetric I_hs M)
     (g : ℝ → SmoothRiemannianMetric I_hs M)
@@ -235,7 +233,6 @@ theorem integral_spacetime_test_evolving_volume_of_heat_weak_solution
   exact (integral_heat_test_mul_volumeDensity q g hG hreg
     (fun t => dirichletHsZeroEquivL2 q (U₀ t))
     (fun t => dirichletHsZeroEquivL2 q (f t)) a hφ).trans h
-
 
 theorem exists_local_dirichlet_heat_distribution_solution
     {D : RealTimeInterval}

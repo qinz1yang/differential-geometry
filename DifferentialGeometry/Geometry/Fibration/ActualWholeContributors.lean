@@ -2,40 +2,13 @@ import DifferentialGeometry.Geometry.Fibration.ActualWholeSupportCount
 import DifferentialGeometry.Geometry.Fibration.ActualFirstComparisonList
 import DifferentialGeometry.Geometry.Fibration.ActualOriginalSlabs
 
-/-!
-# Whole contributor lists of the original charts at a reference ball (E-free part of GAF04–06)
-
-Lane C14-FIBRE-PRE, class-(b) derived lemma of dispositions-task53 ("whole-reference-ball
-support-list bound (pointwise multiplicity is not it)"); review 53 §2.1 / §10.2: GAF04–07 need the
-whole-contributor lemmas, which do not depend on the adjusted map `E`. On the final closed family
-`LocalChartPacketsC14Z`, for ANY reference set `D ⊆ B(x, 10ρ(x))` (e.g. GAF04's contributor windows
-or the base point neighbourhoods of GAF05–07):
-
-* `LocalChartPacketsC14Z.whole_contributors_FPRE`: the circle, edge and slim charts whose ACTUAL
-  closed supports meet `D` are among TCP01's lists at `x`; they form finite lists of total size at
-  most the early constant `N_TCP` (`tcp01_support_count_C14`, reused, not re-proved), and at most
-  one zero support meets `D`.
-* `LocalChartPacketsC14Z.whole_contributors_radius_FPRE`: at a reference ball `B(x, RΔρ(x))` of ANY
-  radius (FC08 kernel `whole_count_of_buffer_CNT`, reused) the slim and edge lists are bounded by
-  FC08's volume ratio.
-* `buffer_ratio_of_support_meet_FPRE` (kernel, slow variation of a `Λ`-Lipschitz scale) and
-  `LocalChartPacketsC14Z.whole_contributor_buffer_FPRE`: every listed chart centre `i` lies in a
-  fixed buffer of `x` measured in `ρ(x)` (`d(i, x) < (10 + 1.01·C)ρ(x)` with the support radius
-  `C = 102`, `100Δ`, `.91·10⁶Δ`), and `ρ(i)/ρ(x) ∈ (.99, 1.01)`.
-* `LocalChartPacketsC14Z.circle_slab_subset_tsupport_FPRE`,
-  `LocalChartPacketsC14Z.slim_slab_subset_tsupport_FPRE`: the whole original slab `{‖η_i‖ ≤ 8}`
-  (circle) / `{|η_i| ≤ 8·10⁵Δ}` (slim) lies in the closed support of the original cutoff (it is in
-  the plateau), so every chart whose whole slab meets `D` is a listed contributor.
-* consumer `whole_contributors_pempty_FPRE` on the inhabitant over `PEmpty`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -50,9 +23,6 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] LocalChartPackets.instMetricN LocalChartPackets.instChartedN
   LocalChartPackets.instMetricC
 
-/-- **Slow variation at a support meeting** (kernel): if `d(i, x) < 10ρ(x) + Cρ(i)` for a
-`Λ`-Lipschitz positive scale with `Λ(10 + 2C) < 1/100`, then
-`ρ(i)/ρ(x) ∈ (.99, 1.01)` and `d(i, x) < (10 + 1.01·C)ρ(x)`. -/
 theorem buffer_ratio_of_support_meet_FPRE {Y : Type*} [PseudoMetricSpace Y] {ρ : Y → ℝ} {Λ : ℝ}
     (hΛ : 0 ≤ Λ) (hρL : LipschitzWith (Real.toNNReal Λ) ρ) {i x : Y} (hx : 0 < ρ x)
     {C : ℝ} (hC : 0 ≤ C) (hd : dist i x < 10 * ρ x + C * ρ i)
@@ -79,10 +49,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3}
 
-/-- **The whole contributor lists at a reference set `D ⊆ B(x, 10ρ(x))`**: the circle, edge and
-slim charts whose ACTUAL closed supports meet `D` are among TCP01's lists at `x`, the three lists
-are finite with total size at most `N_TCP = tcp01SupportBound`, and at most one zero support meets
-`D` (TCP01's count `tcp01_support_count_C14`, reused). -/
 theorem LocalChartPacketsC14Z.whole_contributors_FPRE
     (P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM)
@@ -131,11 +97,6 @@ theorem LocalChartPacketsC14Z.whole_contributors_FPRE
   refine ⟨hc, hed, hs, hfc.subset hc, hfe.subset hed, hfs.subset hs, by omega,
     (Set.ncard_le_ncard hz hfz).trans hzero⟩
 
-/-- **Whole contributor lists at a reference ball of ANY radius** (FC08 kernel
-`whole_count_of_buffer_CNT`, reused): for `D ⊆ B(x, RΔρ(x))`, `R ≥ 0`, with the scale budget
-`Λ·max(RΔ, 910000Δ) ≤ 1/4` and the curvature buffer `4(R + 2·910000 + 1/3)Δ ≤ Lmax`, the slim and
-edge charts whose actual closed supports meet `D` number at most `V(4(R+2C+1/3))/V(1/3)`
-(`C = 910000`, `100`; `V = modelVolume (-1) 3`), a bound independent of the member. -/
 theorem LocalChartPacketsC14Z.whole_contributors_radius_FPRE
     (P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM)
@@ -168,10 +129,6 @@ theorem LocalChartPacketsC14Z.whole_contributors_radius_FPRE
   have h2 := Set.ncard_le_ncard hed (P.edge.finite_centres.subset fun _ hj => hj.1)
   exact ⟨(Nat.cast_le.mpr h1).trans hS, (Nat.cast_le.mpr h2).trans hE⟩
 
-/-- **Every listed contributor is in a fixed buffer of `x` with comparable scale**: for
-`D ⊆ B(x, 10ρ(x))` (`0 ≤ Λ`, `1 ≤ Δ`, `10⁶ΔΛ < 10⁻⁵`), a circle / edge / slim centre `i` whose
-closed support meets `D` satisfies `ρ(i)/ρ(x) ∈ (.99, 1.01)` and `d(i, x) < (10 + 1.01·C)ρ(x)`
-with `C = 102`, `100Δ`, `.91·10⁶Δ` respectively. -/
 theorem LocalChartPacketsC14Z.whole_contributor_buffer_FPRE
     (P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM)
@@ -209,9 +166,6 @@ theorem LocalChartPacketsC14Z.whole_contributor_buffer_FPRE
   · exact buffer_ratio_of_support_meet_FPRE hΛ P.lipschitz_scale hx (by positivity)
       (key i (910000 * Δ) _ (fc18_slim_row P.toLocalChartFamily hΔ0 hi).1 hne) (by nlinarith)
 
-/-- **The whole original circle slab `{‖η_i‖ ≤ 8}` lies in the closed support of the original
-cutoff** (it is in the plateau `Φ = 1`); so a circle chart whose whole slab meets `D` is a listed
-contributor at `D`. -/
 theorem LocalChartPacketsC14Z.circle_slab_subset_tsupport_FPRE
     (P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM) {i : X} (hi : i ∈ P.circle.centres) :
@@ -226,8 +180,6 @@ theorem LocalChartPacketsC14Z.circle_slab_subset_tsupport_FPRE
   rw [mem_support, hone y ((mem_ball_rescale_iff_FPRE (m := mX) hr (k := 200)).mpr hy.1) hy.2]
   exact one_ne_zero
 
-/-- **The whole original slim slab `{|η_i| ≤ 8·10⁵Δ}` lies in the closed support of the original
-cutoff** (LC85's plateau); so a slim chart whose whole slab meets `D` is a listed contributor. -/
 theorem LocalChartPacketsC14Z.slim_slab_subset_tsupport_FPRE
     (P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM) {i : X} (hi : i ∈ P.slim.centres) :
@@ -241,18 +193,13 @@ theorem LocalChartPacketsC14Z.slim_slab_subset_tsupport_FPRE
 
 section Consumer
 
-/-- The metric on `PEmpty` (the same term as the instance of `metricPEmpty_FAM`). -/
 local instance metricSpacePEmpty_FPRE3 : MetricSpace PEmpty.{1} :=
   (MetricSpace.induced (PEmpty.elim : PEmpty.{1} → ℝ) (fun x => x.elim)
     inferInstance).replaceTopology (by ext s; simp only [Set.eq_empty_of_isEmpty s, isOpen_empty])
 
-/-- The empty three-manifold (the same term as the instance of `metricPEmpty_FAM`). -/
 local instance chartedSpacePEmpty_FPRE3 : ChartedSpace E3 PEmpty.{1} :=
   ChartedSpace.empty E3 PEmpty.{1}
 
-/-- **Consumer on the structural inhabitant over `PEmpty`**: the final family over the empty
-three-manifold has, at every reference set `D ⊆ B(x, 10ρ(x))`, whole contributor lists of total
-size at most `N_TCP`, buffered slim contributors, and slim slabs inside the supports. -/
 theorem whole_contributors_pempty_FPRE (Λ : ℝ) (β : ℕ → ℝ) (Δ σs : ℝ) (K : ℕ)
     (σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ) (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hLmax : 4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax)

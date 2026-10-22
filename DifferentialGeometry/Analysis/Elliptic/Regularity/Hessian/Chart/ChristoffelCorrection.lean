@@ -1,6 +1,5 @@
 import DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.Chart.Lp
 
-
 noncomputable section
 
 open Bundle Manifold Set MeasureTheory Filter Topology Function FiberBundle

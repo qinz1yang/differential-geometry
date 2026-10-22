@@ -9,7 +9,7 @@ open DifferentialGeometry.Geometry.Connection.Realization
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor.Coordinates
 open DifferentialGeometry.Tensor0SBundle
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage
 
 universe u
 variable (P : OrientedThreeStage.{u})
@@ -155,4 +155,4 @@ theorem MetricSmoothUpTo.exists_covariantComponent_extension
     rw [localFrame_euclidean_eq_chartVector P p y (hUb hy),
       localFrame_euclidean_eq_chartVector P p y (hUb hy)]
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage
+end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage

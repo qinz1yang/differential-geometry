@@ -5,7 +5,7 @@ import DifferentialGeometry.Geometry.Metric.Approximation.WeakEdgeDensity
 set_option autoImplicit false
 open Set Metric
 open DifferentialGeometry.Geometry.Comparison.Toponogov
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 universe u v w w'
 
@@ -97,4 +97,4 @@ theorem exists_normalized_strong_edge_density_parameters
         hβE hβsmall hβdomain hs hssmall hηs hηscale hes heΔ hθs hscale ho.le hcompat
         heprec hb' hs' hq hrad
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

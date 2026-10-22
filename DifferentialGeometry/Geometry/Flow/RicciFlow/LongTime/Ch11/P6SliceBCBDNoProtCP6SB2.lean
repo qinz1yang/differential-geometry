@@ -1,20 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SliceBCBDSepP6SB
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SliceBCBDSlabsCaseP6SB2
 
-/-!
-# 切片 BCBD 主定理无 `hprotC`：G5′ / G7′（O-CH11-SLICE-BCBD2 G9，后缀 `_P6SB2`）
-
-`hprotC` 的两个消费点都已由树内 producer + 已登记前提付清：(i) cap 出生 ceiling ⇐ G1
-`capCeiling_of_firstExit_sep_P6SB2`（guarded producer + `hsep4`）；(ii) stay 路径 `hslabs` ⇐ G8
-`hslabs_of_sepRho_supply_P6SB2`（三情形：天花板以上先验供给 / 混合情形 G7 bootstrap 排除 / 天花板以下 CXJD stay +
-(SEP-ρ⁺)）。本文件做 G5 / G7 的机械孪生（binder 逐字切出，删 X-records 族与 `hprotC`，加
-`ρs / hsepρ / hslabK`）：
-* `ObservedHistory.sliceBCBD_kernel_fresh_theta_ev_noProtC_P6SB2`（G5′）；
-* **`ObservedHistory.sliceBCBD_kernel_fresh_sep_noProtC_P6SB2`**（G7′，验收终点形，无 `hprotC`）。
-生成器 `build-logs/scratch/O-CH11-SLICE-BCBD2/gen/gen9.py`（G5 / G7 源切片 + assert 替换 +
-`git ls-files` abort）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -22,21 +8,17 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 namespace ObservedHistory
 
-/-- **G5′：G5 主定理无 `hprotC`（`_P6SB2`，PROVISIONAL[同 G5 去 X-records 族与 `hprotC`；(SEP-ρ⁺)、
-先验供给（阈值 `Q n = max(n+1, ρ̃⁻²)`）]）**：G5 `sliceBCBD_kernel_fresh_theta_ev_P6SB` binder 逐字，删
-`qX / recordsX / hcanX / haccX / hDmX / hprotC`，加 `ρs / hsepρ / hslabK`；证明中 `hslabs` 改由 G8
-`hslabs_of_sepRho_supply_P6SB2` 付。 -/
 theorem sliceBCBD_kernel_fresh_theta_ev_noProtC_P6SB2
     {ε C1' C2' : ℝ} {Ctime' : ℝ≥0} (hεcone : ε ≤ coneAccuracy) (hC20 : 0 ≤ C2')
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {θ₀ : ℝ} (hθ₀ : 0 < θ₀)
@@ -105,7 +87,7 @@ theorem sliceBCBD_kernel_fresh_theta_ev_noProtC_P6SB2
                 ((Kh n).activeStage_mono (hsT n))) (y n) +
             ENNReal.ofReal (L n / Real.sqrt (R n)))
     {r : ℝ} (hr : 0 < r)
-    (hsmall : ∀ n, GC.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) r)
+    (hsmall : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) r)
     (hclock : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - r ^ 2)
     (a₀ : ℕ → ℝ) (ha₀ : ∀ n, 0 ≤ a₀ n)
     (hpin : ∀ n (s : Icc (0 : ℝ) (Kh n).horizon)
@@ -223,11 +205,6 @@ theorem sliceBCBD_kernel_fresh_theta_ev_noProtC_P6SB2
     (fun n => Cg * R n) hCg0 hqC
     hslabs hder hW hgrad hnc hρ
 
-/-- **G7′：切片 BCBD 主定理（验收终点形）无 `hprotC`（`_P6SB2`，PROVISIONAL[hgood、CXJD 结构输入族（无
-`hprotC`、X-records 只留 `T₀X / hOldX`）、`hdistW`、FRESH、kernel 帧 binder、(SEP′) `hsepT / hsep4`、(SEP-ρ⁺)、
-先验供给（阈值 `Q n = max(n+1, ρ̃⁻²)`）]）**：G7 `sliceBCBD_kernel_fresh_sep_P6SB` 结论逐字。cap 出生 ceiling
-改用 G1 `capCeiling_of_firstExit_sep_P6SB2`（保护 ⇐ guarded producer + `hsep4`），stay 路径改用 G5′
-（`hslabs` ⇐ G8）。 -/
 theorem sliceBCBD_kernel_fresh_sep_noProtC_P6SB2
     {ε C1' C2' : ℝ} {Ctime' : ℝ≥0} (hεcone : ε ≤ coneAccuracy) (hC20 : 0 ≤ C2')
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {θ₀ : ℝ} (hθ₀ : 0 < θ₀)
@@ -287,7 +264,7 @@ theorem sliceBCBD_kernel_fresh_sep_noProtC_P6SB2
                 ((Kh n).activeStage_mono (hsT n))) (y n) +
             ENNReal.ofReal (L n / Real.sqrt (R n)))
     {r : ℝ} (hr : 0 < r)
-    (hsmall : ∀ n, GC.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) r)
+    (hsmall : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) r)
     (hclock : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - r ^ 2)
     (a₀ : ℕ → ℝ) (ha₀ : ∀ n, 0 ≤ a₀ n)
     (hpin : ∀ n (s : Icc (0 : ℝ) (Kh n).horizon)
@@ -386,4 +363,4 @@ theorem sliceBCBD_kernel_fresh_sep_noProtC_P6SB2
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

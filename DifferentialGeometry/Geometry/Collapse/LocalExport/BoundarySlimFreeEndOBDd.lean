@@ -1,23 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimArcProductOBDd
 import DifferentialGeometry.Topology.Ehresmann.ArcEndTubeEndOBDd
 
-/-!
-# The free end of a slim arc piece, in `W` (lane S-BD2d2, suffix `_OBDd`), group G10e
-
-Lane O-BD1 (by S-BD2d2), hlift, `SlimCutPieces74`. Over `W°` the tube kernel
-`exists_arc_end_tube_endpoint_OBDd` (the defining function of the end of a base arc, as a smooth
-function `a` of the base point) applies to the slim stage `exists_slimSubmersion_OBDd`; carried to
-`W` by the inclusion `val : W° → W` (a local diffeomorphism, an open map) the defining function is
-`fn = a ∘ f₃` on the open set `val(U) ⊆ W°`:
-
-* `mfderiv_fn_ne_zero_OBDd`: a function on `W` whose restriction to `W°` has surjective
-  differential has non-vanishing differential;
-* `BoundaryGaf02ChainE.exists_freeEnd_OBDd`: for either end `t₀ ∈ {0, 1}` of a base arc `γ` of `B₃`
-  a smooth `a` on the ambient base space and an open `near ⊆ W°` with the clauses of a free end of
-  `ArcEnds74` for the defining function `x ↦ a (f₃ x)`: smooth and regular on `near`, whose zero
-  set is the whole end fibre `X₃ ∩ f₃⁻¹{γ t₀}`, whose sublevel is the preimage of the arc.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -25,10 +8,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Analysis DifferentialGeometry.Topology GC.GraphManifold
-  GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -49,8 +32,6 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
 
 omit [ConnectedSpace W.Carrier] in
-/-- **A function on `W` whose restriction to `W°` has surjective differential at `u` has
-non-vanishing differential at `u`.** -/
 theorem mfderiv_fn_ne_zero_OBDd (fn : W.Carrier → ℝ) (hfn : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ fn)
     (u : W.pieceInterior ⊤)
     (hs : Surjective (mfderiv (𝓡 3) 𝓘(ℝ, ℝ) (fun v : W.pieceInterior ⊤ => fn v.1) u)) :
@@ -80,10 +61,6 @@ namespace BoundaryGaf02ChainE
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
 include C in
-/-- **The free end of a slim arc piece in `W`**: for either end `t₀ ∈ {0, 1}` of a smooth embedded
-base arc `γ` of `B₃`, a smooth `a` on the ambient base space and an open `near ⊆ W°` such that
-`fn = a ∘ f₃` is smooth and regular on `near`, `{fn = 0} ∩ near` is the whole end fibre
-`X₃ ∩ f₃⁻¹{γ t₀}` and `{fn ≤ 0} ∩ near` is the arc piece `X₃ ∩ f₃⁻¹(γ [0, 1]) ∩ near`. -/
 theorem exists_freeEnd_OBDd (dec : BoundaryActualDecompositionV2b C.toChain)
     (P : ProperSmoothSurfaceSubmersion_EFE (𝓡 3) (W.pieceInterior ⊤)
       (dec.bases.base 2) (dec.bases.base 2))

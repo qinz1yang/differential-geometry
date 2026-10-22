@@ -17,9 +17,6 @@ open scoped Topology ContDiff Manifold
 
 namespace DifferentialGeometry.Analysis
 
-/-- A chartwise local C1 limit of injective maps into the actual manifold has
-no transverse double point. Eventual containment in the common chart is an
-explicit convergence input. No rank or injectivity of the limit is assumed. -/
 theorem not_surjective_coprod_mfderiv_of_injective_c1_limit
     {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]

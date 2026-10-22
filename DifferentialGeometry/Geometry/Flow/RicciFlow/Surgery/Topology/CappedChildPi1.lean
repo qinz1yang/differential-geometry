@@ -29,7 +29,7 @@ end Topology
 
 end DifferentialGeometry
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -50,4 +50,4 @@ theorem childCore_simplyConnected_of_cappedChildHomotopyEquivalentCore
 
 end SmoothCutCapTransition
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

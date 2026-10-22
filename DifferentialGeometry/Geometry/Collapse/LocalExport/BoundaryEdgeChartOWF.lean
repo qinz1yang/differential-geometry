@@ -5,30 +5,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleChart
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalRecord
 import DifferentialGeometry.Topology.Manifold.SubmersionOpenMap
 
-/-!
-# O-WF G7: the edge-stage whole-fibre disk charts of the boundary chain
-
-**`BoundaryGaf02ChainE.edge_chart_OWF`**: at every point `y` of the edge base
-`B₁ = C.baseSet_BBP 1`, the final stage map `f₁` on the (non-open) source
-`X₁ = C.baseSource_BBP 1 = U ∩ {T ≤ 4Δ}` has a smooth local disk-bundle chart with the vertical rim
-at `T = 4Δ` (`SmoothDiskChartAt_BIFc W.model 1 f₁ T (4Δ) X₁ B₁ y`), the `edge_chart` field of the
-whole-fibre layer (G19b's `hedge`). Route:
-
-1. a chart `j` of the ratio piece of `y`, a source point `q₀ ∈ Y_j` over `y`, the active slot `O`
-   and the local inverse of `κ¹_j = e ∘ κ_j` on `Z₁` at `f₁⁰(q₀)` (`edge_localInverse_OWF`);
-2. the open mapping of `κ¹_j ∘ f₁ ∘ val` at `q₀` (`edge_submersion_interior_OWF`);
-3. the local record on the OPEN parent `U = C.edgeParentSet_OWF` (`exists_localRecord_OWF`): the
-   native image of `U` is the native image of `X₁` (`edgeParent_native_image_OWF`, the shifted disks
-   of G6), so `Θ₁` embeds it (`edge_later_isEmbedding_OWF`);
-4. lane O-EDGEDISK's packaging `smoothDiskChartAt_of_localRecord_OED` with the cross-model
-   composition `isSmoothEmbedding_val_comp_diskChart_OED`, the whole fibre over `y` as the smooth
-   disk of `edge_wholeDisk_OWF` (`edge_fibre_eq_disk_OWF`), and the rim submersion
-   (`rim_surjective_wdeg_BAUGD`, through `edge_rim_pair_interior_OWF`).
-
-Register premises: those of G6 (`μ, τ ≤ 10⁻⁸`, `σc ≤ 10⁻³`, `b ≤ 1/(1000Δ)`, `c₃ < 10⁻⁵`, N76-9,
-`0 ≤ ε < 1`, `0 < γc ≤ 1/100`, `βc ≤ 10⁻⁵`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -36,8 +12,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -67,7 +43,6 @@ namespace BoundarySupplyCore
 variable (S : BoundarySupplyCore K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
   ζ Λz W g δn n B oM)
 
-/-- The `ℝ¹`-valued edge chart coordinate `κ¹_j = e ∘ κ_j`. -/
 def edgeKappa1_OWF (j : S.EdgeIdx_BAUGD) :
     BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) →L[ℝ] ℝ¹ :=
   (realToFin1_OWF : ℝ →L[ℝ] ℝ¹).comp (S.edgeKappa_BBP j)
@@ -87,15 +62,12 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
   (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-/-- The `ℝ¹`-valued adjusted edge coordinate is smooth on `W°`. -/
 theorem edge_adjusted1_contMDiff_OWF (j : S.EdgeIdx_BAUGD) :
     ContMDiff (𝓡 3) (𝓡 1) ∞
       (fun q : W.pieceInterior ⊤ => S.edgeKappa1_OWF j (C.toChain.stageMap 1 q.val)) :=
   ((S.edgeKappa1_OWF j).comp ((actualSlotsV2_BAUGD S).stageProj 1)).contDiff.comp_contMDiff
     ((C.stage_smooth_BAUGD 3).comp (isLocalDiffeomorph_pieceInterior_val W ⊤).contMDiff)
 
-/-- **The final edge submersion on `W°`** (`ℝ¹`-valued) at every point with `T ≤ 4Δ` whose value
-lies in the ratio piece of chart `j`. -/
 theorem edge_submersion_interior_OWF (hσ : σc ≤ 1 / 4) (hb : b ≤ 1 / (1000 * Δ))
     (j : S.EdgeIdx_BAUGD) (x : W.pieceInterior ⊤)
     (hx : C.toChain.stageMap 1 x.val ∈
@@ -120,7 +92,6 @@ theorem edge_submersion_interior_OWF (hσ : σc ≤ 1 / 4) (hb : b ≤ 1 / (1000
       (realToFin1_OWF : ℝ →L[ℝ] ℝ¹).differentiableAt.comp_mdifferentiableAt hfd
   exact surjective_mfderiv_comp_val_OWF q hfd1 h1
 
-/-- **Local one-sheet, edge stage** (`κ¹_j` on `Z₁` near `f₁⁰(q)`). -/
 theorem edge_localInverse_OWF (hσ : σc ≤ 1 / 4) (hb : b ≤ 1 / (1000 * Δ))
     (O : Cfs15StageOutput (gafStageDim 1) Kj (Ξ 1) (cw 1)
       ((actualSlotsV2_BAUGD S).stageCloud 1) ((actualSlotsV2_BAUGD S).stageCloudEnlarged 1)
@@ -149,8 +120,6 @@ theorem edge_localInverse_OWF (hσ : σc ≤ 1 / 4) (hb : b ≤ 1 / (1000 * Δ))
       (C.stage_submersion_edge_BBP hσ hb j hq hη hh))
 
 include C in
-/-- **The native image of the open parent is the native image of the source**:
-`f₁⁰(U) = f₁⁰(X₁)` (the shifted adjusted disks of G6). -/
 theorem edgeParent_native_image_OWF (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8)
     (hσc : σc ≤ 1 / 1000) (hb : b ≤ 1 / (1000 * Δ)) (hc : c 2 < 1 / 100000)
     (hC : 100 * (bder + 1) * (1 + bcut + cw 0 / Sg 0) * Λ * Δ < 1 / 1000000)
@@ -197,9 +166,6 @@ theorem edgeParent_native_image_OWF (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 
   exact hp.1
 
 include C in
-/-- **The rim submersion on `W°`** in the `ℝ¹ × ℝ` form of the edge disk packaging: at a point
-with `T = 4Δ` whose value lies in the ratio piece of chart `j`, `d(κ¹_j ∘ f₁ ∘ val, T ∘ val)` is
-onto. -/
 theorem edge_rim_pair_interior_OWF (hc : c 2 < 1 / 100000)
     (hC : 100 * (bder + 1) * (1 + bcut + cw 0 / Sg 0) * Λ * Δ < 1 / 1000000)
     (hε0 : 0 ≤ ε) (hε : ε < 1) (hγc : 0 < γc) (hγc1 : γc ≤ 1 / 100) (hβc1 : βc ≤ 1 / 100000)
@@ -236,7 +202,6 @@ theorem edge_rim_pair_interior_OWF (hc : c 2 < 1 / 100000)
   exact h
 
 include C in
-/-- **The edge-stage whole-fibre disk chart at every base point** (see the module docstring). -/
 theorem edge_chart_OWF (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8)
     (hσc : σc ≤ 1 / 1000) (hb : b ≤ 1 / (1000 * Δ)) (hc : c 2 < 1 / 100000)
     (hC : 100 * (bder + 1) * (1 + bcut + cw 0 / Sg 0) * Λ * Δ < 1 / 1000000)
@@ -262,7 +227,6 @@ theorem edge_chart_OWF (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8)
   obtain ⟨V, δ, ζ, hV, hmem, hδ, hζs, -, hl⟩ :=
     C.edge_localInverse_OWF hσ hb O hO j hd₀
       (by linarith only [hη₀, hΔ]) (by linarith only [ht₀, hΔ])
-  -- the open mapping at `q₀`
   have hq₀piece : C.toChain.stageMap 1 q₀.val ∈
       ratioPiece_BBP (S.edgeKappa_BBP j) (S.edgeMarker_BAUGD j) (S.rho j.1) Δ := by
     rw [hq₀]; exact hj
@@ -281,7 +245,6 @@ theorem edge_chart_OWF (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8)
       𝓝 (S.edgeKappa1_OWF j (C.toChain.nativeStageMap_BIFc 1 q₀.val)) := by
     rw [hfun, hκf q₀.val]
     exact hmap₀
-  -- the local record on the open parent
   have himgU := C.edgeParent_native_image_OWF hμ hτ hσc hb hc hC hε0 hε hγc hγc1 hβc1
   have hembU : Topology.IsEmbedding (fun x : C.toChain.nativeStageMap_BIFc 1 ''
       C.edgeParentSet_OWF => C.toChain.laterV2_BAUGD 1 x) := by
@@ -311,7 +274,6 @@ theorem edge_chart_OWF (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8)
   have hy0 : C.toChain.laterV2_BAUGD 1 (C.toChain.nativeStageMap_BIFc 1 q₀.val) = y := by
     rw [← C.toChain.final_factor_V2_BAUGD 1 q₀.val, hq₀, hfp₀]
   rw [hy0] at hyMk
-  -- the whole fibre over `y` as a smooth disk
   have ha : |S.edgeKappa_BBP j y| < 81 / 20 * Δ := by
     have h := C.edge_kappa_lt_OWF j hj hT₀
     rwa [hfp₀] at h

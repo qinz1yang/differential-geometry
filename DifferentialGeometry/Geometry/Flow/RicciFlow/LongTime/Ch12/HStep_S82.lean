@@ -3,28 +3,18 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.GeodesicStep_S
 
 set_option autoImplicit false
 
-/-!
-# CH12-S82 / G2: `hstep` for `defectJet_S57` from `landau_step_S75` (K4 + `sqrt_step_bound_S75`)
-
-`hstep_S82` is exactly the `hstep` binder of `defectJet_small_all_orders_S67` (shape `∀ j < N, ∀ r ∈ R,
-∀ α β …`) with the `j`-independent constant `C = 4 n^(N+3) (1 + 1/ℓ)`, `n = dim`.  The only geometric
-input is the h-collar `hgeo` (frozen `hCollar` body of `[FROZEN v2] CH12-S75`, `K := K (j+1)`,
-`K' := K j`).  No Ricci-flow input is used (K4 is pure `∇_h` algebra).
--/
-
 noncomputable section
 open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
 open DifferentialGeometry.Geometry.Riemannian.Geodesic DifferentialGeometry.Geometry.Connection
 open scoped Manifold ContDiff Topology
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [NeZero (Module.finrank ℝ E)] [CompleteSpace E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [I.Boundaryless] [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
-/-- the `j`-independent constant of `hstep_S82`. -/
 def stepConst_S82 (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E] (Nord : ℕ) (ℓ : ℝ) : ℝ :=
   4 * (Module.finrank ℝ E : ℝ) ^ (Nord + 3) * (1 + 1 / ℓ)
 
@@ -40,7 +30,6 @@ theorem one_le_stepConst_S82 (Nord : ℕ) {ℓ : ℝ} (hℓ : 0 < ℓ) :
   unfold stepConst_S82
   nlinarith
 
-/-- **`hstep` for the defect jets** (Landau step `landau_step_S75` after the K4 tower identification). -/
 theorem hstep_S82 {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
     (h : SmoothRiemannianMetric I M) (K : ℕ → Set M) (Nord : ℕ) {ℓ : ℝ} (hℓ : 0 < ℓ)
     (hgeo : ∀ j < Nord, ∀ x ∈ K (j + 1), ∀ e : Fin (Module.finrank ℝ E) → TangentSpace I x,
@@ -87,4 +76,4 @@ theorem hstep_S82 {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
   apply mul_le_mul_of_nonneg_right _ hs
   nlinarith [mul_le_mul_of_nonneg_right hpow hl]
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

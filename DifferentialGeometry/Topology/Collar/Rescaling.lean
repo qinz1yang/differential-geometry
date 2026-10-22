@@ -17,12 +17,10 @@ def rescale (c : B × Icc (0 : ℝ) ε → X) (hc : IsEmbedding c)
     c (q.1, σ q.2)
   else x
 
-
 theorem rescale_apply (c : B × Icc (0 : ℝ) ε → X) (hc : IsEmbedding c)
     (σ : C(Icc (0 : ℝ) ε, Icc (0 : ℝ) ε)) (q : B × Icc (0 : ℝ) ε) :
     rescale c hc σ (c q) = c (q.1, σ q.2) := by
   simp only [rescale, dite_eq_left (mem_range_self q), hc.toHomeomorph_symm_apply]
-
 
 theorem rescale_of_not_mem (c : B × Icc (0 : ℝ) ε → X) (hc : IsEmbedding c)
     (σ : C(Icc (0 : ℝ) ε, Icc (0 : ℝ) ε)) {x : X} (hx : x ∉ range c) :
@@ -68,7 +66,6 @@ theorem continuous_rescale [CompactSpace B] [T2Space X]
     filter_upwards [hK.isClosed.isOpen_compl.mem_nhds hxK] with y hy
     exact rescale_eq_self_off_core c hc σ hσ hy
 
-
 theorem isClosedMap_rescale [CompactSpace B] [T2Space X]
     (c : B × Icc (0 : ℝ) ε → X) (hc : IsEmbedding c)
     (σ : C(Icc (0 : ℝ) ε, Icc (0 : ℝ) ε)) {k δ : ℝ}
@@ -81,7 +78,6 @@ theorem isClosedMap_rescale [CompactSpace B] [T2Space X]
   exact DifferentialGeometry.Topology.isClosedMap_of_compact_modification
     (continuous_rescale c hc σ hkδ hopen hσ) hK
     (fun _ hx => rescale_eq_self_off_core c hc σ hσ hx)
-
 
 theorem injective_rescale (c : B × Icc (0 : ℝ) ε → X) (hc : IsEmbedding c)
     (σ : C(Icc (0 : ℝ) ε, Icc (0 : ℝ) ε)) (hσ : Injective σ) :
@@ -105,7 +101,6 @@ theorem injective_rescale (c : B × Icc (0 : ℝ) ε → X) (hc : IsEmbedding c)
       rw [rescale_apply] at h
       exact False.elim (hx ⟨(q.1, σ q.2), h.symm⟩)
     · rwa [rescale_of_not_mem c hc σ hy] at h
-
 
 theorem range_rescale (c : B × Icc (0 : ℝ) ε → X) (hc : IsEmbedding c)
     (σ : C(Icc (0 : ℝ) ε, Icc (0 : ℝ) ε)) {a : ℝ}

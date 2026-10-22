@@ -1,27 +1,5 @@
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.ChartPullback
 
-/-!
-# Pullback-coefficient convergence along varying coordinate changes (LFR48, tier T3)
-
-LFR48 (A:29037) replaces the `C^K` comparison maps `jᵢ` of LFR14 by smooth maps `j̃ᵢ` and must keep
-the convergence of the pulled-back metric coefficients. In a chart, `j̃ᵢ ∘ φ⁻¹ = (jᵢ ∘ φ⁻¹) ∘ Aᵢ`
-with `Aᵢ = φ ∘ jᵢ⁻¹ ∘ j̃ᵢ ∘ φ⁻¹ → id`. The interface I-CHART
-(`mapCPConvergenceOn_pullbackMetricCoefficients_comp`) treats a FIXED coordinate change; the
-wrappers of `Geometry/Metric/Pullback/FiniteCoefficientConvergence.lean` need SMOOTH `Φ i`.
-
-* `mapCPConvergenceOn_pullbackMetricCoefficients_comp_seq` (T3 kernel): if the coefficients of
-  `g i` along `f i` (`C^{m+1}` on an open `V`) converge in `C^m` to `B` on the compacts of `V`, and
-  the coordinate changes `A i` are eventually `C^{m+1}` on an open `W ⊆ V`, map `W` into `V` and
-  converge to the identity in `C^{m+1}` on a compact `L ⊆ W`, then the coefficients along
-  `f i ∘ A i` converge in `C^m` to the SAME `B` on `L`.
-* Consumer `mapCPConvergenceOn_pullbackMetricCoefficients_comp_seq_const`: one fixed `C^{m+1}`
-  map `f` into a fixed manifold.
-
-Route: chain rule (`pullbackMetricCoefficients_comp_eq_pullbackForm`) past a regularity threshold,
-the index shift `MapCPConvergenceOn.of_comp_add`, and lane P2's kernel
-`mapCPConvergenceOn_pullbackForm_comp_fderiv_locally` with `Ainf = id`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -36,7 +14,6 @@ open DifferentialGeometry.Geometry
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 
-/-- **LFR48 T3: pullback coefficients along coordinate changes converging to the identity.** -/
 theorem mapCPConvergenceOn_pullbackMetricCoefficients_comp_seq
     {Y : ℕ → Type*} [∀ i, TopologicalSpace (Y i)] [∀ i, ChartedSpace H (Y i)]
     [∀ i, IsManifold I ∞ (Y i)]
@@ -84,8 +61,6 @@ theorem mapCPConvergenceOn_pullbackMetricCoefficients_comp_seq
     simp [pullbackForm_apply]
   exact MapCPConvergenceOn.of_comp_add k₁ (hmain.congr hW hLW heq hlim)
 
-/-- Consumer of T3: for ONE `C^{m+1}` map `f` into a fixed manifold, the coefficients along
-`f ∘ A i` converge in `C^m` to those along `f` when `A i → id` in `C^{m+1}`. -/
 theorem mapCPConvergenceOn_pullbackMetricCoefficients_comp_seq_const
     {Y : Type*} [TopologicalSpace Y] [ChartedSpace H Y] [IsManifold I ∞ Y]
     (g : SmoothRiemannianMetric I Y) {m : ℕ} {f : E → Y} {V W L : Set E} (hV : IsOpen V)

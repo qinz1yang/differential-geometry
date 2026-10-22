@@ -6,12 +6,12 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 open Set Filter _root_.MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian.Variation
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman
 open scoped _root_.Manifold ContDiff _root_.Topology BigOperators Interval
 
 universe u v z uSmoothJoin uPositiveStages uStageSmooth
@@ -379,4 +379,4 @@ theorem exists_smooth_prefix_survivor_representatives
   exact ⟨low, high, alpha, fun i => ⟨hlo i, hhi i⟩, hreg, hsmooth, hgerm, hclosed,
     hnewBeta, holdBeta, hnewGerm, holdGerm, hdensity, hInt, haction, hweighted⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

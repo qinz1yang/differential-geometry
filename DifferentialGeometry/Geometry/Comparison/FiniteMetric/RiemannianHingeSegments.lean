@@ -1,20 +1,6 @@
 import DifferentialGeometry.Geometry.Comparison.FiniteMetric.RiemannianHinge
 import DifferentialGeometry.Geometry.Exponential.FiniteMetric.HopfRinow
 
-/-!
-# CM5.b with segment input (LFR21 G3 hinge part)
-
-For a complete finite-regularity metric `g : C^{r+1}` (`2 ≤ r`) with `sec_g ≥ 0`, whose length
-distance is the ambient distance (`hnorm`):
-
-* `comparisonAngle_le_arccos_of_segments_finite`: two unit-speed metric segments `c₁ : [0, a] → M`,
-  `c₂ : [0, b] → M` from `o` are radial geodesics `t ↦ exp_o (t u)`, `t ↦ exp_o (t v)` with
-  `|u| = |v| = 1` (CM2.a, `exists_expMap_eq_of_segment`), and
-  `comparisonAngle a b d(c₁ a, c₂ b) ≤ arccos g_o(u, v)` (CM5.b);
-* `comparisonAngle_le_arccos_of_points_finite`: the same for three points `o, y, z`, with the
-  minimizing radial geodesics of CM2.b (`exists_unit_segment_expMap`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -38,9 +24,6 @@ attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddC
 
 variable {r : ℕ∞}
 
-/-- **CM5.b, segment input** (LFR21 G3 hinge part): two unit-speed metric segments from `o` are
-radial geodesics with unit initial directions `u, v`, and the Euclidean comparison angle of their
-endpoints is at most the Riemannian angle `arccos g_o(u, v)`. -/
 theorem comparisonAngle_le_arccos_of_segments_finite
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -75,9 +58,6 @@ theorem comparisonAngle_le_arccos_of_segments_finite
   · rw [hA, hB]
     exact comparisonAngle_le_arccos_inner_finite g hr1 hnorm _ u v ha hb hu hv' hminA hminB hsec
 
-/-- **CM5.b for three points**: from `o` to `y ≠ o` and `z ≠ o` run minimizing radial geodesics
-with unit initial directions `u, v`, and the Euclidean comparison angle of the triangle at `o` is at
-most `arccos g_o(u, v)`. -/
 theorem comparisonAngle_le_arccos_of_points_finite
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)

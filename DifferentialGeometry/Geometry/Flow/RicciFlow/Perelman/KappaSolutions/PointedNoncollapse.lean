@@ -13,7 +13,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle _root_.Manifold Filter Set MeasureTheory TopologicalSpace
 open DifferentialGeometry.Geometry.Connection
@@ -750,6 +750,6 @@ theorem tensor_noncollapsed_of_pointed_canonical_convergence_of_expanding_scales
 
 end Pointed
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

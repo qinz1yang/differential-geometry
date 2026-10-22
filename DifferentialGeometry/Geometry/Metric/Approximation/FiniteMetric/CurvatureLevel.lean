@@ -1,19 +1,6 @@
 import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Curvature
 import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.UniformConvergenceLower
 
-/-!
-# Sectional lower bounds on compact sets pass to `C²`-close smooth metrics
-
-Lane CM-A (CM5.a). B7's `eventually_curvature_control` needs `sec_g ≥ 0` on a compact manifold.
-Here the manifold is arbitrary, the finite-order bound is `sec_g ≥ κ` only on a compact set `C`,
-and the smooth metrics converge to `g` in chart coefficients (`C²`) on every compact subset of
-every chart target. Conclusion: for every `ε > 0`, eventually `sec(gSeq k) ≥ κ - ε` on `C`.
-
-* `coefficientRm04_chart_lower_of_sectional`: the chart form of `κ ≤ sec_g` at a point
-  (`κ · Gram ≤ Rm` for the chart coefficients); the bound forces `κ ≤ 0` (degenerate pairs).
-* `eventually_sectionalBoundedBelowAt_of_chartCoeff_tendsto`: the compact-set transfer.
--/
-
 set_option autoImplicit false
 
 open Bundle Manifold Set Filter
@@ -29,8 +16,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-/-- A finite-order sectional lower bound `κ ≤ sec_g` at `x` gives `κ · Gram ≤ Rm` for the chart
-coefficients at the chart image of `x`, in every chart containing `x`. -/
 theorem coefficientRm04_chart_lower_of_sectional {n : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) (hn : (2 : ℕ∞ω) ≤ n)
     (q : M) {x : M} (hx : x ∈ (extChartAt I q).source) {κ : ℝ}
@@ -75,10 +60,6 @@ theorem coefficientRm04_chart_lower_of_sectional {n : ℕ∞ω}
     · simp [hu]
     · exact (chartCoeff_pos g q hy hu).le
 
-/-- **Compact-set curvature transfer.** If smooth metrics converge to a `C^n` metric `g`
-(`2 ≤ n`) in chart coefficients, in `C²` on every compact subset of every chart target, and
-`κ ≤ sec_g` on a compact set `C`, then for every `ε > 0` eventually `sec(gSeq k) ≥ κ - ε` on
-`C`. -/
 theorem eventually_sectionalBoundedBelowAt_of_chartCoeff_tendsto [T2Space M] {n : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) (hn : (2 : ℕ∞ω) ≤ n)
     (gSeq : ℕ → SmoothRiemannianMetric I M)

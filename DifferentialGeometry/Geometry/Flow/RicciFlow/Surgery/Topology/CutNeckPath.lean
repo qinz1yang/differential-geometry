@@ -6,10 +6,10 @@ noncomputable section
 
 open Set Manifold
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.TubeSystem
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.TubeSystem
 
 universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
@@ -116,14 +116,14 @@ theorem exists_cut_neck_cylinder_stop_or_return_tolerance :
     · rintro ⟨d,hd⟩
       exact ⟨⟨⟨d.val,d.property.1⟩,fun he => d.property.2 (congrArg Subtype.val he)⟩,hd⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.TubeSystem
+end DifferentialGeometry.RicciFlow.Surgery.Topology.TubeSystem
 
 section
 
 open Set
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Topology.SphericalCapping

@@ -1,37 +1,12 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainFc33Row
 
-/-!
-# GAF02 BASES: the threshold-5 submersions `π_jE : U_j → W_j` into the manifold `W_j`
-
-Lane S-BASES-KER, group G10 (residual of D74-2 row 5, gap (c) of C14-REG-CHAIN G11). The threshold-5
-submersions of the bases object (`Gaf02Bases.*.spec.submersion`, `final_submersion_*_BAS`) are in
-chart form: `D(κ_j ∘ π_stE)` is onto for the linear chart `κ_j`. Here the corestriction
-`U_st → W_st` is a smooth map INTO the manifold `W_st` (chart-form structure of
-`Gaf02Bases.toSmoothStageBases74`, models `ℝ²`, `ℝ`, `ℝ`) with SURJECTIVE manifold derivative at
-every point of FC33's exact `U_st`.
-
-Route: (1) the charts of `W_st` are `κ_i ∘ val` (chosen piece `i`), so a map into `W_st` is smooth
-iff its inclusion into the block space is (`contMDiffAt_of_val_BAS`); (2) `val` is an immersion
-(`SmoothStageBasesOn74.*_isManifold`); the rank of `D(val ∘ F) = D(π_stE)` is at least `d` (the
-chart `κ_j ∘ π_stE` of the domain's index `j` is onto `ℝ^d`) and `range D(val ∘ F) ⊆ range D val`
-has dimension `d`, so `D F` is onto (`surjective_mfderiv_of_immersion_BAS`; no comparison of
-different charts is needed).
-
-* `surjective_mfderiv_congr_eventually_BAS`, `surjective_mfderiv_of_immersion_BAS`,
-  `linearChartedSpace_chartAt_apply_BAS`, `contMDiffAt_of_val_BAS` (generic);
-* `Gaf02Bases.finalCorestrict_BAS` (the corestriction, with a junk value outside `U_st`);
-* **`Gaf02Bases.final_submersion_manifold_circle_BAS`**, `…edge_BAS`, `…slim_BAS`;
-* `SmoothStageBasesOn74.edge_later_embedding`, `slim_later_embedding` (row 2: mirrors of the
-  accepted `circle_later_embedding`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology.Manifold
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -42,7 +17,6 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-/-- Transport of a surjective manifold derivative along an EVENTUAL equality of functions. -/
 theorem surjective_mfderiv_congr_eventually_BAS {E H' : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [TopologicalSpace H'] {I : ModelWithCorners ℝ E H'} {M : Type*}
     [TopologicalSpace M] [ChartedSpace H' M] {F : Type*} [NormedAddCommGroup F]
@@ -51,10 +25,6 @@ theorem surjective_mfderiv_congr_eventually_BAS {E H' : Type*} [NormedAddCommGro
   rw [h.mfderiv_eq]
   exact hs
 
-/-- **A map into an immersed target is a submersion once its immersed image is**: if `ψ` is an
-immersion at `F x` (injective differential) of a manifold whose model has the dimension of `E'`,
-and `κ ∘ ψ ∘ F` has surjective differential at `x` for a continuous linear `κ : H → E'`, then `F`
-has surjective differential at `x` (rank count: `range D(ψ ∘ F) ⊆ range Dψ` has dimension `d`). -/
 theorem surjective_mfderiv_of_immersion_BAS {E H' : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [TopologicalSpace H'] {I : ModelWithCorners ℝ E H'} {M : Type*}
     [TopologicalSpace M] [ChartedSpace H' M] {EN HN : Type*} [NormedAddCommGroup EN]
@@ -99,7 +69,6 @@ theorem surjective_mfderiv_of_immersion_BAS {E H' : Type*} [NormedAddCommGroup E
   obtain ⟨v, hv⟩ := ht
   exact ⟨v, hψi hv⟩
 
-/-- charts of a chart-form subset are linear on the ambient space. -/
 theorem linearChartedSpace_chartAt_apply_BAS {H E : Type*} [NormedAddCommGroup H]
     [NormedSpace ℝ H] [NormedAddCommGroup E] [NormedSpace ℝ E] {ι : Type*} (W : Set H)
     (κ : ι → H →L[ℝ] E) (φ : ι → E → H) (O : ι → Set H) (r : ℝ) (hO : ∀ i, IsOpen (O i))
@@ -111,7 +80,6 @@ theorem linearChartedSpace_chartAt_apply_BAS {H E : Type*} [NormedAddCommGroup H
     ∀ y : W, ∃ k : H →L[ℝ] E, ∀ z : W, chartAt E y z = k z.1 :=
   fun y => ⟨κ (linearChartIdx_R74 W O hcov y), fun _ => rfl⟩
 
-/-- A map into a subset with linear charts is smooth iff its inclusion into the ambient space is. -/
 theorem contMDiffAt_of_val_BAS {E H' : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [TopologicalSpace H'] {I : ModelWithCorners ℝ E H'} {M : Type*}
     [TopologicalSpace M] [ChartedSpace H' M] {H E₁ : Type*} [NormedAddCommGroup H]
@@ -142,15 +110,12 @@ variable {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s 
   {C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw} {R : Gaf02RoughData C}
 
 open scoped Classical in
-/-- **The corestriction `π_stE : U_st → W_st`**, extended by the junk value `y₀` outside the open
-`U_st` (only its germ at points of `U_st` is used). -/
 def finalCorestrict_BAS (B : Gaf02Bases C R) (st : Fin 3) (y₀ : ↥(C.finalBase_BAS st)) :
     X → ↥(C.finalBase_BAS st) := fun p =>
   if h : p ∈ gafStageDomain5_BAS P.toLocalChartPackets st then
     ⟨(gafStageQ P.toLocalChartFamily P.zero st).starProjection (C.E p), B.later.mapsTo_final st h⟩
   else y₀
 
-/-- On `U_st` the corestriction has the value `π_stE`. -/
 theorem finalCorestrict_val_BAS (B : Gaf02Bases C R) (st : Fin 3) (y₀ : ↥(C.finalBase_BAS st))
     {p : X} (hp : p ∈ gafStageDomain5_BAS P.toLocalChartPackets st) :
     (B.finalCorestrict_BAS st y₀ p :
@@ -158,7 +123,6 @@ theorem finalCorestrict_val_BAS (B : Gaf02Bases C R) (st : Fin 3) (y₀ : ↥(C.
       (gafStageQ P.toLocalChartFamily P.zero st).starProjection (C.E p) := by
   simp [finalCorestrict_BAS, hp]
 
-/-- The values of the corestriction agree with `π_stE` near a point of `U_st` (`U_st` is open). -/
 theorem finalCorestrict_eventuallyEq_BAS (B : Gaf02Bases C R) (st : Fin 3)
     (y₀ : ↥(C.finalBase_BAS st)) {p : X}
     (hp : p ∈ gafStageDomain5_BAS P.toLocalChartPackets st) :
@@ -168,7 +132,6 @@ theorem finalCorestrict_eventuallyEq_BAS (B : Gaf02Bases C R) (st : Fin 3)
   Filter.eventually_of_mem ((isOpen_gafStageDomain5_R74 P.toLocalChartPackets st).mem_nhds hp)
     fun _ hq => B.finalCorestrict_val_BAS st y₀ hq
 
-/-- The corestriction is continuous at every point of `U_st` and its inclusion is smooth there. -/
 theorem finalCorestrict_cont_BAS (B : Gaf02Bases C R) (st : Fin 3) (y₀ : ↥(C.finalBase_BAS st))
     {p : X} (hp : p ∈ gafStageDomain5_BAS P.toLocalChartPackets st) :
     ContinuousAt (B.finalCorestrict_BAS st y₀) p ∧
@@ -179,9 +142,6 @@ theorem finalCorestrict_cont_BAS (B : Gaf02Bases C R) (st : Fin 3) (y₀ : ↥(C
     (B.finalCorestrict_eventuallyEq_BAS st y₀ hp)
   refine ⟨Topology.IsInducing.subtypeVal.continuousAt_iff.mpr hv.continuousAt, hv⟩
 
-/-- **`π_1E : U_1 → W_1` is a smooth submersion into the manifold `W_1`** (model `ℝ²`): at every
-point `p` of FC33's exact threshold-5 domain `U_1` the corestriction is smooth and its manifold
-derivative is onto. -/
 theorem final_submersion_manifold_circle_BAS (B : Gaf02Bases C R) (y₀ : ↥(C.finalBase_BAS 0))
     {p : X} (hp : p ∈ gafStageDomain5_BAS P.toLocalChartPackets 0) :
     let _ := B.toSmoothStageBases74.circleChartedSpace
@@ -206,8 +166,6 @@ theorem final_submersion_manifold_circle_BAS (B : Gaf02Bases C R) (y₀ : ↥(C.
     (B.finalCorestrict_BAS 0 y₀ q).1 = _
   rw [hq]
 
-/-- **`π_2E : U_2 → W_2` is a smooth submersion into the manifold `W_2`** (model `ℝ`; `U_2`
-includes `η_{E'} < 5Δ`). -/
 theorem final_submersion_manifold_edge_BAS (B : Gaf02Bases C R) (y₀ : ↥(C.finalBase_BAS 1))
     {p : X} (hp : p ∈ gafStageDomain5_BAS P.toLocalChartPackets 1) :
     let _ := B.toSmoothStageBases74.edgeChartedSpace
@@ -233,8 +191,6 @@ theorem final_submersion_manifold_edge_BAS (B : Gaf02Bases C R) (y₀ : ↥(C.fi
     (B.finalCorestrict_BAS 1 y₀ q).1 = _
   rw [hq]
 
-/-- **`π_3E : U_3 → W_3` is a smooth submersion into the manifold `W_3`** (model `ℝ`;
-`π₃E = f₃`). -/
 theorem final_submersion_manifold_slim_BAS (B : Gaf02Bases C R) (y₀ : ↥(C.finalBase_BAS 2))
     {p : X} (hp : p ∈ gafStageDomain5_BAS P.toLocalChartPackets 2) :
     let _ := B.toSmoothStageBases74.slimChartedSpace
@@ -269,9 +225,6 @@ variable {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s 
     εr e T V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
   {C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw}
 
-/-- Row 2, edge (mirror of `circle_later_embedding`): on a native edge patch, `Θ₂` is the smooth
-parametrization `Θ₂ ∘ chart_j` after the linear axis coordinate `κ_j`, with values in
-`W₂ ∩ {marked j}` and inverse `chart_j ∘ κ_j` — a smooth embedding of the patch. -/
 theorem edge_later_embedding (A : SmoothStageBasesOn74 C) (j : P.edge.finite_centres.toFinset)
     {w : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)}
     (hw : w ∈ C.edgePatch_BAS j) :
@@ -288,7 +241,6 @@ theorem edge_later_embedding (A : SmoothStageBasesOn74 C) (j : P.edge.finite_cen
   refine ⟨by rw [Function.comp_apply, hcw], hpar.1, ?_⟩
   rw [hpar.2, hcw]
 
-/-- Row 2, slim (mirror of `circle_later_embedding`; `Θ₃ = id`). -/
 theorem slim_later_embedding (A : SmoothStageBasesOn74 C) (j : P.slim.finite_centres.toFinset)
     {w : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)}
     (hw : w ∈ C.slimPatch_BAS j) :

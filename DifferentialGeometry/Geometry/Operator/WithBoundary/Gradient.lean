@@ -9,7 +9,6 @@ import Mathlib.Geometry.Manifold.MFDeriv.Atlas
 import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
 
-
 noncomputable section
 
 open Bundle Manifold Set MeasureTheory
@@ -567,7 +566,6 @@ theorem grad_g_with_boundary_contMDiffOn_interior (g : SmoothRiemannianMetric I 
       (I.interior M) :=
   gradFun_contMDiffOn_interior (I := I) g hf
 
-
 theorem tangentSectionAction_grad_g_with_boundary_eq_inner
     (g : SmoothRiemannianMetric I M)
     {f : M → ℝ}
@@ -578,7 +576,6 @@ theorem tangentSectionAction_grad_g_with_boundary_eq_inner
   rw [inner_gradFun_right (I := I) g f x (X x)]
   rfl
 
-
 theorem tangentSectionAction_grad_g_with_boundary_eq_inner_left
     (g : SmoothRiemannianMetric I M)
     {f : M → ℝ}
@@ -587,7 +584,6 @@ theorem tangentSectionAction_grad_g_with_boundary_eq_inner_left
       g.inner x (gradGWithBoundary (I := I) g f x) (X x) := by
   rw [tangentSectionAction_grad_g_with_boundary_eq_inner (I := I) g X x]
   exact g.symm x (X x) (gradGWithBoundary (I := I) g f x)
-
 
 theorem inner_grad_g_with_boundary_symm
     (g : SmoothRiemannianMetric I M)

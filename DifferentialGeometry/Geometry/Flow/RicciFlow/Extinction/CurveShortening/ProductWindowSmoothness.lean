@@ -79,7 +79,7 @@ end MetricFamilySmoothOn
 
 end DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -129,4 +129,4 @@ theorem exists_smoothMetricWindow_quotientProduct (A : QuotientProductAtlas I M)
   · exact metricFamilySmoothOn_quotientProductMetric A B lambda hlambda
   · rfl
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening

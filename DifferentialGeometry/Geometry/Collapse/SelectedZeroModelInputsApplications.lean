@@ -1,16 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.SelectedZeroModelInputs
 
-/-!
-# Consumers of LCP04's model clauses and original buffer
-
-* `model_lcp04_data_of_sectional_nonneg`: every model-side datum of LCP04's selected-center
-  hypothesis for a complete Riemannian model with `sec ≥ 0`: properness, four-point comparison,
-  geodesic segments, and an LC21 cone (proper, radial cone data) with Kleiner–Lott maps from every
-  large blow-down, in LCP04's argument order.
-* `eventually_original_buffer_of_expanding_bounds`: the original buffer at every scale `s ρ_α(p)`,
-  `s ≤ V`, from expanding normalized curvature bounds that hold for every index (no subsequence).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -19,7 +8,7 @@ open Bundle Manifold Set Real Filter
 open scoped Topology ContDiff Manifold
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Comparison.Toponogov
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -32,10 +21,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-/-- **The model side of LCP04's hypothesis, from a complete model with `sec ≥ 0`.** The model is
-proper, four-point nonnegatively curved and geodesic, and has an LC21 cone `(C, o)` (proper, with
-radial cone data) with Kleiner–Lott `δ₁`-maps of `(N, R⁻¹ d, n)` for every `R ≥ R₀(δ₁)`, stated in
-LCP04's argument order. -/
 theorem model_lcp04_data_of_sectional_nonneg {N : Type u} [mN : MetricSpace N] [ChartedSpace H N]
     [IsManifold I ∞ N] [SigmaCompactSpace N] [CompleteSpace N]
     [RiemannianBundle (fun x : N => TangentSpace I x)] [IsRiemannianManifold I N]
@@ -60,10 +45,6 @@ theorem model_lcp04_data_of_sectional_nonneg {N : Type u} [mN : MetricSpace N] [
   exact ⟨R₀, fun R hR hRpos => hR₀ R hRpos hR⟩
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-/-- **The original buffer from expanding curvature bounds at every index.** If
-`sec_{ρ_α(p)⁻² g^α} ≥ -H_α⁻²` on `B_{ρ_α(p)⁻¹ d}(p, H_α)` for every `α` and `p`, with `H_α → ∞`,
-then for every `V` and all large `α`, every `p` and every `0 < s ≤ V`, the original buffer
-`sec_g ≥ -(1/60)² (s ρ_α(p))⁻²` holds on `B(p, 400 s ρ_α(p))`. -/
 theorem eventually_original_buffer_of_expanding_bounds
     {M : ℕ → Type*} [mM : ∀ α, MetricSpace (M α)] [∀ α, ChartedSpace H (M α)]
     [∀ α, IsManifold I ∞ (M α)]

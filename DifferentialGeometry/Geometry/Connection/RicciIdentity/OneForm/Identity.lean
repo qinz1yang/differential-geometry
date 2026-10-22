@@ -5,13 +5,13 @@ import DifferentialGeometry.Geometry.Curvature.Components.RicciTrace
 import DifferentialGeometry.Geometry.Curvature.Components.LocalFrame
 import DifferentialGeometry.Geometry.Curvature.Components.Christoffel
 import DifferentialGeometry.Geometry.Curvature.Components.RicciIdentity
+
 open DifferentialGeometry.Tensor.RicciIdentity
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
 noncomputable section
-
 
 namespace DifferentialGeometry.Geometry.Connection
 
@@ -28,7 +28,6 @@ variable [IsManifold I 1 M] [IsManifold I 2 M]
 def nablaDualEval {R V : Type*} [CommRing R] (act : V -> R -> R) (conn : V -> V -> V)
     (X : V) (alpha : V -> R) (Y : V) : R :=
   act X (alpha Y) - alpha (conn X Y)
-
 
 def connectionRmRaw {V : Type*} [Sub V]
     (bracket : V -> V -> V) (conn : V -> V -> V)
@@ -95,7 +94,6 @@ theorem oneFormRicciIdentity_of_smooth_connection
   oneFormRicciIdentity_of_connection (I := I) cov Rm13 x alpha nabla2Alpha
     hRm hcov_one (connection_curvature_coord_of_christoffel (I := I) cov hcov x) hcoord
 
-
 omit [FiniteDimensional ℝ E] in
 omit [IsManifold I 2 M] in
 theorem oneFormRicciIdentity_of_connection_apply
@@ -118,7 +116,6 @@ theorem oneFormRicciIdentity_of_connection_apply
   one_form_third_covDeriv_comm (I := I) Rm13 alpha nabla2Alpha
     (oneFormRicciIdentity_of_connection (I := I) cov Rm13 x alpha nabla2Alpha
       hRm hcov hcurv hcoord) X Y Z
-
 
 omit [FiniteDimensional ℝ E] in
 omit [IsManifold I 2 M] in

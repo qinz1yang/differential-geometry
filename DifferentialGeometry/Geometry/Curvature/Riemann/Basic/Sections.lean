@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Curvature.Riemann.Basic.Pointwise
+
 open DifferentialGeometry.Tensor.Multilinear
 open DifferentialGeometry.Geometry.Curvature
 
@@ -541,7 +542,6 @@ theorem rm04Section_apply_const
           (tangentConstAt (I := I) x X) (tangentConstAt (I := I) x Y)
           (tangentConstAt (I := I) x Z) x) := by
   rw [rm04Section_apply, riemannCurvature04At_apply_const]
-
 
 theorem rm04Section_apply_smooth
     (g : SmoothRiemannianMetric I M)

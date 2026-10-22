@@ -6,7 +6,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Set
 open DifferentialGeometry.Geometry.Curvature
@@ -206,6 +206,6 @@ theorem solutionInverseMetricComponents_entry_continuousOn
   have hcomp := hproj.comp_continuousOn hinv_cont
   exact hcomp.congr fun _ _ => rfl
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end

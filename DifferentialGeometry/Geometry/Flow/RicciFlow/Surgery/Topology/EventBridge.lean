@@ -11,13 +11,13 @@ noncomputable section
 open Bundle Manifold Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 def OrientedThreeStage.IncomingSlab.toSurgery {P : OrientedThreeStage.{u}} {a s : ℝ}
     (G : P.IncomingSlab a s) :
-    DifferentialGeometry.PDE.RicciFlow.Surgery.IncomingSlab
+    DifferentialGeometry.RicciFlow.Surgery.IncomingSlab
       P.toClosedOrientedManifold a s where
   lt := G.lt
   flow := G.flow
@@ -79,7 +79,7 @@ theorem SphericalTubeSystem.mem_surgeryRegion_ofSmoothCutCapTransition
     x.1 ∈ (SphericalTubeSystem.ofSmoothCutCapTransition X).surgeryRegion ↔
       ∃ a : X.trace.tubes.Index,
         x.1 ∈ X.trace.tubes.tube a ''
-          {z : DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.TubeDomain |
+          {z : DifferentialGeometry.RicciFlow.Surgery.Topology.TubeDomain |
             (-2 : ℝ) < z.2.1 ∧ z.2.1 < 2} := by
   rw [DifferentialGeometry.Topology.SphericalTubeSystem.surgeryRegion]
   exact Set.mem_iUnion
@@ -180,7 +180,7 @@ theorem SphericalCutCapTransition.retainedCore_iff {P Q D N : OrientedThreeStage
     x ∈ (SphericalCutCapTransition.ofSmoothCutCapTransition
         X h).retainedCore ↔ x ∈ X.trace.retainedCore := by
   rw [DifferentialGeometry.Topology.SphericalCutCapTransition.retainedCore,
-    DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.CutCapTopology.retainedCore,
+    DifferentialGeometry.RicciFlow.Surgery.Topology.CutCapTopology.retainedCore,
     SphericalCutCapTransition.ofSmoothCutCapTransition_presentation]
   constructor
   · rintro ⟨q, hq⟩
@@ -197,7 +197,7 @@ theorem SphericalCutCapTransition.retainedCore_iff {P Q D N : OrientedThreeStage
 def ObservedHistory.toSurgeryFiniteSurgeryHistory (H : ObservedHistory.{u})
     (hn : 0 < H.eventCount)
     (hev : (i : Fin H.eventCount) →
-      DifferentialGeometry.PDE.RicciFlow.Surgery.MetricCutCapEvent
+      DifferentialGeometry.RicciFlow.Surgery.MetricCutCapEvent
         (H.stage i.castSucc).toClosedOrientedManifold
         (H.stage i.succ).toClosedOrientedManifold
         (H.time i.castSucc) (H.time i.succ))
@@ -205,7 +205,7 @@ def ObservedHistory.toSurgeryFiniteSurgeryHistory (H : ObservedHistory.{u})
       (hev i).incoming.flow.base.metric (H.time i.castSucc) = H.initialMetric i.castSucc)
     (hev_output : ∀ i : Fin H.eventCount,
       (hev i).outputMetric = H.initialMetric i.succ) :
-    DifferentialGeometry.PDE.RicciFlow.Surgery.FiniteSurgeryHistory.{u} where
+    DifferentialGeometry.RicciFlow.Surgery.FiniteSurgeryHistory.{u} where
   eventCount := H.eventCount
   eventCount_pos := hn
   time := H.time
@@ -363,7 +363,7 @@ noncomputable def toSurgery (E : MetricCutCapEvent P Q a s)
     (hout : letI : ChartedSpace (EuclideanHalfSpace 3) E.old := E.oldCharts
       IsSmoothEmbedding (𝓡∂ 3) ThreeModel ∞
         (fun x : E.old => E.transition.trace.capping.coreInclusion x.1)) :
-    DifferentialGeometry.PDE.RicciFlow.Surgery.MetricCutCapEvent
+    DifferentialGeometry.RicciFlow.Surgery.MetricCutCapEvent
       P.toClosedOrientedManifold Q.toClosedOrientedManifold a s := by
   letI : ChartedSpace (EuclideanHalfSpace 3) E.old := E.oldCharts
   letI : IsManifold (𝓡∂ 3) ∞ E.old := E.oldSmooth
@@ -417,7 +417,7 @@ noncomputable def toSurgeryEvents
       IsSmoothEmbedding (𝓡∂ 3) ThreeModel ∞
         (fun x : (H.event i).old => (H.event i).transition.trace.capping.coreInclusion x.1)) :
     (i : Fin H.eventCount) →
-      DifferentialGeometry.PDE.RicciFlow.Surgery.MetricCutCapEvent
+      DifferentialGeometry.RicciFlow.Surgery.MetricCutCapEvent
         (H.stage i.castSucc).toClosedOrientedManifold
         (H.stage i.succ).toClosedOrientedManifold
         (H.time i.castSucc) (H.time i.succ) :=
@@ -451,10 +451,10 @@ noncomputable def toSurgeryFiniteSurgeryHistoryOfCutCapCompletion (H : ObservedH
       letI : ChartedSpace (EuclideanHalfSpace 3) (H.event i).old := (H.event i).oldCharts
       IsSmoothEmbedding (𝓡∂ 3) ThreeModel ∞
         (fun x : (H.event i).old => (H.event i).transition.trace.capping.coreInclusion x.1)) :
-    DifferentialGeometry.PDE.RicciFlow.Surgery.FiniteSurgeryHistory.{u} :=
+    DifferentialGeometry.RicciFlow.Surgery.FiniteSurgeryHistory.{u} :=
   H.toSurgeryFiniteSurgeryHistory hn (H.toSurgeryEvents hc hout)
     (H.toSurgeryEvents_initial hc hout) (H.toSurgeryEvents_output hc hout)
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

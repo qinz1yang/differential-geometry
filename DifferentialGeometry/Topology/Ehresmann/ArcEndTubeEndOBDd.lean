@@ -1,19 +1,6 @@
 import DifferentialGeometry.Topology.Ehresmann.ArcEndDescentEFE
 import DifferentialGeometry.Topology.Ehresmann.SurfaceIntervalProductEFE
 
-/-!
-# The defining function over either end of ONE base arc, descended to the base (S-BD2d2, `_OBDd`)
-
-Lane O-BD1 (by S-BD2d2), group G10e, `SlimCutPieces74`. The kernel
-`exists_end_defining_function_descent_EFE` (lane S-EDP-FDC3) treats the end `γ 0` of a base arc;
-this is the same statement for an arbitrary end `t₀ ∈ {0, 1}` of the arc `γ`, for the side set
-`T = γ [0, 1]` itself (so no isolation hypothesis and no excluded closed set are needed): an open
-`U ⊇ f⁻¹{γ t₀}` in the total space, a regular function `h = a ∘ f` (`a` smooth on the whole base
-space), `{h = 0} ∩ U = f⁻¹{γ t₀}` and `U ∩ f⁻¹(γ [0, 1]) = {h ≤ 0} ∩ U`.
-
-* `exists_arc_end_tube_endpoint_OBDd`: the statement above, the reversed arc handling `t₀ = 1`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -27,8 +14,6 @@ variable {E HM : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalS
   {I : ModelWithCorners ℝ E HM} {M : Type*} [TopologicalSpace M] [ChartedSpace HM M]
   {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H] {ι : Type*} {Bs : Set H}
 
-/-- **The tube over either end of a base arc, with the defining function a smooth function of the
-base point.** -/
 theorem exists_arc_end_tube_endpoint_OBDd
     (P : ProperSmoothSurfaceSubmersion_EFE I M ι Bs) (γ : SmoothEmbeddedBaseArc_EFE Bs)
     {t₀ : ℝ} (ht : t₀ = 0 ∨ t₀ = 1) :

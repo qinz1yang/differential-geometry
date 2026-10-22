@@ -1,39 +1,21 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageGeometryH74
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageCornerRankKernel74
 
-/-!
-# Draft 74, D74-14 layer 2 on the actual rows: `CornerRank74.rank` from `rank_two` and `db ≠ 0`
-
-Lane S-JUNCTIONS2 (suffix `_JN74`). At an actual endpoint `e` of the rows' edge bundle let `p` be a
-point of the rim fibre over `rimBase e`, `b` the descended face equation (`h_F = b ∘ q₁` on an open
-neighbourhood of `p`, `db(e) ≠ 0`). The rim agreement `rim e = circle fibre (rimBase e)` puts `p` on
-the rim of `e`; there `EdgeBundle.rank_two` (EDP04) says `v ↦ (dq₁ v, dT v)` is onto, so
-`v ↦ d(T, h_F) v` is onto `ℝ × ℝ` (`cornerRank_surjective_JN74`, the `rank` field of
-`CornerRank74`).
-`exists_cornerRank_descended_JN74` builds the whole `CornerRank74` and `CornerDescended74` of an
-endpoint from the LOCAL description near the rim fibre (open neighbourhoods in the buffer on which
-`h_F = b ∘ q₁` and the sign model hold) — the neighbourhood of the whole fibre is the union of
-these. `exists_cornerCutFacts_JN74` / `stageCutGeometry_of_corner_data74` assemble `H` from
-`CornerDescent74` (D74-14 layer 1) and these per-endpoint data.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
 
-/-- A point of the circle fibre over the rim base point of an endpoint lies in the edge source, on
-the level of the edge height, over the endpoint (the rim agreement `rim e = circle fibre`). -/
 theorem rimPoint_data_JN74 {A : SmoothStageGeometry74 W E} {D : StageCutChoice74 A}
     {R : StageCutRows74 A D} {G : JunctionRimFacts74 A D R}
     (e : R.edge.EdgeEnd) (p : R.circle.domain) (hp : R.circle.proj p = G.rimBase e.1) :
@@ -44,10 +26,6 @@ theorem rimPoint_data_JN74 {A : SmoothStageGeometry74 W E} {D : StageCutChoice74
   obtain ⟨x, ⟨hx1, hx2⟩, hxp⟩ := hfib
   exact ⟨x, hxp, hx1, hx2⟩
 
-/-- **D74-14 layer 2 on the actual rows (`CornerRank74.rank`).** At a point `p` of the rim fibre
-over `rimBase e`, if `h_F = b ∘ q₁` near `p` with `b` smooth near `e` and `db(e) ≠ 0`, then the
-differential of `(T, h_F)` (the corner pair) is onto `ℝ × ℝ`: EDP04's rank two for `(q₁, T)` plus
-the invertible descended differential. -/
 theorem cornerRank_surjective_JN74 {A : SmoothStageGeometry74 W E} {D : StageCutChoice74 A}
     {R : StageCutRows74 A D} {F : JunctionFaceFacts74 A D R} {G : JunctionRimFacts74 A D R}
     (e : R.edge.EdgeEnd) (p : R.circle.domain) (hp : R.circle.proj p = G.rimBase e.1)
@@ -127,11 +105,6 @@ theorem cornerRank_surjective_JN74 {A : SmoothStageGeometry74 W E} {D : StageCut
   rw [hpx] at hsurj
   exact hsurj
 
-/-- **One endpoint of `H` from the local description near the rim fibre.** Given the descended face
-equation `b` (`db(e) ≠ 0`) and, at every point of the rim fibre, an open neighbourhood inside the
-edge source and the residual buffer on which `h_F = b ∘ q₁` and the three-sided sign model hold,
-the neighbourhood of the WHOLE fibre is the union of these, the rank is `cornerRank_surjective_JN74`
-and `b` is the descended function. -/
 theorem exists_cornerRank_descended_JN74 {A : SmoothStageGeometry74 W E}
     {D : StageCutChoice74 A} {R : StageCutRows74 A D} {F : JunctionFaceFacts74 A D R}
     {G : JunctionRimFacts74 A D R} (e : R.edge.EdgeEnd)
@@ -185,7 +158,6 @@ theorem exists_cornerRank_descended_JN74 {A : SmoothStageGeometry74 W E}
         obtain ⟨p, hp, hxp⟩ := (hmem x).1 hx
         exact hNeq p hp x hxp }
 
-/-- **The corner facts of `H` from the descent layer and the per-endpoint rank data.** -/
 theorem exists_cornerCutFacts_JN74 {A : SmoothStageGeometry74 W E}
     {D : StageCutChoice74 A} {R : StageCutRows74 A D} {F : JunctionFaceFacts74 A D R}
     {G : JunctionRimFacts74 A D R} (hdesc : ∀ e, CornerDescent74 F G e)
@@ -194,4 +166,4 @@ theorem exists_cornerCutFacts_JN74 {A : SmoothStageGeometry74 W E}
   choose K hK using hrank
   exact ⟨⟨hdesc, K, fun e => (hK e).some⟩⟩
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

@@ -1,17 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.VerticalDirectionLimit
 import DifferentialGeometry.Geometry.Geodesic.Convergence.FiniteMinimizingLimitBinding
 
-/-!
-# LFR18 for the data of T0 (LFR14's finite-order Cheeger–Gromov limit)
-
-Consumer of `exists_vertical_field_eventually_inverse_directions_close`: T0's output clauses
-(`exists_finite_cheeger_gromov_limit`, model `ℝⁿ`, `n ≥ 2`, order `K ≥ 4`) together with a metric
-product structure `Φ : N ≃ᵢ ℓ²(ℝ × W)` of the limit (L-CONS (a) supplies one under a splitting
-hypothesis) give LFR18: the vertical field `V` and the uniform convergence of EVERY inverse lift of a
-source minimizing direction from `j i x` to `j i x⁺` to `V x`. The limit metric `G` of class `C^{K-1}`
-is read as `C^{r+1}` with `r = K - 2 ≥ 2`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -27,9 +16,6 @@ open DifferentialGeometry.Geometry.MetricSmoothing
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
 
-/-- **LFR18 for T0's data.** T0's output clauses for `n ≥ 2`, `4 ≤ K`, and a metric product
-structure `Φ` of the limit give the vertical field `V` of LFR18 with the uniform convergence of all
-inverse lifts of source minimizing directions to `V`. -/
 theorem exists_vertical_field_of_finite_cheeger_gromov {n K : ℕ} (hn : 2 ≤ n) (hK : 4 ≤ K)
     {X : ℕ → Type*} [∀ i, MetricSpace (X i)]
     [∀ i, ChartedSpace (EuclideanSpace ℝ (Fin n)) (X i)]

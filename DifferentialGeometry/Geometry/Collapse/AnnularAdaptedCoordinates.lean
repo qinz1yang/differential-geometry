@@ -4,20 +4,13 @@ import DifferentialGeometry.Geometry.Collapse.CurvatureScaleBalls
 import DifferentialGeometry.Geometry.Metric.Approximation.RealSplitting
 import DifferentialGeometry.Geometry.Metric.Approximation.EndpointProductLifts
 
-/-!
-# The prescribed radial adapted coordinate on every annular normalized ball
-
-The original distance coordinate and the previously selected radial smoothing
-are retained under genuine metric and tensor rescaling.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Bundle Manifold Set Metric
 open scoped Topology ContDiff Manifold ENNReal
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 open DifferentialGeometry
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential

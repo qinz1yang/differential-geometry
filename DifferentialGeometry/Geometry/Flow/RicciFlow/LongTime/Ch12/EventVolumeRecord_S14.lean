@@ -5,15 +5,14 @@ set_option autoImplicit false
 noncomputable section
 open Set Filter MeasureTheory TopologicalSpace Manifold
 open DifferentialGeometry DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal Topology
 universe u
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffParameters}
   (R : GeometricCutoffRecord H i parameters)
 
-/-- The point of the incoming stage with neck coordinates `(y, z)` in the neck of the tube `α`. -/
 def chartPt_S14 (α : (H.event i).transition.trace.tubes.Index) (y : Sphere 2) (z : ℝ)
     (h : (y, z) ∈ neckBuffer (R.delta α)) : (H.stage i.castSucc).Carrier :=
   ((R.neck α).chart ⟨(y, z), h⟩).1
@@ -40,7 +39,6 @@ theorem chartPt_ne_of_ne_S14 {α β : (H.event i).transition.trace.tubes.Index} 
   have h1 : (R.neck α).chart ⟨(y, z), h⟩ = (R.neck β).chart ⟨(y', z'), h'⟩ := Subtype.ext he
   exact Set.disjoint_left.mp (R.buffer_disjoint hαβ) ⟨_, rfl⟩ ⟨_, h1.symm⟩
 
-/-- A neck point with `1 ≤ |z|` lies in the core. -/
 theorem chartPt_mem_core_S14 (α : (H.event i).transition.trace.tubes.Index) (y : Sphere 2)
     (z : ℝ) (h : (y, z) ∈ neckBuffer (R.delta α)) (hz : 1 ≤ |z|) :
     chartPt_S14 R α y z h ∈ (H.event i).transition.trace.tubes.core := by
@@ -61,8 +59,6 @@ theorem chartPt_mem_core_S14 (α : (H.event i).transition.trace.tubes.Index) (y 
     · rw [abs_of_neg hz0] at hz; linarith
   · exact chartPt_ne_of_ne_S14 R hβα hxe'
 
-/-- Segment lemma: the cylinder segment from the cutting level `±1` to `z` (on the side of `σ`)
-lies in the core, and if one of its points is retained then the boundary `(α, σ)` is retained. -/
 theorem seg_S14 (α : (H.event i).transition.trace.tubes.Index) (σ : Bool) (y : Sphere 2)
     (z : ℝ) (h : (y, z) ∈ neckBuffer (R.delta α))
     (hσ : σ = true → 1 ≤ z) (hσ' : σ = false → z ≤ -1) :
@@ -127,7 +123,6 @@ theorem seg_S14 (α : (H.event i).transition.trace.tubes.Index) (σ : Bool) (y :
   rw [← this]
   exact hxx
 
-/-- The sign `±1` of the retained side of a retained boundary. -/
 def lvl_S14 (b : (H.event i).RetainedBoundaryIndex) : ℝ := if b.1.2 then 1 else -1
 
 theorem lvl_sq_S14 (b : (H.event i).RetainedBoundaryIndex) : lvl_S14 b * lvl_S14 b = 1 := by
@@ -172,7 +167,6 @@ theorem static_chart_eq_S14 (b : (H.event i).RetainedBoundaryIndex)
   rw [this]
   rfl
 
-/-- Band points of a static cap are not off-tube retained points. -/
 theorem band_not_offTube_S14 (b : (H.event i).RetainedBoundaryIndex)
     (q : neckBuffer (R.static b).delta) (hq : q ∈ capBandBuf_S14 (R.static b)) :
     ((R.static b).neck.chart q : (H.event i).incoming.terminalRegularOpen).1 ∉
@@ -208,7 +202,6 @@ theorem band_not_offTube_S14 (b : (H.event i).RetainedBoundaryIndex)
       rw [hσ] at hb'
       exact (hos.mp hb') this
 
-/-- The terminal-region band replaced by the static cap of the retained boundary `b`. -/
 def band_S14 (b : (H.event i).RetainedBoundaryIndex) :
     Set (H.event i).incoming.terminalRegularOpen :=
   (R.static b).neck.chart '' capBandBuf_S14 (R.static b)
@@ -249,8 +242,6 @@ theorem chartPt_congr_S14 (α : (H.event i).transition.trace.tubes.Index) (y : S
     chartPt_S14 R α y z h = chartPt_S14 R α y z' h' := by
   subst hz; rfl
 
-/-- Cover of the output stage: every output point is the image of an old point off the tubes, or
-lies in the image of the collapse of a static cap band. -/
 theorem cover_S14 (q : (H.stage i.succ).Carrier) :
     (∃ z : (H.event i).old, z.1.1 ∉ tubeClosure_S14 (H.event i) ∧ (H.event i).oldOutput z = q) ∨
     ∃ b : (H.event i).RetainedBoundaryIndex,
@@ -368,4 +359,4 @@ theorem cover_S14 (q : (H.stage i.succ).Carrier) :
     rw [hqe]
     exact ⟨_, range_cap_subset_collapse_image_S14 (R.static ⟨b', hb⟩) (mem_range_self p), rfl⟩
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

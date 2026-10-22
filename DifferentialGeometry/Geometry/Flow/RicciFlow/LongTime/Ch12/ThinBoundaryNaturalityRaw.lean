@@ -4,14 +4,6 @@ import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.FiniteJetRe
 import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Restriction
 import DifferentialGeometry.Topology.Manifold.OpenSubtype
 
-/-!
-# CH12 C4 (G1): raw pullback-error norms as `metricDerivNorm` of smooth metrics on an open set
-
-For a map `F` which is `C^∞` and an immersion on an open set `U`, the raw error norm
-`‖∇^k (F^*g - G)‖_G (x)` (as used by `cuspMetricErrorBound` and `PersistentHyperbolicCores`) equals
-`metricDerivNorm k (F^*g|_U) (G|_U) (G|_U) x`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -21,7 +13,7 @@ open DifferentialGeometry DifferentialGeometry.Tensor0SBundle
 open TopologicalSpace Set
 open scoped Manifold ContDiff
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {F' : Type*} [NormedAddCommGroup F'] [NormedSpace ℝ F'] [FiniteDimensional ℝ F']
@@ -34,7 +26,6 @@ private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 theorem infty_ne_zero_C4 : (∞ : WithTop ℕ∞) ≠ 0 := by decide
 
-/-- The raw pullback error tensor `F^*g - G` (curried to a `(0,2)`-tensor). -/
 def rawPullbackError_C4 (g : SmoothRiemannianMetric J N) (G : SmoothRiemannianMetric I M)
     (Fm : M → N) (y : M) : Tensor0SSpace 2 I y :=
   ((continuousMultilinearCurryFin1 ℝ (TangentSpace I y) ℝ).symm.toContinuousLinearMap.comp
@@ -59,7 +50,6 @@ theorem contMDiff_restrict_C4 (Fm : M → N) (U : Opens M) (hF : ContMDiffOn I J
   exact (hF.contMDiffAt (U.isOpen.mem_nhds x.property)).comp x
     (contMDiff_subtype_val (I := I) (U := U) x)
 
-/-- **Raw error norm = `metricDerivNorm` on the open set.** -/
 theorem rawNorm_eq_metricDerivNorm_C4 (g : SmoothRiemannianMetric J N)
     (G : SmoothRiemannianMetric I M) (Fm : M → N) (U : Opens M)
     (hF : ContMDiffOn I J ∞ Fm U)
@@ -93,7 +83,6 @@ theorem rawNorm_eq_metricDerivNorm_C4 (g : SmoothRiemannianMetric J N)
   rw [h1]
   rfl
 
-/-- `metricDerivNorm` of smooth metrics is continuous. -/
 theorem continuous_metricDerivNorm_C4 (g h G : SmoothRiemannianMetric I M) (k : ℕ) :
     Continuous (fun x : M => metricDerivNorm k g h G x) := by
   have hfun : (fun x : M => metricDerivNorm k g h G x) = fun x =>
@@ -108,4 +97,4 @@ theorem continuous_metricDerivNorm_C4 (g h G : SmoothRiemannianMetric I M) (k : 
   rw [hfun]
   exact Real.continuous_sqrt.comp (normSq0S_cont G _)
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

@@ -1,22 +1,15 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryDifferential
 import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
 
-/-!+# Intrinsic boundary of the actual torus surgery quotient
-
-The actual signed seams and interior patches lie in the intrinsic quotient interior. The free
-half collars meet the intrinsic boundary exactly at zero height, so the quotient boundary is
-precisely the image of the original retained tori. This ledger applies to both quotient models.
--/
-
 set_option autoImplicit false
 noncomputable section
 open Set Topology TopologicalSpace
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
-open DifferentialGeometry.Topology.Manifold GC.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Topology.ThreeManifold.Seifert
 open scoped Manifold ContDiff
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 theorem surgeryHalfCollar_isBoundaryPoint_iff (p : Torus × EuclideanHalfSpace 1) :
     halfCollarModel.IsBoundaryPoint p ↔ p.2.val 0 = 0 := by
@@ -38,9 +31,9 @@ theorem surgeryHalfCollar_isBoundaryPoint_iff (p : Torus × EuclideanHalfSpace 1
   rw [ModelWithCorners.isBoundaryPoint_iff_not_isInteriorPoint, hi, not_lt]
   exact ⟨fun hp => le_antisymm hp p.2.property, fun hp => hp.le⟩
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert
 
-namespace GC.GraphManifold.TorusPairing
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.TorusPairing
 
 variable {C : CompactCarrier.{u}} (P : TorusPairing C) (D : C.Components) {n : ℕ}
   (E : BoundaryTori C n)
@@ -132,4 +125,4 @@ theorem surgeryQuotient_boundary :
     obtain ⟨j, t, rfl⟩ := mem_iUnion.mp hx
     exact P.surgeryExternal_zero_boundary D E hd he hb hpatch j t
 
-end GC.GraphManifold.TorusPairing
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.TorusPairing

@@ -3,9 +3,9 @@ import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.AntipodalQuotient
 import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.OrientedPresentation
 import DifferentialGeometry.Topology.ThreeManifold.CutCapReconstruction
 
-namespace GC.Geometry
+namespace DifferentialGeometry.Geometry
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Topology
-open scoped Manifold ContDiff
+open scoped _root_.Manifold ContDiff
 set_option autoImplicit false
 noncomputable section
 
@@ -50,10 +50,10 @@ theorem oriented_standard_presentation_geometry
         ∃ (tag : ElementaryModel)
           (g : SmoothRiemannianMetric (𝓡 3) (Q.factors.get i).Carrier),
           ElementaryGeometry g tag := by
-  obtain ⟨Q,hQ⟩ := GC.Topology.oriented_presentation_with_original_list M P
+  obtain ⟨Q,hQ⟩ := DifferentialGeometry.Topology.oriented_presentation_with_original_list M P
   refine ⟨Q,hQ,fun i => ?_⟩
   exact standard_factor_complete_geometry (Q.factors.get i)
     (Q.standard _ (List.get_mem _ _))
 
 end
-end GC.Geometry
+end DifferentialGeometry.Geometry

@@ -1,29 +1,6 @@
 import DifferentialGeometry.Topology.Manifold.SmoothApproximation.NoncompactTarget
 import DifferentialGeometry.Analysis.Calculus.MapConvergence.EventualCongruence
 
-/-!
-# Smooth approximation near a compact set of a noncompact source (LFR48, tier T1)
-
-The approximation tools W1a, W1 (lane W-1), Codex X89 and the relative forms of lane W-2b all assume
-a COMPACT source manifold. LFR48 (A:29037) approximates a `C^s` comparison embedding defined on an
-open subset of a noncompact limit manifold, near a compact buffer, by a smooth map that still sends
-the marked point to the marked point.
-
-* `MapCPConvergenceOn.add_const_seq`: adding constants `c j → 0` preserves `C^p` convergence of `C^p`
-  maps (used for the pointed correction).
-* `exists_smooth_seq_chart_tendsto_near_isCompact`: for `h` of class `C^k` on an open `U` of a
-  Hausdorff boundaryless manifold `A` (no compactness), a compact `C ⊆ U` and a point `x₀ ∈ C`, there
-  are an open `W` with `C ⊆ W ⊆ U` and maps `hs j` into a boundaryless metric manifold `B`, smooth on
-  `W`, with `hs j x₀ = h x₀` for every `j`, `hs j → h` uniformly on `W`, and chartwise `C^k`
-  convergence (with eventual chart capture) on every compact chart piece over `W`.
-
-Route: local embeddings with smooth retractions near the compact sets `C ⊆ A` and `h(C) ⊆ B`
-(`Geometry.exists_contMDiff_embedding_retraction_near_isCompact`); the Euclidean map
-`F = e_B ∘ h ∘ r_A` is `C^k` near `e_A(C)`; one cutoff and one mollification; the constant shift
-`G(e_A x₀) − g_j(e_A x₀)`; then `hs j = r_B ∘ g_j ∘ e_A` after a fixed index shift that captures the
-compact image `G(closure O)` in the retraction domain.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -35,7 +12,6 @@ namespace DifferentialGeometry.Topology.Manifold.SmoothApproximation
 
 open DifferentialGeometry.CheegerGromovCompactness
 
-/-- Adding constants `c j → 0` to a `C^p`-convergent sequence of `C^p` maps keeps the convergence. -/
 theorem MapCPConvergenceOn.add_const_seq {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup F] [NormedSpace ℝ F] {K : Set E} {p : ℕ} {Φ : ℕ → E → F}
     {Φinf : E → F} (h : MapCPConvergenceOn K p Φ Φinf) (hΦ : ∀ j, ContDiff ℝ (p : ℕ∞) (Φ j))
@@ -71,12 +47,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H' : Type*} [TopologicalSpace H'] {J : ModelWithCorners ℝ E' H'} [J.Boundaryless]
   {B : Type*} [MetricSpace B] [ChartedSpace H' B] [IsManifold J ∞ B]
 
-/-- **LFR48 T1: pointed smooth approximation near a compact set of a noncompact source.** Let `h`
-be `C^k` on an open set `U` of a Hausdorff boundaryless manifold `A`, `C ⊆ U` compact and `x₀ ∈ C`.
-There are an open `W` with `C ⊆ W ⊆ U` and maps `hs j : A → B`, smooth on `W`, with `hs j x₀ = h x₀`,
-`hs j → h` uniformly on `W`, and, for all charts `φ_p` of `A`, `ψ_q` of `B` and every compact `K` in
-the target of `φ_p` over `W` with `h (φ_p⁻¹ K) ⊆ source ψ_q`: eventually `hs j (φ_p⁻¹ K) ⊆ source ψ_q`
-and `ψ_q ∘ hs j ∘ φ_p⁻¹ → ψ_q ∘ h ∘ φ_p⁻¹` in `C^k` on `K`. -/
 theorem exists_smooth_seq_chart_tendsto_near_isCompact (k : ℕ) {U : Set A} (hU : IsOpen U)
     {h : A → B} (hh : ContMDiffOn I J k h U) {C : Set A} (hC : IsCompact C) (hCU : C ⊆ U)
     {x₀ : A} (hx₀ : x₀ ∈ C) :
@@ -98,7 +68,6 @@ theorem exists_smooth_seq_chart_tendsto_near_isCompact (k : ℕ) {U : Set A} (hU
   obtain ⟨Nt, m, et, rt, Vt, hCNt, het, -, -, -, hVt, hetVt, hrt, hrtid⟩ :=
     DifferentialGeometry.Geometry.exists_contMDiff_embedding_retraction_near_isCompact
       (I := J) hhC ⟨h x₀, mem_image_of_mem h hx₀⟩
-  -- the open set where all data are defined
   let S : Set A := (Ns : Set A) ∩ (U ∩ h ⁻¹' (Nt : Set B))
   have hS : IsOpen S := Ns.isOpen.inter (hh.continuousOn.isOpen_inter_preimage hU Nt.isOpen)
   have hCS : C ⊆ S := fun x hx => ⟨hCNs hx, hCU hx, hCNt (mem_image_of_mem h hx)⟩
@@ -110,7 +79,6 @@ theorem exists_smooth_seq_chart_tendsto_near_isCompact (k : ℕ) {U : Set A} (hU
     change rs (es x) ∈ S
     rw [hrsid x hx.1]
     exact hx
-  -- the Euclidean map and its cutoff
   let F : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin m) := fun z => et (h (rs z))
   have hF : ContDiffOn ℝ k F Vs' := by
     have h1 : ContMDiffOn 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) J k (h ∘ rs) Vs' :=
@@ -134,7 +102,6 @@ theorem exists_smooth_seq_chart_tendsto_near_isCompact (k : ℕ) {U : Set A} (hU
     intro z hz
     have hz1 : χ z = 1 := by simpa using hO1one hz
     simp only [G, hz1, one_smul]
-  -- mollification and the pointed shift
   obtain ⟨-, -, -, -, g, hg, -, hconv⟩ :=
     DifferentialGeometry.Analysis.exists_smooth_approx_supported_in_open_of_contDiff k hG hGc
       isOpen_univ (subset_univ _)
@@ -158,7 +125,6 @@ theorem exists_smooth_seq_chart_tendsto_near_isCompact (k : ℕ) {U : Set A} (hU
     intro j
     simp only [g', c]
     abel
-  -- a relatively compact buffer in the Euclidean source
   obtain ⟨O2, hO2, hCO2, hO2sub, hO2c⟩ :=
     exists_open_between_and_isCompact_closure hesC (hVs'.inter hO1) (subset_inter hesCVs' hCO1)
   let W : Set A := S ∩ es ⁻¹' O2
@@ -177,7 +143,6 @@ theorem exists_smooth_seq_chart_tendsto_near_isCompact (k : ℕ) {U : Set A} (hU
     rw [hGF _ hx1]
     change rt (et (h (rs (es x)))) = h x
     rw [hrsid x hx.1.1, hrtid (h x) hx.1.2.2]
-  -- capture of the compact image in the retraction domain after a fixed index shift
   have hKt : IsCompact (G '' closure O2) := hO2c.image hG.continuous
   have hKtV : G '' closure O2 ⊆ Vt := by
     rintro _ ⟨z, hz, rfl⟩
@@ -195,19 +160,19 @@ theorem exists_smooth_seq_chart_tendsto_near_isCompact (k : ℕ) {U : Set A} (hU
     exact (ha (j + a) (Nat.le_add_left a j) z).le
   let hs : ℕ → A → B := fun j x => rt (g' (j + a) (es x))
   refine ⟨W, hW, hCW, hWU, hs, ?_, ?_, ?_, ?_⟩
-  · -- smoothness on `W`
+  ·
     intro j x hx
     have hz : g' (j + a) (es x) ∈ Vt := hδV (hcap j (es x) (subset_closure hx.2))
     have h1 : ContMDiffAt 𝓘(ℝ, EuclideanSpace ℝ (Fin m)) J ∞ rt (g' (j + a) (es x)) :=
       (hrt _ hz).contMDiffAt (hVt.mem_nhds hz)
     exact (h1.comp x ((hg'sm (j + a)).contMDiff.contMDiffAt.comp x
       hes.contMDiffAt)).contMDiffWithinAt
-  · -- the marked point
+  ·
     intro j
     change rt (g' (j + a) (es x₀)) = h x₀
     rw [hg'x₀]
     exact hfixW x₀ (hCW hx₀)
-  · -- uniform convergence on `W`
+  ·
     rw [Metric.tendstoUniformlyOn_iff]
     intro ε hε
     have hcomp : IsCompact (Metric.cthickening δ (G '' closure O2)) := hKt.cthickening
@@ -221,7 +186,7 @@ theorem exists_smooth_seq_chart_tendsto_near_isCompact (k : ℕ) {U : Set A} (hU
     rw [← hfixW x hx]
     exact hηε _ (Metric.self_subset_cthickening _ (mem_image_of_mem G hxz)) _ (hcap j _ hxz)
       (hb (j + a) (hj.trans (Nat.le_add_right j a)) (es x))
-  · -- chartwise `C^k` convergence
+  ·
     intro p q K hK hKW hKm
     let Up : Set E := (extChartAt I p).target ∩
       (extChartAt I p).symm ⁻¹' (W ∩ h ⁻¹' (extChartAt J q).source)

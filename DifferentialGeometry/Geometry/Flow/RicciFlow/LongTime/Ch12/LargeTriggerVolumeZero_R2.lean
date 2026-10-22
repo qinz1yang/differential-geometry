@@ -4,32 +4,24 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.BoundaryWiring
 
 set_option autoImplicit false
 
-/-!
-# CH12-R2 Q1(c).3: vanishing total volume implies T3
-
-T2 puts the trigger ball inside the cut-piece boundary distance. Its volume
-therefore transfers to the ambient normalized slice. The fixed lower bound
-`w * b^3` contradicts vanishing ambient total volume.
--/
-
 noncomputable section
 
 open Set MeasureTheory DifferentialGeometry DifferentialGeometry.Topology
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology GC.LongTime
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
 theorem LateCutFamily.hT3_of_volumeVanishes_R2
     {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (K : ℕ)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ)
     (slices : ℕ → RegularSlice F.observation)
     (htimes : ∀ j : ℕ, (j : ℝ) < (slices j).time)
-    (L : GC.LongTime.LateCutFamily F K slices)
+    (L : DifferentialGeometry.RicciFlow.LongTime.LateCutFamily F K slices)
     (hvol0 : NormalizedVolumeVanishes_R2 F) :
     ∀ w : ℝ, 0 < w → w < euclideanThreeUnitBallVolume →
     ∀ b : ℝ, 0 < b →
@@ -68,4 +60,4 @@ theorem LateCutFamily.hT3_of_volumeVanishes_R2
       _ ≤ _ := hball
   exact (not_lt_of_ge hle) hsmall
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

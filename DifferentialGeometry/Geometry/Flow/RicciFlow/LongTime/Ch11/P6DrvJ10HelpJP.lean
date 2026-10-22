@@ -4,23 +4,16 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6KernelBRowsA
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.SliceRecords_P6N
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Dist.PrefixTransportC11G2
 
-/-!
-# J10PAY G1：K 帧 ⇒ prefix / E 帧 的限制引理（`_JP`）
-
-`J10ResE_DJ` 的 (A) 类项（slab 导数、pinching、δ、records、`hfinX`）在 prefix 帧
-`H := K.prefixAt j.castSucc` / E 帧 `K.eventPrefix j T` 上的限制。全部 PROVED，无新前提。
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -28,7 +21,6 @@ namespace OrientedThreeStage.IncomingSlab
 
 variable {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s)
 
-/-- 导数界对常数 / 阈值 / 终点单调（阈值升、常数升、终点降）。 -/
 theorem DerivativeBoundBefore.mono_JP {C C' : ℝ≥0} {q q' t t' : ℝ}
     (h : G.DerivativeBoundBefore C q t) (hC : C ≤ C') (hq : q ≤ q') (ht : t' ≤ t) :
     G.DerivativeBoundBefore C' q' t' := by
@@ -45,8 +37,6 @@ namespace RetainedCoreHistory
 
 variable (K : RetainedCoreHistory.{u})
 
-/-- prefix 上事件 slab 的导数界（K 的截断形 `EventSlabsDerivative`——终点 `min (time i⁺) Tmax`——
-限制到 `prefixAt k`，阈值单调；`Tmax` 不小于 prefix 全部事件时刻）。 -/
 theorem prefix_eventSlabsDerivative_JP (k : Fin (K.eventCount + 1)) {Ctime : ℝ≥0} {Q q Tmax : ℝ}
     (hq : Q ≤ q) (hT : ∀ i : Fin (K.prefixAt k).eventCount, (K.prefixAt k).time i.succ ≤ Tmax)
     (h : ∀ i : Fin K.eventCount,
@@ -57,8 +47,6 @@ theorem prefix_eventSlabsDerivative_JP (k : Fin (K.eventCount + 1)) {Ctime : ℝ
     (h (Fin.castLE (Nat.le_of_lt_succ k.isLt) i)) le_rfl hq ?_
   exact le_min le_rfl (hT i)
 
-/-- slab `j` 上的导数界：`(Ctime, Q, 截断终点 min (time j⁺) Tmax)` ⇒ `(2 Ctime, 2 q)` 于 `T`
-（`0 ≤ q`，`Q ≤ q`，`T ≤ time j⁺`，`T ≤ Tmax`）。 -/
 theorem slabJ_derivativeBound_JP (j : Fin K.eventCount) {Ctime : ℝ≥0} {Q q T Tmax : ℝ}
     (hq : Q ≤ q) (hq0 : 0 ≤ q) (hT : T ≤ K.time j.succ) (hTm : T ≤ Tmax)
     (h : ∀ i : Fin K.eventCount,
@@ -69,8 +57,6 @@ theorem slabJ_derivativeBound_JP (j : Fin K.eventCount) {Ctime : ℝ≥0} {Q q T
         rw [two_mul]; exact le_self_add
       exact this) (by linarith) (le_min hT hTm)
 
-/-- **`hfinX` 搬运（`_JP`，PROVED）**：K 层基点到 seed 点的 edist 有限 ⇒ E 帧（`Tn^E = τ`）同形有限
-（`edist_congr_P6JA` + seed 兼容 `hseed`，同 `hgood_of_eventPrefix_P6JA` 的 `e2` 段）。 -/
 theorem hfinX_of_eventPrefix_JP (j : Fin K.eventCount) {T : ℝ}
     (hjT : K.time j.castSucc < T) (hTj : T < K.time j.succ)
     (E : ObservedHistory.{u}) (hE : E = (K.eventPrefix j T hjT hTj).toHistory)
@@ -120,4 +106,4 @@ theorem hfinX_of_eventPrefix_JP (j : Fin K.eventCount) {T : ℝ}
 
 end RetainedCoreHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

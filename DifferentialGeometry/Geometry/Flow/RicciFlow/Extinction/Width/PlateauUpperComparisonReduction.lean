@@ -11,7 +11,7 @@ open scoped Manifold ContDiff Topology ENNReal NNReal
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+namespace DifferentialGeometry.RicciFlow.Extinction.Width
 
 open Surgery.Topology CurveShortening
 
@@ -307,4 +307,4 @@ theorem exists_smoothDiskApproximation_of_constant
     rw [h1, h2]
     exact tendsto_const_nhds
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+end DifferentialGeometry.RicciFlow.Extinction.Width

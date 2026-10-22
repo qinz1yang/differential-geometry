@@ -1,21 +1,14 @@
 import DifferentialGeometry.Geometry.Exponential.Flat.SixElementHolonomy
 import DifferentialGeometry.Geometry.Thurston.CyclicRaw
 
-/-!
-An actual affine cover with six-element holonomy produces a raw graph presentation on
-its same original empty-boundary carrier. The actual lattice, normal order-three subgroup,
-inverse-normalizer relations and cyclic holonomy are constructed internally before the
-frozen cyclic fibre reconstruction; no axis, cyclic, fibre or Raw output is assumed.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-open Set Module DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint
+open Set Module DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff
 
-namespace GC.GraphManifold.FlatTorus
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FlatTorus
 
 universe u
 
@@ -49,4 +42,4 @@ theorem rawGraphPresentation_of_sixElementDeck
   exact rawGraphPresentation_of_cyclicAffineCover W hboundary G p hp hs hrel
     hdisc hcov hfree hdet hcyclic
 
-end GC.GraphManifold.FlatTorus
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FlatTorus

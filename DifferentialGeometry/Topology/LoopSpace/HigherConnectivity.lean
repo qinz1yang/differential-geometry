@@ -2,13 +2,6 @@ import DifferentialGeometry.Topology.Homotopy.Connectivity
 import DifferentialGeometry.Topology.LoopSpace.FreeAdjunction
 import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.SimplyConnectedTarget
 
-
-
-
-
-
-
-
 noncomputable section
 
 open Set Function ContinuousMap
@@ -18,18 +11,15 @@ namespace DifferentialGeometry.Topology
 
 variable {X : Type*} [TopologicalSpace X] [SimplyConnectedSpace X]
 
-
 theorem piOne_subsingleton_of_simplyConnected (x : X) :
     Subsingleton (HomotopyGroup (Fin 1) X x) :=
   (HomotopyGroup.pi1EquivFundamentalGroup (x := x)).injective.subsingleton
-
 
 theorem basedCircle_pathConnected (x : X) : PathConnectedSpace (basedCircleLoop x) := by
   let := piOne_subsingleton_of_simplyConnected x
   let := genLoop_pathConnected_of_subsingleton (N := Fin 1) x
   exact (genLoopCircleHomeomorph x).surjective.pathConnectedSpace
     (genLoopCircleHomeomorph x).continuous
-
 
 theorem basedCircle_simplyConnected_of_piTwo (x : X)
     [Subsingleton (HomotopyGroup (Fin 2) X x)] :
@@ -39,10 +29,6 @@ theorem basedCircle_simplyConnected_of_piTwo (x : X)
       (HomotopyGroup (Fin 1) (basedCircleLoop x) (basedCircleConstant x)) :=
     (basedCirclePiOneMulEquiv x).injective.subsingleton
   exact simplyConnected_of_subsingleton_piOne (basedCircleConstant x)
-
-
-
-
 
 theorem freeLoop_simplyConnected_of_piTwo (x : X)
     [Subsingleton (HomotopyGroup (Fin 2) X x)] : SimplyConnectedSpace (freeLoop X) := by
@@ -61,8 +47,6 @@ theorem freeLoop_simplyConnected_of_piTwo (x : X)
         apply (genLoopFreeLoopHomeomorph_homotopic_iff x p q).mp
         exact (FreeLoop.homotopic_iff_joined _ _).mpr (joined_freeLoops _ _)
   exact simplyConnected_of_subsingleton_piOne (FreeLoop.constants x)
-
-
 
 theorem contractibleLoop_simplyConnected_of_piTwo (x : X)
     [Subsingleton (HomotopyGroup (Fin 2) X x)] :

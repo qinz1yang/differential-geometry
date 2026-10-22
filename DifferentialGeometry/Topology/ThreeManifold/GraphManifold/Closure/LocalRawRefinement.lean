@@ -1,20 +1,16 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.RawRefinement
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativePieceAssemblyClosed
 
-/-!
-Raw piecewise assembly with actual local fibrations, including closed local cut carriers.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-open Set Function DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert
+open Set Function DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 private def localRawRecastDiffeomorph (C : CompactCarrier.{u}) (k : CarrierModel)
     (h : C.kind = k) :
@@ -225,4 +221,4 @@ theorem exists_rawPiecewisePresentation {W : CompactCarrier.{u}} (T : TorusPrese
       ((L i).seamEquiv.apply_symm_apply j))
     exact h1.trans h3
 
-end GC.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

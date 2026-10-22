@@ -1,32 +1,21 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.RouteWAssemblyWA8
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WindowDataFluxST2
 
-/-!
-# Route W 端到端组装（O-W-ASSEMBLY-2 G8b，后缀 `_WA9`）
-
-相对 G8（`RouteWAssemblyWA8.lean`）：`hwin` 由 S-A14-STATIC-2 G1 `window_data_flux_of_no_event_ST2`
-（STATIC G6 window 数据 + `hvel`：`Φ` 在 `γ_{t₀}` 上的 `t₀`-速度 `√g(W,W)·√t₀ < acc t₀`）对 Top `M`
-的字段实例化直接给出，barrier 分支（IMS09′）因此**无剩余义务**。
-
-剩余显式义务只剩 `hconfW`（D-R3-6 公共紧控制，surgery 时刻左侧；本车道 G9 总装：R3 + c9 + ⑧ + ⑥）。
--/
-
 set_option autoImplicit false
 noncomputable section
 
 open Set Function Filter TopologicalSpace
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.MinimalSurface DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology GC.Endpoint GC.LongTime
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff Topology
 
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- **Route W 主组装定理（G8b）**：A11 风格前提 + `H` + `hconfW`（唯一显式义务）。 -/
 theorem hasAttainedExteriorAreaObstructionAfter_of_routeW_WA9
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     (K : ℕ) (hK : lateDerivativeOrder ≤ K) (δ : ℝ → ℝ) (H : AnalyticSurgeryProfile F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
     {slices : ℕ → RegularSlice F.observation} (L : LateCutFamily F K slices)
@@ -70,9 +59,8 @@ theorem hasAttainedExteriorAreaObstructionAfter_of_routeW_WA9
     (fun M _ ht₀ hreg => window_data_flux_of_no_event_ST2 L.cores M.exterior M.model M.port
       M.loop M.transported M.prescribed ht₀ hreg) hconfW
 
-/-- consumer：`.toObstruction`（`hasLateSequenceTests_of_thick_thin_and_obstruction` 的 producer 格）。 -/
 theorem hasExteriorAreaObstructionAfter_of_routeW_WA9
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     (K : ℕ) (hK : lateDerivativeOrder ≤ K) (δ : ℝ → ℝ) (H : AnalyticSurgeryProfile F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
     {slices : ℕ → RegularSlice F.observation} (L : LateCutFamily F K slices)
@@ -115,4 +103,4 @@ theorem hasExteriorAreaObstructionAfter_of_routeW_WA9
   (hasAttainedExteriorAreaObstructionAfter_of_routeW_WA9 K hK δ H hdec L j hj C
     hconfW).toObstruction
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

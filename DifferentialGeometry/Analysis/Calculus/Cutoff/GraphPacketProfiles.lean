@@ -2,22 +2,6 @@ import DifferentialGeometry.Analysis.Calculus.Cutoff.EdgeNetworkProfiles
 import DifferentialGeometry.Analysis.Calculus.ScaledCutoffBlock
 import Mathlib.Analysis.InnerProductSpace.Calculus
 
-/-!
-# Shared profiles and model blocks of the three graph packets (chapter 14, CGP01/SGP04)
-
-Blueprint 207B, CGP01 (`prop:fibration-source-profile-binding`, B:3879): the global cutoffs are
-built from the fixed profiles `f = 1 - χ_{8,9}(|·|)`, `g = 1 - χ_{8,9}`, `h`, `χ_{1/2,1}` already
-defined in `EdgeNetworkProfiles` (`edgeCoordinateProfile`, `edgeHeightProfile`,
-`jointHeightProfile`, `edgeSumProfile`). The two-component circle cutoff `1 - χ_{8,9}(|η|)` is the
-radial profile `circleCutoffProfile`; it is smooth because the profile is constant near zero.
-
-SGP04/EGP06/TCP05 (B:4602, B:5088, B:5518) use, for a listed block with affine input `λ(a)`, the
-model block `(λ f(λ/(sℓ)), s f(λ/(sℓ)))`. This is FC05's `scaledCutoffBlock s` applied to the
-profile `z ↦ f(z/ℓ)`; it is `graphPacketModelBlock ℓ s` below, with the early first and second
-derivative bound `50 (P + 1)` (`P = edgeProfileDerivativeBound`) for `ℓ ≥ 1`, `s ≥ 99/100`, and the
-per-block `C¹` composition error `200 (P + 1) θ` used in SGP04 and EGP06.
--/
-
 set_option autoImplicit false
 open Set
 open scoped ContDiff
@@ -28,9 +12,6 @@ section Radial
 
 variable {E : Type*} [NormedAddCommGroup E]
 
-/-- A smooth profile that is constant on `(-∞, c]`, `c > 0`, composed with the norm of an inner
-product space is smooth (the norm is smooth away from zero, and the composition is locally
-constant near zero). -/
 theorem contDiff_comp_norm_of_eq_const_near_zero [InnerProductSpace ℝ E] {φ : ℝ → ℝ} (hφ : ContDiff ℝ ∞ φ) {c : ℝ}
     (hc : 0 < c) (hconst : ∀ t ≤ c, φ t = φ 0) : ContDiff ℝ ∞ (fun x : E => φ ‖x‖) := by
   rw [contDiff_iff_contDiffAt]
@@ -43,7 +24,6 @@ theorem contDiff_comp_norm_of_eq_const_near_zero [InnerProductSpace ℝ E] {φ :
     exact hconst _ hy.le
   · exact hφ.contDiffAt.comp x (contDiffAt_norm ℝ hx)
 
-/-- CGP01's circle cutoff `1 - χ_{8,9}(|x|)` on a (two-dimensional) coordinate space. -/
 noncomputable def circleCutoffProfile (x : E) : ℝ := edgeHeightProfile ‖x‖
 
 theorem contDiff_circleCutoffProfile [InnerProductSpace ℝ E] : ContDiff ℝ ∞ (circleCutoffProfile (E := E)) := by
@@ -74,7 +54,6 @@ end Radial
 
 section Identities
 
-/-- CGP01/CFS23: on the tangential plateau `|η| < 8Δ` the edge cutoff equals its height factor. -/
 theorem edgeCutoff_eq_height_of_lt {Δ η t : ℝ} (hΔ : 0 < Δ) (hη : |η| < 8 * Δ) :
     edgeCoordinateProfile (η / Δ) * edgeHeightProfile (t / Δ) = edgeHeightProfile (t / Δ) := by
   have h : η / Δ ∈ Icc (-8) 8 := by
@@ -84,8 +63,6 @@ theorem edgeCutoff_eq_height_of_lt {Δ η t : ℝ} (hΔ : 0 < Δ) (hη : |η| < 
     · rw [div_le_iff₀ hΔ]; linarith
   rw [edgeProfiles_plateaus.1 h, one_mul]
 
-/-- CGP01: a point of the closed support of the `E'` block `h(t/Δ) Z₀` has
-`t/Δ ∈ [1/5, 9]` and edge sum at least `1/2`. -/
 theorem jointBlock_support {Δ t Z : ℝ} (hΔ : 0 < Δ)
     (h : jointHeightProfile (t / Δ) * edgeSumProfile Z ≠ 0) :
     Δ / 5 < t ∧ t < 9 * Δ ∧ 1 / 2 < Z := by
@@ -105,10 +82,8 @@ end Identities
 
 section ModelBlock
 
-/-- The tangential profile `z ↦ f(z/ℓ)` of a slim or edge block at scale `ℓ`. -/
 noncomputable def scaledEdgeCoordinateProfile (ℓ : ℝ) (z : ℝ) : ℝ := edgeCoordinateProfile (z / ℓ)
 
-/-- The model block `(λ f(λ/(sℓ)), s f(λ/(sℓ)))` of SGP04/EGP06, as a function of `λ`. -/
 noncomputable def graphPacketModelBlock (ℓ s : ℝ) : ℝ → WithLp 2 (ℝ × ℝ) :=
   scaledCutoffBlock s (scaledEdgeCoordinateProfile ℓ)
 
@@ -168,8 +143,6 @@ theorem scaledEdgeCoordinateProfile_bounds {ℓ : ℝ} (hℓ : 0 < ℓ) :
 theorem contDiff_graphPacketModelBlock (ℓ s : ℝ) : ContDiff ℝ ∞ (graphPacketModelBlock ℓ s) :=
   contDiff_scaledCutoffBlock (contDiff_scaledEdgeCoordinateProfile ℓ) s
 
-/-- SGP04/EGP06: the model block has first and second derivatives bounded by `50 (P + 1)` for
-`ℓ ≥ 1` and `s ≥ 99/100`, with `P` the early fixed profile bound. -/
 theorem graphPacketModelBlock_derivative_bounds {ℓ s : ℝ} (hℓ : 1 ≤ ℓ) (hs : 99 / 100 ≤ s)
     (x : ℝ) :
     ‖fderiv ℝ (graphPacketModelBlock ℓ s) x‖ ≤ 50 * (edgeProfileDerivativeBound + 1) ∧
@@ -204,9 +177,6 @@ theorem graphPacketModelBlock_derivative_bounds {ℓ s : ℝ} (hℓ : 1 ≤ ℓ)
     have h2 : P * ℓ⁻¹ ^ 2 ≤ P := by nlinarith [mul_le_mul hinv hinv hinv0 (by norm_num : (0:ℝ) ≤ 1)]
     nlinarith
 
-/-- SGP04/EGP06: per-block `C¹` composition error. If the actual and affine inputs are
-`θ`-close in `C¹` at `x` and the affine input has derivative at most two, the model blocks differ
-by at most `200 (P + 1) θ` in value and derivative. -/
 theorem graphPacketModelBlock_c1_comp_sub_le {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
     {ℓ s : ℝ} (hℓ : 1 ≤ ℓ) (hs : 99 / 100 ≤ s) {U V : X → ℝ} {x : X}
     (hU : DifferentiableAt ℝ U x) (hV : DifferentiableAt ℝ V x) {θ : ℝ} (hθ : 0 ≤ θ)

@@ -2,36 +2,16 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0B
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.CycleBalls
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SphereProduct
 
-/-!
-# FC39 producer, packet P0 (gate 1), §7.1: the S³ zero kind (two balls, global `h₁ − .4`)
-
-Task-47 draft §7.1 / §7.9 rows "zero finite pieces / models / disjoint", "zero global
-functions", for the S³ inhabitant (disposition D10). The S³ model is the tree's
-`NoCuts.carrier standardThreeSphereLift.{0}` with the stereographic chart `cycleBallAmbient` of
-the cycle inhabitants (pole `e₀`): the stereographic radius `r = ‖y‖` replaces the draft's latitude
-`t = 3q₀` (same decomposition type, stated as a deviation in the gate-1 report):
-
-* `Z₋ = sphereInnerBall`: the stereographic ball `‖y‖ ≤ 1/2`, i.e. the cap `q₀ ≤ −15/17`;
-* `Z₊ = cycleBallPiece true`: the antipodal radius-one ball, i.e. the cap `q₀ ≥ 3/5`
-  (the outer ball of the compiled two-ball cycle, whose handles and rims live in `1 ≤ ‖y‖ ≤ 4`).
-
-The global shifted defining functions are linear in the height `q₀ = ⟪q, e₀⟫`:
-`F₋ = q₀ + 15/17`, `F₊ = 3/5 − q₀`; smooth on the whole carrier, every zero regular,
-`pieceBoundary = {F = 0}` and `range = {F ≤ 0}` (Q7). Result: `sphereZeroDomains`. The empty cusp
-cores of the closed S³ (`sphereCuspCores`) complete the zero / cusp rows (the draft: cusp count
-zero, not a validation of the boundary geometry).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open DifferentialGeometry.Topology.Manifold Manifold
 open scoped Manifold ContDiff Topology InnerProductSpace
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 local instance sphereFourDim_FC39P0 :
     Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 4)) = 3 + 1) := ⟨by simp⟩
@@ -45,15 +25,12 @@ local instance ballSmooth_FC39P0 : IsManifold (𝓡∂ 3) ∞ (ClosedCell 3) :=
 local instance ballConnected_FC39P0 : ConnectedSpace (ClosedCell 3) :=
   closedCell_three_connectedSpace
 
-/-- The carrier of the S³ inhabitants. -/
 abbrev sphereW : CompactCarrier.{0} :=
   NoCuts.carrier standardThreeSphereLift.{0}
 
-/-- The pole `e₀` of the stereographic chart. -/
 abbrev spherePole : EuclideanSpace ℝ (Fin 4) :=
   (cycleBallPole : EuclideanSpace ℝ (Fin 4))
 
-/-- The point of the unit sphere of `ℝ⁴` underlying a point of the carrier. -/
 def spherePoint (x : sphereW.Carrier) : sphere (0 : EuclideanSpace ℝ (Fin 4)) 1 :=
   x.down
 
@@ -65,11 +42,9 @@ theorem spherePoint_ambient (b : Bool) (y : EuclideanSpace ℝ (Fin 3)) :
 
 theorem spherePoint_injective : Injective spherePoint := fun _ _ h => ULift.ext h
 
-/-- The height `q₀ = ⟪q, e₀⟫` on S³. -/
 def sphereHeight (x : sphereW.Carrier) : ℝ :=
   ⟪(spherePoint x : EuclideanSpace ℝ (Fin 4)), spherePole⟫_ℝ
 
-/-- The height of the inverse stereographic projection. -/
 theorem inner_stereographic_symm (y : EuclideanSpace ℝ (Fin 3)) :
     ⟪((stereographic' 3 cycleBallPole).symm y : EuclideanSpace ℝ (Fin 4)), spherePole⟫_ℝ =
       (‖y‖ ^ 2 - 4) / (‖y‖ ^ 2 + 4) := by
@@ -102,8 +77,6 @@ theorem sphereHeight_ambient_true (y : EuclideanSpace ℝ (Fin 3)) :
   simp only [ite_true, coe_neg_sphere, inner_neg_left]
   rw [inner_stereographic_symm]
 
-/-- Every point of S³ other than the pole is in the image of the chart `cycleBallAmbient false`.
--/
 theorem exists_ambient_false {x : sphereW.Carrier} (hx : spherePoint x ≠ cycleBallPole) :
     ∃ y, cycleBallAmbient false y = x := by
   refine ⟨stereographic' 3 cycleBallPole (spherePoint x), ?_⟩
@@ -112,8 +85,6 @@ theorem exists_ambient_false {x : sphereW.Carrier} (hx : spherePoint x ≠ cycle
   simp only [Bool.false_eq_true, ite_false]
   exact (stereographic' 3 cycleBallPole).left_inv (by simpa using hx)
 
-/-- Every point of S³ other than the antipode of the pole is in the image of
-`cycleBallAmbient true`. -/
 theorem exists_ambient_true {x : sphereW.Carrier} (hx : spherePoint x ≠ -cycleBallPole) :
     ∃ y, cycleBallAmbient true y = x := by
   have hx' : -spherePoint x ≠ cycleBallPole := by
@@ -166,13 +137,9 @@ theorem sphereHeight_eq_neg_one_iff {x : sphereW.Carrier} :
       norm_eq_of_mem_sphere cycleBallPole]
     norm_num
 
-/-! ## The height is smooth and regular away from the poles -/
-
-/-- The lift diffeomorphism, typed on the unit sphere. -/
 abbrev sphereLift : sphere (0 : EuclideanSpace ℝ (Fin 4)) 1 ≃ₘ⟮𝓡 3, 𝓡 3⟯ sphereW.Carrier :=
   standardThreeSphereLiftDiffeomorph.{0}
 
-/-- The height on the unit sphere of `ℝ⁴`. -/
 def sphereHeight₀ (q : sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) : ℝ :=
   ⟪(q : EuclideanSpace ℝ (Fin 4)), spherePole⟫_ℝ
 
@@ -242,14 +209,11 @@ theorem mfderiv_sphereHeight_ne_zero {x : sphereW.Carrier} (hx : |sphereHeight x
     nlinarith [abs_lt.1 hx]
   nlinarith
 
-/-! ## The two zero pieces -/
-
 theorem ambient_source_ball (r : ℝ) :
     closedBall (0 : EuclideanSpace ℝ (Fin 3)) r ⊆ (cycleBallAmbient false).source := by
   rw [cycleBallAmbient_source]
   exact subset_univ _
 
-/-- `Z₋`: the stereographic ball of radius `1/2` (the cap `q₀ ≤ −15/17`). -/
 def sphereInnerBall : PieceEmbedding sphereW where
   Piece := ClosedCell 3
   map := closedCellChartMap (cycleBallAmbient false) 0 (1 / 2)
@@ -280,14 +244,12 @@ theorem sphereHeight_outerBall (x : ClosedCell 3) :
     sphereHeight ((cycleBallPiece true).map x) = -((‖x.val‖ ^ 2 - 4) / (‖x.val‖ ^ 2 + 4)) :=
   sphereHeight_ambient_true x.val
 
-/-- The model boundary of a closed-cell piece is the unit sphere. -/
 theorem closedCell_isBoundaryPoint_iff {x : ClosedCell 3} :
     (𝓡∂ 3).IsBoundaryPoint x ↔ ‖x.val‖ = 1 := by
   change x ∈ (𝓡∂ 3).boundary (ClosedCell 3) ↔ _
   rw [closedCell_boundary_eq_sphere]
   rfl
 
-/-- The stereographic height formula `(t − 4)/(t + 4)` against a level `c < 1`. -/
 theorem stereoHeight_le_iff {t c : ℝ} (ht : 0 ≤ t) (hc : c < 1) :
     (t - 4) / (t + 4) ≤ c ↔ t ≤ 4 * (1 + c) / (1 - c) := by
   have hpos : (0 : ℝ) < t + 4 := by linarith
@@ -308,7 +270,6 @@ theorem sphereHeight_pole : sphereHeight (ULift.up cycleBallPole) = 1 :=
 theorem sphereHeight_antipole : sphereHeight (ULift.up (-cycleBallPole)) = -1 :=
   sphereHeight_eq_neg_one_iff.2 rfl
 
-/-- The model boundary image of the inner ball is the level `q₀ = −15/17`. -/
 theorem pieceBoundary_innerBall :
     pieceBoundary sphereInnerBall = {x | sphereHeight x + 15 / 17 = 0} := by
   ext x
@@ -343,7 +304,6 @@ theorem pieceBoundary_innerBall :
       rw [smul_smul]
       norm_num
 
-/-- The inner ball is the sublevel `q₀ ≤ −15/17`. -/
 theorem range_innerBall :
     range sphereInnerBall.map = {x | sphereHeight x + 15 / 17 ≤ 0} := by
   ext x
@@ -381,7 +341,6 @@ theorem range_innerBall :
     rw [smul_smul]
     norm_num
 
-/-- The model boundary image of the outer ball is the level `q₀ = 3/5`. -/
 theorem pieceBoundary_outerBall :
     pieceBoundary (cycleBallPiece true) = {x | 3 / 5 - sphereHeight x = 0} := by
   ext x
@@ -406,7 +365,6 @@ theorem pieceBoundary_outerBall :
       exact (pow_left_inj₀ (norm_nonneg y) (by norm_num) two_ne_zero).1 h4
     exact ⟨⟨y, hy'.le⟩, closedCell_isBoundaryPoint_iff.2 hy', rfl⟩
 
-/-- The outer ball is the superlevel `q₀ ≥ 3/5`. -/
 theorem range_outerBall :
     range (cycleBallPiece true).map = {x | 3 / 5 - sphereHeight x ≤ 0} := by
   ext x
@@ -436,19 +394,14 @@ theorem range_outerBall :
       exact (pow_le_pow_iff_left₀ (norm_nonneg y) (by norm_num) two_ne_zero).1 h4
     exact ⟨⟨y, hy'⟩, rfl⟩
 
-/-! ## The zero domains of the S³ inhabitant -/
-
-/-- The two zero pieces `Z₋`, `Z₊`. -/
 def sphereZeroPiece : Fin 2 → PieceEmbedding sphereW
   | 0 => sphereInnerBall
   | 1 => cycleBallPiece true
 
-/-- The global shifted defining functions `F₋ = q₀ + 15/17`, `F₊ = 3/5 − q₀`. -/
 def sphereZeroRatio : Fin 2 → sphereW.Carrier → ℝ
   | 0 => fun x => sphereHeight x + 15 / 17
   | 1 => fun x => 3 / 5 - sphereHeight x
 
-/-- The two ball models. -/
 def sphereZeroModel : (i : Fin 2) →
     ZeroModel (sphereZeroPiece i) ⊕ {C : ClosedZeroPiece sphereW // C.piece = sphereZeroPiece i}
   | 0 => .inl (.ball (Diffeomorph.refl (𝓡∂ 3) (ClosedCell 3) ∞))
@@ -507,7 +460,6 @@ theorem sphereZeroPiece_range (i : Fin 2) :
   · exact range_innerBall
   · exact range_outerBall
 
-/-- **The zero domains of the S³ inhabitant** (§5.1): two balls with the global functions. -/
 def sphereZeroDomains : ZeroDomains sphereW where
   count := 2
   piece := sphereZeroPiece
@@ -538,8 +490,6 @@ def sphereZeroDomains : ZeroDomains sphereW where
 theorem sphereZeroDomains_count : sphereZeroDomains.count = 2 :=
   rfl
 
-/-- **The empty cusp cores of the closed S³** (draft §7.9: count zero; no validation of the
-boundary product geometry). -/
 def sphereCuspCores : CuspCores sphereW (BoundaryTori.empty sphereW) where
   ports := by
     rw [BoundaryTori.empty_image]
@@ -563,4 +513,4 @@ def sphereCuspCores : CuspCores sphereW (BoundaryTori.empty sphereW) where
   externalModelFace_eq b := b.elim0
   modelFace_cases b := b.elim0
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

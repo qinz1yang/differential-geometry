@@ -1,17 +1,11 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopCommonCorners
-
-/-!
-The two active actual ball and handle defining functions have independent native differentials.
-Their genuine common center charts pull the pair back to the actual coordinate negation map.
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopCommonCorners
 
 set_option autoImplicit false
 noncomputable section
 open Set Function Filter Metric Manifold DifferentialGeometry DifferentialGeometry.Topology
-open GC.GraphManifold
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 private def cornerPairNegation : Diffeomorph 𝓘(ℝ, ℝ × ℝ)
     (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) (ℝ × ℝ) (ℝ × ℝ) ∞ where
@@ -76,4 +70,4 @@ theorem loopBallHandle_independent (z : loopCircleBase)
   refine ⟨w , ?_⟩
   exact Prod.ext (congrArg Prod.snd hw) (congrArg Prod.fst hw)
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

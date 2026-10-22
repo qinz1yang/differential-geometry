@@ -2,20 +2,12 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.VolumeBudget_O
 
 set_option autoImplicit false
 
-/-! CH12-O21 G3 — HPI05 iteration skeleton and its HG09 termination.
-
-`greedy_select_O21`: a selection that can always be extended unless it is done, and whose length
-is bounded, ends in a done selection.  `hpi05_select_O21`: the bound comes from HG09
-(`hg09_card_le_O15`): every admissible selection has, in some measure space of total mass `≤ V`
-(the normalized late slice), pairwise disjoint measurable sets of mass `≥ v/2` (the core images). -/
-
 open MeasureTheory Set Function
 
 universe u
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-/-- Bounded greedy selection terminates. -/
 theorem greedy_select_O21 {Y : Type*} (good : ∀ n : ℕ, (Fin n → Y) → Prop)
     (Done : ∀ n : ℕ, (Fin n → Y) → Prop) (N : ℕ)
     (hbound : ∀ n (fam : Fin n → Y), good n fam → n ≤ N) (h0 : good 0 Fin.elim0)
@@ -38,9 +30,6 @@ theorem greedy_select_O21 {Y : Type*} (good : ∀ n : ℕ, (Fin n → Y) → Pro
     · exact ⟨n, fam, hg, hD⟩
     · exact ih (n + 1) _ (by omega) hy
 
-/-- **HPI05 termination by HG09.**  If every admissible selection of length `n` is witnessed by
-`n` pairwise disjoint measurable sets of mass `≥ v/2` in a measure space of total mass `≤ V`, then
-the greedy selection stops after at most `2V/v` steps. -/
 theorem hpi05_select_O21 {Y : Type*} (good : ∀ n : ℕ, (Fin n → Y) → Prop)
     (Done : ∀ n : ℕ, (Fin n → Y) → Prop) {v V : ℝ} (hv0 : 0 < v) (hV0 : 0 ≤ V)
     (hvol : ∀ n (fam : Fin n → Y), good n fam →
@@ -62,4 +51,4 @@ theorem hpi05_select_O21 {Y : Type*} (good : ∀ n : ℕ, (Fin n → Y) → Prop
     (fun n fam hg => Nat.le_floor (hcard n fam hg)) h0 hstep
   exact ⟨n, fam, hg, hD, hcard n fam hg⟩
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

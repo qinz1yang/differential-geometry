@@ -81,7 +81,6 @@ theorem exists_contDiffOn_implicit_graph_of_deriv_neg
     · rw [← (hspec x hx).2]
       exact (hanti x hx).lt_iff_gt hg ht
 
-
 theorem exists_isOpen_contDiffOn_implicit_graph_of_injOn
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
     {n : ℕ∞ω} (hn : n ≠ 0) {W : Set (E × ℝ)} (hW : IsOpen W)
@@ -140,6 +139,5 @@ theorem exists_isOpen_contDiffOn_implicit_graph_of_injOn
       have h := hspec p.1 hp
       change p ∈ W ∧ F p = 0
       simpa only [← heq, Prod.mk.eta] using h
-
 
 end DifferentialGeometry.Analysis

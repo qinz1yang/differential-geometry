@@ -1,30 +1,17 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurvatureAtDistanceSlice
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BoundedCurvatureAtDistanceChainBuffers_P6L
 
-/-!
-# L6-A spine 第 1 件：rebase chain 的局部化（`_P6L`，合同表 §3 行 15 之 `Slice:246`）
-
-局部化合同 `docs/geometrization/chapter8/design-C11-P6-localization-contract-20261006.md` §2 (G)、
-rev1a-centers C2.2（链形层：点成员前提）：原 `OrientedThreeStage.ClosedSlab.exists_rebase_chain`
-（`ST/BoundedCurvatureAtDistanceSlice.lean:246`）的 `hgradient : ∀ y, …`（carrier 全局）只在链点
-`pc k`（`y → x` 的 minimizing segment 上的等分点）经 `CB:18` 求值。这里 `hgradient` 限于 `U`，
-加链点成员前提的**生成形**：`hU : ∀ w, d_T(y, w) < r → B_T(w, 4·rad_C/√(2m)) ⊆ U`（`m = max q R(y)`）；
-链点 `d_T(y, pc k) = min(kℓ/N, ℓ) ≤ ℓ < r`（segment 等距），`CB:18` 换 P6C 的静态版
-`ClosedSlab.scalar_le_six_mul_on_ball_of_gradient_bound_static_P6L`。私有 `:229,:237` 无前提，原样复制。
-证明体照抄；结论逐字。
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 private theorem ceil_mul_le_P6L {ℓ r₀ : ℝ} (hℓ : 0 ≤ ℓ) (hr₀ : 0 < r₀) :
@@ -44,8 +31,6 @@ private theorem div_ceil_lt_P6L {ℓ r₀ : ℝ} (hr₀ : 0 < r₀) :
   push_cast
   nlinarith
 
-/-- **`_P6L`**：原 `OrientedThreeStage.ClosedSlab.exists_rebase_chain`（`Slice:246`）。
-`hgradient` 限于 `U`；加链点生成形成员前提 `hU`。结论逐字。 -/
 theorem OrientedThreeStage.ClosedSlab.exists_rebase_chain_P6L {P : OrientedThreeStage.{u}}
     {a T : ℝ} (A : P.ClosedSlab a T) (Cgrad : ℝ≥0) {q : ℝ} (hq : 0 < q)
     (U : Set P.Carrier)
@@ -144,31 +129,4 @@ theorem OrientedThreeStage.ClosedSlab.exists_rebase_chain_P6L {P : OrientedThree
       rw [← hNcdef] at h
       linarith
 
-/-- consumer：原 `Slice:246` 全局形由 `_P6L` 版（`U = univ`）推出。 -/
-example {P : OrientedThreeStage.{u}}
-    {a T : ℝ} (A : P.ClosedSlab a T) (Cgrad : ℝ≥0) {q : ℝ} (hq : 0 < q)
-    (hgradient : ∀ y, ∀ t ∈ Ioo a T, q < A.flow.scalar t y →
-      ∀ v : TangentSpace ThreeModel y,
-        |scalarDifferential (A.restrictIncoming le_rfl A.lt le_rfl).flow t y v| ≤
-          Cgrad * A.flow.scalar t y * Real.sqrt (A.flow.scalar t y) *
-            Real.sqrt ((A.flow.base.metric t).inner y v v))
-    (y z : P.Carrier) {r : ℝ}
-    (hyz : riemannianEDistOf (A.flow.base.metric T) y z < ENNReal.ofReal r)
-    (hz : max q (A.flow.scalar T y) ≤ A.flow.scalar T z) :
-    ∃ (x : P.Carrier) (Nc : ℕ) (pc : ℕ → P.Carrier),
-      A.flow.scalar T x = max q (A.flow.scalar T y) ∧
-      riemannianEDistOf (A.flow.base.metric T) y x < ENNReal.ofReal r ∧
-      pc 0 = y ∧ pc Nc = x ∧
-      (∀ k < Nc, pc (k + 1) ∈ riemannianBallOf (A.flow.base.metric T) (pc k)
-        (localPropagationRadius Cgrad / (2 * Real.sqrt (2 * max q (A.flow.scalar T y))))) ∧
-      (∀ k < Nc, ∀ w ∈ riemannianBallOf (A.flow.base.metric T) (pc k)
-        (localPropagationRadius Cgrad / (2 * Real.sqrt (2 * max q (A.flow.scalar T y)))),
-        A.flow.scalar T w ≤ 6 * max q (A.flow.scalar T y)) ∧
-      (Nc : ℝ) *
-          (localPropagationRadius Cgrad / (2 * Real.sqrt (2 * max q (A.flow.scalar T y)))) ≤
-        2 * r + 2 * (localPropagationRadius Cgrad /
-          (2 * Real.sqrt (2 * max q (A.flow.scalar T y)))) :=
-  A.exists_rebase_chain_P6L Cgrad hq univ (fun y _ => hgradient y) y z hyz hz
-    (fun _ _ => subset_univ _)
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

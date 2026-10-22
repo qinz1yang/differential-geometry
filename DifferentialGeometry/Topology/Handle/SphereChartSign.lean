@@ -8,25 +8,6 @@ import DifferentialGeometry.Tensor.LinearAlgebra.BoundaryBlockDeterminant
 import Mathlib.Analysis.Calculus.LocalExtr.Basic
 import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanSplit
 
-/-!
-# Germs of the unit ball of `ℝ³`: sphere charts and the sign of the Jacobian
-
-Chapter-14 assembly, item L1 (lane ASM-L1), group G2, second part. A germ `F` of a partial
-diffeomorphism of `ℝ³` that maps the unit sphere to itself and the closed unit ball into itself
-restricts to a sphere germ; this file provides
-
-* `exists_partialDiffeomorph_sphereChartComp`: a disk chart `φ` of the sphere composed with `F` is
-  again a disk chart (`ψ x = F (φ x)`); the same construction as the private lemma
-  `PartialDiffeomorph.exists_partialDiffeomorph_sphere_chart_comp` of `BallPairExtension.lean`,
-  stated publicly for the sphere of `ℝ³`;
-* `det_stereoChart_comp_mul_pos`: if `F` has positive Jacobian, then any two disk charts `φ`, `ψ`
-  related by `ψ = F ∘ φ` have the same orientation in every stereographic chart. Route: conjugate `F`
-  by the radial stereographic chart `(r, y) ↦ r • c⁻¹ y` (`exists_smooth_radial_chart`); the conjugate
-  preserves the level `r = 1` and the side `r ≤ 1`, so its differential is block triangular with a
-  nonnegative normal entry (`det_pos_iff_horizontal_of_surjective`); the Jacobian of the radial chart
-  has constant sign on its connected source (`det_fderiv_pos_iff_of_preconnected`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -39,7 +20,6 @@ namespace DifferentialGeometry.Topology.Handle
 local instance fact_finrank_three_ASML1S :
     Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 
-/-- A disk chart of the unit sphere of `ℝ³` composed with a sphere-preserving germ of `ℝ³`. -/
 theorem exists_partialDiffeomorph_sphereChartComp
     (F : PartialDiffeomorph (𝓡 3) (𝓡 3) (EuclideanSpace ℝ (Fin 3))
       (EuclideanSpace ℝ (Fin 3)) ∞)
@@ -102,8 +82,6 @@ theorem exists_partialDiffeomorph_sphereChartComp
   rw [hψ]
   exact heq x (hψs ▸ hx)
 
-/-- A one-sided maximum at the right end: if `f r ≤ f 1` for `r ≤ 1` near `1`, the derivative of
-`f` at `1` is nonnegative. -/
 theorem deriv_nonneg_of_le_on_left {f : ℝ → ℝ} {f' : ℝ} (hf : HasDerivAt f f' 1)
     (hmax : ∀ᶠ r in 𝓝 (1 : ℝ), r ≤ 1 → f r ≤ f 1) : 0 ≤ f' := by
   have hloc : IsLocalMaxOn f (Iic 1) 1 := by
@@ -120,10 +98,6 @@ theorem deriv_nonneg_of_le_on_left {f : ℝ → ℝ} {f' : ℝ} (hf : HasDerivAt
   have h' : -f' ≤ 0 := by simpa using h
   linarith
 
-/-- **Orientation of sphere germs.** Let `F` be a germ of `ℝ³` mapping the unit sphere to itself
-and the closed unit ball into itself, with positive Jacobian at a sphere point `φ 0`. If two disk
-charts satisfy `ψ = F ∘ φ` near `0`, they have the same orientation in the stereographic chart from
-any point `p` missed by `φ 0` and `ψ 0`. -/
 theorem det_stereoChart_comp_mul_pos (p : sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)
     (F : PartialDiffeomorph (𝓡 3) (𝓡 3) (EuclideanSpace ℝ (Fin 3))
       (EuclideanSpace ℝ (Fin 3)) ∞)
@@ -162,7 +136,6 @@ theorem det_stereoChart_comp_mul_pos (p : sphere (0 : EuclideanSpace ℝ (Fin 3)
   have hXsource : X.source = Ioi (0 : ℝ) ×ˢ univ := by
     change Ξ.source ∩ Ξ ⁻¹' univ = _
     rw [preimage_univ, inter_univ, hΞs]
-  -- the base points
   have hφs : φ 0 ∈ c.source := by rw [hc, stereoChart_source]; exact hφp
   have hψs : ψ 0 ∈ c.source := by rw [hc, stereoChart_source]; exact hψp
   clear_value c
@@ -200,7 +173,6 @@ theorem det_stereoChart_comp_mul_pos (p : sphere (0 : EuclideanSpace ℝ (Fin 3)
   set q₂ := X.symm (G' (X q₀)) with hq₂def
   have hq₂ : q₂ ∈ X.source := X.map_target hG'tgt
   have hXq₂ : X q₂ = G' (X q₀) := X.right_inv hG'tgt
-  -- derivatives
   have hdiffX (q : P) (hq : q ∈ X.source) : HasFDerivAt X (fderiv ℝ X q) q :=
     ((X.contMDiffOn.contDiffOn.contDiffAt (X.open_source.mem_nhds hq)).differentiableAt
       (by simp)).hasFDerivAt
@@ -217,7 +189,6 @@ theorem det_stereoChart_comp_mul_pos (p : sphere (0 : EuclideanSpace ℝ (Fin 3)
   set L : P →L[ℝ] P := B.comp (D.comp A₁) with hL
   let T : P → P := fun q => X.symm (G' (X q))
   have hT : HasFDerivAt T L q₀ := hdiffXs.comp q₀ (hdiffG.comp q₀ (hdiffX q₀ hq₀))
-  -- `B` inverts `A₂`
   have hBA : B.comp A₂ = ContinuousLinearMap.id ℝ P := by
     as_aux_lemma =>
       have hcomp : HasFDerivAt (fun q => X.symm (X q)) (B.comp A₂) q₂ := by
@@ -233,7 +204,6 @@ theorem det_stereoChart_comp_mul_pos (p : sphere (0 : EuclideanSpace ℝ (Fin 3)
     change ((B.comp A₂ : P →L[ℝ] P) : P →ₗ[ℝ] P).det = 1
     rw [hBA]
     simp
-  -- the Jacobian of `G'` is that of `F`
   have hdetD : (D : P →ₗ[ℝ] P).det = (fderiv ℝ F (φ 0 : E3)).det := by
     as_aux_lemma =>
       have hFd : HasFDerivAt F (fderiv ℝ F (φ 0 : E3)) (φ 0 : E3) :=
@@ -249,7 +219,6 @@ theorem det_stereoChart_comp_mul_pos (p : sphere (0 : EuclideanSpace ℝ (Fin 3)
         hdiffG.unique (hcomp.congr_of_eventuallyEq (Filter.Eventually.of_forall hG'))
       rw [hDeq]
       exact LinearMap.det_conj (fderiv ℝ F (φ 0 : E3) : E3 →ₗ[ℝ] E3) ι.toLinearEquiv
-  -- constant sign of the radial chart's Jacobian
   have hconn : IsPreconnected X.source := by
     rw [hXsource]
     exact (convex_Ioi (0 : ℝ)).isPreconnected.prod
@@ -279,7 +248,6 @@ theorem det_stereoChart_comp_mul_pos (p : sphere (0 : EuclideanSpace ℝ (Fin 3)
       rw [hLdet, hdetD]
       exact hsign_mul _ _ _ _ hA₁ne hA₂ne hsign hdetBA hdet
   clear_value L
-  -- the formula of `T`
   have hTq (q : P) : T q = (‖F (q.1 • (c.symm q.2 : E3))‖,
       c (DifferentialGeometry.Topology.Manifold.sphereDirection (c.symm 0)
         (F (q.1 • (c.symm q.2 : E3))))) := by
@@ -293,7 +261,6 @@ theorem det_stereoChart_comp_mul_pos (p : sphere (0 : EuclideanSpace ℝ (Fin 3)
       ((DifferentialGeometry.Topology.Manifold.sphereDirection (c.symm 0) z : _) : E3) = z := by
     rw [DifferentialGeometry.Topology.Manifold.coe_sphereDirection _
       (norm_ne_zero_iff.mp (hz.trans_ne one_ne_zero)), hz, inv_one, one_smul]
-  -- the level `r = 1` is preserved near `y₀`
   have hnear : ∀ᶠ y in 𝓝 y₀, (c.symm y : E3) ∈ F.source :=
     hcs.continuousAt.preimage_mem_nhds (F.open_source.mem_nhds (by rw [hcy₀]; exact hF))
   let Lr : E2 →L[ℝ] P := L.comp ((0 : E2 →L[ℝ] ℝ).prod (ContinuousLinearMap.id ℝ E2))
@@ -327,7 +294,6 @@ theorem det_stereoChart_comp_mul_pos (p : sphere (0 : EuclideanSpace ℝ (Fin 3)
       exact h
   have hG : HasFDerivAt (fun y : E2 => (T (1, y)).2) A y₀ := hasFDerivAt_snd.comp y₀ hTr
   clear_value A
-  -- the normal entry is nonnegative
   have hn : 0 ≤ (L (1, 0)).1 := by
     as_aux_lemma =>
       let f : ℝ → ℝ := fun r => (T (r, y₀)).1
@@ -359,13 +325,11 @@ theorem det_stereoChart_comp_mul_pos (p : sphere (0 : EuclideanSpace ℝ (Fin 3)
           Real.norm_eq_abs, abs_of_pos hr0]
         exact hr1
       exact mem_closedBall_zero_iff.mp (hside ⟨hball, hr⟩)
-  -- surjectivity of `L`
   have hLs : Function.Surjective L :=
     (LinearMap.equivOfDetNeZero (L : P →ₗ[ℝ] P) (ne_of_gt hdetL)).surjective
   have hAdet : 0 < (A : E2 →ₗ[ℝ] E2).det :=
     (DifferentialGeometry.Analysis.det_pos_iff_horizontal_of_surjective (L : P →ₗ[ℝ] P)
       (A : E2 →ₗ[ℝ] E2) hLA hLs hn).mp hdetL
-  -- the two disk charts
   have hφc : (0 : E2) ∈ (φ.trans c).source := ⟨h0φ, hφs⟩
   have hφd : HasFDerivAt (c ∘ φ) (fderiv ℝ (c ∘ φ) 0) 0 :=
     (((φ.trans c).contMDiffOn.contDiffOn.contDiffAt

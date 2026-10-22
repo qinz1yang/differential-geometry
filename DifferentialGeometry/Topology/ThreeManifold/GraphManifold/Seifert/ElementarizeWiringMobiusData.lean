@@ -1,63 +1,38 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementarizeWiringMobiusCore
-
-/-!
-# The wiring data of one old piece with planar and Möbius core pieces
-
-Lane P1X2 (P1 wiring, the Möbius branch). The analogue of P1W's `WiringData` for a `MobiusCore`.
-
-Let `T` be a torus presentation, `i` a component carrying a circle fibration `F` whose base has
-Morse data `D` with a Möbius core `P`. A `MixedWiringData T i F P` collects
-
-* the synchronised planar piece maps `Φ j` over the planar pieces of `P`
-  (`MobiusCore.exists_planarPieceMap`);
-* the synchronised Möbius piece maps `χ m : mobiusBundleCarrier → U` over the Möbius pieces
-  (`MobiusCore.exists_mobiusPieceMap`, from the frozen hypothesis `hMD5`), with range
-  `π⁻¹ (range ιM m)`, boundary torus `π⁻¹` of the zero section of the side, and synchronised
-  with the flow of the cut or of the level bicollar of the side near the boundary torus;
-* for every owned side `s` the collar piece `K s` of MD5's `exists_oldPortCollarPiece` and the
-  bottom side `β s` (a side of `P`, planar or Möbius) on which it ends;
-* a common width `δ₀` below which all synchronisations hold.
-
-`nonempty_mixedWiringData` builds it as P1W's `nonempty_wiringData` does: the topology of
-`ElementarizeWiringTopology` shows that `β` is a bijection from the owned sides onto the bottom
-sides; the preimage of the zero section of every side is the image of a torus (`Φ` or `χ`), hence
-preconnected.
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementarizeWiringMobiusCore
 
 set_option autoImplicit false
 
 noncomputable section
 open Set Function Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert.MobiusCore
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.MobiusCore
 
 theorem zeroSec_eq_bicollar {B : CompactSurface.{u}} {D : BaseMorseData B} (P : MobiusCore D)
     {w : P.pieces.Side} {cB : PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (SurfaceModel.model B.kind)
       (Circle × ℝ) B.Carrier ∞} {b : Bool} {σ : Circle ≃ₘ⟮𝓡 1, 𝓡 1⟯ Circle}
     (hcol : ∀ t s (hs : 0 ≤ s), s < 1 →
-      P.pieces.sidePt w (t, halfPoint s hs) = cB (σ t, if b then s else -s)) :
+      P.pieces.sidePt w (t, halfSpacePoint s hs) = cB (σ t, if b then s else -s)) :
     P.zeroSec w = range (fun θ => cB (θ, 0)) := by
   ext y
   constructor
   · rintro ⟨t, rfl⟩
     refine ⟨σ t, ?_⟩
-    change cB (σ t, 0) = P.pieces.sidePt w (t, halfPoint 0 le_rfl)
+    change cB (σ t, 0) = P.pieces.sidePt w (t, halfSpacePoint 0 le_rfl)
     rw [hcol t 0 le_rfl one_pos]
     cases b <;> simp
   · rintro ⟨θ, rfl⟩
     refine ⟨σ.symm θ, ?_⟩
-    change P.pieces.sidePt w (σ.symm θ, halfPoint 0 le_rfl) = _
+    change P.pieces.sidePt w (σ.symm θ, halfSpacePoint 0 le_rfl) = _
     rw [hcol _ 0 le_rfl one_pos, Diffeomorph.apply_symm_apply]
     cases b <;> simp
 
-end GC.Seifert.MobiusCore
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.MobiusCore
 
-namespace GC.Seifert.Wiring
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.Wiring
 
 section Main
 
@@ -87,18 +62,18 @@ structure MixedWiringData [Fact (0 < D.level 0)] where
   δ₀_le_width : δ₀ ≤ 1 / 16
   δ₀_le_level : δ₀ ≤ D.level 0 / 10
   cutSync : ∀ j l c b, P.cutSide c b = .inl ⟨j, l⟩ → ∀ t v s (hs : 0 ≤ s), s < δ₀ →
-    Φ j ((P.pieces.base j).collar l (t, halfPoint s hs), v) =
+    Φ j ((P.pieces.base j).collar l (t, halfSpacePoint s hs), v) =
       (MobiusCore.cutLift F P c).flow (if b then s else -s)
         (Φ j ((P.pieces.base j).collar l (t, halfZero), v))
   bottomSync : ∀ j l (h : P.IsBottom (.inl ⟨j, l⟩)) t v s (hs : 0 ≤ s), s < δ₀ →
-    Φ j ((P.pieces.base j).collar l (t, halfPoint s hs), v) =
+    Φ j ((P.pieces.base j).collar l (t, halfSpacePoint s hs), v) =
       (MobiusCore.bottomLift F P _ h).flow s (Φ j ((P.pieces.base j).collar l (t, halfZero), v))
   cutSyncχ : ∀ m c b, P.cutSide c b = .inr m → ∀ t s (hs : 0 ≤ s), s < δ₀ →
-    χ m (mobiusExternalCollar (t, halfPoint s hs)) =
+    χ m (mobiusExternalCollar (t, halfSpacePoint s hs)) =
       (MobiusCore.cutLift F P c).flow (if b then s else -s)
         (χ m (mobiusExternalCollar (t, halfZero)))
   bottomSyncχ : ∀ m (h : P.IsBottom (.inr m)) t s (hs : 0 ≤ s), s < δ₀ →
-    χ m (mobiusExternalCollar (t, halfPoint s hs)) =
+    χ m (mobiusExternalCollar (t, halfSpacePoint s hs)) =
       (MobiusCore.bottomLift F P _ h).flow s (χ m (mobiusExternalCollar (t, halfZero)))
   β : T.OwnedSide i → P.pieces.Side
   βh : ∀ s, P.IsBottom (β s)
@@ -109,7 +84,7 @@ structure MixedWiringData [Fact (0 < D.level 0)] where
   bijK : ∀ s q, Bijective (mfderiv (torusModel.prod (𝓡∂ 1)) T.cutCarrier.model (K s) q)
   injK : ∀ s, Injective (K s)
   lowK : ∀ s p (r : Icc (0 : ℝ) (D.level 0)), r.1 < δ₀ →
-    (K s (p, r)).val = T.sideCollar s.val (p, halfPoint r.1 r.2.1)
+    (K s (p, r)).val = T.sideCollar s.val (p, halfSpacePoint r.1 r.2.1)
   topK : ∀ s p (r : Icc (0 : ℝ) (D.level 0)), D.level 0 - δ₀ < r.1 →
     K s (p, r) = (MobiusCore.bottomLift F P (β s) (βh s)).flow (r.1 - D.level 0)
       (K s (p, topPoint D))
@@ -135,7 +110,7 @@ theorem range_sideTorus_planar {j : P.pieces.PI} (l : Fin (P.pieces.kind j))
     (σ := σ) fun t => ?_
   have h := hcol t 0 le_rfl one_pos
   rw [CorePieces.sidePt_inl] at h
-  rw [show halfZero = halfPoint 0 le_rfl from rfl, h]
+  rw [show halfZero = halfSpacePoint 0 le_rfl from rfl, h]
   cases b <;> simp
 
 theorem nonempty_mixedWiringData [Fact (0 < D.level 0)]
@@ -147,7 +122,7 @@ theorem nonempty_mixedWiringData [Fact (0 < D.level 0)]
         F.base.Carrier ∞)
       (_hc : c.source = {p | -1 < p.2 ∧ p.2 < 1}) (b : Bool) (σ : Circle ≃ₘ⟮𝓡 1, 𝓡 1⟯ Circle)
       (_hcol : ∀ t s (hs : 0 ≤ s), s < 1 →
-        ι (M.collar (t, halfPoint s hs)) = c (σ t, if b then s else -s))
+        ι (M.collar (t, halfSpacePoint s hs)) = c (σ t, if b then s else -s))
       (_hint : ∀ q, (SurfaceModel.model F.base.kind).IsInteriorPoint (ι q))
       (L : LiftedBicollar F c),
       ∃ χ : mobiusBundleCarrier.{u}.Carrier → U, ContMDiff (𝓡∂ 3) C.model ∞ (fun q => (χ q).val) ∧
@@ -156,7 +131,7 @@ theorem nonempty_mixedWiringData [Fact (0 < D.level 0)]
         range χ = F.projection ⁻¹' range ι ∧
         range (fun t => χ (mobiusExternalCollar (t, halfZero))) =
           F.projection ⁻¹' range (fun θ => c (θ, 0)) ∧
-        ∃ δ > 0, ∀ t s (hs : 0 ≤ s), s < δ → χ (mobiusExternalCollar (t, halfPoint s hs)) =
+        ∃ δ > 0, ∀ t s (hs : 0 ≤ s), s < δ → χ (mobiusExternalCollar (t, halfSpacePoint s hs)) =
           L.flow (if b then s else -s) (χ (mobiusExternalCollar (t, halfZero)))) :
     Nonempty (MixedWiringData T i F P) := by
   classical
@@ -198,7 +173,7 @@ theorem nonempty_mixedWiringData [Fact (0 < D.level 0)]
       portHeight F D (K s (p, r)) ≠ D.level 0 := by
     intro s p r hr hu
     have h1 := hKlow s p r (by rw [hr]; exact hδK s)
-    have e : halfPoint r.1 r.2.1 = halfZero := by
+    have e : halfSpacePoint r.1 r.2.1 = halfZero := by
       unfold halfZero
       congr 1
     rw [e] at h1
@@ -413,4 +388,4 @@ theorem nonempty_mixedWiringData [Fact (0 < D.level 0)]
 
 end Main
 
-end GC.Seifert.Wiring
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.Wiring

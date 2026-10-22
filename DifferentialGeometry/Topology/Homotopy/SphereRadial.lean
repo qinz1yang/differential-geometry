@@ -29,10 +29,8 @@ private def sphereRadialFamily : C(I × sphere (0 : E) 1, sphere (0 : E) 1) :=
       (((continuous_const.smul (continuous_subtype_val.comp continuous_snd)).sub
         ((continuous_subtype_val.comp continuous_fst).smul continuous_const)).subtype_mk _)⟩
 
-
 def sphereRadialMap : C(sphere (0 : E) 1, sphere (0 : E) 1) :=
   (sphereRadialFamily a r p hp).curry 1
-
 
 @[simp]
 theorem sphereRadialMap_apply (v : sphere (0 : E) 1) :
@@ -42,7 +40,6 @@ theorem sphereRadialMap_apply (v : sphere (0 : E) 1) :
     (⟨r • v.val - (1 : ℝ) • (p-a), sphereRadialFamily_nonzero a r p hp 1 v⟩ : ({0}ᶜ : Set E))
   have he : r • v.val - (1 : ℝ) • (p-a) = a+r • v.val-p := by rw [one_smul]; abel
   exact hh.trans (congrArg (fun z : E => ‖z‖⁻¹ • z) he)
-
 
 def sphereRadialHomotopy : (ContinuousMap.id (sphere (0 : E) 1)).Homotopy
     (sphereRadialMap a r p hp) where
@@ -58,7 +55,6 @@ def sphereRadialHomotopy : (ContinuousMap.id (sphere (0 : E) 1)).Homotopy
     rw [zero_smul,sub_zero,norm_smul,Real.norm_of_nonneg hr.le,
       mem_sphere_zero_iff_norm.mp v.property,mul_one,smul_smul,inv_mul_cancel₀ hr.ne',one_smul]
   map_one_left _ := rfl
-
 
 @[simp]
 theorem sphereRadialHomotopy_apply (t : I) (v : sphere (0 : E) 1) :

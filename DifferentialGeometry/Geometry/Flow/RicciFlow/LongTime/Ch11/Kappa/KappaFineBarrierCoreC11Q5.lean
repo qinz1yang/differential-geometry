@@ -1,38 +1,19 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Kappa.KappaBarrierWindowCoreC11Q2
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Kappa.KappaFineCapContractsC11Q5
 
-/-!
-# fine-cap 窗口屏障链（O-CH11-FINECAP G2 核心，后缀 `_C11Q5`）
-
-KAPPA2 的窗口屏障链（`KappaBarrierWindowCoreC11Q2`）的 **fine 版**（R-C11-4 D-2 (b′)）：
-树内屏障只在最内层 `exists_uniform_canonical_cap_birth_action_lower_bound`（`CapWindowAction:1537`）
-消费 model tuple——它把 `hasCanonicalWindow`（`D, m, ε` = `parameters` 的 model tuple）的 witness 喂给
-`exists_uniform_prepared_cap_birth_action_lower_bound_of_parabolicallyRmControlledBall`（:1327），
-而 :1327 吃的是**独立** witness（`R ≤ Dbig`、`m₀ ≤ m`、`ζ ≤ ζ₀`）+ 窗口嵌入 + 度量等式。本文件：
-
-* 四个 model 前提（`m₀ ≤ modelOrder`、`R₀ ≤ modelRadius`、`modelAccuracy ≤ ε₀`、`hasCanonicalWindow`）
-  换成一个窗口内 fine 前提 `hfine`：`t − W² ≤ time i.succ < t` 的每个 event / retained boundary 有
-  `FineCapRealization_C11Q5 _ R₀ m₀ ε₀`；最内层直接调 :1327（`Jbig := J`）。
-* **E / W 解耦**：常数只由时钟上界 `E` 选；窗口假设只在 `[t − W², t]`、时钟 `v ≤ W ≤ E`
-  （block 常数用，见 `KappaFineScaleC11Q5`）。其余证明与 KAPPA2 Core 逐字相同。
-* 导出 `transitionEnd < R₀`（接口 (3) 要 `D' ≥ transitionEnd`）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter Manifold MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman
 open scoped Manifold ContDiff Topology NNReal BigOperators
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 
-/-- **fine 形 inserted-cap-birth 下界**：坏 event `i` 的 retained boundary `b` 有请求 `(R₀, m₀, ε₀)`
-的 fine realization（代替 model tuple + canonical window）；窗口 `[t − W², t]`，时钟 `v ≤ W ≤ E`。 -/
 theorem exists_window_sum_action_gt_of_inserted_cap_birth_C11Q5
     (A B E rTerm qDeriv a₀ c ρ : ℝ) (Cderiv : ℝ≥0)
     (hB : 0 ≤ B) (hE : 0 ≤ E) (hrTerm : 0 < rTerm) (hqDeriv : 0 < qDeriv)
@@ -54,7 +35,7 @@ theorem exists_window_sum_action_gt_of_inserted_cap_birth_C11Q5
             |derivWithin (fun z => metricScalarAt (H.stageMetric j z) y) (Iic s) s| ≤
               Cderiv * metricScalarAt (H.stageMetric j s) y ^ 2) →
       ∀ (i : Fin H.eventCount) (b : (H.event i).RetainedBoundaryIndex),
-      GC.LongTime.Ch11.FineCapRealization_C11Q5 ((records i).static b) R₀ m₀ ε₀ →
+      DifferentialGeometry.RicciFlow.LongTime.FineCapRealization_C11Q5 ((records i).static b) R₀ m₀ ε₀ →
       ∀ (p : (H.stageAt t).Carrier),
       H.isParabolicallyRmControlledBall t p rTerm →
       ∀ (first : Fin (H.eventCount + 1)) (hfirst : first ≤ i.succ)
@@ -133,8 +114,6 @@ theorem exists_window_sum_action_gt_of_inserted_cap_birth_C11Q5
     hqminq p hball first hfirst v hv hvE hlower hstart
     alpha halpha hint hscalar hrecent hnode x hx (hpast.trans hpoint.symm)
 
-/-- **fine 形 non-regular node 下界**：窗口内 fine 前提 `hfine`（对所有 `t − W² ≤ time i.succ < t`
-的 event）代替逐 event 的 canonical window。 -/
 theorem exists_window_sum_action_gt_of_nonregular_node_C11Q5
     (A B E rTerm qDeriv a₀ c ρ : ℝ) (Cderiv : ℝ≥0)
     (hB : 0 ≤ B) (hE : 0 ≤ E) (hrTerm : 0 < rTerm) (hqDeriv : 0 < qDeriv)
@@ -157,7 +136,7 @@ theorem exists_window_sum_action_gt_of_nonregular_node_C11Q5
               Cderiv * metricScalarAt (H.stageMetric j s) y ^ 2) →
       (∀ (i : Fin H.eventCount) (b : (H.event i).RetainedBoundaryIndex),
         t.val - W ^ 2 ≤ H.time i.succ → H.time i.succ < t.val →
-        GC.LongTime.Ch11.FineCapRealization_C11Q5 ((records i).static b) R₀ m₀ ε₀) →
+        DifferentialGeometry.RicciFlow.LongTime.FineCapRealization_C11Q5 ((records i).static b) R₀ m₀ ε₀) →
       ∀ (p : (H.stageAt t).Carrier),
       H.isParabolicallyRmControlledBall t p rTerm →
       ∀ (first : Fin (H.eventCount + 1)) (hle : first ≤ H.activeStage t) (v : ℝ),
@@ -244,7 +223,6 @@ theorem exists_window_sum_action_gt_of_nonregular_node_C11Q5
 open private exists_contMDiff_family_action_lt from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapWindowAction
 
-/-- **fine 形 regular crossing**：作用量 `< A` ⇒ 每个 event 是 regular crossing。 -/
 theorem exists_window_regularCrossing_of_sum_action_lt_C11Q5
     (A B E rTerm qDeriv a₀ c ρ : ℝ) (Cderiv : ℝ≥0)
     (hB : 0 ≤ B) (hE : 0 ≤ E) (hrTerm : 0 < rTerm) (hqDeriv : 0 < qDeriv)
@@ -267,7 +245,7 @@ theorem exists_window_regularCrossing_of_sum_action_lt_C11Q5
               Cderiv * metricScalarAt (H.stageMetric j s) y ^ 2) →
       (∀ (i : Fin H.eventCount) (b : (H.event i).RetainedBoundaryIndex),
         t.val - W ^ 2 ≤ H.time i.succ → H.time i.succ < t.val →
-        GC.LongTime.Ch11.FineCapRealization_C11Q5 ((records i).static b) R₀ m₀ ε₀) →
+        DifferentialGeometry.RicciFlow.LongTime.FineCapRealization_C11Q5 ((records i).static b) R₀ m₀ ε₀) →
       ∀ (p : (H.stageAt t).Carrier),
       H.isParabolicallyRmControlledBall t p rTerm →
       ∀ (first : Fin (H.eventCount + 1)) (hle : first ≤ H.activeStage t) (v : ℝ),
@@ -350,8 +328,6 @@ theorem exists_window_regularCrossing_of_sum_action_lt_C11Q5
     (by simpa only [ho, hn] using hbad)
   exact (not_lt_of_ge hbetaSmall.le) hlarge
 
-/-- **fine 形极小曲线屏障**（KAPPA2 `exists_window_regularCrossing_minimizer_C11Q2` 的 fine 版）：
-`regularizedCost < A`、`v ≤ W` ⇒ `q` 是 regular minimizer 端点。 -/
 theorem exists_window_regularCrossing_minimizer_C11Q5
     (A E rTerm qDeriv a₀ c ρ : ℝ) (Cderiv : ℝ≥0)
     (hE : 0 ≤ E) (hrTerm : 0 < rTerm) (hqDeriv : 0 < qDeriv)
@@ -374,7 +350,7 @@ theorem exists_window_regularCrossing_minimizer_C11Q5
               Cderiv * metricScalarAt (H.stageMetric j s) y ^ 2) →
       (∀ (i : Fin H.eventCount) (b : (H.event i).RetainedBoundaryIndex),
         t.val - W ^ 2 ≤ H.time i.succ → H.time i.succ < t.val →
-        GC.LongTime.Ch11.FineCapRealization_C11Q5 ((records i).static b) R₀ m₀ ε₀) →
+        DifferentialGeometry.RicciFlow.LongTime.FineCapRealization_C11Q5 ((records i).static b) R₀ m₀ ε₀) →
       ∀ (p : (H.stageAt t).Carrier),
       H.isParabolicallyRmControlledBall t p rTerm →
       ∀ (first : Fin (H.eventCount + 1)) (hle : first ≤ H.activeStage t) (v : ℝ),
@@ -437,4 +413,4 @@ theorem exists_window_regularCrossing_minimizer_C11Q5
   exact hregular H parameters hpc records hfixed hscalarInitial t W hWE hδ hρp hderiv hfine
     p hball first hle v hv hvW hpast hscalar gamma hgamma hint hrecent hnode hsmall i hf hl
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

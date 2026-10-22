@@ -1,19 +1,8 @@
 import DifferentialGeometry.Geometry.Collapse.FixtureC2.SphereLoopSgp5C2
 
-/-!
-# Consumer of `loopSlimRows5_FXC2` and `loopSlimRows5_sgp_FXC2` (S-FIXTURE-C2d, G8 file 4)
-
-`loopSlimRows5_consumer_FXC2` is the statement of `loopSlimRows_FXC2` (SGP04 and SGP06 on the
-closed packet, chain at every base point with an active stage-2 slot, zero family empty, register
-facts), now obtained from the register with exposed thresholds `loopSlimRows5_FXC2` and the
-generic-on-packet consumer `loopSlimRows5_sgp_FXC2`, which itself delivers SGP04, SGP05 and SGP06
-on `C14of PZ`. It shows that the new register contains the earlier one and that
-`loopSlimRows5_sgp_FXC2` applies to every closed packet the register produces.
--/
-
 set_option autoImplicit false
 noncomputable section
-open Set Function Metric Bundle Manifold Filter GC.MetricGeometry
+open Set Function Metric Bundle Manifold Filter DifferentialGeometry.MetricGeometry
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Collapse
@@ -34,7 +23,6 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "C14of" PZ => LocalChartPacketsC14D.toLocalChartPacketsC14
   (LocalChartPacketsC14Z.toLocalChartPacketsC14D PZ)
 
-/-- **The counted slim rows on the C2 chain, from the register with exposed thresholds.** -/
 theorem loopSlimRows5_consumer_FXC2 :
     ∃ (Kj : ℕ) (Ξ : Fin 3 → ℝ → ℝ) (Γ S eg c cw : Fin 3 → ℝ) (cadj : ℝ) (R : ℝ) (hR : 0 < R)
       (ℓ : LoopLen_FXC2) (β : ℕ → ℝ) (Δ σs vs : ℝ) (K : ℕ)

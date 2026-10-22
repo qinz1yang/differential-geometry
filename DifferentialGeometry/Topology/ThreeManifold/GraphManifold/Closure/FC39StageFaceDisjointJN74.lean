@@ -1,45 +1,27 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageSharedRemovedJN74
 
-/-!
-# Draft 74, the residual faces are pairwise disjoint and the field g3 `edge_faces` from g4
-
-Lane S-JUNCTIONS (by S-JUNCTIONS4 / S-JUNCTIONS5), G30 (suffix `_JN74`). On any rows without cusp
-pieces:
-
-* `residualSet_disjoint_JN74`: two distinct residual faces are disjoint: zero faces of different
-  pieces (disjoint ranges) or of the same piece (distinct components of the model boundary, closed
-  embedding), new slim ends (disjoint end slices), a zero face and a new end (`hKR`: a point of
-  `∂Z_i ∩ slimSet` is in the relative interior of the slim set, so not in `M₂`, while a new end
-  lies in `M₂`: the input `hNew`, field g6 `⊇`);
-* `edge_faces_of_JN74`: the field g3 `edge_faces` of `JunctionFaceFacts74` from the labelling
-  `horizontal` with whole disks (g2), `∂M₂ = ⋃ residual faces` (g4), the exhaustion
-  `M^edge ∩ ∂M₂ ⊆ ⋃ disks` (EDP05 `edge_edgeSet_frontier_EFE`) and the disjointness.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} {A : SmoothStageGeometry74 W E}
   {D : StageCutChoice74 A}
 
-/-- **Distinct residual faces are disjoint.** -/
 theorem residualSet_disjoint_JN74 [IsEmpty (Fin n)] (R : StageCutRows74 A D)
     (hKR : ∀ i, pieceBoundary (A.zero.piece i) ∩ D.slimSet ⊆
       relInt (regionM1 A.zero A.cusp) D.slimSet)
     (hNew : ∀ e : R.slimPieces.NewEnd, R.slimPieces.endSet e.1 ⊆ D.M₂)
     {Fl Fl' : R.slimPieces.ResidualFace} (hne : Fl ≠ Fl') :
     Disjoint (R.slimPieces.residualSet Fl) (R.slimPieces.residualSet Fl') := by
-  -- a zero face and a new end are disjoint
   have hzn : ∀ (F : NeighbourFace A.zero A.cusp)
       (hF : ∀ e, R.slimPieces.endKind e ≠ some F) (e : R.slimPieces.NewEnd),
       Disjoint (R.slimPieces.residualSet (.inl ⟨F, hF⟩)) (R.slimPieces.residualSet (.inr e)) := by
@@ -61,7 +43,7 @@ theorem residualSet_disjoint_JN74 [IsEmpty (Fin n)] (R : StageCutRows74 A D)
         relInt (regionM1 A.zero A.cusp) D.slimSet).2 hrel
     · exact (IsEmpty.false b).elim
   rcases Fl with ⟨F, hF⟩ | e <;> rcases Fl' with ⟨F', hF'⟩ | e'
-  · -- zero / zero
+  ·
     rcases F with ⟨i, Fm⟩ | ⟨b, -⟩
     · rcases F' with ⟨i', Fm'⟩ | ⟨b, -⟩
       · refine disjoint_left.2 fun x hx hx' => ?_
@@ -88,7 +70,6 @@ namespace StageCutRows74
 
 variable (R : StageCutRows74 A D)
 
-/-- **g3 `edge_faces` from g4, g2, the exhaustion by disks and the disjointness.** -/
 theorem edge_faces_of_JN74 (horizontal : R.edge.EdgeEnd → R.slimPieces.ResidualFace)
     (horizontal_disk : ∀ e, R.edge.disk e.1 ⊆ R.slimPieces.residualSet (horizontal e))
     (hfr : frontier D.M₂ = R.slimPieces.boundaryM2)
@@ -119,4 +100,4 @@ theorem edge_faces_of_JN74 (horizontal : R.edge.EdgeEnd → R.slimPieces.Residua
 
 end StageCutRows74
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

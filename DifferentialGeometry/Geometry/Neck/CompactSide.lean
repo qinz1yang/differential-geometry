@@ -12,10 +12,10 @@ noncomputable section
 open Set Manifold
 open scoped Manifold ContDiff ENNReal NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Topology.SphereSeparation
 
 universe u
@@ -52,9 +52,6 @@ private theorem SpatialNeck.exists_diffeomorph_center_eq_graph
   rw [hinv]
   have he := hD q 0 (by norm_num)
   simpa only [zero_add, add_zero] using congrArg nk.map he
-
-
-
 
 private theorem SpatialNeck.isConnected_slab
     {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
@@ -247,7 +244,6 @@ private theorem reflection_half_slab
   · rintro ⟨⟨q,t⟩, ht, rfl⟩
     refine ⟨(q,-t), ⟨mem_univ _, by constructor <;> linarith [ht.2.1,ht.2.2]⟩, ?_⟩
     simp only [SpatialNeck.axialReflection_apply, neg_neg]
-
 
 private theorem exists_spatial_neck_compact_side_step_tolerance :
     ∃ eta : ℝ, 0 < eta ∧
@@ -462,7 +458,6 @@ private theorem not_half_slab_avoiding_sequence_in_compact
   apply not_slab_avoiding_sequence_in_compact g hK p neck hp (1 / 2) (by norm_num) hlen
   simpa only [neg_div] using havoid
 
-
 theorem exists_spatial_neck_compact_side_exclusion_tolerance :
     ∃ eta : ℝ, 0 < eta ∧
       ∀ eps : ℝ, eps ≤ eta →
@@ -516,4 +511,4 @@ theorem exists_spatial_neck_first_half_slab_return_in_compact :
   intro k l hkl hlj hl
   exact Nat.find_min hreturn hlj ⟨k, hkl, hl⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

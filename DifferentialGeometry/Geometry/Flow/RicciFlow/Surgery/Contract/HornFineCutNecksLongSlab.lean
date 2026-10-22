@@ -11,10 +11,10 @@ noncomputable section
 
 open Set Filter
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff ENNReal Topology NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 
 universe u
 
@@ -113,9 +113,9 @@ theorem TerminalLimitMetric.exists_normalizedNeck_of_eventually_strongNeck
     hfit _ hk (fun n => (hn₀ (n + n₀) (by omega)).some)).exists
   exact ⟨N, hN⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.RetainedCoreHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory
 
 universe u
 
@@ -263,11 +263,11 @@ theorem eventually_strongNeck_of_terminal_window
     (fun τ' B _ hτ' hr hB => H.isKappaNoncollapsed_of_terminalNoncollapsedBefore hend G hG hκ
       (hnc τ ⟨hat, hl.2⟩) τ' B hτ' hr hB)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.RetainedCoreHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.TerminalCorePresentation
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.TerminalCorePresentation
 
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 universe u
 
@@ -402,4 +402,4 @@ theorem exists_fineCutNecks_of_long_terminal_slab :
     (fun y t ht hy => hderivG y t ht (hmono.trans_lt hy)) hphi hpinchG x hR hεc hεc2 hev2
   exact ⟨εc, _, Nf, hNf, le_rfl, le_rfl⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.TerminalCorePresentation
+end DifferentialGeometry.RicciFlow.Surgery.Topology.TerminalCorePresentation

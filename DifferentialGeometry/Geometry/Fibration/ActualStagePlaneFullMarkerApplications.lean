@@ -1,27 +1,12 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStagePlaneFullMarker
 
-/-!
-# GAF03's contributor input from (FM\*) on the enhanced stage planes
-
-Blueprint `master207B.tex`, GAF03 (`large_cloud_affine_marker_locality`, B:5871) fed by GAF04's
-(FM) (B:5896–5970); draft 59 §1.4. For a marked chart `i` of the stage with a threshold-`7` core
-    point
-`p`, `x = π_st𝓔⁰(p)` and the marker line `K = (ker v_i)ᗮ`, `c = K.starProjection x`: every
-contributor `y ∈ S_st` of the window `B̄(y, 80ε⁻¹r(y)) ∩ B(x, 8ε⁻¹r(x)) ≠ ∅` satisfies
-`K.starProjection y = c` and `A.plane y ≤ Kᗮ` — the hypothesis of GAF03 (and of
-`Cfs15StageOutput.locality_of_cloud_C15`) for the radius `r = Σρ ∘ A.rsel x₀`.
-
-* `FirstStagePlanes_PLN.gaf03_input`, `EdgeStagePlanes_PLN.gaf03_input`,
-  `SlimStagePlanes_PLN.gaf03_input`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -34,7 +19,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-- The model metrics of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instMetricNC14_PLNg {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -44,7 +28,6 @@ local instance instMetricNC14_PLNg {X : Type} [MetricSpace X] [ChartedSpace E3 X
       V vs ζ Λz) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instChartedNC14_PLNg {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -54,7 +37,6 @@ local instance instChartedNC14_PLNg {X : Type} [MetricSpace X] [ChartedSpace E3 
       V vs ζ Λz) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instMetricCC14_PLNg {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -72,8 +54,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
 
-/-- **GAF03's input at the first stage** (marker line of a circle chart `i`,
-`c = K.starProjection x`). -/
 theorem FirstStagePlanes_PLN.gaf03_input
     {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz} {Γ sg eg : ℝ} (A : FirstStagePlanes_PLN P Γ sg eg) (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
@@ -115,7 +95,6 @@ theorem FirstStagePlanes_PLN.gaf03_input
     rw [hcutp, mul_one]
   exact markerLine_input_PLN _ _ (hvy.trans hvx.symm) hpl
 
-/-- **GAF03's input at the edge stage** (marker line of an edge chart `i`). -/
 theorem EdgeStagePlanes_PLN.gaf03_input
     {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz} {Γ sg eg : ℝ} (A : EdgeStagePlanes_PLN P Γ sg eg) (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
@@ -159,7 +138,6 @@ theorem EdgeStagePlanes_PLN.gaf03_input
     rw [hcutp, mul_one]
   exact markerLine_input_PLN _ _ (hvy.trans hvx.symm) hpl
 
-/-- **GAF03's input at the slim stage** (marker line of a slim chart `i`). -/
 theorem SlimStagePlanes_PLN.gaf03_input
     {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz} {Γ sg eg : ℝ} (A : SlimStagePlanes_PLN P Γ sg eg) (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)

@@ -4,41 +4,22 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Kappa.KappaFin
 
 set_option autoImplicit false
 
-/-!
-# S-CH11-SMALLVOL5 G3（端到端）：retention 端到端的 `hsmallScale` 在 P6 种子路径上被 discharge（`_C11V5`）
-
-FINEPACK `nonempty_pre841Data_of_retention_C11Q6` / `exists_pre841Data_of_retention_C11Q6` 的变体：
-* `hκ' / hsmallScale`（全种子 Q3 小尺度前提）**消去**，换成 KDATA 同款数据 binder
-  `hP3 / hprof / hacc₀`（`hacc₀ : N.params.modelAccuracy ≤ epsilon0_C11V5 …`，GAP-2 量词次序同 KDATA）；
-  `hsmallSeed` 在证明里由 `hsmallSeed_of_wideScaledSupply_C11V5` ∘
-  `localKappaWideScaled_of_reducedVolumeScaled_C11Q4b hK5`（`hK5` 是证明里已有的 K5）给出；
-* 多两个 P6 种子 binder：`hnrDoubling`（lead 裁定的显式前提，
-  `∃ C T₀, ∀ τ ≥ T₀, nr(3τ/4) ≤ C·nr τ`）与 `hRle`（P6SEL `selection_of_bad_sequence_P6X` 输出的
-  `R n ≤ (neckRadius(Tn n)²)⁻¹`，`Tn = t`；`hradii` 在原 binder 里就是 P6SEL 的
-  `r n/200·√(R n) → ∞`）；
-  种子尺度 `∀ w ∈ [t − r²/2, t], nr w ≤ r` 经 `seedScale_of_doubling_C11Q4b` 最终成立。
-证明链 = FINEPACK 的 K3 → K4 scaled → K5 → P6B（`hloc`）→ late window，最后一步换成
-`nonempty_pre841Data_of_localKappa_seedScale_C11V5`（G3）。
--/
-
 noncomputable section
 
 open Set Filter DifferentialGeometry MeasureTheory
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open GC.GeneralFlow
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery
 open scoped Manifold ContDiff ENNReal NNReal Topology
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- **retention 端到端（种子尺度版）**：`hsmallScale` 消去；只剩 KDATA 同款 `hP3 / hprof / hacc₀`
-与 P6 种子前提 `hnrDoubling / hRle`。 -/
 theorem nonempty_pre841Data_of_retention_seedScale_C11V5 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     (N : Pre841NativeData_C11K (fun n => (F.tower.history n).toHistory))
     (rad Df εf cap : ℕ → ℝ) (mf : ℕ → ℕ) (hrad : ∀ m, 0 < rad m)
     (hnr1 : ∀ s, 0 ≤ s → N.params.neckRadius s ≤ 1)
@@ -149,10 +130,8 @@ theorem nonempty_pre841Data_of_retention_seedScale_C11V5 {P : OrientedThreeStage
     (N.comp ind) t p r hlate htime hsmall hvol aSeed haT hclock seedTrace s hst y R hR hradii hwin
     hdist N.radius_antitone (fun τ hτ => N.params.neckRadius_pos τ hτ) hnrDoubling hRle
 
-/-- **κ 线端到端（R1，`∀ P g`，种子尺度版）**：`exists_pre841Data_of_retention_C11Q6` 的变体，
-`hsmallScale` 消去（`hP3 / hprof / hacc₀` + P6 种子前提 `hnrDoubling / hRle`）。 -/
 theorem exists_pre841Data_of_retention_seedScale_C11V5 (P : OrientedThreeStage.{u}) (g : P.Metric) :
-    ∃ (F : GC.Interface.RawSurgery P g)
+    ∃ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
       (N : Pre841NativeData_C11K (fun n => (F.tower.history n).toHistory)),
       ∀ {A : ℝ}, 0 < A → CollarWindowSupply_C11E.{u} N.params →
       ModelConstraintsSupply_C11E N.params εProf_C11E.{u} →
@@ -211,4 +190,4 @@ theorem exists_pre841Data_of_retention_seedScale_C11V5 (P : OrientedThreeStage.{
     hdomE hdomU hA hP3 hprof hacc₀ ind t p r hlate htime hsmall hvol aSeed haT hclock seedTrace s
     hst y R hR hradii hwin hdist hnrDoubling hRle
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

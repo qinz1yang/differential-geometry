@@ -8,7 +8,7 @@ universe u
 open Bundle Manifold Set Filter
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeModel ∞ M] [T2Space M] [CompactSpace M]
@@ -54,9 +54,9 @@ theorem positiveFreeContractibleClass_natural_of_integralHomologyMap
   rw [hcomp, FreeHomotopyClass.map_comp,
     positiveFreeLoopClass_natural_of_integralHomologyMap oM oN f hf]
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+namespace DifferentialGeometry.RicciFlow.Extinction.Width
 
 open Surgery.Topology
 
@@ -84,4 +84,4 @@ theorem canonicalWidth_le_liminf_of_integralHomologyMap
       positiveFreeContractibleClass_natural_of_integralHomologyMap oM oN f hdegree)
     hlip
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+end DifferentialGeometry.RicciFlow.Extinction.Width

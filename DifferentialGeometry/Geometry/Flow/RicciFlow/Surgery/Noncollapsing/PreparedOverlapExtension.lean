@@ -2,46 +2,22 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.Prepar
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.AffineHistoryParabolicBall
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreHistoryRestriction
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.SpatialWitnessTransport
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.PreparedDistanceData
-
-/-!
-# S-CH11-FIX12 patched-at-path `PreparedOverlapExtension`
-
-来源：donor `PreparedOverlapExtension.lean`（Jui-Hui `chapter11-astra` @ `a73e4bdbfd`）。
-donor 文本在本树 elaboration 失败；本文件只有 elaboration 层面修补（no statement / definition /
-proof idea altered；不加 `set_option`）。patched-at-path：下游 `PreparedOverlapClosedBirth` 对它做
-`open private … from` 原路径，故不做 PortC11P + shim（原路径文本 = 本文件）：
-* 3 处 `htopK`（`(tK : ℝ) < Kplus.horizon`，`tK : Icc 0 Kplus.horizon`）里的 `rw [hKhor]`：motive
-  不 type correct（`tK` 的类型含 `Kplus.horizon`）→ 先在 `L.horizon + a` 上证 `h2`，再
-  `h2.trans_eq hKhor.symm`；
-* `hT` guard 里的 `have ht := T.property.2; rw [hJhor] at ht`（`ht : ↑T ≤ J.horizon`，
-  `T : Icc 0 J.horizon`，同样 motive 不 type correct）→ 直接
-  `linarith [T.property.2.trans_eq hJhor]`；
-* `hinit`：`simpa only [stageIndex_last] using hi` 进不了 `HEq` 的依赖位 → 先
-  `rw [Aold.stageIndex_last] at hi` 再 `exact hi`（同 FIX6 坑 (x)）；
-* `hreach`：`add_le_add_right hKB.le c`（本树左右约定相反）→ `add_le_add hKB.le le_rfl`；
-* `hzeroK`：`simpa only [hz] using hZero …` 进不了 `∀ y : (Kplus.stage _).Carrier` 的依赖位 →
-  `rw [hz]; exact hZero …`；
-* 陈述里只出现、证明不引用的 binder（`IV` 等）加 `_` 前缀（unusedVariables；binder 名不改变陈述）。
--/
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.PreparedDistanceDataPortC11P
 
 set_option autoImplicit false
 noncomputable section
-open Set DifferentialGeometry DifferentialGeometry.PDE.RicciFlow
+open Set DifferentialGeometry DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff NNReal
-namespace GC.GeneralFlow
+namespace DifferentialGeometry.RicciFlow.Surgery
 universe u
 
 open private overlapCastPoint overlapCastPoint_heq overlap_scalar_eq
   overlap_spatialWitness_transport from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.SpatialWitnessTransport
 
-/-- The native estimate packet supplies a physical spatial witness at a strictly
-regular time. Both the active stage birth and the history horizon are strict;
-the event-slab upper bound follows from the actual active-stage domain. -/
 theorem NativeEstimates.exists_spatialCanonicalWitness_of_strict_birth
     {K : RetainedCoreHistory.{u}}
     {ε C1 C2 C1s C2s qcan qs τmin : ℝ} {Ctime Cgrad : ℝ≥0}
@@ -68,10 +44,6 @@ theorem NativeEstimates.exists_spatialCanonicalWitness_of_strict_birth
     rw [ObservedHistory.stageMetric_castSucc_apply] at hx ⊢
     exact (hEst.1 i).2.2.2 x t ⟨hbirth, hdom.2⟩ hx
 
-/-- A buffered actual observation receives the old native spatial estimate
-through two affine views of the SAME tail L. The observation endpoint is
-allowed, because the longer histories extend strictly beyond it. The query
-must lie strictly beyond b and the source active-stage birth. -/
 theorem exists_spatialCanonicalWitness_on_buffered_same_tail_observation
     {L Kplus J : RetainedCoreHistory.{u}} {a b : ℝ} {offsetK offsetJ : ℕ}
     (AK : AffineEventPrefix L Kplus a offsetK (Fin.last L.eventCount))
@@ -157,10 +129,6 @@ theorem exists_spatialCanonicalWitness_on_buffered_same_tail_observation
     hstageOJ.symm hmetricOJ.symm hxOJ.symm WJ hWJ
   exact ⟨WO, hWO⟩
 
-
-/-- A concrete ready-class continuation: one fine native L, its original
-old-native join, and one attachment of the SAME L to the full history. It
-retains actual class certificates and records for the analytic receivers. -/
 private theorem exists_ready_two_overlap_geometric_extension_with_native_certificate
     (certificate : RetainedCoreHistory.{u} → Prop)
     (fixed : StaticCapScaffold) (recenter ε : ℝ) (hε : 0 < ε)
@@ -496,7 +464,6 @@ private theorem exists_ready_two_overlap_geometric_extension_with_native_certifi
       (AJ.sliceMetric_shift_heq hJhor hfinalJ t).trans
         (AK.sliceMetric_shift_heq hKhor hfinalKplus t).symm⟩
 
-/-- Compatibility projection of the same generic native construction. -/
 private theorem exists_ready_two_overlap_geometric_extension
     (fixed : StaticCapScaffold) (recenter ε : ℝ) (hε : 0 < ε)
     (P : OrientedThreeStage.{u}) (g : P.Metric)
@@ -667,7 +634,6 @@ private theorem exists_ready_two_overlap_geometric_extension
     nativeProjectionfield14, nativeProjectionfield15, nativeProjectionfield16, ?_⟩
   exact nativeProjectionh17.2
 
-/-- The same native construction retaining the actual event distance certificate. -/
 private theorem exists_ready_two_overlap_geometric_extension_with_distance_scalars
     (Cdist : ℝ≥0)
     (fixed : StaticCapScaffold) (recenter ε : ℝ) (hε : 0 < ε)
@@ -821,9 +787,6 @@ private theorem exists_ready_two_overlap_geometric_extension_with_distance_scala
     c offset Aold hHhor hKB Bfuture hBfuture pNew δNew ρNew κNew r hfixedNew hrcNew hδNew hρNew
     hκNew hr hcapNew newNoncollapse
 
-/-- Extend the previous native class once, then attach its SAME fine tail to
-the full history. The old analytic coefficient and thresholds are preserved;
-the new class and full-history coefficient precede the fine request. -/
 theorem exists_prepared_two_overlap_extension
     (fixed : StaticCapScaffold) (recenter : ℝ)
     (prepareClass :
@@ -1163,12 +1126,6 @@ theorem exists_prepared_two_overlap_extension
     AK AJ hKhor hJhor hfinalKplus hfinalJ hestKplus T hbuffer
     ⟨(T : ℝ), T.property.1, le_rfl⟩ (H.time_le_horizon.trans_lt hHT) hbirth x hx
 
-
-/-- The same physical query receives either the regular native estimate or
-its paid nonzero-birth witness. The strict observation buffer permits the
-closed observation endpoint; the strict tail seam makes a native birth
-nonzero. Whole spatial witnesses and their neck charts are transported by
-actual metric identities and enlarged to one common pair of constants. -/
 theorem exists_spatialCanonicalWitness_on_buffered_same_tail_observation_with_birth
     {L Kplus J : RetainedCoreHistory.{u}} {a b : ℝ} {offsetK offsetJ : ℕ}
     (AK : AffineEventPrefix L Kplus a offsetK (Fin.last L.eventCount))
@@ -1291,12 +1248,6 @@ theorem exists_spatialCanonicalWitness_on_buffered_same_tail_observation_with_bi
     hstageOJ.symm hmetricOJ.symm hxOJ.symm WJ hWJ
   exact ⟨WO, hWO⟩
 
-
-/-- The same physical query is controlled from the closed tail seam through
-any strictly buffered observation endpoint. At a native stage-zero birth, the
-retained bound from the actual original marked metric makes a Qall-high point
-impossible. All other queries retain the same native or paid birth witness,
-with its neck chart, through the actual affine and restriction metrics. -/
 theorem exists_spatialCanonicalWitness_on_buffered_same_tail_observation_with_closed_seam
     {L Kplus J : RetainedCoreHistory.{u}} {a b : ℝ} {offsetK offsetJ : ℕ}
     (AK : AffineEventPrefix L Kplus a offsetK (Fin.last L.eventCount))
@@ -1429,4 +1380,4 @@ theorem exists_spatialCanonicalWitness_on_buffered_same_tail_observation_with_cl
     hstageOJ.symm hmetricOJ.symm hxOJ.symm WJ hWJ
   exact ⟨WO, hWO⟩
 
-end GC.GeneralFlow
+end DifferentialGeometry.RicciFlow.Surgery

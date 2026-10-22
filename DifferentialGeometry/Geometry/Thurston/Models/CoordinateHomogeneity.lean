@@ -5,7 +5,7 @@ noncomputable section
 open Bundle Manifold DifferentialGeometry
 open scoped Manifold ContDiff
 
-namespace GC.Geometry
+namespace DifferentialGeometry.Geometry
 
 private abbrev proj (i : Fin 3) : ModelCoordinates →L[ℝ] ℝ :=
   PiLp.proj 2 (fun _ : Fin 3 => ℝ) i
@@ -95,4 +95,4 @@ theorem coordinateModelMetric_locallyHomogeneous (k : CoordinateModel) :
     LocallyHomogeneousMetric (coordinateModelMetric k) :=
   (coordinateModelMetric_homogeneous k).locallyHomogeneous
 
-end GC.Geometry
+end DifferentialGeometry.Geometry

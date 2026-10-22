@@ -1,7 +1,6 @@
 import DifferentialGeometry.Analysis.Calculus.Compactness.CountableFiniteJet.Indexed
 import DifferentialGeometry.Analysis.Calculus.MapConvergence.Derivative
 
-
 set_option autoImplicit false
 noncomputable section
 open Filter Topology Set

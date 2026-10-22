@@ -1,12 +1,6 @@
 import DifferentialGeometry.Geometry.Exponential.Flat.RotationNormalizerAxis
 import Mathlib.Data.Set.Card
 
-/-!
-Every actual nonidentity point rotation of a free oriented lattice deck group has exactly
-two unit fixed vectors. They are the normalized screw axis and its negative. The finite
-actual point group therefore has a finite pole set, with no cardinality premise.
--/
-
 set_option autoImplicit false
 
 noncomputable section

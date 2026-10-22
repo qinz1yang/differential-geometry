@@ -52,7 +52,6 @@ structure SmoothGeodesicRepresentative
   agrees : Set.EqOn curve c.curve (Set.Icc 0 c.length)
   geodesicOn : IsGeodesicOn (I := I) g curve (Set.Icc 0 c.length)
 
-
 structure SmoothGeodesicNeighborhoodExtension
     {g : SmoothRiemannianMetric I M} {p q : M}
     (c : RealizedMinimizingConnector (I := I) g p q) where
@@ -65,7 +64,6 @@ structure SmoothGeodesicNeighborhoodExtension
     (Set.Ioo (-margin) (c.length + margin))
   agrees : Set.EqOn curve c.curve (Set.Icc 0 c.length)
 
-
 def SmoothGeodesicRepresentative.toSmoothRepresentative
     {g : SmoothRiemannianMetric I M} {p q : M}
     {c : RealizedMinimizingConnector (I := I) g p q}
@@ -73,7 +71,6 @@ def SmoothGeodesicRepresentative.toSmoothRepresentative
   curve := r.curve
   smooth := r.smooth
   agrees := r.agrees
-
 
 def SmoothGeodesicNeighborhoodExtension.toSmoothNeighborhoodExtension
     {g : SmoothRiemannianMetric I M} {p q : M}

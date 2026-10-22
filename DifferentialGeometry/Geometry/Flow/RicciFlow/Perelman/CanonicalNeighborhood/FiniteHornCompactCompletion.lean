@@ -5,9 +5,9 @@ noncomputable section
 open Manifold Set
 open scoped Topology Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor0SBundle
 
@@ -146,7 +146,6 @@ theorem auxiliary_sectional_nonnegative_of_distance_add
     fin_cases i <;> rfl
   simpa only [zero_mul, metricRm04StandardAt_apply, hslots] using H.nonnegative z (mem_univ z) v w
 
-
 theorem finiteHorn_compact_complete_metric_of_endRay_dist_lt_sum
     (g : SmoothRiemannianMetric I3 W) (H : FiniteHorn g)
     (hsave : ∀ a b : EndRay H.endpoint,
@@ -263,5 +262,4 @@ theorem finiteHorn_compact_complete_metric_of_endRay_dist_lt_sum
   refine ⟨hdist.trans (edist_eq_ofReal_dist g H x y), hpointTrap x hx y hy, ?_⟩
   simpa only [H.edist_eq_ofReal_dist] using htrap x hx y hy
 
-
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

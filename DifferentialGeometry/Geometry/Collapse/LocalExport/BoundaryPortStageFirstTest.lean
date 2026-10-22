@@ -41,24 +41,13 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeight
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryWholeSupportCount
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryReplacementStrictBCF2K
 
-/-!
-# Boundary port (lane B-PORT-A): ActualStageFirstTest (circle-stage closure)
-
-GENERATED from `DifferentialGeometry/Geometry/Fibration/ActualStageFirstTest.lean` by
-`build-logs/scratch/B-PORT-A/gen_circle.py` (engine `portlib2.py`); do
-not edit by hand, re-run the script. Closed family → boundary family (`LocalPacketsOnB` /
-`LocalPacketsOnBF`, complete σ-compact carrier, regional `…On` families, ACTIVE edge `edgeB`); every
-ported declaration `x` ↦ `x_BAUGP` (namespaced `T.m` ↦ `TOn.m_BAUGP`). Substitution table and
-failure points: `build-logs/resume/state-B-PORT-A.md`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -86,19 +75,16 @@ variable (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s'
     V vs U₁ U₂ Ue₁ Ue₂)
   (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂)
 
-/-- The first stage cloud is the `𝓔⁰`-image of FC04's core (`π₁ = id`). -/
 theorem gafCloud_zero_GAF4_BAUGP : gafCloud_BAUGP L Z 0 = cgpGlobalMap_BAUGP L Z '' fc04Set_BAUGP L
     Z 7 := by
   change cgpProjMap_BAUGP L Z Finset.univ '' fc04Set_BAUGP L Z 7 = _
   exact congrArg (fun f => f '' fc04Set_BAUGP L Z 7) (cgpProjMap_univ_GAF_BAUGP L Z)
 
-/-- The enlarged first stage cloud is the `𝓔⁰`-image of FC04's enlargement. -/
 theorem gafCloudEnlarged_zero_GAF4_BAUGP :
     gafCloudEnlarged_BAUGP L Z 0 = cgpGlobalMap_BAUGP L Z '' fc04Set_BAUGP L Z 8 := by
   change cgpProjMap_BAUGP L Z Finset.univ '' fc04Set_BAUGP L Z 8 = _
   exact congrArg (fun f => f '' fc04Set_BAUGP L Z 8) (cgpProjMap_univ_GAF_BAUGP L Z)
 
-/-- The first stage target is the whole block space. -/
 theorem gafStageQ_zero_GAF4_BAUGP : gafStageQ_BAUGP L Z 0 = ⊤ := by
   classical
   apply top_unique
@@ -107,10 +93,6 @@ theorem gafStageQ_zero_GAF4_BAUGP : gafStageQ_BAUGP L Z 0 = ⊤ := by
   change blockRestrict Finset.univ v = v
   exact congrFun (congrArg DFunLike.coe blockRestrict_univ) v
 
-/-- **TCP06's clauses in the stage form.** Dimension `2` and the (CS) test at FC04's exact radius
-`scaleRadius Σ` over `S₁ = 𝓔⁰(A₁)` give, at stage `0`: dimension `gafStageDim 0`, planes inside
-`gafStageQ_BAUGP 0`, and the (CS) test at radius `Σρ(sel x)` for every selection of preimages over
-`S̃₁`. -/
 theorem fc27_first_of_tcp06_GAF4_BAUGP
     (plane : BlockSpace (fun _ : CGPTag_BAUGP L Z => ℝ²) →
       Submodule ℝ (BlockSpace (fun _ : CGPTag_BAUGP L Z => ℝ²))) {sg Γ : ℝ} (hsg : 0 ≤ sg)
@@ -147,7 +129,6 @@ theorem fc27_first_of_tcp06_GAF4_BAUGP
 
 end Model
 
-/-- The model metrics of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instMetricNC14_GAF4f_BAUGP {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompleteSpace X] [SigmaCompactSpace X] {g : SmoothRiemannianMetric
         𝓘(ℝ, E3) X}
@@ -158,7 +139,6 @@ local instance instMetricNC14_GAF4f_BAUGP {X : Type} [MetricSpace X] [ChartedSpa
         ζ Λz U₁ U₂ Ue₁ Ue₂) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instChartedNC14_GAF4f_BAUGP {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompleteSpace X] [SigmaCompactSpace X] {g : SmoothRiemannianMetric
         𝓘(ℝ, E3) X}
@@ -169,7 +149,6 @@ local instance instChartedNC14_GAF4f_BAUGP {X : Type} [MetricSpace X] [ChartedSp
         ζ Λz U₁ U₂ Ue₁ Ue₂) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instMetricCC14_GAF4f_BAUGP {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompleteSpace X] [SigmaCompactSpace X] {g : SmoothRiemannianMetric
         𝓘(ℝ, E3) X}
@@ -179,6 +158,5 @@ local instance instMetricCC14_GAF4f_BAUGP {X : Type} [MetricSpace X] [ChartedSpa
     (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         ζ Λz U₁ U₂ Ue₁ Ue₂) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
-
 
 end DifferentialGeometry.Geometry.Collapse

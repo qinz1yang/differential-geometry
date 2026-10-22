@@ -9,12 +9,12 @@ noncomputable section
 open Bundle Manifold Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery
+namespace DifferentialGeometry.RicciFlow.Surgery
 
 universe u
 
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Extinction.Families
 open DifferentialGeometry.Topology (ClosedOrientedManifold)
 
 def HasControlledExtinctionWithin (M : ClosedOrientedManifold.{u} 3)
@@ -162,6 +162,6 @@ theorem exists_poincare_controlled_extinction_of_retainedCoreTower_uniformRecord
     (fun b hb i q => T.poincareStandardDiscarded_toObservationTower hctrl b hb i q)
     h
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery
+end DifferentialGeometry.RicciFlow.Surgery
 
 end

@@ -3,24 +3,15 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6TraceProtect
 
 set_option autoImplicit false
 
-/-!
-# CX-SPINE G25：actual suffix 的出生标量界排除 trace 失效
-
-不存在完整 trace 时，公开 cap capture 给一个实际 suffix 及其固定内区出生点。
-同一 record 的 scale/2 下界与该 suffix 的出生标量≤2M 矛盾。
-此处不要求失效 event 已被 suffix 穿越；出生标量仍须由消费端实际支付。
--/
-
 noncomputable section
 
 open Set DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- 同一 records 的 scale gap 与所有实际 suffix 的出生标量界生产完整 trace。 -/
 theorem exists_trace_of_cap_scale_and_birth_bounds_CXSP :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
       ∀ {H : ObservedHistory.{u}} {params : CutoffParameters}
@@ -50,4 +41,4 @@ theorem exists_trace_of_cap_scale_and_birth_bounds_CXSP :
     (hnorm.trans_lt hrad)
   linarith [hscale j hf hl b]
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

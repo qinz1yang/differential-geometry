@@ -11,10 +11,10 @@ noncomputable section
 open Set Function TopologicalSpace Manifold MeasureTheory Filter
 open DifferentialGeometry DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Topology.ThreeManifold.Surgery DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Manifold DifferentialGeometry.PDE.RicciFlow.StandardCap
+open DifferentialGeometry.Manifold DifferentialGeometry.RicciFlow.StandardCap
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff ENNReal Topology
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u v
 private instance : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
 attribute [local instance] threeBallChartedSpace threeBall_isManifold
@@ -28,7 +28,6 @@ private theorem tube_system_eq_of_trace_heq
   cases hN
   cases eq_of_heq h
   rfl
-
 
 private local instance terminalRegularOpen_sigmaCompactSpace
     {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s) :
@@ -330,7 +329,6 @@ theorem exists_uniform_metricCutCapEvent_volume_debit_with_recenter_data :
   rw [← P.ofSmoothOrientation_smoothOrientation]
   exact hmake P.smoothOrientation
 
-
 theorem exists_uniform_metricCutCapEvent_volume_debit_with_cap_precision :
     ∃ (c : ℝ) (hc : 4 ≤ c), ∃ C : ℕ → ℝ, (∀ j, 0 < C j) ∧
       ∃ (A : ℝ) (hA : 0 < A), 2 * A < 1 / 2 ∧
@@ -559,4 +557,4 @@ theorem exists_uniform_metricCutCapEvent_volume_debit :
   exact ⟨oQ, oRet, oDisc, B, aCap, hboundary, E, hDisc, hCap, htrace, htubes, hG, hL,
     hOld, hBoundary, hpin, hfloor, hvolume, hrec, d, hmap, hside, w, hOutput, hw⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

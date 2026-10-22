@@ -1,27 +1,6 @@
 import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Hypersurface.FibreRoot
 import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Hypersurface.FibreApproximation
 
-/-!
-# Smooth replacement of a compact two-sided `C^k` hypersurface (W-SUB, T)
-
-Blueprint LFR47 (`master207A.tex:28975`; "choose a compatible smooth structure on the compact
-`C^{m-1}` base", A:28994), design risk R7, external review of the finite soul §8, disposition D8
-(weak output). Input: a compact `C^n` manifold `S` (`1 ≤ n`, `n = k - 1` for a `C^k`
-hypersurface) and a two-sided `C^n` tube `Φ : S × (-ε, ε) → M` into a smooth boundaryless manifold
-of dimension `d + 1` (a `PartialDiffeomorph`, e.g. the calibrated normal tube of the soul).
-
-`exists_smooth_hypersurface_two_sided`: for every `0 < δ ≤ ε` there is a compact smooth embedded
-slice `Ŝ ⊆ Φ (S × (-δ, δ))` of `M` with a `C^n` diffeomorphism `β : Ŝ ≃ S` given by the normal
-projection `x ↦ (Φ.symm x).1`; `Ŝ` is the graph `s ↦ Φ (s, h s)` of a `C^n` function with
-`|h| < δ`.
-
-Route (review §8): the defining function `g = (Φ.symm ·).2` (the signed normal height) is
-approximated by a globally smooth `f` with `|f - g| < η` and `f - g` `η`-Lipschitz along the fibres
-on the compact buffer `Φ (S × [-δ/2, δ/2])` (A, `exists_smooth_approx_fibre_lipschitz`), with
-`η = min (δ/4) (1/2)`; then `f` has fibre slope `≥ 1 - η > 0` and opposite signs at the heights
-`∓δ/4`, and the fibre-root kernel K2 (`exists_fibreRoot_hypersurface`) applies on `Φ (S × (-δ/2, δ/2))`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -33,7 +12,6 @@ namespace DifferentialGeometry.Topology.Manifold.SmoothHypersurface
 
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Topology
 
-/-- A two-point slope bound `c (v - u) ≤ F v - F u` on an open set bounds the derivative below. -/
 theorem le_deriv_of_slope_le {F : ℝ → ℝ} {s : Set ℝ} (hs : IsOpen s) {c : ℝ}
     (hslope : ∀ u ∈ s, ∀ v ∈ s, u ≤ v → c * (v - u) ≤ F v - F u) {t : ℝ} (ht : t ∈ s)
     (hd : DifferentiableAt ℝ F t) : c ≤ deriv F t := by
@@ -55,7 +33,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {HS : Type*} [TopologicalSpace HS] {IS : ModelWithCorners ℝ ES HS} [IS.Boundaryless]
   {S : Type*} [TopologicalSpace S] [ChartedSpace HS S] [CompactSpace S]
 
-/-- **T: smooth replacement of a compact two-sided `C^k` hypersurface.** -/
 theorem exists_smooth_hypersurface_two_sided {d : ℕ} (hdim : Module.finrank ℝ E = d + 1)
     {n : ℕ} (hn : 1 ≤ n)
     (Φ : PartialDiffeomorph (IS.prod 𝓘(ℝ, ℝ)) I (S × ℝ) M n) {ε δ : ℝ} (hδ : 0 < δ)
@@ -75,7 +52,6 @@ theorem exists_smooth_hypersurface_two_sided {d : ℕ} (hdim : Module.finrank �
   have hIoo : Ioo (-a) a ⊆ Ioo (-ε) ε := Ioo_subset_Ioo (by linarith) (by linarith)
   have hIcc : Icc (-a) a ⊆ Ioo (-ε) ε := Icc_subset_Ioo (by linarith) (by linarith)
   have hmem : ∀ s, ∀ t ∈ Ioo (-ε) ε, (s, t) ∈ Φ.source := fun s t ht => hsrc ⟨mem_univ _, ht⟩
-  -- the defining function: the normal height
   let g : M → ℝ := fun x => (Φ.symm x).2
   have hg : ContMDiffOn I 𝓘(ℝ, ℝ) 1 g Φ.target :=
     contMDiff_snd.comp_contMDiffOn (Φ.contMDiffOn_invFun.of_le hn1)
@@ -88,7 +64,6 @@ theorem exists_smooth_hypersurface_two_sided {d : ℕ} (hdim : Module.finrank �
     (Φ.contMDiffOn_toFun.of_le hn1).mono hsrc
   obtain ⟨f, hf, hf0, hf1⟩ := exists_smooth_approx_fibre_lipschitz Φ.open_target hg
     (a := a) (by linarith) hΦ1 (fun s t ht => Φ.map_source (hmem s t (hIcc ht))) hηpos
-  -- fibre slope and end signs
   have hfΦ : ContMDiffOn (IS.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) 1 (fun p => f (Φ p)) (univ ×ˢ Ioo (-ε) ε) :=
     (hf.of_le (by exact_mod_cast le_top)).comp_contMDiffOn hΦ1
   have hderiv : ∀ s, ∀ t ∈ Ioo (-a) a, 0 < deriv (fun τ => f (Φ (s, τ))) t := by

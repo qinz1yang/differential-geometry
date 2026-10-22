@@ -7,28 +7,6 @@ import DifferentialGeometry.Geometry.Exponential.FiniteMetric.SmoothAgreement
 import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
 import DifferentialGeometry.Geometry.Curve.Reparametrization
 
-/-!
-# Parallel normal frame along an actual corner ray (O-X124 G1)
-
-For the common original pole family of `exists_boundary_common_pole_initial_frame` (a boundary
-pole `p`, its complete chart extension metric `G` and the actual rays in the true interior `U`
-for the original metric `k = boundaryInteriorAtlasMetric g`), the chart geodesic through the pole
-carries a `G`-parallel orthonormal normal frame starting at any prescribed `G`-orthonormal family
-`e` normal to the initial velocity. Through the audited local isometry bridge
-`originalCorner_extension_normal_frame` it pulls back to a `k`-parallel orthonormal frame along
-the actual phase curve `r ↦ boundaryPhasePoint k σ v r`, normal to its unit velocity, on the
-chart part `r ∈ (-a, L - a)` of its life (phase time; the pole is at `r = -a`).
-
-* `boundaryPoleFlowFamily_complete_OX124`: the chart geodesic of a complete `G` is defined and
-  smooth for all times, a geodesic everywhere, with initial velocity `v` and constant speed.
-* `exists_pole_parallel_normal_frame_of_basis_OX124`: a `G`-parallel orthonormal normal frame along
-  a unit-speed `G`-geodesic with prescribed initial value `e` (Codex draft V7 with `e` given).
-* `originalCorner_pole_frame_of_basis_OX124`: the revised Codex draft V12 (compile error at its
-  line 171 fixed), with the frame aligned to `e` at the pole and given as the pullback of the
-  `G`-frame.
-* `exists_boundary_corner_ray_pole_frame_OX124`: the binding on the actual common pole data.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -49,7 +27,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace in
-/-- A complete metric on the model space has its whole geodesic flow domain. -/
 theorem geodesicFlowDomain_univ_of_complete_OX124
     (G : SmoothRiemannianMetric 𝓘(ℝ, E) E) (hcomplete : RiemannianMetricComplete G) :
     G.geodesicFlowDomain = univ := by
@@ -67,8 +44,6 @@ theorem geodesicFlowDomain_univ_of_complete_OX124
   exact Bundle.ContMDiffRiemannianMetric.geodesicFlowDomain_eq_univ_of_isMetricNorm G
     (isMetricNorm_of_riemannianBundle (I := 𝓘(ℝ, E)) G)
 
-/-- The chart geodesic of a complete metric: defined and smooth for all times, a geodesic
-everywhere, initial point `y`, initial velocity `v`, constant squared speed. -/
 theorem boundaryPoleFlowFamily_complete_OX124
     (G : SmoothRiemannianMetric 𝓘(ℝ, E) E) (hcomplete : RiemannianMetricComplete G)
     (y v : E) :
@@ -115,8 +90,6 @@ section Frame
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {ι : Type*} [DecidableEq ι]
 
-/-- A unit-speed geodesic of a metric on the model space carries, on `[0, L]`, a parallel
-orthonormal frame normal to its velocity with a prescribed orthonormal normal initial value. -/
 theorem exists_pole_parallel_normal_frame_of_basis_OX124
     (G : SmoothRiemannianMetric 𝓘(ℝ, E) E) (τ : ℝ → E) (L : ℝ)
     (hL : 0 < L) (hτ : ContMDiff 𝓘(ℝ, ℝ) (𝓘(ℝ, E)) ∞ τ)
@@ -184,10 +157,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 private theorem cornerRayFrame_infty_ne_zero : (∞ : WithTop ℕ∞) ≠ 0 := by simp
 
-/-- Revised Codex draft V12: a chart ray in the original corner interior whose chart image is a
-unit-speed geodesic of the extension metric inherits the extension's parallel orthonormal normal
-frame started at a prescribed `e`, through the audited local isometry bridge. The frame along
-the actual curve is the pullback of the extension frame `Z` by `Φ.symm`, and `Z i 0 = e i`. -/
 theorem originalCorner_pole_frame_of_basis_OX124
     (g : SmoothRiemannianMetric I M) (p : M)
     (G : SmoothRiemannianMetric 𝓘(ℝ, E) E) (O : Opens E)
@@ -413,11 +382,6 @@ private theorem cornerRayBinding_transfer_frame
       ((congrArg (fun w : E => k.inner (c r) (F i r) w) hvel).symm)).trans
         (hperp r hr i)
 
-/-- The common original pole family of `exists_boundary_common_pole_initial_frame` with, for every
-unit inward velocity `v` and every `G`-orthonormal family `e` normal to `v`, the `k`-parallel
-orthonormal normal frame along the actual phase curve `r ↦ boundaryPhasePoint k σ v r` on
-`(-a, L - a)` (the pole is at phase time `-a`), obtained as the pullback of the `G`-parallel frame
-`Z` along the chart geodesic, with `Z i 0 = e i` at the pole. -/
 theorem exists_boundary_corner_ray_pole_frame_OX124 (g : SmoothRiemannianMetric I M) (p : M)
     (b : modelBoundary.boundaryE) (hb : extChartAt I p p = modelBoundaryParam I b) :
     let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞

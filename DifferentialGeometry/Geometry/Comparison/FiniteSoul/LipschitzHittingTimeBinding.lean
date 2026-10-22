@@ -2,22 +2,6 @@ import DifferentialGeometry.Geometry.Comparison.FiniteSoul.LipschitzHittingTime
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.QuantitativePatch
 import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.Finite.LocalApproximation
 
-/-!
-# Locally Lipschitz hitting times of `d_S` along a `C¹` flow (S-HIT binding, D4)
-
-Package CM-S (finite soul), lane CMS-T.
-
-* `locallyLipschitz_of_contMDiff_prod_finite`: a `C¹` map `ℝ × M → M` is locally Lipschitz for the
-  distance of a complete metric of finite order (chart comparison in both directions:
-  `exists_ball_finiteSeminormAt_chart_sub_le`, `exists_ball_dist_chart_symm_le_finite`).
-* `locallyLipschitzOn_infDist_hittingTime`: for the flow of a `C¹` field along which `d_S` grows at a
-  positive rate on an open neighbourhood of the band, the hitting time `(x, s) ↦ τ(x, s)` is locally
-  Lipschitz on `{a ≤ d_S ≤ b} × [a, b]`.
-* `exists_endpoint_band_field_lipschitz` (consumer, LFR23): for the SAME field and flow of
-  `exists_endpoint_band_field`, the hitting time is locally Lipschitz, and so is the graph of the
-  level `{d_S = s}` over every locally Lipschitz transversal.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -37,8 +21,6 @@ attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddC
 
 variable {r : ℕ∞}
 
-/-- **A `C¹` map `ℝ × M → M` is locally Lipschitz** for the distance of a complete finite-order
-metric. -/
 theorem locallyLipschitz_of_contMDiff_prod_finite [NeZero (Module.finrank ℝ E)] [CompleteSpace M]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -57,14 +39,12 @@ theorem locallyLipschitz_of_contMDiff_prod_finite [NeZero (Module.finrank ℝ E)
     intro q hq
     rw [hχ, extChartAt_prod]
     exact ⟨by simp, hq⟩
-  -- the chart reading `G = ψ ∘ F ∘ χ⁻¹` is `C¹`, hence locally Lipschitz
   have hFat := hF (t₀, x₀)
   rw [contMDiffAt_iff] at hFat
   have hG : ContDiffAt ℝ 1 (ψ ∘ F ∘ χ.symm) (χ (t₀, x₀)) := by
     have h2 := hFat.2
     rwa [ModelWithCorners.Boundaryless.range_eq_univ, contDiffWithinAt_univ] at h2
   obtain ⟨K₁, T, hT, hlip⟩ := hG.exists_lipschitzOnWith
-  -- chart comparisons
   obtain ⟨c₀, hc₀, hc₀N⟩ :=
     DifferentialGeometry.Geometry.Collapse.exists_mul_norm_le_finiteMetricSeminormAt g x₀
   obtain ⟨r₀, hr₀, hr₀src, hchart⟩ :=
@@ -74,7 +54,6 @@ theorem locallyLipschitz_of_contMDiff_prod_finite [NeZero (Module.finrank ℝ E)
     DifferentialGeometry.Geometry.Collapse.exists_ball_dist_chart_symm_le_finite g hnorm y₀
       (κ := 2) one_lt_two
   set C₂ := Real.sqrt ‖DifferentialGeometry.Geometry.Collapse.finiteMetricFormAt g y₀‖ with hC₂
-  -- the neighbourhood
   have hFc : ContinuousAt F (t₀, x₀) := hFat.1
   have hψc : ContinuousAt (fun q => ψ (F q)) (t₀, x₀) :=
     (continuousAt_extChartAt y₀).comp hFc
@@ -96,7 +75,6 @@ theorem locallyLipschitz_of_contMDiff_prod_finite [NeZero (Module.finrank ℝ E)
     simp only [Function.comp_apply, χ.left_inv (hχsrc q hqs)]
   have hGq' : (ψ ∘ F ∘ χ.symm) (χ q') = ψ (F q') := by
     simp only [Function.comp_apply, χ.left_inv (hχsrc q' hqs')]
-  -- the three estimates
   have e1 : dist (F q) (F q') ≤ 2 * C₂ * ‖ψ (F q) - ψ (F q')‖ := by
     have h := hsymm _ hq2 _ hq2'
     rw [ψ.left_inv hq3, ψ.left_inv hq3'] at h
@@ -133,9 +111,6 @@ theorem locallyLipschitz_of_contMDiff_prod_finite [NeZero (Module.finrank ℝ E)
     _ = K * dist q q' := by
         rw [hK]; change _ = (2 * C₂ * K₁ * max 1 (2 / c₀)) * dist q q'; ring
 
-/-- **S-HIT binding with Lipschitz control**: for the flow of a `C¹` field along which `d_S` grows
-at rate `κ > 0` on orbit segments in an open `U ⊇ {a ≤ d_S ≤ b}`, the hitting time is locally
-Lipschitz on `{a ≤ d_S ≤ b} × [a, b]`. -/
 theorem locallyLipschitzOn_infDist_hittingTime [NeZero (Module.finrank ℝ E)] [CompleteSpace M]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -151,9 +126,6 @@ theorem locallyLipschitzOn_infDist_hittingTime [NeZero (Module.finrank ℝ E)] [
     hrate (lipschitz_infDist_pt S).locallyLipschitz
     (locallyLipschitz_of_contMDiff_prod_finite g hr hnorm hΦ)
 
-/-- **Consumer (LFR23)**: for the SAME field and flow as `exists_endpoint_band_field`, the hitting
-time of the band is locally Lipschitz, and over every locally Lipschitz transversal into the band
-the level `{d_S = s}` is the graph of a locally Lipschitz function in flow coordinates. -/
 theorem exists_endpoint_band_field_lipschitz [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M]
     [CompleteSpace M]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))

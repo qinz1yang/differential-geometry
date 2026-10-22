@@ -1,29 +1,16 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyL1NeckBox
 
-/-!
-# Chapter-14 assembly, item L1, group G3b, step T4: the cycle normal form from necks, handles, balls
-
-`BallHandleCycle.cycleNormalForm_of_necks` (sub-statement T4 of lane ASM-L1b, frozen in
-`build-logs/scratch/ASM-L1b/Targets.lean`): given necks on a neighbourhood of the closed neck box
-in the standard position with respect to the OLD balls, handles and union of a `BallHandleCycle`
-(sides, union, pieces, fillets, disjoint targets), reparametrized handles with the old images and
-end disks that agree with the necks on the end strips, and reparametrized balls with the old images
-that agree with the necks on the cap regions, the cycle has a `CycleNormalForm` with union
-`range C.union.map`. Everything is set-level: the union is the balls, the handles and the fillets
-(`BallHandleCycle.range_union_eq`), and every fillet lies in the neck image of the rounded box.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 local instance diskCharts_ASML1bA : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
@@ -35,7 +22,6 @@ namespace BallHandleCycle
 
 variable {W : CompactCarrier.{u}}
 
-/-- **T4 (assembly).** -/
 theorem cycleNormalForm_of_necks (C : BallHandleCycle W)
     {ε : ℝ} (hε : 0 < ε) (hε' : ε ≤ 1 / 8)
     (N : Fin C.len → Bool → PartialDiffeomorph 𝓘(ℝ, EuclideanSpace ℝ (Fin 2) × ℝ) W.model
@@ -139,4 +125,4 @@ theorem cycleNormalForm_of_necks (C : BallHandleCycle W)
 
 end BallHandleCycle
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

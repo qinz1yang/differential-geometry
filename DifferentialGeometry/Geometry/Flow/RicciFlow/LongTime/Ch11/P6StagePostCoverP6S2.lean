@@ -3,60 +3,25 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCu
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6BoundaryCasesP6S
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HorizonExtP6S2
 
-/-!
-# (S) stage 时刻类 G2：post-cover 二分 + 左侧逻辑二分 + S-a / S-b / S-c（S-CH11-P6BND2，后缀 `_P6S2`）
-
-R-C11-5 D-13。坏点 `σ n = time (i n).succ`（stage 初时刻）、post 点 `y n`（stage `i.succ`），`hsel : ¬ Good`
-——在该点 `Good ⟺ spatial witness`（时间导数分量空真，`P6BoundaryCasesP6S`）。
-
-* **post-cover**（纯拓扑，`MetricCutCapEvent.post_cover_event_P6S2`）：post 点 `q` 要么在某个 cap 的像里
-  （`presentation (cap b x) = inl q`，含 cap 边界球面 = collar 与 cap 的交），要么在 `interior (range oldOutput)`
-  （⇒ 某个 `RegularCrossing` 的新侧像，`exists_regularCrossing_of_mem_interior_oldOutput`）。覆盖来自
-  `Capping.exhaustive` + cap 像闭（有限个紧集）+ `old = retainedCore`；collar / transition 区的点要么是
-  `old` 的内点要么落在 cap 的闭像里，不会漏。records 版 `GeometricCutoffRecord.postCover_P6S2`：cap 支 =
-  `(static b).inclusion ((static b).witness.cap x)`（retained cap 的标准帽模型点，`static b` 带完整定量
-  witness 与 `inclusion_metric`；`retainedBoundary_of_cap_P6S2`：cap 像里有 `Q` 的点 ⇒ 该 cap 是 retained）。
-* **左侧逻辑二分**：`left_dichotomy_P6S2`（实数层）/ `left_dichotomy_good_P6S2`（history 层）：`σ` 左侧要么任意
-  近处有坏点，要么某个左邻域处处 Good。
-* **S-a**（records 的 cap-model witness 收口）：`spatial_of_post_cap_P6S2` / `false_of_stage_cap_P6S2`：
-  `hcapW`（records 输出的**完整定量 witness，含 `capTubeHasNeckChart`**）⇒ cap-model 支的 post 点有 spatial
-  witness，与 `hsel` 矛盾。
-* **S-b**（左移重跑的参数）：`leftShift_params_P6S2`（算术：阈值系数 `8`——`4R ≤ 8R'`；`L' = L/2`；
-  `σ − σ' + L'²/R' ≤ L²/R`；`L'/√R' ≤ (3/4)·L/√R` 留 `L/(4√R)` 吸收种子中心位移）、`eventually_half_le_P6S2`
-  （`R'/R → 1` ⇒ eventually `R/2 ≤ R'`）、`rerun_dist_le_P6S2`、**`leftShift_rerun_P6S2`**（`hgood` 形：
-  原 selection Good 区 ⇒ 重跑所需的 `hgood`，窗口 `σ' − L'²/R'`、距离 `d_{σ'} + L'/√R'`、阈值 `8R'`）。
-* **S-c** 留显式 binder `hstab`（stability contract，D-13 原文形）：**不证**。共同 footprint 与 pre/post `C^k`
-  收敛已在 event 数据里（`terminal.converges`、`old_metric_eq`）；OPEN 的是「左 Good ⇒ 同常数极限 witness」
-  需要的带 domain 余量的更细 witness（见 R-C11-5 Q4(b-S)）。
-* **装配 / consumer**：`stage_class_left_bad_P6S2`（S-a + 二分 + S-c binder ⇒ 左侧任意近处有坏点）与
-  `left_bad_sequence_of_stage_class_P6S2`（stage 类序列 ⇒ 左侧 event 内部坏点序列
-  `v n ∈ (time castSucc, time succ)`、`time succ − v n < 1/(n+1)`，event 内部主形的输入形）。
-无新 def / structure / 具名 Prop。
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
 namespace MetricCutCapEvent
 
 variable {P Q : OrientedThreeStage.{u}} {a s : ℝ} (E : MetricCutCapEvent P Q a s)
 
-/-- **post-cover（event 层，纯拓扑）**：post 点 `q` 要么在某个 cap 的像里（`presentation (cap b x) = inl q`，
-含 cap 边界球面 = collar 与 cap 的交），要么在 `interior (range oldOutput)`（于是由
-`exists_regularCrossing_of_mem_interior_oldOutput` 是某个 `RegularCrossing` 的新侧像）。覆盖由
-`Capping.exhaustive` + cap 像闭（有限个紧集）+ `old = retainedCore` 给出。 -/
 theorem post_cover_event_P6S2 (hold : E.old = E.transition.trace.retainedCore) (q : Q.Carrier) :
     (∃ (b : E.transition.trace.tubes.Boundary) (x : ThreeBall),
         E.transition.trace.presentation (E.transition.trace.capping.cap b x) = Sum.inl q) ∨
@@ -95,7 +60,6 @@ theorem post_cover_event_P6S2 (hold : E.old = E.transition.trace.retainedCore) (
     exact (Sum.inl_injective (h2.symm.trans hpres))
   · exact absurd hC' hq'
 
-/-- cap 像里有 `Q` 的点 ⇒ 该 cap 的边界球面在 `retainedCore`（`ThreeBall` 连通 + `inl` 的像 clopen）。 -/
 theorem retainedBoundary_of_cap_P6S2 {b : E.transition.trace.tubes.Boundary} {x : ThreeBall}
     {q : Q.Carrier}
     (h : E.transition.trace.presentation (E.transition.trace.capping.cap b x) = Sum.inl q) :
@@ -126,9 +90,6 @@ namespace GeometricCutoffRecord
 
 variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {p : CutoffParameters}
 
-/-- **post-cover（records 版）**：post 点 `q` 要么是某个 retained cap 的标准帽模型点
-`(static b).inclusion ((static b).witness.cap x)`（cap-model 支，`static b` 带完整定量 witness 与
-`inclusion_metric`），要么是某个 `RegularCrossing` 的新侧像（含 collar / transition 区）。 -/
 theorem postCover_P6S2 (R : GeometricCutoffRecord H i p) (q : (H.stage i.succ).Carrier) :
     (∃ (b : (H.event i).RetainedBoundaryIndex) (x : ThreeBall),
         q = (R.static b).inclusion ((R.static b).witness.cap x)) ∨
@@ -142,8 +103,6 @@ theorem postCover_P6S2 (R : GeometricCutoffRecord H i p) (q : (H.stage i.succ).C
 
 end GeometricCutoffRecord
 
-
-/-- **左侧逻辑二分（实数层）**：要么任意近处（`σ` 左侧 `δ`-邻域内）都有 `B` 点，要么某个左邻域内无 `B` 点。 -/
 theorem left_dichotomy_P6S2 (B : ℝ → Prop) (σ : ℝ) :
     (∀ δ : ℝ, 0 < δ → ∃ v : ℝ, σ - δ < v ∧ v < σ ∧ B v) ∨
       ∃ δ : ℝ, 0 < δ ∧ ∀ v : ℝ, σ - δ < v → v < σ → ¬ B v := by
@@ -156,8 +115,6 @@ theorem left_dichotomy_P6S2 (B : ℝ → Prop) (σ : ℝ) :
 
 namespace ObservedHistory
 
-/-- **左侧逻辑二分（history 层）**：`σ` 左侧要么任意近处有坏点（某个 `v ∈ (σ − δ, σ)`、某点不 Good），
-要么某个左邻域内处处 Good。 -/
 theorem left_dichotomy_good_P6S2 (H : ObservedHistory.{u}) {eps C1 C2 : ℝ} {Ctime : ℝ≥0}
     (σ : ℝ) :
     (∀ δ : ℝ, 0 < δ → ∃ v : Icc (0 : ℝ) H.horizon, σ - δ < v ∧ (v : ℝ) < σ ∧
@@ -180,10 +137,6 @@ namespace GeometricCutoffRecord
 
 variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {p : CutoffParameters}
 
-/-- **S-a（records 的 cap-model witness 收口）**：post 点 `y`（stage `i.succ` 的起始时刻）若是 retained cap
-的标准帽模型点，且 records 给出该点处输出度量的**完整定量 witness（含 `capTubeHasNeckChart`）**
-（`hcapW`，records 须输出目标常数 / 精度下的 witness，不是"接近标准帽"一句），则 `y` 处 spatial witness
-存在（stage 初时刻 = 边界点，时间导数分量空真）。 -/
 theorem spatial_of_post_cap_P6S2 (R : GeometricCutoffRecord H i p) {eps C1 C2 : ℝ}
     (hcapW : ∀ (b : (H.event i).RetainedBoundaryIndex) (x : ThreeBall),
       ∃ W : SpatialCanonicalWitness (H.event i).outputMetric eps C1 C2
@@ -202,7 +155,6 @@ theorem spatial_of_post_cap_P6S2 (R : GeometricCutoffRecord H i p) {eps C1 C2 : 
       (heq_of_eq ((H.stageMetric_initial i.succ).trans (H.event_output i).symm))
   exact (ObservedHistory.spatial_iff_heq_P6S2 hP hg hy).mpr (hcapW b x)
 
-/-- **S-a 收口**：stage 时刻类的坏点 `y` 若是 cap-model 点，则与 `hsel : ¬ Good` 矛盾。 -/
 theorem false_of_stage_cap_P6S2 (R : GeometricCutoffRecord H i p) {eps C1 C2 : ℝ} {Ctime : ℝ≥0}
     (hcapW : ∀ (b : (H.event i).RetainedBoundaryIndex) (x : ThreeBall),
       ∃ W : SpatialCanonicalWitness (H.event i).outputMetric eps C1 C2
@@ -216,13 +168,6 @@ theorem false_of_stage_cap_P6S2 (R : GeometricCutoffRecord H i p) {eps C1 C2 : �
     (Or.inl (H.boundary_of_stageTime_P6S i.succ))).mpr
       (R.spatial_of_post_cap_P6S2 hcapW b x hy))
 
-/-- **(S) 类装配（S-a + 二分 + S-c binder）**：stage 时刻 `σ = time i.succ` 处 post 点 `y` 的
-`hsel : ¬ Good` ⇒ 左侧任意近处有坏点。证明：post-cover 二分——cap-model 支由 S-a（`hcapW`）与 `hsel`
-矛盾；`RegularCrossing` 新侧像支再对左侧作逻辑二分：任意近处有坏点（结论）或某左邻域处处 Good，
-后者由 **S-c stability contract `hstab`**（显式 binder，D-13 原文形，不证）给出 `y` 处 spatial witness，
-又与 `hsel` 矛盾。`hstab` 的内容：共同 footprint（`RegularCrossing` 的 `old` 邻域）与 pre/post `C^k`
-收敛已在 event 数据里（`terminal.converges` + `old_metric_eq`），其余带 domain 余量的更细 witness
-（左 Good ⇒ 同常数极限 witness）是 S-c 的 OPEN 部分。 -/
 theorem stage_class_left_bad_P6S2 (R : GeometricCutoffRecord H i p) {eps C1 C2 : ℝ}
     {Ctime : ℝ≥0}
     (hcapW : ∀ (b : (H.event i).RetainedBoundaryIndex) (x : ThreeBall),
@@ -261,11 +206,6 @@ end GeometricCutoffRecord
 
 namespace ObservedHistory
 
-/-- **S-b 参数引理（算术）**：左移重跑的余量设计。`R'/R → 1` 时 eventually `R/2 ≤ R'`；取
-`L' = L/2`、左移 `σ − σ' ≤ L²/(2R)`：
-(1) 阈值：原 Good 区阈值 `4R ≤ 8R'`（新调用须允许系数 `8`）；
-(2) 时间窗：`σ − L²/R ≤ σ' − L'²/R'`（`σ − σ' + L'²/R' ≤ L²/R`）；
-(3) 距离：`L'/√R' ≤ (3/4)·L/√R`——留出 `L/(4√R)` 吸收种子中心项的位移。 -/
 theorem leftShift_params_P6S2 {R R' L σ σ' : ℝ} (hR : 0 < R) (hRR' : R / 2 ≤ R') (hL : 0 ≤ L)
     (hshift : σ - σ' ≤ L ^ 2 / (2 * R)) :
     4 * R ≤ 8 * R' ∧ σ - L ^ 2 / R ≤ σ' - (L / 2) ^ 2 / R' ∧
@@ -295,15 +235,12 @@ theorem leftShift_params_P6S2 {R R' L σ σ' : ℝ} (hR : 0 < R) (hRR' : R / 2 �
   rw [this]
   nlinarith
 
-/-- 序列侧：`R'ₙ / Rₙ → 1` ⇒ eventually `Rₙ / 2 ≤ R'ₙ`。 -/
 theorem eventually_half_le_P6S2 {R R' : ℕ → ℝ} (hR : ∀ n, 0 < R n)
     (h : Tendsto (fun n => R' n / R n) atTop (𝓝 1)) : ∀ᶠ n in atTop, R n / 2 ≤ R' n := by
   filter_upwards [h.eventually (lt_mem_nhds (by norm_num : (1 / 2 : ℝ) < 1))] with n hn
   have := (lt_div_iff₀ (hR n)).1 hn
   linarith
 
-/-- S-b 的距离部分：新调用的距离阈值 `D₁ + L'/√R'` 落在原 Good 区的 `D₀ + L/√R` 内，前提是种子中心项
-位移 `D₁ ≤ D₀ + L/(4√R)`。 -/
 theorem rerun_dist_le_P6S2 {R R' L : ℝ} (hR : 0 < R) (hL : 0 ≤ L) (hRR' : R / 2 ≤ R')
     {D0 D1 d : ℝ≥0∞} (hcen : D1 ≤ D0 + ENNReal.ofReal (L / (4 * Real.sqrt R)))
     (hd : d ≤ D1 + ENNReal.ofReal ((L / 2) / Real.sqrt R')) :
@@ -318,12 +255,6 @@ theorem rerun_dist_le_P6S2 {R R' L : ℝ} (hR : 0 < R) (hL : 0 ≤ L) (hRR' : R 
   rw [this]
   linarith
 
-/-- **S-b `leftShift_rerun_P6S2`（`hgood` 形）**：selection 在 `(σ, y)`（标量 `R`、窗口参数 `L`、阈值 `4R`）
-给出 Good 区；左移到 `σ' ≤ σ`（`σ − σ' ≤ L²/(2R)`）、`R/2 ≤ R'`、`L' = L/2`，种子中心项位移
-`d_{σ'}(O, y') ≤ d_σ(O, y) + L/(4√R)` ⇒ 重跑的 Good 区（窗口 `σ' − L'²/R' ≤ v`、距离
-`d_{σ'}(O, y') + L'/√R'`、**阈值 `8R'`**）落在原 Good 区内，故重跑所需的 `hgood`（`L' = L/2`、`R'`、
-阈值系数 `8`）成立。新调用须允许阈值系数 `8`（P6D 级 binder `qs n ≤ Cs * R n` 取 `Cs = 8`，如
-`false_of_rerun_decoupled_P6P`），或经重标度 adapter。 -/
 theorem leftShift_rerun_P6S2 {H : ObservedHistory.{u}} {eps C1 C2 : ℝ} {Ctime : ℝ≥0}
     {T aSeed σ σ' : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ T) (hsT : σ ≤ T) (has : aSeed ≤ σ)
     (hσσ : σ' ≤ σ) (has' : aSeed ≤ σ') {pT : (H.stageAt T).Carrier}
@@ -367,11 +298,6 @@ theorem leftShift_rerun_P6S2 {H : ObservedHistory.{u}} {eps C1 C2 : ℝ} {Ctime 
   exact hgood v hav (hvs.trans hσσ) (hw.trans hwin) z
     (rerun_dist_le_P6S2 hR hL hRR' hcen hd) (h4.trans hq)
 
-/-- **consumer（(S) 类 ⇒ event 内部类）**：stage 时刻类坏点序列（`σ n = time (i n).succ`、post 点 `y n`、
-`hsel : ¬ Good`），经 S-a（`hcapW`）与 S-c binder（`hstab`），给出**左侧 event slab 内部**的坏点序列
-`v n ∈ (time (i n).castSucc, time (i n).succ)`、`time (i n).succ − v n < 1/(n+1)`——正是 event 内部主形
-（`false_of_selection_eventSlab_Kdata_ctrl_noRt_P6S` 的 `hjt` / `htj`）的输入形；其后经 `leftShift_rerun_P6S2`
-重选 / 重跑。 -/
 theorem left_bad_sequence_of_stage_class_P6S2 {Kh : ℕ → ObservedHistory.{u}}
     {eps C1 C2 : ℝ} {Ctime : ℝ≥0} {i : ∀ n, Fin (Kh n).eventCount} {pp : ℕ → CutoffParameters}
     (R : ∀ n, GeometricCutoffRecord (Kh n) (i n) (pp n))
@@ -413,4 +339,4 @@ theorem left_bad_sequence_of_stage_class_P6S2 {Kh : ℕ → ObservedHistory.{u}}
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

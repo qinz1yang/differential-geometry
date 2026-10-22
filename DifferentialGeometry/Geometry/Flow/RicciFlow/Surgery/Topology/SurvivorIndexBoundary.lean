@@ -6,7 +6,7 @@ noncomputable section
 open Set Manifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.MetricCutCapEvent
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.MetricCutCapEvent
 
 open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
 
@@ -59,4 +59,4 @@ theorem covDerivAlong_parameter_derivative_inner_of_regularCrossing
     (fun x _ v w => by rw [mfderiv_subtype_val]; rfl) hη (mem_univ _) v w
   exact hnew.trans hold.symm
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.MetricCutCapEvent
+end DifferentialGeometry.RicciFlow.Surgery.Topology.MetricCutCapEvent

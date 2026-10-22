@@ -8,6 +8,7 @@ import DifferentialGeometry.Geometry.Geodesic.Equation.FromIntegralCurve
 import DifferentialGeometry.Geometry.Geodesic.Maximal.Interval
 import DifferentialGeometry.Geometry.Geodesic.Maximal.Uniqueness
 import DifferentialGeometry.Geometry.Geodesic.Reparametrization.Affine
+
 open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section

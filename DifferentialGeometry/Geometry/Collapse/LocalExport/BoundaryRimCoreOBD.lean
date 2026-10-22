@@ -1,14 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRimSmoothOBD
 
-/-!
-# The rim core of `JunctionRimFacts74` for the produced stages (lane S-BD2c)
-
-Lane O-BD1 (by S-BD2c, suffix `_OBD`), group G11a (hlift, `JunctionRimFacts74` without
-`local_faces`): for the produced stages with embedded base inclusions and ANY edge / circle cut
-facts `F`, `G` there are `rimBase` (smooth on `C₂`, `rim c = fibre (rimBase c)` on `C₂`) and the
-equation `edgeSet ∩ M₃ = vertical` (`geom.pieces`: `P_e ∩ R_c = V_e`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -16,10 +7,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Analysis DifferentialGeometry.Topology GC.GraphManifold
-  GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -60,7 +51,6 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {δn : ℝ} {n : ℕ} {B : NearlyCuspidalBoundary W g K δn}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
 
-
 section RimCore
 
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
@@ -75,7 +65,6 @@ variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
   (P : BoundaryStageGeometry74b zc)
 
 include C in
-/-- **`edge_region` of the rim facts**: `M^edge ∩ M₃` is the vertical face of the edge bundle. -/
 theorem edgeSet_inter_M₃_eq_vertical_OBD (geom : BoundaryGeometricExports74b C.toChain dec)
     (F : EdgeCutFacts74 P.stageGeometry P.cut) :
     P.cut.edgeSet ∩ P.cut.M₃ = (edgeBundle74 P.stageGeometry P.cut F).vertical := by
@@ -90,8 +79,6 @@ theorem edgeSet_inter_M₃_eq_vertical_OBD (geom : BoundaryGeometricExports74b C
     C.toChain.heightRatio (4 * Δ) P.edge_height P.edge_level))
 
 include C in
-/-- **The rim core of `JunctionRimFacts74`**: `rimBase` smooth on `C₂` with `rim c = fibre (rimBase
-c)` on `C₂`, and `edge_region`. -/
 theorem exists_rimCore_OBD (geom : BoundaryGeometricExports74b C.toChain dec)
     (F : EdgeCutFacts74 P.stageGeometry P.cut) (G : CircleCutFacts74 P.stageGeometry P.cut)
     (hιe : ContMDiff (𝓡 1) 𝓘(ℝ, BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)) ∞

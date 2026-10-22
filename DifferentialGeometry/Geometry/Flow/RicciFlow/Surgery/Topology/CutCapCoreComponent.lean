@@ -10,9 +10,9 @@ section
 
 open Set
 open scoped Manifold ContDiff
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.TubeSystem
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.TubeSystem
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [T2Space M] (T : TubeSystem M)
@@ -56,18 +56,18 @@ theorem connectedComponent_eq_preimage_of_capCore_outward_collar
     exact cap.isConnected_carrier.isPreconnected
   exact Subset.antisymm (hcl.connectedComponent_subset hx) (hpre.subset_connectedComponent hx)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.TubeSystem
+end DifferentialGeometry.RicciFlow.Surgery.Topology.TubeSystem
 
 end
 
 section
 
 open Set
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.TubeSystem
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.TubeSystem
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold ThreeModel ∞ M] [T2Space M] (T : TubeSystem M)
@@ -123,7 +123,7 @@ theorem connectedComponent_eq_preimage_of_capCore_of_spatialNeck
     rw [hmap q ⟨hv.1.le, hv.2.le⟩]
     rfl
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.TubeSystem
+end DifferentialGeometry.RicciFlow.Surgery.Topology.TubeSystem
 
 end
 
@@ -131,9 +131,9 @@ noncomputable section
 
 open Set Manifold
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.TubeSystem
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.TubeSystem
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold ThreeModel ∞ M] (T : TubeSystem M)
@@ -151,7 +151,6 @@ theorem isSmoothEmbedding_boundarySphere (b : T.Boundary)
   exact IsSmoothEmbedding.comp (I := 𝓡 2) (J := (𝓡 2).prod (𝓡∂ 1)) (J' := ThreeModel)
     (f := fun z : Sphere 2 => (z, boundaryLevel b.2)) (g := fun z => T.tube b.1 z) hs hi
     (by decide)
-
 
 omit [IsManifold ThreeModel ∞ M] in
 private theorem exists_openPartialHomeomorph_tube_interior (a : T.Index)
@@ -204,7 +203,6 @@ private theorem exists_openPartialHomeomorph_tube_interior (a : T.Index)
     change E₁ (E₀.symm (q.1, q.2.val)) = _
     rw [he]
     rfl
-
 
 omit [IsManifold ThreeModel ∞ M] in
 theorem isClopen_preimage_of_capCore_of_boundarySphere
@@ -268,7 +266,6 @@ theorem connectedComponent_eq_preimage_of_capCore_of_boundarySphere
     exact cap.isConnected_carrier.isPreconnected
   exact Subset.antisymm (hcl.connectedComponent_subset hx) (hpre.subset_connectedComponent hx)
 
-
 omit [IsManifold ThreeModel ∞ M] in
 theorem connectedComponent_subset_preimage_of_capCore_of_boundarySphere
     [T2Space M] {K : Set M} (cap : CapCore K)
@@ -279,4 +276,4 @@ theorem connectedComponent_subset_preimage_of_capCore_of_boundarySphere
     connectedComponent x ⊆ (Subtype.val : T.core → M) ⁻¹' K :=
   (T.isClopen_preimage_of_capCore_of_boundarySphere cap b hdisj hfront hs).connectedComponent_subset hx
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.TubeSystem
+end DifferentialGeometry.RicciFlow.Surgery.Topology.TubeSystem

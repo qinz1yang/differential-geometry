@@ -1468,7 +1468,6 @@ theorem chartAlphaMatrixIdentity_holds [I.Boundaryless]
   exact chartAlphaMatrixIdentity_holds_on_goodSet
     (I := I) (M := M) g α hf hx_good i j
 
-
 end Connection
 end Geometry
 end DifferentialGeometry

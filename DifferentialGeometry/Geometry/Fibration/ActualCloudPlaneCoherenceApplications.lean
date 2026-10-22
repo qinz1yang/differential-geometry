@@ -1,25 +1,12 @@
 import DifferentialGeometry.Geometry.Fibration.ActualCloudPlaneCoherence
 
-/-!
-# Consumer of CFS08 on the actual clouds: CFS11's (LP) step on `LocalChartPackets`
-
-CFS11's proof (B:2499–2501): "Conditions (DS) imply … the strict smallness requirements of CFS08
-with `L = 128b`. That lemma proves (LP)."
-
-* `cfs08_smallness_of_ds_KA3`: (DS) with `B = 5/3` (B:2444) implies CFS08's strict bound at
-  `L = 128b`.
-* `cfs08_first_cloud_ds_packets`: on `LocalChartPackets`, FC07's first cloud with FC04's radius,
-  `Σ ≤ 1/(640b)` and (DS): every two points of `S₁` within `128b·max r₁` have normal offset
-  `≤ δ r₁(x)` and normal projectors within `16δ`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -31,7 +18,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-- (DS) with `B = 5/3` gives CFS08's strict smallness at the scale `L = 128b`. -/
 theorem cfs08_smallness_of_ds_KA3 {bb δc : ℝ} (hbb : 1 ≤ bb) (hδ : 0 < δc)
     (hds : δc ≤ min (1 / (8 * (5 / 3)))
       (min (1 / (4 * (128 * bb * (5 / 3) + 3))) (1 / (8 * (5 / 3 + 1))))) :
@@ -51,27 +37,21 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
 
-/-- The model metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricN'_KA3
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPackets`, as a named local instance. -/
 local instance instChartedN'_KA3
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricC'_KA3
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- **CFS11's (LP) step on FC07's first cloud** (`LocalChartPackets`, `Σ ≤ 1/(640b)`, (DS)): under
-the (CS) tests on `S₁`, any two points of `S₁` within `128b·max r₁` have normal offset
-`≤ δ r₁(x)` and normal projectors within `16δ`. -/
 theorem cfs08_first_cloud_ds_packets
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     {bb sg δc : ℝ} (hbb : 1 ≤ bb) (hsg : 0 < sg) (hbsg : 128 * bb * sg ≤ 1 / 5)

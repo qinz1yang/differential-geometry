@@ -1,27 +1,6 @@
 import DifferentialGeometry.Geometry.Metric.Approximation.DirectedSplittingCompatibility
 import Mathlib.Analysis.InnerProductSpace.ProdL2
 
-/-!
-# Euclidean anchor alignment in dimension one and the raw alignment of a rank-one splitting
-(FC20 for `n = 1`; EGP03, the rank-one rows of TCP02)
-
-Blueprint `master207B.tex`: FC20 (`lem:fibration-euclidean-alignment`, lines 1397–1423), FC21
-(1425–1442), EGP03 (`lem:fibration-edge-raw-alignment`, 4897–4941), TCP02
-(`lem:fibration-first-raw-alignment`, 5311–5368) and SGP02 (4410–4481).
-
-* `exists_sign_of_real_anchor_alignment` (FC20, `n = 1`): a map of the open interval `(-2a, 2a)`
-  fixing `0` with additive distortion `δ` is within `4 δ` of `t ↦ σ t` on `[-a, a]` for one sign `σ`
-  (the blueprint's constant `24 n δ` and its smallness hypothesis `δ ≤ a/20` are not needed in
-  dimension one).
-* `exists_unit_row_alignment_of_splittingCompatible` (FC21 with AC76's witness): if a rank-one
-  splitting `φ` is `τ`-compatible with a rank-`k` splitting `ψ` at the same point
-  (`SplittingCompatible`, the output of AC76 `exists_splitting_compatibility_parameter`), then one
-  unit row `w` (a coisometry `ℝ^k → ℝ`) satisfies `|φ₁ - ⟪w, ψ₁⟫| ≤ 5 τ` wherever
-  `|⟪w, ψ₁⟫| ≤ τ⁻¹/2`. For `k = 1` the row is a sign: `exists_sign_alignment_of_splittingCompatible_one_one`,
-  which is EGP03's (ER) for the recentred, rescaled splittings (the translation `c_j` and the scale
-  `s_j` are carried by the recentred first coordinate `s_j (u_j - u_j(p_i))`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -29,16 +8,14 @@ noncomputable section
 open Set Metric
 open scoped InnerProductSpace
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
-/-- FC20 in dimension one. -/
 theorem exists_sign_of_real_anchor_alignment {f : ℝ → ℝ} {a δ : ℝ} (ha : 0 < a)
     (h0 : f 0 = 0)
     (hdist : ∀ v w : ℝ, |v| < 2 * a → |w| < 2 * a → |(|f v - f w| - |v - w|)| ≤ δ) :
     ∃ σ : ℝ, (σ = 1 ∨ σ = -1) ∧ ∀ v : ℝ, |v| ≤ a → |f v - σ * v| ≤ 4 * δ := by
   have haa : |a| < 2 * a := by rw [abs_of_pos ha]; linarith
   have h0a : |(0 : ℝ)| < 2 * a := by rw [abs_zero]; linarith
-  -- normalize the sign by the value at `a`
   obtain ⟨σ, hσ, hFa⟩ : ∃ σ : ℝ, (σ = 1 ∨ σ = -1) ∧ 0 ≤ σ * f a := by
     by_cases h : 0 ≤ f a
     · exact ⟨1, Or.inl rfl, by linarith⟩
@@ -69,14 +46,14 @@ theorem exists_sign_of_real_anchor_alignment {f : ℝ → ℝ} {a δ : ℝ} (ha 
     rcases le_or_gt 0 (F v) with hF | hF <;> rcases le_or_gt 0 v with hv0 | hv0
     · rw [abs_of_nonneg hF, abs_of_nonneg hv0] at hFv
       rw [abs_le]; constructor <;> linarith [hFv.1, hFv.2]
-    · -- `F v ≥ 0 > v`: forced to be small
+    ·
       rw [abs_of_nonneg hF, abs_of_neg hv0] at hFv
       have hva' : -a ≤ v := (abs_le.mp hv).1
       have hd : |F v - F a| ≤ a + v + 2 * δ := by
         rw [abs_le]; constructor <;> linarith [hFv.1, hFv.2, hFa'.1, hFa'.2]
       have hsmall : -v ≤ 3 / 2 * δ := by linarith [hFva.1]
       rw [abs_le]; constructor <;> linarith [hFv.1, hFv.2]
-    · -- `F v < 0 ≤ v`: forced to be small
+    ·
       rw [abs_of_neg hF, abs_of_nonneg hv0] at hFv
       have hd : |F v - F a| = F a - F v := by rw [abs_of_neg (by linarith)]; ring
       rw [hd] at hFva
@@ -100,8 +77,6 @@ theorem euclideanSpace_fin_one_eq_single (v : EuclideanSpace ℝ (Fin 1)) :
 
 variable {X A B : Type*} [MetricSpace X] [MetricSpace A] [MetricSpace B]
 
-/-- AC76's compatibility witness for a rank-one splitting `φ` and a rank-`k` splitting `ψ` gives one
-unit row `w` aligning their real coordinates (FC21 with FC20, `n = 1`). -/
 theorem exists_unit_row_alignment_of_splittingCompatible {p : X} {a₀ : A} {b₀ : B} {k : ℕ}
     {δ ε τ : ℝ}
     (φ : KleinerLottApprox p (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin 1)), a₀)) δ)
@@ -133,7 +108,6 @@ theorem exists_unit_row_alignment_of_splittingCompatible {p : X} {a₀ : A} {b�
     simpa using h
   obtain ⟨σ, hσ, hfc⟩ := exists_sign_of_real_anchor_alignment (f := g) (a := τ⁻¹ / 2) (δ := τ)
     (by positivity) hg0 hgd
-  -- the row
   let e₀ : WithLp 2 (EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin (k - 1))) :=
     WithLp.toLp 2 (EuclideanSpace.single 0 1, 0)
   let w : EuclideanSpace ℝ (Fin k) := σ • Q.symm e₀
@@ -178,8 +152,6 @@ theorem exists_unit_row_alignment_of_splittingCompatible {p : X} {a₀ : A} {b�
         rw [abs_sub_comm]; exact hclose
     _ = 5 * τ := by ring
 
-/-- EGP03's (ER) kernel: for two rank-one splittings at the same point, AC76's compatibility gives
-one sign. -/
 theorem exists_sign_alignment_of_splittingCompatible_one_one {p : X} {a₀ : A} {b₀ : B}
     {δ ε τ : ℝ}
     (φ : KleinerLottApprox p (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin 1)), a₀)) δ)
@@ -198,4 +170,4 @@ theorem exists_sign_alignment_of_splittingCompatible_one_one {p : X} {a₀ : A} 
   rw [hin, abs_mul, hw0, one_mul]
   exact hsmall
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

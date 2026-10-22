@@ -1,16 +1,10 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopHandleDefining
-
-/-!
-The genuine first-circle action preserves the original handle radial and time coordinates.
-The actual global circle section therefore recovers the same handle defining coordinates.
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopHandleDefining
 
 set_option autoImplicit false
 noncomputable section
-open Set Metric Manifold DifferentialGeometry DifferentialGeometry.Topology GC.GraphManifold
+open Set Metric Manifold DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 private theorem handleOrbit_chart (y : ModelSpace) :
     loopActualHandleChart y = modelSphere.{0} 1 (zoneChartMap (1 / 16) 0 y) := by
@@ -144,4 +138,4 @@ theorem loopHandleRotation_inverse_time {y : ModelSpace}
   rw [hh]
   rfl
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

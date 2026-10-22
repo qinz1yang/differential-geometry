@@ -3,24 +3,6 @@ import DifferentialGeometry.Geometry.Curvature.Surface.FlatQuotientShift
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.TranslationExclusion
 import DifferentialGeometry.Topology.Manifold.OpenEmbedding
 
-/-!
-# FT2: translations of a flat `C^m` torus and LFR23's torus exclusion
-
-For a surface `M` diffeomorphic to `ℝ²/ℤ²` (`Φ : AddCircle 1 × AddCircle 1 ≃ₘ M`) carrying a
-flat `C^n` (`n ≥ 2`) metric whose distance is the Riemannian distance:
-
-* `exists_periodic_cover_of_diffeomorph_addCircle_prod`: the cover `cov : E → M`,
-  `cov z = Φ (↑(T z).1, ↑(T z).2)` (`T : E ≃L ℝ × ℝ`), is an onto smooth local diffeomorphism
-  whose fibres are the orbits of `ℤ v₁ + ℤ v₂`;
-* `exists_isometryEquiv_shift_segment_of_flat_torus` (the producer, route (ii)): a metric
-  segment of length `2s` is shifted by `s` by an isometry of `M` (descent of a translation of the
-  developed plane, `FlatQuotientShift.lean` + `FlatTorusDistance.lean`);
-* `false_of_flat_torus_of_endpoint_interval`: LFR23's torus case — no endpoint interval model
-  with `δ < 5/3` along a unit-speed segment of length `5` (W4-F7c's `false_of_translation_of_lt`);
-  `false_of_nonneg_torus_of_endpoint_interval` takes `K ≥ 0` instead of `K = 0` (SF-B2's periodic
-  Gauss–Bonnet gives flatness).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -61,9 +43,6 @@ private theorem exists_int_of_coe_eq {a b : ℝ} (h : (a : AddCircle (1 : ℝ)) 
 variable [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [I.Boundaryless] [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-/-- **The periodic cover of a torus.** For `Φ : AddCircle 1 × AddCircle 1 ≃ₘ M` there is an onto
-smooth local diffeomorphism `cov : E → M` periodic along a basis `(v₁, v₂)` whose fibres are
-exactly the orbits of `ℤ v₁ + ℤ v₂`. -/
 theorem exists_periodic_cover_of_diffeomorph_addCircle_prod (hE : Module.finrank ℝ E = 2)
     (Φ : (AddCircle (1 : ℝ) × AddCircle (1 : ℝ)) ≃ₘ⟮𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ), I⟯ M) :
     ∃ (cov : E → M) (v₁ v₂ : E), IsLocalDiffeomorph 𝓘(ℝ, E) I ∞ cov ∧ Surjective cov ∧
@@ -151,7 +130,6 @@ attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddC
 
 variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)] [IsRiemannianManifold I M]
 
-/-- **FT2: the τ-producer on a flat `C^m` torus** (route (ii) of LFR23's torus exclusion). -/
 theorem exists_isometryEquiv_shift_segment_of_flat_torus (hE : Module.finrank ℝ E = 2)
     (k : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) (hn : (2 : ℕ∞ω) ≤ n)
     (hnorm : ∀ x (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (√(k.inner x w w)))
@@ -167,8 +145,6 @@ theorem exists_isometryEquiv_shift_segment_of_flat_torus (hE : Module.finrank �
   exact DifferentialGeometry.Analysis.exists_isometryEquiv_shift_segment_of_quotient hΨs hinv
     hfibΨ hle hreal hs hγ
 
-/-- **LFR23, torus case (flat form).** A flat `C^m` torus carries no endpoint interval model with
-`δ < 5/3` along a unit-speed segment of length `5` from `z₀`. -/
 theorem false_of_flat_torus_of_endpoint_interval (hE : Module.finrank ℝ E = 2)
     (k : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) (hn : (2 : ℕ∞ω) ≤ n)
     (hnorm : ∀ x (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (√(k.inner x w w)))
@@ -185,8 +161,6 @@ theorem false_of_flat_torus_of_endpoint_interval (hE : Module.finrank ℝ E = 2)
   exact DifferentialGeometry.Geometry.Collapse.false_of_translation_of_lt hq0 hqnn hdist hδ hγ0
     hγ τ hτ0 hτs
 
-/-- **LFR23, torus case (`K ≥ 0` form).** As `false_of_flat_torus_of_endpoint_interval`, with
-nonnegative sectional curvature (flatness from SF-B2's periodic Gauss–Bonnet). -/
 theorem false_of_nonneg_torus_of_endpoint_interval (hE : Module.finrank ℝ E = 2)
     (k : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) (hn : (2 : ℕ∞ω) ≤ n)
     (hnorm : ∀ x (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (√(k.inner x w w)))

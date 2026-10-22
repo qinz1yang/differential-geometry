@@ -1,6 +1,5 @@
 import DifferentialGeometry.Analysis.Matrix.PositiveRankOne
 
-
 noncomputable section
 
 open Filter

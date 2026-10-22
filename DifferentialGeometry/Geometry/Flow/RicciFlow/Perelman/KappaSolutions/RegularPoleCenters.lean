@@ -10,7 +10,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Filter Set
 open DifferentialGeometry.CheegerGromovCompactness
@@ -75,13 +75,13 @@ private theorem exists_redLength_le_half_finrank_of_innerProductSpace
   exact exists_redLen_le F.S F.isSolution K b (tau + 1) tau hcomplete
     htau (by linarith) hreg hRm p
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Filter Set
 open DifferentialGeometry.CheegerGromovCompactness
@@ -142,6 +142,6 @@ theorem exists_eventually_redLength_le_half_finrank_of_ancient_of_neg
   have ht : 0 < tau i + b := by linarith
   exact ⟨ht, hq i ht⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

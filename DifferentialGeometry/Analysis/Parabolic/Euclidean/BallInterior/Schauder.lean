@@ -2,7 +2,6 @@ import DifferentialGeometry.Analysis.Parabolic.Euclidean.Cutoff.ClassicalSchaude
 import DifferentialGeometry.Analysis.Parabolic.Euclidean.Cutoff.Gauge
 import DifferentialGeometry.Analysis.Schauder.Cutoff.Parabolic.Ball
 
-
 noncomputable section
 
 open Matrix Real Set

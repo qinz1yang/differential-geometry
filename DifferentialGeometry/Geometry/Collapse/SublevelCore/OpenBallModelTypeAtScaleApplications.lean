@@ -1,13 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenBallModelTypeAtScale
 
-/-!
-# Consumer of LC61 at a fixed scale: open balls of comparable radii are diffeomorphic
-
-From `exists_scale_eventually_open_ball_model_type`: at every fixed scale `R ≥ R₀`, one tail has,
-for all `ρ₁, ρ₂ ∈ [1/5, 2]`, a diffeomorphism of the open ball `B(p_i, ρ₁ R)` onto `B(p_i, ρ₂ R)`
-(both are diffeomorphic to the model).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -20,7 +12,7 @@ namespace DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Operator
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
@@ -39,9 +31,6 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [∀ i, IsRiemannianManifold I (M i)] [hMc : ∀ i, CompleteSpace (M i)]
   [∀ i, IsContinuousRiemannianBundle E (fun x : M i => TangentSpace I x)]
 
-/-- **Consumer of `exists_scale_eventually_open_ball_model_type`.** At every fixed scale
-`R ≥ R₀`, one tail has the open balls `B(p_i, ρ₁ R)` and `B(p_i, ρ₂ R)`, `ρ₁, ρ₂ ∈ [1/5, 2]`,
-diffeomorphic. -/
 theorem exists_scale_eventually_open_balls_diffeomorphic [NoncompactSpace N] {mdim : ℕ}
     (hdim : Module.finrank ℝ E = mdim + 1) (g : SmoothRiemannianMetric I N)
     (hNorm : IsMetricNorm (I := I) (M := N) g) (hsec : ∀ x, SectionalBoundedBelowAt g x 0)

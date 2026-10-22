@@ -6,30 +6,6 @@ import DifferentialGeometry.Geometry.Exponential.Smoothness.Domain
 import DifferentialGeometry.Geometry.Exponential.Smoothness.AtZero.Derivative
 import DifferentialGeometry.Bundle.FiberBundleHausdorff
 
-/-!
-# S-CH11-PORT-B1 port of `Connection.Hessian.FiniteScalarTrace` (`PortC11P`)
-
-Source: donor
-`DifferentialGeometry/Geometry/Connection/Hessian/FiniteScalarTrace.lean` of the
-chapter-11 branch (ch11 HEAD a73e4bdbfd).  The donor file does not elaborate against this tree
-(same lakefile, Lean v4.35.0-rc3, same Mathlib).  All repairs are inside the proof of
-`abstractHessian_eq_deriv_deriv_expMap_of_contMDiffAt_two` and are elaboration-level:
-* `let vE : E := v` (new line 104): `(v : E)` keeps the type `TangentSpace I x` (the ascription is
-  only a defeq check), so `ChartedSpace E (TangentSpace I x)` was demanded; `vE` really has type
-  `E`.  `hline` (line 110) and `mfderiv_expMap_smul` (line 118) use `vE` instead of `(v : E)`.
-* lines 118-127: `simpa only [zero_smul] using hzero` becomes `simp only [zero_smul]; exact hzero`
-  (the `simpa` closing check is reducible-only), and the final `simpa only [zero_smul,
-  mfderiv_expMap_at_zero, id_apply] using hv` is replaced by a local `key` rewriting the
-  base point `0 • vE` (a dependent argument, which `simp` cannot rewrite) with
-  `mfderiv_expMap_at_zero`, then `exact hv.trans (key _ (zero_smul ℝ _))`; same pattern as
-  `MinimalSurface/Variation/ParamNormalFamilyWS.lean`.
-* line 136: `hunit` states its right side as `(1 : ℝ)` instead of
-  `(1 : TangentSpace 𝓘(ℝ, ℝ) 0)` so that `rw [hunit, hvelocity, ...]` finds the left side of
-  `hvelocity` syntactically.
-No statement, definition or proof idea is altered.  The module
-`Connection.Hessian.FiniteScalarTrace` is a shim re-exporting this file.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -49,8 +25,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M]
 
-/-- The intrinsic scalar Hessian is the covariant derivative of the actual
-metric gradient under the finite regularity needed to define both derivatives. -/
 theorem abstractHessian_eq_inner_cov_gradientFun_of_contMDiffAt_two
     (g : SmoothRiemannianMetric I M) {f : M → ℝ} {x : M}
     (hf : ContMDiffAt I 𝓘(ℝ, ℝ) 2 f x) (v w : TangentSpace I x) :
@@ -65,8 +39,6 @@ theorem abstractHessian_eq_inner_cov_gradientFun_of_contMDiffAt_two
   rw [hflat] at hdual
   exact hdual
 
-/-- The genuine Levi-Civita Laplacian is the trace of the intrinsic Hessian in
-any actual metric-orthonormal basis. Only C2 regularity of the scalar is used. -/
 theorem laplacian_eq_sum_abstractHessian_of_contMDiffAt_two
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     (g : SmoothRiemannianMetric I M) {f : M → ℝ} {x : M}
@@ -93,8 +65,6 @@ theorem laplacian_eq_sum_abstractHessian_of_contMDiffAt_two
   · intro hi
     exact absurd (Finset.mem_univ i) hi
 
-/-- A physical exponential ray computes the intrinsic Hessian of a C2 scalar.
-The metric, base point and tangent vector are those occurring in `expMap`. -/
 theorem abstractHessian_eq_deriv_deriv_expMap_of_contMDiffAt_two
     (g : SmoothRiemannianMetric I M) {f : M → ℝ} {x : M}
     (hf : ContMDiffAt I 𝓘(ℝ, ℝ) 2 f x) (v : TangentSpace I x) :

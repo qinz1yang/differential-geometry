@@ -2,24 +2,9 @@ import DifferentialGeometry.Geometry.Collapse.FixtureC2.SphereLoopSlimCentre
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyEdge
 import DifferentialGeometry.Geometry.Collapse.LocalExport.ZeroModelBall
 
-/-!
-# The families of the sphere loop: non-empty slim family, empty circle / edge / zero families
-(S-FIXTURE-C2b, F2, G3 file 3)
-
-At the constant scale `ρ ≡ R` every point of the sphere loop of length `ℓ = N Δ R` has splitting
-rank exactly one (`loopRank_eq_one_FXC2`): the circle stratum (rank two), the zero stratum and the
-rank-three stratum are empty and no point is a strong edge point. The families are
-
-* `loopSlim_FXC2`: the NON-EMPTY slim family, centres `π_0 (z₀, k Δ R)`, `k < N` (spacing `Δ R`:
-  disjoint `Δ R / 3`-balls, covering radius `Δ R / 2 + D₀ ≤ Δ R`, at most `4·10⁶` centres within
-  `2·10⁶ Δ R`), with the LC87 slim centre (`SlimCentre`) at every centre;
-* `loopCircle_FXC2`, `loopEdge_FXC2`, `loopZero_FXC2`: the empty circle, edge and zero families;
-* `loopFamilyE_FXC2 : LocalChartFamilyE …` combining them (exhaustion by the slim balls).
--/
-
 set_option autoImplicit false
 noncomputable section
-open Set Function Metric Bundle GC.MetricGeometry
+open Set Function Metric Bundle DifferentialGeometry.MetricGeometry
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
@@ -38,7 +23,6 @@ namespace DifferentialGeometry.Geometry.Collapse
 local notation "S2" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-/-- The multiplicity bounds of the empty families are nonnegative. -/
 theorem multiplicity_ratio_nonneg_FXC2 (K r₁ r₂ : ℝ) (hK : K < 0) (h₁ : 0 < r₁)
     (h₂ : 0 < r₂) : 0 ≤ modelVolume K 3 r₁ / modelVolume K 3 r₂ :=
   div_nonneg (modelVolume_pos (by norm_num) h₁ ⟨h₁.le, fun h => absurd h (not_lt.mpr hK.le)⟩).le
@@ -52,14 +36,12 @@ variable (ℓ : LoopLen_FXC2) {R : ℝ} (hR : 0 < R) {β : ℕ → ℝ} {D0 : �
   (hℓ : 8 * R / β 1 ≤ ℓ.1)
 
 include hR hD0 hβ1 hβ1' hβ2 hβ3 hthin hℓ in
-/-- No point of the loop lies in a stratum other than the one-stratum. -/
 theorem loopNotMemStratum_FXC2 {k : Fin 4} (hk : k ≠ 1) (p : LoopC_FXC2 ℓ) :
     p ∉ scaledSplittingStratum.{0, 0} (fun _ : LoopC_FXC2 ℓ => R) (fun _ => hR) β k := by
   rw [loopStratum_ne_one_empty_FXC2 ℓ hR hD0 hβ1 hβ1' hβ2 hβ3 hthin hℓ hk]
   exact notMem_empty p
 
 include hR hD0 hβ1 hβ1' hβ2 hβ3 hthin hℓ in
-/-- **The empty circle family** (no point of the two-stratum). -/
 def loopCircle_FXC2 :
     CircleFamily 𝓘(ℝ, E3) (LoopC_FXC2 ℓ) (fun _ => R) (fun _ => hR) β where
   centres := ∅
@@ -85,8 +67,6 @@ def loopCircle_FXC2 :
 variable {Δ σc μ b s b' s' ε γc βc : ℝ}
 
 include hR hD0 hβ1 hβ1' hβ2 hβ3 hthin hℓ in
-/-- **The empty edge family** (no strong edge point; the antecedent of `covers_nonslim` is
-refuted by the thin approximation at the tolerance `β 1`). -/
 def loopEdge_FXC2 (hΔ : 1 ≤ Δ) (hbs : b + s ≤ 1 / 100) :
     EdgeFamily (LoopC_FXC2 ℓ) (loopMetric3_FXC2 ℓ) (loopMS3_hmetric_FXC2 ℓ) (fun _ => R)
       (fun _ => hR) β Δ σc μ b s b' s' ε γc βc where
@@ -110,7 +90,6 @@ def loopEdge_FXC2 (hΔ : 1 ≤ Δ) (hbs : b + s ≤ 1 / 100) :
 variable {δ εr e T V : ℝ}
 
 include hR hD0 hβ1 hβ1' hβ2 hβ3 hthin hℓ in
-/-- **The empty zero family** (no point of the zero stratum; the models are the loop itself). -/
 def loopZero_FXC2 :
     ZeroModelFamily 𝓘(ℝ, E3) (LoopC_FXC2 ℓ) (loopMetric3_FXC2 ℓ) (fun _ => R) (fun _ => hR) β
       (fun _ : LoopC_FXC2 ℓ => LoopC_FXC2 ℓ) (fun _ : LoopC_FXC2 ℓ => PUnit.{1})
@@ -142,7 +121,6 @@ theorem loop_two_R_le_FXC2 : 2 * R ≤ ℓ.1 := by
 include hΔ hR in
 theorem loop_sp_pos_FXC2 : 0 < Δ * R := mul_pos (by linarith) hR
 
-/-- The index of a centre. -/
 def loopSlimA_FXC2 (j : LoopC_FXC2 ℓ) (hj : j ∈ loopCentres_FXC2 ℓ z₀ (Δ * R) N) : ℝ :=
   ((Classical.choose (Set.mem_range.mp hj) : Fin N) : ℕ) * (Δ * R)
 
@@ -154,8 +132,6 @@ theorem loopSlimHja_FXC2 (j : LoopC_FXC2 ℓ) (hj : j ∈ loopCentres_FXC2 ℓ z
   rfl
 
 include hR1 hD00 hD0 hβ1 hβ1' hβ2 hβ3 hthin hℓ hN hΔR hβ0 hσs hσs1 hvs hK in
-/-- **The NON-EMPTY slim family of the sphere loop**: the net of the `N` centres
-`π_0 (z₀, k Δ R)` with the LC87 slim centre at every centre. -/
 def loopSlim_FXC2 :
     SlimFamily (LoopC_FXC2 ℓ) (loopMetric3_FXC2 ℓ) (loopMS3_hmetric_FXC2 ℓ) (fun _ => R)
       (fun _ => hR) β Δ σs K where

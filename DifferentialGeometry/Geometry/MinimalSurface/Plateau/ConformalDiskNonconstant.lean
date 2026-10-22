@@ -2,8 +2,6 @@ import DifferentialGeometry.Geometry.MinimalSurface.Plateau.AngleTrace
 import DifferentialGeometry.Geometry.Metric.CurveUnitReparametrization
 import Mathlib.Analysis.Calculus.MeanValue
 
-
-
 noncomputable section
 
 open Set Function Bundle Manifold DifferentialGeometry
@@ -14,9 +12,6 @@ namespace DifferentialGeometry.Geometry
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
-
-
-
 
 theorem IsConformalMinimizingDisk.nonconstant
     {g : SmoothRiemannianMetric 𝓘(ℝ, E) M} {γ : freeLoop M}

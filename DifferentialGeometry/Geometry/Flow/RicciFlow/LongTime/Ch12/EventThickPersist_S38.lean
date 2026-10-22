@@ -2,27 +2,18 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.EventRightFami
 
 set_option autoImplicit false
 
-/-!
-# CH12-S38 / G2 reduction: `hevent` of S37 from right-limit persistence
-
-`hevent_of_persist_S38`: the event-time emptiness hypothesis of
-`hempty_postStage_of_slice_empty_S37` follows from the slice emptiness `hslice` and the pure-geometry
-persistence of thickness along a smooth one-parameter family of metrics (`hpersist`, an inline
-hypothesis whose proof is not in the tree).
--/
-
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian
-open GC.LongTime Set Filter
+open DifferentialGeometry.RicciFlow.LongTime Set Filter
 open scoped Manifold ContDiff ENNReal Topology
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 theorem hevent_of_persist_S38 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (hslice : ∀ w : ℝ, 0 < w → ∃ T : ℝ, ∀ s : RegularSlice F.observation, T ≤ s.time →
       ∀ (p : s.stage.Carrier) (ρ : ℝ), 0 < ρ →
         curvatureRadius s.normalizedMetric p = ENNReal.ofReal ρ →
@@ -80,9 +71,8 @@ theorem hevent_of_persist_S38 {P : OrientedThreeStage.{u}} {g : P.Metric}
     exact hT s (hTt.trans hs1.le) q ρ hρ hc hv
   exact key _ hst (G s.time) hsm' p' ρ hρ hc hv
 
-/-- Buffered persistent cores with `count = 0`, from slice emptiness and right-limit persistence. -/
 theorem bufferedPersistentCores_count_zero_of_persist_S38 {P : OrientedThreeStage.{u}}
-    {g : P.Metric} (F : GC.Interface.RawSurgery P g) (K : ℕ)
+    {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ)
     (hslice : ∀ w : ℝ, 0 < w → ∃ T : ℝ, ∀ s : RegularSlice F.observation, T ≤ s.time →
       ∀ (p : s.stage.Carrier) (ρ : ℝ), 0 < ρ →
         curvatureRadius s.normalizedMetric p = ENNReal.ofReal ρ →
@@ -102,4 +92,4 @@ theorem bufferedPersistentCores_count_zero_of_persist_S38 {P : OrientedThreeStag
   bufferedPersistentCores_count_zero_of_slice_empty_S37 F K hslice
     (hevent_of_persist_S38 F hslice hpersist)
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

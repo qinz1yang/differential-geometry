@@ -12,7 +12,7 @@ noncomputable section
 open Bundle Manifold Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.Topology
 open DifferentialGeometry.Geometry.Curvature (admitsConstantPositiveSectionalCurvature
@@ -147,4 +147,4 @@ theorem MetricCutCapEvent.finite_discardedComponents {P Q : OrientedThreeStage.{
     (E : MetricCutCapEvent P Q a s) : Finite (ConnectedComponents E.discarded.Carrier) :=
   ClosedOrientedManifold.finite_components E.discarded.toClosedOrientedManifold
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

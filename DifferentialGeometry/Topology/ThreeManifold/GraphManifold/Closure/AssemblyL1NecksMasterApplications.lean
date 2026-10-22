@@ -1,27 +1,17 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyL1NecksMaster
 
-/-!
-# Chapter-14 assembly, item L1, G3b / T1′: the master bicollar as a partial diffeomorphism
-
-Lane ASM-L1m. Consumer of E2b (`BallHandleCycle.exists_masterDomain`): the master map of a rim is,
-on the master domain of a small height `η'`, an actual partial diffeomorphism `Φ` from
-`ℝ² × ℝ` into `W`, whose ball side is exactly the heights `s ≤ 0`
-(`BallHandleCycle.exists_masterPartialDiffeomorph`). This is the form in which the rim neck (E2)
-restricts it.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
   Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 local instance ballCharts_ASML1mA : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 2
@@ -42,9 +32,6 @@ theorem zero_mem_masterDomain {η Y : ℝ} (hη : 0 < η) (hY : 0 < Y) :
   · change -η < (0 : ℝ)
     linarith
 
-/-- **The master bicollar as a partial diffeomorphism.** Under the hypotheses of E2b, for a
-small height `η'` the master map is a partial diffeomorphism on `masterDomain η' Y` whose ball side
-is exactly `s ≤ 0`. -/
 theorem BallHandleCycle.exists_masterPartialDiffeomorph {W : CompactCarrier.{u}}
     (C : BallHandleCycle W)
     (k : Fin C.len) (b : Bool) {a : ℝ} (ha : 3 / 4 < a) (ha' : a ≤ 2)
@@ -93,4 +80,4 @@ theorem BallHandleCycle.exists_masterPartialDiffeomorph {W : CompactCarrier.{u}}
   rw [hΦ q]
   exact hball q (hsrc ▸ hq)
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

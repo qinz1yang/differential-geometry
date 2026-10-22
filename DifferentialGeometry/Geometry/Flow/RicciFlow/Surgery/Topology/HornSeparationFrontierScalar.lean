@@ -8,11 +8,11 @@ noncomputable section
 open Set Filter Function TopologicalSpace Manifold
 open scoped Manifold ContDiff ENNReal Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.TerminalCorePresentation
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.TerminalCorePresentation
 
 open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Topology.SphereSeparation
 
 universe u
@@ -374,4 +374,4 @@ theorem exists_strongNeck_threshold_of_horn_point_at_slice_of_frontier_scalar_lt
     ⟨y, hyU, rfl⟩ ⟨z, hzV, rfl⟩ (hfar y hy) (hy'.trans_le hup3) (hfar z hz)
     (hz'.trans_le hup3)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.TerminalCorePresentation
+end DifferentialGeometry.RicciFlow.Surgery.Topology.TerminalCorePresentation

@@ -26,7 +26,6 @@ variable {n : ℕ} {H : Type*} [TopologicalSpace H] {M : Type*} [TopologicalSpac
 
 def whitneyBdry : Set (Fin 2 → ℝ) := whitneyHalf ∩ {y | y 1 = 0 ∨ y 0 ^ 2 + y 1 ^ 2 = 1}
 
-
 theorem exists_normalFrame_boundary {m ℓ : ℕ} (hℓ : 2 ≤ ℓ) (hℓm : ℓ + 2 ≤ m)
     {T : (Fin 2 → ℝ) → Fin 2 → (Fin m → ℝ)} {SL : (Fin 2 → ℝ) → Fin ℓ → (Fin m → ℝ)}
     {SR : (Fin 2 → ℝ) → Fin (m - ℓ) → (Fin m → ℝ)} (hW : IsWhitneyFrame hℓ hℓm T SL SR) :
@@ -863,7 +862,6 @@ theorem exists_normalFrame_boundary {m ℓ : ℕ} (hℓ : 2 ≤ ℓ) (hℓm : �
       exact hcornerR y hy hy1 hyc j hj
     · simp only [hFb, hy1, h, ↓reduceIte, ↓reduceDIte]
 
-
 theorem exists_normalFrame_euclid {m ℓ : ℕ} (hℓ : 2 ≤ ℓ) (hℓm : ℓ + 2 ≤ m)
     (hext : ℓ + 3 ≤ m ∨ 3 ≤ ℓ) {T : (Fin 2 → ℝ) → Fin 2 → (Fin m → ℝ)}
     (hT : ContinuousOn T whitneyHalf) (hTi : ∀ y ∈ whitneyHalf, LinearIndependent ℝ (T y))
@@ -1487,7 +1485,6 @@ theorem exists_normalFrame_euclid {m ℓ : ℕ} (hℓ : 2 ≤ ℓ) (hℓm : ℓ 
       have hj' : ι ⟨(j : ℕ) - (ℓ - 1), by have := j.isLt; omega⟩ = j := by
         ext; simp [ι]; omega
       rwa [hj'] at this
-
 
 end DifferentialGeometry.Topology
 end

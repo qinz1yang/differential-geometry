@@ -16,7 +16,6 @@ theorem ContDiffAt.le_laplacian_norm_sq_of_norm_laplacian_le
   rw [hf.laplacian_norm_sq]
   nlinarith only [hi, hm]
 
-
 theorem ContDiffAt.laplacian_norm_sq_nonneg_of_norm_laplacian_le
     {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     [FiniteDimensional ℝ E] [NormedAddCommGroup F] [InnerProductSpace ℝ F]

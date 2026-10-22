@@ -2,28 +2,6 @@ import DifferentialGeometry.Geometry.Metric.Approximation.CoarseBorderEnclosure
 import DifferentialGeometry.Analysis.Calculus.Cutoff.IntervalProfiles
 import DifferentialGeometry.Geometry.Collapse.EdgeScaledSmoothing
 
-/-!
-# LFR28, step 5: the smooth compactly supported source cutoff
-
-Blueprint 207A, LFR28 (`thm:collapse-finite-source-edge-packet`, A:27223–27467), last sentence of
-the statement and proof step 5 (A:27446–27455): "Choose smooth profiles with plateau
-`[-8Δ, 8Δ]` in the first variable and `(-∞, 8Δ]` in the second, supported respectively in
-`[-8.9Δ, 8.9Δ]` and `(-∞, 8.9Δ]`. Their product evaluated at `(f_i, η_i)` is smooth: the second
-profile is constant near the nonsmooth core, and its transition lies in LFR27's smooth collar.
-Repeating (LFR28.6) with `9` in place of `4` puts its closed support inside `B(p_i, 13Δ)`, strictly
-inside the chart. Extension by zero is therefore smooth and compactly supported."
-
-This step uses only the chart, LFR27's output clauses for `F` (value, continuity, smoothness on its
-collar) and the LFR19 coordinate's value and smoothness; no finite model (LFR14) is involved.
-
-* `coarseBorder_source_slab_nine_subset_ball`: (LFR28.6) with `9` in place of `4`: the slab
-  `{|f| ≤ 9Δ, F/ρ ≤ 9Δ} ∩ B(p, 100Δ)` lies in `B(p, 12.9Δ)` (a copy of W4-F7d1's
-  `coarseBorder_source_slab_subset_ball` with the constants changed).
-* `exists_edge_source_cutoff`: the cutoff `ζ = φ₁(f/Δ) φ₂((F/ρ)/Δ)` on `B(p, 100Δ)`, extended by
-  zero, is smooth on `M`, compactly supported, `[0,1]`-valued, equal to one on
-  `{|f| ≤ 8Δ, F/ρ ≤ 8Δ}`, with `tsupport ζ ⊆ B(p, 13Δ) ∩ {|f| < 9Δ, F/ρ < 9Δ}`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -34,11 +12,10 @@ open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Topology
 open DifferentialGeometry.Analysis
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 variable {X : Type*} [MetricSpace X]
 
-/-- **(LFR28.6) with `9` in place of `4`.** -/
 theorem coarseBorder_source_slab_nine_subset_ball {Q : X → WithLp 2 (ℝ × ℝ)} {p : X} {A : Set X}
     {f F ρ : X → ℝ} {Δ τ μ lam : ℝ} (hΔ : 0 < Δ) (hτ : τ ≤ 1 / 10000) (hμ : μ ≤ 1 / 100)
     (hlam : lam ≤ 1 / 100) (hQp : Q p = 0)
@@ -113,12 +90,11 @@ theorem coarseBorder_source_slab_nine_subset_ball {Q : X → WithLp 2 (ℝ × �
   rw [hQp, dist_zero_right] at h
   nlinarith
 
-
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 private theorem edge_source_cutoff_profile_windows {Δ a b : ℝ} (hΔ : 0 < Δ)
     (hP : intervalPlateauProfile (-(89 / 10)) (-8) 8 (89 / 10) (a / Δ) *
@@ -151,7 +127,6 @@ variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
-/-- **LFR28, step 5.** See the module docstring. -/
 theorem exists_edge_source_cutoff (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm g)
     {Q : M → WithLp 2 (ℝ × ℝ)} {p : M} {A O : Set M} {f F ρ : M → ℝ} {Δ τ μ : ℝ} {Λ : ℝ≥0}
     (hΔ : 0 < Δ) (hτ : τ ≤ 1 / 10000) (hμ : μ ≤ 1 / 100) (hQp : Q p = 0)
@@ -180,7 +155,6 @@ theorem exists_edge_source_cutoff (g : SmoothRiemannianMetric I M) (hEnorm : IsM
     mul_lt_mul_of_pos_right (by norm_num) hΔ
   have hchart : 129 / 10 * Δ < 100 * Δ :=
     mul_lt_mul_of_pos_right (by norm_num) hΔ
-  -- the scale on the chart ball
   have hρb (x : M) (hx : x ∈ ball p (100 * Δ)) : 99 / 100 ≤ ρ x ∧ ρ x ≤ 101 / 100 := by
     have h := hρ.dist_le_mul x p
     rw [Real.dist_eq, hρp] at h
@@ -194,11 +168,9 @@ theorem exists_edge_source_cutoff (g : SmoothRiemannianMetric I M) (hEnorm : IsM
   have hηc : ContinuousOn (fun x => F x / ρ x) (ball p (100 * Δ)) :=
     hFc.continuousOn.div hρs.continuousOn hρne
   have hfc : ContinuousOn f (ball p (100 * Δ)) := hfs.continuousOn
-  -- nonvanishing forces the strict profile windows
   have hwin (x : M) (hPx : P x ≠ 0) :
       |f x| < 89 / 10 * Δ ∧ F x / ρ x < 89 / 10 * Δ :=
     edge_source_cutoff_profile_windows hΔ hPx
-  -- enclosure (LFR28.6 with 9)
   have henc (x : M) (hx : x ∈ ball p (100 * Δ)) (hPx : P x ≠ 0) : dist x p < 129 / 10 * Δ := by
     obtain ⟨hfx, hηx⟩ := hwin x hPx
     exact coarseBorder_source_slab_nine_subset_ball (f := f) (F := F) (ρ := ρ) hΔ hτ hμ
@@ -232,7 +204,7 @@ theorem exists_edge_source_cutoff (g : SmoothRiemannianMetric I M) (hEnorm : IsM
     have hfx : ContMDiffAt I 𝓘(ℝ, ℝ) ∞ f x := hfs.contMDiffAt (hball.mem_nhds hxb)
     have hηx := hηc.continuousAt (hball.mem_nhds hxb)
     rcases lt_or_ge (F x / ρ x) (8 * Δ) with hlow | hge
-    · -- the second profile is constant one near `x`
+    ·
       have hev : ∀ᶠ y in 𝓝 x, y ∈ ball p (100 * Δ) ∧ F y / ρ y < 8 * Δ :=
         (hball.eventually_mem hxb).and (hηx.eventually (gt_mem_nhds hlow))
       have he : ζ =ᶠ[𝓝 x] fun y => φ₁ (f y / Δ) := by
@@ -243,7 +215,7 @@ theorem exists_edge_source_cutoff (g : SmoothRiemannianMetric I M) (hEnorm : IsM
           (by rw [div_le_iff₀ hΔ]; exact hy.2.le), mul_one]
       exact (hc1.comp_contMDiffAt hfx).congr_of_eventuallyEq he
     rcases lt_or_ge (89 / 10 * Δ) (F x / ρ x) with hhigh | hmid
-    · -- the second profile vanishes near `x`
+    ·
       have he : ζ =ᶠ[𝓝 x] fun _ => (0 : ℝ) := by
         filter_upwards [hball.mem_nhds hxb, hηx.eventually (lt_mem_nhds hhigh)] with y hy hyη
         rw [hζ, indicator_of_mem hy]
@@ -251,7 +223,7 @@ theorem exists_edge_source_cutoff (g : SmoothRiemannianMetric I M) (hEnorm : IsM
         rw [hφ₂, descendingIntervalProfile_zero (by norm_num)
           (by rw [le_div_iff₀ hΔ]; exact hyη.le), mul_zero]
       exact (contMDiffAt_const (c := (0 : ℝ))).congr_of_eventuallyEq he
-    · -- the transition happens inside LFR27's smooth collar
+    ·
       obtain ⟨hρ1, hρ2⟩ := hρb x hxb
       have hρpos : 0 < ρ x := (by norm_num : (0 : ℝ) < 99 / 100).trans_le hρ1
       have hFx : F x = F x / ρ x * ρ x :=
@@ -286,7 +258,7 @@ theorem exists_edge_source_cutoff (g : SmoothRiemannianMetric I M) (hEnorm : IsM
         hFAt.div₀ hρAt hρpos.ne'
       exact ((hc1.comp_contMDiffAt hfx).mul (hc2.comp_contMDiffAt hηAt)).congr_of_eventuallyEq
         hζP
-  · -- compact support
+  ·
     have hsub : tsupport ζ ⊆ closedBall p (129 / 10 * Δ) := by
       apply closure_minimal _ isClosed_closedBall
       intro x hx
@@ -315,7 +287,7 @@ theorem exists_edge_source_cutoff (g : SmoothRiemannianMetric I M) (hEnorm : IsM
       · rw [div_le_iff₀ hΔ]; exact h.2
     rw [hφ₁, hφ₂, intervalPlateauProfile_one (by norm_num) (by norm_num) hf1,
       descendingIntervalProfile_one (by norm_num) (by rw [div_le_iff₀ hΔ]; exact hηx), one_mul]
-  · -- the closed support stays strictly inside the windows
+  ·
     let G : M → ℝ := fun x => max |f x| (F x / ρ x)
     have hcb : closedBall p (129 / 10 * Δ) ⊆ ball p (100 * Δ) :=
       closedBall_subset_ball hchart

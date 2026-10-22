@@ -9,7 +9,7 @@ noncomputable section
 open Bundle Manifold Set Filter
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry (SmoothRiemannianMetric)
 
@@ -98,4 +98,4 @@ theorem standardRoundCovering_degree : standardRoundCovering.degree = 1 := by
   intro y hy
   exact hy
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

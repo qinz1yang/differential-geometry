@@ -3,7 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedVo
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open MeasureTheory
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
@@ -35,4 +35,4 @@ theorem redVolume_eq_volume_of_finrank_eq_zero
   simp only [redVolume, redDensity_eq_one_of_finrank_eq_zero hdim,
     ENNReal.ofReal_one, lintegral_const, one_mul]
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

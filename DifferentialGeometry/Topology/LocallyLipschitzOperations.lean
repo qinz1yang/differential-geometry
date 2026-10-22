@@ -1,6 +1,5 @@
 import Mathlib.Topology.EMetricSpace.Lipschitz
 
-
 open Set Topology
 
 namespace LocallyLipschitzOn

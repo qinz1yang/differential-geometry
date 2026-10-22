@@ -3,25 +3,19 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.OuterThinStati
 
 set_option autoImplicit false
 
-/-! CH12-O27 G3a — **HPI07 thick-radius transfer** (R4 radius clause).  For one model datum with the S4
-fields there are `w0 > 0` and `T` such that for `t ≥ T` and `0 < w' ≤ w0`, a point `y` of the advertised
-ball whose image is `w'`-thick in the normalized flow lies in the model ball of radius `w'⁻¹`.
-Proof: `hTrans_of_curv_O27` (radius in `[c₀, √8]`, `vol ≤ 2 vol_H(y, 4)`) + `hpi07_log_bound_gen_S35`. -/
-
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology Set Filter
-open Manifold GC.LongTime DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry.RicciFlow.Surgery.Topology Set Filter
+open Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff ENNReal Topology
 universe u
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-/-- **HPI07 transfer (G3a).**  Uniform in `w'`: one `T` serves every `w' ∈ (0, w0]`. -/
 theorem hpi07_thick_transfer_O27 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (K : ℕ)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ)
     (H : FiniteVolumeHyperbolicModel.{u}) (Tr : HyperbolicTruncation H) (start : ℝ)
     (hstart : 0 < start) (α : ℝ → ℝ) (Ω : TopologicalSpace.Opens (ℝ × H.Carrier))
     (map : (t : ℝ) → start ≤ t → H.Carrier → (postStage F.observation t).Carrier)
@@ -67,7 +61,6 @@ theorem hpi07_thick_transfer_O27 {P : OrientedThreeStage.{u}} {g : P.Metric}
   obtain ⟨hlow, hup, hvol⟩ := hT t ht hTt y hy
   obtain ⟨hr1, hr8⟩ := curvatureRadius_bounds_S35 _ _ hc₀ hlow hup hr hcr
   have hc3 : c₀ ^ 3 ≤ r ^ 3 := pow_le_pow_left₀ hc₀.le hr1 3
-  -- model volume lower bound at radius 4
   have h2 : ENNReal.ofReal (w' * c₀ ^ 3) ≤ ENNReal.ofReal 2 * ballVolume H.metric y 4 :=
     ((ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_left hc3 hw'.le)).trans hth).trans
       (hvol r hr hr8)
@@ -81,7 +74,6 @@ theorem hpi07_thick_transfer_O27 {P : OrientedThreeStage.{u}} {g : P.Metric}
     rw [hwm, ENNReal.ofReal_div_of_pos (by norm_num : (0 : ℝ) < 2)]
     exact ENNReal.div_le_of_le_mul' h2
   have hd := hlog wm hwm0 hwm1 y hBV
-  -- arithmetic: C₀ + C₁ log (1 / wm) < w'⁻¹
   set u : ℝ := w'⁻¹ with hu
   have hu0 : 0 < u := by positivity
   have hu2 : 2 * C' + 1 ≤ u := by
@@ -111,4 +103,4 @@ theorem hpi07_thick_transfer_O27 {P : OrientedThreeStage.{u}} {g : P.Metric}
   change riemannianEDistOf H.metric H.basepoint y < ENNReal.ofReal u
   exact hd.trans_lt ((ENNReal.ofReal_lt_ofReal_iff hu0).2 hfin)
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

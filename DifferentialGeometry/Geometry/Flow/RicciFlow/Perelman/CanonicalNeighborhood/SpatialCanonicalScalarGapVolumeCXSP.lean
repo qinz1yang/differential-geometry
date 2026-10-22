@@ -2,22 +2,14 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborho
 
 set_option autoImplicit false
 
-/-!
-# CX-SPINE G10：scalar gap 支付 canonical 体积条件
-
-同一 connected component 中，若 C2*R(p)<R(x)，则 x 的 canonical witness 不可能是 whole 型。
-特别地，实际生产 requiresVolume 后可调用已有 ball-volume theorem。
-κ 只依赖 ε/C1/C2，先于 stage、metric、witness、低曲率点和测试半径。
--/
-
 noncomputable section
 
 open Set DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 universe u
 
@@ -39,7 +31,6 @@ private theorem requiresVolume_of_scalar_gap_CXSP {P : OrientedThreeStage.{u}}
   | positive whole data sec => trivial
   | round whole data => exact (hproper whole).elim
 
-/-- 同分支 scalar gap 实际支付 volume 分支，无需把 requiresVolume 当作输入。 -/
 theorem exists_ball_volume_of_spatialCanonicalWitness_of_scalar_gap_CXSP (ε C1 C2 : ℝ) :
     ∃ κ : ℝ, 0 < κ ∧ ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {x : P.Carrier}
       (W : SpatialCanonicalWitness g ε C1 C2 x), W.capTubeHasNeckChart ε →
@@ -52,4 +43,4 @@ theorem exists_ball_volume_of_spatialCanonicalWitness_of_scalar_gap_CXSP (ε C1 
   intro P g x W hchart p hp hgap r hr hcurv
   exact hvol W hchart (requiresVolume_of_scalar_gap_CXSP W hp hgap) r hr hcurv
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

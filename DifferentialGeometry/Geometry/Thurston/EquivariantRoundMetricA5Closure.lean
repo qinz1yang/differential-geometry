@@ -3,20 +3,6 @@ import DifferentialGeometry.Geometry.Thurston.EquivariantRoundMetricA5DecayOfIII
 import DifferentialGeometry.Geometry.Thurston.EquivariantRoundMetricA5CommutatorTower
 import DifferentialGeometry.Geometry.Thurston.EquivariantRoundMetricA5CommutatorLimit
 
-/-!
-# The surface lemma U1 without hypotheses
-
-Chapter 7, surface lemma U1, closure of the ledger row. Lane U1C2 proved the frozen (iii)
-`surfaceFlow_tracelessHess_derivative_decay`, so `a5_decay_of_iii` gives the scalar curvature
-rate `|2 (Tm - t) R - 2| ≤ C (Tm - t)^δ` for every maximal surface Ricci flow of positive scalar
-curvature (`a5_decay_unconditional`). Through `surfaceFlow_ha5_of_scalar_rate` (lane U1C) this is
-the hypothesis `ha5` of `exists_isometryInvariant_roundMetric_of_a5` (lane U1E2), and
-`exists_isometryInvariant_roundMetric_proved` has exactly the statement of the ledger lemma
-`exists_isometryInvariant_roundMetric` of `NonnegativeClassificationProof.lean`, which keeps its
-`sorry`; the chapter-7 consumers use the proved statement
-(`NonnegativeClassificationUnconditional.lean`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -24,11 +10,11 @@ noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open Set
 open scoped Manifold ContDiff
 
-namespace GC.Geometry
+namespace DifferentialGeometry.Geometry
 
 local notation "MM2" => DifferentialGeometry.Topology.Morse.MorseModel 2
 
@@ -63,4 +49,4 @@ theorem exists_isometryInvariant_roundMetric_proved {N : Type*} [TopologicalSpac
         (a5_decay_unconditional finrank_euclideanSpace_fin hTm S hS hscal hmax))
     h hscal
 
-end GC.Geometry
+end DifferentialGeometry.Geometry

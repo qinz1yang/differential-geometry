@@ -5,12 +5,11 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Shi.Restriction
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
 import DifferentialGeometry.Topology.SigmaCompactOpen
 
-
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Set
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
@@ -23,7 +22,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [T2Space M]
   {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
   [T2Space N] [SigmaCompactSpace N]
-
 
 theorem exists_local_solution_of_partialDiffeomorph
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := N) D)
@@ -69,7 +67,6 @@ theorem exists_local_solution_of_pullback
   intro x v w
   exact (hmetric t x v w).trans (hmet t (x : M) x.property v w).symm
 
-
 theorem ricCovTower_normSq_eq_of_local_pullback
     (Phi : PartialDiffeomorph I I M N ∞)
     (U : TopologicalSpace.Opens M)
@@ -103,4 +100,4 @@ theorem ricCovTower_normSq_eq_of_local_pullback
     ricCovTower_normSq0S_restrictOpen (I := I) h V p (e x)]
   rfl
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

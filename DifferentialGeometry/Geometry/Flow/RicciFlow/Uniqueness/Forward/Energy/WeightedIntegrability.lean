@@ -4,7 +4,7 @@ import DifferentialGeometry.Analysis.Integration.CompactExhaustionCutoff
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor.Coordinates
 open DifferentialGeometry.Analysis DifferentialGeometry.Integral.Measure
@@ -81,4 +81,4 @@ theorem intervalIntegrable_weighted_forwardUniqueDensity_on_Ioo
     simp only [smul_eq_mul]
     ring
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

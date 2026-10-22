@@ -73,7 +73,7 @@ private theorem contDiff_of_contDiffAt_grid {f : ℝ → F} {n : ℕ∞ω} {N : 
 
 end Function.Periodic
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+namespace DifferentialGeometry.RicciFlow.Extinction.Families
 
 open Surgery.Topology Width CurveShortening
 
@@ -156,7 +156,7 @@ theorem contMDiff_flatPolygon (g : SmoothRiemannianMetric I Q)
   intro x
   exact contMDiffAt_of_contDiffAt_comp_embedding e hglobal.contDiffAt
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+end DifferentialGeometry.RicciFlow.Extinction.Families
 
 end
 
@@ -169,7 +169,7 @@ noncomputable section
 open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+namespace DifferentialGeometry.RicciFlow.Extinction.Families
 
 open DifferentialGeometry.Analysis
 
@@ -229,7 +229,7 @@ theorem flatPolygon_apply_of_mem_Icc (g : SmoothRiemannianMetric I Q)
       exact (polygonVertex_period γ hN).symm
   · exact flatPolygon_apply_of_mem_Ico g P N γ hN hi hiN ⟨hx.1, hx'⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+end DifferentialGeometry.RicciFlow.Extinction.Families
 
 end
 
@@ -242,7 +242,7 @@ noncomputable section
 open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+namespace DifferentialGeometry.RicciFlow.Extinction.Families
 
 open Surgery.Topology Width CurveShortening
 
@@ -278,9 +278,9 @@ theorem continuousOn_shortSegment_flat_piece_jets
   change P.beta ((N : ℝ) * t - i) ∈ Ioo (-1 : ℝ) 2
   constructor <;> linarith [hbeta.1, hbeta.2]
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+end DifferentialGeometry.RicciFlow.Extinction.Families
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+namespace DifferentialGeometry.RicciFlow.Extinction.Families
 
 open Surgery.Topology Width CurveShortening
 
@@ -377,7 +377,6 @@ private theorem continuousOn_unit_strip_of_subdivision
       simpa only [Nat.cast_add, Nat.cast_one] using hc
   simpa only [div_self hNpos.ne'] using hchain N le_rfl
 
-
 private theorem continuousOn_flatPolygon_jets_of_grid
     {K F : Type*} [TopologicalSpace K] [TopologicalSpace F]
     {N : ℕ} (hN : 0 < N)
@@ -418,7 +417,7 @@ theorem continuous_flatPolygon_jets_of_shortSegment [I.Boundaryless]
       exact congrArg e.map (flatPolygon_add_one g P N (v k) t)
     exact DifferentialGeometry.Topology.periodic_iteratedDeriv hp j t
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+end DifferentialGeometry.RicciFlow.Extinction.Families
 
 end
 
@@ -429,7 +428,7 @@ section
 noncomputable section
 open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold ContDiff Topology ENNReal
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+namespace DifferentialGeometry.RicciFlow.Extinction.Families
 open Surgery.Topology Width CurveShortening
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
  [FiniteDimensional ℝ E] {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -507,7 +506,7 @@ theorem continuous_flatPolygon_jets_of_radius [I.Boundaryless] [RegularSpace Q]
     (fun k i hi hiN => hsegment _ _ (hcanonical k i hi hiN))
     (isOpen_shortSegment_pairs g radius) hshort hcanonical j
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+end DifferentialGeometry.RicciFlow.Extinction.Families
 
 end
 

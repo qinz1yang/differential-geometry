@@ -94,7 +94,7 @@ theorem exists_isCompact_basepoint_images_of_metric_bounds
           · exact (g.pos y w hw).le
         have hcoef : C ≤ (C + 1) ^ 2 := by nlinarith
         exact (hquad y hy w).2.trans (mul_le_mul_of_nonneg_right hcoef hnn)
-      have hd := PDE.RicciFlow.Perelman.KappaSolutions.edistOf_map_le_of_metric_upper_on_ball
+      have hd := DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.edistOf_map_le_of_metric_upper_on_ball
         g g Φ x z hr hL hsource hupper hz'
       change riemannianEDistOf g (Φ x) (Φ z) < ENNReal.ofReal ((C + 1) * r)
       rw [ENNReal.ofReal_mul hL.le]

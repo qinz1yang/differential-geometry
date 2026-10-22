@@ -1,29 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.EventualAnnularCutoff
 import DifferentialGeometry.Geometry.Collapse.GoodAnnulusConeScaleRiemannian
 
-/-!
-# LC31 with its Riemannian limit models
-
-Blueprint 207A, LC31 (`thm:collapse-eventual-radial-cutoff`, A:21294–21355): "Retain LC24's fixed
-data, smooth compactness and Tits-cone inputs, and the smoothing/comparison inputs of LC30." The
-metric form `exists_eventual_annularCutoff` (`EventualAnnularCutoff.lean`) composes the METRIC form of
-LC24; its cone is the cone of a metric limit. Here the same argument is run on the Riemannian
-binding of LC24, `exists_good_annulus_riemannian_cone_scale` (smooth compactness input in the form of
-LC56's item (1): a family of complete Riemannian limit models with `sec ≥ 0`), so the cone map,
-the LC30 radial function `η` and the cutoff `ζ = Φ ∘ η` are attached to the cone of an actual
-Riemannian limit model `N_b` (identified by its Kleiner–Lott maps from the blow-downs of `N_b`).
-The curvature input of LC30 is the standing buffer `sec ≥ -(L_α ρ_α(p))⁻²` on
-`B(p, L_α ρ_α(p))`, `L_α → ∞`, transferred to `sec_ĝ ≥ -(1/60)²` on `B_ĝ(p, 400)` on a tail chosen
-AFTER `V` (`L_α ≥ 400 V`, the blueprint's `H > 400 V`); LC31 at the supplied scale
-(`exists_annularCutoff_of_kleinerLottApprox`) is applied to the SAME cone map.
-
-The conclusion is stated in the rescaled units `d̂ = (r_p^0)⁻¹ d` of `ĝ = (r_p^0)⁻² g^α`, with the
-scale written as `r_p^0 ∈ [T ρ_α(p), V ρ_α(p)]`. Deviations as in the metric form: `ε < 1`,
-`e < 1/40`, `T > 0` (the row: `ε < 1/4`, `e < min(ε, 1/40)`, `T > 1`).
-
-* `exists_eventual_annularCutoff_riemannian`: LC31 with the Riemannian limit models.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -34,7 +11,7 @@ open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Analysis.Calculus
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -53,14 +30,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NeZero (Module.finrank ℝ E')]
   {H' : Type*} [TopologicalSpace H'] {I' : ModelWithCorners ℝ E' H'} [I'.Boundaryless]
 
-/-- **LC31 with the Riemannian limit models.** Standing buffer `sec ≥ -(L_α ρ_α(p))⁻²` on
-`B(p, L_α ρ_α(p))` with `L_α → ∞`, and LC24's smooth compactness input with Riemannian limit models
-`(N_b, g_b, n_b)` (complete, `sec ≥ 0`). For `0 < ε < 1`, `0 < e < 1/40`, `T > 0` there are `V ≥ T`
-and `α₀` such that every `α > α₀` and `p ∈ M^α` have a scale `r ∈ [T ρ_α(p), V ρ_α(p)]` at which,
-in the metric `ĝ = r⁻² g^α` (distance `d̂ = r⁻¹ d`): a model `b`, the cone `(C, o)` of `(N_b, n_b)`
-with AC82 data and an actual Kleiner–Lott map with error `δ₀(ε)/2` (LC24), an LC30 radial function
-`η = F` and the cutoff `ζ = Φ ∘ η`, globally smooth, compactly supported, `[0,1]`-valued, one on
-`η⁻¹[3/10, 4/5]`, supported in `{1/5 - e < d̂_p < 9/10 + e}`, `‖∇ζ‖_ĝ ≤ L_Φ (1 + ε)`. -/
 theorem exists_eventual_annularCutoff_riemannian (g : ∀ α, SmoothRiemannianMetric I (M α))
     (hmetric : ∀ α a b, riemannianEDistOf (g α) a b = ENNReal.ofReal (dist a b))
     (ρ : ∀ α, M α → ℝ) (hρ : ∀ α x, 0 < ρ α x) {L : ℕ → ℝ} (hL : Tendsto L atTop atTop)
@@ -129,7 +98,6 @@ theorem exists_eventual_annularCutoff_riemannian (g : ∀ α, SmoothRiemannianMe
         mul_le_mul_of_nonneg_left hrV (by norm_num)
       _ = 400 * V * ρ α p := (mul_assoc _ _ _).symm
       _ ≤ L α * ρ α p := mul_le_mul_of_nonneg_right hLα hρpos.le
-  -- the curvature transfer to the cone scale (before the rescaled metric is installed)
   have hsec' : ∀ y ∈ @Metric.ball (M α) ((mM α).rescale r⁻¹
       (inv_pos.mpr hr)).toPseudoMetricSpace p 400,
       SectionalBoundedBelowAt (scaleMetric (r⁻¹ ^ 2)
@@ -159,7 +127,6 @@ theorem exists_eventual_annularCutoff_riemannian (g : ∀ α, SmoothRiemannianMe
     rw [heq]
     exact neg_le_neg hinv
   refine ⟨r, hr, hTr, hrV, ?_⟩
-  -- the Riemannian package of the metric `ĝ` at the cone scale
   let mR : MetricSpace (M α) := (mM α).rescale r⁻¹ (inv_pos.mpr hr)
   let ĝ : SmoothRiemannianMetric I (M α) := scaleMetric (r⁻¹ ^ 2) (pow_pos (inv_pos.mpr hr) 2) (g α)
   let : RiemannianBundle (fun x : M α => TangentSpace I x) := ⟨ĝ.toRiemannianMetric⟩

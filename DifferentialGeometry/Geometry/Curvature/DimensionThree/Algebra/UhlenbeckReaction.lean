@@ -13,59 +13,44 @@ noncomputable section
 
 variable (R : Fin 3 → Fin 3 → ℝ)
 
-
 def kd (i j : Fin 3) : ℝ := if i = j then 1 else 0
 
-
 def sc : ℝ := R 0 0 + R 1 1 + R 2 2
-
 
 def rm (a b c d : Fin 3) : ℝ :=
   -R a c * kd b d + R b c * kd a d + R a d * kd b c - R b d * kd a c
     + (sc R / 2) * (kd a c * kd b d - kd b c * kd a d)
 
-
 def Bt (a b c d : Fin 3) : ℝ := ∑ e, ∑ f, rm R a e b f * rm R c e d f
-
 
 def Bsharp (a b c d : Fin 3) : ℝ :=
   Bt R a b c d - Bt R a b d c + Bt R a c b d - Bt R a d b c
-
 
 def drift (a b c d : Fin 3) : ℝ :=
   ∑ p, (R a p * rm R p b c d + R b p * rm R a p c d
         + R c p * rm R a b p d + R d p * rm R a b c p)
 
-
 def Cc (i j : Fin 3) : ℝ := ∑ k, ∑ l, rm R i k j l * R k l
-
 
 def Rsq (i j : Fin 3) : ℝ := ∑ p, R i p * R p j
 
-
 def normSq : ℝ := ∑ i, ∑ j, R i j * R i j
-
 
 def QRic (i j : Fin 3) : ℝ := -2 * Cc R i j - 2 * Rsq R i j
 
-
 def QS : ℝ := 2 * normSq R
-
 
 def KNQ (a b c d : Fin 3) : ℝ :=
   -QRic R a c * kd b d + QRic R b c * kd a d + QRic R a d * kd b c - QRic R b d * kd a c
     + (QS R / 2) * (kd a c * kd b d - kd b c * kd a d)
 
-
 def Gg (a b c d : Fin 3) : ℝ :=
   4 * R a c * R b d - 4 * R a d * R b c
     + sc R * (-R a c * kd b d - kd a c * R b d + R b c * kd a d + kd b c * R a d)
 
-
 def knC (a b c d : Fin 3) : ℝ :=
   -Cc R a c * kd b d + Cc R b c * kd a d + Cc R a d * kd b c - Cc R b d * kd a c
     + (-normSq R / 2) * (kd a c * kd b d - kd b c * kd a d)
-
 
 def knRsq (a b c d : Fin 3) : ℝ :=
   -Rsq R a c * kd b d + Rsq R b c * kd a d + Rsq R a d * kd b c - Rsq R b d * kd a c
@@ -93,20 +78,17 @@ theorem driftG_eq_knRsq (hR : ∀ i j, R i j = R j i) (a b c d : Fin 3) :
   rw [hR c b, hR d a, hR d b, hR c a]
   split_ifs <;> ring
 
-
 theorem kd_comm (i j : Fin 3) : kd i j = kd j i := by
   unfold kd
   rcases eq_or_ne i j with h | h
   · simp [h]
   · rw [ite_eq_right h, ite_eq_right (Ne.symm h)]
 
-
 theorem rsq_comm (hR : ∀ i j, R i j = R j i) (i j : Fin 3) :
     Rsq R i j = Rsq R j i := by
   unfold Rsq
   refine Finset.sum_congr rfl fun p _ => ?_
   rw [hR i p, hR p j, mul_comm]
-
 
 theorem cc_closed (hR : ∀ i j, R i j = R j i) (i j : Fin 3) :
     Cc R i j = 2 * Rsq R i j - 3 / 2 * sc R * R i j

@@ -1,29 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.CommonOutwardField
 import DifferentialGeometry.Geometry.Comparison.Soul.SoulDiffeomorph
 
-/-!
-# Point-outward normal-flow data on the soul (LC54)
-
-Frozen blueprint master207A, lemma `lem:collapse-compatible-normal-flow` (LC54, lines 22834–22903).
-On a complete connected noncompact manifold with `sec ≥ 0` and a base point `p`, we keep ONE PC
-soul `S` with its normal bundle `νS`, and choose:
-
-* a global smooth field `V` with `|V| ≤ 2`, strictly outward from `S` on `{d_S ≥ r/8}` and equal to
-  the soul's own bounded radial field `W₀` on a neighbourhood of a fixed large ball (so equal to
-  `∇d_S` near the tube annulus), and equal to the LC53 two-target field `X` outside a larger ball;
-* its complete smooth flow `ϕ`, a radius `ℓ > 0`, and the ACTUAL normal-flow diffeomorphism
-  `e = normalFlowMap g hEnorm S ϕ ℓ : νS ≃ M` with `e (q, 0) = q`;
-* `A₂ > 0` with `g(V, w) ≤ -1/4` for every inward unit minimizing direction `w` to `p` at every
-  `q` with `d(p, q) ≥ A₂`.
-
-The field is modified BEFORE the flow/gluing step, exactly as the blueprint prescribes:
-`V = (1 - χ) W₀ + χ X` with a smooth cutoff `χ`. The rest is the PC proof of
-`exists_soul_normal_diffeomorph` (`Soul/SoulDiffeomorph.lean`) run with this `V`, keeping the map
-equality of `exists_normalFlow_diffeomorph` (`Soul/NormalFlowGluing.lean`).
-The ray identity `e (q, t v) = ϕ (t - ℓ) (e (q, ℓ v))` for unit `v` and `t > ℓ` is
-`normalFlowMap_ray`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -52,8 +29,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [T2Space (TangentBundle I M)]
 
 omit [ConnectedSpace M] [T2Space (TangentBundle I M)] in
-/-- **Ray identity of the normal-flow map.** For a unit normal vector `v` and `t > ℓ ≥ 0`,
-`normalFlowMap (q, t v) = ϕ (t - ℓ) (normalFlowMap (q, ℓ v))`. -/
 theorem normalFlowMap_ray (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g) (S : Set M) (ϕ : Flow ℝ M) {ℓ t : ℝ}
     (hℓ : 0 ≤ ℓ) (hℓt : ℓ < t) (q : S) (v : normalBundleFiber (I := I) g S q)
@@ -71,9 +46,6 @@ theorem normalFlowMap_ray (g : SmoothRiemannianMetric I M)
   change (⟨q, (ℓ / t) • t • v⟩ : TotalSpace _ (normalBundleFiber (I := I) g S)) = ⟨q, ℓ • v⟩
   rw [smul_smul, div_mul_cancel₀ ℓ ht.ne']
 
-/-- **LC54.** One PC soul, a bounded smooth field `V` that is outward for the point `p` far out,
-its complete flow `ϕ`, and the actual normal-flow diffeomorphism `e = normalFlowMap … ϕ ℓ` of this
-same `V`, `ϕ`, with `e (q, 0) = q`. -/
 theorem exists_point_outward_normalFlow_data [NoncompactSpace M]
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
     (hsec : ∀ x : M, metricRm04At (I := I) g x ∈
@@ -118,11 +90,9 @@ theorem exists_point_outward_normalFlow_data [NoncompactSpace M]
   have hr : 0 < r := lt_min hr₀ hε
   have hrr₀ : r ≤ r₀ := min_le_left _ _
   have hrε : r ≤ ε := min_le_right _ _
-  -- The soul's own bounded radial field and the LC53 two-target field for the same soul.
   obtain ⟨W₀, hW₀bound, hW₀rad, hW₀out⟩ := hfields r hr hrr₀
   obtain ⟨A₀, A₁, hA₀, hA₀₁, -, X, hXbound, -, hXout⟩ :=
     exists_smooth_outward_field_two_targets (I := I) g hEnorm hsec p hScomp
-  -- A ball containing the tube annulus and `B̄(p, A₁)`, and the cutoff `χ`.
   set T : Set M := {q : M | r / 4 ≤ infDist q S ∧ infDist q S ≤ r / 2} with hTdef
   have hT : IsCompact T :=
     (isCompact_infDist_sublevel g hEnorm hScomp hSne (r / 2)).of_isClosed_subset
@@ -140,7 +110,6 @@ theorem exists_point_outward_normalFlow_data [NoncompactSpace M]
       isClosed_closedBall isOpen_ball.isClosed_compl hdisj
   have hχ0 : ∀ q ∈ closedBall p R', χ q = 0 := fun q hq => hχzero.self_of_nhdsSet q hq
   have hχ1 : ∀ q ∉ ball p (R' + 1), χ q = 1 := fun q hq => hχone.self_of_nhdsSet q hq
-  -- The patched field.
   have hsmooth : ContMDiff I I.tangent ∞
       (T% fun q => (1 - χ q) • W₀ q + χ q • X q) :=
     ((contMDiff_const.sub χ.contMDiff).smul_section W₀.contMDiff).add_section
@@ -153,7 +122,6 @@ theorem exists_point_outward_normalFlow_data [NoncompactSpace M]
   have hVX : ∀ q, χ q = 1 → V q = X q := by
     intro q hq
     rw [hVapply, hq, sub_self, zero_smul, one_smul, zero_add]
-  -- Norm bound by convexity.
   have hVbound : ∀ q, g.inner q (V q) (V q) ≤ 4 := by
     intro q
     have h0 := (hχrange q).1
@@ -169,7 +137,6 @@ theorem exists_point_outward_normalFlow_data [NoncompactSpace M]
     have hW := mul_le_mul_of_nonneg_left (hW₀bound q) h1
     have hX := mul_le_mul_of_nonneg_left (hXbound q).le h0
     nlinarith
-  -- Outward from `S` on `{d_S ≥ r/8}`.
   have hVout : ∀ q : M, r / 8 ≤ infDist q S → ∀ u : TangentSpace I q, g.inner q u u = 1 →
       intrinsicGeodesic g hEnorm q u (infDist q S) ∈ S → g.inner q (V q) u < 0 := by
     intro q hq u hu hend
@@ -187,18 +154,15 @@ theorem exists_point_outward_normalFlow_data [NoncompactSpace M]
       rw [hVapply]
       simp only [map_add, map_smul, add_apply, _root_.smul_apply, smul_eq_mul]
       nlinarith [mul_nonpos_of_nonneg_of_nonpos h1 hW.le]
-  -- Point margin far out.
   have hVpoint : ∀ q, R' + 1 ≤ dist p q → ∀ w ∈ inwardMinimizingDirections (I := I) g hEnorm p q,
       g.inner q (V q) w ≤ -(1 / 4) := by
     intro q hq w hw
     rw [hVX q (hχ1 q (by rw [mem_ball, dist_comm]; linarith))]
     exact hXout q (by linarith) w (Or.inl hw)
-  -- The complete escape flow of `V`.
   have hr8 : 0 < r / 8 := by positivity
   obtain ⟨ϕ, hϕsmooth, hIntegral, -⟩ := exists_complete_infDist_escape_flow g hEnorm hScomp hSne
     V 2 (by norm_num) (fun q => by simpa only [show (2 : ℝ) ^ 2 = 4 by norm_num] using hVbound q)
     hr8 hVout
-  -- The PC normal-flow gluing with this field.
   let ℓ := 3 * r / 8
   let δ := r / 16
   have hℓ : 0 < ℓ := by dsimp only [ℓ]; positivity

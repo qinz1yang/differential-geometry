@@ -5,29 +5,19 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.EventVolumeAss
 
 set_option autoImplicit false
 
-/-!
-# CH12-CX9: nonnegative scalar curvature and volume on a smooth interval
-
-The smooth maximum principle is the existing scalar lower barrier theorem, with
-arbitrarily large positive shifts. Terminal scalar convergence is on compact
-subsets of the regular open set. The event volume bound is S14's compact-set
-VB-B statement; no terminal total volume is introduced.
--/
-
 noncomputable section
 
 open Set Filter MeasureTheory DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Integral.Measure DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal Topology
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
 variable {P : OrientedThreeStage.{u}} {D : RealTimeInterval}
 
-/-- The smooth scalar maximum principle, with zero initial lower bound. -/
 theorem scalar_nonnegative_on_Ico_CX9 {a b : ℝ} (ha : 0 ≤ a)
     (S : SolutionOn (I := ThreeModel) (M := P.Carrier) D) (hS : IsSolutionOn S)
     (hcar : Ico a b ⊆ D.carrier) (hreg : Ioo a b ⊆ D.regular)
@@ -47,7 +37,6 @@ theorem scalar_nonnegative_on_Ico_CX9 {a b : ℝ} (ha : 0 ≤ a)
   rw [neg_div] at hb
   linarith
 
-/-- Endpoint continuity extends the smooth nonnegativity statement to a closed slab. -/
 theorem scalar_nonnegative_on_Icc_CX9 {a b : ℝ} (ha : 0 ≤ a) (hab : a ≤ b)
     (S : SolutionOn (I := ThreeModel) (M := P.Carrier) D) (hS : IsSolutionOn S)
     (hcar : Icc a b ⊆ D.carrier) (hreg : Ioo a b ⊆ D.regular)
@@ -75,7 +64,6 @@ theorem scalar_nonnegative_on_Icc_CX9 {a b : ℝ} (ha : 0 ≤ a) (hab : a ≤ b)
   exact le_on_closure hlow continuousOn_const (by rw [hclosure]; exact hcont)
     (by rw [hclosure]; exact ht)
 
-/-- With nonnegative scalar curvature, the unnormalised volume is nonincreasing. -/
 theorem flowVolume_antitone_of_nonnegative_CX9 {a b : ℝ}
     (S : SolutionOn (I := ThreeModel) (M := P.Carrier) D) (hS : IsSolutionOn S)
     (hcar : Icc a b ⊆ D.carrier) (hreg : Ioo a b ⊆ D.regular)
@@ -93,7 +81,6 @@ theorem flowVolume_antitone_of_nonnegative_CX9 {a b : ℝ}
       (fun x => by rw [neg_zero, solution_scalar_eq_S10]; exact hR t ht x)
     simpa only [zero_mul] using h
 
-/-- Smooth propagation from an arbitrary starting time, including the volume bound. -/
 theorem smooth_nonnegative_volume_CX9 {a b : ℝ} (ha : 0 ≤ a) (hab : a ≤ b)
     (S : SolutionOn (I := ThreeModel) (M := P.Carrier) D) (hS : IsSolutionOn S)
     (hcar : Icc a b ⊆ D.carrier) (hreg : Ioo a b ⊆ D.regular)
@@ -112,7 +99,6 @@ theorem smooth_nonnegative_volume_CX9 {a b : ℝ} (ha : 0 ≤ a) (hab : a ≤ b)
   exact (ENNReal.toReal_le_toReal (hfin b) (hfin a)).mp
     (hanti ⟨le_rfl, hab⟩ ⟨hab, le_rfl⟩ hab)
 
-/-- Terminal regular convergence and `scalar_preserving 0` cross one recorded surgery. -/
 theorem event_nonnegative_of_eventually_CX9 {H : ObservedHistory.{u}}
     {i : Fin H.eventCount} {parameters : CutoffParameters}
     (R : GeometricCutoffRecord H i parameters)
@@ -124,7 +110,6 @@ theorem event_nonnegative_of_eventually_CX9 {H : ObservedHistory.{u}}
   filter_upwards [hR] with t ht
   exact ht x.val
 
-/-- VB-B plus convergence on its compact set crosses the event volume bound. -/
 theorem event_volume_le_of_eventually_CX9 {H : ObservedHistory.{u}}
     {i : Fin H.eventCount} {parameters : CutoffParameters}
     (R : GeometricCutoffRecord H i parameters) (V : ℝ≥0∞)
@@ -143,4 +128,4 @@ theorem event_volume_le_of_eventually_CX9 {H : ObservedHistory.{u}}
   rw [H.event_output i] at hKle
   exact hKle.trans hterm
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

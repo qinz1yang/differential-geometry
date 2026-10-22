@@ -6,7 +6,7 @@ noncomputable section
 open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature Bundle.continuousMultilinearMap
 open scoped Manifold ContDiff BigOperators
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
@@ -141,4 +141,4 @@ theorem covariantTimeDerivWithin_product {s q : ℕ} {x : M}
   exact hL.trans ((by ring :
     (Adot va * B t vb + A t va * Bdot vb) + (C va * B t vb + A t va * D vb) =
       (Adot va + C va) * B t vb + A t va * (Bdot vb + D vb)).trans hR.symm)
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

@@ -7,7 +7,7 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -170,24 +170,24 @@ theorem exists_linearMap_eq_and_bijective_zsmul_not_bijective_zsmul :
     have hfst := congrArg Prod.fst hp
     simp at hfst
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open Lean in
 run_cmd do
   let allowed : List Name := [``propext, ``Classical.choice, ``Quot.sound]
-  for n in [``DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.puncturedAbsoluteToRelativeInjective,
-      ``DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.fundamentalClassCandidate,
-      ``DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.fundamentalClassCandidate_eq_choose,
-      ``DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.fundamentalClassCandidate_local,
-      ``DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.injective_of_bijective_zsmul_linearMap,
-      ``DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.bijective_zsmul_choose_iff_injective_absoluteToRelative,
-      ``DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.bijective_zsmul_choose_of_injective_absoluteToRelative,
-      ``DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.fundamentalClassCandidate_generator_of_injective,
-      ``DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.puncturedAbsoluteToRelativeInjective_of_noncompactThreeManifoldTopHomologyVanishing,
-      ``DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.bijective_zsmul_choose_of_noncompactThreeManifoldTopHomologyVanishing,
-      ``DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.fundamentalClassCandidate_generator_of_noncompactThreeManifoldTopHomologyVanishing,
-      ``DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.puncturedAbsoluteToRelativeInjective_sphereThree,
-      ``DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.exists_linearMap_eq_and_bijective_zsmul_not_bijective_zsmul] do
+  for n in [``DifferentialGeometry.RicciFlow.Surgery.Topology.puncturedAbsoluteToRelativeInjective,
+      ``DifferentialGeometry.RicciFlow.Surgery.Topology.fundamentalClassCandidate,
+      ``DifferentialGeometry.RicciFlow.Surgery.Topology.fundamentalClassCandidate_eq_choose,
+      ``DifferentialGeometry.RicciFlow.Surgery.Topology.fundamentalClassCandidate_local,
+      ``DifferentialGeometry.RicciFlow.Surgery.Topology.injective_of_bijective_zsmul_linearMap,
+      ``DifferentialGeometry.RicciFlow.Surgery.Topology.bijective_zsmul_choose_iff_injective_absoluteToRelative,
+      ``DifferentialGeometry.RicciFlow.Surgery.Topology.bijective_zsmul_choose_of_injective_absoluteToRelative,
+      ``DifferentialGeometry.RicciFlow.Surgery.Topology.fundamentalClassCandidate_generator_of_injective,
+      ``DifferentialGeometry.RicciFlow.Surgery.Topology.puncturedAbsoluteToRelativeInjective_of_noncompactThreeManifoldTopHomologyVanishing,
+      ``DifferentialGeometry.RicciFlow.Surgery.Topology.bijective_zsmul_choose_of_noncompactThreeManifoldTopHomologyVanishing,
+      ``DifferentialGeometry.RicciFlow.Surgery.Topology.fundamentalClassCandidate_generator_of_noncompactThreeManifoldTopHomologyVanishing,
+      ``DifferentialGeometry.RicciFlow.Surgery.Topology.puncturedAbsoluteToRelativeInjective_sphereThree,
+      ``DifferentialGeometry.RicciFlow.Surgery.Topology.exists_linearMap_eq_and_bijective_zsmul_not_bijective_zsmul] do
     let axs ← Lean.collectAxioms n
     unless axs.all (fun a => allowed.contains a) do
       throwError "unexpected axioms for {n}: {axs}"

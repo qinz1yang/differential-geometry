@@ -8,7 +8,7 @@ import Mathlib.Analysis.Normed.Group.Continuity
 open Set Filter Metric
 open scoped Topology
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 variable {A : ℕ → Type*} [∀ i, MetricSpace (A i)]
 variable {Y ι : Type*} [MetricSpace Y] [ProperSpace Y] [Finite ι]
@@ -101,4 +101,4 @@ theorem exists_isometric_lines_of_signed_prefixes
   rw [hg (φ i) j t (ht.trans hiR)] at hh
   exact hh
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

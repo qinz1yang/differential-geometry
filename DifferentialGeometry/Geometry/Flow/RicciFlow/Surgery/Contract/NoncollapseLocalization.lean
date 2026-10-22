@@ -51,7 +51,7 @@ theorem MetricFiberData.homCLM_inner_congr_of_inner_eq {V W : Type*}
 
 end DifferentialGeometry.Tensor0SBundle
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open DifferentialGeometry.Tensor0SBundle
 
@@ -115,7 +115,7 @@ theorem rmNormSq_eq_of_metric_eventuallyEq (S S' : SolutionOn (I := I) (M := M) 
   exact inner0S_eq_of_inner_eq (S'.base.metric s) (S.base.metric s) x
     (fun v w => (hx v w).symm) 4 _ _
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 namespace DifferentialGeometry
 
@@ -186,11 +186,10 @@ theorem riemannianBallOf_subset_of_inner_le (g g' : SmoothRiemannianMetric I M)
 end DifferentialGeometry
 
 namespace DifferentialGeometry
-namespace PDE
 namespace RicciFlow
 namespace Surgery
 
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman
 
 universe u uE uH
 
@@ -451,12 +450,11 @@ theorem spatialNoLocalCollapsing_of_isSurgeryNoncollapsingStep
 
 end Surgery
 end RicciFlow
-end PDE
 end DifferentialGeometry
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.PDE.RicciFlow.Surgery
+open DifferentialGeometry.RicciFlow.Surgery
 
 universe u uE uH
 
@@ -475,29 +473,29 @@ theorem recenteredSource_inputs_of_isSurgeryNoncollapsingStep
     (hs : s ∈ Set.Icc (-Hd) 0)
     (hwindow : Set.Icc (-Hd) 0 ⊆ D.carrier)
     {Phi : Real → Real}
-    (hpinch : DifferentialGeometry.PDE.RicciFlow.Perelman.PhiAlmostNonnegative
+    (hpinch : DifferentialGeometry.RicciFlow.Perelman.PhiAlmostNonnegative
       (I := I) (M := M) S' (Set.Icc (-Hd) 0) Phi)
-    (hnc : DifferentialGeometry.PDE.RicciFlow.Perelman.SpatiallyKappaNoncollapsedBelowScale
+    (hnc : DifferentialGeometry.RicciFlow.Perelman.SpatiallyKappaNoncollapsedBelowScale
       (I := I) S kappa rho)
     (hstep : isSurgeryNoncollapsingStep S S' rho)
     (hgood : ∀ (x : M) (t : Real), t ∈ Set.Icc (-Hd) 0 →
       2 ≤ S'.scalar t x → IsGoodPoint.{u, uE, uH} (I := I) eps kappa S' x t)
     {w : M} (hw : S'.scalar s w = B) :
     let hBpos : 0 < B := lt_trans (by norm_num : (0 : Real) < 2) hB
-    let SR := DifferentialGeometry.PDE.RicciFlow.parabolicSolution S' s B hBpos (hwindow hs)
+    let SR := DifferentialGeometry.RicciFlow.parabolicSolution S' s B hBpos (hwindow hs)
     SR.scalar 0 w = 1 ∧
       IsGoodPoint.{u, uE, uH} (I := I) eps kappa SR w 0 ∧
       Set.Icc (-(B * (Hd + s))) 0 ⊆
-        (DifferentialGeometry.PDE.RicciFlow.parabolicInterval D s B (hwindow hs)).carrier ∧
+        (DifferentialGeometry.RicciFlow.parabolicInterval D s B (hwindow hs)).carrier ∧
       (∀ (x : M) (u : Real), u ∈ Set.Icc (-(B * (Hd + s))) 0 →
         2 ≤ SR.scalar u x → IsGoodPoint.{u, uE, uH} (I := I) eps kappa SR x u) ∧
-      DifferentialGeometry.PDE.RicciFlow.Perelman.PhiAlmostNonnegative (I := I) (M := M) SR
+      DifferentialGeometry.RicciFlow.Perelman.PhiAlmostNonnegative (I := I) (M := M) SR
         (Set.Icc (-(B * (Hd + s))) 0)
-        (DifferentialGeometry.PDE.RicciFlow.Perelman.rescalePinchingFunction B Phi) ∧
-      DifferentialGeometry.PDE.RicciFlow.Perelman.SpatiallyKappaNoncollapsedBelowScale
+        (DifferentialGeometry.RicciFlow.Perelman.rescalePinchingFunction B Phi) ∧
+      DifferentialGeometry.RicciFlow.Perelman.SpatiallyKappaNoncollapsedBelowScale
         (I := I) SR kappa (Real.sqrt B * rho) :=
   recenteredSource_inputs S' hB hs hwindow hpinch
     (spatiallyKappaNoncollapsedBelowScale_of_isSurgeryNoncollapsingStep S S' kappa rho hnc hstep)
     hgood hw
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

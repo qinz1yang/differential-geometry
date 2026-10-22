@@ -1,20 +1,14 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusMappingClassNormal
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusBigon
 
-/-!
-# Torus curves: the shear lemma and crossing signs
-
-Chapter 6, packet K08, lane MC4 of the `TorusMappingClassLinear` programme.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 open Set
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 open AnnulusStraightening
 
@@ -663,4 +657,4 @@ theorem forall_heightOnCircle_ne_of_not_hasSameSideArc (φ : TDiff) (h : torusMa
   obtain ⟨k, hk⟩ := (hcross (rep z)).mp (by rw [cexp_rep]; exact hz)
   exact hall _ k hk
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

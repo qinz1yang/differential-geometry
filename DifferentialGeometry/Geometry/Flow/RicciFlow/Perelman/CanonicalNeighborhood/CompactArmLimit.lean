@@ -6,7 +6,7 @@ noncomputable section
 open Filter Set BoundedContinuousFunction
 open scoped Topology NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 variable {X : Type*} [MetricSpace X]
 
@@ -68,4 +68,4 @@ theorem exists_uniform_limit_of_compact_metric_segments
     exact tendsto_nhds_unique hpair
       (hscale.congr (fun n => (hdist (phi n) s t).symm))
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

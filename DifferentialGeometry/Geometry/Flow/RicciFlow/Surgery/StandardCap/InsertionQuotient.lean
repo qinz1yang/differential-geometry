@@ -7,7 +7,7 @@ open Set Bundle TopologicalSpace Manifold DifferentialGeometry DifferentialGeome
 open DifferentialGeometry.Topology
 open DifferentialGeometry.Topology.Manifold.Attachment DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.StandardCap
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev S2 := Metric.sphere (0 : E3) 1
 private abbrev IC := (𝓡 2).prod 𝓘(ℝ)
@@ -201,4 +201,4 @@ theorem insertedQuotientMetric_cap_of_inner {A B η : ℝ}
     (mfderiv (𝓡∂ 3) (𝓡 3) (Subtype.val : Cap → E3) x w)
   exact hcap.trans hinner
 
-end DifferentialGeometry.PDE.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.StandardCap

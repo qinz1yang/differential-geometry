@@ -9,7 +9,6 @@ import DifferentialGeometry.Geometry.Operator.Gradient.Basic
 import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.MetricFamilySmoothOn
 import DifferentialGeometry.Geometry.Metric.Family.Regularity.DifferentialOperator
 
-
 noncomputable section
 
 open Bundle Manifold Set MeasureTheory Filter
@@ -32,7 +31,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 open DifferentialGeometry.Integral.Measure
 
-
 private lemma partialDerivWithin_scalarOnE_continuousOn_target
     (α : M) {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     (j : Fin (Module.finrank ℝ E)) :
@@ -51,7 +49,6 @@ private lemma partialDerivWithin_scalarOnE_continuousOn_target
       (extChartAt I α).target :=
     partialDerivWithin_contDiffOn_top_of_uniqueDiffOn (i := j) hbase hUD
   exact hpartial_target.continuousOn
-
 
 private lemma partialDerivWithin_scalarOnE_extChartAt_continuousOn_source
     (α : M) {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
@@ -79,7 +76,6 @@ private lemma partialDerivWithin_scalarOnE_extChartAt_continuousOn_source
       rw [extChartAt_source_eq_chartAt_source (I := I)]; exact hx
     exact (extChartAt I α).map_source hxsrc
   exact hpartial.comp hchart hmaps
-
 
 private lemma gradChartCoeffWithin_continuousOn_source
     (g : SmoothRiemannianMetric I M) (α : M)
@@ -111,7 +107,6 @@ private lemma gradChartCoeffWithin_continuousOn_source
   · exact partialDerivWithin_scalarOnE_extChartAt_continuousOn_source
       (I := I) α hf j
 
-
 private lemma chartGramMatrix_entry_continuousOn_source
     (g : SmoothRiemannianMetric I M) (α : M)
     (i j : Fin (Module.finrank ℝ E)) :
@@ -124,7 +119,6 @@ private lemma chartGramMatrix_entry_continuousOn_source
   intro y hy
   rw [trivializationAt_baseSet_eq_chartAt_source]
   exact hy
-
 
 private lemma g_inner_gradChartLocalWithin_expand
     (g : SmoothRiemannianMetric I M) (α : M) (f h : M → ℝ) (y : M) :
@@ -186,7 +180,6 @@ private lemma g_inner_gradChartLocalWithin_expand
     rw [map_smul]
     rfl
 
-
 private lemma g_inner_gradFun_gradFun_continuousOn_chart_source
     (g : SmoothRiemannianMetric I M) (α : M)
     {f h : M → ℝ}
@@ -212,7 +205,6 @@ private lemma g_inner_gradFun_gradFun_continuousOn_chart_source
   · exact gradChartCoeffWithin_continuousOn_source (I := I) g α hf i
   · exact gradChartCoeffWithin_continuousOn_source (I := I) g α hh j
   · exact chartGramMatrix_entry_continuousOn_source (I := I) g α i j
-
 
 theorem continuous_g_inner_gradFun_gradFun
     (g : SmoothRiemannianMetric I M)

@@ -2,11 +2,6 @@ import DifferentialGeometry.Topology.Manifold.LinearModelChange
 import DifferentialGeometry.Topology.Manifold.SmoothModelTransportTarget
 import DifferentialGeometry.Topology.Manifold.ModelTransportDiffeomorph
 
-/-!
-The existing linear model change preserves smooth maps and embeddings in both directions.
-Its actual chart derivative is conjugated by the same continuous linear equivalence.
--/
-
 set_option autoImplicit false
 noncomputable section
 open Set Function Manifold

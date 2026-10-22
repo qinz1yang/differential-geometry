@@ -2,21 +2,6 @@ import Mathlib.Geometry.Manifold.Diffeomorph
 import Mathlib.Geometry.Manifold.LocalDiffeomorph
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 
-/-!
-# Smoothness of the inverse of a finite-order diffeomorphism where it is smooth
-
-`contMDiffOn_diffeomorph_symm_image`: if `h : M ≃ₘ^k⟮I, J⟯ N` is a `C^k`
-diffeomorphism (`1 ≤ k`) of manifolds, possibly with boundary or corners, and `h` is smooth on an
-open set `U`, then `h.symm` is smooth on `h '' U`. Consequently `h` is a smooth local
-diffeomorphism at every point of `U`, and so is every map agreeing with `h` on `U`
-(`isLocalDiffeomorphAt_of_eqOn_diffeomorph`).
-
-The Euclidean kernel `contDiffOn_infty_of_inverse_pair` works on sets with unique
-differentials (half-space chart images included): the derivative of the inverse is the inverse of
-the derivative composed with the inverse, and `contDiffOn_succ_iff_fderivWithin` bootstraps the
-order. No open-set inverse function theorem is used, so boundary points are covered.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -26,8 +11,6 @@ open scoped Manifold Topology ContDiff
 
 namespace DifferentialGeometry.Topology.Manifold.SmoothApproximation
 
-/-- Euclidean bootstrap on sets with unique differentials: if `f` is smooth on `S`, `g` is `C¹`
-on `T`, and they are mutually inverse bijections `S ↔ T`, then `g` is smooth on `T`. -/
 theorem contDiffOn_infty_of_inverse_pair
     {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
     [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -108,8 +91,6 @@ private theorem uniqueDiffOn_extChartAt_image {x : M} {W : Set M} (hW : IsOpen W
   have h := extChartAt_preimage_mem_nhds' (I := I) hzs (hW.mem_nhds hz.2)
   rwa [(extChartAt I x).right_inv hz.1] at h
 
-/-- **Smooth inverse where smooth.** A `C^k` diffeomorphism (`1 ≤ k`) that is smooth on an open
-set `U` has a smooth inverse on `h '' U`. Boundary and corner points are allowed. -/
 theorem contMDiffOn_diffeomorph_symm_image {k : ℕ∞ω} (hk : 1 ≤ k)
     (h : M ≃ₘ^k⟮I, J⟯ N) {U : Set M} (hU : IsOpen U) (hh : ContMDiffOn I J ∞ h U) :
     ContMDiffOn J I ∞ h.symm (h '' U) := by
@@ -165,8 +146,6 @@ theorem contMDiffOn_diffeomorph_symm_image {k : ℕ∞ω} (hk : 1 ≤ k)
     (contMDiffOn_iff_of_subset_source hhWs hhWt).mpr ⟨hG1.1, hGsm⟩
   exact (hon.contMDiffAt (hhW.mem_nhds ⟨x, hxW, rfl⟩)).contMDiffWithinAt
 
-/-- A `C^k` diffeomorphism (`1 ≤ k`) that is smooth on an open set `U` is a smooth local
-diffeomorphism at every point of `U`; so is every map that agrees with it on `U`. -/
 theorem isLocalDiffeomorphAt_of_eqOn_diffeomorph {k : ℕ∞ω} (hk : 1 ≤ k)
     (h : M ≃ₘ^k⟮I, J⟯ N) {U : Set M} (hU : IsOpen U) (hh : ContMDiffOn I J ∞ h U)
     {f : M → N} (hf : EqOn f h U) {x : M} (hx : x ∈ U) : IsLocalDiffeomorphAt I J ∞ f x :=

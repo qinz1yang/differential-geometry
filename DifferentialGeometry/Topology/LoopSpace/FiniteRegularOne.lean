@@ -1,7 +1,5 @@
 import DifferentialGeometry.Topology.LoopSpace.FiniteRegular
 
-
-
 noncomputable section
 
 open Function ContinuousMap Manifold
@@ -14,7 +12,6 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M]
 
 set_option backward.isDefEq.respectTransparency false in
-
 
 theorem finiteRegularLoopTopology_one (e : M → F)
     (he : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, F) ∞ e) :

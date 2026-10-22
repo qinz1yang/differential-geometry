@@ -6,7 +6,7 @@ import Mathlib.Topology.Instances.EReal.Lemmas
 open Set Filter
 open scoped Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+namespace DifferentialGeometry.RicciFlow.Extinction.Families
 
 def UpperRightDiniLE (f : ℝ → ℝ) (x d : ℝ) : Prop :=
   ∀ ε > 0, ∀ᶠ y in 𝓝[>] x, slope f x y ≤ d + ε
@@ -280,4 +280,4 @@ theorem upperRightDiniLE_add
 
 end
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+end DifferentialGeometry.RicciFlow.Extinction.Families

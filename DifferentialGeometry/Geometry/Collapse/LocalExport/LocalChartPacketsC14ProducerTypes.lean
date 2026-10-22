@@ -1,25 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14ProducerWitness
 import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.LPA05LocalComparisonCappedTypes
 
-/-!
-# The C14 producer KEEPING the sublevel types of its zero family (lane C14-FAM-Z, layer 2)
-
-External review 53, §4.1 (A-Z): the types of the actual radial sublevels of the SAME zero family,
-kept at the joint zero selection and carried through the three layers that carry the zero family
-(lane FC39-WIT): capped LPA05 → C14 producer → C14D producer.
-
-`eventually_nonempty_localChartPacketsC14_FAMZ`: the statement of
-`eventually_nonempty_localChartPacketsC14_WIT` (every clause verbatim, the same tail) with one more
-clause on the returned family `P`: for every orientation `oX` of the member, every zero centre `c`
-of `P` and every `a ∈ [1/5, 2]`, `{η_c ≤ a}` is `CompactModelSublevel oX ∨ PointSoulCoreSublevel ∨
-CircleSoulCoreSublevel ∨ ProjectiveSoulCoreSublevel ∨ KleinSoulCoreSublevel` of its model. The proof
-is the accepted one (generated from `LocalChartPacketsC14ProducerWitness.lean` by
-`build-logs/scratch/C14-FAM-Z/gen_l23.py`) with `lpa05_selected_zero_packets_capped_FAMZ` in place
-of `lpa05_selected_zero_packets_capped_WIT` and its type clause passed on (`P.zero := Z`).
-
-Consumer: `eventually_nonempty_localChartPacketsC14_WIT_of_FAMZ` (the `_WIT` statement follows).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -30,7 +11,7 @@ open DifferentialGeometry.Topology.Ehresmann
 open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
-open GC.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
+open DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Topology
@@ -52,13 +33,6 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] LocalChartPackets.instMetricN LocalChartPackets.instChartedN
   LocalChartPackets.instMetricC
 
-/-- **The C14 producer keeping the sublevel types of its zero family.** The statement of
-`eventually_nonempty_localChartPacketsC14_WIT` (every clause verbatim, the same tail) with one more
-clause on the returned family `P`: for every orientation `oX` of the member, every zero centre `c`
-of `P` and every `a ∈ [1/5, 2]`, the actual sublevel `{η_c ≤ a}` is
-`CompactModelSublevel oX ∨ PointSoulCoreSublevel ∨ CircleSoulCoreSublevel ∨
-ProjectiveSoulCoreSublevel ∨ KleinSoulCoreSublevel` of its model (`P.zero` is LPA05's selected
-family; the clause is kept from `lpa05_selected_zero_packets_capped_FAMZ`). -/
 theorem eventually_nonempty_localChartPacketsC14_FAMZ (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ → ℝ)
     (hA : ∀ C v, 0 < C → 0 < v → v < 4 * Real.pi / 3 → 0 < A C v) :
     ∃ a₂ : ℝ, 0 < a₂ ∧ ∀ γ : ℝ, 0 < γ → γ < 1 / 10 → ∃ β₀ : ℝ, 0 < β₀ ∧ β₀ ≤ a₂ ∧
@@ -169,8 +143,6 @@ theorem eventually_nonempty_localChartPacketsC14_FAMZ (K : ℕ) (hK : 10 ≤ K) 
     zero_curvature := hZcurv
     edge_section := fun j hj => (hDS j hj).choose_spec.2 }, hsel, htyp⟩
 
-/-- **Consumer: the `_WIT` statement follows.** `eventually_nonempty_localChartPacketsC14_FAMZ`
-implies the statement of `eventually_nonempty_localChartPacketsC14_WIT` (drop the type clause). -/
 theorem eventually_nonempty_localChartPacketsC14_WIT_of_FAMZ (K : ℕ) (hK : 10 ≤ K)
     (A : ℝ → ℝ → ℝ) (hA : ∀ C v, 0 < C → 0 < v → v < 4 * Real.pi / 3 → 0 < A C v) :
     ∃ a₂ : ℝ, 0 < a₂ ∧ ∀ γ : ℝ, 0 < γ → γ < 1 / 10 → ∃ β₀ : ℝ, 0 < β₀ ∧ β₀ ≤ a₂ ∧

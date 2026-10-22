@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.OrdinaryRicciTimeBounds
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.RicciTimeBounds
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CompleteCurvatureBounds
 
 set_option autoImplicit false
@@ -6,10 +6,10 @@ noncomputable section
 
 open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 
@@ -36,6 +36,6 @@ theorem uniformStandardLifetime_ordinary_ricci_time_bound_positive
   exact hb.trans_eq (congrArg (fun d => ricciOrdinaryTimeBound d C)
     (by simp : Module.finrank ℝ E3 = 3))
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end

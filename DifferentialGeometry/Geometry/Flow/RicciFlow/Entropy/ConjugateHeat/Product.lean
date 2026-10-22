@@ -8,7 +8,7 @@ noncomputable section
 open Bundle Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Entropy
+namespace DifferentialGeometry.RicciFlow.Entropy
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
@@ -72,4 +72,4 @@ theorem conjugate_heat_mul_eq_potential_drift
   field_simp [hpos.ne']
   ring
 
-end DifferentialGeometry.PDE.RicciFlow.Entropy
+end DifferentialGeometry.RicciFlow.Entropy

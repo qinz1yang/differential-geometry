@@ -4,16 +4,6 @@ import Mathlib.Analysis.Calculus.FDeriv.Prod
 
 set_option autoImplicit false
 
-/-!
-# Derivative bound from active blocks (FC02)
-
-Blueprint 207B, `lem:fibration-active-derivative` (FC02, B:138). For the finite block map of
-FC01 on a normed source (the tangent space with the original metric norm), the derivative is
-bounded by `(Λ² + N B² + B_E²)^{1/2}`, independently of the total number of blocks: at most `N`
-constant-radius supports contain the point, the scale block contributes `Λ`, and the single
-variable-radius `E'` block contributes `B_E = a_E + (C_E + 1)(b_E + Λ)`.
--/
-
 open Set Filter Function
 open scoped Topology
 
@@ -22,8 +12,6 @@ namespace DifferentialGeometry.Geometry.Collapse
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {W : Type*} [NormedAddCommGroup W] [InnerProductSpace ℝ W]
 
-/-- The derivative of one block `y ↦ ((R ζ) η, R ζ)` at a point, from the derivatives of its
-three factors. -/
 noncomputable def blockDeriv (r z : ℝ) (v : W) (dR dζ : E →L[ℝ] ℝ) (dη : E →L[ℝ] W) :
     E →L[ℝ] WithLp 2 (W × ℝ) :=
   ((WithLp.prodContinuousLinearEquiv 2 ℝ W ℝ).symm : (W × ℝ) →L[ℝ] WithLp 2 (W × ℝ)).comp
@@ -49,7 +37,6 @@ private theorem norm_toLp_prod_le (v : W) (t : ℝ) :
   rw [h1, h2, Real.norm_eq_abs]
   nlinarith [norm_nonneg v, abs_nonneg t, sq_abs t]
 
-/-- The single-block product-rule estimate: `‖D(block)‖ ≤ a + (C + 1)(b + λ)`. -/
 theorem norm_blockDeriv_apply_le {r z : ℝ} {v : W} {dR dζ : E →L[ℝ] ℝ} {dη : E →L[ℝ] W}
     {a b C l : ℝ} (hr : 0 ≤ r) (hz : z ∈ Icc (0 : ℝ) 1) (hv : ‖v‖ ≤ C)
     (ha : r * ‖dη‖ ≤ a) (hb : r * ‖dζ‖ ≤ b) (hl : ‖dR‖ ≤ l) (h : E) :
@@ -96,7 +83,6 @@ variable {κ : Type*} [Fintype κ] {V : κ → Type*} [∀ i, NormedAddCommGroup
   [∀ i, InnerProductSpace ℝ (V i)]
 
 omit [Fintype κ] in
-/-- Outside the closed support of its cutoff a block is locally zero. -/
 theorem hasFDerivAt_blockMap_apply_of_notMem_tsupport {R ζ : κ → E → ℝ} {η : ∀ i, E → V i}
     {i : κ} {y : E} (hy : y ∉ tsupport (ζ i)) :
     HasFDerivAt (fun x => blockMap R ζ η x i) (0 : E →L[ℝ] WithLp 2 (V i × ℝ)) y := by
@@ -106,10 +92,6 @@ theorem hasFDerivAt_blockMap_apply_of_notMem_tsupport {R ζ : κ → E → ℝ} 
     rfl
   exact (hasFDerivAt_const 0 y).congr_of_eventuallyEq hev
 
-/-- **FC02** (derivative bound from active blocks), on a normed source: with at most `N`
-constant-radius supports at each point, the derivative of the whole block map is bounded by
-`(Λ² + N B² + B_E²)^{1/2}`, `B_E = a_E + (C_E + 1)(b_E + Λ)`, independently of the number of
-blocks. The scale tag `iρ` is the block `(0, ρ)`; the `E'` tag `iE` has radius `ρ`. -/
 theorem norm_fderiv_blockMap_le {R ζ : κ → E → ℝ} {η : ∀ i, E → V i} {U : κ → Set E}
     {ρ : E → ℝ} (iρ iE : κ) (hρE : iρ ≠ iE) (hU : ∀ i, IsOpen (U i))
     (hsupp : ∀ i, tsupport (ζ i) ⊆ U i) (hη : ∀ i, DifferentiableOn ℝ (η i) (U i))

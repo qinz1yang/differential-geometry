@@ -15,10 +15,10 @@ open Set Function Bundle Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff ENNReal NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 
@@ -265,7 +265,6 @@ theorem exists_uniform_cap_window_survival_time_of_radius_lower_bound
   exact ⟨hF.lift J hsurvive, hF.isSmoothEmbedding_lift hJ (by simp) hsurvive,
     hF.comp_lift hsurvive⟩
 
-
 theorem exists_uniform_cap_window_survival_time
     (D r eps C₀ : ℝ) (C : ℝ≥0) (hC₀ : 0 < C₀)
     (heps : 0 < eps) (hepssmall : eps ≤ 1 / 1000)
@@ -320,15 +319,13 @@ theorem exists_uniform_cap_window_survival_time
       (by linarith : (2 : ℝ) ≤ eps⁻¹).trans (Nat.le_ceil _))
   exact hsurvive w (by omega)
 
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
-
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 noncomputable section
 open Set Function Bundle Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff ENNReal NNReal
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 universe u
 
 theorem exists_uniform_incoming_cap_window_survival_time_of_radius_lower_bound
@@ -468,5 +465,4 @@ theorem exists_uniform_incoming_cap_window_survival_time
       (by linarith : (2 : ℝ) ≤ eps⁻¹).trans (Nat.le_ceil _))
   exact hsurvive w (by omega)
 
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

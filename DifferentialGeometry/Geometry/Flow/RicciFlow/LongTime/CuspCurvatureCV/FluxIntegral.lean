@@ -1,28 +1,16 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspBoundaryBD.BoundaryIntegral
 
-/-!
-# IMS04 / G4a（O-W-CURV, suffix `_CV`）：flux 积分界
-
-S-A10-DERIV G6″ 的 flux 项
-`f = ∫_{-π}^{π} g(W θ, ν_in(e^{iθ})) · √coef(e^{iθ}) dθ`（`W θ` = transport 在边界点的 `t₀`-速度）。
-逐点 `|W θ|_g · |γ'(φ θ)|_g ≤ B` ⇒ `|f| ≤ B`：
-
-`|g(W, ν)| ≤ |W|`（`ν` 单位，Cauchy–Schwarz），`√coef = φ'(θ)·|γ'(φ θ)|`（共形 + 迹），
-`∫ B φ' = B (φ π − φ(−π)) = B`（degree one）。与 BOUNDARY G5a 的 `abs_integral_…_le_BD` 同一套换元。
--/
-
 set_option autoImplicit false
 noncomputable section
 open Set Function Bundle Manifold DifferentialGeometry MeasureTheory
 open scoped Topology ContDiff Bundle Manifold Real
-namespace GC.LongTime
+namespace DifferentialGeometry.RicciFlow.LongTime
 open DifferentialGeometry.Geometry
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
 omit [FiniteDimensional ℝ E] in
-/-- 逐点：`|g(W, ν) √coef| ≤ φ'(θ) · (|W|_g · |γ'(φ θ)|_g)`。 -/
 theorem abs_flux_integrand_le_CV (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {U : ℂ → M} {γ : ℝ → M} {φ : ℝ → ℝ} {θ : ℝ}
     (hU : MDifferentiableAt 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U (circleMap 0 1 θ))
@@ -57,8 +45,6 @@ theorem abs_flux_integrand_le_CV (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
       _ = _ := by ring
 
 omit [FiniteDimensional ℝ E] in
-/-- **flux 积分界**：逐点 `|W θ|_g · |γ'(φ θ)|_g ≤ B`，`φ` `C¹` monotone degree one，`U ∘ c = γ ∘ φ`
-（`U` 在边界圆上可微且共形）⇒ `|∫_{-π}^{π} g(W θ, ν_in) √coef dθ| ≤ B`。 -/
 theorem abs_integral_flux_le_CV (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {U : ℂ → M}
     (hU : ∀ θ, MDifferentiableAt 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U (circleMap 0 1 θ))
     (hconf : ∀ θ, DiskMapConformalAt g U (circleMap 0 1 θ))
@@ -91,4 +77,4 @@ theorem abs_integral_flux_le_CV (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {U :
     (Filter.Eventually.of_forall fun θ _ => hpt θ)
     ((continuous_const.mul hdφc).intervalIntegrable _ _)
 
-end GC.LongTime
+end DifferentialGeometry.RicciFlow.LongTime

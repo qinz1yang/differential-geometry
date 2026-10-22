@@ -51,7 +51,6 @@ theorem image_level_eq_image_sphere_of_image_quadratic_graph_eq
     refine ⟨x, hxheight, ?_⟩
     simpa only [hynorm] using congrArg Prod.fst hx
 
-
 theorem image_eq_union_of_quadratic_cap_formulas
     {X E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (Q D : X → E × ℝ) (S : Set X) (A₀ A₁ F : E × ℝ → E × ℝ)

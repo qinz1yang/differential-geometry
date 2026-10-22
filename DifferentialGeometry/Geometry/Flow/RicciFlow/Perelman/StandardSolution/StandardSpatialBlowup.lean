@@ -11,7 +11,7 @@ open Set Filter Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 
@@ -112,7 +112,6 @@ theorem not_standard_scalar_blowup_at_spatial_infinity_of_tendsto
     linarith
   exact (not_le_of_gt hgap) (hcross.trans htimeBound)
 
-
 theorem not_standard_scalar_blowup_at_spatial_infinity
     {T : ℝ} (hT : 0 < T) (hT1 : T < 1)
     (hTLife : ENNReal.ofReal T ≤ uniformStandardLifetime)
@@ -184,4 +183,4 @@ theorem standard_uniform_exterior_scalar_bound
   exact ⟨(ht (φ n)).1, ((ENNReal.ofReal_lt_ofReal_iff hT).mpr (ht (φ n)).2).trans_le
     (hTLife.trans (uniformStandardLifetime_le_lifetime (S (φ n))))⟩
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

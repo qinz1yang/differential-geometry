@@ -1,29 +1,14 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldDescentLocal
 
-/-!
-# Same-image pairs of the cone-fold descent
-
-`FoldRel b y y'` says that an isometry `γ` of the `.hyperbolicProduct` coordinate metric carries
-`y` to `y'` and satisfies `mirrorMap ∘ γ = twistMap b ∘ mirrorMap` on an open neighbourhood `U ⊆ N`
-of `y` with `γ(U) ⊆ N` (`twistMap false = id`, `twistMap true = conjMap`). The relation is
-reflexive, symmetric and closed under composition (`foldRel_refl`, `foldRel_symm`,
-`foldRel_trans`, twists composing by `xor`). Its generators: the flip (globally, twist `conjMap`),
-the fibre translations by integers (globally), the wall lifts `wallOneLift` on the band about wall
-1 and on the apex disc, `wallTwoLift (q/p)` on the band about wall 2 (twist `conjMap`), and the
-screws about the apex on the apex disc (`foldRel_flip`, `foldRel_fibreShift`, `foldRel_wallOne`,
-`foldRel_wallTwo`, `foldRel_screw`). The reduction to the triangle and the classification of
-same-image pairs are in `ConeFoldDescentReduce`.
--/
-
 set_option autoImplicit false
 noncomputable section
 open Complex Set Filter Topology
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold GC.Geometry
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Geometry
 open scoped ContDiff ComplexConjugate Manifold
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 theorem eq_of_coe_logPoint_eq_of_two_eq {p p' : ModelCoordinates}
     (h1 : (logPoint p : ℂ) = logPoint p')
@@ -379,4 +364,4 @@ theorem foldRel_screw (k n : ℤ) {y : ModelCoordinates} (hy : (logPoint y : ℂ
 
 end ConeShape.FoldData
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

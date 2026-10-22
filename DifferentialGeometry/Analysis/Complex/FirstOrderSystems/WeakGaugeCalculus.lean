@@ -20,12 +20,9 @@ namespace DifferentialGeometry.Analysis
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V]
 
-/-- The real-derivative formula for the complex anti-holomorphic derivative of a section. -/
 def complexDbar (f : ℂ → V) (z : ℂ) : V :=
   (1 / 2 : ℂ) • (fderiv ℝ f z 1 + Complex.I • fderiv ℝ f z Complex.I)
 
-/-- Compatibility with the literal real-test convention in the bounded Cauchy
-weak equation and the continuous weak-holomorphic supplier. -/
 theorem complexDbar_ofReal {φ : ℂ → ℝ} {z : ℂ}
     (hφ : DifferentiableAt ℝ φ z) :
     complexDbar (fun w => (φ w : ℂ)) z =
@@ -59,8 +56,6 @@ private theorem complexDbar_clm_apply
 
 variable [CompleteSpace V]
 
-/-- An approximate gauge has an exact inverse-section residual. Only the smooth
-approximating gauge is differentiated; the limiting gauge need not be differentiable. -/
 theorem complexDbar_inverse_gauge_residual
     {Q A : ℂ → V →L[ℂ] V} {ξ : ℂ → V} {z : ℂ}
     (hQ : DifferentiableAt ℝ Q z) (hξ : DifferentiableAt ℝ ξ z)
@@ -101,8 +96,6 @@ theorem complexDbar_inverse_gauge_residual
   rw [hcancel] at hh
   exact hh
 
-/-- Uniform inverse control converts the coefficient residual into a differential
-residual for the literal inverse-gauged section. -/
 theorem norm_complexDbar_inverse_gauge_le
     {Q A : ℂ → V →L[ℂ] V} {ξ : ℂ → V} {z : ℂ}
     (hQ : DifferentiableAt ℝ Q z) (hξ : DifferentiableAt ℝ ξ z)
@@ -201,10 +194,6 @@ private theorem integrable_and_integral_complexDbar_smul
   have hh := congrArg Neg.neg heq
   simpa only [neg_neg] using hh.symm
 
-/-- Smooth inverse gauges pass to a weakly holomorphic section when their actual
-coefficient residual tends to zero in the weighted local `L¹` norm. The two limit
-hypotheses are explicit mollification obligations: no regularity or weak product
-rule for the limiting gauge is assumed. -/
 theorem integral_complexDbar_smul_inverse_gauge_eq_zero_of_approximation
     {Ω : Set ℂ} (hΩ : IsOpen Ω)
     (P A : ℂ → V →L[ℂ] V) (ξ : ℂ → V) (Q : ℕ → ℂ → V →L[ℂ] V)

@@ -7,7 +7,7 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 
@@ -72,7 +72,7 @@ theorem IsSolutionOn.continuousOn_ricciTensor [BoundarylessManifold I M]
   exact (hS.continuousOn_ricciAt x v w).congr fun t _ =>
     (metricRicciAt_apply_eq_ricciTensor (S.base.metric t) x v w).symm
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end
 
@@ -80,7 +80,7 @@ noncomputable section
 open Set Filter Manifold
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 universe u
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -118,6 +118,6 @@ theorem IsSolutionOn.eventually_scalar_riemann_bounds_on_compact
     ((hp.const_mul b).sub hs).eventually (Ioi_mem_nhds (sub_pos.mpr (hscalar z hz).2)),
     ((hp.const_mul c).sub hcurv).eventually (Ioi_mem_nhds (sub_pos.mpr (hrm z hz)))] with q hlo hup hnorm
   exact ⟨sub_pos.mp hlo, sub_pos.mp hup, sub_pos.mp hnorm⟩
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end

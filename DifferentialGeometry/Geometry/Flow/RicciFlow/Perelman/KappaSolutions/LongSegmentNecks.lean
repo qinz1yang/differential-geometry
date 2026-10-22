@@ -8,12 +8,12 @@ import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergen
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Filter Set
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open CanonicalNeighborhood CanonicalNeighborhood.FiniteHorn
 open scoped _root_.Manifold ContDiff _root_.Topology
 
@@ -101,7 +101,6 @@ theorem exists_strongNeck_radius_of_almost_isometric_segment (kappa : ℝ)
   rw [hcenter, riemannianEDistOf_self]
   exact bot_le
 
-
 theorem exists_strongNeck_radius_of_minimizing_segment (kappa : ℝ)
     {epsilon : ℝ} (hepsilon : 0 < epsilon) (hsmall : epsilon < 1 / 11) :
     ∃ A : ℝ, 0 < A ∧
@@ -125,5 +124,5 @@ theorem exists_strongNeck_radius_of_minimizing_segment (kappa : ℝ)
   · apply ENNReal.ofReal_le_ofReal
     nlinarith [abs_nonneg (s - t)]
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 end

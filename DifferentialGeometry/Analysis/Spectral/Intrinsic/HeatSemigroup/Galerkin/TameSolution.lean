@@ -13,7 +13,6 @@ open scoped Manifold Topology ContDiff ENNReal BigOperators
   RealInnerProductSpace InnerProductSpace NNReal
 
 namespace DifferentialGeometry
-namespace PDE
 namespace RicciFlow
 namespace IntrinsicSpectral
 
@@ -832,7 +831,6 @@ theorem galerkinTamePerMode (g₀ : SmoothRiemannianMetric I M) (a : ℕ) {R : �
 
 end IntrinsicSpectral
 end RicciFlow
-end PDE
 end DifferentialGeometry
 
 end

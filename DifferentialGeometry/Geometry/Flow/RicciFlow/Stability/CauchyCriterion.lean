@@ -14,7 +14,7 @@ open DifferentialGeometry.Geometry.Metric (metricDerivNorm_scaleMetric_self)
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private theorem sSup_image_Icc_eq_max {g : ℝ → ℝ} {v δ : ℝ} (hv : 0 < v) (hδ : 0 < δ)
     (hA : BddAbove (g '' Set.Ioc (0 : ℝ) (min v δ)))
@@ -108,7 +108,6 @@ def localStabilityConclusion
       metricDerivNormSupOn (Subtype.val ⁻¹' A) m ((ℓ i).base.metric u)
       (γ.restrictOpen (ModelBall (L i))) (γ.restrictOpen (ModelBall (L i))) = r})
       atTop (𝓝 0)
-
 
 def IsLocalStabilityVanishingInput : Prop :=
   ∀ (θ : ℝ), 0 < θ → θ < 1 → ∀ (K : ℝ), 0 < K →
@@ -282,7 +281,6 @@ theorem isLocalStabilityVanishingInput_of_windowSlabInput_of_slabDerivativeBound
     (hb : IsLocalStabilitySlabDerivativeBoundInput) {δ : ℝ} (hδ : 0 < δ)
     (h : IsLocalStabilityWindowSlabInput δ) : IsLocalStabilityVanishingInput :=
   (isLocalStabilityVanishingInput_iff_windowSlabInput_of_slabDerivativeBoundInput hb hδ).mpr h
-
 
 def shortEuclideanBallTime (i : ℕ) : ℝ := 1 / ((i : ℝ) + 1 + 1)
 
@@ -714,4 +712,4 @@ theorem exists_localStability_hypotheses_not_conclusion :
       (s := Set.Icc (0 : ℝ) (flatBallTime i))
       ⟨0, ⟨le_rfl, (flatBallTime_pos i).le⟩⟩
       (fun u _ => metricDerivNormSupOn_twoScaledBallSolution_eq_sqrt_three_four i u)
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

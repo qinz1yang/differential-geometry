@@ -4,7 +4,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open Bundle
 open DifferentialGeometry.Geometry.Curvature
@@ -169,6 +169,6 @@ theorem isOrientedGoodPoint_paraSolution_iff
   ⟨fun ⟨W, hW⟩ => ⟨W.ofParabolic tau A hA htau s, hW⟩,
     fun ⟨W, hW⟩ => ⟨W.parabolic tau A hA htau s, hW⟩⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 end

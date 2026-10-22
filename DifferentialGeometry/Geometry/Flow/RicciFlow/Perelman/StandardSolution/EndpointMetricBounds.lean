@@ -7,10 +7,10 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Solution.
 set_option autoImplicit false
 noncomputable section
 open Set Filter Bundle Manifold DifferentialGeometry DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.RicciFlow
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 private theorem affine_bound_closed (u : ℝ → ℝ) (T α β : ℝ) (hT : 0 ≤ T)
     (hα : 0 < α) (hβ : 0 ≤ β)
@@ -139,4 +139,4 @@ theorem metricCovOrderBound_stage_closed {D : RealTimeInterval} [I.Boundaryless]
     Real.sqrt (Real.exp (metricCovOrderEvolutionAlpha C * T) *
       (A ^ 2 + metricCovOrderEvolutionBeta B / metricCovOrderEvolutionAlpha C))
   exact (Real.le_sqrt (Real.sqrt_nonneg _) (by positivity)).mpr hsq
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

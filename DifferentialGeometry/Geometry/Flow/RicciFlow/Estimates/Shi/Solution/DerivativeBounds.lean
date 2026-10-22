@@ -3,7 +3,7 @@ import DifferentialGeometry.Geometry.Operator.CovariantTensor
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle Set
 open DifferentialGeometry.Tensor0SBundle
@@ -65,5 +65,4 @@ theorem exists_uniform_curvature_first_second_derivative_bounds_on_slab
     rw [hfield]
     exact h
 
-
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

@@ -11,11 +11,11 @@ noncomputable section
 open scoped Manifold ContDiff ENNReal Topology
 open scoped Bundle
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open Bundle _root_.MeasureTheory
 open DifferentialGeometry.Integral.Measure DifferentialGeometry.Tensor0SBundle
 
@@ -330,7 +330,7 @@ theorem exists_canonicalWitness_roundSphereQuotient
   have hscalar : ∀ z : Dq.Q, metricScalarAt (roundSphereQuotientUnitMetric Dq) z = 1 := by
     intro z
     rw [roundSphereQuotientUnitMetric, metricScalarAt_scaleMetric,
-      DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.gQuot_metricScalarAt_eq_six_mul
+      DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.gQuot_metricScalarAt_eq_six_mul
         Dq hcspec.2 z]
     have hne : (6 * Classical.choose Dq.gQuot_constPosSec) ≠ 0 := by
       have h := hcspec.1
@@ -349,4 +349,4 @@ theorem exists_canonicalWitness_roundSphereQuotient
   exact exists_canonicalWitness_of_constantCurvature (roundSphereQuotientUnitMetric Dq)
     hcurv hscalar x heps heps_one
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

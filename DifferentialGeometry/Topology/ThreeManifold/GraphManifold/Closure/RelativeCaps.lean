@@ -1,21 +1,17 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.MixedBoundary
 import DifferentialGeometry.Topology.ThreeManifold.CutCap
 
-/-!
-Actual ball caps on spherical boundary components, retaining every torus collar of the core.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Metric Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 local instance capBallCharts : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
   Handle.closedCellChartedSpaceSucc 2
@@ -87,4 +83,4 @@ theorem boundaryCertificate_sphereCount : K.boundaryCertificate.sphereCount = 0 
 
 end RelativeSphereCapping
 
-end GC.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

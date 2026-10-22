@@ -398,7 +398,6 @@ theorem exists_lipschitz_constant_of_smooth_compact_support
     simp only [hz, map_zero, Real.sqrt_zero]
     exact le_max_right B 0
 
-
 end Riemannian
 end Geometry
 end DifferentialGeometry

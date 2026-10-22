@@ -3,9 +3,9 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Scaling
 
 set_option autoImplicit false
 noncomputable section
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open MeasureTheory
-open DifferentialGeometry.PDE.RicciFlow.Entropy
+open DifferentialGeometry.RicciFlow.Entropy
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Integral.Measure
 open scoped ContDiff
@@ -54,4 +54,4 @@ theorem intrinsicReducedVolume_eq_lintegral_perelmanDensity_scaled
     (fun y => redLength S T p y (c * tau)) Set.univ
   simpa only [mul_one, setLIntegral_univ] using h.symm
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

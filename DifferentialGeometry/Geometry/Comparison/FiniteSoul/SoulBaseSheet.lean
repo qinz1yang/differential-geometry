@@ -1,25 +1,6 @@
 import Mathlib.Geometry.Manifold.LocalDiffeomorph
 import Mathlib.Geometry.Manifold.ContMDiff.Atlas
 
-/-!
-# Charted spaces lifted along sheets of a local homeomorphism (lane CMS3-FLOW, BASE-2, G3)
-
-Generic topology for the unit-normal double cover of a codimension-one slice (BASE-2, design
-`docs/geometrization/chapter13/design-finite-soul-three-20261004.md` §3 "BASE", review §10).
-
-Data: a continuous `p : X → Y` into a charted space `Y`, and at every `w : X` an open `V w ∋ p w` with a
-continuous local section `sec w : Y → X` on `V w` (`p ∘ sec w = id` on `V w`, `sec w (p w) = w`) whose
-sheet `{z | p z ∈ V w ∧ sec w (p z) = z}` is open. Then
-
-* `sheetPartialHomeomorph`: the sheet is an open partial homeomorphism `X → Y` (inverse `sec w`);
-* `sheetChartedSpace`: `X` is charted over the model of `Y`, with chart at `w` the sheet of `w` followed by
-  the chart of `Y` at `p w`;
-* `contMDiffAt_sheet_of_comp_sec` / `contMDiffAt_sheet_of_comp_proj`: a map out of (into) `X` is `C^m` at
-  a point as soon as its composite with the local section (with `p`) is;
-* `isLocalDiffeomorph_sheet_proj`: `p` is a local diffeomorphism of every order.
-No groupoid condition is needed for these statements.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -34,7 +15,6 @@ variable {X : Type*} [TopologicalSpace X]
   {HY : Type*} [TopologicalSpace HY] {IY : ModelWithCorners ℝ EY HY}
   {Y : Type*} [TopologicalSpace Y] [ChartedSpace HY Y]
 
-/-- One sheet of `p`, as an open partial homeomorphism `X → Y`. -/
 def sheetPartialHomeomorph (p : X → Y) (hp : Continuous p) (V : Set Y) (hV : IsOpen V)
     (sec : Y → X) (hsec : ContinuousOn sec V) (hpsec : ∀ y ∈ V, p (sec y) = y)
     (hopen : IsOpen {z | p z ∈ V ∧ sec (p z) = z}) : OpenPartialHomeomorph X Y where
@@ -52,7 +32,6 @@ def sheetPartialHomeomorph (p : X → Y) (hp : Continuous p) (V : Set Y) (hV : I
   continuousOn_invFun := hsec
 
 variable (HY) in
-/-- The charted space on `X` lifted along the sheets of `p`. -/
 @[instance_reducible]
 def sheetChartedSpace (p : X → Y) (hp : Continuous p) (V : X → Set Y) (hV : ∀ w, IsOpen (V w))
     (hpV : ∀ w, p w ∈ V w) (sec : X → Y → X) (hsec : ∀ w, ContinuousOn (sec w) (V w))
@@ -71,7 +50,6 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   {G : Type*} [TopologicalSpace G] {J : ModelWithCorners ℝ F G}
   {N : Type*} [TopologicalSpace N] [ChartedSpace G N]
 
-/-- **Maps out of the lifted space.** `f` is `C^m` at `w` when `f ∘ sec w` is `C^m` at `p w`. -/
 theorem contMDiffAt_sheet_of_comp_sec (p : X → Y) (hp : Continuous p) (V : X → Set Y)
     (hV : ∀ w, IsOpen (V w)) (hpV : ∀ w, p w ∈ V w) (sec : X → Y → X)
     (hsec : ∀ w, ContinuousOn (sec w) (V w)) (hpsec : ∀ w, ∀ y ∈ V w, p (sec w y) = y)
@@ -93,8 +71,6 @@ theorem contMDiffAt_sheet_of_comp_sec (p : X → Y) (hp : Continuous p) (V : X �
   rw [hself w] at h2
   exact h2
 
-/-- **Maps into the lifted space.** `g` is `C^m` at `z₀` when it is continuous there and `p ∘ g` is
-`C^m` at `z₀`. -/
 theorem contMDiffAt_sheet_of_comp_proj (p : X → Y) (hp : Continuous p) (V : X → Set Y)
     (hV : ∀ w, IsOpen (V w)) (hpV : ∀ w, p w ∈ V w) (sec : X → Y → X)
     (hsec : ∀ w, ContinuousOn (sec w) (V w)) (hpsec : ∀ w, ∀ y ∈ V w, p (sec w y) = y)
@@ -107,7 +83,6 @@ theorem contMDiffAt_sheet_of_comp_proj (p : X → Y) (hp : Continuous p) (V : X 
   rw [contMDiffAt_iff] at hg ⊢
   exact ⟨hc, hg.2⟩
 
-/-- **`p` is a local diffeomorphism of every order** for the lifted structure. -/
 theorem isLocalDiffeomorph_sheet_proj (p : X → Y) (hp : Continuous p) (V : X → Set Y)
     (hV : ∀ w, IsOpen (V w)) (hpV : ∀ w, p w ∈ V w) (sec : X → Y → X)
     (hsec : ∀ w, ContinuousOn (sec w) (V w)) (hpsec : ∀ w, ∀ y ∈ V w, p (sec w y) = y)

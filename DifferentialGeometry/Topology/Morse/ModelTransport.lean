@@ -16,7 +16,6 @@ variable {E F : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
   (I : ModelWithCorners ℝ E H) [IsManifold I ∞ M]
   (e : E ≃L[ℝ] F)
 
-
 theorem chartHessianAt_transContinuousLinearEquiv {f : M → ℝ}
     (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {x : M} (hx : I.IsInteriorPoint x)
     (hc : IsCriticalPointAt I f x) :
@@ -41,7 +40,6 @@ theorem chartHessianAt_transContinuousLinearEquiv {f : M → ℝ}
   rw [hd, e.symm.fderiv, e.symm_apply_apply]
   rfl
 
-
 theorem chartHessianAt_equivalent_transContinuousLinearEquiv {f : M → ℝ}
     (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {x : M} (hx : I.IsInteriorPoint x)
     (hc : IsCriticalPointAt I f x) :
@@ -51,7 +49,6 @@ theorem chartHessianAt_equivalent_transContinuousLinearEquiv {f : M → ℝ}
   rw [chartHessianAt_transContinuousLinearEquiv I e hf hx hc]
   exact ⟨(QuadraticMap.isometryEquivOfCompLinearEquiv _ e.symm.toLinearEquiv).symm⟩
 
-
 theorem sigNeg_chartHessianAt_transContinuousLinearEquiv {f : M → ℝ}
     (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {x : M} (hx : I.IsInteriorPoint x)
     (hc : IsCriticalPointAt I f x) :
@@ -59,7 +56,6 @@ theorem sigNeg_chartHessianAt_transContinuousLinearEquiv {f : M → ℝ}
       (extChartAt (I.transContinuousLinearEquiv e) x x)) =
       sigNeg (chartHessianAt (fun y => f ((extChartAt I x).symm y)) (extChartAt I x x)) :=
   (chartHessianAt_equivalent_transContinuousLinearEquiv I e hf hx hc).sigNeg_eq
-
 
 theorem isNondegenerateCriticalPointAt_transContinuousLinearEquiv_iff {f : M → ℝ}
     (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {x : M} (hx : I.IsInteriorPoint x) :

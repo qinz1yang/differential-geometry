@@ -1,20 +1,12 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainStageSubmersion
 
-/-!
-# Consumers of the stage submersions
-
-* `Gaf02Chain.stage_submersion_circle_range_BAS`: at a circle-plateau point the derivative of
-  `κ_j ∘ f₁` has full range.
-* `Gaf02Chain.stage_submersion_edge_range_BAS`: the same at an edge-plateau point.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -36,7 +28,6 @@ namespace Gaf02Chain
 variable {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
     εr e T V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-/-- At a circle-plateau point, `D(κ_j ∘ f₁)(p)` has full range. -/
 theorem stage_submersion_circle_range_BAS (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)
     (R : Gaf02RoughData C) (j : P.toLocalChartFamily.circle.finite_centres.toFinset) {p : X}
     (hp : p ∈ ball j.1 (200 * ρ j.1))
@@ -46,7 +37,6 @@ theorem stage_submersion_circle_range_BAS (C : Gaf02Chain P.toLocalChartPackets 
         ⊤ :=
   LinearMap.range_eq_top.mpr (C.stage_submersion_circle_BAS R j hp hη)
 
-/-- At an edge-plateau point, `D(κ_j ∘ f₂)(p)` has full range. -/
 theorem stage_submersion_edge_range_BAS (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)
     (R : Gaf02RoughData C) (j : P.edge.finite_centres.toFinset) {p : X}
     (hp : p ∈ ball j.1 (100 * Δ * ρ j.1)) (hη : |P.edge.coord j.1 p| < 6 * Δ)

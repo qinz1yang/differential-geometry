@@ -4,19 +4,13 @@ import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Topology.MetricSpace.HausdorffDistance
 import Mathlib.Tactic
 
-/-!
-A cross with a deleted horizontal gap gives explicit cloud data at every positive threshold.
-The complex plane carries its Euclidean real Hilbert norm, with its canonical orthonormal
-coordinate identification recording the ordinary real plane without a change of metric.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Metric
 
-namespace GC.MetricGeometry.CloudCounterexample
+namespace DifferentialGeometry.MetricGeometry.CloudCounterexample
 
 def crossHeight (δ : ℝ) : ℝ := min (δ / 10) (1 / 100)
 def crossSmall (δ : ℝ) : ℝ := δ * crossHeight δ / (100 * (1 + δ))
@@ -166,4 +160,4 @@ theorem cross_packet_bounds {δ : ℝ} (hδ : 0 < δ) :
     crossRadius_bounds hδ, crossRadius_lipschitz δ, crossRadius_zero hδ,
     crossRadius_point hδ, fun x hx y hy => cross_radius_inequality hδ x y⟩
 
-end GC.MetricGeometry.CloudCounterexample
+end DifferentialGeometry.MetricGeometry.CloudCounterexample

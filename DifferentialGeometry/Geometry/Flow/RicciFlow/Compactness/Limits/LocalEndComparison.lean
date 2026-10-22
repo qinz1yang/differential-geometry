@@ -8,7 +8,7 @@ noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Geometry.Curvature CheegerGromovCompactness
 open Perelman Perelman.CanonicalNeighborhood.FiniteHorn
@@ -117,4 +117,4 @@ theorem exists_nonnegative_local_flow_with_end_comparison
       Hn x B hR hBsource hBbase hcapture hBconv
   exact ⟨r, hr, hgb.symm ▸ hcpt, hcenter, hgb.symm ▸ hcap, hgb.symm ▸ hdist⟩
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

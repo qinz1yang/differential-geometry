@@ -2,22 +2,6 @@ import DifferentialGeometry.Topology.ThreeManifold.OrientedChartNeighborhood
 import DifferentialGeometry.Topology.LocalDegree.ChartParity
 import DifferentialGeometry.Topology.LocalDegree.Determinant
 import DifferentialGeometry.External.CanonicalTopology.LinearAlgebra.Orientation
-/-!
-# Orientation parity of topological embeddings into an oriented smooth 3-manifold
-
-Route A' of the R05 orientation bridge, steps A1 and A2. Two charts that are both positive for a
-tangent orientation at the same point (`OrientedChartSimplex`) have transition parity `0` there
-(`OrientedChartSimplex.chartOrientationParity_eq_zero`), by comparing both with the preferred
-chart through the determinant formula for the local degree.
-
-For a continuous injective `F : ℝ³ → M` on an open set `U`, `orientedParity o hU hF hFi x` is the
-local-degree parity of `S.chart ∘ F` at `x`, where `S` is a positive chart at `F x`. By A1 any
-positive chart gives the same value (`orientedParity_eq_of_chart`). The parity is locally
-constant, constant on preconnected subsets, depends only on the germ of `F`, is additive under
-precomposition with an embedding of open subsets of `ℝ³` (with the affine case expressed by the
-sign of the determinant), and for a differentiable `F` with invertible derivative it vanishes
-exactly when the derivative carries the standard orientation to `o`.
--/
 
 set_option autoImplicit false
 
@@ -28,7 +12,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Topology
 
-open DifferentialGeometry.LocalDegree DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.LocalDegree DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 

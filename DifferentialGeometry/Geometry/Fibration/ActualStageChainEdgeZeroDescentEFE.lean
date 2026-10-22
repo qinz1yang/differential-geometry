@@ -2,35 +2,13 @@ import DifferentialGeometry.Geometry.Fibration.ActualStageChainZeroBaseDomains
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeBaseExactEDP23
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainCutChoice
 
-/-!
-# EDP05, zero faces: the descended defining identity on the edge stage
-
-Lane S-EDP-FDC2, group G4 (EDP05, zero-face half; draft 74 D74-11 / D74-14 layers 1–2).
-Blueprint `master207B.tex`, EDP05 (B:7040–7090): "Near a horizontal face, an ambient defining
-function for `M₂` descends to a smooth function `b` on the edge base. For a zero face it is the
-retained ratio in (ZF)." The binding of ZSP03's kernel (`zsp03_local_domain_ZSP35`, lane
-C14-ZSP35d) to the EDGE stage:
-
-* `gafStageTags_two_subset_one_EFE`, `gafStageQ_two_starProjection_one_EFE`: `Q₃ ≤ Q₂`, so
-  `π₃E = π_{2,3} ∘ π₂E` (EDP05's "its constant `π₂E` makes `π₃E` constant");
-* `Gaf02ChainE.zero_face_pointwise_gen_EFE`, `zero_face_pointwise_EFE`: ZSP03 pointwise (not only
-  on images) for any stage `st`: near the stage image of `q ∈ ∂Z_k`, `y ∈ M₁ ↔ b_k(π_stE y) ≥ 0`
-  for every `y` with `π_stE y ∈ N` (whole fibres lie in the defining neighbourhood);
-* `Gaf02ChainE.frontier_zspDomain_subset_M1_EFE`;
-* `Gaf02ChainE.edge_zero_fibre_subset_M2_EFE`: the whole `π₂E`-fibre through a zero-face point
-  `q` with `f₃ q ∉ K` lies in `∂Z_k` and in `M₂ = M₁ ∖ int_{M₁} M^slim(K)` (face saturation);
-* `Gaf02ChainE.edge_zero_face_M2_local_EFE`: for a closed slim base set `K` and such `q`, an open
-  `N ∋ π₂E q` with `y ∈ M₂ ↔ b_k(π₂E y) ≥ 0` for all `y` with `π₂E y ∈ N` (the descended
-  defining identity of `M₂` along the zero face).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -56,8 +34,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
   (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V)
 
-/-- The third stage target lies inside the second: `Q₃ ≤ Q₂` (slim and zero blocks inside slim,
-edge and zero blocks), as tag sets. -/
 theorem gafStageTags_two_subset_one_EFE :
     gafStageTags L Z 2 ⊆ gafStageTags L Z 1 := by
   intro t ht
@@ -67,8 +43,6 @@ theorem gafStageTags_two_subset_one_EFE :
   refine Finset.mem_filter.mpr ⟨Finset.mem_univ t, ?_⟩
   rcases t with _ | _ | _ | _ | _ <;> simp_all [cgpInQ2, cgpInQ3]
 
-/-- **`π₃E = π_{2,3} ∘ π₂E`**: projecting the second-stage image to the third target gives the
-third-stage image (`Q₃ ≤ Q₂`). -/
 theorem gafStageQ_two_starProjection_one_EFE (y : BlockSpace (fun _ : CGPTag L Z => ℝ²)) :
     (gafStageQ L Z 2).starProjection ((gafStageQ L Z 1).starProjection y) =
       (gafStageQ L Z 2).starProjection y := by
@@ -78,7 +52,6 @@ theorem gafStageQ_two_starProjection_one_EFE (y : BlockSpace (fun _ : CGPTag L Z
     (gafStageTags L Z 2)
   rw [Finset.inter_eq_right.mpr (gafStageTags_two_subset_one_EFE L Z)] at h
   exact congrArg (fun A => A y) h
-
 
 section Zero
 
@@ -136,10 +109,6 @@ private theorem zero_face_pointwise_local_EFE {Y B ι : Type*}
     have hyZ : r y ≤ 0 := (hZ y hyV.1).mp (hlk ▸ hl)
     exact hfrk k (hF y hyV.1 (le_antisymm hyZ hry)) hyi
 
-/-- **ZSP03, pointwise, for a stage map `f`** (generic form of `zsp03_local_domain_ZSP35` without
-the base set `B`): if the whole fibre of the continuous `f` through the face point `q ∈ ∂Z_k`
-lies in `∂Z_k` and `b_k ∘ f` is the zero ratio, then there is an open `N ∋ f q` such that a
-point `y` with `f y ∈ N` lies in `M₁ = (int Z)ᶜ` exactly when `b_k(f y) ≥ 0`. -/
 theorem zero_face_pointwise_gen_EFE (Ĉ : Gaf02ChainE P Kj Ξ Γ S eg c cw) (hεr : εr < 1 / 2)
     {f : X → BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)} (hf : Continuous f)
     (k : P.zero.finite_centres.toFinset) {q : X}
@@ -177,9 +146,6 @@ theorem zero_face_pointwise_gen_EFE (Ĉ : Gaf02ChainE P Kj Ξ Γ S eg c cw) (hε
     (fun y hy => hFO (hfr ▸ hy)) _ hrc (fun y hy => (hOprop y hy).2.2) hF
     (zspBaseFun_ZSP35 P k) hfib hbase
 
-/-- **ZSP03 at the stage `st`, pointwise** (whole fibres in the defining neighbourhood): near the
-stage image of a zero-face point `q ∈ ∂Z_k`, a point `y` with `π_stE y ∈ N` lies in `M₁ = (int Z)ᶜ`
-exactly when `b_k(π_stE y) ≥ 0`. -/
 theorem zero_face_pointwise_EFE (Ĉ : Gaf02ChainE P Kj Ξ Γ S eg c cw) (hεr : εr < 1 / 2)
     (st : Fin 3) (k : P.zero.finite_centres.toFinset) {q : X}
     (hq : q ∈ frontier (zspDomain_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E)) :
@@ -194,7 +160,6 @@ theorem zero_face_pointwise_EFE (Ĉ : Gaf02ChainE P Kj Ξ Γ S eg c cw) (hεr : 
     (fun _ hy => Ĉ.zsp03_whole_fibre_ZSP35 hεr st k hq hy)
     (Ĉ.toChain.zero_base_function_ZSP35 st k).1
 
-/-- **Frontier points of `Z_k` lie in `M₁`** (they are outside `int Z`). -/
 theorem frontier_zspDomain_subset_M1_EFE (Ĉ : Gaf02ChainE P Kj Ξ Γ S eg c cw) (hεr : εr < 1 / 2)
     (k : P.zero.finite_centres.toFinset) :
     frontier (zspDomain_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E) ⊆ Ĉ.cutM1_R74 := by
@@ -206,10 +171,6 @@ theorem frontier_zspDomain_subset_M1_EFE (Ĉ : Gaf02ChainE P Kj Ξ Γ S eg c cw)
     hclk (fun k k' hkk => Ĉ.zsp02_disjoint_ZSP35 hεr hkk)
   exact hfrk k
 
-/-- **The whole second-stage fibre through a zero-face point of `M₂`-type lies in `M₂`**: if
-`q ∈ ∂Z_k` and `f₃(q) ∉ K` (the slim base set), then every `y` with `π₂E y = π₂E q` lies in
-`∂Z_k` and in `M₂ = M₁ ∖ int_{M₁} M^slim(K)` (its `f₃`-image `π_{2,3}(π₂E q) = f₃ q` is outside
-`K`, hence `y ∉ M^slim`). -/
 theorem edge_zero_fibre_subset_M2_EFE (Ĉ : Gaf02ChainE P Kj Ξ Γ S eg c cw) (hεr : εr < 1 / 2)
     (Kb : Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)))
     (k : P.zero.finite_centres.toFinset) {q : X}
@@ -234,10 +195,6 @@ theorem edge_zero_fibre_subset_M2_EFE (Ĉ : Gaf02ChainE P Kj Ξ Γ S eg c cw) (h
     rw [← gafStageQ_two_starProjection_one_EFE, hy, gafStageQ_two_starProjection_one_EFE]
   rwa [this] at h3
 
-/-- **`M₂ = M₁` near a zero face whose `f₃`-image is outside `K`**: for a closed slim base set `K`,
-`q ∈ ∂Z_k` with `f₃ q ∉ K` there is an open `N ∋ π₂E q` such that `y` with `π₂E y ∈ N` lies in
-`M₂ = M₁ ∖ int_{M₁} M^slim(K)` exactly when `b_k(π₂E y) ≥ 0` (EDP05's local description of `M₂`
-along a zero face, pointwise on whole fibres). -/
 theorem edge_zero_face_M2_local_EFE (Ĉ : Gaf02ChainE P Kj Ξ Γ S eg c cw) (hεr : εr < 1 / 2)
     {Kb : Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))}
     (hKc : IsClosed Kb) (k : P.zero.finite_centres.toFinset) {q : X}

@@ -15,13 +15,9 @@ namespace DifferentialGeometry.Topology
 
 variable {X Y : Type*} [TopologicalSpace X]
 
-/-- All ordered distinct equal-image pairs of the supplied map. No bound on
-the number of preimages of a target point is imposed. -/
 def orderedCollisionPairs (f : X → Y) : Set (X × X) :=
   {z | z.1 ≠ z.2 ∧ f z.1 = f z.2}
 
-/-- Local injectivity prevents the actual collision relation from accumulating
-on the diagonal. Compactness concerns the full relation of the supplied map. -/
 theorem isCompact_orderedCollisionPairs [CompactSpace X]
     [TopologicalSpace Y] [T2Space Y]
     (f : X → Y) (hf : Continuous f) (hloc : IsLocallyInjective f) :
@@ -46,11 +42,9 @@ theorem isCompact_orderedCollisionPairs [CompactSpace X]
       exact hz hbad.2
   exact hclosed.isCompact
 
-/-- The first canonical projection retains the original source point. -/
 def collisionFirst (f : X → Y) : C(orderedCollisionPairs f, X) :=
   ⟨fun z => z.1.1, continuous_fst.comp continuous_subtype_val⟩
 
-/-- The second canonical projection retains the other original source point. -/
 def collisionSecond (f : X → Y) : C(orderedCollisionPairs f, X) :=
   ⟨fun z => z.1.2, continuous_snd.comp continuous_subtype_val⟩
 
@@ -59,7 +53,6 @@ theorem collision_projections_same_map (f : X → Y) :
   ext z
   exact z.property.2
 
-/-- The canonical coordinate swap on actual ordered collisions. -/
 def collisionSwap (f : X → Y) :
     orderedCollisionPairs f ≃ₜ orderedCollisionPairs f where
   toFun z := ⟨(z.1.2, z.1.1), fun h => z.property.1 h.symm, z.property.2.symm⟩
@@ -125,12 +118,9 @@ private instance collisionSwapGroup_continuous (f : X → Y) :
     · rw [h]
       exact (collisionSwap f).continuous
 
-/-- The standard unordered-pair relation restricted to actual collisions. -/
 def collisionPairSetoid (f : X → Y) : Setoid (orderedCollisionPairs f) :=
   Setoid.comap (fun z : orderedCollisionPairs f => (z : X × X)) (Sym2.Rel.setoid X)
 
-/-- Unordered actual collision pairs, with the quotient topology for the
-restriction of `Sym2.Rel.setoid`. The public type contains no private action. -/
 abbrev UnorderedCollisionPairs (f : X → Y) := Quotient (collisionPairSetoid f)
 
 def collisionPairQuotient (f : X → Y) :
@@ -171,9 +161,6 @@ private theorem collisionSwapGroup_orbit_iff (f : X → Y)
     · exact MulAction.mem_orbit_self _
     · exact ⟨⟨(collisionSwap f).toEquiv, Or.inr rfl⟩, rfl⟩
 
-/-- The actual ordering quotient is a covering map. Hausdorff separation of
-source points suffices: this does not require continuity or local injectivity
-of `f`, and it is not a covering of the image of `f`. -/
 theorem collisionPairQuotient_isCoveringMap [T2Space X] (f : X → Y) :
     IsCoveringMap (collisionPairQuotient f) := by
   have hcover : IsQuotientCoveringMap (collisionPairQuotient f)
@@ -207,8 +194,6 @@ theorem collisionPairQuotient_fiber_eq (f : X → Y)
   ext w
   exact collisionPairQuotient_eq_iff f w z
 
-/-- Two sheets refer to the ordering of each pair, and impose no bound on
-the number of preimages of any value of the original map. -/
 theorem collisionPairQuotient_fiber_encard (f : X → Y)
     (z : UnorderedCollisionPairs f) :
     ((collisionPairQuotient f) ⁻¹' {z}).encard = 2 := by

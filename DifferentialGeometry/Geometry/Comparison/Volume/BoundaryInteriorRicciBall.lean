@@ -1,11 +1,6 @@
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorRicci
 import DifferentialGeometry.Geometry.Comparison.Distance.Continuity
 
-/-!
-Actual original distance balls keep their Ricci bound under the genuine true interior atlas change.
-The corners model remains on the restricted metric; only the genuine interior uses the self model.
--/
-
 set_option autoImplicit false
 
 noncomputable section

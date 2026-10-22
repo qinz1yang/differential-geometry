@@ -1,27 +1,16 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.SolidTorusFacesSTR
-
-/-!
-# S-SOLIDTORUS4 (suffix `_STR`), G7 part 1: the rim base and the circle fibres
-
-* the rim base `rimPoint_STR τ` (the point `q = qOf(√(15/16), (1 - 2τ) c(√(15/16)))` of the circle
-  base, `t(q) = τ`, `‖q‖² = 15/16`), smooth in `τ`;
-* the fibres of the restricted circle bundle: `x ∈ fibre c ↔ x ∈ circle domain ∧ z₂(x) = q(c)`
-  (`mem_fibre_STR`), whence `fibre_height_STR`;
-* `rim_fibre_STR`: the whole rim over `τ` is the whole circle fibre over `rimPoint τ`.
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.SolidTorusFacesSTR
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold.Assembly.FC39P0.SolidTorusSTR
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.SolidTorusSTR
 
-open GC.GraphManifold.Assembly.FC39P0.SolidTorusSTI GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.SolidTorusSTI DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 local instance carrierCharts_RimsSTR : ChartedSpace (EuclideanHalfSpace 3) Wc.Carrier := by
   change ChartedSpace (EuclideanHalfSpace 3) solidTorusSet.{0}
@@ -31,9 +20,6 @@ local instance carrierSmooth_RimsSTR : IsManifold (𝓡∂ 3) ∞ Wc.Carrier := 
   change IsManifold (𝓡∂ 3) ∞ solidTorusSet.{0}
   exact inferInstance
 
-/-! ## The rim point -/
-
-/-- The modulus `√(15/16)` of `z₂` on the rim. -/
 def rr_STR : ℝ := √(15 / 16)
 
 theorem rr_sq_STR : rr_STR ^ 2 = 15 / 16 :=
@@ -49,10 +35,8 @@ theorem rr_lt_one_STR : rr_STR < 1 := by
   rw [rr_STR, Real.sqrt_lt' (by norm_num)]
   norm_num
 
-/-- The `Z`-coordinate of the rim point over `τ`. -/
 def zRim_STR (τ : ℝ) : ℝ := (1 - 2 * τ) * cR_STR rr_STR
 
-/-- The rim point `z₂ = q(τ)` of the circle base. -/
 def qRim_STR (τ : ℝ) : ℂ := qOf_STR rr_STR (zRim_STR τ)
 
 theorem norm_qRim_STR (τ : ℝ) : ‖qRim_STR τ‖ = rr_STR :=
@@ -74,7 +58,6 @@ theorem re_lt_norm_qRim_STR (τ : ℝ) : (qRim_STR τ).re < ‖qRim_STR τ‖ :=
 theorem zOf_qRim_STR (τ : ℝ) : zOf_STR (qRim_STR τ) = zRim_STR τ :=
   zOf_qOf_STR rr_pos_STR _
 
-/-- The rim vector in the plane model. -/
 def rimVec_STR (τ : ℝ) : EuclideanSpace ℝ (Fin 2) := modelPlaneComplex.symm (qRim_STR τ)
 
 theorem norm_rimVec_STR (τ : ℝ) : ‖rimVec_STR τ‖ = rr_STR := by
@@ -97,7 +80,6 @@ theorem contDiff_rimVec_STR : ContDiff ℝ ∞ rimVec_STR := by
     apply Complex.ext <;> simp [qRim_STR, qOf_STR]
   exact modelPlaneComplex.symm.contDiff.comp hq
 
-/-- The rim point of the circle base over `τ`. -/
 def rimPoint_STR (τ : ℝ) : X135Radial.radialCircleBase :=
   ⟨⟨rimVec_STR τ, by
     change ‖rimVec_STR τ‖ < 1
@@ -119,4 +101,4 @@ theorem contMDiff_rimPoint_STR :
   exact (contMDiff_subtypeVal_comp_iff X135Radial.radialCircleBase rimPoint_STR).mp
     ((contMDiff_subtypeVal_comp_iff loopCircleBase (Subtype.val ∘ rimPoint_STR)).mp h)
 
-end GC.GraphManifold.Assembly.FC39P0.SolidTorusSTR
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.SolidTorusSTR

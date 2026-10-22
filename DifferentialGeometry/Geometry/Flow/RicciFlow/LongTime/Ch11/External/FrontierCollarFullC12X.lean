@@ -4,45 +4,17 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StaticNeckC
 
 set_option autoImplicit false
 
-/-!
-# O-C12X-RFCA (T2)：RFC-a 是每个 cutoff record 的定理（后缀 `_C12X`）
-
-RFC-a（`[FROZEN] CH12-S105`，record 子句 `FrontierCollarClause_C11E R`）：event 旧输出
-`range (H.event i).oldOutput` 的 frontier 落在某个 retained boundary 的 retained collar
-（`z' ≤ 1`）里。这里对**任意** `R : GeometricCutoffRecord H i pp` 证明它，不用 linked window、
-accuracy、radius、order 任何前提：
-
-* `oldOutput` 的值域紧（`old_compact`），故闭，frontier 点 `y = oldOutput x`；
-* 若 `x` 不在任何 tube 的像里：`Capping.exhaustive` + `core_cap_intersection` + core 紧（
-  `SmoothCutCapTransition.core_compact`）给出 `N` 中开集 `(⋃ cap 像 ∪ coreInclusion '' (tube 像))ᶜ`，
-  经 `presentation`（同胚）与 `old_contains_outside` 得 `y ∈ interior (range oldOutput)`，矛盾；
-* 若 `x = tube α (u, z)`：core 条件给 `|z| ≥ 1`；取 `s := (z ≥ 1)`、`t := |z| - 1 ∈ [0, 1]`。
-  strip `tube α (S² × ±[1, 2])` 连通、`retainedCore` 在 core 里既开又闭
-  （`CutCapTopology.isClopen_retainedCore`）⇒ boundary `(α, s)` retained；
-  `c := (u, t)` 在 `neckRetainedCollar (R.static b).delta` 里（static neck 的 `delta < 1`），
-  `retained_point_eq` + `recenter_chart` + `tube_eq` 给 `retainedPoint c = x`，
-  `retained_eq` + `oldOutput_eq` + `Sum.inl` 单射给 `inclusion (retained c) = y`。
-
-推论：`FrontierCollarSupplyFull_C11F F q`（ch12 终端 `hRFCa` binder 的 ch11 版）、弱形
-`FrontierCollarSupply_C11E F q` 对所有 `F q` 无条件成立；A12′ v2 ⇔ PROF 形 A12′
-（`a12EnhancedFull_iff_C12X`：MERGE U1 的"全称形加强"不加内容）；链级 consumer 的 `hext`
-少掉 S19（`a12EnhancedFull_of_chain_noRFCa_C12X`，余 7 项）。
--/
-
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open Set Filter TopologicalSpace
 open scoped Topology NNReal
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-! ## event 级：不在 tube 里的旧点映到 `range oldOutput` 的内部 -/
-
-/-- tube 坐标 `|z| ≥ 1` 的点在 core 里（`boundarySphere_mem_core` 的推广）。 -/
 private theorem rfca_tube_mem_core {M : Type*} [TopologicalSpace M] (T : TubeSystem M)
     (α : T.Index) (w : TubeDomain) (hw : 1 ≤ |(w.2 : ℝ)|) : T.tube α w ∈ T.core := by
   intro hm
@@ -57,7 +29,6 @@ private theorem rfca_tube_mem_core {M : Type*} [TopologicalSpace M] (T : TubeSys
   rw [← hcoord] at hw
   exact absurd hw (not_le.mpr (abs_lt.mpr hz))
 
-/-- 不在任何 tube 像里的旧点：`oldOutput x` 是 `range oldOutput` 的内点。 -/
 private theorem rfca_mem_interior {P Q : OrientedThreeStage.{u}} {a s : ℝ}
     (E : MetricCutCapEvent P Q a s) (x : E.old)
     (hx : ∀ α w, E.transition.trace.tubes.tube α w ≠ x.1.1) :
@@ -113,14 +84,10 @@ private theorem rfca_mem_interior {P Q : OrientedThreeStage.{u}} {a s : ℝ}
   rw [hnq] at h
   exact (Sum.inl_injective h).symm
 
-/-! ## record 级：tube 里的旧点在 retained collar 的 `z' ≤ 1` 部分 -/
-
 section Record
 
 variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {pp : CutoffParameters}
 
-/-- side `s` 上 tube `α` 的点 `tube α (u, ±(1 + t))`（`t ∈ [0, 1]`）若是旧点 `x`，则 boundary
-`(α, s)` retained，且 `oldOutput x` 是 static cap `(α, s)` 的 retained collar 点 `(u, t)`。 -/
 private theorem rfca_side (R : GeometricCutoffRecord H i pp) (x : (H.event i).old)
     (α : (H.event i).transition.trace.tubes.Index) (s : Bool) (u : Sphere 2) (t : ℝ)
     (ht0 : 0 ≤ t) (ht1 : t ≤ 1)
@@ -187,7 +154,6 @@ private theorem rfca_side (R : GeometricCutoffRecord H i pp) (x : (H.event i).ol
   rw [hpt, (H.event i).oldOutput_eq x] at h1
   exact (Sum.inl_injective h1).symm
 
-/-- **RFC-a 对每个 cutoff record 成立**（`[FROZEN] CH12-S105` 的 record 子句；无任何前提）。 -/
 theorem frontierCollarClause_C12X (R : GeometricCutoffRecord H i pp) :
     FrontierCollarClause_C11E R := by
   intro y hy
@@ -223,57 +189,42 @@ theorem frontierCollarClause_C12X (R : GeometricCutoffRecord H i pp) :
 
 end Record
 
-/-! ## 供给：全称形 / 弱形 / profile 级 -/
-
-/-- **S19′ 无条件**：ch12 `hRFCa` binder 的 ch11 版对所有 `F q` 成立。 -/
 theorem frontierCollarSupplyFull_C12X {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (q : CutoffParameters) :
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters) :
     FrontierCollarSupplyFull_C11F F q :=
   fun _ _ _ _ _ _ _ _ _ _ R _ => frontierCollarClause_C12X R
 
-/-- **S19 无条件**（PROF 弱形）。 -/
 theorem frontierCollarSupply_C12X {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (q : CutoffParameters) : FrontierCollarSupply_C11E F q :=
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters) : FrontierCollarSupply_C11E F q :=
   frontierCollarSupply_of_full_C11F (frontierCollarSupplyFull_C12X F q)
 
-/-- profile 级 RFC-a 全称形（任意 profile）。 -/
 theorem rfcaFull_C12X {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ) :
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ) :
     RFCaFull_C11F Hp :=
   frontierCollarSupplyFull_C12X F Hp.parameters
 
-/-! ## A12′ v2 ⇔ PROF 形 -/
-
-/-- PROF 形 enhanced admissibility ⇒ v2（RFC-a 全称形无条件）。 -/
 theorem hasEnhancedAdmissibilityFull_of_enhanced_C12X {P : OrientedThreeStage.{u}}
-    {g : P.Metric} {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ}
+    {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ}
     (h : hasEnhancedAdmissibility_C11E F δ) : hasEnhancedAdmissibilityFull_C11F F δ :=
   let ⟨E⟩ := h
   ⟨E.toFull_C12X (rfcaFull_C12X _)⟩
 
-/-- v2 admissibility ⇔ PROF 形。 -/
 theorem hasEnhancedAdmissibilityFull_iff_C12X {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ} :
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} :
     hasEnhancedAdmissibilityFull_C11F F δ ↔ hasEnhancedAdmissibility_C11E F δ :=
   ⟨hasEnhancedAdmissibility_of_full_C11F, hasEnhancedAdmissibilityFull_of_enhanced_C12X⟩
 
-/-- **A12′ v2 ⇔ A12′（PROF 形）**：MERGE U1 的全称形字段不加内容。 -/
 theorem a12EnhancedFull_iff_C12X {P : OrientedThreeStage.{u}} {g : P.Metric} :
     A12EnhancedFullConclusion_C11F P g ↔ A12EnhancedConclusion_C11E P g :=
   ⟨a12EnhancedConclusion_of_full_C11F, fun ⟨δ, F, ha, hd, hE⟩ =>
     ⟨δ, F, ha, hd, hasEnhancedAdmissibilityFull_of_enhanced_C12X hE⟩⟩
 
-/-! ## 链级：`hext` 去掉 S19 -/
-
-/-- **A12′ v2 从链（S19 已供）**：`a12EnhancedFull_of_chain_C12X` 的 `hext` 去掉末项
-（RFC-a 全称形由 `frontierCollarSupplyFull_C12X` 给）；余 astra 不给的 7 项：
-S8、S10、S11、S14、S15、S16、S17。 -/
 theorem a12EnhancedFull_of_chain_noRFCa_C12X {pBase : CutoffParameters}
-    {C : GC.GeneralFlow.ClosedBirthConstants} {P : OrientedThreeStage.{u}} {g : P.Metric}
+    {C : DifferentialGeometry.RicciFlow.Surgery.ClosedBirthConstants} {P : OrientedThreeStage.{u}} {g : P.Metric}
     (hP3 : CollarWindowSupply_C11E.{u} pBase)
     (hprof : ModelConstraintsSupply_C11E pBase εProf_C11E.{u})
-    (hext : ∃ S : GC.GeneralFlow.PreparedSpatialChain pBase C P g,
-      ∃ (F : GC.Interface.RawSurgery P g) (q : CutoffParameters) (κ : ℝ → ℝ)
+    (hext : ∃ S : DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialChain pBase C P g,
+      ∃ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters) (κ : ℝ → ℝ)
         (records : CutoffRecords_C11S F q) (ε C1 C2 : ℝ),
         F.tower = S.tower ∧ ε = C.epsilon ∧
         (q.fixed = pBase.fixed ∧ q.modelRadius = pBase.modelRadius ∧
@@ -296,4 +247,4 @@ theorem a12EnhancedFull_of_chain_noRFCa_C12X {pBase : CutoffParameters}
     h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14, h15, h16, h17, h18, h19,
     frontierCollarSupplyFull_C12X F q⟩
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

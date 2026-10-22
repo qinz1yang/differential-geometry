@@ -6,35 +6,16 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.CurvatureBounds
 import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.TraceCorollaries
 import DifferentialGeometry.Geometry.Metric.Family.Comparison
 
-/-!
-# Flow wrappers for the U1 curvature bound
-
-Chapter 7, packet P8, surface lemma U1, route (a), lane a3. For a Ricci flow `S` on `[0, T)` on a
-compact connected surface whose initial scalar curvature is positive:
-
-* `surfaceFlow_scalar_pos`: the scalar curvature stays positive
-  (`scalar_curvature_positive_of_nonnegative_initial` through `smoothOfSolution`).
-* `surfaceFlow_entropy_le_initial`: Hamilton's surface entropy at time `t` is at most its initial
-  value (`surfaceEntropy_hasDerivAt_first`, `surfaceEntropy_deriv_nonpos` on the open interval,
-  continuity at the endpoints).
-* `surfaceFlow_edist_le`: if `0 ≤ R ≤ K` on `[a, t]` then `d_{g(a)} ≤ e^{K (t - a) / 2} d_{g(t)}`,
-  because `∂ₜ g = -R g` in dimension two.
-* `surfaceFlow_harnack`: Hamilton's trace Harnack inequality with an origin `o > 0`
-  (`hamilton_trace_harnack_distance`; completeness from compactness, the curvature bound on compact
-  regular intervals from `exists_curvature_bound_on_closed_interval_of_isSolutionOn`, the cone
-  condition from `mem_curvatureOperatorNonnegativeCone_of_finrank_two`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open Filter Topology Set
 open scoped Manifold ContDiff
 
-namespace GC.Geometry
+namespace DifferentialGeometry.Geometry
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -126,4 +107,4 @@ theorem surfaceFlow_harnack (hdim : Module.finrank ℝ E = 2)
       (surfaceFlow_scalar_pos S hS hscal ⟨ht.1.le, ht.2⟩ z).le)
     h1 h2 hreg x y (by rw [PreconnectedSpace.connectedComponent_eq_univ]; trivial)
 
-end GC.Geometry
+end DifferentialGeometry.Geometry

@@ -2,18 +2,17 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborho
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WitnessModelRecenter
 import DifferentialGeometry.Analysis.Calculus.Cutoff.Compact
 
-
 set_option autoImplicit false
 noncomputable section
 open Bundle Manifold Filter Set
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -50,7 +49,6 @@ theorem WindowedModelWitness.exists_common_source_slab
   · change (a + lo) / 2 < lo
     linarith [hlo.1]
   · exact Ioo_subset_Icc_self.trans hreg
-
 
 theorem WindowedModelWitness.exists_common_raw_time_towers
     (hS : IsSolutionOn S) {eps kappa : ℝ} {x : M} {t : ℝ}
@@ -209,6 +207,6 @@ theorem WindowedModelWitness.eventually_admissible_recentering
       nlinarith [hs.1]
     · exact div_nonpos_of_nonpos_of_nonneg hs.2 hc.le
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 end

@@ -2,17 +2,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Forwa
 import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
 import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Properties
 
-/-!
-# Uniform diameter and volume bounds from a bilipschitz comparison on a closed manifold
-
-On a compact connected manifold, every smooth metric has finite diameter and positive total volume.
-If metrics `g` are uniformly bilipschitz to ONE fixed reference metric `gRef`
-(`Λ⁻¹ gRef ≤ g ≤ Λ gRef` as quadratic forms, written `g ≤ Λ gRef` and `gRef ≤ Λ g`), then they have
-a common diameter bound and a common positive lower bound for the total volume, depending only on
-`gRef`, `Λ` and the dimension (`exists_uniform_diam_volume_of_bilipschitz`). This is the form in
-which part A of the merged LFR50 design delivers the initial data (dispositions, LFR50 item 3).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -33,7 +22,6 @@ private local instance compactBilipschitzBorelM : BorelSpace M := ⟨rfl⟩
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-/-- On a compact connected manifold every smooth metric has finite diameter. -/
 theorem exists_riemannianEDistOf_le_of_compact [CompactSpace M] [ConnectedSpace M]
     (g : SmoothRiemannianMetric I M) :
     ∃ d : ℝ, ∀ x y : M, riemannianEDistOf g x y ≤ ENNReal.ofReal d := by
@@ -45,7 +33,6 @@ theorem exists_riemannianEDistOf_le_of_compact [CompactSpace M] [ConnectedSpace 
   rw [inducedMetricSpace_hmetric g x y]
   exact ENNReal.ofReal_le_ofReal (hC (mem_univ x) (mem_univ y))
 
-/-- On a nonempty manifold every smooth metric has positive total volume. -/
 theorem exists_pos_ofReal_le_riemannianVolumeMeasure_univ [Nonempty M]
     (g : SmoothRiemannianMetric I M) :
     ∃ v : ℝ, 0 < v ∧ ENNReal.ofReal v ≤ riemannianVolumeMeasure I M g Set.univ := by
@@ -58,7 +45,6 @@ theorem exists_pos_ofReal_le_riemannianVolumeMeasure_univ [Nonempty M]
   exact hr.le
 
 omit [FiniteDimensional ℝ E] [T2Space M] [SigmaCompactSpace M] in
-/-- A quadratic comparison `h ≤ Q g` transports a diameter bound from `g` to `h`. -/
 theorem riemannianEDistOf_le_of_inner_le_mul (g h : SmoothRiemannianMetric I M) {Q d : ℝ}
     (hQ : 0 < Q) (hcomp : ∀ (x : M) (v : TangentSpace I x), h.inner x v v ≤ Q * g.inner x v v)
     (hd : ∀ x y : M, riemannianEDistOf g x y ≤ ENNReal.ofReal d) (x y : M) :
@@ -71,7 +57,6 @@ theorem riemannianEDistOf_le_of_inner_le_mul (g h : SmoothRiemannianMetric I M) 
     linarith [le_max_left d 0]
   exact (hsub hy).le
 
-/-- A quadratic comparison `g ≤ Q h` transports a total-volume lower bound from `g` to `h`. -/
 theorem ofReal_le_riemannianVolumeMeasure_univ_of_inner_le_mul (g h : SmoothRiemannianMetric I M)
     {Q v : ℝ} (hQ : 0 < Q)
     (hcomp : ∀ (x : M) (w : TangentSpace I x), g.inner x w w ≤ Q * h.inner x w w)
@@ -87,9 +72,6 @@ theorem ofReal_le_riemannianVolumeMeasure_univ_of_inner_le_mul (g h : SmoothRiem
   apply ENNReal.ofReal_le_ofReal
   rw [mul_div_cancel₀ _ hs.ne']
 
-/-- **Uniform initial bounds from one reference metric.** Metrics uniformly bilipschitz to a
-fixed `gRef` on a closed connected manifold have a common diameter bound and a common positive
-lower bound for the total volume. -/
 theorem exists_uniform_diam_volume_of_bilipschitz [CompactSpace M] [ConnectedSpace M]
     (gRef : SmoothRiemannianMetric I M) {Λ : ℝ} (hΛ : 0 < Λ) :
     ∃ d v : ℝ, 0 < v ∧ ∀ g : SmoothRiemannianMetric I M,

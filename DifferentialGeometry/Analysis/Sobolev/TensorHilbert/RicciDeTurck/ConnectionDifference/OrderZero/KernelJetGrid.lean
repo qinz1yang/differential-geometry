@@ -13,7 +13,6 @@ open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
-
 open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle MeasureTheory
 open scoped Manifold Topology ContDiff BigOperators
 
@@ -25,11 +24,11 @@ namespace TensorSpectral
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.L2
 
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.Analysis.Sobolev
+open DifferentialGeometry.RicciFlow DifferentialGeometry.Analysis.Sobolev
     DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
 open DifferentialGeometry.Analysis.Spectral.DeTurck
-open DifferentialGeometry.PDE.DeTurck.RicciLinearization
+open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -110,7 +109,7 @@ theorem connectionDifferenceContrInsertionInnerField_eq_reindex_slotExtend
         (connectionDifferenceContrInsertionInnerField (I := I) g₀ g₁).toSection x) D) u =
       Tensor0SSpace.toModel D
         ![tangentSpaceModelContinuousLinearEquiv (I := I) x
-            (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
+            (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
               ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (u 1))
               ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (u 2))),
           u 0] := by
@@ -125,7 +124,7 @@ theorem connectionDifferenceContrInsertionInnerField_eq_reindex_slotExtend
           innerContractionSwapPerm).toSection x) D) u =
       Tensor0SSpace.toModel D
         ![tangentSpaceModelContinuousLinearEquiv (I := I) x
-            (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
+            (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
               ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (u 1))
               ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (u 2))),
           u 0] := by
@@ -156,13 +155,13 @@ theorem connectionDifferenceContrInsertionInnerField_eq_reindex_slotExtend
           ((tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) 1 x) D'
             ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (u 0)))
           (fun _ : Fin 1 => tangentSpaceModelContinuousLinearEquiv (I := I) x
-            (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
+            (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
               ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (u 1))
               ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (u 2)))) from rfl]
     rw [TensorMultilinear.tensor0S_curry_toModel_apply (I := I) (M := M)
       (n := 1) D' (u 0)
       (fun _ : Fin 1 => tangentSpaceModelContinuousLinearEquiv (I := I) x
-        (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
+        (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
           ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (u 1))
           ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (u 2))))]
     rw [hD'_def, Tensor0SSpace.toModel_ofModel, ContinuousMultilinearMap.domDomCongr_apply]

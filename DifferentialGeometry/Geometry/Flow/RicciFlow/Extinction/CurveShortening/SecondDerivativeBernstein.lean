@@ -9,7 +9,7 @@ open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
 open DifferentialGeometry.Tensor0SBundle
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 private theorem exists_bernstein_subinterval {s u α : ℝ} (hsu : s < u) (hlen : u - s ≤ 1)
     (hα : 0 ≤ α) :
@@ -250,4 +250,4 @@ theorem iteratedDs_two_curvature_bernstein_bound_of_normSq_le_div
   ring
 
 end CurveMap
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening

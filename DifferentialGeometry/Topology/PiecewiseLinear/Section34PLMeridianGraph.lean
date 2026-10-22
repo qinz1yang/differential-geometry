@@ -60,7 +60,6 @@ private theorem exists_nullhomotopic_graph
   ext z
   exact congrArg (f.comp G) (e.apply_symm_apply z).symm
 
-
 theorem exists_PL_meridian_graph_of_surjective_longitudes
     {E F X : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F] [TopologicalSpace X]
@@ -127,7 +126,6 @@ theorem exists_PL_meridian_graph_of_surjective_longitudes
       refine ⟨z, ?_⟩
       exact ((ContinuousMap.Homotopic.refl f).comp
         (hahom.prodMk (ContinuousMap.Homotopic.refl _))).symm.trans hz
-
 
 theorem IsPLHomeomorphInto.exists_PL_meridian_of_marked_boundary_product
     {M : Type*} [TopologicalSpace M] [T2Space M]

@@ -1,24 +1,15 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Contract
 import Mathlib.Topology.LocalAtTarget
 
-/-!
-# Selected-seam contraction foundations
-
-The selected pairing on the pieces of S glues exactly K. Its compact Hausdorff quotient
-retains both sides of every omitted seam, including internal seams. The ambient fold is
-continuous but need not be injective. This module constructs the compact Hausdorff quotient
-foundations used by the boundary atlas and the final selected contraction presentation.
--/
-
 set_option autoImplicit false
 
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert.TorusPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.TorusPresentation
 
 variable {W : CompactCarrier.{u}} (T : TorusPresentation W)
   (S : Finset (Fin T.components.count)) (K : Finset (Fin T.pairing.count))
@@ -621,4 +612,4 @@ theorem crossingSurface_subset_alongOmittedSurface
     · exact hl (hK k hmem).1
   exact Set.mem_iUnion₂.mpr ⟨k, Finset.mem_compl.mpr hnot, hs⟩
 
-end GC.Seifert.TorusPresentation
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.TorusPresentation

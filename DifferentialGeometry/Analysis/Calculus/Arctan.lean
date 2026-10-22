@@ -33,7 +33,6 @@ private theorem sqrt_sq_unit_tangent_deriv_eq_abs_deriv_arctan
   rw [Real.sqrt_sq_eq_abs, abs_div]
   rw [Real.sqrt_sq_eq_abs]
 
-
 theorem hasDerivAt_mul_sq_add_sq_sqrt {a : ℝ → ℝ} {a' d b x : ℝ} (hb : 0 < b)
     (ha : HasDerivAt a a' x) :
     HasDerivAt (fun y : ℝ => Real.sqrt (d ^ 2 * (a y) ^ 2 + b ^ 2))

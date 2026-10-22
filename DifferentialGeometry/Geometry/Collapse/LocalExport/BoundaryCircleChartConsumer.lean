@@ -1,14 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleChart
 
-/-!
-# Consumer of the circle-stage whole-fibre layer (O-WF G1+G2)
-
-`BoundaryGaf02ChainE.circle_stage_OWF`: on the BASES core sources / bases of the boundary chain,
-every whole circle fibre `X₀ ∩ f₀⁻¹{y}`, `y ∈ B₀`, is homeomorphic to `S¹` (the derived exit of
-`circle_chart_OWF`), and `Θ₀` is a topological embedding of the native base `f₀⁰(X₀)` (no
-merging, G11's `hemb` at `st = 0`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -16,9 +7,9 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open scoped ENNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -47,7 +38,6 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
   (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-/-- **The circle stage of the boundary chain**: whole fibres `≃ₜ S¹` and no merging. -/
 theorem circle_stage_OWF (hc : c 2 < 1 / 1000) (hβ : β 2 ≤ 1 / 10000000) (hγ : γ ≤ 1 / 2)
     (hd : γ + β 2 < 1 / 10) :
     (∀ y ∈ C.baseSet_BBP 0, Nonempty

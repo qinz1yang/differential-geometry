@@ -14,7 +14,7 @@ namespace DifferentialGeometry.CheegerGromovCompactness
 
 section Curve
 
-open PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman
 
 universe u uE uH
 

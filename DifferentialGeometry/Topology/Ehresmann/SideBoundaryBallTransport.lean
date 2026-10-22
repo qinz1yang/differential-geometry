@@ -2,12 +2,6 @@ import DifferentialGeometry.Topology.Ehresmann.SideBoundaryVectorFlow
 import DifferentialGeometry.Analysis.ODE.Uniqueness
 import DifferentialGeometry.Analysis.ODE.IntegralCurveNaturality
 
-/-!
-Proper side fibres over a compact closed base set have a uniform ambient rank and compactness
-margin. The argument uses the actual base map in arbitrary finite dimension, together with
-its joint boundary derivative, to prepare the parameterized radial transport over balls.
--/
-
 set_option autoImplicit false
 
 noncomputable section

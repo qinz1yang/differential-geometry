@@ -1,21 +1,6 @@
 import DifferentialGeometry.Geometry.Thurston.EquivariantRoundMetricA5EvolutionRegularity
 import DifferentialGeometry.Geometry.Thurston.EquivariantRoundMetricA5Decay
 
-/-!
-# Power decay of the traceless Hessian of the potential
-
-Chapter 7, packet P8, surface lemma U1, route (a), step a5.2 (potential gauge, design D18 (ii′),
-review 18 §1.3).
-
-* `surfaceFlow_tracelessHess_normSq_contMDiffOn` (`…A5EvolutionRegularity`) supplies the joint
-  smoothness of `(t, x) ↦ |M(t, x)|²_{g(t)}` on `(0, T) × M`.
-* `surfaceFlow_tracelessHess_decay` (D18 (ii′), frozen): with a4's lower bound
-  `R · 2 (T* - t) ≥ c`, `(T* - t)² |M|²_{g(t)} ≤ C (T* - t)^c` on `[t₀, T)`. The evolution (ii)
-  makes `|M|²` a nonnegative subsolution of `∂ₜ u ≤ Δ u + (2 / (T* - t) - 2 R) u`
-  (`surfaceFlow_tracelessHess_normSq_evolution`), and `surfaceFlow_le_rpow_of_heat_subsolution`
-  applies with the exponent exactly `c`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -23,11 +8,11 @@ noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open Bundle Filter Topology Set
 open scoped Manifold ContDiff
 
-namespace GC.Geometry
+namespace DifferentialGeometry.Geometry
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -74,4 +59,4 @@ theorem surfaceFlow_tracelessHess_decay [NeZero (Module.finrank ℝ E)] [Compact
     (iterCov (S.family.metric t) 2 (Mf t) 1 x)
   linarith
 
-end GC.Geometry
+end DifferentialGeometry.Geometry

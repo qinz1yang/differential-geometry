@@ -3,11 +3,11 @@ import DifferentialGeometry.Analysis.Sobolev.Approximation.Density.Smooth
 import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Components.Defs
 import Mathlib.Analysis.Normed.Operator.Extend
 import Mathlib.Analysis.Normed.Operator.ContinuousLinearMap
+
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
-
 
 open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal BigOperators Matrix
@@ -29,7 +29,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
-
 
 noncomputable def smoothInclusionHsSuccLin
     (g : SmoothRiemannianMetric I M) (r s k : ℕ) :
@@ -693,7 +692,6 @@ private lemma tensorPouSobolevHsNorm_ne_top
   exact tensorPouSobolevHsNorm_inner_integral_lt_top
     (I := I) (M := M) g r s T α IJ.1 IJ.2 j basisIdx
 
-
 omit [NeZero (Module.finrank ℝ E)] in
 lemma smoothInclusionHsSuccLin_norm_le
     (g : SmoothRiemannianMetric I M) (r s k : ℕ)
@@ -740,13 +738,11 @@ lemma smoothInclusionHsSuccLin_norm_le
     (tensorPouSobolevHsNorm_ne_top (I := I) (M := M) g (k + 1) T)
     (tensorPouSobolevHsNorm_le_succ (I := I) (M := M) g k T)
 
-
 noncomputable def smoothInclusionHsSucc
     (g : SmoothRiemannianMetric I M) (r s k : ℕ) :
     SmoothCcTensorHs g r s (k + 1) →L[ℝ] SmoothCcTensorHs g r s k :=
   (smoothInclusionHsSuccLin (I := I) (M := M) g r s k).mkContinuous 1
     (fun S => smoothInclusionHsSuccLin_norm_le (I := I) (M := M) g r s k S)
-
 
 noncomputable def smoothInclusionHsSuccToHkCompl
     (g : SmoothRiemannianMetric I M) (r s k : ℕ) :
@@ -755,7 +751,6 @@ noncomputable def smoothInclusionHsSuccToHkCompl
   (UniformSpace.Completion.toComplL :
     SmoothCcTensorHs g r s k →L[ℝ] TensorPouSobolevHilbert g r s k).comp
     (smoothInclusionHsSucc (I := I) (M := M) g r s k)
-
 
 noncomputable def inclusionHkSucc
     (g : SmoothRiemannianMetric I M) (r s k : ℕ) :
@@ -766,7 +761,6 @@ noncomputable def inclusionHkSucc
     (UniformSpace.Completion.toComplL :
       SmoothCcTensorHs g r s (k + 1) →L[ℝ]
         TensorPouSobolevHilbert g r s (k + 1))
-
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem inclusionHk_succ_opNorm_le_one

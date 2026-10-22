@@ -1,18 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleCornersCuspConfigG6CApplications
 import DifferentialGeometry.Topology.Ehresmann.ArcInteriorOpenG6C
 
-/-!
-# G6c, interior configuration (no label) and the slim frontier (lane O-G6C, G2g)
-
-* `BoundaryGaf02ChainE.mem_slimEnd_of_frontier_piece_G6C`: a point of `M₂` on the frontier of the
-  slim piece off `∂M₁` lies in a NEW slim end fibre (over an arc interior point the piece is a
-  neighbourhood: `exists_open_nbhd_arc_subset_G6C` in a slim chart of `B₃`);
-* `BoundaryGaf02ChainE.exists_label_of_mem_frontier_M₂_G6C`: every point of `M₂ ∩ ∂M₂` lies in a
-  labelled horizontal face;
-* **`BoundaryGaf02ChainE.interiorConfig_localData_G6C`**: with no label at `y`, the whole fibre
-  has a neighbourhood whose points of `X₁` all lie in `R_c` (the datum `hloc` with `L = ∅`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -20,8 +8,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -50,7 +38,6 @@ namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-/-- **A point of `M₂` on the frontier of the slim piece, off `∂M₁`, lies in a new slim end.** -/
 theorem mem_slimEnd_of_frontier_piece_G6C {Bs : BoundaryGaf02BasesV2 C.toChain}
     (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) (Kc : BoundaryCompactSlimChoiceV2 Bs)
     {p : W.Carrier} (hpS : p ∈ frontier Kc.piece) (hpM₁ : p ∉ frontier C.toChain.M₁_BIFc)
@@ -63,7 +50,6 @@ theorem mem_slimEnd_of_frontier_piece_G6C {Bs : BoundaryGaf02BasesV2 C.toChain}
   obtain ⟨hpX, ⟨hpK, -⟩⟩ := hpP
   obtain ⟨j, hj⟩ := mem_iUnion.mp hpK
   obtain ⟨t, ht01, htp⟩ := hj
-  -- the end cases
   by_cases ht0 : t = 0
   · refine ⟨j, false, hpX, ?_⟩
     change C.toChain.stageMap 2 p = Kc.arc j (BoundaryCompactSlimChoiceV2.arcEnd_BIFc false)
@@ -77,7 +63,6 @@ theorem mem_slimEnd_of_frontier_piece_G6C {Bs : BoundaryGaf02BasesV2 C.toChain}
   exfalso
   have htI : t ∈ Ioo (0 : ℝ) 1 :=
     ⟨lt_of_le_of_ne ht01.1 (Ne.symm ht0), lt_of_le_of_ne ht01.2 ht1⟩
-  -- a slim chart of `B₃` at `f₃ p`
   have hyB : C.toChain.stageMap 2 p ∈ Bs.base 2 := Bs.image_eq 2 ▸ mem_image_of_mem _ hpX
   obtain ⟨σ, O, h0, hσ, hO, hrσ⟩ : ∃ (σ : EuclideanSpace ℝ (Fin 1) →
       BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count))
@@ -100,7 +85,6 @@ theorem mem_slimEnd_of_frontier_piece_G6C {Bs : BoundaryGaf02BasesV2 C.toChain}
     exact this.2
   obtain ⟨N, hN, hyN, hNB⟩ := exists_open_nbhd_arc_subset_G6C hs hO hsr
     (Kc.arc_smooth j).continuousOn (Kc.arc_injOn j) (Kc.arc_subset_base j) htI hyO
-  -- the open neighbourhood `X₃ ∩ f₃⁻¹ N ∩ int M₁` of `p` lies in the piece
   have hpM1 : p ∈ interior C.toChain.M₁_BIFc := by
     rw [← self_sdiff_frontier]
     exact ⟨hpM₂.1, hpM₁⟩
@@ -116,7 +100,6 @@ theorem mem_slimEnd_of_frontier_piece_G6C {Bs : BoundaryGaf02BasesV2 C.toChain}
     exact ⟨hqX, mem_iUnion.mpr ⟨j, t', ht', hq'⟩, q, ⟨interior_subset hqM, hqX⟩, rfl⟩
   exact hpS.2 (interior_maximal hGS hG hpG)
 
-/-- **Every point of `M₂ ∩ ∂M₂` lies in a labelled horizontal face.** -/
 theorem exists_label_of_mem_frontier_M₂_G6C {Bs : BoundaryGaf02BasesV2 C.toChain}
     (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) (Z : BoundaryActualZeroDomains_BIFc C.toChain Bs)
     {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
@@ -138,8 +121,6 @@ theorem exists_label_of_mem_frontier_M₂_G6C {Bs : BoundaryGaf02BasesV2 C.toCha
   · obtain ⟨j, e, h⟩ := C.mem_slimEnd_of_frontier_piece_G6C WF Kc hp1 hp2 hpM
     exact ⟨_, h⟩
 
-/-- **The interior configuration**: with no label at `y`, the whole fibre has an open
-neighbourhood whose points of `X₁` all lie in `R_c` (the datum `hloc` with `L = ∅`). -/
 theorem interiorConfig_localData_G6C {Bs : BoundaryGaf02BasesV2 C.toChain}
     (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) (Z : BoundaryActualZeroDomains_BIFc C.toChain Bs)
     {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)

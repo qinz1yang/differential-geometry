@@ -2,42 +2,13 @@ import DifferentialGeometry.Geometry.Fibration.ActualStageChainRow
 import DifferentialGeometry.Geometry.Fibration.ActualZeroBlockIsolationApplications
 import DifferentialGeometry.Geometry.Fibration.ActualStagePlaneData
 
-/-!
-# ZSP01 on the chain object: zero blocks stay isolated through the stages
-
-Blueprint `master207B.tex`, ZSP01 (B:6323): for a zero index `i`, (ZI)
-`ρ(p) > 200R_i/T ⇒ J_i f(p) = 0`
-for every intermediate map `f ∈ {𝓔⁰, g₁, g₂, E}` (`J_i` = projection onto the WHOLE zero block,
-PLANES'
-`blockProjCLM_PLN`), and (ZE) `|J_i(f(p) − 𝓔⁰(p))| < δ₀R_i`, `δ₀ = 200c₃/T`, also on `[𝓔⁰ p, E p]`.
-
-Unconditional pieces:
-* `gafStage_zeroTag_mem_GAF8`, `gafStageQ_starProjection_zeroTag_GAF8`: every zero block is a stage
-tag of
-  every stage, so `π_{Q_j}` keeps it (B: "all zero blocks are retained in every `Q_j`").
-* `Gaf02Chain.zsp01_contributor_zero_GAF8`: at a (ZI) point `p` (`x = π_j𝓔⁰(p)` in the stage
-cloud), every
-  cloud point `y` whose reference window meets `B(x, 8br_x)` has zero block `J_i y = 0` (CFS14's
-  (MCb),
-  the preimage ratio, `ρ(sel y) ≥ (9/25)ρ(p) > 20R_i/T`, and the original half on `sel y`).
-Stage propagation (KERNEL form; the whole-zero-block property of the contributing planes, PLANES'
-ZB*,
-is an explicit hypothesis `hZB` on the chain's planes — dispositions: ZSP01 closes on
-`Gaf02ChainE`):
-* `Gaf02Chain.zsp01_stage_step_GAF8`: one stage keeps a zero block (GAF03 locality with
-  `K = (ker J_i)ᗮ`, `c = 0`, on the stage-input tube);
-* `Gaf02Chain.zsp01_ZI_GAF8`: (ZI) at `g₁, g₂, E`; `Gaf02Chain.zsp01_ZE_GAF8`: (ZE) at `g₁, g₂, E`
-and on
-  the segment `[𝓔⁰ p, E p]`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -48,7 +19,6 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-/-- The model metrics of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instMetricNC14_GAF8z {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -58,7 +28,6 @@ local instance instMetricNC14_GAF8z {X : Type} [MetricSpace X] [ChartedSpace E3 
       V vs ζ Λz) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instChartedNC14_GAF8z {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -68,7 +37,6 @@ local instance instChartedNC14_GAF8z {X : Type} [MetricSpace X] [ChartedSpace E3
       V vs ζ Λz) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instMetricCC14_GAF8z {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -78,7 +46,6 @@ local instance instMetricCC14_GAF8z {X : Type} [MetricSpace X] [ChartedSpace E3 
       V vs ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- Every zero block is a stage tag of every stage. -/
 theorem gafStage_zeroTag_mem_GAF8 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -103,7 +70,6 @@ theorem gafStage_zeroTag_mem_GAF8 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
   · exact h1
   · exact h2
 
-/-- The stage projections keep every zero block. -/
 theorem gafStageQ_starProjection_zeroTag_GAF8 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -120,11 +86,6 @@ theorem gafStageQ_starProjection_zeroTag_GAF8 {X : Type} [MetricSpace X] [Charte
   rw [gafStageQ_starProjection, blockRestrict_apply]
   simp only [gafStage_zeroTag_mem_GAF8 P st i, ↓reduceIte]
 
-/-- **ZSP01, the contributors' zero blocks** (unconditional): at a point `p` with `200R_i/T < ρ(p)`
-and
-`x = π_st𝓔⁰(p)` in the stage cloud, every cloud point `y` whose window
-`B̄(y, 80Ξ⁻¹r_y) ∩ B(x, 8Ξ⁻¹r_x)`
-is nonempty has zero `i` block. -/
 theorem Gaf02Chain.zsp01_contributor_zero_GAF8 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -211,10 +172,6 @@ theorem Gaf02Chain.zsp01_contributor_zero_GAF8 {X : Type} [MetricSpace X] [Chart
   exact zsp01_original_zero_block P.toLocalChartPacketsR hT0 (by linarith only [he])
     (by linarith only [hεr.1]) i key
 
-/-- **ZSP01, the stage map keeps the zero block** (kernel; `hZB`): at a (ZI) point `p` with
-`x = π_st𝓔⁰(p)` in the stage cloud, the slot's map has zero `i` block on `B(x, Σρ(sel x))` (GAF03
-locality
-with `K = (ker J_i)ᗮ`, `c = 0`; contributors from `zsp01_contributor_zero_GAF8` and `hZB`). -/
 theorem Gaf02Chain.zsp01_slot_zero_GAF8 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -265,12 +222,6 @@ theorem Gaf02Chain.zsp01_slot_zero_GAF8 {X : Type} [MetricSpace X] [ChartedSpace
     LinearMap.mem_ker, ContinuousLinearMap.coe_coe, blockProjCLM_apply_PLN] at hloc'
   exact hloc'
 
-/-- **ZSP01, one stage** (kernel; `hZB` = PLANES' whole-zero-block property of the contributing
-planes):
-if the stage input `w` has zero `i` block and, whenever the cutoff is nonzero at `w`, the stage
-localizes
-(`x = π_st𝓔⁰(p)` in the cloud, `π_st w ∈ B(x, Σρ(sel x))`), then the stage output
-`adjustmentMap Q_st (π_st ∘ a_st) ψ w` has zero `i` block, for any cutoff `ψ`. -/
 theorem Gaf02Chain.zsp01_stage_step_GAF8 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -314,9 +265,6 @@ theorem Gaf02Chain.zsp01_stage_step_GAF8 {X : Type} [MetricSpace X] [ChartedSpac
   rw [PiLp.add_apply, PiLp.smul_apply, PiLp.sub_apply, gafStageQ_starProjection_zeroTag_GAF8 P st i,
     gafStageQ_starProjection_zeroTag_GAF8 P st i, ha, hw, sub_zero, smul_zero, add_zero]
 
-/-- **ZSP01 (ZI) at every stage** (given `hZB`): `200R_i/T < ρ(p) ⇒` the `i` blocks of `g₁(p)`,
-`g₂(p)`,
-`E(p)` vanish (with the original half for `𝓔⁰`). -/
 theorem Gaf02Chain.zsp01_ZI_GAF8 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -405,9 +353,6 @@ private theorem zsp01_segment_estimate_GAF8z
   have hb1 : b ≤ 1 := by linarith only [ha, hab]
   exact (mul_le_of_le_one_left (norm_nonneg _) hb1).trans_lt hv
 
-/-- **ZSP01 (ZE)** (given `hZB`): with `δ₀ = 200c₃/T`, `‖J_i(f(p) − 𝓔⁰(p))‖ < δ₀R_i` for
-`f = g₁, g₂, E` and
-for every point of the segment `[𝓔⁰ p, E p]`, at EVERY `p` (no global bound on `ρ/R_i`). -/
 theorem Gaf02Chain.zsp01_ZE_GAF8 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}

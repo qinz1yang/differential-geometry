@@ -14,8 +14,8 @@ import DifferentialGeometry.Geometry.Connection.LeviCivita.Characterization.Tors
 import DifferentialGeometry.Geometry.Connection.TensorNabla.Connection.Smooth
 import DifferentialGeometry.Geometry.Connection.TensorNabla.Connection.Tangent
 import DifferentialGeometry.Geometry.Connection.TensorNabla.Connection.Endomorphism
-open DifferentialGeometry.Geometry.Curvature
 
+open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
@@ -368,7 +368,6 @@ theorem first_bianchi {x : M} (Rm04 : Tensor04At (I := I) (M := M) x)
     Rm04 (vec4 X Y Z W) + Rm04 (vec4 Y Z X W) + Rm04 (vec4 Z X Y W) = 0 :=
   h X Y Z W
 
-
 def FirstBianchiSection (Rm04 : Tensor04Section (I := I) (M := M)) : Prop :=
   ∀ x : M, FirstBianchiAt (I := I) (Rm04 x)
 
@@ -429,7 +428,6 @@ def curvCovDerivOpAt
     connectionRiemannCurvatureField (I := I) cov
       (fun p : M => Y p) (fun p : M => Z p)
       (fun p : M => (cov (fun q : M => W q) p) (X p)) x
-
 
 def curvCommAt
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
@@ -947,7 +945,6 @@ theorem second_bianchi {x : M}
         nablaRm04 (vec5 Y A X Z W) = 0 :=
   h A X Y Z W
 
-
 def SecondBianchiSection
     (nablaRm04 : (x : M) ->
       Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 5 x) :
@@ -1110,7 +1107,6 @@ def DScalarTraceAt
       ∑ i : Idx, ∑ j : Idx,
         gInv i j * nablaRic (vec3 X (basis i) (basis j))
 
-
 def DScalarTraceSec
     {Idx : Type*} [Fintype Idx]
     (basis : (x : M) -> Module.Basis Idx Real (TangentSpace I x))
@@ -1150,7 +1146,6 @@ def NablaRicTraceAt
       ∑ i : Idx, ∑ j : Idx,
         gInv i j * nablaRm04 (vec5 A (basis i) B C (basis j))
 
-
 def NablaRicTraceSec
     {Idx : Type*} [Fintype Idx]
     (basis : (x : M) -> Module.Basis Idx Real (TangentSpace I x))
@@ -1184,7 +1179,6 @@ def NablaRicSymmAt
   ∀ A B C : TangentSpace I x,
     nablaRic (vec3 A B C) = nablaRic (vec3 A C B)
 
-
 def NablaRicSymmSec
     (nablaRic : (x : M) ->
       Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 3 x) :
@@ -1210,7 +1204,6 @@ def NablaRmSymmAt
       nablaRm04 (vec5 A Y X Z W) = -nablaRm04 (vec5 A X Y Z W)) ∧
       ∀ A X Y Z W : TangentSpace I x,
         nablaRm04 (vec5 A X Y Z W) = nablaRm04 (vec5 A Z W X Y)
-
 
 def NablaRmSymmSec
     (nablaRm04 : (x : M) ->
@@ -1311,7 +1304,6 @@ def ContractedBianchiOfSecondAt
     Prop :=
   SecondBianchiAt (I := I) nablaRm04 ->
     ContractedBianchiAt (I := I) basis gInv nablaRic dScalar
-
 
 def ContrOfSecondSec
     {Idx : Type*} [Fintype Idx]

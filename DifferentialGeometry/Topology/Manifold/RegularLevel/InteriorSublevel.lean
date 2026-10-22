@@ -126,7 +126,6 @@ theorem interiorSublevelBoundary_iff
     (sublevelBoundary_iff (interiorModel e) (interiorFunction_smooth I e hf)
       (interiorFunction_regular I e hf hr) (d x))
 
-
 theorem contMDiff_interiorSublevel_inclusion
     {f : M → ℝ} {a : ℝ}
     (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)

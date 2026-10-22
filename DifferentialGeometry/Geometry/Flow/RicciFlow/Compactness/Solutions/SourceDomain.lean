@@ -1,8 +1,8 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.Pullback
-
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.OpenRestriction
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedMaps
-open DifferentialGeometry.PDE.RicciFlow
+
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
@@ -12,7 +12,7 @@ noncomputable section
 open Set Function Filter Bundle Manifold DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff
 
-open DifferentialGeometry.PDE.RicciFlow (SolutionOn IsSolutionOn)
+open DifferentialGeometry.RicciFlow (SolutionOn IsSolutionOn)
 
 namespace DifferentialGeometry
 namespace CheegerGromovCompactness
@@ -100,7 +100,7 @@ noncomputable def sourceFlowOf
     targetDomSigmaOf (I := I) Φ k hσtarget
   letI : T2Space (TargetDomain (I := I) Φ k) := targetDomT2 (I := I) Φ k
   exact
-    DifferentialGeometry.PDE.RicciFlow.solutionOnPullback (I := I)
+    DifferentialGeometry.RicciFlow.solutionOnPullback (I := I)
       (solutionOnRestrictOpen (I := I) S (targetOpen (I := I) Φ k))
       (sourceTargetDiff (I := I) Φ k)
 
@@ -173,7 +173,7 @@ noncomputable def sourceFlow
     targetDomSigmaOf (I := I) Φ k hσtarget
   letI : T2Space (TargetDomain (I := I) Φ k) := targetDomT2 (I := I) Φ k
   exact
-    DifferentialGeometry.PDE.RicciFlow.solutionOnPullback (I := I)
+    DifferentialGeometry.RicciFlow.solutionOnPullback (I := I)
       (solutionOnRestrictOpen (I := I) (X.term (subseq k)).S (targetOpen (I := I) Φ k))
       (sourceTargetDiff (I := I) Φ k)
 
@@ -280,7 +280,7 @@ theorem isSolutionOn_sourceFlowOf
   let : SigmaCompactSpace (TargetDomain (I := I) Φ k) :=
     targetDomSigmaOf (I := I) Φ k hσtarget
   exact
-    DifferentialGeometry.PDE.RicciFlow.isSolutionOn_pullback (I := I)
+    DifferentialGeometry.RicciFlow.isSolutionOn_pullback (I := I)
       (solutionOnRestrictOpen (I := I) S (targetOpen (I := I) Φ k))
       (isSolutionOn_restrictOpen (I := I) S hS (targetOpen (I := I) Φ k))
       (sourceTargetDiff (I := I) Φ k)
@@ -367,7 +367,7 @@ theorem isSolutionOn_sourceFlow
   let : SigmaCompactSpace (TargetDomain (I := I) Φ k) :=
     targetDomSigmaOf (I := I) Φ k hσtarget
   exact
-    DifferentialGeometry.PDE.RicciFlow.isSolutionOn_pullback (I := I)
+    DifferentialGeometry.RicciFlow.isSolutionOn_pullback (I := I)
       (solutionOnRestrictOpen (I := I) (X.term (subseq k)).S (targetOpen (I := I) Φ k))
       (isSolutionOn_restrictOpen (I := I) (X.term (subseq k)).S
         (X.term (subseq k)).isSolution (targetOpen (I := I) Φ k))

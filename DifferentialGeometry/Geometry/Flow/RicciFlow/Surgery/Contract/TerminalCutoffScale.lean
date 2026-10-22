@@ -7,9 +7,9 @@ noncomputable section
 open Set Manifold
 open DifferentialGeometry.Topology (SmoothTwoSidedCollar)
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 namespace OneStepIncoming
@@ -36,7 +36,6 @@ theorem hasRecenterConstants_withNeckRadius (D : OneStepIncoming.{u}) (ρ : ℝ 
     (hρ : ∀ t, 0 ≤ t → 0 < ρ t) (h : HasRecenterConstants.{u} D.parameters) :
     HasRecenterConstants.{u} (D.withNeckRadius ρ hρ).parameters :=
   h.withNeckRadius hρ
-
 
 theorem exists_neckRadius_finite_spherical_barrier_cover
     {η : ℝ} (hη : 0 < η) (hηsmall : η < 1 / 20000) :
@@ -328,6 +327,5 @@ theorem exists_neckRadius_disjoint_spherical_region_with_exterior_alternatives :
   obtain ⟨ρ, hρ, hle, hmono, hmonoOn, hrecenter, hprotect, _, _, hregion⟩ := hproduce q le_rfl
   exact ⟨ρ, hρ, hle, hmono, hmonoOn, hrecenter, hprotect, hregion⟩
 
-
 end OneStepIncoming
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

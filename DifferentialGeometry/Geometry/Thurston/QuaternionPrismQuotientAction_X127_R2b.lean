@@ -5,11 +5,11 @@ set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Topology GC.Geometry
-open GC.Geometry.QuaternionPrismX127R3
-open GC.Geometry.QuaternionPrismAxisSignX127
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry
+open DifferentialGeometry.Geometry.QuaternionPrismX127R3
+open DifferentialGeometry.Geometry.QuaternionPrismAxisSignX127
 
-namespace GC.Geometry.QuaternionPrismQuotientActionX127
+namespace DifferentialGeometry.Geometry.QuaternionPrismQuotientActionX127
 
 local notation "UQ" => unitary (Quaternion ℝ)
 
@@ -43,4 +43,4 @@ theorem prismQuotientGroupMap_axis_normalizer_X127 (n : ℕ) [NeZero n]
         (value_X127 n q : Quaternion ℝ) = -axisI_X127 :=
   value_normalizes_axisI_X127 n q
 
-end GC.Geometry.QuaternionPrismQuotientActionX127
+end DifferentialGeometry.Geometry.QuaternionPrismQuotientActionX127

@@ -8,7 +8,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Filter
 open DifferentialGeometry.Geometry.Curvature
@@ -226,7 +226,6 @@ theorem exists_local_ancient_flow_compactness_of_frontier
   · exact exists_metricConvergenceData_canonicalSourceData (I := I)
       (Phi.atTime (L := L) t) (he.slice_convergence t ht)
 
-
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem ancientFlowLimitExtension_slice_convergence_iff
     (X : PointedFlowSeq.{u, uE, uH} (I := I)) (phi : ℕ → ℕ)
@@ -319,6 +318,6 @@ theorem exists_local_ancient_flow_compactness_of_local_curvature_bound_and_front
     (ancientZeroBallJetBound_of_local_curvature_bound (I := I) X hD hcomplete hdim hlocal hlower)
     hseed hext
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

@@ -154,7 +154,6 @@ theorem homotopyGroupSpherePrecompose_mul_of_homotopic_cube
   rw [homotopyGroupSpherePrecompose_eq_of_homotopic n x hf]
   exact (homotopyGroupCubeSpherePrecomposeHom n i r hr hu x).map_mul a b
 
-
 theorem homotopyGroupSpherePrecompose_mul_of_homotopic_suspension
     [SimplyConnectedSpace X] (n : ℕ) (i : Fin (n + 1))
     (r : C(I^({j : Fin (n + 1) // j ≠ i}), I^({j : Fin (n + 1) // j ≠ i})))

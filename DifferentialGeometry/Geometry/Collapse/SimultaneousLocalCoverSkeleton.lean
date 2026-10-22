@@ -4,43 +4,6 @@ import DifferentialGeometry.Geometry.Collapse.StrongEdgeRiemannian
 import DifferentialGeometry.Geometry.Collapse.SimultaneousProductionApplications
 import DifferentialGeometry.Geometry.Comparison.Volume.SupportMeetingMultiplicity
 
-/-!
-# LPA06's simultaneous local cover on LPA04's tail: the skeleton of the four families
-
-Blueprint `master207A.tex`, LPA06 (`thm:collapse-simultaneous-finite-local-cover`, A:30586–30660)
-on the single assignment and tail of LPA04 (A:30447–30546). On ONE tail of the closed standing
-sequence and with ONE LC02 scale `ρ`, `eventually_simultaneous_local_cover` gives:
-
-* everything of `eventually_shared_interior_assignment` (S2): LC02, LPA01's curvature clauses,
-  LC09's model everywhere, no three-stratum, the circle packet at every two-stratum point and the
-  finite circle family `J` with its cover and numerical multiplicity;
-* the SLIM family `Js`: a finite family in the slim one-stratum (an actual `(1, β 1)`-splitting
-  onto `ℝ × A` with `diam A < 1000Δ`), pairwise disjoint `B(j, Δρ(j)/3)`, every slim point `p` with
-  `B(p, Δρ(p)) ⊆ B(j, 2Δρ(j))`, and multiplicity of `B(j, 2·10⁶Δρ(j))` at most the numerical
-  `V(6·10⁶ + 2/3)/V(1/3)` (X77's support cover with `r = Δρ`, A:30594–30607, 30618–30645);
-* the STRONG-EDGE family `Je` of LFR44 on the SAME tail and scale: strong edges `(Δ, b, s)`,
-  pairwise disjoint `B(j, Δρ(j)/3)`, all strong edges within `Δρ(j)`, every NONSLIM one-stratum
-  point within `2Δρ(j)` (A:30610–30612), and a numerical multiplicity of `B(j, 2·10⁶Δρ(j))`
-  (`ncard_disjoint_family_balls_le`);
-* the covering balls exhaust the manifold: every point is in the zero stratum, a circle ball
-  `B(j, 2ρ(j))`, a slim ball `B(j, 2Δρ(j))` or within `2Δρ(j)` of a strong edge (A:30613–30615);
-* the ZERO family: for every `r ∈ [Tρ, Vρ]` (`V` fixed before the tail) and all witness families,
-  `exists_selected_zero_packets_with_cutoffs` with its buffer discharged by LPA01's zero-scale
-  clause: the zero stratum is covered by the tenth balls of one finite disjoint family, and the
-  LC31 cutoffs have the conclusions of `selected_zero_cutoffs`.
-
-Parameter order (LPA04 steps 1, 3–5): `a₂, γ, β₀`; `β₂ ≤ β₀`, `Δ > 100/β₂`; the endpoint quality
-`s`, then LFR44's `a₀`; the strong quality `b`, then LFR44's rank-one threshold `b₀`; `β` with
-`β 2 = β₂`, `β 1 < b₀`; LCP04's constants from `β 1 < ζ`; `σ ≤ min a₂ η₁₈ a₀`; `Λ` with
-`2·10⁶ΔΛ ≤ 1/100` and `Λ < 1/(10⁶Δ)`; LC09's `w₀`, `w`; then `T ≥ 20Λ'` and `V`. The tail is chosen
-last.
-
-NOT in this file (their rows do not exist): the slim packets (LFR20), the smooth edge disk bundles
-(LFR28), the zero witnesses at every centre (LPA02 ← LFR49), LFR54's sublevel types. The edge
-collars of LFR38 on `Je` are in `SimultaneousEdgeCollars` (F7-EDGE's
-`exists_strong_edge_full_collar_cover`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -50,7 +13,7 @@ open scoped ContDiff Manifold Topology
 open DifferentialGeometry.Topology.Ehresmann
 open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry.Riemannian
-open GC.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
+open DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Analysis.Calculus
@@ -76,11 +39,6 @@ variable {M : Type*} [MetricSpace M] [ChartedSpace H M]
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
   [ConnectedSpace M] [CompactSpace M]
 
-/-- **Multiplicity of a disjoint edge family.** A finite family whose balls `B(j, Δρ(j)/3)` are
-pairwise disjoint, with the sectional bound `-(Lρ(j))⁻²` on `B(j, Lρ(j))`,
-`L = 4(1 + 2·2·10⁶ + 1/3)Δ`, has at most the numerical number
-`V₋q²(4(1 + 4·10⁶ + 1/3)) / V₋q²(1/3)`, `q = 1/(4(1 + 4·10⁶ + 1/3))`, of balls
-`B(j, 2·10⁶Δρ(j))` through any point. -/
 theorem ncard_disjoint_family_balls_le (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) g) (hdim : Module.finrank ℝ E = 3)
     {ρ : M → ℝ} {Λ : NNReal} (hρ : LipschitzWith Λ ρ) (hρpos : ∀ x, 0 < ρ x) {Δ : ℝ}
@@ -133,7 +91,6 @@ theorem ncard_disjoint_family_balls_le (g : SmoothRiemannianMetric I M)
 
 end EdgeMultiplicity
 
-/-- **LPA06 skeleton on LPA04's tail** (see the module docstring). -/
 theorem eventually_simultaneous_local_cover (hdim : Module.finrank ℝ E = 3) :
     ∃ a₂ : ℝ, 0 < a₂ ∧ ∀ γ : ℝ, 0 < γ → γ < 1 / 10 → ∃ β₀ : ℝ, 0 < β₀ ∧ β₀ ≤ a₂ ∧
       ∀ β₂ Δ : ℝ, 0 < β₂ → β₂ ≤ β₀ → β₂ < 1 / 100 → 100 / β₂ < Δ →
@@ -381,7 +338,6 @@ theorem eventually_simultaneous_local_cover (hdim : Module.finrank ℝ E = 3) :
   have hEnorm : IsMetricNorm (I := I) (g i) := isMetricNorm_of_riemannianBundle (g i)
   have : IsManifold I 1 (X i) := IsManifold.of_le (by decide : (1 : WithTop ℕ∞) ≤ ∞)
   have : T2Space (TangentBundle I (X i)) := inferInstance
-  -- the slim family: X77's support cover with `r = Δ ρ`
   have hrlip : LipschitzWith (Real.toNNReal (Δ * Λ)) (fun p => Δ * ρ p) := by
     refine LipschitzWith.of_dist_le_mul fun x y => ?_
     have h := hρlip.dist_le_mul x y
@@ -420,7 +376,6 @@ theorem eventually_simultaneous_local_cover (hdim : Module.finrank ℝ E = 3) :
             ((mX i).rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))) _ p
             (WithLp.toLp 2 ((0 : ℝ), a)) (β 1)))} hrlip
       (fun p => mul_pos hΔpos (hρpos p)) hsmall hsecs
-  -- the strong-edge family: LFR44 on the same tail and scale
   obtain ⟨Je, hJefin, hJeE, hJedisj, hJecovE, hJecov⟩ :=
     hE44 (X i) (g i) (hmetric i) (Real.toNNReal Λ) ρ hρpos hρlip
       (by rw [Real.coe_toNNReal _ hΛ.le]; exact hΛ44) β hβ2 hβ1b 0 0 (by norm_num) (by norm_num)

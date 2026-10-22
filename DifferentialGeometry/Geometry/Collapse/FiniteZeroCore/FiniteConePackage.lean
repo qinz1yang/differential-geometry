@@ -1,22 +1,6 @@
 import DifferentialGeometry.Geometry.Comparison.FiniteMetric.GlobalComparison
 import DifferentialGeometry.Geometry.Metric.Approximation.RayConeLimitProperties
 
-/-!
-# LFR59 for the finite model: the cone package of a finite-order metric with `sec ≥ 0`
-
-Frozen blueprint master207A, LFR49 (A:29096): "Supply LC21's cone package for the SAME limit,
-using the point cone in the compact case". The limit of LFR14 carries only a `C^{K-1}` metric.
-Its cone package comes from metric comparison geometry alone:
-
-* the finite global four-point comparison `fourPointComparison_zero_univ_finite` (sec ≥ 0, order
-  at least two, complete);
-* metric segments from the finite approximate midpoints `approximate_midpoints_finite`;
-* the metric cone at infinity `exists_cone_at_infinity_package_of_fourPointComparison_zero`
-  (TITS-T1–T4; it returns the point cone when the space is bounded).
-
-`exists_finite_cone_package` is the result (statement T1 of lane LFR49).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -26,7 +10,7 @@ open scoped Manifold ContDiff ENNReal Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
@@ -38,10 +22,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [NeZero (Module.finrank ℝ E)]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-/-- **LFR59 for the finite model.** A proper complete finite-order (`C^{≥2}`) Riemannian manifold
-with `sec ≥ 0` has an LC21 cone package at every point: AC82 radial data, proper, complete,
-four-point comparison zero, and Kleiner–Lott `τ`-maps from every blow-down `(R⁻¹ N, q)`,
-`R ≥ R₀(τ)` (the point cone in the bounded case). -/
 theorem exists_finite_cone_package {N : Type u} [MetricSpace N] [ProperSpace N] [ChartedSpace H N]
     [IsManifold I ∞ N] [SigmaCompactSpace N] [RiemannianBundle (fun x : N => TangentSpace I x)]
     [IsRiemannianManifold I N] [CompleteSpace N] {n : ℕ∞ω}

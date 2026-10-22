@@ -59,7 +59,7 @@ theorem PointedRiemannianConvergenceMaps.exists_local_inverse_compact_capture
   obtain ⟨R, hR, hK⟩ := exists_isCompact_riemannianClosedBall P p
   let K := riemannianClosedBallOf P.metric p R
   obtain ⟨N, hN⟩ :=
-    PDE.RicciFlow.Perelman.KappaSolutions.exists_pointed_full_ambient_quadratic_control C href K hK
+    DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.exists_pointed_full_ambient_quadratic_control C href K hK
     (1 / 2) (by norm_num)
   refine ⟨R / 4, by positivity, K, hK, ?_⟩
   filter_upwards [eventually_ge_atTop N] with i hi

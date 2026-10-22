@@ -1,14 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.RankOneSmoothingDerivative
 import DifferentialGeometry.Geometry.Comparison.Toponogov.RiemannianProductAnchors
 
-/-!
-# Same-splitting smooth rank-one coordinates
-
-Long product anchors supply the actual minimizing-direction control used by
-localized distance smoothing. Centering the resulting function preserves the
-original splitting map in every value and differential estimate.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -18,7 +10,7 @@ open scoped Topology ContDiff Manifold
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Geometry.Topology
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 
 namespace DifferentialGeometry.Geometry.Collapse

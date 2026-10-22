@@ -1,15 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryProductBridgeHB
 import DifferentialGeometry.Geometry.Collapse.BoundaryEarlyWithChoiceBSTD2
 
-/-!
-# Consumer of the product-label bridge: the member's OWN supply (lane S-HBRIDGE, group G1)
-
-`labelledCertificate_of_product_at_member_supply_HB`: for the stored-choice early package `EW`,
-a standing sequence `Sq`, the register `R` and the member output `hm` at index `m`, if the member's
-own supply `(hm.supply_BSTD2 oM).some` (the supply that H1 instantiates its `Sup` at) is in the
-labelled whole-product branch, then the member has the labelled certificate of H2 on `Sq.B m`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -17,10 +8,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Analysis DifferentialGeometry.Topology GC.GraphManifold
-open GC.GraphManifold.Assembly
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -36,7 +27,6 @@ attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
 
 attribute [local instance] BoundaryStandingSequence_BSTD1.conn
 
-/-- **The product-label bridge at the member's own supply.** -/
 theorem labelledCertificate_of_product_at_member_supply_HB {K : ℕ} {hK : 10 ≤ K} {A : ℝ → ℝ}
     {hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w} {Ch : Type}
     {egOf : Ch → Fin 3 → ℝ} (EW : BoundaryEarlyWithChoice_BSTD2 K hK A hA egOf)

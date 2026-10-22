@@ -8,12 +8,12 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Metric
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open CanonicalNeighborhood CanonicalNeighborhood.FiniteHorn
 
 universe u
@@ -229,4 +229,4 @@ theorem ShrinkingCylinderCover.exists_cross_distance_bound_of_diagonalModel
   exact equal_radius_cross_distance_le_of_radial_distance_bounds hz ha hb
     hloA hupA hloB hupB hupAB
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

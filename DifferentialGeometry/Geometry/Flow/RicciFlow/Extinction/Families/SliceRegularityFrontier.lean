@@ -7,7 +7,7 @@ open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+namespace DifferentialGeometry.RicciFlow.Extinction.Families
 
 open Surgery.Topology Width CurveShortening
 
@@ -67,4 +67,4 @@ theorem initialRamp_constantLoop_rampData (g : SmoothRiemannianMetric I Q) {lamb
     rfl,
     initialRamp_constantLoop_projection_not_immersedOn (I := I) (Q := Q) q⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+end DifferentialGeometry.RicciFlow.Extinction.Families

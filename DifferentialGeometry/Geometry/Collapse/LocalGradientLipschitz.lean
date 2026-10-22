@@ -3,27 +3,6 @@ import DifferentialGeometry.Geometry.Metric.Coordinates.InnerExpansion
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import DifferentialGeometry.Geometry.Comparison.VectorAdaptedStability
 
-/-!
-# Integration along minimizing segments inside a buffer (LFR37, Riemannian step)
-
-Blueprint 207A, LFR37 (`lem:collapse-buffered-vector-adapted-stability`, A:28210–28241): "Integrate
-`D(J - J(x) - χ)` along minimizing segments. For endpoints in `B(x,100)`, those segments lie in
-`B(x,300)`". On a complete Riemannian manifold (the soul-toolkit setting of LC27–LC29):
-
-* `abs_sub_le_of_gradFun_le_on_ball`: if `u` is differentiable on `B(x, 3R)` with
-  `‖∇u‖_g ≤ L` there, then `|u(y) - u(z)| ≤ L d(y,z)` for `y, z ∈ B(x, R)` (the minimizing geodesic
-  from `y` to `z` stays in `B(x, 3R)`; mean value inequality along it).
-* `norm_sub_le_of_gradFun_inner_le_on_ball`: the same for a map `D : M → ℝⁿ` whose every unit
-  covector component `⟪e, D⟫` has `‖∇⟪e, D⟫‖_g ≤ L` on `B(x, 3R)` (this is the operator-norm bound
-  `‖dD‖ ≤ L` written with gradients), giving `‖D(y) - D(z)‖ ≤ L d(y,z)`; applied to `D = J - χ` this
-  is the Lipschitz-difference hypothesis of `vector_adapted_metric_clauses_of_perturbation`.
-* `vector_adapted_metric_clauses_riemannian` (LFR37, Lipschitz and image clauses): if `χ` satisfies
-  them at quality `γ/4` on `B(x,100)` with `χ(x) = 0`, and `‖d(J - χ)‖_g ≤ γ/100` on `B(x,300)`
-  (unit-covector form), then `J` satisfies them at quality `γ` centred at `J(x)`. The derivative
-  clause is `norm_sub_lt_of_derivative_perturbation` and rank two is `surjective_of_gram_perturbation`
-  applied in the fibre inner product, which is `g_y` by `IsMetricNorm.inner_eq`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -47,7 +26,6 @@ variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
-/-- Mean value inequality on `B(x, R)` from a gradient bound on `B(x, 3R)`. -/
 theorem abs_sub_le_of_gradFun_le_on_ball (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm g) {u : M → ℝ} {x : M} {R L : ℝ}
     (hu : ∀ y ∈ ball x (3 * R), MDifferentiableAt I 𝓘(ℝ, ℝ) u y)
@@ -115,8 +93,6 @@ theorem abs_sub_le_of_gradFun_le_on_ball (g : SmoothRiemannianMetric I M)
   rw [abs_sub_comm]
   exact hmv
 
-/-- Vector form: a map to `ℝⁿ` whose unit-covector components have gradient norm `≤ L` on
-`B(x, 3R)` is `L`-Lipschitz on `B(x, R)`. -/
 theorem norm_sub_le_of_gradFun_inner_le_on_ball (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm g) {n : ℕ} [NeZero n] {D : M → EuclideanSpace ℝ (Fin n)} {x : M}
     {R L : ℝ}
@@ -147,7 +123,6 @@ theorem norm_sub_le_of_gradFun_inner_le_on_ball (g : SmoothRiemannianMetric I M)
     rw [hinner, abs_of_pos hwpos] at h
     exact h
 
-/-- **LFR37 on a complete Riemannian manifold, Lipschitz and image clauses.** -/
 theorem vector_adapted_metric_clauses_riemannian (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm g) {x : M} {J χ : M → EuclideanSpace ℝ (Fin 2)} {γ : ℝ}
     (hχx : χ x = 0)

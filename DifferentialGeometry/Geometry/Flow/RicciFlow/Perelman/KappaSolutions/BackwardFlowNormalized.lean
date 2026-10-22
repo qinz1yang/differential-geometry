@@ -6,11 +6,11 @@ noncomputable section
 
 open Set Filter MeasureTheory
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open DifferentialGeometry.CheegerGromovCompactness CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Tensor.Coordinates DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Entropy
+open DifferentialGeometry.RicciFlow.Entropy
 open scoped _root_.Manifold ContDiff _root_.Topology NNReal
 universe u uH
 variable {n : ℕ} {H : Type uH} [TopologicalSpace H]
@@ -131,4 +131,4 @@ theorem backward_flow_reducedLength_limit_scalar_pos
   rw [metricScalarAt_scaleMetric, inv_inv] at hs
   exact (mul_pos_iff.mp hs).resolve_right (fun h => (not_lt_of_ge (zero_lt_one.trans ht.1).le) h.1) |>.2
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

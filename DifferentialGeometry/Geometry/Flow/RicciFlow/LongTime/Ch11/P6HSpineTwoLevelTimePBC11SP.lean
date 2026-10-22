@@ -2,34 +2,23 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HSpineTwoLev
 
 set_option autoImplicit false
 
-/-!
-# PB-twin of `hspineTwoLevelTime_C11SP`（O-CH11-NRPRIME-WIRE G3 层 L9，后缀 `_PB_C11SP`）
-
-生成器 `build-logs/scratch/O-CH11-NRPRIME-WIRE/gen/gen_twin.py`；
-源 `P6HSpineTwoLevelTimeC11SP.lean`（tracked，不改）。
-PB 合取 `(Rmod ≤ ·.modelRadius ∧ mmod ≤ ·.modelOrder)`（lead 统一形，与 HPBASE-V8 对齐）只加在 PB 透传
-binder 与结论；冻结 binder 不动；其余逐字。
--/
-
 noncomputable section
 
 open Set Filter DifferentialGeometry MeasureTheory DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Integral.Measure DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
-open GC.GeneralFlow
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery
 open scoped NNReal Topology ContDiff Manifold ENNReal
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- **PB-twin（O-CH11-NRPRIME-WIRE G3）** of `hspineTwoLevelTime_C11SP`：
-binder `hnative` 与结论在 `2 ≤ ·.modelOrder →` 后加 PB 合取；证明逐字 + `hPB` 透传。 -/
 theorem hspineTwoLevelTime_PB_C11SP (P : OrientedThreeStage.{u}) (g : P.Metric)
     (Rmod : ℝ) (mmod : ℕ)
     (hglue : ∀ {pB : CutoffParameters} {Γf : ClosedBirthConstants}
-      (S : PreparedSpatialChain pB Γf P g) (F : GC.Interface.RawSurgery P g)
+      (S : PreparedSpatialChain pB Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
       (q : CutoffParameters), F.tower = S.tower →
       (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
         q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
@@ -54,7 +43,7 @@ theorem hspineTwoLevelTime_PB_C11SP (P : OrientedThreeStage.{u}) (g : P.Metric)
       ∃ ε₀ : ℝ, 0 < ε₀ ∧
         ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
           {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
-          (S : PreparedSpatialChain pBase Γf P g) (F : GC.Interface.RawSurgery P g)
+          (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
           (q : CutoffParameters), F.tower = S.tower →
           (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
             q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
@@ -82,7 +71,7 @@ theorem hspineTwoLevelTime_PB_C11SP (P : OrientedThreeStage.{u}) (g : P.Metric)
       ∃ ε₀ : ℝ, 0 < ε₀ ∧
         ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
           {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
-          (S : PreparedSpatialChain pBase Γf P g) (F : GC.Interface.RawSurgery P g)
+          (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
           (q : CutoffParameters), F.tower = S.tower →
           (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
             q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
@@ -111,7 +100,7 @@ theorem hspineTwoLevelTime_PB_C11SP (P : OrientedThreeStage.{u}) (g : P.Metric)
     ∃ εsp : ClosedBirthConstants → ClosedBirthConstants → ℝ,
       (∀ Γ Γf, 0 < εsp Γ Γf) ∧
       ∀ {pB : CutoffParameters} {Γ Γf : ClosedBirthConstants}, FineOf_C11G2.{u} Γf Γ → ∀
-      (S : PreparedSpatialChain pB Γf P g) (F : GC.Interface.RawSurgery P g) (q : CutoffParameters),
+      (S : PreparedSpatialChain pB Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters),
       F.tower = S.tower →
       (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
         q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
@@ -159,4 +148,4 @@ theorem hspineTwoLevelTime_PB_C11SP (P : OrientedThreeStage.{u}) (g : P.Metric)
   · exact hn S F q hTower hdiag haccn hrad hord hPB hcore Γ.epsilon_cone hC1 hC2 A hA0 idx t p x r
       h2r hsmall hvol hx htime hesc hnat hratio
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

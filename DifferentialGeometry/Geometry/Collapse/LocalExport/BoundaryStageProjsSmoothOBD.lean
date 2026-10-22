@@ -1,13 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageProjFromChartsSmoothOBD
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageProjsOBD
 
-/-!
-# The edge stage over `W` with smooth base inclusion (lane S-BD2, suffix `_OBD`)
-
-`exists_edgeStage_OBD` (G7) with the smoothness of `ι`
-    (see `exists_stageProj_of_charts_smooth_OBD`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -15,10 +8,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Analysis DifferentialGeometry.Topology GC.GraphManifold
-  GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -47,10 +40,7 @@ namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-
 include C in
-/-- **The edge stage over `W`** (`k = 1`, parent the open edge parent `U₂`, height `T`, level
-`4Δ`). Premise: the open edge parent lies in `W°` (not recorded by the BASES exit). -/
 theorem exists_edgeStage_smooth_OBD (dec : BoundaryActualDecompositionV2b C.toChain)
     (hint : dec.bases.edgeParent ⊆ (W.interior : Set W.Carrier)) :
     ∃ (E : EdgeStage74 W)

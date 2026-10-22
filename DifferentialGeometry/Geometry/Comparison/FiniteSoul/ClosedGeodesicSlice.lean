@@ -3,29 +3,6 @@ import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteNormalChart
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShapeTwo
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulArc
 
-/-!
-# BASE-1a: a compact connected one-dimensional totally geodesic slice is a simple closed geodesic
-
-Lane CMS3-SLICE (group G4), design `design-finite-soul-three-20261004.md` §4 BASE-1a. For a complete
-metric `g` of class `C^{r+1}` (`2 ≤ r`, `hnorm`) and a compact connected `S` which is a `1`-slice of
-order `r` and totally geodesic (`IsTotallyGeodesicFinite`):
-`exists_closedGeodesic_of_slice_dim_one` gives a unit `p` and `ℓ > 0` with `Φ_ℓ p = p`,
-`t ↦ π Φ_t p` injective on `[0, ℓ)` and `S` its range. Any dimension of the carrier.
-
-Route (re-encounter argument of CMS-S/S-SHAPE2, transported to a slice):
-* `eq_or_eq_neg_of_mem_sliceTangent_dim_one`: unit vectors of the one-dimensional tangent space are `±`;
-* `snd_mem_sliceTangent_of_eventually`: the velocity of a geodesic running in `S` is tangent to `S`;
-* `exists_local_geodesic_dim_one` (local structure): near `y ∈ S`, `S` is the geodesic arc
-  `s ↦ π Φ_s (y, w)`, `|s| < δ` (the arc is a `1`-slice inside the `1`-slice `S`, hence relatively open
-  in it: `IsEmbeddedSliceOfOrder.exists_open_inter_subset`);
-* a unit geodesic tangent to `S` stays in `S` with tangent velocity forever (clopen set of times), its
-  range is open and closed in `S` (matching with the local arcs), hence all of `S`; compactness forces a
-  re-encounter, which is a phase-space period (opposite velocities would stop the geodesic at the
-  midpoint, `geodesicFlow_ne_neg_of_unit`); the least period is `≥ ρ > 0`.
-The frozen statement's instance `[NeZero (Module.finrank ℝ E)]` is not used and is dropped
-(linter-forced); the verbatim statement is an `example` in `ClosedGeodesicSliceApplications.lean`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -48,7 +25,6 @@ variable {r : ℕ∞}
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M] in
-/-- **Unit tangent vectors of a one-dimensional slice are `±` each other.** -/
 theorem eq_or_eq_neg_of_mem_sliceTangent_dim_one
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     {k : WithTop ℕ∞} (hk : k ≠ 0) {S : Set M} (hS : IsEmbeddedSliceOfOrder I k 1 S) {y : M}
@@ -76,7 +52,6 @@ theorem eq_or_eq_neg_of_mem_sliceTangent_dim_one
 
 omit [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
   [CompleteSpace M] in
-/-- **The velocity of a geodesic running into `S` is tangent to `S`.** -/
 theorem snd_mem_sliceTangent_of_eventually
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 1 ≤ r) {S : Set M} (q : TangentBundle I M) (hq : ∀ s, (q, s) ∈ g.geodesicFlowDomain)
@@ -91,8 +66,6 @@ theorem snd_mem_sliceTangent_of_eventually
     rw [one_smul]
     exact congrArg (fun z : TangentBundle I M => (z.snd : E)) (g.geodesicFlow_zero hr q)
 
-/-- **Local structure of a one-dimensional totally geodesic slice.** Near `y ∈ S`, `S` is the geodesic
-arc `s ↦ π Φ_s (y, w)`, `|s| < δ`, with `w` a unit tangent vector; along it `d(y, ·) = |s|`. -/
 theorem exists_local_geodesic_dim_one
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -109,7 +82,6 @@ theorem exists_local_geodesic_dim_one
     have h' : (1 : ℕ∞ω) ≤ r := by exact_mod_cast hr1
     exact (zero_lt_one.trans_le h').ne'
   have hD : g.geodesicFlowDomain = univ := g.geodesicFlowDomain_eq_univ hr hnorm
-  -- a unit tangent vector
   have hfr : Module.finrank ℝ (sliceTangent I S y) = 1 := finrank_sliceTangent_ofOrder hk0 hS hy
   obtain ⟨⟨w₂, hw₂T⟩, hw₂⟩ := Module.finrank_pos_iff_exists_ne_zero.1 (by rw [hfr]; exact one_pos)
   obtain ⟨w₀, rfl⟩ : ∃ w₀ : E, w₀ = w₂ := ⟨w₂, rfl⟩
@@ -124,7 +96,6 @@ theorem exists_local_geodesic_dim_one
     rw [h1, hcdef, inv_pow, Real.sq_sqrt hpos.le, inv_mul_cancel₀ hpos.ne']
   have hwne : w ≠ 0 := ne_zero_of_inner_self_eq_one g hw1
   refine ⟨w, hwT, hw1, ?_⟩
-  -- the normal chart and the geodesic arc
   obtain ⟨ρ, hρ, hch⟩ := exists_uniform_normal_partialDiffeomorph g hr hnorm
     (isCompact_singleton (x := y))
   obtain ⟨e, hsrc, -, hexp, hdist, -, -, he0, -⟩ := hch y rfl
@@ -153,7 +124,6 @@ theorem exists_local_geodesic_dim_one
     intro s hs
     rw [← hflow, ← hexp _ (hswsrc s hs), hdist _ (hswsrc s hs), hnormsw, Real.sqrt_sq_eq_abs]
   refine ⟨δ, hδ, harcS, harcdist, ?_⟩
-  -- the arc is a `1`-slice inside `S`
   set L : Submodule ℝ E := ℝ ∙ w with hLdef
   set B : Set E := {v : E | g.inner y v v < δ ^ 2} with hBdef
   have hBopen : IsOpen B :=
@@ -197,8 +167,6 @@ theorem exists_local_geodesic_dim_one
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M] in
-/-- **Matching of unit tangent states.** Two unit states over the same point of a one-dimensional
-slice, both tangent to it, are equal or opposite. -/
 theorem eq_or_eq_rev_of_mem_sliceTangent_dim_one
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     {k : WithTop ℕ∞} (hk : k ≠ 0) {S : Set M} (hS : IsEmbeddedSliceOfOrder I k 1 S)
@@ -218,8 +186,6 @@ theorem eq_or_eq_rev_of_mem_sliceTangent_dim_one
     change v₁ = (-1 : ℝ) • v₂ at h
     rw [h]
 
-/-- **BASE-1a** (`2 ≤ r`). A compact connected one-dimensional totally geodesic `C^r` slice is a simple
-closed geodesic. (Frozen statement minus the unused instance `[NeZero (Module.finrank ℝ E)]`.) -/
 theorem exists_closedGeodesic_of_slice_dim_one
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -251,7 +217,6 @@ theorem exists_closedGeodesic_of_slice_dim_one
     rw [abs_mul, abs_one] at h
     nlinarith only [h, abs_nonneg ε]
   have hSclosed : IsClosed S := hSc.isClosed
-  -- local structure at every point of `S`
   choose! W hWT hW1 Δ hΔ harcS harcdist U hUo hyU hUS using
     fun y (hy : y ∈ S) => exists_local_geodesic_dim_one g hr hnorm hS htg hy
   have hσ0 : ∀ y : M, (g.geodesicFlow (⟨y, W y⟩ : TangentBundle I M) 0).proj = y := fun y => by
@@ -267,7 +232,6 @@ theorem exists_closedGeodesic_of_slice_dim_one
     filter_upwards [hev.filter_mono nhdsWithin_le_nhds] with τ hτ
     rw [hadd]
     exact harcS y hy (s + τ) hτ
-  -- matching a unit tangent state with the local arc
   have hmatch : ∀ y ∈ S, ∀ Q : TangentBundle I M, Q.proj ∈ U y → Q.proj ∈ S →
       Q.snd ∈ sliceTangent I S Q.proj → g.inner Q.proj Q.snd Q.snd = 1 →
       ∃ s ∈ Ioo (-Δ y) (Δ y), ∃ ε : ℝ, ε * ε = 1 ∧ ∀ τ : ℝ, (g.geodesicFlow Q τ).proj =
@@ -285,7 +249,6 @@ theorem exists_closedGeodesic_of_slice_dim_one
       rw [h, hadd, one_mul]
     · refine ⟨-1, by norm_num, fun τ => ?_⟩
       rw [h, hrev, hadd, neg_one_mul, ← sub_eq_add_neg]
-  -- the geodesic
   obtain ⟨x, hx⟩ := hconn.nonempty
   set p : TangentBundle I M := ⟨x, W x⟩ with hpdef
   have hp1 : g.inner p.proj p.snd p.snd = 1 := hW1 x hx
@@ -305,7 +268,6 @@ theorem exists_closedGeodesic_of_slice_dim_one
     rwa [abs_sub_comm]
   have hshift : ∀ t a : ℝ, (g.geodesicFlow (g.geodesicFlow p t) a).proj = γ (t + a) := fun t a => by
     rw [hadd]
-  /- Claim 1: the geodesic stays in `S` with tangent velocity -/
   set A : Set ℝ := {t | γ t ∈ S ∧ (g.geodesicFlow p t).snd ∈ sliceTangent I S (γ t)} with hAdef
   have hAopen : IsOpen A := by
     rw [Metric.isOpen_iff]
@@ -339,7 +301,6 @@ theorem exists_closedGeodesic_of_slice_dim_one
     obtain ⟨t, ⟨htU, htball⟩, htA⟩ := mem_closure_iff_nhds.1 ht₁ _ hN
     rw [mem_ball, Real.dist_eq] at htball
     obtain ⟨s, hs, ε, hε, hγσ⟩ := hmatch y hy₁ (g.geodesicFlow p t) htU htA.1 htA.2 (hunit t)
-    -- `|s| < Δ / 2`
     have hσs : (g.geodesicFlow (⟨y, W y⟩ : TangentBundle I M) s).proj = γ t := by
       have h := hγσ 0
       rw [mul_zero, add_zero] at h
@@ -373,7 +334,6 @@ theorem exists_closedGeodesic_of_slice_dim_one
   have hA : ∀ t, γ t ∈ S ∧ (g.geodesicFlow p t).snd ∈ sliceTangent I S (γ t) := fun t => by
     have h : t ∈ A := by rw [hAuniv]; exact mem_univ t
     exact h
-  /- the local arcs are reparametrizations of `γ` -/
   have hreparam : ∀ t : ℝ, ∀ y ∈ S, γ t ∈ U y → ∃ s₀ ∈ Ioo (-Δ y) (Δ y), ∀ s ∈ Ioo (-Δ y) (Δ y),
       ∃ t', |t' - t| < 2 * Δ y ∧
         γ t' = (g.geodesicFlow (⟨y, W y⟩ : TangentBundle I M) s).proj := by
@@ -387,7 +347,6 @@ theorem exists_closedGeodesic_of_slice_dim_one
       rw [abs_lt]
       constructor <;> linarith only [h1, h2]
     · rw [← hshift, hγσ, ← mul_assoc, hε, one_mul, add_sub_cancel]
-  /- Claim 2: `S` is the range of `γ` -/
   have hloc_range : ∀ t : ℝ, ∀ z ∈ U (γ t) ∩ S, ∃ t', |t' - t| < 2 * Δ (γ t) ∧ γ t' = z := by
     intro t z hz
     obtain ⟨-, -, hrep⟩ := hreparam t (γ t) (hA t).1 (hyU (γ t) (hA t).1)
@@ -431,7 +390,6 @@ theorem exists_closedGeodesic_of_slice_dim_one
         change (g.geodesicFlow p 0).proj = x
         rw [g.geodesicFlow_zero hr1]
       exact hsub hx (subset_closure ⟨0, hx0⟩)
-  /- re-encounters are phase-space periods -/
   have hRE : ∀ t₁ t₂ : ℝ, γ t₁ = γ t₂ → g.geodesicFlow p t₁ = g.geodesicFlow p t₂ := by
     intro t₁ t₂ heq
     rcases eq_or_eq_rev_of_mem_sliceTangent_dim_one g hk0 hS (q₁ := g.geodesicFlow p t₁)
@@ -439,7 +397,6 @@ theorem exists_closedGeodesic_of_slice_dim_one
       with h | h
     · exact h
     · exact absurd h (geodesicFlow_ne_neg_of_unit g hr hnorm hp1 t₂ t₁)
-  /- Claim 3: a period, by compactness -/
   obtain ⟨F, hF⟩ := hSc.elim_finite_subcover (fun t : ℝ => U (γ t))
     (fun t => hUo (γ t) (hA t).1) (fun y hy => by
       rw [hrange] at hy
@@ -466,7 +423,6 @@ theorem exists_closedGeodesic_of_slice_dim_one
     have h1 : g.geodesicFlow p (N - t') = g.geodesicFlow (g.geodesicFlow p N) (-t') := by
       rw [hadd, sub_eq_add_neg]
     rw [h1, ← hP, hadd, add_neg_cancel]
-  /- Claim 4: the least period -/
   obtain ⟨ρ₀, hρ₀, hinj⟩ := exists_pos_injOn_proj_geodesicFlow g hr hnorm hp1 0
   have hlow : ∀ τ : ℝ, 0 < τ → τ < ρ₀ → γ τ ≠ γ 0 := by
     intro τ hτ0 hτρ heq

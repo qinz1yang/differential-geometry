@@ -6,7 +6,7 @@ set_option autoImplicit false
 open Set Filter Metric
 open scoped Topology
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 universe u v w
 variable {X : ℕ → Type u} [∀ i, MetricSpace (X i)]
@@ -78,4 +78,4 @@ theorem eventually_distance_coordinates_kleinerLott_approximation
   rw [← hq]
   exact hh
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

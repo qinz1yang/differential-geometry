@@ -1,10 +1,9 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.UpperSupport.GradientEnergy
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedLength.Defs
 
-
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle Filter Set
 open DifferentialGeometry.Geometry.Curvature
@@ -128,4 +127,4 @@ theorem exists_contMDiffOn_redLength_upper_support_hess_trace_lt
   rw [htraceScale]
   exact (div_lt_div_of_pos_right htrace hscale).trans_eq henergy
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

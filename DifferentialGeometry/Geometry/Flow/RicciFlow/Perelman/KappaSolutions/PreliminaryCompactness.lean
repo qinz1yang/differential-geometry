@@ -1,16 +1,15 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PointedMixedComparison
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.NormalizedKLimHarnackLimit
 
-
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Filter Set DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Curvature
 open CanonicalNeighborhood CanonicalNeighborhood.FiniteHorn
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 universe u
@@ -25,7 +24,6 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 private local instance preliminaryCompactnessC1 {D : RealTimeInterval}
     (F : PointedFlowData.{u, 0, 0} (I := I3) D) : IsManifold I3 1 F.M :=
   IsManifold.of_le (I := I3) (M := F.M) (n := ∞) (by decide)
-
 
 theorem exists_preliminary_klim_compactness
     (X : PointedFlowSeq.{u, 0, 0} (I := I3))
@@ -55,4 +53,4 @@ theorem exists_preliminary_klim_compactness
   exact eventually_pointed_mixed_comparison Phi hsource hbase hL hcanonical
     hab hb K hK order ε hε
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

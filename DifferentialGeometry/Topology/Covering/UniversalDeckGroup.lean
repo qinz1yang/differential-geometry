@@ -9,7 +9,6 @@ namespace DifferentialGeometry.Topology.Covering
 
 variable {B C : Type*} [TopologicalSpace B] [TopologicalSpace C]
 
-
 def deckGroup (p : C → B) : Subgroup (C ≃ₜ C) where
   carrier := {F | ∀ x, p (F x) = p x}
   one_mem' _ := rfl
@@ -17,7 +16,6 @@ def deckGroup (p : C → B) : Subgroup (C ≃ₜ C) where
   inv_mem' {F} hF x := by
     have h := hF (F.symm x)
     simpa using h.symm
-
 
 theorem deckGroup_eq_one_of_fixed_point [PreconnectedSpace C]
     {p : C → B} (hp : IsCoveringMap p) (F : deckGroup p) (x : C) (hx : F.val x = x) : F = 1 := by
@@ -45,7 +43,6 @@ def fundamentalGroupToDeck : FundamentalGroup X (default : X) →*
     intro x
     exact mul_smul a b x
 
-
 theorem fundamentalGroupToDeck_injective : Function.Injective (fundamentalGroupToDeck (X := X)) := by
   intro a b hab
   have h := congrArg (fun F : deckGroup (UniversalCover.proj : UniversalCover X → X) =>
@@ -57,7 +54,6 @@ theorem fundamentalGroupToDeck_injective : Function.Injective (fundamentalGroupT
       UniversalCover.basePoint, Path.Homotopic.Quotient.mk_refl, Path.Homotopic.Quotient.trans_refl] using hq
   have hi : a⁻¹ = b⁻¹ := congrArg FundamentalGroup.fromPath hpath
   exact inv_injective hi
-
 
 theorem fundamentalGroupToDeck_surjective [SemilocallySimplyConnectedSpace X] :
     Function.Surjective (fundamentalGroupToDeck (X := X)) := by
@@ -71,7 +67,6 @@ theorem fundamentalGroupToDeck_surjective [SemilocallySimplyConnectedSpace X] :
     (fundamentalGroupToDeck a).val.continuous F.val.continuous
     (funext (fun x => (UniversalCover.proj_deckAct a x).trans (F.property x).symm)) z ha
   exact congrFun heq
-
 
 def fundamentalGroupEquivDeck [SemilocallySimplyConnectedSpace X] :
     FundamentalGroup X (default : X) ≃* deckGroup (UniversalCover.proj : UniversalCover X → X) :=

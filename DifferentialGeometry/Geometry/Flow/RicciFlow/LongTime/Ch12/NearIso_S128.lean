@@ -3,24 +3,16 @@ import DifferentialGeometry.Geometry.Metric.Comparison.Inverse
 
 set_option autoImplicit false
 
-/-! # CH12-S128 G1a: `nearIso_S128` — both-way h-distance comparison for the old chart `mold s` at ONE time
-
-For the `hold` block (`K α Ω`, `mold` smooth embedding on `sourceSlice Ω s`, `B(2/α s)` inside, `ckErr < α s` there):
-there is `T1` such that for every `s ≥ T1`
-* (low) `y` `A`-close (`A < L √(1-α_s)`) to `mold s q`, `q ∈ B(R-L)` ⇒ `y = mold s q'` with `q' ∈ B(R)` and
-  `d_h(q,q') ≤ (1-α_s)^{-1/2} d_s(mold s q, y)`   (cover `member_of_drift_S90` + `edistOf_symm_le_…`);
-* (up) `q ∈ B(R-L)`, `d_h(q,q') < L` ⇒ `d_s(mold s q, mold s q') ≤ √(1+α_s) d_h(q,q')`   (`edistOf_map_le_…`). -/
-
 noncomputable section
 open Set Filter Topology DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open Manifold GC.LongTime
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open Manifold DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-theorem nearIso_S128 {P : OrientedThreeStage.{u}} {g : P.Metric} (F : GC.Interface.RawSurgery P g)
+theorem nearIso_S128 {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (Hold : FiniteVolumeHyperbolicModel.{u}) (K : ℕ) (start : ℝ) (hstart : 0 < start)
     (mold : (t : ℝ) → start ≤ t → Hold.Carrier → (postStage F.observation t).Carrier)
     (α : ℝ → ℝ) (Ω : TopologicalSpace.Opens (ℝ × Hold.Carrier))
@@ -130,7 +122,7 @@ theorem nearIso_S128 {P : OrientedThreeStage.{u}} {g : P.Metric} (F : GC.Interfa
       rw [div_pow, one_pow, Real.sq_sqrt hpos1.le]
     have hdiv : L / (1 / Real.sqrt (1 - α s)) = L * Real.sqrt (1 - α s) := by
       field_simp
-    have key := DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.edistOf_symm_le_of_metric_lower_on_compact_ball
+    have key := DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.edistOf_symm_le_of_metric_lower_on_compact_ball
       Hold.metric _ Φ q (R := L) (L := 1 / Real.sqrt (1 - α s)) (r := A) hL hLpos hA0
       (by rw [hdiv]; nlinarith) (hcpt q L)
       (fun x hx => by rw [hΦs]; exact hsub q hq hx)
@@ -147,7 +139,7 @@ theorem nearIso_S128 {P : OrientedThreeStage.{u}} {g : P.Metric} (F : GC.Interfa
   · intro q hq q' hd
     have hLpos : 0 < Real.sqrt (1 + α s) := Real.sqrt_pos.mpr (by linarith)
     have hsq2 : Real.sqrt (1 + α s) ^ 2 = 1 + α s := Real.sq_sqrt (by linarith)
-    have key := DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.edistOf_map_le_of_metric_upper_on_ball
+    have key := DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.edistOf_map_le_of_metric_upper_on_ball
       Hold.metric _ Φ q q' hL hLpos (fun x hx => by rw [hΦs]; exact hsub q hq hx)
       (fun x hx v => by
         have h1 := hup x (hsub q hq hx) v
@@ -156,4 +148,4 @@ theorem nearIso_S128 {P : OrientedThreeStage.{u}} {g : P.Metric} (F : GC.Interfa
     rw [hΦ] at key
     exact key
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

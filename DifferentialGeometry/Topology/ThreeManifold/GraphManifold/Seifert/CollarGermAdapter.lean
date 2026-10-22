@@ -3,62 +3,17 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveAbs
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusCollarStraightening
 import DifferentialGeometry.Topology.Manifold.OrientationDiffeomorphTransport
 
-/-!
-# Collar germs: straightening, shrinking and recollaring
-
-Lane CS2, for the germ-level collar contract `ElementarizeOnSubCollar` (review 5, item 3.3).
-
-Straightening. A diffeomorphism equal to the identity near a point of every preconnected open set
-of a cover preserves the orientation (`preservesOrientation_of_preconnected_cover`). So the ambient
-diffeomorphism of `exists_torusCollar_straightening`, taken with support in the inner half
-`s < 1/2` of a collar target, is orientation preserving (`preservesOrientation_of_eqOn_inner`).
-Composing one such map per torus, two families of boundary tori that agree on `T² × 0` up to
-`ψ i` are related by an orientation preserving `Φ` with `Φ ∘ B₀ i = B₁ i ∘ (ψ i × id)` for
-`s < δ` (`exists_boundaryTori_straightening`). Transporting an elementary presentation along `Φ`
-gives the sub-collar clause (`ElementaryPresentation.exists_transport_subCollar`), and
-`elementarizeOnSubCollar_of_torus_eq` reduces `ElementarizeOnSubCollar` to matching on `T² × 0`.
-
-Shrinking. `halfSpaceScale δ` is `s ↦ δ s` on the half line. `TorusPresentation.shrink`
-precomposes every half collar with it and every seam with `(t, s) ↦ (t, δ s)`. Gluing,
-parameters, matchings, hence `torusMatrix`, `torusUnit` and filling distances, are unchanged
-(`shrink_matching`, `shrink_torusUnit`, `ElementaryPresentation.shrink_fillingDistance`). The
-reversal of a pairing survives any reparametrisation of the collar source that maps the zero
-section to itself (`reversesBoundaryOrientation_comp`). Germ agreement for `s < δ` becomes full
-agreement of the shrunk collars (`BoundaryTori.shrink_collar_eq_of_subCollar`,
-`ElementaryPresentation.shrink_external_collar_eq_of_subCollar`). `TorusPresentation.reparam`
-precomposes the collars of every side with a torus diffeomorphism `ψ s`, seams on the left side,
-and replaces each matching by `ψ_R⁻¹ ∘ m ∘ ψ_L`.
-
-Recollaring. `recollar` and `recollarReparam` turn product structures that agree with the
-(reparametrised) piece collars only for `s < δ` into an elementary presentation of the same `W`
-with the same seam count, on `(T.reparam ψ).shrink δ`. A product structure that matches the piece
-collars only on `T² × 0` is straightened to a germ match (`exists_germ_trivialization`), so
-`exists_elementary_of_torus_products` needs only the zero section. Any diffeomorphism of a piece
-with `B × S¹` matches its boundary tori with those of the product up to a bijection of ports and
-torus diffeomorphisms (`exists_port_of_diffeomorph`), so a presentation whose pieces are each
-diffeomorphic to `Pₖ × S¹`, with `k` the number of owned sides, carries an elementary
-presentation with the same seam count (`exists_elementary_of_forall_piece`). For a contraction
-the kept pieces keep their products (`contractKeptDiffeomorph`, `card_contract_ownedSide_kept`),
-which proves N3's `ContractionRecollar` (`contractionRecollar`).
-
-Worked instance (one product piece through `ElementarizePiece`). From a product structure on
-piece `i` matching its collars on `T² × 0` up to port diffeomorphisms, `trivPresentation` is the
-one-piece presentation with the product collars, `trivPiece` its product structure, and
-`exists_germ_elementary` gives the clause of `ElementarizePiece` at `(T, i)` for `s < δ`;
-`exists_shrink_elementary_piece` gives it on the whole half collar for `T.shrink δ`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 open Set Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 section Orientation
 
@@ -137,7 +92,7 @@ theorem halfSpaceScale_coord (hδ : 0 < δ) (s : EuclideanHalfSpace 1) :
   max_eq_left (mul_nonneg hδ.le s.2)
 
 theorem halfSpaceScale_halfPoint (hδ : 0 < δ) (s : ℝ) (hs : 0 ≤ s) :
-    halfSpaceScale hδ (halfPoint s hs) = halfPoint (δ * s) (mul_nonneg hδ.le hs) :=
+    halfSpaceScale hδ (halfSpacePoint s hs) = halfSpacePoint (δ * s) (mul_nonneg hδ.le hs) :=
   (halfPoint_eq_self _ _ (halfSpaceScale_coord hδ _).symm).symm
 
 theorem halfSpaceScale_halfZero (hδ : 0 < δ) : halfSpaceScale hδ halfZero = halfZero :=
@@ -385,7 +340,6 @@ theorem reversesBoundaryOrientation_comp {C : CompactCarrier.{u}}
   · rw [mfderiv_comp (t, halfZero) hr' hSd]
     exact hR' v
 
-
 section Straighten
 
 theorem isCompact_halfCollar_le :
@@ -415,7 +369,7 @@ theorem preservesOrientation_of_eqOn_inner {C : CompactCarrier.{u}}
   refine preservesOrientation_of_preconnected_cover Φ C.orientation fun y => ?_
   by_cases hy : y ∈ c.target
   · refine Or.inr ⟨c.target, c.open_target, isPreconnected_collar_target c hc, hy, ?_⟩
-    let q : Torus × EuclideanHalfSpace 1 := (torusBase, halfPoint (3 / 4) (by norm_num))
+    let q : Torus × EuclideanHalfSpace 1 := (torusBase, halfSpacePoint (3 / 4) (by norm_num))
     have hq : q ∈ c.source := by
       rw [hc]
       change (3 / 4 : ℝ) < 1
@@ -560,11 +514,11 @@ theorem halfShrink_zero (hδ : 0 < δ) (t : Torus) :
 
 end Shrink
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert
 
-namespace GC.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-open GC.Seifert
+open DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 section Shrink
 
@@ -713,9 +667,9 @@ theorem TorusPairing.reparam_matching {C : CompactCarrier.{u}} (P : TorusPairing
 
 end Reparam
 
-end GC.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 section Shrink
 
@@ -755,15 +709,15 @@ def shrink (T : TorusPresentation W) (hδ : 0 < δ) (hδ1 : δ ≤ 1) : TorusPre
     exact T.seam_zero i t
   seam_positive i t s hs h1 := by
     change T.seam i (t, δ * s) = T.reconstruction (T.pairing.quotientMap (T.pairing.rightCollar i
-      (T.pairing.matching i t, halfSpaceScale hδ (halfPoint s hs))))
+      (T.pairing.matching i t, halfSpaceScale hδ (halfSpacePoint s hs))))
     rw [halfSpaceScale_halfPoint]
     exact T.seam_positive i t (δ * s) _ (by nlinarith)
   seam_negative i t s hs h1 := by
     change T.seam i (t, δ * s) = T.reconstruction (T.pairing.quotientMap (T.pairing.leftCollar i
-      (t, halfSpaceScale hδ (halfPoint (-s) (neg_nonneg.mpr hs)))))
+      (t, halfSpaceScale hδ (halfSpacePoint (-s) (neg_nonneg.mpr hs)))))
     rw [halfSpaceScale_halfPoint]
-    have e : halfPoint (δ * -s) (mul_nonneg hδ.le (neg_nonneg.mpr hs)) =
-        halfPoint (-(δ * s)) (neg_nonneg.mpr (mul_nonpos_of_nonneg_of_nonpos hδ.le hs)) := by
+    have e : halfSpacePoint (δ * -s) (mul_nonneg hδ.le (neg_nonneg.mpr hs)) =
+        halfSpacePoint (-(δ * s)) (neg_nonneg.mpr (mul_nonpos_of_nonneg_of_nonpos hδ.le hs)) := by
       congr 1
       ring
     rw [e]
@@ -1016,7 +970,7 @@ def trivBoundaryTori (T : TorusPresentation W) (i : Fin T.components.count) {k :
       T.cutCarrier.model⟯ T.components.piece i)
     (h₀ : ∀ j (t : Torus), T.pieceCollar i (port j) (ψ j t, halfZero) =
       Θ (B.collar j (t.1, halfZero), t.2)) :
-    BoundaryTori (GC.Topology.componentCarrier T.cutCarrier T.components i)
+    BoundaryTori (DifferentialGeometry.Topology.componentCarrier T.cutCarrier T.components i)
       (Fintype.card (T.OwnedSide i)) where
   collar r := trivCollar (B.collar (port.symm ((Fintype.equivFin _).symm r))) Θ
   source_eq r := trivCollar_source (B.source_eq _) Θ
@@ -1027,8 +981,8 @@ def trivBoundaryTori (T : TorusPresentation W) (i : Fin T.components.count) {k :
       change Θ (B.collar _ (t.1, halfZero), t.2) = T.pieceCollar i ((Fintype.equivFin _).symm r)
         (ψ (port.symm ((Fintype.equivFin _).symm r)) t, halfZero)
       rw [← h₀, Equiv.apply_symm_apply]
-    exact (congrArg (fun x : (GC.Topology.componentCarrier T.cutCarrier T.components i).Carrier =>
-      (GC.Topology.componentCarrier T.cutCarrier T.components i).model.IsBoundaryPoint x)
+    exact (congrArg (fun x : (DifferentialGeometry.Topology.componentCarrier T.cutCarrier T.components i).Carrier =>
+      (DifferentialGeometry.Topology.componentCarrier T.cutCarrier T.components i).model.IsBoundaryPoint x)
         e).mpr ((T.pieceBoundaryTori i).boundary_zero r _)
   disjoint r r' h := by
     have hj : port.symm ((Fintype.equivFin _).symm r) ≠
@@ -1075,7 +1029,7 @@ theorem trivBoundaryTori_image :
   exact (ψ _).surjective.range_comp _
 
 def trivPresentation :
-    TorusPresentation (GC.Topology.componentCarrier T.cutCarrier T.components i) :=
+    TorusPresentation (DifferentialGeometry.Topology.componentCarrier T.cutCarrier T.components i) :=
   { T.ofPiece i with
     external := T.trivBoundaryTori i B port ψ Θ h₀
     cutExternal := T.trivBoundaryTori i B port ψ Θ h₀
@@ -1123,7 +1077,7 @@ def trivPiece : ProductFibredPiece (T.trivPresentation i B port ψ Θ h₀) ⟨0
 
 include B port ψ Θ h₀ in
 def trivElementary (hk : k ∈ ({1, 2, 3} : Finset ℕ)) :
-    ElementaryPresentation (GC.Topology.componentCarrier T.cutCarrier T.components i) where
+    ElementaryPresentation (DifferentialGeometry.Topology.componentCarrier T.cutCarrier T.components i) where
   toTorus := T.trivPresentation i B port ψ Θ h₀
   kind _ := k
   kind_mem _ := hk
@@ -1134,7 +1088,7 @@ def trivElementary (hk : k ∈ ({1, 2, 3} : Finset ℕ)) :
 
 include B port ψ Θ h₀ in
 theorem exists_germ_elementary (hk : k ∈ ({1, 2, 3} : Finset ℕ)) :
-    ∃ E : ElementaryPresentation (GC.Topology.componentCarrier T.cutCarrier T.components i),
+    ∃ E : ElementaryPresentation (DifferentialGeometry.Topology.componentCarrier T.cutCarrier T.components i),
       ∃ h : E.toTorus.externalCount = (T.ofPiece i).externalCount,
         ∃ ψ : Fin (T.ofPiece i).externalCount → (Torus ≃ₘ⟮torusModel, torusModel⟯ Torus),
           ∃ δ > (0 : ℝ), ∀ j p, p ∈ halfCollarSource → p.2.val 0 < δ →
@@ -1171,7 +1125,7 @@ theorem exists_shrink_elementary_piece (h₁ : ∀ j (t : Torus),
       T.pieceCollar i (port j) (t, halfZero) = Θ (B.collar j (t.1, halfZero), t.2))
     (hk : k ∈ ({1, 2, 3} : Finset ℕ)) :
     ∃ δ, ∃ hδ : 0 < δ, ∃ hδ1 : δ ≤ 1,
-      ∃ E : ElementaryPresentation (GC.Topology.componentCarrier (T.shrink hδ hδ1).cutCarrier
+      ∃ E : ElementaryPresentation (DifferentialGeometry.Topology.componentCarrier (T.shrink hδ hδ1).cutCarrier
         (T.shrink hδ hδ1).components i),
       ∃ h : E.toTorus.externalCount = ((T.shrink hδ hδ1).ofPiece i).externalCount,
         ∃ ψ : Fin ((T.shrink hδ hδ1).ofPiece i).externalCount →
@@ -1184,7 +1138,7 @@ theorem exists_shrink_elementary_piece (h₁ : ∀ j (t : Torus),
   have hδ1 : min δ 1 ≤ 1 := min_le_right _ _
   let P := T.shrinkPiece i B port Θ' hδ' hδ1
     fun j p hp hlt => hΘ' j p hp (lt_of_lt_of_le hlt (min_le_left _ _))
-  let E : ElementaryPresentation (GC.Topology.componentCarrier (T.shrink hδ' hδ1).cutCarrier
+  let E : ElementaryPresentation (DifferentialGeometry.Topology.componentCarrier (T.shrink hδ' hδ1).cutCarrier
       (T.shrink hδ' hδ1).components i) :=
     { toTorus := (T.shrink hδ' hδ1).ofPiece i
       kind := fun _ => k
@@ -1231,7 +1185,7 @@ def reparam (T : TorusPresentation W) (ψ : T.Side → (Torus ≃ₘ⟮torusMode
   seam_positive k t s hs h1 := by
     change T.seam k (ψ (.inl k) t, s) = T.reconstruction (T.pairing.quotientMap
       (T.pairing.rightCollar k (ψ (.inr (.inl k)) ((ψ (.inr (.inl k))).symm
-        (T.pairing.matching k (ψ (.inl k) t))), halfPoint s hs)))
+        (T.pairing.matching k (ψ (.inl k) t))), halfSpacePoint s hs)))
     rw [Diffeomorph.apply_symm_apply]
     exact T.seam_positive k _ s hs h1
   seam_negative k t s hs h1 := T.seam_negative k (ψ (.inl k) t) s hs h1
@@ -1738,4 +1692,4 @@ theorem contractionRecollar : ContractionRecollar.{u} :=
   fun _ E S hext hk hconn k hk3 hcard B he =>
     exists_elementary_contract_of_diffeomorph E S hext hk hconn k hk3 hcard B he
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

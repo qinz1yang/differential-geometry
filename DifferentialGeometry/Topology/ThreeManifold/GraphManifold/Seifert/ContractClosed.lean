@@ -1,22 +1,15 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveAbsorb
 import DifferentialGeometry.Topology.Manifold.ConnectedInterior
 
-/-!
-# Seam connectivity and closed contraction
-
-The seam graph discharges the connectivity condition of contraction. Piece interiors are
-connected and dense in the pieces, including their external boundary points.
--/
-
 set_option autoImplicit false
 
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert.TorusPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.TorusPresentation
 
 variable {W : CompactCarrier.{u}} (T : TorusPresentation W)
   (S : Finset (Fin T.components.count))
@@ -142,4 +135,4 @@ theorem contractOfSeamConnected_pairing_count (h0 : T.externalCount = 0)
   T.contract_pairing_count S (T.hext_of_externalCount_eq_zero S h0)
     (T.kind_eq_withBoundary_of_pairing_count_pos hp) (T.isConnected_of_seamConnected S hS)
 
-end GC.Seifert.TorusPresentation
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.TorusPresentation

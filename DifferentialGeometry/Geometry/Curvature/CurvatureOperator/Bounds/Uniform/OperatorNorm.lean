@@ -6,13 +6,12 @@ import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.ChartGeometry.G
 import DifferentialGeometry.Analysis.Integration.Measure.Chart.Localization
 import Mathlib.Algebra.Order.Chebyshev
 import Mathlib.Topology.Order.Compact
+
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
-
 noncomputable section
-
 
 open Bundle Manifold Set Filter
 open scoped Manifold Topology ContDiff BigOperators Matrix
@@ -31,7 +30,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
-
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
     [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 private lemma metric_inner_self_nonneg
@@ -40,7 +38,6 @@ private lemma metric_inner_self_nonneg
   rcases eq_or_ne v 0 with hv0 | hv0
   · rw [hv0]; simp
   · exact (g.pos x v hv0).le
-
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] in
 private lemma pouTsupport_subset_goodSet (α : M) :
@@ -109,7 +106,6 @@ private lemma gInner_self_eq_chartGram_quadForm
       = g.inner x (∑ i, c i • DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x)
           (∑ j, c j • DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j x) := by rw [← hv]
     _ = _ := hgi
-
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in

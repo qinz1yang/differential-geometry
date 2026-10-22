@@ -8,7 +8,7 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.Tensor0SBundle
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 
 universe u
 
@@ -73,4 +73,4 @@ theorem one_div_le_endpoint_sub_of_initial_curvature_bound
     ⟨le_rfl, G.lt⟩ hbound
   simpa only [curvatureDoublingSpan, hcost] using h
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab

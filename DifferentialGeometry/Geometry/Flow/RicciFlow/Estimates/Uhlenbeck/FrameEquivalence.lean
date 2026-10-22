@@ -2,7 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.ClosedIn
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle Set
 open DifferentialGeometry.Geometry.Curvature
@@ -152,4 +152,4 @@ theorem exists_uhlenbeck_isometry_eq_endomorphism_on_Icc
     rw [hUapp t ht, hUapp t ht]
     exact endomorphism_isometry_of_gram S basisAt ι (hgram t ht) x v w
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

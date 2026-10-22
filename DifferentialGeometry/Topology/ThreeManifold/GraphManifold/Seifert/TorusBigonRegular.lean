@@ -4,17 +4,6 @@ import Mathlib.Geometry.Manifold.Instances.Sphere
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 import Mathlib.Analysis.Real.Pi.Bounds
 
-/-!
-# Regular values of smooth circle maps
-
-For a smooth map `f : Circle → Circle`, regular values are dense, and the fibre over a regular
-value is finite. The circle has no global real angle coordinate, so the density statement goes
-through the imaginary part after a rotation of the target: a value whose imaginary part is a
-regular value of `im ∘ f` is a regular value of `f`, by the chain rule. Finiteness: a nonzero
-derivative between one-dimensional spaces is bijective, so `f` is injective near each point of
-the fibre, and a closed discrete subset of the compact circle is finite.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -22,7 +11,7 @@ noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 attribute [local instance] finrank_real_complex_fact'
 
@@ -140,4 +129,4 @@ theorem circle_exists_regular_mem {f : Circle → Circle} (hf : ContMDiff (𝓡 
     rw [hz, ← Circle.exp_add, show -θp + (θp + θ) = θ by ring, Circle.coe_exp]
     rw [Complex.exp_ofReal_mul_I_im, hθdef, Real.sin_arcsin hr1.1 hr1.2]
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

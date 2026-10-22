@@ -133,7 +133,6 @@ theorem recentered_tame_estimate
             (-(d (D (J h + J u)) - d (D (J h + J v))))‖ ≤ _)
     _ ≤ _ := by linarith only [hprincipal, hshift, hreaction, hcorrection]
 
-
 variable {𝕜 T A X Y Z : Type*} [NontriviallyNormedField 𝕜]
   [SeminormedAddCommGroup A] [NormedSpace 𝕜 A]
   [SeminormedAddCommGroup X] [NormedSpace 𝕜 X]

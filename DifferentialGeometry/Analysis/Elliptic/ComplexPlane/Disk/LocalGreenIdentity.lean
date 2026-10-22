@@ -2,15 +2,12 @@ import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Disk.GreenIdentity
 import DifferentialGeometry.Analysis.Calculus.SmoothExtension.Ball
 import Mathlib.Analysis.Normed.Module.Ball.Pointwise
 
-
-
 noncomputable section
 
 open Set MeasureTheory Filter
 open scoped Topology ContDiff
 
 namespace DifferentialGeometry.Analysis
-
 
 theorem contDiffOn_complexDivergence {F G : ℂ → ℝ} {s : Set ℂ}
     (hs : IsOpen s) (hF : ContDiffOn ℝ ∞ F s) (hG : ContDiffOn ℝ ∞ G s) :
@@ -20,8 +17,6 @@ theorem contDiffOn_complexDivergence {F G : ℂ → ℝ} {s : Set ℂ}
   have hGz := (hG z hz).contDiffAt (hs.mem_nhds hz)
   exact (((hFz.fderiv_right (m := ∞) (by simp)).clm_apply contDiffAt_const).add
     ((hGz.fderiv_right (m := ∞) (by simp)).clm_apply contDiffAt_const)).contDiffWithinAt
-
-
 
 theorem exists_contDiff_eq_near_closedBall_of_open
     {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
@@ -33,9 +28,6 @@ theorem exists_contDiff_eq_near_closedBall_of_open
   rw [cthickening_closedBall hδ.le hR] at hδs
   exact exists_contDiff_compactSupport_eq_near_closedBall hR (by linarith : R < δ + R)
     (hf.mono (Metric.ball_subset_closedBall.trans hδs))
-
-
-
 
 theorem integral_complexDivergence_closedBall_of_open {F G : ℂ → ℝ} {s : Set ℂ}
     (hs : IsOpen s) (hF : ContDiffOn ℝ ∞ F s) (hG : ContDiffOn ℝ ∞ G s)

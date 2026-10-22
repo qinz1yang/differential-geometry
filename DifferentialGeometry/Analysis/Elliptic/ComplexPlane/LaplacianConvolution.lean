@@ -1,16 +1,12 @@
 import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.GreenIdentity
 import DifferentialGeometry.Analysis.Integration.Convolution.Laplacian
 
-
-
 noncomputable section
 
 open Set MeasureTheory InnerProductSpace
 open scoped Topology ContDiff Convolution
 
 namespace DifferentialGeometry.Analysis
-
-
 
 theorem fderiv_convolution_smooth_right_apply {k f : ℂ → ℝ}
     (hk : LocallyIntegrable k volume) (hc : HasCompactSupport f)
@@ -20,8 +16,6 @@ theorem fderiv_convolution_smooth_right_apply {k f : ℂ → ℝ}
   rw [(hc.hasFDerivAt_convolution_right (ContinuousLinearMap.mul ℝ ℝ) hk hf z).fderiv]
   exact convolution_precompR_apply _ hk (hc.fderiv ℝ)
     (hf.continuous_fderiv (by norm_num)) z v
-
-
 
 theorem laplacian_convolution_smooth_right {k f : ℂ → ℝ}
     (hk : LocallyIntegrable k volume) (hc : HasCompactSupport f)

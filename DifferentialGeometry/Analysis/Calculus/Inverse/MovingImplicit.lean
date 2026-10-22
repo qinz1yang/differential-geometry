@@ -399,7 +399,6 @@ def implicitRootDomain
     Set ((P × X) →L[Real] Y) :=
   {A | (A.comp (ContinuousLinearMap.inr Real P X)).IsInvertible}
 
-
 theorem isOpen_rootDerivDom
     {P X Y : Type*}
     [NormedAddCommGroup P] [NormedSpace Real P]
@@ -523,7 +522,6 @@ structure CompactRootTube
 
 namespace CompactRootTube
 
-
 def closedTube
     {P X Y : Type*}
     [NormedAddCommGroup P] [NormedSpace Real P]
@@ -575,7 +573,6 @@ theorem closedTube_compact
     exact continuousOn_fst.prodMk
       ((hPhi.comp continuousOn_fst (fun q hq => hq.1)).add continuousOn_snd)
   exact (T.isCompact_closure_parameterDomain.prod (isCompact_closedBall 0 r)).image_of_continuousOn hmap
-
 
 theorem closedTube_subset
     {P X Y : Type*}
@@ -636,7 +633,6 @@ theorem exists_domain_buffer
         exact T.limit_unique p hp x (hx.trans hrle) hroot
       limit_root_deriv_inv := T.limit_root_deriv_inv }
   exact ⟨D', T', hD'compact, hD'D, rfl, rfl⟩
-
 
 def closedAnnulus
     {P X Y : Type*}
@@ -1339,7 +1335,6 @@ theorem root_fderiv_eq
   rw [heq.fderiv_eq]
   simpa only [psi, implicitRootDeriv] using
     (cdf.hasStrictFDerivAt_implicitFunction htop hinv).hasFDerivAt.fderiv
-
 
 theorem limit_fderiv_eq
     {P X Y : Type*}

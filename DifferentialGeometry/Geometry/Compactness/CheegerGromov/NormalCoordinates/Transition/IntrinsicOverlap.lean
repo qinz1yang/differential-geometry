@@ -296,5 +296,4 @@ theorem exists_subseq_eventually_edist_lt_or_ge
 
 end EMetric
 
-
 end

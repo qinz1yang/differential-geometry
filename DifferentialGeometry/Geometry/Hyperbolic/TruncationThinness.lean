@@ -10,7 +10,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Set Filter Manifold MeasureTheory GC.Endpoint
+open Set Filter Manifold MeasureTheory DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.Geometry.Hyperbolic.HyperbolicTruncation
@@ -69,7 +69,7 @@ theorem exists_log_radius_volume_superlevel_subset_ball_of_radius_pos
   let V : ℝ≥0∞ := μ univ
   have hV : V ≠ ⊤ := H.finite_volume.ne
   have harea (i : Fin Tr.count) :
-      Integral.Measure.riemannianVolumeMeasure torusModel Torus
+      Integral.Measure.riemannianVolumeMeasure torusModel Topology.Torus
         (Tr.cusp i).torusMetric univ ≤ V := by
     have htail := Tr.volume_image_cusp_tail i (by norm_num : (0 : ℝ) ≤ 0)
     simp only [neg_zero, Real.exp_zero, ENNReal.ofReal_one, mul_one] at htail

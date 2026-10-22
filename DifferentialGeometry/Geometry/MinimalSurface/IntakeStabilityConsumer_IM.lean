@@ -12,9 +12,6 @@ namespace DifferentialGeometry.Geometry.MinimalSurface
 variable {M : Type*} [TopologicalSpace M]
   [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [IsManifold (𝓡 3) ∞ M]
 
-/-- Consumer of the IMS03 stability kernel: along an ambient flow of diffeomorphisms that is the
-identity outside the interior of the exterior and fixes the attaining disk at `t₀`, the actual
-area has vanishing first derivative and nonnegative second derivative at `t₀`. -/
 theorem area_derivative_tests_along_diffeo_flow_IM
     (g : SmoothRiemannianMetric (𝓡 3) M) {W : Set M} {γ : freeLoop M}
     {u : C(closedDisk, M)} (hu : isExteriorSpanningDisk W γ u)

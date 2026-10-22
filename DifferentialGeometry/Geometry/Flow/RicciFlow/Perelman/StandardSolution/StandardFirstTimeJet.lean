@@ -9,12 +9,12 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter Function Bundle Manifold DifferentialGeometry
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.RicciFlow
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Operator
 open scoped Manifold ContDiff Topology BigOperators ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 
@@ -210,6 +210,6 @@ theorem standard_closed_source_first_time_jet_converges
   linarith
 
 end Maps
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end

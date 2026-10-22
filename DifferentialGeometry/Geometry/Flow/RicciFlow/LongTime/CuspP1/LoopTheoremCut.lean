@@ -9,21 +9,13 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.LoopTheoremC
 
 set_option autoImplicit false
 
-/-!
-# LT-P4: discharging the cut contract from LT-P3
-
-Given a triangulation `h₀ : |K₀| ≃ₜ M` and a surface complex `L` for the tori (LT-R2), LT-P3 cuts
-`M` along the tori; here the cut manifold is identified with `W` and the boundary components with
-the individual tori.
--/
-
 noncomputable section
 open Set Topology
 open DifferentialGeometry DifferentialGeometry.Topology
 open DifferentialGeometry.Topology.PiecewiseLinear
 
-namespace GC.LongTime.CuspP1
-open GC.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime
+open DifferentialGeometry.Topology
 
 theorem cut_data_of_triangulation_LTP4 {M : Type*} [TopologicalSpace M] [T2Space M]
     {ι : Type} [Finite ι] [TopologicalSpace ι] [DiscreteTopology ι]
@@ -56,7 +48,6 @@ theorem cut_data_of_triangulation_LTP4 {M : Type*} [TopologicalSpace M] [T2Space
   letI : Finite R.faces := hRfin.to_subtype
   have hsrc : ∀ (j : ι) (z : Torus), ((j, z), (0 : ℝ)) ∈ σ.source := fun j z => by
     rw [hσ]; exact ⟨by norm_num, by norm_num⟩
-  -- the homeomorphism `R.space ≃ₜ W`
   have hsub : (W ⊆ range h₀) := fun w _ => ⟨h₀.symm w, h₀.apply_symm_apply w⟩
   let e : (h₀ ⁻¹' W) ≃ₜ W := h₀.isEmbedding.homeomorphOfSubsetRange hsub
   let f : (h₀ ⁻¹' W) ≃ₜ Subtype.val '' (h₀ ⁻¹' W) := hVe.isEmbedding.homeomorphImage _
@@ -108,4 +99,4 @@ theorem cut_data_of_triangulation_LTP4 {M : Type*} [TopologicalSpace M] [T2Space
   · rintro ⟨z, hz⟩
     exact ⟨z, by rw [← h₀.symm_apply_apply k', ← hz]⟩
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

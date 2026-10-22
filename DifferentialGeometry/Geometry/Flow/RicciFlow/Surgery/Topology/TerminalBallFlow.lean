@@ -7,7 +7,7 @@ open Set
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff Topology NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -69,4 +69,4 @@ theorem RetainedCoreHistory.exists_terminal_ball_flow
     first.castSucc i hle x hr hcompact hrange (G (H.time i.succ)) hterminal
   exact ⟨hcompact,p,hp,hrange,G,hslabs,hlast,hterminal,hsol,hRm,hcpt⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

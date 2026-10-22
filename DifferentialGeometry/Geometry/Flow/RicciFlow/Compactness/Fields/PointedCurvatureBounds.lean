@@ -5,7 +5,7 @@ import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Loc
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Filter Set
 open DifferentialGeometry.CheegerGromovCompactness
@@ -44,7 +44,6 @@ private theorem eventually_pointed_image_in_ball
   change riemannianEDistOf (X.obj (phi i)).metric (F.map i P.basepoint)
     (F.map i x) ≤ ENNReal.ofReal (2 * A) at h
   rwa [hbase] at h
-
 
 theorem exists_eventually_pointed_extension_curvature_bound
     {X : PointedFlowSeq.{u, uE, uH} (I := I)}
@@ -178,4 +177,4 @@ theorem exists_eventually_pointed_extension_uniform_equivalence
       _ = _ := by rw [← mul_assoc, inv_mul_cancel₀ hBpos.ne', one_mul]
   · nlinarith
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

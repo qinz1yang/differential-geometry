@@ -2,24 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.CircleFiberKernel
 import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.LocalToGlobal
 import DifferentialGeometry.Geometry.Comparison.Soul.SoulAngles
 
-/-!
-# LC83: the circle-fibre local model on a complete Riemannian manifold
-
-Blueprint 207A, LC83 (`prop:collapse-two-stratum-local`, A:25167–25199), at a fixed scale (apply it to
-the rescaled metric `ρ(p)⁻² g`).
-
-* `joinedIn_of_lipschitz_two`: minimizing segments from `B(p, 2)` to `p` stay in `{‖η‖ < 4}`.
-* `circleFiber_local_model` (LC83): `η : B(p, 200) → ℝ²` smooth of rank two, `2`-Lipschitz,
-  `η(p) = 0`, `η⁻¹ B(0, 100) ⊆ B(p, 102)`, `η⁻¹(0) ⊆ B(p, 2)`; then `η` on `η⁻¹ B(0, 100)` is a smooth
-  proper surjective submersion onto `B(0, 100)` with compact connected fibres, trivial over every
-  `B(0, R)`, `R < 100`, with fibre the zero fibre.
-
-Deviations from the row: the hypothesis "connected" and the dimension three are not used (for a
-three-manifold the fibre is a compact connected boundaryless manifold modelled on `Fin 1 → ℝ`); the
-identification of the fibre with `S¹` waits for the classification of compact connected 1-manifolds
-(lane W4-FCb); triviality is proved over every `B(0, R)`, `R < 100` (the row's "in particular").
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -46,8 +28,6 @@ variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
-/-- On a complete Riemannian manifold, a `2`-Lipschitz map vanishing at `p` joins every point of
-`B(p, 2)` to `p` inside `{‖η‖ < 4}` along a minimizing segment. -/
 theorem joinedIn_of_lipschitz_two (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm g)
     {p : M} {η : M → ℝ²} (hlip : LipschitzOnWith 2 η (ball p 200)) (hp : η p = 0)
     {x : M} (hx : x ∈ ball p 2) :
@@ -77,12 +57,6 @@ theorem joinedIn_of_lipschitz_two (g : SmoothRiemannianMetric I M) (hEnorm : IsM
   push_cast at h
   linarith
 
-/-- **LC83** (the circle-fibre local model), on a complete Riemannian manifold. Let
-`η : B(p, 200) → ℝ²` be smooth with surjective differential, `2`-Lipschitz, `η(p) = 0`, with
-`η⁻¹ B(0, 100) ⊆ B(p, 102)` and `η⁻¹(0) ⊆ B(p, 2)`. Then `η : η⁻¹ B(0, 100) → B(0, 100)` is a smooth
-proper surjective submersion with compact connected fibres, trivial over every `B(0, R)`, `R < 100`,
-with fibre the zero fibre. For a three-manifold that fibre is a compact connected boundaryless
-manifold modelled on `Fin 1 → ℝ`. -/
 theorem circleFiber_local_model (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm g)
     {p : M} {η : M → ℝ²} (hη : ContMDiffOn I 𝓘(ℝ, ℝ²) ∞ η (ball p 200))
     (hrank : ∀ x ∈ ball p 200, Surjective (mfderiv I 𝓘(ℝ, ℝ²) η x))

@@ -1,9 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HLift_S86
 
-/-!
-# CH12-S86 G1: radial path lifting `hlift_S86`
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -13,13 +9,12 @@ open DifferentialGeometry.CheegerGromovCompactness TopologicalSpace
 open DifferentialGeometry.Topology.Manifold Bundle
 open scoped Manifold ContDiff Topology
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-/-- **Radial path lifting** (`[T2Space N]` is essential, see `[FROZEN v2] CH12-S76`). -/
 theorem hlift_S86 (H H' : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
     [TopologicalSpace N] [T2Space N] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N]
     [IsManifold (𝓡 3) ∞ N]
@@ -87,7 +82,6 @@ theorem hlift_S86 (H H' : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
       (mfderiv (𝓡 3) (𝓡 3) (fun z : B' => φ z) x v)
     rw [e]
     exact h1
-  -- radial path
   have hpd : Manifold.riemannianEDist (𝓡 3) H.basepoint p < ENNReal.ofReal R := hp
   obtain ⟨γ0, hγ00, hγ01, hγ0, hlen⟩ := Manifold.exists_lt_of_riemannianEDist_lt hpd
   have hγB : ∀ s ∈ Icc (0 : ℝ) 1, γ0 s ∈ B := by
@@ -189,4 +183,4 @@ theorem hlift_S86 (H H' : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
   rw [hγ01] at h1
   exact h1
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

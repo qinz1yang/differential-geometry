@@ -5,7 +5,7 @@ noncomputable section
 open Set Filter
 open scoped Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+namespace DifferentialGeometry.RicciFlow.Extinction.Families
 
 private theorem mul_mem_Icc {r H t : ℝ} (hr : 0 < r) (ht : t ∈ Icc 0 (H / r)) :
     r * t ∈ Icc 0 H := by
@@ -66,4 +66,4 @@ theorem scalarComparison_initial_bound_rescale {W : ℝ → ℝ} {A r : ℝ}
   simpa only [mul_zero, div_eq_mul_inv, mul_comm] using
     mul_le_mul_of_nonneg_left hA (inv_pos.mpr hr).le
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+end DifferentialGeometry.RicciFlow.Extinction.Families

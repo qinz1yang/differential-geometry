@@ -10,12 +10,12 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter Bundle Manifold DifferentialGeometry
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 
@@ -232,6 +232,6 @@ theorem standard_closed_source_first_time_jet_converges_on_compacts
   exact hstrict
 
 end Maps
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end

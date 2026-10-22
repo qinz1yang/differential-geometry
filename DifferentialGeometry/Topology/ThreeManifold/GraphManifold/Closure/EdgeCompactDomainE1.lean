@@ -1,25 +1,13 @@
 import DifferentialGeometry.Geometry.Collapse.EdgeDisk.CompactDomain
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.EdgeFibreDiskE0
 
-/-!
-# Consumer of E1: the rows' `EdgeBundle` base fields from E0's whole disks
-
-Draft 74, D74-11 / §3.4: `EdgeBundle.cbase` = the actual `C₂`, `cbase_compact` = FDC02's compact
-base, `cbase_domain` = EDP05's descended face function `b`, `db ≠ 0`, locally `C₂ = {b ≥ 0}`
-(`FC39P0Base.lean`). `edgeBundle_cbase_of_wholeDisks_EFC` takes the `fibre_disk` clause in the
-rows' exact form (E0's output, `fibreDisk_of_wholeDisk_trace_EFC`), the face condition, FDC02's
-compactness and EDP05's descent, on a compact carrier with a one-dimensional base (model `𝓡 1`),
-and returns `cbase_compact`, `cbase_domain` for `cbase = proj(M₂ ∩ {height ≤ level})` and the
-identity `M₂ ∩ {height ≤ level} = proj⁻¹(cbase) ∩ {height ≤ level}` (`EdgeBundle.edgePiece`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Filter Manifold
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Topology GC.Endpoint
+open DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 
 namespace DifferentialGeometry.Geometry.Collapse.EdgeDisk
 
@@ -28,11 +16,6 @@ attribute [local instance] closedCellChartedSpaceSucc closedCellIsManifold
 
 universe u
 
-/-- **E0 ⇒ E1 on the rows' interface**: on a compact carrier, a smooth projection
-`proj : source → Base` to a one-dimensional base whose whole fibres below `level` are smooth disks
-(`EdgeBundle.fibre_disk`), with the face condition, a compact edge piece (FDC02) and EDP05's descent
-at every frontier point of `cbase = proj(M₂ ∩ {height ≤ level})`, satisfies `cbase_compact`,
-`cbase_domain` and the `edgePiece` identity. -/
 theorem edgeBundle_cbase_of_wholeDisks_EFC (W : CompactCarrier.{u}) {Base : Type*}
     [TopologicalSpace Base] [ChartedSpace (EuclideanSpace ℝ (Fin 1)) Base]
     (source : TopologicalSpace.Opens W.Carrier) (proj : source → Base)

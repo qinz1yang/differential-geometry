@@ -1,13 +1,13 @@
 import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.MetricPerturbationPath.Basic
 import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.ConnectionDifference.CovariantDerivative
 import DifferentialGeometry.Geometry.Metric.DeTurck.Coordinates.Formula
+
 open DifferentialGeometry.Tensor.Multilinear
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 
 noncomputable section
-
 
 open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff BigOperators InnerProductSpace
@@ -17,11 +17,10 @@ namespace Analysis
 namespace Parabolic
 namespace TensorSpectral
 
-
 open DifferentialGeometry.Integral.DivergenceTheorem
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.DeTurck.RicciLinearization
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -156,7 +155,7 @@ private theorem conn_pair_joint
     exact hx
   rw [connectionDifferenceFib_apply_eval]
   simp only [Matrix.cons_val_zero, Matrix.cons_val_one]
-  rw [DifferentialGeometry.PDE.DeTurck.connectionDifference_chartBasis_pair_eq_sum
+  rw [DifferentialGeometry.RicciFlow.DeTurck.connectionDifference_chartBasis_pair_eq_sum
     (I := I) (g_fam p.2) q α hxgood j k]
   set φ : TangentSpace I p.1 →L[ℝ] ℝ :=
     continuousMultilinearCurryFin1 ℝ (TangentSpace I p.1) ℝ

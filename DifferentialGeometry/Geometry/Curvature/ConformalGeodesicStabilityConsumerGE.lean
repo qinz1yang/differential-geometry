@@ -1,19 +1,6 @@
 import DifferentialGeometry.Geometry.Curvature.ConformalGeodesicStabilityGE
 import DifferentialGeometry.Analysis.ODE.StabilityRadiusIF
 
-/-!
-# IMS05′ (5) ⇒ (6) 的串联 consumer（S-W-GEO G1）
-
-`weighted_stability_of_second_variation_GE`（本车道）给出 O-IFACE G3
-`mul_sq_le_of_weighted_stability_IF` 的 `hstab` 输入；这里把两边串起来：
-共形度量 `ĝ = u² g_Σ` 的 `g_Σ` 弧长参数化测地线 `c : [0, L]`（`L ≥ r`），第二变分非负（指标形式，显式假设 `hd`），
-`q ≥ σ/2`、`μ ≥ 0` ⇒ `r ≤ 2π √(2/(3σ))`（蓝图 IMS05 的结论）。
-
-整体光滑 / 正性假设（`u`、`lam` 在全平面 `C²` 且为正）只是为了让 `v = log u ∘ c` 在 `ℝ` 上整体可导（O-IFACE G3
-的 `hv : ∀ s, HasDerivAt v (v' s) s`）；若 `u` 只在 `Ω` 上有定义，先把 `v`、`Q` 延拓（积分只看 `[0, L]`），
-定理 `weighted_stability_of_second_variation_GE` 本身只要求 `[0, L]` 上的等式。
--/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -45,7 +32,6 @@ theorem radius_le_of_second_variation_GE
   have hcc : Continuous c := hc.continuous
   have hcdiff : ∀ s, HasDerivAt c (deriv c s) s := fun s =>
     ((hc.differentiable (by norm_num)) s).hasDerivAt
-  -- `v = log u ∘ c`，`v' = d(log u)(c′)`
   have hv : ∀ s, HasDerivAt (fun s => Real.log (u (c s)))
       (fderiv ℝ (fun p => Real.log (u p)) (c s) (deriv c s)) s := fun s =>
     ((hlogu.differentiable (by norm_num)) (c s)).hasFDerivAt.comp_hasDerivAt s (hcdiff s)

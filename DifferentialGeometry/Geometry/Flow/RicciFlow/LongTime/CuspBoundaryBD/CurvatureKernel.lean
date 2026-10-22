@@ -9,7 +9,7 @@ open DifferentialGeometry DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff
-namespace GC.LongTime
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
@@ -25,7 +25,6 @@ theorem riemannianCurveSpeed_scaleMetric_BD (c : ℝ) (hc : 0 < c)
     riemannianCurveSpeed (scaleMetric c hc g) γ t = Real.sqrt c * riemannianCurveSpeed g γ t :=
   sqrt_scaleMetric_inner_BD c hc g _ _
 
-/-- 度量乘常数 `c`：曲率向量乘 `c⁻¹`（弧长缩放 `√c`，曲率缩放 `c^{-1/2}` 的向量版本）。 -/
 theorem riemannianCurveCurvature_scaleMetric_BD [FiniteDimensional ℝ E] (c : ℝ) (hc : 0 < c)
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (γ : ℝ → M) (t : ℝ) :
     riemannianCurveCurvature (scaleMetric c hc g) γ t = c⁻¹ • riemannianCurveCurvature g γ t := by
@@ -44,7 +43,6 @@ theorem riemannianCurveCurvature_scaleMetric_BD [FiniteDimensional ℝ E] (c : �
     rw [mul_inv, mul_comm (Real.sqrt c)⁻¹, mul_assoc, ← mul_inv, h2, mul_comm]
   rw [h3]
 
-/-- 曲率向量的 `g`-范数随度量缩放：`|κ_{c g}|_{c g} = c^{-1/2} |κ_g|_g`。 -/
 theorem sqrt_curvature_scaleMetric_BD [FiniteDimensional ℝ E] (c : ℝ) (hc : 0 < c)
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (γ : ℝ → M) (t : ℝ) :
     Real.sqrt ((scaleMetric c hc g).inner (γ t) (riemannianCurveCurvature (scaleMetric c hc g) γ t)
@@ -64,7 +62,6 @@ theorem sqrt_curvature_scaleMetric_BD [FiniteDimensional ℝ E] (c : ℝ) (hc : 
     nlinarith [this]
   rw [← mul_assoc, h2]
 
-/-- **曲率向量范数 ≤ 加速度范数 / 速度²**（`κ ⟂ γ'`，`⟨κ, N⟩ = ⟨Dγ', N⟩/σ²`，取 `N = κ`）。 -/
 theorem sqrt_curvature_le_acceleration_BD [FiniteDimensional ℝ E]
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {γ : ℝ → M}
     (hγ : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, E) ∞ γ)
@@ -113,10 +110,6 @@ theorem sqrt_curvature_le_acceleration_BD [FiniteDimensional ℝ E]
       exact Real.sqrt_le_sqrt (by nlinarith [hkey])
     exact h3
 
-/-- **曲率扰动 kernel（显式参数形式）**：`g` 为参考度量，`ĝ` 为被估计度量，二者都是 `M` 上的光滑度量。
-若 `ĝ ≤ Λ g`（`γ t` 处），`ĝ → g` 的 connection difference 有界 `A`，`|γ'|_g ≤ V`，
-`|D^g γ'|_g ≤ W`，则 `|κ_ĝ(γ)|_ĝ ≤ √Λ (W + A V²) / σ̂²`（`σ̂ = ĝ`-speed）。
-证明：`sqrt_curvature_le_acceleration_BD` + `covDerivAlong_norm_le_of_connection_bound`。 -/
 theorem sqrt_curvature_perturbation_BD [FiniteDimensional ℝ E] [T2Space M]
     [BoundarylessManifold 𝓘(ℝ, E) M] (g ĝ : SmoothRiemannianMetric 𝓘(ℝ, E) M) {γ : ℝ → M}
     (hγ : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, E) ∞ γ)
@@ -143,8 +136,6 @@ theorem sqrt_curvature_perturbation_BD [FiniteDimensional ℝ E] [T2Space M]
   have hs := riemannianCurveSpeed_pos ĝ (hi t)
   exact div_le_div_of_nonneg_right hacc (pow_pos hs 2).le
 
-/-- **consumer（缩放 + 扰动）**：`g(t) = c · ĝ` 的曲率向量范数 `≤ c^{-1/2} · √Λ (W + A V²) / σ̂²`
-（`σ̂` 为 `ĝ`-speed）。IMS04 里 `c = t`、`ĝ = t⁻¹ f_t^* g(t)`。 -/
 theorem sqrt_curvature_scaled_perturbation_BD [FiniteDimensional ℝ E] [T2Space M]
     [BoundarylessManifold 𝓘(ℝ, E) M] (c : ℝ) (hc : 0 < c) (g ĝ : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {γ : ℝ → M} (hγ : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, E) ∞ γ)
@@ -170,4 +161,4 @@ theorem sqrt_curvature_scaled_perturbation_BD [FiniteDimensional ℝ E] [T2Space
     (sqrt_curvature_perturbation_BD g ĝ hγ hi t hΛ hA hmetric hconnection hvelocity hderivative)
     (inv_nonneg.mpr (Real.sqrt_nonneg _))
 
-end GC.LongTime
+end DifferentialGeometry.RicciFlow.LongTime

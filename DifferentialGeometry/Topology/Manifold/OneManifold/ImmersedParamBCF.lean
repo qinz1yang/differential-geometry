@@ -3,19 +3,6 @@ import Mathlib.Geometry.Manifold.LocalDiffeomorph
 import DifferentialGeometry.Topology.Manifold.AddCircle.Circle
 import DifferentialGeometry.Topology.Manifold.AddCircle.SmoothEmbedding
 
-/-!
-# Arcs and loops from diffeomorphisms of `[0, 1]` and of the circle (lane B-BCF134; `K₃` kernel)
-
-For a smooth manifold `M` modelled on `EuclideanHalfSpace 1` and a smooth injective map `ι : M → H`
-into a normed space with injective differential (an injective immersion):
-
-* `arc_*_BCF`: for a diffeomorphism `ψ : [0, 1] ≃ M`, `t ↦ ι (ψ (projIcc 0 1 t))` is smooth on
-  `[0, 1]`, injective there, with nonzero derivative within `[0, 1]`;
-* `loop_*_BCF`: for a diffeomorphism `ψ : Circle ≃ M`, `t ↦ ι (ψ (exp (2πit)))` (through
-  `AddCircle.diffeomorphCircle`) is smooth, `1`-periodic, injective on `[0, 1)`, with nonzero
-  derivative everywhere.
--/
-
 set_option autoImplicit false
 
 open Set Function Filter Topology
@@ -32,14 +19,12 @@ section Arc
 
 variable (ι : M → H) (ψ : Icc (0 : ℝ) 1 ≃ₘ⟮𝓡∂ 1, 𝓡∂ 1⟯ M)
 
-/-- The arc `t ↦ ι (ψ (projIcc 0 1 t))` is smooth on `[0, 1]`. -/
 theorem arc_contDiffOn_BCF (hι : ContMDiff (𝓡∂ 1) 𝓘(ℝ, H) ∞ ι) :
     ContDiffOn ℝ ∞ (fun t => ι (ψ (projIcc 0 1 zero_le_one t))) (Icc 0 1) := by
   have hg : ContMDiff (𝓡∂ 1) 𝓘(ℝ, H) ∞ (ι ∘ ψ) := hι.comp ψ.contMDiff
   exact contMDiffOn_iff_contDiffOn.mp (contMDiffOn_comp_projIcc_iff.mpr hg)
 
 omit [NormedAddCommGroup H] [NormedSpace ℝ H] in
-/-- The arc is injective on `[0, 1]`. -/
 theorem arc_injOn_BCF (hinj : Injective ι) :
     InjOn (fun t => ι (ψ (projIcc 0 1 zero_le_one t))) (Icc 0 1) := by
   intro s hs t ht hst
@@ -47,7 +32,6 @@ theorem arc_injOn_BCF (hinj : Injective ι) :
   rw [projIcc_of_mem _ hs, projIcc_of_mem _ ht] at h
   exact congrArg Subtype.val h
 
-/-- The arc has nonzero derivative within `[0, 1]` at every point of `[0, 1]`. -/
 theorem arc_derivWithin_ne_zero_BCF
     (hι : ContMDiff (𝓡∂ 1) 𝓘(ℝ, H) ∞ ι) (hd : ∀ x, Injective (mfderiv (𝓡∂ 1) 𝓘(ℝ, H) ι x))
     {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) :
@@ -80,7 +64,6 @@ section Loop
 
 variable (ι : M → H) (ψ : Circle ≃ₘ⟮𝓡 1, 𝓡∂ 1⟯ M)
 
-/-- The loop `t ↦ ι (ψ (exp (2πit)))`. -/
 theorem loop_contDiff_BCF (hι : ContMDiff (𝓡∂ 1) 𝓘(ℝ, H) ∞ ι) :
     ContDiff ℝ ∞ (fun t : ℝ => ι (ψ (AddCircle.diffeomorphCircle (t : AddCircle (1 : ℝ))))) := by
   have hf : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, H) ∞ (ι ∘ ψ ∘ AddCircle.diffeomorphCircle) :=
@@ -88,14 +71,12 @@ theorem loop_contDiff_BCF (hι : ContMDiff (𝓡∂ 1) 𝓘(ℝ, H) ∞ ι) :
   exact contMDiff_iff_contDiff.mp (hf.comp AddCircle.contMDiff_coe)
 
 omit [NormedAddCommGroup H] [NormedSpace ℝ H] in
-/-- The loop is `1`-periodic. -/
 theorem loop_periodic_BCF :
     Periodic (fun t : ℝ => ι (ψ (AddCircle.diffeomorphCircle (t : AddCircle (1 : ℝ))))) 1 := by
   intro t
   simp only [AddCircle.coe_add_period]
 
 omit [NormedAddCommGroup H] [NormedSpace ℝ H] in
-/-- The loop is injective on `[0, 1)`. -/
 theorem loop_injOn_BCF (hinj : Injective ι) :
     InjOn (fun t : ℝ => ι (ψ (AddCircle.diffeomorphCircle (t : AddCircle (1 : ℝ))))) (Ico 0 1) := by
   intro s hs t ht hst
@@ -104,7 +85,6 @@ theorem loop_injOn_BCF (hinj : Injective ι) :
   have ht' : t ∈ Ico (0 : ℝ) (0 + 1) := by rwa [zero_add]
   exact (AddCircle.coe_eq_coe_iff_of_mem_Ico hs' ht').mp h
 
-/-- The loop has nonzero derivative everywhere. -/
 theorem loop_deriv_ne_zero_BCF
     (hι : ContMDiff (𝓡∂ 1) 𝓘(ℝ, H) ∞ ι) (hd : ∀ x, Injective (mfderiv (𝓡∂ 1) 𝓘(ℝ, H) ι x))
     (t : ℝ) :

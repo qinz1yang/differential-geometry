@@ -2,7 +2,6 @@ import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsomet
 import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.CompactExtension
 import DifferentialGeometry.Geometry.Metric.Pullback.CovariantDerivative
 
-
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
@@ -36,7 +35,6 @@ variable {N : Type u} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ 
 section Composition
 
 open TopologicalSpace
-
 
 noncomputable def PartialDiffeomorphMetricApproximationBounds.transReverse
     {P : Type u} [TopologicalSpace P] [ChartedSpace H P] [IsManifold I ∞ P]

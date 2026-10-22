@@ -1,16 +1,6 @@
 import DifferentialGeometry.Geometry.Fibration.ManifoldBlockDerivative
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.VerticalDerivativeBridge
 
-/-!
-# Consumers of FC02 on a manifold
-
-* `norm_mvfderiv_scaleBlock_le`: the scale block `(0, ρ)` has derivative at most `Λν` once
-  `|dρ(v)| ≤ Λν`.
-* `norm_mvfderiv_scaleBlock_le_riemannian`: on a complete Riemannian manifold whose distance is the
-  Riemannian distance, a `Λ`-Lipschitz scale gives the scale block's Riemannian bound
-  `‖d(0, ρ)(v)‖ ≤ Λ √(g_x(v, v))` (the `Λ` term of FC02/CGP02 in the physical norm).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -27,8 +17,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   {W : Type*} [NormedAddCommGroup W] [InnerProductSpace ℝ W]
 
-/-- The scale block `(0, ρ)` (cutoff `1`, coordinate `0`) has derivative at most `Λν` at `v` once
-`|dρ(v)| ≤ Λν`. -/
 theorem norm_mvfderiv_scaleBlock_le {ρ : M → ℝ} {x : M} (hρ : MDifferentiableAt I 𝓘(ℝ, ℝ) ρ x)
     (hρ0 : 0 ≤ ρ x) (v : TangentSpace I x) {Λ ν : ℝ} (hl : |mvfderiv I ρ x v| ≤ Λ * ν) :
     ‖mvfderiv I (fun y => WithLp.toLp 2 ((ρ y * 1) • (0 : W), ρ y * 1)) x v‖ ≤ Λ * ν := by
@@ -56,8 +44,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [CompleteSpace M]
   {W : Type*} [NormedAddCommGroup W] [InnerProductSpace ℝ W]
 
-/-- **The scale block in the Riemannian norm**: for a `Λ`-Lipschitz scale on a complete Riemannian
-manifold (distance = Riemannian distance), `‖d(0, ρ)(v)‖ ≤ Λ √(g_x(v, v))`. -/
 theorem norm_mvfderiv_scaleBlock_le_riemannian (g : SmoothRiemannianMetric I M)
     (hmetric : ∀ a b : M, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)) {ρ : M → ℝ}
     {Λ : ℝ} (hΛ : 0 ≤ Λ) (hρL : LipschitzWith (Real.toNNReal Λ) ρ) {x : M}

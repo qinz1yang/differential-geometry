@@ -1,19 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterRowReadyRNUM
 import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterChainERNUM
 
-/-!
-# The boundary chain at the register with the three row-readiness records (lane S-REG-NUM3, G8)
-
-`exists_boundaryChainE_register_stored_RNUM` (S-REG-NUM2 G7) returns the producer's prefix `P`
-with its request witness and the late request `hrd`; the rows then need those as arguments. Here
-the SAME statement is returned with the three records of `BoundaryRegisterRowReadyRNUM` bound to
-the SAME choice: `EarlyRowReady_RNUM EW.early (100 (b_der + 1)(1 + b_cut + c_w(0)/Σ₀))` (N76-9 at
-the choice's own `c_w`, `Σ`), `RegisterRowReady_RNUM R (c 2)` (the choice's `c₂`) and, on every
-tail member, `MemberRowReady_RNUM`. This is the compiled inhabitant of the three records on the
-actual choice (the producer of the CHOICE, the early choice of the stored choice, the register of
-every standing sequence and the chain on every tail member and supply of the separated branch).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -21,8 +8,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -39,8 +26,6 @@ attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
 
 attribute [local instance] BoundaryStandingSequence_BSTD1.conn
 
-/-- **The stored-choice early choice at a CHI record with halved `eg`, with the early evidence**
-(`exists_earlyWithChoice_halved_RNUM` with `EarlyRowReady_RNUM` in place of `(P, hEP, hM)`). -/
 theorem exists_earlyWithChoice_halved_ready_RNUM (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) (eg : Fin 3 → ℝ)
     (χ : BoundaryChainThresholds_BSTD2) (hχeg : ∀ j, χ.eg j = eg j / 2) (Cρ : ℝ) :
@@ -58,16 +43,6 @@ theorem exists_earlyWithChoice_halved_ready_RNUM (K : ℕ) (hK : 10 ≤ K) (A : 
     (fun e : Fin 3 → ℝ => fun j => e j / 2) eg χ hχeg' hθ0 hθ1 hθ2 hν0 hν1 hν3 Cρ
   exact ⟨EW, hc, hχ, hea⟩
 
-/-- **The whole chain of the boundary route at the register, with the three records bound to the
-SAME choice** (`exists_boundaryChainE_register_stored_RNUM` with the records in place of
-`(P, hEP, hM)` and the late request `hrd`): for every jet order `K_j` and `c_adj > 0` there are the
-CHOICE with its validity record and a stored-choice early choice `EW` of it, whose early part is
-`EarlyRowReady_RNUM` at `C_ρ = 100 (b_der + 1)(1 + b_cut + c_w(0)/Σ₀)` of THE choice; for every
-standing sequence there are `V`, a register `R` with `RegisterRowReady_RNUM R (c 2)` and `n₀` such
-that on every member `m ≥ n₀` the member output and `MemberRowReady_RNUM` hold and EVERY supply at
-the register's numbers with the separated branch carries an enhanced chain with all slots active.
-The rows (A4 whole, BCG06, BCG07, F1, edge parent, ZSP02, FC43) follow from the chain by the
-consumers of `BoundaryRegisterRowReadyRNUM` whose hypotheses are exactly the data returned here. -/
 theorem exists_boundaryChainE_register_stored_ready_RNUM (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) (Kj : ℕ) {cadj : ℝ}
     (hcadj : 0 < cadj) :

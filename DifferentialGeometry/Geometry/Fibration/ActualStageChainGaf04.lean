@@ -2,41 +2,13 @@ import DifferentialGeometry.Geometry.Fibration.ActualStageChain
 import DifferentialGeometry.Geometry.Fibration.ActualStagePlaneFullMarkerApplications
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14ZeroTypes
 
-/-!
-# GAF04 on the chain object, as a consumer of the same-plane (FM\*) certificate
-
-Blueprint `master207B.tex`, GAF04 (`lem:fibration-actual-full-marker-contributors`, B:5896–5970);
-external review 66, disposition D66-8: "GAF04 as a consumer of `C` + a same-plane FM certificate
-(FM\* source = ChainE)". The certificate is the enhanced planes object `A` of the stage (lane
-C14-PLANES: `FirstStagePlanes_PLN`, `EdgeStagePlanes_PLN`, `SlimStagePlanes_PLN`) together with the
-two binding equations of the chain to it, `C.sel st = A.rsel x₀` and `C.plane st = A.plane` —
-exactly
-the fields `planes_st`, `x₀`, `sel_eq`, `plane_eq` of the forthcoming `Gaf02ChainE` (state-C14-GAF8,
-G7 design), so `Ĉ : Gaf02ChainE` instantiates these theorems with `C := Ĉ.toChain`. Nothing about
-the plane is assumed: (FM) is PROVED from `A`'s fields by (FM\*) (`*.full_marker`).
-
-For stage `st`, a marked chart `i` of the stage, a threshold-`7` core point `p` (edges also
-`t(p) ≤ 7Δ`), `x = π_st𝓔⁰(p)`, `b = Ξ_st⁻¹`, `r = Σ_stρ(C.sel st ·)` and GAF04's own hypothesis
-`Σ_st ≤ Ξ_st/10000`:
-
-* (FM) for EVERY selected smoothing centre `y ∈ S_st` whose closed `80br_y` support meets
-  `B(x, 8br_x)`: `v_i(y) = R_i` and `C.plane st y ≤ ker v_i`;
-* "consequently GAF03 applies with `J = v_i`, `c = R_i`": the chain's own slot map satisfies
-  `v_i(a_st z) = R_i` on the whole ball `B(x, r_x)` (slot locality, `Gaf02StageSlot.bounds`).
-
-`Gaf02Chain.gaf04_first_G47`, `gaf04_edge_G47`, `gaf04_slim_G47`; helpers
-`Gaf02Chain.eg_bounds_G47` (`0 ≤ e_j < 1/100` from the chain's CHOICE numbers),
-`marker_starProjection_orth_ker_G47`. Consumer `gaf04_final_family_slot_marker_G47` (a chain on
-`LocalChartPacketsC14Z` with its three enhanced planes).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -52,8 +24,6 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] LocalChartPackets.instMetricN LocalChartPackets.instChartedN
   LocalChartPackets.instMetricC
 
-/-- A scalar functional is unchanged by the projection onto the orthogonal complement of its
-kernel: `v((ker v)ᗮ.starProjection w) = v(w)`. -/
 theorem marker_starProjection_orth_ker_G47 {H : Type*} [NormedAddCommGroup H]
     [InnerProductSpace ℝ H] [FiniteDimensional ℝ H] (v : H →L[ℝ] ℝ) (w : H) :
     v ((LinearMap.ker (v : H →ₗ[ℝ] ℝ))ᗮ.starProjection w) = v w := by
@@ -72,7 +42,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
 
 namespace Gaf02Chain
 
-/-- The chain's CHOICE numbers give `0 ≤ e_j < 1/100` at every stage (`e_j < c_j ≤ 1/512`). -/
 theorem eg_bounds_G47 {P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
     Lmax τ γ δ εr e T V} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
     (C : Gaf02Chain P Kj Ξ Γ S eg c cw) : ∀ j, 0 ≤ eg j ∧ eg j < 1 / 100 := by
@@ -115,13 +84,6 @@ theorem eg_bounds_G47 {P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K �
     simp only [Fin.reduceFinMk, Fin.isValue]
     linarith
 
-/-- **GAF04 on the chain, circle (first) stage: `p ∈ B(c_i, 200ρ(c_i))`, `‖η_i(p)‖ ≤ 7`** (B:5896),
-as a consumer of the
-same-plane (FM\*) certificate `A` (`C.sel 0 = A.rsel x₀`, `C.plane 0 = A.plane`; the fields of
-`Gaf02ChainE`): with `Σ ≤ Ξ/10000`, every centre `y ∈ S_0` whose closed `80Ξ⁻¹r_y` support meets
-`B(x, 8Ξ⁻¹r_x)`, `x = π𝓔⁰(p)`, `r = Σρ(C.sel 0 ·)`, has `v_i(y) = R_i` and `C.plane 0 y ≤ ker v_i`
-(FM); consequently (GAF03, `J = v_i`, `c = R_i`) the chain's slot map has `v_i(a z) = R_i` on
-`B(x, r_x)`. -/
 theorem gaf04_first_G47 {vs ζ Λz : ℝ}
     {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
@@ -198,13 +160,6 @@ theorem gaf04_first_G47 {vs ζ Λz : ℝ}
   exact (marker_starProjection_orth_ker_G47 v ((C.slot 0).map z)).symm.trans
     ((congrArg v hloc).trans ((marker_starProjection_orth_ker_G47 v _).trans hself.1))
 
-/-- **GAF04 on the chain, edge stage: `p ∈ B(c_i, 100Δρ(c_i))`, `|η_i(p)| ≤ 7Δ`, `t(p) ≤ 7Δ`**
-(B:5896), as a consumer of the
-same-plane (FM\*) certificate `A` (`C.sel 1 = A.rsel x₀`, `C.plane 1 = A.plane`; the fields of
-`Gaf02ChainE`): with `Σ ≤ Ξ/10000`, every centre `y ∈ S_1` whose closed `80Ξ⁻¹r_y` support meets
-`B(x, 8Ξ⁻¹r_x)`, `x = π𝓔⁰(p)`, `r = Σρ(C.sel 1 ·)`, has `v_i(y) = R_i` and `C.plane 1 y ≤ ker v_i`
-(FM); consequently (GAF03, `J = v_i`, `c = R_i`) the chain's slot map has `v_i(a z) = R_i` on
-`B(x, r_x)`. -/
 theorem gaf04_edge_G47 {vs ζ Λz : ℝ}
     {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
@@ -268,13 +223,6 @@ theorem gaf04_edge_G47 {vs ζ Λz : ℝ}
         rw [show v y = ρ i.1 from (hFM y hy hmeet).1, sub_self, abs_zero])).1
   exact sub_eq_zero.mp (abs_nonpos_iff.mp hvalue)
 
-/-- **GAF04 on the chain, slim stage: `p ∈ B(c_i, 10⁶Δρ(c_i))`, `|η_i(p)| ≤ 7·10⁵Δ`** (B:5896), as
-a consumer of the
-same-plane (FM\*) certificate `A` (`C.sel 2 = A.rsel x₀`, `C.plane 2 = A.plane`; the fields of
-`Gaf02ChainE`): with `Σ ≤ Ξ/10000`, every centre `y ∈ S_2` whose closed `80Ξ⁻¹r_y` support meets
-`B(x, 8Ξ⁻¹r_x)`, `x = π𝓔⁰(p)`, `r = Σρ(C.sel 2 ·)`, has `v_i(y) = R_i` and `C.plane 2 y ≤ ker v_i`
-(FM); consequently (GAF03, `J = v_i`, `c = R_i`) the chain's slot map has `v_i(a z) = R_i` on
-`B(x, r_x)`. -/
 theorem gaf04_slim_G47 {vs ζ Λz : ℝ}
     {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
@@ -354,10 +302,6 @@ theorem gaf04_slim_G47 {vs ζ Λz : ℝ}
 
 end Gaf02Chain
 
-/-- **Consumer: GAF04 ⇒ GAF03 on a chain over the final family** `LocalChartPacketsC14Z` bound to
-its three enhanced stage planes (the data of `Gaf02ChainE`): at a threshold-`7` core point of a
-marked edge chart (resp. slim chart) the stage-two (resp. stage-three) slot map has the exact
-marker `R_i` on the whole tube ball `B(π𝓔⁰ p, Σρ(sel(π𝓔⁰ p)))`. -/
 theorem gaf04_final_family_slot_marker_G47 {vs ζ Λz : ℝ} {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3}
     {P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}

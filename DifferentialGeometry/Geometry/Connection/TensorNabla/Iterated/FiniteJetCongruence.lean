@@ -18,9 +18,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-/-- The covariant derivative of a raw tensor at an interior coordinate point
-depends only on its coordinate jets through order one. No global regularity
-of either tensor is required. -/
 theorem metricCovariantDerivative_eq_of_coordinate_one_jet
     (g : SmoothRiemannianMetric I M) (s : ℕ)
     (A B : (y : M) → Tensor0SSpace s I y) (x : M)
@@ -149,8 +146,6 @@ private theorem tensor0SModelInChart_differentiableWithinAt_of_contMDiffAt_one
     exact hcomp.contDiffWithinAt
   exact hmodel.differentiableWithinAt (by norm_num)
 
-/-- The intrinsic Leibniz formula for the covariant derivative of a raw `C¹`
-tensor and `C¹` slot fields at the selected point. -/
 theorem metricCovariantDerivative_apply_of_contMDiffAt
     (g : SmoothRiemannianMetric I M) (s : ℕ)
     (A : (y : M) → Tensor0SSpace s I y)

@@ -1,19 +1,11 @@
 import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphDistance
 import DifferentialGeometry.Topology.FirstExit
 
-/-!
-# Ball capture for two universes (S-HG-INTAKE, suffix `_HGI`)
-
-Donor file `Geometry/Metric/Comparison/BallCapture.lean` (467465bc6c) with
-`closedBall_subset_image_of_metric_lower` renamed `_HGI`.  The tracked file of the same path
-states it for `M N : Type u`; the donor for `M : Type u`, `N : Type v`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open Bundle Filter MeasureTheory Set
 open DifferentialGeometry.Geometry.Curvature
@@ -161,6 +153,6 @@ theorem closedBall_subset_image_of_metric_lower_HGI
 
 end Static
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 end

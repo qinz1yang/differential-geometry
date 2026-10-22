@@ -10,6 +10,7 @@ import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.Metri
 import DifferentialGeometry.Geometry.Connection.TensorNabla.Connection.OneJet
 import DifferentialGeometry.Tensor.Multilinear.Bundle.Evaluation
 import DifferentialGeometry.Geometry.Operator.Hessian.Trace.Realization
+
 open DifferentialGeometry.Tensor.Multilinear
 open DifferentialGeometry.Tensor.RSTensor
 open DifferentialGeometry.Geometry.Curvature

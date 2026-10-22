@@ -3,7 +3,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Re
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.Approximation
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.Continuity.CarrierBaseTime
 import DifferentialGeometry.Geometry.Metric.CurveEnergy
-
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.Integrability
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Estimates.Curvature
 
@@ -11,7 +10,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle MeasureTheory Set
 open scoped ContDiff Manifold Topology
@@ -103,7 +102,7 @@ theorem lRegularizedCosts_bdd_rm
     exact lRegularizedSpeedSq_nonneg (I := I) S T alpha s
   linarith
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 noncomputable section
 
@@ -112,7 +111,7 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian
 open scoped ContDiff Manifold
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] {H : Type*} [TopologicalSpace H]
@@ -187,7 +186,7 @@ theorem lCost_ge_riemannianEDistOf_sq_div
   rw [h0, hbEnd] at hbound
   exact (not_lt_of_ge hbound) hact
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end
 end
@@ -197,7 +196,7 @@ open Set MeasureTheory
 open scoped Manifold ContDiff
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -217,7 +216,6 @@ private theorem lRegularizedAction_ge_of_scalar_lower_bound
   change -(2 * B) * t ^ 2 ≤ _
   dsimp only [lRegularizedLagrangian, lRegularizedSpeedSq] at hk ⊢
   nlinarith
-
 
 variable [T2Space M]
 
@@ -243,7 +241,6 @@ theorem lRegularizedCosts_bdd_of_scalar_lower
   exact lRegularizedAction_ge_of_scalar_lower_bound (I := I) (M := M) S T α hab
     (fun t ht => hscalar t ht (α t)) hint
 
-
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem lRegularizedCosts_bdd_of_compact [CompactSpace M]
@@ -264,7 +261,6 @@ theorem lRegularizedCosts_bdd_of_compact [CompactSpace M]
   intro t ht z
   simpa only [neg_neg] using hB ⟨(t, z), ⟨⟨ht.1.le, ht.2.le⟩, mem_univ z⟩, rfl⟩
 
-
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end

@@ -1,16 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryMemberLabelledCertificateHB
 
-/-!
-# Consumer of `member_output_to_labelled_certificate_HB` at the member's OWN supply
-
-(lane S-HBRIDGE, G2)
-
-`member_output_to_labelled_certificate_own_supply_HB`: the statement of
-`member_output_to_labelled_certificate_HB` at `Sup := (hm.supply_BSTD2 oM).some`, the supply that
-H1 instantiates its `Sup` at (`bbr02_geometricOutputE_of_member_BBR` in text v3.3). It shows that
-the supply type of the member output unifies with the bridge, for both branches.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -18,10 +7,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Analysis DifferentialGeometry.Topology GC.GraphManifold
-  GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -37,7 +26,6 @@ attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
 
 attribute [local instance] BoundaryStandingSequence_BSTD1.conn
 
-/-- **The member output gives the labelled certificate at the member's own supply.** -/
 theorem member_output_to_labelled_certificate_own_supply_HB {K : ℕ} {hK : 10 ≤ K} {A : ℝ → ℝ}
     {hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w} {Ch : Type}
     {egOf : Ch → Fin 3 → ℝ} (EW : BoundaryEarlyWithChoice_BSTD2 K hK A hA egOf)

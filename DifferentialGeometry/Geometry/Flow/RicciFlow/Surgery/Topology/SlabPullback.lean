@@ -9,7 +9,7 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor.Coordinates
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage
 
 universe u v
 
@@ -72,4 +72,4 @@ theorem IncomingSlab.pullback_metric
     (G.pullback φ).flow.base.metric t =
       Diffeomorph.pullbackMetricCross (G.flow.base.metric t) φ := rfl
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage
+end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage

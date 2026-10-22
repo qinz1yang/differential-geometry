@@ -1,39 +1,15 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.GluingHNN
 
-/-!
-# Seam tori are injective when the ports are
-
-Chapter 6, K09c. For a torus presentation without external tori whose pieces have π₁-injective ports
-(`pieceBoundaryTori … incompressible`, the shape of K10), every seam torus is π₁-injective into `W`
-at every basepoint (`injective_seamTorus_of_ports`), and the K04 torus decomposition of a closed
-presentation is incompressible (`incompressible_toTorusDecomposition_of_ports`). No separation
-hypothesis and no restricted presentation is used.
-
-The induction runs over finsets `K` of seams through the open sets `cutOpen K` (`W` with the seam
-tori outside `K` removed). The invariant `SeamLevelsInj K` says that every seam torus pushed to the
-collar levels `∓1/2` (`levelNeg`, `levelPos`) is π₁-injective into `cutOpen K`. For `K = ∅` this is
-read off the ports through the inverse of the interior diffeomorphism (`cutOpenRetract`) and the
-homotopy along the collar (`pieceLevelHomotopy`). Adding a seam `j` glues its collar to the path
-components `A`, `B` of `cutOpen K` through the two collar halves: for `A = B` by the HNN step
-(`InjInto.union_of_hnn`, from `TwoComponentCover`), otherwise by two amalgam steps
-(`InjInto.union_of_amalgam`); the glued region and every untouched component are clopen in
-`cutOpen (insert j K)` (`injInto_insert`).
-
-`InjInto S f` is π₁-injectivity of a torus `f` into the subset `S`, at every basepoint. It is
-transported along inclusions of clopen subsets by retractions (`InjInto.of_isClopen`) and along the
-homeomorphisms between subsets of a subset and subsets of the space (`liftTo`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
-open CategoryTheory DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint
-open GC.GraphManifold DifferentialGeometry.Topology.VanKampen
+open CategoryTheory DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.VanKampen
 open scoped Topology ContinuousMap
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 section Regions
 variable {M : Type u} [TopologicalSpace M]
@@ -53,7 +29,7 @@ theorem InjInto.mem {S : Set M} {f : C(Torus, M)} (h : InjInto S f) (t : Torus) 
 theorem InjInto.of_subset {S S' : Set M} {f : C(Torus, M)} (h : S ⊆ S') (hf : ∀ t, f t ∈ S)
     (hS' : InjInto S' f) : InjInto S f := by
   obtain ⟨_, hinj⟩ := hS'
-  exact ⟨hf, fun t => GC.Topology.injective_inner_of_composite (toSubset f S hf)
+  exact ⟨hf, fun t => DifferentialGeometry.Topology.injective_inner_of_composite (toSubset f S hf)
     (inclusionMap h) t (hinj t)⟩
 
 theorem InjInto.mono {S S' : Set M} {f : C(Torus, M)} (h : S ⊆ S')
@@ -62,7 +38,7 @@ theorem InjInto.mono {S S' : Set M} {f : C(Torus, M)} (h : S ⊆ S')
   obtain ⟨hf, hinj⟩ := hS
   refine ⟨fun t => h (hf t), fun t => ?_⟩
   have hc := (hinc (toSubset f S hf t)).comp (hinj t)
-  rw [← MonoidHom.coe_comp, ← GC.Topology.fundamentalGroup_map_comp] at hc
+  rw [← MonoidHom.coe_comp, ← DifferentialGeometry.Topology.fundamentalGroup_map_comp] at hc
   exact hc
 
 def clopenRetraction (S S' : Set M) (hcl : IsClopen (Subtype.val ⁻¹' S : Set S')) (x : S) :
@@ -98,7 +74,7 @@ theorem injective_map_iff_of_homeomorph {Y Y' : Type*} [TopologicalSpace Y]
       Function.Injective (FundamentalGroup.map h t) := by
   have hh : h = (e : C(Y, Y')).comp g := ContinuousMap.ext fun s => (hgh s).symm
   subst hh
-  rw [GC.Topology.fundamentalGroup_map_comp, MonoidHom.coe_comp]
+  rw [DifferentialGeometry.Topology.fundamentalGroup_map_comp, MonoidHom.coe_comp]
   exact ⟨fun hg => (injective_fundamentalGroup_map_of_leftInverse (e : C(Y, Y'))
     (e.symm : C(Y', Y)) e.symm_apply_apply (g t)).comp hg, fun hc => hc.of_comp⟩
 
@@ -109,7 +85,7 @@ theorem surjective_map_of_homeomorph {Y Y' : Type*} [TopologicalSpace Y]
     Function.Surjective (FundamentalGroup.map h t) := by
   have hh : h = (e : C(Y, Y')).comp g := ContinuousMap.ext fun s => (hgh s).symm
   subst hh
-  rw [GC.Topology.fundamentalGroup_map_comp, MonoidHom.coe_comp]
+  rw [DifferentialGeometry.Topology.fundamentalGroup_map_comp, MonoidHom.coe_comp]
   exact (bijective_fundamentalGroup_map_of_homotopyEquiv_leftInverse e.symm.toHomotopyEquiv
     (e : C(Y, Y')) e.symm_apply_apply (g t)).2.comp hs
 
@@ -174,21 +150,21 @@ theorem InjInto.union_of_amalgam {A V : Set M} (hA : IsOpen A) (hV : IsOpen V)
   constructor
   · rintro g ⟨hg, hginj⟩
     refine ⟨fun t => hAX (hg t), fun t => ?_⟩
-    have h1 := (GC.Topology.injective_fundamentalGroup_map_iff
+    have h1 := (DifferentialGeometry.Topology.injective_fundamentalGroup_map_iff
       (subsetToAmbient (Subtype.val ⁻¹' A : Set (A ∪ V : Set M))) _
       (liftTo (A ∪ V) A hAX g hg t)).mp hleft
     have h2 := (injective_liftTo_iff (A ∪ V) A hAX g hg t).mpr (hginj t)
     have hc := h1.comp h2
-    rw [← MonoidHom.coe_comp, ← GC.Topology.fundamentalGroup_map_comp] at hc
+    rw [← MonoidHom.coe_comp, ← DifferentialGeometry.Topology.fundamentalGroup_map_comp] at hc
     exact hc
   · rintro g ⟨hg, hginj⟩
     refine ⟨fun t => hVX (hg t), fun t => ?_⟩
-    have h1 := (GC.Topology.injective_fundamentalGroup_map_iff
+    have h1 := (DifferentialGeometry.Topology.injective_fundamentalGroup_map_iff
       (subsetToAmbient (Subtype.val ⁻¹' V : Set (A ∪ V : Set M))) _
       (liftTo (A ∪ V) V hVX g hg t)).mp hright
     have h2 := (injective_liftTo_iff (A ∪ V) V hVX g hg t).mpr (hginj t)
     have hc := h1.comp h2
-    rw [← MonoidHom.coe_comp, ← GC.Topology.fundamentalGroup_map_comp] at hc
+    rw [← MonoidHom.coe_comp, ← DifferentialGeometry.Topology.fundamentalGroup_map_comp] at hc
     exact hc
 
 theorem bijective_liftTo (X S : Set M) (h : S ⊆ X) (f : C(Torus, M)) (hf : ∀ t, f t ∈ S)
@@ -283,12 +259,12 @@ theorem InjInto.union_of_hnn {A V N₀ N₁ : Set M} (hA : IsOpen A) (hV : IsOpe
   have := K.left_connected
   rintro g ⟨hg, hginj⟩
   refine ⟨fun t => hAX (hg t), fun t => ?_⟩
-  have h1 := (GC.Topology.injective_fundamentalGroup_map_iff
+  have h1 := (DifferentialGeometry.Topology.injective_fundamentalGroup_map_iff
     (subsetToAmbient (Subtype.val ⁻¹' A : Set (A ∪ V : Set M))) _
     (liftTo (A ∪ V) A hAX g hg t)).mp hleft
   have h2 := (injective_liftTo_iff (A ∪ V) A hAX g hg t).mpr (hginj t)
   have hc := h1.comp h2
-  rw [← MonoidHom.coe_comp, ← GC.Topology.fundamentalGroup_map_comp] at hc
+  rw [← MonoidHom.coe_comp, ← DifferentialGeometry.Topology.fundamentalGroup_map_comp] at hc
   exact hc
 
 theorem isClopen_preimage_of_cover {S X D : Set M} (hX : IsOpen X) (hD : IsOpen D)
@@ -314,7 +290,7 @@ theorem surjective_toSubset_of_isClopen {S S' : Set M} (h : S ⊆ S')
   intro γ
   obtain ⟨a, ha⟩ := hs (FundamentalGroup.map (inclusionMap h) (toSubset f S hf t) γ)
   refine ⟨a, injective_inclusion_of_isClopen h hcl _ ?_⟩
-  rw [← ha, ← MonoidHom.comp_apply, ← GC.Topology.fundamentalGroup_map_comp]
+  rw [← ha, ← MonoidHom.comp_apply, ← DifferentialGeometry.Topology.fundamentalGroup_map_comp]
   rfl
 
 theorem bijective_toSubset_congr {S S' : Set M} (h : S = S') (f : C(Torus, M))
@@ -819,12 +795,12 @@ theorem cutOpenRetract_cutMap (hext : G.externalCount = 0) {x : G.cutCarrier.Car
   rw [h, Diffeomorph.symm_apply_apply]
 
 theorem halfPoint_mem_source (s : G.Side) (t : Torus) {c : ℝ} (hc : 0 ≤ c ∧ c < 1) :
-    (t, halfPoint c hc.1) ∈ (G.sideCollar s).source := by
+    (t, halfSpacePoint c hc.1) ∈ (G.sideCollar s).source := by
   rw [G.sideCollar_source]
   exact hc.2
 
 def sideLevel (s : G.Side) (c : ℝ) (hc : 0 ≤ c ∧ c < 1) : C(Torus, G.cutCarrier.Carrier) :=
-  ⟨fun t => G.sideCollar s (t, halfPoint c hc.1),
+  ⟨fun t => G.sideCollar s (t, halfSpacePoint c hc.1),
     (G.sideCollar s).contMDiffOn.continuousOn.comp_continuous (by fun_prop)
       fun t => G.halfPoint_mem_source s t hc⟩
 
@@ -842,7 +818,7 @@ private theorem mul_mem_unit {c : ℝ} (hc : 0 ≤ c ∧ c < 1) (τ : unitInterv
 
 def pieceLevelHomotopy (s : G.Side) (c : ℝ) (hc : 0 ≤ c ∧ c < 1) :
     (G.pieceLevel s c hc).Homotopy (G.pieceLevel s 0 ⟨le_rfl, one_pos⟩) where
-  toFun z := ⟨G.sideCollar s (z.2, halfPoint ((1 - (z.1 : ℝ)) * c) (mul_mem_unit hc z.1).1),
+  toFun z := ⟨G.sideCollar s (z.2, halfSpacePoint ((1 - (z.1 : ℝ)) * c) (mul_mem_unit hc z.1).1),
     G.sideCollar_target_subset s ((G.sideCollar s).map_source'
       (G.halfPoint_mem_source s z.2 (mul_mem_unit hc z.1)))⟩
   continuous_toFun := by
@@ -851,14 +827,14 @@ def pieceLevelHomotopy (s : G.Side) (c : ℝ) (hc : 0 ≤ c ∧ c < 1) :
       fun z => G.halfPoint_mem_source s z.2 (mul_mem_unit hc z.1)) _
   map_zero_left t := by
     apply Subtype.ext
-    change G.sideCollar s (t, halfPoint ((1 - 0) * c) _) = G.sideCollar s (t, halfPoint c _)
+    change G.sideCollar s (t, halfSpacePoint ((1 - 0) * c) _) = G.sideCollar s (t, halfSpacePoint c _)
     congr 2
-    exact Subtype.ext (by simp [halfPoint])
+    exact Subtype.ext (by simp [halfSpacePoint])
   map_one_left t := by
     apply Subtype.ext
-    change G.sideCollar s (t, halfPoint ((1 - 1) * c) _) = G.sideCollar s (t, halfPoint 0 _)
+    change G.sideCollar s (t, halfSpacePoint ((1 - 1) * c) _) = G.sideCollar s (t, halfSpacePoint 0 _)
     congr 2
-    exact Subtype.ext (by simp [halfPoint])
+    exact Subtype.ext (by simp [halfSpacePoint])
 
 theorem injective_pieceLevel_zero (s : G.Side)
     (hports : (G.pieceBoundaryTori (G.sidePiece s)).incompressible) (t : Torus) :
@@ -882,7 +858,7 @@ theorem injective_sideLevel (s : G.Side)
     ((G.components.piece (G.sidePiece s) : Set G.cutCarrier.Carrier))
     ⟨G.components.closed _, (G.components.piece _).isOpen⟩ (G.pieceLevel s c hc t)
   have hc' := h2.comp h1
-  rw [← MonoidHom.coe_comp, ← GC.Topology.fundamentalGroup_map_comp] at hc'
+  rw [← MonoidHom.coe_comp, ← DifferentialGeometry.Topology.fundamentalGroup_map_comp] at hc'
   exact hc'
 
 theorem injInto_cutOpen_empty_levelNeg (hext : G.externalCount = 0)
@@ -891,21 +867,21 @@ theorem injInto_cutOpen_empty_levelNeg (hext : G.externalCount = 0)
   have hmem := fun t => G.levelMap_mem_cutOpen k (-2⁻¹) ⟨by norm_num, by norm_num⟩
     (by norm_num) ∅ t
   refine ⟨hmem, fun t => ?_⟩
-  apply GC.Topology.injective_inner_of_composite _ (G.cutOpenRetract hext) t
+  apply DifferentialGeometry.Topology.injective_inner_of_composite _ (G.cutOpenRetract hext) t
   have he : (G.cutOpenRetract hext).comp (toSubset (G.levelNeg k) (G.cutOpen ∅) hmem) =
       G.sideLevel (.inl k) 2⁻¹ ⟨by norm_num, by norm_num⟩ := by
     refine ContinuousMap.ext fun t' => ?_
-    have hp : (t', halfPoint 2⁻¹ (by norm_num)) ∈ halfCollarSource := by
+    have hp : (t', halfSpacePoint 2⁻¹ (by norm_num)) ∈ halfCollarSource := by
       change (2⁻¹ : ℝ) < 1
       norm_num
     have hc : G.levelNeg k t' =
-        G.cutMap (G.pairing.leftCollar k (t', halfPoint 2⁻¹ (by norm_num))) :=
+        G.cutMap (G.pairing.leftCollar k (t', halfSpacePoint 2⁻¹ (by norm_num))) :=
       (G.cutMap_leftCollar k hp).symm
     have hx := G.isInteriorPoint_of_forall_not_mem hext (x := G.pairing.leftCollar k
-      (t', halfPoint 2⁻¹ (by norm_num))) fun k' => by
+      (t', halfSpacePoint 2⁻¹ (by norm_num))) fun k' => by
         rw [← hc]
         exact G.not_mem_seamSurface_of_mem_cutOpen_empty (hmem t') k'
-    have hm : G.cutMap (G.pairing.leftCollar k (t', halfPoint 2⁻¹ (by norm_num))) ∈
+    have hm : G.cutMap (G.pairing.leftCollar k (t', halfSpacePoint 2⁻¹ (by norm_num))) ∈
         G.cutOpen ∅ := hc ▸ hmem t'
     change G.cutOpenRetract hext ⟨G.levelNeg k t', hmem t'⟩ = _
     rw [show (⟨G.levelNeg k t', hmem t'⟩ : G.cutOpen ∅) = ⟨_, hm⟩ from Subtype.ext hc,
@@ -920,25 +896,25 @@ theorem injInto_cutOpen_empty_levelPos (hext : G.externalCount = 0)
   have hmem := fun t => G.levelMap_mem_cutOpen k 2⁻¹ ⟨by norm_num, by norm_num⟩
     (by norm_num) ∅ t
   refine ⟨hmem, fun t => ?_⟩
-  apply GC.Topology.injective_inner_of_composite _ (G.cutOpenRetract hext) t
+  apply DifferentialGeometry.Topology.injective_inner_of_composite _ (G.cutOpenRetract hext) t
   have he : (G.cutOpenRetract hext).comp (toSubset (G.levelPos k) (G.cutOpen ∅) hmem) =
       (G.sideLevel (.inr (.inl k)) 2⁻¹ ⟨by norm_num, by norm_num⟩).comp
         ((G.pairing.matching k).toHomeomorph : C(Torus, Torus)) := by
     refine ContinuousMap.ext fun t' => ?_
     have hc : G.levelPos k t' = G.cutMap (G.pairing.rightCollar k
-        (G.pairing.matching k t', halfPoint 2⁻¹ (by norm_num))) :=
+        (G.pairing.matching k t', halfSpacePoint 2⁻¹ (by norm_num))) :=
       G.seam_positive k t' 2⁻¹ (by norm_num) (by norm_num)
     have hx := G.isInteriorPoint_of_forall_not_mem hext (x := G.pairing.rightCollar k
-      (G.pairing.matching k t', halfPoint 2⁻¹ (by norm_num))) fun k' => by
+      (G.pairing.matching k t', halfSpacePoint 2⁻¹ (by norm_num))) fun k' => by
         rw [← hc]
         exact G.not_mem_seamSurface_of_mem_cutOpen_empty (hmem t') k'
     have hm : G.cutMap (G.pairing.rightCollar k
-        (G.pairing.matching k t', halfPoint 2⁻¹ (by norm_num))) ∈ G.cutOpen ∅ := hc ▸ hmem t'
+        (G.pairing.matching k t', halfSpacePoint 2⁻¹ (by norm_num))) ∈ G.cutOpen ∅ := hc ▸ hmem t'
     change G.cutOpenRetract hext ⟨G.levelPos k t', hmem t'⟩ = _
     rw [show (⟨G.levelPos k t', hmem t'⟩ : G.cutOpen ∅) = ⟨_, hm⟩ from Subtype.ext hc,
       G.cutOpenRetract_cutMap hext hx hm]
     rfl
-  rw [he, GC.Topology.fundamentalGroup_map_comp, MonoidHom.coe_comp]
+  rw [he, DifferentialGeometry.Topology.fundamentalGroup_map_comp, MonoidHom.coe_comp]
   exact (G.injective_sideLevel (.inr (.inl k)) (hports _) _ _ _).comp
     (injective_fundamentalGroup_map_of_leftInverse
       (((G.pairing.matching k).toHomeomorph : Torus ≃ₜ Torus) : C(Torus, Torus))
@@ -975,13 +951,13 @@ theorem injective_seamTorus_of_levelNeg (k : Fin G.pairing.count)
       (toSubset (G.levelNeg k) (G.seamCollar k) hmem)) (1, 1)) := h (1, 1)
   have h3 := injective_fundamentalGroup_map_of_comp _ _ (1, 1)
     (G.bijective_collar_gapLevel k (-2⁻¹) ⟨by norm_num, by norm_num⟩ (by norm_num) (1, 1)).2 h1
-  have h4 := (GC.Topology.injective_fundamentalGroup_map_iff (subsetToAmbient (G.seamCollar k)) _
+  have h4 := (DifferentialGeometry.Topology.injective_fundamentalGroup_map_iff (subsetToAmbient (G.seamCollar k)) _
     (G.seamTorusIn k (G.seamCollar k) le_rfl (1, 1))).mp h3
   have h5 : Function.Injective (FundamentalGroup.map ((subsetToAmbient (G.seamCollar k)).comp
       (G.seamTorusIn k (G.seamCollar k) le_rfl)) (1, 1)) := by
-    rw [GC.Topology.fundamentalGroup_map_comp, MonoidHom.coe_comp]
+    rw [DifferentialGeometry.Topology.fundamentalGroup_map_comp, MonoidHom.coe_comp]
     exact h4.comp (G.bijective_seamTorusIn k (G.seamCollar k) rfl (1, 1)).1
-  rw [GC.Topology.injective_fundamentalGroup_map_iff (G.seamTorus k) t (1, 1)]
+  rw [DifferentialGeometry.Topology.injective_fundamentalGroup_map_iff (G.seamTorus k) t (1, 1)]
   exact h5
 
 theorem injective_seamTorus_of_ports (hext : G.externalCount = 0)
@@ -1006,4 +982,4 @@ end Closed
 
 end TorusPresentation
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

@@ -1,18 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BoundedCurvatureAtDistanceCone3_P6L
 
-/-!
-# L6-B：`BoundedCurvatureAtDistanceCone:603` 的局部化（`_P6L`）
-
-局部化合同 §2 (W) + rev1a C2.2：原
-`RetainedCoreHistory.final_slab_scalar_buffer_of_spatialCanonicalWitness`
-（`ST/BoundedCurvatureAtDistanceCone.lean:603`）的 `hW`（carrier 全局）只在中心 `(y m).val` 求值
-（原 l.658），z 处的标量控制全经 witness 自身的球。中心不在基点固定球内被证明，故在使用点补
-成员关系：`hW` 限于 `U m`，新增 `hyU : ∀ᶠ m in atTop, (y m).val ∈ U m`（极限层 Cone:686 由收敛
-几何供给，rev1a C2.3）。私有 `isCompact_riemannianClosedBallOf_endpoint`（`:53`）复制。证明体照抄。
--/
-
 set_option autoImplicit false
-
 
 noncomputable section
 
@@ -21,9 +9,9 @@ open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 universe u v
 
@@ -41,7 +29,6 @@ private local instance pointedLimitRegular (L : PointedRiemannianManifold.{u, 0,
   let _ : LocallyCompactSpace L.M := ChartedSpace.locallyCompactSpace ThreeSpace L.M
   infer_instance
 
-/-- `_P6L` 私有副本：原 private `isCompact_riemannianClosedBallOf_endpoint`（Cone:53），逐字。 -/
 private theorem isCompact_riemannianClosedBallOf_endpoint_P6L {P : OrientedThreeStage.{u}} {a b : ℝ}
     (A : P.ClosedSlab a b)
     (g : SmoothRiemannianMetric ThreeModel
@@ -58,9 +45,6 @@ private theorem isCompact_riemannianClosedBallOf_endpoint_P6L {P : OrientedThree
   exact (isClosed_le (Geometry.Riemannian.continuous_riemannianEDist g p)
     continuous_const).isCompact
 
-/-- **`_P6L`**：原 `RetainedCoreHistory.final_slab_scalar_buffer_of_spatialCanonicalWitness`
-（Cone:603）。改动：`hW` 限于 `U m`；加中心成员前提 `hyU : ∀ᶠ m in atTop, (y m).val ∈ U m`。
-结论逐字。 -/
 theorem RetainedCoreHistory.final_slab_scalar_buffer_of_spatialCanonicalWitness_P6L
     (H : ℕ → RetainedCoreHistory.{u}) (time : ℕ → ℝ)
     (A : ∀ m, ((H m).stage (Fin.last (H m).eventCount)).ClosedSlab
@@ -146,18 +130,10 @@ theorem RetainedCoreHistory.final_slab_scalar_buffer_of_spatialCanonicalWitness_
         div_le_div_of_nonneg_right hθθ₀ (zero_le_one.trans (hQ₂ m))
       linarith [hwindow m]
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open Set
 
-/-- consumer：原 Cone:603（全局 `hW`）由 `_P6L` 版（`U = univ`）推出。 -/
-example : type_of% @RetainedCoreHistory.final_slab_scalar_buffer_of_spatialCanonicalWitness.{0}
-    := by
-  intro H time A Ctime q y Q₂ hQ₂ hQ₂y eps C1 C2 hC2 hW hqy θ₀ hθ₀ hwindow
-  exact RetainedCoreHistory.final_slab_scalar_buffer_of_spatialCanonicalWitness_P6L H time A Ctime
-    q y Q₂ hQ₂ hQ₂y hC2 (fun _ => univ) (fun m z _ => hW m z) hqy
-    (Eventually.of_forall fun _ => mem_univ _) hθ₀ hwindow
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

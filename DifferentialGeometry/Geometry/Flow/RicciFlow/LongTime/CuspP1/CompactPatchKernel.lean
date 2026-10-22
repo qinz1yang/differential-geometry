@@ -2,16 +2,12 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.CompactPatch
 
 set_option autoImplicit false
 
-/-!
-# CP1-D6 (6): kernel constancy on the window of a glued datum
--/
-
 noncomputable section
-open Set Manifold DifferentialGeometry DifferentialGeometry.Topology GC.Topology
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology GC.Surgery GC.LongTime
+open Set Manifold DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.RicciFlow.Surgery DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff
 
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u v
 
@@ -21,7 +17,6 @@ variable {P : OrientedThreeStage.{u}} {g : P.Metric} {T : ObservationTower P g}
   {X : Type v} [TopologicalSpace X] {T₀ : ℝ}
   {m : ∀ t : ℝ, T₀ ≤ t → X → (postStage T t).Carrier}
 
-/-- the family `t ↦ z(t, ·)` as continuous maps into the survivor domain -/
 def LocalDatum_CPD6.family {N : ℕ} {J : Set ℝ} {F L : Fin ((T.history N).eventCount + 1)}
     {hFL : F ≤ L} (D : LocalDatum_CPD6 T T₀ m N J univ F L hFL) {t₁ : ℝ} (ht₁ : t₁ ∈ J) (t : ℝ) :
     C(X, (T.history N).backwardSurvivorDomain F L hFL) := by
@@ -48,7 +43,6 @@ theorem LocalDatum_CPD6.family_continuousOn {N : ℕ} {J : Set ℝ}
   rintro ⟨t, y⟩ ⟨ht, -⟩
   exact D.family_apply ht₁ ht y
 
-/-- the actual map is the survivor map of the active stage composed with the family -/
 theorem LocalDatum_CPD6.map_eq {N : ℕ} {J : Set ℝ}
     {F L : Fin ((T.history N).eventCount + 1)} {hFL : F ≤ L}
     (D : LocalDatum_CPD6 T T₀ m N J univ F L hFL) {t₁ : ℝ} (ht₁ : t₁ ∈ J)
@@ -70,7 +64,6 @@ theorem LocalDatum_CPD6.map_eq {N : ℕ} {J : Set ℝ}
   rw [ContinuousMap.comp_apply, D.family_apply ht₁ ht y]
   exact D.agrees t ht y (mem_univ _)
 
-/-- IMS01 on a glued window: the kernel of `π₁ X → π₁ M_t` is constant for `t ∈ J`. -/
 theorem LocalDatum_CPD6.kernel_const {N : ℕ} {J : Set ℝ}
     {F L : Fin ((T.history N).eventCount + 1)} {hFL : F ≤ L}
     (D : LocalDatum_CPD6 T T₀ m N J univ F L hFL) (hJ : J.OrdConnected) [PreconnectedSpace X]
@@ -96,4 +89,4 @@ theorem LocalDatum_CPD6.kernel_const {N : ℕ} {J : Set ℝ}
 
 end Window
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

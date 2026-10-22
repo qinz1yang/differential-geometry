@@ -4,27 +4,16 @@ import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.LinearAlgebra.Dual.Lemmas
 
-/-!
-# CH12-O52 G2b: bounded `C^{n+2}` of the chart map from small jets of `G̃ - P`
-
-`chart_jet_bound_O52` (`[FROZEN] CH12-O52 G2`): `P` a smooth positive symmetric coefficient
-field on an open `T`, `Kz ⊆ T` compact. There are `η > 0` and `C` such that every smooth
-`Ψ : V → Kz` (`V ⊆ Kz` open) with `‖D^i (pullbackForm (P ∘ Ψ, DΨ) - P)‖ ≤ η` (`i ≤ n + 1`) has
-`‖D^i Ψ‖ ≤ C` (`i ≤ n + 2`). Proof: `bootstrap_jet_bound_O52` for `w = (Ψ, DΨ)`,
-`γ = (G̃, DG̃)`, `Φ = chartODE_O52 P`, on a compact value set built from coercivity of `P`.
--/
-
 set_option autoImplicit false
 
 open Set Metric
 open scoped ContDiff
 open DifferentialGeometry.CheegerGromovCompactness
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- A positive bilinear form on a finite-dimensional space is invertible as `E →L E^*`. -/
 theorem isInvertible_of_pos_O52 [FiniteDimensional ℝ E] {A : E →L[ℝ] E →L[ℝ] ℝ}
     (hpos : ∀ v, v ≠ 0 → 0 < A v v) : A.IsInvertible := by
   have hinj : Function.Injective A := by
@@ -45,7 +34,6 @@ theorem isInvertible_of_pos_O52 [FiniteDimensional ℝ E] {A : E →L[ℝ] E →
   ext v
   rfl
 
-/-- Uniform coercivity of a continuous positive family on a compact set. -/
 theorem exists_coercive_O52 [FiniteDimensional ℝ E] {P : E → E →L[ℝ] E →L[ℝ] ℝ} {Kz : Set E}
     (hKz : IsCompact Kz) (hPc : ContinuousOn P Kz) (hpos : ∀ z ∈ Kz, ∀ v, v ≠ 0 → 0 < P z v v) :
     ∃ lam : ℝ, 0 < lam ∧ ∀ z ∈ Kz, ∀ v, lam * ‖v‖ ^ 2 ≤ P z v v := by
@@ -81,7 +69,6 @@ theorem exists_coercive_O52 [FiniteDimensional ℝ E] {P : E → E →L[ℝ] E �
     · simp
     · exact absurd ⟨_, hmem z hz v hv⟩ hne
 
-/-- Norm bound of `N` from `pullbackForm (Q, N)` and coercivity of `Q`. -/
 theorem norm_le_of_coercive_O52 {Q : E →L[ℝ] E →L[ℝ] ℝ} {lam c : ℝ} (hlam : 0 < lam)
     (hcoer : ∀ v, lam * ‖v‖ ^ 2 ≤ Q v v) (N : E →L[ℝ] E) (hG : ‖pullbackForm (Q, N)‖ ≤ c) :
     ‖N‖ ≤ max 1 (c / lam) := by
@@ -109,7 +96,6 @@ theorem norm_le_of_coercive_O52 {Q : E →L[ℝ] E →L[ℝ] ℝ} {lam c : ℝ} 
       _ = (R * ‖v‖) ^ 2 := by ring
   exact (pow_le_pow_iff_left₀ (norm_nonneg _) (by positivity) two_ne_zero).1 h2
 
-/-- Jets of `D^i (G̃, DG̃)` from jets of `G̃` (helper of `chart_jet_bound_O52`). -/
 theorem norm_iteratedFDeriv_pair_fderiv_le_O52 {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] {g : E → F} {V : Set E} (hV : IsOpen V) (hg : ContDiffOn ℝ ∞ g V)
     {x : E} (hx : x ∈ V) (i : ℕ) :
@@ -121,7 +107,6 @@ theorem norm_iteratedFDeriv_pair_fderiv_le_O52 {F : Type*} [NormedAddCommGroup F
   rw [iteratedFDeriv_prodMk hga hda (by exact_mod_cast le_top),
     ContinuousMultilinearMap.opNorm_prod, norm_iteratedFDeriv_fderiv]
 
-/-- Smoothness and jets of `G̃ = pullbackForm (P ∘ Ψ, DΨ)` (helper of `chart_jet_bound_O52`). -/
 theorem pullback_jet_le_O52 {P : E → E →L[ℝ] E →L[ℝ] ℝ} {T : Set E} (hT : IsOpen T)
     (hP : ContDiffOn ℝ ∞ P T) {Kz : Set E} (hKzT : Kz ⊆ T) {CP : ℕ → ℝ}
     (hCP : ∀ i, ∀ z ∈ Kz, ‖iteratedFDeriv ℝ i P z‖ ≤ CP i) {η : ℝ} {n : ℕ} {Ψ : E → E}
@@ -148,7 +133,6 @@ theorem pullback_jet_le_O52 {P : E → E →L[ℝ] E →L[ℝ] ℝ} {T : Set E} 
     ((hDiff.contDiffAt (hV.mem_nhds hx)).of_le (by exact_mod_cast le_top))]
   exact (norm_add_le _ _).trans (add_le_add (hCP i x (hVK hx)) (hjet i hi x hx))
 
-/-- The compact value set of `((G̃, DG̃), (Ψ, DΨ))` (helper of `chart_jet_bound_O52`). -/
 theorem chart_value_set_O52 [FiniteDimensional ℝ E] {P : E → E →L[ℝ] E →L[ℝ] ℝ} {T : Set E}
     (hT : IsOpen T) (hP : ContDiffOn ℝ ∞ P T) (hpos : ∀ z ∈ T, ∀ v, v ≠ 0 → 0 < P z v v)
     {Kz : Set E} (hKz : IsCompact Kz) (hKzT : Kz ⊆ T) (n : ℕ) :
@@ -233,7 +217,6 @@ theorem chart_value_set_O52 [FiniteDimensional ℝ E] {P : E → E →L[ℝ] E �
     exact max_le ((hGjet i (by omega) x hx).trans (hB i (by omega)))
       ((hGjet (i + 1) (by omega) x hx).trans (hB (i + 1) (by omega)))
 
-/-- **Bounded `C^{n+2}` of the chart map** (`[FROZEN] CH12-O52 G2`). -/
 theorem chart_jet_bound_O52 [FiniteDimensional ℝ E] {P : E → E →L[ℝ] E →L[ℝ] ℝ} {T : Set E}
     (hT : IsOpen T) (hP : ContDiffOn ℝ ∞ P T)
     (hsym : ∀ z ∈ T, ∀ v w, P z v w = P z w v) (hpos : ∀ z ∈ T, ∀ v, v ≠ 0 → 0 < P z v v)
@@ -282,4 +265,4 @@ theorem chart_jet_bound_O52 [FiniteDimensional ℝ E] {P : E → E →L[ℝ] E �
     rw [norm_iteratedFDeriv_pair_fderiv_le_O52 hV hΨ hy] at this
     exact (le_max_right _ _).trans this
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

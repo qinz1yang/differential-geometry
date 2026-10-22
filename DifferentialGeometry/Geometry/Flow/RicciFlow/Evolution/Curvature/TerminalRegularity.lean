@@ -8,7 +8,7 @@ set_option autoImplicit false
 noncomputable section
 open scoped Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle Filter Set
 open Perelman.CanonicalNeighborhood.FiniteHorn
@@ -432,4 +432,4 @@ theorem solution_nablaKRm04NormSqIntrinsic_le_terminal
 
 end Flow
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

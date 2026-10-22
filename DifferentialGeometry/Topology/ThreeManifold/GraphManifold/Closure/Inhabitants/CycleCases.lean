@@ -1,20 +1,14 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyL1ModelNormalForm
 
-/-!
-Every positive cycle length has actual balls, handles and necks on the fixed standard solid torus.
-The empty index type cannot model that nonempty target, even though the bare normal-form structure
-allows an empty union. The three-vertex consumer retains all six disjoint necks.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Metric Manifold DifferentialGeometry DifferentialGeometry.Topology
-open GC.Endpoint GC.GraphManifold
+open DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 universe u
 
@@ -59,4 +53,4 @@ theorem threeCycle_six_nonempty_necks :
     3 (by decide) (1 / 8) (by norm_num) le_rfl
   exact ⟨N, hnecks, fun a b hab => N.neck_disjoint a.1 a.2 b.1 b.2 hab⟩
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

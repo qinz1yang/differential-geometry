@@ -2,22 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreChainE
 import DifferentialGeometry.Geometry.Collapse.LocalExport.FoundationBoundaryCollarBlock
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceFibresV2
 
-/-!
-# FC43 assembly preparation on the enhanced boundary chain (lane B-BCG-ROWS)
-
-Blueprint `master207B.tex`, FC43 (B:7549–7575): the E-free collar block of the final export
-packet (FC-FOUND G2, `fc43_collar_block_FCF`), the boundary chain with its blocks retained through
-all three adjustments (BCG03 = A2 / A3 / A4), BCG04 (rigidity of the boundary blocks) and BCG06
-(the torus collar cores, STRONG exit). The A2 output is the enhanced chain `C` itself (BAUG-D G7
-`exists_boundaryGaf02ChainE_mk_BAUGD`); the A4 output enters as the v2 bases `Bs` with the
-whole-fibre layer `WF` (BIFACEc / BAUG-Dd, pending); the BCG03 conjunct consists of the A3 exits
-of `C` (A3a / A3b / A3c) and the fibre types DERIVED from `WF`.
-
-* **`BoundaryGaf02ChainE.fc43_row_BGR`**;
-* consumer **`fc43_row_of_mk_BGR`**: on A2-mk v3's chains (every slot active) the row holds for
-  every A4 output.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -25,8 +9,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -56,13 +40,6 @@ namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-/-- **FC43, assembly form** on the enhanced chain `C` (A2's output) and an A4 output `(Bs, WF)`:
-(FC43 block) the E-free collar block of the export packet for every boundary component;
-(BCG03) the A3 exits of `C` (smoothness of every stage, value errors `< c_k ρ`, derivative errors
-`< c_k`) and the whole circle / slim (`S²` or `T²`) / edge-disk fibres derived from `WF`;
-(BCG04) E1 (isolation, whole-block exit, segment) and E2 (derivative half on the tight band);
-(BCG06) the STRONG component exit and the two-branch geometric output. Premises: the `r_∂` block
-and `θ < 1/100`. -/
 theorem fc43_row_BGR {Bs : BoundaryGaf02BasesV2 C.toChain}
     (WF : BoundaryWholeFiberSpecV2 C.toChain Bs) {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
     (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
@@ -126,10 +103,6 @@ theorem fc43_row_BGR {Bs : BoundaryGaf02BasesV2 C.toChain}
 
 end BoundaryGaf02ChainE
 
-/-- **Consumer on A2-mk v3** (BAUG-D G7): A2-mk's numbers; for every supply with the uniform
-register block and every augmented data `DP`, the produced enhanced chain has every slot active,
-and for every A4 output `(Bs, WF)` on it and every `r_∂` block with `θ < 1/100`, the whole slim
-fibres are `S²` or `T²` and every boundary component has BCG06's strong exit. -/
 theorem fc43_row_of_mk_BGR (Kj : ℕ) {cadj : ℝ} (hcadj : 0 < cadj) :
     ∃ (Ξ Γ Sg eg c cw : Fin 3 → ℝ), BoundaryChainChoiceValidity_BAUGD Ξ Γ Sg eg c cw cadj ∧
       ∀ {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}

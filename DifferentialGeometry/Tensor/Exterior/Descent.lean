@@ -76,7 +76,6 @@ theorem pullback_ne_zero
 
 end DifferentialGeometry.DifferentialForm
 
-
 theorem IsLocalDiffeomorph.contMDiff_alternating_of_pullback
     (hf : IsLocalDiffeomorph I J ∞ f) (hsurj : Function.Surjective f)
     (hα : ContMDiff I (I.prod 𝓘(Real, E [⋀^Fin k]→L[Real] Real)) ∞
@@ -199,7 +198,6 @@ theorem descend_pullback
   intro x
   exact descendedForm_pullback β hf hsurj hβ x
 
-
 set_option backward.isDefEq.respectTransparency false in
 theorem descend_ne_zero
     (β : DifferentialForm I M k)
@@ -280,7 +278,6 @@ theorem comp_inverse_mfderiv_eq_of_fiber_preserving
   change β (Phi x) (fun i => A.symm (v i)) = β x (fun i => B.symm (v i))
   simp only [hinv]
   exact hβ x (fun i => B.symm (v i))
-
 
 theorem pullback_injective
     (f : M → N) (hf : ContMDiff I J ∞ f) (hsurj : Function.Surjective f)

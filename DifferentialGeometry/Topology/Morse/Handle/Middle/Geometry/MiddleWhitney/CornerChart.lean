@@ -639,7 +639,6 @@ theorem exists_cornerChart (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradient
       change (extChartAt I x).symm (h.symm (ιL (π (h (extChartAt I x z))))) = z
       rw [hιeq, h.left_inv hzh, (extChartAt I x).left_inv hzs]
 
-
 end GradientLikeStrip
 
 end DifferentialGeometry.Topology

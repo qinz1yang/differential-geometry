@@ -189,10 +189,7 @@ private theorem glue_finite_collar_height
     ((e i).contMDiffOn.continuousOn.mono (fun p hp =>
       hsource i ⟨hp.1, (ha.trans_le hp.2.1).le, (hp.2.2.trans_lt hb).le⟩))
 
-
 open scoped Classical in
-/-- Glue the prescribed exponential profile at a radius fixed by the caller.
-The oriented bands are geometric inputs of this construction engine. -/
 theorem exists_smooth_defining_function_of_oriented_finite_collars
     (e : ι → PartialDiffeomorph (J.prod 𝓘(ℝ)) I (N × ℝ) M ∞)
     {L : Set M} (hclosed : IsClosed L)
@@ -324,10 +321,7 @@ theorem exists_smooth_defining_function_of_oriented_finite_collars
     have hyU : y ∈ U := mem_iUnion.mpr ⟨i, hyi⟩
     rw [hρU y hyU, flattenedExponentialProfile_eq_exp hr ⟨hyc.1.le, hyc.2.le⟩, hqinv i y hyi]
 
-
 open scoped Classical in
-/-- The whole frontier and positive-side exclusion determine outward orientations
-and one common radius before constructing the defining function. -/
 theorem exists_smooth_defining_function_of_finite_collars [PreconnectedSpace N]
     (e : ι → PartialDiffeomorph (J.prod 𝓘(ℝ)) I (N × ℝ) M ∞)
     {L : Set M} (hregular : closure (interior L) = L)

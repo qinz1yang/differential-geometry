@@ -15,7 +15,6 @@ universe u
 
 namespace DifferentialGeometry.Topology.VanKampen
 
-
 noncomputable def fundamentalGroupEquivOfHomotopyEquivToLeftCover
     {K X : Type u} [TopologicalSpace K] [TopologicalSpace X]
     (U V : Set X) (hU : IsOpen U) (hV : IsOpen V) (hcover : U ∪ V = univ)
@@ -42,7 +41,6 @@ theorem fundamentalGroupEquivOfHomotopyEquivToLeftCover_toMonoidHom
       (fundamentalGroupLeftToAmbient U x₀ hx₀.1).hom.comp
         (FundamentalGroup.mapOfEq e.toFun hbase) := by
   rfl
-
 
 noncomputable def fundamentalGroupEquivOfHomotopyEquivToRightCover
     {K X : Type u} [TopologicalSpace K] [TopologicalSpace X]

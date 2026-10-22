@@ -39,7 +39,6 @@ private theorem contMDiffAt_lift
   rw [← hz s, hΨ hs]
   exact (Ψ.left_inv hs).symm
 
-
 variable [I.Boundaryless] [J.Boundaryless]
 
 theorem exists_inverse_curve_lift

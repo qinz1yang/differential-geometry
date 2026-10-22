@@ -8,7 +8,6 @@ import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 import Mathlib.Geometry.Manifold.VectorBundle.Tangent
 import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
 
-
 noncomputable section
 open Set Function Filter Metric Bundle
 open scoped Topology NNReal ContDiff Manifold

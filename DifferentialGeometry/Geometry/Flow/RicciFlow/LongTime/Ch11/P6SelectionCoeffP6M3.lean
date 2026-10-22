@@ -1,15 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.GoodCoeff_P6L3
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6AnchorSelectionP6M
 
-/-!
-# P6M 级 selection 引理的阈值系数参数化（O-CH11-P6ANCH3 G5，后缀 `_P6M3`）
-
-`hwit_hderiv_of_selection_P6M`（`P6SelectionGoodP6M`）、`hW_of_selection_P6M` /
-`hgrad_of_selection_P6M`
-（`P6AnchorSelectionP6M`，连同其 private 对齐引理，改名 `_Cg_P6M3`）的逐字副本：`hgood` 与结论阈值
-`4 * R n` → `Cg * R n`，内部 L9/L10/L11 换 `Local/GoodCoeff_P6L3` 的 `_Cg_P6L3` 版。证明体逐字。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -17,19 +8,16 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped NNReal Topology Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 namespace ObservedHistory
 
-/-- **`_Cg_P6M3`（`hwit_hderiv_of_selection_P6M` 系数参数化）**：selection 的 Good 区（逐 n）+
-`L n → ∞` + 窗口余量 + 相对 `hdist` ⇒ P6D G2 形的
-`hwit`（阈值 `Cg R n`）与 `hderiv`（阈值 `Cg R n`、常数 `Ctime'`）。 -/
 theorem hwit_hderiv_of_selection_Cg_P6M3 {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
     (Kh : ℕ → ObservedHistory.{u}) (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
@@ -120,14 +108,12 @@ end ObservedHistory
 
 namespace RetainedCoreHistory
 
-/-- 首末 stage 指标相等时的单点 trace。 -/
 private theorem exists_trace_of_stage_eq_Cg_Cg_P6M33 (H : ObservedHistory.{u})
     {f l : Fin (H.eventCount + 1)} (h : f = l) (hle : f ≤ l) (x : (H.stage l).Carrier) :
     ∃ tr : BackwardPointTrace H f l hle x, HEq (tr.point f le_rfl hle) x := by
   subst h
   exact ⟨BackwardPointTrace.singleton H f x, HEq.rfl⟩
 
-/-- slab 内部时刻的 `activeStage`。 -/
 private theorem activeStage_eq_of_mem_slab_Cg_Cg_P6M33 (K : RetainedCoreHistory.{u})
     (j : Fin K.eventCount) (τ : Icc (0 : ℝ) K.toHistory.horizon)
     (h1 : K.time j.castSucc ≤ τ) (h2 : (τ : ℝ) < K.time j.succ) :
@@ -136,7 +122,6 @@ private theorem activeStage_eq_of_mem_slab_Cg_Cg_P6M33 (K : RetainedCoreHistory.
     simpa only [ObservedHistory.stageDomain, Fin.lastCases_castSucc] using
       (show (τ : ℝ) ∈ Ico (K.time j.castSucc) (K.time j.succ) from ⟨h1, h2⟩))
 
-/-- 球成员 incoming → `stageMetric m`（`m = j.castSucc`）。 -/
 private theorem mem_ball_of_incoming_Cg_P6M3 (K : RetainedCoreHistory.{u}) (j : Fin K.eventCount)
     {m : Fin (K.eventCount + 1)} (hm : j.castSucc = m) (v r : ℝ)
     (z yG : (K.stage j.castSucc).Carrier) (x y : (K.stage m).Carrier) (hx : HEq x z)
@@ -149,7 +134,6 @@ private theorem mem_ball_of_incoming_Cg_P6M3 (K : RetainedCoreHistory.{u}) (j : 
   rw [ObservedHistory.stageMetric_castSucc_apply]
   exact h
 
-/-- 标量 `stageMetric m` ↔ incoming（`m = j.castSucc`）。 -/
 private theorem scalar_of_incoming_Cg_P6M3 (K : RetainedCoreHistory.{u}) (j : Fin K.eventCount)
     {m : Fin (K.eventCount + 1)} (hm : j.castSucc = m) (v : ℝ)
     (z : (K.stage j.castSucc).Carrier) (x : (K.stage m).Carrier) (hx : HEq x z) :
@@ -160,7 +144,6 @@ private theorem scalar_of_incoming_Cg_P6M3 (K : RetainedCoreHistory.{u}) (j : Fi
   rw [ObservedHistory.stageMetric_castSucc_apply]
   rfl
 
-/-- witness `stageMetric m` → incoming（`m = j.castSucc`）。 -/
 private theorem witness_of_stage_Cg_P6M3 (K : RetainedCoreHistory.{u}) (j : Fin K.eventCount)
     {m : Fin (K.eventCount + 1)} (hm : j.castSucc = m) (v : ℝ) {ε C1 C2 : ℝ}
     (z : (K.stage j.castSucc).Carrier) (x : (K.stage m).Carrier) (hx : HEq x z)
@@ -177,8 +160,6 @@ end RetainedCoreHistory
 
 namespace ObservedHistory
 
-/-- **`_Cg_P6M3`（selection ⇒ SLT 终端 `hW`，半径索引，阈值 `Cg·R`）**：L11（`Rad ≤ L n` eventually）+ 指标 /
-度量识别 ⇒ G1y adapter 的 `hW`（incoming slab 形，witness 常数 = selection 的 `C1' C2'`）。 -/
 theorem hW_of_selection_Cg_P6M3 {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
     {K : ℕ → RetainedCoreHistory.{u}}
     {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ} (hjt : ∀ n, (K n).time (j n).castSucc < t n)
@@ -240,8 +221,6 @@ theorem hW_of_selection_Cg_P6M3 {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ
   rw [hσ n] at hw
   exact hw
 
-/-- **`_Cg_P6M3`（selection ⇒ SLT 窗口 `hgrad`，阈值 `Cg·R`）**：L9（窗口内 trace 点 Good；窗口时刻与基点同
-slab ⇒ 单点 trace）+ witness `gradient` 字段 ⇒ G1y adapter 的 `hgrad`（`Cgrad = C2'.toNNReal`）。 -/
 theorem hgrad_of_selection_Cg_P6M3 {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ} (hC2 : 0 ≤ C2')
     {K : ℕ → RetainedCoreHistory.{u}}
     {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ} (hjt : ∀ n, (K n).time (j n).castSucc < t n)
@@ -350,4 +329,4 @@ theorem hgrad_of_selection_Cg_P6M3 {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : 
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

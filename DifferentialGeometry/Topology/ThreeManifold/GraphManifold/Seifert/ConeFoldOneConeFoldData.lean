@@ -1,24 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldOneConeWalls
 
-/-!
-# The fold data of the one-cone shapes `(p, ⊤, ⊤)`
-
-Lane A4b2, milestones 6–7 (design `docs/geometrization/handoffs/20261004-design-a4-cone-fold.md`,
-§0, §8). For a shape with a cusp at `0` (`θ₂ = 0`) and a cone of order `p` at `v₁`
-(`θ₁ p = π`, so `p ≥ 2` and the shape is admissible, `admissible_of_mul_eq_pi`) the fold is the
-mirror `f = -conj ∘ F` of the core-replaced map `F` of `exists_foldCore`. It satisfies the frozen
-interface `ConeShape.FoldData` of `SF/ConeFoldSpec.lean` (`oneConeFoldData`):
-* `U` is the set of points near which `F` is smooth with nonzero Jacobian (off `v₁`), cut down to
-  positive Jacobian of `f` off `v₁`; the triangle lies in `U` because the Jacobian of `f` is
-  continuous and nonzero on the preconnected set `T \ {v₁}` (`isPreconnected_triangle_diff`) and
-  positive near `v₁`, where `f` is the branched model `coneApexOne p` (`det_pos_on_triangle`);
-* the wall neighbourhoods are `U ∩ refl⁻¹ U ∩ wallSet ∩ refl⁻¹ wallSet` outside the core disc,
-  on which the wall identities of `foldE` hold;
-* `bijOn_f` comes from A4Q's `bijOn_of_local'` with the wall values of `foldE`;
-* `‖f‖ = outerProfile K Y₁ Y₂ (Im z)` above height `2` and `‖f + 3/2‖ = G(η₀)` below
-  `η₀ = foldH/2` (the core lies below height `2` and above `η₀ = foldH/2`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -26,15 +7,13 @@ noncomputable section
 open Complex Filter Set Metric
 open scoped ComplexConjugate ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 open ConeLayout
 
 namespace ConeShape
 
 variable (σ : ConeShape)
-
-/-! ### Admissibility of the one-cone shapes -/
 
 theorem two_le_of_mul_eq_pi {p : ℕ} (hpθ : σ.θ₁ * p = Real.pi) : 2 ≤ p := by
   by_contra h
@@ -62,8 +41,6 @@ theorem admissible_of_mul_eq_pi {p : ℕ} (hpθ : σ.θ₁ * p = Real.pi) :
     have := Real.cos_le_cos_of_nonneg_of_le_pi σ.θ₁_pos.le (by linarith [Real.pi_pos]) hle
     rw [Real.cos_pi_div_three] at this
     exact this
-
-/-! ### The triangle minus `v₁` is preconnected -/
 
 theorem isPreconnected_triangle_diff : IsPreconnected (σ.triangle \ {σ.vertexOne}) := by
   have hW := σ.width_pos
@@ -134,8 +111,6 @@ theorem isPreconnected_triangle_diff : IsPreconnected (σ.triangle \ {σ.vertexO
     exact IsPreconnected.union (pt z.re Y) ⟨Y, ⟨hzY, le_rfl⟩, rfl⟩
       ⟨z.re, left_mem_uIcc, rfl⟩ (hvSc _ _ _) (hhSc _ _ _)
 
-/-! ### Facts about the core disc -/
-
 theorem foldH_half_lt_of_coreMap_le (hθ : σ.θ₂ = 0) {z : ℂ} (hz : 0 < z.im)
     (h : ‖σ.coreMap z‖ ≤ 89 / 1000) : σ.foldH / 2 < cuspZeroHeight z := by
   have hc := σ.outer_core_of_coreMap_le hz h
@@ -163,8 +138,6 @@ theorem not_core_of_wall {z : ℂ} (h₁ : Real.cos σ.θ₁ = 0 ∨ 1 / 2 ≤ R
   · exact absurd hw h0.ne'
   · exact absurd hw h1.ne'
   · exact absurd hw h2.ne'
-
-/-! ### The fold data -/
 
 theorem neg_conj_im (u : ℂ) : (-conj u).im = u.im := by simp
 
@@ -456,4 +429,4 @@ noncomputable def oneConeFoldData (hθ : σ.θ₂ = 0) {p : ℕ} (hpθ : σ.θ�
 
 end ConeShape
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

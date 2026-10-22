@@ -3,36 +3,13 @@ import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4RealizationC14Z
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4Complete
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdp01
 
-/-!
-# Register V4 yields the ENHANCED chain with (JA) on the FINAL family C14Z (lane C14-REG-CHAIN, G9)
-
-`register_yields_chainEJAZ_RGC` (re-base of G6's `register_yields_chainEJA_RGC` on the final closed
-family, review 71 D71-3) is lane FC39-V4C(b)'s final consumer `exists_closed_complete_V4C`
-with ONE more cap layer (`exists_chainEStrategy_RGC` at `closedStrategyCompleteV4C`: the enhanced
-planes producers of lane C14-PLANES merged with TCP05 / EGP06 / SGP04, in the register's slots) and
-ONE more exit on every member of every register's tail: at the SAME instance `F` of the final
-family `LocalChartPacketsC14Z` (`exists_closed_realization_C14Z_RGC`; the same `P_Z`, forgotten to
-`LocalChartPacketsC14` to build the chain), for every base point `x₀`, the chain on the
-enhanced planes with GAF01's (JA)
-
-`Ĉ : Gaf02ChainEJA F.family.toLocalChartPacketsC14 K (Ξ_j(Γ_j)) Γ Σ e c (stageCwAt_V4C R.stage)
-  (registerCadj_RGC K)`, `Ĉ.x₀ = x₀`,
-
-built in D66-2's order on the register's own stage data (review 66 D66-2 / D66-3 / D66-5), whose
-scale `s = Ĉ.toChain.scale` satisfies EDP01's (SD) with the REGISTER'S
-`C_ρ = closedScaleConstantV4 D T R.stage` (dominating EDP01's chain constant, fixed at the stage,
-before `Δ, Λ`), and whose `c₃` meets EDP-E's `c₃ < 10⁻⁵` and FDC02's
-`(1 + 2P_cgp)(5c₃/4) < 1/1000`. `T` refines `closedStrategyCompleteV4C`, so every register-level
-request and every native exit of `exists_closed_complete_V4C` holds verbatim.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry GC.Endpoint GC.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -47,11 +24,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-- **Register V4 yields the enhanced chain with (JA) on C14Z** (G9, see the module header): every
-conclusion of `exists_closed_complete_V4C` at a strategy refining `closedStrategyCompleteV4C`, and
-on every member of every register's tail, at the same instance of the final family, for every base
-point the chain on the enhanced planes with (JA) on the register's own stage data, with EDP01's (SD)
-at the register's `C_ρ` and the downstream bounds on `c₃`. -/
 theorem register_yields_chainEJAZ_RGC (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ x, 0 < x → 0 < A x) (Wseq : ℕ → CompactCarrier.{u})
     (gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier)
@@ -192,6 +164,5 @@ theorem register_yields_chainEJAZ_RGC (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ
       · exact hval.trans (mul_le_mul_of_nonneg_right hscaled hρp.le)
       · intro v
         exact (hder v).trans (mul_le_mul_of_nonneg_right hscaled (Real.sqrt_nonneg _))
-
 
 end DifferentialGeometry.Geometry.Collapse

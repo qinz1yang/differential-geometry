@@ -18,11 +18,6 @@ import DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality.Var
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorMetric
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
 
-/-!
-Actual original pole density limits give positive full angular rank on genuine birth intervals.
-The same metric and pole family precede all unit inward directions and initial frames.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -44,7 +39,6 @@ variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
   [modelBoundary : HasSmoothBoundary E H I]
   {M : Type*} [manifoldTopology : TopologicalSpace M] [manifoldCharts : ChartedSpace H M]
   [manifoldSmooth : IsManifold I ∞ M] [manifoldT2 : T2Space M]
-
 
 private theorem physicalBirthRank_infty_ne_zero : (∞ : WithTop ℕ∞) ≠ 0 := by simp
 

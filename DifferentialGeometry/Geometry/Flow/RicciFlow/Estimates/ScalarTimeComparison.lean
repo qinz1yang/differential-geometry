@@ -1,19 +1,10 @@
 import DifferentialGeometry.Analysis.ODE.QuadraticBackwardBound
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
 
-/-!
-# Scalar comparison on a genuine closed flow interval
-
-The actual solution supplies scalar time regularity. A quadratic derivative
-bound above a threshold controls the clipped reciprocal and therefore transfers
-an upper bound from the terminal time to earlier points of the same interval.
-Only interior derivatives are used; endpoints use the actual scalar continuity.
--/
-
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Set DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff NNReal Topology
@@ -24,8 +15,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsManifold I ∞ M] [T2Space M] {D : RealTimeInterval}
   {S : SolutionOn (I := I) (M := M) D}
 
-/-- The reciprocal clipped at a positive scalar threshold is Lipschitz on the
-actual closed interval, from a quadratic bound only above that threshold. -/
 theorem IsSolutionOn.lipschitzOnWith_inv_max_scalar_Icc
     (hS : IsSolutionOn S) {a b q : ℝ} {C : ℝ≥0} (hq : 0 < q)
     (hsub : Icc a b ⊆ D.carrier) (x : M)
@@ -44,8 +33,6 @@ theorem IsSolutionOn.lipschitzOnWith_inv_max_scalar_Icc
     exact hd.hasDerivAt
   · exact hbound
 
-/-- A terminal scalar ceiling propagates backward by the actual quadratic
-scalar-time bound, with its exact reciprocal time budget. -/
 theorem IsSolutionOn.scalar_le_of_quadratic_time_bound
     (hS : IsSolutionOn S) {a b q A B t : ℝ} {C : ℝ≥0}
     (hA : 0 < A) (hB : 0 < B) (hqA : q ≤ A)
@@ -66,8 +53,6 @@ theorem IsSolutionOn.scalar_le_of_quadratic_time_bound
     rw [hd.derivWithin (uniqueDiffWithinAt_Iic v)]
     exact hd.hasDerivAt
 
-/-- A closed-interval two-multiple bound with the original same-point scalar
-and derivative threshold. It assumes neither earlier curvature nor survival. -/
 theorem IsSolutionOn.scalar_le_two_mul_of_quadratic_time_bound
     (hS : IsSolutionOn S) {a b q A t : ℝ} {C : ℝ≥0}
     (hA : 0 < A) (hqA : q ≤ A) (hsub : Icc a b ⊆ D.carrier) (x : M)
@@ -82,4 +67,4 @@ theorem IsSolutionOn.scalar_le_two_mul_of_quadratic_time_bound
   have htwo : A⁻¹ = 2 * (2 * A)⁻¹ := by field_simp
   linarith only [hhalf, htwo]
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

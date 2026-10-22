@@ -1,37 +1,15 @@
 import DifferentialGeometry.Geometry.Collapse.CutPieceBalls
 import DifferentialGeometry.Geometry.Collapse.BoundaryZeroScale
 
-/-!
-# LC88: the distance-nine buffer and the localisation of selected balls
-
-Blueprint row LC88 (`def:collapse-boundary-packet`, master207A), the "noncircular sufficient
-localization argument": interior selected centres have `d(i, ∂W) > 10`; if a point of a selected
-zero ball `B(i, r)` carries a tangent plane of curvature at most `-1/8` while the zero packet's
-normalized lower bound `sec ≥ -1/(60 r)²` holds there, then `r ≤ √8/60 < 1/20`, and the ENTIRE
-selected ball lies at distance greater than nine from the boundary.
-
-* `nine_lt_distanceToBoundary_of_mem_ball`: `d(i, ∂W) > 10` and `r ≤ 1` give `d(y, ∂W) > 9` for
-  every `y` in the `g`-ball `B(i, r)` (intrinsic distance `riemannianEDistOf g`).
-* `boundary_localization`: the composition with the curvature-scale arithmetic
-  `zeroScale_le_of_sectional_lower_bound` (Codex X78, `Geometry/Collapse/BoundaryZeroScale.lean`).
-
-The premise layer of LC88 (the four KL 16.1 premises as data) is NOT encoded here: the tree's
-`CuspEmbedding` (`Geometry/Collapse/CuspBoundary.lean`) is uninhabited as written (its field
-`boundary_preimage` parses as `(p ∈ cuspDomain → toFun p ∈ ∂W) ↔ p.2.val 0 = 0`), so any record
-built on `NearlyCuspidalBoundary` would be vacuous; see the lane sheet.
--/
-
 set_option autoImplicit false
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Geometry.Riemannian GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Geometry.Curvature
 open Set
 open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.Geometry.Collapse
 universe u
 
-/-- LC88 buffer: if `d(i, ∂W) > 10`, every point of the `g`-ball `B(i, r)` with `r ≤ 1` has
-distance greater than nine from the boundary. -/
 theorem nine_lt_distanceToBoundary_of_mem_ball (W : CompactCarrier.{u})
     (g : SmoothRiemannianMetric W.model W.Carrier) {i x : W.Carrier} {r : ℝ} (hr : r ≤ 1)
     (hi : ENNReal.ofReal boundaryBufferDistance < distanceToBoundary W g i)
@@ -52,11 +30,6 @@ theorem nine_lt_distanceToBoundary_of_mem_ball (W : CompactCarrier.{u})
   rw [h10] at this
   exact lt_irrefl _ this
 
-/-- LC88 localisation (the noncircular sufficient argument of the row): at any point `x` (in the
-row, a point of the selected ball `B(i, r)` meeting the retained collar) where the zero packet's
-normalized lower bound `sec ≥ -1/(60 r)²` holds and some nondegenerate plane has curvature at most
-`-1/8`, the radius satisfies `r ≤ √8/60 < 1/20`; if moreover `d(i, ∂W) > 10`, the WHOLE ball
-`B(i, r)` lies at distance greater than nine from the boundary. -/
 theorem boundary_localization (W : CompactCarrier.{u})
     (g : SmoothRiemannianMetric W.model W.Carrier) {i x : W.Carrier} {r : ℝ} (hr : 0 < r)
     (v w : TangentSpace W.model x)

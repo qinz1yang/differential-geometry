@@ -1,24 +1,6 @@
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShaveSteps
 import DifferentialGeometry.Geometry.Comparison.Nonnegative.BoundaryConcavity
 
-/-!
-# S-SHAVE: concavity of the boundary distance on a surface (finite CG 1.10)
-
-Lane CMS-B. For a complete metric `g` of class `C^{r+1}` (`3 ≤ r`, `hnorm`) with `sec ≥ 0` on a
-surface (`finrank ℝ E = 2`) and a closed totally convex set `C`, the function
-`t ↦ d(γ_p t, ∂C)` is concave on every interval `[0, ℓ]` mapped into `C` by the geodesic
-`γ_p = π ∘ φ_·(p)` (`concaveOn_infDist_frontier_geodesicFlow`, the frozen S-SHAVE name of
-`build-logs/scratch/D-CMS/FiniteSoulInterfaces.lean`, with the review's correction D2: `hdim`
-added, `IsCompact C` weakened to `IsClosed C`, `hint` and `0 ≤ ℓ` dropped as unused).
-
-Route (finite form of the smooth `concaveOn_infDist_boundary`,
-Nonnegative/BoundaryConcavity.lean:832): `concaveOn_of_linear_upper_support` (imported, pure real
-analysis); at an interior parameter `s`, either the whole open arc lies on `∂C` (open core
-`proj_geodesicFlow_mem_interior`, `ShaveOpenCore.lean`), where the function vanishes, or `γ_p s`
-is an interior point and the two one-sided steps `infDist_frontier_step` (`ShaveSteps.lean`) along
-`± γ_p'(s)/|γ_p'(s)|` give the linear upper support with slope `-|p| g(u, γ_p'(s)/|p|)`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -39,7 +21,6 @@ attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddC
 
 variable {r : ℕ∞}
 
-/-- **Linear upper support of `d(γ_p ·, ∂C)` at an interior point of `C`.** -/
 theorem exists_upper_support_infDist_frontier_geodesicFlow
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 3 ≤ r)
@@ -88,7 +69,6 @@ theorem exists_upper_support_infDist_frontier_geodesicFlow
   have hue' : g.inner (g.geodesicFlow p s).proj u e' = -g.inner (g.geodesicFlow p s).proj u e := by
     rw [he'def, shaveInner_smul_right]
     ring
-  -- the geodesic read from `s`
   have hflow : ∀ y : ℝ, (g.geodesicFlow p y).proj =
       g.expMap (⟨(g.geodesicFlow p s).proj, (y - s) • v⟩ : TangentBundle I M) := by
     intro y
@@ -153,9 +133,6 @@ theorem exists_upper_support_infDist_frontier_geodesicFlow
     refine hres.trans (le_of_eq ?_)
     ring
 
-/-- **B4.5 — concavity of the boundary distance along geodesics in `C` (finite CG 1.10,
-dimension two).** The frozen S-SHAVE statement with the review's correction D2 (`hdim`; `IsClosed`
-for `IsCompact`; the unused `hint`, `0 ≤ ℓ` dropped). -/
 theorem concaveOn_infDist_frontier_geodesicFlow
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 3 ≤ r)

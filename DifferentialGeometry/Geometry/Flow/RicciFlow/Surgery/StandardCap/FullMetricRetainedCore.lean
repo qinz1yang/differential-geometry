@@ -11,7 +11,7 @@ open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology ENNReal
-namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.StandardCap
 private abbrev FullCoreTensorGE3 := EuclideanSpace ℝ (Fin 3)
 private abbrev FullCoreTensorGIC := (𝓡 2).prod 𝓘(ℝ)
 private local instance {B : ℝ} {hB : 0 < B} : ChartedSpace FullCoreTensorGE3 (InsertionQuotient hB) :=
@@ -125,4 +125,4 @@ theorem finiteFullPreparedMetric_retainedCore_inner :
     have h : metricAgreement (κ q) :=
       finiteFullPreparedMetric_retainedCore_collar I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w b' q
     exact hq ▸ h
-end DifferentialGeometry.PDE.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.StandardCap

@@ -12,7 +12,7 @@ open DifferentialGeometry.Geometry.Curvature.DimensionThree
 open CovariantDerivative
 open scoped Bundle Manifold ContDiff RealInnerProductSpace
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -127,4 +127,4 @@ theorem exists_nonnegative_curvatureOperator_sections_terminal_evolution
       (fun v => (hode x v b).hasDerivWithinAt)
     exact hd
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

@@ -7,7 +7,7 @@ open Set Bundle Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology ENNReal
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 
 theorem PartialStandardSolution.leastUpperRicciAt_initial_tip
@@ -65,4 +65,4 @@ theorem PartialStandardSolution.exists_positive_upperRicci_seed_before
   have hlower := (abs_lt.mp hclose).1
   linarith only [hlower]
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

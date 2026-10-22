@@ -1,21 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6GapProdFinalJ6W
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6DrvResEngineSupplyT0K
 
-/-!
-# FSUP G4：final producer 的元组档孪生（`_FS`；路线 A：conj2 前提档同改为 `thetaF_FS` 的元组档）
-
-`P6GapProdFinalJ6W`（sha256 `c91a052c18370fbc`）的文本孪生，只动两处：
-(i) `∀ p recordsK` 块（conj2）的前提档由固定 1/(n+1) 档（`ζ = δ₀ = 1/(n+1)`、`Rn = n+1`、`m₀ = n+2`）换成
-调用方给定的元组档 `(ζ, Rn, δ₀, m₀)`，J7b 因子 `n+1` 换成 `max (n+1) (Nf n)`
-（`HgwResJFOpen_FS` / `HgwResJF8Open_FS`，逐字缩写 def，非合同 Prop）；
-(ii) `diagonalPack_nom_CXKN`（本就对 `(Cb Rn ζ δ₀ m₀)` 参数化）按元组档调用，所得 `δ ≤ δ₀`、精度 `≤ ζ`、
-半径 `≥ Rn`、阶 `≥ m₀` 经 `ζ ≤ 1/(n+1)` 等降为固定档喂给 `hJ11F / hJ15F / hdistC`（它们的前提档不变）；
-J6 由 `j6N_of_recent_aSeed_FS`
-（`birthN_aSeed_T0K` 的 hwit 版，因子 `max (n+1) (Nf n)`）给出，`n+1` 因子的 J6 由单调性推出。
-**不改** tracked 的 `diagonalPack_nom_CXKN`（J 侧 consumer 在用）。
-生成器 `build-logs/scratch/O-CH11-FSUP/gen/g8_gp.py`。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -24,33 +9,32 @@ open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
-open GC.LongTime.Ch11 (p6CoarseC_C11GT6 p6CoarseC_eq_C11GT6 p6FineEta_C11GT6 p6FineEta_pos_C11GT6
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.LongTime (p6CoarseC_C11GT6 p6CoarseC_eq_C11GT6 p6FineEta_C11GT6 p6FineEta_pos_C11GT6
   p6FineEta_le_C11GT6)
 
 namespace ObservedHistory
 
-open GC.LongTime.Ch11 (p6CoarseCH2_CH2 one_le_p6CoarseCH2_CH2 p6CoarseC_le_p6CoarseCH2_CH2)
+open DifferentialGeometry.RicciFlow.LongTime (p6CoarseCH2_CH2 one_le_p6CoarseCH2_CH2 p6CoarseC_le_p6CoarseCH2_CH2)
 
-/-- KNOM 阈值（元组档）：`diagonalPack_nom_CXKN` 取档 `(Cb = 1/(n+1)², Rn, ζ, δ₀, m₀, Q := 0)` 的 `Tmin`。 -/
 def lateThrJF_FS {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {q : CutoffParameters}
-    (records : GC.LongTime.Ch11.CutoffRecords_C11S F q)
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
+    (records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords_C11S F q)
     (hP5L : ∀ (D ε : ℝ) (m : ℕ), 0 < ε → ∃ T : ℝ, ∀ k, ∃ p : CutoffParameters,
       p.delta = q.delta ∧ p.neckRadius = q.neckRadius ∧ p.fixed = q.fixed ∧
       p.recenterConstant = q.recenterConstant ∧ D ≤ p.modelRadius ∧ p.modelAccuracy ≤ ε ∧
       m ≤ p.modelOrder ∧ ∃ rs : ∀ i : Fin (F.tower.history k).eventCount,
         T ≤ (F.tower.history k).time i.succ →
         GeometricCutoffRecord (F.tower.history k).toHistory i p,
-      (∀ i hi b, GC.LongTime.Ch11.linkedCanonicalWindow_C11E ((rs i hi).static b)) ∧
+      (∀ i hi b, DifferentialGeometry.RicciFlow.LongTime.linkedCanonicalWindow_C11E ((rs i hi).static b)) ∧
       ∀ i hi, (rs i hi).nominalRadius = (records k i).nominalRadius ∧
         (rs i hi).delta = (records k i).delta ∧
         (rs i hi).order = (records k i).order ∧
@@ -66,12 +50,10 @@ def lateThrJF_FS {P : OrientedThreeStage.{u}} {g : P.Metric}
     (fun n => 1 / ((n : ℝ) + 1) ^ 2) Rn ζ δ₀ m₀ (fun n => ⟨by positivity, le_rfl⟩) hζ hδ₀ ha₀
     (fun _ => 0) hP5L hδq hanti)
 
-/-- **J6（元组因子，`_FS`，PROVED）**：实际 `records` 上 hwit + recent（因子 `max (n+1) (Nf n)`，
-`birthN_aSeed_T0K`）+ cutoff `K₀ = c·aSeed` ⇒ J6' `max (n+1) (Nf n)·max((n+1)/c, Qs) ≤ scale`。 -/
 theorem j6N_of_recent_aSeed_FS {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {q : CutoffParameters}
-    (records : GC.LongTime.Ch11.CutoffRecords_C11S F q)
-    (hrcs : GC.LongTime.Ch11.RecentCutoffSupply_C11S records)
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
+    (records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords_C11S F q)
+    (hrcs : DifferentialGeometry.RicciFlow.LongTime.RecentCutoffSupply_C11S records)
     (hanti : AntitoneOn q.neckRadius (Ici 0)) (hδq : Tendsto q.delta atTop (𝓝 0))
     (ind : ℕ → ℕ) (Nf : ℕ → ℝ) {T₀ c aS Tn Tno R : ℕ → ℝ}
     (hTr : ∀ n, recentThrN_HNS hrcs Nf n ≤ T₀ n)
@@ -98,12 +80,9 @@ theorem j6N_of_recent_aSeed_FS {P : OrientedThreeStage.{u}} {g : P.Metric}
   rw [max_eq_right hρc]
   exact birthN_aSeed_T0K records hrcs hanti hδq ind Nf hTr hT₀Λ hT0k hc hTno hTno0 h2c haS n i hi b
 
-/-- 缩档后的 conj2（含 conj1 的 `DepthExtendable` 合取），逐字缩写 def（非合同 Prop）：GP final producer 的
-`hOpenFJ{8}` 型，唯一改动——`∀ p recordsK` 块前提档由固定 1/(n+1) 档换成元组档
-`(ζ n, Rn n, m₀ n, δ₀ n)`，J7b 因子 `n+1` 换成 `max (n+1) (Nf n)`。 -/
 def HgwResJFOpen_FS {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (q : CutoffParameters)
-    (records : GC.LongTime.Ch11.CutoffRecords_C11S F q) (ε C1 C2 : ℝ) (Ctime : ℝ≥0) (a₀ : ℝ)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters)
+    (records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords_C11S F q) (ε C1 C2 : ℝ) (Ctime : ℝ≥0) (a₀ : ℝ)
     (T₀ Qt : ℕ → ℝ) (Nf ζ Rn δ₀ : ℕ → ℝ) (m₀ : ℕ → ℕ) : Prop :=
   ∀ A : ℝ, 1 < A → ∀ (ind : ℕ → ℕ),
         let Ho : ℕ → RetainedCoreHistory.{u} := fun k => F.tower.history (ind k)
@@ -111,7 +90,7 @@ def HgwResJFOpen_FS {P : OrientedThreeStage.{u}} {g : P.Metric}
           (pTo : ∀ k, ((Ho k).toHistory.stageAt (Tno k)).Carrier) (r : ℕ → ℝ)
           (hr : ∀ k, 0 < r k), (∀ k : ℕ, (k : ℝ) + 1 ≤ (Tno k : ℝ)) →
           (∀ k, 2 * r k ^ 2 < (Tno k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
           (∀ k, ENNReal.ofReal (A⁻¹ * r k ^ 3) ≤ ballVolume ((Ho k).toHistory.stageMetric
             ((Ho k).toHistory.activeStage (Tno k)) (Tno k)) (pTo k) (r k)) →
         let c : ℕ → ℝ := fun k => r k ^ 2
@@ -123,7 +102,7 @@ def HgwResJFOpen_FS {P : OrientedThreeStage.{u}} {g : P.Metric}
           (Ho k).castRescale_P6X (hc k) (Tno k) (pTo k)
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
           (∀ k, T₀ k ≤ c k * (aSeed k : ℝ)) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
@@ -196,12 +175,9 @@ def HgwResJFOpen_FS {P : OrientedThreeStage.{u}} {g : P.Metric}
           (∀ φ : ℕ → ℕ, StrictMono φ → ∃ ψ : ℕ → ℕ, StrictMono ψ ∧
             ∀ T : ℝ, 0 < T → ObservedHistory.DepthExtendable Kh σ y R (φ ∘ ψ) T)
 
-/-- 缩档后的 conj2（含 conj1 的 `DepthExtendable` 合取），逐字缩写 def（非合同 Prop）：GP final producer 的
-`hOpenFJ{8}` 型，唯一改动——`∀ p recordsK` 块前提档由固定 1/(n+1) 档换成元组档
-`(ζ n, Rn n, m₀ n, δ₀ n)`，J7b 因子 `n+1` 换成 `max (n+1) (Nf n)`。 -/
 def HgwResJF8Open_FS {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (q : CutoffParameters)
-    (records : GC.LongTime.Ch11.CutoffRecords_C11S F q) (ε C1 C2 : ℝ) (Ctime : ℝ≥0) (a₀ : ℝ)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters)
+    (records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords_C11S F q) (ε C1 C2 : ℝ) (Ctime : ℝ≥0) (a₀ : ℝ)
     (T₀ Qt : ℕ → ℝ) (Nf ζ Rn δ₀ : ℕ → ℝ) (m₀ : ℕ → ℕ) : Prop :=
   ∀ A : ℝ, 1 < A → ∀ (ind : ℕ → ℕ),
         let Ho : ℕ → RetainedCoreHistory.{u} := fun k => F.tower.history (ind k)
@@ -209,7 +185,7 @@ def HgwResJF8Open_FS {P : OrientedThreeStage.{u}} {g : P.Metric}
           (pTo : ∀ k, ((Ho k).toHistory.stageAt (Tno k)).Carrier) (r : ℕ → ℝ)
           (hr : ∀ k, 0 < r k), (∀ k : ℕ, (k : ℝ) + 1 ≤ (Tno k : ℝ)) →
           (∀ k, 2 * r k ^ 2 < (Tno k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
           (∀ k, ENNReal.ofReal (A⁻¹ * r k ^ 3) ≤ ballVolume ((Ho k).toHistory.stageMetric
             ((Ho k).toHistory.activeStage (Tno k)) (Tno k)) (pTo k) (r k)) →
         let c : ℕ → ℝ := fun k => r k ^ 2
@@ -221,7 +197,7 @@ def HgwResJF8Open_FS {P : OrientedThreeStage.{u}} {g : P.Metric}
           (Ho k).castRescale_P6X (hc k) (Tno k) (pTo k)
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
           (∀ k, T₀ k ≤ c k * (aSeed k : ℝ)) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
@@ -297,19 +273,18 @@ def HgwResJF8Open_FS {P : OrientedThreeStage.{u}} {g : P.Metric}
           (∀ φ : ℕ → ℕ, StrictMono φ → ∃ ψ : ℕ → ℕ, StrictMono ψ ∧
             ∀ T : ℝ, 0 < T → ObservedHistory.DepthExtendable Kh σ y R (φ ∘ ψ) T)
 
-/-- final producer（元组档，`_FS`）：见文件头。 -/
 theorem hgapJF_locCR_of_producers_J16_FS {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     (hanti : AntitoneOn q.neckRadius (Ici 0))
     (hδq : Tendsto q.delta atTop (𝓝 0))
-    (records : GC.LongTime.Ch11.CutoffRecords_C11S F q)
+    (records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords_C11S F q)
     (hP5L : ∀ (D ε : ℝ) (m : ℕ), 0 < ε → ∃ T : ℝ, ∀ k, ∃ p : CutoffParameters,
       p.delta = q.delta ∧ p.neckRadius = q.neckRadius ∧ p.fixed = q.fixed ∧
       p.recenterConstant = q.recenterConstant ∧ D ≤ p.modelRadius ∧ p.modelAccuracy ≤ ε ∧
       m ≤ p.modelOrder ∧ ∃ rs : ∀ i : Fin (F.tower.history k).eventCount,
         T ≤ (F.tower.history k).time i.succ →
         GeometricCutoffRecord (F.tower.history k).toHistory i p,
-      (∀ i hi b, GC.LongTime.Ch11.linkedCanonicalWindow_C11E ((rs i hi).static b)) ∧
+      (∀ i hi b, DifferentialGeometry.RicciFlow.LongTime.linkedCanonicalWindow_C11E ((rs i hi).static b)) ∧
       ∀ i hi, (rs i hi).nominalRadius = (records k i).nominalRadius ∧
         (rs i hi).delta = (records k i).delta ∧
         (rs i hi).order = (records k i).order ∧
@@ -318,7 +293,7 @@ theorem hgapJF_locCR_of_producers_J16_FS {P : OrientedThreeStage.{u}} {g : P.Met
         ∀ (b) (z : ThreeBall),
           ((rs i hi).static b).inclusion (((rs i hi).static b).witness.cap z) =
             ((records k i).static b).inclusion (((records k i).static b).witness.cap z))
-    {Ctime₀ : ℝ≥0} (hTD : GC.LongTime.Ch11.TimeDerivativeSupply_C11E F q.neckRadius Ctime₀)
+    {Ctime₀ : ℝ≥0} (hTD : DifferentialGeometry.RicciFlow.LongTime.TimeDerivativeSupply_C11E F q.neckRadius Ctime₀)
     (hCt0 : Ctime₀ ≤ Ctime)
     {a₀ : ℝ} (ha₀ : 0 < a₀)
     (hHI : ∀ n x, InFixedHamiltonIveyRegion ((F.tower.history n).initialMetric 0) a₀ x ∧
@@ -329,7 +304,7 @@ theorem hgapJF_locCR_of_producers_J16_FS {P : OrientedThreeStage.{u}} {g : P.Met
     (hm₀ : ∀ n : ℕ, n + 2 ≤ m₀ n)
     {T₀ Qt : ℕ → ℝ}
     (hT₀ : ∀ n, lateThrJF_FS records hP5L hδq hanti ha₀ Rn ζ δ₀ m₀ hζ hδ₀ n ≤ T₀ n)
-    (hrcs : GC.LongTime.Ch11.RecentCutoffSupply_C11S records)
+    (hrcs : DifferentialGeometry.RicciFlow.LongTime.RecentCutoffSupply_C11S records)
     (hTrN : ∀ n, recentThrN_HNS hrcs Nf n ≤ T₀ n)
     (hT₀Λ : ∀ n, lateLambdaThr_P6HA q hδq ≤ T₀ n)
     (hJ11F : ∀ A : ℝ, 1 < A → ∀ (ind : ℕ → ℕ),
@@ -338,7 +313,7 @@ theorem hgapJF_locCR_of_producers_J16_FS {P : OrientedThreeStage.{u}} {g : P.Met
           (pTo : ∀ k, ((Ho k).toHistory.stageAt (Tno k)).Carrier) (r : ℕ → ℝ)
           (hr : ∀ k, 0 < r k), (∀ k : ℕ, (k : ℝ) + 1 ≤ (Tno k : ℝ)) →
           (∀ k, 2 * r k ^ 2 < (Tno k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
           (∀ k, ENNReal.ofReal (A⁻¹ * r k ^ 3) ≤ ballVolume ((Ho k).toHistory.stageMetric
             ((Ho k).toHistory.activeStage (Tno k)) (Tno k)) (pTo k) (r k)) →
         let c : ℕ → ℝ := fun k => r k ^ 2
@@ -350,7 +325,7 @@ theorem hgapJF_locCR_of_producers_J16_FS {P : OrientedThreeStage.{u}} {g : P.Met
           (Ho k).castRescale_P6X (hc k) (Tno k) (pTo k)
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
           ∀ (hT₀l : ∀ k, T₀ k ≤ c k * (aSeed k : ℝ)),
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
@@ -437,7 +412,7 @@ theorem hgapJF_locCR_of_producers_J16_FS {P : OrientedThreeStage.{u}} {g : P.Met
           (pTo : ∀ k, ((Ho k).toHistory.stageAt (Tno k)).Carrier) (r : ℕ → ℝ)
           (hr : ∀ k, 0 < r k), (∀ k : ℕ, (k : ℝ) + 1 ≤ (Tno k : ℝ)) →
           (∀ k, 2 * r k ^ 2 < (Tno k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
           (∀ k, ENNReal.ofReal (A⁻¹ * r k ^ 3) ≤ ballVolume ((Ho k).toHistory.stageMetric
             ((Ho k).toHistory.activeStage (Tno k)) (Tno k)) (pTo k) (r k)) →
         let c : ℕ → ℝ := fun k => r k ^ 2
@@ -449,7 +424,7 @@ theorem hgapJF_locCR_of_producers_J16_FS {P : OrientedThreeStage.{u}} {g : P.Met
           (Ho k).castRescale_P6X (hc k) (Tno k) (pTo k)
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
           ∀ (hT₀l : ∀ k, T₀ k ≤ c k * (aSeed k : ℝ)),
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
@@ -571,12 +546,10 @@ theorem hgapJF_locCR_of_producers_J16_FS {P : OrientedThreeStage.{u}} {g : P.Met
     hOpenFJ A hA ind Tno pTo r hr hlate htime hsmallo hvolo aSeed haT hclock h1 hsm
     hT₀l    seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hroomT hradii hQρ
     hroom hball hdistσ hfin hlt
-  -- D-7：records / J4 / J5 / J8 取 KNOM 的一次 `choose_spec`（固定档 ζ = δ₀ = 1/(n+1)、Rn = n+1、m₀ = n+2）
   obtain ⟨p, recordsK0, hcan0, hδT, haccT, hradT, hordT, -, hJ80, -, -, hnom⟩ :=
     Classical.choose_spec (diagonalPack_nom_CXKN (H := F.tower.history) records
       (fun n => 1 / ((n : ℝ) + 1) ^ 2) Rn ζ δ₀ m₀ (fun n => ⟨by positivity, le_rfl⟩)
       hζ hδ₀ ha₀ (fun _ => 0) hP5L hδq hanti) T₀ hT₀' ind
-  -- 元组档 ⇒ 固定 1/(n+1) 档（供 hJ11F / hJ15F / hdistC 等下游使用）
   have hδ := fun n i hi => (hδT n i hi).trans (hδ₀le n)
   have hacc := fun n => (haccT n).trans (hζle n)
   have hrad := fun n => (hRn n).trans (hradT n)
@@ -591,7 +564,6 @@ theorem hgapJF_locCR_of_producers_J16_FS {P : OrientedThreeStage.{u}} {g : P.Met
   have hTnoEq : ∀ n, (Tno n : ℝ) = c n * (Tn n : ℝ) := fun n => by
     have : (Tn n : ℝ) = (Tno n : ℝ) / c n := rfl
     rw [this]; field_simp [(hc n).ne']
-  -- D-25-3：J6 欠账落在实际调用处——在 SCRS⁺ 解包的实际 `records` 上同时绑定三项，再喂 J6
   have hwit : ∀ n i hi b, ((recordsK n i hi).static b).neck.scale =
       ((records (ind n) i).static b).neck.scale :=
     fun n i hi b => (hnom n i ((hT₀l n).trans hi)).2.2.2.2.1 b
@@ -621,7 +593,6 @@ theorem hgapJF_locCR_of_producers_J16_FS {P : OrientedThreeStage.{u}} {g : P.Met
     hT₀l    seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hroomT hradii hQρ
     hroom hball hdistσ hfin hlt
     p recordsK0 hcan hδ hacc hrad hord hJ8 hwit hJ6
-  -- 重标度窗口 HI（年龄 `0 + τ`）⇐ 原尺度 records + 初始 HI（同 jointD 映射）
   have hpin : ∀ n (τ' : Icc (0 : ℝ) (Kh n).horizon) (x : ((Kh n).stageAt τ').Carrier),
       InFixedHamiltonIveyRegion ((Kh n).stageMetric ((Kh n).activeStage τ') τ') (0 + τ') x :=
     fun n => (Ho n).toHistory.hpin_rescale_P6X3 (hc n) (records (ind n)) ha₀ (hHI (ind n))
@@ -648,10 +619,8 @@ theorem hgapJF_locCR_of_producers_J16_FS {P : OrientedThreeStage.{u}} {g : P.Met
     have ha1 : (1 : ℝ) ≤ (σ n : ℝ) - T / R n := (h1 n).trans hn
     calc (1 : ℝ) ≤ R n * 1 := by linarith [hR1 n]
       _ ≤ R n * ((σ n : ℝ) - T / R n) := mul_le_mul_of_nonneg_left ha1 (by linarith [hR1 n])
-  -- event `hclosG` ⇐ J16 `hscalU` + first exit（同 jointD）
   have hclosG := hclosG_of_firstExit_P6M4 Kh Tn aSeed σ haT hsT has pT seedTrace y R L hRpos
     (fun _ => 1) hL hsm hclock hRr1 hwin hlateR le_rfl hpin hJ16
-  -- 条件形 `hdistC`（FINALQ G1）：`R ≤ Q`、`2 < Tn`（原尺度 `2 r² < Tno`）、其余为 ∃ 元组自有数据
   have hRQ : ∀ n, R n ≤ c n * max (((n : ℝ) + 1) / c n) (q.neckRadius (Tno n) ^ 2)⁻¹ := by
     intro n
     refine (hQρ n).trans ?_
@@ -701,31 +670,30 @@ theorem hgapJF_locCR_of_producers_J16_FS {P : OrientedThreeStage.{u}} {g : P.Met
     fun n hK => (Ho n).phiAlmostNonnegative_finalSlab_rescale_P6WR2 hphi (hc n) (records (ind n))
       ha₀ (hHI (ind n)) (le_max_left _ _) hK,
     fun n => (Ho n).eventSlabsDerivT_rescale_P6KT (hc n)
-      (GC.LongTime.Ch11.hslabKT_of_supply_P6KT2 hTD le_rfl hanti (fun t ht => q.neckRadius_pos t ht)
+      (DifferentialGeometry.RicciFlow.LongTime.hslabKT_of_supply_P6KT2 hTD le_rfl hanti (fun t ht => q.neckRadius_pos t ht)
         ind (fun n => max (((n : ℝ) + 1) / c n) (q.neckRadius (Tno n) ^ 2)⁻¹)
         (fun n => (Tno n : ℝ)) (fun _ => le_max_right _ _) n),
     fun n hK => (Ho n).derivativeBoundBefore_finalSlab_min_rescale_P6KT (hc n)
       (tK := (Tno n : ℝ))
-      (fun hK' => GC.LongTime.Ch11.finalSlabDerivT_of_supply_P6KT hTD le_rfl (ind n)
-        (fun _ ht0 htK => GC.LongTime.Ch11.ceil_of_antitone_P6KT2 hanti
+      (fun hK' => DifferentialGeometry.RicciFlow.LongTime.finalSlabDerivT_of_supply_P6KT hTD le_rfl (ind n)
+        (fun _ ht0 htK => DifferentialGeometry.RicciFlow.LongTime.ceil_of_antitone_P6KT2 hanti
           (fun t ht => q.neckRadius_pos t ht) (le_max_right _ _) ht0 htK.le) hK') hK,
     fun n => max_le (h1 n) (by rw [div_le_iff₀ (hc n)]; linarith [hT₀l n]),
     hCWS, ⟨κd, hκd, hvolK_of_orig_P6CK (Ho := Ho) (c := c) hc σ y R hRpos hvolO⟩,
     ⟨1, one_pos, hpinL⟩, hdistC, ⟨κ, ρV, hκ, hρV, hκR, hκRF⟩, hclosG, hclosGF⟩
 
-/-- final J8 producer（元组档，`_FS`，CH2 ceiling）：见文件头。 -/
 theorem hgapJF8_locCR_of_producers_J16_FS_CH2 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     (hanti : AntitoneOn q.neckRadius (Ici 0))
     (hδq : Tendsto q.delta atTop (𝓝 0))
-    (records : GC.LongTime.Ch11.CutoffRecords_C11S F q)
+    (records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords_C11S F q)
     (hP5L : ∀ (D ε : ℝ) (m : ℕ), 0 < ε → ∃ T : ℝ, ∀ k, ∃ p : CutoffParameters,
       p.delta = q.delta ∧ p.neckRadius = q.neckRadius ∧ p.fixed = q.fixed ∧
       p.recenterConstant = q.recenterConstant ∧ D ≤ p.modelRadius ∧ p.modelAccuracy ≤ ε ∧
       m ≤ p.modelOrder ∧ ∃ rs : ∀ i : Fin (F.tower.history k).eventCount,
         T ≤ (F.tower.history k).time i.succ →
         GeometricCutoffRecord (F.tower.history k).toHistory i p,
-      (∀ i hi b, GC.LongTime.Ch11.linkedCanonicalWindow_C11E ((rs i hi).static b)) ∧
+      (∀ i hi b, DifferentialGeometry.RicciFlow.LongTime.linkedCanonicalWindow_C11E ((rs i hi).static b)) ∧
       ∀ i hi, (rs i hi).nominalRadius = (records k i).nominalRadius ∧
         (rs i hi).delta = (records k i).delta ∧
         (rs i hi).order = (records k i).order ∧
@@ -734,7 +702,7 @@ theorem hgapJF8_locCR_of_producers_J16_FS_CH2 {P : OrientedThreeStage.{u}} {g : 
         ∀ (b) (z : ThreeBall),
           ((rs i hi).static b).inclusion (((rs i hi).static b).witness.cap z) =
             ((records k i).static b).inclusion (((records k i).static b).witness.cap z))
-    {Ctime₀ : ℝ≥0} (hTD : GC.LongTime.Ch11.TimeDerivativeSupply_C11E F q.neckRadius Ctime₀)
+    {Ctime₀ : ℝ≥0} (hTD : DifferentialGeometry.RicciFlow.LongTime.TimeDerivativeSupply_C11E F q.neckRadius Ctime₀)
     (hCt0 : Ctime₀ ≤ Ctime)
     {a₀ : ℝ} (ha₀ : 0 < a₀)
     (hHI : ∀ n x, InFixedHamiltonIveyRegion ((F.tower.history n).initialMetric 0) a₀ x ∧
@@ -745,7 +713,7 @@ theorem hgapJF8_locCR_of_producers_J16_FS_CH2 {P : OrientedThreeStage.{u}} {g : 
     (hm₀ : ∀ n : ℕ, n + 2 ≤ m₀ n)
     {T₀ Qt : ℕ → ℝ}
     (hT₀ : ∀ n, lateThrJF_FS records hP5L hδq hanti ha₀ Rn ζ δ₀ m₀ hζ hδ₀ n ≤ T₀ n)
-    (hrcs : GC.LongTime.Ch11.RecentCutoffSupply_C11S records)
+    (hrcs : DifferentialGeometry.RicciFlow.LongTime.RecentCutoffSupply_C11S records)
     (hTrN : ∀ n, recentThrN_HNS hrcs Nf n ≤ T₀ n)
     (hT₀Λ : ∀ n, lateLambdaThr_P6HA q hδq ≤ T₀ n)
     (hJ11F8 : ∀ A : ℝ, 1 < A → ∀ (ind : ℕ → ℕ),
@@ -754,7 +722,7 @@ theorem hgapJF8_locCR_of_producers_J16_FS_CH2 {P : OrientedThreeStage.{u}} {g : 
           (pTo : ∀ k, ((Ho k).toHistory.stageAt (Tno k)).Carrier) (r : ℕ → ℝ)
           (hr : ∀ k, 0 < r k), (∀ k : ℕ, (k : ℝ) + 1 ≤ (Tno k : ℝ)) →
           (∀ k, 2 * r k ^ 2 < (Tno k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
           (∀ k, ENNReal.ofReal (A⁻¹ * r k ^ 3) ≤ ballVolume ((Ho k).toHistory.stageMetric
             ((Ho k).toHistory.activeStage (Tno k)) (Tno k)) (pTo k) (r k)) →
         let c : ℕ → ℝ := fun k => r k ^ 2
@@ -766,7 +734,7 @@ theorem hgapJF8_locCR_of_producers_J16_FS_CH2 {P : OrientedThreeStage.{u}} {g : 
           (Ho k).castRescale_P6X (hc k) (Tno k) (pTo k)
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
           ∀ (hT₀l : ∀ k, T₀ k ≤ c k * (aSeed k : ℝ)),
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
@@ -856,7 +824,7 @@ theorem hgapJF8_locCR_of_producers_J16_FS_CH2 {P : OrientedThreeStage.{u}} {g : 
           (pTo : ∀ k, ((Ho k).toHistory.stageAt (Tno k)).Carrier) (r : ℕ → ℝ)
           (hr : ∀ k, 0 < r k), (∀ k : ℕ, (k : ℝ) + 1 ≤ (Tno k : ℝ)) →
           (∀ k, 2 * r k ^ 2 < (Tno k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
           (∀ k, ENNReal.ofReal (A⁻¹ * r k ^ 3) ≤ ballVolume ((Ho k).toHistory.stageMetric
             ((Ho k).toHistory.activeStage (Tno k)) (Tno k)) (pTo k) (r k)) →
         let c : ℕ → ℝ := fun k => r k ^ 2
@@ -868,7 +836,7 @@ theorem hgapJF8_locCR_of_producers_J16_FS_CH2 {P : OrientedThreeStage.{u}} {g : 
           (Ho k).castRescale_P6X (hc k) (Tno k) (pTo k)
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
           ∀ (hT₀l : ∀ k, T₀ k ≤ c k * (aSeed k : ℝ)),
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
@@ -997,11 +965,9 @@ theorem hgapJF8_locCR_of_producers_J16_FS_CH2 {P : OrientedThreeStage.{u}} {g : 
     hT₀l    seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hroomT hradii hQρ
     hroom hball hdistσ hfin hlt
   clear hOpenF8J
-  -- D-7：records / J4 / J5 / J8 取 KNOM 的一次 `choose_spec`（固定档 ζ = δ₀ = 1/(n+1)、Rn = n+1、m₀ = n+2）
   obtain ⟨p, recordsK0, hcan0, hδT, haccT, hradT, hordT, -, hJ80, -, -, hnom⟩ :=
     Classical.choose_spec pack T₀ hT₀' ind
   clear hT₀ hT₀' pack hP5L
-  -- 元组档 ⇒ 固定 1/(n+1) 档（供 hJ11F / hJ15F / hdistC 等下游使用）
   have hδ := fun n i hi => (hδT n i hi).trans (hδ₀le n)
   have hacc := fun n => (haccT n).trans (hζle n)
   have hrad := fun n => (hRn n).trans (hradT n)
@@ -1015,7 +981,6 @@ theorem hgapJF8_locCR_of_producers_J16_FS_CH2 {P : OrientedThreeStage.{u}} {g : 
     fun n i hi b => hJ80 n i _ b
   have hTnoEq : ∀ n, (Tno n : ℝ) = c n * (Tn n : ℝ) :=
     fun n => ((Ho n).mul_rescaleTime_P6X (hc n) (Tno n)).symm
-  -- D-25-3：J6 欠账落在实际调用处——在 SCRS⁺ 解包的实际 `records` 上同时绑定三项，再喂 J6
   have hwit : ∀ n i hi b, ((recordsK n i hi).static b).neck.scale =
       ((records (ind n) i).static b).neck.scale :=
     fun n i hi b => (hnom n i ((hT₀l n).trans hi)).2.2.2.2.1 b
@@ -1048,7 +1013,6 @@ theorem hgapJF8_locCR_of_producers_J16_FS_CH2 {P : OrientedThreeStage.{u}} {g : 
     hroom hball hdistσ hfin hlt
     p recordsK0 hcan hδ hacc hrad hord hJ8 hwit hJ6
   clear hJ15F8
-  -- 重标度窗口 HI（年龄 `0 + τ`）⇐ 原尺度 records + 初始 HI（同 jointD 映射）
   have hpin : ∀ n (τ' : Icc (0 : ℝ) (Kh n).horizon) (x : ((Kh n).stageAt τ').Carrier),
       InFixedHamiltonIveyRegion ((Kh n).stageMetric ((Kh n).activeStage τ') τ') (0 + τ') x :=
     fun n => (Ho n).toHistory.hpin_rescale_P6X3 (hc n) (records (ind n)) ha₀ (hHI (ind n))
@@ -1073,12 +1037,10 @@ theorem hgapJF8_locCR_of_producers_J16_FS_CH2 {P : OrientedThreeStage.{u}} {g : 
     calc (1 : ℝ) ≤ R n * 1 := by simpa only [mul_one] using hR1 n
       _ ≤ R n * ((σ n : ℝ) - T / R n) :=
         mul_le_mul_of_nonneg_left ha1 (hRpos n).le
-  -- event `hclosG` ⇐ J16 `hscalU` + first exit（同 jointD）
   have hclosG := hclosG_of_firstExit_P6M4 (a₀ := 0) Kh Tn aSeed σ haT hsT has pT seedTrace y R L
     hRpos (fun _ => 1) hL hsm hclock hRr1 hwin hlateR le_rfl hpin
     (ObservedHistory.j16_of_depthExt_HI_J16 Kh Tn aSeed σ haT hsT has pT seedTrace
       y R L hRpos hRr h1 hwin (fun _ => 0) (fun _ => le_rfl) hpin hDx)
-  -- 条件形 `hdistC`（FINALQ G1）：`R ≤ Q`、`2 < Tn`（原尺度 `2 r² < Tno`）、其余为 ∃ 元组自有数据
   have hRQ : ∀ n, R n ≤ c n * max (((n : ℝ) + 1) / c n) (q.neckRadius (Tno n) ^ 2)⁻¹ := by
     intro n
     refine (hQρ n).trans ?_
@@ -1126,13 +1088,13 @@ theorem hgapJF8_locCR_of_producers_J16_FS_CH2 {P : OrientedThreeStage.{u}} {g : 
     fun n hK => (Ho n).phiAlmostNonnegative_finalSlab_rescale_P6WR2 hphi (hc n) (records (ind n))
       ha₀ (hHI (ind n)) (le_max_left _ _) hK,
     fun n => (Ho n).eventSlabsDerivT_rescale_P6KT (hc n)
-      (GC.LongTime.Ch11.hslabKT_of_supply_P6KT2 hTD le_rfl hanti (fun t ht => q.neckRadius_pos t ht)
+      (DifferentialGeometry.RicciFlow.LongTime.hslabKT_of_supply_P6KT2 hTD le_rfl hanti (fun t ht => q.neckRadius_pos t ht)
         ind (fun n => max (((n : ℝ) + 1) / c n) (q.neckRadius (Tno n) ^ 2)⁻¹)
         (fun n => (Tno n : ℝ)) (fun _ => le_max_right _ _) n),
     fun n hK => (Ho n).derivativeBoundBefore_finalSlab_min_rescale_P6KT (hc n)
       (tK := (Tno n : ℝ))
-      (fun hK' => GC.LongTime.Ch11.finalSlabDerivT_of_supply_P6KT hTD le_rfl (ind n)
-        (fun _ ht0 htK => GC.LongTime.Ch11.ceil_of_antitone_P6KT2 hanti
+      (fun hK' => DifferentialGeometry.RicciFlow.LongTime.finalSlabDerivT_of_supply_P6KT hTD le_rfl (ind n)
+        (fun _ ht0 htK => DifferentialGeometry.RicciFlow.LongTime.ceil_of_antitone_P6KT2 hanti
           (fun t ht => q.neckRadius_pos t ht) (le_max_right _ _) ht0 htK.le) hK') hK,
     fun n => max_le (h1 n) (by rw [div_le_iff₀ (hc n)]; exact le_of_eq (mul_comm _ _)),
     hK p recordsK hcan hδT haccT hradT hordT hJ8 hwit hJ6N,
@@ -1141,4 +1103,4 @@ theorem hgapJF8_locCR_of_producers_J16_FS_CH2 {P : OrientedThreeStage.{u}} {g : 
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

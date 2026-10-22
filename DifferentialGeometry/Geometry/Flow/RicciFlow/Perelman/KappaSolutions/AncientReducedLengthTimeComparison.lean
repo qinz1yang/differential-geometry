@@ -5,7 +5,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Redu
 
 set_option autoImplicit false
 noncomputable section
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open Bundle Set MeasureTheory
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.CheegerGromovCompactness CanonicalNeighborhood
@@ -319,9 +319,9 @@ theorem scalar_le_on_past_of_redLength_le
       mul_le_mul_of_nonneg_left hlength (by positivity)
     _ = 3 * (1 + Real.sqrt 3) ^ 2 * tau * A := by field_simp
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open Set Filter MeasureTheory
 open DifferentialGeometry.CheegerGromovCompactness CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff _root_.Topology
@@ -406,9 +406,9 @@ private theorem redLength_le_of_backward_time_ge_of_innerProductSpace
       rw [← hb2]
       field_simp
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open DifferentialGeometry.CheegerGromovCompactness CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff
 universe u uE uH
@@ -653,4 +653,4 @@ theorem exists_lipschitzOnWith_redLength_rescaled_time
   · rw [abs_of_nonneg (sub_nonneg.mpr hts)]
     exact abs_redLength_sub_le_on_rescaled_time_interval F hF p q htau ht hs hts hbase
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

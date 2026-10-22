@@ -157,7 +157,6 @@ theorem selfAttachmentConnectedSumHomeomorph_upper_localDiffeomorph :
   exact Filter.Eventually.of_forall
     (selfAttachmentConnectedSumHomeomorph_upperCollar m e c d a hec hed hcd c' d' hc' hd' hcd' b.val.toHomeomorph e'.toBallChart he')
 
-
 theorem selfAttachmentConnectedSumHomeomorph_band_localDiffeomorph :
     let _ : ChartedSpace E3 (SelfAttachment.Quotient c.toBallChart d.toBallChart hcd b.val.toHomeomorph) := s.charts
     let t := smoothConnectedSum M s.toConnectedClosedOrientedManifold m e' a
@@ -195,7 +194,6 @@ theorem selfAttachmentConnectedSumHomeomorph_band_localDiffeomorph :
   apply IsLocalDiffeomorphAt.of_eventuallyEq _ h
   exact Filter.Eventually.of_forall (fun q => selfAttachmentConnectedSumHomeomorph_band m e c d a hec hed hcd
     c' d' hc' hd' hcd' b.val.toHomeomorph e'.toBallChart he' (q.val.1, ⟨q.val.2, q.property.2.1.le, q.property.2.2.le⟩))
-
 
 private def commutationCoreExtension :
     (smoothConnectedSum M N m e a).toConnectedClosedOrientedManifold.Carrier →
@@ -268,7 +266,6 @@ private theorem commutationCoreExtension_right (x : rightCoreDomain e c d) :
     (SelfAttachment.coreExtension c'.toBallChart d'.toBallChart hcd' b.val.toHomeomorph _) = _
   rw [← hy, SelfAttachment.coreExtension_apply]
   exact selfAttachmentConnectedSumHomeomorph_commonCore m e c d a hec hed hcd c' d' hc' hd' hcd' b.val.toHomeomorph e'.toBallChart he' _
-
 
 private theorem rightCoreToPunctured_inr_localDiffeomorph :
     let _ : ChartedSpace E3 (SelfAttachment.Quotient c.toBallChart d.toBallChart hcd b.val.toHomeomorph) := s.charts
@@ -355,7 +352,6 @@ theorem selfAttachmentConnectedSumHomeomorph_core_localDiffeomorph :
       (SelfAttachment.coreExtension_apply c'.toBallChart d'.toBallChart hcd' b.val.toHomeomorph
         (SelfAttachment.coreInteriorToCore c'.toBallChart d'.toBallChart x))
   rwa [heq] at hlocal
-
 
 theorem SelfAttachment.coreInterior_connected
     {X : ConnectedClosedOrientedManifold 3}

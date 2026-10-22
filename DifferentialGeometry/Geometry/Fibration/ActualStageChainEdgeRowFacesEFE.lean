@@ -2,35 +2,16 @@ import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeRowEFE
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeCompactDomainEFE
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.EdgeBaseComponentsEIM
 
-/-!
-# FDC02 / EDP05: the horizontal faces `H = ∂M₂ ∩ X₂ = f₂⁻¹(∂C₂)` and the whole edge row, G9
-
-Lane S-EDP-FDC4, group G9 (third part). Blueprint `master207B.tex`, EDP05 (B:7040–7090, the faces
-(EF) B:7048–7052) and FDC02 (B:7246–7283). On the final-family chain `C : Gaf02ChainEJA …` with
-ZSP04's `K₃, D₃` and the smooth stage bases `A`:
-
-* `edge_face_data_EFE`: at a point `x ∈ ∂M₂` the raw descended defining function (zero face or free
-  slim face): `x ∈ M₂`, an open `N ∋ π₂E x`, `hh` smooth on `N`, `z ∈ M₂ ↔ hh(π₂E z) ≥ 0` over
-  `{π₂E ∈ N}`, and `F = hh ∘ π₂E` with `dF(x) ≠ 0`;
-* `edge_frontier_H_EFE` (**(EF) horizontal face**): `∂M₂ ∩ X₂ = f₂⁻¹(∂C₂) ∩ X₂` with
-  `X₂ = {x ∈ source | T x ≤ 4Δ}`;
-* `edge_vertical_V_EFE` (**(EF) vertical face**): `M₂ ∩ ∂X₂ = f₂⁻¹(C₂) ∩ {T = 4Δ}`;
-* `edge_components_EFE`: E2 (S-EDGE-INT) on the abstract base: finite interval / circle
-  components of `C₂`;
-* `edgeRow_EFE`: the whole row — compactness, saturation, smooth domain faces, components, proper
-  whole-disk bundle (properness, disks, submersion, rank two), and the faces (EF).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Topology
-open GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 open DifferentialGeometry.Topology.Manifold.OneManifold
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -64,23 +45,17 @@ variable {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3} {cadj : ℝ}
   {P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
     T V vs ζ Λz oM}
 
-/-- `M₂` of the cut choice at `K₃` (abbreviation of `cutM2_R74`). -/
 abbrev edgeM2_EFE
     (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
     (K₃ : SmoothCompactOneDomain_BCF C.slimBs_ZSP35) : Set X :=
   C.toGaf02ChainE.cutM2_R74 K₃.carrier
 
-/-- `C₂ = f₂(M^edge)`, the edge base domain (abbreviation). -/
 abbrev edgeC2_EFE
     (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
     (K₃ : SmoothCompactOneDomain_BCF C.slimBs_ZSP35) : Set C.edgeBaseOpens_EFE :=
   C.edgeProj_EFE '' {x : C.edgeSource_EFE | (x : X) ∈ edgeM2_EFE C K₃ ∧
     C.edgeHeight_EFE x ≤ 4 * Δ}
 
-/-- **EDP05's raw face data** (B:7061–7084): at a point `x` of `∂M₂` the defining function of `M₂`
-descends over a neighbourhood `N` of `π₂E x` (zero face: the retained ratio, free slim face: the
-chosen endpoint coordinate of `D₃`); `F = hh ∘ π₂E` is an ambient defining function of nonzero
-differential at `x`. -/
 theorem edge_face_data_EFE
     (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
     (hεr : εr < 1 / 2)
@@ -123,10 +98,6 @@ theorem edge_face_data_EFE
       C.edge_slim_face_descent_EFE hεr K₃ D₃ hSD hy hyC hxy
     exact ⟨N, hNo, hxN, hh, hhs.contDiffOn, hdef, F, hF, hFne, hFeq⟩
 
-/-- **(EF), horizontal face** (B:7048–7052): `H = ∂M₂ ∩ X₂ = f₂⁻¹(∂C₂)` (with `X₂ = {T ≤ 4Δ}` in
-the source). At a point of `∂M₂` the descended defining function is regular, so the base point
-is a frontier point of `C₂`; conversely over a frontier point of `C₂` the whole disk lies in
-`∂M₂` (hface, regularity along the whole fibre). -/
 theorem edge_frontier_H_EFE
     (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
     (A : SmoothStageBasesOn74 C.toChain)
@@ -198,8 +169,6 @@ theorem edge_frontier_H_EFE
     rw [interior_eq_compl_closure_compl]
     exact not_not.mpr hcl
 
-/-- **(EF), vertical face**: `V_e = M₂ ∩ ∂X₂ = f₂⁻¹(C₂) ∩ {T = 4Δ}`, from the saturation
-`M₂ ∩ X₂ = f₂⁻¹(C₂) ∩ X₂` of E1. -/
 theorem edge_vertical_V_EFE
     (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
     (A : SmoothStageBasesOn74 C.toChain)
@@ -251,8 +220,6 @@ theorem edge_vertical_V_EFE
     rw [← hsat] at h1
     exact ⟨h1.1, x, hx, rfl⟩
 
-/-- **E2 on the actual base** (S-EDGE-INT): the finite interval / circle components of `C₂` with
-smooth embedded parametrizations and the endpoint equivalence. -/
 theorem edge_components_EFE
     (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
     (A : SmoothStageBasesOn74 C.toChain)
@@ -289,16 +256,13 @@ theorem edge_components_EFE
       (∀ i, range (a i) = (e (Sum.inl i)).1) ∧
       (∀ j, IsSmoothEmbedding (𝓡 1) (𝓡 1) ∞ (cc j)) ∧
       (∀ j, range (cc j) = (e (Sum.inr j)).1) ∧
-      ∀ i b, (ε (i, b)).1 = a i (GC.GraphManifold.Assembly.iccEnd b) := by
+      ∀ i b, (ε (i, b)).1 = a i (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.iccEnd b) := by
   intro _
   have : IsManifold (𝓡 1) ∞ (C.toChain.finalBase_BAS 1) := A.edge_isManifold1.1
   obtain ⟨hC, -, hdom⟩ := C.edgeCompactDomain_EFE A hεr hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1
     hβc1 K₃ D₃ hD hKs hKF hDreg hdD hcpt
   exact finite_interval_circle_components_EIM hC hdom
 
-/-- **The `EdgeBundle` data of the actual chain over `B₂`**: the projection is smooth and a
-submersion, has rank two with the height on the vertical boundary, is proper below `4Δ`, and has a
-whole smooth disk over every base point (B:6949–7013, B:7040–7090). -/
 theorem edgeBundleData_EFE
     (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
     (A : SmoothStageBasesOn74 C.toChain)
@@ -330,12 +294,6 @@ theorem edgeBundleData_EFE
   · exact fun cc =>
       C.toGaf02ChainE.edgeProj_disk_EFE hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1 cc
 
-/-- **The whole FDC02 / EDP05 row on the actual chain** (blueprint B:7040–7090, B:7246–7283):
-(1) `C₂ = f₂(M^edge)` compact, `M₂ ∩ X₂ = f₂⁻¹(C₂) ∩ X₂`, smooth defining functions at every
-frontier point (`edgeCompactDomain_EFE`); (2) the finite interval / circle components of `C₂`
-(`edge_components_EFE`); (3) the `EdgeBundle` data (`edgeBundleData_EFE`); (4) the horizontal
-face `∂M₂ ∩ X₂ = f₂⁻¹(∂C₂) ∩ X₂` (`edge_frontier_H_EFE`); (5) the vertical face
-`M₂ ∩ ∂X₂ = f₂⁻¹(C₂) ∩ {T = 4Δ}` (`edge_vertical_V_EFE`). -/
 theorem edgeRow_EFE
     (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
     (A : SmoothStageBasesOn74 C.toChain)

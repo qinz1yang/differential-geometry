@@ -1,30 +1,14 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldDescentExhaust
 
-/-!
-# Completeness data of the cone-fold descent
-
-`exhaustFn p = exhaust (conePoint (mirrorMap p))` is the exhaustion of the filled base pulled back
-to the descent domain. Every point of the domain lies over a point `z'` of `U` with the same
-height and the same `η₀` at which the base value is `f z'` or its conjugate, so
-`exhaustFn p = exhaust (f z')` (`exists_exhaustFn_eq`). High in the outer cusp this is
-`log y = p 1` (`exhaustFn_eq_cuspInf`, by the outer cusp control of `FoldData` and the explicit
-inverse of the outer profile), deep in the inner cusp it is `-log η₀ = (S·p) 1` for the Möbius
-isometry `S z = -1/z` (`exhaustFn_eq_cuspZero`, `mobiusLogMap_inv_one`); away from the inner cusp
-the height on the triangle is bounded below (`lowHeight_le`), so the rest of the triangle is
-compact. The metric facts used for the gradient bound are recorded here: `|v 1| ≤ ‖v‖_g`, the
-Euclidean norm is controlled by `‖v‖_g` below a given height, and isometries preserve
-`coordinateInner`; the bound itself is in `ConeFoldDescentBound`.
--/
-
 set_option autoImplicit false
 noncomputable section
 open Complex Set Filter Topology
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold GC.Geometry
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Geometry
 open scoped ContDiff ComplexConjugate Manifold
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 private abbrev coord (i : Fin 3) : ModelCoordinates →L[ℝ] ℝ :=
   PiLp.proj 2 (fun _ : Fin 3 => ℝ) i
@@ -272,4 +256,4 @@ theorem lowHeight_le (hσ : σ.θ₂ = 0) {z : ℂ} (hz : z ∈ σ.triangle)
 
 end ConeShape.FoldData
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

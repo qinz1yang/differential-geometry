@@ -2,19 +2,6 @@ import Mathlib.Topology.Order.IntermediateValue
 import Mathlib.Topology.Instances.Real.Lemmas
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
-/-!
-# LC34, first part: the distance crossing height `h_ρ`
-
-Blueprint LC34 (master207A:21486), first paragraph of the proof. Along each coordinate curve
-`u ↦ Φ (u - η y) y` of the LC33 product, the distance `d` from the base point increases with
-slope at least `c > 0`; since `|η - d| < e` and `a + e ≤ ρ ≤ b - e`, it crosses the value `ρ`
-exactly once, at a height `h_ρ(y) ∈ (a, b)` with `|h_ρ(y) - ρ| < e`. The height is constant on
-flow lines and continuous on the band (lower-slope argument).
-
-The statement is topological: `X` is any topological space, `η` and `d` are continuous, and `Φ`
-is a jointly continuous flow with the band value property and the LC33 slope bound.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -26,7 +13,6 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 variable {X : Type*} [TopologicalSpace X]
 
-/-- LC34, crossing height (kernel form). -/
 theorem exists_distance_crossing_height {η d : X → ℝ} (hη : Continuous η) (hd : Continuous d)
     {Φ : ℝ → X → X} (hΦc : Continuous (fun q : ℝ × X => Φ q.1 q.2))
     (hΦadd : ∀ s t x, Φ (s + t) x = Φ t (Φ s x))
@@ -72,7 +58,6 @@ theorem exists_distance_crossing_height {η d : X → ℝ} (hη : Continuous η)
     have h := Classical.choose_spec (hexists y hy)
     simp only [hρ, dite_eq_left hy]
     exact h
-  -- strict comparison along a coordinate curve
   have hlt : ∀ y, η y ∈ Icc a b → ∀ s ∈ Icc a b, ∀ t ∈ Icc a b, s < t → φ y s < φ y t := by
     intro y hy s hs t ht hst
     have := hslope y hy s t hs.1 hst.le ht.2
@@ -104,7 +89,7 @@ theorem exists_distance_crossing_height {η d : X → ℝ} (hη : Continuous η)
         exact le_antisymm ((hmono u hu _ hmem).mpr h.le) ((hmono _ hmem u hu).mpr h.ge)
       · intro h; rw [h]
   refine ⟨hρ, ?_, ?_, ?_⟩
-  · -- continuity on the band (lower-slope argument)
+  ·
     intro y₀ hy₀
     obtain ⟨hmem₀, hcross₀⟩ := hspec y₀ hy₀
     rw [ContinuousWithinAt, Metric.tendsto_nhds]
@@ -175,7 +160,6 @@ end DifferentialGeometry.Geometry.Collapse
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-/-- The increasing piecewise affine map of LC34 fixing `a` and `b` and sending `ρ` to `k`. -/
 def pwAffine (a b ρ k u : ℝ) : ℝ :=
   a + (k - a) / (ρ - a) * (min u ρ - a) + (b - k) / (b - ρ) * (max u ρ - ρ)
 
@@ -294,11 +278,6 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 variable {X : Type*} [TopologicalSpace X]
 
-/-- LC34 (kernel form): a continuous isotopy of homeomorphisms, the identity where `η ∉ (a, b)`,
-moving every point along its own flow line by less than `e` in time (inside the band when it
-starts there), whose time-one map carries
-the radial sublevel `{η ≤ ρ}` onto the distance ball `{d ≤ ρ}`, the level onto the distance
-sphere and the strict sublevel onto the open ball. -/
 theorem exists_distance_sublevel_isotopy {η d : X → ℝ} (hη : Continuous η) (hd : Continuous d)
     {Φ : ℝ → X → X} (hΦc : Continuous (fun q : ℝ × X => Φ q.1 q.2))
     (hΦadd : ∀ s t x, Φ (s + t) x = Φ t (Φ s x)) (hΦ0 : ∀ x, Φ 0 x = x)
@@ -317,7 +296,6 @@ theorem exists_distance_sublevel_isotopy {η d : X → ℝ} (hη : Continuous η
   classical
   obtain ⟨hρ, hρc, hρinv, hρspec⟩ :=
     exists_distance_crossing_height hη hd hΦc hΦadd hval hc hslope hclose hρa hρb
-  -- elementary consequences
   have he : ∀ x : X, 0 < e := fun x => lt_of_le_of_lt (abs_nonneg _) (hclose x)
   have hab : ∀ x : X, a < ρ ∧ ρ < b := fun x => ⟨by linarith [he x], by linarith [he x]⟩
   let lam : ℝ → ℝ := fun t => max 0 (min t 1)
@@ -365,7 +343,6 @@ theorem exists_distance_sublevel_isotopy {η d : X → ℝ} (hη : Continuous η
     have hopen : IsOpen {q : ℝ × X | η q.2 ∈ Ioo a b} := isOpen_Ioo.preimage (hη.comp continuous_snd)
     exact hq.2 (interior_maximal (s := S) (t := {q : ℝ × X | η q.2 ∈ Ioo a b})
       (fun r hr => Ioo_subset_Icc_self hr) hopen hIoo)
-  -- the displacement times
   let τ : ℝ × X → ℝ := fun q =>
     if η q.2 ∈ Icc a b then pwAffine a b ρ (k q.1 q.2) (η q.2) - η q.2 else 0
   let τ' : ℝ × X → ℝ := fun q =>
@@ -418,7 +395,6 @@ theorem exists_distance_sublevel_isotopy {η d : X → ℝ} (hη : Continuous η
     hΦc.comp (hτc.prodMk continuous_snd)
   have hH1c : Continuous (fun q : ℝ × X => H1 q.1 q.2) :=
     hΦc.comp (hτ'c.prodMk continuous_snd)
-  -- behaviour on the band
   have hshift : ∀ y, η y ∈ Icc a b → ∀ s, η y + s ∈ Icc a b → η (Φ s y) = η y + s := by
     intro y hy s hs
     have h1 := hval y hy (η y + s) hs
@@ -488,7 +464,6 @@ theorem exists_distance_sublevel_isotopy {η d : X → ℝ} (hη : Continuous η
       right_inv := hright t
       continuous_toFun := hH0c.comp (continuous_const.prodMk continuous_id)
       continuous_invFun := hH1c.comp (continuous_const.prodMk continuous_id) }
-  -- the time-one map
   have hk1 : ∀ y, k 1 y = hρ y := by
     intro y
     change (1 - max 0 (min 1 1)) * ρ + max 0 (min 1 1) * hρ y = hρ y

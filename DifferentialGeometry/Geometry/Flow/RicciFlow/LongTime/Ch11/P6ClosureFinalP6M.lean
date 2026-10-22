@@ -1,35 +1,22 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6AnchorSelectionP6M
 
-/-!
-# P6 收口（event-slab，K-route）：SLT 前提全部由 selection / `Pre841` 给出（O-CH11-P6ANCH G1y）
-
-`false_of_selection_eventSlab_slice_P6M`（G2 consumer）中的基点 anchor `hanchor0` 由
-* G1y `hanchor0_of_closure_data_window_q_P6M`（SLT 窗口版序列形，阈值 `q = 4R`、`Cq = 4`），
-* `hW` ⇐ `hW_of_selection_P6M`（L11）、`hgrad` ⇐ `hgrad_of_selection_P6M`（L9 + witness 梯度，
-  `Cgrad = C2'`），
-* 窗口 `hnc` ⇐ `hnc_window_of_tracedKappa_P6M`（`Pre841` κ，`κ := d.kappa`、`ρ := ρnc`），`hρ` ⇐ `hradii`
-给出。唯一新增：小性条件 `ε ≤ coneAccuracy`（SLT witness 精度）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal Topology ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
 namespace ObservedHistory
 
-/-- **P6 收口（event-slab，K-route，最终形）**：显式前提 = 数据前提（P6D2 G3 逐字）+ `Pre841` + `hctrl` +
-`hpinchK` + selection 输出 + `hwin` + 相对 `hdist` + 切片二分 `hslice` + slab 位置；SLT / anchor 前提全部消去。 -/
 theorem false_of_selection_eventSlab_final_P6M :
     ∃ η₃ Cup Lc : ℝ, 0 < η₃ ∧ 0 < Cup ∧ 0 < Lc ∧
     ∃ epsW : ℝ, 0 < epsW ∧ ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW →
@@ -68,7 +55,7 @@ theorem false_of_selection_eventSlab_final_P6M :
       (R : ℕ → ℝ) → (hσ : ∀ n, (σ n : ℝ) = t n) → (hyG : ∀ n, HEq (y n) (yG n)) →
       (hRn : ∀ n, R n = ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n)) →
       {r₀ : ℝ} → (hr₀ : 0 < r₀) → (hRpos : ∀ n, 0 < R n) →
-      (d : GC.LongTime.Ch11.Pre841Data_C11K Kh σ y R hRpos) →
+      (d : DifferentialGeometry.RicciFlow.LongTime.Pre841Data_C11K Kh σ y R hRpos) →
       (hctrl : ∀ᶠ n in atTop,
         (Kh n).isParabolicallyRmControlledBall (σ n) (y n) (r₀ / Real.sqrt (R n))) →
       {Phi : ℝ → ℝ} → (hPhi : Perelman.AdmissiblePinchingFunction Phi) →
@@ -196,4 +183,4 @@ theorem false_of_selection_eventSlab_final_P6M :
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

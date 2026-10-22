@@ -2,28 +2,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.CutoffRecord
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryParabolicBall
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CrossingRoom
 
-/-!
-S-CH11-FIX6 patched-at-path（astra `History/AffineHistoryParabolicBall` 的 elaboration 修补；
-下游 `PreparedSpatialReserveTransport` 有 `open private … from` 本路径）。陈述 / 定义 / 证明思路
-逐字不变；本树 Lean 与 donor 的差异只有以下几类（43 error → 0）：
-(a) `shift_nonneg : 0 ≤ c` 前加 `include A in`（theorem 只纳入签名里提到的 variable，A/J/K 不进来，
-    级联出 `shiftTime` / `stageAt_shift_eq` 等的 "no usable parameter" 报错）；
-    其体内 `J.toHistory.time_nonneg …` 先 ascribe 到 `J.time` 形；
-(b) `omega` 前显式给 `J.eventCount` 与 `J.toHistory.eventCount` 两个 `count_eq` 事实
-    （`↑(Fin.last _)` 与 abbrev `toHistory` 被 omega 当作不同原子）；
-(c) `rw [A.stageIndex_time]` 前 `change` 到 `J.time` 形（`J.toHistory.time` 与 `J.time` 不同 head）；
-(d) `simpa only [A.stageIndex_succ] using X` → 直接 `X`（defeq）；`simpa … add_sub_cancel_right`
-    → `have h := …; rw … at h; exact h`；`rw [← A.stageIndex_succ]` 去掉（motive 不良）；
-(e) `h ▸ p` 作为 `BackwardPointTrace` 端点处补类型 ascription（`J.stage …` / `J.toHistory.stageAt …`
-    的 `Carrier`），否则 `▸` 找不到 expected type；
-(f) 依赖 proof 实参的隐式参数显式给：`B.isRmControlled (hat := hat)`、
-    `(A.shiftTime_le_iff hhor a t).mpr hat`、`stageIndex_le_iff first j / j last` 等；
-(g) `timeTraceEquiv_controlled_iff` 末尾 `simpa only [he] using hb`（whnf 超时）→
-    `clear_value v; subst he; exact hb`；`isParabolicallyRmControlledBall_shift_iff` 里
-    `simpa only [C, Equiv.apply_symm_apply] using hB` →
-    `have h2 : … = B := Equiv.apply_symm_apply _ B; rw [h2]; exact hB`。
--/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -32,9 +10,9 @@ open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.GeneralFlow
+namespace DifferentialGeometry.RicciFlow.Surgery
 
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -109,7 +87,6 @@ namespace AffineEventPrefix
 variable {K J : RetainedCoreHistory.{u}} {c : ℝ} {offset : ℕ}
     (A : AffineEventPrefix K J c offset (Fin.last K.eventCount))
 
-/-- The actual stage of the joined history corresponding to a source stage. -/
 def stageIndex (j : Fin (K.eventCount + 1)) : Fin (J.eventCount + 1) :=
   ⟨offset + j.val, by
     have h1 : J.eventCount = offset + K.eventCount := A.count_eq
@@ -150,7 +127,6 @@ theorem shift_nonneg : 0 ≤ c := by
   rw [A.stageIndex_time, K.time_zero, zero_add] at h
   exact h
 
-/-- Affine translation of a source observation time in the actual joined history. -/
 def shiftTime (hhor : J.horizon = K.horizon + c)
     (t : Icc (0 : ℝ) K.horizon) : Icc (0 : ℝ) J.horizon :=
   ⟨(t : ℝ) + c, add_nonneg t.property.1 A.shift_nonneg, by
@@ -337,8 +313,6 @@ private def pullTrace {first last : Fin (K.eventCount + 1)} (hle : first ≤ las
     · exact (castPoint_heq _ _).symm
     · exact (castPoint_heq _ _).symm
 
-/-- Backward traces in the source and in its translated tail have exactly the
-same points and retained crossings. No trace can acquire a stage before the join. -/
 def traceEquiv (first last : Fin (K.eventCount + 1)) (hle : first ≤ last)
     (p : (K.stage last).Carrier) :
     BackwardPointTrace K.toHistory first last hle p ≃
@@ -515,9 +489,6 @@ private theorem timeTraceEquiv_controlled_iff (hhor : J.horizon = K.horizon + c)
     subst he
     exact hb
 
-/-- A parabolic ball contained in the translated tail is controlled exactly when
-its original ball is controlled. The radius condition excludes backward times
-before the join; the actual points, metrics and crossings are unchanged. -/
 theorem isParabolicallyRmControlledBall_shift_iff (hhor : J.horizon = K.horizon + c)
     (hfinal : ∀ t : ℝ,
       HEq (J.toHistory.stageMetric (Fin.last J.eventCount) (t + c))
@@ -573,8 +544,6 @@ theorem isParabolicallyRmControlledBall_shift_iff (hhor : J.horizon = K.horizon 
       have hC := (A.timeTraceEquiv_controlled_iff (hat := hat) hhor hfinal B r).mpr hB
       exact he ▸ ⟨A.timeTraceEquiv hhor a t hat x B, hC⟩
 
-/-- The transported ball has exactly the original volume, with its center cast
-through the proved equality of the actual stages. -/
 theorem ball_volume_shift_eq (hhor : J.horizon = K.horizon + c)
     (hfinal : ∀ t : ℝ,
       HEq (J.toHistory.stageMetric (Fin.last J.eventCount) (t + c))
@@ -593,4 +562,4 @@ theorem ball_volume_shift_eq (hhor : J.horizon = K.horizon + c)
     (A.sliceMetric_shift_heq hhor hfinal t) (castPoint_heq _ p) r
 
 end AffineEventPrefix
-end GC.GeneralFlow
+end DifferentialGeometry.RicciFlow.Surgery

@@ -7,7 +7,7 @@ open Bundle Manifold Set MeasureTheory
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Riemannian
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+namespace DifferentialGeometry.RicciFlow.Extinction.Width
 
 open Surgery.Topology
 
@@ -101,4 +101,4 @@ theorem hasConformalMinimizingInteriorDisk_constLoops_of_analytic
     fun w hw => diskArea_le_of_lipschitzDisk_of_constantLoops g q w hw,
     fun w hw => diskArea_le_of_smoothDisk_of_constantLoops g q w hw⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+end DifferentialGeometry.RicciFlow.Extinction.Width

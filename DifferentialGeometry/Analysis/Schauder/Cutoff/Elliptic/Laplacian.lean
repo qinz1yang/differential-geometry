@@ -3,7 +3,6 @@ import DifferentialGeometry.Analysis.Schauder.Cutoff.Product
 
 noncomputable section
 
-
 open Real
 open scoped BoundedContinuousFunction RealInnerProductSpace
 

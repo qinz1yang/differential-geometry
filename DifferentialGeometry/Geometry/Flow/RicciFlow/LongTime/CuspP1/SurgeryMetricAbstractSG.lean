@@ -1,31 +1,17 @@
 import DifferentialGeometry.Geometry.Metric.QuadraticBounds.Unit
 import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 
-/-!
-# 度量比较的抽象引理（G4a，S-A14-SURGERY）
-
-hmetric（`P^* g_t ≤ e^ε g_s` on 紧集）的三个一般性分析零件，在任意 `C^∞` 流形 `M` 上：
-
-* `continuous_tangentMap_family_SG`：`f : ℝ × M → M` 联合光滑 ⇒ `(σ, v) ↦ (f_σ x, d f_σ v)` 在
-  `ℝ × TM` 上连续（`ContMDiff.continuous_tangentMap` + `equivTangentBundleProd.symm`）；
-* `exists_near_id_quadratic_SG`（"M0"）：`f_{σ₀} = id`、紧 `K` ⇒ `σ → σ₀` 时
-  `h(d f_σ u, d f_σ u) ≤ e^ε h(u, u)` 在 `K` 上一致（`MetricUnitTangent` 紧 + tube lemma）；
-* `exists_quadratic_close_SG`（"C-cont"）：度量族 `G` 的二次型在 `A ×ˢ univ` 上联合连续，
-  `τ₀ ∈ A` ⇒ 紧集上与 `G τ₀` 双向 `e^ε` 接近（`t ∈ A`，`|t - τ₀| < δ`）。
--/
-
 set_option autoImplicit false
 noncomputable section
 open Set Manifold Bundle DifferentialGeometry
 open scoped Manifold ContDiff
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
-/-- 联合光滑的参数族的切映射在 `(σ, v)` 上联合连续。 -/
 theorem continuous_tangentMap_family_SG [IsManifold I ∞ M] (f : ℝ × M → M)
     (hf : ContMDiff (𝓘(ℝ, ℝ).prod I) I ∞ f) :
     Continuous (fun p : ℝ × TangentBundle I M =>
@@ -55,8 +41,6 @@ theorem continuous_tangentMap_family_SG [IsManifold I ∞ M] (f : ℝ × M → M
 
 variable [FiniteDimensional ℝ E] [IsManifold I ∞ M] [IsManifold I 1 M] [T2Space M]
 
-/-- "M0"：`f_{σ₀} = id` 的联合光滑族在紧集上 `σ → σ₀` 时关于固定度量 `h` 的二次型一致地
-`≤ e^ε`。 -/
 theorem exists_near_id_quadratic_SG (h : SmoothRiemannianMetric I M) (f : ℝ × M → M)
     (hf : ContMDiff (𝓘(ℝ, ℝ).prod I) I ∞ f) (σ₀ : ℝ) (hid : ∀ x, f (σ₀, x) = x)
     {K : Set M} (hK : IsCompact K) {ε : ℝ} (hε : 0 < ε) :
@@ -121,8 +105,6 @@ theorem exists_near_id_quadratic_SG (h : SmoothRiemannianMetric I M) (f : ℝ ×
   rw [hleft, hss] at hm
   exact hm.le
 
-/-- "C-cont"：度量族 `G` 的二次型在 `A ×ˢ univ` 上联合连续、`τ₀ ∈ A` ⇒ 紧集 `K` 上
-`t ∈ A`、`|t - τ₀| < δ` 时与 `G τ₀` 双向 `e^ε` 接近（`δ` 与 `K`、`ε` 有关，对 `x ∈ K`、`v` 一致）。 -/
 theorem exists_quadratic_close_SG (G : ℝ → SmoothRiemannianMetric I M) (A : Set ℝ) (τ₀ : ℝ)
     (hτ : τ₀ ∈ A)
     (hcont : ContinuousOn (fun p : ℝ × TangentBundle I M =>
@@ -209,4 +191,4 @@ theorem exists_quadratic_close_SG (G : ℝ → SmoothRiemannianMetric I M) (A : 
     rw [hac]
     nlinarith [h4]
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

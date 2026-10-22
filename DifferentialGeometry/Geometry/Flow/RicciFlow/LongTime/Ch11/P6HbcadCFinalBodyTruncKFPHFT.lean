@@ -1,17 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HbcadCFinalBodyTruncKFP
 
-/-!
-# HFINDT G1：`P6HbcadCFinalBodyTruncKFP` 四个 `ObservedHistory` 定理的 final 条件形孪生（`_HFT`）
-
-HFIN（`_HF`，DW 线）的改法机械移植到 DT 截断线：删 `hfin : ∀ n, time last < horizon`；
-`G : ∀ n, time last < horizon → IncomingSlab …`，`hG` / `hpinchF` / `hderF : ∀ n h, …`（`hderF`
-终点仍 `min horizon (tK n)`）；`hUVCF` 形陈述在 `v` 前加 `∀ hfn`；F4 final 支由 `ht1 ht2` 局部取
-`hfL`。K 级引理 `RetainedCoreHistory.*_KFP` 的 `hfin` 是单 `K` 的局部假设，不动，原样复用。
-末事件时刻 = horizon（退化末 slab）时 final 数据前提全部空真。PROVED，无 binder。
-生成器 `build-logs/scratch/HFINDT/gen/gT1.py`
-（源 sha256 `9c2b706f55ac064d37a3c25e35dfc0e65b607a38a10162c918d24db40fa8977f`）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -20,25 +8,19 @@ open Set Function Filter
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
-/-- Performance-only local instance (file-scoped helper, no public API change): the level-`1`
-smoothness instance for stage carriers, mirroring the sealed `SlabRescaling.lean` idiom. It makes
-the implicit `IsManifold ThreeModel 1 _` instance arguments of `metricScalarAt` /
-`SolutionOn.scalar` resolve directly instead of running the expensive generic search. -/
 private local instance (priority := 2000) instStageCarrierManifoldOne_P6HBCFHT
     (P : OrientedThreeStage.{u}) : IsManifold ThreeModel 1 P.Carrier :=
   IsManifold.of_le (I := ThreeModel) (M := P.Carrier) (n := ∞) (by decide)
 
-/-- **hUVCF 截断 final 条件形孪生（`_HFT`，PROVED）**：`…guarded2T_KFP` 逐字，`hfin` 删去，
-final 数据条件形（`G n h` 等）；结论在 `v` 前加 `∀ hfn`（证明里 `hfin n ↦ hfL`）。 -/
 theorem ObservedHistory.hUVCF_of_selection_Cg_guarded2T_HFT {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg
     : ℝ}
     (hC2 : 0 ≤ C2')
@@ -109,7 +91,7 @@ theorem ObservedHistory.hUVCF_of_selection_Cg_guarded2T_HFT {eps C1' C2' : ℝ} 
                 b))
     (hCg : 1 ≤ Cg) (hRn1 : ∀ n : ℕ, (n : ℝ) + 1 ≤ R n)
     {rX : ℝ} (hrX : 0 < rX)
-    (hsmall : ∀ n, GC.LongTime.hasSmallParabolicCurvature (K n).toHistory (Tn n) (pT n) rX)
+    (hsmall : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (K n).toHistory (Tn n) (pT n) rX)
     (hclock : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - rX ^ 2)
     (aP : ℕ → ℝ) (haP : ∀ n, 0 ≤ aP n)
     (hpin : ∀ n (s : Icc (0 : ℝ) (K n).toHistory.horizon)
@@ -450,8 +432,6 @@ theorem ObservedHistory.hUVCF_of_selection_Cg_guarded2T_HFT {eps C1' C2' : ℝ} 
       hwseed2 (riemannianBallOf_mono _ _ hrrx hz) i first hf Btr v' hv' ha hLτ (hT₀n.trans e1)
       ((hT₀X n).trans ha) ((hRa n).trans (mul_le_mul_of_nonneg_left ha hRn.le)) hg hRx
 
-/-- **F4 核心截断 final 条件形孪生（`_HFT`，PROVED）**：`…localGT_KFP` 逐字，`hfin` 删去，
-`G` / `hG` / `hpinchF` / `hderF` 条件形；final 支内由 `ht1 ht2` 局部取 `hfL`。 -/
 theorem ObservedHistory.hsliceR_lateHI_core_final_localGT_HFT
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi)
@@ -807,7 +787,7 @@ theorem ObservedHistory.hsliceR_lateHI_core_final_localGT_HFT
       (mul_nonneg (show (0 : ℝ) ≤ 4 by norm_num) hDd.le).trans e9
     exact div_nonneg (div_nonneg hLnonneg (by norm_num)) (Real.sqrt_nonneg _)
   by_cases hlastF : (K n).toHistory.activeStage v = Fin.last (K n).eventCount
-  · -- final slab 内部切片：final 单切片二分
+  ·
     have ht1 : (K n).time (Fin.last (K n).eventCount) < v := by
       have h := hage
       rw [hlastF] at h
@@ -916,8 +896,6 @@ theorem ObservedHistory.hsliceR_lateHI_core_final_localGT_HFT
   have hsq : 0 < Real.sqrt (R n) := Real.sqrt_pos.2 (hRpos n)
   rw [← add_div]
 
-/-- **F5 截断 final 条件形孪生（`_HFT`，PROVED）**：`…final_cond_localGT_KFP` 逐字，`hfin` 删去，
-`hUVCF` 槽在 `v` 前加 `∀ hfn`。 -/
 theorem ObservedHistory.hbcadC_lateHI_of_slice_data_final_cond_localGT_HFT
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {Cg : ℝ} (hCg : 1 ≤ Cg)
@@ -1207,8 +1185,6 @@ theorem ObservedHistory.hbcadC_lateHI_of_slice_data_final_cond_localGT_HFT
   rw [sub_eq_add_neg, ← neg_div]
   linarith
 
-/-- **F7g2 截断 final 条件形孪生（`_HFT`，PROVED）**：`hbcadC_final_of_guarded2T_KFP` 逐字，`hfin` 删去，
-final 数据条件形；结论（`hbcadC` 槽）逐字同原件、不含 `G`。 -/
 theorem ObservedHistory.hbcadC_final_of_guarded2T_HFT
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime' : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {Cg : ℝ} (hCg : 1 ≤ Cg)
@@ -1340,7 +1316,7 @@ theorem ObservedHistory.hbcadC_final_of_guarded2T_HFT
               ((Kh n).stageMetric ((Kh n).activeStage τ) τ)
               (riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage τ) τ) zz b))
     {rX : ℝ} (hrX : 0 < rX)
-    (hsmall : ∀ n, GC.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) rX)
+    (hsmall : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) rX)
     (hclock : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - rX ^ 2)
     (aP : ℕ → ℝ) (haP : ∀ n, 0 ≤ aP n)
     (hpin : ∀ n (s : Icc (0 : ℝ) (Kh n).horizon) (x : ((Kh n).stageAt s).Carrier),
@@ -1387,4 +1363,4 @@ theorem ObservedHistory.hbcadC_final_of_guarded2T_HFT
     recordsF hHI hcanK hδF hacc hrad hord hscaleK hbirthA hpinchK0 hslabK hpinchF hderF σ y R hRpos
     hRn1 hT₀ Tn aSeed haT hsT hTnK has pT seedTrace L hL hwin ρV hρV hdistQC hUVC hUVCF
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

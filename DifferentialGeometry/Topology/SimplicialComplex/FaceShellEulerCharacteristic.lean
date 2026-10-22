@@ -78,24 +78,20 @@ def augmentedFaceShellEquiv :
   right_inv z := Prod.ext (Subtype.ext (shell_components_union K s z.1.prop z.2.prop).1)
     (Subtype.ext (shell_components_union K s z.1.prop z.2.prop).2)
 
-
 @[simp]
 theorem augmentedFaceShellEquiv_fst_val
     (t : {t : Finset ι // t = ∅ ∨ t ∈ faceShell K s}) :
     (augmentedFaceShellEquiv K s hs t).1.val = t.val ∩ s := rfl
-
 
 @[simp]
 theorem augmentedFaceShellEquiv_snd_val
     (t : {t : Finset ι // t = ∅ ∨ t ∈ faceShell K s}) :
     (augmentedFaceShellEquiv K s hs t).2.val = t.val \ s := rfl
 
-
 @[simp]
 theorem augmentedFaceShellEquiv_symm_val
     (z : {a : Finset ι // a ⊂ s} × {b : Finset ι // b = ∅ ∨ b ∈ link K s}) :
     ((augmentedFaceShellEquiv K s hs).symm z).val = z.1.val ∪ z.2.val := rfl
-
 
 theorem augmentedFaceShellEquiv_card
     (t : {t : Finset ι // t = ∅ ∨ t ∈ faceShell K s}) :

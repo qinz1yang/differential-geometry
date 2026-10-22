@@ -4,21 +4,6 @@ import DifferentialGeometry.Geometry.Exponential.Smoothness.AtZero.Derivative
 import DifferentialGeometry.Geometry.Exponential.Smoothness.Domain
 import DifferentialGeometry.Geometry.Metric.ParameterTangentMap
 
-/-!
-# S-W-STAB G1：parametrized 法向 geodesic 变分族 `F(t, z) = exp_{U z}(t · φ(z) ν(z))`
-
-Route W 的 stability inequality 需要对 regular part `N`（`U` 只在 `N` 上 immersion，可以非单射）上的
-`φ ∈ C_c^∞(N)` 构造一族光滑变分，而 IMS03 的 `Normal*Variation` 用 ambient flow（需要 embedding 才能
-把 `φ ν` 延拓成 ambient 场）。这里不经 ambient 微分同胚，直接取 geodesic 变分：
-
-* `F` 在开集 `V ⊆ ℝ × ℂ`（`V ⊆ ℝ × N`，`{0} × N ⊆ V`）上光滑（`FiniteMetric.contMDiffOn_expMap`）；
-* `F(0, ·) = U`，`∂_t F(0, z) = φ(z) ν(z)`（`mfderiv_expMap_at_zero`）；
-* `t ↦ F(t, z)` 是 geodesic，所以 `t = 0` 处加速度为 0（`exp_radial_d2_zero`）——二阶变分里的加速度项整项消失；
-* `φ z = 0` 时 `F(t, z) = U z`（`expMap_zero`）。
-
-显式参数：`ν` 的光滑单位法向性质只用到光滑性（`hν`），单位 / 正交性在二阶公式里才用。
--/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -49,9 +34,6 @@ private theorem contMDiff_tangent_smul_WS :
   filter_upwards [he] with y hy
   exact (e.linear ℝ hy).map_smul y.1 y.2.snd
 
-/-- **parametrized 法向 geodesic 变分族.**  `ν` 是沿 `U` 的光滑截面（`hν` 已含 `U` 在 `N` 上光滑）、
-`φ` 在 `N` 上光滑 ⇒ `F(t, z) = exp_{U z}(t φ(z) ν(z))` 在开集 `V ⊆ ℝ × N`（含 `{0} × N`）上光滑，
-`F(0, ·) = U`，`∂_t F(0, z) = φ ν`，`t = 0` 处加速度为 0，`φ z = 0` 处 `F(t, z) = U z`。 -/
 theorem exists_normalGeodesicFamily_WS [T2Space M] (hdim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (N : TopologicalSpace.Opens ℂ) (U : ℂ → M)
     (ν : ∀ q : N, TangentSpace 𝓘(ℝ, E) (U q))
@@ -79,7 +61,6 @@ theorem exists_normalGeodesicFamily_WS [T2Space M] (hdim : Module.finrank ℝ E 
   have hS : IsOpen S := isOpen_univ.prod N.isOpen
   have hwN (z : ℂ) (hz : z ∈ N) : w z = φ ⟨z, hz⟩ • ν ⟨z, hz⟩ := by
     simp only [w, hz, ↓reduceDIte]
-  -- smoothness of `z ↦ ⟨U z, w z⟩` on `N`
   have hwsub : ContMDiff 𝓘(ℝ, ℂ) (𝓘(ℝ, E).prod 𝓘(ℝ, E)) ∞
       (fun q : N => (⟨U q, w q⟩ : TangentBundle 𝓘(ℝ, E) M)) := by
     have h := (contMDiff_tangent_smul_WS (E := E) (M := M)).comp (hφ.prodMk hν)

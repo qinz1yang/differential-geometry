@@ -4,7 +4,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bornology Bundle Filter Function Set
 open scoped ContDiff Manifold Topology
@@ -134,4 +134,4 @@ theorem lCut_split
     · exact ⟨Z, hcut, rfl⟩
     · exact ⟨Z, hcut, rfl⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

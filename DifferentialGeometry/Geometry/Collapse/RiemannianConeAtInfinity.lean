@@ -2,27 +2,6 @@ import DifferentialGeometry.Geometry.Metric.Approximation.RayConeLimitProperties
 import DifferentialGeometry.Geometry.Collapse.CompleteRiemannianSegments
 import DifferentialGeometry.Geometry.Comparison.RiemannianFourPoint
 
-/-!
-# The full LC21 package for complete Riemannian manifolds with `sec ≥ 0`
-
-Riemannian binding of tier T4 of the Tits-cone producer (LC21, A:20789; LFR59, A:29862). Let `M`
-carry a metric space structure whose distance is the length distance of a smooth Riemannian metric
-`g` (`hmetric`), complete, with `sec_g ≥ 0` everywhere. Then
-
-* `M` is proper (Hopf–Rinow: `isCompact_riemannianClosedBallOf`),
-* `M` has constant-speed minimizing segments (`segments_of_riemannianEDistOf_eq`, lane W4-F7d2),
-* `M` has nonnegative four-point comparison on all of `M`
-  (`fourPointComparison_zero_univ_of_sectional_nonneg`, from the eight-ball theorem
-  `fourPointComparison_of_sectional_lower_bound_on_eight_ball` on a ball containing the four points),
-
-so the package `exists_cone_at_infinity_package_of_fourPointComparison_zero` applies:
-`exists_cone_at_infinity_package_of_sectional_nonneg` gives a cone at infinity that is proper,
-complete, geodesic, nonnegatively curved in the four-point sense, of Hausdorff dimension at most
-`dimH M`, with Kleiner–Lott maps from every large blow-down. Noncompactness of `M` is not assumed
-(a compact `M` gets the one-point cone). The bound by `finrank ℝ E` is in
-`DifferentialGeometry.Geometry.Collapse.RiemannianConeAtInfinityDimension`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -31,7 +10,7 @@ open Set Metric
 open scoped Manifold ContDiff ENNReal Topology
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Comparison.Toponogov
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -44,7 +23,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-/-- A complete manifold whose distance is the length distance of `g` is proper (Hopf–Rinow). -/
 theorem properSpace_of_riemannianEDistOf_eq {M : Type*} [MetricSpace M] [ChartedSpace H M]
     [IsManifold I ∞ M] [SigmaCompactSpace M] [CompleteSpace M] (g : SmoothRiemannianMetric I M)
     (hmetric : ∀ a b : M, riemannianEDistOf (I := I) g a b = ENNReal.ofReal (dist a b)) :
@@ -60,7 +38,6 @@ theorem properSpace_of_riemannianEDistOf_eq {M : Type*} [MetricSpace M] [Charted
   rw [heq]
   exact isCompact_riemannianClosedBallOf hg p r
 
-/-- `sec_g ≥ 0` everywhere gives nonnegative four-point comparison on the whole manifold. -/
 theorem fourPointComparison_zero_univ_of_sectional_nonneg {M : Type*} [MetricSpace M]
     [ChartedSpace H M] [IsManifold I ∞ M] [SigmaCompactSpace M] [CompleteSpace M]
     (g : SmoothRiemannianMetric I M)
@@ -84,10 +61,6 @@ theorem fourPointComparison_zero_univ_of_sectional_nonneg {M : Type*} [MetricSpa
   exact fourPointComparison_of_sectional_lower_bound_on_eight_ball g hmetric z le_rfl
     (fun y _ => by rw [neg_zero]; exact hsec y) z hz a ha b hb c hc hax hbx hcx
 
-/-- The full LC21 package for a complete Riemannian manifold with `sec ≥ 0`: a cone at infinity,
-fixed before `ε`, with AC82 radial data, proper, complete, geodesic, with nonnegative four-point
-comparison and `dimH C ≤ dimH M`, and Kleiner–Lott `ε`-maps from every blow-down `(R⁻¹ M, p)`,
-`R ≥ R₀(ε)`. -/
 theorem exists_cone_at_infinity_package_of_sectional_nonneg {M : Type u} [mM : MetricSpace M]
     [ChartedSpace H M] [IsManifold I ∞ M] [SigmaCompactSpace M] [CompleteSpace M]
     (g : SmoothRiemannianMetric I M)

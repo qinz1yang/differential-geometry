@@ -5,7 +5,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle
 open scoped Manifold ContDiff
@@ -65,4 +65,4 @@ theorem iterRmComp_joint
       have hstep := hext.sub hsum
       simpa [iteratedRmComp_succ, covDerivStepComp, frameDirectionalDerivatives] using hstep
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

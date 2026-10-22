@@ -9,9 +9,9 @@ open Set Function Bundle Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff ENNReal NNReal
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 universe u
 theorem exists_uniform_incoming_cap_geometry
     (D r eps C₀ : ℝ) (C : ℝ≥0) (hC₀ : 0 < C₀)
@@ -215,5 +215,4 @@ theorem exists_uniform_incoming_cap_product_exclusion
       (H.backwardSurvivorIncomingMap first last hle G (Ξ p))) hball hprod hdim O V Φ
       (by convert hcapture using 2; ring) hδprod hδsmall (fun y _ n hn => hproduct y n hn) hx
 
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

@@ -3,13 +3,12 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivati
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.InverseSmooth
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.IteratedCovariantDerivativeFields
 
-
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle Set DifferentialGeometry.Tensor0SBundle
 
@@ -108,4 +107,4 @@ theorem towerNorm_joint
     basis (fun i j => coordInv (I := I) S x0 q.1 q.2 i j) hinvBasis]
   simp only [coordInner0S, basis, coordinateFrameAt_basis_apply, frame]
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

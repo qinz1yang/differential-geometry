@@ -2,7 +2,6 @@ import DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality.Pul
 import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeDifference
 import DifferentialGeometry.Topology.Manifold.CurveExtension
 
-
 noncomputable section
 
 namespace DifferentialGeometry.Geometry.Connection
@@ -82,7 +81,6 @@ theorem connectionDifference_map_of_local_isometry_on
   have hfinal := htransport.trans hnext
   convert! hfinal using 1 <;> simp only [V, hY]
   all_goals (congr 2; exact hvelocity.symm)
-
 
 theorem connectionDifference_norm_le_of_local_isometry_on
     (g₁ g₂ : SmoothRiemannianMetric I M) (h₁ h₂ : SmoothRiemannianMetric J N)

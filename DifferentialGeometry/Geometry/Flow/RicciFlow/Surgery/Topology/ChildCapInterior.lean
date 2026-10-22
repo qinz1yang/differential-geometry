@@ -5,7 +5,7 @@ noncomputable section
 
 open Set
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -126,7 +126,6 @@ theorem simplyConnectedSpace_childCapInterior (c : ConnectedComponents Q.Carrier
     Metric.contractibleSpace_ball (by norm_num)
   exact (E.childCapInteriorHomeomorph c b).symm.toHomotopyEquiv.simplyConnectedSpace
 
-
 @[simp] theorem childCapInteriorHomeomorph_apply_val (c : ConnectedComponents Q.Carrier)
     (b : E.ChildCapBoundary c) (x : Metric.ball (0 : ThreeSpace) 1) :
     ((E.childCapInteriorHomeomorph c b x : E.childCapInterior c b) : E.ChildCarrier c) =
@@ -194,4 +193,4 @@ theorem simplyConnectedSpace_childCoreNeighborhood_inter_childCapInterior
 
 end SmoothCutCapTransition
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

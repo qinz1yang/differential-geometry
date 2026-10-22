@@ -10,7 +10,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle Filter Manifold MeasureTheory Set
 open scoped ENNReal Manifold ContDiff Topology
@@ -270,6 +270,6 @@ theorem lChartH1_subseq
   exact chartH1_subseq (I := J) hMet p hba
     (fun r : Real ↦ T - (a + r) ^ 2) hτc hτregularity hKc hKchart u huK hchart
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end

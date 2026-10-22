@@ -1,14 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryFrontierM1BGR
 
-/-!
-# Consumers of F4c / F5 / F5z (point-set halves) on the enhanced chain (lane B-BCG-ROWS)
-
-The saturation identities `face ∩ X₃ = X₃ ∩ f₃⁻¹(f₃(face ∩ X₃))` and
-`front ∩ X₃ = X₃ ∩ f₃⁻¹(f₃(front ∩ X₃))` — the `hSX` input of the closed chapter's
-`eq_fiber_of_isPreconnected_of_isolated` (ZSP03 `j = 3`), whose remaining input for F5 / F5z is the
-isolation of the base value.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -16,8 +7,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -47,7 +38,6 @@ namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-/-- **A zero face is saturated over `X₃`**: `(ZF)_k ∩ X₃ = X₃ ∩ f₃⁻¹(f₃((ZF)_k ∩ X₃))`. -/
 theorem zeroFace_inter_source_eq_preimage_BGR {Bs : BoundaryGaf02BasesV2 C.toChain}
     (WF : BoundaryWholeFiberSpecV2 C.toChain Bs) (Z : BoundaryActualZeroDomains_BIFc C.toChain Bs)
     {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
@@ -62,7 +52,6 @@ theorem zeroFace_inter_source_eq_preimage_BGR {Bs : BoundaryGaf02BasesV2 C.toCha
   · rintro ⟨hqX, p, ⟨hp, hpX⟩, hpq⟩
     exact ⟨C.zeroFace_fibre_subset_BGR WF Z hrd hrd4 hrdc hprem hθ k hp hpX ⟨hqX, hpq.symm⟩, hqX⟩
 
-/-- **A cusp front is saturated over `X₃`**: `H_b ∩ X₃ = X₃ ∩ f₃⁻¹(f₃(H_b ∩ X₃))`. -/
 theorem cuspFront_inter_source_eq_preimage_BGR {Bs : BoundaryGaf02BasesV2 C.toChain}
     (WF : BoundaryWholeFiberSpecV2 C.toChain Bs) (Z : BoundaryActualZeroDomains_BIFc C.toChain Bs)
     {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)

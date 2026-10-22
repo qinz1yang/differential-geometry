@@ -5,16 +5,16 @@ set_option autoImplicit false
 noncomputable section
 open Set Function
 open scoped Manifold ContDiff Topology
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-open GC.Endpoint GC.GraphManifold DifferentialGeometry DifferentialGeometry.Topology
+open DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry DifferentialGeometry.Topology
   DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.MinimalSurface
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology GC.LongTime
+  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
 variable {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {K : ℕ} {cores : PersistentHyperbolicCores F K}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ} {cores : PersistentHyperbolicCores F K}
 
 theorem region_eq_familyRegion_LTP1 (E : PersistentCuspExterior cores) (t : ℝ)
     (ht : E.start ≤ t) :
@@ -27,10 +27,6 @@ theorem range_inclusion_subset_domain_LTP1 (E : PersistentCuspExterior cores) (t
     range (E.truncation i).inclusion ⊆ (cores.domain i t : Set (cores.model i).Carrier) :=
   (E.in_ball i t ht).trans (cores.advertised_ball i t (E.after_cores.trans ht))
 
-/-- **P1b.** At every time `t ≥ E.start` all boundary tori of the pushed truncation cores in the
-stage `postStage F.observation t` have a common bicollar
-`σ : OpenPartialHomeomorph ((ι × Torus) × ℝ) (stage t)` with `ι = Σ i, Fin count_i`,
-source `-1 < s < 1`, whose side `s ≥ 0` is exactly the exterior region `E.region t`. -/
 theorem exists_bicollar_of_exterior_LTP1 (E : PersistentCuspExterior cores) (t : ℝ)
     (ht : E.start ≤ t) [Nonempty (TorusIdx_LTP1 E.truncation)] :
     ∃ σ : OpenPartialHomeomorph ((TorusIdx_LTP1 E.truncation × Torus) × ℝ)
@@ -56,4 +52,4 @@ theorem exists_bicollar_of_exterior_LTP1 (E : PersistentCuspExterior cores) (t :
     (fun i i' hii => cores.disjoint t hT hii)
     (fun i => range_inclusion_subset_domain_LTP1 E t ht i)
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

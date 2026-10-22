@@ -6,7 +6,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Redu
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Filter Set CanonicalNeighborhood
 open DifferentialGeometry.CheegerGromovCompactness
@@ -157,4 +157,4 @@ theorem tendsto_lCost_baseTime_sub_div_sqrt_of_redLength_le
     change redLength F.S 0 p (q i) (tau i) ≤ _
     exact h.trans_eq (by ring)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

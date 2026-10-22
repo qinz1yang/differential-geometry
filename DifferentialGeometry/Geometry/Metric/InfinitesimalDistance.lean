@@ -1,14 +1,6 @@
 import DifferentialGeometry.Geometry.Exponential.GaussLemma.Basic
 import DifferentialGeometry.Analysis.Calculus.Derivative.DifferentialComparison
 
-
-
-
-
-
-
-
-
 noncomputable section
 
 open Bundle Manifold DifferentialGeometry Filter Set
@@ -74,7 +66,6 @@ theorem hasFDerivAt_normal_coordinates (g : SmoothRiemannianMetric I M)
 
 set_option backward.isDefEq.respectTransparency false in
 
-
 theorem tendsto_riemannianEDistOf_ray (g : SmoothRiemannianMetric I M)
     {u : V → M} {x : V} (hu : MDifferentiableAt 𝓘(ℝ, V) I u x) (w : V) :
     Tendsto (fun t : ℝ => |t| * (riemannianEDistOf g (u x) (u (x + t⁻¹ • w))).toReal)
@@ -106,7 +97,6 @@ variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
   [J.Boundaryless] [T2Space (TangentBundle J N)]
 
 set_option backward.isDefEq.respectTransparency false in
-
 
 theorem metric_differential_le_of_edist_le
     (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric J N)

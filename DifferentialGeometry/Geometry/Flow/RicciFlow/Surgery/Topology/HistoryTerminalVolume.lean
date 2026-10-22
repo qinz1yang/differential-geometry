@@ -13,7 +13,7 @@ open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -667,7 +667,6 @@ theorem RetainedCoreHistory.incomingFootprint_volume_ball_ge_of_tested_history_a
     L.metric f hf hinj p hr hrR hc]
   exact hvol
 
-
 theorem RetainedCoreHistory.normalized_incomingFootprint_volume_ball_ge_of_tested_history_and_curvature_bound
     (H : RetainedCoreHistory.{u}) {s : ℝ}
     (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
@@ -832,4 +831,4 @@ theorem RetainedCoreHistory.exists_uniform_normalized_incomingFootprint_volume_r
     G L hinit hs first K gflow hslabs hlast x hQpos ha (by linarith : a < R / 2) haroot
     hatime hac hcptx hroom (fun v hv z _ => hbound v hv z) htested
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -2,28 +2,13 @@ import DifferentialGeometry.Geometry.Fibration.ActualStagePackage
 import DifferentialGeometry.Geometry.Fibration.ActualAdjustedScaleStageOne
 import DifferentialGeometry.Geometry.Metric.Cfs15StageOutput
 
-/-!
-# Consumers of `Cfs15StageOutput` on the actual stage clouds: GAF03 and EDP01 entries
-
-External draft 59 §2.3–2.4 (D59-3). A `Cfs15StageOutput` on the actual stage cloud `S_st`
-(`gafCloud`), radius `r = Σρ ∘ sel`, accuracy `Ξ` and the stage plane `plane` (the explicit plane
-slot; PLANES' `A.plane` is plugged in there) feeds the present stage consumers with its OWN
-ambient nearest map `a = O.ambient = ι ∘ p` (no re-chosen map):
-
-* `gafStage_package_of_output_C15` (GAF03 entry): `gafStage_package_GAF6` for `pn := O.ambient`
-  (smoothness, value/derivative bounds and GAF03's affine locality all from `O`), together with
-  (PNATIVE) `π_{Q_st}(a z) = ι p(z)` on `Ω` — the projected stage map IS the native nearest map.
-* `edp01_zrho_of_output_C15` (EDP01 entry, stage one): `edp01_stage_one_zrho_step_GAFS2` for
-  `a := O.ambient` with (SMV) from `O` (`c_w` the output's total weight budget).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -42,29 +27,21 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
 
-/-- The model metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricN_C15a
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPackets`, as a named local instance. -/
 local instance instChartedN_C15a
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricC_C15a
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- **GAF03 entry: the stage package of the output's own nearest map.** For a `Cfs15StageOutput`
-on the actual stage cloud (radius `Σρ ∘ sel`, accuracy `Ξ`, plane slot `plane` with planes in
-`Q_st` and (PP)): `gafStage_package_GAF6`'s conclusion for `pn = O.ambient` (its smoothness,
-value/derivative bounds and GAF03's affine locality are supplied by `O`), and (PNATIVE): on
-`Ω = ⋃_{x ∈ S_st} B(x, Σρ(sel x))`, `π_{Q_st}(a z) = ι p(z)`. -/
 theorem gafStage_package_of_output_C15
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (st : Fin 3)
@@ -122,29 +99,21 @@ theorem gafStage_package_of_output_C15
   · exact O.projected_nearest_eq_native _ (fun x hx => gafCloud_subset_gafStageQ _ _ st hx)
       hplaneQ z hz
 
-/-- The model metrics of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instMetricNC14_C15a
     (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instChartedNC14_C15a
     (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instMetricCC14_C15a
     (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- **EDP01 entry: the stage-one scale from the output's own nearest map.** For a
-`Cfs15StageOutput` on the first stage cloud (radius `Σρ ∘ sel`, accuracy `ε_c`, total weight
-budget `c_w`, plane slot `plane` with the scale clause), `z_ρ = ℓ_s ∘ a ∘ 𝓔⁰` with
-`a = O.ambient` satisfies EDP01's step on `tsupport χ`: differentiable,
-`|z_ρ − ρ| ≤ (80/3)Λρ` and `|dz_ρ(v)| ≤ (80c_wL₀/(3Σ))Λ|v|_g` ((SMV) from `O`). -/
 theorem edp01_zrho_of_output_C15
     (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz)

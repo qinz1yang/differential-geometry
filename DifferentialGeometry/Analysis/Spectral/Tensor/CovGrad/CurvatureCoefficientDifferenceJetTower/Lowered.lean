@@ -27,7 +27,7 @@ namespace Spectral
 open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
   (gFibreOpBound ccTensorBilinSymm ccTensorBilin ccTensorBilin_apply ccTensorModel
     ccTensorMultilinear ccTensorBilinSymm_contMDiff ccTensorBilinSymm_apply ccTensorBilinSymm_symm)
@@ -977,14 +977,14 @@ namespace CurvatureCoefficientDifferenceJetTower
 def connectionDifferenceTermFieldPt (g₀ g₁ : SmoothRiemannianMetric I M) :
     ContMDiffSection I (E →L[ℝ] (E →L[ℝ] E)) ∞
       (fun x : M => TangentSpace I x →L[ℝ] (TangentSpace I x →L[ℝ] TangentSpace I x)) :=
-  ⟨fun x : M => PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x,
+  ⟨fun x : M => RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x,
     bilinEndoField_contMDiff (I := I) (M := M)
-      (fun x : M => PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x)
-      (fun V0 W => PDE.DeTurck.connectionDifference_contMDiff (I := I) g₁ g₀ V0.contMDiff W.contMDiff)⟩
+      (fun x : M => RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x)
+      (fun V0 W => RicciFlow.DeTurck.connectionDifference_contMDiff (I := I) g₁ g₀ V0.contMDiff W.contMDiff)⟩
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [SigmaCompactSpace M] in
 lemma connectionDifferenceTermFieldPt_apply (g₀ g₁ : SmoothRiemannianMetric I M) (x : M) :
-    connectionDifferenceTermFieldPt (I := I) (M := M) g₀ g₁ x = PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x := rfl
+    connectionDifferenceTermFieldPt (I := I) (M := M) g₀ g₁ x = RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x := rfl
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
 lemma connectionDifferenceSection_eq_termSlotEndoCc_zero (g₀ g₁ : SmoothRiemannianMetric I M) :
@@ -1016,7 +1016,7 @@ lemma connectionDifferenceSection_eq_termSlotEndoCc_zero (g₀ g₁ : SmoothRiem
         (connectionDifferenceTermFieldPt (I := I) (M := M) g₀ g₁ x (v 0)
           (Matrix.vecTail v 0))) =
       (fun _ : Fin 1 =>
-        PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (v 0) (v 1)) from by
+        RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (v 0) (v 1)) from by
     funext k
     rw [show k = (0 : Fin 1) from Subsingleton.elim k 0]
     rw [Function.update_self]

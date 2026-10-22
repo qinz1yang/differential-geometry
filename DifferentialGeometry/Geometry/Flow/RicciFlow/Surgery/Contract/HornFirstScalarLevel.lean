@@ -3,7 +3,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.TerminalCut
 import DifferentialGeometry.Geometry.Neck.NormalizedDatum
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornComponents
 import DifferentialGeometry.Topology.Order.IntermediateValue
-
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornBaseCoordinates
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornNeckEssentiality
 import DifferentialGeometry.Topology.SphereSeparation.PositiveProductBand
@@ -15,7 +14,7 @@ open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.Topology.ThreeManifold.Surgery
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.TerminalCorePresentation
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.TerminalCorePresentation
 
 universe u
 
@@ -159,7 +158,6 @@ theorem exists_neck_family_with_retained_scalar_bound_of_core_bound
   exact P.scalar_le_on_retainedCore_of_truncated_bound t (fun c e => (hN c e).1)
     hbound (P.hornCutMap d t) (P.hornCutMap_slices_removed d hd t) x hx
 
-
 theorem exists_neck_family_with_truncated_scalar_bound :
     ∃ K : ℝ, 0 < K ∧ ∀ Q : ℝ, max K (Λ * (P.coreRadius ^ 2)⁻¹) < Q →
       ∃ (t : ∀ c, P.hornIndex c → ℝ) (y : ∀ c, P.hornIndex c → Sphere 2)
@@ -185,17 +183,16 @@ theorem exists_neck_family_with_truncated_scalar_bound :
     ⟨(hN c e).1, (hN c e).2.1, (hN c e).2.2.1, (hN c e).2.2.2.1,
       (hN c e).2.2.2.2.1⟩, hbound⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.TerminalCorePresentation
+end DifferentialGeometry.RicciFlow.Surgery.Topology.TerminalCorePresentation
 
 noncomputable section
 
 open Manifold
 open DifferentialGeometry.Topology.SphereSeparation
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
-
 
 private local instance : ConnectedSpace (Sphere 2) :=
   isConnected_iff_connectedSpace.mp
@@ -383,16 +380,15 @@ theorem exists_horn_first_scalar_level_inner_scalar_bound_tolerance :
   · have hb := hSbound x hx
     linarith only [hb, hQpos]
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end
-
 
 noncomputable section
 open Manifold
 open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Topology.SphereSeparation
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.TerminalCorePresentation
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.TerminalCorePresentation
 
 universe u
 variable {D : OneStepIncoming.{u}} {ε Λ : ℝ} (P : TerminalCorePresentation D ε Λ)
@@ -428,7 +424,6 @@ private theorem reparametrized_prefix_scalar_le
   have hm := p.image_lower_band_subset_closure_left f f.continuous f.injective hr hb
     hfix' hlow hsep ⟨(z,t),mem_univ _,ht.1⟩ ht.2
   exact hbound (f ⟨(z,t),mem_univ _,ht.1⟩) hm
-
 
 theorem exists_horn_first_scalar_level_reparametrized_scalar_bound_tolerance :
     ∃ eta : ℝ, 0 < eta ∧
@@ -488,5 +483,4 @@ theorem exists_horn_first_scalar_level_reparametrized_scalar_bound_tolerance :
       (show (Θ qw).val ∈ univ ×ˢ Ici (0 : ℝ) from ⟨mem_univ _,hTheta.le⟩)
       (hz.trans (hmap qw).symm)
 
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.TerminalCorePresentation
+end DifferentialGeometry.RicciFlow.Surgery.Topology.TerminalCorePresentation

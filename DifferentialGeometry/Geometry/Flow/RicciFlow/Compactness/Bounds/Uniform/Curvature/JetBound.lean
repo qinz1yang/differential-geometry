@@ -1,6 +1,5 @@
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Curvature.RiemannOperatorDifferenceBounds
 import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Self
-
 import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ResidualCoefficient.Decomposition
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Perturbation.GramDifference
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Iterated.Linear
@@ -22,7 +21,7 @@ open DifferentialGeometry.TensorMetric
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
@@ -40,7 +39,6 @@ open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 open DifferentialGeometry.CheegerGromovCompactness
 
 namespace DifferentialGeometry
-namespace PDE
 namespace RicciFlow
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -756,5 +754,4 @@ theorem convexCombPath_jetBound (g₀ gBase : SmoothRiemannianMetric I M) {Λ : 
     _ = Λ := one_mul _
 
 end RicciFlow
-end PDE
 end DifferentialGeometry

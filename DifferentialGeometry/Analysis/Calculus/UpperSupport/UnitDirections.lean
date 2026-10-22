@@ -2,7 +2,6 @@ import Mathlib.Analysis.Calculus.Deriv.CompMul
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.Calculus.ContDiff.Deriv
 
-
 noncomputable section
 
 open Filter

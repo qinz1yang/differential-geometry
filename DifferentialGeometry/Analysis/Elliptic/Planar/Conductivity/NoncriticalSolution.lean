@@ -20,8 +20,6 @@ open DeGiorgi Laplacian.MetricExtension Parabolic.Euclidean
 
 local notation "V" => EuclideanSpace ℝ (Fin 2)
 
-/-- The original locally C1 determinant-one positive conductivity has a
-noncritical C1 weak solution after one sufficiently small literal rescaling. -/
 theorem exists_noncritical_rescaled_c1_weak_conductivity_solution
     {Ω : Set V} (hΩ : IsOpen Ω) (h0 : (0 : V) ∈ Ω)
     (K : V → Matrix (Fin 2) (Fin 2) ℝ)

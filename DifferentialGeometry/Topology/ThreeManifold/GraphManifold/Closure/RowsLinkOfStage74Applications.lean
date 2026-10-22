@@ -2,32 +2,19 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.RowsLin
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageRows74
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageLoopInhabitant74
 
-/-!
-# Non-vacuous consumer of the stage-link bridge (`RowsLinkOfStage74`)
-
-Lane S-LANDING (`_LND74`), G2c. On the `S² × S¹` loop of the abstract assembler (lane
-S-JUNCTIONS, `FC39StageLoopInhabitant74`: ONE slim component, `K₃ = D₃ = S¹`, whole slim piece),
-with the identification `ψ = id`, `ι = id`, `q = f₃`: the assembled rows (J1,
-`rowsOfStageGeometry74`) satisfy the plain-data slim table `SlimLink_LND74` obtained from
-`StageRowsLink74` through the bridge lemma `slimLink_of_stage_LND74`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold.Assembly.FC39P0.X136
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X136
 
-/-- The slim stage map of the loop on the carrier. -/
 def slimLoopQ_LND74 (x : slimWc.Carrier) : Circle := slimLoopProj74 ⟨x, trivial⟩
 
-/-- **Bridge consumer (slim, NON-empty)**: the J1 rows of the `S² × S¹` loop satisfy the slim table
-of `RowsLinkKernel74`: ONE slim piece, the whole `f₃`-preimage of the single component of `D₃`. -/
 theorem slimLoop_slimLink_LND74 :
     SlimLink_LND74 (Equiv.refl slimWc.Carrier)
       (rowsOfStageGeometry74 slimLoopStageGeometry74 slimLoopCutChoice74
@@ -43,4 +30,4 @@ theorem slimLoop_slimLink_LND74 :
       slimLoopCutGeometry74).zeroSlim hid (D₃c := slimLoopCutChoice74.D₃) (image_id _)
     (Equiv.refl _) (fun c => image_id _)
 
-end GC.GraphManifold.Assembly.FC39P0.X136
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X136

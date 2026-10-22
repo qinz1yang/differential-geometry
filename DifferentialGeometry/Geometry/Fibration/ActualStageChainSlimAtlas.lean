@@ -4,36 +4,13 @@ import DifferentialGeometry.Geometry.Fibration.ActualStageChainSlimImage
 import DifferentialGeometry.Topology.Manifold.OneManifold.GraphAtlasCoverBCF
 import DifferentialGeometry.Topology.Manifold.SubmersionOpenMap
 
-/-!
-# ZSP04, closed side: the slim base as a graph atlas, the slab image in it, (SK), openness of `f₃`
-
-Lane C14-ZSP35d. Blueprint `master207B.tex`, ZSP04 (B:6531–6595), first paragraph of the proof
-(B:6564–6574); review 74 D74-9 (the shared `K₃` kernel is lane B-BCF134's; this file supplies its
-CLOSED inputs on the chain, as agreed 14:5x): `f = π₃ ∘ E`, `R₃ = gaf07SlimRatio_G47` (GAF47's
-FULL-norm ratio), `Bs = W₃ ∩ R₃`, atlas `coord j = R_j⁻¹ axis u_j`, `param j = ψ_j`
-(`finalBase_slim_chart_BAS`), `dom j = B(0, 5.5·10⁵Δ) ∩ ψ_j⁻¹(R₃)`, `U = f⁻¹(Bs)`.
-
-* `Gaf02ChainE.slimBs_ZSP35`, `slimParam_ZSP35`, `slimAtlas_ZSP35 : GraphAtlas1_BCF _ Bs` (the
-  closed atlas; B-BCF134's `GraphAtlas1_BCF`).
-* `Gaf02ChainE.slimSlabImage_subset_slimBs_ZSP35`: `f(⋃ slabs) ⊆ Bs` (threshold-5 patches of
-  BASES + G2's ratio inclusion).
-* `Gaf02ChainE.zsp04_SK_ZSP35` — (SK) up to `∂C₃`: for EVERY finite `F`, finitely many closed chart
-  intervals with endpoints off `F` whose union `K'` is compact, lies in `Bs`, and contains the
-  slab image in its relative interior (kernel (K-a), `exists_cover_union_BCF`).
-* `Gaf02ChainEJA.slim_chart_local_ZSP35` (near every `p ∈ U`: `p ∈ Y_i`, `f = ψ_i ∘ g_i` on `Y_i`,
-  `g_i` a submersion at `p`), `isOpen_slimSource_ZSP35` (`U` open),
-  `slim_relOpen_ZSP35` (`f|U` is open onto `Bs`: images of open subsets of `U` are relatively open).
-
-Consumer: `zsp04_SK_C14Z_ZSP35` (final family; chain with (JA) on its `C14` projection).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -60,12 +37,10 @@ namespace Gaf02ChainE
 variable {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
     εr e T V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-/-- ZSP04's base `Bs = W₃ ∩ R₃` (BASES' final slim base, GAF47's full-norm ratio set). -/
 def slimBs_ZSP35 (C : Gaf02ChainE P Kj Ξ Γ S eg c cw) :
     Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) :=
   C.toChain.finalBase_BAS 2 ∩ gaf07SlimRatio_G47 P.toLocalChartPackets
 
-/-- The chart `ψ_j` of `W₃` (`finalBase_slim_chart_BAS`, chosen). -/
 def slimParam_ZSP35 (C : Gaf02ChainE P Kj Ξ Γ S eg c cw) (j : P.slim.finite_centres.toFinset) :
     ℝ → BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) :=
   Classical.choose (C.toChain.finalBase_slim_chart_BAS C.rough j)
@@ -89,9 +64,6 @@ theorem slimParam_spec_ZSP35 (C : Gaf02ChainE P Kj Ξ Γ S eg c cw)
             y :=
   Classical.choose_spec (C.toChain.finalBase_slim_chart_BAS C.rough j)
 
-/-- **The closed slim base as a graph atlas** (B-BCF134's `GraphAtlas1_BCF`, the closed binding
-agreed 14:5x): charts `ψ_j` on `B(0, 5.5·10⁵Δ) ∩ ψ_j⁻¹(R₃)` with linear left inverses
-`R_j⁻¹ axis u_j`, pieces `Bs ∩ {marked j}`. -/
 def slimAtlas_ZSP35 (C : Gaf02ChainE P Kj Ξ Γ S eg c cw) :
     DifferentialGeometry.Topology.GraphAtlas1_BCF (P.slim.finite_centres.toFinset)
       C.slimBs_ZSP35 where
@@ -129,15 +101,12 @@ def slimAtlas_ZSP35 (C : Gaf02ChainE P Kj Ξ Γ S eg c cw) :
       obtain ⟨j, b, hb, rfl⟩ := mem_iUnion.mp hy
       exact ⟨((C.slimParam_spec_ZSP35 j).2.1 b hb.1).1.1, hb.2⟩
 
-/-- A threshold-5 slim patch point lies in `W₃` (`Θ₃ = id`). -/
 theorem mem_finalBase_of_slimPatch_ZSP35 (C : Gaf02ChainE P Kj Ξ Γ S eg c cw)
     (j : P.slim.finite_centres.toFinset)
     {w : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)}
     (hw : w ∈ C.toChain.slimPatch_BAS j) : w ∈ C.toChain.finalBase_BAS 2 :=
   ⟨w, mem_iUnion.mpr ⟨j, hw⟩, rfl⟩
 
-/-- On `Y_j` (`B(c_j, 10⁶Δρ_j)`, `|η_j| < 5·10⁵Δ`), `f₃ = π₃E` lands in `W₃ ∩ {marked j}` and
-`ψ_j ∘ g_j = f₃` (`g_j = R_j⁻¹ axis u_j ∘ f₃`, GAF-C's adjusted axis coordinate). -/
 theorem slim_param_coord_ZSP35 (C : Gaf02ChainE P Kj Ξ Γ S eg c cw)
     (j : P.slim.finite_centres.toFinset) {q : X}
     (hq : q ∈ gaf07SlimY_GAFC P.toLocalChartPackets j) :
@@ -163,7 +132,6 @@ theorem slim_param_coord_ZSP35 (C : Gaf02ChainE P Kj Ξ Γ S eg c cw)
   rw [hco] at hb hψ
   exact ⟨hWm, hb, hψ⟩
 
-/-- **The slab image lies in the base**: `f₃(⋃_{i ∈ I_s} {|η_i| ≤ 3.5·10⁵Δ}) ⊆ Bs = W₃ ∩ R₃`. -/
 theorem slimSlabImage_subset_slimBs_ZSP35 (C : Gaf02ChainE P Kj Ξ Γ S eg c cw) :
     C.toChain.slimSlabImage_ZSP35 ⊆ C.slimBs_ZSP35 := by
   obtain ⟨-, -, hR, -⟩ := C.toChain.zsp04_slab_image_ZSP35
@@ -179,10 +147,6 @@ theorem slimSlabImage_subset_slimBs_ZSP35 (C : Gaf02ChainE P Kj Ξ Γ S eg c cw)
     exact hi.1
   exact (C.slim_param_coord_ZSP35 i hY).1.1
 
-/-- **ZSP04 (SK), up to the face set** (B:6564–6574, kernel (K-a) of B-BCF134): for EVERY finite
-set `F` of base points there are finitely many closed chart intervals `[a_r, b_r] ⊆ dom (c r)`
-with endpoints `ψ(a_r), ψ(b_r) ∉ F`, whose union `K'` is compact, lies in `Bs`, and contains the
-slab image `f₃(⋃ slabs)` in its relative interior in `Bs`. (`F = ∂C₃` gives (SK).) -/
 theorem zsp04_SK_ZSP35 (C : Gaf02ChainE P Kj Ξ Γ S eg c cw)
     {F : Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))} (hF : F.Finite) :
     ∃ (n : ℕ) (c' : Fin n → P.slim.finite_centres.toFinset) (a b' : Fin n → ℝ),
@@ -206,7 +170,6 @@ namespace Gaf02ChainEJA
 variable {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
     εr e T V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ} {cadj : ℝ}
 
-/-- The adjusted axis coordinate `g_j` is smooth on `M`. -/
 theorem contMDiff_slimCoord_ZSP35 (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj)
     (j : P.slim.finite_centres.toFinset) :
     ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ (C.toChain.gaf07SlimCoord_GAFC j) :=
@@ -215,9 +178,6 @@ theorem contMDiff_slimCoord_ZSP35 (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj)
       (.inr (.inl j))))).comp (gafStageQ P.toLocalChartFamily P.zero 2).starProjection).contDiff
     |>.comp_contMDiff C.toChain.stage_smooth.2.2
 
-/-- **The local chart form of `f₃` at a point of `U = f₃⁻¹(Bs)`**: there is a slim index `i` with
-`p ∈ Y_i`, `g_i` a submersion at `p`, and on `Y_i` the identity `f₃ = ψ_i ∘ g_i` with
-`g_i ∈ B(0, 5.5·10⁵Δ)` (GAF-C's slim submersion and BASES' threshold-5 patches). -/
 theorem slim_chart_local_ZSP35 (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj) {p : X}
     (hp : (gafStageQ P.toLocalChartFamily P.zero 2).starProjection (C.toChain.E p) ∈
       C.slimBs_ZSP35) :
@@ -231,7 +191,6 @@ theorem slim_chart_local_ZSP35 (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj) {p 
   obtain ⟨hY, hsurj⟩ := C.toChain.gaf07_slim_submersion_GAFC C.c_two_lt i p hi.1 hi.2
   exact ⟨i, hY, hsurj, fun q hq => (C.slim_param_coord_ZSP35 i hq).2⟩
 
-/-- **`U = f₃⁻¹(Bs)` is open in `M`** (it is covered by the open sets `Y_i ∩ f₃⁻¹(R₃)`). -/
 theorem isOpen_slimSource_ZSP35 (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj) :
     IsOpen ((fun p => (gafStageQ P.toLocalChartFamily P.zero 2).starProjection
       (C.toChain.E p)) ⁻¹' C.slimBs_ZSP35) := by
@@ -248,8 +207,6 @@ theorem isOpen_slimSource_ZSP35 (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj) :
       ((isOpen_gaf07SlimRatio_ZSP35 P.toLocalChartPackets).preimage hcont), hY, hp.2⟩
   exact (C.slim_param_coord_ZSP35 i hq.1).1.1
 
-/-- **`f₃|U` is open onto `Bs`** (the kernel's input (I1), closed side): the image of every open
-subset of `U = f₃⁻¹(Bs)` is relatively open in `Bs`. -/
 theorem slim_relOpen_ZSP35 (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj) {W : Set X}
     (hWU : W ⊆ (fun p => (gafStageQ P.toLocalChartFamily P.zero 2).starProjection
       (C.toChain.E p)) ⁻¹' C.slimBs_ZSP35) (hW : IsOpen W) :
@@ -309,10 +266,6 @@ section Final
 
 variable {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ} {cadj : ℝ}
 
-/-- **Consumer: ZSP04's (SK) and the openness of `f₃` on the final family** (chain with (JA) on
-the `C14` projection of `LocalChartPacketsC14Z`): `U = f₃⁻¹(Bs)` is open, `f₃|U` is open onto
-`Bs`, and for every finite `F` a compact finite union of closed chart intervals `K' ⊆ Bs`, with
-endpoints off `F`, contains the slab image in its relative interior. -/
 theorem zsp04_SK_C14Z_ZSP35
     {P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM}

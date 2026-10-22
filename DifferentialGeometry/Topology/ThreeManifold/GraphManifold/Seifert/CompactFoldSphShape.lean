@@ -1,33 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSpec
 
-/-!
-# The spherical triangles of the compact fold: angles, sides and vertices
-
-Lane CF-S, tier 1, curvature `+4` (design `docs/geometrization/handoffs/
-20261004-design-cf-compact-triangle-fold.md`, §1–2, errata of review 23). For a spherical
-`CompactShape` (`Σ 1/pᵢ > 1`) the chart is the stereographic one, `eps = -1`, and the disc
-coordinate is `disc v z = (z - v)/(1 + v̄ z)`, a rotation of the sphere defined off the antipode
-`-1/v̄` of `v`.
-
-Every spherical shape has an order `2` (`exists_p_eq_two_sph`), and with `θᵢ = π/pᵢ ∈ (0, π/2]`,
-`θ₁ + θ₂ + θ₃ > π`. Writing `Eₖ = cos θₖ + cos θᵢ cos θⱼ + sin θᵢ sin θⱼ > 0` and
-`Fₖ = sin θᵢ sin θⱼ - cos θᵢ cos θⱼ - cos θₖ > 0` (the second because `θᵢ + θⱼ > π - θₖ`), the
-Gram quantity `Δ = 1 - Σ cos² θᵢ - 2 Π cos θᵢ` equals `Fₖ Eₖ` for each `k`, so `Δ > 0`, and the
-side tangents of the spec are `tan(ℓᵢⱼ/2) = √Δ / Eₖ` (`tTwoThree_eq_sph`, …) with
-`(1 - t²)/(1 + t²) = sideCos` (the spherical law of cosines) and `0 < t ≤ 1`; `t = 1` happens
-exactly for the legs of `(2,2,n)`.
-
-The two vertex identities (`rotTwo_vertexOne_sph`, `rotOne_vertexTwo_sph`) say that in the rotated
-disc
-coordinates the third vertex sits at `t₁₂` on the positive axis (seen from `v₂`) and at
-`t₁₂ e^{iθ₁}` (seen from `v₁`): the triangle has the angles `θ₂`, `θ₁` there. They are polynomial
-identities in the sines and cosines and `√Δ`, certified by Gröbner reduction.
-
-The cyclic relabelling `sphRot` (orders `(p₂, p₃, p₁)`) has the same sides permuted; `rotOne`
-identifies it with `σ` seen from `v₁` (`v₁ ↦ 0`, `v₃ ↦ t₁₃`, `v₂ ↦ t₁₂ e^{iθ₁}`), so facts proved
-at the vertex `v₃ = 0` transfer to the other vertices.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -35,9 +7,7 @@ noncomputable section
 open Complex Set
 open scoped ComplexConjugate
 
-namespace GC.Seifert
-
-/-! ### Rotations of the sphere in the stereographic chart -/
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 def sphMoeb (a z : ℂ) : ℂ := (z - a) / (1 + conj a * z)
 
@@ -179,8 +149,6 @@ namespace CompactShape
 
 variable (σ : CompactShape)
 
-/-! ### The cyclic relabelling -/
-
 theorem angle_cond_rot_sph :
     (σ.curv = .hyperbolic ∧ (1 / σ.p₂ + 1 / σ.p₃ + 1 / σ.p₁ : ℝ) < 1) ∨
     (σ.curv = .flat ∧ (1 / σ.p₂ + 1 / σ.p₃ + 1 / σ.p₁ : ℝ) = 1) ∨
@@ -218,8 +186,6 @@ theorem sideTan_comm_sph (a b c : ℝ) : σ.sideTan a b c = σ.sideTan b a c := 
   rw [sideCos_comm_sph]
 
 theorem rot_sideTan_sph (a b c : ℝ) : σ.sphRot.sideTan a b c = σ.sideTan a b c := rfl
-
-/-! ### Angles -/
 
 theorem θ₁_pos_sph : 0 < σ.θ₁ := EuclidShape.θ_pos_aux σ.two_le_p₁
 
@@ -259,8 +225,6 @@ theorem cos_θ₁_nonneg_sph : 0 ≤ Real.cos σ.θ₁ := EuclidShape.cos_nonneg
 theorem cos_θ₂_nonneg_sph : 0 ≤ Real.cos σ.θ₂ := EuclidShape.cos_nonneg_aux σ.θ₂_pos_sph σ.θ₂_le_sph
 
 theorem cos_θ₃_nonneg_sph : 0 ≤ Real.cos σ.θ₃ := EuclidShape.cos_nonneg_aux σ.θ₃_pos_sph σ.θ₃_le_sph
-
-/-! ### Trigonometric quantities of the triangle -/
 
 def sphDelta : ℝ := 1 - Real.cos σ.θ₁ ^ 2 - Real.cos σ.θ₂ ^ 2 - Real.cos σ.θ₃ ^ 2 -
   2 * Real.cos σ.θ₁ * Real.cos σ.θ₂ * Real.cos σ.θ₃
@@ -363,8 +327,6 @@ theorem lawOfCosines_aux_sph {t F E a b c : ℝ} (hE : 0 < E) (hsa : 0 < Real.si
     field_simp
   rw [e, hEF, hEF', sideCos]
   field_simp
-
-/-! ### The vertex identities as polynomial identities -/
 
 section VertexAlgebra
 
@@ -542,7 +504,6 @@ theorem wallTwo_key_y_sph (ha : ca ^ 2 + sa ^ 2 = 1) (hb : cb ^ 2 + sb ^ 2 = 1)
       ca*cb^3*cc*sa + ca*cb^2*cc*sc - ca*cb*cc^2*sb - ca*cb*cc*sa - ca*cc*sc - ca*sa*sb*sc + cb^4*sa
       + cb^3*sc + cb^2*sa*sc^2 - cb^2*sa - cb*cc*sa*sb*sc - cb*sc - sa*sc^2) * hc
 
-
 theorem wallTwo_x_sph (ha : ca ^ 2 + sa ^ 2 = 1) (hb : cb ^ 2 + sb ^ 2 = 1) (hc : cc ^ 2 + sc ^ 2 =
     1)
     (hD : D ^ 2 = 1 - ca ^ 2 - cb ^ 2 - cc ^ 2 - 2 * ca * cb * cc)
@@ -608,8 +569,6 @@ theorem conj_vertexOne_sph : conj σ.vertexOne = (σ.sphTOneThree : ℂ) * exp (
 
 theorem conj_vertexTwo_sph : conj σ.vertexTwo = σ.vertexTwo := by
   rw [vertexTwo_eq_sph, Complex.conj_ofReal]
-
-/-! ### Spherical shapes -/
 
 section Spherical
 
@@ -761,8 +720,6 @@ theorem lawOfCosines_oneTwo_sph :
     (1 - σ.sphTOneTwo ^ 2) / (1 + σ.sphTOneTwo ^ 2) = sideCos σ.θ₁ σ.θ₂ σ.θ₃ :=
   lawOfCosines_aux_sph σ.sphE₃_pos σ.sin_θ₁_pos_sph σ.sin_θ₂_pos_sph (tOneTwo_sq_sph hs) rfl rfl
 
-/-! ### Disc coordinates and the vertex identities -/
-
 theorem disc_sph (v z : ℂ) : σ.disc v z = sphMoeb v z := by
   rw [disc, eps_sph hs, sphMoeb]
   push_cast
@@ -818,8 +775,6 @@ theorem vertexOne_sub_vertexTwo_sph' : σ.vertexOne - σ.vertexTwo =
   · simp only [sub_im, mul_re, add_re, mul_im, add_im, ofReal_re, ofReal_im,
       Complex.exp_ofReal_mul_I_re, Complex.exp_ofReal_mul_I_im, Real.sin_add]
     linear_combination vertexB_im_sph ha hb hc hD h1 h2 h3
-
-/-! ### The rotated disc coordinates at the vertices -/
 
 theorem rotOne_apply_sph (z : ℂ) : σ.rotOne z = -(exp (-((σ.θ₃ : ℂ) * I)) * (z - σ.vertexOne) /
     (1 + conj σ.vertexOne * z)) := by
@@ -960,4 +915,4 @@ end Spherical
 
 end CompactShape
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

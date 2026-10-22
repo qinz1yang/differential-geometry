@@ -1,22 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.SimultaneousLocalCoverSkeleton
 import DifferentialGeometry.Geometry.Collapse.SharedInteriorAssignmentReordered
 
-/-!
-# LPA06's skeleton on LPA04's tail in the blueprint parameter order
-
-`eventually_simultaneous_local_cover_reordered` is `eventually_simultaneous_local_cover`
-(`SimultaneousLocalCoverSkeleton.lean`) with the parameters in the order of LPA04 (A:30461–30515):
-`a₂, γ, β₀`; `β₂, Δ, s`; LFR44's `a₀`; the collapsed-model error `σ ≤ min a₂ η₁₈ a₀`; `Λ`; LC09's
-`w₀` and ONE `w` (fixing `v_*` and `𝒜`); THEN the strong quality `b`, LFR44's `b₀`, the tolerances
-`β` with `β 1 < b₀`, `ζ` and the zero constants `εz, δ', Λ'`; `T, V` last. The conclusion is
-unchanged.
-
-The proof re-chains the same lemmas (`eventually_shared_interior_assignment_reordered`,
-`exists_finite_strong_edge_cover_riemannian`, `exists_selected_zero_packets_with_cutoffs`); the
-old theorem's tail (slim support cover, strong-edge family, cover of the manifold, zero family)
-is inline, so it is copied unchanged; `ncard_disjoint_family_balls_le` is cited.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -26,7 +10,7 @@ open scoped ContDiff Manifold Topology
 open DifferentialGeometry.Topology.Ehresmann
 open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry.Riemannian
-open GC.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
+open DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Analysis.Calculus
@@ -44,7 +28,6 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-/-- **LPA06 skeleton on LPA04's tail, blueprint parameter order** (see the module docstring). -/
 theorem eventually_simultaneous_local_cover_reordered (hdim : Module.finrank ℝ E = 3) :
     ∃ a₂ : ℝ, 0 < a₂ ∧ ∀ γ : ℝ, 0 < γ → γ < 1 / 10 → ∃ β₀ : ℝ, 0 < β₀ ∧ β₀ ≤ a₂ ∧
       ∀ β₂ Δ : ℝ, 0 < β₂ → β₂ ≤ β₀ → β₂ < 1 / 100 → 100 / β₂ < Δ →
@@ -286,7 +269,6 @@ theorem eventually_simultaneous_local_cover_reordered (hdim : Module.finrank ℝ
   have hEnorm : IsMetricNorm (I := I) (g i) := isMetricNorm_of_riemannianBundle (g i)
   have : IsManifold I 1 (X i) := IsManifold.of_le (by decide : (1 : WithTop ℕ∞) ≤ ∞)
   have : T2Space (TangentBundle I (X i)) := inferInstance
-  -- the slim family: X77's support cover with `r = Δ ρ`
   have hrlip : LipschitzWith (Real.toNNReal (Δ * Λ)) (fun p => Δ * ρ p) := by
     refine LipschitzWith.of_dist_le_mul fun x y => ?_
     have h := hρlip.dist_le_mul x y
@@ -325,7 +307,6 @@ theorem eventually_simultaneous_local_cover_reordered (hdim : Module.finrank ℝ
             ((mX i).rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))) _ p
             (WithLp.toLp 2 ((0 : ℝ), a)) (β 1)))} hrlip
       (fun p => mul_pos hΔpos (hρpos p)) hsmall hsecs
-  -- the strong-edge family: LFR44 on the same tail and scale
   obtain ⟨Je, hJefin, hJeE, hJedisj, hJecovE, hJecov⟩ :=
     hE44 (X i) (g i) (hmetric i) (Real.toNNReal Λ) ρ hρpos hρlip
       (by rw [Real.coe_toNNReal _ hΛ.le]; exact hΛ44) β hβ2 hβ1b 0 0 (by norm_num) (by norm_num)

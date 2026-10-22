@@ -1,14 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.UniformJointScaleConeRadial
 
-/-!
-# Consumer of the LC58 binding, items (1)–(2), in the original metrics
-
-From `exists_uniform_scale_interval_cone_radial_witnesses`: for `α > α₀` every point `p` has a
-scale `s ∈ [T, V]` and a function `η` with `η p = 0`, `|η x - d_α(x, p)/(s ρ_α(p))| < e` for the
-ORIGINAL distance `d_α`, and a smooth LC31 cutoff `Φ ∘ η`, together with a Kleiner–Lott `δ`-map of
-the rescaled manifold to the cone of one model.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -17,7 +8,7 @@ open Bundle Manifold Set Real Filter
 open scoped Topology ContDiff Manifold
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Analysis.Calculus
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -28,8 +19,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [NeZero (Module.finrank ℝ E)]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-/-- **Consumer of `exists_uniform_scale_interval_cone_radial_witnesses`.** The radial function of
-the uniform LC58 scale, read in the original distance: `|η x - d(x, p)/(s ρ_α(p))| < e`. -/
 theorem uniform_scale_interval_radial_value
     {M : ℕ → Type*} [mM : ∀ α, MetricSpace (M α)] [∀ α, ChartedSpace H (M α)]
     [∀ α, IsManifold I ∞ (M α)] [∀ α, SigmaCompactSpace (M α)] [∀ α, CompleteSpace (M α)]

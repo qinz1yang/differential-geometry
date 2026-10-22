@@ -3,21 +3,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspBaseEquati
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryDecompositionV2bOBD
 import DifferentialGeometry.Topology.Ehresmann.GraphCoordSubmersionOBDd
 
-/-!
-# The slim stage as a proper smooth surface submersion over `W°` (lane S-BD2d, `_OBDd`), G10a
-
-Lane O-BD1 (by S-BD2d), hlift, `SlimCutPieces74`, first step. The slim stage `f₃ : X₃ → B₃` of the
-boundary decomposition, read on the interior `W° = W.pieceInterior ⊤` with its interior atlas
-(model `𝓡 3`, boundaryless), is a `ProperSmoothSurfaceSubmersion_EFE` over the graph atlas of `B₃`
-(`BoundaryWholeFiberSpecV2b.slimBase_graphAtlas_OBD`): the kernels of the closed route
-(`exists_standard_surface_interval_product_EFE`, `exists_arc_end_tube_ZSP35`, ...) then apply.
-
-* `BoundaryGaf02ChainE.exists_slimSubmersion_OBDd`: the structure with `toFun = f₃ ∘ val`;
-  `open source = f₃⁻¹(B₃) = X₃` (`slim_source_eq`), properness from `Bs.proper`, the submersion
-  regions are the relatively open chart sets, and the chart coordinate `κ_i ∘ f₃` is a submersion
-  at the points over the chart (rank `1` of `df₃`, `surjective_mfderiv_graphCoord_OBDd`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -25,10 +10,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Analysis DifferentialGeometry.Topology GC.GraphManifold
-  GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -57,7 +42,6 @@ namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-/-- The slim stage map `f₃ ∘ val` on the interior `W°`. -/
 def slimF_OBDd : W.pieceInterior ⊤ → BoundaryAmbient_BIF S.IntTag_BAUGA
     (Fin S.packet.cusp.count) :=
   fun x => C.toChain.stageMap 2 x.1
@@ -67,27 +51,23 @@ theorem contMDiff_slimF_OBDd :
       C.slimF_OBDd :=
   (C.contMDiff_stageMap_OBD 2).comp (isLocalDiffeomorph_pieceInterior_val W ⊤).contMDiff
 
-/-- `f₃ p ∈ B₃` gives `p ∈ X₃` (`slim_source_eq`). -/
 theorem mem_source_of_stageMap_mem_base_OBDd (dec : BoundaryActualDecompositionV2b C.toChain)
     {p : W.Carrier} (h : C.toChain.stageMap 2 p ∈ dec.bases.base 2) :
     p ∈ dec.bases.source 2 := by
   rw [dec.bases.slim_source_eq]
   exact h
 
-/-- `p ∈ X₃` gives `f₃ p ∈ B₃` (`slim_source_eq`). -/
 theorem stageMap_mem_base_of_mem_source_OBDd (dec : BoundaryActualDecompositionV2b C.toChain)
     {p : W.Carrier} (h : p ∈ dec.bases.source 2) :
     C.toChain.stageMap 2 p ∈ dec.bases.base 2 := by
   rw [dec.bases.slim_source_eq] at h
   exact h
 
-/-- The slim source lies in the interior of `W`. -/
 theorem source_two_subset_pieceInterior_OBDd (dec : BoundaryActualDecompositionV2b C.toChain) :
     dec.bases.source 2 ⊆ (W.pieceInterior ⊤ : Set W.Carrier) := fun p hp =>
   ⟨trivial, mem_interior_of_distanceToBoundary_pos_BDRY1 W g
     (lt_trans (ENNReal.ofReal_pos.2 (by norm_num)) (dec.fibres.source_buffered 2 hp))⟩
 
-/-- Properness of `f₃ ∘ val` over compact subsets of `B₃`. -/
 theorem isCompact_preimage_slimF_OBDd (dec : BoundaryActualDecompositionV2b C.toChain)
     {Kc : Set (BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count))}
     (hKc : IsCompact Kc) (hKB : Kc ⊆ dec.bases.base 2) :
@@ -107,7 +87,6 @@ theorem isCompact_preimage_slimF_OBDd (dec : BoundaryActualDecompositionV2b C.to
       exact ⟨⟨p, C.source_two_subset_pieceInterior_OBDd dec hp⟩, hpK, rfl⟩
   exact h2.symm ▸ h1
 
-/-- `df₃` does not vanish on `X₃` (rank `1`, `rank_eq`). -/
 theorem mfderiv_slimF_ne_zero_OBDd (dec : BoundaryActualDecompositionV2b C.toChain)
     {x : W.pieceInterior ⊤} (hx : x.1 ∈ dec.bases.source 2) :
     mfderiv (𝓡 3) 𝓘(ℝ, BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count))
@@ -127,8 +106,6 @@ theorem mfderiv_slimF_ne_zero_OBDd (dec : BoundaryActualDecompositionV2b C.toCha
   simp [gafStageDim] at h1
 
 include C in
-/-- **The slim stage over `W°` is a proper smooth surface submersion** over the graph atlas of the
-slim base: `toFun = f₃ ∘ val`. -/
 theorem exists_slimSubmersion_OBDd (dec : BoundaryActualDecompositionV2b C.toChain) :
     ∃ P : ProperSmoothSurfaceSubmersion_EFE (𝓡 3) (W.pieceInterior ⊤)
         (dec.bases.base 2) (dec.bases.base 2),

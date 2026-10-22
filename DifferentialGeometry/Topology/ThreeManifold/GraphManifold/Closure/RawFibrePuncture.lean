@@ -1,21 +1,16 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.RawFibreExcision
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.RawFibreConnected
 
-/-!
-The same actual punctured raw assembly is connected through the unchanged finite gluing,
-with every old seam, matching and component index retained literally.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
 open scoped Manifold ContDiff Topology
 
 universe u
-namespace GC.GraphManifold.RawGraphPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RawGraphPresentation
 
 set_option backward.isDefEq.respectTransparency false in
 private theorem rawConnectedExcision_positive {C K : CompactCarrier.{u}} (f : K.Carrier → C.Carrier)
@@ -137,4 +132,4 @@ theorem exists_connectedRawFibreExcision
     change η (ΓL p) = _
     exact hΓL p hp
 
-end GC.GraphManifold.RawGraphPresentation
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RawGraphPresentation

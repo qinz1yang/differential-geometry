@@ -1,26 +1,18 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspCurvatureCV.Horocycle
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspBoundaryBD.CurvatureAssembly
 
-/-!
-# IMS04 / O2 consumer（O-W-CURV, suffix `_CV`）：BOUNDARY 的 (I2) 形状
-
-`↥ball` 上 `h_B = cores.refMetric_BD`、`β_B = M.sliceBall_BD t ht`：
-`|D^{h_B} β_B'|_{h_B} = ½ |β_B'|²_{h_B}`（`horocycle_acceleration_restrictOpen_CV` 的实例化）。
--/
-
 set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology GC.Endpoint
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff
-namespace GC.LongTime
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g} {K : ℕ}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
   {cores : PersistentHyperbolicCores F K}
 
-/-- **(I2)**：`√h_B(Dβ_B', Dβ_B') = ½ h_B(β_B', β_B')`（`D = covDerivAlong h_B β_B β_B'`）。 -/
 theorem PrescribedCuspMeridian.sliceBall_acceleration_CV (M : PrescribedCuspMeridian cores)
     (t : ℝ) (ht : M.exterior.start ≤ t) (s : ℝ) :
     Real.sqrt ((cores.refMetric_BD M.model t).inner (M.sliceBall_BD t ht s)
@@ -34,4 +26,4 @@ theorem PrescribedCuspMeridian.sliceBall_acceleration_CV (M : PrescribedCuspMeri
   horocycle_acceleration_restrictOpen_CV (cores.ballOpen_BD M.model t) M.smooth M.geodesic
     (M.slice_mem_ball_BD t ht) s
 
-end GC.LongTime
+end DifferentialGeometry.RicciFlow.LongTime

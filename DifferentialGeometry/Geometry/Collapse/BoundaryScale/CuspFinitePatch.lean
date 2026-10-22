@@ -2,18 +2,11 @@ import DifferentialGeometry.Geometry.Collapse.CuspBoundary
 import DifferentialGeometry.Geometry.Metric.Pullback.FinitePatchCurvature
 import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.FiniteInteriorPatch
 
-/-!
-# Actual finite inverse patches inside a cusp collar
-
-Positive height and the original boundary-preimage ledger give intrinsic interior points.
-The finite inverse patch is selected directly from the original cusp embedding.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic Filter GC.Endpoint Set
+open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic Filter DifferentialGeometry.Topology.ThreeManifold Set
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Collapse

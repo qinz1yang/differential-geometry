@@ -11,7 +11,7 @@ noncomputable section
 open Set Function DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 universe u uE uJ uX
 
 open private slabMetric_restrict_eq_localPull incomingMetric_restrict_eq_localPull from
@@ -63,13 +63,13 @@ private theorem rebased_clock {Q q s t v : ℝ} (hQ : Q ≠ 0) (hq : q ≠ 0) :
   field_simp
   ring
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 noncomputable section
 open Set Function DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 universe u
 
 open private slabMetric_restrict_eq_localPull incomingMetric_restrict_eq_localPull from
@@ -153,7 +153,6 @@ private theorem normalized_footprint_stage_realization
     rw [heq]
     rfl
 
-
 private theorem rebased_localPullMetric_eq
     {M : Type*}
     [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
@@ -179,13 +178,13 @@ private theorem rebased_localPullMetric_eq
   simp only [ContinuousLinearMap.comp_apply, Function.comp_apply]
   ring
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 noncomputable section
 open Set Function DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 universe u
 
 private theorem rebased_footprint_metric_and_scalar
@@ -232,14 +231,13 @@ private theorem rebased_footprint_metric_and_scalar
   simp only [scaleMetric_inner]
   rw [hscale]
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
-
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 noncomputable section
 open Set Function DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 universe u
 
 private theorem rebased_incomingFootprint_stage_maps
@@ -312,7 +310,7 @@ private theorem rebased_incomingFootprint_stage_maps
       (Phi ∘ f) (DifferentialGeometry.isLocalDiffeomorph_comp hPhi hf) (hPhiinj.comp hfinj)
       hR (s + t / Q) T hTphysical
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 end
 end
@@ -322,9 +320,9 @@ end
 noncomputable section
 open Set DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open scoped Manifold ContDiff
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 universe u
 
 private theorem NormalizedNeck.normalizedMetric_scalar_center
@@ -348,16 +346,16 @@ private theorem NormalizedNeck.normalizedMetric_scalar_center
   rw [heq, metricScalarAt_localPull, DifferentialGeometry.Geometry.Curvature.metricScalarAt_scaleMetric, N.marked, ← N.scale_scalar]
   exact inv_mul_cancel₀ N.scale_pos.ne'
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 end
 
 noncomputable section
 open Set Filter Function Manifold DifferentialGeometry
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 universe u
 
 theorem eventually_exists_rebased_incomingFootprint_strongNeckWitness
@@ -467,7 +465,7 @@ theorem eventually_exists_rebased_incomingFootprint_strongNeckWitness
   exact rebased_incomingFootprint_stage_maps H first last hle G L K gflow hslabs hlast
     Phi hPhi hPhiinj f hf hemb.isEmbedding.injective hQ S hmetric z.1 center hcenter hq ⟨hphys.1.le, hphys.2⟩ T hTmetric
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 end
 
@@ -475,7 +473,7 @@ noncomputable section
 open Set Filter Function Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 universe u
 theorem eventually_exists_rebased_incomingFootprint_strongNeckWitness_of_normalizedNeck
     (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
@@ -577,7 +575,7 @@ theorem eventually_exists_rebased_incomingFootprint_strongNeckWitness_of_normali
   exact H.eventually_exists_rebased_incomingFootprint_strongNeckWitness first last hle G L K gflow
     hslabs hlast hδ hδε hε1 Phi hPhi hPhiinj N.scale_pos S hS hmetric x rfl hscalar Z hZ hbound
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 end
 
@@ -638,7 +636,7 @@ noncomputable section
 open Set Filter Function Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 universe u
 
 theorem eventually_exists_rebased_strongNeckWitness_at_incoming_points
@@ -739,7 +737,6 @@ theorem eventually_exists_rebased_strongNeckWitness_at_incoming_points
   obtain ⟨z, hpoint, htime, hnegative, hz⟩ := hw
   refine ⟨z, hpoint, htime, hnegative, ?_⟩
   simpa only [← htime, ← hpoint, Ψ, Function.comp_apply] using hz
-
 
 theorem eventually_exists_rebased_strongNeckWitness_at_incoming_points_of_normalizedNeck
     (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
@@ -848,7 +845,6 @@ theorem eventually_exists_rebased_strongNeckWitness_at_incoming_points_of_normal
   refine ⟨z, hpoint, htime, hnegative, ?_⟩
   simpa only [← htime, ← hpoint, Ψ, Function.comp_apply] using hz
 
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 end

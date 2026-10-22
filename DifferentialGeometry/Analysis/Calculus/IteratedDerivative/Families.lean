@@ -18,7 +18,6 @@ variable {K E F : Type*} [TopologicalSpace K]
   [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-
 theorem continuous_deriv_family_comp {f : K × ℝ → E} {g : E → F} {U : Set E}
     (hU : IsOpen U) (hg : ContDiffOn ℝ 1 g U)
     (hf : ∀ k, Differentiable ℝ (fun t => f (k, t))) (hc : Continuous f)
@@ -31,8 +30,6 @@ theorem continuous_deriv_family_comp {f : K × ℝ → E} {g : E → F} {U : Set
       one_ne_zero |>.hasFDerivAt.comp_hasDerivAt p.2 (hf p.1 p.2).hasDerivAt).deriv
   simp_rw [heq]
   exact ((hg.continuousOn_fderiv_of_isOpen hU le_rfl).comp_continuous hc hmap).clm_apply hd
-
-
 
 theorem continuous_iteratedDeriv_family_comp {f : K × ℝ → E} {g : E → F} {U : Set E}
     (hU : IsOpen U) (hg : ContDiffOn ℝ ∞ g U)
@@ -131,7 +128,6 @@ end DifferentialGeometry.Analysis
 
 section
 
-
 namespace DifferentialGeometry.Analysis
 
 theorem continuousOn_iteratedFDerivWithin_prod
@@ -162,7 +158,6 @@ end DifferentialGeometry.Analysis
 end
 
 namespace DifferentialGeometry.Analysis
-
 
 theorem continuousOn_iteratedFDerivWithin_comp_graph
     {P F : Type*} [TopologicalSpace P] [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -347,6 +342,5 @@ theorem continuousOn_iteratedFDeriv_spatial_Icc
   have hh := (ContinuousMultilinearMap.compContinuousLinearMapL
     (fun _ : Fin m => ContinuousLinearMap.inr ℝ ℝ E)).continuous.comp_continuousOn hfull
   exact hh.congr fun q hq => iteratedFDerivWithin_spatial_Icc hab hV hf hq.1 hq.2 m hm
-
 
 end DifferentialGeometry.Analysis

@@ -1,14 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.EdgeFullCollarFamily
 
-/-!
-# Consumer: one smoothing, rank two of the original pair at every centre of a finite family
-
-`exists_edge_full_collar_family` at the real values `γ = 1/1000`, `β₂ = 10⁻⁷`, for a finite family
-of centres all sharing ONE smoothing `F`: at every centre, in its normalization, the original pair
-`(f, F/ρ)` is onto `ℝ²` at every point of the own-scale ball of every band point, and the
-normalized smoothing `F/ρ(p)` is within `μΔ` of the normalized distance to `A`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -17,7 +8,7 @@ open Bundle Manifold Set Metric
 open scoped Topology ContDiff Manifold NNReal
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -26,8 +17,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 universe uE uH uM uY
 
-/-- At every centre of a finite family sharing one smoothing, the original pair has rank two on
-the whole band (quality `γ = 1/1000`, `β₂ = 10⁻⁷`). -/
 theorem edge_family_shared_smoothing_rankTwo :
     ∃ σ₀ : ℝ, 0 < σ₀ ∧ ∃ Δ₀ : ℝ, 0 < Δ₀ ∧ ∀ Δ : ℝ, Δ₀ ≤ Δ →
       ∃ τ₀ : ℝ, 0 < τ₀ ∧ ∃ κ₀ : ℝ, 0 < κ₀ ∧ ∃ b₀ : ℝ, 0 < b₀ ∧

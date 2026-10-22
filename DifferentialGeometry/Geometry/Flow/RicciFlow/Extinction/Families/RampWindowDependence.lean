@@ -7,7 +7,7 @@ open Bundle Manifold Set Filter
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+namespace DifferentialGeometry.RicciFlow.Extinction.Families
 
 open Surgery.Topology Width CurveShortening
 
@@ -207,4 +207,4 @@ theorem rfs_preparedFamilyFlowData_of_uniformExtension_localUniqueness_localDepe
         (hdependence lambda hlambda hlambda_one prepared hsmooth) homega)
     hprojected
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+end DifferentialGeometry.RicciFlow.Extinction.Families

@@ -14,10 +14,10 @@ noncomputable section
 open Set Manifold Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
@@ -89,7 +89,6 @@ theorem LocalCap.nonempty_capCore_truncated_core
         (div_le_one hcpos).mpr ha.2⟩, ?_⟩
       rw [hT, mul_div_cancel₀ _ hc0]
   simpa only [himage] using cap.coreModel.nonempty_union_cylinder T hsource hfront hside
-
 
 private theorem localCap_truncated_core_subset_interior
     (cap : LocalCap S eps x t U) {c : ℝ} (hc : c ∈ Ioo (0 : ℝ) 1) :
@@ -219,7 +218,7 @@ theorem LocalCap.exists_truncated_compactDomain
     · intro hh
       exact Or.inr ((hside z hz.1).mpr hh)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 end
 
@@ -230,10 +229,10 @@ noncomputable section
 open Set Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Topology
 
 universe u
@@ -308,4 +307,4 @@ theorem LocalCap.exists_midpoint_spherical_barrier
     rw [cap.mem_truncated_core_on_tube (by norm_num : (1/2 : ℝ) ∈ Ioo 0 1) q.1 hs]
     constructor <;> intro h <;> linarith
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

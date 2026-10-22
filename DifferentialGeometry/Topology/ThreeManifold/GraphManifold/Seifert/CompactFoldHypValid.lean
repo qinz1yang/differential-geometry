@@ -1,25 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypCompact
 
-/-!
-# Bridge Jacobians and validity of the formulas on the hyperbolic triangle
-
-Lane CF-H, tier 3 (design
-`docs/geometrization/handoffs/20261004-design-cf-compact-triangle-fold.md`, §4–§5, curvature
-`-1`). The positivity conditions of the bridge angles hold on the whole domains, by the moduli
-bounds alone: `Re bridgeOne > 3/2 > |Re bridgeTwo|`, `Re bridgeZero < -3/2`
-(`hpos_two_at_one`, `hpos_one_at_one`, …). Each bridge is a polar map about one centre with a
-radius depending on the distance to one vertex (`bridgeTwo_polar` about `3/2` with `modOne`,
-`bridgeOne_polar` and `bridgeZero_polar` about `0` with `modThree`), so A4's polar formula along
-the hyperbolic circles gives positive Jacobians (`det_fderiv_bridgeTwo_pos`,
-`det_fderiv_bridgeOne_pos`, `det_fderiv_bridgeZero_pos`).
-
-On the triangle the rotated coordinates lie in their closed sectors, so every validity condition
-of the corner Jacobians holds at each point other than the three vertices (`valid_one`,
-`valid_two`, `valid_three`, the sector conditions of the lens switch and the outer blend, the
-angle orders): the three corners have positive Jacobian on the whole triangle minus the vertices
-for every choice of the blend parameters (`det_fderiv_cornerOne_pos_of_mem`, …).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -27,7 +7,7 @@ noncomputable section
 open Complex Set Filter
 open scoped ComplexConjugate ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace HypFold
 
@@ -354,4 +334,4 @@ end Hyp
 
 end HypFold
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

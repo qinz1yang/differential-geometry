@@ -61,7 +61,6 @@ theorem comparisonAngleNegCurvature_le_of_shortening_left
       (sqrt κ * d u z) at h
   simpa only [← comparisonAngleNegCurvature_eq_one_sqrt_mul hk] using h
 
-
 theorem comparisonAngleNegCurvature_le_of_shortening_right
     {X : Type*} [MetricSpace X] {κ : ℝ} (hκ : 0 ≤ κ) {Ω : Set X}
     (hcomp : fourPointComparison κ Ω) {q u x z : X}

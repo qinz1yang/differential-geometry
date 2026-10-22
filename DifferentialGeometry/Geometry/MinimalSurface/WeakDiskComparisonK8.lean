@@ -1,23 +1,5 @@
 import DifferentialGeometry.Geometry.MinimalSurface.WeakDiskTransportK8
 
-/-!
-# Route W：`A′(t)` 的 e^ε 两向 comparison 与 continuity（IMS08′ kernel，G3′，S-A14-KERNEL）
-
-`A : ℝ → ℝ` 是光滑 Morrey 类上的最小面积（`IsLeast`，面积集合的最小元）；类为
-`{v | DiskSmoothUpToBoundary v ∧ DiskWeakJordanTrace (γ t) v ∧ range v ⊆ W t}`
-（S-A08-ATTAIN 的 `morreyLeastAreaS` 的类）。不假设 `A` 的具体定义：`morreyLeastAreaS`
-在有 minimizer（Morrey 盘）时满足这里的 `IsLeast` 假设。
-
-* `continuousOn_of_local_exp_comparison_K8`：abstract 连续性 kernel
-  （`A t ≤ e^ε A t₀ ∧ A t₀ ≤ e^ε A t`；S-A08-ATTAIN 的 left-lsc 变体也用它）。
-* `weakDiskArea_comparison_of_transport_K8`：对固定 `t₀`、`ε`、`δ`：每个 minimizer `q`
-  （两个方向）有 `φ`（open `V ⊇ range q` 上 smooth、边界环对应、`range q` 上 `MapsTo`、
-  `range q` 上逐点 `φ^*g ≤ exp ε * g`）⇒ 两向 `exp ε` comparison。
-* `continuousOn_weakDiskArea_of_transport_K8`：对所有 `t₀`、`ε` 汇总 ⇒ `ContinuousOn A (Ici T)`。
-  forward 方向（`t₀` 的 minimizer 送到 `t`）与 backward 方向（`t` 的 minimizer 送回 `t₀`，
-  "minimizer 的 range ⊆ dom(Q_t)" 是显式的 `range q ⊆ V`，即 IMS06 的输出）对称。
--/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -26,8 +8,6 @@ open scoped Manifold ContDiff NNReal ENNReal Topology
 
 namespace DifferentialGeometry.Geometry
 
-/-- abstract 连续性 kernel：`T` 之后任意 `t₀`、`ε > 0`，附近 `t ≥ T` 有两向 `e^ε` comparison ⇒
-`ContinuousOn A (Ici T)`（`A` 不需要非负）。 -/
 theorem continuousOn_of_local_exp_comparison_K8 (A : ℝ → ℝ) (T : ℝ)
     (hcomp : ∀ t₀, T ≤ t₀ → ∀ ε > (0 : ℝ), ∃ δ > (0 : ℝ), ∀ t, T ≤ t → |t - t₀| < δ →
       A t ≤ Real.exp ε * A t₀ ∧ A t₀ ≤ Real.exp ε * A t) :
@@ -82,10 +62,6 @@ section Family
 variable (M : ℝ → Type*) [∀ t, TopologicalSpace (M t)]
   [∀ t, ChartedSpace (EuclideanSpace ℝ (Fin 3)) (M t)] [∀ t, IsManifold (𝓡 3) ∞ (M t)]
 
-/-- G3′：固定 `t₀`、`ε`、`δ`。`A` 是光滑 Morrey 类上的最小面积（`IsLeast`）；`|t - t₀| < δ` 时，
-`t₀` 的每个 minimizer `q`（也包括反向：`t` 的每个 minimizer）带 transport 数据
-`φ`（open `V ⊇ range q` 上 smooth；边界环对应；`range q` 上 `MapsTo` 与逐点 metric 比较，
-常数 `exp ε`）⇒ `A t ≤ exp ε * A t₀` 且 `A t₀ ≤ exp ε * A t`。 -/
 theorem weakDiskArea_comparison_of_transport_K8
     (g : ∀ t, SmoothRiemannianMetric (𝓡 3) (M t)) (W : ∀ t, Set (M t)) (T : ℝ)
     (γ : (t : ℝ) → T ≤ t → freeLoop (M t)) (A : ℝ → ℝ)
@@ -135,8 +111,6 @@ theorem weakDiskArea_comparison_of_transport_K8
       _ ≤ Real.exp ε * riemannianDiskArea (g t) q := harea
       _ = Real.exp ε * A t := by rw [hqA']
 
-/-- G4′ 前一步：对所有 `t₀ ≥ T`、`ε > 0` 汇总 `weakDiskArea_comparison_of_transport_K8`
-⇒ `A` 在 `Ici T` 上连续（transport 数据为显式 hypotheses，`A` 是 `IsLeast` 的最小面积）。 -/
 theorem continuousOn_weakDiskArea_of_transport_K8
     (g : ∀ t, SmoothRiemannianMetric (𝓡 3) (M t)) (W : ∀ t, Set (M t)) (T : ℝ)
     (γ : (t : ℝ) → T ≤ t → freeLoop (M t)) (A : ℝ → ℝ)
@@ -171,32 +145,6 @@ theorem continuousOn_weakDiskArea_of_transport_K8
   obtain ⟨δ, hδ, hfwd, hbwd⟩ := htransport t₀ ht₀ ε hε
   exact ⟨δ, hδ, fun t ht hd =>
     weakDiskArea_comparison_of_transport_K8 M g W T γ A hmin t₀ ht₀ ε δ hfwd hbwd t ht hd⟩
-
-/-- Consumer / non-vacuity：常值 family（`M t = N`、`g t = g₀`、`W t = W`、`γ t = γ₀`、`A t = A₀`），
-transport 取 `id`，所有 hypotheses 都被满足；真正调用 `continuousOn_weakDiskArea_of_transport_K8`。 -/
-example {N : Type*} [TopologicalSpace N] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N]
-    [IsManifold (𝓡 3) ∞ N] (g₀ : SmoothRiemannianMetric (𝓡 3) N) (W : Set N) (T : ℝ)
-    (γ₀ : freeLoop N) (A₀ : ℝ)
-    (hmin : IsLeast ((fun v : C(closedDisk, N) => riemannianDiskArea g₀ v) ''
-      {v | DiskSmoothUpToBoundary (E := EuclideanSpace ℝ (Fin 3)) v ∧
-        DiskWeakJordanTrace γ₀ v ∧ range v ⊆ W}) A₀) :
-    ContinuousOn (fun _ : ℝ => A₀) (Ici T) := by
-  let ginner : ∀ (p : N) (v w : TangentSpace (𝓡 3) p), ℝ := fun p v w => g₀.inner p v w
-  have hid : ∀ (ε : ℝ), 0 ≤ ε → ∀ (q : C(closedDisk, N)), range q ⊆ W →
-      ∃ (φ : N → N) (V : Set N), IsOpen V ∧ range q ⊆ V ∧ ContMDiffOn (𝓡 3) (𝓡 3) ∞ φ V ∧
-        (∀ θ, φ (γ₀ θ) = γ₀ θ) ∧ MapsTo φ (range q) W ∧
-        ∀ p ∈ range q, ∀ w : TangentSpace (𝓡 3) p,
-          ginner (φ p) (mfderiv (𝓡 3) (𝓡 3) φ p w) (mfderiv (𝓡 3) (𝓡 3) φ p w) ≤
-            Real.exp ε * ginner p w w := by
-    intro ε hε q hqW
-    refine ⟨id, univ, isOpen_univ, subset_univ _, contMDiffOn_id, fun θ => rfl,
-      fun p hp => hqW hp, fun p _ w => ?_⟩
-    rw [mfderiv_id]
-    exact le_mul_of_one_le_left (metric_inner_self_nonneg g₀ p w) (Real.one_le_exp hε)
-  exact continuousOn_weakDiskArea_of_transport_K8 (fun _ : ℝ => N) (fun _ => g₀) (fun _ => W) T
-    (fun _ _ => γ₀) (fun _ => A₀) (fun _ _ => hmin) (fun t₀ _ ε hε =>
-      ⟨1, one_pos, fun t _ _ q _ _ hqW _ => hid ε hε.le q hqW,
-        fun t _ _ q _ _ hqW _ => hid ε hε.le q hqW⟩)
 
 end Family
 

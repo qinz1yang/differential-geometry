@@ -3,7 +3,6 @@ import DifferentialGeometry.Geometry.Operator.Gradient.Basic
 import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
 import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.PartitionOfUnity
 
-
 noncomputable section
 
 open DifferentialGeometry.Integral.DivergenceTheorem

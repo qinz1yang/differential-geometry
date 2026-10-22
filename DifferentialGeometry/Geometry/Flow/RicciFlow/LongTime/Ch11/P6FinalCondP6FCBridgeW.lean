@@ -2,18 +2,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6FinalCondP6F
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6DistWFinalP6DW2
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HclosNormalizeP6X3
 
-/-!
-# final 桥：HDISTW2 + `hscalW_final` 付条件核残余 (TR₀) `hdistW`（O-CH11-FINCOND G2，后缀 `_P6FC`）
-
-* `hpin_of_HI_P6FC`：K 帧 HI pinching（年龄 `0 + τ`），`hpin_rescale_P6X3` 的不重标度版；
-* `hdistW_final_of_scalW_P6FC`：`hgapJF` 前缀数据 + K 帧 records / HI + `hscalW_final_P6M6`
-  ⇒ (TR₀) `hdistW`（经 S-CH11-HDISTW2 `hdistW_of_firstExit_final_P6DW2`）；
-* **`false_of_jointPrefix_final_condW_P6FC`**：合同 `hgapJF_condW`（`hgapJF_cond` 的 `hdistW` 合取项 →
-  `(∀ n, 0 < a₀ n) ∧ hscalW_final_P6M6 …`）→ False。PROVISIONAL：`hscalW_final_P6M6` 保持具名 binder
-  （HSCALU2 合同 Prop）。
-陈述由 build-logs/scratch/O-CH11-FINCOND/g2.py 生成（hgapJF_condW.txt 与 Lean binder 逐字一致，脚本断言）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -21,19 +9,16 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
-/-- **K 帧 Hamilton–Ivey pinching，年龄 `0 + τ`（`_P6FC`）**：全 records + 时刻 0 HI（`a₀ > 0`）⇒ 每个时刻
-`τ` 的 stage 度量落在年龄 `0 + τ` 的 HI 区域（`hpin_rescale_P6X3` 的不重标度版：`a₀ + τ` 区域 ⊂ `τ` 区域，
-`τ = 0` 用 `inFixedHamiltonIveyRegion_zero_P6X3`）。供 HDISTW2 的单一 `a₀ := 0` 形 `hpin`。 -/
 theorem ObservedHistory.hpin_of_HI_P6FC (H : ObservedHistory.{u}) {pF : CutoffParameters}
     (recordsF : ∀ i, GeometricCutoffRecord H i pF) {a₀ : ℝ} (ha₀ : 0 < a₀)
     (hHI : ∀ x, InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ x ∧
@@ -54,11 +39,6 @@ theorem ObservedHistory.hpin_of_HI_P6FC (H : ObservedHistory.{u}) {pF : CutoffPa
         linarith)
       (by linarith) hI
 
-/-- **final 桥：(TR₀) `hdistW` ⇐ HDISTW2 + `hscalW_final`（`_P6FC`，PROVISIONAL）**：`hgapJF` 前缀数据
-（`r := 1` 的 seed：`hsm`、`hclock`；`n + 1 ≤ R` ⇒ `R·1² → ∞`；`hwin`；final 类 `time last < σ < horizon`）+
-K 帧 records / HI（`a₀ n > 0`）⇒ `hdistW_of_firstExit_final_P6DW2` 的全部前提（`hpin` 由
-`hpin_of_HI_P6FC`，`a₀ := 0`；`hσfin / hσlt` 由 final 类）；唯一残余 = `hscalW_final_P6M6`（具名 binder）。
-结论 = `hcloseF_plus_kappaOnly_cond_P6FC` 的 `hdistW` binder 逐字（= DW2 结论）。 -/
 theorem ObservedHistory.hdistW_final_of_scalW_P6FC (Kh : ℕ → ObservedHistory.{u})
     (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
@@ -67,7 +47,7 @@ theorem ObservedHistory.hdistW_final_of_scalW_P6FC (Kh : ℕ → ObservedHistory
       ((Kh n).activeStage (Tn n)) ((Kh n).activeStage_mono (haT n)) (pT n))
     (y : ∀ n, ((Kh n).stageAt (σ n)).Carrier) (R L : ℕ → ℝ) (hR : ∀ n, 0 < R n)
     (hL : Tendsto L atTop atTop)
-    (hsm : ∀ n, GC.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) 1)
+    (hsm : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) 1)
     (hclock : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - 1 ^ 2)
     (hRr : ∀ n : ℕ, (n : ℝ) + 1 ≤ R n)
     (hwin : ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, (aSeed n : ℝ) ≤ σ n - T / R n)
@@ -106,17 +86,11 @@ theorem ObservedHistory.hdistW_final_of_scalW_P6FC (Kh : ℕ → ObservedHistory
 
 namespace ObservedHistory
 
-/-- **final 侧合同 `hgapJF_condW` 的 Lean 载体（G2，`_P6FC`，PROVISIONAL）**：G1d
-`false_of_jointPrefix_final_cond_P6FC` 的重放；binder **`hgapJF_condW`**（文本
-build-logs/scratch/O-CH11-FINCOND/hgapJF_condW.txt）= `hgapJF_cond` 只把 (TR₀) `hdistW` 合取项换成
-`(∀ n, 0 < a₀ n) ∧ hscalW_final_P6M6 …`（HSCALU2 登记的 Anchor₀ final 版，**具名 binder，不证**）；`hdistW` 在证明内由
-`hdistW_final_of_scalW_P6FC`（HDISTW2 + K 帧 HI pinching）付清。剩余 OPEN：`hdistC`（final HDISTC 孪生）、
-`hscalW_final`、`Q < R`、`hκRF / hclosGF`、final (CWS)（G3 producer）。 -/
 theorem false_of_jointPrefix_final_condW_P6FC :
     ∃ epsW : ℝ, 0 < epsW ∧ ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW →
     ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} → ε ≤ coneAccuracy →
     ∃ C : ℝ, 1 ≤ C ∧ ∀ {C1 C2 : ℝ} {Ctime : ℝ≥0}, C ≤ C1 → C ≤ C2 → C.toNNReal ≤ Ctime →
-      ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+      ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
         {q : CutoffParameters} (T₀ Qt : ℕ → ℝ),
       (hgapJF_condW : ∀ A : ℝ, 1 < A → ∀ (ind : ℕ → ℕ),
         let Ho : ℕ → RetainedCoreHistory.{u} := fun k => F.tower.history (ind k)
@@ -124,7 +98,7 @@ theorem false_of_jointPrefix_final_condW_P6FC :
           (pTo : ∀ k, ((Ho k).toHistory.stageAt (Tno k)).Carrier) (r : ℕ → ℝ)
           (hr : ∀ k, 0 < r k), (∀ k : ℕ, (k : ℝ) + 1 ≤ (Tno k : ℝ)) →
           (∀ k, 2 * r k ^ 2 < (Tno k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
           (∀ k, ENNReal.ofReal (A⁻¹ * r k ^ 3) ≤ ballVolume ((Ho k).toHistory.stageMetric
             ((Ho k).toHistory.activeStage (Tno k)) (Tno k)) (pTo k) (r k)) →
         let c : ℕ → ℝ := fun k => r k ^ 2
@@ -136,7 +110,7 @@ theorem false_of_jointPrefix_final_condW_P6FC :
           (Ho k).castRescale_P6X (hc k) (Tno k) (pTo k)
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
           (∀ k, T₀ k ≤ c k * (aSeed k : ℝ)) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
@@ -371,7 +345,7 @@ theorem false_of_jointPrefix_final_condW_P6FC :
             (pTo : ∀ k, ((Ho k).toHistory.stageAt (Tno k)).Carrier) (r : ℕ → ℝ)
             (hr : ∀ k, 0 < r k), (∀ k : ℕ, (k : ℝ) + 1 ≤ (Tno k : ℝ)) →
             (∀ k, 2 * r k ^ 2 < (Tno k : ℝ)) →
-            (∀ k, GC.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
+            (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
             (∀ k, ENNReal.ofReal (A⁻¹ * r k ^ 3) ≤ ballVolume ((Ho k).toHistory.stageMetric
               ((Ho k).toHistory.activeStage (Tno k)) (Tno k)) (pTo k) (r k)) →
           let c : ℕ → ℝ := fun k => r k ^ 2
@@ -383,7 +357,7 @@ theorem false_of_jointPrefix_final_condW_P6FC :
             (Ho k).castRescale_P6X (hc k) (Tno k) (pTo k)
           ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
             (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-            (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+            (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
             (∀ k, T₀ k ≤ c k * (aSeed k : ℝ)) →
           ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
               ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
@@ -461,10 +435,6 @@ theorem false_of_jointPrefix_final_condW_P6FC :
     (Aκ := A + 3) hκ (fun _ => 1) ρV hρV hroom hdistσ hκR hclosG
     hκRF hclosGF hsel
 
-/-- consumer：常数层（`hgapJF_condW` 合同的 `∃ epsW > 0`）。 -/
-example : ∃ epsW : ℝ, 0 < epsW :=
-  false_of_jointPrefix_final_condW_P6FC.{0}.imp fun _ h => h.1
-
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

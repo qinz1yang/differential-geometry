@@ -1,13 +1,5 @@
 import DifferentialGeometry.Topology.Manifold.Quotient
 
-/-!
-# Diffeomorphisms determined by two smooth covers with the same fibres
-
-Two onto local diffeomorphisms from the same manifold, with equal fibre equivalence relations,
-induce a whole diffeomorphism of their actual targets. The resulting diffeomorphism commutes
-pointwise with both original covering maps. No metric or classification assumption is involved.
--/
-
 set_option autoImplicit false
 
 noncomputable section

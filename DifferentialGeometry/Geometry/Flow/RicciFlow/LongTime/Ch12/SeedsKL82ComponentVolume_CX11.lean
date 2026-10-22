@@ -11,18 +11,16 @@ noncomputable section
 open Set Manifold DifferentialGeometry
   DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
   DifferentialGeometry.Geometry.Collapse
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+  DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
 
-/-- O11's local lower volume comparison on a possibly disconnected stage. All
-balls and measures are the original ambient ones; only the proof passes to a component. -/
 theorem ballVolume_small_of_sec_component_CX11 (g : SmoothRiemannianMetric ThreeModel M)
     (hg : RiemannianMetricComplete g) (p : M)
     {q w s R : ℝ} (hq : 0 ≤ q) (hs : 0 < s) (hsR : s ≤ R)
@@ -58,8 +56,6 @@ theorem ballVolume_small_of_sec_component_CX11 (g : SmoothRiemannianMetric Three
   rw [← hvolume s]
   exact ballVolume_small_of_sec_O11 _ hgC (by simp [ThreeSpace]) pC hq hs hsR hsecC hvol
 
-/-- The recentering step in KL82 point picking: a point in the three-eighths
-ball sees the known quarter-ball volume inside its five-eighths ball. -/
 theorem ballVolume_recenter_lower_CX11 (g : SmoothRiemannianMetric ThreeModel M)
     (hg : RiemannianMetricComplete g) (p x : M)
     {r w s : ℝ} (hr : 0 < r) (hs : 0 < s) (hsr : s ≤ 5 * r / 8)
@@ -96,4 +92,4 @@ theorem ballVolume_recenter_lower_CX11 (g : SmoothRiemannianMetric ThreeModel M)
   have he : 2 * r⁻¹ * (5 * r / 8) = (5 / 4 : ℝ) := by field_simp; norm_num
   rwa [he] at hh
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

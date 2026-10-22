@@ -1,41 +1,23 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SelectionP6X
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalNeighborhoodInduction
 
-/-!
-# `hnotK`（= `hcwp` 的主形入口）的残余义务（O-CH11-P6REST2 G3，后缀 `_P6R2`）
-
-closed 主形 `false_of_selection_eventSlab_late_closed_Cg_P6S3` 的 `hnotK`：`∀ n`，选出点 `yG n` 不是
-late cap-window 点（`‖x‖ < n+2`，年龄 `≤ (1 − 1/(n+2))/scale`）。两种最小合同（显式 binder，不包装成
-producer；设计文档 §5）：
-
-* **(CWS) + (SEP′)**（建议）：`hnotK_of_capWindowScalar_P6R2`。(CWS) late cap-window 点在 `t n` 的标量
-  下界 `η·scale ≤ R(t n, z)`（`η` 对 `n`、窗口半径、年龄一致）；(SEP′) 新近 record（`t − tᵢ ≤ scale⁻¹`）
-  `R n < η·scale`。反证 `R n = R(t n, yG n) ≥ η·scale > R n`，**不需要 witness**；(SEP′) 与 `hdistQ`
-  的 (SEP) 同源（新近手术尺度 ≫ 选出点曲率）。
-* **(CWW)** + 时间半：`hnotK_of_capWindowWitness_P6R2`。(CWW) cap-window ⇒ `SpatialCanonicalWitness`
-  （常数 `(ε, C1', C2')` 在 `n` 之前给定 ⇒ 对 `Dw = n+2 → ∞`、`θ = 1 − 1/(n+2) → 1` 一致；树内
-  `exists_capWindowPoint_nonNeck_spatialCanonicalWitness` 的 `Cs` 依赖 `Dw`，故是真实义务）；时间半
-  `|∂ₜR| ≤ Ctime' R²` 由 `hslabK` + `hqR` + `Ctime ≤ Ctime'` 生产；`hsel` 收尾。
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal Topology ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
 namespace RetainedCoreHistory
 
-/-- **`hnotK` ⇐ (CWS) + (SEP′)（`_P6R2`）**：结论逐字 = closed 主形 `hnotK` binder。 -/
 theorem hnotK_of_capWindowScalar_P6R2 {K : ℕ → RetainedCoreHistory.{u}}
     {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ} {T₀ : ℕ → ℝ} {p : ℕ → CutoffParameters}
     (recordsK : ∀ n (i : Fin (K n).eventCount), T₀ n ≤ (K n).time i.succ →
@@ -80,8 +62,6 @@ theorem hnotK_of_capWindowScalar_P6R2 {K : ℕ → RetainedCoreHistory.{u}}
   rw [hRn n] at h2
   linarith
 
-/-- slab 内 stage 形导数界（`_P6R2`；P6R WIP 同名引理的独立重证）：event slab `j` 的 incoming
-导数界（阈值 `q`）⇒ `m = j.castSucc` 上的 `stageMetric` 形导数界。 -/
 theorem stageDerivative_of_incoming_P6R2 (K : RetainedCoreHistory.{u}) {q : ℝ}
     {Ctime : ℝ≥0} (j : Fin K.eventCount)
     (h1 : ∀ (y : (K.stage j.castSucc).Carrier) (t : ℝ),
@@ -102,8 +82,6 @@ theorem stageDerivative_of_incoming_P6R2 (K : RetainedCoreHistory.{u}) {q : ℝ}
   simp only [hfun] at hR ⊢
   exact h1 z v ⟨hlo, hv2⟩ hR
 
-/-- **`hnotK` ⇐ (CWW) + 时间半 + `hsel`（`_P6R2`）**：结论逐字 = closed 主形 `hnotK` binder。(CWW)
-`hcww`：late cap-window 配置 ⇒ `(σ n, y n)` 处的 spatial canonical witness（常数 `ε C1' C2'`）。 -/
 theorem hnotK_of_capWindowWitness_P6R2 {ε C1' C2' : ℝ} {Ctime Ctime' : ℝ≥0}
     (hCt : Ctime ≤ Ctime') {K : ℕ → RetainedCoreHistory.{u}} {j : ∀ n, Fin (K n).eventCount}
     {t : ℕ → ℝ} (hjt : ∀ n, (K n).time (j n).castSucc < t n)
@@ -165,4 +143,4 @@ theorem hnotK_of_capWindowWitness_P6R2 {ε C1' C2' : ℝ} {Ctime Ctime' : ℝ≥
 
 end RetainedCoreHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

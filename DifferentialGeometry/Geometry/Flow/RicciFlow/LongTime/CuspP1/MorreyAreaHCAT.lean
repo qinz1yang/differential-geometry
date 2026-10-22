@@ -1,30 +1,16 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.P2AdapterImportedDefs
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MorreyAreaFlowAT
 
-/-!
-# S-A08-ATTAIN G1″（`_HC` 形状）：`morreyAreaS` = `_HC` 的 Morrey 盘 `ι ∘ q` 的面积
-
-`exists_eventual_confined_morrey_disk_HC`（及 `_HC2`）解构出的条款逐字作参数（`let U δ hδ hU G ι`
-与 `_HC` 结论体相同），结论
-`morreyAreaS O W T γ t = riemannianDiskArea (postMetric O t) (ι ∘ q)`。
-
-`G = canonicalPositiveDomainMetric_P2A … = exp (2 · (−log (cutoff_P2A a (ρ x)))) · g|_U`，
-而 `cutoff_P2A a r = 1`（`r ≤ 0`），所以在 `W t = {ρ ≤ 0}` 上 `G = (postMetric O t).restrictOpen U`
-（`canonicalPositiveDomainMetric_inner_eq_of_nonpos_AT`，与 O-A08 scratch 的 `_MY` 同证明）。
-本文件只 import `P2AdapterImportedDefs`（逐字拷贝，已证）与 `MorreyAreaFlowAT`，不 import 任何
-`P2AdapterImported{Lemmas,Top,MorreyHC}`（即不经过 3 个镜像）。
--/
-
 set_option autoImplicit false
 noncomputable section
 
 open Bundle Manifold Set TopologicalSpace
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Metric
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology GC.LongTime
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff Topology
 
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -60,9 +46,6 @@ end Metric
 
 variable {P : OrientedThreeStage.{u}} {g : P.Metric}
 
-/-- **G1″（`_HC` 形状）.**  `_HC` 的 confined Morrey 盘 `q`（`U = {ρ < a}` 上关于
-`G = canonicalPositiveDomainMetric_P2A` 的 Morrey 盘，`ι ∘ γU = γ t ht`，`range (ι ∘ q) ⊆ W t`，
-`W t = {ρ ≤ 0}`）：`morreyAreaS O W T γ t = riemannianDiskArea (postMetric O t) (ι ∘ q)`。 -/
 theorem morreyAreaS_eq_area_HC_AT (O : ObservationTower P g)
     (W : (t : ℝ) → Set (postStage O t).Carrier) (T : ℝ)
     (γ : (t : ℝ) → T ≤ t → freeLoop (postStage O t).Carrier) (t : ℝ) (ht : T ≤ t)
@@ -95,8 +78,6 @@ theorem morreyAreaS_eq_area_HC_AT (O : ObservationTower P g)
   rw [hW] at hx
   exact canonicalPositiveDomainMetric_inner_eq_of_nonpos_AT (postMetric O t) ha hρ x hx
 
-/-- Consumer of G1″（`_HC` 形状）：`_HC` 的 Morrey 盘 `ι ∘ q` 在 region 内的光滑竞争者里面积最小
-（`morreyAreaS_le` 与上面的等号合并；这是 IMS09′ 里 `Ā ≥ A′` 的单时刻内容）。 -/
 theorem area_le_competitor_of_HC_AT (O : ObservationTower P g)
     (W : (t : ℝ) → Set (postStage O t).Carrier) (T : ℝ)
     (γ : (t : ℝ) → T ≤ t → freeLoop (postStage O t).Carrier) (t : ℝ) (ht : T ≤ t)
@@ -125,4 +106,4 @@ theorem area_le_competitor_of_HC_AT (O : ObservationTower P g)
   rw [← morreyAreaS_eq_area_HC_AT O W T γ t ht a ha ρ hρ hW γU q hγγ hγ hq hqW]
   exact morreyAreaS_le O W T γ t ht hv hw hWv
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

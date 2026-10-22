@@ -23,7 +23,7 @@ open DifferentialGeometry.Geometry.Riemannian.MFDerivAlongCurve
 open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Operator
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -248,7 +248,6 @@ theorem Field.smoothOn_unitTangent {D : RealTimeInterval}
   rw [htan]
   exact Field.smoothOn_const_smul c hc (fun x t => (c.speed g x t)⁻¹) hinv (c.X) hX
 
-
 omit [FiniteDimensional ℝ E] [CompleteSpace E] in
 theorem Field.smoothOn_velocity (c : CurveMap M) {J : Set ℝ}
     (hc : c.SmoothOn (I := I) J) (hJ : UniqueDiffOn ℝ J) :
@@ -290,7 +289,6 @@ theorem Field.smoothOn_sub {c : CurveMap M} {J : Set ℝ} (hc : c.SmoothOn (I :=
     exact (e.linear ℝ hq).map_sub (V q.1 q.2) (W q.1 q.2)
   · exact (e.linear ℝ hbase).map_sub (V p.1 p.2) (W p.1 p.2)
 
-
 omit [CompleteSpace E] in
 theorem Dt_eq_covDerivAlong (c : CurveMap M) (g : ℝ → SmoothRiemannianMetric I M)
     (J : Set ℝ) (V : c.Field (I := I)) (x t : ℝ) (ht : J ∈ 𝓝 t) :
@@ -300,7 +298,6 @@ theorem Dt_eq_covDerivAlong (c : CurveMap M) (g : ℝ → SmoothRiemannianMetric
 end CurveMap
 
 variable [SigmaCompactSpace M] [T2Space M]
-
 
 def connectionVariation (G : SolutionFamily (I := I) (M := M)) (J : Set ℝ)
     (t : ℝ) (p : M) (A B : TangentSpace I p) : TangentSpace I p :=
@@ -358,10 +355,10 @@ private theorem hasDerivWithinAt_spatialConnection {D : RealTimeInterval} {a b :
   let fixed := B.family.connection 0 (tangentConstAt (I := I) p V) p A
   have hdelta (r : ℝ) : delta r =
       B.family.connection r (tangentConstAt (I := I) p V) p A - fixed := by
-    have h := DifferentialGeometry.PDE.DeTurck.connectionDifference_apply
+    have h := DifferentialGeometry.RicciFlow.DeTurck.connectionDifference_apply
       (S.base.metric r) (S.base.metric 0)
       (mdifferentiableAt_tangentConstAt_self (I := I) p V) A
-    simpa only [DifferentialGeometry.PDE.DeTurck.connectionDifference,
+    simpa only [DifferentialGeometry.RicciFlow.DeTurck.connectionDifference,
       tangentConstAt_self, delta, fixed, S, SolutionFamily.connection, LeviCivita] using h
   have hsum := hvec.add_const fixed
   have hf : (fun r => delta r + fixed) =
@@ -416,11 +413,10 @@ theorem rfs_csf_connection [_sigmaCompactM : SigmaCompactSpace M]
     simp only [nablaRicci_eq_metricNablaRic]
     exact inner_metricSharp (B.family.metric t) p
       (koszulRicciCovector
-        (DifferentialGeometry.PDE.RicciFlow.nablaRicci
+        (DifferentialGeometry.RicciFlow.nablaRicci
           (show SolutionOn (I := I) (M := M) D from ⟨B.family⟩) t p) V A) Z
   rw [hpair, nablaRicci_last_two_symm B.family t p Z V A]
   ring
-
 
 theorem connectionVariation_tensor {D : RealTimeInterval} {a b : ℝ}
     (B : RicciBackground (I := I) (M := M) D a b) (t : ℝ) (ht : t ∈ Icc a b)
@@ -452,7 +448,6 @@ theorem connectionVariation_tensor {D : RealTimeInterval} {a b : ℝ}
     simp only [map_smul]
     exact derivWithin_fun_const_smul r
       (hasDerivWithinAt_spatialConnection B t ht p A V).differentiableWithinAt
-
 
 omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] in
 theorem chartGramOnE_sum_eq_inner
@@ -593,8 +588,6 @@ theorem Dt_eq_symmL_chart (c : CurveMap M) (g : ℝ → SmoothRiemannianMetric I
               (chartRepAtBase (I := I) (c.lift x t) (fun r => c.lift x r)
                 (fun r => V x r) t)
               (chartCurve (I := I) (c.lift x t) (fun r => c.lift x r) t)) := rfl
-
-
 
 omit [CompleteSpace E] [TopologicalSpace H] [I.Boundaryless] in
 theorem chartCoord_comp_differentiableWithinAt
@@ -894,7 +887,6 @@ theorem hasDerivWithinAt_chartChristoffel_metricFamily_fixed
   rw [hcomp'.derivWithin huniq]
   exact hcomp'
 
-
 omit [SigmaCompactSpace M] hBoundary in
 theorem hasDerivWithinAt_chartChristoffel_metricFamily_comp
     {D : RealTimeInterval} {a b : ℝ} (B : RicciBackground (I := I) (M := M) D a b)
@@ -1003,7 +995,6 @@ theorem hasDerivWithinAt_chartChristoffel_metricFamily_comp
   rw [hval] at hcomp'
   exact hcomp'
 
-
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [TopologicalSpace H] hBoundary in
 theorem hasDerivAt_derivWithin_slice
     (F : ℝ × ℝ → E) (x t : ℝ) {J : Set ℝ}
@@ -1091,7 +1082,6 @@ theorem hasDerivAt_derivWithin_slice
   have hval2 : derivWithin (fun v : ℝ => deriv (fun u : ℝ => F (u, v)) x) J t = D (1, 0) (0, 1) :=
     hcl.trans hderiv_eq
   rwa [hval2]
-
 
 omit [CompleteSpace E] [TopologicalSpace H] hBoundary in
 theorem hasDerivWithinAt_chartCoord_comp {P : ℝ → E} {P' : E} {J : Set ℝ} {t : ℝ}
@@ -1346,7 +1336,6 @@ theorem trivToE_connectionVariation
     hhas.congr (fun r _ => hpoint r) (hpoint t)
   rw [connectionVariation, hderiv.derivWithin huniq, trivToE_trivFromE (I := I) β hbase]
 
-
 omit [SigmaCompactSpace M] in
 theorem trivToE_connectionVariation_curveMap
     {D : RealTimeInterval} {a b s u : ℝ}
@@ -1365,8 +1354,6 @@ theorem trivToE_connectionVariation_curveMap
             ((trivializationAt E (TangentSpace I) (c.lift x t)).continuousLinearMapAt ℝ (c.lift x t) W))
       • DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k :=
   trivToE_connectionVariation (I := I) (M := M) B hsu hwindow (c.lift x t) t ht A W
-
-
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] hBoundary in
 theorem chartRep_field_contDiffWithinAt
@@ -1416,8 +1403,6 @@ theorem chartRep_field_contDiffWithinAt
       (trivializationAt E (TangentSpace I) (c.lift x t) (F p)).2) (univ ×ˢ J) z :=
     contMDiffWithinAt_iff_contDiffWithinAt.mp hiff.2
   exact hcd.congr_of_eventuallyEq heq.symm (heq.symm.eq_of_nhdsWithin hzS)
-
-
 
 omit [CompleteSpace E] [SigmaCompactSpace M] hBoundary in
 theorem connectionForm_leviCivita_apply_chart
@@ -1485,7 +1470,6 @@ theorem Dx_eq_derivAlongWithin (g : ℝ → SmoothRiemannianMetric I M) (c : Cur
   exact (Geometry.Riemannian.MFDerivAlongCurve.chartCoord_mfderiv_along_curve_eq_fderiv_of_mdifferentiableAt
     (I := I) hγ (c.lift x t) (mem_chart_source H (c.lift x t))).symm
 
-
 omit [CompleteSpace E] [SigmaCompactSpace M] in
 theorem trivToE_Dx_eq_chart
     (g : ℝ → SmoothRiemannianMetric I M) (c : CurveMap M) (V : c.Field (I := I))
@@ -1524,7 +1508,6 @@ theorem trivToE_Dx_eq_chart
   simp only [derivWithin_univ, mfderivWithin_univ]
   rw [connectionForm_leviCivita_apply_chart (I := I) (M := M) (g s) β hgood, hvel]
   rfl
-
 
 omit [CompleteSpace E] [SigmaCompactSpace M] in
 theorem trivToE_Dt_eq_chart
@@ -1717,7 +1700,7 @@ theorem hasDerivWithinAt_chartChristoffelContraction_metricFamily_joint
   rw [hfuneq]
   refine hsum.congr_deriv ?_
   rw [chartChristoffelContraction_def, chartChristoffelContraction_def,
-    DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.chartChristoffelContraction_fderiv_apply
+    DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.chartChristoffelContraction_fderiv_apply
       (I := I) (g t) β (y t) hy₀' (P t) (Q t) y']
   rw [← Finset.sum_add_distrib, ← Finset.sum_add_distrib, ← Finset.sum_add_distrib]
   apply Finset.sum_congr rfl
@@ -1730,7 +1713,6 @@ theorem hasDerivWithinAt_chartChristoffelContraction_metricFamily_joint
   apply Finset.sum_congr rfl
   intro j _
   ring
-
 
 omit [SigmaCompactSpace M] in
 theorem pullback_commutator {D : RealTimeInterval} {a b s u : ℝ}
@@ -2043,7 +2025,7 @@ theorem pullback_commutator {D : RealTimeInterval} {a b s u : ℝ}
   have hRint' : Sc x ∈ interior (extChartAt I β).target := hRint
   have hcurv := DifferentialGeometry.Geometry.Riemannian.Variation.CurvatureCoordinateExpansion.curvPart_eq_chartRiemannCLM
     (I := I) (B.family.metric t) β (Uc x) (deriv Sc x) (Yc x)
-  have hfd1 := DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.chartChristoffelContraction_fderiv_apply
+  have hfd1 := DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.chartChristoffelContraction_fderiv_apply
     (I := I) (B.family.metric t) β (Sc x) hRint' (deriv Sc x) (Yc x) (Uc x)
   have hScself : Sc x = extChartAt I β β := rfl
   have hA2short : A2' =
@@ -2623,9 +2605,9 @@ theorem Field.smoothOn_curvatureSq {D : RealTimeInterval}
 
 end CurveMap
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -2634,7 +2616,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 variable [SigmaCompactSpace M] [T2Space M]
 variable [hBoundary : I.Boundaryless] {D : RealTimeInterval} {a b s u : ℝ}
 include hBoundary
-
 
 omit [SigmaCompactSpace M] in
 theorem connectionVariation_congr_set
@@ -2665,4 +2646,4 @@ theorem rfs_csf_connection_of_subset
   rw [connectionVariation_congr_set B hsu hwindow t ht p A V]
   exact rfs_csf_connection B t (hwindow ht) p A V Z
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening

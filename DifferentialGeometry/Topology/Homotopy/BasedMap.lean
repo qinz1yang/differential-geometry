@@ -1,7 +1,5 @@
 import DifferentialGeometry.Topology.Homotopy.Homeomorph
 
-
-
 noncomputable section
 
 open Set Function ContinuousMap
@@ -11,18 +9,14 @@ namespace DifferentialGeometry.Topology
 
 variable {N X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 
-
-
 def genLoopBasedMap (f : C(X, Y)) (x : X) (y : Y) (hf : f x = y)
     (p : GenLoop N X x) : GenLoop N Y y :=
   ⟨f.comp p.val, fun t ht => (congrArg f (GenLoop.boundary p t ht)).trans hf⟩
-
 
 def homotopyGroupBasedMap (f : C(X, Y)) (x : X) (y : Y) (hf : f x = y) :
     HomotopyGroup N X x → HomotopyGroup N Y y :=
   Quotient.map (genLoopBasedMap f x y hf)
     (fun _ _ h => ContinuousMap.HomotopicRel.comp_continuousMap h f)
-
 
 def homotopyGroupBasedMapHom [DecidableEq N] [Nonempty N]
     (f : C(X, Y)) (x : X) (y : Y) (hf : f x = y) :
@@ -35,8 +29,6 @@ def homotopyGroupBasedMapHom [DecidableEq N] [Nonempty N]
     subst y
     exact (homotopyGroupMapHom f x).map_mul a b
 
-
-
 def genLoopBasedHomeomorph (e : X ≃ₜ Y) (x : X) (y : Y) (he : e x = y) :
     GenLoop N X x ≃ₜ GenLoop N Y y where
   toFun := genLoopBasedMap ⟨e, e.continuous⟩ x y he
@@ -48,7 +40,6 @@ def genLoopBasedHomeomorph (e : X ≃ₜ Y) (x : X) (y : Y) (he : e x = y) :
     continuous_subtype_val).subtype_mk _
   continuous_invFun := ((continuous_postcomp (⟨e.symm, e.symm.continuous⟩ : C(Y, X))).comp
     continuous_subtype_val).subtype_mk _
-
 
 def homotopyGroupBasedHomeomorphMulEquiv [DecidableEq N] [Nonempty N]
     (e : X ≃ₜ Y) (x : X) (y : Y) (he : e x = y) :

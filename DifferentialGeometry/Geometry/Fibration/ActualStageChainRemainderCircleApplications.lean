@@ -1,22 +1,12 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainRemainderCircle
 
-/-!
-# Consumer: FDC03's `M₃ ⊆ X₁` for the actual pieces on the final closed family
-
-`fdc03_remainder_subset_X₁_C14Z_EFC`: on `P : LocalChartPacketsC14Z` with an enhanced chain with
-(JA), for ZSP04's `K₃` (with (SK)) and the actual `Z`, `M₁ = M ∖ int Z`, `M₂ = M₁ ∖ int_{M₁}
-M^slim`, `A = M₂ ∩ V ∩ {∃ k, v_k(E) = R_k, |u_k(E)| < 4ΔR_k}` (FDC04's edge piece) and `M₃ = M₂ ∖
-int_{M₂} A`: `M₃ ⊆ X₁ = (π₁E)⁻¹(W₁ ∩ R₁)` (FDC03, B:7285–7335). Premises: `εr < 1/2` (ZSP02 /
-ZSP04), `σc ≤ 1/2` (FDC03's coverage), `0 ≤ γ ≤ 3/4` (circle balls).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -39,7 +29,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
   {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ} {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3}
 
-/-- **FDC03's first clause for the ACTUAL pieces**: `M₃ ⊆ X₁`. -/
 theorem fdc03_remainder_subset_X₁_C14Z_EFC {cadj : ℝ}
     {P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM}

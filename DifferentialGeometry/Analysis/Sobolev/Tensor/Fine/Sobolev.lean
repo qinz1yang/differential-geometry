@@ -2,6 +2,7 @@ import DifferentialGeometry.Analysis.Sobolev.Tensor.Chart.Wkp.Quotient
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.Completeness.IteratedSobolevQuot
 import DifferentialGeometry.Analysis.Sobolev.Chart.SmoothDensity.SmoothMulQuant
 import DifferentialGeometry.Analysis.Sobolev.Manifold.Embedding.Iterated
+
 open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section

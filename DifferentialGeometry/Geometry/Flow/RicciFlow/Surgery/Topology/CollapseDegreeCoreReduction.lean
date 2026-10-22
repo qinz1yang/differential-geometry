@@ -96,7 +96,7 @@ theorem exists_linearMap_eq_one_homotopySection_id_liftedSphereGenerator :
 
 end DifferentialGeometry.Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -179,7 +179,7 @@ end ComparisonSupport
 
 end GeometricCutoffRecord
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open Lean in
 run_cmd do
@@ -188,11 +188,11 @@ run_cmd do
       ``DifferentialGeometry.Topology.exists_linearMap_eq_one_of_homotopySection,
       ``DifferentialGeometry.Topology.not_exists_linearMap_eq_one_integralSingularHomologyMap_const,
       ``DifferentialGeometry.Topology.exists_linearMap_eq_one_homotopySection_id_liftedSphereGenerator,
-      ``DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.GeometricCutoffRecord.CollapseCoreRetraction,
-      ``DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.GeometricCutoffRecord.collapseCoreRetraction_of_isEmpty_childCapBoundary,
-      ``DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.GeometricCutoffRecord.ComparisonSupport.CollapseClassGenerator,
-      ``DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.GeometricCutoffRecord.ComparisonSupport.collapseClassGenerator_of_coreRetraction,
-      ``DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.GeometricCutoffRecord.ComparisonSupport.rfs_collapse_degree_of_localDistanceControl_and_coreRetraction] do
+      ``DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord.CollapseCoreRetraction,
+      ``DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord.collapseCoreRetraction_of_isEmpty_childCapBoundary,
+      ``DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord.ComparisonSupport.CollapseClassGenerator,
+      ``DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord.ComparisonSupport.collapseClassGenerator_of_coreRetraction,
+      ``DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord.ComparisonSupport.rfs_collapse_degree_of_localDistanceControl_and_coreRetraction] do
     let axs ← Lean.collectAxioms n
     unless axs.all (fun a => allowed.contains a) do
       throwError "unexpected axioms for {n}: {axs}"

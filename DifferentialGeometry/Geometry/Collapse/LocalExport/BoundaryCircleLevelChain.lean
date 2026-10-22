@@ -1,16 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleLevelConnected
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorEmbedding
 
-/-!
-# O-WF G2b: the whole adjusted circle level of the boundary chain is connected
-
-`BoundarySupplyCore.circleY_OWF S j = {q ∈ B(j, 200ρ_j) | ‖η_j q‖ < 5}` (GAF07's `Y_j` on `W°`,
-open: `isOpen_circleY_OWF`) and **`BoundaryGaf02ChainE.circle_level_connected_OWF`**: for
-`‖a‖ < 4` the WHOLE adjusted level `{q ∈ Y_j | κ_j(f₀ q) = a}` is connected (closed twin
-`Gaf02Chain.gaf07_circle_level_GAFC`; FC34a with the inputs of `BoundaryCircleLevelConnected`).
-Register premises: `c₂ < 1/1000`, `β₂ ≤ 10⁻⁷`, `γ + β₂ < 1/10`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -18,9 +8,9 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open scoped ENNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -47,18 +37,15 @@ namespace BoundarySupplyCore
 variable (S : BoundarySupplyCore K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
   ζ Λz W g δn n B oM)
 
-/-- GAF07's original circle domain on `W°`: `Y_j = {q ∈ B(j, 200ρ_j) | ‖η_j q‖ < 5}`. -/
 def circleY_OWF (j : S.CircleIdx_BAUGD) : Set (W.pieceInterior ⊤) :=
   letI := inducedMetricSpace S.completion.metric
   {q | dist q j.1 < 200 * S.rho j.1 ∧ ‖S.circleEta_BIF j.1 q‖ < 5}
 
-/-- `Y_j` lies in the chart ball `B(j, 200ρ_j)`. -/
 theorem circleY_subset_ball_OWF (j : S.CircleIdx_BAUGD) :
     S.circleY_OWF j ⊆
       (letI := inducedMetricSpace S.completion.metric; ball j.1 (200 * S.rho j.1)) :=
   fun _ hq => hq.1
 
-/-- `Y_j` is open. -/
 theorem isOpen_circleY_OWF (j : S.CircleIdx_BAUGD) : IsOpen (S.circleY_OWF j) := by
   let _ := inducedMetricSpace S.completion.metric
   let _ := S.completion.complete
@@ -80,15 +67,12 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
   (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-/-- The adjusted circle coordinate `g_j = κ_j ∘ f₀ ∘ val` is smooth on `W°`. -/
 theorem circle_adjusted_contMDiff_OWF (j : S.CircleIdx_BAUGD) :
     ContMDiff (𝓡 3) 𝓘(ℝ, ℝ²) ∞
       (fun q : W.pieceInterior ⊤ => S.circleKappa_BBP j (C.toChain.stageMap 0 q.val)) :=
   ((S.circleKappa_BBP j).comp ((actualSlotsV2_BAUGD S).stageProj 0)).contDiff.comp_contMDiff
     ((C.stage_smooth_BAUGD 3).comp (isLocalDiffeomorph_pieceInterior_val W ⊤).contMDiff)
 
-/-- **The whole adjusted circle level is connected** (closed `gaf07_circle_level_GAFC`): for
-`‖a‖ < 4`, `{q ∈ Y_j | κ_j(f₀ q) = a}` is connected. -/
 theorem circle_level_connected_OWF (hc : c 2 < 1 / 1000) (hβ : β 2 ≤ 1 / 10000000)
     (hd : γ + β 2 < 1 / 10) (j : S.CircleIdx_BAUGD) {a : ℝ²} (ha : ‖a‖ < 4) :
     IsConnected {q | q ∈ S.circleY_OWF j ∧

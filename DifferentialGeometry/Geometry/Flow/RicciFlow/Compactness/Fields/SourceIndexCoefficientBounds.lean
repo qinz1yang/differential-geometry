@@ -1,7 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.SourceCurvatureDerivativeBounds
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Curvature.IndexCoefficients
 
-
 noncomputable section
 
 namespace DifferentialGeometry.CheegerGromovCompactness
@@ -11,7 +10,7 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open scoped _root_.Manifold ContDiff
 
 universe u uE uH
@@ -73,7 +72,6 @@ theorem FlowMetricConvergenceData.exists_eventually_source_index_norm_bounds_on_
   refine ⟨sqrt_rm04_le_of_curvDerivNorm _ _ _ B₀ (hzero k hk₀ t ht y hy), ?_, ?_⟩
   · exact sqrt_scalarHess_le_of_curvDerivNorm _ _ _ B₂ (htwo k hk₂ t ht y hy)
   · exact sqrt_nablaRicci_le_of_curvDerivNorm _ _ _ B₁ (hone k hk₁ t ht y hy)
-
 
 theorem FlowMetricConvergenceData.exists_eventually_source_index_norm_bounds
     (Φ : PointedCGHMaps (I := I) X P subseq)

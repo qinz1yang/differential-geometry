@@ -1,40 +1,14 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusMappingClass
 import DifferentialGeometry.Topology.Manifold.ChartSupportedIsotopy
 
-/-!
-# The chart of the complement of the axes of the torus
-
-Chapter 6, packet K08, lane MC3 of the `TorusMappingClassLinear` programme
-(`docs/geometrization/handoffs/20261004-survey-torus-mapping-class.md`, corrected by review 12).
-
-The stereographic coordinate `circleStereo z = Im z / (1 - Re z)` of `Circle \ {1}` is the
-tangent of the half angle shifted by `π / 2`, so it is "an angle coordinate followed by a tangent
-transformation"; its inverse is `circleStereoInv y = exp ((π - 2 arctan y) i)`, with
-`circleStereoInv y = ((y² - 1) + 2 y i) / (y² + 1)` (`coe_circleStereoInv`). Both are smooth for
-the model `𝓡 1` of `Circle` and the model `𝓘(ℝ, ℝ)` of `ℝ` (proved through the inclusion
-`Circle → ℂ` and `Circle.exp`, not by identifying models).
-
-`axesComplementChart (z, w) = circleStereo z + circleStereo w · i` is an
-`OpenPartialHomeomorph Torus ℂ` with source `T² \ (α ∪ β)` and target all of `ℂ`, smooth in both
-directions between `torusModel` and `𝓘(ℝ, ℂ)` (`exists_axesComplement_chart`).
-
-Translates: `exists_axesComplement_chart_translate a b` is the same chart for
-`T² \ ({w = b} ∪ {z = a})`, through `torusTranslate a b (z, w) = (a⁻¹ z, b⁻¹ w)`.
-
-MC5's disc leaf: a torus diffeomorphism equal to the identity on an open neighbourhood `V` of
-`α ∪ β` is isotopic to the identity (`isotopic_refl_of_eqOn_nhds_axes`): `T² \ V` is a compact
-subset of the source of the chart, and `exists_isotopy_of_support_in_planar_chart` applies. No
-matrix or orientation hypothesis is needed.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 open Set
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 def circleStereo (z : Circle) : ℝ := (z : ℂ).im / (1 - (z : ℂ).re)
 
@@ -252,4 +226,4 @@ theorem exists_axesComplement_chart_translate (a b : Circle) :
       ((contMDiffOn_axesComplementChart_symm q (mem_univ q)).contMDiffAt
         (isOpen_univ.mem_nhds (mem_univ q)))).contMDiffWithinAt
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

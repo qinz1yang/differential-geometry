@@ -1,27 +1,6 @@
 import DifferentialGeometry.Topology.PiecewiseLinear.CollisionPairsLiftADP
 import DifferentialGeometry.Topology.PiecewiseLinear.SimplicialMap
 
-/-!
-# S-MY-R11PL G1（rev2 §A-5(b)）：`vertexCollisionPairs` 在 connected preimage 下**严格**下降
-
-R11-step 的终止量是 `P_T(f, α) = vertexCollisionPairs T (diskExtension f ∘ α)`（rev2 D-3′/D-22：
-**固定** source complex `T` 与 `α`，**每层不重细分**）。`CollisionPairsLiftADP`（S-MY-ADAPT G6）给的是
-单调 `⊆`；本文件补严格 `⊂`（scratch `MYD3/Lanes.lean:42` `vertexCollisionPairs_ssubset_MYD3` 的对应物）。
-
-数学（D-22 链）：
-1. `p⁻¹(L) = L' ∪ τL'`（`L' = f'(D̄)`）连通 ⇒ 两个紧集相交（`exists_meet_of_isConnected_preimage_R11PL`）；
-2. 相交 ⇒ `∃ x y, f x = f y ∧ f' x ≠ f' y`（`τ` 无不动点、`p ∘ τ = p`）；
-3. 若所有顶点碰撞对都不被 `f'` 分开，则上层顶点映射沿下层 factor 过 `ψ`（`φ' = ψ ∘ φ` 于顶点），
-   由两层**逐面非退化** simplicial factorization 与 barycentric 坐标唯一性
-   （`simplicialMap_comp_of_nondegenerate_R11PL`，`simplicialMap_simplicialMap` 的广义版）
-   得 `|φ'| = Ψ ∘ |φ|` ⇒ `f x = f y ⇒ f' x = f' y`，矛盾。
-
-不要求 `pr` 本身 simplicial；`A'`、`φ'`、`h'` 是**独立的**上层 prepared 数据（不声称 `A'` 是旧 `A`
-的 lift——`O ⊇ N` 并不蕴含 `h(|A|) ⊆ O`，上层 thickening 须是位于 `O` 内且与同一 `T`、`α` 兼容的
-relative thickening，由 R11-step 总装提供）。`τ ∘ τ = id` 在本文件的下降论证里用不到（只用
-`p ∘ τ = p`、`τ x ≠ x`、纤维 `{x, τ x}`），它由 G2（`RelRegularNbhdCoverR11PL`）的 genuine double cover 输出提供。
--/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -34,8 +13,6 @@ section SimplicialComp
 variable {E F G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F]
   [NormedSpace ℝ F] [NormedAddCommGroup G] [NormedSpace ℝ G]
 
-/-- **广义 simplicial 复合**（`simplicialMap_simplicialMap` 的广义版）：`φ` 逐面非退化（像面在 `L`、
-`card` 保持），`ψ ∘ φ = χ` 于 `K` 的各面顶点 ⇒ `|ψ| ∘ |φ| = |χ|`（于 `|K|`）。 -/
 theorem simplicialMap_comp_of_nondegenerate_R11PL [DecidableEq F]
     (K : Geometry.SimplicialComplex ℝ E) (L : Geometry.SimplicialComplex ℝ F)
     (φ : E → F) (ψ : F → G) (χ : E → G)
@@ -72,17 +49,14 @@ section Descent
 
 variable {M M' : Type*} [TopologicalSpace M] [TopologicalSpace M']
 
-/-- `diskExtension` 在闭盘点上取原值（`diskExtension_coe` 的等式形）。 -/
 theorem diskExtension_eq_of_eq_R11PL {Q : Type*} (g : closedDisk → Q) {q : ℂ} {u : closedDisk}
     (hq : q = u) : diskExtension g q = g u := by
   rw [hq, diskExtension_coe]
 
-/-- 面的顶点是 `T` 的顶点。 -/
 theorem mem_vertices_of_mem_face_R11PL {K : Geometry.SimplicialComplex ℝ ℂ} {s : Finset ℂ}
     (hs : s ∈ K.faces) {v : ℂ} (hv : v ∈ s) : v ∈ K.vertices :=
   K.down_closed hs (Finset.singleton_subset_iff.mpr hv) (Finset.singleton_nonempty v)
 
-/-- 逐面非退化的 `φ` 把 `T` 的顶点送进 `A` 的空间。 -/
 theorem vertex_image_mem_space_R11PL {N : ℕ} {T : Geometry.SimplicialComplex ℝ ℂ}
     {A : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin N))} {φ : ℂ → EuclideanSpace ℝ (Fin N)}
     (hφ : ∀ s ∈ T.faces, s.image φ ∈ A.faces ∧ (s.image φ).card = s.card) {v : ℂ}
@@ -92,9 +66,6 @@ theorem vertex_image_mem_space_R11PL {N : ℕ} {T : Geometry.SimplicialComplex �
   rw [Finset.image_singleton] at h1
   exact A.vertices_subset_space h1
 
-/-- **G1 核心**（顶点层面）：下层有碰撞 `f x = f y` 而上层 `f' x ≠ f' y` ⇒ `P_T(f', α) ⊊ P_T(f, α)`。
-同 `T, α`；`φ`、`φ'` 逐面非退化（两层 `face_map`）；两个 factor identity `h ∘ |φ| = f ∘ α`、
-`h' ∘ |φ'| = f' ∘ α`；`h`、`h'` 在各自 thickening 上单射；`pr ∘ f' = f`（`pr` 不必 simplicial）。 -/
 theorem vertexCollisionPairs_ssubset_of_separated_R11PL {N N' : ℕ}
     (T : Geometry.SimplicialComplex ℝ ℂ) [Finite T.faces] (α : ℂ → ℂ)
     (hα : SurjOn α T.space (Metric.closedBall 0 1))
@@ -114,7 +85,6 @@ theorem vertexCollisionPairs_ssubset_of_separated_R11PL {N N' : ℕ}
       vertexCollisionPairs T (diskExtension f ∘ α) := by
   classical
   refine Finset.ssubset_def.mpr ⟨vertexCollisionPairs_lift_subset_ADP T α pr hlift, fun hsup => ?_⟩
-  -- 顶点层：下层顶点碰撞 ⇒ 上层顶点碰撞
   have hvert : ∀ v ∈ T.vertices, ∀ w ∈ T.vertices,
       diskExtension f (α v) = diskExtension f (α w) →
         diskExtension f' (α v) = diskExtension f' (α w) := by
@@ -138,7 +108,6 @@ theorem vertexCollisionPairs_ssubset_of_separated_R11PL {N N' : ℕ}
       · exact absurd hab hneq
       · exact absurd hab.symm hneq
       · rfl
-  -- 上层顶点映射沿下层 factor 过 ψ
   let ψ : EuclideanSpace ℝ (Fin N) → EuclideanSpace ℝ (Fin N') := fun a =>
     if hex : ∃ v ∈ T.vertices, φ v = a then φ' (Classical.choose hex) else 0
   have hψ : ∀ v ∈ T.vertices, ψ (φ v) = φ' v := by
@@ -158,7 +127,6 @@ theorem vertexCollisionPairs_ssubset_of_separated_R11PL {N N' : ℕ}
       simplicialMap A ψ (simplicialMap T φ z) = simplicialMap T φ' z := fun z hz =>
     simplicialMap_comp_of_nondegenerate_R11PL T A φ ψ φ' hφ
       (fun s hs v hv => hψ v (mem_vertices_of_mem_face_R11PL hs hv)) hz
-  -- 取分离的点对并拉回到 T
   obtain ⟨x, y, hxy, hxy'⟩ := hsep
   obtain ⟨z, hz, hzx⟩ := hα x.2
   obtain ⟨w, hw, hwy⟩ := hα y.2
@@ -178,9 +146,6 @@ theorem vertexCollisionPairs_ssubset_of_separated_R11PL {N N' : ℕ}
     rw [hfac' w hw, diskExtension_eq_of_eq_R11PL f' hwy]
   rw [← h1, ← h2, ← hcomp z hz, ← hcomp w hw, heq]
 
-/-- **连通 preimage ⇒ 两个 lift 像相交**（D-22 链第一步）：`p : M' → M` 的 deck `τ`（连续、`p ∘ τ = p`、
-纤维 `{x, τ x}`，纤维条件只在 `range f` 之上需要），`f'` 是 `f` 的 lift，`p⁻¹(range f)` 连通
-⇒ `f'(D̄) ∩ τ f'(D̄) ≠ ∅`。 -/
 theorem exists_meet_of_isConnected_preimage_R11PL [T2Space M'] {f : C(closedDisk, M)}
     {f' : C(closedDisk, M')} (pr : M' → M) (hlift : ∀ z, pr (f' z) = f z) (τ : M' → M')
     (hτc : Continuous τ) (hτ₁ : ∀ x, pr (τ x) = pr x)
@@ -207,7 +172,6 @@ theorem exists_meet_of_isConnected_preimage_R11PL [T2Space M'] {f : C(closedDisk
   obtain ⟨y, hy⟩ := hu₂
   exact ⟨x, y, hy.symm⟩
 
-/-- 相交 + `τ` 无不动点 + `p ∘ τ = p` ⇒ 存在被 `f` 粘合而 `f'` 分开的点对。 -/
 theorem exists_separated_of_meet_R11PL {f : C(closedDisk, M)} {f' : C(closedDisk, M')}
     (pr : M' → M) (hlift : ∀ z, pr (f' z) = f z) (τ : M' → M') (hτ₁ : ∀ x, pr (τ x) = pr x)
     (hτ₃ : ∀ x, τ x ≠ x) (hmeet : ∃ x y : closedDisk, f' x = τ (f' y)) :
@@ -218,8 +182,6 @@ theorem exists_separated_of_meet_R11PL {f : C(closedDisk, M)} {f' : C(closedDisk
   · rw [hxy]
     exact hτ₃ _
 
-/-- **G1**（scratch `vertexCollisionPairs_ssubset_MYD3` 对应物；`hmeet` 形）：`f'(D̄) ∩ τ f'(D̄) ≠ ∅` +
-deck 数据（`p ∘ τ = p`、`τ` 无不动点）+ 同 `T, α` 的两层非退化 factorization ⇒ `P_T(f', α) ⊊ P_T(f, α)`。 -/
 theorem vertexCollisionPairs_ssubset_R11PL {N N' : ℕ}
     (T : Geometry.SimplicialComplex ℝ ℂ) [Finite T.faces] (α : ℂ → ℂ)
     (hα : SurjOn α T.space (Metric.closedBall 0 1))
@@ -241,8 +203,6 @@ theorem vertexCollisionPairs_ssubset_R11PL {N N' : ℕ}
   vertexCollisionPairs_ssubset_of_separated_R11PL T α hα pr hlift hφ hφ' hinj hinj' hfac hfac'
     (exists_separated_of_meet_R11PL pr hlift τ hτ₁ hτ₃ hmeet)
 
-/-- **G1（connected-preimage 形，D-22 全链）**：genuine double cover 的输出形（`p ∘ τ = p`、`τ` 无不动点、
-纤维 `{x, τ x}`、`τ` 连续、`p⁻¹(f(D̄))` 连通）直接给 `P_T(f', α) ⊊ P_T(f, α)`，同 `T, α`，不重细分。 -/
 theorem vertexCollisionPairs_ssubset_of_isConnected_R11PL [T2Space M'] {N N' : ℕ}
     (T : Geometry.SimplicialComplex ℝ ℂ) [Finite T.faces] (α : ℂ → ℂ)
     (hα : SurjOn α T.space (Metric.closedBall 0 1))
@@ -265,7 +225,6 @@ theorem vertexCollisionPairs_ssubset_of_isConnected_R11PL [T2Space M'] {N N' : �
   vertexCollisionPairs_ssubset_R11PL T α hα pr hlift τ hτ₁ hτ₃ hφ hφ' hinj hinj' hfac hfac'
     (exists_meet_of_isConnected_preimage_R11PL pr hlift τ hτc hτ₁ hfib hconn)
 
-/-- **consumer（tower 测度）**：严格 `⊂` ⇒ `|P_T(f', α)| < |P_T(f, α)|`（总装归纳用的自然数测度）。 -/
 theorem vertexCollisionPairs_card_lt_R11PL {N N' : ℕ}
     (T : Geometry.SimplicialComplex ℝ ℂ) [Finite T.faces] (α : ℂ → ℂ)
     (hα : SurjOn α T.space (Metric.closedBall 0 1))

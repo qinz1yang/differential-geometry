@@ -2,22 +2,13 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RegularSublevel
 import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusGluing
 import DifferentialGeometry.Topology.ThreeManifold.StandardSphere
 
-/-!
-# Clifford coordinates on the standard three-sphere
-
-We write points of the standard three-sphere as pairs `(z₁, z₂)` of complex numbers with
-`‖z₁‖² + ‖z₂‖² = 1`, record the smoothness of these coordinates, the coordinate swap
-diffeomorphism, the height function `‖z₁‖² - ‖z₂‖²` and the signed collar of the Clifford torus
-`‖z₁‖ = ‖z₂‖`.
--/
-
 set_option autoImplicit false
 noncomputable section
 open Set Function Metric
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 universe u
 
 theorem contMDiffOn_sphere_of_val {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -451,4 +442,4 @@ theorem cliffordHeight_regular (p : SphereCarrier.{u}) (hp : cliffordHeight p = 
   have h2 : (1 : ℝ) = 0 := h1
   norm_num at h2
 
-end GC.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

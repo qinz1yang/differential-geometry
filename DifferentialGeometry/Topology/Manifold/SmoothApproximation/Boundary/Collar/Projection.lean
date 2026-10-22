@@ -1,14 +1,5 @@
 import DifferentialGeometry.Topology.Manifold.Boundary.DefiningCollar
 
-/-!
-# Collar coordinates as smooth functions on the manifold
-
-From the smooth collar of `exists_definingFunction_sublevel_collar` (a closed embedding
-`c : ∂M × [0, a] → M` with `r ∘ c = t`, and a diffeomorphism `d : {t < a} ≅ {r < a}` agreeing with
-`c`), `exists_collar_projection` extracts the collar projection `π : M → ∂M`, smooth on `{r < a}`,
-with `π (c q) = q.1` for `q.2 < a` and `c (π x, r x) = x` for `r x < a`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -22,7 +13,6 @@ namespace DifferentialGeometry.Topology.Manifold.SmoothApproximation
 variable {n : ℕ} {M : Type} [TopologicalSpace M] [ChartedSpace (EuclideanHalfSpace (n + 1)) M]
   [IsManifold (𝓡∂ (n + 1)) ∞ M]
 
-/-- The collar projection of a smooth collar given by a diffeomorphism `d` of open sets. -/
 theorem exists_collar_projection [Nonempty (BoundaryManifold (𝓡∂ (n + 1)) M)] {r : M → ℝ}
     (hr0 : ∀ x, 0 ≤ r x) {a : ℝ} [Fact ((0 : ℝ) < a)]
     {c : BoundaryManifold (𝓡∂ (n + 1)) M × Icc (0 : ℝ) a → M} (hrc : ∀ q, r (c q) = q.2.val)

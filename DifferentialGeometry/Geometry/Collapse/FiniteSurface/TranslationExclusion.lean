@@ -1,19 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.EndpointBand
 import Mathlib.Topology.MetricSpace.IsometricSMul
 
-/-!
-# LFR23: no endpoint interval model on a space with a translation along a segment
-
-Route (ii) for the torus case of LFR23 (blueprint master207A:26745, lane SF-C; decision of the
-coordinator, 2026-10-04).  On a flat torus every translation is an isometry, so for a unit-speed
-minimizing segment `γ` from `z₀` the translation `τ` with `τ z₀ = γ s` also has `τ (γ s) = γ (2s)`.
-Then `p = τ⁻¹ z₀` and `γ s` lie on the same distance level `s` from `z₀`, at mutual distance `2s`,
-while LFR23's interval model `q` (based at `z₀`, distortion `δ`) puts any two points of one level
-within `3δ` (W4-F7c's `dist_le_three_mul_of_level`).  Hence `2s ≤ 3δ`, and with `s = 5/2` a flat torus
-carries no such model once `δ < 5/3`.  This replaces the topological torus dichotomy and the
-"embedded lifted disk" clause of LFR23's proof; the isometry `τ` is the producer of lane SF-B.
--/
-
 set_option autoImplicit false
 
 open Set Metric
@@ -22,9 +9,6 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 variable {Z : Type*} [PseudoMetricSpace Z]
 
-/-- **LFR23, translation exclusion (kernel).** An isometry `τ` translating a unit-speed minimizing
-segment `γ` from `z₀` by `s` (`τ z₀ = γ s`, `τ (γ s) = γ (2s)`) forces `2s ≤ 3δ` for LFR23's interval
-model `q` based at `z₀` with distortion `δ`, provided `s ≤ 10`. -/
 theorem two_mul_le_three_mul_of_translation {z₀ : Z} {q : Z → ℝ} {δ s : ℝ} (hq0 : q z₀ = 0)
     (hqnn : ∀ y ∈ closedBall z₀ 10, 0 ≤ q y)
     (hdist : ∀ y ∈ closedBall z₀ 10, ∀ y' ∈ closedBall z₀ 10,
@@ -48,8 +32,6 @@ theorem two_mul_le_three_mul_of_translation {z₀ : Z} {q : Z → ℝ} {δ s : �
   have := dist_le_three_mul_of_level hq0 hqnn hdist hs10 hp hda
   rwa [hpa] at this
 
-/-- **LFR23, torus exclusion by translation.** With a segment of length five (`s = 5/2`), an isometry
-translating it by `5/2` is incompatible with LFR23's interval model once `δ < 5/3`. -/
 theorem false_of_translation_of_lt {z₀ : Z} {q : Z → ℝ} {δ : ℝ} (hq0 : q z₀ = 0)
     (hqnn : ∀ y ∈ closedBall z₀ 10, 0 ≤ q y)
     (hdist : ∀ y ∈ closedBall z₀ 10, ∀ y' ∈ closedBall z₀ 10,

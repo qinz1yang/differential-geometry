@@ -8,7 +8,7 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 open Set
 open scoped ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.StandardCap
 
 noncomputable def transitionStart : ℝ := Real.pi / Real.sqrt 2 - 1 / 2
 
@@ -255,4 +255,4 @@ theorem deriv_deriv_warpingFunction_nonpos {r : ℝ} (hr : 0 ≤ r) :
       (Real.sin_nonneg_of_mem_Icc ⟨angle_nonneg hr,
         (angle_le_pi_div_two r).trans (half_le_self Real.pi_pos.le)⟩) (sq_nonneg _)
 
-end DifferentialGeometry.PDE.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.StandardCap

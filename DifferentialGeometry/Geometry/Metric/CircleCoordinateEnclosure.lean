@@ -1,19 +1,9 @@
 import DifferentialGeometry.Geometry.Metric.L2Product
 import Mathlib.Analysis.InnerProductSpace.PiL2
 
-/-!
-# Original two-stratum enlargement lies in its comparison ball (TCP01, last clause)
-
-Blueprint `master207B.tex`, TCP01 (`lem:fibration-first-comparison-list`, lines 5250–5309): LFR07's
-original residual bound and value error `< 1/10` give `d(p_i, q)/R_i < √((8 + 1/10)² + 1) + 1/10 < 10`
-whenever `|η_i(q)| ≤ 8`. Kernel form, in `R_i` units: a product map `F = (u, v)` to
-`ℝ² × Y` based at `p` (`u p = 0`), with distortion `< 1/10` between `q` and `p`, residual distance at most
-`1` and smooth coordinate within `1/10` of `u` at `q`.
--/
-
 set_option autoImplicit false
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 theorem dist_lt_ten_of_circle_coordinate {X Y : Type*} [MetricSpace X] [MetricSpace Y]
     (F : X → WithLp 2 (EuclideanSpace ℝ (Fin 2) × Y)) (η : X → EuclideanSpace ℝ (Fin 2))
@@ -37,4 +27,4 @@ theorem dist_lt_ten_of_circle_coordinate {X Y : Type*} [MetricSpace X] [MetricSp
     nlinarith [dist_nonneg (x := F q) (y := F p)]
   linarith [(abs_lt.mp hdist).1]
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

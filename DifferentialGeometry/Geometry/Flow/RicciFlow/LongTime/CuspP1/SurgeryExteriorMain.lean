@@ -2,23 +2,16 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.SurgeryExter
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.SurgeryExteriorLeftMain
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.SurgeryExteriorBoundary
 
-/-!
-# CP1-D8 (G5): unconditional exterior kernel monotonicity and `hpersist`
-
-`hmono_CPD8`: for `E.start ≤ s ≤ t`, `ker (π₁ Torus → π₁ (E.region s)) ⊆ ker (π₁ Torus → π₁ (E.region t))`.
-`hpersist_CPD8`: exactly the `hpersist` input of `MeridianTopAssemblyV4`, no hypotheses.
--/
-
 set_option autoImplicit false
 noncomputable section
-open Set DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint
+open Set DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology GC.LongTime
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {K : ℕ} {slices : ℕ → RegularSlice F.observation}
 
 theorem hmono_CPD8 {L : LateCutFamily F K slices}
@@ -54,4 +47,4 @@ theorem hpersist_CPD8 {L : LateCutFamily F K slices}
   exact ⟨portLoopRegionMap_CPD3 E' i' q' t ht, fun z => rfl,
     hmono_CPD8 E' i' q' (loop 0) le_rfl ht hk⟩
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

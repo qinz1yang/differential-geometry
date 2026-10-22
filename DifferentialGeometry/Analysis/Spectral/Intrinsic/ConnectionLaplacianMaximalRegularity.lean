@@ -8,6 +8,7 @@ import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Bochner.L2
 import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Basic
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.CompactResolvent
 import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Defs
+
 open DifferentialGeometry.Geometry.Curvature
 
 namespace DifferentialGeometry.Analysis.Spectral

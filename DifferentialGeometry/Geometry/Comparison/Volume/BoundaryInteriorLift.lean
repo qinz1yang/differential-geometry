@@ -1,10 +1,5 @@
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorFlowMatching
 
-/-!
-Original smooth interior curves lift smoothly into the genuine boundaryless interior atlas.
-An original smooth geodesic therefore seeds and matches the actual incomplete maximal flow.
--/
-
 set_option autoImplicit false
 
 noncomputable section

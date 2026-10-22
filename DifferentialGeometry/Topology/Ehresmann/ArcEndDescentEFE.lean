@@ -1,21 +1,5 @@
 import DifferentialGeometry.Topology.Ehresmann.ArcEndDefiningFunctionZSP35
 
-/-!
-# The end of a base arc: the defining function DESCENDS to the base (EDP05 slim half), group G8a
-
-Lane S-EDP-FDC3. Blueprint `master207B.tex`, EDP05 (B:7040–7090): "For a slim face use a local
-coordinate defining its chosen endpoint in `D₃`, composed with `π_{2,3}` on the base." ZSP05's
-tube kernels (`exists_end_defining_function_ZSP35`, `exists_arc_end_tube_ZSP35`, lane S-ZSP04 G20)
-construct the defining function as `h = σ (a₀ − κ_i ∘ f)` but do not export that form. The
-statements below are those kernels with ONE extra conjunct, `∃ a : H → ℝ, ContDiff ℝ ∞ a ∧
-∀ x, h x = a (f x)` (the defining function is a smooth function of the base point); the proofs
-are the kernels' proofs with the witness `a s = σ (a₀ − κ_i s)` supplied.
-
-* `exists_end_defining_function_descent_EFE` (one chart end of an arc),
-* `exists_arc_end_tube_descent_EFE` (an end of an arc of a smooth compact one-dimensional domain,
-  with the extra open `G ∋ y`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -33,8 +17,6 @@ variable {E HM : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalS
   {I : ModelWithCorners ℝ E HM} {M : Type*} [TopologicalSpace M] [ChartedSpace HM M]
   {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H] {ι : Type*} {Bs : Set H}
 
-/-- **The regular defining function over an arc end, as a smooth function of the base point**
-(the ZSP05 kernel `exists_end_defining_function_ZSP35` with the extra conjunct `h = a ∘ f`). -/
 theorem exists_end_defining_function_descent_EFE
     (P : ProperSmoothSurfaceSubmersion_EFE I M ι Bs) {γ : ℝ → H}
     (hγc : ContinuousOn γ (Icc 0 1)) (hinj : InjOn γ (Icc 0 1))
@@ -150,9 +132,6 @@ variable {E HM : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalS
   {I : ModelWithCorners ℝ E HM} {M : Type*} [TopologicalSpace M] [ChartedSpace HM M]
   {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H] {ι : Type*} {Bs : Set H}
 
-/-- **The tube over an arc end of a smooth compact one-dimensional domain, with the defining
-function a smooth function of the base point** (the ZSP05 kernel `exists_arc_end_tube_ZSP35` with
-the extra conjunct `h = a ∘ f`). -/
 theorem exists_arc_end_tube_descent_EFE
     (P : ProperSmoothSurfaceSubmersion_EFE I M ι Bs) (D : SmoothCompactOneDomain_BCF Bs)
     {y : H} (hy : ∃ k : Fin D.m, y = D.arc k 0 ∨ y = D.arc k 1) {G : Set H} (hG : IsOpen G)

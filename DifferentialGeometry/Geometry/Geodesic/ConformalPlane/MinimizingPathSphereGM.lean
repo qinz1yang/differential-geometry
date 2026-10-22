@@ -4,30 +4,6 @@ import DifferentialGeometry.Geometry.Geodesic.ConformalPlane.ConformalCompleteGM
 import DifferentialGeometry.Geometry.Geodesic.ConformalPlane.SegmentDistanceGM
 import DifferentialGeometry.Geometry.Geodesic.ConformalPlane.ArcReparamGM
 
-/-!
-# IMS05′ (5)：共形度量 `ĝ = u² g_Σ` 下到内蕴球面的极小路径（O-W-GEO-MIN G1，后缀 `_GM`）
-
-数据（全部显式参数，无新结构 / 新 Prop）：开集 `Ω ⊆ ℂ`，`g_Σ = lam |dz|²`（`lam > 0` 光滑 on `Ω`），
-`u > 0` 光滑 on `Ω`，`ĝ = u² g_Σ = ρ² |dz|²`，`ρ = u √lam`。到 `p` 的内蕴距离以函数 `d` 进入：
-`ContinuousOn d Ω`、线段 Lipschitz `hseg`（见 `SegmentDistanceGM`）、`d p = 0`；闭内蕴球
-`B̄ = {z ∈ Ω | d z ≤ r}` 紧（`r > 0`）。
-
-**主定理 `exists_minimizing_path_to_sphere_GM`**：存在光滑 `c : ℝ → ℂ`、`L`、全局光滑正函数 `ρt`、
-开 `V`（`B̄ ⊆ V ⊆ Ω`，`ρt = u √lam` on `V`）：`c 0 = p`、`d (c L) = r`（终点在内蕴球面 `S_r` 上）、
-`r ≤ L`、`c [0, L] ⊆ B̄`、`[0, L)` 上 `d ∘ c < r`（首次碰面）、`c′ ≠ 0` 处处、`g_Σ`-弧长参数化
-`lam(c) ‖c′‖² = 1`（S-W-GEO 的 `harc`）、`hloc : ρt =ᶠ[𝓝 (c s)] u √lam`，且 `c` 在**所有**同端点
-`C¹` 曲线中 `ρt`-加权长度最小（`hmin`）——逐字是 S-W-GEO `weighted_stability_of_minimizing_GE` 的输入。
-另给 `V` 内的局部极小性（`u √lam` 形式，`exists_minimizing_path_to_sphere_local_GM`）。
-
-证明（路线 R1′）：cutoff 把 `ρ` 延拓为全平面光滑正函数 `ρt = χρ + (1−χ)`（`= ρ` 在 `V` 上，
-有正下界 δ）；`riemannianMetricComplete_conformal_GM` ⇒ `(ℂ, ρt²|dz|²)` complete；`y ∈ S_r` 取
-`d_{ĝ}(p, ·)` 在紧 `S_r` 上的最小点；Hopf–Rinow 极小测地线 `γ : p → y`
-（`exists_minimizing_geodesic_of_complete_GM`）；`d_{ĝ}(p, γ t) ≤ t < L̂ = d_{ĝ}(p, y)`
-⇒ `γ` 在 `[0, L̂)` 上不碰 `S_r` ⇒ 连通性 ⇒ 在开球里（`mem_ball_of_avoid_sphere_GM`）；最后按
-`g_Σ`-弧长重参数化（`exists_reparam_GM`，权 `1/ũ(γ)`，`ũ` 为 `u` 的正延拓），极小性经两次换元
-（`weightedLength_comp_GM`）传过去，`r ≤ L` 由 `le_add_integral_of_segment_GM`。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -37,7 +13,6 @@ open scoped Topology ContDiff Manifold ENNReal
 
 namespace DifferentialGeometry.Geometry
 
-/-- 紧闭球 `B̄ ∋ p`（`d p < r`）⇒ 内蕴球面 `S_r = {z ∈ Ω | d z = r}` 非空（`ℂ` 连通且非紧）。 -/
 theorem exists_mem_sphere_GM {Ω : Set ℂ} (hΩ : IsOpen Ω) {d : ℂ → ℝ} (hd : ContinuousOn d Ω)
     {p : ℂ} (hp : p ∈ Ω) {r : ℝ} (hpr : d p < r) (hK : IsCompact {z | z ∈ Ω ∧ d z ≤ r}) :
     ∃ y, y ∈ Ω ∧ d y = r := by
@@ -60,8 +35,6 @@ theorem exists_mem_sphere_GM {Ω : Set ℂ} (hΩ : IsOpen Ω) {d : ℂ → ℝ} 
     rw [h] at hK
     exact noncompact_univ ℂ hK
 
-/-- 首次碰面：连续 `γ` 起点在开球 `{z ∈ Ω | d z < r}` 内、`[a, b)` 上不碰 `S_r`、`B̄` 紧
-⇒ `γ [a, b)` 留在开球内（`ℂ ∖ S_r = B ⊔ (ℂ ∖ B̄)` 两开集不交 + `[a, b)` 连通）。 -/
 theorem mem_ball_of_avoid_sphere_GM {Ω : Set ℂ} (hΩ : IsOpen Ω) {d : ℂ → ℝ}
     (hd : ContinuousOn d Ω) {r : ℝ} (hK : IsCompact {z | z ∈ Ω ∧ d z ≤ r}) {γ : ℝ → ℂ}
     (hγ : Continuous γ) {a b : ℝ} (hab : a < b) (hγa : γ a ∈ Ω ∧ d (γ a) < r)
@@ -83,9 +56,6 @@ theorem mem_ball_of_avoid_sphere_GM {Ω : Set ℂ} (hΩ : IsOpen Ω) {d : ℂ �
   intro t ht
   exact key ⟨t, ht, rfl⟩
 
-/-- **G1 主定理**（IMS05′ (5) 的几何部分）：共形度量 `ĝ = (u √lam)² |dz|²` 下从 `p` 到内蕴球面
-`S_r` 的极小路径：`g_Σ`-弧长参数化、首次碰面、`r ≤ L`；全局光滑正 `ρt`（在 `B̄` 的开邻域 `V` 上
-`= u √lam`），`c` 在所有同端点 `C¹` 曲线中 `ρt`-加权长度最小。 -/
 theorem exists_minimizing_path_to_sphere_GM {Ω : Set ℂ} (hΩ : IsOpen Ω) {lam u d : ℂ → ℝ}
     (hlam : ContDiffOn ℝ ∞ lam Ω) (hu : ContDiffOn ℝ ∞ u Ω)
     (hlam0 : ∀ z ∈ Ω, 0 < lam z) (hu0 : ∀ z ∈ Ω, 0 < u z) (hd : ContinuousOn d Ω)
@@ -103,7 +73,6 @@ theorem exists_minimizing_path_to_sphere_GM {Ω : Set ℂ} (hΩ : IsOpen Ω) {la
       (∀ η : ℝ → ℂ, ContDiff ℝ 1 η → η 0 = c 0 → η L = c L →
         ∫ s in (0 : ℝ)..L, ρt (c s) * ‖deriv c s‖ ≤ ∫ s in (0 : ℝ)..L, ρt (η s) * ‖deriv η s‖) := by
   have hKΩ : {z | z ∈ Ω ∧ d z ≤ r} ⊆ Ω := fun z hz => hz.1
-  -- cutoff 与正延拓
   obtain ⟨χ, V, hχ, hV, hKV, hVΩ, hχ1, hχ01, hχc, hχΩ⟩ := exists_cutoff_GM hΩ hK hKΩ
   set ρ : ℂ → ℝ := fun z => u z * Real.sqrt (lam z) with hρdef
   have hρ : ContDiffOn ℝ ∞ ρ Ω := hu.mul (hlam.sqrt fun z hz => (hlam0 z hz).ne')
@@ -115,7 +84,6 @@ theorem exists_minimizing_path_to_sphere_GM {Ω : Set ℂ} (hΩ : IsOpen Ω) {la
   have hρtV : ∀ z ∈ V, ρt z = ρ z := fun z hz => posExt_eq_GM (hχ1 z hz)
   obtain ⟨δ, hδ, hδρ⟩ := exists_le_posExt_GM hχΩ hχc hχ01 hρ.continuousOn hρ0
   have hf : ContDiff ℝ ∞ (fun z => Real.log (ρt z)) := hρt.log fun z => (hρtpos z).ne'
-  -- `(ℂ, ρt²|dz|²)` complete
   set g := conformalEuclideanMetric (fun z => Real.log (ρt z)) hf with hgdef
   have hg : RiemannianMetricComplete (I := 𝓘(ℝ, ℂ)) g :=
     riemannianMetricComplete_conformal_GM hρtpos hf hδ hδρ
@@ -130,7 +98,6 @@ theorem exists_minimizing_path_to_sphere_GM {Ω : Set ℂ} (hΩ : IsOpen Ω) {la
     change Real.sqrt (g.inner (η t) (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℂ) η t (1 : ℝ))
       (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℂ) η t (1 : ℝ))) = ρt (η t) * ‖deriv η t‖
     rw [mfderiv_curve_complex_GM, hspeed]
-  -- 终点 y：`d_ĝ(p, ·)` 在紧 `S_r` 上的最小点
   obtain ⟨y₀, hy₀⟩ := exists_mem_sphere_GM hΩ hd hp (by rw [hdp]; exact hr) hK
   have hSclosed : IsClosed ({z | z ∈ Ω ∧ d z ≤ r} ∩ d ⁻¹' {r}) :=
     ContinuousOn.preimage_isClosed_of_isClosed (hd.mono hKΩ) hK.isClosed isClosed_singleton
@@ -143,14 +110,12 @@ theorem exists_minimizing_path_to_sphere_GM {Ω : Set ℂ} (hΩ : IsOpen Ω) {la
     intro h
     rw [← h, hdp] at hyd
     exact hr.ne hyd
-  -- Hopf–Rinow
   have := t2Space_tangentBundle_complex_GM
   have := neZero_finrank_complex_GM
   obtain ⟨γ, Lh, hLh, hγ0, hγL, hγsm, hunit, hmin, hdist, hdle⟩ :=
     exists_minimizing_geodesic_of_complete_GM g hg p y hpy
   have hγ : ContDiff ℝ ∞ γ := contMDiff_iff_contDiff.mp hγsm
   have hγ1 : ContDiff ℝ 1 γ := hγ.of_le (by simp)
-  -- 首次碰面
   have havoid : ∀ t ∈ Ico 0 Lh, ¬ (γ t ∈ Ω ∧ d (γ t) = r) := by
     rintro t ht ⟨h1, h2⟩
     have hmem : γ t ∈ {z | z ∈ Ω ∧ d z ≤ r} ∩ d ⁻¹' {r} := ⟨⟨h1, h2.le⟩, h2⟩
@@ -178,7 +143,6 @@ theorem exists_minimizing_path_to_sphere_GM {Ω : Set ℂ} (hΩ : IsOpen Ω) {la
     have h := hγspeed t
     rw [h0, norm_zero, mul_zero] at h
     exact zero_ne_one h
-  -- g_Σ-弧长重参数化
   have hut : ContDiff ℝ ∞ (posExt_GM χ u) := contDiff_posExt_GM hΩ hχ hχΩ hu
   have hutpos : ∀ z, 0 < posExt_GM χ u z := posExt_pos_GM hχΩ hχ01 hu0
   obtain ⟨C, hC⟩ := exists_posExt_le_GM hχΩ hχc hχ01 hu.continuousOn
@@ -252,7 +216,6 @@ theorem exists_minimizing_path_to_sphere_GM {Ω : Set ℂ} (hΩ : IsOpen Ω) {la
     Filter.eventuallyEq_of_mem (hV.mem_nhds (hKV (hcIcc s hs))) fun z hz => hρtV z hz
   refine ⟨c, L, ρt, V, hV, hKV, hVΩ, hρt, hρtpos, hρtV, hloc, hc, hcreg, hc0,
     by rw [hcL]; exact hyd, hrL, hcIcc, fun s hs => (hball _ (hτIco s hs)).2, harc, ?_⟩
-  -- 全局极小性：两次换元
   intro η hη hη0 hηL
   have hηh : ContDiff ℝ 1 (η ∘ σ) := hη.comp (hσsm.of_le (by simp))
   have hηh0 : (η ∘ σ) 0 = γ 0 := by
@@ -275,7 +238,6 @@ theorem exists_minimizing_path_to_sphere_GM {Ω : Set ℂ} (hΩ : IsOpen Ω) {la
   rw [← e1, ← e2]
   exact h1
 
-/-- 局部形状（S-W-GEO (B) 入口）：`V` 内同端点 `C¹` 曲线中 `ĝ`-长度 `∫ u √lam (c) ‖c′‖` 最小。 -/
 theorem weightedLength_le_local_GM {u lam ρt : ℂ → ℝ} {V : Set ℂ}
     (hρtV : ∀ z ∈ V, ρt z = u z * Real.sqrt (lam z)) {c : ℝ → ℂ} {L : ℝ} (hL : 0 ≤ L)
     (hcV : ∀ s ∈ Icc 0 L, c s ∈ V)
@@ -295,8 +257,6 @@ theorem weightedLength_le_local_GM {u lam ρt : ℂ → ℝ} {V : Set ℂ}
   rw [← e c hcV, ← e η hηV]
   exact hmin η hη h0 h1
 
-/-- G1 的局部形状版本：`U₀ = V`（`B̄ ⊆ V ⊆ Ω` 开），`V` 内同端点 `C¹` 曲线中 `ĝ`-长度
-`∫ u √lam (c) ‖c′‖` 最小（S-W-GEO `ConformalGeodesicStabilityLocalGE` 的 (B) 入口形状）。 -/
 theorem exists_minimizing_path_to_sphere_local_GM {Ω : Set ℂ} (hΩ : IsOpen Ω)
     {lam u d : ℂ → ℝ} (hlam : ContDiffOn ℝ ∞ lam Ω) (hu : ContDiffOn ℝ ∞ u Ω)
     (hlam0 : ∀ z ∈ Ω, 0 < lam z) (hu0 : ∀ z ∈ Ω, 0 < u z) (hd : ContinuousOn d Ω)

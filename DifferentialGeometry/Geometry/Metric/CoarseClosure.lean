@@ -6,7 +6,7 @@ set_option autoImplicit false
 
 open Set Metric
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 theorem le_on_closure_of_coarse_bound {X : Type*} [PseudoMetricSpace X]
     {s U : Set X} (hU : IsOpen U) {f : X → ℝ} {A δ : ℝ}
@@ -23,4 +23,4 @@ theorem le_on_closure_of_coarse_bound {X : Type*} [PseudoMetricSpace X]
   have he : dist x y < ε := hxy.trans_le (min_le_left _ _)
   linarith [(abs_le.mp hh).2]
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

@@ -3,36 +3,13 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryTransport
 import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarSplittingBCP02KL
 import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.SupportListsCollar
 
-/-!
-# BCG02, value clause at a circle reference, on the LC88 boundary data (lane BCG-1, G2)
-
-Blueprint 207B, BCG02 (`B:8822–8889`), circle references, bound to the boundary data of LC88: the
-collar packet `P` with its OWN height `η_b` (the SAME physical cusp height), the ORIGINAL scale `ρ`
-on `W` (collar smallness `ρ ≤ β₁³/2000`), the completion `ĝ = g°` on `{D ≥ 4}` and the regionalised
-packets `F` on `(W°, d_ĝ, ρ ∘ val)`. If the `b`th closed boundary support meets
-`D_a = B_g(p_a, 10 R_a)` at a circle centre `p_a = j`, `R_a = ρ(j)`, then with
-`U_b = (η_b − η_b(p_a))/R_a`:
-
-`‖U_b − A_b(η_a − η_a(p_a))‖ < θ` on `B(j, 10ρ(j))`, for ONE unit row `A_b : ℝ² → ℝ¹`.
-
-Route: BCG01.b puts `p_a` in the band (`19 < z, η_b < 91`) with `R_a < 2r_∂`; BCP02 at `p_a` with
-coordinate EXACTLY `U_b` (`BoundaryCollarPacket.exists_kleinerLott_height_BCG1`); transport of
-that splitting from `(W, R_a⁻¹ d_g)` to `(W°, R_a⁻¹ d_ĝ)` on the consumer ball
-(`consumer_domain_completion_BDRY5`, BCP04.a at `n ≥ 32η⁻¹`); AC76 + FC20/21 and the circle value
-error (`bcg02_circle_value_of_split_BCG1`).
-
-* `bcg02_circle_value_BCG1` (per carrier; its hypotheses are clauses of the LC88 producer and the
-  parameter requests `3β₂ ≤ σ`, `σ⁻¹ ≤ Lmax`, `γ ≤ θ/4`, `2β₁ ≤ η`, `w₀, ε_B ≤ β₁²/1000`).
-The differential clause of BCG02 is not here (sheet `build-logs/resume/sheet-BCG-1.md`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
-open DifferentialGeometry DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry DifferentialGeometry.Topology.ThreeManifold
   DifferentialGeometry.Geometry.Hyperbolic
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -56,7 +33,6 @@ private theorem rescale_inv_ball_BCG1 {X : Type*} (m : MetricSpace X) {R : ℝ}
   congr 1
   rw [mul_left_comm, inv_mul_cancel₀ hR.ne', mul_one]
 
-/-- **BCG02's value clause at a circle reference on the LC88 boundary data.** -/
 theorem bcg02_circle_value_BCG1 {θ ν : ℝ} (hθ : 0 < θ) (hν : 0 < ν) (hν1 : ν < 1) :
     ∃ σ : ℝ, 0 < σ ∧ σ ≤ 1 / 1000 ∧ ∃ η : ℝ, 0 < η ∧ η ≤ 1 / 2 ∧
     ∀ (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier]
@@ -112,7 +88,6 @@ theorem bcg02_circle_value_BCG1 {θ ν : ℝ} (hθ : 0 < θ) (hν : 0 < ν) (hν
     norm_num at h ⊢
     exact h
   have hεB4 : εB ≤ 1 / 4 := by linarith only [hεβ, hβ12]
-  -- BCG01.b: the reference centre is a band point of the `bb`th collar, `ρ(j) < 2 r_∂`
   have hsmall : ∀ (i : Fin P.cusp.count) (q : CuspHalfSpace), q.2.val 0 ≤ 96 →
       ρ ((P.cusp.collar i).toFun q) < β 1 ^ 3 / 1000 := fun i q hq => by
     have := hcol i q hq
@@ -124,7 +99,6 @@ theorem bcg02_circle_value_BCG1 {θ ν : ℝ} (hθ : 0 < θ) (hν : 0 < ν) (hν
     rw [riemannianEDistOf_self]
     exact ENNReal.ofReal_pos.mpr (mul_pos (by norm_num) hρj)
   obtain ⟨q₀, -, hq₀j, hz19, hz91, hη19, hη91⟩ := hband j.val hjD
-  -- BCP02 at `p_a = j` with coordinate EXACTLY `U_b`
   have hρη : ρ j ≤ η ^ 3 / 2000 := by
     have h8 : (2 * β 1) ^ 3 ≤ η ^ 3 :=
       pow_le_pow_left₀ (mul_nonneg (by norm_num) hβ1.le) hβη 3
@@ -145,10 +119,9 @@ theorem bcg02_circle_value_BCG1 {θ ν : ℝ} (hθ : 0 < θ) (hν : 0 < ν) (hν
   have hKL := P.exists_kleinerLott_height_BCG1 hK hε1000 bb q₀ hρj hη
     (by linarith only [hη2]) hwη hεη hρη
     (by linarith only [hz19]) (by linarith only [hz91]) hηj5 hηj95
-  let mT : MetricSpace Torus := (inducedMetricSpace (P.cusp.collar bb).cusp.torusMetric).rescale
+  let mT : MetricSpace Topology.Torus := (inducedMetricSpace (P.cusp.collar bb).cusp.torusMetric).rescale
     ((ρ j)⁻¹ * Real.exp (-(q₀.2.val 0) / 2)) (mul_pos (inv_pos.mpr hρj) (Real.exp_pos _))
   obtain ⟨t₀, f, hf⟩ := hKL
-  -- transport to `(W°, R_a⁻¹ d_ĝ)` on the consumer ball
   have hj5 : ENNReal.ofReal 5 < distanceToBoundary W g j := hU₁ j (F.circle.centres_subset hj).1
   have hη0 : 0 ≤ η⁻¹ := (inv_pos.mpr hη).le
   obtain ⟨-, hdistC⟩ := consumer_domain_completion_BDRY5 W g ĝ heq ρ hρ hη0 hbcp hn j hj5
@@ -193,11 +166,11 @@ theorem bcg02_circle_value_BCG1 {θ ν : ℝ} (hθ : 0 < θ) (hν : 0 < ν) (hν
     rw [hq₀j]
     exact himg
   let φ := @KleinerLottApprox.transportBall_BCG1 (W.pieceInterior ⊤) W.Carrier
-    (WithLp 2 (ℝ × Torus)) mN mW _ _ _ η f Subtype.val j
+    (WithLp 2 (ℝ × Topology.Torus)) mN mW _ _ _ η f Subtype.val j
     hq₀j.symm hiso himg'
   obtain ⟨Ab, hAb, hval⟩ := @habs (W.pieceInterior ⊤) (inducedMetricSpace ĝ) _ _ hcN _ ĝ
     (inducedMetricSpace_hmetric ĝ) (fun x => ρ x) (fun x => hρ x) Λ β Δ σs Kf σc μ b s b' s' ε γc
-    βc Lmax τ γ δ εr e T V U₁ U₂ F hν3 hβ3 hβ2 hσL hγ j hj Torus mT t₀ η hηη₀ φ
+    βc Lmax τ γ δ εr e T V U₁ U₂ F hν3 hβ3 hβ2 hσL hγ j hj Topology.Torus mT t₀ η hηη₀ φ
   refine ⟨Ab, hAb, fun y hy => ?_⟩
   have hfy : (@KleinerLottApprox.toFun (W.pieceInterior ⊤) _
       mN _ _ _ _ φ y).fst =

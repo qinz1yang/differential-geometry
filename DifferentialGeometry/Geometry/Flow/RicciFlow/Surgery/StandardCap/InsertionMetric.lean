@@ -13,7 +13,7 @@ noncomputable section
 open Set Bundle TopologicalSpace Manifold DifferentialGeometry DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Metric
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.StandardCap
 
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev S2 := Metric.sphere (0 : E3) 1
@@ -411,4 +411,4 @@ theorem insertedMetric_smooth_at_tip {A B η : ℝ}
       ⟨0, zero_mem_insertionBall (by linarith)⟩ :=
   (insertedMetric hA hAB hη h).contMDiff.contMDiffAt
 
-end DifferentialGeometry.PDE.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.StandardCap

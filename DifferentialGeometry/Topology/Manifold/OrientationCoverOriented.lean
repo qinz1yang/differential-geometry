@@ -1,8 +1,6 @@
 import DifferentialGeometry.Topology.Manifold.OrientationCoverCanonical
 import DifferentialGeometry.Topology.Manifold.CoveringTangentAtlas
 
-
-
 noncomputable section
 open Bundle Manifold Set Filter
 open scoped Topology Manifold ContDiff

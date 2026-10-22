@@ -2,23 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeLabelFunBG
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleBaseFacesBCF
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryHorizontalFaceBCF
 
-/-!
-# BCF02 G4, group G5c: the labels together (lane S-BCF02-G4b)
-
-The set-theoretic bookkeeping between the removed open sets `labelRemoved_BG4` and the actual
-`M₂`, labelled faces `edgeFaceSet_BIFc` (all points `p` of the chain; the edge source is only
-used by the caller):
-
-* `not_mem_labelRemoved_of_mem_M₂_BG4` (M2R): a point of `M₂` lies in no removed set;
-* `exists_labelRemoved_of_not_mem_M₂_BG4` (COV): a point outside `M₂` lies in some removed set
-  (zero domains and cusp cores are pairwise disjoint closed sets, so `int (⋃ P_t) = ⋃ int P_t`;
-  a point of `int_{M₁} S` lies over an interior point of an arc, which is covered by one of the
-  two sub-arcs of the arc);
-* `mem_edgeFaceSet_of_mem_labelZero_BG4` (PM2): a point of `M₂` in the zero set of a label lies in
-  the actual face of the label (the extra zero `γ(2/3)`, `γ(1/3)` is over `int_{M₁} S`);
-* `mem_labelZero_of_mem_edgeFaceSet_BG4` (FP): the actual face of a label lies in its zero set.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -26,8 +9,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -44,8 +27,6 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
   connectedSpace_interior_BDRY2
 
-/-- **The interior of a finite union of pairwise disjoint closed sets** is the union of the
-interiors. -/
 theorem interior_iUnion_eq_of_disjoint_BG4 {X : Type*} [TopologicalSpace X] {ι : Type*}
     [Finite ι] (P : ι → Set X) (hcl : ∀ i, IsClosed (P i)) (hd : Pairwise (Disjoint on P)) :
     interior (⋃ i, P i) = ⋃ i, interior (P i) := by
@@ -70,7 +51,6 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
   (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-/-- A point over a point of an arc lies in `X₃` (`X₃ = f₃⁻¹ B₃`, arcs lie in `B₃`). -/
 theorem mem_source_two_of_arc_BG4 {Bs : BoundaryGaf02BasesV2 C.toChain}
     (Kc : BoundaryCompactSlimChoiceV2 Bs) {p : W.Carrier} {j : Fin Kc.arcCount} {t : ℝ}
     (ht : t ∈ Icc (0 : ℝ) 1) (h : C.toChain.stageMap 2 p = Kc.arc j t) : p ∈ Bs.source 2 := by
@@ -79,14 +59,12 @@ theorem mem_source_two_of_arc_BG4 {Bs : BoundaryGaf02BasesV2 C.toChain}
   rw [h]
   exact Kc.arc_subset_base j ⟨t, ht, rfl⟩
 
-/-- A point of `int_{M₁} S` lies in `X₃`. -/
 theorem mem_source_two_of_mem_relInterior_BG4 {Bs : BoundaryGaf02BasesV2 C.toChain}
     (Kc : BoundaryCompactSlimChoiceV2 Bs) {p : W.Carrier}
     (hrel : p ∈ relInterior_BIF C.toChain.M₁_BIFc Kc.piece) : p ∈ Bs.source 2 := by
   obtain ⟨hpM, U, -, hpU, hUS⟩ := mem_relInterior_iff_BCF.mp hrel
   exact (hUS ⟨hpU, hpM⟩).1
 
-/-- A point of `M₂` is not over an interior point of an arc. -/
 theorem not_mem_M₂_of_arc_interior_BG4 {Bs : BoundaryGaf02BasesV2 C.toChain}
     (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) (Kc : BoundaryCompactSlimChoiceV2 Bs)
     {p : W.Carrier} {j : Fin Kc.arcCount} {t : ℝ} (ht : t ∈ Ioo (0 : ℝ) 1) (hp : p ∈ Kc.M₂)
@@ -94,7 +72,6 @@ theorem not_mem_M₂_of_arc_interior_BG4 {Bs : BoundaryGaf02BasesV2 C.toChain}
   hp.2 (C.mem_relInterior_of_arc_interior_BG4 WF Kc j ht
     (C.mem_source_two_of_arc_BG4 Kc ⟨ht.1.le, ht.2.le⟩ h) hp.1 h)
 
-/-- **(M2R)** A point of `M₂` lies in no removed set. -/
 theorem not_mem_labelRemoved_of_mem_M₂_BG4 {Bs : BoundaryGaf02BasesV2 C.toChain}
     (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) (Kc : BoundaryCompactSlimChoiceV2 Bs)
     {p : W.Carrier} (hp : p ∈ Kc.M₂) (ℓ : Kc.EdgeFaceLabel_BIFc) :
@@ -111,8 +88,6 @@ theorem not_mem_labelRemoved_of_mem_M₂_BG4 {Bs : BoundaryGaf02BasesV2 C.toChai
   · rintro ⟨t, ht, hpt⟩
     exact C.not_mem_M₂_of_arc_interior_BG4 WF Kc (Ioo_label_subset_BG4 je.2 ht) hp hpt.symm
 
-/-- The interior of `⋃ Z_k ∪ ⋃ cores` is the union of the interiors (pairwise disjoint closed
-pieces; premises of `frontier_M₁_BGR`). -/
 theorem interior_zeroCusp_eq_BG4 {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
     (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
@@ -142,7 +117,6 @@ theorem interior_zeroCusp_eq_BG4 {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 1000
     · exact C.cuspCore_disjoint_actualZeroDomain_BGR hrd hrd4 hrdc hprem hθ i k'
     · exact hspec.pairwise_disjoint i i' fun h => hne (congrArg Sum.inr h)
 
-/-- **(COV)** A point outside `M₂` lies in some removed set. -/
 theorem exists_labelRemoved_of_not_mem_M₂_BG4 {Bs : BoundaryGaf02BasesV2 C.toChain}
     (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) {rd : ℝ} (hrd : 0 < rd)
     (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
@@ -168,7 +142,6 @@ theorem exists_labelRemoved_of_not_mem_M₂_BG4 {Bs : BoundaryGaf02BasesV2 C.toC
     · obtain ⟨i, hi⟩ := mem_iUnion.mp hc
       exact ⟨Sum.inr (Sum.inl i), hi⟩
 
-/-- **(PM2)** A point of `M₂` in the zero set of a label lies in the actual face of the label. -/
 theorem mem_edgeFaceSet_of_mem_labelZero_BG4 {Bs : BoundaryGaf02BasesV2 C.toChain}
     (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) (Kc : BoundaryCompactSlimChoiceV2 Bs)
     {p : W.Carrier} (hpM : p ∈ Kc.M₂) (ℓ : Kc.EdgeFaceLabel_BIFc)
@@ -190,7 +163,6 @@ theorem mem_edgeFaceSet_of_mem_labelZero_BG4 {Bs : BoundaryGaf02BasesV2 C.toChai
       · exact ⟨C.mem_source_two_of_arc_BG4 Kc (t := 1) ⟨zero_le_one, le_rfl⟩ h, by
           simpa [BoundaryCompactSlimChoiceV2.arcEnd_BIFc, slimLabelHi_BG4] using h⟩
 
-/-- **(FP)** The actual face of a label lies in its zero set. -/
 theorem mem_labelZero_of_mem_edgeFaceSet_BG4 {Bs : BoundaryGaf02BasesV2 C.toChain}
     (Kc : BoundaryCompactSlimChoiceV2 Bs) {p : W.Carrier} (ℓ : Kc.EdgeFaceLabel_BIFc)
     (hp : p ∈ Kc.edgeFaceSet_BIFc ℓ) : p ∈ C.labelZero_BG4 Kc ℓ := by

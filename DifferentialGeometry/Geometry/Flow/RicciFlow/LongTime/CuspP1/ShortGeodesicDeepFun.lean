@@ -3,12 +3,11 @@ import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 
 set_option autoImplicit false
 noncomputable section
-open Set Function Filter Manifold GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open Set Function Filter Manifold DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open scoped Manifold ContDiff Topology
 universe u
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-/-- Smooth profile: `0` for `s ≤ 1/2`, the identity for `s ≥ 1`. -/
 def lam_CPA2 (s : ℝ) : ℝ := s * Real.smoothTransition (2 * s - 1)
 
 theorem contDiff_lam_CPA2 : ContDiff ℝ ∞ lam_CPA2 :=
@@ -33,11 +32,9 @@ variable {H : FiniteVolumeHyperbolicModel.{u}} (T : HyperbolicTruncation H)
 
 instance : Nonempty CuspHalfSpace := ⟨((1 : Circle), (1 : Circle)), halfZero⟩
 
-/-- The open set of points of positive height in the `i`-th cusp. -/
 def cuspW_CPA2 (i : Fin T.count) : Set H.Carrier :=
   T.cuspMap i '' {q : CuspHalfSpace | 0 < q.2.val 0}
 
-/-- Interior chart of the `i`-th cusp embedding (`HCOL`). -/
 def cuspChart_CPA2 (i : Fin T.count) :
     PartialDiffeomorph halfCollarModel (𝓡 3) CuspHalfSpace H.Carrier ∞ :=
   Classical.choose (exists_interior_partialDiffeomorph_CPA2 (T.cuspEmbedding i))
@@ -58,7 +55,6 @@ theorem cuspChart_apply_CPA2 (i : Fin T.count) (q : CuspHalfSpace) :
 theorem isOpen_cuspW_CPA2 (i : Fin T.count) : IsOpen (cuspW_CPA2 T i) := by
   rw [← cuspChart_target_CPA2]; exact (cuspChart_CPA2 T i).open_target
 
-/-- The height coordinate of a point of the `i`-th cusp (junk elsewhere). -/
 def cuspHeight_CPA2 (i : Fin T.count) (p : H.Carrier) : ℝ :=
   ((cuspChart_CPA2 T i).symm p).2.val 0
 
@@ -76,11 +72,9 @@ theorem contMDiffOn_cuspHeight_CPA2 (i : Fin T.count) :
       (cuspChart_CPA2 T i).target := (cuspChart_CPA2 T i).symm.contMDiffOn
   exact (DifferentialGeometry.Topology.Manifold.contMDiff_halfSpaceOneCoordinate.comp contMDiff_snd).comp_contMDiffOn h1
 
-/-- The bump contributed by the `i`-th cusp. -/
 def cuspBump_CPA2 (i : Fin T.count) (p : H.Carrier) : ℝ :=
   open Classical in if p ∈ cuspW_CPA2 T i then lam_CPA2 (cuspHeight_CPA2 T i p) else 0
 
-/-- The deepening height function. -/
 def deepHeight_CPA2 (b : ℝ) (p : H.Carrier) : ℝ := (∑ i, cuspBump_CPA2 T i p) - b
 
 theorem cuspBump_of_mem_CPA2 {i : Fin T.count} {p : H.Carrier} (hp : p ∈ cuspW_CPA2 T i) :
@@ -117,7 +111,6 @@ theorem sum_cuspBump_of_forall_not_mem_CPA2 {p : H.Carrier} (hp : ∀ i, p ∉ c
     ∑ j, cuspBump_CPA2 T j p = 0 :=
   Finset.sum_eq_zero fun j _ => cuspBump_of_not_mem_CPA2 T (hp j)
 
-/-- Tails of closed cusp ranges are closed. -/
 theorem isClosed_cuspTail_CPA2 (hclosed : ∀ i, IsClosed (range (T.cuspMap i))) (i : Fin T.count)
     (t : ℝ) : IsClosed (T.cuspMap i '' {q : CuspHalfSpace | t ≤ q.2.val 0}) := by
   have hce : Topology.IsClosedEmbedding (T.cuspMap i) :=
@@ -158,4 +151,4 @@ theorem contMDiff_deepHeight_CPA2 (hclosed : ∀ i, IsClosed (range (T.cuspMap i
     contMDiffAt_finsetSum fun i _ => contMDiff_cuspBump_CPA2 T hclosed i p
   exact hs.sub contMDiffAt_const
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

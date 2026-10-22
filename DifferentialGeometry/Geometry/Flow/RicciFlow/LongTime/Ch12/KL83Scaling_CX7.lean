@@ -2,8 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.ScaleInvariance
 import DifferentialGeometry.Geometry.Collapse.CurvatureScaleVolumeComparison
 import DifferentialGeometry.Geometry.Collapse.InducedVolumeComparison
 
-/-! # CH12-CX7: scale-invariant lower volume bounds for the blow-up sequence -/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -13,14 +11,13 @@ open scoped Manifold ContDiff ENNReal
 open DifferentialGeometry DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Collapse
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 variable {E H M : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [SigmaCompactSpace M] [CompleteSpace M]
 
-/-- Noncollapse of a unit ball persists at every smaller radius after rescaling. -/
 theorem noncollapse_rescale_CX7 (hdim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M)
     (hmetric : ∀ a b, riemannianEDistOf g a b = ENNReal.ofReal (dist a b))
@@ -55,4 +52,4 @@ theorem noncollapse_rescale_CX7 (hdim : Module.finrank ℝ E = 3)
   congr 1
   ring
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

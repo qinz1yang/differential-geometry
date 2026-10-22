@@ -2,15 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.SublevelCore.BufferedMapsAtScale
 import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Arity
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Composition
 
-/-!
-# Consumer of GAP A2: the identity maps of a model satisfy LC56 item (2)
-
-For the constant sequence `M i = N`, `g_i = g` with the identity partial diffeomorphisms, the A1
-hypothesis holds with `i₀ = 0` (the pullback of `g` on `B(n, r)` is `g|_{B(n, r)}`), and
-`exists_shifted_buffered_maps_at_scale` gives at every scale `R > 0` the buffered data on
-`U = B(n, 11R)`: restricted maps with source everything and `closedBall(n, 10R) ⊆ U`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -26,7 +17,6 @@ open DifferentialGeometry.Manifold
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 
-/-- The pullback of `g` by the identity on an open set is the restriction of `g`. -/
 theorem pullbackMetricOn_refl {N : Type*} [TopologicalSpace N] [ChartedSpace H N]
     [IsManifold I ∞ N] [T2Space N] (g : SmoothRiemannianMetric I N)
     (U : TopologicalSpace.Opens N) :
@@ -41,9 +31,6 @@ theorem pullbackMetricOn_refl {N : Type*} [TopologicalSpace N] [ChartedSpace H N
   rw [mfderiv_id]
   rfl
 
-/-- **Consumer of `exists_shifted_buffered_maps_at_scale`.** The identity maps of `N` satisfy the
-A1 encoding of LC56 item (2); at every scale `R > 0` the restricted maps on `B(n, 11R)` have
-source everything and `closedBall(n, 10R) ⊆ B(n, 11R)`. -/
 theorem identity_buffered_maps_at_scale {N : Type*} [MetricSpace N] [ChartedSpace H N]
     [IsManifold I ∞ N] (g : SmoothRiemannianMetric I N) (n : N) {R : ℝ} (hR : 0 < R) :
     ∃ hU : Nonempty (⟨Metric.ball n (11 * R), Metric.isOpen_ball⟩ : TopologicalSpace.Opens N),

@@ -2,13 +2,12 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Back
 import DifferentialGeometry.Analysis.Integration.Integral.GradientCutoff
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.AmbientQuadraticControl
 
-
 noncomputable section
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open Filter Set MeasureTheory Bundle
 open DifferentialGeometry.CheegerGromovCompactness CanonicalNeighborhood
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Entropy
+open DifferentialGeometry.RicciFlow.Entropy
 open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Geometry.Riemannian
 open scoped _root_.Manifold ContDiff ENNReal NNReal _root_.Topology
 universe u uE uH
@@ -284,5 +283,4 @@ theorem tendsto_integral_backward_flow_limit_perelmanDensity_cutoff_flux
   simp_rw [heq] at hlimw
   exact hlimw
 
-
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

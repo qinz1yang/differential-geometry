@@ -3,34 +3,21 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SeedsKL82Claim
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SeedsKL82ClaimWindow_O30
 import DifferentialGeometry.Geometry.Curvature.Metric.DerivativeNorm
 
-/-!
-# CH12-O63 G1: depth reach of the unscathed moving family (R5 S4, `[FROZEN] CH12-O63`)
-
-`depth_reach_O63 hw`: with `τ'` the KL82.1 depth of `kl82_1_O36 w`, an extension step `hExt`
-(old traced moving family of radius `r` on `[a, u]` + its bottom volume ⟹ extension by `c r²`
-along `X.concat Z`) yields a traced moving family of radius `r` on `[u − d r², u]` for every
-`0 ≤ d < τ'`.  Depth set `𝒟`; `h0` = singleton trace with the compact-stage `|Rm|` bound,
-`hdown` = restriction, `hstep` (`c/2`) = a regular restart time off the finite event set, the
-bottom volume (top volume if `d = 0`, KL82.1 second conjunct if `d > 0`), `hExt`; then
-`depth_advance_O57`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
+  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
   DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Riemannian
   DifferentialGeometry.Geometry.Riemannian.VolumeComparison DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open scoped NNReal Manifold ContDiff
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- Restriction of a traced moving family (with its sectional bound) to a later bottom time. -/
 theorem family_restrict_O63 {H : ObservedHistory.{u}} {a b t : Icc (0 : ℝ) H.horizon}
     (hab : a ≤ b) (hbt : b ≤ t) {hat : a ≤ t} {x : (H.stageAt t).Carrier}
     (X : BackwardPointTrace H (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat) x)
@@ -61,8 +48,6 @@ theorem family_restrict_O63 {H : ObservedHistory.{u}} {a b t : Icc (0 : ℝ) H.h
   exact ⟨traceRestrict_O30 A' (H.activeStage_mono hab) (H.activeStage_mono hbv),
     isRmBoundedBy_restrict_O30 hab hbv A' hA'⟩
 
-/-- Depth `0`: every point of the time-`t` stage is traced (singleton trace) with one uniform
-`|Rm|` bound (compact stage). -/
 theorem family_top_O63 (H : ObservedHistory.{u}) (t : Icc (0 : ℝ) H.horizon) :
     ∃ K' : ℝ, ∀ (v : Icc (0 : ℝ) H.horizon) (htv : t ≤ v) (_hvt : v ≤ t),
       ∀ q : (H.stageAt v).Carrier,
@@ -81,7 +66,6 @@ theorem family_top_O63 (H : ObservedHistory.{u}) (t : Icc (0 : ℝ) H.horizon) :
   · intro i hf hl
     exact absurd (hl.trans hf) (not_le_of_gt (Fin.castSucc_lt_succ (i := i)))
 
-/-- **G1** (`[FROZEN] CH12-O63`): depth reach of the unscathed moving family. -/
 theorem depth_reach_O63 {w : ℝ} (hw : 0 < w) :
     ∃ τ' : ℝ, 0 < τ' ∧ τ' ≤ 1 ∧
     ∀ (H : ObservedHistory.{u}) (E : Set ℝ) (Phi : ℝ → ℝ) (u : Icc (0 : ℝ) H.horizon),
@@ -156,7 +140,6 @@ theorem depth_reach_O63 {w : ℝ} (hw : 0 < w) :
       ∀ q ∈ riemannianBallOf (H.stageMetric (H.activeStage v) v)
           (X.point (H.activeStage v) (H.activeStage_mono hav) (H.activeStage_mono hvu)) r,
         SectionalBoundedBelowAt (H.stageMetric (H.activeStage v) v) q (-(r ^ 2)⁻¹))}
-  -- h0: the singleton trace at the top
   have h0 : (0 : ℝ) ∈ 𝒟 := by
     refine ⟨le_rfl, u, le_rfl, BackwardPointTrace.singleton H (H.activeStage u) x, by ring,
       ?_, ?_⟩
@@ -165,7 +148,6 @@ theorem depth_reach_O63 {w : ℝ} (hw : 0 < w) :
     · intro v hav hvu q hq
       obtain rfl : v = u := le_antisymm hvu hav
       exact hsec0 q hq
-  -- hdown: restriction to a later bottom time
   have hdown : ∀ d ∈ 𝒟, ∀ d' : ℝ, 0 ≤ d' → d' ≤ d → d' ∈ 𝒟 := by
     rintro d ⟨-, a, hau, X, ha, hfam, hsec⟩ d' hd' hdd
     have hdr : d' * r ^ 2 ≤ d * r ^ 2 := mul_le_mul_of_nonneg_right hdd hr2.le
@@ -178,7 +160,6 @@ theorem depth_reach_O63 {w : ℝ} (hw : 0 < w) :
     obtain ⟨hf, hs⟩ := family_restrict_O63 (hat := hau) hab hbu X hfam hsec
     exact ⟨hd', b, hbu, X.restrictFirst (H.activeStage_mono hab) (H.activeStage_mono hbu),
       rfl, hf, hs⟩
-  -- hstep: advance by `c / 2`
   have hstep : ∀ d ∈ 𝒟, d < τ' → ∃ e ∈ 𝒟, d + c / 2 ≤ e := by
     rintro d ⟨hd0, a, hau, X, ha, hfam, hsec⟩ hdτ
     have hd1 : d ≤ 1 := hdτ.le.trans hτ'1
@@ -191,7 +172,7 @@ theorem depth_reach_O63 {w : ℝ} (hw : 0 < w) :
             ((X.restrictFirst (H.activeStage_mono has) (H.activeStage_mono hasu)).point
               (H.activeStage as) le_rfl (H.activeStage_mono hasu)) (r / 4) := by
       rcases hd0.eq_or_lt with hd | hd
-      · -- `d = 0`: restart at the top itself
+      ·
         subst hd
         have hau' : a = u := Subtype.ext (by rw [ha]; ring)
         subst hau'
@@ -202,7 +183,7 @@ theorem depth_reach_O63 {w : ℝ} (hw : 0 < w) :
             (X.point (H.activeStage a) (H.activeStage_mono hau) le_rfl) (r / 4)
         rw [hx]
         exact hvol4
-      · -- `d > 0`: a regular time in `(u − d r², u − (d − min d (c/2)) r²)`
+      ·
         set m := min d (c / 2) with hm
         have hm0 : 0 < m := lt_min hd (half_pos hc)
         have hmd : m ≤ d := min_le_left _ _
@@ -247,4 +228,4 @@ theorem depth_reach_O63 {w : ℝ} (hw : 0 < w) :
   obtain ⟨-, a, hau, X, ha, hf, hs⟩ := depth_advance_O57 𝒟 (half_pos hc) h0 hdown hstep d hd hdτ
   exact ⟨a, hau, X, ha, hf, hs⟩
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

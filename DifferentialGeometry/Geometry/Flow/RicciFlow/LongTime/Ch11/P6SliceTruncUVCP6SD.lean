@@ -1,19 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SliceTruncBaseP6SD
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SliceDichotomySepRhoP6SD
 
-/-!
-# SLICEDICH 链截断孪生 G6b：U 侧块（O-CH11-SLICEDICH G6b，后缀 `_P6SD`）
-
-`hslabK` / `hderF` 换截断形（终点 `min (time e.succ) (tK n)` / `min horizon (tK n)`，连接行
-`hTnK : ∀ n, (Tn n : ℝ) ≤ tK n`）。三件都是 G3 / G5 原件逐字孪生，改动只有：签名两行 + 连接行、
-`hslabQ` / `hderF'` 的构造、(A) 逐点调用点的终点 `lt_min`（`v' < v ≤ σ ≤ Tn ≤ tK`）、
-(B) 反证改调 G6a 的 `_lt_` / `_T_` 件。
-* `traceDt_finalCenter_T_P6SD`（G5 `traceDt_finalCenter_P6SD`）；
-* `hUVCF_of_selection_Cg_sepRho_T_P6SD`（G5 F6″）；
-* `hUVC_of_selection_Cg_sepRho_T_P6SD`（G3 L6″）。
-生成器 `build-logs/scratch/O-CH11-SLICEDICH/gen/gen6b.py`。无新 binder / Prop。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -22,21 +9,15 @@ open Set Function Filter
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
-/-- **final slab 中心的 D1 单实例，截断形（`_P6SD`，PROVED）**：情形 (B) / (C)（调用方先处理 (A)
-`R(v′, x) > Q`）。中心 `w` 在 final slab（`time last < v < horizon`），U 点 `z ∈ B(w, Rad/√R(v,w))` 的
-history trace `Btr` 回到 event slab `i` 的时刻 `v′`（guard `(v − v′)·max(Cg·R, R(v, z)) ≤ c⋆`）。
-(B) `R(v, z) > 2Q`：`hbound_final_P6SD` + clipped reciprocal 与 `R(v′, x) ≤ Q` 矛盾；
-(C)：final 通用 stay `hstop_final_CXJF` 以 `(v, w, L/2)` 锚定，保护 ⇐ `hprotC_gen_of_ceiling_CXJF`
-+ `hsepQ`，再经 hgood 时间分量。 -/
 theorem RetainedCoreHistory.traceDt_finalCenter_T_P6SD {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
     (hC2 : 0 ≤ C2') (hCg : 1 ≤ Cg) (K : RetainedCoreHistory.{u})
     (hfin : K.time (Fin.last K.eventCount) < K.horizon)
@@ -48,7 +29,7 @@ theorem RetainedCoreHistory.traceDt_finalCenter_T_P6SD {eps C1' C2' : ℝ} {Ctim
     {Tn aSeed σ : Icc (0 : ℝ) K.toHistory.horizon} (haT : aSeed ≤ Tn) (hsT : σ ≤ Tn)
     (hTK : (Tn : ℝ) ≤ tK)
     (has : aSeed ≤ σ) {pT : (K.toHistory.stageAt Tn).Carrier} {rX : ℝ} (hrX : 0 < rX)
-    (hsmall : GC.LongTime.hasSmallParabolicCurvature K.toHistory Tn pT rX)
+    (hsmall : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature K.toHistory Tn pT rX)
     (hclock : (aSeed : ℝ) = (Tn : ℝ) - rX ^ 2)
     (seedTrace : BackwardPointTrace K.toHistory (K.toHistory.activeStage aSeed)
       (K.toHistory.activeStage Tn) (K.toHistory.activeStage_mono haT) pT)
@@ -166,7 +147,7 @@ theorem RetainedCoreHistory.traceDt_finalCenter_T_P6SD {eps C1' C2' : ℝ} {Ctim
   have hsc := scalar_stage_eq_P6L2 (H := K.toHistory) i hactI (vI : ℝ) _ _ hpt
   have hscJ := K.scalar_stage_eq_last_P6HF hfin hactJ (vJ : ℝ) z' z hzz
   by_cases hB : 2 * Q < ((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl).flow.scalar v z
-  · -- (B) 不可能：沿 trace 的 clipped reciprocal 下界
+  ·
     exfalso
     have hRz : (v - v') * ((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl).flow.scalar v z ≤
         1 / (2 * max (Ctime' : ℝ) 1) :=
@@ -188,7 +169,6 @@ theorem RetainedCoreHistory.traceDt_finalCenter_T_P6SD {eps C1' C2' : ℝ} {Ctim
     rw [hsc] at hlow
     exact absurd hlow (not_lt.mpr hAQ)
   push Not at hB
-  -- (C) CXJD final 通用 stay，以 (v, w, L/2) 锚定
   obtain ⟨Qb, hQbdef⟩ : ∃ Qb : ℝ, Qb = max (max
       (((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl).flow.scalar v z / R) Cg) 1 :=
     ⟨_, rfl⟩
@@ -337,10 +317,6 @@ theorem RetainedCoreHistory.traceDt_finalCenter_T_P6SD {eps C1' C2' : ℝ} {Ctim
   have hg2 := (hgood vI hvIa (hvIJ.trans hvJσ) hLτ _ hd hRm).2 htv hvh
   exact K.toHistory.deriv_of_stage_P6SD i hactI v' _ _ hpt hg2
 
-
-/-- **F6″ final slab U 侧块扩展，截断形 ⇐ `hgood` + `hclosCF` + 先验供给（`hslabK` / `hderF`）+ `hscaleK` + CXJD 族
-（`_P6SD`，PROVED ⇐ 这些前提；**无 `hstaySlCF`**）**：G4b F6 的孪生，final slab 中心的 D1 改由三分生产：
-(A) `hslabK` 逐点；(B) / (C) `traceDt_finalCenter_P6SD`。 -/
 theorem ObservedHistory.hUVCF_of_selection_Cg_sepRho_T_P6SD {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
     {Cg : ℝ}
     (hC2 : 0 ≤ C2')
@@ -468,7 +444,7 @@ theorem ObservedHistory.hUVCF_of_selection_Cg_sepRho_T_P6SD {eps C1' C2' : ℝ} 
     (hTnK : ∀ n, (Tn n : ℝ) ≤ tK n)
     (hT₀ : ∀ B : ℝ, ∀ᶠ n in atTop, T₀ n ≤ (σ n : ℝ) - B / R n)
     {rX : ℝ} (hrX : 0 < rX)
-    (hsmall : ∀ n, GC.LongTime.hasSmallParabolicCurvature (K n).toHistory (Tn n) (pT n) rX)
+    (hsmall : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (K n).toHistory (Tn n) (pT n) rX)
     (hclock : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - rX ^ 2)
     (aP : ℕ → ℝ) (haP : ∀ n, 0 ≤ aP n)
     (hpin : ∀ n (s : Icc (0 : ℝ) (K n).toHistory.horizon)
@@ -672,7 +648,7 @@ theorem ObservedHistory.hUVCF_of_selection_Cg_sepRho_T_P6SD {eps C1' C2' : ℝ} 
     by_cases hA : max ((n : ℝ) + 1) (Q n) <
         ((K n).toHistory.event i).incoming.flow.scalar v'
           (Btr.point i.castSucc hf (Fin.castSucc_lt_last i).le)
-    · -- (A) 天花板以上：先验供给逐点
+    ·
       have hv'v : v' < v := hv'.2.trans_le
         (((K n).toHistory.time_strictMono.monotone (Fin.le_last i.succ)).trans hv1.le)
       exact hslabQ i _ v' ⟨hv'.1, lt_min hv'.2 (hv'v.trans_le hvK)⟩ hA
@@ -708,14 +684,6 @@ theorem ObservedHistory.hUVCF_of_selection_Cg_sepRho_T_P6SD {eps C1' C2' : ℝ} 
       (hacc1.trans (min_le_right _ _)) hDm' hncK hsepQ hκdef hLρ hLc hv1 hv2 hvσ hwin0.1 hwinJ w
       h1 h2 hwseed hRw i first hf z hz Btr hv' ha hLτ hT₀v' hg hRx hA
 
-/-- **L6″ 条件形 `hUVC` 扩展，截断形 ⇐ `hgood` + `hclosC` + 先验供给 + `hscaleK` + CXJD 族（`_P6SD`，PROVED ⇐
-这些前提；**无 `hstaySlC`**）**：G2 L6 的孪生，D1 合取改由 SLICE-BCBD2 G8 三分法以 **w 为中心**生产：
-`Qm := max(n+1, Q n)`；(A) `R(v′, x) > Qm`：`hslabK` 逐点；(B) `R(v′, x) ≤ Qm < R(v, z)/2`：
-`scalar_gt_of_slabs_prefix_P6SB2` 反证；(C) 其余：`stay_cstar_prefix_sepRho_P6SB2` 以
-`(σ, y, L) := (v, w, L/2)` 重新锚定（hgood′ ⇐ hgood：w 的 Good 条件给 seed 预算 `L/2`，窗口
-eventually），跨越 record 的分离
-⇐ `hscaleK`（`Cg·R n < R(v′, x) ≤ Qm` ⇒ `Qb·R n ≤ 2Qm`），再经 hgood 时间分量得 Dt。D1 的 full-history
-trace 经 `prefixTraceOfHistory_P6SD` 转 prefixAt 形。 -/
 theorem ObservedHistory.hUVC_of_selection_Cg_sepRho_T_P6SD {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
     (hC2 : 0 ≤ C2')
     {κ Aκ : ℝ} (Kh : ℕ → ObservedHistory.{u}) (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
@@ -815,7 +783,7 @@ theorem ObservedHistory.hUVC_of_selection_Cg_sepRho_T_P6SD {eps C1' C2' : ℝ} {
     (hTnK : ∀ n, (Tn n : ℝ) ≤ tK n)
     (hT₀ : ∀ B : ℝ, ∀ᶠ n in atTop, T₀ n ≤ (σ n : ℝ) - B / R n)
     {rX : ℝ} (hrX : 0 < rX)
-    (hsmall : ∀ n, GC.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) rX)
+    (hsmall : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) rX)
     (hclock : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - rX ^ 2)
     (aP : ℕ → ℝ) (haP : ∀ n, 0 ≤ aP n)
     (hpin : ∀ n (s : Icc (0 : ℝ) (Kh n).horizon) (x : ((Kh n).stageAt s).Carrier),
@@ -1034,7 +1002,7 @@ theorem ObservedHistory.hUVC_of_selection_Cg_sepRho_T_P6SD {eps C1' C2' : ℝ} {
     have hvK : v ≤ tK n := hvσ.trans ((show (σ n : ℝ) ≤ Tn n from hsT n).trans (hTnK n))
     by_cases hA : max ((n : ℝ) + 1) (Q n) <
         ((K n).toHistory.event i).incoming.flow.scalar v' (Btr.point i.castSucc hf hij.le)
-    · -- (A) 天花板以上：先验供给逐点
+    ·
       exact hslabQ i _ v' ⟨hv'.1, lt_min hv'.2 (hv'v.trans_le hvK)⟩ hA
     push Not at hA
     let vJ : Icc (0 : ℝ) (K n).toHistory.horizon := ⟨v, h0v, hvσ.trans (σ n).2.2⟩
@@ -1062,7 +1030,7 @@ theorem ObservedHistory.hUVC_of_selection_Cg_sepRho_T_P6SD {eps C1' C2' : ℝ} {
     let Btrp := (K n).prefixTraceOfHistory_P6SD j'.castSucc (first := fp) Btr
     by_cases hB : 2 * max ((n : ℝ) + 1) (Q n) <
         ((K n).toHistory.event j').incoming.flow.scalar v z
-    · -- (B) 不可能：trace 下界（clipped reciprocal）
+    ·
       exfalso
       have hRz : (v - v') * ((K n).toHistory.event j').incoming.flow.scalar v z ≤
           1 / (2 * max (Ctime' : ℝ) 1) :=
@@ -1079,7 +1047,6 @@ theorem ObservedHistory.hUVC_of_selection_Cg_sepRho_T_P6SD {eps C1' C2' : ℝ} {
         hv'.1 hv'.2 hvIJ hB htime
       exact absurd hgt (not_lt.mpr hA)
     push Not at hB
-    -- (C) 天花板以下：CXJD stay 以 (v, w, L/2) 重新锚定 + hgood
     obtain ⟨Qb, hQbdef⟩ : ∃ Qb : ℝ, Qb = max (max
         (((K n).toHistory.event j').incoming.flow.scalar v z / R n) Cg) 1 := ⟨_, rfl⟩
     obtain ⟨Tt, hTdef⟩ : ∃ Tt : ℝ, Tt = 1 / (2 * max (Ctime' : ℝ) 1) / Qb := ⟨_, rfl⟩
@@ -1180,4 +1147,4 @@ theorem ObservedHistory.hUVC_of_selection_Cg_sepRho_T_P6SD {eps C1' C2' : ℝ} {
       (Btrp.point ip.castSucc hfp (Fin.le_last _)) vI hvIa (hvIJ.trans hvJσ) hv'.1 hv'.2 hLτ
       (fun x hx => (hstay x hx).trans hbud) hRx
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

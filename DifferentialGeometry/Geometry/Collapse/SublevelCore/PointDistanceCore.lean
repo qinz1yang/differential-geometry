@@ -2,21 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.SublevelCore.CommonFieldCore
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.DirectionMargin
 import DifferentialGeometry.Geometry.Metric.Path.RiemannianHopfRinow
 
-/-!
-# LC55 kernel: the smoothed point-distance core is a constant-height normal-flow core
-
-Master207A, A:22905 (LC55), at the normalized scale. Let `ζ` be a selected radial function with
-`|ζ - d_p| < 1/80` and `ζ - d_p` `ε`-Lipschitz, `ε ≤ 1/64`, smooth near the collar
-`{3/4 < d_p < 5/4}`, and let `V` be a field with `|V| ≤ 2` and `g(V, w) ≤ -1/4` against every
-inward unit minimizing direction on that collar (LC54's field after normalization). Let `u` be a
-proper continuous coordinate (the normal-flow fibre radius), smooth with `du(V) > 0` beyond a
-level `T₀` whose sublevel lies in `B(p, 1/2)`. Then `D = {ζ ≤ 1}` is compact,
-`closedBall(p, 1/2) ⊆ int D`, `D ⊆ B(p, 2)`, its frontier lies in `{79/80 < d_p < 81/80}`,
-`dζ(V) ≥ 7/32` on the collar (LC44), and for some `T₁ > T₀` and every `ρ ∈ (T₀, T₁)` one
-compactly supported smooth isotopy carries `D` onto the constant-height core `{u ≤ ρ}` (LC47
-with the common field `V`; the unique crossing of every fibre is inside LC47).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -40,12 +25,6 @@ variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
-/-- **LC55 kernel** (master207A, A:22905, normalized scale). The sublevel `{ζ ≤ 1}` of a selected
-radial function with the LC55 errors `1/80`, `1/64` is a compact core strictly between the closed
-`1/2`-ball and the open `2`-ball, with frontier in `{79/80 < d_p < 81/80}`; the collar field has
-`dζ(V) ≥ 7/32`; and for a proper normal-flow coordinate `u` with `du(V) > 0` beyond a level
-`T₀` inside `B(p, 1/2)` there is `T₁ > T₀` such that for every `ρ ∈ (T₀, T₁)` a compactly supported
-smooth isotopy carries `{ζ ≤ 1}` onto `{u ≤ ρ}`. -/
 theorem point_distance_core_isotopy
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g) (p : M)
     {ζ : M → ℝ} {ε : ℝ≥0} (hε : (ε : ℝ) ≤ 1 / 64)

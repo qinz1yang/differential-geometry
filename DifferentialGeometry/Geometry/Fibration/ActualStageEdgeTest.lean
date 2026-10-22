@@ -1,29 +1,13 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageTargets
 import DifferentialGeometry.Geometry.Fibration.ActualEdgeCloudCoverageApplications
 
-/-!
-# FC27's edge test: EGP07's planes inside `Q₂`, in the stage notation of GAF01/GAF02
-
-Blueprint `master207B.tex`, FC27 (`found:fibration-projected-clouds`, B:1658, the edge case from
-EGP07) in the frozen form of `sheet-C14-GAF2.md` (stage `st = 1`, `k = 1`) with the amendment
-`plane x ≤ Q₂` (needed for GAF02's `P_j = π_{Q_j} ∘ p_j`).
-
-* `fc27_edge_test_GAF3`: on `LocalChartPacketsC14` under EGP07's hypotheses (verbatim,
-  `egp07_coverage`), planes over `S₂ = gafCloud 1` with dimension `gafStageDim 1 = 1`, inside
-  `gafStageQ 1 = Q₂`, with the (CS) test of CFS15 / FC27 at quality `Γ` and radius `Σρ(sel x)`
-  for EVERY selection over `S̃₂ = gafCloudEnlarged 1`, and EGP07's all-preimage rank clauses for
-  the same planes (consumed by GAF02's normal error). The planes are `im DΦ_i(η_i p)` at a core
-  witness `p`; `Φ_i` is `Q₂`-valued (`egp07_coverage`'s model clause), so
-  `range_fderiv_le_range_blockRestrict_GAF3` puts them in `Q₂`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -36,7 +20,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-- The model metrics of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instMetricNC14_GAF3e {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -46,7 +29,6 @@ local instance instMetricNC14_GAF3e {X : Type} [MetricSpace X] [ChartedSpace E3 
       V vs ζ Λz) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instChartedNC14_GAF3e {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -56,7 +38,6 @@ local instance instChartedNC14_GAF3e {X : Type} [MetricSpace X] [ChartedSpace E3
       V vs ζ Λz) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instMetricCC14_GAF3e {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -66,7 +47,6 @@ local instance instMetricCC14_GAF3e {X : Type} [MetricSpace X] [ChartedSpace E3 
       V vs ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- A line through the derivative of a map `ℝ → H` with `‖v‖ ≤ ‖Dφ(a) v‖` has dimension one. -/
 theorem finrank_range_fderiv_eq_one_GAF3 {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
     (φ : ℝ → H) (a : ℝ) (hlow : ∀ v : ℝ, ‖v‖ ≤ ‖fderiv ℝ φ a v‖) :
     Module.finrank ℝ (LinearMap.range (fderiv ℝ φ a : ℝ →ₗ[ℝ] H)) = 1 := by
@@ -80,16 +60,6 @@ theorem finrank_range_fderiv_eq_one_GAF3 {H : Type*} [NormedAddCommGroup H] [Nor
   rw [Module.finrank_self] at h
   exact h
 
-/-- **FC27, the edge test** (stage `1` of GAF01/GAF02; EGP07 with the planes inside `Q₂`). For
-(EP) `Γ ∈ (0,1)`, `0 < Σ < min(Γ/200, Γ³/(100C†))`, `0 < e < min(1/100, ΓΣ/100, Σ/1000)` there are
-EGP07's thresholds such that on every actual `LocalChartPacketsC14` with EGP07's hypotheses there
-are planes `plane x` over `S₂ = gafCloud 1` (`im DΦ_i(η_i p)` at a core witness) with
-(1) `dim plane x = gafStageDim 1` and `plane x ≤ gafStageQ 1 = Q₂`; (2) for ANY selection of
-preimages over `S̃₂ = gafCloudEnlarged 1`, the (CS) test at quality `Γ`, radius `r = Σρ(sel x)`:
-`hausdorffEDist (S̃₂ ∩ B(x, r/Γ)) ((x + plane x) ∩ B(x, r/Γ)) ≤ Γr`; (3) EGP07's all-preimage rank
-clauses for `plane x` at every preimage `q` of `x` in the units of a reference edge centre `i`
-(`D w = ρ(i)⁻¹dπ₂𝓔⁰_q(w)` on `ρ(i)⁻²g`-unit vectors: normal error `< e`, projection `≤ 3C†`, a unit
-vector with projection `≥ 1/2`, and the projection onto `plane x` is onto). -/
 theorem fc27_edge_test_GAF3 {Δ β₂ Γ Sg eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂)
     (hβ₂1 : β₂ < 1 / 1000000) (hΓ : Γ ∈ Ioo (0 : ℝ) 1) (hS : 0 < Sg)
     (hSmin : Sg < min (Γ / 200) (Γ ^ 3 / (100 * egpGraphConst)))
@@ -185,13 +155,6 @@ theorem fc27_edge_test_GAF3 {Δ β₂ Γ Sg eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ :
     intro x hx
     rw [hplane_def]
     exact dite_eq_left hx
-  -- This direct construction follows EGP07's packaged row proof: choose one model per
-  -- edge centre, choose a core witness and a preimage for each cloud point, and take the
-  -- plane to be the derivative range.  The dimension and Q₂ clauses come from injectivity
-  -- and the model's block-restriction clause; the coverage clause is the row's cloud test;
-  -- the rank package is the row's all-preimage clause.  Keeping the chosen witness data
-  -- explicit avoids the large duplicated intermediate conjunction used by the previous
-  -- proof, while the produced plane and every hypothesis remain exactly the same.
   refine ⟨plane, ?_, ?_, ?_⟩
   · intro x hx
     rw [hplane x hx]

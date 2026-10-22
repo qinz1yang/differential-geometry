@@ -2,41 +2,13 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsValue
 import DifferentialGeometry.Geometry.Fibration.RiemannianDerivativeTools
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.ScaledMinimizingDirections
 
-/-!
-# SGP03: binding the original derivative tests and model supports (actual LC87 packets)
-
-Blueprint `master207B.tex`, SGP03 (`lem:fibration-slim-actual-affine-comparison`, B:4483–4600), on
-the actual final family with LFR19's separate slim value tolerance `P : LocalChartPacketsRV … vs`.
-Units: `L = 10⁶Δ`, `ℓ = 10⁵Δ`, `s_j = ρ(j)/ρ(i)`, `D_i = B(i, .95Lρ(i))`, `u_j = sgpRaw P.slim j`,
-`η_j = (P.slim.centre j _).coord`.
-
-* `abs_sub_le_of_form_saturation_SGP2`: FC15's Riesz step for a quadratic form (no inner product
-  space on the tangent space): two covectors of size `≤ 1 + ε`, both `≥ 1 − ε` on one unit vector,
-  differ by at most `(2ε + 12√ε)` times the form norm.
-* `exists_rescaled_minimizing_SGP2`: ONE minimizing initial velocity from `x` to `y` serves every
-  normalization `(R⁻¹d, R⁻²g)` (geodesics are scale invariant, `intrinsicGeodesic_radialScaled_eq`).
-* `SlimCentre.test_phys_SGP2`: LFR19's long derivative test of a slim centre in physical units;
-  `SlimCentre.abs_mvfderiv_le_SGP2`: the `(1 + σs)`-Lipschitz bound as a derivative bound.
-* `sgp03_reference_lift_SGP2`: the lift `y` of `(u_i(x) + 10La, v_i(x))` (pointed distortion).
-* `sgp03_derivative_SGP2`, `sgp03_model_support_SGP2`: the two pointwise clauses at one `x`.
-* `sgp03_row` (SC): for `0 < θ < 1`, `0 < E < θ²/10⁶` there are thresholds `Lc, η₀` such that for
-  EVERY actual RV family with `β 2 = β₂`, `β 1 ≤ η₀`, `Lc ≤ Lmax`, `10⁶ΔΛ < 10⁻⁵` and the (SB)
-  budgets `0 < σs < θ²/10⁶`, `vs < θ/100`: every slim `i` and listed `j ∈ J_i` have ONE sign
-  `a = ±1` with (RA), the derivative bound `|s_j dη_j(w) − a dη_i(w)| ≤ θ√(ρ(i)⁻² g(w, w))` on
-  `D_i ∩ B(j, Lρ(j))`, the model-support enclosure `f(λ_j(η_i)/(s_jℓ)) ≠ 0 ⇒ x ∈ B(j, .91Lρ(j))` on
-  `D_i`, and the values `|s_jη_j − λ_j(η_i)| < θ` on `D_i ∩ B(j, Lρ(j))`, `λ_j(t) = at + s_ju_j(i)`.
-
-Not here: the zero coordinate (SGP03's last paragraph) — it needs SGP02's (R0) and LC67's global
-difference-Lipschitz estimate on the actual zero packets (lane C14-ZERO's rows).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Analysis
 
@@ -51,8 +23,6 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 
 section Kernel
 
-/-- One functional of the saturation step: a covector of size `≤ (1 + ε)` that is `≥ 1 − ε` on a
-unit vector `w` is `≤ 6√ε` on every `B`-orthogonal direction (`ε ≤ 1/2`). -/
 theorem abs_apply_le_of_form_saturation_SGP2 {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
     (B : V →L[ℝ] V →L[ℝ] ℝ) (hsymm : ∀ v w, B v w = B w v) (hpos : ∀ v, 0 ≤ B v v)
     (f : V →L[ℝ] ℝ) {ε : ℝ} (hε : 0 ≤ ε) (hε1 : ε ≤ 1 / 2)
@@ -62,7 +32,6 @@ theorem abs_apply_le_of_form_saturation_SGP2 {V : Type*} [NormedAddCommGroup V] 
   set c := f u with hc
   set n2 := B u u with hn2
   have hn2pos : 0 ≤ n2 := hpos u
-  -- the test vector `w + k c u`
   have key : ∀ k : ℝ, 0 < k → (1 - ε + k * c ^ 2) ^ 2 ≤ (1 + ε) ^ 2 * (1 + k ^ 2 * c ^ 2 * n2) := by
     intro k hk
     have hB : B (w + (k * c) • u) (w + (k * c) • u) = 1 + k ^ 2 * c ^ 2 * n2 := by
@@ -85,7 +54,7 @@ theorem abs_apply_le_of_form_saturation_SGP2 {V : Type*} [NormedAddCommGroup V] 
       _ = (1 + ε) ^ 2 * (1 + k ^ 2 * c ^ 2 * n2) := by rw [mul_pow, hs]
   have hsq : c ^ 2 ≤ 36 * ε * n2 := by
     rcases hn2pos.eq_or_lt with h0 | hpos'
-    · -- `B u u = 0`: then `k c² ≤ 2ε` for every `k > 0`, so `c = 0`
+    ·
       rw [← h0]
       by_contra hne
       have hc2 : 0 < c ^ 2 := by simpa using not_le.mp hne
@@ -101,7 +70,6 @@ theorem abs_apply_le_of_form_saturation_SGP2 {V : Type*} [NormedAddCommGroup V] 
       have h := key k hkpos
       have hkn : (1 + ε) ^ 2 * k * n2 = 1 - ε := by
         rw [hk]; field_simp
-      -- `(1 − ε) k c² ≤ 4ε`
       have h3 : (1 - ε) * k * c ^ 2 ≤ 4 * ε := by
         have e1 : (1 + ε) ^ 2 * (1 + k ^ 2 * c ^ 2 * n2) =
             (1 + ε) ^ 2 + ((1 + ε) ^ 2 * k * n2) * (k * c ^ 2) := by ring
@@ -120,9 +88,6 @@ theorem abs_apply_le_of_form_saturation_SGP2 {V : Type*} [NormedAddCommGroup V] 
     rw [show (36 : ℝ) = 6 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]
   linarith
 
-/-- **The saturation step in a quadratic form** (FC15's Riesz calculation without an inner product
-space): two covectors of size `≤ (1 + ε)` for the form `B`, both `≥ 1 − ε` on one `B`-unit vector,
-differ by at most `(2ε + 12√ε)√(B z z)` at every `z` (`0 ≤ ε ≤ 1/2`). -/
 theorem abs_sub_le_of_form_saturation_SGP2 {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
     (B : V →L[ℝ] V →L[ℝ] ℝ) (hsymm : ∀ v w, B v w = B w v) (hpos : ∀ v, 0 ≤ B v v)
     (f h : V →L[ℝ] ℝ) {ε : ℝ} (hε : 0 ≤ ε) (hε1 : ε ≤ 1 / 2)
@@ -177,10 +142,6 @@ section Geodesic
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X]
 
-/-- **One minimizing segment for every normalization.** Between two points of a closed manifold
-with an aligned metric there is an initial velocity `v` (`g(v, v) = d(x, y)²`) whose intrinsic
-geodesic reaches `y` at time `t` with velocity `c v` whenever `c t = 1`, for EVERY normalization
-`(R⁻¹d, R⁻²g)` (constant scaling does not change the geodesics). -/
 theorem exists_rescaled_minimizing_SGP2 (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
     (hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)) (x y : X) :
     ∃ v : TangentSpace 𝓘(ℝ, E3) x, g.inner x v v = dist x y ^ 2 ∧
@@ -232,14 +193,12 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Δ σs : ℝ} {K : ℕ}
 
-/-- `|A − U| < σ r` from the normalized form `|r⁻¹A − U/r| < σ`. -/
 theorem abs_sub_lt_of_normalized_SGP2 {A U r σ : ℝ} (hr : 0 < r) (h : |r⁻¹ * A - U / r| < σ) :
     |A - U| < σ * r := by
   have he : r⁻¹ * A - U / r = (A - U) / r := by field_simp
   rw [he, abs_div, abs_of_pos hr, div_lt_iff₀ hr] at h
   exact h
 
-/-- The slim coordinate is `(1 + σs)ρ(j)⁻¹`-Lipschitz for the physical distance. -/
 theorem SlimCentre.abs_coord_sub_le_SGP2 {β₁ : ℝ} {j : X}
     (S : SlimCentre X g hmetric ρ hρ β₁ Δ σs K j) (hσs : 0 ≤ σs) (y z : X) :
     |S.coord y - S.coord z| ≤ (1 + σs) * (ρ j)⁻¹ * dist y z := by
@@ -262,8 +221,6 @@ theorem SlimCentre.abs_coord_sub_le_SGP2 {β₁ : ℝ} {j : X}
   rw [hK, Real.dist_eq] at h
   exact h
 
-/-- The derivative of the slim coordinate is bounded by `(1 + σs)√(ρ(j)⁻² g)` on
-`B(j, 10⁶Δρ(j))`. -/
 theorem SlimCentre.abs_mvfderiv_le_SGP2 {β₁ : ℝ} {j : X}
     (S : SlimCentre X g hmetric ρ hρ β₁ Δ σs K j) (hσs : 0 ≤ σs) {x : X}
     (hx : x ∈ ball j (10 ^ 6 * Δ * ρ j)) (z : TangentSpace 𝓘(ℝ, E3) x) :
@@ -274,10 +231,6 @@ theorem SlimCentre.abs_mvfderiv_le_SGP2 {β₁ : ℝ} {j : X}
   exact abs_mvfderiv_le_of_lipschitzOn_riem g hmetric isOpen_ball hx hdiff
     (fun y _ z _ => S.abs_coord_sub_le_SGP2 hσs y z) z
 
-/-- **The original long derivative test of a slim centre, in physical form.** For `x ∈ B(j, Lρ(j))`,
-`y ∈ B(j, (L/σs)ρ(j))` with `d(x, y) > Lρ(j)` and a minimizing initial velocity `v` from `x` to `y`
-(for the normalization at `j`, as produced by `exists_rescaled_minimizing_SGP2`):
-`|dη_j(v) − (u_j(y) − u_j(x))| < σs ρ(j)⁻¹ d(x, y)`. -/
 theorem SlimCentre.test_phys_SGP2 {β₁ : ℝ} {j : X} (S : SlimCentre X g hmetric ρ hρ β₁ Δ σs K j)
     {x y : X} (hx : x ∈ ball j (10 ^ 6 * Δ * ρ j)) (hy : y ∈ ball j (10 ^ 6 * Δ / σs * ρ j))
     (hxy : 10 ^ 6 * Δ * ρ j < dist x y) {v : TangentSpace 𝓘(ℝ, E3) x}
@@ -344,11 +297,8 @@ theorem SlimCentre.test_phys_SGP2 {β₁ : ℝ} {j : X} (S : SlimCentre X g hmet
 
 end Centre
 
-
 section Arithmetic
 
-/-- The ratio estimate of SGP03: for `D < r < D + 4δ` and `0 ≤ c ≤ 2E`,
-`(D + δ − c)/r ≥ 1 − (3δ + 2E)/D`. -/
 theorem sgp03_ratio_SGP2 {D r δ E c : ℝ} (hD : 0 < D) (hr1 : D < r) (hr2 : r < D + 4 * δ)
     (hc0 : 0 ≤ c) (hc : c ≤ 2 * E) : 1 - (3 * δ + 2 * E) / D ≤ (D + δ - c) / r := by
   have hr : 0 < r := hD.trans hr1
@@ -363,7 +313,6 @@ theorem sgp03_ratio_SGP2 {D r δ E c : ℝ} (hD : 0 < D) (hr1 : D < r) (hr2 : r 
   rw [e1]
   linarith
 
-/-- SGP03, reference chart: `a dη_i(w) ≥ 1 − ε` on the normalized unit vector `w = r⁻¹ v`. -/
 theorem sgp03_lower_i_SGP2 {A U a r σ δ E D : ℝ} (ha : a = 1 ∨ a = -1) (hD : 0 < D)
     (hr1 : D < r) (hr2 : r < D + 4 * δ) (hE : 0 ≤ E) (hT : |A - U| < σ * r)
     (hV : D + δ < a * U) : 1 - (σ + (3 * δ + 2 * E) / D) ≤ a * (r⁻¹ * A) := by
@@ -384,7 +333,6 @@ theorem sgp03_lower_i_SGP2 {A U a r σ δ E D : ℝ} (ha : a = 1 ∨ a = -1) (hD
   have he2 : (a * A + σ * r) / r = a * (r⁻¹ * A) + σ := by field_simp
   linarith
 
-/-- SGP03, listed chart: `s_j dη_j(w) ≥ 1 − ε` on the same vector, through the raw alignment. -/
 theorem sgp03_lower_j_SGP2 {A U W s r σ δ E D : ℝ} (hs : 0 < s) (hD : 0 < D) (hr1 : D < r)
     (hr2 : r < D + 4 * δ) (hT : |A - U| < σ * (r / s)) (hRA : |s * U - W| < 2 * E)
     (hV : D + δ < W) : 1 - (σ + (3 * δ + 2 * E) / D) ≤ s * (r⁻¹ * A) := by
@@ -402,8 +350,6 @@ theorem sgp03_lower_j_SGP2 {A U W s r σ δ E D : ℝ} (hs : 0 < s) (hD : 0 < D)
   have he2 : (s * A + σ * r) / r = s * (r⁻¹ * A) + σ := by field_simp
   linarith
 
-/-- SGP03's budget (SB): `ε = σ + (3δ + 2E)/(10L − 2δ)` is at most `1/2` and
-`2ε + 12√ε ≤ θ`. -/
 theorem sgp03_budget_SGP2 {σ δ E L θ : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hσ0 : 0 ≤ σ)
     (hσ : σ < θ ^ 2 / 10 ^ 6) (hδ0 : 0 ≤ δ) (hδ : δ < θ ^ 2 / 10 ^ 6) (hE0 : 0 ≤ E)
     (hE : E < θ ^ 2 / 10 ^ 6) (hL : 1000000 ≤ L) :
@@ -422,13 +368,10 @@ theorem sgp03_budget_SGP2 {σ δ E L θ : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (h
     nlinarith
   refine ⟨by linarith, by linarith, by nlinarith, by nlinarith⟩
 
-/-- Ball comparison: `k L ρ ≤ k' L ρ` for `k ≤ k'`, `L, ρ ≥ 0`. -/
 theorem mul_mul_le_mul_mul_SGP2 {k k' L ρ : ℝ} (hk : k ≤ k') (hL : 0 ≤ L) (hρ : 0 ≤ ρ) :
     k * L * ρ ≤ k' * L * ρ :=
   mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hk hL) hρ
 
-/-- The tested ball of a chart of scale ratio `≤ 1.01` is passed: `Lρ_j < ρ_i r` for
-`r > 10L − 2δ`. -/
 theorem sgp03_num_far_SGP2 {L ρi ρj r δ : ℝ} (hL : 1000000 ≤ L) (hδ1 : δ < 1) (hri : 0 < ρi)
     (hji : ρj ≤ 101 / 100 * ρi) (hr1 : 10 * L - 2 * δ < r) : L * ρj < ρi * r := by
   have h1 : L * ρj ≤ L * (101 / 100 * ρi) := mul_le_mul_of_nonneg_left hji (by linarith)
@@ -437,13 +380,11 @@ theorem sgp03_num_far_SGP2 {L ρi ρj r δ : ℝ} (hL : 1000000 ≤ L) (hδ1 : �
     nlinarith
   linarith
 
-/-- The outer tested radius: `k L ≤ L/σ` for `σ k ≤ 1`. -/
 theorem sgp03_num_outer_SGP2 {L σ k : ℝ} (hL : 0 ≤ L) (hσ : 0 < σ) (hσk : σ * k ≤ 1) :
     k * L ≤ L / σ := by
   rw [le_div_iff₀ hσ]
   nlinarith
 
-/-- The lift stays within `24Lρ_j` of `j`. -/
 theorem sgp03_num_lift_SGP2 {L ρi ρj a b : ℝ} (hL : 0 < L) (hri : 0 < ρi)
     (hij : ρi < 100 / 99 * ρj) (ha : a < 21 * L * ρi) (hb : b < 2 * L * ρi) :
     a + b < 24 * L * ρj := by
@@ -454,7 +395,6 @@ end Arithmetic
 
 section Reference
 
-/-- Points of `A × Z` with the same second component are as far apart as their first ones. -/
 theorem dist_toLp_same_snd_SGP2 {α β : Type*} [PseudoMetricSpace α] [PseudoMetricSpace β]
     (u v : α) (y : β) :
     dist (WithLp.toLp 2 (u, y)) (WithLp.toLp 2 (v, y)) = dist u v := by
@@ -468,7 +408,6 @@ theorem dist_toLp_same_snd_SGP2 {α β : Type*} [PseudoMetricSpace α] [PseudoMe
     ← Real.rpow_mul dist_nonneg]
   norm_num
 
-/-- The `L²` product distance is at most the sum of the component distances. -/
 theorem dist_le_fst_add_snd_SGP2 {α β : Type*} [PseudoMetricSpace α] [PseudoMetricSpace β]
     (x y : WithLp 2 (α × β)) : dist x y ≤ dist x.fst y.fst + dist x.snd y.snd := by
   rw [WithLp.prod_dist_eq_add (by norm_num)]
@@ -484,9 +423,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
 
-/-- **The reference lift of SGP03.** For `x ∈ D_i` and a sign `a`, a lift `y ∈ B(i, 21Lρ(i))` of
-`(u_i(x) + 10La, v_i(x))` (error `< δ`) has `|ρ(i)⁻¹d(x, y) − 10L| < 2δ` and
-`a(u_i(y) − u_i(x)) > 10L − δ`. -/
 theorem sgp03_reference_lift_SGP2 (S : SlimFamily X g hmetric ρ hρ β Δ σs K) {δ : ℝ}
     (hΔ : 1 ≤ Δ) (hδ1 : δ < 1) (hβ : β 1 ≤ min (1 / (1000 * (1000000 * Δ))) (δ / 100)) {i : X}
     (hi : i ∈ S.centres) {x : X} (hx : x ∈ ball i (95 / 100 * (1000000 * Δ) * ρ i)) {a : ℝ}
@@ -564,10 +500,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
 
-/-- **SGP03 (SC), derivatives, at one point.** Under (SB) and SGP02's alignment `a` of a listed
-chart `j`, at `x ∈ D_i ∩ B(j, Lρ(j))`: `|s_j dη_j(w) − a dη_i(w)| ≤ θ√(ρ(i)⁻² g(w, w))` (the common
-reference-axis test toward the lift `y`, the two original long tests along ONE minimizing segment,
-and the saturation step). -/
 theorem sgp03_derivative_SGP2 (S : SlimFamily X g hmetric ρ hρ β Δ σs K) {θ E δ : ℝ}
     (hΔ : 1 ≤ Δ) (hθ : 0 < θ) (hθ1 : θ < 1) (hE : 0 ≤ E) (hEθ : E < θ ^ 2 / 10 ^ 6)
     (hδ : 0 < δ) (hδθ : δ < θ ^ 2 / 10 ^ 6) (hσs : 0 < σs) (hσθ : σs < θ ^ 2 / 10 ^ 6)
@@ -604,7 +536,6 @@ theorem sgp03_derivative_SGP2 (S : SlimFamily X g hmetric ρ hρ β Δ σs K) {�
   have hD : 0 < 10 * (1000000 * Δ) - 2 * δ := by linarith only [hΔ, hδ1]
   have hrpos : 0 < r := hD.trans hr1
   have hdeq : d = ρ i * r := by rw [hr]; field_simp [hri.ne']
-  -- the two original long tests along ONE minimizing segment
   have hL6 : (1000000 : ℝ) ≤ 1000000 * Δ := by linarith only [hΔ]
   have hxLi : x ∈ ball i (10 ^ 6 * Δ * ρ i) := by
     rw [h106]
@@ -637,7 +568,6 @@ theorem sgp03_derivative_SGP2 (S : SlimFamily X g hmetric ρ hρ β Δ σs K) {�
     rw [hr]
     field_simp [hri.ne', hrj.ne']
   rw [hrj'] at Tj
-  -- (RA) at `x` and `y`: the raw increments agree up to `2E`
   have hRx := hRA x (ball_subset_ball
     (mul_mul_le_mul_mul_SGP2 (k := 95 / 100) (k' := 30) (by norm_num) hLpos.le hri.le) hxi)
   have hRy := hRA y (ball_subset_ball
@@ -658,7 +588,6 @@ theorem sgp03_derivative_SGP2 (S : SlimFamily X g hmetric ρ hρ β Δ σs K) {�
           |ρ j / ρ i * ujx - a * uix - ρ j / ρ i * c| := abs_sub _ _
       _ < E + E := add_lt_add hRy hRx
       _ = 2 * E := by ring
-  -- the saturation step in the normalized form `ρ(i)⁻² g` at `x`
   obtain ⟨ε, hεdef, hε0, hσε, hε1, hεθ⟩ : ∃ ε : ℝ,
       ε = σs + (3 * δ + 2 * E) / (10 * (1000000 * Δ) - 2 * δ) ∧ 0 ≤ ε ∧ σs ≤ ε ∧ ε ≤ 1 / 2 ∧
         2 * ε + 12 * Real.sqrt ε ≤ θ :=
@@ -732,9 +661,6 @@ theorem sgp03_derivative_SGP2 (S : SlimFamily X g hmetric ρ hρ β Δ σs K) {�
       (2 * ε + 12 * Real.sqrt ε) * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w) := key
   exact key'.trans (mul_le_mul_of_nonneg_right hεθ (Real.sqrt_nonneg _))
 
-/-- **SGP03, model support, at one point.** If the model cutoff `f(λ_j(η_i(x))/(s_jℓ))` is nonzero
-at `x ∈ D_i`, then `x ∈ B(j, .91Lρ(j))` (SGP02's raw alignment, the reference value tolerance and
-the pointed distortion of the `j` splitting; no `j` coordinate is used). -/
 theorem sgp03_model_support_SGP2 (S : SlimFamily X g hmetric ρ hρ β Δ σs K) {δ E vs : ℝ}
     (hΔ : 1 ≤ Δ) (hδ1 : δ < 1) (hβ : β 1 ≤ min (1 / (1000 * (1000000 * Δ))) (δ / 100))
     {i j : X} (hi : i ∈ S.centres) (hj : j ∈ S.centres) (hs1 : 99 / 100 < ρ j / ρ i)
@@ -755,7 +681,6 @@ theorem sgp03_model_support_SGP2 (S : SlimFamily X g hmetric ρ hρ β Δ σs K)
     rw [lt_div_iff₀ hri] at hs1
     linarith
   have haabs : |a| = 1 := by rcases ha with rfl | rfl <;> norm_num
-  -- the profile is supported in `(-8.9, 8.9)`
   set t := (a * (S.centre i hi).coord x + ρ j / ρ i * sgpRaw S j i) /
     (ρ j / ρ i * (100000 * Δ)) with ht
   have htl : -(89 / 10) < t := by
@@ -773,7 +698,6 @@ theorem sgp03_model_support_SGP2 (S : SlimFamily X g hmetric ρ hρ β Δ σs K)
     constructor <;> linarith
   have hRx := hRA x (ball_subset_ball (by nlinarith) hxi)
   have hvx := hval x (ball_subset_ball (by nlinarith) hxi)
-  -- `|u_j(x)| < 8.9ℓ + 1`
   have huj : |sgpRaw S j x| < 89 / 10 * (100000 * Δ) + 1 := by
     have he : ρ j / ρ i * sgpRaw S j x =
         (a * (S.centre i hi).coord x + ρ j / ρ i * sgpRaw S j i) +
@@ -802,7 +726,6 @@ theorem sgp03_model_support_SGP2 (S : SlimFamily X g hmetric ρ hρ β Δ σs K)
       _ < (89 / 10 * (ρ j / ρ i * (100000 * Δ)) + vs + E) / (ρ j / ρ i) :=
           div_lt_div_of_pos_right hb hsj
       _ < _ := hq
-  -- the pointed distortion of the `j` splitting
   obtain ⟨-, hdist, -⟩ := sgp02_reference_tests S hΔ hβ hj
   let iZ := (S.centre j hj).instZ
   set F := sgpSplitMap (S.centre j hj) with hF
@@ -840,13 +763,6 @@ end Clauses
 
 section Row
 
-/-- **SGP03 (SC) on the actual final family with LFR19's tolerance.** For `Δ ≥ 1`, the exclusion
-quality `β₂`, `0 < θ < 1` and `0 < E < θ²/10⁶` there are a curvature radius `Lc` and a raw quality
-`η₀` such that for EVERY actual `P : LocalChartPacketsRV … vs` with `β 2 = β₂`, `β 1 ≤ η₀`,
-`Lc ≤ Lmax`, `10⁶ΔΛ < 10⁻⁵` and the (SB) budgets `0 < σs < θ²/10⁶`, `vs < θ/100`: every slim
-centre `i` and listed `j ∈ J_i` have ONE sign `a = ±1` with SGP02's (RA), the derivative bound on
-`D_i ∩ B(j, Lρ(j))` (norm of `ρ(i)⁻² g`), the model-support enclosure on `D_i`, and the value bound
-`|s_jη_j − λ_j(η_i)| < θ` on `D_i ∩ B(j, Lρ(j))`. -/
 theorem sgp03_row {Δ β₂ θ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1) (hθ : 0 < θ)
     (hθ1 : θ < 1) (hE : 0 < E) (hEθ : E < θ ^ 2 / 10 ^ 6) :
     ∃ Lc η₀ : ℝ, 0 < Lc ∧ 0 < η₀ ∧
@@ -917,40 +833,6 @@ theorem sgp03_row {Δ β₂ θ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (h
           (by norm_num) (by positivity) hri.le
         linarith) hxi))
     exact h.trans (slim_value_comparison hs2 hvs0 hvθ hEθ')
-
-/-- SGP03 with the blueprint's (SB) budget for `σs` verbatim, `0 < σs < min(1/100, θ²/10⁶,
-1/(100L))`, and `0 < vs` (the parts `1/100`, `1/(100L)` and `0 < vs` are not needed). -/
-example {Δ β₂ θ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1) (hθ : 0 < θ) (hθ1 : θ < 1)
-    (hE : 0 < E) (hEθ : E < θ ^ 2 / 10 ^ 6) :
-    ∃ Lc η₀ : ℝ, 0 < Lc ∧ 0 < η₀ ∧
-      ∀ (X : Type) [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
-        [CompactSpace X] (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
-        (hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b))
-        (ρ : X → ℝ) (hρ : ∀ p, 0 < ρ p) (Λ : ℝ) (β : ℕ → ℝ) (σs : ℝ) (K : ℕ)
-        (σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs : ℝ)
-        (P : LocalChartPacketsRV X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr
-          e T V vs),
-        β 2 = β₂ → β 1 ≤ η₀ → Lc ≤ Lmax → 0 ≤ Λ → 1000000 * Δ * Λ < 1 / 100000 →
-        0 < σs → σs < min (1 / 100) (min (θ ^ 2 / 10 ^ 6) (1 / (100 * (1000000 * Δ)))) →
-        0 < vs → vs < θ / 100 →
-        ∀ i (hi : i ∈ P.slim.centres), ∀ j (hj : j ∈ sgpSlimList P.slim i), ∃ a : ℝ,
-          (a = 1 ∨ a = -1) ∧
-          (∀ x ∈ ball i (95 / 100 * (1000000 * Δ) * ρ i), x ∈ ball j (1000000 * Δ * ρ j) →
-            ∀ w : TangentSpace 𝓘(ℝ, E3) x,
-              |ρ j / ρ i * mvfderiv 𝓘(ℝ, E3) (P.slim.centre j hj.1).coord x w -
-                a * mvfderiv 𝓘(ℝ, E3) (P.slim.centre i hi).coord x w| ≤
-                θ * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w)) ∧
-          ∀ x ∈ ball i (95 / 100 * (1000000 * Δ) * ρ i), x ∈ ball j (1000000 * Δ * ρ j) →
-            |ρ j / ρ i * (P.slim.centre j hj.1).coord x -
-              (a * (P.slim.centre i hi).coord x + ρ j / ρ i * sgpRaw P.slim j i)| < θ := by
-  obtain ⟨Lc, η₀, hLc, hη₀, h⟩ := sgp03_row hΔ hβ₂ hβ₂1 hθ hθ1 hE hEθ
-  refine ⟨Lc, η₀, hLc, hη₀, ?_⟩
-  intro X _ _ _ _ g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs P hβ2
-    hβ1 hLmax hΛ hLΛ hσs hσθ _ hvθ i hi j hj
-  obtain ⟨a, ha, -, hD, -, hV⟩ := h X g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr
-    e T V vs P hβ2 hβ1 hLmax hΛ hLΛ hσs
-    (hσθ.trans_le ((min_le_right _ _).trans (min_le_left _ _))) hvθ i hi j hj
-  exact ⟨a, ha, hD, hV⟩
 
 end Row
 

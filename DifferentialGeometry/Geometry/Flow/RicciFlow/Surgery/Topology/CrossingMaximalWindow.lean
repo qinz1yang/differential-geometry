@@ -11,10 +11,10 @@ open Set Filter
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 universe u
 
@@ -523,4 +523,4 @@ theorem exists_uniform_scalar_bound_of_local_flow_limit_on_window
   exact exists_uniform_scalar_bound_on_openClosed_window_of_neck_alternatives.{u}.choose_spec.2
     hT G hGsol hG0 hcomplete hcone ⟨κ', hκ', hnc⟩ h2α hW4 hder4 hRP
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

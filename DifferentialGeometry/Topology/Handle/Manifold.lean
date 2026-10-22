@@ -526,7 +526,6 @@ theorem closedCellCons_split (n : ℕ) (x : EuclideanSpace ℝ (Fin (n + 1))) :
     rw [closedCellCons_apply_succ]
     rfl
 
-
 noncomputable def closedCellBoundaryChartValue (n : ℕ) (e : Fin (n + 1) ≃ Fin (n + 1))
     (x : ClosedCell (n + 1)) : EuclideanHalfSpace (n + 1) :=
   ⟨closedCellCons n (1 - ‖x.1‖ ^ 2) (closedCellTail n (closedCellPermute e x.1)), by
@@ -837,8 +836,6 @@ noncomputable def closedCellBoundaryChart (n : ℕ) (i : Fin (n + 1)) (σ : Bool
     simpa only [Set.preimage_ofPred_eq] using!
       ((isOpen_Iio (a := (1 : ℝ))).preimage hcont1).inter
         ((isOpen_Ioi (a := (0 : ℝ))).preimage hcont2)
-
-
 
 theorem closedCellSign_mul_pos {a : ℝ} (ha : a ≠ 0) :
     0 < (if 0 < a then (1 : ℝ) else -1) * a := by

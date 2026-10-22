@@ -5,7 +5,7 @@ import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Set MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
@@ -211,4 +211,4 @@ theorem lRegularizedAction_eq_integral_of_parabolic_localPullMetric
 
 end LocalPullback
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

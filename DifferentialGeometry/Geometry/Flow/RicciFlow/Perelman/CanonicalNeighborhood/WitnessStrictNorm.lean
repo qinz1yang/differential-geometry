@@ -1,13 +1,12 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WitnessMovingNorm
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WitnessModelRecenter
 
-
 set_option autoImplicit false
 noncomputable section
 open Bundle Manifold Filter Set
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Tensor.Coordinates
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
@@ -64,7 +63,6 @@ private theorem scaled_closedBall_mem_of_limit (g : SmoothRiemannianMetric I M)
   rw [riemannianEDistOf_self, zero_add] at hle
   rw [scaled_closedBall_eq]
   exact hle
-
 
 theorem eventually_strict_weighted_error_norm_on_scaled_ball
     (g : ℝ → SmoothRiemannianMetric I M)
@@ -152,6 +150,6 @@ theorem eventually_strict_weighted_error_norm_on_scaled_ball
   have hge := ge_of_tendsto hnorm (Filter.Eventually.of_forall (fun n => hbadnorm (phi n)))
   exact (not_le_of_gt (hstrict w.1 hw.1 w.2 hwball)) hge
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 end

@@ -1,14 +1,5 @@
 import DifferentialGeometry.Geometry.MinimalSurface.ExteriorDiskReparametrization
 
-/-!
-# S-A08-ATTAIN G1 (零件 1)：由 smooth 单调 lift 造 closed-disk 的 diffeomorphism
-
-`Circle.exists_diffeomorph_extension` 需要先有 circle 的 `Diffeomorph`（要 inverse 的光滑性）。
-这里直接从 `ψ : ℝ → ℝ` 的 lift 数据（`ContDiff`、`ψ' ≠ 0`、单调且 `ψ (t+1) = ψ t ± 1`）
-造 `Φ : ℂ ≃ₘ[ℝ] ℂ`，使 `Φ (exp (2π i t)) = exp (2π i ψ t)` 且 `Φ` 保持 closed ball。
-不需要 inverse function theorem：之后用 `Φ.symm` 即得 `σ⁻¹` 在边界上的延拓。
--/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -17,7 +8,6 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.MinimalSurface
 
-/-- 连续且 `g (x+1) = g x + 1` 的 `g : ℝ → ℝ` 是满射（IVT）。 -/
 theorem surjective_of_periodic_lift_AT {g : ℝ → ℝ} (hc : Continuous g)
     (hp : ∀ x, g (x + 1) = g x + 1) : Function.Surjective g := by
   have hper : Function.Periodic (fun x => g x - x) 1 := fun x => by
@@ -41,11 +31,9 @@ theorem surjective_of_periodic_lift_AT {g : ℝ → ℝ} (hc : Continuous g)
       linarith⟩
   exact mem_range_of_exists_le_of_exists_ge hc h1 h2
 
-/-- `diskBoundary θ` 的模长为 1。 -/
 theorem norm_diskBoundary_AT (θ : loopCircle) : ‖(diskBoundary θ : ℂ)‖ = 1 :=
   Circle.norm_coe (AddCircle.toCircle θ)
 
-/-- 单位圆上的每个点都是某个 `diskBoundary (s : loopCircle)`。 -/
 theorem exists_diskBoundary_eq_of_norm_eq_one_AT {z : ℂ} (hz : ‖z‖ = 1) :
     ∃ s : ℝ, (diskBoundary (s : loopCircle) : ℂ) = z := by
   let c : Circle := ⟨z, mem_sphere_zero_iff_norm.mpr hz⟩
@@ -57,9 +45,6 @@ theorem exists_diskBoundary_eq_of_norm_eq_one_AT {z : ℂ} (hz : ‖z‖ = 1) :
 
 open DifferentialGeometry.Topology.PeriodicCurve
   (exists_compactly_supported_ambient_isotopy_of_increasing_lift) in
-/-- 增的 smooth lift `g`（`g (x+1) = g x + 1`，`g' > 0`）诱导 `ℂ` 的 diffeomorphism `D`：
-`D (exp (2π i x)) = exp (2π i g x)`，`D` 保持 closed ball。
-证明沿用 `Circle.exists_diffeomorph_extension`，但从 lift 出发而不经 circle diffeomorphism。 -/
 theorem exists_disk_diffeomorph_of_increasing_lift_AT {g : ℝ → ℝ} (hg : ContDiff ℝ ∞ g)
     (hp : ∀ x, g (x + 1) = g x + 1) (hder : ∀ x, 0 < deriv g x) :
     ∃ D : ℂ ≃ₘ[ℝ] ℂ,
@@ -107,7 +92,6 @@ theorem exists_disk_diffeomorph_of_increasing_lift_AT {g : ℝ → ℝ} (hg : Co
     obtain ⟨s, rfl⟩ := hsurj y
     exact ⟨_, mem_sphere_zero_iff_norm.mpr (norm_diskBoundary_AT _), hbd s⟩
 
-/-- 复共轭把 `diskBoundary s` 变成 `diskBoundary (-s)`。 -/
 theorem conj_diskBoundary_AT (s : ℝ) :
     starRingEnd ℂ (diskBoundary (s : loopCircle) : ℂ) =
       (diskBoundary ((-s : ℝ) : loopCircle) : ℂ) := by
@@ -117,8 +101,6 @@ theorem conj_diskBoundary_AT (s : ℝ) :
   push_cast
   ring
 
-/-- 单调（增或减）的 smooth lift `ψ`，`ψ' ≠ 0`，诱导 `ℂ` 的 diffeomorphism `Φ`：
-`Φ (exp (2π i t)) = exp (2π i ψ t)` 且 `Φ` 保持 closed ball。减的情形用复共轭。 -/
 theorem exists_disk_diffeomorph_of_lift_AT {ψ : ℝ → ℝ} (hψ : ContDiff ℝ ∞ ψ)
     (hder : ∀ t, deriv ψ t ≠ 0)
     (hsign : (Monotone ψ ∧ ∀ t, ψ (t + 1) = ψ t + 1) ∨

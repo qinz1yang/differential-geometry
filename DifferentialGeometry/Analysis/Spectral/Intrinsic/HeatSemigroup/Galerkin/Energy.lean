@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Defs
 import DifferentialGeometry.Analysis.ODE.Gronwall.EnergyHierarchy
+
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
@@ -480,7 +481,6 @@ end Analysis
 end DifferentialGeometry
 
 namespace DifferentialGeometry
-namespace PDE
 namespace RicciFlow
 namespace IntrinsicSpectral
 
@@ -998,5 +998,4 @@ theorem galerkinRiderDiss
 
 end IntrinsicSpectral
 end RicciFlow
-end PDE
 end DifferentialGeometry

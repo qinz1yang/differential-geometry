@@ -44,6 +44,7 @@ import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.MetricPrincipalD
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.TameLipschitz.PathIntegralDeviation
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.TameLipschitz.FirstOrderTermTameEnvelope
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.TameLipschitz.KernelTameEnvelope
+
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Elliptic
@@ -63,7 +64,7 @@ open DifferentialGeometry.TensorMetric (riemannianFiberNormSq riemannianFiberNor
   riemannianFiberNormSq_nonneg)
 
 open LieCorrectionZeroFiberOperators
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.Analysis.Sobolev
+open DifferentialGeometry.RicciFlow DifferentialGeometry.Analysis.Sobolev
     DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
 open DifferentialGeometry.Integral.L2
@@ -87,8 +88,8 @@ open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
   unitModel_basis_expand_two unitModel_eq_ccTensorBilin_local operatorFieldApplication_zero_left_local ccTensor02Symm
   ccTensor02Symm_sub smoothCcTensorBilinForm_ccTensor02Symm iteratedCovGrad_ccTensor02Symm_eq domDomCongrSection
   riemannianFiberNormSq_iteratedCovGrad_domDomCongrSection)
-open DifferentialGeometry.PDE.DeTurck (deTurckVF)
-open DifferentialGeometry.PDE.DeTurck.RicciLinearization
+open DifferentialGeometry.RicciFlow.DeTurck (deTurckVF)
+open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
   (metricPerturbationPathDomain metricPerturbationPathDomain_isOpen Icc_subset_metricPerturbationPathDomain linearizedRicciAt
   ricciTensor_realized_sub_eq_integral_linearizedRicci linearizedRicciAt_eq_deriv_chartSum_on_Ioo
   realizedRicciChartSum
@@ -107,7 +108,7 @@ private local instance instCompleteSpaceE_tame : CompleteSpace E :=
   FiniteDimensional.complete ℝ E
 
 open DifferentialGeometry.Analysis.Spectral.DeTurck (cometricLmodel)
-open DifferentialGeometry.PDE.DeTurck.RicciLinearization
+open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
   (lieDeTurckChartSlope deriv_metricPerturbationPath_chartLieDeTurckComp_eq_chartSlope)
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
   (deTurckLieSecondOrderPrincipalCoeff deTurckLieFirstOrderCoeff deTurckLieCoeffField
@@ -118,7 +119,7 @@ open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
   deTurckLieTraceCoeff deTurckLieTraceCoeff_toSection deTurckLieTraceFib traceHessianFib
   domDomCongrFibPerm_apply domDomCongrFib_apply traceHessianSlotPerm deTurckLieSecondOrderDivSlotPermA
   deTurckLieSecondOrderDivSlotPermAT traceHessianCoeff_toSection)
-open DifferentialGeometry.PDE.DeTurck.RicciLinearization
+open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
   (convexPerturbation convexPerturbation_gFibreOpBound metricPerturbationPath_inner_of_mem)
 
 set_option backward.isDefEq.respectTransparency false in
@@ -310,10 +311,10 @@ private theorem lieCorrectionZero_insertionField_add_baseEndomorphism (g₀ g₁
       lieCorrectionZeroNEndo (I := I) g₀ g₁ g₀ x v = -(deTurckVectorFieldCovariantDerivativeEndomorphism (I := I) g₁ g₀ x v) := by
     intro v
     rw [show lieCorrectionZeroNEndo (I := I) g₀ g₁ g₀ x =
-        PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
-            ((PDE.DeTurck.deTurckVF (I := I) g₁ g₀ : Π b : M, TangentSpace I b) x)
-          - PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
-            ((PDE.DeTurck.deTurckVF (I := I) g₁ g₀ : Π b : M, TangentSpace I b) x)
+        RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
+            ((RicciFlow.DeTurck.deTurckVF (I := I) g₁ g₀ : Π b : M, TangentSpace I b) x)
+          - RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
+            ((RicciFlow.DeTurck.deTurckVF (I := I) g₁ g₀ : Π b : M, TangentSpace I b) x)
           - deTurckVectorFieldCovariantDerivativeEndomorphism (I := I) g₁ g₀ x from rfl]
     rw [sub_apply, sub_apply, sub_self, zero_sub]
   have hN0m : ∀ u : E,
@@ -1529,7 +1530,7 @@ private theorem lieDerivativeCorrectionPlusEndoTerm_l2JetWindow
   have hδs_raw : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ Pc)
       (|1 - s| * δ + |s| * δ) := by
     rw [hPc_def]
-    exact DifferentialGeometry.PDE.DeTurck.RicciLinearization.convexPerturbation_gFibreOpBound_abs
+    exact DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization.convexPerturbation_gFibreOpBound_abs
       (I := I) g₀ T 0 hδ hδZ s
   set δP : ℝ := max (|1 - s| * δ + |s| * δ) 0 with hδP_def
   have hδP_nn : 0 ≤ δP := le_max_right _ _

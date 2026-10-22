@@ -183,7 +183,6 @@ theorem exists_riemannian_ray [NoncompactSpace M]
     ← riemMetric_dist_eq (I := I)]
   exact hisom.dist_eq s t
 
-
 omit [NeZero (Module.finrank ℝ E)] [T2Space (TangentBundle I M)] [ConnectedSpace M] in
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in

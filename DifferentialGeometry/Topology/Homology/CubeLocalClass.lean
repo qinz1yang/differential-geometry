@@ -11,7 +11,7 @@ universe u
 
 namespace DifferentialGeometry.Topology
 
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 def cubeStaircasePoint : Fin 3 → unitInterval := ![⟨3/4, by norm_num⟩,⟨1/2, by norm_num⟩,⟨1/4, by norm_num⟩]
 
@@ -97,7 +97,6 @@ theorem staircaseSimplex_refl_face_ne_cubeStaircasePoint (i : Fin 4)
   change (SimplexDegree.orientedSimplexFace i q).val i = (1 / 4 : ℝ) at hh
   rw [hi] at hh
   norm_num at hh
-
 
 private theorem singularSimplexChain_comp_projection_of_mem {X : Type u} [TopologicalSpace X]
     (n : ℕ) (A : Set X) (σ : C(coordinateSet ℝ (Fin (n + 1)), X))

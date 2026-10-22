@@ -1,32 +1,22 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.L862SeedsKL82_O42
 
-/-!
-# CH12-O42 G1b: KL84.1(c) enlargement from the premises of `kl82_1_O36`
-
-Tower-history form (as `enlarged_rm_tower_O37`), but the seed comes from
-`seeds_from_kl82_O42`, so the curvature constant `B` depends on `w` and `A` only — not on the
-a-priori trace bound `K` (lead ruling (1) of the O42 brief).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
+  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
   DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Riemannian
   DifferentialGeometry.Geometry.Riemannian.VolumeComparison DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.PDE.RicciFlow
-open GC.LongTime
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.LongTime
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- KL84.1(c) on the moving ball `B_v(X(v), 20 A r0)`, `v ∈ [top − c r0², top]`, from the
-premises of `kl82_1_O36` at `(top, x0, r0)` with `τ = τ₀`; `B` is independent of `K`. -/
 theorem enlarged_rm_kl82_O42
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ) (A : ℝ) (hA : 0 < A) {w : ℝ} (hw : 0 < w) :
     ∃ τ₀ c T ρ B : ℝ, 0 < τ₀ ∧ τ₀ ≤ 1 ∧ 0 < c ∧ c ≤ τ₀ ∧ 0 < T ∧ 0 < ρ ∧ 0 < B ∧
       ∀ (s : RegularSlice F.observation) (top : Icc (0 : ℝ) (sliceTowerHistory_CX2 s).horizon),
@@ -99,4 +89,4 @@ theorem enlarged_rm_kl82_O42
   have hnorm : B / (A * r0) ^ 2 = B / A ^ 2 / r0 ^ 2 := by rw [mul_pow, div_mul_eq_div_div]
   exact h.trans_eq hnorm
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

@@ -1,25 +1,17 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SeedsKL84Glue_O12
 
-/-!
-# CH12-O12: KL84.2 ⇒ `hG2` against `[FROZEN v2] CH12-O11` (`kl82_1_O11`)
-
-Same construction as `hG2_of_kl82_O12`, for the v2 KL82.1 signature: volume half
-`w (r0/4)³/10` at radius `r0/4`, separate unscathed / sectional binders, admissible pinching
-input (`hpinchS`, slice form, from `Hp.pinching`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
+  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
   DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Riemannian
   DifferentialGeometry.Geometry.Riemannian.VolumeComparison DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -41,10 +33,8 @@ private theorem hG2_v2_O12_curvature_radius (σ κ R K : ℝ) (hR : R ≠ 0) :
   rw [mul_pow, mul_pow, Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 3)]
   ring
 
-/-- KL84.2 in the exact `hG2` shape of `W2_of_G2_CX2`, from KL82.1 (`hKL82`, frozen
-O9/O12 shape) and KL Lemma 86.2 in traced-family form (`hG2c`, frozen O9/O12 shape). -/
 theorem hG2_of_kl82_v2_O12 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     (_hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
     (hKL82 : ∀ w : ℝ, 0 < w → ∃ τ₀ K₀ : ℝ, 0 < τ₀ ∧ τ₀ ≤ 1 ∧ 0 < K₀ ∧
       ∀ (H : ObservedHistory.{u}) (top : Icc (0 : ℝ) H.horizon) (x0 : (H.stageAt top).Carrier)
@@ -373,4 +363,4 @@ theorem hG2_of_kl82_v2_O12 {P : OrientedThreeStage.{u}} {g : P.Metric}
       have h3 : 0 ≤ (σ * κ * θ * r) ^ 3 := by positivity
       convert mul_le_mul_of_nonneg_right hc₁sd h3 using 1 <;> ring
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

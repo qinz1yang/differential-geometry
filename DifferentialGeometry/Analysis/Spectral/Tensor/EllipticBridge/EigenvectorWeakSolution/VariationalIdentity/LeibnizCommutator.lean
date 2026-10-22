@@ -3,8 +3,8 @@ import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.Differentiate
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.SmoothCoefWeakPartialIBP
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevSpace.IteratedSobolev
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.Density
-open DifferentialGeometry.Geometry.Curvature
 
+open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
@@ -359,7 +359,6 @@ private lemma integrable_triple
     funext y; simp only [hah_def]; ring
   rw [h_reassoc] at full_int
   exact full_int.restrict
-
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem chartBilinear_diff_variational_identity

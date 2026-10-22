@@ -2,8 +2,6 @@ import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskBoundaryAccelera
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskBoundaryMetric
 import DifferentialGeometry.Geometry.Curvature.Curve
 
-
-
 noncomputable section
 
 open Set Function Bundle Manifold DifferentialGeometry InnerProductSpace
@@ -13,9 +11,6 @@ namespace DifferentialGeometry.Geometry
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
-
-
-
 
 theorem diskMapBoundaryCurvature_density
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {U : ℂ → M} {s : Set ℂ}

@@ -5,7 +5,7 @@ noncomputable section
 open MeasureTheory Filter
 open scoped NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 
@@ -252,6 +252,6 @@ theorem lift_small_aff {T c A Z : ℝ} {Y : Type*} [NormedAddCommGroup Y]
     (C2 : ℝ) * (1 + T) + 2 * Real.sqrt (1 + T) * ‖hA1.toLp A1‖ < 1 :=
   lift_aff_arith hc0 hc1 hZ hA hT hTle hC2 (norm_nonneg _) hnorm
 
-end DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 end

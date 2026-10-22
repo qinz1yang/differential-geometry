@@ -10,8 +10,6 @@ open Set Filter Topology
 
 namespace DifferentialGeometry.Topology
 
-/-- On a closed same-value relation, a proper map in the second coordinate
-makes the first projection closed. The full product need not be compact. -/
 theorem isClosed_fst_image_of_isProperMap
     {X Y Z : Type*} [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z]
     {f : X → Z} {g : Y → Z} (hf : Continuous f) (hg : IsProperMap g)
@@ -31,9 +29,6 @@ theorem isClosed_fst_image_of_isProperMap
   rw [heq]
   exact (hmap S hS).preimage (continuous_id.prodMk hf)
 
-/-- Restricting both domain and codomain over a target subset retains
-properness of a continuous map from a compact source. The restricted source
-itself is not asserted to be compact. -/
 private theorem isProperMap_restrictPreimage_of_compact
     {X Y : Type*} [TopologicalSpace X] [CompactSpace X]
     [TopologicalSpace Y] [T2Space Y]
@@ -60,8 +55,6 @@ private theorem isProperMap_restrictPreimage_of_compact
   rw [heq]
   exact (isClosed_singleton.preimage hq).isCompact
 
-/-- The closedness argument used in the compact collision-space supplier
-needs only continuity, local injectivity and a Hausdorff target. -/
 private theorem isClosed_orderedCollisionPairs_of_local_injectivity
     {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] [T2Space Y]
     {q : X → Y} (hq : Continuous q) (hloc : IsLocallyInjective q) :
@@ -84,10 +77,6 @@ private theorem isClosed_orderedCollisionPairs_of_local_injectivity
     intro z hz hbad
     exact hz hbad.2
 
-/-- The actual target restriction of a compact-source map has proper
-same-value projection. Relative analytic closure and local injectivity suffice
-for closedness of the coincident-germ projection on this noncompact source.
-Neither properness nor the projected closedness is an input hypothesis. -/
 theorem proper_and_isClosed_coincidentGerm_projection_restrictPreimage
     {X Y : Type*} [TopologicalSpace X] [CompactSpace X]
     [TopologicalSpace Y] [T2Space Y]

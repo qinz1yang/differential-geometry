@@ -7,7 +7,7 @@ import DifferentialGeometry.Geometry.Metric.Family.Regularity.DifferentialOperat
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 noncomputable section
 
@@ -285,4 +285,4 @@ theorem scalar_curvature_positive_of_nonnegative_initial
 
 end
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

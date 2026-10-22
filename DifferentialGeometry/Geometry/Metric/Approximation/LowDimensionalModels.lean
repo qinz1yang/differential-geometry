@@ -8,7 +8,7 @@ open Set Filter Metric
 open scoped Topology
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 universe u v w
 
@@ -105,4 +105,4 @@ theorem exists_no_higher_rank_splitting_parameter {n k : ℕ} (hn : 1 ≤ n) (hn
   have hkn := (e.euclidean_rank_le_dimH w).trans hdimY
   exact (Nat.not_le.mpr hnk) (by exact_mod_cast hkn)
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

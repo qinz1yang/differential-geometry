@@ -4,30 +4,18 @@ import DifferentialGeometry.Geometry.Metric.Distance.Ball
 
 set_option autoImplicit false
 
-/-!
-# CX-SPINE：原 history 的 traced outer ball 生产任意严格内闭球的 jets
-
-固定 0 <= R < Rwide、theta、K0 后先选择全部阶数的 J；history 与 Q 随后。
-令 delta=(Rwide-R)/4。对内闭球每个 z，真实三角包含将 z 中心的
-2*delta/sqrt(Q) 开球放进原 traced region，原 starting clock 与全部 Rm 界原样保留。
-再调用 A11b at z itself，取 s=delta/sqrt(Q)、tau=theta/delta^2、C0=K0*delta^2。
-This recentering avoids shrinking the outer ball by one half and losing the inner ball.
-不要求 Good、Dt、RegularSlice 或正 stage age；birth/horizon 保留。
--/
-
 noncomputable section
 
 open Set DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- 固定外层 traced ball 在任意严格内层闭球上生产 normalized jets。 -/
 theorem exists_inner_jets_of_traced_region_CXSP
     (R Rwide θ K0 : ℝ) (hR : 0 ≤ R) (hRR : R < Rwide)
     (hθ : 0 < θ) (hK0 : 0 < K0) :
@@ -122,6 +110,6 @@ theorem exists_inner_jets_of_traced_region_CXSP
       rw [pow_add, Real.sq_sqrt hQ.le]
       ring
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime
 
 end

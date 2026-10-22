@@ -9,7 +9,7 @@ open Set MeasureTheory Manifold
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -82,7 +82,7 @@ theorem exists_lRegularizedAction_le_of_compact_ball
     field_simp
   simpa only [heq] using hle
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end
 
@@ -90,7 +90,7 @@ noncomputable section
 open Set Bundle Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff ENNReal
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -131,7 +131,6 @@ theorem exists_lRegularizedAction_le_of_curvature_bound
       (Real.sqrt_le_iff).mpr ⟨hK,hRm _ htime x⟩
     change S.scalar (T-t^2) x ≤ (Module.finrank ℝ E : ℝ)^2 * K
     exact (le_abs_self _).trans (hh.trans (mul_le_mul_of_nonneg_left hn (sq_nonneg _)))
-
 
 theorem exists_lRegularizedAction_le_of_backward_ball
     (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
@@ -208,4 +207,4 @@ theorem exists_lRegularizedAction_le_of_backward_ball
     _ ≤ (Λ+2*C*r^2)*Real.sqrt Emax :=
       mul_le_mul_of_nonneg_left hbE (by positivity)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

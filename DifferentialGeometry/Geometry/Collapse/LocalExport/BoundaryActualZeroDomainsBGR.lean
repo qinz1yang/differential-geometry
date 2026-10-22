@@ -2,23 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryV2bConsumersBG
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroFaceParamConsumerOCX
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroDomainDefiningApplicationsBGR
 
-/-!
-# BCG07 F3 and F5z with `face_param` delivered (S-BCG-ROWS2 G32)
-
-O-CROSS G4 delivers `face_param_OCX` (the standard `S²` / `T²` smooth embedding of every actual zero
-face into `W`, premise `εr < 1/2`) and `actualZeroFace_isConnected_OCX`. With it:
-
-* **`exists_boundaryActualZeroDomains_BGR`** (F3):
-  `Nonempty (BoundaryActualZeroDomains_BIFc C.toChain Bs)` on the enhanced chain — analytic half
-  (G22), placement fields (G14), `face_param` (O-CROSS G4) and `face_saturated` (G25 / G31, from the
-  whole-fibre layer v2b `WF`);
-* **`zeroFace_eq_slimFibre_direct_V2b_BGR`** (F5z): a zero face meeting `X₃` is ONE whole slim
-  fibre, directly from the analytic half (the fibre lies in the face by the zero-block retention
-  `zeroFace_saturated_BGR`), the connectedness of the face and the v2b layer — no `Z`;
-* **`frontier_M₁_image_finite_V2b_BGR`**: `f₃(∂M₁ ∩ X₃)` is finite (F4c + F5 + F5z), BCF01 G1a input
-  (a), with inputs `hεr`, `WF` (v2b), E4's premises only.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -26,8 +9,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -56,11 +39,6 @@ namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-/-- **BCG07 F3: the actual zero domains of `C.E`** on the enhanced chain and a v2b A4 output.
-Premises: `εr < 1/2` (FAMZ), `e ≤ 1/1000` (N76-6, the `zero_cover` field), E4's `r_∂` block and
-`θ < 1/100` (for `face_saturated`). DEVIATION from the frozen v3.1 F3 (which has only `hεr`):
-`WF` and the E4 premises enter through `face_saturated` (the saturation of `M₁` needs the connected
-whole fibres), `e ≤ 1/1000` through `zero_cover`. -/
 theorem exists_boundaryActualZeroDomains_BGR {Bs : BoundaryGaf02BasesV2 C.toChain}
     (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) (hεr : εr < 1 / 2) (he : e ≤ 1 / 1000)
     {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
@@ -76,7 +54,6 @@ theorem exists_boundaryActualZeroDomains_BGR {Bs : BoundaryGaf02BasesV2 C.toChai
            face_param := C.face_param_OCX hεr
            face_saturated := C.face_saturated_actual_V2b_BGR WF Zd hrd hrd4 hrdc hprem hθ }⟩
 
-/-- **BCG07 F5z: a zero face meeting `X₃` is ONE whole slim fibre** (frozen v3.1 F5z), directly. -/
 theorem zeroFace_eq_slimFibre_direct_V2b_BGR {Bs : BoundaryGaf02BasesV2 C.toChain}
     (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) (hεr : εr < 1 / 2) :
     ∀ k : S.ZeroIdx_BAUGC, (C.toChain.actualZeroFace_BIFc k ∩ Bs.source 2).Nonempty →
@@ -121,8 +98,6 @@ theorem zeroFace_eq_slimFibre_direct_V2b_BGR {Bs : BoundaryGaf02BasesV2 C.toChai
       (singleton_subset_iff.mpr hbase) isCompact_singleton)
     ⟨p, hpX, rfl⟩
 
-/-- **`f₃(∂M₁ ∩ X₃)` is finite** (F4c + F5 + F5z; BCF01 G1a input (a)): inputs `hεr`, the v2b layer
-and E4's premises only. -/
 theorem frontier_M₁_image_finite_V2b_BGR {Bs : BoundaryGaf02BasesV2 C.toChain}
     (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) (hεr : εr < 1 / 2) {rd : ℝ} (hrd : 0 < rd)
     (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)

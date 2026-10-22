@@ -6,7 +6,7 @@ noncomputable section
 open Set Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.InitialTerminalRegion
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.InitialTerminalRegion
 
 universe u
 variable {D : OneStepIncoming.{u}} {ε Λ : ℝ} (R : InitialTerminalRegion D ε Λ)
@@ -144,4 +144,4 @@ theorem exists_terminalCorePresentation_of_isEmpty_boundary
       horn_spatial_neck := fun _ e => isEmptyElim e }
   exact ⟨P, rfl, rfl, hcore, fun _ => inferInstance⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.InitialTerminalRegion
+end DifferentialGeometry.RicciFlow.Surgery.Topology.InitialTerminalRegion

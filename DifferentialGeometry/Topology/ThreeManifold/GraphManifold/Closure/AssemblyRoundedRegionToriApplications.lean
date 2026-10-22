@@ -1,40 +1,22 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyRoundedRegionTori
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyRoundedRegionPortShrinkApplications
 
-/-!
-# Consumers of FC42 packet T3
-
-* `CircleRegion.exists_roundedRegion_rawPieces` (consumer of `rawPiece_of_roundedRegionPiece`): the
-  rounded circle region is a finite disjoint union of pieces in the output shape of B1-interior, each
-  a Raw piece in the `hpiece` format of B3 — the rounded-region part of the input of
-  `exists_rawGraphPresentation_of_regularCutData` (packet T4);
-* `CircleRegion.exists_levelTorus_seams_owners` (consumer of the seams and of both owners): with the
-  B1-complement pieces of the closed complement `W \ {rounding ∘ proj < 0}` as the positive-side family
-  (an instance of the parameter family of `exists_positive_halfCollar_lift`), every boundary torus
-  of the rounded region has its pairwise disjoint two-sided collar, ONE positive owner and ONE
-  negative owner, with both half-collar lifts;
-* `DecompositionCertificate.exists_roundedBoundary_seams_shrinkPorts` (consumer of the port shrink,
-  review 42 item 5(a)): for a recorded shrink of the ports, the collars of the boundary tori of the
-  rounded region avoid every shrunk external collar target.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 namespace CircleRegion
 
 variable {W : CompactCarrier.{u}} (R : CircleRegion W)
 
-/-- **The rounded region in Raw pieces.** -/
 theorem exists_roundedRegion_rawPieces :
     ∃ (m : ℕ) (P : Fin m → PieceEmbedding W),
       (⋃ k, range (P k).map) = {x | x ∈ R.domain ∧ R.roundedFunction x ≤ 0} ∧
@@ -51,7 +33,6 @@ theorem exists_roundedRegion_rawPieces :
   · intro k k' hkk'
     exact R.pairwise_disjoint_range_roundedRegionPiece (e.symm.injective.ne hkk')
 
-/-- **Seams and both owners of the boundary tori** (positive side: the B1-complement pieces). -/
 theorem exists_levelTorus_seams_owners (V : Set W.Carrier) (hV : IsOpen V)
     (hZV : R.roundedLevel ⊆ V) :
     ∃ (m : ℕ) (Q : Fin m → PieceEmbedding W),
@@ -66,14 +47,14 @@ theorem exists_levelTorus_seams_owners (V : Set W.Carrier) (hV : IsOpen V)
         (∀ c, ∃ (k : Fin m) (L : PartialDiffeomorph halfCollarModel (𝓡∂ 3)
             (Torus × EuclideanHalfSpace 1) (Q k).Piece ∞),
           L.source = halfCollarSource ∧ L.target = (Q k).map ⁻¹' (S c).collar.target ∧
-          ∀ t s (hs : 0 ≤ s), s < 1 → (Q k).map (L (t, halfPoint s hs)) = (S c).collar (t, s)) ∧
+          ∀ t s (hs : 0 ≤ s), s < 1 → (Q k).map (L (t, halfSpacePoint s hs)) = (S c).collar (t, s)) ∧
         ∀ c, ∃ (j : ConnectedComponents R.roundedBase) (L : PartialDiffeomorph halfCollarModel
             (𝓡∂ 3) (Torus × EuclideanHalfSpace 1) (R.roundedRegionPiece j).Piece ∞),
           R.levelTorus c ⊆ range (R.roundedRegionPiece j).map ∧
           L.source = halfCollarSource ∧
           L.target = (R.roundedRegionPiece j).map ⁻¹' (S c).collar.target ∧
           ∀ t s (hs : 0 ≤ s), s < 1 →
-            (R.roundedRegionPiece j).map (L (t, halfPoint s hs)) = (S c).collar (t, -s) := by
+            (R.roundedRegionPiece j).map (L (t, halfSpacePoint s hs)) = (S c).collar (t, -s) := by
   obtain ⟨m, Q, hQ, hQd, -⟩ := exists_pieces_of_interior_superlevel W R.domain R.domain_interior
     R.roundedFunction 0 R.contMDiffOn_roundedFunction R.roundedFunction_regular
     R.isCompact_roundedFunction_sublevel
@@ -108,7 +89,6 @@ namespace DecompositionCertificate
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
 
-/-- **The boundary tori of the rounded region, protected from shrunk ports.** -/
 theorem exists_roundedBoundary_seams_shrinkPorts (D : DecompositionCertificate W E) :
     ∃ (δ₀ : ℝ) (hδ₀ : 0 < δ₀) (hδ₁ : δ₀ ≤ 1)
       (δ : ConnectedComponents D.circ.BaseLevel → ℝ)
@@ -125,4 +105,4 @@ theorem exists_roundedBoundary_seams_shrinkPorts (D : DecompositionCertificate W
 
 end DecompositionCertificate
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

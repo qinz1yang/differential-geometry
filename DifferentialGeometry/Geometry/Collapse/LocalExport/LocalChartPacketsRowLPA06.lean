@@ -2,32 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsRowLP
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsApplications
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsDiskApplications
 
-/-!
-# Row LPA06: the simultaneous finite local cover with an early multiplicity bound
-
-Frozen blueprint master207A, LPA06 (`thm:collapse-simultaneous-finite-local-cover`, A:30586): the
-SAME late manifolds and assignment of LPA04 admit finite circle, strong-edge and slim families,
-together with LPA05's zero family, whose actual domains cover the manifold; the circle, edge and slim
-cutoffs equal one on their covering balls; all cutoffs have closed supports strictly within their
-smooth domains; the edge family uses ONE distance smoothing for disks and collars; the nonzero
-support multiplicity is bounded by one numerical constant chosen before `Δ, w'`; the zero cutoffs
-have disjoint supports (LC87 items (1)–(3) for the closed carrier).
-
-`lpa06_simultaneous_finite_local_cover` (consumer of `lpa04_simultaneous_interior_choice`, same
-parameter order, same tail, same `LocalChartPacketsD`):
-* every point lies in a zero tenth-radius ball or in the plateau (cutoff `= 1`) of a circle, slim or
-  edge cutoff (`exhaustion_four_kinds`);
-* at every point the active circle + slim + edge supports number at most a NUMERICAL constant
-  (`support_multiplicity`; Bishop–Gromov volume ratios with the fixed constant `2·10⁶`);
-* the closed supports lie strictly inside the chart domains: circle in `B(j, 200ρ(j))` (normalized
-  domain `|η| < 100` is the structure field), slim in `B̄(j, 0.91·10⁶Δρ(j)) ⊂ B(j, 10⁶Δρ(j))`, edge in
-  `B(j, 13Δρ(j)) ⊂ B(j, 100Δρ(j))` (LC84's disk-packet margin);
-* the zero cutoffs (LC31 on the SAME radial functions) are smooth, supported in their selected
-  balls, and pairwise disjoint.
-The ONE shared edge smoothing is the field `edge.smoothing`, which is the `F` of every LFR28 disk
-packet `edgeDisk` (by the structure).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -38,7 +12,7 @@ open DifferentialGeometry.Topology.Ehresmann
 open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
-open GC.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
+open DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Topology
@@ -58,7 +32,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-- The model metrics of the zero kind, as a local instance. -/
 local instance instMetricN_LPA06_LPA02b {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
     [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -68,7 +41,6 @@ local instance instMetricN_LPA06_LPA02b {X : Type} [MetricSpace X] [ChartedSpace
     (a : X) : MetricSpace (L.N a) :=
   L.instMetricN a
 
-/-- The model charts of the zero kind, as a local instance. -/
 local instance instChartedN_LPA06_LPA02b {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
     [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -78,7 +50,6 @@ local instance instChartedN_LPA06_LPA02b {X : Type} [MetricSpace X] [ChartedSpac
     (a : X) : ChartedSpace E3 (L.N a) :=
   L.instChartedN a
 
-/-- The cone metrics of the zero kind, as a local instance. -/
 local instance instMetricC_LPA06_LPA02b {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
     [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -87,8 +58,6 @@ local instance instMetricC_LPA06_LPA02b {X : Type} [MetricSpace X] [ChartedSpace
     (L : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (L.C a) :=
   L.instMetricC a
-/-- **Row LPA06 (simultaneous finite local cover with an early multiplicity bound).** See the
-module docstring. -/
 theorem lpa06_simultaneous_finite_local_cover
     {σs : ℝ} (hσs : 0 < σs) (hσs1 : σs ≤ 1 / 100) (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ → ℝ)
     (hA : ∀ C v, 0 < C → 0 < v → v < 4 * Real.pi / 3 → 0 < A C v) :

@@ -1,23 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6WBAdaptP6WA2
 
-/-!
-# SLT 核局部孪生 / anchor 局部孪生的 `hWBloc`-free 版（O-CH11-WBADAPT G2，后缀 `_P6WA2`）
-
-G1 `hWBloc_of_shortSLT_guarded_P6WA2`（PROVED，结论逐字 = `hWBloc` binder 类型）喂 SLTLOCAL G1
-（`P6SLTLocalP6SL.lean`）的三个定理，得到**无 `hWBloc` 的孪生**：陈述 = 原陈述逐字去掉 `(hWBloc : …)`
-binder 块（生成器 `build-logs/scratch/O-CH11-WBADAPT/gen2.py` 断言字节相等），证明 = 原定理 `@` 全参数调用。
-* `RetainedCoreHistory.eventually_scalar_bound_at_distance_window_local_P6WA2`（**PROVED**）：SLT 核
-  `…_window_P6M` 的坏点尺度局部孪生；前 slab 输入 = 局部合同 `hslabsLoc`（`∀ Rad B c, ∀ᶠ n`，guard
-  `(t n − v)·max (q n) (R(t n, z)) ≤ c`），其余输入与 P6M 核同形。
-* `RetainedCoreHistory.hanchor0_lateW_local_P6WA2` /
-  `ObservedHistory.hanchor0_eventSlab_local_P6WA2`
-  （**PROVISIONAL[`hslabsLoc`]**）：J10GEN3 anchor 两层的局部孪生，`hWBloc` 已付，唯一非 kernel 前提 =
-  `hslabsLoc`（producer：O-CH11-SLTPROD；anchor 帧 `q := Cg·R`）。
-**SLTLOCAL2-A/B 的 `hTPloc` 路线对 `hWBloc` 而言是多余的**（`hWBloc_of_hTPloc_P6SL` 不再是唯一来源）。
-**不生产** `hslabsLoc`；slice `hqRR` birth 比较、final 对应件、exp 版本七层 wrapper 不在本文件；
-不声称 J10 已去。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -25,18 +7,15 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- **SLT 核坏点尺度局部孪生，`hWBloc` 已付（`_P6WA2`，PROVED）**：
-`RetainedCoreHistory.eventually_scalar_bound_at_distance_window_local_P6SL` 逐字去掉 binder `hWBloc`，
-由 `hWBloc_of_shortSLT_guarded_P6WA2`（guarded ShortSLT 直接适配）支付。 -/
 theorem RetainedCoreHistory.eventually_scalar_bound_at_distance_window_local_P6WA2
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {Cq θ₀ : ℝ} (hθ₀ : 0 < θ₀)
@@ -134,8 +113,6 @@ theorem RetainedCoreHistory.eventually_scalar_bound_at_distance_window_local_P6W
     hG t ht hts y q ρ hq hqy hR hRt p T₀ hT₀ records hcan hradius horder haccuracy hW hslabsLoc hder
     hgrad hpinch hpinchG hnc hρ D θ hD hθ hnot
 
-/-- **anchor 局部孪生，`hWBloc` 已付（`_P6WA2`，PROVISIONAL[`hslabsLoc`]）**：
-`RetainedCoreHistory.hanchor0_lateW_local_P6SL` 逐字去掉 binder `hWBloc`。 -/
 theorem RetainedCoreHistory.hanchor0_lateW_local_P6WA2
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi)
@@ -233,9 +210,6 @@ theorem RetainedCoreHistory.hanchor0_lateW_local_P6WA2
 
 namespace ObservedHistory
 
-/-- **anchor 处的实际切换（kernel 帧），`hWBloc` 已付（`_P6WA2`，PROVISIONAL[`hslabsLoc`]）**：
-`ObservedHistory.hanchor0_eventSlab_local_P6SL` 逐字去掉 binder `hWBloc`；唯一非 kernel 前提 = 坏点尺度局部
-合同 `hslabsLoc`（K 帧，`q := Cg·R`），producer 见 O-CH11-SLTPROD。 -/
 theorem hanchor0_eventSlab_local_P6WA2
     {ε C1' C2' : ℝ} {Ctime' : ℝ≥0} (hεcone : ε ≤ coneAccuracy) (hC20 : 0 ≤ C2')
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi)
@@ -358,16 +332,4 @@ theorem hanchor0_eventSlab_local_P6WA2
 
 end ObservedHistory
 
-/-- consumer（G2，sanity）：旧全局槽 `hslabsSel` ⇒ 新局部槽（`hslabsLoc_of_hslabs_P6SL`）⇒ 本文件 kernel 帧
-anchor 孪生 ⇒ J10GEN3 原定理 `hanchor0_eventSlab_noJ10_P6JG3`，**无 `hWBloc`**。 -/
-example : type_of% @ObservedHistory.hanchor0_eventSlab_noJ10_P6JG3.{u} := by
-  intro ε C1' C2' Ctime' hεcone hC20 phi hphi K j t hjt htj D θcap T₀ p δb records yG hcan hpar
-    hθcap hpinch hnot hT₀ hRt Kh hKh σ hσ y hyG R hRpos hRn hRlt κd hκd hvolK Tn aSeed haT hsT has
-    pT seedTrace L hL Cg hCg hgood hwin hdistW hslabsSel
-  exact ObservedHistory.hanchor0_eventSlab_local_P6WA2 hεcone hC20 hphi hjt htj hcan hpar
-    hθcap hpinch hnot hT₀ hRt Kh hKh σ hσ y hyG R hRpos hRn hRlt hκd hvolK Tn aSeed haT hsT has pT
-    seedTrace L hL hCg hgood hwin hdistW
-    (hslabsLoc_of_hslabs_P6SL (G := fun n => ((K n).toHistory.event (j n)).incoming)
-      (H := fun n => (K n).prefixAt (j n).castSucc) (y := yG) (q := fun n => Cg * R n) hslabsSel)
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

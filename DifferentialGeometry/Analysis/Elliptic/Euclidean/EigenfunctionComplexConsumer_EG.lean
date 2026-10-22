@@ -1,12 +1,5 @@
 import DifferentialGeometry.Analysis.Elliptic.Euclidean.EigenfunctionComplex_EG
 
-/-!
-# Consumer of `exists_positive_first_eigenfunction_complex_EG` (S-W-EIG, G3)
-
-The unit disk `D ⊂ ℂ` has a smooth positive first Dirichlet eigenfunction `-Δu = μ u`, `μ ≥ 0`,
-`∫_D u² = 1`, with `μ ∫ φ² ≤ ∫ |∇φ|²` for every `φ ∈ C_c^∞(D)`.
--/
-
 set_option autoImplicit false
 
 noncomputable section

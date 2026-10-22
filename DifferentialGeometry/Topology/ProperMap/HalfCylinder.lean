@@ -81,7 +81,6 @@ theorem range_sdiff_image_positive_half_cylinder
 
 end DifferentialGeometry.Topology
 
-
 set_option autoImplicit false
 
 open Set

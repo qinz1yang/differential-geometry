@@ -2,39 +2,21 @@ import DifferentialGeometry.Geometry.Comparison.Volume.BishopGromovBoundaryBuffe
 import DifferentialGeometry.Geometry.Collapse.CurvatureScaleBalls
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCutGeometry
 
-/-!
-# Consumers of the buffered Bishop–Gromov on carriers with boundary (B2)
-
-* `localBishopGromov_at_curvatureScale_of_distanceToBoundary`: on any compact carrier, at a point
-  whose (finite) curvature scale `R_p` is below the distance to the boundary, the balls of radii
-  `s ≤ R_p` satisfy the relative volume comparison with the model `-R_p⁻²`; the sectional bound is
-  the one attained at the curvature scale (`sectionalBoundedBelowAt_of_curvatureRadius_ne_top`).
-* `GC.LongTime.LateCutFamily.latePiece_volume_bounds_at_modified_scale`: the bounds LC03 and LC04
-  of the blueprint (`master207A.tex`, lemmas `collapse-small-volume-upper` and
-  `collapse-fixed-parameter-volume`) for the piece metrics `L.metric j C i` of an arbitrary late
-  cut family, at points whose distance to the boundary of the piece exceeds `2ρ` (LC03) and `u`
-  (LC04). The pieces are compact carriers which in general have nonempty boundary (the cut tori);
-  no completeness, collar or seam assumption is used.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Geometry.Curvature GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Topology
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology GC.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Topology
 open scoped ENNReal Manifold
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 universe u
 
-/-- Bishop–Gromov at the curvature scale on a compact carrier: if the curvature scale
-`R_p = curvatureRadius g p` is finite and below the distance to the boundary, the relative volume
-comparison with the model `-R_p⁻²` holds for every `0 < s ≤ R_p`. -/
 theorem localBishopGromov_at_curvatureScale_of_distanceToBoundary (W : CompactCarrier.{u})
     (g : SmoothRiemannianMetric W.model W.Carrier) (p : W.Carrier)
     (hfin : curvatureRadius g p ≠ ⊤)
@@ -56,18 +38,13 @@ theorem localBishopGromov_at_curvatureScale_of_distanceToBoundary (W : CompactCa
 
 end DifferentialGeometry.Geometry.Collapse
 
-namespace GC.LongTime.LateCutFamily
+namespace DifferentialGeometry.RicciFlow.LongTime.LateCutFamily
 
 universe u
 
 variable {P : OrientedThreeStage.{u}} {g : P.Metric}
-  {F : GC.Interface.RawSurgery P g} {K : ℕ} {slices : ℕ → RegularSlice F.observation}
+  {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ} {slices : ℕ → RegularSlice F.observation}
 
-/-- LC03 and LC04 on the pieces of a late cut family, below the distance to the boundary of the
-piece: an attained volume `w r³` at `r ≤ 2ρ` with `sec ≥ -(2ρ)⁻²` on `B(p, 2ρ)` and
-`2ρ < d(p, ∂W)` gives the upper ratio `3 ∫₀¹ sinh² · w` at `2ρ` and the bound `8 · 3 ∫₀¹ sinh² · w`
-for the rescaled metric; an attained volume `w' u³` with `sec ≥ -u⁻²` on `B(p, u)` and
-`u < d(p, ∂W)` gives the lower ratio `w' / (24 ∫₀¹ sinh²)` at every `0 < ρ' ≤ 2u`. -/
 theorem latePiece_volume_bounds_at_modified_scale (L : LateCutFamily F K slices) (j : ℕ)
     (C : ConnectedComponents (slices j).stage.Carrier)
     (i : Fin (L.decomposition j C).components.count)
@@ -98,4 +75,4 @@ theorem latePiece_volume_bounds_at_modified_scale (L : LateCutFamily F K slices)
     scaled_volume_upper_at_modified_scale_of_distanceToBoundary _ _ p hw hr hρ hrρ hdepth hvol
       hsec, hpos, hlow⟩
 
-end GC.LongTime.LateCutFamily
+end DifferentialGeometry.RicciFlow.LongTime.LateCutFamily

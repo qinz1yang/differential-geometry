@@ -1,36 +1,20 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0Base
 
-/-!
-# The actual components of a finite disjoint union of compact connected pieces (S-BD2d2, `_OBDd`)
-
-Lane O-BD1 (by S-BD2d2), group G10d, `SlimCutPieces74`. Generic kernel (no chain, no boundary
-vocabulary): a finite family `pc : Fin N → Set H` of pairwise disjoint compact preconnected
-nonempty sets in a Hausdorff space is in bijection with the actual connected components of its
-union, the component of a point of `pc i` being `pc i`. (The boundary slim base `D₃ = K₃ ∩ C₃` is
-the union of the finitely many sub-arcs of `exists_slimD3Arcs_OBDd`; there are no loops.)
-
-* `connectedComponentIn_arcPiece_OBDd`: `connectedComponentIn (⋃ j, pc j) x = pc i` for `x ∈ pc i`;
-* `arcPieceComponentEquiv_OBDd : Fin N ≃ ActualComponent (⋃ j, pc j)`, with
-  `arcPieceComponentEquiv_val_OBDd : (arcPieceComponentEquiv_OBDd … i).1 = pc i`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 variable {H : Type*} [TopologicalSpace H] [T2Space H] {N : ℕ} {pc : Fin N → Set H}
 
-/-- The union of the pieces other than `i` is closed. -/
 theorem isClosed_otherPieces_OBDd (hcpt : ∀ i, IsCompact (pc i)) (i : Fin N) :
     IsClosed (⋃ j ∈ ({i}ᶜ : Set (Fin N)), pc j) :=
   (Set.toFinite _).isClosed_biUnion fun j _ => (hcpt j).isClosed
 
-/-- **The actual component of a point of a piece is the piece.** -/
 theorem connectedComponentIn_arcPiece_OBDd (hcpt : ∀ i, IsCompact (pc i))
     (hpre : ∀ i, IsPreconnected (pc i)) (hdisj : Pairwise fun i j => Disjoint (pc i) (pc j))
     {i : Fin N} {x : H} (hx : x ∈ pc i) : connectedComponentIn (⋃ j, pc j) x = pc i := by
@@ -57,7 +41,6 @@ theorem connectedComponentIn_arcPiece_OBDd (hcpt : ∀ i, IsCompact (pc i))
   obtain ⟨j, hmem, hw'⟩ := mem_iUnion₂.mp hwo
   exact Set.disjoint_left.mp (hdisj (Ne.symm hmem)) hwi hw'
 
-/-- **The pieces are the actual components of their union**: `Fin N ≃ ActualComponent (⋃ pc)`. -/
 def arcPieceComponentEquiv_OBDd (hcpt : ∀ i, IsCompact (pc i))
     (hpre : ∀ i, IsPreconnected (pc i)) (hne : ∀ i, (pc i).Nonempty)
     (hdisj : Pairwise fun i j => Disjoint (pc i) (pc j)) :
@@ -83,4 +66,4 @@ theorem arcPieceComponentEquiv_val_OBDd (hcpt : ∀ i, IsCompact (pc i))
     (arcPieceComponentEquiv_OBDd hcpt hpre hne hdisj i).1 = pc i :=
   rfl
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

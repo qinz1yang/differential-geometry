@@ -10,7 +10,7 @@ noncomputable section
 open Bundle Manifold Set
 open scoped Manifold ContDiff Topology Pointwise
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Topology
 open Convexity.StdSimplex (coordinateSet coordinateHomeomorph coordinateEquiv)
 
@@ -36,7 +36,6 @@ private theorem exists_tetrahedron_radius_mem {U : Set ThreeSpace} (hU : IsOpen 
   apply hsubset
   exact Set.add_mem_add (mem_singleton y)
     (Set.smul_mem_smul_set (mem_range_self q))
-
 
 theorem exists_orientedChartSimplex_chart_source_subset (o : TangentOrientationSection M)
     (x : M) {U : Set M} (hU : U ∈ 𝓝 x) :
@@ -263,4 +262,4 @@ theorem localOrientationClass_natural_of_isLocalDiffeomorphAt
     exact hc
   exact htransfer (Φ x) hex _ hclass
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

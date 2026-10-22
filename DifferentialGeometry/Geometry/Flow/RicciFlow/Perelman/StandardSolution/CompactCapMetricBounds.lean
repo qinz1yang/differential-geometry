@@ -7,11 +7,11 @@ import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
 set_option autoImplicit false
 noncomputable section
 open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.RicciFlow
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.StandardCap
+open DifferentialGeometry.RicciFlow.StandardCap
 open scoped Manifold ContDiff BigOperators
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev E4 := EuclideanSpace ℝ (Fin 4)
 private abbrev S3 := Metric.sphere (0 : E4) 1
@@ -117,4 +117,4 @@ theorem exists_uniform_compact_cap_metric_bounds :
   · intro N s hs t ht x
     have hh := htime N s hs t ht x
     rwa [hzero] at hh
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

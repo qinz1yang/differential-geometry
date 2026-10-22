@@ -51,7 +51,7 @@ theorem cuttingCollar_orientation_ratio {L : ℝ} (hL : 0 < L)
             (radialCollarOrientationMap L (cuttingCollarWidth (δ b.1)))
             (radialCollarOrientationMap_mfderiv_bijective hL (cuttingCollarWidth_pos (hδ b.1))) q).symm.toLinearEquiv.trans K.toLinearEquiv)
           (Orientation.reindex ℝ E3 (finCongr (by simp)) oE) =
-            (DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.TangentOrientationSection.ofSmoothOrientation o).orientation
+            (DifferentialGeometry.RicciFlow.Surgery.Topology.TangentOrientationSection.ofSmoothOrientation o).orientation
               (f b.1 (cuttingCollarCylinderMap (hδ b.1) b.2 q)) := by
   let := halfClosedIntervalChartedSpace (cuttingCollarWidth_pos (hδ b.1))
   let := halfClosedInterval_isManifold (cuttingCollarWidth_pos (hδ b.1))
@@ -87,7 +87,7 @@ theorem cuttingCollar_orientation_ratio {L : ℝ} (hL : 0 < L)
         exact tangentOrientationEquiv_symm C.symm.toLinearEquiv _
       rw [hC]
       exact cutCoreSmoothOrientation_pushforward (𝓡 3) (by simp) hδ f hf hdisj hs o _
-    rw [DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.TangentOrientationSection.ofSmoothOrientation_apply]
+    rw [DifferentialGeometry.RicciFlow.Surgery.Topology.TangentOrientationSection.ofSmoothOrientation_apply]
     exact DifferentialGeometry.orientation_map_inverse_trans_of_tangentOrientationEquiv
       (by simp) R.toLinearEquiv K.toLinearEquiv oc hR hK
 
@@ -109,7 +109,7 @@ open DifferentialGeometry.Topology.ThreeManifold.Surgery
 open DifferentialGeometry.Manifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev E2 := EuclideanSpace ℝ (Fin 2)
@@ -163,7 +163,6 @@ theorem mfderiv_buffered_boundarySphere_comp
   erw [mfderiv_prodMk (a.contMDiff.mdifferentiableAt (by simp)) mdifferentiableAt_const, mfderiv_const]
   rfl
 
-
 omit [T2Space M] [IsManifold (𝓡 3) ∞ M] [Fintype ι] in
 include hs in
 theorem mfderiv_buffered_outward_eq_neg_collar
@@ -204,7 +203,7 @@ theorem mfderiv_buffered_outward_eq_neg_collar
   rw [heq]
   exact map_neg (mfderiv IC (𝓡 3) (f b.1) p) (0, cuttingSign b.2)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end
 
@@ -222,7 +221,7 @@ open DifferentialGeometry.Topology.ThreeManifold.Surgery
 open DifferentialGeometry.Manifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
 private local instance : Fact ((-2 : ℝ) < 2) := ⟨by norm_num⟩
@@ -315,7 +314,7 @@ theorem buffered_boundary_orientation_signed {L : ℝ} (hL : 0 < L)
   · rfl
   · cases b.2 <;> simp
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end
 

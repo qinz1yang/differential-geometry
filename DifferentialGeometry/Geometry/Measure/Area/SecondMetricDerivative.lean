@@ -63,9 +63,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-/-- The second metric derivative of the actual area density at a conformal tangent frame.
-This is a density Hessian; identifying it with the Jacobi form of a normal variation
-requires the geometric second derivatives of the induced metric. -/
 theorem hasDerivAt_deriv_tangentTwoJacobian_at_conformal
     {G : ℝ → SmoothRiemannianMetric I M} {t : ℝ} {x : M} {v w : TangentSpace I x}
     (hA : ContDiffAt ℝ 2 (fun r => (G r).inner x v v) t)

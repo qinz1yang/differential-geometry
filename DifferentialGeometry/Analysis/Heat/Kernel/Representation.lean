@@ -130,7 +130,6 @@ private theorem heatKernel_hasDerivAt_right (g : SmoothRiemannianMetric I M)
       (laplacian (LeviCivita g) g (fun z => heatKernel g t x z) y) t := by
   simpa only [heatKernel_symm g _ x] using heatKernel_hasDerivAt g ht y x
 
-
 private theorem contMDiffOn_heatKernel_mul_forced
     (g : SmoothRiemannianMetric I M) {D : RealTimeInterval}
     {f u : ℝ → M → ℝ} (hu : Parabolic.IsHeatForcedOnStationary D g f u)
@@ -254,7 +253,6 @@ theorem intervalIntegrable_integral_heatKernel_mul
     (hF.mono (fun q hq => ⟨⟨hq.1.1.le, hq.1.2.le⟩, hq.2⟩))
   intro s hs y
   exact hC (s, y) ⟨⟨hs.1.le, hs.2.le⟩, mem_univ _⟩
-
 
 theorem heatDuhamel_eq_sub_integral_heatKernel_mul
     (g : SmoothRiemannianMetric I M) {f u : ℝ → M → ℝ}

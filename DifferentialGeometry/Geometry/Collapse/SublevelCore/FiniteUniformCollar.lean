@@ -2,24 +2,6 @@ import DifferentialGeometry.Geometry.Comparison.FiniteMetric.MinimizingDirection
 import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.Finite.ChartMetric
 import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.ChartMetric
 
-/-!
-# A uniform model collar from strict point-directions for a finite-order metric (LC49′, B6)
-
-Finite-order twin of LC49 (`exists_uniform_collar_of_strict_point_directions_of_radius`,
-SublevelCore/UniformCollar.lean), for the limit metric `G` of class `C^{r+1}` (`2 ≤ r`) of LFR14 /
-LC50′, with the direction sets `G.finiteMinimizingDirectionsTo {n} q` (CM3). Lane F8-NEW2, task 4.
-
-* `exists_subseq_tendsto_unit_finite`: `G`-unit vectors over a compact set have a subsequence
-  converging in `TN` to a `G`-unit vector (one trivialization at the limit base point and the chart
-  comparison `eventually_finite_chart_metric_comparison`).
-* `exists_uniform_collar_of_strict_point_directions_finite` (**B6 = LC49′**): strict negativity
-  of `G(V, v)` on a compact `C₀ ⊆ B(n, R) ∖ {n}` against every limit minimizing direction to `n`
-  gives a margin `-2α`, a bound `B` and an open collar `U ⊇ C₀` with compact closure in
-  `(B(n, R) ∖ {n}) ∩ O`.
-* `exists_uniform_collar_of_frontier_finite`: the LC51 shape (`C₀ = ∂D`,
-  `B̄(n, 1/2) ⊆ int D`, `D ⊆ B(n, 2)`, radius `3`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -36,8 +18,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {N : Type*} [MetricSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
 
-/-- **Unit compactness for a finite-order metric.** `G`-unit vectors over a compact set of base
-points have a subsequence converging in `TN`; the limit lies over the set and is `G`-unit. -/
 theorem exists_subseq_tendsto_unit_finite {m : ℕ∞ω}
     (G : ContMDiffRiemannianMetric I m E (TangentSpace I : N → Type _))
     {C : Set N} (hC : IsCompact C) (x : ℕ → N) (hx : ∀ k, x k ∈ C)
@@ -150,9 +130,6 @@ private theorem exists_uniform_negative_cthickening_of_subseq
 variable [I.Boundaryless] [ProperSpace N]
   [RiemannianBundle (fun x : N => TangentSpace I x)] [IsRiemannianManifold I N]
 
-/-- **B6 = LC49′ (finite-order limit metric).** A strict pairing of `V` with every limit minimizing
-direction toward `n`, along a compact `C₀ ⊆ B(n, R) ∖ {n}`, gives a uniform margin `-2α`, a norm
-bound `B` and an open collar `U` with compact closure inside `(B(n, R) ∖ {n}) ∩ O`. -/
 theorem exists_uniform_collar_of_strict_point_directions_finite {r : ℕ∞} (hr : 2 ≤ r)
     (G : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : N → Type _))
     (hGnorm : ∀ (x : N) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (G.inner x w w)))
@@ -218,8 +195,6 @@ theorem exists_uniform_collar_of_strict_point_directions_finite {r : ℕ∞} (hr
     simpa only [pow_two, mul_one] using
       mul_le_mul_of_nonneg_left hB1 (zero_le_one.trans hB1)))
 
-/-- **LC49′ in LC51's shape.** For a compact model core `D` with `B̄(n, 1/2) ⊆ int D` and
-`D ⊆ B(n, 2)`, strict negativity on `∂D` gives the collar around `∂D` inside `B(n, 3) ∖ {n}`. -/
 theorem exists_uniform_collar_of_frontier_finite {r : ℕ∞} (hr : 2 ≤ r)
     (G : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : N → Type _))
     (hGnorm : ∀ (x : N) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (G.inner x w w)))

@@ -4,19 +4,6 @@ import DifferentialGeometry.Geometry.Curvature.Surface.PeriodicGaussBonnetBindin
 import DifferentialGeometry.Geometry.Metric.Path.Composition
 import Mathlib.Geometry.Manifold.Riemannian.Basic
 
-/-!
-# Distance of a flat surface with a periodic cover, through its developing map
-
-Let `k` be a flat `C^n` (`n ≥ 2`) metric on a surface `M` whose distance is the Riemannian
-distance, and `cov : E → M` a smooth onto local diffeomorphism from the model plane whose fibres
-are the orbits of `ℤ v₁ + ℤ v₂` (a basis). With the developing map `φ : E ≃ₜ ℂ` of the pulled
-back field (FT1) put `Ψ = cov ∘ φ⁻¹ : ℂ → M` and `Λ = ℤ l₁ + ℤ l₂` (the developed periods). Then
-`Ψ` is onto, its fibres are the `Λ`-orbits, it is `1`-Lipschitz, and it realises every distance:
-`dist (Ψ w) (Ψ w') = min_{λ ∈ Λ} ‖w − w' − λ‖`. The lower bound lifts `C¹` paths through the
-covering map `Ψ` (lattice quotient, uniformly discrete `Λ`) and compares lengths with the
-Euclidean plane (`IsRiemannianManifold 𝓘(ℝ, ℂ) ℂ`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -36,8 +23,6 @@ attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddC
 
 variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 
-/-- A `C¹` map from the Euclidean plane whose differential preserves the norm does not increase
-the Riemannian distance. -/
 theorem riemannianEDist_comp_le_of_complex (f : ℂ → M) (hf : ContMDiff 𝓘(ℝ, ℂ) I 1 f)
     (hiso : ∀ (w : ℂ) (h : TangentSpace 𝓘(ℝ, ℂ) w), ‖mfderiv 𝓘(ℝ, ℂ) I f w h‖ₑ = ‖h‖ₑ)
     (w w' : ℂ) : riemannianEDist I (f w) (f w') ≤ riemannianEDist 𝓘(ℝ, ℂ) w w' := by
@@ -57,9 +42,6 @@ theorem riemannianEDist_comp_le_of_complex (f : ℂ → M) (hf : ContMDiff 𝓘(
   rw [heq] at hle
   exact hle.trans_lt hlen
 
-/-- **Lifting short paths.** Through a covering map `Ψ : ℂ → M` which is a `C¹` local
-diffeomorphism with norm-preserving differential, a point at Riemannian distance `< r` from
-`Ψ w` has a preimage at Euclidean distance `< r` from `w`. -/
 theorem exists_lift_edist_lt {Ψ : ℂ → M} (hcov : IsCoveringMap Ψ)
     (hloc : IsLocalDiffeomorph 𝓘(ℝ, ℂ) I 1 Ψ)
     (hiso : ∀ (w : ℂ) (h : TangentSpace 𝓘(ℝ, ℂ) w), ‖mfderiv 𝓘(ℝ, ℂ) I Ψ w h‖ₑ = ‖h‖ₑ)
@@ -161,10 +143,6 @@ private theorem mfderiv_add_period' {f : E → M} (hf : ContMDiff 𝓘(ℝ, E) I
   rw [hfun, htr] at hcomp
   exact hcomp.symm
 
-/-- **Distance of a flat surface with a periodic cover.** With `Ψ = cov ∘ φ⁻¹` (`φ` the developing
-map of the pulled-back field) and `Λ` the developed period lattice: `Ψ` is onto, its fibres are the
-`Λ`-orbits, it is `1`-Lipschitz, and every distance `dist (Ψ w) (Ψ w')` is realised as
-`dist w w''` by a lift `w''` of `Ψ w'`. -/
 theorem exists_developing_cover_of_flat (hE : Module.finrank ℝ E = 2)
     (k : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) (hn : (2 : ℕ∞ω) ≤ n)
     (hnorm : ∀ x (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (√(k.inner x w w)))
@@ -177,7 +155,6 @@ theorem exists_developing_cover_of_flat (hE : Module.finrank ℝ E = 2)
       (∀ w w', Ψ w = Ψ w' → w' - w ∈ Λ) ∧ (∀ w w', dist (Ψ w) (Ψ w') ≤ dist w w') ∧
       ∀ w w', ∃ w'', Ψ w'' = Ψ w' ∧ dist (Ψ w) (Ψ w') = dist w w'' := by
   have : IsManifold I 3 M := IsManifold.of_le (n := ∞) (by decide)
-  -- the pulled-back field
   let B : E → E →L[ℝ] E →L[ℝ] ℝ := fun z => (k.inner (cov z) : E →L[ℝ] E →L[ℝ] ℝ).bilinearComp
     (E := E) (F := E) (E' := E) (F' := E)
     (mfderiv 𝓘(ℝ, E) I cov z : E →L[ℝ] E) (mfderiv 𝓘(ℝ, E) I cov z : E →L[ℝ] E)
@@ -210,7 +187,6 @@ theorem exists_developing_cover_of_flat (hE : Module.finrank ℝ E = 2)
     intro y
     exact (sectionalCurvature_comp_eq_coefficientSectional k hn (by decide) (hcov y)
       v₁ v₂).symm.trans (hflat _ _ _)
-  -- the developing map
   obtain ⟨φ, φ', l₁, l₂, K, hφ, hφc, hin, hK, h₁, h₂⟩ :=
     DifferentialGeometry.Analysis.exists_developing_of_periodic_flat' hE hB hsymm hpos hli
       (hperB hper₁) (hperB hper₂) hflatB
@@ -249,7 +225,6 @@ theorem exists_developing_cover_of_flat (hE : Module.finrank ℝ E = 2)
     intro x
     obtain ⟨y, rfl⟩ := hsurj x
     exact ⟨φ y, congrArg cov (φ.symm_apply_apply y)⟩
-  -- `Ψ` is a `C¹` local diffeomorphism with isometric differential
   let Dφ : Diffeomorph 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ℂ E 1 :=
     { toEquiv := φ.symm.toEquiv
       contMDiff_toFun := hsymmC1.contMDiff

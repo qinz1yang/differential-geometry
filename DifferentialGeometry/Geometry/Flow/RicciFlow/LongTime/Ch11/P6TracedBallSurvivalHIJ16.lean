@@ -3,25 +3,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.KcoreA1Seq_O45
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.RicciLowerMetricComparison
 import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.CurvatureOperator
 
-/-!
-# traced ball 前向存活的单侧（Ric 下界）版：HI pinching 去掉 `e^{9Kθ}`（J16PT G1，后缀 `_J16`）
-
-P6CE G1 `survives_of_traced_ball_P6E` 的孪生。原件的 ball capture 用双侧 Grönwall
-`metric_inner_exp_bounds_of_curvature_bound`，因子 `e^{9Kθ}`；但 capture
-（`ball_subset_image_of_metric_lower_on_opens`）只要**单侧** `g(s) ≤ L² g(t')`（前向度量增长上界），
-即 **Ric 下界**（`metric_inner_le_exp_mul_of_ricci_lower_bound`）。Ric 下界由 Hamilton–Ivey
-pinching 给：`hpinJ`（stage 度量的 fixed HI region，参数 `aP + τ ≥ 1`）+ 允许的 pinching 函数 `Φ`
-（`curvatureOperatorLowerBoundAt_of_fixedHI_O16`）+ 拉回自然性
-（`curvatureOperatorLowerBoundAt_localPullMetric_iff`）+
-`ricci_lower_of_curvatureOperatorLowerBound_O45`，
-而 traced region 内 `R ≤ 9K`（`scalar_le_of_normSq_le_P6E`），故 `Ric_S ≥ −3Φ(9K)·g`，
-`L = exp(3Φ(9K)θ)`。序列层 `K ↦ K·R n`、`θ ↦ T / R n` 时 `3Φ(9KR)T/R → 0`（`Φ(s)/s → 0`），
-L 最终 ≤ 2——这就是 J16 不需要半径一致 `K` 的原因（G2）。
-* `survives_of_traced_ball_HI_J16`：结论与 P6CE G1 逐字（因子换成 `L`）。
-* `scalar_le_of_twoStep_survival_HI_J16`：P6CE 续 `scalar_le_of_twoStep_survival_PCE` 的同法孪生。
-全部 PROVED，无 binder。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -30,15 +11,12 @@ open Set Manifold
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 namespace ObservedHistory
 
-/-- **traced ball 的前向存活，单侧版（`_J16`）**：P6CE G1 逐字，`e^{9Kθ}` 换 `L = exp(3Φ(9K)θ)`，
-多 HI 前提 `hpinJ`（`[s − θ, s]` 上每个 stage 度量处于参数 `aP + τ` 的 fixed HI region）、
-`1 ≤ aP + (s − θ)` 与 `Φ`（`hbound`：`a ≥ 1` 的 HI region 内 `−ν ≤ Φ(R)`）。 -/
 theorem survives_of_traced_ball_HI_J16 (H : ObservedHistory.{u})
     (s : Icc (0 : ℝ) H.horizon) (y : (H.stageAt s).Carrier) {ρ θ K r ℓ aP : ℝ}
     {Phi : ℝ → ℝ} (hPhi : Perelman.AdmissiblePinchingFunction Phi)
@@ -97,7 +75,6 @@ theorem survives_of_traced_ball_HI_J16 (H : ObservedHistory.{u})
   have hsdom : (s : ℝ) ∈ H.stageDomain (H.activeStage s) := H.activeStage_mem s
   have hsI : (s : ℝ) ∈ Icc (a : ℝ) s := ⟨hat, le_rfl⟩
   have ht'I : t' ∈ Icc (a : ℝ) s := ⟨hat', ht's⟩
-  -- Ric 下界：`Ric_S(τ) ≥ −δ·S(τ)` on `(t', s)`
   have hRic : ∀ q : U, ∀ v : TangentSpace ThreeModel q, ∀ τ ∈ Ioo t' (s : ℝ),
       -δ * (S.base.metric τ).inner q v v ≤ S.ricciAt τ q (vec2 v v) := by
     intro q v τ hτ
@@ -110,15 +87,14 @@ theorem survives_of_traced_ball_HI_J16 (H : ObservedHistory.{u})
     have hdτ : τ ∈ H.stageDomain (H.activeStage τI) := H.activeStage_mem τI
     have hm := hmetric Jτ τ hτI hdτ
     have hHI := hpinJ (H.activeStage τI) τ hdτ (by linarith [hτ.1]) hτ.2.le (f Jτ q)
-    have hlowg := GC.LongTime.Ch12.curvatureOperatorLowerBoundAt_of_fixedHI_O16 hPhi hbound
+    have hlowg := DifferentialGeometry.RicciFlow.LongTime.curvatureOperatorLowerBoundAt_of_fixedHI_O16 hPhi hbound
       (H.stageMetric (H.activeStage τI) τ) (by linarith [hτ.1]) (f Jτ q) hHI
     have hlowS := (curvatureOperatorLowerBoundAt_localPullMetric_iff
       (H.stageMetric (H.activeStage τI) τ) (f Jτ) (hf Jτ) q _).mpr hlowg
     have hP0 := (hPhi.pos (metricScalarAt (H.stageMetric (H.activeStage τI) τ) (f Jτ q))).le
-    have hric := GC.LongTime.Ch12.ricci_lower_of_curvatureOperatorLowerBound_O45 _ q hP0 hlowS v
+    have hric := DifferentialGeometry.RicciFlow.LongTime.ricci_lower_of_curvatureOperatorLowerBound_O45 _ q hP0 hlowS v
     have hfin : (Module.finrank ℝ ThreeSpace : ℝ) = 3 := by simp [ThreeSpace]
     rw [hfin] at hric
-    -- `R(f q) ≤ 9K`
     have h1 := hRm τ hτI q
     have hrm : S.base.rm04 τ q = metricRm04At (S.base.metric τ) q := metricRm04_apply _ _
     rw [hrm, hm, normSq0S_metricRm04At_localPullMetric] at h1
@@ -192,9 +168,6 @@ theorem survives_of_traced_ball_HI_J16 (H : ObservedHistory.{u})
     rw [hrm, hmetric J t' ht'I hdom, normSq0S_metricRm04At_localPullMetric, hqz] at h1
     exact h1
 
-/-- **两步 survival ⇒ 标量界，单侧版（`_J16`）**：`scalar_le_of_twoStep_survival_PCE` 同法，
-覆盖条件 `r + L ℓ₁ + L ℓ₂ ≤ ρ`，`L = exp(3Φ(9K)θ)`；`v, τ ∈ [σ − θ, σ]` 同在 slab `j`，
-`d_v(tr.point, x) < ℓ₁`、`d_τ(x, z) < ℓ₂` ⇒ `R(τ, z) ≤ 9K`。 -/
 theorem scalar_le_of_twoStep_survival_HI_J16 (H : ObservedHistory.{u})
     (σ : Icc (0 : ℝ) H.horizon) (y : (H.stageAt σ).Carrier) {ρ θ K r ℓ₁ ℓ₂ aP : ℝ}
     {Phi : ℝ → ℝ} (hPhi : Perelman.AdmissiblePinchingFunction Phi)
@@ -262,4 +235,4 @@ theorem scalar_le_of_twoStep_survival_HI_J16 (H : ObservedHistory.{u})
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

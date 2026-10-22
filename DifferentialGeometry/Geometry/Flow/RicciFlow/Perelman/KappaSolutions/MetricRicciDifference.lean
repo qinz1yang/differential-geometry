@@ -9,7 +9,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Filter
 open DifferentialGeometry.Geometry.Connection
@@ -155,6 +155,6 @@ theorem metricRicci_difference_le_relative_two_jets
     (mul_le_mul_of_nonneg_left hc (Nat.cast_nonneg _))
     (DifferentialGeometry.metric_inner_self_nonneg g x v))
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

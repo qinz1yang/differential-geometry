@@ -2,50 +2,22 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Assembl
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
 import DifferentialGeometry.Topology.Manifold.OpenTarget
 
-/-!
-# FC42 sphere recursion, packet S2 (circle region): saturated restriction and lift
-
-Lane ASM-SPH (review 40 §2.4: "`circ.domain` must first be restricted to a saturated open
-neighbourhood of `circ.region`; `sphereSeam_region_disjoint` alone does not transport the whole old
-domain").
-
-* `CircleRegion.ofDomainDiffeomorph`: a circle region carried along a diffeomorphism of its domain
-  onto an open set of `Q.interior` (all base data unchanged).
-* `CircleRegion.restrictBase`: a circle region restricted to an open set `O` of its base containing
-  the cornered base, the rounded base and every corner-chart target (base `O`, domain the saturated
-  open set `proj⁻¹ O`); the cornered and rounded regions do not change
-  (`region_restrictBase`, `rounded_restrictBase`). This is also the tool for the later restriction
-  to one capped component (S1's clopen label bases).
-* `SphereCutCapped.liftCircleRegion`: a circle region whose domain avoids the seam sphere, carried
-  into the capped carrier by the transport (`region_liftCircleRegion = transport '' region`).
-* Certificate level: `DecompositionCertificate.seamAvoidingBase c`, the open set of base points
-  whose whole fibre avoids the seam sphere (open by the closed-map property of the trivializations
-  with compact circle fibre); it contains the cornered base, the rounded base and every corner
-  chart target (the rounding supports are rim-chart targets, which avoid the seam collar);
-  `circAway c` is the restricted circle region, with the SAME region and rounded region, and
-  `liftCircleRegion c X` its lift into the capped carrier.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 namespace CircleRegion
 
 variable {W : CompactCarrier.{u}} (R : CircleRegion W)
 
-/-! ## Transport of the domain -/
-
-/-- A circle region carried along a diffeomorphism of its domain onto an open set of another
-carrier (base data unchanged). -/
 def ofDomainDiffeomorph {Q : CompactCarrier.{u}} (U : TopologicalSpace.Opens Q.Carrier)
     (hU : (U : Set Q.Carrier) ⊆ Q.interior) (e : U ≃ₘ⟮Q.model, W.model⟯ R.domain) :
     CircleRegion Q where
@@ -107,7 +79,6 @@ theorem ofDomainDiffeomorph_proj {Q : CompactCarrier.{u}} (U : TopologicalSpace.
     (R.ofDomainDiffeomorph U hU e).proj x = R.proj (e x) :=
   rfl
 
-/-- The preimage of a base set under the transported region: the image of the old one. -/
 theorem val_image_proj_preimage_ofDomainDiffeomorph {Q : CompactCarrier.{u}}
     (U : TopologicalSpace.Opens Q.Carrier) (hU : (U : Set Q.Carrier) ⊆ Q.interior)
     (e : U ≃ₘ⟮Q.model, W.model⟯ R.domain) (A : Set R.Base) :
@@ -123,9 +94,6 @@ theorem val_image_proj_preimage_ofDomainDiffeomorph {Q : CompactCarrier.{u}}
     rw [e.apply_symm_apply]
     exact hy
 
-/-! ## Restriction to an open set of the base -/
-
-/-- The domain over an open set of the base (a saturated open set). -/
 def restrictDomain (O : TopologicalSpace.Opens R.Base) : TopologicalSpace.Opens W.Carrier :=
   ⟨{x | ∃ h : x ∈ R.domain, R.proj ⟨x, h⟩ ∈ O}, by
     have hset : {x | ∃ h : x ∈ R.domain, R.proj ⟨x, h⟩ ∈ O} =
@@ -147,7 +115,6 @@ theorem mem_restrictDomain_iff {O : TopologicalSpace.Opens R.Base} {x : W.Carrie
 theorem restrictDomain_le (O : TopologicalSpace.Opens R.Base) : R.restrictDomain O ≤ R.domain :=
   fun _ hx => hx.fst
 
-/-- The projection over the open set `O`. -/
 def restrictProj (O : TopologicalSpace.Opens R.Base) : C(R.restrictDomain O, O) where
   toFun x := ⟨R.proj (TopologicalSpace.Opens.inclusion (R.restrictDomain_le O) x), x.2.snd⟩
   continuous_toFun :=
@@ -174,7 +141,6 @@ theorem mfderiv_restrictProj (O : TopologicalSpace.Opens R.Base) (x : R.restrict
     DifferentialGeometry.mfderiv_opens_incl]
   rfl
 
-/-- The base neighbourhoods over `O`. -/
 def restrictNeighborhood (O : TopologicalSpace.Opens R.Base) (b : O) :
     TopologicalSpace.Opens O :=
   TopologicalSpace.Opens.comap ⟨Subtype.val, continuous_subtype_val⟩ (R.neighborhood b.val)
@@ -183,7 +149,6 @@ section Triv
 
 variable (O : TopologicalSpace.Opens R.Base) (b : O)
 
-/-- The old trivialization domain point of a point of the restricted trivialization domain. -/
 def restrictTrivIn
     (x : TopologicalSpace.Opens.comap (R.restrictProj O) (R.restrictNeighborhood O b)) :
     TopologicalSpace.Opens.comap R.proj (R.neighborhood b.val) :=
@@ -193,7 +158,6 @@ theorem trivialization_fst_val (a : TopologicalSpace.Opens.comap R.proj (R.neigh
     ((R.trivialization b.val a).1).val = R.proj a.val :=
   R.projection_trivialization b.val a
 
-/-- The restricted trivialization, forward map. -/
 def restrictTrivFun
     (x : TopologicalSpace.Opens.comap (R.restrictProj O) (R.restrictNeighborhood O b)) :
     R.restrictNeighborhood O b × Circle :=
@@ -202,7 +166,6 @@ def restrictTrivFun
       exact x.val.2.snd⟩, ((R.trivialization b.val (R.restrictTrivIn O b x)).1).2⟩,
     (R.trivialization b.val (R.restrictTrivIn O b x)).2)
 
-/-- The restricted trivialization, inverse map. -/
 def restrictTrivInv (y : R.restrictNeighborhood O b × Circle) :
     TopologicalSpace.Opens.comap (R.restrictProj O) (R.restrictNeighborhood O b) :=
   let a := (R.trivialization b.val).symm (⟨y.1.val.val, y.1.2⟩, y.2)
@@ -273,7 +236,6 @@ theorem contMDiff_restrictTrivInv :
     (contMDiff_subtype_val.comp contMDiff_subtype_val).comp hT
   exact h
 
-/-- The restricted trivialization. -/
 def restrictTrivialization :
     TopologicalSpace.Opens.comap (R.restrictProj O) (R.restrictNeighborhood O b) ≃ₘ⟮W.model,
       (𝓡 2).prod (𝓡 1)⟯ (R.restrictNeighborhood O b × Circle) where
@@ -302,8 +264,6 @@ end Triv
 
 variable {O : TopologicalSpace.Opens R.Base}
 
-/-- **A circle region restricted to an open set of its base** containing the cornered base, the
-rounded base and every corner-chart target. -/
 abbrev restrictBase (O : TopologicalSpace.Opens R.Base) (hcorner : R.cornerBase ⊆ O)
     (hround : {b | R.rounding b ≤ 0} ⊆ O) (hchart : ∀ k, (R.cornerChart k).target ⊆ O) :
     CircleRegion W where
@@ -448,7 +408,6 @@ theorem restrictBase_cornerChart_val (k : Fin R.cornerCount) {v : ℝ × ℝ} (h
   codRestrictOpens_apply _ _ _ (hchart k ((R.cornerChart k).map_source
     ((R.cornerChart_source k).symm ▸ hv)))
 
-/-- A base set inside `O` has the same preimage in `W`. -/
 theorem val_image_proj_preimage_restrictBase {A : Set R.Base} (hA : A ⊆ O) :
     Subtype.val '' ((R.restrictBase O hcorner hround hchart).proj ⁻¹'
         (Subtype.val ⁻¹' A : Set O)) =
@@ -460,12 +419,10 @@ theorem val_image_proj_preimage_restrictBase {A : Set R.Base} (hA : A ⊆ O) :
   · rintro ⟨y, hy, rfl⟩
     exact ⟨⟨y.val, y.2, hA hy⟩, hy, rfl⟩
 
-/-- **The cornered region does not change.** -/
 theorem region_restrictBase :
     (R.restrictBase O hcorner hround hchart).region = R.region :=
   R.val_image_proj_preimage_restrictBase hcorner hround hchart hcorner
 
-/-- **The rounded region does not change.** -/
 theorem rounded_restrictBase :
     (R.restrictBase O hcorner hround hchart).rounded = R.rounded :=
   R.val_image_proj_preimage_restrictBase hcorner hround hchart hround
@@ -474,19 +431,15 @@ end RestrictBase
 
 end CircleRegion
 
-/-! ## The lift into the capped carrier -/
-
 namespace SphereCutCapped
 
 variable {W : CompactCarrier.{u}} {S : SphereSeam W} {n : ℕ} {E : BoundaryTori W n}
   (X : SphereCutCapped W S E)
 
-/-- The transported domain of a circle region avoiding the seam sphere. -/
 def liftDomain (R : CircleRegion W) (h : (R.domain : Set W.Carrier) ⊆ S.zeroSphereᶜ) :
     TopologicalSpace.Opens X.Q.Carrier :=
   ⟨X.transport '' (R.domain : Set W.Carrier), DifferentialGeometry.image_opens_isOpen X.transport h⟩
 
-/-- **S2. The circle region lifted into the capped carrier** (domain avoiding the seam sphere). -/
 def liftCircleRegion (R : CircleRegion W) (h : (R.domain : Set W.Carrier) ⊆ S.zeroSphereᶜ) :
     CircleRegion X.Q :=
   R.ofDomainDiffeomorph (X.liftDomain R h)
@@ -508,7 +461,6 @@ theorem val_image_proj_preimage_liftCircleRegion (R : CircleRegion W)
   rw [image_image]
   exact h1
 
-/-- **The lifted region is the transport of the region.** -/
 theorem region_liftCircleRegion (R : CircleRegion W)
     (h : (R.domain : Set W.Carrier) ⊆ S.zeroSphereᶜ) :
     (X.liftCircleRegion R h).region = X.transport '' R.region :=
@@ -521,13 +473,10 @@ theorem rounded_liftCircleRegion (R : CircleRegion W)
 
 end SphereCutCapped
 
-/-! ## The certificate's circle region avoiding a sphere seam -/
-
 namespace DecompositionCertificate
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} (D : DecompositionCertificate W E)
 
-/-- The base points whose whole fibre avoids the seam sphere of `c`. -/
 def seamAvoidingSet (c : Fin D.sphereSeamCount) : Set D.circ.Base :=
   {b | ∀ x : D.circ.domain, D.circ.proj x = b → x.val ∉ (D.sphereSeam c).zeroSphere}
 
@@ -562,7 +511,6 @@ theorem isOpen_seamAvoidingSet (c : Fin D.sphereSeamCount) : IsOpen (D.seamAvoid
     exact hx
   · exact N.isOpen.isOpenMap_subtype_val _ (hg F hF).isOpen_compl
 
-/-- The open set of `seamAvoidingSet`. -/
 def seamAvoidingBase (c : Fin D.sphereSeamCount) : TopologicalSpace.Opens D.circ.Base :=
   ⟨D.seamAvoidingSet c, D.isOpen_seamAvoidingSet c⟩
 
@@ -592,7 +540,6 @@ theorem rounded_subset_seamAvoidingBase (c : Fin D.sphereSeamCount) :
   · exact D.cornerBase_subset_seamAvoidingBase c
       ((CircleRegion.rounding_le_zero_iff hU).mp hb)
 
-/-- **The circle region restricted to the saturated open set avoiding the seam sphere of `c`.** -/
 def circAway (c : Fin D.sphereSeamCount) : CircleRegion W :=
   D.circ.restrictBase (D.seamAvoidingBase c) (D.cornerBase_subset_seamAvoidingBase c)
     (D.rounded_subset_seamAvoidingBase c) (D.cornerChart_target_subset_seamAvoidingBase c)
@@ -610,7 +557,6 @@ theorem rounded_circAway (c : Fin D.sphereSeamCount) : (D.circAway c).rounded = 
   D.circ.rounded_restrictBase (D.cornerBase_subset_seamAvoidingBase c)
     (D.rounded_subset_seamAvoidingBase c) (D.cornerChart_target_subset_seamAvoidingBase c)
 
-/-- **S2. The retained circle region lifted into the capped carrier.** -/
 def liftCircleRegion (c : Fin D.sphereSeamCount) (X : SphereCutCapped W (D.sphereSeam c) E) :
     CircleRegion X.Q :=
   X.liftCircleRegion (D.circAway c) (D.circAway_domain_subset c)
@@ -627,4 +573,4 @@ theorem rounded_liftCircleRegion (c : Fin D.sphereSeamCount)
 
 end DecompositionCertificate
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

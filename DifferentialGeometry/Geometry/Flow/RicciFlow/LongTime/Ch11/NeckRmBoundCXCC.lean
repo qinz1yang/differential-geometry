@@ -9,17 +9,6 @@ import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PullbackCross
 import DifferentialGeometry.Geometry.Thurston.EquivariantRoundMetricA3Algebra
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.HighCurvatureModelWitnesses
 
-/-!
-# CX-CAPCORE G1：neck 上的 Rm 上界（后缀 `_CXCC`）
-
-core-collar 延伸把 witness domain 沿 neck 轴向外延；新 domain 点的 `rm_bound` 需要一个**显式**的
-neck 曲率上界：`ε`-neck `nk`（中心 `x`、`Q = R(x)`）的 window 内每点
-`√|Rm_g|² ≤ 1200 · Q`（`SpatialNeck.sqrt_rmNormSq_map_le_CXCC`）。
-证明 = neckBuffer pullback 的 `C²` 接近（`exists_neckBuffer_pullback_bound`）+ 树内 Riemann 扰动
-`sqrt_normSq_metricRm04At_le_of_metricDerivNorm_le` + round cylinder 的 `|Rm|² = 1`
-（product 化为 `S²(√2)`，二维 `|Rm|² = R²`）+ scale / pullback / open restriction 的不变性。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -27,12 +16,12 @@ noncomputable section
 open Set Manifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 section Restrict
 
@@ -40,7 +29,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
-/-- open restriction 不改 `|Rm|²`（不需 inner product model；`rmNormSq_restrictOpen` 的一般版）。 -/
 theorem rmNormSq_restrictOpen_CXCC (g : SmoothRiemannianMetric I M)
     (U : TopologicalSpace.Opens M) [T2Space U] [IsManifold I 1 U] (y : U) :
     normSq0S (I := I) (M := U) (g.restrictOpen (I := I) U) y 4
@@ -60,7 +48,6 @@ theorem rmNormSq_restrictOpen_CXCC (g : SmoothRiemannianMetric I M)
   rw [normSq0S_restrictOpen_apply (I := I) g U 4 y
     (metricRm04At (I := I) (M := U) (g.restrictOpen (I := I) U) y), hRm]
 
-/-- scale：`|Rm_{c g}|² = c⁻² |Rm_g|²`。 -/
 theorem rmNormSq_scaleMetric_CXCC (c : ℝ) (hc : 0 < c) (g : SmoothRiemannianMetric I M)
     (x : M) :
     normSq0S (I := I) (scaleMetric (I := I) c hc g) x 4
@@ -75,7 +62,6 @@ end Restrict
 
 private local instance : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp⟩
 
-/-- round cylinder `S²(√2) × ℝ`：`|Rm|² = 1`。 -/
 theorem rmNormSq_roundCylinder_CXCC (y : NeckCylinder) :
     normSq0S roundCylinderMetric y 4 (metricRm04At roundCylinderMetric y) = 1 := by
   have hprod : (roundCylinderMetric : SmoothRiemannianMetric NeckCylinderModel NeckCylinder) =
@@ -89,11 +75,10 @@ theorem rmNormSq_roundCylinder_CXCC (y : NeckCylinder) :
     congr 1
     exact mul_comm _ _
   rw [hprod, normSq0S_metricRm04At_productReal,
-    GC.Geometry.normSq0S_metricRm04At_eq_sq_of_finrank_two (by simp), metricScalarAt_scaleMetric,
+    DifferentialGeometry.Geometry.normSq0S_metricRm04At_eq_sq_of_finrank_two (by simp), metricScalarAt_scaleMetric,
     metricScalarAt_roundMetric_eq (by norm_num)]
   norm_num
 
-/-- **neck 上的显式 Rm 上界**：`ε`-neck `nk`（中心 `x`）的 window 内，`√|Rm_g|² ≤ 1200 · R(x)`。 -/
 theorem SpatialNeck.sqrt_rmNormSq_map_le_CXCC {M : Type*} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M] [T2Space M]
     {g : SmoothRiemannianMetric I3 M} {eps : ℝ} {x : M}
@@ -142,4 +127,4 @@ theorem SpatialNeck.sqrt_rmNormSq_map_le_CXCC {M : Type*} [TopologicalSpace M]
   rw [inv_mul_le_iff₀ hQ] at hb
   linarith
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

@@ -7,7 +7,7 @@ open scoped Manifold ContDiff
 
 universe u
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 def OrientedThreeStage.toClosedOrientedManifold (P : OrientedThreeStage.{u}) :
     DifferentialGeometry.Topology.ClosedOrientedManifold.{u} 3 where
@@ -59,4 +59,4 @@ theorem OrientedThreeStage.ofClosedOrientedManifold_toClosedOrientedManifold
   obtain ⟨Carrier, orientation⟩ := M
   rfl
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

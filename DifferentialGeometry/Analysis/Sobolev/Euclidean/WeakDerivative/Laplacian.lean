@@ -62,7 +62,6 @@ theorem integral_mul_laplacian_eq_neg_integral_weak_gradient
       DeGiorgi.smoothGradField, D, mul_comm]
   exact hEq
 
-
 theorem integral_mul_laplacian_eq_of_hasWeakDiv
     {Ω : Set E} {u f : E → ℝ} {G : E → E}
     (hu : LocallyIntegrable u (volume.restrict Ω))
@@ -139,7 +138,6 @@ theorem integral_mul_laplacian_eq_neg_integral_weak_gradient_of_locallyIntegrabl
     simp only [PiLp.inner_apply, RCLike.inner_apply, conj_trivial,
       DeGiorgi.smoothGradField, D, mul_comm]
   exact hEq
-
 
 theorem integral_mul_laplacian_eq_of_hasWeakDiv_of_locallyIntegrableOn
     {Ω : Set E} {u f : E → ℝ} {G : E → E}

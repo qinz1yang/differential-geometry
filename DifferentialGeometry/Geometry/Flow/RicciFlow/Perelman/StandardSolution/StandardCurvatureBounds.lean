@@ -6,10 +6,10 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Shi.Local
 set_option autoImplicit false
 noncomputable section
 open Set Manifold DifferentialGeometry DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.RicciFlow
 open DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff Topology ENNReal BigOperators
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 
 def PartialStandardSolution.pointedFlow (S : PartialStandardSolution) :
@@ -29,9 +29,9 @@ theorem PartialStandardSolution.pointedFlow_complete (S : PartialStandardSolutio
 theorem PartialStandardSolution.initial_curvature_derivative_norm (S : PartialStandardSolution)
     (k : ℕ) (x : E3) :
     nablaKRm04NormSqIntrinsic S.toSolutionOn k 0 x =
-      normSq0S DifferentialGeometry.PDE.RicciFlow.StandardCap.metric x (4 + k)
-        (iterCov DifferentialGeometry.PDE.RicciFlow.StandardCap.metric 4
-          (metricRm04 DifferentialGeometry.PDE.RicciFlow.StandardCap.metric) k x) := by
+      normSq0S DifferentialGeometry.RicciFlow.StandardCap.metric x (4 + k)
+        (iterCov DifferentialGeometry.RicciFlow.StandardCap.metric 4
+          (metricRm04 DifferentialGeometry.RicciFlow.StandardCap.metric) k x) := by
   unfold nablaKRm04NormSqIntrinsic
   rw [nablaKRm_eq_iterCov]
   change normSq0S (S.metric 0) x (4 + k) (iterCov (S.metric 0) 4
@@ -41,7 +41,7 @@ theorem PartialStandardSolution.initial_curvature_derivative_norm (S : PartialSt
 theorem standard_initial_curvature_derivative_bounds :
     ∃ A : ℕ → ℝ, (∀ k, 0 < A k) ∧ ∀ S : PartialStandardSolution, ∀ k : ℕ, ∀ x : E3,
       Real.sqrt (nablaKRm04NormSqIntrinsic S.toSolutionOn k 0 x) ≤ A k := by
-  choose A hA hbound using DifferentialGeometry.PDE.RicciFlow.StandardCap.exists_pos_bound_iterCov_metricRm04
+  choose A hA hbound using DifferentialGeometry.RicciFlow.StandardCap.exists_pos_bound_iterCov_metricRm04
   refine ⟨A, hA, ?_⟩
   intro S k x
   rw [S.initial_curvature_derivative_norm]
@@ -85,4 +85,4 @@ theorem uniformStandardLifetime_curvature_derivative_bounds (δ θ : ℝ)
   apply hb.trans
   exact Finset.single_le_sum (fun j _ => Real.sqrt_nonneg _)
     (show k ∈ Finset.range (N + 1) from Finset.mem_range.mpr (by omega))
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

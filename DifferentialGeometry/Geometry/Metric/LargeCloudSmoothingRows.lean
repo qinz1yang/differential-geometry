@@ -1,29 +1,6 @@
 import DifferentialGeometry.Geometry.Metric.LargeCloudBufferedGraphProximity
 import DifferentialGeometry.Geometry.Metric.Cfs15StageOutput
 
-/-!
-# CFS12 and CFS13: the large spectral section and the global buffered graphs (row forms)
-
-Blueprint `master207B.tex`, CFS12 (`lem:fibration-cloud-large-spectral`, B:2513–2569) and CFS13
-(`prop:fibration-cloud-global-buffered-graphs`, B:2571–2626), with the standing hypotheses of
-B:2425–2449: a bounded cloud `S ⊆ S̃` with `k`-planes, radius bounded above and away from zero, (MCb)
-at the buffer `128b` (here with any `B ≥ 1`; the blueprint's `B = 5/3`), and the (CS) tests at
-quality `δ`. "Sufficiently small `δ`" is a threshold `δ₀(k, b, B) > 0` chosen before the data (the
-kernels' interior condition `δ((80B + 31)b + 2) < 1` is folded into it).
-
-* `cfs12_row_CFSA` (CFS12): on CFS11's selection, the weights `w_i` (cutoffs at `40br_i`) with
-  their jets on both reference balls `V_x = B(x, 8br_x)` (`x ∈ S`) and `V_i = B(x_i, 30br_i)`, the
-  spectral projector `Q` of `O = Σ w_i P_i` smooth of rank `dim H − k` on `Ω_b`, the single
-  section `η = Q(· − μ)` smooth on `Ω_b`, and (LS) for `Q` and `η` on both kinds of reference balls
-  (constants `C_m, E_m` independent of `dim H` and of the data).
-* `cfs13_row_CFSA` (CFS13): `W = {z ∈ U_b | η z = 0}` properly embedded in `U_b`, a smooth embedded
-  `k`-manifold; for every `x ∈ S` a smooth graph `g_x` over `B_{L_x}(0, 4br_x)` in `W` with
-  `|g_x| ≤ r_x/4`, the normal uniqueness on `|n| ≤ r_x`, (GG) `‖D^q g_x‖ ≤ F_m δ r_x^{1−q}` and (GI)
-  `W ∩ B(x, 3br_x) = G_x ∩ B(x, 3br_x)` (also `W ⊆ N_r(S̃)`).
-* `Cfs15StageOutput.cfs13_clauses_CFSA`: CFS13's conclusions at `b = ε⁻¹` read off a native output,
-  (GG) in the common-small-bound form `‖D^q g_x‖ ≤ (ε/3) r_x^{1−q}` (`q ≤ K + 1`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -31,14 +8,10 @@ noncomputable section
 open Set Metric DifferentialGeometry.Analysis
 open scoped BigOperators NNReal ContDiff Manifold
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 universe u
 
-/-- **CFS12** (`lem:fibration-cloud-large-spectral`): for `k`, `b ≥ 1`, `B ≥ 1` there are constants
-`C_m, E_m` and a threshold `δ₀ > 0` such that every cloud with the standing hypotheses and (CS) at
-quality `0 < δ ≤ δ₀` has CFS11's selection with the weights, the smooth rank-`(dim H − k)` spectral
-projector `Q`, the smooth section `η` on `Ω_b`, and (LS) on every reference ball. -/
 theorem cfs12_row_CFSA
     (k : ℕ) (b B : ℝ) (hb : 1 ≤ b) (hB : 1 ≤ B) :
     ∃ C E : ℕ → ℝ≥0, ∃ δ₀ : ℝ, 0 < δ₀ ∧
@@ -104,11 +77,6 @@ theorem cfs12_row_CFSA
     nlinarith
   exact hker H S T hST hS r P hdim rmin R δ hrmin hlower hupper hδ hint hscale hcloud
 
-/-- **CFS13** (`prop:fibration-cloud-global-buffered-graphs`): for `k`, `b ≥ 1`, `B ≥ 1` there are
-`F_m ≥ 0` and `δ₀ > 0` such that every cloud with the standing hypotheses ((MCb) on `S̃`) and (CS)
-at quality `0 < δ ≤ δ₀` has: `W = {z ∈ U_b | η z = 0}` properly embedded in `U_b` and a smooth
-embedded `k`-manifold, and for every `x ∈ S` one graph `G_x ⊆ W` over `B_{L_x}(0, 4br_x)` with (GG)
-and (GI) (plus `W ⊆ N_r(S̃)`). -/
 theorem cfs13_row_CFSA
     (k : ℕ) (b B : ℝ) (hb : 1 ≤ b) (hB : 1 ≤ B) :
     ∃ F : ℕ → ℝ, (∀ m, 0 ≤ F m) ∧ ∃ δ₀ : ℝ, 0 < δ₀ ∧
@@ -172,11 +140,6 @@ theorem cfs13_row_CFSA
     hint hscale hcloud
   simpa only [one_mul] using h
 
-/-- **CFS13 on a native output** (\`b = ε⁻¹\`): the zero set \`W = O.Z\` lies in the tube \`U_b\`, is properly
-embedded in \`U_b\` and a smooth embedded \`k\`-manifold; for every \`x ∈ S\` the graph \`g_x\` over
-\`B_{L_x}(0, 4br_x)\` is smooth, \`|g_x| ≤ r_x/4\`, its points lie in \`W\`, the normal coordinate is unique
-on \`|n| ≤ r_x\`, (GI) \`W ∩ B(x, 3br_x) = G_x ∩ B(x, 3br_x)\`, and (GG) in the common-small-bound form
-\`‖D^q g_x‖ ≤ (ε/3) r_x^{1−q}\` for \`q ≤ K + 1\`. -/
 theorem Cfs15StageOutput.cfs13_clauses_CFSA {H : Type*} [NormedAddCommGroup H]
     [InnerProductSpace ℝ H] [FiniteDimensional ℝ H] {k K : ℕ} {ε cw : ℝ} {S T : Set H}
     {r : H → ℝ} {P : H → Submodule ℝ H} (O : Cfs15StageOutput k K ε cw S T r P) :
@@ -202,4 +165,4 @@ theorem Cfs15StageOutput.cfs13_clauses_CFSA {H : Type*} [NormedAddCommGroup H]
     ⟨O.graph_smooth x, O.graph_mem x, fun _ ht _ hn => Cfs15StageOutput.graph_unique_iff ht hn,
       O.graph_eq x, fun j hj t ht => O.graph_jets x t ht j hj⟩⟩
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

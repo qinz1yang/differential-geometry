@@ -2,16 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.ZeroModel.ProjectiveBand
 import DifferentialGeometry.Topology.Manifold.BallChartOrientation
 import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.OppositeSum
 
-/-!
-# The polar ball chart of `ℝP³`
-
-Lane LFR54-QUOT (Q1). The affine chart `v ↦ [(v, 1) / √(1 + ‖v‖²)]` of
-`P = projectiveThreeSpaceLift` is a ball chart (`bandBallChart`) whose unit ball is exactly the
-polar cap `{w₃² > ½}` (`bandChart_image_ball`), the complement of the equatorial band, and whose unit sphere is the
-level `{w₃² = ½}` (`bandChart_image_sphere`). Reflecting it if necessary gives an ORIENTED ball
-chart with the same unit-ball and unit-sphere images (`exists_orientedBallChart_image_ball_eq`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -29,7 +19,6 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "E4" => EuclideanSpace ℝ (Fin 4)
 local notation "S3" => sphere (0 : EuclideanSpace ℝ (Fin 4)) 1
 
-/-- `ℝ⁴` has dimension `3 + 1`. -/
 local instance finrankFourFactChart_LFR54QUOT : Fact (finrank ℝ E4 = 3 + 1) := ⟨by simp⟩
 
 theorem chartSphere_mem (v : E3) : (√(1 + ‖v‖ ^ 2))⁻¹ • e4Join v 1 ∈ S3 := by
@@ -41,14 +30,11 @@ theorem chartSphere_mem (v : E3) : (√(1 + ‖v‖ ^ 2))⁻¹ • e4Join v 1 �
   have hp : (0 : ℝ) < 1 + ‖v‖ ^ 2 := by positivity
   exact inv_mul_cancel₀ (Real.sqrt_pos.mpr hp).ne'
 
-/-- The point `(v, 1) / √(1 + ‖v‖²)` of `S³`. -/
 def chartSphere (v : E3) : S3 := ⟨_, chartSphere_mem v⟩
 
-/-- The affine chart `v ↦ [(v, 1) / √(1 + ‖v‖²)]`. -/
 def bandChartMap (v : E3) : projectiveThreeSpaceLift.{u}.Carrier :=
   rpUp (rpGroup.projection (chartSphere v))
 
-/-- `w ↦ w' / w₃` on `S³`. -/
 def chartInvSphere (x : S3) : E3 := ((x : E4) 3)⁻¹ • e4Head (x : E4)
 
 theorem chartInvSphere_invariant (x y : S3) (h : rpGroup.projection x = rpGroup.projection y) :
@@ -58,7 +44,6 @@ theorem chartInvSphere_invariant (x y : S3) (h : rpGroup.projection x = rpGroup.
   · simp only [chartInvSphere, coe_neg_sphere, e4Head_neg, PiLp.neg_apply, inv_neg, neg_smul,
       smul_neg, neg_neg]
 
-/-- The inverse of the affine chart. -/
 def bandChartInv (y : projectiveThreeSpaceLift.{u}.Carrier) : E3 :=
   orbitLift rpGroup chartInvSphere chartInvSphere_invariant (rpDown y)
 
@@ -152,7 +137,6 @@ theorem contMDiffAt_bandChartInv {y : projectiveThreeSpaceLift.{u}.Carrier} (hy 
   exact contMDiffAt_orbitLift_rpDown chartInvSphere chartInvSphere_invariant x
     (h1.contMDiffAt.comp x (contMDiff_coe_sphere x))
 
-/-- **The affine chart** as a partial diffeomorphism `ℝ³ → P` onto `{w₃ ≠ 0}`. -/
 def bandChart : PartialDiffeomorph 𝓘(ℝ, E3) (𝓡 3) E3 projectiveThreeSpaceLift.{u}.Carrier ∞ where
   toFun := bandChartMap
   invFun := bandChartInv
@@ -170,12 +154,10 @@ def bandChart : PartialDiffeomorph 𝓘(ℝ, E3) (𝓡 3) E3 projectiveThreeSpac
   contMDiffOn_toFun := contMDiff_bandChartMap.contMDiffOn
   contMDiffOn_invFun := fun _ hy => (contMDiffAt_bandChartInv hy).contMDiffWithinAt
 
-/-- The affine chart as a ball chart. -/
 def bandBallChart : BallChart 3 (𝓡 3) projectiveThreeSpaceLift.{u}.Carrier where
   chart := bandChart
   closedBall_subset_source := fun _ _ => trivial
 
-/-- The unit ball of the affine chart is the polar cap `{w₃² > ½}`. -/
 theorem bandChart_image_ball :
     (bandChart.{u} : E3 → projectiveThreeSpaceLift.{u}.Carrier) '' ball 0 1 =
       {y | 1 / 2 < bandFn y} := by
@@ -199,7 +181,6 @@ theorem bandChart_image_ball :
       linarith
     nlinarith [norm_nonneg (bandChartInv y)]
 
-/-- The unit sphere of the affine chart is the level `{w₃² = ½}`. -/
 theorem bandChart_image_sphere :
     (bandChart.{u} : E3 → projectiveThreeSpaceLift.{u}.Carrier) '' sphere 0 1 =
       {y | bandFn y = 1 / 2} := by
@@ -219,7 +200,6 @@ theorem bandChart_image_sphere :
     have h1 : ‖bandChartInv y‖ ^ 2 = 1 := by rw [h]; norm_num
     exact (pow_eq_one_iff_of_nonneg (norm_nonneg _) two_ne_zero).mp h1
 
-/-- **An oriented ball chart of `ℝP³` agreeing with the affine chart up to `x ↦ -x`.** -/
 theorem exists_orientedBallChart_bandChartMap :
     ∃ c : OrientedBallChart projectiveThreeSpaceLift.{u}.toClosedOrientedManifold,
       (∀ x, c.chart x = bandChartMap x) ∨ (∀ x, c.chart x = bandChartMap (-x)) := by
@@ -260,8 +240,6 @@ theorem orientedBallChart_image_eq_of_bandChartMap
   · rw [image_congr fun x _ => hc x]
     exact image_comp_neg_of_symm _ hS
 
-/-- **An oriented ball chart of `ℝP³` whose unit ball is the polar cap `{w₃² > ½}`** and whose
-unit sphere is the level `{w₃² = ½}`. -/
 theorem exists_orientedBallChart_image_ball_eq :
     ∃ c : OrientedBallChart projectiveThreeSpaceLift.{u}.toClosedOrientedManifold,
       c.chart '' ball (0 : E3) 1 = {y | 1 / 2 < bandFn.{u} y} ∧

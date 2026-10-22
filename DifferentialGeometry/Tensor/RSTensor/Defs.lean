@@ -8,13 +8,12 @@ import DifferentialGeometry.Bundle.TangentSpace
 import Mathlib.Geometry.Manifold.VectorBundle.Hom
 import Mathlib.Geometry.Manifold.VectorBundle.Tangent
 import Mathlib.LinearAlgebra.Multilinear.FiniteDimensional
-open DifferentialGeometry.Tensor.Multilinear
 
+open DifferentialGeometry.Tensor.Multilinear
 
 namespace DifferentialGeometry
 namespace Tensor0SBundle
 noncomputable section
-
 
 open Bundle Set IsManifold ContinuousLinearMap
 

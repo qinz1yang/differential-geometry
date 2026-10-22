@@ -1,7 +1,5 @@
 import DifferentialGeometry.Geometry.MinimalSurface.Width.Class
 
-
-
 noncomputable section
 
 open Set Function ContinuousMap Manifold DifferentialGeometry
@@ -13,7 +11,6 @@ namespace DifferentialGeometry.Topology
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
   [CompactSpace M] [Nonempty M] {n m : ℕ}
-
 
 def regularSphereFamilyChange
     (e : M → EuclideanSpace ℝ (Fin n))
@@ -36,7 +33,6 @@ def regularSphereFamilyChange
   let : TopologicalSpace (regularContractibleLoop E M) := regularContractibleLoopTopology a ha
   exact ⟨fun k => Γ k, (continuous_regularContractibleLoop_iff a ha _).mpr hnew⟩
 
-
 theorem regularSphereFamilyChange_mem
     (e : M → EuclideanSpace ℝ (Fin n))
     (he : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ e)
@@ -57,7 +53,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
   [CompactSpace M] [Nonempty M] [T3Space M] {n m : ℕ}
 
-
 theorem regularFamilyMaximum_change (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (e : M → EuclideanSpace ℝ (Fin n))
     (he : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ e)
@@ -68,7 +63,6 @@ theorem regularFamilyMaximum_change (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (Γ : regularSphereFamily e (he.of_le (by exact_mod_cast le_top))) :
     regularFamilyMaximum g a ha (regularSphereFamilyChange e he hemb hi a ha Γ) =
       regularFamilyMaximum g e (he.of_le (by exact_mod_cast le_top)) Γ := rfl
-
 
 theorem classFamilyMaxima_eq_embedding (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (e : M → EuclideanSpace ℝ (Fin n))
@@ -89,8 +83,6 @@ theorem classFamilyMaxima_eq_embedding (g : SmoothRiemannianMetric 𝓘(ℝ, E) 
   · rintro _ ⟨Γ, hΓ, rfl⟩
     exact ⟨regularSphereFamilyChange a ha hamb hai e _ Γ,
       (regularSphereFamilyChange_mem a ha hamb hai e _ hemb Γ ξ).mpr hΓ, rfl⟩
-
-
 
 theorem classWidth_eq_embedding (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (e : M → EuclideanSpace ℝ (Fin n))

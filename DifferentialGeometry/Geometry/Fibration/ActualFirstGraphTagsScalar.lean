@@ -1,22 +1,5 @@
 import DifferentialGeometry.Geometry.Fibration.ActualFirstGraphTags
 
-/-!
-# TCP05: the own, scale and unlisted blocks of `R_i⁻¹𝓔⁰` near a point of `D_i`
-
-Blueprint `master207B.tex`, TCP05 (B:5537–5594): "Use the own block `(a, 1)`, the constant scale
-coordinate `1` ... Unlisted model blocks are zero." and "On the entire original set `|η_i| ≤ 8`
-... its own block is exactly `(η_i, 1)`, including its derivative"; "the scale-coordinate error is
-at most `10Λ`" (`σ = ρ/R_i`, `|σ − 1| ≤ 10Λ`, `|Dσ| ≤ Λ` on `D_i`).
-
-* `tg_own_tag_KA7`: on `{|η_i| ≤ 8} ∩ B(i, 200R)` the own block of `R⁻¹𝓔⁰` is `(η_i, 1)` and its
-  derivative is that of `a ↦ (a, 1)` along `dη_i` (no error: the bump plateau, closed by
-  continuity).
-* `tg_scale_tag_KA7`: the scale block `(0, ρ)`: value error `|ρ/R − 1| ≤ 10Λ` on `D_i`, derivative
-  `R⁻¹|dρ(w)| ≤ Λ|w|` (`|w|` of `R⁻²g`) against the constant model block `(0, 1)`.
-* `tg_unlisted_tag_KA7`: a block whose cutoff has `x` outside its closed support vanishes at `x`
-  together with its derivative.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -26,7 +9,7 @@ open scoped ContDiff Manifold Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-open DifferentialGeometry.Analysis DifferentialGeometry.Analysis.Calculus GC.MetricGeometry
+open DifferentialGeometry.Analysis DifferentialGeometry.Analysis.Calculus DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
@@ -37,22 +20,17 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-- The scalar action on a block `ℓ²(ℝ² × ℝ)` is continuous (given directly: the instance search
-for it times out). -/
 local instance instContinuousSMulPlaneBlock_KA7S : ContinuousSMul ℝ (WithLp 2 (ℝ² × ℝ)) :=
   IsBoundedSMul.continuousSMul
 
 section Plateau
 
-/-- On the plateau `‖v‖ ≤ 8` the unit-scale circle block `scaledCutoffBlock 1 ψ` is `(v, 1)`. -/
 theorem scaledCutoffBlock_one_eq_KA7 {v : ℝ²} (hv : ‖v‖ ≤ 8) :
     scaledCutoffBlock 1 (circleCutoffBump_LC87 : ℝ² → ℝ) v = WithLp.toLp 2 (v, 1) := by
   have h1 : circleCutoffBump_LC87 v = 1 :=
     circleCutoffBump_LC87.one_of_mem_closedBall (mem_closedBall_zero_iff.mpr hv)
   rw [scaledCutoffBlock, inv_one, one_smul, h1, one_smul, mul_one]
 
-/-- On the plateau `‖v‖ ≤ 8` the derivative of `scaledCutoffBlock 1 ψ` is that of `a ↦ (a, 1)`
-(equal on the open ball, closed by continuity of both derivatives). -/
 theorem fderiv_scaledCutoffBlock_one_eq_KA7 {v : ℝ²} (hv : ‖v‖ ≤ 8) :
     fderiv ℝ (scaledCutoffBlock 1 (circleCutoffBump_LC87 : ℝ² → ℝ)) v =
       fderiv ℝ (fun a : ℝ² => (WithLp.toLp 2 (a, (1 : ℝ)) : WithLp 2 (ℝ² × ℝ))) v := by
@@ -94,8 +72,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {N C : X → Type} [∀ a, MetricSpace (N a)] [∀ a, ChartedSpace E3 (N a)]
   [∀ a, MetricSpace (C a)] {o : ∀ a, C a} {δ εr e T V : ℝ}
 
-/-- **An unlisted block**: if `x` is outside the closed support of the cutoff of the tag `t`, the
-block of `𝓔⁰` vanishes at `x` and has zero derivative there. -/
 theorem tg_unlisted_tag_KA7
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) {t : CGPTag L Z} {x : X}
@@ -107,7 +83,6 @@ theorem tg_unlisted_tag_KA7
   rw [blockMap_apply, image_eq_zero_of_notMem_tsupport hx, mul_zero, zero_smul]
   rfl
 
-/-- The scale block of `𝓔⁰` is `(0, ρ)`. -/
 theorem cgpGlobalMap_scale_eq_KA7
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (y : X) :
@@ -115,9 +90,6 @@ theorem cgpGlobalMap_scale_eq_KA7
   change WithLp.toLp 2 ((ρ y * 1) • (0 : ℝ²), ρ y * 1) = _
   rw [smul_zero, mul_one]
 
-/-- **The scale block at a point of `D_i`** (`ρ` smooth and `Λ`-Lipschitz): value error
-`|ρ(x)/R − 1| ≤ 10Λ` against the constant `(0, 1)`, and derivative `R⁻¹|dρ(w)| ≤ Λ|w|` (`|w|` of
-`R⁻²g`, `R = ρ(i)`). -/
 theorem tg_scale_tag_KA7
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (hΛ : 0 ≤ Λ) {i x : X}
@@ -179,27 +151,21 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
 
-/-- The model metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricN_TCP05_KA7
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPackets`, as a named local instance. -/
 local instance instChartedN_TCP05_KA7
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricC_TCP05_KA7
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- **The own block** at a point `x ∈ B(i, 200R)` with `|η_i(x)| ≤ 8`: `R⁻¹𝓔⁰(x)` has own block
-exactly `(η_i(x), 1)`, and its derivative along `w` is the derivative of `a ↦ (a, 1)` along
-`dη_i(w)` (no error). -/
 theorem tg_own_tag_KA7
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     {i : X} (hi : i ∈ P.circle.centres) (j : P.circle.finite_centres.toFinset) (hji : j.1 = i)

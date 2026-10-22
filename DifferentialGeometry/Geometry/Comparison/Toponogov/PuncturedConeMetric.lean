@@ -86,7 +86,6 @@ private theorem coneDistance_triangle_on_completed_directions
     obtain ⟨k, rfl⟩ := C.angles.classOf_surjective z
     exact coneDistance_triangle_of_approximation C i j k ha hb hc
 
-
 @[instance_reducible]
 def PuncturedConeApproximation.annulusMetricSpace
     (C : PuncturedConeApproximation q r) {a b : ℝ} (ha : 0 < a) :

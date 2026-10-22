@@ -1,19 +1,14 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopShellRound
 
-/-!
-Both actual boundary levels of the concrete shell rounding are regular.
-The true radial curve gives a nonzero derivative at every inner or outer zero point.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-open Set Function Metric Manifold DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint
-open GC.GraphManifold
+open Set Function Metric Manifold DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 private theorem radialNorm_deriv (z : EuclideanSpace ℝ (Fin 2)) :
     HasDerivAt (fun s : ℝ => ‖s • z‖ ^ 2) (2 * ‖z‖ ^ 2) 1 := by
@@ -109,4 +104,4 @@ theorem loopShellRounding_regular {z : EuclideanSpace ℝ (Fin 2)}
         (ne_of_gt (div_pos (by rw [ho]; norm_num) hpos))
     exact hdne (hcomp0.unique hphi).symm
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

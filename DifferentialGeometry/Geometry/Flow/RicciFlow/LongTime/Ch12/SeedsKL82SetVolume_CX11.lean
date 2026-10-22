@@ -9,11 +9,11 @@ noncomputable section
 
 open Set Manifold MeasureTheory DifferentialGeometry
   DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
-  DifferentialGeometry.PDE.RicciFlow
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+  DifferentialGeometry.RicciFlow
+  DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -21,8 +21,6 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeModel ∞ M] [T2Space M]
   {D : RealTimeInterval}
 
-/-- A one-sided Ricci lower bound gives forward metric growth at a fixed point.
-The estimate is local in space and permits both endpoints of a smooth slab. -/
 theorem inner_le_exp_of_ricci_lower_CX11
     (S : SolutionOn (I := ThreeModel) (M := M) D) (hS : IsSolutionOn S)
     {a b k : ℝ} (hab : a ≤ b) (hcar : Icc a b ⊆ D.carrier)
@@ -63,9 +61,6 @@ theorem inner_le_exp_of_ricci_lower_CX11
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-/-- Volume distortion of a fixed measurable set from a Ricci lower bound only on
-that set. With `k = 2 / r0²`, the factor is exactly `exp (6 (b-a) / r0²)`.
-No upper curvature bound or completeness is required. -/
 theorem setVolume_le_exp_of_ricci_lower_CX11 [SigmaCompactSpace M]
     (S : SolutionOn (I := ThreeModel) (M := M) D) (hS : IsSolutionOn S)
     {a b k : ℝ} (hab : a ≤ b) (hcar : Icc a b ⊆ D.carrier)
@@ -87,8 +82,6 @@ theorem setVolume_le_exp_of_ricci_lower_CX11 [SigmaCompactSpace M]
     ring
   rwa [he] at hh
 
-/-- The same comparison written in the backward direction needed for traced
-sets. Multiplication in `ℝ≥0∞` keeps the result valid without finite-volume assumptions. -/
 theorem setVolume_ge_exp_of_ricci_lower_CX11 [SigmaCompactSpace M]
     (S : SolutionOn (I := ThreeModel) (M := M) D) (hS : IsSolutionOn S)
     {a b k : ℝ} (hab : a ≤ b) (hcar : Icc a b ⊆ D.carrier)
@@ -104,4 +97,4 @@ theorem setVolume_ge_exp_of_ricci_lower_CX11 [SigmaCompactSpace M]
   rwa [← mul_assoc, ← ENNReal.ofReal_mul (Real.exp_pos _).le,
     ← Real.exp_add, neg_add_cancel, Real.exp_zero, ENNReal.ofReal_one, one_mul] at hh
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

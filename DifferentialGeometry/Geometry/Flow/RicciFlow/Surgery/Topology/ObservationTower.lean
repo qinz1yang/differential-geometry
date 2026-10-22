@@ -8,7 +8,7 @@ import Mathlib.Algebra.Order.Archimedean.Real.Basic
 noncomputable section
 open Bundle Manifold Set
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -29,10 +29,8 @@ namespace ObservationTower
 open ObservedHistory
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} (T : ObservationTower P g)
 
-
 def atIndex (n : ℕ) (b : ℝ) (hb : 0 ≤ b) (hbn : b ≤ (n : ℝ)) : ObservedHistory.{u} :=
   (T.history n).restrict ⟨b, hb, by rw [T.horizon_eq]; exact hbn⟩
-
 
 def initialAtIndex (n : ℕ) (b : ℝ) (hb : 0 ≤ b) (hbn : b ≤ (n : ℝ)) :
     InitialIdentification P g (T.atIndex n b hb hbn) :=
@@ -47,12 +45,10 @@ def initialAtIndex (n : ℕ) (b : ℝ) (hb : 0 ≤ b) (hbn : b ≤ (n : ℝ)) :
 def observe (b : ℝ) (hb : 0 ≤ b) : ObservedHistory.{u} :=
   T.atIndex (Nat.ceil b) b hb (Nat.le_ceil b)
 
-
 def observeInitial (b : ℝ) (hb : 0 ≤ b) : InitialIdentification P g (T.observe b hb) :=
   T.initialAtIndex (Nat.ceil b) b hb (Nat.le_ceil b)
 
 @[simp] theorem observe_horizon (b : ℝ) (hb : 0 ≤ b) : (T.observe b hb).horizon = b := rfl
-
 
 theorem integer_restrict (n m : ℕ) (hnm : n ≤ m) :
     (T.atIndex m n (Nat.cast_nonneg n) (by exact_mod_cast hnm)).SamePresentation
@@ -81,7 +77,6 @@ theorem initial_heq (n m : ℕ) (hnm : n ≤ m) : HEq (T.initial m).map (T.initi
   | base => exact HEq.rfl
   | succ m hnm ih => exact (T.initial_successor m).trans ih
 
-
 theorem atIndex_compat (n m : ℕ) (hnm : n ≤ m)
     (b : ℝ) (hb : 0 ≤ b) (hbn : b ≤ (n : ℝ)) :
     (T.atIndex m b hb (hbn.trans (by exact_mod_cast hnm))).SamePresentation
@@ -94,7 +89,6 @@ theorem atIndex_compat (n m : ℕ) (hnm : n ≤ m)
     ((T.history m).restrict a) (T.integer_restrict n m hnm) t
   exact hn.symm.trans hc
 
-
 theorem atIndex_independent (n m : ℕ) (b : ℝ) (hb : 0 ≤ b)
     (hbn : b ≤ (n : ℝ)) (hbm : b ≤ (m : ℝ)) :
     (T.atIndex n b hb hbn).SamePresentation (T.atIndex m b hb hbm) := by
@@ -106,13 +100,11 @@ theorem observe_eq_atIndex (n : ℕ) (b : ℝ) (hb : 0 ≤ b) (hbn : b ≤ (n : 
     (T.observe b hb).SamePresentation (T.atIndex n b hb hbn) :=
   T.atIndex_independent (Nat.ceil b) n b hb (Nat.le_ceil b) hbn
 
-
 theorem initialAtIndex_heq (n m : ℕ) (b : ℝ) (hb : 0 ≤ b)
     (hbn : b ≤ (n : ℝ)) (hbm : b ≤ (m : ℝ)) :
     HEq (T.initialAtIndex n b hb hbn).map (T.initialAtIndex m b hb hbm).map :=
   (T.initial_heq n (max n m) (le_max_left n m)).symm.trans
     (T.initial_heq m (max n m) (le_max_right n m))
-
 
 theorem observe_restrict (a b : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) (hab : a ≤ b) :
     ((T.observe b hb).restrict ⟨a, ha, hab⟩).SamePresentation (T.observe a ha) := by
@@ -122,7 +114,6 @@ theorem observe_restrict (a b : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) (hab : a ≤ 
   have hn := restrict_restrict (T.history n) t ⟨a, ha, hab⟩
   have he := T.observe_eq_atIndex n a ha (hab.trans (Nat.le_ceil b))
   exact hn.trans he.symm
-
 
 theorem observeInitial_restrict_heq (a b : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) (hab : a ≤ b) :
     HEq ((T.observeInitial b hb).restrict ⟨a, ha, hab⟩).map (T.observeInitial a ha).map :=
@@ -139,11 +130,9 @@ private theorem eventTimes_eq_of_same {H K : ObservedHistory.{u}}
     (R : H.SamePresentation K) : H.eventTimes = K.eventTimes :=
   Subset.antisymm (eventTimes_subset_of_same R) (eventTimes_subset_of_same R.symm)
 
-
 theorem atIndex_eventTimes (n : ℕ) (b : ℝ) (hb : 0 ≤ b) (hbn : b ≤ (n : ℝ)) :
     (T.atIndex n b hb hbn).eventTimes = (T.history n).eventTimes ∩ Ioc 0 b :=
   (T.history n).restrict_eventTimes _
-
 
 theorem eventTimes_mono (n m : ℕ) (hnm : n ≤ m) :
     (T.history n).eventTimes ⊆ (T.history m).eventTimes := by
@@ -151,7 +140,6 @@ theorem eventTimes_mono (n m : ℕ) (hnm : n ≤ m) :
   rw [T.atIndex_eventTimes] at he
   rw [← he]
   exact inter_subset_left
-
 
 def eventTimes : Set ℝ := ⋃ n : ℕ, (T.history n).eventTimes
 
@@ -186,7 +174,6 @@ theorem observe_unique (b : ℝ) (hb : 0 ≤ b) (H : ObservedHistory.{u})
     H.SamePresentation (T.observe b hb) ∧ HEq A.map (T.observeInitial b hb).map :=
   ⟨hH (Nat.ceil b) (Nat.le_ceil b), hA (Nat.ceil b) (Nat.le_ceil b)⟩
 
-
 theorem eventTimes_pos {s : ℝ} (hs : s ∈ T.eventTimes) : 0 < s := by
   obtain ⟨n, hn⟩ := mem_iUnion.mp hs
   obtain ⟨i, rfl⟩ := hn
@@ -199,7 +186,6 @@ theorem eventTimes_finite_Icc (a b : ℝ) : (T.eventTimes ∩ Icc a b).Finite :=
   apply (T.eventTimes_finite (max 0 b) (le_max_left 0 b)).subset
   rintro s ⟨hs, hsb⟩
   exact ⟨hs, T.eventTimes_pos hs, hsb.2.trans (le_max_right 0 b)⟩
-
 
 theorem observe_slice_stage (a b : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) (hab : a ≤ b)
     (t : Icc (0 : ℝ) a) :
@@ -298,7 +284,6 @@ private theorem initial_component_inv_mem (A : InitialIdentification P g H)
   have hy := congrArg A.map.symm.continuous.connectedComponentsMap y.property
   exact hy
 
-
 def actualComponentDiffeomorph (A : InitialIdentification P g H)
     (c : ConnectedComponents (H.stage 0).Carrier) :
     (P.component (A.sourceComponent c)).Carrier ≃ₘ⟮ThreeModel, ThreeModel⟯
@@ -322,7 +307,6 @@ theorem actualComponentDiffeomorph_coe (A : InitialIdentification P g H)
     (c : ConnectedComponents (H.stage 0).Carrier)
     (x : (P.component (A.sourceComponent c)).Carrier) :
     (A.actualComponentDiffeomorph c x).1 = A.map x.1 := rfl
-
 
 theorem actualComponentDiffeomorph_mfderiv (A : InitialIdentification P g H)
     (c : ConnectedComponents (H.stage 0).Carrier)
@@ -574,4 +558,4 @@ theorem observe_ancestry_restrict (a b : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) (hab
   intro j
   exact (R.finite_ancestry earlier terminalK hterminal j).trans (hf _)
 end ObservationTower
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

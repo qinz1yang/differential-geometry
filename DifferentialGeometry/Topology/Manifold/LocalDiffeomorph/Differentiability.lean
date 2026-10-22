@@ -1,6 +1,5 @@
 import Mathlib.Geometry.Manifold.LocalDiffeomorph
 
-
 noncomputable section
 
 open scoped ContDiff Manifold Topology

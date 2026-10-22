@@ -6,9 +6,9 @@ import DifferentialGeometry.Topology.Order.IntermediateValue
 noncomputable section
 open Filter Set
 open scoped Topology Manifold ContDiff ENNReal
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Riemannian.Geodesic
 universe u
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
@@ -81,4 +81,4 @@ theorem exists_high_curvature_geodesic_tail {kappa : ℝ} (hkappa : 0 < kappa) :
   rw [hnum] at hh
   exact (not_le.mpr hy) hh
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

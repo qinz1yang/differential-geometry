@@ -1,29 +1,18 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySphereCutDrillWidth
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.RegularFibreOpenSaturatedTube
 
-/-!
-# Consumer of the relative drilling width
-
-`exists_regularFibreTube_relativeWidth`: in every fibred piece of every raw presentation (ports
-allowed) there is an open saturated regular fibre tube in the cut interior together with one width
-that shrinks the pairing collars, the external collars of the cut carrier and the external collars
-of the carrier off its closed radius-two part — the input data of the relative drilling.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-/-- Every fibred piece of a raw presentation with ports carries a regular fibre tube and one
-collar width avoiding it. -/
 theorem exists_regularFibreTube_relativeWidth {W : CompactCarrier.{u}}
     (G : RawGraphPresentation W) (i : Fin G.components.count) :
     ∃ (φ : PartialDiffeomorph (𝓘(ℝ, ℂ).prod (𝓡 1)) G.cutCarrier.model
@@ -49,4 +38,4 @@ theorem exists_regularFibreTube_relativeWidth {W : CompactCarrier.{u}}
   have hI : φ.target ⊆ G.cutCarrier.interior := fun x hx => (htarget hx).2
   exact ⟨φ, h3, hI, fun x hx => (htarget hx).1, exists_fibreRelativeWidth G φ h3 hI⟩
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

@@ -7,10 +7,10 @@ noncomputable section
 open Set TopologicalSpace
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness (solutionOnRestrictOpen)
-open DifferentialGeometry.PDE.RicciFlow.Perelman (FlowMetricBall)
+open DifferentialGeometry.RicciFlow.Perelman (FlowMetricBall)
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 section ComponentTransfer
 
@@ -79,9 +79,9 @@ theorem no_local_collapsing_of_compactSpace {T : ℝ} (hT : 0 < T)
 
 end Components
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage
 
 universe u
 
@@ -128,4 +128,4 @@ theorem exists_uniform_kappaNoncollapsed_initial_of_pos (P : OrientedThreeStage.
           B.IsRmControlled → B.IsKappaNoncollapsed κ :=
   P.exists_uniform_kappaNoncollapsed_initial g fun _ G _ => P.noLocalCollapsing_incomingSlab G hρ
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage
+end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage

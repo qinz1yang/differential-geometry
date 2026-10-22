@@ -2,23 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.SimultaneousCircleProduction
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.ScaledMinimizingDirections
 import DifferentialGeometry.Geometry.Collapse.LocalExport.CircleChart
 
-/-!
-# Circle charts with their original long derivative tests (review-42 packet (i), kernels)
-
-`exists_large_ball_rankTwo_coordinate_parameters` (`SimultaneousCircleProduction.lean`, Codex X77)
-builds the rank-two coordinate on `B(q, 200)` by rescaling with `1/201` and keeps only smoothness,
-rank, a Lipschitz bound and the value error; the original long derivative tests of
-`exists_rankTwo_adapted_coordinate_parameters` (RankTwoAdaptedCoordinates.lean) are dropped there.
-
-* `rescaled_rankTwo_tests_LC87`: the tests of the coordinate `η_c` at the scale `201⁻¹ d` (metric
-  `201⁻² g`) give, for `η = 201 η_c`, the tests at the original scale: for `x ∈ B(q, 200)`,
-  `z ∈ B(q, 201R)`, `201 < d(x, z)` and a `g`-unit initial velocity `w` of a geodesic reaching `z`,
-  `‖dη_x(w) - d(x, z)⁻¹ (F(z) - F(x))₁‖ < ε` (geodesics of `201⁻² g` are those of `g`,
-  `intrinsicGeodesic_radialScaled_eq`, reparametrized by `intrinsicGeodesic_smul`).
-* `exists_large_ball_rankTwo_coordinate_with_tests`: X77's large-ball coordinate (same proof, with
-  the constant written `201⁻¹`) together with the `(1 + γ)`-Lipschitz bound and the original tests.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -29,7 +12,7 @@ open DifferentialGeometry.Topology.Ehresmann
 open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
-open GC.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
+open DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -50,8 +33,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsRiemannianManifold I M] [hM : CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
-/-- **The tests at scale `201⁻¹ d` give the tests at the original scale** (see the module
-docstring). -/
 theorem rescaled_rankTwo_tests_LC87 (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g) {Y : Type*} [MetricSpace Y] {q : M} {y₀ : Y}
     {β : ℝ} (F : KleinerLottApprox q (WithLp.toLp 2 ((0 : ℝ²), y₀)) β) (ηc : M → ℝ²)
@@ -323,12 +304,6 @@ theorem exists_large_ball_rankTwo_coordinate_with_tests {γ : ℝ}
       linarith
     exact (htransport ηc ε (ε⁻¹ + 3) htests hder x hx z hz' hxz w hw hgeo).trans_le hγε
 
-/-- **A circle chart with its original tests (X77 level).** The constants of X77
-(`exists_early_simultaneous_circle_packet_parameters`): `a₂` before `γ`, `β₀` from `γ`. For a
-normalized point with an actual Kleiner–Lott map to a two-dimensional nonnegative length space and
-an actual `(2, β)`-splitting `F` (with `sec ≥ -β²` on `B(q, β⁻¹)`) there is an LC83 circle chart
-centred at `q` whose coordinate is `(1 + γ)`-Lipschitz on `B(q, 200)`, within `γ` of `F₁`, at most
-`8` on `B(q, 2)`, and satisfies the original long derivative tests against the SAME `F`. -/
 theorem exists_circleChart_with_tests :
     ∃ a₂ : ℝ, 0 < a₂ ∧ ∀ (γ : ℝ), 0 < γ → γ < 1 / 10 →
       ∃ β₀ : ℝ, 0 < β₀ ∧ β₀ ≤ a₂ ∧

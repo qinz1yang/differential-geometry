@@ -15,7 +15,6 @@ def cokernelDescAt (n : ℕ) {M : ModuleCat.{v} k} (φ : K.X n ⟶ M) (hφ : i.f
   (PreservesCokernel.iso (_root_.HomologicalComplex.eval _ _ n) i).hom ≫
     cokernel.desc (i.f n) φ hφ
 
-
 @[reassoc (attr := simp)]
 theorem cokernel_π_descAt (n : ℕ) {M : ModuleCat.{v} k} (φ : K.X n ⟶ M) (hφ : i.f n ≫ φ = 0) :
     (cokernel.π i).f n ≫ cokernelDescAt i n φ hφ = φ := by
@@ -25,9 +24,7 @@ theorem cokernel_π_descAt (n : ℕ) {M : ModuleCat.{v} k} (φ : K.X n ⟶ M) (h
 
 variable (a : A ⟶ A) (b : K ⟶ K) (hab : i ≫ b = a ≫ i)
 
-
 def cokernelEndomorphism : cokernel i ⟶ cokernel i := cokernel.map i i a b hab
-
 
 @[reassoc (attr := simp)]
 theorem cokernel_π_endomorphism :

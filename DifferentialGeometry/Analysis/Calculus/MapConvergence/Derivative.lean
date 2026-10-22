@@ -110,7 +110,6 @@ noncomputable def pullbackForm
     (q : (F →L[ℝ] F →L[ℝ] ℝ) × (E →L[ℝ] F)) : E →L[ℝ] E →L[ℝ] ℝ :=
   q.1.bilinearComp q.2 q.2
 
-
 @[simp]
 theorem pullbackForm_apply (B : F →L[ℝ] F →L[ℝ] ℝ) (D : E →L[ℝ] F) (u v : E) :
     pullbackForm (B, D) u v = B (D u) (D v) :=

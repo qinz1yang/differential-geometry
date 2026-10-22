@@ -2,33 +2,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6ShallowT1Fin
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6AnchorFourthBcadP6AN4
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6AnchorFourthFinalHgoodP6AN4
 
-/-!
-# final 支 `hbcadC`（SHALLOW T0）⇐ T1 final 壳；ANCHOR4 final 全链 hbcadC 槽付清
-（O-CH11-T1FINAL G2，后缀 `_P6TF`）
-
-HBCADC final 支 BLOCKED 的 repair (R1) 落地：
-* `ObservedHistory.hbcadC_final_of_pickedCenter_P6TF`（PROVISIONAL[`hPCF` + T1 late-K 组 + final 背景
-  `hpinchF hderF` + `hdistQC`]）：结论 = SHALLOW T0 `ShallowBcadC_C11SH (K ·).toHistory σ y R`（=
-  ANCHOR2/3/4 的 `hbcadC` binder 逐字）。证明 = ANCHOR4 G3 `shallowBcadC_of_sliceRC_any_P6AN4`（T1 ⇒ T0，无
-  `σ < time last`，取其 `η₃ Lc`）∘ G1 consumer `shallowSliceRC_of_pickedCenter_final_P6TF`；`1 ≤ R n`
-  ⇐ `hqR`。与 HBCADC event 版 `hbcadC_of_pickedCenter_P6BC` 的 binder 差：删 `j t htj hσ`，加
-  `hfin G hG hpinchF hderF`，`hPC ↦ hPCF`（合同 final 形）。
-* `hdistW_finalSlab_of_pickedCenter_P6TF`（PROVISIONAL）：ANCHOR4 G2b final 全链
-  `hdistW_finalSlab_of_hgood_local_P6AN4` 的 `hbcadC` 槽由上式付清（`Kh` 消去为 `(K ·).toHistory`；T1 块插在结论前，共用链
-  上的 `K σ y R κ ρnc hradii` 与 seed 组 `Tn aSeed … L hL hwin`；`hfin := htl.trans htK`，`G hG` 与链共用）。结论
-  = `hdistW` 槽逐字（final 支）。
-
-**final 全链剩余 binder 表**（hbcadC 消去后）：hseedTop（BLOCKED，ANCHOR4 G1）+ FINCOND 层 supplies（含
-`hkappa / hseed / hwitC / records / schedule`）+ hgood（`HgoodCg_C11SH`）+ 导数背景 `hslab / hderG`（J10GEN）
-+ P6DW K0 / HI + **T1 块**：late-K 组
-`recordsFK hHIK hcanK hδFK haccK hradK hordK hscaleK hbirthAK hpinchK0 hslabK hqRK hT₀K`（整条 `K n`）、
-final 背景 `hpinchFK`（FINCOND 同形，≠ J10GEN `hpinX`）/ `hderFK`（J10GEN 迁移类）、`hdistQC`（HDISTC，`L ↦ L/4`）、
-`hPCF`（`PickedCenterNeighborhood_final_C11PT1` 族：event 分量 = PICKSEL 现有义务；final 分量 = 同一 StepOne / 窗口
-seed / κ 三件的 final slab 版）。ceiling（CXJF2 / CXUT）不进 T1（`σ₂ < 0` ⇒ 切片 `< σ ≤ horizon`）。非循环：
-`hbcadC_final_of_pickedCenter_P6TF` 的前提里没有 `hdistW` / `HU_` / `hanchor0` / `hgapJ` / `hclosG` /
-`hscalU` / `CanonicalLateCore` / `hspine`；审计做传递依赖名字扫描（只对 T0 定理，全链定理本就依赖 AN4 链）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -37,22 +10,17 @@ open Set Function Filter
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
 section T0
 
-/-- **final 支 `hbcadC` ⇐ T1 final consumer（`_P6TF`，PROVISIONAL[`hPCF` + T1 late-K 组 +
-`hpinchF hderF` + `hdistQC`]）**：结论 = SHALLOW T0 `ShallowBcadC_C11SH (K ·).toHistory σ y R`（= ANCHOR
-`hbcadC` binder 逐字）。证明 = ANCHOR4 G3 `shallowBcadC_of_sliceRC_any_P6AN4`（T1 ⇒ T0，无 `σ < time last`）∘
-`shallowSliceRC_of_pickedCenter_final_P6TF`；`1 ≤ R n` ⇐ `hqR`。σ 位置无关（final slab 或 event slab 都可，只要
-`hfin`）。 -/
 theorem ObservedHistory.hbcadC_final_of_pickedCenter_P6TF
     {θ₀ : ℝ} (hθ₀ : 0 < θ₀)
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
@@ -143,11 +111,6 @@ end T0
 
 section Anchor4Final
 
-/-- **ANCHOR4 final 全链，`hbcadC` 槽付清（`_P6TF`，PROVISIONAL）**：`hdistW_finalSlab_of_hgood_local_P6AN4` 逐
-字，`Kh` 消去为 `(K ·).toHistory`，`hbcadC` binder 删去，换成 T1 块（`K` 后缀 = 整条 `K n` 上的 late-K 组 +
-`hpinchFK hderFK` + `hdistQC` + `hPCF`），插在结论 `∀ D T …` 之前（共用链上的 `G hG`、seed 组、`κ ρnc hradii`）。证明 =
-AN4 全链喂 `hbcadC_final_of_pickedCenter_P6TF`（`hfin := htl.trans htK`，`R > 0` ⇐ `hRn` + `hqcan` +
-`hqR`）。结论 = `hdistW` 槽逐字（final 支）。 -/
 theorem hdistW_finalSlab_of_pickedCenter_P6TF :
       ∀ {Ctime : ℝ≥0} {phi : ℝ → ℝ},
       {ε : ℝ} → (hε : 0 < ε) → (hεX : ε ≤ crossingWindowNeckAccuracy.{u}) →
@@ -295,7 +258,7 @@ theorem hdistW_finalSlab_of_pickedCenter_P6TF :
                   ((K n).toHistory.activeStage_mono (hsT n))) (y n) +
               ENNReal.ofReal (L n / Real.sqrt (R n))) →
       Tendsto L atTop atTop →
-      (∀ n, GC.LongTime.hasSmallParabolicCurvature (K n).toHistory (Tn n) (pT n) (r n)) →
+      (∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (K n).toHistory (Tn n) (pT n) (r n)) →
       (∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - r n ^ 2) →
       Tendsto (fun n => R n * r n ^ 2) atTop atTop →
       (∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, (aSeed n : ℝ) ≤ σ n - T / R n) →
@@ -405,16 +368,4 @@ theorem hdistW_finalSlab_of_pickedCenter_P6TF :
 
 end Anchor4Final
 
-/-- consumer（G2，`_P6TF`）：final 构形 `time last < t ≤ … < horizon` 下，T1 final 合同 inhabitant（`Dc = 0`）与
-`hbcadC_final_of_pickedCenter_P6TF` 的 `hPCF` 槽同型（只检查形状对齐，不是数学付款）。 -/
-example {K : ℕ → RetainedCoreHistory.{u}}
-    (hfin : ∀ n, (K n).time (Fin.last (K n).eventCount) < (K n).horizon)
-    (σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon)
-    (y : ∀ n, ((K n).toHistory.stageAt (σ n)).Carrier)
-    (R : ℕ → ℝ) (Dw Tc θ₀ Cg ρ κ ε C1 C2 : ℝ) (Cgrad : ℝ≥0) (n : ℕ) :
-    PickedCenterNeighborhood_final_C11PT1 Dw 0 Tc θ₀ (R n) (Cg * R n) ρ κ ε C1 C2 Cgrad (K n)
-      (((K n).finalSlab (hfin n)).restrictIncoming le_rfl (hfin n) le_rfl) (σ n) (y n) :=
-  pickedCenterNeighborhood_final_zero_C11PT1 Dw Tc θ₀ (R n) (Cg * R n) ρ κ ε C1 C2 Cgrad (K n) _
-    (σ n) (y n)
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

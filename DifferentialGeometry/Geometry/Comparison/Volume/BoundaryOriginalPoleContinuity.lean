@@ -12,11 +12,6 @@ import DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality.Var
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorMetric
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
 
-/-!
-The actual native phase curve converges in the original manifold to its true boundary pole.
-Full birth matching and actual pole flow continuity derive the physical initial point limit.
--/
-
 set_option autoImplicit false
 
 noncomputable section

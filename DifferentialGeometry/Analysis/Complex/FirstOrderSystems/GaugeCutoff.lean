@@ -18,16 +18,12 @@ namespace DifferentialGeometry.Analysis
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V]
 
-/-- The cutoff used for the original gauge is one on three quarters of its disk
-and supported in the original disk. -/
 def bufferedGaugeCutoff (a : ℂ) (R : ℝ) (hR : 0 < R) : ContDiffBump a where
   rIn := 3 * R / 4
   rOut := R
   rIn_pos := by positivity
   rIn_lt_rOut := by linarith
 
-/-- Cut off the same continuous gauge and its same bounded measurable right hand
-side. Both fields are globally integrable and unchanged on the buffered disk. -/
 theorem buffered_gauge_cutoff_data
     (a : ℂ) (R : ℝ) (hR : 0 < R) (P A : ℂ → V →L[ℂ] V)
     (hP : ContinuousOn P (closedBall a R)) (hA : AEStronglyMeasurable A volume)
@@ -105,9 +101,6 @@ theorem buffered_gauge_cutoff_data
   have hχ : χ z = 1 := χ.one_of_mem_closedBall hz
   exact ⟨by simp only [F, hχ, one_smul], by simp only [G, hχ, one_smul]⟩
 
-/-- The original disk weak equation becomes the weak equation of the literal
-cutoff fields on the buffered disk. The bundled gauge and its ambient
-representative are identified at every original disk point. -/
 theorem buffered_gauge_cutoff_weak_equation
     (a : ℂ) (R : ℝ) (hR : 0 < R)
     (P : C(closedBall a R, V →L[ℂ] V)) (P₀ A : ℂ → V →L[ℂ] V)

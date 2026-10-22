@@ -3,19 +3,6 @@ import DifferentialGeometry.Topology.Manifold.OneManifold.CircleClassification
 import DifferentialGeometry.Topology.Manifold.ContMDiff.OpenSubtype
 import DifferentialGeometry.Geometry.Boundary.SmoothFactorization
 
-/-!
-# Circle parametrisations of the components of a regular level
-
-Lane RG03c. Let `f` be smooth on a boundaryless surface `N` with `f ⁻¹' [a, b]` compact and
-`a`, `b` regular. `exists_levelCircle`: every connected component of the level `f ⁻¹' {a}` is the
-image of an injective smooth map `ι : ℝ/ℤ → N` whose inverse `invFun ι` is smooth within the
-component. The component is a connected component of the boundary level of the slab manifold
-`slabSet f a b`, a compact connected one-manifold, hence a circle by
-`nonempty_circle_diffeomorph_of_finrank_eq_one`; smoothness of maps into it is read off in `N`
-through `contMDiffWithinAt_boundaryLevelInclusion_comp_iff` and the slab atlas. The same
-identification gives `locallyConnectedSpace_level`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -28,7 +15,7 @@ open DifferentialGeometry.Topology.Manifold.OneManifold
 
 universe uN
 
-namespace GC.Seifert.SaddleSlabProof
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.SaddleSlabProof
 
 variable {E H : Type} {N : Type uN} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -191,4 +178,4 @@ theorem locallyConnectedSpace_level (hdim : Module.finrank ℝ E = 2) {f : N →
       continuous_invFun := htoL }
   exact Φ.symm.isOpenEmbedding.locallyConnectedSpace
 
-end GC.Seifert.SaddleSlabProof
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.SaddleSlabProof

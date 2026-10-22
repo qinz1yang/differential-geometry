@@ -5,7 +5,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Filter MeasureTheory Manifold Set Topology
 open scoped Manifold Topology ContDiff ENNReal
@@ -72,6 +72,6 @@ theorem tendsto_cutoff_lintegral_of_nonnegative
     (Filter.Eventually.of_forall hlower)
     (Filter.Eventually.of_forall hupper)
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end

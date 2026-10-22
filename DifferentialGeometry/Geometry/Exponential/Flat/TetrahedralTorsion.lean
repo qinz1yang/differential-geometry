@@ -1,11 +1,5 @@
 import DifferentialGeometry.Geometry.Exponential.Flat.AffineScrewPeriods
 
-/-!
-The actual tetrahedral cycle and half-turn relation forces a torsion lift in a free affine group.
-The cube translation is rotated inside the actual translation module, and its corrected lift
-has order dividing three. No primitive axis or diagonal integer lattice is supplied as input.
--/
-
 set_option autoImplicit false
 
 noncomputable section

@@ -7,7 +7,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle _root_.Manifold Filter Set MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
@@ -151,6 +151,6 @@ theorem continuousAt_riemannianBallOf_realVolume_div_pow
       riemannianVolumeMeasure (I := I) (M := M) g (riemannianBallOf g p r)) hvol).div
     (continuousAt_id.pow _) (pow_ne_zero _ hR.ne')
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

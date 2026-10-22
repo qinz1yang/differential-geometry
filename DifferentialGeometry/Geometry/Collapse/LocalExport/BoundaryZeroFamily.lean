@@ -4,25 +4,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroSelection
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalPacketsOn
 import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.LPA05ModelMetric
 
-/-!
-# LC88 / BCP04, packet P3c: the regional zero family on the completion (BDRY-3)
-
-Review 45 §2.2 (T2 zero family) and §4 (zero-ball selection is a real risk): on the completed
-interiors `((W n)°, d_ĝ)` of a boundary counterexample sequence, on one tail after `V`, for EVERY
-continuous scale `ρ < 2 r_p(w')` on `W_n` with T2's collar smallness, ONE regional zero-model
-family `ZeroModelFamilyOn … U₁ U₂` (`U₁ = {D > 10}`): finitely many LC80 zero-model balls centred
-in `U₁` (radii `s(p) ρ(p) ∈ [Tρ, Vρ]` from ONE LPA02 witness per point, P3b), pairwise disjoint,
-each meeting the zero stratum of `(W°, d_ĝ, ρ ∘ val)`, whose tenth-radius balls cover
-`U₁ ∩ Z₀`, with the ORIGINAL radial functions and LC61's ball identifications, and every model
-with at most one end.
-
-Proof: the zero stratum of `U₁` stays at `D > 85` (L-Z through the export packet with `P.cusp = B n`
-and the rank equality on `U₀`); every candidate centre is in `U₁` (centre margin, BCP04.a,
-`13 V < 75 n`); the candidates lie in the compact `d_ĝ`-thickening of `{D ≥ 10}`; the selection
-is `exists_selected_zero_family_envelope_BDRY3` with the smooth LPA02 models carrying the
-pulled-back limit metric (`homeomorphComapMetric`). No `V·Λ` smallness is used.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -32,14 +13,14 @@ open scoped Manifold ContDiff ENNReal Topology NNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-open DifferentialGeometry GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Analysis.Calculus
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 open DifferentialGeometry.Geometry.Hyperbolic
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
@@ -50,11 +31,6 @@ attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "I3" => 𝓘(ℝ, EuclideanSpace ℝ (Fin 3))
 
-/-- **One LPA02 witness at EVERY point (helper).** P3b's tail, made total: for every scale
-`ρ ≤ 2 r_p(w')` on `W_n` and every centre `p` of `W°` (once some point is eligible), one scale
-`s ∈ [T, V]`, one model and cone (the data of an eligible point), and — when `p` itself is eligible
-(`D(p) > 5`) — P3b's buffer, Kleiner–Lott map, radial function and ball identifications at the
-scale `s ρ(p)`. -/
 theorem lpa02_total_witnesses_boundary_BDRY3 :
     ∃ δStar > 0, ∀ (K : ℕ), 10 ≤ K → ∀ (A : ℝ → ℝ),
       (∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) →
@@ -152,11 +128,6 @@ theorem lpa02_total_witnesses_boundary_BDRY3 :
     exact ⟨s, hsI, hs, N, mN, q, hprop, hfour, hseg, C, mC, o, hRCD, hCp, hcone, Ns, tNs, cNs,
       hNs, hhom, fun h => (hp h).elim⟩
 
-/-- **Zero candidates lie in `U₁` (consumer of L-Z).** On a boundary carrier with BCP04's
-standing data, a completion `ĝ ≥ g°` (`= g°` on `{D ≥ 4}`), a scale `ρ ≤ 2 r_p(w')` with the
-collar smallness, and the late-index conditions (`13 V < 75 n`, `32 R_β ≤ n`): every point `v`
-within `d_ĝ`-distance `V ρ(v)` of a rank-zero point `z` (rank of `(W°, d_ĝ, ρ ∘ val)`) with
-`D(z) > 10` has `D(v) > 10`. -/
 theorem ofReal_ten_lt_of_near_zero_stratum_BDRY3 :
     ∃ δStar > 0, ∀ (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier]
       (g : SmoothRiemannianMetric W.model W.Carrier) (K : ℕ) (δ : ℝ) {A : ℝ → ℝ},
@@ -184,7 +155,6 @@ theorem ofReal_ten_lt_of_near_zero_stratum_BDRY3 :
   intro W _ g K δ A hK hδ0 hδS B hcoll hder hA ĝ heq hle β hβ hβ1 hδβ hδ6408 n w' V hn3 hδn16
     hnw hwc hV0 hnV hn32 ρ hρ hρw hsmall
   let instM_BDRY3 : MetricSpace (W.pieceInterior ⊤) := inducedMetricSpace ĝ
-  -- the rank budget `R_β ≥ (β k)⁻¹`, `k ≤ 3`
   set Rβ : ℝ := 1 + |(β 0)⁻¹| + |(β 1)⁻¹| + |(β 2)⁻¹| + |(β 3)⁻¹| with hRβ
   have hRβ0 : 0 < Rβ := by positivity
   have hβR : ∀ k ≤ 3, (β k)⁻¹ ≤ Rβ := by
@@ -198,7 +168,6 @@ theorem ofReal_ten_lt_of_near_zero_stratum_BDRY3 :
     · linarith [le_abs_self (β 1)⁻¹]
     · linarith [le_abs_self (β 2)⁻¹]
     · linarith [le_abs_self (β 3)⁻¹]
-  -- the export packet over the given cusp structure
   have hεB0 : 0 < min (1 / 1000 : ℝ) (β 1 ^ 2 / 1000) := lt_min (by norm_num) (by positivity)
   obtain ⟨P, hPc⟩ := exists_boundaryExportPacket_cusp_eq_BDRY3
     (ε := min (1 / 1000) (β 1 ^ 2 / 1000)) B hcoll hder hK hδ6408 hεB0 (min_le_left _ _)
@@ -206,12 +175,10 @@ theorem ofReal_ten_lt_of_near_zero_stratum_BDRY3 :
       ρ ((P.cusp.collar i).toFun q) ≤ β 1 ^ 3 / 2000 := by
     rw [hPc]
     exact hsmall
-  -- BCP04.a at every point of `W` for the scale `ρ`
   have hbcp : ∀ p : W.Carrier, 0 < distanceToBoundary W g p →
       n * (distanceToBoundary W g p).toReal / ((distanceToBoundary W g p).toReal + 3) <
         (distanceToBoundary W g p).toReal / ρ p := fun p hp =>
     (hpair W g K δ hK hδ0 hδS B hcoll hder hA hn3 hδn16 hnw hwc p (hρ p) (hρw p)).2.2.2 hp
-  -- the zero stratum of `U₁` is at boundary distance `> 85` (rank equality on `U₀` + L-Z)
   have h510 : ENNReal.ofReal 5 < ENNReal.ofReal 10 :=
     (ENNReal.ofReal_lt_ofReal_iff (by norm_num)).mpr (by norm_num)
   have hfar : ∀ z : W.pieceInterior ⊤, ENNReal.ofReal 10 < distanceToBoundary W g z →
@@ -230,7 +197,6 @@ theorem ofReal_ten_lt_of_near_zero_stratum_BDRY3 :
       exact hz0
     exact ofReal_eightyFive_lt_of_rank_eq_zero_BDRY3 P ρ hρ β hβ hβ1 hδβ (min_le_right _ _)
       hsmall' z.val hz10 h0
-  -- the centre margin
   intro v z hz10 hz0 hvz
   obtain ⟨s0, hs0, hs0D⟩ := exists_pos_ofReal_le_distanceToBoundary_BDRY1 W g v
   have hvpos : 0 < distanceToBoundary W g v := lt_of_lt_of_le (ENNReal.ofReal_pos.mpr hs0) hs0D
@@ -240,12 +206,6 @@ theorem ofReal_ten_lt_of_near_zero_stratum_BDRY3 :
   rw [inducedMetricSpace_hmetric ĝ v z]
   exact (ENNReal.ofReal_lt_ofReal_iff (lt_of_le_of_lt dist_nonneg hvz)).mpr hvz
 
-/-- **The regional zero family on the completion (P3c, frozen in sheet-BDRY-3 §P3c).** After
-`0 < β₁ < 1`: constants `δ', Λ'`; then for `εr`, `T ≥ 20 Λ'`, `e`, `Λ, w`, a boundary
-counterexample sequence and complete completions `ĝ ≥ g°` with `ĝ = g°` on `{D ≥ 4}`, there are
-`V ≥ T`, `0 < δ < δ'` and a tail on which every continuous scale `ρ < 2 r_p(w')` with the collar
-smallness `ρ ≤ β₁³/2000` on the collar heights `≤ 96` carries a regional zero-model family on
-`((W n)°, d_ĝ, ρ ∘ val)` with centres in `U₁ = {D > 10}`. -/
 theorem eventually_zeroModelFamilyOn_boundary_BDRY3 :
     ∃ δStar > 0, ∀ (K : ℕ), 10 ≤ K → ∀ (A : ℝ → ℝ),
       (∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) →
@@ -306,7 +266,6 @@ theorem eventually_zeroModelFamilyOn_boundary_BDRY3 :
     hnR.eventually_ge_atTop (32 * Rβ)] with n hn hn3 hnw hnM hnV hn32
   let instM_BDRY3 : MetricSpace ((W n).pieceInterior ⊤) := inducedMetricSpace (ĝ n)
   intro ρ hρ hρc hρw hsmall
-  -- the boundary ratio on the tail
   have h1 : 1 ≤ n := by exact_mod_cast (show (1 : ℝ) ≤ n by linarith only [hn3])
   have hn0 : (0 : ℝ) < n := by linarith only [hn3]
   have hδn0 : 0 ≤ boundaryCounterexampleRatio δ₀ n :=
@@ -345,7 +304,7 @@ theorem eventually_zeroModelFamilyOn_boundary_BDRY3 :
       hsmall v z hz.1 hz.2 hvz
   by_cases hE : ∃ p₀ : (W n).pieceInterior ⊤, ENNReal.ofReal 5 < distanceToBoundary (W n) (g n) p₀
   swap
-  · -- no eligible point: the empty family
+  ·
     refine ⟨fun _ => E3, fun _ => E3, fun _ => inferInstance, fun _ => inferInstance,
       fun _ => inferInstance, fun _ => 0, ⟨{
         centres := ∅
@@ -361,14 +320,12 @@ theorem eventually_zeroModelFamilyOn_boundary_BDRY3 :
   obtain ⟨p₀, hp₀⟩ := hE
   choose s hsI hs N mN q hprop hfour hseg C mC o hRCD hCp hcone Ns tNs cNs hNs hhom hloc
     using hn ρ hρ (fun p => (hρw p).le) ⟨p₀, hp₀⟩
-  -- the models: the smooth `Ns` with the pulled-back limit metric
   let mNs : ∀ p, MetricSpace (Ns p) := fun p => @homeomorphComapMetric _ _ (tNs p) (mN p) (hhom p)
   have hmod := fun p => @homeomorphComapMetric_model_clauses (Ns p) (N p) (C p) (tNs p) (mN p)
     (hprop p) (mC p) (hhom p) (q p) (o p) (hfour p) (hseg p) (hcone p)
   have instNsP_BDRY3 : ∀ p, @ProperSpace (Ns p) (mNs p).toPseudoMetricSpace :=
     fun p => (hmod p).2.1
   have instCP_BDRY3 : ∀ p, @ProperSpace (C p) (mC p).toPseudoMetricSpace := hCp
-  -- the radii `s(p) ρ(p)` and their global bounds (`W_n` compact)
   let r : (W n).pieceInterior ⊤ → ℝ := fun p => s p * ρ p
   have hlower : ∀ p : (W n).pieceInterior ⊤, T * ρ p ≤ r p := fun p =>
     mul_le_mul_of_nonneg_right (hsI p).1 (hρ p).le
@@ -380,7 +337,6 @@ theorem eventually_zeroModelFamilyOn_boundary_BDRY3 :
   have hrV : ∀ p, r p ≤ V * ρ p := fun p => mul_le_mul_of_nonneg_right (hsI p).2 (hρ p).le
   have hrup : ∀ p, r p ≤ V * ρ pmax := fun p =>
     (hrV p).trans (mul_le_mul_of_nonneg_left (hmax (mem_univ p.val)) (hT.le.trans hTV))
-  -- the compact candidate envelope: the `V ρ_max`-thickening of `{D ≥ 10}`
   have instP_BDRY3 : ProperSpace ((W n).pieceInterior ⊤) :=
     inducedMetricSpace_properSpace_of_riemannianMetricComplete (hcomp n)
   have hKc := isCompact_le_distanceToBoundary_BDRY1 (W n) (g n) (by norm_num : (0 : ℝ) < 10)
@@ -401,7 +357,6 @@ theorem eventually_zeroModelFamilyOn_boundary_BDRY3 :
     refine hU1 v z hz2 ?_
     rw [dist_comm]
     exact (mem_ball.mp hz1).trans_le (hrV v)
-  -- ONE selection on the envelope (LC66 + LC77 on the complete carrier)
   obtain ⟨J, hfin, hdisj, hmeet, himp⟩ := hsel ((W n).pieceInterior ⊤) (ĝ n) (hcomp n) Ns C
     (mN := mNs) (mC := mC) (fun p => (hhom p).symm (q p)) o (fun p => (hRCD p).some)
     (fun _ => δ) r (fun x => ρ x) (fun x => hρ x) hT hTΛ hlower (mul_pos hT (hρ pmin)) hrlow
@@ -435,10 +390,6 @@ theorem eventually_zeroModelFamilyOn_boundary_BDRY3 :
     covers_stratum := fun _ hx => hcover hx
     one_end := fun c hc => hend c hc }⟩⟩
 
-/-- **Consumer: the zero balls are actual `g`-balls (T2, clause (iv)).** On the tail of
-`eventually_zeroModelFamilyOn_boundary_BDRY3` with the late condition `8 V ≤ n`, the regional zero
-family has every zero ball `B_ĝ(z, R_z)` equal, under the inclusion `W° → W`, to the `g`-ball
-`B_g(z, R_z)` of `W_n` (the radius `R_z ≤ V ρ(z)` is budgeted by BCP04.a). -/
 theorem eventually_zeroModelFamilyOn_gBalls_boundary_BDRY3 :
     ∃ δStar > 0, ∀ (K : ℕ), 10 ≤ K → ∀ (A : ℝ → ℝ),
       (∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) →

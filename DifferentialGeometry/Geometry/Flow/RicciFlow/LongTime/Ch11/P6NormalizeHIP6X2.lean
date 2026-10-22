@@ -1,23 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SelectedLateHIP6X2
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6NormalizeP6X
 
-/-!
-# D-17 规范化 selected 反证 `hPN` ⇐ 纯类分解 + lateHI 收口主形（O-CH11-P6SEL2 G1，后缀 `_P6X2`）
-
-P6SEL G4 `canonicalLateCore_of_normalized_P6X` 的缺口 `hPN`（重标度 history
-`K k := (F.tower.history (ind k)).rescale_P6N (c k)` 上的 selected 坏序列反证）的归约：
-* `selected_of_pureClassN_P6X2`：`hPN` ⇐ 纯类反证（位置三分子列 `exists_strictMono_interior_or_boundary_P6S`；
-  event 类再取下标平移 `φ k = ψ (k+1)`，由 `k+1 ≤ R̃` 得 `k+1 < R̃`；**无 `R` 有界类**——重标度后
-  `R̃ ≥ k+1`）；
-* `eventBranch_lateHI_P6X2`：event 内部类 ⇐ G1a `false_of_selected_eventInterior_lateHI_P6X2`（底座 =
-  P6CG `false_of_selection_eventSlab_lateHI_closed_Cg_P6S3`，`Cg := 4`）+ 显式缺口 **`hgapN`**：重标度 K 层
-  数据（`Ctime₀ phi Q T₀ p pF recordsK recordsF a₀`、`hphi hHI hcanK hδF hacc hrad hord hscaleK hbirthA
-  hpinchK0 hslabK`；原尺度 ⇒ 重标度由 G2 `KdataRescale_P6X2` 供给）+ selection 侧（`hT₀a hQR hcwpL`、
-  Pre841 `d`、`hdistQ`、U 侧 `κ Aκ r ρV hρV hroom hdistσ hκR`、`hclosG`）；
-* **`hPN_of_pureClass_lateHI_P6X2`**：常数前缀 + `hgapN` + `hrest`（final 内部 / 边界类，显式）⇒ `hPN`。
-陈述由 build-logs/scratch/O-CH11-P6SEL2/mk_g1b.py 从 G1a 的 binder 文本生成。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -25,21 +8,20 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
 namespace ObservedHistory
 
-/-- **`hPN` ⇐ 纯类反证**（重标度 history；位置三分 + event 类下标平移）：见文件头。 -/
 theorem selected_of_pureClassN_P6X2 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     (hPN' : ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
       let Kh : ℕ → ObservedHistory.{u} := fun k =>
         ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
@@ -118,12 +100,12 @@ theorem selected_of_pureClassN_P6X2 {P : OrientedThreeStage.{u}} {g : P.Metric}
     let hφt := hφ.tendsto_atTop
     hPN' (fun k => ind (φ k)) (fun k => c (φ k)) (fun k => hc (φ k)) (fun k => Tn (φ k))
       (fun k => pT (φ k))
-      (fun k => (GC.LongTime.Ch11.natCast_succ_le_of_strictMono_P6X hφ k).trans (hTc (φ k)))
+      (fun k => (DifferentialGeometry.RicciFlow.LongTime.natCast_succ_le_of_strictMono_P6X hφ k).trans (hTc (φ k)))
       (fun k => aSeed (φ k)) (fun k => haT (φ k)) (fun k => hclock (φ k)) (fun k => h1 (φ k))
       (fun k => seedTrace (φ k)) (fun k => σ (φ k)) (fun k => y (φ k)) (fun k => R (φ k))
       (fun k => hsT (φ k)) (fun k => has (φ k)) (fun k => L (φ k)) (fun k => hRdef (φ k))
       (fun k => hRpos (φ k))
-      (fun k => (GC.LongTime.Ch11.natCast_succ_le_of_strictMono_P6X hφ k).trans (hRr (φ k)))
+      (fun k => (DifferentialGeometry.RicciFlow.LongTime.natCast_succ_le_of_strictMono_P6X hφ k).trans (hRr (φ k)))
       (hL.comp hφt) (fun k => hsel (φ k)) (fun k => hgood (φ k))
       (fun T hT => hφt.eventually (hwin T hT)) (fun T hT => hφt.eventually (hwin' T hT))
       (hroom.comp hφt) (hradii.comp hφt)
@@ -140,12 +122,11 @@ theorem selected_of_pureClassN_P6X2 {P : OrientedThreeStage.{u}} {g : P.Metric}
   · exact key ψ hψ (Or.inr (Or.inl hfin))
   · exact key ψ hψ (Or.inr (Or.inr hbd))
 
-/-- **event 内部类（重标度）⇐ lateHI 收口主形 + 显式缺口 `hgapN`**：见文件头。 -/
 theorem eventBranch_lateHI_P6X2 :
     ∃ epsW : ℝ, 0 < epsW ∧ ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW →
     ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} → ε ≤ coneAccuracy →
     ∃ C : ℝ, 1 ≤ C ∧ ∀ {C1' C2' : ℝ} {Ctime' : ℝ≥0}, C ≤ C1' → C ≤ C2' → C.toNNReal ≤ Ctime' →
-      ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g},
+      ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g},
       (hgapN : ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let K : ℕ → RetainedCoreHistory.{u} := fun k =>
           (F.tower.history (ind k)).rescale_P6N (c k) (hc k)
@@ -217,7 +198,7 @@ theorem eventBranch_lateHI_P6X2 :
           (σ n : ℝ) - (K n).time i.succ ≤
             (1 - 1 / ((n : ℝ) + 2)) * (((recordsK n i hi).static b).neck.scale)⁻¹) →
         (Kh n).HasSpatialCanonicalTimeControl ε C1' C2' Ctime' (σ n) (y n)) ∧
-          Nonempty (GC.LongTime.Ch11.Pre841Data_C11K Kh σ y R hRpos) ∧
+          Nonempty (DifferentialGeometry.RicciFlow.LongTime.Pre841Data_C11K Kh σ y R hRpos) ∧
           (∀ D T : ℝ, 0 < D → 0 < T → ∀ᶠ n in atTop,
         ∀ x ∈ riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n)) (y n)
             (D / Real.sqrt (R n)),
@@ -344,13 +325,11 @@ theorem eventBranch_lateHI_P6X2 :
     Kh rfl σ y hev R hRdef hRpos hlt hQR hcwpL d Tn aSeed haT hsT has hT₀a pT seedTrace L hL 4
     (by norm_num) hgood hwin hdistQ hκ r ρV hρV hroom hdistσ hκR hclosG hsel
 
-/-- **`hPN` ⇐ 纯类分解 + lateHI 收口主形**（D-17 `canonicalLateCore_of_normalized_P6X` 的缺口）：
-见文件头。 -/
 theorem hPN_of_pureClass_lateHI_P6X2 :
     ∃ epsW : ℝ, 0 < epsW ∧ ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW →
     ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} → ε ≤ coneAccuracy →
     ∃ C : ℝ, 1 ≤ C ∧ ∀ {C1 C2 : ℝ} {Ctime : ℝ≥0}, C ≤ C1 → C ≤ C2 → C.toNNReal ≤ Ctime →
-      ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g},
+      ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g},
       (hgapN : ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let K : ℕ → RetainedCoreHistory.{u} := fun k =>
           (F.tower.history (ind k)).rescale_P6N (c k) (hc k)
@@ -422,7 +401,7 @@ theorem hPN_of_pureClass_lateHI_P6X2 :
           (σ n : ℝ) - (K n).time i.succ ≤
             (1 - 1 / ((n : ℝ) + 2)) * (((recordsK n i hi).static b).neck.scale)⁻¹) →
         (Kh n).HasSpatialCanonicalTimeControl ε C1 C2 Ctime (σ n) (y n)) ∧
-          Nonempty (GC.LongTime.Ch11.Pre841Data_C11K Kh σ y R hRpos) ∧
+          Nonempty (DifferentialGeometry.RicciFlow.LongTime.Pre841Data_C11K Kh σ y R hRpos) ∧
           (∀ D T : ℝ, 0 < D → 0 < T → ∀ᶠ n in atTop,
         ∀ x ∈ riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n)) (y n)
             (D / Real.sqrt (R n)),
@@ -585,4 +564,4 @@ theorem hPN_of_pureClass_lateHI_P6X2 :
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -1,26 +1,12 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeRemainder
 
-/-!
-# Consumer: FDC03's coverage and fibre constancy for an enhanced chain on the final closed family
-
-Blueprint `master207B.tex`, FDC03 (B:7322–7346), for `Ĉ : Gaf02ChainE` on the final closed family
-`LocalChartPacketsC14Z` (projection `P.toLocalChartPacketsC14D.toLocalChartPacketsC14`;
-`Gaf02ChainEJA` projects to it), with the edge candidate
-`X₂° = {T < 4Δ} ∩ {x | ∃ k, v_k(E x) = R_k, |u_k(E x)| < 4ΔR_k}` (EDP02's `X₂`, `W₂` dropped).
-
-* `fdc03_remainder_C14Z_FDC`: `X₂°` is open; every point outside it (in particular every point of
-  the relative remainder `M₃`) is zero-stratum, in a selected circle ball `B(j, 2ρ_j)` or in a
-  selected slim ball `B(j, 2Δρ_j)`; and `X₂°`-membership is constant on the fibres of `E`
-  (the input of `EdgeDisk.relativeRemoval_saturated`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -42,9 +28,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
 
-/-- **FDC03 on the final closed family** (`W₂` dropped): the edge candidate `X₂°` of an enhanced
-chain is open, its complement is covered by the zero stratum, the selected circle balls
-`B(j, 2ρ_j)` and the selected slim balls `B(j, 2Δρ_j)`, and `X₂°` is a union of `E`-fibres. -/
 theorem fdc03_remainder_C14Z_FDC {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3}
     {P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}

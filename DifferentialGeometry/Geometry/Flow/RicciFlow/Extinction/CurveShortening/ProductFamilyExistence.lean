@@ -12,7 +12,7 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] {H : Type*} [TopologicalSpace H]
@@ -56,7 +56,7 @@ theorem exists_continuous_product_solution_lifts
   exact ⟨lifts, continuous_productCurve_of_continuous_map A e
     (uniqueDiffOn_Icc hsu) lifts hmapcont, fun p => ⟨hlifts p, hmap p⟩⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 end
 end
@@ -69,7 +69,7 @@ open Set
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -130,7 +130,7 @@ theorem exists_continuous_product_solution_family_of_compact
   exact ⟨d, had, hdb, lifts, hlifts, fun p => ⟨(hmaps p).1,
     fun z => ((hmaps p).2 z a ⟨le_rfl, had.le⟩).trans ((hcurves p).2 z)⟩⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 end
 end

@@ -1,26 +1,15 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryData
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSpec
 
-/-!
-# Closed triangle blocks with hyperbolic base: the shape and the model
-
-Lane B3c (design `docs/geometrization/handoffs/20261004-design-b3c-hyperbolic-rows.md`, §0).
-For charts `C` of a closed triangle block with `orbChi < 0` the hole orders satisfy
-`1/p₁ + 1/p₂ + 1/p₃ < 1` (`sum_inv_holeOrder_of_hyp`), so they give CF's hyperbolic
-`CompactShape` with the outer cone third (`closedHypShape`). The model `closedConnectionModel` is
-`H² × ℝ` when `euler = 0` and `SL₂~` otherwise (`closedConnectionModel_of_hyp`), in both cases with
-base curvature `-1`; its connection curvature is `0`, resp. `1`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-open GC.Geometry GC.Endpoint
+open DifferentialGeometry.Geometry DifferentialGeometry.Topology.ThreeManifold
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace SeifertData
 
@@ -85,4 +74,4 @@ theorem closedHypShape_curv (hχ : d.orbChi < 0) :
 
 end SeifertBlockCharts
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

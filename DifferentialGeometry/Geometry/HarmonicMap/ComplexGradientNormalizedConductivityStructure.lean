@@ -65,9 +65,6 @@ private theorem complex_operator_quadratic_bounds
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-/-- The same original-metric normalized principal is symmetric, has determinant
-one, and is uniformly elliptic on a single neighborhood of the center. The
-quadratic estimates use the complex-plane Euclidean norm. -/
 theorem chartLeadingPlaneProjection_normalized_conductivity_structure
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {p x : M}
     (hsrc : x ∈ (chartAt E p).source)

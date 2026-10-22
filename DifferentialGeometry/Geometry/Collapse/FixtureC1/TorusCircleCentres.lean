@@ -1,20 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.FixtureC1.LatticeTorusPlaneChart
 
-/-!
-# The centre net of the circle family of the flat torus (S-FIXTURE-C1, F1, file 2)
-
-For a torus whose two planar periods are `N R` (`N ≥ 1` a natural number), the circle centres are
-the images `node(a, b) = π(R a, R b, 0)`, `0 ≤ a, b < N`: an `R`-spaced planar net (review 75,
-D75-11: an `R/2` lattice does not give `R/3`-disjoint balls; an `R`-spaced one has covering radius
-`< R`).
-
-* `torCentres_FXC1`: the finite centre set;
-* `torCentres_cover_FXC1`: every point is within `R` of a centre;
-* `torCentres_sep_FXC1`: distinct centres are at least `R` apart (`le_edist_torPi_FXC1`);
-(The count of centres within `200 R` of a point, `≤ 401²`, is NOT part of this file: see the
-handover in `build-logs/resume/state-S-FIXTURE-C1.md`.)
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -31,7 +16,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] torMS_FXC1
 
-/-- The point of `ℝ³` with planar part `R (a, b)` and third coordinate `0`. -/
 def torNode_FXC1 (R : ℝ) (a b : ℤ) : E3 :=
   WithLp.toLp 2 fun i : Fin 3 => if i = 0 then R * a else if i = 1 then R * b else 0
 
@@ -44,7 +28,6 @@ def torNode_FXC1 (R : ℝ) (a b : ℤ) : E3 :=
 @[simp] theorem torNode_two_FXC1 (R : ℝ) (a b : ℤ) : torNode_FXC1 R a b 2 = 0 := by
   simp [torNode_FXC1]
 
-/-- The lattice element with integer coordinates `(k₀, k₁, 0)`. -/
 def planarShift_FXC1 (Λ : TorusPeriods_FXC1) (k₀ k₁ : ℤ) : TorusGroup_FXC1 Λ :=
   TorusGroup_FXC1.ofInts Λ fun i : Fin 3 => if i = 0 then k₀ else if i = 1 then k₁ else 0
 
@@ -69,7 +52,6 @@ variable (Λ : TorusPeriods_FXC1) {R : ℝ} (N : ℕ)
   (hL0 : Λ.L 0 = N * R) (hL1 : Λ.L 1 = N * R)
 
 include hL0 hL1 in
-/-- Planar period shifts of a node do not change its image. -/
 theorem torPi_node_shift_FXC1 (a b k₀ k₁ : ℤ) :
     torPi_FXC1 Λ (torNode_FXC1 R (a + N * k₀) (b + N * k₁)) =
       torPi_FXC1 Λ (torNode_FXC1 R a b) := by
@@ -88,7 +70,6 @@ theorem torPi_node_shift_FXC1 (a b k₀ k₁ : ℤ) :
     rw [latticeVec_planarShift_two_FXC1]
     simp
 
-/-- The finite set of circle centres. -/
 def torCentres_FXC1 (R : ℝ) (N : ℕ) : Set (Tor_FXC1 Λ) :=
   (fun m : ℤ × ℤ => torPi_FXC1 Λ (torNode_FXC1 R m.1 m.2)) '' (Ico (0 : ℤ) N ×ˢ Ico (0 : ℤ) N)
 
@@ -96,7 +77,6 @@ theorem torCentres_finite_FXC1 (R : ℝ) : (torCentres_FXC1 Λ R N).Finite :=
   ((Set.finite_Ico _ _).prod (Set.finite_Ico _ _)).image _
 
 include hL0 hL1 in
-/-- **Covering radius**: every point is within `R` of a centre (`L₂ ≤ R/2`). -/
 theorem torCentres_cover_FXC1 (hR : 0 < R) (hN : 0 < N) (hL2 : Λ.L 2 ≤ R / 2)
     (p : Tor_FXC1 Λ) : ∃ j ∈ torCentres_FXC1 Λ R N, dist p j ≤ R := by
   obtain ⟨y, rfl⟩ := torPi_surjective_FXC1 Λ p
@@ -133,7 +113,6 @@ theorem torCentres_cover_FXC1 (hR : 0 < R) (hN : 0 < N) (hL2 : Λ.L 2 ≤ R / 2)
     linarith
 
 include hL0 hL1 in
-/-- **Separation**: distinct centres are at least `R` apart. -/
 theorem torCentres_sep_FXC1 (hR : 0 < R) {a b a' b' : ℤ} (ha : a ∈ Ico (0 : ℤ) N)
     (hb : b ∈ Ico (0 : ℤ) N) (ha' : a' ∈ Ico (0 : ℤ) N) (hb' : b' ∈ Ico (0 : ℤ) N)
     (hne : ¬ (a = a' ∧ b = b')) :

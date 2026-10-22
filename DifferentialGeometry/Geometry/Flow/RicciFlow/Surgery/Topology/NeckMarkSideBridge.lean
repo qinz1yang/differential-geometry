@@ -1,7 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RecenterAux
 import DifferentialGeometry.Geometry.Neck.NormalizedDatum
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.EndNeckDatum
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.LocalDiffeomorphEmbedding
+import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Embedding
 import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Arity
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorphImmersion
 
@@ -11,7 +11,7 @@ noncomputable section
 open Set Function
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Geometry.Curvature
@@ -98,8 +98,8 @@ theorem NormalizedNeck.exists_sphereMark_ne_of_scalar_eq (N : NormalizedNeck h �
     marked := congrArg (fun q : neckBuffer δ => N.chart q) (Subtype.ext rfl)
     scale_scalar := hscalar.symm }, hy, rfl, rfl⟩
 
-open DifferentialGeometry.PDE.RicciFlow.StandardCap
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow.StandardCap
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
   (localDiffeomorphAt_isImmersionAtOfComplement)
 open DifferentialGeometry.CheegerGromovCompactness
 
@@ -268,7 +268,7 @@ theorem endNeckDatum_retainedSide_countermodel (r δ : ℝ) (hδ : 0 < δ) (hδ1
     norm_num
   · rw [endNeckDatum_normalizedMetric, endNeckDatum_normalizedMetric]
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 namespace DifferentialGeometry.Geometry.Neck
 
@@ -315,14 +315,13 @@ theorem roundCylinderDatum_retainedSide_countermodel (δ : ℝ) (hδ : 0 < δ) (
 
 end DifferentialGeometry.Geometry.Neck
 
-
 namespace DifferentialGeometry.Geometry.Neck.normalizedDatum
 
 open DifferentialGeometry
 open DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Topology.Manifold
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeModel ∞ M] [T2Space M]

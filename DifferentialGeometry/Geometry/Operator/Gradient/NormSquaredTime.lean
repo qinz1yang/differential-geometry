@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetr
 import DifferentialGeometry.Bundle.PartialMfderiv.Basic
 import DifferentialGeometry.Geometry.Metric.Family.Basic
 import DifferentialGeometry.Geometry.Operator.Hessian.Trace.Realization
+
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
@@ -9,7 +10,6 @@ set_option autoImplicit false
 noncomputable section
 
 namespace DifferentialGeometry.Geometry.Operator
-
 
 open Bundle DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff BigOperators Topology

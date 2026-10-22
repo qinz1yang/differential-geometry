@@ -2,22 +2,17 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.R3AssemblyV5_O
 
 set_option autoImplicit false
 
-/-! # CH12-O75 G3c: \`hfam_v5_O75\` = \`hfam_O80\` (text, generated from \`HfamSlack_O80.lean\`) with the \`[FROZEN v5]
-CH12-O75\` hone premises \`OLDGOOD → hRRlate →\` (after \`S\`), proof through \`exists_disjoint_family_of_steps_v5_O75\`. -/
-
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology Set MeasureTheory
-open Manifold GC.LongTime DifferentialGeometry.CheegerGromovCompactness Function
+open DifferentialGeometry.RicciFlow.Surgery.Topology Set MeasureTheory
+open Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.CheegerGromovCompactness Function
 open scoped Manifold ContDiff ENNReal
 universe u
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-
-/-- `hfam_v5_O75` = `hfam_O80` + v5 hone premises; `hfam_O80` = `hfam_S135` (hone under hneg) with the slack hone premise `IsWThickSequence_S13 S (Kth * wstar)`. -/
 theorem hfam_v5_O75 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (K : ℕ) (Kth : ℝ) (hKth : 1 ≤ Kth)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ) (Kth : ℝ) (hKth : 1 ≤ Kth)
     {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
     (hHG03 : ∀ H : FiniteVolumeHyperbolicModel.{u}, Nonempty (HyperbolicTruncation H))
@@ -308,4 +303,4 @@ theorem hfam_v5_O75 {P : OrientedThreeStage.{u}} {g : P.Metric}
       · exact hvolw
     · exact cover_event_O33 F K
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

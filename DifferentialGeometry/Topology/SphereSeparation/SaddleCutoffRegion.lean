@@ -307,7 +307,6 @@ private theorem isCutPair_lower_saddle_boundary
     · obtain rfl := mem_singleton_iff.mp hx
       exact ⟨hN.right_mem, hB.right_mem⟩
 
-
 private theorem isArcBetween_reference_circle_compl_selected
     (B : (ℝ × ℝ) ≃ₘ[ℝ] Schoenflies.Plane)
     (G : Schoenflies.Plane ≃ₘ[ℝ] Schoenflies.Plane)
@@ -1800,7 +1799,6 @@ private theorem actual_saddle_cutoff_bottom_collar
     (by simp [Schoenflies.Plane]) ψ hOQ hgQ (show -u₀ < u₀ by linarith only [hu₀])
     hβ (fun x _ => hβd x) hβinj hβO hβbottom χ hχheight hcorners
   exact ⟨β, hβ, hβd, hβinj, hβimage, D, hDs, hDt, hDb, hDh, hDχ⟩
-
 
 theorem projection_saddle_cutoff_region_eq_closure_inside
     {M : Type*} (e : M → Schoenflies.Plane × ℝ)

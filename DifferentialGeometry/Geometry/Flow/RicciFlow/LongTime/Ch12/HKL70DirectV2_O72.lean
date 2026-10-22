@@ -2,34 +2,20 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HVWSlice_O72
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.KcanTree_O67
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HKL70Direct_O65
 
-/-!
-# CH12-O72, group G3b: hKL70 by the direct route with no `hloc` / `hvc` binder
-
-`[FROZEN] CH12-O72 G3a/G3b`.
-* `centre_volume_slice_transfer_O72`: the slice-metric centre volume (`hvc_O72` form) read in
-  the K-can tree's form (slice terminal open set, endpoint terminal metric).
-* `sliceBound_kcan_O72`: `sliceBound_U_O65` with the tree
-  `exists_normalized_scalar_bound_of_chain_traces_kcan_O67` (O67) in place of the O3 local tree:
-  `(σ, hσlim, hloc)` ↦ the centre volume `hvx` (binder), `hvw := hvw_slice_O72` (`Kv := Hp.C2`),
-  `κ := min`, `a₀ := min`.
-* `hKL70_direct_v2_O72`: the hKL70 U-form (`hKL70_direct_O65`'s conclusion verbatim) from
-  `Hp hKcap Ctime hP2 hP5 heps` only; `hvx` from `hvc_O72` after the tail shift.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Topology
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian Set Filter Topology
 open DifferentialGeometry.Integral.Measure DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Perelman
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff ENNReal NNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -38,11 +24,9 @@ private local instance {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingS
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {δ : ℝ → ℝ}
 
-/-- The slice-metric centre volume at the normalized scale, read on the slice terminal open set
-with the endpoint terminal metric (the `hvx` form of the K-can tree). -/
 theorem centre_volume_slice_transfer_O72 (s : RegularSlice F.observation) (y : s.stage.Carrier)
     (hQ : 0 < (sliceSlabR_O3 F s).flow.scalar s.time y) (κ b : ℝ)
     (h : ∀ hy : 0 < metricScalarAt s.metric y, ENNReal.ofReal (κ * b ^ 3) ≤
@@ -79,10 +63,7 @@ theorem centre_volume_slice_transfer_O72 (s : RegularSlice F.observation) (y : s
       ⟨y, mem_slice_terminalRegularOpen_O51 F s y⟩ b).symm
   exact key _ (slice_endpoint_metric_O51 F s) _ hQ (slice_flow_scalar_O51 F s y)
 
-/-- **Normalized scalar bound along non-`capPtU` centres, K-can tree** (`[FROZEN] CH12-O72
-G3a/G3b`): `sliceBound_U_O65` with `(σ, hσlim, hloc)` replaced by the centre volume `hvx`; the
-off-centre volumes `hvw` come from `hvw_slice_O72`. -/
-theorem sliceBound_kcan_O72 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
+theorem sliceBound_kcan_O72 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (hKcap :
       ∀ A : ℝ, 0 < A → ∃ Q _T θ : ℝ, 1 ≤ Q ∧ 0 < θ ∧ ∀ Dcap : ℝ, StandardCap.transitionEnd < Dcap →
         ∃ T' : ℝ, ∀ s : RegularSlice F.observation, T' ≤ s.time → ∀ T₀ : ℝ, T' ≤ T₀ → T₀ ≤ s.time →
@@ -213,7 +194,6 @@ theorem sliceBound_kcan_O72 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
     heps
     (fun i w hw => sliceSlab_canonical_O3 Hp (s i) w hw) htime (Kc := 1) (lam := 0) le_rfl hθ
     D hD ?_
-  -- the chain-trace binder: `htrace_core_O56`'s `?_` with `hlev` inlined (`htrace_U_O56`, n := i)
   intro i N pp δ' M τ hp0 hδ hch hb hKc hM1 hτ0 hτt hC h4' hDi k hk w hw
   rw [zero_div, zero_add] at hDi
   have hX : 0 ≤ Real.sqrt (8 * M) *
@@ -277,9 +257,7 @@ theorem sliceBound_kcan_O72 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
   · rw [zero_add]
     exact hDi
 
-/-- **hKL70 by the direct route, no binder** (`[FROZEN] CH12-O72 G3a/G3b`): the hKL70 U-form
-(`hKL70_direct_O65`'s conclusion verbatim) with neither `hloc` nor `hvc` as a binder. -/
-theorem hKL70_direct_v2_O72 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
+theorem hKL70_direct_v2_O72 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (hKcap :
       ∀ A : ℝ, 0 < A → ∃ Q _T θ : ℝ, 1 ≤ Q ∧ 0 < θ ∧ ∀ Dcap : ℝ, StandardCap.transitionEnd < Dcap →
         ∃ T' : ℝ, ∀ s : RegularSlice F.observation, T' ≤ s.time → ∀ T₀ : ℝ, T' ≤ T₀ → T₀ ≤ s.time →
@@ -352,7 +330,6 @@ theorem hKL70_direct_v2_O72 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
       False := by
   intro A hA s y z ρ h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12
   obtain ⟨κ, a₀, hκ, ha₀, hev⟩ := hvc_O72 Hp s y z ρ h1 h2 h3 h8 h9 h10 h11
-  -- tail shift: `1 ≤ R(y n)` and the centre volume test of `hvc_O72` for `n ≥ N`
   obtain ⟨N, hN⟩ := ((h3.eventually_ge_atTop 1).and hev).exists_forall_of_atTop
   have hsh : Tendsto (fun n : ℕ => n + N) atTop atTop := tendsto_add_atTop_nat N
   have hQ : ∀ i, 1 ≤ (sliceSlabR_O3 F (s (i + N))).flow.scalar (s (i + N)).time (y (i + N)) :=
@@ -393,4 +370,4 @@ theorem hKL70_direct_v2_O72 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
     (congrArg (· / metricScalarAt (s (i + N)).metric (y (i + N))) hsc.symm).trans_le hm
   linarith
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

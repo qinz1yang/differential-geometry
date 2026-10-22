@@ -8,7 +8,7 @@ open Manifold
 open DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.NormalizedNeck
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.NormalizedNeck
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeModel ∞ M] [T2Space M]
@@ -57,4 +57,4 @@ def toAmbient (N : NormalizedNeck (g.restrictOpen U) δ k) : NormalizedNeck g δ
 @[simp] theorem toAmbient_normalizedMetric (N : NormalizedNeck (g.restrictOpen U) δ k) :
     N.toAmbient.normalizedMetric = N.normalizedMetric := rfl
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.NormalizedNeck
+end DifferentialGeometry.RicciFlow.Surgery.Topology.NormalizedNeck

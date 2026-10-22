@@ -2,41 +2,13 @@ import DifferentialGeometry.Geometry.Fibration.ActualStageChainPlateau
 import DifferentialGeometry.Geometry.Fibration.ActualStageStepApplications
 import DifferentialGeometry.Geometry.Metric.Cfs15MarkedWitness
 
-/-!
-# GAF02 BASES, second step: CGP04–CGP05 on the WHOLE marked zero set of the chain
-
-Blueprint `master207B.tex`, CGP04 (B:4057–4082), CGP05 (B:4084–4128); external draft 59 §4
-"第二步" (D59-5). Indexed by ONE chain `C : Gaf02Chain P …`: the stage-`st` output `O` (the
-chain's active slot, or any output with the chain's cloud, radius `Σ_st ρ ∘ sel_st` and planes),
-the chain's own planes with their small-marker kernel clause (C.test0–2), CFS07's ratio and the
-preimage ratio of the family. No point of `Z_st` is assumed to come from a local section.
-
-For a retained marker `a` (circle, slim or edge centre `c_a`, `R_a = ρ(c_a)`) whose tag survives
-`π_st`, with `u_a = κ ∘ (block vector)` for a contraction `κ : ℝ² →L E` (identity on circles, the
-axis coordinate `axisCoordCLM_BAS` on edges and slims) and `v_a` the block marker:
-
-* `gafCloudEnlarged_preimage_ratio_BAS`: two preimages of a point of `S̃_st` have comparable
-  scales (stage 0: equal; stages 1, 2: CFS07 at distance zero).
-* `Gaf02Chain.plane_le_ker_marker_BAS` (the tests' last clause), `markerBlock_projMap_BAS` (FC01's
-  block formula through `π_st`), `Gaf02Chain.vanish_of_large_BAS` (no tiny marker at comparable
-  cloud points: `25R_a/3 < ρ(sel_st i)` ⇒ `v_a(i) = 0` and `P_i ⊆ ker v_a`).
-* **CGP04** `Gaf02Chain.cgp04_BAS`: `R_a < ρ(sel y)/16` for a selected `y` ⇒ `v_a = 0` on
-  `Z_st ∩ B(y, 20Ξ⁻¹r_y)`; these balls cover `Z_st`.
-* **CGP05** `Gaf02Chain.cgp05_BAS`: EVERY `w ∈ V_a⁰ = {w ∈ Z_st | v_a(w) > .9R_a, ‖u_a(w)‖ < 5.5ℓR_a}`
-  has `q ∈ Ã_st` with `ζ_a(q) > .899`, `‖κ η_a(q)‖ < 6.2ℓ` and (MW)
-  `‖w − π_st𝓔⁰(q)‖ < (25/12)Ξ_stΣ_stR_a`.
-* Full markers (the witness is in the plateau): `cgp05_circle_full_BAS` (`‖η‖ < 6.2`),
-  `cgp05_slim_full_BAS` (`|η| < 6.2·10⁵Δ`), `cgp05_edge_full_BAS` (`|η| < 6.2Δ` and `t(q) ≤ 8Δ` from
-  `Ã₂`): `ζ_a(q) = 1`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -50,7 +22,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 attribute [local instance] LocalChartPackets.instMetricN LocalChartPackets.instChartedN
   LocalChartPackets.instMetricC
 
-/-- The axis coordinate `ℝ² → ℝ`, `(s, t) ↦ s` (left inverse of `planeAxis`). -/
 def axisCoordCLM_BAS : ℝ² →L[ℝ] ℝ := EuclideanSpace.proj (0 : Fin 2)
 
 theorem axisCoordCLM_planeAxis_BAS (t : ℝ) : axisCoordCLM_BAS (planeAxis t) = t := by
@@ -71,8 +42,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {N C : X → Type} [∀ a, MetricSpace (N a)] [∀ a, ChartedSpace E3 (N a)]
   [∀ a, MetricSpace (C a)] {o : ∀ a, C a} {δ εr e T V : ℝ}
 
-/-- **Two preimages of a point of `S̃_st`**: for every selection over `S̃_st`, every preimage `q`
-of `x ∈ S̃_st` has `3/5 ρ(q) ≤ ρ(sel x) ≤ 5/3 ρ(q)`. -/
 theorem gafCloudEnlarged_preimage_ratio_BAS
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
@@ -118,8 +87,6 @@ theorem gafCloudEnlarged_preimage_ratio_BAS
           show cgpProjMap L Z (cgpQ3Tags L Z) (sel x) = x from hsx, dist_self]
         simp)
 
-/-- FC01's block formula through `π_st`: a retained tag of `π_st𝓔⁰(q)` is the block of `𝓔⁰(q)`,
-`(κ u_a, v_a)(π_st𝓔⁰ q) = (R_aζ_a(q) κη_a(q), R_aζ_a(q))`. -/
 theorem markerBlock_projMap_BAS
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) {st : Fin 3}
@@ -155,8 +122,6 @@ variable {P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' 
     T V}
   {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-/-- The stage tests' small-marker clause: at a cloud point, for every preimage `q` and every
-retained marker with `ρ(c_a) < ρ(q)/5`, the chain's plane lies in `ker v_a`. -/
 theorem plane_le_ker_marker_BAS (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (st : Fin 3) :
     ∀ x ∈ gafCloud P.toLocalChartFamily P.zero st, ∀ q,
       cgpProjMap P.toLocalChartFamily P.zero (gafStageTags P.toLocalChartFamily P.zero st) q = x →
@@ -172,14 +137,11 @@ theorem plane_le_ker_marker_BAS (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (st : Fin 
   · exact C.test1.2.2.2
   · exact C.test2.2.2.2
 
-/-- The family budget `Λ·10⁶Δ ≤ 1/4` read off the chain. -/
 theorem small_BAS (C : Gaf02Chain P Kj Ξ Γ S eg c cw) : Λ * (1000000 * Δ) ≤ 1 / 4 := by
   obtain ⟨hΛ, hΔ, -, -, hLΛ, -⟩ := C.std
   have h' : Λ * (1000000 * Δ) = 1000000 * Δ * Λ := by ring
   linarith
 
-/-- **No tiny marker at comparable cloud points**: for a retained marker `a` surviving `π_st`, a
-cloud point `i` with `25R_a/3 < ρ(sel_st i)` has `v_a(i) = 0` and `P_i ⊆ ker v_a`. -/
 theorem vanish_of_large_BAS (C : Gaf02Chain P Kj Ξ Γ S eg c cw) {st : Fin 3}
     {a : CGPMarkerIndex P.toLocalChartFamily}
     (ha : cgpMarkerTag P.toLocalChartFamily P.zero a ∈ gafStageTags P.toLocalChartFamily P.zero st) :
@@ -213,9 +175,6 @@ theorem vanish_of_large_BAS (C : Gaf02Chain P Kj Ξ Γ S eg c cw) {st : Fin 3}
     have hs := cgpMarkerCutoff_scale_lip_GAF4 P.toLocalChartFamily hΔ hΛ C.small_BAS a q₀ hz
     linarith [hs.2]
 
-/-- **CGP04 on the chain** (marker form): for a retained marker `a` surviving `π_st`, a selected
-centre `y` of the stage output with `R_a < ρ(sel_st y)/16`, `v_a = 0` on
-`Z_st ∩ B(y, 20Ξ_st⁻¹ r_y)` (these balls cover `Z_st`). -/
 theorem cgp04_BAS (C : Gaf02Chain P Kj Ξ Γ S eg c cw) {st : Fin 3}
     (O : Cfs15StageOutput (gafStageDim st) Kj (Ξ st) (cw st) (gafCloud P.toLocalChartFamily P.zero st)
       (gafCloudEnlarged P.toLocalChartFamily P.zero st) (fun x => S st * ρ (C.sel st x))
@@ -245,10 +204,6 @@ theorem cgp04_BAS (C : Gaf02Chain P Kj Ξ Γ S eg c cw) {st : Fin 3}
     S st * ρ (C.sel st y)
   nlinarith only [mul_lt_mul_of_pos_left h16 hS]
 
-/-- **CGP05 on the chain**: for a retained marker `a` surviving `π_st`, a contraction `κ` and
-`ℓ ≥ 1`, EVERY point `w` of the marked patch `V_a⁰ = {w ∈ Z_st | v_a(w) > .9R_a, ‖κu_a(w)‖ < 5.5ℓR_a}`
-of the stage output has an original witness `q ∈ Ã_st` with `ζ_a(q) > .899`, `‖κη_a(q)‖ < 6.2ℓ`
-and (MW) `‖w − π_st𝓔⁰(q)‖ < (25/12)Ξ_stΣ_stR_a`. -/
 theorem cgp05_BAS (C : Gaf02Chain P Kj Ξ Γ S eg c cw) {st : Fin 3}
     (O : Cfs15StageOutput (gafStageDim st) Kj (Ξ st) (cw st) (gafCloud P.toLocalChartFamily P.zero st)
       (gafCloudEnlarged P.toLocalChartFamily P.zero st) (fun x => S st * ρ (C.sel st x))
@@ -305,10 +260,6 @@ theorem cgp05_BAS (C : Gaf02Chain P Kj Ξ Γ S eg c cw) {st : Fin 3}
       C.small_BAS st (C.sel st) (C.hsel st) z hz q hqz).2)
     (fun x hx y hy' h => (hin.2.2.2 x hx y hy' h).2) hin.1 (C.vanish_of_large_BAS ha)
 
-/-- **CGP05, circle stage, full marker**: every point of the circle patch
-`V_j⁰ = {w ∈ Z₁ | v_j(w) > .9R_j, ‖u_j(w)‖ < 5.5R_j}` has an original witness `q ∈ Ã₁` in the chart
-domain with a FULL marker `ζ_j(q) = 1`, `‖η_j(q)‖ < 6.2`, scale in `[3R_j/4, 5R_j/4]` and (MW)
-`‖w − 𝓔⁰(q)‖ < (25/12)Ξ₁Σ₁R_j`; so `u_j(𝓔⁰ q) = R_j η_j(q)`. -/
 theorem cgp05_circle_full_BAS (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
     (O : Cfs15StageOutput (gafStageDim 0) Kj (Ξ 0) (cw 0) (gafCloud P.toLocalChartFamily P.zero 0)
       (gafCloudEnlarged P.toLocalChartFamily P.zero 0) (fun x => S 0 * ρ (C.sel 0 x)) (C.plane 0))
@@ -367,10 +318,6 @@ theorem cgp05_circle_full_BAS (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
     rw [hb.2, hcut', mul_one]
     rfl
 
-/-- **CGP05, edge stage, full marker**: every point of the edge patch
-`V_j⁰ = {w ∈ Z₂ | v_j(w) > .9R_j, |u_j(w)| < 5.5ΔR_j}` (`u_j` the ACTUAL axis coordinate of the
-block, one-dimensional) has an original witness `q ∈ Ã₂` (so `t(q) ≤ 8Δ`, the enlarged carrier)
-in `B(c_j, 100Δρ_j)` with FULL marker, `|η_j(q)| < 6.2Δ`, scale in `[3R_j/4, 5R_j/4]` and (MW). -/
 theorem cgp05_edge_full_BAS (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
     (O : Cfs15StageOutput (gafStageDim 1) Kj (Ξ 1) (cw 1) (gafCloud P.toLocalChartFamily P.zero 1)
       (gafCloudEnlarged P.toLocalChartFamily P.zero 1) (fun x => S 1 * ρ (C.sel 1 x)) (C.plane 1))
@@ -430,10 +377,6 @@ theorem cgp05_edge_full_BAS (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
     rw [hcut', mul_one] at h
     exact h
 
-/-- **CGP05, slim stage, full marker**: every point of the slim patch
-`V_j⁰ = {w ∈ Z₃ | v_j(w) > .9R_j, |u_j(w)| < 5.5·10⁵ΔR_j}` (`u_j` the ACTUAL axis coordinate,
-one-dimensional) has an original witness `q ∈ Ã₃` in `B(c_j, 10⁶Δρ_j)` with FULL marker,
-`|η_j(q)| < 6.2·10⁵Δ`, scale in `[3R_j/4, 5R_j/4]` and (MW). -/
 theorem cgp05_slim_full_BAS (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
     (O : Cfs15StageOutput (gafStageDim 2) Kj (Ξ 2) (cw 2) (gafCloud P.toLocalChartFamily P.zero 2)
       (gafCloudEnlarged P.toLocalChartFamily P.zero 2) (fun x => S 2 * ρ (C.sel 2 x)) (C.plane 2))

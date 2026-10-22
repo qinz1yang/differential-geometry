@@ -7,7 +7,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle Filter Set
 open scoped ContDiff Manifold Topology
@@ -132,7 +132,7 @@ theorem lRegularizedAction_minimizer_acceleration_eq_on_chart_piece_interior
   rw [hcov, heq.self_of_nhds, hvel.self_of_nhds, ← hsadd]
   exact congrArg (fun v : TangentSpace I (alpha (t i.castSucc + r)) ↦ (v : E)) hacc
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end
 section
@@ -141,7 +141,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle Filter Set
 open scoped ContDiff Manifold Topology
@@ -278,7 +278,7 @@ theorem lRegularizedAction_minimizer_acceleration_eq_on_chart_piece_interior_of_
       (lRegularizedAccel S T s (gamma s) (lVelocity (I := I) gamma s) : E)
   rw [hcov, heq.self_of_nhds, hvel.self_of_nhds, ← hsadd]
   exact congrArg (fun v : TangentSpace I (alpha (t i.castSucc + r)) ↦ (v : E)) hacc
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end
 

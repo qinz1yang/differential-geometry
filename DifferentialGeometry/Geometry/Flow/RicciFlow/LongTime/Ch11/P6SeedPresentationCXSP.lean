@@ -3,30 +3,21 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.HistoryParab
 
 set_option autoImplicit false
 
-/-!
-# CX-SPINE G23：完整 small seed 的 SamePresentation 运输
-
-复用已核查 HistoryParabolicBallPrefixTransport:54–126 的结构识别与真实 crossing/terminal 叶子。
-空间半径仍r、时间深度仍r²；仅trace的控制半径是√3*r，不能替换成controlledBall(√3*r)。
-ordinary分支在activeStage_mem上用metric等式，terminal分支使用真实incoming terminal曲率等式。
--/
-
 noncomputable section
 
 open Set DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal
 
 open private regularCrossing_iff_of_samePresentation
   terminal_curvature_normSq_eq_of_samePresentation from
 DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryNoncollapsingPresentation.Basic
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- 同一 presentation 保持完整 small seed，包括全部 surgery terminal 曲率界。 -/
 theorem smallParabolicCurvature_of_samePresentation_CXSP
     {H K : ObservedHistory.{u}} (R : H.SamePresentation K)
     (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier)
@@ -101,4 +92,4 @@ theorem smallParabolicCurvature_of_samePresentation_CXSP
     rw [hnorm]
     exact hA.2 i hf hl
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

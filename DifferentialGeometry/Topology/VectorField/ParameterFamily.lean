@@ -13,7 +13,6 @@ variable {E H M ι : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Fintype 
   (c : PartialDiffeomorph I 𝓘(ℝ, E) M E ∞)
   (V : ∀ x : M, TangentSpace I x) (A : ι → ∀ x : M, TangentSpace I x)
 
-
 def parameterFamilyInCoordinates (q : (ι → ℝ) × E) : E :=
   _root_.VectorField.mpullback 𝓘(ℝ, E) I c.symm
     (DifferentialGeometry.VectorBundle.parameterFamily V A q.1) q.2

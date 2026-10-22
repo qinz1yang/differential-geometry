@@ -3,29 +3,15 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Termina
 import DifferentialGeometry.Topology.ThreeManifold.Geometrization.StandardPrimes
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TerminalUnionPrimeTwo
 
-/-!
-# Unions of good blocks are prime
-
-Chapter 5 plan P4, tiers T3 and T4. A closed `Q` with a torus presentation whose ports are
-π₁-injective and whose pieces have freely indecomposable, non-cyclic fundamental groups is prime
-(`isPrime_of_torusPresentation`): π₁ of `Q` is freely indecomposable by T2
-(`TorusPresentation.indecomposableNoncyclic_of_vertex`), and a freely indecomposable π₁ makes `Q`
-prime by van Kampen for connected sums and the Poincaré conjecture
-(`isPrime_of_freelyIndecomposable`). For a union of good blocks
-`B : BlockedPresentation (NoCuts.carrier Q)` the ports are those of the blocks
-(`pieceBoundaryTori_incompressible_of_isGood`), so `Q` is prime as soon as every block has
-freely indecomposable, non-cyclic π₁ (`BlockedPresentation.isPrime_of_vertex`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
-open GC.Topology (componentCarrier)
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry.Topology (componentCarrier)
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 theorem isPrime_of_torusPresentation {Q : ConnectedClosedOrientedManifold.{u} 3}
     (T : TorusPresentation (NoCuts.carrier Q))
@@ -68,4 +54,4 @@ theorem isPrime_of_goodBlockUnion_of_pairing_pos {Q : ConnectedClosedOrientedMan
   obtain ⟨B, hB, hn⟩ := h
   exact terminalUnion_prime B hB hn
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

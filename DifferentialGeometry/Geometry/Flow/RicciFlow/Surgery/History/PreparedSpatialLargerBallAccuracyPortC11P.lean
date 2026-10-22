@@ -1,25 +1,17 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialDecay
 
-/-!
-S-CH11-FIX6 port（astra `History/PreparedSpatialLargerBallAccuracy` 的 elaboration 修补；陈述 / 定义 /
-证明逐字不变）：两处 `diagonal_delta_antitone S … (le_max_left _ _)`（期望 `max 0 x ∈ Ici 0`，
-`le_max_left` 不能穿过 `Set.Ici` 的 `Membership` 统一）→ `(Set.mem_Ici.mpr (le_max_left _ _))`。
--/
-
 set_option autoImplicit false
 noncomputable section
 
 open Set
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
-namespace GC.GeneralFlow.PreparedSpatialChain
+namespace DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialChain
 universe u
 
 open private state_delta_compat diagonal_delta_antitone from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialDecay
 
-/-- The same diagonal agrees with any full state that already covers the time.
-A common later state avoids comparing the observation index with the block index. -/
 private theorem diagonal_delta_eq_state
     {pBase : CutoffParameters} {C : ClosedBirthConstants}
     {P : OrientedThreeStage.{u}} {g : P.Metric}
@@ -35,7 +27,6 @@ private theorem diagonal_delta_eq_state
     (le_max_right _ _) s hceil).symm.trans
       (state_delta_compat S n (max n (Nat.ceil s + 1)) (le_max_left _ _) s hs)
 
-/-- A numerical cutoff for the same actual observation diagonal. -/
 def diagonalLargerBallAccuracy
     {pBase : CutoffParameters} {C : ClosedBirthConstants}
     {P : OrientedThreeStage.{u}} {g : P.Metric}
@@ -43,7 +34,6 @@ def diagonalLargerBallAccuracy
   2 * (CutoffParameters.diagonal (fun n => (S.observation n).parameters)).delta
     (max 0 (A / 4))
 
-/-- The actual selected accuracy on the left-open, right-closed geometric block. -/
 theorem diagonal_delta_eq_accuracy_on_block
     {pBase : CutoffParameters} {C : ClosedBirthConstants}
     {P : OrientedThreeStage.{u}} {g : P.Metric}
@@ -54,7 +44,6 @@ theorem diagonal_delta_eq_accuracy_on_block
   rw [diagonal_delta_eq_state S (n + 1) s hsB]
   exact (S.successor n).delta_after s hs
 
-/-- One geometric delay pays the quarter drop, including zero and block endpoints. -/
 theorem diagonal_delta_quarter_lag
     {pBase : CutoffParameters} {C : ClosedBirthConstants}
     {P : OrientedThreeStage.{u}} {g : P.Metric}
@@ -113,7 +102,6 @@ theorem diagonal_delta_quarter_lag
     rw [max_eq_right hs1, htarget, hsource]
     exact hstep
 
-/-- Positivity, both monotonicities, the strict diagonal and the numerical eligibility bound. -/
 theorem diagonalLargerBallAccuracy_spec
     {pBase : CutoffParameters} {C : ClosedBirthConstants}
     {P : OrientedThreeStage.{u}} {g : P.Metric}
@@ -166,7 +154,6 @@ theorem diagonalLargerBallAccuracy_spec
     change q.delta (3 * max 1 s) ≤ q.delta s / 4 at hlag
     linarith
 
-/-- Eligibility at a birth in this block bounds its requested numerical radius factor. -/
 theorem diagonalLargerBallAccuracy_birth_block_bound
     {pBase : CutoffParameters} {C : ClosedBirthConstants}
     {P : OrientedThreeStage.{u}} {g : P.Metric}
@@ -183,4 +170,4 @@ theorem diagonalLargerBallAccuracy_birth_block_bound
     max_le (one_le_pow₀ (by norm_num)) hsB
   exact hAblock.trans_le (mul_le_mul_of_nonneg_left hmax (by norm_num))
 
-end GC.GeneralFlow.PreparedSpatialChain
+end DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialChain

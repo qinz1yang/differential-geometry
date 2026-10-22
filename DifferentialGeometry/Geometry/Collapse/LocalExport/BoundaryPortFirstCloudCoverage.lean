@@ -28,24 +28,13 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeight
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryWholeSupportCount
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryReplacementStrictBCF2K
 
-/-!
-# Boundary port (lane B-PORT-A): ActualFirstCloudCoverage (circle-stage closure)
-
-GENERATED from `DifferentialGeometry/Geometry/Fibration/ActualFirstCloudCoverage.lean` by
-`build-logs/scratch/B-PORT-A/gen_circle.py` (engine `portlib2.py`); do
-not edit by hand, re-run the script. Closed family → boundary family (`LocalPacketsOnB` /
-`LocalPacketsOnBF`, complete σ-compact carrier, regional `…On` families, ACTIVE edge `edgeB`); every
-ported declaration `x` ↦ `x_BAUGP` (namespaced `T.m` ↦ `TOn.m_BAUGP`). Substitution table and
-failure points: `build-logs/resume/state-B-PORT-A.md`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -58,8 +47,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-- The scalar action on a block `ℓ²(ℝ² × ℝ)` is continuous (given directly: the instance search
-for it times out). -/
 local instance instContinuousSMulPlaneBlock_KA8C_BAUGP : ContinuousSMul ℝ (WithLp 2 (ℝ² × ℝ)) :=
   IsBoundedSMul.continuousSMul
 
@@ -76,8 +63,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc : ℝ}
   {Lmax τ γ δ εr e T V vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
 
-/-- **LFR07's coverage in physical units**: every `‖u‖ < 9` is `η_i(q)` for a point `q` of the chart
-domain `B(i, 200ρ(i))` (the trivial circle bundle of the chart over `B(0, 9)`). -/
 theorem circle_coord_cover_KA8_BAUGP
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂) {i : X}
@@ -108,30 +93,24 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
   {vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
 
-/-- The model metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricN_TCP06_KA8_BAUGP
     (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPackets`, as a named local instance. -/
 local instance instChartedN_TCP06_KA8_BAUGP
     (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricC_TCP06_KA8_BAUGP
     (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- **TCP06, localization (FC03 on `F`).** If `p ∈ B(i, 200ρ(i))` has `‖η_i(p)‖ ≤ 7` and
-`|F(q) − F(p)| ≤ Rρ(i)` with `0 ≤ R < 1/100`, then `q ∈ B(i, 200ρ(i))`, the circle cutoff of `i` is
-`1` at `q` (full marker), `‖η_i(q) − η_i(p)‖ < 1/10` and `‖η_i(q)‖ < 8`. -/
 theorem tcp06_localization_KA8_BAUGP
     (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
@@ -190,9 +169,6 @@ theorem tcp06_localization_KA8_BAUGP
   exact circle_cutoff_eq_one_of_coord_le_GAF_BAUGP P P.zero
     ⟨j, hjmem⟩ hdom hqη.le
 
-/-- **TCP06, the exact coordinate at every preimage.** If `p ∈ B(i, 200ρ(i))` has `‖η_i(p)‖ ≤ 8`,
-every `q` with `F(q) = F(p)` lies in `B(i, 200ρ(i))` and has `η_i(q) = η_i(p)` (the full marker and
-the vector block of the own tag). -/
 theorem tcp06_full_marker_KA8_BAUGP
     (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
@@ -231,9 +207,6 @@ theorem tcp06_full_marker_KA8_BAUGP
   rw [mem_ball]
   linarith only [h1]
 
-/-- **TCP06, the own coordinate.** The `1`-Lipschitz linear map `z ↦ (z_j).fst` (the vector part of
-the own block of `j`, `j.1 = i`) reads `a` off every block `(a, m)`, and reads `η_i(q)` off
-`ρ(i)⁻¹F(q)` on `{‖η_i‖ ≤ 8} ∩ B(i, 200ρ(i))`. -/
 theorem tcp06_own_coordinate_KA8_BAUGP
     (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
@@ -257,11 +230,6 @@ theorem tcp06_own_coordinate_KA8_BAUGP
   · rw [hPc, PiLp.smul_apply, (tg_own_tag_KA7_BAUGP P hi j hji hq hq8).1]
     rfl
 
-/-- **TCP06, FC25 in `R_i` units** (`hausdorffDist_coordinate_graph_coverage_le` with
-`F' = ρ(i)⁻¹F`, `η = η_i`, `D = {B(i, 200ρ(i)), ‖η_i‖ ≤ 8}`, the model `Φ`, the own coordinate,
-`X = F'(Ã₁)`, centre `F'(p)`): for a core witness `p` (`‖η_i(p)‖ ≤ 7`) and `0 < R < 1/100`, the
-closed-ball Hausdorff distance between `F'(Ã₁)` and the tangent plane `F'(p) + im DΦ(η_i p)` is at
-most `3(2e + C_d R²/2)`. -/
 theorem tcp06_scaled_coverage_KA8_BAUGP
     (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
@@ -348,8 +316,6 @@ theorem tcp06_scaled_coverage_KA8_BAUGP
   rw [hPx] at hk
   exact hk
 
-/-- **TCP06, the model reference**: a differentiable model `Φ` with own block `(a, 1)` at `j` has
-`|z| ≤ ‖DΦ(a) z‖` (its identity component, through the own coordinate). -/
 theorem tcp06_model_reference_KA8_BAUGP
     (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
@@ -362,8 +328,6 @@ theorem tcp06_model_reference_KA8_BAUGP
   have h := hP (fderiv ℝ Φ a z)
   rwa [fderiv_left_inverse_KA8 Φ Pc hgraph (hΦ a) z] at h
 
-/-- **TCP06, TCP01's Gram margin in norm form**: at `q ∈ B(i, 200ρ(i))`, with `β₂ ≤ 10⁻⁷`, every
-unit `ξ ∈ ℝ²` is within `γ + β₂` of `dη_i(w)` for a unit `w` of `ρ(i)⁻²g`. -/
 theorem tcp06_gram_low_KA8_BAUGP
     (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
@@ -376,11 +340,6 @@ theorem tcp06_gram_low_KA8_BAUGP
   obtain ⟨w, hw, hlt⟩ := circleAdapted_gram_lower_KA2_BAUGP P hβ hi hq ξ hξ
   exact ⟨w, hw, hlt.le⟩
 
-/-- **TCP06 at one core witness.** For a model `Φ` with own block `(a, 1)` at `j` (`j.1 = i`),
-`‖D²Φ‖ ≤ C_d`, (TG)'s value clause with error `e`, a core witness `p` (`‖η_i(p)‖ ≤ 7`) and (TP)
-(`0 < Σ < min(Γ/200, Γ³/(100C_d))`, `0 < e < ΓΣ/100`): the plane `im DΦ(η_i p)` has dimension
-two, and the open-ball cloud test at `x = F(p)` with FC04's exact radius `r(x) = Σx_ρ = Σρ(p)`
-holds: `hausdorffEDist (S̃₁ ∩ B(x, r/Γ)) ((x + im DΦ(η_i p)) ∩ B(x, r/Γ)) ≤ Γr`. -/
 theorem tcp06_point_KA8_BAUGP
     (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
@@ -455,12 +414,6 @@ theorem tcp06_point_KA8_BAUGP
       (fderiv ℝ Φ (cgpCircleCoord_BAUGP P i hi p))
       hRh0 ht0 ht1 (lt_of_le_of_lt hcovR hbud) (lt_of_le_of_lt hcovt hbudt) hslack hr hd
 
-/-- **TCP06, the rank at every preimage.** For a model `Φ` with own block `(a, 1)` at `j`,
-`‖DΦ‖ ≤ C` (`C = tcpGraphConst`), (TG)'s derivative clause with error `e < 1/100`, TCP01's Gram
-margin `γ + β₂ ≤ 1/10` (`β₂ ≤ 10⁻⁷`), a core witness `p` and ANY `q` with `F(q) = F(p)`: with
-`T_x = DΦ(η_i p)` and `P_q` the projection onto `im T_x` of `ρ(i)⁻¹dF_q`, `P_q` is onto, the normal
-error is at most `eν`, `‖P_q v‖ ≥ ν(v)/2` on the `g`-orthogonal complement of `ker P_q` and
-`‖P_q v‖ ≤ 3Cν(v)` (`ν = √(ρ(i)⁻²g)`). -/
 theorem tcp06_rank_point_KA8_BAUGP
     (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
@@ -516,6 +469,5 @@ theorem tcp06_rank_point_KA8_BAUGP
   · with_reducible exact hmain.2.2.2
 
 end Packets
-
 
 end DifferentialGeometry.Geometry.Collapse

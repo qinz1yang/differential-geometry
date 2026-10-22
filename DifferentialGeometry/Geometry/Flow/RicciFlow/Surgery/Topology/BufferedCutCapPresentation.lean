@@ -9,7 +9,7 @@ open DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.Topology.ThreeManifold.Surgery
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {M : Type*} [TopologicalSpace M] [T2Space M] [ChartedSpace ThreeSpace M]
   {ι : Type} [Fintype ι] {δ : ι → ℝ} {L : ℝ}
@@ -70,7 +70,6 @@ theorem CutCapTopology.ofBufferedFiniteCaps_retainedCore
       (finiteCoreInclusion hL hδ f (fun i => (hf i).injective) hdisj
         (bufferedCutCoreHomeomorph hδ hδ1 f hf hdisj x)) hx⟩
 
-
 theorem CutCapTopology.ofBufferedFiniteCaps_retainedBoundary_iff
     (hnontrivial : Nonempty ι ∨ Nonempty (DifferentialGeometry.Topology.ThreeManifold.Surgery.retainedCore f Rᶜ))
     (b : ι × Bool) :
@@ -94,4 +93,4 @@ theorem CutCapTopology.ofBufferedFiniteCaps_retainedBoundary_iff
     erw [bufferedCutCoreHomeomorph_boundary hδ hδ1 f hf hdisj b y]
     exact (cuttingSphere_mem_retainedCore_iff hδ f hf hdisj R b y).mpr hb
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

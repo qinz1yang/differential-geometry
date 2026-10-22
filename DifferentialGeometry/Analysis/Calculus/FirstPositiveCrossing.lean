@@ -3,13 +3,6 @@ import Mathlib.Topology.Order.Monotone
 import Mathlib.Tactic.FunProp
 import Mathlib.Tactic.NormNum
 
-/-!
-# First crossings of monotone left-continuous functions
-
-A positive first crossing of a continuous barrier is attained without right continuity.
-For cubic barriers this crossing agrees with the existing first positive ratio level.
--/
-
 set_option autoImplicit false
 
 noncomputable section

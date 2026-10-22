@@ -3,8 +3,6 @@ import DifferentialGeometry.Geometry.Metric.SourceTangentSmooth
 import DifferentialGeometry.Geometry.Connection.SourceSectionPairing
 import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
 
-
-
 noncomputable section
 
 open Set Function Bundle Manifold DifferentialGeometry
@@ -15,13 +13,9 @@ namespace DifferentialGeometry.Geometry
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-
-
 def diskMapConformalCoefficient (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (U : ℂ → M) (z : ℂ) : ℝ :=
   g.inner (U z) (diskMapPartial U z 1) (diskMapPartial U z 1)
-
-
 
 theorem DiskMapConformalAt.inner_partials
     {g : SmoothRiemannianMetric 𝓘(ℝ, E) M} {U : ℂ → M} {z : ℂ}
@@ -51,8 +45,6 @@ theorem diskMapConformalCoefficient_nonneg (g : SmoothRiemannianMetric 𝓘(ℝ,
   · simp [diskMapConformalCoefficient, h]
   · exact (g.pos (U z) (diskMapPartial U z 1) h).le
 
-
-
 theorem DiskMapConformalAt.coefficient_eq_energy
     {g : SmoothRiemannianMetric 𝓘(ℝ, E) M} {U : ℂ → M} {z : ℂ}
     (h : DiskMapConformalAt g U z) :
@@ -60,8 +52,6 @@ theorem DiskMapConformalAt.coefficient_eq_energy
   unfold diskMapConformalCoefficient diskMapEnergyDensity
   rw [← h.2]
   ring
-
-
 
 theorem DiskMapConformalAt.coefficient_eq_zero_iff
     {g : SmoothRiemannianMetric 𝓘(ℝ, E) M} {U : ℂ → M} {z : ℂ}
@@ -106,8 +96,6 @@ theorem contDiffOn_diskMapMetricPairing
   exact contDiffOn_sourceSectionPairing g hU
     (contMDiffOn_source_partial hs hU (by simp) v)
     (contMDiffOn_source_partial hs hU (by simp) w)
-
-
 
 theorem contDiffOn_diskMapConformalCoefficient
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {U : ℂ → M} {s : Set ℂ}

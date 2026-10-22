@@ -8,7 +8,7 @@ open Set Filter
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff NNReal Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.BackwardPointTrace
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.BackwardPointTrace
 
 universe u
 variable {H : ObservedHistory.{u}}
@@ -117,7 +117,6 @@ theorem inv_max_scalar_terminal_sub_terminal_le
   have hh := inv_max_scalar_sub_terminal_le_at_time x A hq hbound j hf hl ⟨ht.1.le,ht.2⟩
   rw [← hy] at hh
   exact hh
-
 
 private theorem scalar_le_two_mul_of_reciprocal_bound
     {q Q R Rlast Δ : ℝ} {C : ℝ≥0} (hq : 0 < q) (hqQ : q ≤ Q)
@@ -280,7 +279,6 @@ theorem inv_max_scalar_terminal_sub_le_at_time
   dsimp only [B, restrictLast, restrictFirst] at hstep
   nlinarith only [htri, hstep, htail]
 
-
 theorem terminal_scalar_le_two_mul_of_scalar_le_at_time
     (A : BackwardPointTrace H first last hle endpoint)
     {q Q : ℝ} {C : ℝ≥0} (hq : 0 < q)
@@ -304,7 +302,6 @@ theorem terminal_scalar_le_two_mul_of_scalar_le_at_time
     (A.inv_max_scalar_terminal_sub_le_at_time hq j k hj hjk hk hbound y hy hb) htime
 end
 
-
 theorem scalar_le_two_mul_terminal_of_time_sub_le
     {i : Fin H.eventCount} {first : Fin (H.eventCount + 1)} {hle : first ≤ i.castSucc}
     (x : (H.event i).incoming.terminalRegularOpen)
@@ -323,7 +320,6 @@ theorem scalar_le_two_mul_terminal_of_time_sub_le
     (H.event j).incoming.flow.scalar t (A.point j.castSucc hf hl) ≤ 2 * Q :=
   scalar_le_two_mul_of_reciprocal_bound hq hqQ hscalar
     (inv_max_scalar_sub_terminal_le_at_time x A hq hbound j hf hl ht) htime
-
 
 theorem scalar_le_two_mul_of_terminal_scalar_le_three_halves
     {i : Fin H.eventCount} {first : Fin (H.eventCount + 1)} {hle : first ≤ i.castSucc}
@@ -358,7 +354,6 @@ theorem scalar_le_two_mul_of_terminal_scalar_le_three_halves
   exact (le_max_right _ _).trans ((inv_le_inv₀ (by positivity : 0 < 2 * Q)
     (hq.trans_le (le_max_left _ _))).mp hlower)
 
-
 theorem terminal_scalar_le_two_mul_of_time_sub_le
     {i : Fin H.eventCount} {first : Fin (H.eventCount + 1)} {hle : first ≤ i.castSucc}
     (x : (H.event i).incoming.terminalRegularOpen)
@@ -392,7 +387,6 @@ theorem terminal_scalar_le_two_mul_of_time_sub_le
   exact (le_max_right _ _).trans ((inv_le_inv₀ (by positivity : 0 < 2 * Q)
     (hq.trans_le (le_max_left _ _))).mp hlower)
 
-
 theorem riemannNorm_le_of_terminal_scalar_le
     {i : Fin H.eventCount} {first : Fin (H.eventCount + 1)} {hle : first ≤ i.castSucc}
     (x : (H.event i).incoming.terminalRegularOpen)
@@ -405,9 +399,9 @@ theorem riemannNorm_le_of_terminal_scalar_le
         (A.point j.castSucc hf hl)) (Iic t) t| ≤
         C * (H.event j).incoming.flow.scalar t (A.point j.castSucc hf hl) ^ 2)
     (hscalar : metricScalarAt (H.event i).terminal.metric x ≤ 2 * Q)
-    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.PDE.RicciFlow.Perelman.AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.RicciFlow.Perelman.AdmissiblePinchingFunction Phi)
     (hpinch : ∀ j : Fin H.eventCount, first ≤ j.castSucc → j.castSucc ≤ i.castSucc →
-      DifferentialGeometry.PDE.RicciFlow.Perelman.PhiAlmostNonnegative (H.event j).incoming.flow
+      DifferentialGeometry.RicciFlow.Perelman.PhiAlmostNonnegative (H.event j).incoming.flow
         (Ico (H.time j.castSucc) (H.time j.succ)) Phi)
     (j : Fin H.eventCount) (hf : first ≤ j.castSucc) (hl : j.castSucc ≤ i.castSucc)
     {t : ℝ} (ht : t ∈ Ico (H.time j.castSucc) (H.time j.succ))
@@ -419,16 +413,15 @@ theorem riemannNorm_le_of_terminal_scalar_le
     hbound hscalar j hf hl ht (by nlinarith : 2 * C * (H.time i.succ - t) * (2 * Q) ≤ 1)
   have hub : (H.event j).incoming.flow.scalar t (A.point j.castSucc hf hl) ≤ 4 * Q := by
     linarith
-  have hbridge : DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.RmNormBoundOn (H.event j).incoming.flow
+  have hbridge : DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.RmNormBoundOn (H.event j).incoming.flow
       (2 * Real.sqrt 3) := fun t y basis horth _ ha =>
-    DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.sqrt_rmNormSq_le_of_abs_orderedSectionalCurvaturesAt_le
+    DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.sqrt_rmNormSq_le_of_abs_orderedSectionalCurvaturesAt_le
       (H.event j).incoming.flow t y basis horth ha
-  have hr := DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.sqrt_rmNormSq_le_of_scalar_le
+  have hr := DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.sqrt_rmNormSq_le_of_scalar_le
     (by positivity : 0 ≤ 2 * Real.sqrt 3) hbridge hPhi (hpinch j hf hl)
     (by simp [ThreeSpace] : Module.finrank ℝ ThreeSpace = 3) ht
     (A.point j.castSucc hf hl) hQ hub
   exact hr.trans_eq (by ring)
-
 
 theorem riemannNorm_terminal_le_of_terminal_scalar_le
     {i : Fin H.eventCount} {first : Fin (H.eventCount + 1)} {hle : first ≤ i.castSucc}
@@ -442,9 +435,9 @@ theorem riemannNorm_terminal_le_of_terminal_scalar_le
         (A.point j.castSucc hf hl)) (Iic t) t| ≤
         C * (H.event j).incoming.flow.scalar t (A.point j.castSucc hf hl) ^ 2)
     (hscalar : metricScalarAt (H.event i).terminal.metric x ≤ 2 * Q)
-    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.PDE.RicciFlow.Perelman.AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.RicciFlow.Perelman.AdmissiblePinchingFunction Phi)
     (hpinch : ∀ j : Fin H.eventCount, first ≤ j.castSucc → j.castSucc ≤ i.castSucc →
-      DifferentialGeometry.PDE.RicciFlow.Perelman.PhiAlmostNonnegative (H.event j).incoming.flow
+      DifferentialGeometry.RicciFlow.Perelman.PhiAlmostNonnegative (H.event j).incoming.flow
         (Ico (H.time j.castSucc) (H.time j.succ)) Phi)
     (j : Fin H.eventCount) (hf : first ≤ j.castSucc) (hl : j.castSucc ≤ i.castSucc)
     (y : (H.event j).incoming.terminalRegularOpen) (hy : y.val = A.point j.castSucc hf hl)
@@ -471,5 +464,4 @@ theorem riemannNorm_terminal_le_of_terminal_scalar_le
   rw [← hy] at hh
   exact hh
 
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.BackwardPointTrace
+end DifferentialGeometry.RicciFlow.Surgery.Topology.BackwardPointTrace

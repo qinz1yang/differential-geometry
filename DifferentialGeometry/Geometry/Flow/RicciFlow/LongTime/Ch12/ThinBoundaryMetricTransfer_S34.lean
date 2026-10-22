@@ -1,15 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ThinBoundaryCollar
 
-/-!
-# CH12-S34 G3: metric error of a collar lifted through a smooth map
-
-If `c : P → W₀` is smooth, `h` is the pullback metric `c^* g` (`hind`), and `L : cuspDomain → P`
-is a smooth lift of `φ : cuspDomain → W₀` through `c` (`c ∘ L = φ`), then `L^* h = φ^* g` exactly,
-so the `C^K` error of `L` against the model cusp equals the error of `φ`.  Applied to the cut
-(`c = cutPieceMap`, `h = cutMetric`) this shows that the stretch of the cut presentation costs nothing:
-the thin collar of the piece is `L = σ_i(·, ψ ·)` but its pulled-back metric is that of `φ = f ∘ cuspMap`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -17,14 +7,13 @@ noncomputable section
 open Set TopologicalSpace DifferentialGeometry DifferentialGeometry.Geometry.Curvature
   DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Connection
   DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Tensor.RSTensor
-  DifferentialGeometry.Geometry.Collapse GC.Endpoint Bundle
+  DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Topology.ThreeManifold Bundle
 open scoped Manifold ContDiff
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- Iterated covariant derivative norms on the open set `cuspDomain` only depend on the field there. -/
 theorem iterated_norm_congr_S34 (H : HyperbolicCusp) {s : ℕ}
     (A A' : (x : CuspHalfSpace) → Tensor0SSpace s halfCollarModel x)
     (hAA : ∀ z ∈ cuspDomain, A z = A' z) (k : ℕ) {p : CuspHalfSpace} (hp : p ∈ cuspDomain) :
@@ -68,7 +57,6 @@ theorem localPullInner_transfer_S34 {W₀ P : CompactCarrier.{u}}
   rw [localPullInner_apply, localPullInner_apply, hind, hder, ← hb p hp]
   rfl
 
-/-- **G3.** The `C^K` cusp-metric error of the lift `L` equals that of `φ`. -/
 theorem cuspMetricErrorBound_transfer_S34 {W₀ P : CompactCarrier.{u}}
     (g : SmoothRiemannianMetric W₀.model W₀.Carrier)
     (c : P.Carrier → W₀.Carrier) (hc : ContMDiff P.model W₀.model ∞ c)
@@ -88,4 +76,4 @@ theorem cuspMetricErrorBound_transfer_S34 {W₀ P : CompactCarrier.{u}}
   rw [iterated_norm_congr_S34 H (cuspMetricError h H L) (cuspMetricError g H φ) heq k hp]
   exact hbd k hk p hp
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

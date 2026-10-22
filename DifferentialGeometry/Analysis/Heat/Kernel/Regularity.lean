@@ -89,7 +89,6 @@ theorem heatKernel_hasDerivAt (g : SmoothRiemannianMetric I M)
   simpa only [mul_one, zero_mul, add_zero, laplacianAt, stationaryMetricFamily,
     LeviCivita_eq_leviCivitaConnectionOfMetric] using hderiv.congr_of_eventuallyEq hEq
 
-
 theorem heatKernel_isHeatOnStationary (g : SmoothRiemannianMetric I M)
     (D : RealTimeInterval) (hD : D.carrier ⊆ Ioi 0) (y : M) :
     Parabolic.IsHeatOnStationary D g (fun t x => heatKernel g t x y) where

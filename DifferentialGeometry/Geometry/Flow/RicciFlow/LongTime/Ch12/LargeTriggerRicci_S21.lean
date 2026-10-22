@@ -1,25 +1,20 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ThickLimitVolumeLimit_O5
 import DifferentialGeometry.Geometry.Comparison.RadialHessianLowerBound
 
-/-!
-# CH12-S21 / T3, group R: a small normalised Ricci defect forces curvature scale `≤ 5`
--/
-
 set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open GC.LongTime Set Filter
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.LongTime Set Filter
 open scoped Manifold ContDiff ENNReal Topology
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
 
 omit [SigmaCompactSpace M] in
-/-- `sSup (defectSet) < 1/4` forbids `sec ≥ -1/25` at the point. -/
 theorem not_sectionalBoundedBelowAt_of_defect_S21 (g : SmoothRiemannianMetric ThreeModel M)
     (p : M) (hdef : sSup (defectSet_O5 g p) < 1 / 4) :
     ¬ SectionalBoundedBelowAt g p (-(1 / 25 : ℝ)) := by
@@ -42,7 +37,6 @@ theorem not_sectionalBoundedBelowAt_of_defect_S21 (g : SmoothRiemannianMetric Th
   nlinarith [mul_pos hpos (by linarith : (0:ℝ) < 1/4 - sSup (defectSet_O5 g p))]
 
 omit [SigmaCompactSpace M] in
-/-- Curvature radius at most `5` from a small defect. -/
 theorem curvatureRadius_le_five_of_defect_S21 (g : SmoothRiemannianMetric ThreeModel M)
     (p : M) (hdef : sSup (defectSet_O5 g p) < 1 / 4) :
     curvatureRadius g p ≤ ENNReal.ofReal 5 := by
@@ -64,4 +58,4 @@ theorem curvatureRadius_le_five_of_defect_S21 (g : SmoothRiemannianMetric ThreeM
     rw [one_div]; exact inv_anti₀ (by norm_num) this.le
   linarith
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

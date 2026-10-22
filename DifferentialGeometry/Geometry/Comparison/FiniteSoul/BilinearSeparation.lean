@@ -4,16 +4,6 @@ import Mathlib.Topology.Algebra.Module.FiniteDimension
 import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
 import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
 
-/-!
-# Separation from the convex hull of a compact set in a positive definite form (S-SEP, linear part)
-
-* `isCompact_convexHull_of_isCompact`: in a finite-dimensional real normed space the convex hull of
-  a compact set is compact (Carathéodory: a finite union of images of `stdSimplex × Kᵐ`).
-* `exists_neg_pairing_of_zero_notMem_convexHull`: for a symmetric positive definite bilinear form
-  `B`, a compact nonempty `K` with `0 ∉ conv K` has a `B`-unit vector `v` with `B v u < 0` for all
-  `u ∈ K` (`v = -z/|z|_B` for the `B`-nearest point `z` of `conv K` to `0`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -25,7 +15,6 @@ namespace DifferentialGeometry.Geometry.FiniteSoul
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
-/-- In finite dimension, the convex hull of a compact set is compact. -/
 theorem isCompact_convexHull_of_isCompact {K : Set E} (hK : IsCompact K) :
     IsCompact (convexHull ℝ K) := by
   set N := Module.finrank ℝ E + 1 with hN
@@ -74,8 +63,6 @@ theorem isCompact_convexHull_of_isCompact {K : Set E} (hK : IsCompact K) :
   rw [heq]
   exact (Finset.range (N + 1)).isCompact_biUnion fun m _ => himg m
 
-/-- **Separation in a positive definite form.** If `0 ∉ conv K` for a compact nonempty `K`, some
-`B`-unit vector has negative `B`-pairing with every point of `K`. -/
 theorem exists_neg_pairing_of_zero_notMem_convexHull (B : E →L[ℝ] E →L[ℝ] ℝ)
     (hsymm : ∀ u w, B u w = B w u) (hpos : ∀ u, u ≠ 0 → 0 < B u u) {K : Set E}
     (hKc : IsCompact K) (hKne : K.Nonempty) (h0 : (0 : E) ∉ convexHull ℝ K) :
@@ -88,7 +75,6 @@ theorem exists_neg_pairing_of_zero_notMem_convexHull (B : E →L[ℝ] E →L[ℝ
   obtain ⟨z, hzC, hzmin⟩ := hCc.exists_isMinOn hCne hcont.continuousOn
   have hz0 : z ≠ 0 := fun h => h0 (h ▸ hzC)
   have hBz : 0 < B z z := hpos z hz0
-  -- first-order optimality: `B z (u - z) ≥ 0` on `C`
   have hopt : ∀ u ∈ C, 0 ≤ B z (u - z) := by
     intro u hu
     by_contra hneg

@@ -1,6 +1,5 @@
 import DifferentialGeometry.Analysis.Elliptic.Regularity.Iterated.Bootstrap.H2Regularity
 
-
 noncomputable section
 
 open Bundle Manifold MeasureTheory Set Filter

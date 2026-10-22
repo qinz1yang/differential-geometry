@@ -1,20 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6DrvJ10SlotsDJ
 
-/-!
-# HSEPX G1：GAP[hsepX] 的 T/R 窗形孪生（`_HSX`）
-
-G0（state-O-CH11-HSEPX）：J10GEN `hceil_of_firstExit_extendAt_ev_P6JG` 与 CXJP
-`crossingDepthHI_extend_noJ10_CXJP` 对 scale separation 的唯一用法是 `hsc e he b (lt_of_le_of_lt haS hlt)`，
-`hlt : w < time e.succ` 且 `w ≥ σ − T/R`（T 在 `∀ᶠ n` 前固定）⇒ 只需 `(σ − T/R, ·)` 窗内事件。
-新前提 `hsepT : ∀ T > 0, ∀ C ≥ 0, ∀ᶠ n, ∀ e he b, ts − T/R < time e.succ → 2·max(3/r², C·R) < scale`
-（= DrvResE_DW 合取 1 的形，E 帧）。本文件：
-* `hceil_of_firstExit_extendAt_sepT_HSX` / `hceilQ_of_firstExit_sepT_HSX`（J10GEN G1b-1 / G1b-3 孪生）；
-* `crossingDepthHI_extend_noJ10_sepT_HSX`（CXJP 孪生）；
-* `drvSlots_K_of_J10_sepT_HSX`（DRV-J10F `drvSlots_K_of_J10_DJ` 孪生：消费端在新形下闭合）；
-* `hsepT_of_hsepX_HSX`（PROVED：旧 `hsepX` + `hwin` ⇒ `hsepT`，新前提更弱）。
-无 `hqR`；无新顶层 binder；原文件不动。由 build-logs/scratch/HSEPX/gen/g1.py 从 tracked 文本生成。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -23,21 +8,18 @@ open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
 namespace ObservedHistory
 
-/-- **G1（`_HSX`）**：J10GEN `hceil_of_firstExit_extendAt_ev_P6JG` 的 T/R 窗形孪生：`hscale`（aSeed 窗）
-换为 `hsepT`（`∀ T C`，`σ − T/R` 窗，DrvResE 合取 1 形）；证明体逐字，只把 `aSeed ≤ w` 接口换成
-`σ − T/R ≤ w`（`uu = σ − T/R ≤ w`）。 -/
 theorem hceil_of_firstExit_extendAt_sepT_HSX {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg Cball Qb r : ℝ}
     {s t : ℕ → ℝ} {H : ℕ → RetainedCoreHistory.{u}}
     {G : ∀ n, ((H n).stage (Fin.last (H n).eventCount)).IncomingSlab
@@ -52,7 +34,7 @@ theorem hceil_of_firstExit_extendAt_sepT_HSX {eps C1' C2' : ℝ} {Ctime' : ℝ�
     (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
     (pT : ∀ n, ((Kh n).stageAt (Tn n)).Carrier)
-    (hsmall : ∀ n, GC.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) r)
+    (hsmall : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) r)
     (hclock : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - r ^ 2)
     (seedTrace : ∀ n, BackwardPointTrace (Kh n) ((Kh n).activeStage (aSeed n))
       ((Kh n).activeStage (Tn n)) ((Kh n).activeStage_mono (haT n)) (pT n))
@@ -140,7 +122,6 @@ theorem hceil_of_firstExit_extendAt_sepT_HSX {eps C1' C2' : ℝ} {Ctime' : ℝ�
       hsc e he b (lt_of_le_of_lt hTw hlt))
     hx (hfin n) hmarg v hwv hvσ
 
-/-- **G1（`_HSX`）**：`hceilQ_of_firstExit_sep_P6JG` 的 T/R 窗形孪生（`hsepX` ⇒ `hsepT`）；结论逐字。 -/
 theorem hceilQ_of_firstExit_sepT_HSX {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg r : ℝ}
     {s t : ℕ → ℝ} {H : ℕ → RetainedCoreHistory.{u}}
     {G : ∀ n, ((H n).stage (Fin.last (H n).eventCount)).IncomingSlab
@@ -155,7 +136,7 @@ theorem hceilQ_of_firstExit_sepT_HSX {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg 
     (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
     (pT : ∀ n, ((Kh n).stageAt (Tn n)).Carrier)
-    (hsmall : ∀ n, GC.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) r)
+    (hsmall : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) r)
     (hclock : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - r ^ 2)
     (seedTrace : ∀ n, BackwardPointTrace (Kh n) ((Kh n).activeStage (aSeed n))
       ((Kh n).activeStage (Tn n)) ((Kh n).activeStage_mono (haT n)) (pT n))
@@ -214,7 +195,6 @@ theorem hceilQ_of_firstExit_sepT_HSX {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg 
     haT hsT has pT hsmall hclock seedTrace a₀ ha₀ hpin y R L hR hRlim hL hgood le_rfl hwin hRa q T₀
     hT₀ records hOld hcan hDm hacc hm hsepT hfin
 
-/-- 数值（`_HSX`，PROVED）：`0 ≤ a`、`0 ≤ C`、`1 ≤ x` ⇒ `2·max(a, C x) ≤ (2a + 2C)·x`。 -/
 theorem two_max_le_HSX {a C x : ℝ} (ha : 0 ≤ a) (hC : 0 ≤ C) (hx : 1 ≤ x) :
     2 * max a (C * x) ≤ (2 * a + 2 * C) * x := by
   rcases le_total a (C * x) with h | h
@@ -223,8 +203,6 @@ theorem two_max_le_HSX {a C x : ℝ} (ha : 0 ≤ a) (hC : 0 ≤ C) (hx : 1 ≤ x
   · rw [max_eq_left h]
     nlinarith
 
-/-- **G1（`_HSX`，PROVED）旧 ⇒ 新**：aSeed 窗 `hsepX`（`∀ M`）+ `hwin` + `R → ∞` ⇒ T/R 窗 `hsepT`。
-即新前提严格更弱（窗口 `(ts − T/R, ·) ⊆ (aSeed, ·)` eventually）。 -/
 theorem hsepT_of_hsepX_HSX {r : ℝ} (hr : 0 < r)
     (Hs : ℕ → ObservedHistory.{u}) (ts aSeed : ∀ n, Icc (0 : ℝ) (Hs n).horizon) (R : ℕ → ℝ)
     (hRlim : Tendsto R atTop atTop)
@@ -248,8 +226,6 @@ theorem hsepT_of_hsepX_HSX {r : ℝ} (hr : 0 < r)
 end ObservedHistory
 
 open ObservedHistory in
-/-- **G1（`_HSX`）**：CXJP `crossingDepthHI_extend_noJ10_CXJP` 的 T/R 窗形孪生（`hsepX` ⇒ `hsepT`）；
-结论逐字；证明体逐字，只改 `hscale'` 的来源（`t − Tg/R ≤ w` 窗）。 -/
 theorem crossingDepthHI_extend_noJ10_sepT_HSX
     {Ctime : ℝ≥0} {phi : ℝ → ℝ}
     (hphi : Perelman.AdmissiblePinchingFunction phi)
@@ -319,7 +295,7 @@ theorem crossingDepthHI_extend_noJ10_sepT_HSX
         (Hs n).HasSpatialCanonicalTimeControl eps C1' C2' Ctime' v z)
     (hwin : ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, (aSeed n : ℝ) ≤ ts n - T / R n)
     {r : ℝ} (hC2 : 0 ≤ C2') (hr : 0 < r)
-    (hsmall : ∀ n, GC.LongTime.hasSmallParabolicCurvature (Hs n) (Tn n) (pT n) r)
+    (hsmall : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Hs n) (Tn n) (pT n) r)
     (hclock : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - r ^ 2)
     (a₀X : ℕ → ℝ) (ha₀X : ∀ n, 0 ≤ a₀X n)
     (hpinX : ∀ n (τ : Icc (0 : ℝ) (Hs n).horizon) (x : ((Hs n).stageAt τ).Carrier),
@@ -365,7 +341,6 @@ theorem crossingDepthHI_extend_noJ10_sepT_HSX
   have hRfun := funext hRn
   subst hRfun
   intro φ hφ Tstar M hT hM hext hanc A hA
-  -- 常数（只含 selected 侧 `Ctime′, Cg`；不比较 `Ctime` 与 `Ctime′`）
   have hCe : (((Ctime' * (max Cg 1).toNNReal : ℝ≥0) : ℝ)) = (Ctime' : ℝ) * max Cg 1 := by
     rw [NNReal.coe_mul, Real.coe_toNNReal _ ((zero_le_one).trans (le_max_right _ _))]
   rw [hCe]
@@ -462,7 +437,6 @@ theorem crossingDepthHI_extend_noJ10_sepT_HSX
   · exact scalar_le_of_isRmBounded_CXJP KH.toHistory hwt ha₁t hR' hK₁9 hK₁ B A₁ hA₁ v hwv
       (hwa.trans hwv) hvt
   have hwa' : w ≤ a₁ := (lt_of_not_ge hwa).le
-  -- 数值、窗口
   obtain ⟨ℓ, K, hℓ, hKℓ, hℓr, hKr, hKC, hℓρ, hρL, hmarg⟩ :=
     hnum (R := Rn) (L := L n) (D := A) (T := Tg) hRn1 (by linarith only [hL1])
       (by linarith only [hL2])
@@ -483,14 +457,11 @@ theorem crossingDepthHI_extend_noJ10_sepT_HSX
   have hdepthx : (a₁ : ℝ) - w ≤ (Tg - T') / Rn := by
     rw [ha₁', sub_div]
     linarith only [huw']
-  -- anchor（本步独立）
   have hancB := h2 x hx a₁ ha₁ ha₁t (B.restrictFirst (KH.toHistory.activeStage_mono hwa')
     (KH.toHistory.activeStage_mono ha₁t))
-  -- `hscalC`（traced region + anchor ceiling）
   have hscalC := hscalC_of_traced_anchor_CXJP (Qb := Qb) KH.toHistory (haT n) (seedTrace n)
     (hsT n) (has n) (ys n) (L n) hR' hL0 (hgood n) hstep hQaQb hK₁9 hK₁ haS hwa' ha₁t haL
     hdepthx B A₁ hA₁ hancB
-  -- crossing 条件保护
   have hnc := fun e he w' hw' => by
     have h := hnc0 (recordsX n e he) ((haccX n).trans (hεn.trans (min_le_left _ _))) (hmX n)
       (hcanX n e he) (Dcap := (qX n).modelRadius - 1) (le_of_eq (sub_add_cancel _ _)) w' hw'
@@ -513,8 +484,6 @@ theorem crossingDepthHI_extend_noJ10_sepT_HSX
 
 namespace ObservedHistory
 
-/-- **G1（`_HSX`，PROVISIONAL[CXJP binder 块，`hsepX` 换 `hsepT`]）**：DRV-J10F `drvSlots_K_of_J10_DJ` 的
-孪生；结论逐字（DrvResE_DW 两槽）；证明体逐字，三处 producer 换 `_HSX` 孪生。 -/
 theorem drvSlots_K_of_J10_sepT_HSX
     {Ctime : ℝ≥0} {phi : ℝ → ℝ}
     (hphi : Perelman.AdmissiblePinchingFunction phi)
@@ -584,7 +553,7 @@ theorem drvSlots_K_of_J10_sepT_HSX
         (Hs n).HasSpatialCanonicalTimeControl eps C1' C2' Ctime' v z)
     (hwin : ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, (aSeed n : ℝ) ≤ ts n - T / R n)
     {r : ℝ} (hC2 : 0 ≤ C2') (hr : 0 < r)
-    (hsmall : ∀ n, GC.LongTime.hasSmallParabolicCurvature (Hs n) (Tn n) (pT n) r)
+    (hsmall : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Hs n) (Tn n) (pT n) r)
     (hclock : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - r ^ 2)
     (a₀X : ℕ → ℝ) (ha₀X : ∀ n, 0 ≤ a₀X n)
     (hpinX : ∀ n (τ : Icc (0 : ℝ) (Hs n).horizon) (x : ((Hs n).stageAt τ).Carrier),
@@ -656,4 +625,4 @@ theorem drvSlots_K_of_J10_sepT_HSX
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

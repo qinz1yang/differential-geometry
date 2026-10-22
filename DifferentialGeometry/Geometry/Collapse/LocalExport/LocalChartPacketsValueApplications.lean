@@ -1,25 +1,13 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsValue
 import DifferentialGeometry.Geometry.Fibration.ActualSlimRawAlignment
 
-/-!
-# Consumers of LFR19's separate slim value tolerance on the final family
-
-* `LocalChartPacketsRV.slim_value_sgpRaw`: the field `slim_value` in the notation of SGP02,
-  `|η_j − u_j| < v_s` on `B(j, 10⁶Δρ(j))` with `u_j = sgpRaw P.slim j`.
-* `sgp03_value_RV`: SGP03's value bound (B:4483–4600) on `P : LocalChartPacketsRV … vs`, on the
-  thresholds of `sgp02_row`: for every slim `i`, every listed `j ∈ J_i` has a sign `a = ±1` with
-  `|s_j η_j − (a η_i + s_j u_j(i))| < s_j v_s + E + v_s` on `D_i ∩ B(j, Lρ(j))`
-  (`s_j = ρ(j)/ρ(i)`, `D_i = B(i, .95Lρ(i))`, `L = 10⁶Δ`), the same sign as SGP02's (RA). With
-  `v_s < θ/100`, `E < θ/2` and `s_j < 1.01` this is SGP03's `|U_j − λ_j(η_i)| < θ`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Metric
 open scoped Manifold ContDiff
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -30,7 +18,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-- The field `slim_value` in SGP02's notation `u_j = sgpRaw P.slim j`. -/
 theorem LocalChartPacketsRV.slim_value_sgpRaw {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -42,7 +29,6 @@ theorem LocalChartPacketsRV.slim_value_sgpRaw {X : Type} [MetricSpace X] [Charte
   rw [sgpRaw_of_mem P.slim hj]
   exact P.slim_value j hj x hx
 
-/-- The triangle inequality behind SGP03's value bound. -/
 theorem sgp03_value_arith_SGP2 {sj a ηj ηi uj ui c E vs : ℝ} (hsj : 0 < sj) (ha : a = 1 ∨ a = -1)
     (hj : |ηj - uj| < vs) (hi : |ηi - ui| < vs) (hRA : |sj * uj - a * ui - sj * c| < E) :
     |sj * ηj - (a * ηi + sj * c)| < sj * vs + E + vs := by
@@ -59,9 +45,6 @@ theorem sgp03_value_arith_SGP2 {sj a ηj ηi uj ui c E vs : ℝ} (hsj : 0 < sj) 
         have := mul_lt_mul_of_pos_left hj hsj
         linarith
 
-/-- **SGP03's value bound on the final family with LFR19's tolerance.** On the thresholds of
-`sgp02_row`: at every slim centre `i` and listed `j ∈ J_i` there is a sign `a = ±1` with
-`|s_j η_j − (a η_i + s_j u_j(i))| < s_j vs + E + vs` on `B(i, .95Lρ(i)) ∩ B(j, Lρ(j))`. -/
 theorem sgp03_value_RV {Δ β₂ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1) (hE : 0 < E) :
     ∃ Lc η₀ : ℝ, 0 < Lc ∧ 0 < η₀ ∧
       ∀ (X : Type) [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]

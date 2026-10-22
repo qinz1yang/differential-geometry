@@ -2,11 +2,6 @@ import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryBirthPhaseContinu
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryBirthWronskianFrame
 import DifferentialGeometry.Geometry.Connection.ParallelTransport.AffineReparam
 
-/-!
-Actual native phase angular Wronskians are conserved on their genuine maximal flow intervals.
-The original common birth family's zero invariant will therefore propagate through real phase flow.
--/
-
 set_option autoImplicit false
 
 noncomputable section

@@ -1,21 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimZeroComparison
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceAugmented
 
-/-!
-# Consumer of G1: SGP03 on the stored family of a boundary supply (lane B-PORT-SLIM, G1f)
-
-Hand-written binding of the generated rows `sgp03_row_BAUGP` and `sgp03_zero_row_BAUGP` to the ONE
-complete final family of a boundary supply (`S.family : LocalPacketsOnBFRZ` on `(W°, d_ĝ)`,
-projected to `LocalPacketsOnBF`), with the reference coordinate of BIFACE
-(`S.slimEta_BIF i = (S.family.slim.centre i _).coord_BCG2`):
-
-* `sgp03_slim_value_supply_BPS`: the thresholds `Lc, η₀` come first; on every supply satisfying
-  them, every slim centre `i` and every listed `j ∈ J_i` have ONE sign `a = ±1` with SGP03's value
-  bound `|s_j η_j − (a η_i + s_j u_j(i))| < θ` on `D_i ∩ B(j, Lρ(j))`;
-* `sgp03_zero_value_supply_BPS`: the same for the meeting zero support (`|s₀ η₀ − (a₀ η_i + U₀(i))|
-  < θ` on `D_i`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -23,8 +8,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -39,7 +24,6 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
   connectedSpace_interior_BDRY2
 
-/-- The slim reference coordinate of BIFACE at a slim centre is the stored packet coordinate. -/
 theorem BoundarySupplyCore.slimEta_BIF_of_mem_BPS {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
     {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
     {W : CompactCarrier.{0}} [ConnectedSpace W.Carrier] {g : SmoothRiemannianMetric W.model W.Carrier}
@@ -55,9 +39,6 @@ theorem BoundarySupplyCore.slimEta_BIF_of_mem_BPS {K : ℕ} {A : ℝ → ℝ} {�
   unfold BoundarySupplyCore.slimEta_BIF
   rw [dite_eq_left hi]
 
-/-- **SGP03's slim value bound on the stored family of a boundary supply** (consumer of
-`sgp03_row_BAUGP`): thresholds first, then on every supply, every slim centre `i` and listed `j`
-one sign `a = ±1` with `|s_j η_j(x) − (a η_i(x) + s_j u_j(i))| < θ` on `D_i ∩ B(j, Lρ(j))`. -/
 theorem sgp03_slim_value_supply_BPS {Δ β₂ θ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1)
     (hθ : 0 < θ) (hθ1 : θ < 1) (hE : 0 < E) (hEθ : E < θ ^ 2 / 10 ^ 6) :
     ∃ Lc η₀ : ℝ, 0 < Lc ∧ 0 < η₀ ∧
@@ -95,10 +76,6 @@ theorem sgp03_slim_value_supply_BPS {Δ β₂ θ E : ℝ} (hΔ : 1 ≤ Δ) (hβ�
     (congrFun (S.slimEta_BIF_of_mem_BPS hi) x)
     (congrFun (S.slimEta_BIF_of_mem_BPS hj.1) x)).mpr (ha.2.2.2.2 x hx hxj)
 
-/-- **SGP03's zero value bound on the stored family of a boundary supply** (consumer of
-`sgp03_zero_row_BAUGP`): thresholds first, then on every supply, every slim centre `i` whose `D_i`
-meets the support of the zero ball at `k`, one sign `a₀ = ±1` with
-`|s₀ η₀(x) − (a₀ η_i(x) + s₀ η₀(i))| < θ` on `D_i`. -/
 theorem sgp03_zero_value_supply_BPS {Δ β₂ θ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1)
     (hθ : 0 < θ) (hθ1 : θ < 1) (hE : 0 < E) (hEθ : E < θ ^ 2 / 10 ^ 6) :
     ∃ Lc η₀ : ℝ, 0 < Lc ∧ 0 < η₀ ∧

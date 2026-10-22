@@ -4,22 +4,13 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.WindowSurvivor
 
 set_option autoImplicit false
 
-/-! # CH12-S61 G1a: the local core of `persistentModelPatch_of_windows_S61`
-
-Given a window index `j`, a time interval `(a, b)` meeting only the windows `j`, `j + 1`, a box
-`U ⊆ B(m)` and two survivor lifts `φ₁` (window `j`) and `φ₂` (window `j+1`, only needed when it meets
-`(a, b)`) *in one history and one stage range*, the CX5 constructor
-`persistentModelPatch_of_dyadic_lifts_CX5` applies with `φ k := if k = j + 1 then φ₂ else φ₁`.
-`hjoin` is derived from `hend` by `survivor_join_S49`, `himage` by `isotopy_mem_ball_S49`,
-`hmetric` by the pointwise form of `hmetric_window_S55`. -/
-
 noncomputable section
 open Set Filter Topology DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open Manifold GC.LongTime
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open Manifold DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 theorem isOpen_riemannianBallOf_S61 (H : FiniteVolumeHyperbolicModel.{u}) (r : ℝ) :
@@ -28,9 +19,8 @@ theorem isOpen_riemannianBallOf_S61 (H : FiniteVolumeHyperbolicModel.{u}) (r : �
     unfold riemannianEDistOf
     exact Geometry.Riemannian.continuous_riemannianEDist _ _) continuous_const
 
-/-- `hmetric_window_S55` at one time `t` (no window interval needed). -/
 theorem hmetric_pt_S61 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) (n : ℕ)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) (n : ℕ)
     (first last : Fin ((F.tower.history n).eventCount + 1)) (ordered : first ≤ last)
     (t : Icc (0 : ℝ) (F.tower.history n).horizon) (ht0 : 0 < (t : ℝ))
     (st : first ≤ (F.tower.history n).toHistory.activeStage t ∧
@@ -63,4 +53,4 @@ theorem hmetric_pt_S61 {P : OrientedThreeStage.{u}} {g : P.Metric}
     simpa [one_add_one_eq_two] using this
   exact physical_metric_of_heq_S49 H hpd.1.symm _ _ hpd.2.symm _ w A hA hraw ht0 hf p hp v
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

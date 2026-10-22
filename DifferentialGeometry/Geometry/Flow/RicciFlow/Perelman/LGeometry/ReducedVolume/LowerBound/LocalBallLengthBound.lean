@@ -5,7 +5,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle MeasureTheory Set
 open scoped ContDiff Manifold Topology NNReal
@@ -268,6 +268,6 @@ theorem redLen_ball_bound
       apply (div_le_div_iff_of_pos_right (mul_pos (by norm_num) hb)).2
       linarith
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end

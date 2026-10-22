@@ -1,23 +1,11 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.PrimeStructureNonneg
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementarizeWiringMobiusFinal
-
-/-!
-# Graph prime structure modulo the side data and the nonpositive three-cone certificate
-
-P1's `ElementarizeOnSubCollar` is proved (`Wiring.elementarizeOnSubCollar`, lanes P1X2 and MD5b),
-so P0a's consumers drop `hE`: `graphPrimeStructure_of_normalize_of_elementarize` (with `hfin`),
-`graphPrimeStructure_of_normalize_of_nonneg_of_elementarize`,
-`graphPrimeStructure_of_sideData_of_nonneg_of_elementarize` (only N4's side data and `hnon`),
-`endpoint_prime_decomposition_of_sideData_of_elementarize` (with `hfin`) and
-`endpoint_prime_decomposition_of_sideData_of_nonneg_of_elementarize` (only N4 and `hnon`).
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementarizeWiringMobiusFinal
 
 set_option autoImplicit false
 
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
 
-namespace GC.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 universe u
 
@@ -91,4 +79,4 @@ theorem endpoint_prime_decomposition_of_sideData_of_nonneg_of_elementarize
         Nonempty (RawGraphPresentation (NoCuts.carrier (D.factors.get i))) :=
   endpoint_prime_decomposition_of_sideData_of_nonneg hN4 Wiring.elementarizeOnSubCollar hnon M G
 
-end GC.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

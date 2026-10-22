@@ -10,9 +10,9 @@ open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Topology.Manifold.Attachment
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.StandardCap
 
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 private local instance : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp⟩
 private local instance quotientChartedSpace {B : ℝ} {hB : 0 < B} :
     ChartedSpace ThreeSpace (InsertionQuotient hB) :=
@@ -34,7 +34,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 namespace CanonicalStaticInsertionWitness
 
 variable (w : CanonicalStaticInsertionWitness d A hA D m ε)
-
 
 include w in
 theorem accuracy_pos : 0 < ε :=
@@ -87,4 +86,4 @@ theorem window_closeness :
   exact (ENNReal.ofReal_lt_ofReal_iff hε).mp h
 
 end CanonicalStaticInsertionWitness
-end DifferentialGeometry.PDE.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.StandardCap

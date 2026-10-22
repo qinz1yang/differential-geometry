@@ -81,7 +81,6 @@ theorem map_secondCovDeriv_hom_conjugate
   have hf := congrArg (fun L => L w) (hfirst A x (base Y x X))
   exact congrArg₂ (fun a b : V₂ x => a - b) hs hf
 
-
 theorem map_rawBundleConnLap_hom_conjugate
     (φ : ∀ x, V₁ x ≃L[ℝ] V₂ x)
     (hφ : ContMDiff I (I.prod 𝓘(ℝ, F₁ →L[ℝ] F₂)) 1

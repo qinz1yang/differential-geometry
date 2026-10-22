@@ -4,8 +4,9 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.FiniteTime.Scalar
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.Existence
 import DifferentialGeometry.Geometry.Curvature.DimensionThree.Reconstruction.RicciControlsRiemann
 import DifferentialGeometry.Topology.ThreeManifold.Closed
+
 open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
@@ -17,7 +18,7 @@ noncomputable section
 
 universe u
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 namespace HamiltonPositiveRicci
 
 open Bundle
@@ -97,11 +98,11 @@ theorem hamilton_scalar_weak_maximum_principle_regularity_on_interval
     (hsubset : ∀ t : Real, t ∈ Set.Icc 0 T -> t ∈ P.D.carrier)
     (hden : ∀ t : Real, t ∈ Set.Icc 0 T ->
       1 - (2 / (3 : Real)) * c0 * t ≠ 0) :
-    DifferentialGeometry.PDE.RicciFlow.ScalarLowerBoundWeakMaximumPrincipleRegularity
+    DifferentialGeometry.RicciFlow.ScalarLowerBoundWeakMaximumPrincipleRegularity
       (I := I) (hamiltonMetricConnectionFamily (I := I) P) T 3 c0
       (hamiltonScalar (I := I) P) (K T) := by
   simpa [hamiltonScalar, hamiltonSolution] using
-    (DifferentialGeometry.PDE.RicciFlow.scalarRegularityOfSmooth (I := I) (M := M)
+    (DifferentialGeometry.RicciFlow.scalarRegularityOfSmooth (I := I) (M := M)
       P.S P.isSmooth (hamiltonMetricConnectionFamily (I := I) P) T 3 c0 (K T)
       hsubset
       (by
@@ -109,7 +110,6 @@ theorem hamilton_scalar_weak_maximum_principle_regularity_on_interval
         have htD : t ∈ P.D.carrier := hsubset t ht
         simp [hamiltonMetricConnectionFamily, hamiltonMetricConnectionFamilyCore, htD])
       hden)
-
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem hamilton_initial_scalar_continuous
@@ -148,12 +148,12 @@ theorem hamilton_initial_scalar_continuous
       Tensor0SBundle.inner0S (I := I) (P.S.family.metric 0) y 2
           (Tensor0SBundle.metricTensorField (I := I) (P.S.family.metric 0) y)
           (P.S.ricci 0 y) =
-        DifferentialGeometry.PDE.RicciFlow.SolutionOn.scalar (I := I) (hamiltonSolution (I := I) P) 0 y
-    rw [DifferentialGeometry.PDE.RicciFlow.SolutionOn.scalar_eq_metricTrace,
+        DifferentialGeometry.RicciFlow.SolutionOn.scalar (I := I) (hamiltonSolution (I := I) P) 0 y
+    rw [DifferentialGeometry.RicciFlow.SolutionOn.scalar_eq_metricTrace,
       DifferentialGeometry.Geometry.Operator.metricTracePair0SAt, hmetric]
-    simp [DifferentialGeometry.PDE.RicciFlow.SolutionOn.ricci,
-      DifferentialGeometry.PDE.RicciFlow.SolutionOn.ricciAt,
-      DifferentialGeometry.PDE.RicciFlow.SolutionFamily.ricci_apply]
+    simp [DifferentialGeometry.RicciFlow.SolutionOn.ricci,
+      DifferentialGeometry.RicciFlow.SolutionOn.ricciAt,
+      DifferentialGeometry.RicciFlow.SolutionFamily.ricci_apply]
   exact (hfun ▸ hmdiff.continuousAt)
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -164,8 +164,8 @@ theorem hamilton_initial_ricci_positive
     (hpos : positiveRicciMetric (I := I) (M := M) g0)
     (P : HamiltonFiniteTimeFlow (I := I) (M := M) g0)
     (hD : P.D = DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen 0 omega h0ω) :
-    DifferentialGeometry.PDE.RicciFlow.RicciPosInitial (I := I) (M := M)
-      (DifferentialGeometry.PDE.RicciFlow.twoTensorSecToFamily (I := I) (M := M)
+    DifferentialGeometry.RicciFlow.RicciPosInitial (I := I) (M := M)
+      (DifferentialGeometry.RicciFlow.twoTensorSecToFamily (I := I) (M := M)
         P.S.ricci) := by
   intro x v hv
   have hmetric0 : P.S.family.metric 0 = g0 := by
@@ -178,11 +178,11 @@ theorem hamilton_initial_ricci_positive
         (P.S.family.metric 0) x (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) v v) := by
     rw [hmetric0]
     exact hpos x v hv
-  simpa [DifferentialGeometry.PDE.RicciFlow.twoTensorSecToFamily,
-    DifferentialGeometry.PDE.RicciFlow.SolutionOn.ricci,
-    DifferentialGeometry.PDE.RicciFlow.SolutionOn.ricciAt,
-      DifferentialGeometry.PDE.RicciFlow.SolutionFamily.ricci,
-    DifferentialGeometry.PDE.RicciFlow.SolutionFamily.ricciAt] using hpos0
+  simpa [DifferentialGeometry.RicciFlow.twoTensorSecToFamily,
+    DifferentialGeometry.RicciFlow.SolutionOn.ricci,
+    DifferentialGeometry.RicciFlow.SolutionOn.ricciAt,
+      DifferentialGeometry.RicciFlow.SolutionFamily.ricci,
+    DifferentialGeometry.RicciFlow.SolutionFamily.ricciAt] using hpos0
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
@@ -228,11 +228,11 @@ theorem hamilton_initial_scalar_minimum
     (P : HamiltonFiniteTimeFlow (I := I) (M := M) g0)
     (hD : P.D = DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen 0 omega h0ω) :
     exists c0 : Real,
-      DifferentialGeometry.PDE.RicciFlow.InitialScalarMinimum (M := M) (hamiltonScalar (I := I) P) c0 ∧
+      DifferentialGeometry.RicciFlow.InitialScalarMinimum (M := M) (hamiltonScalar (I := I) P) c0 ∧
         forall x : M, 0 < hamiltonScalar (I := I) P 0 x := by
   have hcont : Continuous (fun x : M => hamiltonScalar (I := I) P 0 x) :=
     hamilton_initial_scalar_continuous (I := I) (M := M) P
-  rcases DifferentialGeometry.PDE.RicciFlow.exists_initialScalarMinimum_of_continuous
+  rcases DifferentialGeometry.RicciFlow.exists_initialScalarMinimum_of_continuous
       (M := M) (hamiltonScalar (I := I) P) hcont with
     ⟨c0, hmin⟩
   exact ⟨c0, hmin, hamilton_initial_scalar_positive (I := I) (M := M) hdim h0ω hpos P hD⟩
@@ -249,13 +249,13 @@ theorem hamilton_scalar_slab_continuous_on
       (fun p : Real × M => hamiltonScalar (I := I) P p.1 p.2)
       (DifferentialGeometry.Analysis.Parabolic.spacetimeSlab (M := M) T) := by
   have hreg :
-      DifferentialGeometry.PDE.RicciFlow.ScalarSTContOn
+      DifferentialGeometry.RicciFlow.ScalarSTContOn
         (I := I) (M := M) (hamiltonSolution (I := I) P) :=
     hamilton_scalar_space_time_continuous (I := I) (M := M) P
   change ContinuousOn
     (fun p : Real × M => (hamiltonSolution (I := I) P).scalar p.1 p.2)
     ((Set.Icc 0 T).prod Set.univ)
-  exact DifferentialGeometry.PDE.RicciFlow.SolutionOn.scalar_continuousOn
+  exact DifferentialGeometry.RicciFlow.SolutionOn.scalar_continuousOn
       (I := I) (M := M) (hamiltonSolution (I := I) P)
       hreg
       T
@@ -271,14 +271,14 @@ theorem hamilton_scalar_evolution_equation
     {g0 : SmoothRiemannianMetric I M}
     (P : HamiltonFiniteTimeFlow (I := I) (M := M) g0)
     (hD : P.D = DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen 0 omega h0ω) :
-    DifferentialGeometry.PDE.RicciFlow.ScalarEvolutionEquationOn
+    DifferentialGeometry.RicciFlow.ScalarEvolutionEquationOn
       (D := DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen 0 omega h0ω)
       (hamiltonScalar (I := I) P)
       (hamiltonScalarLaplacian (I := I) P)
       (hamiltonRicciNormSq (I := I) P) := by
   rw [← hD]
   have h :
-      DifferentialGeometry.PDE.RicciFlow.ScalarEvolutionEquationOn
+      DifferentialGeometry.RicciFlow.ScalarEvolutionEquationOn
         (D := P.D)
         (hamiltonSolution (I := I) P).scalar
         (fun t x =>
@@ -290,7 +290,7 @@ theorem hamilton_scalar_evolution_equation
             ((hamiltonSolution (I := I) P).family.metric t) x 2
             ((hamiltonSolution (I := I) P).ricci t x)) := by
     refine
-      DifferentialGeometry.PDE.RicciFlow.scalar_evolution_of_smooth_solution
+      DifferentialGeometry.RicciFlow.scalar_evolution_of_smooth_solution
         (I := I) (M := M) (hamiltonSolution (I := I) P) P.isSmooth
         (hamiltonMetricConnectionFamily (I := I) P) ?_ ?_
     · intro t
@@ -317,12 +317,12 @@ omit [SigmaCompactSpace M] in
 theorem hamilton_scalar_laplacian_realizes_heat
     {g0 : SmoothRiemannianMetric I M}
     (P : HamiltonFiniteTimeFlow (I := I) (M := M) g0) (T : Real) :
-    DifferentialGeometry.PDE.RicciFlow.ScalarLaplacianRealizesHeatOperatorOn
+    DifferentialGeometry.RicciFlow.ScalarLaplacianRealizesHeatOperatorOn
       (I := I) (hamiltonMetricConnectionFamily (I := I) P) T
       (hamiltonScalar (I := I) P)
       (hamiltonScalarLaplacian (I := I) P) := by
   exact
-    DifferentialGeometry.PDE.RicciFlow.ScalarLaplacianRealizesHeatOperatorOn.of_laplacianAt
+    DifferentialGeometry.RicciFlow.ScalarLaplacianRealizesHeatOperatorOn.of_laplacianAt
       (I := I) (G := hamiltonMetricConnectionFamily (I := I) P)
       (T := T) (scalar := hamiltonScalar (I := I) P)
       (scalarLap := hamiltonScalarLaplacian (I := I) P)
@@ -339,8 +339,8 @@ theorem hamilton_scalar_weak_maximum_principle_regularity
     (hD : P.D = DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen 0 omega h0ω)
     (c0 : Real) (hc0 : 0 < c0) (K : Real -> NNReal) :
     forall T : Real, T < omega ->
-      T < DifferentialGeometry.PDE.RicciFlow.scalarBlowupTime 3 c0 ->
-        DifferentialGeometry.PDE.RicciFlow.ScalarLowerBoundWeakMaximumPrincipleRegularity
+      T < DifferentialGeometry.RicciFlow.scalarBlowupTime 3 c0 ->
+        DifferentialGeometry.RicciFlow.ScalarLowerBoundWeakMaximumPrincipleRegularity
           (I := I) (hamiltonMetricConnectionFamily (I := I) P) T 3 c0
           (hamiltonScalar (I := I) P) (K T) := by
   intro T hTω hPole
@@ -351,7 +351,7 @@ theorem hamilton_scalar_weak_maximum_principle_regularity
   have hden_pos :
       ∀ t : Real, t ∈ Set.Icc 0 T ->
         0 < 1 - (2 / (3 : Real)) * c0 * t :=
-    DifferentialGeometry.PDE.RicciFlow.scalarLowerBarrier_denominator_pos_on_Icc_of_lt_blowup
+    DifferentialGeometry.RicciFlow.scalarLowerBarrier_denominator_pos_on_Icc_of_lt_blowup
       (n := 3) (c0 := c0) (by norm_num) hc0 hPole
   have hden :
       ∀ t : Real, t ∈ Set.Icc 0 T ->
@@ -418,24 +418,24 @@ theorem hamilton_scalar_slab_lipschitz
         (DifferentialGeometry.Analysis.Parabolic.spacetimeSlab (M := M) T)) :
     exists K : Real -> NNReal,
       forall T : Real, 0 < T -> T < omega ->
-        T < DifferentialGeometry.PDE.RicciFlow.scalarBlowupTime 3 c0 ->
+        T < DifferentialGeometry.RicciFlow.scalarBlowupTime 3 c0 ->
           forall t : Real, t ∈ Set.Icc 0 T ->
             LipschitzOnWith (K T)
-              (fun a : Real => DifferentialGeometry.PDE.RicciFlow.scalarLowerReaction 3 a)
+              (fun a : Real => DifferentialGeometry.RicciFlow.scalarLowerReaction 3 a)
               (DifferentialGeometry.Analysis.Parabolic.scalarWeakMaximumPrincipleValueSet (M := M) T
                 (hamiltonScalar (I := I) P)
-                (DifferentialGeometry.PDE.RicciFlow.scalarLowerBarrier 3 c0)) := by
+                (DifferentialGeometry.RicciFlow.scalarLowerBarrier 3 c0)) := by
   classical
   have hExists :
       ∀ T : Real, 0 < T -> T < omega ->
-        T < DifferentialGeometry.PDE.RicciFlow.scalarBlowupTime 3 c0 ->
+        T < DifferentialGeometry.RicciFlow.scalarBlowupTime 3 c0 ->
         ∃ K : NNReal,
           ∀ t : Real, t ∈ Set.Icc 0 T ->
             LipschitzOnWith K
-              (fun a : Real => DifferentialGeometry.PDE.RicciFlow.scalarLowerReaction 3 a)
+              (fun a : Real => DifferentialGeometry.RicciFlow.scalarLowerReaction 3 a)
               (DifferentialGeometry.Analysis.Parabolic.scalarWeakMaximumPrincipleValueSet (M := M) T
                 (hamiltonScalar (I := I) P)
-                (DifferentialGeometry.PDE.RicciFlow.scalarLowerBarrier 3 c0)) := by
+                (DifferentialGeometry.RicciFlow.scalarLowerBarrier 3 c0)) := by
     intro T hT hTω hPole
     have hscalar_cont_T :
         ContinuousOn
@@ -445,12 +445,12 @@ theorem hamilton_scalar_slab_lipschitz
     have hden :
         ∀ t : Real, t ∈ Set.Icc 0 T ->
           0 < 1 - (2 / 3 : Real) * c0 * t :=
-      DifferentialGeometry.PDE.RicciFlow.scalarLowerBarrier_denominator_pos_on_Icc_of_lt_blowup
+      DifferentialGeometry.RicciFlow.scalarLowerBarrier_denominator_pos_on_Icc_of_lt_blowup
         (n := 3) (c0 := c0) (by norm_num) hc0 hPole
     have hbar_cont :
-        ContinuousOn (DifferentialGeometry.PDE.RicciFlow.scalarLowerBarrier 3 c0)
+        ContinuousOn (DifferentialGeometry.RicciFlow.scalarLowerBarrier 3 c0)
           (Set.Icc 0 T) := by
-      unfold DifferentialGeometry.PDE.RicciFlow.scalarLowerBarrier
+      unfold DifferentialGeometry.RicciFlow.scalarLowerBarrier
       have hden_cont :
           ContinuousOn (fun t : Real => 1 - (2 / 3 : Real) * c0 * t)
             (Set.Icc 0 T) := by
@@ -460,17 +460,17 @@ theorem hamilton_scalar_slab_lipschitz
         IsCompact
           (DifferentialGeometry.Analysis.Parabolic.scalarWeakMaximumPrincipleValueSet (M := M) T
             (hamiltonScalar (I := I) P)
-            (DifferentialGeometry.PDE.RicciFlow.scalarLowerBarrier 3 c0)) :=
+            (DifferentialGeometry.RicciFlow.scalarLowerBarrier 3 c0)) :=
       DifferentialGeometry.Analysis.Parabolic.scalarWeakMaximumPrincipleValueSet_isCompact
         (M := M) T (hamiltonScalar (I := I) P)
-        (DifferentialGeometry.PDE.RicciFlow.scalarLowerBarrier 3 c0) hscalar_cont_T hbar_cont
+        (DifferentialGeometry.RicciFlow.scalarLowerBarrier 3 c0) hscalar_cont_T hbar_cont
     exact
-      DifferentialGeometry.PDE.RicciFlow.exists_scalarLowerReaction_lipschitzOn_valueSet
+      DifferentialGeometry.RicciFlow.exists_scalarLowerReaction_lipschitzOn_valueSet
         (M := M) 3 T (hamiltonScalar (I := I) P)
-        (DifferentialGeometry.PDE.RicciFlow.scalarLowerBarrier 3 c0) hcompact
+        (DifferentialGeometry.RicciFlow.scalarLowerBarrier 3 c0) hcompact
   let K : Real -> NNReal := fun T =>
     if h : 0 < T ∧ T < omega ∧
-        T < DifferentialGeometry.PDE.RicciFlow.scalarBlowupTime 3 c0 then
+        T < DifferentialGeometry.RicciFlow.scalarBlowupTime 3 c0 then
       Classical.choose (hExists T h.1 h.2.1 h.2.2)
     else 0
   refine ⟨K, ?_⟩
@@ -492,34 +492,34 @@ theorem exists_hamilton_scalar_evolution_system
       exists c0 : Real,
       exists scalar scalarLap ricciNormSq : Real -> M -> Real,
       exists K : Real -> NNReal,
-        DifferentialGeometry.PDE.RicciFlow.InitialScalarMinimum (M := M) scalar c0 /\
+        DifferentialGeometry.RicciFlow.InitialScalarMinimum (M := M) scalar c0 /\
         (forall x : M, 0 < scalar 0 x) /\
         (forall T : Real, 0 <= T -> T < omega ->
           ContinuousOn (fun p : Real × M => scalar p.1 p.2)
             (DifferentialGeometry.Analysis.Parabolic.spacetimeSlab (M := M) T)) /\
         (forall T : Real, 0 < T -> T < omega ->
-          T < DifferentialGeometry.PDE.RicciFlow.scalarBlowupTime 3 c0 ->
-            DifferentialGeometry.PDE.RicciFlow.ScalarLowerBoundWeakMaximumPrincipleRegularity
+          T < DifferentialGeometry.RicciFlow.scalarBlowupTime 3 c0 ->
+            DifferentialGeometry.RicciFlow.ScalarLowerBoundWeakMaximumPrincipleRegularity
               (I := I) G T 3 c0 scalar (K T)) /\
-        DifferentialGeometry.PDE.RicciFlow.ScalarEvolutionEquationOn
+        DifferentialGeometry.RicciFlow.ScalarEvolutionEquationOn
           (D := DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen 0 omega h0ω)
           scalar scalarLap ricciNormSq /\
         (forall T : Real, 0 < T -> T < omega ->
-          T < DifferentialGeometry.PDE.RicciFlow.scalarBlowupTime 3 c0 ->
-            DifferentialGeometry.PDE.RicciFlow.ScalarLaplacianRealizesHeatOperatorOn
+          T < DifferentialGeometry.RicciFlow.scalarBlowupTime 3 c0 ->
+            DifferentialGeometry.RicciFlow.ScalarLaplacianRealizesHeatOperatorOn
               (I := I) G T scalar scalarLap) /\
         (forall T : Real, 0 < T -> T < omega ->
-          T < DifferentialGeometry.PDE.RicciFlow.scalarBlowupTime 3 c0 ->
+          T < DifferentialGeometry.RicciFlow.scalarBlowupTime 3 c0 ->
             forall t : Real, t ∈ Set.Icc 0 T -> forall x : M,
               (1 / 3 : Real) * (scalar t x) ^ 2 <= ricciNormSq t x) /\
         (forall T : Real, 0 < T -> T < omega ->
-          T < DifferentialGeometry.PDE.RicciFlow.scalarBlowupTime 3 c0 ->
+          T < DifferentialGeometry.RicciFlow.scalarBlowupTime 3 c0 ->
             forall t : Real, t ∈ Set.Icc 0 T ->
               LipschitzOnWith (K T)
-                (fun a : Real => DifferentialGeometry.PDE.RicciFlow.scalarLowerReaction 3 a)
+                (fun a : Real => DifferentialGeometry.RicciFlow.scalarLowerReaction 3 a)
                 (DifferentialGeometry.Analysis.Parabolic.scalarWeakMaximumPrincipleValueSet
                   (M := M) T scalar
-                  (DifferentialGeometry.PDE.RicciFlow.scalarLowerBarrier 3 c0))) := by
+                  (DifferentialGeometry.RicciFlow.scalarLowerBarrier 3 c0))) := by
   rcases hM with ⟨hcompact, _hconnected, _hboundaryless, hdim⟩
   let : CompactSpace M := hcompact
   let : Nonempty M := inferInstance
@@ -532,7 +532,7 @@ theorem exists_hamilton_scalar_evolution_system
     intro T _hT hTω
     exact hamilton_scalar_slab_continuous_on (I := I) (M := M) h0ω P hD T hTω
   have hc0 : 0 < c0 :=
-    DifferentialGeometry.PDE.RicciFlow.InitialScalarMinimum.pos_of_forall_pos
+    DifferentialGeometry.RicciFlow.InitialScalarMinimum.pos_of_forall_pos
       (M := M) hinit_min hinit_pos
   rcases hamilton_scalar_slab_lipschitz (I := I) (M := M) (omega := omega) P c0 hc0 hcont with
     ⟨K, hK⟩
@@ -571,10 +571,10 @@ theorem hamilton_extinction_time_bound
       hinit_min, hinit_pos, hscalar_cont, hreg, hevol, hlap, hricci, hF_lip⟩
   have hfinite :
       0 < c0 ∧ omega <= 3 / (2 * c0) :=
-    DifferentialGeometry.PDE.RicciFlow.finiteTime3D (I := I) (M := M) h0ω G c0 scalar scalarLap
+    DifferentialGeometry.RicciFlow.finiteTime3D (I := I) (M := M) h0ω G c0 scalar scalarLap
       ricciNormSq K hinit_min hinit_pos hscalar_cont hreg hevol hlap
       hricci hF_lip
   exact ⟨c0, hfinite.1, hfinite.2⟩
 
 end HamiltonPositiveRicci
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

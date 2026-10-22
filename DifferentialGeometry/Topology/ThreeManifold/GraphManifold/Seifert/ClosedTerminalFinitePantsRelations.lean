@@ -1,25 +1,16 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTerminalFinitePants
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTerminalFinitePants
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarModels
-
-/-!
-# Native boundary generators of the compact planar pants
-
-The actual outer semicircles and a vertical strip path split the outer loop into two half
-loops. Native hole-circle equivalences and their winding numbers identify those loops.
-Van Kampen supplies generation, yielding the same-sign relation for all three boundaries.
--/
 
 set_option autoImplicit false
 
 noncomputable section
 
-open Multiplicative Set DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint
-open GC.GraphManifold
+open Multiplicative Set DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open DifferentialGeometry.Topology.VanKampen
 open scoped Topology ContinuousMap unitInterval ComplexConjugate
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 def closedPantsToPlane : C(ClosedPants, PantsPlane) :=
   ⟨fun z => ⟨z.1, planarModel_subset_pantsPlane z.2⟩,
@@ -193,7 +184,6 @@ theorem map_closedPantsLoopRight :
   rw [closedPantsLoopRight, Path.map_trans, Path.map_symm]
   rfl
 
-
 def closedPantsToLeft : C(↥closedPantsLeft, ↥pantsLeft) :=
   ⟨fun z => ⟨closedPantsToPlane z.1, z.2⟩,
     (closedPantsToPlane.continuous.comp continuous_subtype_val).subtype_mk _⟩
@@ -272,9 +262,9 @@ theorem eq_marked_circleLoop_zpow_of_bijective {Y : Type*} [TopologicalSpace Y]
     (f : C(Circle, Y)) (ρ : C(Y, Circle)) {y : Y} (γ : Path y (f 1))
     (hf : Function.Bijective (FundamentalGroup.map f 1))
     (hρ : ρ.comp f = ContinuousMap.id Circle) (a : FundamentalGroup Y y) :
-    a = GC.Topology.markedMap f 1 γ (FundamentalGroup.fromPath ⟦circleLoop⟧) ^
+    a = DifferentialGeometry.Topology.markedMap f 1 γ (FundamentalGroup.fromPath ⟦circleLoop⟧) ^
       toAdd (circleHom ρ y a) := by
-  have hb : Function.Bijective (GC.Topology.markedMap f 1 γ) :=
+  have hb : Function.Bijective (DifferentialGeometry.Topology.markedMap f 1 γ) :=
     (fundamentalGroupChangeBasepoint γ).bijective.comp hf
   obtain ⟨b, rfl⟩ := hb.surjective a
   rw [circleHom_markedMap, hρ, circleDegree_id, one_mul]
@@ -312,7 +302,7 @@ private theorem subgroup_eq_top_of_openCover {X : Type*} [TopologicalSpace X]
 
 theorem exists_closedPants_outerBoundaryPath :
     ∃ β : Path closedPantsBase.1 (closedPantsCircle 0 1),
-      GC.Topology.markedMap (closedPantsCircle 0) 1 β
+      DifferentialGeometry.Topology.markedMap (closedPantsCircle 0) 1 β
         (FundamentalGroup.fromPath ⟦circleLoop⟧) =
           FundamentalGroup.map closedPantsOuter 1 (FundamentalGroup.fromPath ⟦circleLoop⟧) := by
   have hc : closedPantsOuter.comp (circleRotate pantsQuarter⁻¹) = closedPantsCircle 0 := by
@@ -331,16 +321,16 @@ theorem exists_closedPants_outerBoundaryPath :
 
 theorem exists_closedPants_boundary_generators :
     ∃ p : ClosedPants, ∃ β : (j : Fin 3) → Path p (closedPantsCircle j 1),
-      let x := fun j => GC.Topology.markedMap (closedPantsCircle j) 1 (β j)
+      let x := fun j => DifferentialGeometry.Topology.markedMap (closedPantsCircle j) 1 (β j)
         (FundamentalGroup.fromPath ⟦circleLoop⟧)
       Subgroup.closure (Set.range x) = ⊤ ∧ x 0 * x 2 * x 1 = 1 := by
   let γL := PathConnectedSpace.somePath
     (interToLeft closedPantsLeft closedPantsRight closedPantsBase) (closedPantsLeftCircle 1)
   let γR := PathConnectedSpace.somePath
     (interToRight closedPantsLeft closedPantsRight closedPantsBase) (closedPantsRightCircle 1)
-  let gL := GC.Topology.markedMap closedPantsLeftCircle 1 γL
+  let gL := DifferentialGeometry.Topology.markedMap closedPantsLeftCircle 1 γL
     (FundamentalGroup.fromPath ⟦circleLoop⟧)
-  let gR := GC.Topology.markedMap closedPantsRightCircle 1 γR
+  let gR := DifferentialGeometry.Topology.markedMap closedPantsRightCircle 1 γR
     (FundamentalGroup.fromPath ⟦circleLoop⟧)
   let l : FundamentalGroup ClosedPants closedPantsBase.1 :=
     FundamentalGroup.map (subsetToAmbient closedPantsLeft)
@@ -367,14 +357,14 @@ theorem exists_closedPants_boundary_generators :
     rfl
   obtain ⟨β0, h0⟩ := exists_closedPants_outerBoundaryPath
   have hleft : ∃ β2 : Path closedPantsBase.1 (closedPantsCircle 2 1),
-      GC.Topology.markedMap (closedPantsCircle 2) 1 β2
+      DifferentialGeometry.Topology.markedMap (closedPantsCircle 2) 1 β2
         (FundamentalGroup.fromPath ⟦circleLoop⟧) = l := by
     rw [← closedPantsLeftCircle_toAmbient]
     refine ⟨γL.map (subsetToAmbient closedPantsLeft).continuous, ?_⟩
     exact (DFunLike.congr_fun (map_comp_markedMap closedPantsLeftCircle
       (subsetToAmbient closedPantsLeft) 1 γL) (FundamentalGroup.fromPath ⟦circleLoop⟧)).symm
   have hright : ∃ β1 : Path closedPantsBase.1 (closedPantsCircle 1 1),
-      GC.Topology.markedMap (closedPantsCircle 1) 1 β1
+      DifferentialGeometry.Topology.markedMap (closedPantsCircle 1) 1 β1
         (FundamentalGroup.fromPath ⟦circleLoop⟧) = r := by
     rw [← closedPantsRightCircle_toAmbient]
     refine ⟨γR.map (subsetToAmbient closedPantsRight).continuous, ?_⟩
@@ -384,7 +374,7 @@ theorem exists_closedPants_boundary_generators :
   obtain ⟨β2, h2⟩ := hleft
   let β : (j : Fin 3) → Path closedPantsBase.1 (closedPantsCircle j 1) := by
     exact Fin.cases β0 (Fin.cases β1 (Fin.cases β2 (fun i => Fin.elim0 i)))
-  let x := fun j => GC.Topology.markedMap (closedPantsCircle j) 1 (β j)
+  let x := fun j => DifferentialGeometry.Topology.markedMap (closedPantsCircle j) 1 (β j)
     (FundamentalGroup.fromPath ⟦circleLoop⟧)
   have hx0 : x 0 = r⁻¹ * l⁻¹ := h0.trans ho
   have hx1 : x 1 = r := h1
@@ -411,4 +401,4 @@ theorem exists_closedPants_boundary_generators :
   · change x 0 * x 2 * x 1 = 1
     simp only [hx0, hx2, hx1, mul_assoc, inv_mul_cancel, one_mul]
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

@@ -7,38 +7,18 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6LateTimeCore
 
 set_option autoImplicit false
 
-/-!
-# hBorn′ = SL2-c（born patch jets，O-CH11-NATIVE-BORN G3，后缀 `_C11SP`）
-
-`hBorn_linked_C11SP : hBorn′`（PROVED）。hBorn′ 与 `P6NativeNJSlotV2C11SP` 的冻结 binder `hBorn`
-**只差两处**（其余逐字，生成器 `build-logs/scratch/O-CH11-NATIVE-BORN/wip/gen_g3.py` 断言）：
-1. records 条件 `hasCanonicalWindow` → `hasLinkedCanonicalWindow_C12X`（O1）：任意阶 born-cap 初始 jets
-   树内唯一 producer G63 `exists_linked_window_birth_jets_CXSP` 要 linked（`δ' ≤ S.delta ∧ 2⌊δ'⁻¹⌋ ≤ k`）；
-   `hasCanonicalWindow` 是 `∃ δ k d w`，精度与阶都不受控，高阶 jets 无界。
-2. 加 `H.time (H.activeStage t) < t`（O2）：窄情形（`0 < t − u* < θ/(2Q)`）走 Q 一致 reset Shi，
-   要闭窗 Gram（G6 右端），incoming slab 只有 `Ico` 的 `smoothUpTo`。
-证明（逐 `w ∈ B̄_Q(y, R)`）：取小 patch `B(w, ρ0/√Q)`（G1c，`ρ0` 由 margin、`c`、`L0 = e^{9Kθ/2}` 定）。
-* 无 born 点，或最大 born 时刻 `u*` 满足 `t − u* ≥ θ/(2Q)`：整块从 `t − θ/(2Q)` traced（G2a），
-  走 CXSP `exists_inner_jets_of_traced_region_CXSP`（positive-time，不要初始 jets、不要 hpos）；
-* `u* = t`：born 于 t，G1 capture 把 `w` 放进 G63 window，G63 直接给 t 时刻 jets；
-* `u* < t` 且 `t − u* < θ/(2Q)`：G2 公共 flow + 距离畸变（`riemannianEDistOf_exp_bounds_of_curvature_bound`）
-  + 局部等距（`edistOf_le_of_quad_of_localDiffeomorph`）+ G1 capture ⇒ `u*` 时 Shi 初始球在 G63 window 内；
-  G63 jets × `scale ≤ cQ` 给 `A j·Q^{2+j}`；G3b `exists_reset_shi_commonFlow_scaled_C11SP` 收尾。
-`u* ≥ t/2 ≥ T₀`（因 `a = t − θ/Q ≥ 0`），所以 G63 的 late 门槛 `δ(time) < δ*/C_rec` 成立。
--/
-
 noncomputable section
 
 open Set Filter Bundle DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
-open GC.GeneralFlow
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery
 open scoped Manifold ContDiff ENNReal Topology NNReal
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -46,7 +26,6 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
-/-- **G3c（PROVED）**：event output 在 cap window 点的 jets 界 ⇒ birth stage 度量在同一点（HEq 形）的界。 -/
 theorem stage_jets_of_output_window_C11SP (H : RetainedCoreHistory.{u}) {p : CutoffParameters}
     (records : ∀ i : Fin H.eventCount, GeometricCutoffRecord H.toHistory i p)
     (e : Fin H.eventCount) (j : Fin (H.toHistory.eventCount + 1)) (hj : e.succ = j)
@@ -60,12 +39,11 @@ theorem stage_jets_of_output_window_C11SP (H : RetainedCoreHistory.{u}) {p : Cut
   rw [H.toHistory.stageMetric_initial, ← H.toHistory.event_output e, ← eq_of_heq hq]
   exact hcap
 
-/-- **G3（PROVED）**：hBorn′（= 冻结 hBorn，records 改 linked、t 加正 stage age）。 -/
 theorem hBorn_linked_C11SP (P : OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
         {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
-        (S : PreparedSpatialChain pBase Γf P g) (F : GC.Interface.RawSurgery P g)
+        (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
         (q : CutoffParameters), F.tower = S.tower →
         (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
           q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
@@ -293,7 +271,7 @@ theorem hBorn_linked_C11SP (P : OrientedThreeStage.{u}) (g : P.Metric) :
     calc ((records n es).static bs).neck.scale ≤ c * Q := hscs
       _ = 4 * (c * Q / 4) := by ring
   rcases lt_or_eq_of_le (show (us : ℝ) ≤ t from hust) with hlt | heq
-  · -- 窄情形：公共 flow + Q 一致 reset Shi
+  ·
     obtain ⟨U, hU, f, hf, hpt, Sf, hSf, hmetric, hRm, hterm⟩ :=
       bornPatch_commonFlow_C11SP H t w hρ a us hat haus.le hust hlt hall'
     have hUmem : ∀ x, x ∈ riemannianBallOf gt w ρ → x ∈ (U : Set (H.stageAt t).Carrier) := by
@@ -429,16 +407,11 @@ theorem hBorn_linked_C11SP (P : OrientedThreeStage.{u}) (g : P.Metric) :
     have hfinal := hShi H hust Q hQ hlt hQt hpos U f hf Sf hSf hmetric hRm' hterm pU Rbig
       hballR hfit hinit k le_rfl
     exact hfinal.trans ((le_max_left _ _).trans (le_max_right _ _))
-  · -- A birth at t contradicts the assumed positive stage age.
+  ·
     have hEq : us = t := Subtype.ext heq
     have htt : H.time (H.activeStage t) = t := by
       rw [← hEq, ← hes2]
       exact hes1
     exact (ne_of_lt hpos htt).elim
 
-/-- consumer：hBorn′ 的类型检查（G4 NJSlot v3 暂缓，见 state O2）。 -/
-example (P : OrientedThreeStage.{u}) (g : P.Metric) : True := by
-  have _h := hBorn_linked_C11SP P g
-  trivial
-
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

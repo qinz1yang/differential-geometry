@@ -1,34 +1,21 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageFaceModelOBDe
 
-/-!
-# A new slim end that misses `∂M₁` lies in `M₂`, and the frontier of the slim set
-
-Lane O-BD1 (by S-BD2e), G11h (suffix `_OBDe`), abstract rows.
-
-* `newEnd_subset_M₂_OBDe`: a new end whose set misses `∂M₁` lies in `M₂` (field g6 `⊇`, and the
-  `hNew` of `residualSet_disjoint_OBDe`): the slim set is `{fn ≤ 0}` near the end with `fn`
-  regular, so the end is not in the relative interior of the slim set inside `M₁`;
-* `frontier_slimSet_subset_ends_OBDe`: the frontier of the slim set lies in the union of the end
-  slices (a point of a piece off its model boundary is interior to its range).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
   {A : SmoothStageGeometry74 W E} {D : StageCutChoice74 A}
 
-/-- **A new slim end that misses `∂M₁` lies in `M₂`.** -/
 theorem newEnd_subset_M₂_OBDe (R : StageCutRows74 A D) (cov : CutCoverFacts74 A D)
     (e : R.slimPieces.NewEnd)
     (hfree : ∀ x ∈ R.slimPieces.endSet e.1, x ∉ frontier (regionM1 A.zero A.cusp)) :
@@ -81,7 +68,6 @@ theorem newEnd_subset_M₂_OBDe (R : StageCutRows74 A D) (cov : CutCoverFacts74 
   have := (Set.ext_iff.1 (R.slimPieces.endFn_eq e) y).1 ⟨hj, hyn⟩
   exact absurd this.2 (not_le.2 hypos)
 
-/-- **The frontier of the slim set lies in the union of the end slices.** -/
 theorem frontier_slimSet_subset_ends_OBDe (R : StageCutRows74 A D) :
     frontier D.slimSet ⊆ ⋃ e : R.slimPieces.End, R.slimPieces.endSet e := by
   classical
@@ -109,8 +95,6 @@ theorem frontier_slimSet_subset_ends_OBDe (R : StageCutRows74 A D) :
       rw [← R.slim.union_eq]
       exact interior_mono (subset_iUnion (fun j => range (R.slimPieces.piece j).map) j) h1) hxi
 
-/-- **Field g6 `slim_M2`: `slimSet ∩ M₂` is the union of the new ends**, given that the new ends
-miss `∂M₁`. -/
 theorem slim_M2_OBDe (R : StageCutRows74 A D) (cov : CutCoverFacts74 A D)
     (hKR : ∀ F : NeighbourFace A.zero A.cusp, neighbourSet F ∩ D.slimSet ⊆
       relInt (regionM1 A.zero A.cusp) D.slimSet)
@@ -141,9 +125,6 @@ theorem slim_M2_OBDe (R : StageCutRows74 A D) (cov : CutCoverFacts74 A D)
     obtain ⟨p, -, rfl⟩ := he
     exact mem_iUnion.2 ⟨e.1.1.1, p, rfl⟩
 
-/-- **Field g4 `frontier_M2`: `∂M₂ = ∂M₂-faces`** (the union of the residual faces), given the
-removal property, that new ends miss `∂M₁`, that a neighbour face meeting the slim set is shared by
-an end, and that `∂M₁` is the union of the neighbour faces. -/
 theorem frontier_M₂_OBDe (R : StageCutRows74 A D) (cov : CutCoverFacts74 A D)
     (hKR : ∀ F : NeighbourFace A.zero A.cusp, neighbourSet F ∩ D.slimSet ⊆
       relInt (regionM1 A.zero A.cusp) D.slimSet)
@@ -229,8 +210,6 @@ theorem frontier_M₂_OBDe (R : StageCutRows74 A D) (cov : CutCoverFacts74 A D)
       have := (hOM y hyO).1 (interior_subset hyi)
       exact absurd this (not_le.2 hyneg)
 
-/-- **Distinct neighbour faces are disjoint** (zero model faces of one piece or of distinct pieces,
-cusp fronts, zero versus cusp). -/
 theorem neighbourSet_disjoint_OBDe (cov : CutCoverFacts74 A D)
     {F F' : NeighbourFace A.zero A.cusp} (hne : F ≠ F') :
     Disjoint (neighbourSet F) (neighbourSet F') := by
@@ -267,8 +246,6 @@ theorem neighbourSet_disjoint_OBDe (cov : CutCoverFacts74 A D)
       obtain ⟨p', -, hpp⟩ := hx'
       exact disjoint_left.1 (A.cusp.disjoint hbb) ⟨p, rfl⟩ ⟨p', hpp⟩
 
-/-- **A neighbour face meeting the slim set is shared by an end**, given that every point of
-`slimSet ∩ ∂M₁` lies in the end set of a shared end. -/
 theorem hshare_of_ends_OBDe (R : StageCutRows74 A D) (cov : CutCoverFacts74 A D)
     (hFb : ∀ F : NeighbourFace A.zero A.cusp, neighbourSet F ⊆ frontier (regionM1 A.zero A.cusp))
     (hend : ∀ x ∈ D.slimSet ∩ frontier (regionM1 A.zero A.cusp),
@@ -284,4 +261,4 @@ theorem hshare_of_ends_OBDe (R : StageCutRows74 A D) (cov : CutCoverFacts74 A D)
     exact disjoint_left.1 (neighbourSet_disjoint_OBDe cov h) hxe hxF
   exact ⟨e, hFF ▸ hk⟩
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

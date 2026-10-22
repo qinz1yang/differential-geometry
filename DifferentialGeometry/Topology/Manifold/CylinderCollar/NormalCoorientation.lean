@@ -44,7 +44,6 @@ theorem mfderiv_horizontal_of_section_eq
   erw [mfderiv_prodMk hg mdifferentiableAt_const, mfderiv_const] at hh
   exact hh.symm
 
-
 theorem axial_derivative_ne_zero_of_constant_section
     (A : PartialDiffeomorph SphereCylinderModel SphereCylinderModel SphereCylinder SphereCylinder ∞)
     (r : ℝ) (hsource : ∀ p : S2, (p, r) ∈ A.source)

@@ -6,31 +6,23 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.L862UnscathedR
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.KL83Core_CX7
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.TracedFamily_S130
 
-/-!
-# CH12-O69 G4: `hU_O69 : <hU v2b>` (`[FROZEN v2b] CH12-O69 hU`) — final assembly of the hU core
-`hU_v2b_of_parts_O71 Hp (seedStrip_big_O69 Hp) hscale hrc` ([FROZEN v3] CH12-O71 inputs), with
-`hscale := (hscale_of_prof_S119).choose_spec.2 Hp hprof`, `hrc := hrc_of_hdec_S118 Hp hdec`.
-Fallback if only `hU_of_parts_O71` is delivered: same call, then drop its last conjunct.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
+  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
   DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Riemannian
   DifferentialGeometry.Geometry.Riemannian.VolumeComparison DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open scoped NNReal Manifold ContDiff
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- **G4** (O69): the hU core in the `[FROZEN v2b] CH12-O69 hU` shape. -/
 theorem hU_O69 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
     (hprof : Hp.parameters.modelAccuracy ≤ (hscale_of_prof_S119.{u}).choose ∧
       2 ≤ Hp.parameters.modelOrder ∧ StandardCap.transitionEnd + 1 ≤ Hp.parameters.modelRadius) :
@@ -103,4 +95,4 @@ theorem hU_O69 {P : OrientedThreeStage.{u}} {g : P.Metric}
   hU_v2b_of_parts_O71 Hp (seedStrip_big_O69 Hp) ((hscale_of_prof_S119.{u}).choose_spec.2 Hp hprof)
     (hrc_of_hdec_S118 Hp hdec)
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

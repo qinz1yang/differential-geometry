@@ -12,9 +12,9 @@ open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Topology.ThreeManifold.Surgery
 open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Topology.Manifold.Attachment
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.StandardCap
 
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Topology
 universe u
 local notation "I" => ThreeModel
@@ -61,7 +61,6 @@ variable {fixed : StaticCapScaffold} {D ε : ℝ} {m : ℕ}
 variable (w : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R},
   CanonicalStaticInsertionWitness (d b) fixed.collarLength fixed.collar_pos D m ε)
 
-
 def finiteStaticCapInclusion (b : FullGB) (hD : 0 < D) :
     let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
     let : ChartedSpace FullGE3 FullGQ :=
@@ -77,7 +76,6 @@ def finiteStaticCapInclusion (b : FullGB) (hD : 0 < D) :
   have hF := contMDiff_finiteFullWitnessMap I Fact.out transitionEnd_pos hδ f hf hdisj hs R c hc b
   exact ⟨finiteFullWitnessMap I Fact.out transitionEnd_pos hδ f hf hdisj hs R c hc b ∘ ULift.down,
     hF.continuous.comp continuous_uliftDown⟩
-
 
 theorem finiteStaticCapInclusion_smooth (b : FullGB) (hD : 0 < D) :
     let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
@@ -139,7 +137,6 @@ theorem finiteFullPreparedMetric_staticCap_inclusion_inner (b : FullGB) (hD : 0 
       (finiteFullPreparedMetric_witness_inner I hδ f hf hdisj hs U g R hRet c hc
         x₀ order d₀ hOriginal hrec d hmap hside w b)
       e.symm e.symm.contMDiff q v z).symm
-
 
 def finiteStaticRetainedPoint (b : FullGB) :
     neckRetainedCollar (c * precision b.val.1) → retainedCore f R :=
@@ -211,7 +208,6 @@ theorem finiteStaticCapInclusion_cap (b : FullGB) (hD : 0 < D) (x : ThreeBall) :
       (preparedFullCapWidth_bounds c (precision b.val.1) hc (hδ b.val.1)).2.le
       (preparedFullCapWidth_bounds c (precision b.val.1) hc (hδ b.val.1)).1
       (standardCapBallDiffeomorph x))
-
 
 variable [Fintype ι] (hδ1 : ∀ i, precision i < 1)
   (hnontrivial : Nonempty ι ∨ Nonempty (retainedCore f Rᶜ))
@@ -294,4 +290,4 @@ theorem finiteStaticCapInclusion_retained_presentation (b : FullGB) (hD : 0 < D)
       (finiteStaticRetainedPoint hδ f hf hdisj R c hc b x).val)
     (finiteStaticRetainedPoint hδ f hf hdisj R c hc b x).property
 
-end DifferentialGeometry.PDE.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.StandardCap

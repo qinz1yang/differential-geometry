@@ -2,29 +2,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Dist.SurgeryNo
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Kappa.KappaSeedPatchC11Q
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PinchingTimeScale
 
-/-!
-# P6 几何输入 G2：端点 `|Rm|` 界（O-CH11-P6GEO，后缀 `_C11G`）
-
-DIST 的 (D3) 端点曲率前提（R-C11-2 D-7）：`hsmooth_of_rmNorm_le_C11D` 的 `hRm`（末 stage 窗口内，种子点与
-`x` 的 `ℓ`-球上 `|Rm| ≤ K`）与 `hevent_of_records_C11D` 的 `hRic`（event stage 上两 trace 点的 `ℓ`-球
-`Ric ≤ (3/ℓ²) g`）；序列层 = DIST `hrate_of_endpoint_bounds_C11D` 的 `hgeom` 的 (i) 与 (iii)。
-
-* **种子端（K0）** `seed_rmNorm_le_of_smallParabolic_C11G`：`hasSmallParabolicCurvature H T p r`、
-  `aSeed = T − r²` ⇒ 对 `[aSeed, T]` 内每个时刻 `τ`，`B_τ(O_τ, r/50)` 上 `|Rm| ≤ r⁻²`。证明 = K0 的
-  `exists_terminal_preimage_of_past_seed_ball_C11Q`（深度 `v² = T − τ ≤ r²`，`L = e³`，`R = r/2`，
-  core `r/50 < (r/2)/e³`）：球内每点是某个 `r`-受控 trace 在 `τ` 的点。
-* **另一端（BCAD + pinching）**：标量上界 `R ≤ C Q`（BCAD 形，显式前提——窗口一致版要等
-  P6ANCH G2 / 窗口 BCAD）+ Pre841 native 的 Hamilton–Ivey pinching
-  （`InFixedHamiltonIveyRegion … (a₀ + t)`）
-  ⇒ `|Rm| ≤ 2√3 (C/2 + max C (2e⁴)) Q`（`sqrt_rmNormSq_le_of_HI_scalar_C11G`，树内
-  `FILL910.A04b_rm_le_of_pinching_at_time_scale` 取 `s = Q^{-1/2}`、`b = 1`，要 `Q t ≥ 1`）。
-* 单 history 生产：`hRm_of_seed_pinching_C11G`（DIST `hRm` 逐字形）、`hRic_of_seed_pinching_C11G`
-  （DIST `hRic` 逐字形）。
-* **序列层** `hgeom_smooth_ric_of_K0_pinching_C11G`：`R_n r_n² → ∞`、`(D2)` 窗口、晚期
-  `R_n (s_n − T/R_n) ≥ 1`、pinching、BCAD 形标量界（半径 `R_n^{-1/2}`、常数 `C_{D,T}`）⇒ DIST `hgeom`
-  的 (i) ∧ (iii)（`ℓ = K^{-1/2}`，`K = max 1 (2√3(C/2 + max C (2e⁴)))`，`K ℓ² = 1`）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -34,13 +11,10 @@ open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 
-/-! ## 换算 -/
-
-/-- `r⁴ X ≤ 1`（`X ≥ 0`）⇒ `√X ≤ r⁻²`。 -/
 theorem sqrt_le_one_div_sq_of_pow_four_mul_le_one_C11G {r X : ℝ} (hr : 0 < r) (hX : 0 ≤ X)
     (h : r ^ 4 * X ≤ 1) : Real.sqrt X ≤ 1 / r ^ 2 := by
   rw [le_div_iff₀ (by positivity)]
@@ -51,13 +25,11 @@ theorem sqrt_le_one_div_sq_of_pow_four_mul_le_one_C11G {r X : ℝ} (hr : 0 < r) 
   have h1 : (Real.sqrt X * r ^ 2) ^ 2 ≤ 1 := heq ▸ h
   nlinarith [mul_nonneg hs (sq_nonneg r)]
 
-/-- stage 内部时刻的 `activeStage`：`time (activeStage s) ≤ τ ≤ s` ⇒ `activeStage τ = activeStage s`。 -/
 theorem activeStage_eq_of_time_le_C11G (H : ObservedHistory.{u}) (τ s : Icc (0 : ℝ) H.horizon)
     (h1 : H.time (H.activeStage s) ≤ τ) (h2 : (τ : ℝ) ≤ s) :
     H.activeStage τ = H.activeStage s :=
   H.activeStage_eq_of_maximal τ _ h1 fun k hk => H.le_activeStage s k (hk.trans h2)
 
-/-- event slab 内部时刻：`time e⁻ ≤ τ < time e⁺` ⇒ `activeStage τ = e⁻`。 -/
 theorem activeStage_eq_castSucc_C11G (H : ObservedHistory.{u}) (e : Fin H.eventCount)
     (τ : Icc (0 : ℝ) H.horizon) (h1 : H.time e.castSucc ≤ τ) (h2 : (τ : ℝ) < H.time e.succ) :
     H.activeStage τ = e.castSucc := by
@@ -67,7 +39,6 @@ theorem activeStage_eq_castSucc_C11G (H : ObservedHistory.{u}) (e : Fin H.eventC
   have := H.time_strictMono.monotone hs
   linarith
 
-/-- pinching 的 stage 形：`hpin`（Pre841 native 形，`activeStage` 包装）⇒ 在 `k = activeStage τ` 上。 -/
 theorem inFixedHI_stage_C11G (H : ObservedHistory.{u}) {a₀ : ℝ}
     (hpin : ∀ (t : Icc (0 : ℝ) H.horizon) (x : (H.stageAt t).Carrier),
       InFixedHamiltonIveyRegion (H.stageMetric (H.activeStage t) t) (a₀ + t) x)
@@ -77,8 +48,6 @@ theorem inFixedHI_stage_C11G (H : ObservedHistory.{u}) {a₀ : ℝ}
   subst hk
   exact hpin τ x
 
-/-- **pinching ⇒ `|Rm|`（`_C11G`）**：Hamilton–Ivey 区域（年龄 `a₀ + τ`）、`R ≤ C Q`、`Q τ ≥ 1`
-⇒ `|Rm| ≤ 2√3 (C/2 + max C (2e⁴)) Q`。 -/
 theorem sqrt_rmNormSq_le_of_HI_scalar_C11G {X : Type*} [TopologicalSpace X]
     [ChartedSpace ThreeSpace X] [IsManifold ThreeModel ∞ X] [T2Space X]
     (g : SmoothRiemannianMetric ThreeModel X) (x : X) {a₀ τ Q C : ℝ} (ha₀ : 0 ≤ a₀)
@@ -103,13 +72,9 @@ theorem sqrt_rmNormSq_le_of_HI_scalar_C11G {X : Type*} [TopologicalSpace X]
   rw [hs2, one_pow, mul_one, div_inv_eq_mul] at h
   exact h
 
-/-! ## 种子端（K0） -/
-
-/-- **种子端 `|Rm|`（K0，`_C11G`）**：`hasSmallParabolicCurvature H T p r`、`aSeed = T − r²`；
-`aSeed ≤ τ ≤ T`（stage `k = activeStage τ`）⇒ `B_τ(O_τ, r/50)` 上 `|Rm| ≤ r⁻²`。 -/
 theorem seed_rmNorm_le_of_smallParabolic_C11G (H : ObservedHistory.{u})
     {T aSeed : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ T) {p : (H.stageAt T).Carrier} {r : ℝ}
-    (hsmall : GC.LongTime.hasSmallParabolicCurvature H T p r)
+    (hsmall : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature H T p r)
     (hclock : (aSeed : ℝ) = (T : ℝ) - r ^ 2)
     (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage T)
       (H.activeStage_mono haT) p)
@@ -122,7 +87,7 @@ theorem seed_rmNorm_le_of_smallParabolic_C11G (H : ObservedHistory.{u})
       1 / r ^ 2 := by
   have hr : 0 < r := hsmall.1
   subst hk
-  have hball := GC.LongTime.Ch11.isParabolicallyRmControlledBall_of_seed_C11Q hsmall
+  have hball := DifferentialGeometry.RicciFlow.LongTime.isParabolicallyRmControlledBall_of_seed_C11Q hsmall
   have hτT : (τ : ℝ) ≤ T := h2
   have haτ : (aSeed : ℝ) ≤ τ := h1
   have hTτ : (T : ℝ) - τ ≤ r ^ 2 := by linarith
@@ -172,15 +137,10 @@ theorem seed_rmNorm_le_of_smallParabolic_C11G (H : ObservedHistory.{u})
   rw [hApt] at hb
   exact sqrt_le_one_div_sq_of_pow_four_mul_le_one_C11G hr (normSq0S_nonneg _ _ _ _) hb
 
-/-! ## 单 history 生产：DIST `hRm` / `hRic` -/
-
-/-- **DIST `hRm` 的生产（`_C11G`）**：末 stage 窗口 `(s − θ/Q, s)`；种子端 K0（`ℓ ≤ r/50`、
-`r⁻² ≤ K`）；`x` 端 `ℓ`-球标量 `≤ C Q`（BCAD 形）+ pinching（`Q (s − θ/Q) ≥ 1`、
-`2√3(C/2 + max C (2e⁴)) Q ≤ K`）⇒ `hsmooth_of_rmNorm_le_C11D` 的 `hRm`。 -/
 theorem hRm_of_seed_pinching_C11G (H : ObservedHistory.{u})
     {T aSeed s : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ T) (hsT : s ≤ T) (has : aSeed ≤ s)
     {p : (H.stageAt T).Carrier} {r : ℝ}
-    (hsmall : GC.LongTime.hasSmallParabolicCurvature H T p r)
+    (hsmall : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature H T p r)
     (hclock : (aSeed : ℝ) = (T : ℝ) - r ^ 2)
     (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage T)
       (H.activeStage_mono haT) p)
@@ -230,13 +190,10 @@ theorem hRm_of_seed_pinching_C11G (H : ObservedHistory.{u})
     exact (sqrt_rmNormSq_le_of_HI_scalar_C11G _ z ha₀ (by linarith) hQ hQt hC hfix
       (hscal x hx t h1 h2 h3 z hz)).trans hKC
 
-/-- **DIST `hRic` 的生产（`_C11G`）**：event stage `e⁻` 上 `(max(v, time e⁻), time e⁺)` 内：种子 trace 点
-的 `ℓ`-球由 K0（`ℓ ≤ r/50`、`r⁻² ≤ K`）、`x` 的 trace 点的 `ℓ`-球由标量 `≤ C Q` + pinching 给 `|Rm| ≤ K`；
-`K ℓ² ≤ 1` ⇒ `Ric ≤ 3K g ≤ (3/ℓ²) g`（`hevent_of_records_C11D` 的 `hRic`）。 -/
 theorem hRic_of_seed_pinching_C11G (H : ObservedHistory.{u})
     {T aSeed s : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ T)
     {p : (H.stageAt T).Carrier} {r : ℝ}
-    (hsmall : GC.LongTime.hasSmallParabolicCurvature H T p r)
+    (hsmall : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature H T p r)
     (hclock : (aSeed : ℝ) = (T : ℝ) - r ^ 2)
     (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage T)
       (H.activeStage_mono haT) p)
@@ -313,15 +270,12 @@ theorem hRic_of_seed_pinching_C11G (H : ObservedHistory.{u})
       calc 3 * K ≤ 3 * (1 / ℓ ^ 2) := by linarith
         _ = 3 / ℓ ^ 2 := by ring
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
-/-! ## 序列层：DIST `hgeom` 的 (i) ∧ (iii) -/
-
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- 序列层数值：`R r² ≥ 2500 K`、`K ≥ 1` ⇒ `K^{-1/2}/√R ≤ r/50`、`r⁻² ≤ K R`、`K R (K^{-1/2}/√R)² = 1`。 -/
 theorem seq_scale_bounds_C11G {K R r : ℝ} (hK1 : 1 ≤ K) (hR : 0 < R) (hr : 0 < r)
     (hX : 2500 * K ≤ R * r ^ 2) :
     1 / Real.sqrt K / Real.sqrt R ≤ r / 50 ∧ 1 / r ^ 2 ≤ K * R ∧
@@ -353,11 +307,6 @@ theorem seq_scale_bounds_C11G {K R r : ℝ} (hK1 : 1 ≤ K) (hR : 0 < R) (hr : 0
       field_simp
     exact heq.le
 
-/-- **DIST `hgeom` 的 (i) ∧ (iii)（序列层，`_C11G`）**：K0 种子（`hasSmallParabolicCurvature`、
-`aSeed = t − r²`、`R_n r_n² → ∞`）、(D2) 窗口 `hwin`、晚期 `hlate`、Pre841 形 pinching `hpin`、BCAD 形标量界
-`hscal`（半径 `R_n^{-1/2}`、常数 `C_{D,T}`）⇒ 对每个 `D, T` 有 `ℓ, K`（`K ℓ² ≤ 1`）使 eventually
-DIST `hrate_of_endpoint_bounds_C11D` 的 `hgeom` (i)（末 stage `|Rm| ≤ K R_n`）与 (iii)（event 段
-`Ric ≤ 3R_n/ℓ² g`）成立。 -/
 theorem hgeom_smooth_ric_of_K0_pinching_C11G (Hs : ℕ → ObservedHistory.{u})
     (t : ∀ n, Icc (0 : ℝ) (Hs n).horizon) (p : ∀ n, ((Hs n).stageAt (t n)).Carrier)
     (aSeed : ∀ n, Icc (0 : ℝ) (Hs n).horizon) (haT : ∀ n, aSeed n ≤ t n)
@@ -365,7 +314,7 @@ theorem hgeom_smooth_ric_of_K0_pinching_C11G (Hs : ℕ → ObservedHistory.{u})
       ((Hs n).activeStage (t n)) ((Hs n).activeStage_mono (haT n)) (p n))
     (s : ∀ n, Icc (0 : ℝ) (Hs n).horizon) (hst : ∀ n, s n ≤ t n) (has : ∀ n, aSeed n ≤ s n)
     (y : ∀ n, ((Hs n).stageAt (s n)).Carrier) (R r : ℕ → ℝ) (hR : ∀ᶠ n in atTop, 0 < R n)
-    (hsmall : ∀ n, GC.LongTime.hasSmallParabolicCurvature (Hs n) (t n) (p n) (r n))
+    (hsmall : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Hs n) (t n) (p n) (r n))
     (hclock : ∀ n, (aSeed n : ℝ) = (t n : ℝ) - r n ^ 2)
     (hX : Tendsto (fun n => R n * r n ^ 2) atTop atTop)
     (hwin : ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, (aSeed n : ℝ) ≤ (s n : ℝ) - T / R n)
@@ -459,36 +408,4 @@ theorem hgeom_smooth_ric_of_K0_pinching_C11G (Hs : ℕ → ObservedHistory.{u})
       (fun x hx v hav hvs hθv tr e h3 h4 t' ht1 ht2 ht3 z hz =>
         hsc2 x hx v hav hvs hθv tr e h3 h4 t' ht1 ht2 ht3 z (hz.trans_le hball))
 
-/-- **consumer（G2）**：单 history 的 `hRm` 生产喂 DIST `hsmooth_of_rmNorm_le_C11D`（速率 `8/ℓ`）。 -/
-example (H : ObservedHistory.{u})
-    {T aSeed s : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ T) (hsT : s ≤ T) (has : aSeed ≤ s)
-    {p : (H.stageAt T).Carrier} {r : ℝ}
-    (hsmall : GC.LongTime.hasSmallParabolicCurvature H T p r)
-    (hclock : (aSeed : ℝ) = (T : ℝ) - r ^ 2)
-    (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage T)
-      (H.activeStage_mono haT) p)
-    (y : (H.stageAt s).Carrier) {Q θ Rad ℓ K C a₀ : ℝ} (hℓ : 0 < ℓ) (hKℓ : K * ℓ ^ 2 ≤ 1)
-    (hwin : (aSeed : ℝ) ≤ (s : ℝ) - θ / Q) (hℓr : ℓ ≤ r / 50) (hKr : 1 / r ^ 2 ≤ K)
-    (hQ : 0 < Q) (hlate : 1 ≤ Q * ((s : ℝ) - θ / Q)) (ha₀ : 0 ≤ a₀) (hC : 0 ≤ C)
-    (hKC : 2 * Real.sqrt 3 * (C / 2 + max C (2 * Real.exp 4)) * Q ≤ K)
-    (hpin : ∀ (t : Icc (0 : ℝ) H.horizon) (x : (H.stageAt t).Carrier),
-      InFixedHamiltonIveyRegion (H.stageMetric (H.activeStage t) t) (a₀ + t) x)
-    (hscal : ∀ x ∈ riemannianBallOf (H.stageMetric (H.activeStage s) s) y (Rad / Real.sqrt Q),
-      ∀ t : ℝ, (s : ℝ) - θ / Q < t → H.time (H.activeStage s) < t → t < s →
-      ∀ z : (H.stageAt s).Carrier,
-        riemannianEDistOf (H.stageMetric (H.activeStage s) t) x z < ENNReal.ofReal ℓ →
-        metricScalarAt (H.stageMetric (H.activeStage s) t) z ≤ C * Q) :
-    ∀ x ∈ riemannianBallOf (H.stageMetric (H.activeStage s) s) y (Rad / Real.sqrt Q),
-      ∀ t : ℝ, (s : ℝ) - θ / Q ≤ t → H.time (H.activeStage s) ≤ t → t ≤ s →
-      riemannianEDistOf (H.stageMetric (H.activeStage s) t)
-          (seedTrace.point (H.activeStage s) (H.activeStage_mono has) (H.activeStage_mono hsT))
-          x ≤
-        riemannianEDistOf (H.stageMetric (H.activeStage s) s)
-            (seedTrace.point (H.activeStage s) (H.activeStage_mono has) (H.activeStage_mono hsT))
-            x +
-          ENNReal.ofReal ((8 / ℓ) * ((s : ℝ) - t)) :=
-  H.hsmooth_of_rmNorm_le_C11D haT hsT has seedTrace y hℓ hKℓ
-    (H.hRm_of_seed_pinching_C11G haT hsT has hsmall hclock seedTrace y hwin hℓr hKr hQ hlate ha₀
-      hC hKC hpin hscal)
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

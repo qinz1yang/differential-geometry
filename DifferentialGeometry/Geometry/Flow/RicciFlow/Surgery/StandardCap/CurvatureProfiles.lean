@@ -6,7 +6,7 @@ open Filter
 open DifferentialGeometry DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Curvature
 open scoped ContDiff Topology Manifold InnerProductSpace
-namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.StandardCap
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 
 def radialSectionalValue (r : ℝ) : ℝ :=
@@ -119,4 +119,4 @@ theorem tangentialSectionalValue_cylindrical {r : ℝ} (hr : transitionEnd ≤ r
   (tangentialSectionalValue_of_pos (transitionEnd_pos.trans_le hr)).trans
     (one_sub_deriv_warpingFunction_sq_div_eq_half_of_transitionEnd_le hr)
 
-end DifferentialGeometry.PDE.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.StandardCap

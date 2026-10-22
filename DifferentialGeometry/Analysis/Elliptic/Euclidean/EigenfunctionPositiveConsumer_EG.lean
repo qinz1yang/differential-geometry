@@ -1,12 +1,5 @@
 import DifferentialGeometry.Analysis.Elliptic.Euclidean.EigenfunctionPositive_EG
 
-/-!
-# Consumer of `exists_positive_first_eigenfunction_EG` (S-W-EIG, G2)
-
-The unit disk `D ⊂ ℝ²` carries a smooth positive first Dirichlet eigenfunction:
-`-Δu = μ u`, `u > 0` on `D`, `u ∈ H¹₀(D)`, `μ ≥ 0`, `∫_D u² = 1` (`ρ = 1`, `W = 0`).
--/
-
 set_option autoImplicit false
 
 noncomputable section

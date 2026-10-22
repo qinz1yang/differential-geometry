@@ -78,7 +78,7 @@ theorem ncard_supports_meeting_ball_le_of_complete_ricci_bound
     ext y
     rw [mem_ofPred_eq, ← IsRiemannianManifold.out (I := I), edist_lt_ofReal]
     exact dist_comm x y ▸ Iff.rfl
-  apply GC.MetricGeometry.card_supports_meeting_ball_le μ J c S hρ hρpos hR hC ha.le
+  apply DifferentialGeometry.MetricGeometry.card_supports_meeting_ball_le μ J c S hρ hρpos hR hC ha.le
     (div_nonneg (hm D (ha.trans_le haD)).le (hm a ha).le) hbudget hS hdisj p
   · intro j _ _
     exact ENNReal.toReal_pos (measure_ball_pos μ (c j) (mul_pos ha (hρpos (c j)))).ne'
@@ -97,8 +97,6 @@ theorem ncard_supports_meeting_ball_le_of_complete_ricci_bound
     rw [ENNReal.toReal_mul, ENNReal.toReal_ofReal
       (div_nonneg (hm D (ha.trans_le haD)).le (hm a ha).le)] at hcmp'
     simpa only [D, Measure.real] using hcmp'
-
-
 
 theorem ncard_supports_meeting_ball_le_of_complete_scaled_ricci_bound
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
@@ -130,8 +128,6 @@ theorem ncard_supports_meeting_ball_le_of_complete_scaled_ricci_bound
     modelVolume_neg_sq_scale q Δ _ _ hq hΔ hn,
     mul_div_mul_left _ _ (pow_ne_zero _ hΔ.ne')] at h
   exact h
-
-
 
 theorem complete_edge_comparison_list_card_le
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
@@ -170,7 +166,6 @@ theorem complete_edge_comparison_list_card_le
     (by norm_num) (by norm_num) (hbudget 901002 (by norm_num) (by norm_num)) hSs
     (by simpa only [hcore] using hdisjs) p hRics
   exact add_le_add he hs
-
 
 private theorem negative_modelVolume_mono_radius {r t : ℝ} (hr : 0 ≤ r) (hrt : r ≤ t) (n : ℕ) :
     modelVolume (-(1 ^ 2)) n r ≤ modelVolume (-(1 ^ 2)) n t := by
@@ -251,6 +246,5 @@ theorem complete_blueprint_comparison_list_card_le
   have hs := complete_fixed_test_ball_scaled_card_le g hEnorm Js cs Ss hρ hρpos hΔ
     (by norm_num) (hbudget 1000000 (by norm_num) (by norm_num)) hSs hdisjs p hRics
   exact add_le_add he hs
-
 
 end DifferentialGeometry.Geometry.Riemannian.VolumeComparison.X81Sol

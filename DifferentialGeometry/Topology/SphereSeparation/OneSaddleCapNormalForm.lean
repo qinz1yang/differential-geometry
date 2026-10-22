@@ -101,7 +101,6 @@ private theorem exists_open_saddle_side_of_transport_and_graph_box
     rw [hdisk]
     exact hVcl z hz
 
-
 theorem exists_height_level_isotopy_saddle_cap_normal_form_of_one_saddle
     {e : SphereTwo → EuclideanThree} (he : IsSmoothEmbedding (𝓡 2) (𝓡 3) ∞ e)
     (hnd : ∀ x, IsCriticalPointAt (𝓡 2) (fun x => e x 2) x →

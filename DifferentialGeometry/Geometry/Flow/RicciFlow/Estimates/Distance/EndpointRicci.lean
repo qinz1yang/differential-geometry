@@ -5,10 +5,10 @@ noncomputable section
 
 open Bundle Filter Manifold Set
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+open DifferentialGeometry.RicciFlow.Extinction.Families
 open scoped ENNReal Manifold ContDiff Topology Bundle
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -115,4 +115,4 @@ theorem upperRightDiniLE_moving_distance_of_endpoint_ricci_bounds
     upperRightDiniLE_moving_distance_of_endpoint_ricci_bounds_of_two_le_finrank
       S hS hdim' ht hB hreg hcomplete x y hx hy hspeedx hspeedy hRic
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

@@ -3,7 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.Cont
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Filter Set MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
@@ -63,4 +63,4 @@ theorem lRegularizedAction_le_add_of_metric_antitone_of_scalar_time_lipschitz
   simpa only [lRegularizedAction, sub_zero, smul_eq_mul, mul_assoc, mul_left_comm,
     mul_comm, pow_succ] using hint
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

@@ -2,17 +2,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.HUVKappa
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.HUVSlabGoodCg_P6LS3
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HUVCondP6M3
 
-/-!
-# 条件形 `hUVC` 的阈值系数参数化（`4R` → `Cg·R`；S-CH11-P6CG G1，后缀 `_P6S3`）
-
-`P6HUVCondP6M3.hUVC_of_selection_P6M3` 的副本：`hgood` 阈值与结论里 witness / 梯度项的阈值
-`4 * R n` → `Cg * R n`（新隐式 binder `{Cg : ℝ}`；U 侧不需要 `2 ≤ Cg`，该条件只在切片链里
-`qcan ≤ Cg·R` 用）。内部 witness / 梯度单点生产换 `Local/HUVSlabGoodCg_P6LS3` 的 `_Cg_P6LS3` 版；
-`seed_triangle_P6L3` / `window_P6L3` / `regionalKappa_of_closure_P6L3`（阈值无关）原样复用。
-**`hclosC`（DF-1 seed closure）binder 与原版逐字相同**（不含阈值）⇒ O-CH11-P6ANCH4 的 `hclosG`/`hcover`
-产物对任意 `Cg` 通用。消费者 = G2 链的 `hbcadC_lateHI_of_slice_data_P6S3`。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -20,18 +9,15 @@ noncomputable section
 open Set Function Filter
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
-/-- **条件形 `hUVC` ⇐ selection `hgood` + seed closure `hclosC` + 区域 κ `hκR`**（`_Cg_P6S3`，阈值
-`Cg·R`）：结论逐字 = `hsliceRC_lateHI_of_slice_data_P6S3` 的 `hUVC` binder（`ε C1 C2 := eps C1' C2'`、
-`Cgrad := C2'.toNNReal`）。 -/
 theorem ObservedHistory.hUVC_of_selection_Cg_P6S3 {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
     (hC2 : 0 ≤ C2')
     {κ Aκ : ℝ} (Kh : ℕ → ObservedHistory.{u}) (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
@@ -207,8 +193,4 @@ theorem ObservedHistory.hUVC_of_selection_Cg_P6S3 {eps C1' C2' : ℝ} {Ctime' : 
       hκn hdσ j' _ _ v ha (hvσ.trans (hsT n)) h1 h2
       (fun τ haτ hτv hτ1 _ x hx => hcl' x hx τ haτ hτv hτ1)
 
-/-- consumer：`Cg := 4` 还原 P6M3 原版 `hUVC_of_selection_P6M3`（阈值 `4 * R n`）。 -/
-example : type_of% @ObservedHistory.hUVC_of_selection_P6M3.{0} :=
-  fun {eps C1' C2' Ctime'} => @ObservedHistory.hUVC_of_selection_Cg_P6S3.{0} eps C1' C2' Ctime' 4
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

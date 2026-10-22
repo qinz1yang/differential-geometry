@@ -1,7 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedMaps
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.BonnetMyers
-
 import Mathlib.Topology.Connected.Clopen
+
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
@@ -20,7 +20,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E] [CompleteSpace E]
 variable {H : Type*} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H}
-
 
 namespace PointedCGHMaps
 

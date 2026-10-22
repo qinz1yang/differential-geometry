@@ -29,8 +29,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Regu
 import DifferentialGeometry.Analysis.Integration.Integral.WeightedTimeDerivative
 import DifferentialGeometry.Analysis.Parabolic.WeakEquation.ExponentialTransform
 
-
-
 noncomputable section
 
 open Filter MeasureTheory Set
@@ -430,7 +428,6 @@ private theorem integrable_and_integral_density_residual_nonneg_of_smooth_tests
 
 end DifferentialGeometry.Analysis
 
-
 noncomputable section
 
 open Filter MeasureTheory Set
@@ -514,7 +511,6 @@ private theorem integral_weak_residual_eq_prod_restrict
       (setIntegral_eq_integral_of_forall_compl_eq_zero hRzero).symm
     _ = _ := by rw [Measure.prod_restrict]
 
-
 private theorem integrable_density_residual_prod_restrict
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
@@ -555,7 +551,6 @@ private theorem integrable_density_residual_prod_restrict
   have hzΩ : z ∈ Ioo a c ×ˢ W :=
     ⟨⟨haa.trans hz.1.1, hz.1.2.trans_lt hcc⟩, hz.2⟩
   rw [htime (hdψ hzΩ), hspace (hdf hzΩ), hspace (hdψ hzΩ)]
-
 
 noncomputable section
 
@@ -731,8 +726,8 @@ open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.PDE.RicciFlow.Perelman
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff _root_.Topology ENNReal
 
@@ -898,7 +893,6 @@ private theorem poleEndpoint_density_coefficients_continuousOn
     exact ne_of_gt (lt_trans (by norm_num : (0 : ℝ) < 1) (ha.trans hz.1.1))
   exact ⟨hρ, hS, hq₀, hB⟩
 
-
 private theorem integral_poleEndpoint_logarithmic_residual_nonneg_of_smooth_tests
     [ConnectedSpace P.M]
     (Phi : PointedCGHMaps Y P phi)
@@ -1033,7 +1027,6 @@ private theorem integral_poleEndpoint_logarithmic_residual_nonneg_of_smooth_test
     rw [integral_congr_ae hEq]
     exact hpos
   exact hweak ψ hψ hψc hψsupp hψnonneg
-
 
 private local instance timeCovectorNormedAddCommGroup : NormedAddCommGroup ((ℝ × E) →L[ℝ] ℝ) :=
   ContinuousLinearMap.toNormedAddCommGroup
@@ -1228,7 +1221,6 @@ private theorem poleEndpoint_density_transform_integrable
       rw [hsliceTime (hψdiff z)]
   exact ⟨hspace, htime, htest⟩
 
-
 private theorem poleEndpoint_density_time_conditions
     (Phi : PointedCGHMaps Y P phi) (R : SmoothRiemannianMetric I P.M)
     {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} {htgt : TargetIsSigmaCompact Phi}
@@ -1304,7 +1296,6 @@ private theorem poleEndpoint_density_time_conditions
     exact Analysis.Parabolic.Euclidean.hasDerivAt_gaussian_normalization n
       (zero_lt_one.trans ((ha.trans haa).trans htmem.1))
   exact ⟨hrho, hrhoDeriv, hw, hwLip, hwTime, hwDeriv⟩
-
 
 theorem integral_poleEndpoint_redDensity_limit_subsolution_of_logarithmic_inequality
     [ConnectedSpace P.M]

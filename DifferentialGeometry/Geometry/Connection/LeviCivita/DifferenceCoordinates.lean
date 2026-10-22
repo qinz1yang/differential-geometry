@@ -5,7 +5,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle Manifold DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature
@@ -86,4 +86,4 @@ theorem connChartComp (g₁ g₂ : SmoothRiemannianMetric I M) (α : M)
   rw [inner_sum_left]
   exact Finset.sum_congr rfl fun m _ => by rw [chartGramMatrix_apply]
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

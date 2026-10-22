@@ -13,7 +13,7 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle Set
 open scoped _root_.Manifold ContDiff _root_.Topology BigOperators
@@ -275,4 +275,4 @@ theorem exists_proper_exhaustion_with_gradient_laplacian_bound_on_slab
       · exact (htransfer.1.trans hgradCh).trans hscale
       · exact (htransfer.2.trans hBCh).trans hscale
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

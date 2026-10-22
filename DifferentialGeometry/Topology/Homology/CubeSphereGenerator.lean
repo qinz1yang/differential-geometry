@@ -13,7 +13,7 @@ open Convexity.StdSimplex (coordinateSet coordinateHomeomorph coordinateEquiv)
 
 namespace DifferentialGeometry.Topology
 
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private def staircaseBarycenter : Fin 3 → ℝ := ![3 / 4, 1 / 2, 1 / 4]
 
@@ -130,7 +130,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Topology
 
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -145,7 +145,6 @@ private theorem liftedCubeCoordinateInclusion_point :
   funext i
   fin_cases i <;> norm_num [liftedCubeCoordinateInclusion, cubeCoordinateInclusion,
     cubeStaircasePoint, staircaseBarycenter]
-
 
 theorem liftedCubeLocalClass_generator :
     Function.Bijective (fun z : ℤ => z • liftedCubeLocalClass.{u}) := by

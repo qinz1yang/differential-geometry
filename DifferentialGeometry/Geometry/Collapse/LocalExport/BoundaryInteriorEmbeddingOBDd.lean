@@ -4,26 +4,13 @@ import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingOpenTarget
 import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingDiffeomorph
 import DifferentialGeometry.Topology.Manifold.InteriorAtlas
 
-/-!
-# A smooth embedding into `W` with values in the interior is one into `W°` (lane S-BD2d, `_OBDd`)
-
-Lane O-BD1 (by S-BD2d), group G10b, kernel. `W° = W.pieceInterior ⊤` carries the interior atlas
-(model `𝓡 3`, boundaryless: `interiorCharted_BDRY1`). For a smooth embedding `φ : M → W` (model
-`W.model`, boundary or not) with values in `W°`, the same map into `W°` with the interior atlas is a
-smooth embedding with model `𝓡 3`: through the diffeomorphism `interiorAtlasDiffeomorph`
-(`W.model` to `𝓡 3`); the carrier kinds `closed` (`W.model = 𝓡 3`) and `withBoundary`
-(`𝓡∂ 3`, `diffeomorph_comp_fromHalfSpace_OCX`) are treated separately.
-
-* `isSmoothEmbedding_toInterior_OBDd`: the statement.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Topology Manifold
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Topology
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -33,8 +20,6 @@ attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-/-- The target `N₀` of the interior-atlas diffeomorphism as an ARGUMENT (so that the case split on
-the carrier kind does not change the instances in the statement). -/
 theorem isSmoothEmbedding_toInterior_aux (W : CompactCarrier.{0}) {E H : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
     {I : ModelWithCorners ℝ E H} {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
@@ -53,8 +38,6 @@ theorem isSmoothEmbedding_toInterior_aux (W : CompactCarrier.{0}) {E H : Type*}
     · exact DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_diffeomorph_comp I _ _ hopen D
     · exact hopen.diffeomorph_comp_fromHalfSpace_OCX D
 
-/-- **A smooth embedding into `W` with values in the interior is a smooth embedding into `W°`
-(interior atlas).** -/
 theorem isSmoothEmbedding_toInterior_OBDd (W : CompactCarrier.{0}) {E H : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
     {I : ModelWithCorners ℝ E H} {M : Type*} [TopologicalSpace M] [ChartedSpace H M]

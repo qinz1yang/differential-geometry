@@ -1,10 +1,9 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedVolume.Rigidity.Equation
 import DifferentialGeometry.Geometry.Operator.LaplacianExponential
 
-
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle Filter Set
 open DifferentialGeometry.Geometry.Curvature
@@ -90,4 +89,4 @@ theorem redDensity_hasDerivAt_of_redVolume_eq_one
   rw [hcoef, hlap]
   ring
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

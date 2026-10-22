@@ -4,7 +4,7 @@ import Mathlib.Tactic.FieldSimp
 
 set_option autoImplicit false
 open Metric
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 theorem abs_scale_ratio_sub_one_le {X : Type*} [MetricSpace X]
     {ρ : X → ℝ} {Λ : NNReal} (hρ : LipschitzWith Λ ρ)
@@ -16,4 +16,4 @@ theorem abs_scale_ratio_sub_one_le {X : Type*} [MetricSpace X]
   rw [heq, abs_div, abs_of_pos hp]
   exact (div_le_div_of_nonneg_right h hp.le).trans_eq (by ring)
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

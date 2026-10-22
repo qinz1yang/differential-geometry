@@ -1,21 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphCornerOne
 
-/-!
-# The corner of the spherical compact fold at `v₂`
-
-Lane CF-S, tier 2, curvature `+4` (design `docs/geometrization/handoffs/
-20261004-design-cf-compact-triangle-fold.md`, §4). The corner at `v₂` is the polar map about `-3/2`
-`sphCornerTwo = -3/2 + S(ϖ₂) e^{iΘ₂}` with `ϖ₂ = ‖rotTwo‖`, `S = sphInnerRadial p₂ a b τ₂` and
-`Θ₂ = (1 - τ) p₂ ψ₂ + τ ((1 - s) · sphAngleTwoAtTwo + s · sphAngleZeroAtTwo)`, `ψ₂ = sphPsiTwo`,
-with the same lens switch `s` as at `v₁` (the bridge of wall 2 within `β` of wall 2, the bridge of
-wall 0 beyond `β'`). Along the circle about `v₂` the side coordinate `Im rotTwo` has derivative
-`Re rotTwo`, so where the switch moves and `Re rotTwo ≥ 0` the angle is strictly increasing and the
-Jacobian is positive off `v₂` (`det_fderiv_sphCornerTwo_pos`). Near `v₂` the corner is the apex
-model `-3/2 + rotTwo^{p₂}/2` (`sphCornerTwo_eq_apex`); where the weights saturate it is a bridge
-(`sphCornerTwo_eq_bridgeTwo`, `sphCornerTwo_eq_bridgeZero`), and it satisfies the wall identities
-(`sphCornerTwo_refl_two`, `sphCornerTwo_refl_zero`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -23,7 +7,7 @@ noncomputable section
 open Complex Set Filter
 open scoped ComplexConjugate ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace CompactShape
 
@@ -265,4 +249,4 @@ end Spherical
 
 end CompactShape
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

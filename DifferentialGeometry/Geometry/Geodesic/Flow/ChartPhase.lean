@@ -7,6 +7,7 @@ import DifferentialGeometry.Analysis.ODE.Flow.C1Regularity.ContDiffOnOne
 import DifferentialGeometry.Analysis.ODE.Flow.HigherRegularity.Variational.FiniteOrder
 import DifferentialGeometry.Analysis.ODE.Flow.HigherRegularity.InfiniteOrder
 import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
+
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator

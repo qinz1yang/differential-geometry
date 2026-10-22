@@ -8,11 +8,10 @@ import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation.Co
 
 noncomputable section
 
-
 open Bundle Manifold DifferentialGeometry.Tensor0SBundle
 open scoped BigOperators Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq)
 
@@ -28,7 +27,7 @@ open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
-open DifferentialGeometry.PDE.DeTurck.RicciLinearization
+open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
 open DifferentialGeometry.Analysis.Spectral.DeTurck
 open DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
@@ -1278,7 +1277,7 @@ private theorem wXi_zero_lip
     funext i
     rw [ContinuousLinearEquiv.apply_symm_apply]
   rw [hm, metricLoweredConnectionDifference_unitModel_apply]
-  simp only [PDE.DeTurck.connectionDifference_self, Pi.zero_apply,
+  simp only [RicciFlow.DeTurck.connectionDifference_self, Pi.zero_apply,
     zero_apply, map_zero]
   rfl
 
@@ -5232,7 +5231,7 @@ private lemma vbMcd_unit_lip (g₀ g₁ : SmoothRiemannianMetric I M) (x : M)
     unitModel (I := I) (M := M) g₀ 3
         (metricConnectionDifferenceLoweredCoefficient (I := I) (M := M) g₀ g₁ g₀) x
         (fun i => tangentSpaceModelContinuousLinearEquiv (I := I) x (m i)) =
-      g₁.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (m 0) (m 1)) (m 2) := by
+      g₁.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (m 0) (m 1)) (m 2) := by
   rw [unitModel]
   rw [show (metricConnectionDifferenceLoweredCoefficient (I := I) (M := M) g₀ g₁ g₀).toSection x
       (unitTensor (I := I) (M := M) x) =
@@ -10603,6 +10602,6 @@ theorem lowResidual_sub
     (lowerScaleActionCoefficients (I := I) (M := M) g g U
       (lt_of_le_of_lt hδ_le (by norm_num)) hδU hδZ) T U
 
-end DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 end

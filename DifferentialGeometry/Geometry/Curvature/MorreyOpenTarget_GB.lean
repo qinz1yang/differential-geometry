@@ -7,23 +7,6 @@ import DifferentialGeometry.Geometry.MinimalSurface.Plateau.BoundaryRegularity
 
 set_option autoImplicit false
 
-/-!
-# IMS09：open target 里的 Morrey 盘 ⇒ ambient 积分不等式（车道 S-A10-GAUSS，G4，后缀 `_GB`）
-
-`_HC` 给出的 Morrey 盘 `q : C(closedDisk, Ω)`（`Ω = {ρ < a}` open，`G` = canonical positive-domain
-metric，`IsMorreyDisk G γU q`，local metric clause：`G.inner = ((Gfam t).restrictOpen Ω).inner` 在 `q z`
-的邻域上）。本文件在**通用** open target `Ω ⊆ N`（`N` compact）上证明：
-
-* `htrace`：`IsMorreyDisk.exists_smooth_extension` ⇒ `IsMorreyDisk.exists_conformal_minimizing_disk`
-  （`v = q` 或 `v = q ∘ reflection`，面积不变）⇒ `exists_angle_parameter` 得到光滑单调 `φ` 与
-  `Q ∘ circleMap 0 1 = γU ∘ φ`；
-* `hnon`：`IsConformalMinimizingDisk.nonconstant`（γU smooth embedded ⇒ 非常值）；
-* 共形 / 调和：经 local metric clause（G4 的 `DiskMetricLocality_GB`）与 `restrictOpen` 搬到 ambient；
-* 然后套 G3 `integral_metricVariationDensity_le_scalarShift_GB`。
-
-不加新假设：`hderiv`（`∂_t g = −2 Ric` 在盘像点）与 `hR`（scalar lower bound）逐点陈述在 `q` 的像上。
--/
-
 noncomputable section
 
 open Set Function Bundle Manifold DifferentialGeometry MeasureTheory Filter
@@ -67,7 +50,6 @@ theorem IsMorreyDisk.exists_ambient_integral_bound_GB
   have htr := hCMD.extension.angle_trace hCMD.trace hl
   obtain ⟨hQv, N₀, hN₀, hDN₀, hQsm⟩ := hCMD.extension
   have hext : SmoothDiskExtension (E := E) v Q := ⟨hQv, N₀, hN₀, hDN₀, hQsm⟩
-  -- 像集与 local metric clause 对 `v`
   have hvq : ∀ w : closedDisk, ∃ w' : closedDisk, v w = q w' := by
     rcases hv with rfl | rfl
     · exact fun w => ⟨w, rfl⟩

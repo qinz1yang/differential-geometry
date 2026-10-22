@@ -3,36 +3,15 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Piece
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Transport
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Opposite
 
-/-!
-# Torus presentations
-
-Chapter 6, S2. A `TorusPresentation W` has every field of `RawGraphPresentation W` except
-`fibration`, under the same names. No other raw field mentions the fibration, so nothing else is
-dropped. `RawGraphPresentation.toTorusPresentation` forgets the fibration. A raw presentation is
-its torus presentation together with a circle fibration of every piece (`withFibration`,
-`toTorusPresentation_injective_on_fibration`). The forgetful map is not required to be
-invertible: the pieces of a torus presentation (the filled Seifert blocks of S4) need not carry a
-circle fibration, and raw certificates are recovered by flattening (K21), not by inverting it.
-
-The raw constructors read the fibration (`ofPiece` restricts it to the piece, `transport` and
-`opposite` carry it along), so they are re-implemented here with the same signatures and proofs,
-together with the sides, collars and boundary tori of a piece used by `ofPiece`; the raw
-constructors are unchanged. The ports commute with the forgetful map definitionally
-(`toTorusPresentation_ofPiece`, `toTorusPresentation_transport`, `toTorusPresentation_opposite`)
-and the side maps by cases on the side. The raw side maps are definitions by `match`, which the
-elaborator does not unfold, so `toTorusPresentation_ofPiece` is checked with `smartUnfolding` off.
-`torusPresentation_of_diffeomorph` mirrors `rawGraphPresentation_of_diffeomorph`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Topology GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 structure TorusPresentation (W : CompactCarrier.{u}) where
   cutCarrier : CompactCarrier.{u}
@@ -66,10 +45,10 @@ structure TorusPresentation (W : CompactCarrier.{u}) where
     reconstruction (pairing.quotientMap (pairing.leftParam i t))
   seam_positive : ∀ i t s (hs : 0 ≤ s), s < 1 → seam i (t, s) =
     reconstruction (pairing.quotientMap (pairing.rightCollar i
-      (pairing.matching i t, halfPoint s hs)))
+      (pairing.matching i t, halfSpacePoint s hs)))
   seam_negative : ∀ i t s (hs : s ≤ 0), -1 < s → seam i (t, s) =
     reconstruction (pairing.quotientMap (pairing.leftCollar i
-      (t, halfPoint (-s) (neg_nonneg.mpr hs))))
+      (t, halfSpacePoint (-s) (neg_nonneg.mpr hs))))
   seam_interior : ∀ i, (seam i).target ⊆ W.interior
   seam_disjoint : Pairwise (fun i j => Disjoint (seam i).target (seam j).target)
   marked_collar : ∀ i p, p ∈ halfCollarSource →
@@ -631,10 +610,10 @@ theorem torusPresentation_of_diffeomorph {M N : ConnectedClosedOrientedManifold.
         Diffeomorph.preservesOrientation_opposite hf
     exact ⟨G.opposite.transport (W' := NoCuts.carrier N) f hp⟩
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert
 
-namespace GC.GraphManifold.RawGraphPresentation
-open GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RawGraphPresentation
+open DifferentialGeometry.Topology.ThreeManifold.Seifert
 variable {W : CompactCarrier.{u}}
 
 def toTorusPresentation (G : RawGraphPresentation W) : TorusPresentation W where
@@ -754,12 +733,12 @@ theorem toTorusPresentation_opposite :
 
 end Forget
 
-end GC.GraphManifold.RawGraphPresentation
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RawGraphPresentation
 
-namespace GC.Seifert.TorusPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.TorusPresentation
 variable {W : CompactCarrier.{u}}
 
 @[simp] theorem toTorusPresentation_withFibration (G : TorusPresentation W) (F : G.Fibration) :
     (G.withFibration F).toTorusPresentation = G := rfl
 
-end GC.Seifert.TorusPresentation
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.TorusPresentation

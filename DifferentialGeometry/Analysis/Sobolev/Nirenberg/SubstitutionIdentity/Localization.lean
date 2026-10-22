@@ -30,7 +30,6 @@ private theorem integrable_cpt_mul_two
     Integrable (fun x => a x * f x * g x) (volume : Measure E) :=
   MemLp.integrable_mul (memLp_mul_cpt ha ha_cpt hf) hg
 
-
 omit [NeZero d] in
 private theorem ibp_pair
     {Omega K : Set E} {a g F : E → ℝ} (k : Fin d) (h : ℝ)
@@ -192,7 +191,6 @@ private theorem outer_zero_off
   change diffQuot k (-h) F x = 0
   rw [diffQuot_apply_of_ne (d := d) k (neg_ne_zero.mpr hh), hFshift, hFx]
   ring
-
 
 theorem nirenberg_substitution_identity_of_eqOn
     {Omega K : Set E}

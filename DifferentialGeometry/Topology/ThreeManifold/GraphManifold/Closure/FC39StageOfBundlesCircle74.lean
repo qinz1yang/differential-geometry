@@ -1,29 +1,17 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageOfBundlesTriv74
 
-/-!
-# Draft 74, G5 step 3b: the cut-dependent circle facts over `⊤` from an existing circle bundle
-
-Lane S-JUNCTIONS2 (suffix `_JN74`). `circleBundle_proper_JN74`: the whole-circle properness of the
-projection of ANY `CircleBundle` (local trivializations over open neighbourhoods with compact
-fibre `Circle`, locally compact base). `circleCutFacts_ofBundles74`: for the stage geometry and cut
-choice of `FC39StageOfBundles74` the facts `CircleCutFacts74` are the trivializations restricted
-over
-`⊤` (`FC39StageOfBundlesTriv74`), the properness above, the compact `cbase` and the saturation
-`M₃ = circleRegion`, the latter the only input.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
 
@@ -31,7 +19,6 @@ namespace CircleBundle
 
 variable (R : CircleBundle W)
 
-/-- The preimage of a compact subset of a trivialization neighbourhood is compact. -/
 theorem isCompact_preimage_nbhd_JN74 (c : R.Base) {K : Set R.Base} (hK : IsCompact K)
     (hKN : K ⊆ R.neighborhood c) :
     IsCompact (Subtype.val '' (R.proj ⁻¹' K) : Set W.Carrier) := by
@@ -66,8 +53,6 @@ theorem isCompact_preimage_nbhd_JN74 (c : R.Base) {K : Set R.Base} (hK : IsCompa
     rw [← h]
     exact hp1
 
-/-- **Whole-circle properness** of the projection of a circle bundle: the preimage of a compact set
-of the base is compact. -/
 theorem proj_proper_JN74 {K : Set R.Base} (hK : IsCompact K) :
     IsCompact (Subtype.val '' (R.proj ⁻¹' K) : Set W.Carrier) := by
   have hloc : LocallyCompactSpace R.Base :=
@@ -101,9 +86,6 @@ variable (Z : ZeroDomains W) (C : CuspCores W E) (Sl : SlimStage74 W)
   (hreq : Sl.slabImage ∪ Sl.facePoints ⊆ interior K₃)
   (hfaces : Disjoint (frontier K₃) Sl.facePoints)
 
-/-- **The cut-dependent circle facts of the whole-base cut of an existing circle bundle**: the
-saturation `M₃ = circleRegion` is the only input (it is a statement about the cut, not about the
-bundle). -/
 def circleCutFacts_ofBundles74
     (hsat : (StageCutChoice74.ofBundles74 Z C Sl P R hP K₃ D₃ hK hD hD₃ hreq hfaces).M₃ =
       (StageCutChoice74.ofBundles74 Z C Sl P R hP K₃ D₃ hK hD hD₃ hreq hfaces).circleRegion) :
@@ -134,4 +116,4 @@ def circleCutFacts_ofBundles74
 
 end CircleFacts
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

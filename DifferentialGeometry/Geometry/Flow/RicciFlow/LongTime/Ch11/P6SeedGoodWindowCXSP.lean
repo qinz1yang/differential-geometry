@@ -1,24 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6LocalKappaP6B
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalTimeControlPointSelection
 
-/-!
-# Full late Good supply on the moving half-depth seed window
-
-The input `hgood` is the full history-uniform late
-`HasSpatialCanonicalTimeControl` statement at `A' = 51200 * exp 57 * A`.
-Its source must be paid by an upstream producer retaining the complete Good
-predicate, such as `lateGoodAt_of_selected_CXSP` with its closure hypothesis paid.
-The projected spatial statement P6(b) alone does not supply this input.
-
-The geometric step is `earlier_seed_on_half_depth_P6B`
-(`P6SeedShiftP6B.lean`, lines 161–179). The volume coefficient and ball inclusion
-are the same estimates used in `localKappaWindow_of_late_P6B`
-(`P6LocalKappaP6B.lean`, lines 188–213). Applying the given late Good statement
-to the resulting seed of radius `r / 100` gives threshold `10000 * KG` and the
-conservative late time `2 * TG` on the original moving ball of radius `A * r`.
-All history indices, seed times, seed traces, and test points follow these constants.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -26,18 +8,15 @@ noncomputable section
 open Set DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal NNReal
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- A full late Good supply at the enlarged factor gives full Good throughout
-the original seed's moving half-depth window. Its time-control projection retains
-the positive-stage-age and pre-horizon guards in `HasSpatialCanonicalTimeControl`. -/
 theorem seedGoodWindow_of_lateGood_CXSP {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     {A KG TG : ℝ} (hA : 0 < A)
     (hgood : ∀ n, let H := (F.tower.history n).toHistory;
       ∀ (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier) (r : ℝ),
@@ -98,4 +77,4 @@ theorem seedGoodWindow_of_lateGood_CXSP {P : OrientedThreeStage.{u}} {g : P.Metr
     exact hR
   exact hgood n v O (r / 100) hTv htimeV hseedV hvolA' y hy' hRV
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

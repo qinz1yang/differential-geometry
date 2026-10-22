@@ -1,32 +1,12 @@
 import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspFirstExit
 import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspProductLowerApplications
 
-/-!
-# Slab first exit and the lower distortion of a cusp collar (F-f.L), boundary allowed
-
-For a cusp embedding `e : CuspEmbedding W g K δ X`, a height `z₀` and `a` with `z₀ + a < 100`
-(no lower bound on `z₀ - a`: the slab may contain the boundary `z = 0`):
-
-* `CuspEmbedding.exists_slab_lift_of_pathELength_lt` (first exit, state-B-2b item (c)): a `C¹`
-  curve starting in `e{|z - z₀| ≤ a/2}` with `g`-length `< √(1 - δ) a / 2` stays in
-  `e{|z - z₀| < a}` and is `e ∘ c` with `c` a `C¹` curve of the cusp domain;
-* `CuspEmbedding.frozen_le_riemannianEDistOf` (F-f.L): for heights within `a/2` of `z₀` and
-  `d_g(e p, e p') < √(1 - δ) a / 2`,
-  `d_g(e p, e p') ≥ √(1 - δ) e^{-a/2} √((z' - z)² + e^{-z₀} d_q(t, t')²)`.
-
-Proof of the first exit: if the curve left `e{|z - z₀| < a}` at a time `t₁`, the reparametrized
-curve on `[0, t₁]` would cost at least `√(1 - δ) a / 2`
-(`CuspEmbedding.exists_exit_le_pathELength`).
-F-f.L then applies the frozen lower length bound `CuspEmbedding.frozen_le_pathELength_comp` to the
-lifts of almost minimizing curves.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter Function Bundle Manifold MeasureTheory DifferentialGeometry
-open DifferentialGeometry.Geometry.Hyperbolic GC.Endpoint
+open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -35,9 +15,6 @@ universe u
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-/-- **Slab first exit.** A `C¹` curve starting at `e p`, `|z(p) - z₀| ≤ a/2`, `z₀ + a < 100`, of
-`g`-length `< √(1 - δ) a / 2`, stays in `e{|z - z₀| < a}` and lifts to a `C¹` curve of the cusp
-domain. -/
 theorem CuspEmbedding.exists_slab_lift_of_pathELength_lt {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {δ : ℝ} {X : Set W.Carrier}
     (e : CuspEmbedding W g K δ X) {γ : ℝ → W.Carrier}
@@ -71,7 +48,6 @@ theorem CuspEmbedding.exists_slab_lift_of_pathELength_lt {W : CompactCarrier.{u}
       · exfalso
         rw [← heq, h0] at hout
         exact hout ⟨p, hpV, rfl⟩
-    -- the curve reparametrized on `[0, t₁]`
     let f : ℝ → ℝ := fun t => t₁ * t
     have hfmaps : MapsTo f (Icc 0 1) (Icc 0 1) := fun t ht =>
       ⟨mul_nonneg ht₁0.le ht.1, by nlinarith [ht.2, ht₁.2, ht.1]⟩
@@ -112,9 +88,6 @@ theorem CuspEmbedding.exists_slab_lift_of_pathELength_lt {W : CompactCarrier.{u}
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-/-- **F-f.L: lower distortion of a cusp collar against the frozen product, boundary allowed.**
-For heights within `a/2` of `z₀`, `z₀ + a < 100`, and `d_g(e p, e p') < √(1 - δ) a / 2`:
-`d_g(e p, e p') ≥ √(1 - δ) e^{-a/2} √((z' - z)² + e^{-z₀} d_q(t, t')²)`. -/
 theorem CuspEmbedding.frozen_le_riemannianEDistOf {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {δ : ℝ} {X : Set W.Carrier}
     (e : CuspEmbedding W g K δ X) {p p' : CuspHalfSpace} {z₀ a : ℝ} (hup : z₀ + a < cuspDepth)

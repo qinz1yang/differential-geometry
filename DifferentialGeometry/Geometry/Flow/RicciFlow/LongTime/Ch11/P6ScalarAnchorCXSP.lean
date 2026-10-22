@@ -3,34 +3,19 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SeedScaleP6A
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SeedArithmeticCXSP
 import Mathlib.Order.Filter.AtTopBot.Field
 
-/-!
-# CX-SPINE：原 scalar 坏点序列的实际 last-crossing anchor
-
-在原 history 的同一 compact stage 上，原 p 到 x 的 smooth minimizing segment 由
-connected-component producer 产生，再在同一段上取最后一次 Q = Hbase/r² crossing。
-完整尾段仍在原 A*r 球内；归一化端点距离严格小于 A*sqrt(Hbase)。
-序列只取 i ↦ i+N 的尾列，H、t、p、x、r 均保持同源。端点 scalar/Q 发散直接产生
-固定 normalized ball 的 scalar failure，不借用 P6(b) 的 non-Good 序列。
-
-最后的 volume lemma 只把同一个 seed 的数值下界由 A 换成 Awork≥A；它不扩大
-任何 hw(A) 结论或改变原球 footprint。若后续 TimeCore 在 Awork 使用该下界，
-必须显式给出 A≤Awork；first-level escape 仍须支付自己的 buffer 与半径 fit。
--/
-
 set_option autoImplicit false
 noncomputable section
 
 open Set Filter DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open GC.GeneralFlow
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- 从实际 small seed 与坏点生产同一 smooth minimizing segment 的最后等高点。 -/
 theorem exists_seed_scalar_anchor_CXSP
     {H : ObservedHistory.{u}} {t : Icc (0 : ℝ) H.horizon}
     {p x : (H.stageAt t).Carrier} {A r Hbase : ℝ}
@@ -102,7 +87,6 @@ theorem exists_seed_scalar_anchor_CXSP
   · dsimp only [Q]
     field_simp [hH.ne', hr.ne']
 
-/-- 原 history 序列的尾列产生指定阈值 anchor、原球内的完整尾段与实际 scalar failure。 -/
 theorem exists_scalar_anchor_sequence_CXSP
     (H : ℕ → ObservedHistory.{u})
     (t : ∀ i, Icc (0 : ℝ) (H i).horizon)
@@ -179,7 +163,6 @@ theorem exists_scalar_anchor_sequence_CXSP
       (hnorm i).trans_le (ENNReal.ofReal_le_ofReal (by linarith))
     exact (hi (x (φ i)) hxR).not_gt hRi
 
-/-- Awork≥A 只减小同一个 seed 的 volume 下界；不扩大任何空间结论。 -/
 theorem seed_volume_of_parameter_le_CXSP
     {H : ObservedHistory.{u}} {t : Icc (0 : ℝ) H.horizon}
     {p : (H.stageAt t).Carrier} {r A Awork : ℝ}
@@ -192,4 +175,4 @@ theorem seed_volume_of_parameter_le_CXSP
   exact mul_le_mul_of_nonneg_right ((inv_le_inv₀ (hA.trans_le hAA) hA).mpr hAA)
     (pow_nonneg hsmall.1.le 3)
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

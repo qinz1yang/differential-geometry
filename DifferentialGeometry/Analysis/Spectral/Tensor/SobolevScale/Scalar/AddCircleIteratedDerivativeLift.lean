@@ -290,7 +290,6 @@ private theorem exists_timeL2_tensorHsInclusion_eq_of_derivative_predecessor_lif
     2 (timeMeasure T) W, ?_⟩
   exact derivativeStateProjection_compLpL_eq g n m u W hW
 
-
 theorem exists_timeL2_tensorHsInclusion_eq_of_iteratedParameterDerivative_lift
     {ι : Type*} [Fintype ι]
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (n m : ℕ)

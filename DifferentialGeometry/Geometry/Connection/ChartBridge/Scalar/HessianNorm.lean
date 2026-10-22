@@ -1,16 +1,15 @@
 import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Hessian
 import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
 import DifferentialGeometry.Geometry.Operator.Hessian.Trace.Realization
+
 open DifferentialGeometry.Tensor.RicciIdentity
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-
 
 noncomputable section
 
 open Bundle Manifold Set FiberBundle DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff
-
 
 namespace DifferentialGeometry
 namespace Geometry
@@ -26,7 +25,6 @@ variable [SigmaCompactSpace M] [T2Space M]
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.DivergenceTheorem
 open DifferentialGeometry.Tensor.Coordinates
-
 
 noncomputable def leviHessSec
     (g : SmoothRiemannianMetric I M)
@@ -169,7 +167,6 @@ private theorem hessSec_norm_coord
     (chartBasisFamily (I := I) x hx)
     (fun i j => chartInvGramMatrix (I := I) g x x i j)
     hinv (leviHessSec (I := I) g f hf x)
-
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] in
 theorem chartHessFrobeniusSq_eq_frobeniusSqFun_hessFun_of_orthonormal

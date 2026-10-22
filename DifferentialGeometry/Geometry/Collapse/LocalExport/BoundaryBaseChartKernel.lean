@@ -1,28 +1,6 @@
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.Analysis.Normed.Module.Ball.Homeomorph
 
-/-!
-# G17 kernel (a): a base chart `ℝᵏ → H` of a marked base piece from the record of one chart
-(S-BAUG-D2)
-
-The whole-fibre layer `BoundaryWholeFiberSpecV2` asks, at every point `y` of a base `B`, a smooth
-immersed topological embedding `σ : ℝᵏ → H` onto a relatively open piece `B ∩ O` of `B` with
-`σ 0 = y`. Closed twin: `Gaf02CircleBasesSpec_BAS.base_chart`. The record of ONE marked chart `i`
-of a stage is `(κ, σ₀, Wb, Mk)`: the coordinate `κ = κ_i : H →L ℝᵏ` (linear), the marked open set
-`Mk = Mk_i`, the BIG final base `Wb` and the smooth chart inverse `σ₀ = Θ ∘ φ_i` on `ball 0 r`
-with `σ₀(b) ∈ Wb ∩ Mk`, `κ(σ₀ b) = b`, and `σ₀(κ w) = w` for `w ∈ Wb ∩ Mk` (so `κ` maps
-`Wb ∩ Mk` into `ball 0 r`). The stage base is `B = Wb ∩ O'` with `O'` open in `H`.
-
-* `univBall_data_BAUGD`: `univBall c ε` parametrizes the ball `ball c ε` by the whole space `ℝᵏ`
-  (smooth embedding with injective differential, `0 ↦ c`);
-* `exists_radius_baseChart_BAUGD`: a radius `ε` with `ball (κ y) ε ⊆ ball 0 r` on which `σ₀` stays
-  in `O'`;
-* `baseChart_of_record_BAUGD`: for `y ∈ B ∩ Mk` (`B = Wb ∩ O'`) and any such radius,
-  `σ := σ₀ ∘ univBall (κ y) ε` is smooth, an embedding with injective differential, `σ 0 = y`,
-  `κ ∘ σ = univBall (κ y) ε`, and its range is exactly `B ∩ (Mk ∩ κ⁻¹ ball (κ y) ε)`, a
-  relatively open piece of `B`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -32,8 +10,6 @@ open scoped ContDiff
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-/-- **The whole space parametrizes a ball**: `univBall c ε` is smooth, an embedding with
-injective differential, sends `0` to `c` and has range `ball c ε`. -/
 theorem univBall_data_BAUGD {k : ℕ} (c : EuclideanSpace ℝ (Fin k)) {ε : ℝ} (hε : 0 < ε) :
     ContDiff ℝ ∞ (OpenPartialHomeomorph.univBall c ε) ∧
       IsEmbedding (OpenPartialHomeomorph.univBall c ε) ∧
@@ -68,8 +44,6 @@ theorem univBall_data_BAUGD {k : ℕ} (c : EuclideanSpace ℝ (Fin k)) {ε : ℝ
   rw [← h4, ← h5]
   exact congrArg (fderiv ℝ e.symm (e x)) huv
 
-/-- **A radius for the chart at `y`**: a ball around `κ y` inside `ball 0 r` on which `σ₀` stays
-in `O'`. -/
 theorem exists_radius_baseChart_BAUGD {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
     {k : ℕ} (σ₀ : EuclideanSpace ℝ (Fin k) → H) (O' : Set H) {r : ℝ} (hO' : IsOpen O')
     (ha : ContDiffOn ℝ ∞ σ₀ (ball (0 : EuclideanSpace ℝ (Fin k)) r))
@@ -83,8 +57,6 @@ theorem exists_radius_baseChart_BAUGD {H : Type*} [NormedAddCommGroup H] [Normed
     (isOpen_ball.mem_nhds hb₀))
   exact ⟨ε, hε, fun b hb' => (hball hb').2, fun b hb' => (hball hb').1⟩
 
-/-- **A base chart from the record of one marked chart** (see the module docstring), at any radius
-`ε` for which `ball (κ y) ε ⊆ ball 0 r` and `σ₀` stays in `O'` on the ball. -/
 theorem baseChart_of_record_BAUGD {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
     {k : ℕ} (κ : H →L[ℝ] EuclideanSpace ℝ (Fin k)) (σ₀ : EuclideanSpace ℝ (Fin k) → H)
     (Wb Mk O' : Set H) {r : ℝ}
@@ -112,12 +84,12 @@ theorem baseChart_of_record_BAUGD {H : Type*} [NormedAddCommGroup H] [NormedSpac
   have hσsm : ContDiff ℝ ∞ (σ₀ ∘ e) :=
     contDiffOn_univ.mp (ha.comp (hesm.contDiffOn (s := univ)) (fun x _ => hsub (heb x)))
   refine ⟨by rw [he0, hσy], hσsm, ?_, ?_, fun x => hκσ x, ?_⟩
-  · -- embedding: `κ ∘ (σ₀ ∘ e) = e` is an embedding
+  ·
     refine IsEmbedding.of_comp hσsm.continuous κ.continuous ?_
     have : (⇑κ ∘ σ₀ ∘ ⇑e) = ⇑e := funext hκσ
     rw [this]
     exact hemb
-  · -- injective differential: `κ ∘ D(σ₀ ∘ e) = De` and `De` is injective
+  ·
     intro x u v huv
     have hdσ : DifferentiableAt ℝ (σ₀ ∘ e) x := (hσsm.differentiable (by simp)) x
     have hcomp : HasFDerivAt (κ ∘ (σ₀ ∘ e)) (κ.comp (fderiv ℝ (σ₀ ∘ e) x)) x :=
@@ -128,7 +100,7 @@ theorem baseChart_of_record_BAUGD {H : Type*} [NormedAddCommGroup H] [NormedSpac
     apply hde x
     rw [h1]
     exact congrArg κ huv
-  · -- range
+  ·
     ext w
     constructor
     · rintro ⟨x, rfl⟩

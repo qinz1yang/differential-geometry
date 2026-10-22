@@ -5,7 +5,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle Filter Set
 open DifferentialGeometry.Geometry.Curvature
@@ -135,5 +135,4 @@ theorem isSolutionOn_sliceFst_of_prod_euclidean
     rw [hprod t ht]
     exact metricRm04At_prod_real_horizontal (g t) x v
 
-
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

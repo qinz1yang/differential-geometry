@@ -2,19 +2,6 @@ import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Uniqueness.SheetCont
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Uniqueness.DiskAutomorphismR5
 import Mathlib.MeasureTheory.Function.Jacobian
 
-/-!
-# O-MY-R5 G2：R5-B(ii) degree-one factor rigidity
-
-输入是 G3 的输出形状：`φ` 在 `D°` 上全纯 ∨ 反全纯，`φ(D°) ⊆ D_r`，`U = V ∘ φ`，外加 R2 等面积
-`A(U, D°) ≤ A(V, D_r)` 与 properness（`u(∂D) ⊆ Γ`、`q⁻¹(Γ) ⊆ rS¹`）。
-* `surjOn_of_proper_R5`：开映射 + properness ⇒ `φ(D°) = D_r`；
-* `injOn_of_area_R5`（**degree one**）：若 `φ z₁ = φ z₂`（`z₁ ≠ z₂`），两块不交开集的像在 `w` 附近重叠，
-  面积重数给 `A(U, D°) ≥ A(V, D_r) + A(V, O) > A(V, D_r)`——与 R2 矛盾。用的是 D-3 "边界次数 1"的面积版
-  （设计文档 §3 的偏差说明），不需要 Blaschke 理论或边界正则性；
-* `degree_one_factor_rigidity_R5`：再接 G2a（盘自同构 ⇒ Möbius），得 `φ = r · mob(a, c)` 或
-  `φ = r · mob(a, c) ∘ conj`。
--/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -24,7 +11,6 @@ open scoped Topology ContDiff Manifold NNReal ENNReal
 
 namespace DifferentialGeometry.Geometry
 
-/-- 全纯 ∨ 反全纯 ⇒ `C^∞`（实意义）。 -/
 theorem contDiffOn_of_analytic_or_conj_R5 {φ : ℂ → ℂ} {D : Set ℂ}
     (han : AnalyticOnNhd ℂ φ D ∨ AnalyticOnNhd ℂ (fun z => Complex.conjCLE (φ z)) D) :
     ContDiffOn ℝ ∞ φ D := by
@@ -36,7 +22,6 @@ theorem contDiffOn_of_analytic_or_conj_R5 {φ : ℂ → ℂ} {D : Set ℂ}
     refine h2.congr fun z _ => ?_
     simp
 
-/-- 全纯 ∨ 反全纯且非常值 ⇒ 开映射。 -/
 theorem isOpen_image_of_analytic_or_conj_R5 {φ : ℂ → ℂ} {D : Set ℂ} (hDc : IsPreconnected D)
     (han : AnalyticOnNhd ℂ φ D ∨ AnalyticOnNhd ℂ (fun z => Complex.conjCLE (φ z)) D)
     {z₁ z₂ : ℂ} (hz₁ : z₁ ∈ D) (hz₂ : z₂ ∈ D) (hne : φ z₁ ≠ φ z₂) :
@@ -65,7 +50,6 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]
   [IsManifold 𝓘(ℝ, E) ∞ M]
 
-/-- **满射（properness）**：`φ` 开映射到 `D_r`，且 `∂D` 处极限满足 `V w ∈ Γ ⇒ ‖w‖ = r` ⇒ `φ(D°) ⊇ D_r`。 -/
 theorem surjOn_of_proper_R5 [T2Space M] {g : SmoothRiemannianMetric 𝓘(ℝ, E) M}
     {Γ : freeLoop M} {u q : C(closedDisk, M)} (hu : IsMorreyDisk g Γ u) {r : ℝ} (hr1 : r < 1)
     (hfiber : ∀ w ∈ closedBall (0 : ℂ) 1, diskExtension q w ∈ range Γ → ‖w‖ = r)
@@ -105,7 +89,6 @@ theorem surjOn_of_proper_R5 [T2Space M] {g : SmoothRiemannianMetric 𝓘(ℝ, E)
     exact ⟨z, hzB, this⟩
 
 omit [FiniteDimensional ℝ E] in
-/-- 面积的容斥不等式：开集 `T₁ T₂`、可积 ⇒ `A(T₁ ∪ T₂) + A(T₁ ∩ T₂) = A(T₁) + A(T₂)`。 -/
 theorem riemannianArea_union_add_inter_R5 (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {V : ℂ → M}
     {T₁ T₂ : Set ℂ} (h₁ : MeasurableSet T₁) (h₂ : MeasurableSet T₂)
     (hi₁ : IntegrableOn (riemannianAreaDensity g V) T₁)
@@ -119,8 +102,6 @@ theorem riemannianArea_union_add_inter_R5 (g : SmoothRiemannianMetric 𝓘(ℝ, 
   rw [inter_comm] at h
   linarith
 
-/-- **degree one（面积重数）**：`φ` 全纯 ∨ 反全纯、`φ(D°) ⊆ D_r`、`U = V ∘ φ`、`A(U, D°) ≤ A(V, D_r)`
-⇒ `φ` 在 `D°` 上单射。 -/
 theorem injOn_of_area_R5 [T3Space M] {g : SmoothRiemannianMetric 𝓘(ℝ, E) M}
     {γ Γ : freeLoop M} {q u : C(closedDisk, M)} (hq : IsMorreyDisk g γ q)
     (hVrank : ∀ W ∈ ball (0 : ℂ) 1,
@@ -153,14 +134,12 @@ theorem injOn_of_area_R5 [T3Space M] {g : SmoothRiemannianMetric 𝓘(ℝ, E) M}
     fun s hs => integrableOn_density_of_bounded_R5 g hULip hs
   have hVint : ∀ s : Set ℂ, Bornology.IsBounded s → IntegrableOn (riemannianAreaDensity g V) s :=
     fun s hs => integrableOn_density_of_bounded_R5 g hVLip hs
-  -- 正则点处 `dφ` 单射
   have hdφ : ∀ z ∈ R, Injective (fderiv ℝ φ z) := by
     intro z hz
     have hVd : MDifferentiableAt 𝓘(ℝ, ℂ) 𝓘(ℝ, E) V (φ z) :=
       (hq.smoothInterior.contMDiffAt (isOpen_ball.mem_nhds
         (ball_subset_ball hr1.le (hmaps hz.1)))).mdifferentiableAt (by simp)
     exact injective_fderiv_of_local_factor_R5 isOpen_ball hz.1 hφcd hfac hVd hz.2
-  -- 开集上的面积下界
   have hAreaLB : ∀ A : Set ℂ, IsOpen A → A ⊆ R →
       riemannianArea g V (φ '' A) ≤ riemannianArea g U A := by
     intro A hAo hAR
@@ -188,7 +167,6 @@ theorem injOn_of_area_R5 [T3Space M] {g : SmoothRiemannianMetric 𝓘(ℝ, E) M}
   intro z₁ hz₁ z₂ hz₂ heq
   by_contra hne
   have hd : 0 < ‖z₁ - z₂‖ := norm_pos_iff.mpr (sub_ne_zero.mpr hne)
-  -- 小球
   obtain ⟨ε₁, hε₁, hε₁sub⟩ := Metric.isOpen_iff.mp isOpen_ball z₁ hz₁
   obtain ⟨ε₂, hε₂, hε₂sub⟩ := Metric.isOpen_iff.mp isOpen_ball z₂ hz₂
   set ε : ℝ := min (min (ε₁ / 2) (ε₂ / 2)) (‖z₁ - z₂‖ / 3) with hε
@@ -222,7 +200,6 @@ theorem injOn_of_area_R5 [T3Space M] {g : SmoothRiemannianMetric 𝓘(ℝ, E) M}
         _ ≤ _ := norm_add_le _ _
     have h1 : ‖z₁ - x‖ = ‖x - z₁‖ := norm_sub_rev _ _
     linarith
-  -- 源面积
   have hsrc : riemannianArea g U A₁ + riemannianArea g U A₂ ≤ riemannianArea g U D := by
     unfold riemannianArea
     rw [← setIntegral_union hdisj hA₂o.measurableSet (hUint _ (isBounded_ball.subset hA₁D))
@@ -230,7 +207,6 @@ theorem injOn_of_area_R5 [T3Space M] {g : SmoothRiemannianMetric 𝓘(ℝ, E) M}
     apply setIntegral_mono_set (hUint _ isBounded_ball)
     · exact Filter.Eventually.of_forall fun z => riemannianAreaDensity_nonneg g _ z
     · exact Filter.Eventually.of_forall (union_subset hA₁D hA₂D)
-  -- 像
   have hT₁o : IsOpen (φ '' A₁) := hopen _ hA₁D hA₁o
   have hT₂o : IsOpen (φ '' A₂) := hopen _ hA₂D hA₂o
   have hTr : ∀ A ⊆ D, φ '' A ⊆ ball (0 : ℂ) r := fun A hA =>
@@ -265,7 +241,6 @@ theorem injOn_of_area_R5 [T3Space M] {g : SmoothRiemannianMetric 𝓘(ℝ, E) M}
       by_contra h
       exact hy0 ⟨x₂, ⟨hB₂ (ball_subset_closedBall hx₂), h⟩, hx₂eq⟩
     exact ⟨⟨x₁, hB₁A x₁ hx₁ hx₁R, rfl⟩, ⟨x₂, ⟨hx₂, hx₂R⟩, hx₂eq⟩⟩
-  -- 目标面积
   have hT₁b : Bornology.IsBounded (φ '' A₁) := isBounded_ball.subset (hTr _ hA₁D)
   have hT₂b : Bornology.IsBounded (φ '' A₂) := isBounded_ball.subset (hTr _ hA₂D)
   have hTU : riemannianArea g V (ball 0 r) ≤ riemannianArea g V (φ '' A₁ ∪ φ '' A₂) := by
@@ -305,13 +280,10 @@ theorem injOn_of_area_R5 [T3Space M] {g : SmoothRiemannianMetric 𝓘(ℝ, E) M}
   have hLB₂ := hAreaLB A₂ hA₂o hA₂R
   linarith
 
-/-- Möbius 的共轭：`conj (mob(a, c)(z)) = mob(ā, c̄)(z̄)`。 -/
 theorem conj_diskMobius_R5 (a c z : ℂ) :
     conj (diskMobius_R5 a c z) = diskMobius_R5 (conj a) (conj c) (conj z) := by
   simp [diskMobius_R5, map_div₀, map_mul, map_sub]
 
-/-- **G2（R5-B(ii) degree-one factor rigidity）**：G3 输出形状的因子 `φ`（全纯 ∨ 反全纯，`φ(D°) ⊆ D_r`，
-`U = V ∘ φ`）在 R2 等面积与 properness 下是 `r · mob(a, c)` 或 `r · mob(a, c) ∘ conj`。 -/
 theorem degree_one_factor_rigidity_R5 [T3Space M] {g : SmoothRiemannianMetric 𝓘(ℝ, E) M}
     {γ Γ : freeLoop M} {q u : C(closedDisk, M)} (hq : IsMorreyDisk g γ q)
     (hVrank : ∀ W ∈ ball (0 : ℂ) 1,
@@ -334,7 +306,6 @@ theorem degree_one_factor_rigidity_R5 [T3Space M] {g : SmoothRiemannianMetric �
       ((∀ z ∈ ball (0 : ℂ) 1, φ z = (r : ℂ) * diskMobius_R5 a c z) ∨
         (∀ z ∈ ball (0 : ℂ) 1, φ z = (r : ℂ) * diskMobius_R5 a c (conj z))) := by
   have hφcd : ContDiffOn ℝ ∞ φ (ball 0 1) := contDiffOn_of_analytic_or_conj_R5 han
-  -- 非常值：正则点处 `dφ` 单射
   obtain ⟨z, hzD, hzR⟩ := nonempty_inter_morrey_regular_R5 hu hΓ isOpen_ball
     ⟨0, mem_ball_self one_pos⟩ subset_rfl
   have hVd : MDifferentiableAt 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (diskExtension q) (φ z) :=

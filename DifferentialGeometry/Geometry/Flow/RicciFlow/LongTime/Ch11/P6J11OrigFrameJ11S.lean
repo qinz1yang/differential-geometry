@@ -1,20 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6KappaRescaleP6CK
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6VolumeRescaleCXSP
 
-/-!
-# J11 帧变换：重标度 κ 测试 ⇒ 原尺度 κ 测试（O-CH11-J11STAY G3a，后缀 `_J11S`）
-
-hgap J11 的结论写在原尺度 `(Ho n).toHistory`、时刻 `unscaleTime σ`、基点 `uncastRescale y`、尺度
-`R/c`、度量 `scaleMetric (R/c)`；κ 来源（FRESH + interior footprint）在重标度 `Kh = (Ho).rescale_P6N c`。
-P6CK `volume_rescale_P6CK` 是**原 ⇒ 重标度**；本文件给反向：
-* `ctrl_rescale_J11S`：原受控球 `(t, p, b)` ⇒ 重标度受控球 `(t/c, p̃, b/√c)`
-  （`hasSmallParabolicCurvature_rescale_P6X3` 的 `isParabolicallyRmControlledBall` 孪生）；
-* `volume_orig_of_rescale_J11S`（单个 history）：重标度 `(s, y, R)` 的 κ 测试（`b ≤ ρ`）⇒ 原尺度
-  `(t, p, Ro)` 的 κ 测试（`ϱ ≤ L`，`L/√R ≤ ρ`），`κ` 原样；
-* `kappa_orig_of_rescale_J11S`（`s = σ`、`p = uncastRescale y`、`Ro = R/c` 的特化，即 J11 原尺度体形）。
-全 PROVED（树内 P6X / P6X3 / P6CK / CXSP 引理）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -25,7 +11,7 @@ open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -33,7 +19,6 @@ namespace RetainedCoreHistory
 
 variable (K : RetainedCoreHistory.{u}) {c : ℝ} (hc : 0 < c)
 
-/-- **受控球重标度（`_J11S`）**：`(t, p, b) ↦ (t/c, p̃, b/√c)`。 -/
 theorem ctrl_rescale_J11S (t : Icc (0 : ℝ) K.toHistory.horizon)
     (p : (K.toHistory.stageAt t).Carrier) {b : ℝ}
     (h : K.toHistory.isParabolicallyRmControlledBall t p b) :
@@ -51,7 +36,6 @@ theorem ctrl_rescale_J11S (t : Icc (0 : ℝ) K.toHistory.horizon)
     obtain ⟨tr, htr'⟩ := htr x hx
     exact ⟨K.seedTrace_rescale_P6X hc hat tr, K.isRmControlled_rescale_P6X3 hc hat tr htr'⟩
 
-/-- 重标度 trace 在起点的点 = 原 trace 起点的 `castRescale`。 -/
 theorem seedTrace_rescale_point_J11S {v t : Icc (0 : ℝ) K.toHistory.horizon} (hvt : v ≤ t)
     {x : (K.toHistory.stageAt t).Carrier}
     (tr : BackwardPointTrace K.toHistory (K.toHistory.activeStage v) (K.toHistory.activeStage t)
@@ -77,9 +61,6 @@ theorem seedTrace_rescale_point_J11S {v t : Icc (0 : ℝ) K.toHistory.horizon} (
   refine eq_of_heq ((point_heq_P6CK tr ha _ _ le_rfl (K.toHistory.activeStage_mono hvt)).trans
     (K.heq_castRescale_P6X hc v _).symm)
 
-/-- **原尺度 κ 测试 ⇐ 重标度 κ 测试（单个 history，`_J11S`，PROVED）**：`volume_rescale_P6CK` 的反向。
-重标度 `(s, y, R)`（`s = t/c`、`y = p̃`、`R = c·Ro`）上半径 `≤ ρ` 的测试 ⇒ 原 `(t, p, Ro)` 上
-`ϱ ≤ L` 的测试（`L/√R ≤ ρ`）。 -/
 theorem volume_orig_of_rescale_J11S (t : Icc (0 : ℝ) K.toHistory.horizon)
     (p : (K.toHistory.stageAt t).Carrier) {Ro : ℝ} (hRo : 0 < Ro) {κ D L B ρ : ℝ}
     (s : Icc (0 : ℝ) (K.rescale_P6N c hc).toHistory.horizon)
@@ -154,4 +135,4 @@ theorem volume_orig_of_rescale_J11S (t : Icc (0 : ℝ) K.toHistory.horizon)
 
 end RetainedCoreHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

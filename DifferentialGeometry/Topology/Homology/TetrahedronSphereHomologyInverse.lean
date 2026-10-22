@@ -45,5 +45,4 @@ theorem sphereHurewicz_integralSingularTetrahedronSphereHomologyPairing
   rw [integralSingularTetrahedronSphereHomologyPairing_cycle,
     sphereHurewicz_integralSingularTetrahedronSpherePairing, integralSingularThreeCycleProjection_cycle]
 
-
 end DifferentialGeometry.Topology

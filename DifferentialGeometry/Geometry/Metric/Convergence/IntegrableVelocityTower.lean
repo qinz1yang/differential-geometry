@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Bounds.AllTimes
-
 import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Algebra
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Solution.TimeRegularity
 import DifferentialGeometry.Geometry.Curvature.Riemann.Basic.Sections
@@ -10,17 +9,7 @@ import DifferentialGeometry.Geometry.Curvature.Bounds.RicciOperatorNorm
 import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.CovariantTwoTensor
 import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Scaling
 
-/-!
-# Background derivatives of an arbitrary covariant two-tensor
-
-The Ricci tower of `RicciFlow/Compactness/Bounds/Ricci/Tower.lean` with the Ricci tensor replaced
-by an arbitrary smooth covariant two-tensor `T`: intrinsic bounds on `∇_g^s T` (`s ≤ N`), uniform
-equivalence of `g` with the background `gRef` and background bounds on `∇_{gRef}^r g` (`r < N`)
-bound `∇_{gRef}^N T` affinely in `∇_{gRef}^N g`. The scaled form `velocity_tower_scaled` makes
-the bound linear in the intrinsic bound, as needed for integrable metric velocities.
--/
-
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
@@ -36,7 +25,6 @@ namespace CheegerGromovCompactness
 open scoped Manifold ContDiff Topology
 open Bundle DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Tensor.Coordinates
-
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E]

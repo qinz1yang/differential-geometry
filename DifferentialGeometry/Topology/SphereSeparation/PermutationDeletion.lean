@@ -26,7 +26,6 @@ theorem succAbove_eraseLastPermutation {n : ℕ}
   rw [finSuccAboveEquiv_apply]
   simp only [Fin.succAbove_last_apply]
 
-
 def extendLastPermutation {n : ℕ} (τ : Equiv.Perm (Fin n)) :
     Equiv.Perm (Fin (n + 1)) :=
   τ.extendDomain Fin.castSuccEmb.toEquivRange

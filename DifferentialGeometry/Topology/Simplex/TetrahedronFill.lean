@@ -114,7 +114,6 @@ private theorem triangleJoinReverse_surjective : Function.Surjective Simplex.tri
   · exact hst
   · rfl
 
-
 private def loopFamilyCube (F : C(unitInterval × unitInterval, GenLoop Other X x)) :
     C(unitInterval × unitInterval × unitInterval, X) :=
   ⟨fun p => F (p.2.1, p.2.2) (fun _ : Other => p.1), by fun_prop⟩

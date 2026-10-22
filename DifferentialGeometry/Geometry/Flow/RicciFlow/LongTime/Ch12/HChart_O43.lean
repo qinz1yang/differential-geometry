@@ -1,17 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ChartCovNorm_O43
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ChartJets_S80
 
-/-!
-# CH12-O43 G2a: S80 `hchart` from the chart-model bound
-
-`[FROZEN] CH12-O43 G2`: the binder `hchart` of `ckErr_of_chartJets_S80` ([FROZEN v2] CH12-S80) is
-assembled from (a) the per-chart compact sets `K_i = closedBall_i ∩ symm_i⁻¹ D` of the fixed atlas
-(no Lebesgue number is needed: `CkCloseInAtlas_CX3` controls the jets at every chart point over `D`),
-(d) `chartCovRev_O43` (covariant fibre norms ≤ coordinate jets, constant uniform in the open set
-`O` where `F` is smooth) and (c) the chart-model bound `hmodel` (inline binder, pure chart
-calculus: `model₂(F^*h − h) = (I+Du)ᵀ G(y+u) (I+Du) − G(y)`; discharged in G2b).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -22,11 +11,10 @@ open DifferentialGeometry.Geometry.Hyperbolic
 open Bundle Set Metric
 open scoped Manifold ContDiff Topology
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- The pullback-error field inside `ckErr_S45 H H.metric 1 F` is a smooth section on `O`. -/
 theorem errField_contMDiffOn_O43 (H : FiniteVolumeHyperbolicModel.{u})
     {F : H.Carrier → H.Carrier} {O : Set H.Carrier} (hO : IsOpen O)
     (hF : ContMDiffOn (𝓡 3) (𝓡 3) ∞ F O) :
@@ -45,8 +33,6 @@ theorem errField_contMDiffOn_O43 (H : FiniteVolumeHyperbolicModel.{u})
   simp only [one_smul]
   exact h
 
-/-- One chart point: `ckErr` of `F` at `q` from the S80-form chartCov (`hr`) and the chart-model
-bound (`hmod`) with displacement jets `< δ`. -/
 theorem ckErr_le_chart_O43 (H : FiniteVolumeHyperbolicModel.{u}) (c : H.Carrier)
     (K : Set (EuclideanSpace ℝ (Fin 3))) (j k : ℕ) (Cr Cm δ : ℝ) (hCr : 0 ≤ Cr) (hCm : 0 ≤ Cm)
     (hr : ∀ W : Set H.Carrier, IsOpen W → K ⊆ (extChartAt (𝓡 3) c).symm ⁻¹' W →
@@ -100,8 +86,6 @@ theorem ckErr_le_chart_O43 (H : FiniteVolumeHyperbolicModel.{u}) (c : H.Carrier)
       _ = _ := by rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul, Nat.cast_add, Nat.cast_one]
   exact hmodsum
 
-/-- **G2a** (`[FROZEN] CH12-O43 G2`): S80's `hchart` ([FROZEN v2] CH12-S80, verbatim) from the
-chart-model bound `hmodel`. -/
 theorem hchart_of_model_O43 (H : FiniteVolumeHyperbolicModel.{u})
     (hmodel : ∀ (c : H.Carrier) (K : Set (EuclideanSpace ℝ (Fin 3))) (k : ℕ), IsCompact K →
       K ⊆ (extChartAt (𝓡 3) c).target → ∃ δ C : ℝ, 0 < δ ∧ 0 ≤ C ∧
@@ -187,4 +171,4 @@ theorem hchart_of_model_O43 (H : FiniteVolumeHyperbolicModel.{u})
     _ ≤ Q * (ε / Q) := mul_le_mul (hτQ i j hj) (min_le_left _ _) hδ0.le hQ0.le
     _ = ε := mul_div_cancel₀ ε (ne_of_gt hQ0)
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

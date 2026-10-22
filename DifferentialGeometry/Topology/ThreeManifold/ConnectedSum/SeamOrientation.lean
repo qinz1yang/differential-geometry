@@ -240,7 +240,6 @@ theorem det_stdBasis_apply (v : Fin 3 → csModel) :
     (stdBasis).det v = Matrix.det (fun i j : Fin 3 => (v j) i) :=
   Module.Basis.det_apply (e := stdBasis) v
 
-
 theorem sphereOutwardDeterminant_ne_zero_aux (x : csSphere)
     (b : Module.Basis (Fin 2) ℝ (TangentSpace (𝓡 2) x)) :
     sphereOutwardDeterminant 2 x b ≠ 0 := by

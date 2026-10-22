@@ -5,37 +5,18 @@ import DifferentialGeometry.Geometry.Connection.MetricTrace.CovariantDerivative
 import DifferentialGeometry.Geometry.Connection.MetricTrace.NormBound
 import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricIneq
 
-/-!
-# Weighted control of iterated covariant derivatives
-
-Chapter 7, surface lemma U1, route (a), step a5.2 (iii) (lane U1C2; design D18,
-`docs/geometrization/handoffs/20261004-design-u1-a5-potential-gauge.md`, review 18 §2).
-
-For a family of metrics `g t`, a weight `ρ t ≥ 0`, a time set `J` and a control family
-`U : ℕ → ℝ → M → ℝ`, `IterCovCtl g ρ J U w m A` says that every iterated covariant derivative of
-the field family `A t` obeys `ρ^(w + p) |∇^p A|² ≤ K_p U (m + p)` on `J`. The weight `w` counts
-the parabolic scaling and `m` the number of derivatives of the controlling quantity. The class is
-closed under
-* `covStep` (`IterCovCtl.cov`), sums, differences, constant multiples, finite sums;
-* slot permutations (`IterCovCtl.domDomCongr`, via `covStep_domDomCongr_frontExtend`);
-* tensor products with a factor controlled by the constant family `1`
-  (`IterCovCtl.product`, via the Leibniz rule `covStep_product`);
-* the metric trace of the first two slots (`IterCovCtl.trace`, via `covStep_metricTrace`);
-* multiplication by time-dependent scalars `a t` with `|a t| ρ t ≤ L`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Operator DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.Geometry.Operator DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Tensor.RSTensor
 open Set
 open scoped Manifold ContDiff
 
-namespace GC.Geometry
+namespace DifferentialGeometry.Geometry
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -495,4 +476,4 @@ theorem smulByFun (hρ : ∀ t ∈ J, 0 ≤ ρ t) (hU0 : ∀ n t x, 0 ≤ U n t 
 
 end IterCovCtl
 
-end GC.Geometry
+end DifferentialGeometry.Geometry

@@ -12,16 +12,13 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   (c : PartialDiffeomorph I 𝓘(ℝ, E) M E ∞)
   (V : ∀ x : M, TangentSpace I x) (W : E → E)
 
-
 def patchInCoordinates (x : M) : TangentSpace I x :=
   patchOnOpen ⟨c.source, c.open_source⟩ V
     (fun y => _root_.VectorField.mpullback I 𝓘(ℝ, E) c W y.val) x
 
-
 theorem patchInCoordinates_of_mem {x : M} (hx : x ∈ c.source) :
     patchInCoordinates c V W x = _root_.VectorField.mpullback I 𝓘(ℝ, E) c W x :=
   patchOnOpen_of_mem _ _ _ hx
-
 
 theorem patchInCoordinates_of_not_mem {x : M} (hx : x ∉ c.source) :
     patchInCoordinates c V W x = V x :=
@@ -39,12 +36,10 @@ theorem mpullback_patchInCoordinates {y : E} (hy : y ∈ c.target) :
   erw [c.right_inv hy]
   exact (isInvertible_mfderiv_partialDiffeomorph c (by simp) hx).self_apply_inverse _
 
-
 theorem patchInCoordinates_eq_zero_iff {x : M} (hx : x ∈ c.source) :
     patchInCoordinates c V W x = 0 ↔ W (c x) = 0 := by
   rw [patchInCoordinates_of_mem c V W hx]
   exact mpullback_partialDiffeomorph_eq_zero_iff c (by simp) W hx
-
 
 theorem patchInCoordinates_eventuallyEq_pullback {x : M} (hx : x ∈ c.source) :
     (fun y => (⟨y, patchInCoordinates c V W y⟩ : TangentBundle I M)) =ᶠ[𝓝 x]
@@ -110,7 +105,6 @@ theorem tsupport_patchInCoordinates_sub_subset [T2Space M] {C : Set E}
   intro x hx
   by_contra hn
   exact hx (sub_eq_zero.mpr (patchInCoordinates_eq_self_off c V W hagree hn))
-
 
 theorem isCompact_tsupport_patchInCoordinates_sub [T2Space M] {C : Set E}
     (hC : IsCompact C) (hCt : C ⊆ c.target)

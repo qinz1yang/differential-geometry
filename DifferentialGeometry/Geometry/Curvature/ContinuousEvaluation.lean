@@ -1,8 +1,6 @@
 import DifferentialGeometry.Geometry.Curvature.PositiveSectional
 import DifferentialGeometry.Tensor.Multilinear.Bundle.Evaluation
 
-
-
 noncomputable section
 open Bundle Manifold Set
 open scoped Manifold ContDiff

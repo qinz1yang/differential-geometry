@@ -6,7 +6,7 @@ noncomputable section
 open CategoryTheory CategoryTheory.Limits AlgebraicTopology ContinuousMap Set Module
 open scoped Topology unitInterval Simplicial
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 abbrev cube3 : Type := Fin 3 → unitInterval
 
@@ -170,11 +170,11 @@ theorem cubeChain_boundary :
   rw [h₁, h₂, htop, hbot]
   abel
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 namespace DifferentialGeometry.Topology
 
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private theorem moduleCat_sum_apply {ι : Type*} {M N : ModuleCat ℤ} (s : Finset ι)
     (f : ι → (M ⟶ N)) (x : M) : (∑ i ∈ s, f i) x = ∑ i ∈ s, f i x := by
@@ -192,13 +192,13 @@ private theorem moduleCat_sum_sub_apply {ι : Type*} {M N : ModuleCat ℤ} (s : 
   | insert a s ha ih => simp [Finset.sum_insert ha]
 
 abbrev cubeTetrahedralChain : (integralSingularChains (Fin 3 → unitInterval)).X 3 :=
-  cubeChain (ULift.up (1 : ℤ) : DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.integralCoefficients)
+  cubeChain (ULift.up (1 : ℤ) : DifferentialGeometry.RicciFlow.Surgery.Topology.integralCoefficients)
 
 abbrev cubeTopFaceElement (i : Fin 3) : (integralSingularChains (Fin 3 → unitInterval)).X 2 :=
-  cubeTopFaceChain i (ULift.up (1 : ℤ) : DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.integralCoefficients)
+  cubeTopFaceChain i (ULift.up (1 : ℤ) : DifferentialGeometry.RicciFlow.Surgery.Topology.integralCoefficients)
 
 abbrev cubeBottomFaceElement (i : Fin 3) : (integralSingularChains (Fin 3 → unitInterval)).X 2 :=
-  cubeBottomFaceChain i (ULift.up (1 : ℤ) : DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.integralCoefficients)
+  cubeBottomFaceChain i (ULift.up (1 : ℤ) : DifferentialGeometry.RicciFlow.Surgery.Topology.integralCoefficients)
 
 theorem cubeTopFaceMap_mem_boundary (e : Equiv.Perm (Fin 3))
     (q : Convexity.StdSimplex ℝ (Fin 3)) :
@@ -214,10 +214,10 @@ theorem cubeTetrahedralChain_boundary :
     (integralSingularChains (Fin 3 → unitInterval)).d 3 2 cubeTetrahedralChain =
       ∑ i : Fin 3, (cubeTopFaceElement i - cubeBottomFaceElement i) := by
   have h := congrArg (fun k => k (ULift.up (1 : ℤ) :
-    DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.integralCoefficients)) cubeChain_boundary
+    DifferentialGeometry.RicciFlow.Surgery.Topology.integralCoefficients)) cubeChain_boundary
   have h' : (integralSingularChains (Fin 3 → unitInterval)).d 3 2 cubeTetrahedralChain =
       (∑ i : Fin 3, (cubeTopFaceChain i - cubeBottomFaceChain i)) (ULift.up (1 : ℤ) :
-        DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.integralCoefficients) := h
+        DifferentialGeometry.RicciFlow.Surgery.Topology.integralCoefficients) := h
   erw [moduleCat_sum_sub_apply Finset.univ] at h'
   exact h'
 

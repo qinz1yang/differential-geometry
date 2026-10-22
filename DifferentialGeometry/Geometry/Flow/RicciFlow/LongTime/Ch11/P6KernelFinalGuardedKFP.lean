@@ -3,15 +3,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6KernelFinalE
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6FinalPrefixDecFullP6KF
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6KRouteGuardedA6K
 
-/-!
-# final 帧驱动链的 guarded records-X 孪生（O-CH11-KFPROD G1，后缀 `_KFP`）
-
-KERNB-A6 G2a（`P6KRouteGuardedA6K`）的 final 帧对应：kernel 实例化点的记录阈值是迟窗 `T₀ ≈ σ − L/R`，
-原 `T₀X ≤ aE` 付不出（A6 G0 事实 3，final 同）。三个 final 驱动声明（hctrl 环 / prefix_full exp / dec）
-只改三行（`hT₀X` 迟窗形、`hDmX` / `hfinX` 取 `∀ᶠ n`），下层换 `_A6K` guarded 叶子 / 驱动（对 `(H, G, s)` 帧通用）。
-无新 binder / Prop。生成：`build-logs/scratch/O-CH11-KFPROD/gen/gen1.py`。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -20,11 +11,11 @@ open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -32,14 +23,11 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
-open GC.LongTime.Ch11 (p6CoarseC_C11GT6 p6CoarseC_eq_C11GT6)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.LongTime (p6CoarseC_C11GT6 p6CoarseC_eq_C11GT6)
 
 namespace ObservedHistory
 
-/-- **`exists_hctrl_lateHI_final_noJ10_P6JK2` 的 guarded records-X
-孪生（O-CH11-KFPROD，`_KFP`）**：陈述逐字，只改三行——记录阈值 `T₀X ≤ aE` 换迟窗形 `∀ B, ∀ᶠ n, T₀X n ≤ t_n −
-B/R_n`，`hDmX` / `hfinX` 取 `∀ᶠ n`。叶子换 KERNB G2a `hceilQ_of_firstExit_sep_A6K`（帧通用）。 -/
 theorem exists_hctrl_lateHI_final_noJ10_KFP
     {Ctime : ℝ≥0} {phi : ℝ → ℝ}
     (hphi : Perelman.AdmissiblePinchingFunction phi)
@@ -157,7 +145,7 @@ theorem exists_hctrl_lateHI_final_noJ10_KFP
       {rX : ℝ}
       (hC2G : 0 ≤ C2G)
       (hrX : 0 < rX)
-      (hsmall : ∀ n, GC.LongTime.hasSmallParabolicCurvature (Hs n) (TnE n) (pTE n) rX)
+      (hsmall : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Hs n) (TnE n) (pTE n) rX)
       (hclock : ∀ n, (aE n : ℝ) = (TnE n : ℝ) - rX ^ 2)
       (a₀X : ℕ → ℝ)
       (ha₀X : ∀ n, 0 ≤ a₀X n)
@@ -190,7 +178,6 @@ theorem exists_hctrl_lateHI_final_noJ10_KFP
       ((htl n).trans (htK n)) le_rfl := funext hG
   subst hHs
   obtain rfl := eq_of_heq hts'
-  -- E 层（`Hs n` = final 截断 history；final prefix_full_P6JA 原式）
   let Hs : ℕ → ObservedHistory.{u} := fun n =>
     (((K n).prefixAt (Fin.last (K n).eventCount)).extendAt ((K n).prefixAt_time_last _)
       (((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming le_rfl ((htl n).trans (htK n))
@@ -205,7 +192,6 @@ theorem exists_hctrl_lateHI_final_noJ10_KFP
       ((K n).prefixAt_time_last _) (((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming
         le_rfl ((htl n).trans (htK n)) le_rfl) ((K n).final_initial ((htl n).trans (htK n)))
       (htl n) (htK n)).toHistory := fun _ => rfl
-  -- 0. E 层 hgood（final 桥）/ hwin（⇐ hclock）与 hceilQ（G1b-3，(B) 族 + hsepX）
   have hgoodE := hgood_seq_final_P6JA (haTK := haT) (hsTK := hsT) (hasK := has)
     (haTE := haTE) (hsTE := hsTE) (hasE := hasE) hHs' hσ' hysK haa hseedC hgood
   have hwinE := hwinE_of_clock_P6JA hsTE (fun _ => rfl) hrX hclock hRlim
@@ -218,7 +204,6 @@ theorem exists_hctrl_lateHI_final_noJ10_KFP
     htl htK Hs rfl
     TnE aE ts haTE hsTE hasE pTE hsmall hclock seedE a₀X ha₀X hpinX ys R L hR hRlim hL hgoodE
     hwinE hRa qX T₀X hT₀X recordsX hOldX hcanX hDmX haccX hmX hsepX hfinX
-  -- 1. anchor 搬到 E 层（`A = 1`）
   obtain ⟨Q, hQ, hball⟩ := hanchor0_of_extendAt_P6D2
     (H := fun n => (K n).prefixAt (Fin.last (K n).eventCount))
     (G := fun n => ((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming le_rfl
@@ -226,7 +211,6 @@ theorem exists_hctrl_lateHI_final_noJ10_KFP
     (s := fun n => (K n).horizon) (y := yG)
     (fun n => (K n).prefixAt_time_last _) (fun n => (K n).final_initial ((htl n).trans (htK n)))
     htl htK hanchor0 Hs ts ys R rfl HEq.rfl hys hRn 1 one_pos
-  -- 2. survival：J10CORE 核（无 J10），`Cball := Q`、`Q_b := max (max Q Cg) 1`
   have hQb1 : (1 : ℝ) ≤ max (max Q Cg) 1 := le_max_right _ _
   have hC0 : (0 : ℝ) ≤ 2 * (CtG : ℝ) * max (max Q Cg) 1 :=
     mul_nonneg (mul_nonneg zero_le_two CtG.coe_nonneg) (le_trans zero_le_one hQb1)
@@ -244,7 +228,6 @@ theorem exists_hctrl_lateHI_final_noJ10_KFP
     (fun n => (K n).prefixAt_time_last _) (fun n => (K n).final_initial ((htl n).trans (htK n)))
     hcan hδF hqcan hpar hscale hbirthA hθcap hpinch hslab htl htK hderG hnot hT₀ hRt Hs ts ys R
     rfl HEq.rfl hys hRn hRlim hQb1 (hceilQ Q hQ) 1 _ one_pos hT hstep
-  -- 3. 受控球半径（final 搬回 K：`isParabolicallyRmControlledBall_final_P6M`）
   let m : ℝ := min 1 (min (1 / (2 * (CtG : ℝ) * max (max Q Cg) 1 + 1)) (1 / (K₀ + 1)))
   have hm : 0 < m :=
     lt_min one_pos (lt_min hT (one_div_pos.2 (add_pos_of_nonneg_of_pos hK₀ zero_lt_one)))
@@ -260,9 +243,6 @@ theorem exists_hctrl_lateHI_final_noJ10_KFP
   exact (K n).isParabolicallyRmControlledBall_final_P6M ((htl n).trans (htK n)) (htl n) (htK n)
     (ts n) (σ n) (hσ' n) (ys n) (y n) (hysK n) hE
 
-/-- **`false_of_selection_finalSlab_lateHI_prefix_full_exp_P6JK2` 的 guarded records-X
-孪生（O-CH11-KFPROD，`_KFP`）**：陈述逐字，只改三行——记录阈值 `T₀X ≤ aE` 换迟窗形 `∀ B, ∀ᶠ n, T₀X n ≤ t_n −
-B/R_n`，`hDmX` / `hfinX` 取 `∀ᶠ n`。驱动换 `kRouteHICond_noJ10_full_A6K`。 -/
 theorem false_of_selection_finalSlab_lateHI_prefix_full_exp_KFP :
     ∀ epsW : ℝ, ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW →
     ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} →
@@ -574,7 +554,7 @@ theorem false_of_selection_finalSlab_lateHI_prefix_full_exp_KFP :
       {rX : ℝ} →
       (hC2G : 0 ≤ C2G) →
       (hrX : 0 < rX) →
-      (hsmall : ∀ n, GC.LongTime.hasSmallParabolicCurvature (Hs n) (TnE n) (pTE n) rX) →
+      (hsmall : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Hs n) (TnE n) (pTE n) rX) →
       (hclock : ∀ n, (aE n : ℝ) = (TnE n : ℝ) - rX ^ 2) →
       (a₀X : ℕ → ℝ) →
       (ha₀X : ∀ n, 0 ≤ a₀X n) →
@@ -612,7 +592,6 @@ theorem false_of_selection_finalSlab_lateHI_prefix_full_exp_KFP :
   subst hKh
   intro σ y R hσ hyG hRn r₀ w hr₀ hw hseed κ hκ ρnc hradii hkappa Phi hPhi hpinchK
     C1s C2s Cs Cq Ctr qs qd hqs hqd hwitC hderivKC hbcadC hR hRlim Hs hHs
-  -- E 层（`Hs n` = final 截断 history）的基点对象
   subst hHs
   intro ts hts'
   obtain rfl := eq_of_heq hts'
@@ -633,7 +612,6 @@ theorem false_of_selection_finalSlab_lateHI_prefix_full_exp_KFP :
       ((K n).prefixAt_time_last _) (((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming
         le_rfl ((htl n).trans (htK n)) le_rfl) ((K n).final_initial ((htl n).trans (htK n)))
       (htl n) (htK n)).toHistory := fun _ => rfl
-  -- 1. lateHI kernel 在 E 上给 htraced（E 层 trace-local 前提由 final 桥从 K 层拉回）
   obtain ⟨ψ, hψ, hall⟩ := kRouteHICond_noJ10_full_A6K
     (H := fun n => (K n).prefixAt (Fin.last (K n).eventCount))
     (G := fun n => ((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming le_rfl
@@ -654,10 +632,8 @@ theorem false_of_selection_finalSlab_lateHI_prefix_full_exp_KFP :
       (hsTE := hsTE) (hasE := hasE) hHs' hσ' hysK haa hseedC hdistC)
     hC2G hrX hsmall hclock a₀X ha₀X hpinX hRa qX
     T₀X hT₀X recordsX hOldX hcanX hDmX haccX hmX hsepX hfinX
-  -- 2. htraced 回 K
   have hallK : ∀ T : ℝ, 0 < T → DepthExtendable (fun n => (K n).toHistory) σ y R ψ T :=
     fun T hT => depthExtendable_final_P6M hHs' hσ' hysK (hall T hT)
-  -- 3. P6D G2 直接在 K 上
   have hscalE := scal_of_extendAt_P6D2
     (H := fun n => (K n).prefixAt (Fin.last (K n).eventCount))
     (G := fun n => ((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming le_rfl
@@ -681,13 +657,9 @@ theorem false_of_selection_finalSlab_lateHI_prefix_full_exp_KFP :
       obtain ⟨Kc, hKc, hev⟩ := hallK T hT (2 * D) (mul_pos (show (0 : ℝ) < 2 from zero_lt_two) hD)
       exact Filter.eventually_map.mp
         (hderivKC ψ hψ D T Kc hD hT hKc (Filter.eventually_map.mpr hev)))).2
-  -- 4. AD-good
   exact false_of_not_good_of_eventually_good_P6L hC1 hC2 hCt (fun m => (K (ψ m)).toHistory)
     (fun m => σ (ψ m)) (fun m => y (ψ m)) (fun m => hsel (ψ m)) hgood
 
-/-- **`false_of_selection_finalSlab_lateHI_prefix_full_dec_P6KF` 的 guarded records-X
-孪生（O-CH11-KFPROD，`_KFP`）**：陈述逐字，只改三行——记录阈值 `T₀X ≤ aE` 换迟窗形 `∀ B, ∀ᶠ n, T₀X n ≤ t_n −
-B/R_n`，`hDmX` / `hfinX` 取 `∀ᶠ n`。驱动换 `kRouteHICond_noJ10_full_A6K`。 -/
 theorem false_of_selection_finalSlab_lateHI_prefix_full_dec_KFP {η₁ : ℝ}
     (hη : 0 < η₁ ∧ η₁ < 1 / 11) {ε : ℝ} (hε : 0 < ε)
     (hεW : ε ≤ Classical.choose ancientWitness_decoupled_P6P.{u})
@@ -916,7 +888,7 @@ theorem false_of_selection_finalSlab_lateHI_prefix_full_dec_KFP {η₁ : ℝ}
       {rX : ℝ} →
       (hC2G : 0 ≤ C2G) →
       (hrX : 0 < rX) →
-      (hsmall : ∀ n, GC.LongTime.hasSmallParabolicCurvature (Hs n) (TnE n) (pTE n) rX) →
+      (hsmall : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Hs n) (TnE n) (pTE n) rX) →
       (hclock : ∀ n, (aE n : ℝ) = (TnE n : ℝ) - rX ^ 2) →
       (a₀X : ℕ → ℝ) →
       (ha₀X : ∀ n, 0 ≤ a₀X n) →
@@ -956,7 +928,6 @@ theorem false_of_selection_finalSlab_lateHI_prefix_full_dec_KFP {η₁ : ℝ}
   subst hKh
   intro σ y R hσ hyG hRn r₀ w hr₀ hw hseed κ hκ ρnc hradii hkappa Phi hPhi hpinchK
     C1s C2s Cs Cq Ctr qs qd hqs hqd hwitC hderivKC hbcadC hR hRlim Hs hHs
-  -- E 层（`Hs n` = final 截断 history）的基点对象
   subst hHs
   intro ts hts'
   obtain rfl := eq_of_heq hts'
@@ -977,7 +948,6 @@ theorem false_of_selection_finalSlab_lateHI_prefix_full_dec_KFP {η₁ : ℝ}
       ((K n).prefixAt_time_last _) (((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming
         le_rfl ((htl n).trans (htK n)) le_rfl) ((K n).final_initial ((htl n).trans (htK n)))
       (htl n) (htK n)).toHistory := fun _ => rfl
-  -- 1. lateHI kernel 在 E 上给 htraced（E 层 trace-local 前提由 final 桥从 K 层拉回）
   obtain ⟨ψ, hψ, hall⟩ := kRouteHICond_noJ10_full_A6K
     (H := fun n => (K n).prefixAt (Fin.last (K n).eventCount))
     (G := fun n => ((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming le_rfl
@@ -998,10 +968,8 @@ theorem false_of_selection_finalSlab_lateHI_prefix_full_dec_KFP {η₁ : ℝ}
       (hsTE := hsTE) (hasE := hasE) hHs' hσ' hysK haa hseedC hdistC)
     hC2G hrX hsmall hclock a₀X ha₀X hpinX hRa qX
     T₀X hT₀X recordsX hOldX hcanX hDmX haccX hmX hsepX hfinX
-  -- 2. htraced 回 K
   have hallK : ∀ T : ℝ, 0 < T → DepthExtendable (fun n => (K n).toHistory) σ y R ψ T :=
     fun T hT => depthExtendable_final_P6M hHs' hσ' hysK (hall T hT)
-  -- 3. P6D G2 直接在 K 上
   have hscalE := scal_of_extendAt_P6D2
     (H := fun n => (K n).prefixAt (Fin.last (K n).eventCount))
     (G := fun n => ((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming le_rfl
@@ -1025,11 +993,10 @@ theorem false_of_selection_finalSlab_lateHI_prefix_full_dec_KFP {η₁ : ℝ}
       obtain ⟨Kc, hKc, hev⟩ := hallK T hT (2 * D) (mul_pos (show (0 : ℝ) < 2 from zero_lt_two) hD)
       exact Filter.eventually_map.mp
         (hderivKC ψ hψ D T Kc hD hT hKc (Filter.eventually_map.mpr hev)))
-  -- 4. AD-good
   exact false_of_not_good_of_eventually_good_decoupled_P6P le_rfl hη.2 hC1 hC2 hCt
     (fun m => (K (ψ m)).toHistory) (fun m => σ (ψ m)) (fun m => y (ψ m)) (fun m => hsel (ψ m))
     ⟨ψ', hψ', hev⟩
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

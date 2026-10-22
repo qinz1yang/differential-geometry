@@ -2,39 +2,17 @@ import DifferentialGeometry.Geometry.Thurston.EquivariantRoundMetricA5Tower
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.FiniteTime.CurvatureBlowupRate
 import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.Weak
 
-/-!
-# Derivative decay along the normalised surface flow: window estimates
-
-Chapter 7, surface lemma U1, route (a), step a5.3 (lane U1E2), work file for the derivative
-decay D of `R̂ - 2` and for the Bernstein step of a5.2 (iii) (design D18,
-`docs/geometrization/handoffs/20261004-design-u1-a5-potential-gauge.md`).
-
-* `flow_heat_subsolution_window_le`: the weak maximum principle on a time window
-  `[t₁, t₂] ⊂ (0, T)` of a Ricci flow on a closed manifold: if `∂ₜu ≤ Δ_{g(t)} u + K` on
-  `(t₁, t₂)` and `u(t₁, ·) ≤ B`, then `u(t₂, ·) ≤ B + K (t₂ - t₁)`. It is the comparison principle
-  `scalar_weak_maximum_principle_ode_compare_subsolution_of_heat_pot` applied to
-  `u - K (t - t₁)`, after the time shift `isHeatPotSubsolutionOn_timeShift_flowG`.
-* `flow_linear_tower_decay`: the window step for a linear derivative tower (review 18 §2). If
-  nonnegative jointly smooth `u q` satisfy
-  `∂ₜ u_q ≤ Δ u_q + (-2 u_{q+1} + C_q Σ_{j ≤ q} u_j) / (2 (T* - t))` on `(t₀, T)` (`T ≤ T*`) and
-  `u_0 ≤ K (T* - t)^c` on `[t₀, T)`, then every `u_q ≤ K_q (T* - t)^c` there, with the same
-  exponent `c`. Away from `T*` (`t ≤ (T* + t₀)/2`) an exponentially weighted Gronwall bound from
-  the data at `t₀`; near `T*` the window `[t₁, t]` with `T* - t₁ = 2 (T* - t)` and
-  `F = (s - t₁)/(2 (T* - t)) u_{q+1} + (1 + C) u_q`. In normalised time these are windows of fixed
-  length.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Analysis.Parabolic
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open Filter Topology Set
 open scoped Manifold ContDiff
 
-namespace GC.Geometry
+namespace DifferentialGeometry.Geometry
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -474,4 +452,4 @@ theorem flow_linear_tower_decay [Nonempty M]
     · rw [le_antisymm hj hge]
       exact (hK' t ht x).trans (mul_le_mul_of_nonneg_right (le_max_right _ _) hpow)
 
-end GC.Geometry
+end DifferentialGeometry.Geometry

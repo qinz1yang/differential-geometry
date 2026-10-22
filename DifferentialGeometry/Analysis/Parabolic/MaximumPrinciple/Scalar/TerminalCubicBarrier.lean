@@ -1,16 +1,14 @@
 import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.Weak
 
-
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Filter Set
 open DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
 open scoped Manifold ContDiff Topology
-
 
 def localCubicBarrierRate (D ℓ ρ : ℝ) : ℝ :=
   (3 * D + 24 * ℓ) ^ 2 / (96 * ℓ * ρ ^ 2)
@@ -46,7 +44,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-
 
 theorem heatDrift_cubic_cutoff_lower_bound
     (G : MetricConnectionFamily (I := I) (M := M) ℝ)
@@ -152,7 +149,6 @@ private theorem exponential_cubic_parabolic
   rw [hh]
   ring
 
-
 theorem exponential_cubic_cutoff_subsolution
     (G : MetricConnectionFamily (I := I) (M := M) ℝ)
     {T t : ℝ} (hT : 0 < T) (ht : t ∈ Icc 0 T)
@@ -172,7 +168,6 @@ theorem exponential_cubic_cutoff_subsolution
       mul_le_mul_of_nonneg_left (by linarith)
         (mul_nonneg hε (Real.exp_pos _).le)
     _ = _ := by ring
-
 
 theorem exists_initial_cubic_barrier
     {f u : M → ℝ} (K : Set M) (hK : IsCompact K) (hne : K.Nonempty)
@@ -220,7 +215,6 @@ private def upperSupport_sub_subsolution
     exact huy.sub hvy
   · rw [parabolic_sub_local G T X U.time_diff hvt U.space_diff_nhds hvs U.grad_diff hvg]
     exact sub_nonneg.mpr (hvP.trans U.operator_nonneg)
-
 
 theorem local_cubic_barrier_lower_bound_before_terminal
     [I.Boundaryless]
@@ -304,7 +298,6 @@ theorem local_cubic_barrier_lower_bound_before_terminal
   · exact htrunc t ⟨lt_of_le_of_ne ht.1 (Ne.symm ht0), ht.2⟩ t
       (right_mem_Icc.mpr ht.1) x
 
-
 theorem local_cubic_barrier_positive_at_terminal
     [I.Boundaryless]
     (G : MetricConnectionFamily (I := I) (M := M) ℝ)
@@ -338,4 +331,4 @@ theorem local_cubic_barrier_positive_at_terminal
     exact hbefore t ⟨le_of_lt ht, htT⟩ x
   exact ⟨hbound, lt_of_lt_of_le (by positivity) hbound⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

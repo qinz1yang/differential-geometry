@@ -3,7 +3,7 @@ import DifferentialGeometry.Geometry.Metric.Approximation.StripChart
 
 set_option autoImplicit false
 open Set Metric
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 universe u v
 variable {X : Type u} [mX : MetricSpace X]
@@ -44,4 +44,4 @@ theorem isEdgePoint.exists_local_half_plane_model_rescale {p : X} {Δ b s r c : 
     rw [hid, abs_div, abs_of_pos hc]
     exact div_le_div_of_nonneg_right hh hc.le
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

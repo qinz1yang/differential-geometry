@@ -9,21 +9,6 @@ import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Geometry.Manifold.Instances.Sphere
 
-/-!
-# Consumers of corner rounding
-
-* `roundedSolidCylinder`: the solid cylinder `D² × [0,1] = {1 - ‖z‖² ≥ 0, t (1 - t) ≥ 0}` has two
-  corner circles; for `0 < ε ≤ 1/12` its regularized-minimum rounding is a compact smooth
-  3-manifold with boundary inside the cylinder, equal to it off the rim band, invariant under
-  rotations of the disk factor, with the complementary side also a smooth manifold with the same
-  boundary.
-* `roundedCircleCorner`: in `Circle × ℝ²` (the product chart of a circle bundle near a corner
-  circle) the PC corner homeomorphism maps `Circle × quadrant` onto the rounded piece and the
-  complementary side onto the rounded complementary side, preserving every circle coordinate.
-* `roundedMin_opposite_faces`: positive independence cannot be dropped — for opposite normals the
-  cornered set is nonempty and its rounding is empty.
--/
-
 set_option autoImplicit false
 
 open Set Metric
@@ -86,7 +71,6 @@ private theorem ends_nonneg_iff {t : ℝ} : 0 ≤ t * (1 - t) ↔ t ∈ Icc (0 :
   · rintro ⟨h0, h1⟩
     exact mul_nonneg h0 (by linarith only [h1])
 
-/-- **Consumer: the rounded solid cylinder.** -/
 theorem roundedSolidCylinder {ε : ℝ} (hε : 0 < ε) (hε' : ε ≤ 1 / 12) :
     {p : EuclideanSpace ℝ (Fin 2) × ℝ | 0 ≤ roundedMin ε (1 - ‖p.1‖ ^ 2) (p.2 * (1 - p.2))} ⊆
         closedBall (0 : EuclideanSpace ℝ (Fin 2)) 1 ×ˢ Icc (0 : ℝ) 1 ∧
@@ -202,10 +186,6 @@ theorem roundedSolidCylinder {ε : ℝ} (hε : 0 < ε) (hε' : ε ≤ 1 / 12) :
   · intro z z' hz t
     rw [hz]
 
-/-- **Consumer: corner of a circle bundle.**  In `Circle × ℝ²` the PC corner homeomorphism maps
-`Circle × quadrant` onto the rounded piece and the complementary side onto the rounded
-complementary side, keeps every circle coordinate, and is a local diffeomorphism off the corner
-circle. -/
 theorem roundedCircleCorner {ε : ℝ} (hε : 0 < ε) :
     ∃ Φ : (Circle × (ℝ × ℝ)) ≃ₜ (Circle × (ℝ × ℝ)),
       Φ '' {p | 0 ≤ p.2.1 ∧ 0 ≤ p.2.2} = {p | 0 ≤ roundedMin ε p.2.1 p.2.2} ∧
@@ -233,9 +213,6 @@ theorem roundedCircleCorner {ε : ℝ} (hε : 0 < ε) :
     rw [← hqp]
     exact hq.2
 
-/-- **Positive independence is necessary.**  With opposite normals the cornered set
-`{y ≥ 0, -y ≥ 0}` is the nonempty line `{y = 0}`, but its regularized-minimum rounding is empty for
-every `ε > 0`; no homeomorphism can relate them. -/
 theorem roundedMin_opposite_faces {ε : ℝ} (hε : 0 < ε) :
     {p : ℝ × ℝ | 0 ≤ p.2 ∧ 0 ≤ -p.2}.Nonempty ∧
       {p : ℝ × ℝ | 0 ≤ roundedMin ε p.2 (-p.2)} = ∅ := by

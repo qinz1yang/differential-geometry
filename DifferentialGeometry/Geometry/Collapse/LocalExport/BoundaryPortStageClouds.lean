@@ -22,24 +22,13 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryWholeSupportCo
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryReplacementStrictBCF2K
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortRawAlignment
 
-/-!
-# Boundary port (lane B-PORT-A): ActualStageClouds (circle-stage closure)
-
-GENERATED from `DifferentialGeometry/Geometry/Fibration/ActualStageClouds.lean` by
-`build-logs/scratch/B-PORT-A/gen_circle.py` (engine `portlib2.py`); do
-not edit by hand, re-run the script. Closed family → boundary family (`LocalPacketsOnB` /
-`LocalPacketsOnBF`, complete σ-compact carrier, regional `…On` families, ACTIVE edge `edgeB`); every
-ported declaration `x` ↦ `x_BAUGP` (namespaced `T.m` ↦ `TOn.m_BAUGP`). Substitution table and
-failure points: `build-logs/resume/state-B-PORT-A.md`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -66,23 +55,18 @@ variable (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s'
     V vs U₁ U₂ Ue₁ Ue₂)
   (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂)
 
-/-- The tag sets of the three stage targets: `Q₁ = H` (all tags), `Q₂`, `Q₃`. -/
 def gafStageTags_BAUGP : Fin 3 → Finset (CGPTag_BAUGP L Z) := ![Finset.univ, cgpQ2Tags_BAUGP L Z,
     cgpQ3Tags_BAUGP L Z]
 
-/-- The original cores `A_j` of the three stages (threshold `7`). -/
 def gafStageCore_BAUGP : Fin 3 → Set X := ![fc04Set_BAUGP L Z 7, fc27EdgeSet_BAUGP L 7,
     fc27SlimSet_BAUGP L 7]
 
-/-- The original enlargements `Ã_j` of the three stages (threshold `8`). -/
 def gafStageEnlargement_BAUGP : Fin 3 → Set X := ![fc04Set_BAUGP L Z 8, fc27EdgeSet_BAUGP L 8,
     fc27SlimSet_BAUGP L 8]
 
-/-- The actual stage cloud `S_j = π_j𝓔⁰(A_j)`. -/
 def gafCloud_BAUGP (st : Fin 3) : Set (BlockSpace (fun _ : CGPTag_BAUGP L Z => ℝ²)) :=
   cgpProjMap_BAUGP L Z (gafStageTags_BAUGP L Z st) '' gafStageCore_BAUGP L Z st
 
-/-- The actual enlarged stage cloud `S̃_j = π_j𝓔⁰(Ã_j)`. -/
 def gafCloudEnlarged_BAUGP (st : Fin 3) : Set (BlockSpace (fun _ : CGPTag_BAUGP L Z => ℝ²)) :=
   cgpProjMap_BAUGP L Z (gafStageTags_BAUGP L Z st) '' gafStageEnlargement_BAUGP L Z st
 
@@ -96,8 +80,6 @@ theorem gafCloud_subset_enlarged_BAUGP (hΔ : 0 ≤ Δ) (st : Fin 3) :
 
 end Defs
 
-/-- (MCb) at stage `st` for the selected radius `Σρ ∘ sel`, any selection of preimages over the
-enlarged stage cloud, any buffer `L' ≥ 0` with `L'Σ ≤ 1/5`. -/
 theorem gafCloud_mcb_GAF2_BAUGP
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
@@ -129,26 +111,22 @@ theorem gafCloud_mcb_GAF2_BAUGP
 
 variable {Lmax τ γ : ℝ}
 
-/-- The model metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricNSC_GAF2_BAUGP
     (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPackets`, as a named local instance. -/
 local instance instChartedNSC_GAF2_BAUGP
     (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricCSC_GAF2_BAUGP
     (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
-
 
 end DifferentialGeometry.Geometry.Collapse

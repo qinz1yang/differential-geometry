@@ -1,18 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollapsePacket
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalPacketsProducerIdx
 
-/-!
-# LC88: the boundary collapse packet T3 on the index-shifted boundary sequence (lane BDRY-IDX)
-
-The accepted T3 `lc88_boundary_collapse_packet_BDRY1` takes the boundary sequence at `δ_n` for ALL
-`n` and is vacuous (`δ_0 = 0`, no nearly cuspidal data at ratio `0`; lane FC39-BQ).
-`lc88_boundary_collapse_packet_BDRY1_IDX` is T3 with the sequence at `δ_{n+1}` (BBR03's sequence)
-and the export packet `P : BoundaryExportPacket … (δ_{n+1}) εB` of the member; proof = T3's, on
-T2 `eventually_nonempty_boundaryLocalPackets_BDRY1_IDX`, with `δ_{n+1} ≤ δ_n`
-(`boundaryCounterexampleRatio_succ_le_IDX`) for the ratio bounds and `δ_{n+1}·16n⁴ ≤ 1` for the
-per-member BSA04 / BCP04.a kernels at the real parameter `n`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -20,10 +8,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Analysis.Calculus
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -38,13 +26,6 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
   connectedSpace_interior_BDRY2
 
-/-- **T3 (frozen v2), the LC88 row, index-shifted (lane BDRY-IDX).** The accepted T3 with the
-boundary sequence at `δ_{n+1}` (BBR03's sequence) and the export packet at the member's ratio
-`δ_{n+1}`; everything else verbatim. T2's prefix with the export tolerance `εB` after `β₁`. On one
-tail: the export packet `P` with the supplied labels (`P.cusp = B n`), the data of T2, and the
-labelled product alternative OR (enlarged collars pairwise disjoint, retained pieces disjoint at
-distance `≥ 1`, and every ACTUAL zero ball `B_g(z, R_z)` of `F` disjoint from every FULL enlarged
-collar `B_i⁺ = e_i{z < 92}`, with the block-support disjointness as a corollary). -/
 theorem lc88_boundary_collapse_packet_BDRY1_IDX
     {σs : ℝ} (hσs : 0 < σs) (hσs1 : σs ≤ 1 / 100) (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) :
@@ -117,7 +98,7 @@ theorem lc88_boundary_collapse_packet_BDRY1_IDX
                 Subtype.val '' Metric.ball z (F.zero.zero z hz).radius =
                   riemannianBallOf (g n) z.val (F.zero.zero z hz).radius) ∧
               ((∃ (i j : Fin P.cusp.count), i ≠ j ∧
-                ∃ D : Diffeomorph (torusModel.prod (𝓡∂ 1)) (W n).model (Torus × Icc (0 : ℝ) 1)
+                ∃ D : Diffeomorph (torusModel.prod (𝓡∂ 1)) (W n).model (Topology.Torus × Icc (0 : ℝ) 1)
                   (W n).Carrier ∞,
                   (∀ p, D p ∈ P.cusp.component i ↔ p.2.1 = 0) ∧
                     ∀ p, D p ∈ P.cusp.component j ↔ p.2.1 = 1) ∨
@@ -184,7 +165,6 @@ theorem lc88_boundary_collapse_packet_BDRY1_IDX
     hzball, -⟩ := hn
   obtain ⟨P, hP⟩ := exists_boundaryExportPacket_cusp_eq_BDRY3 (B n) (hcoll n) (hder n)
     hK2 hδ6408 hεB hεB1 (A := A)
-  -- BCP04.a and the curvature scale at every point (the original scale `ρ < 2 r(w')`)
   have hbcp : ∀ p : (W n).Carrier, 0 < distanceToBoundary (W n) (g n) p →
       (n : ℝ) * (distanceToBoundary (W n) (g n) p).toReal /
           ((distanceToBoundary (W n) (g n) p).toReal + 3) <
@@ -204,7 +184,6 @@ theorem lc88_boundary_collapse_packet_BDRY1_IDX
       hn3 (boundaryCounterexampleRatio_succ_mul_le_IDX δ₀ n) p).1
     exact ofReal_mul_lt_of_scale_BDRY5 hst
       (firstVolumeScale_anti_of_le (g n) p (inv_pos.mpr hn0) hnw') (hlc p).2 hn0
-  -- the collar smallness for `P`
   have hcolP : ∀ (i : Fin P.cusp.count) (q : CuspHalfSpace), q.2.val 0 ≤ 96 →
       ρ ((P.cusp.collar i).toFun q) ≤ β 1 ^ 3 / 2000 := by
     rw [hP]
@@ -218,7 +197,6 @@ theorem lc88_boundary_collapse_packet_BDRY1_IDX
   let _ := F.instMetricN
   let _ := F.instChartedN
   let _ := F.instMetricC
-  -- every actual zero ball misses every full enlarged collar
   have hsep : ∀ z (hz : z ∈ F.zero.centres) (i : Fin P.cusp.count),
       Disjoint (riemannianBallOf (g n) z.val (F.zero.zero z hz).radius)
         ((P.cusp.collar i).toFun '' {q : CuspHalfSpace | q.2.val 0 < 92}) := by

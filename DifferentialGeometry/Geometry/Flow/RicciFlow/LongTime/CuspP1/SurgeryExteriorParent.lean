@@ -3,16 +3,12 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.StageTranspo
 
 set_option autoImplicit false
 
-/-!
-# CP1-D8 (G2b): across a regular crossing the exterior kernel can only grow (pre ⊆ post)
--/
-
 noncomputable section
 open Set Manifold DifferentialGeometry.Topology DifferentialGeometry.Topology.VanKampen
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology GC.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Topology
 open scoped Manifold ContDiff unitInterval
 
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u v
 
@@ -29,7 +25,6 @@ theorem kernel_le_exterior_of_regularCrossing_CPD8 {P Q : OrientedThreeStage.{u}
   classical
   let Etr := E.transition
   let T := Etr.trace.tubes
-  -- unfolding RegularCrossing
   have hcr : ∀ {p : P.Carrier} {q : Q.Carrier}, E.RegularCrossing p q →
       ∃ w : E.old, w.1.1 = p ∧ E.oldOutput w = q := by
     intro p q h
@@ -117,4 +112,4 @@ theorem kernel_le_exterior_of_regularCrossing_CPD8 {P Q : OrientedThreeStage.{u}
   rw [MonoidHom.mem_ker] at hg'
   rw [hg', map_one]
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

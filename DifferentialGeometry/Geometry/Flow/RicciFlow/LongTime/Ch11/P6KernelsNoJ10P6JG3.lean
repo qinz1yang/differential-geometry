@@ -1,23 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6ClosedHICondKappaP6CK
 
-/-!
-# J10GEN3 G1：closed-kappa kernel 的 anchor 去 J10（O-CH11-J10GEN3，后缀 `_P6JG3`）
-
-J10GEN2B 的四个 kernel 合同 `NotKKernel{,Dec}NoJ10_P6JB` / `FinalKernel{,Dec}NoJ10_P6JB` 只删 `hQR`；
-其内部（closed-cond κ-only `P6ClosedHICondKappaP6CK:233–366`）`Q < R` 的三处非 prefix 用途是**同一现象**：
-slab 导数阈值 `qcan = max (n+1) Q` 必须被 q_sel `Cg·R` 支配——anchor `hq2`（SLT 导数槽）、slice
-`hqRR`（`hsliceR_lateHI_core_P6S3:288–292` 单切片 `qcan ≤ Cg·R` + birth `qcan ≤ Cbirth·scale`）、
-hctrl `hqR'`（survival ODE；J10GEN2A `exists_hctrl_lateHI_noJ10_P6JA` 已换 ceiling 形）。本文件：
-* `hderSel_of_selection_sameSlab_Cg_P6JG3`（PROVED）：同 slab 时间导数 ⇐ hgood 时间分量 + `hdistW`；
-* `RetainedCoreHistory.hanchor0_lateW_noJ10_P6JG3`（PROVISIONAL[`hslabsSel`]）：anchor 孪生，无 `qcan`
-  / `hqR` / `hq2`；前 slab 导数槽 `hslabsSel` **= J10 残余**（导数阈值 `Q ≤ Cg·R` 的换皮，不算去 J10）；
-* `hslabsSel_of_global_P6JG3`（PROVED 接线）：ANCHOR5 口径的全局 `EventSlabsDerivative Ctime q` ⇒ 槽；
-* consumer `hanchor0_eventSlab_noJ10_P6JG3`（PROVISIONAL[`hslabsSel`]）：kernel 帧（`H := prefixAt`、
-  `G := event incoming`、`q := Cg·R`），hW / hgrad / hder / κ 侧全部由 kernel 自带前提付，只剩 `hslabsSel`。
-kernel 本身仍 BLOCKED（精确缺口表见 DELIVERIES 块与 state）。生成器 `build-logs/scratch/O-CH11-J10GEN3/gen1.py` /
-`gen1b.py`（从 tracked 文本 assert 替换）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -25,26 +7,24 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
 namespace RetainedCoreHistory
 
-/-- （`_P6JG3H`，`P6CondBridgeP6CD` private helper 逐字副本）首末 stage 指标相等时的单点 trace。 -/
 theorem exists_trace_of_stage_eq_P6JG3H (H : ObservedHistory.{u})
     {f l : Fin (H.eventCount + 1)} (h : f = l) (hle : f ≤ l) (x : (H.stage l).Carrier) :
     ∃ tr : BackwardPointTrace H f l hle x, HEq (tr.point f le_rfl hle) x := by
   subst h
   exact ⟨BackwardPointTrace.singleton H f x, HEq.rfl⟩
 
-/-- slab 内部时刻的 `activeStage`。 -/
 theorem activeStage_eq_of_mem_slab_P6JG3H (K : RetainedCoreHistory.{u})
     (j : Fin K.eventCount) (τ : Icc (0 : ℝ) K.toHistory.horizon)
     (h1 : K.time j.castSucc ≤ τ) (h2 : (τ : ℝ) < K.time j.succ) :
@@ -53,7 +33,6 @@ theorem activeStage_eq_of_mem_slab_P6JG3H (K : RetainedCoreHistory.{u})
     simpa only [ObservedHistory.stageDomain, Fin.lastCases_castSucc] using
       (show (τ : ℝ) ∈ Ico (K.time j.castSucc) (K.time j.succ) from ⟨h1, h2⟩))
 
-/-- 球成员 incoming → `stageMetric m`（`m = j.castSucc`）。 -/
 theorem mem_ball_of_incoming_P6JG3H (K : RetainedCoreHistory.{u}) (j : Fin K.eventCount)
     {m : Fin (K.eventCount + 1)} (hm : j.castSucc = m) (v r : ℝ)
     (z yG : (K.stage j.castSucc).Carrier) (x y : (K.stage m).Carrier) (hx : HEq x z)
@@ -66,7 +45,6 @@ theorem mem_ball_of_incoming_P6JG3H (K : RetainedCoreHistory.{u}) (j : Fin K.eve
   rw [ObservedHistory.stageMetric_castSucc_apply]
   exact h
 
-/-- 标量 `stageMetric m` ↔ incoming（`m = j.castSucc`）。 -/
 theorem scalar_of_incoming_P6JG3H (K : RetainedCoreHistory.{u}) (j : Fin K.eventCount)
     {m : Fin (K.eventCount + 1)} (hm : j.castSucc = m) (v : ℝ)
     (z : (K.stage j.castSucc).Carrier) (x : (K.stage m).Carrier) (hx : HEq x z) :
@@ -77,7 +55,6 @@ theorem scalar_of_incoming_P6JG3H (K : RetainedCoreHistory.{u}) (j : Fin K.event
   rw [ObservedHistory.stageMetric_castSucc_apply]
   rfl
 
-/-- witness `stageMetric m` → incoming（`m = j.castSucc`）。 -/
 theorem witness_of_stage_P6JG3H (K : RetainedCoreHistory.{u}) (j : Fin K.eventCount)
     {m : Fin (K.eventCount + 1)} (hm : j.castSucc = m) (v : ℝ) {ε C1 C2 : ℝ}
     (z : (K.stage j.castSucc).Carrier) (x : (K.stage m).Carrier) (hx : HEq x z)
@@ -90,7 +67,6 @@ theorem witness_of_stage_P6JG3H (K : RetainedCoreHistory.{u}) (j : Fin K.eventCo
   rw [ObservedHistory.stageMetric_castSucc_apply] at h
   exact h
 
-/-- （`_P6JG3H`）时间导数 `stageMetric m` → incoming（`m = j.castSucc`）。 -/
 theorem deriv_of_stage_P6JG3H (K : RetainedCoreHistory.{u}) (j : Fin K.eventCount)
     {m : Fin (K.eventCount + 1)} (hm : j.castSucc = m) (v : ℝ) {C : ℝ}
     (z : (K.stage j.castSucc).Carrier) (x : (K.stage m).Carrier) (hx : HEq x z)
@@ -107,10 +83,6 @@ end RetainedCoreHistory
 
 namespace ObservedHistory
 
-/-- **同 slab 时间导数 ⇐ selection + `hdistW`（`_P6JG3`，PROVED，阈值 `Cg·R`，无 J10）**：
-`hgrad_of_selection_sameSlab_Cg_P6CD` 的副本，取 hgood `HasSpatialCanonicalTimeControl` 的**时间分量**
-（`time (activeStage v) < v < horizon` 时 `|∂_t R| ≤ Ctime′ R²`）代替梯度分量；结论 = SLT 窗口 `hder` 槽
-（`q := Cg·R`、`G := event incoming`、`Ctime := Ctime′`）。证明其余逐字。 -/
 theorem hderSel_of_selection_sameSlab_Cg_P6JG3 {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
     {K : ℕ → RetainedCoreHistory.{u}}
     {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ} (hjt : ∀ n, (K n).time (j n).castSucc < t n)
@@ -225,13 +197,6 @@ theorem hderSel_of_selection_sameSlab_Cg_P6JG3 {eps C1' C2' : ℝ} {Ctime' : ℝ
 
 end ObservedHistory
 
-/-- **anchor 无 J10 孪生（`_P6JG3`，PROVISIONAL[`hslabsSel`]）**：`hanchor0_lateW_P6LT`
-（`P6TracedDepthHIP6LT.lean:76`）删 `qcan` / `hqcan` / `hslab` / `hderG` / `hqR` / `hq2`；SLT 阈值 = `q`
-（q_sel，实例 `Cg·R`），`hR` / `hRpos` 升 binder；SLT 的两个导数槽改由 q 阈值 binder 直接给：
-同 slab `hderSel`（**无 J10**，由 `hderSel_of_selection_sameSlab_Cg_P6JG3` ⇐ hgood 时间分量 + `hdistW` 付）与
-前 slab `hslabsSel`。**`hslabsSel` = J10 残余：slab 导数阈值 `Q ≤ Cg·R` 的换皮，不算去 J10**——first-exit
-producer（`hderivL_of_hgood_firstExit_P6JW` ⇐ hstopE ⇐ CXJD 端点球控制）以 anchor 球界为输入，对 anchor
-循环；诚实修复 = SLT 核坏点尺度局部化孪生（研究级，见 state-O-CH11-J10GEN3 REPAIR TARGET）。结论逐字。 -/
 theorem RetainedCoreHistory.hanchor0_lateW_noJ10_P6JG3
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi)
@@ -352,9 +317,6 @@ theorem RetainedCoreHistory.hanchor0_lateW_noJ10_P6JG3
   refine (hn z hz).trans (mul_le_mul_of_nonneg_right (le_max_left _ _) ?_)
   exact (hRpos n).le
 
-
-/-- **全局 q 阈值 slab 导数 ⇒ `hslabsSel` 槽（`_P6JG3`，PROVED 接线）**：ANCHOR5 口径的
-`EventSlabsDerivative Ctime (q n)`（全 prefix）蕴含本文件 anchor 的窗口 / 半径索引槽。**J10 残余**。 -/
 theorem hslabsSel_of_global_P6JG3 {Ctime : ℝ≥0} {s t q : ℕ → ℝ} {H : ℕ → RetainedCoreHistory.{u}}
     {G : ∀ n, ((H n).stage (Fin.last (H n).eventCount)).IncomingSlab
       ((H n).time (Fin.last (H n).eventCount)) (s n)}
@@ -379,12 +341,6 @@ theorem hslabsSel_of_global_P6JG3 {Ctime : ℝ≥0} {s t q : ℕ → ℝ} {H : �
 
 namespace ObservedHistory
 
-/-- **consumer：kernel 帧 anchor 无 J10（`_P6JG3`，PROVISIONAL[`hslabsSel`]）**：closed-kappa kernel
-（`P6ClosedHICondKappaP6CK:349–355`）的 anchor 调用去 J10——`H := prefixAt`、`G := event incoming`、
-`q := Cg·R`、`Cq := Cg`；hW ⇐ `hW_of_selection_Cg_P6M3`、hgrad ⇐ `hgrad_of_selection_sameSlab_Cg_P6CD`、
-同 slab hder ⇐ `hderSel_of_selection_sameSlab_Cg_P6JG3`、κ 侧 ⇐ `hvolK`，`R → ∞` ⇐ `hRlt`（kernel 自带，
-非 J10）。前提里没有 `Q` / `qcan` / `hslab` / `hderG`；唯一非 kernel 前提 = `hslabsSel`（**J10 残余**）。
-结论 = kernel 内 `hanchor0` 逐字形（喂 `exists_hctrl_lateHI_P6LT` / `exists_hctrl_lateHI_noJ10_P6JA`）。 -/
 theorem hanchor0_eventSlab_noJ10_P6JG3
     {ε C1' C2' : ℝ} {Ctime' : ℝ≥0} (hεcone : ε ≤ coneAccuracy) (hC20 : 0 ≤ C2')
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi)
@@ -539,4 +495,4 @@ theorem hanchor0_eventSlab_noJ10_P6JG3
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

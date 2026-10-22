@@ -1,15 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionCompatibleFlows
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Restriction
 
-/-!
-# Consumer of A12: the common-depth statement of the first design
-
-The first design stated A12 with one depth `τ` and one bound `K` for all radii.  It is the
-special case `τ k = τ`, `K k = K` of the errata form: all left ends `a k` equal `t - τ`, the flows
-are re-read on the common window `[t - τ, t]` (`SolutionOn.timeRestrict` keeps the metric family),
-and `max (a k) (a l) = t - τ`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -22,10 +13,9 @@ namespace FILL910
 universe u
 
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Tensor0SBundle
 
-/-- The common-depth A12 of the first design (interface text), from the errata form. -/
 theorem A12_compatible_common_flows_of_common_depth (H : ObservedHistory.{u})
     (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier) (ρ : ℕ → ℝ) {τ K : ℝ}
     (h : ∀ k, H.isTracedRegion t p (ρ k) τ K) :

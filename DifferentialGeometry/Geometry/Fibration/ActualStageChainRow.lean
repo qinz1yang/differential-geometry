@@ -7,31 +7,13 @@ import DifferentialGeometry.Geometry.Fibration.ActualStageNearApplications
 import DifferentialGeometry.Geometry.Fibration.ActualSlimGraphApprox
 import DifferentialGeometry.Geometry.Fibration.ActualEdgeGraph
 
-/-!
-# GAF02 CORE: the chain object is produced on the final family (`gaf02_chain_row_GAF8`)
-
-Blueprint `master207B.tex`, GAF02 (B:5797); draft 59 §3 (D59-4). The producer of `Gaf02Chain`:
-GAF01's shared moduli `θ, Ξ` at the jet order `Kj` and its CHOICE `c, Γ, Σ, e` (graph moduli
-`C = (C_TCP, C_EGP, C_SGP)`), FC27's three stage tests at `(Γ_j, Σ_j, e_j)` (first with the scale
-clause, edge, slim; all with (PP)) and, per stage, CFS15's native stage output
-`Cfs15StageOutput` (`cfs15StageOutput_of_modulusAtV2_C15`, one kernel call, weight constant
-`c_w`) on the stage cloud with the test's plane in its plane slot. Ordered quantifiers: the moduli
-and the choice first, the tests' thresholds next, then every packet of the final family with the
-tests' hypotheses (verbatim union) and every selection of original preimages.
-
-* `sgpGraphBound_pos_GAF8`: `0 < C_SGP`.
-* `gaf02_chain_row_GAF8 Kj`: the producer, `∃ C : Gaf02Chain …, C.sel = sel`.
-* `gaf02_core_of_chain_GAF8` (consumer): the present GAF02 CORE conjunct form, read off `C.core`:
-  `E` smooth, `‖E − 𝓔⁰‖ < c₃ρ`, the derivative budget, (AM0) on `[𝓔⁰ p, E p]`, `s = ℓ_ρ(E) > 0`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -42,7 +24,6 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-/-- The model metrics of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instMetricNC14_GAF8r {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -52,7 +33,6 @@ local instance instMetricNC14_GAF8r {X : Type} [MetricSpace X] [ChartedSpace E3 
       V vs ζ Λz) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instChartedNC14_GAF8r {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -62,7 +42,6 @@ local instance instChartedNC14_GAF8r {X : Type} [MetricSpace X] [ChartedSpace E3
       V vs ζ Λz) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instMetricCC14_GAF8r {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -72,7 +51,6 @@ local instance instMetricCC14_GAF8r {X : Type} [MetricSpace X] [ChartedSpace E3 
       V vs ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- The slim graph modulus is positive. -/
 theorem sgpGraphBound_pos_GAF8 : 0 < sgpGraphBound := by
   have h1 : 0 < max sgpProfileBound zeroProfileBound + 1 := by
     linarith [le_max_left sgpProfileBound zeroProfileBound, sgpProfileBound_spec.1]
@@ -80,14 +58,6 @@ theorem sgpGraphBound_pos_GAF8 : 0 < sgpGraphBound := by
   rw [sgpGraphBound]
   exact mul_pos (mul_pos (by norm_num) h2) h1
 
-/-- **CFS15's native stage output on the actual stage clouds** (D59-3 at the GAF01 moduli): for a
-stage `st`, `0 < Γ` with CFS15's modulus at `(k_st, Kj, 5/3, Ξ, Γ)` and the interior condition,
-there
-is a weight constant `c_w ≥ 0` such that on every packet of the final family (CFS14's inputs), for
-every selection of original preimages over `S̃_st`, `0 < Σ` with `128Ξ(Γ)⁻¹Σ ≤ 1/5` and planes of
-the
-stage dimension passing the (CS) test at quality `Γ` and radius `Σρ ∘ sel`, there is a
-`Cfs15StageOutput` on `S_st ⊆ S̃_st` with radius `Σρ ∘ sel` and these planes in its plane slot. -/
 theorem gafStage_output_GAF8 {Kj : ℕ} {Ξ : ℝ → ℝ} {Γ : ℝ} (st : Fin 3) (hΓ : 0 < Γ)
     (hat : Cfs15ModulusAtV2 (gafStageDim st) Kj (5 / 3) Ξ Γ)
     (hint : Γ * ((80 * (5 / 3) + 31) * (Ξ Γ)⁻¹ + 2) < 1) :
@@ -134,12 +104,6 @@ theorem gafStage_output_GAF8 {Kj : ℕ} {Ξ : ℝ → ℝ} {Γ : ℝ} (st : Fin 
         hdim _ _ hR.1
     hR.2.1 hR.2.2 hin.2.2.2 hcloud
 
-/-- **GAF01's moduli and CHOICE in the chain's form**: GAF01's shared moduli `θ, Ξ` at jet order
-`Kj` and a CHOICE `c, Γ, Σ, e` (graph moduli `C_TCP, C_EGP, C_SGP`, `c₃ < c_adj`) with the stage
-tests' parameter ranges (`Γ_j < 1`, `Σ_j < Γ_j/200`, `Σ_j < Γ_j³/(100C_j)`,
-`e_j < min(1/100, Γ_jΣ_j/100,
-Σ_j/1000)`), CFS15's modulus and interior condition at `Γ_j`, and the kernel's numbers
-(`128Ξ⁻¹Σ ≤ 1/5`, `(5/3)ΞΣ < c₁`, the derivative budgets, `c_j ≤ 4κ/5`, `c_j ≤ 3Σ_{j+1}/10`, …). -/
 theorem gaf02_chain_choice_GAF8 (Kj : ℕ) {cadj : ℝ} (hcadj : 0 < cadj) :
     ∃ (θ : Fin 3 → ℝ) (Ξ : Fin 3 → ℝ → ℝ) (c Γ S eg : Fin 3 → ℝ),
       (∀ j, 0 < θ j ∧ 0 < Γ j ∧ Γ j < θ j ∧ Γ j < 1 ∧ 0 < Ξ j (Γ j) ∧
@@ -262,15 +226,6 @@ theorem gaf02_chain_choice_GAF8 (Kj : ℕ) {cadj : ℝ} (hcadj : 0 < cadj) :
       heΓ,
     heS, hcj⟩
 
-/-- **GAF02 CORE: the chain object on the final family** (draft 59 §3, D59-4; ordered quantifiers).
-GAF01's shared moduli `θ, Ξ` (jet order `Kj`) and its CHOICE `c, Γ, Σ, e` with the graph moduli
-`(C_TCP, C_EGP, C_SGP)` and `c₃ < c_adj`; the weight constants `c_w` of the stage outputs; FC27's
-first-test thresholds `σ, η₂, γ₀ ≤ 1, ηc, θt`; for every `Δ ≥ 1200` the first test's `η₁`, the edge
-test's `L_c, η₀` and the slim test's `θs, L_c', η₀'`; then for every packet of the final family
-`LocalChartPacketsC14` with the three tests' hypotheses (verbatim union, with `β₂ = β 2`) and
-`0 ≤ εr` (the zero-model ratio range of CFS31's kernel), and every selection `sel` of original
-preimages over the enlarged stage clouds, there is a chain `C` with these selections: its planes
-are the tests' planes, its slots are CFS15 stage outputs, its `E` is `Ψ₃ ∘ Ψ₂ ∘ Ψ₁ ∘ 𝓔⁰`. -/
 theorem gaf02_chain_row_GAF8 (Kj : ℕ) {ν β₂ cadj : ℝ} (hν : 0 < ν) (hν1 : ν < 1) (hβ₂ : 0 < β₂)
     (hβ₂1 : β₂ < 1 / 1000000) (hcadj : 0 < cadj) :
     ∃ (θ : Fin 3 → ℝ) (Ξ : Fin 3 → ℝ → ℝ) (c Γ S eg cw : Fin 3 → ℝ),
@@ -506,10 +461,6 @@ theorem gaf02_chain_row_GAF8 (Kj : ℕ) {ν β₂ cadj : ℝ} (hν : 0 < ν) (h�
   } : Gaf02Chain P.toLocalChartPackets Kj
       (fun j => Ξ j (Γ j)) Γ S eg c ![cw₀, cw₁, cw₂]), rfl⟩
 
-/-- **Consumer: the GAF02 CORE conjunct form read off the chain object** (D59-4: the present
-conjunct theorem is `C.core`'s forgetful consequence): for a chain on the final family, `E` is
-smooth, `‖E − 𝓔⁰‖ < c₃ρ`, the derivative error has a budget `H < c₃`, (AM0) holds on
-`[𝓔⁰ p, E p]`, and the scale `s = ℓ_ρ(E) = ℓ_ρ(g₁)` is positive. -/
 theorem gaf02_core_of_chain_GAF8 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}

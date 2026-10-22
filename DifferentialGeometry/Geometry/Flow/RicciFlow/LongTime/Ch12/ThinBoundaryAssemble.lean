@@ -5,38 +5,25 @@ import DifferentialGeometry.Geometry.Collapse.Inhabitants.SmallBoundaryGeometry
 import DifferentialGeometry.Geometry.Collapse.Inhabitants.DoubleCuspBoundaryInst
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.ShortGeodesicScale
 
-/-!
-# CH12 C4: assembling `NearlyCuspidalBoundary` from cusp collars
-
-* `CuspEmbedding.ofSlice_C4`: a cusp collar whose `boundary_preimage` field is *derived*
-  (invariance of domain, `boundary_preimage_C4`) from `X ⊆ ∂W`.
-* `NearlyCuspidalBoundary.ofCollars_C4`: `n > 0` disjoint collars covering `∂W`, with torus
-  diameters `≤ D`, give a `NearlyCuspidalBoundary W g K (max δ (√(1+δ) D))`.
-* `deepTorus_edist_C4`: the torus of the cusp at depth `S` (`deepCusp_CPA H S`) has diameter
-  `≤ e^{-S/2} D₀`.
-* Inhabitants: the actual double cusp.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
-  DifferentialGeometry.Geometry.Collapse GC.Endpoint GC.Seifert GC.GraphManifold
+  DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- A cusp collar, with `boundary_preimage` derived from `X ⊆ ∂W`. -/
 def CuspEmbedding.ofSlice_C4 {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {δ : ℝ} {X : Set W.Carrier}
     (cusp : HyperbolicCusp) (toFun : CuspHalfSpace → W.Carrier)
     (contMDiffOn : ContMDiffOn halfCollarModel W.model (K + 1) toFun cuspDomain)
     (isEmbedding : _root_.Topology.IsEmbedding (fun p : cuspDomain => toFun p))
     (immersion : ∀ p ∈ cuspDomain, Function.Injective (mfderiv halfCollarModel W.model toFun p))
-    (boundary_image : Set.range (fun t : Torus => toFun (t, halfZero)) = X)
+    (boundary_image : Set.range (fun t : Topology.Torus => toFun (t, halfZero)) = X)
     (hX : X ⊆ W.model.boundary W.Carrier)
     (metric_error : cuspMetricErrorBound g K δ cusp toFun) :
     CuspEmbedding W g K δ X where
@@ -52,15 +39,13 @@ def CuspEmbedding.ofSlice_C4 {W : CompactCarrier.{u}}
     (fun t => hX (boundary_image ▸ ⟨t, rfl⟩)) hp
   metric_error := metric_error
 
-/-- **Assembler.** `n > 0` pairwise disjoint cusp collars covering `∂W` whose reference tori have
-diameter `≤ D` form a nearly cuspidal boundary of size `max δ (√(1+δ) D)`. -/
 def NearlyCuspidalBoundary.ofCollars_C4 {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {δ : ℝ}
     (n : ℕ) (hn : 0 < n) (X : Fin n → Set W.Carrier)
     (e : ∀ i, CuspEmbedding W g K δ (X i))
     (hdisj : Pairwise (fun i j => Disjoint (X i) (X j)))
     (hcover : ⋃ i, X i = W.model.boundary W.Carrier)
-    (D : ℝ) (hD : 0 ≤ D) (hbound : ∀ i (x y : Torus),
+    (D : ℝ) (hD : 0 ≤ D) (hbound : ∀ i (x y : Topology.Torus),
       riemannianEDistOf (e i).cusp.torusMetric x y ≤ ENNReal.ofReal D) :
     NearlyCuspidalBoundary W g K (max δ (Real.sqrt (1 + δ) * D)) where
   count := n
@@ -69,13 +54,13 @@ def NearlyCuspidalBoundary.ofCollars_C4 {W : CompactCarrier.{u}}
   connected := fun i => by
     rw [← (e i).boundary_image]
     exact isConnected_range (by
-      have hc : Continuous (fun t : Torus => ((t, halfZero) : CuspHalfSpace)) :=
+      have hc : Continuous (fun t : Topology.Torus => ((t, halfZero) : CuspHalfSpace)) :=
         continuous_id.prodMk continuous_const
       exact ((e i).contMDiffOn.continuousOn.comp_continuous hc
         (fun t => by change (0 : ℝ) < 100; norm_num)))
   closed := fun i => by
     rw [← (e i).boundary_image]
-    have hc : Continuous (fun t : Torus => ((t, halfZero) : CuspHalfSpace)) :=
+    have hc : Continuous (fun t : Topology.Torus => ((t, halfZero) : CuspHalfSpace)) :=
       continuous_id.prodMk continuous_const
     exact (isCompact_range ((e i).contMDiffOn.continuousOn.comp_continuous hc
       (fun t => by change (0 : ℝ) < 100; norm_num))).isClosed
@@ -85,7 +70,7 @@ def NearlyCuspidalBoundary.ofCollars_C4 {W : CompactCarrier.{u}}
     rw [← (e i).boundary_image] at hx hy
     obtain ⟨t, rfl⟩ := hx
     obtain ⟨t', rfl⟩ := hy
-    have hp (v : Torus) : ((v, halfZero) : CuspHalfSpace) ∈ cuspDomain := by
+    have hp (v : Topology.Torus) : ((v, halfZero) : CuspHalfSpace) ∈ cuspDomain := by
       change (0 : ℝ) < 100; norm_num
     have hu := (e i).riemannianEDistOf_le_flat (hp t) (hp t')
     refine hu.trans (ENNReal.ofReal_le_ofReal ?_)
@@ -105,11 +90,9 @@ def NearlyCuspidalBoundary.ofCollars_C4 {W : CompactCarrier.{u}}
     exact mul_le_mul_of_nonneg_left hdD (Real.sqrt_nonneg _)
   collar := fun i => (e i).weaken (le_max_left _ _)
 
-/-- **Depth scaling of the torus diameter.** The reference torus of the depth-`S` cusp has
-diameter `≤ e^{-S/2} D₀`. -/
 theorem deepTorus_edist_C4 (H : HyperbolicCusp) (S D₀ : ℝ)
-    (h : ∀ x y : Torus, riemannianEDistOf H.torusMetric x y ≤ ENNReal.ofReal D₀) (x y : Torus) :
-    riemannianEDistOf (GC.LongTime.CuspP1.deepCusp_CPA H S).torusMetric x y ≤
+    (h : ∀ x y : Topology.Torus, riemannianEDistOf H.torusMetric x y ≤ ENNReal.ofReal D₀) (x y : Topology.Torus) :
+    riemannianEDistOf (DifferentialGeometry.RicciFlow.LongTime.deepCusp_CPA H S).torusMetric x y ≤
       ENNReal.ofReal (Real.exp (-S / 2) * D₀) := by
   change riemannianEDistOf (scaleMetric (Real.exp (-S)) (Real.exp_pos _) H.torusMetric) x y ≤ _
   rw [edistOf_scale, ← Real.exp_half, ENNReal.ofReal_mul (Real.exp_pos _).le]
@@ -117,8 +100,6 @@ theorem deepTorus_edist_C4 (H : HyperbolicCusp) (S D₀ : ℝ)
 
 section Inhabitant
 
-/-- Inhabitant of `ofSlice_C4`: the actual double cusp collars, with `boundary_preimage`
-re-derived by invariance of domain rather than by the concrete computation. -/
 def doubleCuspEmbeddingOfSlice_C4 (a : ℝ) (ha : 0 < a) (K : ℕ) (i : Fin 2) :
     CuspEmbedding annulusCircleCarrier.{u} (doubleCuspMetric.{u} a ha) K 0
       (doubleCuspBoundary.{u} i) :=
@@ -129,9 +110,8 @@ def doubleCuspEmbeddingOfSlice_C4 (a : ℝ) (ha : 0 < a) (K : ℕ) (i : Fin 2) :
     (fun _ hx => doubleCuspBoundary_cover.{u} ▸ mem_iUnion.mpr ⟨i, hx⟩)
     (doubleCuspEmbedding.{u} a ha K i).metric_error
 
-/-- Inhabitant of `ofCollars_C4`: a two-component nearly cuspidal boundary. -/
 def doubleCuspNCB_C4 (a : ℝ) (ha : 0 < a) (K : ℕ) (D : ℝ) (hD : 0 ≤ D)
-    (hbound : ∀ x y : Torus, riemannianEDistOf standardCuspTorusMetric x y ≤ ENNReal.ofReal D) :
+    (hbound : ∀ x y : Topology.Torus, riemannianEDistOf standardCuspTorusMetric x y ≤ ENNReal.ofReal D) :
     NearlyCuspidalBoundary annulusCircleCarrier.{u} (doubleCuspMetric.{u} a ha) K
       (max 0 (Real.sqrt (1 + 0) * (a * D))) :=
   NearlyCuspidalBoundary.ofCollars_C4 2 (by norm_num) doubleCuspBoundary.{u}
@@ -143,10 +123,9 @@ def doubleCuspNCB_C4 (a : ℝ) (ha : 0 < a) (K : ℕ) (D : ℝ) (hD : 0 ≤ D)
       exact mul_le_mul' le_rfl (hbound x y))
 
 theorem doubleCuspNCB_C4_count (a : ℝ) (ha : 0 < a) (K : ℕ) (D : ℝ) (hD : 0 ≤ D)
-    (hbound : ∀ x y : Torus, riemannianEDistOf standardCuspTorusMetric x y ≤ ENNReal.ofReal D) :
+    (hbound : ∀ x y : Topology.Torus, riemannianEDistOf standardCuspTorusMetric x y ≤ ENNReal.ofReal D) :
     (doubleCuspNCB_C4.{u} a ha K D hD hbound).count = 2 := rfl
 
-/-- Unconditional non-trivial inhabitant of the thin boundary alternative. -/
 theorem exists_doubleCuspNCB_C4 (K : ℕ) {δ : ℝ} (hδ : 0 < δ) :
     ∃ (a : ℝ) (ha : 0 < a) (B : NearlyCuspidalBoundary annulusCircleCarrier.{u}
         (doubleCuspMetric.{u} a ha) K δ), B.count = 2 := by
@@ -158,4 +137,4 @@ theorem exists_doubleCuspNCB_C4 (K : ℕ) {δ : ℝ} (hδ : 0 < δ) :
 
 end Inhabitant
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

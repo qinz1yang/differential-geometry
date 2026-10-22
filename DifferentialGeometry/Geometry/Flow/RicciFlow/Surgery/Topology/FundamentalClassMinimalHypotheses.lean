@@ -9,7 +9,7 @@ noncomputable section
 open CategoryTheory CategoryTheory.Limits AlgebraicTopology Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.Topology
 
@@ -115,9 +115,9 @@ theorem bijective_zsmul_choose_of_euclideanStandardSimplexClassGenerator
   bijective_zsmul_choose_of_injective_absoluteToRelative o x h
     (localOrientationClass_generator_of_euclideanStandardSimplexClassGenerator hgen o x) hinj
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.Topology
 
@@ -140,12 +140,12 @@ theorem integralRelativeConnecting_two_compl_origin_threeSpace_ne_zero :
     ((absoluteToRelative_surjective_iff_integralRelativeConnecting_eq_zero
       (M := ThreeSpace) (0 : ThreeSpace)).mpr h0)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open Lean in
 run_cmd do
   let allowed : List Name := [``propext, ``Classical.choice, ``Quot.sound]
-  let ns : Name := `DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+  let ns : Name := `DifferentialGeometry.RicciFlow.Surgery.Topology
   let decls : List Name :=
     [`euclideanStandardSimplexClassGenerator,
       `euclideanStandardSimplexClassGenerator_iff_exists_boundaryFunctional,

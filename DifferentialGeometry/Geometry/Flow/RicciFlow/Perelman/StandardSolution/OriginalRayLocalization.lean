@@ -12,10 +12,10 @@ open Set Bundle Manifold MeasureTheory DifferentialGeometry
 open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Perelman
 open scoped ContDiff Manifold Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 def originalRayLocalizationEpsilon (n : ℕ) : ℝ :=
   min (originalRaySpeedEpsilon n) (1 / (8 * (1 + (n : ℝ) ^ 2)))
@@ -321,6 +321,6 @@ theorem lRegCurve_mem_terminal_third_ball_of_fixed_rm
 
 end OriginalInjectivity
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end

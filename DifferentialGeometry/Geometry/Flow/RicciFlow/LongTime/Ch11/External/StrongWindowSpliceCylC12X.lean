@@ -3,21 +3,6 @@ import DifferentialGeometry.Geometry.Metric.Convergence.Metric.Parameter
 import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.ReferenceChange
 import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.MetricFamilySmoothOn
 
-/-!
-# Cylinder family: continuity, shift and reference change (C12X, O-C12X-S16H G4c)
-
-`cylFam_C12X σ = 2 (1 - σ) round + dz²` (the shrinking cylinder of `SS/ShrinkingCylinder`) and
-its axial rescaling `cyl2_C12X σ c = 2 (1 - σ) round + c dz²`.  Frame changes in the far-early
-branch of `hwin` send the cylinder comparison of an input to a time-shifted, axially rescaled
-cylinder used as its own reference (the axial factor absorbs the pre/post normalization
-mismatch `c = (q r²)^{±1}`).  This file provides the uniform estimates for that family:
-
-* `cyl2_inner_C12X`, `cyl2_one_C12X`, `cyl2_chartGram_eq_C12X`.
-* `cyl2_metricDerivNorm_continuousOn_C12X`: joint continuity in all parameters.
-* `exists_cyl2_shift_small_C12X`, `exists_cyl2_reference_bound_C12X`: uniform smallness of a
-  parameter change and uniform reference change on the parameter box `[-2, 1/2] × [1/2, 2]`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -25,11 +10,11 @@ noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology BigOperators
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Operator
 
 private local instance s16h_sphereDim2 :
@@ -40,20 +25,17 @@ private local instance s16h_bufferSigma2 (ε : ℝ) : SigmaCompactSpace (spatial
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen SpatialNeckCylinderModel
       (spatialNeckBuffer ε).isOpen)
 
-/-- The shrinking cylinder `2 (1 - σ) round + dz²` on the spatial neck cylinder. -/
 def cylFam_C12X (σ : ℝ) : SmoothRiemannianMetric SpatialNeckCylinderModel SpatialNeckCylinder :=
-  _root_.DifferentialGeometry.PDE.RicciFlow.shrinkingCylinderMetric
+  _root_.DifferentialGeometry.RicciFlow.shrinkingCylinderMetric
     (E := EuclideanSpace ℝ (Fin 3)) σ
 
-/-- Inner product of the cylinder family. -/
 theorem cylFam_inner_C12X {σ : ℝ} (hσ : σ < 1) (x : SpatialNeckCylinder)
     (v w : TangentSpace SpatialNeckCylinderModel x) :
     (cylFam_C12X σ).inner x v w =
       2 * (1 - σ) * (roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)).inner x.1 v.1 w.1 +
         v.2 * w.2 :=
-  _root_.DifferentialGeometry.PDE.RicciFlow.shrinkingCylinderMetric_inner hσ x v w
+  _root_.DifferentialGeometry.RicciFlow.shrinkingCylinderMetric_inner hσ x v w
 
-/-- On the neck buffer the background is the restricted cylinder. -/
 theorem strongNeckBackgroundMetric_eq_cylFam_C12X (ε s : ℝ) (hs : s ≤ 0) :
     strongNeckBackgroundMetric ε s = (cylFam_C12X s).restrictOpen (spatialNeckBuffer ε) := by
   apply SmoothRiemannianMetric.ext_inner
@@ -64,13 +46,12 @@ theorem strongNeckBackgroundMetric_eq_cylFam_C12X (ε s : ℝ) (hs : s ≤ 0) :
   exact (scalarOneShrinkingCylinderMetric_inner s hs1 x.val.1 x.val.2 v.1 w.1 v.2 w.2).trans
     (cylFam_inner_C12X hs1 x.val v w).symm
 
-/-- Joint chart smoothness of the cylinder family. -/
 theorem cylFam_chartGram_contDiffOn_C12X (x : SpatialNeckCylinder)
     (i j : Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin 2) × ℝ))) :
     ContDiffOn ℝ ∞
       (fun q : ℝ × (EuclideanSpace ℝ (Fin 2) × ℝ) => chartGramOnE (cylFam_C12X q.1) x i j q.2)
       (Ioo (-3 : ℝ) 1 ×ˢ interior (extChartAt SpatialNeckCylinderModel x).target) := by
-  have hS := _root_.DifferentialGeometry.PDE.RicciFlow.shrinkingCylinderMetric_isSolutionOn_interval
+  have hS := _root_.DifferentialGeometry.RicciFlow.shrinkingCylinderMetric_isSolutionOn_interval
     (E := EuclideanSpace ℝ (Fin 3)) (show (-3 : ℝ) < 1 by norm_num) le_rfl
   exact hS.smoothMetric.chartGramOnE_contDiffOn (J := Ioo (-3) 1) (fun _ ht => ht) x i j
 
@@ -85,13 +66,11 @@ private theorem s16h_posPart_pos (a : ℝ) : 0 < s16h_posPart a := by
 private theorem s16h_posPart_of_pos {a : ℝ} (h : 0 < a) : s16h_posPart a = a := by
   simp [s16h_posPart, h]
 
-/-- The axially rescaled shrinking cylinder `2 (1 - σ) round + c dz²`. -/
 def cyl2_C12X (σ c : ℝ) : SmoothRiemannianMetric SpatialNeckCylinderModel SpatialNeckCylinder :=
   (scaleMetric (s16h_posPart (2 * (1 - σ))) (s16h_posPart_pos _)
     (roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2))).prod
     (scaleMetric (s16h_posPart c) (s16h_posPart_pos _) (euclideanMetric (E := ℝ)))
 
-/-- Inner product of the two-parameter family. -/
 theorem cyl2_inner_C12X {σ c : ℝ} (hσ : σ < 1) (hc : 0 < c) (x : SpatialNeckCylinder)
     (v w : TangentSpace SpatialNeckCylinderModel x) :
     (cyl2_C12X σ c).inner x v w =
@@ -104,15 +83,12 @@ theorem cyl2_inner_C12X {σ c : ℝ} (hσ : σ < 1) (hc : 0 < c) (x : SpatialNec
   rw [RCLike.inner_apply, conj_trivial]
   ring
 
-/-- `c = 1` is the cylinder family. -/
 theorem cyl2_one_C12X {σ : ℝ} (hσ : σ < 1) : cyl2_C12X σ 1 = cylFam_C12X σ := by
   apply SmoothRiemannianMetric.ext_inner
   intro x v w
   rw [cyl2_inner_C12X hσ one_pos, cylFam_inner_C12X hσ]
   ring
 
-/-- Chart Gram entries of the two-parameter family are a linear combination of two members of
-the cylinder family. -/
 theorem cyl2_chartGram_eq_C12X {σ c : ℝ} (hσ : σ < 1) (hc : 0 < c) (x : SpatialNeckCylinder)
     (i j : Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin 2) × ℝ)))
     (z : EuclideanSpace ℝ (Fin 2) × ℝ) :
@@ -123,7 +99,6 @@ theorem cyl2_chartGram_eq_C12X {σ c : ℝ} (hσ : σ < 1) (hc : 0 < c) (x : Spa
   rw [cyl2_inner_C12X hσ hc, cylFam_inner_C12X (by norm_num), cylFam_inner_C12X (by norm_num)]
   ring
 
-/-- Joint chart smoothness of the two-parameter family. -/
 theorem cyl2_chartGram_contDiffOn_C12X (x : SpatialNeckCylinder)
     (i j : Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin 2) × ℝ))) :
     ContDiffOn ℝ ∞ (fun q : (ℝ × ℝ) × (EuclideanSpace ℝ (Fin 2) × ℝ) =>
@@ -146,7 +121,6 @@ theorem cyl2_chartGram_contDiffOn_C12X (x : SpatialNeckCylinder)
   rintro ⟨⟨σ, c⟩, z⟩ ⟨⟨hσ, hc⟩, -⟩
   exact cyl2_chartGram_eq_C12X hσ.2 hc x i j z
 
-/-- Joint continuity of the two-parameter family's derivative norms. -/
 theorem cyl2_metricDerivNorm_continuousOn_C12X (r : ℕ) :
     ContinuousOn (fun q : ((ℝ × ℝ) × (ℝ × ℝ) × (ℝ × ℝ)) × SpatialNeckCylinder =>
       metricDerivNorm r (cyl2_C12X q.1.1.1 q.1.1.2) (cyl2_C12X q.1.2.1.1 q.1.2.1.2)
@@ -194,7 +168,6 @@ theorem cyl2_metricDerivNorm_continuousOn_C12X (r : ℕ) :
     (fun q : (ℝ × ℝ) × (ℝ × ℝ) × (ℝ × ℝ) => cyl2_C12X q.1.1 q.1.2)
     (fun q => cyl2_C12X q.2.1.1 q.2.1.2) (fun q => cyl2_C12X q.2.2.1 q.2.2.2) hlocal r
 
-/-- The compact parameter box `[-2, 1/2] × [1/2, 2]`. -/
 def cylBox_C12X : Set (ℝ × ℝ) := Icc (-2 : ℝ) (1 / 2) ×ˢ Icc (1 / 2 : ℝ) 2
 
 private theorem s16h_box_sub {a : ℝ × ℝ} (ha : a ∈ cylBox_C12X) :
@@ -203,7 +176,6 @@ private theorem s16h_box_sub {a : ℝ × ℝ} (ha : a ∈ cylBox_C12X) :
     change (0 : ℝ) < a.2
     linarith [ha.2.1]⟩
 
-/-- Uniform smallness of a parameter change of the two-parameter family on compact sets. -/
 theorem exists_cyl2_shift_small_C12X (r : ℕ) {K : Set SpatialNeckCylinder} (hK : IsCompact K)
     {δ : ℝ} (hδ : 0 < δ) :
     ∃ η : ℝ, 0 < η ∧ ∀ a b c : ℝ × ℝ, a ∈ cylBox_C12X → b ∈ cylBox_C12X → c ∈ cylBox_C12X →
@@ -257,9 +229,6 @@ private theorem s16h_box_weighted_le {a b : ℝ × ℝ}
       add_le_add (mul_le_mul_of_nonneg_right h1 hR) (mul_le_mul_of_nonneg_right h2 hZ)
     _ = 6 * (2 * (1 - b.1) * R + b.2 * Z) := by ring
 
-/-- **Uniform reference change** within the two-parameter family on the neck buffer: for
-parameters `a, b` in the box, the reference `cyl2 a` can be replaced by `cyl2 b` with a uniform
-constant. -/
 theorem exists_cyl2_reference_bound_C12X (ε : ℝ) (p : ℕ) :
     ∃ D : ℝ, 0 ≤ D ∧ ∀ a ∈ cylBox_C12X, ∀ b ∈ cylBox_C12X,
       ∀ A B : SmoothRiemannianMetric SpatialNeckCylinderModel (spatialNeckBuffer ε),
@@ -352,4 +321,4 @@ theorem exists_cyl2_reference_bound_C12X (ε : ℝ) (p : ℕ) :
               (Finset.mem_range.mpr (by omega)))
   exact hbound univ isOpen_univ _ _ heq hbB A B r hr x (mem_univ x)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

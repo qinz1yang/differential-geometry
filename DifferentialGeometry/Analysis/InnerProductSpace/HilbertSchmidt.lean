@@ -106,7 +106,6 @@ theorem hilbertSchmidtInner_congr (eU : U ≃ₗᵢ[ℝ] U') (eV : V →ₗᵢ[�
 
 end ContinuousLinearMap
 
-
 namespace ContinuousLinearMap
 
 variable {U V : Type*} [NormedAddCommGroup U] [InnerProductSpace ℝ U]
@@ -136,7 +135,6 @@ theorem hilbertSchmidtInner_comp_right (A C : U →L[ℝ] V) (K : U →L[ℝ] U)
   intro j _
   rw [K.adjoint_inner_right]
   rw [real_inner_comm (K (b j)) (b i)]
-
 
 theorem hilbertSchmidtInner_comp_add_eq_zero (A C : U →L[ℝ] V) (K : U →L[ℝ] U)
     (hK : K.adjoint = -K) :

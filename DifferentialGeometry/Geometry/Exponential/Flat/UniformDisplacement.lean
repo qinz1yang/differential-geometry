@@ -2,14 +2,6 @@ import DifferentialGeometry.Geometry.Exponential.Flat.AffineTranslations
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Topology.Order.Compact
 
-/-!
-# Uniform displacement in an actual free cocompact affine group
-
-Recentering an arbitrary point by an actual group element puts it in a bounded ball. A small
-movement then belongs to a finite set of conjugates. Freeness and compactness give a positive
-minimum for their movements on that ball, hence a uniform lower bound at every ambient point.
--/
-
 set_option autoImplicit false
 
 noncomputable section

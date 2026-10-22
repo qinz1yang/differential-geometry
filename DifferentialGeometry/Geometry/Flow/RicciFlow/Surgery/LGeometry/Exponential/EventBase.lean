@@ -8,14 +8,14 @@ open Set Filter MeasureTheory
 open DifferentialGeometry.Integral.Measure
 open scoped Topology Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 namespace ObservedHistory
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman
 
 variable {H : ObservedHistory.{u}}
 
@@ -717,4 +717,4 @@ theorem exists_reducedVolume_eq_lintegral_image_historyMinDomain_of_mem_Ico :
 
 end RetainedCoreHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

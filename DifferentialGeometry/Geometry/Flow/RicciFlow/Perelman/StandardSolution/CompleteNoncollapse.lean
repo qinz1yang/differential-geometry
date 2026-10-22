@@ -12,13 +12,13 @@ open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Perelman
 open DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Geometry.Riemannian
 open scoped ContDiff ENNReal Manifold Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 variable {E F M : Type*}
   [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
@@ -99,6 +99,6 @@ theorem fixed_terminal_ball_noncollapsed_complete
   exact (FlowMetricBall.onConnectedComponent_noncollapsed_iff B
     (boundedGeometryNoncollapseCoeff (Module.finrank ℝ E) H K c)).mp hBC
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end

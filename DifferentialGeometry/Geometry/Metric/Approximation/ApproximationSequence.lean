@@ -5,7 +5,7 @@ set_option autoImplicit false
 open Filter
 open scoped Topology
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 theorem PointedGHConverges.exists_approximation_sequence
     {X : ℕ → Type*} [∀ i, MetricSpace (X i)] {Y : Type*} [MetricSpace Y]
@@ -31,4 +31,4 @@ theorem PointedGHConverges.exists_approximation_sequence
     (fun i => h.eventually_approx (hepos i) (her i))
   exact ⟨β, r, e, hβ, hr, hezero, ⟨fun i => Classical.choice (hf i)⟩⟩
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

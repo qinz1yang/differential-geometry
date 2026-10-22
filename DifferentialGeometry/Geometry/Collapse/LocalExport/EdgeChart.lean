@@ -1,27 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.StrongEdgeFullCollarCover
 
-/-!
-# The LC84 edge chart (the edge packet without its disk bundle)
-
-Blueprint LC84 (`def:collapse-edge-packet`, master207A:30874), items 1–3, at NORMALIZED scale
-(the ambient metric is `ρ(p)⁻¹ d`, `ρ(center) = 1`; the convention of `CircleChart` inside
-`CircleFamily` and of LFR44's per-centre clauses). `EdgeChart g hEnorm Δ σ μ b γ β A ρ F` records,
-for the closed weak edge set `A`, the normalized scale `ρ` and the normalized shared smoothing `F`
-of `d_A` (parameters, shared by the edge family):
-
-1. the ACTUAL rank-one map `split : (M, center) → ℝ × Y` (a `b`-approximation) and the plane map
-   `Qn` with `(Qn z).1 = (split z).1` (LFR32's coarse-border comparison, LFR44's `Qn`);
-2. (with `A`, `F` as parameters) the coarse-border data enter through `Qn`;
-3. the tangential coordinate `coord = η_p` on `B(center, 100Δ)` with LFR19's clauses (smooth on a
-   neighbourhood of `B̄(center, 100Δ)`, `η_p(center) = 0`, `(1 + σ)`-Lipschitz, value error `< μΔ`,
-   (LFR19.1) on `B(100Δ) × B(1000Δ)`), the edge disk domain `{|η_p| < 4Δ, F/ρ ≤ 4Δ}` containing
-   `B(center, 3Δ)` with the edge cutoff `= 1` there, and LFR38's rank-two collar of
-   `J = (η_p, F/ρ)` at every collar point (LFR44's clause with `ρ(p) = 1`).
-
-NOT recorded here: the comparison with `ℝ × Z` (LC81) and the proper `D²`-bundle with boundary
-`F/ρ = 4Δ` (LFR28; `EdgeDiskPacket` once the LFR28 row is frozen).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -30,7 +8,7 @@ open Bundle Filter Manifold Set Metric
 open scoped Topology ContDiff Manifold NNReal
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
-open GC.MetricGeometry DifferentialGeometry.Analysis
+open DifferentialGeometry.MetricGeometry DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -47,23 +25,17 @@ variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
-/-- **LC84 edge chart** at normalized scale (fields = LFR44's per-centre clauses with
-`ρ(center) = 1`, plus LFR19's clauses for the chosen tangential coordinate). -/
 structure EdgeChart (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm g)
     (Δ σ μ b γ β : ℝ) (A : Set M) (ρ F : M → ℝ) where
-  /-- The strong edge centre `p`. -/
   center : M
   rho_center : ρ center = 1
   center_mem : center ∈ A
-  /-- The rank-one target `ℝ × Y` and the actual splitting map. -/
   Y : Type
   [instY : MetricSpace Y]
   q : Y
   split : KleinerLottApprox center (WithLp.toLp 2 ((0 : ℝ), q)) b
-  /-- The plane comparison map of the coarse border (LFR32/LFR44). -/
   Qn : M → WithLp 2 (ℝ × ℝ)
   Qn_fst : ∀ z, (Qn z).fst = (split.toFun z).fst
-  /-- The tangential coordinate `η_p`. -/
   coord : M → ℝ
   domain : Set M
   isOpen_domain : IsOpen domain
@@ -76,13 +48,10 @@ structure EdgeChart (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm g)
     ∀ w : TangentSpace I x, g.inner x w w = 1 →
     intrinsicGeodesic g hEnorm x w (dist x x') = x' →
     |mvfderiv (I := I) coord x w - ((split.toFun x').fst - (split.toFun x).fst) / dist x x'| < σ
-  /-- The edge disk domain contains `B(center, 3Δ)` ... -/
   disk_subset : ball center (3 * Δ) ⊆ edgeDiskDomain center Δ (fun x => coord x.val) F ρ
-  /-- ... and the edge cutoff is one there. -/
   cutoff_eq_one : EqOn ((Subtype.val : ball center (100 * Δ) → M).extend
     (fun x => edgeCoordinateProfile (coord x.val / Δ) *
       edgeHeightProfile (F x.val / (Δ * ρ x.val))) 0) 1 (ball center (3 * Δ))
-  /-- LFR38's full collar at every collar point of the disk band. -/
   collar : ∀ x ∈ ball center (100 * Δ), |coord x| ≤ 10 * Δ →
     Δ / 10 ≤ F x / ρ x → F x / ρ x ≤ 10 * Δ →
     ∃ hq : 99 / 100 ≤ ρ x ∧ ρ x ≤ 101 / 100,

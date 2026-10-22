@@ -4,18 +4,16 @@ import DifferentialGeometry.Geometry.Thurston.SphericalProductRawRecognition
 
 set_option autoImplicit false
 noncomputable section
-open DifferentialGeometry GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff
-namespace GC.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 universe u
-
 
 theorem rawGraphPresentation_of_sphericalProduct
     (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
     (hboundary : W.model.boundary W.Carrier = ∅)
-    (G : GC.Geometry.GeometricStructure W.model W.Carrier)
+    (G : DifferentialGeometry.Geometry.GeometricStructure W.model W.Carrier)
     (hG : G.model = .sphericalProduct) : Nonempty (RawGraphPresentation W) := by
   exact rawGraphPresentation_of_sphericalProduct_proved W hboundary G hG
 
-
-end GC.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

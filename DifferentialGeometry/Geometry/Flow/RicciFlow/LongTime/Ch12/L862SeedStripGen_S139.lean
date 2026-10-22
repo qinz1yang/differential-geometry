@@ -2,40 +2,21 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.L862SeedsKL82_
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SeedsKL84Glue_O12
 import DifferentialGeometry.Geometry.Curvature.Bounds.SectionalNorm
 
-/-!
-# CH12-S139 G1: `child_to_seedStrip866` on a general observed history
-
-From the Good window of the selected child (a trace `X` of `y` on `[v - τ₁ r'², v]` with
-`isTracedRegion w (X w) (κ r') (τ₂ r'²) (K r'⁻²)` at every `w` of it), its sectional bound and
-its near-Euclidean volume at the top time `v`, produce the seed strip `[v - ℓ r'², v]`
-(top = `v` exactly, `ℓ ≤ τ₁`) with seed radius `σ r'` and volume `w_* (σ r')³`.
-
-Route (no new analysis): shrink to the radius `ρ₀ = μ r'` (`μ` depends on `ε,K,κ,τ₁,τ₂` only), so
-that the Good window `[v - τ₁ r'², v]` and the traced regions of radius `κ r'`, depth `τ₂ r'²`
-and bound `K r'⁻²` contain every hypothesis of `seeds_from_kl82_O42` (traces to the bottom
-`a₀ = v - τ₀ ρ₀²`, `|Rm| ≤ K r'⁻²` hence `sec ≥ -(ρ₀²)⁻¹` on `B_w(X(w), ρ₀)`, bottom volume
-`≥ w ρ₀³` from the top near-Euclid clause); the KL82.1 seed lemma then gives the normalised
-parabolic seed and the volume `c₁ (α ρ₀)³` at every `w ∈ [v - c ρ₀², v]`, i.e. the volume
-transfer along time.  Constants: `σ = α μ`, `ℓ = c μ²`, `w_* = c₁`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
+  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
   DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Riemannian
   DifferentialGeometry.Geometry.Riemannian.VolumeComparison DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open scoped NNReal Manifold ContDiff
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- The constants of the seed strip: `μ` depends on `ε,K,κ,τ₁,τ₂` (through `τ₀, α` of KL82.1 at
-`w = (1-ε) ω₃`) only. -/
 theorem seedStrip_gen_S139 (ε K κ τ₁ τ₂ : ℝ) (hε : 0 < ε) (hε2 : ε ≤ 1 / 2) (hK : 0 < K)
     (hκ : 0 < κ) (hτ₁ : 0 < τ₁) (hτ₂ : 0 < τ₂) :
     ∃ σ ℓ wst : ℝ, 0 < σ ∧ σ ≤ 1 ∧ 0 < ℓ ∧ ℓ ≤ τ₁ ∧ 0 < wst ∧
@@ -96,7 +77,6 @@ theorem seedStrip_gen_S139 (ε K κ τ₁ τ₂ : ℝ) (hε : 0 < ε) (hε2 : ε
     rw [hμdef]
     exact (min_le_right _ _).trans ((min_le_right _ _).trans ((min_le_right _ _).trans
       ((min_le_right _ _).trans (min_le_right _ _))))
-  -- arithmetic of the constants
   have hμ2 : μ ^ 2 ≤ μ := by nlinarith
   have hτ₀μ₁ : τ₀ * μ ^ 2 ≤ τ₁ := by
     have h1 : τ₀ * μ ≤ τ₁ := by
@@ -125,7 +105,6 @@ theorem seedStrip_gen_S139 (ε K κ τ₁ τ₂ : ℝ) (hε : 0 < ε) (hε2 : ε
   have hr2 : 0 < r' ^ 2 := by positivity
   have hρ0r' : μ * r' ≤ r' := mul_le_of_le_one_left hr'.le hμ1
   have hρ0κ : μ * r' ≤ κ * r' := mul_le_mul_of_nonneg_right hμκ hr'.le
-  -- the depth `τ₀ ρ₀²` of the KL82.1 window, inside the Good window and inside the traced depth
   have hd1 : τ₀ * (μ * r') ^ 2 ≤ τ₁ * r' ^ 2 := by
     have e : τ₀ * (μ * r') ^ 2 = (τ₀ * μ ^ 2) * r' ^ 2 := by ring
     rw [e]; exact mul_le_mul_of_nonneg_right hτ₀μ₁ hr2.le
@@ -143,7 +122,6 @@ theorem seedStrip_gen_S139 (ε K κ τ₁ τ₂ : ℝ) (hε : 0 < ε) (hε2 : ε
     change (v : ℝ) - τ₀ * (μ * r') ^ 2 ≤ v
     linarith
   let X₀ := X.restrictFirst (N.activeStage_mono haa₀) (N.activeStage_mono ha₀v)
-  -- Good at a time `w` of `[a₀, v]`: every point of `B_w(X(w), ρ₀)` traces to `a₀` with `Rm ≤ K r'⁻²`
   have hG' : ∀ (w : Icc (0 : ℝ) N.horizon) (haw : a₀ ≤ w) (hwv : w ≤ v),
       ∀ q ∈ riemannianBallOf (N.stageMetric (N.activeStage w) w)
           (X₀.point (N.activeStage w) (N.activeStage_mono haw) (N.activeStage_mono hwv)) (μ * r'),
@@ -159,7 +137,6 @@ theorem seedStrip_gen_S139 (ε K κ τ₁ τ₂ : ℝ) (hε : 0 < ε) (hε2 : ε
       rw [hbeq]; linarith
     exact ⟨A.restrictFirst (N.activeStage_mono hba₀) (N.activeStage_mono haw),
       hA.restrictFirst A hba₀ haw⟩
-  -- `sec ≥ -(ρ₀²)⁻¹` on `B_w(X(w), ρ₀)` from the Rm bound of the trace
   have hsec' : ∀ (w : Icc (0 : ℝ) N.horizon) (haw : a₀ ≤ w) (hwv : w ≤ v),
       ∀ q ∈ riemannianBallOf (N.stageMetric (N.activeStage w) w)
           (X₀.point (N.activeStage w) (N.activeStage_mono haw) (N.activeStage_mono hwv)) (μ * r'),
@@ -191,7 +168,6 @@ theorem seedStrip_gen_S139 (ε K κ τ₁ τ₂ : ℝ) (hε : 0 < ε) (hε2 : ε
     hvol y (mem_ball_self_O12 _ y hr') (μ * r') hρ0 hρ0r'
   have hmain := hseed N v y (μ * r') (K * (r' ^ 2)⁻¹) a₀ ha₀v X₀ hPhi hpin hρ0 rfl
     (fun w haw hwv => hG' w haw hwv) (fun w haw hwv => hsec' w haw hwv) hvol₀
-  -- the strip `[v - c μ² r'², v]` and its trace
   have hcμ : c * μ ^ 2 * r' ^ 2 ≤ τ₁ * r' ^ 2 :=
     mul_le_mul_of_nonneg_right ((mul_le_mul_of_nonneg_right hcτ (sq_nonneg μ)).trans hτ₀μ₁)
       hr2.le
@@ -224,4 +200,4 @@ theorem seedStrip_gen_S139 (ε K κ τ₁ τ₂ : ℝ) (hε : 0 < ε) (hε2 : ε
   rw [e1]
   exact ⟨hs, hv⟩
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

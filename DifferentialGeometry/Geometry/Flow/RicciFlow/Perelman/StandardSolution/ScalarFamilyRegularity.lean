@@ -8,7 +8,7 @@ open Set Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff Topology ENNReal BigOperators Matrix
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 private theorem matrixDet_contDiffOn
     {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
@@ -115,4 +115,4 @@ theorem PartialStandardSolution.scalarTime (S : PartialStandardSolution)
     DifferentiableWithinAt ℝ (fun s => metricScalarAt (S.metric s) x) K t :=
   timeSlice_differentiableWithinAt (fun p => metricScalarAt (S.metric p.1) p.2)
     S.domain S.scalar_contDiffOn ht hK x
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

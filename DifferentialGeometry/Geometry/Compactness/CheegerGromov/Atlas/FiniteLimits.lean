@@ -1,7 +1,6 @@
 import DifferentialGeometry.Analysis.Calculus.Compactness.CountableFiniteJet.Mixed
 import DifferentialGeometry.Geometry.Metric.Isometry.CompactImageFiniteJetBounds
 
-
 set_option autoImplicit false
 noncomputable section
 open Filter Topology Set

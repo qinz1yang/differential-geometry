@@ -2,14 +2,6 @@ import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.BilinearCoef
 import DifferentialGeometry.Analysis.ODE.GeodesicLimits.MetricChristoffel
 import DifferentialGeometry.Bundle.TangentChart
 
-/-!
-# Actual chart geodesic-flow convergence under covariant metric convergence
-
-The chart equations and their coefficient convergence are derived from the same actual metrics.
-The conclusion is local to a chart interval; supplying such intervals for lifted minimizing
-segments is a separate geometric binding step.
--/
-
 set_option autoImplicit false
 
 noncomputable section

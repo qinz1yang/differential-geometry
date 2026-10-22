@@ -3,21 +3,6 @@ import Mathlib.Geometry.Manifold.Diffeomorph
 import Mathlib.Geometry.Manifold.MFDeriv.Basic
 import Mathlib.Analysis.Calculus.LocalExtr.Basic
 
-/-!
-# Positive inward normal derivative of a diffeomorphism of manifolds with boundary (A3-b)
-
-`pos_mfderiv_comp_of_diffeomorph`: let `h : A ≃ₘ^k⟮𝓡∂ (n+1), 𝓡∂ (n+1)⟯ B` be a `C^k`
-diffeomorphism (`1 ≤ k`) and `r : B → ℝ` a `C¹` defining function of `∂B` (`r ≥ 0`, `r = 0` on
-`∂B`, `dr ≠ 0` on `∂B`). Then at every boundary point `p` of `A`, the differential of `r ∘ h` is
-positive on every strictly inward tangent vector (positive `0`-th coordinate in the chart at `p`).
-
-Proof: in the chart at `p` the coordinate expression of `r ∘ h` is `≥ 0` and vanishes at the
-chart image of `p`, a point of the boundary hyperplane; hence its derivative within the half-space
-is `≥ 0` on the tangent cone `{w | 0 ≤ w 0}` (`IsLocalMinOn.hasFDerivWithinAt_nonneg`). It is
-nonzero by the chain rule (`dr ≠ 0` on `∂B`, `dh` invertible, `h` preserves the boundary). A
-nonzero functional that is `≥ 0` on a closed half-space is `> 0` on the open half-space.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -27,8 +12,6 @@ open scoped Manifold Topology ContDiff
 
 namespace DifferentialGeometry.Topology.Manifold.SmoothApproximation
 
-/-- A nonzero linear functional that is `≥ 0` on the closed half-space `{w | 0 ≤ w 0}` is
-positive on the open half-space. -/
 theorem pos_of_nonneg_on_halfSpace {n : ℕ} {Λ : EuclideanSpace ℝ (Fin (n + 1)) →L[ℝ] ℝ}
     (hΛ : ∀ w : EuclideanSpace ℝ (Fin (n + 1)), 0 ≤ w 0 → 0 ≤ Λ w) (hne : Λ ≠ 0)
     {v : EuclideanSpace ℝ (Fin (n + 1))} (hv : 0 < v 0) : 0 < Λ v := by
@@ -57,9 +40,6 @@ variable {n : ℕ}
   {A : Type*} [TopologicalSpace A] [ChartedSpace (EuclideanHalfSpace (n + 1)) A]
   {B : Type*} [TopologicalSpace B] [ChartedSpace (EuclideanHalfSpace (n + 1)) B]
 
-/-- **A3-b (positive inward normal derivative).** For a `C^k` diffeomorphism (`1 ≤ k`) of
-manifolds with boundary and a `C¹` defining function `r` of `∂B`, the differential of `r ∘ h` at
-a boundary point `p` of `A` is positive on every strictly inward vector. -/
 theorem pos_mfderiv_comp_of_diffeomorph {k : ℕ∞ω} (hk : 1 ≤ k)
     (h : A ≃ₘ^k⟮𝓡∂ (n + 1), 𝓡∂ (n + 1)⟯ B) {r : B → ℝ}
     (hr : ContMDiff (𝓡∂ (n + 1)) 𝓘(ℝ, ℝ) 1 r) (hrn : ∀ y, 0 ≤ r y)

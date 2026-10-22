@@ -1,20 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleCornerLabelsG6C
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleFibreTubeG6C
 
-/-!
-# G6c reduction: the V32 corner record from a local description along each whole fibre
-
-Lane O-G6C, G2 step "reduction" (review 77 R9 / D77-2, D80-8). With the label set
-`L = circleLabelsAt_G6C Kc y` (completeness by construction, at most two labels by G1) and the
-tube lemma (`exists_open_circleFibre_subset_G6C`), `CircleBaseCornersV32 Kc` follows from ONE local
-datum per boundary point `y` of the circle base: an open `U ⊇` whole fibre of `y`, an open `O ∋ y`
-of the ambient base space and functions `φ` on it, smooth with `φ f y = 0`, such that on `X₁ ∩ U`
-the remainder is `{φ ∘ f₁ ≤ 0 on L}`, on `R_c ∩ U` each face of `L` is `{φ_f ∘ f₁ = 0}`, and the
-differentials through `f₁` are independent on the fibre
-(`circleBaseCornersV32_of_localDescription_G6C`). The clause `1 ≤ L.card` is DERIVED: with no
-label the local description puts a neighbourhood of `y` in the base inside `f₁(R_c)`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -22,8 +8,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -52,7 +38,6 @@ namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-/-- **The V32 corner record from local descriptions along the whole fibres.** -/
 theorem circleBaseCornersV32_of_localDescription_G6C {Bs : BoundaryGaf02BasesV2 C.toChain}
     (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) (Z : BoundaryActualZeroDomains_BIFc C.toChain Bs)
     {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
@@ -89,7 +74,7 @@ theorem circleBaseCornersV32_of_localDescription_G6C {Bs : BoundaryGaf02BasesV2 
   refine ⟨O₁ ∩ O₂, circleLabelsAt_G6C Kc y, φ, hO₁.inter hO₂, ⟨hyO₁, hyO₂⟩, ?_, hcard.2.2,
     fun f hf => ⟨(hsm f hf).1.mono inter_subset_right, (hsm f hf).2, ?_⟩, hsurj, ?_,
     fun f hf => mem_circleLabelsAt_G6C.mpr hf⟩
-  · -- `1 ≤ L.card`: otherwise `y` is in the relative interior
+  ·
     by_contra hlt
     have hL : circleLabelsAt_G6C Kc y = ∅ := Finset.card_eq_zero.mp (by omega)
     apply hyr
@@ -100,7 +85,7 @@ theorem circleBaseCornersV32_of_localDescription_G6C {Bs : BoundaryGaf02BasesV2 
     rw [hL]
     intro f hf
     exact absurd hf (Finset.notMem_empty f)
-  · -- the zero set of `φ_f` in `C₁` is the set of base points whose whole fibre is in the face
+  ·
     ext y'
     constructor
     · rintro ⟨hy'O, hy'C, hz⟩
@@ -118,7 +103,7 @@ theorem circleBaseCornersV32_of_localDescription_G6C {Bs : BoundaryGaf02BasesV2 
       have := (hface f hf q ⟨hqR, hqU⟩).mp (hsub hq)
       rw [hqy] at this
       exact this
-  · -- `C₁ ∩ O = {φ ≤ 0 on L}` near `y`
+  ·
     ext y'
     constructor
     · rintro ⟨⟨p, hpR, rfl⟩, hpO⟩

@@ -2,22 +2,15 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.StepModelInst_
 
 set_option autoImplicit false
 
-/-! # CH12-O80 G2: level stabilisation + one greedy step with the slack premise ([FROZEN] CH12-O80 slack).
-
-`exists_stable_level_O80` (hand) and `exists_new_model_inst_O80` (= `exists_new_model_inst_O41` text with the sequence at
-`Kth * wstar`, the minimality premise of `honeD` and the output at `wstar`, new binder `hstab`; `scratch/o80/gen_g2.py`). -/
-
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology Set
-open Manifold GC.LongTime
+open DifferentialGeometry.RicciFlow.Surgery.Topology Set
+open Manifold DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff ENNReal
 universe u
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-/-- Level stabilisation ([FROZEN] CH12-O80 slack): along the levels `w / Kth ^ j` the minimal count cannot strictly
-decrease forever, so some level `wstar` has the same minimal count as the level `Kth * wstar`. -/
 theorem exists_stable_level_O80 (Q : ℝ → ℕ → Prop) (hmono : ∀ a b n, b ≤ a → Q a n → Q b n)
     (Kth w : ℝ) (hKth : 1 ≤ Kth) (hw : 0 < w) (hne : ∃ n, Q w n) :
     ∃ wstar : ℝ, 0 < wstar ∧ Kth * wstar ≤ w ∧ ∀ n, Q wstar n → ∃ m ≤ n, Q (Kth * wstar) m := by
@@ -46,10 +39,8 @@ theorem exists_stable_level_O80 (Q : ℝ → ℕ → Prop) (hmono : ∀ a b n, b
   rw [hKK j]
   exact Nat.find_spec (hex j)
 
-/-- `exists_new_model_inst_O41` with two levels: the sequence (honeD, hnd, extraction, `Nat.find`) at `Kth * wstar`, the
-minimality premise of `honeD` and the output at `wstar`, bridged by `hstab` ([FROZEN] CH12-O80 slack). -/
 theorem exists_new_model_inst_O80 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (K : ℕ)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ)
     {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
     (hneg : EventuallyNegativeScalar_S13 F)
@@ -61,18 +52,15 @@ theorem exists_new_model_inst_O80 {P : OrientedThreeStage.{u}} {g : P.Metric}
     (Rold : Fin old → ℝ)
     (honeD : ∀ (H : FiniteVolumeHyperbolicModel.{u}) (S : LatePointSequence_S13 F),
         IsWThickSequence_S13 S (Kth * wstar) → PointedSmoothConverges_S13 S H →
-        -- ESC(S): the sequence escapes every old core image
         (∀ (i : Fin old) (R : ℝ), ∃ J : ℕ, ∀ j, J ≤ j → ∀ hj : sold i ≤ (S.slices j).time,
           S.point j ∉ sliceCast_CX4 (S.slices j) ''
             (mold i _ hj '' riemannianBallOf (Hold i).metric (Hold i).basepoint R)) →
-        -- minimality of the truncation count among escaping w*-thick limits
         (∀ (H' : FiniteVolumeHyperbolicModel.{u}) (S' : LatePointSequence_S13 F),
           IsWThickSequence_S13 S' wstar → PointedSmoothConverges_S13 S' H' →
           (∀ (i : Fin old) (R : ℝ), ∃ J : ℕ, ∀ j, J ≤ j → ∀ hj : sold i ≤ (S'.slices j).time,
             S'.point j ∉ sliceCast_CX4 (S'.slices j) ''
               (mold i _ hj '' riemannianBallOf (Hold i).metric (Hold i).basepoint R)) →
           ∀ Tr' : HyperbolicTruncation H', ∃ Tr : HyperbolicTruncation H, Tr.count ≤ Tr'.count) →
-        -- S4(H, wstar, a) (sheet S4 verbatim, ckErr_O15s := ckErr_S45, slice_O15s := sourceSlice_CX5)
         ∃ (start : ℝ) (hstart : 0 < start) (α : ℝ → ℝ) (Ω : TopologicalSpace.Opens (ℝ × H.Carrier))
           (map : (t : ℝ) → start ≤ t → H.Carrier → (postStage F.observation t).Carrier),
           (∀ t, start ≤ t → 0 < α t) ∧ AntitoneOn α (Ici start) ∧
@@ -93,7 +81,6 @@ theorem exists_new_model_inst_O80 {P : OrientedThreeStage.{u}} {g : P.Metric}
               (postMetric F.observation t)) (map t ht y) = ENNReal.ofReal r ∧
             ENNReal.ofReal (wstar * r ^ 3) ≤ ballVolume (scaleMetric t⁻¹
               (inv_pos.mpr (hstart.trans_le ht)) (postMetric F.observation t)) (map t ht y) r) ∧
-          -- NEWESC-fin: finitely many old radii (lead ruling), see [FROZEN] CH12-S72 NEWESC-fin
           (∀ i : Fin old, ∃ T : ℝ, ∀ t (hn : start ≤ t) (hi : sold i ≤ t), T ≤ t →
             map t hn H.basepoint ∉
               mold i t hi '' riemannianBallOf (Hold i).metric (Hold i).basepoint (Rold i)))
@@ -134,7 +121,6 @@ theorem exists_new_model_inst_O80 {P : OrientedThreeStage.{u}} {g : P.Metric}
             (postMetric F.observation t)) (map t ht y) = ENNReal.ofReal r ∧
           ENNReal.ofReal (wstar * r ^ 3) ≤ ballVolume (scaleMetric t⁻¹
             (inv_pos.mpr (hstart.trans_le ht)) (postMetric F.observation t)) (map t ht y) r) ∧
-        -- NEWESC-fin: finitely many old radii (lead ruling), see [FROZEN] CH12-S72 NEWESC-fin
         (∀ i : Fin old, ∃ T : ℝ, ∀ t (hn : start ≤ t) (hi : sold i ≤ t), T ≤ t →
           map t hn H.basepoint ∉
             mold i t hi '' riemannianBallOf (Hold i).metric (Hold i).basepoint (Rold i)) := by
@@ -156,4 +142,4 @@ theorem exists_new_model_inst_O80 {P : OrientedThreeStage.{u}} {g : P.Metric}
   obtain ⟨m, hm, hPm⟩ := hstab Tr'.count ⟨H', S', hS', hconv', hesc', Tr', rfl⟩
   exact ⟨Tr0, hTr0 ▸ (Nat.find_min' hex hPm).trans hm⟩
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

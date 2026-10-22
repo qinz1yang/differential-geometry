@@ -11,8 +11,6 @@ import DifferentialGeometry.Analysis.Calculus.TimeJet.Commutation
 import DifferentialGeometry.Geometry.Metric.FamilySourceDerivative
 import DifferentialGeometry.Geometry.MinimalSurface.Variation.DiskMetricVariation
 
-
-
 noncomputable section
 
 open Set Function Bundle Manifold DifferentialGeometry Filter MeasureTheory
@@ -147,9 +145,6 @@ private theorem deriv_isotopyPartialPairing
   rw [hVt, hAt]
   rw [sourceSectionCovariantDerivative_congr (G t) U hW v]
   rw [congrFun hAt z]
-
-
-
 
 theorem diskMapMetricVariationDensity_pullback
     {D : RealTimeInterval} {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M}

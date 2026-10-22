@@ -1,12 +1,10 @@
 import Mathlib.Analysis.Calculus.Deriv.Slope
 
-
 set_option autoImplicit false
 open Filter Set
 open scoped Topology
 
 namespace DifferentialGeometry.Analysis
-
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 

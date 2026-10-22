@@ -10,7 +10,7 @@ set_option backward.isDefEq.respectTransparency false
 open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
-namespace DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Integral.Measure
@@ -20,7 +20,7 @@ open DifferentialGeometry.Analysis.Sobolev (covariantJetNormSq
   covariantJetNormSq_add_le covariantJetNormSq_nonneg covariantJetNormSq_smul)
 open DifferentialGeometry.Analysis.Spectral
   (ccTensorToHs ccTensorToHs_smul lieCorrectionZeroField)
-open DifferentialGeometry.PDE.DeTurck.RicciLinearization
+open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
 open DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients
 open LieCorrectionZeroFiberOperators
@@ -1670,6 +1670,6 @@ theorem firstOrderActionThirdToSecondOrder_background_pairing_bound
   have hpair := (hop AT AU Rt hRt hcoeff).1
   simpa only [AT, AU, Rt, Q, E0, R1] using hpair
 
-end DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 end

@@ -6,10 +6,10 @@ set_option autoImplicit false
 noncomputable section
 
 open Set
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -81,6 +81,6 @@ def SpatialCrossingContinuation (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Met
             ∃ W : SpatialCanonicalWitness (G.flow.base.metric t) ε Cx Cx y,
               W.capTubeHasNeckChart ε
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end

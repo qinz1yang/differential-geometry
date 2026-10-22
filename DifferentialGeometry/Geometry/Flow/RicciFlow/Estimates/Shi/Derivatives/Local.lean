@@ -6,7 +6,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Scaling.DerivativeNorm
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.FlowMetricBall
+namespace DifferentialGeometry.RicciFlow.Perelman.FlowMetricBall
 
 open Bundle Filter Manifold Set
 open DifferentialGeometry.Geometry.Curvature
@@ -110,7 +110,7 @@ private theorem shiRm1_unit
   have hRm : ∀ s ∈ Icc 0 T, ∀ y, 0 < cut.chi s y →
       nablaKRm04NormSqIntrinsic S 0 s y ≤ (1 : ℝ) ^ 2 := by
     intro s hs y hy
-    have hdist := DifferentialGeometry.PDE.RicciFlow.Perelman.FlowMetricBall.riemannianEDistOf_lt_of_shiCutoff_pos B hs.1 hy
+    have hdist := DifferentialGeometry.RicciFlow.Perelman.FlowMetricBall.riemannianEDistOf_lt_of_shiCutoff_pos B hs.1 hy
     have hyset : y ∈ B.setAt s :=
       hdist.trans ((ENNReal.ofReal_lt_ofReal_iff B.radius_pos).2 (by linarith [B.radius_pos]))
     have hraw := hB.2 s (hTB hs) y hyset
@@ -427,4 +427,4 @@ theorem scalar_gradient_estimate :
       apply div_le_div_of_nonneg_right _ (pow_nonneg B.radius_pos.le 3)
       exact mul_le_mul_of_nonneg_right (le_add_of_nonneg_right zero_le_one) hK.le
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.FlowMetricBall
+end DifferentialGeometry.RicciFlow.Perelman.FlowMetricBall

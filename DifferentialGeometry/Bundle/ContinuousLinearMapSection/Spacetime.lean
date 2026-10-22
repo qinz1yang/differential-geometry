@@ -182,7 +182,6 @@ theorem ContMDiffOnSpacetimeEndomorphism.continuousOn_hom_bundle
       Trivialization.linearMapAt_def_of_notMem _ (show q ∉ ((trivializationAt F V p.2).pullback c).baseSet from hq)]
     rfl
 
-
 theorem contDiffOn_fixed_spatial_of_contMDiffOn_pullback_section
     {w : (p : ℝ × M) → V p.2} {U : Set (ℝ × M)} (hU : IsOpen U)
     (hw : ContMDiffOn (𝓘(ℝ, ℝ).prod I)

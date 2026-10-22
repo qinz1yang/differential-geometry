@@ -3,8 +3,8 @@ import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.TwiceDifferen
 import DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.UniformDiffQuotBoundFromDomain.WeakPartialDerivativeBound
 import DifferentialGeometry.Analysis.Elliptic.Regularity.ChartHk.H2NonSmooth
 import DifferentialGeometry.Analysis.Sobolev.Approximation.Density.Smooth
-open DifferentialGeometry.Geometry.Curvature
 
+open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
@@ -723,7 +723,6 @@ private lemma self_subset_thickening_of_pos
     {r : ℝ} (hr_pos : 0 < r) (K : Set β) :
     K ⊆ Metric.thickening r K :=
   Metric.self_subset_thickening hr_pos K
-
 
 theorem iteratedDerivedChartBilinear_memWkp_two_two_interior
     (g : SmoothRiemannianMetric I M) (α : M)

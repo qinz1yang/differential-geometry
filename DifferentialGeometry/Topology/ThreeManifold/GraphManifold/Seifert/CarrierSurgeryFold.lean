@@ -1,23 +1,18 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryDifferential
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryTangent
 
-/-!
-The differential of the actual torus quotient fold is bijective at every original carrier point,
-including both identified boundary tori. The induced tangent equivalence is the actual derivative.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Topology TopologicalSpace
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
-open DifferentialGeometry.Topology.Manifold GC.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Topology.ThreeManifold.Seifert
 open scoped Manifold ContDiff
 
 universe u
 
-namespace GC.GraphManifold.TorusPairing
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.TorusPairing
 
 variable {C : CompactCarrier.{u}} (P : TorusPairing C) (D : C.Components) {n : ℕ}
   (E : BoundaryTori C n)
@@ -112,4 +107,4 @@ theorem surgeryQuotientFoldTangentEquiv_apply (x : C.Carrier) (v : TangentSpace 
     P.surgeryQuotientFoldTangentEquiv D E hd he hb hpatch x v =
       mfderiv C.model k.model P.quotientMap x v := rfl
 
-end GC.GraphManifold.TorusPairing
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.TorusPairing

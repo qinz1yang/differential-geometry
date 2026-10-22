@@ -3,7 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Re
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff
@@ -20,4 +20,4 @@ theorem lCost_eq_lRegularizedCostC1
   unfold lCost lRegularizedCostC1
   simp_rw [lLength_squareRootReparametrization_eq_lRegularizedAction S T _ tau htau]
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

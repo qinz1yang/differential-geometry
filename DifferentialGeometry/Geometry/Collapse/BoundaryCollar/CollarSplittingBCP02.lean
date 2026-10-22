@@ -1,45 +1,12 @@
 import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarSplitting
 import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarHeightBCP01Applications
 
-/-!
-# Row BCP02: the actual cusp splitting with the smoothed height as its coordinate
-
-Blueprint 207B, BCP02 (`B:8212–8321`). Let `η` be the BCP01 height of a collar
-(`CuspEmbedding.bcp01`, errors `< ε` in `g`-norms on `2 ≤ z ≤ 98`). At a point `p₀ = e q₀` with
-`5 ≤ η(p₀) ≤ 95` and a scale `r` (the value `ρ(p₀)` of the BSA05 scale), the coordinate is
-`Φ(x) = (η(x) − η(p₀))/r` (BCP02.a), with the residual factor the flat torus
-`r⁻² e^{−z₀} g_T` (not a point).
-
-* `ofReal_abs_sub_le_mul_pathELength` (any manifold, boundary allowed): along a `C¹` curve,
-  `|f(γ 1) − f(γ 0)| ≤ L · length`, if `|df(v)| ≤ L |v|_g` at the curve points.
-* `CuspEmbedding.abs_sub_le_mul_of_mvfderiv_le`: the same for two points near `e q₀` (curves of
-  almost minimal length stay in the slab `|z − z₀| < 16ρ₁` by first exit).
-* `hasEuclideanSplitting_of_coordinate_bounds` (metric kernel): a coordinate `Φ` with a torus
-  label `τ`, bi-Lipschitz in the `√(ΔΦ² + (c d_T)²)` form and covering, gives the splitting.
-* `CuspEmbedding.bcp02` (row BCP02, one member of the boundary sequence; the uniform tail is the
-  explicit smallness `δ, ε ≤ β²/1000`, `r ≤ β³/(2000(1 + L))`): there is ONE smooth `η` (the
-  BCP01 height) such that at every such `p₀` and scale `r`
-  - (BCP02.a) `(W, r⁻¹ d_g, p₀)` has a rank-one splitting at scale `β`, through the map
-    `x ↦ (Φ(x), t(x))` into `ℝ ×₂ (T², r⁻¹ e^{−z₀/2} d_{g_T})`;
-  - (BCP02.b, with the radius-`L` buffer) that map is `(1 ± β²/20)`-bi-Lipschitz on the
-    `r⁻¹ d_g`-ball of radius `β⁻¹ + β + L`;
-  - (adapted coordinate of quality `γ`, KL4.21) `Φ` is smooth, `(1 + γ/2)`-Lipschitz on the unit
-    ball; the chord test `|(Φ ∘ c)'(x₀) − (Φ(c(x₀ + ℓ)) − Φ(c x₀))/ℓ| < γ` holds along EVERY
-    geodesic segment `c` of `g` in the collar band with `|c'|_g ≤ r` (unit speed for `r⁻²g`) and
-    `ℓ ≤ 1 + γ⁻¹` (BCP02.c); image clause: points of the unit ball with `Φ` within `γ` of `±1`,
-    and `|Φ| < 1 + γ` on the unit ball.
-
-Deviation: the chord clause is stated for every geodesic segment of `g` in the band (the tree has
-no "minimizing curves are geodesics" on a carrier with boundary); the blueprint needs it for the
-minimizing segments, which are among them.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Bundle Manifold
-open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic GC.Endpoint GC.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
   DifferentialGeometry.Topology.Manifold DifferentialGeometry.Geometry.Connection
   DifferentialGeometry.Geometry.Riemannian.Geodesic
 open scoped Manifold ENNReal ContDiff
@@ -55,8 +22,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-/-- **Mean value along a curve.** If `f` is differentiable at the points of a `C¹` curve `γ` on
-`[0, 1]` and `|df(v)| ≤ L |v|_h` there (`L > 0`), then `|f(γ 1) − f(γ 0)| ≤ L · length_h γ`. -/
 theorem ofReal_abs_sub_le_mul_pathELength (h : SmoothRiemannianMetric I M) {f : M → ℝ}
     {γ : ℝ → M} (hγ : ContMDiffOn 𝓘(ℝ, ℝ) I 1 γ (Icc 0 1))
     (hf : ∀ t ∈ Icc (0 : ℝ) 1, MDifferentiableAt I 𝓘(ℝ, ℝ) f (γ t)) {L : ℝ} (hL : 0 < L)
@@ -151,9 +116,6 @@ variable {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier}
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-/-- **Mean value near a collar point.** If `|df(v)| ≤ L |v|_g` (`L > 0`) and `f` is
-differentiable at every collar point of height within `16ρ₁` of `z₀`, then two points within
-`2√(1 − δ) ρ₁` of `e q₀` satisfy `|f x − f x'| ≤ L d_g(x, x')`. -/
 theorem CuspEmbedding.abs_sub_le_mul_of_mvfderiv_le [ConnectedSpace W.Carrier]
     (e : CuspEmbedding W g K δ X) {q₀ : CuspHalfSpace} {ρ₁ : ℝ}
     (hup : q₀.2.val 0 + 16 * ρ₁ < cuspDepth) (hδ : δ < 3 / 4) {f : W.Carrier → ℝ} {L : ℝ}
@@ -227,7 +189,6 @@ theorem CuspEmbedding.abs_sub_le_mul_of_mvfderiv_le [ConnectedSpace W.Carrier]
       _ = τ / 2 := by field_simp
   nlinarith
 
-/-- `|√((u + w)² + T²) − √(u² + T²)| ≤ |w|`. -/
 theorem abs_sqrt_add_sq_sub_le (u w T : ℝ) :
     |Real.sqrt ((u + w) ^ 2 + T ^ 2) - Real.sqrt (u ^ 2 + T ^ 2)| ≤ |w| := by
   have key : ∀ a b : ℝ, Real.sqrt ((a + b) ^ 2 + T ^ 2) ≤ Real.sqrt (a ^ 2 + T ^ 2) + |b| := by
@@ -248,10 +209,6 @@ theorem abs_sqrt_add_sq_sub_le (u w T : ℝ) :
     linarith
   · linarith [key u w]
 
-/-- **Coordinate form of the splitting kernel.** A coordinate `Φ` with `Φ p₀ = 0` and a label
-`τ` into a set `T` carrying a function `d_T`, such that `x ↦ (Φ x, τ x)` is `(1 ± a)`-bi-Lipschitz
-on the ball of radius `β⁻¹ + β` and `β/4`-covering, measured with `√(ΔΦ² + (c d_T)²)`, gives a
-rank-one splitting at `p₀`, for any metric model `φT : T → Y` of `c d_T`. -/
 theorem hasEuclideanSplitting_of_coordinate_bounds {Xs : Type u} [MetricSpace Xs] {p₀ : Xs}
     {β a c : ℝ} (hβ : 0 < β) (hβ1 : β < 1) (ha : 0 ≤ a) (ha1 : a < 1)
     (herr : 2 * a * (β⁻¹ + β) < β / 4) {T : Type} (Φ : Xs → ℝ) (τ : Xs → T)
@@ -288,16 +245,12 @@ theorem hasEuclideanSplitting_of_coordinate_bounds {Xs : Type u} [MetricSpace Xs
     rw [hy', hd]
     exact hxy
 
-/-- `e^x (1 − x) ≤ 1`. -/
 private theorem collarBCP_exp_mul_le (x : ℝ) : Real.exp x * (1 - x) ≤ 1 := by
   have h := Real.add_one_le_exp (-x)
   have h1 : Real.exp x * Real.exp (-x) = 1 := by rw [← Real.exp_add, add_neg_cancel, Real.exp_zero]
   have h2 : 0 < Real.exp x := Real.exp_pos x
   nlinarith
 
-/-- **The distortion budget** of the frozen chart at `b = β²`: for `0 ≤ δ ≤ b/1000` and
-`0 < ρ ≤ b/1000`, `e^{4ρ} ≤ (1 + b/40) √(1 − δ)`, `(1 − b/40)² (1 + δ) e^{4ρ} ≤ 1`, and
-`(1 + δ) e^{ρ'} (R − β/4)² ≤ R²` for `R = β⁻¹ + β`, `ρ' ≤ ρ`. -/
 theorem collarBCP_budget {β δ ρ ρ' : ℝ} (hβ : 0 < β) (hβ1 : β < 1) (hδ0 : 0 ≤ δ)
     (hδ : δ ≤ β ^ 2 / 1000) (hρ0 : 0 < ρ) (hρ : ρ ≤ β ^ 2 / 1000) (hρ' : ρ' ≤ ρ) :
     Real.exp (4 * ρ) ≤ (1 + β ^ 2 / 40) * Real.sqrt (1 - δ) ∧
@@ -349,10 +302,6 @@ theorem collarBCP_budget {β δ ρ ρ' : ℝ} (hβ : 0 < β) (hβ1 : β < 1) (h�
       _ ≤ R ^ 2 * 1 := by gcongr
       _ = R ^ 2 := mul_one _
 
-/-- **BCP02.b with the smoothed coordinate.** If `Δ = η − ζ` has `|dΔ| ≤ ε' |·|_g` on the slab
-`|z − z₀| < 16 r R₁`, then on the `r⁻¹ d_g`-ball of radius `R₁` the map
-`x ↦ ((η x − η p₀)/r, t(x))` is `(1 ± β²/20)`-bi-Lipschitz into `ℝ ×₂ (T², r⁻¹ e^{−z₀/2} d_T)`
-(`δ ≤ β²/1000`, `r R₁ ≤ β²/1000`, `ε' ≤ β²/40`). -/
 theorem CuspEmbedding.bcp02_distortion [ConnectedSpace W.Carrier] (e : CuspEmbedding W g K δ X)
     {η : W.Carrier → ℝ} {q₀ : CuspHalfSpace} {β r R₁ ε' : ℝ} (hβ : 0 < β) (hβ1 : β < 1)
     (hδ : δ ≤ β ^ 2 / 1000) (hr : 0 < r) (hR₁ : 0 < R₁) (hρ : r * R₁ ≤ β ^ 2 / 1000)
@@ -415,7 +364,6 @@ theorem CuspEmbedding.bcp02_distortion [ConnectedSpace W.Carrier] (e : CuspEmbed
   set Δq' : ℝ := η (e.toFun q') - q'.2.val 0 with hΔq'
   have hD0 : 0 ≤ D := ENNReal.toReal_nonneg
   have hQ0 : 0 ≤ Q := Real.sqrt_nonneg _
-  -- the frozen bounds `(1 - β²/40) D ≤ Q ≤ (1 + β²/40) D`
   have he8 : Real.exp (-(8 * ρ₁) / 2) = (Real.exp (4 * ρ₁))⁻¹ := by
     rw [← Real.exp_neg]
     congr 1
@@ -453,7 +401,6 @@ theorem CuspEmbedding.bcp02_distortion [ConnectedSpace W.Carrier] (e : CuspEmbed
       _ = ((1 - β ^ 2 / 40) * Real.sqrt ((1 + δ) * Real.exp (4 * ρ₁))) * Q := by ring
       _ ≤ 1 * Q := mul_le_mul_of_nonneg_right hS hQ0
       _ = Q := one_mul Q
-  -- the coordinate difference splits into the frozen part and the `Δ` part
   have hexp : Real.exp (-z₀ / 2) ^ 2 = Real.exp (-z₀) := by
     rw [← Real.exp_nat_mul]
     congr 1
@@ -497,10 +444,6 @@ theorem CuspEmbedding.bcp02_distortion [ConnectedSpace W.Carrier] (e : CuspEmbed
     have h2 := mul_le_mul_of_nonneg_right hε'b hrD
     linarith [habs.2]
 
-/-- **BCP02.c (scaled chord test)** for any smooth `η` with the BCP01.b Hessian bound on the
-band: along a geodesic segment `c` of `g` in the band with `|c'|_g ≤ r` and length parameter
-`ℓ ≤ 1 + γ⁻¹`, `Φ = (η − a)/r` satisfies `|(Φ ∘ c)'(x₀) − (Φ(c(x₀+ℓ)) − Φ(c x₀))/ℓ| < γ`
-(`r ≤ γ³/2000`). -/
 theorem CuspEmbedding.bcp02_chord (e : CuspEmbedding W g K δ X) {η : W.Carrier → ℝ}
     (hη : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ η)
     (hH : ∀ p ∈ cuspDomain, 2 ≤ p.2.val 0 → p.2.val 0 ≤ 98 →
@@ -551,10 +494,6 @@ theorem CuspEmbedding.bcp02_chord (e : CuspEmbedding W g K δ X) {η : W.Carrier
     _ < r * γ := mul_lt_mul_of_pos_left hsum hr
     _ = γ * r := by ring
 
-/-- **BCP02, image clause.** If `Δ = η − ζ` is `ε'`-Lipschitz on the `r⁻¹ d_g`-ball of radius
-`R₁ ≥ 1` around `e q₀`, the vertical points `e(t₀, z₀ ± r(1 − γ/2))` lie in the unit ball and
-`Φ = (η − η(e q₀))/r` takes values within `γ` of `±1` there (`r ≤ γ/2000`, `δ ≤ γ/1000`,
-`ε' < γ/2`). -/
 theorem CuspEmbedding.bcp02_image (e : CuspEmbedding W g K δ X)
     {η : W.Carrier → ℝ} {q₀ : CuspHalfSpace} (hq₀ : q₀ ∈ cuspDomain) {γ r ε' R₁ : ℝ}
     (hγ0 : 0 < γ) (hγ1 : γ < 1) (hr : 0 < r) (hrγ : r ≤ γ / 2000) (hδ0 : 0 ≤ δ)
@@ -660,9 +599,6 @@ theorem CuspEmbedding.bcp02_image (e : CuspEmbedding W g K δ X)
     rw [abs_lt]
     constructor <;> linarith
 
-/-- **BCP02, coverage by exact frozen preimages.** If `Δ = η − ζ` is `ε'`-Lipschitz on the
-`r⁻¹ d_g`-ball of radius `R₁ ≥ β⁻¹ + β`, every target point `(s, t)` within `β⁻¹ + β − β/4` of
-`(0, t₀)` is `β/4`-close to the image of the point `e(t, z₀ + r s)` of the `(β⁻¹ + β)`-ball. -/
 theorem CuspEmbedding.bcp02_coverage (e : CuspEmbedding W g K δ X)
     {η : W.Carrier → ℝ} {q₀ : CuspHalfSpace} (hq₀ : q₀ ∈ cuspDomain) {β r ε' ρ₁ R₁ : ℝ}
     (hβ : 0 < β) (hβ1 : β < 1) (hr : 0 < r) (hδ0 : 0 ≤ δ) (hδβ : δ ≤ β ^ 2 / 1000)
@@ -674,7 +610,7 @@ theorem CuspEmbedding.bcp02_coverage (e : CuspEmbedding W g K δ X)
       |(η x - (invFunOn e.toFun cuspDomain x).2.val 0) -
           (η x' - (invFunOn e.toFun cuspDomain x').2.val 0)| ≤
         ε' * (riemannianEDistOf g x x').toReal)
-    (s : ℝ) (t : Torus)
+    (s : ℝ) (t : Topology.Torus)
     (hst : Real.sqrt (s ^ 2 + (r⁻¹ * Real.exp (-(q₀.2.val 0) / 2) *
       (riemannianEDistOf e.cusp.torusMetric t q₀.1).toReal) ^ 2) ≤ β⁻¹ + β - β / 4) :
     ∃ x : W.Carrier, r⁻¹ * (riemannianEDistOf g x (e.toFun q₀)).toReal ≤ β⁻¹ + β ∧
@@ -787,10 +723,6 @@ theorem CuspEmbedding.bcp02_coverage (e : CuspEmbedding W g K δ X)
     _ < r * (β / 4) := mul_lt_mul_of_pos_left hβR hr
     _ = β / 4 * r := by ring
 
-/-- The parameter bookkeeping of BCP02: for `0 < β < γ < 1`, `L ≥ 0`, `δ ≤ β²/1000`,
-`0 < ε ≤ β²/1000`,
-`0 < r ≤ β³/(2000(1 + L))`: `r (β⁻¹ + β + L) ≤ β²/1000`, `ε (1 − δ)⁻¹ ≤ β²/500`,
-`r ≤ γ³/2000`, `r ≤ γ/2000`, `δ ≤ γ/1000`, `ε (1 − δ)⁻¹ < γ/2`. -/
 theorem bcp02_parameters {β γ L r δ ε : ℝ} (hβ : 0 < β) (hβγ : β < γ) (hγ1 : γ < 1)
     (hL : 0 ≤ L) (hδβ : δ ≤ β ^ 2 / 1000) (hε : 0 < ε) (hεβ : ε ≤ β ^ 2 / 1000)
     (hr : 0 < r) (hrβ : r ≤ β ^ 3 / (2000 * (1 + L))) :
@@ -831,8 +763,6 @@ theorem bcp02_parameters {β γ L r δ ε : ℝ} (hβ : 0 < β) (hβγ : β < γ
   have hγe : δ < 3 / 4 := by linarith
   exact ⟨hρ, hε'0, hε'b, hγa, hγb, hγc, hγd, hγe, hinvβ⟩
 
-/-- On the slab `|z − z₀| < 16ρ₁` (`4 < z₀ < 96`, `ρ₁ ≤ 1/1000`) the BCP01 bound on
-`Δ = η − ζ` applies: `Δ` is differentiable and `|dΔ(v)| ≤ ε' |v|_g`. -/
 theorem CuspEmbedding.bcp02_slab_derivative (e : CuspEmbedding W g K δ X) {η : W.Carrier → ℝ}
     (hη : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ η) {ε' : ℝ}
     (hd : ∀ p ∈ cuspDomain, 2 ≤ p.2.val 0 → p.2.val 0 ≤ 98 →
@@ -855,17 +785,6 @@ theorem CuspEmbedding.bcp02_slab_derivative (e : CuspEmbedding W g K δ X) {η :
   exact ((hη (e.toFun p)).mdifferentiableAt (by simp)).sub
     ((e.contMDiffAt_height_of_pos hp (by linarith only [h2])).mdifferentiableAt (by simp))
 
-/-- **Row BCP02** (one member of the boundary sequence). For `K ≥ 1`, `0 ≤ δ ≤ 1/1000` and
-`0 < ε ≤ 1/1000` there is ONE smooth `η` (the BCP01 height, `|η − z| < ε` on the band) such that
-for all `0 < β < γ < 1`, `L ≥ 0` with `δ, ε ≤ β²/1000`, every scale `0 < r ≤ β³/(2000(1 + L))`
-and every band point `q₀` (`2 ≤ z₀ ≤ 98`) with `5 ≤ η(e q₀) ≤ 95`, writing
-`Φ x = (η x − η(e q₀))/r`:
-(BCP02.a) the rescaled carrier `(W, r⁻¹ d_g)` has a rank-one splitting at `e q₀` at scale `β`;
-(BCP02.b, buffer `L`) `x ↦ (Φ x, t(x))` is `(1 ± β²/20)`-bi-Lipschitz into
-`ℝ ×₂ (T², r⁻¹ e^{−z₀/2} d_{g_T})` on the ball of radius `β⁻¹ + β + L`;
-(adapted, quality `γ`) `Φ` is `(1 + γ/2)`-Lipschitz on the unit ball; the chord test holds along
-every geodesic segment of `g` in the band with `|c'|_g ≤ r` and `ℓ ≤ 1 + γ⁻¹`; there are points of
-the unit ball with `Φ` within `γ` of `±1`; and `|Φ| < 1 + γ` on the unit ball. -/
 theorem CuspEmbedding.bcp02 [ConnectedSpace W.Carrier] (e : CuspEmbedding W g K δ X)
     (hK : 1 ≤ K) (hδ0 : 0 ≤ δ) (hδ : δ ≤ 1 / 1000) {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1 / 1000) :
     ∃ η : W.Carrier → ℝ, ContMDiff W.model 𝓘(ℝ, ℝ) ∞ η ∧
@@ -962,11 +881,9 @@ theorem CuspEmbedding.bcp02 [ConnectedSpace W.Carrier] (e : CuspEmbedding W g K 
         ε' * (riemannianEDistOf g x x').toReal := fun x x' hx hx' =>
     e.abs_sub_le_mul_of_mvfderiv_le (f := fun y => η y - (invFunOn e.toFun cuspDomain y).2.val 0)
       hup16 hδ34 hε'0 hΔ (hball x hx) (hball x' hx')
-  -- BCP02.b with the buffer
   have hbuf := fun x x' (hx : r⁻¹ * (riemannianEDistOf g x p₀).toReal ≤ R₁)
       (hx' : r⁻¹ * (riemannianEDistOf g x' p₀).toReal ≤ R₁) =>
     e.bcp02_distortion (η := η) hβ hβ1 hδβ hr hR₁0 hρ hz4 hz96 hε'0 hε'40 hΔ hx hx'
-  -- the Lipschitz clause on the unit ball
   have hlip : ∀ x x' : W.Carrier, r⁻¹ * (riemannianEDistOf g x p₀).toReal < 1 →
       r⁻¹ * (riemannianEDistOf g x' p₀).toReal < 1 →
       |(η x - η p₀) / r - (η x' - η p₀) / r| ≤
@@ -985,15 +902,15 @@ theorem CuspEmbedding.bcp02 [ConnectedSpace W.Carrier] (e : CuspEmbedding W g K 
       _ ≤ (1 + γ / 2) * (r⁻¹ * (riemannianEDistOf g x x').toReal) :=
         mul_le_mul_of_nonneg_right (add_le_add le_rfl hβγ') hd0
   refine ⟨?_, hbuf, hlip, ?_, ?_, ?_⟩
-  · -- BCP02.a: the splitting
+  ·
     have hc : 0 < r⁻¹ * Real.exp (-z₀ / 2) := mul_pos (inv_pos.mpr hr) (Real.exp_pos _)
     have hinv₀ : invFunOn e.toFun cuspDomain p₀ = q₀ := hinv q₀ hq₀
     have hRle : β⁻¹ + β ≤ R₁ := le_add_of_nonneg_right hL
     refine @hasEuclideanSplitting_of_coordinate_bounds W.Carrier
       ((inducedMetricSpace g).rescale r⁻¹ (inv_pos.mpr hr)) p₀ β (β ^ 2 / 20)
-      (r⁻¹ * Real.exp (-z₀ / 2)) hβ hβ1 (by positivity) (by linarith only [hb1]) ?_ Torus
+      (r⁻¹ * Real.exp (-z₀ / 2)) hβ hβ1 (by positivity) (by linarith only [hb1]) ?_ Topology.Torus
       (fun x => (η x - η p₀) / r) (fun x => (invFunOn e.toFun cuspDomain x).1)
-      (fun t t' => (riemannianEDistOf e.cusp.torusMetric t t').toReal) (by simp) ?_ ?_ Torus
+      (fun t t' => (riemannianEDistOf e.cusp.torusMetric t t').toReal) (by simp) ?_ ?_ Topology.Torus
       ((inducedMetricSpace e.cusp.torusMetric).rescale _ hc) id surjective_id (fun _ _ => rfl)
     · have hinvβ' : β * β⁻¹ = 1 := mul_inv_cancel₀ hβ.ne'
       have h3 : β ^ 3 < β := by
@@ -1013,11 +930,11 @@ theorem CuspEmbedding.bcp02 [ConnectedSpace W.Carrier] (e : CuspEmbedding W g K 
       rw [hinv₀] at hst
       exact e.bcp02_coverage hq₀ hβ hβ1 hr hδ0 hδβ hρ0 hρ
         (mul_le_mul_of_nonneg_left hRle hr.le) hRle hz4 hz96 hε'0.le hε'b hΔlip s t hst
-  · -- the chord test
+  ·
     exact fun c x₀ ℓ hℓ hℓγ hc hgeo hband hspeed => e.bcp02_chord hη
       (fun p hp h2 h98 => (hb p hp h2 h98).2.2.2.2.2.1) hγ0 hγ1 hr hrγ3 c x₀ ℓ hℓ hℓγ hc hgeo
       hband hspeed
-  · -- the image clause
+  ·
     exact e.bcp02_image hq₀ hγ0 hγ1 hr hrγ hδ0 hδγ hz4 hz96 hε'0.le hε'γ
       hR1 hΔlip
   · intro x hx

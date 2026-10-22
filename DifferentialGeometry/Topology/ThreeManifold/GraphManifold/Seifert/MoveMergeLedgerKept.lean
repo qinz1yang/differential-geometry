@@ -1,14 +1,5 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ContractAlongPresentation
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ContractAlongPresentation
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveTerminal
-
-/-!
-# Passive actual components under selected contraction
-
-A component outside the selected set is transported through its native kept geometry into the
-new actual cut carrier. Its full compact component diffeomorphism commutes with the two cut
-maps and preserves the actual component orientations through the oriented quotient folds.
--/
 
 set_option autoImplicit false
 
@@ -16,13 +7,13 @@ set_option backward.isDefEq.respectTransparency false
 
 noncomputable section
 
-open Set Function DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
-open GC.Topology (componentCarrier)
+open Set Function DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry.Topology (componentCarrier)
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 private def keptRecastDiffeomorph (C : CompactCarrier.{u}) (k : CarrierModel) (h : C.kind = k) :
     C.Carrier ≃ₘ⟮C.model, (recastCarrier C k h).model⟯ (recastCarrier C k h).Carrier := by
@@ -113,7 +104,6 @@ private theorem contractAlongKeptAtDiffeomorph_cutMap (j : Fin Sᶜ.card)
     (T.contractAlongKeptNativeDiffeomorph S K hK hext hk hconn j x) = T.cutMap x.val
   exact T.contractAlongKeptGeometryDiffeomorph_map S K hK hext hk hconn j _ _ x
 
-
 def contractAlongKeptIndex {i : Fin T.components.count} (hi : i ∉ S) :
     Fin (T.contractAlong S K hK hext hk hconn).components.count :=
   (T.subIndexOf Sᶜ (Finset.mem_compl.mpr hi)).castSucc
@@ -143,7 +133,6 @@ theorem contractAlongKeptDiffeomorph_cutMap {i : Fin T.components.count} (hi : i
     (T.contractAlongKeptAtDiffeomorph S K hK hext hk hconn j y).val = _
   rw [contractAlongKeptAtDiffeomorph_cutMap, keptComponentIndexDiffeomorph_apply_val]
 
-
 theorem contractAlongKeptDiffeomorph_oriented {i : Fin T.components.count} (hi : i ∉ S) :
     (T.contractAlongKeptDiffeomorph S K hK hext hk hconn hi).preservesOrientation
       (componentCarrier T.cutCarrier T.components i).orientation
@@ -166,7 +155,6 @@ theorem contractAlongKeptDiffeomorph_oriented {i : Fin T.components.count} (hi :
   · exact T.isOrientedFold_cutMap.restrict T.quotient_smooth _
   · exact U.isOrientedFold_cutMap.restrict U.quotient_smooth _
 
-
 end TorusPresentation
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

@@ -234,7 +234,6 @@ end DifferentialGeometry
 
 end
 
-
 open Filter Set
 open scoped Topology
 

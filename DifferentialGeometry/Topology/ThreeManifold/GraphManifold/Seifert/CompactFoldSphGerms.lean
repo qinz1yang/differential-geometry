@@ -1,17 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphCornerThree
 
-/-!
-# The apex germs of the spherical compact fold
-
-Lane CF-S, tier 2, curvature `+4` (design `docs/geometrization/handoffs/
-20261004-design-cf-compact-triangle-fold.md`, §0 and §4). The rotated disc coordinates are Möbius
-maps, holomorphic off the antipode of their vertex with nonvanishing derivative
-(`hasDerivAt_rotOne_sph`, `hasDerivAt_rotTwo_sph`), so the apex models `3/2 + rotOne^{p₁}/2` and
-`-3/2 + rotTwo^{p₂}/2` are smooth there (`contDiffAt_sphApexOne`, `contDiffAt_sphApexTwo`) and have
-positive Jacobian off their vertex (`det_fderiv_sphApexOne_pos`, `det_fderiv_sphApexTwo_pos`). The
-outer germ at `v₃ = 0` is the curvature-free `compactOuterGerm` (`CompactFoldGerms`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -19,7 +7,7 @@ noncomputable section
 open Complex Set Filter
 open scoped ComplexConjugate ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 theorem hasDerivAt_sphMoeb {a z : ℂ} (h : 1 + conj a * z ≠ 0) :
     HasDerivAt (sphMoeb a) ((1 + conj a * a) / (1 + conj a * z) ^ 2) z := by
@@ -96,4 +84,4 @@ end Spherical
 
 end CompactShape
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

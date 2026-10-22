@@ -7,12 +7,12 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborho
 noncomputable section
 open Set
 open scoped Manifold ContDiff ENNReal
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.PDE.RicciFlow.Perelman
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 
 private theorem PartialStandardSolution.phiAlmostNonnegative
@@ -23,7 +23,6 @@ private theorem PartialStandardSolution.phiAlmostNonnegative
     (metricAlgebraicCurvatureTensorAt (S.metric t) x) (Phi (S.toSolutionOn.scalar t x))
   rw [curvatureOperatorLowerBoundAt_iff_neg_leastUpperRicciAt_le]
   exact (neg_nonpos.mpr (S.leastUpperRicciAt_nonneg t ht x)).trans (hPhi _)
-
 
 private theorem standard_late_slab_spatial_noncollapse
     (S : PartialStandardSolution) {a b : ℝ} (ha : 0 < a) (hab : a ≤ b)
@@ -41,7 +40,6 @@ private theorem standard_late_slab_spatial_noncollapse
   let B₀ : FlowMetricBall S.toSolutionOn t₀ := ⟨B.center, B.radius, B.radius_pos⟩
   exact S.spatially_noncollapsed_of_time_ge t₀ t.property.1
     (t.property.2.trans_lt hb1) B₀ hr
-
 
 private theorem standard_late_slab_scaled_properties
     (S : PartialStandardSolution) {a b A : ℝ} (ha : 0 < a) (hab : a < b)
@@ -112,7 +110,6 @@ private theorem standard_late_slab_scaled_properties
     have hpara := parabolic_spatial_noncollapse Q a A hA ha₀
       (standardParabolicNoncollapseCoeff / 1000000) (Real.sqrt (5000 * a)) hspat
     exact spatiallyKappaNoncollapsed_timeRestrict hsub hpara
-
 
 def standardModelKappa : ℝ := standardParabolicNoncollapseCoeff / 1000000 / modelNoncollapseFactor
 
@@ -202,7 +199,6 @@ theorem exists_standard_high_scalar_model_threshold
   rw [htimeU] at hwQ
   exact orientedWitness_of_timeRestrict hbaseSub hwQ
 
-
 private theorem nonempty_standard_tangent_orientation :
     Nonempty (Surgery.Topology.TangentOrientationSection E3) := by
   let e := (finCongr (by simp : Module.finrank ℝ E3 = 3)).symm
@@ -277,7 +273,6 @@ theorem exists_standard_high_inverse_scalar_time_derivative_bound :
   rw [he, abs_div, abs_neg, abs_of_pos (sq_pos_of_pos hRpos)]
   exact (div_le_iff₀ (sq_pos_of_pos hRpos)).mpr (hQ S x t ht hτt ht1 hRt)
 
-
 theorem exists_standard_high_scalar_model
     {ε : ℝ} (hε : 0 < ε) (hε1 : ε < 1) {τ : ℝ} (hτ : 0 < τ) :
     ∃ Q₀ : ℝ, 0 < Q₀ ∧ ∀ (S : PartialStandardSolution)
@@ -291,5 +286,4 @@ theorem exists_standard_high_scalar_model
   obtain ⟨W, _⟩ := hmodel S o x t ht hτt ht1 hQ
   exact ⟨W⟩
 
-
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

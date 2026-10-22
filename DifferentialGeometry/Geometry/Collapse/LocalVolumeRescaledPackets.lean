@@ -6,7 +6,7 @@ noncomputable section
 open Set Metric Filter Real
 open scoped Manifold ContDiff ENNReal Topology
 open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Comparison.Toponogov GC.MetricGeometry
+open DifferentialGeometry.Geometry.Comparison.Toponogov DifferentialGeometry.MetricGeometry
 namespace DifferentialGeometry.Geometry.Collapse
 universe u v
 variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -16,7 +16,6 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [∀ n, ChartedSpace H (Z n)] [∀ n, IsManifold I ∞ (Z n)]
   [∀ n, SigmaCompactSpace (Z n)] [∀ n, CompleteSpace (Z n)]
 
-/-- LC12–13 on the actual rescaled metrics, retaining the chosen limiting packet. -/
 theorem exists_uniform_rescaled_packet_cubes
     (g : ∀ n, SmoothRiemannianMetric I (Z n))
     (hmetric : ∀ n a b, riemannianEDistOf (g n) a b = ENNReal.ofReal (dist a b))
@@ -92,7 +91,6 @@ theorem exists_uniform_rescaled_packet_cubes
   simpa only [hball] using
     ⟨y, c, d, hy, hcn, hanc, hbuf, hp, hc, hb, hinj, hne, hcube, hlip⟩
 
-/-- The original Riemannian data produce the limiting packet and the same uniform cubes. -/
 theorem exists_uniform_rescaled_packet_cubes_of_dimH_gt_two
     (hdim : Module.finrank ℝ E = 3)
     (g : ∀ n, SmoothRiemannianMetric I (Z n))

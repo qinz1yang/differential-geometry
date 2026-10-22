@@ -2,35 +2,17 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.L862StripEvent
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SliceSeeds_CX2
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HistoryPathAlgebra_CX2
 
-/-!
-# CH12-O70 G2: no surgery cuts the 84.1 ball along the seed strip (`[FROZEN v2] CH12-O70 G2-out`)
-
-Input `hBig` = the scalar conjunct of `[FROZEN] CH12-O69 G1-out` (with `ρ := A r`): `R ≤ B / r²`
-on the moving balls `B_w(Y(w), ρ)` of the seed strip `[a', a]`.  On a window `[ae, a]` (`a' ≤ ae`)
-whose events satisfy the cutoff budget `C₀ * nominalRadius ≤ r` with `4 B < C₀²`, every event `i`
-of the window leaves the output ball `B_out(Y(i.succ), ρ)` inside the interior of the image of the
-old region (`strip_barrier_O70`; each event is handled by the single-event lemma of G1 at the event
-time `e = time i.succ`, where `activeStage e = i.succ` and `stageMetric i.succ e = outputMetric`).
-`strip_hbar_O70` restates this as the `hbar` binder of `traced_family_of_trace_S130` (S113 barrier
-shape) along the seed centre line restricted to `[ae, a]`, for every `r'` with `20 r' ≤ ρ`.
-`strip_barrier_slice_O70` is the tower-slice instance (records of `AnalyticSurgeryProfile`,
-`hscale` / `hrc` in the shapes of `hscale_of_prof_S119` / `hrc_of_hdec_S118`, `hnom` in the
-frozen hU shape).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-open Set DifferentialGeometry DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open Set DifferentialGeometry DifferentialGeometry.RicciFlow.Surgery.Topology
   DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- **G2-out.**  Along the seed strip, no event of the window `[ae, a]` cuts the 84.1 ball:
-every subset of the output ball `B_out(Y(i.succ), ρ)` lies in the interior of the old image. -/
 theorem strip_barrier_O70 (H : ObservedHistory.{u}) {p : CutoffParameters}
     (records : ∀ i : Fin H.eventCount, GeometricCutoffRecord H i p)
     {B C₀ r ρ : ℝ} (hC₀ : 0 < C₀) (hr : 0 < r) (hbud : 4 * B < C₀ ^ 2)
@@ -76,9 +58,6 @@ theorem strip_barrier_O70 (H : ObservedHistory.{u}) {p : CutoffParameters}
   exact hU.trans (ball_subset_interior_range_O70 (records i) hC₀ hr hbud (hscale i) (hrc i hwin)
     (hnom i hwin) _ hball)
 
-/-- **G2-out, S130 form.**  The `hbar` binder of `traced_family_of_trace_S130` (ball-located
-barrier at every event of `[ae, a]`), along the seed centre line restricted to `[ae, a]`, radius
-`20 r'` with `20 r' ≤ ρ`, any `K`.  Its connectedness / scalar / crossing premises are not needed. -/
 theorem strip_hbar_O70 (H : ObservedHistory.{u}) {p : CutoffParameters}
     (records : ∀ i : Fin H.eventCount, GeometricCutoffRecord H i p)
     {B C₀ r ρ : ℝ} (hC₀ : 0 < C₀) (hr : 0 < r) (hbud : 4 * B < C₀ ^ 2)
@@ -111,12 +90,9 @@ theorem strip_hbar_O70 (H : ObservedHistory.{u}) {p : CutoffParameters}
   exact strip_barrier_O70 H records hC₀ hr hbud hscale ha'e hea hrc hnom Y hBig i hf hl U
     (hU.trans fun q hq => lt_of_lt_of_le hq (ENNReal.ofReal_le_ofReal h20))
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {δ : ℝ → ℝ}
 
-/-- **G2-out, tower-slice instance** on `N := sliceTowerHistory_CX2 s`: records of the profile,
-`hscale` = conclusion of `hscale_of_prof_S119`, `hrc` = conclusion of `hrc_of_hdec_S118` at its
-`Trc` (with `Trc ≤ ae`), `hnom` = the cutoff budget of the frozen hU (window `[ae, a]`). -/
 theorem strip_barrier_slice_O70 (Hp : AnalyticSurgeryProfile F δ)
     (hscale : ∀ n (i : Fin (F.tower.history n).eventCount)
       (b : ((F.tower.history n).toHistory.event i).RetainedBoundaryIndex) (z : ThreeBall),
@@ -160,4 +136,4 @@ theorem strip_barrier_slice_O70 (Hp : AnalyticSurgeryProfile F δ)
     (fun i hi => hrc (sliceTowerIndex_CX2 s) i (hTrc.trans hi.1))
     (fun i hi => hnom (sliceTowerIndex_CX2 s) i hi) Y hBig
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

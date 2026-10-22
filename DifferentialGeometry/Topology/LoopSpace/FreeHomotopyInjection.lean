@@ -2,8 +2,6 @@ import DifferentialGeometry.Topology.Homotopy.SquareBoundary
 import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.BasedCircle
 import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
 
-
-
 noncomputable section
 
 open Set Function ContinuousMap
@@ -13,14 +11,11 @@ namespace DifferentialGeometry.Topology
 
 variable {X : Type*} [TopologicalSpace X] {x : X}
 
-
 def basedCircleHomotopyTrack (γ δ : basedCircleLoop x) (H : γ.val.Homotopy δ.val) : Path x x where
   toFun t := H (t, 0)
   continuous_toFun := H.continuous.comp (continuous_id.prodMk continuous_const)
   source' := (H.apply_zero 0).trans γ.property
   target' := (H.apply_one 0).trans δ.property
-
-
 
 theorem basedCircleHomotopyTrack_commutes (γ δ : basedCircleLoop x)
     (H : γ.val.Homotopy δ.val) :
@@ -42,8 +37,6 @@ theorem basedCircleHomotopyTrack_commutes (γ δ : basedCircleLoop x)
     change H (t, ((1 : ℝ) : loopCircle)) = H (t, 0)
     rw [AddCircle.coe_period]
 
-
-
 theorem circleToPath_homotopic_of_free
     (hcomm : ∀ a b : FundamentalGroup X x, a * b = b * a)
     (γ δ : basedCircleLoop x) (h : γ.val.Homotopic δ.val) :
@@ -57,8 +50,6 @@ theorem circleToPath_homotopic_of_free
   rw [hcomm b r] at heq
   have hab : a = b := mul_left_cancel heq
   exact Path.Homotopic.Quotient.eq.mp hab
-
-
 
 theorem basedCircle_joined_of_free
     (hcomm : ∀ a b : FundamentalGroup X x, a * b = b * a)

@@ -7,7 +7,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedVo
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Filter Set MeasureTheory
 open DifferentialGeometry.CheegerGromovCompactness CanonicalNeighborhood
@@ -117,9 +117,9 @@ theorem normalizedShrinkerMass_eq_asymptoticReducedVolume_of_reducedLength_limit
       linarith
     _ ≤ ε := hN p (q (phi i)) (tau (phi i)) (htau (phi i)) hi
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Filter Set
 open DifferentialGeometry.CheegerGromovCompactness CanonicalNeighborhood
@@ -166,4 +166,4 @@ theorem exists_backward_slice_reducedLength_limit_with_mass
     p tau htau q P (hescape.comp hphi.tendsto_atTop) Phi C hcanonical hcomplete ell
     (fun x => (hconv {x} isCompact_singleton).tendsto_at (mem_singleton x))
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

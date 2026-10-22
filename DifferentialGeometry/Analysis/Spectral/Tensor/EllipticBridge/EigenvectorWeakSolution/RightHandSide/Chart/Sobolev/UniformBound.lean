@@ -5,10 +5,10 @@ import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorW
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.RightHandSide.Differentiated.Defs
 import DifferentialGeometry.Analysis.Sobolev.Chart.SmoothDensity.LocalizedMultiplicationBound
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.RightHandSide.Chart.Sobolev.Control
+
 open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
-
 
 open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal NNReal BigOperators
@@ -51,7 +51,6 @@ section UniformTermBounds
 variable (g : SmoothRiemannianMetric I M) (r s : ℕ)
   (α : M) (P₀ : TensorCompIdx (E := E) r s) (K : ℕ)
 
-
 omit [CompleteSpace E] in
 private lemma resolventEigenvectorComponent_wkpNorm_le_uniform :
     ∃ C : ℝ, 0 ≤ C ∧
@@ -65,7 +64,6 @@ private lemma resolventEigenvectorComponent_wkpNorm_le_uniform :
   rw [ENNReal.ofReal_one, one_mul]
   exact le_trans (le_of_eq rfl)
     (eigenvectorChartComponentWkpNorm_le_rhsWkpControl (I := I) (M := M) g r s i α P₀ K)
-
 
 omit [CompleteSpace E] in
 private lemma crossLeftBracketTerm_wkpNorm_le_uniform
@@ -206,7 +204,6 @@ private lemma crossLeftBracketTerm_wkpNorm_le_uniform
   rw [h_eq, hΩ_def]
   exact hC_bd i
 
-
 omit [CompleteSpace E] in
 private lemma crossRightBracketTerm_wkpNorm_le_uniform
     (h_pou : ∀ (i : TensorEigenIdx (I := I) (M := M) g r s)
@@ -343,7 +340,6 @@ private lemma crossRightBracketTerm_wkpNorm_le_uniform
   rw [h_eq, hΩ_def]
   exact hC_bd i
 
-
 omit [CompleteSpace E] in
 private lemma principalRotationCoeffTerm_wkpNorm_le_uniform
     (h_pou : ∀ (i : TensorEigenIdx (I := I) (M := M) g r s)
@@ -368,7 +364,6 @@ private lemma principalRotationCoeffTerm_wkpNorm_le_uniform
   refine le_trans (hC_bd i) ?_
   gcongr
   exact eigenvectorPartialLimitWkpNormSum_le_rhsWkpControl (I := I) (M := M) g r s i α P₀ K
-
 
 omit [CompleteSpace E] in
 private lemma lowerOrderRotationCoeffTerm_wkpNorm_le_uniform
@@ -413,7 +408,6 @@ private lemma lowerOrderRotationCoeffTerm_wkpNorm_le_uniform
           eigenvectorChartRHSWkpControl (I := I) (M := M)
             g r s i α P₀ K := by
         rw [← ENNReal.ofReal_ofNat 2, ← mul_assoc, ← ENNReal.ofReal_mul hC_nn, mul_comm C 2]
-
 
 omit [CompleteSpace E] in
 private lemma weightedGradCoeffDivLimit_sum_wkpNorm_le_uniform
@@ -491,7 +485,6 @@ private lemma weightedGradCoeffDivLimit_sum_wkpNorm_le_uniform
     (fun l i => (hCl l i).1)
     (fun l => ⟨Cl l, hCl_nn l, fun i => (hCl l i).2⟩)
   exact ⟨C, hC_nn, fun i => hC_bd i⟩
-
 
 omit [CompleteSpace E] in
 private lemma weightedGradDivTerm_wkpNorm_le_uniform
@@ -573,7 +566,6 @@ private lemma weightedGradDivTerm_wkpNorm_le_uniform
           eigenvectorChartRHSWkpControl (I := I) (M := M)
             g r s i α P₀ K := by
         rw [ENNReal.ofReal_mul hC₁_nn, mul_assoc]
-
 
 omit [CompleteSpace E] in
 private lemma crossRightGradDivTerm_wkpNorm_le_uniform
@@ -664,7 +656,6 @@ section UniformBracketBound
 
 variable (g : SmoothRiemannianMetric I M) (r s : ℕ)
   (α : M) (P₀ : TensorCompIdx (E := E) r s) (K : ℕ)
-
 
 omit [CompleteSpace E] in
 lemma eigenvectorChartRHSNumerator_wkpNorm_le_uniform

@@ -2,33 +2,21 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpat
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialDecay
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialRecentCutoff
 
-/-!
-S-CH11-FIX6 port（astra `History/PreparedSpatialSurgeryDecay` 的 elaboration 修补；
-陈述 / 定义 / 证明思路逐字不变）：
-(a) `event_samePresentation_of_prefix` 的 `simpa only [hi] using hE`（simp 进不了
-    `SamePresentation` 的依赖类型位）→ `rw [hi] at hE; exact hE`；
-(b) `exists_surgery_with_spatial_control_and_decay` 里 `hi'` 的 `rw [hE.eventTime_eq]`
-    （目标写 `(S.tower.history m).time …`，`eventTime_eq` 的左端是 `.toHistory.time …`，
-    syntactic 不匹配）→ 先 `have ht := hE.eventTime_eq`，`change` 到 `.toHistory.time` 形再 `rw`。
--/
-
 set_option autoImplicit false
 noncomputable section
 
-open Set DifferentialGeometry DifferentialGeometry.PDE.RicciFlow
+open Set DifferentialGeometry DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped ENNReal
 
-namespace GC.GeneralFlow.PreparedSpatialChain
+namespace DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialChain
 universe u
 
-/-- The presentation identifies the actual nonempty-tubes witness domain before
-using the heterogeneous equality of the selected nominal-radius functions. -/
 private theorem nominal_bound_of_samePresentation
     {P Q P' Q' : OrientedThreeStage.{u}} {a s a' s' bound : ℝ}
-    {E : MetricCutCapEvent P Q a s} {F : MetricCutCapEvent P' Q' a' s'}
+    {E : Topology.MetricCutCapEvent P Q a s} {F : Topology.MetricCutCapEvent P' Q' a' s'}
     (R : E.SamePresentation F)
     (f : Nonempty E.transition.trace.tubes.Index → ℝ)
     (f' : Nonempty F.transition.trace.tubes.Index → ℝ)
@@ -46,7 +34,6 @@ private theorem nominal_bound_of_samePresentation
   cases eq_of_heq hf
   exact hbound
 
-/-- The prefix identifies a retained event by its actual index and presentation. -/
 private theorem event_samePresentation_of_prefix
     {H J : ObservedHistory.{u}} (hp : H.IsPrefixOf J)
     (hn : H.eventCount ≤ J.eventCount) (i : Fin H.eventCount) :
@@ -60,14 +47,11 @@ private theorem event_samePresentation_of_prefix
   rw [hi] at hE
   exact hE
 
-/-- The one surgery and record family selected from the given chain has both
-accuracy decay and physical recent-cutoff decay at every observation index. All
-spatial, parameter, marking and selected-record conclusions are retained. -/
 theorem exists_surgery_with_spatial_control_and_decay
     {pBase : CutoffParameters} {C : ClosedBirthConstants}
     {P : OrientedThreeStage.{u}} {g : P.Metric}
     (S : PreparedSpatialChain pBase C P g) :
-    ∃ (F : GC.Interface.RawSurgery P g) (q : CutoffParameters) (κ : ℝ → ℝ)
+    ∃ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters) (κ : ℝ → ℝ)
       (records : ∀ n, ∀ i : Fin (F.tower.history n).eventCount,
         GeometricCutoffRecord (F.tower.history n).toHistory i q),
       F.tower = S.tower ∧
@@ -167,4 +151,4 @@ theorem exists_surgery_with_spatial_control_and_decay
     ((hOld n m hnm).2 i).1.symm
     (hlocal t htt m htm (i.castLE (hc hnm)) hi')
 
-end GC.GeneralFlow.PreparedSpatialChain
+end DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialChain

@@ -4,24 +4,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborho
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CanonicalCapCollar
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitnessProjection
 
-/-!
-# (CWW) witness `hcww`，年龄 `θ n → 1` 形（O-CH11-HNOT-LOCALDT / HNOT-A3 G7，后缀 `_P6HN`）
-
-G6 `capWindow_trace_spatialWitness_theta_P6HN` 的常数 `Cs = Cs(ε, Θ)` 依赖年龄上界 `Θ`。本文件把 `Cs` 提到
-`Θ` 之前（对 `θcap → 1` 一致），不加 stage-age 前提：
-* 年轻 cap（`T = q·(t − tᵢ) ≤ Θ₃`，`Θ₃ = 2τ*/(c₀ + 2τ*)`，`τ* = max τQ δ⁻¹`）：G6 在固定 `Θ₃` 处。
-* 老 cap（`Θ₃ ≤ T ≤ θcap`）：窗口流 `S`（`closed 0 T` 上的 `SolutionOn`，P6LL late comparison）在 `(z, T)` 处的
-  `OrientedWitness`（`exists_uniform_orientedWitness_of_standard_close_endpoint`；cap 年龄
-  `τQ ≤ T·R_S` 由 `exists_standard_scalar_lower_bound` 与 `le_mul_of_half_standard_scalar_lower` 给），
-  直接在 `S` 上调一般流形版 `exists_uniform_windowed_bufferedCanonical_with_cap_neck_charts`
-  （正则窗 `Ioo (T − (δR_S)⁻¹) T ⊆ Ioo 0 T` 只要 `δ⁻¹ ≤ T·R_S`）——不把 witness 推到 `Gk.flow`，
-  故 UCWC:29 的 stage-age 条件 `τmin ≤ R·(t − time k)` 不出现；`toSpatial` 后经 G6 的
-  `pushforwardOfInjectiveULift` + `scaleMetric q⁻¹` 推回 `g(t)`。
-主定理：`capWindow_trace_spatialWitness_P6HN`（单 history，`Cs` 在 `Θ` 之前）、
-`hcww_of_uniformCapWindow_seq_P6HN`（diagonal，年龄序列 `θ n < 1`，结论 = G2 主形 `hcww` 槽逐字）、
-`hnotK_of_capWindow_seq_P6HN`（G2 主形 + 上一条：θ n 形 hnotK 不再带 `hcww` binder）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -29,11 +11,11 @@ noncomputable section
 open Set Function Filter Bundle Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Metric
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private local instance capWindowSigmaCompactP6HN7 (D : ℝ) :
     SigmaCompactSpace (standardCapWindow D) :=
@@ -61,7 +43,6 @@ private theorem capWindow_inverse_window_bound_P6HN {δ ρ T : ℝ}
   rw [mul_inv_cancel₀ hδ.ne'] at h
   linarith only [h]
 
-/-- **cap-window trace 点的 spatial witness，`Cs` 在年龄上界 `Θ` 之前（`_P6HN`，PROVED）**。 -/
 theorem capWindow_trace_spatialWitness_P6HN {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
     ∃ Cs : ℝ, 1 ≤ Cs ∧ ∀ (Θ : ℝ), 0 < Θ → Θ < 1 →
     ∀ C : ℝ≥0, ∃ Cbirth : ℝ, 0 < Cbirth ∧ ∀ D : ℝ, 0 < D →
@@ -146,10 +127,6 @@ theorem capWindow_trace_spatialWitness_P6HN {ε : ℝ} (hε : 0 < ε) (hε' : ε
       (hacc.trans (min_le_left _ _)) recordsF δbound hdelta (hδb.trans (min_le_left _ _))
       qcan a₀ θcap hqcan hθ hHI hlow k s Gk hGk hderiv t hkt hts hcur
       j hj hl y A b x hanchor hage hxW hbirth1 haq
-  -- The 32-field dependent existential returned above is peeled one level at a
-  -- time, keeping only the fields that are used below.  A single `obtain ⟨…⟩`
-  -- pattern for it re-processes the whole telescope at every field and dominated
-  -- the elaboration time of this declaration.
   refine Exists.elim hbrH fun G hbr1 => ?_
   clear hbrH
   refine Exists.elim hbr1 fun _ hbr2 => ?_
@@ -266,10 +243,6 @@ theorem capWindow_trace_spatialWitness_P6HN {ε : ℝ} (hε : 0 < ε) (hε' : ε
     (SpatialCanonicalWitness.capTubeHasNeckChart.scaleMetric q⁻¹ (inv_pos.mpr hq)
       (hW.pushforwardOfInjectiveULift hΦ hinj hWr hcpt)).enlarge_constants hC1' hC2'⟩
 
-/-- **`hcww_of_uniformCapWindow_seq_P6HN`（PROVED，年龄序列 `θ n < 1` 形）**：diagonal 序列（`D = n+1`），
-结论 = G2 主形 `hnotK_of_capWindowWitness_theta_P6HN` 的 `hcww` 槽逐字（任意 `θ n < 1`，含
-`θ n = 1 − 1/(n+2)`）。常数 `Cs` 只依赖 `ε`，在 `θ` 与 `C` 之前；birth 尺度 `Cb n` 与 persistence 参数逐 `n`
-（同 G2 主形）。导数前提仍是前缀 Dt。 -/
 theorem hcww_of_uniformCapWindow_seq_P6HN {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
     ∃ Cs : ℝ, 1 ≤ Cs ∧ ∀ (C : ℝ≥0) {θ : ℕ → ℝ}, (∀ n, θ n < 1) →
     ∃ (Cb Rn ζ δ₀ : ℕ → ℝ) (m₀ : ℕ → ℕ),
@@ -342,10 +315,6 @@ theorem hcww_of_uniformCapWindow_seq_P6HN {ε : ℝ} (hε : 0 < ε) (hε' : ε <
     exact hW
   exact (K n).spatialWitness_stage_of_incoming_P6HN (j n) hact.symm (σ n) (y n) (yG n) (hyG n) hW'
 
-/-- **`hnotK_of_capWindow_seq_P6HN`（年龄序列 `θ n < 1` 形 hnotK，(CWW) 已付）**：G2 主形
-`hnotK_of_capWindowWitness_theta_P6HN` 的 `hcww` binder 由 `hcww_of_uniformCapWindow_seq_P6HN` 付清；
-`Ctime₀`、`Cs` 在 `C, θ` 之前，逐 `n` 参数取两边的 min / max。剩余前提 = 前缀 Dt 两条、birth 尺度两条、
-records 精度 / 半径 / 阶、late δ、`hsel`（与 G2 主形同）。 -/
 theorem hnotK_of_capWindow_seq_P6HN {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
     ∃ (Ctime₀ : ℝ≥0) (Cs : ℝ), 0 < Ctime₀ ∧ 1 ≤ Cs ∧
     ∀ (C : ℝ≥0) {θ : ℕ → ℝ}, (∀ n, θ n < 1) →
@@ -424,15 +393,4 @@ theorem hnotK_of_capWindow_seq_P6HN {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 1
 
 end RetainedCoreHistory
 
-/-- consumer（`_P6HN`）：`θ n = 1 − 1/(n+2)`（P6R2 / closed 主形 (CWW) 年龄）满足 `θ n < 1`，同一 `Cs`
-服务整个序列；结论喂 G2 主形 `hcww` 槽。 -/
-example {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) (C : ℝ≥0) :
-    ∃ Cs : ℝ, 1 ≤ Cs ∧ ∃ (Cb : ℕ → ℝ), ∀ n, 0 < Cb n := by
-  obtain ⟨Cs, hCs, hall⟩ := RetainedCoreHistory.hcww_of_uniformCapWindow_seq_P6HN.{0} hε hε'
-  have hθ : ∀ n : ℕ, 1 - 1 / ((n : ℝ) + 2) < 1 := fun n => by
-    have : 0 < 1 / ((n : ℝ) + 2) := by positivity
-    linarith
-  obtain ⟨Cb, -, -, -, -, hCb, -⟩ := hall C hθ
-  exact ⟨Cs, hCs, Cb, hCb⟩
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

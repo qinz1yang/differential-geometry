@@ -3,7 +3,6 @@ import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.ChartLocalExistence.S
 import Mathlib.Analysis.ODE.Gronwall
 import Mathlib.Geometry.Manifold.MFDeriv.Basic
 
-
 namespace DifferentialGeometry.Analysis.ODE
 
 open Bundle

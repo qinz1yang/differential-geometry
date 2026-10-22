@@ -3,28 +3,17 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.CoverCkErr_S90
 
 set_option autoImplicit false
 
-/-!
-# CH12-S107 / G2a: `s⁻¹ g_s` against the hyperbolic model along the survivor lift
-
-`metric_compare_S107` : on the open set `B`, with the survivor lift `φ : H → D` (`ψ_{j0} ∘ φ = J` on `B`),
-the Grönwall chain (`metric_chain_S107`, factor `(s/t)^η ≤ 2` for `t ≤ s ≤ 2t`, `η ≤ 1`) and the order-zero
-closeness `ckErr_S45 H g_t t⁻¹ J 0 < 1/2` (`pullback_inner_ge_of_ckErr_S90` / `…_le_…_S49`) give, for every
-`p ∈ B`, `w ∈ T_p H`:
-`(1/4) h(w,w) ≤ s⁻¹ g_s(φ p)(dφ w, dφ w) ≤ 3 h(w,w)`.
--/
-
 noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
-  DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Hyperbolic GC.LongTime
+  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
+  DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff Topology
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- `ψ_{j0}(φ p) = J p` on an open set transports the push-forward norm to the `J`-pullback. -/
 theorem pushInner_eq_pullback_S107 (H : FiniteVolumeHyperbolicModel.{u}) (K : ObservedHistory.{u})
     (j0 last : Fin (K.eventCount + 1)) (hle : j0 ≤ last) (J : H.Carrier → (K.stage j0).Carrier)
     {B : Set H.Carrier} (hB : IsOpen B) (φ : H.Carrier → K.backwardSurvivorDomain j0 last hle)
@@ -105,10 +94,10 @@ theorem metric_compare_S107 (H : FiniteVolumeHyperbolicModel.{u}) (K : ObservedH
     rw [ha]
     exact mul_nonneg (inv_nonneg.mpr ht0.le) (metric_inner_self_nonneg _ _ _)
   constructor
-  · -- `h/4 ≤ a/2 ≤ b`
+  ·
     have : a ≤ 2 * b := by nlinarith
     nlinarith
   · have : b ≤ 2 * a := by nlinarith
     nlinarith
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

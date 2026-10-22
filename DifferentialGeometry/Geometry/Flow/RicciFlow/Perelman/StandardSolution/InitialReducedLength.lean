@@ -12,11 +12,11 @@ open Bundle Manifold Set MeasureTheory DifferentialGeometry
 open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Perelman
 open scoped ContDiff Manifold Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 private theorem initialFan_early_algebra
     (Λ Q r b C : ℝ) (hΛ : 0 ≤ Λ) (hQ : 0 ≤ Q)
@@ -272,6 +272,6 @@ theorem exists_redLength_initial_ball_late [ConnectedSpace M]
     (initialFan_late_algebra (Module.finrank ℝ E) Λ Q r a b δ
       (Nat.cast_nonneg _) (Real.exp_pos _).le hQ ha hab hδ hδeq)
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end

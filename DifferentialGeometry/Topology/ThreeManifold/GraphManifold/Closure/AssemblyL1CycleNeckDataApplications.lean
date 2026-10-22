@@ -1,27 +1,17 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyL1CycleNeckData
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyL1ModelNormalFormApplications
 
-/-!
-# Consumers of G3b′ from neck data (lane ASM-L1b3, group G2a)
-
-* `BallHandleCycle.nonempty_solidTorus_of_neckData`: L1 from the neck data of T1′ — the normal
-  form of `BallHandleCycle.cycleNormalForm_of_neckData` glued to the model normal form
-  (`BallHandleCycle.nonempty_diffeomorph_of_cycleNormalForm`) gives a diffeomorphism of the
-  standard solid torus onto the union piece of the cycle.
-* `ballRim_eq_iff`: `ballRim` inverts `rimBall` at a fixed end.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 local instance diskCharts_ASML1b3E : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
@@ -29,7 +19,6 @@ local instance diskCharts_ASML1b3E : ChartedSpace (EuclideanHalfSpace 2) (Closed
 local instance ballCharts_ASML1b3E : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 2
 
-/-- `ballRim len · b` and `rimBall len · b` are inverse to each other. -/
 theorem ballRim_eq_iff {len : ℕ} {j k : Fin len} {b : Bool} :
     ballRim len j b = k ↔ rimBall len k b = j := by
   constructor
@@ -38,7 +27,6 @@ theorem ballRim_eq_iff {len : ℕ} {j k : Fin len} {b : Bool} :
   · rintro rfl
     exact ballRim_rimBall len k b
 
-/-- **L1 from the neck data of T1′.** -/
 theorem BallHandleCycle.nonempty_solidTorus_of_neckData {W : CompactCarrier.{u}}
     (C : BallHandleCycle W) {ε : ℝ} (hε : 0 < ε) (hε' : ε ≤ 1 / 8)
     (N : Fin C.len → Bool → PartialDiffeomorph 𝓘(ℝ, EuclideanSpace ℝ (Fin 2) × ℝ) W.model
@@ -80,4 +68,4 @@ theorem BallHandleCycle.nonempty_solidTorus_of_neckData {W : CompactCarrier.{u}}
     hfillet hprodN hsb
   exact C.nonempty_diffeomorph_of_cycleNormalForm M
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

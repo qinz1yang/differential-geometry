@@ -2,17 +2,16 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Roun
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.UniversalScalarDifferentialBounds
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.UniversalDerivativesJetBridge
 
-
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Set
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
 open CanonicalNeighborhood CanonicalNeighborhood.FiniteHorn
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped _root_.DifferentialGeometry.Manifold ContDiff
 
 universe u
@@ -20,7 +19,6 @@ universe u
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
   PointedFlowData.t2TangentBundle
-
 
 theorem exists_universal_scalarDifferentialBounds_unconditional :
     ∃ η : ℝ, 1 ≤ η ∧
@@ -30,7 +28,6 @@ theorem exists_universal_scalarDifferentialBounds_unconditional :
   obtain ⟨C₁, _, h10⟩ := exists_universal_mixed_jet_bound_unconditional.{u} 1 0
   obtain ⟨C₂, _, h20⟩ := exists_universal_mixed_jet_bound_unconditional.{u} 2 0
   exact exists_universal_scalarDifferentialBounds h00 h10 h20
-
 
 theorem ancientKappa_scalar_scale_comparison_universal :
     ∃ η : ℝ, 1 ≤ η ∧
@@ -48,7 +45,6 @@ theorem ancientKappa_scalar_scale_comparison_universal :
   obtain ⟨C₂, _, h20⟩ := exists_universal_mixed_jet_bound_unconditional.{u} 2 0
   exact ancientKappa_scalar_scale_comparison_of_universal h00 h10 h20
 
-
 theorem exists_kappa_universal_derivatives (a b : ℕ) :
     ∃ C : ℝ, 0 < C ∧ ∀ kappa : ℝ, 0 < kappa →
       ∀ P : PointedFlowData.{u, 0, 0} (I := I3) ancientTimeInterval,
@@ -57,4 +53,4 @@ theorem exists_kappa_universal_derivatives (a b : ℕ) :
   obtain ⟨C₁, _, hround⟩ := exists_round_mixed_jet_bound.{u} a b
   exact exists_kappa_universal_derivatives_of_round a b hround
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

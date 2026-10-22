@@ -6,7 +6,7 @@ noncomputable section
 open Set Manifold DifferentialGeometry
 open DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff
-namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.StandardCap
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev E4 := EuclideanSpace ℝ (Fin 4)
 private abbrev S3 := Metric.sphere (0 : E4) 1
@@ -81,4 +81,4 @@ theorem compactDoubleCapPartialDiffeomorph_pullback (north : S3) (R : ℝ)
       (mfderiv (𝓡 3) (𝓡 3) (compactDoubleCapPartialDiffeomorph north R) x v)
       (mfderiv (𝓡 3) (𝓡 3) (compactDoubleCapPartialDiffeomorph north R) x w) = metric.inner x v w :=
   compactDoubleMetric_cap_pullback north R hR x hx v w
-end DifferentialGeometry.PDE.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.StandardCap

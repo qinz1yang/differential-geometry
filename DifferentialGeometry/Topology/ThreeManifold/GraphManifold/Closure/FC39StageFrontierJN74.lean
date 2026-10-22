@@ -1,33 +1,18 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageCornerPatchJN74
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0CornersV2
 
-/-!
-# Draft 74, `local_faces`, step 0: the frontier of `C₁` meets the frontier of `M₃` in a fibre point
-
-Lane S-JUNCTIONS (by S-JUNCTIONS4), G23 part 1 (suffix `_JN74`). On any rows
-`R : StageCutRows74 A D` (no chain input):
-
-* `StageCutRows74.fibre_nonempty_JN74`: every circle fibre is non-empty (the trivialization);
-* `StageCutRows74.mem_cbase_iff_fibre_subset_JN74`: `c ∈ C₁ ↔ fibre c ⊆ M₃` (the saturation
-  `M₃ = proj⁻¹ C₁` of the circle facts);
-* `StageCutRows74.exists_frontier_fibre_point_JN74`: for `c ∈ ∂C₁` some point of the circle fibre
-  over `c` is not in the interior of `M₃` (closed projection);
-* `StageCutRows74.relInt_edgeSet_eq_JN74`: from `edgeSet ∩ M₃ = vertical` and `edgeSet ⊆ M₂`, the
-  relative interior of `M^edge` in `M₂` is `M^edge ∖ vertical`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} {A : SmoothStageGeometry74 W E}
   {D : StageCutChoice74 A}
@@ -36,13 +21,11 @@ namespace StageCutRows74
 
 variable (R : StageCutRows74 A D)
 
-/-- Every circle fibre is non-empty. -/
 theorem fibre_nonempty_JN74 (c : R.circle.Base) : (R.circle.fibre c).Nonempty := by
   obtain ⟨x, hx⟩ := R.circle.proj_surjective_GGFF c
   exact ⟨x, x, hx, rfl⟩
 
 variable {R} {c : R.circle.Base} in
-/-- **`c ∈ C₁` iff the whole fibre lies in `M₃`** (saturation of `M₃`). -/
 theorem mem_cbase_iff_fibre_subset_JN74 :
     c ∈ R.circle.cbase ↔ R.circle.fibre c ⊆ D.M₃ := by
   have hreg := D.region_circleBundle74_eq_M₃ R.circleFacts
@@ -62,7 +45,6 @@ theorem mem_cbase_iff_fibre_subset_JN74 :
     rw [← hx]
     exact hy
 
-/-- **A frontier point of `C₁` has a fibre point outside the interior of `M₃`.** -/
 theorem exists_frontier_fibre_point_JN74 {c : R.circle.Base} (hc : c ∈ frontier R.circle.cbase) :
     ∃ x ∈ R.circle.fibre c, x ∉ interior D.M₃ := by
   by_contra hcon0
@@ -87,7 +69,6 @@ theorem exists_frontier_fibre_point_JN74 {c : R.circle.Base} (hc : c ∈ frontie
     exact hxM (interior_subset hxi)
   exact hc.2 (mem_interior.2 ⟨_, hsub, hU, hcU⟩)
 
-/-- **The relative interior of `M^edge` in `M₂` is `M^edge ∖ vertical`.** -/
 theorem relInt_edgeSet_eq_JN74 (hreg : D.edgeSet ∩ D.M₃ = R.edge.vertical)
     (hsub : D.edgeSet ⊆ D.M₂) :
     relInt D.M₂ D.edgeSet = D.edgeSet \ R.edge.vertical := by
@@ -108,4 +89,4 @@ theorem relInt_edgeSet_eq_JN74 (hreg : D.edgeSet ∩ D.M₃ = R.edge.vertical)
 
 end StageCutRows74
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

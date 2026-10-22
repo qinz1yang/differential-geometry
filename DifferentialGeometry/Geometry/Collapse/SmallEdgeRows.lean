@@ -4,11 +4,6 @@ import DifferentialGeometry.Geometry.Geodesic.Naturality.PullbackCross
 import DifferentialGeometry.Geometry.Exponential.FiniteMetric.SmoothAgreement
 import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Smoothness
 
-/-!
-The same small model preserves edge-set distances and complete geodesics.
-Minimizing directions use the actual finite exponential map and its smooth agreement.
--/
-
 set_option autoImplicit false
 
 noncomputable section

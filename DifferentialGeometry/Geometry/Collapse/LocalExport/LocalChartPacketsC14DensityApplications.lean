@@ -1,18 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14Density
 
-/-!
-# LFR44 item 2 in the form used by FDC01 (replacement index, steps 6–7)
-
-Lane C14-FAM3. Blueprint 207B, FDC01 (B:7217–7222): at an edge centre `p_i` of the one-stratum
-which is nonslim, the weak border witness `q'` of (WB) (`d(q', p_i) < 4.1Δρ(p_i)`, lane C14-FDC1's
-`fdc01_border_witness_FDC1` / `fdc01_original_steps_C14`) has, by LFR44 item 2, a strong edge `p`
-with `d(p, q') < ρ(p)`, and `covers_strong` gives a selected edge centre `j` with
-`d(p, j) < Δρ(j)`; hence `d(q', j) < (Δ + 2)ρ(j) ≤ 2Δρ(j)`.
-
-* `LocalChartPacketsC14D.fdc01_replacement_centre_FAM3`: this statement on the final family
-  `LocalChartPacketsC14D` (both the strong edge and the centre are returned).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -20,7 +7,7 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology NNReal
 open DifferentialGeometry.Geometry.Riemannian
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -37,10 +24,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
 
-/-- **FDC01, steps 6–7** (B:7217–7222): a nonslim one-stratum point `i` (in FDC01 an edge
-centre) and a weak edge `q'` with `d(q', i) < 4.1Δρ(i)` (the output of (WB)) give a strong edge
-`a` with `d(q', a) < ρ(a)` and an edge centre `j` of the SAME family with `d(a, j) < Δρ(j)`,
-`d(q', j) < (Δ + 2)ρ(j)` and `d(q', j) < 2Δρ(j)`. -/
 theorem LocalChartPacketsC14D.fdc01_replacement_centre_FAM3
     (P : LocalChartPacketsC14D X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz) (hΛ : 0 ≤ Λ) (hΔΛ : 100 * Δ * Λ ≤ 1 / 100) (hΔ : 2 ≤ Δ)

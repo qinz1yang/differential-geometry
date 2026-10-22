@@ -13,7 +13,7 @@ import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.SignedCylinde
 
 noncomputable section
 
-open Set GC.Endpoint
+open Set DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Topology
@@ -61,7 +61,7 @@ end DifferentialGeometry.Topology
 
 noncomputable section
 
-open Set GC.Endpoint
+open Set DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Topology
@@ -167,7 +167,7 @@ end DifferentialGeometry.Topology
 
 noncomputable section
 
-open Set GC.Endpoint
+open Set DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Topology
@@ -224,7 +224,7 @@ end DifferentialGeometry.Topology
 
 noncomputable section
 
-open Set GC.Endpoint GC.GraphManifold
+open Set DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Topology
@@ -303,7 +303,7 @@ end DifferentialGeometry.Topology
 
 noncomputable section
 
-open Set GC.Endpoint GC.GraphManifold
+open Set DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.CuspTruncation.FiniteCuspTruncation
@@ -341,7 +341,7 @@ theorem exists_boundaryTori_cylindricalCore_image
     [T2Space M]
     (O : ManifoldOrientation (𝓡 3) M 3) (e : QΓ ≃ₜ M)
     (he : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ (e ∘ πΓ))
-    (F : ∀ ξ : D.centers, Diffeomorph torusModel 𝓘(ℝ, Fin 2 → ℝ) Torus (S ξ) ∞)
+    (F : ∀ ξ : D.centers, Diffeomorph torusModel 𝓘(ℝ, Fin 2 → ℝ) Topology.Torus (S ξ) ∞)
     {n : ℕ} (σ : Fin n ≃ D.centers) (R : D.centers → ℝ) (hR : ∀ ξ, 0 < R ξ) :
     let K := e '' Topology.cylindricalCore (fun ξ => D.horoballCylinderMap hΓ ξ) R
     ∃ (hK : IsCompact K) (A : Topology.SmoothBoundaryAtlas (𝓡 3) 3 K),
@@ -353,7 +353,7 @@ theorem exists_boundaryTori_cylindricalCore_image
         (∀ i q, (T.torusMap i q).val =
           e (D.horoballCylinderMap hΓ (σ i) (F (σ i) q, ⟨R (σ i), (hR (σ i)).le⟩))) ∧
         ∀ i q (t : Ico (0 : ℝ) 1),
-          (T.collar i (q, halfPoint t.val t.property.1)).val =
+          (T.collar i (q, halfSpacePoint t.val t.property.1)).val =
             e (D.horoballCylinderMap hΓ (σ i)
               (F (σ i) q, ⟨R (σ i) - (R (σ i) / 2) * t.val,
                 by
@@ -377,10 +377,10 @@ theorem exists_boundaryTori_cylindricalCore_image
     rw [← e.image_interior, ← e.image_closure, D.closure_interior_cylindricalCore hΓ R hR]
   choose P hsource htarget hzero hforward hinverse using fun ξ =>
     D.exists_partialDiffeomorph_horoballCylinderMap_at_depth ξ e he (F ξ) (R ξ) (hR ξ)
-  have hzero_eq (ξ : D.centers) (q : Torus) :
+  have hzero_eq (ξ : D.centers) (q : Topology.Torus) :
       P ξ (q, 0) = e (D.horoballCylinderMap hΓ ξ (F ξ q, ⟨R ξ, (hR ξ).le⟩)) := by
     simpa only [add_zero] using hforward ξ (q, 0) (by simpa only [add_zero] using hR ξ)
-  have hside (ξ : D.centers) (z : Torus × ℝ) (hz : z ∈ (P ξ).source) :
+  have hside (ξ : D.centers) (z : Topology.Torus × ℝ) (hz : z ∈ (P ξ).source) :
       P ξ z ∈ K ↔ z.2 ≤ 0 := by
     have hz' : 0 < R ξ + z.2 := by
       rw [hsource] at hz
@@ -411,7 +411,7 @@ theorem exists_boundaryTori_cylindricalCore_image
     have hzx : z = x := e.injective (hzy.trans hxy.symm)
     exact disjoint_left.mp (D.pairwise_disjoint_range_horoballCylinderMap hΓ hξη)
       hx (hzx ▸ hz)
-  have hfrontier : frontier K = ⋃ i, range (fun q : Torus => P (σ i) (q, 0)) := by
+  have hfrontier : frontier K = ⋃ i, range (fun q : Topology.Torus => P (σ i) (q, 0)) := by
     change frontier (e '' _) = _
     rw [← e.image_frontier, D.frontier_cylindricalCore hΓ R (fun ξ => (hR ξ).le)]
     ext y
@@ -439,7 +439,7 @@ theorem exists_boundaryTori_cylindricalCore_image
   · intro i q
     exact (hz i q).trans (hzero_eq (σ i) q)
   · intro i q t
-    have ht : (q, halfPoint t.val t.property.1) ∈ halfCollarSource := t.property.2
+    have ht : (q, halfSpacePoint t.val t.property.1) ∈ halfCollarSource := t.property.2
     rw [hc i _ ht]
     have hp : 0 < R (σ i) + -(R (σ i) / 2) * t.val := by
       have hh := mul_lt_of_lt_one_right (half_pos (hR (σ i))) t.property.2

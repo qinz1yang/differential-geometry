@@ -4,24 +4,16 @@ import DifferentialGeometry.Topology.Manifold.ConnectedComponent
 
 set_option autoImplicit false
 
-/-!
-# CX-SPINE G2：disconnected compact slice 的实际 minimizing segment
-
-有限半径球内的两点属于同一 connected component。限制到该开闭紧分支，应用
-Hopf–Rinow，再由 restrictOpen 的距离等式回到原 metric；不假设整个 stage connected。
--/
-
 noncomputable section
 
 open Set DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- 紧流形的有限半径球中实际生产一条保持原 metric 距离的 smooth minimizing segment。 -/
 theorem exists_seed_segment_of_compact_CXSP
     {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold ThreeModel ∞ M] [T2Space M] [CompactSpace M]
@@ -62,4 +54,4 @@ theorem exists_seed_segment_of_compact_CXSP
   intro a ha b hb
   rw [← hdistU, ← hfinite, hdist a ha b hb]
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

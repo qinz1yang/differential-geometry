@@ -1,12 +1,11 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.RadialCircleDefiners
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.RadialCircleDefiners
 
 set_option autoImplicit false
 noncomputable section
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology RealInnerProductSpace
-namespace GC.GraphManifold.Assembly.FC39P0.X135Radial
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X135Radial
 
 def radialRoundingAmbient (z : EuclideanSpace ℝ (Fin 2)) : ℝ :=
   (‖z‖ ^ 2 - (3 / 4 : ℝ)) * (‖z‖ ^ 2 - (7 / 8 : ℝ))
@@ -93,4 +92,4 @@ theorem radialCircleRounding_compact : IsCompact {b | radialCircleRounding b ≤
   rw [radialCircleRounding_sublevel]
   exact radialCircleCornerBase_compact
 
-end GC.GraphManifold.Assembly.FC39P0.X135Radial
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X135Radial

@@ -107,7 +107,6 @@ theorem IsCylindricalDiagram.preimage_circle_eq_of_spanning_arc
   · have heq : x = γ 0 := (Prod.ext (hseam hx (Or.inl h.2)) h.2).trans hγ0.symm
     exact heq ▸ hγ.bijOn.mapsTo hzero
 
-
 theorem IsCylindricalDiagram.exists_isPLHomeomorphOn_Icc_preimage_circle_of_singleton_seam
     {E : Type} {F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]

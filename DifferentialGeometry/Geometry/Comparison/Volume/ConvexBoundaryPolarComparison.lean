@@ -1,39 +1,6 @@
 import DifferentialGeometry.Analysis.Integration.Measure.Lebesgue.RatioMonotonicity
 import DifferentialGeometry.Geometry.Comparison.Volume.Model
 
-/-!
-# BSA02: relative volume comparison with exits (abstract kernel)
-
-Blueprint `master207B.tex`, BSA02 (`lem:fibration-convex-boundary-volume-comparison`,
-lines 7674–7762): on a compact Riemannian three-manifold with strictly convex boundary, with
-`Ric ≥ −2κ² g` on `B_M(p, L)`, `Vol B_M(p, b) / V_κ(b) ≤ Vol B_M(p, a) / V_κ(a)` for
-`0 < a ≤ b < L`, also at the endpoint by volume continuity, including centres on the boundary.
-
-The tree has no polar calculus on manifolds with boundary (exit times, minimizers avoiding a convex
-boundary, the inward hemisphere at boundary centres), so this module proves the measure-theoretic
-core of the blueprint proof for ABSTRACT polar data: a measure space `Θ` of initial directions
-(the sphere, or the inward hemisphere at a boundary centre), radial Jacobians `J θ`, alive sets
-`A θ` (the times before the first boundary exit / loss of minimality; down-closed), a model density
-`m`, and a volume function `vol` with the polar formula
-`vol t = ∫_Θ ∫_{(0,t]} 1_{A θ} J θ` (`hpolar`).
-
-* `bsa02_stopped_cross`: a nonnegative Jacobian with `J/m` nonincreasing on its alive set,
-  extended by zero after the stopping time, satisfies the cross inequality (no adverse exit term).
-* `bsa02_volume_cross`: the cross form `vol b · V(a) ≤ vol a · V(b)`, `V(t) = ∫_{(0,t]} m`.
-* `bsa02_volume_cross_endpoint`: the endpoint `b = L` under volume continuity
-  `vol L = ⨆_{b ∈ (0,L)} vol b`.
-* `bsa02_volume_ratio`: the ratio form (BSA02.a) for finite volumes.
-* `bsa02_modelVolume_cross`: the same with the model of the LC02 interface,
-  `V_κ = modelVolume (−κ²) 3`, and the blueprint's hypothesis `J θ / s_κ²` nonincreasing.
-
-Missing actual-manifold inputs (none is assumed as a named Prop; each is an explicit hypothesis
-of the kernel): the polar formula with exit times on a compact manifold with strictly convex
-boundary (`hpolar`, needs: minimizers do not touch the convex boundary at interior times, the
-inward hemisphere at boundary centres, measure-zero cut and critical sets); the Riccati/Jacobi
-comparison of `J θ / s_κ²` along interior rays under `Ric ≥ −2κ²` (`hratio`; the tree has it
-for complete boundaryless manifolds, `intrModelRatioOfFrame_on`); volume continuity at `L`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -43,9 +10,6 @@ open scoped ENNReal
 
 namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 
-/-- One direction: a nonnegative Jacobian whose ratio to a positive model density is
-nonincreasing on its (down-closed) alive set, extended by zero afterwards, satisfies the cross
-inequality on `(0, L)`. -/
 theorem bsa02_stopped_cross {J m : ℝ → ℝ} {A : Set ℝ} {L : ℝ} (hJ : ∀ t, 0 ≤ J t)
     (hm : ∀ t ∈ Ioo 0 L, 0 < m t) (hdown : ∀ a b, 0 < a → a ≤ b → b ∈ A → a ∈ A)
     (hratio : AntitoneOn (fun t => J t / m t) (A ∩ Ioo 0 L)) {a b : ℝ} (ha : 0 < a)
@@ -65,9 +29,6 @@ theorem bsa02_stopped_cross {J m : ℝ → ℝ} {A : Set ℝ} {L : ℝ} (hJ : �
   · rw [indicator_of_notMem hbA, ENNReal.ofReal_zero, zero_mul]
     exact bot_le
 
-/-- BSA02 kernel, cross form: with the polar formula `vol t = ∫_Θ ∫_{(0,t]} 1_{A θ} J θ` on
-`(0, L)` and `J θ / m` nonincreasing on each alive set, `vol b · V(a) ≤ vol a · V(b)` for
-`0 < a ≤ b < L`, where `V(t) = ∫_{(0,t]} m`. -/
 theorem bsa02_volume_cross {Θ : Type*} [MeasurableSpace Θ] (ν : Measure Θ) (J : Θ → ℝ → ℝ)
     (A : Θ → Set ℝ) (m : ℝ → ℝ) {L : ℝ} (vol : ℝ → ℝ≥0∞) (hJ : ∀ θ t, 0 ≤ J θ t)
     (hm : ∀ t ∈ Ioo 0 L, 0 < m t) (hdown : ∀ θ a b, 0 < a → a ≤ b → b ∈ A θ → a ∈ A θ)
@@ -102,7 +63,6 @@ theorem bsa02_volume_cross {Θ : Type*} [MeasurableSpace Θ] (ν : Measure Θ) (
     _ = (∫⁻ θ, (∫⁻ s in Ioc 0 a, ENNReal.ofReal ((A θ).indicator (J θ) s)) ∂ν) *
           ∫⁻ s in Ioc 0 b, ENNReal.ofReal (m s) := lintegral_mul_const' _ _ hfin
 
-/-- BSA02 at the endpoint `b = L`, by volume continuity `vol L = ⨆_{b ∈ (0, L)} vol b`. -/
 theorem bsa02_volume_cross_endpoint {Θ : Type*} [MeasurableSpace Θ] (ν : Measure Θ)
     (J : Θ → ℝ → ℝ) (A : Θ → Set ℝ) (m : ℝ → ℝ) {L : ℝ} (vol : ℝ → ℝ≥0∞)
     (hJ : ∀ θ t, 0 ≤ J θ t) (hm : ∀ t ∈ Ioo 0 L, 0 < m t)
@@ -130,7 +90,6 @@ theorem bsa02_volume_cross_endpoint {Θ : Type*} [MeasurableSpace Θ] (ν : Meas
       _ ≤ vol a * ∫⁻ s in Ioc 0 L, ENNReal.ofReal (m s) :=
         mul_le_mul' le_rfl (lintegral_mono_set (Ioc_subset_Ioc le_rfl haL.le))
 
-/-- BSA02, ratio form (BSA02.a) for finite volumes: `vol b / V(b) ≤ vol a / V(a)`. -/
 theorem bsa02_volume_ratio {Θ : Type*} [MeasurableSpace Θ] (ν : Measure Θ) (J : Θ → ℝ → ℝ)
     (A : Θ → Set ℝ) (m : ℝ → ℝ) {L : ℝ} (vol : ℝ → ℝ≥0∞) (hJ : ∀ θ t, 0 ≤ J θ t)
     (hm : ∀ t ∈ Ioo 0 L, 0 < m t) (hdown : ∀ θ a b, 0 < a → a ≤ b → b ∈ A θ → a ∈ A θ)
@@ -161,11 +120,9 @@ theorem bsa02_volume_ratio {Θ : Type*} [MeasurableSpace Θ] (ν : Measure Θ) (
   rw [div_le_div_iff₀ (hVpos b hbL) (hVpos a haL)]
   exact h'
 
-/-- The model area `modelArea (−κ²) 3 = 4π s_κ²` is positive on `(0, ∞)`. -/
 theorem bsa02_modelArea_pos (κ : ℝ) {t : ℝ} (ht : 0 < t) : 0 < modelArea (-(κ ^ 2)) 3 t :=
   modelArea_pos (by decide) ⟨ht, fun h => absurd h (not_lt.mpr (neg_nonpos.mpr (sq_nonneg κ)))⟩
 
-/-- `∫_{(0,t]} modelArea (−κ²) 3 = V_κ(t)` as an extended real. -/
 theorem bsa02_lintegral_modelArea (κ : ℝ) {t : ℝ} (ht : 0 ≤ t) :
     ∫⁻ s in Ioc 0 t, ENNReal.ofReal (modelArea (-(κ ^ 2)) 3 s) =
       ENNReal.ofReal (modelVolume (-(κ ^ 2)) 3 t) := by
@@ -175,7 +132,6 @@ theorem bsa02_lintegral_modelArea (κ : ℝ) {t : ℝ} (ht : 0 ≤ t) :
   filter_upwards [ae_restrict_mem measurableSet_Ioc] with s hs
   exact (bsa02_modelArea_pos κ hs.1).le
 
-/-- The blueprint's ratio `J/s_κ²` and the ratio `J/modelArea` differ by the factor `4π`. -/
 theorem bsa02_antitoneOn_div_modelArea {J : ℝ → ℝ} {S : Set ℝ} (κ : ℝ)
     (hratio : AntitoneOn (fun t => J t / modelRadius (-(κ ^ 2)) t ^ 2) S) :
     AntitoneOn (fun t => J t / modelArea (-(κ ^ 2)) 3 t) S := by
@@ -193,9 +149,6 @@ theorem bsa02_antitoneOn_div_modelArea {J : ℝ → ℝ} {S : Set ℝ} (κ : ℝ
   simp only [key]
   exact div_le_div_of_nonneg_right (hratio hx hy hxy) hc.le
 
-/-- BSA02 with the model of the LC02 interface: if `J θ / s_κ²` is nonincreasing on every alive
-set inside `(0, L)` and the polar formula holds, then
-`Vol(b) · V_κ(a) ≤ Vol(a) · V_κ(b)` for `0 < a ≤ b < L`, `V_κ = modelVolume (−κ²) 3`. -/
 theorem bsa02_modelVolume_cross {Θ : Type*} [MeasurableSpace Θ] (ν : Measure Θ)
     (J : Θ → ℝ → ℝ) (A : Θ → Set ℝ) (κ : ℝ) {L : ℝ} (vol : ℝ → ℝ≥0∞)
     (hJ : ∀ θ t, 0 ≤ J θ t) (hdown : ∀ θ a b, 0 < a → a ≤ b → b ∈ A θ → a ∈ A θ)
@@ -213,7 +166,6 @@ theorem bsa02_modelVolume_cross {Θ : Type*} [MeasurableSpace Θ] (ν : Measure 
     (fun _ _ => (modelArea_continuous _ _).integrableOn_Ioc) hpolar ha hab hb
   rwa [bsa02_lintegral_modelArea κ ha.le, bsa02_lintegral_modelArea κ (ha.le.trans hab)] at h
 
-/-- BSA02 with the LC02 model at the endpoint `b = L` (volume continuity). -/
 theorem bsa02_modelVolume_cross_endpoint {Θ : Type*} [MeasurableSpace Θ] (ν : Measure Θ)
     (J : Θ → ℝ → ℝ) (A : Θ → Set ℝ) (κ : ℝ) {L : ℝ} (vol : ℝ → ℝ≥0∞)
     (hJ : ∀ θ t, 0 ≤ J θ t) (hdown : ∀ θ a b, 0 < a → a ≤ b → b ∈ A θ → a ∈ A θ)

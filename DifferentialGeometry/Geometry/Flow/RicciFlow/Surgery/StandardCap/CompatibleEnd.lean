@@ -8,7 +8,7 @@ open Set DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.
 open DifferentialGeometry.Analysis
 open scoped Manifold
 
-namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.StandardCap
 
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev S2 := Metric.sphere (0 : E3) 1
@@ -40,4 +40,4 @@ theorem exists_compatible_end_collar {ε : ℝ} (hε : 0 < ε) :
   exact ⟨A, hA, hsmall, fun q hq u v hp =>
     sectionalCurvature_conformalChart_pos q hq.2 u v hp, hsigns, hnorm⟩
 
-end DifferentialGeometry.PDE.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.StandardCap

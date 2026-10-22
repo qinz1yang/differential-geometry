@@ -1,33 +1,16 @@
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainEdgeStage74
 import DifferentialGeometry.Topology.Manifold.LinearChartSurj74
 
-/-!
-# Draft 74 §4.1 / G31: the actual circle stage `q₀ : parent → W₁` on the member (closed route)
-
-Lane C14-REG-CHAIN (by S-REG-CHAIN2), G31, the circle analogue of
-`StaticRegisterV4ChainEdgeStage74` (stage level; the circle bundle's cut-dependent fields — local
-trivializations over the good base, whole-circle properness, `cbase`, saturation of `M₃` — are the
-C0 / FDC03 exits). Over the FULL final base `W₁ = finalBase_BAS 0` (model `𝓡 2`,
-`A.circleChartedSpace`):
-
-* `circleParent_R74 S := M.ψ(U₁)` (FC33's threshold-5 circle domain, open) inside `int W`;
-* `circleProj_R74 S A : C(circleParent, W₁)`, the FINAL map `q₀ ∘ M.ψ⁻¹`, smooth into `W₁`
-  (`circleProj_smooth_R74`) and a submersion onto the abstract surface `W₁`
-  (`circleProj_submersion_R74`: the chart-form threshold-5 submersion `κ_j ∘ π₁E` of D74-2 row 5
-  transfers because `dim W₁ = 2 = dim ℝ²`, `LinearChartSurj74`).
-Universe: `W : CompactCarrier.{0}`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry GC.Endpoint GC.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Analysis
 open DifferentialGeometry.Topology.Manifold
-open GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -44,11 +27,9 @@ variable {K : ℕ} {T : ClosedThresholdsV4 (earlyDataSharedV4 K)}
   {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
   (S : ClosedChainEZRowsSource_RGC K R M δ εr Λz)
 
-/-- FC33's threshold-5 circle domain `U₁` (open in `X`). -/
 abbrev circleDomain_R74 : Set M.X :=
   gafStageDomain5_BAS S.F.family.toLocalChartPacketsC14.toLocalChartPackets 0
 
-/-- **The open circle parent on `W`**: `M.ψ(U₁)`. -/
 def circleParent_R74 : TopologicalSpace.Opens W.Carrier :=
   ⟨M.ψ '' S.circleDomain_R74,
     M.ψ.toHomeomorph.isOpenMap _ (isOpen_gafStageDomain5_R74 _ 0)⟩
@@ -61,14 +42,12 @@ theorem mem_circleParent_R74 {S : ClosedChainEZRowsSource_RGC K R M δ εr Λz} 
   · intro h
     exact ⟨M.ψ.symm x, h, M.ψ.apply_symm_apply x⟩
 
-/-- The circle parent lies in the interior of `W` (`∂W = ∅` from the model). -/
 theorem circleParent_interior_R74 : (S.circleParent_R74 : Set W.Carrier) ⊆ W.interior := by
   have : BoundarylessManifold W.model W.Carrier :=
     ModelWithCorners.Boundaryless.of_boundary_eq_empty M.boundary_empty_R74
   intro x _
   exact BoundarylessManifold.isInteriorPoint
 
-/-- **The actual circle projection on the parent**: the final map `q₀ ∘ M.ψ⁻¹` into `W₁`. -/
 def circleProj_R74 (A : SmoothStageBases74 S) :
     C(S.circleParent_R74, ↥(S.chain.toChain.finalBase_BAS 0)) where
   toFun x := ⟨S.stageProjW_R74 0 x.1,
@@ -76,7 +55,6 @@ def circleProj_R74 (A : SmoothStageBases74 S) :
   continuous_toFun :=
     ((S.stageProjW_smooth_R74 0).continuous.comp continuous_subtype_val).subtype_mk _
 
-/-- **`q₀ ∘ M.ψ⁻¹` is smooth into `W₁`** (model `𝓡 2`). -/
 theorem circleProj_smooth_R74 (A : SmoothStageBases74 S) :
     letI := A.circleChartedSpace
     ContMDiff W.model (𝓡 2) ∞ (S.circleProj_R74 A) := by
@@ -96,8 +74,6 @@ theorem circleProj_smooth_R74 (A : SmoothStageBases74 S) :
     rfl
   · exact (S.stageProjW_smooth_R74 0).comp contMDiff_subtype_val
 
-/-- **The threshold-5 submersion on the abstract surface `W₁`**: the chart-form submersion of
-D74-2 row 5 (`κ_j ∘ π₁E` onto `ℝ²` at a point of `U₁`) transfers to `q₀ ∘ M.ψ⁻¹ : parent → W₁`. -/
 theorem circleProj_submersion_R74 (A : SmoothStageBases74 S) :
     letI := A.circleChartedSpace
     ∀ x : S.circleParent_R74, Surjective (mfderiv W.model (𝓡 2) (S.circleProj_R74 A) x) := by

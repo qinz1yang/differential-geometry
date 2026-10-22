@@ -37,7 +37,6 @@ theorem MapCPConvergenceOn.fderiv
     exact hN n hn (r + 1) (Nat.add_le_add_right hr 1) x hx
   exact eventually_atTop.mp htail
 
-
 theorem finite_fderiv_convergence
     {U L : Set E} (hU : IsOpen U) (hLU : L ⊆ U) (n : ℕ)
     {f : ℕ → E → F} {g : E → F}

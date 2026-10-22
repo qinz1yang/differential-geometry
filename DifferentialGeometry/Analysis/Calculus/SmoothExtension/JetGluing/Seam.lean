@@ -160,7 +160,6 @@ theorem contMDiffAt_ite_of_jet_match {fL fR : ℝ → M} {a b x₀ : ℝ} (ha : 
   rw [hglue]
   exact ContDiffAt.contMDiffAt hchart
 
-
 end SmoothExtension
 end Analysis
 end DifferentialGeometry

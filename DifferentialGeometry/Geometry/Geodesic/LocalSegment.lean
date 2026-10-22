@@ -2,7 +2,6 @@ import DifferentialGeometry.Geometry.Geodesic.Local
 import DifferentialGeometry.Geometry.Geodesic.Equation.ProjectionDerivative
 import DifferentialGeometry.Geometry.Comparison.HopfRinow.GeodesicSpeedBound
 
-
 noncomputable section
 
 namespace DifferentialGeometry.Geometry.Riemannian.Geodesic

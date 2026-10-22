@@ -51,7 +51,6 @@ theorem curveEnergyDensity_contDiff (g : SmoothRiemannianMetric I M)
   rw [heq]
   exact hi.contDiff
 
-
 theorem curveEnergy_contDiff (g : SmoothRiemannianMetric I M)
     (f : ℝ × ℝ → M) (hf : ContMDiff 𝓘(ℝ, ℝ × ℝ) I ∞ f) (L : ℝ) :
     ContDiff ℝ ∞ (fun s => curveEnergy (I := I) g (fun t => f (s, t)) 0 L) := by

@@ -1,35 +1,16 @@
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainFdc04Fc39FinalJN74
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GeometryFiniteFCP
 
-/-!
-# Draft 74, FDC04's finite lists of `C₁` and `M₃` at `D_R`
-
-Lane S-JUNCTIONS (by S-JUNCTIONS5), G35 (suffix `_JN74`). The cut geometry `H = (rows, cover,
-faces, rims, corners)` of the produced stage geometry at `D_R` (exit `slimExitAt3_OCL`), assembled
-as `ClosedStageGeometryU74.geometry` does, with EVERY component produced: the rows `rows3At_JN74`,
-the cover `cover_at_OCL`, the faces `faces3_JN74`, the rims `exists_rims_of_faces3_JN74`, the corner
-descent `cornerDescent_at3_JN74` and the corner rank `cornerRankDescended_of_prim_JN74` with
-`hprim_at_JN74`:
-
-* `geometryAt3_JN74 : StageCutGeometry74 …`;
-* `fdc04_finite_lists_at_OCL_JN74`: `StageCutGeometry74.finite_lists_FCP` (S-FINCOMP): the circle
-  base `C₁` and the region `M₃` of the SAME cut (`K₃, D₃` of `D_R`, carried by `ψ`) are finite
-  disjoint unions of compact connected pieces;
-* `fdc04_fc39_finite_final_at_OCL_JN74`: the statement of `fdc04_fc39_final_at_OCL_JN74` (G34)
-  together with the finite lists;
-* `register_yields_fdc04_fc39_finite_final_JN74`: the register form.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry GC.Endpoint GC.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Analysis
 open DifferentialGeometry.Topology
-open GC.GraphManifold GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -51,8 +32,6 @@ variable (S : ClosedChainEZRowsSource_RGC K R M δ εr Λz) (B : ClosedBases74 S
   (hT : ClosedStrategyBelowV4 T (closedStrategyCompleteV4C (earlyDataSharedV4 K)))
   (hεr : εr < 1 / 2) (A : SmoothStageBases74 S) (hK : 5 ≤ K)
 
-/-- **Corner rank and descended data at every endpoint of `D_R`, produced** (from `hprim_at_JN74`
-through `cornerRankDescended_of_prim_JN74`, for any rim facts). -/
 theorem hrankAt3_JN74 (hNb : T.Nb = maxNb_V4C) (hcw : T.cw = maxCw_V4C)
     (Htail : ClosedFdcFacts74 (S.goodCut_OCL B hT hεr))
     (rims : JunctionRimFacts74 (S.stagesAtZ_OCL B hT hεr A).A (S.stagesAtZ_OCL B hT hεr A).cut
@@ -66,7 +45,6 @@ theorem hrankAt3_JN74 (hNb : T.Nb = maxNb_V4C) (hcw : T.cw = maxCw_V4C)
       (S.facesAt3_JN74 B hT hεr A hK hNb hcw Htail).facts rims e) b U heU hb hbreg hCU hN
 
 open Classical in
-/-- **The corner facts at `D_R`**: descent, rank and descended data at every endpoint, produced. -/
 def cornersAt3_JN74 (hNb : T.Nb = maxNb_V4C) (hcw : T.cw = maxCw_V4C)
     (Htail : ClosedFdcFacts74 (S.goodCut_OCL B hT hεr))
     (rims : JunctionRimFacts74 (S.stagesAtZ_OCL B hT hεr A).A (S.stagesAtZ_OCL B hT hεr A).cut
@@ -77,7 +55,6 @@ def cornersAt3_JN74 (hNb : T.Nb = maxNb_V4C) (hcw : T.cw = maxCw_V4C)
   rank := fun e => (S.hrankAt3_JN74 B hT hεr A hK hNb hcw Htail rims e).choose
   descended := fun e => (S.hrankAt3_JN74 B hT hεr A hK hNb hcw Htail rims e).choose_spec.some
 
-/-- **The rim facts at `D_R`, produced** (a chosen inhabitant of `exists_rims_of_faces3_JN74`). -/
 def rimsAt3_JN74 (hNb : T.Nb = maxNb_V4C) (hcw : T.cw = maxCw_V4C)
     (Htail : ClosedFdcFacts74 (S.goodCut_OCL B hT hεr)) :
     JunctionRimFacts74 (S.stagesAtZ_OCL B hT hεr A).A (S.stagesAtZ_OCL B hT hεr A).cut
@@ -90,8 +67,6 @@ def rimsAt3_JN74 (hNb : T.Nb = maxNb_V4C) (hcw : T.cw = maxCw_V4C)
     (S.facesAt3_JN74 B hT hεr A hK hNb hcw Htail).facts
     (S.hprim_at_JN74 B hT hεr A hK hNb hcw Htail))
 
-/-- **The cut geometry `H` at `D_R`, every component produced**: rows, cover (FDC04's point-set
-cover), faces (g1–g7), rims and corners. -/
 def geometryAt3_JN74 (hNb : T.Nb = maxNb_V4C) (hcw : T.cw = maxCw_V4C)
     (Htail : ClosedFdcFacts74 (S.goodCut_OCL B hT hεr)) :
     StageCutGeometry74 (S.stagesAtZ_OCL B hT hεr A).A (S.stagesAtZ_OCL B hT hεr A).cut where
@@ -103,9 +78,6 @@ def geometryAt3_JN74 (hNb : T.Nb = maxNb_V4C) (hcw : T.cw = maxCw_V4C)
   corners := S.cornersAt3_JN74 B hT hεr A hK hNb hcw Htail
     (S.rimsAt3_JN74 B hT hεr A hK hNb hcw Htail)
 
-/-- **FDC04's finite lists at `D_R`**: the circle base `C₁` of the rows and the region `M₃` of the
-produced cut (the carried `K₃, D₃` of `D_R`) are finite disjoint unions of compact connected
-pieces (`StageCutGeometry74.finite_lists_FCP` on `geometryAt3_JN74`). -/
 theorem fdc04_finite_lists_at_OCL_JN74 (hNb : T.Nb = maxNb_V4C) (hcw : T.cw = maxCw_V4C)
     (Htail : ClosedFdcFacts74 (S.goodCut_OCL B hT hεr)) :
     (∃ (m : ℕ) (Bc : Fin m → Set (S.rows3At_JN74 B hT hεr A hK hNb hcw Htail).circle.Base),
@@ -117,8 +89,6 @@ theorem fdc04_finite_lists_at_OCL_JN74 (hNb : T.Nb = maxNb_V4C) (hcw : T.cw = ma
   (S.geometryAt3_JN74 B hT hεr A hK hNb hcw Htail).finite_lists_FCP
 
 include A hK in
-/-- **The region `M₃` of `D_R` on the model `M.X`: finite list** (the pull-back of the list of the
-carried cut through `ψ`). -/
 theorem fdc04_finite_M₃_chain_at_OCL_JN74 (hNb : T.Nb = maxNb_V4C) (hcw : T.cw = maxCw_V4C)
     (Htail : ClosedFdcFacts74 (S.goodCut_OCL B hT hεr)) :
     ∃ (m : ℕ) (Bm : Fin m → Set M.X), (∀ i, IsCompact (Bm i)) ∧ (∀ i, IsConnected (Bm i)) ∧
@@ -138,8 +108,6 @@ theorem fdc04_finite_M₃_chain_at_OCL_JN74 (hNb : T.Nb = maxNb_V4C) (hcw : T.cw
       simpa using hy
 
 include A hK in
-/-- **The circle base `C₁` of `D_R` in the block space: finite list** (the image of the list of
-the rows' circle base under the identification embedding of the circle stage). -/
 theorem fdc04_finite_C₁_chain_at_OCL_JN74 (hNb : T.Nb = maxNb_V4C) (hcw : T.cw = maxCw_V4C)
     (Htail : ClosedFdcFacts74 (S.goodCut_OCL B hT hεr)) :
     ∃ (m : ℕ) (Bc : Fin m → Set S.blockSpace_R74), (∀ i, IsCompact (Bc i)) ∧
@@ -169,8 +137,6 @@ theorem fdc04_finite_C₁_chain_at_OCL_JN74 (hNb : T.Nb = maxNb_V4C) (hcw : T.cw
 
 end At
 
-/-- **FDC04's complete row, the FC39 fields and the finite lists of `C₁` and `M₃` at one source at
-`D_R`** (G34's statement and the finite lists for the same `K₃, D₃`). -/
 theorem fdc04_fc39_finite_final_at_OCL_JN74 (S : ClosedChainEZRowsSource_RGC K R M δ εr Λz)
     (B : ClosedBases74 S) (N : ClosedRowsNumericsAt74 S) (hK : 5 ≤ K) (A : SmoothStageBases74 S)
     (Htail : ClosedFdcFacts74 (S.goodCut_OCL B N.strategy_below N.eps_lt)) :
@@ -191,8 +157,6 @@ theorem fdc04_fc39_finite_final_at_OCL_JN74 (S : ClosedChainEZRowsSource_RGC K R
 
 end ClosedChainEZRowsSource_RGC
 
-/-- **Consumer: the register yields FDC04's complete row, the FC39 fields and the finite lists of
-`C₁`, `M₃` at `D_R`** (as `register_yields_fdc04_fc39_final_JN74` with the lists added). -/
 theorem register_yields_fdc04_fc39_finite_final_JN74 (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ x, 0 < x → 0 < A x) (Wseq : ℕ → CompactCarrier.{0})
     (gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier)

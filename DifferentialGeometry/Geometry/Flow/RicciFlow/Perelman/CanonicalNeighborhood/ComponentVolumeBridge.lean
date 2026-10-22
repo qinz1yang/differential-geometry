@@ -1,13 +1,14 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitnessBallVolume
+
 set_option autoImplicit false
 noncomputable section
 open Set MeasureTheory
 open scoped Manifold ContDiff ENNReal
-namespace GC.GeneralFlow
+namespace DifferentialGeometry.RicciFlow.Surgery
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 universe u
 private local instance : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp⟩
 
@@ -142,4 +143,4 @@ theorem canonicalConsumer (ε C1 C2 ν : ℝ) (hν : 0 < ν) :
   | positive whole data sec =>
     exact (hm (min_le_left _ _)).trans (h₀ W hchart (by rw [hA]; trivial) r hr hcurv)
 
-end GC.GeneralFlow
+end DifferentialGeometry.RicciFlow.Surgery

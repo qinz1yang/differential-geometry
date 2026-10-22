@@ -3,14 +3,6 @@ import DifferentialGeometry.Geometry.Exponential.Flat.IsometricDeckAction
 import Mathlib.Analysis.Calculus.FDeriv.Affine
 import Mathlib.Analysis.Calculus.AddTorsor.AffineMap
 
-/-!
-# Orientation of actual affine deck isometries
-
-An affine isometry commuting with a local diffeomorphism into an oriented three-manifold
-has positive linear determinant. The same statement applies to every member of the actual
-isometric deck affine group, using its original deck-map square.
--/
-
 set_option autoImplicit false
 
 noncomputable section

@@ -1,21 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HgapJ16DextJ16
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.HUVSurvivalClosure_P6L3
 
-/-!
-# hclosG ⇐ 条件形 `hdistC` + `hDext` + HI，去 `huni`（J16PT G4，后缀 `_J16`）
-
-O-CH11-HCLOSC 缺口见证 `hclosG_of_cover_uniformK_P6HC`（P6HclosCCondP6HC）的孪生：内联假设 `huni`
-（半径一致 K）换成 hPN 中心 driver 输出 `hDext`（`∀ φ ∃ ψ ∀ T, DepthExtendable`，`∀ A ∃ K(A)`）+ `hpin`
-（fixed HI，参数 `aP n + s`）+ `n + 1 ≤ R n`、`1 ≤ aSeed n`。结论（NotKBody:196 `hclosG` 体）与
-`hdistC` 前提逐字（生成器 `build-logs/scratch/J16PT/gen/gen_g4.py` 从源切片并 assert）。
-* `seed_closure_of_survival_HI_J16`：`seed_closure_of_survival_P6L3` 孪生，survival 换 G1
-  `survives_of_traced_ball_HI_J16`（覆盖因子 `exp(3Φ(9K)θ)`）。
-* **`hclosG_of_depthExt_HI_J16`**：半径 `D := Dw + 2(Dd + max Rad 0) + 1`、深度 `θb := max B 0 − σ₁ + 1`
-  先定，再由 `hDext` 取 `K(2D)`；`eventually_exp_le_two_J16` 给因子 ≤ 2，覆盖 `Dw + 2(Dd + max Rad 0) ≤ D`
-  与 K 无关；`hdistC`（余量 `L/4`）在 `(D, θb, K)` 处给 footprint，`L ≥ 0` eventually 放宽到 `L`；
-  子列 → `∀ᶠ` 由 `exists_const_eventually_of_subseq_P6AN`（常数无关的 P）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -25,12 +10,10 @@ open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measu
 open DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- **seed closure ⇐ 单侧 survival + 相对 hdist（单 history，`_J16`）**：`seed_closure_of_survival_P6L3`
-逐字，覆盖条件 `r + exp(3Φ(9K)θ) ℓ ≤ ρ`，多 HI 前提（同 G1）。 -/
 theorem seed_closure_of_survival_HI_J16 (H : ObservedHistory.{u})
     {Tn aSeed σ : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ Tn) (hsT : σ ≤ Tn)
     (has : aSeed ≤ σ) {pT : (H.stageAt Tn).Carrier}
@@ -96,8 +79,6 @@ theorem seed_closure_of_survival_HI_J16 (H : ObservedHistory.{u})
   rw [edist_stage_eq_P6L2 j hact τ _ _ _ x hs hpt] at h
   exact h
 
-/-- **hclosG ⇐ `hdistC` + `hDext` + HI（`_J16`，PROVED 相对 `hdistC`、`hDext`、`hpin`）**：结论 =
-NotKBody `hclosG` 体逐字（= `hclosG_of_cover_uniformK_P6HC` 结论）；不需要 `huni`。 -/
 theorem ObservedHistory.hclosG_of_depthExt_HI_J16 (Kh : ℕ → ObservedHistory.{u})
     (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
@@ -303,43 +284,4 @@ theorem ObservedHistory.hclosG_of_depthExt_HI_J16 (Kh : ℕ → ObservedHistory.
     exact div_le_div_of_nonneg_right (by linarith) (Real.sqrt_nonneg _))
   exact hfin
 
-/-- consumer：`hclosG_of_depthExt_HI_J16` 的结论在具体参数处 eventually 成立 ⇒ 存在这样的 `n`。 -/
-example (Kh : ℕ → ObservedHistory.{u})
-    (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
-    (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
-    (pT : ∀ n, ((Kh n).stageAt (Tn n)).Carrier)
-    (seedTrace : ∀ n, BackwardPointTrace (Kh n) ((Kh n).activeStage (aSeed n))
-      ((Kh n).activeStage (Tn n)) ((Kh n).activeStage_mono (haT n)) (pT n))
-    (y : ∀ n, ((Kh n).stageAt (σ n)).Carrier) (R L : ℕ → ℝ)
-    (hR : ∀ n, 0 < R n) (hL : Tendsto L atTop atTop)
-    (hwin : ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, (aSeed n : ℝ) ≤ σ n - T / R n)
-    (hdistC : ∀ φ : ℕ → ℕ, StrictMono φ → ∀ D T Kc : ℝ, 0 < D → 0 < T → 0 ≤ Kc →
-      (∀ᶠ n in map φ atTop, (Kh n).isTracedRegion (σ n) (y n) (2 * D / Real.sqrt (R n))
-        (T / R n) (Kc * R n)) → ∀ᶠ n in map φ atTop,
-      ∀ x ∈ riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n)) (y n)
-          (D / Real.sqrt (R n)),
-      ∀ (v : Icc (0 : ℝ) (Kh n).horizon) (hav : aSeed n ≤ v) (hvs : v ≤ σ n),
-        (σ n : ℝ) - T / R n ≤ v →
-      ∀ tr : BackwardPointTrace (Kh n) ((Kh n).activeStage v) ((Kh n).activeStage (σ n))
-          ((Kh n).activeStage_mono hvs) x,
-        riemannianEDistOf ((Kh n).stageMetric ((Kh n).activeStage v) v)
-            ((seedTrace n).point ((Kh n).activeStage v) ((Kh n).activeStage_mono hav)
-              ((Kh n).activeStage_mono (hvs.trans (hsT n))))
-            (tr.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvs)) ≤
-          riemannianEDistOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n))
-              ((seedTrace n).point ((Kh n).activeStage (σ n)) ((Kh n).activeStage_mono (has n))
-                ((Kh n).activeStage_mono (hsT n))) (y n) +
-            ENNReal.ofReal (L n / 4 / Real.sqrt (R n)))
-    (hRr : ∀ n : ℕ, (n : ℝ) + 1 ≤ R n) (ha1 : ∀ n, 1 ≤ (aSeed n : ℝ))
-    (aP : ℕ → ℝ) (haP : ∀ n, 0 ≤ aP n)
-    (hpin : ∀ n (s : Icc (0 : ℝ) (Kh n).horizon) (x : ((Kh n).stageAt s).Carrier),
-      InFixedHamiltonIveyRegion ((Kh n).stageMetric ((Kh n).activeStage s) s) (aP n + s) x)
-    (hDext : ∀ φ : ℕ → ℕ, StrictMono φ → ∃ ψ : ℕ → ℕ, StrictMono ψ ∧
-      ∀ T : ℝ, 0 < T → ObservedHistory.DepthExtendable Kh σ y R (φ ∘ ψ) T) :
-    ∃ n : ℕ, 0 ≤ n := by
-  obtain ⟨n, -⟩ := (ObservedHistory.hclosG_of_depthExt_HI_J16 Kh Tn aSeed σ haT hsT has pT seedTrace
-    y R L hR hL hwin hdistC hRr ha1 aP haP hpin hDext 1 1 (-1) (-1) le_rfl (by norm_num) 1 1
-    one_pos one_pos).exists
-  exact ⟨n, n.zero_le⟩
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

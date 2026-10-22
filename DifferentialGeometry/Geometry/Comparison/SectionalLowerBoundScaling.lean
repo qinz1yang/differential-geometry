@@ -16,8 +16,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M]
 
-/-- Multiplying a metric by a positive constant divides its sectional lower
-bound by that constant. -/
 theorem SectionalBoundedBelowAt.scaleMetric
     {g : SmoothRiemannianMetric I M} {Ksec : ℝ} {x : M}
     (hsec : SectionalBoundedBelowAt g x Ksec) (c : ℝ) (hc : 0 < c) :

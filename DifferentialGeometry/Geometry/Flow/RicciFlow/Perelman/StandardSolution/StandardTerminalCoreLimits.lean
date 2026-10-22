@@ -8,12 +8,12 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Convergen
 set_option autoImplicit false
 noncomputable section
 open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Integral.Measure DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.StandardCap DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.StandardCap DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology ENNReal
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev E4 := EuclideanSpace ℝ (Fin 4)
 private abbrev S3 := Metric.sphere (0 : E4) 1
@@ -45,13 +45,13 @@ theorem standard_uniform_terminal_core_limits :
         ENNReal.ofReal T ≤ S.lifetime →
         ∃ G : ℝ → SmoothRiemannianMetric (𝓡 3) E3,
           (∀ t ∈ Ico 0 T, G t = S.metric t) ∧
-          G 0 = DifferentialGeometry.PDE.RicciFlow.StandardCap.metric ∧
+          G 0 = DifferentialGeometry.RicciFlow.StandardCap.metric ∧
           (∀ t ∈ Icc 0 T, RiemannianMetricComplete (G t)) ∧
-          (∀ t ∈ Icc 0 T, MetricUniformEquivalentOn univ DifferentialGeometry.PDE.RicciFlow.StandardCap.metric (G t) Λ) ∧
+          (∀ t ∈ Icc 0 T, MetricUniformEquivalentOn univ DifferentialGeometry.RicciFlow.StandardCap.metric (G t) Λ) ∧
           (∀ N : ℕ, ∀ t ∈ Icc 0 T, ∀ x : E3,
-            metricCovDerivNorm N (G t) DifferentialGeometry.PDE.RicciFlow.StandardCap.metric x ≤ C N) ∧
+            metricCovDerivNorm N (G t) DifferentialGeometry.RicciFlow.StandardCap.metric x ≤ C N) ∧
           (∀ N : ℕ, ∀ s ∈ Icc 0 T, ∀ t ∈ Icc 0 T, ∀ x : E3,
-            metricDerivNorm N (G s) (G t) DifferentialGeometry.PDE.RicciFlow.StandardCap.metric x ≤ L N * |s - t|) ∧
+            metricDerivNorm N (G s) (G t) DifferentialGeometry.RicciFlow.StandardCap.metric x ≤ L N * |s - t|) ∧
           (∀ (r : ℕ) (x₀ : E3) (i j : Fin (Module.finrank ℝ E3)),
             ContinuousOn
               (fun p : ℝ × E3 => iteratedFDeriv ℝ r (chartGramOnE (G p.1) x₀ i j) p.2)
@@ -69,17 +69,17 @@ theorem standard_uniform_terminal_core_limits :
           (∀ (R : ℝ) (hR : 2 < R),
             RiemannianMetricComplete (metricTruncation (G T) R hR) ∧
             (∀ (x : E3) (v : TangentSpace (𝓡 3) x),
-              ell * DifferentialGeometry.PDE.RicciFlow.StandardCap.metric.inner x v v ≤
+              ell * DifferentialGeometry.RicciFlow.StandardCap.metric.inner x v v ≤
                 (metricTruncation (G T) R hR).inner x v v) ∧
             (∀ (x : E3), ‖x‖ ≤ R - 2 → ∀ (v w : TangentSpace (𝓡 3) x),
               (metricTruncation (G T) R hR).inner x v w = (G T).inner x v w) ∧
             (∀ (x : E3), R - 1 ≤ ‖x‖ → ∀ (v w : TangentSpace (𝓡 3) x),
               (metricTruncation (G T) R hR).inner x v w =
-                DifferentialGeometry.PDE.RicciFlow.StandardCap.metric.inner x v w)) ∧
+                DifferentialGeometry.RicciFlow.StandardCap.metric.inner x v w)) ∧
           (∀ (R : ℝ) (hR : 2 < R), transitionEnd + 4 ≤ R →
             (∀ N j : ℕ, j ≤ N → ∀ x : E3,
               metricDerivNorm j (metricTruncation (G T) R hR)
-                DifferentialGeometry.PDE.RicciFlow.StandardCap.metric DifferentialGeometry.PDE.RicciFlow.StandardCap.metric x ≤ D N) ∧
+                DifferentialGeometry.RicciFlow.StandardCap.metric DifferentialGeometry.RicciFlow.StandardCap.metric x ≤ D N) ∧
             (∀ k : ℕ, ∀ x : E3,
               Real.sqrt (normSq0S (metricTruncation (G T) R hR) x (4 + k)
                 (iterCov (metricTruncation (G T) R hR) 4
@@ -239,4 +239,4 @@ theorem standard_uniform_terminal_core_limits :
         63 * Real.sqrt (normSq0S (co.gInf t) x 2 (metricRicci (co.gInf t) x)) := hthree
     _ ≤ 63 * (9 * B 0) := mul_le_mul_of_nonneg_left hsqrt (by norm_num)
     _ = 567 * B 0 := by ring
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

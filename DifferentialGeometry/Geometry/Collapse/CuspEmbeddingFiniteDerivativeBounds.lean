@@ -17,21 +17,21 @@ noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
-open GC.Endpoint Set Filter TopologicalSpace
+open DifferentialGeometry.Topology.ThreeManifold Set Filter TopologicalSpace
 open scoped Manifold ContDiff Topology BigOperators
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local instance cuspPickCircleHausdorff : T2Space Circle := inferInstance
 
-local instance cuspPickTorusHausdorff : T2Space Torus :=
+local instance cuspPickTorusHausdorff : T2Space Topology.Torus :=
   inferInstanceAs (T2Space (Circle × Circle))
 
 local instance cuspPickHalfSpaceHausdorff : T2Space (EuclideanHalfSpace 1) :=
   inferInstanceAs (T2Space {x : EuclideanSpace ℝ (Fin 1) | 0 ≤ x 0})
 
 local instance cuspPickHalfSpaceProdHausdorff : T2Space CuspHalfSpace :=
-  inferInstanceAs (T2Space (Torus × EuclideanHalfSpace 1))
+  inferInstanceAs (T2Space (Topology.Torus × EuclideanHalfSpace 1))
 
 universe u
 
@@ -149,9 +149,6 @@ private theorem curvatureDerivativeNorm_eq_of_local_pullback
   rw [curvatureDerivativeNorm_restrictOpen, curvatureDerivativeNorm_restrictOpen] at hn
   exact hn
 
-/-- A single constant bounds the original target metric's curvature derivatives
-through order `K` on every positive-height cusp image. Only the actual finite
-map jets through `K+3` and metric-error derivatives through `K+2` are needed. -/
 theorem exists_bound_curvatureDerivativeNorm_of_cuspEmbedding (K : ℕ) :
     ∃ C > 0, ∀ (W : CompactCarrier.{u})
       (g : SmoothRiemannianMetric W.model W.Carrier)
@@ -170,7 +167,7 @@ theorem exists_bound_curvatureDerivativeNorm_of_cuspEmbedding (K : ℕ) :
   refine ⟨C, by dsimp only [C]; linarith, ?_⟩
   intro W g L δ X e hL hδ j hj p hp hpos
   have hpint : halfCollarModel.IsInteriorPoint p := by
-    change p ∈ (torusModel.prod (𝓡∂ 1)).interior (Torus × EuclideanHalfSpace 1)
+    change p ∈ (torusModel.prod (𝓡∂ 1)).interior (Topology.Torus × EuclideanHalfSpace 1)
     rw [ModelWithCorners.interior_prod]
     refine ⟨BoundarylessManifold.isInteriorPoint, ?_⟩
     change (𝓡∂ 1).IsInteriorPoint p.2

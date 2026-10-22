@@ -9,7 +9,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H M : Type*} [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace H M]
   {I : ModelWithCorners ℝ E H} {n : ℕ}
 
-
 def finitePerturbation (f : M → ℝ) (φ : Fin n → M → ℝ) (a : Fin n → ℝ) (x : M) : ℝ :=
   f x + ∑ i, a i * φ i x
 
@@ -19,13 +18,11 @@ theorem finitePerturbation_zero (f : M → ℝ) (φ : Fin n → M → ℝ) :
   ext x
   simp [finitePerturbation]
 
-
 theorem contMDiff_finitePerturbation {f : M → ℝ} {φ : Fin n → M → ℝ}
     (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (hφ : ∀ i, ContMDiff I 𝓘(ℝ, ℝ) ∞ (φ i))
     (a : Fin n → ℝ) : ContMDiff I 𝓘(ℝ, ℝ) ∞ (finitePerturbation f φ a) := by
   apply hf.add
   exact contMDiff_finsetSum fun i _ => contMDiff_const.mul (hφ i)
-
 
 theorem exists_open_finitePerturbation_eq {f : M → ℝ} {φ : Fin n → M → ℝ} {U : Set M}
     (hφ : ∀ i, tsupport (φ i) ⊆ U) :
@@ -37,17 +34,14 @@ theorem exists_open_finitePerturbation_eq {f : M → ℝ} {φ : Fin n → M → 
     (fun hi => hx (mem_iUnion.mpr ⟨i, hi⟩))
   simp [finitePerturbation, hz]
 
-
 def parameterDifferential (φ : Fin n → M → ℝ) (x : M) :
     (Fin n → ℝ) →L[ℝ] (E →L[ℝ] ℝ) :=
   (Fintype.linearCombination ℝ (fun i : Fin n =>
     (show E →L[ℝ] ℝ from mfderiv I 𝓘(ℝ, ℝ) (φ i) x))).toContinuousLinearMap
 
-
 theorem parameterDifferential_apply (φ : Fin n → M → ℝ) (x : M) (a : Fin n → ℝ) :
     parameterDifferential (I := I) φ x a = ∑ i, a i •
       (show E →L[ℝ] ℝ from mfderiv I 𝓘(ℝ, ℝ) (φ i) x) := rfl
-
 
 theorem mfderiv_finitePerturbation {f : M → ℝ} {φ : Fin n → M → ℝ} {x : M}
     (hf : MDifferentiableAt I 𝓘(ℝ, ℝ) f x)
@@ -62,7 +56,6 @@ theorem mfderiv_finitePerturbation {f : M → ℝ} {φ : Fin n → M → ℝ} {x
   rw [parameterDifferential_apply, hfun]
   exact hh.mfderiv
 
-
 theorem hasFDerivAt_mfderiv_finitePerturbation {f : M → ℝ} {φ : Fin n → M → ℝ} {x : M}
     (hf : MDifferentiableAt I 𝓘(ℝ, ℝ) f x)
     (hφ : ∀ i, MDifferentiableAt I 𝓘(ℝ, ℝ) (φ i) x) (a : Fin n → ℝ) :
@@ -74,7 +67,6 @@ theorem hasFDerivAt_mfderiv_finitePerturbation {f : M → ℝ} {φ : Fin n → M
   apply hh.congr_of_eventuallyEq
   exact Filter.Eventually.of_forall fun p => mfderiv_finitePerturbation hf hφ p
 
-
 theorem surjective_parameterDifferential {φ : Fin n → M → ℝ} {x : M}
     (hspan : Submodule.span ℝ (range (fun i : Fin n =>
       (show TangentSpace I x →L[ℝ] ℝ from mfderiv I 𝓘(ℝ, ℝ) (φ i) x))) = ⊤) :
@@ -85,7 +77,6 @@ theorem surjective_parameterDifferential {φ : Fin n → M → ℝ} {x : M}
   rw [Fintype.range_linearCombination]
   exact hspan
 
-
 theorem contMDiff_joint_finitePerturbation {f : M → ℝ} {φ : Fin n → M → ℝ}
     (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (hφ : ∀ i, ContMDiff I 𝓘(ℝ, ℝ) ∞ (φ i)) :
     ContMDiff (𝓘(ℝ, Fin n → ℝ).prod I) 𝓘(ℝ, ℝ) ∞
@@ -95,7 +86,6 @@ theorem contMDiff_joint_finitePerturbation {f : M → ℝ} {φ : Fin n → M →
   intro i _
   exact ((ContinuousLinearMap.proj i : (Fin n → ℝ) →L[ℝ] ℝ).contDiff.contMDiff.comp
     contMDiff_fst).mul ((hφ i).comp contMDiff_snd)
-
 
 theorem exists_relative_perturbation_parameter_submersion
     [FiniteDimensional ℝ E] [T2Space M] [IsManifold I ∞ M]

@@ -16,14 +16,9 @@ namespace DifferentialGeometry.Topology.SphereSeparation
 
 universe u v
 
-
-
-
 abbrev EuclideanLine := EuclideanSpace ℝ (Fin 1)
 
-
 abbrev CircleZero := Metric.sphere (0 : EuclideanLine) 1
-
 
 abbrev PuncturedLine := ({0}ᶜ : Set EuclideanLine)
 
@@ -38,7 +33,6 @@ private theorem circleZero_coord_eq_one_or_neg_one (x : CircleZero) :
     simpa only [mem_sphere_zero_iff_norm] using x.2
   rw [euclideanLine_norm_eq_abs_coord] at hx
   exact (abs_eq (by norm_num)).mp hx
-
 
 noncomputable def boolToCircleZero : Bool → CircleZero
   | false => ⟨EuclideanSpace.single 0 (-1), by
@@ -90,12 +84,10 @@ private theorem continuous_circleZeroEquivBool :
   ext x
   simp [circleZeroEquivBool]
 
-
 noncomputable def circleZeroHomeomorphBool : CircleZero ≃ₜ Bool where
   toEquiv := circleZeroEquivBool
   continuous_toFun := continuous_circleZeroEquivBool
   continuous_invFun := continuous_of_discreteTopology
-
 
 noncomputable def puncturedLineRadialProjection : C(PuncturedLine, CircleZero) where
   toFun x := ⟨NormedSpace.normalize x.1, by
@@ -105,7 +97,6 @@ noncomputable def puncturedLineRadialProjection : C(PuncturedLine, CircleZero) w
     apply Continuous.subtype_mk
     exact ((continuous_norm.comp continuous_subtype_val).inv₀
       (fun x ↦ norm_ne_zero_iff.mpr x.2)).smul continuous_subtype_val
-
 
 def circleZeroInclusionPuncturedLine : C(CircleZero, PuncturedLine) where
   toFun x := ⟨x.1, by
@@ -172,7 +163,6 @@ noncomputable def puncturedLineRadialHomotopy :
     apply Subtype.ext
     simp
 
-
 noncomputable def puncturedLineHomotopyEquivCircleZero :
     ContinuousMap.HomotopyEquiv PuncturedLine CircleZero where
   toFun := puncturedLineRadialProjection
@@ -184,8 +174,6 @@ noncomputable def puncturedLineHomotopyEquivCircleZero :
         apply ContinuousMap.ext
         exact puncturedLineRadialProjection_circleZeroInclusion]
 
-
-
 noncomputable def circleOnePunctureHomeomorph (p : CircleOne) :
     ({p}ᶜ : Set CircleOne) ≃ₜ EuclideanLine := by
   letI : Fact (Module.finrank ℝ EuclideanPlane = 1 + 1) := ⟨by
@@ -195,7 +183,6 @@ noncomputable def circleOnePunctureHomeomorph (p : CircleOne) :
       ((stereographic' 1 p).toHomeomorphSourceTarget.trans
         ((Homeomorph.setCongr (stereographic'_target (n := 1) p)).trans
           (Homeomorph.Set.univ _)))
-
 
 theorem circleOnePuncture_contractible (p : CircleOne) :
     ContractibleSpace ({p}ᶜ : Set CircleOne) :=
@@ -237,7 +224,6 @@ noncomputable def singularChainsCircleOneTwoPointComplHomotopyEquivCircleZero
   singularChainHomotopyEquivOfHomotopyEquiv
     (circleOneTwoPointComplHomotopyEquivCircleZero p q hpq)
 
-
 theorem circleOnePunctureCover {p q : CircleOne} (hpq : p ≠ q) :
     ({p}ᶜ : Set CircleOne) ∪ {q}ᶜ = Set.univ := by
   ext x
@@ -252,18 +238,13 @@ theorem circleOnePuncture_inter (p q : CircleOne) :
   ext x
   simp
 
-
 theorem isOpen_circleOnePuncture (p : CircleOne) :
     IsOpen ({p}ᶜ : Set CircleOne) :=
   isClosed_singleton.isOpen_compl
 
-
-
-
 noncomputable abbrev circleSingleZero : ChainComplex (ModuleCat ℤ) ℕ :=
   (HomologicalComplex.single (ModuleCat ℤ) (ComplexShape.down ℕ) 0).obj
     (ModuleCat.of ℤ ℤ)
-
 
 noncomputable abbrev circleSingleOne : ChainComplex (ModuleCat ℤ) ℕ :=
   (HomologicalComplex.single (ModuleCat ℤ) (ComplexShape.down ℕ) 1).obj
@@ -276,7 +257,6 @@ noncomputable def circleCellularChainComplex :
 noncomputable abbrev circleTwoSingleZero :
     ChainComplex (ModuleCat ℤ) ℕ :=
   circleSingleZero ⊞ circleSingleZero
-
 
 noncomputable def circleTwoSingleZeroFold :
     circleTwoSingleZero ⟶ circleSingleZero :=
@@ -472,8 +452,6 @@ noncomputable def singularChainsCircleOneTwoPointComplHomotopyEquivTwoSingleZero
   (singularChainsCircleOneTwoPointComplHomotopyEquivCircleZero p q hpq).trans
     singularChainsCircleZeroHomotopyEquivTwoSingleZero
 
-
-
 def circleOneArcOverlapHomeomorphTwoPointCompl (p q : CircleOne) :
     ({p}ᶜ ∩ {q}ᶜ : Set CircleOne) ≃ₜ
       ({p, q}ᶜ : Set CircleOne) :=
@@ -487,7 +465,6 @@ noncomputable def circleOneArcOverlapHomotopyEquivBool
     ((circleOneTwoPointComplHomotopyEquivCircleZero p q hpq).trans
       circleZeroHomeomorphBool.toHomotopyEquiv)
 
-
 noncomputable def circleOnePunctureHomotopyEquivPUnit (p : CircleOne) :
     ContinuousMap.HomotopyEquiv ({p}ᶜ : Set CircleOne) PUnit.{1} := by
   let _ := circleOnePuncture_contractible p
@@ -495,18 +472,15 @@ noncomputable def circleOnePunctureHomotopyEquivPUnit (p : CircleOne) :
       (ContractibleSpace.hequiv_unit ({p}ᶜ : Set CircleOne))).trans
     (Homeomorph.homeomorphOfUnique Unit PUnit.{1}).toHomotopyEquiv
 
-
 def circleOneArcOverlapToLeft (p q : CircleOne) :
     C(({p}ᶜ ∩ {q}ᶜ : Set CircleOne), ({p}ᶜ : Set CircleOne)) where
   toFun x := ⟨x.1, x.2.1⟩
   continuous_toFun := by fun_prop
 
-
 def circleOneArcOverlapToRight (p q : CircleOne) :
     C(({p}ᶜ ∩ {q}ᶜ : Set CircleOne), ({q}ᶜ : Set CircleOne)) where
   toFun x := ⟨x.1, x.2.2⟩
   continuous_toFun := by fun_prop
-
 
 def boolToPUnit : C(Bool, PUnit.{1}) :=
   ⟨fun _ ↦ PUnit.unit, continuous_of_discreteTopology⟩
@@ -520,7 +494,6 @@ theorem circleOneArcOverlap_collapse_left
   apply ContinuousMap.ext
   intro x
   exact Subsingleton.elim _ _
-
 
 theorem circleOneArcOverlap_collapse_right
     (p q : CircleOne) (hpq : p ≠ q) :
@@ -585,7 +558,6 @@ lemma singularChainsBoolCollapse_compatible :
       apply (HomologicalComplex.isZero_single_obj_X
         (ComplexShape.down ℕ) 0 (ModuleCat.of ℤ ℤ) (n + 1) (by omega)).eq_of_tgt
 
-
 noncomputable def circleArcOverlapChainsHomotopyEquivBool
     (p q : CircleOne) (hpq : p ≠ q) :
     HomotopyEquiv
@@ -594,7 +566,6 @@ noncomputable def circleArcOverlapChainsHomotopyEquivBool
       (integerSingularChains (TopCat.of Bool)) :=
   singularChainHomotopyEquivOfHomotopyEquiv
     (circleOneArcOverlapHomotopyEquivBool p q hpq)
-
 
 noncomputable def circleArcPairChainsComparisonMap
     (p q : CircleOne) :
@@ -663,8 +634,6 @@ noncomputable def circleArcAttachingArrowHom
         twoPointsToTwoPointsAttachingMap] using
         congrArg Neg.neg (circleArcOverlap_chain_collapse_right p q hpq)
 
-
-
 private theorem projective_coprod_integer (ι : Type) :
     Projective (∐ fun _ : ι ↦ ModuleCat.of ℤ ℤ) := by
   classical
@@ -727,9 +696,6 @@ noncomputable def circleArcSmallChainsHomotopyEquiv
     (TopCat.of CircleOne) ({p}ᶜ : Set CircleOne) {q}ᶜ
     (isOpen_circleOnePuncture p) (isOpen_circleOnePuncture q)
     (circleOnePunctureCover hpq)
-
-
-
 
 noncomputable def homotopyEquivBiprod
     {C : Type u} [Category.{v} C] [Preadditive C] [HasBinaryBiproducts C]

@@ -83,7 +83,6 @@ private theorem hessian_derivative_skew_of_covariantDerivative_eq_zero
     ← riemannOp_apply_smooth (cov := cov) V.contMDiff W.contMDiff Z.contMDiff] at hcurv
   exact hcurv
 
-
 private theorem hessian_skew
     (g : SmoothRiemannianMetric I M)
     (X V W : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M) :
@@ -336,12 +335,10 @@ private theorem hessian_conformal_derivative_inner
         (derivative_expression κ (pair X W) (pair V Z) (pair V W) (pair X Z)
           (df V) (pair W Z) (df W) (df Z) x (U x))
 
-
 end Hessian
 
 section Surface
 variable [I.Boundaryless]
-
 
 omit [T2Space M] [I.Boundaryless] in
 private theorem exists_orthonormal_pair_of_finrank_eq_two

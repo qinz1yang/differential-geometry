@@ -1,35 +1,15 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryOuterSeam
-
-/-!
-# The closed punctured chart of a closed triangle block
-
-Lane B3 (design `docs/geometrization/handoffs/20261004-design-b3-closed-triangle-assembly.md`,
-§1). For charts `C` of a block with an outer filling `m` (hole `0`), `C.outerSeamInv m` is the full
-inverse of X13's outer seam model (`seamModel_eq_outerSeamDir`), and on
-`outerCollarRadius m < |u| < 3` the tube composed with it is the product chart
-(`tubeMap_outerSeamInv`). For a closed triangle block (no port, three cones, cone `j` at hole `j`)
-the closed punctured chart `C.closedChart hc h3 : ℂ × S¹ → W.pieceInterior ⊤` is the product chart
-on `planarOpen 3`, `tube ∘ seamInv` on the punctured inner collars about `± 3/2` and
-`tube ∘ outerSeamInv` on the outer collar `outerCollarRadius < |u| < 7/2`
-(`closedChart_of_innerCollar`, `closedChart_of_outerCollar`); on
-`closedDomain = {|u| < 7/2, u ≠ ± 3/2} × S¹` it is a local diffeomorphism
-(`isLocalDiffeomorphAt_closedChart`), injective (`closedChart_injOn`), never on a core circle
-`tube m (0, w)` (`closedChart_ne_tubeMap_zero`), and every point of the block is in its image or on
-a core circle (`exists_closedChart_eq`). The virtual annulus `3 ≤ |u| < 7/2` is reached only
-through the outer tube.
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryOuterSeam
 
 set_option autoImplicit false
 
 noncomputable section
 open Set
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold GC.Geometry
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Geometry
 open scoped Manifold ContDiff Topology ComplexConjugate
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 variable {W : CompactCarrier.{u}} {d : SeifertData}
 
@@ -614,4 +594,4 @@ end Closed
 
 end SeifertBlockCharts
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

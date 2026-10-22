@@ -43,7 +43,7 @@ open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.Geometry
 
 open DifferentialGeometry.Geometry.Metric
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 private local instance :
     Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
@@ -228,11 +228,11 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Metric
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold I3 ∞ M] [T2Space M]
@@ -283,7 +283,7 @@ private theorem diagonal_ball_subset_slab
     linarith [neg_le_abs (|p.2| - |w.2|)]
   exact ⟨cylinderDiagonalQuotientMap w,⟨w,⟨mem_univ _,abs_le.mp hheight⟩,rfl⟩,rfl⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 end
 
@@ -296,10 +296,10 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private theorem diagonal_slab_margin_arithmetic
     (a B m : ℝ) (ha : 0 ≤ a) (hB : 0 < B) (hm : 10000 ≤ m) :
@@ -364,7 +364,7 @@ private theorem exists_diagonal_slab_ball_sandwich_and_depth_with_margin
     change m < _
     exact hml.trans_le hlow
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 end
 
@@ -378,7 +378,7 @@ noncomputable section
 open Bundle
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
@@ -440,7 +440,7 @@ theorem scalar_eq_one_of_diagonal_shrinking_model
   change metricScalarAt (S.base.metric 0) (d (cylinderDiagonalQuotientMap p)) = 1
   simpa only [j, Function.comp_apply, cylinderLineTranslation_apply, add_zero, Prod.mk.eta] using hh.symm
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 end
 

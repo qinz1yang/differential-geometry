@@ -1,31 +1,20 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HTSAssembly_S113
 
-/-!
-# CH12-S131: reduction of the birth shift `hshift` of `hTS_S113` to the K-free cap-scale bound `hbirth`
-
-`hshift_of_hbirth_S131`: if young caps whose window meets the `20 θ'ρ`-ball of the trace point at a low-scalar
-point (the exact `hshift` hypotheses) satisfy `neck.scale ≤ Cb / ρ²` (the S77 "`h_j ≥ ρ/√Cb`" step; `Cb` independent of
-`θ'`), then `hshift` holds with `θH' := min θH (1 / (40 √Cb + 1))`.  The binder `hbirth` is NOT proved here (it needs a
-forward-persistence argument for the cap point, F-S106-3); this file only discharges the numerics, so the producer of
-`hshift` is reduced to `hbirth`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-  DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+  DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
+  DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
   DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Curvature
   DifferentialGeometry.Geometry.Riemannian
 open scoped Manifold ContDiff ENNReal NNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- `q ≤ Cb / ρ²`, `r = a ρ`, `a (40 √Cb) ≤ 1` give `40 r √q ≤ 1`. -/
 theorem shift_le_of_Cb_S131 {q ρ r a Cb : ℝ} (hρ : 0 < ρ) (hCb : 0 ≤ Cb)
     (hq : q ≤ Cb / ρ ^ 2) (hr : r = a * ρ) (ha : 0 ≤ a) (ha' : a * (40 * Real.sqrt Cb) ≤ 1) :
     40 * r * Real.sqrt q ≤ 1 := by
@@ -45,8 +34,8 @@ theorem shift_le_of_Cb_S131 {q ρ r a Cb : ℝ} (hρ : 0 < ρ) (hCb : 0 ≤ Cb)
 
 variable {δ : ℝ → ℝ}
 
-theorem hshift_of_hbirth_S131 {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
-    (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
+theorem hshift_of_hbirth_S131 {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+    (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (hbirth : ∀ w : ℝ, 0 < w → ∀ Λ : ℝ, 1 ≤ Λ → ∀ (θ Dcap C0 : ℝ), 0 < θ → 0 < C0 →
       StandardCap.transitionEnd + 3 < Dcap → ∀ K : ℝ, 0 < K →
       ∃ (Cb bH TH θH εH : ℝ), 0 < Cb ∧ 0 < bH ∧ 0 < θH ∧ 0 < εH ∧
@@ -160,4 +149,4 @@ theorem hshift_of_hbirth_S131 {P : OrientedThreeStage.{u}} {g : P.Metric} {F : G
         rw [div_mul_eq_mul_div, one_mul, div_le_one hpos]
         linarith
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

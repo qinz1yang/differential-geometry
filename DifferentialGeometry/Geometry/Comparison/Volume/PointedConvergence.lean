@@ -212,12 +212,10 @@ theorem eventually_closedBall_subset_target
 
 end CapturesSourceBalls
 
-
 def constantPointedRiemannianSeq
     (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) :
     PointedRiemannianSeq.{u, uE, uH} (I := I) where
   obj _ := Y
-
 
 noncomputable def constantPointedRiemannianCGMaps
     (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) :

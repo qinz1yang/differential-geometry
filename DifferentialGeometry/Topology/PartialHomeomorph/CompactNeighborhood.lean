@@ -1,7 +1,6 @@
 import Mathlib.Topology.PartialHomeomorph.Defs
 import Mathlib.Topology.Separation.Regular
 
-
 namespace PartialHomeomorph
 
 open Set

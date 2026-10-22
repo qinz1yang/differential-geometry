@@ -1,8 +1,6 @@
 import DifferentialGeometry.Geometry.Metric.MetricGeodesic
 import Mathlib.Topology.Connected.TotallyDisconnected
 
-
-
 noncomputable section
 
 open Bundle Manifold Set DifferentialGeometry
@@ -21,14 +19,10 @@ theorem subsingleton_of_zero_model [PreconnectedSpace M]
   let : DiscreteTopology M := ChartedSpace.discreteTopology E M
   exact subsingleton_of_preconnected_totallyDisconnected
 
-
-
 def geodesicInterpolation (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (x y : M) (t : ℝ) : M :=
   if h : Module.finrank ℝ E = 0 then x else
     letI : NeZero (Module.finrank ℝ E) := ⟨h⟩
     metricShortGeodesic g x y t
-
-
 
 theorem geodesicInterpolation_spec [PreconnectedSpace M]
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) :

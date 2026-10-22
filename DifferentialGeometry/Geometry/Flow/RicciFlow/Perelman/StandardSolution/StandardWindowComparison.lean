@@ -8,11 +8,11 @@ set_option autoImplicit false
 noncomputable section
 open Set Filter Manifold TopologicalSpace DifferentialGeometry
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
   (I3 MetricComparisonOn MetricComparisonOn.ofMapMetricApproximation)
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology (standardCapWindow)
+open DifferentialGeometry.RicciFlow.Surgery.Topology (standardCapWindow)
 open scoped Manifold ContDiff BigOperators Topology
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 private local instance (D : ℝ) : SigmaCompactSpace (standardCapWindow D) :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
@@ -158,4 +158,4 @@ theorem StandardSolution.exists_window_metricComparisonOn_of_lt {Θ : ℝ} (hΘ0
   change ‖x‖ < D + 1
   linarith
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

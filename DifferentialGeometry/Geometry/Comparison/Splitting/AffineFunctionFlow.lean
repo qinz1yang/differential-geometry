@@ -59,7 +59,6 @@ def affineGradientFlow
     (b : M → ℝ) (p : M) (t : ℝ) : M :=
   intrinsicGeodesic (I := I) g hEnorm p (gradientFun (I := I) g b p) t
 
-
 @[simp] theorem affineGradientFlow_zero
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
     (b : M → ℝ) (p : M) : affineGradientFlow (I := I) g hEnorm b p 0 = p :=

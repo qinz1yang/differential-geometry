@@ -2,7 +2,6 @@ import DifferentialGeometry.Analysis.Calculus.ContDiff.AffineDerivative
 import Mathlib.Topology.Algebra.Module.FiniteDimension
 import Mathlib.Analysis.Normed.Operator.Bilinear
 
-
 namespace DifferentialGeometry.Analysis.Calculus
 
 open scoped ContDiff

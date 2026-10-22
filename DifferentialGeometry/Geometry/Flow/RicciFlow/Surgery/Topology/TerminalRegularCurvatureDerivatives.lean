@@ -12,11 +12,11 @@ open Bundle Manifold Set
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
   (shi_local_curvDerivNorm_terminal_of_solution_jets)
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage
 
 universe u
 variable {P : OrientedThreeStage.{u}}
@@ -149,4 +149,4 @@ theorem IncomingSlab.exists_curvature_derivative_bounds_of_mem_terminalRegularRe
     exact pow_le_pow_left₀ (Real.sqrt_nonneg _)
       (Real.sqrt_le_sqrt (sub_le_sub_right ht.1 t₁)) m
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage
+end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage

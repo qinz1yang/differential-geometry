@@ -3,19 +3,17 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.CutPresentatio
 
 set_option autoImplicit false
 noncomputable section
-open Set Function Manifold GC.Endpoint DifferentialGeometry DifferentialGeometry.Topology
+open Set Function Manifold DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry DifferentialGeometry.Topology
   DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff
 universe u
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-/-- `ρ` as a diffeomorphism of the line. -/
 def rhoDiffeo_S12 : Diffeomorph 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ℝ ℝ ∞ where
   toEquiv := ⟨rho_S12, psi_S12, psi_rho_S12, rho_psi_S12⟩
   contMDiff_toFun := contDiff_rho_S12.contMDiff
   contMDiff_invFun := contDiff_psi_S12.contMDiff
 
-/-- `s ↦ -ρ(-s)` as a diffeomorphism of the line. -/
 def rhoNegDiffeo_S12 : Diffeomorph 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ℝ ℝ ∞ where
   toEquiv := ⟨fun s => -rho_S12 (-s), fun s => -psi_S12 (-s),
     fun s => by simp [psi_rho_S12], fun s => by simp [rho_psi_S12]⟩
@@ -24,20 +22,15 @@ def rhoNegDiffeo_S12 : Diffeomorph 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ℝ ℝ ∞ whe
 
 variable {M : ConnectedClosedOrientedManifold.{u} 3} (F : CollaredTorusFamily_C2a M.Carrier)
 
-/-- `(t, s) ↦ (t, ρ s)`. -/
 def phiPlus_S12 : Diffeomorph signedCollarModel signedCollarModel (Torus × ℝ) (Torus × ℝ) ∞ :=
   (Diffeomorph.refl torusModel Torus ∞).prodCongr rhoDiffeo_S12
 
-/-- `(t, s) ↦ (t, -ρ(-s))`. -/
 def phiMinus_S12 : Diffeomorph signedCollarModel signedCollarModel (Torus × ℝ) (Torus × ℝ) ∞ :=
   (Diffeomorph.refl torusModel Torus ∞).prodCongr rhoNegDiffeo_S12
 
-/-- The local stretch of `M` along the `i`-th collar on the positive side:
-`σ_i (t, s) ↦ σ_i (t, ρ s)`. -/
 def gPlus_S12 (i : Fin F.count) : PartialDiffeomorph (𝓡 3) (𝓡 3) M.Carrier M.Carrier ∞ :=
   ((F.collar i).symm.trans phiPlus_S12.toPartialDiffeomorph).trans (F.collar i)
 
-/-- The local stretch on the negative side: `σ_i (t, s) ↦ σ_i (t, -ρ(-s))`. -/
 def gMinus_S12 (i : Fin F.count) : PartialDiffeomorph (𝓡 3) (𝓡 3) M.Carrier M.Carrier ∞ :=
   ((F.collar i).symm.trans phiMinus_S12.toPartialDiffeomorph).trans (F.collar i)
 
@@ -77,7 +70,6 @@ theorem gMinus_apply_S12 (i : Fin F.count) {q : Torus × ℝ} (hq : q ∈ signed
   change F.collar i (phiMinus_S12 ((F.collar i).symm (F.collar i q))) = _
   rw [collar_symm_apply_S12 i hq]; rfl
 
-/-- Odd extension of `ρ`. -/
 def rhoHat_S12 (s : ℝ) : ℝ := if 0 ≤ s then rho_S12 s else -rho_S12 (-s)
 
 theorem rhoHat_of_nonneg_S12 {s : ℝ} (hs : 0 ≤ s) : rhoHat_S12 s = rho_S12 s := by
@@ -92,8 +84,6 @@ theorem rhoHat_of_abs_ge_S12 {s : ℝ} (hs : 7/8 ≤ |s|) : rhoHat_S12 s = s := 
   · rw [rhoHat_of_neg_S12 h, rho_of_ge_S12 (by rw [abs_of_neg h] at hs; exact hs)]; ring
 
 open Classical in
-/-- **The stretch map** `R : K → M`: `σ_i(t, s) ↦ σ_i(t, ±ρ|s|)` on the collars, the inclusion
-elsewhere. -/
 def rmap_S12 (x : ↥(cutSet_C2a F)) : M.Carrier :=
   if h : ∃ i, x.1 ∈ (F.collar i).target then
     F.collar h.choose (((F.collar h.choose).symm x.1).1,
@@ -154,7 +144,6 @@ theorem rmap_eq_gMinus_S12 {x : ↥(cutSet_C2a F)} (i : Fin F.count) {q : Torus 
 
 section Smooth
 
-/-- The closed slab `σ_i(T² × [-7/8, 7/8])`. -/
 def slab_S12 (F : CollaredTorusFamily_C2a M.Carrier) (i : Fin F.count) : Set M.Carrier :=
   F.collar i '' (univ ×ˢ Icc (-7/8 : ℝ) (7/8))
 
@@ -211,7 +200,6 @@ theorem contMDiff_cutIncl_S12 :
   let _ : ChartedSpace (EuclideanHalfSpace 3) ↥(cutSet_C2a F) := (cutAtlas_C2a F).toChartedSpace
   exact (cutAtlas_C2a F).contMDiff_subtype_val
 
-/-- `rmap_S12` on the cut carrier. -/
 def rmapK_S12 : (cutCarrier_C2a F).Carrier → M.Carrier := rmap_S12
 
 theorem contMDiff_rmapK_S12 :
@@ -261,4 +249,4 @@ theorem contMDiff_rmapK_S12 :
 
 end Smooth
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

@@ -2,38 +2,13 @@ import DifferentialGeometry.Geometry.Fibration.ActualSlimRank
 import DifferentialGeometry.Geometry.Fibration.ActualSlimGraphModelApplications
 import DifferentialGeometry.Geometry.Fibration.ActualCloudPlaneCoherence
 
-/-!
-# SGP06: the actual third cloudy packet
-
-Blueprint `master207B.tex`, SGP06 (`thm:fibration-actual-third-cloud`, B:4711–4786), bound to the
-actual slim projection `π₃𝓔⁰ = cgpProjMap … cgpQ3Tags` of CGP01's map, FC27's original slim core
-`S₃ = π₃𝓔⁰(A₃)` (`fc27SlimSet 7`) and enlargement `S̃₃ = π₃𝓔⁰(Ã₃)` (`fc27SlimSet 8`), and the
-radius `r(x) = Σρ(select x)` for ANY selection of preimages. The cloud test is stated exactly as
-the hypothesis `hcloud` of `cfs08_slim_cloud` (CFS08/FC27): open balls of radius `r/Γ`, bound `Γr`.
-
-* Generic: `exists_dist_lt_of_hausdorffDist_closedBall_lt_SGP5` (closed-ball Hausdorff closeness
-  of a set and a line through its centre gives witnesses both ways),
-  `hausdorffEDist_ball_le_of_scaled_coverage_SGP5` (the open-ball test at scale `c` from the
-  closed-ball coverage in reference units at radii `R` and `tR`, with radial contraction by `t`),
-  `sgp06_radius_SGP5`, `sgp06_parameters_SGP5` ((CP) bookkeeping, `t = 1 − Γ²/2`).
-* `sgp06_own_coordinate_SGP5`: the `1`-Lipschitz own coordinate `P` with `P ∘ Φ_i = id` and
-  `P(ρ(i)⁻¹π₃𝓔⁰(q)) = η_i(q)` at full markers.
-* `sgp06_scaled_coverage_SGP5`: FC25 (`hausdorffDist_coordinate_graph_coverage_le`) in reference
-  units with FC03's localization `sgp06_localization`, (SG), exact coordinate coverage
-  `sgp06_coordinate_coverage` and the model inputs `sgp06_model_inputs`.
-* `sgp06_point_SGP5`: at a core witness, the plane `im DΦ_i(η_i p)` is a line and the cloud test
-  holds for every selection (radius comparison by `fc27_slim_cloud_scale`'s (AS)).
-* `sgp06_row`: on `LocalChartPacketsRVZ`, planes over `S₃` with dimension one, the cloud test for
-  every selection, and SGP05's rank conclusion for the same planes at every preimage.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -51,9 +26,6 @@ section Generic
 variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup H] [NormedSpace ℝ H]
 
-/-- Closed-ball Hausdorff closeness of a set and a line through its centre yields pointwise
-witnesses in both directions (the Hausdorff distance is finite: both sets contain the centre and
-lie in the closed ball). -/
 theorem exists_dist_lt_of_hausdorffDist_closedBall_lt_SGP5 (S : Set H) (x : H) (hx : x ∈ S)
     (T : E →L[ℝ] H) {R d : ℝ} (hR : 0 ≤ R)
     (hH : hausdorffDist (S ∩ closedBall x R)
@@ -80,11 +52,6 @@ theorem exists_dist_lt_of_hausdorffDist_closedBall_lt_SGP5 (S : Set H) (x : H) (
     obtain ⟨y, hy, hdy⟩ := exists_dist_lt_of_hausdorffDist_lt' hmem hH hfin
     exact ⟨y, hy, by rw [dist_comm]; exact hdy⟩
 
-/-- **The open-ball cloud test from closed-ball coverage in reference units.** Let `Ŝ = c⁻¹S`
-(`c > 0`), `x ∈ S`, `T : E →L H`, `0 < R`, `0 < t < 1`. If the closed-ball Hausdorff distance
-between `Ŝ` and the line `c⁻¹x + im T` is `< δ/2` at the radii `R` and `tR`, and the radial slack
-`(1 − t)R ≤ δ/2`, then the open-ball test holds at the actual scale:
-`hausdorffEDist (S ∩ B(x, cR)) ((x + im T) ∩ B(x, cR)) ≤ cδ`. -/
 theorem hausdorffEDist_ball_le_of_scaled_coverage_SGP5 (S Sh : Set H) (x : H) (hx : x ∈ S)
     {c : ℝ} (hc : 0 < c) (hSh : Sh = (fun y => c⁻¹ • y) '' S) (T : E →L[ℝ] H)
     {R t δ r d : ℝ} (hR : 0 < R) (ht0 : 0 < t) (ht1 : t < 1)
@@ -106,7 +73,7 @@ theorem hausdorffEDist_ball_le_of_scaled_coverage_SGP5 (S Sh : Set H) (x : H) (h
     rw [dist_smul₀, Real.norm_eq_abs, abs_of_pos hci, ← mul_assoc, mul_inv_cancel₀ hc.ne',
       one_mul]
   refine hausdorffEDist_le_of_mem_edist (fun y hy => ?_) (fun z hz => ?_)
-  · -- set → plane: the scaled witness, contracted radially by `t`
+  ·
     have hyS : c⁻¹ • y ∈ Sh ∩ closedBall (c⁻¹ • x) R := by
       refine ⟨by rw [hSh]; exact ⟨y, hy.1, rfl⟩, ?_⟩
       rw [mem_closedBall]
@@ -139,7 +106,7 @@ theorem hausdorffEDist_ball_le_of_scaled_coverage_SGP5 (S Sh : Set H) (x : H) (h
           rw [h1, h2]
           exact add_le_add (mul_le_mul_of_nonneg_left hdv.le hc.le) h3
         _ = d := by rw [← hd]; ring
-  · -- plane → set: contract first, then use the coverage at radius `tR`
+  ·
     obtain ⟨hzA, hzr⟩ := hz
     rw [SetLike.mem_coe, AffineSubspace.mem_mk', vsub_eq_sub] at hzA
     obtain ⟨v, hv⟩ := hzA
@@ -188,8 +155,6 @@ theorem hausdorffEDist_ball_le_of_scaled_coverage_SGP5 (S Sh : Set H) (x : H) (h
           exact add_le_add h3 (mul_le_mul_of_nonneg_left hdy.le hc.le)
         _ = d := by rw [← hd]; ring
 
-/-- SGP06's radius in reference units: `3ρ_i/4 ≤ ρ_s ≤ 5ρ_i/4` gives
-`3Σ/4 ≤ Σρ_s/ρ_i ≤ 5Σ/4`, and the scale identities `ρ_i(r̂/Γ) = Σρ_s/Γ`, `ρ_i(Γr̂) = Γ(Σρ_s)`. -/
 theorem sgp06_radius_SGP5 {sg ri rs Γ : ℝ} (hsg : 0 ≤ sg) (hri : 0 < ri) (hΓ : 0 < Γ)
     (h1 : 3 * ri / 4 ≤ rs) (h2 : rs ≤ 5 * ri / 4) :
     3 * sg / 4 ≤ sg * rs / ri ∧ sg * rs / ri ≤ 5 * sg / 4 ∧
@@ -202,9 +167,6 @@ theorem sgp06_radius_SGP5 {sg ri rs Γ : ℝ} (hsg : 0 ≤ sg) (hri : 0 < ri) (h
   · field_simp
   · field_simp
 
-/-- SGP06's parameter bookkeeping under (CP): with `3Σ/4 ≤ r̂ ≤ 5Σ/4`, `R = r̂/Γ` and
-`t = 1 − Γ²/2`, both test radii `R, tR` lie in `(0, 1/100)`, both coverage budgets are below
-`Γr̂/2`, and the radial slack `(1 − t)R` is `≤ Γr̂/2`. -/
 theorem sgp06_parameters_SGP5 {Γ sg eg C rh : ℝ} (hΓ : 0 < Γ) (hΓ1 : Γ < 1) (hsg : 0 < sg)
     (hsgΓ : sg < Γ / 200) (hC : 0 < C) (hsgC : sg < Γ ^ 3 / (100 * C))
     (hegΓ : eg < Γ * sg / 100) (hrlo : 3 * sg / 4 ≤ rh) (hrhi : rh ≤ 5 * sg / 4) :
@@ -280,9 +242,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
 variable (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
   (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V)
 
-/-- **SGP06, the own coordinate.** A `1`-Lipschitz linear functional `P` on the block space (the
-first axis coordinate of the own block of `i`) with `P ∘ Φ_i = id` and `P(ρ(i)⁻¹π₃𝓔⁰(q)) = η_i(q)`
-wherever the slim cutoff of `i` is `1`. -/
 theorem sgp06_own_coordinate_SGP5 (i : L.slim.finite_centres.toFinset) (sgn c zsgn zc : X → ℝ) :
     ∃ Pc : BlockSpace (fun _ : CGPTag L Z => ℝ²) →L[ℝ] ℝ, (∀ z, ‖Pc z‖ ≤ ‖z‖) ∧
       (∀ u, Pc (sgpFullGraph L Z i sgn c zsgn zc u) = u) ∧
@@ -322,11 +281,6 @@ theorem sgp06_own_coordinate_SGP5 (i : L.slim.finite_centres.toFinset) (sgn c zs
       rw [← mul_assoc, inv_mul_cancel₀ (hρ i.1).ne', one_mul]
     simpa [planeAxis_apply] using hc
 
-/-- **SGP06, FC25 in reference units** (`hausdorffDist_coordinate_graph_coverage_le` with
-`F = ρ(i)⁻¹π₃𝓔⁰`, `η = η_i`, `D = {B(i, Lρ(i)), |η_i| ≤ 8ℓ}`, `Φ = Φ_i`, the own coordinate,
-`X = F(Ã₃)`, centre `F(p)`): for a core witness `p` and `0 < R < 1/100`, the closed-ball Hausdorff
-distance between `F(Ã₃)` and the tangent line `F(p) + im DΦ_i(η_i p)` is at most
-`3(2e + C_*R²/2)`. -/
 theorem sgp06_scaled_coverage_SGP5 (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (i : L.slim.finite_centres.toFinset)
     (sgn c zsgn zc : X → ℝ) (hsgn : ∀ j, |sgn j| ≤ 1) (hzsgn : ∀ k, |zsgn k| ≤ 1)
@@ -409,11 +363,6 @@ theorem sgp06_scaled_coverage_SGP5 (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
   rw [hPx] at hk
   exact hk
 
-/-- **SGP06 at one core witness.** For a slim reference `i` with (SG)'s value clause for `Φ_i`, a
-core witness `p` (`|η_i(p)| ≤ 7ℓ`) and (CP) (`0 < Σ < min(Γ/200, Γ³/(100C_*))`,
-`0 < e < ΓΣ/100`): the plane `im DΦ_i(η_i p)` is a line, and for ANY selection of preimages over
-`S̃₃` the open-ball cloud test at `x = π₃𝓔⁰(p)` with radius `r(x) = Σρ(select x)` holds:
-`hausdorffEDist (S̃₃ ∩ B(x, r/Γ)) ((x + im DΦ_i(η_i p)) ∩ B(x, r/Γ)) ≤ Γr`. -/
 theorem sgp06_point_SGP5 (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000)
     (i : L.slim.finite_centres.toFinset)
     (sgn c zsgn zc : X → ℝ) (hsgn : ∀ j, |sgn j| ≤ 1) (hzsgn : ∀ k, |zsgn k| ≤ 1)
@@ -497,7 +446,6 @@ end Pointwise
 
 section Row
 
-/-- The model metrics of `LocalChartPacketsRVZ`, as a named local instance. -/
 local instance instMetricNRVZ_SGP5c {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -507,7 +455,6 @@ local instance instMetricNRVZ_SGP5c {X : Type} [MetricSpace X] [ChartedSpace E3 
       V vs ζ Λz) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPacketsRVZ`, as a named local instance. -/
 local instance instChartedNRVZ_SGP5c {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -517,7 +464,6 @@ local instance instChartedNRVZ_SGP5c {X : Type} [MetricSpace X] [ChartedSpace E3
       V vs ζ Λz) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPacketsRVZ`, as a named local instance. -/
 local instance instMetricCRVZ_SGP5c {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -527,8 +473,6 @@ local instance instMetricCRVZ_SGP5c {X : Type} [MetricSpace X] [ChartedSpace E3 
       V vs ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- From SGP05's per-reference data, choose a plane at every point of the core slim set `S₃` and
-prove the dimension, cloud-test and rank conclusions for that plane. -/
 private theorem sgp06_plane_exists
     {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
     [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -620,16 +564,6 @@ private theorem sgp06_plane_exists
     have hrkp := hrk p hp hηp'
     exact ⟨_, hpoint.1, hpoint.2, i, hrkp⟩
 
-/-- **SGP06, the actual third cloudy packet** (cloud test in the form CFS08/FC27 consume). For
-`0 < Γ < 1` and (CP) `0 < Σ < min(Γ/200, Γ³/(100C_*))`, `0 < e < min(1/100, ΓΣ/100)` there are
-SGP04/SGP05's thresholds such that on every actual RVZ family with their hypotheses there are planes
-`plane x` over `S₃ = π₃𝓔⁰(A₃)` (those of SGP05: `im DΦ_i(η_i p)` at a core witness) with
-(1) `dim plane x = 1`; (2) for ANY selection of preimages over `S̃₃ = π₃𝓔⁰(Ã₃)`, the open-ball
-cloud test at radius `r(x) = Σρ(select x)`:
-`hausdorffEDist (S̃₃ ∩ B(x, r/Γ)) ((x + plane x) ∩ B(x, r/Γ)) ≤ Γr` (exactly `cfs08_slim_cloud`'s
-`hcloud`); (3) SGP05's rank conclusion for `plane x` at EVERY preimage `q` of `x`, in the units of
-a reference `i`: the projection is onto, its normal error is `≤ eν` (`< Γν`), and
-`ν/2 ≤ ‖P_q v‖` on the `g`-orthogonal complement of the kernel, `‖P_q v‖ ≤ 3C_*ν`. -/
 theorem sgp06_row {Δ β₂ Γ sg eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1) (hΓ : 0 < Γ)
     (hΓ1 : Γ < 1) (hsg : 0 < sg) (hsgΓ : sg < Γ / 200)
     (hsgC : sg < Γ ^ 3 / (100 * sgpGraphBound)) (heg : 0 < eg) (heg1 : eg < 1 / 100)

@@ -15,24 +15,13 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryWholeSupportCo
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryReplacementStrictBCF2K
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortRawAlignment
 
-/-!
-# Boundary port (lane B-PORT-A): ActualFirstComparisonList (circle-stage closure)
-
-GENERATED from `DifferentialGeometry/Geometry/Fibration/ActualFirstComparisonList.lean` by
-`build-logs/scratch/B-PORT-A/gen_circle.py` (engine `portlib2.py`); do
-not edit by hand, re-run the script. Closed family → boundary family (`LocalPacketsOnB` /
-`LocalPacketsOnBF`, complete σ-compact carrier, regional `…On` families, ACTIVE edge `edgeB`); every
-ported declaration `x` ↦ `x_BAUGP` (namespaced `T.m` ↦ `TOn.m_BAUGP`). Substitution table and
-failure points: `build-logs/resume/state-B-PORT-A.md`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -52,29 +41,24 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
   {vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
 
-/-- The model metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricNT_C14KA2_BAUGP
     (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPackets`, as a named local instance. -/
 local instance instChartedNT_C14KA2_BAUGP
     (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricCT_C14KA2_BAUGP
     (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- The first (`ℝ²`) component of the original normalized `(2, β₂)`-splitting of the circle
-adapted packet (i) at `j`. -/
 def circleSplitFst_KA2_BAUGP
     (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
@@ -85,8 +69,6 @@ def circleSplitFst_KA2_BAUGP
   letI := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))
   fun x => (sp.toFun x).fst
 
-/-- The circle coordinate of the adapted packet (i): value error `< γ` against the SAME splitting
-and the physical Lipschitz bound `(1 + γ)/ρ(j)` on `B(j, 200ρ(j))`. -/
 theorem circleAdapted_physical_KA2_BAUGP
     (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
@@ -116,8 +98,6 @@ theorem circleAdapted_physical_KA2_BAUGP
     exact h
   linarith [he y z]
 
-/-- The circle chart's enclosure at physical scale: `|η_j(q)| < 100` on `B(j, 200ρ(j))` puts `q` in
-`B(j, 102ρ(j))`. -/
 theorem circle_enclosure_physical_KA2_BAUGP
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂) {j : X}
@@ -143,11 +123,6 @@ theorem circle_enclosure_physical_KA2_BAUGP
   rw [hc'] at h
   exact h
 
-/-- **TCP01, bindable part** (`lem:fibration-first-comparison-list`) on `LocalChartPackets`, at a
-circle centre `i` (`R_i = ρ(i)`, `D_i = B(i, 10R_i)`): the whole comparison list count, the listed
-ratios in `(99/100, 101/100)`, the listed original coordinates smooth on `D_i`, the zero
-assertions, the early circle-coordinate quality and the enclosure of `|η_i| ≤ 8` in
-`B(i, 102R_i)`. -/
 theorem tcp01_row_BAUGP
     (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
@@ -205,26 +180,22 @@ theorem tcp01_row_BAUGP
     exact ⟨ratio_mem_Ioo_of_lipschitz_KA2 hΛ P.lipschitz_scale hri hd (by nlinarith),
       (P.edgeB.contMDiffOn_coord_BAUGA hj).mono (hsub.trans hsub')⟩
 
-/-- The model metrics of `LocalChartPacketsR`, as a named local instance. -/
 local instance instMetricNR_C14KA2_BAUGP
     (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         ζ Λz U₁ U₂ Ue₁ Ue₂)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPacketsR`, as a named local instance. -/
 local instance instChartedNR_C14KA2_BAUGP
     (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         ζ Λz U₁ U₂ Ue₁ Ue₂)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPacketsR`, as a named local instance. -/
 local instance instMetricCR_C14KA2_BAUGP
     (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         ζ Λz U₁ U₂ Ue₁ Ue₂)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
-
 
 end DifferentialGeometry.Geometry.Collapse

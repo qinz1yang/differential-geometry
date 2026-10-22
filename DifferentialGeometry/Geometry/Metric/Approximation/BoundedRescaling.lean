@@ -4,7 +4,7 @@ set_option autoImplicit false
 open Set Filter
 open scoped Topology
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 universe u v w z
 
@@ -53,4 +53,4 @@ theorem exists_uniform_bounded_rescaling
   obtain ⟨j, hj, hjbound⟩ := (hmaps.and hbound).exists
   exact hz (k j) R hR (le_max_left _ _) hjbound b hj
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

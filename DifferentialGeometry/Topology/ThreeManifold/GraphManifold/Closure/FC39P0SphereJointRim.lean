@@ -1,33 +1,21 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0SphereJointShell
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0SphereCornersRim
 
-/-!
-# FC39 producer, packet P0 (gate 1): the joint S³ configuration, the rim base map
-
-The labelled smooth rim base of `JunctionsV2` (§5.6, `rimBase`, `rimBase_smooth`, `rim_fibre`)
-for the S³ data: the edge base point with real coordinate `τ` (`[0, 1]` the south handle, `[3, 4]`
-the north handle, `sphereEdgeBundle`) goes to the circle base point
-`(ψ, r) = (1, ρ(τ))` for `τ < 2` and `(4, ρ(4 − τ))` for `τ > 2` (`ρ = cycleHandleRadius`), the
-base point of the rim circle of the handle at that parameter (`sphereRim_fibre`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open DifferentialGeometry.Topology.Manifold Manifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 
 local instance diskChartsRim_JOINT : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
-
-/-! ## The radius profile on the wide interval -/
 
 theorem cycleHandleRadius_mem_wide_JOINT {s : ℝ} (hs : s ∈ Ioo (-1 / 2 : ℝ) (3 / 2)) :
     cycleHandleRadius s ∈ sphereCircleWide := by
@@ -58,17 +46,12 @@ theorem cycleHandleRadius_mem_wide_JOINT {s : ℝ} (hs : s ∈ Ioo (-1 / 2 : ℝ
   rw [e3] at b
   constructor <;> linarith
 
-/-! ## The rim base map -/
-
-/-- The `ψ` coordinate of the rim over the edge coordinate `τ` (`1` south, `4` north). -/
 def sphereRimPsi (τ : ℝ) : ℝ :=
   if τ < 2 then 1 else 4
 
-/-- The radius of the rim over the edge coordinate `τ` (`ρ(τ)` south, `ρ(4 − τ)` north). -/
 def sphereRimRadius (τ : ℝ) : ℝ :=
   if τ < 2 then cycleHandleRadius τ else cycleHandleRadius (4 - τ)
 
-/-- The rim base point in `ℝ²`. -/
 def sphereRimBaseE (τ : ℝ) : E2 :=
   sphereCircleEquiv.symm (sphereRimPsi τ, sphereRimRadius τ)
 
@@ -86,7 +69,6 @@ theorem sphereRimBaseE_mem (c : edgeBaseOpens) :
     exact sphereCircleEquiv_symm_mem ⟨by norm_num, by norm_num⟩
       (cycleHandleRadius_mem_wide_JOINT ⟨by linarith [hc.2], by linarith [hc.1]⟩)
 
-/-- **The rim base map** `rimBase : C₂-base → C₁-base` of the S³ data. -/
 def sphereRimBase (c : edgeBaseOpens) : sphereCircleBaseOpens :=
   ⟨sphereRimBaseE (edgeBaseCoord c), sphereRimBaseE_mem c⟩
 
@@ -122,15 +104,12 @@ theorem contDiffAt_sphereRimBaseE {τ : ℝ} (hτ : τ ∈ edgeBaseReal) :
 theorem contMDiff_edgeBaseCoord_JOINT : ContMDiff (𝓡 1) 𝓘(ℝ, ℝ) ∞ edgeBaseCoord :=
   edgeLineEquiv.symm.contDiff.contMDiff.comp contMDiff_subtype_val
 
-/-- **`rimBase_smooth`** (in fact smooth on the whole edge base). -/
 theorem contMDiff_sphereRimBase : ContMDiff (𝓡 1) (𝓡 2) ∞ sphereRimBase := by
   rw [← DifferentialGeometry.Topology.contMDiff_subtypeVal_comp_iff sphereCircleBaseOpens
     sphereRimBase]
   intro c
   exact (contDiffAt_sphereRimBaseE (edgeBaseCoord_mem c)).contMDiffAt.comp c
     (contMDiff_edgeBaseCoord_JOINT c)
-
-/-! ## The rims are the circle fibres -/
 
 theorem sphereRimBase_interval (b : Bool) (t : Icc (0 : ℝ) 1) :
     ((sphereRimBase (edgeInterval b t) : sphereCircleBaseOpens) : E2) =
@@ -152,7 +131,6 @@ theorem sphereRimBase_interval (b : Bool) (t : Icc (0 : ℝ) 1) :
     simp only [edgeShift, ite_true, Bool.cond_true, handleRadiusParam]
     rw [show (4 : ℝ) - (t.val + 3) = 1 - t.val by ring]
 
-/-- The rim of the handle `b` at the parameter `t` is the circle fibre over its rim base point. -/
 theorem sphereHandle_rim_eq_fibre (b : Bool) (t : Icc (0 : ℝ) 1) :
     (fun w => (cycleS3Handle b).map (w, t)) '' diskRim =
       sphereCircleBundle.fibre (sphereRimBase (edgeInterval b t)) := by
@@ -187,8 +165,6 @@ theorem sphereHandle_rim_eq_fibre (b : Bool) (t : Icc (0 : ℝ) 1) :
         unitOf_planeOfCircle_CIRCB, circleAntipode_antipode_CIRCA, div_one]
       rfl
 
-/-- **`rim_fibre` for the S³ data**: over `C₂` the rim circle is the whole circle fibre over the rim
-base point. -/
 theorem sphereRim_fibre (c : edgeBaseOpens) (hc : c ∈ sphereEdgeBundle.cbase) :
     sphereEdgeBundle.rim c = sphereCircleBundle.fibre (sphereRimBase c) := by
   have hc' : c ∈ edgeCbase := hc
@@ -203,4 +179,4 @@ theorem sphereRim_fibre (c : edgeBaseOpens) (hc : c ∈ sphereEdgeBundle.cbase) 
   · exact key false t
   · exact key true t
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

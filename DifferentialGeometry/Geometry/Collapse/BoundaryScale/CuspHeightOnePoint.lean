@@ -2,35 +2,12 @@ import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspFirstExit
 import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CurvatureBuffers
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPremises
 
-/-!
-# Curvature scale bounded by the boundary distance (statement G, BSA01.c)
-
-Blueprint 207B, BSA01.c (`B:7615–7618`) and its proof (`B:7660–7672`): for an arbitrary point
-`p`, choose (almost) closest boundary points `b = e_i(x, 0)` and the collar point `q = e_i(x, 1)`
-of height `1` above `b`; then `d(p, q) ≤ d(p, ∂W) + √(1 + δ)` and a plane of sectional curvature
-`≤ -1/8` at `q` forbids every permissible curvature radius `> d(p, ∂W) + 3`. An infinite
-curvature scale is never used as a radius: for `d(p, ∂W) < ∞` every `D > d(p, ∂W)` gives
-`R_p ≤ D + 3`, and `D ↓ d(p, ∂W)`.
-
-* `CuspEmbedding.riemannianEDistOf_height_zero_one_le`: the vertical segment from height `0` to
-  height `1` has length at most `√(1 + δ)`;
-* `NearlyCuspidalBoundary.distanceToBoundary_lt_top`: on a connected carrier `d(p, ∂W) < ∞`;
-* `NearlyCuspidalBoundary.exists_height_one_point`: `d(p, ∂W) < D` gives a height-one collar point
-  within `D + √(1 + δ)` of `p`;
-* `exists_carrier_gram_pos`: every tangent space of a carrier contains a nondegenerate
-  plane (strict Cauchy–Schwarz, `metric_gram_pos_of_sub_smul_ne_zero`);
-* kernel `NearlyCuspidalBoundary.curvatureRadius_le_distanceToBoundary_add_three`: if every plane at
-  every height-one collar point has sectional curvature `≤ -1/8` (the upper half of BSA01.a, input
-  of lane FT-C), then `R_p ≤ d(p, ∂W) + 3` at every `p`, and `R_p < ∞` on a connected carrier
-  (`NearlyCuspidalBoundary.curvatureRadius_lt_top`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter Function Bundle Manifold MeasureTheory DifferentialGeometry
-open DifferentialGeometry.Geometry.Hyperbolic GC.Endpoint DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
@@ -41,8 +18,6 @@ universe u
 variable {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ}
   {δ : ℝ} {X : Set W.Carrier}
 
-/-- Strict Cauchy–Schwarz: if `u ≠ 0` and `w` is not a multiple of `u`, the Gram determinant of
-`(u, w)` is positive. -/
 theorem metric_gram_pos_of_sub_smul_ne_zero {E H : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H} {M : Type*}
     [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] (g : SmoothRiemannianMetric I M)
@@ -65,7 +40,6 @@ theorem metric_gram_pos_of_sub_smul_ne_zero {E H : Type*} [NormedAddCommGroup E]
   rw [← hkey]
   exact mul_pos ha hy
 
-/-- Every tangent space of a carrier contains a nondegenerate plane. -/
 theorem exists_carrier_gram_pos (W : CompactCarrier.{u})
     (g : SmoothRiemannianMetric W.model W.Carrier) (x : W.Carrier) :
     ∃ v w : TangentSpace W.model x, 0 < g.inner x v v * g.inner x w w - g.inner x v w ^ 2 := by
@@ -82,9 +56,8 @@ theorem exists_carrier_gram_pos (W : CompactCarrier.{u})
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-/-- The vertical collar segment from height `0` to height `1` has `g`-length at most `√(1 + δ)`. -/
 theorem CuspEmbedding.riemannianEDistOf_height_zero_one_le (e : CuspEmbedding W g K δ X)
-    (x : Torus) :
+    (x : Topology.Torus) :
     riemannianEDistOf g (e.toFun (x, halfZero)) (e.toFun (x, halfSpaceOneLift 1)) ≤
       ENNReal.ofReal (Real.sqrt (1 + δ)) := by
   let : RiemannianBundle (fun z : W.Carrier => TangentSpace W.model z) := ⟨g.toRiemannianMetric⟩
@@ -150,18 +123,15 @@ theorem CuspEmbedding.riemannianEDistOf_height_zero_one_le (e : CuspEmbedding W 
     _ = ENNReal.ofReal (Real.sqrt (1 + δ)) := by
         rw [setLIntegral_const, Real.volume_Ioo, sub_zero, ENNReal.ofReal_one, mul_one]
 
-/-- On a connected carrier the distance to a nearly cuspidal boundary is finite. -/
 theorem NearlyCuspidalBoundary.distanceToBoundary_lt_top (B : NearlyCuspidalBoundary W g K δ)
     [ConnectedSpace W.Carrier] (p : W.Carrier) : distanceToBoundary W g p < ⊤ := by
   obtain ⟨b, hb⟩ := B.boundary_nonempty
   exact (iInf_le (fun q : W.model.boundary W.Carrier => riemannianEDistOf g p q) ⟨b, hb⟩).trans_lt
     (lt_top_iff_ne_top.mpr (riemannianEDistOf_ne_top g p b))
 
-/-- If `d(p, ∂W) < D`, some collar point `e_i(x, 1)` of height one lies within `D + √(1 + δ)` of
-`p`. -/
 theorem NearlyCuspidalBoundary.exists_height_one_point (B : NearlyCuspidalBoundary W g K δ)
     {p : W.Carrier} {D : ℝ} (hD : distanceToBoundary W g p < ENNReal.ofReal D) :
-    ∃ i, ∃ x : Torus, riemannianEDistOf g p ((B.collar i).toFun (x, halfSpaceOneLift 1)) ≤
+    ∃ i, ∃ x : Topology.Torus, riemannianEDistOf g p ((B.collar i).toFun (x, halfSpaceOneLift 1)) ≤
       ENNReal.ofReal (D + Real.sqrt (1 + δ)) := by
   obtain ⟨⟨b, hb⟩, hpb⟩ := iInf_lt_iff.mp hD
   obtain ⟨i, x, -, rfl⟩ := B.exists_face_of_mem_boundary hb
@@ -179,11 +149,9 @@ theorem NearlyCuspidalBoundary.exists_height_one_point (B : NearlyCuspidalBounda
     _ = ENNReal.ofReal (D + Real.sqrt (1 + δ)) :=
         (ENNReal.ofReal_add hD0 (Real.sqrt_nonneg _)).symm
 
-/-- **BSA01.c (kernel).** If every plane at every height-one collar point has sectional curvature
-at most `-1/8`, then `R_p ≤ d(p, ∂W) + 3` at every point (for `δ ≤ 1/100`). -/
 theorem NearlyCuspidalBoundary.curvatureRadius_le_distanceToBoundary_add_three
     (B : NearlyCuspidalBoundary W g K δ) (hδ : δ ≤ 1 / 100)
-    (hneg : ∀ (i : Fin B.count) (x : Torus)
+    (hneg : ∀ (i : Fin B.count) (x : Topology.Torus)
       (u w : TangentSpace W.model ((B.collar i).toFun (x, halfSpaceOneLift 1))),
       metricRm04StandardAt g ((B.collar i).toFun (x, halfSpaceOneLift 1)) u w w u ≤
         -(1 / 8) * (g.inner _ u u * g.inner _ w w - g.inner _ u w ^ 2))
@@ -213,11 +181,9 @@ theorem NearlyCuspidalBoundary.curvatureRadius_le_distanceToBoundary_add_three
     ENNReal.ofReal_add ENNReal.toReal_nonneg (by norm_num), ENNReal.ofReal_toReal hlt.ne,
     ENNReal.ofReal_coe_nnreal]
 
-/-- **BSA01.c (kernel), finiteness.** Under the same curvature input, the curvature scale is finite
-at every point of a connected carrier. -/
 theorem NearlyCuspidalBoundary.curvatureRadius_lt_top (B : NearlyCuspidalBoundary W g K δ)
     [ConnectedSpace W.Carrier] (hδ : δ ≤ 1 / 100)
-    (hneg : ∀ (i : Fin B.count) (x : Torus)
+    (hneg : ∀ (i : Fin B.count) (x : Topology.Torus)
       (u w : TangentSpace W.model ((B.collar i).toFun (x, halfSpaceOneLift 1))),
       metricRm04StandardAt g ((B.collar i).toFun (x, halfSpaceOneLift 1)) u w w u ≤
         -(1 / 8) * (g.inner _ u u * g.inner _ w w - g.inner _ u w ^ 2))

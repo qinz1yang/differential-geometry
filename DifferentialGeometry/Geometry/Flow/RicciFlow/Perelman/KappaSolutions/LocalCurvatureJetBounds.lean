@@ -11,7 +11,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Filter
 open DifferentialGeometry.Geometry.Curvature
@@ -215,6 +215,6 @@ theorem exists_eventually_curvDerivNorm_le_of_local_curvature_bound_atZero
   exists_eventually_curvDerivNorm_le_of_local_curvature_bound X hD hcomplete hdim
     hlocal hlower
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

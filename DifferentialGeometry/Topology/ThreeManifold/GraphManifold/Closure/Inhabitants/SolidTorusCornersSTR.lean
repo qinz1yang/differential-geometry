@@ -1,26 +1,16 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.SolidTorusCornerNbhdSTR
-
-/-!
-# S-SOLIDTORUS4 (suffix `_STR`), G7b: the corner facts
-
-`corners_STR : CornerCutFacts74 faces_STR rims_STR`: for each of the two endpoints `t = 0, 1`, the
-descent patch (`descent_STR`: `Tb = 15/16 - ‖q‖²`, `hb = ratioP q`), and, through the local kit
-`exists_cornerRank_descended_of_local_JN74`, the rank and the descended face equation
-`b(t) = 4 t (1 - t)` (`b' = ±4`) on the neighbourhood `proj⁻¹(patch)`.
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.SolidTorusCornerNbhdSTR
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology RealInnerProductSpace
 
-namespace GC.GraphManifold.Assembly.FC39P0.SolidTorusSTR
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.SolidTorusSTR
 
-open GC.GraphManifold.Assembly.FC39P0.SolidTorusSTI GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.SolidTorusSTI DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 local instance carrierCharts_CornersSTR : ChartedSpace (EuclideanHalfSpace 3) Wc.Carrier := by
   change ChartedSpace (EuclideanHalfSpace 3) solidTorusSet.{0}
@@ -53,7 +43,6 @@ theorem cornerT_eq_STR (x : rows_STR.circle.domain) (hx : x ∈ nbhd_STR) :
   simp only [StageCutRows74.cornerT, hxS, ↓reduceDIte]
   rfl
 
-/-- **The descent data of an endpoint.** -/
 def descent_STR (e : rows_STR.edge.EdgeEnd) : CornerDescent74 faces_STR rims_STR e where
   patch := patch_STR
   rim_mem := rimBase_mem_patch_STR e
@@ -93,8 +82,6 @@ theorem component_val_STR (C : rows_STR.edge.EdgeBaseComponent) :
   rw [actualComponent_eq_STR C]
   exact cbaseComp_val_STR
 
-/-- **The rank and the descended equation of an endpoint** (local kit
-`exists_cornerRank_descended_of_local_JN74`, `b = 4 t (1 - t)` on `proj⁻¹(patch)`). -/
 theorem cornerExists_STR (e : rows_STR.edge.EdgeEnd) :
     ∃ K : CornerRank74 faces_STR rims_STR e, Nonempty (CornerDescended74 K) := by
   have hfib : ∃ p : rows_STR.circle.domain, rows_STR.circle.proj p = rims_STR.rimBase e.1 := by
@@ -164,10 +151,9 @@ theorem cornerExists_STR (e : rows_STR.edge.EdgeEnd) :
       · by_contra hcon
         nlinarith [not_le.1 hcon]
 
-/-- **`CornerCutFacts74`** of the solid torus cut: both endpoints `t = 0, 1`. -/
 def corners_STR : CornerCutFacts74 faces_STR rims_STR where
   descent e := descent_STR e
   rank e := Classical.choose (cornerExists_STR e)
   descended e := Classical.choice (Classical.choose_spec (cornerExists_STR e))
 
-end GC.GraphManifold.Assembly.FC39P0.SolidTorusSTR
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.SolidTorusSTR

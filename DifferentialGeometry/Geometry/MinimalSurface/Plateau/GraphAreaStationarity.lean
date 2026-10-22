@@ -19,8 +19,6 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]
   [IsManifold 𝓘(ℝ, E) ∞ M]
 
-/-- The finite nonempty fibers supplied by the retained tuple cover the full
-closed half-radius target, including the original center. -/
 private theorem closedHalfTarget_subset_range
     (F : ℂ → ℂ) (a : ℂ) (r δ : ℝ) (hr : 0 ≤ r) (hδ : 0 < δ) (m : ℕ)
     (hcard : ∀ y ∈ ball (F a) δ \ {F a},
@@ -37,8 +35,6 @@ private theorem closedHalfTarget_subset_range
     exact Set.encard_pos.mp hpos
 
 omit [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] in
-/-- Chart reconstruction for the retained closed factor uses its exact source
-fibers. It holds at the center as well as on the punctured graph. -/
 private theorem closedFactor_chart_graph
     (U : ℂ → M) (p : M) (a : ℂ) (r R : ℝ)
     (proj : E →L[ℝ] ℂ) (L : ℂ →L[ℝ] E) (Q : E →L[ℝ] E →L[ℝ] ℝ) (N : E)
@@ -92,9 +88,6 @@ private theorem closedFactor_chart_graph
   · rw [← hgraph]
     exact (extChartAt 𝓘(ℝ, E) p).left_inv hsrc'
 
-/-- The retained closed factor and retained height satisfy the original metric's
-weak graph-area equation. Every inverse is one of the supplied germs of the same
-leading projection; no new disk, factor, or height is selected. -/
 theorem IsMorreyDisk.closed_factor_graph_weak_stationarity
     {g : SmoothRiemannianMetric 𝓘(ℝ, E) M}
     {γ : freeLoop M} {u : C(closedDisk, M)} (hu : IsMorreyDisk g γ u)

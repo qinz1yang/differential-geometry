@@ -5,7 +5,7 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Set
 open DifferentialGeometry.Geometry.Curvature
@@ -63,8 +63,8 @@ theorem redVolume_anti_terminal_of_slab_extension
     (hbase : S'.base = F.S.base) (hS' : IsSolutionOn (I := I) S')
     {tau₁ tau₂ : ℝ} (htau₁ : 0 < tau₁) (h₁₂ : tau₁ ≤ tau₂)
     (hslab : Set.Ico ((0 : ℝ) - tau₂) 0 ⊆ D'.regular) :
-    DifferentialGeometry.PDE.RicciFlow.Perelman.redVolume F.S 0 p tau₂ ≤
-      DifferentialGeometry.PDE.RicciFlow.Perelman.redVolume F.S 0 p tau₁ := by
+    DifferentialGeometry.RicciFlow.Perelman.redVolume F.S 0 p tau₂ ≤
+      DifferentialGeometry.RicciFlow.Perelman.redVolume F.S 0 p tau₁ := by
   let _ : ConnectedSpace F.M := hF.connected
   let : TopologicalSpace.MetrizableSpace F.M :=
     Manifold.metrizableSpace I F.M
@@ -81,7 +81,7 @@ theorem redVolume_anti_terminal_of_slab_extension
   have hslabIcc : Set.Icc ((0 : ℝ) - tau₂) 0 ⊆ D'.regular :=
     (Set.Icc_subset_iff_Ico_subset_and_mem (sub_nonpos.mpr htau₂_nonneg)).mpr
       ⟨hslab, hzero⟩
-  exact DifferentialGeometry.PDE.RicciFlow.Perelman.redVolume_anti_of_rm_Ico_of_base_eq
+  exact DifferentialGeometry.RicciFlow.Perelman.redVolume_anti_of_rm_Ico_of_base_eq
     (I := I) (M := F.M) (D := ancientTimeInterval) (D' := D')
     F.S S' hbase hS' 0 p hcomplete
     (fun sigma _ _ => exists_terminal_rmNormSq_le F hF hC le_rfl)
@@ -143,4 +143,4 @@ theorem contDiffAt_zero_of_terminal_extension
     (D'.regular_isOpen.mem_nhds hzero)
   simpa only [SolutionOn.family_metric, hbase] using hcoeff
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

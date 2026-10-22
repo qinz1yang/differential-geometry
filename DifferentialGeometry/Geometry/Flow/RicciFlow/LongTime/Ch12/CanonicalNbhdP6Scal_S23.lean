@@ -1,30 +1,19 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.CanonicalNbhdP6K2_S23
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.CanonicalNbhdP6Level_S23
 
-/-!
-# CH12-S23 / K3: `hscal` (normalised scalar upper bound on fixed balls) from P6, `hW2`, `hcenter`
-
-Blueprint LTF03 ¶2: the centre scalar curvature is negative (C1 `hcenter`); if some point of the
-ball had `R ≥ C(L)/t`, a point `z` of the ball with `R(z) = C(L)/t` exists (path-connected ball,
-intermediate value); by K2 it has a canonical neighbourhood, which is not the round component
-(`p` lies in `z`'s component and `R(p) < 0`), so it gives a normalised seed at `z` of constants
-`(b, κ)` independent of the sequence; C1 at `z` makes `R̄(z) < 0`, contradicting `R̄(z) = C(L) > 0`.
--/
-
 set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
-open GC.LongTime Set Filter
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.LongTime Set Filter
 open scoped Manifold ContDiff ENNReal Topology
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-/-- Per-slice step of K3. -/
 theorem exists_seed_point_S23 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     {a v L Cq T κ b : ℝ} (hL : 0 < L) (hCq : 1 ≤ Cq) (hb : 0 < b)
     (hbC : b ^ 2 * Hp.C2 * Cq ≤ 1)
     (hK2 : ∀ s : RegularSlice F.observation, T ≤ s.time → ∀ p : s.stage.Carrier,
@@ -88,11 +77,11 @@ theorem exists_seed_point_S23 {P : OrientedThreeStage.{u}} {g : P.Metric}
     exact hbC
 
 theorem hscal_of_P6_S23 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     (hP6 : P6_S23 Hp)
     (hW2 : ∀ w : ℝ, 0 < w → ∃ T Λ b τ C : ℝ, 0 < T ∧ 1 ≤ Λ ∧ 0 < b ∧ 0 < τ ∧ 0 < C ∧
       τ * b ^ 2 < 1 / 2 ∧
-      ∀ s : GC.LongTime.RegularSlice F.observation, T ≤ s.time →
+      ∀ s : DifferentialGeometry.RicciFlow.LongTime.RegularSlice F.observation, T ≤ s.time →
       ∀ (p : (s.history.stageAt (sliceTop_S8 s)).Carrier) (r : ℝ), 0 < r →
         r ≤ b * Real.sqrt s.time →
         (∀ q ∈ riemannianBallOf (s.history.stageMetric (s.history.activeStage (sliceTop_S8 s))
@@ -158,4 +147,4 @@ theorem hscal_of_P6_S23 {P : OrientedThreeStage.{u}} {g : P.Metric}
   rw [hzR j] at hneg
   linarith
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

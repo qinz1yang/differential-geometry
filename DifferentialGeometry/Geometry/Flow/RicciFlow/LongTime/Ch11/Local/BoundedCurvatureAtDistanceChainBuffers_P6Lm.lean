@@ -1,38 +1,24 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BoundedCurvatureAtDistanceChainBuffers3_P6L
 
-/-!
-# L6-B `_P6Lm`：CB:149 / CB:320 的链球成员前提版（供 TP:97_P6L 的 `htrace`）
-
-O-CH11-P6A3 请求（[V]：`htrace` 由 SL:73_P6L 供给，其证明在链球点的 backward trace 点上用 footprint
-`hslabs`）⇒ `htrace` 加链球成员前提
-`(∀ k ≤ N, ∀ z ∈ B_T(p k, δ k), z ∈ U) →`（插在 `(∀ k ≤ N, 0 < δ k) →` 之后）。`U` 移到 `htrace` 前。
-* CB:149_P6Lm：调 `htrace` 处补成员——`k < N` 由 `hchainU`（`r₀ ≤ 4·r₀`），`k = N` 由新增
-  `hlastU : B_T(p N, (√R(p N))⁻¹) ⊆ U`。
-* CB:320_P6Lm：`htrace`、`hlastU` 透传。
-已交 `_P6L` 文件不改；私有算术引理（CB3_P6L l.29–105）复制为 `_P6Lm`。其余证明体照抄；结论逐字。
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- `_P6Lm` 私有副本：原 private `two_mul_lt_of_mul_sub_one_lt`（ChainBuffers），逐字。 -/
 private theorem two_mul_lt_of_mul_sub_one_lt_P6Lm {Q L R : ℝ} (hQ : 0 < Q) (hL : 3 ≤ L)
     (h : Q * (L - 1) < R) : 2 * Q < R := by
   have : 2 * Q ≤ Q * (L - 1) := by nlinarith
   linarith
 
-/-- `_P6Lm` 私有副本：原 private `max_le_secondLevel_mul`（ChainBuffers），逐字。 -/
 private theorem max_le_secondLevel_mul_P6Lm {K C2 Kc L Q Rn K₃ : ℝ} (hK₃6 : 6 * (K + 1) ≤ K₃)
     (hK₃C : 2 * C2 ≤ K₃) (hK₃K : Kc ≤ K₃) (hK₃1 : 1 ≤ K₃) (hK : 1 ≤ K) (hQ : 1 ≤ Q)
     (hL : 3 ≤ L) (hRn : Rn < Q * (L + 1)) (hC2 : 1 ≤ C2) :
@@ -64,7 +50,6 @@ private theorem max_le_secondLevel_mul_P6Lm {K C2 Kc L Q Rn K₃ : ℝ} (hK₃6 
       _ ≤ K₃ * (L * Q) := le_mul_of_one_le_left hLQ0 hK₃1
       _ = K₃ * L * Q := by ring
 
-/-- `_P6Lm` 私有副本：原 private `mul_div_le_three_halves`（ChainBuffers），逐字。 -/
 private theorem mul_div_le_three_halves_P6Lm {M θ₂ Rn K₃ L Q : ℝ} (hM : M ≤ K₃ * L * Q)
     (hθ : 0 ≤ θ₂) (hRn : Q * (L - 1) < Rn) (hL : 3 ≤ L) (hQ : 0 < Q) (hK : 0 ≤ K₃) :
     M * (θ₂ / Rn) ≤ 3 / 2 * K₃ * θ₂ := by
@@ -81,7 +66,6 @@ private theorem mul_div_le_three_halves_P6Lm {M θ₂ Rn K₃ L Q : ℝ} (hM : M
     _ ≤ K₃ * θ₂ * (3 / 2 * Rn) := h3
     _ = 3 / 2 * K₃ * θ₂ * Rn := by ring
 
-/-- `_P6Lm` 私有副本：原 private `ctime_mul_le_half`（ChainBuffers），逐字。 -/
 private theorem ctime_mul_le_half_P6Lm {C M τ K₃ θ₂ : ℝ} (hC : 0 ≤ C) (hτ : M * τ ≤ 3 / 2 * K₃ * θ₂)
     (hθ₂ : θ₂ ≤ 1 / (3 * (C + 1) * K₃)) (hK : 1 ≤ K₃) (hθ0 : 0 ≤ θ₂) :
     C * M * τ ≤ 1 / 2 := by
@@ -94,7 +78,6 @@ private theorem ctime_mul_le_half_P6Lm {C M τ K₃ θ₂ : ℝ} (hC : 0 ≤ C) 
     nlinarith
   linarith
 
-/-- `_P6Lm` 私有副本：原 private `four_mul_le_of_depth`（ChainBuffers），逐字。 -/
 private theorem four_mul_le_of_depth_P6Lm {M τ K₃ θ₂ θ : ℝ} (hτ : M * τ ≤ 3 / 2 * K₃ * θ₂)
     (hθ₂ : θ₂ ≤ θ / (6 * K₃)) (hK : 1 ≤ K₃) : 4 * M * τ ≤ θ := by
   have hpos : 0 < 6 * K₃ := by linarith
@@ -103,8 +86,6 @@ private theorem four_mul_le_of_depth_P6Lm {M τ K₃ θ₂ θ : ℝ} (hτ : M * 
   rw [this]
   linarith
 
-/-- **`_P6Lm`**：原 `RetainedCoreHistory.exists_trace_first_of_chain_trace_on_witness_ball`（CB:149）。
-改动：同 `_P6L`（`hgradient` 限于 `U`、`hchainU`）+ `htrace` 链球成员前提 + `hlastU`。结论逐字。 -/
 theorem RetainedCoreHistory.exists_trace_first_of_chain_trace_on_witness_ball_P6Lm
     (H : RetainedCoreHistory.{u}) {T : ℝ}
     (A : (H.stage (Fin.last H.eventCount)).ClosedSlab (H.time (Fin.last H.eventCount)) T)
@@ -210,8 +191,6 @@ theorem RetainedCoreHistory.exists_trace_first_of_chain_trace_on_witness_ball_P6
       exact hz)
   exact ⟨first, hfirst, fun z hz => hS z hz⟩
 
-/-- **`_P6Lm`**：原 `RetainedCoreHistory.exists_trace_first_on_witness_ball_of_ray_chain`（CB:320）。
-改动：同 `_P6L` + `htrace` 链球成员前提 + `hlastU`（透传 CB:149_P6Lm）。结论逐字。 -/
 theorem RetainedCoreHistory.exists_trace_first_on_witness_ball_of_ray_chain_P6Lm
     (H : RetainedCoreHistory.{u}) {T : ℝ}
     (A : (H.stage (Fin.last H.eventCount)).ClosedSlab (H.time (Fin.last H.eventCount)) T)
@@ -369,30 +348,10 @@ theorem RetainedCoreHistory.exists_trace_first_on_witness_ball_of_ray_chain_P6Lm
       field_simp
     linarith
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open Set
 
-/-- consumer：原 CB:149 由 `_P6Lm` 版（`U = univ`）推出。 -/
-example : type_of% @RetainedCoreHistory.exists_trace_first_of_chain_trace_on_witness_ball.{0}
-    := by
-  intro H T A x Kc lam θ D Ctime Cgrad Phi htrace q hgradient N p hp0 Mb C2 M θ₂ hMb hqMb hpR
-    hchain hRN hlast hM6 hMC hMK hM1 hθ₂ hτT hCτ h4 hD
-  exact H.exists_trace_first_of_chain_trace_on_witness_ball_P6Lm A x univ
-    (fun N p δ M τ h0 hδ _ => htrace N p δ M τ h0 hδ) (fun y _ => hgradient y) p hp0 hMb hqMb
-    hpR (fun _ _ => subset_univ _) hchain hRN hlast (subset_univ _) hM6 hMC hMK hM1 hθ₂ hτT hCτ
-    h4 hD
-
-/-- consumer：原 CB:320 由 `_P6Lm` 版（`U = univ`）推出。 -/
-example : type_of% @RetainedCoreHistory.exists_trace_first_on_witness_ball_of_ray_chain.{0}
-    := by
-  intro H T A x hQ Kc lam θ D Ctime Cgrad Phi hPhi hlam hθ htrace q hqQ hgradient eps C1 C2 hW
-    K L hK hL N p hp0 hpR hdist hyl hyu hT hD
-  exact H.exists_trace_first_on_witness_ball_of_ray_chain_P6Lm A x hQ hPhi hlam hθ univ
-    (fun N p δ M τ h0 hδ _ => htrace N p δ M τ h0 hδ) hqQ (fun y _ => hgradient y)
-    (fun y _ => hW y) hK hL p hp0 hpR (fun _ _ => subset_univ _) (mem_univ _) (subset_univ _)
-    hdist hyl hyu hT hD
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

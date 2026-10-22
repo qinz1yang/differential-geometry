@@ -12,11 +12,11 @@ open DifferentialGeometry
 open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Perelman
 open scoped ContDiff Manifold Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 variable {E H M : Type*}
   [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -40,15 +40,15 @@ noncomputable def redVolume
     (S : SolutionOn (I := I) (M := M) D)
     (T : ℝ) (x : M) (tau : ℝ) : ℝ≥0∞ :=
   ∫⁻ y, ENNReal.ofReal
-    (DifferentialGeometry.PDE.RicciFlow.Perelman.redDensity S T x y tau)
+    (DifferentialGeometry.RicciFlow.Perelman.redDensity S T x y tau)
     ∂riemannianVolumeMeasure (I := I) (M := M)
       (S.base.metric (T - tau))
 
 theorem redVolume_eq_upstream
     (S : SolutionOn (I := I) (M := M) D)
     (T : ℝ) (x : M) (tau : ℝ) :
-    DifferentialGeometry.PDE.RicciFlow.redVolume S T x tau =
-      DifferentialGeometry.PDE.RicciFlow.Perelman.redVolume S T x tau := by
+    DifferentialGeometry.RicciFlow.redVolume S T x tau =
+      DifferentialGeometry.RicciFlow.Perelman.redVolume S T x tau := by
   rfl
 
 end VolumeDefinition
@@ -83,16 +83,16 @@ theorem lRedJac_mul_src_of_nonconj
     (hnconj : ¬ IsLConjugate S T x Z tau) :
     lReducedJacobian S T x Z tau * lSourceDensity S T x =
       lExpDensity S T x Z tau *
-        DifferentialGeometry.PDE.RicciFlow.Perelman.redDensity
+        DifferentialGeometry.RicciFlow.Perelman.redDensity
           S T x (lExp S T x Z tau) tau := by
   have hJ : 0 < lExpJacobian S T x Z tau :=
     lExpJac_pos_of_nonconj S T x Z tau hdom hnconj
   have hred : lReducedJacobian S T x Z tau =
       lExpJacobian S T x Z tau *
-        DifferentialGeometry.PDE.RicciFlow.Perelman.redDensity
+        DifferentialGeometry.RicciFlow.Perelman.redDensity
           S T x (lExp S T x Z tau) tau := by
     rw [lReducedJacobian, lRedLog,
-      DifferentialGeometry.PDE.RicciFlow.Perelman.redDensity]
+      DifferentialGeometry.RicciFlow.Perelman.redDensity]
     have hexp :
         Real.log (lExpJacobian S T x Z tau) -
             redLength S T x (lExp S T x Z tau) tau -
@@ -156,7 +156,7 @@ theorem redVolume_lint_of_param
       (lInjDomain S T x tau))
     (hnull : riemannianVolumeMeasure (I := I) (M := M)
       (S.base.metric (T - tau)) Φ.targetᶜ = 0) :
-    DifferentialGeometry.PDE.RicciFlow.redVolume S T x tau =
+    DifferentialGeometry.RicciFlow.redVolume S T x tau =
       ∫⁻ Z in lInjDomain S T x tau,
         ENNReal.ofReal (lReducedJacobian S T x Z tau * lSourceDensity S T x)
         ∂modelHaar (E := E) := by
@@ -187,26 +187,26 @@ theorem redVolume_lint_of_param
         (S.base.metric (T - tau))) :=
     mem_ae_iff.mpr hnull
   calc
-    DifferentialGeometry.PDE.RicciFlow.redVolume S T x tau =
+    DifferentialGeometry.RicciFlow.redVolume S T x tau =
         ∫⁻ y in Ψ '' U, ENNReal.ofReal
-          (DifferentialGeometry.PDE.RicciFlow.Perelman.redDensity S T x y tau)
+          (DifferentialGeometry.RicciFlow.Perelman.redDensity S T x y tau)
           ∂riemannianVolumeMeasure (I := I) (M := M)
             (S.base.metric (T - tau)) := by
-      unfold DifferentialGeometry.PDE.RicciFlow.redVolume
+      unfold DifferentialGeometry.RicciFlow.redVolume
       rw [himage]
       exact congrArg
         (fun μ : Measure M ↦ ∫⁻ y, ENNReal.ofReal
-          (DifferentialGeometry.PDE.RicciFlow.Perelman.redDensity S T x y tau) ∂μ)
+          (DifferentialGeometry.RicciFlow.Perelman.redDensity S T x y tau) ∂μ)
         (Measure.restrict_eq_self_of_ae_mem htarget).symm
     _ = ∫⁻ Z in U,
         ENNReal.ofReal (paramDensity (I := I) (S.base.metric (T - tau)) Ψ Z) *
           ENNReal.ofReal
-            (DifferentialGeometry.PDE.RicciFlow.Perelman.redDensity
+            (DifferentialGeometry.RicciFlow.Perelman.redDensity
               S T x (Ψ Z) tau)
         ∂modelHaar (E := E) :=
       riemVol_param_lint (I := I) (S.base.metric (T - tau)) Ψ
         (fun y ↦ ENNReal.ofReal
-          (DifferentialGeometry.PDE.RicciFlow.Perelman.redDensity S T x y tau))
+          (DifferentialGeometry.RicciFlow.Perelman.redDensity S T x y tau))
         hUmeas hUsource
     _ = ∫⁻ Z in U,
         ENNReal.ofReal (lReducedJacobian S T x Z tau * lSourceDensity S T x)
@@ -230,6 +230,6 @@ theorem redVolume_lint_of_param
 
 end ChangeOfVariables
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end

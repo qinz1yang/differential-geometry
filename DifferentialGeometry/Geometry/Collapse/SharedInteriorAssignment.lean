@@ -1,29 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.CirclePacketTwoStratum
 import DifferentialGeometry.Geometry.Collapse.RescaledLimits.RankExclusion
 
-/-!
-# LPA04's single assignment: the part supplied by the existing rows (S2)
-
-Blueprint `master207A.tex`, LPA04 (A:30447–30535). The constants are chosen in the order of
-steps 1, 3 and 4 (A:30465–30494): LC18's three-splitting threshold `η₁₈`, the circle threshold
-`a₂`, the circle quality `γ`, `β₀(γ)`, the splitting tolerances `β` with `β 2 ≤ β₀` and
-`β 3 ≤ η₁₈`, the collapsed-model error `σ ≤ min a₂ η₁₈`, the Lipschitz constant `Λ`, then LC09's
-`w₀` and any `w < w₀`. On ONE late tail ONE LC02 scale `ρ` carries, simultaneously:
-
-* LPA01's curvature clause at every fixed radius `L ρ(p)`, `2L < α_i`, and its zero-scale form:
-  `sec ≥ -(1/60)² (sρ)⁻²` on `B(p, 400 sρ(p))` for every permitted scale `s` with `800 s < α_i`
-  (A:30525–30527, "every permitted zero scale in [T,V] has its required radius-400 lower
-  curvature bound");
-* LC09's collapsed model with an actual KL `σ`-map at EVERY point (A:30519);
-* LC18/LC20: no three-stratum, so every point lies in the LC16 stratum of rank 0, 1 or 2
-  (A:30520);
-* the circle bracket: LFR07/LC83 at EVERY two-stratum point and the finite circle family
-  (`eventually_circle_packets_two_stratum`).
-
-The slim (LFR20), strong-edge (LFR28/LFR38 with one LFR33 smoothing) and zero (LPA02) brackets
-are NOT in this statement: their producing rows do not exist (see `sheet-F8-NEW2.md`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -33,7 +10,7 @@ open scoped ContDiff Manifold Topology
 open DifferentialGeometry.Topology.Ehresmann
 open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry.Riemannian
-open GC.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
+open DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -49,7 +26,6 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-/-- **S2: LPA04's single assignment, existing-rows part.** -/
 theorem eventually_shared_interior_assignment (hdim : Module.finrank ℝ E = 3) :
     ∃ a₂ : ℝ, 0 < a₂ ∧ ∀ γ : ℝ, 0 < γ → γ < 1 / 10 → ∃ β₀ : ℝ, 0 < β₀ ∧ β₀ ≤ a₂ ∧
       ∀ β : ℕ → ℝ, 0 < β 2 → β 2 ≤ β₀ → β 3 ≤ threeSplittingExclusionThreshold.{u, 0} →

@@ -52,7 +52,7 @@ theorem MetricCPConvergenceOn.tendsto_metricRm04StandardAt
   refine ⟨N, fun k hk => ?_⟩
   have hjet (q : ℕ) (hq : q ≤ 2) : metricDerivNorm q (G k) g g x ≤ d :=
     (derivNorm_le_sup hK hq (G k) g g hx).trans (hN k hk).le
-  have hb := PDE.RicciFlow.Perelman.KappaSolutions.metricRm04_difference_le_of_metricDerivNorm_le
+  have hb := DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.metricRm04_difference_le_of_metricDerivNorm_le
     g (G k) x hd.le hd1 hdn hjet v w u z
   rw [Real.dist_eq]
   exact hb.trans_lt hdA

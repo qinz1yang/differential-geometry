@@ -2,42 +2,6 @@ import DifferentialGeometry.Analysis.Calculus.ContDiff.Support
 import Mathlib.Analysis.InnerProductSpace.Projection.Basic
 import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 
-/-!
-# Smooth extension on a neighbourhood of the image (CFS18)
-
-Source: `docs/geometrization/blueprint/master207B.tex:3010–3051`, lemma
-`lem:fibration-closed-support-neighborhood` (CFS18), its proof (`:3029–3043`) and the closing
-paragraph (`:3044–3051`) with the counterexample showing that a nonzero-value condition cannot
-replace the closed-support hypothesis.
-
-Write `supp_O ψ = closure (support ψ ∩ O) ∩ O` for the support of `ψ` relative to `O`.
-
-* `exists_isOpen_relative_tsupport_subset` (tier 1): if `K ⊆ O` and `K ∩ supp_O ψ ⊆ U` with
-  `O`, `U` open, then some open `V` with `K ⊆ V ⊆ O` has `supp_V ψ ⊆ U`. The blueprint's
-  `V = O \ (supp_O ψ \ U)` is used.
-* `contDiffOn_piecewise_closedSupport_adjustment` (tier 2): if `supp_V ψ ⊆ U`, the piecewise map
-  `z ↦ z + ψ z • h z` on `U`, `z ↦ z` off `U`, is `C^n` on `V` as soon as `ψ` is `C^n` on `V`
-  and `h` is `C^n` on `V ∩ U`.
-* `exists_contDiffOn_closedSupport_adjustment`: the two tiers together (the CFS18 statement).
-* Tier 3 (factored case): `exists_preimage_isOpen_relative_tsupport_subset`,
-  `piecewise_adjustment_comp_eq` and `exists_contDiffOn_closedSupport_adjustment_factor` for a
-  continuous linear split surjection `π : H → Q` with section `ι`; the orthogonal projection
-  onto a closed subspace is `orthogonal_piecewise_adjustment`.
-
-Two consumers record why the hypotheses are as they are:
-
-* `not_exists_isOpen_relative_tsupport_subset_of_not_isOpen`: openness of `U` cannot be dropped
-  from tier 1 (`ψ = id` on `ℝ`, `K = U = {0}`). The blueprint states `U` open; the plan's draft
-  statement omitted `hU`.
-* `nonzeroValue_insufficient_of_flat` / `expNegInvGlue_nonzeroValue_insufficient`: the
-  blueprint's counterexample (`O = ℝ`, `K = {0}`, `U = (0, ∞)`, `ψ` positive exactly on
-  `(0, ∞)`). The nonzero values of `ψ` on `K` lie in `U` vacuously, but the closed-support
-  hypothesis fails, no `V` as in tier 1 exists, and for the smooth `h = ψ⁻¹` on `U` the piecewise
-  map is discontinuous at `0`, so it is not even `C^0` on any neighbourhood of `K`. The blueprint
-  uses `e^{-1/t²}`; the general lemma only needs `ψ = 0` on `(-∞, 0]` and `ψ > 0` on `(0, ∞)`, and
-  the instance uses Mathlib's smooth `expNegInvGlue` (`e^{-1/t}`), which has the same support.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -47,10 +11,6 @@ open scoped Topology ContDiff
 
 namespace DifferentialGeometry.Analysis
 
-/-! ## Tier 1: an open neighbourhood with relatively closed support inside `U` -/
-
-/-- CFS18, first sentence: shrinking `O` to `V = O \ (supp_O ψ \ U)` keeps `K` and puts the
-relative closed support inside `U`. Only the topology of `H` is used. -/
 theorem exists_isOpen_relative_tsupport_subset {H : Type*} [TopologicalSpace H]
     {O U K : Set H} (hO : IsOpen O) (hU : IsOpen U) (hKO : K ⊆ O) {ψ : H → ℝ}
     (hsupp : K ∩ (closure (support ψ ∩ O) ∩ O) ⊆ U) :
@@ -63,22 +23,16 @@ theorem exists_isOpen_relative_tsupport_subset {H : Type*} [TopologicalSpace H]
     by_contra hxU
     exact hxnot ⟨closure_mono (inter_subset_inter_right _ inter_subset_left) hxcl, hxU⟩
 
-/-- Off `U`, inside `V`, the function vanishes when the relative closed support lies in `U`. -/
 theorem eq_zero_of_relative_tsupport_subset {H : Type*} [TopologicalSpace H]
     {U V : Set H} {ψ : H → ℝ} (hsupp : closure (support ψ ∩ V) ∩ V ⊆ U)
     {z : H} (hzV : z ∈ V) (hzU : z ∉ U) : ψ z = 0 := by
   by_contra hne
   exact hzU (hsupp ⟨subset_closure ⟨hne, hzV⟩, hzV⟩)
 
-/-! ## Tier 2: smoothness of the piecewise adjustment -/
-
 section Adjustment
 
 variable {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
 
-/-- CFS18, second sentence: the adjustment `z + ψ z • h z` on `V ∩ U`, the identity on `V \ U`,
-is `C^n` on `V`. Every point of `V \ U` has a neighbourhood in `V` on which `ψ` vanishes, so the
-map is the identity there. -/
 theorem contDiffOn_piecewise_closedSupport_adjustment
     {n : ℕ∞ω} {U V : Set H} [∀ z, Decidable (z ∈ U)] (hU : IsOpen U) (hV : IsOpen V)
     {ψ : H → ℝ} {h : H → H}
@@ -106,7 +60,6 @@ theorem contDiffOn_piecewise_closedSupport_adjustment
       · simp [piecewise_eq_of_notMem _ _ _ hzU]
     exact (contDiffAt_id.congr_of_eventuallyEq heq).contDiffWithinAt
 
-/-- The piecewise adjustment is the identity at every point where `ψ` vanishes. -/
 theorem piecewise_adjustment_eq_self_of_eq_zero {U : Set H} [∀ z, Decidable (z ∈ U)]
     {ψ : H → ℝ} {h : H → H} {z : H} (hz : ψ z = 0) :
     U.piecewise (fun z => z + ψ z • h z) id z = z := by
@@ -114,9 +67,6 @@ theorem piecewise_adjustment_eq_self_of_eq_zero {U : Set H} [∀ z, Decidable (z
   · simp [piecewise_eq_of_mem _ _ _ hzU, hz]
   · simp [piecewise_eq_of_notMem _ _ _ hzU]
 
-/-- CFS18 as one statement: from `K ∩ supp_O ψ ⊆ U` (relative closed support) one gets an open
-`V`, `K ⊆ V ⊆ O`, on which the piecewise adjustment is `C^n`; on `V \ U` the cutoff vanishes and
-the adjustment is the identity, and on `V ∩ U` it is the given formula. -/
 theorem exists_contDiffOn_closedSupport_adjustment
     {n : ℕ∞ω} {O U K : Set H} [∀ z, Decidable (z ∈ U)]
     (hO : IsOpen O) (hU : IsOpen U) (hKO : K ⊆ O) {ψ : H → ℝ} {h : H → H}
@@ -141,22 +91,17 @@ theorem exists_contDiffOn_closedSupport_adjustment
 
 end Adjustment
 
-/-! ## Tier 3: the factored case -/
-
 section Factored
 
 variable {H Q : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
   [NormedAddCommGroup Q] [NormedSpace ℝ Q]
 
-/-- A continuous linear map with a continuous linear section is open. -/
 theorem isOpenMap_of_rightInverse_continuousLinearMap (π : H →L[ℝ] Q) (ι : Q →L[ℝ] H)
     (hπι : ∀ q, π (ι q) = q) : IsOpenMap π :=
   IsOpenMap.of_sections fun x =>
     ⟨fun q => x + ι (q - π x), (by fun_prop : Continuous fun q => x + ι (q - π x)).continuousAt,
       by simp, fun q => by simp [hπι]⟩
 
-/-- The support of `χ ∘ π` relative to `π⁻¹ O_Q` is the preimage of the support of `χ` relative
-to `O_Q` (`π` open, continuous). -/
 theorem preimage_relative_tsupport_eq (π : H →L[ℝ] Q) (ι : Q →L[ℝ] H)
     (hπι : ∀ q, π (ι q) = q) (χ : Q → ℝ) (OQ : Set Q) :
     closure (support (χ ∘ π) ∩ π ⁻¹' OQ) ∩ π ⁻¹' OQ =
@@ -165,8 +110,6 @@ theorem preimage_relative_tsupport_eq (π : H →L[ℝ] Q) (ι : Q →L[ℝ] H)
     ← (isOpenMap_of_rightInverse_continuousLinearMap π ι hπι).preimage_closure_eq_closure_preimage
       π.continuous, preimage_inter]
 
-/-- CFS18, factored case, tier 1: with `O = π⁻¹ O_Q`, `U = π⁻¹ T` and `ψ = χ ∘ π`, the
-neighbourhood `V` can be taken as `π⁻¹ V_Q` for an open `V_Q ⊆ O_Q` with `supp_{V_Q} χ ⊆ T`. -/
 theorem exists_preimage_isOpen_relative_tsupport_subset (π : H →L[ℝ] Q) (ι : Q →L[ℝ] H)
     (hπι : ∀ q, π (ι q) = q) {OQ T : Set Q} {K : Set H} (hOQ : IsOpen OQ) (hT : IsOpen T)
     (hKO : K ⊆ π ⁻¹' OQ) {χ : Q → ℝ}
@@ -184,8 +127,6 @@ theorem exists_preimage_isOpen_relative_tsupport_subset (π : H →L[ℝ] Q) (ι
   rw [preimage_relative_tsupport_eq π ι hπι]
   exact preimage_mono hVQsupp
 
-/-- CFS18, factored case, the formula: with `ψ = χ ∘ π` and `h = ι ∘ h_Q ∘ π`, the adjustment is
-`z ↦ z + ι (Ψ_Q (π z) - π z)` where `Ψ_Q` is the adjustment on `Q`. -/
 theorem piecewise_adjustment_comp_eq (π : H →L[ℝ] Q) (ι : Q →L[ℝ] H)
     {T : Set Q} [∀ q, Decidable (q ∈ T)]
     [∀ z, Decidable (z ∈ π ⁻¹' T)] (χ : Q → ℝ) (hQ : Q → Q) (z : H) :
@@ -198,8 +139,6 @@ theorem piecewise_adjustment_comp_eq (π : H →L[ℝ] Q) (ι : Q →L[ℝ] H)
       piecewise_eq_of_notMem _ _ _ hz]
     simp
 
-/-- The factored adjustment covers the adjustment on `Q` and fixes the `ker π` component
-`z - ι (π z)`. -/
 theorem piecewise_adjustment_comp_factor (π : H →L[ℝ] Q) (ι : Q →L[ℝ] H)
     (hπι : ∀ q, π (ι q) = q) {T : Set Q} [∀ q, Decidable (q ∈ T)]
     [∀ z, Decidable (z ∈ π ⁻¹' T)] (χ : Q → ℝ) (hQ : Q → Q) (z : H) :
@@ -216,8 +155,6 @@ theorem piecewise_adjustment_comp_factor (π : H →L[ℝ] Q) (ι : Q →L[ℝ] 
   rw [hπ, hformula, map_sub]
   abel
 
-/-- CFS18, factored case, smoothness: the neighbourhood is `π⁻¹ V_Q` and the factored adjustment
-is `C^n` on it. -/
 theorem exists_contDiffOn_closedSupport_adjustment_factor (π : H →L[ℝ] Q) (ι : Q →L[ℝ] H)
     (hπι : ∀ q, π (ι q) = q) {n : ℕ∞ω} {OQ T : Set Q} {K : Set H}
     [∀ z, Decidable (z ∈ π ⁻¹' T)] (hOQ : IsOpen OQ) (hT : IsOpen T)
@@ -246,9 +183,6 @@ section Orthogonal
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- CFS18, factored case for an orthogonal projection `π` onto a closed subspace `Q`: the
-adjustment is `(q, q⊥) ↦ (q + χ q • h_Q q, q⊥)`, that is, it covers the adjustment on `Q` and
-fixes the `Qᗮ` component. -/
 theorem orthogonal_piecewise_adjustment (Q : Submodule ℝ E) [Q.HasOrthogonalProjection]
     {T : Set Q} [∀ q, Decidable (q ∈ T)]
     [∀ z, Decidable (z ∈ Q.orthogonalProjectionOnto ⁻¹' T)] (χ : Q → ℝ) (hQ : Q → Q) (z : E) :
@@ -268,12 +202,8 @@ theorem orthogonal_piecewise_adjustment (Q : Submodule ℝ E) [Q.HasOrthogonalPr
 
 end Orthogonal
 
-/-! ## Consumers -/
-
 section Consumers
 
-/-- Openness of `U` cannot be dropped from tier 1: for `ψ = id` on `ℝ` and `K = U = {0}` the
-hypothesis `K ∩ supp ψ ⊆ U` holds, but no open `V ∋ 0` has `supp_V ψ ⊆ {0}`. -/
 theorem not_exists_isOpen_relative_tsupport_subset_of_not_isOpen :
     ({0} : Set ℝ) ∩ (closure (support (fun t : ℝ => t) ∩ univ) ∩ univ) ⊆ {0} ∧
       ¬ ∃ V : Set ℝ, IsOpen V ∧ ({0} : Set ℝ) ⊆ V ∧
@@ -287,16 +217,6 @@ theorem not_exists_isOpen_relative_tsupport_subset_of_not_isOpen :
   have hne : ε / 2 ≠ 0 := (half_pos hε).ne'
   exact hne (hsub ⟨subset_closure ⟨hne, hmem⟩, hmem⟩)
 
-/-- The blueprint's counterexample (`master207B.tex:3046–3050`) in general form: for `ψ` vanishing
-on `(-∞, 0]` and positive on `(0, ∞)`, `O = ℝ`, `K = {0}`, `U = (0, ∞)`,
-
-1. every nonzero value of `ψ` on `K` lies in `U` (vacuously),
-2. the closed-support hypothesis `K ∩ supp ψ ⊆ U` fails,
-3. no open `V ⊇ K` has `supp_V ψ ⊆ U`, and
-4. for `h = ψ⁻¹`, which is `C^n` on `U` whenever `ψ` is, the piecewise adjustment is not
-   continuous on any open `V ∋ 0`: it is `t + 1` for `t > 0` and `t` for `t ≤ 0`.
-
-So the nonzero-value condition cannot replace the closed-support hypothesis in either tier. -/
 theorem nonzeroValue_insufficient_of_flat {ψ : ℝ → ℝ} (hψ0 : ∀ t ≤ 0, ψ t = 0)
     (hψpos : ∀ t, 0 < t → 0 < ψ t) [∀ t, Decidable (t ∈ Ioi (0 : ℝ))] :
     (∀ t ∈ ({0} : Set ℝ), ψ t ≠ 0 → t ∈ Ioi (0 : ℝ)) ∧
@@ -304,7 +224,6 @@ theorem nonzeroValue_insufficient_of_flat {ψ : ℝ → ℝ} (hψ0 : ∀ t ≤ 0
       (¬ ∃ V : Set ℝ, IsOpen V ∧ ({0} : Set ℝ) ⊆ V ∧ closure (support ψ ∩ V) ∩ V ⊆ Ioi 0) ∧
       ∀ V : Set ℝ, IsOpen V → (0 : ℝ) ∈ V →
         ¬ ContinuousOn ((Ioi (0 : ℝ)).piecewise (fun t => t + ψ t • (ψ t)⁻¹) id) V := by
-  -- `0` is in the closure of `support ψ ∩ V` for every neighbourhood `V` of `0`.
   have hcl : ∀ V : Set ℝ, IsOpen V → (0 : ℝ) ∈ V → (0 : ℝ) ∈ closure (support ψ ∩ V) := by
     intro V hV h0V
     rw [Metric.mem_closure_iff]
@@ -348,9 +267,6 @@ theorem nonzeroValue_insufficient_of_flat {ψ : ℝ → ℝ} (hψ0 : ∀ t ≤ 0
     rw [hvalpos t htpos, hval0, Real.dist_eq, sub_zero, abs_of_pos (by linarith)] at hfar
     linarith
 
-/-- The counterexample instance with Mathlib's smooth flat function `expNegInvGlue`
-(`e^{-1/t}` for `t > 0`, `0` otherwise). `ψ` is `C^∞` and `h = ψ⁻¹` is `C^∞` on `U = (0, ∞)`, so
-all smoothness hypotheses of tier 2 hold except the closed-support one, and the conclusion fails. -/
 theorem expNegInvGlue_nonzeroValue_insufficient [∀ t, Decidable (t ∈ Ioi (0 : ℝ))] :
     ContDiff ℝ ∞ expNegInvGlue ∧
       ContDiffOn ℝ ∞ (fun t => (expNegInvGlue t)⁻¹) (Ioi 0) ∧
@@ -367,10 +283,6 @@ theorem expNegInvGlue_nonzeroValue_insufficient [∀ t, Decidable (t ∈ Ioi (0 
     h4 V hV h0V hsmooth.continuousOn⟩
   exact expNegInvGlue.contDiff.contDiffOn.inv fun t ht => (expNegInvGlue.pos_of_pos ht).ne'
 
-/-- A positive instance of the factored case on `ℝ × ℝ` with `π = fst`, `ι = inl`: the flat cutoff
-`χ = expNegInvGlue`, the target `T = (-1, ∞)` and `h_Q q = (q + 1)⁻¹`, which blows up at the edge
-of `T`. Along `K = {0} × ℝ` the adjustment `(q, p) ↦ (q + χ q (q + 1)⁻¹, p)` is smooth on a
-neighbourhood `π⁻¹ V_Q`, and it fixes the second coordinate. -/
 theorem prod_fst_closedSupport_adjustment_example
     [∀ z, Decidable (z ∈ (ContinuousLinearMap.fst ℝ ℝ ℝ) ⁻¹' Ioi (-1 : ℝ))] :
     ∃ VQ : Set ℝ, IsOpen VQ ∧ ({0} ×ˢ univ : Set (ℝ × ℝ)) ⊆ Prod.fst ⁻¹' VQ ∧

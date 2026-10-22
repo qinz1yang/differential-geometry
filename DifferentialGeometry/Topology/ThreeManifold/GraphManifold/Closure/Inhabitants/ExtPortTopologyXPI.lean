@@ -1,31 +1,16 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.ExtPortCircleXPI
-
-/-!
-# FC39 external-port regression instance: radial topology of the carrier
-
-Radial scaling `scalePt_XPI x r` (the point of the ray of `x` at radius `r`, clamped to `[1/2, 3]`)
-is continuous in `r` and equals `x` at `r = rad x`. Hence every neighbourhood of a carrier point
-contains points of its ray slightly above (if `rad x < 3`) and slightly below (if `1/2 < rad x`).
-Consequences used by the junctions:
-
-* `interior_rad_le_XPI`, `interior_le_rad_XPI` — interiors of radial sublevels / superlevels;
-* `not_mem_relInt_XPI`, `mem_relInt_of_isOpen_XPI` — the relative interior `relInt A S` (§5.7)
-  for radial sets.
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.ExtPortCircleXPI
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold.Assembly.FC39P0.ExtPortXPI
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.ExtPortXPI
 
-/-- The radius clamped to `[1/2, 3]`. -/
 def radClamp_XPI (r : ℝ) : ℝ := max (1 / 2) (min 3 r)
 
 theorem radClamp_bounds_XPI (r : ℝ) : 1 / 2 ≤ radClamp_XPI r ∧ radClamp_XPI r ≤ 3 :=
@@ -44,7 +29,6 @@ theorem norm_scaled_XPI (x : carrierW_XPI.Carrier) (r : ℝ) :
     hx.le)]
   exact div_mul_cancel₀ _ hx.ne'
 
-/-- The point of the ray of `x` at the (clamped) radius `r`. -/
 def scalePt_XPI (x : carrierW_XPI.Carrier) (r : ℝ) : carrierW_XPI.Carrier :=
   ⟨(ULift.up ((radClamp_XPI r / rad_XPI x) • x.val.1.down), x.val.2), by
     apply (mem_planarSet_iff (Or.inl rfl) _).mpr
@@ -85,7 +69,6 @@ theorem tendsto_scalePt_XPI (x : carrierW_XPI.Carrier) :
   have h := (continuous_scalePt_XPI x).tendsto (rad_XPI x)
   rwa [scalePt_rad_XPI] at h
 
-/-- **Points of the ray slightly above** `x` in every neighbourhood. -/
 theorem exists_scale_above_XPI (x : carrierW_XPI.Carrier) (hx : rad_XPI x < 3)
     {U : Set carrierW_XPI.Carrier} (hU : U ∈ 𝓝 x) {b : ℝ} (hb : rad_XPI x < b) :
     ∃ r, rad_XPI x < r ∧ r < b ∧ r ≤ 3 ∧ scalePt_XPI x r ∈ U := by
@@ -97,7 +80,6 @@ theorem exists_scale_above_XPI (x : carrierW_XPI.Carrier) (hx : rad_XPI x < 3)
   exact ⟨r, hr2.1, lt_of_lt_of_le hr2.2 (min_le_left _ _),
     (lt_of_lt_of_le hr2.2 (min_le_right _ _)).le, hr1⟩
 
-/-- **Points of the ray slightly below** `x` in every neighbourhood. -/
 theorem exists_scale_below_XPI (x : carrierW_XPI.Carrier) (hx : 1 / 2 < rad_XPI x)
     {U : Set carrierW_XPI.Carrier} (hU : U ∈ 𝓝 x) {a : ℝ} (ha : a < rad_XPI x) :
     ∃ r, a < r ∧ r < rad_XPI x ∧ 1 / 2 ≤ r ∧ scalePt_XPI x r ∈ U := by
@@ -108,8 +90,6 @@ theorem exists_scale_below_XPI (x : carrierW_XPI.Carrier) (hx : 1 / 2 < rad_XPI 
   obtain ⟨r, hr1, hr2⟩ := (h1.and h2).exists
   exact ⟨r, lt_of_le_of_lt (le_max_left _ _) hr2.1, hr2.2,
     (lt_of_le_of_lt (le_max_right _ _) hr2.1).le, hr1⟩
-
-/-! ## Interiors of radial sets -/
 
 theorem interior_rad_le_XPI {c : ℝ} (hc : c < 3) :
     interior {y : carrierW_XPI.Carrier | rad_XPI y ≤ c} ⊆ {y | rad_XPI y < c} := by
@@ -141,9 +121,6 @@ theorem interior_le_rad_XPI {c : ℝ} (hc : 1 / 2 < c) :
     rw [rad_scalePt_of_mem_XPI x hr3 (by linarith [(rad_bounds_XPI x).2])] at hy
     linarith
 
-/-! ## Relative interiors -/
-
-/-- A point of `A` whose every neighbourhood meets `A \ S` is not in `relInt A S`. -/
 theorem not_mem_relInt_XPI {A S : Set carrierW_XPI.Carrier} {x : carrierW_XPI.Carrier}
     (h : ∀ U ∈ 𝓝 x, ∃ y ∈ U, y ∈ A ∧ y ∉ S) : x ∉ relInt A S := by
   rintro ⟨x', hx', rfl⟩
@@ -152,7 +129,6 @@ theorem not_mem_relInt_XPI {A S : Set carrierW_XPI.Carrier} {x : carrierW_XPI.Ca
   obtain ⟨y, hyu, hyA, hyS⟩ := h u hu
   exact hyS (hus (show (⟨y, hyA⟩ : A) ∈ Subtype.val ⁻¹' u from hyu))
 
-/-- A point of `A` inside an open set `O` with `A ∩ O ⊆ S` is in `relInt A S`. -/
 theorem mem_relInt_of_isOpen_XPI {A S O : Set carrierW_XPI.Carrier} (hO : IsOpen O)
     (hOS : A ∩ O ⊆ S) {x : carrierW_XPI.Carrier} (hxA : x ∈ A) (hxO : x ∈ O) :
     x ∈ relInt A S := by
@@ -169,4 +145,4 @@ theorem relInt_subset_XPI (A S : Set carrierW_XPI.Carrier) : relInt A S ⊆ A �
 theorem relInt_empty_XPI (A : Set carrierW_XPI.Carrier) : relInt A ∅ = ∅ :=
   Set.eq_empty_of_subset_empty ((relInt_subset_XPI A ∅).trans inter_subset_right)
 
-end GC.GraphManifold.Assembly.FC39P0.ExtPortXPI
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.ExtPortXPI

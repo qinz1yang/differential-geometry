@@ -7,7 +7,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle MeasureTheory Set
 open scoped ContDiff Manifold Topology
@@ -114,4 +114,4 @@ theorem intervalIntegrable_lRegularizedLagrangian_lRegularizedCurve
       2 * s ^ 2 * S.scalar (T - s ^ 2) (alpha s)) volume 0 B
   exact (hkin.const_mul (1 / 2 : Real)).add hpotential
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

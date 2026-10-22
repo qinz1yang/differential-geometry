@@ -3,23 +3,15 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6VolumeRescal
 
 set_option autoImplicit false
 
-/-!
-# CX-SPINE G5：实际受控球测试的 κ 下界重标度
-
-固定切片与中心上，所有测试半径及其完整抛物受控球一起搬运。
-κ 原样保留，测试上限 σ 除以 √c；此处不制造新的非塌缩供给。
--/
-
 noncomputable section
 
 open Set DifferentialGeometry DifferentialGeometry.Geometry.Collapse
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.RetainedCoreHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory
 
 universe u
 
-/-- 实际历史测试球的 κ 下界与缩放后的全部测试严格等价。 -/
 theorem tested_kappa_rescale_iff_CXSP {H : RetainedCoreHistory.{u}}
     {c : ℝ} (hc : 0 < c) {t : Icc (0 : ℝ) H.toHistory.horizon}
     {p : (H.toHistory.stageAt t).Carrier} {κ σ : ℝ} :
@@ -52,7 +44,6 @@ theorem tested_kappa_rescale_iff_CXSP {H : RetainedCoreHistory.{u}}
       (p := p) (κ := κ) (r := b * Real.sqrt c)).mpr hv
     simpa only [hradius] using hN
 
-/-- P6AnchorKappaP6M 所需的真实 trace-local κ 供给随整史重标度搬运。 -/
 theorem traced_kappa_rescale_CXSP (H : RetainedCoreHistory.{u}) {c : ℝ} (hc : 0 < c)
     (t : Icc (0 : ℝ) H.toHistory.horizon) (p : (H.toHistory.stageAt t).Carrier)
     {κ ρ Rad θ : ℝ}
@@ -96,4 +87,4 @@ theorem traced_kappa_rescale_CXSP (H : RetainedCoreHistory.{u}) {c : ℝ} (hc : 
   exact (tested_kappa_rescale_iff_CXSP hc).mpr
     (hK x ((ball_castRescale_iff_CXSP hc).mp hx') v hvt htime A)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.RetainedCoreHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory

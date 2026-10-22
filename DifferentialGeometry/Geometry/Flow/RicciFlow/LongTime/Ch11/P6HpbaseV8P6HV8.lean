@@ -2,49 +2,18 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6Gamma2Contra
 
 set_option autoImplicit false
 
-/-!
-# PB provider：`HpbaseTwoLevel_C11G2` 的 request-driven 孪生（O-CH11-HPBASE-V8 G1，后缀 `_P6HV8`）
-
-R-C11-20 Q3 / D-20-9：NR′ 的量词序 `∀ C D ε η N ∃ R m₀`（`R ≤ modelRadius`、`m₀ ≤ modelOrder`），而冻结
-`HpbaseTwoLevel_C11G2`（`P6Gamma2ContractC11G2.lean:315`）把 reserve 半径钉死在 `capWindowRadius_C11E + 1`、
-order 只导出 `2 ≤ modelOrder` ⇒ 需 request-driven provider，**要证明，不只登记**；不交换 `∃Γ ∀m` 与 `∀m ∃Γ`。
-
-本文件（**PROVED**，无新 def / 合同 Prop / binder；陈述内联）：
-* **mmod 孪生** `exists_prepared_class_reserve_order_v8_P6HV8`：
-  `PreparedClosedBirthClass.lean:40` 的 private 定理逐字复制，唯一实质改动 = order 请求
-  `max (max mAnal mS) 2` → `max (max mAnal mS) (max 2 mmod)`
-  （provider `prepare` 本就接受任意 `ℕ` order 请求），多导出 `mmod ≤ p₀.modelOrder`。distance 投影
-  `exists_prepared_class_distance_reserve_order_v8_P6HV8` = `:401` 逐字 + `mmod`。
-* **Rmod**：CXCA `exists_closedBirthConstants_strong_accuracy_CXCA` 的 `Γ`
-  （及 `Cdist / fixed / recenter / prepareClass / analytic`）构造不用 `Dstar`
-  （`Dstar` 只进 per-`(P, g)` 的 prepared-class 请求）
-  ⇒ 先取 `Γ`，再对任意 `(Rmod, mmod)` 以半径请求 `max Dstar Rmod` 调 mmod 孪生：
-  **`∃ Γ ∀ Rmod ∀ mmod ∃ pB`**（不交换量词）。
-  tower / `BlockStep_C11W` 的 `Dstar` 不动（`blockSteps_of_astra_C11W5` 只依赖 `fixed / recenter`）⇒ 冻结
-  `hP6b‴` 的 `BlockTower_C11W … (capWindowRadius_C11E + 1)` 原样可用；**同一 `pB`** 同时满足
-  `HasReserveQuality (capWindowRadius_C11E + 1)` 与 PB 合取
-  `Rmod ≤ pB.modelRadius ∧ mmod ≤ pB.modelOrder`。
-* `exists_blockSteps_v8_P6HV8`（CXOU2 `exists_blockSteps_byPointCollarAcc_CXOU2` 的孪生）→
-  `hpbase_accuracy_v8_P6HV8` → `hpbaseTwoLevel_v8_eps_P6HV8` / **`hpbaseTwoLevel_v8_P6HV8`**
-  （`εW := epsW_CXOU2`）。
-* consumer：v8 ⇒ 冻结 `HpbaseTwoLevel_C11G2`（投影 `Rmod := 0`、`mmod := 0`）；同一 `pB` 四条门槛 example。
--/
-
 noncomputable section
 
-open Set DifferentialGeometry DifferentialGeometry.PDE.RicciFlow
+open Set DifferentialGeometry DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff NNReal
 
-namespace GC.GeneralFlow
+namespace DifferentialGeometry.RicciFlow.Surgery
 
 universe u
 
-/-- **mmod 孪生（native certificate 引擎）**：`PreparedClosedBirthClass.lean:40` 的 private 定理逐字，
-只改 order 请求 `max (max mAnal mS) 2` → `max (max mAnal mS) (max 2 mmod)`，并多导出
-`mmod ≤ p₀.modelOrder`（参数 `mmod : ℕ`；`hReserveOrder` 的投影路径随之改一层）。 -/
 theorem exists_prepared_class_reserve_order_v8_P6HV8
     (Dstar εReserve : ℝ) (hDstar : 0 < Dstar) (hεReserve : 0 < εReserve) (mmod : ℕ)
     (certificate : RetainedCoreHistory.{u} → Prop)
@@ -187,8 +156,6 @@ theorem exists_prepared_class_reserve_order_v8_P6HV8
     exact ⟨hnc, control p₀ δb ρb hacc hrad hord hδAnalB hρAnalBound hrec
       V IV pV records hVB hclass hnc⟩
 
-/-- **mmod 孪生（distance certificate 投影）**：`PreparedClosedBirthClass.lean:401` 逐字，
-多参数 `mmod`、多导出 `mmod ≤ p₀.modelOrder`。 -/
 theorem exists_prepared_class_distance_reserve_order_v8_P6HV8
     (Dstar εReserve : ℝ) (hDstar : 0 < Dstar) (hεReserve : 0 < εReserve) (mmod : ℕ)
     (Cdist : ℝ≥0)
@@ -262,17 +229,14 @@ theorem exists_prepared_class_distance_reserve_order_v8_P6HV8
       (K.toHistory.event i).HasUniformDistanceScalar Cdist) fixed recenter
     prepareClass.toNative ε C1 C2 C1s C2s Cs τmin Cbirth Ctime Cgrad hε hstr analytic P g
 
-end GC.GeneralFlow
+end DifferentialGeometry.RicciFlow.Surgery
 
-open GC.GeneralFlow
+open DifferentialGeometry.RicciFlow.Surgery
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- **request-driven 产出（`∃ Γ ∀ Rmod ∀ mmod ∃ pB`）**：CXOU2 `exists_blockSteps_byPointCollarAcc_CXOU2`
-的孪生（证明逐字），只把 prepared-class 引擎换成 mmod 孪生、半径请求 `Dstar` → `max Dstar Rmod`；
-`Γ := C` 取自 CXCA（在 `Rmod mmod` 之前），tower 的 `Dstar` 不变。 -/
 theorem exists_blockSteps_v8_P6HV8 (Dstar : ℝ) (hDstar : 0 < Dstar) (cMax : ℝ)
     (hcMax : 0 < cMax) (εcap : ℝ) (hεcap : 0 < εcap) :
     ∃ Cdist : ℝ≥0, 1 ≤ Cdist ∧ ∃ C : ClosedBirthConstants,
@@ -356,8 +320,6 @@ theorem exists_blockSteps_v8_P6HV8 (Dstar : ℝ) (hDstar : 0 < Dstar) (cMax : �
     ⟨(le_max_right _ _).trans hDReserve, hmRequest⟩, hcollar,
     blockSteps_of_astra_C11W5 Dstar εReserve hDstar hεReserve Cdist cMax hcMax hprep analytic⟩
 
-/-- **`hpbase`，strong + accuracy cap + request 形**：`hpbase_accuracy_CXOU2` 的孪生，`∃ Γ` 之后
-`∀ Rmod mmod εReserve`，产出多 PB 合取（同一 `pB`）。 -/
 theorem hpbase_accuracy_v8_P6HV8 (P : OrientedThreeStage.{u}) (g : P.Metric) (εcap : ℝ)
     (hεcap : 0 < εcap) :
     ∃ (Cdist : ℝ≥0) (Γ : ClosedBirthConstants), Γ.epsilon ≤ εStrong_C12X.{u} ∧ Γ.epsilon ≤ εcap ∧
@@ -376,9 +338,6 @@ theorem hpbase_accuracy_v8_P6HV8 (P : OrientedThreeStage.{u}) (g : P.Metric) (ε
     exists_blockSteps_v8_P6HV8.{u} (capWindowRadius_C11E + 1) hD 1 one_pos εcap hεcap
   exact ⟨Cdist, C, hεs, hεc, fun Rmod mmod ε hε => hmake P g Rmod mmod ε hε⟩
 
-/-- **两级 v8 provider（泛型 `εW`）**：`hpbaseTwoLevel_of_accuracy_C11G2` 的选取顺序逐字
-（`εc := epsCoarse εW` → `Γf`（cap `min εW (p6FineEta εc)`）→ `Γ := coarsenTo Γf εc`），前提由
-`hpbase_accuracy_v8_P6HV8` 直接付（无假设）。`∃ Γ Γf` 在 `∀ Rmod mmod εReserve` 之前。 -/
 theorem hpbaseTwoLevel_v8_eps_P6HV8 (P : OrientedThreeStage.{u}) (g : P.Metric) (εW : ℝ)
     (hεW : 0 < εW) :
     ∃ (Cdist : ℝ≥0) (Γ Γf : ClosedBirthConstants), FineOf_C11G2.{u} Γf Γ ∧
@@ -407,10 +366,6 @@ theorem hpbaseTwoLevel_v8_eps_P6HV8 (P : OrientedThreeStage.{u}) (g : P.Metric) 
     fineOf_coarsenTo_C11G2 Γf _ hc0 hc1 hccone (hfcap.trans (min_le_right _ _)), hcs, hcW, hfs,
     hfcap.trans (min_le_left _ _), hmake⟩
 
-/-- **两级 v8 provider（闭合，PROVED）**：v6fwd:423 / GAPTOP7B:99 插入点的 request-driven 替换
-（`εW := epsW_CXOU2`）。与冻结 `HpbaseTwoLevel_C11G2 epsW_CXOU2 P g` 逐字相同，只把 `∀ εReserve` 换成
-`∀ (Rmod : ℝ) (mmod : ℕ) (εReserve : ℝ)` 并在 `HasReserveQuality` 之后多 PB 合取
-`Rmod ≤ pB.modelRadius ∧ mmod ≤ pB.modelOrder`（同一 `pB`、同一 `prepared`、同一 tower 数据）。 -/
 theorem hpbaseTwoLevel_v8_P6HV8 (P : OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ (Cdist : ℝ≥0) (Γ Γf : ClosedBirthConstants), FineOf_C11G2.{u} Γf Γ ∧
       Γ.epsilon ≤ εStrong_C12X.{u} ∧ Γ.epsilon ≤ epsW_CXOU2.{u} ∧
@@ -424,7 +379,6 @@ theorem hpbaseTwoLevel_v8_P6HV8 (P : OrientedThreeStage.{u}) (g : P.Metric) :
         ∀ j : ℕ, BlockStep_C11W pB Γf P g Cdist 1 (capWindowRadius_C11E + 1) εReserve j :=
   hpbaseTwoLevel_v8_eps_P6HV8 P g epsW_CXOU2.{u} epsW_CXOU2_pos.{u}
 
-/-- **投影**：v8 ⇒ 冻结 `HpbaseTwoLevel_C11G2 epsW_CXOU2 P g`（`Rmod := 0`、`mmod := 0`，丢 PB 合取）。 -/
 theorem hpbaseTwoLevel_of_v8_P6HV8 (P : OrientedThreeStage.{u}) (g : P.Metric) :
     HpbaseTwoLevel_C11G2.{u} epsW_CXOU2.{u} P g := by
   obtain ⟨Cdist, Γ, Γf, hfine, h1, h2, h3, h4, hmake⟩ := hpbaseTwoLevel_v8_P6HV8.{u} P g
@@ -432,20 +386,4 @@ theorem hpbaseTwoLevel_of_v8_P6HV8 (P : OrientedThreeStage.{u}) (g : P.Metric) :
   obtain ⟨pB, prepared, hbase, hdist, hres, -, hcollar, hstep⟩ := hmake 0 0 εReserve hε
   exact ⟨pB, prepared, hbase, hdist, hres, hcollar, hstep⟩
 
-/-- consumer（lead (c)）：v8 provider 的投影给出冻结合同 `HpbaseTwoLevel_C11G2`（GAPTOP7B:99 的类型）。 -/
-example (P : OrientedThreeStage.{u}) (g : P.Metric) :
-    HpbaseTwoLevel_C11G2.{u} epsW_CXOU2.{u} P g :=
-  hpbaseTwoLevel_of_v8_P6HV8 P g
-
-/-- consumer：任意请求 `(Rmod, mmod)`，**同一** `pB` 同时满足冻结门槛（`capWindowRadius_C11E + 1 ≤
-modelRadius`、`2 ≤ modelOrder`，经 `pBase_bounds_of_reserve_C11W6`）与 PB 合取。 -/
-example (P : OrientedThreeStage.{u}) (g : P.Metric) (Rmod : ℝ) (mmod : ℕ) :
-    ∃ pB : CutoffParameters,
-      capWindowRadius_C11E + 1 ≤ pB.modelRadius ∧ 2 ≤ pB.modelOrder ∧
-      (Rmod ≤ pB.modelRadius ∧ mmod ≤ pB.modelOrder) := by
-  obtain ⟨_, _, _, _, -, -, -, -, hmake⟩ := hpbaseTwoLevel_v8_P6HV8.{u} P g
-  obtain ⟨pB, _, hbase, -, hres, hPB, -, -⟩ := hmake Rmod mmod 1 one_pos
-  obtain ⟨-, hrad, hord⟩ := pBase_bounds_of_reserve_C11W6 hbase hres
-  exact ⟨pB, hrad, hord, hPB⟩
-
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

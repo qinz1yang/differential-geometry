@@ -783,7 +783,6 @@ private theorem map_loopSeamRel_iff
     · exact ⟨_, _, ⟨z, Or.inr ⟨rfl, rfl⟩⟩,
         hF e true ((attachment e.val).1 z), hF e false z⟩
 
-
 include hs in
 theorem exists_quotient_homeomorph_loop :
     let p := chart s false

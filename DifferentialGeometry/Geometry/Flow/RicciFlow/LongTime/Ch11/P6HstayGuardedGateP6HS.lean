@@ -2,29 +2,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HstayGuarded
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HpinchGateLateP6HP2
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6WBAdaptStarP6WA2
 
-/-!
-# FOOT3 terminal kernel / gate 的 guarded 孪生（HSTAY-A4 G2，后缀 `_P6HS`；D-21-8 第三路线）
-
-FOOT3 gate `hlocBCD_of_localSupplies_gate_late_P6HP2`（`P6HpinchGateLateP6HP2.lean` l.223）
-在 l.614 / 617 以 `T = 3·Bw`、`r = max(2·Rad, 1)` 实例化 `hderivL` / `hgradL`
-（`(Rad, Bw)` = P6F3 kernel 的 ∃ 常数，P6WB 反证 `Bw n = n + 1 + θ`）
-⇒ 需要整窗 `[t − 3Bw/R_k, t)` 上、无比值上界的点上的导数 = `hstaySlot`（BLOCKED）。
-本文件把 kernel 换成 G1 的 guarded kernel（⇐ `shortSLT_guarded_C11KX`），重验原调用：
-* **`RetainedCoreHistory.terminal_scalar_bound_local_late_guarded_P6HS`**（PROVED）：
-  P6HP2 terminal late kernel 逐字，`hslabE` / `hderE` / `hgradE` 的每个求值点多 c⋆ guard
-  `(t − v′)·max(q, R(t, z)) ≤ 1/(2·max(Cder, 1))`（`z` = trace 终端点 / 当前点，`t` = top 时刻）；
-  内部以 `Ĉ := max Cder 1` 调 G1（`Bw := 1/2`）。结论逐字。
-* **`hlocBCD_of_localSupplies_gate_late_guarded_P6HS`**（PROVISIONAL：binder 同 P6HP2 gate，
-  `hderivL` / `hgradL` 换 c⋆ guard 形）：两槽在原文的阈值 `Cg·R_k < R(v′, ·)` 后多
-  `(t − v′)·max(max 4 Cg·R_k, R(t, z)) ≤ 1/(2·max(Cder, 1))`
-  （= SLTPROD G3c `hstayLocStar_of_firstExit_P6SP` 结论的 guard 形，`Ctime′ := Cder`）；
-  其余 binder（`hmargin hrecords hpinch hkappaL`）与结论逐字。
-  原调用 l.614 / 617 全覆盖：gate 是 `hderivL` / `hgradL` 的唯一消费者（台账 L7）；槽 guard 的阈值取 kernel 的
-  `q = max 4 Cg·R_k`（逐字传递，无需单调换算；G3c 的 `Cg′ := max 4 Cg ≥ 1`）。
-**不声称** `hstaySlot` 已付：槽的 guarded 形仍需 producer（hgood + c⋆ stay，gate 帧 `t ↑ σ`）。
-生成：build-logs/scratch/HSTAY-A4/gen/gen2.py（P6HP2 l.36–43 / 50–217 / 223–695 切文本 + 断言替换）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -32,18 +9,17 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 open Perelman.CanonicalNeighborhood.FiniteHorn
 open ObservedHistory
 
-/-- `√a ≤ 2√b`（`a ≤ 4b`；BCDT 私有引理的副本）。 -/
 private theorem sqrt_le_two_mul_sqrt_P6HS {a b : ℝ} (h : a ≤ 4 * b) :
     Real.sqrt a ≤ 2 * Real.sqrt b := by
   have h4 : Real.sqrt (4 * b) = 2 * Real.sqrt b := by
@@ -122,8 +98,6 @@ private theorem div_le_two_mul_div_P6HS {a b r : ℝ}
   calc r * b ≤ r * (2 * a) := mul_le_mul_of_nonneg_left hba hr
     _ = 2 * r * a := by ring
 
-/-- **terminal late kernel guarded 孪生（`_P6HS`，PROVED ⇐ G1）**：
-`terminal_scalar_bound_local_late_P6HP2` 逐字，U 侧导数 / 梯度只在 c⋆ guard 上要求。 -/
 theorem RetainedCoreHistory.terminal_scalar_bound_local_late_guarded_P6HS {ε : ℝ}
     (hεle : ε ≤ coneAccuracy) (κ C1 C2 : ℝ)
     (hκ : 0 < κ) (Cder Cgrad : ℝ≥0) {phi : ℝ → ℝ}
@@ -276,10 +250,8 @@ theorem RetainedCoreHistory.terminal_scalar_bound_local_late_guarded_P6HS {ε : 
   have hQ0 : 0 ≤ Q := zero_le_one.trans hQ
   exact hb.trans ((mul_le_mul_of_nonneg_left hRt'.2.le hQ0).trans (le_of_eq (by ring)))
 
-/-- **FOOT3 gate guarded 孪生（`_P6HS`，PROVISIONAL：binder 同 P6HP2 gate，`hderivL` / `hgradL` 换 c⋆
-guard 形）**：结论逐字；kernel = `terminal_scalar_bound_local_late_guarded_P6HS`。 -/
 theorem hlocBCD_of_localSupplies_gate_late_guarded_P6HS {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {Aseed : ℝ}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {Aseed : ℝ}
     {q : CutoffParameters}
     (hεle : ε ≤ coneAccuracy) {κ : ℝ} (hκ : 0 < κ) {Cg : ℝ} {Cder Cgrad : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi)
@@ -291,7 +263,7 @@ theorem hlocBCD_of_localSupplies_gate_late_guarded_P6HS {P : OrientedThreeStage.
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
@@ -339,7 +311,7 @@ theorem hlocBCD_of_localSupplies_gate_late_guarded_P6HS {P : OrientedThreeStage.
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
@@ -391,7 +363,7 @@ theorem hlocBCD_of_localSupplies_gate_late_guarded_P6HS {P : OrientedThreeStage.
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
@@ -430,7 +402,7 @@ theorem hlocBCD_of_localSupplies_gate_late_guarded_P6HS {P : OrientedThreeStage.
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
@@ -494,7 +466,7 @@ theorem hlocBCD_of_localSupplies_gate_late_guarded_P6HS {P : OrientedThreeStage.
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
@@ -546,7 +518,7 @@ theorem hlocBCD_of_localSupplies_gate_late_guarded_P6HS {P : OrientedThreeStage.
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
           (∀ k, ENNReal.ofReal (Aseed⁻¹ * 1 ^ 3) ≤
             riemannianVolumeMeasure ThreeModel ((Kh k).stageAt (Tn k)).Carrier
               ((Kh k).stageMetric ((Kh k).activeStage (Tn k)) (Tn k))
@@ -610,7 +582,7 @@ theorem hlocBCD_of_localSupplies_gate_late_guarded_P6HS {P : OrientedThreeStage.
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
           (∀ k, ENNReal.ofReal (Aseed⁻¹ * 1 ^ 3) ≤
             riemannianVolumeMeasure ThreeModel ((Kh k).stageAt (Tn k)).Carrier
               ((Kh k).stageMetric ((Kh k).activeStage (Tn k)) (Tn k))
@@ -766,8 +738,4 @@ theorem hlocBCD_of_localSupplies_gate_late_guarded_P6HS {P : OrientedThreeStage.
       obtain ⟨i', hT, hl, Btr, b, w, hw⟩ := hex
       exact ⟨i', (le_max_left T₀ (1 / 2)).trans hT, hl, Btr, b, w, hw⟩))
 
-
-/-- consumer（G2）：guarded gate 的类型检查（binder 对齐 = 本陈述）。 -/
-example := @hlocBCD_of_localSupplies_gate_late_guarded_P6HS.{u}
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

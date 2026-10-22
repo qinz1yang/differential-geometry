@@ -1,16 +1,12 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FibrePlugSideFill
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FibrePlugCutComponents
 
-/-!
-The actual bounded side solid map with its genuine produced filling and retained collar.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology
 
@@ -19,7 +15,7 @@ universe u
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "S2" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 
-namespace GC.Seifert.ElementaryPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
 
 open SplitTube
 
@@ -468,7 +464,7 @@ theorem boundedPlugSideCappedMap_collar (t : Bool) (p : Torus) {s : ℝ}
             (E.toTorus.cutMap (E.toTorus.sideCollar (E.boundedPlugSidePort h t)
               (germHol ((E.boundedSplitCharts h hlin).e₀ * (E.boundedSplitCharts h hlin).d)
                 (E.boundedSplitCharts h hlin).e₁ (E.boundedSplitCharts h hlin).he₁ p,
-                halfPoint s hs0)))) := by
+                halfSpacePoint s hs0)))) := by
   have hn := norm_three_sub_smul (s := s) (by linarith) p.1
   have hlev := E.boundedPlugSideLevel_gt_three h t (q :=
     ((3 - 3 * s / 2 : ℝ) • (p.1 : ℂ), p.2)) (by dsimp only; rw [hn]; linarith)
@@ -487,16 +483,16 @@ theorem boundedPlugSideLiftMap_external (hc : E.toTorus.components.count = 2)
       E.toTorus.external.collar (E.fibrePlugSideExternalEquiv h hc hn t)
         (germHol ((E.boundedSplitCharts h hlin).e₀ * (E.boundedSplitCharts h hlin).d)
           (E.boundedSplitCharts h hlin).e₁ (E.boundedSplitCharts h hlin).he₁ p,
-          halfPoint s hs0) := by
+          halfSpacePoint s hs0) := by
   let τ := germHol ((E.boundedSplitCharts h hlin).e₀ * (E.boundedSplitCharts h hlin).d)
     (E.boundedSplitCharts h hlin).e₁ (E.boundedSplitCharts h hlin).he₁ p
-  have hp : (τ, halfPoint s hs0) ∈ halfCollarSource := by change s < 1; linarith
+  have hp : (τ, halfSpacePoint s hs0) ∈ halfCollarSource := by change s < 1; linarith
   have hh := (E.splitData h).hH (sidePort (E.boundedPlugSideHost h) t)
-    (τ, halfPoint s hs0) hp hδ
+    (τ, halfSpacePoint s hs0) hp hδ
   have hv := congrArg (fun z => E.toTorus.cutMap z.val) hh
   rw [E.toTorus.pieceCollar_apply _ _ hp] at hv
   have he := E.fibrePlug_external_germ h hc (E.fibrePlugSideExternalEquiv h hc hn t)
-    (τ, halfPoint s hs0) hp hδ
+    (τ, halfSpacePoint s hs0) hp hδ
   rw [E.fibrePlugSideExternalEquiv_port h hc hn] at he
   exact (E.boundedPlugSideLiftMap_collar h hlin t p hs0 hs3 hδ).trans (hv.trans he.symm)
 
@@ -513,22 +509,22 @@ theorem boundedPlugSideCappedMap_retained_collar (hc : E.toTorus.components.coun
         B.sphereCapRetained.collar (E.fibrePlugSideExternalEquiv h hc hn t)
           (germHol ((E.boundedSplitCharts h hlin).e₀ * (E.boundedSplitCharts h hlin).d)
             (E.boundedSplitCharts h hlin).e₁ (E.boundedSplitCharts h hlin).he₁ p,
-            halfPoint s hs0) := by
+            halfSpacePoint s hs0) := by
   let B := E.fibrePlugCutBoundary d hs hρ hρ1 hI havρ
   let τ := germHol ((E.boundedSplitCharts h hlin).e₀ * (E.boundedSplitCharts h hlin).d)
     (E.boundedSplitCharts h hlin).e₁ (E.boundedSplitCharts h hlin).he₁ p
   let r := E.fibrePlugSideExternalEquiv h hc hn t
-  have hp : (τ, halfPoint s hs0) ∈ halfCollarSource := hs1
+  have hp : (τ, halfSpacePoint s hs0) ∈ halfCollarSource := hs1
   have hl := E.boundedPlugSideLiftMap_external h hlin hc hn t p
     (mul_nonneg hρ.le hs0) hs3 hδ
   have hret := B.sphereCapRetained_collar r hp
-  have hcEq : B.tori.collar r (τ, halfPoint s hs0) =
+  have hcEq : B.tori.collar r (τ, halfSpacePoint s hs0) =
       sphereCutAmbientPartialDiffeomorph (boundedPlugCutCollars d)
         (boundedPlugCutCollars_source d hs) (boundedPlugCutCollars_disjoint d)
-        (E.toTorus.external.collar r (τ, halfPoint (ρ * s) (mul_nonneg hρ.le hs0))) := by
+        (E.toTorus.external.collar r (τ, halfSpacePoint (ρ * s) (mul_nonneg hρ.le hs0))) := by
     change sphereCutAmbientPartialDiffeomorph (boundedPlugCutCollars d)
       (boundedPlugCutCollars_source d hs) (boundedPlugCutCollars_disjoint d)
-      ((E.toTorus.external.shrink hρ hρ1).collar r (τ, halfPoint s hs0)) = _
+      ((E.toTorus.external.shrink hρ hρ1).collar r (τ, halfSpacePoint s hs0)) = _
     rw [BoundaryTori.shrink_collar_apply, halfSpaceScale_halfPoint]
   have hnative : E.boundedPlugSideCappedMap h hlin d hs hI
       (E.toTorus.external.shrink hρ hρ1)
@@ -537,7 +533,7 @@ theorem boundedPlugSideCappedMap_retained_collar (hc : E.toTorus.components.coun
       ((3 - 3 * (ρ * s) / 2 : ℝ) • (p.1 : ℂ), p.2) =
         B.sphereCapCore (sphereCutAmbientPartialDiffeomorph (boundedPlugCutCollars d)
           (boundedPlugCutCollars_source d hs) (boundedPlugCutCollars_disjoint d)
-          (E.toTorus.external.collar r (τ, halfPoint (ρ * s) (mul_nonneg hρ.le hs0)))) := by
+          (E.toTorus.external.collar r (τ, halfSpacePoint (ρ * s) (mul_nonneg hρ.le hs0)))) := by
     have hn := norm_three_sub_smul (s := ρ * s) (by linarith [mul_nonneg hρ.le hs0]) p.1
     have hgt := E.boundedPlugSideLevel_gt_three h t (q :=
       ((3 - 3 * (ρ * s) / 2 : ℝ) • (p.1 : ℂ), p.2))
@@ -551,4 +547,4 @@ theorem boundedPlugSideCappedMap_retained_collar (hc : E.toTorus.components.coun
         (boundedPlugCutCollars_source d hs) (boundedPlugCutCollars_disjoint d) y)) hl
   exact hnative.trans ((congrArg B.sphereCapCore hcEq).symm.trans hret.symm)
 
-end GC.Seifert.ElementaryPresentation
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation

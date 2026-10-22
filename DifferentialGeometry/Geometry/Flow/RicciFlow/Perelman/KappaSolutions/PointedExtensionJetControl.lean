@@ -1,12 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PointedDomainMetricConvergence
+import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.DomainMetric
 import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Self
-
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Filter Set
 open DifferentialGeometry.CheegerGromovCompactness
@@ -32,7 +31,6 @@ private local instance extensionJetSourceCharted (i : ℕ) :
 private local instance extensionJetSourceSmooth (i : ℕ) :
     IsManifold I ∞ (X.obj i).M := (X.obj i).smooth
 private local instance extensionJetSourceT2 (i : ℕ) : T2Space (X.obj i).M := (X.obj i).t2
-
 
 theorem canonicalSource_extension_sup_eq
     (Phi : PointedRiemannianConvergenceMaps (I := I) X L phi) (i : ℕ)
@@ -94,7 +92,6 @@ theorem canonicalSource_extension_sup_eq
   rw [← hmetric, hlimit, metricDerivNormSupOn_restrictOpen, heimage, himage] at hs
   exact hs
 
-
 theorem eventually_pointed_extension_metric_close
     (Phi : PointedRiemannianConvergenceMaps (I := I) X L phi)
     (C : MetricConvergenceData (I := I) Phi)
@@ -114,7 +111,6 @@ theorem eventually_pointed_extension_metric_close
   rw [canonicalSource_extension_sup_eq Phi i (g i) U hU hpair K hKU p]
   rw [← hcanonical i]
   exact (hN i hNi).2
-
 
 theorem eventually_pointed_extension_positive_covariant_bound
     (Phi : PointedRiemannianConvergenceMaps (I := I) X L phi)
@@ -138,4 +134,4 @@ theorem eventually_pointed_extension_positive_covariant_bound
   exact hbound.trans ((derivNorm_le_sup (I := I) hK hqp
     (g i) L.metric L.metric hx).trans hi.le)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

@@ -1,12 +1,13 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.F.Variation.TraceAlgebra
 import DifferentialGeometry.Geometry.Connection.LeviCivita.Divergence.FrameInvariance
+
 open DifferentialGeometry.Tensor.Multilinear
 open DifferentialGeometry.Tensor.RSTensor
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.PDE.RicciFlow.Entropy
+namespace DifferentialGeometry.RicciFlow.Entropy
 
 noncomputable section
 
@@ -94,4 +95,4 @@ end GeometricFirstVariationFormula
 
 end
 
-end DifferentialGeometry.PDE.RicciFlow.Entropy
+end DifferentialGeometry.RicciFlow.Entropy

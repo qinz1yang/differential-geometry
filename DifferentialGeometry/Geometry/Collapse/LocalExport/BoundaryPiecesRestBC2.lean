@@ -1,24 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPiecesCornersBC2
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBCF03RowBCF
 
-/-!
-# BCF02 pieces, part 2: `hG6` reduced to four atomic rim / circle facts (lane S-BCF02, G2b)
-
-The five conjuncts that `bcf03_face_partition_of_rows_BCF` takes as the explicit input `hG6`
-(the conjuncts 4-8 of the frozen `bcf02_pieces_BCF02`) are assembled from
-
-* the interface-level halves of G2a (`edgePiece_inter_remainder_subset_BC2`,
-  `frontier_sdiff_subset_remainder_BC2`, `corner_unique_BC2`, proved), and
-* four ATOMIC geometric facts, each a plain inclusion (no new `Prop`, no structure):
-  `hX1 : R_c ⊆ X₁`, `hV : V_e ⊆ R_c`, `hF : R_c ∩ ∂M₂ ⊆ ∂M₂ ∖ int_{∂M₂} H_e`,
-  `hsat : X₁ ∩ f₁⁻¹(f₁(R_c)) ⊆ R_c` (whole circle fibres).
-
-`BoundaryCompactSlimChoiceV2.bcf02_pieces_of_rest_BC2` is the assembly;
-`BoundaryGaf02ChainE.bcf03_face_partition_of_rest_BC2` is its consumer: the whole BCF03 row with
-`hG6` replaced by the four atomic facts (so the row's input shrinks from five conjuncts to four
-inclusions, none of them about labels).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -26,8 +8,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -59,9 +41,6 @@ variable {Φ : BoundaryInteriorSlots_BIF S} {D : BoundaryAugmentedData S Φ}
 
 namespace BoundaryCompactSlimChoiceV2
 
-/-- **`hG6` from four atomic facts**: the conjuncts 4-8 of the frozen `bcf02_pieces_BCF02` follow
-from `R_c ⊆ X₁`, `V_e ⊆ R_c`, `R_c ∩ ∂M₂ ⊆ ∂M₂ ∖ int H_e` and the saturation of `R_c` by whole
-circle fibres, together with the interface (`corner_unique_BC2`, the two easy halves). -/
 theorem bcf02_pieces_of_rest_BC2 (Kc : BoundaryCompactSlimChoiceV2 Bs)
     (er : BoundaryRelativeEdgeRestrictionV2 Kc)
     (hX1 : Kc.remainder ⊆ Bs.source 0)
@@ -88,8 +67,6 @@ namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-/-- **BCF03 G7, the whole row with `hG6` replaced by four atomic facts** (consumer of
-`bcf02_pieces_of_rest_BC2`; every other input is that of `bcf03_face_partition_of_rows_BCF`). -/
 theorem bcf03_face_partition_of_rest_BC2 {Bs : BoundaryGaf02BasesV2 C.toChain}
     (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) (Z : BoundaryActualZeroDomains_BIFc C.toChain Bs)
     {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)

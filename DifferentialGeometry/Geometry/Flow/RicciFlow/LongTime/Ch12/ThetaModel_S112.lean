@@ -2,15 +2,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ErrModel_O43
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HadamardJets_S112
 import Mathlib.Geometry.Manifold.PartitionOfUnity
 
-/-!
-# CH12-S112 G1b-prep: cutoff, the global smooth model map `Θ`, uniform jet bound
-
-For a function `P` smooth on an open set `U ⊇ K` (`K` compact) there is `r > 0` and a globally smooth
-`P'` equal to `P` on `cthickening r K ⊆ U`.  For such `P'` the map
-`Θ (y, (v, N)) = β (pullbackForm (P' (y + v), 1 + N) − P' y)` is globally smooth with
-`Θ (y, 0) = 0`, and has uniformly bounded derivatives on `K × closedBall 0 1`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -20,11 +11,10 @@ open DifferentialGeometry.CheegerGromovCompactness
 open Set Metric Filter
 open scoped ContDiff Topology
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-/-- A globally smooth cutoff of `P` (smooth on `U`) which agrees with `P` near the compact `K ⊆ U`. -/
 theorem exists_cutoff_S112 {W : Type} [NormedAddCommGroup W] [NormedSpace ℝ W]
     {K U : Set E3} (hK : IsCompact K) (hU : IsOpen U) (hKU : K ⊆ U) {P : E3 → W}
     (hP : ContDiffOn ℝ ∞ P U) :
@@ -54,7 +44,6 @@ theorem exists_cutoff_S112 {W : Type} [NormedAddCommGroup W] [NormedSpace ℝ W]
     change χ y • P y = P y
     rw [(hχ1 y).1 hy, one_smul]
 
-/-- The global model map. -/
 def thetaS112 (P' : E3 → (E3 →L[ℝ] E3 →L[ℝ] ℝ)) :
     E3 × (E3 × (E3 →L[ℝ] E3)) → Tensor0SModel 2 ℝ E3 := fun p =>
   bilinearTensor02_O43 (pullbackForm (P' (p.1 + p.2.1), ContinuousLinearMap.id ℝ E3 + p.2.2) -
@@ -81,7 +70,6 @@ theorem thetaS112_zero (P' : E3 → (E3 →L[ℝ] E3 →L[ℝ] ℝ)) (y : E3) :
   ext m
   simp [ContinuousLinearMap.uncurryLeft_apply]
 
-/-- Uniform bound of the derivatives of a smooth map on `K × closedBall 0 1`. -/
 theorem exists_jet_bound_S112 {Z W : Type} [NormedAddCommGroup Z] [NormedSpace ℝ Z] [ProperSpace Z]
     [NormedAddCommGroup W] [NormedSpace ℝ W] {Θ : E3 × Z → W} (hΘ : ContDiff ℝ ∞ Θ)
     {K : Set E3} (hK : IsCompact K) (k : ℕ) :
@@ -99,4 +87,4 @@ theorem exists_jet_bound_S112 {Z W : Type} [NormedAddCommGroup Z] [NormedSpace �
   exact Finset.single_le_sum (f := fun j => |B j|) (fun _ _ => abs_nonneg _)
     (Finset.mem_range.2 (by omega))
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

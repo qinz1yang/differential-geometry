@@ -15,7 +15,6 @@ open scoped Topology
 
 namespace DifferentialGeometry.LiouvilleIntegration
 
-
 noncomputable section
 
 variable {m : ℕ}
@@ -107,7 +106,6 @@ theorem apply_eq_of_off_partial_eq_zero
     simp only [Function.comp_apply, hxy]
   rw [h0, h1y] at hconst
   exact hconst
-
 
 end
 

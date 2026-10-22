@@ -14,7 +14,7 @@ open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Opera
 open DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff Topology NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 
 universe u
 
@@ -303,4 +303,4 @@ theorem exists_derivativeBoundBefore_extend_at_start (K : ℝ) (hK : 0 ≤ K) :
   · exact G.derivativeBoundBefore_mono (by linarith [min_le_left η₁ η₂]) h₁
   · exact G.gradientBoundBefore_mono (by linarith [min_le_right η₁ η₂]) h₂
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab

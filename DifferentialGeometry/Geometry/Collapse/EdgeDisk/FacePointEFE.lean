@@ -1,25 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.EdgeDisk.CompactDomain
 
-/-!
-# FDC02's face-point lemma: a frontier point of the edge base carries a face point
-
-Lane S-EDP-FDC3, group G7. Blueprint `master207B.tex`, FDC02 / EDP05 (B:7040–7090, 7246–7283):
-"Near a horizontal face, an ambient defining function for `M₂` descends to a smooth function `b`
-on the edge base" — the descent is needed at every frontier point `c₀` of `C₂`, and EDP05's
-classification of the faces is a statement about the points of the whole disk over `c₀` on
-`∂M₂`. This kernel provides such a point.
-
-**`exists_face_point_EFE`.** `Y` compact, `π : Y → W` continuous into a Hausdorff space, a global
-continuous height `hg`, the whole disks `D c = {y | π y = ι c ∧ hg y ≤ L}` (`ι : B → W` an
-embedding), preconnected and nonempty (E0: each is a disk), and the edge base
-`C₂ = {c | D c ∩ M₂ ≠ ∅}` compact: for `c₀ ∈ ∂C₂` the disk over `c₀` meets `∂M₂`.
-Proof: if it did not, the preconnected disk lies in `int M₂` or in `(cl M₂)ᶜ`. In the second case
-`c₀ ∈ cl C₂ = C₂` (compact in a Hausdorff space) puts a point of `M₂` on the disk. In the first
-case `F = {hg ≤ L} ∖ int M₂` is compact, `π(F)` is closed, its complement `G` is open and contains
-`ι c₀`, and for `ι c ∈ G` the nonempty disk over `c` lies in `int M₂`, whence `ι⁻¹ G ⊆ C₂` and
-`c₀ ∈ int C₂`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -30,7 +10,6 @@ namespace DifferentialGeometry.Geometry.Collapse.EdgeDisk
 
 variable {Y W B : Type*} [TopologicalSpace Y] [TopologicalSpace W] [TopologicalSpace B]
 
-/-- **The face-point lemma** (see the module docstring). -/
 theorem exists_face_point_EFE [CompactSpace Y] [T2Space W] {ι : B → W} (hι : IsEmbedding ι)
     {π : Y → W} (hπ : Continuous π) {hg : Y → ℝ} (hgc : Continuous hg) {L : ℝ} {M₂ : Set Y}
     (D : B → Set Y) (hD : ∀ c, D c = {y | π y = ι c ∧ hg y ≤ L})

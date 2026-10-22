@@ -1,27 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeClauses
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeGraphSupply
 
-/-!
-# EGP06 on a boundary supply in the interior tag space (lane S-PORT-EDGE)
-
-The ONE passage from the generic boundary family (`CGPTag_BAUGP S.family.toLocalPacketsOnB
-S.family.zero`, `cgpProjMap_BPS … cgpQ2Tags_BPE`) to BAUG-A's interior tags `S.IntTag_BAUGA` and the
-stage projection `blockRestrict (S.stageTagsV2_BAUGD 1) ∘ S.interiorMapOn_BAUGA` of the frozen edge
-port target (the two tag types are definitionally equal, `intTag_eq_cgpTag_BAUGP`; the stage-`1`
-tags agree with `Q₂`). Twin of lane B-PORT-SLIMb's `BoundaryPortSlimTransport`:
-
-* `blockRestrict_congr_BPE`, `stageTagsV2_one_eq_cgpQ2Tags_BPE`, **`cgpProjMap_Q2_eq_BPE`**
-  (`π₂𝓔⁰ = π_{Q₂^∂} ∘ F_int` on `W°`);
-* `edgeModelOf_BPE S a sgn c : ℝ → H_int` (EGP06's model `egpModelGraph_BAUGP` of the `edgeB`
-  reference `a`), its blocks (`edgeModelOf_circle_BPE`, `…_own_BPE`),
-  `edgeModelOf_blockRestrict_BPE` ((Q)), `contDiff_edgeModelOf_BPE`;
-* `norm_le_mul_sqrt_of_unit_BPE` — unit-vector comparison bounds are homogeneous bounds;
-* **`edge_row_supply_BPE`**: EGP06 on every boundary supply in the frozen form (thresholds `Lc, η₀`
-  first; smooth model with `C²` bound `C†`, `Q₂`-valued, and the value / derivative comparison of
-  `ρ(i)⁻¹π_{Q₂^∂}F_int` against `edgeModelOf_BPE` on the threshold-`8` core, the derivative bound in
-  the homogeneous form `≤ eg·√(ρ(i)⁻²g(w, w))`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -29,8 +8,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -46,16 +25,12 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
   connectedSpace_interior_BDRY2
 
-/-- `π_s` does not depend on the decidable-equality instance, and only on the set `s`. -/
 theorem blockRestrict_congr_BPE {κ : Type*} (i₁ i₂ : DecidableEq κ) {s₁ s₂ : Finset κ}
     (hs : s₁ = s₂) (x : BlockSpace (fun _ : κ => ℝ²)) :
     (letI := i₁; blockRestrict s₁ x) = (letI := i₂; blockRestrict s₂ x) := by
   subst hs
   rw [Subsingleton.elim i₁ i₂]
 
-/-- **Unit-vector bounds are homogeneous bounds**: if `D` is homogeneous (`D(c w) = c D(w)`),
-`q` is a positive definite quadratic form (`q(c w) = c²q(w)`, `q ≥ 0`, `q = 0 ⟹ w = 0`) and
-`‖D w‖ < e` whenever `q w = 1`, then `‖D w‖ ≤ e·√(q w)` for every `w`. -/
 theorem norm_le_mul_sqrt_of_unit_BPE {V F : Type*} [AddCommGroup V] [Module ℝ V]
     [NormedAddCommGroup F] [NormedSpace ℝ F] (D : V → F) (q : V → ℝ)
     (hD : ∀ (c : ℝ) (w : V), D (c • w) = c • D w)
@@ -91,7 +66,6 @@ namespace BoundarySupply
 variable (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
   θ W g δn n B oM)
 
-/-- The stage-`1` tags of the slot are the tags of `Q₂`. -/
 theorem stageTagsV2_one_eq_cgpQ2Tags_BPE :
     letI := inducedMetricSpace S.completion.metric
     letI := S.completion.complete
@@ -104,8 +78,6 @@ theorem stageTagsV2_one_eq_cgpQ2Tags_BPE :
   simp only [cgpQ2Tags_BPE, Finset.mem_filter, Finset.mem_univ, true_and]
   rcases t with j | j | j | k | bb <;> rfl
 
-/-- **`π₂𝓔⁰ = π_{Q₂^∂} ∘ F_int` on `W°`** (the ported global map of the stored family is BAUG-A's
-interior formula; the `Q₂` tags are the stage-`1` tags). -/
 theorem cgpProjMap_Q2_eq_BPE (x : W.pieceInterior ⊤) :
     letI := inducedMetricSpace S.completion.metric
     letI := S.completion.complete
@@ -120,7 +92,6 @@ theorem cgpProjMap_Q2_eq_BPE (x : W.pieceInterior ⊤) :
   rw [← S.interiorMapOn_eq_cgpGlobalMap_BAUGP]
   exact blockRestrict_congr_BPE _ _ (S.stageTagsV2_one_eq_cgpQ2Tags_BPE) _
 
-/-- EGP06's model of the `edgeB` reference `a`, as a map into the interior block space. -/
 def edgeModelOf_BPE (a : S.EdgeIdx_BAUGD) (sgn c : S.IntTag_BAUGA → ℝ) :
     ℝ → BlockSpace (fun _ : S.IntTag_BAUGA => ℝ²) :=
   letI := inducedMetricSpace S.completion.metric
@@ -136,7 +107,6 @@ theorem edgeModelOf_circle_BPE (j : S.CircleIdx_BAUGD) (u : ℝ) :
     S.edgeModelOf_BPE a sgn c u (.inl j) = 0 :=
   rfl
 
-/-- The own block of the model is `(η, 1)`. -/
 theorem edgeModelOf_own_BPE (u : ℝ) :
     S.edgeModelOf_BPE a sgn c u (.inr (.inr (.inl a))) = WithLp.toLp 2 (planeAxis u, 1) :=
   letI := inducedMetricSpace S.completion.metric
@@ -146,7 +116,6 @@ theorem edgeModelOf_own_BPE (u : ℝ) :
   letI := S.family.instMetricC
   egpModelGraph_own_BAUGP S.family.toLocalPacketsOnB S.family.zero a.1 sgn c a rfl u
 
-/-- **(Q)** The model is `Q₂^∂`-valued. -/
 theorem edgeModelOf_blockRestrict_BPE (u : ℝ) :
     blockRestrict (S.stageTagsV2_BAUGD 1) (S.edgeModelOf_BPE a sgn c u) =
       S.edgeModelOf_BPE a sgn c u := by
@@ -159,7 +128,6 @@ theorem edgeModelOf_blockRestrict_BPE (u : ℝ) :
   rw [← S.stageTagsV2_one_eq_cgpQ2Tags_BPE]
   exact (blockRestrict_congr_BPE _ _ rfl _).trans h
 
-/-- The model is smooth. -/
 theorem contDiff_edgeModelOf_BPE : ContDiff ℝ ∞ (S.edgeModelOf_BPE a sgn c) :=
   letI := inducedMetricSpace S.completion.metric
   letI := S.completion.complete
@@ -168,7 +136,6 @@ theorem contDiff_edgeModelOf_BPE : ContDiff ℝ ∞ (S.edgeModelOf_BPE a sgn c) 
   letI := S.family.instMetricC
   contDiff_egpModelGraph_BAUGP S.family.toLocalPacketsOnB S.family.zero a.1 sgn c
 
-/-- Unfolding of `edgeModelOf_BPE`. -/
 theorem edgeModelOf_eq_BPE (a : S.EdgeIdx_BAUGD) (sgn c : S.IntTag_BAUGA → ℝ) :
     S.edgeModelOf_BPE a sgn c =
       (letI := inducedMetricSpace S.completion.metric
@@ -179,9 +146,6 @@ theorem edgeModelOf_eq_BPE (a : S.EdgeIdx_BAUGD) (sgn c : S.IntTag_BAUGA → ℝ
        egpModelGraph_BAUGP S.family.toLocalPacketsOnB S.family.zero a.1 sgn c) :=
   rfl
 
-/-- **The value comparison, transported** from the ported tags to the interior tags: the value bound
-for `ρ(i)⁻¹π₂𝓔⁰` against EGP06's model is the value bound for `ρ(i)⁻¹π_{Q₂^∂}F_int` against
-`edgeModelOf_BPE`. -/
 theorem edgeValue_of_cgp_BPE (i : S.EdgeIdx_BAUGD) (sgn c : S.IntTag_BAUGA → ℝ)
     {x : W.pieceInterior ⊤} {eg : ℝ}
     (h : letI := inducedMetricSpace S.completion.metric
@@ -203,7 +167,6 @@ theorem edgeValue_of_cgp_BPE (i : S.EdgeIdx_BAUGD) (sgn c : S.IntTag_BAUGA → �
   have hsub := congrArg₂ (fun u v => u - v) hsmul hmodel.symm
   exact Eq.mp (congrArg (fun z => ‖z‖ < eg) hsub) h
 
-/-- **The derivative comparison, transported** (unit vectors): as `edgeValue_of_cgp_BPE`. -/
 theorem edgeDerivUnit_of_cgp_BPE (i : S.EdgeIdx_BAUGD) (sgn c : S.IntTag_BAUGA → ℝ)
     {x : W.pieceInterior ⊤} {eg : ℝ}
     (h : letI := inducedMetricSpace S.completion.metric
@@ -227,8 +190,6 @@ theorem edgeDerivUnit_of_cgp_BPE (i : S.EdgeIdx_BAUGD) (sgn c : S.IntTag_BAUGA �
   rw [S.edgeEta_BIF_eq_coord_BPE hi, ← hfun]
   exact h
 
-/-- **Unit-vector derivative bounds are homogeneous**: the comparison of the derivatives on
-`ρ(i)⁻²g`-unit vectors gives the bound `≤ eg·√(ρ(i)⁻²g(w, w))` for every tangent vector. -/
 theorem edgeDeriv_homog_BPE (i : S.EdgeIdx_BAUGD) (sgn c : S.IntTag_BAUGA → ℝ)
     {x : W.pieceInterior ⊤} {eg : ℝ}
     (h : ∀ w : TangentSpace 𝓘(ℝ, E3) x, (S.rho i.1)⁻¹ ^ 2 * S.completion.metric.inner x w w = 1 →
@@ -267,7 +228,6 @@ theorem edgeDeriv_homog_BPE (i : S.EdgeIdx_BAUGD) (sgn c : S.IntTag_BAUGA → �
       · exact h0
     exact absurd hz hpos.ne'
 
-/-- **The model's smoothness and `C²` bounds, transported** from the ported tags. -/
 theorem edgeModel_props_of_cgp_BPE (i : S.EdgeIdx_BAUGD) (sgn c : S.IntTag_BAUGA → ℝ)
     (h : letI := inducedMetricSpace S.completion.metric
       letI := S.completion.complete
@@ -287,10 +247,6 @@ theorem edgeModel_props_of_cgp_BPE (i : S.EdgeIdx_BAUGD) (sgn c : S.IntTag_BAUGA
 
 end BoundarySupply
 
-/-- **EGP06 on a boundary supply, in the ported tags** (consumer of `egp06_full_C14_BAUGP`): the
-thresholds first, then for every `edgeB` centre `i` one choice of signs and translations with the
-smooth model of `C²` bound `C†` and the value / unit-vector derivative comparison on the
-threshold-`8` core `B(i, 100Δρ_i) ∩ {|η_i| ≤ 8Δ} ∩ {t ≤ 8Δ}`. -/
 theorem egp06_full_supply_BPE {Δ β₂ eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1 / 1000000)
     (heg : 0 < eg) (heg1 : eg < 1 / 100) :
     ∃ Lc η₀ : ℝ, 0 < Lc ∧ 0 < η₀ ∧
@@ -353,11 +309,6 @@ theorem egp06_full_supply_BPE {Δ β₂ eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 <
   exact h2.2.2.2.2.2 x (show x ∈ (letI := inducedMetricSpace S.completion.metric
     ball i (100 * Δ * S.rho i)) from hx) hη ht
 
-/-- **EGP06 on every boundary supply, in the frozen form**: thresholds `Lc, η₀` first; on every
-supply satisfying the hypotheses of the row and at every `edgeB` centre `i` there are signs and
-translations with `|sgn| ≤ 1` for which EGP06's model `edgeModelOf_BPE i sgn c` is smooth with
-`‖DΦ‖, ‖D²Φ‖ ≤ C†` and the value / derivative comparison of `ρ(i)⁻¹π_{Q₂^∂}F_int` with the model
-holds on the threshold-`8` core of `i` (the derivative bound in the homogeneous form). -/
 theorem edge_row_supply_BPE {Δ β₂ eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1 / 1000000)
     (heg : 0 < eg) (heg1 : eg < 1 / 100) :
     ∃ Lc η₀ : ℝ, 0 < Lc ∧ 0 < η₀ ∧

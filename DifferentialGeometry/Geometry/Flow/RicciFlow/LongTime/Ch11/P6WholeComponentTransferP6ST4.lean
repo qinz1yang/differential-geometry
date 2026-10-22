@@ -1,25 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SecLowerCompP6ST4
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6WholeComponentP6ST3
 
-/-!
-# S-c OPEN-C：positive 型 whole-component witness 的 transfer（O-CH11-STAB4 G3，后缀 `_P6ST4`）
-
-`positive` alternative 的 domain 是**整个** `connectedComponent x`，`HasMargins` 定义上排除它，故不走
-margin 层而直接 transfer（R-C11-8 D-10 (3)：OPEN-C 必须覆盖 positive / round）：
-* (C3) **不需要外径 margin**：whole component 上 `B(F x, r') ⊆ comp(F x)` 对任意 `r'` 自动成立
-  （ball path-connected，`riemannianBallOf_subset_connectedComponent_P6ST4`），外径由
-  `d'(F x, F y) ≤ √(1+δ)·d(x,y)`（树内 `crossModel_edist_transfer_of_comparison`，闭球 `B̄(x, 8r)` 自动
-  ⊆ `comp(x)`）吸收：取 `r' := max ((1+δ)r) (√Q')⁻¹`。
-* (C1) `SecLower`：G2 `secLower_image_of_comparison_P6ST4`；`PositiveComponent`：树内
-  `positiveComponent_transport_of_partialDiffeomorph`；scalar / Rm / volume：树内 comparison 引理。
-* 抽象定理 **`exists_positive_wholeComponent_transport_P6ST4`**（任意 `P, N`、`F`、comparison 于
-  `comp(x)`，显式 `δ` 条件只依赖 `C2, Rlow`）；event 层
-  **`MetricCutCapEvent.wholeComponent_positive_transfer_P6ST4`**：crossing + comp(p) 与 cut tubes 不交 +
-  `v n ↑ s` 上 eventually positive 型 fine witness ⇒ `q` 处 `(ηout, C1out, C2out)` positive 型 witness
-  （`domain = comp(q)`）。0 binder。
-round 型见 DELIVERIES G3 块（BLOCKED + repair target）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -27,11 +8,11 @@ noncomputable section
 open Set Filter TopologicalSpace
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -41,7 +22,6 @@ variable {P : Type u} [TopologicalSpace P] [ChartedSpace ThreeSpace P] [IsManifo
   [T2Space N] [SigmaCompactSpace N]
 
 omit [T2Space P] [SigmaCompactSpace P] in
-/-- 开球落在中心的 connected component 内（球 path-connected）。 -/
 theorem riemannianBallOf_subset_connectedComponent_P6ST4 (g : SmoothRiemannianMetric I3 P)
     (x : P) (ρ : ℝ) : riemannianBallOf (I := I3) g x ρ ⊆ connectedComponent x := by
   intro y hy
@@ -58,7 +38,6 @@ theorem riemannianBallOf_subset_connectedComponent_P6ST4 (g : SmoothRiemannianMe
     (DifferentialGeometry.isPathConnected_riemannianBallOf g x hρ).isConnected.isPreconnected hx hy
 
 omit [T2Space P] [SigmaCompactSpace P] in
-/-- 闭球落在中心的 connected component 内。 -/
 theorem riemannianClosedBallOf_subset_connectedComponent_P6ST4
     (g : SmoothRiemannianMetric I3 P) (x : P) (R : ℝ) :
     riemannianClosedBallOf (I := I3) g x R ⊆ connectedComponent x := by
@@ -70,7 +49,6 @@ theorem riemannianClosedBallOf_subset_connectedComponent_P6ST4
 
 omit [IsManifold I3 ∞ P] [T2Space P] [SigmaCompactSpace P] [IsManifold I3 ∞ N]
   [SigmaCompactSpace N] in
-/-- component 搬运（component 紧、⊆ source）：`F '' comp(x) = comp(F x)`。 -/
 theorem image_connectedComponent_P6ST4 (F : PartialDiffeomorph I3 I3 P N ∞) {x : P}
     (hK : IsCompact (connectedComponent x)) (hsrc : connectedComponent x ⊆ F.source) :
     (F : P → N) '' connectedComponent x = connectedComponent (F x) := by
@@ -84,7 +62,6 @@ theorem image_connectedComponent_P6ST4 (F : PartialDiffeomorph I3 I3 P N ∞) {x
   exact subset_antisymm (hconn.subset_connectedComponent ⟨x, mem_connectedComponent, rfl⟩)
     (IsClopen.connectedComponent_subset ⟨hclosed, hopen⟩ ⟨x, mem_connectedComponent, rfl⟩)
 
-/-- scalar 界的数值传递（`θ ≤ 1/(2C2)`、`q/2 ≤ q' ≤ 2q`、`1000C2 ≤ C2'`）。 -/
 theorem scalar_bounds_real_P6ST4 {a a' q q' θ C2 C2' : ℝ} (hq : 0 < q) (hC2 : 1 ≤ C2)
     (hC2' : 1000 * C2 ≤ C2') (hθ : θ ≤ 1 / (2 * C2)) (hlo : C2⁻¹ * q ≤ a)
     (hhi : a ≤ C2 * q) (hclose : |a' - a| ≤ θ * q) (hq'2 : q / 2 ≤ q') (hq'4 : q' ≤ 2 * q) :
@@ -108,7 +85,6 @@ theorem scalar_bounds_real_P6ST4 {a a' q q' θ C2 C2' : ℝ} (hq : 0 < q) (hC2 :
   have h6 : 4 * (C2 * q') ≤ C2' * q' := by nlinarith
   constructor <;> nlinarith
 
-/-- volume 下界的数值传递（`δ ≤ 1/10`、`q/2 ≤ q'`、`1000C2 ≤ C2'`）。 -/
 theorem volume_lower_real_P6ST4 {δ q q' C2 C2' : ℝ} (hδ : δ ≤ 1 / 10) (hq : 0 < q)
     (hq' : q / 2 ≤ q') (hC2 : 1 ≤ C2) (hC2' : 1000 * C2 ≤ C2') :
     C2'⁻¹ / (q' * Real.sqrt q') ≤ Real.sqrt ((1 - δ) ^ 3) * (C2⁻¹ / (q * Real.sqrt q)) := by
@@ -138,8 +114,6 @@ theorem volume_lower_real_P6ST4 {δ q q' C2 C2' : ℝ} (hδ : δ ≤ 1 / 10) (hq
   rw [he] at hL
   nlinarith
 
-/-- 半径上界的数值传递：`r ≤ C1/√q`、`q' ≤ 2q`、`δ ≤ 1/10`、`2C1 ≤ C1'` ⇒
-`max ((1+δ) r) (√q')⁻¹ ≤ C1'/√q'`。 -/
 theorem radius_upper_real_P6ST4 {r δ q q' C1 C1' : ℝ} (hq : 0 < q) (hq' : 0 < q')
     (hq'2 : q' ≤ 2 * q) (hδ0 : 0 ≤ δ) (hδ : δ ≤ 1 / 10) (hC1 : 1 ≤ C1) (hC1' : 2 * C1 ≤ C1')
     (hr : r ≤ C1 / Real.sqrt q) :
@@ -166,9 +140,6 @@ theorem radius_upper_real_P6ST4 {r δ q q' C1 C1' : ℝ} (hq : 0 < q) (hq' : 0 <
   · rw [inv_eq_one_div]
     exact div_le_div_of_nonneg_right (by linarith) hsq'.le
 
-/-- **OPEN-C positive 型 transfer（抽象）**：`W` positive 型（domain = `comp(x)`）、`Rlow ≤ Q`，`F` 于
-`comp(x)` 上的 `C^order` comparison（`2 ≤ order`）且 `δ` 满足只依赖 `C2, Rlow` 的四个显式条件 ⇒
-`F x` 处 positive 型 witness `(eps', C1', C2')`，domain = `comp(F x)`。外径无需 margin。 -/
 theorem exists_positive_wholeComponent_transport_P6ST4 {C1 C2 Rlow δ : ℝ} (hC1 : 1 ≤ C1)
     (hC2 : 1 ≤ C2) (hRlow : 0 < Rlow) (hδ0 : 0 ≤ δ) (hδ1 : δ ≤ 1 / 10)
     (hδθ : δ * (243 * (Rlow⁻¹ + 3 * C2)) ≤ 1 / (2 * C2)) (hδK : 40 * δ ≤ C2 * Rlow)
@@ -208,7 +179,6 @@ theorem exists_positive_wholeComponent_transport_P6ST4 {C1 C2 Rlow δ : ℝ} (hC
   have hrmW' : ∀ y ∈ (U : Set P),
       Real.sqrt (normSq0S (I := I3) g y 4 (metricRm04 g y)) ≤ C2 * Q :=
     fun y hy => W.rm_bound y (whole ▸ hy)
-  -- scalar 闭近：`|R'(F y) − R(y)| ≤ Q/(2C2)`
   have hscal : ∀ y ∈ connectedComponent x,
       |metricScalarAt g' (F y) - metricScalarAt g y| ≤ 1 / (2 * C2) * Q := by
     intro y hy
@@ -245,11 +215,9 @@ theorem exists_positive_wholeComponent_transport_P6ST4 {C1 C2 Rlow δ : ℝ} (hC
   have himg : (F : P → N) '' W.domain.carrier = connectedComponent (F x) := by
     rw [whole]
     exact image_connectedComponent_P6ST4 F hcK hsrc
-  -- 内球：自动
   have hin : riemannianBallOf (I := I3) g' (F x) r' ⊆ (F : P → N) '' W.domain.carrier := by
     rw [himg]
     exact riemannianBallOf_subset_connectedComponent_P6ST4 g' (F x) r'
-  -- 外径：`d'(F x, F y) ≤ √(1+δ) d(x,y) < 2(1+δ)r ≤ 2r'`
   have hout : (F : P → N) '' W.domain.carrier ⊆ riemannianBallOf (I := I3) g' (F x) (2 * r') := by
     have hRb : 0 < 8 * W.radius := by positivity
     have hball : riemannianClosedBallOf (I := I3) g x (8 * W.radius) ⊆ connectedComponent x :=
@@ -297,7 +265,6 @@ theorem exists_positive_wholeComponent_transport_P6ST4 {C1 C2 Rlow δ : ℝ} (hC
         mul_lt_mul_of_pos_left hlt (by linarith only [hδ0])
       _ = 2 * ((1 + δ) * W.radius) := by ring
       _ ≤ 2 * r' := mul_le_mul_of_nonneg_left hr'1 (by norm_num)
-  -- scalar / Rm / volume
   have hsc : ∀ y ∈ (F : P → N) '' W.domain.carrier,
       C2'⁻¹ * Q' ≤ metricScalarAt g' y ∧ metricScalarAt g' y ≤ C2' * Q' := by
     rintro _ ⟨y, hy, rfl⟩
@@ -342,7 +309,6 @@ theorem exists_positive_wholeComponent_transport_P6ST4 {C1 C2 Rlow δ : ℝ} (hC
       _ ≤ ENNReal.ofReal (Real.sqrt ((1 - δ) ^ 3)) * riemannianVolumeMeasure I3 P g
             W.domain.carrier := mul_le_mul' le_rfl hvolW
       _ ≤ _ := hV
-  -- alternative：positive（`PositiveComponent` 搬运 + (C1) `SecLower`）
   have hsec' : SecLower g' (C2'⁻¹ * Q') ((F : P → N) '' W.domain.carrier) := by
     rw [whole]
     exact secLower_image_of_comparison_P6ST4 C U hsrc subset_rfl horder hδ0 hδhalf hδsec
@@ -374,16 +340,15 @@ theorem exists_positive_wholeComponent_transport_P6ST4 {C1 C2 Rlow δ : ℝ} (hC
   intro cap depth heq
   cases heq
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.Geometry.Curvature
 open Perelman.CanonicalNeighborhood.FiniteHorn
 
 universe u
 
-/-- positive 型 transfer 的 `δ`：只依赖 `C2, Rlow` 的显式选择。 -/
 theorem exists_positiveDelta_P6ST4 {C2 Rlow : ℝ} (hC2 : 1 ≤ C2) (hRlow : 0 < Rlow) :
     ∃ δ : ℝ, 0 < δ ∧ δ ≤ 1 / 10 ∧ δ * (243 * (Rlow⁻¹ + 3 * C2)) ≤ 1 / (2 * C2) ∧
       40 * δ ≤ C2 * Rlow ∧ δ ≤ C2⁻¹ / (8 * (C2⁻¹ + 360 / Rlow + C2)) := by
@@ -409,11 +374,6 @@ namespace MetricCutCapEvent
 
 variable {P Q : OrientedThreeStage.{u}} {a s : ℝ}
 
-/-- **OPEN-C positive 型 transfer（event 层，0 binder）**：`RegularCrossing p q` + `comp(p)` 与 cut tubes
-不交 + `v n ↑ s` 上 eventually positive 型 fine witness `(ηfine, C1, C2)`（domain = `comp(p)`）+
-`R⁺(q) > 0` ⇒ `q` 处 positive 型 witness `(ηout, C1out, C2out)`，domain = `comp(q)`
-（`2C1 ≤ C1out`、`1000C2 ≤ C2out`；survivor `J`、整 component comparison 由 STAB3 G4，`SecLower` 由 G2，
-外径无 margin）。 -/
 theorem wholeComponent_positive_transfer_P6ST4 (E : MetricCutCapEvent P Q a s) {p : P.Carrier}
     {q : Q.Carrier} (hcross : E.RegularCrossing p q)
     (htube : ∀ i, Disjoint (connectedComponent p)
@@ -462,4 +422,4 @@ theorem wholeComponent_positive_transfer_P6ST4 (E : MetricCutCapEvent P Q a s) {
 
 end MetricCutCapEvent
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

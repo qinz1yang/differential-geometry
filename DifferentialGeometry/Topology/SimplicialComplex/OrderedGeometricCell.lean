@@ -24,7 +24,6 @@ def orderedFaceRealizationHomeomorph :
       ((DifferentialGeometry.Simplex.reindexHomeomorph (s.orderIsoOfFin hn).toEquiv).trans
         (geometricFaceHomeomorphism K hs)))
 
-
 @[simp]
 theorem orderedFaceRealizationHomeomorph_apply (x : SSet.toTop.obj (Δ[n] : SSet.{u})) :
     (orderedFaceRealizationHomeomorph K s hs hn x : E) =

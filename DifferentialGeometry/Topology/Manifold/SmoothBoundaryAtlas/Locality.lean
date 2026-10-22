@@ -20,7 +20,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace M'] [ChartedSpace H' M']
   {m : ℕ} [NeZero m] {K' : Set M'} (C' : SmoothBoundaryAtlas I' m K')
 
-
 theorem isLocalDiffeomorphAt_of_ambient_chart_eq
     (φ : PartialDiffeomorph I I' M M' ∞) (x₀ : K) (y₀ : K')
     (hK : ∀ x ∈ φ.source, x ∈ K ↔ φ x ∈ K')

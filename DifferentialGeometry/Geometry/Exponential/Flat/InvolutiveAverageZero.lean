@@ -1,12 +1,6 @@
 import DifferentialGeometry.Geometry.Exponential.Flat.InvolutiveHolonomy
 import Mathlib.LinearAlgebra.Matrix.PosDef
 
-/-!
-Zero trace of an actual finite orthogonal matrix average forces the average to be zero by
-its Gram identity. An actual faithful positive four-element involutive SO3 group supplies
-that zero trace internally and has zero vector average, without a trace relation premise.
--/
-
 set_option autoImplicit false
 
 noncomputable section

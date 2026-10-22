@@ -1,13 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.Derivatives.WholeBallRecentring
 
-/-!
-# Consumer of A11a: one constant for all orders up to `N`
-
-The consumer side of I11 (design §(c) I11, step 6): a finite budget of derivative orders
-`m ≤ N` is controlled by one constant `B`, chosen from `(N, τ, C₀)` and the dimension before the
-flow, the window, the centre and the scale.  It is the sum of the A11a coefficients.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -18,14 +10,13 @@ open scoped Manifold ContDiff ENNReal
 namespace FILL910
 
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.RicciFlow DifferentialGeometry.CheegerGromovCompactness
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
-/-- Whole-ball Shi for all orders `m ≤ N` with one constant, chosen before the flow. -/
 theorem exists_shi_whole_ball_bound_of_order_le (N : ℕ) {τ C₀ : ℝ} (hτ : 0 < τ)
     (hC₀ : 0 < C₀) :
     ∃ B : ℝ, 0 ≤ B ∧

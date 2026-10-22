@@ -13,7 +13,7 @@ open DifferentialGeometry.Topology
 
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -271,4 +271,4 @@ theorem not_order_threshold_nineteen :
     ¬ 2 * ⌊(1 / 8 : ℝ)⁻¹⌋₊ + 4 ≤ 19 := by
   norm_num
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

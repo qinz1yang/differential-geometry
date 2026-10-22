@@ -4,7 +4,7 @@ import DifferentialGeometry.Geometry.Metric.RicciSoliton.PerelmanBracket
 
 set_option autoImplicit false
 noncomputable section
-namespace DifferentialGeometry.PDE.RicciFlow.Entropy
+namespace DifferentialGeometry.RicciFlow.Entropy
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
@@ -172,4 +172,4 @@ theorem gradientRicciSoliton_and_hamiltonNormalized_of_conjugate_density_and_ham
   rw [hb] at h
   exact h
 
-end DifferentialGeometry.PDE.RicciFlow.Entropy
+end DifferentialGeometry.RicciFlow.Entropy

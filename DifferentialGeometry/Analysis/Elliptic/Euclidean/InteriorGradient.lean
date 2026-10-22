@@ -197,7 +197,6 @@ private theorem norm_fderiv_center_le_of_laplacian_bound
   rw [← heq.fderiv_eq]
   exact norm_fderiv_le_of_laplacian_bound hg hgcs ht hgnorm hgB c
 
-
 omit [MeasurableSpace V] [BorelSpace V] in
 theorem exists_pos_norm_fderiv_le_of_quadratic_laplacian_bound :
     ∃ ε > (0 : ℝ), ∃ C > (0 : ℝ),

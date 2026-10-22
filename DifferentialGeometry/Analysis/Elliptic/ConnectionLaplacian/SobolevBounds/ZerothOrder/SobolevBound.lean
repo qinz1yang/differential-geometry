@@ -10,6 +10,7 @@ import DifferentialGeometry.Analysis.Sobolev.Tensor.Chart.Locality
 import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.SobolevBounds.Intrinsic.L2
 import DifferentialGeometry.Analysis.Sobolev.Tensor.PartitionOfUnity.WeightedNorm
 import DifferentialGeometry.Analysis.Integration.Measure.Chart.MeasureComparison
+
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

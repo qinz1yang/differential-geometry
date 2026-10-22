@@ -1,24 +1,14 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldDescentAssembly
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldOneConeFoldData
 
-/-!
-# The one-cone block carries an `H² × ℝ` geometry
-
-For `p ≥ 2` the shape `oneConeOfOrder p` has a cone of angle `π/p` at the first vertex and a cusp
-at `0` (`θ₁ = π/p`, `θ₂ = 0`). Its two-dimensional fold `oneConeFoldData` (lane A4b2) satisfies
-the interface `ConeShape.FoldData`, so the descent of `ConeFoldDescentAssembly` gives an interior
-geometry of model `.hyperbolicProduct` on the standard one-cone carrier for every primitive
-`(p, q)` (`oneConeBlock_interiorGeometry`), the input of the filled-pants assembly.
--/
-
 set_option autoImplicit false
 noncomputable section
-open DifferentialGeometry GC.Endpoint GC.Geometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry
 open scoped Manifold ContDiff
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 def ConeShape.oneConeOfOrder (p : ℕ) (hp : 2 ≤ p) : ConeShape where
   θ₁ := Real.pi / p
@@ -51,4 +41,4 @@ theorem oneConeBlock_interiorGeometry (p : ℕ) (q : ℤ) (hp : 2 ≤ p)
   oneConeBlock_interiorGeometry_of_foldData hp hpq (ConeShape.oneConeOfOrder_mul p hp) rfl
     ((ConeShape.oneConeOfOrder p hp).oneConeFoldData rfl (ConeShape.oneConeOfOrder_mul p hp))
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

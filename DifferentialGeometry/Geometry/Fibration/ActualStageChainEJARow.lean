@@ -1,32 +1,13 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEJA
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainERow
 
-/-!
-# The producer of `Gaf02ChainEJA` (GAF01's (JA) on the same choice, D66-2 order)
-
-Blueprint `master207B.tex`, GAF01 (B:5705–5711, (JA): `Σ_j ≤ ε_j/10000`,
-`c₃ < min{c_adjust, 1/1000, 1/512}`) and GAF02 (B:5797); review 66, D66-2 / D66-3 / D66-6.
-
-`gaf02_chainEJA_row_GAFC Kj` has the quantifier order and the hypothesis list of
-`gaf02_chainE_row_GAF8` verbatim (GAF01 moduli and CHOICE with `c₃ < c_adj`, the weight constants,
-the first-stage thresholds, THEN `β₂`, THEN `Δ ≥ 1200` and the edge / slim thresholds, then every
-packet of the final family with `0 ≤ εr`, every base point `x₀`); its conclusion is the chain WITH
-(JA): `∃ Ĉ : Gaf02ChainEJA … cadj, Ĉ.x₀ = x₀`.
-
-Proof: ONE call of `gaf02_chainE_row_GAF8` at the early target `min c_adj (1/1000)`. Its single
-numeric choice (`gaf02_chain_choice_full_GAF8`, i.e. GAF01's CHOICE) gives
-`c₃ < min c_adj (1/1000)`, which is the `c₃`-part of (JA); the chain `Ĉ` it returns on the given
-packet (enhanced planes → native outputs with plane slot `A_j.plane` → chain → ChoiceValidity) is
-wrapped with these two inequalities. No second existence call, no number chosen after the family.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -37,7 +18,6 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-/-- The model metrics of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instMetricNC14_GAFCR {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -47,7 +27,6 @@ local instance instMetricNC14_GAFCR {X : Type} [MetricSpace X] [ChartedSpace E3 
       V vs ζ Λz) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instChartedNC14_GAFCR {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -57,7 +36,6 @@ local instance instChartedNC14_GAFCR {X : Type} [MetricSpace X] [ChartedSpace E3
       V vs ζ Λz) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instMetricCC14_GAFCR {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -67,13 +45,6 @@ local instance instMetricCC14_GAFCR {X : Type} [MetricSpace X] [ChartedSpace E3 
       V vs ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- **GAF02 CORE on the enhanced planes with GAF01's (JA): the producer** (D66-2 order, ordered
-quantifiers of `gaf02_chainE_row_GAF8`). GAF01's shared moduli `θ, Ξ` and its CHOICE `c, Γ, Σ, e`
-with `c₃ < c_adj`, the weight constants `c_w`, the first-stage thresholds, for every
-`β₂ ∈ (0, 10⁻⁶)` and `Δ ≥ 1200` the edge / slim thresholds; then on every packet of the final
-family with the verbatim hypothesis list and `0 ≤ εr` (D66-6), for every base point `x₀`, a chain
-`Ĉ : Gaf02ChainEJA … c_adj` on the SAME choice: `Ĉ.toGaf02ChainE` is `gaf02_chainE_row_GAF8`'s chain
-and `Ĉ.c_lt_adj`, `Ĉ.c_two_lt` are the `c₃`-part of (JA). -/
 theorem gaf02_chainEJA_row_GAFC (Kj : ℕ) {ν cadj : ℝ} (hν : 0 < ν) (hν1 : ν < 1)
     (hcadj : 0 < cadj) :
     ∃ (θ : Fin 3 → ℝ) (Ξ : Fin 3 → ℝ → ℝ) (c Γ S eg cw : Fin 3 → ℝ),

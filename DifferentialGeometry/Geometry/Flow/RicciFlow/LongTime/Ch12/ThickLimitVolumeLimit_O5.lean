@@ -4,33 +4,15 @@ import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergen
 import DifferentialGeometry.Geometry.Curvature.Bounds.RicciOperatorNorm
 import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
 
-/-!
-# CH12-O5 / LTF01b, group V: the Ricci identity of an actual limit from vanishing defect
-
-Static route for LTF01b (finding F2 of the O5 DELIVERIES block): at a limit point `x` of an actual
-unscathed parabolic limit `Q` at time `s`, if the normalised Ricci defect of the actual slices at
-`Φ_j x` tends to zero, then `Ric(Q.metric s) = -(2 s)⁻¹ Q.metric s` at `x`.
-
-The convergence must be *canonical* (`C.domain k = canonicalSourceData Φ k`): with a free reference
-metric `MetricConvergenceData` carries no information (finding F1).
-
-* `defectSet_bddAbove_O5`, `defect_quad_le_O5`: the defect set is bounded and controls the
-  quadratic form `|2 Ric(V,V) + g(V,V)| ≤ defect · g(V,V)`.
-* `bilin_eq_of_quad_eq_O5`: polarisation for symmetric continuous bilinear forms.
-* `ricci_point_of_defect_O5`: the pointwise identity (canonical convergence + vanishing defect).
-* `ricci_of_center_O5`: LTF01b (Ricci and `sec ≡ -(4 s)⁻¹`) from C1 (`hcenter`), canonical
-  convergence of `Q` at `s`, and the seed-at-limit-points input V1a (`hseed`).
--/
-
 set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.CheegerGromovCompactness
-open GC.LongTime Set Filter
+open DifferentialGeometry.RicciFlow.LongTime Set Filter
 open scoped Manifold ContDiff ENNReal Topology
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 section Static
@@ -38,7 +20,6 @@ section Static
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
 
-/-- The set whose supremum is the Ricci defect. -/
 def defectSet_O5 (g : SmoothRiemannianMetric ThreeModel M) (p : M) : Set ℝ :=
   {r : ℝ | ∃ v w : TangentSpace ThreeModel p,
     g.inner p v v ≤ 1 ∧ g.inner p w w ≤ 1 ∧
@@ -92,7 +73,6 @@ theorem defectSet_bddAbove_O5 (g : SmoothRiemannianMetric ThreeModel M) (p : M) 
     _ ≤ 2 * C + 1 := by linarith
 
 omit [SigmaCompactSpace M] in
-/-- The defect controls the quadratic form. -/
 theorem defect_quad_le_O5 (g : SmoothRiemannianMetric ThreeModel M) (p : M)
     (V : TangentSpace ThreeModel p) :
     |2 * ricciTensor g p V V + g.inner p V V| ≤ sSup (defectSet_O5 g p) * g.inner p V V := by
@@ -150,8 +130,6 @@ private theorem scaled_defect_quad_le_O5 (g : SmoothRiemannianMetric ThreeModel 
 
 end Static
 
-/-- Polarisation: symmetric continuous bilinear forms with proportional quadratic forms are
-proportional. -/
 theorem bilin_eq_of_quad_eq_O5 {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
     (A B : V →L[ℝ] V →L[ℝ] ℝ) (c : ℝ) (hA : ∀ v w, A v w = A w v) (hB : ∀ v w, B v w = B w v)
     (h : ∀ v, A v v = c * B v v) (v w : V) : A v w = c * B v w := by
@@ -192,15 +170,12 @@ private theorem ricci_scalar_of_defect_limit_O5 (a b : ℕ → ℝ) (A B s : ℝ
   rw [mul_inv]
   linarith only [hzero]
 
-/-! ### The actual limit at time `s` as a pointed sequence / pointed manifold -/
-
 attribute [local instance] ActualUnscathedParabolicLimit_S13.topology
   ActualUnscathedParabolicLimit_S13.charts ActualUnscathedParabolicLimit_S13.smooth
   ActualUnscathedParabolicLimit_S13.hausdorff ActualUnscathedParabolicLimit_S13.sigmaCompact
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
 
-/-- The pointed sequence `(M_{t_j s}, t_j⁻¹ g(t_j s), p_j)` of `Q.converges`. -/
 abbrev ActualUnscathedParabolicLimit_S13.seqAt_O5 (Q : ActualUnscathedParabolicLimit_S13 F)
     (s : ℝ) (hs : s ∈ Q.timeInterval) : PointedRiemannianSeq.{u, 0, 0} (I := ThreeModel) :=
   ⟨fun j =>
@@ -214,7 +189,6 @@ abbrev ActualUnscathedParabolicLimit_S13.seqAt_O5 (Q : ActualUnscathedParabolicL
       basepoint := Q.point j s hs
       metric := scaleMetric (Q.times j)⁻¹ (inv_pos.mpr (Q.times_pos j)) (Q.slice j s hs).metric }⟩
 
-/-- The pointed limit `(Q.Carrier, Q.metric s, Q.basepoint)` of `Q.converges`. -/
 abbrev ActualUnscathedParabolicLimit_S13.limitAt_O5 (Q : ActualUnscathedParabolicLimit_S13 F)
     (s : ℝ) : PointedRiemannianManifold.{u, 0, 0} (I := ThreeModel) :=
   { M := Q.Carrier
@@ -227,8 +201,6 @@ abbrev ActualUnscathedParabolicLimit_S13.limitAt_O5 (Q : ActualUnscathedParaboli
     basepoint := Q.basepoint
     metric := Q.metric s }
 
-/-- **V1b.** Pointwise Ricci identity at a limit point from canonical convergence and vanishing
-normalised defect along `Φ_j x`. -/
 theorem ricci_point_of_defect_O5 (Q : ActualUnscathedParabolicLimit_S13 F) (s : ℝ)
     (hs : s ∈ Q.timeInterval)
     (Φ : PointedRiemannianConvergenceMaps (Q.seqAt_O5 s hs) (Q.limitAt_O5 s) id)
@@ -243,7 +215,6 @@ theorem ricci_point_of_defect_O5 (Q : ActualUnscathedParabolicLimit_S13 F) (s : 
   apply bilin_eq_of_quad_eq_O5 (ricciTensor (Q.metric s) x) ((Q.metric s).inner x)
     (-(2 * s)⁻¹) (ricciTensor_symm (Q.metric s) x) ((Q.metric s).symm x)
   intro v
-  -- the actual quantities
   let a : ℕ → ℝ := fun k => ricciTensor ((Q.seqAt_O5 s hs).obj (id k)).metric (Φ.map k x)
       (mfderiv ThreeModel ThreeModel (Φ.map k) x v) (mfderiv ThreeModel ThreeModel (Φ.map k) x v)
   let b : ℕ → ℝ := fun k => ((Q.seqAt_O5 s hs).obj (id k)).metric.inner (Φ.map k x)
@@ -252,7 +223,7 @@ theorem ricci_point_of_defect_O5 (Q : ActualUnscathedParabolicLimit_S13 F) (s : 
   set B := (Q.metric s).inner x v v with hBdef
   have hB0 : 0 ≤ B := metric_inner_self_nonneg (Q.metric s) x v
   have ha : Tendsto a atTop (𝓝 A) :=
-    PDE.RicciFlow.Perelman.KappaSolutions.pointedRicci_tendsto_of_metricCG_canonical_domains
+    DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.pointedRicci_tendsto_of_metricCG_canonical_domains
       C hcan x v
   have hb : Tendsto b atTop (𝓝 B) := by
     have href : ∀ k, (C.domain k).referenceMetric = (C.domain k).limitMetric := by
@@ -260,7 +231,7 @@ theorem ricci_point_of_defect_O5 (Q : ActualUnscathedParabolicLimit_S13 F) (s : 
     apply Metric.tendsto_atTop.mpr
     intro e he
     obtain ⟨k0, hk0⟩ :=
-      PDE.RicciFlow.Perelman.KappaSolutions.exists_pointed_full_ambient_quadratic_control
+      DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.exists_pointed_full_ambient_quadratic_control
         C href {x} isCompact_singleton (e / (B + 1))
           (div_pos he (add_pos_of_nonneg_of_pos hB0 zero_lt_one))
     refine ⟨k0, fun k hk => ?_⟩
@@ -268,7 +239,6 @@ theorem ricci_point_of_defect_O5 (Q : ActualUnscathedParabolicLimit_S13 F) (s : 
     rw [Real.dist_eq]
     calc |b k - B| ≤ e / (B + 1) * B := h1
       _ < e := epsilon_mul_div_lt_O5 B e hB0 he
-  -- the defect inequality on the actual slices
   have hineq : ∀ ε : ℝ, 0 < ε → ∀ᶠ k in atTop, |2 * a k + s⁻¹ * b k| ≤ ε * (s⁻¹ * b k) := by
     intro ε hε
     filter_upwards [hdef ε hε] with k hk
@@ -277,14 +247,9 @@ theorem ricci_point_of_defect_O5 (Q : ActualUnscathedParabolicLimit_S13 F) (s : 
     have hD : sSup (defectSet_O5 sl.normalizedMetric (Φ.map k x)) < ε := hk
     exact scaled_defect_quad_le_O5 sl.metric (Φ.map k x) V sl.time (Q.times k) s
       (Q.slice_time k s hs) sl.positive (Q.times_pos k) hs0 ε hD.le
-  -- pass to the limit
   exact ricci_scalar_of_defect_limit_O5 a b A B s
     (mul_nonneg (inv_pos.mpr hs0).le hB0) ha hb hineq
 
-/-- **LTF01b (canonical form).** For an actual unscathed parabolic limit `Q` whose convergence at
-time `s` is canonical, the centre statement C1 (`hcenter`) and the input V1a (`hseed`: a seed of
-fixed constants at `Φ_j x` for late `j`, for every limit point `x`) give
-`Ric = -(2 s)⁻¹ g` and `sec ≡ -(4 s)⁻¹` for `Q.metric s`.  No completeness of `Q` is used. -/
 theorem ricci_of_center_O5
     (hcenter : ∀ (S : LatePointSequence_S13 F) (a v : ℝ), 0 < a → 0 < v →
       (∀ j, HasNormalizedSeed_S13 (S.slices j) (S.point j) a v) →
@@ -328,4 +293,4 @@ theorem ricci_of_center_O5
     rw [neg_div, div_eq_mul_inv, ← mul_inv, show 2 * s * 2 = 4 * s by ring]
   rwa [he] at hc
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

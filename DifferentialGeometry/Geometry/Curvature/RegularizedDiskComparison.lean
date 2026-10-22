@@ -1,8 +1,6 @@
 import DifferentialGeometry.Geometry.Curvature.DiskGauss
 import DifferentialGeometry.Geometry.Curvature.RegularizedConformalDisk
 
-
-
 noncomputable section
 
 open Set Function Bundle Manifold DifferentialGeometry Filter InnerProductSpace
@@ -29,10 +27,6 @@ theorem regularizedConformalMetric_eq_pullback_add
   unfold regularizedConformalCoefficient
   rw [heq]
   ring
-
-
-
-
 
 theorem regularizedDisk_curvatureDensity_le_sectional
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {U : ℂ → M} {s : Set ℂ}

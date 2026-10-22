@@ -3,7 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborho
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.AncientExtension.Existence
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalBackwardSlabConstruction
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.BlowupConvergence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.RemotePointTriangle
+import DifferentialGeometry.Geometry.Comparison.Toponogov.RemoteTriangle
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ClosedOpenPropagation
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ModelCurvaturePropagation
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalLimitConstruction
@@ -20,11 +20,11 @@ set_option autoImplicit false
 noncomputable section
 open scoped Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped _root_.DifferentialGeometry.Manifold ContDiff ENNReal
 
 universe u
@@ -39,10 +39,6 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
   {D : RealTimeInterval}
-
-
-
-
 
 theorem good_point_derivatives {kappa : ℝ} (hkappa : 0 < kappa) :
     ∃ epsStar C : ℝ, 0 < epsStar ∧ 0 < C ∧
@@ -75,7 +71,6 @@ theorem local_propagation {kappa : ℝ} (hkappa : 0 < kappa) :
                     C * (L + (Phi (4 * X.scale i * L) + Phi 0) / X.scale i) := by
   exact canonical_neighborhood_local_propagation hkappa
 
-
 theorem first_backward_slab {kappa sigma : ℝ} {Phi : ℝ → ℝ}
     (hkappa : 0 < kappa) (hsigma : 0 < sigma) (hPhi : AdmissiblePinchingFunction Phi) :
     ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
@@ -85,7 +80,6 @@ theorem first_backward_slab {kappa sigma : ℝ} {Phi : ℝ → ℝ}
   exact exists_backward_extension_of_model_curvature_bound
     (KappaSolutions.ancientKappa_modelCurvatureBoundNearBase
       (I := I3) (by simp [ThreeSpace]) hkappa) hsigma hPhi
-
 
 theorem uniform_moving_slice_propagation {kappa sigma : ℝ} {Phi : ℝ → ℝ}
     (hkappa : 0 < kappa) (hsigma : 0 < sigma) (hPhi : AdmissiblePinchingFunction Phi) :
@@ -129,8 +123,6 @@ theorem far_point_separating_neck {kappa sigma : ℝ} {Phi : ℝ → ℝ}
   exact hmain (heps.trans (min_le_left eps0 (min kappa (min sigma (Phi 0)))))
     X L J B hnoncompact D hD hdist p
 
-
-
 theorem ancient_extension_of_frontier {kappa sigma : ℝ} {Phi : ℝ → ℝ}
     (h : ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
       ∀ (X : NormalizedSequence.{u} eps kappa sigma Phi) (L : TerminalLimit X)
@@ -146,5 +138,4 @@ theorem ancient_extension_of_frontier {kappa sigma : ℝ} {Phi : ℝ → ℝ}
   exact ⟨epsStar, hpos, fun eps heps hle X L delta hd B =>
     ancientExtension_of_halfLine B (hI eps heps hle X L delta hd B)⟩
 
-
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

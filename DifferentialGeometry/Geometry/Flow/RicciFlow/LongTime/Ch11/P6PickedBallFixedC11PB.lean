@@ -1,28 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6PickedBallC11PB
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6KSWFixedWindowC11KS2
 
-/-!
-# picked-ball 合同 × 固定窗 K-SW（O-CH11-PICKBALL G3，后缀 `_C11PB`）
-
-KSW2 已交 `shortSLT_C11KS2 : 0 < θ → ShortSLT_C11KS θ` 与
-`ksw_C11KS2 : 0 < θ₀ → θ₀ ≤ 1/2 → KSW_C11KS θ₀`
-（PROVED，root #66）。本文件把 G2 consumer 的 ShortSLT / K-SW binder 用它们付清，并把 SHALLOW T1 接线
-`shallowSliceRC_of_ksw_short_C11KS` 的 U 侧前提 `hUVC`（每个合格 `w` 的 witness / 梯度 / κ 三元）换成
-picked-ball 合同：
-* `RetainedCoreHistory.capWindowPoint_or_scalar_bound_of_pickedBall_fixed_C11PB`：`0 < θ ≤ β` ⇒
-  合同（`PickedBallWitnessGrad β Rad′ q` ∧ `PickedBallKappa β Rad′ ρ`）+ 全局数据 ⇒ CWP(θ) ∨ `R ≤ Q q`
-  （无 ShortSLT binder）；
-* `ksw_pickedBall_fixed_C11PB`：`0 < θ₀ ≤ 1/2`、`θ₀ ≤ β` ⇒ K-SW 二分（`hU` 换合同族；无 K-SW binder）；
-* `ObservedHistory.shallowSliceRC_of_pickedBall_C11PB`：SHALLOW T1（`ShallowSliceRC_C11SH`）⇐
-  `ksw_C11KS2` + KSW consumer 的其余前提逐字 + **selection `HgoodCg_C11SH Cg`**（witness 半：空间余量
-  `Rad ≤ L/2`、时间域 `σ + σ₁/R ≥ max(aSeed, σ − L²/R)` 均 eventually，`pickedBallWitness_of_hgood_C11PB`）
-  + 两族 binder：`hgradPB`（`PickedBallGrad_C11PB θ₀ Rad (Cg·R_n)`）与
-  `hκPB`（`PickedBallKappa_C11PB θ₀ Rad ρV`），
-  量词前缀与 `hUVC` 逐字（`∀ Rad σ₁ σ₂ φ Dw Dd T Kc`、traced 前件、`∀ᶠ n in map φ atTop`、合格 `w` 条件）。
-状态：PROVISIONAL（binder = hgrad / hκ 两族；hpick 不进 T1 输入面）。非循环：只 import G1–G2 与 KSW2 G4
-（→ KSW consumer、SHALLOW 骨架）；不经 hscalU / hclosG / hclosC / hUVC 生产者 / CanonicalLateCore / hspine。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -30,17 +8,15 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
-/-- **ShortSLT 输入面 ⇐ 合同（固定窗，`_C11PB`，binder 已付）**：
-`capWindowPoint_or_scalar_bound_of_pickedBall_C11PB` 的 `hS` 由 `shortSLT_C11KS2 hθ`（KSW2 G3）付清。 -/
 theorem RetainedCoreHistory.capWindowPoint_or_scalar_bound_of_pickedBall_fixed_C11PB
     {θ β : ℝ} (hθ : 0 < θ) (hθβ : θ ≤ β)
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) (κ C1 C2 : ℝ) (hκ : 0 < κ) (Ctime Cgrad : ℝ≥0)
@@ -80,8 +56,6 @@ theorem RetainedCoreHistory.capWindowPoint_or_scalar_bound_of_pickedBall_fixed_C
   RetainedCoreHistory.capWindowPoint_or_scalar_bound_of_pickedBall_C11PB (shortSLT_C11KS2 hθ) hθβ
     hεle κ C1 C2 hκ Ctime Cgrad hphi A hA Cq
 
-/-- **K-SW 二分 ⇐ 合同（固定窗，`_C11PB`，binder 已付）**：`ksw_of_pickedBall_C11PB` 的 `hK` 由
-`ksw_C11KS2 hθ₀ hθ₀2`（KSW2 G4）付清。 -/
 theorem ksw_pickedBall_fixed_C11PB {θ₀ β : ℝ} (hθ₀ : 0 < θ₀) (hθ₀2 : θ₀ ≤ 1 / 2) (hθβ : θ₀ ≤ β) :
   ∀ {ε : ℝ}, ε ≤ coneAccuracy → ∀ (κ C1 C2 : ℝ), 0 < κ → ∀ (Ctime Cgrad : ℝ≥0) (Cg : ℝ),
     0 < Cg → ∀ {phi : ℝ → ℝ}, Perelman.AdmissiblePinchingFunction phi → ∀ {η₃ Lc : ℝ},
@@ -149,11 +123,6 @@ theorem ksw_pickedBall_fixed_C11PB {θ₀ β : ℝ} (hθ₀ : 0 < θ₀) (hθ₀
                 (StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < η₃) :=
   ksw_of_pickedBall_C11PB hθβ (ksw_C11KS2 hθ₀ hθ₀2)
 
-/-- **SHALLOW T1 ⇐ picked-ball 合同（`_C11PB`，PROVISIONAL：binder `hgradPB` / `hκPB`）**：
-`shallowSliceRC_of_ksw_short_C11KS` 的副本，`hK := ksw_C11KS2 hθ₀ hθ₀2`（PROVED），`Kh := (K n).toHistory`，
-U 侧前提 `hUVC` 换成：witness 半 ⇐ `hgood`（`pickedBallWitness_of_hgood_C11PB`；空间余量 `Rad ≤ L/2`、
-`aSeed ≤ v`（`hwin (−σ₁)`）、`σ − L²/R ≤ v`（`L ≥ max 1 (−σ₁)`）均由 `L → ∞` eventually 给出；`Rad < 0` 时球空），
-梯度半 ⇐ `hgradPB`，κ ⇐ `hκPB`（量词前缀与 `hUVC` 逐字）。 -/
 theorem ObservedHistory.shallowSliceRC_of_pickedBall_C11PB
     {θ₀ : ℝ} (hθ₀ : 0 < θ₀) (hθ₀2 : θ₀ ≤ 1 / 2)
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
@@ -311,4 +280,4 @@ theorem ObservedHistory.shallowSliceRC_of_pickedBall_C11PB
     rw [ENNReal.ofReal_zero] at hx'
     exact ENNReal.not_lt_zero hx'
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

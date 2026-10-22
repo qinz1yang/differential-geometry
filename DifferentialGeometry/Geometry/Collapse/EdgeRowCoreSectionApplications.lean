@@ -1,13 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.EdgeRowCoreSectionThreshold
 
-/-!
-# Consumer: the CGP03 section over `[-23Δ/4, 23Δ/4]`
-
-`edgeSourceSlab_core_section_Icc_threshold`: CGP03's edge-case section (blueprint 207B B:4029–4053)
-over the closed interval `[-23Δ/4, 23Δ/4]`, the restriction of the EGP05 section of
-`edgeSourceSlab_core_section_threshold` (`23/4 < 17/2`), same threshold.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -26,7 +18,7 @@ open DifferentialGeometry.Geometry.Riemannian.Geodesic
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Integral.Measure
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
@@ -40,7 +32,6 @@ local instance nezero_finrank_euclidean_three_secapp_LFR28ROW2 :
     NeZero (Module.finrank ℝ E3) :=
   ⟨by rw [finrank_euclideanSpace_fin]; decide⟩
 
-/-- **Concrete consumer (CGP03).** -/
 theorem edgeSourceSlab_core_section_Icc_threshold {Δ σ ε μ τ : ℝ} {Λ : ℝ≥0} (hΔ : 1 ≤ Δ)
     (hσ : 0 < σ) (hσ1 : σ ≤ 1 / 10 ^ 10) (hε : 0 ≤ ε) (hε1 : ε ≤ 1 / 10 ^ 8) (hμ : 0 < μ)
     (hμ1 : μ ≤ 1 / 10 ^ 8) (hτ : 0 < τ) (hτ1 : τ ≤ 1 / 10 ^ 30)

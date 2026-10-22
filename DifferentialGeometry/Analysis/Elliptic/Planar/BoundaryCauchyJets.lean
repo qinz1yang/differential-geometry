@@ -39,10 +39,6 @@ private theorem fderiv_fderiv_tangent_eq_zero
   simpa only [ContinuousLinearMap.comp_apply, Complex.ofRealCLM_apply,
     Complex.ofReal_one, zero_apply] using hh
 
-/-- Vanishing scalar Cauchy data force the second derivative to vanish on a
-flat seam. The reduced elliptic equation is required only on the upper side;
-its value at the seam follows from continuity. The drift and potential remain
-in that equation throughout. -/
 theorem fderiv_fderiv_eq_zero_on_flat_seam
     {U : Set ℂ} (hU : IsOpen U) {v : ℂ → ℝ} {B : ℂ → ℂ} {q : ℂ → ℝ}
     (hv : ContDiffOn ℝ ∞ v U) (hB : ContinuousOn B U) (hq : ContinuousOn q U)
@@ -121,10 +117,6 @@ private theorem fderiv_planarGradientSection_eq_zero_of_secondJet_zero
         fderiv_clm_apply, hd, hdd0]
   · simp [ContinuousLinearMap.comp_apply, hd0]
 
-/-- The actual scalar Cauchy data produce a `C¹` zero-extended augmented
-section, suitable for the bounded-coefficient and weak inverse-gauge suppliers.
-The coefficient bound is imposed only on the actual upper side. Neither the
-scalar PDE nor its smooth extension is asserted to solve the PDE below it. -/
 theorem planarGradientSection_zeroExtension_flat_seam
     {U : Set ℂ} (hU : IsOpen U) {v : ℂ → ℝ} {B : ℂ → ℂ} {q : ℂ → ℝ}
     (hv : ContDiffOn ℝ ∞ v U) (hB : ContinuousOn B U) (hq : ContinuousOn q U)
@@ -205,10 +197,6 @@ private theorem continuousOn_planarScalarOperator
     exact (hbeta i).mul (hd.clm_apply contDiffOn_const)
   exact ((hprincipal.add hdrift).add (hc.mul hw)).continuousOn
 
-/-- For the original positive-principal scalar operator, flat-seam Cauchy data
-force the full second jet to vanish. The original PDE is used only above the
-seam, and reaches the seam by continuity; positivity of its normal coefficient
-then supplies the missing normal second derivative. -/
 theorem fderiv_fderiv_eq_zero_on_flat_seam_of_planarScalarOperator
     {U : Set ℂ} (hU : IsOpen U)
     {A : ℂ → Matrix (Fin 2) (Fin 2) ℝ} {beta : ℂ → Fin 2 → ℝ} {c w : ℂ → ℝ}
@@ -263,8 +251,6 @@ theorem fderiv_fderiv_eq_zero_on_flat_seam_of_planarScalarOperator
   rw [ht, map_add, map_smul, map_smul, h1, hI]
   simp
 
-/-- The proved scalar second-jet vanishing supplies the first-jet condition for
-the literal augmented section used by zero extension. -/
 theorem planarGradientSection_firstJet_zero_of_secondJet_zero
     {w : ℂ → ℝ} {z : ℂ} (hw : ContDiffAt ℝ 2 w z)
     (hw0 : w z = 0) (hd0 : fderiv ℝ w z = 0)
@@ -364,11 +350,6 @@ private theorem fderiv_fderiv_curve_tangent_eq_zero
     (hasDerivAt_const (0 : ℝ) (0 : ℂ →L[ℝ] ℝ)).congr_of_eventuallyEq hzero
   exact hcomp.unique hconst
 
-/-- Cauchy data along a regular curved frontier force the full scalar second
-jet to vanish there. The equation is required only on the supplied side, and
-its original positive principal matrix, drift and potential are retained.
-The regular parameters describe the actual frontier; they need not be straight
-in the original graph coordinates or in any later isothermal coordinates. -/
 theorem fderiv_fderiv_eq_zero_on_regular_frontier_of_planarScalarOperator
     {U s : Set ℂ} (hU : IsOpen U) (hsU : s ⊆ U)
     {A : ℂ → Matrix (Fin 2) (Fin 2) ℝ} {beta : ℂ → Fin 2 → ℝ} {c w : ℂ → ℝ}

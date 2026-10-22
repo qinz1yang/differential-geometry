@@ -2,13 +2,6 @@ import DifferentialGeometry.Geometry.Curvature.GaussBonnetMorrey_GB
 
 set_option autoImplicit false
 
-/-!
-# G2 consumer（S-A10-GAUSS，后缀 `_GB`）
-
-用 `IsMorreyDisk.two_pi_le_integral_sectionalDensity_add_boundary_of_area_pos_GB` 的小定理：
-`−∫ sec·a ≤ −2π + ∫ k_g dℓ`（IMS09 里 `−∫(R/2 + sec)` 的 sec 部分，G3 直接用这个方向）。
--/
-
 noncomputable section
 
 open Set Function Bundle Manifold DifferentialGeometry MeasureTheory

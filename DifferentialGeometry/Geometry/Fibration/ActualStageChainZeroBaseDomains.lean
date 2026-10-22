@@ -1,34 +1,13 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainSlimPieceFaces
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEGaf07Circle
 
-/-!
-# ZSP03: `C_j = {b_k ≥ 0}` near every zero face, and the circle-stage descended differential
-
-Lane C14-ZSP35d. Blueprint `master207B.tex`, ZSP03 (B:6486–6489, 6510–6515: "Near a boundary point
-use the smooth base function `b_i = u_i/v_i − .4` … Submersion charts give exactly `C_j = {b_i ≥ 0}`
-locally"), for the circle stage `j = 1` (base `B₁ = W₁ ∩ R₁`, 2-dimensional) and the slim stage
-`j = 3` (`Bs = W₃ ∩ R₃`, G10–G13).
-
-* `Gaf02ChainE.zsp03_local_domain_ZSP35` (any stage `st`, any base set `B` covered by the image):
-  around `f_st(q)`, `q ∈ ∂Z_k`, a point `w ∈ B` lies in `C = f_st(M₁ ∩ f_st⁻¹B)` iff `b_k(w) ≥ 0`
-  (properness keeps nearby whole fibres in the defining neighbourhood of `∂Z_k`).
-* `Gaf02ChainEJA.zsp03_slim_local_domain_ZSP35`, `zsp03_circle_local_domain_ZSP35`: the two
-  instances (`C₃` of G11; `C₁ = f₁(M₁ ∩ X₁)` of G6).
-* generic `fderiv_ne_zero_of_eventuallyEq_comp_ZSP35`; circle charts `Gaf02ChainE.circleParam_ZSP35`
-  (`finalBase_circle_chart_BAS`), `circle_param_coord_ZSP35` (`ψ_i ∘ g_i = f₁` on `Y_i`);
-  `Gaf02ChainEJA.zsp03_circle_face_chart_ZSP35`: at a face point over `R₁` the descended
-  `b_k ∘ ψ_i` (two variables) vanishes with NONZERO differential at `g_i(q)`.
-
-Consumer: `zsp03_base_domains_C14Z_ZSP35`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -51,9 +30,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- **Descent of a nonzero differential through a factorization** (several variables): if
-`r = h ∘ g` near `p`, `g` is differentiable at `p`, `h` at `g p`, and `dr(p) ≠ 0`, then
-`dh(g p) ≠ 0`. -/
 theorem fderiv_ne_zero_of_eventuallyEq_comp_ZSP35 {r : M → ℝ} {g : M → F} {h : F → ℝ} {p : M}
     (hr : r =ᶠ[𝓝 p] h ∘ g) (hg : MDifferentiableAt I 𝓘(ℝ, F) g p)
     (hh : DifferentiableAt ℝ h (g p)) (hne : mfderiv I 𝓘(ℝ, ℝ) r p ≠ 0) :
@@ -83,17 +59,12 @@ namespace Gaf02ChainE
 variable {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
     εr e T V vs ζ Λz}
 
-/-- Each zero domain lies in the zero region. -/
 theorem zspDomain_subset_zeroUnion_ZSP35 (C : Gaf02ChainE P Kj Ξ Γ S eg c cw)
     (k : P.zero.finite_centres.toFinset) :
     zspDomain_ZSP35 P.toLocalChartFamily P.zero k C.E ⊆ C.zeroUnion_ZSP35 :=
   subset_iUnion (fun l : P.zero.finite_centres.toFinset =>
     zspDomain_ZSP35 P.toLocalChartFamily P.zero l C.E) k
 
-/-- **ZSP03's local domain equation** (B:6510–6515), for a stage map `f` (continuous; `b_k ∘ f`
-is ZSP02's `r_k`; the whole fibre through the face point `q ∈ ∂Z_k` lies in `∂Z_k`) and a base
-set `B` covered by `f(M)`: there is an open `N ∋ f(q)` such that a point `w ∈ N ∩ B` lies in
-`f(M₁ ∩ f⁻¹B)` exactly when `b_k(w) ≥ 0`. -/
 theorem zsp03_local_domain_ZSP35 (C : Gaf02ChainE P Kj Ξ Γ S eg c cw) (hεr : εr < 1 / 2)
     {f : X → BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)} (hf : Continuous f)
     {B : Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))}
@@ -114,7 +85,6 @@ theorem zsp03_local_domain_ZSP35 (C : Gaf02ChainE P Kj Ξ Γ S eg c cw) (hεr : 
   have hfr := (C.zsp02_domain_ZSP35 hεr k).2.2.1
   obtain ⟨-, -, -, -, -, -, O, hO, hFO, hOprop, -⟩ := C.zsp02_domain_ZSP35 hεr k
   have hR := (P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius_pos
-  -- the defining neighbourhood of the face, away from the other zero domains
   obtain ⟨Vn, hVn⟩ : ∃ Vn : Set X, Vn = O ∩ ⋂ l ∈ ({k}ᶜ : Set P.zero.finite_centres.toFinset),
       (zspDomain_ZSP35 P.toLocalChartFamily P.zero l C.E)ᶜ := ⟨_, rfl⟩
   have hVo : IsOpen Vn := by
@@ -134,7 +104,6 @@ theorem zsp03_local_domain_ZSP35 (C : Gaf02ChainE P Kj Ξ Γ S eg c cw) (hεr : 
   have hfibw : ∀ y, f y = w → y ∈ Vn := fun y hy => by
     by_contra hyV
     exact hwN ⟨y, hyV, hy⟩
-  -- the open set `{r_k < 0} ∩ O` lies in `Z_k`
   have hrc : ContinuousOn (fun z => ((C.E z (.inr (.inr (.inr (.inl k))))).fst : ℝ²) 0 /
       (C.E z (.inr (.inr (.inr (.inl k))))).snd - 2 / 5) O := fun z hz =>
     ((hOprop z hz).2.1.continuousAt).continuousWithinAt
@@ -170,7 +139,6 @@ theorem zsp03_local_domain_ZSP35 (C : Gaf02ChainE P Kj Ξ Γ S eg c cw) (hεr : 
     have hyZ := ((hOprop y hyV.1).2.2).mp hl
     have hr0 : ((C.E y (.inr (.inr (.inr (.inl k))))).fst : ℝ²) 0 /
         (C.E y (.inr (.inr (.inr (.inl k))))).snd - 2 / 5 = 0 := le_antisymm hyZ hry
-    -- then `y` is a face point, not an interior point of `Z`
     have hv := (hOprop y hyV.1).1
     have hv0 : 0 < (C.E y (.inr (.inr (.inr (.inl k))))).snd := by nlinarith
     have hyF : y ∈ zspFace_ZSP35 P.toLocalChartFamily P.zero k C.E := by
@@ -179,14 +147,11 @@ theorem zsp03_local_domain_ZSP35 (C : Gaf02ChainE P Kj Ξ Γ S eg c cw) (hεr : 
       exact hr0
     exact hfrk k (hfr ▸ hyF) hyi
 
-/-- The chart `ψ_i` of `W₁` (`finalBase_circle_chart_BAS`, chosen). -/
 def circleParam_ZSP35 (C : Gaf02ChainE P Kj Ξ Γ S eg c cw)
     (i : P.toLocalChartFamily.circle.finite_centres.toFinset) :
     ℝ² → BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) :=
   Classical.choose (C.toChain.finalBase_circle_chart_BAS C.rough i)
 
-/-- On `Y_i` (`B(c_i, 200ρ_i)`, `‖η_i‖ < 5`), `g_i = R_i⁻¹u_i(π₁E)` lies in `B(0, 5.5)` and
-`ψ_i ∘ g_i = π₁E`. -/
 theorem circle_param_coord_ZSP35 (C : Gaf02ChainE P Kj Ξ Γ S eg c cw)
     (i : P.toLocalChartFamily.circle.finite_centres.toFinset) {y : X}
     (hy : y ∈ gaf07CircleY_GAFC P.toLocalChartPackets i) :
@@ -214,7 +179,6 @@ namespace Gaf02ChainEJA
 variable {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
     εr e T V vs ζ Λz} {cadj : ℝ}
 
-/-- **ZSP03, slim stage: `C₃ = {b_k ≥ 0}` near every zero face** (B:6510–6515). -/
 theorem zsp03_slim_local_domain_ZSP35 (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj)
     (hεr : εr < 1 / 2) (k : P.zero.finite_centres.toFinset) {q : X}
     (hq : q ∈ frontier (zspDomain_ZSP35 P.toLocalChartFamily P.zero k C.E)) :
@@ -226,8 +190,6 @@ theorem zsp03_slim_local_domain_ZSP35 (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw ca
     (fun _ hy => C.toGaf02ChainE.zsp03_whole_fibre_ZSP35 hεr 2 k hq hy)
     (C.baseFun_slimMap_ZSP35 k)
 
-/-- **ZSP03, circle stage: `C₁ = {b_k ≥ 0}` near every zero face** (B:6510–6515), with
-`B₁ = W₁ ∩ R₁` and `C₁ = π₁E(M₁ ∩ X₁)` (G6's `C₁`). -/
 theorem zsp03_circle_local_domain_ZSP35 (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj)
     (hεr : εr < 1 / 2) (k : P.zero.finite_centres.toFinset) {q : X}
     (hq : q ∈ frontier (zspDomain_ZSP35 P.toLocalChartFamily P.zero k C.E)) :
@@ -247,10 +209,6 @@ theorem zsp03_circle_local_domain_ZSP35 (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw 
     (fun _ hy => C.toGaf02ChainE.zsp03_whole_fibre_ZSP35 hεr 0 k hq hy)
     (C.toChain.zero_base_function_ZSP35 0 k).1
 
-/-- **ZSP03, circle stage: the boundary equation descends with nonzero differential on `B₁`**
-(B:6510–6515): at a face point `q ∈ ∂Z_k` with `π₁E(q)` in the ratio set `R₁` there is a circle
-chart `i` with `q ∈ Y_i`, `ψ_i ∘ g_i = π₁E` on `Y_i`, and the two-variable function `b_k ∘ ψ_i`
-vanishes at `g_i(q)` with NONZERO differential there. -/
 theorem zsp03_circle_face_chart_ZSP35 (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj)
     (hεr : εr < 1 / 2) (k : P.zero.finite_centres.toFinset) {q : X}
     (hqF : q ∈ zspFace_ZSP35 P.toLocalChartFamily P.zero k C.E)
@@ -326,9 +284,6 @@ theorem zsp03_circle_face_chart_ZSP35 (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw ca
 
 end Gaf02ChainEJA
 
-/-- **Consumer: ZSP03's base domains on the final family** (chain with (JA) on the `C14`
-projection): near every zero-face point, `C₃ = {b_k ≥ 0}` in `Bs` and `C₁ = {b_k ≥ 0}` in
-`B₁ = W₁ ∩ R₁`; over `R₁`, the descended `b_k` has nonzero differential in a circle chart. -/
 theorem zsp03_base_domains_C14Z_ZSP35 {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3} {cadj : ℝ}
     {P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM}

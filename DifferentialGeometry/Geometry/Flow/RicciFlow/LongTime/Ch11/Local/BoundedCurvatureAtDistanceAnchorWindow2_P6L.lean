@@ -1,14 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BoundedCurvatureAtDistanceAnchor_P6L
 
-/-!
-# `hbcad` ⇐ **窗口**切片二分（O-CH11-P6ANCH G2v，后缀 `_P6L`）
-
-G2 `hbcad_of_slice_dichotomy_P6L` 的切片前提 `hslice` 按固定时间偏移 `σ'`（切片 `v = σ n + σ'/R n`）量化；
-本文件把它换成**窗口一致**形 `hsliceW`（`∀ T > 0`，窗口 `[σ n − T/R n, σ n]` 内每个切片 `v`），与 G2w
-（P6GEO `hscal` 的窗口切片二分）同一量化方式——窗口 BCAD 一份前提同时喂 `hbcad` 与 `hscal`（中心曲率
-条件：`hbcad` 自带 `R(tr₁) ≤ A·R_n`；`hscal` 由 G2c traced region 给）。证明：`σ' < 0` 时取 `T := −σ'`。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -16,14 +7,12 @@ noncomputable section
 open Set Function Filter
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 
 universe u
 
-/-- **`_P6L`（窗口版 `hbcad`）**：窗口一致的切片二分 `hsliceW` ⇒ K 层双 trace BCAD（G5c / P6ClosureP6D2
-逐字形）。 -/
 theorem ObservedHistory.hbcad_of_window_slice_dichotomy_P6L :
     ∃ η₃ Cup Lc : ℝ, 0 < η₃ ∧ 0 < Cup ∧ 0 < Lc ∧
     ∀ (Kh : ℕ → ObservedHistory.{u}) (σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
@@ -92,4 +81,4 @@ theorem ObservedHistory.hbcad_of_window_slice_dichotomy_P6L :
   rw [hv, neg_div]
   linarith
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

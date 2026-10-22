@@ -1,7 +1,5 @@
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskMetricCoefficient
 
-
-
 noncomputable section
 
 open Set Function Bundle Manifold DifferentialGeometry InnerProductSpace
@@ -12,12 +10,9 @@ namespace DifferentialGeometry.Geometry
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-
-
 def diskMapInwardConormal (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (U : ℂ → M) (z : ℂ) : TangentSpace 𝓘(ℝ, E) (U z) :=
   -(Real.sqrt (diskMapConformalCoefficient g U z))⁻¹ • diskMapPartial U z z
-
 
 theorem DiskMapConformalAt.boundary_arclengthDensity
     {g : SmoothRiemannianMetric 𝓘(ℝ, E) M} {U : ℂ → M} {z : ℂ}
@@ -28,12 +23,10 @@ theorem DiskMapConformalAt.boundary_arclengthDensity
   rw [hc.inner_partials, real_inner_self_eq_norm_sq, norm_mul, Complex.norm_I, hz]
   simp
 
-
 theorem diskMapInwardConormal_eq_zero
     {g : SmoothRiemannianMetric 𝓘(ℝ, E) M} {U : ℂ → M} {z : ℂ}
     (hz : diskMapConformalCoefficient g U z = 0) : diskMapInwardConormal g U z = 0 := by
   simp [diskMapInwardConormal, hz]
-
 
 theorem DiskMapConformalAt.inwardConormal_unit
     {g : SmoothRiemannianMetric 𝓘(ℝ, E) M} {U : ℂ → M} {z : ℂ}
@@ -48,8 +41,6 @@ theorem DiskMapConformalAt.inwardConormal_unit
   field_simp [hn, hs]
   exact hs.symm
 
-
-
 theorem DiskMapConformalAt.inwardConormal_orthogonal
     {g : SmoothRiemannianMetric 𝓘(ℝ, E) M} {U : ℂ → M} {z : ℂ}
     (hc : DiskMapConformalAt g U z) :
@@ -60,9 +51,6 @@ theorem DiskMapConformalAt.inwardConormal_orthogonal
     simp [Complex.inner, Complex.mul_re, Complex.mul_im, mul_comm]
   rw [horth]
   ring
-
-
-
 
 theorem DiskMapConformalAt.inwardConormal_flux
     {g : SmoothRiemannianMetric 𝓘(ℝ, E) M} {U : ℂ → M} {z : ℂ}

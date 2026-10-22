@@ -1,11 +1,6 @@
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryOriginalLinearJacobi
 import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Gram
 
-/-!
-Original angular metric density agrees with the constructed interior linear Jacobi density.
-Both the family and its common interval are derived from actual original geodesic inputs.
--/
-
 set_option autoImplicit false
 
 noncomputable section

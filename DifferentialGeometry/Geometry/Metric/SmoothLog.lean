@@ -1,8 +1,6 @@
 import DifferentialGeometry.Geometry.Metric.MinimizingLog
 import DifferentialGeometry.Topology.Compactness.DiagonalNeighborhood
 
-
-
 noncomputable section
 
 open Bundle Manifold Set Filter DifferentialGeometry
@@ -23,8 +21,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 variable [RiemannianBundle (TangentSpace I : M → Type _)]
   [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (TangentSpace I : M → Type _)]
-
-
 
 theorem exists_smooth_minimizingDiagLog_neighborhood (g : SmoothRiemannianMetric I M)
     (hg : IsMetricNorm (I := I) (M := M) g) :
@@ -50,8 +46,6 @@ theorem exists_smooth_minimizingDiagLog_neighborhood (g : SmoothRiemannianMetric
   intro y hy
   obtain ⟨p, hyp⟩ := mem_iUnion.mp hy
   exact ((hsV p y hyp).contMDiffAt ((hV p).mem_nhds hyp)).contMDiffWithinAt
-
-
 
 theorem exists_uniform_smooth_minimizingDiagLog (g : SmoothRiemannianMetric I M)
     (hg : IsMetricNorm (I := I) (M := M) g) :

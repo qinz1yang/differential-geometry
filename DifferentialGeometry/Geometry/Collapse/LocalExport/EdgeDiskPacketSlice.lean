@@ -4,29 +4,6 @@ import DifferentialGeometry.Topology.Manifold.SubmersionFiber
 import DifferentialGeometry.Topology.Ehresmann.SideBoundaryInterval
 import DifferentialGeometry.Topology.Manifold.RegularLevel.RegularSublevelBoundaryRegular
 
-/-!
-# The slice of an edge disk packet: the fibre's chart across the rim and its two-sided collar
-
-Lane POLAR-2 (row-side input of the both-sides polar collar, lane POLAR-1). For an edge disk packet
-`P` (LC84, `EdgeDiskPacket`; slab re-charted on `ℝ × ℝ²`, fibre `{η_p = 0, H ≤ 4Δ}` with its
-regular-sublevel structure and disk model `P.diskModel`):
-
-* `EdgeDiskPacket.slabRegular`: the open part of the slab where `η_p` is a submersion (it contains
-  the fibre by `regular_fibre`); `EdgeDiskPacket.Slice`: the level `{η_p = 0}` inside it, a
-  boundaryless surface (`EdgeDiskPacket.sliceChartedSpace`, model `ℝ²`, the regular-level charts
-  `submersionFiberChartedSpace`); `EdgeDiskPacket.fibreToSlice`: the inclusion of the fibre, a
-  smooth injective immersion;
-* `EdgeDiskPacket.exists_sliceChart`: the chart `j` of the slice on a neighbourhood of the closed
-  unit disk with `j = P.diskModel` on the disk (the disk model extended across the rim,
-  `exists_partialDiffeomorph_extend_diskModel`);
-* `EdgeDiskPacket.exists_polarCollar_twoSided`: POLAR-1's both-sides polar collar on it, for the raw
-  height `H`: a re-modelled disk model `D` (equal to `P.diskModel` on the rim and on
-  `‖z‖ ≤ 1 - η`) and a collar `C` of the slice on the annulus `{|‖z‖ - 1| < δ}` with
-  `H (C z) = 4Δ + κ (‖z‖ - 1)` on BOTH sides of the rim, `C = P.diskModel` on the rim circle and
-  `D = C` on the inner side (`exists_diskModel_polar_twoSided_of_immersion`; `dH ≠ 0` on the rim
-  from `regularSublevel_mfderiv_ne_zero`). The re-modelled packet is `{P with diskModel := D}`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -45,7 +22,7 @@ open DifferentialGeometry.Geometry.Riemannian.Geodesic
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Integral.Measure
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
@@ -64,7 +41,6 @@ variable {M : Type*} [mM : MetricSpace M] [ChartedSpace E3 M] [IsManifold 𝓘(�
   {g : SmoothRiemannianMetric 𝓘(ℝ, E3) M} {hEnorm : IsMetricNorm g}
   {Δ σ μ b γ β : ℝ} {A : Set M} {ρ F : M → ℝ}
 
-/-- The open part of the slab where the edge coordinate `η_p` is a submersion. -/
 def EdgeDiskPacket.slabRegular (P : EdgeDiskPacket g hEnorm Δ σ μ b γ β A ρ F) :
     TopologicalSpace.Opens P.slabOpen :=
   letI := chartedSpaceTransHomeomorph (M := P.slabOpen) euclideanThreeProdHomeomorph
@@ -72,12 +48,9 @@ def EdgeDiskPacket.slabRegular (P : EdgeDiskPacket g hEnorm Δ σ μ b γ β A �
   ⟨{y | Surjective (mfderiv (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, ℝ) (fun y : P.slabOpen => P.coord y) y)},
     Ehresmann.isOpen_setOf_surjective_mfderiv P.contMDiff_coord_slab⟩
 
-/-- The regular slice `{η_p = 0}` of the slab (inside `slabRegular`). -/
 abbrev EdgeDiskPacket.Slice (P : EdgeDiskPacket g hEnorm Δ σ μ b γ β A ρ F) : Type _ :=
   {y : P.slabRegular // P.coord ((y : P.slabOpen) : M) = 0}
 
-/-- On `slabRegular`, `η_p` is a submersion with complement `ℝ²` at every point of its zero
-level. -/
 theorem EdgeDiskPacket.isSubmersionAt_coord_slabRegular
     (P : EdgeDiskPacket g hEnorm Δ σ μ b γ β A ρ F) :
     letI := chartedSpaceTransHomeomorph (M := P.slabOpen) euclideanThreeProdHomeomorph
@@ -102,7 +75,6 @@ theorem EdgeDiskPacket.isSubmersionAt_coord_slabRegular
   exact (Topology.Manifold.isSubmersionAtOfComplement_of_surjective_mfderiv _ hf x hs).trans_F
     (ContinuousLinearEquiv.ofFinrankEq hdim)
 
-/-- The charted space (over `ℝ²`) of the regular slice: the regular-level charts of `η_p`. -/
 @[reducible]
 def EdgeDiskPacket.sliceChartedSpace (P : EdgeDiskPacket g hEnorm Δ σ μ b γ β A ρ F) :
     ChartedSpace E2 P.Slice :=
@@ -110,7 +82,6 @@ def EdgeDiskPacket.sliceChartedSpace (P : EdgeDiskPacket g hEnorm Δ σ μ b γ 
   letI : IsManifold (𝓘(ℝ, ℝ).prod (𝓡 2)) ∞ P.slabOpen := edgeSource_isManifold
   Topology.Manifold.submersionFiberChartedSpace _ 0 P.isSubmersionAt_coord_slabRegular
 
-/-- The regular slice is a smooth surface. -/
 theorem EdgeDiskPacket.slice_isManifold (P : EdgeDiskPacket g hEnorm Δ σ μ b γ β A ρ F) :
     letI := P.sliceChartedSpace
     IsManifold (𝓡 2) ∞ P.Slice := by
@@ -118,7 +89,6 @@ theorem EdgeDiskPacket.slice_isManifold (P : EdgeDiskPacket g hEnorm Δ σ μ b 
   have _ : IsManifold (𝓘(ℝ, ℝ).prod (𝓡 2)) ∞ P.slabOpen := edgeSource_isManifold
   exact Topology.Manifold.submersionFiberIsManifold _ 0 P.isSubmersionAt_coord_slabRegular
 
-/-- The inclusion of the slice into the slab is smooth. -/
 theorem EdgeDiskPacket.contMDiff_sliceVal (P : EdgeDiskPacket g hEnorm Δ σ μ b γ β A ρ F) :
     letI := chartedSpaceTransHomeomorph (M := P.slabOpen) euclideanThreeProdHomeomorph
     letI := P.sliceChartedSpace
@@ -130,7 +100,6 @@ theorem EdgeDiskPacket.contMDiff_sliceVal (P : EdgeDiskPacket g hEnorm Δ σ μ 
   exact contMDiff_subtype_val.comp
     (Topology.Manifold.contMDiff_submersionFiberInclusion _ 0 P.isSubmersionAt_coord_slabRegular)
 
-/-- The inclusion of the fibre `{η_p = 0, H ≤ 4Δ}` into the regular slice. -/
 def EdgeDiskPacket.fibreToSlice (P : EdgeDiskPacket g hEnorm Δ σ μ b γ β A ρ F) :
     {y : P.slabOpen // P.coord y = 0 ∧ 0 ≤ 4 * Δ - edgeRowHeight Δ F ρ y} → P.Slice :=
   fun y => ⟨⟨y.1, P.regular_fibre y.1 y.2.1 y.2.2⟩, y.2.1⟩
@@ -141,7 +110,6 @@ theorem EdgeDiskPacket.injective_fibreToSlice (P : EdgeDiskPacket g hEnorm Δ σ
   apply Subtype.ext
   exact congrArg (fun s : P.Slice => ((s.1 : P.slabRegular) : P.slabOpen)) h
 
-/-- The inclusion of the fibre into the slice is smooth. -/
 theorem EdgeDiskPacket.contMDiff_fibreToSlice (P : EdgeDiskPacket g hEnorm Δ σ μ b γ β A ρ F) :
     letI := chartedSpaceTransHomeomorph (M := P.slabOpen) euclideanThreeProdHomeomorph
     letI : IsManifold (𝓘(ℝ, ℝ).prod (𝓡 2)) ∞ P.slabOpen := edgeSource_isManifold
@@ -166,7 +134,6 @@ theorem EdgeDiskPacket.contMDiff_fibreToSlice (P : EdgeDiskPacket g hEnorm Δ σ
   exact Topology.Manifold.contMDiff_submersionFiberCorestrict _ 0
     P.isSubmersionAt_coord_slabRegular gU hgU (fun z => z.2.1)
 
-/-- The inclusion of the fibre into the slice is an immersion. -/
 theorem EdgeDiskPacket.injective_mfderiv_fibreToSlice
     (P : EdgeDiskPacket g hEnorm Δ σ μ b γ β A ρ F) :
     letI := chartedSpaceTransHomeomorph (M := P.slabOpen) euclideanThreeProdHomeomorph
@@ -196,9 +163,6 @@ theorem EdgeDiskPacket.injective_mfderiv_fibreToSlice
     mfderiv (𝓡∂ (1 + 1)) (𝓘(ℝ, ℝ).prod (𝓡 2)) (pr ∘ P.fibreToSlice) y v
   rw [hcomp, ContinuousLinearMap.comp_apply, ContinuousLinearMap.comp_apply, huv]
 
-/-- **The chart of the packet fibre in the slice.** The disk model of an edge disk packet extends
-across the rim: a partial diffeomorphism `j` from a neighbourhood of the closed unit disk into the
-regular slice `{η_p = 0}` of the slab with `j = P.diskModel` on the disk. -/
 theorem EdgeDiskPacket.exists_sliceChart (P : EdgeDiskPacket g hEnorm Δ σ μ b γ β A ρ F) :
     letI := chartedSpaceTransHomeomorph (M := P.slabOpen) euclideanThreeProdHomeomorph
     letI : IsManifold (𝓘(ℝ, ℝ).prod (𝓡 2)) ∞ P.slabOpen := edgeSource_isManifold
@@ -221,11 +185,6 @@ theorem EdgeDiskPacket.exists_sliceChart (P : EdgeDiskPacket g hEnorm Δ σ μ b
   rw [hjD z]
   rfl
 
-/-- **The both-sides polar collar of the packet fibre in the slice.** For `κ > 0` and
-`0 < η < 1`: a re-modelled disk model `D` of the fibre (equal to `P.diskModel` on the rim circle and
-on `‖z‖ ≤ 1 - η`) and a partial diffeomorphism `C` from the annulus `{|‖z‖ - 1| < δ}` into the
-regular slice `{η_p = 0}` with `H (C z) = 4Δ + κ (‖z‖ - 1)` on BOTH sides of the rim,
-`C = P.diskModel` on the rim circle and `D = C` on the inner side `1 - δ < ‖z‖`. -/
 theorem EdgeDiskPacket.exists_polarCollar_twoSided (P : EdgeDiskPacket g hEnorm Δ σ μ b γ β A ρ F)
     {κ : ℝ} (hκ : 0 < κ) {η : ℝ} (hη0 : 0 < η) (hη1 : η < 1) :
     letI := chartedSpaceTransHomeomorph (M := P.slabOpen) euclideanThreeProdHomeomorph

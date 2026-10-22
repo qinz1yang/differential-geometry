@@ -1,30 +1,13 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SeedsKL82PointSelection_CX11
 
-/-!
-# CH12-O30, G1a: space–time point picking for claim (C) of KL82.1
-
-Source: corrected w-dependent local variant of KL 82.1 / Perelman II.6.5 (the point picking of
-KL (45.5)–(45.6) with the age cutoff); not a verbatim transcription.  The reference PDFs named in
-AGENTS.md are not on this machine; locators follow the CX11 report and the DELIVERIES records.
-
-`kl82_select_O30` is purely order-theoretic: `P` stands for space–time points `(v, y)`,
-`T` for those with `a < v ≤ top` and `y ∈ B_v(X(v), r)`, `T₀ ⊆ T` for those in a smaller ball
-(margin `m`), `R` for scalar curvature and `d` for `d_v(X(v), y)`.  From one point of `T₀`
-violating `R ≤ Cκ + B/(v − a)` it selects a violating point `x` of `T` whose weighted curvature
-`R x (r − d x)²` is at least half of every other violating point's, and such that on the
-backward age window `[time x − B/(2 R x), ·]` of the radial buffer every point of `T`
-(violating or not) has `R ≤ 4 R x`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-/-- **Space–time point picking for claim (C)** (KL (45.5)–(45.6) with the age cutoff). -/
 theorem kl82_select_O30 {P : Type*} (T T₀ : Set P) (time R d : P → ℝ) {a κ C B r m : ℝ}
     (hκ : 0 < κ) (hC : 0 < C) (hB : 0 < B) (hm : 0 < m) (hT₀ : T₀ ⊆ T)
     (hT : ∀ p ∈ T, a < time p ∧ 0 ≤ d p ∧ d p < r)
@@ -55,7 +38,6 @@ theorem kl82_select_O30 {P : Type*} (T T₀ : Set P) (time R d : P → ℝ) {a �
     have hmr : m ^ 2 ≤ (r - d p₀) ^ 2 :=
       pow_le_pow_left₀ hm.le (by linarith [hT₀m p₀ hp₀]) 2
     exact mul_le_mul hRC hmr (sq_nonneg _) (by linarith [mul_pos hC hκ])
-  -- the selection, re-run to also export the score bound
   let score : P → ℝ := fun p => R p * (r - d p) ^ 2
   obtain ⟨K, hK⟩ := hQ
   have hne : S.Nonempty := ⟨p₀, ⟨hT₀ hp₀, hbad₀⟩⟩
@@ -84,7 +66,7 @@ theorem kl82_select_O30 {P : Type*} (T T₀ : Set P) (time R d : P → ℝ) {a �
     fun p hp hpbad => hscoreBound p ⟨hp, hpbad⟩, ?_⟩
   intro p hp hwin hdp
   by_cases hpS : C * κ + B / (time p - a) < R p
-  · -- a violating point: the score bound and the radial buffer
+  ·
     have hyg := hgeom p ⟨hp, hpS⟩
     have hbuffer : 3 * (r - d x) / 4 ≤ r - d p := by linarith
     have hbuffer2 : 9 * (r - d x) ^ 2 / 16 ≤ (r - d p) ^ 2 := by
@@ -98,7 +80,7 @@ theorem kl82_select_O30 {P : Type*} (T T₀ : Set P) (time R d : P → ℝ) {a �
     have hlarge : 4 * R x < R p := lt_of_not_ge hn
     have hprod := mul_pos (sub_pos.mpr hlarge) hsquare
     nlinarith
-  · -- a non-violating point: the age cutoff
+  ·
     have hpR : R p ≤ C * κ + B / (time p - a) := le_of_not_gt hpS
     have htp : a < time p := (hT p hp).1
     have hage : B ≤ R x * (time x - a) := by
@@ -114,4 +96,4 @@ theorem kl82_select_O30 {P : Type*} (T T₀ : Set P) (time R d : P → ℝ) {a �
       linarith
     linarith
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

@@ -5,7 +5,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open scoped BigOperators
 
@@ -1425,4 +1425,4 @@ theorem hamiltonBlock_coefficient_bounds
       dsimp [B]
       nlinarith [hA0, mul_nonneg hN hA1, mul_nonneg hS hC0, hD0])
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

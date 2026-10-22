@@ -3,7 +3,7 @@ import DifferentialGeometry.Bundle.TangentSpace
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Set Filter MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
@@ -76,4 +76,4 @@ theorem lVelocity_comp_affine_time
     change (0 : E) = q⁻¹ • (0 : E)
     simp
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

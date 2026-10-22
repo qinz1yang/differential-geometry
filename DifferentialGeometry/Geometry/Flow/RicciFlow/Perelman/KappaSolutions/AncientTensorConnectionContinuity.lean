@@ -2,11 +2,10 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Anci
 import DifferentialGeometry.Geometry.Connection.TensorNabla.Regularity.Tensor0S
 import DifferentialGeometry.Tensor.RSTensor.Coordinates.CoordinateBasis
 
-
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle _root_.Manifold Filter Set
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
@@ -24,7 +23,6 @@ private local instance ancientTensorConnectionC1 : IsManifold I 1 M :=
 
 private local instance ancientTensorConnectionC2 : IsManifold I 2 M :=
   IsManifold.of_le (n := ∞) (by decide)
-
 
 theorem solution_nabla0S_eval_continuousWithinAt
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
@@ -61,7 +59,6 @@ theorem solution_nabla0S_eval_continuousWithinAt
   · simpa only [Function.update_of_ne hji] using
       (continuousWithinAt_const : ContinuousWithinAt (fun _ : ℝ => V j x) (Iic b) t)
 
-
 theorem solution_nabla0S_continuousWithinAt
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
     {b t : ℝ} (hcarrier : D.carrier = Iic b) (hregular : D.regular = Iio b)
@@ -88,7 +85,6 @@ theorem solution_nabla0S_continuousWithinAt
   exact (solution_nabla0S_eval_continuousWithinAt S hS hcarrier hregular ht n X α x
     (fun i => basis (j i))).smul tendsto_const_nhds
 
-
 theorem solution_nabla0S_mem_at_terminal
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
     {a b : ℝ} (hab : a < b)
@@ -104,4 +100,4 @@ theorem solution_nabla0S_mem_at_terminal
   filter_upwards [Ioo_mem_nhdsLT hab] with t ht
   exact hmem t ht
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

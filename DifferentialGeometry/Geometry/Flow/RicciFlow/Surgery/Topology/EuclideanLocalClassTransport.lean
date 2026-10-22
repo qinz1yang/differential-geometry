@@ -12,7 +12,7 @@ noncomputable section
 open Bundle Manifold Set Function
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private theorem euclideanTangentChartEquiv_eq_refl (p y : ThreeSpace)
     (hy : y ∈ (trivializationAt ThreeSpace (TangentSpace ThreeModel) p).baseSet) :
@@ -172,4 +172,4 @@ theorem localClassRealizationLocallyConstant_threeSpace (o : TangentOrientationS
     localClassRealizationLocallyConstant o :=
   localClassRealizationLocallyConstant_of_localClassTransport o (localClassTransport_threeSpace o)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

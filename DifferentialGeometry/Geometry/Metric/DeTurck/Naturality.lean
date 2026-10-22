@@ -1,6 +1,7 @@
 import DifferentialGeometry.Bundle.VectorField.Pushforward
 import DifferentialGeometry.Geometry.Metric.DeTurck.ConnectionDifference.Identities
 import DifferentialGeometry.Geometry.Connection.LeviCivita.CovariantDerivative.Pointwise
+
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 noncomputable section
@@ -8,11 +9,10 @@ noncomputable section
 open Bundle Manifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Pullback
-
+namespace DifferentialGeometry.RicciFlow.Pullback
 
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.DeTurck
+open DifferentialGeometry.RicciFlow.DeTurck
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -150,6 +150,6 @@ theorem push_deTurckVF
   exact (Diffeomorph.pushforward_image (E := E) (H := H) (M := M) (I := I) Φ
     (fun z => deTurckVF (I := I) g (Diffeomorph.pullbackMetric h Φ) z) x).trans
       (deTurckVF_push (I := I) g h Φ x)
-end DifferentialGeometry.PDE.RicciFlow.Pullback
+end DifferentialGeometry.RicciFlow.Pullback
 
 end

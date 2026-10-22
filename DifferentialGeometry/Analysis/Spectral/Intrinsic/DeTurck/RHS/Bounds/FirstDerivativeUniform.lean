@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Metric.Coordinates.InverseGramPerturbation
 import DifferentialGeometry.Geometry.Metric.Coordinates.JetDifference
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.RHS.FirstDerivativeLipschitz
+
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 
@@ -9,7 +10,7 @@ namespace DifferentialGeometry.Analysis.Spectral
 open scoped ContDiff Manifold Topology BigOperators
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.PDE.DeTurck.DeTurckLinearization
+open DifferentialGeometry.RicciFlow.DeTurck.DeTurckLinearization
 open DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients
 
 private theorem chartRHSD_pou_lip_abs_sub

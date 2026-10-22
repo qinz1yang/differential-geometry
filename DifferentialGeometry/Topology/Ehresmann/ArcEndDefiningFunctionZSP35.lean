@@ -2,27 +2,6 @@ import DifferentialGeometry.Topology.Ehresmann.SurfaceIntervalProductEFE
 import DifferentialGeometry.Topology.Manifold.LocalExtrema
 import DifferentialGeometry.Topology.Order.LocalExtrema
 
-/-!
-# The end of a base arc: a regular defining function on the whole tube over a neighbourhood
-
-Lane S-ZSP04, group G20 (ZSP05 smooth faces; draft 74 `SlimPiecesV2.endFn / endNear / endFn_level /
-endFn_eq`). Blueprint `master207B.tex`, ZSP04 / ZSP05 (B:6531–6640): at a free end of the base `D₃`
-the slim piece "cuts off one side" along a whole regular fibre with a product collar.
-
-* `exists_arc_end_chart_ZSP35` (base kernel): for an injective continuous arc `γ : [0, 1] → T`
-  whose germ at `γ 0` is all of `T` (isolation) in a graph-atlas base, the chart coordinate `κ_i`
-  of a chart through `γ 0` is strictly monotone along `γ` near `0` (injective continuous), so near
-  `γ 0` the set `T` is a ONE-SIDED coordinate interval of the base: `ψ_i(b) ∈ T ↔ 0 ≤ σ (b − a₀)`
-  (`σ = ±1`), on an open set `V` with `V ∩ Bs = ψ_i((a₀ − ε, a₀ + ε))` that misses a prescribed
-  closed set `E'` (the other ends). No derivative is used.
-* `exists_end_defining_function_ZSP35` (kernel over a `ProperSmoothSurfaceSubmersion_EFE`): with
-  `U = f⁻¹(V ∩ Bs)` and `h = σ (a₀ − κ_i ∘ f)`: `U` is open and contains the whole fibre `f⁻¹(γ 0)`,
-  `h` is smooth on `U` with onto differential at EVERY point of `U`, `{h = 0} ∩ U = f⁻¹(γ 0)` (the
-  whole fibre), and `f⁻¹(T) ∩ U = {h ≤ 0} ∩ U`.
-* `mem_closure_pos_of_mfderiv_ne_zero_ZSP35`: a regular zero of a smooth function is a limit of
-  points where it is positive (and, by `-h`, negative).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -38,7 +17,6 @@ section ArcEndChart
 
 variable {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H] {ι : Type*} {Bs : Set H}
 
-/-- **The arc end in a graph chart** (base kernel): see the module docstring. -/
 theorem exists_arc_end_chart_ZSP35 (At : GraphAtlas1_BCF ι Bs) (R : ι → Set H)
     (hRo : ∀ i, IsOpen (R i)) (hRc : Bs ⊆ ⋃ i, R i)
     (hRp : ∀ i, R i ∩ Bs ⊆ At.param i '' At.dom i)
@@ -123,7 +101,6 @@ theorem exists_arc_end_chart_ZSP35 (At : GraphAtlas1_BCF ι Bs) (R : ι → Set 
   have hcc : ContinuousOn c (Icc 0 δ₀) :=
     (continuousOn_const.mul (hac.sub continuousOn_const))
   have hivt := intermediate_value_Icc hδ₀pos.le hcc
-  -- the shrinking neighbourhood `W₃`
   set W₃ : Set H := E'ᶜ ∩ (γ '' Icc δ₀ 1)ᶜ ∩ N ∩ R i with hW₃
   have hcmp : IsCompact (γ '' Icc δ₀ 1) :=
     isCompact_Icc.image_of_continuousOn (hγc.mono (Icc_subset_Icc_left hδ₀pos.le))
@@ -218,7 +195,6 @@ section Regular
 variable {E HM : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace HM]
   {I : ModelWithCorners ℝ E HM} {M : Type*} [TopologicalSpace M] [ChartedSpace HM M]
 
-/-- The differential of `x ↦ φ (g x)` is onto when `dg` is onto and `φ' ≠ 0`. -/
 theorem surjective_mfderiv_scalar_comp_ZSP35 {g : M → ℝ} {φ : ℝ → ℝ} {x : M}
     (hg : MDifferentiableAt I 𝓘(ℝ, ℝ) g x) (hsg : Surjective (mfderiv I 𝓘(ℝ, ℝ) g x))
     (hφ : DifferentiableAt ℝ φ (g x)) (hd : deriv φ (g x) ≠ 0) :
@@ -237,8 +213,6 @@ theorem surjective_mfderiv_scalar_comp_ZSP35 {g : M → ℝ} {φ : ℝ → ℝ} 
   rw [h2]
   exact hEe.comp hsg
 
-/-- A regular zero of a smooth function on a boundaryless manifold is a limit of points where the
-function is positive. -/
 theorem mem_closure_pos_of_mfderiv_ne_zero_ZSP35 [I.Boundaryless] {h : M → ℝ} {x : M}
     (hh : mfderiv I 𝓘(ℝ, ℝ) h x ≠ 0) : x ∈ closure {y | h x < h y} := by
   by_contra hx
@@ -261,13 +235,6 @@ variable {E HM : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalS
   {I : ModelWithCorners ℝ E HM} {M : Type*} [TopologicalSpace M] [ChartedSpace HM M]
   {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H] {ι : Type*} {Bs : Set H}
 
-/-- **A regular defining function on the whole tube over the end of a base arc** (S0/ZSP05 smooth
-face; the fields `endNear / endFn / endFn_regular / endFn_level / endFn_eq` of draft 74's
-`SlimPiecesV2`): for a proper smooth submersion `f` over the graph-atlas base `Bs` and an arc end
-`γ 0` of `T` (injective continuous `γ` with `γ '' [0, 1] ⊆ T ⊆ Bs`, isolated in `T`), there are an
-open `U ⊆ f⁻¹(Bs)` containing the WHOLE fibre `f⁻¹(γ 0)` and missing `f⁻¹(E')`, and a function `h`,
-smooth on `U` with onto differential at every point of `U`, such that `{h = 0} ∩ U = f⁻¹(γ 0)`
-(the whole fibre) and `f⁻¹(T) ∩ U = {h ≤ 0} ∩ U`. -/
 theorem exists_end_defining_function_ZSP35
     (P : ProperSmoothSurfaceSubmersion_EFE I M ι Bs) {γ : ℝ → H}
     (hγc : ContinuousOn γ (Icc 0 1)) (hinj : InjOn γ (Icc 0 1))
@@ -377,14 +344,11 @@ variable {E HM : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalS
   {I : ModelWithCorners ℝ E HM} {M : Type*} [TopologicalSpace M] [ChartedSpace HM M]
   {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H] {ι : Type*} {Bs : Set H}
 
-/-- The union of all arc ends of a smooth compact one-dimensional domain, minus the point `y`. -/
 theorem isClosed_otherEnds_ZSP35 (D : SmoothCompactOneDomain_BCF Bs) (y : H) :
     IsClosed ((⋃ k : Fin D.m, ({D.arc k 0, D.arc k 1} : Set H)) \ {y}) := by
   refine Set.Finite.isClosed (Set.Finite.sdiff ?_)
   exact Set.finite_iUnion fun k => (Set.finite_singleton _).insert _
 
-/-- The isolation of an arc inside a smooth compact one-dimensional domain: a neighbourhood of any
-point `y` of the arc `k` meets the carrier only in the arc. -/
 theorem arc_isolated_ZSP35 (D : SmoothCompactOneDomain_BCF Bs) (k : Fin D.m) {y : H}
     (hy : y ∈ D.arc k '' Icc 0 1) :
     ∃ N : Set H, IsOpen N ∧ y ∈ N ∧ D.carrier ∩ N ⊆ D.arc k '' Icc 0 1 := by
@@ -412,11 +376,6 @@ theorem arc_isolated_ZSP35 (D : SmoothCompactOneDomain_BCF Bs) (k : Fin D.m) {y 
       · exact absurd (Or.inl (mem_iUnion.mpr ⟨⟨k', hkk⟩, hk'⟩)) hzN
     · exact absurd (Or.inr hz) hzN
 
-/-- **The tube over an arc end of a smooth compact one-dimensional domain** (S0 / ZSP05 free end):
-for a proper smooth submersion `f` over the base `Bs`, an end `y` of an arc of `D` and an open
-`G ∋ y`, there are an open `U ⊆ f⁻¹(G ∩ Bs)` containing the whole fibre `f⁻¹(y)` and missing the
-fibres over the other ends, and a function `h`, smooth on `U` with onto differential, such that
-`{h = 0} ∩ U = f⁻¹(y)` and `f⁻¹(D) ∩ U = {h ≤ 0} ∩ U`. -/
 theorem exists_arc_end_tube_ZSP35
     (P : ProperSmoothSurfaceSubmersion_EFE I M ι Bs) (D : SmoothCompactOneDomain_BCF Bs)
     {y : H} (hy : ∃ k : Fin D.m, y = D.arc k 0 ∨ y = D.arc k 1) {G : Set H} (hG : IsOpen G)

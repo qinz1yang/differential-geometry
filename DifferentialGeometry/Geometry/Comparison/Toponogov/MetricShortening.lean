@@ -18,7 +18,6 @@ def RadialOn {X : Type*} [PseudoMetricSpace X]
     (o : X) (curve : ℝ → X) (T : ℝ) : Prop :=
   ∀ r ∈ Icc (0 : ℝ) T, dist o (curve r) = r
 
-
 def squaredDistanceDefect {X : Type*} [PseudoMetricSpace X]
     (α β : ℝ → X) (s t : ℝ) : ℝ :=
   s ^ 2 + t ^ 2 - dist (α s) (β t) ^ 2

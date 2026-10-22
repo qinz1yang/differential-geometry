@@ -7,7 +7,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle Manifold MeasureTheory Set DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff BigOperators
@@ -312,6 +312,6 @@ theorem ricci_flow_forward_unique_of_complete_bounded_curvature_compact_density
     (I := I) hab S₁ S₂ henergyCont henergy' henergyDeriv K henergyBound hinitial
     hdensityCont hdensityIntegrable
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end

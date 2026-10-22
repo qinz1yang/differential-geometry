@@ -1,36 +1,16 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0SphereJointShell
 
-/-!
-# FC39 producer, packet P0 (gate 1): the joint S³ configuration, regions and the cover
-
-The set clauses of `JunctionsV2` (§5.6, §5.7) that join the edge kind and the circle kind of the
-S³ data, on top of the slim / zero clauses of `FC39P0SphereSlimRegions.lean`:
-
-* `sphere_relInt_edge`: `int_{M₂} P = P \ M₃`, hence `sphere_region_eq` (`region_eq`:
-  `M₃ = M₂ \ int_{M₂} P = R`);
-* `sphere_horizontalDisks_eq`: the horizontal disks are `P ∩ ∂M₂`; `sphere_relInt_horizontal`:
-  `int_{∂M₂} H = H \ M₃`, hence `sphere_region_boundary` (`region_boundary`:
-  `M₃ ∩ ∂M₂ = ∂M₂ \ int_{∂M₂} H`);
-* `sphere_cover` (`cover`) and `sphere_interiors_disjoint` (`interiors_disjoint`).
-
-Tool: `relInt_eq_diff_region_JOINT` — a relative interior against the closed region `M₃`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open DifferentialGeometry.Topology.Manifold Manifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
-/-! ## Relative interiors against the circle region -/
-
-/-- **A relative interior against the closed region `M₃`**: for `X ⊆ A` with `A \ M₃ ⊆ X` and every
-point of `X ∩ M₃` a limit of `A \ X`, the relative interior of `X` in `A` is `X \ M₃`. -/
 theorem relInt_eq_diff_region_JOINT {A X : Set sphereW.Carrier} (hXA : X ⊆ A)
     (hcov : A \ sphereCircleBundle.region ⊆ X)
     (hlim : ∀ p ∈ X ∩ sphereCircleBundle.region, p ∈ closure (A \ X)) :
@@ -50,7 +30,6 @@ theorem relInt_eq_diff_region_JOINT {A X : Set sphereW.Carrier} (hXA : X ⊆ A)
     rintro ⟨z, hzA⟩ (hz : z ∉ sphereCircleBundle.region)
     exact hcov ⟨hzA, hz⟩
 
-/-- The complement of such a relative interior is `M₃ ∩ A`. -/
 theorem diff_relInt_eq_JOINT {A X : Set sphereW.Carrier}
     (hcov : A \ sphereCircleBundle.region ⊆ X)
     (hrel : relInt A X = X \ sphereCircleBundle.region) :
@@ -65,9 +44,6 @@ theorem diff_relInt_eq_JOINT {A X : Set sphereW.Carrier}
   · rintro ⟨hR, hzA⟩
     exact ⟨hzA, fun h => h.2 hR⟩
 
-/-! ## `region_eq` -/
-
-/-- The band minus the region lies in the edge piece. -/
 theorem band_diff_region_subset_edge {x : sphereW.Carrier}
     (hx : -3 / 5 ≤ sphereHeight x ∧ sphereHeight x ≤ 3 / 5)
     (hxR : x ∉ sphereCircleBundle.region) : x ∈ sphereEdgeBundle.edgePiece := by
@@ -75,7 +51,6 @@ theorem band_diff_region_subset_edge {x : sphereW.Carrier}
   · exact h
   · exact absurd h hxR
 
-/-- **`int_{M₂} P = P \ M₃`** for the S³ data. -/
 theorem sphere_relInt_edge :
     relInt (regionM2 sphereSlimPieces) sphereEdgeBundle.edgePiece =
       sphereEdgeBundle.edgePiece \ sphereCircleBundle.region := by
@@ -95,7 +70,6 @@ theorem sphere_relInt_edge :
   · rw [hz]
     exact hpB.2
 
-/-- **`region_eq` for the S³ data**: `M₃ = M₂ \ int_{M₂} P` is the circle region. -/
 theorem sphere_region_eq :
     regionM3 sphereSlimPieces sphereEdgeBundle = sphereCircleBundle.region := by
   have hcov : regionM2 sphereSlimPieces \ sphereCircleBundle.region ⊆
@@ -105,9 +79,6 @@ theorem sphere_region_eq :
   rw [regionM3, diff_relInt_eq_JOINT hcov sphere_relInt_edge, inter_eq_left, sphere_regionM2]
   exact sphereCircleRegion_subset_band
 
-/-! ## `region_boundary` -/
-
-/-- **The horizontal disks are `P ∩ ∂M₂`** (from `edge_faces`, face by face). -/
 theorem sphere_horizontalDisks_eq :
     sphereEdgeBundle.horizontalDisks =
       sphereEdgeBundle.edgePiece ∩ sphereSlimPieces.boundaryM2 := by
@@ -138,7 +109,6 @@ theorem sphere_boundaryM2_subset_band {x : sphereW.Carrier}
     rw [h]
     norm_num
 
-/-- **`int_{∂M₂} H = H \ M₃`** for the S³ data. -/
 theorem sphere_relInt_horizontal :
     relInt sphereSlimPieces.boundaryM2 sphereEdgeBundle.horizontalDisks =
       sphereEdgeBundle.horizontalDisks \ sphereCircleBundle.region := by
@@ -164,7 +134,6 @@ theorem sphere_relInt_horizontal :
       rw [hz]
       exact h
 
-/-- **`region_boundary` for the S³ data**: `M₃ ∩ ∂M₂ = ∂M₂ \ int_{∂M₂} H`. -/
 theorem sphere_region_boundary :
     sphereCircleBundle.region ∩ sphereSlimPieces.boundaryM2 =
       sphereSlimPieces.boundaryM2 \
@@ -175,8 +144,6 @@ theorem sphere_region_boundary :
     rintro x ⟨hxB, hxR⟩
     exact ⟨band_diff_region_subset_edge (sphere_boundaryM2_subset_band hxB) hxR, hxB⟩
   rw [diff_relInt_eq_JOINT hcov sphere_relInt_horizontal]
-
-/-! ## `cover` -/
 
 theorem mem_sphereZminus_iff {x : sphereW.Carrier} :
     x ∈ allPieces sphereSlimPieces sphereEdgeBundle sphereCircleBundle (.inl (.inl (0 : Fin 2))) ↔
@@ -202,7 +169,6 @@ theorem mem_sphereSlimRow_iff {x : sphereW.Carrier} :
   rw [range_slimMap]
   rfl
 
-/-- **`cover` for the S³ data**: `Z₋ ∪ S ∪ Z₊ ∪ P ∪ M₃ = S³`. -/
 theorem sphere_cover :
     (⋃ a, allPieces sphereSlimPieces sphereEdgeBundle sphereCircleBundle a) = univ := by
   refine eq_univ_of_forall fun x => mem_iUnion.2 ?_
@@ -216,9 +182,6 @@ theorem sphere_cover :
   · exact ⟨.inr true, h⟩
   · exact ⟨.inr false, h⟩
 
-/-! ## `interiors_disjoint` -/
-
-/-- Two sets on the two sides of a height level `c` (`|c| < 1`) have disjoint interiors. -/
 theorem disjoint_interior_of_height_JOINT {A B : Set sphereW.Carrier} {c : ℝ} (hc : |c| < 1)
     (hA : ∀ x ∈ A, sphereHeight x ≤ c) (hB : ∀ x ∈ B, c ≤ sphereHeight x) :
     Disjoint (interior A) (interior B) := by
@@ -236,7 +199,6 @@ theorem disjoint_interior_of_height_JOINT {A B : Set sphereW.Carrier} {c : ℝ} 
   have := hA z hzA
   linarith
 
-/-- The edge piece and the circle region have disjoint interiors. -/
 theorem disjoint_interior_edge_region :
     Disjoint (interior sphereEdgeBundle.edgePiece) (interior sphereCircleBundle.region) := by
   rw [Set.disjoint_left]
@@ -249,7 +211,6 @@ theorem disjoint_interior_edge_region :
   rintro z hz ⟨-, hz'⟩
   exact hz' hz
 
-/-- **`interiors_disjoint` for the S³ data.** -/
 theorem sphere_interiors_disjoint :
     Pairwise fun a a' : sphereSlimPieces.RowIndex ⊕ Bool =>
       Disjoint (interior (allPieces sphereSlimPieces sphereEdgeBundle sphereCircleBundle a))
@@ -315,4 +276,4 @@ theorem sphere_interiors_disjoint :
       | exact d0E.symm | exact d0R.symm | exact dE1 | exact dR1 | exact dSE.symm
       | exact dSR.symm | exact dER | exact dER.symm
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

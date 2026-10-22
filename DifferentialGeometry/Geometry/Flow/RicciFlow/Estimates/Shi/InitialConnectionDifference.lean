@@ -12,7 +12,7 @@ import DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
 import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.MetricComparison
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.InitialDistanceLaplacian
 
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
@@ -23,7 +23,7 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle Filter Set DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Riemannian
@@ -36,8 +36,6 @@ variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [IsManifold I 1 M]
   [SigmaCompactSpace M] [T2Space M]
-
-
 
 private theorem sqrt_le_of_le_mul_sqrt {a B : Real} (ha : 0 ≤ a) (hB : 0 ≤ B)
     (h : a ≤ B * Real.sqrt a) : Real.sqrt a ≤ B := by
@@ -56,8 +54,6 @@ private theorem sqrt_le_exp_mul_sqrt {a b c : Real}
   calc Real.sqrt a ≤ Real.sqrt (Real.exp c ^ 2 * b) := Real.sqrt_le_sqrt h
     _ = Real.exp c * Real.sqrt b := by
         rw [Real.sqrt_mul (by positivity), Real.sqrt_sq (Real.exp_nonneg c)]
-
-
 
 def ConnectionVariationKoszulOn
     {D : RealTimeInterval}
@@ -95,11 +91,6 @@ def NablaRicciNormBoundOn
   ∀ s ∈ Set.Icc (0 : Real) T, ∀ y : M,
     Real.sqrt (normSq0S (I := I) (S.base.metric s) y 3 (NR s y)) ≤
       cn * Real.sqrt (nablaKRm04NormSqIntrinsic (I := I) S 1 s y)
-
-
-
-
-
 
 omit [NeZero (Module.finrank Real E)] [SigmaCompactSpace M] in
 theorem initialConnectionDifferenceBound_of_connectionVariation
@@ -266,4 +257,4 @@ theorem initialConnectionDifferenceBound_of_connectionVariation
       (Real.sqrt_nonneg _))
     (le_trans (le_abs_self _) (key _))
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

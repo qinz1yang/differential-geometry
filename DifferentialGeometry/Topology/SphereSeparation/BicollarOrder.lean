@@ -8,36 +8,29 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.SphereSeparation
 
-
 def sliceDomain {a : ℝ} (c : AxialInterval a) :
     Set (SphereTwo × AxialInterval a) :=
   Set.univ ×ˢ {c}
-
 
 def sliceImage {N : Type*} {a : ℝ}
     (Φ : SphereTwo × AxialInterval a → N) (c : AxialInterval a) : Set N :=
   Φ '' sliceDomain c
 
-
 def lowerHalfDomain {a : ℝ} (c : AxialInterval a) :
     Set (SphereTwo × AxialInterval a) :=
   Set.univ ×ˢ Iio c
-
 
 def lowerHalfImage {N : Type*} {a : ℝ}
     (Φ : SphereTwo × AxialInterval a → N) (c : AxialInterval a) : Set N :=
   Φ '' lowerHalfDomain c
 
-
 def upperHalfDomain {a : ℝ} (c : AxialInterval a) :
     Set (SphereTwo × AxialInterval a) :=
   Set.univ ×ˢ Ioi c
 
-
 def upperHalfImage {N : Type*} {a : ℝ}
     (Φ : SphereTwo × AxialInterval a → N) (c : AxialInterval a) : Set N :=
   Φ '' upperHalfDomain c
-
 
 def axialReflection (a : ℝ) : AxialInterval a ≃ₜ AxialInterval a where
   toEquiv :=
@@ -53,7 +46,6 @@ def axialReflection (a : ℝ) : AxialInterval a ≃ₜ AxialInterval a where
       right_inv := by intro r; exact Subtype.ext (neg_neg r.1) }
   continuous_toFun := by fun_prop
   continuous_invFun := by fun_prop
-
 
 def reverseAxialSource (a : ℝ) :
     SphereTwo × AxialInterval a ≃ₜ SphereTwo × AxialInterval a :=
@@ -79,7 +71,6 @@ theorem reverseAxialSource_image_lowerHalfDomain {a : ℝ}
       · rfl
       · exact Subtype.ext (neg_neg p.2.1)
 
-
 theorem reverseAxialSource_image_upperHalfDomain {a : ℝ}
     (c : AxialInterval a) :
     reverseAxialSource a '' upperHalfDomain c =
@@ -100,21 +91,17 @@ theorem reverseAxialSource_image_upperHalfDomain {a : ℝ}
       · rfl
       · exact Subtype.ext (neg_neg p.2.1)
 
-
 def halfOpenSlabDomain {a : ℝ} (s t : AxialInterval a) :
     Set (SphereTwo × AxialInterval a) :=
   Set.univ ×ˢ Ico s t
-
 
 def halfOpenSlabImage {N : Type*} {a : ℝ}
     (Φ : SphereTwo × AxialInterval a → N) (s t : AxialInterval a) : Set N :=
   Φ '' halfOpenSlabDomain s t
 
-
 def closedSlabDomain {a : ℝ} (s t : AxialInterval a) :
     Set (SphereTwo × AxialInterval a) :=
   Set.univ ×ˢ Icc s t
-
 
 def closedSlabImage {N : Type*} {a : ℝ}
     (Φ : SphereTwo × AxialInterval a → N) (s t : AxialInterval a) : Set N :=
@@ -170,18 +157,15 @@ private theorem slice_subset_upper {s t : AxialInterval a} (h : s < t) :
   rintro y ⟨p, hp, rfl⟩
   exact ⟨p, ⟨hp.1, hp.2 ▸ h⟩, rfl⟩
 
-
 theorem slice_subset_later_compact (o : IsAxiallyOriented Φ d)
     {s t : AxialInterval a} (hst : s < t) :
     sliceImage Φ s ⊆ (d t).compactSide :=
   (slice_subset_lower hst).trans (o.lower_subset_compact t)
 
-
 theorem slice_subset_earlier_end (o : IsAxiallyOriented Φ d)
     {s t : AxialInterval a} (hst : s < t) :
     sliceImage Φ t ⊆ (d s).endSide :=
   (slice_subset_upper hst).trans (o.upper_subset_end s)
-
 
 theorem compactSide_mono (o : IsAxiallyOriented Φ d)
     {s t : AxialInterval a} (hst : s < t) :
@@ -200,7 +184,6 @@ theorem compactSide_mono (o : IsAxiallyOriented Φ d)
   obtain ⟨x, hxBt, hxBs⟩ := mem_closure_iff.1 hqClosure
     (d t).compactSide (d t).isOpen_compactSide hqBt
   exact ⟨x, hxBs, hxBt⟩
-
 
 theorem endSide_antitone (o : IsAxiallyOriented Φ d)
     {s t : AxialInterval a} (hst : s < t) :
@@ -222,7 +205,6 @@ theorem compactClosure_subset_later_compact_and_interior
     exact union_subset (o.compactSide_mono hst)
       (o.slice_subset_later_compact hst)
   · exact (d t).interior_closure_compactSide.symm
-
 
 theorem compactClosure_ssubset (o : IsAxiallyOriented Φ d)
     {s t : AxialInterval a} (hst : s < t) :
@@ -547,7 +529,6 @@ theorem compactClosure_inter_closedSlab
     exact Or.inr ⟨p, hp, rfl⟩
 
 end DifferentialGeometry.Topology.SphereSeparation.IsAxiallyOriented
-
 
 end
 

@@ -7,7 +7,7 @@ set_option autoImplicit false
 noncomputable section
 open Set Filter Manifold
 open scoped Manifold ContDiff Topology NNReal
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
   (localDiffeomorph_isSmoothEmbedding_of_injective)
 
 section

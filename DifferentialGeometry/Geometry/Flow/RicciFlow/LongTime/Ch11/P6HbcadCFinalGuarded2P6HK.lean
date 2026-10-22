@@ -1,16 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SliceFinalD1P6HK
 
-/-!
-# 位置无关 `hbcadC` producer 去 `hclosC` / `hclosCF` / `hstaySlCF`（A1 续 HARNACK N4-i，后缀 `_P6HK`）
-
-N4-f（`P6HbcadCFinalGuardedP6HK`）的 F6g / F7g 再去 `hstaySlCF`：final 中心 D1 改由 N4-h
-`slabDeriv_final_D1_P6HK`（w 中心三分；(C) 支用 CX-J10FIN `hstop_final_CXJF` /
-  `hprotC_gen_of_ceiling_CXJF`）付。
-F6g2 新增前提 `hcanK hacc hrad hord hscaleK hslabK hderF hT₀ T₀X hT₀X hOldX hdfin` 均是 F7 / driver 已有输入，
-不是新 binder。
-生成器 `build-logs/scratch/O-CH11-HARNACK/gen2/g4b.py`（从 N4-f 文件切片 + 断言替换）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -19,16 +8,15 @@ open Set Function Filter
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
-/-- **F6 guard 版 2（`_P6HK`）**：去 `hclosCF` 与 `hstaySlCF`；D1 ⇐ `slabDeriv_final_D1_P6HK`。 -/
 theorem ObservedHistory.hUVCF_of_selection_Cg_guarded2_P6HK {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg
     : ℝ}
     (hC2 : 0 ≤ C2')
@@ -99,7 +87,7 @@ theorem ObservedHistory.hUVCF_of_selection_Cg_guarded2_P6HK {eps C1' C2' : ℝ} 
                 b))
     (hCg : 1 ≤ Cg) (hRn1 : ∀ n : ℕ, (n : ℝ) + 1 ≤ R n)
     {rX : ℝ} (hrX : 0 < rX)
-    (hsmall : ∀ n, GC.LongTime.hasSmallParabolicCurvature (K n).toHistory (Tn n) (pT n) rX)
+    (hsmall : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (K n).toHistory (Tn n) (pT n) rX)
     (hclock : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - rX ^ 2)
     (aP : ℕ → ℝ) (haP : ∀ n, 0 ≤ aP n)
     (hpin : ∀ n (s : Icc (0 : ℝ) (K n).toHistory.horizon)
@@ -449,7 +437,6 @@ theorem ObservedHistory.hUVCF_of_selection_Cg_guarded2_P6HK {eps C1' C2' : ℝ} 
       hwseed2 (riemannianBallOf_mono _ _ hrrx hz) i first hf Btr v' hv' ha hLτ (hT₀n.trans e1)
       ((hT₀X n).trans ha) ((hRa n).trans (mul_le_mul_of_nonneg_left ha hRn.le)) hg hRx
 
-/-- **F7 guard 版 2（`_P6HK`）**：F7 逐字，去 `hclosC` / `hclosCF` / `hstaySlCF`。 -/
 theorem ObservedHistory.hbcadC_final_of_guarded2_P6HK
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime' : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {Cg : ℝ} (hCg : 1 ≤ Cg)
@@ -578,7 +565,7 @@ theorem ObservedHistory.hbcadC_final_of_guarded2_P6HK
               ((Kh n).stageMetric ((Kh n).activeStage τ) τ)
               (riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage τ) τ) zz b))
     {rX : ℝ} (hrX : 0 < rX)
-    (hsmall : ∀ n, GC.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) rX)
+    (hsmall : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) rX)
     (hclock : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - rX ^ 2)
     (aP : ℕ → ℝ) (haP : ∀ n, 0 ≤ aP n)
     (hpin : ∀ n (s : Icc (0 : ℝ) (Kh n).horizon) (x : ((Kh n).stageAt s).Carrier),
@@ -627,4 +614,4 @@ theorem ObservedHistory.hbcadC_final_of_guarded2_P6HK
     recordsF hHI hcanK hδF hacc hrad hord hscaleK hbirthA hpinchK0 hslabK hpinchF hderF σ y R hRpos
     hRn1 hT₀ Tn aSeed haT hsT has pT seedTrace L hL hwin ρV hρV hdistQC hUVC hUVCF
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

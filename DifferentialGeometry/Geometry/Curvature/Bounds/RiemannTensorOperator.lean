@@ -236,7 +236,7 @@ end Curvature
 end Geometry
 end DifferentialGeometry
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open scoped Manifold ContDiff
 open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Curvature
@@ -266,4 +266,4 @@ theorem riemannOp_normSq_le_of_rmNormSq_le (g : SmoothRiemannianMetric I M) (z :
       (metric_inner_self_nonneg g z a)) (metric_inner_self_nonneg g z b))
     (metric_inner_self_nonneg g z c))
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

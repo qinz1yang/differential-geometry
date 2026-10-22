@@ -4,19 +4,11 @@ import DifferentialGeometry.Geometry.Metric.CompactSourceEllipticity
 
 set_option autoImplicit false
 
-/-! # CH12-S109 G2: quasi-isometry of `exp(μ X)` for `C¹`-small compactly supported `X`
-
-`∃ ε₀ > 0, K ≥ 1, ∀ X (smooth, = 0 off D2, C¹-ε₀-small), |μ| ≤ 2, q, w :
-g_q(w,w) ≤ K · g_{E_μ q}(dE_μ w, dE_μ w)` where `E_μ = scaledExp X μ`.  Proof: Lebesgue puts `q` and
-`E_μ q` into one atlas ball; in that chart `D(ext ∘ E_μ ∘ ext⁻¹) = L` with `‖L - id‖ ≤ 1/2`, and the
-metric is comparable to the Euclidean one on the finitely many compact chart balls (S15 recipe).  Stated for
-`I = 𝓘(ℝ, E)` (the compact-source ellipticity lemma of the tree is for that model). -/
-
 noncomputable section
 open scoped Manifold ContDiff Topology ENNReal
 open Set Function Bundle Filter Metric
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Riemannian
   DifferentialGeometry.Geometry.Riemannian.Exponential
 
@@ -35,8 +27,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 variable (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm g)
 
 omit [LocallyCompactSpace M] in
-/-- coordinate expression of `d(exp(μ X))`: `d ext_{F p} ∘ dF = L ∘ d ext_p` (the identity inside
-`scaledExp_immersion_S15`). -/
 theorem mfderiv_scaledExp_coord_S109 (c : M) (X : ∀ y : M, TangentSpace I y)
     (hX : ContMDiff I I.tangent ∞ (secBundle_S15 X)) (μ : ℝ) {p : M}
     (hp : p ∈ (extChartAt I c).source) (hFp : scaledExp_S15 g hEnorm X μ p ∈ (extChartAt I c).source)
@@ -90,11 +80,9 @@ theorem mfderiv_symm_cancel_S109 (c : M) {p : M} (hp : p ∈ (extChartAt 𝓘(�
   simp only [mfderivWithin_univ, ModelWithCorners.range_eq_univ, ContinuousLinearMap.comp_apply] at h2
   exact h2
 
-/-- chart coordinates of a tangent vector: `d ext_c (w)`. -/
 def coordVec_S109 (c : M) {p : M} (w : TangentSpace 𝓘(ℝ, E) p) : E :=
   mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (extChartAt 𝓘(ℝ, E) c) p w
 
-/-- the metric is comparable to the Euclidean norm of the chart coordinates on a compact chart ball. -/
 theorem chart_ellipticity_S109 (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (c : M) {r : ℝ}
     (hr : closedBall (extChartAt 𝓘(ℝ, E) c c) r ⊆ (extChartAt 𝓘(ℝ, E) c).target) :
     ∃ m Am : ℝ, 0 < m ∧ m ≤ Am ∧ ∀ p ∈ (extChartAt 𝓘(ℝ, E) c).source,
@@ -121,7 +109,6 @@ theorem chart_ellipticity_S109 (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (c : 
   rw [h1] at hb'
   exact hb'
 
-
 section Main
 variable [NeZero (Module.finrank ℝ E)] [T2Space M] [SigmaCompactSpace M]
   [RiemannianBundle (fun x : M ↦ TangentSpace 𝓘(ℝ, E) x)]
@@ -130,8 +117,6 @@ variable [NeZero (Module.finrank ℝ E)] [T2Space M] [SigmaCompactSpace M]
 
 variable (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (hEnorm : IsMetricNorm g)
 
-/-- **QI lemma.**  `E_μ = exp(μ X)` is a uniform quasi-isometry of the metric (at the level of
-differentials) for `C¹`-small compactly supported `X`: `g_q(w,w) ≤ K g_{E_μ q}(dE_μ w, dE_μ w)`. -/
 theorem quasi_isometry_S109 (A : CkAtlas_S15 𝓘(ℝ, E) M) {D2 : Set M} (hD2 : IsCompact D2)
     (hD2A : D2 ⊆ A.cover) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧ ∃ K : ℝ, 1 ≤ K ∧ ∀ X : (∀ y : M, TangentSpace 𝓘(ℝ, E) y),
@@ -259,4 +244,4 @@ end Main
 
 end Ell
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

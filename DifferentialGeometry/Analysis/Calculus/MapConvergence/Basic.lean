@@ -43,7 +43,6 @@ theorem MapCPConvergenceOn.mono_order {K : Set E} {p p' : ℕ} (hp : p' ≤ p)
   obtain ⟨k0, hk0⟩ := h ε hε
   exact ⟨k0, fun k hk r hr x hx => hk0 k hk r (hr.trans hp) x hx⟩
 
-
 theorem MapCPConvergenceOn.mono_set {K K' : Set E} (hK : K' ⊆ K) {p : ℕ}
     {Φ : ℕ → E → F} {Φinf : E → F} (h : MapCPConvergenceOn K p Φ Φinf) :
     MapCPConvergenceOn K' p Φ Φinf := by
@@ -56,14 +55,12 @@ theorem MapCInfConvergenceOnCompacts.cPConvergenceOn {U : Set E} {Φ : ℕ → E
     (hKU : K ⊆ U) (p : ℕ) : MapCPConvergenceOn K p Φ Φinf :=
   h K hK hKU p
 
-
 theorem MapCPConvergenceOn.comp_subseq {K : Set E} {p : ℕ} {Φ : ℕ → E → F} {Φinf : E → F}
     (h : MapCPConvergenceOn K p Φ Φinf) {φ : ℕ → ℕ} (hφ : StrictMono φ) :
     MapCPConvergenceOn K p (fun k => Φ (φ k)) Φinf := by
   intro ε hε
   obtain ⟨k0, hk0⟩ := h ε hε
   exact ⟨k0, fun k hk r hr x hx => hk0 (φ k) (le_trans hk (hφ.id_le k)) r hr x hx⟩
-
 
 theorem MapCInfConvergenceOnCompacts.comp_subseq {U : Set E} {Φ : ℕ → E → F} {Φinf : E → F}
     (h : MapCInfConvergenceOnCompacts U Φ Φinf) {φ : ℕ → ℕ} (hφ : StrictMono φ) :

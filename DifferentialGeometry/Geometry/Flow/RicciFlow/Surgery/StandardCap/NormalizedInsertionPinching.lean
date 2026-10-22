@@ -13,7 +13,7 @@ open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riema
 open DifferentialGeometry.Geometry.Curvature.DimensionThree
 open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Neck
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.StandardCap
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev EC := EuclideanSpace ℝ (Fin 2) × ℝ
 private abbrev S2 := Metric.sphere (0 : E3) 1
@@ -308,4 +308,4 @@ theorem exists_normalizedDatum_positiveSideInsertionMetric_pinching :
     rw [(quotient_curvature d hA hAB x).1, (quotient_curvature d hA hAB x).2]
     exact hHI a ha hin _
 
-end DifferentialGeometry.PDE.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.StandardCap

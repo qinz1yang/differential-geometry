@@ -7,27 +7,6 @@ import Mathlib.Analysis.Calculus.Deriv.Basic
 import Mathlib.Analysis.Calculus.Deriv.Comp
 import Mathlib.Analysis.Calculus.Deriv.Slope
 
-/-!
-# A point of an arc in a curve: sides, off-arc points, and a local defining functional
-(lane S-BCF02-G4, group G4a; companion of `ArcInteriorOpenG6C`)
-
-Let `B` be locally a topological curve near `y₀ = γ t₀`: an embedding `s : ℝ → H` with
-`s 0 = y₀` and `range s = B ∩ O` (`O` open) and a nonzero derivative `w = s'(0)`; and let
-`γ : [0, 1] → B` be a continuous injective arc. Then there are a continuous linear functional `ℓ`
-(`ℓ w = 1`), a sign `σ = ±1`, `δ > 0` and an open `V ∋ y₀` such that every point `z ∈ B ∩ V` is
-
-* `y₀`, or an arc point `γ t` with `0 < |t - t₀| < δ`, `t < t₀ ⟹ σ ℓ(z - y₀) < 0` and
-  `t₀ < t ⟹ 0 < σ ℓ(z - y₀)`, or
-* off the arc (only at an end of the arc: `t₀ = 0` with `σ ℓ(z - y₀) < 0`, `t₀ = 1` with `> 0`),
-
-the arc points of `V` have parameter within `δ` of `t₀`, and at an end of the arc every
-neighbourhood of `y₀` contains a point of `B` off the arc (the end of an arc is not an interior
-point of the arc in `B`).
-
-* `arc_point_classification_core_BG4`: the case of an increasing parametrization `c = s⁻¹ ∘ γ`;
-* `arc_point_classification_BG4`: the general case (`c` monotone: reflect `s` and `ℓ`).
--/
-
 set_option autoImplicit false
 
 open Set Function Topology Filter Metric
@@ -35,7 +14,6 @@ open scoped Real
 
 namespace DifferentialGeometry.Topology
 
-/-- **The classification for an increasing parametrization** (see the module docstring). -/
 theorem arc_point_classification_core_BG4 {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
     {s : ℝ → H} {B O : Set H} (hs : IsEmbedding s) (hO : IsOpen O) (hsr : range s = B ∩ O)
     {γ : ℝ → H} (hγi : InjOn γ (Icc 0 1)) (hγc : ContinuousOn γ (Icc 0 1))
@@ -68,7 +46,6 @@ theorem arc_point_classification_core_BG4 {H : Type*} [NormedAddCommGroup H] [No
   have hm₂pos : t₀ < b → 0 < c b := fun h => by
     rw [← hc0]
     exact hcm hat₀ hbJ h
-  -- the radius `r` of the parameter window
   obtain ⟨r, hr0, hrη, hr₁, hr₂⟩ : ∃ r : ℝ, 0 < r ∧ r ≤ η ∧ (a < t₀ → r ≤ -c a) ∧
       (t₀ < b → r ≤ c b) := by
     refine ⟨min η (min (if a < t₀ then -c a else η) (if t₀ < b then c b else η)), ?_, ?_, ?_, ?_⟩
@@ -86,7 +63,6 @@ theorem arc_point_classification_core_BG4 {H : Type*} [NormedAddCommGroup H] [No
     · intro h
       refine (min_le_right _ _).trans ((min_le_right _ _).trans ?_)
       simp [h]
-  -- the far part of the arc
   have hKc : IsCompact (γ '' (Icc 0 1 ∩ {t | θ ≤ |t - t₀|})) :=
     (isCompact_Icc.inter_right (isClosed_le continuous_const
       (continuous_abs.comp (continuous_id.sub continuous_const)))).image_of_continuousOn
@@ -107,7 +83,6 @@ theorem arc_point_classification_core_BG4 {H : Type*} [NormedAddCommGroup H] [No
     by_contra hge
     push Not at hge
     exact hρK htV.2 ⟨t, ⟨ht, hge⟩, rfl⟩
-  -- arc points with prescribed parameter
   have harcR : ∀ x : ℝ, 0 < x → x < r → t₀ < b → ∃ t ∈ Icc t₀ b, c t = x := by
     intro x hx hxr hb
     have h1 : x ≤ c b := hxr.le.trans (hr₂ hb)
@@ -120,7 +95,6 @@ theorem arc_point_classification_core_BG4 {H : Type*} [NormedAddCommGroup H] [No
     have := intermediate_value_Icc hab.1 (hcc.mono (Icc_subset_Icc_right hab.2))
       (show x ∈ Icc (c a) (c t₀) from ⟨h1, by rw [hc0]; exact hxr.le⟩)
     exact this
-  -- off-arc points beyond an end of the arc
   have hoffR : ∀ x : ℝ, 0 < x → ¬ t₀ < b → s x ∈ N' ∩ O ∩ Metric.ball (γ t₀) ρ →
       s x ∉ γ '' Icc 0 1 := by
     intro x hx hb hsV
@@ -145,7 +119,7 @@ theorem arc_point_classification_core_BG4 {H : Type*} [NormedAddCommGroup H] [No
     linarith
   refine ⟨N' ∩ O ∩ Metric.ball (γ t₀) ρ, θ, (hN'.inter hO).inter Metric.isOpen_ball,
     ⟨⟨by rw [← hs0]; exact h0r, hy₀.2⟩, Metric.mem_ball_self hρ⟩, hθ, le_rfl, hiso, ?_, ?_⟩
-  · -- the classification
+  ·
     rintro z ⟨hzB, hzV⟩
     obtain ⟨⟨hzN', hzO⟩, hzball⟩ := hzV
     have hzr : z ∈ range s := by
@@ -194,7 +168,7 @@ theorem arc_point_classification_core_BG4 {H : Type*} [NormedAddCommGroup H] [No
           Or.inr ⟨hlt, hℓ⟩⟩)
       · have ht1 : t₀ = 1 := hb1 (le_antisymm hab.2 (not_lt.mp hbt)).symm
         exact Or.inr (Or.inr ⟨hoffR x hx0 hbt hsV, Or.inr ⟨ht1, hℓ⟩⟩)
-  · -- an end of the arc is not an interior point of the arc in `B`
+  ·
     intro hend N hN hyN
     have hG : IsOpen (s ⁻¹' (N ∩ (N' ∩ O ∩ Metric.ball (γ t₀) ρ))) :=
       (hN.inter (((hN'.inter hO).inter Metric.isOpen_ball))).preimage hs.continuous
@@ -213,7 +187,7 @@ theorem arc_point_classification_core_BG4 {H : Type*} [NormedAddCommGroup H] [No
       rw [hsr] at this
       exact this.1
     rcases hend with h0 | h1
-    · -- `t₀ = 0`: points `s x` with `x < 0` small
+    ·
       have hat : ¬ a < t₀ := by
         rintro hlt
         have := (hJ haJ).1
@@ -225,7 +199,7 @@ theorem arc_point_classification_core_BG4 {H : Type*} [NormedAddCommGroup H] [No
         rw [hxdef, abs_div, abs_neg, abs_of_pos hmin, abs_of_pos (by norm_num : (0 : ℝ) < 2)]
         linarith [min_le_left ε r]
       exact ⟨s x, ⟨hsB x, (hxε x hxabs).1⟩, hoffL x hxneg hat (hxε x hxabs).2⟩
-    · -- `t₀ = 1`: points `s x` with `x > 0` small
+    ·
       have hbt : ¬ t₀ < b := by
         rintro hlt
         have := (hJ hbJ).2
@@ -238,8 +212,6 @@ theorem arc_point_classification_core_BG4 {H : Type*} [NormedAddCommGroup H] [No
         linarith [min_le_left ε r]
       exact ⟨s x, ⟨hsB x, (hxε x hxabs).1⟩, hoffR x hxpos hbt (hxε x hxabs).2⟩
 
-/-- **The classification for a general parametrization** (see the module docstring): the
-orientation of `c = s⁻¹ ∘ γ` is handled by reflecting `s` and `ℓ`. -/
 theorem arc_point_classification_BG4 {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
     {s : ℝ → H} {B O : Set H} (hs : IsEmbedding s) (hO : IsOpen O) (hsr : range s = B ∩ O)
     {γ : ℝ → H} (hγi : InjOn γ (Icc 0 1)) (hγc : ContinuousOn γ (Icc 0 1))
@@ -256,7 +228,6 @@ theorem arc_point_classification_BG4 {H : Type*} [NormedAddCommGroup H] [NormedS
   have hy₀ : γ t₀ ∈ B ∩ O := by
     rw [← hs0, ← hsr]
     exact mem_range_self 0
-  -- a functional with `ℓ w = 1` and the sign of `ℓ (s x - s 0)` near `0`
   obtain ⟨ℓ, hℓw⟩ := SeparatingDual.exists_eq_one (R := ℝ) hw
   have hg : HasDerivAt (fun x => ℓ (s x - s 0)) 1 0 := by
     have h1 : HasDerivAt (fun x => s x - s 0) w 0 := hsd.sub_const (s 0)
@@ -282,7 +253,6 @@ theorem arc_point_classification_BG4 {H : Type*} [NormedAddCommGroup H] [NormedS
     rcases div_pos_iff.mp this with ⟨-, h2⟩ | ⟨h1, -⟩
     · exact absurd h2 (not_lt.mpr hx.le)
     · exact h1
-  -- the arc near `t₀` lies in `O`
   obtain ⟨δ₁, hδ₁, hδ₁le, hδ₁O⟩ : ∃ δ₁ : ℝ, 0 < δ₁ ∧ δ₁ ≤ δ₀ ∧
       ∀ t ∈ Icc (0 : ℝ) 1, |t - t₀| < δ₁ → γ t ∈ O := by
     have h1 : γ ⁻¹' O ∈ 𝓝[Icc 0 1] t₀ :=
@@ -290,7 +260,6 @@ theorem arc_point_classification_BG4 {H : Type*} [NormedAddCommGroup H] [NormedS
     obtain ⟨δ, hδ, hsub⟩ := Metric.mem_nhdsWithin_iff.mp h1
     exact ⟨min δ δ₀, lt_min hδ hδ₀, min_le_right _ _, fun t ht htδ =>
       hsub ⟨by rw [Metric.mem_ball, Real.dist_eq]; exact lt_of_lt_of_le htδ (min_le_left _ _), ht⟩⟩
-  -- the parameter `c = s⁻¹ ∘ γ` near `t₀`
   have hrange : ∀ t ∈ Icc (0 : ℝ) 1, |t - t₀| < δ₁ → γ t ∈ range s := by
     intro t ht htδ
     rw [hsr]
@@ -361,6 +330,5 @@ theorem arc_point_classification_BG4 {H : Type*} [NormedAddCommGroup H] [NormedS
         have := hpos (-x) (by linarith) (by linarith)
         simpa using this)
     exact ⟨-ℓ, V, δ, by simp [hℓw], hV, hy, hδ, by linarith, hiso, hcls, hend⟩
-
 
 end DifferentialGeometry.Topology

@@ -7,33 +7,19 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.BufferedCores
 
 set_option autoImplicit false
 
-/-!
-# CH12-S62 G2: `herr` and `hdiam` of the stage-level collar `φ`
-
-* `phi_err_S62`: the `C^K'` cusp-metric error (against the hyperbolic cusp of the level-`S`
-  truncation) of the collar `φ`, measured in the induced (restricted) component metric of the
-  normalized stage metric, is `< accuracy t`'s bound `B.accuracy t`; from `buffer_error`
-  (`cuspMetricErrorBound_of_H_C4`) and the restriction transfer `cuspMetricErrorBound_transfer_S34`
-  (`Subtype.val`).  Only the pulled-back (induced) metric is used.
-* `truncCusp_diam_S62`: the reference torus of every level-`S` cusp has diameter
-  `≤ e^{-S/2} D_max`, with `D_max` depending on `base` only.
--/
-
 noncomputable section
 
 open Set Function Manifold TopologicalSpace DifferentialGeometry DifferentialGeometry.Topology
   DifferentialGeometry.Topology.Manifold DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Hyperbolic
   DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Connection
-  DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Tensor.RSTensor DifferentialGeometry.Geometry.Curvature GC.Endpoint
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology GC.LongTime
+  DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Tensor.RSTensor DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Topology.ThreeManifold
+  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff
 
 universe u
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-/-- The compact carrier of a closed oriented 3-manifold (data only; `NoCuts.carrier` without
-connectedness). -/
 abbrev stageCarrier_S62 (Q : ClosedOrientedManifold.{u} 3) : CompactCarrier.{u} where
   kind := .closed
   Carrier := Q.Carrier
@@ -45,10 +31,8 @@ abbrev stageCarrier_S62 (Q : ClosedOrientedManifold.{u} 3) : CompactCarrier.{u} 
 
 section Err
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g} {K : ℕ}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
 
-/-- **G2 (herr).**  The cusp-metric error of the collar `φ` of the seam index `x`, in the
-restriction to the component `C` of the normalized stage metric, is bounded by `B.accuracy t`. -/
 theorem phi_err_S62 (B : BufferedPersistentCores F K) {t : ℝ} (ht : B.start ≤ t)
     (D : TruncatedCutData_IF4 B.toCores t)
     (hball : ∀ i (q : Fin (D.base i).count) (p : CuspHalfSpace), p.2.val 0 ≤ D.level + 200 →
@@ -98,7 +82,7 @@ theorem phi_err_S62 (B : BufferedPersistentCores F K) {t : ℝ} (ht : B.start �
     have hb : (D.truncation x.1.1).cuspMap x.1.2 p ∈ riemannianBallOf (B.model x.1.1).metric
         (B.model x.1.1).basepoint (2 * (B.accuracy t)⁻¹) :=
       hball x.1.1 x.1.2 (p.1, halfSpaceOneLift (p.2.val 0 + D.level)) (by
-        rw [GC.LongTime.CuspP1.lift_height_CPA2 h0]
+        rw [DifferentialGeometry.RicciFlow.LongTime.lift_height_CPA2 h0]
         calc
           p.2.val 0 + D.level ≤ 200 + D.level :=
             add_le_add_left (hp100.le.trans (by norm_num : (100 : ℝ) ≤ 200)) D.level
@@ -125,8 +109,6 @@ end Err
 
 section Diam
 
-/-- The reference tori of all level-`S` cusps have diameter `≤ e^{-S/2} D_max`, `D_max` depending
-only on `base`. -/
 theorem exists_torus_diam_S62 {n : ℕ} {H : Fin n → FiniteVolumeHyperbolicModel.{u}}
     (base : ∀ i, HyperbolicTruncation (H i)) :
     ∃ Dm : ℝ, 0 ≤ Dm ∧ ∀ (S : ℝ) (hS : 2 ≤ S) (i : Fin n) (q : Fin (base i).count) (x y : Torus),
@@ -152,10 +134,8 @@ theorem exists_torus_diam_S62 {n : ℕ} {H : Fin n → FiniteVolumeHyperbolicMod
     (Finset.single_le_sum (f := D) (fun a _ => hD0 a) (Finset.mem_univ (⟨i, q⟩ : Σ i : Fin n, Fin (base i).count)))
     (Real.exp_pos _).le))
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g} {K : ℕ}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
 
-/-- **G2 (hdiam).**  For truncation data over `base`, the cusp reference tori have diameter
-`≤ e^{-level/2} D_max` (`D_max` depends on `base` only, not on `t`, the level or `j`). -/
 theorem truncCusp_diam_S62 (cores : PersistentHyperbolicCores F K)
     (base : ∀ i : Fin cores.count, HyperbolicTruncation (cores.model i)) :
     ∃ Dm : ℝ, 0 ≤ Dm ∧ ∀ (t : ℝ) (D : TruncatedCutData_IF4 cores t), D.base = base →
@@ -169,4 +149,4 @@ theorem truncCusp_diam_S62 (cores : PersistentHyperbolicCores F K)
 
 end Diam
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

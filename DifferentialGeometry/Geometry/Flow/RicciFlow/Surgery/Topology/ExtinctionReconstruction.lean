@@ -6,7 +6,7 @@ noncomputable section
 
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.PoincareControlledExtinction
+namespace DifferentialGeometry.RicciFlow.Surgery.PoincareControlledExtinction
 
 universe u
 
@@ -29,4 +29,4 @@ theorem nonempty_diffeomorph_sphere
       W.isPoincareStandard
   exact ⟨f.trans DifferentialGeometry.Topology.standardThreeSphereLiftDiffeomorph.symm⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.PoincareControlledExtinction
+end DifferentialGeometry.RicciFlow.Surgery.PoincareControlledExtinction

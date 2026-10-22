@@ -2,32 +2,18 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryGraphThreshold
 import DifferentialGeometry.Geometry.Collapse.BoundaryMemberModelV2
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.RawLiftAlongUL
 
-/-!
-# The boundary endpoint input A01 at every universe (lane S-ULIFT, G3, suffix `_UL`)
-
-`exists_boundary_graph_threshold_final_RM1` is the admitted ledger input A01 at universe `0`. For
-`u > 0` a member `(W, g, B)` is lowered to a universe-`0` model with the standing hypotheses
-transported (`BoundaryModelV2_BQ3`, `BoundaryModel.*_iff_BQ3`); the universe-`0` theorem gives a Raw
-presentation of the model with labelled external tori, which `RawGraphPresentation.liftAlong_UL`
-lifts back along `ψ`. The model produced by `nonempty_boundaryModelV2_BQ3` does not record that `ψ`
-preserves the orientation (the construction discards it); `nonempty_boundaryModelV2_oriented_UL`
-repeats that construction and keeps the fact (no new field: a pair existence statement).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Manifold Set
-open GC.Endpoint GC.GraphManifold
+open DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 universe u
 
-/-- The universe-`0` boundary model of `nonempty_boundaryModelV2_BQ3`, with the orientation
-preservation of `ψ` kept. -/
 theorem nonempty_boundaryModelV2_oriented_UL (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
     (g : SmoothRiemannianMetric W.model W.Carrier) {K : ℕ} {δ : ℝ}
     (B : NearlyCuspidalBoundary W g K δ) :
@@ -59,8 +45,6 @@ theorem nonempty_boundaryModelV2_oriented_UL (W : CompactCarrier.{u}) [Connected
   rw [he] at h'
   exact h'
 
-/-- **The boundary endpoint input at every universe, as a transfer from universe `0`**: the
-threshold `w₀` of the universe-`0` statement works for every universe. -/
 theorem a01_boundary_lift_UL (K : ℕ) (A : ℝ → ℝ)
     (h0 : ∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < euclideanThreeUnitBallVolume ∧
       ∀ (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier]
@@ -86,9 +70,6 @@ theorem a01_boundary_lift_UL (K : ℕ) (A : ℝ → ℝ)
   rw [he₀ (finCongr M.count_eq.symm i), M.component_eq (finCongr M.count_eq.symm i)]
   exact congrArg B.component (Fin.ext rfl)
 
-/-- **The boundary endpoint input A01 at every universe**: the statement of the admitted
-`exists_boundary_graph_threshold.{u}`, from the unconditional universe-`0` theorem
-`exists_boundary_graph_threshold_final_RM1`. -/
 theorem a01_boundary_univ_UL (K : ℕ) (hK : staticDerivativeOrder ≤ K) (A : ℝ → ℝ)
     (hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) :
     ∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < euclideanThreeUnitBallVolume ∧

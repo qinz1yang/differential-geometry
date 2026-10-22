@@ -2,13 +2,6 @@ import DifferentialGeometry.Geometry.Metric.ShortGeodesic
 import DifferentialGeometry.Geometry.Metric.CompactSourceDerivative
 import DifferentialGeometry.Geometry.Metric.NeighborhoodRetraction
 
-
-
-
-
-
-
-
 noncomputable section
 
 open Bundle Manifold Set DifferentialGeometry
@@ -29,8 +22,6 @@ variable [RiemannianBundle (TangentSpace 𝓘(ℝ, E) : M → Type _)]
   [PseudoEMetricSpace M] [IsRiemannianManifold 𝓘(ℝ, E) M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (TangentSpace 𝓘(ℝ, E) : M → Type _)]
 
-
-
 def ambientShortGeodesic (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (hg : IsMetricNorm (I := 𝓘(ℝ, E)) (M := M) g) (r : V → M)
     (p : ℝ × (V × V)) : M := shortGeodesic g hg (r p.2.1) (r p.2.2) p.1
@@ -41,9 +32,6 @@ theorem ambientShortGeodesic_embed (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (hleft : ∀ x, r (e x) = x) (t : ℝ) (x y : M) :
     ambientShortGeodesic g hg r (t, (e x, e y)) = shortGeodesic g hg x y t := by
   simp only [ambientShortGeodesic, hleft]
-
-
-
 
 theorem exists_ambientShortGeodesic_bound (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (hg : IsMetricNorm (I := 𝓘(ℝ, E)) (M := M) g)

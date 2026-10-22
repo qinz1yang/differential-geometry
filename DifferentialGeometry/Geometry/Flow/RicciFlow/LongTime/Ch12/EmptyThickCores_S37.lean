@@ -5,29 +5,19 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SeamImage_CX4
 
 set_option autoImplicit false
 
-/-!
-# CH12-S37 / G2: empty thick part, hence empty cores
-
-(i) non-negative branch: `Q1-scale` and vanishing normalized volume leave no `w`-thick point;
-(ii) transport of slice-emptiness to `postStage`, with the event-time case kept as an explicit
-hypothesis (a `RegularSlice` never sits at an event time);
-(iii) negative branch via `eventually_no_thick_points_CX6`.
--/
-
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.CheegerGromovCompactness
-open GC.LongTime Set Filter
+open DifferentialGeometry.RicciFlow.LongTime Set Filter
 open scoped Manifold ContDiff ENNReal Topology
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-/-- (i) Non-negative scalar branch: for every `w > 0` the `w`-thick part is eventually empty. -/
 theorem no_thick_slice_points_of_not_negative_S37 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ) (K : ℕ)
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ) (K : ℕ)
     (hW1 : ∃ (b T C : ℝ → ℝ), (∀ w : ℝ, 0 < w → 0 < b w) ∧ (∀ w, 0 < C w) ∧
       ∀ w : ℝ, 0 < w → ∀ s : RegularSlice F.observation, T w ≤ s.time →
       ∀ (p : s.stage.Carrier) (r : ℝ), 0 < r → r ≤ b w →
@@ -56,10 +46,8 @@ theorem no_thick_slice_points_of_not_negative_S37 {P : OrientedThreeStage.{u}} {
     MeasureTheory.measure_mono (Set.subset_univ _)
   exact absurd (h1.trans h2) (not_le.mpr htot)
 
-/-- (iii) Negative branch: the hypotheses are exactly those of `eventually_no_thick_points_CX6`,
-for every `w`. -/
 theorem no_thick_slice_points_of_negative_S37 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
     (hneg : EventuallyNegativeScalar_S13 F)
     (hextract : ∀ w : ℝ, 0 < w → ThickSequenceHasHyperbolicSubsequence_S13 Hp hdec hneg w)
@@ -73,7 +61,6 @@ theorem no_thick_slice_points_of_negative_S37 {P : OrientedThreeStage.{u}} {g : 
   exact ⟨T + 1, fun s hs p ρ hρ hcr hvol =>
     hT s (by linarith) p ⟨ρ, hρ, hcr, hvol⟩⟩
 
-/-- A positive non-event time is the time of a regular slice. -/
 theorem regularSlice_exists_of_not_eventTime_S37 {P : OrientedThreeStage.{u}} {g : P.Metric}
     (O : ObservationTower P g) (t : ℝ) (ht : 0 < t) (hnot : t ∉ O.eventTimes) :
     ∃ s : RegularSlice O, s.time = t := by
@@ -90,4 +77,4 @@ theorem regularSlice_exists_of_not_eventTime_S37 {P : OrientedThreeStage.{u}} {g
     rw [← O.eventTimes_inter t ht.le] at hmem
     exact hmem.1
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

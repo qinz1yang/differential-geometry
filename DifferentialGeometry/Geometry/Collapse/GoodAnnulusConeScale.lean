@@ -1,27 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.RescaledLimits.PointedLimit
 
-/-!
-# LC24: the model property of actual rescaled sequences (unconditional part)
-
-Blueprint 207A, LC24 (`cor:collapse-kl-metric-cone-scale`, A:20898–20951). The blueprint applies
-LC23 to the standing sequence at the modified scales, retaining the smooth compactness of KL
-6.10(3) (used only through its pointed Gromov–Hausdorff component) and the Tits-cone input LC21
-for the limits.
-
-This file PRODUCES LC23's sequential model property for aligned complete Riemannian sources with a
-positive scale function `ρ` and the buffered curvature bound `sec ≥ -(L_α ρ_α(p))⁻²` on
-`B(p, L_α ρ_α(p))`, `L_α → ∞`, from the central producer
-`exists_rescaled_pointed_limit_of_sectional_buffer` (lane W3-F1, LC05): the limits are complete
-proper geodesic spaces with nonnegative four-point comparison and Hausdorff dimension at most
-`dim E` (`sequentialModelProperty_of_sectional_buffer`). Combined with the LC23 binding
-`exists_riemannian_bounded_cone_scale` it gives LC24's conclusion for every model class that
-carries LC21 packages.
-
-LC24 itself is BLOCKED on the LC21 Tits-cone producer (existence of an LC21 package for every such
-limit; no blueprint row proves it). The composition is kept outside the library, see
-`build-logs/resume/sheet-W3-F4.md`, Addendum 3.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -29,7 +7,7 @@ open Set Filter
 open scoped Manifold ContDiff ENNReal Topology
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Comparison.Toponogov
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -42,10 +20,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [∀ α, IsManifold I ∞ (M α)] [∀ α, T2Space (TangentBundle I (M α))]
   [∀ α, SigmaCompactSpace (M α)] [∀ α, CompleteSpace (M α)]
 
-/-- LC23's sequential model property for actual rescaled sequences (unconditional): every
-sequence of indices `a j → ∞` and points `z j` has a subsequence along which the normalized
-manifolds `(M^{a j}, ρ(z j)⁻² g, z j)` converge pointedly to a complete proper geodesic space with
-nonnegative four-point comparison and Hausdorff dimension at most `dim E`. -/
 theorem sequentialModelProperty_of_sectional_buffer (g : ∀ α, SmoothRiemannianMetric I (M α))
     (hmetric : ∀ α a b, riemannianEDistOf (g α) a b = ENNReal.ofReal (dist a b))
     (ρ : ∀ α, M α → ℝ) (hρ : ∀ α x, 0 < ρ α x) {L : ℕ → ℝ} (hL : Tendsto L atTop atTop)

@@ -6,10 +6,10 @@ noncomputable section
 open Set Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold I3 ∞ M] [T2Space M]
@@ -119,7 +119,6 @@ private theorem SpatialNeck.half_collar_disjoint_of_level_slab
   refine ⟨nk₁.map.symm (γ 0), ⟨hzero, (abs_lt.mp hsmall).2⟩, ?_⟩
   exact (nk₁.map.right_inv (hγtarget 0 ⟨le_rfl, ht₀.1.le⟩)).trans (by simp [γ])
 
-
 universe u
 
 theorem exists_spatial_neck_disjoint_half_collars_tolerance :
@@ -180,4 +179,4 @@ theorem exists_spatial_neck_disjoint_half_collars_tolerance :
         ⟨z₀, ⟨lt_of_le_of_ne hz₀.1 (Ne.symm h₀), hz₀.2⟩, rfl⟩
         ⟨z₁, ⟨lt_of_le_of_ne hz₁.1 (Ne.symm h₁), hz₁.2⟩, hmeet⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

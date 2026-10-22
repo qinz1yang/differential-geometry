@@ -7,7 +7,7 @@ noncomputable section
 open Manifold Set
 open scoped Manifold ContDiff NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Entropy
+namespace DifferentialGeometry.RicciFlow.Entropy
 
 private theorem locallyLipschitzOn_density_core (n : ℕ) :
     LocallyLipschitzOn (Ioi (0 : ℝ) ×ˢ (univ : Set ℝ))
@@ -46,4 +46,4 @@ theorem locallyLipschitzOn_perelmanDensity_in_chart_of_spacetime_bounds
   exact locallyLipschitzOn_perelmanDensity LipschitzWith.prod_fst.locallyLipschitz.locallyLipschitzOn
     (h.mono (Set.prod_mono (subset_univ _) Subset.rfl)) (fun _ hx => hx.1) n
 
-end DifferentialGeometry.PDE.RicciFlow.Entropy
+end DifferentialGeometry.RicciFlow.Entropy

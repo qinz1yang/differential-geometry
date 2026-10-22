@@ -2,23 +2,13 @@ import DifferentialGeometry.Geometry.Fibration.ActualRawAlignment
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortGlobalBlockMapBridge
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeight
 
-/-!
-# Boundary port (lane B-PORT-A): TCP02 raw coordinates, circle exclusion, curvature buffer
-
-GENERATED from `DifferentialGeometry/Geometry/Fibration/ActualRawAlignment.lean` by `build-logs/scratch/B-PORT-A/gen_shared.py` (engine `portlib2.py`); do
-not edit by hand, re-run the script. Closed family → boundary family (`LocalPacketsOnB` /
-`LocalPacketsOnBF`, complete σ-compact carrier, regional `…On` families, ACTIVE edge `edgeB`); every
-ported declaration `x` ↦ `x_BAUGP` (namespaced `T.m` ↦ `TOn.m_BAUGP`). Substitution table and
-failure points: `build-logs/resume/state-B-PORT-A.md`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -46,8 +36,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
 section Raw
 
 open Classical in
-/-- TCP02's ORIGINAL raw circle coordinate `u_j`: the Euclidean factor of the circle adapted
-packet's normalized `(2, β₂)`-splitting at `j` (zero off the circle centres). -/
 def circleRaw_KA3_BAUGP
     (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (j : X) : X → ℝ² :=
@@ -58,8 +46,6 @@ def circleRaw_KA3_BAUGP
   else 0
 
 open Classical in
-/-- TCP02's ORIGINAL raw slim coordinate `u_j`: the real factor of the slim centre's normalized
-`(1, β₁)`-splitting at `j` (zero off the slim centres). -/
 def slimRaw_KA3_BAUGP (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (j : X) : X → ℝ :=
   if hj : j ∈ L.slim.centres then fun x =>
@@ -69,8 +55,6 @@ def slimRaw_KA3_BAUGP (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc
   else 0
 
 open Classical in
-/-- TCP02's ORIGINAL raw edge coordinate `u_j`: the real factor of the edge chart's normalized
-`(1, b)`-splitting at `j` (zero off the edge centres). -/
 def edgeRaw_KA3_BAUGP (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (j : X) : X → ℝ :=
   if hj : j ∈ L.edgeB.centres then
@@ -88,8 +72,6 @@ def edgeRaw_KA3_BAUGP (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc
     fun x => (C.split.toFun x).fst
   else 0
 
-/-- The edge chart's splitting as a normalized rank-one splitting at `j` with the raw coordinate
-`edgeRaw_KA3_BAUGP`. -/
 theorem exists_edge_split_KA3_BAUGP
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂) {j : X}
     (hj : j ∈ L.edgeB.centres) :
@@ -136,8 +118,6 @@ theorem slimRaw_KA3_eq_BAUGP (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σ
 end Raw
 
 omit [CompleteSpace X] [SigmaCompactSpace X] in
-/-- At a circle centre `i` (two-stratum), no normalized `(3, ν)`-splitting exists when
-`3ν ≤ β₃ < 1` (the rank-two stratum excludes `(3, β₃)`-splittings). -/
 theorem circle_no_three_KA3_BAUGP (Cf : CircleFamilyOn 𝓘(ℝ, E3) X ρ hρ β U₁ U₂) {i : X}
     (hi : i ∈ Cf.centres) {ν : ℝ} (hν : 3 * ν ≤ β 3) (hβ3 : β 3 < 1) :
     ¬ ∃ (W : Type) (mW : MetricSpace W), letI _w := mW
@@ -149,8 +129,6 @@ theorem circle_no_three_KA3_BAUGP (Cf : CircleFamilyOn 𝓘(ℝ, E3) X ρ hρ β
   exact h ⟨W, mW, w, ⟨@KleinerLottApprox.weaken X (mX.rescale (ρ i)⁻¹ (inv_pos.mpr (hρ i)))
     _ _ _ _ _ _ f hν hβ3⟩⟩
 
-/-- The curvature buffer of `LocalChartPackets` at a reference centre in the form of TCP02's
-kernel: `sec ≥ −σ/ρ(i)²` on `B(i, σ⁻¹ρ(i))` when `σ⁻¹ ≤ Lmax`, `0 < σ ≤ 1`. -/
 theorem tcp02_sectional_KA3_BAUGP
     (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     {σ : ℝ} (hσ : 0 < σ) (hσ1 : σ ≤ 1) (hL : σ⁻¹ ≤ Lmax) (i : X) (hiU : i ∈ U₁) :
@@ -164,6 +142,5 @@ theorem tcp02_sectional_KA3_BAUGP
   rw [he]
   have hr2 : 0 < (ρ i ^ 2)⁻¹ := by positivity
   nlinarith [mul_nonneg (mul_nonneg hσ.le hr2.le) (sub_nonneg.mpr hσ1)]
-
 
 end DifferentialGeometry.Geometry.Collapse

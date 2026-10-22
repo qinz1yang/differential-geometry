@@ -1,17 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.EdgeSourceHeights
 import DifferentialGeometry.Geometry.Collapse.EdgeModelDirectionTransferApplications
 
-/-!
-# LFR28 step 2, angular part: (LFR28.2) feeds LFR26
-
-Consumer of `eventually_abs_height_sub_axisDist_le` (LFR28.2) and
-`eventually_inverse_nearest_directions_close_radial` (LFR26): when the coarse-border charts' first
-coordinates converge to `t` uniformly on `B̄(q, 100Δ)`, LFR26 applies with `h = 20 √τ` (the blueprint
-uses `40 √τ`, A:27305), giving the comparison of EVERY pulled-back source nearest-set direction with
-EVERY radial inward model direction on the collar, `‖d j⁻¹ v_i − v‖ ≤ c` for
-`c > 40 √(20 √τ + τ)`. This is the angular input of (LFR28.4).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -35,10 +24,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [∀ i, IsManifold I ∞ (M i)]
   [ProperSpace N] [RiemannianBundle (fun x : N => TangentSpace I x)] [IsRiemannianManifold I N]
 
-/-- **LFR28.2 ⇒ LFR26.** Under LFR26's hypotheses with the height bound (LFR26.1) replaced by the
-uniform convergence `u_i ∘ j_i → t` on `B̄(q, 100Δ)` and `0 < τ`, `20 √τ < 1/100`: for every
-`c > 40 √(20 √τ + τ)`, eventually on the collar every pulled-back source nearest-set direction is
-within `c` of every radial inward model direction. -/
 theorem eventually_inverse_nearest_directions_close_radial_of_coarseBorder_height [∀ i, CompleteSpace (M i)]
     [CompleteSpace N] {r : ℕ∞} (hr : 2 ≤ r)
     (G : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : N → Type _))

@@ -16,7 +16,7 @@ import DifferentialGeometry.Topology.Manifold.ModelWithCorners
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Set Filter MeasureTheory
 open DifferentialGeometry.CheegerGromovCompactness CanonicalNeighborhood
@@ -115,7 +115,6 @@ private theorem continuousOn_lVelocity_real_parameter_family
   refine Bundle.TotalSpace.ext rfl ?_
   exact heq_of_eq (by
     simpa only [lVelocity, hzero, zero_add] using hsplit.symm)
-
 
 omit [I.Boundaryless] in
 private theorem continuous_lRegularizedLagrangian_real_parameter
@@ -460,4 +459,4 @@ theorem exists_lCost_time_upper_support_of_ancient
 
 end Normed
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

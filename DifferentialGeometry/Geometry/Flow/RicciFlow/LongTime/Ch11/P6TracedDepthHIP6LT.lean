@@ -1,37 +1,24 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6TracedDepthLateP6LT
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.CrossingDepthHI_P6LL
 
-/-!
-# late 主形 extendAt 层零件的逐 n HI + 窗口 pinching 版（O-CH11-P6LATE G3，后缀 `_P6LT`）
-
-`P6TracedDepthLateP6LT`（G2）的副本，D-17 选项 (A)（lead 08:3x 裁定）的两处改动：
-* `{a₀ : ℝ} (ha₀) (hHI)` → `{a₀ : ℕ → ℝ} (hHI)`（逐 n）+ `hbirthA : ∀ᶠ n, ∀ i hi b, 1 ≤ a₀ n · scale`；
-* `hpinch` 的 `EventSlabsPinched phi`（全体 slab）→ 窗口形 `∩ Ici (T₀ n)`（incoming slab 同）。
-零件：`curvatureOperatorLowerBoundAt_extendAt_of_pinched_window_P6LT`
-（`RetainedCoreHistoryExtendAtBefore:220` 窗口版）、`hpinch_of_extendAt_win_P6LT`（`hT₀` 把深度
-窗口推进 `[T₀, ∞)`）、`hanchor0_lateW_P6LT`（SLT 窗口版的 pinching 前提本来就是
-`[t − B/R, ∞)` 窗口）、`hsurvive / hextend / htraced` 的 `lateHI` 版（核心 = G3 的 (1)(2)）。证明其余逐字。
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
 namespace RetainedCoreHistory
 
-/-- `curvatureOperatorLowerBoundAt_extendAt_of_pinched` 的窗口版：pinching 只在 `[w, ∞)` 上要，`w ≤ v`。 -/
 theorem curvatureOperatorLowerBoundAt_extendAt_of_pinched_window_P6LT (H : RetainedCoreHistory.{u})
     (hend : H.time (Fin.last H.eventCount) = H.horizon) {s : ℝ}
     (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
@@ -72,7 +59,6 @@ theorem curvatureOperatorLowerBoundAt_extendAt_of_pinched_window_P6LT (H : Retai
 
 end RetainedCoreHistory
 
-/-- **`_P6LT`（基点 anchor，late records + 窗口 pinching）**：`hanchor0_late_P6LT` 的副本。 -/
 theorem RetainedCoreHistory.hanchor0_lateW_P6LT
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi)
@@ -198,8 +184,6 @@ theorem RetainedCoreHistory.hanchor0_lateW_P6LT
 
 namespace ObservedHistory
 
-/-- trace-local pinching ⇐ 窗口 pinching（`_P6LT`）：`hpinch_of_extendAt_P6D2` 的窗口版，深度 `T` 的窗口
-`[ts − T/R, ts]` eventually 落在 `[T₀, ∞)` 里（`hT₀`）。 -/
 theorem hpinch_of_extendAt_win_P6LT
     {phi : ℝ → ℝ}
     {s t T₀ : ℕ → ℝ} {H : ℕ → RetainedCoreHistory.{u}}
@@ -241,7 +225,6 @@ theorem hpinch_of_extendAt_win_P6LT
   exact (H n).curvatureOperatorLowerBoundAt_extendAt_of_pinched_window_P6LT (hend n) (G n) (hGi n)
     (hat n) (hts n) (hpinch n).1 (hpinch n).2 v (hn.trans hv) _
 
-/-- **`_P6LT`（单步 survival，逐 n HI + 窗口 pinching）**。 -/
 theorem hsurvive_of_extendAt_lateHI_P6LT
     {Ctime : ℝ≥0} {phi : ℝ → ℝ}
     (hphi : Perelman.AdmissiblePinchingFunction phi)
@@ -329,7 +312,6 @@ theorem hsurvive_of_extendAt_lateHI_P6LT
     linarith
   · nlinarith [hqR n]
 
-/-- **`_P6LT`（`hextend`，逐 n HI + 窗口 pinching）**。 -/
 theorem hextend_of_extendAt_lateHI_P6LT
     {Ctime : ℝ≥0} {phi : ℝ → ℝ}
     (hphi : Perelman.AdmissiblePinchingFunction phi)
@@ -404,7 +386,6 @@ theorem hextend_of_extendAt_lateHI_P6LT
     hqcan hpar hscale hbirthA hθcap hpinch hslab hat hts hderG hqR hnot hT₀ hRt hσ hT hM ys hys hext
     hanc
 
-/-- **`_P6LT`（`htraced`，逐 n HI + 窗口 pinching）**。 -/
 theorem exists_subseq_htraced_extendAt_lateHI_P6LT
     {Ctime : ℝ≥0} {phi : ℝ → ℝ}
     (hphi : Perelman.AdmissiblePinchingFunction phi)
@@ -537,4 +518,4 @@ theorem exists_subseq_htraced_extendAt_lateHI_P6LT
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

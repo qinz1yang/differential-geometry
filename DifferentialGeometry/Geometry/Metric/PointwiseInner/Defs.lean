@@ -2,7 +2,6 @@ import DifferentialGeometry.Geometry.Metric.PointwiseInner.DualMetric
 import DifferentialGeometry.Tensor.RSTensor.Defs
 import Mathlib.Analysis.Real.Sqrt
 
-
 noncomputable section
 
 open Manifold Set Filter Bundle DifferentialGeometry.Tensor0SBundle
@@ -10,7 +9,6 @@ open scoped Manifold Topology ContDiff BigOperators Matrix
 
 namespace DifferentialGeometry
 namespace TensorMetric
-
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]

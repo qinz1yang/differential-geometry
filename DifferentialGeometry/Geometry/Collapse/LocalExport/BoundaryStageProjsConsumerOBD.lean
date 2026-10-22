@@ -1,17 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageProjsOBD
 
-/-!
-# Consumers of the stage lift kernels (lane S-BD2, suffix `_OBD`), group G7a
-
-* `chartPiece_univ_OBD`: the chart piece of `exists_chartPiece_of_embedding_OBD` for the translation
-  parametrization of `ℝ²` (`B = univ`);
-* `chartedBase_univ_OBD`: `ℝ²` as a subset with translated embedded parametrizations is a smooth
-  manifold with smooth inclusion (`exists_smoothChartedBase_OBD`);
-* **`BoundaryGaf02ChainE.exists_boundaryStageProjs_OBD`**: the three stages of a decomposition on
-  the whole-fibre layer v2b as smooth stages over `W`, each with its identification
-  `StageIdentSrc_LND74` against `dec.bases` (premise: the open edge parent lies in `W°`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -19,10 +7,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Analysis DifferentialGeometry.Topology GC.GraphManifold
-  GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -77,15 +65,11 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
   {DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
 
-
 namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
 include C in
-/-- **The three stages of the decomposition over `W`** (G7a): circle `q₀` (`k = 2`, parent `X₁`),
-slim `f₃` (`k = 1`, parent `X₃`) and the edge stage `q₁` (parent the open edge parent, height `T`,
-level `4Δ`), with their identifications against `dec.bases`. -/
 theorem exists_boundaryStageProjs_OBD (dec : BoundaryActualDecompositionV2b C.toChain)
     (hint : dec.bases.edgeParent ⊆ (W.interior : Set W.Carrier)) :
     (∃ (Q : StageProj74 W 2)

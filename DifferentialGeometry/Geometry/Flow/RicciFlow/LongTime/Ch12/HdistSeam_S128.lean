@@ -2,25 +2,18 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HDd4_S101
 
 set_option autoImplicit false
 
-/-! # CH12-S128 G2a: `hdist_S128` = `hdist_S123` with the binder `hSW'` (v2: extra hypothesis `δ ≤ L i' / 4`)
-
-Ruling B (lead) : `hflow` is kept same-window; the seam time `u = 2^{j+1}T` is chained here.  `r` in window `j`
-(`dyadicIndex_CX5 T r = j`), `t > u := 2^{j+1}T`: step 1 at `(u,t)` (both in closed window `j+1`) with `δ = L/64`,
-step 2 at `(r,u)` (both in closed window `j`) with `δ = 2 (L/64) + L/8`; `dist_r < 2 δ₂ + L/8 = 7L/16 < L/2`.
-The `δ`-flexible hypothesis avoids both `member_of_drift_S90` and an h_old path-lifting. -/
-
 noncomputable section
 open Set Filter Topology DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Tensor.RSTensor
-open Manifold GC.LongTime DifferentialGeometry.CheegerGromovCompactness
+open Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff ENNReal
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 theorem hdist_S128 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (wstar a : ℝ)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (wstar a : ℝ)
     (old : ℕ) (Hold : Fin old → FiniteVolumeHyperbolicModel.{u}) (sold : Fin old → ℝ)
     (mold : ∀ i (t : ℝ), sold i ≤ t → (Hold i).Carrier → (postStage F.observation t).Carrier)
     (Rold : Fin old → ℝ) (H : FiniteVolumeHyperbolicModel.{u}) (S : LatePointSequence_S13 F)
@@ -164,13 +157,13 @@ theorem hdist_S128 {P : OrientedThreeStage.{u}} {g : P.Metric}
       (mold i' t hti q) (smoothedPhysicalMap_CX5 H T hT θ f E t ht H.basepoint) = 0 := by
     rw [hxq]; exact riemannianEDistOf_self _ _
   by_cases hcase : t ≤ 2 ^ (j + 1) * T
-  · -- same window
+  ·
     have h := hSW' i' r t hr ht hri hti hrt htr ⟨j, ⟨hj1, hj2.le⟩, ⟨hj1.trans hrt, hcase⟩⟩ q hq (L i' / 16)
       (by positivity) (by linarith) (by rw [hzero]; exact ENNReal.ofReal_pos.mpr (by positivity))
     refine lt_of_lt_of_le h ?_
     apply ENNReal.ofReal_le_ofReal
     linarith
-  · -- seam at u = 2^(j+1) T
+  ·
     rw [not_le] at hcase
     set u : ℝ := 2 ^ (j + 1) * T with hu
     have hru : r ≤ u := hj2.le
@@ -191,5 +184,4 @@ theorem hdist_S128 {P : OrientedThreeStage.{u}} {g : P.Metric}
     apply ENNReal.ofReal_le_ofReal
     linarith
 
-
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

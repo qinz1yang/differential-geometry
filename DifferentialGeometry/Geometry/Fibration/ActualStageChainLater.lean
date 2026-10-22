@@ -1,39 +1,13 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainPatches
 import DifferentialGeometry.Geometry.Metric.UniformCutoffConsumer
 
-/-!
-# GAF02 BASES, sixth step (algebra): the later transports `Θ_j` of the chain
-
-Blueprint `master207B.tex`, CGP08 (B:4259–4316); external draft 59 §4 "第六步" (D59-5); review 66
-§5.3 (D66-7: the descent of the ACTUAL third-stage cutoff through the `gafStageTags` inclusions, not
-only `Q₃ ⊆ Q₂`; an image-neighbourhood smoothness exit `ContDiffAt Ψ₃ (g₂ p)` from native-tube
-smoothness + closed-support localization + off-support identity). Indexed by ONE chain `C`.
-
-* Tag facts: `gafStageQ_two_le_one_BAS` (`Q₃ ≤ Q₂` from `cgpQ3Tags ⊆ cgpQ2Tags`),
-  `starProjection_apply_of_mem_tags_BAS`, `apply_eq_zero_of_mem_stageQ_BAS`.
-* **`third_stage_factors_through_Q2`**: `gafStageThreeCutoff_starProjection_BAS` (`ψ₃ ∘ π₂ = ψ₃`:
-  the slim blocks are `Q₂`-coordinates), `Gaf02Chain.Ψ₃₂_BAS` (the draft's
-  `Ψ₃₂ = adjustmentMap Q₃ (π₃ ∘ a₂) (ψ₃ ∘ π₂)`), `Gaf02Chain.Ψ₃₂_eq_Ψ₃_BAS`,
-  `Gaf02Chain.third_stage_factors_through_Q2_BAS`: `π₂ E = Ψ₃₂ ∘ f₂` at EVERY point (never
-  `π₂ g₂ = π₂ E`).
-* `Gaf02Chain.Θ_BAS st` (`Θ₁ = Ψ₃ ∘ Ψ₂`, `Θ₂ = Ψ₃₂`, `Θ₃ = id`), `Gaf02Chain.final_factor_BAS`
-  (`π_st E = Θ_st ∘ f_st` everywhere), block retention `Gaf02Chain.theta_retains_circle_BAS`,
-  `Gaf02Chain.theta_retains_edge_BAS`.
-* Image-neighbourhood smoothness: `contDiffAt_adjust_of_tube_BAS` (kernel),
-  `Gaf02Chain.contDiffAt_Ψ₂_BAS` (`Ψ₂` at `g₁ p`), `Gaf02Chain.contDiffAt_Ψ₃_BAS` (`Ψ₃` at `g₂ p`),
-  `Gaf02Chain.contDiffAt_theta_BAS` (`Θ_st` at `f_st p`, every `p`).
-* Bases: `Gaf02Chain.markedBase_BAS st` (`V_st⁰ = ⋃_j V_j⁰`), `Gaf02Chain.finalBase_BAS st`
-  (`W_st = Θ_st(V_st⁰)`), patch identification `Gaf02Chain.finalBase_inter_circle_BAS`,
-  `Gaf02Chain.finalBase_inter_edge_BAS` (`W ∩ {marked j} = Θ(V_j⁰)`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -47,9 +21,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 attribute [local instance] LocalChartPackets.instMetricN LocalChartPackets.instChartedN
   LocalChartPackets.instMetricC
 
-/-- **Smoothness of an adjustment at a point** (CFS18 without a global extension): if `ψ` is smooth
-at `z` and, when `z ∈ tsupport ψ`, the smoothing map is smooth at `π_Q z`, then
-`adjustmentMap Q (π_Q ∘ a) ψ` is smooth at `z` (off the closed support it is the identity nearby). -/
 theorem contDiffAt_adjust_of_tube_BAS {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
     (Q : Submodule ℝ H) [Q.HasOrthogonalProjection] (a : H → H)
     (ψ : H → ℝ) {z : H} (hψ : ContDiffAt ℝ ∞ ψ z)
@@ -74,7 +45,6 @@ section Tags
 variable (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
   T V)
 
-/-- `π_st` keeps the blocks of its tags. -/
 theorem starProjection_apply_of_mem_tags_BAS {st : Fin 3} {t : CGPTag P.toLocalChartFamily P.zero}
     (ht : t ∈ gafStageTags P.toLocalChartFamily P.zero st)
     (z : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) :
@@ -83,7 +53,6 @@ theorem starProjection_apply_of_mem_tags_BAS {st : Fin 3} {t : CGPTag P.toLocalC
   rw [gafStageQ_starProjection]
   simp only [blockRestrict_apply, ht, ↓reduceIte]
 
-/-- A vector of `Q_st` vanishes on the blocks of the other tags. -/
 theorem apply_eq_zero_of_mem_stageQ_BAS {st : Fin 3} {t : CGPTag P.toLocalChartFamily P.zero}
     (ht : t ∉ gafStageTags P.toLocalChartFamily P.zero st)
     {q : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)}
@@ -94,7 +63,6 @@ theorem apply_eq_zero_of_mem_stageQ_BAS {st : Fin 3} {t : CGPTag P.toLocalChartF
   rw [← h]
   simp only [blockRestrict_apply, ht, ↓reduceIte]
 
-/-- `Q₃ ≤ Q₂` from the actual tag inclusion `cgpQ3Tags ⊆ cgpQ2Tags`. -/
 theorem gafStageQ_two_le_one_BAS :
     gafStageQ P.toLocalChartFamily P.zero 2 ≤ gafStageQ P.toLocalChartFamily P.zero 1 := by
   classical
@@ -116,9 +84,6 @@ theorem gafStageQ_two_le_one_BAS :
     rw [gafStageQ_starProjection]
     simp only [blockRestrict_apply, ht, ↓reduceIte]
 
-/-- **The actual third-stage cutoff descends to `Q₂`** (`third_stage_factors_through_Q2`): the slim
-vectors and markers are `Q₂`-coordinates (`cgpQ2Tags` contains every slim tag), so
-`ψ₃(π₂ z) = ψ₃(z)`. -/
 theorem gafStageThreeCutoff_starProjection_BAS
     (z : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) :
     gafStageThreeCutoff P.toLocalChartFamily P.zero
@@ -151,7 +116,6 @@ variable {P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' 
     T V}
   {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-/-- The draft's `Ψ₃₂ = adjustmentMap Q₃ (π₃ ∘ a₂) (ψ₃ ∘ π₂)` (the third adjustment through `Q₂`). -/
 def Ψ₃₂_BAS (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
     BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →
       BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) :=
@@ -160,7 +124,6 @@ def Ψ₃₂_BAS (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
     (gafStageThreeCutoff P.toLocalChartFamily P.zero ∘
       (gafStageQ P.toLocalChartFamily P.zero 1).starProjection)
 
-/-- `Ψ₃₂ = Ψ₃` (the actual cutoff is `π₂`-invariant). -/
 theorem Ψ₃₂_eq_Ψ₃_BAS (C : Gaf02Chain P Kj Ξ Γ S eg c cw) : C.Ψ₃₂_BAS = C.Ψ₃ := by
   have h : gafStageThreeCutoff P.toLocalChartFamily P.zero ∘
       (gafStageQ P.toLocalChartFamily P.zero 1).starProjection =
@@ -169,8 +132,6 @@ theorem Ψ₃₂_eq_Ψ₃_BAS (C : Gaf02Chain P Kj Ξ Γ S eg c cw) : C.Ψ₃₂
   rw [Ψ₃₂_BAS, h]
   rfl
 
-/-- **`third_stage_factors_through_Q2`** (draft 59 §4 sixth step, D66-7): `ψ₃ ∘ π₂ = ψ₃` and
-`π₂ E = Ψ₃₂ ∘ f₂` at EVERY point (`f₂ = π₂ g₂`; never `π₂ g₂ = π₂ E`). -/
 theorem third_stage_factors_through_Q2_BAS (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
     (∀ z, gafStageThreeCutoff P.toLocalChartFamily P.zero
         ((gafStageQ P.toLocalChartFamily P.zero 1).starProjection z) =
@@ -184,13 +145,11 @@ theorem third_stage_factors_through_Q2_BAS (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
     (fun z => Submodule.starProjection_apply_mem _ _) (gafStageThreeCutoff_starProjection_BAS P)
     C.g₂ p
 
-/-- The later transports `Θ₁ = Ψ₃ ∘ Ψ₂`, `Θ₂ = Ψ₃₂`, `Θ₃ = id`. -/
 def Θ_BAS (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (st : Fin 3) :
     BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →
       BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) :=
   ![C.Ψ₃ ∘ C.Ψ₂, C.Ψ₃₂_BAS, id] st
 
-/-- **The final factorization** `π_st E = Θ_st ∘ f_st` at every point. -/
 theorem final_factor_BAS (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (st : Fin 3) (p : X) :
     (gafStageQ P.toLocalChartFamily P.zero st).starProjection (C.E p) =
       C.Θ_BAS st (C.stageMap_BAS st p) := by
@@ -202,7 +161,6 @@ theorem final_factor_BAS (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (st : Fin 3) (p :
   · exact C.third_stage_factors_through_Q2_BAS.2 p
   · rfl
 
-/-- **`Θ₁` keeps every circle block** (circle tags are not `Q₂`-tags). -/
 theorem theta_retains_circle_BAS (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
     (j : P.toLocalChartFamily.circle.finite_centres.toFinset)
     (w : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) :
@@ -231,7 +189,6 @@ theorem theta_retains_circle_BAS (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
   · rw [gafCircleMarker, blockMarkerCLM_apply, hy]
     rfl
 
-/-- **`Θ₂` keeps every edge block** (edge tags are not `Q₃`-tags). -/
 theorem theta_retains_edge_BAS (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
     (j : P.edge.finite_centres.toFinset)
     (w : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) :
@@ -263,7 +220,6 @@ theorem theta_retains_edge_BAS (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
   · rw [gafEdgeMarker, blockMarkerCLM_apply, hy]
     rfl
 
-/-- The slot's smoothing map is smooth at every point of the open domain `Ω_st`. -/
 theorem slot_contDiffAt_BAS (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (st : Fin 3)
     {x y : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)}
     (hx : x ∈ gafCloud P.toLocalChartFamily P.zero st) (hy : y ∈ ball x (S st * ρ (C.sel st x))) :
@@ -274,8 +230,6 @@ theorem slot_contDiffAt_BAS (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (st : Fin 3)
     mem_iUnion₂.mpr ⟨x, hx, hy⟩
   exact ((C.slot st).smooth y hmem).contDiffAt (hopen.mem_nhds hmem)
 
-/-- **Image-neighbourhood smoothness of `Ψ₂` at `g₁ p`** (CFS18: the scale is positive at `g₁ p`,
-the closed support localizes to the native tube, off it `Ψ₂ = id` nearby). -/
 theorem contDiffAt_Ψ₂_BAS (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (p : X) :
     ContDiffAt ℝ ∞ C.Ψ₂ (C.g₁ p) := by
   have cb := C.cutoff_bindings
@@ -291,8 +245,6 @@ theorem contDiffAt_Ψ₂_BAS (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (p : X) :
   obtain ⟨hx, hy⟩ := (C.stage_input_mem_tube p).2.1 hz
   exact C.slot_contDiffAt_BAS 1 hx hy
 
-/-- **Image-neighbourhood smoothness of `Ψ₃` at `g₂ p`** (D66-7: native-tube smoothness on the
-closed support, identity off it; `ψ₃` is smooth). -/
 theorem contDiffAt_Ψ₃_BAS (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (p : X) :
     ContDiffAt ℝ ∞ C.Ψ₃ (C.g₂ p) := by
   have cb := C.cutoff_bindings
@@ -300,8 +252,6 @@ theorem contDiffAt_Ψ₃_BAS (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (p : X) :
   obtain ⟨hx, hy⟩ := (C.stage_input_mem_tube p).2.2 hz
   exact C.slot_contDiffAt_BAS 2 hx hy
 
-/-- **The later transports are smooth at the stage images**: `Θ_st` is smooth at `f_st p` for
-every `p` (`Θ₁` at `g₁ p`, `Θ₂ = Ψ₃₂` at `π₂ g₂ p` by the `π₂`-invariance, `Θ₃ = id`). -/
 theorem contDiffAt_theta_BAS (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (st : Fin 3) (p : X) :
     ContDiffAt ℝ ∞ (C.Θ_BAS st) (C.stageMap_BAS st p) := by
   fin_cases st
@@ -317,17 +267,14 @@ theorem contDiffAt_theta_BAS (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (st : Fin 3) 
       (gafStageThreeCutoff_starProjection_BAS P) (C.contDiffAt_Ψ₃_BAS p)
   · exact contDiffAt_id
 
-/-- The marked stage bases `V_st⁰ = ⋃_j V_j⁰` (circle, edge, slim patches of the chain). -/
 def markedBase_BAS (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (st : Fin 3) :
     Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) :=
   ![⋃ j, C.circlePatch_BAS j, ⋃ j, C.edgePatch_BAS j, ⋃ j, C.slimPatch_BAS j] st
 
-/-- The final bases `W_st = Θ_st(V_st⁰)`. -/
 def finalBase_BAS (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (st : Fin 3) :
     Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) :=
   C.Θ_BAS st '' C.markedBase_BAS st
 
-/-- **Patch identification, circle stage**: `W₁ ∩ {v_j > .9R_j, ‖u_j‖ < 5.5R_j} = Θ₁(V_j⁰)`. -/
 theorem finalBase_inter_circle_BAS (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
     (j : P.toLocalChartFamily.circle.finite_centres.toFinset) :
     C.finalBase_BAS 0 ∩ markedCondition_BPRE (gafCircleVector P j) (gafCircleMarker P j) (ρ j.1) 1 =
@@ -341,7 +288,6 @@ theorem finalBase_inter_circle_BAS (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
     (fun k => ρ k.1) (fun _ => 1) (C.Θ_BAS 0)
     (fun k w _ => C.theta_retains_circle_BAS k w) j
 
-/-- **Patch identification, edge stage**: `W₂ ∩ {v_j > .9R_j, |u_j| < 5.5ΔR_j} = Θ₂(V_j⁰)`. -/
 theorem finalBase_inter_edge_BAS (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
     (j : P.edge.finite_centres.toFinset) :
     C.finalBase_BAS 1 ∩ markedCondition_BPRE (axisCoordCLM_BAS.comp (gafEdgeVector

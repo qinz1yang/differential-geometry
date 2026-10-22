@@ -2,24 +2,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6BufferedTran
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6LeftBadSequenceCXST
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TowerInductionStep
 
-/-!
-# S-c G2：用 buffered transfer 替换 `hstab`（O-CH11-STAB2 G2，后缀 `_P6ST2`）
-
-`P6StagePostCoverP6S2.stage_class_left_bad_P6S2` 的 `hstab`（左邻域全 Good ⇒ 同常数 post witness，D-9 判为缺
-margins / footprint）在本文件被换成 **footprint binder `hfoot`**：只在实际 post 点 `y` 的 crossing 对 `(p', q)`
-（`HEq y q`）上要求 `BufferedFootprintData_P6ST2`（纯 event 几何，不含左侧 Good）。左侧二分改用 **margin 版**
-fine 谓词 `∃ W : SCW ηfine C1 C2, chart ∧ HasMargins m`：左邻域全 fine-margin-Good ⇒ 合同的 `fine` 字段
-（`v n → s` 落入邻域，slab 内 history 度量 = event incoming 度量）⇒ G1 transfer ⇒ 目标层 witness，与
-`hsel : ¬ Good_{ηout, C1out, C2out}` 矛盾；否则得任意近的左侧 fine-margin 坏点（`LeftBadAt_CXST` 形）。
-精度：`hsel` 在 `ηout`，左坏点在 `ηfine ≤ neckModelTolerance (ηout/2)`（带 margins `m`）；常数 `2C1 ≤ C1out`、
-`1000C2 ≤ C2out` 在 selection 之前固定。
-
-序列版（实际高曲率 stage 序列，D-10 减弱方向）：`hfoot` 只需 `∀ᶠ n`（eventual 版）或 `∃ᶠ n`（subsequence 版，
-`extraction_of_frequently_atTop` 抽子列，再接 CX-STAGE `scaled_left_bad_sequence_CXST` 得
-`Qₙ(σₙ − vₙ) → 0`）。
-无新 def / 具名 Prop；fine-margin 谓词逐处内联。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -28,13 +10,12 @@ open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open scoped Manifold NNReal Topology ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 open Perelman.CanonicalNeighborhood.FiniteHorn
 
-/-- fine-margin witness 存在性在 stage / 度量 / 点的 `HEq` 下不变。 -/
 theorem fineMargin_iff_heq_P6ST2 {P Q : OrientedThreeStage.{u}} (hPQ : P = Q) {g : P.Metric}
     {g' : Q.Metric} (hg : HEq g g') {x : P.Carrier} {x' : Q.Carrier} (hx : HEq x x')
     {eps C1 C2 m : ℝ} :
@@ -48,7 +29,6 @@ theorem fineMargin_iff_heq_P6ST2 {P Q : OrientedThreeStage.{u}} (hPQ : P = Q) {g
 
 namespace ObservedHistory
 
-/-- slab 内的时刻属于 `[0, horizon]`。 -/
 theorem mem_Icc_of_mem_slab_P6ST2 (H : ObservedHistory.{u}) (i : Fin H.eventCount) {t : ℝ}
     (ht : t ∈ Ioo (H.time i.castSucc) (H.time i.succ)) : t ∈ Icc (0 : ℝ) H.horizon := by
   have h0 : 0 ≤ H.time i.castSucc := by
@@ -58,7 +38,6 @@ theorem mem_Icc_of_mem_slab_P6ST2 (H : ObservedHistory.{u}) (i : Fin H.eventCoun
     (H.time_strictMono.monotone (Fin.le_last _)).trans H.time_le_horizon
   exact ⟨h0.trans ht.1.le, ht.2.le.trans h1⟩
 
-/-- slab `[time castSucc, time succ)` 内 `activeStage = castSucc`。 -/
 theorem activeStage_eq_castSucc_P6ST2 (H : ObservedHistory.{u}) (i : Fin H.eventCount)
     (t : Icc (0 : ℝ) H.horizon) (h0 : H.time i.castSucc ≤ t) (h1 : (t : ℝ) < H.time i.succ) :
     H.activeStage t = i.castSucc := by
@@ -67,8 +46,6 @@ theorem activeStage_eq_castSucc_P6ST2 (H : ObservedHistory.{u}) (i : Fin H.event
   have hsk : i.succ ≤ k := Fin.castSucc_lt_iff_succ_le.mp (not_le.mp hlt)
   exact absurd (lt_of_lt_of_le h1 ((H.time_strictMono.monotone hsk).trans hk)) (lt_irrefl _)
 
-/-- **slab 换元**：slab 内时刻 `t`，history 层 fine-margin witness（`stageMetric (activeStage t) t`、点 `z`）⟺
-event 层（`(event i).incoming.flow.base.metric t`、`HEq z z'`）。 -/
 theorem fineMargin_slab_iff_P6ST2 {H : ObservedHistory.{u}} (i : Fin H.eventCount)
     {t : Icc (0 : ℝ) H.horizon} (h0 : H.time i.castSucc ≤ t) (h1 : (t : ℝ) < H.time i.succ)
     {z : (H.stageAt t).Carrier} {z' : (H.stage i.castSucc).Carrier} (hz : HEq z z')
@@ -88,10 +65,6 @@ namespace GeometricCutoffRecord
 
 variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {p : CutoffParameters}
 
-/-- **G2 主定理（`hstab` → `hfoot`）**：stage 时刻 `σ = time i.succ` 的 post 点 `y` 若
-`¬ Good_{ηout, C1out, C2out}`，则 `σ` 左侧任意近处有 **fine-margin 坏点**（无 `ηfine` 精度、带 margins `m` 的
-witness），`LeftBadAt_CXST` 形。输入：S-a（`hcapW`，目标层）与 `hfoot`（只在 `y` 的 crossing 对上的
-`BufferedFootprintData_P6ST2`）；左邻域全 fine-margin-Good 的支经 G1 transfer 与 `hsel` 矛盾。 -/
 theorem stage_class_left_bad_P6ST2 (R : GeometricCutoffRecord H i p)
     {ηfine ηout C1 C2 m C1out C2out : ℝ} {k : ℕ} {Ctime : ℝ≥0}
     (h1 : 2 * C1 ≤ C1out) (h2 : 1000 * C2 ≤ C2out) (hle : ηfine ≤ neckModelTolerance (ηout / 2))
@@ -157,8 +130,6 @@ namespace ObservedHistory
 variable {Kh : ℕ → ObservedHistory.{u}} {i : ∀ n, Fin (Kh n).eventCount}
   {pp : ℕ → CutoffParameters}
 
-/-- **eventual 版（实际 stage 序列）**：`hfoot` 只需 eventually（在实际 post 点 `y n` 的 crossing 对上）⇒
-eventually 每个 stage 左侧有任意近的 fine-margin 坏点。 -/
 theorem stage_class_left_bad_eventually_P6ST2
     (R : ∀ n, GeometricCutoffRecord (Kh n) (i n) (pp n))
     {ηfine ηout C1 C2 m C1out C2out : ℝ} {k : ℕ} {Ctime : ℝ≥0}
@@ -179,9 +150,6 @@ theorem stage_class_left_bad_eventually_P6ST2
   hfoot.mono fun n hn =>
     (R n).stage_class_left_bad_P6ST2 h1 h2 hle (hcapW n) hn (hsel n)
 
-/-- **subsequence 版（实际高曲率 stage 序列）**：`hfoot` 只需 frequently ⇒ 抽子列 `φ`，沿子列每个 stage
-有 slab 内 fine-margin 坏点 `(v n, z n)`，且对任意正尺度 `Q` 有 `Q (φ n) · (σ_{φ n} − v n) → 0`
-（CX-STAGE `scaled_left_bad_sequence_CXST`）。 -/
 theorem stage_class_left_bad_subseq_P6ST2
     (R : ∀ n, GeometricCutoffRecord (Kh n) (i n) (pp n))
     {ηfine ηout C1 C2 m C1out C2out : ℝ} {k : ℕ} {Ctime : ℝ≥0}
@@ -212,4 +180,4 @@ theorem stage_class_left_bad_subseq_P6ST2
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

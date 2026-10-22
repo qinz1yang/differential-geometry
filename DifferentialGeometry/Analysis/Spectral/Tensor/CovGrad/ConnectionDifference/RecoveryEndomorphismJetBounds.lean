@@ -10,7 +10,6 @@ open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
-
 open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff BigOperators Matrix
 
@@ -21,7 +20,7 @@ namespace TensorSpectral
 
 open DifferentialGeometry.Integral.L2
 
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.Analysis.Sobolev
+open DifferentialGeometry.RicciFlow DifferentialGeometry.Analysis.Sobolev
     DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Spectral.DeTurck
 open DifferentialGeometry.Analysis.Sobolev.TensorHilbert
@@ -329,8 +328,8 @@ omit [SigmaCompactSpace M] in
 private lemma flatTermVec_self_eq_zero (g₀ : SmoothRiemannianMetric I M) (kind : Bool) (x : M)
     (om : Tensor0SSpace 1 I x) (v0 : TangentSpace I x) :
     flatTermVec (I := I) g₀ g₀ kind x om v0 = 0 := by
-  have hcd : PDE.DeTurck.connectionDifference (I := I) g₀ g₀ x = 0 := by
-    rw [PDE.DeTurck.connectionDifference_self]; rfl
+  have hcd : RicciFlow.DeTurck.connectionDifference (I := I) g₀ g₀ x = 0 := by
+    rw [RicciFlow.DeTurck.connectionDifference_self]; rfl
   cases kind with
   | true =>
       simp only [flatTermVec, ite_true, hcd, zero_apply, neg_zero]

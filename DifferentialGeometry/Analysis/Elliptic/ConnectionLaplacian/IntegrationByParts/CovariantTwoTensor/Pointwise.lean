@@ -6,9 +6,7 @@ open DifferentialGeometry.TensorMetric (covariantTensorInnerPointwise lowerAllUp
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Connection
 
-
 noncomputable section
-
 
 open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
     CovariantDerivative

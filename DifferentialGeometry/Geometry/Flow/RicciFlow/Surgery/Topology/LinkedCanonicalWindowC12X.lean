@@ -3,25 +3,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FinitePrese
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FullMetricModels
 import DifferentialGeometry.Geometry.Neck.OrderReduction
 
-/-!
-# Linked canonical cap windows (C12X, S10 step 3 helper)
-
-`hasLinkedCanonicalWindow_C12X` is `hasCanonicalWindow` together with the link between the
-insertion datum `(δ', k)` and the static neck: `δ' ≤ S.delta ∧ 2 * ⌊δ'⁻¹⌋₊ ≤ k` (body verbatim
-as ch11 `linkedCanonicalWindow_C11E`).  The Horn producer gets it from its high-order original
-neck datum:
-
-* `normalizedDatum.exists_highOrder_of_heq_lowerOrder_C12X`: a datum that is (HEq to) a lowered
-  datum has a same-map datum of the high order;
-* `normalizedDatum.offsetPoint_congr_C12X`, `recenteringMap_congr_C12X`: offset point and
-  recentering map only depend on the datum map;
-* `CanonicalStaticInsertionWitness.exists_transfer_C12X`: a canonical witness moves to a datum with
-  the same centre, precision, map and side and larger order, with the same window metric;
-* `exists_linked_upgrade_C12X`: the Horn situation in one step;
-* `hasLinkedCanonicalWindow_of_finite_metric_stage_C12X`: sibling of the Horn producer's private
-  `hasCanonicalWindow_of_finite_metric_stage` with the upgraded witness family.
--/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -29,7 +10,7 @@ open Set Function TopologicalSpace Manifold
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Topology.ThreeManifold.Surgery
 open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Manifold
-open DifferentialGeometry.PDE.RicciFlow.StandardCap DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.RicciFlow.StandardCap DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.Geometry.Neck.normalizedDatum
@@ -40,7 +21,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   {g : SmoothRiemannianMetric I M} {δ : ℝ}
 
-/-- A datum is the lowering of any higher-order datum with the same map and side. -/
 theorem eq_lowerOrder_of_map_eq_C12X {x₀ : M} {j k : ℕ} (d : normalizedDatum g x₀ δ j)
     (dH : normalizedDatum g x₀ δ k) (hjk : j ≤ k) (hmap : d.map = dH.map)
     (hside : d.retainedSide = dH.retainedSide) : d = dH.lowerOrder hjk := by
@@ -50,14 +30,12 @@ theorem eq_lowerOrder_of_map_eq_C12X {x₀ : M} {j k : ℕ} (d : normalizedDatum
   cases hside
   rfl
 
-/-- The offset point only depends on the datum map. -/
 theorem offsetPoint_congr_C12X {x₀ x₀' : M} {j k : ℕ} (d : normalizedDatum g x₀ δ j)
     (d' : normalizedDatum g x₀' δ k) (hmap : d.map = d'.map) {σ : ℝ} (hσ : σ ^ 2 = 1) :
     d.offsetPoint hσ = d'.offsetPoint hσ := by
   unfold offsetPoint
   rw [hmap]
 
-/-- The recentering map only depends on the datum map. -/
 theorem recenteringMap_congr_C12X {x₀ x₀' : M} {j k : ℕ} (d : normalizedDatum g x₀ δ j)
     (d' : normalizedDatum g x₀' δ k) (hmap : d.map = d'.map) {ε σ : ℝ} (hσ : σ ^ 2 = 1)
     (hfit : ε⁻¹ + 1 ≤ δ⁻¹) :
@@ -65,8 +43,6 @@ theorem recenteringMap_congr_C12X {x₀ x₀' : M} {j k : ℕ} (d : normalizedDa
   unfold recenteringMap
   rw [hmap]
 
-/-- A datum `HEq` to the lowering of a datum `Dh` of order `K` (centred at an equal point) has a
-datum of order `K` with the same map at its own centre. -/
 theorem exists_highOrder_of_heq_lowerOrder_C12X {x x' : M} {j K : ℕ} (hx : x = x')
     (Dh : normalizedDatum g x δ K) (hjK : j ≤ K) (d : normalizedDatum g x' δ j)
     (hd : HEq d (Dh.lowerOrder hjK)) :
@@ -77,7 +53,7 @@ theorem exists_highOrder_of_heq_lowerOrder_C12X {x x' : M} {j K : ℕ} (hx : x =
 
 end DifferentialGeometry.Geometry.Neck.normalizedDatum
 
-namespace DifferentialGeometry.PDE.RicciFlow.StandardCap.CanonicalStaticInsertionWitness
+namespace DifferentialGeometry.RicciFlow.StandardCap.CanonicalStaticInsertionWitness
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [Fact (Module.finrank ℝ E = 3)]
@@ -85,7 +61,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   {g : SmoothRiemannianMetric I M} {δ : ℝ}
 
-/-- A canonical witness on `dH.lowerOrder hjk` gives one on `dH` with the same window metric. -/
 theorem exists_raiseOrder_C12X {x₀ : M} {j k : ℕ} (dH : normalizedDatum g x₀ δ k) (hjk : j ≤ k)
     {A : ℝ} {hA : 0 < A} {D : ℝ} (hD : 0 < D) {m : ℕ} {ε : ℝ}
     (w : CanonicalStaticInsertionWitness (dH.lowerOrder hjk) A hA D m ε) :
@@ -107,8 +82,6 @@ theorem exists_raiseOrder_C12X {x₀ : M} {j k : ℕ} (dH : normalizedDatum g x�
     rfl
   · rw [w'.properties.windowMap_eq, w.properties.windowMap_eq]
 
-/-- Transfer of a canonical witness to a datum with an equal centre, the same precision, map and
-side and a larger order, keeping the window metric. -/
 theorem exists_transfer_C12X {x₀ x₀' : M} {j k : ℕ} (d : normalizedDatum g x₀ δ j)
     (d' : normalizedDatum g x₀' δ k) (hx : x₀ = x₀') (hjk : j ≤ k) (hmap : d.map = d'.map)
     (hside : d.retainedSide = d'.retainedSide) {A : ℝ} {hA : 0 < A} {D : ℝ} (hD : 0 < D)
@@ -119,9 +92,9 @@ theorem exists_transfer_C12X {x₀ x₀' : M} {j k : ℕ} (d : normalizedDatum g
   subst he
   exact exists_raiseOrder_C12X d' hjk hD w
 
-end DifferentialGeometry.PDE.RicciFlow.StandardCap.CanonicalStaticInsertionWitness
+end DifferentialGeometry.RicciFlow.StandardCap.CanonicalStaticInsertionWitness
 
-namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.StandardCap
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [Fact (Module.finrank ℝ E = 3)]
@@ -129,10 +102,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   {g : SmoothRiemannianMetric I M}
 
-/-- The Horn situation: `d₀` (order `j₀`) carries a recentered cap datum `dCap` (order `k`) with
-witness `w`; `dH` (order `K ≥ k`) has the same map as `d₀`, and a recentering `dR` of `dH` with the
-same constant exists.  Then there is a cap datum of order `K` at the same centre and precision
-whose canonical witness has the same window metric as `w`. -/
 theorem exists_linked_upgrade_C12X {x : M} {δ c : ℝ} {j₀ k K : ℕ}
     (d₀ : normalizedDatum g x δ j₀) (dH : normalizedDatum g x δ K) (hH : dH.map = d₀.map)
     {σ : ℝ} (hσ : σ ^ 2 = 1) (hfit : (c * δ)⁻¹ + 1 ≤ δ⁻¹)
@@ -156,11 +125,10 @@ theorem exists_linked_upgrade_C12X {x : M} {δ c : ℝ} {j₀ k K : ℕ}
   intro dR wU hwU
   exact ⟨dR, wU, hwU⟩
 
-end DifferentialGeometry.PDE.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.StandardCap
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-/-- `2 ⌊(c δ)⁻¹⌋₊ ≤ K` from the original-neck order bound `2 ⌊δ⁻¹⌋₊ + 4 ≤ K` when `1 ≤ c`. -/
 theorem two_floor_inv_mul_le_C12X {c δ : ℝ} {K : ℕ} (hc : 1 ≤ c) (hδ : 0 < δ)
     (hK : 2 * ⌊δ⁻¹⌋₊ + 4 ≤ K) : 2 * ⌊(c * δ)⁻¹⌋₊ ≤ K := by
   have hle : (c * δ)⁻¹ ≤ δ⁻¹ :=
@@ -177,8 +145,6 @@ variable {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : MetricCutCapEvent P Q a
 
 private local instance : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
 
-/-- `hasCanonicalWindow` plus the link `δ' ≤ S.delta ∧ 2 * ⌊δ'⁻¹⌋₊ ≤ k` between the insertion
-datum and the static neck (body verbatim as ch11 `linkedCanonicalWindow_C11E`). -/
 def hasLinkedCanonicalWindow_C12X (S : E.PresentedStaticCap fixed D m ε b) : Prop :=
   ∃ (x₀ : E.incoming.terminalRegularOpen) (δ' : ℝ) (k : ℕ)
     (d : normalizedDatum E.terminal.metric x₀ δ' k)
@@ -198,7 +164,6 @@ theorem hasLinkedCanonicalWindow_C12X.hasCanonicalWindow {S : E.PresentedStaticC
   obtain ⟨x₀, δ', k, d, w, h1, h2, h3, -, -⟩ := h
   exact ⟨x₀, δ', k, d, w, h1, h2, h3⟩
 
-/-- Sibling of the Horn producer's `hasCanonicalWindow_of_terminal_window`, with the link. -/
 theorem hasLinkedCanonicalWindow_of_terminal_window_C12X (S : E.PresentedStaticCap fixed D m ε b)
     (G : P.IncomingSlab a s) (L : G.TerminalLimitMetric)
     (hG : E.incoming = G) (hL : HEq E.terminal L)
@@ -316,9 +281,6 @@ private theorem hasLinkedCanonicalWindow_of_terminal_witness_isometry_C12X
     S G L hG hL dU wU gRet w.windowMetric (F ∘ w.window) hOutput hWindow hScale
     (funext hMap) hInner hMark hδS hk
 
-/-- Sibling of the Horn producer's private `hasCanonicalWindow_of_finite_metric`: same hypotheses,
-plus an upgraded witness family `wU` (order `K b`, same window metric as `w b`), the order link
-`2 ⌊(c δ)⁻¹⌋₊ ≤ K` and `c δ ≤ S.delta`; conclusion: linked canonical windows. -/
 theorem hasLinkedCanonicalWindow_of_finite_metric_C12X
     {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold ThreeModel ∞ M] [T2Space M] [CompactSpace M]
@@ -400,8 +362,6 @@ theorem hasLinkedCanonicalWindow_of_finite_metric_C12X
       G.terminalRegularOpen L.metric R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w (e b))
     hOutput (hwU (e b)) (hscale b) (hwindow b) (hcap b) (hSδ b) (hK (e b))
 
-/-- Sibling of the Horn producer's private `hasCanonicalWindow_of_finite_metric_stage`
-(arbitrary oriented stage `P`), with the upgraded witness family and the link. -/
 theorem hasLinkedCanonicalWindow_of_finite_metric_stage_C12X
     (P : OrientedThreeStage.{u})
     {ι : Type} [Finite ι] {precision : ι → ℝ}
@@ -474,4 +434,4 @@ theorem hasLinkedCanonicalWindow_of_finite_metric_stage_C12X
 
 end
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

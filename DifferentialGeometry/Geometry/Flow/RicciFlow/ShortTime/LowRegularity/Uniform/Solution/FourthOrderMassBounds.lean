@@ -10,7 +10,7 @@ noncomputable section
 open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal NNReal InnerProductSpace
 
-namespace DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.L2
@@ -156,6 +156,6 @@ theorem exists_uniform_background_lowRegularity_solution_with_weighted_mode_mass
   · exact summable_solution_mode_mass_five_of_integrated_galerkin_energy
       (I := I) (M := M) g hT.le gforce fseq Φ5 hconv hΦ5
 
-end DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 end

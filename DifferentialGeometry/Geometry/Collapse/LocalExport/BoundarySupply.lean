@@ -1,38 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPacketsBFRZJointBABIND
 
-/-!
-# `BoundarySupply`: ONE stored T3B joint supply on the complete boundary family (lane BAUG-A, G4)
-
-Draft 61 §1.1–§1.2, dispositions D61-1 and D61-2. The boundary chain starts from ONE object that
-stores the per-member joint conclusion of the boundary producer `lc88_boundary_packets_BFRZ_BFZD`
-(index-corrected T3B on the complete final family `LocalPacketsOnBFRZ`): the same export packet
-`P`, the same original scale `ρ`, the same interior completion `ĝ` (with `O` and completeness) and
-the same family `F`, together with every clause of the producer about them. It is ONE structure,
-not four existence statements; nothing downstream re-chooses `P`, `ρ`, `ĝ` or `F`.
-
-* `BoundaryCompletionData W g`: DATA `ĝ`, `O` with the comparison proofs and completeness of
-  `(W°, d_ĝ)`;
-* `BoundarySupplyCore … W g δn n B oM`: DATA `packet`, `rho`, `completion`, `family`
-  (`LocalPacketsOnBFRZ … oM` on `(W°, d_ĝ)` with scale `ρ ∘ ι`, regions `{D > 10}`, `{D ≥ 20}`,
-  `{D > 20}`, `{D ≥ 35}`); PROPS `cusp_eq`, `scale_spec` (smooth, `Λ`-Lipschitz, LC02 bounds,
-  collar smallness, BCP04.a at the index `n`), `cusp_spec` (`δ_n ≤ β∂²/1000`, BCUSP-1's late
-  certificate, B3 splitting, B4 norm/Hessian, B5 first exit, physical scale), `transport_spec`
-  (ranks on `{D > 5}`, per-centre consumer balls are `g`-balls, zero balls are `g`-balls, the
-  weak-edge distance locality on the `edgeB` domains, BZ-1's original-metric zero certificates),
-  `geometric_cases` (labelled whole product OR separation of zero balls and collars);
-* `BoundarySupply … θ … W g δn n B oM extends BoundarySupplyCore`: PROP `ba_spec` — BCG02's joint
-  (BA) certificates (value AND differential, ONE row / ONE sign, error `θ`) at the circle, `edgeB`
-  and slim references on `family.forgetBFR_BFZD` (D64-6: bound to the SAME family; source
-  `lc88_boundary_packets_BFRZ_BA_BIND`);
-* the ACTIVE VIEW (definitions, never a new choice): `activeCircle`, `activeSlim`, `activeZero`,
-  `activeEdge := family.edgeB`, `edgeHeightRaw := edgeB.smoothing / ρ` (pointwise), and the
-  forgetful projection `familyBFR := family.forgetBFR_BFZD`; the inherited old `edge` is never
-  read (its locality clause is not stored) and the smoothing is never re-chosen.
-
-The zero sublevel types and the weak-edge density are fields of the SAME `family` (no second
-producer, no separate Spec structure); BCG03–BCG06 do not read them.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -40,10 +7,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Analysis.Calculus
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Riemannian.Geodesic
@@ -60,14 +27,9 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
   connectedSpace_interior_BDRY2
 
-/-- **The interior completion of a carrier with boundary** (T3B's `ĝ, O`): a smooth metric `ĝ`
-on `W°` (interior atlas), an open set `O ⊇ {D ≥ 4}` on which `ĝ = g°`, `g° ≤ ĝ` everywhere, and
-`(W°, d_ĝ)` complete. DATA with proofs of its fields. -/
 structure BoundaryCompletionData (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier]
     (g : SmoothRiemannianMetric W.model W.Carrier) where
-  /-- The completed metric `ĝ` on `W°`. -/
   metric : SmoothRiemannianMetric 𝓘(ℝ, E3) (W.pieceInterior ⊤)
-  /-- The open agreement set `O`. -/
   agree : Set (W.pieceInterior ⊤)
   isOpen_agree : IsOpen agree
   far_subset_agree :
@@ -75,29 +37,18 @@ structure BoundaryCompletionData (W : CompactCarrier.{0}) [ConnectedSpace W.Carr
   inner_eq_on_agree : ∀ x ∈ agree, metric.inner x = (pieceInteriorMetric W g ⊤).inner x
   inner_le : ∀ (x : W.pieceInterior ⊤) (v : TangentSpace 𝓘(ℝ, E3) x),
     (pieceInteriorMetric W g ⊤).inner x v v ≤ metric.inner x v v
-  /-- `(W°, d_ĝ)` is complete. -/
   complete : @CompleteSpace (W.pieceInterior ⊤) (inducedMetricSpace metric).toUniformSpace
 
-/-- **`BoundarySupplyCore`** (D61-2 without the BCG02 clauses): ONE stored T3B joint supply at
-one member — the export packet, the original scale, the interior completion and the complete
-final family `F : LocalPacketsOnBFRZ` (orientation `oM` of `W°`), with every clause of
-`lc88_boundary_packets_BFRZ_BFZD` about them (except the locality clause of the inherited old
-`edge`, which no boundary construction reads). `δn` is the member's ratio
-(`boundaryCounterexampleRatio δ₀ (n + 1)` on BBR03's sequence) and `n` the BCP04.a index. -/
 structure BoundarySupplyCore (K : ℕ) (A : ℝ → ℝ) (β : ℕ → ℝ)
     (βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ)
     (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier]
     (g : SmoothRiemannianMetric W.model W.Carrier) (δn : ℝ) (n : ℕ)
     (B : NearlyCuspidalBoundary W g K δn)
     (oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3) where
-  /-- The export packet `P` at the requested cusp tolerance. -/
   packet : BoundaryExportPacket W g K A δn (cuspTolerance_BCUSP1 (β 1) βd εN)
-  /-- The ONE original scale `ρ`. -/
   rho : W.Carrier → ℝ
   rho_pos : ∀ p, 0 < rho p
-  /-- The ONE interior completion `ĝ, O`. -/
   completion : BoundaryCompletionData W g
-  /-- The ONE complete final family on `(W°, d_ĝ)` with the scale `ρ ∘ ι`. -/
   family :
     letI := inducedMetricSpace completion.metric
     letI := completion.complete
@@ -108,9 +59,7 @@ structure BoundarySupplyCore (K : ℕ) (A : ℝ → ℝ) (β : ℕ → ℝ)
       {x | ENNReal.ofReal 20 ≤ distanceToBoundary W g x}
       {x | ENNReal.ofReal 20 < distanceToBoundary W g x}
       {x | ENNReal.ofReal 35 ≤ distanceToBoundary W g x} oM
-  /-- The packet carries the supplied boundary labels. -/
   cusp_eq : packet.cusp = B
-  /-- The scale: smooth, `Λ`-Lipschitz for `g`, LC02's bounds, collar smallness, BCP04.a. -/
   scale_spec :
     ContMDiff W.model 𝓘(ℝ, ℝ) ∞ rho ∧
     (∀ x y, ENNReal.ofReal |rho x - rho y| ≤ ENNReal.ofReal Λ * riemannianEDistOf g x y) ∧
@@ -122,9 +71,6 @@ structure BoundarySupplyCore (K : ℕ) (A : ℝ → ℝ) (β : ℕ → ℝ)
       (n : ℝ) * (distanceToBoundary W g p).toReal /
           ((distanceToBoundary W g p).toReal + 3) <
         (distanceToBoundary W g p).toReal / rho p)
-  /-- The cusp certificates on the SAME `P`, `ρ`: the ratio request, BCUSP-1's late certificate,
-  B3 (splitting with the height coordinate), B4 (norm and Hessian), B5 (first exit), the physical
-  scale and the support window of the actual collar blocks. -/
   cusp_spec :
     δn ≤ βd ^ 2 / 1000 ∧
     (∀ r : ℝ, 0 < r →
@@ -143,7 +89,7 @@ structure BoundarySupplyCore (K : ℕ) (A : ℝ → ℝ) (β : ℕ → ℝ)
         letI := (inducedMetricSpace (packet.cusp.collar i).cusp.torusMetric).rescale
           ((rho ((packet.cusp.collar i).toFun q₀))⁻¹ * Real.exp (-(q₀.2.val 0) / 2))
           (mul_pos (inv_pos.mpr (rho_pos _)) (Real.exp_pos _));
-        ∃ t₀ : Torus, t₀ = q₀.1 ∧ ∃ f : KleinerLottApprox ((packet.cusp.collar i).toFun q₀)
+        ∃ t₀ : Topology.Torus, t₀ = q₀.1 ∧ ∃ f : KleinerLottApprox ((packet.cusp.collar i).toFun q₀)
             (WithLp.toLp 2 ((0 : ℝ), t₀)) βd,
           (∀ x, (f.toFun x).fst =
             (packet.height i x - packet.height i ((packet.cusp.collar i).toFun q₀)) /
@@ -199,8 +145,6 @@ structure BoundarySupplyCore (K : ℕ) (A : ℝ → ℝ) (β : ℕ → ℝ)
         ∀ y, riemannianEDistOf g p y < ENNReal.ofReal (C * rho p) →
           ∃ q ∈ cuspDomain, (packet.cusp.collar b).toFun q = y ∧ 19 < q.2.val 0 ∧
             q.2.val 0 < 91 ∧ 19 < packet.height b y ∧ packet.height b y < 91)
-  /-- The original-metric transport of the family: ranks, consumer balls, zero balls, the weak-edge
-  distance on the `edgeB` domains and BZ-1's zero certificates. -/
   transport_spec :
     letI := inducedMetricSpace completion.metric
     letI := completion.complete
@@ -261,7 +205,6 @@ structure BoundarySupplyCore (K : ℕ) (A : ℝ → ℝ) (β : ℕ → ℝ)
       riemannianEDistOf g c.val q ≤
         ENNReal.ofReal (10 * (family.zero.zero c hc).radius) →
       T / 20 ≤ (family.zero.zero c hc).radius / rho q)
-  /-- T3: the labelled whole product OR the separation of zero balls and collars. -/
   geometric_cases :
     letI := inducedMetricSpace completion.metric
     letI := completion.complete
@@ -269,7 +212,7 @@ structure BoundarySupplyCore (K : ℕ) (A : ℝ → ℝ) (β : ℕ → ℝ)
     letI := family.instChartedN
     letI := family.instMetricC
     (∃ (i j : Fin packet.cusp.count), i ≠ j ∧
-      ∃ D : Diffeomorph (torusModel.prod (𝓡∂ 1)) W.model (Torus × Icc (0 : ℝ) 1)
+      ∃ D : Diffeomorph (torusModel.prod (𝓡∂ 1)) W.model (Topology.Torus × Icc (0 : ℝ) 1)
         W.Carrier ∞,
         (∀ p, D p ∈ packet.cusp.component i ↔ p.2.1 = 0) ∧
           ∀ p, D p ∈ packet.cusp.component j ↔ p.2.1 = 1) ∨
@@ -286,11 +229,6 @@ structure BoundarySupplyCore (K : ℕ) (A : ℝ → ℝ) (β : ℕ → ℝ)
         riemannianBallOf g z.val (family.zero.zero z hz).radius)
       (⋃ i, tsupport (packet.toBoundaryCollarPacket.block i)))
 
-/-- **`BoundarySupply`** (D61-2 with D64-6): the core supply together with BCG02's joint (BA)
-certificates — value AND differential with ONE row (circle) / ONE sign (`edgeB`, slim), error
-`θ` — on the projection `family.forgetBFR_BFZD` of the SAME stored family, for every boundary
-component whose actual collar block meets the reference ball (`10ρ(j)`, `20Δρ(j)`,
-`950000Δρ(j)`). The source is the joint producer `lc88_boundary_packets_BFRZ_BA_BIND`. -/
 structure BoundarySupply (K : ℕ) (A : ℝ → ℝ) (β : ℕ → ℝ)
     (βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ)
     (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier]
@@ -299,7 +237,6 @@ structure BoundarySupply (K : ℕ) (A : ℝ → ℝ) (β : ℕ → ℝ)
     (oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3)
     extends BoundarySupplyCore K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
       ζ Λz W g δn n B oM where
-  /-- BCG02 (BA) at the circle, `edgeB` and slim references of the SAME family. -/
   ba_spec :
     letI := inducedMetricSpace completion.metric
     letI := completion.complete
@@ -376,7 +313,6 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   (S : BoundarySupplyCore K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
     W g δn n B oM)
 
-/-- The forgetful projection of the stored family to `LocalPacketsOnBFR` (a definition). -/
 def familyBFR :
     letI := inducedMetricSpace S.completion.metric
     letI := S.completion.complete
@@ -391,8 +327,6 @@ def familyBFR :
   letI := S.completion.complete
   S.family.forgetBFR_BFZD
 
-/-- **Active edge family** = the REVISED edge family `edgeB` of the stored family (a definition;
-the inherited old `edge` is never read). -/
 def activeEdge :
     letI := inducedMetricSpace S.completion.metric
     letI := S.completion.complete
@@ -405,7 +339,6 @@ def activeEdge :
   letI := S.completion.complete
   S.family.edgeB
 
-/-- Active circle family = the stored family's circle family. -/
 def activeCircle :
     letI := inducedMetricSpace S.completion.metric
     CircleFamilyOn 𝓘(ℝ, E3) (W.pieceInterior ⊤) (fun x => S.rho x) (fun x => S.rho_pos x) β
@@ -415,7 +348,6 @@ def activeCircle :
   letI := S.completion.complete
   S.family.circle
 
-/-- Active slim family = the stored family's slim family. -/
 def activeSlim :
     letI := inducedMetricSpace S.completion.metric
     letI := S.completion.complete
@@ -427,8 +359,6 @@ def activeSlim :
   letI := S.completion.complete
   S.family.slim
 
-/-- The raw normalized weak-edge height `edgeB.smoothing / ρ` on `W°` (pointwise; the smoothing of
-the stored `edgeB`, never re-chosen). -/
 def edgeHeightRaw (x : W.pieceInterior ⊤) : ℝ :=
   letI := inducedMetricSpace S.completion.metric
   letI := S.completion.complete

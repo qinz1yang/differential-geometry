@@ -111,7 +111,6 @@ private theorem polar_radial_identity {Ω : Set ℂ} (hΩ : IsOpen Ω) {a : ℂ}
   rw [intervalIntegral.integral_const_mul, intervalIntegral.integral_const_mul] at hh
   exact hh.symm
 
-
 private theorem polar_data_on_ball {Ω : Set ℂ} (hΩ : IsOpen Ω) {a : ℂ}
     {v : ℂ → ℝ} (hv : ContDiffOn ℝ 1 v Ω) (hva : v a = 0)
     (k : ℕ) {B : ℂ → ℂ} (hB : Continuous B)
@@ -248,7 +247,6 @@ private theorem polar_data_on_ball {Ω : Set ℂ} (hΩ : IsOpen Ω) {a : ℂ}
   · intro r _
     exact polarIntegral_periodic a k B r
 
-
 private theorem exists_polar_data_of_fderiv_factor {Ω : Set ℂ} (hΩ : IsOpen Ω)
     {a : ℂ} (ha : a ∈ Ω) {v : ℂ → ℝ} (hv : ContDiffOn ℝ 1 v Ω)
     (hva : v a = 0) (k : ℕ) {b : ℂ → ℂ} (hb : ContinuousOn b Ω)
@@ -303,10 +301,6 @@ private theorem realLinearMap_eq_twice_re (L : ℂ →L[ℝ] ℝ) (w : ℂ) :
   simp only [Complex.mul_re, smul_eq_mul]
   ring
 
-/-- A continuous factor of the actual complex gradient produces polar data for the same
-scalar function. The angular derivative extends continuously to radius zero, and the
-radial derivative multiplied by radius extends continuously with value zero. Only the
-original scalar is differentiated; the factor is merely continuous. -/
 theorem exists_polar_data_of_complex_gradient_factor {Ω : Set ℂ} (hΩ : IsOpen Ω)
     {a : ℂ} (ha : a ∈ Ω) {v : ℂ → ℝ} (hv : ContDiffOn ℝ 1 v Ω)
     (hva : v a = 0) (k : ℕ) {b : ℂ → ℂ} (hb : ContinuousOn b Ω)

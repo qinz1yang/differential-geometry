@@ -6,35 +6,6 @@ import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingDiffeomorph
 import DifferentialGeometry.Topology.Handle.Embedding
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.MixedBoundary
 
-/-!
-# Zero faces: standard SMOOTH parametrizations from the selected LFR54 core models (D70-5)
-
-Lane C14-ZSP35b; external review 70 §4 and disposition D70-5. The homeomorphism form
-`zero_sublevel_frontier_type_ZSP35` (`LPA05SublevelFaceTypes`) is a topological face type; FC39
-needs standard smooth `S²` / `T²` parametrizations. They are obtained by RESTRICTING the selected
-LFR54 smooth core models (no classification of surfaces):
-
-* generic: `mfderiv_comp_injective_ZSP35`, `mfderiv_injective_of_comp_ZSP35`,
-  `diffeomorph_mfderiv_injective_ZSP35` (also with corners),
-  `partialDiffeomorph_mfderiv_injective_ZSP35`;
-* `discCore_val_mfderiv_injective_ZSP35`: the inclusion of a disc core `D_T ⊂ N_c` (with its
-  boundary charts) has injective differentials, also at boundary points (regular-sublevel embedding
-  `isSmoothEmbedding_sublevel_val` of the closed disc bundle, then the pull-back diffeomorphisms
-  and the carrier diffeomorphism);
-* `exists_isSmoothEmbedding_frontier_of_level_ZSP35`: a smooth injective immersion of a compact
-  boundaryless `S` onto `frontier (Ψ '' A)` gives the smooth embedding `Ψ⁻¹ ∘ j` onto `frontier A`;
-* `collar_boundary_param_ZSP35`: the boundary torus `t ↦ κ(t, 0)` of a half collar;
-* the four core branches: `PointSoulCoreSublevel.frontier_standard_param_ZSP35`
-  (`S² → ∂D³ →(Φ⁻¹) D_T ⊂ N_c →(Ψ⁻¹) M`), `CircleSoulCoreSublevel…` (Clifford torus of the
-  solid torus), `KleinSoulCoreSublevel…` (external boundary torus of `D(o(K))`),
-  `ProjectiveSoulCoreSublevel…` (the chart sphere of `ℝP³` lifted through the EMBEDDING `f`: the
-  lift is smooth because `f` is an immersion and `f ∘ g` is the chart sphere — no `f.symm`);
-* summary `zero_sublevel_frontier_standard_param_ZSP35` (review 70 §4's statement; the only extra
-  environment assumption is `[T2Space M]`): `A = univ ∧ frontier A = ∅`, or a smooth embedding
-  `ClosureSphere.{0} → M` (model `𝓡 2`) with range `frontier A`, or `Torus → M`
-  (model `torusModel`) with range `frontier A`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -64,7 +35,6 @@ variable {E E' E'' : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAd
   {X Y Z : Type*} [TopologicalSpace X] [ChartedSpace H X] [TopologicalSpace Y] [ChartedSpace H' Y]
   [TopologicalSpace Z] [ChartedSpace H'' Z]
 
-/-- The differential of a composite is injective as soon as both factors' are. -/
 theorem mfderiv_comp_injective_ZSP35 {f : X → Y} {g : Y → Z} {x : X}
     (hf : MDifferentiableAt I I' f x) (hg : MDifferentiableAt I' I'' g (f x))
     (hfi : Injective (mfderiv I I' f x)) (hgi : Injective (mfderiv I' I'' g (f x))) :
@@ -72,7 +42,6 @@ theorem mfderiv_comp_injective_ZSP35 {f : X → Y} {g : Y → Z} {x : X}
   rw [mfderiv_comp x hg hf]
   exact hgi.comp hfi
 
-/-- A diffeomorphism (also between manifolds with corners) has injective differentials. -/
 theorem diffeomorph_mfderiv_injective_ZSP35 (Φ : X ≃ₘ⟮I, I'⟯ Y) (x : X) :
     Injective (mfderiv I I' Φ x) := by
   have h1 : MDifferentiableAt I I' Φ x := Φ.contMDiff.mdifferentiableAt (by simp)
@@ -89,14 +58,12 @@ theorem diffeomorph_mfderiv_injective_ZSP35 (Φ : X ≃ₘ⟮I, I'⟯ Y) (x : X)
   simp only [ContinuousLinearMap.comp_apply] at h3 h4
   exact h3.symm.trans (this.trans h4)
 
-/-- The first factor of a composite with injective differential has injective differential. -/
 theorem mfderiv_injective_of_comp_ZSP35 {f : X → Y} {g : Y → Z} {x : X}
     (hf : MDifferentiableAt I I' f x) (hg : MDifferentiableAt I' I'' g (f x))
     (h : Injective (mfderiv I I'' (g ∘ f) x)) : Injective (mfderiv I I' f x) := by
   rw [mfderiv_comp x hg hf] at h
   exact Injective.of_comp h
 
-/-- A partial diffeomorphism has injective differentials on its source. -/
 theorem partialDiffeomorph_mfderiv_injective_ZSP35 (φ : PartialDiffeomorph I I' X Y ∞) {x : X}
     (hx : x ∈ φ.source) : Injective (mfderiv I I' φ x) := by
   have hmd : φ.toOpenPartialHomeomorph.MDifferentiable I I' :=
@@ -121,9 +88,6 @@ variable {EB F : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB]
   {HN : Type*} [TopologicalSpace HN] {IN : ModelWithCorners ℝ EN HN}
   {N : Type*} [TopologicalSpace N] [ChartedSpace HN N]
 
-/-- **The inclusion of a disc core into the model has injective differentials** (at boundary
-points too): it is the carrier diffeomorphism after the regular-sublevel embedding of the closed
-disc bundle (`isSmoothEmbedding_sublevel_val`) and the disc core's pull-back diffeomorphisms. -/
 theorem discCore_val_mfderiv_injective_ZSP35
     (D : Diffeomorph (IB.prod 𝓘(ℝ, F)) IN (TotalSpace F V) N ∞) {m : ℕ}
     (hd : Module.finrank ℝ (EB × F) = m + 1) (T : ℝ) (hT : 0 < T)
@@ -183,10 +147,6 @@ variable {ES : Type*} [NormedAddCommGroup ES] [NormedSpace ℝ ES] [FiniteDimens
   {M : Type*} [TopologicalSpace M] [ChartedSpace E3 M] [IsManifold I3 ∞ M] [T2Space M]
   {Nc : Type*} [TopologicalSpace Nc] [ChartedSpace E3 Nc]
 
-/-- **Standard parametrization through the ambient partial diffeomorphism.** If a closed `A` is
-carried into the model by `Ψ` (`A ⊆ Ψ.source`, `Ψ '' A` closed) and a compact boundaryless `S`
-maps smoothly and injectively, with injective differentials, onto `frontier (Ψ '' A)`, then
-`Ψ⁻¹ ∘ j : S → M` is a smooth embedding onto `frontier A`. -/
 theorem exists_isSmoothEmbedding_frontier_of_level_ZSP35
     (Ψ : PartialDiffeomorph I3 I3 M Nc ∞) {A : Set M} (hA : IsClosed A) (hAs : A ⊆ Ψ.source)
     (hcl : IsClosed (Ψ '' A)) (j : S → Nc) (hj : ContMDiff IS I3 ∞ j) (hinj : Injective j)
@@ -220,11 +180,9 @@ end Assembly
 
 section Ball
 
-/-- `S²` as the unit sphere of `ℝ³` (the instance of `SphereTwo`). -/
 local instance sphereTwoDim_ZSP35 : Fact (Module.finrank ℝ E3 = 2 + 1) :=
   ⟨finrank_euclideanSpace_fin⟩
 
-/-- The inclusion of the unit sphere of `ℝ³` has injective differentials. -/
 theorem sphereTwo_val_mfderiv_injective_ZSP35 (v : Metric.sphere (0 : E3) 1) :
     Injective (mfderiv (𝓡 2) I3 ((↑) : Metric.sphere (0 : E3) 1 → E3) v) := by
   have h := injective_mvfderiv_subtypeVal_sphere (E := E3) (n := 2) v
@@ -236,9 +194,6 @@ variable {M : Type} [TopologicalSpace M] [ChartedSpace E3 M] [IsManifold I3 ∞ 
   {Nc : Type} [TopologicalSpace Nc] [ChartedSpace E3 Nc]
   {A : Set M}
 
-/-- **`D³`, standard smooth parametrization of the boundary** (review 70 §4, ball branch): for a
-closed point-soul core sublevel there is a smooth embedding of the round `S²` onto `frontier A`:
-`S² → ∂D³ →(Φ⁻¹) D_T ⊂ N_c →(Ψ⁻¹) M`. -/
 theorem PointSoulCoreSublevel.frontier_standard_param_ZSP35 (hA : IsClosed A)
     (h : PointSoulCoreSublevel Nc A) :
     ∃ e : Metric.sphere (0 : E3) 1 → M, IsSmoothEmbedding (𝓡 2) I3 ∞ e ∧ range e = frontier A := by
@@ -304,11 +259,8 @@ end Ball
 
 section Collar
 
-open GC.Endpoint
+open DifferentialGeometry.Topology.ThreeManifold
 
-/-- **The boundary torus of a half collar.** For a half collar
-`κ : T² × [0, ∞) ⇀ X` (`κ.source = halfCollarSource`), `t ↦ κ(t, 0)` is smooth, injective and has
-injective differentials. -/
 theorem collar_boundary_param_ZSP35 {X : Type*} [TopologicalSpace X]
     [ChartedSpace (EuclideanHalfSpace 3) X]
     (κ : PartialDiffeomorph halfCollarModel (𝓡∂ 3) (Torus × EuclideanHalfSpace 1) X ∞)
@@ -318,7 +270,7 @@ theorem collar_boundary_param_ZSP35 {X : Type*} [TopologicalSpace X]
     ∀ t, Injective (mfderiv torusModel (𝓡∂ 3) (fun t : Torus => κ (t, halfZero)) t) := by
   have hmem : ∀ t : Torus, (t, halfZero) ∈ κ.source := fun t => by
     rw [hsrc]
-    exact GC.GraphManifold.halfZero_mem_halfCollarSource t
+    exact DifferentialGeometry.Topology.ThreeManifold.GraphManifold.halfZero_mem_halfCollarSource t
   have hι : ContMDiff torusModel halfCollarModel ∞ (fun t : Torus => (t, halfZero)) :=
     contMDiff_id.prodMk contMDiff_const
   refine ⟨κ.contMDiffOn.comp_contMDiff hι hmem, fun t t' h => congrArg Prod.fst
@@ -338,14 +290,12 @@ end Collar
 
 section Tori
 
-open GC.Endpoint
+open DifferentialGeometry.Topology.ThreeManifold
 
 variable {M : Type} [TopologicalSpace M] [ChartedSpace E3 M] [IsManifold I3 ∞ M] [T2Space M]
   {Nc : Type} [TopologicalSpace Nc] [ChartedSpace E3 Nc]
   {A : Set M}
 
-/-- **`S¹ × D²`, standard smooth parametrization of the boundary** (review 70 §4, circle branch):
-the Clifford boundary torus `t ↦ κ(t, 0)` of the solid torus, then `Φ`, the disc core and `Ψ⁻¹`. -/
 theorem CircleSoulCoreSublevel.frontier_standard_param_ZSP35 (hA : IsClosed A)
     (h : CircleSoulCoreSublevel Nc A) :
     ∃ e : Torus → M, IsSmoothEmbedding torusModel I3 ∞ e ∧ range e = frontier A := by
@@ -359,15 +309,15 @@ theorem CircleSoulCoreSublevel.frontier_standard_param_ZSP35 (hA : IsClosed A)
   have hfr : frontier (Ψ '' A) = {y : Nc | ‖(D.symm y).2‖ = T₀} := by
     rw [hΨA]
     exact frontier_discCore_eq D.toHomeomorph hu hT₀
-  obtain ⟨hs, hsinj, hds⟩ := collar_boundary_param_ZSP35 GC.GraphManifold.solidTorusCollar.{0}
-    GC.GraphManifold.solidTorusCollar_source.{0}
-  let j : Torus → Nc := fun t => (Φ (GC.GraphManifold.solidTorusCollar.{0} (t, halfZero))).val
+  obtain ⟨hs, hsinj, hds⟩ := collar_boundary_param_ZSP35 DifferentialGeometry.Topology.ThreeManifold.GraphManifold.solidTorusCollar.{0}
+    DifferentialGeometry.Topology.ThreeManifold.GraphManifold.solidTorusCollar_source.{0}
+  let j : Torus → Nc := fun t => (Φ (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.solidTorusCollar.{0} (t, halfZero))).val
   have hval := discCore_inclusion_contMDiff D hd T₀ hT₀
   have hj : ContMDiff torusModel I3 ∞ j := hval.comp (Φ.contMDiff.comp hs)
   have hjinj : Injective j := Subtype.val_injective.comp (Φ.injective.comp hsinj)
   have hdj : ∀ t, Injective (mfderiv torusModel I3 j t) := fun t =>
     mfderiv_comp_injective_ZSP35
-      (f := fun t => Φ (GC.GraphManifold.solidTorusCollar.{0} (t, halfZero)))
+      (f := fun t => Φ (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.solidTorusCollar.{0} (t, halfZero)))
       (g := Subtype.val) ((Φ.contMDiff.comp hs).mdifferentiableAt (by simp))
       (hval.mdifferentiableAt (by simp))
       (mfderiv_comp_injective_ZSP35 (hs.mdifferentiableAt (by simp))
@@ -378,21 +328,18 @@ theorem CircleSoulCoreSublevel.frontier_standard_param_ZSP35 (hA : IsClosed A)
     ext y
     constructor
     · rintro ⟨t, rfl⟩
-      exact (hΦ (GC.GraphManifold.solidTorusCollar.{0} (t, halfZero))).mp
-        (GC.GraphManifold.cliffordHeight_cliffordTorusPoint t)
+      exact (hΦ (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.solidTorusCollar.{0} (t, halfZero))).mp
+        (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.cliffordHeight_cliffordTorusPoint t)
     · intro hy
       have hy' : ‖(D.symm y).2‖ ≤ T₀ := le_of_eq hy
       have hz := (hΦ (Φ.symm ⟨y, hy'⟩)).mpr (by rw [Φ.apply_symm_apply]; exact hy)
-      obtain ⟨t, ht⟩ := GC.GraphManifold.exists_cliffordTorusPoint_eq hz
+      obtain ⟨t, ht⟩ := DifferentialGeometry.Topology.ThreeManifold.GraphManifold.exists_cliffordTorusPoint_eq hz
       refine ⟨t, ?_⟩
-      change (Φ (GC.GraphManifold.cliffordTorusPoint t)).val = y
+      change (Φ (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.cliffordTorusPoint t)).val = y
       rw [ht, Φ.apply_symm_apply]
   exact exists_isSmoothEmbedding_frontier_of_level_ZSP35 Ψ hA hAs hcl j hj hjinj hdj
     (hrange.trans hfr.symm)
 
-/-- **`D(o(K))`, standard smooth parametrization of the boundary** (review 70 §4, Klein branch):
-the external boundary torus `t ↦ κ(t, 0)` of the Möbius bundle, then `Φ⁻¹`, the disc core and
-`Ψ⁻¹`. -/
 theorem KleinSoulCoreSublevel.frontier_standard_param_ZSP35 (hA : IsClosed A)
     (h : KleinSoulCoreSublevel Nc A) :
     ∃ e : Torus → M, IsSmoothEmbedding torusModel I3 ∞ e ∧ range e = frontier A := by
@@ -407,37 +354,37 @@ theorem KleinSoulCoreSublevel.frontier_standard_param_ZSP35 (hA : IsClosed A)
   have hfr : frontier (Ψ '' A) = {y : Nc | ‖(D.symm y).2‖ = T₀} := by
     rw [hΨA]
     exact frontier_discCore_eq D.toHomeomorph hu hT₀
-  obtain ⟨hs, hsinj, hds⟩ := collar_boundary_param_ZSP35 GC.Seifert.mobiusExternalCollar.{0}
-    GC.Seifert.mobiusExternalCollar_source.{0}
-  let j : Torus → Nc := fun t => (Φ.symm (GC.Seifert.mobiusExternalCollar.{0} (t, halfZero))).val
+  obtain ⟨hs, hsinj, hds⟩ := collar_boundary_param_ZSP35 DifferentialGeometry.Topology.ThreeManifold.Seifert.mobiusExternalCollar.{0}
+    DifferentialGeometry.Topology.ThreeManifold.Seifert.mobiusExternalCollar_source.{0}
+  let j : Torus → Nc := fun t => (Φ.symm (DifferentialGeometry.Topology.ThreeManifold.Seifert.mobiusExternalCollar.{0} (t, halfZero))).val
   have hval := discCore_inclusion_contMDiff D hd T₀ hT₀
   have hj : ContMDiff torusModel I3 ∞ j := hval.comp (Φ.symm.contMDiff.comp hs)
   have hjinj : Injective j := Subtype.val_injective.comp (Φ.symm.injective.comp hsinj)
   have hdj : ∀ t, Injective (mfderiv torusModel I3 j t) := fun t =>
     mfderiv_comp_injective_ZSP35
-      (f := fun t => Φ.symm (GC.Seifert.mobiusExternalCollar.{0} (t, halfZero)))
+      (f := fun t => Φ.symm (DifferentialGeometry.Topology.ThreeManifold.Seifert.mobiusExternalCollar.{0} (t, halfZero)))
       (g := Subtype.val) ((Φ.symm.contMDiff.comp hs).mdifferentiableAt (by simp))
       (hval.mdifferentiableAt (by simp))
       (mfderiv_comp_injective_ZSP35 (hs.mdifferentiableAt (by simp))
         (Φ.symm.contMDiff.mdifferentiableAt (by simp)) (hds t)
         (diffeomorph_mfderiv_injective_ZSP35 Φ.symm _))
       (discCore_val_mfderiv_injective_ZSP35 D hd T₀ hT₀ _)
-  have hbd : ∀ w : GC.Seifert.mobiusBundleSet.{0},
-      GC.Seifert.mobiusBundleFunction w.val = 0 ↔
-        ∃ t, GC.Seifert.mobiusExternalCollar.{0} (t, halfZero) = w := fun w => by
-    rw [← GC.Seifert.isBoundaryPoint_iff_external, GC.Seifert.mobiusBundleSet_isBoundaryPoint_iff]
+  have hbd : ∀ w : DifferentialGeometry.Topology.ThreeManifold.Seifert.mobiusBundleSet.{0},
+      DifferentialGeometry.Topology.ThreeManifold.Seifert.mobiusBundleFunction w.val = 0 ↔
+        ∃ t, DifferentialGeometry.Topology.ThreeManifold.Seifert.mobiusExternalCollar.{0} (t, halfZero) = w := fun w => by
+    rw [← DifferentialGeometry.Topology.ThreeManifold.Seifert.isBoundaryPoint_iff_external, DifferentialGeometry.Topology.ThreeManifold.Seifert.mobiusBundleSet_isBoundaryPoint_iff]
   have hrange : range j = {y : Nc | ‖(D.symm y).2‖ = T₀} := by
     ext y
     constructor
     · rintro ⟨t, rfl⟩
-      refine (hΦ (Φ.symm (GC.Seifert.mobiusExternalCollar.{0} (t, halfZero)))).mpr ?_
+      refine (hΦ (Φ.symm (DifferentialGeometry.Topology.ThreeManifold.Seifert.mobiusExternalCollar.{0} (t, halfZero)))).mpr ?_
       rw [Φ.apply_symm_apply]
       exact (hbd _).mpr ⟨t, rfl⟩
     · intro hy
       have hy' : ‖(D.symm y).2‖ ≤ T₀ := le_of_eq hy
       obtain ⟨t, ht⟩ := (hbd (Φ ⟨y, hy'⟩)).mp ((hΦ ⟨y, hy'⟩).mp hy)
       refine ⟨t, ?_⟩
-      change (Φ.symm (GC.Seifert.mobiusExternalCollar.{0} (t, halfZero))).val = y
+      change (Φ.symm (DifferentialGeometry.Topology.ThreeManifold.Seifert.mobiusExternalCollar.{0} (t, halfZero))).val = y
       rw [ht, Φ.symm_apply_apply]
   exact exists_isSmoothEmbedding_frontier_of_level_ZSP35 Ψ hA hAs hcl j hj hjinj hdj
     (hrange.trans hfr.symm)
@@ -446,7 +393,6 @@ end Tori
 
 section Projective
 
-/-- `S²` as the unit sphere of `ℝ³`. -/
 local instance sphereTwoDimP_ZSP35 : Fact (Module.finrank ℝ E3 = 2 + 1) :=
   ⟨finrank_euclideanSpace_fin⟩
 
@@ -464,11 +410,6 @@ private theorem embedding_lift_properties_ZSP35 {S X Y : Type*}
   funext x
   exact congrArg Subtype.val (hf.toHomeomorph.apply_symm_apply ⟨c x, hcr x⟩)
 
-/-- **`ℝP³ ∖ int D³`, standard smooth parametrization of the boundary** (review 70 §4, projective
-branch). The contract's `f` is a smooth EMBEDDING with exact image, not a packaged diffeomorphism:
-the boundary sphere `S² → ℝP³` of the ball chart lies in `range f`, and it lifts through `f` to a
-smooth map `g : S² → D_T` (smoothness from `f`'s immersion property, `f ∘ g` being the chart
-sphere; continuity from `f`'s embedding); then the disc core and `Ψ⁻¹`. -/
 theorem ProjectiveSoulCoreSublevel.frontier_standard_param_ZSP35 (hA : IsClosed A)
     (h : ProjectiveSoulCoreSublevel Nc A) :
     ∃ e : Metric.sphere (0 : E3) 1 → M, IsSmoothEmbedding (𝓡 2) I3 ∞ e ∧ range e = frontier A := by
@@ -552,9 +493,8 @@ end Projective
 
 section Summary
 
-open GC.Endpoint
+open DifferentialGeometry.Topology.ThreeManifold
 
-/-- `S²` as the unit sphere of `ℝ³`. -/
 local instance sphereTwoDimS_ZSP35 : Fact (Module.finrank ℝ E3 = 2 + 1) :=
   ⟨finrank_euclideanSpace_fin⟩
 
@@ -562,8 +502,6 @@ variable {M : Type} [TopologicalSpace M] [ChartedSpace E3 M] [IsManifold I3 ∞ 
   {Nc : Type} [TopologicalSpace Nc] [ChartedSpace E3 Nc] {A : Set M}
 
 omit [IsManifold I3 ∞ M] [T2Space M] in
-/-- A smooth embedding of the round `S²` gives one of `ClosureSphere = ULift S²` with the same
-range. -/
 theorem closureSphere_param_of_sphere_ZSP35 {e : Metric.sphere (0 : E3) 1 → M}
     (he : IsSmoothEmbedding (𝓡 2) I3 ∞ e) :
     IsSmoothEmbedding (𝓡 2) I3 ∞
@@ -575,17 +513,12 @@ theorem closureSphere_param_of_sphere_ZSP35 {e : Metric.sphere (0 : E3) 1 → M}
     (DifferentialGeometry.Topology.uliftDiffeomorph.{0, 0} (𝓡 2)
       (Metric.sphere (0 : E3) 1)).symm.surjective.range_comp e⟩
 
-/-- **The frontier of an LFR54-typed closed sublevel, standard smooth parametrization**
-(review 70 §4, D70-5; `zero_sublevel_frontier_standard_param`): `A = M` with empty frontier
-(compact model), or a smooth embedding of the standard `S² = ClosureSphere` onto `frontier A`
-(ball, projective), or of the standard `T² = Circle × Circle` (circle, Klein). The parametrization
-restricts the SELECTED LFR54 smooth core model's boundary (no surface classification). -/
 theorem zero_sublevel_frontier_standard_param_ZSP35 {oM : ManifoldOrientation I3 M 3}
     (hA : IsClosed A)
     (h : CompactModelSublevel oM Nc A ∨ PointSoulCoreSublevel Nc A ∨ CircleSoulCoreSublevel Nc A ∨
       ProjectiveSoulCoreSublevel Nc A ∨ KleinSoulCoreSublevel Nc A) :
     (A = univ ∧ frontier A = ∅) ∨
-    (∃ e : GC.GraphManifold.ClosureSphere.{0} → M,
+    (∃ e : DifferentialGeometry.Topology.ThreeManifold.GraphManifold.ClosureSphere.{0} → M,
       IsSmoothEmbedding (𝓡 2) I3 ∞ e ∧ range e = frontier A) ∨
     (∃ e : Torus → M, IsSmoothEmbedding torusModel I3 ∞ e ∧ range e = frontier A) := by
   rcases h with h | h | h | h | h

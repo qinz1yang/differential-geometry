@@ -2,8 +2,6 @@ import DifferentialGeometry.Geometry.MinimalSurface.Variation.DiskMetricIntegral
 import DifferentialGeometry.Geometry.Metric.ParameterPullbackFamily
 import DifferentialGeometry.Geometry.Measure.Area.Pullback
 
-
-
 noncomputable section
 
 open Set Function Bundle Manifold DifferentialGeometry MeasureTheory Filter
@@ -16,10 +14,6 @@ namespace DifferentialGeometry.Geometry
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
   [CompactSpace M] [T2Space M]
-
-
-
-
 
 theorem SmoothDiskExtension.hasDerivAt_area_isotopy
     {u : C(closedDisk, M)} {U : ℂ → M} (hu : SmoothDiskExtension (E := E) u U)

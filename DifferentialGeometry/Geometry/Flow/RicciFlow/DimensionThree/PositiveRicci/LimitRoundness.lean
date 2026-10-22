@@ -2,8 +2,9 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.PositiveRicci
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.NormDiamond
 import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.Cross
+
 open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
@@ -15,7 +16,7 @@ noncomputable section
 
 universe u
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 namespace HamiltonPositiveRicci
 
 open Bundle
@@ -82,8 +83,8 @@ theorem tracefree_zero_of_decay
   let : T2Space L.N := L.t2
   intro x
   let q : Real :=
-    DifferentialGeometry.PDE.RicciFlow.traceFreeRicciNormSq L.S.scalar
-      (DifferentialGeometry.PDE.RicciFlow.ricciNorm (I := I) L.S) t x
+    DifferentialGeometry.RicciFlow.traceFreeRicciNormSq L.S.scalar
+      (DifferentialGeometry.RicciFlow.ricciNorm (I := I) L.S) t x
   have hnonneg : 0 <= q := by
     have hdimT :
         forall (_t : Real) (y : L.N),
@@ -92,7 +93,7 @@ theorem tracefree_zero_of_decay
       rw [show Module.finrank Real (TangentSpace I y) = Module.finrank Real E from rfl]
       exact hdim
     simpa [q] using
-      (DifferentialGeometry.PDE.RicciFlow.trace_free_ricci_norm_sq_nonneg (I := I) (M := L.N) L.S hdimT t x)
+      (DifferentialGeometry.RicciFlow.trace_free_ricci_norm_sq_nonneg (I := I) (M := L.N) L.S hdimT t x)
   have hle0 : q <= 0 := by
     have hforall : forall ε : Real, 0 < ε -> q <= 0 + ε := by
       intro ε hε
@@ -120,48 +121,48 @@ theorem limit_einstein_of_tracefree_ricci_zero
     rw [show Module.finrank Real (TangentSpace I x) = Module.finrank Real E from rfl]
     exact hdim
   have hsym : DifferentialGeometry.Geometry.Curvature.RicciSymAt (I := I) (M := L.N) Ric :=
-    DifferentialGeometry.PDE.RicciFlow.ricci_is_symmetric (I := I) (M := L.N) L.S t0 x
+    DifferentialGeometry.RicciFlow.ricci_is_symmetric (I := I) (M := L.N) L.S t0 x
   rcases DifferentialGeometry.Geometry.Curvature.ricciEigen3 (I := I) (M := L.N) g Ric hdimT
     hsym with
     ⟨basis, l1, l2, l3, horth, hdiag⟩
   have hscalarTrace :=
-    DifferentialGeometry.PDE.RicciFlow.scalarTrace_delta (I := I) (M := L.N) g Ric horth
+    DifferentialGeometry.RicciFlow.scalarTrace_delta (I := I) (M := L.N) g Ric horth
   have hscalar :
       L.S.scalar t0 x = DifferentialGeometry.Geometry.Curvature.ricciEigenScalar3 l1 l2 l3 := by
     calc
       L.S.scalar t0 x =
           DifferentialGeometry.Geometry.Operator.metricTracePair0SAt (I := I) (M := L.N)
             (L.S.family.metric t0) (L.S.ricciAt t0 x) :=
-            DifferentialGeometry.PDE.RicciFlow.SolutionOn.scalar_eq_metricTrace (I := I) (M := L.N)
+            DifferentialGeometry.RicciFlow.SolutionOn.scalar_eq_metricTrace (I := I) (M := L.N)
               L.S t0 x
       _ = DifferentialGeometry.Geometry.Operator.metricTracePair0SAt (I := I) (M := L.N) g
         Ric := by
             rfl
       _ = DifferentialGeometry.Geometry.Curvature.ricciEigenScalar3 l1 l2 l3 := by
-            exact DifferentialGeometry.PDE.RicciFlow.scalar_eq_diag (I := I) hscalarTrace hdiag
+            exact DifferentialGeometry.RicciFlow.scalar_eq_diag (I := I) hscalarTrace hdiag
   have hinv :
       Tensor0SBundle.MetricInverseInBasis (I := I) (M := L.N) g x basis
         DifferentialGeometry.Geometry.Curvature.delta3 :=
     DifferentialGeometry.Geometry.Curvature.orthonormal_invBasis3 (I := I) (M := L.N) g basis horth
   have hnorm :
-      DifferentialGeometry.PDE.RicciFlow.ricciNorm (I := I) L.S t0 x =
-        DifferentialGeometry.PDE.RicciFlow.ricciNormAt (I := I) (M := L.N) Ric basis := by
+      DifferentialGeometry.RicciFlow.ricciNorm (I := I) L.S t0 x =
+        DifferentialGeometry.RicciFlow.ricciNormAt (I := I) (M := L.N) Ric basis := by
     calc
-      DifferentialGeometry.PDE.RicciFlow.ricciNorm (I := I) L.S t0 x =
+      DifferentialGeometry.RicciFlow.ricciNorm (I := I) L.S t0 x =
           Tensor0SBundle.normSq0S (I := I) (M := L.N) g x 2 Ric := by
             rfl
-      _ = DifferentialGeometry.PDE.RicciFlow.ricciNormAt (I := I) (M := L.N) Ric basis := by
-            exact (DifferentialGeometry.PDE.RicciFlow.ricciNorm_inner (I := I) (M := L.N)
+      _ = DifferentialGeometry.RicciFlow.ricciNormAt (I := I) (M := L.N) Ric basis := by
+            exact (DifferentialGeometry.RicciFlow.ricciNorm_inner (I := I) (M := L.N)
               g Ric basis hinv).symm
   have htf_eigen :
       DifferentialGeometry.Geometry.Curvature.tracefreeRicciEigenNormSq3 l1 l2 l3 = 0 := by
     have htf_x := htf x
-    rw [DifferentialGeometry.PDE.RicciFlow.traceFreeRicciNormSq,
-      DifferentialGeometry.PDE.RicciFlow.traceFreeRicciNormSqOf,
+    rw [DifferentialGeometry.RicciFlow.traceFreeRicciNormSq,
+      DifferentialGeometry.RicciFlow.traceFreeRicciNormSqOf,
       hscalar, hnorm,
-      DifferentialGeometry.PDE.RicciFlow.ricciNormAt_diag (I := I) (M := L.N) hdiag] at htf_x
-    simpa [DifferentialGeometry.PDE.RicciFlow.traceFreeRicciNormSqAt,
-      DifferentialGeometry.PDE.RicciFlow.trace_free_ricci_norm_sq_eigenvalues] using htf_x
+      DifferentialGeometry.RicciFlow.ricciNormAt_diag (I := I) (M := L.N) hdiag] at htf_x
+    simpa [DifferentialGeometry.RicciFlow.traceFreeRicciNormSqAt,
+      DifferentialGeometry.RicciFlow.trace_free_ricci_norm_sq_eigenvalues] using htf_x
   have heq :=
     (DifferentialGeometry.Geometry.Curvature.tracefreeRicciEigenNormSq3_eq_zero_iff l1 l2 l3).1
       htf_eigen
@@ -171,7 +172,7 @@ theorem limit_einstein_of_tracefree_ricci_zero
     unfold DifferentialGeometry.Geometry.Curvature.ricciEigenScalar3
     ring
   let T := DifferentialGeometry.Geometry.Curvature.ricciEndAt (I := I) (M := L.N) g Ric
-  rcases DifferentialGeometry.PDE.RicciFlow.ricciEnd_diagVec (I := I) (M := L.N) g
+  rcases DifferentialGeometry.RicciFlow.ricciEnd_diagVec (I := I) (M := L.N) g
       (Ric := Ric) horth hdiag with
     ⟨hT0, hT1, hT2⟩
   have hT_basis : forall i : Fin 3, T (basis i) = l1 • basis i := by
@@ -250,11 +251,11 @@ theorem limit_round_base
             g.inner y v w := by
     intro y v w
     have h := heinstein y v w
-    simpa [g, limitEinsteinAt, DifferentialGeometry.PDE.RicciFlow.SolutionOn.ricciAt,
-      DifferentialGeometry.PDE.RicciFlow.SolutionFamily.ricciAt,
+    simpa [g, limitEinsteinAt, DifferentialGeometry.RicciFlow.SolutionOn.ricciAt,
+      DifferentialGeometry.RicciFlow.SolutionFamily.ricciAt,
         DifferentialGeometry.Geometry.Curvature.metricRicciAt,
-      DifferentialGeometry.PDE.RicciFlow.SolutionOn.scalar,
-        DifferentialGeometry.PDE.RicciFlow.SolutionFamily.scalar,
+      DifferentialGeometry.RicciFlow.SolutionOn.scalar,
+        DifferentialGeometry.RicciFlow.SolutionFamily.scalar,
       DifferentialGeometry.Geometry.Curvature.metricScalarAt] using h
   have hdScalar :
       ∀ x : L.N, ∀ X : TangentSpace I x,
@@ -268,7 +269,7 @@ theorem limit_round_base
       exact hdim
     have hsym : DifferentialGeometry.Geometry.Curvature.RicciSymAt (I := I)
         (L.S.ricciAt t0 x) :=
-      DifferentialGeometry.PDE.RicciFlow.ricci_is_symmetric (I := I) (M := L.N) L.S t0 x
+      DifferentialGeometry.RicciFlow.ricci_is_symmetric (I := I) (M := L.N) L.S t0 x
     rcases DifferentialGeometry.Geometry.Curvature.ricciEigen3 (I := I) (M := L.N) g
         (L.S.ricciAt t0 x) hdimT hsym with
       ⟨basis, _l1, _l2, _l3, horth, _hdiag⟩
@@ -286,8 +287,8 @@ theorem limit_round_base
   have hR0_scalar : ∀ x : L.N, L.S.scalar t0 x = R0 := by
     intro x
     have hx := hR0_metric x
-    simpa [g, DifferentialGeometry.PDE.RicciFlow.SolutionOn.scalar,
-      DifferentialGeometry.PDE.RicciFlow.SolutionFamily.scalar,
+    simpa [g, DifferentialGeometry.RicciFlow.SolutionOn.scalar,
+      DifferentialGeometry.RicciFlow.SolutionFamily.scalar,
       DifferentialGeometry.Geometry.Curvature.metricScalarAt] using hx
   have hR0_pos : 0 < R0 := by
     rw [hR0_scalar L.basepoint] at hbase
@@ -309,12 +310,12 @@ theorem limit_round_base
     exact hdim
   have hsym : DifferentialGeometry.Geometry.Curvature.RicciSymAt (I := I)
       (L.S.ricciAt t0 x) :=
-    DifferentialGeometry.PDE.RicciFlow.ricci_is_symmetric (I := I) (M := L.N) L.S t0 x
+    DifferentialGeometry.RicciFlow.ricci_is_symmetric (I := I) (M := L.N) L.S t0 x
   rcases DifferentialGeometry.Geometry.Curvature.ricciEigen3 (I := I) (M := L.N) g
       (L.S.ricciAt t0 x) hdimT hsym with
     ⟨basis, _l1, _l2, _l3, horth, _hdiag⟩
   have htrace :=
-    DifferentialGeometry.PDE.RicciFlow.riemann_from_ricci_trace (I := I) (M := L.N) L.S
+    DifferentialGeometry.RicciFlow.riemann_from_ricci_trace (I := I) (M := L.N) L.S
       (t := t0) (x := x) (basis := basis) horth
   have hEinCompNeg : ∀ i j : Fin 3,
       DifferentialGeometry.Geometry.Curvature.ricciCompAt (I := I) basis (-(L.S.ricciAt t0 x)) i j
@@ -425,4 +426,4 @@ theorem limit_to_orig
     ← Diffeomorph.pullbackMetricCross_inner g limitToOrig.symm x X Y]
 
 end HamiltonPositiveRicci
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

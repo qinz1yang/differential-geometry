@@ -106,13 +106,13 @@ theorem rm_converges
     rw [metricRm04StdAt_eq_ricci3 (I := I)
       ((X.term (subseq k)).S.family.metric t) (h.spatial.maps.map k x)
       (by change Module.finrank Real E = 3; exact hdim)]
-    simp [DifferentialGeometry.PDE.RicciFlow.SolutionOn.scalar,
-      DifferentialGeometry.PDE.RicciFlow.SolutionFamily.scalar]
+    simp [DifferentialGeometry.RicciFlow.SolutionOn.scalar,
+      DifferentialGeometry.RicciFlow.SolutionFamily.scalar]
     rfl
   · rw [metricRm04StdAt_eq_ricci3 (I := I) (L.S.family.metric t) x
       (by change Module.finrank Real E = 3; exact hdim)]
-    simp [DifferentialGeometry.PDE.RicciFlow.SolutionOn.scalar,
-      DifferentialGeometry.PDE.RicciFlow.SolutionFamily.scalar]
+    simp [DifferentialGeometry.RicciFlow.SolutionOn.scalar,
+      DifferentialGeometry.RicciFlow.SolutionFamily.scalar]
     rfl
 
 theorem algebraicCurvatureIdentityQuadraticEval_converges

@@ -1,23 +1,12 @@
 import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarHeightApproximation
 
-/-!
-# Consumers of the `C²` collar height smoothing (E8, Z contract)
-
-* `CuspEmbedding.exists_smooth_height_C1`: exactly BDY-FILL's interface `Z_smooth_height_C1`
-  (`build-logs/scratch/BDY-FILL/BoundaryInterfaces.lean`), now a theorem.
-* `CuspEmbedding.exists_smooth_height_hessian_vertical`: the vertical Hessian error
-  `|Hess_g(η - ζ)(de ∂_z, de ∂_z)| ≤ ε` (`|∂_z|_H = 1`).
-* `NearlyCuspidalBoundary.exists_smooth_height_C2`: the Z contract in the `i`-th collar of a nearly
-  cuspidal boundary.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold
   DifferentialGeometry.Geometry.Connection
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -27,7 +16,6 @@ universe u
 variable {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {δ : ℝ}
   {X : Set W.Carrier}
 
-/-- BDY-FILL's `Z_smooth_height_C1`. -/
 theorem CuspEmbedding.exists_smooth_height_C1 (e : CuspEmbedding W g K δ X) (hK : 1 ≤ K)
     {ε : ℝ} (hε : 0 < ε) :
     ∃ η : W.Carrier → ℝ,
@@ -42,8 +30,6 @@ theorem CuspEmbedding.exists_smooth_height_C1 (e : CuspEmbedding W g K δ X) (hK
   obtain ⟨η, -, hη, hb⟩ := e.exists_smooth_height_C2 hK hε
   exact ⟨η, hη, fun p hp h2 h98 => let h := hb p hp h2 h98; ⟨h.1, h.2.1⟩⟩
 
-/-- The vertical Hessian error: along the unit vertical vector `∂_z` of the model the Hessian of
-`η - ζ` is at most `ε`. -/
 theorem CuspEmbedding.exists_smooth_height_hessian_vertical (e : CuspEmbedding W g K δ X)
     (hK : 1 ≤ K) {ε : ℝ} (hε : 0 < ε) :
     ∃ η : W.Carrier → ℝ, ContMDiff W.model 𝓘(ℝ, ℝ) ∞ η ∧
@@ -62,7 +48,6 @@ theorem CuspEmbedding.exists_smooth_height_hessian_vertical (e : CuspEmbedding W
         Real.sqrt (e.cusp.metric.inner p v v) := h
     _ = ε := by simp only [hH, mul_one]
 
-/-- The Z contract (E8) in each collar of a nearly cuspidal boundary. -/
 theorem NearlyCuspidalBoundary.exists_smooth_height_C2 (B : NearlyCuspidalBoundary W g K δ)
     (i : Fin B.count) (hK : 1 ≤ K) {ε : ℝ} (hε : 0 < ε) :
     ∃ η : W.Carrier → ℝ, ContMDiff W.model 𝓘(ℝ, ℝ) ∞ η ∧

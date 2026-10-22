@@ -1,26 +1,15 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusBigonTorus
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusBigonMinimal
 
-/-!
-# Lifts of torus diffeomorphisms with matrix one
-
-Plumbing for the bigon pushes of lane MC2. A torus diffeomorphism with matrix one lifts to a
-diffeomorphism `Φ` of the plane commuting with the integer translations; its derivative is
-injective, so the lifted curves `t ↦ Φ (t, y)` and `w ↦ Φ (x, w)` are immersions. A circle map
-with a smooth real lift has nonzero lift derivative wherever its manifold derivative is nonzero.
-A real function with nonzero derivative at `t` takes larger values arbitrarily close to `t`, and
-with positive derivative it is below `h t` just left of `t` and above it just right of `t`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 open AnnulusStraightening
 
@@ -161,4 +150,4 @@ theorem deriv_lift_ne_zero {f : Circle → Circle} (hf : ContMDiff (𝓡 1) (�
   rw [← he, hev] at hv
   exact hv
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

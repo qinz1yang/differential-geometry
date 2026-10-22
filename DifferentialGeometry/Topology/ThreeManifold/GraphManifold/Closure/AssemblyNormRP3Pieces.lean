@@ -1,47 +1,23 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyNormPushShell
 import DifferentialGeometry.Topology.Manifold.SmoothModelTransportSource
 
-/-!
-# FC42 normalization, packet N2a (pieces): shell, pushed piece, seam and height of a punctured `ℝP³`
-
-Lane ASM-NRM4 (design of lane ASM-NRM3, approved by main). For an injective piece `P` with a smooth
-embedding `f : P → Y` onto the complement of the open unit ball `c (B¹)` of a chart `c` of a closed
-three-manifold `Y` (the data of a punctured-`ℝP³` zero vertex) and a small `η > 0`:
-
-* the transfer `Ψ = P.map ∘ f⁻¹ : Y → W` (`PieceEmbedding.transfer`), a local diffeomorphism off
-  `c (B̄¹)` with values in `W.interior`;
-* the generic `S² × [0, 1]` piece `sphereIntervalPiece F` of a smooth injective full-rank map `F`
-  (the product atlas transported to the half-space model) with its model diffeomorphism;
-* the thin shell `shellMap` (`(z, t) ↦ Ψ (c ((1 + η t) z))`), the pushed piece `pushedPiece`
-  (`P.map` replaced by `Ψ ∘ chartPush c η ∘ f`, same piece type), the seam `pushSeam` (collar
-  `(z, s) ↦ Ψ (c ((1 + η + η s / 4) z))`);
-* the height `pushHeight = chartRadius c ∘ f ∘ P⁻¹`, continuous on the image of `P`; the images of
-  the shell and of the pushed piece are the parts of height `≤ 1 + η` and `≥ 1 + η`; the model
-  boundary of `P` is the bottom sphere of the shell, the model boundary of the pushed piece and the
-  seam sphere are its top sphere.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
-
-/-! ## Chart points -/
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 section ChartPoints
 
 variable {Y : Type*} [TopologicalSpace Y] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) Y]
   {c : PartialDiffeomorph 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) (𝓡 3) (EuclideanSpace ℝ (Fin 3)) Y ∞}
 
-/-- A chart point of norm `≤ 2` lies in the chart image of a subset of the closed ball of radius `2`
-exactly when its parameter does. -/
 theorem chart_mem_image_iff (hc : Metric.closedBall 0 2 ⊆ c.source)
     {v : EuclideanSpace ℝ (Fin 3)} (hv : ‖v‖ ≤ 2) {s : Set (EuclideanSpace ℝ (Fin 3))}
     (hs : s ⊆ Metric.closedBall 0 2) : c v ∈ c '' s ↔ v ∈ s := by
@@ -69,7 +45,6 @@ theorem chart_not_mem_closedBall (hc : Metric.closedBall 0 2 ⊆ c.source)
   rw [chart_mem_image_iff hc hv2 (Metric.closedBall_subset_closedBall (by norm_num))]
   exact fun h => absurd (mem_closedBall_zero_iff.mp h) (not_le.mpr hv1)
 
-/-- Off the unit chart ball, the chart radius is at least `1`. -/
 theorem one_le_chartRadius (hc : Metric.closedBall 0 2 ⊆ c.source) {y : Y}
     (hy : y ∉ c '' Metric.ball 0 1) : 1 ≤ chartRadius c y := by
   by_contra hlt
@@ -78,7 +53,6 @@ theorem one_le_chartRadius (hc : Metric.closedBall 0 2 ⊆ c.source) {y : Y}
     (show chartRadius c y < 3 / 2 by linarith only [hlt'])
   exact hy ⟨v, mem_ball_zero_iff.mpr (by linarith only [hr, hlt']), rfl⟩
 
-/-- Chart radius above `1` keeps a point off the closed unit chart ball. -/
 theorem not_mem_closedBall_of_one_lt_chartRadius (hc : Metric.closedBall 0 2 ⊆ c.source) {y : Y}
     (hy : 1 < chartRadius c y) : y ∉ c '' Metric.closedBall 0 1 := by
   rintro ⟨v, hv, rfl⟩
@@ -86,7 +60,6 @@ theorem not_mem_closedBall_of_one_lt_chartRadius (hc : Metric.closedBall 0 2 ⊆
   rw [chartRadius_chart hc (by linarith only [hv1])] at hy
   exact absurd (lt_of_lt_of_le hy (min_le_left _ _)) (not_lt.mpr hv1)
 
-/-- A point of chart radius `< r ≤ 3/2` lies in the chart ball of radius `r`, and conversely. -/
 theorem chartRadius_lt_iff (hc : Metric.closedBall 0 2 ⊆ c.source) {y : Y} {r : ℝ}
     (hr : r ≤ 3 / 2) : chartRadius c y < r ↔ y ∈ c '' Metric.ball 0 r := by
   constructor
@@ -100,8 +73,6 @@ theorem chartRadius_lt_iff (hc : Metric.closedBall 0 2 ⊆ c.source) {y : Y} {r 
     exact lt_of_le_of_lt (min_le_left _ _) hv'
 
 end ChartPoints
-
-/-! ## The generic `S² × [0, 1]` piece -/
 
 section SphereIntervalPiece
 
@@ -123,8 +94,6 @@ variable {W : CompactCarrier.{u}} (F : ClosureSphere.{u} × Icc (0 : ℝ) 1 → 
   (hF : ContMDiff ((𝓡 2).prod (𝓡∂ 1)) W.model ∞ F)
   (hFb : ∀ p, Bijective (mfderiv ((𝓡 2).prod (𝓡∂ 1)) W.model F p)) (hFi : Injective F)
 
-/-- **The `S² × [0, 1]` piece of a smooth injective full-rank map `F`**: the piece type
-`ClosureSphere × [0, 1]` with the product atlas transported to the half-space model. -/
 def sphereIntervalPiece : PieceEmbedding W where
   Piece := ClosureSphere.{u} × Icc (0 : ℝ) 1
   map := F
@@ -139,7 +108,6 @@ def sphereIntervalPiece : PieceEmbedding W where
     exact (hFb (d q)).comp (d.mfderivToContinuousLinearEquiv (by simp) q).bijective
   injective := hFi
 
-/-- The model diffeomorphism of `sphereIntervalPiece`. -/
 def sphereIntervalPieceDiffeo :
     (ClosureSphere.{u} × Icc (0 : ℝ) 1) ≃ₘ⟮(𝓡 2).prod (𝓡∂ 1), 𝓡∂ 3⟯
       (sphereIntervalPiece F hF hFb hFi).Piece :=
@@ -160,13 +128,10 @@ theorem sphereLevel_sphereIntervalPiece (t : Icc (0 : ℝ) 1) :
 
 end SphereIntervalPiece
 
-/-! ## The transfer `Ψ = P.map ∘ f⁻¹` -/
-
 namespace PieceEmbedding
 
 variable {W : CompactCarrier.{u}} (P : PieceEmbedding W) {Y : ConnectedClosedOrientedManifold.{u} 3}
 
-/-- The transfer `Ψ = P.map ∘ f⁻¹` of a parametrization `f : P.Piece → Y`. -/
 def transfer (f : P.Piece → Y.Carrier) (y : Y.Carrier) : W.Carrier :=
   P.map (invFun f y)
 
@@ -205,8 +170,6 @@ theorem isInteriorPoint_of_not_mem (hf : IsSmoothEmbedding (𝓡∂ 3) (𝓡 3) 
       ((isBoundaryPoint_iff_mem_image_sphere c hf
         ((Metric.closedBall_subset_closedBall (by norm_num)).trans hc) hr).mp h)) hq
 
-/-- Off the closed unit chart ball, the transfer goes to ambient interior points of the image of `P`
-inside `W.interior`. -/
 theorem transfer_mem_interior (hf : IsSmoothEmbedding (𝓡∂ 3) (𝓡 3) ∞ f)
     (hc : Metric.closedBall 0 2 ⊆ c.source)
     (hr : range f = {x | x ∉ c '' Metric.ball (0 : EuclideanSpace ℝ (Fin 3)) 1})
@@ -218,7 +181,6 @@ theorem transfer_mem_interior (hf : IsSmoothEmbedding (𝓡∂ 3) (𝓡 3) ∞ f
   rw [transfer_apply hf]
   exact ⟨P.toPieceFold.map_mem_interior_range hq, P.isInteriorPoint_map hq⟩
 
-/-- **The transfer is a local diffeomorphism off the closed unit chart ball.** -/
 theorem isLocalDiffeomorphAt_transfer (hf : IsSmoothEmbedding (𝓡∂ 3) (𝓡 3) ∞ f)
     (hc : Metric.closedBall 0 2 ⊆ c.source)
     (hr : range f = {x | x ∉ c '' Metric.ball (0 : EuclideanSpace ℝ (Fin 3)) 1})
@@ -267,16 +229,12 @@ theorem isLocalDiffeomorphAt_transfer (hf : IsSmoothEmbedding (𝓡∂ 3) (𝓡 
     rw [← hv', hchain]
     rfl
 
-/-! ## The thin shell -/
-
-/-- The shell map `(z, t) ↦ Ψ (c ((1 + η t) z))`. -/
 def shellMap (f : P.Piece → Y.Carrier)
     (c : PartialDiffeomorph 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) (𝓡 3) (EuclideanSpace ℝ (Fin 3))
       Y.Carrier ∞)
     (η : ℝ) (p : ClosureSphere.{u} × Icc (0 : ℝ) 1) : W.Carrier :=
   P.transfer f (c (pushShellRadial η (p.1.down, p.2)))
 
-/-- The product diffeomorphism `ClosureSphere × [0, 1] ≅ S² × [0, 1]`. -/
 def sphereIccDown : (ClosureSphere.{u} × Icc (0 : ℝ) 1) ≃ₘ⟮(𝓡 2).prod (𝓡∂ 1), (𝓡 2).prod (𝓡∂ 1)⟯
     (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × Icc (0 : ℝ) 1) :=
   (uliftDiffeomorph (𝓡 2) SphereTwo).symm.prodCongr
@@ -329,7 +287,6 @@ private theorem shellMap_lift_mfderiv_bijective
     obtain ⟨v, hv⟩ := hkb'.2 (mfderiv (𝓡∂ 3) (𝓡 3) f (r p) w)
     exact ⟨v, hfb.1 hv⟩
 
-/-- The shell map as a smooth lift through `f`. -/
 theorem exists_shellMap_lift (hf : IsSmoothEmbedding (𝓡∂ 3) (𝓡 3) ∞ f)
     (hc : Metric.closedBall 0 2 ⊆ c.source)
     (hr : range f = {x | x ∉ c '' Metric.ball (0 : EuclideanSpace ℝ (Fin 3)) 1})
@@ -411,7 +368,6 @@ theorem injective_shellMap (hf : IsSmoothEmbedding (𝓡∂ 3) (𝓡 3) ∞ f)
   obtain ⟨h3, h4⟩ := Prod.mk.inj (pushShellRadial_injective hη hv)
   exact Prod.ext (ULift.ext h3) h4
 
-/-- **The shell piece** `S² × [0, 1] → W`, `(z, t) ↦ Ψ (c ((1 + η t) z))`. -/
 def shellPiece (hf : IsSmoothEmbedding (𝓡∂ 3) (𝓡 3) ∞ f)
     (hc : Metric.closedBall 0 2 ⊆ c.source)
     (hr : range f = {x | x ∉ c '' Metric.ball (0 : EuclideanSpace ℝ (Fin 3)) 1})
@@ -419,7 +375,6 @@ def shellPiece (hf : IsSmoothEmbedding (𝓡∂ 3) (𝓡 3) ∞ f)
   sphereIntervalPiece (P.shellMap f c η) (P.contMDiff_shellMap hf hc hr hη hη4)
     (P.mfderiv_shellMap_bijective hf hc hr hη hη4) (P.injective_shellMap hf hc hr hη hη4)
 
-/-- The model diffeomorphism of the shell piece. -/
 def shellPieceDiffeo (hf : IsSmoothEmbedding (𝓡∂ 3) (𝓡 3) ∞ f)
     (hc : Metric.closedBall 0 2 ⊆ c.source)
     (hr : range f = {x | x ∉ c '' Metric.ball (0 : EuclideanSpace ℝ (Fin 3)) 1})
@@ -428,9 +383,6 @@ def shellPieceDiffeo (hf : IsSmoothEmbedding (𝓡∂ 3) (𝓡 3) ∞ f)
       (P.shellPiece hf hc hr hη hη4).Piece :=
   sphereIntervalPieceDiffeo _ _ _ _
 
-/-! ## The pushed piece -/
-
-/-- The pushed map `q ↦ Ψ (chartPush c η (f q))`. -/
 def pushedMap (f : P.Piece → Y.Carrier)
     (c : PartialDiffeomorph 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) (𝓡 3) (EuclideanSpace ℝ (Fin 3))
       Y.Carrier ∞)
@@ -500,7 +452,6 @@ theorem injective_pushedMap : Injective (P.pushedMap f c η) := by
     (not_mem_closedBall_half hr q') h1
   exact hf.isEmbedding.injective h2
 
-/-- **The pushed piece**: the same piece type, the map `Ψ ∘ chartPush c η ∘ f`. -/
 def pushedPiece : PieceEmbedding W :=
   { P with
     map := P.pushedMap f c η
@@ -513,16 +464,12 @@ theorem pushedPiece_map : (pushedPiece hf hc hr hB hη hηB hη4).map = P.pushed
 
 end Pushed
 
-/-! ## The seam collar -/
-
-/-- The collar map `(z, s) ↦ Ψ (c ((1 + η + η s / 4) z))`. -/
 def collarMap (f : P.Piece → Y.Carrier)
     (c : PartialDiffeomorph 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) (𝓡 3) (EuclideanSpace ℝ (Fin 3))
       Y.Carrier ∞)
     (η : ℝ) (p : ClosureSphere.{u} × ℝ) : W.Carrier :=
   P.transfer f (c (pushCollarRadial η (p.1.down, p.2)))
 
-/-- The product diffeomorphism `ClosureSphere × ℝ ≅ S² × ℝ`. -/
 def sphereRealDown : (ClosureSphere.{u} × ℝ) ≃ₘ⟮(𝓡 2).prod 𝓘(ℝ, ℝ), (𝓡 2).prod 𝓘(ℝ, ℝ)⟯
     (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × ℝ) :=
   (uliftDiffeomorph (𝓡 2) SphereTwo).symm.prodCongr (Diffeomorph.refl 𝓘(ℝ, ℝ) ℝ ∞)
@@ -610,7 +557,6 @@ theorem collarMap_mem_interior {p : ClosureSphere.{u} × ℝ} (hp : p ∈ sphere
   obtain ⟨h1, h2⟩ := norm_collar_bounds hη hη4 (show p.2 ∈ Ioo (-1 : ℝ) 1 from hp.2)
   exact transfer_mem_interior hf hc hr (chart_not_mem_closedBall hc h1 h2.le)
 
-/-- **The seam** of the split: the collar `(z, s) ↦ Ψ (c ((1 + η + η s / 4) z))`. -/
 def pushSeam : SphereSeam W where
   collar := (exists_pushCollar hf hc hr hη hη4).choose
   source_eq := (exists_pushCollar hf hc hr hη hη4).choose_spec.1
@@ -629,9 +575,6 @@ theorem pushSeam_target :
 
 end Collar
 
-/-! ## The height -/
-
-/-- The height `chartRadius c ∘ f ∘ P⁻¹` on `W`. -/
 def pushHeight (f : P.Piece → Y.Carrier)
     (c : PartialDiffeomorph 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) (𝓡 3) (EuclideanSpace ℝ (Fin 3))
       Y.Carrier ∞)
@@ -670,7 +613,6 @@ theorem one_le_pushHeight (hc : Metric.closedBall 0 2 ⊆ c.source)
   rw [hr] at hq
   exact one_le_chartRadius hc hq
 
-/-- Points of the image of height above `1` are ambient interior points inside `W.interior`. -/
 theorem mem_interior_of_one_lt_pushHeight (hf : IsSmoothEmbedding (𝓡∂ 3) (𝓡 3) ∞ f)
     (hc : Metric.closedBall 0 2 ⊆ c.source)
     (hr : range f = {x | x ∉ c '' Metric.ball (0 : EuclideanSpace ℝ (Fin 3)) 1})
@@ -699,7 +641,6 @@ theorem pushHeight_shellMap (p : ClosureSphere.{u} × Icc (0 : ℝ) 1) :
     min_eq_left (by linarith only [norm_shell_le hη.le p, hη4]), norm_shell hη.le]
 
 include hf hc hr hη hη4 in
-/-- **The shell is the part of height `≤ 1 + η`.** -/
 theorem mem_range_shellMap_iff {x : W.Carrier} :
     x ∈ range (P.shellMap f c η) ↔ x ∈ range P.map ∧ P.pushHeight f c x ≤ 1 + η := by
   constructor
@@ -731,7 +672,6 @@ theorem mem_range_shellMap_iff {x : W.Carrier} :
     rw [hpush, hfv, transfer_apply hf]
 
 include hf hc hr hη hη4 in
-/-- The bottom sphere of the shell is the model boundary image of `P`. -/
 theorem image_boundary_eq_shellMap_zero :
     P.map '' (𝓡∂ 3).boundary P.Piece = range fun z => P.shellMap f c η (z, iccZero) := by
   have hc1 : Metric.closedBall (0 : EuclideanSpace ℝ (Fin 3)) 1 ⊆ c.source :=
@@ -787,7 +727,6 @@ variable {B : ℝ} (hf : IsSmoothEmbedding (𝓡∂ 3) (𝓡 3) ∞ f)
   (hη4 : η ≤ 1 / 4)
 
 include hf hc hr hB hη hηB hη4 in
-/-- **The pushed piece is the part of height `≥ 1 + η`.** -/
 theorem mem_range_pushedMap_iff {x : W.Carrier} :
     x ∈ range (P.pushedMap f c η) ↔ x ∈ range P.map ∧ 1 + η ≤ P.pushHeight f c x := by
   constructor
@@ -810,7 +749,6 @@ theorem mem_range_pushedMap_iff {x : W.Carrier} :
     rw [hpy, transfer_apply hf]
 
 include hf hc hr in
-/-- The model boundary image of the pushed piece is the top sphere of the shell. -/
 theorem image_boundary_pushedMap :
     P.pushedMap f c η '' (𝓡∂ 3).boundary P.Piece =
       range fun z => P.shellMap f c η (z, iccOne) := by
@@ -848,4 +786,4 @@ end PushedHeights
 
 end PieceEmbedding
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

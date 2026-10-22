@@ -4,39 +4,18 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Assembl
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyHalfCollar
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyCutRaw
 
-/-!
-# Chapter-14 assembly, relative COMPARE: the generic tube cut
-
-Lane ASM-L2e3, generic group (used by G5 SEP with two drilled carriers and by G6 NONSEP with one).
-Data: a partial diffeomorphism `F : Q ⇀ W` (the fold off the caps, target the complement of a set
-`Z`, the seam sphere), carrying the ports `R` of `Q` onto the ports `E` of `W`; a diffeomorphism `Ψ`
-of `Q` fixed off a compact subset of the interior; `k` tubes `φ t` with pairwise disjoint closed unit
-tubes; `m` drilled carriers `L j`, embedded by `η j` onto the piece `O j` of an open partition of `Q`
-off the open unit tubes, with the radial collar `Γ t` of the tube `t` in its owner `L (o t)`; and a
-plug piece `Pc` of `W` with its radial collars `lift t` inside the tubes, image the closed unit tubes
-read through `Ψ⁻¹` and `F` together with `Z`.
-
-`exists_rawGraphPresentation_of_tubeCut`: these data form a `RegularCutData W (E.shrink δ)` with the
-`m + 1` pieces `Fin.cons Pc A` (`A j` the drilled carrier `L j` mapped by `F ∘ Ψ⁻¹ ∘ η j`), the `k`
-seams `tubeSeam` of width `κ` (the plug collar shrunk by `2 κ / ν` on the side `true`, the drilled
-collar shrunk by `2 κ` on the side `false`), the ports of `W` shrunk by one `δ` and lifted into the
-drilled piece owning them; B3 (`exists_rawGraphPresentation_of_regularCutData`) then gives a raw
-presentation of `W` from raw presentations of the pieces.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-/-- The zero section of a half collar consists of boundary points. -/
 theorem isBoundaryPoint_halfCollarZero {E' H' N : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
     [TopologicalSpace H'] {J : ModelWithCorners ℝ E' H'} [TopologicalSpace N] [ChartedSpace H' N]
     (ℓ : PartialDiffeomorph halfCollarModel J (Torus × EuclideanHalfSpace 1) N ∞)
@@ -45,7 +24,6 @@ theorem isBoundaryPoint_halfCollarZero {E' H' N : Type*} [NormedAddCommGroup E']
   exact ((ℓ.isLocalDiffeomorphAt halfCollarModel J ∞ hmem).isBoundaryPoint_iff (by simp)).mp
     (halfCollar_isBoundaryPoint_halfZero t)
 
-/-- **The generic tube cut.** -/
 theorem exists_rawGraphPresentation_of_tubeCut {W Q : CompactCarrier.{u}} {n : ℕ}
     (E : BoundaryTori W n) (hE : W.model.boundary W.Carrier = E.image)
     (R : BoundaryTori Q n) (hR : Q.model.boundary Q.Carrier = R.image)
@@ -89,9 +67,7 @@ theorem exists_rawGraphPresentation_of_tubeCut {W Q : CompactCarrier.{u}} {n : �
     (hPr : range Pc.map = F '' ((Ψ.symm '' ⋃ t, φ t '' {p | ‖p.1.down‖ ≤ 1}) ∩ F.source) ∪ Z)
     (hsrc : ∀ x, Ψ x ∉ ⋃ t, φ t '' {p | ‖p.1.down‖ < 1 - ν} → x ∈ F.source) :
     Nonempty (RawGraphPresentation W) := by
-  /- the seams -/
   obtain ⟨κ, hκ, hκ1, hκν, hκ2, hw, σ, hσ, hσd⟩ := exists_tubeSeams F Ψ φ h3 hφI hφd hν hsrc
-  /- the drilled pieces -/
   have hηO : ∀ j x, η j x ∈ O j ∧ η j x ∉ ⋃ t, φ t '' {p | ‖p.1.down‖ < 1} := fun j x => by
     have h := mem_range_self (f := η j) x
     rw [hηr j] at h
@@ -107,7 +83,6 @@ theorem exists_rawGraphPresentation_of_tubeCut {W Q : CompactCarrier.{u}} {n : �
   have hown_eq : ∀ {j j' : Fin m} (x : (L j).Carrier) (x' : (L j').Carrier),
       η j x = η j' x' → j = j' := fun x x' h =>
     eq_of_mem_openPartition hOd (hηO _ x).1 (h ▸ (hηO _ x').1)
-  /- the shrunk ports -/
   let K' : Set Q.Carrier := K ∪ ⋃ t, φ t '' {p | ‖p.1.down‖ ≤ 1 + κ}
   have hK' : IsCompact K' :=
     hK.union (isCompact_iUnion fun t => isCompact_tubeImage (φ t) (h3 t) (by linarith))
@@ -143,7 +118,6 @@ theorem exists_rawGraphPresentation_of_tubeCut {W Q : CompactCarrier.{u}} {n : �
       rw [hηr]
       exact ⟨hown i p hp, hnot⟩
     exact hmem
-  /- the external lifts -/
   have hext : ∀ i, ((E.shrink hδ hδ1).collar i).target ⊆ range (A (own i)).map := by
     intro i y hy
     have hp := ((E.shrink hδ hδ1).collar i).map_target hy
@@ -156,7 +130,6 @@ theorem exists_rawGraphPresentation_of_tubeCut {W Q : CompactCarrier.{u}} {n : �
   have hℓ := fun i => (A (own i)).exists_halfCollarLift_of_injective (hAi (own i))
     ((E.shrink hδ hδ1).collar i) ((E.shrink hδ hδ1).source_eq i) (hext i)
   choose ℓ hℓs _ hℓv using hℓ
-  /- plug against drilled pieces -/
   have hpd : ∀ j (w : (L j).Carrier) (q : Pc.Piece), Pc.map q = F (Ψ.symm (η j w)) →
       ∃ c τ, Pc.map q = (σ c).collar (τ, 0) := by
     intro j w q h
@@ -174,7 +147,6 @@ theorem exists_rawGraphPresentation_of_tubeCut {W Q : CompactCarrier.{u}} {n : �
     · have ht : F (Ψ.symm (η j w)) ∈ F.target := F.map_source (hηs j w)
       rw [hFt, ← h] at ht
       exact (ht hZ).elim
-  /- the regular cut -/
   refine exists_rawGraphPresentation_of_regularCutData (E := E.shrink hδ hδ1)
     { count := m + 1
       count_pos := Nat.succ_pos m
@@ -197,7 +169,7 @@ theorem exists_rawGraphPresentation_of_tubeCut {W Q : CompactCarrier.{u}} {n : �
       overlap := ?_
       external_exhausted := by rw [BoundaryTori.shrink_image]; exact hE
       external_seam_disjoint := ?_ } ?_
-  · -- covers
+  ·
     refine eq_univ_of_forall fun y => ?_
     by_cases hyZ : y ∈ Z
     · have hy : y ∈ range Pc.map := by rw [hPr]; exact Or.inr hyZ
@@ -222,23 +194,23 @@ theorem exists_rawGraphPresentation_of_tubeCut {W Q : CompactCarrier.{u}} {n : �
       change (A j).map (eA j w) = y
       rw [hAm, hw', Ψ.symm_apply_apply]
       exact hFx
-  · -- lift_source
+  ·
     intro c b
     cases b
     · exact drillSeamLift_source hκ (hΓs c) (eA (o c)) hκ2
     · exact shrinkHalfCollar_source _ ((div_le_one hν).mpr hκν) (hls c)
-  · -- lift_eq
+  ·
     intro c b τ s hs hs1
     cases b
-    · change (A (o c)).map (drillSeamLift hκ (Γ c) (eA (o c)) (τ, halfPoint s hs)) =
+    · change (A (o c)).map (drillSeamLift hκ (Γ c) (eA (o c)) (τ, halfSpacePoint s hs)) =
         (σ c).collar (τ, s)
       rw [hσ c]
       exact drillSeamLift_eq F Ψ (φ c) hκ (hΓ c) (eA (o c)) (A (o c)).map (hAm (o c)) hκ2 τ hs hs1
     · change Pc.map (shrinkHalfCollar (div_pos (mul_pos two_pos hκ) hν) (lift c)
-        (τ, halfPoint s hs)) = (σ c).collar (τ, -s)
+        (τ, halfSpacePoint s hs)) = (σ c).collar (τ, -s)
       rw [hσ c]
       exact tubeSeam_inner_lift F Ψ (φ c) hκ Pc.map (lift c) hν hκν (hl c) τ hs hs1
-  · -- boundary_exhausted
+  ·
     intro j
     refine Fin.cases ?_ (fun j' => ?_) j
     · change (𝓡∂ 3).boundary Pc.Piece = _
@@ -299,7 +271,7 @@ theorem exists_rawGraphPresentation_of_tubeCut {W Q : CompactCarrier.{u}} {n : �
         · have hij : own i = j' := Fin.succ_injective _ h
           subst hij
           exact isBoundaryPoint_halfCollarZero _ (hℓs i) τ
-  · -- overlap
+  ·
     intro j j'
     refine Fin.cases ?_ (fun j₁ => ?_) j <;> refine Fin.cases ?_ (fun j₂ => ?_) j' <;>
       intro q q' h
@@ -332,7 +304,7 @@ theorem exists_rawGraphPresentation_of_tubeCut {W Q : CompactCarrier.{u}} {n : �
         rw [← (eA j₁).apply_symm_apply q, ← (eA j₁).apply_symm_apply q', hηinj _ hz]
       subst hqq
       rfl
-  · -- external_seam_disjoint
+  ·
     intro i c
     refine disjoint_left.mpr fun y hy hyc => ?_
     have hp := ((E.shrink hδ hδ1).collar i).map_target hy
@@ -341,10 +313,10 @@ theorem exists_rawGraphPresentation_of_tubeCut {W Q : CompactCarrier.{u}} {n : �
     obtain ⟨hΨ, -, h2, hF, hFx, -⟩ := hport i _ hp
     rw [hσ c, ← hy', ← hFx] at hyc
     exact not_mem_tubeSeamCollar_target F Ψ φ hκ hκ1 c hF hΨ (h2 c) hyc
-  · -- the pieces are raw
+  ·
     intro j
     refine Fin.cases ?_ (fun j' => ?_) j
     · exact ⟨P, hPR, ⟨e⟩⟩
     · exact ⟨L j', hLR j', ⟨eA j'⟩⟩
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

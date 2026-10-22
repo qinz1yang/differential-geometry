@@ -1,16 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldCoreChart
 
-/-!
-# The triangle minus the Jordan core is preconnected
-
-Lane A4b2 (design `docs/geometrization/handoffs/20261004-design-a4-cone-fold.md`, §7). In the
-disc chart `coreMap` of `SF/ConeFoldCoreChart.lean` the triangle is star-shaped about `0`
-(`coreInv_smul_mem_triangle`: each of the three walls is a hyperbolic half-plane positive at the
-centre `coreHyp`), and the closed chart disc of radius `89/1000` lies inside the triangle. Hence
-every point of `coreOut = {z ∈ T | 87/1000 < ‖coreMap z‖}` is joined inside `coreOut` by a chart
-segment to the circle `‖w‖ = 89/1000`, and `coreOut` is preconnected (`isPreconnected_coreOut`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -18,7 +7,7 @@ noncomputable section
 open Complex Filter Set Metric
 open scoped ComplexConjugate ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 open ConeLayout
 
@@ -206,4 +195,4 @@ theorem isPreconnected_coreOut (h₁ : Real.cos σ.θ₁ = 0 ∨ 1 / 2 ≤ Real.
 
 end ConeShape
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

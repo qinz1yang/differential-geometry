@@ -1,41 +1,20 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0SphereJointWide
 
-/-!
-# FC39 producer, packet P0 (gate 1): the arc layer of the one S³ configuration
-
-The circle-region faces of the two partitioned faces (`r = 1`, face `2`; `r = 4`, face `3`), built
-from the residual traces and the end registration (review 49: not by calling FC40):
-
-* the base arc of the label `σ`: `s ↦ (ψ, r) = (1 + 3 s, circEndVal σ)` (`sphereArcBase σ`), a smooth
-  embedding of `[0, 1]` into the circle base, on the zero set of the `r`-face function of side `σ`;
-* the arc face `sphereArcFace σ` = the saturated tube over the base arc = `R ∩ {q₀ = ±3/5}`
-  (`sphereArcFace_eq`), parametrized by the annulus `(z, s) ↦ J(arc(s), z)`;
-* every partitioned face is the union of its two handle end disks and its arc face
-  (`sphere_face_partition`), the arc face is the face's trace in `R` (`sphere_face_region_inter`);
-* the end rim of every handle end is the end disk's trace on its arc (`sphere_endDisk_rim`); the two
-  ends of the arc `σ` are the ends `(finTwoEquiv.symm e, e != σ)`, at the corners of the circle region;
-* **`sphereArcLayer : ArcLayer sphereW sphereEdgeLayer sphereCircleRegion sphereFaceLayer
-  sphereHandleEndLayer sphereRimLayer`** — two arcs, no loops.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open DifferentialGeometry.Topology.Manifold Manifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 
 attribute [local instance] Handle.closedCellChartedSpaceSucc
 
-/-! ## The base arcs -/
-
-/-- The base arc of the label `σ` in `ℝ²`: `s ↦ (ψ, r) = (1 + 3 s, circEndVal σ)`. -/
 def sphereArcBaseE (σ : Bool) (s : ℝ) : E2 :=
   sphereCircleEquiv.symm (1, circEndVal σ) + s • sphereCircleEquiv.symm (3, 0)
 
@@ -64,7 +43,6 @@ theorem sphereArcBaseE_mem (σ : Bool) (s : Icc (0 : ℝ) 1) :
   change (1 : ℝ) / 2 < 1 + 3 * (s : ℝ) ∧ 1 + 3 * (s : ℝ) < 8
   constructor <;> linarith [s.2.1, s.2.2]
 
-/-- **The base arc of the label `σ`** in the circle base. -/
 def sphereArcBase (σ : Bool) (s : Icc (0 : ℝ) 1) : sphereCircleBaseOpens :=
   ⟨sphereArcBaseE σ s, sphereArcBaseE_mem σ s⟩
 
@@ -108,13 +86,11 @@ theorem isSmoothEmbedding_sphereArcBaseE (σ : Bool) :
   simp only [Function.comp, sphereCircleEquiv_arcBaseE] at h1
   exact Subtype.ext (by linarith)
 
-/-- **The base arcs are smooth embeddings of `[0, 1]` into the circle base.** -/
 theorem isSmoothEmbedding_sphereArcBase (σ : Bool) :
     IsSmoothEmbedding (𝓡∂ 1) (𝓡 2) ∞ (sphereArcBase σ) :=
   isSmoothEmbedding_codRestrict_opens (isSmoothEmbedding_sphereArcBaseE σ) sphereCircleBaseOpens
     fun s => sphereArcBaseE_mem σ s
 
-/-- The base arc lies on the zero set of the `r`-face function of side `σ`. -/
 theorem sphereArcBase_defining (σ : Bool) (t : Icc (0 : ℝ) 1) :
     circDefining (circFaceEquiv (true, σ)) (sphereArcBase σ t) = 0 := by
   rw [circDefining_face, circFaceFn_eq_zero_iff, circCoordL_true, sphereCircleEquiv_arcBase]
@@ -130,9 +106,6 @@ theorem sphereCircleEquiv_arcBase_iccEnd (σ e : Bool) :
     sphereCircleEquiv (sphereArcBase σ (iccEnd e) : E2) = (circEndVal e, circEndVal σ) := by
   rw [sphereCircleEquiv_arcBase, one_add_three_iccEnd]
 
-/-! ## The circle of the annulus -/
-
-/-- `S¹ ⊂ ℝ²` is the unit circle of `ℂ`. -/
 def sphereArcCircle : Metric.sphere (0 : E2) 1 ≃ₜ Circle :=
   (Complex.orthonormalBasisOneI.repr.toHomeomorph.subtype fun z => by
     change z ∈ Metric.sphere (0 : ℂ) 1 ↔
@@ -140,13 +113,9 @@ def sphereArcCircle : Metric.sphere (0 : E2) 1 ≃ₜ Circle :=
     rw [mem_sphere_zero_iff_norm, mem_sphere_zero_iff_norm,
       Complex.orthonormalBasisOneI.repr.norm_map]).symm
 
-/-! ## The arc faces and their annuli -/
-
-/-- **The arc face of the label `σ`**: the saturated tube over the base arc. -/
 def sphereArcFace (σ : Bool) : Set sphereW.Carrier :=
   sphereCircleBundle.tube (range (sphereArcBase σ))
 
-/-- The annulus parametrization of the arc face of the label `σ`. -/
 def sphereArcAnnulus (σ : Bool) (q : Metric.sphere (0 : E2) 1 × Icc (0 : ℝ) 1) :
     sphereW.Carrier :=
   sphereCircleChart ((sphereArcBase σ q.2 : E2), sphereArcCircle q.1)
@@ -207,7 +176,6 @@ theorem sphereArcAnnulus_proj (σ : Bool) (q : Metric.sphere (0 : E2) 1 × Icc (
   ⟨sphereCircleChart_mem_domain (sphereArcAnnulus_source σ q),
     Subtype.ext (sphereCircleProj_chart (sphereArcAnnulus_source σ q))⟩
 
-/-- **The arc face is the trace of the level sphere `q₀ = ±3/5` in the circle region.** -/
 theorem sphereArcFace_eq (σ : Bool) :
     sphereArcFace σ =
       sphereCircleBundle.region ∩ {x | sphereHeight x = sphereResidualHeight σ} := by
@@ -260,8 +228,6 @@ theorem sphereArcFace_disjoint {σ σ' : Bool} (h : σ ≠ σ') :
   refine Set.disjoint_left.2 fun x hx hx' => h (sphereResidualHeight_injective ?_)
   exact (sphereArcFace_subset_level σ hx).symm.trans (sphereArcFace_subset_level σ' hx')
 
-/-! ## Faces: end disks and arcs -/
-
 theorem sphere_endDisks_label (σ : Bool) :
     (⋃ (h : Fin 2) (b : Bool) (_ : sphereLabelFace (edgeEndLabel (h, b)) = sphereLabelFace σ),
       (sphereEdgeLayer.handle h).endDisk b) =
@@ -301,7 +267,6 @@ theorem sphereResidualHeight_band (σ : Bool) :
   · change -3 / 5 ≤ (3 / 5 : ℝ) ∧ (3 / 5 : ℝ) ≤ 3 / 5
     norm_num
 
-/-- **Every partitioned face is the union of its handle end disks and its arc face.** -/
 theorem sphere_face_partition (σ : Bool) :
     (⋃ (h : Fin 2) (b : Bool) (_ : sphereLabelFace (edgeEndLabel (h, b)) = sphereLabelFace σ),
         (sphereEdgeLayer.handle h).endDisk b) ∪
@@ -314,16 +279,12 @@ theorem sphere_face_partition (σ : Bool) :
   exact band_subset_edge_union_region (by rw [hx']; exact (sphereResidualHeight_band σ).1)
     (by rw [hx']; exact (sphereResidualHeight_band σ).2)
 
-/-- **The trace of a partitioned face in the circle region is its arc face.** -/
 theorem sphere_face_region_inter (σ : Bool) :
     sphereFaceSet (sphereLabelFace σ) ∩ sphereCircleBundle.region =
       ⋃ (j : Fin 2) (_ : sphereLabelFace (finTwoEquiv j) = sphereLabelFace σ),
         sphereArcFace (finTwoEquiv j) := by
   rw [sphere_arcUnion, sphereArcFace_eq, sphereFaceSet_labelFace, inter_comm]
 
-/-! ## Ends of arcs and handle rims -/
-
-/-- The rim base point of the end `(h, b)` is the end `finTwoEquiv h` of the arc of its label. -/
 theorem sphere_rimBase_eq_arcBase (h : Fin 2) (b : Bool) :
     sphereRimBase (edgeInterval (finTwoEquiv h) (iccEnd b)) =
       sphereArcBase (edgeEndLabel (h, b)) (iccEnd (finTwoEquiv h)) := by
@@ -335,14 +296,12 @@ theorem sphere_rimBase_eq_arcBase (h : Fin 2) (b : Bool) :
   rw [he, sphereCircleEquiv_arcBase_iccEnd]
   rfl
 
-/-- **The end rim of `(h, b)` is the whole circle fibre over the end of the arc of its label.** -/
 theorem sphere_rim_eq_arcFibre (h : Fin 2) (b : Bool) :
     (fun x : ClosedCell 2 => (sphereEdgeLayer.handle h).map (x, iccEnd b)) '' diskRim =
       sphereCircleBundle.fibre (sphereArcBase (edgeEndLabel (h, b)) (iccEnd (finTwoEquiv h))) := by
   rw [← sphere_rimBase_eq_arcBase]
   exact sphereHandle_rim_eq_fibre (finTwoEquiv h) (iccEnd b)
 
-/-- **The end rim is the trace of the end disk on the arc face of its label.** -/
 theorem sphere_endDisk_rim (h : Fin 2) (b : Bool) :
     (fun x : ClosedCell 2 => (sphereEdgeLayer.handle h).map (x, iccEnd b)) '' diskRim =
       (sphereEdgeLayer.handle h).endDisk b ∩ sphereArcFace (edgeEndLabel (h, b)) := by
@@ -393,7 +352,6 @@ theorem sphere_handleArc_meets (h : Fin 2) (b : Bool) (j : Fin 2)
   have h2 : sphereHeight x = sphereResidualHeight (finTwoEquiv j) := sphereArcFace_subset_level _ hx2
   rw [sphereResidualHeight_injective (h1.symm.trans h2), Equiv.symm_apply_apply]
 
-/-- The two ends of the arc `σ` meet the handle end annuli. -/
 theorem sphere_arcAnnulus_end (j : Fin 2) (e : Bool) :
     (sphereEdgeLayer.handle (finTwoEquiv.symm e)).endDisk (e != finTwoEquiv j) ∩
         sphereArcFace (finTwoEquiv j) =
@@ -403,7 +361,6 @@ theorem sphere_arcAnnulus_end (j : Fin 2) (e : Bool) :
   rw [← h1, sphere_rim_eq_arcFibre, sphere_arcEnd_label, Equiv.apply_symm_apply,
     sphereArcAnnulus_image_fibre]
 
-/-- The corner centre of the end `(h, b)` is the end `finTwoEquiv h` of the arc of its label. -/
 theorem sphere_corner_eq_arcBase (h : Fin 2) (b : Bool) :
     circCorner (sphereHandleCorner h b) (0, 0) =
       sphereArcBase (edgeEndLabel (h, b)) (iccEnd (finTwoEquiv h)) := by
@@ -419,9 +376,6 @@ theorem iUnion_fin_zero_JOINT2 {α : Type*} (P : Fin 0 → Prop) (s : Fin 0 → 
     (⋃ (j : Fin 0) (_ : P j), s j) = ∅ :=
   iUnion_of_empty (fun j : Fin 0 => ⋃ (_ : P j), s j)
 
-/-! ## The arc layer -/
-
-/-- **The arc layer of the S³ configuration**: two arcs (one per partitioned face), no loops. -/
 def sphereArcLayer :
     ArcLayer sphereW sphereEdgeLayer sphereCircleRegion sphereFaceLayer sphereHandleEndLayer
       sphereRimLayer where
@@ -478,4 +432,4 @@ def sphereArcLayer :
 theorem sphereArcLayer_arcFaceCount : sphereArcLayer.arcFaceCount = 2 :=
   rfl
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

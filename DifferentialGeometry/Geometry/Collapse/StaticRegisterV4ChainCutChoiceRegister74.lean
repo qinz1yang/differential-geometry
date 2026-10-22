@@ -1,32 +1,15 @@
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainLinkValues74
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainEZComplete
 
-/-!
-# The cut choice at the register: numerics discharged by the ONE strategy (D74-18 order)
-
-Lane C14-REG-CHAIN (by C14-REG-CHAINc), G17. Draft 74 §6.3 / D74-18: "one early choice → one
-strategy → `R` → same FAMZ parameters → current tail member → `P_Z` → `Ĉ_R` → `B_R` → `D_R`". The
-cut-choice producer (G12) and the link values (G14) take the numeric premises `ε_r < 1/2`,
-`σ_c = q_e ≤ 1/2`, `0 ≤ γ ≤ 3/4`; here they are discharged in that order:
-
-* `ClosedLaterV4.qe_le_half_R74`: `q_e < θ_e²/10⁸ < 1/2` (PR14, a field of every register);
-* `register_yields_cutChoice_R74`: the strategy of `register_yields_chainEJAZ_RGC` (the chain
-  strategy `exists_chainEStrategy_RGC` refined by the C14Z realization), at which every register
-  has `0 < ε_r < 1/4` (FAMZ's own choice), `0 < γ < 1/100` (the Gram cap), and on every tail member,
-  for every base point, a C14Z source `S` with that base point (`B_R = S.bases74`) and a cut choice
-  `D_R` with the D74-5 value rows on `W` (`closed_link_values_R74`) — no fixed `S` is claimed to lie
-  in a good tail after the fact; every number is read before the member.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry GC.Endpoint GC.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Analysis
-open GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -35,7 +18,6 @@ universe u
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-/-- PR14: the edge quality of every register is at most `1/2` (`q_e < θ_e²/10⁸`, `θ_e < 1/100`). -/
 theorem ClosedLaterV4.qe_le_half_R74 {D : ClosedEarlyData} {T : ClosedThresholdsV4 D}
     {st : ClosedStage D} (la : ClosedLaterV4 D T st) : la.err.co.qe ≤ 1 / 2 := by
   have h1 : la.err.co.qe < la.circle.θe ^ 2 / 10 ^ 8 :=
@@ -47,11 +29,6 @@ theorem ClosedLaterV4.qe_le_half_R74 {D : ClosedEarlyData} {T : ClosedThresholds
     nlinarith only [h2, h3]
   linarith only [h1, h4]
 
-/-- **The register yields the cut choice and the D74-5 value rows** (D74-18's order): at the
-strategy of `register_yields_chainEJAZ_RGC`, every register has `0 < ε_r < 1/4` and, on every tail
-member (a nonempty model), for every base point, a C14Z source with that base point and a cut
-choice on its own bases object with the edge row on `W`, the circle region inside GAF07's `X₁`,
-the decomposition `W = ψ(Z) ∪ ψ(slimSet) ∪ ψ(M₂)` and `q_j ∘ ψ⁻¹ = Θ_j ∘ f_j ∘ ψ⁻¹`. -/
 theorem register_yields_cutChoice_R74 (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ x, 0 < x → 0 < A x) (Wseq : ℕ → CompactCarrier.{u})
     (gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier)

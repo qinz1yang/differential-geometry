@@ -2,23 +2,6 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleS
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabProof.Matching
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabProof.LevelMatch
 
-/-!
-# Uniqueness of the one-saddle slab
-
-Lane RG03c (MD2). `oneSaddleSlabUniqueness` proves the named Prop `OneSaddleSlabUniqueness` of
-`SaddleSlabUniqueness.lean`. Both surfaces are read in the model `MorseModel 2`; at the two
-saddles we take index-one Morse normal charts of one common small radius `r` and build
-gradient-like strips `D`, `D'` (`exists_strip_of_radius`), so that both flows are the same model
-flow `θ (y₀, -y₁)` near the saddles. With a level matching `ψ` that is a translation near the
-critical values (`exists_levelMatch`) and maps `h`, `h'` between the lower levels that match the
-attaching arcs (`exists_levelMatching`, built from circle parametrisations of the two lower
-circles and `exists_addCircle_diffeo_arc`), the glued maps `glue D D' ψ h` and `glue D' D ψ⁻¹ h'`
-are smooth on the slabs (`contMDiffWithinAt_glue`), inverse to each other and carry `f` to
-`ψ ∘ f` (`glue_spec`). `exists_planarBase_of_saddleSlab'` and
-`exists_planarBase_of_saddleSlab_upper'` are the two corollaries of `SaddleSlabUniqueness.lean`
-without the hypothesis `hU`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -26,11 +9,11 @@ noncomputable section
 open Set Filter Function
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.Morse
-open GC.Seifert.SaddleSlabProof GC.Endpoint GC.GraphManifold
+open DifferentialGeometry.Topology.ThreeManifold.Seifert.SaddleSlabProof DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 universe w uN uN'
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 private theorem exists_radius {R R' δ : ℝ} (hR : 0 < R) (hR' : 0 < R') (hδ : 0 < δ) :
     ∃ r : ℝ, 0 < r ∧ 16 * r < R ∧ 16 * r < R' ∧ 2 * r ^ 2 < δ := by
@@ -205,4 +188,4 @@ theorem exists_planarBase_of_saddleSlab_upper'
   exists_planarBase_of_saddleSlab_upper.{w} oneSaddleSlabUniqueness.{uN, 0} I hdim hf hab hreg hp
     hnd hidx huniq hcpt hconn hup
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

@@ -1,13 +1,6 @@
 import DifferentialGeometry.Topology.Ehresmann.LocalTrivOverArcBCF
 import DifferentialGeometry.Topology.Manifold.AddCircle.Circle
 
-/-!
-# Consumer of the annulus kernel (lane S-BCF03b)
-
-The trivial product `ℝ × S¹ → ℝ` (chart `id` over the arc `id : [0, 1] → ℝ`) has the annulus
-parametrization of `[0, 1] × S¹`, and the sphere-circle homeomorphism is inverse to itself.
--/
-
 set_option autoImplicit false
 
 open Set Function Topology

@@ -3,32 +3,6 @@ import DifferentialGeometry.Geometry.Collapse.FiniteSurface.EdgeCoreBinding
 import DifferentialGeometry.Topology.Embedding.Lift
 import DifferentialGeometry.Topology.Manifold.OpenSubtype
 
-/-!
-# LFR28 I6: the model fibre is a closed smooth disk
-
-Blueprint 207A, LFR28 (`thm:collapse-finite-source-edge-packet`, A:27223), step 1 last paragraph
-("Its whole `4Δ` sublevel is the compact smooth disk there") and step 4 ("The model fiber is a smooth
-disk by LFR24 ... This also proves connectedness"), item I6(d) of build-logs/worker-F7-LFR28B.md.
-
-* `nonempty_diffeomorph_regularSublevel_of_lift` (kernel): a regular sublevel `{Ψ = 0, 0 ≤ B}` (lane
-  SUB-BDY's manifold with boundary) is diffeomorphic to `P` when a smooth `σ : P → M` maps onto it and
-  a smooth `π : M → Z` carries `σ` to a smooth embedding `b : P → Z`. The inverse is the lift of
-  `π ∘ val` through `b` (`IsSmoothEmbedding.lift`), so no inverse function theorem is needed.
-* `nonempty_diffeomorph_cylinderFibre_of_embedding`: the product form on an open `U ⊆ ℝ × Z` with the
-  model map `(t, Δ g)`, for any surface model `J`.
-* `edgeModelCylinder` (LFR24's buffered cylinder `(-6Δ, 6Δ) × B_Z(z₀, 9)`) with the smoothness and
-  regularity of the model map `(t, Δ h)` from LFR24's clauses (`dh ≠ 0` on `{r < 9, h = 4}`).
-* `edgeModelCylinder_fibre_closedCell` (**I6 assembly**): the model fibre `{t = 0, Δ h ≤ 4Δ}` in that
-  cylinder is diffeomorphic to `ClosedCell 2`, compact, connected, with boundary exactly `h = 4`.
-* `finiteSurface_edge_model_fibre_closedCell`: the same with LFR24 (`finiteSurface_edge_model_core`)
-  supplying `h` and the disk embedding, in the row's quantifier order.
-* `edgeModelCylinder_disk_bundle` (**LFR28.1 with disk fibre, abstract**): combined with F7-LFR28B's
-  `edgeInterp_disk_bundle`, the source fibre `{f = 0, H ≤ 4Δ}` is a closed smooth disk (compact,
-  connected), `f` is trivial over `(a₀, b₀)` with that fibre, and its boundary is `H = 4Δ`.
-
-The orientation of the surface (U4) enters only as LFR24's own hypothesis `o`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -50,9 +24,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {J : ModelWithCorners ℝ F H'} {Z : Type*} [TopologicalSpace Z] [ChartedSpace H' Z]
   {P : Type*} [TopologicalSpace P] [ChartedSpace (EuclideanHalfSpace (d + 1)) P]
 
-/-- **A regular sublevel parametrized through a smooth embedding.** If a smooth `σ : P → M` maps
-onto the regular sublevel `{Ψ = 0, 0 ≤ B}` and a smooth `π : M → Z` carries `σ` to a smooth
-embedding `b`, then `P` and the sublevel (lane SUB-BDY's structure) are diffeomorphic. -/
 theorem nonempty_diffeomorph_regularSublevel_of_lift
     (hdim : Module.finrank ℝ E = d + 1 + Module.finrank ℝ G)
     {Ψ : M → G} (hΨ : ContMDiff I 𝓘(ℝ, G) ∞ Ψ) {B : M → ℝ} (hB : ContMDiff I 𝓘(ℝ, ℝ) ∞ B)
@@ -101,9 +72,6 @@ section Cylinder
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
   {H' : Type*} [TopologicalSpace H'] {J : ModelWithCorners ℝ F H'}
 
-/-- **Product form.** On an open `U ⊆ ℝ × Z` with model map `(t, Δ g)`, a smooth embedding `b`
-onto the slice `{z | (0, z) ∈ U, Δ g z ≤ e}` parametrizes the regular sublevel
-`{t = 0, Δ g ≤ e}` diffeomorphically. -/
 theorem nonempty_diffeomorph_cylinderFibre_of_embedding [J.Boundaryless] {Z : Type*}
     [TopologicalSpace Z] [ChartedSpace H' Z] [IsManifold J ∞ Z] {d : ℕ} {P : Type*}
     [TopologicalSpace P] [ChartedSpace (EuclideanHalfSpace (d + 1)) P]
@@ -150,7 +118,6 @@ theorem nonempty_diffeomorph_cylinderFibre_of_embedding [J.Boundaryless] {Z : Ty
   obtain ⟨c, hc⟩ := hz
   exact ⟨c, Subtype.ext (Prod.ext hx1'.symm hc)⟩
 
-/-- LFR24's buffered model cylinder `(-6Δ, 6Δ) × B_Z(z₀, 9)`, open in `ℝ × Z`. -/
 def edgeModelCylinder {Z : Type*} [PseudoMetricSpace Z] (z₀ : Z) (Δ : ℝ) :
     TopologicalSpace.Opens (ℝ × Z) :=
   ⟨{p | p.1 ∈ Ioo (-(6 * Δ)) (6 * Δ) ∧ dist p.2 z₀ < 9},
@@ -161,7 +128,6 @@ variable {Z : Type*} [MetricSpace Z] [ChartedSpace H' Z]
 
 omit [FiniteDimensional ℝ F] in
 variable (J) in
-/-- The time coordinate of the model map is smooth on the cylinder. -/
 theorem edgeModelCylinder_contMDiff_time (z₀ : Z) (Δ : ℝ) (h : Z → ℝ) :
     ContMDiff (𝓘(ℝ, ℝ).prod J) 𝓘(ℝ, ℝ) ∞
       (fun x : edgeModelCylinder z₀ Δ => (((x : ℝ × Z).1, Δ * h (x : ℝ × Z).2) : ℝ × ℝ).1) := by
@@ -171,7 +137,6 @@ theorem edgeModelCylinder_contMDiff_time (z₀ : Z) (Δ : ℝ) (h : Z → ℝ) :
   exact hf
 
 omit [FiniteDimensional ℝ F] in
-/-- LFR24's `h` is smooth at the surface point of every cylinder point. -/
 theorem edgeModelCylinder_contMDiffAt_height {z₀ : Z} {h : Z → ℝ} {W : Set Z} (hW : IsOpen W)
     (hW9 : closedBall z₀ 9 ⊆ W) (hh : ContMDiffOn J 𝓘(ℝ, ℝ) ∞ h W) {Δ : ℝ}
     (x : edgeModelCylinder z₀ Δ) : ContMDiffAt J 𝓘(ℝ, ℝ) ∞ h (x : ℝ × Z).2 := by
@@ -179,7 +144,6 @@ theorem edgeModelCylinder_contMDiffAt_height {z₀ : Z} {h : Z → ℝ} {W : Set
   exact (hh _ hx).contMDiffAt (hW.mem_nhds hx)
 
 omit [FiniteDimensional ℝ F] in
-/-- The sublevel function `e - Δ h` is smooth on the cylinder. -/
 theorem edgeModelCylinder_contMDiff_height {z₀ : Z} {h : Z → ℝ} {W : Set Z} (hW : IsOpen W)
     (hW9 : closedBall z₀ 9 ⊆ W) (hh : ContMDiffOn J 𝓘(ℝ, ℝ) ∞ h W) (Δ e : ℝ) :
     ContMDiff (𝓘(ℝ, ℝ).prod J) 𝓘(ℝ, ℝ) ∞
@@ -196,7 +160,6 @@ theorem edgeModelCylinder_contMDiff_height {z₀ : Z} {h : Z → ℝ} {W : Set Z
 
 omit [FiniteDimensional ℝ F] in
 variable (J) in
-/-- Interior regularity of the model fibre: the time coordinate is a submersion. -/
 theorem edgeModelCylinder_regular (z₀ : Z) (Δ e : ℝ) (h : Z → ℝ) :
     ∀ x : edgeModelCylinder z₀ Δ, (((x : ℝ × Z).1, Δ * h (x : ℝ × Z).2) : ℝ × ℝ).1 = 0 →
       0 ≤ e - (((x : ℝ × Z).1, Δ * h (x : ℝ × Z).2) : ℝ × ℝ).2 →
@@ -215,7 +178,6 @@ theorem edgeModelCylinder_regular (z₀ : Z) (Δ e : ℝ) (h : Z → ℝ) :
   exact ⟨((y : ℝ), (0 : F)), rfl⟩
 
 omit [FiniteDimensional ℝ F] in
-/-- The model map `(t, Δ h)` is smooth on the cylinder. -/
 theorem edgeModelCylinder_contMDiff_map {z₀ : Z} {h : Z → ℝ} {W : Set Z} (hW : IsOpen W)
     (hW9 : closedBall z₀ 9 ⊆ W) (hh : ContMDiffOn J 𝓘(ℝ, ℝ) ∞ h W) (Δ : ℝ) :
     ContMDiff (𝓘(ℝ, ℝ).prod J) 𝓘(ℝ, ℝ × ℝ) ∞
@@ -232,8 +194,6 @@ theorem edgeModelCylinder_contMDiff_map {z₀ : Z} {h : Z → ℝ} {W : Set Z} (
   exact ht.prodMk_space (hl.contMDiff.contMDiffAt.comp x (hhx.comp x hs))
 
 omit [FiniteDimensional ℝ F] in
-/-- Boundary regularity of the model fibre: `(t, 4Δ - Δ h)` is a submersion on `{t = 0, h = 4}`,
-from LFR24's `dh ≠ 0` on `{r < 9, h = 4}`. -/
 theorem edgeModelCylinder_regular_boundary {z₀ : Z} {h : Z → ℝ} {W : Set Z} (hW : IsOpen W)
     (hW9 : closedBall z₀ 9 ⊆ W) (hh : ContMDiffOn J 𝓘(ℝ, ℝ) ∞ h W)
     (h4 : ∀ x, dist x z₀ < 9 → h x = 4 → mvfderiv J h x ≠ 0) {Δ : ℝ} (hΔ : 0 < Δ) :
@@ -277,7 +237,6 @@ theorem edgeModelCylinder_regular_boundary {z₀ : Z} {h : Z → ℝ} {W : Set Z
   exact mul_ne_zero hΔ.ne' hw
 
 omit [ChartedSpace H' Z] in
-/-- The closed unit `2`-cell is connected. -/
 theorem closedCell_two_connectedSpace : ConnectedSpace (ClosedCell 2) := by
   have hset : {x : EuclideanSpace ℝ (Fin 2) | ‖x‖ ≤ 1} = closedBall 0 1 := by
     ext x
@@ -288,7 +247,6 @@ theorem closedCell_two_connectedSpace : ConnectedSpace (ClosedCell 2) := by
   exact isConnected_iff_connectedSpace.mp hc
 
 omit [ChartedSpace H' Z] in
-/-- The closed unit `2`-cell is compact. -/
 theorem closedCell_two_compactSpace : CompactSpace (ClosedCell 2) := by
   have hset : {x : EuclideanSpace ℝ (Fin 2) | ‖x‖ ≤ 1} = closedBall 0 1 := by
     ext x
@@ -300,11 +258,6 @@ theorem closedCell_two_compactSpace : CompactSpace (ClosedCell 2) := by
 
 attribute [local instance] Handle.closedCellChartedSpaceSucc Handle.closedCellIsManifold
 
-/-- **LFR28 I6: the model fibre is a closed smooth disk.** With LFR24's clauses (`h` smooth on an
-open `W ⊇ B̄(z₀, 9)`, `dh ≠ 0` on `{r < 9, h = 4}`, a smooth embedding `b` of `ClosedCell 2` onto
-`{r < 9, h ≤ 4}`), the regular sublevel `{t = 0, Δ h ≤ 4Δ}` of the model map `(t, Δ h)` on the
-cylinder `(-6Δ, 6Δ) × B_Z(z₀, 9)` is diffeomorphic to `ClosedCell 2`; it is compact and connected,
-and its boundary points are exactly those with `h = 4`. -/
 theorem edgeModelCylinder_fibre_closedCell [J.Boundaryless] [IsManifold J ∞ Z]
     (hF : Module.finrank ℝ (ℝ × F) = 1 + 1 + Module.finrank ℝ ℝ)
     {z₀ : Z} {h : Z → ℝ} {W : Set Z} (hW : IsOpen W) (hW9 : closedBall z₀ 9 ⊆ W)
@@ -378,12 +331,6 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimension
 
 attribute [local instance] Handle.closedCellChartedSpaceSucc Handle.closedCellIsManifold
 
-/-- **LFR28.1 with the closed-disk fibre (abstract).** Model: LFR24's cylinder `(-6Δ, 6Δ) × B_Z(z₀, 9)`
-with `u₀ = (t, Δ h)` and LFR24's clauses for `h` and the disk embedding `b`; source `u = (f, H)` on
-`Y`, an actual `C^r` model-to-source map `j` (`3 ≤ r`) and the hypotheses of F7-LFR28B's
-`edgeInterp_disk_bundle` with `e = 4Δ`. Then the source fibre `{f = 0, H ≤ 4Δ}` is diffeomorphic to
-`ClosedCell 2`, compact and connected; `f` restricted to `{a₀ < f < b₀, H ≤ 4Δ}` is trivial with that
-fibre; and its boundary points are exactly those with `H = 4Δ`. -/
 theorem edgeModelCylinder_disk_bundle
     (hF : Module.finrank ℝ (ℝ × F) = 1 + 1 + Module.finrank ℝ ℝ)
     {z₀ : Z} {h : Z → ℝ} {W : Set Z} (hW : IsOpen W) (hW9 : closedBall z₀ 9 ⊆ W)
@@ -497,7 +444,6 @@ attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddC
 
 attribute [local instance] Handle.closedCellChartedSpaceSucc Handle.closedCellIsManifold
 
-/-- The dimension count of the model cylinder `ℝ × Z` over a surface modelled on `E2`. -/
 theorem finrank_real_prod_euclideanTwo :
     Module.finrank ℝ (ℝ × E2) = 1 + 1 + Module.finrank ℝ ℝ := by
   simp
@@ -506,12 +452,6 @@ variable {Z : Type*} [MetricSpace Z] [ChartedSpace E2 Z] [IsManifold (𝓡 2) �
   [RiemannianBundle (fun x : Z => TangentSpace (𝓡 2) x)] [IsRiemannianManifold (𝓡 2) Z]
   [CompleteSpace Z] [ConnectedSpace Z]
 
-/-- **LFR24 + I6: LFR24's model fibre is a closed smooth disk**, in the row's quantifier order. On
-the LFR23 surface (orientation `o`, `C^{r+1}` metric `k`, `r ≥ 3`, `K ≥ 0`) with an endpoint model of
-error `δ ≤ δ₀`, LFR24's function `h` (smooth near `B̄(z₀, 9)`, `|h - r| < μ` and the gradient clause on
-the collar, `dh ≠ 0` on `{r < 9, h = 4}`) has, for every `Δ > 0`, model fibre
-`{t = 0, Δ h ≤ 4Δ}` in the cylinder `(-6Δ, 6Δ) × B_Z(z₀, 9)` diffeomorphic to `ClosedCell 2`,
-compact, connected, with boundary exactly `h = 4`. -/
 theorem finiteSurface_edge_model_fibre_closedCell (o : ManifoldOrientation (𝓡 2) Z 2) {r : ℕ∞}
     (k : ContMDiffRiemannianMetric (𝓡 2) ((r : ℕ∞ω) + 1) E2 (TangentSpace (𝓡 2) : Z → Type _))
     (hr : 3 ≤ r)

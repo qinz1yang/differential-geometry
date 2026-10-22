@@ -2,15 +2,13 @@ import DifferentialGeometry.Geometry.Metric.MarkerCloudApplications
 import DifferentialGeometry.Geometry.Metric.CloudNormalGraphJets
 import DifferentialGeometry.Geometry.Metric.CloudZeroSetManifold
 
-/-! The SAME small-cloud section, graph jets and properly embedded zero manifold from markers. -/
-
 set_option autoImplicit false
 noncomputable section
 
 open Set Metric DifferentialGeometry.Analysis
 open scoped BigOperators NNReal ContDiff Manifold
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 universe u
 
@@ -88,4 +86,4 @@ theorem exists_uniform_small_marker_cloud_interpolant (k : ℕ) :
     (fun i hi => hrmin.trans_le (hlower i (hIS hi)))
     (fun i hi => hdim i (hIS hi)) _ hη hlocal
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

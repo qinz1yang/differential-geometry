@@ -1,31 +1,13 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPacketsBFRZ
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRegionalBinding
 
-/-!
-# BCF02's eligibility on the complete final boundary family (lane BFAM-ZD)
-
-External review 53 §4.2: (BD) (`LocalPacketsOnBFRZ.weak_edge_density`) does NOT put the strong edge
-`a` into the edge region `Ue₁ = {D > 20}`; that is derived at the consumer from BCP04.a and the
-consumer's distance margin, and only then is the SAME revised edge family `edgeB` used
-(`edgeB.covers_strong`). BCF02's limit points `q` satisfy `D(q) ≥ 35`.
-
-* `ofReal_twenty_lt_of_near_BFZD`: the margin — a point `v` of `W°` that is `Vρ_v`-close for
-  `d_ĝ` to a point `z` with `D(z) ≥ 20 + m` has `D(v) > 20`, by BCP04.a at `v` and `23V ≤ m n`
-  (`ĝ ≥ g°`; the pattern of `ofReal_ten_lt_of_near_BDRY5`).
-* `LocalPacketsOnBFRZ.weak_edge_eligible_BFZD` (consumer): on the final family of T2B / T3B
-  (regions `{D > 10}`, `{D ≥ 20}`, `{D > 20}`, `{D ≥ 35}` of the completion `(W°, d_ĝ)`), with
-  BCP04.a at `n ≥ 2`: for a nonslim one-stratum point `p` of `{D > 10}` and a weak edge `q` with
-  `D(q) ≥ 35` and `d(q, p) < 10Δρ(p)`, the strong edge `a` of (BD) has `d(q, a) < ρ(a)`,
-  `D(a) > 20` (`a ∈ Ue₁`) and lies within `Δρ(j)` of a centre `j` of the SAME `edgeB`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Manifold Bundle Filter
 open scoped ContDiff Manifold Topology ENNReal NNReal
-open DifferentialGeometry GC.Endpoint GC.MetricGeometry DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Riemannian
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -37,8 +19,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
   connectedSpace_interior_BDRY2
 
-/-- **Margin for the edge region.** A point `v` of `W°` that is `V ρ_v`-close for `d_ĝ` to a point
-`z` with `D(z) ≥ 20 + m` has `D(v) > 20`, by BCP04.a at `v` and `23 V ≤ m n` (`ĝ ≥ g°`). -/
 theorem ofReal_twenty_lt_of_near_BFZD (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier]
     (g : SmoothRiemannianMetric W.model W.Carrier)
     (ĝ : SmoothRiemannianMetric (𝓡 3) (W.pieceInterior ⊤))
@@ -87,12 +67,6 @@ theorem ofReal_twenty_lt_of_near_BFZD (W : CompactCarrier.{0}) [ConnectedSpace W
           rw [← ENNReal.ofReal_add (by norm_num) hm.le]
   exact (lt_irrefl _) (hz.trans_lt hlt)
 
-/-- **BCF02's eligibility on the complete final boundary family** (consumer of (BD)). On the
-final family of T2B / T3B over the completion `(W°, d_ĝ)` (regions `{D > 10}`, `{D ≥ 20}`,
-`{D > 20}`, `{D ≥ 35}`), with BCP04.a at `n ≥ 2`: a weak edge `q` with `D(q) ≥ 35` within
-`10Δρ(p)` of a nonslim one-stratum point `p` of `{D > 10}` is within `ρ(a)` of a strong edge `a`
-with `D(a) > 20` (eligible: `a ∈ Ue₁`), and `a` is within `Δρ(j)` of a centre `j` of the SAME
-revised edge family `edgeB`. -/
 theorem LocalPacketsOnBFRZ.weak_edge_eligible_BFZD (W : CompactCarrier.{0})
     [ConnectedSpace W.Carrier] (g : SmoothRiemannianMetric W.model W.Carrier)
     (ĝ : SmoothRiemannianMetric (𝓡 3) (W.pieceInterior ⊤))

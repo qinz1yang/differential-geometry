@@ -1,8 +1,6 @@
 import DifferentialGeometry.Topology.LoopSpace.RegularContractible
 import DifferentialGeometry.Topology.LoopSpace.RegularMetricNearby
 
-
-
 noncomputable section
 
 open Set Function ContinuousMap Manifold Metric DifferentialGeometry
@@ -14,8 +12,6 @@ variable {K E F : Type*} [TopologicalSpace K]
   [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M]
-
-
 
 theorem regular_homotopy_nullhomotopic (e : M → F)
     (he : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, F) 1 e) (hemb : _root_.Topology.IsEmbedding e)
@@ -34,8 +30,6 @@ theorem regular_homotopy_nullhomotopic (e : M → F)
 
 variable [FiniteDimensional ℝ E] [FiniteDimensional ℝ F]
   [IsManifold 𝓘(ℝ, E) ∞ M] [CompactSpace M] [T2Space M] [Nonempty M]
-
-
 
 theorem exists_regular_contractible_nearby_homotopy_radius
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (e : M → F)

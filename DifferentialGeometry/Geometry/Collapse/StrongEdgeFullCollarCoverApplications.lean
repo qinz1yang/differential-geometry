@@ -1,14 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.StrongEdgeFullCollarCover
 
-/-!
-# Consumer: LFR44's packets — disk-domain cover and rank-two collar from ONE smoothing
-
-`exists_strong_edge_full_collar_cover` at `γ = 1/1000`, `β₂ = 10⁻⁷`: for a finite family of strong
-edge points, one smoothing `F` such that at every centre, for every LFR19-type coordinate `f` of
-the strong edge's splitting, the centre lies in the actual edge disk domain and the original pair
-`(f, F/ρ)` is onto `ℝ²` throughout the own-scale ball of every band point.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -17,7 +8,7 @@ open Bundle Manifold Set Metric
 open scoped Topology ContDiff Manifold NNReal
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
-open GC.MetricGeometry DifferentialGeometry.Analysis
+open DifferentialGeometry.MetricGeometry DifferentialGeometry.Analysis
 
 universe w uE uH uM
 
@@ -26,7 +17,6 @@ namespace DifferentialGeometry.Geometry.Collapse
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-/-- One smoothing; every strong-edge centre is in its disk domain and the pair has rank two. -/
 theorem strong_edge_family_centre_in_disk_and_rankTwo :
     ∃ σ₀ : ℝ, 0 < σ₀ ∧ ∃ Δ₀ : ℝ, 0 < Δ₀ ∧ ∀ Δ : ℝ, Δ₀ ≤ Δ → 1 ≤ Δ →
       ∃ τ₀ : ℝ, 0 < τ₀ ∧ ∃ κ₀ : ℝ, 0 < κ₀ ∧ ∃ b₀ : ℝ, 0 < b₀ ∧

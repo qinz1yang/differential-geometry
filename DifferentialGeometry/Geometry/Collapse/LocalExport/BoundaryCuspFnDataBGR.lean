@@ -1,18 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRowsOfChainBGR
 
-/-!
-# BD0, defining-function part: `cuspFn` and `near` of the cusp cores (S-BCG-ROWS2 G26)
-
-`CuspCores.cuspFn / near / near_interior / fn_smooth / fn_regular / internal_eq / near_eq` (draft 74
-§3.2): on the enhanced chain `C` the global defining function of the core `C_b = {G ≤ 40}`
-(`cuspCore_eq_BCG6K`) is `G − 40` with `G = coreLevel_BCG6K b (u_b)` smooth on `W` and REGULAR on
-`{G ≤ 40}` (`mfderiv_coreLevel_ne_zero_BCG6K`); the open neighbourhood `near_b = {39 < G < 41} ∩ W°`
-of the front (interior points: `mem_strip_of_mem_front_BCG6K`) carries
-`front = {near ∧ G − 40 = 0}` and `core ∩ near = {near ∧ G − 40 ≤ 0}`.
-
-* **`BoundaryGaf02ChainE.cuspFnData_BGR`** (premises of E4: the `r_∂` block and `θ < 1/100`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -20,8 +7,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -51,9 +38,6 @@ namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-/-- **The defining function of a cusp core near its front** (`CuspCores.cuspFn / near`): an open
-`near ⊆ W°`, a function smooth on `near` with nonzero differential at its zeros there, whose zero
-set in `near` is exactly the front `H_b` and whose sublevel in `near` is exactly `C_b ∩ near`. -/
 theorem cuspFnData_BGR {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
     (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)

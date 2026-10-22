@@ -1,10 +1,11 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.CoherentSurgeryTower
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.LateOrEmpty
+
 set_option autoImplicit false
 noncomputable section
 open Set
-namespace GC.GeneralFlow
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 theorem general_late_prefix_with_initial (P : OrientedThreeStage.{u}) (g : P.Metric)
@@ -13,7 +14,7 @@ theorem general_late_prefix_with_initial (P : OrientedThreeStage.{u}) (g : P.Met
     ∃ (t : ℝ) (ht : 0 < t), B < t ∧ t ∉ T.eventTimes ∧
       (T.observe t ht.le).time (Fin.last (T.observe t ht.le).eventCount) < t ∧
       Nonempty (InitialIdentification P g (T.observe t ht.le)) :=
-  GC.Surgery.late_prefix_with_initial _ B
+  DifferentialGeometry.RicciFlow.Surgery.late_prefix_with_initial _ B
 
 theorem general_late_nonempty_or_absorbing_empty (P : OrientedThreeStage.{u})
     (g : P.Metric) :
@@ -25,6 +26,6 @@ theorem general_late_nonempty_or_absorbing_empty (P : OrientedThreeStage.{u})
     (∀ B : ℝ, ∃ (t : ℝ) (ht : 0 < t), B < t ∧ t ∉ T.eventTimes ∧
       (T.observe t ht.le).time (Fin.last (T.observe t ht.le).eventCount) < t ∧
       Nonempty ((T.observe t ht.le).stage (Fin.last (T.observe t ht.le).eventCount)).Carrier) :=
-  GC.Surgery.late_nonempty_or_absorbing_empty _
+  DifferentialGeometry.RicciFlow.Surgery.late_nonempty_or_absorbing_empty _
 
-end GC.GeneralFlow
+end DifferentialGeometry.RicciFlow.Surgery

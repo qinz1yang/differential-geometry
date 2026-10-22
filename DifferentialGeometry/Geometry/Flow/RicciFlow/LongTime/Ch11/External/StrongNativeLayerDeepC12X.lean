@@ -2,25 +2,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.External.Stron
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.External.StrongUniformClassDeepC12X
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.External.DeepTransportHistoryC12X
 
-/-!
-# Native layer of the uniform full strong-neck supply, record-hypothesis form (C12X, S16 round 3)
-
-O-C12X-S16K G3b.  Same as `native_strongFull_of_classFull_C12X` (S16E, `StrongNativeLayerC12X`)
-with the S16B per-class theorem replaced by the uniform producer v2
-`strong_necks_full_uniform_of_youngWindowDeep_C12X` for the route β′ record hypothesis
-`RecordHypFar_C12X θ` (spec v3 D4):
-
-* the constants are the uniform pair `max C1 (max Ccore Cu)`, `max C2 (max (max Ccore Cu) Cgrad)`,
-  `Ccore` chosen before `P₀ g₀ B` and `Cu` the window constant;
-* the native history carries `RecordHypFar_C12X θ K records`; each prefix `K.prefixAt k` gets it
-  for `K.prefixRecords k records` (`RecordHypFar_C12X.prefixRecords_C12X`);
-* the capacity is used as in S16E: every prefix horizon `time k < s ≤ K.horizon ≤ B` is strictly
-  below `B` (spec v2 §2.2 "plan A" is automatic here).
-
-This is the engine the class preparer (NC/PreparedClosedBirthClass, S16PROD p3) switches to in the
-spec v3 round; conditional on the window input, not counted as S16 supplied.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -28,13 +9,12 @@ noncomputable section
 open Set
 open scoped NNReal
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- **Uniform native layer (v3 engine).** -/
 theorem native_strongFull_uniform_of_classFull_C12X (θ : ℝ) (ε : ℝ) (hε : 0 < ε)
     (hεs : ε ≤ εStrong_C12X.{u}) (D₀ θ₀ : ℝ) (hD₀ : 0 < D₀) (hθ₀ : θ₀ < 1) :
     ∃ Ccore : ℝ, 1 ≤ Ccore ∧ ∀ Cu : ℝ,
@@ -53,7 +33,7 @@ theorem native_strongFull_uniform_of_classFull_C12X (θ : ℝ) (ε : ℝ) (hε :
         K.horizon ≤ B → K.IsCanonicalCutoffRecordFamily p₀ δbound ρbound records →
         RecordHypFar_C12X θ K records →
         K.NoncollapsedBefore κ ε K.horizon →
-        GC.GeneralFlow.NativeEstimates K ε C1 C2 C1s C2s qcan qs τmin Ctime Cgrad →
+        DifferentialGeometry.RicciFlow.Surgery.NativeEstimates K ε C1 C2 C1s C2s qcan qs τmin Ctime Cgrad →
         K.EventSlabsStronglyCanonicalFull_C12X ε ε (max C1 (max Ccore Cu))
           (max C2 (max (max Ccore Cu) (Cgrad : ℝ))) qh (Fin.last K.eventCount) ∧
         ∀ hfinal : K.time (Fin.last K.eventCount) < K.horizon,
@@ -83,7 +63,6 @@ theorem native_strongFull_uniform_of_classFull_C12X (θ : ℝ) (ε : ℝ) (hε :
   have hpinK : K.EventSlabsPinched phi := fun j =>
     hpin K.toHistory IK pK records j.castSucc (K.time j.succ) (K.toHistory.event j).incoming
       (K.event_initial j)
-  -- every slab of `K` is the continuation slab of the prefix ending at its initial stage
   have key : ∀ (k : Fin (K.eventCount + 1)) (s : ℝ) (G : (K.stage k).IncomingSlab (K.time k) s)
       (hG0 : G.flow.base.metric (K.time k) = K.initialMetric k), K.time k < s → s ≤ K.horizon →
       G.CanonicalBefore ε C1 C2 qs τmin s → G.DerivativeBoundBefore Ctime qs s →
@@ -125,6 +104,6 @@ theorem native_strongFull_uniform_of_classFull_C12X (θ : ℝ) (ε : ℝ) (hε :
       (OrientedThreeStage.IncomingSlab.gradientBoundBefore_of_threshold_le _ hqs hgradF) hspatF
       fun t₀ ht₀ T hT hTs hTt => hfin T hT hTs (hTt.trans ht₀.2.le)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end

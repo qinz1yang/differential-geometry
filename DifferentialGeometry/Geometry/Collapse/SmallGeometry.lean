@@ -7,11 +7,6 @@ import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.Sectional
 import DifferentialGeometry.Geometry.Curvature.Metric.DerivativeNormRestriction
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Pullback
 
-/-!
-The outer small smooth model preserves the original volume scales and curvature data.
-All identities use its actual diffeomorphism and genuine Riemannian metric pullback.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -108,6 +103,6 @@ theorem smallModel_curvDerivNorm (g : SmoothRiemannianMetric I3 M)
     (k : ℕ) (p : S.Carrier) :
     CheegerGromovCompactness.curvDerivNorm k (S.metric g) p =
       CheegerGromovCompactness.curvDerivNorm k g (S.diffeo p) :=
-  PDE.RicciFlow.Perelman.KappaSolutions.curvDerivNorm_pullbackMetricCross g S.diffeo k p
+  DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.curvDerivNorm_pullbackMetricCross g S.diffeo k p
 
 end DifferentialGeometry.Geometry.Collapse

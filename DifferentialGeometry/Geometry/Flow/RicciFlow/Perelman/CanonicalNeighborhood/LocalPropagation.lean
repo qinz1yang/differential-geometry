@@ -4,21 +4,19 @@ import DifferentialGeometry.Analysis.Calculus.Derivative.Curve
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 noncomputable section
 
 universe u uE uH
 
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Analysis.Calculus
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Curvature.DimensionThree
 open Bundle DifferentialGeometry.Tensor0SBundle
 open Filter
 open scoped _root_.Manifold ContDiff ENNReal _root_.Topology
-
-
 
 section Crossing
 
@@ -92,10 +90,7 @@ theorem forall_le_of_no_crossing {a b B C : Real} {f : Real → Real}
 
 end Crossing
 
-
-
 section InverseDerivatives
-
 
 theorem hasDerivAt_inv_sqrt {f : Real → Real} {fp tau : Real}
     (hf : HasDerivAt f fp tau) (hpos : 0 < f tau) :
@@ -118,12 +113,10 @@ theorem abs_deriv_inv_sqrt_le {R fp K : Real}
     ring
   linarith [hb, heq]
 
-
 theorem hasDerivAt_inv_of {f : Real → Real} {fp tau : Real}
     (hf : HasDerivAt f fp tau) (hpos : 0 < f tau) :
     HasDerivAt (fun sigma : Real => (f sigma)⁻¹) (-fp / f tau ^ 2) tau :=
   hf.inv (ne_of_gt hpos)
-
 
 theorem abs_deriv_inv_le {R fp K : Real}
     (hpos : 0 < R) (hb : |fp| ≤ K * R ^ 2) :
@@ -146,8 +139,6 @@ theorem one_div_ten_lt_inv_sqrt_two_sub_inv_sqrt_three :
   linarith
 
 end InverseDerivatives
-
-
 
 section
 
@@ -243,8 +234,6 @@ theorem exists_path_lintegral_speed_lt_of_mem_closedBall
 
 end
 
-
-
 section Interfaces
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -301,8 +290,6 @@ theorem mul_localPropagationRadius_lt {CStar : Real} (h : 0 ≤ CStar) :
 
 end Interfaces
 
-
-
 section Derivatives
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -330,8 +317,6 @@ theorem differentiableAt_scalar_time {S : SolutionOn (I := I) (M := M) D}
   (hS.scalarTime ht D.regular_subset x).differentiableAt (D.regular_isOpen.mem_nhds ht)
 
 end Derivatives
-
-
 
 section ScalarBound
 
@@ -462,7 +447,6 @@ theorem scalar_le_on_ball_of_gradient_bound
     have h1 : S.scalar s (gam 1) ≤ 3 * (Q) := hkey 1 ⟨by norm_num, le_rfl⟩
     rwa [hgam1] at h1
   exact hstep1
-
 
 omit [SigmaCompactSpace M] in
 theorem scalar_le_of_good_locus
@@ -663,9 +647,6 @@ theorem scalar_bounds_on_ball_of_threshold_gradient_bound
 
 end ThresholdGradient
 
-
-
-
 section LimitClause
 
 theorem exists_pinching_error_lt {Phi : Real → Real}
@@ -697,8 +678,6 @@ theorem exists_pinching_error_lt {Phi : Real → Real}
   nlinarith [hA', hB', heta, hQpos]
 
 end LimitClause
-
-
 
 section Pinching
 
@@ -749,7 +728,6 @@ def RmNormLeOfCurvatureOperatorBounds (I : ModelWithCorners Real E H) : Prop :=
               (I := I) (S.base.metric t) x⟩ i| ≤ a) →
           Real.sqrt (FlowMetricBall.rmNormSq (I := I) S t x) ≤ C * a
 
-
 def RmNormBoundOn (S : SolutionOn (I := I) (M := M) D) (C3 : Real) : Prop :=
   ∀ (t : Real) (x : M) (basis : Module.Basis (Fin 3) Real (TangentSpace I x)),
     OrthonormalBasisAt (I := I) (S.base.metric t) x basis →
@@ -799,8 +777,6 @@ theorem sqrt_rmNormSq_le_of_scalar_le
   nlinarith [hmain, hC3, hpos0]
 
 end Pinching
-
-
 
 section Rescaled
 
@@ -963,8 +939,6 @@ theorem local_propagation_paraSolution
 
 end Rescaled
 
-
-
 section Packaged
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -1026,4 +1000,4 @@ end Packaged
 
 end
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

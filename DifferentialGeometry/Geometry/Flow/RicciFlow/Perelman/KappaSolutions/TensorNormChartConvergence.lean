@@ -3,11 +3,10 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Curv
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.PullbackTowerBounds
 import Mathlib.Topology.UniformSpace.UniformApproximation
 
-
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open DifferentialGeometry.Tensor.Coordinates
 open Bundle Filter Set
@@ -95,7 +94,6 @@ theorem tensor_norm_tendsto_zero_of_smooth_chart_convergence {r : ℕ}
     exact (tendstoUniformlyOn_of_cPConvergence ((hA slots) K hK hKW 0)).tendsto_comp
       continuousWithinAt_const hzn
 
-
 theorem tensor02_covariant_norm_tendsto_zero_of_smooth_chart_convergence
     (g : ℕ → SmoothRiemannianMetric I M) (g₀ : SmoothRiemannianMetric I M)
     (A : ℕ → Tensor0SField (I := I) (M := M) (n := ∞) 2) (p : M)
@@ -138,4 +136,4 @@ theorem tensor02_covariant_norm_tendsto_zero_of_smooth_chart_convergence
       Tensor0SField.domDomCongr_apply, normSq0S_domDomCongr (g n) x basis hinv]
   exact hv.congr' (Filter.Eventually.of_forall fun n => (heq n _).symm)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

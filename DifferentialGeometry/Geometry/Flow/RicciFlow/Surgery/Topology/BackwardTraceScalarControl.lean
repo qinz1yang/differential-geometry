@@ -13,7 +13,7 @@ open Set
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff NNReal Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -32,7 +32,7 @@ private theorem le_two_mul_of_abs_inv_max_sub_le {M R Rt Δ : ℝ} {C : ℝ≥0}
 
 private theorem lipschitzOnWith_inv_max_scalar_Icc {P : OrientedThreeStage.{u}}
     {D : RealTimeInterval} {S : SolutionOn (I := ThreeModel) (M := P.Carrier) D}
-    (hS : DifferentialGeometry.PDE.RicciFlow.IsSolutionOn S) {a b q : ℝ} {C : ℝ≥0}
+    (hS : DifferentialGeometry.RicciFlow.IsSolutionOn S) {a b q : ℝ} {C : ℝ≥0}
     (hq : 0 < q) (hsub : Icc a b ⊆ D.carrier) (x : P.Carrier)
     (hbound : ∀ v ∈ Ioo a b, q < S.scalar v x →
       |derivWithin (fun w => S.scalar w x) (Iic v) v| ≤ C * S.scalar v x ^ 2) :
@@ -235,4 +235,4 @@ theorem extendHorizon_scalar_le_two_mul_of_backwardPointTrace
 
 end RetainedCoreHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

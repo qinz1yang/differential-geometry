@@ -1,31 +1,5 @@
 import DifferentialGeometry.Geometry.Fibration.ActualSupportRows
 
-/-!
-# FC18 (ii) and the FC12 edge half on the actual strong-edge centres
-
-Blueprint `master207B.tex`, FC18 (`prop:fibration-support-enclosures`, B:1199, case (ii)) and FC12
-(`lem:fibration-buffered-domain`, B:738, edge row of its budget table).
-
-* `fc18_edge_support_kernel`: the metric core of FC18 (ii) in the normalized metric: if the
-  pointed composite `Q = (u, h)` has distortion `δ ≤ Δ/100` on `B(p, 200Δ)`, `h ≥ 0`, every point
-  of `A` in `B(p, 120Δ)` has `h < Δ/10` (FC17), and `|η − u| ≤ Δ/100` on `B(p, 100Δ)`, then a
-  point `x ∈ B(p, 100Δ)` with `|η(x)| < 9Δ` within `46Δ/5` of `A` has `d(p, x) < 14Δ`.
-* `EdgeFamily.mem_of_cutoff_ne_zero`: where an actual edge cutoff is nonzero, `x` lies in the
-  chart ball `B(j, 100Δ)` (normalized), `|η_j(x)| < 9Δ` and `F(x)/ρ(x) < 9Δ` (the two factors of
-  KL (9.19)).
-* `fc18_edge_row`: at every actual strong-edge centre `j` there is the original composite `Q`
-  (FC17's clauses) such that, as soon as the chart coordinate is `Δ/100`-close to `Q`'s first
-  coordinate on `B(j, 100Δ)`, the closed support of the actual edge cutoff lies in
-  `B̄(j, 14Δρ(j)) ⊆ B(j, 20Δρ(j))`.
-* `fc12_edge_row`: under the same link, FC12's buffered-domain conclusion for every test ball
-  `B(p, Rρ(p))` meeting that support (support radius `14Δ`, smooth coordinate domain `100Δ`).
-
-The link `|η_j − u| ≤ Δ/100` relates the chart's own adapted coordinate to the composite of the
-centre's strong-edge maps; `EdgeChart` records the coordinate's value bound against its own
-splitting `split`, not against that composite. Supplying it is LC87 packet (iv) (edge auxiliary
-packet); it is an explicit hypothesis here (no new Prop).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -33,13 +7,12 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-/-- The metric core of FC18 (ii) in the normalized metric. -/
 theorem fc18_edge_support_kernel {Y : Type*} [PseudoMetricSpace Y]
     {Q : Y → WithLp 2 (ℝ × ℝ)} {η : Y → ℝ} {A : Set Y} {p : Y} {Δ δ : ℝ} (hΔ : 0 < Δ)
     (hδ : δ ≤ Δ / 100) (hQp : Q p = 0) (hQnn : ∀ x, 0 ≤ (Q x).snd)
@@ -98,8 +71,6 @@ variable {X : Type u} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p}
   {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ} {σc μ b s b' s' ε γc βc : ℝ}
 
-/-- Where an actual edge cutoff is nonzero, both factors of KL (9.19) are positive: `x` lies in the
-chart ball `B(j, 100Δ)` (normalized), `|η_j(x)| < 9Δ` and `F(x)/ρ(x) < 9Δ`. -/
 theorem EdgeFamily.mem_of_cutoff_ne_zero
     (F : EdgeFamily X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc) (hΔ : 0 < Δ) {j x : X}
     (h : F.cutoff j x ≠ 0) :
@@ -173,10 +144,6 @@ theorem EdgeFamily.mem_of_cutoff_ne_zero
     rw [le_div_iff₀ hΔ]
     linarith
 
-/-- **FC18 (ii)** at an actual strong-edge centre `j`: the original composite `Q` of the centre's
-two KL maps (normalized metric `d/ρ(j)`; FC17's clauses) is such that, whenever the chart
-coordinate `η_j` is `Δ/100`-close to `Q`'s first coordinate on `B(j, 100Δ)` (LC87 packet (iv)),
-the closed support of the actual edge cutoff lies in `B̄(j, 14Δρ(j)) ⊆ B(j, 20Δρ(j))`. -/
 theorem fc18_edge_row (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (hΛ : 0 ≤ Λ) {j : X} (hj : j ∈ L.edge.centres) {τ : ℝ} (hΔ : 1 ≤ Δ) (hτ : 0 < τ)
     (hτsmall : τ < 1 / 10000) (hscale : Λ < 1 / (1000000 * Δ))
@@ -200,7 +167,7 @@ theorem fc18_edge_row (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σ
     rwa [Real.coe_toNNReal _ hΛ]
   have hend' : ((Real.toNNReal Λ : NNReal) : ℝ) < s' / (100000000 * Δ ^ 2) := by
     rwa [Real.coe_toNNReal _ hΛ]
-  have hcb := @GC.MetricGeometry.coarse_border_of_physical_lipschitz_scale X Y mX mY j q C b s hC
+  have hcb := @DifferentialGeometry.MetricGeometry.coarse_border_of_physical_lipschitz_scale X Y mX mY j q C b s hC
     Δ τ b' s' (Real.toNNReal Λ) ρ L.lipschitz_scale hρ F G hΔ hτ hτsmall hscale' hend'
     hb'domain hs'domain hb'error hs'error hsb' hss' hbs hlen.le
   dsimp only at hcb
@@ -254,10 +221,6 @@ theorem fc18_edge_row (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σ
   have := mul_pos hΔ0 hrj
   nlinarith
 
-/-- **FC12, edge half**, at an actual strong-edge centre under the same coordinate link: every
-test ball `B(p, Rρ(p))` meeting the closed support of the actual edge cutoff has comparable scale,
-lies in `B(j, (14Δ + 4R)ρ(j)) ⊆ B(j, 100Δρ(j))` (the chart ball), with complement-distance margin
-`(86Δ − 4R)ρ(j)`. -/
 theorem fc12_edge_row (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (hΛ : 0 ≤ Λ) {j : X} (hj : j ∈ L.edge.centres) {τ : ℝ} (hΔ : 1 ≤ Δ) (hτ : 0 < τ)
     (hτsmall : τ < 1 / 10000) (hscale : Λ < 1 / (1000000 * Δ))

@@ -1,19 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroTransportIdx
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroSublevelTypesBFZD
 
-/-!
-# The final boundary zero producer keeping the sublevel types (lane BFAM-ZD)
-
-`eventually_zeroModelFamilyOn_certified_gBalls_boundary_types_BFZD` is the index-corrected final
-boundary zero producer `eventually_zeroModelFamilyOn_certified_gBalls_boundary_BZ1_IDX2` (same
-prefix, same tail, same transport lemmas, same ONE family `F`) on the producer v2 that keeps the
-carrier witness (`eventually_zeroModelFamilyOn_certified_boundary_types_BFZD`): the conclusion
-carries, first, the types of the actual sublevels `{η_c ≤ t}`, `t ∈ [1/5, 2]`, of the stored radial
-functions of `F` (review 53 §4.1), for every orientation of the completed interior; the balls of
-`F` are the original `g`-balls with the distances of `W` on `B(c, 400 r_c)` (clauses (gB), (I)), so
-these are statements about the SAME subsets of the original carrier.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -23,7 +10,7 @@ open scoped Manifold ContDiff ENNReal Topology NNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-open DifferentialGeometry GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
@@ -31,7 +18,7 @@ open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Analysis.Calculus
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 open DifferentialGeometry.Geometry.Hyperbolic
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
@@ -42,10 +29,6 @@ attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "I3" => 𝓘(ℝ, EuclideanSpace ℝ (Fin 3))
 
-/-- **The final boundary zero producer keeping the sublevel types** (lane BFAM-ZD): the statement
-of `eventually_zeroModelFamilyOn_certified_gBalls_boundary_BZ1_IDX2` whose ONE family `F` carries,
-first, the types of the actual sublevels of its stored radial functions (every orientation `oM` of
-the completed interior, every `t ∈ [1/5, 2]`). -/
 theorem eventually_zeroModelFamilyOn_certified_gBalls_boundary_types_BFZD :
     ∃ δStar > 0, ∀ (K : ℕ), 10 ≤ K → ∀ (A : ℝ → ℝ),
       (∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) →
@@ -78,7 +61,6 @@ theorem eventually_zeroModelFamilyOn_certified_gBalls_boundary_types_BFZD :
             (fun x => hρ x) β N C o δ εr e T V
             {x | ENNReal.ofReal 10 < distanceToBoundary (W n) (g n) x}
             {x | ENNReal.ofReal 20 ≤ distanceToBoundary (W n) (g n) x},
-          -- (A-Z) the types of the actual sublevels of the SAME radial functions
           (∀ oM : ManifoldOrientation I3 ((W n).pieceInterior ⊤) 3, ∀ c (hc : c ∈ F.centres),
             ∀ t ∈ Icc (1 / 5 : ℝ) 2,
               CompactModelSublevel oM (N (F.zero c hc).model) {x | (F.zero c hc).radial x ≤ t} ∨
@@ -87,17 +69,13 @@ theorem eventually_zeroModelFamilyOn_certified_gBalls_boundary_types_BFZD :
               ProjectiveSoulCoreSublevel (N (F.zero c hc).model)
                 {x | (F.zero c hc).radial x ≤ t} ∨
               KleinSoulCoreSublevel (N (F.zero c hc).model) {x | (F.zero c hc).radial x ≤ t}) ∧
-          -- (gB) the zero balls are actual `g`-balls of `W`
           (∀ z (hz : z ∈ F.centres),
             Subtype.val '' Metric.ball z (F.zero z hz).radius =
               riemannianBallOf (g n) z.val (F.zero z hz).radius) ∧
-          -- (A3) LC62 on the selected balls
           (∀ c (hc : c ∈ F.centres), ∀ q, dist c q ≤ 10 * (F.zero c hc).radius →
             T / 20 ≤ (F.zero c hc).radius / ρ q) ∧
-          -- (A6) the enlarged zero curvature of the completion
           (∀ c (hc : c ∈ F.centres), ∀ y ∈ ball c (400 * (F.zero c hc).radius),
             SectionalBoundedBelowAt (ĝ n) y (-((1 / 60) ^ 2 * ((F.zero c hc).radius)⁻¹ ^ 2))) ∧
-          -- (A5) X82 on the closed shell, exact distance coordinate
           (∀ c (hc : c ∈ F.centres), ∀ q, (F.zero c hc).radius / 10 ≤ dist c q →
             dist c q ≤ 10 * (F.zero c hc).radius →
             ∃ (Zf : Type) (mZ : MetricSpace Zf), letI := mZ
@@ -110,7 +88,6 @@ theorem eventually_zeroModelFamilyOn_certified_gBalls_boundary_types_BFZD :
                   ((inducedMetricSpace (ĝ n)).rescale (ρ q)⁻¹ (inv_pos.mpr (hρ q))) inferInstance
                   q (WithLp.toLp 2 (0, z)) (β 1) Fk x).fst = WithLp.toLp 2
                   (Function.const (Fin 1) ((ρ q)⁻¹ * (dist c x - dist c q)))) ∧
-          -- (A5) LC73, ζ-adapted tests of the stored radial function, every ratio `λ ≥ Λ'`
           (∀ c (hc : c ∈ F.centres), ∀ q, (F.zero c hc).radius / 10 ≤ dist c q →
             dist c q ≤ 10 * (F.zero c hc).radius →
             ∀ (lam : ℝ) (hlam : 0 < lam), Λ' ≤ lam →
@@ -145,18 +122,15 @@ theorem eventually_zeroModelFamilyOn_certified_gBalls_boundary_types_BFZD :
                   intrinsicGeodesic h hEnorm x u (dist x y) = y →
                   |mvfderiv (I := I3) ψ x u -
                     ((κ.toFun y).fst - (κ.toFun x).fst) / dist x y| < ζ) ∧
-          -- (A6') the enlarged zero curvature of the ORIGINAL metric
           (∀ c (hc : c ∈ F.centres),
             ∀ y ∈ riemannianBallOf (g n) c.val (400 * (F.zero c hc).radius),
             SectionalBoundedBelowAt (g n) y (-((1 / 60) ^ 2 * ((F.zero c hc).radius)⁻¹ ^ 2))) ∧
-          -- (I) `ĝ` is `g` on the enlarged zero balls
           (∀ c (hc : c ∈ F.centres),
             Subtype.val '' Metric.ball c (400 * (F.zero c hc).radius) =
               riemannianBallOf (g n) c.val (400 * (F.zero c hc).radius) ∧
             ∀ y ∈ Metric.ball c (400 * (F.zero c hc).radius),
               ∀ z ∈ Metric.ball c (400 * (F.zero c hc).radius),
                 riemannianEDistOf (g n) y.val z.val = edist y z) ∧
-          -- (TD) the test domains of the shell certificates lie in `B(c, 11 r_c)`
           (∀ c (hc : c ∈ F.centres), ∀ q, (F.zero c hc).radius / 10 ≤ dist c q →
             dist c q ≤ 10 * (F.zero c hc).radius →
             (∀ x ∈ @Metric.ball _ ((inducedMetricSpace (ĝ n)).rescale (ρ q)⁻¹
@@ -167,7 +141,6 @@ theorem eventually_zeroModelFamilyOn_certified_gBalls_boundary_types_BFZD :
                   ((F.zero c hc).radius)⁻¹ (inv_pos.mpr (F.zero c hc).radius_pos)).rescale lam
                   hlam).toPseudoMetricSpace q ζ⁻¹,
                 x ∈ Metric.ball c (11 * (F.zero c hc).radius)) ∧
-          -- (A3') LC62 for the points of `W` within `d_g`-distance `10 r_c`
           ∀ c (hc : c ∈ F.centres), ∀ q : (W n).Carrier,
             riemannianEDistOf (g n) c.val q ≤ ENNReal.ofReal (10 * (F.zero c hc).radius) →
             T / 20 ≤ (F.zero c hc).radius / ρ q := by

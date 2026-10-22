@@ -11,7 +11,6 @@ open scoped TensorProduct
 
 noncomputable section
 
-
 open Bundle Set Topology
 open scoped Bundle TensorProduct
 

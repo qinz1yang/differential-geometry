@@ -3,7 +3,6 @@ import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
 import Mathlib.Geometry.Manifold.Algebra.Structures
 import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 
-
 set_option autoImplicit false
 
 namespace DifferentialGeometry.Analysis
@@ -12,7 +11,6 @@ open Filter Set
 open scoped Topology ContDiff Manifold
 
 variable {σ : Type*}
-
 
 theorem polynomial_hasDerivWithinAt
     (evolve : σ → MvPolynomial σ ℝ) (v : ℝ → σ → ℝ) {J : Set ℝ} {t : ℝ}
@@ -31,7 +29,6 @@ theorem polynomial_hasDerivWithinAt
       MvPolynomial.mkDerivation_X, smul_eq_mul, map_add, map_mul,
       add_comm, mul_comm]
       using hP.fun_mul (hv i)
-
 
 theorem iteratedDerivWithin_polynomial_eval
     (evolve : σ → MvPolynomial σ ℝ) (v : ℝ → σ → ℝ) {J : Set ℝ}
@@ -52,7 +49,6 @@ theorem iteratedDerivWithin_polynomial_eval
       (Filter.eventuallyEq_of_mem self_mem_nhdsWithin fun s hs => ih s hs)
       (ih t ht)
     exact hd'.derivWithin (hJ t ht)
-
 
 theorem polynomial_eval_contMDiffAt_of_variables
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

@@ -2,29 +2,6 @@ import DifferentialGeometry.Geometry.Fibration.ActualStageChainGaf07Trivial
 import DifferentialGeometry.Topology.Embedding.Lift
 import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingComposition
 
-/-!
-# G17 kernel (e): connectedness / standard type of the whole adjusted fibre from the original one
-(S-BAUG-D2)
-
-`connected_adjusted_level_of_isotopy_BAUGD` (generic, chain-free): on an open `U ⊆ N` of a smooth
-boundaryless manifold, `η, g : U → F` smooth with `‖g − η‖ < 1/800`, a right inverse of `Dη` of
-bounded size in a gauge `ν`, `‖Dg − Dη‖ ≤ c ν` with `c K < 1`, a compact trace
-`{‖η‖ ≤ 4.01 ℓ}`, a level `‖a‖ < 4ℓ` and `dim F < dim N`: if the ORIGINAL level
-`{y ∈ U | η y = a}` is connected, so is the WHOLE adjusted level `{y ∈ U | g y = a}`. This is FC34a
-(`exists_embedding_pair_level_on_open_GAFD`: one manifold `S` with smooth embeddings onto the two
-levels) with the connectedness transported through `S`. It is the connectedness input of the
-circle stage of the whole-fibre layer (`smoothProductChartAt_circle_of_record_BAUGD` asks the
-connectedness of the whole fibre); the stage-level hypotheses (`‖g − η‖ < 1/800`, the right
-inverse, `‖Dg − Dη‖`) are the chain's.
-
-`exists_embedding_adjusted_level_BAUGD`: with the same hypotheses, if the ORIGINAL level is the
-image of a smooth embedding `e₀ : P → N` of a (boundaryless) standard model `P` (circle, `S²`,
-`T²`), then the WHOLE adjusted level is the image of a smooth embedding `ψ : P → N`
-(`ψ = ι₁ ∘ lift e₀`): the standard-fibre input `ψ` of `smoothProductChartAt_of_record_BAUGD` for
-the circle, slim `S²` and slim `T²` stages. Closed twin: `gaf07_slim_whole_fibre_standard_GAFC`
-(via `SlimChart.exists_standard_level_embedding_SSTD`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -42,8 +19,6 @@ variable {E F H : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimens
   {M : Type} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   [LocallyCompactSpace M] [SecondCountableTopology M]
 
-/-- **The whole adjusted level is connected when the original level is** (FC34a, see the module
-docstring). -/
 theorem connected_adjusted_level_of_isotopy_BAUGD
     (hdim : Module.finrank ℝ F < Module.finrank ℝ E)
     {U : Set M} (hU : IsOpen U) {η g : M → F}
@@ -75,8 +50,6 @@ theorem connected_adjusted_level_of_isotopy_BAUGD
   rw [← r₁]
   exact ⟨range_nonempty ι₁, h1pre⟩
 
-/-- **The whole adjusted level is a standard smooth fibre when the original level is** (FC34a, see
-the module docstring): `ψ = ι₁ ∘ lift e₀`. -/
 theorem exists_embedding_adjusted_level_BAUGD
     (hdim : Module.finrank ℝ F < Module.finrank ℝ E)
     {U : Set M} (hU : IsOpen U) {η g : M → F}

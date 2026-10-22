@@ -18,7 +18,6 @@ variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 variable [IsManifold I 1 M] [IsManifold I 2 M] [IsManifold I ∞ M]
 
-
 omit [CompleteSpace E] [I.Boundaryless] in
 theorem nabla0SFun_eval_coordFrame {s : ℕ}
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))

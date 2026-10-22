@@ -23,7 +23,7 @@ theorem Icc_subset_iff_Ico_subset_and_mem {α : Type*} [LinearOrder α]
 
 end Set
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Set Filter
 open scoped _root_.Manifold ContDiff _root_.Topology ENNReal
@@ -127,17 +127,17 @@ theorem redVolume_anti_Ico_of_base_eq_of_mem_regular
     (T : ℝ) (x : M) {tau₁ tau₂ : ℝ}
     (htau₁ : 0 < tau₁) (h12 : tau₁ ≤ tau₂) (hT : T ∈ D'.regular)
     (hslab : Set.Ico (T - tau₂) T ⊆ D'.regular) :
-    DifferentialGeometry.PDE.RicciFlow.Perelman.redVolume S T x tau₂ ≤
-      DifferentialGeometry.PDE.RicciFlow.Perelman.redVolume S T x tau₁ :=
+    DifferentialGeometry.RicciFlow.Perelman.redVolume S T x tau₂ ≤
+      DifferentialGeometry.RicciFlow.Perelman.redVolume S T x tau₁ :=
   redVolume_anti_Ico_of_base_eq S S' hbase hS' T x htau₁ h12
     (fun t ht => (lt_or_eq_of_le ht.2).elim
       (fun htT => hslab ⟨ht.1, htT⟩) (fun htT => htT.symm ▸ hT))
 
 end IcoBaseEq
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Set Filter
 open CanonicalNeighborhood
@@ -226,4 +226,4 @@ theorem tendsto_intrinsicReducedVolume_of_metric_eq_const
 
 end MetricConstant
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

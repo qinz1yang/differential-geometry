@@ -9,7 +9,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle Filter Function MeasureTheory Set
 open scoped ContDiff Manifold Topology
@@ -419,6 +419,6 @@ theorem lMinimizingVector_nconj_lt
     Y0 Y1 hY0 hY1 hY0zero hY1zero hnode
   linarith
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end

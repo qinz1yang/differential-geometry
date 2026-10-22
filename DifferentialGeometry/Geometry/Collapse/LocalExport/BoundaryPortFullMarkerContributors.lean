@@ -16,24 +16,13 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryWholeSupportCo
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryReplacementStrictBCF2K
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortRawAlignment
 
-/-!
-# Boundary port (lane B-PORT-A): ActualFullMarkerContributors (circle-stage closure)
-
-GENERATED from `DifferentialGeometry/Geometry/Fibration/ActualFullMarkerContributors.lean` by
-`build-logs/scratch/B-PORT-A/gen_circle.py` (engine `portlib2.py`); do
-not edit by hand, re-run the script. Closed family → boundary family (`LocalPacketsOnB` /
-`LocalPacketsOnBF`, complete σ-compact carrier, regional `…On` families, ACTIVE edge `edgeB`); every
-ported declaration `x` ↦ `x_BAUGP` (namespaced `T.m` ↦ `TOn.m_BAUGP`). Substitution table and
-failure points: `build-logs/resume/state-B-PORT-A.md`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -65,9 +54,6 @@ variable (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s'
     V vs U₁ U₂ Ue₁ Ue₂)
   (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂)
 
-/-- **(FD)** of GAF04 for a projected actual cloud: retained markers `ι i` with whole blocks in
-`t`, plateau cores covering the cloud; with `Σ ≤ ε/10000`, `b = εc⁻¹`, any contributor whose closed
-`80bΣρ` ball meets the `8bΣρ` ball of a full-`i`-marker cloud point is within `R_i/50`. -/
 theorem gaf04_fd_projected_BAUGP (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4)
     {I : Type*} (ι : I → CGPMarkerIndex_BAUGP L) (t : Finset (CGPTag_BAUGP L Z))
     (ht : ∀ i, cgpMarkerTag_BAUGP L Z (ι i) ∈ t) (core : I → Set X)
@@ -90,13 +76,11 @@ theorem gaf04_fd_projected_BAUGP (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hsmall : Λ 
     (fun i => lipschitzWith_cgpMarker_BAUGP L Z (ι i)) (fun z => hfull _ ⟨z.1, z.2, rfl⟩)
     (fun i z hz => hs i z.1 hz) hε hσ hσε ⟨px, hpx⟩ ⟨pu, hpu⟩ i hfullx hmeet
 
-/-- The projection onto all tags is the identity: `π_univ 𝓔⁰ = 𝓔⁰`. -/
 theorem cgpProjMap_univ_GAF_BAUGP : cgpProjMap_BAUGP L Z Finset.univ = cgpGlobalMap_BAUGP L Z := by
   funext p
   refine PiLp.ext fun a => ?_
   simp only [cgpProjMap_BAUGP, blockRestrict_apply, Finset.mem_univ, ite_true]
 
-/-- The block of a retained tag of `π_t 𝓔⁰` is controlled by the distance of the images. -/
 theorem dist_block_le_projMap_GAF_BAUGP {t : Finset (CGPTag_BAUGP L Z)} {a : CGPTag_BAUGP L Z} (ha
     : a ∈ t)
     (p q : X) :
@@ -109,7 +93,6 @@ end FD
 
 section Stages
 
-/-- The LC87 circle cutoff is one where `‖η_j‖ ≤ 8` on the chart domain `B(j, 200ρ(j))`. -/
 theorem circle_cutoff_eq_one_of_coord_le_GAF_BAUGP
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
@@ -125,6 +108,5 @@ theorem circle_cutoff_eq_one_of_coord_le_GAF_BAUGP
   exact hη
 
 end Stages
-
 
 end DifferentialGeometry.Geometry.Collapse

@@ -1,16 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.SimultaneousComparisonRows
 
-/-!
-# Consumers of the F8 comparison rows
-
-* `lcp05_nearest_directions_close`: under LCP05's hypotheses, any two nearest directions to the
-  closed set at a tested point are `30√τ`-close (A:30177, "simultaneously to all nearest points and
-  minimizing directions").
-* `lcp03_prefix_scaled_le`: under LCP03's hypotheses, at every scale the normalized radial
-  coordinate along the chosen outward segment never exceeds the normalized prefix length, and on
-  every inward prefix it is nonpositive.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -19,7 +8,7 @@ open Set Function Metric Bundle Manifold Real
 open scoped ContDiff Manifold Topology
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
-open GC.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
+open DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
 open DifferentialGeometry.Geometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -39,7 +28,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
-/-- Any two nearest directions at a tested point are `30√τ`-close (LCP05). -/
 theorem lcp05_nearest_directions_close (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm g) {Q : M → WithLp 2 (ℝ × ℝ)} {p : M} {A : Set M} {Δ τ κ : ℝ}
     (hΔ : 0 < Δ) (hτ : 0 < τ) (hτsmall : τ < 1 / 10000) (hQp : Q p = 0)
@@ -71,8 +59,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-/-- Along the chosen outward segment the normalized radial coordinate is at most the normalized
-prefix length, and on every inward prefix it is nonpositive (LCP03). -/
 theorem lcp03_prefix_scaled_le {σ : ℝ} (hσ : 0 < σ) (hσone : σ < 1) :
     ∃ θ : ℝ, 0 < θ ∧ θ ≤ 1 ∧
       ∀ (M : Type u) [MetricSpace M] [ChartedSpace H M]

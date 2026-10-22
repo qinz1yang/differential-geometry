@@ -1,39 +1,19 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6DepthR4PickP6DP4E
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6J10WireStayProdP6JW
 
-/-!
-# 深度归纳期 4 / R4 前半装配（DEPTH4E-1 续，后缀 `_P6DP4E`）：单族逐 `k` 的 R4 中心取点与数据搬运
-
-`exists_R4_center_family_P6DP4E`：一个塔族（`K k`、event `i k`、`σ k = time (i k)⁺`）加上逐 `k` 的坏集
-（`∃ p′ ↦ q ≍ y k` 的 crossing，且 `∃ᶠ t ↑ time (i k)⁺` 坏）⇒ 选出 R4 中心族 `(t_k, y′_k ≍ p′_k)`，并带上：
-坏性；`σ − t ≤ 1/R`；DEPTH4D T1′ 的 hgood（`L = Λ − 2`）；T2 的 hwin。
-所用引理：
-* 取点 `exists_pick_frequently_eventually_P6DP4E`，好集合为
-  - `hcomp_R4_eventually_P6DP4E`（δ = 1/√R）；
-  - `eventually_close_P6DP4E`；
-  - `aSeed < t`；
-  - `time (i k)⁻ < t`；
-* `y′` 用 `exists_heq_stageAt_P6JW` 取，`activeStage t = (i k).castSucc` 用
-  `activeStage_eq_castSucc_of_mem_P6FF`；
-* 搬运用 DEPTH4D 的 `hgood_center_transport_seq_P6DP4D` / `window_center_transport_P6DP4D`。
-前提 = records 结构数据 + `hOld`（DIST 已登记形）+ 两端 output 标量 `< scale/2`（⇐ hsepWK 形，
-`scalar_lt_half_scale_of_sep*`）。跨族对角化（`K = m`，BCDBOOT 合同否定）属于 E2，见 state。
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped NNReal Topology Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- **event slab 内的时刻是 Icc 点（`_P6DP4E`）**。 -/
 theorem mem_Icc_of_mem_slab_P6DP4E (K : RetainedCoreHistory.{u}) (e : Fin K.eventCount) {t : ℝ}
     (ht : t ∈ Ioo (K.time e.castSucc) (K.time e.succ)) : t ∈ Icc (0 : ℝ) K.toHistory.horizon := by
   have h0 : K.time 0 ≤ K.time e.castSucc := K.time_strictMono.monotone (Fin.zero_le _)
@@ -43,7 +23,6 @@ theorem mem_Icc_of_mem_slab_P6DP4E (K : RetainedCoreHistory.{u}) (e : Fin K.even
   rw [K.time_zero] at h0
   exact ⟨by linarith [ht.1], by linarith [ht.2]⟩
 
-/-- **单族 R4 中心取点 + 数据搬运（`_P6DP4E`，PROVED 相对 records / hOld / 两端标量条件）**。 -/
 theorem exists_R4_center_family_P6DP4E :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
     ∀ {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} (K : ℕ → RetainedCoreHistory.{u})
@@ -118,7 +97,6 @@ theorem exists_R4_center_family_P6DP4E :
   intro eps C1' C2' Ctime' K i q rec Tn aSeed σ haT hsT has p seedTrace y R Λ hR hΛ hasl hσ hf hl
     hOld hcan hacc hm hDm hseed hysc hgood Bad hbad
   choose pm wp hwp hcr hfreq using hbad
-  -- good set per k: the R4 hcomp (δ = 1/√R), closeness, lateness w.r.t. aSeed and the slab start
   have hgoodset : ∀ k, ∀ᶠ t' in 𝓝[<] (K k).time (i k).succ,
       (∀ (tt : Icc (0 : ℝ) (K k).toHistory.horizon), (tt : ℝ) = t' →
         ∀ (hat : aSeed k ≤ tt) (hts : tt ≤ σ k) (yy : ((K k).toHistory.stageAt tt).Carrier),
@@ -172,11 +150,4 @@ theorem exists_R4_center_family_P6DP4E :
   exact ObservedHistory.hgood_center_transport_seq_P6DP4D (fun k => (K k).toHistory) Tn aSeed σ t
     haT hsT has hat hts p seedTrace y y' hR hΛ hclose hgood hcomp
 
-/-- **consumer（E1 输出 ⇒ R4 中心的 hwin′）**：`exists_R4_center_family_P6DP4E` 输出的 `σ − t ≤ 1/R`
-与原中心的 `hwin`（`∀ T > 0, ∀ᶠ k, aSeed ≤ σ − T/R`）经 T2 给出 R4 中心的 `hwin′`（同理 `hT₀′`、半深度′）。 -/
-example {aSeed σ t R : ℕ → ℝ} (hclose : ∀ k, σ k - t k ≤ 1 / R k)
-    (hwin : ∀ T : ℝ, 0 < T → ∀ᶠ k in atTop, aSeed k ≤ σ k - T / R k) :
-    ∀ T : ℝ, 0 < T → ∀ᶠ k in atTop, aSeed k ≤ t k - T / R k :=
-  ObservedHistory.window_center_transport_P6DP4D hclose hwin
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

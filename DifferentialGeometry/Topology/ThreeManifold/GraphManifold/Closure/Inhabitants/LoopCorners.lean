@@ -1,19 +1,14 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopCoreFace
 
-/-!
-The two genuine plane corner charts descended from the same loop rims and free circle action.
-Their actual orbit coordinates retain every circle angle and the fixed rim box.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-open Set Function Metric Manifold DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint
-open GC.GraphManifold
+open Set Function Metric Manifold DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 private abbrev actualLoopRim (b : Bool) :=
   standardLoopBallHandleCycle.rimChart ⟨0, standardLoopBallHandleCycle.len_pos⟩ b
@@ -207,7 +202,6 @@ theorem loopCornerChart_disjoint :
     ⟨0, standardLoopBallHandleCycle.len_pos⟩ true (by simp)
   exact Set.disjoint_left.mp hd hf.2 ht.2
 
-
 theorem loopCornerChart_unitDisc (b : Bool) {z : EuclideanSpace ℝ (Fin 2)}
     (hz : z ∈ (loopCornerChart b).target) : ‖z‖ < 1 := hz.1
 
@@ -237,4 +231,4 @@ theorem loopRim_core_disjoint (b : Bool) :
   rw [he, hh] at hc
   nlinarith [cornerRadius_pos hv, cornerRadius_bound hv]
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

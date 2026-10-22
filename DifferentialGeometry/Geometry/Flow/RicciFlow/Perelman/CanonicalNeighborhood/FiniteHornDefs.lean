@@ -6,11 +6,11 @@ set_option autoImplicit false
 noncomputable section
 open scoped Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped _root_.Manifold ContDiff ENNReal
 
 universe u
@@ -43,7 +43,6 @@ structure GlobalNeckTube (W : Type u) [MetricSpace W] [ChartedSpace ThreeSpace W
 
 namespace GlobalNeckTube
 
-
 def height (T : GlobalNeckTube W) (x : W) : ℝ := (T.map.symm x).2
 
 omit [IsManifold I3 ∞ W] [SigmaCompactSpace W] in
@@ -60,7 +59,6 @@ theorem height_mem (T : GlobalNeckTube W) (x : W) : T.height x ∈ Set.Ioo (0 : 
   have h := T.map.toPartialEquiv.map_target hx
   rw [T.source_eq] at h
   exact h.2
-
 
 def sectionSet (T : GlobalNeckTube W) (q : ℝ) : Set W :=
   T.map '' (Set.univ ×ˢ ({q} : Set ℝ))
@@ -139,7 +137,7 @@ theorem GlobalNeckCrossSection.path_meets_center
   exact ⟨s, hs, y.1, (G.center_eq y.1).symm.trans
     ((congrArg G.tube.map hpair).trans heq)⟩
 
-structure _root_.DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+structure _root_.DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
     (g : SmoothRiemannianMetric I3 W) where
   intrinsic : ∀ x y : W, dist x y = metricDistance g x y
   endpoint : UniformSpace.Completion W
@@ -273,7 +271,6 @@ structure EndAngles {g : SmoothRiemannianMetric I3 W} (H : FiniteHorn g) where
 
 attribute [local instance] EndAngles.metric
 
-
 structure AnnularConvergence {g : SmoothRiemannianMetric I3 W} (H : FiniteHorn g)
     (angles : EndAngles H) (ray : EndRay H.endpoint) (d : ℕ → ℝ) where
   relation : ℝ → ℝ → ℕ → Set ((ℝ × UniformSpace.Completion angles.quotient) × W)
@@ -296,7 +293,6 @@ structure AnnularConvergence {g : SmoothRiemannianMetric I3 W} (H : FiniteHorn g
     (a < 1 → 1 < b →
       (((1, (angles.classOf ray : UniformSpace.Completion angles.quotient)), ray.point (d i))) ∈
         relation a b i)
-
 
 structure HornBarriers {g : SmoothRiemannianMetric I3 W} (H : FiniteHorn g)
     (ray : EndRay H.endpoint) (d : ℕ → ℝ) where
@@ -323,5 +319,4 @@ structure NeckSectionBarrier {g : SmoothRiemannianMetric I3 W} (H : FiniteHorn g
       1 + eta < dist (c ⟨1, by simp⟩ : UniformSpace.Completion W) H.endpoint / d i →
       ∃ t, c t ∈ (tube i).sectionSet (1 / 2)
 
-
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

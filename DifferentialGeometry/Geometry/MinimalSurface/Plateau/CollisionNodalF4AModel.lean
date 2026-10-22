@@ -1,15 +1,6 @@
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CollisionNodalF4AChart
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CollisionNodalF4ATang
 
-/-!
-# F4-a（`_F4A`）模块 8：模型空间的弧对二分 + `coprod` 满射的 chart 搬运
-
-* `coprod_surjective_transfer_F4A`：chart `e` 下 `coprod` 满射 ⇒ 原映射 `mfderiv F` 的 `coprod` 满射
-  （碰撞点同值 ⇒ 同一个 `D(e.symm)`，且 `D(e.symm)` 双射）。
-* **`collision_arcs_model_F4A`**：模型空间 `(g', X)`、碰撞 `a ≠ b` ⇒ 弧对（横截：`transverse_collision_arcs_F4A`；
-  切向：`tangent_collision_arcs_F4A`），输出同形，直接喂 `ballify_F4A`。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -25,7 +16,6 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
 omit [IsManifold 𝓘(ℝ, E) ∞ M] in
-/-- chart `e` 下 `coprod` 满射 ⇒ 原映射的 `coprod` 满射（同一点值，同一 `D(e.symm)`）。 -/
 theorem coprod_surjective_transfer_F4A {e : OpenPartialHomeomorph M E}
     (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, E) ∞ M) {F : ℂ → M} {z w : ℂ}
     (hFz : ContMDiffAt 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ F z) (hFw : ContMDiffAt 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ F w)
@@ -59,7 +49,6 @@ theorem coprod_surjective_transfer_F4A {e : OpenPartialHomeomorph M E}
     rw [← map_neg, ← map_add, hu, hx]
   exact (congrArg₂ (fun p q : E => p + q) (hz u) (congrArg (fun p : E => -p) (hw u'))).trans h1
 
-/-- 模型空间里的碰撞弧对（横截 / 切向二分）。 -/
 theorem collision_arcs_model_F4A (hd3 : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) E) {X : ℂ → E} {s : Set ℂ} (hs : IsOpen s)
     (hXs : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ X s) (hXa : AnalyticOnNhd ℝ X s)

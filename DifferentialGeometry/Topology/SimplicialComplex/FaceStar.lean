@@ -11,9 +11,7 @@ universe u
 variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] [LinearOrder E]
   (K : Geometry.SimplicialComplex ℝ E) (s : Finset E)
 
-
 def faceOpenStar : Set E := K.space \ (geometricFaceCostar K s).space
-
 
 def puncturedFaceOpenStar : Set E := faceOpenStar K s \ {s.centroid ℝ id}
 
@@ -60,7 +58,6 @@ theorem subset_of_mem_faceOpenStar {x : E} (hx : x ∈ faceOpenStar K s)
   by_contra hst
   exact hx.2 (Geometry.SimplicialComplex.mem_space_iff.mpr ⟨t, ⟨ht, hst⟩, hxt⟩)
 
-
 theorem geometricFaceBarycenter_mem_faceOpenStar [Finite K.faces] (hs : s ∈ K.faces) :
     (geometricFaceBarycenter K s hs).val ∈ faceOpenStar K s := by
   rw [mem_faceOpenStar_iff]
@@ -101,20 +98,17 @@ theorem faceHeight_singleton [Finite K.faces] (p : E) (hp : {p} ∈ K.faces) :
   simp only [faceHeight, ContinuousMap.coe_mk, Finset.card_singleton, Nat.cast_one,
     Finset.inf'_singleton, one_mul]
 
-
 theorem exists_faceHeight_coordinate [Finite K.faces] (hs : s ∈ K.faces) (x : K.space) :
     ∃ p ∈ s, faceHeight K s hs x = (s.card : ℝ) * vertexHeight K p x := by
   obtain ⟨p, hp, he⟩ := Finset.exists_mem_eq_inf' (K.nonempty_of_mem_faces hs)
     (fun p ↦ vertexHeight K p x)
   exact ⟨p, hp, congrArg ((s.card : ℝ) * ·) he⟩
 
-
 theorem faceHeight_nonneg [Finite K.faces] (hs : s ∈ K.faces) (x : K.space) :
     0 ≤ faceHeight K s hs x := by
   apply mul_nonneg (Nat.cast_nonneg _)
   exact Finset.le_inf' (K.nonempty_of_mem_faces hs) _
     (fun p _ ↦ (vertexHeight_mem_Icc K p x).1)
-
 
 theorem faceHeight_pos_iff [Finite K.faces] (hs : s ∈ K.faces) (x : K.space) :
     0 < faceHeight K s hs x ↔ x.val ∈ faceOpenStar K s := by
@@ -129,7 +123,6 @@ theorem faceHeight_pos_iff [Finite K.faces] (hs : s ∈ K.faces) (x : K.space) :
       (fun p ↦ vertexHeight K p x)
     rw [he]
     exact h p hp
-
 
 theorem faceHeight_le_one [Finite K.faces] (hs : s ∈ K.faces) (x : K.space) :
     faceHeight K s hs x ≤ 1 := by
@@ -146,7 +139,6 @@ theorem faceHeight_le_one [Finite K.faces] (hs : s ∈ K.faces) (x : K.space) :
     exact hsum'.trans ((Finset.sum_le_sum_of_subset_of_nonneg hst
       (fun p _ _ ↦ (vertexHeight_mem_Icc K p x).1)).trans_eq (face_coordinates K ht x hxt).1)
   · exact (le_of_not_gt hpos).trans zero_le_one
-
 
 theorem eq_geometricFaceBarycenter_of_faceHeight_eq_one [Finite K.faces]
     (hs : s ∈ K.faces) (x : K.space) (hx : faceHeight K s hs x = 1) :
@@ -187,7 +179,6 @@ theorem eq_geometricFaceBarycenter_of_faceHeight_eq_one [Finite K.faces]
     ← Finset.sum_subset hst (fun p hpt hps ↦ by rw [hzero p hpt hps, zero_smul])]
   exact Finset.sum_congr rfl (fun p hp ↦ by rw [hcoords p hp]; rfl)
 
-
 @[simp]
 theorem faceHeight_geometricFaceBarycenter [Finite K.faces] (hs : s ∈ K.faces) :
     faceHeight K s hs (geometricFaceBarycenter K s hs) = 1 := by
@@ -195,7 +186,6 @@ theorem faceHeight_geometricFaceBarycenter [Finite K.faces] (hs : s ∈ K.faces)
   rw [he, vertexHeight_geometricFaceBarycenter, ite_eq_left hp]
   exact mul_inv_cancel₀ (Nat.cast_ne_zero.mpr (Finset.card_ne_zero.mpr
     (K.nonempty_of_mem_faces hs)))
-
 
 theorem faceHeight_eq_one_iff [Finite K.faces] (hs : s ∈ K.faces) (x : K.space) :
     faceHeight K s hs x = 1 ↔ x = geometricFaceBarycenter K s hs := by
@@ -341,14 +331,12 @@ theorem faceHeight_cone [Finite K.faces] (hs : s ∈ K.faces)
     (Finset.card_ne_zero.mpr (K.nonempty_of_mem_faces hs))
   field_simp
 
-
 theorem face_cone_mem_puncturedStar [Finite K.faces] (hs : s ∈ K.faces)
     (y : (geometricFaceShell K s).space) (a : Ioo (0 : ℝ) 1) :
     a.val • s.centroid ℝ id + (1 - a.val) • y.val ∈ puncturedFaceOpenStar K s := by
   apply (faceHeight_mem_Ioo_iff K s hs ⟨_, face_cone_mem_space K s hs y a⟩).mp
   rw [faceHeight_cone K s hs]
   exact a.prop
-
 
 def faceStarCoordinates [Finite K.faces] (hs : s ∈ K.faces) :
     C(puncturedFaceOpenStar K s, (geometricFaceShell K s).space × Ioo (0 : ℝ) 1) where
@@ -369,7 +357,6 @@ def faceStarCoordinates [Finite K.faces] (hs : s ∈ K.faces) :
     exact ((hi.smul (continuous_subtype_val.sub (hh.smul continuous_const))).subtype_mk _).prodMk
       (hh.subtype_mk _)
 
-
 def faceStarCone [Finite K.faces] (hs : s ∈ K.faces) :
     C((geometricFaceShell K s).space × Ioo (0 : ℝ) 1, puncturedFaceOpenStar K s) where
   toFun z := ⟨z.2.val • s.centroid ℝ id + (1 - z.2.val) • z.1.val,
@@ -379,7 +366,6 @@ def faceStarCone [Finite K.faces] (hs : s ∈ K.faces) :
       ((continuous_const.sub (continuous_subtype_val.comp continuous_snd)).smul
         (continuous_subtype_val.comp continuous_fst))).subtype_mk _
 
-
 @[simp]
 theorem faceStarCoordinates_fst_val [Finite K.faces] (hs : s ∈ K.faces)
     (x : puncturedFaceOpenStar K s) :
@@ -387,18 +373,15 @@ theorem faceStarCoordinates_fst_val [Finite K.faces] (hs : s ∈ K.faces)
       (1 - faceHeight K s hs ⟨x.val, x.prop.1.1⟩)⁻¹ •
         (x.val - faceHeight K s hs ⟨x.val, x.prop.1.1⟩ • s.centroid ℝ id) := rfl
 
-
 @[simp]
 theorem faceStarCoordinates_snd_val [Finite K.faces] (hs : s ∈ K.faces)
     (x : puncturedFaceOpenStar K s) :
     (faceStarCoordinates K s hs x).2.val = faceHeight K s hs ⟨x.val, x.prop.1.1⟩ := rfl
 
-
 @[simp]
 theorem faceStarCone_val [Finite K.faces] (hs : s ∈ K.faces)
     (z : (geometricFaceShell K s).space × Ioo (0 : ℝ) 1) :
     (faceStarCone K s hs z).val = z.2.val • s.centroid ℝ id + (1 - z.2.val) • z.1.val := rfl
-
 
 @[simp]
 theorem faceStarCone_coordinates [Finite K.faces] (hs : s ∈ K.faces)
@@ -411,7 +394,6 @@ theorem faceStarCone_coordinates [Finite K.faces] (hs : s ∈ K.faces)
   change h • s.centroid ℝ id +
     (1 - h) • ((1 - h)⁻¹ • (x.val - h • s.centroid ℝ id)) = x.val
   rw [smul_smul, mul_inv_cancel₀ hh, one_smul, add_sub_cancel]
-
 
 @[simp]
 theorem faceStarCoordinates_cone [Finite K.faces] (hs : s ∈ K.faces)
@@ -438,18 +420,15 @@ def puncturedFaceStarHomeomorphism [Finite K.faces] (hs : s ∈ K.faces) :
   continuous_toFun := (faceStarCoordinates K s hs).continuous
   continuous_invFun := (faceStarCone K s hs).continuous
 
-
 @[simp]
 theorem puncturedFaceStarHomeomorphism_apply [Finite K.faces] (hs : s ∈ K.faces)
     (x : puncturedFaceOpenStar K s) :
     puncturedFaceStarHomeomorphism K s hs x = faceStarCoordinates K s hs x := rfl
 
-
 @[simp]
 theorem puncturedFaceStarHomeomorphism_symm_apply [Finite K.faces] (hs : s ∈ K.faces)
     (z : (geometricFaceShell K s).space × Ioo (0 : ℝ) 1) :
     (puncturedFaceStarHomeomorphism K s hs).symm z = faceStarCone K s hs z := rfl
-
 
 theorem geometricFaceShell_disjoint_faceOpenStar :
     Disjoint (geometricFaceShell K s).space (faceOpenStar K s) := by

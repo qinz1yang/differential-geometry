@@ -1,6 +1,7 @@
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.LieCorrection.Zero.FiberOperators
 import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.PalatiniDecomposition.TameEstimates
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.Analysis.Spectral
+
+open DifferentialGeometry.RicciFlow DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
@@ -17,7 +18,7 @@ open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.PDE.DeTurck.RicciLinearization
+open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
 open DifferentialGeometry.Integral.DivergenceTheorem
 open DifferentialGeometry.Analysis.Laplacian.TensorRegularity
 open LieCorrectionZeroFiberOperators
@@ -82,11 +83,11 @@ omit [NeZero (Module.finrank ℝ E)]
 theorem nEndo_diff (g₀ g₁ g_bg : SmoothRiemannianMetric I M) (x : M) :
     lieCorrectionZeroNEndo (I := I) g₀ g₁ g_bg x -
         lieCorrectionZeroNEndo (I := I) g₀ g₁ g₀ x =
-      PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
-          ((PDE.DeTurck.deTurckVF (I := I) g₁ g₀ :
+      RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
+          ((RicciFlow.DeTurck.deTurckVF (I := I) g₁ g₀ :
             ∀ b : M, TangentSpace I b) x) -
-        PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
-          ((PDE.DeTurck.deTurckVF (I := I) g₁ g_bg :
+        RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
+          ((RicciFlow.DeTurck.deTurckVF (I := I) g₁ g_bg :
             ∀ b : M, TangentSpace I b) x) := by
   rw [nEndo_base (I := I) (M := M) g₀ g₁ x, lieCorrectionZeroNEndo]
   abel

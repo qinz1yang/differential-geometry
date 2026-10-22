@@ -3,7 +3,6 @@ import DifferentialGeometry.Analysis.ODE.HyperbolicMidpoint
 
 set_option autoImplicit false
 
-
 open Set Metric Real Topology
 open DifferentialGeometry.Analysis.ODE
 

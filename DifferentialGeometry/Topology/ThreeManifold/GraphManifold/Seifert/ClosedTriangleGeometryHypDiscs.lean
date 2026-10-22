@@ -1,25 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldGenericWalls
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypTriangle
 
-/-!
-# The vertex discs of a hyperbolic closed triangle fold
-
-Lane B3c (design `docs/geometrization/handoffs/20261004-design-b3c-hyperbolic-rows.md`, §3; the
-hyperbolic analogue of B3's `ClosedTriangleGeometryFlatDiscs`). For a hyperbolic `CompactShape`
-`σ` (the Poincaré disc, `v₃ = 0`, `v₂ = t₂ > 0`, `v₁ = t₁ e^{iθ₃}`) and a fold datum `D`, the
-margin `μ = min (t₁ sin θ₃, t₂ sin θ₃, t₂ sin θ₂)` bounds the side functions of the walls
-opposite the vertices from below at the vertices, and the radii `radOne`, `radTwo`, `radThree`
-are at most `ρ₀ = μ/8`, the apex radii of `D` and `1/2`. The vertex discs are hyperbolic discs in
-CF's Möbius coordinates, `discOne = {‖rotOne z‖ < radOne}`, `discTwo = {‖rotTwo z‖ < radTwo}`
-inside the unit disc, `discThree = {‖z‖ < radThree}`, and `discOneMirror = conj discOne`.
-On the unit disc `‖z - v‖ ≤ 2 ‖disc v z‖` (`norm_sub_le_two_mul_mob`), so the discs lie in
-Euclidean discs of radius `2ρ₀`; the side functions `w₀`, `w₁` are `1`-Lipschitz and `w₂` is
-`5`-Lipschitz on the unit disc, which gives the margins `3ρ₀ < wⱼ` of the walls opposite the
-centres (`im_pos_of_mem_discOne`, `wallSide_one_of_mem_discTwo`, `wallSide_two_of_mem_discThree`)
-and the pairwise disjointness of the four discs (`disjoint_*`). The apex germs of `D` hold on the
-discs (`f_of_mem_discOne`, `f_of_mem_discTwo`, `f_of_mem_discThree`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -27,7 +8,7 @@ noncomputable section
 open Set Complex
 open scoped ComplexConjugate ContDiff
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace ClosedTriangle
 
@@ -439,4 +420,4 @@ end Hyp
 
 end ClosedTriangle
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

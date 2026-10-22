@@ -8,9 +8,9 @@ noncomputable section
 open Set Bundle Manifold Filter DifferentialGeometry DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.Geometry.Metric
+open DifferentialGeometry.RicciFlow DifferentialGeometry.Geometry.Metric
 open scoped Manifold ContDiff Topology ENNReal
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 
 theorem standard_smooth_terminal_families_of_curvature_bound
@@ -22,13 +22,13 @@ theorem standard_smooth_terminal_families_of_curvature_bound
           Real.sqrt (normSq0S (S.metric t) x 4 (metricRm04 (S.metric t) x)) ≤ K) →
         ∃ G : ℝ → SmoothRiemannianMetric (𝓡 3) E3,
           (∀ t ∈ Ico 0 T, G t = S.metric t) ∧
-          G 0 = DifferentialGeometry.PDE.RicciFlow.StandardCap.metric ∧
+          G 0 = DifferentialGeometry.RicciFlow.StandardCap.metric ∧
           (∀ t ∈ Icc 0 T, RiemannianMetricComplete (G t)) ∧
-          (∀ t ∈ Icc 0 T, MetricUniformEquivalentOn univ DifferentialGeometry.PDE.RicciFlow.StandardCap.metric (G t) Λ) ∧
+          (∀ t ∈ Icc 0 T, MetricUniformEquivalentOn univ DifferentialGeometry.RicciFlow.StandardCap.metric (G t) Λ) ∧
           (∀ N : ℕ, ∀ t ∈ Icc 0 T, ∀ x : E3,
-            metricCovDerivNorm N (G t) DifferentialGeometry.PDE.RicciFlow.StandardCap.metric x ≤ C N) ∧
+            metricCovDerivNorm N (G t) DifferentialGeometry.RicciFlow.StandardCap.metric x ≤ C N) ∧
           (∀ N : ℕ, ∀ s ∈ Icc 0 T, ∀ t ∈ Icc 0 T, ∀ x : E3,
-            metricDerivNorm N (G s) (G t) DifferentialGeometry.PDE.RicciFlow.StandardCap.metric x ≤ L N * |s - t|) ∧
+            metricDerivNorm N (G s) (G t) DifferentialGeometry.RicciFlow.StandardCap.metric x ≤ L N * |s - t|) ∧
           (∀ (r : ℕ) (x₀ : E3) (i j : Fin (Module.finrank ℝ E3)),
             ContinuousOn
               (fun p : ℝ × E3 => iteratedFDeriv ℝ r (chartGramOnE (G p.1) x₀ i j) p.2)
@@ -50,7 +50,7 @@ theorem standard_smooth_terminal_families_of_curvature_bound
   obtain ⟨he, hc, hl⟩ := hb S hTS hRm
   obtain ⟨G, hEq, hComp, hEquiv, hCov, hLip, hJets⟩ :=
     exists_closed_terminal_family_of_reference_bounds (I := 𝓡 3) (M := E3)
-      inferInstance DifferentialGeometry.PDE.RicciFlow.StandardCap.metric DifferentialGeometry.PDE.RicciFlow.StandardCap.metric_complete
+      inferInstance DifferentialGeometry.RicciFlow.StandardCap.metric DifferentialGeometry.RicciFlow.StandardCap.metric_complete
       S.metric T Λ hT hΛ C L hL he hc hl
   have hpde : ∀ t ∈ Ico 0 T, ∀ (x : E3) (v w : TangentSpace (𝓡 3) x),
       HasDerivWithinAt (fun s => (G s).inner x v w)
@@ -69,4 +69,4 @@ theorem standard_smooth_terminal_families_of_curvature_bound
     (fun t ht x v w => (hpde t ⟨ht.1.le, ht.2⟩ x v w).hasDerivAt (Ici_mem_nhds ht.1))
   exact ⟨G, hEq, (hEq 0 ⟨le_rfl, hT⟩).trans S.initial, hComp, hEquiv,
     hCov, hLip, hJets, hpde, hgram, hclosed⟩
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

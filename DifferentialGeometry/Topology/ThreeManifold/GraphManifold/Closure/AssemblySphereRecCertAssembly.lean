@@ -1,37 +1,17 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySphereRecCertFields3
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyNormMeasure
 
-/-!
-# FC42 sphere recursion, packet S4 (group G6): the inherited certificate
-
-Lane ASM-SPH2b (frozen statement `build-logs/scratch/ASM-SPH/Targets.lean` v2, S4). On a capped
-component all of whose caps belong to `S² × I` sides, the inherited data of
-`AssemblySphereRecCertIndex`/`…Fields1`/`…Fields2`/`…Fields3` assemble to a certificate `ccCert`
-of the component carrier with the ports `X.componentTori DQ i`:
-
-* one sphere seam fewer (`ccCert_sphereSeamCount_lt`: the cut seam is not a seam of the component);
-* its bad vertices inject into the bad vertices of `D` that are not sides of the cut seam
-  (`ccCert_badVertexCount_le`: a bad vertex of the component is not a ball, so it is a lifted
-  vertex that is not a side, with the same model and the same partitioned sphere face);
-* no closed zero vertex; the rim-product clause is inherited.
-
-**S4** `exists_cappedComponentCertificate`. Deviation from the frozen text (a strengthening): the
-instance argument `[ConnectedSpace W.Carrier]` of the frozen statement is not used by the proof and
-is dropped (the declaration linter `unusedArguments` rejects it); the verbatim frozen form is the
-`example` after the theorem.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 namespace DecompositionCertificate
 
@@ -40,9 +20,7 @@ variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} (D : Decompos
   (i : Fin DQ.count)
   (hcap : ∀ b, X.spherePiece DQ (Fin.cast X.h2.symm (sideCopy b)) = i → D.SideSphereInterval c b)
 
-/-- **The inherited certificate of a capped component** (all caps of the component belong to
-`S² × I` sides). -/
-def ccCert : DecompositionCertificate (GC.Topology.componentCarrier X.Q DQ i) (X.componentTori DQ i) where
+def ccCert : DecompositionCertificate (DifferentialGeometry.Topology.componentCarrier X.Q DQ i) (X.componentTori DQ i) where
   external_exhausted := X.componentTori_boundary DQ i
   vertexCount := Nat.card {k // D.ccV c X DQ i k}
   vertex := D.ccVertex c X DQ i hcap
@@ -159,25 +137,21 @@ def ccCert : DecompositionCertificate (GC.Topology.componentCarrier X.Q DQ i) (X
   sphereSeam_region_disjoint := D.cc_sphereSeam_region_disjoint c X DQ i
   sphereSeam_handle_disjoint := D.cc_sphereSeam_handle_disjoint c X DQ i
 
-/-- One sphere seam fewer. -/
 theorem ccCert_sphereSeamCount_lt :
     (D.ccCert c X DQ i hcap).sphereSeamCount < D.sphereSeamCount := by
   have h := Finite.card_subtype_lt (p := D.ccS c X DQ i) (x := c) fun h => h.1 rfl
   have h2 : Nat.card (Fin D.sphereSeamCount) = D.sphereSeamCount := by simp
   exact h2 ▸ h
 
-/-- No closed zero vertex. -/
 theorem ccCert_ne_closedZero (hnz : ∀ k C, D.vertex k ≠ .closedZero C)
     (k : Fin (D.ccCert c X DQ i hcap).vertexCount)
-    (C : ClosedZeroPiece (GC.Topology.componentCarrier X.Q DQ i)) :
+    (C : ClosedZeroPiece (DifferentialGeometry.Topology.componentCarrier X.Q DQ i)) :
     (D.ccCert c X DQ i hcap).vertex k ≠ .closedZero C :=
   D.ccVertexOf_ne_closedZero c X DQ i hcap hnz (ccEquiv _ k).1 (ccEquiv _ k).2 C
 
-/-- The rim-product clause is inherited. -/
 theorem ccCert_rimProduct (hR : D.RimProduct) : (D.ccCert c X DQ i hcap).RimProduct :=
   fun h b => D.cc_rimProduct c X DQ i hR h b
 
-/-- A ball stays a ball. -/
 theorem isBall_ccVertexOf_of_isBall (k : Fin D.vertexCount) (hk : D.ccV c X DQ i k)
     (hb : (D.vertex k).IsBall) : (D.ccVertexOf c X DQ i hcap k hk).IsBall := by
   unfold ccVertexOf
@@ -185,7 +159,6 @@ theorem isBall_ccVertexOf_of_isBall (k : Fin D.vertexCount) (hk : D.ccV c X DQ i
   · exact Vertex.isBall_zero_ball _ _
   · exact Vertex.IsBall.toComponent (hb.ofMap _ _ _ _) _
 
-/-- **The bad vertices of the component inject into the non-side bad vertices of `D`.** -/
 theorem ccCert_badVertexCount_le :
     (D.ccCert c X DQ i hcap).badVertexCount ≤
       (D.badVertexSet.filter fun k => ∀ b, k ≠ D.sphereSide c b).card := by
@@ -212,10 +185,6 @@ namespace DecompositionCertificate
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} (D : DecompositionCertificate W E)
 
-/-- **S4** (frozen text without the unused `[ConnectedSpace W.Carrier]`, see the module
-docstring). A component of the capped carrier all of whose caps belong to `S² × I` sides carries
-the inherited certificate with the restricted ports: one sphere seam fewer, bad vertices injecting
-into the non-side bad vertices of `D`, no closed zero vertex, the rim-product clause inherited. -/
 theorem exists_cappedComponentCertificate
     (hnz : ∀ k C, D.vertex k ≠ .closedZero C) (c : Fin D.sphereSeamCount)
     (X : SphereCutCapped W (D.sphereSeam c) E) (DQ : X.Q.Components) (i : Fin DQ.count)
@@ -223,7 +192,7 @@ theorem exists_cappedComponentCertificate
       ∃ (P : PieceEmbedding W)
         (e : (ClosureSphere.{u} × Icc (0 : ℝ) 1) ≃ₘ⟮(𝓡 2).prod (𝓡∂ 1), 𝓡∂ 3⟯ P.Piece),
         D.vertex (D.sphereSide c b) = .slim P (.sphereInterval e)) :
-    ∃ D' : DecompositionCertificate (GC.Topology.componentCarrier X.Q DQ i) (X.componentTori DQ i),
+    ∃ D' : DecompositionCertificate (DifferentialGeometry.Topology.componentCarrier X.Q DQ i) (X.componentTori DQ i),
       D'.sphereSeamCount < D.sphereSeamCount ∧
       D'.badVertexCount ≤ (D.badVertexSet.filter fun k => ∀ b, k ≠ D.sphereSide c b).card ∧
       (∀ k C, D'.vertex k ≠ .closedZero C) ∧
@@ -232,27 +201,10 @@ theorem exists_cappedComponentCertificate
     D.ccCert_badVertexCount_le c X DQ i hcap, D.ccCert_ne_closedZero c X DQ i hcap hnz,
     D.ccCert_rimProduct c X DQ i hcap⟩
 
-/-- **S4, the frozen text verbatim** (`build-logs/scratch/ASM-SPH/Targets.lean` v2). -/
-example [ConnectedSpace W.Carrier]
-    (hnz : ∀ k C, D.vertex k ≠ .closedZero C) (c : Fin D.sphereSeamCount)
-    (X : SphereCutCapped W (D.sphereSeam c) E) (DQ : X.Q.Components) (i : Fin DQ.count)
-    (hcap : ∀ b, X.spherePiece DQ (Fin.cast X.h2.symm (sideCopy b)) = i →
-      ∃ (P : PieceEmbedding W)
-        (e : (ClosureSphere.{u} × Icc (0 : ℝ) 1) ≃ₘ⟮(𝓡 2).prod (𝓡∂ 1), 𝓡∂ 3⟯ P.Piece),
-        D.vertex (D.sphereSide c b) = .slim P (.sphereInterval e)) :
-    ∃ D' : DecompositionCertificate (GC.Topology.componentCarrier X.Q DQ i) (X.componentTori DQ i),
-      D'.sphereSeamCount < D.sphereSeamCount ∧
-      D'.badVertexCount ≤ (D.badVertexSet.filter fun k => ∀ b, k ≠ D.sphereSide c b).card ∧
-      (∀ k C, D'.vertex k ≠ .closedZero C) ∧
-      (D.RimProduct → D'.RimProduct) :=
-  D.exists_cappedComponentCertificate hnz c X DQ i hcap
-
-/-- **Consumer (G6).** A component of the capped carrier containing no cap carries the inherited
-certificate (the `S² × I` hypothesis is vacuous). -/
 theorem exists_componentCertificate_of_capFree (hnz : ∀ k C, D.vertex k ≠ .closedZero C)
     (c : Fin D.sphereSeamCount) (X : SphereCutCapped W (D.sphereSeam c) E) (DQ : X.Q.Components)
     (i : Fin DQ.count) (hfree : ∀ j, X.spherePiece DQ j ≠ i) :
-    ∃ D' : DecompositionCertificate (GC.Topology.componentCarrier X.Q DQ i) (X.componentTori DQ i),
+    ∃ D' : DecompositionCertificate (DifferentialGeometry.Topology.componentCarrier X.Q DQ i) (X.componentTori DQ i),
       D'.sphereSeamCount < D.sphereSeamCount ∧
       D'.badVertexCount ≤ (D.badVertexSet.filter fun k => ∀ b, k ≠ D.sphereSide c b).card ∧
       (∀ k C, D'.vertex k ≠ .closedZero C) ∧
@@ -261,4 +213,4 @@ theorem exists_componentCertificate_of_capFree (hnz : ∀ k C, D.vertex k ≠ .c
 
 end DecompositionCertificate
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

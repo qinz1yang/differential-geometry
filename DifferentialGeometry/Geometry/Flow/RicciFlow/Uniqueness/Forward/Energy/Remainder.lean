@@ -9,7 +9,7 @@ set_option autoImplicit false
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry.TensorMetric
   (metricDiffAt metricDiffAt_apply metricDiffSq metricDiffSq_def traceNormSq_le)
@@ -747,4 +747,4 @@ theorem gapDot_uhl
 
 end GapRemainder
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

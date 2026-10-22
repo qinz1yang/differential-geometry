@@ -1,22 +1,13 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainSlimEndFaceZSP35
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainGaf07RowDihedral
 
-/-!
-# ZSP05's free-end faces on the dihedral final-family fixture (empty-truth test)
-
-Lane S-ZSP04, group G20 (instance). `Gaf02ChainEJA.zsp05_free_end_faces_ZSP35` needs the chain,
-`εr < 1/2` and `K ≥ 5`, all of which hold on the `K = 5` dihedral `LocalChartPacketsC14Z` fixture.
-Its slim family is EMPTY: the row is an empty-truth test (satisfiability and typing on the closed
-family), not a test of the end tubes (the fixture has no slim component; known gap D71-7).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -28,8 +19,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] dihedralTinyMetricSpace_CHI
 
-/-- **ZSP05's free-end faces on the dihedral fixture**: a chain with (JA), an empty slim family and
-the whole row (vacuous over the arcs of the empty `D₃`). -/
 theorem zsp05_free_end_faces_dihedralTiny_ZSP35 (Kj : ℕ) :
     ∃ (Ξ Γ S eg c cw : Fin 3 → ℝ) (β₂ γc Lmax σs ζ : ℝ) (h : β₂ ≤ 1 / 4)
       (C : Gaf02ChainEJA

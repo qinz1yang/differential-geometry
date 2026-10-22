@@ -92,7 +92,6 @@ theorem quasiMeasurePreserving_prod_add_smul_restrict
   rw [Measure.map_prod_add_smul_restrict_addHaar ν μ b hr Ω]
   exact Measure.smul_absolutelyContinuous
 
-
 theorem integral_prod_comp_add_smul [NormedSpace ℝ F]
     (f : T × E → F) (b : E) {r : ℝ} (hr : r ≠ 0) (Ω : Set E) :
     (∫ x, f (x.1, b + r • x.2)
@@ -223,7 +222,6 @@ theorem LocallyIntegrableOn.comp_affineEquiv
       (fun y (hy : y ∈ e ⁻¹' Ω) => hy)) hW
   · exact memLp_one_iff_integrable.mp
       ((memLp_one_iff_integrable.mpr hfW).comp_affineEquiv e)
-
 
 end MeasureTheory
 

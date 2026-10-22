@@ -4,7 +4,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Set DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature
@@ -55,4 +55,4 @@ theorem metric_eq_on_closedOpen_of_complete_forward_uniqueness_on_closed
   exact hunique c hac hcb (restrict S₁) (restrict S₂)
     (hbound₁ c ⟨hac, hcb⟩) (hbound₂ c ⟨hac, hcb⟩) hinitial t ⟨ht.1, htc.le⟩
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

@@ -11,7 +11,6 @@ open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundl
 open scoped BigOperators Manifold ContDiff
 
 namespace DifferentialGeometry
-namespace PDE
 namespace RicciFlow
 namespace IntrinsicSpectral
 
@@ -364,7 +363,6 @@ theorem secondOrderAction_sobolev_extension_difference_bound
 
 end IntrinsicSpectral
 end RicciFlow
-end PDE
 end DifferentialGeometry
 
 end

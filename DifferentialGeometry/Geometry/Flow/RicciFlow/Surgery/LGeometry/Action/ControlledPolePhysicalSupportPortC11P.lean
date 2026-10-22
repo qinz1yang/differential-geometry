@@ -1,46 +1,27 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.AttainedPhysicalSupport
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.AttainedPhysicalSupportPortC11P
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.C1Attainment
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapWindowActionRegularCrossingRecenter
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HamiltonIveyPinching
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryPartition
 
-/-!
-# S-CH11-FIX9 port of astra `ControlledPolePhysicalSupport`（`PortC11P`）
-
-来源：donor `ControlledPolePhysicalSupport.lean`（Jui-Hui `chapter11-astra` @ `a73e4bdbfd`）。
-donor 文本在本树 elaboration 失败。本 port 只有 elaboration 层面修补（no statement / definition /
-proof idea altered；不加 `set_option`）：
-* `/-- docstring -/ attribute [-instance] … in theorem` 的顺序对调（docstring 不能放在
-  `attribute … in` 前面）；
-* 陈述里的 `ℝ≥0` 需要 `open scoped NNReal`（donor 漏开，`LE Type / OfNat Type 0`）→ 在已有的
-  `open scoped` 行补上 `NNReal`；
-* 陈述里未被引用的 binder `identification` → `_identification`（unusedVariables）。
-
-原路径 `ControlledPolePhysicalSupport` 是只 import 本文件的 re-export shim。
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 open Set Filter _root_.MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman
 open scoped _root_.Manifold ContDiff _root_.Topology BigOperators NNReal
 
 universe u
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-/-- Uniform cap-action thresholds on a fixed query box produce one actual
-fixed-endpoint minimizing curve and physical cost supports for that same curve.
-The original initial-metric parameter and its preservation callback precede all
-query choices. No free-endpoint minimum or vanishing-velocity condition is used. -/
 theorem exists_uniform_physical_cost_support_on_action_sublevel
     (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) :
     ∃ a₀ : ℝ, 0 < a₀ ∧
@@ -237,4 +218,4 @@ theorem exists_uniform_physical_cost_support_on_action_sublevel
     (by simpa only [hp, hq] using hmin)
     (hC1 ⟨first, le_rfl, hle⟩).contMDiffAt hcrossAll hetaError
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

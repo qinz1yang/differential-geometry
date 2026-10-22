@@ -1,25 +1,6 @@
 import DifferentialGeometry.Topology.Manifold.RegularLevel.BoundarySublevel
 import DifferentialGeometry.Topology.Embedding.CrossModelHalfSpaceOCX
 
-/-!
-# Half-space slice manifolds in an ambient WITH boundary: the inclusion is a smooth embedding
-
-Lane O-CROSS (G1/G2). Companion of `HalfSpaceSliceImmersion.lean` (ambient self model) for an
-ambient manifold `M` modelled on `𝓡∂ (d + 1)` and slice charts
-`Φ : M ⊇ U ≅ V ⊆ H^{d+1} × ℝ⁰` of height `c` (`P y ↔ (Φ y).2 = 0 ∧ c ≤ (Φ y)₁₀`):
-
-* `slice_chart_written_OCX`: in the slice chart of `{x // P x}` the inclusion reads
-  `u ↦ u + c e₀` in the ambient coordinates `(Φ ·)₁`;
-* `slice_isImmersionAtOfComplement_val_bdry_OCX`: at height `c = 0` the code chart is
-  `Φ` followed by `H × ℝ⁰ ≅ H` (normal form the identity); at height `c > 0` the point lies in the
-  open half-space of `Φ` and the vector-chart kernel
-  `isImmersionAtOfComplement_halfSpace_of_affine_OCX`
-  (recentring along a boundary direction `s₀`, Householder reflection) applies;
-* `boundarySublevel_isSmoothEmbedding_val_OCX`: for a regular sublevel `{f ≤ r}` of a manifold with
-  boundary (lane SUB-BDY's `boundarySublevelChartedSpace`, dimension at least two) the inclusion
-  is a smooth embedding `𝓡∂ → 𝓡∂`.
--/
-
 set_option autoImplicit false
 noncomputable section
 open Set Function Filter Manifold
@@ -27,7 +8,6 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Manifold.RegularLevel
 
-/-- `H × ℝ⁰ ≅ H`. -/
 def halfSpaceProdFinZero_OCX (d : ℕ) :
     Diffeomorph ((𝓡∂ (d + 1)).prod 𝓘(ℝ, Fin 0 → ℝ)) (𝓡∂ (d + 1))
       (EuclideanHalfSpace (d + 1) × (Fin 0 → ℝ)) (EuclideanHalfSpace (d + 1)) ∞ where
@@ -44,8 +24,6 @@ variable {d : ℕ} {E' H' M F : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ 
   [TopologicalSpace H'] {I : ModelWithCorners ℝ E' H'} [TopologicalSpace M] [ChartedSpace H' M]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- **The inclusion in a slice chart**: for `u` in the extended target of the slice chart of
-height `c`, the point `φ⁻¹ u` lies in `Φ.source` and `Φ (φ⁻¹ u) = (u + c e₀, 0)`. -/
 theorem slice_chart_written_OCX (P : M → Prop)
     (Φ : PartialDiffeomorph I ((𝓡∂ (d + 1)).prod 𝓘(ℝ, F)) M (EuclideanHalfSpace (d + 1) × F) ∞)
     {c : ℝ} (hc : 0 ≤ c) (hΦ : ∀ y ∈ Φ.source, P y ↔ ((Φ y).2 = 0 ∧ c ≤ (Φ y).1.1 0))
@@ -82,8 +60,6 @@ variable {d : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanHalf
       (∀ y ∈ p.1.source, P y ↔ ((p.1 y).2 = 0 ∧ p.2 ≤ (p.1 y).1.1 0)) ∧
       ((p.1 x).1.1 0 = p.2 ↔ Bd x))
 
-/-- **The slice inclusion into an ambient with boundary is an immersion at every point**, given a
-boundary direction `s₀` of the model (`s₀ ≠ 0`, `s₀ 0 = 0`; dimension at least two). -/
 theorem slice_isImmersionAtOfComplement_val_bdry_OCX (s₀ : EuclideanSpace ℝ (Fin (d + 1)))
     (hs₀ : s₀ ≠ 0) (hs₀0 : s₀ 0 = 0) (x : {x // P x}) :
     letI := sliceChartedSpace P Bd hP
@@ -132,7 +108,6 @@ theorem slice_isImmersionAtOfComplement_val_bdry_OCX (s₀ : EuclideanSpace ℝ 
       rw [h1, add_zero]
       rfl
 
-/-- Global form: the slice inclusion is an immersion with complement `ℝ⁰`. -/
 theorem slice_isImmersionOfComplement_val_bdry_OCX (s₀ : EuclideanSpace ℝ (Fin (d + 1)))
     (hs₀ : s₀ ≠ 0) (hs₀0 : s₀ 0 = 0) :
     letI := sliceChartedSpace P Bd hP
@@ -140,7 +115,6 @@ theorem slice_isImmersionOfComplement_val_bdry_OCX (s₀ : EuclideanSpace ℝ (F
       (Subtype.val : {x // P x} → M) :=
   fun x => slice_isImmersionAtOfComplement_val_bdry_OCX P Bd hP s₀ hs₀ hs₀0 x
 
-/-- **The slice inclusion is a smooth embedding** (ambient with boundary). -/
 theorem slice_isSmoothEmbedding_val_bdry_OCX (s₀ : EuclideanSpace ℝ (Fin (d + 1)))
     (hs₀ : s₀ ≠ 0) (hs₀0 : s₀ 0 = 0) :
     letI := sliceChartedSpace P Bd hP
@@ -160,9 +134,6 @@ open DifferentialGeometry.Manifold.RegularLevel
 variable {m : ℕ} {M : Type*} [TopologicalSpace M]
   [ChartedSpace (EuclideanHalfSpace (m + 1 + 1)) M] [IsManifold (𝓡∂ (m + 1 + 1)) ∞ M]
 
-/-- **A regular sublevel of a manifold with boundary is a smooth submanifold with boundary**: the
-inclusion `{f ≤ r} → M` is a smooth embedding `𝓡∂ (m + 2) → 𝓡∂ (m + 2)` (lane SUB-BDY's charted
-space; the regular level lies in the interior). -/
 theorem boundarySublevel_isSmoothEmbedding_val_OCX (f : M → ℝ) (r : ℝ)
     (hf : ContMDiff (𝓡∂ (m + 1 + 1)) 𝓘(ℝ, ℝ) ∞ f)
     (hreg : ∀ x : M, f x = r → mfderiv (𝓡∂ (m + 1 + 1)) 𝓘(ℝ, ℝ) f x ≠ 0)

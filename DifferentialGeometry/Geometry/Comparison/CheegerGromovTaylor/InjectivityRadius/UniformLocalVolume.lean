@@ -1,21 +1,5 @@
 import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.InjectivityRadius.LocalVolume
 
-/-!
-# A Cheeger–Gromov–Taylor scale chosen before the metric
-
-`exists_uniform_local_volume_inj_radius` (`LocalVolume.lean`) quantifies the scale `R` after the
-metric `g`. Its proof chooses `R = min r (π/√K)` with `r` from `exists_uniform_local_jacobi_scale`,
-which depends only on the dimension, the radius `ρ` and the curvature bound `K`. Here that choice is
-made first, and the estimate is stated for every complete metric (with its induced instance block)
-on the fixed manifold `M` afterwards, so a whole sequence of metrics uses one `R`
-(`exists_local_volume_inj_radius_scale`).
-
-`cgtVolumeInjRadius E q R v` is an explicit positive real below the resulting extended-real
-quotient for every volume `v > 0` (`ofReal_cgtVolumeInjRadius_le`), in the pattern of
-`selectedCGTInjRadius` (`KappaSolutions/CGTInjectivityRadius.lean`), now with an arbitrary Ricci
-parameter `q ≥ 0`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -39,8 +23,6 @@ variable (E : Type uE) [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteD
 private local instance uniformCGTMeasurableE : MeasurableSpace E := borel E
 private local instance uniformCGTBorelE : BorelSpace E := ⟨rfl⟩
 
-/-- The real lower bound for the Cheeger–Gromov–Taylor injectivity-radius quotient at scale `R`,
-with Ricci parameter `q` and ball volume `v`. -/
 def cgtVolumeInjRadius (q R v : ℝ) : ℝ :=
   (R / 16) * v /
     (1 + ((volume : Measure (EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))).toSphere
@@ -118,11 +100,6 @@ private local instance uniformCGTScaleBorelE : BorelSpace E := ⟨rfl⟩
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-/-- **Uniform CGT scale.** For a radius `ρ > 0` and a curvature bound `K > 0` there is one scale
-`R ∈ (0, min ρ (π/√K)]`, depending only on `dim M`, `ρ`, `K`, such that for EVERY complete metric
-`g` on `M` (with its own induced extended metric and bundle instances), every Ricci parameter `q`,
-every point `p` with `|Rm| ≤ K` on the `ρ`-ball and every lower bound `v` for the volume of the
-`R/8`-ball, the Cheeger–Gromov–Taylor quotient bounds the injectivity radius at `p`. -/
 theorem exists_local_volume_inj_radius_scale {ρ K : ℝ} (hρ : 0 < ρ) (hK : 0 < K) :
     ∃ R : ℝ, 0 < R ∧ R ≤ ρ ∧ R ≤ Real.pi / Real.sqrt K ∧
       ∀ [PseudoEMetricSpace M] [RiemannianBundle (fun x : M => TangentSpace I x)]

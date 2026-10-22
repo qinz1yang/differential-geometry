@@ -10,13 +10,13 @@ import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckLie.Kernel.L2J
 import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.Curvature.DecompositionMonomialBounds
 import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ConnectionDifference.Coefficients
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Algebra.InputSlotSymmetrization
+
 open DifferentialGeometry.Geometry.Connection.Realization
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 
 noncomputable section
-
 
 open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle MeasureTheory
 open scoped Manifold Topology ContDiff BigOperators
@@ -30,10 +30,10 @@ open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.L2
 
 open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
 open DifferentialGeometry.Analysis.Spectral.DeTurck
-open DifferentialGeometry.PDE.DeTurck.RicciLinearization
+open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -58,7 +58,6 @@ private lemma vec3_upd_two {F : Type*} (a b c z : F) :
     Function.update ![a, b, c] 2 z = ![a, b, z] := by
   funext k
   fin_cases k <;> simp [Function.update]
-
 
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -87,7 +86,6 @@ lemma linearizedKoszulCovec_add_fst (g' : SmoothRiemannianMetric I M)
   rw [h1, h2, h3]
   ring
 
-
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [CompactSpace M] [SigmaCompactSpace M] in
@@ -113,7 +111,6 @@ lemma linearizedKoszulCovec_smul_fst (g' : SmoothRiemannianMetric I M)
   rw [h1, h2, h3]
   simp only [smul_eq_mul]
   ring
-
 
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -142,7 +139,6 @@ lemma linearizedKoszulCovec_add_snd (g' : SmoothRiemannianMetric I M)
   rw [h1, h2, h3]
   ring
 
-
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [CompactSpace M] [SigmaCompactSpace M] in
@@ -168,7 +164,6 @@ lemma linearizedKoszulCovec_smul_snd (g' : SmoothRiemannianMetric I M)
   rw [h1, h2, h3]
   simp only [smul_eq_mul]
   ring
-
 
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -263,29 +258,29 @@ def sharpGradKoszulKernelBilin (g₀ g₁ : SmoothRiemannianMetric I M)
   haveI : FiniteDimensional ℝ (TangentSpace I x) := inferInstanceAs (FiniteDimensional ℝ E)
   LinearMap.toContinuousLinearMap
     { toFun := fun v0 =>
-        (g₁.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x p
+        (g₁.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x p
             (sharpRaisedKoszulVec (I := I) g₀ g₁ S x q v0))
           + (g₁.inner x (sharpRaisedKoszulVec (I := I) g₀ g₁ S x q v0)).comp
-              (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x p))
-        - (g₁.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x v0
+              (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x p))
+        - (g₁.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x v0
             (sharpRaisedKoszulVec (I := I) g₀ g₁ S x q p))
           + (g₁.inner x (sharpRaisedKoszulVec (I := I) g₀ g₁ S x q p)).comp
-              (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x v0))
+              (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x v0))
       map_add' := fun v0 v0' => by
         rw [sharpRaisedKoszulVec_add_snd, map_add, map_add, map_add,
           ContinuousLinearMap.add_comp,
-          show PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (v0 + v0') =
-            PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x v0 +
-              PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x v0' from
-            (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x).map_add v0 v0',
+          show RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (v0 + v0') =
+            RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x v0 +
+              RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x v0' from
+            (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x).map_add v0 v0',
           add_apply, map_add, ContinuousLinearMap.comp_add]
         abel
       map_smul' := fun c v0 => by
         rw [RingHom.id_apply, sharpRaisedKoszulVec_smul_snd, map_smul, map_smul, map_smul,
           ContinuousLinearMap.smul_comp,
-          show PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (c • v0) =
-            c • PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x v0 from
-            (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x).map_smul c v0,
+          show RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (c • v0) =
+            c • RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x v0 from
+            (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x).map_smul c v0,
           smul_apply, map_smul, ContinuousLinearMap.comp_smul]
         rw [smul_sub, smul_add, smul_add] }
 
@@ -295,14 +290,14 @@ omit [CompactSpace M] [SigmaCompactSpace M] in
 @[simp] lemma sharpGradKoszulKernelBilin_apply (g₀ g₁ : SmoothRiemannianMetric I M)
     (S : SmoothCcTensor g₀ 0 2) (x : M) (p q v0 v1 : TangentSpace I x) :
     sharpGradKoszulKernelBilin (I := I) g₀ g₁ S x p q v0 v1 =
-      (g₁.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x p
+      (g₁.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x p
           (sharpRaisedKoszulVec (I := I) g₀ g₁ S x q v0)) v1
         + g₁.inner x (sharpRaisedKoszulVec (I := I) g₀ g₁ S x q v0)
-            (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x p v1))
-      - (g₁.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x v0
+            (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x p v1))
+      - (g₁.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x v0
           (sharpRaisedKoszulVec (I := I) g₀ g₁ S x q p)) v1
         + g₁.inner x (sharpRaisedKoszulVec (I := I) g₀ g₁ S x q p)
-            (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x v0 v1)) := by
+            (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x v0 v1)) := by
   rw [sharpGradKoszulKernelBilin, LinearMap.coe_toContinuousLinearMap', LinearMap.coe_mk,
     AddHom.coe_mk, sub_apply, add_apply,
     add_apply, ContinuousLinearMap.comp_apply,
@@ -337,10 +332,10 @@ def frameSharpGradKoszulKernel (g₀ g₁ : SmoothRiemannianMetric I M)
         simp only [LinearMap.coe_mk, AddHom.coe_mk]
         rw [sharpGradKoszulKernelBilin_apply, sharpGradKoszulKernelBilin_apply,
           sharpGradKoszulKernelBilin_apply, sharpRaisedKoszulVec_add_snd,
-          show PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (p + p') =
-            PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x p +
-              PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x p' from
-            (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x).map_add p p']
+          show RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (p + p') =
+            RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x p +
+              RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x p' from
+            (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x).map_add p p']
         simp only [map_add, add_apply]
         ring
       map_smul' := fun c p => by
@@ -351,9 +346,9 @@ def frameSharpGradKoszulKernel (g₀ g₁ : SmoothRiemannianMetric I M)
         simp only [LinearMap.coe_mk, AddHom.coe_mk]
         rw [sharpGradKoszulKernelBilin_apply, sharpGradKoszulKernelBilin_apply,
           sharpRaisedKoszulVec_smul_snd,
-          show PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (c • p) =
-            c • PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x p from
-            (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x).map_smul c p]
+          show RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (c • p) =
+            c • RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x p from
+            (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x).map_smul c p]
         simp only [map_smul, smul_apply, smul_eq_mul]
         ring }
 
@@ -593,7 +588,6 @@ private lemma linearizedKoszulCovec_basis_contMDiffOn_smoothTensor
     funext i
     fin_cases i <;> rfl
 
-
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [CompactSpace M] [SigmaCompactSpace M] in
@@ -639,54 +633,54 @@ theorem sharpGradKoszulKernelBilin_homSection_contMDiff
       ⟨fun b => q b, hq⟩ ⟨fun b => p b, hp⟩
     exact h
   have hApΨ : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
-      (T% (fun b : M => PDE.DeTurck.connectionDifference (I := I) g₁ g₀ b (p b)
+      (T% (fun b : M => RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ b (p b)
         (sharpRaisedKoszulVec (I := I) g₀ g₁ S b (q b) (V0 b)))) :=
-    PDE.DeTurck.connectionDifference_contMDiff (I := I) g₁ g₀ hp hΨqV
+    RicciFlow.DeTurck.connectionDifference_contMDiff (I := I) g₁ g₀ hp hΨqV
   have hApW : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
-      (T% (fun b : M => PDE.DeTurck.connectionDifference (I := I) g₁ g₀ b (p b) (W b))) :=
-    PDE.DeTurck.connectionDifference_contMDiff (I := I) g₁ g₀ hp W.contMDiff
+      (T% (fun b : M => RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ b (p b) (W b))) :=
+    RicciFlow.DeTurck.connectionDifference_contMDiff (I := I) g₁ g₀ hp W.contMDiff
   have hAVΨ : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
-      (T% (fun b : M => PDE.DeTurck.connectionDifference (I := I) g₁ g₀ b (V0 b)
+      (T% (fun b : M => RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ b (V0 b)
         (sharpRaisedKoszulVec (I := I) g₀ g₁ S b (q b) (p b)))) :=
-    PDE.DeTurck.connectionDifference_contMDiff (I := I) g₁ g₀ V0.contMDiff hΨqp
+    RicciFlow.DeTurck.connectionDifference_contMDiff (I := I) g₁ g₀ V0.contMDiff hΨqp
   have hAVW : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
-      (T% (fun b : M => PDE.DeTurck.connectionDifference (I := I) g₁ g₀ b (V0 b) (W b))) :=
-    PDE.DeTurck.connectionDifference_contMDiff (I := I) g₁ g₀ V0.contMDiff W.contMDiff
+      (T% (fun b : M => RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ b (V0 b) (W b))) :=
+    RicciFlow.DeTurck.connectionDifference_contMDiff (I := I) g₁ g₀ V0.contMDiff W.contMDiff
   have hs1 : ContMDiff I 𝓘(ℝ, ℝ) ∞
-      (fun x : M => g₁.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (p x)
+      (fun x : M => g₁.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (p x)
         (sharpRaisedKoszulVec (I := I) g₀ g₁ S x (q x) (V0 x))) (W x)) :=
     contMDiff_g_inner_of_smooth_sections (I := I) g₁
-      ⟨fun b => PDE.DeTurck.connectionDifference (I := I) g₁ g₀ b (p b)
+      ⟨fun b => RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ b (p b)
         (sharpRaisedKoszulVec (I := I) g₀ g₁ S b (q b) (V0 b)), hApΨ⟩
       ⟨fun b => W b, W.contMDiff⟩
   have hs2 : ContMDiff I 𝓘(ℝ, ℝ) ∞
       (fun x : M => g₁.inner x (sharpRaisedKoszulVec (I := I) g₀ g₁ S x (q x) (V0 x))
-        (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (p x) (W x))) :=
+        (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (p x) (W x))) :=
     contMDiff_g_inner_of_smooth_sections (I := I) g₁
       ⟨fun b => sharpRaisedKoszulVec (I := I) g₀ g₁ S b (q b) (V0 b), hΨqV⟩
-      ⟨fun b => PDE.DeTurck.connectionDifference (I := I) g₁ g₀ b (p b) (W b), hApW⟩
+      ⟨fun b => RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ b (p b) (W b), hApW⟩
   have hs3 : ContMDiff I 𝓘(ℝ, ℝ) ∞
-      (fun x : M => g₁.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (V0 x)
+      (fun x : M => g₁.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (V0 x)
         (sharpRaisedKoszulVec (I := I) g₀ g₁ S x (q x) (p x))) (W x)) :=
     contMDiff_g_inner_of_smooth_sections (I := I) g₁
-      ⟨fun b => PDE.DeTurck.connectionDifference (I := I) g₁ g₀ b (V0 b)
+      ⟨fun b => RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ b (V0 b)
         (sharpRaisedKoszulVec (I := I) g₀ g₁ S b (q b) (p b)), hAVΨ⟩
       ⟨fun b => W b, W.contMDiff⟩
   have hs4 : ContMDiff I 𝓘(ℝ, ℝ) ∞
       (fun x : M => g₁.inner x (sharpRaisedKoszulVec (I := I) g₀ g₁ S x (q x) (p x))
-        (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (V0 x) (W x))) :=
+        (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (V0 x) (W x))) :=
     contMDiff_g_inner_of_smooth_sections (I := I) g₁
       ⟨fun b => sharpRaisedKoszulVec (I := I) g₀ g₁ S b (q b) (p b), hΨqp⟩
-      ⟨fun b => PDE.DeTurck.connectionDifference (I := I) g₁ g₀ b (V0 b) (W b), hAVW⟩
+      ⟨fun b => RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ b (V0 b) (W b), hAVW⟩
   have h_scalar : ContMDiff I 𝓘(ℝ, ℝ) ∞
-      (fun x : M => (g₁.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (p x)
+      (fun x : M => (g₁.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (p x)
           (sharpRaisedKoszulVec (I := I) g₀ g₁ S x (q x) (V0 x))) (W x)
         + g₁.inner x (sharpRaisedKoszulVec (I := I) g₀ g₁ S x (q x) (V0 x))
-            (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (p x) (W x)))
-        - (g₁.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (V0 x)
+            (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (p x) (W x)))
+        - (g₁.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (V0 x)
             (sharpRaisedKoszulVec (I := I) g₀ g₁ S x (q x) (p x))) (W x)
           + g₁.inner x (sharpRaisedKoszulVec (I := I) g₀ g₁ S x (q x) (p x))
-              (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (V0 x) (W x)))) :=
+              (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (V0 x) (W x)))) :=
     (hs1.add hs2).sub (hs3.add hs4)
   intro x
   rw [contMDiffAt_section]
@@ -925,7 +919,6 @@ omit [SigmaCompactSpace M] in
     (ricciCovariantTermSharpGradKoszulResidualField (I := I) (M := M) g₀ g₁ S).toSection x =
       (show TensorRSSpace 2 2 I x from
         TensorRSSpace.ofCLM (sharpGradKoszulBiContrFib (I := I) g₀ g₁ S x)) := rfl
-
 
 omit [SigmaCompactSpace M] in
 theorem ricciCovariantTermSharpGradKoszulResidualField_zero_weight

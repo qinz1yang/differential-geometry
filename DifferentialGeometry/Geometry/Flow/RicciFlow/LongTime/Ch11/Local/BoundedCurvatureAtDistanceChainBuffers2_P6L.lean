@@ -1,33 +1,19 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BoundedCurvatureAtDistanceChainBuffers_P6L
 
-/-!
-# L6-B：`BoundedCurvatureAtDistanceChainBuffers:149` 的局部化（`_P6L`）
-
-局部化合同 §2 (G)：原 `RetainedCoreHistory.exists_trace_first_of_chain_trace_on_witness_ball`
-（`ST/BoundedCurvatureAtDistanceChainBuffers.lean:149`）的 `hgradient`（carrier 全局）只经 CB:18 在
-链点 `p k`（`k < N`）的小球上求值（原 l.218）。链点不在基点的固定球内被证明（d(x, p k) < k·r₀），
-故**在使用点补成员关系**：新增 `U` 与 `hchainU : ∀ k < N, B_T(p k, 4·r₀) ⊆ U`
-（`r₀ = localPropagationRadius Cgrad / (2√(2Mb))`），调 CB:18 的 static `_P6L` 版。
-调用方（TSL:170 层）须由收敛几何给出 `hchainU`（见 state-O-CH11-P6C HANDOVER"关键设计问题"）。
-证明体照抄。
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- **`_P6L`**：原 `RetainedCoreHistory.exists_trace_first_of_chain_trace_on_witness_ball`（CB:149）。
-改动：`hgradient` 限于 `U`；加链点成员前提 `hchainU : ∀ k < N, B_T(p k, 4·r₀) ⊆ U`。结论逐字。 -/
 theorem RetainedCoreHistory.exists_trace_first_of_chain_trace_on_witness_ball_P6L
     (H : RetainedCoreHistory.{u}) {T : ℝ}
     (A : (H.stage (Fin.last H.eventCount)).ClosedSlab (H.time (Fin.last H.eventCount)) T)
@@ -114,19 +100,10 @@ theorem RetainedCoreHistory.exists_trace_first_of_chain_trace_on_witness_ball_P6
       exact hz)
   exact ⟨first, hfirst, fun z hz => hS z hz⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open Set
 
-/-- consumer：原 CB:149（全局 `hgradient`）由 `_P6L` 版（`U = univ`）推出。 -/
-example : type_of% @RetainedCoreHistory.exists_trace_first_of_chain_trace_on_witness_ball.{0}
-    := by
-  intro H T A x Kc lam θ D Ctime Cgrad Phi htrace q hgradient N p hp0 Mb C2 M θ₂ hMb hqMb hpR
-    hchain hRN hlast hM6 hMC hMK hM1 hθ₂ hτT hCτ h4 hD
-  exact H.exists_trace_first_of_chain_trace_on_witness_ball_P6L A x htrace univ
-    (fun y _ => hgradient y) p hp0 hMb hqMb hpR (fun _ _ => subset_univ _) hchain hRN hlast hM6 hMC
-    hMK hM1 hθ₂ hτT hCτ h4 hD
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -9,7 +9,7 @@ open Bundle Manifold Set
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 private theorem contDiffOn_deriv_fst {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
     {F : ℝ × ℝ → G} {J : Set ℝ} (hJ : UniqueDiffOn ℝ J)
@@ -50,7 +50,7 @@ theorem isGeometricSolutionOn_of_parabolicGauge [I.Boundaryless]
 
 end CurveMap
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 end
 
@@ -60,7 +60,7 @@ open Set
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] {H : Type*} [TopologicalSpace H]
@@ -131,7 +131,7 @@ theorem curveShorteningParabolicGaugeLocalExistence_of_parabolic_equation
       hsol.smooth hsol.immersed x t ht
     rw [hsol.equation x t ht, hpar.2, add_sub_cancel_right]
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 end
 
@@ -141,7 +141,7 @@ open Filter Set
 open DifferentialGeometry.Geometry.Curvature
 open scoped ContDiff Manifold
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] {H : Type*} [TopologicalSpace H]
@@ -204,6 +204,6 @@ theorem exists_diffeomorph_flow_lift_iteratedFDeriv_tendstoUniformlyOn_of_parabo
     hgeo hgeoInf (fun k => CurveMap.tendstoUniformlyOn_iteratedFDeriv_gaugeCoefficient_of_diffusion
       hc hi hcInf hiInf k (hconv k))
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 end

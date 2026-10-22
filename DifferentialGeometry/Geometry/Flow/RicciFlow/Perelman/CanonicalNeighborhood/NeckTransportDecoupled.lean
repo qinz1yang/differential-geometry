@@ -1,25 +1,22 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.BackgroundJetTransfer
 
-
 set_option autoImplicit false
 noncomputable section
 open Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 universe u
-
 
 section Threshold
 
 variable (E' : Type*) [NormedAddCommGroup E'] [NormedSpace ℝ E']
-
 
 theorem two_mul_sq_le_three_halves_pow {n : ℕ} (hn : 16 ≤ n) :
     2 * (n : ℝ) ^ 2 ≤ (3 / 2 : ℝ) ^ n := by
@@ -35,7 +32,6 @@ theorem two_mul_sq_le_three_halves_pow {n : ℕ} (hn : 16 ≤ n) :
     rw [hpow]
     linarith
 
-
 theorem sqrt_add_two_le_backgroundJetBudget (order : ℕ) :
     Real.sqrt ((3 / 2 : ℝ) ^ (2 + order)) + 2 ≤ backgroundJetBudget E' order := by
   have hCc : (0 : ℝ) ≤ metricCovariantDerivativeComparisonConstant (E := E') 2 order :=
@@ -49,7 +45,6 @@ theorem sqrt_add_two_le_backgroundJetBudget (order : ℕ) :
   rw [heq]
   nlinarith [mul_nonneg (mul_nonneg hs hCc) hord]
 
-
 theorem backgroundJetSmallness_le_inv_sqrt (order : ℕ) :
     backgroundJetSmallness E' order ≤ (Real.sqrt ((3 / 2 : ℝ) ^ (2 + order)))⁻¹ := by
   have hpos : (0 : ℝ) < Real.sqrt ((3 / 2 : ℝ) ^ (2 + order)) :=
@@ -57,7 +52,6 @@ theorem backgroundJetSmallness_le_inv_sqrt (order : ℕ) :
   refine le_trans (backgroundJetSmallness_le_inv E' order) (inv_anti₀ hpos ?_)
   have h := sqrt_add_two_le_backgroundJetBudget E' order
   linarith
-
 
 theorem backgroundJetSmallness_lt_of_inv_le {alpha : ℝ} (halpha : 0 < alpha) {n : ℕ}
     (h16 : 16 ≤ n) (hn : (2 * alpha)⁻¹ ≤ (n : ℝ)) :
@@ -94,7 +88,6 @@ theorem backgroundJetSmallness_lt_of_inv_le {alpha : ℝ} (halpha : 0 < alpha) {
     exact h3
   exact lt_of_le_of_lt (backgroundJetSmallness_le_inv E' n) hfin
 
-
 theorem backgroundJetSmallness_ceil_lt_self {alpha : ℝ} (halpha : 0 < alpha)
     (hsmall : alpha < 1 / 32) :
     backgroundJetSmallness E' ⌈(2 * alpha)⁻¹⌉₊ < alpha := by
@@ -109,7 +102,6 @@ theorem backgroundJetSmallness_ceil_lt_self {alpha : ℝ} (halpha : 0 < alpha)
   have hcast : (16 : ℝ) ≤ ((⌈(2 * alpha)⁻¹⌉₊ : ℕ) : ℝ) := le_trans h16 (Nat.le_ceil _)
   exact_mod_cast hcast
 
-
 theorem not_le_backgroundJetSmallness_ceil {alpha : ℝ} (halpha : 0 < alpha)
     (hsmall : alpha < 1 / 32) :
     ¬ alpha ≤ backgroundJetSmallness E' ⌈(2 * alpha)⁻¹⌉₊ :=
@@ -117,13 +109,10 @@ theorem not_le_backgroundJetSmallness_ceil {alpha : ℝ} (halpha : 0 < alpha)
 
 end Threshold
 
-
 section Tolerances
-
 
 def neckModelTolerance (alpha : ℝ) : ℝ :=
   min alpha (backgroundJetSmallness (EuclideanSpace ℝ (Fin 2) × ℝ) ⌈(2 * alpha)⁻¹⌉₊)
-
 
 def neckSourceTolerance (alpha : ℝ) : ℝ :=
   alpha / (backgroundJetConstant (EuclideanSpace ℝ (Fin 2) × ℝ) ⌈(2 * alpha)⁻¹⌉₊ *
@@ -147,7 +136,6 @@ theorem neckSourceTolerance_pos {alpha : ℝ} (ha : 0 < alpha) : 0 < neckSourceT
       ((⌈(2 * alpha)⁻¹⌉₊ : ℝ) + 1) := by positivity
   exact div_pos ha hfac
 
-
 theorem backgroundJetConstant_mul_le_of_le_neckSourceTolerance {alpha eps : ℝ} (ha : 0 < alpha)
     (heps : eps ≤ neckSourceTolerance alpha) :
     backgroundJetConstant (EuclideanSpace ℝ (Fin 2) × ℝ) ⌈(2 * alpha)⁻¹⌉₊ *
@@ -163,14 +151,12 @@ theorem backgroundJetConstant_mul_le_of_le_neckSourceTolerance {alpha eps : ℝ}
   rw [heq] at hmono
   exact hmono
 
-
 theorem exists_model_tolerance (alpha : ℝ) (ha : 0 < alpha) (hsmall : 2 * alpha < 1 / 11) :
     ∃ beta : ℝ, 0 < beta ∧ beta ≤ alpha ∧ beta < 1 / 11 ∧
       beta ≤ backgroundJetSmallness (EuclideanSpace ℝ (Fin 2) × ℝ) ⌈(2 * alpha)⁻¹⌉₊ :=
   ⟨neckModelTolerance alpha, neckModelTolerance_pos ha, neckModelTolerance_le alpha,
     lt_of_le_of_lt (neckModelTolerance_le alpha) (by linarith),
     neckModelTolerance_le_smallness alpha⟩
-
 
 theorem exists_source_tolerance (alpha : ℝ) (ha : 0 < alpha) :
     ∃ eps₀ : ℝ, 0 < eps₀ ∧ ∀ eps, 0 ≤ eps → eps ≤ eps₀ →
@@ -180,7 +166,6 @@ theorem exists_source_tolerance (alpha : ℝ) (ha : 0 < alpha) :
     fun _ _ heps => backgroundJetConstant_mul_le_of_le_neckSourceTolerance ha heps⟩
 
 end Tolerances
-
 
 def StrongNeck.mono {D : RealTimeInterval} {M : Type u} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
@@ -204,7 +189,6 @@ def StrongNeck.mono {D : RealTimeInterval} {M : Type u} [TopologicalSpace M]
     exact neck.comparison.mono (Set.prod_mono (subset_refl _)
       (Set.Ioo_subset_Ioo (neg_le_neg hle) hle)) (Nat.ceil_mono hle) heps
 
-
 theorem neck_window_subset_of_le {alpha beta : ℝ} (hbeta : 0 < beta) (hle : beta ≤ alpha) :
     (Set.univ ×ˢ Set.Ioo (-(2 * alpha)⁻¹) (2 * alpha)⁻¹ : Set Cylinder) ⊆
       Set.univ ×ˢ Set.Ioo (-beta⁻¹) beta⁻¹ := by
@@ -214,14 +198,12 @@ theorem neck_window_subset_of_le {alpha beta : ℝ} (hbeta : 0 < beta) (hle : be
           _ = 2 * alpha := (two_mul alpha).symm)
   exact Set.prod_mono (subset_refl _) (Set.Ioo_subset_Ioo (neg_le_neg hinv) hinv)
 
-
 section NeckTransport
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
   [T2Space M] [SigmaCompactSpace M]
   {P : Type u} [TopologicalSpace P] [ChartedSpace ThreeSpace P] [IsManifold I3 ∞ P]
   [T2Space P] [SigmaCompactSpace P]
-
 
 def StrongNeck.transport' {Dm : RealTimeInterval} {Sm : SolutionOn (I := I3) (M := P) Dm}
     {p : P} {t₀ : ℝ} {D : RealTimeInterval} {S : SolutionOn (I := I3) (M := M) D} {x : M}
@@ -270,7 +252,6 @@ def StrongNeck.transport' {Dm : RealTimeInterval} {Sm : SolutionOn (I := I3) (M 
       (fun y hy => Fmap.mdifferentiableAt (by simp) (hVsource (hcore y hy))) hjet).mono
       (subset_refl _) le_rfl (by linarith)
 
-
 def SpatialNeck.transport' {gm : SmoothRiemannianMetric I3 P} {p : P}
     {g : SmoothRiemannianMetric I3 M} {x : M} {alpha beta eps K : ℝ} {V : Set P}
     {times' : Set ℝ} {order' : ℕ}
@@ -310,7 +291,6 @@ def SpatialNeck.transport' {gm : SmoothRiemannianMetric I3 P} {p : P}
       (fun y hy => Fmap.mdifferentiableAt (by simp) (hVsource (hcore y hy)))
       (fun _ _ _ _ _ _ _ => DifferentiableWithinAt.singleton)).mono
       (subset_refl _) le_rfl (by linarith)
-
 
 def StrongNeck.transportOfComparisons' {Dm : RealTimeInterval}
     {Sm : SolutionOn (I := I3) (M := P) Dm} {p : P} {D : RealTimeInterval}
@@ -360,7 +340,6 @@ def StrongNeck.transportOfComparisons' {Dm : RealTimeInterval}
       (nk.comparison.mono hsub horder2 le_rfl) hUopen hV horder heps hbeta_pos hbeta_small hdiff)
     hsmall hbeta_le hKeps hbase hcore hVsource htime hjet
 
-
 def SpatialNeck.transportOfComparisons' {gm : SmoothRiemannianMetric I3 P} {p : P}
     {g : SmoothRiemannianMetric I3 M} {x : M} {alpha beta eps : ℝ} {V : Set P} {order' : ℕ}
     (nk : SpatialNeck gm beta p) (hQ : 0 < metricScalarAt g x)
@@ -396,7 +375,6 @@ def SpatialNeck.transportOfComparisons' {gm : SmoothRiemannianMetric I3 P} {p : 
       (fun _ _ _ _ _ _ _ => DifferentiableWithinAt.singleton))
     hsmall hbeta_le hKeps hbase hcore hVsource
 
-
 def StrongNeck.transportOfComparisonsOfTolerances {Dm : RealTimeInterval}
     {Sm : SolutionOn (I := I3) (M := P) Dm} {p : P} {D : RealTimeInterval}
     {S : SolutionOn (I := I3) (M := M) D} {x : M} {t : ℝ} {alpha eps : ℝ} {V : Set P}
@@ -431,7 +409,6 @@ def StrongNeck.transportOfComparisonsOfTolerances {Dm : RealTimeInterval}
     (backgroundJetConstant_mul_le_of_le_neckSourceTolerance ha heps') horder hbase hcore hVsource
     htime hdiff hjet
 
-
 def SpatialNeck.transportOfComparisonsOfTolerances {gm : SmoothRiemannianMetric I3 P} {p : P}
     {g : SmoothRiemannianMetric I3 M} {x : M} {alpha eps : ℝ} {V : Set P} {order' : ℕ}
     (nk : SpatialNeck gm (neckModelTolerance alpha) p) (hQ : 0 < metricScalarAt g x)
@@ -453,6 +430,6 @@ def SpatialNeck.transportOfComparisonsOfTolerances {gm : SmoothRiemannianMetric 
 
 end NeckTransport
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 end

@@ -13,7 +13,6 @@ universe u
 variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] [LinearOrder E]
   (K : Geometry.SimplicialComplex ℝ E)
 
-
 theorem geometricVertexSum_mem_space {n : SimplexCategoryᵒᵖ}
     (s : (orderedSimplicialSet K.toPreAbstractSimplicialComplex).obj n)
     (x : coordinateSet ℝ (Fin (n.unop.len + 1))) :
@@ -25,20 +24,17 @@ theorem geometricVertexSum_mem_space {n : SimplexCategoryᵒᵖ}
       DifferentialGeometry.Simplex.vertexMap_mem_convexHull s.val.obj x
   exact Geometry.SimplicialComplex.convexHull_subset_space (K := K) hs hh
 
-
 def geometricSimplexMap {n : SimplexCategoryᵒᵖ}
     (s : (orderedSimplicialSet K.toPreAbstractSimplicialComplex).obj n) :
     C(coordinateSet ℝ (Fin (n.unop.len + 1)), K.space) where
   toFun x := ⟨DifferentialGeometry.Simplex.vertexMap s.val.obj x, geometricVertexSum_mem_space K s x⟩
   continuous_toFun := (DifferentialGeometry.Simplex.vertexMap s.val.obj).continuous.subtype_mk _
 
-
 @[simp]
 theorem geometricSimplexMap_apply {n : SimplexCategoryᵒᵖ}
     (s : (orderedSimplicialSet K.toPreAbstractSimplicialComplex).obj n)
     (x : coordinateSet ℝ (Fin (n.unop.len + 1))) :
     (geometricSimplexMap K s x : E) = ∑ i, x.val i • s.val.obj i := rfl
-
 
 theorem geometricSimplexMap_naturality {m n : SimplexCategoryᵒᵖ} (f : m ⟶ n)
     (s : (orderedSimplicialSet K.toPreAbstractSimplicialComplex).obj m)

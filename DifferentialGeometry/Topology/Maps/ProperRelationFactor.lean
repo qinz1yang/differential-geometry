@@ -11,8 +11,6 @@ open Set
 
 namespace DifferentialGeometry.Topology
 
-/-- A closed same-value relation with a unique partner over every source point
-defines a unique continuous map when its second-coordinate map is proper. -/
 theorem exists_continuousMap_of_unique_closed_proper_relation
     {X Y Z : Type*} [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z]
     (f : X → Z) (g : Y → Z) (hf : Continuous f) (hg : IsProperMap g)

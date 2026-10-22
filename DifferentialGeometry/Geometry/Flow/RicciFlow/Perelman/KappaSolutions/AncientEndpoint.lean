@@ -8,7 +8,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Set MeasureTheory Filter Function
 open DifferentialGeometry.CheegerGromovCompactness
@@ -16,7 +16,6 @@ open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature
 open CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff
-
 
 universe u uE uH
 
@@ -92,11 +91,11 @@ theorem scalar_le_three_mul_redLength_div_of_ancient
   apply (le_div_iff₀ (mul_pos (by norm_num) hsqrt)).mpr
   nlinarith
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open DifferentialGeometry.CheegerGromovCompactness CanonicalNeighborhood Set MeasureTheory
 open scoped _root_.Manifold ContDiff
@@ -190,6 +189,6 @@ theorem scalar_le_twenty_four_mul_redLength_div_on_half_tail_of_ancient
   field_simp
   ring
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.LocalConjugateRadius
+import DifferentialGeometry.Geometry.Exponential.NormalCoordinates.LocalJacobi
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AsymptoticVolumeRatio
 import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.InjectivityRadius.VolumeLowerBound
 
@@ -6,7 +6,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle _root_.Manifold Set MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
@@ -396,4 +396,4 @@ theorem flowMetricBall_volume_eq_euclidean_of_flat_noncollapsed
         (riemannianBallOf (S.base.metric (time : ℝ)) p r) := (hNC ball hcontrolled).2
   simpa only [ENNReal.ofReal_mul hκ.le, ENNReal.ofReal_pow hr.le] using hvolume
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

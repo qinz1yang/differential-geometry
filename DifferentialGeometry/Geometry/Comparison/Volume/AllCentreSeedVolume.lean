@@ -1,26 +1,5 @@
 import DifferentialGeometry.Geometry.Comparison.Volume.BishopGromovBoundaryBuffer
 
-/-!
-# Volume at all centres from a seed (chapters 9–10, adapter A13)
-
-A seed volume `vol B(p, r₀) ≥ w r₀³` and `sec ≥ -Λ` on the buffer `B(p, 3R)` give, at every centre
-`x ∈ B̄(p, R)` and radius `a ≤ R`, `vol B(x, a) ≥ κ a³` with
-`κ = w r₀³ V_{-Λ}(a) / (a³ V_{-Λ}(2R))`, `V_{-Λ} = modelVolume (-Λ) 3`, chosen before the manifold.
-
-* `localBishopGromov_cross_of_compact_three`: relative Bishop–Gromov on a closed (compact,
-  boundaryless) three-manifold, with NO connectedness assumption.  This is the boundaryless case of
-  `localBishopGromov_cross_of_distanceToBoundary` (`BishopGromovBoundaryBuffer.lean`): the ball
-  `U = B(p, R + 1)` is path-connected, it carries a complete metric equal to `g` near `B̄(p, R)`
-  (`exists_riemannianMetricComplete_eqOn_of_isCompact`), and the comparison is transported along the
-  inverse of the inclusion (`localBishopGromov_cross_of_isometricOn`).  The connected-component
-  restriction of the design is thus done inside the proof, on a connected ball.
-* `A13_all_centre_volume_of_seed_explicit`: the errata constant.
-* `A13_all_centre_volume_of_seed`: the interface statement.
-
-For `x ∈ B̄(p, R)`: `B(p, r₀) ⊆ B(x, 2R) ⊆ B(p, 3R)` (strict inequalities in the open balls), and
-`vol B(x, a) ≥ (V(a)/V(2R)) vol B(x, 2R) ≥ w r₀³ V(a)/V(2R)`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -35,16 +14,13 @@ universe u
 open DifferentialGeometry DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 section Closed
 
 variable {X : Type u} [TopologicalSpace X] [ChartedSpace ThreeSpace X]
   [IsManifold ThreeModel ∞ X] [T2Space X] [CompactSpace X]
 
-/-- Relative Bishop–Gromov on a closed three-manifold, without connectedness: if `sec ≥ -κ`
-(`κ ≥ 0`) on `B(p, R)`, the balls about `p` of radii `0 < s ≤ R` satisfy the cross inequality
-of `localBishopGromov_cross_endpoint_sectional_three`. -/
 theorem localBishopGromov_cross_of_compact_three (g : SmoothRiemannianMetric ThreeModel X)
     (p : X) {κ s R : ℝ} (hκ : 0 ≤ κ) (hs : 0 < s) (hsR : s ≤ R)
     (hsec : ∀ q ∈ riemannianBallOf g p R, SectionalBoundedBelowAt g q (-κ)) :
@@ -52,7 +28,6 @@ theorem localBishopGromov_cross_of_compact_three (g : SmoothRiemannianMetric Thr
       ENNReal.ofReal (modelVolume (-κ) 3 R) * ballVolume g p s := by
   have hR : 0 < R := hs.trans_le hsR
   have hρ : 0 < R + 1 := by linarith
-  -- the connected open ball `U = B(p, R + 1)`
   let U : Opens X :=
     ⟨riemannianBallOf g p (R + 1), isOpen_lt (continuous_riemannianEDist g p) continuous_const⟩
   have hpU : p ∈ U := by
@@ -70,7 +45,6 @@ theorem localBishopGromov_cross_of_compact_three (g : SmoothRiemannianMetric Thr
   have hι : IsLocalDiffeomorph ThreeModel ThreeModel ∞ (Subtype.val : U → X) :=
     isLocalDiffeomorph_subtype_val U
   let gU : SmoothRiemannianMetric ThreeModel U := localPullMetric g Subtype.val hι
-  -- a complete metric on `U` equal to `gU` near the closed `R`-ball
   let K : Set U := Subtype.val ⁻¹' riemannianClosedBallOf g p R
   have hK : IsCompact K := by
     rw [Subtype.isCompact_iff]
@@ -79,7 +53,6 @@ theorem localBishopGromov_cross_of_compact_three (g : SmoothRiemannianMetric Thr
     exact (Geometry.Metric.isClosed_riemannianClosedBallOf g p R).isCompact
   obtain ⟨g', O, hg', hO, hKO, hg'O, -⟩ :=
     exists_riemannianMetricComplete_eqOn_of_isCompact (I := ThreeModel) gU hK
-  -- the inverse of the inclusion of `O`, isometric on its source
   let O' : Opens U := ⟨O, hO⟩
   have hF : IsLocalDiffeomorph ThreeModel ThreeModel ∞ (fun x : O' => (x : U).val) :=
     isLocalDiffeomorph_comp hι (isLocalDiffeomorph_subtype_val (I := ThreeModel) O')
@@ -99,7 +72,6 @@ theorem localBishopGromov_cross_of_compact_three (g : SmoothRiemannianMetric Thr
 
 end Closed
 
-/-- A13 with the errata constant `κ = w r₀³ V_{-Λ}(a) / (a³ V_{-Λ}(2R))`. -/
 theorem A13_all_centre_volume_of_seed_explicit {r₀ w Λ R a : ℝ} (hr₀ : 0 < r₀) (hw : 0 < w)
     (hΛ : 0 ≤ Λ) (hR : r₀ ≤ R) (ha : 0 < a) (haR : a ≤ R) :
     0 < w * r₀ ^ 3 * modelVolume (-Λ) 3 a / (a ^ 3 * modelVolume (-Λ) 3 (2 * R)) ∧
@@ -122,7 +94,6 @@ theorem A13_all_centre_volume_of_seed_explicit {r₀ w Λ R a : ℝ} (hr₀ : 0 
   have hm2R := hm (2 * R) (by linarith)
   refine ⟨by positivity, ?_⟩
   intro X _ _ _ _ _ g p hseed hsec x hx
-  -- the buffer: `B(x, 2R) ⊆ B(p, 3R)`
   have hsecx : ∀ q ∈ riemannianBallOf g x (2 * R), SectionalBoundedBelowAt g q (-Λ) := by
     intro q hq
     apply hsec q
@@ -134,7 +105,6 @@ theorem A13_all_centre_volume_of_seed_explicit {r₀ w Λ R a : ℝ} (hr₀ : 0 
       _ = ENNReal.ofReal (3 * R) := by
           rw [← ENNReal.ofReal_add hRpos.le (by linarith)]
           ring_nf
-  -- the seed ball: `B(p, r₀) ⊆ B(x, 2R)`
   have hseedsub : riemannianBallOf g p r₀ ⊆ riemannianBallOf g x (2 * R) := by
     intro y hy
     change riemannianEDistOf g x y < ENNReal.ofReal (2 * R)
@@ -148,7 +118,6 @@ theorem A13_all_centre_volume_of_seed_explicit {r₀ w Λ R a : ℝ} (hr₀ : 0 
   have hcross := localBishopGromov_cross_of_compact_three g x hΛ ha (by linarith) hsecx
   have hvol2R : ENNReal.ofReal (w * r₀ ^ 3) ≤ ballVolume g x (2 * R) :=
     hseed.trans (MeasureTheory.measure_mono hseedsub)
-  -- cancel `V(2R)`
   have hkey : ENNReal.ofReal (modelVolume (-Λ) 3 (2 * R)) *
       ENNReal.ofReal (w * r₀ ^ 3 * modelVolume (-Λ) 3 a /
         (a ^ 3 * modelVolume (-Λ) 3 (2 * R)) * a ^ 3) ≤
@@ -164,10 +133,6 @@ theorem A13_all_centre_volume_of_seed_explicit {r₀ w Λ R a : ℝ} (hr₀ : 0 
   exact (ENNReal.mul_le_mul_iff_right (ENNReal.ofReal_pos.mpr hm2R).ne'
     ENNReal.ofReal_ne_top).mp hkey
 
-/-- A13 (I13 volume bridge, M): a seed volume at one ball and a sectional lower bound on the
-buffer `B(p, 3R)` give a volume lower bound at every centre of `B̄(p, R)`, with `κ` chosen before
-the manifold (the uniform shape of the `hvol` input of the local and ancient compactness
-theorems).  No connectedness is assumed. -/
 theorem A13_all_centre_volume_of_seed {r₀ w Λ R a : ℝ} (hr₀ : 0 < r₀) (hw : 0 < w)
     (hΛ : 0 ≤ Λ) (hR : r₀ ≤ R) (ha : 0 < a) (haR : a ≤ R) :
     ∃ κ : ℝ, 0 < κ ∧

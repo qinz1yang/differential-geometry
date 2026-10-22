@@ -4,40 +4,26 @@ import DifferentialGeometry.Geometry.Measure.BallComparison
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.LocalAllOrdersScaled
 import DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
 
-/-!
-# CH12-O59, group 2: hA2 (LIMP v3) from the slice Shi bounds (`[FROZEN] CH12-O59 G1`, plan G2)
-
-`hA2_of_sliceShi_O59`: the hA2 binder of `hNoEscPos_of_ABC_v4_O56` (= O38 hA2 premises verbatim,
-conclusion `[FROZEN v3] CH12-O59 LIMP` with `R̄ = ρ - (√2)⁻¹/4`), from ONE inline slot `hShi`
-(the slice Shi derivative bounds on the rescaled balls = `sliceLocalCG_O55`'s own `hjets` read on
-slices, shape frozen in `[FROZEN] CH12-O59 G1`).  Everything else is proved here:
-* `hcompact`: stage carriers are compact;
-* `hvol`: rescaling of the A1-type inner volume premise (`riemannianVolumeMeasure_ball_ge_scaleMetric_iff`);
-* `hsec`: `sectional_almost_nonneg_on_ball_O45` + `metricRm04StandardAt_scaleMetric`;
-* distance conversions `d_{R g} = √R d_g` (`edistOf_scale`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Topology
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian Set Filter Topology
 open DifferentialGeometry.Integral.Measure DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Perelman
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff ENNReal NNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {δ : ℝ → ℝ}
 
-/-- `(√2)⁻¹ / 4 < 1 / 4`. -/
 theorem inv_sqrt_two_div_four_lt_O59 : (Real.sqrt 2)⁻¹ / 4 < 1 / 4 := by
   have h1 : 1 < Real.sqrt 2 := by
     rw [show (1 : ℝ) = Real.sqrt 1 by simp]
@@ -45,7 +31,6 @@ theorem inv_sqrt_two_div_four_lt_O59 : (Real.sqrt 2)⁻¹ / 4 < 1 / 4 := by
   have h2 : (Real.sqrt 2)⁻¹ < 1 := inv_lt_one_of_one_lt₀ h1
   linarith
 
-/-- Sectional lower bound under rescaling: `sec_g ≥ -ε Q` gives `sec_{Q g} ≥ -ε`. -/
 theorem sectional_scaleMetric_O59 {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold ThreeModel ∞ M] [T2Space M]
     (gM : SmoothRiemannianMetric ThreeModel M) (Q : ℝ) (hQ : 0 < Q) (w : M) {ε : ℝ}
@@ -61,8 +46,7 @@ theorem sectional_scaleMetric_O59 {M : Type*} [TopologicalSpace M] [ChartedSpace
   rw [e]
   exact key
 
-/-- **hA2 (LIMP v3) from the slice Shi bounds** (`[FROZEN] CH12-O59 G1`, plan G2). -/
-theorem hA2_of_sliceShi_O59 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
+theorem hA2_of_sliceShi_O59 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (hShi : ∀ A : ℝ, 0 < A → ∀ (s : ℕ → RegularSlice F.observation)
       (y : ∀ n, (s n).stage.Carrier) (ρ : ℝ),
       Tendsto (fun n => (s n).time) atTop atTop →
@@ -237,6 +221,6 @@ theorem hA2_of_sliceShi_O59 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
     rw [← hconv]
     exact hk x hx x' hx'
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime
 
 end

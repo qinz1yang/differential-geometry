@@ -1,17 +1,16 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.BackwardMetricComparisonNecks
 import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.CrossTensorPullback
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.OpenTensorJets
-
+import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.OpenTensorJets
 
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle _root_.Manifold Set Filter
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
 open CanonicalNeighborhood CanonicalNeighborhood.FiniteHorn
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 universe u
@@ -74,7 +73,6 @@ private theorem restrictedCylinderTensor_norm
       apply tensor02CovDerivNormWith_restrictOpen0S
     _ = _ := by
       apply tensor02CovDerivNormWith_pullbackTensor02FieldCross
-
 
 def backwardMetricComparisonCylindricalRestriction
     (F : PointedFlowData.{u, 0, 0} (I := I3) ancientTimeInterval)
@@ -179,4 +177,4 @@ def backwardMetricComparisonCylindricalRestriction
     exact (restrictedCylinderTensor_norm e epsilon (C.jet b theta) (h theta) a x).le.trans
       (C.close a b hab theta htheta (e x) (hK x))
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

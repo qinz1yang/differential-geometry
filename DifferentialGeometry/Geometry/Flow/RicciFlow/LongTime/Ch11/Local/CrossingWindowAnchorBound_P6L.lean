@@ -1,37 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CrossingWindowAnchorBound
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.TracedRegionAncientLimitDerivativeCutoff_P6L
 
-/-!
-# `CrossingWindowAnchorBound` 的 survivor-block 引理局部化副本（O-CH11-P6D2 G1，后缀 `_P6L`）
-
-原文件：`ST/CrossingWindowAnchorBound.lean`（L7 任意深度的 window anchor，`:555` 的输入）。本文件
-copy-localize 其中三个带**全局**前提的 survivor-block 引理，以及 `:130` 的底层
-`exists_neckAlternatives_or_isCompact_of_survivor_maps`
-（`ST/TracedRegionNeckAlternativesCompact:21`）：
-
-* `exists_neckAlternatives_or_isCompact_of_survivor_maps_P6L`（底层 `:21`）：全局 `hwit`
-  （`∀ v < t₀`, 非 event, `∀ p`）→ **survivor 点形**（只在 `f ⟨H.activeStage v, _, _⟩ z` 上），照
-  P6D G1 `exists_neckAlternatives_of_survivor_maps_P6L`；原证明只在 `f j z` 一点求值，证明体照抄。
-* `exists_eventually_neckAlternatives_or_isCompact_of_survivor_blocks_P6L`（`:130`）、
-  `eventually_abs_derivWithin_scalar_le_of_survivor_blocks_P6L`（`:227`）、
-  `survivor_blocks_scalar_le_at_distance_P6L`（`:264`）：全局 `hwit` / `hstage` / `hbound` 换成
-  **trace-local 形**（与 P6D G2 `exists_eventually_hasSpatialCanonicalTimeControl_of_traced_seed_P6D`
-  的 `hwit` / `hderiv` 逐字同形：`∀ D T`, eventually, `x ∈ B_{t n}(y n, D/√R n)`,
-  `v ≥ t n − T/R n`, `v < t n`, 非 event, `∀ tr : BackwardPointTrace … x`，在 `tr.point` 上）。
-  成员关系：survivor block 的 survivor maps 本身给出 backward trace
-  （`exists_backwardPointTrace_of_survivor_maps_P6L`：`tr0.restrictFirst`，`tr.point = f j z` 是 `rfl`），
-  `z ∈ W k n = B_ĝ(y n, k+3) = B(y n, (k+3)/√R n)`，`v ≥ a = t n − τ k/R n`。代价：block 前提从
-  `(a, f, hf, hinj, hp)` 加强到 `:335` 的完整 survivor data（加 `RegularCrossing` 与末端恒等），外加
-  `hWset`——`:555` 的 `hblock` 本来就提供这些。
-* `t₀` 取 `t n`（P6 的"更早时刻好"只在 `v < t n` 上），`hE` 相应写 `t n + s/R n < t n`。
-* `:264` 的 `hbound`（bounded curvature at bounded distance，`∀ z x : stage`）换成 trace 形：
-  `∀ A Dd, ∃ C, ∀ σ' < 0, ∀ Dw`, eventually, 两条从 `B(y n, Dw/√R n)` 出发的 backward trace 的点；
-  `C` 不依赖 `Dw`（与原 `C(A, Dd)` 同）。
-
-`:335`（`eventually_scalar_backwardPointTrace_le_of_window_limit`）**不需要**局部化：它的前提只有
-survivor data、收敛数据与极限上的 `hC₀`，没有任何 history 全局前提，G2 直接调用原定理。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -40,7 +9,7 @@ open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric
 open scoped Manifold NNReal Topology ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open private ObservedHistory.scaleMetric_restrictOpen
   ObservedHistory.isCompact_riemannianClosedBallOf_restrictOpen
@@ -49,7 +18,6 @@ open private ObservedHistory.scaleMetric_restrictOpen
 
 universe u
 
-/-- 照抄 `CrossingWindowAnchorBound` 的 private `closedBall_one_subset_of_ball_eq_window`。 -/
 private theorem closedBall_one_subset_of_ball_eq_window_P6L {M : Type*} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
     (g : SmoothRiemannianMetric ThreeModel M) (b : M) (W : TopologicalSpace.Opens M) (k : ℕ)
@@ -69,7 +37,6 @@ private theorem closedBall_one_subset_of_ball_eq_window_P6L {M : Type*} [Topolog
     _ < ENNReal.ofReal ((k + 3 : ℕ) : ℝ) :=
         (ENNReal.ofReal_lt_ofReal_iff (by positivity)).mpr (by push_cast; linarith)
 
-/-- 照抄 `CrossingWindowAnchorBound` 的 private `lt_ofReal_div_of_ofReal_mul_lt`。 -/
 private theorem lt_ofReal_div_of_ofReal_mul_lt_P6L {a b : ℝ} (ha : 0 < a) {d : ENNReal}
     (h : ENNReal.ofReal a * d < ENNReal.ofReal b) : d < ENNReal.ofReal (b / a) := by
   have hd : d ≠ ⊤ := by
@@ -83,12 +50,10 @@ private theorem lt_ofReal_div_of_ofReal_mul_lt_P6L {a b : ℝ} (ha : 0 < a) {d :
   rw [lt_div_iff₀ ha]
   linarith
 
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 namespace ObservedHistory
 
-/-- **survivor maps ⇒ backward trace**：带 `RegularCrossing` 与末端恒等的 survivor maps 在每个
-`z : W` 给出从 `z` 出发、到任意 `v ∈ [a, t]` 的 backward trace，其 `v` 处的点就是 `f j z`（`rfl`）。 -/
 theorem exists_backwardPointTrace_of_survivor_maps_P6L (H : ObservedHistory.{u})
     (t : Icc (0 : ℝ) H.horizon) {W : TopologicalSpace.Opens (H.stageAt t).Carrier}
     (a : Icc (0 : ℝ) H.horizon) (hat : a ≤ t)
@@ -111,7 +76,6 @@ theorem exists_backwardPointTrace_of_survivor_maps_P6L (H : ObservedHistory.{u})
       crossing := fun i hi hl => hcross i hi hl z }
   exact ⟨tr0.restrictFirst (H.activeStage_mono hav) (H.activeStage_mono hvt), rfl⟩
 
-/-- `ST/TracedRegionNeckAlternativesCompact:21` 的局部化：`hwit` 只在 survivor 点上要求。 -/
 theorem exists_neckAlternatives_or_isCompact_of_survivor_maps_P6L :
     ∃ D : ℝ, 0 < D ∧ ∀ (H : ObservedHistory.{u}) (t : Icc (0 : ℝ) H.horizon)
       {R θ t₀ qs qW L : ℝ} (hR : 0 < R) {eps C1 C2 : ℝ} (_ : qs ≤ R * qW) (_ : 0 < L)
@@ -175,7 +139,6 @@ theorem exists_neckAlternatives_or_isCompact_of_survivor_maps_P6L :
     have h1 : R * qW < R * metricScalarAt (h s) z := mul_lt_mul_of_pos_left hz hR
     rw [hsc, metricScalarAt_scaleMetric, ← mul_assoc, mul_inv_cancel₀ hR.ne', one_mul] at h1
     exact hqs.trans_lt h1
-  -- 局部化：witness 只在 survivor 点 `f j z` 取
   obtain ⟨Wt, hWt⟩ := hwit v hst₀ hreg' hav hvt z hqz
   have key := hcore (scaleMetric R hR (H.stageMetric j.val v)) (h 0) (hf j) (hinj j) z
     zero_lt_one hL hcpt (fun y hy u => by rw [← hs1]; exact hlower y hy u) (Wt.scaleMetric R hR)
@@ -183,8 +146,6 @@ theorem exists_neckAlternatives_or_isCompact_of_survivor_maps_P6L :
   rw [← hs1] at key
   exact key
 
-/-- `:130` 的局部化：`hwit` 换成 trace-local 形（P6D G2 的 `hwit` 逐字同形，`t₀ := t n`），
-block 前提加 `RegularCrossing` / 末端恒等（`:335` 的完整 survivor data）。 -/
 theorem exists_eventually_neckAlternatives_or_isCompact_of_survivor_blocks_P6L :
     ∃ D : ℝ, 0 < D ∧ ∀ {Hs : ℕ → ObservedHistory.{u}} {ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon}
       {ys : ∀ n, ((Hs n).stageAt (ts n)).Carrier} {R : ℕ → ℝ} {hR : ∀ n, 0 < R n} {τ c : ℕ → ℝ}
@@ -280,7 +241,6 @@ theorem exists_eventually_neckAlternatives_or_isCompact_of_survivor_blocks_P6L :
       Real.sqrt (max (2 * |C1|) C2)) < Real.sqrt (metricScalarAt (h k n s) z) := by
     refine lt_of_le_of_lt ?_ ((Real.lt_sqrt hxnn).mpr (hqWsq.trans_lt hqz))
     gcongr
-  -- 局部化：survivor 点形 witness 由 trace-local `hwit` 经 survivor maps 的 backward trace 给出
   have hwitS : ∀ v : Icc (0 : ℝ) (Hs n).horizon, (v : ℝ) < ts n →
       (Hs n).time ((Hs n).activeStage v) < v →
       ∀ (hav : a ≤ v) (hvt : v ≤ ts n) (z' : W k n),
@@ -325,8 +285,6 @@ variable {Hs : ℕ → ObservedHistory.{u}} {ts : ∀ n, Icc (0 : ℝ) (Hs n).ho
   {W : ∀ (_ : ℕ) (n : ℕ), TopologicalSpace.Opens ((Hs n).stageAt (ts n)).Carrier}
   {h : ∀ k n, ℝ → SmoothRiemannianMetric ThreeModel (W k n)}
 
-/-- `:227` 的局部化：`hstage` 换成 trace-local 形（P6D G2 的 `hderiv` 逐字同形，`t₀ := t n`）；
-底层用 P6D G1 的 `abs_derivWithin_scalar_le_of_survivor_maps_of_lt_P6L`。 -/
 theorem eventually_abs_derivWithin_scalar_le_of_survivor_blocks_P6L (hτ : ∀ k, 0 < τ k)
     (hWset : ∀ k : ℕ, ∀ᶠ n in atTop, (W k n : Set ((Hs n).stageAt (ts n)).Carrier) =
       riemannianBallOf (scaleMetric (R n) (hR n)
@@ -382,7 +340,6 @@ theorem eventually_abs_derivWithin_scalar_le_of_survivor_blocks_P6L (hτ : ∀ k
     hCt (hqD n) a ha fs hfs hp ?_ ⟨hs.1, hs.2.le⟩ hst
     (fun hv => lt_of_le_of_ne (ObservedHistory.activeStage_time_le _ _)
       fun heq => hne _ heq.symm) z hz
-  -- 局部化：survivor 点形导数界由 trace-local `hstage` 经 survivor maps 的 backward trace 给出
   intro v hvlt hreg hav hvt z' hq'
   obtain ⟨tr, htr⟩ := exists_backwardPointTrace_of_survivor_maps_P6L (Hs n) (ts n) a hat fs
     hcross hlast v hav hvt z'
@@ -396,8 +353,6 @@ theorem eventually_abs_derivWithin_scalar_le_of_survivor_blocks_P6L (hτ : ∀ k
   rw [htr] at hw
   exact hw
 
-/-- `:264` 的局部化：`hbound`（bounded curvature at bounded distance，`∀ z x : stage`）换成
-trace 形（两条从 `B(y n, Dw/√R n)` 出发的 backward trace 的点，`C` 不依赖 `Dw`）。 -/
 theorem survivor_blocks_scalar_le_at_distance_P6L
     (hWset : ∀ k : ℕ, ∀ᶠ n in atTop, (W k n : Set ((Hs n).stageAt (ts n)).Carrier) =
       riemannianBallOf (scaleMetric (R n) (hR n)
@@ -486,7 +441,6 @@ theorem survivor_blocks_scalar_le_at_distance_P6L
     rw [Real.sqrt_one, ENNReal.ofReal_one, one_mul] at h2
     exact h2.trans_lt (h1.trans_le (ENNReal.ofReal_le_ofReal
       (div_le_div_of_nonneg_right (le_max_left _ _) (Real.sqrt_nonneg _))))
-  -- 局部化：`hbound` 只在 survivor maps 给出的两条 backward trace 的点上用
   obtain ⟨tr₁, htr₁⟩ := exists_backwardPointTrace_of_survivor_maps_P6L (Hs n) (ts n) a hat fs
     hcross hlast v hav hvt z
   obtain ⟨tr₂, htr₂⟩ := exists_backwardPointTrace_of_survivor_maps_P6L (Hs n) (ts n) a hat fs
@@ -509,4 +463,4 @@ theorem survivor_blocks_scalar_le_at_distance_P6L
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

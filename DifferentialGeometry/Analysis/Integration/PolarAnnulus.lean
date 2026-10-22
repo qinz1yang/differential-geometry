@@ -16,8 +16,6 @@ open scoped Topology
 
 namespace DifferentialGeometry.Analysis
 
-
-
 theorem integral_annulus_eq_polar
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (f : ℂ → E) {r R : ℝ} (hr : 0 < r) :
@@ -156,7 +154,6 @@ private theorem polarCoord_symm_eq_circleMap (p : ℝ × ℝ) :
     Complex.polarCoord.symm p = circleMap 0 p.1 p.2 := by
   simp [Complex.polarCoord_symm_apply, circleMap, Complex.exp_mul_I]
 
-
 private theorem continuous_circle_parameter :
     Continuous (fun p : ℝ × ℝ => circleMap 0 p.1 (2 * Real.pi * p.2 - Real.pi)) := by
   unfold circleMap
@@ -259,9 +256,6 @@ open Filter MeasureTheory Set
 open scoped Topology NNReal
 
 namespace DifferentialGeometry.Analysis
-
-
-
 
 private theorem integral_annulus_eq_integral_circleMap_of_integrable
     (g : ℂ → ℝ) {r R : ℝ} (hr : 0 < r)

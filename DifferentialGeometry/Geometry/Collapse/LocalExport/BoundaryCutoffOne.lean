@@ -1,29 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCutoffZero
 
-/-!
-# BCG03: CFS23's edge cutoff `ψ₁` of the boundary chain, bound to the actual map (lane BAUG-PSI)
-
-Part (a) of target A2-mk (`TargetsBoundary-A-v2.lean.txt`; review 69 D69-5): the second component
-of `BoundaryGaf02Chain.cutoff_bindings` on the ACTUAL slot (`actualSlotsV2_BAUGD`, cutoff
-`ψ₁ = cutoffOne_BAUGD`, CFS23's buffered edge cutoff on the `edgeB` blocks, the scale marker and the
-`E'` block of `H^∂`), stated — as on the closed side (`gaf02_stageTwo_cutoff`) — for ANY map `f`
-with CFS31's boxed contract `‖f − F_∂‖ ≤ (4κ/5)ρ` and the zero-marker clause `ζ_j = 0 ⟹
-|v_j(f)| ≤ ρ_j/32`, at the actual augmented map `F_∂ = S.boundaryOriginalMap` on the WHOLE original
-carrier `W` (kernel `cfs23_row`).
-
-* early constants: the family multiplicities `edgeCount_BAUGP2`, `slimCount_BAUGP2`, the derivative
-  constants `cutoffOneConst_BAUGP2`, `cutoffTwoConst_BAUGP2` and the ONE perturbation constant
-  `cutoffKappa_BAUGP2 = min(κ₁, κ₂)`;
-* the `edgeB` blocks of `F_∂` on `W`: `edgeCutoffW_BAUGP2`, `edgeCoordW_BAUGP2`,
-  `edgeHeightW_BAUGP2` (zero extensions), `edgeBlock_boundaryOriginalMap_BAUGP2`;
-* the `E'` block `heightBlock_boundaryOriginalMap_BAUGP2` (`‖x₁(F_∂)‖ = ρ t z_{E'}`,
-  `x₂(F_∂) = ρ z_{E'}`), the count `edge_count_BAUGP2` (the `edgeB` family's own `multiplicity`),
-  the comparability `edge_scale_comparable_BAUGP2` (T3B transport, `Λ`-Lipschitz `ρ`), the edge
-  identity `edgeCutoffW_identity_BAUGP2` (`ζ_j = 1 − χ_{8,9}(t/Δ)` where `|η_j| < 8Δ`);
-* **`cutoffOne_binding_BAUGP2`** (the chain's `cutoff_bindings.2.1` verbatim with `f` for the
-  stage input, at every `b_cut ≥ b₁`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -31,8 +7,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 
@@ -49,34 +25,25 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
   connectedSpace_interior_BDRY2
 
-/-! ## Early constants (independent of carrier, member and supply) -/
-
-/-- The `edgeB` multiplicity bound (the real bound of `EdgeFamilyOn.multiplicity`). -/
 def edgeCountReal_BAUGP2 : ℝ :=
   modelVolume (-((1 / (4 * (1 + 2 * 2000000 + 1 / 3)) : ℝ) ^ 2)) 3
       (4 * (1 + 2 * 2000000 + 1 / 3)) /
     modelVolume (-((1 / (4 * (1 + 2 * 2000000 + 1 / 3)) : ℝ) ^ 2)) 3 (1 / 3)
 
-/-- `N₁ = ⌊…⌋₊`, the `edgeB` count. -/
 def edgeCount_BAUGP2 : ℕ := ⌊edgeCountReal_BAUGP2⌋₊
 
-/-- The slim multiplicity bound (the real bound of `SlimFamilyOn.multiplicity`). -/
 def slimCountReal_BAUGP2 : ℝ :=
   modelVolume (-((1 / 2000000 : ℝ) ^ 2)) 3 (3 * 2000000 + 2 / 3) /
     modelVolume (-((1 / 2000000 : ℝ) ^ 2)) 3 (1 / 3)
 
-/-- `N₂ = ⌊…⌋₊`, the slim count. -/
 def slimCount_BAUGP2 : ℕ := ⌊slimCountReal_BAUGP2⌋₊
 
-/-- CFS23's derivative constant of `ψ₁`: `b₁ = 10⁴ (N₁ + 1)² P₀⁴`. -/
 def cutoffOneConst_BAUGP2 : ℝ :=
   10 ^ 4 * ((edgeCount_BAUGP2 : ℝ) + 1) ^ 2 * cgpProfileBound ^ 4
 
-/-- CFS22's derivative constant of `ψ₂`: `b₂ = 10⁴ (N₂ + 1)² P₀⁴`. -/
 def cutoffTwoConst_BAUGP2 : ℝ :=
   10 ^ 4 * ((slimCount_BAUGP2 : ℝ) + 1) ^ 2 * cgpProfileBound ^ 4
 
-/-- The ONE perturbation constant `κ = min(κ₁, κ₂)`, `κ_j = 1/(1000 (N_j + 1) P₀²)`. -/
 def cutoffKappa_BAUGP2 : ℝ :=
   min (1 / (1000 * ((edgeCount_BAUGP2 : ℝ) + 1) * cgpProfileBound ^ 2))
     (1 / (1000 * ((slimCount_BAUGP2 : ℝ) + 1) * cgpProfileBound ^ 2))
@@ -105,8 +72,6 @@ namespace BoundarySupplyCore
 variable (S : BoundarySupplyCore K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
   ζ Λz W g δn n B oM)
 
-/-- **Comparability through T3B's transport**: for a centre `j` with `D(j) > 10`, a point of the
-`d_ĝ`-ball `B(j, rρ_j)` (`r ≤ 2·10⁶Δ`, `Λr ≤ 1/4`) has `3ρ_j/4 ≤ ρ ≤ 5ρ_j/4`. -/
 theorem rho_comparable_of_dist_lt_BAUGP2 (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ) (hV : 0 ≤ V)
     (hβ1 : 0 < β 1) (hb : 0 < b) {j q : W.pieceInterior ⊤}
     (hj : ENNReal.ofReal 10 < distanceToBoundary W g j) {r : ℝ} (hr0 : 0 ≤ r)
@@ -140,25 +105,19 @@ theorem rho_comparable_of_dist_lt_BAUGP2 (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ) (hV 
   have h4 := abs_le.mp (h2.trans h3)
   constructor <;> linarith [h4.1, h4.2]
 
-/-! ### The `edgeB` blocks of `F_∂` on `W` -/
-
-/-- The `edgeB` cutoff `ζ_j` on `W` (zero extension from `W°`). -/
 def edgeCutoffW_BAUGP2 (j : S.EdgeIdx_BAUGD) : W.Carrier → ℝ :=
   letI := inducedMetricSpace S.completion.metric
   letI := S.completion.complete
   Subtype.val.extend (S.family.edgeB.cutoff_BAUGA j.1) 0
 
-/-- The `edgeB` coordinate `η_j` on the axis of `ℝ²`, on `W` (zero extension from `W°`). -/
 def edgeCoordW_BAUGP2 (j : S.EdgeIdx_BAUGD) : W.Carrier → ℝ² :=
   letI := inducedMetricSpace S.completion.metric
   letI := S.completion.complete
   Subtype.val.extend (fun x => planeAxis (S.family.edgeB.coord_BAUGA j.1 x)) 0
 
-/-- The normalized weak-edge height `t_B = edgeB.smoothing/ρ` on `W` (zero extension). -/
 def edgeHeightW_BAUGP2 : W.Carrier → ℝ :=
   Subtype.val.extend S.edgeHeightRaw 0
 
-/-- The `edgeB` chart domain `B(j, 100Δρ_j)` (in `d_ĝ`) as a subset of `W`. -/
 def edgeDomW_BAUGP2 (j : S.EdgeIdx_BAUGD) : Set W.Carrier :=
   letI := inducedMetricSpace S.completion.metric
   Subtype.val '' ball j.1 (100 * Δ * S.rho j.1)
@@ -193,7 +152,6 @@ theorem edgeCoordW_of_notMem_BAUGP2 (j : S.EdgeIdx_BAUGD) {p : W.Carrier}
   rw [Function.extend_apply' _ _ _ hp]
   rfl
 
-/-- The `edgeB` coordinate of the reference table is the `edgeB` block coordinate on `W°`. -/
 theorem edgeEta_eq_coord_BAUGP2 (j : S.EdgeIdx_BAUGD) (q : W.pieceInterior ⊤) :
     S.edgeEta_BIF j.1 q =
       (letI := inducedMetricSpace S.completion.metric
@@ -205,13 +163,10 @@ theorem edgeEta_eq_coord_BAUGP2 (j : S.EdgeIdx_BAUGD) (q : W.pieceInterior ⊤) 
   rw [S.family.edgeB.coord_BAUGA_of_mem hj]
   simp only [edgeEta_BIF, hj, ↓reduceDIte]
 
-/-- `‖η_j‖ = |edgeEta_j|` at an interior point. -/
 theorem norm_edgeCoordW_val_BAUGP2 (j : S.EdgeIdx_BAUGD) (q : W.pieceInterior ⊤) :
     ‖S.edgeCoordW_BAUGP2 j q.val‖ = |S.edgeEta_BIF j.1 q| := by
   rw [S.edgeCoordW_val_BAUGP2, norm_planeAxis, S.edgeEta_eq_coord_BAUGP2]
 
-/-- **The `edgeB` blocks of `F_∂` on `W`**: `u_j(F_∂ p) = (ρ_j ζ_j(p)) • η_j(p)` and
-`v_j(F_∂ p) = ρ_j ζ_j(p)` (both zero at boundary points). -/
 theorem edgeBlock_boundaryOriginalMap_BAUGP2 (j : S.EdgeIdx_BAUGD) (p : W.Carrier) :
     S.edgeVector_BAUGD j (S.boundaryOriginalMap p) =
         (S.rho j.1 * S.edgeCutoffW_BAUGP2 j p) • S.edgeCoordW_BAUGP2 j p ∧
@@ -236,7 +191,6 @@ theorem edgeBlock_boundaryOriginalMap_BAUGP2 (j : S.EdgeIdx_BAUGD) (p : W.Carrie
       blockMarkerCLM_apply, hslot, Pi.zero_apply, mul_zero, zero_smul]
     exact ⟨rfl, rfl⟩
 
-/-- The `edgeB` cutoff vanishes off its chart domain. -/
 theorem edgeCutoffW_eq_zero_BAUGP2 (hΔ : 0 < Δ) (j : S.EdgeIdx_BAUGD) (p : W.Carrier)
     (hp : p ∉ S.edgeDomW_BAUGP2 j) : S.edgeCutoffW_BAUGP2 j p = 0 := by
   let _ := inducedMetricSpace S.completion.metric
@@ -247,7 +201,6 @@ theorem edgeCutoffW_eq_zero_BAUGP2 (hΔ : 0 < Δ) (j : S.EdgeIdx_BAUGD) (p : W.C
     refine S.family.edgeB.cutoff_eq_zero_of_notMem_ball_BAUGA hΔ fun hqb => hp ⟨q, hqb, rfl⟩
   · exact S.edgeCutoffW_of_notMem_BAUGP2 j hq
 
-/-- The `edgeB` cutoffs on `W` take values in `[0, 1]`. -/
 theorem edgeCutoffW_mem_Icc_BAUGP2 (hΔ : 0 < Δ) (j : S.EdgeIdx_BAUGD) (p : W.Carrier) :
     S.edgeCutoffW_BAUGP2 j p ∈ Icc (0 : ℝ) 1 := by
   let _ := inducedMetricSpace S.completion.metric
@@ -259,8 +212,6 @@ theorem edgeCutoffW_mem_Icc_BAUGP2 (hΔ : 0 < Δ) (j : S.EdgeIdx_BAUGD) (p : W.C
   · rw [S.edgeCutoffW_of_notMem_BAUGP2 j hq]
     exact ⟨le_rfl, zero_le_one⟩
 
-/-- **The `edgeB` count**: at every point of `W` at most `N₁` `edgeB` cutoffs are positive (the
-family's own `multiplicity` field). -/
 theorem edge_count_BAUGP2 (hΔ : 0 < Δ) (p : W.Carrier) :
     (Finset.univ.filter fun j : S.EdgeIdx_BAUGD => 0 < S.edgeCutoffW_BAUGP2 j p).card ≤
       edgeCount_BAUGP2 := by
@@ -301,8 +252,6 @@ theorem edge_count_BAUGP2 (hΔ : 0 < Δ) (p : W.Carrier) :
     exact_mod_cast this
   exact Nat.le_floor (hcard.trans hM)
 
-/-- **Comparability on the `edgeB` supports**: `ζ_j(p) > 0 ⟹ 3ρ_j/4 ≤ ρ(p) ≤ 5ρ_j/4` and
-`‖η_j(p)‖ ≤ 9Δ`. -/
 theorem edge_scale_comparable_BAUGP2 (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ)
     (hΛΔ : 1000000 * Δ * Λ < 1 / 100000) (hV : 0 ≤ V) (hβ1 : 0 < β 1) (hb : 0 < b)
     (j : S.EdgeIdx_BAUGD) (p : W.Carrier) (hpos : 0 < S.edgeCutoffW_BAUGP2 j p) :
@@ -332,8 +281,6 @@ theorem edge_scale_comparable_BAUGP2 (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ)
   rw [S.edgeCoordW_val_BAUGP2, norm_planeAxis]
   exact hη.le
 
-/-- **The `E'` block of `F_∂`** at an interior point: `‖x₁(F_∂)‖ = ρ t (h(t/Δ) χ_{1/2,1}(Σζ))` and
-`x₂(F_∂) = ρ (h(t/Δ) χ_{1/2,1}(Σζ))` with `t = edgeB.smoothing/ρ` (BAUG-A's (WB)). -/
 theorem heightBlock_boundaryOriginalMap_BAUGP2 (q : W.pieceInterior ⊤) :
     ‖S.heightVector_BAUGD (S.boundaryOriginalMap q.val)‖ =
         S.rho q.val * S.edgeHeightW_BAUGP2 q.val *
@@ -373,8 +320,6 @@ theorem heightBlock_boundaryOriginalMap_BAUGP2 (q : W.pieceInterior ⊤) :
     abs_of_nonneg ht0]
   ring
 
-/-- **The edge identity** (CGP01): on the chart domain, where `‖η_j‖ < 8Δ`,
-`ζ_j = 1 − χ_{8,9}(t/Δ)`. -/
 theorem edgeCutoffW_identity_BAUGP2 (hΔ : 0 < Δ) (j : S.EdgeIdx_BAUGD) (p : W.Carrier)
     (hp : p ∈ S.edgeDomW_BAUGP2 j) (hη : ‖S.edgeCoordW_BAUGP2 j p‖ < 8 * Δ) :
     S.edgeCutoffW_BAUGP2 j p =
@@ -401,9 +346,6 @@ namespace BoundarySupply
 variable (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
   θ W g δn n B oM)
 
-/-- **`ψ₁` bound to the actual map** (CFS23 on the actual `edgeB` blocks, scale marker and `E'`
-block of `F_∂`; the chain's `cutoff_bindings.2.1` verbatim with `f` for the stage input, at every
-`b_cut ≥ b₁`). -/
 theorem cutoffOne_binding_BAUGP2 (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ)
     (hΛΔ : 1000000 * Δ * Λ < 1 / 100000) (hV : 0 ≤ V) (hβ1 : 0 < β 1) (hb : 0 < b)
     (f : W.Carrier → BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count))

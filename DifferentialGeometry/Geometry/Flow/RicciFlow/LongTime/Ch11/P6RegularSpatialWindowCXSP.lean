@@ -3,29 +3,20 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6LocalKappaP6
 
 set_option autoImplicit false
 
-/-!
-# CX-SPINE G24：exact hb 生产同一 moving seed ball 的 regular spatial 供给
-
-原hb仅在放大因子51200*exp(57)*A处调用，生产的是原A*r移动球上的空间witness。
-实际earlier seed半径为r/100；因此阈值10000*KG，晚期时间2*TG。
-不调用更大A的κ、不生成full Good；正stage-age仍明确保留。
--/
-
 noncomputable section
 
 open Set DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- 原RegularSlice hb在同一原seed的regular半窗内给空间供给，常数先于全部queries。 -/
 theorem seed_spatial_window_of_regular_supply_CXSP
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     {ε C1 C2 : ℝ} (hb : LargerBallCanonicalLateSupply_C11E F ε C1 C2)
     {A : ℝ} (hA : 0 < A) :
     ∃ Kwin Twin : ℝ, 0 < Kwin ∧ 0 < Twin ∧
@@ -84,4 +75,4 @@ theorem seed_spatial_window_of_regular_supply_CXSP
     exact hR
   exact hbody n v O (r / 100) hTv hage htimeV hseedV hvolA' y hy' hRV
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

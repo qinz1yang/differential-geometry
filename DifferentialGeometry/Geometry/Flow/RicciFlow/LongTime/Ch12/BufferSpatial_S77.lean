@@ -1,13 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.BufferLowCurvMicro_S77
 
-/-!
-# CH12-S77, group 1c: the spatial half of the buffer estimate
-
-`buffer_spatial_S77`: for `q ∈ B(p, ρ)` and `a ≤ 1/2`, the buffer `B(q, 2 (a ρ))` lies in the doubled ball
-`B(p, 2 ρ)`; hence the doubled-ball scalar bound `hZ0` (`R ≤ C₀ / ρ²` on `B(p, 2ρ)`) is a bound on the whole
-spatial buffer at time `s.time`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -15,7 +7,7 @@ noncomputable section
 open DifferentialGeometry
 open scoped Manifold ContDiff
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -40,4 +32,4 @@ theorem buffer_scalar_of_doubled_S77 (g : SmoothRiemannianMetric I M) {p q : M} 
     ∀ x ∈ riemannianBallOf g q (2 * (a * ρ)), f x ≤ C₀ / ρ ^ 2 :=
   fun _ hx => hf _ (buffer_spatial_S77 g hρ ha0 ha hq hx)
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

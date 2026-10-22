@@ -1,16 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRemovalOBDe
 
-/-!
-# `∂M₁` is the union of the neighbour faces (lane S-BD2e, suffix `_OBDe`), group G11h
-
-Lane O-BD1 (by S-BD2e). For the zero / cusp exit `zc` of the produced cut, with
-`geom.frontierM₁ : ∂M₁ = ⋃ zero faces ∪ ⋃ cusp fronts`:
-
-* `neighbourSet_subset_frontier_OBDe`: every neighbour face (zero model face, cusp front) lies in
-  `∂M₁`;
-* `frontier_subset_neighbours_OBDe`: `∂M₁` lies in the union of the neighbour faces.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -18,10 +7,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Analysis DifferentialGeometry.Topology GC.GraphManifold
-  GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -54,7 +43,6 @@ variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
   {dec : BoundaryActualDecompositionV2b C.toChain} (zc : BoundaryZeroCuspExit74b C.toChain dec)
 
 include C in
-/-- **Every neighbour face lies in `∂M₁`.** -/
 theorem neighbourSet_subset_frontier_OBDe (geom : BoundaryGeometricExports74b C.toChain dec)
     (F : NeighbourFace zc.zero zc.cusp) :
     neighbourSet F ⊆ frontier (regionM1 zc.zero zc.cusp) := by
@@ -82,7 +70,6 @@ theorem neighbourSet_subset_frontier_OBDe (geom : BoundaryGeometricExports74b C.
     exact ((zc.cusp_link b).2.1) ▸ hx'
 
 include C in
-/-- **`∂M₁` lies in the union of the neighbour faces.** -/
 theorem frontier_subset_neighbours_OBDe (geom : BoundaryGeometricExports74b C.toChain dec) :
     frontier (regionM1 zc.zero zc.cusp) ⊆ ⋃ F : NeighbourFace zc.zero zc.cusp, neighbourSet F := by
   rw [C.regionM1_eq_OBD zc, geom.frontierM₁]

@@ -1,32 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14Requests
 
-/-!
-# The staged prefix requests contract of the final family (`LocalChartPacketsC14`)
-
-Lanes C14-FAM2 / C14-FAM2b, external review 50, blocking item A (A1–A3), lead decision T50-2.
-The delivered `C14Requests` / `exists_c14_assignment` (first version, kept unchanged) let every
-request depend only on `(β₂, Δ)`; review 50 requires a STAGED contract: stage `n`'s request is a
-function of the admissible prefix of everything fixed before it (parameters, the producer's
-threshold outputs and their facts), and returns a positive upper bound (or a finite lower bound for
-`Δ`, `T`, `Lmax`).
-
-* The thirteen prefixes `C14Tol` (external tolerances `γ_T, θ_s, θ_e, θ_2` and the (RegScale)
-  constants `C_ρ, e₁, C₁`, fixed first), `C14PreCirc` (`γ`), `C14PreCollar` (`βc, γc`),
-  `C14PreExcl` (`β₂`, the version callable before `Δ`), `C14PreScale` (`Δ`, the root budget
-  `Δ > 504000 (4000/γc)²` reserved), `C14PreEdge` (`σc ε μ τ s b' s'`, with C14-KC's `σc ≤ 10⁻¹⁰`,
-  `τ ≤ 10⁻³⁰`), `C14PreLip` (`Λ`, each (RegScale) budget separately), `C14PreVol` (`w`),
-  `C14PreSplit` (`b`), `C14PreSlim` (`σs, vs`), `C14PreBeta` (`ζ` BEFORE `β₁`, `β 3 = ϑ₃`),
-  `C14PreZero` (`cap`, then `εr < cap`) and `C14PreFinal` (`T, e`), each extending the previous one
-  and recording the producer's guarantees so far.
-* `C14StagedRequests`, `C14StagedRequests.Meets`, `C14StagedRequests.inf` (common minima / maxima
-  over all rows), `c14Lmax` (`1 + max(1, max(400V, L_requested))`, strictly above `400V`).
-* `c14_stage_*_FAM2b`: one lemma per producer binder group, with an abstract continuation.
-* `exists_c14_staged_assignment`: ONE admissible prefix meeting every staged request; for every
-  standing sequence, with the joint zero output `V` and `Lmax := c14Lmax Rq P V` (the only request
-  seeing `V`), every late member carries `LocalChartPacketsC14` with exactly these parameters.
-  No back-dependency: `cap` sees `C14PreBeta`, `Λ` sees `C14PreEdge`; only `Lmax` sees `V`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -37,7 +10,7 @@ open DifferentialGeometry.Topology.Ehresmann
 open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
-open GC.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
+open DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Topology
@@ -56,25 +29,13 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-! ### The admissible prefixes -/
-
-/-- **Stage 0: the external tolerances**, fixed before every chapter-13 parameter: the Gram
-tolerance `γ_T` (TCP01), the row tolerances `θ_s` (SGP03), `θ_e` (EGP04), `θ_2` (TCP03), and the
-(RegScale) constants `C_ρ`, `e₁`, `C₁` of GAF01 / PR10. -/
 structure C14Tol where
-  /-- TCP01's external Gram tolerance. -/
   γT : ℝ
-  /-- SGP03's tolerance. -/
   θs : ℝ
-  /-- EGP04's tolerance. -/
   θe : ℝ
-  /-- TCP03's tolerance. -/
   θ2 : ℝ
-  /-- (RegScale) `C_ρ`. -/
   Cρ : ℝ
-  /-- (RegScale) `e₁`. -/
   e₁ : ℝ
-  /-- (RegScale) `C₁`. -/
   C₁ : ℝ
   γT_pos : 0 < γT
   γT_le : γT ≤ 1
@@ -88,8 +49,6 @@ structure C14Tol where
   e₁_pos : 0 < e₁
   C₁_pos : 0 < C₁
 
-/-- **Stage 1** (`γ`, after the producer's `a₂`; the producer's `β₀` after it). The Gram budget
-`γ ≤ γ_T/20` is built in. -/
 structure C14PreCirc extends C14Tol where
   a₂ : ℝ
   γ : ℝ
@@ -101,7 +60,6 @@ structure C14PreCirc extends C14Tol where
   β₀_pos : 0 < β₀
   β₀_le : β₀ ≤ a₂
 
-/-- **Stage 2** (`βc, γc`; the producer's `σ₀, Δ₀` after them). -/
 structure C14PreCollar extends C14PreCirc where
   βc : ℝ
   γc : ℝ
@@ -114,8 +72,6 @@ structure C14PreCollar extends C14PreCirc where
   σ₀_pos : 0 < σ₀
   Δ₀_pos : 0 < Δ₀
 
-/-- **Stage 3** (`β₂`, the version callable before `Δ`): `β₂ ≤ 10⁻⁷` (`tcp01_gram`, R20) and
-`β₂ ≤ γ_T/20` (Gram) are built in. -/
 structure C14PreExcl extends C14PreCollar where
   β₂ : ℝ
   β₂_pos : 0 < β₂
@@ -124,8 +80,6 @@ structure C14PreExcl extends C14PreCollar where
   β₂_le7 : β₂ ≤ 1 / 10000000
   β₂_le_γT : β₂ ≤ γT / 20
 
-/-- **Stage 4** (`Δ`; the producer's `τ₀, bc₀` after it). The root budget is reserved here:
-`Δ > 504000 (4000/γc)²`. -/
 structure C14PreScale extends C14PreExcl where
   Δ : ℝ
   τ₀ : ℝ
@@ -137,10 +91,6 @@ structure C14PreScale extends C14PreExcl where
   τ₀_pos : 0 < τ₀
   bc₀_pos : 0 < bc₀
 
-/-- **Stage 5** (`σc ε μ τ`, then `s b' s'`; the producer's `a₀, b₁`; the free `σ`): the
-producer's conditions, C14-KC's supplier conditions `σc ≤ 10⁻¹⁰`, `τ ≤ 10⁻³⁰`, the root budget
-`ε < γc/8000`, `τ < (γc/4000)²/3780`, `τ < (ε²/2800)²`, and PBR / R20's `μ, τ < 10⁻⁸`,
-`4τΔ < β₂`, `b', s' < 10⁻⁸`, `s < 10⁻⁶`. -/
 structure C14PreEdge extends C14PreScale where
   σc : ℝ
   ε : ℝ
@@ -190,9 +140,6 @@ structure C14PreEdge extends C14PreScale where
   s'_lt8 : s' < 1 / 10 ^ 8
   s_lt6 : s < 1 / 10 ^ 6
 
-/-- **Stage 6** (`Λ`; the producer's `w₀` after it): the producer's six conditions, the root
-budget `Λ < γc/(1200000Δ)` and each (RegScale) budget separately: `LΛ < 10⁻⁵` (`L = 10⁶Δ`),
-`100ΔΛ < 10⁻⁸`, `C_ρΔΛ < 10⁻⁶`, `ΔΛ < e₁/(1000C₁)`, `2·10⁸ΔΛ < 1`. -/
 structure C14PreLip extends C14PreEdge where
   Λ : ℝ
   w₀ : ℝ
@@ -211,7 +158,6 @@ structure C14PreLip extends C14PreEdge where
   ΔΛ_lt_one : 200000000 * Δ * Λ < 1
   w₀_pos : 0 < w₀
 
-/-- **Stage 7** (`w`; the producer's `bd₀` after it). -/
 structure C14PreVol extends C14PreLip where
   w : ℝ
   bd₀ : ℝ
@@ -220,7 +166,6 @@ structure C14PreVol extends C14PreLip where
   w_lt_pi : w < 4 * Real.pi / 3
   bd₀_pos : 0 < bd₀
 
-/-- **Stage 8** (`b`, with R20's `b < 10⁻⁶`). -/
 structure C14PreSplit extends C14PreVol where
   b : ℝ
   b_pos : 0 < b
@@ -231,7 +176,6 @@ structure C14PreSplit extends C14PreVol where
   b_lt_bd₀ : b < bd₀
   b_lt6 : b < 1 / 10 ^ 6
 
-/-- **Stage 9** (`σs, vs`; the producer's `b₀` after them). -/
 structure C14PreSlim extends C14PreSplit where
   σs : ℝ
   vs : ℝ
@@ -241,8 +185,6 @@ structure C14PreSlim extends C14PreSplit where
   vs_pos : 0 < vs
   b₀_pos : 0 < b₀
 
-/-- **Stage 10** (`ζ` BEFORE `β₁`: the producer needs `β₁ < ζ`, so `ζ` is fixed first; then `β`
-with `β 2 = β₂`, `β 3 = ϑ₃` (equality, the threshold of `threeSplittingExclusionThreshold`)). -/
 structure C14PreBeta extends C14PreSlim where
   ζ : ℝ
   β : ℕ → ℝ
@@ -254,7 +196,6 @@ structure C14PreBeta extends C14PreSlim where
   β_three : β 3 = threeSplittingExclusionThreshold.{0, 0}
   β₁_lt_ζ : β 1 < ζ
 
-/-- **Stage 11** (`cap`; the producer's `εr < cap`, `δ'`, `Λz` after it). -/
 structure C14PreZero extends C14PreBeta where
   cap : ℝ
   εr : ℝ
@@ -268,7 +209,6 @@ structure C14PreZero extends C14PreBeta where
   δ'_pos : 0 < δ'
   Λz_pos : 0 < Λz
 
-/-- **Stage 12** (`T, e`): `20Λz ≤ T`, `1600 · 10⁶Δ ≤ T`, `e < 1/40`, ZSP's `e < 10⁻³`. -/
 structure C14PreFinal extends C14PreZero where
   T : ℝ
   e : ℝ
@@ -279,12 +219,6 @@ structure C14PreFinal extends C14PreZero where
   e_lt : e < 1 / 40
   e_lt3 : e < 1 / 1000
 
-/-! ### The staged requests -/
-
-/-- **The staged requests contract** (review 50, A1–A3): stage `n`'s request is a function of
-the admissible prefix BEFORE stage `n` (parameters, producer outputs and their facts so far);
-upper requests are positive, `Δ`, `T` and `Lmax` are lower requests. `Lmax` alone sees the joint
-zero output `V`. -/
 structure C14StagedRequests where
   γ : C14Tol → ℝ
   γc : C14PreCirc → ℝ
@@ -330,7 +264,6 @@ structure C14StagedRequests where
   cap_pos : ∀ p, 0 < cap p
   e_pos : ∀ p, 0 < e p
 
-/-- `P` meets every request of `Rq`, each at the prefix before its stage. -/
 structure C14StagedRequests.Meets (Rq : C14StagedRequests) (P : C14PreFinal) : Prop where
   γ_le : P.γ ≤ Rq.γ P.toC14Tol
   γc_le : P.γc ≤ Rq.γc P.toC14PreCirc
@@ -355,7 +288,6 @@ structure C14StagedRequests.Meets (Rq : C14StagedRequests) (P : C14PreFinal) : P
   T_ge : Rq.T P.toC14PreZero ≤ P.T
   e_le : P.e ≤ Rq.e P.toC14PreZero
 
-/-- The trivial requests (every upper request `1`, every lower request `0`). -/
 def C14StagedRequests.trivial : C14StagedRequests where
   γ _ := 1
   γc _ := 1
@@ -401,8 +333,6 @@ def C14StagedRequests.trivial : C14StagedRequests where
   cap_pos _ := one_pos
   e_pos _ := one_pos
 
-/-- **The common requests of two request records**: the minimum of every upper request and the
-maximum of every lower request (`σs, vs, ζ, cap, …` as common minima over all rows, A3). -/
 def C14StagedRequests.inf (R₁ R₂ : C14StagedRequests) : C14StagedRequests where
   γ p := min (R₁.γ p) (R₂.γ p)
   γc p := min (R₁.γc p) (R₂.γc p)
@@ -448,7 +378,6 @@ def C14StagedRequests.inf (R₁ R₂ : C14StagedRequests) : C14StagedRequests wh
   cap_pos p := lt_min (R₁.cap_pos p) (R₂.cap_pos p)
   e_pos p := lt_min (R₁.e_pos p) (R₂.e_pos p)
 
-/-- Meeting the common requests meets the first record. -/
 theorem C14StagedRequests.Meets.inf_left {R₁ R₂ : C14StagedRequests} {P : C14PreFinal}
     (h : (R₁.inf R₂).Meets P) : R₁.Meets P where
   γ_le := h.γ_le.trans (min_le_left _ _)
@@ -474,7 +403,6 @@ theorem C14StagedRequests.Meets.inf_left {R₁ R₂ : C14StagedRequests} {P : C1
   T_ge := (le_max_left _ _).trans h.T_ge
   e_le := h.e_le.trans (min_le_left _ _)
 
-/-- Meeting the common requests meets the second record. -/
 theorem C14StagedRequests.Meets.inf_right {R₁ R₂ : C14StagedRequests} {P : C14PreFinal}
     (h : (R₁.inf R₂).Meets P) : R₂.Meets P where
   γ_le := h.γ_le.trans (min_le_right _ _)
@@ -500,49 +428,39 @@ theorem C14StagedRequests.Meets.inf_right {R₁ R₂ : C14StagedRequests} {P : C
   T_ge := (le_max_right _ _).trans h.T_ge
   e_le := h.e_le.trans (min_le_right _ _)
 
-/-- The `Lmax` request of the common record dominates the first one. -/
 theorem C14StagedRequests.inf_Lmax_left (R₁ R₂ : C14StagedRequests) (P : C14PreFinal) (V : ℝ) :
     R₁.Lmax P V ≤ (R₁.inf R₂).Lmax P V :=
   le_max_left _ _
 
-/-- The `Lmax` request of the common record dominates the second one. -/
 theorem C14StagedRequests.inf_Lmax_right (R₁ R₂ : C14StagedRequests) (P : C14PreFinal) (V : ℝ) :
     R₂.Lmax P V ≤ (R₁.inf R₂).Lmax P V :=
   le_max_right _ _
 
-/-- **The final `Lmax`** (A3, PBR01 PR24): `1 + max(1, max(400V, L_requested))`. -/
 def c14Lmax (Rq : C14StagedRequests) (P : C14PreFinal) (V : ℝ) : ℝ :=
   1 + max 1 (max (400 * V) (Rq.Lmax P V))
 
-/-- `Lmax > 400V` strictly. -/
 theorem c14Lmax_gt (Rq : C14StagedRequests) (P : C14PreFinal) (V : ℝ) :
     400 * V < c14Lmax Rq P V := by
   unfold c14Lmax
   have := (le_max_left (400 * V) (Rq.Lmax P V)).trans (le_max_right 1 _)
   linarith
 
-/-- `Lmax` dominates the requested `Lmax`. -/
 theorem c14Lmax_ge (Rq : C14StagedRequests) (P : C14PreFinal) (V : ℝ) :
     Rq.Lmax P V ≤ c14Lmax Rq P V := by
   unfold c14Lmax
   have := (le_max_right (400 * V) (Rq.Lmax P V)).trans (le_max_right 1 _)
   linarith
 
-/-- `Lmax > 1`. -/
 theorem c14Lmax_gt_one (Rq : C14StagedRequests) (P : C14PreFinal) (V : ℝ) :
     1 < c14Lmax Rq P V := by
   unfold c14Lmax
   have := le_max_left 1 (max (400 * V) (Rq.Lmax P V))
   linarith
 
-/-- `Lmax > 0`. -/
 theorem c14Lmax_pos (Rq : C14StagedRequests) (P : C14PreFinal) (V : ℝ) :
     0 < c14Lmax Rq P V :=
   one_pos.trans (c14Lmax_gt_one Rq P V)
 
-/-! ### Stage lemmas (one producer binder group each, abstract continuation `Q`) -/
-
-/-- **Stage 1**: `γ ≤ r` with `γ < 1/10`, `γ ≤ γ_T/20`, then the producer's `β₀`. -/
 theorem c14_stage_circ_FAM2b (t : C14Tol) {a₂ r : ℝ} (ha₂ : 0 < a₂) (hr : 0 < r)
     {Q : ℝ → ℝ → Prop}
     (h : ∀ γ : ℝ, 0 < γ → γ < 1 / 10 → ∃ β₀ : ℝ, 0 < β₀ ∧ β₀ ≤ a₂ ∧ Q γ β₀) :
@@ -564,8 +482,6 @@ theorem c14_stage_circ_FAM2b (t : C14Tol) {a₂ r : ℝ} (ha₂ : 0 < a₂) (hr 
     β₀_pos := hβ₀
     β₀_le := hβ₀a }, rfl, rfl, min_le_left _ _, hQ⟩
 
-/-- **Stage 2**: `γc ≤ r₂` with `γc < 1/100`, then `βc ≤ r₁` with `βc < γc/1000`; the producer's
-`σ₀, Δ₀`. -/
 theorem c14_stage_collar_FAM2b (p : C14PreCirc) {r₁ r₂ : ℝ} (hr₁ : 0 < r₁) (hr₂ : 0 < r₂)
     {Q : ℝ → ℝ → ℝ → ℝ → Prop}
     (h : ∀ βc γc : ℝ, 0 < βc → βc < γc / 1000 → 0 < γc → γc < 1 / 100 →
@@ -591,8 +507,6 @@ theorem c14_stage_collar_FAM2b (p : C14PreCirc) {r₁ r₂ : ℝ} (hr₁ : 0 < r
     σ₀_pos := hσ₀
     Δ₀_pos := hΔ₀ }, rfl, min_le_left _ _, min_le_left _ _, hQ⟩
 
-/-- **Stage 3**: `β₂ ≤ r` with `β₂ ≤ β₀`, `β₂ ≤ 10⁻⁷`, `β₂ ≤ γ_T/20` (the producer's binder group
-`β₂ Δ` is split legally: nothing is produced between them). -/
 theorem c14_stage_excl_FAM2b (p : C14PreCollar) {r : ℝ} (hr : 0 < r) {Q : ℝ → ℝ → Prop}
     (h : ∀ β₂ Δ : ℝ, 0 < β₂ → β₂ ≤ p.β₀ → β₂ < 1 / 100 → 100 / β₂ < Δ → p.Δ₀ ≤ Δ → Q β₂ Δ) :
     ∃ q : C14PreExcl, q.toC14PreCollar = p ∧ q.β₂ ≤ r ∧
@@ -615,8 +529,6 @@ theorem c14_stage_excl_FAM2b (p : C14PreCollar) {r : ℝ} (hr : 0 < r) {Q : ℝ 
     rfl, (min_le_right _ _).trans (min_le_left _ _), fun Δ hΔ hΔ₀ => ?_⟩
   exact h _ Δ hβ (min_le_left _ _) hβ1 hΔ hΔ₀
 
-/-- **Stage 4**: `r ≤ Δ` with `100/β₂ < Δ`, `Δ₀ ≤ Δ`, `10⁶ < Δ` and the root budget
-`504000 (4000/γc)² < Δ` reserved; the producer's `τ₀, bc₀`. -/
 theorem c14_stage_scale_FAM2b (p : C14PreExcl) (r : ℝ) {Q : ℝ → ℝ → ℝ → Prop}
     (h : ∀ Δ : ℝ, 100 / p.β₂ < Δ → p.Δ₀ ≤ Δ →
       ∃ τ₀ : ℝ, 0 < τ₀ ∧ ∃ bc₀ : ℝ, 0 < bc₀ ∧ Q Δ τ₀ bc₀) :
@@ -646,7 +558,6 @@ theorem c14_stage_scale_FAM2b (p : C14PreExcl) (r : ℝ) {Q : ℝ → ℝ → �
     τ₀_pos := hτ₀
     bc₀_pos := hbc₀ }, rfl, h3, hQ⟩
 
-/-- `140√τ < ε²/20` once `0 ≤ τ < (ε²/2800)²`. -/
 theorem c14_tau_sqrt_FAM2b {ε τ : ℝ} (hε : 0 < ε) (hτ0 : 0 ≤ τ) (hτ : τ < (ε ^ 2 / 2800) ^ 2) :
     140 * Real.sqrt τ < ε ^ 2 / 20 := by
   have h : Real.sqrt τ < ε ^ 2 / 2800 := by
@@ -655,18 +566,13 @@ theorem c14_tau_sqrt_FAM2b {ε τ : ℝ} (hε : 0 < ε) (hτ0 : 0 ≤ τ) (hτ :
     exact Real.sqrt_lt_sqrt hτ0 hτ
   linarith
 
-/-- `τ ≤ β₂/(8Δ)` with `0 < β₂, Δ` and `0 ≤ τ` gives `4τΔ < β₂`. -/
 theorem c14_tau_delta_FAM2b {τ Δ β₂ : ℝ} (hΔ : 0 < Δ) (hβ₂ : 0 < β₂)
     (hτ : τ ≤ β₂ / (8 * Δ)) : 4 * τ * Δ < β₂ := by
   have h := (le_div_iff₀ (by positivity)).mp hτ
   nlinarith only [h, hβ₂]
 
-/-- `x ≤ c / 2` with `0 < c` gives `x < c`. -/
 theorem c14_half_FAM2b {x c : ℝ} (hc : 0 < c) (h : x ≤ c / 2) : x < c := by linarith
 
-/-- **Stage 5**: `σc ε μ τ` (below their requests, with C14-KC's `σc ≤ 10⁻¹⁰`, `τ ≤ 10⁻³⁰`, the
-root budget and PBR's bounds), then `s b' s'` (one stage for the requests: nothing is produced
-between `τ` and `s`); the producer's `a₀, b₁`; then the free `σ = min(a₂, ϑ₃, a₀)`. -/
 theorem c14_stage_edge_FAM2b (p : C14PreScale) {rσc rε rμ rτ rs rb' rs' : ℝ} (hrσc : 0 < rσc)
     (hrε : 0 < rε) (hrμ : 0 < rμ) (hrτ : 0 < rτ) (hrs : 0 < rs) (hrb' : 0 < rb') (hrs' : 0 < rs')
     {Q : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → Prop}
@@ -686,14 +592,12 @@ theorem c14_stage_edge_FAM2b (p : C14PreScale) {rσc rε rμ rτ rs rb' rs' : �
   have hβ₂ := p.β₂_pos
   have hΔ : 0 < p.Δ := (by norm_num : (0 : ℝ) < 1000000).trans p.Δ_gt6
   have hthr := threeSplittingExclusionThreshold_pos.{0, 0}
-  -- σc
   let σc : ℝ := min (min p.σ₀ rσc) (1 / 10 ^ 10)
   have hσc : 0 < σc := lt_min (lt_min hσ₀ hrσc) (by norm_num)
   have hσcσ₀ : σc ≤ p.σ₀ := by exact (min_le_left _ _).trans (min_le_left _ _)
   have hσcR : σc ≤ rσc := by exact (min_le_left _ _).trans (min_le_right _ _)
   have hσc10 : σc ≤ 1 / 10 ^ 10 := by exact min_le_right _ _
   have hσc1 : σc < 1 := hσc10.trans_lt (by norm_num)
-  -- ε
   let ε : ℝ := min rε (min (1 / 10 ^ 8) (p.γc / 16000))
   have hε : 0 < ε := lt_min hrε (lt_min (by norm_num) (div_pos hγc (by norm_num)))
   have hεR : ε ≤ rε := by exact min_le_left _ _
@@ -702,7 +606,6 @@ theorem c14_stage_edge_FAM2b (p : C14PreScale) {rσc rε rμ rτ rs rb' rs' : �
     have : ε ≤ p.γc / 16000 := by exact (min_le_right _ _).trans (min_le_right _ _)
     linarith only [this, hγc]
   have hε1 : ε < 1 / 100 := hε8.trans_lt (by norm_num)
-  -- μ
   let μ : ℝ := min rμ (1 / (2 * 10 ^ 8))
   have hμ : 0 < μ := lt_min hrμ (by norm_num)
   have hμR : μ ≤ rμ := by exact min_le_left _ _
@@ -710,7 +613,6 @@ theorem c14_stage_edge_FAM2b (p : C14PreScale) {rσc rε rμ rτ rs rb' rs' : �
   have hμ8 : μ ≤ 1 / 10 ^ 8 := hμh.trans (by norm_num)
   have hμ8' : μ < 1 / 10 ^ 8 := hμh.trans_lt (by norm_num)
   have hμ6 : μ ≤ 1 / 1000000 := hμh.trans (by norm_num)
-  -- τ
   let τ : ℝ := min p.τ₀ (min rτ (min (1 / 10 ^ 30)
     (min ((p.γc / 4000) ^ 2 / 7560) (min ((ε ^ 2 / 2800) ^ 2 / 2) (p.β₂ / (8 * p.Δ))))))
   have hτ : 0 < τ :=
@@ -740,7 +642,6 @@ theorem c14_stage_edge_FAM2b (p : C14PreScale) {rσc rε rμ rτ rs rb' rs' : �
     exact (min_le_right _ _).trans ((min_le_right _ _).trans ((min_le_right _ _).trans
       ((min_le_right _ _).trans (min_le_right _ _))))
   have hθ := c14_tau_sqrt_FAM2b hε hτ.le hτε
-  -- b', s'
   let b' : ℝ := min rb' (min (1 / (2 * (1000000 * p.Δ)))
     (min (τ * p.Δ / (2 * 1000000000)) (1 / (2 * 10 ^ 8))))
   have hb' : 0 < b' :=
@@ -771,7 +672,6 @@ theorem c14_stage_edge_FAM2b (p : C14PreScale) {rσc rε rμ rτ rs rb' rs' : �
   have hs'8 : s' < 1 / 10 ^ 8 := by
     refine c14_half_lt_FAM one_pos (by norm_num) ?_
     exact (min_le_right _ _).trans ((min_le_right _ _).trans (min_le_right _ _))
-  -- s
   let s : ℝ := min rs (min (min b' s' / (2 * 100000)) (1 / (2 * 10 ^ 6)))
   have hs : 0 < s :=
     lt_min hrs (lt_min (div_pos (lt_min hb' hs') (by norm_num)) (by norm_num))
@@ -845,9 +745,6 @@ theorem c14_stage_edge_FAM2b (p : C14PreScale) {rσc rε rμ rτ rs rb' rs' : �
     hQ _ hσ ((min_le_left _ _).trans (min_le_left _ _))
       ((min_le_left _ _).trans (min_le_right _ _)) (min_le_right _ _)⟩
 
-/-- **The root budget from its reserved parts** (review 50, A2): `ε < γc/8000`,
-`Δ > 504000 (4000/γc)²`, `Λ < γc/(1200000Δ)`, `τ < (γc/4000)²/3780` give
-`2ε + 300ΔΛ + √(504000/Δ + 3780τ) < γc/1000`. -/
 theorem c14_staged_budget_FAM2b {γc ε Δ Λ τ : ℝ} (hγc : 0 < γc) (hε : ε < γc / 8000)
     (hΔ : 504000 * (4000 / γc) ^ 2 < Δ) (hΛ : Λ < γc / (1200000 * Δ)) (hτ0 : 0 ≤ τ)
     (hτ : τ < (γc / 4000) ^ 2 / 3780) :
@@ -868,8 +765,6 @@ theorem c14_staged_budget_FAM2b {γc ε Δ Λ τ : ℝ} (hγc : 0 < γc) (hε : 
     nlinarith only [hdiv]
   nlinarith only [hε, h4, h3, hγc]
 
-/-- **Stage 6**: `Λ ≤ r` with the producer's six conditions, the root budget part
-`Λ < γc/(1200000Δ)` and each (RegScale) budget; the producer's `w₀`. -/
 theorem c14_stage_lip_FAM2b (p : C14PreEdge) {r : ℝ} (hr : 0 < r) {Q : ℝ → ℝ → Prop}
     (h : ∀ Λ : ℝ, 0 < Λ → p.Δ * Λ * 2000000 ≤ 1 / 100 → Λ < 1 / (1000000 * p.Δ) →
         100 * p.Δ * Λ ≤ 1 / 1000000 →
@@ -943,7 +838,6 @@ theorem c14_stage_lip_FAM2b (p : C14PreEdge) {r : ℝ} (hr : 0 < r) {Q : ℝ →
     ΔΛ_lt_one := hone
     w₀_pos := hw₀ }, rfl, hΛR, hQ⟩
 
-/-- **Stage 7**: `w ≤ r` with `w < w₀`, `w < 4π/3`; the producer's `bd₀`. -/
 theorem c14_stage_vol_FAM2b (p : C14PreLip) {r : ℝ} (hr : 0 < r) {Q : ℝ → ℝ → Prop}
     (h : ∀ w : ℝ, 0 < w → w < p.w₀ → w < 4 * Real.pi / 3 → ∃ bd₀ : ℝ, 0 < bd₀ ∧ Q w bd₀) :
     ∃ q : C14PreVol, q.toC14PreLip = p ∧ q.w ≤ r ∧ Q q.w q.bd₀ := by
@@ -963,7 +857,6 @@ theorem c14_stage_vol_FAM2b (p : C14PreLip) {r : ℝ} (hr : 0 < r) {Q : ℝ → 
     w_lt_pi := hwπ
     bd₀_pos := hbd₀ }, rfl, min_le_left _ _, hQ⟩
 
-/-- **Stage 8**: `b ≤ r` with the producer's conditions and R20's `b < 10⁻⁶`. -/
 theorem c14_stage_split_FAM2b (p : C14PreVol) {r : ℝ} (hr : 0 < r) {Q : ℝ → Prop}
     (h : ∀ b : ℝ, 0 < b → b < p.s / 100000 → b < p.bc₀ → b < p.b₁ → 100 * p.Δ < b⁻¹ →
       b < p.bd₀ → Q b) :
@@ -1015,7 +908,6 @@ theorem c14_stage_split_FAM2b (p : C14PreVol) {r : ℝ} (hr : 0 < r) {Q : ℝ �
     b_lt_bd₀ := hbbd
     b_lt6 := hb6 }, rfl, hbR, h b hb hbs hbc hbb₁ hinv hbbd⟩
 
-/-- **Stage 9**: `σs ≤ r₁` with `σs ≤ 1/100`, `vs ≤ r₂`; the producer's `b₀`. -/
 theorem c14_stage_slim_FAM2b (p : C14PreSplit) {r₁ r₂ : ℝ} (hr₁ : 0 < r₁) (hr₂ : 0 < r₂)
     {Q : ℝ → ℝ → ℝ → Prop}
     (h : ∀ σs vs : ℝ, 0 < σs → σs ≤ 1 / 100 → 0 < vs → ∃ b₀ : ℝ, 0 < b₀ ∧ Q σs vs b₀) :
@@ -1032,8 +924,6 @@ theorem c14_stage_slim_FAM2b (p : C14PreSplit) {r₁ r₂ : ℝ} (hr₁ : 0 < r�
     vs_pos := hr₂
     b₀_pos := hb₀ }, rfl, min_le_left _ _, le_rfl, hQ⟩
 
-/-- **Stage 10**: `ζ ≤ r_ζ` is fixed BEFORE `β₁ ≤ r_β` (the producer needs `β₁ < ζ`); then
-`β = (β₁, β₂, ϑ₃)` with `β 3 = ϑ₃`. The producer's binder group `ζ cap` is split legally. -/
 theorem c14_stage_beta_FAM2b (p : C14PreSlim) {rζ rβ : ℝ} (hrζ : 0 < rζ) (hrβ : 0 < rβ)
     {Q : (ℕ → ℝ) → ℝ → ℝ → Prop}
     (h : ∀ β : ℕ → ℝ, β 2 = p.β₂ → 0 < β 1 → β 1 < p.b₀ → β 1 < 1 →
@@ -1075,8 +965,6 @@ theorem c14_stage_beta_FAM2b (p : C14PreSlim) {rζ rβ : ℝ} (hrζ : 0 < rζ) (
     β_three := hβ3
     β₁_lt_ζ := h3 }, rfl, hζR, h5, fun cap hcap => hQ ζ cap h3 hζ1 hcap⟩
 
-/-- **Stage 11**: `cap ≤ r` with `cap ≤ 1/100` (ZSP's `ε₀`); the producer's `εr < cap`, `δ'`,
-`Λz`. -/
 theorem c14_stage_zero_FAM2b (p : C14PreBeta) {r : ℝ} (hr : 0 < r) {Q : ℝ → ℝ → ℝ → Prop}
     (h : ∀ cap : ℝ, 0 < cap → ∃ εr δ' Λ' : ℝ, 0 < εr ∧ εr < 1 / 4 ∧ εr < cap ∧ 0 < δ' ∧
       0 < Λ' ∧ Q εr δ' Λ') :
@@ -1097,7 +985,6 @@ theorem c14_stage_zero_FAM2b (p : C14PreBeta) {r : ℝ} (hr : 0 < r) {Q : ℝ �
     δ'_pos := hδ'
     Λz_pos := hΛz }, rfl, min_le_left _ _, hQ⟩
 
-/-- **Stage 12**: `T ≥ r_T` with `20Λz ≤ T`, `1600 · 10⁶Δ ≤ T`; `e ≤ r_e` with `e < 1/1000`. -/
 theorem c14_stage_final_FAM2b (p : C14PreZero) (rT : ℝ) {re : ℝ} (hre : 0 < re)
     {Q : ℝ → ℝ → Prop}
     (h : ∀ T : ℝ, 0 < T → 20 * p.Λz ≤ T → ∀ e : ℝ, 0 < e → e < 1 / 40 → Q T e) :
@@ -1122,8 +1009,6 @@ theorem c14_stage_final_FAM2b (p : C14PreZero) (rT : ℝ) {re : ℝ} (hre : 0 < 
     e_lt := he1
     e_lt3 := he3 }, rfl, hTR, min_le_left _ _, h T hT hTΛ _ he he1⟩
 
-/-- CGP01's numerical hypotheses (review 50, verdict 8) at every admissible prefix: `0 ≤ Λ`,
-`0 < Δ`, `μ, τ ≤ 1/100`, `100ΔΛ ≤ 1/100`, `e ≤ 1/8`. -/
 theorem C14PreFinal.cgp01_numerics_FAM2b (P : C14PreFinal) :
     0 ≤ P.Λ ∧ 0 < P.Δ ∧ P.μ ≤ 1 / 100 ∧ P.τ ≤ 1 / 100 ∧ 100 * P.Δ * P.Λ ≤ 1 / 100 ∧
       P.e ≤ 1 / 8 := by
@@ -1131,22 +1016,11 @@ theorem C14PreFinal.cgp01_numerics_FAM2b (P : C14PreFinal) :
     P.τ_le30.trans (by norm_num), P.Λ_c3.trans (by norm_num), ?_⟩
   linarith [P.e_lt]
 
-/-- The Gram certificate's numerical side (review 50, verdict 6) at every admissible prefix:
-`0 < γ_T ≤ 1`, `γ ≤ γ_T/20`, `β 2 ≤ min(10⁻⁷, γ_T/20)`. -/
 theorem C14PreFinal.gram_numerics_FAM2b (P : C14PreFinal) :
     0 < P.γT ∧ P.γT ≤ 1 ∧ P.γ ≤ P.γT / 20 ∧ P.β 2 ≤ 1 / 10000000 ∧ P.β 2 ≤ P.γT / 20 := by
   rw [P.β_two]
   exact ⟨P.γT_pos, P.γT_le, P.γ_le_γT, P.β₂_le7, P.β₂_le_γT⟩
 
-/-! ### The staged assignment -/
-
-/-- **ONE staged admissible assignment** (review 50, A1–A3; lead decision T50-2): for the external
-tolerances `t` and every staged requests record `Rq` there is ONE admissible prefix `P` (every
-parameter of `eventually_nonempty_localChartPacketsC14` together with the producer's threshold
-outputs, each stage below the request evaluated at the prefix BEFORE it) such that, for every
-standing sequence, with the joint zero output `V ≥ T`, `δ < δ'` and
-`Lmax := 1 + max(1, max(400V, Rq.Lmax P V))`, every late member carries the final family
-`LocalChartPacketsC14` with exactly these parameters. -/
 theorem exists_c14_staged_assignment (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ → ℝ)
     (hA : ∀ C v, 0 < C → 0 < v → v < 4 * Real.pi / 3 → 0 < A C v) (t : C14Tol)
     (Rq : C14StagedRequests) :

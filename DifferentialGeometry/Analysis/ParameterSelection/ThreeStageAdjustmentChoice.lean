@@ -4,13 +4,6 @@ import Mathlib.Topology.Order.Basic
 import Mathlib.Topology.Instances.Real.Lemmas
 import Mathlib.Data.Fin.VecNotation
 
-/-! GAF01 (master207B, B:5704): one choice, in the retained order
-`c₃ ; Γ₃, ε₃, S₃, e₃ ; c₂ ; … ; c₁ ; …`, of all numerical adjustment parameters for the three
-stages, with (JA), (JB), `2 e_j < 1/(48 Ω)`, and the hypotheses of the CFS20 budget kernel
-`adjustment_errors_lt_of_threshold` (rank margin `μ = 1/2`) at every stage. The smoothing modulus
-`Ξ_j` of CFS15, the cutoff constant `b_cut`, `κ`, the derivative bound `L₀` and the graph moduli
-`C_j`, `Ω` are data. Index `0, 1, 2` of `Fin 3` is stage `1, 2, 3`. -/
-
 set_option autoImplicit false
 open Filter Topology
 
@@ -63,8 +56,6 @@ theorem exists_stage_adjustment_choice (Ξ : ℝ → ℝ) (hΞpos : ∀ Γ, 0 < 
     by linarith, by linarith, by linarith, by positivity, by linarith, by linarith, by linarith,
     by linarith⟩
 
-/-- GAF01's numerical choice for all three stages, in the retained order, together with the
-CFS20 budget conclusions at every stage for any preceding errors at most `t_j`. -/
 theorem exists_three_stage_adjustment_choice (Ξ : Fin 3 → ℝ → ℝ)
     (hΞpos : ∀ j Γ, 0 < Γ → 0 < Ξ j Γ) (hΞ : ∀ j, Tendsto (Ξ j) (𝓝[>] 0) (𝓝 0))
     {cadj bcut κ L₀ Ω : ℝ} (C : Fin 3 → ℝ) (hcadj : 0 < cadj) (hb : 0 ≤ bcut) (hκ : 0 < κ)
@@ -86,7 +77,6 @@ theorem exists_three_stage_adjustment_choice (Ξ : Fin 3 → ℝ → ℝ)
           let a := (5 / 3 : ℝ) * Ξ j (Γ j) * σ + (1 + Ξ j (Γ j)) * E
           E + a < c j ∧ a * bcut * (L₀ + H) + Ξ j (Γ j) * (L₀ + H) + ν + 2 * H < c j ∧
             Ξ j (Γ j) * (L₀ + H) + H < 1 / 2 := by
-  -- stage three
   set c₃ := min cadj (min (1 / 1000) (1 / 512)) / 2 with hc₃
   have hc₃pos : 0 < c₃ := by positivity
   have hc₃a : c₃ < cadj := by
@@ -103,7 +93,6 @@ theorem exists_three_stage_adjustment_choice (Ξ : Fin 3 → ℝ → ℝ)
   have hα₃ : 0 < α₃ := lt_min (by positivity) (by positivity)
   set t₃ := min (3 * S₃ / 10) (min α₃ 1)
   have ht₃ : 0 < t₃ := lt_min (by linarith [h₃.2.2.2.2.2.1]) (lt_min hα₃ one_pos)
-  -- stage two
   set c₂ := min c₃ (min t₃ (min (4 * κ / 5) (min (1 / 1000) (1 / 512)))) with hc₂
   have hc₂pos : 0 < c₂ := lt_min hc₃pos (lt_min ht₃ (lt_min (by positivity)
     (lt_min (by norm_num) (by norm_num))))
@@ -113,7 +102,6 @@ theorem exists_three_stage_adjustment_choice (Ξ : Fin 3 → ℝ → ℝ)
   have hα₂ : 0 < α₂ := lt_min (by positivity) (by positivity)
   set t₂ := min (3 * S₂ / 10) (min α₂ 1)
   have ht₂ : 0 < t₂ := lt_min (by linarith [h₂.2.2.2.2.2.1]) (lt_min hα₂ one_pos)
-  -- stage one
   set c₁ := min c₂ (min t₂ (min (4 * κ / 5) (min (1 / 1000) (1 / 512)))) with hc₁
   have hc₁pos : 0 < c₁ := lt_min hc₂pos (lt_min ht₂ (lt_min (by positivity)
     (lt_min (by norm_num) (by norm_num))))

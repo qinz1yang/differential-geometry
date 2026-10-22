@@ -1,14 +1,5 @@
 import DifferentialGeometry.Analysis.Elliptic.Euclidean.EigenfunctionComplex_EG
 
-/-!
-# Norm form of the stability hypothesis on a planar domain (S-W-EIG, G4)
-
-`‖L‖² = (L 1)² + (L I)²` for `L : ℂ →L[ℝ] ℝ`, so the stability inequality
-`0 ≤ ∫_Ω (‖dφ‖² + W φ²)` of a conformal-coordinate stability theorem is exactly the hypothesis of
-`exists_positive_first_eigenfunction_complex_EG`; the two integrands are integrable for
-`φ ∈ C_c^∞(Ω)`, so the single integral splits.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -113,7 +104,6 @@ theorem integral_norm_form_EG {Ω U : Set ℂ} (hU : IsOpen U) (hΩU : Ω ⊆ U)
   filter_upwards with z
   exact norm_sq_clm_complex_EG _
 
-/-- Norm form of the stability hypothesis: `0 ≤ ∫_Ω ‖dφ‖² + W φ²` for `φ ∈ C_c^∞(Ω)`. -/
 theorem exists_positive_first_eigenfunction_complex_norm_EG
     {Ω U : Set ℂ} (hΩ : IsOpen Ω) (hΩb : Bornology.IsBounded Ω) (hΩc : IsPreconnected Ω)
     (hne : Ω.Nonempty) (hU : IsOpen U) (hΩU : closure Ω ⊆ U) {ρ W : ℂ → ℝ}

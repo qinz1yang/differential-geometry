@@ -2,13 +2,6 @@ import DifferentialGeometry.Geometry.Exponential.Flat.InvariantLineLattice
 import DifferentialGeometry.Geometry.Exponential.Flat.AffineScrewPeriods
 import Mathlib.GroupTheory.SpecificGroups.Cyclic
 
-/-!
-A nonzero actual lattice vector preserved up to sign gives a normal infinite cyclic
-translation subgroup of the same free affine group. Conjugation sends the constructed
-translation to itself or its inverse. Signed lattice averaging produces this subgroup
-from an ordinary invariant unoriented direction without a supplied normal subgroup.
--/
-
 set_option autoImplicit false
 
 noncomputable section

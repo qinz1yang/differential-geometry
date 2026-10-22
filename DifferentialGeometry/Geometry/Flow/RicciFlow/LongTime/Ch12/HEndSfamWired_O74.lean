@@ -3,28 +3,19 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HoneS83_S129
 
 set_option autoImplicit false
 
-/-! # CH12-O74 G2: `hEndSfam_wired_O74` = the `hEndSfam` binder of `hone_S129` (v2 shape, `∀ wstar`, `a := 1`)
-from `hEnd_wired_O74` (copy of `hEndSfam_wired_S143`, `scratch/o74/gen_wired.py`).
-
-Only change w.r.t. S143: `hthickWF : ∀ wstar > 0, ∀ H, <thickW_shape_O40 body>` (false for large `wstar` as soon as one
-limit exists, and for cusped `H`) is replaced by
-`hthickW'F : ∀ wstar > 0, ∀ H S Φ, IsWThickSequence_S13 S wstar → <thickWB_shape_O74 body at a := 1, window (1 + 1)>`,
-whose extra premises `S, Φ, hW` are supplied by the `hEndSfam` lambda (`hW` is now consumed).  `holdF`, `hNewLimF`,
-`hHG03`, `hHG06` are S143's.  See `[FROZEN] CH12-O74` FINDING O74-F2' for the remaining constant issue. -/
-
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology Set
-open Manifold GC.LongTime DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.RicciFlow.Surgery.Topology Set
+open Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.CheegerGromovCompactness
 open TopologicalSpace Bundle
 open scoped Manifold ContDiff ENNReal
 
 universe u
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 section CX3
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Riemannian
@@ -33,7 +24,7 @@ attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddC
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
 
 theorem hEndSfam_wired_O74 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (hHG03 : ∀ H : FiniteVolumeHyperbolicModel.{u}, Nonempty (HyperbolicTruncation H))
     (hHG06 : ∀ (H : FiniteVolumeHyperbolicModel.{u}) (o : H.Carrier) (η : ℝ), 0 < η →
       ∃ ξ : ℝ, 0 < ξ ∧ ∃ n : ℕ, ξ = 1 / ((n : ℝ) + 1) ∧ η⁻¹ < ξ⁻¹ ∧
@@ -194,4 +185,4 @@ theorem hEndSfam_wired_O74 {P : OrientedThreeStage.{u}} {g : P.Metric}
 
 end CX3
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

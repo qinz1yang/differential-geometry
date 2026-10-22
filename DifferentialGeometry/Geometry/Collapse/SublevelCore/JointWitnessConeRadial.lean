@@ -2,28 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.RadialFunctionAt
 import DifferentialGeometry.Geometry.Collapse.RadialAnnularCutoff
 import DifferentialGeometry.Geometry.Comparison.SectionalLowerBound
 
-/-!
-# LC57, items (1)–(2): one scale, one tail, the cone map and the selected radial function
-
-Master207A, A:23106 (LC57), first two items, for either model branch. The data are LC56's items
-(1), (3), (4) (unbundled): pointed Gromov–Hausdorff convergence `(M_i, p_i) → (N, n)` of the
-Riemannian sources, a supplied LC21 cone package `(C, o)` of `(N, n)` (radial cone data and actual
-Kleiner–Lott maps of `(N, R⁻¹ d, n)` at every large scale), and the separate curvature bounds
-`sec_{g_i} ≥ -H_i⁻²` on `B(p_i, H_i)` with `H_i → ∞`.
-
-The conclusion is the blueprint's quantifier order with the scale chosen ONCE: there is `R₀` such
-that for EVERY fixed `R ≥ R₀` one tail carries, at the metric scale `R⁻² g_i`,
-1. an actual pointed Kleiner–Lott `δ`-map to the SAME `(C, o)` (LC22), and
-2. a selected LC30 function `η_i` (value error `e`, Lipschitz-difference error `ε`, all of LC30's
-   clauses) together with LC31's smooth compactly supported cutoff `Φ ∘ η_i` and its bounds.
-Any further lower threshold on `R` demanded by a model branch (LC43's diameter condition for a
-compact model, LC55's threshold for a noncompact one) is met by choosing `R` above it.
-
-* `exists_radial_cutoff_of_band`: LC31's cutoff from LC30's band clauses (no Riemannian-bundle
-  instance needed, so it applies verbatim at the rescaled metric).
-* `exists_scale_eventually_cone_radial_witnesses`: LC57 (1)–(2).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -33,7 +11,7 @@ open scoped Topology ContDiff Manifold
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Analysis.Calculus
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -43,10 +21,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 
-/-- **LC31 from LC30's band clauses.** A continuous `F` with `|F - d_p| < e`, smooth on an open set
-containing `F⁻¹[1/5, 2]`, whose band lies in the shell `1/10 ≤ d_p ≤ 10` where `‖∇F‖ ≤ 1 + ε`, has
-the LC31 cutoff `Φ ∘ F` (standard profile): smooth, `[0, 1]`-valued, one on `F⁻¹[3/10, 4/5]`,
-topologically supported in `{1/5 - e < d_p < 9/10 + e}`, `‖∇(Φ ∘ F)‖ ≤ L (1 + ε)`. -/
 theorem exists_radial_cutoff_of_band {M : Type*} [MetricSpace M] [ChartedSpace H M]
     [IsManifold I ∞ M] (g : SmoothRiemannianMetric I M) (p : M) {F : M → ℝ} {ε e : ℝ}
     (hε : 0 ≤ ε) (hFc : Continuous F) (hclose : ∀ x, |F x - Metric.infDist x {p}| < e)
@@ -77,11 +51,6 @@ theorem exists_radial_cutoff_of_band {M : Type*} [MetricSpace M] [ChartedSpace H
 
 variable [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
 
-/-- **LC57, items (1)–(2)** (master207A, A:23106), either model branch. From LC56's items (1),
-(3), (4): there is `R₀ > 0` such that for EVERY `R ≥ R₀` one tail has, at the metric scale
-`R⁻² g_i` (the metric rescaling `R⁻¹ d_i`, which realizes it), an actual pointed Kleiner–Lott
-`δ`-map to the same `(C, o)`, and a selected LC30 function `η_i` with all of LC30's clauses (value
-error `e`, Lipschitz-difference error `ε`) and LC31's cutoff `Φ ∘ η_i` with its bounds. -/
 theorem exists_scale_eventually_cone_radial_witnesses
     {M : ℕ → Type*} [mM : ∀ i, MetricSpace (M i)] [∀ i, ChartedSpace H (M i)]
     [∀ i, IsManifold I ∞ (M i)] [∀ i, SigmaCompactSpace (M i)] [∀ i, CompleteSpace (M i)]
@@ -124,14 +93,12 @@ theorem exists_scale_eventually_cone_radial_witnesses
             {x : M i | 1 / 5 - e < dist x (p i) ∧ dist x (p i) < 9 / 10 + e} ∧
           ∀ q, Real.sqrt (gR.inner q (gradFun gR (fun x => annularCutoff cutoffProfile (F x)) q)
             (gradFun gR (fun x => annularCutoff cutoffProfile (F x)) q)) ≤ L * (1 + ε)) := by
-  -- the LC30 cone threshold, halved
   set δ₂ : ℝ := radialSmoothingConeError (ε / 4) / 2 with hδ₂def
   have hrs : 0 < radialSmoothingConeError (ε / 4) := radialSmoothingConeError_pos (by positivity)
   have hrs1 : radialSmoothingConeError (ε / 4) ≤ 1 / 600 := min_le_left _ _
   have hδ₂0 : 0 < δ₂ := by positivity
   have hδ₂1 : δ₂ < 1 := by linarith
   have hδ₂r : δ₂ < radialSmoothingConeError (ε / 4) := by linarith
-  -- the LC22 tolerance attached to a target error `d`
   have hτ (d : ℝ) (hd : 0 < d) (hd1 : d < 1) :
       0 < min (d / 100) (1 / (2 * (2 * (d⁻¹ + d) + 4))) ∧
         min (d / 100) (1 / (2 * (2 * (d⁻¹ + d) + 4))) < 1 :=
@@ -149,7 +116,6 @@ theorem exists_scale_eventually_cone_radial_witnesses
   filter_upwards [h1, h2, hHb.eventually_ge_atTop (400 * R)] with i hi1 hi2 hiH
   refine ⟨hi1.2, ?_⟩
   obtain ⟨φ⟩ := hi2.2
-  -- the curvature buffer at scale `R`: `H_i ≥ 400 R`
   have hsecR : ∀ y ∈ Metric.ball (p i) (400 * R),
       SectionalBoundedBelowAt (g i) y (-((1 / 60) ^ 2 * R⁻¹ ^ 2)) := by
     intro y hy

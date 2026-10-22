@@ -1,7 +1,6 @@
 import Mathlib.Geometry.Manifold.VectorField.LieBracket
 import DifferentialGeometry.Geometry.Connection.ChartFrame.ChartSection
 
-
 noncomputable section
 
 open Bundle Manifold Set Filter
@@ -409,7 +408,6 @@ theorem mfderiv_scalar_along_eq_chart_fderiv
       (tangentSpaceModelContinuousLinearEquiv (I := I) x (X x))
   rw [hφ_id]
   rfl
-
 
 omit [FiniteDimensional ℝ E] in
 theorem mvfderiv_apply_mlieBracket

@@ -5,36 +5,13 @@ import DifferentialGeometry.Geometry.Fibration.ActualStageEdgePlanes
 import DifferentialGeometry.Geometry.Fibration.ActualStageSlimPlanes
 import DifferentialGeometry.Geometry.Fibration.ActualStagePlanesApplications
 
-/-!
-# The producer of `Gaf02ChainE` (review 66, D66-2 order)
-
-Blueprint `master207B.tex`, GAF02 (B:5797); draft 59 §1–§3; dispositions D66-2 / D66-3 / D66-6. On
-ONE packet
-of the final family and ONE numeric choice (`gaf02_chain_choice_full_GAF8`): the enhanced plane
-witnesses `A_j` (lane C14-PLANES' producers), per stage the native CFS15 output whose plane slot IS
-`A_j.plane` and whose radius is `Σ_jρ ∘ A_j.rsel x₀` (`gafStage_output_GAF8`), the chain
-`Gaf02Chain.ofOutputs` fed with `A_j.plane` and `A_j`'s forgetful tests, the rough-graph rows TCP05,
-EGP06, SGP04 at `e_j` and the CHOICE evidence (BASES' `Gaf02RoughData`), assembled into
-`Ĉ : Gaf02ChainE`;
-`C := Ĉ.toChain`. No old chain is enhanced and no second existence choice is spliced in.
-
-* `gaf02_chainE_mk_GAF8` (kernel-form assembler of `Gaf02ChainE` on given planes, outputs and rough
-data).
-* `gaf02_chainE_row_GAF8 Kj` (the producer, ordered quantifiers: GAF01 moduli and CHOICE, the weight
-  constants `c_w`, the first-stage thresholds (merged with TCP05's), THEN `β₂` (register V4's slot,
-  after
-  `σ, η₂`), THEN `Δ ≥ 1200` with the edge / slim thresholds (merged with EGP06's / SGP04's), then
-  every
-  packet with the verbatim hypothesis list and `0 ≤ εr` (D66-6), and every base point `x₀`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -45,7 +22,6 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-/-- The model metrics of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instMetricNC14_GAF8R {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -55,7 +31,6 @@ local instance instMetricNC14_GAF8R {X : Type} [MetricSpace X] [ChartedSpace E3 
       V vs ζ Λz) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instChartedNC14_GAF8R {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -65,7 +40,6 @@ local instance instChartedNC14_GAF8R {X : Type} [MetricSpace X] [ChartedSpace E3
       V vs ζ Λz) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instMetricCC14_GAF8R {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -75,13 +49,6 @@ local instance instMetricCC14_GAF8R {X : Type} [MetricSpace X] [ChartedSpace E3 
       V vs ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- **Assembler of `Gaf02ChainE`** (D66-2): on given enhanced plane witnesses `A_j`, native outputs
-`O_j`
-whose plane slot is `A_j.plane` and radius `Σ_jρ ∘ A_j.rsel x₀`, the packet hypotheses, the numbers
-and the
-rough-graph data, the chain on the enhanced planes with `toChain = Gaf02Chain.ofOutputs …`
-(selections
-`A_j.rsel x₀`, planes `A_j.plane`, tests = `A_j`'s forgetful conclusions, slots `.active O_j`). -/
 theorem gaf02_chainE_mk_GAF8 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -192,22 +159,6 @@ theorem gaf02_chainE_mk_GAF8 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     plane_eq := ⟨rfl, rfl, rfl⟩
     rough := ⟨hT05, hE06, hS04, hos, hone, hrank, hsig, hcw⟩ }, rfl⟩
 
-/-- **GAF02 CORE on the enhanced planes: the producer** (D66-2 order, ordered quantifiers). GAF01's
-shared
-moduli `θ, Ξ` (jet order `Kj`) and its CHOICE `c, Γ, Σ, e` (graph moduli `C_TCP, C_EGP, C_SGP`,
-`c₃ < c_adj`),
-the weight constants `c_w` of the stage outputs; the first-stage thresholds `σ, η₂, γ₀ ≤ 1, ηc, θt`
-(PLANES'
-first producer merged with TCP05's); for every `β₂ ∈ (0, 10⁻⁶)` (after `σ, η₂`) and `Δ ≥ 1200` the
-thresholds
-`η₁` (merged), `L_c, η₀` (edge planes merged with EGP06), `θs, L_c', η₀'` (slim planes merged with
-SGP04);
-then on every packet of the final family with the verbatim hypothesis list (`β 2 = β₂`) and `0 ≤ εr`
-(D66-6), for every base point `x₀`, a chain `Ĉ : Gaf02ChainE` on the SAME choice: enhanced planes
-`A_j`,
-native outputs with plane slot `A_j.plane`, `Ĉ.toChain` assembled from them, rough data from TCP05,
-EGP06,
-SGP04 at `e_j` and the CHOICE evidence. -/
 theorem gaf02_chainE_row_GAF8 (Kj : ℕ) {ν cadj : ℝ} (hν : 0 < ν) (hν1 : ν < 1) (hcadj : 0 < cadj) :
     ∃ (θ : Fin 3 → ℝ) (Ξ : Fin 3 → ℝ → ℝ) (c Γ S eg cw : Fin 3 → ℝ),
       (∀ j, 0 < θ j ∧ 0 < Γ j ∧ Γ j < θ j ∧ 0 < Ξ j (Γ j) ∧

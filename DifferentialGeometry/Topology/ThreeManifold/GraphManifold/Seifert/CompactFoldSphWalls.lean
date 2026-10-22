@@ -1,43 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphPieces
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidCover
 
-/-!
-# Wall neighbourhoods and wall identities of the spherical compact fold
-
-Lane CF-S3w, tier 3, curvature `+1` (design `docs/geometrization/handoffs/
-20261004-design-cf-compact-triangle-fold.md`, §4–§7, review 23 §6.1: reflection-stable wall
-neighbourhoods). Template: `CompactFoldEuclidWalls`. Every declaration carries `sph`.
-
-**Germs.** The apex models `3/2 + rotOne^{p₁}/2`, `-3/2 + rotTwo^{p₂}/2` and the outer germ
-`compactOuterGerm p₃` are equivariant under the two reflections through their vertex
-(`sphApexOne_refl_one`, …, `outerGerm_refl_one_sph`), because `e^{2iθⱼ pⱼ} = 1`.
-
-**Selectors.** The pseudo-distances `ϖ₁ = ‖rotOne‖`, `ϖ₂ = ‖rotTwo‖`, `ϖ₃ = ‖z‖` are invariant
-under the reflections in the walls through their vertex, and the lens coordinate `Im rotTwo` is
-odd under `refl 2` (`norm_rotOne_refl_one_sph`, …, `abs_sphSideTwo_refl_two`).
-
-**On the walls.** The canonical coordinates `Tⱼ = sphCanon` of the two vertices of a wall add up
-to zero there and every pair sum is `≥ 0` on `T` (`sphCanon_add_*_nonneg`), so on wall `i` the
-opposite one dominates: `T₁ ≥ |T₂|` on wall 0, `T₂ ≥ |T₁|` on wall 1, `T₃ ≥ |T₁|` on wall 2, i.e.
-a wall stays outside the canonical disc of the opposite vertex; strictly `T₂ < T₁` on wall 0 and
-`T₁ < T₂` on wall 1 away from `v₃`, which saturates the outer weight (`sphBlendThree < -w`,
-resp. `> w`). The lens coordinate is `sin θ₂ · ϖ₂` on wall 0, at least `sin θ₁ · ϖ₁ / 2` on
-wall 1 and `0` on wall 2; the disc angles take their wall values.
-
-**Neighbourhoods.** `sphReflNbhd i W = W ∩ (refl i)⁻¹ W` is open, `refl i`-stable and contains
-the wall points of `W` whenever `W` is open and inside `reflChart i`.
-
-**The chain.** `sphFoldChain P` is the piecewise map of `CompactFoldSphPieces` for an arbitrary
-parameter record `P : SphFoldParams` (apex germs, outer germ, corners at `v₁`, `v₂`, lens bridge,
-outer corner, in this order); `sphPreFold = sphFoldChain sphPreFoldParams` by definition
-(`sphPreFold_eq_chain`). For an open `G` (the good set outside the core, chosen by the assembly)
-the wall sets `sphWallSet G P i ⊆ G` are cut out by strict inequalities fixing the active branch
-and the saturated weights, and `sphWallNbhd G P i = sphReflNbhd i (sphWallSet G P i)` are open,
-`refl i`-stable, inside `reflChart i` and `G`, and contain `wall i ∩ T ∩ G` minus `v₃`
-(`wall_mem_sphPreFoldNbhd`); on them `sphFoldChain_refl_{zero,one,two}` and `sphPreFold_refl`
-give `preFold ∘ refl i = conj ∘ preFold`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -45,7 +8,7 @@ noncomputable section
 open Complex Filter Set
 open scoped ComplexConjugate ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 theorem canon_of_oplus_sph {t τ τ' : ℝ} (ht : 0 ≤ t) (hτ : 0 ≤ τ)
     (h : τ + τ' = t * (1 - τ * τ')) : (t - τ) / (1 + t * τ) = τ' := by
@@ -124,7 +87,6 @@ theorem norm_rotTwo_refl_two_sph {z : ℂ} (hz : z ∈ σ.reflChart 2) :
 theorem abs_sphSideTwo_refl_two {z : ℂ} (hz : z ∈ σ.reflChart 2) :
     |σ.sphSideTwo (σ.refl 2 z)| = |σ.sphSideTwo z| := by
   rw [sphSideTwo_refl_two hs hz, abs_neg]
-
 
 theorem continuousAt_reflTwoAux_sph {z : ℂ} (h : 1 + σ.vertexTwo * z ≠ 0) :
     ContinuousAt σ.reflTwoAux z := by
@@ -997,4 +959,4 @@ end Spherical
 
 end CompactShape
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

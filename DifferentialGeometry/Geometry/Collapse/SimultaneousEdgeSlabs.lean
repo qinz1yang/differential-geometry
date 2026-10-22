@@ -1,37 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.SimultaneousSlimPackets
 
-/-!
-# The edge half of LPA04/LPA06 on the slim-and-edge tail: the actual slab is regular
-
-Blueprint `master207A.tex`, LFR28 (`thm:collapse-finite-source-edge-packet`, A:27223): the source
-edge slab `{x ∈ B(p, 100Δ) : |f| < b, H ≤ 4Δ}` (`H = F/ρ` near the level `4Δ`) is a trivial bundle
-whose fibre is LFR24's closed disk, with boundary exactly `{H = 4Δ}` (LFR28.1). Its proof needs, on
-the source side, that `f` is a submersion on the slab (LFR28.3) and that `(f, H)` is a submersion
-on the side boundary (LFR28.4); this module supplies these source-side facts for the ACTUAL `f`
-and `F` of LPA04's tail.
-
-* `exists_unit_mvfderiv_gt_of_edge_test`: in the standing convention, a coordinate with LFR19's
-  displayed test estimate (quality `σ`) against a normalized `(1, b)`-splitting has a unit
-  vector `w` with `df(w) > 1 - b - σ` at every point of `B(p, 100Δ)`
-  (`exists_unit_lt_mvfderiv_of_rankOne`).
-* `eventually_simultaneous_local_cover_with_regular_edge_slabs`: the statement of
-  `eventually_simultaneous_local_cover_with_slim_and_edge_packets` (same chain, same tail, same
-  `ρ`, `Js` with slim charts, `Je`, ONE `F`) in which the actual coordinate `f` at every edge centre
-  also carries: smoothness on an open `O ⊇ B̄(p, 100Δ)`; `df(w) > 1 - b - σc` for a unit `w` at
-  every point of `B(p, 100Δ)`; and, at every band point (`|f| ≤ 10Δ`, `Δ/10 ≤ F/ρ ≤ 10Δ`), the
-  pair `(f, F/ρ)` is smooth on `B(x, 300ρ(x)/ρ(p))` and a submersion on `B(x, 100ρ(x)/ρ(p))`
-  (G5's band clause for the actual `f`). The side boundary `{|f| < 4Δ, F/ρ = 4Δ}` of the actual
-  slab lies in the band.
-
-NOT supplied: LFR28.1 itself on the actual slab (trivial bundle, fibre `≃ₘ` closed cell, boundary
-`= {H = 4Δ}`). `edgeModelCylinder_disk_bundle` (F7-LFR28C, abstract LFR28.1 with LFR24's disk
-fibre, I6) needs an actual model-to-source diffeomorphism `j` on `edgeModelCylinder z₀ Δ` with
-`hval`, `hrow`, `hpair`, `henc`, `hprop`, `hQ` (LFR28 steps B3–B5), which waits for the
-noncompact oriented L-CONS merge (B1) and the smooth carrier of the noncompact factor (B2); and,
-since the edge centres are many per index, LFR28.1 is needed in THRESHOLD form (see
-`build-logs/resume/state-F8-LPA3.md`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -42,7 +10,7 @@ open DifferentialGeometry.Topology.Ehresmann
 open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
-open GC.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
+open DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Topology
@@ -61,9 +29,6 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-/-- **(LFR28.3), source half: the actual edge coordinate is a submersion on `B(p, 100Δ)`.** In the
-standing convention, a coordinate `f` with LFR19's displayed test estimate against a normalized
-`(1, b)`-splitting has, at every `x ∈ B(p, 100Δ)`, a unit vector `w` with `df(w) > 1 - b - σ`. -/
 theorem exists_unit_mvfderiv_gt_of_edge_test {Δ σ b : ℝ} (hΔ : 1 ≤ Δ) (hb1 : b < 1)
     (hbΔ : 300 * Δ + 2 < b⁻¹)
     (M : Type u) [m : MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [CompactSpace M]
@@ -110,8 +75,6 @@ theorem exists_unit_mvfderiv_gt_of_edge_test {Δ σ b : ℝ} (hΔ : 1 ≤ Δ) (h
     nlinarith only [hb0, mul_nonneg hb0.le (sub_nonneg.mpr hΔ), sq_nonneg b]
   exact sub_le_sub_right hle σ
 
-/-- **The slim packets and the regular actual edge slabs on ONE tail.** See the module
-docstring. -/
 theorem eventually_simultaneous_local_cover_with_regular_edge_slabs
     (hdim : Module.finrank ℝ E = 3) {σs : ℝ} (hσs : 0 < σs) (hσs1 : σs ≤ 1 / 100) :
     ∃ a₂ : ℝ, 0 < a₂ ∧ ∀ γ : ℝ, 0 < γ → γ < 1 / 10 → ∃ β₀ : ℝ, 0 < β₀ ∧ β₀ ≤ a₂ ∧

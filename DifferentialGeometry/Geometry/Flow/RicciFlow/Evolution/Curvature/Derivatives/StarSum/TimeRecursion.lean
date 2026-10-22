@@ -1,8 +1,9 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.StarSum.ResidualDecomposition
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Evolution.HeatEquation
+
 open DifferentialGeometry.Tensor.RSTensor
 open DifferentialGeometry.Tensor.RicciIdentity
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
@@ -11,7 +12,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Tensor.Coordinates DifferentialGeometry.Integral.Measure
@@ -225,7 +226,6 @@ private theorem traceOrthoEq
   rw [metricTrace0S2TensorInBasis_apply, metricTraceFirstTwo0STensor_apply]
   exact metricTrace0S2InBasis_eq_metricTrace (I := I) g basis (identityInvMetric (Idx := Idx))
     (metricInverseInBasis_identity_of_orthonormal (I := I) g basis horth) T tail
-
 
 def gammaStarCost (k : ℕ) : Real :=
   9 * (12 + 3 * k)
@@ -486,7 +486,6 @@ theorem resStarNext_cost
   unfold resStarNext
   convert ((hTk.nabla).add (hcomm.smul (-1))).add (hgamma.smul (-1)) using 1
   simp only [abs_neg, abs_one, one_mul, rmResidualCost]
-
 
 omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
@@ -831,7 +830,6 @@ theorem resStarSucc
   exact resStarNext_spec (I := I) S k t frame hframe hu horthU
     baseDt chrDt hrm hchr hchrId hswap Tk hTk hIH
 
-
 def resStarCost : ℕ → Real
   | 0 => 108
   | k + 1 => 2 * resStarCost k + commStarCost 3 k + gammaStarCost k
@@ -949,4 +947,4 @@ theorem resStarLFU
       rw [resCost_eq]
       simpa only [Fintype.card_fin] using hT
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

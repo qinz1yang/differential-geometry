@@ -98,7 +98,6 @@ theorem exists_retractionParabolicResidual_christoffel_bound
     (hJ.prod (hV.prod isOpen_univ)) hV hK hKU Subset.rfl hr hP hΓ ha
     (fun q hq => ⟨(hKU hq).1, heV (mem_range_self _), mem_univ _⟩)
 
-
 theorem exists_retractionParabolicResidual_christoffel_bound_on_open_set_of_metricFamilySmoothOn
     (g : ℝ → SmoothRiemannianMetric I M) {O : TopologicalSpace.Opens F}
     (G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, F) O) (α : O)
@@ -148,7 +147,6 @@ theorem exists_retractionParabolicResidual_christoffel_bound_of_metricFamilySmoo
     g G α hG he hgeo hleft (hJ.prod (hV.prod isOpen_univ)) hJD hV hVO hK hKU Subset.rfl
     hr ha (fun q hq => ⟨(hKU hq).1, heV (mem_range_self _), mem_univ _⟩)
 
-
 end
 
 variable {E F H M : Type*}
@@ -156,7 +154,6 @@ variable {E F H M : Type*}
   [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-
 
 theorem periodic_mem_range_of_christoffel_parabolic_equation_on_open_set
     (g : ℝ → SmoothRiemannianMetric I M) {O : TopologicalSpace.Opens F}
@@ -240,7 +237,6 @@ theorem periodic_mem_range_of_christoffel_parabolic_equation
     (hJ.prod (hV.prod isOpen_univ)) hJD hV hVO hK hKU Subset.rfl hr ha
     (fun q hq => ⟨(hKU hq).1, heV (mem_range_self _), mem_univ _⟩)
     hsv hδ hper hcont hinit hx ht hjet hell heq
-
 
 theorem periodic_mem_range_of_christoffel_parabolic_equation_on_open_set_of_continuous_deriv
     (g : ℝ → SmoothRiemannianMetric I M) {O : TopologicalSpace.Opens F}

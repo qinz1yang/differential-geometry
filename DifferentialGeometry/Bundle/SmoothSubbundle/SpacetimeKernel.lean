@@ -133,7 +133,6 @@ variable {V : M → Type*} [TopologicalSpace (TotalSpace F V)]
   [∀ x, NormedAddCommGroup (V x)] [∀ x, InnerProductSpace ℝ (V x)]
   [FiberBundle F V] [VectorBundle ℝ F V] [ContMDiffVectorBundle ∞ F V I]
 
-
 theorem exists_smooth_spacetime_kernel_orthogonal_range_on_open
     (A : ℝ → (x : M) → V x →L[ℝ] V x)
     {J : Set ℝ} (hJopen : IsOpen J)

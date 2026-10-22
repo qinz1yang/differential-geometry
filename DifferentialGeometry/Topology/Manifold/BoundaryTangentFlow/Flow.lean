@@ -2,21 +2,6 @@ import DifferentialGeometry.Topology.Manifold.BoundaryTangentFlow.LocalFlow
 import DifferentialGeometry.Topology.Manifold.BoundaryTangentFlow.GlobalCurve
 import Mathlib.Geometry.Manifold.Diffeomorph
 
-/-!
-# Flows of boundary-tangent vector fields on compact manifolds with boundary
-
-A smooth vector field `X` on a compact Hausdorff manifold with boundary (model `𝓡∂ (n + 1)`) which is
-tangent to the boundary generates a global flow by diffeomorphisms, jointly smooth in time and
-space, with the group law and the integral-curve property
-(`exists_flow_of_boundaryTangent_field`; the tangency hypothesis in the chart-free curve form of the
-chapter-14 statements: `exists_flow_of_boundary_curve_tangent_field`).
-
-Route: local flows in charts (`BoundaryTangentFlow/LocalFlow.lean`), a uniform time by compactness,
-global integral curves by the uniform time lemma (`BoundaryTangentFlow/GlobalCurve.lean`), the group
-law by uniqueness, smoothness of each time-`t` map as an iterate of a short-time map, and joint
-smoothness from `Φ (t, x) = Φ (t - t₀, Φ (t₀, x))`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -30,7 +15,6 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M]
   [ChartedSpace (EuclideanHalfSpace (n + 1)) M] [IsManifold (𝓡∂ (n + 1)) ∞ M]
   [CompactSpace M] [T2Space M]
 
-/-- **Flow of a boundary-tangent field (coordinate form of tangency).** -/
 theorem exists_flow_of_boundaryTangent_field {X : (q : M) → TangentSpace (𝓡∂ (n + 1)) q}
     (hX : ContMDiff (𝓡∂ (n + 1)) (𝓡∂ (n + 1)).tangent ∞
       (fun q => (⟨q, X q⟩ : TangentBundle (𝓡∂ (n + 1)) M)))
@@ -46,7 +30,6 @@ theorem exists_flow_of_boundaryTangent_field {X : (q : M) → TangentSpace (𝓡
     hX.of_le (by simp)
   choose O hO hqO ε hε φ hφs hφ0 hφc using
     fun q => exists_boundaryTangent_localFlow (M := M) hX htan q
-  -- a uniform time
   obtain ⟨s, hs⟩ := isCompact_univ.elim_finite_subcover O hO
     (fun q _ => mem_iUnion.mpr ⟨q, hqO q⟩)
   have hcover : ∀ x : M, ∃ q ∈ s, x ∈ O q := by
@@ -58,27 +41,23 @@ theorem exists_flow_of_boundaryTangent_field {X : (q : M) → TangentSpace (𝓡
     · exact ⟨s.inf' hne ε, (Finset.lt_inf'_iff hne).mpr fun q _ => hε q,
         fun q hq => Finset.inf'_le ε hq⟩
     · exact ⟨1, one_pos, fun q hq => absurd ⟨q, hq⟩ hne⟩
-  -- global integral curves
   have hlocal : ∀ x : M, ∃ γ : ℝ → M, γ 0 = x ∧ IsMIntegralCurveOn γ X (Ioo (-δ) δ) := by
     intro x
     obtain ⟨q, hq, hxq⟩ := hcover x
     exact ⟨fun t => φ q (t, x), hφ0 q x hxq,
       (hφc q x hxq).mono (Ioo_subset_Ioo (neg_le_neg (hδle q hq)) (hδle q hq))⟩
   choose Γ hΓ0 hΓ using exists_isMIntegralCurve_of_uniform_Ioo hX1 hδ hlocal
-  -- the group law
   have hadd : ∀ x : M, ∀ a b : ℝ, Γ x (a + b) = Γ (Γ x b) a := by
     intro x a b
     have h := isMIntegralCurve_eq_of_eq (t₀ := 0) hX1 ((hΓ x).comp_add b) (hΓ (Γ x b))
       (by simp only [Function.comp_apply, zero_add, hΓ0])
     exact congrFun h a
-  -- agreement with the local flows
   have hagree : ∀ q x, x ∈ O q → ∀ t ∈ Ioo (-ε q) (ε q), Γ x t = φ q (t, x) := by
     intro q x hx t ht
     have hz : (0 : ℝ) ∈ Ioo (-ε q) (ε q) := ⟨neg_lt_zero.mpr (hε q), hε q⟩
     exact DifferentialGeometry.Topology.Manifold.isMIntegralCurveOn_Ioo_eqOn hz hX1
       ((hΓ x).isMIntegralCurveOn _) (hφc q x hx) (by rw [hΓ0, hφ0 q x hx]) ht
   let F : ℝ × M → M := fun p => Γ p.2 p.1
-  -- short-time joint smoothness
   have hshort : ∀ t₀ ∈ Ioo (-δ) δ, ∀ x₀ : M,
       ContMDiffAt (𝓘(ℝ, ℝ).prod I) I ∞ F (t₀, x₀) := by
     intro t₀ ht₀ x₀
@@ -92,7 +71,6 @@ theorem exists_flow_of_boundaryTangent_field {X : (q : M) → TangentSpace (𝓡
     apply hφat.congr_of_eventuallyEq
     filter_upwards [hopen.mem_nhds hmem] with p hp
     exact hagree q p.2 hp.2 p.1 (hsub hp.1)
-  -- each time-`t` map is smooth
   have hfixed : ∀ t : ℝ, ContMDiff I I ∞ (fun x => Γ x t) := by
     intro t
     obtain ⟨N, hN⟩ := exists_nat_gt (|t| / δ)
@@ -121,7 +99,6 @@ theorem exists_flow_of_boundaryTangent_field {X : (q : M) → TangentSpace (𝓡
     have h := hiter N
     rw [hNτ] at h
     exact h
-  -- joint smoothness
   have hF : ContMDiff (𝓘(ℝ, ℝ).prod I) I ∞ F := by
     intro p
     obtain ⟨t₀, x₀⟩ := p
@@ -135,7 +112,6 @@ theorem exists_flow_of_boundaryTangent_field {X : (q : M) → TangentSpace (𝓡
     filter_upwards with p
     change Γ p.2 p.1 = Γ (Γ p.2 t₀) (p.1 - t₀)
     rw [← hadd, sub_add_cancel]
-  -- the diffeomorphisms
   have hinv : ∀ t x, Γ (Γ x t) (-t) = x := by
     intro t x
     rw [← hadd, neg_add_cancel, hΓ0]
@@ -151,7 +127,6 @@ theorem exists_flow_of_boundaryTangent_field {X : (q : M) → TangentSpace (𝓡
       contMDiff_invFun := hfixed (-t) }
   refine ⟨Φ, hF, fun q => hΓ0 q, fun a b q => hadd q a b, fun q => hΓ q⟩
 
-/-- **Flow of a boundary-tangent field (curve form of tangency, as in the chapter-14 statements).** -/
 theorem exists_flow_of_boundary_curve_tangent_field
     (X : (q : M) → TangentSpace (𝓡∂ (n + 1)) q)
     (hX : ContMDiff (𝓡∂ (n + 1)) (𝓡∂ (n + 1)).tangent ∞

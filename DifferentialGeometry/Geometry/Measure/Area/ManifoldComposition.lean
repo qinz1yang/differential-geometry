@@ -1,14 +1,5 @@
 import DifferentialGeometry.Geometry.Measure.Area.ManifoldRademacher
 
-
-
-
-
-
-
-
-
-
 noncomputable section
 
 open Bundle Manifold DifferentialGeometry Filter Set MeasureTheory
@@ -79,8 +70,6 @@ theorem riemannianAreaDensity_comp_le
     (a • (1 : ℂ) + b • Complex.I)
   simpa only [map_add, map_smul] using hb
 
-
-
 theorem ae_riemannianAreaDensity_comp_le
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (h : SmoothRiemannianMetric 𝓘(ℝ, F) N)
     {u : ℂ → M} {f : M → N} {C L : ℝ≥0}
@@ -91,7 +80,6 @@ theorem ae_riemannianAreaDensity_comp_le
   filter_upwards [ae_mdifferentiableAt_of_riemannian_lipschitz g hu,
     ae_mdifferentiableAt_of_riemannian_lipschitz h (riemannian_lipschitz_comp g h hu hf)] with z hz hcomp
   exact riemannianAreaDensity_comp_le g h hz hcomp hf
-
 
 theorem riemannianArea_comp_le
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (h : SmoothRiemannianMetric 𝓘(ℝ, F) N)
@@ -108,7 +96,6 @@ theorem riemannianArea_comp_le
 
 local instance : IsFiniteMeasure (volume.restrict (Metric.closedBall (0 : ℂ) 1)) :=
   isFiniteMeasure_restrict.mpr (isCompact_closedBall (0 : ℂ) 1).measure_lt_top.ne
-
 
 theorem riemannianDiskArea_comp_le
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (h : SmoothRiemannianMetric 𝓘(ℝ, F) N)

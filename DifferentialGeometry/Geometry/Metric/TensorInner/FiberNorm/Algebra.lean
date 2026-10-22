@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Inner
 
-
 noncomputable section
 
 open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle
@@ -8,7 +7,6 @@ open scoped Manifold Topology ContDiff BigOperators
 
 namespace DifferentialGeometry
 namespace TensorMetric
-
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Module.Finite ℝ E]
   [NeZero (Module.finrank ℝ E)]

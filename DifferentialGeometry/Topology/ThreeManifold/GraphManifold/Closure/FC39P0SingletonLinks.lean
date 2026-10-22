@@ -1,21 +1,16 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0SingletonRows
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0Adapted
 
-/-!
-Prepared rows and actual empty face/corner catalogues for the two X136 singleton configurations.
-The vertex, edge and circle links preserve the same models and the same empty rim layer.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold.Assembly.FC39P0.X136
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X136
 
 instance configurationCircleFacesEmpty (b : Bool) : IsEmpty (configurationRows b).CircleFace := by
   refine ⟨?_⟩
@@ -195,4 +190,4 @@ def configurationSeamLink (b : Bool) : SeamFacesLink (configurationRows b)
   kind_torus {c} := c.elim0
   kind_external {i} := i.elim0
 
-end GC.GraphManifold.Assembly.FC39P0.X136
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X136

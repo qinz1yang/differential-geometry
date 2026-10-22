@@ -1,16 +1,5 @@
 import DifferentialGeometry.Topology.Ehresmann.ArcEndDefiningFunctionZSP35
 
-/-!
-# The end of an embedded arc is not a relative interior point (lane S-BD2d, suffix `_OBDd`), G10c
-
-In a graph-atlas base `Bs`, a set `T ⊆ Bs` which near `γ 0` is the arc `γ [0, 1]` does not contain a
-relative neighbourhood of `γ 0` (near `γ 0` the set is a ONE-SIDED coordinate interval:
-`exists_arc_end_chart_ZSP35`):
-
-* `arc_end_not_mem_relInterior_OBDd`: `γ 0 ∉ Subtype.val '' interior (Subtype.val ⁻¹' T)`;
-* `arc_end_one_not_mem_relInterior_OBDd`: the same for `γ 1` (reversed arc).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -23,7 +12,6 @@ namespace DifferentialGeometry.Topology
 
 variable {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H] {ι : Type*} {Bs : Set H}
 
-/-- **The end `γ 0` of an arc isolated in `T` is not a relative interior point of `T`.** -/
 theorem arc_end_not_mem_relInterior_OBDd (At : GraphAtlas1_BCF ι Bs) {γ : ℝ → H}
     (hγc : ContinuousOn γ (Icc 0 1)) (hinj : InjOn γ (Icc 0 1)) {T : Set H}
     (hT : γ '' Icc 0 1 ⊆ T) (hTB : T ⊆ Bs)
@@ -40,7 +28,6 @@ theorem arc_end_not_mem_relInterior_OBDd (At : GraphAtlas1_BCF ι Bs) {γ : ℝ 
       (fun j y hy => (Set.ext_iff.1 (hV j) y).1 hy) hγc hinj hT hTB hiso isClosed_empty
       (notMem_empty _)
   set a₀ := At.coord i (γ 0) with ha₀
-  -- the chart is continuous at `a₀`
   have hpar : ContinuousAt (At.param i) a₀ :=
     (At.param_smooth i).continuousOn.continuousAt
       ((At.isOpen_dom i).mem_nhds (hdom ⟨by linarith, by linarith⟩))
@@ -86,7 +73,6 @@ theorem arc_end_not_mem_relInterior_OBDd (At : GraphAtlas1_BCF ι Bs) {γ : ℝ 
   rw [this] at hs
   linarith
 
-/-- The same for the end `γ 1`. -/
 theorem arc_end_one_not_mem_relInterior_OBDd (At : GraphAtlas1_BCF ι Bs) {γ : ℝ → H}
     (hγc : ContinuousOn γ (Icc 0 1)) (hinj : InjOn γ (Icc 0 1)) {T : Set H}
     (hT : γ '' Icc 0 1 ⊆ T) (hTB : T ⊆ Bs)

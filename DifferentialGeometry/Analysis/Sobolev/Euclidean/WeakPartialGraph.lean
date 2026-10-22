@@ -50,7 +50,6 @@ theorem isClosed_setOf_ae_hasWeakPartialDeriv
 
 end DifferentialGeometry.Analysis.Sobolev.Euclidean
 
-
 namespace DifferentialGeometry.Analysis.Sobolev.Euclidean
 
 variable {d : ℕ} {Z : Type*} [MeasurableSpace Z]
@@ -148,7 +147,6 @@ theorem ae_hasWeakPartialDeriv_of_tendsto_weak
   exact hw
 
 end DifferentialGeometry.Analysis.Sobolev.Euclidean
-
 
 namespace DifferentialGeometry.Analysis.Sobolev.Euclidean
 

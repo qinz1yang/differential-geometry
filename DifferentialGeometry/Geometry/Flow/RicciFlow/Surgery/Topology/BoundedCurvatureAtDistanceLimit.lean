@@ -10,7 +10,7 @@ open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -419,4 +419,4 @@ theorem RetainedCoreHistory.noncollapsedBefore_closedPrefix_of_terminalNoncollap
   intro S T hT hTt
   exact hnc T (by rw [hend]; exact hT) (hTt.trans hts) (hTt.le.trans ht₀)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

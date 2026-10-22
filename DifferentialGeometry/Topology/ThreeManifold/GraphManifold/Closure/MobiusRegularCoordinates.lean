@@ -2,21 +2,17 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.OnePiec
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MobiusBlockAssembly
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MobiusBaseModel
 
-/-!
-Regular radial coordinates for the actual Möbius model annulus, with its inversion deck map.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
 open scoped Manifold ContDiff Topology ComplexConjugate
 
 universe u
 
-namespace GC.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 attribute [local instance] finrank_real_complex_fact'
 
@@ -185,7 +181,6 @@ theorem mobiusRegularHeight_mem_iff {u : ℂ} (hu : u ≠ 0) :
   rw [← mobiusRegularAnnulusPoint_height hu]
   rw [mobiusRegularAnnulusPoint_mem_iff, mobiusRegularHeight_annulusPoint]
 
-
 theorem contMDiff_mobiusRegularRadialScale :
     ContMDiff (𝓡 1) 𝓘(ℝ, ℝ) ∞ mobiusRegularRadialScale := by
   have hi : ContMDiff (𝓡 1) 𝓘(ℝ, ℝ) ∞ (fun v : Circle => (v : ℂ).im) :=
@@ -253,7 +248,6 @@ def mobiusRegularRadialDiffeomorph :
       ((contMDiffAt_mobiusRegularHeight z.property).comp z
         contMDiff_subtype_val.contMDiffAt)
 
-
 theorem mobiusBandCover_neg_neg (z : Circle) (y : ℝ) :
     mobiusBandCover (-z, -y) = mobiusBandCover (z, y) := by
   have he : Circle.exp (Complex.arg (z : ℂ) + Real.pi) = -z := by
@@ -293,7 +287,6 @@ theorem mobiusRegularBaseParam_surjective :
   rw [show 2 * ((p.2 + 1) / 2) - 1 = p.2 by ring, mobiusBandCover_exp]
   exact he
 
-
 theorem contMDiff_mobiusRegularBaseParam :
     ContMDiff ((𝓡 1).prod (𝓡∂ 1))
       (SurfaceModel.model mobiusSurface.{u}.kind) ∞ mobiusRegularBaseParam.{u} := by
@@ -304,5 +297,4 @@ theorem contMDiff_mobiusRegularBaseParam :
   exact contMDiff_mobiusLift_up.comp
     (contMDiff_mobiusCover.comp (contMDiff_fst.prodMk ht))
 
-
-end GC.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

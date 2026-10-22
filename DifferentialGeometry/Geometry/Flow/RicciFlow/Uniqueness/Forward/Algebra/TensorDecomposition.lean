@@ -7,7 +7,7 @@ set_option autoImplicit false
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry.TensorMetric (inner_sharpFlat metricDiffAt raiseAt raiseAt_eq reLower
   reLower_apply reLowerPair sharpFlat)
@@ -871,6 +871,6 @@ theorem sdec_of_uhlenbeck
 
 end Bundle
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end

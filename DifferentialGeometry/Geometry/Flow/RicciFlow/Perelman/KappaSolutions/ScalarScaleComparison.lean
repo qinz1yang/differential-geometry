@@ -1,21 +1,19 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ScalarPositive
 import DifferentialGeometry.Geometry.Metric.CompleteMetricExists
 
-
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Set
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff
 
 universe u uE uH
-
 
 section Spatial
 
@@ -52,7 +50,6 @@ private theorem metricInner_self_nonneg (g : SmoothRiemannianMetric I M) (x : M)
   · exact (g.pos x v hv).le
 
 variable (g : SmoothRiemannianMetric I M)
-
 
 private def invRootScalar (η : ℝ) : M → ℝ :=
   fun y => 2 / η * (Real.sqrt (metricScalarAt (I := I) g y))⁻¹
@@ -218,9 +215,7 @@ theorem scalarDifferential_eq_mfderiv_metricScalarAt
 
 end Spatial
 
-
 section Temporal
-
 
 theorem scalar_temporal_scale_comparison_of_le {R R' : ℝ → ℝ} {η c t : ℝ}
     (hη : 0 < η) (hct : c ≤ t) (hRt : 0 < R t) (hlen : t - c ≤ (2 * η * R t)⁻¹)
@@ -284,7 +279,6 @@ theorem scalar_temporal_scale_comparison_of_le {R R' : ℝ → ℝ} {η c t : �
       _ = 3 / 2 * R s := by rw [hti]; ring
   linarith
 
-
 theorem scalar_temporal_scale_comparison {R R' : ℝ → ℝ} {η t : ℝ}
     (hη : 0 < η) (hRt : 0 < R t)
     (hpos : ∀ s ∈ Icc (t - (2 * η * R t)⁻¹) t, 0 < R s)
@@ -298,7 +292,6 @@ theorem scalar_temporal_scale_comparison {R R' : ℝ → ℝ} {η t : ℝ}
     hpos hderiv hmono hupper
 
 end Temporal
-
 
 section Flow
 
@@ -378,7 +371,6 @@ theorem ancientKappa_scalar_scale_comparison_of_scalar_pos
         ancientKappa_spatial_scale_comparison F hF hη0 hpos hb ht x y hxy,
       fun x => ancientKappa_temporal_scale_comparison F hF hη0 hpos hb ht x⟩
 
-
 theorem ancientKappa_scalar_scale_comparison
     (hF : IsAncientKappaSolution kappa F)
     {η : ℝ} (hη : 1 ≤ η) (hb : ScalarDifferentialBounds F η) :
@@ -396,4 +388,4 @@ theorem ancientKappa_scalar_scale_comparison
 
 end Flow
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

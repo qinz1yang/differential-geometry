@@ -2,23 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCutCoverOBD
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspBaseEquationOBD
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageCuspKitOBDe
 
-/-!
-# The removal property `hKR` of the boundary cut (lane S-BD2e, suffix `_OBDe`), group G11e
-
-Lane O-BD1 (by S-BD2e), hlift, cut facts `H`: the removal property of the cusp-aware kit,
-
-`hKR : ∀ F : NeighbourFace zero cusp, neighbourSet F ∩ slimSet ⊆ relInt_{M₁} slimSet`
-
-for the zero model faces AND the cusp fronts of the produced cut. It follows from the decomposition
-alone (no slim pieces): a neighbour face lies in `∂M₁` (`geom.frontierM₁`: `∂M₁` is the union of the
-zero faces and the cusp fronts), a point of `∂M₁ ∩ X₃` is mapped by `f₃` into the relative interior
-of `K₃` in `B₃` (`dec.slim.faces_subset`), and `X₃ ∩ f₃⁻¹(D₃) = M₁ ∩ X₃` (F4d):
-
-* `relInt_slimPiece_of_faces_OBDe` (generic): the topological core;
-* `frontier_slim_relInt_OBDe`: `∂M₁ ∩ slimPiece ⊆ relInt_{M₁} slimPiece`;
-* `hKR_OBDe`: the removal property on the zero / cusp exit `zc` of the produced stage geometry.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -26,10 +9,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Analysis DifferentialGeometry.Topology GC.GraphManifold
-  GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -43,9 +26,6 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
   connectedSpace_interior_BDRY2
 
-/-- **The topological core of `hKR`**: if `f x` is in the relative interior of `K` in the base `B`,
-`f` is continuous, `Xs` is open, `f` maps `Xs` into `B` and `Xs ∩ f⁻¹ D = A ∩ Xs`, then `x ∈ Xs ∩ A`
-lies in the interior, relative to `A`, of `Xs ∩ f⁻¹(K ∩ D)`. -/
 theorem relInt_slimPiece_of_faces_OBDe {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
     {f : X → Y} (hf : Continuous f) {Xs A : Set X} (hXs : IsOpen Xs) {Bs K D : Set Y}
     (hmap : ∀ y ∈ Xs, f y ∈ Bs) (hD : Xs ∩ f ⁻¹' D = A ∩ Xs) {x : X} (hx : x ∈ Xs)
@@ -83,7 +63,6 @@ variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
   {dec : BoundaryActualDecompositionV2b C.toChain} {zc : BoundaryZeroCuspExit74b C.toChain dec}
 
 include C in
-/-- **`∂M₁ ∩ slimPiece ⊆ relInt_{M₁} slimPiece`.** -/
 theorem frontier_slim_relInt_OBDe (zc : BoundaryZeroCuspExit74b C.toChain dec) {x : W.Carrier}
     (hxf : x ∈ frontier C.toChain.M₁_BIFc) (hxs : x ∈ dec.slim.piece) :
     x ∈ relInt C.toChain.M₁_BIFc dec.slim.piece := by
@@ -97,9 +76,6 @@ theorem frontier_slim_relInt_OBDe (zc : BoundaryZeroCuspExit74b C.toChain dec) {
     (dec.zero.slimSource_inter_preimage_BIF) hxX (hM1c.frontier_subset hxf) hfx
 
 include C in
-/-- **The removal property `hKR` of the cusp-aware kit** for the zero / cusp exit `zc` of the
-produced cut: every zero model face and every cusp front meets the slim set only in the relative
-interior of the slim set inside `M₁`. -/
 theorem hKR_OBDe (geom : BoundaryGeometricExports74b C.toChain dec)
     (P : BoundaryStageGeometry74b zc) :
     ∀ F : NeighbourFace P.stageGeometry.zero P.stageGeometry.cusp,

@@ -10,7 +10,6 @@ import DifferentialGeometry.Analysis.Integration.Measure.Family.Basic
 import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import DifferentialGeometry.Geometry.Operator.Gradient.Basic
 
-
 noncomputable section
 
 open Bundle Manifold MeasureTheory Set

@@ -20,9 +20,7 @@ open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
-
 noncomputable section
-
 
 open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle MeasureTheory
 open scoped Manifold Topology ContDiff BigOperators Matrix
@@ -35,11 +33,11 @@ namespace TensorSpectral
 open DifferentialGeometry.Integral.L2
 
 open DifferentialGeometry.Analysis.Laplacian
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.Analysis.Parabolic
+open DifferentialGeometry.RicciFlow DifferentialGeometry.Analysis.Parabolic
     DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
 open DifferentialGeometry.Analysis.Spectral.DeTurck
-open DifferentialGeometry.PDE.DeTurck.RicciLinearization
+open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -79,8 +77,8 @@ private lemma fiberNormSqComponent_connectionDifferenceBiContrFib_self
           TensorRSSpace.ofCLM (connectionDifferenceBiContrFib (I := I) g₁ g₀ g₁ g₀ x)) n e K J =
       ∑ aa : Fin (Module.finrank ℝ E), ∑ bb : Fin (Module.finrank ℝ E),
         g₀.inner x
-            (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
-              (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
+            (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
+              (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
                 (smoothOrthoFrame (I := I) g₀ x aa x)
                 (smoothOrthoFrame (I := I) g₀ x bb x))
               (e (J 0)))
@@ -180,7 +178,7 @@ theorem riemannianFiberNormSq_gInvDiffQuadResidualField_le_of_lt_one
   have hG_nn : 0 ≤ G := norm_nonneg _
   let B : TangentSpace I x → TangentSpace I x → ℝ := fun v w => g₀.inner x v w
   let A : TangentSpace I x → TangentSpace I x → TangentSpace I x :=
-    fun v w => PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x v w
+    fun v w => RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x v w
   let frame : Fin (Module.finrank ℝ E) → TangentSpace I x :=
     fun aa => smoothOrthoFrame (I := I) g₀ x aa x
   have hcs : ∀ v w, |B v w| ≤ Real.sqrt (B v v) * Real.sqrt (B w w) :=

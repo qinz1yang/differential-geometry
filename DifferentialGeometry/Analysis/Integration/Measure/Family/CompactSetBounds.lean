@@ -40,7 +40,6 @@ theorem eventually_mul_riemannianVolumeMeasure_le_on_compact
     exact ENNReal.ofReal_le_ofReal (hq z hz).le
   simpa only [lintegral_const, Measure.restrict_apply_univ] using hh
 
-
 theorem eventually_lt_riemannianVolumeMeasure_on_compact
     (g : P → SmoothRiemannianMetric I M) {J : Set P}
     (hg : ∀ (z : M) (i j : Fin (Module.finrank ℝ E)),
@@ -73,7 +72,6 @@ theorem eventually_lt_riemannianVolumeMeasure_on_compact
     exact (ENNReal.ofReal_lt_ofReal_iff (lt_of_le_of_lt ENNReal.toReal_nonneg hba)).mpr hba
   filter_upwards [eventually_mul_riemannianVolumeMeasure_le_on_compact g hg hp hK ha] with q hq
   exact hstrict.trans_le hq
-
 
 theorem eventually_lt_riemannianVolumeMeasure_on_compact_of_continuousAt
     (g : P → SmoothRiemannianMetric I M) {J : Set P}

@@ -7,7 +7,7 @@ open Set MeasureTheory
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -69,7 +69,7 @@ theorem lRegularizedAction_ge_reference_energy_add_constant_of_interior_bounds
     intervalIntegral.integral_const] at hmono
   simpa [lRegularizedAction, smul_eq_mul, mul_comm] using hmono
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end
 
@@ -77,7 +77,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Set
 open scoped Manifold ContDiff Topology
@@ -153,7 +153,6 @@ theorem lRegularizedAction_ge_reference_energy_add_constant
   exact lRegularizedAction_ge_reference_energy_add_constant_of_interior_bounds S T alpha gRef a b c C hab
     (fun s hs => hg s (Ioo_subset_Icc_self hs))
     (fun s hs => hpot s (Ioo_subset_Icc_self hs)) href hLag
-
 
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [I.Boundaryless] [SigmaCompactSpace M] in
@@ -331,5 +330,4 @@ theorem exists_riemannianEDistOf_le_of_lRegularizedAction_le
     (I := I) gRef hst (halpha.mono hsub) (hE.mono_set hsub)
       (hsubE.trans (hbudget alpha href hLag hA))
 
-
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

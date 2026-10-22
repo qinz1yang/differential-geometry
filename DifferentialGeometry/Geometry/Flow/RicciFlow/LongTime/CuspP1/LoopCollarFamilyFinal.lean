@@ -4,9 +4,9 @@ set_option autoImplicit false
 noncomputable section
 open Set Function
 open scoped Manifold ContDiff Topology
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-open GC.Endpoint GC.GraphManifold DifferentialGeometry DifferentialGeometry.Topology
+open DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry DifferentialGeometry.Topology
   DifferentialGeometry.Geometry.Hyperbolic
 
 universe u v
@@ -53,10 +53,6 @@ theorem familyRegion_frontier_LTP1 [Finite I] (hcont : ∀ i, ContinuousOn (f i)
     obtain ⟨_, ⟨j, rfl⟩, z, rfl⟩ := hb
     exact hy' i j z (by rw [← (T i).cusp_zero])
 
-/-- **P1b (abstract form).** A finite family of hyperbolic truncations pushed into `M` by maps
-`f i` that are continuous and injective on open sets `D i ⊇ range inclusion`, with disjoint
-images, yields one bicollar `σ` of all boundary tori, on `(ι × Torus) × ℝ` with source
-`-1 < s < 1`, such that the region outside the pushed cores is exactly the side `s ≥ 0`. -/
 theorem exists_family_bicollar_LTP1 [Finite I] [Nonempty (TorusIdx_LTP1 T)]
     (hDo : ∀ i, IsOpen (D i)) (hcont : ∀ i, ContinuousOn (f i) (D i))
     (hinj : ∀ i, InjOn (f i) (D i))
@@ -113,4 +109,4 @@ theorem exists_family_bicollar_LTP1 [Finite I] [Nonempty (TorusIdx_LTP1 T)]
 
 end FamilyFinal
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

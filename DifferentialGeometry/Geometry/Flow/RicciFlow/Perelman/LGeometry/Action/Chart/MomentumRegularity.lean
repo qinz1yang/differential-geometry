@@ -10,7 +10,7 @@ noncomputable section
 open Filter MeasureTheory Set
 open scoped Manifold Topology ContDiff Interval
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Geometry.Curvature
@@ -214,7 +214,7 @@ theorem lChartAction_minimizer_momentum_contDiffOn_one
   · simpa only [momQ, τ] using hPeq
   · simpa only [P, F] using hPderiv
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end
 
@@ -225,7 +225,7 @@ noncomputable section
 open Filter MeasureTheory Set
 open scoped Manifold Topology ContDiff Interval
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Geometry.Curvature
@@ -434,6 +434,6 @@ theorem lChartAction_minimizer_momentum_contDiffOn_one_of_spatial_derivatives
   · simpa only [momQ, τ] using hPeq
   · simpa only [P, F] using hPderiv
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end

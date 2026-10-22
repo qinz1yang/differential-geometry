@@ -2,22 +2,6 @@ import DifferentialGeometry.Geometry.Geodesic.Convergence.FiniteMetricFlow
 import DifferentialGeometry.Geometry.Metric.Pullback.FiniteCoefficients
 import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
 
-/-!
-# LC50′, field step: sprays of pulled-back coefficients on a tangent chart
-
-For partial diffeomorphisms `j i : N → M i` whose sources eventually contain every compact set and
-whose pulled-back chart coefficients `pullbackMetricCoefficients (g i) (j i ∘ φ⁻¹)` converge in
-`C¹` on the compact subsets of every extended chart target to the coefficients of a `C^{r+1}`
-metric `G` (`1 ≤ r`), the metric sprays converge uniformly on every compact subset of the target of
-a tangent-bundle chart. The coefficients of `j i` need to be `C¹` only on a neighbourhood of the
-compact set, which holds for a tail of the sequence; this is why CM-L4's
-`tendstoUniformlyOn_metricSpray_of_mapCPConvergenceOn` is applied to a shifted sequence.
-
-* `tendstoUniformlyOn_metricSpray_pullback`: the field clause of the first-exit kernel
-  `eventually_mapsTo_chart_of_coordinate_ODE` for the lifted curves of LC50′.
-* `contDiffOn_metricSpray_chartCoeff`: the limit field is `C¹` on the tangent chart target.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -46,8 +30,6 @@ private theorem two_le_succ_order {r : ℕ∞} (hr : 1 ≤ r) : (2 : ℕ∞ω) �
   calc (2 : ℕ∞ω) = 1 + 1 := one_add_one_eq_two.symm
     _ ≤ (r : ℕ∞ω) + 1 := add_le_add_left h1 1
 
-/-- The limit spray `metricSpray (chartCoeff G x₀)` of a `C^{r+1}` metric, `1 ≤ r`, is `C¹` on
-`(extChartAt I x₀).target ×ˢ univ`, the target of every tangent chart over `x₀`'s chart. -/
 theorem contDiffOn_metricSpray_chartCoeff {r : ℕ∞} (hr : 1 ≤ r)
     (G : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : N → Type _)) (x₀ : N) :
     ContDiffOn ℝ 1 (metricSpray (chartCoeff G x₀)) ((extChartAt I x₀).target ×ˢ univ) :=
@@ -56,9 +38,6 @@ theorem contDiffOn_metricSpray_chartCoeff {r : ℕ∞} (hr : 1 ≤ r)
     (fun _ hy => DifferentialGeometry.Analysis.isCoercive_of_pos_diagonal _ fun _ hv =>
       chartCoeff_pos G x₀ hy hv)
 
-/-- **Field convergence for LC50′.** `C¹` convergence of the pulled-back chart coefficients in
-every extended chart (LFR14's clause, at order one) and exhausting sources give uniform convergence
-of the metric sprays on every compact subset of `(extChartAt I x₀).target ×ˢ univ`. -/
 theorem tendstoUniformlyOn_metricSpray_pullback {r : ℕ∞} (hr : 1 ≤ r)
     (G : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : N → Type _))
     (g : ∀ i, SmoothRiemannianMetric I (M i)) {K : ℕ} (hK : 2 ≤ K)

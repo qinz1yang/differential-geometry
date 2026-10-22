@@ -6,7 +6,7 @@ noncomputable section
 open Set Function Bundle Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff NNReal ENNReal
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 universe u
 private local instance : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
 private local instance {P : OrientedThreeStage.{u}} {a s : ℝ}
@@ -111,4 +111,4 @@ theorem exists_uniform_canonical_cap_nearby_ball_volume_lower
   · exact ha
   · exact hsmall
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

@@ -11,12 +11,12 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedVo
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Filter Set MeasureTheory
 open DifferentialGeometry.CheegerGromovCompactness CanonicalNeighborhood
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Entropy
+open DifferentialGeometry.RicciFlow.Entropy
 open scoped _root_.Manifold ContDiff ENNReal _root_.Topology
 
 universe u uE uH
@@ -156,11 +156,11 @@ theorem lintegral_perelmanDensity_eq_asymptoticReducedVolume_of_backward_flow_li
       exact mul_le_of_le_one_left (Real.exp_pos _).le hpref
     _ ≤ ε := hN p (q (phi i)) (sigma (phi i)) (hsigma (phi i)) hi
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open Filter Set MeasureTheory
-open DifferentialGeometry.PDE.RicciFlow.Entropy
+open DifferentialGeometry.RicciFlow.Entropy
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.CheegerGromovCompactness CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff NNReal _root_.Topology
@@ -234,13 +234,13 @@ theorem exists_backward_flow_reducedLength_limit_with_mass
   have hh := (hpotential {(x, theta)} isCompact_singleton).tendsto_at (mem_singleton (x, theta))
   exact hh
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open Filter Set MeasureTheory
 open DifferentialGeometry.CheegerGromovCompactness CanonicalNeighborhood
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Entropy
+open DifferentialGeometry.RicciFlow.Entropy
 open scoped _root_.Manifold ContDiff ENNReal _root_.Topology
 universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -392,4 +392,4 @@ theorem tendsto_integral_backward_flow_limit_perelmanDensity_cutoff
   rw [htotal] at h
   exact h
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

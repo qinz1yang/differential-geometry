@@ -16,7 +16,6 @@ structure ContinuousIsolatedZero (V : ∀ x : M, TangentSpace 𝓘(ℝ, ℝ) x) 
     ContinuousOn (fun y ↦ (⟨y, V y⟩ : TangentBundle 𝓘(ℝ, ℝ) M)) s
   isolated : ∀ᶠ y in 𝓝 x, V y = 0 → y = x
 
-
 def realIndexChart (x : M) : PartialDiffeomorph 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) M ℝ 1 where
   toPartialEquiv := (chartAt ℝ x).toPartialEquiv
   open_source := (chartAt ℝ x).open_source
@@ -58,7 +57,6 @@ theorem ContinuousIsolatedZero.real_pullback {n : ℕ∞ω}
       (ne_of_gt (zero_lt_one.trans_le hn)) V ha).mpr hV.isolated
     filter_upwards [hi] with y hy
     exact fun hne hz ↦ hne (hy hz)
-
 
 theorem ContinuousIsolatedZero.in_coordinates
     {V : ∀ x : M, TangentSpace 𝓘(ℝ, ℝ) x} {x : M}
@@ -140,7 +138,6 @@ def realIndex (V : ∀ x : M, TangentSpace 𝓘(ℝ, ℝ) x) (x : M)
     (realIndexChart x x)
     (hV.in_coordinates (realIndexChart x) le_rfl (mem_chart_source ℝ x))
 
-
 theorem realIndex_eq_in_coordinates
     {V : ∀ x : M, TangentSpace 𝓘(ℝ, ℝ) x} {x : M}
     (hV : ContinuousIsolatedZero V x)
@@ -150,7 +147,6 @@ theorem realIndex_eq_in_coordinates
         (_root_.VectorField.mpullback 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) c.symm V) (c x)
         (hV.in_coordinates c le_rfl hx) :=
   realLocalDegree_in_coordinates_eq hV (realIndexChart x) c (mem_chart_source ℝ x) hx
-
 
 theorem realIndex_eq_realLocalDegree
     {V : ∀ x : M, TangentSpace 𝓘(ℝ, ℝ) x}

@@ -1,32 +1,11 @@
 import DifferentialGeometry.Geometry.Collapse.BoundaryScale.BoundaryModifiedScaleStrictIdx
 
-/-!
-# BSA04 / BSA05 / BSA06 / H along the index-shifted counterexample sequence (lane BDRY-IDX3)
-
-The accepted sequence forms `H_envelope_eventually`, `H_bsa05_eventually`,
-`bsa04_row_counterexample`, `bsa06_row_eventually` and `eventually_strict_scale_boundary_BDRY4`
-(the recorded statements of the BSA04 / BSA05 / BSA06 rows and of T2's clause (i)) take
-`∀ n, NearlyCuspidalBoundary (W n) (g n) K (boundaryCounterexampleRatio δ₀ n)`, which is EMPTY:
-`δ_0 = 0` and nearly cuspidal data at ratio `0` do not exist (lane FC39-BQ;
-`isEmpty_boundarySequence_ratio_IDX`). This module restates them on sequences at `δ_{n+1}` —
-BBR03's sequence (`exists_boundary_counterexample_sequence_of_no_threshold`) — with proofs re-run
-from the accepted sources (index changes only). The per-member kernels (`H_envelope`,
-`H_smooth_scale`, `bsa04_row`, `bsa06_clauses_of_scale`) are unchanged and are applied at the REAL
-parameter `n` with the ratio `δ_{n+1}` (`δ_{n+1}·16n⁴ ≤ 1`,
-`boundaryCounterexampleRatio_succ_mul_le_IDX`); every clause using the index as the BSA04
-parameter keeps `α = n` (lane BDRY-IDX's index decision).
-
-* `H_envelope_eventually_IDX`, `H_bsa05_eventually_IDX`;
-* `bsa04_row_counterexample_IDX`, `bsa06_row_eventually_IDX`;
-* `eventually_strict_scale_boundary_BDRY4_IDX` (on `H_bsa05_eventually_strict_BDRY4_IDX`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian
 open scoped Manifold ContDiff ENNReal NNReal Topology
@@ -35,11 +14,6 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 universe u
 
-/-- **H along the boundary counterexample sequence (index-shifted).** With `δStar` of
-`H_envelope`, for `0 < δ₀ ≤ δStar` and `K ≥ 2`, every sequence of connected carriers with nearly
-cuspidal boundaries and static collapse at the ratios `δ_{n+1}` (BBR03's sequence; the accepted
-statement at `δ_n` is vacuous at `n = 0`) satisfies, on one tail of `n`, the envelope
-`r_p(w) - (Λ/2) d(p, q) ≤ r_q(w')` at ALL pairs, `w' = w/(2(1 + 2/Λ)³)`. -/
 theorem H_envelope_eventually_IDX :
     ∃ δStar > 0, ∀ {δ₀ : ℝ}, 0 < δ₀ → δ₀ ≤ δStar → ∀ (K : ℕ), 2 ≤ K →
       ∀ (W : ℕ → CompactCarrier.{u}) [∀ n, ConnectedSpace (W n).Carrier]
@@ -58,10 +32,6 @@ theorem H_envelope_eventually_IDX :
   exact hH (W n) (g n) K _ hK hδ0 ((boundaryCounterexampleRatio_le δ₀ (n + 1)).trans hδ₀S) (B n)
     (hcoll n) hΛ hw hwc h3 h2S hnw hδn hδa
 
-/-- **BSA05 along the boundary counterexample sequence (index-shifted).** Sequence at `δ_{n+1}`
-(BBR03's form). One smooth scale `ρ_n` per member: smooth, positive, `Λ`-Lipschitz,
-`r_p(w)/2 ≤ ρ_n(p) ≤ 2 r_p(w')` on one tail, and for every `ε > 0`, `ρ_n < ε` on all collar regions
-`0 ≤ z ≤ 96` of all components on a further tail. -/
 theorem H_bsa05_eventually_IDX :
     ∃ δStar > 0, ∀ {δ₀ : ℝ}, 0 < δ₀ → δ₀ ≤ δStar → ∀ (K : ℕ), 2 ≤ K →
       ∀ (W : ℕ → CompactCarrier.{u}) [∀ n, ConnectedSpace (W n).Carrier]
@@ -116,11 +86,6 @@ theorem H_bsa05_eventually_IDX :
     exact (B n).lt_of_le_two_mul_firstVolumeScale ((hδle n).trans (min_le_right _ _)) hw' hε
       hsmall (fun p => ((hρ n hn).2.2.1 p).2) i hp
 
-/-- **BSA04 along the counterexample ratios (index-shifted).** With `δStar` of `bsa04_row`,
-`0 < δ₀ ≤ δStar` and `K ≥ 2`, every sequence of carriers with nearly cuspidal boundaries, static
-collapse and derivative control at `δ_{n+1} = boundaryCounterexampleRatio δ₀ (n + 1)` (BBR03's
-sequence) satisfies (BSA04.a) and (BSA04.c) at every point, for EVERY `n ≥ 3`, with the BSA04
-parameter `α = n` (`δ_{n+1}·16n⁴ ≤ 1`). -/
 theorem bsa04_row_counterexample_IDX :
     ∃ δStar > 0, ∀ {δ₀ : ℝ}, 0 < δ₀ → δ₀ ≤ δStar → ∀ (K : ℕ), 2 ≤ K → ∀ (A : ℝ → ℝ)
       (W : ℕ → CompactCarrier.{u}) (g : ∀ n, SmoothRiemannianMetric (W n).model (W n).Carrier),
@@ -140,11 +105,6 @@ theorem bsa04_row_counterexample_IDX :
     ((boundaryCounterexampleRatio_le δ₀ (n + 1)).trans hδ₀S) (B n) (hcoll n) (hder n)
     (by exact_mod_cast hn) (boundaryCounterexampleRatio_succ_mul_le_IDX δ₀ n) p
 
-/-- **BSA06 along the counterexample ratios (index-shifted).** For `0 < δ₀ ≤ δStar`, `K ≥ 2`,
-`A > 0`, `Λ > 0`, `0 < w < ω₃/4`, every sequence of connected carriers with nearly cuspidal
-boundaries, static collapse and derivative control at `δ_{n+1}` (BBR03's sequence) has scales `ρ_n`
-with, on one tail, BSA05.a and all BSA06 / BCP04.a clauses at every point (with `α = n`), and, for
-every `ε > 0`, `ρ_n < ε` on every collar region `z ≤ 96` on a further tail. -/
 theorem bsa06_row_eventually_IDX :
     ∃ δStar > 0, ∀ {δ₀ : ℝ}, 0 < δ₀ → δ₀ ≤ δStar → ∀ (K : ℕ), 2 ≤ K → ∀ (A : ℝ → ℝ),
       (∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) →
@@ -205,10 +165,6 @@ theorem bsa06_row_eventually_IDX :
     ((boundaryCounterexampleRatio_le δ₀ (n + 1)).trans (hδ₀S.trans (min_le_right _ _))) (B n)
     (hcoll n) (hder n) hA h3 hδn hnw hw'c (ρ n) hpos fun p => (hbd p).2⟩
 
-/-- **T2 clause (i) verbatim, index-shifted.** Along the counterexample ratios `δ_{n+1}` (BBR03's
-sequence), one scale `ρ_n` with, on one tail, smoothness, positivity, the `Λ`-Lipschitz bound for
-`g_n`, the STRICT LC02 bounds written as in T2 (`2 * Λ⁻¹`), and for every `ε > 0` the collar
-smallness `ρ_n ≤ ε` on `z ≤ 96` on a further tail. -/
 theorem eventually_strict_scale_boundary_BDRY4_IDX :
     ∃ δStar > 0, ∀ {δ₀ : ℝ}, 0 < δ₀ → δ₀ ≤ δStar → ∀ (K : ℕ), 2 ≤ K →
       ∀ (W : ℕ → CompactCarrier.{u}) [∀ n, ConnectedSpace (W n).Carrier]

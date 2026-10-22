@@ -126,5 +126,4 @@ theorem ode_right_ftc
   rw [hftc]
   abel
 
-
 end DifferentialGeometry.Analysis.ODE

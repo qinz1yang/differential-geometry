@@ -8,7 +8,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle Manifold MeasureTheory Set
 open scoped ContDiff Manifold Topology
@@ -94,6 +94,6 @@ theorem lCut_null
     (lCutConj_null S hS T x tau g)
     (lCutMulti_null S hS T x tau g)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end

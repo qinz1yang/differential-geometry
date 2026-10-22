@@ -2,25 +2,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalCa
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoffRemainingFields
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticWindowRestriction
 
-/-!
-# O-CH11-FIX3 port of astra `PresentedStaticCapRestriction`（`PortC11P`）
-
-来源：donor
-`DifferentialGeometry/Geometry/Flow/RicciFlow/Surgery/Topology/PresentedStaticCapRestriction.lean`
-（Jui-Hui `chapter11-astra` @ `a73e4bdbfd`）。donor 文本在本树唯一的 elaboration 失败：
-`restrictCanonicalWindow` 的 `window_inner` 字段里 `rw [S.witness.window_inner]` 找不到
-pull-back 形 `windowMetric.inner ?x ?V ?W`——`V : TangentSpace ThreeModel x` 与引理要求的
-`TangentSpace ThreeModel (Opens.inclusion hsub x)` 只 defeq、不 syntactic（keyed matching 失败）。
-
-本 port 只有一处 elaboration 层面修补（no statement / definition / proof idea altered）：
-* `rw [SmoothRiemannianMetric.restrictSubset_inner, S.witness.window_inner]` 拆成
-  `rw [SmoothRiemannianMetric.restrictSubset_inner]` 加
-  `refine (S.witness.window_inner (Opens.inclusion hsub x) V W).trans ?_`
-  （同一个等式，由 elaborator 统一 defeq；改法与 S-CH11-REPROVE-B G2 相同）。
-
-原路径 `PresentedStaticCapRestriction` 是只 import 本文件的 re-export shim。
--/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -29,7 +10,7 @@ open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Metric DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.StandardCap.CanonicalStaticInsertionWitness
+namespace DifferentialGeometry.RicciFlow.StandardCap.CanonicalStaticInsertionWitness
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [Fact (Module.finrank ℝ E = 3)]
@@ -39,7 +20,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {d : normalizedDatum g x₀ δ k} {A : ℝ} {hA : 0 < A}
   {D ε ε' : ℝ} {m m' : ℕ}
 
-/-- Lowering the asserted order and enlarging its error keeps the insertion data. -/
 def weakenOrderAccuracy (w : CanonicalStaticInsertionWitness d A hA D m ε)
     (hm : m' ≤ m) (hε : ε ≤ ε') :
     CanonicalStaticInsertionWitness d A hA D m' ε' where
@@ -59,9 +39,9 @@ def weakenOrderAccuracy (w : CanonicalStaticInsertionWitness d A hA D m ε)
     (hm : m' ≤ m) (hε : ε ≤ ε') :
     (w.weakenOrderAccuracy hm hε).windowMetric = w.windowMetric := rfl
 
-end DifferentialGeometry.PDE.RicciFlow.StandardCap.CanonicalStaticInsertionWitness
+end DifferentialGeometry.RicciFlow.StandardCap.CanonicalStaticInsertionWitness
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -91,7 +71,6 @@ private theorem restricted_window_closeness
     StandardCap.CanonicalStaticInsertionWitness.weakenOrderAccuracy_windowMetric, heq] at hclose
   exact hclose
 
-/-- Restrict an actual cap's window while retaining its carrier, metric and geometric maps. -/
 def restrictCanonicalWindow
     (S : E.PresentedStaticCap fixed D m ε b) (hS : S.hasCanonicalWindow)
     (hD' : 0 < D') (hD'D : D' ≤ D) (hm : m' ≤ m) (hε : ε ≤ ε') :
@@ -198,7 +177,6 @@ variable (S : E.PresentedStaticCap fixed D m ε b) (hS : S.hasCanonicalWindow)
         (fun _ hx => hx.trans_le (add_le_add hD'D (le_refl 1)) :
           standardCapWindow D' ≤ standardCapWindow D) := rfl
 
-/-- Original cap coverage survives when the smaller window still contains the cap core. -/
 theorem hasCanonicalWindow_restrictCanonicalWindow
     (hcap : StandardCap.transitionEnd < D' + 1) :
     (S.restrictCanonicalWindow hS hD' hD'D hm hε).hasCanonicalWindow := by
@@ -228,4 +206,4 @@ theorem hasCanonicalWindow_restrictCanonicalWindow
     exact hpoint
 
 end MetricCutCapEvent.PresentedStaticCap
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

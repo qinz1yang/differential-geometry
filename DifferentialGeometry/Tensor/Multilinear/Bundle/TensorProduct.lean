@@ -7,10 +7,10 @@ import DifferentialGeometry.Tensor.Product.Basis
 import DifferentialGeometry.Tensor.Product.Bundle
 import DifferentialGeometry.Bundle.Section
 import Mathlib.RingTheory.TensorProduct.Finite
+
 open DifferentialGeometry.Tensor.Multilinear
 
 noncomputable section
-
 
 open Bundle Set
 
@@ -289,7 +289,6 @@ end Bundle.continuousMultilinearMap
 end
 
 noncomputable section
-
 
 open Bundle Set ContinuousLinearMap
 

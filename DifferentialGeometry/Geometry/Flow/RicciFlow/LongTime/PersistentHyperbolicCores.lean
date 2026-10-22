@@ -9,15 +9,14 @@ open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology Set
+open DifferentialGeometry.RicciFlow.Surgery.Topology Set
 open Manifold
 open scoped Manifold ContDiff ENNReal
-namespace GC.LongTime
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-
 structure PersistentModelPatch {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) (T : ℝ) (α : ℝ → ℝ)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) (T : ℝ) (α : ℝ → ℝ)
     (domain : ℝ → TopologicalSpace.Opens H.Carrier)
     (f : (t : ℝ) → T ≤ t → H.Carrier → (postStage F.observation t).Carrier)
     (t₀ : ℝ) (x₀ : H.Carrier) where
@@ -54,7 +53,7 @@ structure PersistentModelPatch {P : OrientedThreeStage.{u}} {g : P.Metric}
     (history.stageMetric (history.activeStage t) t).inner (track (t, x)) v v < α t ^ 2 / t
 
 structure PersistentHyperbolicCores {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (K : ℕ) where
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ) where
   count : ℕ
   model : Fin count → FiniteVolumeHyperbolicModel.{u}
   start : ℝ
@@ -94,7 +93,7 @@ structure PersistentHyperbolicCores {P : OrientedThreeStage.{u}} {g : P.Metric}
     Nonempty (PersistentModelPatch F (model i) start accuracy (domain i) (map i) t x)
 
 def hasPersistentHyperbolicCores {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (K : ℕ) : Prop :=
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ) : Prop :=
   Nonempty (PersistentHyperbolicCores F K)
 
-end GC.LongTime
+end DifferentialGeometry.RicciFlow.LongTime

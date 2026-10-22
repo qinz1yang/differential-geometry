@@ -1,8 +1,6 @@
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskDifferential
 import DifferentialGeometry.Geometry.Exponential.Variation.Jacobi
 
-
-
 open Bundle Manifold DifferentialGeometry Set Filter
 open scoped Bundle Manifold ContDiff Topology
 
@@ -19,8 +17,6 @@ theorem diskMapConformalAt_congr_of_eventuallyEq
   erw [h.mfderiv_eq, h.eq_of_nhds]
   rfl
 
-
-
 theorem diskMapCovariantPartial_congr_of_eventuallyEq
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {U V : ℂ → M} {z : ℂ}
     (h : U =ᶠ[𝓝 z] V) (v w : ℂ) :
@@ -34,7 +30,6 @@ theorem diskMapCovariantPartial_congr_of_eventuallyEq
   · filter_upwards [hl.eventually (eventually_eventually_nhds.2 h)] with t ht
     have ht' : U =ᶠ[𝓝 (z + t • v)] V := ht
     exact congrArg (fun L => L w) (ht'.mfderiv_eq (I := 𝓘(ℝ, ℂ)) (I' := 𝓘(ℝ, E)))
-
 
 theorem diskMapTension_congr_of_eventuallyEq
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {U V : ℂ → M} {z : ℂ}

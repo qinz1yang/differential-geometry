@@ -6,7 +6,7 @@ noncomputable section
 open Set Manifold DifferentialGeometry DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology ENNReal
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 namespace PartialStandardSolution
 
@@ -28,7 +28,7 @@ theorem exists_chain_upper_bound (C : Set PartialStandardSolution)
     exact ⟨S, hSC, (mem_lifetimeInterval_carrier S.lifetime S.lifetime_pos t).mpr ⟨hmem.1, htS⟩⟩
   choose cover hcover_mem hcover_time using hcover
   let g : ℝ → SmoothRiemannianMetric (𝓡 3) E3 := fun t =>
-    if ht : t ∈ D.carrier then (cover t ht).metric t else DifferentialGeometry.PDE.RicciFlow.StandardCap.metric
+    if ht : t ∈ D.carrier then (cover t ht).metric t else DifferentialGeometry.RicciFlow.StandardCap.metric
   have hagree (S : PartialStandardSolution) (hSC : S ∈ C) (t : ℝ) (ht : t ∈ S.domain) :
       g t = S.metric t := by
     have htD : t ∈ D.carrier := lifetimeInterval_carrier_mono S.lifetime_pos hT (hle S hSC) ht
@@ -77,7 +77,7 @@ theorem exists_chain_upper_bound (C : Set PartialStandardSolution)
     exact hh
   have hzero : (0 : ℝ) ∈ D.carrier :=
     (mem_lifetimeInterval_carrier T hT 0).mpr ⟨le_rfl, by simpa only [ENNReal.ofReal_zero] using hT⟩
-  have hinitial : g 0 = DifferentialGeometry.PDE.RicciFlow.StandardCap.metric :=
+  have hinitial : g 0 = DifferentialGeometry.RicciFlow.StandardCap.metric :=
     (hagree (cover 0 hzero) (hcover_mem 0 hzero) 0 (hcover_time 0 hzero)).trans
       (cover 0 hzero).initial
   have hcomplete : ∀ t ∈ D.carrier, RiemannianMetricComplete (g t) := by
@@ -117,4 +117,4 @@ theorem exists_maximal_extension (S : PartialStandardSolution) :
     (fun C _ hc Q hQ => hb C hc ⟨Q, hQ⟩) S le_rfl
   exact ⟨⟨U, hmax⟩, hSU⟩
 end PartialStandardSolution
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

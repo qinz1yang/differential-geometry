@@ -9,7 +9,7 @@ noncomputable section
 
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -56,7 +56,7 @@ theorem InitialIdentification.historyScalarLowerBound {P : OrientedThreeStage.{u
     (cutoff : ∀ i : Fin H.eventCount, GeometricCutoffRecord H i parameters)
     {c : ℝ} (hc : 0 < c) (h : InitialScalarBarrier g c) :
     HistoryScalarLowerBound H c :=
-  (DifferentialGeometry.PDE.RicciFlow.historyScalarLowerBound_of_history cutoff hc
+  (DifferentialGeometry.RicciFlow.historyScalarLowerBound_of_history cutoff hc
     (d.stageZero_scalarLowerBound h)).1
 
 theorem ObservationTower.historyScalarLowerBound_of_initialScalarBarrier
@@ -76,4 +76,4 @@ theorem roundThreeSphereShrinkerMetric_initialScalarBarrier {c : ℝ} (hc : 0 < 
   exact (div_neg_of_neg_of_pos (by norm_num) (by positivity : (0 : ℝ) < 2 * c)).le.trans
     (by norm_num)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

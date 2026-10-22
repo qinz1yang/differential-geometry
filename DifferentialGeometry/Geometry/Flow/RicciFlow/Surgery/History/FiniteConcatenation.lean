@@ -1,9 +1,10 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.SurgeryEventControl
+
 set_option autoImplicit false
 noncomputable section
 open Set
-namespace GC.GeneralFlow
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 structure ConcatenationLayer
@@ -83,4 +84,4 @@ theorem concatenation_layers
   | zero => exact ⟨concatenation_start H K hH hs hm⟩
   | succ i ih => exact ⟨concatenation_step hK i (Classical.choice ih)⟩
 
-end GC.GeneralFlow
+end DifferentialGeometry.RicciFlow.Surgery

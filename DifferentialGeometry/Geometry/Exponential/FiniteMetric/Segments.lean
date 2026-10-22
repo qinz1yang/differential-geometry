@@ -2,16 +2,6 @@ import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.FlowLemmas
 import DifferentialGeometry.Geometry.Exponential.FiniteMetric.UniformNormalCharts
 import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.ShortSegment
 
-/-!
-# Unit-speed segments of a finite metric are geodesics (CM2.a)
-
-For a `C^{r+1}` metric, `r ≥ 2`, every unit-speed metric segment `c : [0, ℓ] → M` is an orbit of
-the ported geodesic flow (`exists_geodesicFlow_eq_of_segment`), equivalently
-`c t = exp_{c 0} (t • u)` with `|u| = 1` (`exists_expMap_eq_of_segment`). The short case is CM1.e
-(`eq_expMap_of_short_segment`); the general case continues along the segment with one uniform
-normal-chart radius over its compact image.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -31,14 +21,11 @@ attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddC
 variable {r : ℕ∞}
   (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
 
-/-! ## CM2.a: unit-speed segments are geodesics -/
-
 section Segments
 
 variable [NeZero (Module.finrank ℝ E)]
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
 
-/-- A short segment from the centre of a normal chart is an orbit of the geodesic flow. -/
 theorem exists_geodesicFlow_eq_of_short_segment (hr : 2 ≤ r)
     (hnorm : ∀ (x : M) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w)))
     {x : M} {ρ : ℝ} (e : OpenPartialHomeomorph E M)
@@ -64,8 +51,6 @@ theorem exists_geodesicFlow_eq_of_short_segment (hr : 2 ≤ r)
     (g.mem_expDomain_smul_iff hr1 (x := x) (v := u) (t := t)).mp (he.2.2.1 _ hsrc).1
   exact ⟨hD, (hc t ht).trans (g.expMap_smul_eq_proj_geodesicFlow hr1 x u t hD)⟩
 
-/-- **CM2.a** Every unit-speed metric segment of a finite metric (`C^{r+1}`, `r ≥ 2`) is an orbit
-of the ported geodesic flow. (Frozen form minus the unused `0 ≤ ℓ`.) -/
 theorem exists_geodesicFlow_eq_of_segment (hr : 2 ≤ r)
     (hnorm : ∀ (x : M) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w)))
     {c : ℝ → M} {ℓ : ℝ}
@@ -184,17 +169,6 @@ theorem exists_geodesicFlow_eq_of_segment (hr : 2 ≤ r)
   have hres := key k (hkt.trans ht.2) (t - k * h) hτ
   rwa [add_sub_cancel] at hres
 
-/-- The frozen form of CM2.a (with the unused `0 ≤ ℓ`). -/
-example (hr : 2 ≤ r)
-    (hnorm : ∀ (x : M) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w)))
-    {c : ℝ → M} {ℓ : ℝ} (_hℓ : 0 ≤ ℓ)
-    (hseg : ∀ s ∈ Icc 0 ℓ, ∀ t ∈ Icc 0 ℓ, dist (c s) (c t) = |s - t|) :
-    ∃ u : E, g.inner (c 0) u u = 1 ∧ ∀ t ∈ Icc 0 ℓ,
-      ((⟨c 0, u⟩ : TangentBundle I M), t) ∈ g.geodesicFlowDomain ∧
-      c t = (g.geodesicFlow (⟨c 0, u⟩ : TangentBundle I M) t).proj :=
-  exists_geodesicFlow_eq_of_segment g hr hnorm hseg
-
-/-- CM2.a, exponential form: a unit-speed segment is `t ↦ exp_{c 0} (t u)`. -/
 theorem exists_expMap_eq_of_segment (hr : 2 ≤ r)
     (hnorm : ∀ (x : M) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w)))
     {c : ℝ → M} {ℓ : ℝ}

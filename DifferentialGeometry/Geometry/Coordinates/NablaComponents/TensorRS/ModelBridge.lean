@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Coordinates.NablaComponents.TensorRS.Basic
+
 open DifferentialGeometry.Tensor.Multilinear
 
 set_option autoImplicit false
@@ -287,6 +288,5 @@ theorem modelDeriv_eq_coordDerivRSAt {r s : ℕ}
   rw [hfd]
   rw [hS]
   rfl
-
 
 end DifferentialGeometry.Tensor.Coordinates

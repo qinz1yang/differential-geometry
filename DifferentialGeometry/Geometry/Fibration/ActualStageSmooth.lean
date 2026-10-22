@@ -1,23 +1,5 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageStepPoint
 
-/-!
-# GAF02 step 5: smoothness of the stage maps along the stage outputs (CFS18)
-
-Blueprint `master207B.tex`, GAF02 (B:5797) proof, smoothness: each stage map
-`Ψ = adjustmentMap Q P ψ` is smooth near every point `f p` of the preceding stage output — off the
-closed support of `ψ` it is the identity near `f p`; on it, CFS31's localization and CFS16's half
-tube put `π_Q f(p)` into a ball `B(x, Σρ(sel x))`, `x ∈ S`, where the stage projection is smooth.
-Hence `Ψ ∘ f` is smooth when `f` is.
-
-* `adjustmentMap_contDiffAt_GAF6`, `adjustmentMap_contDiffAt_of_notMem_GAF6`: the two local cases.
-* `stage_step_mem_ball_GAF6`: CFS16's half tube without the projection bounds.
-* `stage_step_contDiffAt_point_GAF6`: `Ψ` is smooth at `f p`.
-* `contMDiff_comp_of_contDiffAt_GAF6`: `Ψ ∘ f` is smooth on the manifold.
-* `projected_stage_map_GAF6`: `π_Q ∘ a` keeps CFS14 (3)'s value/derivative bounds of `a` (planes
-  in `Q`, centres in `Q`), is `Q`-valued, and is smooth where `a` is (the stage projections
-  `P_k = π_{Q_k} ∘ a_k` of CFS31).
--/
-
 set_option autoImplicit false
 
 open Filter Set Metric
@@ -29,7 +11,6 @@ open DifferentialGeometry.Analysis
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
 
-/-- On the closed support: `Ψ` is smooth at `y` when `P` is smooth at `π_Q y` and `ψ` at `y`. -/
 theorem adjustmentMap_contDiffAt_GAF6 (Q : Submodule ℝ H) [Q.HasOrthogonalProjection]
     {P : H → H} {ψ : H → ℝ} {y : H} (hP : ContDiffAt ℝ ∞ P (Q.starProjection y))
     (hψ : ContDiffAt ℝ ∞ ψ y) : ContDiffAt ℝ ∞ (adjustmentMap Q P ψ) y := by
@@ -38,7 +19,6 @@ theorem adjustmentMap_contDiffAt_GAF6 (Q : Submodule ℝ H) [Q.HasOrthogonalProj
   have hPQ : ContDiffAt ℝ ∞ (fun x => P (Q.starProjection x)) y := hP.comp y hQ
   exact contDiffAt_id.add (hψ.smul (hPQ.sub hQ))
 
-/-- Off the closed support: `Ψ` is the identity near `y`, hence smooth at `y`. -/
 theorem adjustmentMap_contDiffAt_of_notMem_GAF6 (Q : Submodule ℝ H) [Q.HasOrthogonalProjection]
     (P : H → H) {ψ : H → ℝ} {y : H} (hy : y ∉ tsupport ψ) :
     ContDiffAt ℝ ∞ (adjustmentMap Q P ψ) y :=
@@ -46,8 +26,6 @@ theorem adjustmentMap_contDiffAt_of_notMem_GAF6 (Q : Submodule ℝ H) [Q.HasOrth
 
 variable {X : Type*}
 
-/-- **CFS16's half tube**: with `E ≤ 3Σ/10` and the preimage ratio, a localized point has
-`π_Q f(p) ∈ B(x, Σρ(sel x))`, `x = π_Q F(p)`. -/
 theorem stage_step_mem_ball_GAF6 (Q : Submodule ℝ H) [Q.HasOrthogonalProjection] (S : Set H)
     (sel : H → X) (ρ : X → ℝ) {sg E : ℝ} (hsg : 0 < sg) (hE : E ≤ 3 * sg / 10)
     (F f : X → H) {p : X} (hρp : 0 < ρ p) (hxS : Q.starProjection (F p) ∈ S)
@@ -68,8 +46,6 @@ theorem stage_step_mem_ball_GAF6 (Q : Submodule ℝ H) [Q.HasOrthogonalProjectio
   have hsel0 : 0 < ρ (sel (Q.starProjection (F p))) := by linarith
   nlinarith
 
-/-- **The stage map is smooth at every point of the preceding output** (CFS18): either `f p` is
-off the closed support of `ψ`, or it localizes into a ball where the stage projection is smooth. -/
 theorem stage_step_contDiffAt_point_GAF6 (Q : Submodule ℝ H) [Q.HasOrthogonalProjection]
     (S : Set H) (sel : H → X) (ρ : X → ℝ) (Pst : H → H) (ψ : H → ℝ) {sg E : ℝ} (hsg : 0 < sg)
     (hE : E ≤ 3 * sg / 10)
@@ -90,15 +66,11 @@ theorem stage_step_contDiffAt_point_GAF6 (Q : Submodule ℝ H) [Q.HasOrthogonalP
 variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] {G : Type*} [TopologicalSpace G]
   {I : ModelWithCorners ℝ E' G} {M : Type*} [TopologicalSpace M] [ChartedSpace G M]
 
-/-- A map smooth at every point of the image of a smooth manifold map gives a smooth composite. -/
 theorem contMDiff_comp_of_contDiffAt_GAF6 {f : M → H} {Ψ : H → H}
     (hf : ContMDiff I 𝓘(ℝ, H) ∞ f) (hΨ : ∀ p, ContDiffAt ℝ ∞ Ψ (f p)) :
     ContMDiff I 𝓘(ℝ, H) ∞ (Ψ ∘ f) :=
   fun p => (hΨ p).contMDiffAt.comp p (hf p)
 
-/-- **The projected stage map** `π_Q ∘ a`: if the planes and the centres lie in `Q`, it keeps
-CFS14 (3)'s value and derivative bounds of `a` on every ball, takes values in `Q`, and is smooth
-wherever `a` is. -/
 theorem projected_stage_map_GAF6 (Q : Submodule ℝ H) [Q.HasOrthogonalProjection] (S : Set H)
     (r : H → ℝ) (plane : H → Submodule ℝ H) [∀ x, (plane x).HasOrthogonalProjection]
     (hplane : ∀ x ∈ S, plane x ≤ Q) (hSQ : S ⊆ Q) (a : H → H) {Ξ : ℝ}

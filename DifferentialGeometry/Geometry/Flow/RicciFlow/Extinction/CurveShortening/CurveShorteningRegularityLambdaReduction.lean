@@ -6,7 +6,7 @@ open Bundle Manifold Set MeasureTheory
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -234,4 +234,4 @@ theorem curveShorteningRegularityLambdaFrontier_of_exists_uniformEstimate {L₀ 
         curveShorteningRegularityLambdaUniformEstimate B L₀ Θ₀ δ r₀ A) :
     CurveShorteningRegularityLambdaFrontier B L₀ Θ₀ := h
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening

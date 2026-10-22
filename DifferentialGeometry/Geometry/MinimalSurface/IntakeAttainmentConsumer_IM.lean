@@ -14,9 +14,6 @@ variable {M : Type*} [TopologicalSpace M]
   [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [IsManifold (𝓡 3) ∞ M]
   [T3Space M]
 
-/-- Consumer of the IMS03 attainment kernel: an exact-trace exterior spanning disk `q` whose
-area equals the area of a confined Morrey disk is an attainer of `leastExteriorDiskArea`, the
-infimum is positive, and the prescribed boundary loop is a smooth embedded loop. -/
 theorem exists_attainer_data_of_morrey_exactTrace_IM
     (g : SmoothRiemannianMetric (𝓡 3) M) (U : TopologicalSpace.Opens M)
     (G : SmoothRiemannianMetric (𝓡 3) U) {W : Set M}

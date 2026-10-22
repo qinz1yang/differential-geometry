@@ -4,23 +4,15 @@ import DifferentialGeometry.Geometry.Curvature.RicciRestriction
 
 set_option autoImplicit false
 
-/-!
-# CH12-S93 / G1a: Ricci naturality through the survivor chart of an event
-
-`ricci_survivor_chart_S93` : the survivor chart `E : terminalRegularOpen ⇢ stage i.succ` of an event is an
-isometry from the terminal metric to the output metric on its source; hence
-`Ric_{output}(E z)(dE v, dE v) = Ric_{terminal}(z)(v, v)`.
--/
-
 noncomputable section
 
 open Set Filter Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
+  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
-  DifferentialGeometry.Geometry.Riemannian GC.LongTime
+  DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff Topology
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u v
 
@@ -86,7 +78,6 @@ theorem defectAllAt_of_stage_S93 (K : ObservedHistory.{u}) (j0 : Fin (K.eventCou
   subst hact
   exact h
 
-/-- Restricted metric: Ricci and inner product at a subtype point, as the unrestricted ones. -/
 theorem ricci_restrict_S93 {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold ThreeModel ∞ M] [T2Space M] [BoundarylessManifold ThreeModel M]
     (g : SmoothRiemannianMetric ThreeModel M) (U : TopologicalSpace.Opens M) (x : U)
@@ -100,8 +91,6 @@ theorem ricci_restrict_S93 {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeS
     (mfderiv_subtype_val_apply (I := ThreeModel) U x v)
     (mfderiv_subtype_val_apply (I := ThreeModel) U x v)
 
-/-- **Closed step at an event time** (survival and defect): `Weak η` on `[t, τ)` gives `Weak η` at the
-event time `τ = time i.succ` on the new stage (left limit of the vector defect through the survivor chart). -/
 theorem weak_closed_event_S93 (K : ObservedHistory.{u}) {i : Fin K.eventCount}
     {pr : CutoffParameters} (R : GeometricCutoffRecord K i pr) {Λ η t : ℝ} (hΛ : 1 ≤ Λ)
     (hKΛ : 2 * (9 * 189) < Λ ^ 2) (hδ : ∀ j, R.delta j ≤ 1 / 8646) (hη : η ≤ 1) (ht0 : 0 < t)
@@ -160,4 +149,4 @@ theorem weak_closed_event_S93 (K : ObservedHistory.{u}) {i : Fin K.eventCount}
   rw [hRic, hInn]
   exact hdefT
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

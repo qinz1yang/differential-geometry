@@ -3,26 +3,13 @@ import DifferentialGeometry.Geometry.Fibration.ActualStageChainFc38RowFinalAppli
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdp06RowEventualFCW
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainZeroExclusionM1Applications
 
-/-!
-# Consumer of the FDC04 complete row (G5): the final closed family, eventual form
-
-Lane S-FDC04b (`_FD4`), group G5. `eventually_fdc04_row_complete_C14Z_FD4`: on the final closed
-family `LocalChartPacketsC14Z`, on the merged tail of `eventually_edp06_row_C14Z_FCW` (FDC02's
-limit argument and EDP06's first clause `∂X₂ ⊆ X₁`), for EVERY chain with (JA), stage bases `A`
-and every `K₃, D₃` with ZSP04's five properties (and `5 ≤ K`, the register's): FDC02's compactness
-`hcpt` holds, `Gaf02ChainEJA.fdc04_row_complete_FD4` holds with it (FDC04 row, whole EDP05 row
-with `edge_disk_in_face_EFE`, FC38's final row), and the corner part of EDP06 holds with the
-membership of the rim point in the circle domain PRODUCED (not assumed). The numerics are the
-register's (those of `eventually_fc38_row_final_C14Z_FCW`). Empty edge family: vacuous.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -41,8 +28,6 @@ attribute [local instance] LocalChartPackets.instMetricN LocalChartPackets.instC
 open DifferentialGeometry.Topology.Handle in
 attribute [local instance] closedCellChartedSpaceSucc closedCellIsManifold
 
-/-- **FDC04, the complete row on the final closed family, eventual form** (see the module
-docstring). -/
 theorem eventually_fdc04_row_complete_C14Z_FD4 {Δ β₂ Λ₀ : ℝ} (hΔ : 100 ≤ Δ)
     (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1 / 1000000) (hΛ₀ : 0 < Λ₀) :
     ∃ Lc η₀ : ℝ, 0 < Lc ∧ 0 < η₀ ∧ ∃ w₀ : ℝ, 0 < w₀ ∧

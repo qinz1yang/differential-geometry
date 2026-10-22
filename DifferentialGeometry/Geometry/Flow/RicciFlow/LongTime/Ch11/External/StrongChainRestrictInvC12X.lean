@@ -1,31 +1,16 @@
 import Batteries.Tactic.OpenPrivate
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.External.StrongChainRestrictC12X
 
-/-!
-# Full history strong necks: from a restriction back to the history; casts (C12X, S16 G4 / G2)
-
-Companion of `StrongChainRestrictC12X` (G1):
-
-* `historyStrongNeckFull_of_restrict_C12X` (TB⁻¹): a full neck of `H.restrict b` at `k` is a full
-  neck of `H` at `castLE k` (the step's old-window maintenance `L.strong ↦ R.strong` goes through
-  `L.history ≅ J.restrict E` (TA) and then TB⁻¹, `out/CH12X-S16-PRODUCER-SPEC.md` §3);
-* `incomingAgree_of_restrict_C12X`, `incomingAgree_of_samePresentation_C12X`: the incoming-slab
-  agreement clause at an arbitrary stage along TB⁻¹ / TA;
-* casts along stage equalities (`s16d_castPoint`, `s16d_castSlab`), the scalar equality
-  `s16d_scalar_eq`, and the witness transport `s16d_witness_transport` which also reflects the
-  neck alternative (needed to keep "W is a neck ⇒ strong neck" through a cast).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set TopologicalSpace
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open private ObservedHistory.s16d_rawBody ObservedHistory.s16d_full_iff_rawBody
   ObservedHistory.s16d_rawBody_transfer ObservedHistory.s16d_traceOfRestrict from
@@ -35,7 +20,6 @@ universe u
 
 namespace ObservedHistory
 
-/-- **TB⁻¹**：a full neck of `H.restrict b` at `k` is a full neck of `H` at `castLE k`. -/
 theorem historyStrongNeckFull_of_restrict_C12X (H : ObservedHistory.{u})
     (b : Icc (0 : ℝ) H.horizon) (k : Fin ((H.restrict b).eventCount + 1)) {s : ℝ}
     (G : ((H.restrict b).stage k).IncomingSlab ((H.restrict b).time k) s) {eps : ℝ}
@@ -77,7 +61,6 @@ theorem historyStrongNeckFull_of_restrict_C12X (H : ObservedHistory.{u})
     (H.backwardSurvivorMap_eq_point _ _ _ j.castSucc hj (j.castSucc_lt_succ.le.trans hl)
       ⟨x.val, hO.symm ▸ x.property⟩ (ObservedHistory.s16d_traceOfRestrict H b A)).symm
 
-/-- Incoming-slab agreement clause along TB⁻¹ (any stage, on a window inside its domain). -/
 theorem incomingAgree_of_restrict_C12X (H : ObservedHistory.{u}) (b : Icc (0 : ℝ) H.horizon)
     (k : Fin ((H.restrict b).eventCount + 1)) {s : ℝ}
     (G : ((H.restrict b).stage k).IncomingSlab ((H.restrict b).time k) s) {t : ℝ}
@@ -91,7 +74,6 @@ theorem incomingAgree_of_restrict_C12X (H : ObservedHistory.{u}) (b : Icc (0 : �
   rw [hagree τ hτ]
   exact eq_of_heq (H.restrict_stageMetric b k τ (hdom τ hτ))
 
-/-- Incoming-slab agreement clause along `SamePresentation` (any matched stage). -/
 theorem incomingAgree_of_samePresentation_C12X {H K : ObservedHistory.{u}}
     (R : H.SamePresentation K) {k : Fin (H.eventCount + 1)} {k' : Fin (K.eventCount + 1)}
     (hk : k.val = k'.val) {s t : ℝ} {G : (H.stage k).IncomingSlab (H.time k) s}
@@ -114,9 +96,6 @@ theorem incomingAgree_of_samePresentation_C12X {H K : ObservedHistory.{u}}
 
 end ObservedHistory
 
-/-! ## Casts along stage equalities -/
-
-/-- Cast a point along a stage equality. -/
 def s16d_castPoint {P Q : OrientedThreeStage.{u}} (h : P = Q) (x : P.Carrier) : Q.Carrier :=
   h ▸ x
 
@@ -125,7 +104,6 @@ theorem s16d_castPoint_heq {P Q : OrientedThreeStage.{u}} (h : P = Q) (x : P.Car
   cases h
   rfl
 
-/-- Cast an incoming slab along a stage equality and a start-time equality. -/
 def s16d_castSlab {P Q : OrientedThreeStage.{u}} {a a' s : ℝ} (hP : P = Q) (ha : a = a')
     (G : P.IncomingSlab a s) : Q.IncomingSlab a' s := by
   subst hP
@@ -138,7 +116,6 @@ theorem s16d_castSlab_heq {P Q : OrientedThreeStage.{u}} {a a' s : ℝ} (hP : P 
   subst ha
   rfl
 
-/-- Scalar curvature agrees along a stage equality with `HEq` metrics and points. -/
 theorem s16d_scalar_eq {P Q : OrientedThreeStage.{u}} (h : P = Q) {g : P.Metric}
     {g' : Q.Metric} (hg : HEq g g') {x : P.Carrier} {y : Q.Carrier} (hx : HEq x y) :
     metricScalarAt g x = metricScalarAt g' y := by
@@ -147,7 +124,6 @@ theorem s16d_scalar_eq {P Q : OrientedThreeStage.{u}} (h : P = Q) {g : P.Metric}
   cases eq_of_heq hx
   rfl
 
-/-- Witness transport along a stage equality; the neck alternative is reflected. -/
 theorem s16d_witness_transport {P Q : OrientedThreeStage.{u}} (h : P = Q) {g : P.Metric}
     {g' : Q.Metric} (hg : HEq g g') {x : P.Carrier} {y : Q.Carrier} (hx : HEq x y)
     {ε C1 C2 : ℝ} (W : SpatialCanonicalWitness g ε C1 C2 x) (hW : W.capTubeHasNeckChart ε) :
@@ -159,6 +135,6 @@ theorem s16d_witness_transport {P Q : OrientedThreeStage.{u}} (h : P = Q) {g : P
   cases eq_of_heq hx
   exact ⟨W, hW, fun nk hnk => ⟨nk, hnk⟩⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end

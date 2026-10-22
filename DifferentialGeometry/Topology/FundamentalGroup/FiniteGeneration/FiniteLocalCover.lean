@@ -4,11 +4,12 @@ import Mathlib.Analysis.Convex.Contractible
 import Mathlib.Analysis.Normed.Module.Convex
 import Mathlib.Geometry.Manifold.ChartedSpace
 import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+
 set_option autoImplicit false
 noncomputable section
 open Set Filter Metric
 open scoped Topology
-namespace GC.Topology
+namespace DifferentialGeometry.Topology
 universe u v
 
 theorem normed_stronglyLocallyContractible (E : Type u) [NormedAddCommGroup E]
@@ -81,4 +82,4 @@ theorem exists_finite_pairwise_simplyConnected_cover (X : Type u)
       rw [dist_comm j.val z] at htri
       linarith
 
-end GC.Topology
+end DifferentialGeometry.Topology

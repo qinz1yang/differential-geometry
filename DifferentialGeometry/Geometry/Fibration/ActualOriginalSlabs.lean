@@ -3,38 +3,13 @@ import DifferentialGeometry.Geometry.Fibration.ActualSlimSlabs
 import DifferentialGeometry.Geometry.Fibration.ActualBlockBudgets
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14ZeroTypesInhabitant
 
-/-!
-# The WHOLE original circle and slim slabs of the final family: compact, enclosed, buffered
-
-Lane C14-FIBRE-PRE, class-(b) derived lemma of dispositions-task53; review 53 §2.1 (GAF07 row:
-compact original closed `4.01ℓ` slab with margin inside the `5ℓ` domain). Physical units on the
-final closed family `LocalChartPacketsC14Z` (projections `circle`, `slim`); the charts live at the
-normalized scale `(ρ(j)⁻¹ d, ρ(j)⁻² g)`, whose topology is the same.
-
-Circle charts (`ℓ = 1`, abstract kernels in `OriginalSlabCompactness.lean`; `η_j =
-cgpCircleCoord`):
-* `LocalChartPacketsC14Z.circle_closedSlab_FPRE`: for `a < 100`, the whole slab
-  `{x ∈ B(j, 200ρ(j)) | ‖η_j x‖ ≤ a}` is compact, lies in `B(j, 102ρ(j))`, and `η_j` maps it onto
-  `B̄(0, a)`.
-* `LocalChartPacketsC14Z.isCompact_iUnion_circle_closedSlab_FPRE`: the union over all circle
-  centres is compact.
-* `LocalChartPacketsC14Z.circle_gaf07_buffer_FPRE`: `Q_j = {‖η_j‖ ≤ 4.01}` compact,
-  `⊆ B(j, 102ρ(j))`, inside the open `Y_j = {‖η_j‖ < 5}` with a physical buffer `δ > 0`.
-Slim charts (`ℓ = 10⁵Δ`; compactness from `isCompact_slimSlab_GAFS`, not re-proved):
-* `LocalChartPacketsC14Z.slim_coord_image_closedSlab_FPRE`: for `a ≤ 905·10³Δ`, `η_j` maps the whole
-  slab `{x ∈ B(j, 10⁶Δρ(j)) | |η_j x| ≤ a}` onto `[-a, a]`.
-* `LocalChartPacketsC14Z.slim_gaf07_buffer_FPRE`: `Q_j = {|η_j| ≤ 4.01ℓ}` compact,
-  `⊆ B(j, .91·10⁶Δρ(j))`, inside the open `Y_j = {|η_j| < 5ℓ}` with a physical buffer `δ > 0`.
-* consumer `original_slabs_pempty_FPRE` on the inhabitant over `PEmpty`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -47,7 +22,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-- The physical ball `B(j, kρ(j))` is the ball of radius `k` of the normalized metric at `j`. -/
 theorem mem_ball_rescale_iff_FPRE {Z : Type*} {m : MetricSpace Z} {r : Z → ℝ} {j x : Z}
     (hj : 0 < r j) {k : ℝ} :
     x ∈ @ball Z (m.rescale (r j)⁻¹ (inv_pos.mpr hj)).toPseudoMetricSpace j k ↔
@@ -65,8 +39,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3}
 
-/-- The circle slab facts in the normalized ball at `j` (kernels of `OriginalSlabCompactness`
-applied to the chart of the final family; `η_j = cgpCircleCoord`). -/
 theorem LocalChartPacketsC14Z.circle_closedSlab_normalized_FPRE
     (P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM) {j : X} (hj : j ∈ P.circle.centres) {a : ℝ} (ha : a < 100) :
@@ -91,8 +63,6 @@ theorem LocalChartPacketsC14Z.circle_closedSlab_normalized_FPRE
   rw [hc] at h1 h2 h3 h4
   exact ⟨h1, h2, h3, h4⟩
 
-/-- **The whole closed circle slab of the final family** (`a < 100`): compact, inside
-`B(j, 102ρ(j))`, and mapped by `η_j` onto `B̄(0, a)`. -/
 theorem LocalChartPacketsC14Z.circle_closedSlab_FPRE
     (P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM) {j : X} (hj : j ∈ P.circle.centres) {a : ℝ} (ha : a < 100) :
@@ -118,7 +88,6 @@ theorem LocalChartPacketsC14Z.circle_closedSlab_FPRE
   · rw [hS]
     exact h3
 
-/-- The union of the whole closed circle slabs (`a < 100`) over all circle centres is compact. -/
 theorem LocalChartPacketsC14Z.isCompact_iUnion_circle_closedSlab_FPRE
     (P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM) {a : ℝ} (ha : a < 100) :
@@ -127,9 +96,6 @@ theorem LocalChartPacketsC14Z.isCompact_iUnion_circle_closedSlab_FPRE
   have := P.circle.finite_centres.to_subtype
   exact isCompact_iUnion fun j => (P.circle_closedSlab_FPRE j.2 ha).1
 
-/-- **GAF07's circle slab buffer on the final family** (`ℓ = 1`): `Q_j = {x ∈ B(j, 200ρ(j)) |
-‖η_j x‖ ≤ 4.01}` is compact and lies in `B(j, 102ρ(j))`; `Y_j = {x ∈ B(j, 200ρ(j)) | ‖η_j x‖ < 5}`
-is open; some closed physical `δ`-thickening of `Q_j`, `δ > 0`, lies in `Y_j`. -/
 theorem LocalChartPacketsC14Z.circle_gaf07_buffer_FPRE
     (P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM) {j : X} (hj : j ∈ P.circle.centres) :
@@ -157,8 +123,6 @@ theorem LocalChartPacketsC14Z.circle_gaf07_buffer_FPRE
   refine ⟨hQ, hsub, hY, ?_⟩
   exact hQ.exists_cthickening_subset_open hY fun x hx => ⟨hx.1, by linarith [hx.2]⟩
 
-/-- **The slim coordinate maps the whole closed slab onto `[-a, a]`** (`a ≤ 905·10³Δ`; LFR20's
-`surjective`, physical form). -/
 theorem LocalChartPacketsC14Z.slim_coord_image_closedSlab_FPRE
     (P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM) {j : X} (hj : j ∈ P.slim.centres) {a : ℝ} (ha : a ≤ 905 * 10 ^ 3 * Δ) :
@@ -185,10 +149,6 @@ theorem LocalChartPacketsC14Z.slim_coord_image_closedSlab_FPRE
   let kR : CompleteSpace X := (mX.rescale_completeSpace_iff (ρ j)⁻¹ (inv_pos.mpr (hρ j))).mpr hMc
   exact Pk.coord_image_closedSlab_FPRE ha
 
-/-- **GAF07's slim slab buffer on the final family** (`ℓ = 10⁵Δ`, `0 < Δ`): `Q_j = {x ∈
-B(j, 10⁶Δρ(j)) | |η_j x| ≤ 4.01ℓ}` is compact (`isCompact_slimSlab_GAFS`) and lies in
-`B(j, .91·10⁶Δρ(j))`; `Y_j = {x ∈ B(j, 10⁶Δρ(j)) | |η_j x| < 5ℓ}` is open; some closed physical
-`δ`-thickening of `Q_j`, `δ > 0`, lies in `Y_j`. -/
 theorem LocalChartPacketsC14Z.slim_gaf07_buffer_FPRE
     (P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM) (hΔ : 0 < Δ) {j : X} (hj : j ∈ P.slim.centres) :
@@ -219,18 +179,13 @@ end Family
 
 section Consumer
 
-/-- The metric on `PEmpty` (the same term as the instance of `metricPEmpty_FAM`). -/
 local instance metricSpacePEmpty_FPRE2 : MetricSpace PEmpty.{1} :=
   (MetricSpace.induced (PEmpty.elim : PEmpty.{1} → ℝ) (fun x => x.elim)
     inferInstance).replaceTopology (by ext s; simp only [Set.eq_empty_of_isEmpty s, isOpen_empty])
 
-/-- The empty three-manifold (the same term as the instance of `metricPEmpty_FAM`). -/
 local instance chartedSpacePEmpty_FPRE2 : ChartedSpace E3 PEmpty.{1} :=
   ChartedSpace.empty E3 PEmpty.{1}
 
-/-- **Consumer on the structural inhabitant over `PEmpty`**: the final family over the empty
-three-manifold has compact unions of whole closed circle slabs, and the circle and slim GAF07
-buffers at every centre. -/
 theorem original_slabs_pempty_FPRE (Λ : ℝ) (β : ℕ → ℝ) (Δ σs : ℝ) (K : ℕ)
     (σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ) (hΔ : 0 < Δ) :
     ∃ P : LocalChartPacketsC14Z PEmpty.{1} metricPEmpty_FAM (fun a => a.elim) (fun a => a.elim)

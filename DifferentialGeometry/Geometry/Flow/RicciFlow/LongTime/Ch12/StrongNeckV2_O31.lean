@@ -1,36 +1,25 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.StrongNeckTrace_O31
 
-/-!
-# CH12-O31, group 5b: `hStrong v2 ⇒ hStrong v1` (`[FROZEN v2] CH12-O31 hStrong`)
-
-The neck branch of hStrong v2 carries a regular open backward trace `E` of `U` on the window
-`[a, s.time]`, `a = s.time − R(x)⁻¹`, with `S.base.metric v = E(v)^* g_H(v)` for every `v` in the
-window (surgery allowed outside `U`), the terminal identification and the strong neck.  Dropping
-the window data gives the old `[FROZEN] CH12-O23 hStrong`, so every delivered v1 consumer is fed
-from v2.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Topology
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian Set Filter
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Perelman
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff ENNReal NNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {δ : ℝ → ℝ}
 
-/-- **hStrong v2 ⇒ hStrong v1** (`[FROZEN v2] CH12-O31 hStrong`). -/
-theorem hStrong_v1_of_v2_O31 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
+theorem hStrong_v1_of_v2_O31 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (hStrong2 : ∃ T : ℝ, ∀ s : RegularSlice F.observation, T ≤ s.time →
       ∀ x : s.stage.Carrier,
       ∀ hR : (Hp.parameters.neckRadius s.time ^ 2)⁻¹ < metricScalarAt s.metric x,
@@ -75,4 +64,4 @@ theorem hStrong_v1_of_v2_O31 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
   obtain ⟨U, hxU, _a, _E, S, -, hS, -, hterm, hneck⟩ := hnk nk hnk'
   exact ⟨U, hxU, S, hS, hterm, hneck⟩
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

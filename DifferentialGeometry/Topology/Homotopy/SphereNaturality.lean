@@ -1,8 +1,6 @@
 import DifferentialGeometry.Topology.Homotopy.SphereClasses
 import DifferentialGeometry.Topology.Homotopy.BasedMap
 
-
-
 noncomputable section
 
 open Set Function ContinuousMap
@@ -11,8 +9,6 @@ open scoped Topology
 namespace DifferentialGeometry.Topology
 
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
-
-
 
 theorem genLoopSphereHomeomorph_natural (n : ℕ) (f : C(X, Y))
     (x : X) (y : Y) (hf : f x = y) (Γ : GenLoop (Fin (n + 1)) X x) :
@@ -24,7 +20,6 @@ theorem genLoopSphereHomeomorph_natural (n : ℕ) (f : C(X, Y))
     genLoopSphereHomeomorph_projection]
   rfl
 
-
 def freeSpherePostcompose (n : ℕ) (f : C(X, Y)) :
     ZerothHomotopy C(Metric.sphere (0 : EuclideanSpace ℝ (Fin (n + 2))) 1, X) →
       ZerothHomotopy C(Metric.sphere (0 : EuclideanSpace ℝ (Fin (n + 2))) 1, Y) :=
@@ -35,7 +30,6 @@ def freeSpherePostcompose (n : ℕ) (f : C(X, Y)) :
     (Γ : C(Metric.sphere (0 : EuclideanSpace ℝ (Fin (n + 2))) 1, X)) :
     freeSpherePostcompose n f (ZerothHomotopy.mk Γ) = ZerothHomotopy.mk (f.comp Γ) := rfl
 
-
 theorem homotopyGroupToFreeSphere_natural (n : ℕ) (f : C(X, Y))
     (x : X) (y : Y) (hf : f x = y) (a : HomotopyGroup (Fin (n + 1)) X x) :
     homotopyGroupToFreeSphere n y (homotopyGroupBasedMap f x y hf a) =
@@ -43,8 +37,6 @@ theorem homotopyGroupToFreeSphere_natural (n : ℕ) (f : C(X, Y))
   induction a using Quotient.inductionOn with
   | h Γ =>
     exact congrArg ZerothHomotopy.mk (genLoopSphereHomeomorph_natural n f x y hf Γ)
-
-
 
 theorem homotopyGroupToFreeSphere_ne_constant_iff [SimplyConnectedSpace X]
     (n : ℕ) (x : X) (a : HomotopyGroup (Fin (n + 1)) X x) :

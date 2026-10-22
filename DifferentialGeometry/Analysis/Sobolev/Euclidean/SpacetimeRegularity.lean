@@ -59,7 +59,6 @@ theorem contDiffOn_of_continuousOn_mixed_weak_partial_tree
       simpa only [Ω₁, mem_preimage, ContinuousLinearEquiv.apply_symm_apply] using hp)
   simpa only [Function.comp_def, ContinuousLinearEquiv.apply_symm_apply] using hcomp
 
-
 theorem contDiffOn_of_continuousOn_finite_time_weak_partial_trees
     {a b : ℝ} {Ω : Set E} (hΩ : IsOpen Ω) {m K : ℕ}
     (hKm : (m : ℝ) + (d + 1 : ℝ) / 2 < K)

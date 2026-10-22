@@ -22,9 +22,6 @@ open scoped Topology ContDiff Manifold
 
 namespace DifferentialGeometry.Geometry
 
--- The following three private proofs are exact reuse of the already checked
--- bounded-gauge and boundary-Cauchy receiving mechanics. Only private visibility
--- replaces the old gauge consumer's public visibility; no supplier is changed.
 private theorem integrable_and_integral_realTestDbar_eq_zero
     {φ : ℂ → ℝ} (hφ : ContDiff ℝ 1 φ) (hc : HasCompactSupport φ) :
     Integrable (fun z : ℂ =>
@@ -51,8 +48,6 @@ private theorem integrable_and_integral_realTestDbar_eq_zero
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [CompleteSpace V]
 
-/-- The gauge is selected once from the same bounded measurable coefficient. Its literal
-ambient representative agrees at every disk point and satisfies the weak equation there. -/
 private theorem bounded_measurable_unit_gauge_with_weak_equation
     (a : ℂ) (R : ℝ) (hR : 0 < R)
     (A : closedBall a R → V →L[ℂ] V)
@@ -112,7 +107,6 @@ private theorem bounded_measurable_unit_gauge_with_weak_equation
       rw [integral_add hconst hCi, integral_smul_const (f := D) (c := (1 : V →L[ℂ] V)),
         hDzero, zero_smul, zero_add]
       exact hC
-
 
 private theorem pair_eq_zero_on_half_ball_of_dbar_bound
     (a : ℂ) (R C : ℝ) (hR : 0 < R) (hC : 0 ≤ C) (hk : 4 * R * C < 1 / 2)
@@ -174,9 +168,6 @@ private theorem pair_eq_zero_on_half_ball_of_dbar_bound
     rfl
   simpa only [hH hz, Pi.zero_apply, map_zero] using hfactor.symm
 
-
--- This scalar step is internal to the two-map receiving theorem. The actual
--- nonempty open zero set is obtained from the approaching image germs below.
 private theorem scalar_zero_germ_of_closure_interior_zero
     {Ω : Set ℂ} (hΩ : IsOpen Ω) {v : ℂ → ℝ} {B : ℂ → ℂ} {q : ℂ → ℝ}
     (hv : ContDiffOn ℝ ∞ v Ω) (hB : ContDiffOn ℝ ∞ B Ω)
@@ -215,7 +206,6 @@ private theorem scalar_zero_germ_of_closure_interior_zero
     with z hz
   exact ((planarGradientSection_eq_zero_iff v z).mp (hvanish hz)).1
 
--- B67's limit factorization, with the two literal maps kept separate.
 private theorem range_fderiv_le_of_two_map_germ_limit
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     {X₁ X₂ : ℂ → E} {s₁ s₂ : Set ℂ}
@@ -660,10 +650,6 @@ private theorem image_germs_eq_of_regular_interior_limit_of_disk_map_data
     rw [← hmap₁, ← hmap₂, Filter.map_map, Filter.map_map]
     exact Filter.map_congr hgraphs
 
-/-- Image-germ equality of two actual Morrey disks persists at regular interior
-limit points. The two disks retain their own traces and the same original
-metric. Rank is needed only at the two limit points. No global injectivity,
-closedness, transversality alternative, or uniqueness premise is used. -/
 theorem IsMorreyDisk.image_germs_eq_of_regular_interior_limit
     {g : SmoothRiemannianMetric 𝓘(ℝ, E) M} {γ₁ γ₂ : freeLoop M}
     {q₁ q₂ : C(closedDisk, M)}

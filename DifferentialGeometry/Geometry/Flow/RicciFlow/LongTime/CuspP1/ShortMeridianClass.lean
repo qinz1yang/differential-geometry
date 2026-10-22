@@ -3,17 +3,12 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.ShortMeridia
 import DifferentialGeometry.Topology.FundamentalGroup.BasepointChange
 import DifferentialGeometry.Topology.FundamentalGroup.TorusSlope
 
-/-!
-# CP1-A3 (G1): closed geodesic of a prescribed primitive class on a flat torus
--/
-
 set_option autoImplicit false
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Topology Set Function GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Topology Set Function DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff ContinuousMap
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-/-- An automorphism of `ℤ²` sending `w` to `(1, 0)` forces `w` to be primitive. -/
 theorem isCoprime_of_map_eq_CPA3
     (ρ : Multiplicative ℤ × Multiplicative ℤ ≃* Multiplicative ℤ × Multiplicative ℤ)
     (w : Multiplicative ℤ × Multiplicative ℤ) (hw : ρ w = (Multiplicative.ofAdd 1, 1)) :
@@ -34,7 +29,6 @@ theorem isCoprime_of_map_eq_CPA3
   simp only [toAdd_mul, toAdd_zpow, toAdd_ofAdd, smul_eq_mul] at this
   linarith
 
-/-- `z ↦ (z^a, z^b)` is injective for coprime `a, b`. -/
 theorem slope_injective_CPA3 {a b : ℤ} (hab : IsCoprime a b) :
     Function.Injective (Circle.slopeContinuousMap ![a, b]) := by
   obtain ⟨r, s, hrs⟩ := hab
@@ -46,4 +40,4 @@ theorem slope_injective_CPA3 {a b : ℤ} (hab : IsCoprime a b) :
     rw [← zpow_mul, ← zpow_mul, ← zpow_add, mul_comm a r, mul_comm b s, hrs, zpow_one]
   rw [key z, key u, h1, h2]
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

@@ -1,27 +1,6 @@
 import Mathlib.Topology.UnitInterval
 import Mathlib.Topology.Homeomorph.Lemmas
 
-/-!
-# A locally trivial bundle over a closed interval is trivial
-
-Lane C14-ROWS-S (input of FC40, blueprint `master207B.tex` B:7457: a circle-bundle surface over a
-base interval is an annulus). A map `p : E → C` is locally trivial with fibre `F` in the form used
-by the tree's circle-bundle statements (`isOpenMap_of_localTrivialization`): every `c` has a
-neighbourhood `U` and a homeomorphism `p⁻¹(U) ≃ₜ U × F` over `U`. If `C` is homeomorphic to
-`[0, 1]`, there is a global homeomorphism `E ≃ₜ C × F` over `C`.
-
-Proof: a finite subdivision `0 = t₀ ≤ t₁ ≤ …` with each `[tₙ, tₙ₊₁]` inside one trivializing set
-(`exists_monotone_Icc_subset_open_cover_unitInterval`); a trivialization over `{t ≤ tₙ}` is glued
-to the local one over `[tₙ, tₙ₊₁]` after correcting the latter by the fibre homeomorphism over the
-single common point `tₙ` (`glue_trivPair_RWS`). Trivializations are carried as pairs of maps
-`φ : E → F`, `ψ : C → F → E` that are continuous on the relevant closed sets and mutually inverse
-there.
-
-* `exists_trivPair_of_homeomorph_RWS`, `trivPair_mono_RWS`, `glue_trivPair_RWS`;
-* `exists_homeomorph_unitInterval_prod_RWS`: the case `C = [0, 1]`;
-* `exists_homeomorph_prod_of_homeomorph_unitInterval_RWS`: `C ≃ₜ [0, 1]`.
--/
-
 set_option autoImplicit false
 
 open Set Topology Function
@@ -35,9 +14,6 @@ section Pair
 
 variable {B : Type*} [TopologicalSpace B]
 
-/-- **A local trivialization as a pair of maps**: from `e : p⁻¹(U) ≃ₜ U × F` over `U`, maps
-`φ : E → F`, `ψ : B → F → E` with `φ` continuous on `p⁻¹(U)`, `(t, f) ↦ ψ t f` continuous on
-`U × F`, `p (ψ t f) = t`, `ψ (p x) (φ x) = x` and `φ (ψ t f) = f` over `U`. -/
 theorem exists_trivPair_of_homeomorph_RWS [Nonempty F] (p : E → B) {U : Set B}
     (hU : U.Nonempty) (e : p ⁻¹' U ≃ₜ U × F) (he : ∀ x : p ⁻¹' U, ((e x).1 : B) = p x) :
     ∃ (φ : E → F) (ψ : B → F → E), ContinuousOn φ (p ⁻¹' U) ∧
@@ -82,7 +58,6 @@ theorem exists_trivPair_of_homeomorph_RWS [Nonempty F] (p : E → B) {U : Set B}
       Subtype.ext (hψ t ht f)
     rw [hsub, e.apply_symm_apply]
 
-/-- A trivialization pair over `T` is one over every `S ⊆ T`. -/
 theorem trivPair_mono_RWS {p : E → B} {S T : Set B} (hST : S ⊆ T) {φ : E → F} {ψ : B → F → E}
     (h : ContinuousOn φ (p ⁻¹' T) ∧ ContinuousOn (uncurry ψ) (T ×ˢ univ) ∧
       (∀ t ∈ T, ∀ f, p (ψ t f) = t) ∧ (∀ x, p x ∈ T → ψ (p x) (φ x) = x) ∧
@@ -96,9 +71,6 @@ theorem trivPair_mono_RWS {p : E → B} {S T : Set B} (hST : S ⊆ T) {φ : E �
 
 end Pair
 
-/-- **Gluing two trivialization pairs over `[0, 1]`** along the single common point `a₀`
-(`a = a₀ ≤ b`): pairs over `{t ≤ a}` and `{a ≤ t ≤ b}` give one over `{t ≤ b}`. The second pair is
-corrected by the fibre homeomorphism `g = φ₁ ∘ ψ₂(a₀, ·)` (inverse `g' = φ₂ ∘ ψ₁(a₀, ·)`). -/
 theorem glue_trivPair_RWS {p : E → I} (hp : Continuous p) {a b : ℝ} (hab : a ≤ b) (a₀ : I)
     (ha₀ : (a₀ : ℝ) = a) {φ₁ φ₂ : E → F} {ψ₁ ψ₂ : I → F → E}
     (h₁ : ContinuousOn φ₁ (p ⁻¹' {t | (t : ℝ) ≤ a}) ∧
@@ -124,7 +96,6 @@ theorem glue_trivPair_RWS {p : E → I} (hp : Continuous p) {a b : ℝ} (hab : a
   have ha₁ : a₀ ∈ S₁ := le_of_eq ha₀
   have ha₂ : a₀ ∈ S₂ := ⟨ha₀.ge, ha₀.le.trans hab⟩
   have hpa : ∀ x, (p x : ℝ) = a → p x = a₀ := fun x hx => Subtype.ext (hx.trans ha₀.symm)
-  -- the fibre maps over `a₀` and their continuity
   have hc₁ : Continuous (ψ₁ a₀) :=
     hψ₁.comp_continuous (continuous_const.prodMk continuous_id) fun _ => ⟨ha₁, trivial⟩
   have hc₂ : Continuous (ψ₂ a₀) :=
@@ -149,7 +120,6 @@ theorem glue_trivPair_RWS {p : E → I} (hp : Continuous p) {a b : ℝ} (hab : a
     have h := h41 (ψ₂ a₀ f) (by rw [hx]; exact ha₁)
     rw [hx] at h
     rw [h, h52 a₀ ha₂ f]
-  -- agreement over the common fibre
   have hovφ : ∀ x, p x = a₀ → φ₁ x = φ₁ (ψ₂ a₀ (φ₂ x)) := fun x hx => by
     have h := h42 x (by rw [hx]; exact ha₂)
     rw [hx] at h
@@ -234,9 +204,6 @@ theorem glue_trivPair_RWS {p : E → I} (hp : Continuous p) {a b : ℝ} (hab : a
       rw [hψt, h32 t ht2 _, ite_eq_right hta, h52 t ht2 _]
       exact hgg' f
 
-/-- **A locally trivial bundle over `[0, 1]` is trivial**: for continuous `p : E → [0, 1]` with
-local trivializations `p⁻¹(U) ≃ₜ U × F` over `U` (`F` nonempty), there is a homeomorphism
-`Θ : E ≃ₜ [0, 1] × F` with `(Θ x).1 = p x`. -/
 theorem exists_homeomorph_unitInterval_prod_RWS [Nonempty F] (p : E → I) (hp : Continuous p)
     (hloc : ∀ t, ∃ U ∈ 𝓝 t, ∃ e : p ⁻¹' U ≃ₜ U × F, ∀ x : p ⁻¹' U, ((e x).1 : I) = p x) :
     ∃ Θ : E ≃ₜ I × F, ∀ x, (Θ x).1 = p x := by
@@ -286,7 +253,6 @@ theorem exists_homeomorph_unitInterval_prod_RWS [Nonempty F] (p : E → I) (hp :
            continuous_toFun := hp.prodMk hφ
            continuous_invFun := hψ }, fun _ => rfl⟩
 
-/-- **A locally trivial bundle over a space homeomorphic to `[0, 1]` is trivial.** -/
 theorem exists_homeomorph_prod_of_homeomorph_unitInterval_RWS [Nonempty F] {C : Type*}
     [TopologicalSpace C] (φC : C ≃ₜ I) (p : E → C) (hp : Continuous p)
     (hloc : ∀ c, ∃ U ∈ 𝓝 c, ∃ e : p ⁻¹' U ≃ₜ U × F, ∀ x : p ⁻¹' U, ((e x).1 : C) = p x) :

@@ -2,18 +2,6 @@ import DifferentialGeometry.Topology.ClosedBall.UnitDisk
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Topology.Order.ProjIcc
 
-/-!
-# A closed disk with a collar attached along its boundary is a closed disk
-
-Let `h : Disk (m+1) → X` be a continuous injection and `c : S^m × [0,1] → X` a continuous injection
-with `c (θ, 0) = h θ` on the boundary sphere and `range h ∩ range c = h(∂)`.  Then the radial gluing
-`x ↦ h (2x)` for `‖x‖ ≤ 1/2`, `x ↦ c (x/‖x‖, 2‖x‖ - 1)` for `‖x‖ ≥ 1/2` is a continuous injection
-`Disk (m+1) → X` onto `range h ∪ range c`, whose boundary sphere goes onto the far end `c(S^m × {1})`.
-
-Used twice by lane SF-C: for FC40b (a disk with an annulus attached, then a second disk, is a sphere)
-and for LFR24's smooth disk (a topological disk sublevel with a product collar).
--/
-
 set_option autoImplicit false
 
 open Set Metric Function
@@ -24,11 +12,9 @@ open DifferentialGeometry.Topology
 
 variable {m : ℕ}
 
-/-- The base point `e₀` of the unit sphere, used as a junk value at the origin. -/
 noncomputable def collarSpherePoint (m : ℕ) : sphere (0 : EuclideanSpace ℝ (Fin (m + 1))) 1 :=
   ⟨EuclideanSpace.single 0 1, by simp⟩
 
-/-- The inner radial piece `x ↦ 2x`, clamped into the unit disk. -/
 noncomputable def collarInner (x : Disk (m + 1)) : Disk (m + 1) :=
   ⟨(2 / max 1 (2 * ‖(x : EuclideanSpace ℝ (Fin (m + 1)))‖)) • (x : EuclideanSpace ℝ (Fin (m + 1))), by
     rw [mem_closedBall_zero_iff, norm_smul, Real.norm_eq_abs,
@@ -37,7 +23,6 @@ noncomputable def collarInner (x : Disk (m + 1)) : Disk (m + 1) :=
     rw [div_mul_eq_mul_div, div_le_one hpos]
     linarith [le_max_right 1 (2 * ‖(x : EuclideanSpace ℝ (Fin (m + 1)))‖)]⟩
 
-/-- The angular coordinate `x/‖x‖` (junk at the origin). -/
 noncomputable def collarAngle (x : Disk (m + 1)) : sphere (0 : EuclideanSpace ℝ (Fin (m + 1))) 1 := by
   classical
   exact if hx : (x : EuclideanSpace ℝ (Fin (m + 1))) = 0 then collarSpherePoint m else
@@ -45,11 +30,9 @@ noncomputable def collarAngle (x : Disk (m + 1)) : sphere (0 : EuclideanSpace �
       rw [mem_sphere_zero_iff_norm, norm_smul, norm_inv, norm_norm,
         inv_mul_cancel₀ (norm_ne_zero_iff.mpr hx)]⟩
 
-/-- The collar coordinate `2‖x‖ - 1`, projected to `[0,1]`. -/
 noncomputable def collarHeight (x : Disk (m + 1)) : Icc (0 : ℝ) 1 :=
   projIcc 0 1 zero_le_one (2 * ‖(x : EuclideanSpace ℝ (Fin (m + 1)))‖ - 1)
 
-/-- The radial gluing of a disk and a collar. -/
 noncomputable def collarGlue {X : Type*} (h : Disk (m + 1) → X)
     (c : sphere (0 : EuclideanSpace ℝ (Fin (m + 1))) 1 × Icc (0 : ℝ) 1 → X) (x : Disk (m + 1)) : X :=
   if ‖(x : EuclideanSpace ℝ (Fin (m + 1)))‖ ≤ 1 / 2 then h (collarInner x) else c (collarAngle x, collarHeight x)
@@ -112,7 +95,6 @@ theorem collarGlue_of_lt {x : Disk (m + 1)} (hx : 1 / 2 < ‖(x : EuclideanSpace
   · exact absurd h' (not_le.mpr hx)
   · rfl
 
-/-- Continuity of the radial gluing, given that `c` and `h` agree on the boundary sphere. -/
 theorem continuous_collarGlue [TopologicalSpace X] (hh : Continuous h) (hc : Continuous c)
     (hmatch : ∀ (θ : sphere (0 : EuclideanSpace ℝ (Fin (m + 1))) 1) (t : Icc (0 : ℝ) 1) (z : Disk (m + 1)), (t : ℝ) = 0 →
       (z : EuclideanSpace ℝ (Fin (m + 1))) = θ → c (θ, t) = h z) :
@@ -135,7 +117,6 @@ theorem continuous_collarGlue [TopologicalSpace X] (hh : Continuous h) (hc : Con
     · rw [collarAngle_coe_of_ne h0, collarInner_coe_of_le hx'.le, hx']
       norm_num
 
-/-- Injectivity of the radial gluing, when the disk meets the collar only at its `0`-end. -/
 theorem injective_collarGlue (hh : Injective h) (hc : Injective c)
     (hinter : ∀ z w, h z = c w → (w.2 : ℝ) = 0) :
     Injective (collarGlue h c) := by
@@ -168,7 +149,6 @@ theorem injective_collarGlue (hh : Injective h) (hc : Injective c)
     have hpos : ‖(y : EuclideanSpace ℝ (Fin (m + 1)))‖⁻¹ ≠ 0 := inv_ne_zero (by linarith)
     exact Subtype.ext (smul_right_injective _ hpos ha)
 
-/-- The range of the radial gluing is the union of the disk and the collar. -/
 theorem range_collarGlue
     (hmatch : ∀ (θ : sphere (0 : EuclideanSpace ℝ (Fin (m + 1))) 1) (t : Icc (0 : ℝ) 1) (z : Disk (m + 1)), (t : ℝ) = 0 →
       (z : EuclideanSpace ℝ (Fin (m + 1))) = θ → c (θ, t) = h z) :
@@ -227,7 +207,6 @@ theorem range_collarGlue
         · rw [collarHeight_coe_of_mem hx.le, hxn]
           ring
 
-/-- The boundary sphere of the glued disk is the far end of the collar. -/
 theorem image_diskSphere_collarGlue :
     collarGlue h c '' diskSphere (m + 1) = c '' {w | (w.2 : ℝ) = 1} := by
   apply Subset.antisymm
@@ -258,9 +237,6 @@ theorem image_diskSphere_collarGlue :
       rw [hθ]
       norm_num
 
-/-- **A disk with a collar is a disk.** If `h` and the collar `c` are continuous injections that
-agree on the boundary sphere and meet only there, the radial gluing is a continuous injection of the
-disk onto `range h ∪ range c`, with boundary the far end of the collar. -/
 theorem exists_disk_of_disk_union_collar [TopologicalSpace X] (hh : Continuous h) (hh' : Injective h)
     (hc : Continuous c) (hc' : Injective c)
     (hmatch : ∀ (θ : sphere (0 : EuclideanSpace ℝ (Fin (m + 1))) 1) (t : Icc (0 : ℝ) 1) (z : Disk (m + 1)), (t : ℝ) = 0 →

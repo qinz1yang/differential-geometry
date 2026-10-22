@@ -4,30 +4,6 @@ import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Bounds.Un
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.BoundedGeometryCanonical
 import DifferentialGeometry.Geometry.Metric.Comparison.CompactBilipschitz
 
-/-!
-# Positive-time slices of curvature-controlled compact flows: bounded geometry (LFR50 part D)
-
-Assembly of part D of the merged LFR50 design (§5). Let `F n : FlowTo (gSeq n) (τ n)` be Ricci
-flows on one closed connected manifold `M` with `T < τ n` and `|Rm| ≤ B` on `[0, T]` (the part-B
-output shape), and let the initial metrics have a common diameter bound `d₀` and a common
-total-volume lower bound `v₀ > 0` (the part-A output). At `t* = T/2` the sequence
-`X = pointedMetricSeq p (fun n => (F n).S.base.metric (T / 2))` satisfies every hypothesis of the
-canonical bounded-geometry compactness supplier
-`exists_canonical_metric_compactness_of_boundedGeometry`
-(`Compactness/CheegerGromov/Pointed/Compactness/BoundedGeometryCanonical.lean`):
-
-* `SeqMetricComplete X` (compact slices);
-* every `X.obj i` is connected;
-* `SeqBoundedGeometry X` with `C m = shiCompleteGlobalBound (dim M) m · B · (1/√(T/4) + √B)^m`
-  (D2, `exists_uniform_positive_time_curvature_derivatives`);
-* `BaseInjBound X` with one radius `ι > 0` (D3: diameter and volume at `T/2` from the flow
-  comparisons, then Bishop–Gromov and the uniform Cheeger–Gromov–Taylor scale).
-
-All constants depend only on `dim M`, `B`, `T`, `d₀`, `v₀` (and the order `m`), never on `n`.
-`positiveTimeSlice_canonical_compactness_hypotheses_of_bilipschitz` takes the initial data in the
-form part A produces it: the initial metrics uniformly bilipschitz to one fixed smooth metric.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -38,7 +14,7 @@ open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 universe u uE uH
 
@@ -48,9 +24,6 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [SigmaCompactSpace M] [T2Space M] [CompactSpace M] [BoundarylessManifold I M]
 
-/-- **D4, the frozen §5 contract.** The time-`T/2` slices of a sequence of compact Ricci flows with
-the part-B bounds and uniform initial diameter and volume bounds satisfy all hypotheses of the
-canonical bounded-geometry compactness supplier, with constants independent of the index. -/
 theorem positiveTimeSlice_canonical_compactness_hypotheses [ConnectedSpace M]
     (gSeq : ℕ → SmoothRiemannianMetric I M)
     (T B : ℝ) (hT : 0 < T) (hB : 0 < B)
@@ -97,9 +70,6 @@ theorem positiveTimeSlice_canonical_compactness_hypotheses [ConnectedSpace M]
       (fun n => ofReal_le_volume_univ_of_flowTo (F n) (hτ n) hB
         (fun t ht z => hcurv n t ht z) (hvol n) hhalf)
 
-/-- **D4 with the part-A interface.** The same conclusion when the initial metrics are uniformly
-bilipschitz to one fixed smooth reference metric `gRef` (the diameter and volume bounds are then
-derived, `exists_uniform_diam_volume_of_bilipschitz`). -/
 theorem positiveTimeSlice_canonical_compactness_hypotheses_of_bilipschitz [ConnectedSpace M]
     (gSeq : ℕ → SmoothRiemannianMetric I M)
     (T B : ℝ) (hT : 0 < T) (hB : 0 < B)
@@ -127,9 +97,6 @@ theorem positiveTimeSlice_canonical_compactness_hypotheses_of_bilipschitz [Conne
   exact positiveTimeSlice_canonical_compactness_hypotheses gSeq T B hT hB τ hτ F hcurv hv
     (fun n => (huni (gSeq n) (hbil n)).1) (fun n => (huni (gSeq n) (hbil n)).2) p
 
-/-- **Consumer of D4.** The canonical bounded-geometry compactness supplier applies to the
-time-`T/2` slices: a canonical metric compact limit with reference metric equal to the limit metric
-and a connected limit. -/
 theorem exists_canonical_metric_compactness_of_positiveTime_slices [ConnectedSpace M]
     (gSeq : ℕ → SmoothRiemannianMetric I M)
     (T B : ℝ) (hT : 0 < T) (hB : 0 < B)
@@ -161,4 +128,4 @@ theorem exists_canonical_metric_compactness_of_positiveTime_slices [ConnectedSpa
   exact exists_canonical_metric_compactness_of_boundedGeometry
     (pointedMetricSeq p fun n => (F n).S.base.metric (T / 2)) hcomplete hconnected hgeom hinj
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

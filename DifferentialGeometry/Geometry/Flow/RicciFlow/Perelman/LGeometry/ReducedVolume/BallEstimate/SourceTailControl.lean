@@ -5,7 +5,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle Filter Set
 open scoped ContDiff ENNReal Manifold _root_.Topology
@@ -136,4 +136,4 @@ theorem lReducedJacobian_tail_lim
     (fun _ ↦ bot_le)
     (fun R ↦ lReducedJacobian_tail_le S hS T x tau R htau)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

@@ -2,16 +2,11 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.PatchCore_S61
 
 set_option autoImplicit false
 
-/-! # CH12-S61 G2d: shrinking the exhaustion domain so that each slice lies in the ball `B(ρ_{j(t)})`
-(needed for `singleModel_S61`: the smoothed map `f j t ∘ E j (θ, ·)` is only controlled on `B(4ρ_j)`).
-`Ω'' := Ω ⊓ exhaustionSpaceTime_CX5 (B(ρ_j)) (t_j)`; it keeps the exhaustion property, and patches for
-`Ω'' ≤ Ω` come from the `∀ Ω' ≤ Ω` clause of `persistentModelPatch_of_windows_S61`. -/
-
 noncomputable section
 open Set Filter Topology DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
 open scoped Manifold ContDiff
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 theorem exists_slice_in_ball_S61 (H : FiniteVolumeHyperbolicModel.{u}) {T : ℝ} (hT : 0 < T)
@@ -41,4 +36,4 @@ theorem exists_slice_in_ball_S61 (H : FiniteVolumeHyperbolicModel.{u}) {T : ℝ}
     obtain ⟨j, hj⟩ := Set.mem_iUnion.1 hp2
     exact riemannianBallOf_mono _ _ (hρm (le_dyadicIndex_CX5 hT j hj.1.le)) hj.2
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

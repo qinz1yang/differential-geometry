@@ -6,13 +6,6 @@ import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Basic
 import DifferentialGeometry.Topology.Manifold.OpenSubtype
 
-
-
-
-
-
-
-
 set_option autoImplicit false
 noncomputable section
 open Bundle Manifold Set IsManifold Filter TopologicalSpace
@@ -129,17 +122,6 @@ private abbrev atlasDistanceBilinearSpace : NormedSpace ℝ (E →L[ℝ] E →L[
   ContinuousLinearMap.toNormedSpace
 attribute [local instance] atlasDistanceBilinearGroup atlasDistanceBilinearSpace
 
-
-
-
-
-
-
-
-
-
-
-
 theorem isRiemannianManifold_of_atlas_metric_limits
     (hX : ∀ x y : X, Metric.intrinsicEDist x y = edist x y) (k : ℕ∞ω)
     (G : ContMDiffRiemannianMetric 𝓘(ℝ, E) k E (TangentSpace 𝓘(ℝ, E) : X → Type _))
@@ -170,7 +152,7 @@ theorem isRiemannianManifold_of_atlas_metric_limits
         (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (e a) x v)
         (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (e a) x w))
     (o : ∀ i, M i) (p : X) {r ε : ι → ℝ}
-    (A : ∀ i, GC.MetricGeometry.PointedBallApprox (o i) p (r i) (ε i))
+    (A : ∀ i, DifferentialGeometry.MetricGeometry.PointedBallApprox (o i) p (r i) (ε i))
     (hε : Tendsto ε l (𝓝 0)) (L : α → E → X)
     (hdom : ∀ a, ∀ᶠ i in l, ∀ w ∈ Metric.closedBall (0 : E) (R a / 4),
       Φ a i w ∈ Metric.closedBall (o i) (r i))

@@ -1,14 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyCircleIsotopy
 
-/-!
-# Consumer of D2S1 input (b1): the isotopy from the identity
-
-Time-reversed form of `exists_circleIsotopy_of_preservesOrientation`: an orientation-preserving
-diffeomorphism of the circle is reached from the identity by a jointly smooth isotopy (inverses
-jointly smooth), the identity for `t < ε` and `f` for `t > 1 − ε` — the endpoint convention of the
-disk input (b).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -17,9 +8,8 @@ open Set Function
 open DifferentialGeometry Manifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-/-- `Diff⁺(S¹)` is connected, isotopy from the identity to `f`. -/
 theorem exists_circleIsotopy_from_refl_of_preservesOrientation
     (o : ManifoldOrientation (𝓡 1) Circle 1)
     (f : Circle ≃ₘ⟮𝓡 1, 𝓡 1⟯ Circle) (hf : f.preservesOrientation o o) :
@@ -35,4 +25,4 @@ theorem exists_circleIsotopy_from_refl_of_preservesOrientation
     fun t x ht => hhi (1 - t) x (by linarith),
     fun t x ht => hlo (1 - t) x (by linarith)⟩
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

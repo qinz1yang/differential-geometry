@@ -91,7 +91,6 @@ theorem coreInteriorDiffeomorphOfChartTransport_preservesOrientation
   rw [hder]
   exact hF x.val
 
-
 variable
   (hcd : Disjoint (c.chart '' Metric.closedBall 0 2) (d.chart '' Metric.closedBall 0 2))
   (hcd' : Disjoint (c'.chart '' Metric.closedBall 0 2) (d'.chart '' Metric.closedBall 0 2))

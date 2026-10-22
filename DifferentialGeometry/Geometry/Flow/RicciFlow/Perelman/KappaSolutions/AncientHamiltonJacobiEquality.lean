@@ -3,10 +3,9 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Anci
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.Approximation
 import Mathlib.Analysis.Calculus.LocalExtr.Basic
 
-
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Set Filter MeasureTheory
 open DifferentialGeometry.Geometry.Operator
@@ -214,4 +213,4 @@ theorem ancient_redLength_hamilton_jacobi_eq_of_mdifferentiableAt
       (gradientFun (F.S.base.metric (-tau)) (phi tau) q))
     (F.S.scalar (-tau) q) htau hb2 (by simpa only [mul_assoc] using hHJ)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

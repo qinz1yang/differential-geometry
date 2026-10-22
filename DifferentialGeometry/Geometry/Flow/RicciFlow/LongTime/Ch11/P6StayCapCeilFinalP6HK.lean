@@ -4,26 +4,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6J10FinalSlab
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HUVFinalP6HF
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.HUVSlabGood_P6L3
 
-/-!
-# SLTPROD c⋆ stay 与 SB2 cap ceiling 的 final slab 版（A1 续 HARNACK，供 G9SHIFT G9″，后缀 `_P6HK`）
-
-* `ObservedHistory.stay_cstar_final_P6HK`（PROVED）：SLTPROD `stay_cstar_of_firstExit_P6SP` 逐字，`H :
-  ObservedHistory`
-  → `KH : RetainedCoreHistory`（`KH.toHistory`），`hσlast : activeStage σ < last` → `hσH : σ <
-  horizon`，
-  核 `hstop_of_firstExit_CXJD` → CX-J10FIN `hstop_final_CXJF`。σ 可在 final slab；final 中心的 "prefix 版"
-  就是本条（final 中心的 trace 已是全 history trace，不需要 `prefixAt`）。
-* `ObservedHistory.capCeiling_of_firstExit_sep_final_P6HK`（PROVED）：SB2
-  `capCeiling_of_firstExit_sep_P6SB2` 逐字，
-  中心 `(j n, t n)` event → final slab（`hfin`、`time last < t n < horizon`、`yG` 在 last stage、`hRn` 用
-  restrict final
-  slab 标量），`hprotC_of_ceiling_guarded_P6SB2` → `hprotC_gen_of_ceiling_CXJF`，CXJD ceiling → CXJF
-  final ceiling；
-  `hsepT` / `hsep4` / 结论里的 `i⁺ ≤ (j n)⁺` → `i⁺ ≤ last`。
-* `RetainedCoreHistory.activeStage_eq_succ_final_P6HK`：辅助。
-无新 binder。生成器 `build-logs/scratch/O-CH11-HARNACK/gen2/g5.py`。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -32,15 +12,13 @@ open Set Function Filter
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- final 版 `activeStage_eq_succ_P6SB`（`_P6HK`）：`a = time i⁺` ⇒ `activeStage a = i⁺`（`i⁺` 可为
-  last）。 -/
 theorem RetainedCoreHistory.activeStage_eq_succ_final_P6HK (K : RetainedCoreHistory.{u})
     (i : Fin K.eventCount) (a : Icc (0 : ℝ) K.toHistory.horizon) (ha : (a : ℝ) = K.time i.succ) :
     K.toHistory.activeStage a = i.succ := by
@@ -57,12 +35,11 @@ theorem RetainedCoreHistory.activeStage_eq_succ_final_P6HK (K : RetainedCoreHist
   · rw [hl]
     exact K.toHistory.activeStage_eq_last_of_time_last_le a (by rw [ha, ← hl])
 
-/-- **SLTPROD c⋆ stay，final 版（`_P6HK`）**：`stay_cstar_of_firstExit_P6SP` 逐字，换帧见文件头。 -/
 theorem ObservedHistory.stay_cstar_final_P6HK {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
     {Cg Qb T K ℓ D : ℝ} (hC2 : 0 ≤ C2') (hCg : 1 ≤ Cg) (KH : RetainedCoreHistory.{u})
     {Tn aSeed a σ : Icc (0 : ℝ) KH.toHistory.horizon} (haT : aSeed ≤ Tn) {pT :
         (KH.toHistory.stageAt Tn).Carrier}
-    {r : ℝ} (hsmall : GC.LongTime.hasSmallParabolicCurvature KH.toHistory Tn pT r)
+    {r : ℝ} (hsmall : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature KH.toHistory Tn pT r)
     (hclock : (aSeed : ℝ) = (Tn : ℝ) - r ^ 2)
     (seedTrace : BackwardPointTrace KH.toHistory (KH.toHistory.activeStage aSeed)
         (KH.toHistory.activeStage Tn)
@@ -183,7 +160,6 @@ theorem ObservedHistory.stay_cstar_final_P6HK {eps C1' C2' : ℝ} {Ctime' : ℝ�
     hstep haS haσ hσH haL hdepth hRa hz A hℓ hKℓ hℓr hKr hKC hℓρ hρL hT₀ records hOld hcan hacc
     hDm hprotC hzy hdσ hnum
 
-/-- **cap 出生时刻 ceiling，final 中心（`_P6HK`）**：`capCeiling_of_firstExit_sep_P6SB2` 逐字，换帧见文件头。 -/
 theorem ObservedHistory.capCeiling_of_firstExit_sep_final_P6HK
     {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
     (hC2 : 0 ≤ C2') {K : ℕ → RetainedCoreHistory.{u}}
@@ -218,7 +194,7 @@ theorem ObservedHistory.capCeiling_of_firstExit_sep_final_P6HK
           z →
         (K n).toHistory.HasSpatialCanonicalTimeControl eps C1' C2' Ctime' v z)
     {r : ℝ} (hr : 0 < r)
-    (hsmall : ∀ n, GC.LongTime.hasSmallParabolicCurvature (K n).toHistory (Tn n) (pT n) r)
+    (hsmall : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (K n).toHistory (Tn n) (pT n) r)
     (hclock : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - r ^ 2)
     (a₀ : ℕ → ℝ) (ha₀ : ∀ n, 0 ≤ a₀ n)
     (hpin : ∀ n (s : Icc (0 : ℝ) (K n).toHistory.horizon)
@@ -297,7 +273,6 @@ theorem ObservedHistory.capCeiling_of_firstExit_sep_final_P6HK
   have hL5 : 2 * (1 + 8 * (1 / (2 * max (Ctime' : ℝ) 1)) / κ) + 2 ≤ L n :=
     ((le_max_right _ _).trans (le_max_left _ _)).trans hLn
   have hL6 : (1 : ℝ) ≤ L n := (le_max_right _ _).trans hLn
-  -- 深度：年龄 ≤ θ₀/scale 且 θ₀·R ≤ T·scale ⇒ σ − time i⁺ ≤ T/R
   have hsep := hsepT n i hi b hl hage
   have hdep : t n - (K n).time i.succ ≤ T / R n := by
     rw [le_div_iff₀ (hR n)]
@@ -350,7 +325,6 @@ theorem ObservedHistory.capCeiling_of_firstExit_sep_final_P6HK
     (Qb := Qb) (R := R n) (Rad := 1) (L := L n) hr hρ hc0 hQb1 (hR1 n) hκdef
     (by linarith only [hL4]) (by linarith only [hL5])
   have hQb : max (max 1 Cg) 1 ≤ Qb := le_rfl
-  -- kernel records 限制到 `time i⁺` 之后
   let rec' : ∀ e : Fin (K n).eventCount, (a : ℝ) ≤ (K n).toHistory.time e.succ →
       GeometricCutoffRecord (K n).toHistory e (pK n) := fun e he => recordsK n e (hi.trans he)
   have hOld' : ∀ e : Fin (K n).eventCount, (a : ℝ) ≤ (K n).toHistory.time e.succ →
@@ -395,4 +369,4 @@ theorem ObservedHistory.capCeiling_of_firstExit_sep_final_P6HK
   rw [scalar_output_of_stage_P6SB (K n).toHistory i hact_a _ _ hpt] at hceil
   exact hceil
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

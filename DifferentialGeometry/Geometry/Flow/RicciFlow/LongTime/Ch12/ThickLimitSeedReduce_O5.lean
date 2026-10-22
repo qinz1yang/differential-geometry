@@ -2,34 +2,16 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ThickLimitInte
 import DifferentialGeometry.Geometry.Comparison.Volume.AllCentreSeedVolume
 import DifferentialGeometry.Geometry.Comparison.SectionalLowerBound
 
-/-!
-# CH12-O5 / LTF03, group S: fixed balls from the centre lemma
-
-Blueprint LTF03 (`lem:hyp-macroscopic-seed-hyperbolic-balls`), last paragraph: once the centre
-statement (C1) holds for *every* pair of seed constants and a curvature lower bound (C2) holds on
-every fixed normalised ball about a seeded centre, Bishop–Gromov gives a seed of fixed constants
-`(b, w)` at every `q ∈ B(p, L)`, and uniformity over the ball follows from C1 applied to a sequence
-of worst points.
-
-* `seed_transfer_O5` (S0): Bishop–Gromov seed transfer on a closed three-manifold, constants
-  chosen before the manifold (via `FILL910.A13_all_centre_volume_of_seed`).
-* `seedHyperbolicOnFixedBallsSeq_O5` (S1): `SeedHyperbolicOnFixedBallsSeq_S13` for all `S a v L`
-  from the explicit inputs C1 (`hcenter`) and C2 (`hcurv`).
--/
-
 set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open GC.LongTime Set Filter
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.LongTime Set Filter
 open scoped Manifold ContDiff ENNReal Topology
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-/-- **S0.** Bishop–Gromov seed transfer.  A seed `vol B(p,a) ≥ v a³` together with `sec ≥ -Λ` on
-`B(p, 3 max(L,a))` gives, at every `q ∈ B(p, L)`, a seed of constants `(b, w)` depending only on
-`(a, v, L, Λ)`: `sec ≥ -b⁻²` on `B(q, b)` and `vol B(q, b) ≥ w b³`. -/
 theorem seed_transfer_O5 (a v L Λ : ℝ) (ha : 0 < a) (hv : 0 < v) (hL : 0 < L) (hΛ : 0 ≤ Λ) :
     ∃ b w : ℝ, 0 < b ∧ 0 < w ∧
       ∀ (X : Type u) [TopologicalSpace X] [ChartedSpace ThreeSpace X]
@@ -77,14 +59,8 @@ theorem seed_transfer_O5 (a v L Λ : ℝ) (ha : 0 < a) (hv : 0 < v) (hL : 0 < L)
       exact hq'.le.trans (ENNReal.ofReal_le_ofReal hLR)
     exact hall X g p hvol hsec q hqc
 
-/-- **S1 (LTF03).** `SeedHyperbolicOnFixedBallsSeq_S13` for every late point sequence and all
-constants, from the explicit inputs
-* C1 `hcenter` — the centre statement for every pair of seed constants (blueprint LTF03 ¶1:
-  KL81.3 + local Shi + local flow compactness + parabolic LTF01), and
-* C2 `hcurv` — a sectional lower bound on every fixed normalised ball about a seeded centre
-  (blueprint LTF03 ¶2: KL84.1(b) + C1 at level points + Hamilton–Ivey). -/
 theorem seedHyperbolicOnFixedBallsSeq_O5 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ} (H : AnalyticSurgeryProfile F δ)
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (H : AnalyticSurgeryProfile F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
     (hneg : EventuallyNegativeScalar_S13 F)
     (hcenter : ∀ (S : LatePointSequence_S13 F) (a v : ℝ), 0 < a → 0 < v →
@@ -124,4 +100,4 @@ theorem seedHyperbolicOnFixedBallsSeq_O5 {P : OrientedThreeStage.{u}} {g : P.Met
   obtain ⟨j, hj⟩ := (hcenter S' b w hb hw hseed' ε hε).exists
   exact absurd hj (not_lt.mpr (hqdef j))
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

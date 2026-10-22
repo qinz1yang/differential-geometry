@@ -1,17 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HbdLateP6HB2
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HtransEventCXHT
 
-/-!
-# CX-HTRANS G2：`htrans` 槽逐字（history / tower 层，参数化常数，后缀 `_CXHT`）
-
-* `htrans_history_CXHT`：`stage_localizedBad_trans_P6HB2` 里的单 history `htrans` 逐字；
-* `htrans_of_transfers_CXHT`：`hbd_stage_late_P6HB2` 里的 tower 量化 `htrans`（`∀ nn cc hcc`）逐字。
-
-两者仅多一个 binder `htube`（`comp(p')` 与 `(H.event i)` 的 cut tubes 不交；PROVISIONAL，owner =
-STAB3/OPEN-C 的 cut-tube 数据），其余只有数值前提（`η₁ / C1₁ / C2₁ / C1f / C2f / m` 之间的不等式）。
-D-15′ 赋值留给 `P6HtransD15CXHT`（需 ceiling v2 / SNAP root64）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -19,11 +8,11 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -31,7 +20,6 @@ open Perelman.CanonicalNeighborhood.FiniteHorn
 
 namespace ObservedHistory
 
-/-- **`htrans`（单 history 逐字）**。 -/
 theorem htrans_history_CXHT (H : ObservedHistory.{u}) (i : Fin H.eventCount)
     {ε C1 C2 C1f C2f m η₁ C1₁ C2₁ : ℝ} {kk : ℕ} (hε : 0 < ε) (hη₁ : 0 < η₁)
     (hη : 13000 * η₁ ≤ neckModelTolerance (ε / 2))
@@ -53,9 +41,8 @@ theorem htrans_history_CXHT (H : ObservedHistory.{u}) (i : Fin H.eventCount)
 
 end ObservedHistory
 
-/-- **`htrans`（tower 量化逐字）**：`hbd_stage_late_P6HB2` 的 `htrans` binder 的 producer。 -/
 theorem htrans_of_transfers_CXHT {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {ε C1 C2 C1f C2f m η₁ C1₁ C2₁ : ℝ} {kk : ℕ}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 C1f C2f m η₁ C1₁ C2₁ : ℝ} {kk : ℕ}
     (hε : 0 < ε) (hη₁ : 0 < η₁) (hη : 13000 * η₁ ≤ neckModelTolerance (ε / 2))
     (hsmall : η₁ ≤ backgroundJetSmallness ThreeSpace ⌈ε⁻¹⌉₊) (hC1₁ : 1 ≤ C1₁) (hC2₁ : 1 ≤ C2₁)
     (hC1f : max C1₁ 9 + Real.sqrt C2₁ ≤ C1f) (hC2f : 1200 * C2₁ ≤ C2f) (hm : m ≤ 1 / 20)
@@ -78,4 +65,4 @@ theorem htrans_of_transfers_CXHT {P : OrientedThreeStage.{u}} {g : P.Metric}
     ObservedHistory.htrans_history_CXHT _ i hε hη₁ hη hsmall hC1₁ hC2₁ hC1f hC2f hm hm' h1 h2
       (htube nn cc hcc i)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

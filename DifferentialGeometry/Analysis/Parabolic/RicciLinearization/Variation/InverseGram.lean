@@ -2,9 +2,9 @@ import DifferentialGeometry.Analysis.Parabolic.DeTurckLinearization.Operator
 import Mathlib.Analysis.Calculus.FDeriv.Add
 import Mathlib.Analysis.Calculus.FDeriv.Mul
 import Mathlib.Analysis.Calculus.FDeriv.Const
+
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-
 
 noncomputable section
 
@@ -12,8 +12,7 @@ open Set Function
 open scoped Topology ContDiff Matrix Manifold
 
 namespace DifferentialGeometry
-namespace PDE
-namespace DeTurck
+namespace RicciFlow.DeTurck
 namespace RicciLinearization
 
 open DifferentialGeometry.Integral.Measure
@@ -261,6 +260,5 @@ lemma invGramPerturbation_symm (g : SmoothRiemannianMetric I M) (α : M)
 end InvGramPerturbation
 
 end RicciLinearization
-end DeTurck
-end PDE
+end RicciFlow.DeTurck
 end DifferentialGeometry

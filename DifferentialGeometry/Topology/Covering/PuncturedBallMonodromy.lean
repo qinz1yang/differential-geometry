@@ -14,8 +14,6 @@ open Set Metric
 
 namespace DifferentialGeometry.Topology.Covering
 
-/-- A connected finite covering of a punctured complex ball has a generator
-whose monodromy is a single cycle, with period equal to the fiber cardinality. -/
 theorem exists_cyclic_monodromy_puncturedBall
     {T : Type*} [TopologicalSpace T] [PathConnectedSpace T]
     {c : ℂ} {δ : ℝ}

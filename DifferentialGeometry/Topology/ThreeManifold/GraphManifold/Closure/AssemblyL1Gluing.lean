@@ -1,27 +1,14 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyL1StandardFacts
 
-/-!
-# Chapter-14 assembly, item L1, group G3c: coincidences in a cycle normal form and the transfer map
-
-For a cycle normal form `N` (`CycleNormalForm`), two pieces' parametrizations meet exactly as the
-standard local forms say (`ball_eq_ball_iff`, `handle_eq_handle_iff`, `neck_eq_neck_iff`,
-`ball_eq_neck_iff`, `handle_eq_neck_iff`, `ball_eq_handle_iff`); the right-hand sides involve only
-the indices and the standard maps `capMap`, `handleEnd`, so they are the same for any two normal
-forms with the same `len` and `ε`. Hence the transfer `transfer N₀ N : U₀ → X`, sending a point
-described by a model piece to the same description in `N`, is well defined
-(`transfer_ball`, `transfer_handle`, `transfer_neck`); `transfer N N₀` is a left inverse
-(`transfer_transfer`), and every point of `U` is a transfer (`exists_transfer_eq`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold Manifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 local instance diskCharts_ASML1G : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
@@ -83,7 +70,6 @@ theorem neck_eq_neck_iff {k k' : Fin len} {b b' : Bool} {q q' : EuclideanSpace �
 theorem iccEnd_val (b : Bool) : ((iccEnd b : Icc (0 : ℝ) 1) : ℝ) = if b then 1 else 0 := by
   cases b <;> rfl
 
-/-- A handle point that is also a ball point lies on an end face. -/
 theorem handle_mem_ball_end {k j : Fin len} {q : ClosedCell 2 × Icc (0 : ℝ) 1}
     (h : N.handle k q ∈ range (N.ball j)) : (q.2 : ℝ) = 0 ∨ (q.2 : ℝ) = 1 := by
   have hmem : N.handle k q ∈ range (N.handle k) ∩ range (N.ball j) := ⟨⟨q, rfl⟩, h⟩
@@ -104,7 +90,6 @@ theorem handle_mem_ball_end {k j : Fin len} {q : ClosedCell 2 × Icc (0 : ℝ) 1
       rfl
     · exact hm.elim
 
-/-- A ball point inside a neck belongs to the labelled ball. -/
 theorem eq_rimBall_of_neck_mem_ball {k j : Fin len} {b : Bool} {q : EuclideanSpace ℝ (Fin 2) × ℝ}
     (hq : q ∈ neckDomain ε) (h : N.neck k b q ∈ range (N.ball j)) : j = rimBall len k b := by
   have hT := N.neck_mem_target (k := k) (b := b) hq
@@ -152,13 +137,11 @@ theorem ball_eq_neck_iff {j k : Fin len} {b : Bool} {x : ClosedCell 3}
   · rintro ⟨rfl, hx, rfl⟩
     exact N.ball_cap k b x hx
 
-/-- A handle point inside a neck belongs to the labelled handle. -/
 theorem eq_of_neck_mem_handle {k j : Fin len} {b : Bool} {q : EuclideanSpace ℝ (Fin 2) × ℝ}
     (hq : q ∈ neckDomain ε) (h : N.neck k b q ∈ range (N.handle j)) : j = k := by
   by_contra hne
   have hT := N.neck_mem_target (k := k) (b := b) hq
   obtain ⟨q₁, hq₁⟩ := h
-  -- an open set of handle parameters around `q₁` mapped into the neck target
   let O : Set (ClosedCell 2 × Icc (0 : ℝ) 1) := N.handle j ⁻¹' (N.neck k b).target
   have hO : IsOpen O := (N.neck k b).open_target.preimage (N.handle_smooth j).continuous
   have hq₁O : (q₁.1, q₁.2) ∈ O := by
@@ -241,7 +224,6 @@ theorem neck_mem (k : Fin len) (b : Bool) {q : EuclideanSpace ℝ (Fin 2) × ℝ
   refine (Set.ext_iff.mp N.union_eq _).mpr ?_
   exact Or.inr (Set.mem_iUnion.mpr ⟨k, Set.mem_iUnion.mpr ⟨b, q, ⟨hq, hψ⟩, rfl⟩⟩)
 
-/-- Every point of `U` has a description by a ball, a handle or a rounded neck point. -/
 theorem mem_union_cases {p : X} (hp : p ∈ U) :
     (∃ k x, N.ball k x = p) ∨ (∃ k q, N.handle k q = p) ∨
       ∃ k b q, (q ∈ neckDomain ε ∧ neckRounding ε q ≤ 0) ∧ N.neck k b q = p := by
@@ -265,7 +247,6 @@ variable {H₀ : Type*} [TopologicalSpace H₀] {I₀ : ModelWithCorners ℝ (Eu
   {X : Type*} [TopologicalSpace X] [ChartedSpace H X] {len : ℕ} {ε : ℝ} {U₀ : Set X₀} {U : Set X}
   (N₀ : CycleNormalForm I₀ X₀ len ε U₀) (N : CycleNormalForm I X len ε U)
 
-/-- The transfer of a point of `U₀` along its description. -/
 def transfer (p : X₀) (hp : p ∈ U₀) : X := by
   classical
   exact if h1 : ∃ k x, N₀.ball k x = p then N.ball h1.choose h1.choose_spec.choose
@@ -341,4 +322,4 @@ theorem exists_transfer_eq {y : X} (hy : y ∈ U) : ∃ p, ∃ hp : p ∈ U₀, 
 
 end Transfer
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

@@ -49,5 +49,4 @@ theorem subsingleton_fundamentalGroup_factor_of_subsingleton_finiteConnectedSum
   exact subsingleton_fundamentalGroup_of_joined
     (Joined.somePath (PathConnectedSpace.joined (x i) q)) hx
 
-
 end DifferentialGeometry.Topology

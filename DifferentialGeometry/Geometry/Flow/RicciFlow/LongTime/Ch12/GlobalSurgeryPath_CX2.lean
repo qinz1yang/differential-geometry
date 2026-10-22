@@ -6,18 +6,16 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter Bundle Manifold MeasureTheory DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
+  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
   DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-/-- A short seed path can be chosen globally smooth and constant outside
-its parameter interval; these properties survive every chart transport. -/
 theorem exists_global_seed_path_CX2 (P : OrientedThreeStage.{u}) (g : P.Metric)
     {p y x : P.Carrier} {r : ℝ} (hr : 0 < r)
     (hy : y ∈ riemannianBallOf g p r) (hx : x ∈ riemannianBallOf g p (2 * r)) :
@@ -47,8 +45,6 @@ theorem exists_global_seed_path_CX2 (P : OrientedThreeStage.{u}) (g : P.Metric)
           hβ.mdifferentiableOn (by norm_num)
     exact heq.trans_lt hlen
 
-/-- One surgery step for the path induction, with global smoothness and a
-compact parameter range, and with the incoming terminal curvature bound. -/
 theorem lift_global_outgoing_path_CX2
     {H : ObservedHistory.{u}} {i : Fin H.eventCount} {p : CutoffParameters}
     (R : GeometricCutoffRecord H i p) {r Λ K : ℝ}
@@ -102,4 +98,4 @@ theorem lift_global_outgoing_path_CX2
     exact (congrArg Real.sqrt (MetricCutCapEvent.RegularCrossing.rmNormSq_eq
       (H.event i) (p := η s) (hc s hs))).trans_le (hRm s hs)
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

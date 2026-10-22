@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FullMetricWindowCurvature
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.InitialFlowComparison
+
 set_option autoImplicit false
 noncomputable section
 open Set Function TopologicalSpace Manifold DifferentialGeometry
@@ -8,11 +9,11 @@ open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Metric
   DifferentialGeometry.Topology.Manifold.Attachment
 open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology ENNReal
-namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.StandardCap
 private abbrev ModelGE3 := EuclideanSpace ℝ (Fin 3)
 private abbrev ModelGIC := (𝓡 2).prod 𝓘(ℝ)
 private local instance {B : ℝ} {hB : 0 < B} : ChartedSpace ModelGE3 (InsertionQuotient hB) :=
@@ -196,5 +197,4 @@ theorem exists_uniform_finiteFullPreparedMetric_initial_standard_cap_comparison
       hLstart hgram
       (fun j hj s hs x hx => hcurv j hj s hs x (by nlinarith only [hr, hx])) S t ht
 
-
-end DifferentialGeometry.PDE.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.StandardCap

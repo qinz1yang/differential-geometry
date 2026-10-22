@@ -10,7 +10,7 @@ open Set MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 
@@ -156,4 +156,4 @@ theorem exists_uniform_initial_spatial_regularizedCost_minimum_lt_three_mul
     hwpast first (Fin.zero_le _) hle ha haw hpast q₀ L₀ hseed hneg
   exact ⟨q, L, hmem, hcost, hmin, hlt⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

@@ -69,7 +69,6 @@ theorem ContMDiff.clm_bundle_of_map
       (fun y => (⟨y, φ y⟩ : TotalSpace (FV →L[k] FW) (fun y => V y →L[k] W y))) :=
   fun x => contMDiffAt_clm_bundle_of_map (fun v => hφ ⟨x, v⟩)
 
-
 theorem ContMDiffOn.clm_bundle_of_map
     (hφ : ContMDiffOn (I.prod 𝓘(k, FV)) (I.prod 𝓘(k, FW)) n
       (fun z : TotalSpace FV V => (⟨z.proj, φ z.proj z.snd⟩ : TotalSpace FW W))

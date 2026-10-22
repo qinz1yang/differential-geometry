@@ -1,51 +1,16 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialOwnThresholdDerivatives
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialChain
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.RawSurgery.Basic
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.RawSurgery
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.HistoryParabolicBallPrefixTransport
-
-/-!
-# S-CH11-FIX9 patched-at-path of astra `PreparedSpatialReserveTransport`
-
-来源：donor `PreparedSpatialReserveTransport.lean`（Jui-Hui `chapter11-astra` @ `a73e4bdbfd`）。
-donor 文本在本树 elaboration 失败（47 error）。除 (A) 外全是 elaboration 层面修补（no definition /
-proof idea altered；不加 `set_option`）；下游 `PreparedSpatialUniformPinching` 等 import 本路径，
-故 patched-at-path。
-
-(A) **唯一的陈述级偏离**（private structure 的字段）：`ReserveShiftedTracePresentation.crossing_iff`
-写作 `HEq p' p → HEq q' q → X ↔ Y`，Lean 优先级（`→` 25 > `↔` 20）把它解析成
-`(HEq p' p → HEq q' q → X) ↔ Y`，这个命题对任意 `p q p' q'` 为假（`HEq` 不成立时左边空真而
-`Y` 任意），donor 自己的构造（`crossing_iff i hp hq := hcross i _ _ _ _ hp hq`、
-`hcross : ∀ … → HEq p' p → HEq q' q → (X ↔ Y)`）也按 `HEq → HEq → (X ↔ Y)` 用它 → 补括号
-`HEq p' p → HEq q' q → (X ↔ Y)`。
-
-(B) 其余修补（同族 `AffineHistoryParabolicBall` FIX6 G4 与 `PreparedSpatialOwnThresholdDerivatives`）：
-* `shift_nonneg` 前 `include A in`（theorem 只纳入签名里提到的 variable，A/J/K 不进来，级联
-  `shiftTime` / `stageAt_shift_eq` 等的 "no usable parameter"）；
-* 3 处 `▸` 补类型 ascription（`traceEquiv`、`timeTraceEquiv` 的端点与 `transport_ball` 的 `he`）；
-  `traceEquiv_point_heq` 的 `_ _` 显式给 `hf' hl'`；`timeTraceEquiv_controlled` 的
-  `isRmControlled` 与 `timeTraceEquiv_point_heq` 显式 `(hat := hat)`；末尾 `simpa only [he]` →
-  `clear_value v; subst he; exact hb`；
-* `simpa only [stageIndex_succ] using X` / `(by simpa only [AffineEventPrefix.stageIndex_succ]
-  using X)` → 直接 `X`（defeq）共 5 处；`pullTrace` 里多余的 `rw [← stageIndex_succ]` 去掉；
-* `own_native_tail_clock_stage`：`R.history.time` 与 `R.history.toHistory.time` 不同 head → `change`；
-  `let jR` 在 `refine` 后被展开 → `change … jR …`；`omega` 前 `simp only [Fin.val_last]`；
-* `own_native_tail_trace_presentation`：同类 `Fin.val_last` / `.toHistory.time` 的 `change`；
-  `add_le_add_right`（本树加项放左边）→ `add_le_add … le_rfl` / `add_lt_add_of_lt_of_le`；
-  `rw [hindex]`（依赖类型的 motive 不良）→ `suffices hgen : ∀ e, e = … → …` + `subst`；
-* `full_native_query_transport`：`let A … where …` → 结构体 `{ … }`；`simpa only [hT]` →
-  `subst hT` 后直接项；
-* `native_query_transport_to_observation`：`rw [hhistory] at h`（motive 不良）→ 一般引理 `gen`
-  （对 `X` `subst`）；`rw [W.oldNative_horizon] at ht` → `ht.trans_eq W.oldNative_horizon`。
--/
 
 set_option autoImplicit false
 noncomputable section
-open Set Filter DifferentialGeometry DifferentialGeometry.PDE.RicciFlow
+open Set Filter DifferentialGeometry DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff NNReal Topology
-namespace GC.GeneralFlow
+namespace DifferentialGeometry.RicciFlow.Surgery
 universe u
 
 open private castPoint castPoint_heq normSq_eq_of_metric_heq ball_mem_iff_of_metric_heq
@@ -59,8 +24,6 @@ open private own_threshold_native_tail_stageMetric from
 open private regularCrossing_iff_of_samePresentation_heq controlled_ball_iff_of_prefix from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.HistoryParabolicBallPrefixTransport
 
-/-- Private exact presentation data used to push complete traces. It is produced
-from the actual retained step below, never assumed by the public receiver. -/
 private structure ReserveShiftedTracePresentation
     (K J : ObservedHistory.{u}) (c : ℝ) (offset : ℕ) where
   count_eq : J.eventCount = offset + K.eventCount
@@ -86,7 +49,6 @@ variable {K J : ObservedHistory.{u}} {c : ℝ} {offset : ℕ}
 private def eventIndex (i : Fin K.eventCount) : Fin J.eventCount :=
   ⟨offset + i.val, by have := A.count_eq; have := i.isLt; omega⟩
 
-/-- The actual stage of the joined history corresponding to a source stage. -/
 private def stageIndex (j : Fin (K.eventCount + 1)) : Fin (J.eventCount + 1) :=
   ⟨offset + j.val, by have := A.count_eq; omega⟩
 
@@ -124,7 +86,6 @@ private theorem shift_nonneg : 0 ≤ c := by
   rw [A.stageIndex_time, K.time_zero, zero_add] at h
   exact h
 
-/-- Affine translation of a source observation time in the actual joined history. -/
 private def shiftTime (hhor : J.horizon = K.horizon + c)
     (t : Icc (0 : ℝ) K.horizon) : Icc (0 : ℝ) J.horizon :=
   ⟨(t : ℝ) + c, add_nonneg t.property.1 A.shift_nonneg, by
@@ -269,8 +230,6 @@ private def pullTrace {first last : Fin (K.eventCount + 1)} (hle : first ≤ las
     · exact (castPoint_heq _ _).symm
     · exact (castPoint_heq _ _).symm
 
-/-- Backward traces in the source and in its translated tail have exactly the
-same points and retained crossings. No trace can acquire a stage before the join. -/
 private def traceEquiv (first last : Fin (K.eventCount + 1)) (hle : first ≤ last)
     (p : (K.stage last).Carrier) :
     BackwardPointTrace K first last hle p ≃
@@ -650,7 +609,6 @@ private theorem own_native_tail_trace_presentation
         (R.affine.event_heq k) (hp.trans hpN.symm) (hq.trans hqN.symm)
       exact hNew.trans hOld.symm
 
-/-- Translate the actual retained native tail, including every backward trace and terminal bound. -/
 theorem PreparedSpatialStepRetention.full_native_query_transport
     {pBase : CutoffParameters} {C : ClosedBirthConstants}
     {P : OrientedThreeStage.{u}} {g : P.Metric}
@@ -698,7 +656,6 @@ theorem PreparedSpatialStepRetention.full_native_query_transport
     eq_of_heq ((castPoint_heq hstage.symm y).trans hxy.symm)
   rwa [he] at hb
 
-/-- The existing marked family supplies every later full prefix. -/
 private theorem reserve_state_prefix
     {pBase : CutoffParameters} {C : ClosedBirthConstants}
     {P : OrientedThreeStage.{u}} {g : P.Metric}
@@ -708,12 +665,11 @@ private theorem reserve_state_prefix
   | base => exact ObservedHistory.IsPrefixOf.refl _
   | succ n _ ih => exact ih.trans (S.successor n).initial_prefix.1
 
-/-- Transport the native query into an arbitrary observation of the same constructed family. -/
 theorem PreparedSpatialChain.native_query_transport_to_observation
     {pBase : CutoffParameters} {C : ClosedBirthConstants}
     {P : OrientedThreeStage.{u}} {g : P.Metric}
     (S : PreparedSpatialChain pBase C P g)
-    (F : GC.Interface.RawSurgery P g) (hTower : F.tower = S.tower)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (hTower : F.tower = S.tower)
     (j : ℕ) {εcut Dcut : ℝ} {mcut : ℕ}
     (W : PreparedSpatialStepRetention (S.state j) (S.state (j + 1))
       (S.accuracy j) (1 / ((j : ℝ) + 2)) εcut Dcut mcut)
@@ -794,4 +750,4 @@ theorem PreparedSpatialChain.native_query_transport_to_observation
   exact (controlled_ball_iff_of_prefix hpH T x xD
     (hxD.trans (hxR.trans hxy.symm)) r).mp hballD
 
-end GC.GeneralFlow
+end DifferentialGeometry.RicciFlow.Surgery

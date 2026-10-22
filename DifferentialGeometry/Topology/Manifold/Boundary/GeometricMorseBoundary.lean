@@ -16,7 +16,6 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (morseModelWithCornersHalfSpace m).boundary M)
 include hLK e hboundary
 
-
 theorem eulerChar_morseBoundary_of_geometric_pair (k : Type) [Field k] :
     eulerChar k (TopCat.of ((morseModelWithCornersHalfSpace m).boundary M)) =
       (1 - (-1 : ℤ) ^ (m + 1)) * eulerChar k (TopCat.of M) := by
@@ -25,7 +24,6 @@ theorem eulerChar_morseBoundary_of_geometric_pair (k : Type) [Field k] :
     hboundary.trans (morseHalfSpaceEuclidean_boundary m M).symm
   rw [← morseHalfSpaceEuclidean_boundary m M]
   exact eulerChar_boundary_of_geometric_pair hLK e hb k
-
 
 theorem relativeEulerChar_morseBoundary_of_geometric_pair (k : Type) [Field k] :
     relativeEulerChar (TopCat.of M) ((morseModelWithCornersHalfSpace m).boundary M) k =
@@ -46,7 +44,6 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
   (hboundary : e '' ((Subtype.val : K.space → E) ⁻¹' L.space) =
     (morseModelWithCornersHalfSpace 2).boundary M)
 include hLK e hboundary
-
 
 theorem not_morseBoundary_homeomorphic_projectivePlane_of_geometric_pair :
     ¬Nonempty (((morseModelWithCornersHalfSpace 2).boundary M) ≃ₜ

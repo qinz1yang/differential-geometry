@@ -11,7 +11,7 @@ open DifferentialGeometry.Analysis DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Curvature.DimensionThree
 open scoped Manifold ContDiff
-namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.StandardCap
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev S2 := Metric.sphere (0 : E3) 1
 private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
@@ -120,4 +120,4 @@ theorem exists_conformal_rounding :
   · intro gRef q hq hz m
     exact halfClosedCovDeriv_roundingMetricOn_eq_at_height_zero h gRef q hq hz m
 
-end DifferentialGeometry.PDE.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.StandardCap

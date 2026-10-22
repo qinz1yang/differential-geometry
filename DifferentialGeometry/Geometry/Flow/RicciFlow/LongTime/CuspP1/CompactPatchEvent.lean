@@ -2,21 +2,17 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.SurgeryKerne
 
 set_option autoImplicit false
 
-/-!
-# CP1-D6 (1): regular crossings are transported along `SamePresentation` of events
--/
-
 noncomputable section
-open Set Manifold DifferentialGeometry DifferentialGeometry.Topology GC.Topology
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology GC.Surgery GC.LongTime
+open Set Manifold DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.RicciFlow.Surgery DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff
 
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
 theorem regularCrossing_samePresentation_CPD6 {P Q P' Q' : OrientedThreeStage.{u}}
-    {a s a' s' : ℝ} {E : MetricCutCapEvent P Q a s} {F : MetricCutCapEvent P' Q' a' s'}
+    {a s a' s' : ℝ} {E : Topology.MetricCutCapEvent P Q a s} {F : Topology.MetricCutCapEvent P' Q' a' s'}
     (R : E.SamePresentation F) {p : P.Carrier} {q : Q.Carrier} (h : E.RegularCrossing p q) :
     F.RegularCrossing (carrierHomeo_CPD2 R.incomingStage_eq p)
       (carrierHomeo_CPD2 R.outgoingStage_eq q) := by
@@ -36,4 +32,4 @@ theorem regularCrossing_samePresentation_CPD6 {P Q P' Q' : OrientedThreeStage.{u
   subst hch'
   exact h
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

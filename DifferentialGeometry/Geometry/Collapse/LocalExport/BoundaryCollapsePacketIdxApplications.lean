@@ -1,30 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollapsePacketIdx
 import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
 
-/-!
-# Consumers of the index-shifted T2 / T3: non-vacuity (lane BDRY-IDX)
-
-The accepted T2 / T3 (`eventually_nonempty_boundaryLocalPackets_BDRY1`,
-`lc88_boundary_collapse_packet_BDRY1`) quantify over sequences at `δ_n` for ALL `n`. That hypothesis
-is uninhabited (finding of lane FC39-BQ, recorded here in compiled form):
-* `boundaryCounterexampleRatio_zero_IDX`: `δ_0 = 0`;
-* `isEmpty_nearlyCuspidalBoundary_zero_IDX`: nearly cuspidal data at ratio `0` do not exist;
-* `isEmpty_boundarySequence_ratio_IDX`: hence `∀ n, NearlyCuspidalBoundary (W n) (g n) K (δ_n)` is
-  EMPTY for every `W`, `g`, `K` and `δ₀ > 0`.
-
-The restated T2 / T3 (`…_BDRY1_IDX`) take sequences at `δ_{n+1}`. Non-vacuity:
-* `exists_boundarySequence_succ_of_members_IDX`: the new hypothesis is inhabited as soon as the
-  per-member data exist at every index `m ≥ 1` (members at ratio `δ_m`, `m ≥ 1`, are the actual
-  BSA04 / BBR03 counterexamples; no member at ratio `δ_0` is needed);
-* `eventually_nonempty_boundaryLocalPackets_bbr03_IDX`, `lc88_boundary_collapse_packet_bbr03_IDX`:
-  T2 / T3 APPLIED to BBR03's counterexample sequence
-  (`exists_boundary_counterexample_sequence_of_no_threshold`, StaticCounterexamples.lean): same
-  prefix as T2 / T3; for every certificate `Good` without a threshold, the BBR03 sequence (members
-  at `δ_{n+1}`, none with `Good`) carries the full T2 / T3 conclusion on one tail — the form in
-which
-  BBR03's contradiction (B:10624–10644) consumes the producer. No adapter between the two shapes.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -32,10 +8,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Analysis.Calculus
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -49,7 +25,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-- The counterexample ratio at index `0` is `0` (`1 / 0 = 0`; lane FC39-BQ). -/
 theorem boundaryCounterexampleRatio_zero_IDX {δ₀ : ℝ} (hδ₀ : 0 < δ₀) :
     boundaryCounterexampleRatio δ₀ 0 = 0 := by
   have hω := euclideanThreeUnitBallVolume_pos
@@ -58,8 +33,6 @@ theorem boundaryCounterexampleRatio_zero_IDX {δ₀ : ℝ} (hδ₀ : 0 < δ₀) 
   simp only [Nat.cast_zero, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, mul_zero,
     div_zero, min_eq_right h8, min_eq_right hδ₀.le]
 
-/-- Nearly cuspidal boundary data at ratio `0` do not exist: the component diameter would be `0`,
-but the collar embeds a whole torus slice (lane FC39-BQ). -/
 theorem isEmpty_nearlyCuspidalBoundary_zero_IDX (W : CompactCarrier.{u})
     (g : SmoothRiemannianMetric W.model W.Carrier) (K : ℕ) :
     IsEmpty (NearlyCuspidalBoundary W g K 0) := by
@@ -73,12 +46,12 @@ theorem isEmpty_nearlyCuspidalBoundary_zero_IDX (W : CompactCarrier.{u})
     simp only [a, b, Circle.coe_exp, Circle.coe_one] at h'
     rw [Complex.exp_pi_mul_I] at h'
     norm_num at h'
-  let t₁ : Torus := (a, 1)
-  let t₂ : Torus := (b, 1)
-  have hmem : ∀ t : Torus, (t, halfZero) ∈ cuspDomain := fun t => by
+  let t₁ : Topology.Torus := (a, 1)
+  let t₂ : Topology.Torus := (b, 1)
+  have hmem : ∀ t : Topology.Torus, (t, halfZero) ∈ cuspDomain := fun t => by
     change (halfZero : EuclideanHalfSpace 1).val 0 < cuspDepth
-    simp [halfZero, halfPoint, cuspDepth]
-  have himg : ∀ t : Torus, (B.collar i).toFun (t, halfZero) ∈ B.component i := fun t =>
+    simp [halfZero, halfSpacePoint, cuspDepth]
+  have himg : ∀ t : Topology.Torus, (B.collar i).toFun (t, halfZero) ∈ B.component i := fun t =>
     (B.collar i).boundary_image.subset ⟨t, rfl⟩
   have hd := B.diameter i _ (himg t₁) _ (himg t₂)
   rw [ENNReal.ofReal_zero, nonpos_iff_eq_zero] at hd
@@ -90,9 +63,6 @@ theorem isEmpty_nearlyCuspidalBoundary_zero_IDX (W : CompactCarrier.{u})
   have h1 := congrArg (fun p : cuspDomain => p.1.1.1) this
   exact hab h1
 
-/-- **The accepted sequence hypothesis is empty.** For `δ₀ > 0`, no sequence of carriers has nearly
-cuspidal boundary data at `δ_n` for ALL `n` (index `0` fails). This is why every accepted
-per-sequence boundary producer stated at `δ_n` is vacuous. -/
 theorem isEmpty_boundarySequence_ratio_IDX {δ₀ : ℝ} (hδ₀ : 0 < δ₀) (K : ℕ)
     (W : ℕ → CompactCarrier.{u}) (g : ∀ n, SmoothRiemannianMetric (W n).model (W n).Carrier) :
     IsEmpty (∀ n, NearlyCuspidalBoundary (W n) (g n) K (boundaryCounterexampleRatio δ₀ n)) := by
@@ -101,11 +71,6 @@ theorem isEmpty_boundarySequence_ratio_IDX {δ₀ : ℝ} (hδ₀ : 0 < δ₀) (K
   rw [boundaryCounterexampleRatio_zero_IDX hδ₀] at h0
   exact (isEmpty_nearlyCuspidalBoundary_zero_IDX (W 0) (g 0) K).false h0
 
-/-- **The new sequence hypothesis is inhabited from per-member data at `m ≥ 1`.** If at every index
-`m ≥ 1` some connected carrier has nearly cuspidal boundary data, static collapse and derivative
-control at `δ_m`, then a sequence `(W, g, B)` at `δ_{n+1}` with the full hypotheses of
-`eventually_nonempty_boundaryLocalPackets_BDRY1_IDX` / `lc88_boundary_collapse_packet_BDRY1_IDX`
-exists (member `n` := the datum at `m = n + 1`). -/
 theorem exists_boundarySequence_succ_of_members_IDX (K : ℕ) (A : ℝ → ℝ) (δ₀ : ℝ)
     (h : ∀ m : ℕ, 1 ≤ m → ∃ (W : CompactCarrier.{u}) (_ : ConnectedSpace W.Carrier)
       (g : SmoothRiemannianMetric W.model W.Carrier)
@@ -124,10 +89,6 @@ theorem exists_boundarySequence_succ_of_members_IDX (K : ℕ) (A : ℝ → ℝ) 
 attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
   connectedSpace_interior_BDRY2
 
-/-- **T2 applied to BBR03's counterexample sequence (non-vacuity of T2_IDX).** The prefix of
-`eventually_nonempty_boundaryLocalPackets_BDRY1_IDX`; then for `0 < δ₀ ≤ δStar` and every
-certificate `Good` WITHOUT a nonempty-boundary threshold, the BBR03 counterexample sequence
-(members at `δ_{n+1}`, none with `Good`) carries T2's full conclusion on one tail. -/
 theorem eventually_nonempty_boundaryLocalPackets_bbr03_IDX
     {σs : ℝ} (hσs : 0 < σs) (hσs1 : σs ≤ 1 / 100) (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) :
@@ -190,14 +151,12 @@ theorem eventually_nonempty_boundaryLocalPackets_bbr03_IDX
                 (fun x => ρ x) (fun x => hρpos x) Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
                 T V {x | ENNReal.ofReal 10 < distanceToBoundary (W n) (g n) x}
                 {x | ENNReal.ofReal 20 ≤ distanceToBoundary (W n) (g n) x},
-              -- ranks on U₀ = {D > 5}
               (∀ x : (W n).pieceInterior ⊤,
                 ENNReal.ofReal 5 < distanceToBoundary (W n) (g n) x →
                 scaledSplittingRank.{0, 0} (fun y : (W n).pieceInterior ⊤ => ρ y)
                     (fun y => hρpos y) β x =
                   @scaledSplittingRank.{0, 0} (W n).Carrier (inducedMetricSpace (g n)) ρ hρpos β
                     x) ∧
-              -- every per-centre consumer domain is an actual g-ball with the distances of W
               (∀ j : (W n).pieceInterior ⊤,
                 ENNReal.ofReal 10 < distanceToBoundary (W n) (g n) j →
                 Subtype.val '' Metric.ball j
@@ -207,14 +166,12 @@ theorem eventually_nonempty_boundaryLocalPackets_bbr03_IDX
                 ∀ y ∈ Metric.ball j ((2010000 + 2000000 * Δ + 400 * V + (β 1)⁻¹ + b⁻¹) * ρ j),
                   ∀ z ∈ Metric.ball j ((2010000 + 2000000 * Δ + 400 * V + (β 1)⁻¹ + b⁻¹) * ρ j),
                     riemannianEDistOf (g n) y.val z.val = edist y z) ∧
-              -- the zero balls are actual g-balls of W
               (letI := F.instMetricN
               letI := F.instChartedN
               letI := F.instMetricC
               ∀ z (hz : z ∈ F.zero.centres),
                 Subtype.val '' Metric.ball z (F.zero.zero z hz).radius =
                   riemannianBallOf (g n) z.val (F.zero.zero z hz).radius) ∧
-              -- weak-edge distance locality on the active edge domains
               (∀ j ∈ F.edge.centres, ∀ x ∈ Metric.ball j (200 * Δ * ρ j),
                 Metric.infDist x (closure {y : (W n).pieceInterior ⊤ |
                     @isEdgePoint.{0, 0} _ ((inducedMetricSpace ĝ).rescale (ρ y)⁻¹
@@ -248,11 +205,6 @@ theorem eventually_nonempty_boundaryLocalPackets_bbr03_IDX
   exact ⟨W, hW, g, B, fun n => (hseq n).2.2, hP T hT hTΛ e he he1 Lmax hLmax δ₀ hδ₀ hδ₀S W g B
     (fun n => (hseq n).1) (fun n => (hseq n).2.1)⟩
 
-/-- **T3 (the LC88 row) applied to BBR03's counterexample sequence (non-vacuity of T3_IDX).** The
-prefix of `lc88_boundary_collapse_packet_BDRY1_IDX`; then for `0 < δ₀ ≤ δStar` and every certificate
-`Good` WITHOUT a nonempty-boundary threshold, the BBR03 counterexample sequence (members at
-`δ_{n+1}`, none with `Good`) carries T3's full conclusion on one tail (export packet with
-`P.cusp = B n`, the data of T2, product OR separation). -/
 theorem lc88_boundary_collapse_packet_bbr03_IDX
     {σs : ℝ} (hσs : 0 < σs) (hσs1 : σs ≤ 1 / 100) (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) :
@@ -331,7 +283,7 @@ theorem lc88_boundary_collapse_packet_bbr03_IDX
                 Subtype.val '' Metric.ball z (F.zero.zero z hz).radius =
                   riemannianBallOf (g n) z.val (F.zero.zero z hz).radius) ∧
               ((∃ (i j : Fin P.cusp.count), i ≠ j ∧
-                ∃ D : Diffeomorph (torusModel.prod (𝓡∂ 1)) (W n).model (Torus × Icc (0 : ℝ) 1)
+                ∃ D : Diffeomorph (torusModel.prod (𝓡∂ 1)) (W n).model (Topology.Torus × Icc (0 : ℝ) 1)
                   (W n).Carrier ∞,
                   (∀ p, D p ∈ P.cusp.component i ↔ p.2.1 = 0) ∧
                     ∀ p, D p ∈ P.cusp.component j ↔ p.2.1 = 1) ∨

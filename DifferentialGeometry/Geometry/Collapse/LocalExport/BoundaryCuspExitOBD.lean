@@ -1,24 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoresCollarHCOL
 
-/-!
-# BD0 for the rows link: the cusp rows with `cuspFn = u_b − 40 v_b` (lane O-BD1, draft 74 BD2)
-
-`BoundaryRowsLink.cusp` (text v3.1 §R) asks the rows' cusp defining function to BE `u_b − 40 v_b`
-on the rows' `near`. BD0 (`cuspFnData_BGR`) uses `G_b − 40` on `{39 < G_b < 41}`, where `G_b` is
-BCG6-K's modified level; the two agree where the strip cutoff is `1` and the marker is `1`. So the
-`near` is shrunk to `N_b = W° ∩ strip ∩ {79/2 < η_b < 81/2} ∩ int {v_b = 1}`: there `G_b = u_b`
-(`coreLevel_eq_on_strip_BCG6K`, `coreCutoff_eq_one_BCG6K`), `v_b = 1`, and every front point lies
-in `N_b` (E4b: `front_localization`, `marker_eq_one_near_front`, `mem_strip_of_mem_front_BCG6K`):
-
-* `cuspFnLink_OBD`: `N_b` open in `W°`, `u_b − 40 v_b` smooth on `N_b`, regular at its zeros
-  (E4b `defining_differential_ne_zero`), front `= {N_b ∧ u_b − 40 v_b = 0}`, core `∩ N_b =
-  {N_b ∧ u_b − 40 v_b ≤ 0}`;
-* **`exists_cuspExit_OBD`**: boundary tori `Et` (labels: the packet's components; collars from the
-  half-collar kernel, lane S-COLLAR) and `CuspCores W Et` built from the SAME E4c product, with the
-  link of the rows: ranges = cores, internal ends = fronts, `cuspFn = u_b − 40 v_b` on `near`.
-Premises of E4b only.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -26,10 +7,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Analysis DifferentialGeometry.Topology GC.GraphManifold
-  GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 open DifferentialGeometry.Topology.HalfCollarHCOL
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -58,9 +39,6 @@ namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-/-- **The cusp defining function of the rows link**: on the shrunk open `N_b ⊆ W°` the function
-`u_b − 40 v_b` is smooth, regular at its zeros, its zero set is the front and its sublevel is the
-core. Premises of E4b. -/
 theorem cuspFnLink_OBD {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
     (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
@@ -157,10 +135,6 @@ theorem cuspFnLink_OBD {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
       rw [hNG x hxN]
       linarith
 
-/-- **The cusp rows of the boundary landing, linked** (BD0 for `BoundaryRowsLink.cusp`): boundary
-tori `Et` whose torus maps are the packet's components, and `CuspCores W Et` from the SAME E4c
-product (half-collar ports, lane S-COLLAR) with ranges = cores, internal ends = fronts and
-`cuspFn = u_b − 40 v_b` on `near`. Premises of E4b. -/
 theorem exists_cuspExit_OBD {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
     (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)

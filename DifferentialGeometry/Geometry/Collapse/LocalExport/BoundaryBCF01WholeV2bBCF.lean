@@ -5,25 +5,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryActualZeroDoma
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesV2bProductionOWF
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimAtlasBCF
 
-/-!
-# BCF01 on the whole-fibre layer v2b, and with A4 produced (lane S-BCF03c, G31)
-
-BCF01 (blueprint `thm:fibration-boundary-compact-slim-restriction`) for the objects the actual
-boundary landing uses: `Bs : BoundaryGaf02BasesV2`, `WF : BoundaryWholeFiberSpecV2b`.
-
-* `cuspTorus_clause_V2b_BCF`: the cusp-torus clause of G17 on v2b (F5 `cuspFront_eq_slimFibre_
-  direct_V2b_BGR` in place of the v2 form): a cusp front meeting `X₃` is ONE whole slim fibre over
-  `y ∈ K ∩ D₃`, lies in `S`, in `int_{M₁} S` (its full inward collar), in `∂S`, and misses `M₂`;
-* `exists_boundaryCompactSlimChoiceV2_clauses_V2b_BCF`: ONE compact slim choice `Kc` on `(Bs, WF,
-  Z)` (G1a over `B₃`'s own graph atlas by O-BD1's `exists_slimChartIntervals_OBD`, G1b by
-  `exists_compactSlimChoiceV2_of_intervals_OBD`) with the face identities (BCF01.b), the cusp-torus
-  clause and the distance clause `M₂ ⊆ {D ≥ 35}`;
-* **`exists_bcf01_of_A4_BCF`**: with NO `(Bs, WF)` hypothesis: A4 whole
-  (`exists_boundaryGaf02BasesV2b_OWF`, O-WF2 G7 + G8) gives `(Bs, WF v2b)`, BCG07 F3
-  (`exists_boundaryActualZeroDomains_BGR`) gives `Z`, then the clauses above.
-Premises: A4's register block of O-WF2, `εr < 1/2` and `e ≤ 1/1000` (F3), E4's block.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -31,8 +12,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -61,7 +42,6 @@ namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-/-- **BCF01's cusp-torus clause on a slim cut, on v2b** (F5 direct + the collar of a cut). -/
 theorem cuspTorus_clause_V2b_BCF {Bs : BoundaryGaf02BasesV2 C.toChain}
     (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) (Z : BoundaryActualZeroDomains_BIFc C.toChain Bs)
     {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
@@ -101,8 +81,6 @@ theorem cuspTorus_clause_V2b_BCF {Bs : BoundaryGaf02BasesV2 C.toChain}
       fun hqi => (hHf hq).2 (interior_mono (Z.slimPieceOf_subset_M₁_BIF Kset) hqi)⟩
   · refine Set.disjoint_left.mpr fun q hq hq2 => hq2.2 (hHrel hq)
 
-/-- **BCF01 for one compact slim choice on v2b**: face identities (BCF01.b), the cusp-torus clause
-and the distance clause. -/
 theorem exists_boundaryCompactSlimChoiceV2_clauses_V2b_BCF {Bs : BoundaryGaf02BasesV2 C.toChain}
     (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) (Z : BoundaryActualZeroDomains_BIFc C.toChain Bs)
     (hεr : εr < 1 / 2) {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
@@ -130,10 +108,6 @@ theorem exists_boundaryCompactSlimChoiceV2_clauses_V2b_BCF {Bs : BoundaryGaf02Ba
     C.cuspTorus_clause_V2b_BCF WF Z hrd hrd4 hrdc hprem hθ Kc.slimCut_BIFc i hi
   exact ⟨y, hy, hfib, hS, hrel, hdis⟩
 
-/-- **BCF01 with A4 produced**: no `(Bs, WF)` hypothesis. A4 whole gives `(Bs, WF v2b)` from the
-register premises of O-WF2 (`c 2 < 10⁻⁵` read off the chain's validity), F3 gives the actual zero
-domains, and the clauses of `exists_boundaryCompactSlimChoiceV2_clauses_V2b_BCF` hold for the
-produced compact slim choice. -/
 theorem exists_bcf01_of_A4_BCF
     (hβ2 : β 2 ≤ 1 / 10000000) (hγ : γ ≤ 1 / 2) (hd : γ + β 2 < 1 / 10) (hK : 5 ≤ K)
     (hn : 32 * (1000000 * Δ) ≤ (n : ℝ)) (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8)

@@ -4,21 +4,6 @@ import Mathlib.Analysis.Convex.Deriv
 import Mathlib.Topology.Order.IntermediateValue
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.EmbeddedPieces
 
-/-!
-# Chapter-14 assembly, L2 COMPARE A6-c, part 1: the height stretch of the fold
-
-Lane ASM-L2d. The fold of the closed comparison reads the shell `1 ≤ ‖x‖ ≤ 2` of a shell ball chart,
-whose cut-collar height is `s₀ + μ (‖x‖ - 1)`, at the stretched height `foldStretch a s₀ μ (‖x‖ - 1)`:
-
-* `foldStretch a s₀ μ t = a t` for `t ≤ 1/4` (`foldStretch_of_le`) — the same slope `a` on both
-  sides of the seam, so that the collar of the connected sum is smooth;
-* `foldStretch a s₀ μ t = s₀ + μ t` for `t ≥ 1/2` (`foldStretch_of_ge`) — the fold of the core;
-* smooth, with derivative `≥ a > 0` for `t ≥ 0` when `0 < a ≤ μ`, `0 < s₀`
-  (`deriv_foldStretch_pos`), hence strictly increasing on `[0, 1]` and a local diffeomorphism of
-  the line at every `t > 0` (`isLocalDiffeomorphAt_foldStretch`);
-* onto `[0, s₀ + μ]` from `[0, 1]` (`exists_foldStretch_eq`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -26,12 +11,10 @@ noncomputable section
 open Set Function
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-/-- The smooth step `t ↦ φ (4 t - 1)`: `0` for `t ≤ 1/4`, `1` for `t ≥ 1/2`. -/
 def foldStep (t : ℝ) : ℝ := Real.smoothTransition (4 * t - 1)
 
-/-- The height stretch of the fold. -/
 def foldStretch (a s₀ μ t : ℝ) : ℝ := a * t + foldStep t * (s₀ + (μ - a) * t)
 
 theorem foldStep_of_le {t : ℝ} (ht : t ≤ 1 / 4) : foldStep t = 0 :=
@@ -82,8 +65,6 @@ theorem hasDerivAt_foldStretch (a s₀ μ t : ℝ) :
     simpa using ((hasDerivAt_id t).const_mul (μ - a)).const_add s₀
   exact h1.add (h2.mul h3)
 
-/-- A smooth function of the line with nonzero derivative at a point is a local diffeomorphism
-there. -/
 theorem isLocalDiffeomorphAt_of_hasDerivAt {f : ℝ → ℝ} (hf : ContDiff ℝ ∞ f) {t d : ℝ}
     (hd : HasDerivAt f d t) (hd0 : d ≠ 0) : IsLocalDiffeomorphAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ∞ f t := by
   have hb : Bijective (fderiv ℝ f t) := by
@@ -96,7 +77,7 @@ theorem isLocalDiffeomorphAt_of_hasDerivAt {f : ℝ → ℝ} (hf : ContDiff ℝ 
       refine ⟨w / d, ?_⟩
       change w / d * d = w
       exact div_mul_cancel₀ w hd0
-  refine GC.Seifert.isLocalDiffeomorphAt_of_isInteriorPoint_of_bijective hf.contMDiff
+  refine DifferentialGeometry.Topology.ThreeManifold.Seifert.isLocalDiffeomorphAt_of_isInteriorPoint_of_bijective hf.contMDiff
     BoundarylessManifold.isInteriorPoint ?_
   rw [mfderiv_eq_fderiv]
   simp only [ContinuousLinearMap.coe_comp, ContinuousLinearEquiv.coe_coe]
@@ -150,8 +131,6 @@ theorem isLocalDiffeomorphAt_foldStretch {t : ℝ} (ht : 0 ≤ t) :
     (hasDerivAt_foldStretch a s₀ μ t).differentiableAt.hasDerivAt
     (deriv_foldStretch_pos ha haμ hs₀ ht).ne'
 
-/-- The signed stretch `r ↦ σ · foldStretch (r - 1)` (`σ = ± 1`) is a local diffeomorphism at every
-`r ≥ 1`. -/
 theorem isLocalDiffeomorphAt_signedFoldStretch {σ : ℝ} (hσ : σ ≠ 0) {r : ℝ} (hr : 1 ≤ r) :
     IsLocalDiffeomorphAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ∞ (fun r => σ * foldStretch a s₀ μ (r - 1)) r := by
   have hd : HasDerivAt (fun r => σ * foldStretch a s₀ μ (r - 1))
@@ -163,4 +142,4 @@ theorem isLocalDiffeomorphAt_signedFoldStretch {σ : ℝ} (hσ : σ ≠ 0) {r : 
     (contDiff_const.mul ((contDiff_foldStretch a s₀ μ).comp (contDiff_id.sub contDiff_const))) hd ?_
   exact mul_ne_zero hσ (deriv_foldStretch_pos ha haμ hs₀ (by linarith)).ne'
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

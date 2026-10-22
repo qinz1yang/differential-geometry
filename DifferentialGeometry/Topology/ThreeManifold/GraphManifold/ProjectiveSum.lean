@@ -1,20 +1,15 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.ProjectiveLens
 
-/-!
-Raw connected sums with projective three-space accept arbitrary oriented ball charts on either
-side through the actual chart diffeomorphism of the fixed oriented connected sum.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
 open scoped Manifold ContDiff
 
 universe u
 
-namespace GC.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 theorem nonempty_rawGraphPresentation_smoothConnectedSum_projectiveThreeSpaceLift
     (M : ConnectedClosedOrientedManifold.{u} 3) (G : RawGraphPresentation (NoCuts.carrier M))
@@ -28,7 +23,6 @@ theorem nonempty_rawGraphPresentation_smoothConnectedSum_projectiveThreeSpaceLif
   exact rawGraphPresentation_of_diffeomorph R
     (fixedConnectedSumChartDiffeomorph M projectiveThreeSpaceLift.{u} c₀ c).symm
 
-
 theorem nonempty_rawGraphPresentation_smoothConnectedSum_projectiveThreeSpaceLift_left
     (M : ConnectedClosedOrientedManifold.{u} 3) (G : RawGraphPresentation (NoCuts.carrier M))
     (c : OrientedBallChart projectiveThreeSpaceLift.{u}.toClosedOrientedManifold)
@@ -41,4 +35,4 @@ theorem nonempty_rawGraphPresentation_smoothConnectedSum_projectiveThreeSpaceLif
   exact rawGraphPresentation_of_diffeomorph R
     (fixedConnectedSumChartDiffeomorph projectiveThreeSpaceLift.{u} M c c₀).symm
 
-end GC.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

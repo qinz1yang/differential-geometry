@@ -4,7 +4,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Filter
 open DifferentialGeometry.Geometry.Curvature
@@ -106,4 +106,4 @@ theorem tendsto_pointed_inverse_distance_sub_source
   have heb := mul_le_mul_of_nonneg_left hb hepsilon.le
   constructor <;> nlinarith [mul_nonneg hepsilon.le hrho]
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

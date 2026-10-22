@@ -18,7 +18,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
-
 theorem secondVariation_curveEnergy_geodesicEndpoints
     (g : SmoothRiemannianMetric I M) (f : ℝ → ℝ → M) (L : ℝ)
     (hf : IsSmoothVariation (I := I) f) (hL : 0 < L)
@@ -38,7 +37,6 @@ def centralCurvatureDensity (g : SmoothRiemannianMetric I M) (f : ℝ → ℝ �
   g.inner (f 0 t) (riemannOp (LeviCivita (I := I) g) (f 0 t)
     (centralVariationField (I := I) f t) (centralVelocity (I := I) f t)
     (centralVelocity (I := I) f t)) (centralVariationField (I := I) f t)
-
 
 lemma indexFormIntegrand_eq_neg_centralCurvatureDensity
     (g : SmoothRiemannianMetric I M) (f : ℝ → ℝ → M) (t : ℝ)

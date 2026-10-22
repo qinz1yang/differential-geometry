@@ -1,22 +1,19 @@
 import DifferentialGeometry.Geometry.Curvature.DimensionThree.HamiltonIvey.Reaction
 import Mathlib.Analysis.Matrix.PosDef
 
-
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Filter Set DifferentialGeometry.Analysis.Convex
 open DifferentialGeometry.Analysis.InnerProductSpace
 open DifferentialGeometry.Geometry.Curvature.DimensionThree
 open scoped Matrix BigOperators _root_.Topology
 
-
 def roundTracePinchingCone (c : ℝ) : Set (Matrix (Fin 3) (Fin 3) ℝ) :=
   {A | A.IsHermitian ∧ 0 ≤ minimumRayleighQuotient3 A ∧
     c * A.trace ≤ minimumRayleighQuotient3 A}
-
 
 theorem isClosed_roundTracePinchingCone (c : ℝ) :
     IsClosed (roundTracePinchingCone c) := by
@@ -33,7 +30,6 @@ theorem isClosed_roundTracePinchingCone (c : ℝ) :
   exact hHerm.inter ((isClosed_le continuous_const continuous_minimumRayleighQuotient3).inter
     (isClosed_le htrace continuous_minimumRayleighQuotient3))
 
-
 theorem convex_roundTracePinchingCone (c : ℝ) :
     Convex ℝ (roundTracePinchingCone c) := by
   intro A hA B hB a b ha hb hab
@@ -49,7 +45,6 @@ theorem convex_roundTracePinchingCone (c : ℝ) :
         add_le_add (mul_le_mul_of_nonneg_left hA.2.2 ha)
           (mul_le_mul_of_nonneg_left hB.2.2 hb)
       _ ≤ minimumRayleighQuotient3 (a • A + b • B) := hm
-
 
 theorem roundTracePinchingCone_orthogonal_conj {c : ℝ}
     {A O : Matrix (Fin 3) (Fin 3) ℝ} (hO : O * O.transpose = 1)
@@ -68,7 +63,6 @@ theorem roundTracePinchingCone_orthogonal_conj {c : ℝ}
       eigenvalues₀_eq_of_charpoly_eq_real hB hA.1 (charpoly_orthogonal_conj hO)]
   exact ⟨hB, hmin ▸ hA.2.1, by rw [htrace, hmin]; exact hA.2.2⟩
 
-
 theorem diagonal_mem_roundTracePinchingCone_iff (c : ℝ) (d : Fin 3 → ℝ) :
     Matrix.diagonal d ∈ roundTracePinchingCone c ↔
       (∀ i, 0 ≤ d i) ∧ ∀ i, c * (∑ j, d j) ≤ d i := by
@@ -83,7 +77,6 @@ theorem diagonal_mem_roundTracePinchingCone_iff (c : ℝ) (d : Fin 3 → ℝ) :
       minimumRayleighQuotient3_diagonal_ge d hpos,
       by simpa only [Matrix.trace_diagonal] using
         minimumRayleighQuotient3_diagonal_ge d hpinch⟩
-
 
 theorem round_pinching_boundary_reaction
     {c a b d : ℝ} (hc : 0 ≤ c) (hab : a ≤ b) (had : a ≤ d)
@@ -217,7 +210,6 @@ private theorem diagonal_roundTracePinchingCone_reaction_small_time
   rw [hsum]
   linarith [hstep i t ⟨ht.1, ht.2.trans (hδi i)⟩]
 
-
 theorem roundTracePinchingCone_reaction_small_time
     {c : ℝ} (hc : 0 ≤ c) (hc' : c ≤ 1 / 3)
     (A : Matrix (Fin 3) (Fin 3) ℝ) (hA : A ∈ roundTracePinchingCone c) :
@@ -253,10 +245,8 @@ theorem roundTracePinchingCone_reaction_small_time
   rw [hmatrix] at hconj
   exact hconj
 
-
 def roundTracePinchingConeEuclidean (c : ℝ) : Set (EuclideanSpace ℝ (Fin 3 × Fin 3)) :=
   euclideanToMatrix ⁻¹' roundTracePinchingCone c
-
 
 theorem isClosed_roundTracePinchingConeEuclidean (c : ℝ) :
     IsClosed (roundTracePinchingConeEuclidean c) := by
@@ -266,12 +256,10 @@ theorem isClosed_roundTracePinchingConeEuclidean (c : ℝ) :
     fun_prop
   exact (isClosed_roundTracePinchingCone c).preimage hf
 
-
 theorem convex_roundTracePinchingConeEuclidean (c : ℝ) :
     Convex ℝ (roundTracePinchingConeEuclidean c) := by
   exact (convex_roundTracePinchingCone c).linear_preimage
     (matrixEuclideanLinearEquiv (m := Fin 3) (n := Fin 3)).symm.toLinearMap
-
 
 theorem roundTracePinchingConeEuclidean_reaction_mem_posTangentCone
     {c : ℝ} (hc : 0 ≤ c) (hc' : c ≤ 1 / 3)
@@ -292,7 +280,6 @@ theorem roundTracePinchingConeEuclidean_reaction_mem_posTangentCone
     intro t ht htpos
     exact hstepE t ⟨htpos.le, ht.2.le⟩
   exact mem_posTangentConeAt_of_frequently_mem hev.frequently
-
 
 theorem roundTracePinchingCone_third_eq_scalar
     {A : Matrix (Fin 3) (Fin 3) ℝ} (hA : A ∈ roundTracePinchingCone (1 / 3)) :
@@ -315,7 +302,6 @@ theorem roundTracePinchingCone_third_eq_scalar
   rw [hzero, zero_add] at hcancel
   exact hcancel.symm
 
-
 theorem matrix_eq_scalar_of_roundTracePinchingCone_tendsto
     {A : Matrix (Fin 3) (Fin 3) ℝ} {c : ℕ → ℝ}
     (hc : Tendsto c atTop (𝓝 (1 / 3)))
@@ -326,4 +312,4 @@ theorem matrix_eq_scalar_of_roundTracePinchingCone_tendsto
   refine ⟨hi.1, hi.2.1, ?_⟩
   exact le_of_tendsto (hc.mul_const A.trace) (hA.mono fun _ h => h.2.2)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

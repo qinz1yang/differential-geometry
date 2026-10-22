@@ -13,7 +13,6 @@ import Mathlib.Topology.Algebra.Module.FiniteDimension
 
 noncomputable section
 
-
 open scoped BigOperators
 
 namespace ContinuousAlternatingMap

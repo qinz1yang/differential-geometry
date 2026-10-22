@@ -184,5 +184,4 @@ theorem IsForwardInvariantForODEOn.preimage
     simpa only [Function.comp_def, hL t (hJ ht)] using hd
   exact h a b hab hJ (fun t => L (γ t)) hcurve hinit
 
-
 end DifferentialGeometry.Analysis.ODE

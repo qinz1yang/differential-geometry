@@ -1,24 +1,13 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainSlimFullRowZSP35
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainGaf07RowDihedral
 
-/-!
-# ZSP04's full row on the dihedral final-family fixture (empty-truth test)
-
-Lane S-ZSP04, group G19 (instance). The premises of `Gaf02ChainEJA.zsp04_full_row_ZSP35` are the
-chain, `εr < 1/2` and `K ≥ 5`; all hold on the `K = 5` dihedral `LocalChartPacketsC14Z` fixture of
-`ActualStageChainGaf07RowDihedral` (`εr = 0`). Its slim family is EMPTY, so the row is an
-EMPTY-TRUTH test there: the slim piece is empty (and so are the arc and loop clauses' content);
-it checks that the premises are satisfiable and the statement is well typed on the closed family,
-not the bundle construction itself (the fixture has no slim component; known gap D71-7).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -30,8 +19,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] dihedralTinyMetricSpace_CHI
 
-/-- **ZSP04's full row on the dihedral fixture**: a chain with (JA), an empty slim family, and the
-whole row (`K₃, D₃`, `D₃ = K₃ ∩ C₃`, arcs, ends, loops) with the slim piece EMPTY. -/
 theorem zsp04_full_row_dihedralTiny_ZSP35 (Kj : ℕ) :
     ∃ (Ξ Γ S eg c cw : Fin 3 → ℝ) (β₂ γc Lmax σs ζ : ℝ) (h : β₂ ≤ 1 / 4)
       (C : Gaf02ChainEJA

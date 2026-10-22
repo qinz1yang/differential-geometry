@@ -2,26 +2,18 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6TraceAnalyti
 
 set_option autoImplicit false
 
-/-!
-# CX-SPINE G22：同一 moving 球的空间 witness 支付局部梯度
-
-当前 d(p,x)<B 与 B+2ℓ≤ρ 将两端2ℓ球放入原p中心ρ球；边界等号允许。
-只读取同一 SpatialCanonicalWitness.gradient，不索取时间导数或扩大 canonical 常数。
--/
-
 noncomputable section
 
 open Set DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff ENNReal NNReal
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- 同一 metric 上的 spatial 供给与真实三角包含给两端球的阈值梯度。 -/
 theorem pair_ball_gradient_of_spatial_CXSP
     {P : OrientedThreeStage.{u}} (g : P.Metric) (p x : P.Carrier)
     {ε C1 C2 q B ℓ ρ : ℝ} (hℓ : 0 < ℓ)
@@ -49,4 +41,4 @@ theorem pair_ball_gradient_of_spatial_CXSP
   apply mul_le_mul_of_nonneg_right _ (Real.sqrt_nonneg _)
   exact mul_le_mul_of_nonneg_right (Real.le_coe_toNNReal C2) W.Q_pos.le
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

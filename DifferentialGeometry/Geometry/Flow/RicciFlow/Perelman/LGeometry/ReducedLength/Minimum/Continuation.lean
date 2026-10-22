@@ -6,7 +6,7 @@ import Mathlib.Topology.Sequences
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Set Filter
 open DifferentialGeometry.Geometry.Curvature
@@ -206,6 +206,6 @@ theorem exists_lRegularizedAction_lt_linear_at_carrier_endpoint_of_compact_actio
   exact ⟨time k, htime k, η k (time k), (hdata k).1, (hdata k).2.1, (hdata k).2.2.1,
     (hdata k).2.2.2.1, (hdata k).2.2.2.2.1, γ, hγ, hγ0, hγend, hγact⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end

@@ -1,38 +1,16 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainSubmersionInputs
 import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
 
-/-!
-# O-WF G1a: a smooth local inverse of a coordinate on a CFS15 zero set (local one-sheet)
-
-The LOCAL replacement of CGP07's one-sheet property (lane O-WF; the global CGP07 record needs the
-rough graphs, which the boundary chain does not carry). Two generic statements:
-
-* `exists_smooth_localInverse_OWF` (inverse function theorem with smoothness on a whole ball):
-  `Φ : E → F` smooth on an open `U ∋ t₀` with bijective `DΦ(t₀)` has an open `V ∋ t₀`, `V ⊆ U`,
-  a radius `δ > 0` and `ψ : F → E` smooth on `B(Φ t₀, δ)` with `ψ b ∈ V`, `Φ (ψ b) = b` on the
-  ball and `ψ (Φ t) = t` for `t ∈ V` with `Φ t` in the ball;
-* `Cfs15StageOutput.exists_localInverse_OWF`: for a CFS15 output `O`, a point `z ∈ B(x, r_x)` of
-  a reference ball and a linear coordinate `κ : H →L F` with `dim F = dim P_x` and `κ ∘ Da(z)`
-  onto, `κ` has a smooth local inverse `ζ` on the zero set `Z` near `a(z)`: an open `V ∋ a(z)`,
-  `δ > 0`, `ζ` smooth on `B(κ a(z), δ)` with `ζ b ∈ Z ∩ V`, `κ (ζ b) = b`, and
-  `κ w ∈ B(κ a(z), δ)`, `ζ (κ w) = w` for every `w ∈ Z ∩ V` (in particular `κ` is injective on
-  `Z ∩ V`). Route: `O.graph_eq` writes `Z ∩ B(x, 3ε⁻¹r_x)` as the graph `G(t) = x + (t, g_x t)`,
-  `a = G ∘ τ ∘ a` near `z` (`τ = π_{P x}(· − x)`), so `κ ∘ Da(z) = κ ∘ DG(t₀) ∘ τ ∘ Da(z)` and
-  `κ ∘ DG(t₀) : P x → F` is onto, hence bijective; the first statement for `Φ = κ ∘ G`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Filter
 open scoped ContDiff Topology
-open GC.MetricGeometry DifferentialGeometry.Analysis
+open DifferentialGeometry.MetricGeometry DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-/-- **Inverse function theorem with a smooth inverse on a whole ball** (see the module
-docstring). -/
 theorem exists_smooth_localInverse_OWF {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
     {Φ : E → F} {U : Set E} (hU : IsOpen U) (hΦ : ContDiffOn ℝ ∞ Φ U) {t₀ : E} (ht₀ : t₀ ∈ U)
@@ -49,7 +27,6 @@ theorem exists_smooth_localInverse_OWF {E F : Type*} [NormedAddCommGroup E] [Nor
     exact (hd.differentiableAt (by simp)).hasFDerivAt
   let h := hd.toOpenPartialHomeomorph Φ hf' (by simp)
   have hcoe : (h : E → F) = Φ := rfl
-  -- the open set of parameters with invertible derivative
   let Vinv : Set E := U ∩ (fderiv ℝ Φ) ⁻¹' range ((↑) : (E ≃L[ℝ] F) → E →L[ℝ] F)
   have hVinv : IsOpen Vinv :=
     (hΦ.continuousOn_fderiv_of_isOpen hU (by simp)).isOpen_inter_preimage hU
@@ -84,8 +61,7 @@ variable {H F : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteD
   [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
   {k K : ℕ} {ε cw : ℝ} {Sc T : Set H} {r : H → ℝ} {P : H → Submodule ℝ H}
 
-/-- The graph map of a CFS15 output at a cloud point is smooth on the graph's parameter ball. -/
-theorem _root_.GC.MetricGeometry.Cfs15StageOutput.graphMap_contDiffOn_OWF
+theorem _root_.DifferentialGeometry.MetricGeometry.Cfs15StageOutput.graphMap_contDiffOn_OWF
     (O : Cfs15StageOutput k K ε cw Sc T r P)
     (x : Sc) :
     ContDiffOn ℝ ∞ (fun s : P x => (x : H) + orthogonalCoordinateSum (P x) (s, O.g x s))
@@ -93,9 +69,7 @@ theorem _root_.GC.MetricGeometry.Cfs15StageOutput.graphMap_contDiffOn_OWF
   contDiffOn_const.add ((orthogonalCoordinateSum (P x)).contDiff.comp_contDiffOn
     (contDiffOn_id.prodMk (O.graph_smooth x)))
 
-/-- **A smooth local inverse of `κ` on the zero set near `a(z)`** (local one-sheet; see the module
-docstring). -/
-theorem _root_.GC.MetricGeometry.Cfs15StageOutput.exists_localInverse_OWF
+theorem _root_.DifferentialGeometry.MetricGeometry.Cfs15StageOutput.exists_localInverse_OWF
     (O : Cfs15StageOutput k K ε cw Sc T r P)
     (x : Sc) {z : H} (hz : z ∈ ball (x : H) (r x)) (κ : H →L[ℝ] F)
     (hdim : Module.finrank ℝ F = Module.finrank ℝ (P x))
@@ -116,7 +90,6 @@ theorem _root_.GC.MetricGeometry.Cfs15StageOutput.exists_localInverse_OWF
   have hτc : Continuous τ :=
     (L.orthogonalProjectionOnto : H →L[ℝ] L).continuous.comp (continuous_id.sub continuous_const)
   have hav := O.ambient_value_deriv x.2 hz
-  -- every zero near `x` is `G (τ w)`
   have hgraph : ∀ w ∈ O.Z ∩ ball (x : H) (3 * ε⁻¹ * r x),
       w = G (τ w) ∧ τ w ∈ ball (0 : L) (4 * ε⁻¹ * r x) := by
     intro w hw
@@ -130,7 +103,6 @@ theorem _root_.GC.MetricGeometry.Cfs15StageOutput.exists_localInverse_OWF
     rw [hτ]
     exact ⟨hwt, ht⟩
   have hτG : ∀ t : L, τ (G t) = t := fun t => orthogonalProjectionOnto_graph_BASP L x t (O.g x t)
-  -- `a(z)` is a zero close to `x`
   have hzΩ := mem_cfs15Omega_of_mem_C15 x.2 hz
   have haz : ‖O.ambient z - x‖ ≤ 2 * r x := by
     have h1 : ‖(P x).starProjection (z - x)‖ ≤ ‖z - x‖ :=
@@ -159,7 +131,6 @@ theorem _root_.GC.MetricGeometry.Cfs15StageOutput.exists_localInverse_OWF
     exact (hgraph _ ⟨O.ambient_mem (mem_cfs15Omega_of_mem_C15 x.2 hy1), hy2⟩).1
   have hgz := hgraph _ ⟨O.ambient_mem hzΩ, hball⟩
   set t₀ : L := τ (O.ambient z) with ht₀
-  -- the parameter `t₀` lies in the smaller ball `B(0, 2ε⁻¹r)`
   have ht₀U : t₀ ∈ ball (0 : L) (2 * ε⁻¹ * r x) := by
     rw [mem_ball_zero_iff]
     have h1 : ‖t₀‖ ≤ ‖O.ambient z - x‖ := by
@@ -182,7 +153,6 @@ theorem _root_.GC.MetricGeometry.Cfs15StageOutput.exists_localInverse_OWF
       (L.subtypeL + Lᗮ.subtypeL.comp (fderiv ℝ (O.g x) t₀)).comp
         ((L.orthogonalProjectionOnto : H →L[ℝ] L).comp (fderiv ℝ O.ambient z)) :=
     hev.fderiv_eq.trans hcomp.fderiv
-  -- `Φ = κ ∘ G` has bijective derivative at `t₀`
   let Φ : L → F := fun s => κ (G s)
   have hΦs : ContDiffOn ℝ ∞ Φ (ball (0 : L) (2 * ε⁻¹ * r x)) :=
     κ.contDiff.comp_contDiffOn (hGs.mono hsub)
@@ -205,7 +175,6 @@ theorem _root_.GC.MetricGeometry.Cfs15StageOutput.exists_localInverse_OWF
   have hκaz : κ (O.ambient z) = Φ t₀ := by
     change κ (O.ambient z) = κ (G (τ (O.ambient z)))
     rw [← hgz.1]
-  -- the open set `V` and the local inverse `ζ = G ∘ ψ`
   let V : Set H := ball (x : H) (3 * ε⁻¹ * r x) ∩ τ ⁻¹' VL ∩ κ ⁻¹' ball (Φ t₀) δ
   have hV : IsOpen V :=
     (isOpen_ball.inter (hVL.preimage hτc)).inter (isOpen_ball.preimage κ.continuous)

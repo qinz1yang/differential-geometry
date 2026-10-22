@@ -2,14 +2,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.SmallVol.Pre84
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.SmallVol.HsmallScaleSeedC11V5
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Kappa.KappaFineTowerC11Q6
 
-/-!
-# retention 的同源 Pre841 + 区域 κ producer（CX-SEEDK）
-
-CXCW retention inputs 原样保持；在同一个 hK5、hloc、hsmallSeed 上构造两个输出。
-不是从孤立 Pre841Data 反推 hκR，也不引入 global nr=0 window。
-hseedWin、hwin、hdist 及原 retention/KDATA 条件仍明示保留。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -18,18 +10,17 @@ open Set Filter DifferentialGeometry MeasureTheory
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open GC.GeneralFlow
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery
 open scoped Manifold ContDiff ENNReal NNReal Topology
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- 具体 retention consumer：原 CXCW 前提直接产出同源 d 与 d.kappa 的区域供给。 -/
 theorem exists_pre841Data_regional_of_retention_seedWindow_CXSK
     {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     (N : Pre841NativeData_C11K (fun n => (F.tower.history n).toHistory))
     (rad Df εf cap : ℕ → ℝ) (mf : ℕ → ℕ) (hrad : ∀ m, 0 < rad m)
     (hnr1 : ∀ s, 0 ≤ s → N.params.neckRadius s ≤ 1)
@@ -166,4 +157,4 @@ theorem exists_pre841Data_regional_of_retention_seedWindow_CXSK
     (N.comp ind) t p r hlate htime hsmall hvol aSeed haT hclock seedTrace s hst y R hR hradii hwin
     hdist N.radius_antitone hseedWin
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

@@ -3,19 +3,6 @@ import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Uniqueness.BranchAre
 import DifferentialGeometry.Geometry.HarmonicMap.ConformalRank
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Embeddedness.SheetCoincidenceDiskR3B
 
-/-!
-# O-MY-R5：R5-B(i) 的 Morrey 版局部零件（正则点集、局部因子、partner 唯一）
-
-`U := diskExtension u`（Morrey 盘，可有孤立内部 branch points）、`V := diskExtension q`（开盘内 rank 2）。
-* 正则点集 `R := {z ∈ D° | mfderiv U z 单射}`：开、补集可数
-  （`IsMorreyDisk.finite_not_injective_mfderiv_of_isCompact`）、
-  预连通（`isPreconnected_ball_diff_countable_R5`）、与任何非空开集相交。
-* `exists_morrey_local_factor_R5`：germ `≤` ⇒ 光滑局部因子 `Φ`；在 `U` 的正则点上 germ 相等、`dΦ` 单射、
-  `Φ` 是 `ConformalAt`。**起点可以是 branch point**（只用 `V` 的 rank）。
-* `eq_of_map_nhds_eq_of_coincidentGermPairs_R5`：R3b（`coincidentGermPairs q = ∅`）⇒ 同一个 `U`-germ 的
-  `V`-partner 唯一——这就是"无 monodromy"：partner 全局唯一，不需要路径延拓。
--/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -29,7 +16,6 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]
   [IsManifold 𝓘(ℝ, E) ∞ M]
 
-/-- branch points 在每个紧子盘 `closedBall 0 ρ`（`ρ < 1`）上有限 ⇒ 正则点集开。 -/
 theorem isOpen_morrey_regular_R5 [T2Space M] {g : SmoothRiemannianMetric 𝓘(ℝ, E) M}
     {Γ : freeLoop M} {u : C(closedDisk, M)} (hu : IsMorreyDisk g Γ u)
     (hΓ : IsSmoothEmbeddedLoop (E := E) Γ) :
@@ -55,7 +41,6 @@ theorem isOpen_morrey_regular_R5 [T2Space M] {g : SmoothRiemannianMetric 𝓘(�
   by_contra hni
   exact hw1 ⟨ball_subset_closedBall hw2, hni⟩
 
-/-- branch set 可数。 -/
 theorem countable_morrey_branch_R5 [T2Space M] {g : SmoothRiemannianMetric 𝓘(ℝ, E) M}
     {Γ : freeLoop M} {u : C(closedDisk, M)} (hu : IsMorreyDisk g Γ u)
     (hΓ : IsSmoothEmbeddedLoop (E := E) Γ) :
@@ -83,7 +68,6 @@ theorem countable_morrey_branch_R5 [T2Space M] {g : SmoothRiemannianMetric 𝓘(
   exact (hu.finite_not_injective_mfderiv_of_isCompact hΓ (isCompact_closedBall _ _)
     (closedBall_subset_ball hρ1)).countable
 
-/-- 正则点集预连通。 -/
 theorem isPreconnected_morrey_regular_R5 [T2Space M] {g : SmoothRiemannianMetric 𝓘(ℝ, E) M}
     {Γ : freeLoop M} {u : C(closedDisk, M)} (hu : IsMorreyDisk g Γ u)
     (hΓ : IsSmoothEmbeddedLoop (E := E) Γ) :
@@ -100,7 +84,6 @@ theorem isPreconnected_morrey_regular_R5 [T2Space M] {g : SmoothRiemannianMetric
     by_contra hz
     exact hzn ⟨hzB, hz⟩
 
-/-- 正则点在 `D°` 中稠密：任何含于 `D°` 的非空开集都含正则点。 -/
 theorem nonempty_inter_morrey_regular_R5 [T2Space M] {g : SmoothRiemannianMetric 𝓘(ℝ, E) M}
     {Γ : freeLoop M} {u : C(closedDisk, M)} (hu : IsMorreyDisk g Γ u)
     (hΓ : IsSmoothEmbeddedLoop (E := E) Γ) {O : Set ℂ} (hO : IsOpen O) (hOne : O.Nonempty)
@@ -113,9 +96,6 @@ theorem nonempty_inter_morrey_regular_R5 [T2Space M] {g : SmoothRiemannianMetric
   by_contra hz
   exact hzc ⟨hOB hzO, hz⟩
 
-/-- **Morrey 版局部因子**：`U = diskExtension u`、`V = diskExtension q`，`V` 在 `W ∈ D°` 处 rank 2，
-`U z = V W`、`map U (𝓝 z) ≤ map V (𝓝 W)`（`z` 可以是 branch point）⇒ 光滑局部因子 `Φ`，且在 `U` 的
-每个正则点上 germ 相等、`dΦ` 单射、`Φ` 是 `ConformalAt`。 -/
 theorem exists_morrey_local_factor_R5 {g : SmoothRiemannianMetric 𝓘(ℝ, E) M}
     {Γ γ : freeLoop M} {u q : C(closedDisk, M)} (hu : IsMorreyDisk g Γ u)
     (hq : IsMorreyDisk g γ q)
@@ -145,8 +125,6 @@ theorem exists_morrey_local_factor_R5 {g : SmoothRiemannianMetric 𝓘(ℝ, E) M
   exact conformalAt_of_local_factor_R5 g hNo hz' hΦ hfac hVd hzi (hVrank _ hΦB)
     (hu.conformal z' (hNB hz')) (hq.conformal _ hΦB)
 
-/-- **partner 唯一（无 monodromy）**：`coincidentGermPairs q = ∅`（R3b）⇒ `V` 在 `D°` 中两个 germ 相同、
-值相同的点必相等。 -/
 theorem eq_of_map_nhds_eq_of_coincidentGermPairs_R5 {q : C(closedDisk, M)}
     (hcoin : coincidentGermPairs (q : closedDisk → M) = ∅) {W W' : ℂ}
     (hW : W ∈ ball (0 : ℂ) 1) (hW' : W' ∈ ball (0 : ℂ) 1)

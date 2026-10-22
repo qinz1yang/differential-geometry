@@ -1,12 +1,5 @@
 import DifferentialGeometry.Geometry.Metric.Scaling
 
-/-!
-# The same model field under radial normalization
-
-Constant metric normalization preserves the length and pairings of the corresponding scaled
-vectors. The field remains the original field multiplied by the original normalization radius.
--/
-
 set_option autoImplicit false
 
 noncomputable section

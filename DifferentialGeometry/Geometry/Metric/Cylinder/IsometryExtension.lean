@@ -111,7 +111,6 @@ private theorem prod_linear_isometry_splitting
 
 end
 
-
 private def realAffineIsometryDiffeomorph (ε : Real) (hε : ε = 1 ∨ ε = -1) (a b : Real) :
     Real ≃ₘ⟮𝓘(Real, Real), 𝓘(Real, Real)⟯ Real where
   toFun s := b + ε * (s - a)

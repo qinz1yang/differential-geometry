@@ -10,12 +10,12 @@ noncomputable section
 open Bundle Filter Manifold Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Tensor0SBundle
 open CanonicalNeighborhood CanonicalNeighborhood.FiniteHorn KappaSolutions
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private instance strongNeckConversionSphereDimension :
     Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
@@ -185,4 +185,4 @@ theorem KappaSolutions.StrongNeckWitness.exists_strongNeck
     time_domain := W.time_window
     comparison := cmp }, hsource, htarget, rfl, hmap, hcentral⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

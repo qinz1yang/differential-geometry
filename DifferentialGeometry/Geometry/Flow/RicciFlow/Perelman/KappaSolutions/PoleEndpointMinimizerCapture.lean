@@ -10,9 +10,9 @@ namespace DifferentialGeometry.CheegerGromovCompactness
 
 open Filter Set
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.RicciFlow.Perelman
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff
 
@@ -167,7 +167,6 @@ theorem exists_compact_eventual_poleEndpoint_minimizer_capture_on_time_interval
     exact hinverse
   exact ⟨(Phi.partialDiffeomorph (co.φ k)).symm (alpha s), Or.inr hinverse',
     (Phi.partialDiffeomorph (co.φ k)).right_inv' htarget⟩
-
 
 theorem exists_compact_eventual_poleEndpoint_minimizer_capture_of_basepoint_bound
     [ConnectedSpace P.M]

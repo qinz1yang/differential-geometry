@@ -1,43 +1,18 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedSplitCapped
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeCutCapPresentationFixed
-
-/-!
-# The fixed reparametrisation of a mixed split
-
-Lane MS, tier MS3 (design `handoffs/20261004-design-ms-mixed-split.md` §1.1, answer to Codex X45's
-contract question). Let `D` be side data of a split seam `j` on side `b` of a mixed stage `σ` with
-split datum `S`. A side of a seam `c` that is a port of the host `H` is a host circle
-`hostPortOf` different from `hostSide` (`hostPortOf_ne_hostSide`), hence the port of exactly one
-capped solid torus `D.solidOf`. `sideTwist D c β` is the holonomy of that solid torus on host ports
-and the identity on every other side; `capReparam D` collects these on all sides. The torus
-parameters and width of the new presentation are fixed AFTER the side data:
-`T̃ = σ.fixedCapPresentation (capReparam D) δ₂` (Codex X45's `fixedCapPresentation`).
-
-With this choice no meridian-preserving extension of a torus diffeomorphism is needed:
-* (I1) the seam of `T̃` is the old seam at `(sideTwist D c true t, δ₂ s)`
-  (`fixedCapPresentation_seam`),
-* (I2) its matching is `sideTwist D c true ; m ; (sideTwist D c false)⁻¹`
-  (`fixedCapPresentation_matching`),
-* (I3) on a host port the collar of the capped solid torus is the collar of `T̃` read through the
-  core (`solid_collar_eq_fixed`), from `SideData.collar` and the agreement of the standard host
-  chart with the actual host collars on the sub-collar of the split datum
-  (`cutMap_sideCollar_hostPort`); on every other side the collar of `T̃` is the old collar at
-  height `δ₂ s` (`fixedCapPresentation_sideCollar_of_not_host`).
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeCutCapPresentationFixed
 
 set_option autoImplicit false
 
 noncomputable section
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert.RelativeNormalization.MixedStage
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization.MixedStage
 
-open GC.Seifert.ElementaryPresentation (pantsCollar_eq)
+open DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation (pantsCollar_eq)
 
 variable {Q : ConnectedClosedOrientedManifold.{u} 3} (σ : MixedStage Q)
   {j : Fin σ.toTorus.pairing.count} {b : Bool} {h : σ.IsSplitSeam j b} (S : σ.SplitData h)
@@ -46,15 +21,15 @@ theorem cutMap_sideCollar_hostPort (l : Fin 3) (τ : Torus) {r : ℝ} (hr : 0 �
     (hrδ : r < S.δ) (hr1 : r < 1) :
     σ.toTorus.cutMap (σ.toTorus.sideCollar
       (σ.standardPort (σ.hostPiece j b) (σ.hostPiece_not_frozen h) h.2.2.1 l).val
-      (τ, halfPoint r hr)) =
+      (τ, halfSpacePoint r hr)) =
       σ.hostMap S (planarCollarFormula 3 l ((τ.1 : ℂ), r), τ.2) := by
-  have hp : (τ, halfPoint r hr) ∈ halfCollarSource := hr1
+  have hp : (τ, halfSpacePoint r hr) ∈ halfCollarSource := hr1
   have e1 := TorusPresentation.pieceCollar_apply σ.toTorus (σ.hostPiece j b)
     (σ.standardPort (σ.hostPiece j b) (σ.hostPiece_not_frozen h) h.2.2.1 l) hp
-  have e2 := S.hH l (τ, halfPoint r hr) hp hrδ
+  have e2 := S.hH l (τ, halfSpacePoint r hr) hp hrδ
   rw [← e1, e2]
   change σ.toTorus.cutMap (S.ΘH (pantsPlanarBase.{u}.collar l
-    (τ.1, halfPoint r hr), τ.2) : σ.toTorus.cutCarrier.Carrier) = _
+    (τ.1, halfSpacePoint r hr), τ.2) : σ.toTorus.cutCarrier.Carrier) = _
   rw [pantsCollar_eq _ hr hr1]
   rfl
 
@@ -164,16 +139,16 @@ theorem fixedCapPresentation_sideCollar (s : σ.toTorus.Side)
 theorem fixedCapPresentation_sideCollar_seamSide (c : Fin σ.toTorus.pairing.count) (β : Bool)
     (τ : Torus) {r : ℝ} (hr : 0 ≤ r) :
     (σ.fixedCapPresentation (capReparam D) hδ hδ1).sideCollar (σ.seamSide c β)
-      (τ, halfPoint r hr) =
+      (τ, halfSpacePoint r hr) =
       σ.toTorus.sideCollar (σ.seamSide c β)
-        (sideTwist D c β τ, halfPoint (δ₂ * r) (mul_nonneg hδ.le hr)) := by
+        (sideTwist D c β τ, halfSpacePoint (δ₂ * r) (mul_nonneg hδ.le hr)) := by
   rw [fixedCapPresentation_sideCollar, capReparam_seamSide, halfSpaceScale_halfPoint]
 
 theorem fixedCapPresentation_sideCollar_of_not_host (c : Fin σ.toTorus.pairing.count) {β : Bool}
     (hH : ¬ σ.seamPiece c β = σ.hostPiece j b) (τ : Torus) {r : ℝ} (hr : 0 ≤ r) :
     (σ.fixedCapPresentation (capReparam D) hδ hδ1).sideCollar (σ.seamSide c β)
-      (τ, halfPoint r hr) =
-      σ.toTorus.sideCollar (σ.seamSide c β) (τ, halfPoint (δ₂ * r) (mul_nonneg hδ.le hr)) := by
+      (τ, halfSpacePoint r hr) =
+      σ.toTorus.sideCollar (σ.seamSide c β) (τ, halfSpacePoint (δ₂ * r) (mul_nonneg hδ.le hr)) := by
   rw [fixedCapPresentation_sideCollar_seamSide, sideTwist_of_not_host D c hH]
   rfl
 
@@ -181,10 +156,10 @@ theorem solid_collar_eq_fixed {c : Fin σ.toTorus.pairing.count} (hc : c ≠ j) 
     (hH : σ.seamPiece c β = σ.hostPiece j b) (τ : Torus) {r : ℝ} (hr : 0 ≤ r) (hr1 : r < 1)
     (hlt : δ₂ < S.δ) :
     D.solid (D.solidOf (σ.hostPortOf h hH))
-      ((discPlanarBase.{u} 1).collar 0 (τ.1, halfPoint r hr), τ.2) =
+      ((discPlanarBase.{u} 1).collar 0 (τ.1, halfSpacePoint r hr), τ.2) =
       SplitTube.coreMap K (σ.toTorus.cutMap
         ((σ.fixedCapPresentation (capReparam D) hδ hδ1).sideCollar (σ.seamSide c β)
-          (τ, halfPoint r hr))) := by
+          (τ, halfSpacePoint r hr))) := by
   have hδr : δ₂ * r < S.δ := by nlinarith
   have hδr1 : δ₂ * r < 1 := by nlinarith
   rw [fixedCapPresentation_sideCollar_seamSide, sideTwist_of_host D c hH, D.collar _ τ r hr hr1,
@@ -192,4 +167,4 @@ theorem solid_collar_eq_fixed {c : Fin σ.toTorus.pairing.count} (hc : c ≠ j) 
     ← σ.cutMap_sideCollar_hostPort S _ _ (mul_nonneg hδ.le hr) hδr hδr1,
     standardPort_hostPortOf]
 
-end GC.Seifert.RelativeNormalization.MixedStage
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization.MixedStage

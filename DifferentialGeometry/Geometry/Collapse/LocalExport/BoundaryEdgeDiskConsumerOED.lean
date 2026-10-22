@@ -2,18 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeDiskKernel
 import DifferentialGeometry.Topology.Handle.Embedding
 import DifferentialGeometry.Topology.Embedding.Graph
 
-/-!
-# The edge disk kernel (c): a compiled consumer on the model solid cylinder (lane O-EDGEDISK, G1)
-
-`modelCylinder_diskChart_OED`: the kernel `exists_diskChart_of_sideBoundary_trivialization_OED`
-applied to the model edge piece `ℝ² × ℝ¹` with `P = pr₂`, side function `Bh (v, x) = 1 - ‖v‖²`,
-`R = univ`, `b₀ = 0`, `ε = 1`, and the standard closed disk `ψ w = (w, 0)` as the whole fibre over
-`0`: the region `{|x| < 1/2, ‖v‖ ≤ 1}` gets a smooth product chart `ℝ¹ × D²` with rim
-`{‖v‖ = 1}`. This shows that the kernel's hypotheses (submersion of `P` on `{Bh ≥ 0}`, of `(P, Bh)`
-on the side boundary `{Bh = 0}`, properness, a standard disk onto the whole fibre with rim
-`{Bh = 0}`) are satisfiable and mutually consistent.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -30,7 +18,6 @@ attribute [local instance] DifferentialGeometry.Topology.Handle.closedCellCharte
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 local notation "ℝ¹" => EuclideanSpace ℝ (Fin 1)
 
-/-- The side function of the model cylinder has the derivative `(v, x) ↦ -2 ⟪v₀, v⟫`. -/
 theorem modelCylinder_pair_surjective_OED (z : ℝ² × ℝ¹) (hz : 1 - ‖z.1‖ ^ 2 = 0) :
     Surjective (mfderiv 𝓘(ℝ, ℝ² × ℝ¹) 𝓘(ℝ, ℝ¹ × ℝ)
       (fun y : ℝ² × ℝ¹ => (y.2, 1 - ‖y.1‖ ^ 2)) z) := by
@@ -47,7 +34,6 @@ theorem modelCylinder_pair_surjective_OED (z : ℝ² × ℝ¹) (hz : 1 - ‖z.1�
   rw [innerSL_apply_apply, inner_smul_right, real_inner_self_eq_norm_sq, hn, nsmul_eq_mul]
   ring
 
-/-- **The model edge piece through the edge disk kernel.** -/
 theorem modelCylinder_diskChart_OED :
     ∃ ε' : ℝ, 0 < ε' ∧ ball (0 : ℝ¹) ε' ⊆ ball (0 : ℝ¹) 1 ∧
       ∃ Φ : ℝ¹ × ClosedCell 2 → ℝ² × ℝ¹,

@@ -10,7 +10,7 @@ noncomputable section
 open Set
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 
@@ -246,9 +246,9 @@ theorem exists_backwardPointTrace_scalar_le_of_hasStrongNeckAt {eps L : ℝ}
     push_cast at h1
     nlinarith
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.RetainedCoreHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory
 
 universe u
 
@@ -345,4 +345,4 @@ theorem isTracedRegion_of_hasStrongNeckAt {phi : ℝ → ℝ}
     ha't hlast A' hM hscal
   exact ⟨A', hall, hcross⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.RetainedCoreHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory

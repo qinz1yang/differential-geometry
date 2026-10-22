@@ -1,38 +1,17 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyCertificate
 
-/-!
-# FC42 packet T1a: the rounded base of a circle region as a surface with boundary
-
-Review 40 §3.1, route A. For a circle region `R` of the FC39 certificate the rounded base
-`B_ρ = {b | R.rounding b ≤ 0}` is a regular sublevel of the smooth function `R.rounding` on the
-boundaryless surface `R.Base` (fields `rounding_smooth`, `rounding_regular`, `rounded_compact`).
-The tree's `SmoothBoundaryAtlas.regularSublevel` with `n := 1` (`GraphManifold/RegularSublevelAtlas.lean`),
-used exactly as for `unitDiscAtlas` (`GraphManifold/SolidTorus.lean`), gives its `𝓡∂ 2` atlas; the map
-criteria `SmoothBoundaryAtlas.contMDiff_subtype_val` and `contMDiff_iff_subtype_val`
-(`Topology/Manifold/SmoothBoundaryAtlas/Maps.lean`) give the smooth maps out of and into it.
-
-* `CircleRegion.roundedBase`, `CircleRegion.roundedBaseAtlas` and the named instances
-  `roundedBase_{chartedSpace,isManifold,compactSpace,locallyConnectedSpace}_ASMTOR`;
-* `roundedBase_isBoundaryPoint_iff` (`∂B_ρ = {rounding = 0}`), `roundedBase_isInteriorPoint_iff`;
-* the connected components `roundedBaseComponent j` (open and closed, finitely many), each a
-  `CompactSurface` `roundedBaseSurface j` of kind `withBoundary` (its boundary may be empty: a closed
-  base component is allowed; no orientability is assumed), with the inclusion `roundedBaseIncl j`
-  into `R.Base`, the smoothness criteria, and the boundary formula.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-/-- The model half-space `ℍⁿ` is locally connected. -/
 theorem locallyConnectedSpace_euclideanHalfSpace_of_neZero (n : ℕ) [NeZero n] :
     LocallyConnectedSpace (EuclideanHalfSpace n) := by
   have : LocallyPathConnectedSpace (range (𝓡∂ n)) :=
@@ -43,12 +22,9 @@ namespace CircleRegion
 
 variable {W : CompactCarrier.{u}} (R : CircleRegion W)
 
-/-- The rounded base `B_ρ = {b | rounding b ≤ 0}` of a circle region. -/
 def roundedBase : Set R.Base :=
   {b | R.rounding b ≤ 0}
 
-/-- The `𝓡∂ 2` atlas of the rounded base: the regular sublevel atlas with `n := 1`, exactly as
-`unitDiscAtlas`. -/
 def roundedBaseAtlas : SmoothBoundaryAtlas (𝓡 2) 2 R.roundedBase :=
   SmoothBoundaryAtlas.regularSublevel (𝓡 2) (n := 1) finrank_euclideanSpace_fin
     R.rounding_smooth 0 R.rounding_regular
@@ -70,7 +46,6 @@ theorem rounding_le_zero_of_mem (b : R.roundedBase) : R.rounding b ≤ 0 :=
   b.2
 
 variable {R} in
-/-- `∂B_ρ = {rounding = 0}`. -/
 theorem roundedBase_isBoundaryPoint_iff {b : R.roundedBase} :
     (𝓡∂ 2).IsBoundaryPoint b ↔ R.rounding b = 0 :=
   SmoothBoundaryAtlas.regularSublevel_isBoundaryPoint_iff (𝓡 2) (n := 1)
@@ -100,9 +75,6 @@ theorem contMDiffOn_roundedBase_iff {F G X : Type*} [NormedAddCommGroup F] [Norm
     ContMDiffOn J (𝓡∂ 2) ∞ f s ↔ ContMDiffOn J (𝓡 2) ∞ (Subtype.val ∘ f) s :=
   R.roundedBaseAtlas.contMDiffOn_iff_subtype_val f s
 
-/-! ## The components -/
-
-/-- The connected component `j` of the rounded base, as an open subset. -/
 def roundedBaseComponent (j : ConnectedComponents R.roundedBase) :
     TopologicalSpace.Opens R.roundedBase :=
   ⟨ConnectedComponents.mk ⁻¹' {j}, (isOpen_discrete {j}).preimage ConnectedComponents.continuous_coe⟩
@@ -127,7 +99,6 @@ theorem isConnected_roundedBaseComponent (j : ConnectedComponents R.roundedBase)
   rw [connectedComponents_preimage_singleton]
   exact isConnected_connectedComponent
 
-/-- The component `j` of the rounded base as a compact connected surface of kind `withBoundary`. -/
 def roundedBaseSurface (j : ConnectedComponents R.roundedBase) : CompactSurface.{u} :=
   haveI : CompactSpace (R.roundedBaseComponent j) :=
     isCompact_iff_compactSpace.mp (R.isClosed_roundedBaseComponent j).isCompact
@@ -146,12 +117,10 @@ theorem roundedBaseSurface_kind (j : ConnectedComponents R.roundedBase) :
     (R.roundedBaseSurface j).kind = .withBoundary :=
   rfl
 
-/-- The carrier of a rounded base surface, read as the component. -/
 def roundedBaseSurfaceEquiv (j : ConnectedComponents R.roundedBase) :
     (R.roundedBaseSurface j).Carrier ≃ R.roundedBaseComponent j :=
   Equiv.refl _
 
-/-- The inclusion of the component `j` of the rounded base into the base. -/
 def roundedBaseIncl (j : ConnectedComponents R.roundedBase) :
     (R.roundedBaseSurface j).Carrier → R.Base :=
   fun b => ((show R.roundedBaseComponent j from b) : R.roundedBase).val
@@ -211,8 +180,6 @@ theorem contMDiff_roundedBaseIncl (j : ConnectedComponents R.roundedBase) :
     (contMDiff_subtype_val (I := 𝓡∂ 2) (U := R.roundedBaseComponent j))
 
 variable {R} in
-/-- Smooth maps into a rounded base surface are the maps whose composition with the inclusion
-into the base is smooth. -/
 theorem contMDiff_roundedBaseSurface_iff {F G X : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     [TopologicalSpace G] {J : ModelWithCorners ℝ F G} [TopologicalSpace X] [ChartedSpace G X]
     {j : ConnectedComponents R.roundedBase} {f : X → (R.roundedBaseSurface j).Carrier} :
@@ -237,7 +204,6 @@ theorem contMDiffOn_roundedBaseSurface_iff {F G X : Type*} [NormedAddCommGroup F
   rfl
 
 variable {R} in
-/-- `∂B_j = B_j ∩ {rounding = 0}`. -/
 theorem roundedBaseSurface_isBoundaryPoint_iff {j : ConnectedComponents R.roundedBase}
     {b : (R.roundedBaseSurface j).Carrier} :
     (SurfaceModel.model (R.roundedBaseSurface j).kind).IsBoundaryPoint b ↔
@@ -257,4 +223,4 @@ theorem roundedBaseSurface_isInteriorPoint_iff {j : ConnectedComponents R.rounde
 
 end CircleRegion
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

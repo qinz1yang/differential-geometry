@@ -1,16 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.SmallVol.HsmallScaleSeedC11V5
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Kappa.KappaFwdWideC11FR
 
-/-!
-# 小尺度 `hsmall` / window-zero 的前向版（O-CH11-FRESH G2a，后缀 `_C11FR`）
-
-SMALLVOL5 三步（assembly `HsmallAssemblySeedScaleC11V5`、`HsmallScaleSeedC11V5`、glue
-`WindowGlueSeedScaleC11V5`）的前向版：shift 种子尺度前提 `nr v ≤ r`（crossing seed 的 R3 来源）全部换成
-`nr (4(t − r²/2)/3) ≤ r`（前向时刻 `≥ t`，由 `nr t ≤ r` + antitone 给出，G1c）。证明体逐字；
-B 类用法（`hcan` 的 `s < nr v/50`、glue 的 `ρ' ≷ nr v/100` 分界）不变。
-`epsilon0_C11FR`：assembly 重证带来的 GAP-2 常数（与 `epsilon0_C11V5` 同源同型，`Classical.choose` 不可比）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -20,23 +10,18 @@ open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal NNReal Topology
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-! ## 1. assembly -/
-
-/-- **assembly（前向）**：`hsmall_of_wide_window_late_seedScale_C11V5` 的证明体逐字；`hW` 与结论里每个 `v` 的
-前提 `nr v ≤ r` 换成前向形 `nr (4(t − r²/2)/3) ≤ r`（只在 `nr v/50 ≤ (A+1)r` 支原样传给 `hK`）。
-`hcan`（`s < nr v/50` 的 canonical 阈值，B 类）不变。`ε₀` 同取 `contact_volume_trichotomy_C11V2`。 -/
 theorem hsmallFwd_of_wide_window_late_C11FR (D : ℝ)
     (hD : 4 * StandardCap.transitionEnd + 6 ≤ D) (ε C1 C2 : ℝ) (N : ℕ) (hN : 0 < N) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
-    ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+    ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
       {nr : ℝ → ℝ} {A κ M : ℝ}, 0 < A → 0 < κ → (∀ s, nr s ≤ M) →
       (∃ T : ℝ, 0 < T ∧
         ∀ n, let H := (F.tower.history n).toHistory;
@@ -67,7 +52,7 @@ theorem hsmallFwd_of_wide_window_late_C11FR (D : ℝ)
             (metricRm04At (H.stageMetric (H.activeStage v') v') w) = 1 →
           ∃ V : SpatialCanonicalWitness (H.stageMetric (H.activeStage v') v') ε C1 C2 w,
             V.capTubeHasNeckChart ε) →
-      (∀ n j, GC.GeneralFlow.StageFiniteDegreeBound ((F.tower.history n).toHistory.stage j) N) →
+      (∀ n j, DifferentialGeometry.RicciFlow.Surgery.StageFiniteDegreeBound ((F.tower.history n).toHistory.stage j) N) →
       ∃ κ' : ℝ, 0 < κ' ∧ ∃ T : ℝ, 0 < T ∧
         ∀ n, let H := (F.tower.history n).toHistory;
         ∀ (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier) (r : ℝ),
@@ -165,11 +150,8 @@ theorem hsmallFwd_of_wide_window_late_C11FR (D : ℝ)
   rw [ofReal_mul_ofReal_cube_C11V2 _ hρ'.le] at hmain
   exact hmain
 
-/-! ## 2. `hsmallSeed`（native `nr`）与 GAP-2 常数 -/
-
-/-- 前向 wide 供给对 `nr` 钳位不变（前向时刻 `T ≥ t ≥ 0`，`max T 0 = T`）。 -/
 theorem localKappaWideFwdSupply_clamp_C11FR {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {nr : ℝ → ℝ}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {nr : ℝ → ℝ}
     (h : LocalKappaWideFwdSupply_C11FR F δ α nr) :
     LocalKappaWideFwdSupply_C11FR F δ α (fun s => nr (max s 0)) := by
   intro A L hA hL
@@ -182,12 +164,9 @@ theorem localKappaWideFwdSupply_clamp_C11FR {P : OrientedThreeStage.{u}} {g : P.
   exact hK n t p r hr hacc hsmall hvol ⟨T, hT1, hT2, by simpa only [hmaxT] using hT3⟩ x hx ρ'
     (by simpa only [hmax] using hlow) hup hball
 
-/-- **`hsmallSeed_of_wideScaledSupply_C11V5` 的前向版**：前向 wide 供给 + S7 + P3 / hprof + records 的
-canonical window + `HistoryCanonicalSupply` ⇒ `hsmall`（`nr = q.neckRadius`），每个 `v` 的前提为
-`q.neckRadius (4(t − r²/2)/3) ≤ r`（不再是 `q.neckRadius v ≤ r`）。证明体逐字。 -/
 theorem hsmallSeedFwd_of_wideFwdSupply_C11FR (ε C1 C2 : ℝ) (P : OrientedThreeStage.{u}) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
-    ∀ {g : P.Metric} {F : GC.Interface.RawSurgery P g} {q : CutoffParameters} {A : ℝ}, 0 < A →
+    ∀ {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {A : ℝ}, 0 < A →
       CollarWindowSupply_C11E.{u} q → ModelConstraintsSupply_C11E q εProf_C11E.{u} →
       q.modelAccuracy ≤ ε₀ →
       ∀ records : CutoffRecords_C11S F q, CanonicalWindowsSupply_C11S records →
@@ -246,10 +225,6 @@ theorem hsmallSeedFwd_of_wideFwdSupply_C11FR (ε C1 C2 : ℝ) (P : OrientedThree
   exact hK n t p r hTt hr hsm hvol aSeed haT hclock seedTrace v hav hvt hv
     (by simpa only [hmaxT] using hnrv) x hx ρ' hρ' (by simpa only [hmax] using hρnr) hρr hball
 
-/-- **GAP-2 常数（前向版）`ε₀(ε, C1, C2, N(P))`**：`hsmallSeedFwd_of_wideFwdSupply_C11FR` 的 `ε₀`
-（`Classical.choose`）。与 `epsilon0_C11V5` 同源（`contact_volume_trichotomy_C11V2`，
-`D = 4·transitionEnd + 6`、`N = exists_stageDegreeBound_uniform_C11V4 P`），同型、同量词序，
-只依赖 `(ε, C1, C2, P)`。 -/
 def epsilon0_C11FR (ε C1 C2 : ℝ) (P : OrientedThreeStage.{u}) : ℝ :=
   (hsmallSeedFwd_of_wideFwdSupply_C11FR.{u} ε C1 C2 P).choose
 
@@ -257,14 +232,8 @@ theorem epsilon0_pos_C11FR (ε C1 C2 : ℝ) (P : OrientedThreeStage.{u}) :
     0 < epsilon0_C11FR ε C1 C2 P :=
   (hsmallSeedFwd_of_wideFwdSupply_C11FR.{u} ε C1 C2 P).choose_spec.1
 
-/-! ## 3. glue ⇒ CXCW window 形 -/
-
-/-- **glue（前向）**：`localKappaWindow_zero_of_window_and_small_seedScale_C11V5` 的证明体逐字；`hsmall` 的前提
-为前向形，输出 window 的种子前提为 `∀ w ∈ [t − r²/2, t], nr (4w/3) ≤ r`——恰是 CXCW
-`pre841Data_of_window_seedWindow_CXCW` 在 `nr̃ := fun w => nr (4 * w / 3)` 下的 window 形
-（只在 `w = t − r²/2` 处使用）。 -/
 theorem localKappaWindow_zero_of_window_and_smallFwd_C11FR {P : OrientedThreeStage.{u}}
-    {g : P.Metric} {F : GC.Interface.RawSurgery P g} {nr : ℝ → ℝ} {A κ κ' : ℝ}
+    {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {nr : ℝ → ℝ} {A κ κ' : ℝ}
     (hW : LocalKappaWindowAt_P6B F nr A κ)
     (hsmall : ∃ T : ℝ, 0 < T ∧
       ∀ n, let H := (F.tower.history n).toHistory;
@@ -322,39 +291,4 @@ theorem localKappaWindow_zero_of_window_and_smallFwd_C11FR {P : OrientedThreeSta
       seedTrace v hav hvt hv hnrv x hx ρ' hρpos hlt hρ'r hball
     exact (ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_right (min_le_right _ _) hρ3)).trans h
 
-/-- **consumer**：真实 `nr = q.neckRadius` 的 P6B window + 前向 `hsmall` ⇒ CXCW window 形
-（`nr̃ = q.neckRadius (4 · / 3)`）。 -/
-example (ε C1 C2 : ℝ) (P : OrientedThreeStage.{u}) {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {q : CutoffParameters} {A κ₁ : ℝ}
-    (hA : 0 < A) (hκ₁ : 0 < κ₁) (hP3 : CollarWindowSupply_C11E.{u} q)
-    (hprof : ModelConstraintsSupply_C11E q εProf_C11E.{u})
-    (hq : q.modelAccuracy ≤ epsilon0_C11FR ε C1 C2 P)
-    (records : CutoffRecords_C11S F q) (hwin : CanonicalWindowsSupply_C11S records)
-    (hδanti : AntitoneOn q.delta (Ici 0)) (hρanti : AntitoneOn q.neckRadius (Ici 0))
-    (hcanon : HistoryCanonicalSupply_C11S F q.neckRadius ε C1 C2)
-    (hwide : LocalKappaWideFwdSupply_C11FR F q.delta (diagonalAccuracy_C11S q.delta) q.neckRadius)
-    (hW : LocalKappaWindowAt_P6B F q.neckRadius A κ₁) :
-    ∃ κ'' : ℝ, 0 < κ'' ∧ ∃ T : ℝ, 0 < T ∧
-      ∀ n, let H := (F.tower.history n).toHistory;
-      ∀ (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier) (r : ℝ),
-        T ≤ (t : ℝ) → 2 * r ^ 2 < (t : ℝ) → hasSmallParabolicCurvature H t p r →
-        ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ ballVolume (H.stageMetric (H.activeStage t) t) p r →
-        (∀ w : ℝ, (t : ℝ) - r ^ 2 / 2 ≤ w → w ≤ (t : ℝ) → q.neckRadius (4 * w / 3) ≤ r) →
-        ∀ (aSeed : Icc (0 : ℝ) H.horizon) (haT : aSeed ≤ t),
-          (aSeed : ℝ) = (t : ℝ) - r ^ 2 →
-        ∀ seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage t)
-          (H.activeStage_mono haT) p,
-        ∀ (v : Icc (0 : ℝ) H.horizon) (hav : aSeed ≤ v) (hvt : v ≤ t),
-          (t : ℝ) - r ^ 2 / 2 ≤ (v : ℝ) →
-        ∀ x ∈ riemannianBallOf (H.stageMetric (H.activeStage v) v)
-          (seedTrace.point (H.activeStage v) (H.activeStage_mono hav) (H.activeStage_mono hvt))
-          (A * r),
-        ∀ ρ' : ℝ, 0 ≤ ρ' → ρ' < r / 100 → H.isParabolicallyRmControlledBall v x ρ' →
-          ENNReal.ofReal (κ'' * ρ' ^ 3) ≤
-            ballVolume (H.stageMetric (H.activeStage v) v) x ρ' := by
-  obtain ⟨κ', hκ', hsmall⟩ := (hsmallSeedFwd_of_wideFwdSupply_C11FR.{u} ε C1 C2 P).choose_spec.2
-    hA hP3 hprof hq records hwin hδanti hρanti hcanon hwide
-  exact ⟨min κ₁ κ', lt_min hκ₁ hκ',
-    localKappaWindow_zero_of_window_and_smallFwd_C11FR hW hsmall⟩
-
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

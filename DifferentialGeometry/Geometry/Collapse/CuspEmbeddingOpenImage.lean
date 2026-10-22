@@ -8,7 +8,7 @@ set_option autoImplicit false
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Topology.Manifold GC.Endpoint Set
+open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Topology.ThreeManifold Set
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -42,18 +42,18 @@ private theorem isOpen_image_cusp_of_boundary_preimage
       (continuous_subtype_val.comp continuous_snd)) continuous_const
   cases k with
   | closed =>
-      have hp : (((1, 1) : Torus), halfZero) ∈ cuspDomain := by
-        norm_num [cuspDomain, cuspDepth, halfZero, halfPoint]
+      have hp : (((1, 1) : Topology.Torus), halfZero) ∈ cuspDomain := by
+        norm_num [cuspDomain, cuspDepth, halfZero, halfSpacePoint]
       have hb := (hboundary _ hp).mpr (by rfl)
       have hempty : (𝓡 3).boundary M = ∅ :=
         ModelWithCorners.Boundaryless.boundary_eq_empty
-      change f (((1, 1) : Torus), halfZero) ∈ (𝓡 3).boundary M at hb
+      change f (((1, 1) : Topology.Torus), halfZero) ∈ (𝓡 3).boundary M at hb
       rw [hempty] at hb
       exact hb.elim
   | withBoundary =>
       rw [isOpen_iff_mem_nhds]
       rintro y ⟨p, hp, rfl⟩
-      let cT : OpenPartialHomeomorph Torus TorusCoordinates :=
+      let cT : OpenPartialHomeomorph Topology.Torus TorusCoordinates :=
         (chartAt (EuclideanSpace ℝ (Fin 1)) p.1.1).prod
           (chartAt (EuclideanSpace ℝ (Fin 1)) p.1.2)
       let c : OpenPartialHomeomorph CuspHalfSpace (TorusCoordinates × Ici (0 : ℝ)) :=
@@ -122,11 +122,6 @@ private theorem isOpen_image_cusp_of_boundary_preimage
       refine ⟨c.symm z, hz.2.1, ?_⟩
       exact d.injOn hz.2.2 hqd hzq
 
-/-- The given cusp collar has open image in the original compact carrier.
-
-Renamed from `CuspEmbedding.isOpen_image` (CH12-S47): that name is already taken by the general
-statement `CuspEmbedding.isOpen_image` in `BoundaryScale/CuspBoundaryOpenness.lean` (open
-subsets of the collar have open image), and the two modules must be importable together. -/
 theorem CuspEmbedding.isOpen_image_openness
     {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier}

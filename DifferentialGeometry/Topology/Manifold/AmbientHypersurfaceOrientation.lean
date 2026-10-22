@@ -3,16 +3,6 @@ import DifferentialGeometry.Topology.Manifold.BoundaryOrientationVariation
 import DifferentialGeometry.Topology.Manifold.SmoothOrientationPullback
 import DifferentialGeometry.Topology.Manifold.SmoothOrientationCompatible
 
-/-!
-# Orientation of a surface mapped into an oriented 3-manifold with a transverse field
-
-Let `f : M → N` be a `C¹` map from a smooth surface to a smooth oriented 3-manifold and let `ν`
-be a continuous vector field along `f` such that `(t, v) ↦ t ν x + df_x v` is bijective at every
-point. Then `M` carries the smooth orientation for which `(ν, positive basis of T_x M)` is
-positive in `N` (`ambientHypersurfaceSmoothOrientation`). This is the manifold-target version of
-`hypersurfaceSmoothOrientation` (whose target is `ℝ³`), with only `C¹` regularity of `f`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -25,22 +15,18 @@ namespace DifferentialGeometry.Topology.Manifold
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-/-- The standard basis of the surface model. -/
 def ambientSurfaceBasis : Basis (Fin 2) ℝ (EuclideanSpace ℝ (Fin 2)) :=
   (EuclideanSpace.basisFun (Fin 2) ℝ).toBasis
 
-/-- Reindexing of the surface orientations. -/
 def ambientSurfaceIndex : Fin 2 ≃ Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin 2))) :=
   finCongr (by simp)
 
-/-- Reindexing of the ambient orientations. -/
 def ambientSpaceIndex : Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3))) ≃ Fin 3 :=
   finCongr (by simp)
 
 variable {M N : Type*} [TopologicalSpace M] [ChartedSpace E2 M] [IsManifold (𝓡 2) ∞ M]
   [TopologicalSpace N] [ChartedSpace E3 N] [IsManifold (𝓡 3) ∞ N]
 
-/-- The frame `(t, v) ↦ t ν x + df_x v`. -/
 def ambientNormalFrame (f : M → N) (ν : ∀ x, TangentSpace (𝓡 3) (f x)) (x : M) :
     (ℝ × E2) →L[ℝ] E3 :=
   (ContinuousLinearMap.fst ℝ ℝ E2).smulRight (ν x : E3) +
@@ -51,13 +37,10 @@ theorem ambientNormalFrame_apply (f : M → N) (ν : ∀ x, TangentSpace (𝓡 3
     (v : ℝ × E2) :
     ambientNormalFrame f ν x v = v.1 • (ν x : E3) + mfderiv (𝓡 2) (𝓡 3) f x v.2 := rfl
 
-/-- The frame as a linear equivalence. -/
 def ambientNormalFrameEquiv (f : M → N) (ν : ∀ x, TangentSpace (𝓡 3) (f x))
     (h : ∀ x, Bijective (ambientNormalFrame f ν x)) (x : M) : (ℝ × E2) ≃L[ℝ] E3 :=
   (LinearEquiv.ofBijective (ambientNormalFrame f ν x).toLinearMap (h x)).toContinuousLinearEquiv
 
-/-- The orientation field: `normalFirstOrientation` of the frame against the orientation of `N`
-at `f x`. -/
 def ambientHypersurfaceOrientationField (f : M → N) (ν : ∀ x, TangentSpace (𝓡 3) (f x))
     (h : ∀ x, Bijective (ambientNormalFrame f ν x)) (o : SmoothOrientation (𝓡 3) N) (x : M) :
     Orientation ℝ E2 (Fin (Module.finrank ℝ E2)) :=
@@ -65,8 +48,6 @@ def ambientHypersurfaceOrientationField (f : M → N) (ν : ∀ x, TangentSpace 
     (normalFirstOrientation (ambientNormalFrameEquiv f ν h x).toLinearEquiv ambientSurfaceBasis
       (Orientation.reindex ℝ E3 ambientSpaceIndex (o.val (f x))))
 
-/-- The chart domain at `p`: the chart of `M` at `p`, intersected with the preimage of the chart
-of `N` at `f p`. -/
 def ambientChartDomain (f : M → N) (hf : Continuous f) (p : M) : Opens M :=
   ⟨(chartAt E2 p).source ∩ f ⁻¹' (chartAt E3 (f p)).source,
     (chartAt E2 p).open_source.inter ((chartAt E3 (f p)).open_source.preimage hf)⟩
@@ -79,7 +60,6 @@ omit [IsManifold (𝓡 2) ∞ M] [IsManifold (𝓡 3) ∞ N] in
 theorem ambientChartDomain_mem_right (f : M → N) (hf : Continuous f) (p : M)
     (x : ambientChartDomain f hf p) : f x.val ∈ (chartAt E3 (f p)).source := x.property.2
 
-/-- The frame in the charts at `p` and `f p`. -/
 def ambientFrameInCharts (f : M → N) (hf : Continuous f) (ν : ∀ x, TangentSpace (𝓡 3) (f x))
     (h : ∀ x, Bijective (ambientNormalFrame f ν x)) (p : M) (x : ambientChartDomain f hf p) :
     (ℝ × E2) ≃L[ℝ] E3 :=
@@ -102,7 +82,6 @@ private theorem orientation_map_reindex_three (A : E3 ≃ₗ[ℝ] E3)
   induction q using Module.Ray.ind
   rfl
 
-/-- The chart representation of the orientation field. -/
 theorem ambient_chart_representation (f : M → N) (hf : Continuous f)
     (ν : ∀ x, TangentSpace (𝓡 3) (f x)) (h : ∀ x, Bijective (ambientNormalFrame f ν x))
     (o : SmoothOrientation (𝓡 3) N) (p : M) (x : ambientChartDomain f hf p) :
@@ -145,7 +124,6 @@ private theorem preferred_three_apply_eq_trivialization (q y : N)
   rw [Trivialization.continuousLinearMapAt_apply, Trivialization.linearMapAt_def_of_mem _ hb]
   rfl
 
-/-- The derivative of `f` in the charts at `p` and `f p`, evaluated. -/
 private theorem ambient_derivative_in_chart_apply (f : M → N) (hf : Continuous f) (p : M)
     (x : ambientChartDomain f hf p) (v : E2) :
     inTangentCoordinates (𝓡 2) (𝓡 3) id f (mfderiv (𝓡 2) (𝓡 3) f) p x.val v =
@@ -172,7 +150,6 @@ theorem ambientFrameInCharts_apply (f : M → N) (hf : Continuous f)
         (v.1 • (ν x.val : E3) + mfderiv (𝓡 2) (𝓡 3) f x.val
           ((preferredChartTangentEquiv (𝓡 2) p x.val (ambientChartDomain_mem_left f hf p x)).symm v.2)) := rfl
 
-/-- **Continuity of the frame in charts.** -/
 theorem ambientFrameInCharts_continuousAt (f : M → N) (hf : ContMDiff (𝓡 2) (𝓡 3) 1 f)
     (ν : ∀ x, TangentSpace (𝓡 3) (f x))
     (hν : Continuous (fun x => (⟨f x, ν x⟩ : TangentBundle (𝓡 3) N)))
@@ -222,7 +199,6 @@ theorem ambientFrameInCharts_continuousAt (f : M → N) (hf : ContMDiff (𝓡 2)
       (ambientChartDomain_mem_right f hf.continuous p x) (ν x.val)).symm
   · exact ambient_derivative_in_chart_apply f hf.continuous p x v.2
 
-/-- **The orientation of a surface in an oriented 3-manifold with a transverse field.** -/
 def ambientHypersurfaceSmoothOrientation (f : M → N) (hf : ContMDiff (𝓡 2) (𝓡 3) 1 f)
     (ν : ∀ x, TangentSpace (𝓡 3) (f x))
     (hν : Continuous (fun x => (⟨f x, ν x⟩ : TangentBundle (𝓡 3) N)))

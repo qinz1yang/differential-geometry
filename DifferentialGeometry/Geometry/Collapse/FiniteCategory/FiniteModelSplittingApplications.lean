@@ -1,15 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.FiniteCategory.FiniteModelSplitting
 
-/-!
-# Consumers of the L-CONS merge and of the LFR15 row
-
-* `lfr16_lcons_merge`: the merge statement requested for the LFR16 row
-  (build-logs/resume/sheet-F7-LFR11b.md §7, `lfr16_lcons_merge_Stmt`), verbatim, for
-  three-dimensional sources and a line factor (from `exists_finite_cheeger_gromov_limit_with_compact_splitting`).
-* `exists_finite_model_line_splitting_factor`: LFR15 for a line factor (`F = ℝ`): the factor of the
-  limit is complete and nonnegatively curved, and the actual product map is `C^K`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -21,7 +11,7 @@ namespace DifferentialGeometry.Geometry.Collapse.FiniteCategory
 
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.ExactSplitting
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.MetricSmoothing
-open DifferentialGeometry.Integral.Measure GC.MetricGeometry
+open DifferentialGeometry.Integral.Measure DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Topology DifferentialGeometry.Geometry.Riemannian
 
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
@@ -29,7 +19,6 @@ attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddC
 
 universe u w
 
-/-- **The L-CONS merge for LFR16** (`lfr16_lcons_merge_Stmt` of sheet-F7-LFR11b §7). -/
 theorem lfr16_lcons_merge (K : ℕ) (hK : 4 ≤ K) {r v : ℝ} (hr : 0 < r) (hv : 0 < v)
     (A : ℝ → ℝ)
     {X : ℕ → Type u} [∀ i, MetricSpace (X i)]
@@ -93,9 +82,6 @@ theorem lfr16_lcons_merge (K : ℕ) (hK : 4 ≤ K) {r v : ℝ} (hr : 0 < r) (hv 
   obtain ⟨W, m, w, -, hcpt, hdiam, -, e, he, hcoord⟩ := hsplit
   exact ⟨W, m, w, hcpt, hdiam, e, he, hcoord⟩
 
-/-- **LFR15 for a line factor.** The factor `Z` of the exact line splitting of the LFR15 limit is
-complete and nonnegatively curved for its induced metric, and the actual product map
-`ℝ × Z → N` is `C^K`. -/
 theorem exists_finite_model_line_splitting_factor
     (n K : ℕ) (hn : 2 ≤ n) (hK : 4 ≤ K) {r v : ℝ} (hr : 0 < r) (hv : 0 < v)
     (A : ℝ → ℝ) (hA : ∀ R > 0, 0 < A R)

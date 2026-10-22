@@ -8,7 +8,7 @@ open Bundle Manifold Set Filter
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -142,4 +142,4 @@ theorem CurveShorteningSmoothSolution.of_finrank_eq_one [I.Boundaryless]
     curveShorteningLocalExistence_of_finrank_eq_one hE B t₀ ht₀ c₀
   exact ⟨τ, hτ, hb, c, hsol.smooth, hinit, hsol.equation⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening

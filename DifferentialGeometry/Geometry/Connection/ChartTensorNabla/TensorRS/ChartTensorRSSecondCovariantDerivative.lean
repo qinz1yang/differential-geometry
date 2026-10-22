@@ -1,14 +1,13 @@
 import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.TensorRS.ChartTensorRSCovariantDerivativeAgreement
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Defs
+
 open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
-
 open Bundle Manifold Set Filter
 open scoped Manifold Topology ContDiff BigOperators
 open DifferentialGeometry.Tensor0SBundle
-
 
 namespace DifferentialGeometry
 namespace Geometry

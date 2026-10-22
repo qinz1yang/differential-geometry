@@ -6,31 +6,13 @@ import DifferentialGeometry.Geometry.Fibration.ActualFirstCloud
 import DifferentialGeometry.Geometry.Fibration.ActualEdgeCloudCoverageApplications
 import DifferentialGeometry.Geometry.Fibration.ActualSlimCloudApplications
 
-/-!
-# The native conclusions of the graph rows and of the three branch ends, as `Prop`s (FC39-VAL3)
-
-External review 52 ("Missing obligations to add", `early.C`: the three graph moduli on the ACTUAL
-graph models; the cloud tests of the three branches): each row's conclusion, verbatim, as a `Prop`
-of the family it is stated on and of its accuracy parameters, with a check that the accepted row
-concludes exactly that `Prop`.
-
-* Graph rows: `Tcp05OutV2 P eg` (`tcp05_row`, the circle graph model with constant
-  `tcpGraphConst`), `Egp06OutV2 P eg` (`egp06_row`, `egpGraphConst`), `Sgp04OutV2 P eg`
-  (`sgp04_row`, `sgpGraphBound`).
-* Branch ends: `Tcp06OutV2 P Γ sg eg` (`tcp06_row`, first cloud: rank-two planes on `S₁`, the
-  cloud test of `cfs08_first_cloud`, projected rank at every preimage), `Egp07OutV2 P Γ Sg eg`
-  (`egp07_row_C14`, edge cloud), `Sgp06OutV2 P Γ sg eg` (`sgp06_row_C14`, slim cloud).
-* The verbatim checks `<row>_out_VAL3` restate each row with its conclusion replaced by the `Out`
-  and are proved by the row.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -51,7 +33,6 @@ variable {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
 
-/-- The conclusion of `tcp05_row` (verbatim) on `P`. -/
 def Tcp05OutV2
     (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz)
@@ -71,7 +52,6 @@ def Tcp05OutV2
                 (mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord P.toLocalChartFamily i hi) x w)‖ ≤
             eg * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w)
 
-/-- The conclusion of `egp06_row` (verbatim) on `P`. -/
 def Egp06OutV2
     (P : LocalChartPacketsRVZ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
       vs ζ Λz)
@@ -89,7 +69,6 @@ def Egp06OutV2
             fderiv ℝ (egpModelGraph P.toLocalChartFamily P.zero i sgn c)
               (P.edge.coord i x) (mvfderiv 𝓘(ℝ, E3) (P.edge.coord i) x w)‖ < eg
 
-/-- The conclusion of `sgp04_row` (verbatim) on `P`. -/
 def Sgp04OutV2
     (P : LocalChartPacketsRVZ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
       vs ζ Λz)
@@ -112,7 +91,6 @@ def Sgp04OutV2
               ((Set.Finite.mem_toFinset _).mp i.2)).coord x w)‖ ≤
           eg * Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner x w w)
 
-/-- The conclusion of `tcp06_row` (verbatim) on `P`. -/
 def Tcp06OutV2
     (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz)
@@ -141,7 +119,6 @@ def Tcp06OutV2
         1 / 2 * Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner q v v) ≤ ‖Pq v‖) ∧
       ∀ v, ‖Pq v‖ ≤ 3 * tcpGraphConst * Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner q v v)
 
-/-- The conclusion of `egp07_row_C14` (verbatim) on `P`. -/
 def Egp07OutV2
     (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz)
@@ -196,7 +173,6 @@ def Egp07OutV2
               ((ρ i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpProjMap P.toLocalChartFamily P.zero
                 (cgpQ2Tags P.toLocalChartFamily P.zero)) q w) = k
 
-/-- The conclusion of `sgp06_row_C14` (verbatim) on `P`. -/
 def Sgp06OutV2
     (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz)
@@ -235,7 +211,6 @@ def Sgp06OutV2
 
 end Outs
 
-/-- **Verbatim check**: `tcp05_row` concludes the `Out` above. -/
 theorem tcp05_row_out_VAL3 {eg ν : ℝ} (heg : 0 < eg) (heg1 : eg < 1 / 100) (hν : 0 < ν)
     (hν1 : ν < 1) :
     ∃ σ : ℝ, 0 < σ ∧ σ ≤ 1 / 1000 ∧ ∃ η₂ γ₀ ηc θ : ℝ, 0 < η₂ ∧ 0 < γ₀ ∧ 0 < ηc ∧ 0 < θ ∧
@@ -258,7 +233,6 @@ theorem tcp05_row_out_VAL3 {eg ν : ℝ} (heg : 0 < eg) (heg1 : eg < 1 / 100) (h
   have h := tcp05_row heg heg1 hν hν1
   exact h
 
-/-- **Verbatim check**: `egp06_row` concludes the `Out` above. -/
 theorem egp06_row_out_VAL3 {Δ β₂ eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1 / 1000000)
     (heg : 0 < eg) (heg1 : eg < 1 / 100) :
     ∃ Lc η₀ : ℝ, 0 < Lc ∧ 0 < η₀ ∧
@@ -282,7 +256,6 @@ theorem egp06_row_out_VAL3 {Δ β₂ eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β
   have h := egp06_row hΔ hβ₂ hβ₂1 heg heg1
   exact h
 
-/-- **Verbatim check**: `sgp04_row` concludes the `Out` above. -/
 theorem sgp04_row_out_VAL3 {Δ β₂ eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1)
     (heg : 0 < eg)
     (heg1 : eg < 1 / 100) :
@@ -303,7 +276,6 @@ theorem sgp04_row_out_VAL3 {Δ β₂ eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β
   have h := sgp04_row hΔ hβ₂ hβ₂1 heg heg1
   exact h
 
-/-- **Verbatim check**: `tcp06_row` concludes the `Out` above. -/
 theorem tcp06_row_out_VAL3 {ν Γ sg eg : ℝ} (hΓ : 0 < Γ) (hΓ1 : Γ < 1) (hsg : 0 < sg)
     (hsgΓ : sg < Γ / 200) (hsgC : sg < Γ ^ 3 / (100 * tcpGraphConst)) (heg : 0 < eg)
     (heg1 : eg < 1 / 100) (hegΓ : eg < Γ * sg / 100) (hν : 0 < ν) (hν1 : ν < 1) :
@@ -338,7 +310,6 @@ theorem tcp06_row_out_VAL3 {ν Γ sg eg : ℝ} (hΓ : 0 < Γ) (hΓ1 : Γ < 1) (h
       (h P h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25
         h26 h27 h28 h29 h30 h31)
 
-/-- **Verbatim check**: `egp07_row_C14` concludes the `Out` above. -/
 theorem egp07_row_C14_out_VAL3 {Δ β₂ Γ Sg eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂)
     (hβ₂1 : β₂ < 1 / 1000000)
     (hΓ : Γ ∈ Ioo (0 : ℝ) 1) (hS : 0 < Sg)
@@ -369,7 +340,6 @@ theorem egp07_row_C14_out_VAL3 {Δ β₂ Γ Sg eg : ℝ} (hΔ : 1 ≤ Δ) (hβ�
   rw [Egp07OutV2]
   with_reducible exact hrow X g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz P
 
-/-- **Verbatim check**: `sgp06_row_C14` concludes the `Out` above. -/
 theorem sgp06_row_C14_out_VAL3 {Δ β₂ Γ sg eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1)
     (hΓ : 0 < Γ)
     (hΓ1 : Γ < 1) (hsg : 0 < sg) (hsgΓ : sg < Γ / 200)

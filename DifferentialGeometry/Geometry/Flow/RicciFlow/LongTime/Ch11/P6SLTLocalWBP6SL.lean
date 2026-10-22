@@ -1,38 +1,17 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SLTLocalP6SL
 
-/-!
-# SLT:249 窗口形的局部孪生：SL-late 消费局部化（O-CH11-SLTLOCAL G2，后缀 `_P6SL`）
-
-G1（`P6SLTLocalP6SL`）的 binder `hWBloc` = P6WB:515
-`exists_scalar_bound_at_distance_of_not_capWindowPoint_terminal_window_P6WB` 的局部孪生
-（`hslabs` 多 guard `(t − v)·max(q, R(t, z)) ≤ c`）。P6WB 证明里 `hslabs` 恰有两处消费：
-* (i) `chain_traces_of_not_capWindowPoint_of_incomingSlab_late_P6N`（SL-late，`P6WB:362`）：BTSC 型——
-  trace 起点 `z` 在链球内（`R(t, z) ≤ M`），深度 `τ`，`4Mτ ≤ θ`、`q ≤ M` ⇒
-  `(t − v)·max(q, R(z)) ≤ θ/4`。本文件 `…_late_local_P6SL` 对每个 `(N, pp, δ, M, τ)` 以 `a := t − τ`、
-  `U' := U ∩ {R(t, ·) ≤ M}` 重调原引理（不孪生下层）⇒ **局部化 PROVED**。
-* (ii) `exists_normalized_scalar_bound_of_chain_traces_window_P6WB`（TP 窗口，`P6WB:408`）：`hderiv` 在
-  整个 `U ∋` 坏点、窗口 `[t − Bw/R, t]` 上传给叶子（TL2 pointed convergence / κ 体积下界、TC cone 排除）
-  ——这里留作 binder `hTPloc`（TP 局部孪生：`hderiv` 多同形 guard
-  `(time i − t)·max(q i, R(time i, z)) ≤ c i`，`c → ∞`）。叶子逐句核对见 state-O-CH11-SLTLOCAL
-  "R-C11-19 Q4"（五条路线全部终于 HSIC:183 的 reciprocal-Lipschitz 叶子，BTSC 型）。
-产出：`hWBloc_of_hTPloc_P6SL`（G1 binder ⇐ `hTPloc`）；sanity `hTPloc ⇒` TP 原定理；anchor 切换降为
-PROVISIONAL[`hTPloc`]。P6WB 的 private 辅助引理逐字复制（改名 `_P6SLw`、公开）；孪生里四处 `nlinarith`
-换显式线性步（heartbeat 预算：binder `hTPloc` 的类型本身 ≈ 47k）。生成器
-`build-logs/scratch/O-CH11-SLTLOCAL/gen2.py`（assert 替换）。**不声称 J10 已去。**
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -42,7 +21,6 @@ local instance sigmaCompactSpace_terminalRegularOpen_P6SLw {P : OrientedThreeSta
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)
 
-/-- 成员关系辅助：`d(y, w) ≤ a`、`d(w, v) < b`、`a + b ≤ r`、`B(y, r) ⊆ U` ⇒ `v ∈ U`。 -/
 theorem mem_of_edist_le_of_lt_P6SLw {M : Type*} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
     (g : SmoothRiemannianMetric ThreeModel M) (U : Set M) (y w v : M) {a b r : ℝ}
@@ -58,7 +36,6 @@ theorem mem_of_edist_le_of_lt_P6SLw {M : Type*} [TopologicalSpace M]
     _ = ENNReal.ofReal (a + b) := (ENNReal.ofReal_add ha hb).symm
     _ ≤ ENNReal.ofReal r := ENNReal.ofReal_le_ofReal hab
 
-/-- 链距离：`p (k+1) ∈ B(p k, r₀)`（`k < N`）⇒ `d(p 0, p k) ≤ k·r₀`（`k ≤ N`）。 -/
 theorem edist_chain_le_P6SLw {M : Type*} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
     (g : SmoothRiemannianMetric ThreeModel M) (p : ℕ → M) {r₀ : ℝ} (hr₀ : 0 ≤ r₀) {N : ℕ}
@@ -84,8 +61,6 @@ theorem edist_chain_le_P6SLw {M : Type*} [TopologicalSpace M]
           push_cast
           ring
 
-/-- rebase 链生成形成员（SliceRebase_P6L 的 `hU`）：`B(y, Rad/√R) ⊆ U`、`A + 1 ≤ Rad`、`R ≤ m`、
-`c ≤ 1/20` ⇒ `d(y, w) < A/√R` 时 `B(w, 4c/√(2m)) ⊆ U`。 -/
 theorem rebase_ball_subset_P6SLw {M : Type*} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
     (g : SmoothRiemannianMetric ThreeModel M) (U : Set M) (y : M) {A R m c Rad : ℝ}
@@ -111,8 +86,6 @@ theorem rebase_ball_subset_P6SLw {M : Type*} [TopologicalSpace M]
     ring
   linarith only [hsum, h4, hb, hc']
 
-/-- rebase 链球成员（SL:73_P6L 的 `hchainUc`）：链距离 `k·r₀ ≤ N·r₀ ≤ 2A/√R + 2r₀`、
-`r₀ = c/(2√(2m)) ≤ (1/20)/√R`、`2A + 1 ≤ Rad` ⇒ `B(pc k, r₀) ⊆ B(y, Rad/√R) ⊆ U`。 -/
 theorem chain_ball_subset_P6SLw {M : Type*} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
     (g : SmoothRiemannianMetric ThreeModel M) (U : Set M) (y : M) (pc : ℕ → M)
@@ -148,8 +121,6 @@ theorem chain_ball_subset_P6SLw {M : Type*} [TopologicalSpace M]
     exact div_le_div_of_nonneg_right (by linarith only [hRad]) hsR.le
   linarith only [hkN, hNc, hr₀le, hsum]
 
-/-- TP:97_P6L 的 `hU` 来源：`d_s(y, x) < A/√R`、`R ≤ Q`、`B_s(y, Rad/√R) ⊆ U`、`A + Rtp ≤ Rad`
-⇒ `B_{Q·L}(x, Rtp) ⊆ U`（scaled 球换端点度量球，`riemannianBallOf_scaleMetric`）。 -/
 theorem scaled_ball_subset_of_base_ball_P6SLw {P : OrientedThreeStage.{u}} {a s : ℝ}
     (A : P.ClosedSlab a s) {Q R Ar Rtp Rad : ℝ} (hQ : 0 < Q) (hR : 0 < R) (hRQ : R ≤ Q)
     (x : (A.restrictIncoming le_rfl A.lt le_rfl).terminalRegularOpen) (y : P.Carrier)
@@ -204,11 +175,6 @@ theorem rebase_lam_bound_P6SLw {A K Q R r₀ L : ℝ} (hA : 0 < A) (hK : 1 ≤ K
       linarith only [h1, h2]
     _ = (2 * A * Real.sqrt K + L) / Real.sqrt Q := by ring
 
-/-- **SL-late 消费的局部化（`_P6SL`，PROVED）**：`chain_traces_of_not_capWindowPoint_of_incomingSlab_late_P6N`
-（`BoundedCurvatureAtDistanceSliceLateRecords_P6N.lean:109`）逐字，只把 `hslabs` 换成带 guard
-`(t − v)·max(qcan, R_G(t, z)) ≤ cB` 的局部形（`θ/4 ≤ cB`、`0 < qcan`）。证明：对每个 `(N, pp, δ, M, τ)` 以窗口
-`a := t − τ`、`U' := U ∩ {R(t, ·) ≤ M}` 重调原引理——BTSC 型：起点 `R(t, z) ≤ M`、`q ≤ M`、`4Mτ ≤ θ` ⇒
-`(t − v)·max(q, R(z)) ≤ τM ≤ θ/4 ≤ cB`。 -/
 theorem RetainedCoreHistory.chain_traces_of_not_capWindowPoint_of_incomingSlab_late_local_P6SL
     (H : RetainedCoreHistory.{u}) (hend : H.time (Fin.last H.eventCount) = H.horizon) {s : ℝ}
     (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
@@ -311,10 +277,6 @@ theorem RetainedCoreHistory.chain_traces_of_not_capWindowPoint_of_incomingSlab_l
     N pp δ M τ h0 hδ (fun k hk z hz => ⟨hUpp k hk z hz, hb k hk z hz⟩) hch hb hMcM hq hM1 hτ0 hτt
     le_rfl hC h4 hD
 
-/-- **P6WB:201 局部孪生（`_P6SL`）**：`hslabs` 多 guard
-`(t n − v)·max(q n, R_{Asl}(t n, z)) ≤ Bw n`（`Asl n` = closedPrefix，与 `G n` 的 scalar 由
-`scalar_timeRestrict` 相等）；(i) SL-late 消费经 `…_late_local_P6SL`（PROVED，`cB := Bw n`）；
-(ii) TP 窗口引理的消费 → binder `hTPloc`（`c := Bw → ∞`）。其余逐字。 -/
 theorem false_of_terminal_counterexamples_window_local_P6SL {ε : ℝ}
     (hTPloc : ∀ (H : ℕ → RetainedCoreHistory.{u}) (time : ℕ → ℝ)
     (A : ∀ i, ((H i).stage (Fin.last (H i).eventCount)).ClosedSlab
@@ -756,9 +718,6 @@ theorem false_of_terminal_counterexamples_window_local_P6SL {ε : ℝ}
       | linarith only [h1, mul_nonneg hn1 hRyn.le]
       | linarith [mul_nonneg (zero_le_one.trans hK1) hRyn.le, mul_nonneg hn1 hRyn.le]
 
-/-- **SLT:249 窗口形的局部孪生（`_P6SL`，PROVISIONAL[`hTPloc`]）**：P6WB:515 逐字，∃ 常数多 `c`（取 `= Bw`），
-`hslabs` 多 guard `(t − v)·max(q, R(t, z)) ≤ c`。SL-late 消费已局部化（PROVED，见 P6WB:201 孪生）；剩 TP 消费 =
-binder `hTPloc`。 -/
 theorem
     RetainedCoreHistory.exists_scalar_bound_at_distance_terminal_window_local_P6SL
     (hTPloc : ∀ (H : ℕ → RetainedCoreHistory.{u}) (time : ℕ → ℝ)
@@ -972,9 +931,6 @@ theorem
       exact absurd h3 (not_le.mpr (hnot n j hT hl B b x h1 h2))) z hz hbad
   exact tendsto_atTop_add_const_left atTop _ tendsto_natCast_atTop_atTop
 
-
-/-- **G1 binder 的 producer（`_P6SL`，PROVISIONAL[`hTPloc`]）**：`hWBloc`（G1 `P6SLTLocalP6SL` 的
-SLT:249 局部孪生陈述）⇐ TP 局部孪生 `hTPloc`。G1 的孪生核 / anchor 切换由此降为 PROVISIONAL[`hTPloc`]。 -/
 theorem hWBloc_of_hTPloc_P6SL
     (hTPloc : ∀ (H : ℕ → RetainedCoreHistory.{u}) (time : ℕ → ℝ)
     (A : ∀ i, ((H i).stage (Fin.last (H i).eventCount)).ClosedSlab
@@ -1143,204 +1099,4 @@ theorem hWBloc_of_hTPloc_P6SL
     RetainedCoreHistory.exists_scalar_bound_at_distance_terminal_window_local_P6SL
       hTPloc hεle κ C1 C2 hκ Ctime Cgrad hphi A hA Cq θ hθ
 
-/-- consumer（sanity）：`hTPloc` ⇒ TP 窗口原定理（丢 guard，`c i := i`）——binder 不弱于树内已证 TP。 -/
-example
-    (hTPloc : ∀ (H : ℕ → RetainedCoreHistory.{u}) (time : ℕ → ℝ)
-    (A : ∀ i, ((H i).stage (Fin.last (H i).eventCount)).ClosedSlab
-      ((H i).time (Fin.last (H i).eventCount)) (time i))
-    (hinit : ∀ i, (A i).flow.base.metric ((H i).time (Fin.last (H i).eventCount)) =
-      (H i).initialMetric (Fin.last (H i).eventCount))
-    (_ : ∀ i, (H i).horizon < time i) (Ctime Cgrad : ℝ≥0) (q : ℕ → ℝ) (_ : ∀ i, 0 < q i)
-    (U : ∀ i, Set ((H i).stage (Fin.last (H i).eventCount)).Carrier)
-    (a : ℕ → ℝ) (_ : ∀ i, a i < time i) (c : ℕ → ℝ) (_ : Tendsto c atTop atTop)
-    (_ : ∀ i, ∀ j : Fin (H i).eventCount,
-      ∀ (first : Fin ((H i).eventCount + 1)) (hf : first ≤ j.castSucc),
-      ∀ z ∈ U i, ∀ B : BackwardPointTrace (H i).toHistory first (Fin.last (H i).eventCount)
-        (Fin.le_last first) z,
-      ∀ t ∈ Ioo ((H i).time j.castSucc) ((H i).time j.succ), a i ≤ t →
-      (time i - t) * max (q i) ((A i).flow.scalar (time i) z) ≤ c i →
-      q i < ((H i).toHistory.event j).incoming.flow.scalar t
-        (B.point j.castSucc hf (Fin.le_last _)) →
-      |derivWithin (fun v => ((H i).toHistory.event j).incoming.flow.scalar v
-        (B.point j.castSucc hf (Fin.le_last _))) (Iic t) t| ≤
-        Ctime * ((H i).toHistory.event j).incoming.flow.scalar t
-          (B.point j.castSucc hf (Fin.le_last _)) ^ 2)
-    (_ : ∀ i, ∀ y ∈ U i, ∀ t ∈ Ioo ((H i).time (Fin.last (H i).eventCount)) (time i),
-      a i ≤ t → q i < (A i).flow.scalar t y →
-      |derivWithin (fun v => (A i).flow.scalar v y) (Iic t) t| ≤
-        Ctime * (A i).flow.scalar t y ^ 2)
-    (_ : ∀ i, ∀ y ∈ U i, ∀ t ∈ Ioo ((H i).time (Fin.last (H i).eventCount)) (time i),
-      a i ≤ t → q i < (A i).flow.scalar t y → ∀ v : TangentSpace ThreeModel y,
-        |Perelman.CanonicalNeighborhood.scalarDifferential
-            ((A i).restrictIncoming le_rfl (A i).lt le_rfl).flow t y v| ≤
-          Cgrad * (A i).flow.scalar t y * Real.sqrt ((A i).flow.scalar t y) *
-            Real.sqrt (((A i).flow.base.metric t).inner y v v))
-    (x : ∀ i, ((A i).restrictIncoming le_rfl (A i).lt le_rfl).terminalRegularOpen)
-    (hQ : ∀ i, 1 ≤ (A i).flow.scalar (time i) (x i).val)
-    (_ : ∀ i, q i ≤ (A i).flow.scalar (time i) (x i).val)
-    (_ : Tendsto (fun i => (A i).flow.scalar (time i) (x i).val * (time i - a i)) atTop atTop)
-    (Rad : ℝ) (_ : ∀ i, ∀ y ∈ riemannianBallOf
-      (scaleMetric ((A i).flow.scalar (time i) (x i).val) (zero_lt_one.trans_le (hQ i))
-        ((A i).endpointTerminalLimitMetric ((H i).stage (Fin.last (H i).eventCount))).metric)
-      (x i) Rad, y.val ∈ U i)
-    (_ : Tendsto (fun i => (A i).flow.scalar (time i) (x i).val) atTop atTop)
-    {Phi : ℝ → ℝ} (_ : Perelman.AdmissiblePinchingFunction Phi)
-    (_ : ∀ i j, Perelman.PhiAlmostNonnegative ((H i).toHistory.event j).incoming.flow
-      (Ico ((H i).time j.castSucc) ((H i).time j.succ) ∩ Ici (a i)) Phi)
-    (_ : ∀ i, Perelman.PhiAlmostNonnegative
-      ((A i).restrictIncoming le_rfl (A i).lt le_rfl).flow
-      (Ico ((H i).time (Fin.last (H i).eventCount)) (time i) ∩ Ici (a i)) Phi)
-    {κ σ₀ : ℝ} (σ : ℕ → ℝ) (_ : 0 < κ) (_ : 0 < σ₀)
-    (_ : ∀ i, σ₀ ≤ σ i * Real.sqrt ((A i).flow.scalar (time i) (x i).val))
-    (_ : ∀ i (t : ℝ) (ht : (H i).horizon < t) (hts : t < time i), a i ≤ t →
-      let B := (H i).extendHorizon t ht.le
-        (((A i).restrictIncoming le_rfl (A i).lt le_rfl).closedPrefix t
-          ((H i).time_le_horizon.trans_lt ht) hts) (hinit i)
-      let tm : Icc (0 : ℝ) B.horizon := ⟨t, (H i).horizon_nonneg.trans ht.le, le_rfl⟩
-      ∀ z ∈ U i, ∀ (y : (B.toHistory.stageAt tm).Carrier), HEq y z →
-      ∀ (b : ℝ), 0 < b → b ≤ σ i →
-        B.toHistory.isParabolicallyRmControlledBall tm y b →
-          ENNReal.ofReal κ * ENNReal.ofReal b ^ 3 ≤
-            riemannianVolumeMeasure ThreeModel (B.toHistory.stageAt tm).Carrier
-              (B.toHistory.stageMetric (B.toHistory.activeStage tm) tm)
-              (riemannianBallOf (B.toHistory.stageMetric (B.toHistory.activeStage tm) tm) y b))
-    {eps C1 C2 : ℝ}
-    (_ : 13000 * (13000 * eps) ≤
-      min (neckModelTolerance (1 / 4000000 / 26000)) (1 / 4000000 / 26000 / 64))
-    (_ : ∀ i, ∀ y ∈ U i, q i < (A i).flow.scalar (time i) y →
-      ∃ W : SpatialCanonicalWitness ((A i).flow.base.metric (time i)) eps C1 C2 y,
-        W.capTubeHasNeckChart eps)
-    (_ : Tendsto (fun i => (A i).flow.scalar (time i) (x i).val * time i) atTop atTop)
-    {Kc lam θ : ℝ} (_ : 0 ≤ lam) (_ : 0 < θ) (D : ℕ → ℝ) (_ : Tendsto D atTop atTop)
-    (_ : ∀ i (N : ℕ) (p : ℕ → ((H i).stage (Fin.last (H i).eventCount)).Carrier)
-      (δ : ℕ → ℝ) (M τ : ℝ), p 0 = (x i).val → (∀ k ≤ N, 0 < δ k) →
-      (∀ k ≤ N, ∀ z ∈ riemannianBallOf ((A i).flow.base.metric (time i)) (p k) (δ k), z ∈ U i) →
-      (∀ k < N, p (k + 1) ∈ riemannianBallOf ((A i).flow.base.metric (time i)) (p k) (δ k)) →
-      (∀ k ≤ N, ∀ z ∈ riemannianBallOf ((A i).flow.base.metric (time i)) (p k) (δ k),
-        (A i).flow.scalar (time i) z ≤ M) →
-      Kc * (A i).flow.scalar (time i) (x i).val ≤ M → 1 ≤ M → 0 ≤ τ → τ ≤ time i →
-      (Ctime : ℝ) * M * τ ≤ 1 / 2 → 4 * M * τ ≤ θ →
-      2 * StandardCap.transitionEnd + Real.sqrt (8 * M) *
-        Real.exp (9 * (8 * Real.sqrt 3 * (1 + Phi 1 + Phi 0) * M) * τ) *
-          (lam / Real.sqrt ((A i).flow.scalar (time i) (x i).val) +
-            ∑ k ∈ Finset.range (N + 1), δ k) < D i →
-      ∀ k ≤ N, ∀ z ∈ riemannianBallOf ((A i).flow.base.metric (time i)) (p k) (δ k),
-        ∃ first : Fin ((H i).eventCount + 1), (H i).time first ≤ time i - τ ∧
-          Nonempty (BackwardPointTrace (H i).toHistory first (Fin.last (H i).eventCount)
-            (Fin.le_last first) z)),
-    ∀ R : ℝ, 0 < R → R + 2 ≤ Rad → ∃ B : ℝ, ∀ᶠ i in atTop,
-      ∀ y : ((A i).restrictIncoming le_rfl (A i).lt le_rfl).terminalRegularOpen,
-        riemannianEDistOf (scaleMetric ((A i).flow.scalar (time i) (x i).val)
-          (zero_lt_one.trans_le (hQ i))
-          ((A i).endpointTerminalLimitMetric ((H i).stage (Fin.last (H i).eventCount))).metric)
-          (x i) y < ENNReal.ofReal R →
-        metricScalarAt
-          ((A i).endpointTerminalLimitMetric ((H i).stage (Fin.last (H i).eventCount))).metric y /
-            (A i).flow.scalar (time i) (x i).val ≤ B)
-    : type_of%
-      @RetainedCoreHistory.exists_normalized_scalar_bound_of_chain_traces_window_P6WB.{u} := by
-  intro H time A hinit hs Ctime Cgrad q hq U a ha hderiv
-  exact hTPloc H time A hinit hs Ctime Cgrad q hq U a ha (fun i => (i : ℝ))
-    tendsto_natCast_atTop_atTop
-    (fun i j first hf z hz B t ht hat _ hR => hderiv i j first hf z hz B t ht hat hR)
-
-/-- consumer（anchor 处切换，PROVISIONAL[`hTPloc`]）：G1 `hanchor0_eventSlab_local_P6SL` 的 `hWBloc` 由
-`hWBloc_of_hTPloc_P6SL` 付。 -/
-example
-    (hTPloc : ∀ (H : ℕ → RetainedCoreHistory.{u}) (time : ℕ → ℝ)
-    (A : ∀ i, ((H i).stage (Fin.last (H i).eventCount)).ClosedSlab
-      ((H i).time (Fin.last (H i).eventCount)) (time i))
-    (hinit : ∀ i, (A i).flow.base.metric ((H i).time (Fin.last (H i).eventCount)) =
-      (H i).initialMetric (Fin.last (H i).eventCount))
-    (_ : ∀ i, (H i).horizon < time i) (Ctime Cgrad : ℝ≥0) (q : ℕ → ℝ) (_ : ∀ i, 0 < q i)
-    (U : ∀ i, Set ((H i).stage (Fin.last (H i).eventCount)).Carrier)
-    (a : ℕ → ℝ) (_ : ∀ i, a i < time i) (c : ℕ → ℝ) (_ : Tendsto c atTop atTop)
-    (_ : ∀ i, ∀ j : Fin (H i).eventCount,
-      ∀ (first : Fin ((H i).eventCount + 1)) (hf : first ≤ j.castSucc),
-      ∀ z ∈ U i, ∀ B : BackwardPointTrace (H i).toHistory first (Fin.last (H i).eventCount)
-        (Fin.le_last first) z,
-      ∀ t ∈ Ioo ((H i).time j.castSucc) ((H i).time j.succ), a i ≤ t →
-      (time i - t) * max (q i) ((A i).flow.scalar (time i) z) ≤ c i →
-      q i < ((H i).toHistory.event j).incoming.flow.scalar t
-        (B.point j.castSucc hf (Fin.le_last _)) →
-      |derivWithin (fun v => ((H i).toHistory.event j).incoming.flow.scalar v
-        (B.point j.castSucc hf (Fin.le_last _))) (Iic t) t| ≤
-        Ctime * ((H i).toHistory.event j).incoming.flow.scalar t
-          (B.point j.castSucc hf (Fin.le_last _)) ^ 2)
-    (_ : ∀ i, ∀ y ∈ U i, ∀ t ∈ Ioo ((H i).time (Fin.last (H i).eventCount)) (time i),
-      a i ≤ t → q i < (A i).flow.scalar t y →
-      |derivWithin (fun v => (A i).flow.scalar v y) (Iic t) t| ≤
-        Ctime * (A i).flow.scalar t y ^ 2)
-    (_ : ∀ i, ∀ y ∈ U i, ∀ t ∈ Ioo ((H i).time (Fin.last (H i).eventCount)) (time i),
-      a i ≤ t → q i < (A i).flow.scalar t y → ∀ v : TangentSpace ThreeModel y,
-        |Perelman.CanonicalNeighborhood.scalarDifferential
-            ((A i).restrictIncoming le_rfl (A i).lt le_rfl).flow t y v| ≤
-          Cgrad * (A i).flow.scalar t y * Real.sqrt ((A i).flow.scalar t y) *
-            Real.sqrt (((A i).flow.base.metric t).inner y v v))
-    (x : ∀ i, ((A i).restrictIncoming le_rfl (A i).lt le_rfl).terminalRegularOpen)
-    (hQ : ∀ i, 1 ≤ (A i).flow.scalar (time i) (x i).val)
-    (_ : ∀ i, q i ≤ (A i).flow.scalar (time i) (x i).val)
-    (_ : Tendsto (fun i => (A i).flow.scalar (time i) (x i).val * (time i - a i)) atTop atTop)
-    (Rad : ℝ) (_ : ∀ i, ∀ y ∈ riemannianBallOf
-      (scaleMetric ((A i).flow.scalar (time i) (x i).val) (zero_lt_one.trans_le (hQ i))
-        ((A i).endpointTerminalLimitMetric ((H i).stage (Fin.last (H i).eventCount))).metric)
-      (x i) Rad, y.val ∈ U i)
-    (_ : Tendsto (fun i => (A i).flow.scalar (time i) (x i).val) atTop atTop)
-    {Phi : ℝ → ℝ} (_ : Perelman.AdmissiblePinchingFunction Phi)
-    (_ : ∀ i j, Perelman.PhiAlmostNonnegative ((H i).toHistory.event j).incoming.flow
-      (Ico ((H i).time j.castSucc) ((H i).time j.succ) ∩ Ici (a i)) Phi)
-    (_ : ∀ i, Perelman.PhiAlmostNonnegative
-      ((A i).restrictIncoming le_rfl (A i).lt le_rfl).flow
-      (Ico ((H i).time (Fin.last (H i).eventCount)) (time i) ∩ Ici (a i)) Phi)
-    {κ σ₀ : ℝ} (σ : ℕ → ℝ) (_ : 0 < κ) (_ : 0 < σ₀)
-    (_ : ∀ i, σ₀ ≤ σ i * Real.sqrt ((A i).flow.scalar (time i) (x i).val))
-    (_ : ∀ i (t : ℝ) (ht : (H i).horizon < t) (hts : t < time i), a i ≤ t →
-      let B := (H i).extendHorizon t ht.le
-        (((A i).restrictIncoming le_rfl (A i).lt le_rfl).closedPrefix t
-          ((H i).time_le_horizon.trans_lt ht) hts) (hinit i)
-      let tm : Icc (0 : ℝ) B.horizon := ⟨t, (H i).horizon_nonneg.trans ht.le, le_rfl⟩
-      ∀ z ∈ U i, ∀ (y : (B.toHistory.stageAt tm).Carrier), HEq y z →
-      ∀ (b : ℝ), 0 < b → b ≤ σ i →
-        B.toHistory.isParabolicallyRmControlledBall tm y b →
-          ENNReal.ofReal κ * ENNReal.ofReal b ^ 3 ≤
-            riemannianVolumeMeasure ThreeModel (B.toHistory.stageAt tm).Carrier
-              (B.toHistory.stageMetric (B.toHistory.activeStage tm) tm)
-              (riemannianBallOf (B.toHistory.stageMetric (B.toHistory.activeStage tm) tm) y b))
-    {eps C1 C2 : ℝ}
-    (_ : 13000 * (13000 * eps) ≤
-      min (neckModelTolerance (1 / 4000000 / 26000)) (1 / 4000000 / 26000 / 64))
-    (_ : ∀ i, ∀ y ∈ U i, q i < (A i).flow.scalar (time i) y →
-      ∃ W : SpatialCanonicalWitness ((A i).flow.base.metric (time i)) eps C1 C2 y,
-        W.capTubeHasNeckChart eps)
-    (_ : Tendsto (fun i => (A i).flow.scalar (time i) (x i).val * time i) atTop atTop)
-    {Kc lam θ : ℝ} (_ : 0 ≤ lam) (_ : 0 < θ) (D : ℕ → ℝ) (_ : Tendsto D atTop atTop)
-    (_ : ∀ i (N : ℕ) (p : ℕ → ((H i).stage (Fin.last (H i).eventCount)).Carrier)
-      (δ : ℕ → ℝ) (M τ : ℝ), p 0 = (x i).val → (∀ k ≤ N, 0 < δ k) →
-      (∀ k ≤ N, ∀ z ∈ riemannianBallOf ((A i).flow.base.metric (time i)) (p k) (δ k), z ∈ U i) →
-      (∀ k < N, p (k + 1) ∈ riemannianBallOf ((A i).flow.base.metric (time i)) (p k) (δ k)) →
-      (∀ k ≤ N, ∀ z ∈ riemannianBallOf ((A i).flow.base.metric (time i)) (p k) (δ k),
-        (A i).flow.scalar (time i) z ≤ M) →
-      Kc * (A i).flow.scalar (time i) (x i).val ≤ M → 1 ≤ M → 0 ≤ τ → τ ≤ time i →
-      (Ctime : ℝ) * M * τ ≤ 1 / 2 → 4 * M * τ ≤ θ →
-      2 * StandardCap.transitionEnd + Real.sqrt (8 * M) *
-        Real.exp (9 * (8 * Real.sqrt 3 * (1 + Phi 1 + Phi 0) * M) * τ) *
-          (lam / Real.sqrt ((A i).flow.scalar (time i) (x i).val) +
-            ∑ k ∈ Finset.range (N + 1), δ k) < D i →
-      ∀ k ≤ N, ∀ z ∈ riemannianBallOf ((A i).flow.base.metric (time i)) (p k) (δ k),
-        ∃ first : Fin ((H i).eventCount + 1), (H i).time first ≤ time i - τ ∧
-          Nonempty (BackwardPointTrace (H i).toHistory first (Fin.last (H i).eventCount)
-            (Fin.le_last first) z)),
-    ∀ R : ℝ, 0 < R → R + 2 ≤ Rad → ∃ B : ℝ, ∀ᶠ i in atTop,
-      ∀ y : ((A i).restrictIncoming le_rfl (A i).lt le_rfl).terminalRegularOpen,
-        riemannianEDistOf (scaleMetric ((A i).flow.scalar (time i) (x i).val)
-          (zero_lt_one.trans_le (hQ i))
-          ((A i).endpointTerminalLimitMetric ((H i).stage (Fin.last (H i).eventCount))).metric)
-          (x i) y < ENNReal.ofReal R →
-        metricScalarAt
-          ((A i).endpointTerminalLimitMetric ((H i).stage (Fin.last (H i).eventCount))).metric y /
-            (A i).flow.scalar (time i) (x i).val ≤ B)
-    : type_of%
-      (@ObservedHistory.hanchor0_eventSlab_local_P6SL.{u} (hWBloc_of_hTPloc_P6SL hTPloc)) :=
-  ObservedHistory.hanchor0_eventSlab_local_P6SL (hWBloc_of_hTPloc_P6SL hTPloc)
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

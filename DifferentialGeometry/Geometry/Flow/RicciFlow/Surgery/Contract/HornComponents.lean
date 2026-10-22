@@ -9,7 +9,7 @@ open DifferentialGeometry.Topology
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.TerminalCorePresentation
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.TerminalCorePresentation
 
 universe u
 variable {D : OneStepIncoming.{u}} {ε Λ : ℝ} (P : TerminalCorePresentation D ε Λ)
@@ -164,4 +164,4 @@ theorem horn_collar_mem_complement_component_iff
   rw [P.positive_horn_eq_connectedComponentIn_compl_base c e y ht]
   exact P.horn_collar_mem_positive_horn_iff c e x
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.TerminalCorePresentation
+end DifferentialGeometry.RicciFlow.Surgery.Topology.TerminalCorePresentation

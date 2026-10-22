@@ -7,7 +7,7 @@ open DifferentialGeometry DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.Topology.ThreeManifold.Surgery
 open scoped Manifold ContDiff Topology ENNReal
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 
 universe u
 variable {P : OrientedThreeStage.{u}} {a s : ℝ} {G : P.IncomingSlab a s}
@@ -39,4 +39,4 @@ theorem TerminalLimitMetric.retained_core_union_negative_bands_volume_le
   exact isCompact_retained_core_union_negative_bands G.terminalRegularOpen L.metric
     x₀ order d f hf hdisj R hRet
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab

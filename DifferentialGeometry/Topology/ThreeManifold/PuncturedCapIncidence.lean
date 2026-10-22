@@ -8,7 +8,7 @@ noncomputable section
 open Set Metric Manifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.TubeSystem
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.TubeSystem
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [T2Space M]
   (T : TubeSystem M)
@@ -101,4 +101,4 @@ theorem boundary_incidence_of_finite_ball_complement_component
       have he : b = c := ((T.boundarySphere_eq_iff b c q z).mp hz.symm).1
       exact Or.inr (he.symm ▸ hc)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.TubeSystem
+end DifferentialGeometry.RicciFlow.Surgery.Topology.TubeSystem

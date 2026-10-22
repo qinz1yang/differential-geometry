@@ -734,7 +734,6 @@ theorem heatDuhamel_const_contDiff_two
     intro x
     exact hp.1.1 (parabolicPoint t x) ⟨⟨ht, le_rfl⟩, mem_univ x⟩
 
-
 end DifferentialGeometry.Analysis.Parabolic.Euclidean
 
 end

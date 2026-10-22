@@ -2,11 +2,7 @@ import Mathlib.Analysis.Calculus.Deriv.Prod
 import Mathlib.Analysis.Calculus.Deriv.Comp
 import Mathlib.Analysis.Calculus.FDeriv.Prod
 
-
-
 namespace DifferentialGeometry.Analysis
-
-
 
 theorem deriv_diagonal {F : ℝ × ℝ → ℝ} {t : ℝ} (hF : DifferentiableAt ℝ F (t, t)) :
     deriv (fun s => F (s, s)) t =

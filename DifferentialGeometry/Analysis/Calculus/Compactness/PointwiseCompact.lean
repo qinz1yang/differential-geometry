@@ -97,7 +97,6 @@ theorem arzela_ascoli_isCompact_closure_of_pointwise_compact
       (fun K hK => hK) hclosedEmbedding
       (s := Set.range f) hEq hPoint
 
-
 end CompactClosure
 
 variable {X : Type*} [TopologicalSpace X] [WeaklyLocallyCompactSpace X]

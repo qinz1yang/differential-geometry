@@ -5,10 +5,10 @@ set_option autoImplicit false
 noncomputable section
 open Set Bundle Manifold
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable {H : ObservedHistory.{u}} {i : Fin H.eventCount}
@@ -114,4 +114,4 @@ theorem NormalizedNeck.exists_historical_footprint_distance_bounds
       rfl
     simpa only [hd] using hx
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

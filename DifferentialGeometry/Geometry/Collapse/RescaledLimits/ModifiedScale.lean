@@ -3,27 +3,6 @@ import DifferentialGeometry.Geometry.Comparison.Volume.FirstCrossingScale
 import DifferentialGeometry.Geometry.Comparison.Volume.BishopGromovSectionalThree
 import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Count
 
-/-!
-# LC02: the slowly varying modified volume scale (envelope and Lipschitz tier)
-
-Blueprint 207A, LC02 (`prop:collapse-modified-scale`, A:20013). Fix `Λ > 0`, `0 < w < c₃`,
-`S = 1 + 2Λ⁻¹` and `w' = w / (2 S³)`. Along a standing closed sequence (`R_p ≥ α r_p(1/α)`,
-`α → ∞`), for all sufficiently large `α` and uniformly in the points:
-
-* `firstVolumeScale_sub_le_of_buffer` / `eventually_modifiedScale_envelope`: the envelope
-  inequality `r_p(w) - (Λ/2) d(p, q) ≤ r_q(w')` (the blueprint's first paragraph: local
-  Bishop–Gromov at `q` with a curvature constant that is small at the scale `r_p(w)`);
-* `eventually_exists_lipschitz_modifiedScale`: a positive `(Λ/2)`-Lipschitz function `ρ` with
-  `r_p(w) ≤ ρ(p) ≤ r_p(w')` (MC19, by the explicit McShane envelope
-  `ρ(p) = sup_q (r_q(w) - (Λ/2) d(p, q))`), hence `r_p(w)/2 ≤ ρ(p) ≤ 2 r_p(w')`.
-
-Not proved here: the SMOOTH replacement of the blueprint's last paragraph, which cites
-compact-manifold Lipschitz smoothing (KL Corollary 3.15); no such theorem is in this tree. The
-envelope uses the crude model-volume bounds `c₃ t³ ≤ V_{-q²}(t) ≤ c₃ t³ e^{2qt}`
-(`modelVolume_neg_sq_three_le`) instead of the blueprint's `sinh(v)/v` monotonicity; with the
-curvature constant `(4S r_p(w))⁻²` the contradiction is `2 ≤ e^{1/2}`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -37,8 +16,6 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 universe u
 
-/-- The three-dimensional hyperbolic model volume is at most the Euclidean one times
-`e^{2qR}`. -/
 theorem modelVolume_neg_sq_three_le {q R : ℝ} (hq : 0 ≤ q) (hR : 0 ≤ R) :
     modelVolume (-(q ^ 2)) 3 R ≤ euclideanUnitBallVolume 3 * R ^ 3 * Real.exp (2 * q * R) := by
   rw [modelVolume_neg_sq q 3 R hq, hyperbolicRadialVolume]
@@ -66,7 +43,6 @@ theorem modelVolume_neg_sq_three_le {q R : ℝ} (hq : 0 ≤ q) (hR : 0 ≤ R) :
         push_cast
         ring
 
-/-- `e^{1/2} < 2`. -/
 theorem exp_half_lt_two : Real.exp (1 / 2) < 2 := by
   have h := Real.exp_one_lt_d9
   have hsq : Real.exp (1 / 2) * Real.exp (1 / 2) = Real.exp 1 := by
@@ -89,9 +65,6 @@ private theorem riemannianBallOf_eq_ball_of_riemannian (g : SmoothRiemannianMetr
   rw [hmetric, Metric.mem_ball, dist_comm]
   exact ENNReal.ofReal_lt_ofReal_iff_of_nonneg dist_nonneg
 
-/-- **LC02 envelope** at one pair of points of a closed manifold. With `S = 1 + 2Λ⁻¹` and
-`w' = w / (2 S³)`, if `sec ≥ -(4 S r_p(w))⁻²` on `B(p, 4 S r_p(w))`, then
-`r_p(w) - (Λ/2) d(p, q) ≤ r_q(w')`. -/
 theorem firstVolumeScale_sub_le_of_buffer (hdim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M)
     (hmetric : ∀ a b, riemannianEDistOf g a b = ENNReal.ofReal (dist a b))
@@ -194,8 +167,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   {X : ℕ → Type u} [∀ i, MetricSpace (X i)] [∀ i, ChartedSpace H (X i)]
   [∀ i, IsManifold I ∞ (X i)] [∀ i, CompactSpace (X i)]
 
-/-- **LC02 envelope** along a standing closed sequence (`R_p ≥ α r_p(1/α)`, `α → ∞`): on a tail
-independent of the points, `r_p(w) - (Λ/2) d(p, q) ≤ r_q(w')` for all `p, q`. -/
 theorem eventually_modifiedScale_envelope (hdim : Module.finrank ℝ E = 3)
     (g : ∀ i, SmoothRiemannianMetric I (X i))
     (hmetric : ∀ i a b, riemannianEDistOf (g i) a b = ENNReal.ofReal (dist a b))
@@ -224,9 +195,6 @@ theorem eventually_modifiedScale_envelope (hdim : Module.finrank ℝ E = 3)
     (sectionalBoundedBelowAt_of_ofReal_le_curvatureRadius (g i) (mul_pos hA hl)
       ((ENNReal.ofReal_le_ofReal hle).trans (hstand i p)))
 
-/-- **LC02, Lipschitz tier** (MC19 by the McShane envelope): along a standing closed sequence,
-on a tail independent of the points, there is a `(Λ/2)`-Lipschitz function `ρ` with
-`0 < r_p(w) ≤ ρ(p) ≤ r_p(w')`, `w' = w / (2 (1 + 2Λ⁻¹)³)`. -/
 theorem eventually_exists_lipschitz_modifiedScale (hdim : Module.finrank ℝ E = 3)
     (g : ∀ i, SmoothRiemannianMetric I (X i))
     (hmetric : ∀ i a b, riemannianEDistOf (g i) a b = ENNReal.ofReal (dist a b))

@@ -1,25 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidInjective
 
-/-!
-# Image bounds and wall neighbourhoods of the flat compact fold
-
-Lane CF, tier 3, curvature `0` (design `docs/geometrization/handoffs/
-20261004-design-cf-compact-triangle-fold.md`, §5–§7, with review 23 §6.1). On the triangle minus
-`v₃ = 0` the map `preFold` has `Im ≥ 0` (`im_preFold_nonneg`), `Im > 0` at interior points
-(`im_preFold_pos`) and modulus `< 7/2` (`norm_preFold_lt`): every branch is `c + S e^{iΘ}` with
-`c` real, `S ≥ 0` and `Θ ∈ [0, π]`, strictly inside where all three side functions are positive.
-
-Wall neighbourhoods (review 23 §6.1: reflection-stable open neighbourhoods): for each wall `i`
-an open set `wallNbhd i = W ∩ (refl i)⁻¹ W` where `W` is cut out by strict inequalities that hold
-on the whole wall minus `v₃` (`wall_mem_W*`) — a strip `|wᵢ| < δ` around the wall, membership in
-`goodSet`, the saturation of the weights that are not reflection invariant (lens switch `= 1`
-near walls 0, 1 off the germ discs, the outer weight `ν = 0` resp. `1` by the strict triangle
-inequalities, the lens switch `= 0` in the strip of wall 2) and the angle ranges needed by the
-corner reflection lemmas. On `wallNbhd i` both `z` and `refl i z` take the same branch of
-`preFold`, whose formula is equivariant, so `preFold (refl i z) = conj (preFold z)`
-(`preFold_refl_zero`, `preFold_refl_one`, `preFold_refl_two`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -27,7 +7,7 @@ noncomputable section
 open Complex Filter Set
 open scoped ComplexConjugate ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 theorem im_real_add_polar (c S Θ : ℝ) :
     (((c : ℝ) : ℂ) + (S : ℂ) * exp ((Θ : ℂ) * I)).im = S * Real.sin Θ := by
@@ -225,7 +205,6 @@ theorem norm_preFold_lt {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0) :
   · linarith [(σ.image_regionLens a).2.2]
   · rw [σ.norm_preFold_regionThree a]
     exact σ.outerRadial_lt h0
-
 
 theorem half_le_sin_aux {p : ℕ} (h2 : 2 ≤ p) (h6 : p ≤ 6) : 1 / 2 ≤ Real.sin (Real.pi / p) := by
   have hp : (0 : ℝ) < p := by have := p_pos_aux h2; linarith
@@ -742,4 +721,4 @@ theorem preFold_refl_two {z : ℂ} (hz : z ∈ σ.wallNbhdTwo) :
 
 end EuclidShape
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

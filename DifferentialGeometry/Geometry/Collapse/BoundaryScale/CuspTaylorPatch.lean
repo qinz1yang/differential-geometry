@@ -7,16 +7,6 @@ import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.Basic
 import DifferentialGeometry.Topology.Manifold.InteriorChart
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
 
-/-!
-# Taylor patches of a cusp embedding
-
-At a point `p` of positive height in a cusp collar, the `C^{K+1}` embedding `e` (`K ≥ 2`) is
-replaced near `p` by the smooth map `f = d⁻¹ ∘ ψ ∘ c`, where `c, d` are the charts at `p` and
-`e p` and `ψ` is the cubic Taylor polynomial of `d ∘ e ∘ c⁻¹` at `c p`. The map `f` is a local
-diffeomorphism near `p` with `f p = e p` and `Df p = De p`, and the chart representatives at `p`
-of the two metric errors `e^* g - H` and `f^* g - H` are `C²` with the same second-order jet.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -25,7 +15,7 @@ open Bundle Set Filter TopologicalSpace Function
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.TensorLieDeriv
-open GC.Endpoint
+open DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -34,7 +24,6 @@ universe u
 
 local notation "Ec" => (EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)) × EuclideanSpace ℝ (Fin 1)
 
-/-- Bilinear forms as `(0,2)` model tensors: `B ↦ (m ↦ B (m 0) (m 1))`. -/
 def bilinToTensor0SModel (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] : (E →L[ℝ] E →L[ℝ] ℝ) →L[ℝ] Tensor0SModel 2 ℝ E :=
   ((continuousMultilinearCurryLeftEquiv ℝ (fun _ : Fin 2 => E) ℝ).symm.toContinuousLinearEquiv.toContinuousLinearMap).comp
@@ -46,12 +35,10 @@ theorem bilinToTensor0SModel_apply (E : Type*) [NormedAddCommGroup E] [NormedSpa
     bilinToTensor0SModel E B m = B (m 0) (m 1) :=
   rfl
 
-/-- A map `F` written in the chart at `p` (source) and the chart at `b` (target). -/
 def cuspChartMap {W : CompactCarrier.{u}} (F : CuspHalfSpace → W.Carrier) (p : CuspHalfSpace)
     (b : W.Carrier) (y : Ec) : EuclideanSpace ℝ (Fin 3) :=
   extChartAt W.model b (F ((extChartAt halfCollarModel p).symm y))
 
-/-- The chart representative of `F^* g - H` at `p` as a function of `(φ y, Dφ y, y)`. -/
 def cuspChartTheta {W : CompactCarrier.{u}} (g : SmoothRiemannianMetric W.model W.Carrier)
     (H : HyperbolicCusp) (p : CuspHalfSpace) (b : W.Carrier)
     (t : EuclideanSpace ℝ (Fin 3) × (Ec →L[ℝ] EuclideanSpace ℝ (Fin 3)) × Ec) :
@@ -90,9 +77,6 @@ theorem cuspChartTheta_contDiffAt {W : CompactCarrier.{u}}
     exact hfl₂.contDiffAt.comp t₀ hB
   exact (bilinToTensor0SModel Ec).contDiff.contDiffAt.comp t₀ (hc.sub h3)
 
-/-- **Chart formula for the metric error.** Near the chart image of an interior point `p`, the
-chart representative of `F^* g - H` at `p` is `Θ (φ y, Dφ y, y)` with `φ` the chart expression of
-`F` into the chart at `b`. -/
 theorem cuspMetricError_chart_eventuallyEq {W : CompactCarrier.{u}}
     (g : SmoothRiemannianMetric W.model W.Carrier) (H : HyperbolicCusp)
     (F : CuspHalfSpace → W.Carrier) (p : CuspHalfSpace) (b : W.Carrier)
@@ -153,10 +137,6 @@ private theorem taylorPatch_finrank :
     Module.finrank ℝ Ec = Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) := by
   simp [Module.finrank_prod]
 
-/-- **Taylor patch (G2.a).** At a point of positive height of a cusp collar with `K ≥ 2`, there
-are an open set `P ∋ p` of interior points and a map `f`, a smooth local diffeomorphism on `P`,
-with `f p = e p`, `Df p = De p`, and such that the chart representatives at `p` of the metric
-errors of `e` and of `f` are `C²` with the same second-order jet. -/
 theorem CuspEmbedding.exists_taylorPatch {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {δ : ℝ} {X : Set W.Carrier}
     (e : CuspEmbedding W g K δ X) (hK : 2 ≤ K) {p : CuspHalfSpace} (hp : p ∈ cuspDomain)
@@ -203,7 +183,6 @@ theorem CuspEmbedding.exists_taylorPatch {W : CompactCarrier.{u}}
     simp only [hφdef, cuspChartMap, hy₀def, hcdef, extChartAt_to_inv, hddef]
   have hfp : f p = e.toFun p := by
     exact (congrArg d.symm (hψ0.trans hφy₀)).trans (d.left_inv hepd)
-  -- interior charts
   let c' := DifferentialGeometry.Manifold.interiorChart halfCollarModel ∞ p
   let d' := DifferentialGeometry.Manifold.interiorChart W.model ∞ (e.toFun p)
   have hpc' : p ∈ c'.source :=
@@ -230,7 +209,6 @@ theorem CuspEmbedding.exists_taylorPatch {W : CompactCarrier.{u}}
     exact congrArg (fun w => d.symm (ψ w)) (hctarget z hz.1.1)
   have hdfV (z : Ec) (hz : z ∈ V) : d' (f (c'.symm z)) = ψ z := by
     exact (congrArg d (hfV z hz)).trans (hdtarget z hz)
-  -- the derivative of `φ` at `y₀` is invertible
   have hed : MDifferentiableAt halfCollarModel W.model e.toFun p :=
     hcm.mdifferentiableAt (by simp)
   have hme : mfderiv halfCollarModel W.model e.toFun p = fderiv ℝ φ y₀ := by
@@ -247,7 +225,6 @@ theorem CuspEmbedding.exists_taylorPatch {W : CompactCarrier.{u}}
       exact (hψ0.trans hφy₀).symm ▸ d'.map_source hepd'
     · change (fderiv ℝ ψ y₀).IsInvertible
       exact hψ1.symm ▸ hφinv
-  -- the patch
   let P : Opens CuspHalfSpace :=
     ⟨c'.source ∩ c' ⁻¹' V ∩ cuspDomain,
       (c'.contMDiffOn.continuousOn.isOpen_inter_preimage c'.open_source hVo).inter
@@ -275,7 +252,6 @@ theorem CuspEmbedding.exists_taylorPatch {W : CompactCarrier.{u}}
         filter_upwards [hVo.mem_nhds hz] with w hw
         exact hdfV w hw
       exact (hev.fderiv_eq (𝕜 := ℝ)).symm ▸ hz.2
-  -- the chart expression of `f` agrees with `ψ` near `y₀`
   have hPn : (P : Set CuspHalfSpace) ∈ 𝓝 p := P.isOpen.mem_nhds hpP
   have hfmap : cuspChartMap f p (e.toFun p) =ᶠ[𝓝 y₀] ψ := by
     filter_upwards [hVo.mem_nhds hy₀V] with y hy
@@ -289,7 +265,6 @@ theorem CuspEmbedding.exists_taylorPatch {W : CompactCarrier.{u}}
       funext y
       simp only [writtenInExtChartAt, Function.comp_apply, cuspChartMap, hfp]
     exact (congrArg (fun F => fderiv ℝ F y₀) hw).trans hfmap.fderiv_eq
-  -- jets
   obtain ⟨j0, j1, j2, j3⟩ := taylorPatch_jet3 hfmap
   have hf3 : ContDiffAt ℝ 3 (cuspChartMap f p (e.toFun p)) y₀ :=
     (hψ.contDiffAt.of_le (by simp)).congr_of_eventuallyEq hfmap

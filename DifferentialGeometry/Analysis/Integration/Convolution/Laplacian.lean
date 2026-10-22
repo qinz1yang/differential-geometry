@@ -48,7 +48,6 @@ theorem MeasureTheory.laplacian_convolution_right
   filter_upwards with w
   exact (map_sum (L (k w)) _ _).symm
 
-
 theorem MeasureTheory.laplacian_convolution_left [μ.IsNegInvariant]
     (L : A →L[ℝ] B →L[ℝ] F) {k : E → A} {f : E → B}
     (hc : HasCompactSupport k) (hk : ContDiff ℝ 2 k) (hf : LocallyIntegrable f μ) (z : E) :

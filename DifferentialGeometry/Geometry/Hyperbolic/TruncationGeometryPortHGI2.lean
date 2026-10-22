@@ -40,7 +40,7 @@ theorem exists_hyperbolic_structure_interior_of_truncated_image
     let _ := DifferentialGeometry.Manifold.interiorChartedSpace Tr.core.model ∞ (M := Tr.core.interior)
     let _ := DifferentialGeometry.Manifold.interiorIsManifold Tr.core.model ∞ (M := Tr.core.interior)
     ∃ (ψ : Tr.core.interior ≃ₘ⟮𝓡 3, 𝓡 3⟯ H.Carrier)
-      (G : GC.Geometry.GeometricStructure (𝓡 3) Tr.core.interior),
+      (G : DifferentialGeometry.Geometry.GeometricStructure (𝓡 3) Tr.core.interior),
       G.model = .hyperbolic ∧
       G.metric = scaleMetric (1 / 4 : ℝ) (by norm_num) (Diffeomorph.pullbackMetric H.metric ψ) ∧
       (∀ x, (∀ ξ : D.centers, Tr.inclusion x.val ∉ (e ∘ πΓ) '' interior

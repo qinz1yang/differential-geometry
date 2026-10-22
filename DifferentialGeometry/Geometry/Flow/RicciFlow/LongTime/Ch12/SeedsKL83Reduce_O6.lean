@@ -1,29 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.MicroGlueVolumeTest
 
-/-!
-# CH12-O6, G1: KL Lemma 83.1 from one almost-model ball at a definite scale
-
-Kleiner–Lott, *Notes on Perelman's papers* (G&T 12, 2008), Lemma 83.1 (p. 2791–2792): for
-`b, w > 0` there is `θ₀(b, w)` such that a unit ball of volume `≥ w` with `sec ≥ -1` contains a
-ball `B(y, θ₀)` all of whose subballs have volume `≥ (1 - b) ω₃ r³`.
-
-The KL proof has two halves.
-* (core) a contradiction/GH argument (pointed GH limit is an Alexandrov space, BGP Thm 10.8 volume
-  convergence, a regular point of the limit) giving ONE ball `B(x', r)` at a definite scale
-  with almost-Euclidean volume;
-* (83.2–83.4) a Bishop–Gromov transfer from that ball to every subball of a much smaller
-  concentric ball.
-
-This file proves the second half in full and states the first half as the explicit hypothesis
-`hcore` (inline, not a named Prop).  `hcore` is stated with the hyperbolic model
-`V_{-r⁻²}(σ)` in place of `ω₃ σ³`: by relative Bishop–Gromov this is the scale-robust form (the
-ratio `vol B(y, ·) / V_{-r⁻²}(·)` is nonincreasing), and it is implied by KL 83.1 itself
-(take `σ = θ₀ r / 2` small), so `hcore` is no stronger than the theorem it feeds.
-
-Main result: `almost_euclidean_subball_of_core_O6` (frozen shape of CH12-O4 G1
-`almost_euclidean_subball_O4`, with `hcore` as the only extra input).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -32,15 +8,13 @@ open Set
 open DifferentialGeometry DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- Uniform continuity of the unit hyperbolic model volume on `[0, 1]`, in ratio form above a
-fixed scale `σ₀`: `V₋₁(s + t) ≤ (1 + ε) V₋₁(s)` for `σ₀ ≤ s ≤ 1/2`, `0 ≤ t ≤ δ`. -/
 theorem modelVolume_neg_one_ratio_O6 {σ₀ ε : ℝ} (hσ₀ : 0 < σ₀) (hε : 0 < ε) :
     ∃ δ : ℝ, 0 < δ ∧ δ ≤ 1 / 2 ∧ ∀ s t : ℝ, σ₀ ≤ s → s ≤ 1 / 2 → 0 ≤ t → t ≤ δ →
       modelVolume (-((1 : ℝ) ^ 2)) 3 (s + t) ≤ (1 + ε) * modelVolume (-((1 : ℝ) ^ 2)) 3 s := by
@@ -67,11 +41,6 @@ theorem modelVolume_neg_one_ratio_O6 {σ₀ ε : ℝ} (hσ₀ : 0 < σ₀) (hε 
   change f (s + t) ≤ (1 + ε) * f s
   nlinarith [hlow]
 
-/-- **G1 (KL 83.1), reduced to its GH core.**  Given the core (one ball `B(y, σ)` with
-`σ ≥ σ₀ r`, `B(y, 2σ) ⊆ B(p, r)` and `vol B(y, σ) ≥ (1 - ε₁) V_{-r⁻²}(σ)`), every ball
-`B(z, b)` with `z ∈ B(y, θ r)`, `b ≤ θ r` has `vol ≥ (1 - ε) ω₃ b³`, with `θ = θ(w, ε)`
-chosen before the manifold.  Proof = KL (83.2)–(83.4): relative Bishop–Gromov at `z` between
-`b` and `σ + θ r`, `B(y, σ) ⊆ B(z, σ + θ r)`, uniform continuity of `V₋₁` and `ω₃ b³ ≤ V(b)`. -/
 theorem almost_euclidean_subball_of_core_O6
     (hcore : ∀ w : ℝ, 0 < w → ∀ ε₁ : ℝ, 0 < ε₁ → ∃ σ₀ : ℝ, 0 < σ₀ ∧
       ∀ (X : Type u) [TopologicalSpace X] [ChartedSpace ThreeSpace X]
@@ -106,7 +75,6 @@ theorem almost_euclidean_subball_of_core_O6
     have : θ ≤ σ₀ / 2 := min_le_left _ _
     have h2 : 2 * (θ * r) ≤ σ₀ * r := by nlinarith
     linarith
-  -- `d(p, y)` is finite and `σ ≤ r/2`
   have hpy_le : riemannianEDistOf g p y ≤ ENNReal.ofReal r :=
     le_trans le_self_add hyp
   have hpy_ne : riemannianEDistOf g p y ≠ ⊤ :=
@@ -114,7 +82,6 @@ theorem almost_euclidean_subball_of_core_O6
   have hσr : 2 * σ ≤ r := by
     have h1 : ENNReal.ofReal (2 * σ) ≤ ENNReal.ofReal r := le_trans le_add_self hyp
     exact (ENNReal.ofReal_le_ofReal_iff hr.le).mp h1
-  -- `B(y, 2σ) ⊆ B(p, r)`
   have hsub2 : riemannianBallOf g y (2 * σ) ⊆ riemannianBallOf g p r := by
     intro q hq
     have hq' : riemannianEDistOf g y q < ENNReal.ofReal (2 * σ) := hq
@@ -130,7 +97,6 @@ theorem almost_euclidean_subball_of_core_O6
   refine ⟨y, (hball_mono (by linarith)).trans hsub2, ?_⟩
   intro z hz b hb hbρ
   have hz' : riemannianEDistOf g y z < ENNReal.ofReal ρ := hz
-  -- curvature on `B(z, σ + ρ) ⊆ B(y, σ + 2ρ) ⊆ B(y, 2σ)`
   have hsecz : ∀ q ∈ riemannianBallOf g z (σ + ρ),
       SectionalBoundedBelowAt g q (-(r ^ 2)⁻¹) := by
     intro q hq
@@ -144,7 +110,6 @@ theorem almost_euclidean_subball_of_core_O6
       _ = ENNReal.ofReal (σ + 2 * ρ) := by
           rw [← ENNReal.ofReal_add hρpos.le (by positivity)]; ring_nf
       _ ≤ ENNReal.ofReal (2 * σ) := ENNReal.ofReal_le_ofReal (by linarith)
-  -- `B(y, σ) ⊆ B(z, σ + ρ)`
   have hyz : riemannianBallOf g y σ ⊆ riemannianBallOf g z (σ + ρ) := by
     intro q hq
     have hq' : riemannianEDistOf g y q < ENNReal.ofReal σ := hq
@@ -161,7 +126,6 @@ theorem almost_euclidean_subball_of_core_O6
   have hκ : (0 : ℝ) ≤ (r ^ 2)⁻¹ := by positivity
   have hBG := FILL910.localBishopGromov_cross_of_compact_three g z hκ hb
     (by linarith : b ≤ σ + ρ) hsecz
-  -- trivial case `ε ≥ 1`
   by_cases hε1 : 1 ≤ ε
   · have h0 : (1 - ε) * euclideanUnitBallVolume 3 * b ^ 3 ≤ 0 := by
       have := euclideanUnitBallVolume_pos 3
@@ -171,7 +135,6 @@ theorem almost_euclidean_subball_of_core_O6
       exact mul_nonpos_of_nonpos_of_nonneg h1 hb3.le
     rw [ENNReal.ofReal_eq_zero.mpr h0]; exact zero_le
   have hε1 : ε < 1 := lt_of_not_ge hε1
-  -- model volumes in unit scale
   set V := fun c : ℝ => modelVolume (-(r ^ 2)⁻¹) 3 c with hV
   set V1 := fun c : ℝ => modelVolume (-((1 : ℝ) ^ 2)) 3 c with hV1
   have hVσ : V σ = r ^ 3 * V1 (σ / r) := by
@@ -199,7 +162,6 @@ theorem almost_euclidean_subball_of_core_O6
     have h := euclid_le_modelVolume_neg_sq_three_FXC1 (q := 1 / r) (by positivity) hb.le
     have hq : (1 / r) ^ 2 = (r ^ 2)⁻¹ := by field_simp
     rwa [hq] at h
-  -- chain: `(1-ε/2) V(σ) V(b) ≤ V(σ+ρ) vol B(z,b)`
   have hchain : ENNReal.ofReal ((1 - ε / 2) * V σ) * ENNReal.ofReal (V b) ≤
       ENNReal.ofReal (V (σ + ρ)) * ballVolume g z b :=
     calc ENNReal.ofReal ((1 - ε / 2) * V σ) * ENNReal.ofReal (V b)
@@ -232,4 +194,4 @@ theorem almost_euclidean_subball_of_core_O6
   exact (ENNReal.mul_le_mul_iff_right (ENNReal.ofReal_pos.mpr hVσρpos).ne'
     ENNReal.ofReal_ne_top).mp hkey
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

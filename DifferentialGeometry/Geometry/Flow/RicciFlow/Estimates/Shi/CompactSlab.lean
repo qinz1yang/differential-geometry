@@ -8,7 +8,7 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle
 open scoped Manifold ContDiff Bundle
@@ -88,4 +88,4 @@ theorem shi_curvature_derivative_bound_on_slab
                 (DifferentialGeometry.CheegerGromovCompactness.rmOpenBound
                   (Module.finrank Real E) C alpha beta psi 2 j)) hkMem
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

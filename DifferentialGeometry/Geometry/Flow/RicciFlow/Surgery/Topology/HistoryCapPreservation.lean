@@ -5,12 +5,11 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCor
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TowerBookkeeping
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalTraceConstruction
 
-
 noncomputable section
 
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.MetricCutCapEvent
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.MetricCutCapEvent
 
 universe u
 
@@ -50,7 +49,7 @@ theorem old_eq_retainedCore_iff (R : E.SamePresentation F) :
 
 end SamePresentation
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.MetricCutCapEvent
+end DifferentialGeometry.RicciFlow.Surgery.Topology.MetricCutCapEvent
 
 end
 
@@ -60,7 +59,7 @@ open Set
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -321,14 +320,14 @@ theorem exists_backwardPointTrace_on_time_window
 
 end RetainedCoreHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end
 
 noncomputable section
 open Set
 open scoped Manifold ContDiff
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 private theorem frame_and_discard_transport
@@ -373,14 +372,13 @@ theorem RetainedCoreHistory.appendEvent_boundaryFrameReversing_and_poincareStand
     rw [ObservedHistory.extendEventFamily_last]
     exact frame_and_discard_transport _ _ _ _ _ hbfrE hctrlE
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 noncomputable section
 open Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -433,6 +431,6 @@ theorem RetainedCoreHistory.appendEvent_scalar_time_derivative_bound
     rw [H.appendEvent_coreEvent_last]
     exact scalar_time_derivative_bound_transport _ _ _ _ _ hE
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end

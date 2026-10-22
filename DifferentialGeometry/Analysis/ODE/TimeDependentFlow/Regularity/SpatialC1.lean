@@ -1,6 +1,5 @@
 import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.Regularity.ChartLocalPicardRegular
 
-
 namespace DifferentialGeometry.Analysis.ODE
 
 open Bundle Set

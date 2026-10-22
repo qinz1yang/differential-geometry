@@ -4,32 +4,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SliceHistory
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6DistWFirstExitP6DW
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6DistWFinalP6DW2
 
-/-!
-# ANCHOR 第三轮：`hlocal` 的 picked-ball producer + `hσev` 分类（O-CH11-ANCHOR3，后缀 `_P6AN3`）
-
-接 ANCHOR2 HANDOVER 第 1、3 项（O-CH11-ANCHOR3 简报）。
-* **G1（`hlocal` 的 producer）**：`topAnchorInputs_of_local_P6AN2` 的 residual `hlocal`（top 时刻 `t n` 的
-  `q, ρ, U ⊇ B(y, Rad/√R)` 上 witness / 导数 / 梯度 / pinching / κ，窗口 `[t − β/R, t]`）在 event 构形
-  （`H n = (K n).prefixAt (j n).castSucc`、`G n = (event (j n)).incoming`）由 PICKBALL 合同在 `v := t n`、
-  `w := yG n` 处供给：`hlocal_of_pickedBall_top_P6AN3`（PROVED ⇐ 显式输入）。slice → top 接线
-  `pickedBallWitness_top_of_hgood_P6AN3`（PROVED：hgood 的 witness 在 top 时刻，seed 余量在 `v = σ`、
-  `w ≅ y` 时平凡）；`pickedBallTopData_of_hgood_P6AN3`（witness 半 ⇐ hgood，梯度 / κ 半 = binder
-  `hgradPB` / `hκPB`）。组合 `topAnchorInputs_of_pickedBall_P6AN3` / `topAnchorInputs_of_hgood_P6AN3`
-  （PROVISIONAL）与 consumer `hanchor0_event_of_hgood_P6AN3`（ShortSLT 由 KSW2 付）。
-  **不需要** hpick（`PickedBallTop_C11PB`）；pinching 与导数时间分量都已有来源。**导数分量的来源是 P6CD 层
-  `hslab`（prefix `EventSlabsDerivative Ctime qcan`）+ `hderG`（`2 Ctime, 2 qcan`）**——旧的全域导数背景
-  （cap-side），不是局域 picked-ball 供给；按外审 R-C11-17 登记为向 `q_sel` 合同迁移的义务（J10GEN）。
-* **G2（`hσev` / `hσfin` 分类）**：`hσev_of_selection_P6AN3`（PROVED：`σ = t` 在 `(j n)` 的 event slab 内部 ⇒
-  `∀ n, ∃ e, activeStage (σ n) = e.castSucc`）；final 版 `hσfin_of_selection_P6AN3`（PROVED，= HDISTW2
-  `hfinalBranch_slab_P6DW2` 重导出）。组合 `hscalW_eventSlab_to_hdistW_P6AN3`
-  （G4 `hscalW_eventSlab_of_topInputs_P6AN2` 直接喂 `hdistW_of_firstExit_P6DW`）、
-  final 孪生 `hscalW_finalSlab_to_hdistW_P6AN3`（喂
-  `hdistW_of_firstExit_final_P6DW2`）、全链 `hdistW_eventSlab_of_pickedBall_P6AN3`
-  （`TopAnchorInputs` 换 picked-ball `hpb`）；consumer `example`（`hσev` 不再是参数）。
-非循环：`hdistW` 只在结论；前提中无 `hdistW / HU / hgapJ / hclosG / CanonicalLateCore / hspine`
-（审计做传递依赖名字扫描）。不声称闭合：剩余 binder 见 state HANDOVER（G3）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -38,19 +12,17 @@ open Set Function Filter
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
 section TopLocal
 
-/-- **系数加倍（`_P6AN3`，算术）**：`a ≤ C · b²` ⇒ `a ≤ (2C) · b²`（`C : ℝ≥0`）。hderE 把 P6CD 层
-`hslab` 的 `Ctime` 抬到 `hderG` 的 `2 · Ctime`，两条导数界共用一个 `Ctime`。 -/
 theorem le_two_mul_coe_mul_sq_P6AN3 {C : ℝ≥0} {a b : ℝ} (h : a ≤ (C : ℝ) * b ^ 2) :
     a ≤ ((2 * C : ℝ≥0) : ℝ) * b ^ 2 := by
   have hb := sq_nonneg b
@@ -58,12 +30,6 @@ theorem le_two_mul_coe_mul_sq_P6AN3 {C : ℝ≥0} {a b : ℝ} (h : a ≤ (C : �
   push_cast
   nlinarith
 
-/-- **slice → top 接线（`_P6AN3`，PROVED）**：PICKBALL `pickedBallWitness_of_hgood_C11PB` 在
-**top 时刻** `v := σ n`（`σ n = t n`）、中心 `w := yG n`（`HEq (y n) (yG n)`）处实例化。中心的 seed 余量
-`d_σ(O, yG) ≤ d_σ(O, y) + (L/2)/√R_n` 在 `v = σ`、`w ≅ y` 时是 `a ≤ a + b`（`activeStage σ = (j n)⁻` 经
-`activeStage_eq_castSucc_C11PB` 换成 event incoming metric）；`aSeed ≤ σ ≤ σ`、`σ − L²/R ≤ σ` 平凡。
-结论 = `PickedBallWitness_C11PB Rad (Cg·R_n)`（top 时刻 `t n`），即 `hlocal` 的 witness 分量（阈值
-`Cg·R_n`，`Rad ≤ L_n/2`）。 -/
 theorem pickedBallWitness_top_of_hgood_P6AN3 {Cg : ℝ} (K : ℕ → RetainedCoreHistory.{u})
     {Tn aSeed σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon}
     {haT : ∀ n, aSeed n ≤ Tn n} {hsT : ∀ n, σ n ≤ Tn n} {has : ∀ n, aSeed n ≤ σ n}
@@ -119,24 +85,6 @@ theorem pickedBallWitness_top_of_hgood_P6AN3 {Cg : ℝ} (K : ℕ → RetainedCor
   rw [hσ n] at hres
   exact hres
 
-/-- **`hlocal_of_pickedBall_top_P6AN3`（G1，PROVED ⇐ 显式输入；picked-ball 分量为 PROVISIONAL binder）**：
-`topAnchorInputs_of_local_P6AN2` 的 residual `hlocal`，在 **event 构形**
-（`H n = (K n).prefixAt (j n).castSucc`、`G n = (event (j n)).incoming`、`s n = time (j n).succ`、top
-`t n`、`y n = yG n`；`(H n).time last`、`(H n).stage last` 写成 defeq 的 `(K n).time (j n).castSucc`、
-`(K n).stage (j n).castSucc`）。逐分量来源：
-* `U := B_t(yG, Rad/√R)`（`R = R(t n, yG n)`），`q := max (qthr n) (2 qcan n)`，`ρ := ρnc n`；
-* witness / 梯度 ⇐ PICKBALL `PickedBallWitnessGrad_C11PB β Rad (qthr n)`（`v := t n`、`w := yG n`；
-  阈值 `qthr ≤ q` 单调；witness 半由 hgood 付见 `pickedBallWitness_top_of_hgood_P6AN3`）；
-* κ ⇐ `PickedBallKappa_C11PB β Rad (ρnc n) κ` 经 `tested_noncollapse_eventPrefix_P6M`
-  （K 层 → extendHorizon 层，窗口 `a := t − β/R`）；
-* `Λ ≤ ρ √R` ⇐ `hradii`；
-* 导数 hderE / hderT ⇐ P6CD 层 `hslab`（prefix `EventSlabsDerivative Ctime qcan`）与 `hderG`
-  （`DerivativeBoundBefore (2 Ctime) (2 qcan)`），合用 `Ctime′ := 2 Ctime`。**注意**：这是旧的全域导数背景
-  （cap-side，阈值 `qcan`），**不是**局域 picked-ball 供给；按外审 R-C11-17 登记为向 `q_sel` 合同迁移的
-  义务（J10GEN），本定理只是把它原样接到 `hlocal` 的导数分量；
-* pinching ⇐ P6CD 层 `hpinch`（prefix `EventSlabsPinched` ∧ event `j n` 的 `PhiAlmostNonnegative`），限制到
-  `∩ Ici (t − β/R)`。
-**不需要** `PickedBallTop_C11PB`（hpick）：它不进 ShortSLT / `hlocal` 输入面。 -/
 theorem hlocal_of_pickedBall_top_P6AN3 {β : ℝ} {K : ℕ → RetainedCoreHistory.{u}}
     {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ} {yG : ∀ n, ((K n).stage (j n).castSucc).Carrier}
     {ε : ℝ} (hε : ε ≤ coneAccuracy) {κ C1 C2 Cq : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
@@ -259,11 +207,6 @@ theorem hlocal_of_pickedBall_top_P6AN3 {β : ℝ} {K : ℕ → RetainedCoreHisto
     fun x hx v hv hvw hRv ξ => hgrad x hx v hv hvw ((le_max_left _ _).trans_lt hRv) ξ,
     fun i v hv => (hpinch n).1 i v hv.1, fun v hv => (hpinch n).2 v hv.1, hncB, hρn⟩
 
-/-- **hgood ⇒ picked-ball top 数据（`_P6AN3`，PROVISIONAL：binder = 梯度半 `hgradPB` + κ 半 `hκPB`）**：
-witness 半由 hgood 付（`pickedBallWitness_top_of_hgood_P6AN3`，`Rad₊ := max Rad 0 ≤ L_n/2` eventually，
-`L → ∞`；球对 `Rad ≤ Rad₊` 单调），阈值 `qthr n := Cg · R_n`。结论 = `hlocal_of_pickedBall_top_P6AN3` 的
-`hpb` 形。`hgradPB` / `hκPB` 的 owner：SEEDCL（`pickedBallGrad_of_firstExit_C11SC`，需 hpick）/
-PBKAPPA（`hκPB_of_fresh_C11PK`，需 `PickedBallEndpointRicci_C11PK`）。 -/
 theorem pickedBallTopData_of_hgood_P6AN3 {Cg : ℝ} (K : ℕ → RetainedCoreHistory.{u})
     {Tn aSeed σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon}
     {haT : ∀ n, aSeed n ≤ Tn n} {hsT : ∀ n, σ n ≤ Tn n} {has : ∀ n, aSeed n ≤ σ n}
@@ -297,12 +240,6 @@ theorem pickedBallTopData_of_hgood_P6AN3 {Cg : ℝ} (K : ℕ → RetainedCoreHis
       (Real.sqrt_nonneg (((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n))))
   exact ⟨⟨fun x hx hqx => hW x (hsub hx) hqx, hg⟩, hk⟩
 
-/-- **`topAnchorInputs_of_pickedBall_P6AN3`（G1 组合，PROVISIONAL：binder = picked-ball `hpb`（梯度 + κ 半；
-witness 半可由 hgood 付，见 `topAnchorInputs_of_hgood_P6AN3`）；导数 supplies 为旧全域背景，J10GEN 迁移义务）**：
-P6CD / `hscalW_eventSlab_*` 层的 selection supplies（`records / hcan / hqcan / hpar / hscale / hθcap /
-hpinch / hslab / hderG / hqR / hnot / hT₀ / hRt`，与 `hscalW_eventSlab_of_topInputs_P6AN2` 同名同形）
-+ `hpb` ⇒ event 构形的 `TopAnchorInputs_P6AN2 β`（`β ≤ 1/2`）。= `topAnchorInputs_of_local_P6AN2`
-（schedule 部分经 `selectionSchedule_P6AN2`）∘ `hlocal_of_pickedBall_top_P6AN3`。 -/
 theorem topAnchorInputs_of_pickedBall_P6AN3 {β : ℝ} (hβ : β ≤ 1 / 2)
     {K : ℕ → RetainedCoreHistory.{u}} {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ}
     {yG : ∀ n, ((K n).stage (j n).castSucc).Carrier}
@@ -365,9 +302,6 @@ theorem topAnchorInputs_of_pickedBall_P6AN3 {β : ℝ} (hβ : β ≤ 1 / 2)
     hcan hscale0 hRlim hRt (hT₀ β) hDlim hDrad hord hacc hθ hnot
     (hlocal_of_pickedBall_top_P6AN3 hε hκ hphi hqcan0 hslab hderG hqR hpinch hqthr hradii hpb)
 
-/-- **`topAnchorInputs_of_hgood_P6AN3`（G1 组合，PROVISIONAL：binder = `hgradPB` + `hκPB`；witness 半由
-hgood 付；导数 `hslab / hderG` 为旧全域背景，J10GEN 迁移义务）**：`topAnchorInputs_of_pickedBall_P6AN3` 的 `hpb` 由
-`pickedBallTopData_of_hgood_P6AN3` 供（阈值 `qthr n := Cg · R_n`、`Cq := Cg`、`R_n = R(t n, yG n)`）。 -/
 theorem topAnchorInputs_of_hgood_P6AN3 {β : ℝ} (hβ : β ≤ 1 / 2)
     {K : ℕ → RetainedCoreHistory.{u}} {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ}
     (hjt : ∀ n, (K n).time (j n).castSucc < t n) (htj : ∀ n, t n < (K n).time (j n).succ)
@@ -438,9 +372,6 @@ theorem topAnchorInputs_of_hgood_P6AN3 {β : ℝ} (hβ : β ≤ 1 / 2)
   refine hradii.congr fun n => ?_
   rw [hRn n]
 
-/-- **consumer（G1，`hanchor0_event_of_hgood_P6AN3`，PROVISIONAL：binder = `hgradPB` + `hκPB`）**：G-flow
-`hanchor0`（top 切片 `t n` 上任意 `A` 的 BCBD，`Q ≥ 2`）⇐ `hanchor0_event_of_topInputs_P6AN2`（ShortSLT 由 KSW2
-付，`0 < β`）∘ `topAnchorInputs_of_hgood_P6AN3`。结论 = P6CD `hanchor0` 逐字。 -/
 theorem hanchor0_event_of_hgood_P6AN3 {β : ℝ} (hβ0 : 0 < β) (hβ : β ≤ 1 / 2)
     {K : ℕ → RetainedCoreHistory.{u}} {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ}
     (hjt : ∀ n, (K n).time (j n).castSucc < t n) (htj : ∀ n, t n < (K n).time (j n).succ)
@@ -512,10 +443,6 @@ end TopLocal
 
 section SigmaSlab
 
-/-- **`hσev_of_selection_P6AN3`（G2，PROVED）**：event-slab selection 族
-（`time (j n)⁻ < t n < time (j n)⁺`）、`Kh = (K ·).toHistory`、`σ n = t n` ⇒
-`hdistW_of_firstExit_P6DW` 的 `hσev` 前提**逐字**
-`∀ n, ∃ e, activeStage (σ n) = e.castSucc`（取 `e := j n`，`activeStage_eq_castSucc_C11PB`）。 -/
 theorem hσev_of_selection_P6AN3 {K : ℕ → RetainedCoreHistory.{u}} {j : ∀ n, Fin (K n).eventCount}
     {t : ℕ → ℝ} (hjt : ∀ n, (K n).time (j n).castSucc < t n)
     (htj : ∀ n, t n < (K n).time (j n).succ) (Kh : ℕ → ObservedHistory.{u})
@@ -530,10 +457,6 @@ theorem hσev_of_selection_P6AN3 {K : ℕ → RetainedCoreHistory.{u}} {j : ∀ 
   · rw [hσ n]
     exact htj n
 
-/-- **`hσfin_of_selection_P6AN3`（G2 final 版，PROVED）**：final-slab selection 族
-（`time last < t n < horizon`）、`Kh = (K ·).toHistory`、`σ n = t n` ⇒
-`hdistW_of_firstExit_final_P6DW2` 的 `hσfin ∧ hσlt`（`activeStage σ = Fin.last`、`σ < horizon`）。
-= HDISTW2 `hfinalBranch_slab_P6DW2`（树内已有，这里以 ANCHOR 的命名重导出，供 final 组合用）。 -/
 theorem hσfin_of_selection_P6AN3 {K : ℕ → RetainedCoreHistory.{u}} {t : ℕ → ℝ}
     (htl : ∀ n, (K n).time (Fin.last (K n).eventCount) < t n) (htK : ∀ n, t n < (K n).horizon)
     (Kh : ℕ → ObservedHistory.{u}) (hKh : Kh = fun n => (K n).toHistory)
@@ -542,69 +465,10 @@ theorem hσfin_of_selection_P6AN3 {K : ℕ → RetainedCoreHistory.{u}} {t : ℕ
       ∀ n, (σ n : ℝ) < (Kh n).horizon :=
   hfinalBranch_slab_P6DW2 htl htK Kh hKh σ hσ
 
-/-- **consumer（G2，`_P6AN3`）**：event-slab selection 数据（`hjt / htj / hKh / hσ`）+ `hscalW`（abstract，
-= `hscalW_eventSlab_*` 的输出形）⇒ `hdistW` 槽；`hσev` 由 `hσev_of_selection_P6AN3` 付，不再是参数。 -/
-example {K : ℕ → RetainedCoreHistory.{u}} {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ}
-    (hjt : ∀ n, (K n).time (j n).castSucc < t n) (htj : ∀ n, t n < (K n).time (j n).succ)
-    (Kh : ℕ → ObservedHistory.{u}) (hKh : Kh = fun n => (K n).toHistory)
-    (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon) (hσ : ∀ n, (σ n : ℝ) = t n)
-    (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
-    (pT : ∀ n, ((Kh n).stageAt (Tn n)).Carrier)
-    (seedTrace : ∀ n, BackwardPointTrace (Kh n) ((Kh n).activeStage (aSeed n))
-      ((Kh n).activeStage (Tn n)) ((Kh n).activeStage_mono (haT n)) (pT n))
-    (y : ∀ n, ((Kh n).stageAt (σ n)).Carrier) (R L : ℕ → ℝ) (hR : ∀ n, 0 < R n)
-    (r : ℕ → ℝ) (hL : Tendsto L atTop atTop)
-    (hsmall : ∀ n, GC.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) (r n))
-    (hclock : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - r n ^ 2)
-    (hRr : Tendsto (fun n => R n * r n ^ 2) atTop atTop)
-    (hwin : ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, (aSeed n : ℝ) ≤ σ n - T / R n)
-    {a₀ : ℝ} (ha₀ : 0 ≤ a₀)
-    (hpin : ∀ n (τ' : Icc (0 : ℝ) (Kh n).horizon) (x : ((Kh n).stageAt τ').Carrier),
-      InFixedHamiltonIveyRegion ((Kh n).stageMetric ((Kh n).activeStage τ') τ') (a₀ + τ') x)
-    (hscalW : ∀ D T : ℝ, 0 < D → 0 < T → ∃ C : ℝ, 1 ≤ C ∧ ∀ᶠ n in atTop,
-      ∀ x ∈ riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n)) (y n)
-          (D / Real.sqrt (R n)),
-      ∀ s : ℝ, (σ n : ℝ) - T / R n < s → s < σ n → (Kh n).time ((Kh n).activeStage (σ n)) < s →
-        riemannianEDistOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) s)
-            ((seedTrace n).point ((Kh n).activeStage (σ n)) ((Kh n).activeStage_mono (has n))
-              ((Kh n).activeStage_mono (hsT n))) x ≤
-          riemannianEDistOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n))
-              ((seedTrace n).point ((Kh n).activeStage (σ n)) ((Kh n).activeStage_mono (has n))
-                ((Kh n).activeStage_mono (hsT n))) (y n) +
-            ENNReal.ofReal (L n / Real.sqrt (R n)) →
-        ∀ z : ((Kh n).stageAt (σ n)).Carrier,
-          riemannianEDistOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) s) x z <
-              ENNReal.ofReal (1 / Real.sqrt (C * R n)) →
-            metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage (σ n)) s) z ≤ C * R n) :
-    ∀ D T : ℝ, 0 < D → 0 < T → ∀ᶠ n in atTop,
-      ∀ x ∈ riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n)) (y n)
-          (D / Real.sqrt (R n)),
-      ∀ (v : Icc (0 : ℝ) (Kh n).horizon) (hav : aSeed n ≤ v) (hvs : v ≤ σ n),
-        (σ n : ℝ) - T / R n ≤ v →
-        (Kh n).activeStage v = (Kh n).activeStage (σ n) →
-      ∀ tr : BackwardPointTrace (Kh n) ((Kh n).activeStage v) ((Kh n).activeStage (σ n))
-          ((Kh n).activeStage_mono hvs) x,
-        riemannianEDistOf ((Kh n).stageMetric ((Kh n).activeStage v) v)
-            ((seedTrace n).point ((Kh n).activeStage v) ((Kh n).activeStage_mono hav)
-              ((Kh n).activeStage_mono (hvs.trans (hsT n))))
-            (tr.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvs)) ≤
-          riemannianEDistOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n))
-              ((seedTrace n).point ((Kh n).activeStage (σ n)) ((Kh n).activeStage_mono (has n))
-                ((Kh n).activeStage_mono (hsT n))) (y n) +
-            ENNReal.ofReal (L n / Real.sqrt (R n)) :=
-  ObservedHistory.hdistW_of_firstExit_P6DW Kh Tn aSeed σ haT hsT has pT seedTrace y R L hR r hL
-    hsmall hclock hRr hwin ha₀ hpin (hσev_of_selection_P6AN3 hjt htj Kh hKh σ hσ) hscalW
-
 end SigmaSlab
 
 section Composite
 
-/-- **`hscalW_eventSlab_to_hdistW_P6AN3`（G2 组合，PROVISIONAL：binder = `TopAnchorInputs_P6AN2 β`
-（event 构形，`β > 0`）+ `hbcadC`；其余为 P6CD 层 supplies 与 P6DW 的 K0 / HI 数据）**：
-`ObservedHistory.hscalW_eventSlab_of_topInputs_P6AN2`（G4，ShortSLT 已由 KSW2 付）的输出 = `hscalW` 槽
-**逐字**，`hσev` 由 `hσev_of_selection_P6AN3`（`hjt / htj / hσ`）付，二者直接喂
-`ObservedHistory.hdistW_of_firstExit_P6DW`；`hR` 由 `hqcan / hqR / hRn` 推出。结论 = `hdistW` 槽逐字。
-非循环：`hdistW` 只出现在结论，前提中无 `hdistW / HU / hgapJ / hclosG`。 -/
 theorem hscalW_eventSlab_to_hdistW_P6AN3 :
       ∀ {Ctime : ℝ≥0} {phi : ℝ → ℝ},
       {ε : ℝ} → (hε : 0 < ε) → (hεX : ε ≤ crossingWindowNeckAccuracy.{u}) →
@@ -728,7 +592,7 @@ theorem hscalW_eventSlab_to_hdistW_P6AN3 :
           ((Kh n).activeStage (Tn n)) ((Kh n).activeStage_mono (haT n)) (pT n))
       (L : ℕ → ℝ) (r : ℕ → ℝ),
       Tendsto L atTop atTop →
-      (∀ n, GC.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) (r n)) →
+      (∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) (r n)) →
       (∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - r n ^ 2) →
       Tendsto (fun n => R n * r n ^ 2) atTop atTop →
       (∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, (aSeed n : ℝ) ≤ σ n - T / R n) →
@@ -768,12 +632,6 @@ theorem hscalW_eventSlab_to_hdistW_P6AN3 :
       hyG hRn hr₀ hw hseed hκ ρnc hradii hkappa hqs hwitC hbcadC Tn aSeed haT hsT has pT seedTrace
       L)
 
-/-- **`hscalW_finalSlab_to_hdistW_P6AN3`（G2 final 孪生，PROVISIONAL：binder = `TopAnchorInputs_P6AN2 β`
-（final 构形，`β > 0`）+ `hbcadC`；其余为 FINCOND 层 supplies 与 K0 / HI 数据）**：
-`ObservedHistory.hscalW_final_finalSlab_of_topInputs_P6AN2` 的输出 = `hscalW_final_P6M6`，
-`hσfin ∧ hσlt` 由 `hσfin_of_selection_P6AN3`（`htl / htK / hσ`）付，直接喂
-`ObservedHistory.hdistW_of_firstExit_final_P6DW2`。
-结论 = `hdistW` 槽逐字（final 支）。 -/
 theorem hscalW_finalSlab_to_hdistW_P6AN3 :
       ∀ {Ctime : ℝ≥0} {phi : ℝ → ℝ},
       {ε : ℝ} → (hε : 0 < ε) → (hεX : ε ≤ crossingWindowNeckAccuracy.{u}) →
@@ -912,7 +770,7 @@ theorem hscalW_finalSlab_to_hdistW_P6AN3 :
           ((Kh n).activeStage (Tn n)) ((Kh n).activeStage_mono (haT n)) (pT n))
       (L : ℕ → ℝ) (r : ℕ → ℝ),
       Tendsto L atTop atTop →
-      (∀ n, GC.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) (r n)) →
+      (∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) (r n)) →
       (∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - r n ^ 2) →
       Tendsto (fun n => R n * r n ^ 2) atTop atTop →
       (∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, (aSeed n : ℝ) ≤ σ n - T / R n) →
@@ -953,10 +811,6 @@ theorem hscalW_finalSlab_to_hdistW_P6AN3 :
       σ y R hσ hyG hRn hr₀ hw hseed hκ ρnc hradii hkappa hqs hwitC hbcadC Tn aSeed haT hsT has pT
       seedTrace L)
 
-/-- **`hdistW_eventSlab_of_pickedBall_P6AN3`（G1 ∘ G2 全链，PROVISIONAL：binder = picked-ball `hpb`
-（梯度 + κ 半；witness 半可由 hgood 付）+ `hbcadC`；导数 `hslab / hderG` 是旧全域背景，J10GEN 迁移义务）**：
-`hscalW_eventSlab_to_hdistW_P6AN3` 的 `TopAnchorInputs` 由 `topAnchorInputs_of_pickedBall_P6AN3` 供（同一组
-P6CD supplies；pinching 用 `hpinch.1`）。结论 = `hdistW` 槽逐字（event 支）。 -/
 theorem hdistW_eventSlab_of_pickedBall_P6AN3 :
       ∀ {Ctime : ℝ≥0} {phi : ℝ → ℝ},
       {ε : ℝ} → (hε : 0 < ε) → (hεX : ε ≤ crossingWindowNeckAccuracy.{u}) →
@@ -1086,7 +940,7 @@ theorem hdistW_eventSlab_of_pickedBall_P6AN3 :
           ((Kh n).activeStage (Tn n)) ((Kh n).activeStage_mono (haT n)) (pT n))
       (L : ℕ → ℝ) (r : ℕ → ℝ),
       Tendsto L atTop atTop →
-      (∀ n, GC.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) (r n)) →
+      (∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) (r n)) →
       (∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - r n ^ 2) →
       Tendsto (fun n => R n * r n ^ 2) atTop atTop →
       (∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, (aSeed n : ℝ) ≤ σ n - T / R n) →
@@ -1130,4 +984,4 @@ theorem hdistW_eventSlab_of_pickedBall_P6AN3 :
 
 end Composite
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -1,24 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ParabolicSeedVolume
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryParabolicSeedRicci
-
-/-!
-# S-CH11-FIX9 port of astra `ParabolicSeedRecenter`（`PortC11P`）
-
-来源：donor `ParabolicSeedRecenter.lean`（Jui-Hui `chapter11-astra` @ `a73e4bdbfd`）。
-donor 文本在本树 elaboration 失败。本 port 只有 elaboration 层面修补（no statement / definition /
-proof idea altered；不加 `set_option`）：
-* `open private ObservedHistory.exists_past_seed_core_traces_of_metric_distortion from` 指向
-  `HistoryParabolicSeedRicci` 原路径，而原路径已是 FIX5 的 port + shim（private 声明在
-  `HistoryParabolicSeedRicciPortC11P`）→ 改指 `…PortC11P`；
-* `hdistortion` 的 calc 链 `≤ , < , ≤` 的结论是 `<`，而 `have` 要 `≤`（本树 calc 不自动弱化）→
-  先 `refine le_of_lt ?_`；
-* 调用处 `exists_past_seed_core_traces_of_metric_distortion …`：`open private` 之后只能用
-  `ObservedHistory.` 全名（`open …Topology` 下 `ObservedHistory.xxx` 可解析，裸名不行，报 unknown
-  identifier 后连带 `obtain` 的 rcases 报 `?m is not an inductive datatype`）→ 写全名；
-* 陈述里未被引用的 binder `hA`（`1 < A` 只在陈述里出现，证明里不用）→ `_hA`（unusedVariables）。
-
-原路径 `ParabolicSeedRecenter` 是只 import 本文件的 re-export shim。
--/
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ParabolicSeedVolumePortC11P
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryParabolicSeedRicciPortC11P
 
 set_option autoImplicit false
 noncomputable section
@@ -26,17 +7,15 @@ noncomputable section
 open Set DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal
 
 open private ObservedHistory.exists_past_seed_core_traces_of_metric_distortion from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryParabolicSeedRicciPortC11P
 
-namespace GC.LongTime
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-/-- The original strong seed supplies a smaller strong seed around its same
-selected trace point at every time in the closed later half of its depth. -/
 theorem hasSmallParabolicCurvature.earlier_seed_on_half_depth
     {H : ObservedHistory.{u}} {T aSeed : Icc (0 : ℝ) H.horizon}
     (haT : aSeed ≤ T) (p : (H.stageAt T).Carrier) (r A : ℝ)
@@ -159,4 +138,4 @@ theorem hasSmallParabolicCurvature.earlier_seed_on_half_depth
   · dsimp only [R]
     nlinarith [sq_nonneg r]
 
-end GC.LongTime
+end DifferentialGeometry.RicciFlow.LongTime

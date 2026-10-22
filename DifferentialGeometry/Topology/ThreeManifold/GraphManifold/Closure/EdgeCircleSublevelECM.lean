@@ -2,41 +2,19 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0E
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyInteriorSublevel
 import DifferentialGeometry.Topology.Manifold.OpenSubtype
 
-/-!
-# E4 binder, part 1: the sublevel manifold over an open compact part of the edge base
-
-Draft 74, package E4 (`EdgeComponentModels.circleTriv`). For `P : EdgeBundle W` and an open compact
-set `B` of the base, the part of the edge piece over `B`,
-`N = {x ∈ source | proj x ∈ B ∧ height x ≤ level}`, is a compact `𝓡∂ 3` manifold:
-
-* `exists_regular_extension_agree_ECM`: the cutoff extension of the tree's
-  `exists_regular_extension_of_interior_sublevel`, with the extra clause that the global function
-  agrees with the defining function near the sublevel (needed to compare differentials);
-* `EdgeBundle.heightExt_ECM`, `overOpen_ECM`, the regularity of the level `{height = level}`
-  (from `rank_two`) and the compactness of `N` (from `proper`);
-* `EdgeBundle.sublevelFn_ECM` (the chosen extension), `EdgeBundle.Total_ECM` (its sublevel with the
-  tree's slice structure `carrierSublevelChartedSpace`) with the named instances, the smooth
-  inclusion `val`, its bijective differential, the universal property for maps into `Total_ECM`,
-  and the description of the boundary.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-/-- **The cutoff extension with local agreement.** As
-`exists_regular_extension_of_interior_sublevel` (`AssemblyInteriorSublevel.lean`), with the
-additional conclusion that the global function agrees with `f` on a neighbourhood of every point
-of the sublevel. -/
 theorem exists_regular_extension_agree_ECM (W : CompactCarrier.{u})
     (U : TopologicalSpace.Opens W.Carrier) (hU : (U : Set W.Carrier) ⊆ W.interior)
     (f : W.Carrier → ℝ) (c : ℝ) (hf : ContMDiffOn W.model 𝓘(ℝ, ℝ) ∞ f U)
@@ -107,7 +85,6 @@ namespace EdgeBundle
 variable {W : CompactCarrier.{u}} (P : EdgeBundle W)
 
 open Classical in
-/-- The height on `W` (zero off the source). -/
 def heightExt_ECM : W.Carrier → ℝ := fun x =>
   if hx : x ∈ P.source then P.height ⟨x, hx⟩ else 0
 
@@ -118,7 +95,6 @@ theorem heightExt_comp_val_ECM :
     P.heightExt_ECM ∘ (Subtype.val : P.source → W.Carrier) = P.height :=
   funext P.heightExt_apply_ECM
 
-/-- The open set of `W` over an open set `B` of the base. -/
 def overOpen_ECM (B : Set P.Base) (hB : IsOpen B) : TopologicalSpace.Opens W.Carrier :=
   ⟨Subtype.val '' (P.proj ⁻¹' B),
     P.source.isOpenEmbedding'.isOpenMap _ (hB.preimage P.proj.continuous)⟩
@@ -152,7 +128,6 @@ theorem mfderiv_heightExt_ECM (y : P.source) :
   rw [show (fun z : P.source => P.heightExt_ECM z) = P.height from P.heightExt_comp_val_ECM] at h
   exact h.symm
 
-/-- The level `{height = level}` is regular (from `rank_two`). -/
 theorem heightExt_regular_ECM {x : W.Carrier} (hx : x ∈ P.source)
     (h0 : P.heightExt_ECM x = P.level) :
     mfderiv W.model 𝓘(ℝ, ℝ) P.heightExt_ECM x ≠ 0 := by
@@ -170,7 +145,6 @@ theorem heightExt_regular_ECM {x : W.Carrier} (hx : x ∈ P.source)
   have h4 : (1 : ℝ) = 0 := h1.symm.trans h3
   exact one_ne_zero h4
 
-/-- The part of the edge piece over a compact open set of the base is compact. -/
 theorem isCompact_sublevel_ECM {B : Set P.Base} (hB : IsOpen B) (hBk : IsCompact B) :
     IsCompact {x | x ∈ P.overOpen_ECM B hB ∧ P.heightExt_ECM x ≤ P.level} := by
   have h := P.proper B hBk
@@ -199,8 +173,6 @@ theorem exists_sublevelExt_ECM {B : Set P.Base} (hB : IsOpen B) (hBk : IsCompact
     (isCompact_sublevel_ECM hB hBk)
 
 variable (P) in
-/-- A global smooth function on `W`, regular on its level `level`, whose sublevel is the part of the
-edge piece over `B` (the cutoff extension of the height). -/
 def sublevelFn_ECM {B : Set P.Base} (hB : IsOpen B) (hBk : IsCompact B) : W.Carrier → ℝ :=
   Classical.choose (P.exists_sublevelExt_ECM hB hBk)
 
@@ -238,8 +210,6 @@ theorem sublevelFn_eventuallyEq_ECM {x : W.Carrier} (hx : x ∈ P.overOpen_ECM B
 end Spec
 
 variable (P) in
-/-- **The total space over `B`**: the sublevel of the extended height with the tree's slice
-structure (`carrierSublevelChartedSpace`). -/
 abbrev Total_ECM {B : Set P.Base} (hB : IsOpen B) (hBk : IsCompact B) : Type u :=
   {x : W.Carrier // P.sublevelFn_ECM hB hBk x ≤ P.level}
 
@@ -269,8 +239,6 @@ theorem mfderiv_total_val_bijective_ECM (x : P.Total_ECM hB hBk) :
   carrierSublevel_mfderiv_val_bijective W (P.sublevelFn_ECM hB hBk) P.level
     P.contMDiff_sublevelFn_ECM P.sublevelFn_regular_ECM P.sublevelFn_interior_ECM x
 
-/-- The universal property of the total space: a map into it is smooth iff its composite with the
-inclusion is. -/
 theorem contMDiff_total_iff_ECM {F' G' X : Type*} [NormedAddCommGroup F'] [NormedSpace ℝ F']
     [TopologicalSpace G'] {J : ModelWithCorners ℝ F' G'} [TopologicalSpace X] [ChartedSpace G' X]
     {g : X → P.Total_ECM hB hBk} :
@@ -288,7 +256,6 @@ theorem total_heightExt_le_ECM (x : P.Total_ECM hB hBk) : P.heightExt_ECM x.1 �
 theorem total_mem_source_ECM (x : P.Total_ECM hB hBk) : x.1 ∈ P.source :=
   (mem_overOpen_ECM.mp (P.total_mem_overOpen_ECM x)).1
 
-/-- The model boundary of the total space is the rim `{height = level}`. -/
 theorem total_isBoundaryPoint_iff_ECM {x : P.Total_ECM hB hBk} :
     (𝓡∂ 3).IsBoundaryPoint x ↔ P.heightExt_ECM x.1 = P.level := by
   rw [carrierSublevel_isBoundaryPoint_iff (hf := P.contMDiff_sublevelFn_ECM)
@@ -307,4 +274,4 @@ end EdgeBundle
 
 end FC39P0
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

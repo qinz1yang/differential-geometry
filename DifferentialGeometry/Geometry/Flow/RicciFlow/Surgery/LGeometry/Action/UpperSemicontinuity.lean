@@ -10,7 +10,7 @@ open Bundle Filter MeasureTheory Set
 open scoped Manifold ContDiff Topology Interval
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -620,11 +620,11 @@ theorem exists_absolutelyContinuousOnInterval_of_lRegularizedSpeedSq_le
   have hl0 : 0 ≤ lam * ‖deriv u s‖ ^ 2 := mul_nonneg hlam.le (sq_nonneg _)
   constructor <;> nlinarith [sq_nonneg s]
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman
 
 universe u
 
@@ -818,4 +818,4 @@ theorem upperSemicontinuous_regularizedCost {first last : Fin (H.eventCount + 1)
   rw [hsum', ← WithTop.coe_add]
   exact lt_of_lt_of_le (WithTop.coe_lt_coe.2 (show _ < z' by linarith)) hz2.le
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

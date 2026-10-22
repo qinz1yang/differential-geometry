@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Coordinates.Fields.Scalar
 
-
 noncomputable section
 
 open Set

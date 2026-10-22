@@ -1,19 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SliceBCBDNotKEvP6SB
 
-/-!
-# guarded SLT 核透传：hder / hgrad / hnc 三槽也带 c⋆ guard（O-CH11-BCBD-A2 G4，后缀 `_A2B`）
-
-lead 裁定 (c)：G9″ 链的 SLT 核早已是 KSWEXIT `shortSLT_guarded_C11KX`（PROVED，无 binder，窗口 θ 由调用者给），
-但 WBADAPT 包装 `hWBlocStar_of_shortSLT_guarded_P6WA2` 只在 hslabs 槽保留 KX guard，
-hder / hgrad / hnc 三槽把 guard 丢了（证明里 `_`），迫使上游用整窗 `[t − θ/R, t]` 的 `hdistW` 去付。
-本文件三层孪生（陈述由生成器从源文本逐处断言替换，证明逐字，只多传 guard）：
-* `hWBlocStarG_of_shortSLT_guarded_A2B`（PROVED，无 binder）：WA2 :45 孪生，三槽加 guard
-  `(t − v)·max(q, R(t, x)) ≤ 1/(2·max(Ctime, 1))`（hnc 在测试时刻 `T`）；
-* `eventually_scalar_bound_at_distance_window_local_starG_ev_A2B`（PROVED）：P6SB :36 孪生；
-* `hanchor0_lateW_local_starG_theta_ev_A2B`（PROVED ⇐ 槽前提）：P6SB :148 孪生。
-guard 后的三槽只在逐点自身尺度短窗 `[t − c⋆/max(q, R(t, x)), t]` 上求值。生成器 `gen/gen4.py`。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -21,16 +7,15 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- **`hWBlocStar` guarded 孪生（`_A2B`，PROVED，无 binder）**：hder / hgrad / hnc 三槽也带 c⋆ guard。 -/
 theorem hWBlocStarG_of_shortSLT_guarded_A2B :
     ∀ (ε : ℝ), ε ≤ coneAccuracy → ∀ (κ C1 C2 : ℝ), 0 < κ → ∀ (Ctime Cgrad : ℝ≥0)
       (phi : ℝ → ℝ), Perelman.AdmissiblePinchingFunction phi → ∀ (A : ℝ), 0 < A →
@@ -133,7 +118,6 @@ theorem hWBlocStarG_of_shortSLT_guarded_A2B :
     rw [coe_max_one_P6WA2] at hc
     exact hnc T hT hTs hTt hTw z hz hc _ hyy b hb hbρ hball
 
-/-- **SLT 窗口核 guarded 孪生（`_A2B`，PROVED）**：P6SB :36 逐字，三槽带 guard。 -/
 theorem RetainedCoreHistory.eventually_scalar_bound_at_distance_window_local_starG_ev_A2B
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {Cq θ₀ : ℝ} (hθ₀ : 0 < θ₀)
@@ -248,7 +232,6 @@ theorem RetainedCoreHistory.eventually_scalar_bound_at_distance_window_local_sta
   exact mul_le_mul_of_nonneg_right (hθ n)
     (inv_nonneg.mpr ((records n j hT).static b).neck.scale_pos.le)
 
-/-- **anchor 核 guarded 孪生（`_A2B`，PROVED ⇐ 槽前提）**：P6SB :148 逐字，三槽带 guard。 -/
 theorem RetainedCoreHistory.hanchor0_lateW_local_starG_theta_ev_A2B
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {θ₀ : ℝ} (hθ₀ : 0 < θ₀)
@@ -372,4 +355,4 @@ theorem RetainedCoreHistory.hanchor0_lateW_local_starG_theta_ev_A2B
   refine (hn z hz).trans (mul_le_mul_of_nonneg_right (le_max_left _ _) ?_)
   exact (hRpos n).le
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

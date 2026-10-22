@@ -1,7 +1,5 @@
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskCovariantCoordinates
 
-
-
 noncomputable section
 
 open Set Function Bundle Manifold DifferentialGeometry Filter
@@ -15,10 +13,6 @@ open DifferentialGeometry.Geometry.Connection
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
-
-
-
-
 
 theorem covDerivAlong_diskMapPartial
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {U : ℂ → M} {s : Set ℂ}
@@ -73,9 +67,6 @@ theorem covDerivAlong_diskMapPartial
       fderiv ℝ F (c t) (deriv c t) := hcurve.deriv
   erw [hchart]
   exact add_right_comm _ _ _
-
-
-
 
 theorem covDerivAlong_diskMapVelocity
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {U : ℂ → M} {s : Set ℂ}

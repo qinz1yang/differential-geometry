@@ -4,24 +4,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimSubArcsOBD
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimPiecesConsumerRel3OBDd
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.SlimEndDataOfExitsOBDd
 
-/-!
-# `SlimCutPieces74` with the global free-end form, the end-level classification and `hend`
-(lane S-BD2d2, suffix `_OBDd`), group G10g
-
-Lane O-BD1 (by S-BD2d2), hlift, `SlimCutPieces74`. The final form of G10 for the consumers of the
-junction facts (S-BD2e): over the sub-arcs `γ'` of `exists_slimD3SubArcs_OBDd` a slim exit `Xe`
-(`slimCutPieces_of_exit74 Xe : SlimCutPieces74 P.stageGeometry P.cut`) whose ends satisfy
-
-* (E1) every end `e` lies over a sub-arc `γ' i`, `endSet e = X₃ ∩ f₃⁻¹{γ' i (iccEnd e.1.2)}`, and
-  `endKind e = none ↔ γ' i (iccEnd e.1.2) ∉ f₃(∂M₁ ∩ X₃)`;
-* (E2g) every new end has the GLOBAL defining function `endFn en y = a (f₃ y)`, `a` smooth on the
-  whole ambient base space;
-* (E3) every `(i, b)` carries an end; (E4) a free `(i, b)` carries a NEW end;
-* (hend) every `x ∈ slimSet ∩ ∂M₁` lies in the end set of a SHARED end (`endKind e = some F'`).
-
-`BoundaryGaf02ChainE.exists_slimCutPieces_glob_OBDd`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -29,10 +11,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Analysis DifferentialGeometry.Topology GC.GraphManifold
-  GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -62,7 +44,6 @@ namespace BoundaryGaf02ChainE
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
 include C in
-/-- **The slim exit over given sub-arcs `γ'`, `rel3` data in the exit's own vocabulary.** -/
 theorem slimExit_glob_of_arcs_OBDd (dec : BoundaryActualDecompositionV2b C.toChain)
     (zc : BoundaryZeroCuspExit74b C.toChain dec) (P : BoundaryStageGeometry74b zc) {N : ℕ}
       (γ' : Fin N → SmoothEmbeddedBaseArc_EFE (dec.bases.base 2))
@@ -107,7 +88,6 @@ theorem slimExit_glob_of_arcs_OBDd (dec : BoundaryActualDecompositionV2b C.toCha
             ContDiff ℝ ∞ a ∧ ∀ y, x.endFn b hI y = a (C.toChain.stageMap 2 y))) harc
 
 include C in
-/-- **The slim exit over given sub-arcs, with the produced slim submersion and face lemma.** -/
 theorem slimExit_glob_rel3_of_arcs_OBDd (dec : BoundaryActualDecompositionV2b C.toChain)
     (zc : BoundaryZeroCuspExit74b C.toChain dec) (P : BoundaryStageGeometry74b zc)
     (hεr : εr < 1 / 2) {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
@@ -134,7 +114,6 @@ theorem slimExit_glob_rel3_of_arcs_OBDd (dec : BoundaryActualDecompositionV2b C.
     (fun y hy hs => C.exists_neighbourFace_of_face_OBDd dec zc hεr hrd hrd4 hrdc hprem hθ hy hs)
 
 include C in
-/-- **The end-level facts (E1), (E2g), (E3) of the slim pieces of `Xe`.** -/
 theorem slimEnds_glob_of_exit_OBDd (dec : BoundaryActualDecompositionV2b C.toChain)
     (zc : BoundaryZeroCuspExit74b C.toChain dec) (P : BoundaryStageGeometry74b zc) {N : ℕ}
       (γ' : Fin N → SmoothEmbeddedBaseArc_EFE (dec.bases.base 2))
@@ -187,8 +166,6 @@ theorem slimEnds_glob_of_exit_OBDd (dec : BoundaryActualDecompositionV2b C.toCha
       (hb b).2.1⟩
 
 include C in
-/-- **`hend`: every point of `slimSet ∩ ∂M₁` lies in the end set of a SHARED end** (a face point of
-`D₃` is an end value of a sub-arc, `faceValue_isEnd_OBDd`, and its end is shared). -/
 theorem hend_of_slimEnds_OBDd (dec : BoundaryActualDecompositionV2b C.toChain)
     (zc : BoundaryZeroCuspExit74b C.toChain dec) (P : BoundaryStageGeometry74b zc)
       (hεr : εr < 1 / 2) {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
@@ -225,8 +202,6 @@ theorem hend_of_slimEnds_OBDd (dec : BoundaryActualDecompositionV2b C.toChain)
   exact ⟨e, F', hF', hs ▸ ⟨hxX, hib.symm⟩⟩
 
 include C in
-/-- **`SlimCutPieces74` of the boundary cut: end-level classification, global free-end form,
-converse for new ends, and `hend`** (the form consumed by the junction facts). -/
 theorem exists_slimCutPieces_glob_OBDd (dec : BoundaryActualDecompositionV2b C.toChain)
     (zc : BoundaryZeroCuspExit74b C.toChain dec) (P : BoundaryStageGeometry74b zc)
     (hεr : εr < 1 / 2) {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)

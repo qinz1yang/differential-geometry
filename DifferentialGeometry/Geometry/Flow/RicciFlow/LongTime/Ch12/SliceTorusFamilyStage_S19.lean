@@ -5,16 +5,15 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.BufferedCores
 set_option autoImplicit false
 noncomputable section
 open Set Function Manifold TopologicalSpace DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.Topology.Manifold DifferentialGeometry.Geometry.Hyperbolic GC.LongTime.CuspP1 GC.Endpoint
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology GC.LongTime
+  DifferentialGeometry.Topology.Manifold DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.Topology.ThreeManifold
+  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff
 universe u
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g} {K : ℕ}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
   {cores : PersistentHyperbolicCores F K} {t : ℝ}
 
-/-- All level-`S` cusp tori of all cores, as a flat index type. -/
 abbrev SliceIdx_S19 (D : TruncatedCutData_IF4 cores t) : Type :=
   Σ i : Fin cores.count, Fin (D.base i).count
 
@@ -37,7 +36,6 @@ theorem domain_nonempty_S19 (i : Fin cores.count) (q : Fin (D.base i).count) :
   let ⟨y, hy⟩ := collar_target_nonempty_S19 D i q
   ⟨⟨y, D.collar_target_subset_domain i q hy⟩⟩
 
-/-- The pushforward chart `cores.map i t` as a partial diffeomorphism with source the domain. -/
 def mapChart_S19 (i : Fin cores.count) (q : Fin (D.base i).count) :
     PartialDiffeomorph (𝓡 3) (𝓡 3) (cores.model i).Carrier (postStage F.observation t).Carrier ∞ :=
   haveI := domain_nonempty_S19 (t := t) D i q
@@ -51,7 +49,6 @@ theorem mapChart_spec_S19 (i : Fin cores.count) (q : Fin (D.base i).count) :
   Classical.choose_spec (exists_openEmbChart_S19 (cores.domain i t) (domain_nonempty_S19 D i q)
     (cores.map i t ht) (cores.embedding i t ht))
 
-/-- The signed collar of the `q`-th level torus of core `i`, pushed into the stage at time `t`. -/
 def stageCollar_S19 (x : SliceIdx_S19 D) :
     PartialDiffeomorph signedCollarModel (𝓡 3) (Torus × ℝ) (postStage F.observation t).Carrier ∞ :=
   (D.collar x.1 x.2).trans (mapChart_S19 D ht x.1 x.2)
@@ -108,9 +105,6 @@ theorem stageCollar_disjoint_S19 {x y : SliceIdx_S19 D} (hxy : x ≠ y) :
       ⟨a, D.collar_target_subset_domain i q ha, rfl⟩
       ⟨b, D.collar_target_subset_domain j r hb, hab⟩
 
-/-- **The torus family of the slice (stage level).** All level-`S` cusp tori of all cores, pushed
-to the stage by `cores.map · t`, as one disjoint family of signed collars; index `Σ i, Fin (base i).count`
-up to the enumeration `Fintype.equivFin`. -/
 def stageFamily_S19 : CollaredTorusFamily_C2a (postStage F.observation t).Carrier where
   count := Fintype.card (SliceIdx_S19 D)
   collar := fun k => stageCollar_S19 D ht ((Fintype.equivFin (SliceIdx_S19 D)).symm k)
@@ -121,24 +115,20 @@ def stageFamily_S19 : CollaredTorusFamily_C2a (postStage F.observation t).Carrie
 theorem zero_mem_source_S19 (p : Torus) : (p, (0 : ℝ)) ∈ signedCollarSource := by
   simp [signedCollarSource]
 
-/-- The seam torus is the image under `cores.map` of the boundary torus of the truncation
-`D.truncation` (the `LateCutFamily.truncation` of this slice). -/
 theorem stageCollar_zero_S19 (x : SliceIdx_S19 D) (p : Torus) :
     stageCollar_S19 D ht x (p, 0) =
       cores.map x.1 t ht ((D.truncation x.1).cuspMap x.2 (p, halfZero)) := by
   rw [stageCollar_apply_S19 D ht x _ (zero_mem_source_S19 p)]
   exact congrArg _ (levelSignedCollar_zero_C2a (D.base x.1) D.two_le x.2 p)
 
-/-- Signed convention (R1 7.3), positive side: `s ≥ 0` lies in the cusp beyond the truncation. -/
 theorem stageCollar_pos_S19 (x : SliceIdx_S19 D) (p : Torus) (s : ℝ) (hs0 : 0 ≤ s) (hs1 : s < 1) :
     stageCollar_S19 D ht x (p, s) =
-      cores.map x.1 t ht ((D.truncation x.1).cuspMap x.2 (p, halfPoint s hs0)) := by
+      cores.map x.1 t ht ((D.truncation x.1).cuspMap x.2 (p, halfSpacePoint s hs0)) := by
   have hsrc : (p, s) ∈ signedCollarSource := by
     simp only [signedCollarSource, mem_setOf_eq]; exact ⟨by linarith, hs1⟩
   rw [stageCollar_apply_S19 D ht x _ hsrc]
   exact congrArg _ (levelSignedCollar_pos_C2a (D.base x.1) D.two_le x.2 p s hs0)
 
-/-- Signed convention, negative side: `s ≤ 0` lies in the core of the truncation. -/
 theorem stageCollar_neg_mem_core_S19 (x : SliceIdx_S19 D) (p : Torus) (s : ℝ) (hs0 : s ≤ 0)
     (hs1 : -1 < s) :
     stageCollar_S19 D ht x (p, s) ∈
@@ -153,9 +143,6 @@ theorem stageCollar_neg_mem_core_S19 (x : SliceIdx_S19 D) (p : Torus) (s : ℝ) 
     rw [lift_height_CPA2 (by linarith [D.two_le])]; linarith
   · exact (levelSignedCollar_apply_C2a (D.base x.1) D.level x.2 (p, s)).symm
 
-/-- Truncation data from a buffered core: the level-`S` collars (heights `≤ S + 200`) of the base
-truncations lie in the buffer ball `B(x, 2/accuracy)` (R1 1.2: `C(S_n) ∪ collar ⋐ B(x, n)` is more
-than enough), hence in the domain by `buffer_domain`. -/
 def TruncatedCutData_IF4.ofBuffered_S19 (B : BufferedPersistentCores F K) {t : ℝ}
     (ht : B.start ≤ t) (base : ∀ i : Fin B.count, HyperbolicTruncation (B.model i)) (level : ℝ)
     (two_le : 2 ≤ level)
@@ -168,4 +155,4 @@ def TruncatedCutData_IF4.ofBuffered_S19 (B : BufferedPersistentCores F K) {t : �
   two_le := two_le
   deep_domain := fun i q p hp => B.buffer_domain i t ht (hball i q p hp)
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

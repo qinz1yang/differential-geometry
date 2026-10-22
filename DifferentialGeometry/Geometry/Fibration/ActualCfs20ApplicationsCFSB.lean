@@ -1,20 +1,12 @@
 import DifferentialGeometry.Geometry.Fibration.ActualCfs20RowCFSB
 
-/-!
-# Consumer of CFS20: the first stage (`E = H₀ = 0`)
-
-* `cfs20_first_stage_CFSB`: at the first stage the input is `F = 𝓔⁰` itself (no preceding error),
-  so CFS20's budget gives value error `≤ (3c/16)ρ` and derivative error `≤ (3c/8)|w|_g` for
-  `Ψ ∘ 𝓔⁰`, both below `c`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -34,7 +26,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
 
-/-- CFS20 at the first stage: `f = 𝓔⁰`, `E = H₀ = 0`. -/
 theorem cfs20_first_stage_CFSB
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)

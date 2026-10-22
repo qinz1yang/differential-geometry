@@ -1,20 +1,6 @@
 import DifferentialGeometry.Geometry.Hyperbolic.Truncation.DepthTowerHGD
 import DifferentialGeometry.Geometry.Hyperbolic.Truncation.NonemptyHG03
 
-/-!
-# HG03 派生项 G1b：无条件 depth tower（S-HG-DERIV G1，后缀 `_HGD`）
-
-把 `DepthTowerHGD.exists_depth_tower_of_thick_thin_HGD`（thick–thin 分解 `D` 显式）与 O-HG-HG03
-的 G1–G4 同样的消前提链接起来：
-
-* `exists_depth_tower_of_hypotheses_HGD`：`D` 由 Margulis 常数与 `exists_finite_cusp_truncation`
-  产生（对应 `truncation_of_hypotheses_HG03`）；
-* `exists_depth_tower_of_peripheral_HGD`：normalized universal cover 给出全部 uniformization 数据
-  （与 `exists_truncation_of_peripheral_HG03` 同一段构造；那里结论只是 `Nonempty`，拿不到 `D`，
-  所以这里重述一遍）；
-* `exists_depth_tower_HGD`：周边格条件 (P) 由 G3a/G3b 消去。**无任何显式前提**。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -28,7 +14,7 @@ open ProjectiveOrthogonalGroup (PO)
 open DifferentialGeometry.Hyperbolic (HUpper)
 open CuspCrossSections (endStabilizer)
 open Horospherical (Horizontal)
-open GC.Endpoint
+open DifferentialGeometry.Topology.ThreeManifold
 open Riemannian.Topology (UniversalCover SemilocallySimplyConnectedSpace
   manifold_semilocallySimplyConnectedSpace)
 
@@ -42,7 +28,6 @@ private local instance {m : ℕ} (Δ : Subgroup (PO (m + 1) 1)) : MulAction Δ (
 local notation "Q[" G "]" => MulAction.orbitRel.Quotient G (HUpper 3)
 local notation "π[" G "]" => Quotient.mk (MulAction.orbitRel G (HUpper 3))
 
-/-- depth tower（thick–thin 分解由 Margulis 产生，周边格条件对所有 parabolic 不动点陈述）。 -/
 theorem exists_depth_tower_of_hypotheses_HGD (H : FiniteVolumeHyperbolicModel.{u})
     (Γ : Subgroup (PO 3 1)) [DiscreteTopology Γ] [IsCancelSMul Γ (HUpper 3)]
     [HasFundamentalDomain Γ (PO 3 1)] (hcov : covolume Γ (PO 3 1) ≠ ⊤)
@@ -90,7 +75,6 @@ private theorem curvature_identity_HGD (H : FiniteVolumeHyperbolicModel.{u})
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-/-- depth tower producer，唯一显式前提 = 周边格条件 (P)（对所有 uniformization 量化）。 -/
 theorem exists_depth_tower_of_peripheral_HGD (H : FiniteVolumeHyperbolicModel.{u})
     (hper : ∀ (Γ : Subgroup (PO 3 1)) [DiscreteTopology Γ] [IsCancelSMul Γ (HUpper 3)]
       [HasFundamentalDomain Γ (PO 3 1)], covolume Γ (PO 3 1) ≠ ⊤ →
@@ -180,9 +164,6 @@ theorem exists_depth_tower_of_peripheral_HGD (H : FiniteVolumeHyperbolicModel.{u
   exact exists_depth_tower_of_hypotheses_HGD H σ.range hcov' e he hmetric
     (hper σ.range hcov' e he)
 
-
-/-- **无条件 depth tower**：对每个有限体积双曲 3-流形模型 `H`，存在参考截断 `Tr₀`，使得对每个
-`S ≥ 0` 有截断 `Tr` 的核心补 = `Tr₀` 各 cusp 在深度 `> S` 的尾部之并。 -/
 theorem exists_depth_tower_HGD (H : FiniteVolumeHyperbolicModel.{u}) :
     ∃ Tr₀ : HyperbolicTruncation H, ∀ S : ℝ, 0 ≤ S → ∃ Tr : HyperbolicTruncation H,
       (range Tr.inclusion)ᶜ =

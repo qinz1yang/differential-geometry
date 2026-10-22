@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.Ball
 import DifferentialGeometry.Geometry.Comparison.Volume.Ball.Basic
 import DifferentialGeometry.Geometry.Comparison.Convexity.Geodesic
 import DifferentialGeometry.Geometry.Comparison.InjectivityRadius.Basic
+
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
@@ -12,7 +13,7 @@ noncomputable section
 open Metric Set Bundle Manifold Filter MeasureTheory
 open scoped ENNReal Manifold _root_.Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
@@ -345,6 +346,6 @@ theorem riemannianBallOf_volume_small_radius_bounds
   intro r hr hrρ
   simpa only [hvolume, model_unitBall_volume_eq, mul_comm] using hbounds hr hrρ
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

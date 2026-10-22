@@ -3,35 +3,24 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6CeilingC11GT
 
 set_option autoImplicit false
 
-/-!
-# CX-SPINE P-TIME：标准两级常数处的 actual window consumer
-
-C_t* 的闭项体逐字取 max Γ.Ctime (C1P6 std Γ).toNNReal；它在选择 history/query 前固定。
-G7B 文件尚未进入此批次 SNAP root66，故这里用闭项体，不自行编译 peer 文件。
-Γf 用于真实 chain，Γ 用于 canonical/time ceiling；εsp 为双参数函数（本叶可取常值）。
-此局部窗口无需 FineOf，因此可直接在新版合同已有的 FineOf Γf Γ 环境内应用。
-不声称此 consumer 的输出已是 LargerBallScalarAt，亦不声称上游 selected closure 已付。
--/
-
 noncomputable section
 
 open Set DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open GC.GeneralFlow
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery
 open scoped Manifold ContDiff ENNReal NNReal
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- 新版两级合同的标准 ceiling 实例；双参数 εsp 在两级参数之前选择。 -/
 theorem exists_twoLevel_time_trace_window_CXSP
     (P : OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ εsp : ClosedBirthConstants → ClosedBirthConstants → ℝ,
       (∀ Γ Γf, 0 < εsp Γ Γf) ∧
       ∀ {pBase : CutoffParameters} {Γ Γf : ClosedBirthConstants}
-        (S : PreparedSpatialChain pBase Γf P g) (F : GC.Interface.RawSurgery P g)
+        (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
         (q : CutoffParameters), F.tower = S.tower →
         (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
           q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
@@ -75,4 +64,4 @@ theorem exists_twoLevel_time_trace_window_CXSP
   intro pBase Γ Γf S F q hTower hdiag hacc hrad hord hb
   exact hwindow S F q hTower hdiag hacc hrad hord hb
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

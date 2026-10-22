@@ -8,9 +8,9 @@ noncomputable section
 open Set MeasureTheory
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff ENNReal
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Extinction.Families
-open DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Extinction.Families
+open DifferentialGeometry.RicciFlow.Extinction.Width
 universe u
 
 private local instance {P : OrientedThreeStage.{u}} {a s : ℝ}
@@ -110,7 +110,7 @@ theorem RetainedCoreHistory.exists_poincare_controlled_extinction_of_history_vol
     intro K hK i t ht x
     let A' := A.ofStageZero (prefix_initial_stage (hprefix K hK))
       (prefix_initial_metric (hprefix K hK))
-    have hstage := DifferentialGeometry.PDE.RicciFlow.stageInitial_scalarLowerBound_of_history
+    have hstage := DifferentialGeometry.RicciFlow.stageInitial_scalarLowerBound_of_history
       (records K hK) hc (A'.stageZero_scalarLowerBound hscalar0)
     have hinit : ∀ y : (K.stage i.castSucc).Carrier,
         -3 / (2 * (K.time i.castSucc + c)) ≤
@@ -121,7 +121,7 @@ theorem RetainedCoreHistory.exists_poincare_controlled_extinction_of_history_vol
           (K.time i.castSucc)) y
       rw [K.event_initial i]
       exact hstage i.castSucc y
-    have hbound := DifferentialGeometry.PDE.RicciFlow.incomingSlab_scalarLowerBarrier_le
+    have hbound := DifferentialGeometry.RicciFlow.incomingSlab_scalarLowerBarrier_le
       (K.toHistory.time_nonneg i.castSucc) hc (K.coreEvent i).incoming hinit ht x
     have ht0 : 0 ≤ t := (K.toHistory.time_nonneg i.castSucc).trans ht.1
     have hd : 3 / (2 * (t + c)) ≤ 3 / (2 * c) :=
@@ -184,4 +184,4 @@ theorem RetainedCoreHistory.exists_poincare_controlled_extinction_of_volume_debi
     hprefix hhorizon hend hdebit hproduce (fun _ _ => parameters) records hbfr hctrl
     hc hscalar0 hthr
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

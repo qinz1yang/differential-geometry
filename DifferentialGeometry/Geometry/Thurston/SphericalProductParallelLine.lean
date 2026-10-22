@@ -8,19 +8,6 @@ import DifferentialGeometry.Bundle.SmoothSubbundle.Kernel
 import DifferentialGeometry.Geometry.Curvature.RicciRestriction
 import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalCross
 
-/-!
-# The line field of an `S² × ℝ` structure is parallel
-
-Chapter 7, packet P8b. On the model, the vertical field `verticalField = (0, ∂ₜ)` is parallel
-(`leviCivita_verticalField`) and spans the kernel of the Ricci endomorphism. A chart of a model
-atlas is a local isometry, so the Ricci kernel of a metric with a model atlas is the image of the
-vertical line (`ker_ricciSharp_eq_span_chartVertical`): it has rank one and is a smooth subbundle
-`ricciLine`. Parallel transport commutes with the charts
-(`mfderiv_covDerivAlong_partialDiffeomorph`), so the pushed vertical field is parallel along
-every curve (`chartVertical_parallel_along`) and the Ricci kernel is a parallel family
-(`isParallelSubmoduleFamily_ricciLine`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -29,10 +16,10 @@ open Bundle Filter Set
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open scoped Manifold ContDiff Topology
 
-namespace GC.Geometry.SphericalProduct
+namespace DifferentialGeometry.Geometry.SphericalProduct
 
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 local notation "CI" => SpatialNeckCylinderModel
@@ -262,7 +249,7 @@ variable {E H N : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N] [T2Space N]
   (g : SmoothRiemannianMetric I N)
-  (hA : GC.Geometry.ModelAtlas g sphericalProductModelMetric)
+  (hA : DifferentialGeometry.Geometry.ModelAtlas g sphericalProductModelMetric)
 
 include hA in
 theorem finrank_ker_ricciSharp_of_modelAtlas (x : N) :
@@ -445,4 +432,4 @@ end Parallel
 
 end Line
 
-end GC.Geometry.SphericalProduct
+end DifferentialGeometry.Geometry.SphericalProduct

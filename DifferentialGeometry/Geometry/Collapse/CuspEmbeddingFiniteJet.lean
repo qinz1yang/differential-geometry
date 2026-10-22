@@ -5,7 +5,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic GC.Endpoint Set
+open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold Set
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -16,9 +16,6 @@ variable {W : CompactCarrier.{u}}
   {g : SmoothRiemannianMetric W.model W.Carrier}
   {K : ℕ} {δ : ℝ} {X : Set W.Carrier}
 
-/-- At positive height, the finite jet of the given cusp embedding is realized
-by a separate smooth local diffeomorphism inside the original collar and its image.
-The point, derivative, and both charts remain those of the original embedding. -/
 theorem CuspEmbedding.exists_partialDiffeomorph_eq_finiteJet
     (e : CuspEmbedding W g K δ X) {p : CuspHalfSpace}
     (hp : p ∈ cuspDomain) (hpos : 0 < p.2.val 0) :
@@ -35,7 +32,7 @@ theorem CuspEmbedding.exists_partialDiffeomorph_eq_finiteJet
             (extChartAt W.model (e.toFun p) ∘ e.toFun ∘ (extChartAt halfCollarModel p).symm)
             (extChartAt halfCollarModel p p) := by
   have hpint : halfCollarModel.IsInteriorPoint p := by
-    change p ∈ (torusModel.prod (𝓡∂ 1)).interior (Torus × EuclideanHalfSpace 1)
+    change p ∈ (torusModel.prod (𝓡∂ 1)).interior (Topology.Torus × EuclideanHalfSpace 1)
     rw [ModelWithCorners.interior_prod]
     refine ⟨BoundarylessManifold.isInteriorPoint, ?_⟩
     change (𝓡∂ 1).IsInteriorPoint p.2

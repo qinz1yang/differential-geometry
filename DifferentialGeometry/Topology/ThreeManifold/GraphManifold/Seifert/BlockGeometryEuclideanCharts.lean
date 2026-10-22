@@ -1,15 +1,11 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockCharts
-/-!
-# Whole-manifold gluing of compatible smooth chart maps
-Actual local diffeomorphisms covering both manifolds determine a global diffeomorphism.
-The compatibility conditions concern the supplied local maps and their actual inverses.
--/
+
 set_option autoImplicit false
 noncomputable section
 open Set Filter Topology
 open scoped Manifold ContDiff
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -187,4 +183,4 @@ def gluePartialDiffeomorphsOnOpens (e : ι → PartialDiffeomorph I J M N ∞)
       ((htgt j y).mp hj)]
     exact hbackward i j y ((htgt i y).mp hi) ((htgt j y).mp hj)
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

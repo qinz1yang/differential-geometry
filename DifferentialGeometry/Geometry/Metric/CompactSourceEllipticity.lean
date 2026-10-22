@@ -1,11 +1,5 @@
 import DifferentialGeometry.Geometry.Metric.CompactSourceDerivative
 
-
-
-
-
-
-
 noncomputable section
 
 open Set Bundle Manifold DifferentialGeometry
@@ -18,7 +12,6 @@ variable {E V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
 set_option backward.isDefEq.respectTransparency false in
-
 
 theorem exists_compact_source_mfderiv_lower_bound
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {f : V → M} {U K : Set V}
@@ -65,8 +58,6 @@ theorem exists_compact_source_mfderiv_lower_bound
       rw [show mfderiv 𝓘(ℝ, V) 𝓘(ℝ, E) f x (‖v‖ • w) =
         ‖v‖ • mfderiv 𝓘(ℝ, V) 𝓘(ℝ, E) f x w from map_smul _ _ _,
         sqrt_metric_smul, abs_of_pos hvn]
-
-
 
 theorem exists_compact_source_metric_ellipticity
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {f : V → M} {U K : Set V}

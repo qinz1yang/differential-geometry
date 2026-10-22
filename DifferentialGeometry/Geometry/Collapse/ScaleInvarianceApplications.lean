@@ -1,21 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.ScaleInvariance
 
-/-!
-# Consumers of the derivative-norm bridge and of scale invariance
-
-* `curvatureDerivativesControlled_iff_curvDerivNorm`: the Collapse derivative-control predicate
-  restated in the compactness/Shi norm `curvDerivNorm` (bridge T1), so that Shi and compactness
-  output can feed it directly.
-* `compactCarrier_exists_bound_curvDerivNorm`: on an actual compact carrier, finitely many
-  compactness-side derivative norms are uniformly bounded (T1 with
-  `exists_bound_curvatureDerivativeNorm_of_compactSpace`).
-* `compactCarrier_normalized_curvatureScale`: on an actual compact carrier, any smooth metric `g`
-  rescales to `c g` with every curvature scale at least `1`, the static predicates
-  `volumeCollapsedAtCurvatureScale` and `curvatureDerivativesControlled` unchanged (T3), and the
-  derivative norms multiplied by `ρ ^ (k + 2)` (T2), where `ρ` is the curvature-scale floor
-  (A1 T3) and `c = ρ⁻²`.
--/
-
 set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
@@ -31,7 +15,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
-/-- The Collapse derivative-control predicate in the compactness-side norm `curvDerivNorm`. -/
 theorem curvatureDerivativesControlled_iff_curvDerivNorm {g : SmoothRiemannianMetric I M} {K : ℕ}
     {A : ℝ → ℝ} {w₀ : ℝ} :
     curvatureDerivativesControlled g K A w₀ ↔
@@ -45,19 +28,14 @@ theorem curvatureDerivativesControlled_iff_curvDerivNorm {g : SmoothRiemannianMe
 
 end General
 
-/-- On a compact carrier, the compactness-side derivative norms of orders `≤ K` are uniformly
-bounded. -/
-theorem compactCarrier_exists_bound_curvDerivNorm (W : GC.Endpoint.CompactCarrier.{u})
+theorem compactCarrier_exists_bound_curvDerivNorm (W : DifferentialGeometry.Topology.ThreeManifold.CompactCarrier.{u})
     (g : SmoothRiemannianMetric W.model W.Carrier) (K : ℕ) :
     ∃ B : ℝ, 0 ≤ B ∧ ∀ k : ℕ, k ≤ K → ∀ x : W.Carrier,
       CheegerGromovCompactness.curvDerivNorm k g x ≤ B := by
   obtain ⟨B, hB, hbound⟩ := exists_bound_curvatureDerivativeNorm_of_compactSpace g K
   exact ⟨B, hB, fun k hk x => curvatureDerivativeNorm_eq_curvDerivNorm g k x ▸ hbound k hk x⟩
 
-/-- Normalisation of the curvature scale on a compact carrier: `c = ρ⁻²` for a curvature-scale
-floor `ρ` of `g` makes every curvature scale of `c g` at least `1`, keeps both static
-predicates, and multiplies the `k`-th derivative norm by `ρ ^ (k + 2)`. -/
-theorem compactCarrier_normalized_curvatureScale (W : GC.Endpoint.CompactCarrier.{u})
+theorem compactCarrier_normalized_curvatureScale (W : DifferentialGeometry.Topology.ThreeManifold.CompactCarrier.{u})
     (g : SmoothRiemannianMetric W.model W.Carrier) :
     ∃ ρ : ℝ, ∃ hρ : 0 < ρ,
       (∀ p : W.Carrier, 1 ≤ curvatureRadius (scaleMetric (ρ ^ 2)⁻¹ (by positivity) g) p) ∧

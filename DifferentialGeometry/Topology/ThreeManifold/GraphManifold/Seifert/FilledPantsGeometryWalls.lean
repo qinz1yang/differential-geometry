@@ -2,27 +2,13 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledP
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldSpec
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldQuotient
 
-/-!
-# The two-cone shape and the images of the walls under the fold
-
-Lane A5 (design `docs/geometrization/handoffs/20261004-design-a5-filled-pants-assembly.md`, §3.3
-step 2, with review 21 §4.4). `TwoConeFold.shape p₁ p₂` is the shape with angles `π/p₁`, `π/p₂`
-(`(p₁, p₂) ≠ (2, 2)`). For a fold datum `D : σ.FoldData` of a shape with `θ₁ p₁ = π` and
-`θ₂ p₂ = π`, the walls minus the vertices are preconnected, `f` is real and injective on them,
-avoids `± 3/2 = f(vᵢ)` there, and the apex germs fix the side near each vertex; hence
-`f (wall 1 \ {v₁}) ⊆ (3/2, 3)`, `f (wall 2 \ {v₁, v₂}) ⊆ (-3/2, 3/2)`,
-`f (wall 0 \ {v₂}) ⊆ (-3, -3/2)`
-(`re_f_of_mem_foldWall_one`, `_two`, `_zero`). These are the three disjoint real segments of the
-product part, derived from the `FoldData` fields only (no new hypothesis).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 open Set Complex Filter
 open scoped Topology ComplexConjugate ContDiff
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace TwoConeFold
 
@@ -106,7 +92,6 @@ theorem preconnected_real_avoid {S : Set ℂ} (hS : IsPreconnected S) {g : ℂ �
     have hsub := hI.Icc_subset (mem_image_of_mem g hz₀) (mem_image_of_mem g hz)
     obtain ⟨w, hw, hwb⟩ := hsub ⟨h₀.2.le, h⟩
     exact hb w hw hwb
-
 
 theorem vertexTwo_mem_triangle' (hθ : 0 < σ.θ₂) : σ.vertexTwo ∈ σ.triangle := by
   have hs : 0 < Real.sin σ.θ₂ :=
@@ -636,4 +621,4 @@ end Fold
 
 end TwoConeFold
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

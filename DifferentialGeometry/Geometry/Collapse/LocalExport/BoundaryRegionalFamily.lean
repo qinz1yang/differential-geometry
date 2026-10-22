@@ -1,34 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRegionalEdge
 
-/-!
-# LC88 / BCP04, packets P4–P5: the shared regionalised kernel (`ChartFamilyEOn` + circle packets)
-
-Review 45 §3.3 (binding route): ONE shared regionalised kernel — `ControlledLocalData` +
-`CompactCandidateRegion` ⟹ `LocalPacketsOn`, the closed case being `U₁ = U₂ = univ`. This module
-assembles the circle, slim and strong-edge halves (BDRY-4 G17 modules) into the full
-`ChartFamilyEOn` with circle adapted-coordinate packets on ONE complete, proper, σ-compact,
-connected, oriented carrier. The controlled local data are explicit hypotheses:
-
-* a smooth positive `Λ`-Lipschitz scale `ρ`;
-* regions `U₂ ⊆ U₁ ⊆ Kc` with `Kc` compact (the candidate envelope), and the margin
-  "`p ∈ U₂`, `d(a, p) < Δρ(a)` ⇒ `a ∈ U₁`" (for LFR44's witnesses);
-* at every `p ∈ U₁`: the collapsed model of quality `σ`, the curvature buffer
-  `sec ≥ -(Lρ(p))⁻²` on `B(p, Lρ(p))` for every `0 < L ≤ Lbig`, and LPA01's volume lower bound and
-  derivative bounds of `ρ(p)⁻² g` on balls of radius `≤ Lbig` (any profile `A`).
-
-`exists_regional_chartFamilyEA_BDRY4` (parameter prefix = the closed producer's, then `v, A` after
-`Λ`, the buffer radius `Lmax` after `β`, and `∃ L₀, ∀ Lbig ≥ max L₀ Lmax`): a
-`ChartFamilyEOn … U₁ U₂` (centres in `U₁`, eligible covers of `U₁`, nonslim cover and exhaustion on
-`U₂`, the buffer at `p ∈ U₁`) with a `CircleAdaptedCentreOn` at every circle centre. The stratum
-exhaustion uses the rank bound `≤ 2` at points of `U₂` obtained from the model (LC18/LC20 with
-`σ, β₃` below the three-splitting threshold).
-
-* `sectional_ball_of_buffer_BDRY4`: a buffer on `B(p, r)` with bound `-r⁻²` gives every smaller ball
-  and every weaker bound.
-* consumer `exists_regional_chartFamilyEA_centres_BDRY4`: all circle, slim and edge centres lie
-  in `U₁`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -39,7 +10,7 @@ open DifferentialGeometry.Topology.Ehresmann
 open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
-open GC.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
+open DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
 open DifferentialGeometry.Geometry.Curvature
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -51,16 +22,12 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-- A curvature buffer `sec ≥ -r⁻²` on `B(p, r)` gives every smaller ball and every weaker bound. -/
 theorem sectional_ball_of_buffer_BDRY4 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X) {p : X} {r R κ : ℝ}
     (h : ∀ y ∈ ball p r, SectionalBoundedBelowAt g y (-(r ^ 2)⁻¹)) (hR : R ≤ r)
     (hκ : κ ≤ -(r ^ 2)⁻¹) : ∀ y ∈ ball p R, SectionalBoundedBelowAt g y κ :=
   fun y hy => (h y (ball_subset_ball hR hy)).mono hκ
 
-/-- **The sectional forms used by the three halves**, from ONE buffer `sec ≥ -(Lρ)⁻²` on
-`B(p, Lρ)` for all `0 < L ≤ L₀`, `L₀ = c₁ + c₁Δ + c₂Δ + (10⁴Δ + κ⁻¹) + b⁻¹ + β₁⁻¹ + β₂⁻¹`
-(`c₁ = 3·2·10⁶ + 2/3`, `c₂ = 4(1 + 2·2·10⁶ + 1/3)`). -/
 theorem regional_sectional_forms_BDRY4 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X) {p : X} {r Δ κ b β₁ β₂ : ℝ}
     (hr : 0 < r) (hΔ : 1 ≤ Δ) (hκ : 0 < κ) (hb : 0 < b) (hβ₁ : 0 < β₁) (hβ₂ : 0 < β₂)
@@ -150,8 +117,6 @@ theorem regional_sectional_forms_BDRY4 {X : Type} [MetricSpace X] [ChartedSpace 
         _ ≤ _ := le_add_of_nonneg_right hβ1i.le
         _ ≤ _ := le_add_of_nonneg_right hβ2i.le)
 
-/-- **The shared regionalised kernel: `ChartFamilyEOn` with circle adapted packets on a complete
-carrier.** See the module docstring. -/
 theorem exists_regional_chartFamilyEA_BDRY4
     {σs : ℝ} (hσs : 0 < σs) (hσs1 : σs ≤ 1 / 100) (K : ℕ) (hK : 5 ≤ K) :
     ∃ a₂ : ℝ, 0 < a₂ ∧ ∀ γ : ℝ, 0 < γ → γ < 1 / 10 → ∃ β₀ : ℝ, 0 < β₀ ∧ β₀ ≤ a₂ ∧
@@ -238,7 +203,6 @@ theorem exists_regional_chartFamilyEA_BDRY4
       (β 1)⁻¹ ≤ (3 * 2000000 + 2 / 3) + (3 * 2000000 + 2 / 3) * Δ + 4 * (1 + 2 * 2000000 + 1 / 3) * Δ + (10000 * Δ + κ₀⁻¹) + b⁻¹ + (β 1)⁻¹ :=
         le_add_of_nonneg_left (by positivity)
       _ ≤ _ := le_add_of_nonneg_right (inv_pos.mpr hβ2pos).le
-  -- the circle half
   have hΛ2 : Λ * 2000000 ≤ 1 / 100 := by
     have h := mul_le_mul_of_nonneg_right hΔ1 (by positivity : (0 : ℝ) ≤ Λ * 2000000)
     rw [one_mul, ← mul_assoc] at h
@@ -246,18 +210,15 @@ theorem exists_regional_chartFamilyEA_BDRY4
   have hβ2b : β 2 ≤ β₀ := by rw [hβ2]; exact hβ₂β₀
   obtain ⟨circle, hcut, ⟨hAd⟩⟩ := hC X g hmetric ρ hρpos hΛ.le hρlip hΛ2 β hσa hβ2b U₁ U₂ Kc
     hKc hU₁ hmodel (fun p hp => (hforms p hp).1) (fun p hp => (hforms p hp).2.1)
-  -- the slim half
   have hder' : ∀ p ∈ U₁, ∀ R, 0 < R → R < (β 1)⁻¹ → ∀ k ≤ K,
       ∀ y ∈ riemannianBallOf (normalizedCenterMetric g (ρ p) (hρpos p)) p R,
         curvatureDerivativeNorm (normalizedCenterMetric g (ρ p) (hρpos p)) k y ≤ Aprof R :=
     fun p hp R hR hRβ => hder p hp R hR (hRβ.le.trans hβ1L)
   obtain ⟨slim, hslimcut⟩ := hS X g hmetric o ρ hρpos hΛ.le hρlip hΛΔ β hβ1 hβ1S U₁ U₂ Kc hKc hU₁
     (fun p hp => (hforms p hp).2.2.1) hvol hder' (fun p hp => (hforms p hp).2.2.2.1)
-  -- the edge half
   obtain ⟨edge, hcoarse⟩ := hE X g hmetric ρ hρpos hρsm hρlip β hβ2 hβ1e hσa₀ U₁ U₂ Kc hKc hU₁ hU₂
     hmargin (fun p hp => hmodel p (hU₂ hp)) (fun p hp => (hforms p hp).2.2.2.2.1)
     (fun p hp => (hforms p hp).2.2.2.2.2.1) (fun p hp => (hforms p hp).2.2.2.2.2.2)
-  -- the stratum exhaustion on `U₂` (rank `≤ 2` from the model)
   have hexh : ∀ x ∈ U₂, x ∈ scaledSplittingStratum.{0, 0} ρ hρpos β 0 ∨
       (∃ j ∈ circle.centres, x ∈ ball j (2 * ρ j)) ∨
       (∃ j ∈ slim.centres, x ∈ ball j (2 * (Δ * ρ j))) ∨
@@ -302,8 +263,6 @@ theorem exists_regional_chartFamilyEA_BDRY4
            sectional_buffer := fun L hL hLL p hp y hy => hsecL p hp L hL (hLL.trans hLmax) y hy
            edge_coarse := hcoarse }, ⟨hAd⟩⟩
 
-/-- **Consumer: the regional centres lie in `U₁`.** The circle, slim and strong-edge centres of
-the shared regionalised kernel lie in `U₁` (the closed case being `U₁ = univ`). -/
 theorem exists_regional_chartFamilyEA_centres_BDRY4
     {σs : ℝ} (hσs : 0 < σs) (hσs1 : σs ≤ 1 / 100) (K : ℕ) (hK : 5 ≤ K) :
     ∃ a₂ : ℝ, 0 < a₂ ∧ ∀ γ : ℝ, 0 < γ → γ < 1 / 10 → ∃ β₀ : ℝ, 0 < β₀ ∧ β₀ ≤ a₂ ∧

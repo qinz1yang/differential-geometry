@@ -132,7 +132,6 @@ theorem hasDerivAt_paramDensity_ratio_radial_one
   have hd := (hasDerivAt_paramDensity_radial_one B hx).div_const (paramDensity g B.hom 0)
   exact hd.congr_deriv (by rw [mul_div_assoc])
 
-
 private lemma paramDensityInvSqrt_algebra_left {A N S P : ℝ} (hS : S ^ 2 = P)
     (hS0 : S ≠ 0) :
     -(((1 / (2 * S)) * ((A - N) * P)) / P) = (N - A) / 2 * S⁻¹ := by
@@ -174,7 +173,6 @@ theorem hasDerivAt_paramDensity_inv_sqrt_radial_one
   exact hasDerivAt_inv_sqrt_radialDensity_aux _ (laplacian (LeviCivita g) g (branchEnergy g B)
       (expMapIntrinsic g hEnorm p (show TangentSpace I p from x)))
     (Module.finrank ℝ E : ℝ) _ hd (by rw [one_smul]) hpos
-
 
 theorem hasDerivAt_paramDensity_ratio_inv_sqrt_radial_one
     {g : SmoothRiemannianMetric I M} {hEnorm : IsMetricNorm g} {p : M}

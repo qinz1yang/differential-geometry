@@ -3,34 +3,23 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.L862HUR_O79
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.L862HG2cV4_O69
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.L862HSeed_S139
 
-/-!
-# CH12-O79 G3c: `hG2c_R_O79` — the hG2c leaf (κ-certificate) on the region contract
-
-`hG2c_R_O79 Hp hdec hP2 hprof hKL82R := hG2c_v4_O69 Hp hdec hP2 hprof
-(step866_v3_of_contracts_R_O79 Hp (hSeed_S139 Hp) (hUR_O79 Hp hdec hprof) hKL82R)`.
-Conclusion = that of `hG2c_v4_O69` (= `hG2c_O57`, verbatim).  Remaining inline input beyond the
-`hG2c_v4_O69` ones (`hdec`, `hP2`, `hprof`): `hKL82R` (`[FROZEN] CH12-O79 G3`; producer O78's
-regional KL82 with a common `τ₈₂`, composed with `regInput_of_reg_O77`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
+  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
   DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Riemannian
   DifferentialGeometry.Geometry.Riemannian.VolumeComparison DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open scoped NNReal Manifold ContDiff
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- **G3c**: the hG2c leaf from the region contract (A13-8 modulo the regional KL82 `hKL82R`). -/
 theorem hG2c_R_O79 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
     {Ctime : ℝ≥0} (hP2 : P2_O2 Hp Ctime)
     (hprof : Hp.parameters.modelAccuracy ≤ (hscale_of_prof_S119.{u}).choose ∧
@@ -91,4 +80,4 @@ theorem hG2c_R_O79 {P : OrientedThreeStage.{u}} {g : P.Metric}
   hG2c_v4_O69 Hp hdec hP2 hprof
     (step866_v3_of_contracts_R_O79 Hp (hSeed_S139 Hp) (hUR_O79 Hp hdec hprof) hKL82R)
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

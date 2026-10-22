@@ -6,9 +6,9 @@ noncomputable section
 open Filter Set Manifold
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -69,4 +69,4 @@ theorem one_le_hornDepthThreshold : (1 : ℝ) ≤ hornDepthThreshold.{u} := le_m
 theorem hornDepthThreshold_pos : 0 < hornDepthThreshold.{u} :=
   zero_lt_one.trans_le one_le_hornDepthThreshold.{u}
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

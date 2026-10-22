@@ -6,8 +6,6 @@ open Set Filter Topology
 
 namespace DifferentialGeometry.Topology
 
-/-- A locally compact injective source germ admits an embedded open restriction
-inside any prescribed open neighborhood. -/
 private theorem exists_embedded_open_subset_of_locallyCompact
     {X Y : Type*} [TopologicalSpace X] [LocallyCompactSpace X]
     [TopologicalSpace Y] [T2Space Y]
@@ -41,9 +39,6 @@ private theorem map_nhds_eq_image_nhdsWithin_of_embedded_open
         (congrArg (Filter.map f) hval).symm
     _ = 𝓝[f '' U] (f x) := he
 
-/-- The actual coincident-germ projection is open on a locally compact
-Hausdorff source. Only two disjoint embedded source neighborhoods are needed;
-no compactness of the whole regular-value restriction is assumed. -/
 theorem isOpen_fst_image_coincidentGermPairs_of_locallyCompact
     {X Y : Type*} [TopologicalSpace X] [LocallyCompactSpace X] [T2Space X]
     [TopologicalSpace Y] [T2Space Y]

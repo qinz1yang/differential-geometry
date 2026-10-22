@@ -5,7 +5,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle Filter Set
 open DifferentialGeometry.Geometry.Curvature
@@ -22,7 +22,6 @@ variable {n : ℕ} {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [∀ i, ChartedSpace H (M i)] [∀ i, IsManifold I ∞ (M i)] [∀ i, T2Space (M i)]
   {D : Fin (n + 1) → RealTimeInterval}
 
-/-- Action of the same finite family, with only the last upper clock variable. -/
 def finiteJointAction
     (S : (i : Fin (n + 1)) → SolutionOn (I := I) (M := M i) (D i))
     (T : ℝ) (f : (i : Fin (n + 1)) → P × ℝ → M i)
@@ -55,9 +54,6 @@ theorem contDiffOn_finiteJointAction
       (fun _ hz => ⟨hz.1, hb i.castSucc⟩)
   exact (ContDiffOn.sum (s := Finset.univ) (fun i _ => hfixed i)).add (hact (Fin.last n))
 
-/-- The actual C2 joint action branch of a finite family with its physical
-terminal exponential germ. This constructs the endpoint/time parametrization;
-the history competitor theorem is responsible for the subsequent cost bound. -/
 theorem exists_finiteJointAction_endpoint_branch
     [FiniteDimensional ℝ P]
     (S : (i : Fin (n + 1)) → SolutionOn (I := I) (M := M i) (D i))
@@ -141,4 +137,4 @@ theorem exists_finiteJointAction_endpoint_branch
     · change C + finiteJointAction S T f a b (hloc.localInverse z) = _
       rw [hpair]
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

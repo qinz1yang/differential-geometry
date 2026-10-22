@@ -7,7 +7,7 @@ open scoped Manifold ContDiff Topology BigOperators
 open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage
 
 universe u
 variable (P : OrientedThreeStage.{u})
@@ -120,4 +120,4 @@ theorem ClosedSlab.curvature_bound {u v : ℝ} (G : P.ClosedSlab u v) :
   refine ⟨max K 0, le_max_right _ _, fun t ht x => ?_⟩
   exact (hK ⟨(t, x), ⟨ht, mem_univ x⟩, rfl⟩).trans (le_max_left _ _)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage
+end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage

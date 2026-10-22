@@ -1,33 +1,16 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.ExtPortTopologyXPI
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.ExtPortTopologyXPI
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0Junctions
-
-/-!
-# FC39 external-port regression instance: the regions `M₁, M₂, M₃` and the residual faces
-
-For the rows of the external-port instance (two cusps `rad ≥ 2`, `rad ≤ 1`, the slim torus interval
-`1 ≤ rad ≤ 3/2`, the empty edge bundle, the circle region `3/2 ≤ rad ≤ 2`):
-
-* `regionM1_XPI : M₁ = {1 ≤ rad ≤ 2}`, `relInt_M1_slim_XPI`, `regionM2_XPI : M₂ = {3/2 ≤ rad ≤ 2}`,
-  `regionM3_XPI : M₃ = M₂`;
-* the residual faces: exactly the internal face of the outer cusp `0` (`cusp0Face_XPI`, `rad = 2`;
-  the inner cusp's internal face is shared with the slim end and is NOT residual) and the new slim
-  end (`newEndFace_XPI`, `rad = 3/2`); `boundaryM2_XPI : ∂M₂ = {rad = 3/2} ∪ {rad = 2}`;
-* the end kinds, end sets and the shared face (`slimEndKind_some_iff_XPI`, `endSet_XPI`).
--/
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold.Assembly.FC39P0.ExtPortXPI
-
-/-! ## Unions of pieces -/
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.ExtPortXPI
 
 theorem slimUnion_XPI :
     extportSlim_XPI.union = {x | 1 ≤ rad_XPI x ∧ rad_XPI x ≤ 3 / 2} := by
@@ -60,8 +43,6 @@ theorem cuspUnion_XPI :
     · exact Or.inr (Or.inr h)
     · exact Or.inr (Or.inl h)
 
-/-! ## The regions -/
-
 theorem interior_cuspUnion_XPI :
     interior {x : carrierW_XPI.Carrier | rad_XPI x ≤ 1 ∨ 2 ≤ rad_XPI x} =
       {x | rad_XPI x < 1 ∨ 2 < rad_XPI x} := by
@@ -91,7 +72,6 @@ theorem interior_cuspUnion_XPI :
       ((isOpen_lt continuous_rad_XPI continuous_const).union
         (isOpen_lt continuous_const continuous_rad_XPI))
 
-/-- **`M₁ = {1 ≤ rad ≤ 2}`.** -/
 theorem regionM1_XPI :
     regionM1 extportZeroDomains_XPI extportCuspCores_XPI =
       {x | 1 ≤ rad_XPI x ∧ rad_XPI x ≤ 2} := by
@@ -99,7 +79,6 @@ theorem regionM1_XPI :
   ext x
   simp only [mem_compl_iff, Set.mem_ofPred_eq, not_or, not_lt]
 
-/-- The relative interior of the slim piece in `M₁`: `{1 ≤ rad < 3/2}`. -/
 theorem relInt_M1_slim_XPI :
     relInt (regionM1 extportZeroDomains_XPI extportCuspCores_XPI) extportSlim_XPI.union =
       {x | 1 ≤ rad_XPI x ∧ rad_XPI x < 3 / 2} := by
@@ -128,7 +107,6 @@ theorem relInt_M1_slim_XPI :
     intro y hy
     exact ⟨hy.1.1, (hy.2 : rad_XPI y < 3 / 2).le⟩
 
-/-- **`M₂ = {3/2 ≤ rad ≤ 2}`.** -/
 theorem regionM2_XPI :
     regionM2 extportSlim_XPI = {x | 3 / 2 ≤ rad_XPI x ∧ rad_XPI x ≤ 2} := by
   rw [regionM2, relInt_M1_slim_XPI, regionM1_XPI]
@@ -140,12 +118,9 @@ theorem regionM2_XPI :
   · rintro ⟨h1, h2⟩
     exact ⟨⟨by linarith, h2⟩, fun _ => h1⟩
 
-/-- **`M₃ = M₂`** (the edge piece is empty). -/
 theorem regionM3_XPI :
     regionM3 extportSlim_XPI extportEdgeBundle_XPI = {x | 3 / 2 ≤ rad_XPI x ∧ rad_XPI x ≤ 2} := by
   rw [regionM3, extportEdge_edgePiece_XPI, relInt_empty_XPI, sdiff_empty, regionM2_XPI]
-
-/-! ## End kinds and end sets -/
 
 theorem slimEndKind_some_iff_XPI {e : extportSlim_XPI.End}
     {F : NeighbourFace extportZeroDomains_XPI extportCuspCores_XPI} :
@@ -161,7 +136,6 @@ theorem slimEndKind_none_iff_XPI {e : extportSlim_XPI.End} :
     extportSlim_XPI.endKind e = none ↔ e.1.2 = true :=
   slimEndKind_eq_none_iff_XPI (e := e)
 
-/-- The ambient end set of a slim end: `rad = 1` (`false`) or `rad = 3/2` (`true`). -/
 theorem endSet_XPI (e : extportSlim_XPI.End) :
     extportSlim_XPI.endSet e = {x | rad_XPI x = bandEndRadius_XPI slimRadii_XPI e.1.2} :=
   slimEnd_image_XPI e.1.2
@@ -178,15 +152,10 @@ theorem neighbourSet_shared_XPI :
   refine ((range_comp _ _).symm).trans ?_
   exact range_bandEnd_map_XPI (cuspRadii_XPI 1) true
 
-/-! ## The residual faces -/
-
-/-- The new slim end. -/
 def slimNewEnd_XPI : extportSlim_XPI.NewEnd := ⟨⟨((0 : Fin 1), true), trivial⟩, rfl⟩
 
-/-- **The residual face of the new slim end** (`rad = 3/2`). -/
 def newEndFace_XPI : extportSlim_XPI.ResidualFace := .inr slimNewEnd_XPI
 
-/-- **The residual face of the outer cusp `0`** (`rad = 2`, not shared with any slim end). -/
 def cusp0Face_XPI : extportSlim_XPI.ResidualFace :=
   .inl ⟨.inr ⟨0, ⟨extportCuspCores_XPI.internalModelFace 0, rfl⟩⟩, fun e h => by
     rw [slimEndKind_some_iff_XPI] at h
@@ -212,7 +181,6 @@ theorem newEnd_eq_XPI (e : extportSlim_XPI.NewEnd) : e = slimNewEnd_XPI := by
   subst hb
   exact Subtype.ext (Subtype.ext (Prod.ext (Subsingleton.elim (α := Fin 1) _ _) rfl))
 
-/-- **The residual faces are exactly the two faces** `cusp0Face_XPI`, `newEndFace_XPI`. -/
 theorem residualFace_cases_XPI (F : extportSlim_XPI.ResidualFace) :
     F = cusp0Face_XPI ∨ F = newEndFace_XPI := by
   rcases F with ⟨F, hF⟩ | e
@@ -238,7 +206,6 @@ theorem residualSet_cases_XPI (F : extportSlim_XPI.ResidualFace) :
   · exact Or.inl residualSet_cusp0_XPI
   · exact Or.inr residualSet_newEnd_XPI
 
-/-- **`∂M₂ = {rad = 3/2} ∪ {rad = 2}`.** -/
 theorem boundaryM2_XPI :
     extportSlim_XPI.boundaryM2 = {x | rad_XPI x = 3 / 2 ∨ rad_XPI x = 2} := by
   ext x
@@ -252,7 +219,6 @@ theorem boundaryM2_XPI :
     · exact ⟨newEndFace_XPI, by rw [residualSet_newEnd_XPI]; exact h⟩
     · exact ⟨cusp0Face_XPI, by rw [residualSet_cusp0_XPI]; exact h⟩
 
-/-- **`frontier M₂ = ∂M₂`.** -/
 theorem frontier_M2_XPI :
     frontier (regionM2 extportSlim_XPI) = extportSlim_XPI.boundaryM2 := by
   rw [regionM2_XPI, boundaryM2_XPI]
@@ -281,4 +247,4 @@ theorem frontier_M2_XPI :
     · exact ⟨⟨h.ge, by linarith⟩, fun h' => by linarith⟩
     · exact ⟨⟨by linarith, h.le⟩, fun _ => h.ge⟩
 
-end GC.GraphManifold.Assembly.FC39P0.ExtPortXPI
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.ExtPortXPI

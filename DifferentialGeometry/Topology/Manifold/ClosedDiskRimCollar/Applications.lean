@@ -1,14 +1,5 @@
 import DifferentialGeometry.Topology.Manifold.ClosedDiskRimCollar.Straighten
 
-/-!
-# Rim collar straightening: time-one form
-
-Consumer of `exists_closedCell_isotopy_to_identity_near_boundary_of_fix_boundary`. A
-diffeomorphism of the closed cell that fixes the boundary sphere pointwise is joined, by a jointly
-smooth isotopy through boundary-fixing diffeomorphisms, to a diffeomorphism that is the identity on
-an open neighbourhood of the boundary sphere.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -27,10 +18,6 @@ local instance closedCellChartsApp_D2S1RIM :
 local instance closedCellSmoothApp_D2S1RIM : IsManifold (𝓡∂ (m + 1)) ∞ (ClosedCell (m + 1)) :=
   Handle.closedCellIsManifold m
 
-/-- **Time-one form.** A diffeomorphism `μ` of the closed cell fixing the boundary sphere pointwise
-is joined to a diffeomorphism `μ'` that is the identity on an open neighbourhood of the boundary
-sphere, by a jointly smooth isotopy `K` (with `K 0 = μ`, `K 1 = μ'`) through diffeomorphisms fixing
-the boundary sphere pointwise. -/
 theorem exists_closedCell_diffeomorph_eq_id_near_boundary_of_fix_boundary
     (μ : ClosedCell (m + 1) ≃ₘ⟮𝓡∂ (m + 1), 𝓡∂ (m + 1)⟯ ClosedCell (m + 1))
     (hμ : ∀ x : ClosedCell (m + 1), ‖x.val‖ = 1 → μ x = x) :

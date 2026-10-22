@@ -3,16 +3,10 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.PrimitiveCur
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.PrimitiveCurveReduction
 import DifferentialGeometry.Topology.LoopSpace.PeriodicDescent
 
-/-!
-# An embedded essential loop on the torus has coprime class (lane CP1-P2, group G3)
-
-Discharges the explicit hypothesis `hcop` of `primitive_of_coprime_CPP`.
--/
-
 set_option autoImplicit false
 noncomputable section
-open DifferentialGeometry.Topology GC.Topology
-namespace GC.LongTime.CuspP1
+open DifferentialGeometry.Topology DifferentialGeometry.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 theorem addcomm_aux_CPP2 {A : Type*} [AddCommGroup A] (x y : A) (a b p q : ℤ)
     (hab : a * p + b * q = 1) :
@@ -27,8 +21,7 @@ theorem circle_aux_CPP2 (z1 z2 : Circle) (a b p q : ℤ) (hab : a * p + b * q = 
     z2 = (z1 ^ a * z2 ^ b) ^ q * (z1 ^ (-q) * z2 ^ p) ^ a :=
   addcomm_aux_CPP2 (Additive.ofMul z1) (Additive.ofMul z2) a b p q hab
 
-/-- A loop in the torus with both real lifts periodic is nullhomotopic. -/
-theorem nullhomotopic_of_periodic_lifts_CPP2 (γ : freeLoop GC.Endpoint.Torus) (F₁ F₂ : ℝ → ℝ)
+theorem nullhomotopic_of_periodic_lifts_CPP2 (γ : freeLoop DifferentialGeometry.Topology.Torus) (F₁ F₂ : ℝ → ℝ)
     (hF₁ : Continuous F₁) (hF₂ : Continuous F₂)
     (hl₁ : ∀ t : ℝ, (γ (t : loopCircle)).1 = Circle.exp (2 * Real.pi * F₁ t))
     (hl₂ : ∀ t : ℝ, (γ (t : loopCircle)).2 = Circle.exp (2 * Real.pi * F₂ t))
@@ -60,9 +53,8 @@ theorem nullhomotopic_of_periodic_lifts_CPP2 (γ : freeLoop GC.Endpoint.Torus) (
       intro θ
       refine Prod.ext ?_ ?_ <;> simp }⟩⟩
 
-/-- **`hcop`.**  An embedded non-nullhomotopic loop on the torus has coprime class. -/
 theorem hcop_CPP2 :
-    ∀ γ : freeLoop GC.Endpoint.Torus, Topology.IsEmbedding γ → ¬ γ.Nullhomotopic →
+    ∀ γ : freeLoop DifferentialGeometry.Topology.Torus, Topology.IsEmbedding γ → ¬ γ.Nullhomotopic →
       ∀ β : Path ((1 : Circle), (1 : Circle)) (γ 0),
         IsCoprime
           (torusFundamentalGroup
@@ -79,7 +71,7 @@ theorem hcop_CPP2 :
   · obtain ⟨rfl, rfl⟩ := h00
     exact hnn (nullhomotopic_of_periodic_lifts_CPP2 γ F₁ F₂ hF₁ hF₂ hl₁ hl₂
       (fun t => by simpa using hs₁ t) (fun t => by simpa using hs₂ t))
-  · -- non-primitive, non-zero class
+  ·
     have hg0 : 0 < Int.gcd p q := Nat.pos_of_ne_zero (fun h => h00 (Int.gcd_eq_zero_iff.mp h))
     have hg1 : Int.gcd p q ≠ 1 := fun h => hnc (Int.isCoprime_iff_gcd_eq_one.mpr h)
     set g : ℤ := (Int.gcd p q : ℤ) with hg
@@ -95,7 +87,6 @@ theorem hcop_CPP2 :
       have e2 : q / g = q' := by rw [hq']; exact Int.mul_ediv_cancel_left _ (by omega)
       rwa [e1, e2] at this
     obtain ⟨a, b, hab⟩ := hcop'
-    -- the two integral combinations of the coordinate lifts
     let Fu : ℝ → ℝ := fun t => a * F₁ t + b * F₂ t
     let Fv : ℝ → ℝ := fun t => -q' * F₁ t + p' * F₂ t
     have hFuc : Continuous Fu := (continuous_const.mul hF₁).add (continuous_const.mul hF₂)
@@ -168,11 +159,10 @@ theorem hcop_CPP2 :
       (fun t => by rw [hFu_shift])
     omega
 
-/-- `hprim` with no remaining hypothesis: an embedded essential loop on the torus is primitive. -/
 theorem exists_primitive_of_embedded_CPP2 :
-    ∀ γ : freeLoop GC.Endpoint.Torus, Topology.IsEmbedding γ → ¬ γ.Nullhomotopic →
-      ∃ e : FundamentalGroup GC.Endpoint.Torus (γ 0) ≃* Multiplicative ℤ × Multiplicative ℤ,
+    ∀ γ : freeLoop DifferentialGeometry.Topology.Torus, Topology.IsEmbedding γ → ¬ γ.Nullhomotopic →
+      ∃ e : FundamentalGroup DifferentialGeometry.Topology.Torus (γ 0) ≃* Multiplicative ℤ × Multiplicative ℤ,
         e (loopDegreeClass γ 1) = (Multiplicative.ofAdd 1, 1) :=
   primitive_of_coprime_CPP hcop_CPP2
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

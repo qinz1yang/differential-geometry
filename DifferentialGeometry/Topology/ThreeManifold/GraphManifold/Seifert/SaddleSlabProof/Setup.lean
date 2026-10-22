@@ -4,18 +4,6 @@ import DifferentialGeometry.Topology.Morse.ModelTransport
 import DifferentialGeometry.Topology.Morse.HessianNaturality
 import DifferentialGeometry.Topology.Manifold.ModelChangeRoundtrip
 
-/-!
-# Gradient-like strips of a one-saddle slab with a prescribed small radius
-
-Lane RG03c. A surface `N` modelled on `E` with `finrank E = 2` is also a manifold for the model
-`modelJ I hdim = I.transContinuousLinearEquiv L` on `MorseModel 2`, and smoothness, critical
-points, nondegeneracy and the index transfer (`MO/ModelTransport`). For the data of
-`OneSaddleSlabUniqueness`, `exists_saddleChart` gives an index-one Morse normal chart at `p`
-inside the open slab, and `exists_strip_of_radius` turns it, for every small enough radius `r`,
-into a gradient-like strip `D` with `(ch D).r₀ = r`, model radius at least `8 r` and the box
-levels `f p ± 2 r²` inside `(a, b)`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -27,7 +15,7 @@ open DifferentialGeometry.Topology.Morse.CellAttachment (morseNorm morseNormalFo
 
 universe uN
 
-namespace GC.Seifert.SaddleSlabProof
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.SaddleSlabProof
 
 variable {E H : Type} {N : Type uN} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] [TopologicalSpace N] [ChartedSpace H N]
@@ -185,4 +173,4 @@ theorem exists_strip_of_radius (hdim : Module.finrank ℝ E = 2) {f : N → ℝ}
   refine ⟨D, by rw [hch]; exact hck, hr₀D, by rw [hr₀D, hrm]; linarith, by rw [heps]; exact hra,
     by rw [heps]; exact hrb⟩
 
-end GC.Seifert.SaddleSlabProof
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.SaddleSlabProof

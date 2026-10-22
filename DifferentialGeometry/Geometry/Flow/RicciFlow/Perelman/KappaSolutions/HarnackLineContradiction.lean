@@ -8,7 +8,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Filter
 open DifferentialGeometry.Geometry.Curvature
@@ -162,6 +162,6 @@ theorem false_of_harnack_terminal_normalized_metric_compactness
   exact not_intrinsic_line_of_surface_scalar_pos L.metric hcompleteLimit hdim hRic
     L.basepoint hpos ⟨gamma, hline⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

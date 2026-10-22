@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Hyperbolic.ProjectiveQuotient
 import DifferentialGeometry.Geometry.Metric.Approximation.FiniteOrder
-import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.LocalDiffeomorph
+import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.LocalDiffeomorphPortHGI
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.OpenCodRestrict
 
 noncomputable section

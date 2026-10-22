@@ -7,6 +7,7 @@ import DifferentialGeometry.Geometry.Coordinates.NablaComponents.OneForm.Connect
 import DifferentialGeometry.Geometry.Coordinates.NablaComponents.OneForm.Moving
 import DifferentialGeometry.Geometry.Coordinates.NablaComponents.OneForm.Smoothness
 import DifferentialGeometry.Geometry.Coordinates.NablaComponents.TwoTensor
+
 open DifferentialGeometry.Tensor.RicciIdentity
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
@@ -14,7 +15,6 @@ open DifferentialGeometry.Geometry.Operator
 set_option autoImplicit false
 
 noncomputable section
-
 
 namespace DifferentialGeometry.Geometry.Connection
 
@@ -28,7 +28,6 @@ variable {H : Type*} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [IsManifold I 1 M] [IsManifold I 2 M]
-
 
 omit [CompleteSpace E] in
 private theorem nabla0SFun_one_eval_smooth_slots
@@ -81,7 +80,6 @@ private theorem nabla0SFun_one_eval_smooth_slots
     fin_cases q
     simp
   simpa [V, hupdate] using h
-
 
 private theorem leviCivita_nablaDuSec_pointwise_symm_direct
     [T2Space M]

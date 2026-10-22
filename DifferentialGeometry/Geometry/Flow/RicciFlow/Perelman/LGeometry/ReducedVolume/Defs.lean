@@ -3,7 +3,7 @@ import Mathlib.Analysis.SpecialFunctions.Log.Basic
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open scoped ContDiff
 
@@ -25,4 +25,4 @@ def redDensity
       ((Module.finrank Real E : Real) / 2) * Real.log tau -
       ((Module.finrank Real E : Real) / 2) * Real.log (4 * Real.pi))
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

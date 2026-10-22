@@ -2,19 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageGeometryS
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeRankTwoEFE
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdpBlocks
 
-/-!
-# `EdgeCutFacts74.rank_two` for the produced stages (lane S-BD2c)
-
-Lane O-BD1 (by S-BD2c, suffix `_OBD`), group G8a (hlift, the cut facts `H`, `EdgeCutFacts74`,
-first field). For ANY `P : BoundaryStageGeometry74b zc` whose edge inclusion is smooth:
-
-* `pair_surjective_of_rank_two_OBD`: linear algebra: if `(M ∘ L₁, L₂)` has range of dimension `2`
-  and `L₁` takes values in a line, then `(L₁, L₂)` is onto;
-* `BoundaryStageGeometry74b.edge_rank_two_OBD`: the `rank_two` field of `EdgeCutFacts74`: the
-  chain rule `d(f₂, T) = (dι × id) ∘ d(proj, T)` on the restricted bundle and
-  `rank d(f₂, T) = 2` on `T = 4Δ` (`BoundaryEdgeParent_BIFc.edgeParent_rank_two`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -22,10 +9,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Analysis DifferentialGeometry.Topology GC.GraphManifold
-  GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -39,8 +26,6 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
   connectedSpace_interior_BDRY2
 
-/-- **Rank two from a line**: if `L₁` takes values in a line `X` and `(M ∘ L₁, L₂)` has a
-two-dimensional range, then `(L₁, L₂)` is onto `X × ℝ`. -/
 theorem pair_surjective_of_rank_two_OBD {U X Y : Type*} [AddCommGroup U] [Module ℝ U]
     [AddCommGroup X] [Module ℝ X] [FiniteDimensional ℝ X] [AddCommGroup Y] [Module ℝ Y]
     (L₁ : U →ₗ[ℝ] X) (L₂ : U →ₗ[ℝ] ℝ) (M : X →ₗ[ℝ] Y) (hX : Module.finrank ℝ X = 1)
@@ -78,8 +63,6 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
   {dec : BoundaryActualDecompositionV2b C} {zc : BoundaryZeroCuspExit74b C dec}
   (P : BoundaryStageGeometry74b zc)
 
-/-- **`EdgeCutFacts74.rank_two` for the produced stages**: on the vertical level `T = 4Δ` of the
-restricted edge bundle, `d(proj, T)` is onto `ℝ × ℝ`. -/
 theorem BoundaryStageGeometry74b.edge_rank_two_OBD
     (hι : ContMDiff (𝓡 1) 𝓘(ℝ, BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)) ∞
       P.ιedge) :

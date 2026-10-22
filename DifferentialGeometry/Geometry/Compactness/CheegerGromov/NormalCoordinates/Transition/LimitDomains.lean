@@ -54,7 +54,6 @@ theorem IntrinsicBallChart.norm_transition_limit_le_of_edist_add_le
 
 end DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
 
-
 end
 
 section

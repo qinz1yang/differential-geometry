@@ -2,11 +2,10 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Open
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.UniformOrdinaryMetricJets
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.OpenRestriction
 
-
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open DifferentialGeometry.Tensor.Coordinates
 open Bundle Filter Set
@@ -56,7 +55,6 @@ private theorem ambient_time_jet_eq_in_restricted_chart
   have heq := congrArg (fun z : M => B q t z
     (fun j => chartBasisVecFiber (I := I) (p : M) (slots j) z)) hval
   exact heq.symm.trans hh
-
 
 theorem local_extensions_uniform_mixed_coordinate_jets
     (V : TopologicalSpace.Opens M) [SigmaCompactSpace V]
@@ -173,7 +171,6 @@ private theorem ambient_time_jet_eq_in_restricted_chart_on_closedWindow
     (fun j => chartBasisVecFiber (I := I) (p : M) (slots j) z)) hval
   exact heq.symm.trans hh
 
-
 theorem local_extensions_uniform_mixed_coordinate_jets_on_closedWindow
     (V : TopologicalSpace.Opens M) [SigmaCompactSpace V]
     {D : ℕ → RealTimeInterval} {D₀ : RealTimeInterval}
@@ -260,4 +257,4 @@ theorem local_extensions_uniform_mixed_coordinate_jets_on_closedWindow
     hjetEq L₀ hL₀ hslab₀ hregular₀ L.base.metric (fun _ => rfl) C hCzero hC (hJb ht) (hKU hy)]
   exact hN n hn t ht y hy
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

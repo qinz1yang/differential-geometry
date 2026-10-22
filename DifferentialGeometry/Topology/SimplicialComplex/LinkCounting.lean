@@ -10,14 +10,12 @@ noncomputable section
 variable {ι : Type*} [DecidableEq ι]
   (K : PreAbstractSimplicialComplex ι)
 
-
 theorem card_add_card_le_of_mem_link {d : ℕ} (hd : ∀ u ∈ K, u.card ≤ d)
     {s t : Finset ι} (ht : t ∈ link K s) : s.card + t.card ≤ d := by
   rw [← card_union_of_disjoint ht.2.1]
   exact hd _ ht.2.2
 
 variable [Finite K.faces]
-
 
 theorem sum_faceEulerChar_link_edges (hd : ∀ u ∈ K, u.card ≤ 4) :
     ∑ s ∈ facesOfCard K 2, faceEulerChar (link K s) =
@@ -40,7 +38,6 @@ theorem sum_faceEulerChar_link_edges (hd : ∀ u ∈ K, u.card ≤ 4) :
     _ = _ := by
       rw [sum_sub_distrib, hsum 1 (by decide), hsum 2 (by decide)]
       norm_num [Nat.choose]
-
 
 theorem sum_faceEulerChar_link_vertices (hd : ∀ u ∈ K, u.card ≤ 4) :
     ∑ s ∈ facesOfCard K 1, faceEulerChar (link K s) =

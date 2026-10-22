@@ -1,16 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortCircleTableFinal
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryProducerCertificateOfPort
 
-/-!
-# The validity certificate of the DP thresholds (BAUG-C, group G8b'; D76-2)
-
-`exists_validDPThresholds_BAUGC`: for every choice `(Γ, Σ, eg)` with the ProducerDP v3.1 numbers and
-every `ν` with `3ν ≤ thr`, a CHI record `χ` (`χ.ν = ν`, `χ.eg = eg / 2`) together with
-`ValidDPThresholds_BAUGC Γ Sg eg χ` — unconditionally:
-`exists_validDPThresholds_of_circlePort_BAUGC` (G8b) applied to the delivered circle port theorem
-`port_circle_interior_table_BAUGP`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -18,8 +8,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -35,9 +25,6 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
   connectedSpace_interior_BDRY2
 
-/-- **The validity certificate of the DP thresholds** (D76-2): `χ` and
-`ValidDPThresholds_BAUGC Γ Sg eg χ` are produced together from the three stage tables of
-ProducerDP v3.1. -/
 theorem exists_validDPThresholds_BAUGC
     {ν : ℝ} {Γ Sg eg : Fin 3 → ℝ} (hΓ : ∀ j, 0 < Γ j) (hΓ1 : ∀ j, Γ j < 1)
     (hsg : ∀ j, 0 < Sg j) (hsgΓ : ∀ j, Sg j < Γ j / 250)

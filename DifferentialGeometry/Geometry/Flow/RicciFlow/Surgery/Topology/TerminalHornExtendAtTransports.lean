@@ -8,11 +8,11 @@ noncomputable section
 
 open Set
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
   (SpatialCanonicalWitness SpatialCanonicalAlternative SpatialNeck SpatialLocalNeck)
 open scoped NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.RetainedCoreHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory
 
 universe u
 
@@ -184,6 +184,6 @@ theorem extendAt_not_nonempty_spatialNeck {eps : ℝ}
   (H.extendAt_stageAt_iff hend G hG hat hτs
     (fun _ g yh => ¬ Nonempty (SpatialNeck g eps yh)) x.val y hy).mpr h
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.RetainedCoreHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory
 
 end

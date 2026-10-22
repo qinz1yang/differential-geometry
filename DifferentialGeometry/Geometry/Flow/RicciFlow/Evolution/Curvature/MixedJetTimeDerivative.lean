@@ -11,7 +11,7 @@ set_option autoImplicit false
 universe u uE uH
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Manifold Filter Set
 open DifferentialGeometry.Tensor0SBundle
@@ -92,7 +92,6 @@ theorem christoffelSymbolInFrame_hasDerivAt_of_solution
     exact (hframe.contMDiffAt hu hx j).mdifferentiableAt (by simp)
   have hYx : ∀ j : Idx, frame j x = basisOf x j := fun j => (hbasis.self_of_nhds j).symm
   exact leviCivita_coeff_hasDerivAt_of_solution S hS t x (basisOf x) frame hmd hYx i a p
-
 
 section CastLe
 
@@ -252,7 +251,6 @@ theorem component0S_curvatureExpressionPoly {D : RealTimeInterval}
       rw [MvPolynomial.eval_mul, MvPolynomial.eval_X, curvatureJetPolynomialValues,
         ih N h basis (Fin.cons i (Fin.cons j slots))]
       simp only [SolutionOn.family_metric]
-
 
 theorem curvatureExpressionJetOrder_spatialDerivative :
     ∀ {s : ℕ} (A : CurvatureExpression s),
@@ -433,5 +431,5 @@ theorem exists_nablaKRm04Field_time_derivative_polynomial (n k : ℕ) :
     eval_curvatureExpressionPoly_residual (I := I) (M := M) S ht basis slots]
   simp only [curvatureJetTimeDerivativePoly, MvPolynomial.eval_add]
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 end

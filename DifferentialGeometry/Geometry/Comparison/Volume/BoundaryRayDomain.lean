@@ -1,11 +1,6 @@
 import DifferentialGeometry.Geometry.Metric.Distance.Basic
 import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
 
-/-!
-Positive minimizing interior prefixes stop at the first exit or loss of minimality.
-The distance and interior predicates use the original metric and manifold model.
--/
-
 set_option autoImplicit false
 
 noncomputable section

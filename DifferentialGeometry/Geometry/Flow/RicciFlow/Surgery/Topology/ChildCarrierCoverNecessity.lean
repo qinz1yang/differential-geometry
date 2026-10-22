@@ -5,7 +5,7 @@ noncomputable section
 
 open Set Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -44,4 +44,4 @@ theorem exists_open_cover_simplyConnected_right_not_simplyConnected_left :
     not_simplyConnectedSpace_univ_bool, simplyConnectedSpace_singleton_bool true,
     not_simplyConnectedSpace_bool⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -12,7 +12,6 @@ import DifferentialGeometry.Geometry.Operator.Gradient.NormSquaredTime
 import DifferentialGeometry.Geometry.Operator.Laplacian.LeviCivitaIdentification
 import DifferentialGeometry.Geometry.Operator.LaplacianRegularity
 
-
 set_option autoImplicit false
 
 noncomputable section
@@ -23,11 +22,11 @@ open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.DivergenceTheorem
 open DifferentialGeometry.Analysis.Parabolic
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
   (compact_ricciFlow_volumeVariation_on_regular)
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.SolutionOn
+namespace DifferentialGeometry.RicciFlow.SolutionOn
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -98,15 +97,14 @@ theorem hasDerivAt_integral_sq_of_heat_potential
       rw [integral_add (hULint.const_mul 2) hpotentialInt, integral_const_mul, hGreen]
       ring
 
-end DifferentialGeometry.PDE.RicciFlow.SolutionOn
-
+end DifferentialGeometry.RicciFlow.SolutionOn
 
 noncomputable section
 
 open Bundle Filter MeasureTheory Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
@@ -222,15 +220,14 @@ theorem hasDerivAt_integral_normGradSqFun_of_finrank_eq_two
       simp_rw [laplacian_levi_eq (S.family.metric t) (hslice t ht)]
       ring
 
-end DifferentialGeometry.PDE.RicciFlow
-
+end DifferentialGeometry.RicciFlow
 
 noncomputable section
 
 open MeasureTheory
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.Geometry.Connection
@@ -298,4 +295,4 @@ theorem hasDerivAt_integral_normGradSqFun_of_isHeatPotOn_of_finrank_eq_two
   rw [hsplit]
   ring
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

@@ -1,16 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabProof.Glue
 
-/-!
-# The glued maps are inverse to each other
-
-Lane RG03c. Let `ψ` be an increasing level matching, a translation near the critical values, with
-inverse `ψ'`, and let `h`, `h'` map the lower levels to each other, inverse to each other and
-matching the attaching arcs. For a point `x` of the slab `f ⁻¹' [a, b]`, `glue_spec` gives
-`f' (glue x) = ψ (f x)` and `glue' (glue x) = x` for the glued map `glue'` built from `ψ'`, `h'`.
-The three regions are treated separately; in the lower region the upward flow line from `h z`
-avoids the box, otherwise `z = h' (h z)` would be the foot of an attaching arc.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -20,7 +9,7 @@ open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Topology DifferentialGeometry.Topology.Morse
 open DifferentialGeometry.Topology.Morse.CellAttachment (morseNorm morseNormalForm)
 
-namespace GC.Seifert.SaddleSlabProof
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.SaddleSlabProof
 
 variable {H H' : Type} [TopologicalSpace H] [TopologicalSpace H'] {M M' : Type*}
   [TopologicalSpace M] [ChartedSpace H M] [TopologicalSpace M'] [ChartedSpace H' M']
@@ -197,4 +186,4 @@ theorem glue_spec (D : GradientLikeStrip I f a b {p})
         GradientLikeStrip.flow_zero]
     rw [hπ', hh z hfz, hlev, hψ'ψ, ← hxz]
 
-end GC.Seifert.SaddleSlabProof
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.SaddleSlabProof

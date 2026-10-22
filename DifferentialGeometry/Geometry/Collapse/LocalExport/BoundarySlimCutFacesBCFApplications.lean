@@ -1,15 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimCutFacesBCF
 
-/-!
-# Consumers of BCF01 G0 / G3 on the v2 objects (lane B-BCF134)
-
-* `BoundaryActualDecompositionV2.bcf01_faces_slim_BCF01`: for EVERY v2 decomposition, the three face
-  identities at its arc-form `K₃` (`slimCut_BIFc`) and the absence of closed slim components of its
-  base (`dec.fibres`), the G1 input that removes the shared kernel's loops on the boundary route.
-* `BoundaryGaf02Chain.emptyDecompositionV2_faces_BCF01`: the same on the empty-family decomposition,
-  together with G3 at the empty cut.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -17,8 +7,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -41,8 +31,6 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ W g
     δn n B oM} {Kj : ℕ} {Ξ Sg eg c cw : Fin 3 → ℝ} {bcut bder κ : ℝ}
 
-/-- **Consumer (every v2 decomposition)**: BCF01's three face identities at the arc-form `K₃`, and no
-nonempty compact relatively open subset of the slim base. -/
 theorem BoundaryActualDecompositionV2.bcf01_faces_slim_BCF01 {Φ : BoundaryInteriorSlots_BIF S}
     {D : BoundaryAugmentedData S Φ} {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ}
     (dec : BoundaryActualDecompositionV2 C) :
@@ -65,7 +53,6 @@ variable {D : BoundaryAugmentedData S S.emptySlots_BIF}
   (C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ)
   (hc : ∀ st, S.stageCentres_BIF st = ∅) (hF : Continuous S.boundaryOriginalMap)
 
-/-- **Consumer (empty family)**: G3 at the empty slim cut of the empty v2 bases. -/
 theorem emptyDecompositionV2_faces_BCF01
     (hz0 : letI := inducedMetricSpace S.completion.metric
       letI := S.completion.complete

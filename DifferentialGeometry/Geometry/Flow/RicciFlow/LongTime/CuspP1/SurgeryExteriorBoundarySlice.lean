@@ -1,19 +1,15 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.SurgeryExteriorBoundaryWindow
 
-/-!
-# CP1-D8 (G1, 3): slice facts for a boundary window
--/
-
 set_option autoImplicit false
 noncomputable section
-open Set Filter Topology Manifold DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint
+open Set Filter Topology Manifold DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology GC.LongTime
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {K : ℕ} {slices : ℕ → RegularSlice F.observation}
 
 theorem sliceFacts_CPD8 {L : LateCutFamily F K slices}
@@ -106,4 +102,4 @@ theorem sliceFacts_CPD8 {L : LateCutFamily F K slices}
     exact Set.disjoint_left.mp (cores.disjoint τ hτ' hij) ⟨x, hUd i τ hτ hτ' (hSU i hx), rfl⟩
       (h12 ▸ ⟨x', hUd j τ hτ hτ' (hSU j hx'), rfl⟩)
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

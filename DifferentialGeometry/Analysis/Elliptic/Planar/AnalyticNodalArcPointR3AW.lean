@@ -2,13 +2,6 @@ import DifferentialGeometry.Analysis.Elliptic.Planar.AnalyticNodalPrincipalR3AW
 import DifferentialGeometry.Analysis.Elliptic.Planar.AnalyticNodalPolarR3AW
 import DifferentialGeometry.Analysis.Elliptic.Planar.PolarBlowup
 
-/-!
-# R3a-ω（`_R3AW`）F4b：仿射换元 jets 与极坐标弧点
-
-`u y = w (p + T y)` 的 jets 是 `D^j w(p) ∘ T^{⊗ j}`；`arcPointR3AW T p r θ = p + T (r e^{iθ})` 的范数、
-沿 `r`（带角函数 `ϑ(r)`）与沿 `θ` 的导数，以及径向弧的速度非零。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -18,7 +11,6 @@ open scoped Topology ContDiff
 
 namespace DifferentialGeometry.Analysis
 
-/-- 仿射换元 `u y = w (p + T y)` 的 jets：`D^j u (0) m = D^j w (p) (T ∘ m)`。 -/
 theorem iteratedFDeriv_affine_comp_R3AW (w : ℂ → ℝ) (p : ℂ) (T : ℂ ≃L[ℝ] ℂ) (j : ℕ)
     (m : Fin j → ℂ) :
     iteratedFDeriv ℝ j (fun y => w (p + T y)) 0 m = iteratedFDeriv ℝ j w p (fun i => T (m i)) := by
@@ -30,7 +22,6 @@ theorem iteratedFDeriv_affine_comp_R3AW (w : ℂ → ℝ) (p : ℂ) (T : ℂ ≃
   rw [iteratedFDeriv_comp_add_left]
   simp
 
-/-- 极坐标点 `p + T (r e^{iθ})`。 -/
 def arcPointR3AW (T : ℂ ≃L[ℝ] ℂ) (p : ℂ) (r θ : ℝ) : ℂ :=
   p + T ((r : ℂ) * Complex.exp ((θ : ℂ) * Complex.I))
 
@@ -43,7 +34,6 @@ theorem norm_symm_arcPoint_R3AW (T : ℂ ≃L[ℝ] ℂ) (p : ℂ) (r θ : ℝ) :
 theorem arcPoint_zero_R3AW (T : ℂ ≃L[ℝ] ℂ) (p : ℂ) (θ : ℝ) : arcPointR3AW T p 0 θ = p := by
   simp [arcPointR3AW]
 
-/-- 沿径向弧 `r ↦ p + T (r e^{iϑ(r)})` 的导数。 -/
 theorem hasDerivAt_arcPoint_R3AW (T : ℂ ≃L[ℝ] ℂ) (p : ℂ) {ϑ : ℝ → ℝ} {ϑ' r : ℝ}
     (h : HasDerivAt ϑ ϑ' r) :
     HasDerivAt (fun s => arcPointR3AW T p s (ϑ s))

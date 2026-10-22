@@ -4,22 +4,6 @@ import DifferentialGeometry.Geometry.Comparison.FiniteMetric.SquaredDistanceGeod
 import DifferentialGeometry.Geometry.Exponential.FiniteMetric.HopfRinow
 import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.Finite.ChartMetric
 
-/-!
-# The convex exhaustion of a complete finite metric with `sec ≥ 0` (S-BUS, finite part)
-
-For a complete metric `g` of class `C^{r+1}` (`2 ≤ r`) with `sec ≥ 0` whose length distance is the
-ambient distance (`hnorm`):
-
-* `convexOn_busemann_geodesicFlow`: every Busemann function is convex along every geodesic (any
-  speed; CM-CHAIN's squared-distance convexity and the metric kernel);
-* `convexOn_rayExhaustion_geodesicFlow`: so is `f = rayExhaustion o` (the unit-speed hypothesis of
-  the frozen interface is dropped; the verbatim form is an `example`);
-* `isTotallyConvexFinite_rayExhaustion_sublevel`, `isCompact_rayExhaustion_sublevel` and the frozen
-  `isCompact_isTotallyConvexFinite_rayExhaustion_sublevel`: the sublevels `C_t = {f ≤ t}` are compact
-  and totally convex. Compactness: escaping points of `C_t` give unit segments from `o`; a limit of
-  their initial vectors spans a ray inside `C_t` along which `f` grows without bound.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -44,8 +28,6 @@ attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddC
 
 variable {r : ℕ∞}
 
-/-- Every Busemann function is convex along every geodesic of a complete finite metric with
-`sec ≥ 0` (any speed). -/
 theorem convexOn_busemann_geodesicFlow
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -57,9 +39,6 @@ theorem convexOn_busemann_geodesicFlow
     fun s => FiniteComparison.convexOn_inner_mul_sq_sub_sq_dist_geodesicFlow_finite g hr hnorm
       hsec p (c s)
 
-/-- **S-BUS.** The convex exhaustion `f = rayExhaustion o` is convex along every geodesic of a
-complete finite metric with `sec ≥ 0`. Strengthening of the frozen interface: no unit-speed
-hypothesis. -/
 theorem convexOn_rayExhaustion_geodesicFlow
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -70,17 +49,6 @@ theorem convexOn_rayExhaustion_geodesicFlow
   convexOn_rayExhaustion_comp o convex_univ fun _ hc _ =>
     convexOn_busemann_geodesicFlow g hr hnorm hsec hc p
 
-/-- The frozen interface form (unit speed), kept verbatim. -/
-example
-    (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
-    (hr : 2 ≤ r)
-    (hnorm : ∀ (x : M) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w)))
-    (hsec : ∀ y : M, ∀ w₁ w₂ : TangentSpace I y, 0 ≤ g.sectionalCurvature y w₁ w₂)
-    (o : M) (p : TangentBundle I M) (_hp : g.inner p.proj p.snd p.snd = 1) :
-    ConvexOn ℝ univ (fun t => rayExhaustion o (g.geodesicFlow p t).proj) :=
-  convexOn_rayExhaustion_geodesicFlow g hr hnorm hsec o p
-
-/-- The sublevels of the convex exhaustion are totally convex. -/
 theorem isTotallyConvexFinite_rayExhaustion_sublevel
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -92,7 +60,6 @@ theorem isTotallyConvexFinite_rayExhaustion_sublevel
     (fun p ℓ _ => (convexOn_rayExhaustion_geodesicFlow g hr hnorm hsec o p).subset
       (subset_univ _) (convex_Icc 0 ℓ)) t
 
-/-- The sublevels of the convex exhaustion are compact. -/
 theorem isCompact_rayExhaustion_sublevel
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -108,7 +75,6 @@ theorem isCompact_rayExhaustion_sublevel
   have hmem : ∀ (P : TangentBundle I M) (τ : ℝ), (P, τ) ∈ g.geodesicFlowDomain := fun P τ => by
     rw [hD]; exact mem_univ _
   have : ProperSpace M := (Bundle.ContMDiffRiemannianMetric.hopfRinow_finite g hr hnorm).1
-  -- the case `0 ≤ k`
   have key : ∀ k : ℝ, 0 ≤ k → IsCompact {x : M | rayExhaustion o x ≤ k} := by
     intro k hk
     set C := {x : M | rayExhaustion o x ≤ k} with hC
@@ -132,7 +98,6 @@ theorem isCompact_rayExhaustion_sublevel
     have hseg := fun n => Bundle.ContMDiffRiemannianMetric.exists_unit_segment_expMap g hr hnorm
       o (x n)
     choose u hu hiso hend using hseg
-    -- points of the segments lie in `C`
     have hsegC : ∀ n, ∀ s ∈ Icc 0 (dist o (x n)),
         g.expMap (⟨o, s • u n⟩ : TangentBundle I M) ∈ C := by
       intro n s hs
@@ -143,7 +108,6 @@ theorem isCompact_rayExhaustion_sublevel
       refine hconv _ (dist o (x n)) dist_nonneg hoC ?_ s hs
       rw [← hflow, hend n]
       exact hx n
-    -- a limit of the initial vectors
     have hS := DifferentialGeometry.Geometry.Collapse.isCompact_finite_unitSphere g o
     obtain ⟨u₀, -, φ, hφ, hlim⟩ := hS.tendsto_subseq (x := u) (fun n => hu n)
     have hcontE : Continuous (fun v : E => g.expMap (⟨o, v⟩ : TangentBundle I M)) := by
@@ -166,7 +130,6 @@ theorem isCompact_rayExhaustion_sublevel
       linarith
     have hev : ∀ s : ℝ, ∀ᶠ n in atTop, s ≤ dist o (x (φ n)) := fun s =>
       hdiv.eventually (eventually_ge_atTop s)
-    -- the limit curve is an isometric ray in `C`
     have hc₀C : ∀ s, 0 ≤ s → c₀ s ∈ C := fun s hs =>
       (hclosed k).mem_of_tendsto (hpt s) ((hev s).mono fun n hn => hsegC (φ n) s ⟨hs, hn⟩)
     have hc₀iso : ∀ s, 0 ≤ s → ∀ t, 0 ≤ t → dist (c₀ s) (c₀ t) = |s - t| := by
@@ -193,8 +156,6 @@ theorem isCompact_rayExhaustion_sublevel
   · exact (key 0 le_rfl).of_isClosed_subset (hclosed t) fun x hx =>
       (show rayExhaustion o x ≤ t from hx).trans (le_of_not_ge ht)
 
-/-- **S-BUS (frozen interface).** The sublevels of the convex exhaustion are compact and totally
-convex (the sets `C_t` of LFR21). -/
 theorem isCompact_isTotallyConvexFinite_rayExhaustion_sublevel
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)

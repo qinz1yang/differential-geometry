@@ -1,29 +1,15 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSideModelCover
-
-/-!
-# The capped solid tori on the filling disc
-
-Lane N2f, side model, step 7 (germ data). The solid torus of side `t` is `germSolid S t (x, u) =
-solMap (x, u)` on the filling disc `discPlanarBase 1` of radius `3`. The torus holonomy `sideHol`
-is `(a, b) ↦ (b⁻¹, b^(e₀ d) a^(e₁))`. On the collar of the disc of depth `s < 1/3` the solid torus
-reads the host collar of the port `sidePort` at depth `s` through `sideHol`
-(`germSolid_collar`), and for `s` below the collar width of the split data it is the side collar of
-the port in the cut carrier (`liftMap_eq_sideCollar`). The solid torus is injective, it covers the
-cap and the core points of the split region on its side, its values are cap points or core points of
-the split region, and the two solid tori meet only on their boundary tori.
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSideModelCover
 
 set_option autoImplicit false
 
 noncomputable section
 open Set Function Metric Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert.ElementaryPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
 
 open SplitTube
 
@@ -62,7 +48,7 @@ def collarHol (k e : ℤ) (he : e = 1 ∨ e = -1) :
       contMDiff_snd).prodMk
       (contMDiff_snd.comp ((germHol k e he).symm.contMDiff.comp contMDiff_fst)))
 
-theorem halfPoint_coord (σ : EuclideanHalfSpace 1) : halfPoint (σ.val 0) σ.2 = σ := by
+theorem halfPoint_coord (σ : EuclideanHalfSpace 1) : halfSpacePoint (σ.val 0) σ.2 = σ := by
   apply Subtype.ext
   ext i
   fin_cases i
@@ -89,15 +75,15 @@ theorem hostPt_collar_of_lt (l : Fin 3) (θ ν : Circle) {s : ℝ} (hs : 0 ≤ s
     (hδ : s < (E.splitData h).δ) :
     E.hostPt h (planarCollarFormula 3 l ((θ : ℂ), s)) ν =
       E.toTorus.sideCollar (E.standardPort (E.hostPiece j b) h.2.1 l).val
-        ((θ, ν), halfPoint s hs) := by
-  have hp : ((θ, ν), halfPoint s hs) ∈ halfCollarSource := hs1
+        ((θ, ν), halfSpacePoint s hs) := by
+  have hp : ((θ, ν), halfSpacePoint s hs) ∈ halfCollarSource := hs1
   have e1 := TorusPresentation.pieceCollar_apply E.toTorus (E.hostPiece j b)
     (E.standardPort (E.hostPiece j b) h.2.1 l) hp
-  have e2 := (E.splitData h).hH l ((θ, ν), halfPoint s hs) hp hδ
+  have e2 := (E.splitData h).hH l ((θ, ν), halfSpacePoint s hs) hp hδ
   rw [← e1, e2]
   change ((E.splitData h).ΘH (clampPants (planarCollarFormula 3 l ((θ : ℂ), s)), ν) :
       E.toTorus.cutCarrier.Carrier) =
-    ((E.splitData h).ΘH (pantsPlanarBase.{u}.collar l (θ, halfPoint s hs), ν) :
+    ((E.splitData h).ΘH (pantsPlanarBase.{u}.collar l (θ, halfSpacePoint s hs), ν) :
       E.toTorus.cutCarrier.Carrier)
   rw [pantsCollar_eq l hs hs1]
 
@@ -105,7 +91,7 @@ theorem liftMap_eq_sideCollar (t : Bool) (θ u : Circle) {s : ℝ} (hs : 0 ≤ s
     (hδ : s < (E.splitData h).δ) :
     (E.splitCharts h hlin).liftMap t ((3 - 3 * s / 2 : ℝ) • (θ : ℂ), u) =
       E.toTorus.cutMap (E.toTorus.sideCollar (E.portSide' h t)
-        (E.sideHol h hlin (θ, u), halfPoint s hs)) := by
+        (E.sideHol h hlin (θ, u), halfSpacePoint s hs)) := by
   have hn := norm_three_sub_smul (s := s) (by linarith) θ
   rw [SplitCharts.liftMap_of_gt _ t (by rw [hn]; linarith)]
   unfold SplitCharts.liftH
@@ -134,7 +120,7 @@ theorem embedding_clampDisc {z : ℂ} (hz : ‖z‖ ≤ 3) :
   congrArg ULift.down (clampDisc_val hz)
 
 theorem embedding_collar (θ : Circle) {s : ℝ} (hs : 0 ≤ s) (hs1 : s < 1) :
-    (discPlanarBase.{u} 1).embedding ((discPlanarBase.{u} 1).collar 0 (θ, halfPoint s hs)) =
+    (discPlanarBase.{u} 1).embedding ((discPlanarBase.{u} 1).collar 0 (θ, halfSpacePoint s hs)) =
       (3 - 3 * s / 2 : ℝ) • (θ : ℂ) := by
   rw [discCollar_eq hs hs1]
   exact embedding_clampDisc (by rw [norm_three_sub_smul (by linarith)]; linarith)
@@ -161,7 +147,7 @@ theorem germSolid_injective (t : Bool) : Injective (germSolid S t) := by
   exact Prod.ext (embedding_injective e1) e2
 
 theorem germSolid_collar (t : Bool) (p : Torus) (s : ℝ) (hs : 0 ≤ s) (hs3 : s < 1 / 3) :
-    germSolid S t ((discPlanarBase.{u} 1).collar 0 (p.1, halfPoint s hs), p.2) =
+    germSolid S t ((discPlanarBase.{u} 1).collar 0 (p.1, halfSpacePoint s hs), p.2) =
       coreMap K (E.hostMap h (planarCollarFormula 3 (sidePort (E.hostSide h) t)
         (((E.sideHol h hlin p).1 : ℂ), 1 * s), (E.sideHol h hlin p).2)) := by
   have hn := norm_three_sub_smul (s := s) (by linarith) p.1
@@ -204,4 +190,4 @@ theorem germSolid_boundary_of_eq (q q' : (discPlanarBase.{u} 1).surface.Carrier 
     (norm_embedding_le q'.1) he
   exact ⟨onSolidBoundary_of_norm h1, onSolidBoundary_of_norm h2⟩
 
-end GC.Seifert.ElementaryPresentation
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation

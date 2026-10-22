@@ -1,32 +1,20 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageOfBundlesCircle74
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageRestrictOCL
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0Edges
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySphereRecCertFields2
-
-/-!
-# Draft 74, G5 step 4: the edge component models over `⊤` from an existing edge bundle
-
-Lane S-JUNCTIONS2 (suffix `_JN74`). `edgeModels_ofBundles74`: an `EdgeComponentModels P` of an
-existing edge bundle gives the `EdgeComponentModels` of the restricted bundle of the whole-base cut
-(`edgeBundle74` over `⊤`): the components, endpoints and parametrizations are carried along the open
-embedding `val : ↥⊤ → P.Base` (`actualComponentEquiv_OCL`, `isSmoothEmbedding_codRestrict_opens`),
-the handles and circle trivializations are literally the same maps. Set lemmas: over `⊤` the disk,
-rim, whole component and whole vertical of the restricted bundle are those of `P`.
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySphereRecCertFields2
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 local instance diskChartsModelsJN74 : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
@@ -41,13 +29,11 @@ variable (Z : ZeroDomains W) (C : CuspCores W E) (Sl : SlimStage74 W)
   (hreq : Sl.slabImage ∪ Sl.facePoints ⊆ interior K₃)
   (hfaces : Disjoint (frontier K₃) Sl.facePoints)
 
-/-- The restricted edge bundle of the whole-base cut of an existing edge bundle. -/
 abbrev edgeBundleOfBundles74 : EdgeBundle W :=
   edgeBundle74 (SmoothStageGeometry74.ofBundles74 Z C Sl P R)
     (StageCutChoice74.ofBundles74 Z C Sl P R hP K₃ D₃ hK hD hD₃ hreq hfaces)
     (edgeCutFacts_ofBundles74 Z C Sl P R hP K₃ D₃ hK hD hD₃ hreq hfaces)
 
-/-- The disk of the restricted bundle is the disk of `P`. -/
 theorem disk_ofBundles74 (c : (⊤ : TopologicalSpace.Opens P.Base)) :
     (edgeBundleOfBundles74 Z C Sl P R hP K₃ D₃ hK hD hD₃ hreq hfaces).disk c = P.disk c.1 := by
   ext z
@@ -58,7 +44,6 @@ theorem disk_ofBundles74 (c : (⊤ : TopologicalSpace.Opens P.Base)) :
     exact ⟨⟨y.1, (EdgeStage74.ofBundle74 P).mem_restrictParent_of y.2
       (TopologicalSpace.Opens.mem_top _)⟩, ⟨Subtype.ext h1, h2⟩, rfl⟩
 
-/-- The rim of the restricted bundle is the rim of `P`. -/
 theorem rim_ofBundles74 (c : (⊤ : TopologicalSpace.Opens P.Base)) :
     (edgeBundleOfBundles74 Z C Sl P R hP K₃ D₃ hK hD hD₃ hreq hfaces).rim c = P.rim c.1 := by
   ext z
@@ -69,7 +54,6 @@ theorem rim_ofBundles74 (c : (⊤ : TopologicalSpace.Opens P.Base)) :
     exact ⟨⟨y.1, (EdgeStage74.ofBundle74 P).mem_restrictParent_of y.2
       (TopologicalSpace.Opens.mem_top _)⟩, ⟨Subtype.ext h1, h2⟩, rfl⟩
 
-/-- The edge piece of the restricted bundle is the edge piece of `P`. -/
 theorem edgePiece_ofBundles74 :
     (edgeBundleOfBundles74 Z C Sl P R hP K₃ D₃ hK hD hD₃ hreq hfaces).edgePiece = P.edgePiece := by
   ext z
@@ -80,7 +64,6 @@ theorem edgePiece_ofBundles74 :
     exact ⟨⟨y.1, (EdgeStage74.ofBundle74 P).mem_restrictParent_of y.2
       (TopologicalSpace.Opens.mem_top _)⟩, ⟨h1, h2⟩, rfl⟩
 
-/-- The vertical face of the restricted bundle is the vertical face of `P`. -/
 theorem vertical_ofBundles74 :
     (edgeBundleOfBundles74 Z C Sl P R hP K₃ D₃ hK hD hD₃ hreq hfaces).vertical = P.vertical := by
   ext z
@@ -95,7 +78,6 @@ end Setup
 
 section Components
 
-/-- Over `⊤` the components of `val⁻¹ S` are the preimages of the components of `S`. -/
 def baseComponentEquiv74 {B : Type u} [TopologicalSpace B] (S : Set B) :
     ActualComponent S ≃ ActualComponent (Subtype.val ⁻¹' S : Set (⊤ : TopologicalSpace.Opens B)) :=
   (actualComponentEquivOfEq_OCL (image_preimage_eq_of_subset
@@ -109,7 +91,6 @@ theorem baseComponentEquiv74_val {B : Type u} [TopologicalSpace B] (S : Set B)
   change Subtype.val ⁻¹' (actualComponentEquivOfEq_OCL _ C).1 = _
   rw [actualComponentEquivOfEq_OCL_val]
 
-/-- The frontier points of `val⁻¹ S` over `⊤` are the frontier points of `S`. -/
 def frontierTopEquiv74 {B : Type u} [TopologicalSpace B] (S : Set B) :
     {c : B // c ∈ frontier S} ≃
       {c : (⊤ : TopologicalSpace.Opens B) // c ∈ frontier (Subtype.val ⁻¹' S : Set _)} :=
@@ -141,7 +122,6 @@ variable (Z : ZeroDomains W) (C : CuspCores W E) (Sl : SlimStage74 W)
   (hreq : Sl.slabImage ∪ Sl.facePoints ⊆ interior K₃)
   (hfaces : Disjoint (frontier K₃) Sl.facePoints)
 
-/-- The whole component of the restricted bundle over the carried component. -/
 theorem wholeComponent_ofBundles74 (C' : ActualComponent P.cbase) :
     (edgeBundleOfBundles74 Z C Sl P R hP K₃ D₃ hK hD hD₃ hreq hfaces).wholeComponent
       (baseComponentEquiv74 P.cbase C') = P.wholeComponent C' := by
@@ -154,8 +134,6 @@ theorem wholeComponent_ofBundles74 (C' : ActualComponent P.cbase) :
     exact ⟨⟨y.1, (EdgeStage74.ofBundle74 P).mem_restrictParent_of y.2
       (TopologicalSpace.Opens.mem_top _)⟩, ⟨(hv _).2 h1, h2⟩, rfl⟩
 
-
-/-- The whole vertical face of the restricted bundle over the carried component. -/
 theorem wholeVertical_ofBundles74 (C' : ActualComponent P.cbase) :
     (edgeBundleOfBundles74 Z C Sl P R hP K₃ D₃ hK hD hD₃ hreq hfaces).wholeVertical
       (baseComponentEquiv74 P.cbase C') = P.wholeVertical C' := by
@@ -168,7 +146,6 @@ theorem wholeVertical_ofBundles74 (C' : ActualComponent P.cbase) :
     exact ⟨⟨y.1, (EdgeStage74.ofBundle74 P).mem_restrictParent_of y.2
       (TopologicalSpace.Opens.mem_top _)⟩, ⟨(hv _).2 h1, h2⟩, rfl⟩
 
-/-- The fibres of the restricted circle bundle over `⊤`. -/
 theorem fibre_ofBundles74
     (hsat : (StageCutChoice74.ofBundles74 Z C Sl P R hP K₃ D₃ hK hD hD₃ hreq hfaces).M₃ =
       (StageCutChoice74.ofBundles74 Z C Sl P R hP K₃ D₃ hK hD hD₃ hreq hfaces).circleRegion)
@@ -185,7 +162,6 @@ theorem fibre_ofBundles74
     exact ⟨⟨y.1, (StageProj74.ofCircleBundle74 R).mem_restrictParent_of y.2
       (TopologicalSpace.Opens.mem_top _)⟩, Subtype.ext hy, rfl⟩
 
-/-- **The component models of the restricted bundle** from those of the bundle. -/
 def edgeModels_ofBundles74 (M : EdgeComponentModels P) :
     EdgeComponentModels (edgeBundleOfBundles74 Z C Sl P R hP K₃ D₃ hK hD hD₃ hreq hfaces) where
   intervalCount := M.intervalCount
@@ -267,4 +243,4 @@ def edgeModels_ofBundles74 (M : EdgeComponentModels P) :
 
 end Models
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

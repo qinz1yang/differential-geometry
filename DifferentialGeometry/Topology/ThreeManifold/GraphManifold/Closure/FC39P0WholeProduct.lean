@@ -2,55 +2,20 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0F
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyFC42Models
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Transport
 
-/-!
-# FC39 producer, GROUP G-product (review 56, D56-5): the whole-product strong certificate
-
-External review 56 (§4.2, disposition D56-5): `exists_certificate_of_product_strong` (frozen targets
-T:160–168) is product geometry without any analytic premise; the whole-product shape (T:214–226)
-proceeds after its three contract fixes of review 49 (F.8, §6.2): (1) the genuine EMPTY circle
-region as output, (2) the correspondence of the two product ends with the numbering of `B`, (3) shape
-and `RimProduct` on the SAME certificate. FC39-FIX2 revised the target accordingly
-(`build-logs/scratch/FC39-FIX2/TargetsV2.lean`, `exists_certificate_of_product_shape_v2`) and proved
-the end equivalence (`exists_productEndEquiv`) and `strongOfHandleCount`
-(`FC39P0FixProduct.lean`); no whole-product certificate existed in the tree. It is constructed here,
-for ANY nearly cuspidal boundary `B` of `W` and ANY diffeomorphism
-`e : annulus × S¹ ≃ₘ W`:
-
-* `wholeProductPiece e` — the piece `annulus × S¹` mapped by `e` (an embedding, image all of `W`);
-  the vertex `wholeProductVertex e = .cuspCore (wholeProductPiece e) ι` with the product parameter
-  `ι = annulusCircleCarrierDiffeomorphTorusInterval.symm` (FC42 B13); its model boundary image is
-  `∂W` (`wholeProductVertex_boundaryImage`); the end `b` of its product is the end torus
-  `e '' doubleCuspBoundary (if b then 1 else 0)` (`wholeProductVertex_end`);
-* `wholeProductPorts B e` — the ports: the product boundary tori `productBoundaryTori 2` transported
-  by `e` and renumbered by the partition equivalence with `B.component`, so that the port `i` IS the
-  component `B.component i` (`wholeProductPorts_range`);
-* `wholeProductCertificate B e` — one cusp-core vertex covering `W`, the canonical empty circle region
-  `CircleRegion.empty W`, the faces `Fin B.count` with face `i` the port torus `i` of kind
-  `.external i`, owned by the vertex; no handles, edge circles, seams, arcs or loops;
-  `wholeProductStrongCertificate B e` — the same certificate with its (vacuous) rim-product clause.
-
-Main theorems: **`exists_certificate_of_product_shape_v2`** (the revised shape of FC39-FIX2,
-proved), **`exists_certificate_of_product_strong`** (T:160–168, verbatim) and
-`exists_certificate_of_product_shape` (T:214–226, verbatim), both from the revised shape.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open DifferentialGeometry.Geometry.Collapse
 open Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
-/-! ## Boundary tori: torus images, renumbering -/
-
-/-- The boundary torus `i` lies in the collar target `i`. -/
 theorem boundaryTori_torusMap_mem_target_GI {C : CompactCarrier.{u}} {n : ℕ} (T : BoundaryTori C n)
     (i : Fin n) (t : Torus) : T.torusMap i t ∈ (T.collar i).target :=
   (T.collar i).map_source (by
@@ -58,13 +23,11 @@ theorem boundaryTori_torusMap_mem_target_GI {C : CompactCarrier.{u}} {n : ℕ} (
     change (0 : ℝ) < 1
     norm_num)
 
-/-- Distinct boundary tori are disjoint. -/
 theorem boundaryTori_range_disjoint_GI {C : CompactCarrier.{u}} {n : ℕ} (T : BoundaryTori C n)
     {i j : Fin n} (hij : i ≠ j) : Disjoint (range (T.torusMap i)) (range (T.torusMap j)) :=
   (T.disjoint hij).mono (range_subset_iff.2 (boundaryTori_torusMap_mem_target_GI T i))
     (range_subset_iff.2 (boundaryTori_torusMap_mem_target_GI T j))
 
-/-- A family of boundary tori renumbered by an equivalence of the indices. -/
 def boundaryToriReindex {C : CompactCarrier.{u}} {m n : ℕ} (T : BoundaryTori C n)
     (τ : Fin m ≃ Fin n) : BoundaryTori C m where
   collar i := T.collar (τ i)
@@ -76,17 +39,13 @@ theorem boundaryToriReindex_torusMap {C : CompactCarrier.{u}} {m n : ℕ} (T : B
     (τ : Fin m ≃ Fin n) (i : Fin m) : (boundaryToriReindex T τ).torusMap i = T.torusMap (τ i) :=
   rfl
 
-/-! ## The product ports -/
-
 variable {W : CompactCarrier.{u}}
 
-/-- The product boundary tori of `annulus × S¹`, transported to `W` by `e`. -/
 def productPortsTransport
     (e : annulusCircleCarrier.{u}.Carrier ≃ₘ⟮annulusCircleCarrier.{u}.model, W.model⟯ W.Carrier) :
     BoundaryTori W 2 :=
   (productBoundaryTori.{u} 2 (Or.inl rfl)).transport e
 
-/-- The transported product tori exhaust `∂W`. -/
 theorem productPortsTransport_image
     (e : annulusCircleCarrier.{u}.Carrier ≃ₘ⟮annulusCircleCarrier.{u}.model, W.model⟯ W.Carrier) :
     (productPortsTransport e).image = W.model.boundary W.Carrier := by
@@ -105,7 +64,6 @@ theorem productPortsTransport_image
     obtain ⟨i, y, rfl⟩ := mem_iUnion.1 hz
     exact mem_iUnion.2 ⟨i, y, rfl⟩
 
-/-- The components of `B` are the transported product tori, under an equivalence of numberings. -/
 theorem exists_productPortsEquiv {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {δ : ℝ}
     (B : NearlyCuspidalBoundary W g K δ)
     (e : annulusCircleCarrier.{u}.Carrier ≃ₘ⟮annulusCircleCarrier.{u}.model, W.model⟯ W.Carrier) :
@@ -119,28 +77,24 @@ theorem exists_productPortsEquiv {g : SmoothRiemannianMetric W.model W.Carrier} 
     B.disjoint (fun _ _ hij => boundaryTori_range_disjoint_GI _ hij)
     (B.covers.trans (productPortsTransport_image e).symm)
 
-/-- The renumbering of the product ports by `B` (a choice of the equivalence above). -/
 def productPortsEquiv {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {δ : ℝ}
     (B : NearlyCuspidalBoundary W g K δ)
     (e : annulusCircleCarrier.{u}.Carrier ≃ₘ⟮annulusCircleCarrier.{u}.model, W.model⟯ W.Carrier) :
     Fin B.count ≃ Fin 2 :=
   Classical.choose (exists_productPortsEquiv B e)
 
-/-- **The ports of the whole product, numbered by `B`.** -/
 def wholeProductPorts {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {δ : ℝ}
     (B : NearlyCuspidalBoundary W g K δ)
     (e : annulusCircleCarrier.{u}.Carrier ≃ₘ⟮annulusCircleCarrier.{u}.model, W.model⟯ W.Carrier) :
     BoundaryTori W B.count :=
   boundaryToriReindex (productPortsTransport e) (productPortsEquiv B e)
 
-/-- **The port `i` is the component `i` of `B`.** -/
 theorem wholeProductPorts_range {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {δ : ℝ}
     (B : NearlyCuspidalBoundary W g K δ)
     (e : annulusCircleCarrier.{u}.Carrier ≃ₘ⟮annulusCircleCarrier.{u}.model, W.model⟯ W.Carrier)
     (i : Fin B.count) : range ((wholeProductPorts B e).torusMap i) = B.component i :=
   (Classical.choose_spec (exists_productPortsEquiv B e) i).symm
 
-/-- The ports exhaust `∂W`. -/
 theorem wholeProductPorts_image {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {δ : ℝ}
     (B : NearlyCuspidalBoundary W g K δ)
     (e : annulusCircleCarrier.{u}.Carrier ≃ₘ⟮annulusCircleCarrier.{u}.model, W.model⟯ W.Carrier) :
@@ -149,9 +103,6 @@ theorem wholeProductPorts_image {g : SmoothRiemannianMetric W.model W.Carrier} {
   simp only [wholeProductPorts_range]
   exact B.covers
 
-/-! ## The whole-product vertex -/
-
-/-- **The whole product as an embedded piece**: `annulus × S¹` mapped by `e`. -/
 def wholeProductPiece
     (e : annulusCircleCarrier.{u}.Carrier ≃ₘ⟮annulusCircleCarrier.{u}.model, W.model⟯ W.Carrier) :
     PieceEmbedding W where
@@ -173,7 +124,6 @@ theorem wholeProductPiece_range
     range (wholeProductPiece e).map = univ :=
   e.surjective.range_eq
 
-/-- **The whole-product vertex**: one cusp core, product parameter FC42 B13. -/
 def wholeProductVertex
     (e : annulusCircleCarrier.{u}.Carrier ≃ₘ⟮annulusCircleCarrier.{u}.model, W.model⟯ W.Carrier) :
     Vertex W :=
@@ -184,14 +134,11 @@ theorem wholeProductVertex_image
     (wholeProductVertex e).image = univ :=
   wholeProductPiece_range e
 
-/-- The model boundary image of the whole-product vertex is `∂W`. -/
 theorem wholeProductVertex_boundaryImage
     (e : annulusCircleCarrier.{u}.Carrier ≃ₘ⟮annulusCircleCarrier.{u}.model, W.model⟯ W.Carrier) :
     (wholeProductVertex e).boundaryImage = W.model.boundary W.Carrier :=
   Diffeomorph.image_boundary (by simp) e
 
-/-- **The ends of the vertex product are the end tori of `e`**: the end `j = 1` (resp. `0`) of
-the product parameter of the whole-product vertex is `e '' doubleCuspBoundary j`. -/
 theorem wholeProductVertex_end
     (e : annulusCircleCarrier.{u}.Carrier ≃ₘ⟮annulusCircleCarrier.{u}.model, W.model⟯ W.Carrier)
     (j : Fin 2) :
@@ -217,10 +164,6 @@ theorem wholeProductVertex_end
     rw [← hy, Prod.mk.eta]
     exact congrArg e (torusMonodromyPolarDiffeomorph.{u}.symm_apply_apply y)
 
-/-! ## The whole-product certificate -/
-
-/-- **The whole-product certificate**: one cusp-core vertex covering `W`, the empty circle region,
-the two ports numbered by `B` as the two external faces, all families empty. -/
 def wholeProductCertificate {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {δ : ℝ}
     (B : NearlyCuspidalBoundary W g K δ)
     (e : annulusCircleCarrier.{u}.Carrier ≃ₘ⟮annulusCircleCarrier.{u}.model, W.model⟯ W.Carrier) :
@@ -358,8 +301,6 @@ def wholeProductCertificate {g : SmoothRiemannianMetric W.model W.Carrier} {K : 
   sphereSeam_region_disjoint c := c.elim0
   sphereSeam_handle_disjoint c := c.elim0
 
-/-- **The whole-product strong certificate**: the same certificate with its (vacuous) rim-product
-clause. -/
 def wholeProductStrongCertificate {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {δ : ℝ}
     (B : NearlyCuspidalBoundary W g K δ)
     (e : annulusCircleCarrier.{u}.Carrier ≃ₘ⟮annulusCircleCarrier.{u}.model, W.model⟯ W.Carrier) :
@@ -372,17 +313,12 @@ theorem wholeProductStrongCertificate_val {g : SmoothRiemannianMetric W.model W.
     (wholeProductStrongCertificate B e).1 = wholeProductCertificate B e :=
   rfl
 
-/-- The external face `i` of the whole-product certificate is the component `i` of `B`. -/
 theorem wholeProductCertificate_face {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ}
     {δ : ℝ} (B : NearlyCuspidalBoundary W g K δ)
     (e : annulusCircleCarrier.{u}.Carrier ≃ₘ⟮annulusCircleCarrier.{u}.model, W.model⟯ W.Carrier)
     (i : Fin B.count) : (wholeProductCertificate B e).face i = B.component i :=
   wholeProductPorts_range B e i
 
-/-- **The numbering of the two ends by `B` on the certificate itself**: under `σ`, the component
-`i` of `B` is the end torus `e '' doubleCuspBoundary (σ i)` of the given product, it is the
-external face `i` (= the port `i`) of the whole-product certificate, and it is the end
-`σ i = 1` of the product parameter of its one cusp-core vertex. -/
 theorem wholeProductCertificate_ends {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ}
     {δ : ℝ} (B : NearlyCuspidalBoundary W g K δ)
     (e : annulusCircleCarrier.{u}.Carrier ≃ₘ⟮annulusCircleCarrier.{u}.model, W.model⟯ W.Carrier) :
@@ -395,13 +331,6 @@ theorem wholeProductCertificate_ends {g : SmoothRiemannianMetric W.model W.Carri
   exact ⟨σ, fun i => ⟨hσ i, wholeProductCertificate_face B e i,
     (hσ i).trans (wholeProductVertex_end e (σ i)).symm⟩⟩
 
-/-! ## The revised shape and the frozen targets -/
-
-/-- **The revised whole-product shape (review 49 F.8 / review 56 D56-5, three points)** — the
-target `exists_certificate_of_product_shape_v2` of FC39-FIX2, PROVED: `B` has two components,
-numbered against the two ends of the GIVEN product `e` by `σ`; the ports numbered by `B`; ONE strong
-certificate whose underlying certificate has the canonical empty circle region, one cusp-core vertex
-covering `W`, two external faces and empty families. -/
 theorem exists_certificate_of_product_shape_v2 {g : SmoothRiemannianMetric W.model W.Carrier}
     {K : ℕ} {δ : ℝ} (B : NearlyCuspidalBoundary W g K δ)
     (e : annulusCircleCarrier.{u}.Carrier ≃ₘ⟮annulusCircleCarrier.{u}.model, W.model⟯ W.Carrier) :
@@ -420,8 +349,6 @@ theorem exists_certificate_of_product_shape_v2 {g : SmoothRiemannianMetric W.mod
     fun _ => ⟨_, _, rfl, wholeProductPiece_range e⟩, count_eq_two_of_productDiffeomorph B e,
     fun f => ⟨f, rfl⟩, rfl, rfl, rfl, rfl, rfl, rfl⟩
 
-/-- **(5) `exists_certificate_of_product_strong` (frozen T:160–168, verbatim)**, from the revised
-shape (the same certificate). -/
 theorem exists_certificate_of_product_strong
     {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {δ : ℝ}
     (B : NearlyCuspidalBoundary W g K δ)
@@ -433,7 +360,6 @@ theorem exists_certificate_of_product_strong
   obtain ⟨-, -, -, E, hE, D, -⟩ := exists_certificate_of_product_shape_v2 B e
   exact ⟨E, ⟨D⟩, hE⟩
 
-/-- **The old whole-product shape (frozen T:214–226, verbatim)**, from the revised one. -/
 theorem exists_certificate_of_product_shape
     {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {δ : ℝ}
     (B : NearlyCuspidalBoundary W g K δ)
@@ -451,4 +377,4 @@ theorem exists_certificate_of_product_shape
   rw [hcirc]
   rfl
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

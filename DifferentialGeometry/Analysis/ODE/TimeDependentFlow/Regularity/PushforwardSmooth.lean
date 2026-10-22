@@ -2,7 +2,6 @@ import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.DiffeomorphismFamily.
 import DifferentialGeometry.Bundle.VectorField.Pushforward
 import Mathlib.Geometry.Manifold.LocalDiffeomorph
 
-
 namespace DifferentialGeometry.Analysis.ODE
 
 open Set Function Bundle
@@ -95,7 +94,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] [CompactSpace M]
-
 
 omit [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in

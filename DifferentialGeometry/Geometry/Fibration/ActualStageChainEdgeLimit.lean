@@ -3,53 +3,13 @@ import DifferentialGeometry.Geometry.Fibration.ActualEdgeHeightFactors
 import DifferentialGeometry.Geometry.Fibration.ActualEdgeWitnessSubsequence
 import DifferentialGeometry.Geometry.Collapse.EdgeDisk.CompactEdgePiece
 
-/-!
-# FDC02's limit step on the chain object (no (JA), no profile-derivative number)
-
-Blueprint `master207B.tex`, FDC02 (`thm:fibration-actual-compact-edge-piece`, B:7246–7283), the
-limit step of its proof, and the (EZ) height calculation of EDP02 (B:6797–6825) that it reuses.
-Everything is about ONE chain `C : Gaf02Chain P …` (it applies unchanged to `Gaf02ChainE.toChain`
-and to `Gaf02ChainEJA`'s projection). Conventions of lane C14-EDP-E:
-`A = proj₀(gafHeightVector (C.E p))`, `s = C.scale`, `T = A/s`, the vertical set of (ED)
-`V = {t ≤ .35Δ} ∪ {s > 0, T ≤ 4Δ}`; `v_j`, `u_j` are the marker and vector of the `j`-th edge
-block of `C.E`; blueprint `c₃` = chain `c 2`.
-
-ROUTE (strengthening of the blueprint's): with the EXACT final marker `v_j(E q) = R_j`, segment
-(AM0) at `E` makes the original cutoff nonzero (so `q ∈ U_j`), and the strict error gives
-`ζ_j(q) > 1 − 1.0001c₃` directly (GAF06 is not needed, hence neither is GAF01's (JA)
-`c₃ < 1/1000`). The height splits at `t = 8Δ`: below, `z₀ = 1` EXACTLY (`edgeMarker_eq_one_EDPE`);
-above, `z₀ = ζ_j χ_{1/2,1}(Σζ) ≥ ζ_j χ_E(1/2) = 3ζ_j/4`, which contradicts `T ≤ 4Δ`. So the
-blueprint's `β = (1 + 2P₀)d < 1/1000` (a smallness of `c₃` against the profile constant `P₀`) is not
-used either; only `c₀, c₃ ≤ 1/512` and `Δ ≥ 1` (the chain's own `numbers` / `std`).
-
-* `lc87EdgeTransition_half_FDC` (`χ_E(1/2) = 3/4`), `edgeSumRamp_ge_FDC` (`χ_{1/2,1} ≥ 3/4` on
-  `[3/4, ∞)`); the number lemmas `fdc02_tangential_numbers_FDC`, `fdc02_height_low_numbers_FDC`,
-  `fdc02_height_high_numbers_FDC`.
-* `Gaf02Chain.isClosed_vertical_FDC`: `V` is closed (`s > 0` everywhere, `T` continuous).
-* `Gaf02Chain.exact_marker_original_FDC`: exact marker and `|u_j(E q)| ≤ 4ΔR_j` ⇒ `q ∈ U_j`,
-  `ζ_j(q) > 1 − 1.0001/512`, `ζ_j(q)|η_j(q)| < 4Δ + 1.0001/512`.
-* `Gaf02Chain.vertical_height_FDC`: in `U_j` with `|η_j| < 8Δ`, `ζ_j > 1 − 1.0001/512`, `q ∈ V` ⇒
-  `t(q) < 4.01Δ`.
-* `Gaf02Chain.fdc02_limit_point_FDC`: exact marker, weak vector bound, `q ∈ V` ⇒ `q ∈ U_j`,
-  `|η_j(q)| < 4.01Δ`, `t(q) < 4.01Δ`, `ζ_j(q) = 1` (FDC01's hypotheses at the limit; no `q ∈ X₂`,
-  `B₂` or `W₂` assumed).
-* `Gaf02Chain.fdc02_limit_FDC` (one witnessing index along `q_n → q`; continuity of `v_j ∘ E`,
-  `|u_j ∘ E|` and closedness of `V`), `Gaf02Chain.fdc02_limit_witness_FDC` (varying witnesses,
-  pigeonhole `exists_strictMono_eq_of_mem_finite_FDC1`).
-* `Gaf02Chain.fdc02_isCompact_FDC`: any `S ⊆ M₂ ∩ V` (`M₂` closed) whose points have a witnessing
-  index (`v_j = R_j`, `|u_j| < 4ΔR_j`, EDP02) and which contains every point of `M₂ ∩ V` satisfying
-  FDC01's hypotheses (`q ∈ U_i`, `|η_i| ≤ 4.01Δ`, `t ≤ 4.01Δ`) is compact (`EdgeDisk` kernel).
-NOT here: `π₂E(q) ∈ W₂ ∩ B₂` for the limit (BASES / FDC01's exact marker), closedness of `M₂`
-(ZSP / GAF07), `C₂`'s 1-manifold structure (EDP05, FC34).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -65,14 +25,12 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] LocalChartPackets.instMetricN LocalChartPackets.instChartedN
   LocalChartPackets.instMetricC
 
-/-- `χ_E(1/2) = 3/4` for the LC87 transition `χ_E = 1 − (1 − smoothTransition)²`. -/
 theorem lc87EdgeTransition_half_FDC : lc87EdgeTransition (1 / 2) = 3 / 4 := by
   rw [lc87EdgeTransition, CutoffProfile.value, CutoffProfile.stem,
     show (1 : ℝ) + 1 / 2 - 1 = 1 / 2 by norm_num,
     DifferentialGeometry.Topology.smoothTransition_half]
   norm_num
 
-/-- CGP01's sum profile `χ_{1/2,1}` is at least `3/4` on `[3/4, ∞)` (no derivative bound). -/
 theorem edgeSumRamp_ge_FDC {x : ℝ} (hx : 3 / 4 ≤ x) :
     3 / 4 ≤ cfsRamp lc87EdgeTransition (1 / 2) 1 x := by
   rw [cfsRamp, ← lc87EdgeTransition_half_FDC]
@@ -80,8 +38,6 @@ theorem edgeSumRamp_ge_FDC {x : ℝ} (hx : 3 / 4 ≤ x) :
   rw [le_div_iff₀ (by norm_num)]
   linarith
 
-/-- The tangential numbers: `ζ > 1 − k`, `ζ|η| < 4Δ + k`, `k ≤ 1.0001/512`, `Δ ≥ 1` give
-`|η| < 4.01Δ`. -/
 theorem fdc02_tangential_numbers_FDC {Δ k ζ η : ℝ} (hΔ : 1 ≤ Δ) (hk : k ≤ 10001 / 5120000)
     (hζ : 1 - k < ζ) (hζη : ζ * |η| < 4 * Δ + k) : |η| < 401 / 100 * Δ := by
   by_contra hcon
@@ -90,8 +46,6 @@ theorem fdc02_tangential_numbers_FDC {Δ k ζ η : ℝ} (hΔ : 1 ≤ Δ) (hk : k
     mul_le_mul hζ.le hcon (by positivity) (by linarith)
   nlinarith
 
-/-- The low height numbers: `F − c₂r < A ≤ 4Δs`, `s < (1 + c₀)r`, `c₀, c₂ ≤ 1/512`, `Δ ≥ 1`
-give `F < 4.01Δr`. -/
 theorem fdc02_height_low_numbers_FDC {Δ r F A s c₀ c₂ : ℝ} (hΔ : 1 ≤ Δ) (hr : 0 < r)
     (hc₀ : c₀ ≤ 1 / 512) (hc₂ : c₂ ≤ 1 / 512) (hA : F - c₂ * r < A) (hAs : A ≤ 4 * Δ * s)
     (hs : s < (1 + c₀) * r) : F < 401 / 100 * Δ * r := by
@@ -103,8 +57,6 @@ theorem fdc02_height_low_numbers_FDC {Δ r F A s c₀ c₂ : ℝ} (hΔ : 1 ≤ �
   have h5 : Δ * (c₀ * r) ≤ Δ * (1 / 512 * r) := mul_le_mul_of_nonneg_left h2 (by linarith)
   nlinarith
 
-/-- The high height numbers: `z ≥ (1 − 1.0001/512)·3/4`, `F > 8Δr`, `zF − c₂r < A ≤ 4Δs`,
-`s < (1 + c₀)r`, `c₀, c₂ ≤ 1/512`, `Δ ≥ 1` are contradictory. -/
 theorem fdc02_height_high_numbers_FDC {Δ r F A s c₀ c₂ z : ℝ} (hΔ : 1 ≤ Δ) (hr : 0 < r)
     (hc₀ : c₀ ≤ 1 / 512) (hc₂ : c₂ ≤ 1 / 512) (hz : (1 - 10001 / 5120000) * (3 / 4) ≤ z)
     (hF : 8 * Δ * r < F) (hA : z * F - c₂ * r < A) (hAs : A ≤ 4 * Δ * s)
@@ -131,8 +83,6 @@ variable {P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' 
     T V}
   {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-/-- **The vertical set of (ED) is closed**: `V = {t ≤ .35Δ} ∪ {s > 0, T ≤ 4Δ}` (`s > 0`
-everywhere, `T = A/s` continuous). -/
 theorem isClosed_vertical_FDC (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
     IsClosed ({p | P.edge.smoothing p / ρ p ≤ 7 / 20 * Δ} ∪ {p | 0 < C.scale p ∧
       EuclideanSpace.proj (0 : Fin 2) (gafHeightVector P.toLocalChartFamily P.zero (C.E p)) /
@@ -150,10 +100,6 @@ theorem isClosed_vertical_FDC (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
   rw [heq]
   exact isClosed_le hT continuous_const
 
-/-- **The original edge block under an exact final marker** (no (JA)): `v_j(E q) = R_j` and
-`|u_j(E q)| ≤ 4ΔR_j` give `q ∈ U_j = B(j, 100ΔR_j)` (segment (AM0) at `E`),
-`ζ_j(q) > 1 − 1.0001/512` and `ζ_j(q)|η_j(q)| < 4Δ + 1.0001/512` (strict error, `ρ(q) ≤ 1.0001R_j`,
-original block `(R_jζ_jη_j, R_jζ_j)`). -/
 theorem exact_marker_original_FDC (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
     (j : P.edge.finite_centres.toFinset) {q : X}
     (hv : blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
@@ -170,7 +116,6 @@ theorem exact_marker_original_FDC (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
     linarith
   have hrj := hρ j.1
   have hζI := cgpEdgeCutoff_mem_Icc P.toLocalChartFamily hΔ0 j.1 q
-  -- (AM0) at the final map: the original cutoff is not zero
   have hζ0 : P.edge.cutoff j.1 q ≠ 0 := by
     intro h0
     have h := C.prefix_am0.2.2 (.inr (.inr j)) q h0
@@ -180,7 +125,6 @@ theorem exact_marker_original_FDC (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
     linarith
   have hball : q ∈ ball j.1 (100 * Δ * ρ j.1) :=
     cgpMarkerCutoff_ne_zero P.toLocalChartFamily hΔ0 (.inr (.inr j)) q hζ0
-  -- the scale at `q`
   have hρq : ρ q ≤ (1 + 1 / 10000) * ρ j.1 := by
     have h1 := (abs_le.mp (scale_ratio_ball_EDPE P hΛ hball)).2
     have h2 : 100 * Δ * Λ ≤ 1 / 10000 := by nlinarith
@@ -194,7 +138,6 @@ theorem exact_marker_original_FDC (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
   have herr := C.stage_error_lt.2.2 q
   have herr' : ‖C.E q - cgpGlobalMap P.toLocalChartFamily P.zero q‖ <
       10001 / 5120000 * ρ j.1 := lt_of_lt_of_le herr hk
-  -- the original edge block at `q`
   have hblk := cgpGlobalMap_edgeBlock P.toLocalChartFamily P.zero j q
   have hm0 : blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
       (.inr (.inr (.inl j))) (cgpGlobalMap P.toLocalChartFamily P.zero q) =
@@ -237,9 +180,6 @@ theorem exact_marker_original_FDC (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
         ρ j.1 * (4 * Δ + 10001 / 5120000) := by linarith
     exact lt_of_mul_lt_mul_left h2 hrj.le
 
-/-- **The height at a point of `V`** ((EZ) without `P₀`): in `U_j` with `|η_j| < 8Δ` and
-`ζ_j > 1 − 1.0001/512`, `q ∈ V` gives `t(q) < 4.01Δ` (`z₀ = 1` for `.3Δ ≤ t ≤ 8Δ`; `t > 8Δ` is
-excluded by `z₀ ≥ 3ζ_j/4`). -/
 theorem vertical_height_FDC (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
     (j : P.edge.finite_centres.toFinset) {q : X} (hball : q ∈ ball j.1 (100 * Δ * ρ j.1))
     (hη8 : |P.edge.coord j.1 q| < 8 * Δ) (hζk : 1 - 10001 / 5120000 < P.edge.cutoff j.1 q)
@@ -290,9 +230,6 @@ theorem vertical_height_FDC (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
       rwa [lt_div_iff₀ hrq] at ht8
     exact fdc02_height_high_numbers_FDC hΔ hrq hc0 hc2 hzlo hP8 (by linarith) hAs hsρ
 
-/-- **FDC02's limit point** (B:7268–7276): the exact final marker `v_j(E q) = R_j`, the WEAK
-bound `|u_j(E q)| ≤ 4ΔR_j` and `q ∈ V` give `q ∈ U_j`, `|η_j(q)| < 4.01Δ`, `t(q) < 4.01Δ` and
-`ζ_j(q) = 1`, without assuming `q ∈ X₂`, `π₂E(q) ∈ B₂` or `W₂`, and without (JA). -/
 theorem fdc02_limit_point_FDC (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
     (j : P.edge.finite_centres.toFinset) {q : X}
     (hv : blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
@@ -313,7 +250,6 @@ theorem fdc02_limit_point_FDC (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
   have ht := C.vertical_height_FDC j hball hη8 hζk hV
   exact ⟨hball, hη, ht, edge_cutoff_eq_one_EDPE P hΔ0 hj hball hη8 (by linarith)⟩
 
-/-- `p ↦ v_j(E p)` is continuous. -/
 theorem continuous_edgeMarker_FDC (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
     (j : P.edge.finite_centres.toFinset) :
     Continuous fun p => blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
@@ -321,7 +257,6 @@ theorem continuous_edgeMarker_FDC (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
   (blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
     (.inr (.inr (.inl j)))).continuous.comp C.stage_smooth.2.2.continuous
 
-/-- `p ↦ |u_j(E p)|` is continuous. -/
 theorem continuous_edgeVector_FDC (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
     (j : P.edge.finite_centres.toFinset) :
     Continuous fun p => ‖blockVectorCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
@@ -329,9 +264,6 @@ theorem continuous_edgeVector_FDC (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
   ((blockVectorCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
     (.inr (.inr (.inl j)))).continuous.comp C.stage_smooth.2.2.continuous).norm
 
-/-- **FDC02's limit step, one witnessing index**: for `q_n → q` with `v_j(E q_n) = R_j`,
-`|u_j(E q_n)| < 4ΔR_j`, `q_n ∈ V`, the limit has `v_j(E q) = R_j`, `|u_j(E q)| ≤ 4ΔR_j`, `q ∈ V`,
-and the conclusions of `fdc02_limit_point_FDC`. -/
 theorem fdc02_limit_FDC (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
     (j : P.edge.finite_centres.toFinset) {qs : ℕ → X} {q : X} (hq : Tendsto qs atTop (𝓝 q))
     (hv : ∀ n, blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
@@ -364,9 +296,6 @@ theorem fdc02_limit_FDC (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
     (Eventually.of_forall fun n => ⟨⟨hv n, (hu n).le⟩, hV n⟩)
   exact ⟨h1, h2, h3, C.fdc02_limit_point_FDC j h1 h2 h3⟩
 
-/-- **FDC02's limit step** (B:7259–7276): for `q_n → q` with witnessing edge indices `w_n`
-(`v_{w_n}(E q_n) = R_{w_n}`, `|u_{w_n}(E q_n)| < 4ΔR_{w_n}`, `q_n ∈ V`), one index `j` (pigeonhole
-over the finite edge family) has the limit conclusions of `fdc02_limit_FDC` at `q`. -/
 theorem fdc02_limit_witness_FDC (C : Gaf02Chain P Kj Ξ Γ S eg c cw) {qs : ℕ → X} {q : X}
     (hq : Tendsto qs atTop (𝓝 q)) (w : ℕ → P.edge.finite_centres.toFinset)
     (hv : ∀ n, blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
@@ -397,10 +326,6 @@ theorem fdc02_limit_witness_FDC (C : Gaf02Chain P Kj Ξ Γ S eg c cw) {qs : ℕ 
     rw [hφj n] at h
     exact h
 
-/-- **FDC02's compactness, reduced to FDC01's hypotheses**: for closed `M₂` and
-`S ⊆ M₂ ∩ V` whose points have a witnessing index (`v_j(E x) = R_j`, `|u_j(E x)| < 4ΔR_j`, EDP02),
-if `S` contains every `x ∈ M₂ ∩ V` with `x ∈ U_i`, `|η_i(x)| ≤ 4.01Δ`, `t(x) ≤ 4.01Δ` for some edge
-centre `i` (what FDC01 + BASES give), then `S` is compact. -/
 theorem fdc02_isCompact_FDC (C : Gaf02Chain P Kj Ξ Γ S eg c cw) {M₂ Sx : Set X}
     (hM₂ : IsClosed M₂)
     (hSK : Sx ⊆ M₂ ∩ ({p | P.edge.smoothing p / ρ p ≤ 7 / 20 * Δ} ∪ {p | 0 < C.scale p ∧

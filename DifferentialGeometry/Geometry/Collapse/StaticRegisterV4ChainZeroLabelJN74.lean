@@ -1,31 +1,16 @@
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainHorizontalDisksJN74
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeCompactDomainEFE
 
-/-!
-# Draft 74, the label of a zero-face endpoint (fields g1, g2 of `JunctionFaceFacts74`, zero case)
-
-Lane S-JUNCTIONS (by S-JUNCTIONS3), G22 (suffix `_JN74`). On the produced stage geometry
-`P = S.closedStagesAt_OCL B hT hεr A zero` and any rows `Rw`, an actual endpoint `e` of the edge
-base whose whole disk lies in the zero face `∂Z_k` with `f₃ ∉ K₃` (case 1 of
-`edge_disk_in_face_EFE`; hypothesis `hk` in chain terms):
-
-* **`zero_label_at_JN74`**: there are a zero index `i` of the rows and a model boundary component
-  `Fm` of its piece with `disk e ⊆ (piece i).map '' Fm` (the disk is preconnected and lies in
-  `pieceBoundary = ψ(∂Z_k)`), and the face `⟨i, Fm⟩` is UNSHARED: a slim end `e'` with
-  `endKind e' = some ⟨i, Fm⟩` has `endSet e' = neighbourSet ⟨i, Fm⟩` (`SlimCutPieces74.shared_eq`)
-  inside a slim piece, i.e. over `D₃ ⊆ K₃`, while the disk has `f₃ ∉ K₃`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry GC.Endpoint GC.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Analysis
 open DifferentialGeometry.Topology.Manifold
-open GC.GraphManifold GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -47,7 +32,6 @@ variable (S : ClosedChainEZRowsSource_RGC K R M δ εr Λz) (B : ClosedBases74 S
   (hT : ClosedStrategyBelowV4 T (closedStrategyCompleteV4C (earlyDataSharedV4 K)))
   (hεr : εr < 1 / 2)
 
-/-- **The label of a zero-face endpoint** (see the module docstring). -/
 theorem zero_label_at_JN74 (A : SmoothStageBases74 S) (zero : ZSP02SmoothExit74 S)
     (Rw : StageCutRows74 (S.closedStagesAt_OCL B hT hεr A zero).A
       (S.closedStagesAt_OCL B hT hεr A zero).cut)

@@ -3,7 +3,7 @@ import DifferentialGeometry.Geometry.Metric.RicciSoliton.GaussianMass
 
 set_option autoImplicit false
 noncomputable section
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff
@@ -43,4 +43,4 @@ theorem scalar_pos_of_normalizedShrinkerMass_ne_one
   lt_of_le_of_ne (normalizedGradientRicciSoliton_scalar_nonneg h x)
     (fun hx => hmass (normalizedShrinkerMass_eq_one_of_scalar_eq_zero h hx.symm))
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

@@ -4,7 +4,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle Filter Set
 open scoped Manifold ContDiff Topology
@@ -500,4 +500,4 @@ theorem lRegularizedAction_second_variation
     rw [hindex]
     ring : 2 * lRegularizedIndex S T alpha Y Y a b = -(∫ s in a..b, J s))
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

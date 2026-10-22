@@ -19,7 +19,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-
 theorem HasWeakRiemannianGradLp.ae_eq [CompactSpace M] [T2Space M]
     {g : SmoothRiemannianMetric I M} {u : M → ℝ}
     {G G' : ∀ x : M, TangentSpace I x}

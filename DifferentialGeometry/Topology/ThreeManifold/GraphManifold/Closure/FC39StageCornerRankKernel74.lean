@@ -1,15 +1,6 @@
 import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 import DifferentialGeometry.Topology.Manifold.OpenSubtype
 
-/-!
-# Draft 74, D74-14 layer 2 (kernel): rank two of `(T, b ∘ q)` from rank two of `(q, T)`
-
-Lane S-JUNCTIONS2 (suffix `_JN74`). D74-14: "rank (`h_F = b_e ∘ f₂`, `db_e ≠ 0`, EDP04's `d(f₂, T)`
-rank two ⟹ descended differential invertible)". The abstract kernel: if `(q, T)` has a surjective
-differential at `x`, `b` has a nonzero differential at `q x` and `r = b ∘ q` near `x`, then the
-differential of the pair `(T, r)` into `ℝ × ℝ` is surjective at `x`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -17,14 +8,13 @@ noncomputable section
 open Set Function Filter
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 section Kernel
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {H : Type*} [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H} {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
-/-- The differential of `f - c` is the differential of `f`. -/
 theorem mfderiv_sub_const_JN74 {f : M → ℝ} {x : M} (c : ℝ) :
     mfderiv I 𝓘(ℝ, ℝ) (fun z => f z - c) x = mfderiv I 𝓘(ℝ, ℝ) f x := by
   by_cases hf : MDifferentiableAt I 𝓘(ℝ, ℝ) f x
@@ -38,7 +28,6 @@ theorem mfderiv_sub_const_JN74 {f : M → ℝ} {x : M} (c : ℝ) :
     rw [mfderiv_zero_of_not_mdifferentiableAt hf, mfderiv_zero_of_not_mdifferentiableAt hg]
     rfl
 
-/-- A nonzero continuous linear functional onto `ℝ` is surjective. -/
 theorem surjective_of_ne_zero_JN74 {F : Type*} [AddCommGroup F] [Module ℝ F] [TopologicalSpace F]
     {L : F →L[ℝ] ℝ} (hL : L ≠ 0) : Surjective L := by
   obtain ⟨w, hw⟩ : ∃ w, L w ≠ 0 := by
@@ -52,8 +41,6 @@ variable {EB : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB] {HB : Type*}
   [TopologicalSpace HB] {IB : ModelWithCorners ℝ EB HB} {B : Type*} [TopologicalSpace B]
   [ChartedSpace HB B]
 
-/-- **The rank kernel (D74-14, layer 2).** If `v ↦ (dq v, dT v)` is onto at `x`, `db ≠ 0` at
-`q x` and `r = b ∘ q` near `x`, then `v ↦ d(T, r) v` is onto `ℝ × ℝ`. -/
 theorem surjective_mfderiv_pair_JN74 {q : M → B} {T r : M → ℝ} {b : B → ℝ} {x : M}
     (hq : MDifferentiableAt I IB q x) (hT : MDifferentiableAt I 𝓘(ℝ, ℝ) T x)
     (hb : MDifferentiableAt IB 𝓘(ℝ, ℝ) b (q x))
@@ -104,4 +91,4 @@ theorem surjective_mfderiv_pair_JN74 {q : M → B} {T r : M → ℝ} {b : B → 
 
 end Kernel
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

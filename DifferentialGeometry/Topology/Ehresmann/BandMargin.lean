@@ -17,7 +17,6 @@ variable {E F H Y : Type*}
   [TopologicalSpace Y] [ChartedSpace H Y] [IsManifold I ∞ Y]
 
 omit [FiniteDimensional ℝ E] in
-/-- Spatial full rank is open jointly in the point and the time parameter. -/
 theorem isOpen_spatial_surjective_mfderiv
     (h : Y × ℝ → F) (hh : ContMDiff (I.prod 𝓘(ℝ)) 𝓘(ℝ, F) ∞ h) :
     IsOpen {x : Y × ℝ | Surjective (mfderiv I 𝓘(ℝ, F) (fun y => h (y, x.2)) x.1)} := by
@@ -78,7 +77,6 @@ theorem isOpen_spatial_surjective_mfderiv
     (extChartAt I x₀.1 x.1) w, ?_⟩
   exact hL.injective hw
 
-/-- An open property holding on a level has one uniform norm margin on a compact set. -/
 theorem exists_norm_margin_of_compact_level
     {X V : Type*} [TopologicalSpace X] [NormedAddCommGroup V]
     {K : Set X} (hK : IsCompact K) {f : X → V} (hf : Continuous f)
@@ -95,7 +93,6 @@ theorem exists_norm_margin_of_compact_level
   exact hball (by simpa only [Metric.mem_ball, dist_eq_norm] using hnorm) ⟨x, ⟨hx, hxu⟩, rfl⟩
 
 omit [FiniteDimensional ℝ E] in
-/-- Level-only spatial transversality gives a uniform band on a compact spatial buffer. -/
 theorem exists_band_margin_of_level_surjective
     (h : Y × ℝ → F) (hh : ContMDiff (I.prod 𝓘(ℝ)) 𝓘(ℝ, F) ∞ h) (a : F)
     (hreg : ∀ τ ∈ Icc (0 : ℝ) 1, ∀ y, h (y, τ) = a →

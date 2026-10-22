@@ -33,8 +33,6 @@ variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
   [T2Space (TangentBundle I M)]
 
-
-
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
   [IsManifold I ∞ M] [SigmaCompactSpace M] [ConnectedSpace M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
@@ -138,8 +136,6 @@ private theorem shiftT_isParallelPerpUnitField_mono
     fun t ht => hξ.2.1 t (Icc_subset_Icc le_rfl hL ht),
     fun t ht => hξ.2.2.1 t (Icc_subset_Icc le_rfl hL ht),
     fun t ht => hξ.2.2.2 t (Icc_subset_Icc le_rfl hL ht)⟩
-
-
 
 omit [ConnectedSpace M] [T2Space (TangentBundle I M)] in
 private theorem shiftT_source_tube
@@ -290,8 +286,6 @@ private theorem shiftT_exists_uniform_cone_radius
   rw [expMapIntrinsic_def, intrinsicGeodesic_smul]
   exact hjoin
 
-
-
 private theorem shiftT_no_escape
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
     {C : Set M} (hC : IsTotallyConvex (I := I) g C) (hCclosed : IsClosed C)
@@ -374,8 +368,6 @@ private theorem shiftT_mem_of_before_after
     field_simp
     ring
   rwa [hval] at hres
-
-
 
 theorem hasOrthogonalBoundaryShiftTangent_relBoundary
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
@@ -698,8 +690,6 @@ theorem hasOrthogonalBoundaryShiftTangent_relBoundary
     _ = tstar := by rw [zero_sub, abs_neg, abs_of_nonneg htstarIcc.1]
     _ ≤ l := htstarIcc.2
 
-
-
 theorem concaveOn_infDist_relBoundary_tangent
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
     (hsec : ∀ z : M, metricRm04At (I := I) g z ∈
@@ -736,8 +726,6 @@ theorem isTotallyConvex_superlevel_infDist_relBoundary_tangent
     (hasOrthogonalBoundaryShiftTangent_relBoundary (I := I) g hEnorm hC hCclosed hBne
       hsupp hrauch hpar)
     (hasOpenCore_relBoundary (I := I) g hEnorm hC) t
-
-
 
 theorem shavingConcavity_of_sec_nonneg
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)

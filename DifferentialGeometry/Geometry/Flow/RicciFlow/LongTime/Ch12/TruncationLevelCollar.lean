@@ -2,15 +2,14 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.TruncationLeve
 
 set_option autoImplicit false
 noncomputable section
-open Set Function Manifold GC.Endpoint DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.Topology.Manifold DifferentialGeometry.Geometry.Hyperbolic GC.LongTime.CuspP1
+open Set Function Manifold DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry DifferentialGeometry.Topology
+  DifferentialGeometry.Topology.Manifold DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff
 universe u
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 variable {H : FiniteVolumeHyperbolicModel.{u}}
 
-/-- **(2) Metric formula on the level-`S` cusp**: `dz² + e^{-(S+z)} q`. -/
 theorem truncationAtLevel_metric_formula_C1 (T : HyperbolicTruncation H) {S : ℝ} (hS : 2 ≤ S)
     (i : Fin T.count) (p : CuspHalfSpace) (v w : TangentSpace halfCollarModel p) :
     H.metric.inner ((truncationAtLevel_C1 T hS).cuspMap i p)
@@ -22,15 +21,10 @@ theorem truncationAtLevel_metric_formula_C1 (T : HyperbolicTruncation H) {S : �
   rw [h1, h2, truncationAtLevel_cusp_torusMetric_C1 T hS i p.1 v.1 w.1, neg_add, Real.exp_add]
   ring
 
-/-- The depth-`D` collar of the level-`S` truncation: `cuspMap_S '' (T² × [0,D])`. -/
 def levelCollar_C1 (T : HyperbolicTruncation H) {S : ℝ} (hS : 2 ≤ S) (i : Fin T.count) (D : ℝ) :
     Set H.Carrier :=
   (truncationAtLevel_C1 T hS).cuspMap i '' (univ ×ˢ {u : EuclideanHalfSpace 1 | u.val 0 ≤ D})
 
-/-- **(2) depth-`D` collar embedding** (`D = 200` is the case used downstream): compact image,
-the parametrization is a smooth embedding (hence a topological embedding on `T² × [0,D]`), the
-collar meets the new core exactly in the boundary torus, and the collars of distinct cusps are
-disjoint. -/
 theorem levelCollar_embedding_C1 (T : HyperbolicTruncation H) {S : ℝ} (hS : 2 ≤ S)
     {D : ℝ} (hD : 0 ≤ D) :
     (∀ i, IsSmoothEmbedding halfCollarModel (𝓡 3) ∞ ((truncationAtLevel_C1 T hS).cuspMap i)) ∧
@@ -59,7 +53,6 @@ theorem levelCollar_embedding_C1 (T : HyperbolicTruncation H) {S : ℝ} (hS : 2 
       exact hD
   · exact (T'.cusp_disjoint hij).mono (hsub i) (hsub j)
 
-/-- Speed of a curve inside the slice at height `z`: `e^{-(S+z)} · q`-speed². -/
 theorem truncationAtLevel_slice_speed_C1 (T : HyperbolicTruncation H) {S : ℝ} (hS : 2 ≤ S)
     (i : Fin T.count) (c : ℝ → Torus) (hc : ContMDiff 𝓘(ℝ, ℝ) torusModel ∞ c) {z : ℝ} (hz : 0 ≤ z)
     (s : ℝ) :
@@ -102,11 +95,6 @@ theorem truncationAtLevel_slice_speed_C1 (T : HyperbolicTruncation H) {S : ℝ} 
   change (0 : ℝ) * 0 + _ = _
   rw [zero_mul, zero_add]
 
-/-- **(3) Cross-section diameter decay, explicit bound.** If `x, y` of the original cusp
-cross-section are joined by a smooth curve of `q`-speed `≤ D`, then the images `cuspMap_S(x,z)`,
-`cuspMap_S(y,z)` in `H` are joined by a smooth curve of `H`-speed `≤ e^{-(S+z)/2} D ≤ e^{-S/2} D`
-(`z ≥ 0`), so the slice at depth `z` has intrinsic diameter `≤ e^{-(S+z)/2} · diam_q → 0`
-as `S → ∞`. -/
 theorem truncationAtLevel_slice_connect_C1 (T : HyperbolicTruncation H) {S : ℝ} (hS : 2 ≤ S)
     (i : Fin T.count) (x y : Torus) {D : ℝ} (c : ℝ → Torus)
     (hc : ContMDiff 𝓘(ℝ, ℝ) torusModel ∞ c) (h0 : c 0 = x) (h1 : c 1 = y)
@@ -128,4 +116,4 @@ theorem truncationAtLevel_slice_connect_C1 (T : HyperbolicTruncation H) {S : ℝ
     rw [this]
     exact mul_le_mul_of_nonneg_left (hD s) (Real.exp_pos _).le
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

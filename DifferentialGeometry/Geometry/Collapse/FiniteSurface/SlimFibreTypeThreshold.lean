@@ -4,30 +4,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimPacketApplications
 import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianHausdorffVolume
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.ScaledMinimizingDirections
 
-/-!
-# LFR20 item 2, the fibre type, threshold form
-
-Blueprint LFR20 (master207A:26358), the compactness-contradiction frame of its proof. For `Δ ≥ 1`,
-`0 < σ ≤ 1/100`, `K ≥ 5`, `r, v > 0` and `A` there is `β₀ > 0` such that for every `β < β₀`, every
-complete connected ORIENTED smooth three-manifold with `Vol B(p, r) ≥ v`, `|∇^k Rm| ≤ A(R)` on
-`B(p, R)` (`k ≤ K`, `R < β⁻¹`), `sec ≥ -β²` on `B(p, β⁻¹)`, every normalized `(1, β)`-splitting
-`α` with factor diameter `≤ 10³Δ` and EVERY slim chart `c` of `α` (LFR19/LFR20's coordinate):
-the ENTIRE zero fibre `{x ∈ B(p, 10⁶Δ) | η x = 0}` is connected and homeomorphic to `S²` or `T²`
-(`slimChart_zeroLevel_sphere_or_torus_threshold`).
-
-Proof: a sequence of counterexamples with `β_n → 0`; the L-CONS merge (B1, oriented:
-`exists_lcons_merge_noncompact_oriented`) gives one subsequence, an oriented limit `N` with
-`sec ≥ 0`, an exact splitting `e : N ≃ᵢ ℓ²(ℝ × W)` tracked by `u_n ∘ j_n → t` and LFR14's comparison
-data; the factor `W` is compact of diameter `≤ 10³Δ` (`compactSpace_splitting_factor_of_limit`);
-then `exists_sphere_or_torus_eventually_slimChart_zeroLevel` contradicts.
-
-The orientation is used only to orient the limit and its surface factor (LFR17 is for oriented
-surfaces); without it `RP²` and the Klein bottle occur (e.g. `RP² × ℝ`).
-
-LC85's producer in threshold form, `exists_slimPacket_threshold`, is in
-`SlimFibreTypeThresholdApplications.lean`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -40,7 +16,7 @@ namespace DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.MetricSmoothing
 open DifferentialGeometry.Geometry.Riemannian
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Integral.Measure
 
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
@@ -54,7 +30,6 @@ local instance nezero_finrank_euclidean_three_threshold_F7LFR20b :
 
 universe u w
 
-/-- **LFR20, fibre type, threshold form.** -/
 theorem slimChart_zeroLevel_sphere_or_torus_threshold {Δ σ : ℝ} (hΔ : 1 ≤ Δ) (hσ : 0 < σ)
     (hσ1 : σ ≤ 1 / 100) (K : ℕ) (hK : 5 ≤ K) {r v : ℝ} (hr : 0 < r) (hv : 0 < v)
     (A : ℝ → ℝ) :

@@ -334,7 +334,6 @@ theorem exists_smooth_arc_attaching_ends
   · filter_upwards [Ioi_mem_nhds hv] with t ht
     exact hgR t (show 1 < t from ht).le
 
-
 private theorem deriv_neg_of_antitone_diffeomorph
     (D : ℝ ≃ₘ[ℝ] ℝ) (hD : Antitone D) (x : ℝ) : deriv D x < 0 := by
   have hd := D.contDiff.differentiable (by simp)
@@ -463,6 +462,5 @@ theorem exists_smooth_arc_eq_endpoint_parameters
     change α₁ (D₁ (L (E x))) = _
     rw [he]
     simp only [f₁, L.apply_symm_apply, D₁.apply_symm_apply]
-
 
 end DifferentialGeometry.Topology

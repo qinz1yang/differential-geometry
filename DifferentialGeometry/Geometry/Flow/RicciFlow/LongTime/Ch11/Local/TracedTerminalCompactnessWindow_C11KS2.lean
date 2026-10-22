@@ -1,22 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.TracedTerminalCompactnessWindow_P6WA
 
-/-!
-# KSW2 G1 / F1：`TracedTerminalCompactness` 窗口版的 Age_β 形（O-CH11-KSW2，后缀 `_C11KS2`）
-
-R-C11-12 D-4：SLT 第一层的深窗假设 `hQa : Q n (s n − a n) → ∞` 换成 **Age_β**
-`hQa : ∃ β : ℝ, 0 < β ∧ ∀ᶠ n in atTop, β ≤ Q n * (s n - a n)`（固定正年龄下界；名字不变）。
-本文件 = `TracedTerminalCompactnessWindow_P6WA` 的副本：
-* 私有 Shi 引理（`TTC:36`）逐字复制（改名 `_age_C11KS2`；它对任意 `θ > 0` 成立，常数含
-  `√(Aθ/4)^{-m}`——`β` 提前固定，无妨，D-5）；
-* `TTC:136` 副本：**改动 (i)+(ii)**——取 buffer 后在叶子里截短 `θ := min θ₁ β`
-  （`6C(Aθ) ≤ 1` 与 `time first ≤ s − θ/Q` 都对 `θ` 向下封闭），原 `hQa.eventually_ge_atTop θ`
-  换成 Age_β 的 `θ ≤ β ≤ Q (s − a)`（`window_start_le_of_age_C11KS2`）；
-* `TTC:223` 副本：只把 `hQa` 透传给 `TTC:136` 副本；`hbuffer` / `hvol` / 结论逐字。
-另给三个小件（`Topology` 命名空间，后续文件共用）：`age_comp_C11KS2`（子列）、`age_of_tendsto_C11KS2`
-（深窗 ⇒ Age，`β = 1`）、`window_start_le_of_age_C11KS2`。
-consumer：`TTC:223` 窗口版 `_P6WA` 由 Age 版推回（`age_of_tendsto_C11KS2`）——新版严格推广旧版。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -28,36 +11,28 @@ open Set Filter
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-
-/-- **Age_β 子列（`_C11KS2`）**：`∃ β > 0, ∀ᶠ i, β ≤ g i` 沿 `φ → ∞` 保持。 -/
 theorem age_comp_C11KS2 {g : ℕ → ℝ} {φ : ℕ → ℕ}
     (h : ∃ β : ℝ, 0 < β ∧ ∀ᶠ i in atTop, β ≤ g i) (hφ : Tendsto φ atTop atTop) :
     ∃ β : ℝ, 0 < β ∧ ∀ᶠ i in atTop, β ≤ g (φ i) :=
   h.imp fun _ hβ => ⟨hβ.1, hφ.eventually hβ.2⟩
 
-/-- **深窗 ⇒ Age_β（`_C11KS2`，`β = 1`）**：旧窗口版假设 `Tendsto g atTop atTop` 推出 Age 形。 -/
 theorem age_of_tendsto_C11KS2 {g : ℕ → ℝ} (h : Tendsto g atTop atTop) :
     ∃ β : ℝ, 0 < β ∧ ∀ᶠ i in atTop, β ≤ g i :=
   ⟨1, one_pos, h.eventually_ge_atTop 1⟩
 
-/-- **Age_β 叶子（`_C11KS2`）**：`θ ≤ β ≤ Q (s − a)` ⇒ `a ≤ s − θ / Q`（代
-`hQa.eventually_ge_atTop θ` + `hwn`）。 -/
 theorem window_start_le_of_age_C11KS2 {Q s a θ β : ℝ} (hQ : 0 < Q) (hθ : θ ≤ β)
     (ha : β ≤ Q * (s - a)) : a ≤ s - θ / Q := by
   have h1 : θ / Q ≤ s - a := (div_le_iff₀ hQ).mpr (by rw [mul_comm]; linarith)
   linarith
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 
-/-- **Age 副本的私有 Shi 引理（`_age_C11KS2`）**：`TTC:36` 私有
-`exists_normalized_curvature_derivative_bounds_of_buffered_backward_traces_window_P6WA` 逐字复制
-（私有不可跨文件调用）。 -/
 private theorem
     exists_normalized_curvature_derivative_bounds_of_buffered_backward_traces_age_C11KS2
     (Phi : ℝ → ℝ) (hPhi : Perelman.AdmissiblePinchingFunction Phi)
@@ -154,8 +129,6 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact
 
-/-- **`TTC:136` 的 Age_β 形（`_age_C11KS2`）**：`…_window_P6WA` 副本，`hQa` 换 Age_β；证明里 buffer 截短
-`θ := min θ₁ β`，`a n ≤ s n − θ / Q n` 由 Age_β 给。其余（guard、pinching 降级、结论）逐字。 -/
 theorem
     exists_terminal_normalized_inner_ball_curvature_derivative_bounds_of_backward_traces_age_C11KS2
     (Phi : ℝ → ℝ) (hPhi : Perelman.AdmissiblePinchingFunction Phi) {C : ℝ≥0}
@@ -244,8 +217,6 @@ theorem
       (inter_subset_inter_right _ hsub)) hn.2.1
     htrace hstart p y hy
 
-/-- **`TTC:223` 的 Age_β 形（`_age_C11KS2`）**：`…_window_P6WA` 副本，`hQa` 换 Age_β，透传给
-`TTC:136` 的 Age 副本；`hbuffer` / `hvol` / 结论逐字。 -/
 theorem exists_terminal_pointed_convergence_of_buffered_backward_traces_age_C11KS2
     (Phi : ℝ → ℝ) (hPhi : Perelman.AdmissiblePinchingFunction Phi) {C : ℝ≥0}
     (H : ℕ → ObservedHistory.{u})
@@ -356,13 +327,4 @@ theorem exists_terminal_pointed_convergence_of_buffered_backward_traces_age_C11K
   exact exists_pointed_convergence_with_uniform_metric_bounds_on_base_components
     X hrho hcompact hjets hvolX
 
-/-- consumer（新版推出旧版，`TTC:223` 窗口版）：`Tendsto ⇒ Age_β`（`β = 1`）。 -/
-example : type_of%
-    @exists_terminal_pointed_convergence_of_buffered_backward_traces_window_P6WA.{u} := by
-  intro Phi hPhi C H last s G L hinit x q Q hq hqQ hQ U a hQa hderiv hfinal hpinch hpinchFinal rho
-    hrho hU hbuffer hvol
-  exact exists_terminal_pointed_convergence_of_buffered_backward_traces_age_C11KS2 Phi hPhi H last
-    s G L hinit x q Q hq hqQ hQ U a (age_of_tendsto_C11KS2 hQa) hderiv hfinal hpinch hpinchFinal
-    hrho hU hbuffer hvol
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

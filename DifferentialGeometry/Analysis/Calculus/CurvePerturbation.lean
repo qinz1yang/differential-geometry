@@ -58,7 +58,6 @@ theorem contDiffOn_curve_spacetime_perturbation
     ((hc.comp contDiffOn_snd (fun _ h => h.2)).sub
       ((hρ.comp contDiffOn_snd (fun _ h => h.2)).smul contDiffOn_fst))
 
-
 theorem exists_pos_curve_perturbation_mem_open
     {c : ℝ × ℝ → F} {p₀ : ℝ × ℝ}
     (φ : ContDiffBump p₀) (hc : ContinuousOn c (closedBall p₀ φ.rOut)) {U : Set F} (hU : IsOpen U)

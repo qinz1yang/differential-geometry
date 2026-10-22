@@ -18,7 +18,7 @@ open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.Tensor.Coordinates
 open scoped Manifold ContDiff Topology NNReal ENNReal
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 universe u uE uH uM
 private local instance (D : ℝ) : SigmaCompactSpace (standardCapWindow D) :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
@@ -78,8 +78,6 @@ private theorem exists_incoming_prefix_terminal_anchor
     trivial⟩
   exact ⟨G₀, L₀, z, A, fun _ => rfl, hinit, hreg, rfl, rfl, fun _ _ _ => rfl⟩
 
-
-
 private def incomingWindowControl
     (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
     (s : ℝ) (G : (H.stage last).IncomingSlab (H.time last) s) (L : G.TerminalLimitMetric)
@@ -122,7 +120,6 @@ private def incomingWindowControl
             metricDerivNorm j (S.base.metric t)
               ((Q.val.metric t).restrictOpen (standardCapWindow D))
               (StandardCap.metric.restrictOpen (standardCapWindow D)) y < η
-
 
 private theorem exists_uniform_incoming_window_curvature_bound
     (C₀ : ℝ) (C : ℝ≥0) (hC₀ : 0 < C₀) :
@@ -249,7 +246,6 @@ private theorem scalar_le_of_normalized_terminal_scalar_bound
     metricScalarAt_localPull, hL, CheegerGromovCompactness.metricScalarAt_restrictOpen] at hh
   change q⁻¹ * metricScalarAt g (Xi x).val.val ≤ C₀ at hh
   rwa [← div_eq_inv_mul, div_le_iff₀ hq] at hh
-
 
 private theorem exists_incoming_window_control_step_of_earlier_prefix
     (Θ P Creset Cstate : ℝ) (C : ℝ≥0) (hΘ : 0 < Θ) (hΘ1 : Θ < 1)
@@ -477,7 +473,6 @@ private theorem incoming_raw_control_of_same_final_prefix
   exact ⟨Ξ,hΞs,hbirth,hmark x Atrace z hanchor.symm,hΞ,gflow,S,
     hslabs,hlast,hS,hSzero,hmetric,hgram,hRm⟩
 
-
 private theorem incoming_window_control_of_restricted_flow
     (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
     (s : ℝ) (G : (H.stage last).IncomingSlab (H.time last) s) (L : G.TerminalLimitMetric)
@@ -558,7 +553,6 @@ private theorem incoming_window_control_of_restricted_flow
     exact localPullMetric_restrictOpenOfSubset_eq _ _ Ξ hΞ ΞD hΞD rfl
   · intro t ht y
     simpa only [nablaKRm04NormSqIntrinsic, nablaKRm04Field_zero, Nat.add_zero] using hFcurv t ht y
-
 
 private theorem incoming_window_control_step_of_final_prefix
     {E H₀ M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -1277,4 +1271,4 @@ theorem exists_uniform_prepared_incoming_cap_window_flow_of_bounded_normalized_t
     parameters records hfixed hlower hdelta hderiv hfinal htime z x.val Atrace hanchor
   exact hflow
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

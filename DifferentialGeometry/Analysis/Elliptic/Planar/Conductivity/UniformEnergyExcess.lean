@@ -16,9 +16,6 @@ open DeGiorgi Laplacian.MetricExtension Parabolic.Euclidean
 
 local notation "V" => EuclideanSpace ℝ (Fin 2)
 
-/-- Uniform scale bounds for the literal supplied weak gradients of a family of
-solutions. Coefficients may vary with the index, but coercivity, oscillation,
-square-root distortion and the full-ball energy bound are common. -/
 theorem exists_uniform_weakGrad_energy_excess_bounds
     {ι : Type*} {R lam L M N M₀ : ℝ} (hR : 0 < R)
     (A : ι → DeGiorgi.EllipticCoeff 2 (Metric.ball (0 : V) R))

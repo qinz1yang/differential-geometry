@@ -1,11 +1,11 @@
 import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Commutation.SecondOrder
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Slotwise
+
 open DifferentialGeometry.Geometry.Curvature
 
 open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
-
 
 open Bundle Manifold Set CovariantDerivative
 open scoped Manifold Topology ContDiff BigOperators

@@ -8,6 +8,7 @@ import DifferentialGeometry.Bundle.PartialMfderiv.Basic
 import DifferentialGeometry.Analysis.Calculus.PartialDerivative.Mixed
 import DifferentialGeometry.Geometry.Coordinates.Calculus.FixedBaseDerivative
 import Mathlib.Geometry.Manifold.VectorBundle.Hom
+
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 
@@ -225,7 +226,6 @@ theorem metricFlatModelInChart_center_isInvertible
   rw [metricFlatModelInChart_center_eq (I := I) g x₀]
   exact ContinuousLinearMap.isInvertible_equiv
 
-
 omit [FiniteDimensional ℝ E] in
 theorem metricFlatModelInChart_contDiffWithinAt
     (g : SmoothRiemannianMetric I M) (x₀ : M) :
@@ -272,7 +272,6 @@ theorem metricFlatModelInChart_contDiffWithinAt
       (x := extChartAt I x₀ x₀) hsymm
   exact hcomp.contDiffWithinAt
 
-
 theorem inverseMetricFlatModelInChart_contDiffWithinAt
     [CompleteSpace E]
     (g : SmoothRiemannianMetric I M) (x₀ : M) :
@@ -294,7 +293,6 @@ noncomputable def inverseMetricFlatModelInChartComponent
     ((ContinuousLinearMap.inverse
         (metricFlatModelInChart (I := I) g x₀ y))
       (LinearMap.toContinuousLinearMap ((Module.finBasis Real E).coord l)))
-
 
 theorem inverseMetricFlatModelInChart_component_contDiffWithinAt
     [CompleteSpace E]
@@ -688,7 +686,6 @@ theorem inverseMetricFlatModelInChart_metricInverseInBasis_center
             · have hji : j ≠ i := fun h => hij h.symm
               simp [hij, hji]
   · exact hsecond i j
-
 
 def metricCompForMetricInFrame
     (g : SmoothRiemannianMetric I M)

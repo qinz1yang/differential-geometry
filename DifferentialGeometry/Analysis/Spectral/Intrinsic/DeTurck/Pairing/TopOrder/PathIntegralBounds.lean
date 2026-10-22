@@ -12,13 +12,12 @@ open Bundle Manifold Set DifferentialGeometry.Tensor0SBundle
 open scoped BigOperators Manifold Topology ContDiff
 
 namespace DifferentialGeometry
-namespace PDE
 namespace RicciFlow
 namespace IntrinsicSpectral
 
 open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.PDE.DeTurck.RicciLinearization
+open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
 open DifferentialGeometry.Analysis.Spectral
 
@@ -101,7 +100,6 @@ theorem ricciDeTurckTopOrderPathIntegral_zero_uniform_bound :
 
 end IntrinsicSpectral
 end RicciFlow
-end PDE
 end DifferentialGeometry
 
 end

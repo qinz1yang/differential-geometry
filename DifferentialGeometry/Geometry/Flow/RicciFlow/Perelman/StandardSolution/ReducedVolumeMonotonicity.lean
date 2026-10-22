@@ -11,11 +11,11 @@ open DifferentialGeometry
 open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Perelman
 open scoped ContDiff ENNReal Manifold Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 variable {E H M : Type*}
   [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -40,7 +40,7 @@ theorem redVolume_lint_of_rm
           (S.base.rm04 t z) ≤ K)
     (tau : ℝ) (htau : 0 < tau)
     (hslab : Icc (T - tau) T ⊆ D.regular) :
-    DifferentialGeometry.PDE.RicciFlow.redVolume S T x tau =
+    DifferentialGeometry.RicciFlow.redVolume S T x tau =
       ∫⁻ Z in lInjDomain S T x tau,
         ENNReal.ofReal (lReducedJacobian S T x Z tau * lSourceDensity S T x)
         ∂modelHaar (E := E) := by
@@ -60,8 +60,8 @@ theorem redVolume_anti_of_rm
           (S.base.rm04 t z) ≤ K)
     {tau₁ tau₂ : ℝ} (htau₁ : 0 < tau₁) (h12 : tau₁ ≤ tau₂)
     (hslab : Icc (T - tau₂) T ⊆ D.regular) :
-    DifferentialGeometry.PDE.RicciFlow.redVolume S T x tau₂ ≤
-      DifferentialGeometry.PDE.RicciFlow.redVolume S T x tau₁ := by
+    DifferentialGeometry.RicciFlow.redVolume S T x tau₂ ≤
+      DifferentialGeometry.RicciFlow.redVolume S T x tau₁ := by
   have htau₂ : 0 < tau₂ := htau₁.trans_le h12
   have hslab₁ : Icc (T - tau₁) T ⊆ D.regular := by
     intro t ht
@@ -141,7 +141,7 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space (TangentBundle I 
 set_option backward.isDefEq.respectTransparency false in
 theorem redVolume_standard_eq {D : RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D) (T : ℝ) (x : M) (tau : ℝ) :
-    DifferentialGeometry.PDE.RicciFlow.redVolume S T x tau = redVolume S T x tau := rfl
+    DifferentialGeometry.RicciFlow.redVolume S T x tau = redVolume S T x tau := rfl
 
 theorem redVolume_anti_of_rm_Ico_of_base_eq
     {D D' : RealTimeInterval}
@@ -163,7 +163,7 @@ theorem redVolume_anti_of_rm_Ico_of_base_eq
     intro sigma hsigma hsub
     obtain ⟨K, hK⟩ := hRm sigma hsigma hsub
     exact ⟨K, fun t ht z => by rw [hbase]; exact hK t ht z⟩
-  have h := DifferentialGeometry.PDE.RicciFlow.redVolume_anti_of_rm (I := I) (M := M)
+  have h := DifferentialGeometry.RicciFlow.redVolume_anti_of_rm (I := I) (M := M)
     (D := D') S' hS' T hg' x hRm' htau₁ h12 hslab
   rw [redVolume_standard_eq (I := I) (M := M) (D := D') S' T x tau₂,
     redVolume_standard_eq (I := I) (M := M) (D := D') S' T x tau₁] at h
@@ -173,6 +173,6 @@ theorem redVolume_anti_of_rm_Ico_of_base_eq
 
 end Perelman
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end

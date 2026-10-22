@@ -14,7 +14,7 @@ open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Metric
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -115,9 +115,9 @@ theorem abs_scalar_derivatives_le_of_scaled_curvature_jets
     (mul_le_mul_of_nonneg_right (by linarith only [hd]) hR0) (Real.sqrt_nonneg _))
     (Real.sqrt_nonneg _)
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 
@@ -144,9 +144,9 @@ theorem curvDerivNormSq_backwardSurvivorIncomingMetric_terminal
     ← localPullMetric_subtype_val, curvDerivNormSq_localPullMetric]
   rfl
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.RetainedCoreHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory
 
 universe u
 
@@ -305,4 +305,4 @@ theorem exists_derivative_gradient_bounds_of_cap_window_trace
   exact ⟨hRG, abs_scalar_derivatives_le_of_scaled_curvature_jets Gk.flow Gk.equation hreg
     hq hB hc y hjG hRG⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.RetainedCoreHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory

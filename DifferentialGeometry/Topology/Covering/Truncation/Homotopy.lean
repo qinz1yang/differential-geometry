@@ -23,9 +23,7 @@ namespace TruncateHomotopy
 
 variable {X : Type*} [TopologicalSpace X]
 
-
 private def truncParam (t₀ t₁ : ℝ) (s : I) : ℝ := min (max (s : ℝ) t₀) t₁
-
 
 private def linParam (t₀ t₁ : ℝ) (s : I) : ℝ := (1 - (s : ℝ)) * t₀ + (s : ℝ) * t₁
 

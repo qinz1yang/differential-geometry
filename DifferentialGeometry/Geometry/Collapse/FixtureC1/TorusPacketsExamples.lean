@@ -1,20 +1,12 @@
 import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusPacketsC14Z
-import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusCircleAdaptedExamples
-
-/-!
-# Explicit consumer of the packet family of the flat torus (S-FIXTURE-C1b, F1, G5 consumer)
-
-On the torus `ℝ³ / (N ℤ ⊕ N ℤ ⊕ 10⁻⁷ ℤ)`, `N = 8·10⁷`, at `R = 1`, `β₂ = 10⁻⁷`, `β₃ = 3/20`,
-`γ = 1/10`, `b = s = 1/1000` (all other parameters of the family are free; set to `0` here):
-`torC1_packets_FXC1 oM : LocalChartPacketsC14Z …` with a NON-EMPTY circle centre set, empty slim,
-edge and zero centre sets, and the circle adapted centre at the origin node.
--/
+import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusCircleAdapted
+import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusCircleFamilyExamples
 
 set_option autoImplicit false
 
 noncomputable section
 
-open Set Function Metric GC.MetricGeometry
+open Set Function Metric DifferentialGeometry.MetricGeometry
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -31,8 +23,6 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] LocalChartPackets.instMetricN LocalChartPackets.instChartedN
   LocalChartPackets.instMetricC
 
-/-- **The packet family of the example torus**, with `γ = 1/10`, `b = s = 1/1000` and every other
-parameter of the family (free for this fixture) set to `0` (`Δ = 1`). -/
 def torC1_packets_FXC1
     (oM : ManifoldOrientation 𝓘(ℝ, E3) (Tor_FXC1 torPeriodsC1_FXC1) 3) :
     LocalChartPacketsC14Z (Tor_FXC1 torPeriodsC1_FXC1) (torMetric_FXC1 torPeriodsC1_FXC1)
@@ -47,13 +37,11 @@ def torC1_packets_FXC1
 
 variable (oM : ManifoldOrientation 𝓘(ℝ, E3) (Tor_FXC1 torPeriodsC1_FXC1) 3)
 
-/-- **The circle family of the packet is non-empty**: the origin node is a centre. -/
 theorem torC1_packets_circle_nonempty_FXC1 : (torC1_packets_FXC1 oM).circle.centres.Nonempty :=
   by
     apply Set.Nonempty.image
     exact ⟨(0, 0), ⟨by simp, by simp⟩⟩
 
-/-- The slim, edge and zero centre sets of the packet are empty. -/
 theorem torC1_packets_others_empty_FXC1 :
     (torC1_packets_FXC1 oM).slim.centres = ∅ ∧ (torC1_packets_FXC1 oM).edge.centres = ∅ ∧
       (torC1_packets_FXC1 oM).zero.centres = ∅ :=

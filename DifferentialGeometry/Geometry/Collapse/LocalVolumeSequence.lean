@@ -9,7 +9,7 @@ noncomputable section
 open Set Metric Filter Bundle Manifold
 open scoped Manifold ContDiff Topology ENNReal
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Metric
-open DifferentialGeometry.Geometry.Comparison.Toponogov GC.MetricGeometry
+open DifferentialGeometry.Geometry.Comparison.Toponogov DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -26,7 +26,6 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-/-- The LC15 binding on the original convergent sequence, without extracting another limit. -/
 theorem eventually_volume_ball_two_lower_of_growing_sectional_bound
     (g : ∀ n, SmoothRiemannianMetric I (Z n))
     (hmetric : ∀ n a b, riemannianEDistOf (g n) a b = ENNReal.ofReal (dist a b))

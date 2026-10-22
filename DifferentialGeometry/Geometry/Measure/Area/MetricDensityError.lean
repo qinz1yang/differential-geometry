@@ -1,7 +1,5 @@
 import DifferentialGeometry.Geometry.Measure.Area.ManifoldDensity
 
-
-
 noncomputable section
 
 open Bundle Manifold DifferentialGeometry
@@ -12,10 +10,6 @@ namespace DifferentialGeometry.Geometry
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-
-
-
-
 
 theorem riemannianAreaDensity_metric_relative_error
     (g h : SmoothRiemannianMetric I M) {δ : ℝ} (hδ : 0 ≤ δ)
@@ -34,10 +28,6 @@ theorem riemannianAreaDensity_metric_relative_error
         (riemannianAreaDensity_nonneg h U z)
   rw [abs_le]
   constructor <;> linarith
-
-
-
-
 
 theorem riemannianAreaDensity_metric_time_error
     (g : SmoothRiemannianMetric I M) {G : ℝ → SmoothRiemannianMetric I M}

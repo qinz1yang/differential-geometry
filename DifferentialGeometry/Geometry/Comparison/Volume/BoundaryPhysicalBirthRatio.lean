@@ -2,11 +2,6 @@ import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorRicciBall
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPositiveRayDistance
 import DifferentialGeometry.Geometry.Comparison.Volume.RadialComparison
 
-/-!
-Actual original-ball Ricci bounds imply model-ratio monotonicity on each G77 birth interval.
-The proof uses physical distance control and the actual interior metric's local Ricci transport.
--/
-
 set_option autoImplicit false
 
 noncomputable section

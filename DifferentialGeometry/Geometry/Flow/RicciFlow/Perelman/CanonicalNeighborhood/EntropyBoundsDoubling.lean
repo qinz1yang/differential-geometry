@@ -120,7 +120,7 @@ theorem local_volume_doubling_of_localDoubling
 
 end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature MeasureTheory
 open DifferentialGeometry.Geometry.Riemannian
@@ -210,4 +210,4 @@ theorem local_entropy_volume_closed [I.Boundaryless]
 
 end StrongContext
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

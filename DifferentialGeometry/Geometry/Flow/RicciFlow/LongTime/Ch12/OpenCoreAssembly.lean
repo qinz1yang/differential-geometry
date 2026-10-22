@@ -7,10 +7,10 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Filter Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.Topology.Manifold DifferentialGeometry.Geometry.Hyperbolic GC.Endpoint
+  DifferentialGeometry.Topology.Manifold DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -23,8 +23,6 @@ theorem endChart_unique_CX1 {i j : Fin T.count} {x : H.Carrier}
   exact Set.disjoint_left.mp (endNeighborhood_disjoint_CX1 T hij)
     ((E i).end_subset hi) ((E j).end_subset hj)
 
-/-- Simultaneously compress the finitely many disjoint ends. The empty family
-uses the identity, so the same construction includes closed models. -/
 def globalCompression_CX1 (x : H.Carrier) : H.Carrier :=
   open Classical in
   if h : ∃ i, x ∈ (E i).chart.target then endCompression_CX1 (E (Classical.choose h)) x else x
@@ -118,7 +116,6 @@ theorem globalCompression_surjective_core_CX1 {y : H.Carrier}
     exact ⟨x, (globalCompression_on_CX1 E hx).trans hxy⟩
   · exact ⟨y, globalCompression_off_CX1 E (fun i hi => hyt ⟨i, hi⟩)⟩
 
-/-- The open subset of the model given by the actual core inclusion. -/
 def openCoreImage_CX1 (T : HyperbolicTruncation H) : TopologicalSpace.Opens H.Carrier :=
   ⟨T.inclusion '' (T.core.interior : Set T.core.Carrier), T.interior_image⟩
 
@@ -133,7 +130,6 @@ def compressionDiffeo_CX1 : Diffeomorph (𝓡 3) (𝓡 3) H.Carrier (openCoreIma
       obtain ⟨x, hx⟩ := globalCompression_surjective_core_CX1 E y.property
       exact ⟨x, Subtype.ext hx⟩⟩
 
-/-- On the open core, the given inclusion is a diffeomorphism onto its image. -/
 def coreInclusionDiffeo_CX1 (T : HyperbolicTruncation H) :
     Diffeomorph T.core.model (𝓡 3) T.core.interior (openCoreImage_CX1 T) ∞ := by
   let f : T.core.interior → H.Carrier := fun x => T.inclusion x.val
@@ -152,13 +148,10 @@ def coreInclusionDiffeo_CX1 (T : HyperbolicTruncation H) :
       obtain ⟨x, hx, heq⟩ := y.property
       exact ⟨⟨x, hx⟩, Subtype.ext heq⟩⟩
 
-/-- HG16: opening the actual truncated core by a smooth stretch in each cusp.
-The map is the given inclusion outside the inward end collars. -/
 def openCoreDiffeo_CX1 (T : HyperbolicTruncation H) :
     Diffeomorph T.core.model (𝓡 3) T.core.interior H.Carrier ∞ :=
   (coreInclusionDiffeo_CX1 T).trans (compressionDiffeo_CX1 (cuspEndChart_CX1 T)).symm
 
-/-- Away from the inward cusp collars the opening is the original inclusion. -/
 theorem openCoreDiffeo_eq_inclusion_CX1 (T : HyperbolicTruncation H)
     (x : T.core.interior)
     (hx : ∀ i, T.inclusion x.val ∉ (cuspEndChart_CX1 T i).chart.target) :
@@ -170,7 +163,6 @@ theorem openCoreDiffeo_eq_inclusion_CX1 (T : HyperbolicTruncation H)
   apply Subtype.ext
   exact (globalCompression_off_CX1 (cuspEndChart_CX1 T) hx).symm
 
-/-- In the closed case there is no stretching. -/
 theorem openCoreDiffeo_eq_inclusion_of_count_zero_CX1 (T : HyperbolicTruncation H)
     (hT : T.count = 0) (x : T.core.interior) :
     openCoreDiffeo_CX1 T x = T.inclusion x.val := by
@@ -178,4 +170,4 @@ theorem openCoreDiffeo_eq_inclusion_of_count_zero_CX1 (T : HyperbolicTruncation 
   intro i
   exact (Nat.not_lt_zero i.val (hT ▸ i.isLt)).elim
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

@@ -259,7 +259,6 @@ private theorem exists_parallel_transport_in_trivialization_on_closed_interval
 
 end CovariantDerivative
 
-
 namespace CovariantDerivative
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -752,7 +751,6 @@ private theorem exists_contMDiffOn_parallel_section_in_trivialization
     (fun p : U => hZ p) (fun p : U => hZpar p) hinitU
   exact ⟨U, hp₀U, hreg⟩
 
-
 private theorem exists_contMDiffOn_parallel_section_endpoint
     (cov : CovariantDerivative I F V) (hcov : ContMDiffCovariantDerivative cov ∞)
     (e : Trivialization F (TotalSpace.proj : TotalSpace F V → M))
@@ -874,7 +872,6 @@ private theorem exists_contMDiffOn_parallel_section_slice
   rcases le_total t t₀ with htt₀ | ht₀t
   · exact (hpair htt₀ ht ht₀).mp hinit
   · exact (hpair ht₀t ht₀ ht).mpr hinit
-
 
 theorem contMDiffOn_parallel_section
     (cov : CovariantDerivative I F V) (hcov : ContMDiffCovariantDerivative cov ∞)

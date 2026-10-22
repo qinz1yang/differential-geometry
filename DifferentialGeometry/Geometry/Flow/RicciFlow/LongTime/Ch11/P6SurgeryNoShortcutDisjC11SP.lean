@@ -1,18 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6CapPushC11SP
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6CollarShortCurveC11SP
 
-/-!
-# O-CH11-NATIVE-SHORT G2：(D4′) buffer no-shortcut，`hshort′` 孪生 + `hdisj` consumer（`_C11SP`）
-
-A2 G5 的 `hshort` binder 原形为假（`w` = core 边界球点 `boundaryOldPoint`，见 G1 文件头），
-故本文件给 G5 的**孪生**（新名字，不改 A2 文件）：`hshort` 换成 `hshort′`（多前件 `hw`；G5 证明里两处
-调用点 `hw` / `hu` 都在作用域），结论与 G5 **逐字相同**（同一 `C_buf = max (1 + 4·Cp/c) Cs`）。
-consumer `surgery_no_shortcut_buffer_of_disj_C11SP` = 孪生 history 层
-+ G6 `hpush_of_disjoint_windows_C11SP`
-（`Cp = 22`）+ G1 `hshort_of_collar_history_C11SP`（`c = min (1/(2K)) ((Dc − TE − 10)/K²)`，
-`Cs = 4K(TE + 13)`，`K = TE + 11`）⇒ 只剩 `hdisj`（PROVISIONAL[hdisj]）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -22,7 +10,7 @@ open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geo
 open DifferentialGeometry.Geometry.Metric
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open private terminal_distance_le_of_interior_curve edist_le_elength from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventCapNoShortcut
@@ -33,9 +21,6 @@ namespace MetricCutCapEvent
 
 variable {P Q : OrientedThreeStage.{u}} {a s : ℝ}
 
-/-- **G2 event twin（PROVISIONAL[hpush, hshort′]）**：A2 G5 `oldTerminal_edist_le_mul_of_buffer_C11SP`
-的孪生，唯一改动 = `hshort` 换成 `hshort′`（多前件 `hw`：`w` 受保护或在某 cap 的 buffer）；
-结论逐字同 G5（同一 `C_buf = max (1 + 4·Cp/c) Cs`）。 -/
 theorem oldTerminal_edist_le_mul_of_buffer_short_C11SP (E : MetricCutCapEvent P Q a s)
     {fixed : StaticCapScaffold} {D ε : ℝ} {m : ℕ}
     (S : ∀ b : E.RetainedBoundaryIndex, E.PresentedStaticCap fixed D m ε b)
@@ -91,7 +76,6 @@ theorem oldTerminal_edist_le_mul_of_buffer_short_C11SP (E : MetricCutCapEvent P 
   by_cases htop : dout = ⊤
   · rw [htop, ENNReal.mul_top (ENNReal.ofReal_pos.mpr (zero_lt_one.trans_le hCb1)).ne']
     exact le_top
-  -- 短曲线情形
   by_cases hnear : (∃ (b₀ : E.RetainedBoundaryIndex) (x : standardCapWindow D),
       StandardCap.transitionEnd < ‖x.val‖ ∧ ‖x.val‖ ≤ StandardCap.transitionEnd + 10 ∧
       (S b₀).window x = E.oldOutput u ∧
@@ -115,7 +99,6 @@ theorem oldTerminal_edist_le_mul_of_buffer_short_C11SP (E : MetricCutCapEvent P 
       rw [DifferentialGeometry.Toponogov.riemannianEDistOf_comm E.terminal.metric,
         DifferentialGeometry.Toponogov.riemannianEDistOf_comm E.outputMetric] at h
       exact h.trans (mul_le_mul' hCsCb le_rfl)
-  -- 远情形：推出 + :846
   simp only [not_or, not_exists, not_and, not_lt] at hnear
   obtain ⟨hfarU, hfarW⟩ := hnear
   set Dr : ℝ := dout.toReal with hDr
@@ -190,9 +173,6 @@ end MetricCutCapEvent
 
 namespace ObservedHistory
 
-/-- **G2 history twin（PROVISIONAL[hpush, hshort′]）**：A2 G5 `surgery_no_shortcut_buffer_C11SP` 的孪生，
-`hshort` 换成 `hshort′`；结论逐字同 G5：
-`∀ δ > 0, ∀ᶠ t ↑ τ, d_{e⁻,t}(pm, qm) ≤ C_buf·d_{e⁺,τ}(pp, qp) + δ`。 -/
 theorem surgery_no_shortcut_buffer_short_C11SP (H : ObservedHistory.{u}) (e : Fin H.eventCount)
     {fixed : StaticCapScaffold} {Dc εc : ℝ} {mc : ℕ}
     (S : ∀ b : (H.event e).RetainedBoundaryIndex,
@@ -261,8 +241,6 @@ theorem surgery_no_shortcut_buffer_short_C11SP (H : ObservedHistory.{u}) (e : Fi
   rw [(H.event e).oldTerminal_eq u, (H.event e).oldTerminal_eq w] at ht
   exact ht.trans (add_le_add hD4 le_rfl)
 
-/-- **G2 consumer（PROVISIONAL[hdisj]）**：(D4′) history 层只剩 `hdisj`——`hpush` 由 G6（`Cp = 22`），
-`hshort′` 由 G1（显式 `c`、`Cs`）付清；结论 = G5 结论在 `Cp = 22`、`c`、`Cs` 处的实例。 -/
 theorem surgery_no_shortcut_buffer_of_disj_C11SP (H : ObservedHistory.{u}) (e : Fin H.eventCount)
     {fixed : StaticCapScaffold} {Dc εc : ℝ} {mc : ℕ}
     (S : ∀ b : (H.event e).RetainedBoundaryIndex,
@@ -302,4 +280,4 @@ theorem surgery_no_shortcut_buffer_of_disj_C11SP (H : ObservedHistory.{u}) (e : 
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

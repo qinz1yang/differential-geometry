@@ -6,7 +6,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle Filter Function MeasureTheory Set
 open scoped ContDiff Manifold Topology
@@ -360,4 +360,4 @@ theorem continuousAt_lRegularizedAction_lRegularizedCurve
   simpa only [Function.comp_def] using
     tendsto_lRegularizedAction_lRegularizedCurve_sequence S hS T x hb hdom hZ hb'
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

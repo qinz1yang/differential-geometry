@@ -1,28 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspFrontComponentBCF
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryReplacementPiecesBCF2K
 
-/-!
-# BCF02 on the v2 objects: the edge piece `P_e = M₂ ∩ X₂` is compact (lane S-BCF03, G20)
-
-The compactness clause of the frozen `bcf02_pieces_BCF02` for the v2 interface
-(`BoundaryGaf02BasesV2`, `BoundaryActualZeroDomains_BIFc`, `BoundaryCompactSlimChoiceV2`): BCF2K's
-`isCompact_edgePiece_BCF2K` is stated on v1's objects (`BoundaryGaf02Bases`,
-`BoundaryInitialCoresSpec`, `BoundaryCompactSlimChoice`); `toV1_BIFc` is conditional (false in
-general), so the proof is re-run on the fields the v2 core keeps under the same names
-(`edge_source_eq`, `edge_localization`, `edge_entry`, `slim_original_subset`,
-`heightRatio_continuous`) with the actual zero domains.
-
-* `BoundaryCompactSlimChoiceV2.isClosed_M₂_BCF`: `M₂` is closed;
-* `BoundaryCompactSlimChoiceV2.zero_exclusion_of_mem_M₂_BCF`: premise hZ of (Repl_∂) from
-  `zero_cover`;
-* `BoundaryCompactSlimChoiceV2.slim_exclusion_of_mem_M₂_BCF`: premise hS of (Repl_∂) from
-  `slabs_subset`;
-* **`BoundaryCompactSlimChoiceV2.isCompact_edgePiece_BCF`**: `IsCompact Kc.edgePiece` under the
-  register premises of BCF2K's theorem (identical list);
-* `BoundaryCompactSlimChoiceV2.isClosed_edgePiece_BCF`: the closed form (`hPe` of
-  `cuspDichotomy_BCF03`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -30,8 +8,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -58,12 +36,9 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
 
 namespace BoundaryCompactSlimChoiceV2
 
-/-- **`M₂` is closed** (v2). -/
 theorem isClosed_M₂_BCF (Kc : BoundaryCompactSlimChoiceV2 Bs) : IsClosed Kc.M₂ :=
   isClosed_sdiff_relInterior_BCF C.isClosed_M₁_BCF Kc.piece
 
-/-- **The zero exclusion on `M₂`** (premise hZ of (Repl_∂), from the actual zero domains'
-`zero_cover`): a point of `W°` in `M₂` is outside every selected zero ball `B(z, .38r_z)`. -/
 theorem zero_exclusion_of_mem_M₂_BCF (Z : BoundaryActualZeroDomains_BIFc C Bs)
     (Kc : BoundaryCompactSlimChoiceV2 Bs) :
     letI := inducedMetricSpace S.completion.metric
@@ -85,8 +60,6 @@ theorem zero_exclusion_of_mem_M₂_BCF (Z : BoundaryActualZeroDomains_BIFc C Bs)
     fun x hx => Or.inl (Z.toInitialCoresSpec_union_BIFc ▸ mem_iUnion.mpr ⟨k, hx⟩)
   exact hq.1 (interior_mono hsub hint)
 
-/-- **The slim exclusion on `M₂`** (premise hS of (Repl_∂), from BCF01's (K)): for `0 ≤ Δ`,
-`0 ≤ σs`, a point `q` of `W°` with `q ∈ M₂` is outside every selected slim region. -/
 theorem slim_exclusion_of_mem_M₂_BCF (Kc : BoundaryCompactSlimChoiceV2 Bs) (hΔ : 0 ≤ Δ)
     (hσs : 0 ≤ σs) :
     letI := inducedMetricSpace S.completion.metric
@@ -153,15 +126,10 @@ theorem slim_exclusion_of_mem_M₂_BCF (Kc : BoundaryCompactSlimChoiceV2 Bs) (h�
     exact hRS p hp hyM
   exact hqM.2 hrel
 
-/-- **`M₂ ⊆ {D ≥ 35}`** (F4b; `M₂ ⊆ M₁`). -/
 theorem M₂_subset_D35_BCF (Kc : BoundaryCompactSlimChoiceV2 Bs) :
     Kc.M₂ ⊆ {p | ENNReal.ofReal 35 ≤ distanceToBoundary W g p} :=
   sdiff_subset.trans (C.M₁_subset_buffer_BGR (⋃ k, C.actualZeroDomain_BIFc k))
 
-/-- **BCF02 on the v2 objects: the actual edge piece `P_e = M₂ ∩ X₂` is compact** (the compactness
-clause of `bcf02_pieces_BCF02`). Numerical premises: exactly those of BCF2K's
-`isCompact_edgePiece_BCF2K` (the step-one–three bounds on the supply's parameters and BCF02's EGP04
-tail requests). -/
 theorem isCompact_edgePiece_BCF (Z : BoundaryActualZeroDomains_BIFc C Bs)
     (Kc : BoundaryCompactSlimChoiceV2 Bs) (hΔ : 2 ≤ Δ)
     (hΛ : 0 ≤ Λ) (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8) (hσc : σc ≤ 1 / 1000)
@@ -246,7 +214,6 @@ theorem isCompact_edgePiece_BCF (Z : BoundaryActualZeroDomains_BIFc C Bs)
   rw [← himg]
   exact hPc.image continuous_subtype_val
 
-/-- **`P_e` is closed** (the form consumed by `cuspDichotomy_BCF03`). -/
 theorem isClosed_edgePiece_BCF (Z : BoundaryActualZeroDomains_BIFc C Bs)
     (Kc : BoundaryCompactSlimChoiceV2 Bs) (hΔ : 2 ≤ Δ)
     (hΛ : 0 ≤ Λ) (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8) (hσc : σc ≤ 1 / 1000)

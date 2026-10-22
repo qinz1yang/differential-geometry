@@ -1,21 +1,12 @@
 import DifferentialGeometry.Geometry.Collapse.GoodAnnulusConeScaleRiemannian
 
-/-!
-# Consumer: the good-annulus cone map in physical units
-
-`exists_good_annulus_riemannian_cone_scale` read in the ORIGINAL distance of the source: every
-late point `p` has a scale `r ∈ [T ρ_α(p), V ρ_α(p)]`, a limit model `b` and a map `φ` to the cone
-`(C, o)` of `(N_b, n_b)` (Hausdorff dimension at most `dim N_b`) whose radial error is at most `δ`
-on the physical ball `B(p, r/δ)`: `|d(φ x, o) - d(x, p)/r| ≤ δ`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 open Set Filter
 open scoped Manifold ContDiff ENNReal Topology
 open DifferentialGeometry.Geometry.Riemannian
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -30,8 +21,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NeZero (Module.finrank ℝ E')]
   {H' : Type*} [TopologicalSpace H'] {I' : ModelWithCorners ℝ E' H'} [I'.Boundaryless]
 
-/-- The LC24 cone map of a Riemannian limit model, in physical units: radial error at most `δ`
-on `B(p, r/δ)` with `r ∈ [T ρ_α(p), V ρ_α(p)]`. -/
 theorem exists_good_annulus_riemannian_radial_error {M : ℕ → Type u}
     [mM : ∀ α, MetricSpace (M α)] [∀ α, ChartedSpace H (M α)] [∀ α, IsManifold I ∞ (M α)]
     (g : ∀ α, SmoothRiemannianMetric I (M α))

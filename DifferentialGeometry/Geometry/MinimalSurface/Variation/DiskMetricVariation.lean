@@ -3,8 +3,6 @@ import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskMetricCoefficien
 import DifferentialGeometry.Geometry.Metric.FamilySectionPairing
 import DifferentialGeometry.Geometry.Metric.ParameterDerivative
 
-
-
 noncomputable section
 
 open Set Function Bundle Manifold DifferentialGeometry
@@ -16,15 +14,10 @@ namespace DifferentialGeometry.Geometry
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-
-
-
 def diskMapMetricVariationDensity (G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (t : ℝ) (U : ℂ → M) (z : ℂ) : ℝ :=
   (deriv (fun r => (G r).inner (U z) (diskMapPartial U z 1) (diskMapPartial U z 1)) t +
     deriv (fun r => (G r).inner (U z) (diskMapPartial U z Complex.I) (diskMapPartial U z Complex.I)) t) / 2
-
-
 
 theorem contDiffOn_metricFamilyDiskPairing
     {D : RealTimeInterval} {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
@@ -43,9 +36,6 @@ theorem contDiffOn_metricFamilyDiskPairing
   rw [← modelWithCornersSelf_prod, chartedSpaceSelf_prod] at h
   exact h.contDiffAt.contDiffWithinAt
 
-
-
-
 theorem hasDerivAt_diskMapAreaDensity_metric
     {D : RealTimeInterval} {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
     (hG : MetricFamilySmoothOn D G) {t : ℝ} (ht : D.regular ∈ 𝓝 t)
@@ -54,8 +44,6 @@ theorem hasDerivAt_diskMapAreaDensity_metric
   have hpair (v w : TangentSpace 𝓘(ℝ, E) (U z)) :=
     (((hG.coeff (U z) v w).contDiffAt ht).differentiableAt (by simp)).hasDerivAt
   exact hasDerivAt_tangentTwoJacobian_at_conformal (hpair _ _) (hpair _ _) (hpair _ _) hconf.1 hconf.2
-
-
 
 theorem contDiffOn_diskMapMetricVariationDensity
     {D : RealTimeInterval} {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
@@ -118,7 +106,6 @@ theorem contDiffOn_diskMapMetricVariationWithinDensity
     exact h.contDiffOn
   exact ((hpair 1).add (hpair Complex.I)).div_const 2
 
-
 private theorem differentiableWithinAt_metric_inner_of_quadratic
     {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M} {T : Set ℝ} {t₀ : ℝ}
     {x : M} (hdiag : ∀ v : TangentSpace 𝓘(ℝ, E) x,
@@ -134,7 +121,6 @@ private theorem differentiableWithinAt_metric_inner_of_quadratic
     ring
   rw [hpolar]
   exact (hdiag (v + w)).sub (hdiag (v - w)) |>.const_mul (1 / 4 : ℝ)
-
 
 theorem hasDerivWithinAt_diskMapAreaDensity_metric_on_Icc
     {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M} {a b t₀ : ℝ} (hab : a < b)
@@ -156,7 +142,6 @@ theorem hasDerivWithinAt_diskMapAreaDensity_metric_on_Icc
     (differentiableWithinAt_metric_inner_of_quadratic hdiag v w).hasDerivWithinAt
   exact hasDerivWithinAt_tangentTwoJacobian_at_conformal (uniqueDiffOn_Icc hab t₀ ht₀)
     (hpair _ _) (hpair _ _) (hpair _ _) hconf.1 hconf.2
-
 
 end DifferentialGeometry.Geometry
 

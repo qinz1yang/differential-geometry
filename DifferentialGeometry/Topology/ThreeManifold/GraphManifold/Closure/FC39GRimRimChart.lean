@@ -3,42 +3,21 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Assembl
 import Mathlib.Analysis.Calculus.Deriv.Slope
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 
-/-!
-# FC39 GROUP G, RIMBOX route B (sheet §3 K4, K7): kernels for the per-end rim charts
-
-Lane FC39-G-RIMBOXc, dispositions D62-3 (d), (g). Four abstract pieces used by the binding
-`FC39GRimRimChartBinding.lean`:
-
-* `CircleBundle.isConnected_fibre_GRIM`, `CircleBundle.range_eq_fibre_GRIM` — the angular part of
-  `target_full` (D62-3 (g)): a compact family of points of one fibre which is relatively open in it
-  (= the fibre ∩ an open set) is the WHOLE fibre (the fibre is connected: the inverse
-  trivialization of `{c} × S¹`);
-* `rimReparam_GRIM` — the scaled reparametrization `(θ, x, y) ↦ (θ, lam x, endCoord b (τ y))`
-  (ONE scale, D62-3 (d)): smooth, injective on a box where `τ' > 0`, with injective differential;
-* `deriv_pos_of_nonneg_right_GRIM` — the inward sign: `q 0 = 0`, `q' 0 ≠ 0`, `q ≥ 0` to the right
-  ⟹ `q' 0 > 0` (`edge_side` gives the sign, `descended_regular` the non-vanishing);
-* `deriv_comp_ne_zero_of_coordinate_GRIM` — `(d ∘ γ)' ≠ 0` for a curve `γ` in a 1-manifold read
-  by a coordinate `φ` with `φ ∘ γ` affine of nonzero slope and `dd ≠ 0`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 variable {W : CompactCarrier.{u}}
 
-/-! ## The angular part of `target_full` -/
-
-/-- A whole fibre of the circle bundle is connected. -/
 theorem CircleBundle.isConnected_fibre_GRIM (R : CircleBundle W) (c : R.Base) :
     IsConnected (R.fibre c) := by
   have hK : ({c} : Set R.Base) ⊆ R.neighborhood c :=
@@ -60,7 +39,6 @@ theorem CircleBundle.isConnected_fibre_GRIM (R : CircleBundle W) (c : R.Base) :
   exact (isConnected_singleton.prod isConnected_univ).image _
     (R.continuous_trivInv_GSAFE c).continuousOn
 
-/-- **A compact family in one fibre which is relatively open in it is the whole fibre.** -/
 theorem CircleBundle.range_eq_fibre_GRIM (R : CircleBundle W) {S : Type*} [TopologicalSpace S]
     [CompactSpace S] [Nonempty S] (f : S → W.Carrier) (hf : Continuous f) {c : R.Base}
     (hfib : range f ⊆ R.fibre c) {T : Set W.Carrier} (hT : IsOpen T) (hfT : range f ⊆ T)
@@ -85,9 +63,6 @@ theorem CircleBundle.range_eq_fibre_GRIM (R : CircleBundle W) {S : Type*} [Topol
     obtain ⟨s⟩ := ‹Nonempty S›
     exact h (hfib ⟨s, rfl⟩) ⟨s, rfl⟩
 
-/-! ## The scaled reparametrization -/
-
-/-- The scaled rim reparametrization `(θ, x, y) ↦ (θ, lam x, endCoord b (τ y))`. -/
 def rimReparam_GRIM (lam : ℝ) (τ : ℝ → ℝ) (b : Bool) (p : Circle × (ℝ × ℝ)) :
     Circle × (ℝ × ℝ) :=
   (p.1, (lam * p.2.1, endCoord b (τ p.2.2)))
@@ -112,7 +87,6 @@ theorem contMDiff_rimReparam_GRIM (lam : ℝ) {τ : ℝ → ℝ} (hτ : ContDiff
     (contDiff_const.mul contDiff_fst).prodMk ((contDiff_endCoord_comp_GRIM hτ b).comp contDiff_snd)
   exact contMDiff_fst.prodMk (hA.contMDiff.comp contMDiff_snd)
 
-/-- Injective on `S¹ × rimBox a` when `τ' > 0` on `[-a, a]`. -/
 theorem rimReparam_injOn_GRIM {lam : ℝ} (hlam : lam ≠ 0) {τ : ℝ → ℝ} (hτ : ContDiff ℝ ∞ τ)
     {a : ℝ} (hτd : ∀ y ∈ Icc (-a) a, 0 < deriv τ y) (b : Bool) :
     InjOn (rimReparam_GRIM lam τ b) {p | p.2 ∈ rimBox a} := by
@@ -135,7 +109,6 @@ theorem rimReparam_injOn_GRIM {lam : ℝ} (hlam : lam ≠ 0) {τ : ℝ → ℝ} 
       ⟨by linarith [(abs_lt.mp hp'.2).1], (abs_lt.mp hp'.2).2.le⟩ hτy
   exact Prod.ext h1 (Prod.ext hx hy)
 
-/-- Injective differential where `τ' ≠ 0`. -/
 theorem rimReparam_mfderiv_injective_GRIM {lam : ℝ} (hlam : lam ≠ 0) {τ : ℝ → ℝ}
     (hτ : ContDiff ℝ ∞ τ) (b : Bool) (p : Circle × (ℝ × ℝ)) (hτp : deriv τ p.2.2 ≠ 0) :
     Injective (mfderiv ((𝓡 1).prod 𝓘(ℝ, ℝ × ℝ)) ((𝓡 1).prod 𝓘(ℝ, ℝ × ℝ))
@@ -149,7 +122,6 @@ theorem rimReparam_mfderiv_injective_GRIM {lam : ℝ} (hlam : lam ≠ 0) {τ : �
   have hAd : MDifferentiableAt 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, ℝ × ℝ) A p.2 :=
     (hAc.contMDiff p.2).mdifferentiableAt hn
   rw [hprod, mfderiv_prodMap hidd hAd, mfderiv_id]
-  -- the derivative of `A`
   set d : ℝ := if b then -deriv τ p.2.2 else deriv τ p.2.2 with hd
   have hd0 : d ≠ 0 := by
     rw [hd]
@@ -176,9 +148,6 @@ theorem rimReparam_mfderiv_injective_GRIM {lam : ℝ} (hlam : lam ≠ 0) {τ : �
   obtain ⟨h1, h2, h3⟩ := h'
   exact Prod.ext h1 (Prod.ext (mul_left_cancel₀ hlam h2) (mul_left_cancel₀ hd0 h3))
 
-/-! ## The inward sign of the end profile -/
-
-/-- `q 0 = 0`, `q' 0 ≠ 0` and `q ≥ 0` to the right of `0` give `q' 0 > 0`. -/
 theorem deriv_pos_of_nonneg_right_GRIM {q : ℝ → ℝ} (hq : DifferentiableAt ℝ q 0) (hq0 : q 0 = 0)
     (hne : deriv q 0 ≠ 0) (hpos : ∀ᶠ s in 𝓝[>] (0 : ℝ), 0 ≤ q s) : 0 < deriv q 0 := by
   rcases lt_or_gt_of_ne hne with hlt | hgt
@@ -193,8 +162,6 @@ theorem deriv_pos_of_nonneg_right_GRIM {q : ℝ → ℝ} (hq : DifferentiableAt 
     linarith
   · exact hgt
 
-/-- **The profile derivative does not vanish**: for a curve `γ` in a 1-manifold with `φ ∘ γ` affine of
-nonzero slope near `s₀`, and `dd (γ s₀) ≠ 0`, `(d ∘ γ)' (s₀) ≠ 0`. -/
 theorem deriv_comp_ne_zero_of_coordinate_GRIM {N : Type*} [TopologicalSpace N]
     [ChartedSpace (EuclideanSpace ℝ (Fin 1)) N] {γ : ℝ → N} {φ d : N → ℝ} {s₀ : ℝ}
     (hγ : MDifferentiableAt 𝓘(ℝ, ℝ) (𝓡 1) γ s₀)
@@ -248,4 +215,4 @@ theorem deriv_comp_ne_zero_of_coordinate_GRIM {N : Type*} [TopologicalSpace N]
     rfl
   exact h3
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

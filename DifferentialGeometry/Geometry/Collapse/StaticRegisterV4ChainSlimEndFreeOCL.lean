@@ -1,40 +1,19 @@
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainSlimExitAt3OCL
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainSlimEndCoordOCL
 
-/-!
-# Draft 74, G4: the end classification of the ends of the chosen exit `slimExitAt3_OCL`
-
-Lane C14-REG-CHAIN (by S-REG-CHAIN6), G4 (suffix `_OCL`). Per-exit and per-end forms of the end
-classification of `exists_slimExit_rel3_OCL`, and the G3 consequences (end coordinate, `E`-fibre
-constancy) restated for the exit `slimExitAt3_OCL`:
-
-* `exit_cover_comp_of_rel_OCL` (kernel): `exit_cover_of_rel_OCL` together with the identification
-  of the component of the exit;
-* `slimPieceExit_endData_OCL` (kernel): the end slice and the end classification of an exit that is
-  an arc exit satisfying them; `slimPieceExit_noEnd_OCL`: a loop exit has no end;
-* `slimEnd_free_iff_OCL`: for EVERY end `e` of the pieces of `slimExitAt3_OCL`: the arc `k` of
-  `D₃` whose component carries the exit of `e`, the end set of `e` is the `ψ`-image of the whole
-  `f₃`-fibre over the end value `arc k (iccEnd b)`, and `e` is a free (new) end iff that end value
-  is not a slim face point;
-* `slimEnd3_coord_OCL`, `slimEnd3_fibreConst_OCL`: as G3's `slimEnd_coord_OCL` /
-  `slimEnd_fibreConst_OCL` for `slimExitAt3_OCL`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry GC.Endpoint GC.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Analysis
 open DifferentialGeometry.Topology
-open GC.GraphManifold GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
-/-- **Every exit of a slim exit is the exit of an arc or of a loop, with its component**: as
-`exit_cover_of_rel_OCL`, keeping the identification of the component of the exit. -/
 theorem exit_cover_comp_of_rel_OCL {W : CompactCarrier.{0}} {n : ℕ} {E : BoundaryTori W n}
     {A : SmoothStageGeometry74 W E} {D : StageCutChoice74 A}
     {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H] {Bs : Set H}
@@ -69,7 +48,6 @@ theorem exit_cover_comp_of_rel_OCL {W : CompactCarrier.{0}} {n : ℕ} {E : Bound
     subst h3
     exact Or.inr ⟨j, h1, hP⟩
 
-/-- **A loop exit has no end.** -/
 theorem slimPieceExit_noEnd_OCL {W : CompactCarrier.{0}} {n : ℕ} {E : BoundaryTori W n}
     {Z : ZeroDomains W} {C : CuspCores W E} (x : SlimPieceExit74 Z C)
     (hx : (∃ l : SphereLoopExit74 W, x = .sphereLoop l) ∨ ∃ l : TorusLoopExit74 W,
@@ -78,10 +56,6 @@ theorem slimPieceExit_noEnd_OCL {W : CompactCarrier.{0}} {n : ℕ} {E : Boundary
   · exact h.elim
   · exact h.elim
 
-/-- **The end slice and the end classification of an exit that is a sphere or torus arc exit
-satisfying them**: for given end slices `Sl b` and end conditions `Pb b`, an exit `x` that is an arc
-exit with `range (F (·, iccEnd b)) = Sl b` and `kind b = none ↔ Pb b` has, at every end `b`,
-`slice b = Sl b` and `endKind b = none ↔ Pb b`. -/
 theorem slimPieceExit_endData_OCL {W : CompactCarrier.{0}} {n : ℕ} {E : BoundaryTori W n}
     {Z : ZeroDomains W} {C : CuspCores W E} (x : SlimPieceExit74 Z C)
     (Sl : Bool → Set W.Carrier) (Pb : Bool → Prop)
@@ -97,7 +71,7 @@ theorem slimPieceExit_endData_OCL {W : CompactCarrier.{0}} {n : ℕ} {E : Bounda
   · exact ⟨hsl b, hiff b⟩
   · exact ⟨hsl b, hiff b⟩
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -116,11 +90,6 @@ variable (S : ClosedChainEZRowsSource_RGC K R M δ εr Λz) (B : ClosedBases74 S
   (hT : ClosedStrategyBelowV4 T (closedStrategyCompleteV4C (earlyDataSharedV4 K)))
   (hεr : εr < 1 / 2) (A : SmoothStageBases74 S) (hK : 5 ≤ K)
 
-/-- **The end classification of the ends of the chosen exit** (G4): for EVERY end `e` of the
-slim pieces of `slimExitAt3_OCL`, the arc `k` of `D₃` whose component carries the exit of `e`
-(`P.comp (componentEquiv e.1.1)` is the arc image), the end set of `e` is the `ψ`-image of the
-whole `f₃`-fibre over the end value `arc k (iccEnd e.1.2)`, and `e` is a free end (`endKind e =
-none`, a new end) iff that end value is not a slim face point. -/
 theorem slimEnd_free_iff_OCL
     (e : (slimPiecesOfExits74 (S.slimExitAt3_OCL B hT hεr A hK).exit
       (S.slimExitAt3_OCL B hT hεr A hK).disjoint).End) :
@@ -156,9 +125,6 @@ theorem slimEnd_free_iff_OCL
   · exact (slimPieceExit_noEnd_OCL _ (Or.inl ⟨l, hl⟩) e.2).elim
   · exact (slimPieceExit_noEnd_OCL _ (Or.inr ⟨l, hl⟩) e.2).elim
 
-/-- **The end coordinate of a new slim end of the chosen exit** (G3 for the exit of G4): for every
-new end `en` of the slim pieces of `slimExitAt3_OCL`, the face function of the residual face
-`.inr en` is `e ∘ f₃ ∘ ψ⁻¹` on its neighbourhood, `e` smooth on an open `Ne ∋ f₃ (ψ⁻¹ y)`. -/
 theorem slimEnd3_coord_OCL
     (en : (slimPiecesOfExits74 (S.slimExitAt3_OCL B hT hεr A hK).exit
       (S.slimExitAt3_OCL B hT hεr A hK).disjoint).NewEnd) :
@@ -182,10 +148,6 @@ theorem slimEnd3_coord_OCL
   exacts [Or.inl ⟨a, ha, hend⟩, Or.inr (Or.inl ⟨a, ha, hend⟩),
     Or.inr (Or.inr (Or.inl ⟨l, hl⟩)), Or.inr (Or.inr (Or.inr ⟨l, hl⟩))]
 
-/-- **The face function of a new slim end is constant on the `E`-fibres** (G3 for the exit of G4,
-the shape of
-`zero_ratio_fibreConst_JN74`): two points of the neighbourhood of the end whose carrier preimages
-have the same `E` have the same residual face function (`f₃ = Q₃ ∘ E`). -/
 theorem slimEnd3_fibreConst_OCL
     (en : (slimPiecesOfExits74 (S.slimExitAt3_OCL B hT hεr A hK).exit
       (S.slimExitAt3_OCL B hT hεr A hK).disjoint).NewEnd) {y y' : W.Carrier}

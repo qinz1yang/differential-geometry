@@ -1,19 +1,13 @@
-import
- DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopActualCertificate
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopActualCertificate
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyL1CycleApplications
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyCycleUnionApplications
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyCycleUnionApplications
 
-/-!
-The original one-ball/one-handle SAME certificate reaches FC42's zero-measure L1 branch.
-The auxiliary deep solid core completes S³; the actual rim layer supplies every cycle's product.
--/
 set_option autoImplicit false
 noncomputable section
 open Set Function Metric Manifold DifferentialGeometry DifferentialGeometry.Topology
-open GC.GraphManifold GC.Endpoint
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff Topology
-namespace GC.GraphManifold.Assembly.FC39P0.X137
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X137
 
 local instance connectedLoopSource :
     ConnectedSpace (NoCuts.carrier standardThreeSphereLift.{0}).Carrier := inferInstance
@@ -96,4 +90,4 @@ theorem fc42 :
   exists_rawGraphPresentation_or_aux_nonneg_of_certificate_of_rimProduct _
     loopActualCertificate loopActualStrongCertificate.property
 
-end GC.GraphManifold.Assembly.FC39P0.X137
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X137

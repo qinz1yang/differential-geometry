@@ -2,31 +2,13 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorLocalM
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPairData
 import DifferentialGeometry.Geometry.Collapse.RescaledLimits.RankExclusion
 
-/-!
-# LC88 / BCP04, packet P5 start: local data at eligible points of the completion (BDRY-3)
-
-Review 45 §3.4 (P5: per-centre kernels on the complete carrier): the per-point local kernels of
-the closed producer (LC08/LC09 `exists_uniform_metric_model`, LC18/LC20
-`exists_local_rank_exclusion_of_attained_volume`) are statements about ONE complete σ-compact
-manifold with an attained volume ratio and a sectional buffer. On the completed interior
-`(W°, d_ĝ)` (cut height `4`) they apply at every eligible point `q ∈ U₀ = {D > 5}` once the two
-hypotheses are transported from `W` (BCP04.a budgets `16 ≤ n`, `8 L ≤ n`):
-* `completion_attained_data_BDRY3`: the attained volume and the sectional buffer of `g` at `q` hold
-  for `ĝ`;
-* `exists_uniform_metric_model_completion_BDRY3`: the local LC09 ON `(W°, d_ĝ)` (no pull-back);
-* `completion_rank_le_two_BDRY3`: LC18/LC20 on `(W°, d_ĝ)` (no `3`-splitting, rank `≤ 2`);
-* consumer `scaledSplittingRank_completion_le_two_BDRY3`: for the ORIGINAL scale `ρ` with the LC02
-  lower bound (first-hit witness), the scaled splitting rank of `(W°, d_ĝ, ρ ∘ val)` is `≤ 2` at
-  every eligible point.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Manifold Bundle
 open scoped ENNReal Manifold
-open DifferentialGeometry GC.Endpoint GC.MetricGeometry DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -39,9 +21,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
   connectedSpace_interior_BDRY2
 
-/-- **Transport of the local hypotheses to the completion.** At `q ∈ W°` with `D(q) > 5` and
-BCP04.a (`16 ≤ n`, `8 L ≤ n`): an attained volume ratio `vol_g B(q, r) = w r³` at
-`0 < r ≤ 2 ρ(q)` and a sectional bound on `B_g(q, L ρ(q))` hold for `ĝ`. -/
 theorem completion_attained_data_BDRY3 (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
     (g : SmoothRiemannianMetric W.model W.Carrier)
     (ĝ : SmoothRiemannianMetric (𝓡 3) (W.pieceInterior ⊤))
@@ -81,9 +60,6 @@ theorem completion_attained_data_BDRY3 (W : CompactCarrier.{u}) [ConnectedSpace 
     have hy' : y.val ∈ riemannianBallOf g q.val (L * ρ q) := hball ▸ ⟨y, hy, rfl⟩
     exact ((hdata.1 y (hsub hy') _).1).mpr (hsec _ hy')
 
-/-- **Local LC09 ON the completion.** The constants `w₀, L₀` of LC08 work at every eligible point
-`q ∈ U₀` of `(W°, d_ĝ)`: an actual Kleiner–Lott `σ`-map of `(W°, ρ(q)⁻¹ d_ĝ, q)` to a complete
-proper model of dimension `≤ 2` with nonnegative four-point comparison and segments. -/
 theorem exists_uniform_metric_model_completion_BDRY3 {σ : ℝ} (hσ : 0 < σ) (hσ1 : σ < 1) :
     ∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < 4 * Real.pi / 3 ∧ ∃ L₀ : ℝ, 4 ≤ L₀ ∧
       ∀ (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
@@ -122,9 +98,6 @@ theorem exists_uniform_metric_model_completion_BDRY3 {σ : ℝ} (hσ : 0 < σ) (
   exact @hmodel (W.pieceInterior ⊤) (inducedMetricSpace ĝ) _ _ _ hcN ĝ
     (inducedMetricSpace_hmetric ĝ) q (ρ q) w r (hρ q) hw hww hr hr2 hvolN hsecN
 
-/-- **LC18/LC20 ON the completion.** The constants `w₀, L₀` of the local rank exclusion work at
-every eligible point `q ∈ U₀` of `(W°, d_ĝ)`: no `3`-splitting of `(W°, ρ(q)⁻¹ d_ĝ, q)` below LC18's
-threshold, hence splitting rank `≤ 2` for every `β` with `β 3` below it. -/
 theorem completion_rank_le_two_BDRY3 :
     ∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < 4 * Real.pi / 3 ∧ ∃ L₀ : ℝ, 4 ≤ L₀ ∧
       ∀ (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
@@ -160,10 +133,6 @@ theorem completion_rank_le_two_BDRY3 :
   exact @hrank (W.pieceInterior ⊤) (inducedMetricSpace ĝ) _ _ _ hcN ĝ
     (inducedMetricSpace_hmetric ĝ) q (ρ q) w r (hρ q) hw hww hr hr2 hvolN hsecN
 
-/-- **Consumer: the scaled rank of the completion is `≤ 2` on `U₀`.** For the ORIGINAL scale `ρ`
-of `W` with the LC02 lower bound `r_q(w)/2 < ρ(q)` (first-hit witness), BCP04.a and the sectional
-buffer on `B_g(q, L₀ ρ(q))`, the scaled splitting rank of `(W°, d_ĝ, ρ ∘ val)` is at most `2` at
-every eligible point. -/
 theorem scaledSplittingRank_completion_le_two_BDRY3 :
     ∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < 4 * Real.pi / 3 ∧ ∃ L₀ : ℝ, 4 ≤ L₀ ∧
       ∀ (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]

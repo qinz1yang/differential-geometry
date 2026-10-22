@@ -1,25 +1,13 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainSlimExclusionM2
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainZeroExclusionM1Applications
 
-/-!
-# Consumers: FDC01 / FDC02 / FDC04 on the ACTUAL `M₂` (both halves of `q ∈ M₂` discharged)
-
-Blueprint `master207B.tex`, FDC01 (B:7157–7244), on the final closed family `LocalChartPacketsC14Z`
-with an enhanced chain with (JA). `eventually_fdc01_M2_C14Z_EFC` composes this lane's G1 consumer
-`eventually_fdc01_M1_C14Z_EFC` (zero half: ZSP02's actual `Z`) with `exists_slimPiece_hS_C14Z_EFC`
-(slim half: ZSP04's actual `K₃`, lane C14-ZSP35d): for the actual `M₂ = (M ∖ int Z) ∖ int_{M ∖ int
-Z} M^slim(K₃)`, every edge-near point of `M₂` satisfies FDC01's conclusion with NO exclusion
-hypothesis. Premises: those of G1's consumer (incl. `εr < 1/2` and LC30's `e ≤ 1/1000`); (JA) is the
-chain's.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -35,11 +23,6 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] LocalChartPackets.instMetricN LocalChartPackets.instChartedN
   LocalChartPackets.instMetricC
 
-/-- **FDC01 with q ∈ the ACTUAL `M₂`** (LC20's tail, final family): ZSP02's actual zero domains (`M₁
-= M ∖ int Z`) and ZSP04's actual `K₃` (`M₂ = M₁ ∖ int_{M₁} M^slim(K₃)`, with (SK)); for every `q ∈
-M₂` in `U_j` with `|η_j(q)| ≤ 4.01Δ`, `t(q) ≤ 4.01Δ`: `p_j` is a nonslim one-stratum point and a
-selected `k ∈ J_e(j)` satisfies (Repl) with `π₂E(q) ∈ W₂ ∩ {v_k > .9R_k, |u_k| < 4Δ v_k} ⊆ B₂`. No
-exclusion hypothesis on `q` remains. -/
 theorem eventually_fdc01_M2_C14Z_EFC {Δ β₂ Λ₀ : ℝ} (hΔ : 100 ≤ Δ)
     (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1 / 1000000) (hΛ₀ : 0 < Λ₀) :
     ∃ Lc η₀ : ℝ, 0 < Lc ∧ 0 < η₀ ∧ ∃ w₀ : ℝ, 0 < w₀ ∧
@@ -117,9 +100,6 @@ theorem eventually_fdc01_M2_C14Z_EFC {Δ β₂ Λ₀ : ℝ} (hΔ : 100 ≤ Δ)
     hbη hs hβ1 hLmax hμ hτ hσc hμΔ hεr he P Kj Ξ Γ S eg c cw Ĉ.toGaf02ChainE j hj q hqb hηq htq
     hq.1 (hS q hq)
 
-/-- **FDC02 for the ACTUAL `M₂`** (LC20's tail, final family): with ZSP02's `Z`, `M₁ = M ∖ int Z`
-and ZSP04's `K₃` (`M₂ = M₁ ∖ int_{M₁} M^slim(K₃)`, (SK)), `M₂ ∩ X₂` equals the witnessed piece,
-is compact, and its base `C₂ = π₂E(M₂ ∩ X₂)` is compact. No exclusion hypothesis remains. -/
 theorem eventually_fdc02_M2_C14Z_EFC {Δ β₂ Λ₀ : ℝ} (hΔ : 100 ≤ Δ)
     (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1 / 1000000) (hΛ₀ : 0 < Λ₀) :
     ∃ Lc η₀ : ℝ, 0 < Lc ∧ 0 < η₀ ∧ ∃ w₀ : ℝ, 0 < w₀ ∧
@@ -229,11 +209,6 @@ theorem eventually_fdc02_M2_C14Z_EFC {Δ β₂ Λ₀ : ℝ} (hΔ : 100 ≤ Δ)
     hbη hs hβ1 hLmax hμ hτ hσc hμΔ hεr he P Kj Ξ Γ S eg c cw Ĉ.toGaf02ChainE Z
     (Ĉ.slimPiece_ZSP35 K₃.carrier) M₁ M₂ hZ hM₁ hM₂ hS'
 
-/-- **FDC04's four-piece cover for the ACTUAL pieces** (LC20's tail, final family, point-set level):
-ZSP02's `Z`, ZSP04's `M^slim(K₃)` (with (SK)), the actual `M₂ = M₁ ∖ int_{M₁} M^slim`, the compact
-edge piece `A = M^edge` and `M₃ = M₂ ∖ int_{M₂} A`: `A`, `M₃` compact, `M₂ = A ∪ M₃`, the four
-pieces cover the carrier and their ambient interiors are pairwise disjoint. No hypothesis on the
-pieces remains (ZSP04's regularity and collar clauses are supplied by `zsp04_row_ZSP35`). -/
 theorem eventually_fdc04_M2_C14Z_EFC {Δ β₂ Λ₀ : ℝ} (hΔ : 100 ≤ Δ)
     (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1 / 1000000) (hΛ₀ : 0 < Λ₀) :
     ∃ Lc η₀ : ℝ, 0 < Lc ∧ 0 < η₀ ∧ ∃ w₀ : ℝ, 0 < w₀ ∧

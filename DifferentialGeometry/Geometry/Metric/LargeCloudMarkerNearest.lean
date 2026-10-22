@@ -1,15 +1,13 @@
 import DifferentialGeometry.Geometry.Metric.MarkerCloudApplications
 import DifferentialGeometry.Geometry.Metric.LargeCloudNearestFiniteBudget
 
-/-! Full SAME-witness cloud smoothing from actual retained markers and chosen preimages. -/
-
 set_option autoImplicit false
 noncomputable section
 
 open Set Metric DifferentialGeometry.Analysis
 open scoped BigOperators NNReal ContDiff Manifold
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 universe u
 
@@ -284,5 +282,4 @@ theorem two_center_marker_cloud_has_three_jet_nearest_map :
 
 end NearestJetsExamples
 
-
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

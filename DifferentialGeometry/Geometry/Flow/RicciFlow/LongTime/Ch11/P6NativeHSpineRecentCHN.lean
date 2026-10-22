@@ -14,37 +14,29 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HSpineSupFnC
 
 set_option autoImplicit false
 
-/-!
-# CHN G4d：hspine recent（HN ceiling）
-
-CEIL-HN 孪生（O-CH11-CEILHN，后缀 `_CHN`）：自 `P6NativeHSpineRecentCXW.lean` 机械克隆
-（生成器 `build-logs/scratch/CEILHN/gen/clone.py`），ceiling 常数换 HN 扩展。
--/
-
 noncomputable section
 open Set Filter DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Metric
-open GC.GeneralFlow
+open DifferentialGeometry.RicciFlow.Surgery
 open scoped Manifold ContDiff Topology ENNReal NNReal
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
-open GC.LongTime.Ch11 (p6CoarseCHN_CHN one_le_p6CoarseCHN_CHN p6CoarseC_le_p6CoarseCHN_CHN)
+open DifferentialGeometry.RicciFlow.LongTime (p6CoarseCHN_CHN one_le_p6CoarseCHN_CHN p6CoarseC_le_p6CoarseCHN_CHN)
 
-/-- 复用十一层并实际消去 SEPseq / Eleven-layer consumer with actual SEPseq producer. -/
 theorem hspineTwoLevelTime_of_recent_PB_CXW_CHN (P : OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ (Rn : ClosedBirthConstants → ℝ) (mn : ClosedBirthConstants → ℕ),
     ∃ εsp : ClosedBirthConstants → ClosedBirthConstants → ℝ,
       (∀ Γ Γf, 0 < εsp Γ Γf) ∧
       ∀ {pB : CutoffParameters} {Γ Γf : ClosedBirthConstants}, FineOf_C11G2.{u} Γf Γ → ∀
-      (S : PreparedSpatialChain pB Γf P g) (F : GC.Interface.RawSurgery P g) (q : CutoffParameters),
+      (S : PreparedSpatialChain pB Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters),
       F.tower = S.tower →
       (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
         q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
@@ -85,4 +77,4 @@ theorem hspineTwoLevelTime_of_recent_PB_CXW_CHN (P : OrientedThreeStage.{u}) (g 
             (native_NJslot_of_SL1_v3_radial_SupFn_P6XS P g Rn mn
               (native_trace_window_of_CC_radial_SupFn_P6XS P g Rn mn
                 (largeCap_crossing_count_of_nonResurgery_SupFn_P6XS P g Rn mn hN)))))))
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

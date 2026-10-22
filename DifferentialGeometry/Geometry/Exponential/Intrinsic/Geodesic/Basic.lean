@@ -10,7 +10,6 @@ import DifferentialGeometry.Geometry.Exponential.RadialGeodesic
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
-
 noncomputable section
 
 open Bundle Manifold Set Filter Function
@@ -1796,7 +1795,6 @@ theorem exp_radial_eq_intr
         expMapIntrinsic (I := I) g hEnorm q (s • u) := heq hs
     _ = intrinsicGeodesic (I := I) g hEnorm q u s := by
         rw [expMapIntrinsic_def, intrinsicGeodesic_smul]
-
 
 end AgreementBridge
 

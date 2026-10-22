@@ -7,27 +7,6 @@ import DifferentialGeometry.Geometry.Metric.Pullback.FiniteCoefficients
 import DifferentialGeometry.Analysis.Calculus.ContDiff.ConnectionBootstrap
 import DifferentialGeometry.Analysis.Calculus.ContDiff.AffineGeodesicHessian
 
-/-!
-# LFR11, tier T1: the Euclidean coordinate of an exact splitting is `C^{K+1}`
-
-Blueprint LFR11 (A:25566–25672). Let `g` be a complete finite metric of class `C^K`, `K = r + 1`,
-`2 ≤ r` (tree convention), whose length distance is the ambient distance, and let
-`e : M ≃ᵢ F ×₂ Y` be a distance isometry onto an `ℓ²` product with a finite-dimensional real
-inner-product factor `F`. Then `t = (e ·).fst` is `C^{K+1}` (`contMDiff_splitting_fst`).
-
-Steps (sheet `build-logs/resume/sheet-F7-LFR11.md`, section 3):
-* S1 `contMDiff_inner_fst`: every coordinate `⟪t, v⟫` is `C²` (squared distances);
-* S5 `exists_affine_inner_fst_geodesicFlow`: `⟪t, v⟫` is affine along every unit geodesic, near
-  every time (short geodesics are segments, CM5; kernel K4 for `ℓ²` segments);
-* S6 `fderiv_fderiv_inner_fst_chart_apply_self`: in the chart at `x₀`, with
-  `Γ(y) = raisedKoszulOp (G y) (DG y)` (`G = chartInner x₀`), `D²f(y)(w,w) = Df(y)(Γ(y)(w,w))`
-  (kernel K3 along the chart geodesic, then quadratic scaling);
-* S7 `contDiffOn_inner_fst_chart`: polarization (K2) and the bootstrap (K1, `B = 0`) with
-  `Γ ∈ C^{K-1}` give `f ∈ C^{K+1}` on the chart target.
-No intrinsic connection, parallel vector field or flow is used: the parallel equation is the
-chart identity for the differential of `t`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -50,8 +29,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 local instance splittingDualEquiv : DifferentialGeometry.ContinuousDualEquiv E :=
   IsCoercive.continuousDualEquivOfFiniteDimensional
 
-/-- **LFR11 S5.** A coordinate of an exact splitting is affine along every unit-speed geodesic,
-near every time. -/
 theorem exists_affine_inner_fst_geodesicFlow
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -70,14 +47,13 @@ theorem exists_affine_inner_fst_geodesicFlow
   set B : ℝ := inner ℝ ((c (t₀ + ε)).fst - (c (t₀ - ε)).fst) v / ((t₀ + ε) - (t₀ - ε)) with hB
   refine ⟨inner ℝ (c (t₀ - ε)).fst v - (t₀ - ε) * B, B, ?_⟩
   filter_upwards [Icc_mem_nhds (by linarith : t₀ - ε < t₀) (by linarith : t₀ < t₀ + ε)] with s hs
-  have h := GC.MetricGeometry.fst_eq_affine_of_dist_eq_mul hab hseg hs
+  have h := DifferentialGeometry.MetricGeometry.fst_eq_affine_of_dist_eq_mul hab hseg hs
   change inner ℝ (c s).fst v = _
   rw [h, inner_add_left, real_inner_smul_left, hB]
   have hne : (t₀ + ε) - (t₀ - ε) ≠ 0 := by linarith
   field_simp
   ring
 
-/-- **LFR11 S6, unit vectors.** -/
 theorem fderiv_fderiv_inner_fst_chart_apply_self_of_unit
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -105,7 +81,6 @@ theorem fderiv_fderiv_inner_fst_chart_apply_self_of_unit
   have hD : ∀ s : ℝ, (P, s) ∈ g.geodesicFlowDomain := by
     rw [g.geodesicFlowDomain_eq_univ hr hnorm]
     exact fun _ => mem_univ _
-  -- `Z 0 = (y, w)`
   have hcomp : (mfderiv I 𝓘(ℝ, E) κ x).comp (mfderiv 𝓘(ℝ, E) I κ.symm y) =
       ContinuousLinearMap.id ℝ E := by
     have h := mfderiv_extChartAt_comp_mfderivWithin_extChartAt_symm (I := I) (x := x₀) hy
@@ -116,7 +91,6 @@ theorem fderiv_fderiv_inner_fst_chart_apply_self_of_unit
     rw [Bundle.ContMDiffRiemannianMetric.extChartAt_tangent_mk x₀ hxc w', hκx]
     congr 1
     exact congrArg (fun L : E →L[ℝ] E => L w) hcomp
-  -- the chart curve is in the chart near `0` and solves the chart geodesic equation
   have hev : ∀ᶠ s in 𝓝 (0 : ℝ), (g.geodesicFlow P s).proj ∈ (chartAt H x₀).source := by
     have hcont := (g.hasMFDerivAt_geodesicFlow_proj hr1 (hD 0)).continuousAt
     have h0 : (g.geodesicFlow P 0).proj = x := by rw [g.geodesicFlow_zero hr1]
@@ -134,7 +108,6 @@ theorem fderiv_fderiv_inner_fst_chart_apply_self_of_unit
     have h1 : (Z 0).1 = y := by rw [hZ0]
     simp only [MetricKoszul.metricSpray, h1] at h
     exact h
-  -- the coordinate is `C²` at `y`
   have hfC2 : ContDiffAt ℝ 2 f (Z 0).1 := by
     rw [hZ0]
     have h1 : ContMDiffAt 𝓘(ℝ, E) 𝓘(ℝ, ℝ) 2 f y :=
@@ -142,7 +115,6 @@ theorem fderiv_fderiv_inner_fst_chart_apply_self_of_unit
         ((contMDiffOn_extChartAt_symm (n := 2) x₀).contMDiffAt
           ((isOpen_extChartAt_target x₀).mem_nhds hy))
     exact h1.contDiffAt
-  -- affine along the curve
   obtain ⟨a, b, hab⟩ := exists_affine_inner_fst_geodesicFlow g hr hnorm e v P hw 0
   have haff : ∀ᶠ s in 𝓝 (0 : ℝ), f (Z s).1 = a + b * s := by
     filter_upwards [hab, hev] with s hs hsc
@@ -159,7 +131,6 @@ theorem fderiv_fderiv_inner_fst_chart_apply_self_of_unit
 
 omit [FiniteDimensional ℝ E] [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M] in
-/-- The chart differential of `κ.symm` is injective on the chart target. -/
 theorem mfderiv_extChartAt_symm_injective (x₀ : M) {y : E} (hy : y ∈ (extChartAt I x₀).target) :
     Function.Injective (mfderiv 𝓘(ℝ, E) I (extChartAt I x₀).symm y) := by
   intro a b hab
@@ -171,7 +142,6 @@ theorem mfderiv_extChartAt_symm_injective (x₀ : M) {y : E} (hy : y ∈ (extCha
       (mfderiv 𝓘(ℝ, E) I (extChartAt I x₀).symm y b) = b := DFunLike.congr_fun h b
   rw [← ha, ← hb, hab]
 
-/-- **LFR11 S6.** In the chart at `x₀`, `D²f(y)(w, w) = Df(y)(Γ(y)(w, w))` for every `w`. -/
 theorem fderiv_fderiv_inner_fst_chart_apply_self
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -210,8 +180,6 @@ theorem fderiv_fderiv_inner_fst_chart_apply_self
   apply mul_left_cancel₀ hμ2
   linarith
 
-/-- **LFR11 S7, chart form.** In every chart, the coordinate `⟪t, v⟫` is `C^{K+1}` on the chart
-target (`K = r + 1`). -/
 theorem contDiffOn_inner_fst_chart
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -250,8 +218,6 @@ theorem contDiffOn_inner_fst_chart
   rw [h]
   simp
 
-
-/-- **LFR11 S7.** Every coordinate `⟪t, v⟫` of an exact splitting is `C^{K+1}` (`K = r + 1`). -/
 theorem contMDiff_inner_splitting_fst
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -268,9 +234,6 @@ theorem contMDiff_inner_splitting_fst
   filter_upwards [extChartAt_source_mem_nhds (I := I) x₀] with x hx
   simp only [Function.comp_apply, (extChartAt I x₀).left_inv hx]
 
-/-- **LFR11, tier T1 headline (T1.a).** For a complete finite metric of class `C^K` (`K = r + 1 ≥ 3`)
-and a distance isometry `e : M ≃ᵢ F ×₂ Y` onto an `ℓ²` product with a finite-dimensional real
-inner-product factor, the Euclidean coordinate `t = (e ·).fst` is `C^{K+1}`. -/
 theorem contMDiff_splitting_fst [FiniteDimensional ℝ F]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)

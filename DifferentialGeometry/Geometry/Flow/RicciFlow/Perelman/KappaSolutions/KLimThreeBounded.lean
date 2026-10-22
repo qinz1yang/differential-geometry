@@ -2,12 +2,11 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Term
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.KLimTerminalFlat
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.KLimPositiveTerminalBounded
 
-
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian
@@ -33,7 +32,6 @@ attribute [local instance] terminalTrichotomyInhabited
   terminalTrichotomyLocallyPathConnected
   terminalTrichotomySemilocallySimplyConnected
 
-
 theorem KLim.three_terminal_scalar_bddAbove_of_rankOne {kappa : ℝ}
     (hK : KLim (I := I) kappa F) (hdim : Module.finrank ℝ E = 3)
     (hrankOne : ∀ _P : TerminalSurfaceProduct (I := I) (F.S.base.metric 0),
@@ -44,7 +42,6 @@ theorem KLim.three_terminal_scalar_bddAbove_of_rankOne {kappa : ℝ}
   · exact absurd hflat (hK.not_terminal_flat F hdim)
   · exact hprod.elim hrankOne
 
-
 theorem KLim.scalar_bounded_of_rankOne {kappa : ℝ}
     (hK : KLim (I := I) kappa F) (hdim : Module.finrank ℝ E = 3)
     (hrankOne : ∀ _P : TerminalSurfaceProduct (I := I) (F.S.base.metric 0),
@@ -53,7 +50,6 @@ theorem KLim.scalar_bounded_of_rankOne {kappa : ℝ}
   obtain ⟨C, hC⟩ :=
     hK.three_terminal_scalar_bddAbove_of_rankOne F hdim hrankOne
   exact ⟨C, hK.scalarBounded_of_terminal_bound fun x => hC (Set.mem_range_self x)⟩
-
 
 theorem KLim.isAncientKappaSolution_of_rankOne {kappa : ℝ}
     (hK : KLim (I := I) kappa F) (hdim : Module.finrank ℝ E = 3)
@@ -64,6 +60,6 @@ theorem KLim.isAncientKappaSolution_of_rankOne {kappa : ℝ}
     hK.three_terminal_scalar_bddAbove_of_rankOne F hdim hrankOne
   exact hK.toIsAncientKappaSolution fun x => hC (Set.mem_range_self x)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

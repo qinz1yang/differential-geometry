@@ -1,39 +1,20 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BoundedCurvatureAtDistanceSliceTerminalWindow_P6WB
 
-/-!
-# `SliceTerminal:336` 序列形的**窗口版**（O-CH11-P6ANCH G1w，后缀 `_P6M`）
-
-P6WIN-B 已交 SLT:45/249 的时间窗形
-`RetainedCoreHistory.exists_scalar_bound_at_distance_of_not_capWindowPoint_terminal_window_P6WB`
-（常数 `∃ Q Λ Dcap Rrad ζ₀ Rad Bw`，history 前取；late records 阈值 `T₀ ≤ t − Bw/R`；`hslabs` / `hder` /
-`hgrad` / pinching / `hnc` 只在窗口 `[t − Bw/R, t]`）。本文件给它的 `filter_upwards` 序列形（同本车道 G1
-对 `_P6L` 的做法），并把 U 侧改成**半径索引**形：
-* `Rad`、`Bw` 都依赖 `A`（history 前取）⇒ U 侧前提写成 `∀ Rad (B), ∀ᶠ n, [在 B(y n, Rad/√R n) 上、窗口
-  深度 B]`（逐 n 取 `U := B(y n, Rad/√R n)`，`hU` 平凡）；pinching 写成 `∀ B, ∀ᶠ n`；late records 阈值
-  `T₀ n` 只要 `∀ B, ∀ᶠ n, T₀ n ≤ t n − B/R n`。这正是 selection Good 区（`Rad ≤ L n`、`B ≤ L n²`
-  eventually）与 `Pre841`（`∀ D L B, ∀ᶠ n`）的输出形。
-* consumer `hanchor0_of_closure_data_window_P6M`：P6ClosureP6D2 / G5c 的数据前提（全 family、全局
-  `hslab` / `hderG` / pinching）+ 半径索引的 `hW` / `hgrad` / 窗口 `hnc` + `hρ` ⇒ `hanchor0` 逐字形（`Q ≥ 2`）。
-  与 G1（`_P6L`）相比，`hnc` 只要窗口内——可由 `Pre841` 经 G3 桥给出。
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- **`_P6M`（SLT:336 序列形，窗口版）**：底层 `…_window_P6WB`；U 侧半径索引 + 窗口深度索引
-（`∀ Rad B, ∀ᶠ n`），late records 阈值 `T₀ n`（`∀ B, ∀ᶠ n, T₀ n ≤ t n − B/R n`）。 -/
 theorem RetainedCoreHistory.eventually_scalar_bound_at_distance_window_P6M
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {Cq θ₀ : ℝ} (hθ₀ : 0 < θ₀)
@@ -142,9 +123,6 @@ theorem RetainedCoreHistory.eventually_scalar_bound_at_distance_window_P6M
   exact mul_le_mul_of_nonneg_right (hθ n)
     (inv_nonneg.mpr ((records n j hT).static b).neck.scale_pos.le)
 
-/-- **consumer（窗口版 ⇒ P6ClosureP6D2 / G5c 的 `hanchor0`）**：数据前提（全 family、全局 `hslab` /
-`hderG` / pinching、`hnot`、`hRt`）+ 半径索引 `hW` / `hgrad`（阈值 `2·qcan`）+ 窗口 `hnc` + `hρ` ⇒
-`hanchor0` 逐字形（`∃ Q ≥ 2`）。late 阈值取 `T₀ = 0`（`hRt` ⇒ eventually `0 ≤ t − B/R`）。 -/
 theorem RetainedCoreHistory.hanchor0_of_closure_data_window_P6M
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi)
@@ -268,4 +246,4 @@ theorem RetainedCoreHistory.hanchor0_of_closure_data_window_P6M
   refine (hn z hz).trans (mul_le_mul_of_nonneg_right (le_max_left _ _) ?_)
   exact ((hq0 n).trans (hqR n)).le
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -7,10 +7,10 @@ noncomputable section
 
 open Set
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 theorem StandardSolution.exists_youngSpatiallyCanonical_of_le_initial_time
     {eps : ℝ} (heps : 0 < eps) (hsmall : eps < 1 / 11) :
@@ -60,4 +60,4 @@ theorem StandardSolution.exists_spatialCanonicalWitness_with_cap_neck_charts_of_
   StandardSolution.exists_spatialCanonicalWitness_with_cap_neck_charts_of_young heps hsmall hΘ
     (StandardSolution.youngSpatiallyCanonical_of_bounded_curvature heps hsmall hΘ hband)
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

@@ -2,43 +2,21 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PostStageGeneralST
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PostMetricSmoothST
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.CurvatureContinuity
 
-/-!
-# 右端点识别：`[a, b)` 上的 `postStage` / `postMetric`（lane S-A14-STATIC，G7a）
-
-G1/G5 的 metric 识别要求 `time (activeStage t) < t`（或只给任意 `t` 的 HEq，没有 flow）。
-手术时刻 `t₀`（`t₀ = time i.succ`）的 barrier / HT-R 用 post-surgery stage，那里 stage 恰于 `t₀` 开始，
-所以 `Ioo` 版本的 G1/G2 不够。本文件给出右端点版本（`a` 允许是 event 时刻，只要求
-`∀ s ∈ O.eventTimes, s ∉ Ioo a b`）：
-
-* `postMetric_heq_outgoing_initial_ST`、`postStage_eq_outgoing_ST`、`postMetric_heq_outputMetric_ST`：
-  `postMetric O (time i.succ)` 就是 outgoing stage `i.succ` 的 `initialMetric`
-  （= `(event i).outputMetric`）；
-* `postStage_eq_of_no_event_right_ST`：`Ico a b` 上 `postStage` 不变；
-* `exists_stageFlow_right_of_no_event_ST`：`Ico a b ⊆ D.carrier`、`Ioo a b ⊆ D.regular` 的
-  stage flow `S`，
-  `MetricFamilySmoothOn D S.base.metric`（`[a, b)` 上，含端点 `a` 的单侧光滑）、
-  `S.base.metric a = postMetric O a`、`(a, b)` 上 `∂ₜ g = -2 Ric` 的 `HasDerivAt`，以及 **`a` 处的
-  右导数** `HasDerivWithinAt … (Ici a) a`（`hasDerivWithinAt_ricci_right_ST`：光滑延拓 `F` 的导数连续
-  + `IsSolutionOn.continuousOn_ricciTensor` 的右连续 ⇒ 极限相等）；
-* `exists_noEvent_right_interval_ST`：每个 `t₀`（可以是 event 时刻）右边都有无新事件的 `Ioo t₀ b`。
--/
-
 set_option autoImplicit false
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Topology
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow DifferentialGeometry.Geometry.Curvature
 open Set Filter Bundle
 open scoped Manifold ContDiff Topology
 
-namespace GC.LongTime
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
 variable {P : OrientedThreeStage.{u}} {g : P.Metric}
 
-/-- 右端点版：`Ico a b` 内无事件（允许 `a` 本身是事件时刻）⇒ `activeStage` 常值。 -/
 theorem activeStage_eq_of_no_event_right_ST (O : ObservationTower P g) (n : ℕ) {a b : ℝ}
     (ha : 0 ≤ a) (hno : ∀ s ∈ O.eventTimes, s ∉ Ioo a b) {t t' : ℝ}
     (ht : t ∈ Ico a b) (ht' : t' ∈ Ico a b) (htt : t ≤ t') (ht0 : 0 ≤ t) (ht'0 : 0 ≤ t')
@@ -59,7 +37,6 @@ theorem activeStage_eq_of_no_event_right_ST (O : ObservationTower P g) (n : ℕ)
     have hmem : (O.history n).time i.succ ∈ O.eventTimes := Set.mem_iUnion.2 ⟨n, i, rfl⟩
     exact hno _ hmem ⟨ht.1.trans_lt hlt, hj.trans_lt ht'.2⟩
 
-/-- `Ico a b` 上 `postStage` 不变（`a` 可以是 event 时刻）。 -/
 theorem postStage_eq_of_no_event_right_ST (O : ObservationTower P g) {a b : ℝ} (ha : 0 ≤ a)
     (hno : ∀ s ∈ O.eventTimes, s ∉ Ioo a b) {t t' : ℝ} (ht : t ∈ Ico a b)
     (ht' : t' ∈ Ico a b) : postStage O t = postStage O t' := by
@@ -76,7 +53,6 @@ theorem postStage_eq_of_no_event_right_ST (O : ObservationTower P g) {a b : ℝ}
   · exact key ht ht' h
   · exact (key ht' ht h).symm
 
-/-- event 时刻 `time i.succ` 的 `postStage` 是 outgoing stage `i.succ`。 -/
 theorem postStage_eq_outgoing_ST (O : ObservationTower P g) (n : ℕ)
     (i : Fin (O.history n).eventCount)
     (hn : (O.history n).time i.succ ≤ (O.history n).horizon) :
@@ -85,7 +61,6 @@ theorem postStage_eq_outgoing_ST (O : ObservationTower P g) (n : ℕ)
     ⟨(O.history n).time i.succ, (O.history n).time_nonneg _, hn⟩
   exact h.trans (congrArg (O.history n).stage ((O.history n).activeStage_at_time i.succ))
 
-/-- **G7**：`postMetric O (time i.succ)` 是 outgoing stage 的 `initialMetric`（`HEq`）。 -/
 theorem postMetric_heq_outgoing_initial_ST (O : ObservationTower P g) (n : ℕ)
     (i : Fin (O.history n).eventCount)
     (hn : (O.history n).time i.succ ≤ (O.history n).horizon) :
@@ -101,7 +76,6 @@ theorem postMetric_heq_outgoing_initial_ST (O : ObservationTower P g) (n : ℕ)
     exact heq_of_eq (stageMetric_time_ST (O.history n) _)
   exact h.trans (key _ hact)
 
-/-- `postMetric O (time i.succ)` 就是 `(event i).outputMetric`（`HEq`）。 -/
 theorem postMetric_heq_outputMetric_ST (O : ObservationTower P g) (n : ℕ)
     (i : Fin (O.history n).eventCount)
     (hn : (O.history n).time i.succ ≤ (O.history n).horizon) :
@@ -109,8 +83,6 @@ theorem postMetric_heq_outputMetric_ST (O : ObservationTower P g) (n : ℕ)
   rw [(O.history n).event_output i]
   exact postMetric_heq_outgoing_initial_ST O n i hn
 
-/-- `MetricSmoothUpTo m J`、`t₁ ∈ J`（不要求内点）：`s ↦ (m s).inner x v w` 在 `J` 上等于某个
-`t₁` 处 `C^∞` 的函数 `F`（chart frame 系数的光滑延拓）。 -/
 theorem exists_contDiffAt_ext_inner_ST (Q : OrientedThreeStage.{u}) (m : ℝ → Q.Metric)
     (J : Set ℝ) (hsm : Q.MetricSmoothUpTo m J) {t₁ : ℝ} (ht₁ : t₁ ∈ J) (x : Q.Carrier)
     (v w : TangentSpace ThreeModel x) :
@@ -133,8 +105,6 @@ theorem exists_contDiffAt_ext_inner_ST (Q : OrientedThreeStage.{u}) (m : ℝ →
   refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
   rw [heq s ⟨hs, hsJ⟩ x hxU i j]
 
-/-- 右端点版 Ricci flow 方程：`[a, b)` 落在 flow 的时间区间里、`(a, b)` 是 regular 时间时，
-`∂ₜ g(x; A, B)` 在 `a` 处的右导数是 `-2 Ric_{g a}(x; A, B)`。 -/
 theorem hasDerivWithinAt_ricci_right_ST {Q : OrientedThreeStage.{u}} {D : RealTimeInterval}
     (S : SolutionOn (I := ThreeModel) (M := Q.Carrier) D) (hS : IsSolutionOn S)
     (hsm : Q.MetricSmoothUpTo S.base.metric D.carrier) {a b : ℝ} (hab : a < b)
@@ -181,8 +151,6 @@ theorem hasDerivWithinAt_ricci_right_ST {Q : OrientedThreeStage.{u}} {D : RealTi
   rw [← h2]
   exact hFd.hasDerivWithinAt.congr_of_eventuallyEq hevw hfa
 
-/-- 单个 stage `j` 上的右端点版本：`[a, b)` 落在该 stage 的时间区间里（`time j ≤ a`），
-`(a, b)` 是 regular 时间。 -/
 theorem exists_stage_flow_right_ST (H : ObservedHistory.{u}) (j : Fin (H.eventCount + 1))
     {a b : ℝ} (hab : a < b) (hj : H.time j ≤ a)
     (hnext : ∀ i : Fin H.eventCount, j = i.castSucc → b ≤ H.time i.succ)
@@ -214,7 +182,6 @@ theorem exists_stage_flow_right_ST (H : ObservedHistory.{u}) (j : Fin (H.eventCo
     · intro s _
       simp only [ObservedHistory.stageMetric, Fin.lastCases_castSucc]
 
-/-- 沿 `Q = Q'` 搬运 flow 存在性（右端点版）。 -/
 theorem exists_flow_transfer_right_ST {Q Q' : OrientedThreeStage.{u}} (e : Q = Q')
     (J R : Set ℝ) (m : ℝ → Q.Metric) (m' : ℝ → Q'.Metric) (hm : ∀ s ∈ J, HEq (m s) (m' s)) :
     (∃ (D : RealTimeInterval) (S : SolutionOn (I := ThreeModel) (M := Q'.Carrier) D),
@@ -227,7 +194,6 @@ theorem exists_flow_transfer_right_ST {Q Q' : OrientedThreeStage.{u}} (e : Q = Q
   rintro ⟨D, S, hS, hsm, hJ, hR, hmeq⟩
   exact ⟨D, S, hS, hsm, hJ, hR, fun s hs => (hmeq s hs).trans (eq_of_heq (hm s hs)).symm⟩
 
-/-- **G7 主定理（flow 版）**：`Ico a b`（`a` 可以是 event 时刻）上 `postStage O a` 的 Ricci flow 解。 -/
 theorem exists_stageFlow_right_of_no_event_ST (O : ObservationTower P g) {a b : ℝ}
     (ha : 0 ≤ a) (hab : a < b) (hno : ∀ s ∈ O.eventTimes, s ∉ Ioo a b) :
     ∃ (D : RealTimeInterval) (S : SolutionOn (I := ThreeModel) (M := (postStage O a).Carrier) D),
@@ -288,7 +254,6 @@ theorem exists_stageFlow_right_of_no_event_ST (O : ObservationTower P g) {a b : 
   · intro x A B
     exact hasDerivWithinAt_ricci_right_ST S hS hsm hab hcar hreg x A B
 
-/-- 每个时刻 `t₀`（可以是 event 时刻）右边有一个无新事件的区间 `Ioo t₀ b`。 -/
 theorem exists_noEvent_right_interval_ST (O : ObservationTower P g) (t₀ : ℝ) :
     ∃ b : ℝ, t₀ < b ∧ ∀ s ∈ O.eventTimes, s ∉ Ioo t₀ b := by
   have hfin : ((O.eventTimes ∩ Icc t₀ (t₀ + 1)) \ {t₀}).Finite :=
@@ -302,4 +267,4 @@ theorem exists_noEvent_right_interval_ST (O : ObservationTower P g) (t₀ : ℝ)
     constructor <;> linarith [hI.1, hI.2, min_le_left ε 1]
   exact hball hd ⟨⟨hs, hI.1.le, by linarith [hI.2, min_le_right ε 1]⟩, fun h => hI.1.ne' h⟩
 
-end GC.LongTime
+end DifferentialGeometry.RicciFlow.LongTime

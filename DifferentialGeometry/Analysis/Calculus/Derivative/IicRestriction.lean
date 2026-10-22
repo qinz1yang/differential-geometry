@@ -2,13 +2,11 @@ import DifferentialGeometry.Analysis.Calculus.Derivative.LeftEndpoint
 import Mathlib.Analysis.Calculus.Deriv.Basic
 import Mathlib.Analysis.Calculus.TangentCone.Real
 
-
 set_option autoImplicit false
 open Filter Set
 open scoped Topology
 
 namespace DifferentialGeometry.Analysis
-
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 

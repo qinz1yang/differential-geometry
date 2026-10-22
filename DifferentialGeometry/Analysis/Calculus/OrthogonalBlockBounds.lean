@@ -1,18 +1,6 @@
 import Mathlib.Analysis.Calculus.ContDiff.Basic
 import Mathlib.Analysis.Normed.Lp.PiLp
 
-/-!
-# Orthogonal square summation over finitely many blocks (SGP04, EGP06, TCP05)
-
-Blueprint 207B, SGP04 (`thm:fibration-actual-slim-graph`, B:4602–4665), and likewise EGP06 and
-TCP05: the model graph `Φ_i` is a finite orthogonal sum of blocks (the own block `(a,1)`, the listed
-scaled cutoff blocks and the possible zero block), and the actual map is compared block by block.
-"Orthogonal square summation proves both bounds … regardless of total target dimension": a bound
-`c` on every block of a vector, a linear map, a multilinear map, a first derivative or an iterated
-derivative gives `√(card ι) · c` on the assembled object in `PiLp 2`. Only the number of blocks
-enters, not their dimensions.
--/
-
 set_option autoImplicit false
 
 namespace DifferentialGeometry.Analysis
@@ -52,7 +40,6 @@ theorem norm_continuousMultilinearMap_le_of_blocks {n : ℕ}
   exact this.trans (mul_le_mul_of_nonneg_right (h j)
     (Finset.prod_nonneg fun i _ => norm_nonneg (m i)))
 
-/-- First derivative of a block map from block derivative bounds. -/
 theorem norm_fderiv_le_of_blocks (f : V → PiLp 2 B) {x : V} (hf : DifferentiableAt ℝ f x)
     {c : ℝ} (hc : 0 ≤ c) (h : ∀ j, ‖fderiv ℝ (fun y => f y j) x‖ ≤ c) :
     ‖fderiv ℝ f x‖ ≤ Real.sqrt (Fintype.card ι) * c := by
@@ -63,8 +50,6 @@ theorem norm_fderiv_le_of_blocks (f : V → PiLp 2 B) {x : V} (hf : Differentiab
     ContinuousLinearMap.fderiv] at hj
   exact hj
 
-/-- Iterated derivatives of a block map from block bounds (SGP04's first and second derivative
-bounds, used as `iteratedFDeriv ℝ 2` by FC25). -/
 theorem norm_iteratedFDeriv_le_of_blocks (f : V → PiLp 2 B) {N : WithTop ℕ∞} {x : V}
     (hf : ContDiffAt ℝ N f x) {n : ℕ} (hn : (n : WithTop ℕ∞) ≤ N) {c : ℝ} (hc : 0 ≤ c)
     (h : ∀ j, ‖iteratedFDeriv ℝ n (fun y => f y j) x‖ ≤ c) :
@@ -75,7 +60,6 @@ theorem norm_iteratedFDeriv_le_of_blocks (f : V → PiLp 2 B) {N : WithTop ℕ�
   rw [hcomp, ContinuousLinearMap.iteratedFDeriv_comp_left _ hf hn] at hj
   exact hj
 
-/-- The `C¹` comparison of an actual block map with a model, block by block. -/
 theorem c1_dist_le_of_blocks (F G : V → PiLp 2 B) {x : V} (hF : DifferentiableAt ℝ F x)
     (hG : DifferentiableAt ℝ G x) {c : ℝ} (hc : 0 ≤ c)
     (hval : ∀ j, ‖F x j - G x j‖ ≤ c)

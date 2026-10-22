@@ -1,12 +1,6 @@
 import DifferentialGeometry.Geometry.Exponential.Flat.NormalThreeNormalizer
 import DifferentialGeometry.Geometry.Exponential.Flat.OrderThreeLineHolonomy
 
-/-!
-An actual normal nontrivial three-element rotation subgroup gives cyclic holonomy for a
-free positive lattice affine group. Its lift and the whole-group inverse normalizer are
-constructed internally from the normal subgroup, without supplied axis or cyclicity data.
--/
-
 set_option autoImplicit false
 
 noncomputable section

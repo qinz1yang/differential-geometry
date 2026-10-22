@@ -1,28 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedTransferCloud
 
-/-!
-# The transfer layer, the three stages (lane BAUG-C)
-
-For ONE stored supply `S`: the port output of a stage (the conclusion of
-`port_{circle,edge,slim}_interior_table_BAUGP`, `PortTargets v3.1`, called at `(Γ, 5Σ/4, e/2)`;
-for edge / slim also the supplementary (PRE~) target) gives a stage table of the actual slot v2
-with `BoundaryEnhancedPlaneSpecV3` at `(Γ, Σ, e)` — the port table `portTable_BAUGC` with the
-twelve field lemmas of G3b–G3d.
-
-* `exists_boundaryCircleSpec_of_port_BAUGC`, `exists_boundaryEdgeSpec_of_port_BAUGC`,
-  `exists_boundarySlimSpec_of_port_BAUGC` (hypothesis `hport` = the port conclusion verbatim up to
-  `sg ↦ 5/4·sg`, `eg ↦ eg/2`; numbers = ProducerDP v3's; extra numeric premises
-  `β₁³·10⁶Δ < 1`, chart quality `≤ 1`, `0 ≤ θ`, `16P_*θ ≤ e`);
-* stage coordinates `circleEta_deriv_le_BAUGC`, `edgeEta_deriv_le_BAUGC`, `slimEta_deriv_le_BAUGC`
-  (`|Dη_a| ≤ 2|·|_{ρ(a)⁻²ĝ}` on the cores);
-* `egpGraphConst_pos_BAUGC`, `sgpGraphBound_pos_BAUGC` (local copies of KC4 / GAF8, avoiding the
-  imports of the edge / slim graph rows).
-
-Heartbeat pitfall: the port clauses mention `S.stageTagsV2_BAUGD`, the field lemmas
-`(actualSlotsV2_BAUGD S).stageTags`; unifying them inside a norm costs ~300k heartbeats, so every
-stage proof first rewrites the port hypotheses with `actualSlotsV2_stageTags_BAUGD`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -30,8 +7,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -53,8 +30,6 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {δn : ℝ} {n : ℕ} {B : NearlyCuspidalBoundary W g K δn}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
 
-/-- EGP06's early constant `C†` is positive (local copy of the KC4 argument: both LC87
-multiplicity constants are ratios of positive model volumes). -/
 theorem egpGraphConst_pos_BAUGC : 0 < egpGraphConst := by
   have hV : ∀ K r : ℝ, K < 0 → 0 < r → 0 < VolumeComparison.modelVolume K 3 r := fun K r hK hr =>
     VolumeComparison.modelVolume_pos (by norm_num) hr ⟨hr.le, fun h => absurd h (not_lt.mpr hK.le)⟩
@@ -68,7 +43,6 @@ theorem egpGraphConst_pos_BAUGC : 0 < egpGraphConst := by
   have h4 : 0 < egpProfileConst + 1 := by linarith
   positivity
 
-/-- The slim graph modulus is positive (local copy of the GAF8 argument). -/
 theorem sgpGraphBound_pos_BAUGC : 0 < sgpGraphBound := by
   have hV : ∀ K r : ℝ, K < 0 → 0 < r → 0 < VolumeComparison.modelVolume K 3 r := fun K r hK hr =>
     VolumeComparison.modelVolume_pos (by norm_num) hr ⟨hr.le, fun h => absurd h (not_lt.mpr hK.le)⟩
@@ -86,9 +60,6 @@ namespace BoundarySupply
 variable (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ
   Λz θ W g δn n B oM)
 
-/-- **The circle reference coordinate is `2`-Lipschitz in the units of `ρ(a)⁻²ĝ` on the core**
-(the adapted packet's `(1 + γ)`-Lipschitz chart, `γ ≤ 1`; `γ ≥ 0` from the adapted clause at the
-centre). -/
 theorem circleEta_deriv_le_BAUGC (hγ1 : γ ≤ 1) {a : W.pieceInterior ⊤}
     (ha : a ∈ S.stageCentres_BIF 0) {q : W.pieceInterior ⊤}
     (hq : letI := inducedMetricSpace S.completion.metric; dist q a < 200 * S.rho a)
@@ -117,9 +88,6 @@ theorem circleEta_deriv_le_BAUGC (hγ1 : γ ≤ 1) {a : W.pieceInterior ⊤}
   refine (norm_mvfderiv_circle_coord_le_BCG8b S.family.circle ha' ad hγ0 hq u).trans ?_
   exact mul_le_mul_of_nonneg_right (by linarith) (Real.sqrt_nonneg _)
 
-
-/-- **The revised-edge reference coordinate is `2`-Lipschitz in the units of `ρ(a)⁻²ĝ` on the core**
-(`σ_c ≤ 1`). -/
 theorem edgeEta_deriv_le_BAUGC (hσc0 : 0 ≤ σc) (hσc1 : σc ≤ 1) {a : W.pieceInterior ⊤}
     (ha : a ∈ S.stageCentres_BIF 1) {q : W.pieceInterior ⊤}
     (hq : letI := inducedMetricSpace S.completion.metric; dist q a < 100 * Δ * S.rho a)
@@ -137,8 +105,6 @@ theorem edgeEta_deriv_le_BAUGC (hσc0 : 0 ≤ σc) (hσc1 : σc ≤ 1) {a : W.pi
   refine (abs_mvfderiv_edge_coord_le_BCG8b S.family.edgeB ha' hσc0 hq u).trans ?_
   exact mul_le_mul_of_nonneg_right (by linarith) (Real.sqrt_nonneg _)
 
-/-- **The slim reference coordinate is `2`-Lipschitz in the units of `ρ(a)⁻²ĝ` on the core**
-(`σ_s ≤ 1`). -/
 theorem slimEta_deriv_le_BAUGC (hσs0 : 0 ≤ σs) (hσs1 : σs ≤ 1) {a : W.pieceInterior ⊤}
     (ha : a ∈ S.stageCentres_BIF 2) {q : W.pieceInterior ⊤}
     (hq : letI := inducedMetricSpace S.completion.metric; dist q a < 1000000 * Δ * S.rho a)
@@ -158,11 +124,6 @@ theorem slimEta_deriv_le_BAUGC (hσs0 : 0 ≤ σs) (hσs1 : σs ≤ 1) {a : W.pi
   exact mul_le_mul_of_nonneg_right (by linarith) (Real.sqrt_nonneg _)
 
 open Classical in
-/-- **The circle stage of the actual slot v2 with its spec V3, from the circle port output** (the
-transfer of `port_circle_interior_table_BAUGP` called at `(Γ, 5Σ/4, e/2)`; its conclusion is the
-hypothesis `hport`, verbatim up to that substitution): with ProducerDP v3's numbers, the register
-smoothness premises, `β₁³·10⁶Δ < 1`, `γ ≤ 1`, the budget `16P_*θ ≤ e` and the separated branch,
-the port table of the output carries `BoundaryEnhancedPlaneSpecV3` at `(Γ, Σ, e)`. -/
 theorem exists_boundaryCircleSpec_of_port_BAUGC {Γ sg eg : ℝ} (hΓ : 0 < Γ) (hΓ1 : Γ < 1)
     (hsg : 0 < sg) (hsgΓ : sg < Γ / 250)
     (hsgC : sg < Γ ^ 3 / (125 * (tcpGraphConst + 2 * bmConst_BAUGC))) (heg : 0 < eg)
@@ -296,11 +257,6 @@ theorem exists_boundaryCircleSpec_of_port_BAUGC {Γ sg eg : ℝ} (hΓ : 0 < Γ) 
   · exact portTable_zero_block_BAUGC (actualSlotsV2_BAUGD S) 0 S.circleEta_BIF S.circleRow_BIF Ψ Kint rpre pre ref href hSEL1 hpre hM' hZB
 
 open Classical in
-/-- **The revised-edge stage of the actual slot v2 with its spec V3, from the revised-edge port output** (the
-transfer of the port table called at `(Γ, 5Σ/4, e/2)` — hypothesis `hport`, verbatim up to that
-substitution — and of the supplementary (PRE~) target `hPREt`): with ProducerDP v3's numbers, the
-register smoothness premises, `β₁³·10⁶Δ < 1`, the chart quality `≤ 1`, the budget `16P_*θ ≤ e` and
-the separated branch, the port table of the output carries `BoundaryEnhancedPlaneSpecV3`. -/
 theorem exists_boundaryEdgeSpec_of_port_BAUGC {Γ sg eg : ℝ} (hΓ : 0 < Γ) (hΓ1 : Γ < 1)
     (hsg : 0 < sg) (hsgΓ : sg < Γ / 250)
     (hsgC : sg < Γ ^ 3 / (125 * (egpGraphConst + 2 * bmConst_BAUGC))) (heg : 0 < eg)
@@ -458,11 +414,6 @@ theorem exists_boundaryEdgeSpec_of_port_BAUGC {Γ sg eg : ℝ} (hΓ : 0 < Γ) (h
       (actualSlotsV2_BAUGD S) 1 S.edgeEta_BIF S.edgeRow_BIF Ψ Kint rpre pre ref href hSEL1 hpre hM' hZB
 
 open Classical in
-/-- **The slim stage of the actual slot v2 with its spec V3, from the slim port output** (the
-transfer of the port table called at `(Γ, 5Σ/4, e/2)` — hypothesis `hport`, verbatim up to that
-substitution — and of the supplementary (PRE~) target `hPREt`): with ProducerDP v3's numbers, the
-register smoothness premises, `β₁³·10⁶Δ < 1`, the chart quality `≤ 1`, the budget `16P_*θ ≤ e` and
-the separated branch, the port table of the output carries `BoundaryEnhancedPlaneSpecV3`. -/
 theorem exists_boundarySlimSpec_of_port_BAUGC {Γ sg eg : ℝ} (hΓ : 0 < Γ) (hΓ1 : Γ < 1)
     (hsg : 0 < sg) (hsgΓ : sg < Γ / 250)
     (hsgC : sg < Γ ^ 3 / (125 * (sgpGraphBound + 2 * bmConst_BAUGC))) (heg : 0 < eg)

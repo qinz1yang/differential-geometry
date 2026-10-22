@@ -2,11 +2,10 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Surf
 import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Pullback
 import DifferentialGeometry.Geometry.Connection.LeviCivita.Scaling
 
-
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle
 open DifferentialGeometry.Geometry.Curvature
@@ -19,7 +18,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [BoundarylessManifold I M]
-
 
 theorem ricci_trace_pinching_scaleMetric_iff
     (g : SmoothRiemannianMetric I M) (s : ℝ) (hs : 0 < s) (c : ℝ) :
@@ -49,7 +47,6 @@ theorem ricci_trace_pinching_scaleMetric_iff
 variable {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
   [T2Space N] [BoundarylessManifold I N]
 
-
 theorem ricci_trace_pinching_pullback_iff
     (g : SmoothRiemannianMetric I N) (Phi : M ≃ₘ⟮I, I⟯ N) (c : ℝ) :
     (∀ x : M, ∀ v : TangentSpace I x,
@@ -75,7 +72,6 @@ theorem ricci_trace_pinching_pullback_iff
   · intro h x v
     exact h (Phi x) (mfderiv I I (Phi : M → N) x v)
 
-
 theorem scalar_positive_of_pullback_scaleMetric
     (g : SmoothRiemannianMetric I N) (Phi : M ≃ₘ⟮I, I⟯ N)
     (s : ℝ) (hs : 0 < s)
@@ -87,4 +83,4 @@ theorem scalar_positive_of_pullback_scaleMetric
   rw [metricScalarAt_pullback, metricScalarAt_scaleMetric] at hx
   exact (mul_pos_iff_of_pos_left (inv_pos.mpr hs)).mp hx
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

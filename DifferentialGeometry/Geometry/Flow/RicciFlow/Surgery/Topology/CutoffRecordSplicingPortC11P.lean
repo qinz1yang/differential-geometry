@@ -1,28 +1,11 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffParameterGluing
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffRecordEventExtension
 
-/-!
-# O-CH11-FIX3 port of astra `CutoffRecordSplicing`（`PortC11P`）
-
-来源：donor
-`DifferentialGeometry/Geometry/Flow/RicciFlow/Surgery/Topology/CutoffRecordSplicing.lean`
-（Jui-Hui `chapter11-astra` @ `a73e4bdbfd`）。donor 文本在本树 elaboration 失败：私有结构
-`CutoffFields`（宿主 `CutoffRecordEventExtension`，与 donor 逐字节相同）的字段 `nominalRadius`
-用 dot notation `R.nominalRadius` 访问时报 "Field ... is private"（`open private` 不覆盖
-private structure 的 field-notation），连带 `transport_nominalRadius_heq` unknown。
-
-本 port 只有一处 elaboration 层面修补（no statement / definition / proof idea altered）：
-* `transport_nominalRadius_heq` 的陈述里两处 `(…).nominalRadius` 改写为显式 projection
-  application `CutoffFields.nominalRadius (…)`（同一个 term，只换 surface syntax）。
-
-原路径 `CutoffRecordSplicing` 是只 import 本文件的 re-export shim。
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -61,9 +44,6 @@ theorem GeometricCutoffRecord.appendEvent_nominalRadius_heq
     HEq (GeometricCutoffRecord.appendEvent hs E hinit R).nominalRadius R.nominalRadius := by
   exact transport_nominalRadius_heq _ _ _ _ _ _ _
 
-/-- Append the selected event and keep the parameters on the entire previous time interval.
-The old and new geometric records, including their finite orders and nominal radii, are
-transported to the spliced parameter without replacing their geometric witnesses. -/
 theorem RetainedCoreHistory.exists_cutoff_records_at_appendEvent_spliceAfter
     {Q : OrientedThreeStage.{u}} (H : RetainedCoreHistory.{u}) {s : ℝ}
     (hs : H.time (Fin.last H.eventCount) < s)
@@ -127,4 +107,4 @@ theorem RetainedCoreHistory.exists_cutoff_records_at_appendEvent_spliceAfter
     exact ⟨heq_of_eq hp.1, heq_of_eq hp.2.1, heq_of_eq hp.2.2.1,
       hp.2.2.2.1, hp.2.2.2.2⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

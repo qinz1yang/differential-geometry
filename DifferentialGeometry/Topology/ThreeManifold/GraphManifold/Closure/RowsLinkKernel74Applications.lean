@@ -1,34 +1,17 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.RowsLinkKernel74
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0SingletonRows
 
-/-!
-# Inhabitants of the D74-5 link tables (`RowsLinkKernel74`)
-
-Lane S-LANDING (`_LND74`), G1 consumer. The five plain-data tables of `RowsLinkKernel74` hold,
-with `ψ = id`, on the two X136 singleton configurations `configurationRows b`:
-
-* `b = false`: the round `S³` with ONE zero domain covering the carrier (closed zero model),
-  empty slim / edge / circle families (the stage families are empty);
-* `b = true`: `S² × S¹` with no zero domain and ONE slim piece covering the carrier, empty edge /
-  circle families (a NON-empty slim table).
-
-Every table (zero, slim, edge, circle, regions) is inhabited, with the actual-side data chosen as
-the carrier itself (`dom = univ`, `inner = ∅`, `outer = univ`); the equivalences of indices are the
-identities of `Fin 1` / `Fin 0`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold.Assembly.FC39P0.X136
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X136
 
-/-- The zero table on the singleton configurations. -/
 theorem zeroLink_configuration_LND74 (b : Bool) :
     ∃ (ι : Type) (dom inner outer : ι → Set (configurationW b).Carrier)
       (uv : ι → (configurationW b).Carrier → ℝ),
@@ -50,7 +33,6 @@ theorem zeroLink_configuration_LND74 (b : Bool) :
   · exact ⟨Fin 0, fun i => i.elim0, fun i => i.elim0, fun i => i.elim0, fun i => i.elim0,
       finCongr rfl, fun i => i.elim0⟩
 
-/-- The slim table on the singleton configurations (`b = true`: one slim piece covering `W`). -/
 theorem slimLink_configuration_LND74 (b : Bool) :
     ∃ (κ : Type) (comp : κ → Set (configurationW b).Carrier)
       (slimSet : Set (configurationW b).Carrier),
@@ -71,7 +53,6 @@ theorem slimLink_configuration_LND74 (b : Bool) :
       refine ⟨fun _ => ⟨x, mem_univ x, rfl⟩, fun _ => ?_⟩
       exact (h x).2 (mem_univ x)
 
-/-- The edge table (the edge family is empty). -/
 theorem edgeLink_configuration_LND74 (b : Bool) :
     EdgeLink_LND74 (Equiv.refl (configurationW b).Carrier) (configurationRows b).edge
       (fun _ => (0 : ℝ)) (fun _ => (0 : ℝ)) 0 ∅ ∅ ∅ ∅ := by
@@ -89,7 +70,6 @@ theorem edgeLink_configuration_LND74 (b : Bool) :
     rw [emptyEdgePiece, image_empty]
     rfl
 
-/-- The circle table (the circle family is empty). -/
 theorem circleLink_configuration_LND74 (b : Bool) :
     CircleLink_LND74 (Equiv.refl (configurationW b).Carrier) (configurationRows b).circle
       (fun _ => (0 : ℝ)) ∅ ∅ ∅ ∅ := by
@@ -107,7 +87,6 @@ theorem circleLink_configuration_LND74 (b : Bool) :
     rw [emptyCircleRegion, image_empty]
     rfl
 
-/-- The regions table. -/
 theorem regionsLink_configuration_LND74 (b : Bool) :
     ∃ M₁ M₂ M₃ : Set (configurationW b).Carrier,
       RegionsLink_LND74 (Equiv.refl _) (configurationRows b) M₁ M₂ M₃ := by
@@ -127,4 +106,4 @@ theorem regionsLink_configuration_LND74 (b : Bool) :
     · rw [image_empty]
       exact configurationRegionM3 true
 
-end GC.GraphManifold.Assembly.FC39P0.X136
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X136

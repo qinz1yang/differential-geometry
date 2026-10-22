@@ -2,11 +2,10 @@ import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.CrossTensorCo
 import DifferentialGeometry.Tensor.RSTensor.Coordinates.BasisEvaluation
 import DifferentialGeometry.Tensor.RSTensor.Coordinates.BundleBasis
 
-
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open DifferentialGeometry.Tensor.Coordinates
 open Bundle Manifold Set
@@ -61,7 +60,6 @@ private def crossTensorPullbackCLM (Phi : M ≃ₘ⟮I, J⟯ N) (x : M) :
       apply tensor0SSpace_ext 2 x
       intro v
       simp only [crossTensorPullbackValue_apply, Tensor0SSpace.smul_apply, RingHom.id_apply] }
-
 
 def pullbackTensor02FieldCross (Phi : M ≃ₘ⟮I, J⟯ N)
     (A : Tensor0SField (I := J) (M := N) (n := ∞) 2) :
@@ -122,7 +120,6 @@ theorem hasDerivWithinAt_pullbackTensor02FieldCross (Phi : M ≃ₘ⟮I, J⟯ N)
       (pullbackTensor02FieldCross Phi A' x) times t :=
   (crossTensorPullbackCLM Phi x).hasFDerivAt.comp_hasDerivWithinAt t hA
 
-
 theorem tensor02CovDerivNormWith_pullbackTensor02FieldCross [SigmaCompactSpace M]
     (gcov gnorm : SmoothRiemannianMetric J N) (Phi : M ≃ₘ⟮I, J⟯ N)
     (A : Tensor0SField (I := J) (M := N) (n := ∞) 2) (a : ℕ) (x : M) :
@@ -133,4 +130,4 @@ theorem tensor02CovDerivNormWith_pullbackTensor02FieldCross [SigmaCompactSpace M
   tensor02CovDerivNormWith_pullbackCross gcov gnorm Phi (pullbackTensor02FieldCross Phi A) A
     (pullbackTensor02FieldCross_apply Phi A) a x
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

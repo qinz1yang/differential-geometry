@@ -2,19 +2,18 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborho
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.OpenChartTimeJets
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.LocalPullback
 
-
 set_option autoImplicit false
 noncomputable section
 open Bundle Manifold Set Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Tensor.Coordinates
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -82,7 +81,6 @@ private theorem local_time_tower_chart_contDiffOn_closed
   rw [hxcoe] at heq
   exact heq.symm
 
-
 theorem partial_pullback_time_tower_contDiffOn_closed
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := N) D) (hS : IsSolutionOn S)
     {a c b : ℝ} (hac : a < c) (hcb : c < b)
@@ -118,6 +116,6 @@ theorem partial_pullback_time_tower_contDiffOn_closed
     (DifferentialGeometry.PartialDiffeomorph.mfderiv_toOpensDiffeo Phi hU x (v 0))
     (DifferentialGeometry.PartialDiffeomorph.mfderiv_toOpensDiffeo Phi hU x (v 1))).symm
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 end

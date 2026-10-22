@@ -21,17 +21,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeight
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryWholeSupportCount
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryReplacementStrictBCF2K
 
-/-!
-# Boundary port (lane B-PORT-A): ActualFirstGraphEdgeGroup (circle-stage closure)
-
-GENERATED from `DifferentialGeometry/Geometry/Fibration/ActualFirstGraphEdgeGroup.lean` by
-`build-logs/scratch/B-PORT-A/gen_circle.py` (engine `portlib2.py`); do
-not edit by hand, re-run the script. Closed family → boundary family (`LocalPacketsOnB` /
-`LocalPacketsOnBF`, complete σ-compact carrier, regional `…On` families, ACTIVE edge `edgeB`); every
-ported declaration `x` ↦ `x_BAUGP` (namespaced `T.m` ↦ `TOn.m_BAUGP`). Substitution table and
-failure points: `build-logs/resume/state-B-PORT-A.md`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -41,7 +30,7 @@ open scoped ContDiff Manifold Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-open DifferentialGeometry.Analysis DifferentialGeometry.Analysis.Calculus GC.MetricGeometry
+open DifferentialGeometry.Analysis DifferentialGeometry.Analysis.Calculus DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
@@ -52,8 +41,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-- The scalar action on a block `ℓ²(ℝ² × ℝ)` is continuous (given directly: the instance search
-for it times out). -/
 local instance instContinuousSMulPlaneBlock_KA7E_BAUGP : ContinuousSMul ℝ (WithLp 2 (ℝ² × ℝ)) :=
   IsBoundedSMul.continuousSMul
 
@@ -74,8 +61,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   [∀ a, MetricSpace (C a)] {o : ∀ a, C a} {δ εr e T V : ℝ}
   {Lmax τ γ vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
 
-/-- **The actual input of the edge network**: `V(y) = ((η_k(y))_{k ∈ S_e}, τ(y))` (`τ = t` in the
-high branch of TCP04, `τ = 0` otherwise). -/
 def tcpEdgeActual_BAUGP (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
     Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (Se : Finset L.edgeB.finite_centres.toFinset) (τ : X → ℝ) (y : X) :
@@ -94,7 +79,6 @@ theorem tcpEdgeActual_none_BAUGP (L : LocalPacketsOnB X g hmetric ρ hρ Λ β �
     tcpEdgeActual_BAUGP L Se τ y none = τ y :=
   rfl
 
-/-- The linear part `M` of the model's affine network input (rows `A1_k`, `k ∈ S_e`, and `Bτ`). -/
 def tcpEdgeLinear_BAUGP (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
     Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂)
@@ -102,7 +86,6 @@ def tcpEdgeLinear_BAUGP (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K �
     (Bτ : ℝ² →L[ℝ] ℝ) : ℝ² →L[ℝ] EuclideanSpace ℝ (Option Se) :=
   tcpEdgeRows (fun q : Option Se => Option.elim q Bτ fun j : Se => A1 (.inr (.inr (.inl j.1))))
 
-/-- The offset `u₀` of the model's affine network input (`c1_k`, `k ∈ S_e`, and `cτ`). -/
 def tcpEdgeOffset_BAUGP (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
     Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂)
@@ -110,8 +93,6 @@ def tcpEdgeOffset_BAUGP (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K �
     EuclideanSpace ℝ (Option Se) :=
   WithLp.toLp 2 (fun q : Option Se => Option.elim q cτ fun j : Se => c1 (.inr (.inr (.inl j.1))))
 
-/-- **An actual edge block as a network block**: where `ζ_j = f(η_j/Δ) g(τ/Δ)`,
-`𝓔⁰(y)_j = R • blockLift (W(V y)_j)` with `s_k = ρ(k)/R`. -/
 theorem edge_block_eq_network_KA7_BAUGP
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
@@ -137,8 +118,6 @@ theorem edge_block_eq_network_KA7_BAUGP
     WithLp.toLp 2 (φ * (ρ j.1 / ρ i * L.edgeB.coord_BAUGA j.1 y), φ * (ρ j.1 / ρ i))
   rw [mul_comm (ρ j.1 / ρ i) φ]
 
-/-- The actual edge sum is the network sum where the listed cutoffs are `f(η_k/Δ) g(τ/Δ)` and the
-unlisted ones vanish. -/
 theorem cgpEdgeSum_eq_network_KA7_BAUGP
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
@@ -157,9 +136,6 @@ theorem cgpEdgeSum_eq_network_KA7_BAUGP
   rw [hcut k.1 k.2, tcpEdgeActual_some_BAUGP, tcpEdgeActual_none_BAUGP, div_eq_inv_mul,
       div_eq_inv_mul]
 
-/-- **The `E'` block as a network block**: where the listed cutoffs are `f(η_k/Δ) g(τ/Δ)`, the
-unlisted ones vanish, and either `τ = t` or (`τ = 0` and the marker vanishes),
-`𝓔⁰(y)_{E'} = (Rσ(y)) • blockLift (W(V y)_∅)` with `σ = ρ/R`. -/
 theorem edgeMarker_block_eq_network_KA7_BAUGP
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
@@ -200,7 +176,6 @@ theorem edgeMarker_block_eq_network_KA7_BAUGP
       rw [hz, hτ0, mul_zero, cgpEdgeH_eq_zero_of_le (by norm_num), zero_mul]
     rw [hm, hz0, mul_zero, zero_smul, zero_smul]
 
-/-- The components of the derivative of the actual input are the derivatives of its components. -/
 theorem mvfderiv_tcpEdgeActual_apply_KA7_BAUGP
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
@@ -214,7 +189,6 @@ theorem mvfderiv_tcpEdgeActual_apply_KA7_BAUGP
     ((EuclideanSpace.proj q : EuclideanSpace ℝ (Option Se) →L[ℝ] ℝ).hasFDerivAt) w
   exact h.symm
 
-/-- The actual input is smooth at `x` when its coordinates are. -/
 theorem contMDiffAt_tcpEdgeActual_KA7_BAUGP
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
@@ -283,11 +257,6 @@ private theorem tcp_edge_compare_of_coordinate_bounds_KA7_BAUGP
             (mul_nonneg (Real.sqrt_nonneg _) (by norm_num))
       _ = 4 * Real.sqrt n * ν w := by ring
 
-/-- **The `C¹` comparison of the actual and the affine model inputs** at `x`: from
-`|η_k(x) − (A1_k η(x) + c1_k)| ≤ θ`, `|dη_k(w) − A1_k dη(w)| ≤ θν(w)` (`k ∈ S_e`) and the same
-for `τ` against `Bτ, cτ`, the vector input differs by at most `√(#S_e + 1) θ` (values and
-derivatives), and `‖M dη(w)‖ ≤ 4√(#S_e + 1) ν(w)` when the rows have norm `≤ 2` and
-`‖dη(w)‖ ≤ 2ν(w)`. -/
 theorem tcp_edgeActual_compare_KA7_BAUGP
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
@@ -336,8 +305,6 @@ theorem tcp_edgeActual_compare_KA7_BAUGP
     | none => exact hB
     | some k => exact hrows k
 
-/-- The variable scale `σ = ρ/R` on `D_i`: `|σ(x) − 1| ≤ 10Λ` and `|dσ(w)| ≤ Λ|w|` (`|w|` of
-`R⁻²g`), `σ` differentiable. -/
 theorem scale_ratio_bounds_KA7_BAUGP
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂) (hΛ : 0 ≤ Λ)
@@ -376,10 +343,6 @@ theorem scale_ratio_bounds_KA7_BAUGP
     calc |mvfderiv 𝓘(ℝ, E3) ρ x w| ≤ Λ * Real.sqrt (g.inner x w w) := hb
       _ = Λ * ((ρ i)⁻¹ * Real.sqrt (g.inner x w w)) * ρ i := by field_simp
 
-/-- **(TG) for a listed edge block** (`j ∈ S_e`) at `x ∈ D_i`: with the cutoff identity
-`ζ_k = f(η_k/Δ) g(τ/Δ)` on `D_i` and the input comparison `ε`, `L`, the error against the network
-block of the model is `≤ C_B ε` (value) and `≤ (C_B + C_B L) ε ν` (derivative),
-`C_B = tcpBlockBound`. -/
 theorem tg_edge_tag_KA7_BAUGP
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
@@ -425,11 +388,6 @@ theorem tg_edge_tag_KA7_BAUGP
     ((contDiff_tcpNetworkBlock_KA7 Δ _ _).of_le (by simp)) (fun y => (hb y).1)
     (fun y => (hb y).2) hri.ne' hf hV η _ _ ν hval hder hbd
 
-/-- **(TG) for the `E'` block** at `x ∈ D_i` (FC11's variable factor `σ = ρ/R`): with the cutoff
-identities on `D_i` (listed `ζ_k = f(η_k/Δ) g(τ/Δ)`, unlisted zero, `τ = t` or (`τ = 0` and the
-marker zero)) and the input comparison `ε`, `L`, the error against the model's `E'` network block is
-`≤ 10Λ·20√(#S_e+1)Δ + C_B ε` (value) and `(Λ·20√(#S_e+1)Δ + 10Λ C_B (L + ε) + (C_B + C_B L) ε) ν`
-(derivative). -/
 theorem tg_edgeMarker_tag_KA7_BAUGP
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
@@ -490,6 +448,5 @@ theorem tg_edgeMarker_tag_KA7_BAUGP
     (fun y => (hb y).2) hri.ne' hf hV hσd η _ _ _ hval hder hbd hσ0 hσ1 hGm
 
 end Errors
-
 
 end DifferentialGeometry.Geometry.Collapse

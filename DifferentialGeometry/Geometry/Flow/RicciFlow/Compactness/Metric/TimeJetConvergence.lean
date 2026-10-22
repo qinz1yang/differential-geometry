@@ -1,11 +1,10 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.TimeJets
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.MixedCurvatureConvergence
 
-
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Filter Set
 open scoped _root_.Manifold ContDiff _root_.Topology
@@ -79,7 +78,6 @@ theorem mixed_curvature_components_mapCInf_of_gram_on_closed_interval {D D₀ : 
     (fun n y hy => hcomp (S n) (hS n) hcarrier hregular (hτ n) y hy)
     (fun y hy => hcomp S₀ hS₀ hcarrier₀ hregular₀ ht₀ y hy)
 
-
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem ordinary_metric_time_jet_components_contDiffOn {D : RealTimeInterval}
@@ -95,7 +93,6 @@ theorem ordinary_metric_time_jet_components_contDiffOn {D : RealTimeInterval}
   apply (tensor_field_chart_components_contDiffOn (B q t) x₀ hWt slots).congr
   intro y _hy
   rw [(hB q t ht ((extChartAt I x₀).symm y)).1]
-
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [BoundarylessManifold I M] in
 private theorem ordinary_metric_time_jet_components_mapCInf_of_jets {D D₀ : RealTimeInterval}
@@ -261,7 +258,6 @@ theorem ordinary_metric_time_jet_components_contDiffOn_of_closed_interval {D : R
   intro y _hy
   rw [(hB q t ht ((extChartAt I x₀).symm y)).1]
 
-
 theorem ordinary_metric_time_jet_components_mapCInf_of_gram_on_closed_interval {D D₀ : RealTimeInterval}
     (S : ℕ → SolutionOn (I := I) (M := M) D) (hS : ∀ n, IsSolutionOn (S n))
     (S₀ : SolutionOn (I := I) (M := M) D₀) (hS₀ : IsSolutionOn S₀)
@@ -302,4 +298,4 @@ theorem ordinary_metric_time_jet_components_mapCInf_of_gram_on_closed_interval {
     exact mixed_curvature_components_contDiffOn_on_Ioc S₀ hS₀ hcarrier₀ hregular₀
       ⟨hac₀.trans_le ht₀.1, ht₀.2⟩ 0 r x₀ hWt slots
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

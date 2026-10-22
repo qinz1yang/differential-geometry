@@ -133,7 +133,6 @@ private theorem isLocalDiffeomorphAt_outerRight_of_not_mem_boundary
     hcomp ((smoothConnectedSum M N c d a).interiorRight_localDiffeomorph u)
   exact hlocal
 
-
 end OuterCaps
 
 variable {M : ConnectedClosedOrientedManifold.{u} 3}
@@ -471,7 +470,6 @@ private theorem exists_outer_caps_cylinder_germ_matching
     rw [show (7 / 4 : ℝ) - (2 - q.2) / 2 = 3 / 4 + q.2 / 2 by ring] at hq
     exact hq
 
-
 omit [TopologicalSpace P] in
 private theorem cylinder_cross_reparametrization
     (G : (S2 × ℝ) ≃ₘ⟮CI, CI⟯ (S2 × ℝ))
@@ -616,6 +614,5 @@ theorem exists_diffeomorph_of_outer_caps_cylinder_cover
   exact ⟨G,hGb,hG0,hG1,
     exists_diffeomorph_of_reparametrized_cylinder c d a F₀ F₁ T hF₀ hF₁ hTs
       hdisj hcross₀ hcross₁ hcover G hGb hG0 hG1 hGlo hGhi⟩
-
 
 end DifferentialGeometry.Topology.ConnectedSumQuotient

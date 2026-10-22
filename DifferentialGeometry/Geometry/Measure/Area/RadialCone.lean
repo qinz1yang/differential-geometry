@@ -9,12 +9,6 @@ import DifferentialGeometry.Geometry.Measure.Area.EuclideanDisk
 import Mathlib.MeasureTheory.Integral.Prod
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 
-/-! # Area of the literal radial cone over a Lipschitz periodic loop
-
-The estimates use the actual parameterized loop. No injectivity or nonzero-speed
-condition is imposed, and the cone itself is not replaced by another filling.
--/
-
 noncomputable section
 
 open Set MeasureTheory Filter ContinuousLinearMap
@@ -243,8 +237,6 @@ private theorem integrable_cone_firstMoment (p : F) {a : ℝ → F} {K : ℝ≥0
   exact mul_le_mul hv (norm_deriv_le_of_lipschitz hLip)
     (norm_nonneg _) (add_nonneg K.coe_nonneg (norm_nonneg _))
 
-/-- The area of the literal cone is bounded by half the radial first moment of
-the speed of its supplied periodic parametrization. -/
 theorem euclideanArea_periodicLoopCone_le_firstMoment
     (p : F) {a : ℝ → F} {K : ℝ≥0}
     (ha : Function.Periodic a 1) (hLip : LipschitzWith K a) :
@@ -313,8 +305,6 @@ theorem euclideanArea_periodicLoopCone_le_firstMoment
     norm_num
   rw [hrint]
 
-/-- A radius bound gives area at most half the radius times the integral of the
-speed, without changing the supplied parametrized loop or its cone. -/
 theorem euclideanArea_periodicLoopCone_le_radius_mul_length
     (p : F) {a : ℝ → F} {K : ℝ≥0}
     (ha : Function.Periodic a 1) (hLip : LipschitzWith K a)

@@ -2,30 +2,19 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6NativeExclud
 
 set_option autoImplicit false
 
-/-!
-# PB-twin of `native_regime_false_C11SP`（O-CH11-NRPRIME-WIRE G3 层 L8，后缀 `_PB_C11SP`）
-
-生成器 `build-logs/scratch/O-CH11-NRPRIME-WIRE/gen/gen_twin.py`；
-源 `P6NativeExcludeC11SP.lean`（tracked，不改）。
-PB 合取 `(Rmod ≤ ·.modelRadius ∧ mmod ≤ ·.modelOrder)`（lead 统一形，与 HPBASE-V8 对齐）只加在 PB 透传
-binder 与结论；冻结 binder 不动；其余逐字。
--/
-
 noncomputable section
 
 open Set Filter DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open GC.GeneralFlow
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- **PB-twin（O-CH11-NRPRIME-WIRE G3）** of `native_regime_false_C11SP`：
-binder `hnreg` 与结论在 `2 ≤ ·.modelOrder →` 后加 PB 合取；证明逐字 + `hPB` 透传。 -/
 theorem native_regime_false_PB_C11SP
     (P : OrientedThreeStage.{u}) (g : P.Metric)
     (Rmod : ℝ) (mmod : ℕ)
@@ -33,7 +22,7 @@ theorem native_regime_false_PB_C11SP
         ∃ ε₀ : ℝ, 0 < ε₀ ∧
           ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
             {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
-            (S : PreparedSpatialChain pBase Γf P g) (F : GC.Interface.RawSurgery P g)
+            (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
             (q : CutoffParameters), F.tower = S.tower →
             (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
               q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
@@ -61,7 +50,7 @@ theorem native_regime_false_PB_C11SP
         ∃ ε₀ : ℝ, 0 < ε₀ ∧
           ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
             {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
-            (S : PreparedSpatialChain pBase Γf P g) (F : GC.Interface.RawSurgery P g)
+            (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
             (q : CutoffParameters), F.tower = S.tower →
             (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
               q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
@@ -91,7 +80,7 @@ theorem native_regime_false_PB_C11SP
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
         {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
-        (S : PreparedSpatialChain pBase Γf P g) (F : GC.Interface.RawSurgery P g)
+        (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
         (q : CutoffParameters), F.tower = S.tower →
         (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
           q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
@@ -131,4 +120,4 @@ theorem native_regime_false_PB_C11SP
   · exact hn S F q hTower hdiag (hacc.trans (min_le_right _ _)) hrad hord hPB hcore hε hC1 hC2 _
       hA' N τ s hs p' x' ρ htime' hsmall' hvol' hx' hτ hR hnt hρ
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

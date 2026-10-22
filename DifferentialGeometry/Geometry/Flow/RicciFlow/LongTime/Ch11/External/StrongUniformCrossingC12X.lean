@@ -1,30 +1,16 @@
 import Batteries.Tactic.OpenPrivate
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.External.StrongNeckFullLeafC12X
 
-/-!
-# Crossing continuation with the young-point constant before the initial data (C12X, S16F G3)
-
-`StrongSpatialCrossingContinuationFull_C12X P₀ g₀` (S16B G2e) states `∃ Cx` after `P₀ g₀`, but the
-proof of `strongSpatialCrossingContinuationFull_holds_C12X` takes `Cx` from the blow-up lemma
-`exists_eventually_strong_spatialCanonicalWitnessFull_of_isTracedRegion_C12X`, which does not see
-`P₀ g₀`.  Along a chain the native initial data change, so the order matters.
-
-* `StrongSpatialCrossingFullAt_C12X P₀ g₀ ε Cx` : the body of the S16B statement after `∃ Cx`.
-* `exists_uniform_crossingFull_C12X` : `∀ ε ≤ εStrong_C12X, ∃ Cx ≥ 1, ∀ P₀ g₀, …At P₀ g₀ ε Cx`
-  (the S16B proof re-run with `intro P₀ g₀` after the choice of `Cx`).
-* `strongSpatialCrossingContinuationFull_of_uniform_C12X` : projection back to the S16B form.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold NNReal Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open private RetainedCoreHistory.exists_spatial_crossing_bad_point
   RetainedCoreHistory.le_static_scale_of_neckRadius_le
@@ -33,8 +19,6 @@ open private RetainedCoreHistory.exists_spatial_crossing_bad_point
 
 universe u
 
-/-- Body of `StrongSpatialCrossingContinuationFull_C12X P₀ g₀` after `∃ Cx, 1 ≤ Cx ∧`
-(verbatim). -/
 def StrongSpatialCrossingFullAt_C12X (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric)
     (ε Cx : ℝ) : Prop :=
   ∀ B : ℝ, 0 < B →
@@ -106,8 +90,6 @@ def StrongSpatialCrossingFullAt_C12X (P₀ : OrientedThreeStage.{u}) (g₀ : P�
                 ((∃ n, W.alternative = .neck n) →
                   H.toHistory.HistoryStrongNeckFull_C12X (Fin.last H.eventCount) G ε y t)
 
-/-- **Uniform young-point constant**: `Cx` depends on `ε` only and precedes the initial data
-`P₀ g₀` (S16B proof of `strongSpatialCrossingContinuationFull_holds_C12X` re-run). -/
 theorem exists_uniform_crossingFull_C12X :
     ∀ ε : ℝ, 0 < ε → ε ≤ εStrong_C12X.{u} →
     ∃ Cx : ℝ, 1 ≤ Cx ∧ ∀ (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric),
@@ -359,13 +341,12 @@ theorem exists_uniform_crossingFull_C12X :
       (fun n => (hbad n).2.2.2.1) (fun n => (hbad n).2.2.2.2.2) hRt (hσ.comp hψ₂) hT hM ŷ hŷ
       (fun T hT0 hTT => ObservedHistory.DepthExtendable.comp (hall T hT0 hTT) hψ₂) hanc
 
-/-- Projection: the uniform statement gives the S16B statement for every `P₀ g₀`. -/
 theorem strongSpatialCrossingContinuationFull_of_uniform_C12X (P₀ : OrientedThreeStage.{u})
     (g₀ : P₀.Metric) : StrongSpatialCrossingContinuationFull_C12X P₀ g₀ := by
   intro ε hε hεb
   obtain ⟨Cx, hCx, h⟩ := exists_uniform_crossingFull_C12X.{u} ε hε hεb
   exact ⟨Cx, hCx, h P₀ g₀⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end

@@ -2,33 +2,18 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedSp
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedStandard
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeTerminalBlocksFlip
 
-/-!
-# The split site of a mixed stage
-
-Lane MS, tier MS2 (design `handoffs/20261004-design-ms-mixed-split.md` §1.2). The facts of the
-split chain of lane N2c that only read the torus presentation and the product fibred pieces of
-the solid torus `V` and the host `H` of a split seam, restated for a mixed stage. Both pieces are
-not frozen (`seamPiece_not_frozen`, `hostPiece_not_frozen`), so their product structures exist.
-The texts follow `Seifert/MoveSplit.lean` (owned sides, `V ≠ H`; `seamSide`,
-`sidePiece_seamSide`, `seamSide_eq_seamSide_iff` and `fillingDistance_false` are Codex X57's, from
-`RelativeTerminalBlocksSolid` and `RelativeTerminalBlocksFlip`),
-`Seifert/LinearSeams.lean` (`crossMap`, `crossUnit`, `leftOfSide`, `cutMap_sideCollar_eq_seam`)
-and `Seifert/MoveSplitCappedStandard.lean` (`standardPort`, the re-trivialisation over a given
-planar base agreeing with the piece collars on a sub-collar, `exists_standardSplit`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 open Set
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert.RelativeNormalization.MixedStage
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization.MixedStage
 
-open GC.Seifert.ElementaryPresentation (sideHeight)
+open DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation (sideHeight)
 
 variable {Q : ConnectedClosedOrientedManifold.{u} 3} (σ : MixedStage Q)
 
@@ -109,10 +94,10 @@ theorem leftOfSide_not_crossMap :
 
 theorem cutMap_sideCollar_eq_seam :
     ∀ (b : Bool) (t : Torus) (s : ℝ) (hs : 0 ≤ s), s < 1 →
-      σ.toTorus.cutMap (σ.toTorus.sideCollar (σ.seamSide j b) (t, halfPoint s hs)) =
+      σ.toTorus.cutMap (σ.toTorus.sideCollar (σ.seamSide j b) (t, halfSpacePoint s hs)) =
         σ.toTorus.seam j (σ.leftOfSide j b t, sideHeight b s)
-  | true, t, s, hs, hs1 => σ.toTorus.cutMap_leftCollar j (p := (t, halfPoint s hs)) hs1
-  | false, t, s, hs, hs1 => σ.toTorus.cutMap_rightCollar j (p := (t, halfPoint s hs)) hs1
+  | true, t, s, hs, hs1 => σ.toTorus.cutMap_leftCollar j (p := (t, halfSpacePoint s hs)) hs1
+  | false, t, s, hs, hs1 => σ.toTorus.cutMap_rightCollar j (p := (t, halfSpacePoint s hs)) hs1
 
 end Cross
 
@@ -201,4 +186,4 @@ theorem exists_standardSplit (h : σ.IsSplitSeam j b) :
 
 end Split
 
-end GC.Seifert.RelativeNormalization.MixedStage
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization.MixedStage

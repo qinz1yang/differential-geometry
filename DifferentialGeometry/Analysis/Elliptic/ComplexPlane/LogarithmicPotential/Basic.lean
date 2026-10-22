@@ -5,21 +5,12 @@ import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 import Mathlib.MeasureTheory.Measure.Haar.Unique
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 
-
-
-
-
-
-
-
 noncomputable section
 
 open Set MeasureTheory Filter
 open scoped Topology Convolution ContDiff
 
 namespace DifferentialGeometry.Analysis
-
-
 
 theorem abs_log_le_self_add_inv {r : ℝ} (hr : 0 ≤ r) : |Real.log r| ≤ r + r⁻¹ := by
   rcases hr.eq_or_lt with rfl | hr
@@ -29,9 +20,6 @@ theorem abs_log_le_self_add_inv {r : ℝ} (hr : 0 ≤ r) : |Real.log r| ≤ r + 
   rw [Real.log_inv] at h₂
   apply abs_le.mpr
   constructor <;> linarith [inv_pos.mpr hr]
-
-
-
 
 theorem locallyIntegrable_log_norm_complex :
     LocallyIntegrable (fun z : ℂ => Real.log ‖z‖) volume := by
@@ -49,13 +37,8 @@ theorem locallyIntegrable_log_norm_complex :
       change |Real.log ‖z‖| ≤ ‖z‖ + ‖z‖⁻¹
       exact abs_log_le_self_add_inv (norm_nonneg z)
 
-
-
 def logarithmicPotential (κ : ℂ → ℝ) (z : ℂ) : ℝ :=
   -(1 / (2 * Real.pi)) * ∫ w : ℂ, κ w * Real.log ‖z - w‖
-
-
-
 
 theorem contDiff_logarithmicPotential {κ : ℂ → ℝ}
     (hc : HasCompactSupport κ) (hκ : ContDiff ℝ ∞ κ) :

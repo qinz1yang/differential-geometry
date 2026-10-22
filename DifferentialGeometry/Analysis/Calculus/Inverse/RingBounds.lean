@@ -15,7 +15,6 @@ open ContinuousLinearMap Ring Set
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 variable {R : Type*} [NormedRing R] [NormedAlgebra 𝕜 R] [HasSummableGeomSeries R]
 
-
 theorem contDiffOn_ringInverse (n : WithTop ℕ∞) :
     ContDiffOn 𝕜 n Ring.inverse {y : R | IsUnit y} := by
   intro y hy
@@ -91,7 +90,6 @@ theorem norm_iteratedFDerivWithin_ringInverse_le : ∀ (i : ℕ) (x : Rˣ),
       (-mulLeftRight 𝕜 R) hcd hcd hSu hxS le_top).trans ?_
     exact (mul_le_mul ((opNorm_neg _).trans_le (opNorm_mulLeftRight_le 𝕜 R)) hsum
       (Finset.sum_nonneg fun k _ => by positivity) zero_le_one).trans_eq (one_mul _)
-
 
 theorem norm_iteratedFDeriv_ringInverse_le (i : ℕ) (x : Rˣ) :
     ‖iteratedFDeriv 𝕜 i Ring.inverse (x : R)‖ ≤

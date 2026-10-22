@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.SourceDomain
-
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Shi.Restriction
 import DifferentialGeometry.Geometry.Metric.Convergence.Window.AllOrders
 import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Restriction
@@ -9,7 +8,8 @@ import DifferentialGeometry.Topology.SigmaCompactOpen
 import DifferentialGeometry.Geometry.Metric.Construction.BumpExtension
 import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Solution.Bounds
-open DifferentialGeometry.PDE.RicciFlow
+
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
@@ -20,7 +20,7 @@ noncomputable section
 open Set Function Filter Bundle Manifold TopologicalSpace
 open scoped Manifold Topology ContDiff BigOperators
 
-open DifferentialGeometry.PDE.RicciFlow (SolutionOn IsSolutionOn)
+open DifferentialGeometry.RicciFlow (SolutionOn IsSolutionOn)
 
 namespace DifferentialGeometry
 namespace CheegerGromovCompactness

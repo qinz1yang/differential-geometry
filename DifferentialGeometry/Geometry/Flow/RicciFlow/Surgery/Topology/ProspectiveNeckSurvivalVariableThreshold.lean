@@ -7,7 +7,7 @@ open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -250,7 +250,7 @@ private theorem uniform_backward_trace_window_of_threshold_ratio
     ∀ (Phi : PointedRiemannianConvergenceMaps X P subseq) (Cm : MetricConvergenceData Phi),
     (∀ i, Cm.domain i = CanonicalMetricCompactness.canonicalSourceData Phi i) →
     ∀ (e : NeckCylinder ≃ₘ⟮NeckCylinderModel,ThreeModel⟯ P.M) (v : ℝ), v ≤ 0 →
-    Diffeomorph.pullbackMetricCross P.metric e = PDE.RicciFlow.shrinkingCylinderMetric
+    Diffeomorph.pullbackMetricCross P.metric e = DifferentialGeometry.RicciFlow.shrinkingCylinderMetric
         (E := ThreeSpace) v →
     ∀ (K : Set P.M), IsCompact K →
     ∀ (parameters : ℕ → CutoffParameters)
@@ -319,22 +319,22 @@ private theorem uniform_backward_trace_window_of_threshold_ratio
       v hv he K hK
   have hv1 : v < 1 := hv.trans_lt zero_lt_one
   have hmetric : P.metric = Diffeomorph.pullbackMetricCross
-      (PDE.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) v) e.symm := by
+      (DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) v) e.symm := by
     exact (Diffeomorph.pullbackMetricCross_symm_eq_iff.mp he).symm
   have hcomplete : MetricComplete P := by
     have hc : RiemannianMetricComplete P.metric := by
       rw [hmetric]
       exact RiemannianMetricComplete.pullbackCross _ e.symm
-        (PDE.RicciFlow.shrinkingCylinderMetric_complete v)
+        (DifferentialGeometry.RicciFlow.shrinkingCylinderMetric_complete v)
     exact hc.complete
   have hscalar (y : P.M) : metricScalarAt P.metric y = (1-v)⁻¹ := by
     rw [hmetric,metricScalar_cross,
-      PDE.RicciFlow.shrinkingCylinderMetric_scalar hv1]
+      DifferentialGeometry.RicciFlow.shrinkingCylinderMetric_scalar hv1]
   let hprod := scaleMetric (2 * (1-v)) (mul_pos (by norm_num) (by linarith))
     (Geometry.roundMetric (E := ThreeSpace) (n := 2))
   have hp : Diffeomorph.pullbackMetricCross P.metric e = hprod.prod (euclideanMetric (E := ℝ)) := by
     rw [he]
-    exact PDE.RicciFlow.shrinkingCylinderMetric_eq_prod hv1
+    exact DifferentialGeometry.RicciFlow.shrinkingCylinderMetric_eq_prod hv1
   let _ : PreconnectedSpace (Sphere 2) := Subtype.preconnectedSpace
     (isPreconnected_sphere (Module.one_lt_rank_of_one_lt_finrank (by simp [ThreeSpace]))
       (0 : ThreeSpace) 1)
@@ -435,15 +435,15 @@ private theorem uniform_initial_trace_window_of_threshold_ratio
     P with
     basepoint := e (mark,0)
     metric := Diffeomorph.pullbackMetricCross
-      (PDE.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) 0) e.symm }
+      (DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) 0) e.symm }
   obtain ⟨_,_,hproduct,f,hf,maps,hmap,_,_,_,C,hcanonical⟩ :=
     exists_pointed_cylinder_convergence_of_selected_necks H last s G L eta m O heta hm P e mark
   refine ⟨f,hf,?_⟩
   intro K hK parameters records hfixed hlower hdelta haccuracy hmargin horder
     q₀ hq₀ hqlim hderiv hfinal hcap center precision order d w Jbig hJbig hzero hmark
   have he : Diffeomorph.pullbackMetricCross P₀.metric e =
-      PDE.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) 0 := by
-    rw [PDE.RicciFlow.shrinkingCylinderMetric_zero,← roundCylinderMetric_eq_geometry]
+      DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) 0 := by
+    rw [DifferentialGeometry.RicciFlow.shrinkingCylinderMetric_zero,← roundCylinderMetric_eq_geometry]
     exact hproduct
   have htraces := hwindow H last s G L hinit x (fun i => (O i).scale)
     (fun i => (O i).scale_pos) hscale ha hsa P₀ f hf maps C hcanonical e 0 le_rfl he
@@ -479,7 +479,7 @@ private theorem uniform_trace_extension_of_threshold_ratio
     ∀ (Phi : PointedRiemannianConvergenceMaps X P subseq) (Cm : MetricConvergenceData Phi),
     (∀ i, Cm.domain i = CanonicalMetricCompactness.canonicalSourceData Phi i) →
     ∀ (e : NeckCylinder ≃ₘ⟮NeckCylinderModel,ThreeModel⟯ P.M) (v : ℝ), v ≤ 0 →
-    Diffeomorph.pullbackMetricCross P.metric e = PDE.RicciFlow.shrinkingCylinderMetric
+    Diffeomorph.pullbackMetricCross P.metric e = DifferentialGeometry.RicciFlow.shrinkingCylinderMetric
         (E := ThreeSpace) v →
     ∀ (K : Set P.M), IsCompact K →
     ∀ (later : ∀ i, Fin ((H i).eventCount + 1)) (hlater : ∀ i, last i ≤ later i)
@@ -712,9 +712,9 @@ private theorem selected_neck_trace_extension_of_threshold_ratio
     (reset_time_bounds_of_scale_lower_bound ha (hsa i) (O i).scale_pos (hQLower i) ⟨hvT,hv0⟩).1.le
   let Pτ : PointedRiemannianManifold.{u, 0, 0} ThreeModel := { P with
     metric := Diffeomorph.pullbackMetricCross
-        (PDE.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) v) e.symm }
+        (DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) v) e.symm }
   have he : Diffeomorph.pullbackMetricCross Pτ.metric e =
-      PDE.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) v :=
+      DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) v :=
     Diffeomorph.pullbackMetricCross_symm_eq_iff.mpr rfl
   have hfinalτ (i) : ∀ y, ∀ t ∈ Ioo ((H i).time (reset i)) (τ i),
       q0 i < (Jτ i).flow.scalar t y →
@@ -775,7 +775,6 @@ private theorem selected_neck_trace_extension_of_threshold_ratio
   intro z hz
   have hh := htraces (e z) ⟨z,hz,rfl⟩
   simpa only [e.symm_apply_apply, Function.comp_apply] using! hh
-
 
 private theorem selected_neck_trace_extension_growing_of_threshold_ratio
     (D r tol a₀ : ℝ) (C : ℝ≥0) (ha₀ : 0 < a₀)
@@ -957,7 +956,7 @@ private theorem prospective_neck_convergence_growing_of_threshold_ratio
       (∀ A : Set (neckBuffer δ), IsCompact A → ∀ p : ℕ, ∀ η : ℝ, 0 < η →
         ∃ j : ℕ, ∀ i ≥ j, ∀ t ∈ Icc (-(3 / 2 : ℝ)) 0,
           metricDerivNormSupOn A p ((S (rho i)).base.metric t)
-            ((PDE.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) t).restrictOpen
+            ((DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) t).restrictOpen
               (neckBuffer δ)) (roundCylinderMetric.restrictOpen (neckBuffer δ)) < η) ∧
       ∀ᶠ i in atTop,
         ∃ Z : (b : ℕ) → Icc (-1 : ℝ) 0 →
@@ -1414,7 +1413,7 @@ private theorem prospective_neck_convergence_improving_of_threshold_ratio
       (∀ A : Set (neckBuffer δ), IsCompact A → ∀ p : ℕ, ∀ η : ℝ, 0 < η →
         ∃ j : ℕ, ∀ i ≥ j, ∀ t ∈ Icc (-(3 / 2 : ℝ)) 0,
           metricDerivNormSupOn A p ((S (rho i)).base.metric t)
-            ((PDE.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) t).restrictOpen
+            ((DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) t).restrictOpen
               (neckBuffer δ)) (roundCylinderMetric.restrictOpen (neckBuffer δ)) < η) ∧
       ∀ᶠ i in atTop,
         ∃ Z : (b : ℕ) → Icc (-1 : ℝ) 0 →
@@ -1854,4 +1853,4 @@ private theorem exists_uniform_selected_neck_append_backward_of_threshold_unifor
   exact ⟨ηstar, mstar, Λ * max q₀ 1, hηδ, hkm, hηstar,
     mul_pos hΛ (lt_max_of_lt_right one_pos), hmain q₀ hq₀⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

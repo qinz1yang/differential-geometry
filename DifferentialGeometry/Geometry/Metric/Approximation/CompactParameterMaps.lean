@@ -5,7 +5,7 @@ set_option autoImplicit false
 
 open Set Metric
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 variable {X Y Z : Type*} [MetricSpace X] [MetricSpace Y]
 variable [TopologicalSpace Z] [CompactSpace Z]
@@ -80,4 +80,4 @@ theorem exists_kleinerLott_approx_of_compact_parameters
     rw [infDist_zero_of_mem hm]
     exact hδ.le
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

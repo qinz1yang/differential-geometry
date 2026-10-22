@@ -2,33 +2,13 @@ import DifferentialGeometry.Geometry.Fibration.ActualStageChainEJARow
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdp01
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14ZeroTypes
 
-/-!
-# EDP01 on `Gaf02ChainE` and the realization wrapper on the final family (D66-6)
-
-Blueprint `master207B.tex`, EDP01 (B:6666–6735) and GAF02 (B:5797); review 66, D66-3 (EDP01's
-numeric needs `Σ₁ ≤ ε₁/10000`, `0 ≤ c_w` travel in the ChoiceValidity record) and D66-6 (`0 ≤ εr` is
-kept explicit on the row; the realization wrapper discharges it from the final-family producer's
-`0 < εr`, with no reorder and no new small quantity).
-
-* `Gaf02ChainE.edp01_GAFC`: EDP01's (SD) for the scale `s = ℓ_ρ(E)` of a chain on the enhanced
-  planes, with `C_ρ = 100(L₀ + 1)(1 + b_cut + c_w(1)/Σ₁) ≥ 100`, `s` differentiable and positive —
-  NO hypothesis: `0 ≤ c_w(1)` and `Σ₁ ≤ ε₁/10⁴` are the record's `cw_nonneg 0`, `sigma_le 0`.
-  Applies to `Gaf02ChainEJA` through its parent `Gaf02ChainE`.
-* `gaf02_chainEJA_realization_C14Z_GAFC` (realization wrapper, consumer): the producer
-  `gaf02_chainEJA_row_GAFC` on the FINAL family `LocalChartPacketsC14Z` (chain on its
-  `LocalChartPacketsC14` projection), with the producer's own `0 < εr`
-  (`eventually_nonempty_localChartPacketsC14Z_FAMZ` returns `0 < εr ∧ εr < 1/4 ∧ εr < cap`) in place
-  of the row's `0 ≤ εr`; same quantifier order and hypothesis list otherwise; the chain it returns
-  satisfies EDP01 with the `C_ρ` fixed before `Δ` and the packet.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -39,7 +19,6 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-/-- The model metrics of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instMetricNC14_GAFCZ {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -49,7 +28,6 @@ local instance instMetricNC14_GAFCZ {X : Type} [MetricSpace X] [ChartedSpace E3 
       V vs ζ Λz) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instChartedNC14_GAFCZ {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -59,7 +37,6 @@ local instance instChartedNC14_GAFCZ {X : Type} [MetricSpace X] [ChartedSpace E3
       V vs ζ Λz) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instMetricCC14_GAFCZ {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -69,10 +46,6 @@ local instance instMetricCC14_GAFCZ {X : Type} [MetricSpace X] [ChartedSpace E3 
       V vs ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- **EDP01 on the chain on the enhanced planes** (B:6666): the scale `s = C.scale = ℓ_ρ(E)`
-satisfies (SD) `|s − ρ| ≤ C_ρΛρ`, `|ds(v)| ≤ C_ρΛ|v|_g` with
-`C_ρ = 100(L₀ + 1)(1 + b_cut + 1·c_w(1)/Σ₁) ≥ 100`, `s` is differentiable and `s > 0`. The numeric
-inputs `0 ≤ c_w(1)`, `Σ₁ ≤ ε₁/10000` are the ChoiceValidity record's (D66-3). -/
 theorem Gaf02ChainE.edp01_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -91,13 +64,6 @@ theorem Gaf02ChainE.edp01_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
       0 < C.scale p :=
   C.toChain.edp01_GAF8 (C.rough.cw_nonneg 0) (C.rough.sigma_le 0).le
 
-/-- **Realization wrapper on the final family** (D66-6; consumer of `gaf02_chainEJA_row_GAFC` and
-`Gaf02ChainE.edp01_GAFC`): with the ordered quantifiers of `gaf02_chainEJA_row_GAFC`, every packet
-`P` of the FINAL family `LocalChartPacketsC14Z` satisfying the verbatim hypothesis list with the
-producer's `0 < εr` (instead of the row's explicit `0 ≤ εr`) carries, for every base point `x₀`, a
-chain with (JA) on its `LocalChartPacketsC14` projection whose scale satisfies EDP01 with
-`C_ρ = 100(L₀ + 1)(1 + b_cut + c_w(1)/Σ₁)`, a constant fixed with `c_w, Σ` before `Δ` and the
-packet. -/
 theorem gaf02_chainEJA_realization_C14Z_GAFC (Kj : ℕ) {ν cadj : ℝ} (hν : 0 < ν) (hν1 : ν < 1)
     (hcadj : 0 < cadj) :
     ∃ (θ : Fin 3 → ℝ) (Ξ : Fin 3 → ℝ → ℝ) (c Γ S eg cw : Fin 3 → ℝ),

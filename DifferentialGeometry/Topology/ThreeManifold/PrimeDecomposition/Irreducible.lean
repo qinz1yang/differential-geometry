@@ -4,25 +4,6 @@ import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.Splitting
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.PrimeSummand
 import DifferentialGeometry.Topology.ThreeManifold.SphereTwoTimesCircleSimplyConnected
 
-/-!
-# Prime closed oriented 3-manifolds and embedded spheres
-
-A smoothly embedded `2`-sphere bounds a ball when it is the image of the unit sphere under a smooth
-ball chart, and a closed connected oriented `3`-manifold is irreducible when every smoothly
-embedded `2`-sphere bounds a ball (Hatcher, *Notes on basic 3-manifold topology*, Prop. 1.4).
-
-For a prime manifold `M` and a spherical cut-cap transition `E` (cutting along a finite system of
-spheres and capping), primality and the connected-sum identification of the capped components
-show that either `M ≅ S² × S¹`, or exactly one capped component is diffeomorphic to `M` and all
-others are `3`-spheres. For a single sphere this gives the two halves of Hatcher's argument at the
-cut-cap level: a separating sphere has a side whose capping is a `3`-sphere, and a non-separating
-sphere exhibits `M` as `M' # S² × S¹`, hence `M ≅ S² × S¹`. The remaining smooth inputs (a
-tube
-around an embedded sphere, the existence of the capping, and recognition of a side capping to
-`S³` as a ball) are stated as the propositions `SphereTubeExtension`, `SphereSystemCapping` and
-`CapSideBallRecognition`; under them every prime manifold is irreducible or `S² × S¹`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -30,7 +11,7 @@ noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology Set Metric
 open scoped Manifold ContDiff
 
-namespace GC.Endpoint
+namespace DifferentialGeometry.Topology.ThreeManifold
 
 universe u
 
@@ -364,4 +345,4 @@ theorem isIrreducible_or_orientedDiffeomorph_sphereTwoTimesCircle_of_isPrime
     · exact absurd h hS
     · exact h₃ M Q E a side hT hsep hside
 
-end GC.Endpoint
+end DifferentialGeometry.Topology.ThreeManifold

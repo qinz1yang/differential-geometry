@@ -2,26 +2,6 @@ import DifferentialGeometry.Geometry.Metric.Approximation.NonnegativeSectional
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.SurfaceCommonExistence
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.SurfaceFlatOrPositiveApplications
 
-/-!
-# SF1: a `C²` metric with `K ≥ 0` on a closed surface yields a smooth one (2D LFR50)
-
-`exists_smooth_curvature_nonneg_of_finite_metric_dim_two` (row SF1 of package SURF,
-`design-finite-surface-foundations-20261004.md` §C2 step 1, §D2): on a compact connected
-boundaryless surface, a `C^n` metric (`n ≥ 2`) whose finite-order sectional curvature is
-nonnegative yields a SMOOTH metric with `K ≥ 0` on the same surface.
-
-The proof is the LFR50 composite (`exists_smooth_sectional_nonneg_of_finite_metric`) with its only
-three-dimensional step, parts B + C, replaced by the surface version
-`exists_common_flows_sectional_lower_bound_of_finrank_eq_two`: part A (smooth approximants with
-one `|Rm|` bound, `sec ≥ -εₖ → 0`, one bilipschitz reference), parts B + C on surfaces (common
-Ricci flows keeping `sec ≥ -εₖ`), part D (positive-time slices satisfy the canonical compactness
-hypotheses), parts E + F (limit on the same surface, `sec ≥ 0`).
-
-Consumers: the smooth case, the round two-sphere regarded as a `C²` metric, and SF1 followed by
-SF2 (`flat_or_exists_scalar_pos_of_sectional_nonneg_dim_two`): a `C²` metric with `K ≥ 0` on a
-closed connected surface gives a smooth flat metric or a smooth metric with `R > 0`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -29,7 +9,7 @@ noncomputable section
 open Set Filter
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Integral.Measure DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.Integral.Measure DifferentialGeometry.RicciFlow
 open scoped Manifold ContDiff ENNReal Topology
 
 namespace DifferentialGeometry.Geometry.MetricSmoothing
@@ -42,9 +22,6 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [SigmaCompactSpace M] [T2Space M] [CompactSpace M] [BoundarylessManifold I M]
 
-/-- **SF1 (2D LFR50).** On a compact connected boundaryless surface, a `C^n` Riemannian metric,
-`2 ≤ n`, with nonnegative finite-order sectional curvature yields a smooth Riemannian metric with
-nonnegative sectional curvature on the same surface. -/
 theorem exists_smooth_curvature_nonneg_of_finite_metric_dim_two [ConnectedSpace M]
     (hdim : Module.finrank ℝ E = 2) {n : ℕ∞ω} (hn : (2 : ℕ∞ω) ≤ n)
     (g : Bundle.ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _))
@@ -76,7 +53,6 @@ theorem exists_smooth_curvature_nonneg_of_finite_metric_dim_two [ConnectedSpace 
       x y)
     ε hεlim (fun k => (hF k (T / 2) hhalf).2)
 
-/-- SF1 for the design's `Metric2 = ContMDiffRiemannianMetric I 2`. -/
 theorem exists_smooth_curvature_nonneg_of_metric2_dim_two [ConnectedSpace M]
     (hdim : Module.finrank ℝ E = 2)
     (g : Bundle.ContMDiffRiemannianMetric I (2 : ℕ∞ω) E (TangentSpace I : M → Type _))
@@ -84,7 +60,6 @@ theorem exists_smooth_curvature_nonneg_of_metric2_dim_two [ConnectedSpace M]
     ∃ h : SmoothRiemannianMetric I M, SectionalBoundedBelow h 0 :=
   exists_smooth_curvature_nonneg_of_finite_metric_dim_two hdim le_rfl g hsec
 
-/-- **Consumer (smooth case).** SF1 applies to a smooth metric with `K ≥ 0` on a closed surface. -/
 theorem exists_smooth_curvature_nonneg_of_smooth_dim_two [ConnectedSpace M]
     (hdim : Module.finrank ℝ E = 2) (g : SmoothRiemannianMetric I M)
     (hg : SectionalBoundedBelow g 0) :
@@ -92,9 +67,6 @@ theorem exists_smooth_curvature_nonneg_of_smooth_dim_two [ConnectedSpace M]
   exists_smooth_curvature_nonneg_of_finite_metric_dim_two hdim (by simp) g
     (sectionalCurvature_nonneg_of_sectionalBoundedBelow_zero g hg)
 
-/-- **SF1 → SF2.** A `C^n` metric (`n ≥ 2`) with `K ≥ 0` on a closed connected surface gives a
-smooth flat metric (vanishing curvature tensor) or a smooth metric with positive scalar
-curvature everywhere. -/
 theorem exists_smooth_flat_or_scalar_pos_of_finite_metric_dim_two [ConnectedSpace M]
     (hdim : Module.finrank ℝ E = 2) {n : ℕ∞ω} (hn : (2 : ℕ∞ω) ≤ n)
     (g : Bundle.ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _))
@@ -109,12 +81,10 @@ theorem exists_smooth_flat_or_scalar_pos_of_finite_metric_dim_two [ConnectedSpac
 
 end DifferentialGeometry.Geometry.MetricSmoothing
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.MetricSmoothing
 
-/-- **SF1 → SF2 on `𝓡 2` surfaces.** A `C²` metric with `K ≥ 0` on a closed connected surface
-modelled on `ℝ²` gives a smooth flat metric or a smooth metric with `R > 0` everywhere. -/
 theorem exists_smooth_flat_or_scalar_pos_of_metric2_euclidean_two
     {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 2)) M]
     [IsManifold (𝓡 2) ∞ M] [CompactSpace M] [T2Space M] [ConnectedSpace M]
@@ -127,8 +97,6 @@ theorem exists_smooth_flat_or_scalar_pos_of_metric2_euclidean_two
   exists_smooth_flat_or_scalar_pos_of_finite_metric_dim_two finrank_euclideanSpace_fin le_rfl g
     hsec
 
-/-- **Consumer on an actual surface.** SF1 run on the round two-sphere, regarded as a `C²` metric
-(`SmoothRiemannianMetric.toMetric2`), returns a smooth metric with `K ≥ 0` on `S²`. -/
 theorem exists_smooth_curvature_nonneg_roundTwoSphere_via_metric2 :
     ∃ h : SmoothRiemannianMetric (𝓡 2) (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1),
       SectionalBoundedBelow h 0 :=
@@ -139,4 +107,4 @@ theorem exists_smooth_curvature_nonneg_roundTwoSphere_via_metric2 :
         sectionalCurvature_nonneg_of_sectionalBoundedBelow_zero roundTwoSphereShrinkerMetric
           roundTwoSphereShrinkerMetric_sectionalBoundedBelow_zero x v w
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

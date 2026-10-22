@@ -8,22 +8,13 @@ import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.Moise252Produce
 
 set_option autoImplicit false
 
-/-!
-# LT-P4 core: the Loop Theorem for a torus that is a boundary component of a combinatorial
-3-manifold with boundary
-
-No Ricci-flow vocabulary. A triangulation `h : |K| ≃ₜ W` of `W` by an oriented combinatorial
-3-manifold with boundary, in which the image of an injective torus `τ` is one connected component
-of `∂K`, yields from `¬ Injective π₁(τ)` an embedded essential loop of the torus that dies in `W`.
--/
-
 noncomputable section
 open Set Topology
 open DifferentialGeometry DifferentialGeometry.Topology
 open DifferentialGeometry.Topology.PiecewiseLinear
 
-namespace GC.LongTime.CuspP1
-open GC.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime
+open DifferentialGeometry.Topology
 universe u v
 
 section Loops
@@ -42,7 +33,6 @@ theorem loopDegreeClass_one_mem_ker_LTP4 (τ : C(S, Y)) (γ : freeLoop S)
   exact h
 
 end Loops
-
 
 theorem exists_essential_embedded_null_of_cut_LTP4 {E : Type} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [FiniteDimensional ℝ E] [hdec : DecidableEq E] {W : Type v} [TopologicalSpace W]
@@ -172,4 +162,4 @@ theorem exists_essential_embedded_null_of_cut_LTP4 {E : Type} [NormedAddCommGrou
   · rw [hγd]
     exact diskTrace_nullhomotopic d
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

@@ -2,7 +2,6 @@ import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.ChartFamily
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.AtomWeights.SmoothLimit
 
-
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
@@ -665,7 +664,6 @@ theorem HasAtomWeightLimOn.subseq
   · intro k
     simpa only [seqAtomOn_subseq] using hweightSmooth (ψ k)
   · simpa only [seqAtomOn_subseq] using hweightConvergence.comp_subseq hψ
-
 
 theorem HasAtomWeightLimOn.weight_ne_tail
     {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}

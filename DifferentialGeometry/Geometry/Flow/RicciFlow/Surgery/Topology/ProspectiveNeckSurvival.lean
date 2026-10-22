@@ -39,7 +39,7 @@ noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open Geometry.Curvature CheegerGromovCompactness
 
@@ -180,7 +180,7 @@ private theorem exists_pointed_cylinder_convergence_of_selected_necks
       P with
       basepoint := e (mark,0)
       metric := Diffeomorph.pullbackMetricCross
-        (PDE.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) 0) e.symm };
+        (DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) 0) e.symm };
     RiemannianMetricComplete P₀.metric ∧
       (∀ y : P₀.M, metricScalarAt P₀.metric y = 1) ∧
       Diffeomorph.pullbackMetricCross P₀.metric e = roundCylinderMetric ∧
@@ -218,8 +218,8 @@ private theorem exists_pointed_cylinder_convergence_of_selected_necks
     apply congrArg (O i).chart
     apply Subtype.ext
     exact e.symm_apply_apply _
-  have hzero : PDE.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) 0 = roundCylinderMetric :=
-    PDE.RicciFlow.shrinkingCylinderMetric_zero.trans roundCylinderMetric_eq_geometry.symm
+  have hzero : DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) 0 = roundCylinderMetric :=
+    DifferentialGeometry.RicciFlow.shrinkingCylinderMetric_zero.trans roundCylinderMetric_eq_geometry.symm
   have hc := exists_pointed_convergence_of_cylindrical_local_pullbacks (X := X) Pmark e
     (v := 0) le_rfl id eps (fun i => (O i).delta_pos) heps hp
     (fun i => (O i).chart) hpsi (fun i => (O i).chart_smooth.isEmbedding.injective) hbase
@@ -234,15 +234,15 @@ private theorem exists_pointed_cylinder_convergence_of_selected_necks
   · exact hscalar
   · change Diffeomorph.pullbackMetricCross
       (Diffeomorph.pullbackMetricCross
-        (PDE.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) 0) e.symm) e = _
+        (DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) 0) e.symm) e = _
     rw [show Diffeomorph.pullbackMetricCross
       (Diffeomorph.pullbackMetricCross
-        (PDE.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) 0) e.symm) e =
-      PDE.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) 0 from
+        (DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) 0) e.symm) e =
+      DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) 0 from
       Diffeomorph.pullbackMetricCross_symm_eq_iff.mpr rfl]
     exact hzero
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 end
 end
 
@@ -253,7 +253,7 @@ open DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
@@ -287,7 +287,7 @@ private theorem exists_uniform_backward_trace_window_of_cylindrical_limit
     ∀ (Phi : PointedRiemannianConvergenceMaps X P subseq) (Cm : MetricConvergenceData Phi),
     (∀ i, Cm.domain i = CanonicalMetricCompactness.canonicalSourceData Phi i) →
     ∀ (e : NeckCylinder ≃ₘ⟮NeckCylinderModel,ThreeModel⟯ P.M) (v : ℝ), v ≤ 0 →
-    Diffeomorph.pullbackMetricCross P.metric e = PDE.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) v →
+    Diffeomorph.pullbackMetricCross P.metric e = DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) v →
     ∀ (K : Set P.M), IsCompact K →
     ∀ (parameters : ℕ → CutoffParameters)
       (records : ∀ i, ∀ j : Fin (H i).eventCount, GeometricCutoffRecord (H i) j (parameters i)),
@@ -346,22 +346,22 @@ private theorem exists_uniform_backward_trace_window_of_cylindrical_limit
   intro H last s G L hinit x Q hQ hQlim a ha hsa X P subseq hsubseq maps Cm hcanonical e v hv he K hK
   have hv1 : v < 1 := hv.trans_lt zero_lt_one
   have hmetric : P.metric = Diffeomorph.pullbackMetricCross
-      (PDE.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) v) e.symm := by
+      (DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) v) e.symm := by
     exact (Diffeomorph.pullbackMetricCross_symm_eq_iff.mp he).symm
   have hcomplete : MetricComplete P := by
     have hc : RiemannianMetricComplete P.metric := by
       rw [hmetric]
       exact RiemannianMetricComplete.pullbackCross _ e.symm
-        (PDE.RicciFlow.shrinkingCylinderMetric_complete v)
+        (DifferentialGeometry.RicciFlow.shrinkingCylinderMetric_complete v)
     exact hc.complete
   have hscalar (y : P.M) : metricScalarAt P.metric y = (1-v)⁻¹ := by
     rw [hmetric,metricScalar_cross,
-      PDE.RicciFlow.shrinkingCylinderMetric_scalar hv1]
+      DifferentialGeometry.RicciFlow.shrinkingCylinderMetric_scalar hv1]
   let hprod := scaleMetric (2 * (1-v)) (mul_pos (by norm_num) (by linarith))
     (Geometry.roundMetric (E := ThreeSpace) (n := 2))
   have hp : Diffeomorph.pullbackMetricCross P.metric e = hprod.prod (euclideanMetric (E := ℝ)) := by
     rw [he]
-    exact PDE.RicciFlow.shrinkingCylinderMetric_eq_prod hv1
+    exact DifferentialGeometry.RicciFlow.shrinkingCylinderMetric_eq_prod hv1
   let _ : PreconnectedSpace (Sphere 2) := Subtype.preconnectedSpace
     (isPreconnected_sphere (Module.one_lt_rank_of_one_lt_finrank (by simp [ThreeSpace]))
       (0 : ThreeSpace) 1)
@@ -369,7 +369,7 @@ private theorem exists_uniform_backward_trace_window_of_cylindrical_limit
     hcomplete hprod (by simp) e hp (fun y => by rw [hscalar]; exact inv_le_one_of_one_le₀ (by linarith))
     K hK (fun y _ => by rw [hscalar]; exact inv_pos.mpr (by linarith))
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 end
 end
 
@@ -382,7 +382,7 @@ open DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -398,7 +398,6 @@ private local instance (H : ObservedHistory.{u})
     (Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)
 
 private local instance : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp [ThreeSpace]⟩
-
 
 private theorem exists_uniform_initial_trace_window_of_selected_necks
     (D r eps a₀ : ℝ) (Ctime : ℝ≥0) (ha₀ : 0 < a₀)
@@ -484,15 +483,15 @@ private theorem exists_uniform_initial_trace_window_of_selected_necks
     P with
     basepoint := e (mark,0)
     metric := Diffeomorph.pullbackMetricCross
-      (PDE.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) 0) e.symm }
+      (DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) 0) e.symm }
   obtain ⟨_,_,hproduct,f,hf,maps,hmap,_,_,_,C,hcanonical⟩ :=
     exists_pointed_cylinder_convergence_of_selected_necks H last s G L eta m O heta hm P e mark
   refine ⟨f,hf,?_⟩
   intro K hK parameters records hfixed hlower hdelta haccuracy hmargin horder
     q₀ hq₀ hderiv hfinal hcap center precision order d w Jbig hJbig hzero hmark
   have he : Diffeomorph.pullbackMetricCross P₀.metric e =
-      PDE.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) 0 := by
-    rw [PDE.RicciFlow.shrinkingCylinderMetric_zero,← roundCylinderMetric_eq_geometry]
+      DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) 0 := by
+    rw [DifferentialGeometry.RicciFlow.shrinkingCylinderMetric_zero,← roundCylinderMetric_eq_geometry]
     exact hproduct
   have htraces := hwindow H last s G L hinit x (fun i => (O i).scale)
     (fun i => (O i).scale_pos) hscale ha hsa P₀ f hf maps C hcanonical e 0 le_rfl he
@@ -506,7 +505,7 @@ private theorem exists_uniform_initial_trace_window_of_selected_necks
   have hh := hpoints (e z) (mem_image_of_mem e hz)
   simpa only [hmap i z] using hh
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 end
 end
 
@@ -516,11 +515,11 @@ noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman
 
 universe u
 
@@ -555,12 +554,12 @@ private theorem exists_common_cylindrical_reset
     (H : ℕ → ObservedHistory.{u}) (s : ℕ → ℝ) :
     ∃ (rho : ℕ → ℕ) (v : ℝ), StrictMono rho ∧ v ∈ Ioo a b ∧
       (∀ i, s i + v / Q i ∉ range (H i).time) ∧
-      RiemannianMetricComplete (PDE.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) v) ∧
-      (∀ x, 0 < metricScalarAt (PDE.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) v) x ∧
-        metricScalarAt (PDE.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) v) x ≤ 1) ∧
+      RiemannianMetricComplete (DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) v) ∧
+      (∀ x, 0 < metricScalarAt (DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) v) x ∧
+        metricScalarAt (DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) v) x ≤ 1) ∧
       ∀ n, MetricCInfConvergenceOnCompacts
         (fun i => (S n (rho i - N n)).base.metric v)
-        ((PDE.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) v).restrictOpen (neckBuffer (δ n)))
+        ((DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) v).restrictOpen (neckBuffer (δ n)))
         (roundCylinderMetric.restrictOpen (neckBuffer (δ n))) := by
   obtain ⟨rho,hrho,hconv⟩ :=
     exists_subsequence_converges_to_shrinkingCylinder_on_subinterval_of_scalar_deriv_bound
@@ -576,7 +575,7 @@ private theorem exists_common_cylindrical_reset
     linarith
   obtain ⟨v,hv,hnot⟩ := not_subset.mp hnotsub
   have hv0 : v < 0 := by linarith [hv.2]
-  refine ⟨rho,v,hrho,hv,?_,PDE.RicciFlow.shrinkingCylinderMetric_complete v,?_,?_⟩
+  refine ⟨rho,v,hrho,hv,?_,DifferentialGeometry.RicciFlow.shrinkingCylinderMetric_complete v,?_,?_⟩
   · intro i htime
     apply hnot
     apply mem_iUnion.mpr
@@ -584,13 +583,13 @@ private theorem exists_common_cylindrical_reset
     field_simp [(hQpos i).ne']
     ring
   · intro x
-    exact ⟨PDE.RicciFlow.shrinkingCylinderMetric_scalar_pos (hv0.trans zero_lt_one) x,
-      PDE.RicciFlow.shrinkingCylinderMetric_scalar_le_one hv0.le x⟩
+    exact ⟨DifferentialGeometry.RicciFlow.shrinkingCylinderMetric_scalar_pos (hv0.trans zero_lt_one) x,
+      DifferentialGeometry.RicciFlow.shrinkingCylinderMetric_scalar_le_one hv0.le x⟩
   · intro n K hK p eta heta
     obtain ⟨j,hj⟩ := hconv n K hK p eta heta
     exact ⟨j,fun i hi => hj i hi v ⟨by simpa only [neg_neg] using hv.1.le,hv0.le⟩⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 end
 end
 
@@ -601,7 +600,7 @@ open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry
 open DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff Topology NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -794,8 +793,7 @@ private theorem exists_actual_prospective_rows_on_finite_window :
     intro j
     exact hpinch n j
 
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 end
 end
 
@@ -806,7 +804,7 @@ open Set Manifold
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 
@@ -876,7 +874,7 @@ private theorem exists_actual_interior_source_reset
       apply heq_of_eq
       simpa only [stageMetric, Fin.lastCases_castSucc] using hmetric t
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 end
 end
 
@@ -885,7 +883,7 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 
@@ -958,7 +956,7 @@ private theorem exists_actual_reset_map_on_footprint
     simpa only [stageMetric,Fin.lastCases_castSucc,f] using
       (slabMetric_restrict_eq_localPull H first last (hf.trans hl) G K j hf hjl htj).symm
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 end
 end
 
@@ -968,10 +966,9 @@ open Set Filter Bundle
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
-
 
 private local instance (H : ObservedHistory.{u}) (last : Fin (H.eventCount + 1))
     {s : ℝ} (J : (H.stage last).IncomingSlab (H.time last) s) :
@@ -1049,7 +1046,7 @@ private theorem exists_actual_cylindrical_source_reset
                 (scaleMetric (O (rho i - offset n + offset n)).scale
                   (O (rho i - offset n + offset n)).scale_pos (Lτ (rho i - offset n + offset n)).metric)
                 (psi n (rho i - offset n)) (hpsi n (rho i - offset n)))
-              ((PDE.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) v).restrictOpen (neckBuffer (δ n)))
+              ((DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) v).restrictOpen (neckBuffer (δ n)))
               (roundCylinderMetric.restrictOpen (neckBuffer (δ n))) := by
   classical
   obtain ⟨tail,rfl⟩ : ∃ tail : ℕ → ℕ, offset = fun n => Nat.casesOn n 0 tail := by
@@ -1122,11 +1119,11 @@ private theorem exists_actual_cylindrical_source_reset
         (scaleMetric (O (rho i - offset n + offset n)).scale
           (O (rho i - offset n + offset n)).scale_pos (Lτ (rho i - offset n + offset n)).metric)
         (psi n (rho i - offset n)) (hpsi n (rho i - offset n)))
-      ((PDE.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) v).restrictOpen (neckBuffer (δ n)))
+      ((DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) v).restrictOpen (neckBuffer (δ n)))
       (roundCylinderMetric.restrictOpen (neckBuffer (δ n)))
     simpa only [hmetricτ] using hconv n
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 end
 end
 
@@ -1135,7 +1132,7 @@ noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private theorem exists_strict_subsequence_above_offsets
     (rho offset : ℕ → ℕ) (hrho : StrictMono rho) :
@@ -1172,7 +1169,7 @@ private theorem eventually_subset_growing_neckBuffer
   have hxabs := abs_le.mp hupper
   constructor <;> linarith [hxabs.1,hxabs.2]
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 end
 end
 
@@ -1181,7 +1178,7 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -1224,7 +1221,7 @@ private theorem actual_reset_maps_eq_of_same_selected_chart
     exact A.point_unique B reset hf hl
   exact hpoint _ _ hchart A B
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 end
 end
 
@@ -1233,7 +1230,7 @@ noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -1243,7 +1240,6 @@ private local instance (H : ObservedHistory.{u})
     SigmaCompactSpace J.terminalRegularOpen :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (Geometry.isSigmaCompact_of_isOpen ThreeModel J.terminalRegularOpen.isOpen)
-
 
 variable {H : ℕ → ObservedHistory.{u}} {reset : ∀ i, Fin ((H i).eventCount + 1)}
   {τ : ℕ → ℝ} (J : ∀ i, ((H i).stage (reset i)).IncomingSlab ((H i).time (reset i)) (τ i))
@@ -1432,7 +1428,7 @@ private theorem exists_growing_actual_reset_maps
       i 0 (rho (k i)) (hbound i i le_rfl) (hbound i 0 (Nat.zero_le i)) _ _ rfl
   · exact eventually_subset_growing_neckBuffer hδ hδlim
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 end
 end
 
@@ -1442,7 +1438,7 @@ open Set Filter
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
@@ -1453,7 +1449,6 @@ private local instance (H : ObservedHistory.{u})
     (J : (H.stage last).IncomingSlab (H.time last) s) :
     SigmaCompactSpace J.terminalRegularOpen := isSigmaCompact_iff_sigmaCompactSpace.mp
       (Geometry.isSigmaCompact_of_isOpen ThreeModel J.terminalRegularOpen.isOpen)
-
 
 variable {H : ℕ → ObservedHistory.{u}} {reset : ∀ i, Fin ((H i).eventCount + 1)}
   {τ : ℕ → ℝ} (J : ∀ i, ((H i).stage (reset i)).IncomingSlab ((H i).time (reset i)) (τ i))
@@ -1486,7 +1481,7 @@ private theorem exists_canonical_actual_reset_convergence
         (scaleMetric (O (rho i - offset n + offset n)).scale (O (rho i - offset n + offset n)).scale_pos
           (Lτ (rho i - offset n + offset n)).metric)
         (psi n (rho i - offset n)) (hpsi n (rho i - offset n)))
-      ((PDE.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) v).restrictOpen (neckBuffer (δ n)))
+      ((DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) v).restrictOpen (neckBuffer (δ n)))
       (roundCylinderMetric.restrictOpen (neckBuffer (δ n))))
     (P : PointedRiemannianManifold.{u, 0, 0} ThreeModel)
     (e : NeckCylinder ≃ₘ⟮NeckCylinderModel, ThreeModel⟯ P.M) (hmark : e (mark, 0) = P.basepoint) :
@@ -1496,7 +1491,7 @@ private theorem exists_canonical_actual_reset_convergence
         basepoint := x i
         metric := scaleMetric (O (rho (k i))).scale (O (rho (k i))).scale_pos (Lτ (rho (k i))).metric } }
       let Pτ : PointedRiemannianManifold.{u, 0, 0} ThreeModel := { P with
-        metric := Diffeomorph.pullbackMetricCross (PDE.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) v) e.symm }
+        metric := Diffeomorph.pullbackMetricCross (DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) v) e.symm }
       RiemannianMetricComplete Pτ.metric ∧
         (∀ y : Pτ.M, 0 < metricScalarAt Pτ.metric y ∧ metricScalarAt Pτ.metric y ≤ 1) ∧
         Diffeomorph.pullbackMetricCross Pτ.metric e =
@@ -1563,7 +1558,7 @@ private theorem exists_canonical_actual_reset_convergence
     simp only [Function.comp_apply, hinc] at hfrow
     exact (congrArg Subtype.val hfrow).trans hA
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 end
 end
 
@@ -1573,13 +1568,12 @@ open Set Filter Bundle
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
   PointedRiemannianManifold.t2TangentBundle
-
 
 private local instance (H : ObservedHistory.{u}) (last : Fin (H.eventCount + 1))
     {s : ℝ} (J : (H.stage last).IncomingSlab (H.time last) s) :
@@ -1654,7 +1648,7 @@ private theorem exists_actual_reset_pointed_convergence
         basepoint := x i
         metric := scaleMetric (O (rho (k i))).scale (O (rho (k i))).scale_pos (Lτ (rho (k i))).metric } }
       let Pτ : PointedRiemannianManifold.{u, 0, 0} ThreeModel := { P with
-        metric := Diffeomorph.pullbackMetricCross (PDE.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) v) e.symm }
+        metric := Diffeomorph.pullbackMetricCross (DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) v) e.symm }
       RiemannianMetricComplete Pτ.metric ∧
         (∀ y : Pτ.M, 0 < metricScalarAt Pτ.metric y ∧ metricScalarAt Pτ.metric y ≤ 1) ∧
         Diffeomorph.pullbackMetricCross Pτ.metric e =
@@ -1689,7 +1683,7 @@ private theorem exists_actual_reset_pointed_convergence
   exact ⟨v, hv, reset, hf, hl, Jτ, Lτ, hinitτ, hregτ, htermτ, hsourceτ, rho, hrho,
     k, hk, x, hc, hscalar, hproduct, ell, hell, maps, hmap, conv, hcanonical⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 end
 end
 
@@ -1697,7 +1691,7 @@ section
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.BackwardPointTrace
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.BackwardPointTrace
 
 universe u
 variable {H : ObservedHistory.{u}} {first middle last : Fin (H.eventCount + 1)}
@@ -1747,7 +1741,7 @@ private def concat (A : BackwardPointTrace H middle last hmid endpoint) (hfirst 
   · have hn : ¬ j ≤ middle := not_le.mpr (lt_of_le_of_ne hj (Ne.symm he))
     simp only [concat,dite_eq_right hn]
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.BackwardPointTrace
+end DifferentialGeometry.RicciFlow.Surgery.Topology.BackwardPointTrace
 end
 end
 
@@ -1758,7 +1752,7 @@ open DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
@@ -1770,7 +1764,6 @@ private local instance (H : ObservedHistory.{u})
     SigmaCompactSpace J.terminalRegularOpen := isSigmaCompact_iff_sigmaCompactSpace.mp
       (Geometry.isSigmaCompact_of_isOpen ThreeModel J.terminalRegularOpen.isOpen)
 private local instance : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp [ThreeSpace]⟩
-
 
 private theorem exists_uniform_trace_extension_from_cylindrical_reset
     (D r eps a₀ : ℝ) (Ctime : ℝ≥0) (ha₀ : 0 < a₀)
@@ -1793,7 +1786,7 @@ private theorem exists_uniform_trace_extension_from_cylindrical_reset
     ∀ (Phi : PointedRiemannianConvergenceMaps X P subseq) (Cm : MetricConvergenceData Phi),
     (∀ i, Cm.domain i = CanonicalMetricCompactness.canonicalSourceData Phi i) →
     ∀ (e : NeckCylinder ≃ₘ⟮NeckCylinderModel,ThreeModel⟯ P.M) (v : ℝ), v ≤ 0 →
-    Diffeomorph.pullbackMetricCross P.metric e = PDE.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) v →
+    Diffeomorph.pullbackMetricCross P.metric e = DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) v →
     ∀ (K : Set P.M), IsCompact K →
     ∀ (later : ∀ i, Fin ((H i).eventCount + 1)) (hlater : ∀ i, last i ≤ later i)
       (endpoint : ∀ i, P.M → ((H i).stage (later i)).Carrier),
@@ -1882,7 +1875,7 @@ private theorem exists_uniform_trace_extension_from_cylindrical_reset
     exact B
   exact ⟨A.concat hle B'⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 end
 end
 
@@ -1893,7 +1886,7 @@ open Set
 open scoped NNReal
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 
@@ -1934,7 +1927,7 @@ private theorem scalar_deriv_bound_at_actual_source_reset
     rw [hscalar] at hhigh ⊢
     exact hderiv j hjl y t ⟨ht.1,ht.2.trans hτ⟩ hhigh
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 end
 
 section
@@ -1959,7 +1952,7 @@ noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -2028,7 +2021,7 @@ private theorem selected_chart_image_trace_of_extended_points
   obtain ⟨z,hz,rfl⟩ := hx
   simpa only [selectedChartExtension_apply] using htrace z.val ⟨mem_univ _,hz⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 end
 end
 
@@ -2038,13 +2031,12 @@ open Set Filter Bundle
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
   PointedRiemannianManifold.t2TangentBundle
-
 
 private local instance (H : ObservedHistory.{u}) (last : Fin (H.eventCount + 1))
     {s : ℝ} (J : (H.stage last).IncomingSlab (H.time last) s) :
@@ -2087,7 +2079,6 @@ variable (H : ℕ → ObservedHistory.{u}) (last : ∀ i, Fin ((H i).eventCount 
       (Ico ((H i).time j.castSucc) ((H i).time j.succ)) phi)
   (hpinchFinal : ∀ i, Perelman.PhiAlmostNonnegative (J i).flow
     (Ico ((H i).time (last i)) (s i)) phi)
-
 
 include heps hprecision0 hradius hfit0 in
 private theorem exists_neck_restrictions_in_growing_source_slabs :
@@ -2164,7 +2155,7 @@ private theorem exists_neck_restrictions_in_growing_source_slabs :
     constructor <;> dsimp <;> linarith [z.property.1, z.property.2, hfit n j]
   exact ⟨d, hd1, hd0, hd, hmono, hdlim, offset, hprecision, hoffset, hfit, hinside⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 end
 end
 
@@ -2175,13 +2166,12 @@ open DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
   PointedRiemannianManifold.t2TangentBundle
-
 
 private local instance (H : ObservedHistory.{u}) (last : Fin (H.eventCount + 1))
     {s : ℝ} (J : (H.stage last).IncomingSlab (H.time last) s) :
@@ -2314,9 +2304,9 @@ private theorem exists_selected_neck_trace_extension
   have hτa (i) : a / 2 ≤ τ i :=
     (reset_time_bounds_of_scale_lower_bound ha (hsa i) (O i).scale_pos (hQLower i) ⟨hvT,hv0⟩).1.le
   let Pτ : PointedRiemannianManifold.{u, 0, 0} ThreeModel := { P with
-    metric := Diffeomorph.pullbackMetricCross (PDE.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) v) e.symm }
+    metric := Diffeomorph.pullbackMetricCross (DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) v) e.symm }
   have he : Diffeomorph.pullbackMetricCross Pτ.metric e =
-      PDE.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) v :=
+      DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) v :=
     Diffeomorph.pullbackMetricCross_symm_eq_iff.mpr rfl
   have hfinalτ (i) : ∀ y, ∀ t ∈ Ioo ((H i).time (reset i)) (τ i),
       q0 < (Jτ i).flow.scalar t y →
@@ -2376,7 +2366,6 @@ private theorem exists_selected_neck_trace_extension
   intro z hz
   have hh := htraces (e z) ⟨z,hz,rfl⟩
   simpa only [e.symm_apply_apply, Function.comp_apply] using! hh
-
 
 private theorem exists_selected_neck_trace_extension_of_growing_source_traces
     (D r tol a₀ : ℝ) (C : ℝ≥0) (ha₀ : 0 < a₀)
@@ -2481,7 +2470,7 @@ private theorem exists_selected_neck_trace_extension_of_growing_source_traces
     P e mark hmark parameters records hfixed hlower hdelta haccuracy hmargin hm hcap
     center precision capOrder d w Jbig hJbig hzero hcapmark
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 end
 end
 
@@ -2521,10 +2510,9 @@ noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
-
 
 private local instance (H : ObservedHistory.{u})
     (last : Fin (H.eventCount + 1)) {s : ℝ}
@@ -2612,7 +2600,7 @@ private theorem exists_growing_selected_neck_trace_subsequence
   · exact fun i => (hi i).2.1
   · exact fun i => (hi i).2.2.1
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 end
 end
 
@@ -2621,7 +2609,7 @@ noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -2655,7 +2643,7 @@ private theorem selected_neck_slab_traces_mono_depth
   refine ⟨first,hle,htime.trans ?_,hpoints⟩
   exact sub_le_sub_left (div_le_div_of_nonneg_right hTU (O i).scale_pos.le) _
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 end
 end
 
@@ -2668,7 +2656,7 @@ open DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -2684,7 +2672,6 @@ private local instance (H : ObservedHistory.{u})
     (Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)
 
 private local instance : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp [ThreeSpace]⟩
-
 
 private theorem exists_selected_neck_traces_at_arbitrary_depth_of_cylindrical_reference
     (D r eps a₀ : ℝ) (Ctime : ℝ≥0) (ha₀ : 0 < a₀)
@@ -2854,7 +2841,7 @@ private theorem exists_selected_neck_traces_at_arbitrary_depth_of_cylindrical_re
     (fun i => s (f i)) (fun i => G (f i)) (fun i => L (f i))
     (fun i => eta (f i)) (fun i => m (f i)) (fun i => O (f i)) htarget htraces
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 end
 end
 
@@ -2864,7 +2851,7 @@ set_option autoImplicit false
 noncomputable section
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.CheegerGromovCompactness
 
@@ -2877,7 +2864,7 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
 private theorem exists_threeModel_cylinder :
     ∃ P : PointedRiemannianManifold.{u, 0, 0} ThreeModel,
       Nonempty (NeckCylinder ≃ₘ⟮NeckCylinderModel, ThreeModel⟯ P.M) := by
-  let Q := PDE.RicciFlow.cylinderReferenceCopy.Q
+  let Q := DifferentialGeometry.RicciFlow.cylinderReferenceCopy.Q
   let _ : ChartedSpace ThreeSpace (ULift.{u} Q) :=
     DifferentialGeometry.Topology.uliftChartedSpace ThreeSpace Q
   let _ : IsManifold ThreeModel ∞ (ULift.{u} Q) :=
@@ -2886,11 +2873,11 @@ private theorem exists_threeModel_cylinder :
     DifferentialGeometry.Topology.uliftDiffeomorph ThreeModel Q
   let P : PointedRiemannianManifold.{u, 0, 0} ThreeModel := {
     M := ULift.{u} Q
-    basepoint := d PDE.RicciFlow.cylinderPointedReference.basepoint
-    metric := Diffeomorph.pullbackMetricCross PDE.RicciFlow.cylinderReferenceMetric d.symm }
-  exact ⟨P,⟨PDE.RicciFlow.cylinderReferenceCopy.equiv.trans d⟩⟩
+    basepoint := d DifferentialGeometry.RicciFlow.cylinderPointedReference.basepoint
+    metric := Diffeomorph.pullbackMetricCross DifferentialGeometry.RicciFlow.cylinderReferenceMetric d.symm }
+  exact ⟨P,⟨DifferentialGeometry.RicciFlow.cylinderReferenceCopy.equiv.trans d⟩⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 end
 end
 
@@ -2903,7 +2890,7 @@ open DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -2919,7 +2906,6 @@ private local instance (H : ObservedHistory.{u})
     (Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)
 
 private local instance : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp [ThreeSpace]⟩
-
 
 theorem exists_selected_neck_traces_at_arbitrary_depth
     (D r eps a₀ : ℝ) (Ctime : ℝ≥0) (ha₀ : 0 < a₀)
@@ -3000,7 +2986,7 @@ theorem exists_selected_neck_traces_at_arbitrary_depth
   obtain ⟨P, ⟨e⟩⟩ := exists_threeModel_cylinder.{u}
   exact h H last s G L hinit eta m O heta hm hscale ha hsa P e spherePoint
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 end
 end
 
@@ -3011,7 +2997,7 @@ open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
@@ -3124,7 +3110,7 @@ theorem exists_prospective_neck_convergence_of_improving_necks
       (∀ A : Set (neckBuffer δ), IsCompact A → ∀ p : ℕ, ∀ η : ℝ, 0 < η →
         ∃ j : ℕ, ∀ i ≥ j, ∀ t ∈ Icc (-(3 / 2 : ℝ)) 0,
           metricDerivNormSupOn A p ((S (rho i)).base.metric t)
-            ((PDE.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) t).restrictOpen
+            ((DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) t).restrictOpen
               (neckBuffer δ)) (roundCylinderMetric.restrictOpen (neckBuffer δ)) < η) ∧
       ∀ᶠ i in atTop,
         ∃ Z : (b : ℕ) → Icc (-1 : ℝ) 0 →
@@ -3168,7 +3154,7 @@ theorem exists_prospective_neck_convergence_of_improving_necks
     (fun i j _ hj => hderiv (ind i) j hj) (fun i => hfinal (ind i)) hphi
     (fun i j _ hj => hpinch (ind i) j hj) (fun i => hpinchFinal (ind i))
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 end
 end
 
@@ -3179,7 +3165,7 @@ open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
@@ -3296,7 +3282,7 @@ private theorem exists_subsequence_selected_neck_append_backward
     (fun t _ => hmetric (rho i) t) (hslabs (rho i)) (hlast (rho i)) hclock Z hZ ⟨eta', heta', hclose⟩
   exact ⟨N', hN', ⟨B⟩⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 end
 end
 
@@ -3307,7 +3293,7 @@ open DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
@@ -3422,7 +3408,7 @@ private theorem exists_selected_neck_append_backward_threshold
   obtain ⟨N', hN', hB⟩ := hn
   exact hbad (ind n) ⟨N', hN', hB⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 end
 end
 
@@ -3433,7 +3419,7 @@ open DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
@@ -3522,7 +3508,7 @@ theorem exists_uniform_selected_neck_append_backward
     hderiv hfinal hpinch hpinchFinal hcap center precision order d w Jbig hJbig hzero hmark
     η m O hη hm hscale (hη.trans hηδ) (hkm.trans hm)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 end
 end
 
@@ -3531,7 +3517,7 @@ noncomputable section
 open Set Function Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Neck
 open scoped Manifold ContDiff NNReal
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 private local instance {Q : OrientedThreeStage.{u}} {a s : ℝ} (G : Q.IncomingSlab a s) :
@@ -3625,6 +3611,6 @@ theorem exists_uniform_selected_neck_append_backward_of_initialIdentification
     hcap center precision order datum w (fun j b => ((records j).static b).window)
     (fun j b => ((records j).static b).window_smooth) hzero hmark η m O hη hm hscale
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 end
 end

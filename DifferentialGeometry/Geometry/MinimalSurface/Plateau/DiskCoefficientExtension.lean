@@ -3,8 +3,6 @@ import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension
 import DifferentialGeometry.Analysis.Calculus.SmoothExtension.Ball
 import Mathlib.Analysis.Normed.Module.Ball.Pointwise
 
-
-
 noncomputable section
 
 open Set Bundle Manifold DifferentialGeometry
@@ -15,10 +13,6 @@ namespace DifferentialGeometry.Geometry
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
-
-
-
-
 
 theorem SmoothDiskExtension.exists_nonneg_coefficient_extension
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {u : C(closedDisk, M)} {U : ℂ → M}

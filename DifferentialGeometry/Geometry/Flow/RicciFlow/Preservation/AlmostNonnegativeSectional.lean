@@ -1,26 +1,11 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.ShiftedRicciUpperBound
 import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorRicciShift
 
-/-!
-# Quantitative preservation of almost nonnegative sectional curvature (LFR50, part C)
-
-Let `S` be a smooth Ricci flow on a compact boundaryless 3-manifold with `|Rm| ≤ B` on `[0, T]`.
-If `sec(g(0)) ≥ -ε` with `ε ≥ 0`, then `sec(g(t)) ≥ -ε e^{6 B t}` on `[0, T]`.
-
-In dimension three `sec ≥ -K` is equivalent to `(R / 2) g - Ric + K g ≥ 0`
-(`sectionalBoundedBelowAt_iff_metricRicciAt_le`, no factor `2`). The tensor
-`ricciUpperBoundSec S + ε e^{6 B t} g` is then preserved by
-`ricci_upper_bound_add_smul_metric_preserved`, because `2 Ric ≤ 6 B g` when `|Rm| ≤ B`
-(`metricRicciAt_le_three_mul_of_rm_bound`). The constant `6` comes only from that Ricci bound. It
-multiplies `B t` in the exponent and never changes the initial `-ε`. At `ε = 0` this is exact
-preservation of `sec ≥ 0`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Set
 open DifferentialGeometry.Geometry.Curvature
@@ -36,8 +21,6 @@ variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 variable [IsManifold I ∞ M]
 
-/-- Flow form of the three-dimensional bridge: `sec(g(t)) ≥ -K` at `x` iff
-`ricciUpperBoundSec S t + K g(t) ≥ 0` at `x`. -/
 theorem sectionalBoundedBelowAt_iff_ricciUpperBoundSec_add_nonneg
     [CompleteSpace E] [T2Space M]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
@@ -63,8 +46,6 @@ private theorem hasDerivAt_exp_profile (ε c t : Real) :
   convert h using 1
   ring
 
-/-- Quantitative preservation of `sec ≥ -ε` along a Ricci flow with `|Rm| ≤ B`:
-`sec(g(t)) ≥ -ε e^{6 B t}` on `[0, T]`. -/
 theorem sectionalBoundedBelow_exp_preserved
     [I.Boundaryless] [T2Space M]
     [VectorBundle Real E (TangentSpace I : M -> Type _)]
@@ -109,9 +90,6 @@ theorem sectionalBoundedBelow_exp_preserved
   rw [neg_mul]
   exact (sectionalBoundedBelowAt_iff_ricciUpperBoundSec_add_nonneg (hdim x)).mpr h
 
-/-- The frozen LFR50 C contract (`design-lfr50-merged-20261004.md` §4) with `C = 6`. The frozen
-hypotheses `1 ≤ B`, `0 ≤ T` and `ε e^{C B T} ≤ 1/2` are not needed and are omitted, which only
-strengthens the statement. The constant `C` is chosen before the flows and `ε`, and is universal. -/
 theorem exists_uniform_sectional_lower_error_constant
     [I.Boundaryless] [T2Space M]
     [VectorBundle Real E (TangentSpace I : M -> Type _)]
@@ -130,4 +108,4 @@ theorem exists_uniform_sectional_lower_error_constant
   ⟨6, by norm_num, fun _ _ hS hTsub hTreg hRm _ hε hinit =>
     sectionalBoundedBelow_exp_preserved hS (fun _ => hdim) hTsub hTreg hRm hε hinit⟩
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

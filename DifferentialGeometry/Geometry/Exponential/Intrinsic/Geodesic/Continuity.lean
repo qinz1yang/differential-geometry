@@ -11,7 +11,6 @@ import Mathlib.Topology.Compactness.Compact
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
-
 noncomputable section
 
 open Set Filter Topology Metric Bundle Manifold Function
@@ -3110,7 +3109,6 @@ theorem intrinsicGeodesic_jointContinuity
   refine hproj.congr ?_
   intro vt _
   rfl
-
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in

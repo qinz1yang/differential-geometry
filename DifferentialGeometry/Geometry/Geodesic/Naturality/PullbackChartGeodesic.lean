@@ -3,28 +3,6 @@ import DifferentialGeometry.Geometry.Geodesic.Flow.VelocityLift
 import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.SmoothSpray
 import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Completeness
 
-/-!
-# Chart geodesics of a pulled-back metric map to geodesics (LFR10, G10a–G10b)
-
-Blueprint 207A, LFR10 (A:25520–25534): a local isometry carries the short `h_i`-geodesics of LFR09
-to `g_i`-geodesics, and a `g_i`-geodesic loop shorter than the injectivity radius is constant.
-
-* `chartChristoffelContraction_eq_koszulVec`: the smooth API's chart Christoffel contraction at the
-  centre of a chart is the Koszul vector of the chart coefficients `g.chartInner α`.
-* `hasGeodesicEquationAt_comp_of_pullback` (**G10a**): for a `C²` map `F : E → M` with injective
-  differential on an open set `U` and the pulled-back coefficients
-  `b = pullbackMetricCoefficients g F`, a solution of the chart geodesic equation
-  `γ'' = -Γ(b)(γ)(γ', γ')` (the equation of LFR09) is mapped by `F` to a curve satisfying the smooth
-  API's geodesic equation `HasGeodesicEquationAt g`. Route: the Christoffel pull-back law
-  `fderiv_fderiv_eq_raisedKoszulOp_of_pullback` for `φ = extChartAt (F (γ t)) ∘ F`.
-* `eq_of_pullback_geodesic_loop` (**G10b**): if moreover `M` is complete (its distance is the
-  Riemannian distance of `g`), `γ : [0, 1] → U` solves the chart equation, `F (γ 0) = F (γ 1)`, the
-  `b`-speed at the midpoint is `< 2ι` and `exp` at `F (γ ½)` is injective on the `ι`-ball, then
-  `γ 0 = γ 1`. Route: on `(0, 1)` the velocity lift of `F ∘ γ` is the geodesic flow from its
-  midpoint; by continuity `F (γ 0) = exp(-w/2)` and `F (γ 1) = exp(w/2)`, so `w = 0`, the curve
-  `F ∘ γ` is constant, `γ' = 0` and `γ` is constant.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -44,8 +22,6 @@ section Bridge
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-/-- The chart Christoffel contraction of a smooth metric at the centre of the chart is the Koszul
-vector of the chart coefficients. -/
 theorem chartChristoffelContraction_eq_koszulVec (g : SmoothRiemannianMetric I M) (α : M)
     (v : E) :
     have : CompleteSpace E := FiniteDimensional.complete ℝ E
@@ -69,9 +45,6 @@ section Equation
 variable [DifferentialGeometry.ContinuousDualEquiv E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-/-- **G10a.** A solution of the chart geodesic equation of the pulled-back coefficients
-`pullbackMetricCoefficients g F` (the form of the LFR09 geodesics) is mapped by a `C²` map `F` with
-injective differential to a geodesic of `g` in the sense of the smooth API. -/
 theorem hasGeodesicEquationAt_comp_of_pullback (g : SmoothRiemannianMetric I M)
     {F : E → M} {U : Set E} (hU : IsOpen U) (hF : ContMDiffOn 𝓘(ℝ, E) I 2 F U)
     (hinj : ∀ x ∈ U, Injective (mfderiv 𝓘(ℝ, E) I F x))
@@ -137,7 +110,6 @@ theorem hasGeodesicEquationAt_comp_of_pullback (g : SmoothRiemannianMetric I M)
     hU'o (isOpen_extChartAt_target α) hcC1 (fun z _ u v => g.chartInner_symm α z u v)
     (fun z hz => g.isCoercive_chartInner α hz) hφ (fun y hy => e.map_source hy.2) hinvφ hpull
     htU' (γ' t) (γ' t)
-  -- the chart reading of `F ∘ γ` near `t`
   have hev1 : ∀ᶠ s in 𝓝 t, γ s ∈ U' ∧ HasDerivAt γ (γ' s) s := by
     filter_upwards [hd.self_of_nhds.continuousAt.preimage_mem_nhds (hU'o.mem_nhds htU'), hd]
       with s h1 h2
@@ -181,7 +153,6 @@ variable [DifferentialGeometry.ContinuousDualEquiv E]
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [DifferentialGeometry.ContinuousDualEquiv E]
   [IsManifold I ∞ M] in
-/-- The velocity of `F ∘ c` at `s` is the image of the velocity of the chart curve `c`. -/
 theorem mfderiv_comp_curve_apply_one {F : E → M} {U : Set E} (hU : IsOpen U)
     (hF : ContMDiffOn 𝓘(ℝ, E) I 2 F U) {c : ℝ → E} {s : ℝ} {v : E} (hcs : c s ∈ U)
     (hc : HasDerivAt c v s) :
@@ -201,8 +172,6 @@ variable [CompleteSpace M]
 omit [DifferentialGeometry.ContinuousDualEquiv E] in
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-/-- The geodesic flow of a smooth metric on a complete manifold carrying its Riemannian distance
-is defined for all times. -/
 theorem geodesicFlowDomain_eq_univ_of_riemannianEDistOf (g : SmoothRiemannianMetric I M)
     (hmetric : ∀ a b : M, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)) :
     g.geodesicFlowDomain = univ := by
@@ -217,11 +186,6 @@ theorem geodesicFlowDomain_eq_univ_of_riemannianEDistOf (g : SmoothRiemannianMet
 
 variable [T2Space (TangentBundle I M)]
 
-/-- **G10b, geodesic loops below the injectivity radius.** `M` complete with the Riemannian
-distance of the smooth metric `g`; `F : E → M` a `C²` map with injective differential on the open
-set `U`; `γ : [0, 1] → U` a solution of the chart geodesic equation of `b = F^* g` (the form of the
-LFR09 geodesics) with `F (γ 0) = F (γ 1)`. If the `b`-speed at the midpoint is `< 2ι` and `exp` at
-`F (γ ½)` is injective on the `ι`-ball, then `γ 0 = γ 1`. -/
 theorem eq_of_pullback_geodesic_loop (g : SmoothRiemannianMetric I M)
     (hmetric : ∀ a b : M, riemannianEDistOf g a b = ENNReal.ofReal (dist a b))
     {F : E → M} {U : Set E} (hU : IsOpen U) (hF : ContMDiffOn 𝓘(ℝ, E) I 2 F U)
@@ -237,14 +201,12 @@ theorem eq_of_pullback_geodesic_loop (g : SmoothRiemannianMetric I M)
         Exponential.expMap g (F (γ (1 / 2))) v)
       {v | Real.sqrt (g.inner (F (γ (1 / 2))) v v) < ι}) :
     γ 0 = γ 1 := by
-  -- completeness of the geodesic flow
   have hdom : g.geodesicFlowDomain = univ :=
     geodesicFlowDomain_eq_univ_of_riemannianEDistOf g hmetric
   have hdomP : ∀ (P : TangentBundle I M) (τ : ℝ), (P, τ) ∈ g.geodesicFlowDomain := by
     intro P τ
     rw [hdom]
     exact mem_univ _
-  -- interior derivatives of the chart curve
   have hint : ∀ τ ∈ Ioo (0 : ℝ) 1, HasDerivAt γ (γ' τ) τ ∧
       HasDerivAt γ' (-(raisedKoszulOp (pullbackMetricCoefficients g F (γ τ))
         (fderiv ℝ (pullbackMetricCoefficients g F) (γ τ)) (γ' τ) (γ' τ))) τ := by
@@ -252,7 +214,6 @@ theorem eq_of_pullback_geodesic_loop (g : SmoothRiemannianMetric I M)
     have hτ' : τ ∈ Icc (0 : ℝ) 1 := Ioo_subset_Icc_self hτ
     have hnhds : Icc (0 : ℝ) 1 ∈ 𝓝 τ := Icc_mem_nhds hτ.1 hτ.2
     exact ⟨(hγ τ hτ').2.1.hasDerivAt hnhds, (hγ τ hτ').2.2.hasDerivAt hnhds⟩
-  -- the curve shifted so that its midpoint is at time `0`
   set γ₁ : ℝ → E := fun s => γ (s + 1 / 2) with hγ₁_def
   set γ₁' : ℝ → E := fun s => γ' (s + 1 / 2) with hγ₁'_def
   set J : Set ℝ := Ioo (-(1 / 2) : ℝ) (1 / 2) with hJ_def
@@ -278,7 +239,6 @@ theorem eq_of_pullback_geodesic_loop (g : SmoothRiemannianMetric I M)
   have heq : EqOn (g.geodesicFlow P) (velocityLift (I := I) c₁) J :=
     hic.eqOn_maximalIntegralCurve
       ((g.contMDiff_geodesicSpray (r := ⊤)).of_le (by exact_mod_cast le_top)) h0J rfl
-  -- positions on the closed interval
   have hpos : EqOn (fun s => (g.geodesicFlow P s).proj) c₁ J := fun s hs => by
     change (g.geodesicFlow P s).proj = (velocityLift (I := I) c₁ s).proj
     rw [heq hs]
@@ -304,7 +264,6 @@ theorem eq_of_pullback_geodesic_loop (g : SmoothRiemannianMetric I M)
       ⟨by norm_num, le_rfl⟩)).trans ?_
     change F (γ (1 / 2 + 1 / 2)) = F (γ 1)
     norm_num
-  -- the exponential map at the midpoint
   have hexpEq : ∀ τ : ℝ, Exponential.expMap g P.proj (τ • P.snd) =
       (g.geodesicFlow P τ).proj := by
     intro τ
@@ -347,7 +306,6 @@ theorem eq_of_pullback_geodesic_loop (g : SmoothRiemannianMetric I M)
     rcases smul_eq_zero.mp h1 with h | h
     · norm_num at h
     · exact h
-  -- the curve `F ∘ γ₁` is constant, hence `γ' = 0` on `(0, 1)`
   have hP0 : P = (⟨P.proj, 0⟩ : TangentBundle I M) := by
     change (⟨P.proj, P.snd⟩ : TangentBundle I M) = ⟨P.proj, 0⟩
     rw [hw0]

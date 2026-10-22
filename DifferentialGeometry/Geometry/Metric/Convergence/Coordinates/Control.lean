@@ -1,9 +1,9 @@
 import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.IteratedComponents
-
 import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.MetricFlatBasis
 import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Difference
 import Mathlib.LinearAlgebra.Matrix.PosDef
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
@@ -11,7 +11,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Tensor.Coordinates
@@ -67,7 +67,6 @@ theorem frame_e_mdiffOn
       e₀.baseSet :=
   (e₀.isLocalFrameOn_localFrame_baseSet I ∞ basisE).contMDiffOn d
 
-
 omit [I.Boundaryless] [IsManifold I 2 M] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M]
     [ContMDiffVectorBundle 1 E (TangentSpace I : M → Type _) I] [Fintype Idx] [DecidableEq Idx] in
 theorem tensorComp_mdiffOn {r : ℕ}
@@ -119,7 +118,6 @@ theorem akCompField_mdiffOn [Finite Idx]
       (fun y => akCompField (I := I) e₀ gK gRef basisE y k) e₀.baseSet := by
   exact (lcChrist_e_mdiffOn e₀ gK basisE (k 0) (k 1) (k 2)).sub
     (lcChrist_e_mdiffOn e₀ gRef basisE (k 0) (k 1) (k 2))
-
 
 omit [I.Boundaryless] [IsManifold I 2 M] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M]
     [ContMDiffVectorBundle 1 E (TangentSpace I : M → Type _) I] [Fintype Idx] [DecidableEq Idx] in
@@ -554,7 +552,6 @@ theorem compL2_tower_eq
   rw [IsLocalFrameOn.toBasisAt_coe]
   rfl
 
-
 omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
 theorem exists_connection_difference_component_bound_in_trivialization
@@ -605,4 +602,4 @@ theorem exists_connection_difference_component_bound_in_trivialization
       (e₀.isLocalFrameOn_localFrame_baseSet I 1 basisE) e₀.open_baseSet gK gRef hy)
     hGinv hK⟩
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

@@ -2,45 +2,23 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.SlimLoo
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.SlimIntervalFaces74
 import DifferentialGeometry.Topology.Manifold.ImmersionCriterionInteriorTarget
 
-/-!
-# Draft 74, package S2 (loops), part 2: the `overCircle` slim model of a loop component
-
-Lane S-JUNCTIONS (suffix `_JN74`, group G4b). The circle branch of S-ZSP04's slim bundle (G18,
-`slim_loop_circle_ZSP35`, in `W`-form after the closed identification `M.ψ`): an open compact
-connected region `O ⊆ int W` of the interior, a circle-valued map `p`, smooth on `O` with onto
-differential at every point of `O`, and a standard `S²` (resp. `T²`) smoothly embedded onto the
-fibre `{x ∈ O | p x = 1}`. These records are the exit shapes `SphereLoopExit74` /
-`TorusLoopExit74`; from them
-
-* `sphereLoopPiece74 L : PieceEmbedding W` (the piece of the clopen region, image exactly `O`),
-* `sphereLoopModel74 L : SlimModel (sphereLoopPiece74 L)` (`SlimModel.overCircle`: `p ∘ map` is a
-  smooth submersion of the piece, the lifted fibre is a smooth embedding of the model surface,
-  `∂ = ∅`)
-
-are produced (and the same for the torus).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-/-- A loop component's region: a clopen connected set inside the interior. -/
 structure LoopRegion74 (W : CompactCarrier.{0}) where
   O : Set W.Carrier
   isClopen : IsClopen O
   interior : O ⊆ W.interior
   connected : IsPreconnected O
 
-/-- **The exit of a sphere loop** (S-ZSP04 G18 in `W`-form): the region `O`, a circle-valued
-function `p` smooth on `O` with onto differential, and the standard sphere embedded onto the fibre
-over `1`. -/
 structure SphereLoopExit74 (W : CompactCarrier.{0}) where
   region : LoopRegion74 W
   p : W.Carrier → Circle
@@ -50,7 +28,6 @@ structure SphereLoopExit74 (W : CompactCarrier.{0}) where
   fibre_embedding : IsSmoothEmbedding (𝓡 2) W.model ∞ fibre
   fibre_range : range fibre = {x | x ∈ region.O ∧ p x = 1}
 
-/-- **The exit of a torus loop**: the same with the standard torus. -/
 structure TorusLoopExit74 (W : CompactCarrier.{0}) where
   region : LoopRegion74 W
   p : W.Carrier → Circle
@@ -60,14 +37,11 @@ structure TorusLoopExit74 (W : CompactCarrier.{0}) where
   fibre_embedding : IsSmoothEmbedding torusModel W.model ∞ fibre
   fibre_range : range fibre = {x | x ∈ region.O ∧ p x = 1}
 
-/-! ## Lifting maps into the piece of a clopen region -/
-
 section Lift
 
 variable {W : CompactCarrier.{0}} (R : LoopRegion74 W) {x₀ : W.Carrier} (hx₀ : x₀ ∈ R.O)
 
 include hx₀ in
-/-- Every point of the connected region has the component index of `x₀`. -/
 theorem mk_clopen_eq74 {y : W.Carrier} (hy : y ∈ R.O) :
     (ConnectedComponents.mk ⟨y, (clopenFn74_le_zero_iff).2 hy⟩ :
       ConnectedComponents {x : W.Carrier // clopenFn74 R.O x ≤ 0}) = clopenIdx74 hx₀ := by
@@ -84,7 +58,6 @@ theorem mk_clopen_eq74 {y : W.Carrier} (hy : y ∈ R.O) :
     (hpre.subset_connectedComponent (x := ⟨x₀, (clopenFn74_le_zero_iff).2 hx₀⟩)
       (mem_univ _) (mem_univ _))
 
-/-- The lift of a point of `O` to the piece of the clopen region. -/
 def liftPoint74 {y : W.Carrier} (hy : y ∈ R.O) : (clopenPiece74 R.isClopen hx₀).Piece :=
   ⟨⟨y, (clopenFn74_le_zero_iff).2 hy⟩, mk_clopen_eq74 R hx₀ hy⟩
 
@@ -97,8 +70,6 @@ theorem liftPoint74_map (q : (clopenPiece74 R.isClopen hx₀).Piece) :
   apply (clopenPiece74 R.isClopen hx₀).injective
   rfl
 
-/-- **A smooth embedding of a closed manifold into the interior region lifts to a smooth
-embedding into its piece** (the piece map is a local diffeomorphism). -/
 theorem exists_liftEmbedding74 {EF HF F : Type*} [NormedAddCommGroup EF] [NormedSpace ℝ EF]
     [FiniteDimensional ℝ EF] [Nontrivial EF] [TopologicalSpace HF] {IF : ModelWithCorners ℝ EF HF}
     [IF.Boundaryless] [TopologicalSpace F] [ChartedSpace HF F] [IsManifold IF ∞ F]
@@ -137,13 +108,11 @@ theorem exists_liftEmbedding74 {EF HF F : Type*} [NormedAddCommGroup EF] [Normed
   exact ⟨f, hmap, isSmoothEmbedding_of_injective_mfderiv_of_interior_GSF (by simp) hfs hfe hinj
     hint⟩
 
-/-- The circle map of a loop, read on the piece, is smooth. -/
 theorem loopProj74_smooth {p : W.Carrier → Circle} (hp : ContMDiffOn W.model (𝓡 1) ∞ p R.O) :
     ContMDiff (𝓡∂ 3) (𝓡 1) ∞ (fun q => p ((clopenPiece74 R.isClopen hx₀).map q)) :=
   hp.comp_contMDiff (clopenPiece74 R.isClopen hx₀).smooth
     (map_mem_clopenPiece74 R.isClopen hx₀)
 
-/-- The circle map of a loop, read on the piece, is a submersion. -/
 theorem loopProj74_submersion {p : W.Carrier → Circle} (hp : ContMDiffOn W.model (𝓡 1) ∞ p R.O)
     (hsub : ∀ x ∈ R.O, Surjective (mfderiv W.model (𝓡 1) p x))
     (q : (clopenPiece74 R.isClopen hx₀).Piece) :
@@ -159,7 +128,6 @@ theorem loopProj74_submersion {p : W.Carrier → Circle} (hp : ContMDiffOn W.mod
     (hsub _ (map_mem_clopenPiece74 R.isClopen hx₀ q)).comp (P.mfderiv_bijective q).2
   exact h1 ▸ h2
 
-/-- The fibre of the circle map on the piece is the lifted standard surface. -/
 theorem range_liftFibre74 {F : Type*} {p : W.Carrier → Circle} {φ : F → W.Carrier}
     (hrange : range φ = {x | x ∈ R.O ∧ p x = 1})
     {f : F → (clopenPiece74 R.isClopen hx₀).Piece}
@@ -184,8 +152,6 @@ theorem range_liftFibre74 {F : Type*} {p : W.Carrier → Circle} {φ : F → W.C
 
 end Lift
 
-/-! ## The sphere loop and the torus loop -/
-
 section SphereLoop
 
 variable {W : CompactCarrier.{0}} (L : SphereLoopExit74 W)
@@ -195,21 +161,18 @@ theorem SphereLoopExit74.fibre_mem (z : ClosureSphere.{0}) : L.fibre z ∈ L.reg
   rw [L.fibre_range] at this
   exact this.1
 
-/-- A point of the loop region: the base point of the standard fibre. -/
 def SphereLoopExit74.basePoint : W.Carrier :=
   L.fibre FC39P0.sphereBasePoint74
 
 theorem SphereLoopExit74.basePoint_mem : L.basePoint ∈ L.region.O :=
   L.fibre_mem _
 
-/-- **The slim piece of a sphere loop**: the piece of the clopen region (image exactly `O`). -/
 def sphereLoopPiece74 : PieceEmbedding W :=
   clopenPiece74 L.region.isClopen L.basePoint_mem
 
 theorem range_sphereLoopPiece74 : range (sphereLoopPiece74 L).map = L.region.O :=
   range_clopenPiece74 L.region.isClopen L.region.connected L.basePoint_mem
 
-/-- **The `overCircle` slim model of a sphere loop.** -/
 def sphereLoopModel74 : SlimModel (sphereLoopPiece74 L) :=
   SlimModel.overCircle (fun q => L.p ((sphereLoopPiece74 L).map q))
     (loopProj74_smooth L.region L.basePoint_mem L.p_smooth)
@@ -235,21 +198,18 @@ theorem TorusLoopExit74.fibre_mem (z : Torus) : L.fibre z ∈ L.region.O := by
   rw [L.fibre_range] at this
   exact this.1
 
-/-- A point of the loop region: the base point of the standard fibre. -/
 def TorusLoopExit74.basePoint : W.Carrier :=
   L.fibre (1 : Torus)
 
 theorem TorusLoopExit74.basePoint_mem : L.basePoint ∈ L.region.O :=
   L.fibre_mem _
 
-/-- **The slim piece of a torus loop**: the piece of the clopen region (image exactly `O`). -/
 def torusLoopPiece74 : PieceEmbedding W :=
   clopenPiece74 L.region.isClopen L.basePoint_mem
 
 theorem range_torusLoopPiece74 : range (torusLoopPiece74 L).map = L.region.O :=
   range_clopenPiece74 L.region.isClopen L.region.connected L.basePoint_mem
 
-/-- **The `overCircle` slim model of a torus loop.** -/
 def torusLoopModel74 : SlimModel (torusLoopPiece74 L) :=
   SlimModel.overCircle (fun q => L.p ((torusLoopPiece74 L).map q))
     (loopProj74_smooth L.region L.basePoint_mem L.p_smooth)
@@ -266,4 +226,4 @@ def torusLoopModel74 : SlimModel (torusLoopPiece74 L) :=
 
 end TorusLoop
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

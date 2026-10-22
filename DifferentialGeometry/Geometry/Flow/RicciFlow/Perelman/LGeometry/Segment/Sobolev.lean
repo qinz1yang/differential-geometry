@@ -4,7 +4,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Re
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Filter MeasureTheory Set
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
@@ -45,4 +45,4 @@ theorem isFiniteActionLCurve.exists_timeH1_chart_partition
   exact exists_timeH1_chart_partition_of_intervalIntegrable_lRegularizedLagrangian S hMet hSc T a b hab
     (squareReparametrization gamma) hAC hLag hreg
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

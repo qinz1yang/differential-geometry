@@ -158,7 +158,6 @@ theorem exists_sphere_diffeomorph_of_complementary_ball_charts_eqOn_neighborhood
     rw [he,hAi]
     exact (a.right_inv (hOP hx).1).symm
 
-
 theorem exists_sphere_diffeomorph_of_complementary_ball_charts
     {M : Type*} [TopologicalSpace M] [ChartedSpace E3 M] [T2Space M]
     (A B : PartialDiffeomorph (𝓡 3) (𝓡 3) E3 M ∞)

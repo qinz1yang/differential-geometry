@@ -2,24 +2,18 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Carrier
 import DifferentialGeometry.Topology.Manifold.EuclideanHalfSpaceInteriorSmooth
 import DifferentialGeometry.Topology.Manifold.EuclideanHalfSpaceProd
 
-/-!
-Actual local coordinates for quotient-surgery patch sources. Interior and signed patches have
-Euclidean coordinates, and retained half collars have coordinates in the three-dimensional half
-space.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Topology TopologicalSpace
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
-open DifferentialGeometry.Topology.Manifold GC.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Topology.ThreeManifold.Seifert
 open scoped Manifold ContDiff
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 private abbrev SurgeryE1 := EuclideanSpace ℝ (Fin 1)
 private abbrev SurgeryE2 := EuclideanSpace ℝ (Fin 2)
@@ -92,4 +86,4 @@ theorem exists_surgeryHalfCoordinates_of_euclidean
 
 end HalfCoordinates
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

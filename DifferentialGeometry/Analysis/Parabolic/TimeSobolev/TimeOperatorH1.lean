@@ -127,7 +127,6 @@ private theorem timeOpH1Aux_spec
   rw [heq]
   exact ⟨hwi, hw, hwd⟩
 
-
 def timeOpH1 (A : ℝ → X →L[ℝ] Y)
     (hA : ContDiffOn ℝ 1 A (Icc (0 : ℝ) T)) : timeH1 X T →L[ℝ] timeH1 Y T :=
   timeOpH1Aux A (time_coefficients_bounded hA).1 (time_deriv_coefficients_bounded hA).1

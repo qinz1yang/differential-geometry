@@ -12,11 +12,11 @@ noncomputable section
 
 open Set Bundle Manifold Filter DifferentialGeometry DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.RicciFlow DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff BigOperators Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 section JetContinuity
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -218,4 +218,4 @@ theorem exists_complete_closed_reference_limit
     exact co.metricPDE_regular Φ hcar (hreg ht) x v w
 
 end ReferenceLimit
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

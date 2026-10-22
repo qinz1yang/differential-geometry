@@ -1,15 +1,5 @@
 import DifferentialGeometry.Topology.Manifold.LocalSliceManifold
 
-/-!
-# Embedded submanifolds in AFFINE chart form (lane S-BD2, suffix `_OBD`)
-
-The charts of `LinearChartSubmanifold` (lane C14-REG-CHAIN) with a SMOOTH chart map
-`κ i : H → E` in place of a continuous linear one (an affine map `L y - c` is the case needed for
-the stage bases of the boundary landing: the chart is centred at `κ y₀ = 0`, which a linear `κ`
-cannot do in general). Same statements and proofs: `linearChart_OBD` (chart of the subtype),
-`linearChartedSpace_OBD`, `linearIsManifold_OBD`, `contMDiff_linearInclusion_OBD`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -22,8 +12,6 @@ namespace DifferentialGeometry.Topology.Manifold
 variable {H E : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H] [NormedAddCommGroup E]
   [NormedSpace ℝ E]
 
-/-- **The linear chart of a subset in chart form**: on the piece `W ∩ O`, the continuous linear
-map `κ` is a bijection onto `B(0, r)` with continuous inverse `φ`; `y₀` is a default point. -/
 def linearChart_OBD (W : Set H) (κ : H → E) (hκs : ContDiff ℝ ∞ κ) (φ : E → H) (O : Set H) (r : ℝ)
     (hO : IsOpen O) (hφc : ContinuousOn φ (ball 0 r))
     (hφ : ∀ b ∈ ball (0 : E) r, φ b ∈ W ∩ O ∧ κ (φ b) = b)
@@ -73,12 +61,10 @@ variable (W : Set H) (κ : H → E) (hκs : ContDiff ℝ ∞ κ) (φ : E → H) 
   (hφc : ContinuousOn φ (ball 0 r)) (hφ : ∀ b ∈ ball (0 : E) r, φ b ∈ W ∩ O ∧ κ (φ b) = b)
   (hκ : ∀ y ∈ W ∩ O, κ y ∈ ball (0 : E) r ∧ φ (κ y) = y) (y₀ : W)
 
-/-- The linear chart is `κ`. -/
 theorem linearChart_OBD_apply (y : W) :
     linearChart_OBD W κ hκs φ O r hO hφc hφ hκ y₀ y = κ y.1 :=
   rfl
 
-/-- The inverse of the linear chart is `φ` on the ball. -/
 theorem linearChart_OBD_symm_val {b : E} (hb : b ∈ ball (0 : E) r) :
     ((linearChart_OBD W κ hκs φ O r hO hφc hφ hκ y₀).symm b : H) = φ b := by
   classical
@@ -89,7 +75,6 @@ end Chart
 
 variable {ι : Type*}
 
-/-- The covering piece chosen at a point of `W`. -/
 def linearChartIdx_OBD (W : Set H) (O : ι → Set H) (hcov : W ⊆ ⋃ i, O i) (y : W) : ι :=
   Classical.choose (mem_iUnion.mp (hcov y.2))
 
@@ -98,7 +83,6 @@ theorem mem_linearChartIdx_OBD (W : Set H) (O : ι → Set H) (hcov : W ⊆ ⋃ 
     y.1 ∈ O (linearChartIdx_OBD W O hcov y) :=
   Classical.choose_spec (mem_iUnion.mp (hcov y.2))
 
-/-- The chart of `W` at `y`: the linear chart of the covering piece chosen at `y`. -/
 def linearChartAt_OBD (W : Set H) (κ : ι → H → E) (hκs : ∀ i, ContDiff ℝ ∞ (κ i))
     (φ : ι → E → H) (O : ι → Set H)
     (r : ℝ) (hO : ∀ i, IsOpen (O i)) (hφs : ∀ i, ContDiffOn ℝ ∞ (φ i) (ball 0 r))
@@ -109,7 +93,6 @@ def linearChartAt_OBD (W : Set H) (κ : ι → H → E) (hκs : ∀ i, ContDiff 
     (hκs (linearChartIdx_OBD W O hcov y)) (φ (linearChartIdx_OBD W O hcov y))
     (O (linearChartIdx_OBD W O hcov y)) r (hO _) (hφs _).continuousOn (hφ _) (hκ _) y
 
-/-- The inverse of the chart at `y` is the parametrization of the chosen piece on the ball. -/
 theorem linearChartAt_OBD_symm_val (W : Set H) (κ : ι → H → E) (hκs : ∀ i, ContDiff ℝ ∞ (κ i))
     (φ : ι → E → H)
     (O : ι → Set H) (r : ℝ) (hO : ∀ i, IsOpen (O i)) (hφs : ∀ i, ContDiffOn ℝ ∞ (φ i) (ball 0 r))
@@ -120,7 +103,6 @@ theorem linearChartAt_OBD_symm_val (W : Set H) (κ : ι → H → E) (hκs : ∀
       φ (linearChartIdx_OBD W O hcov y) b :=
   linearChart_OBD_symm_val _ _ _ _ _ _ _ _ _ _ _ hb
 
-/-- **The charted space of a subset in chart form** (model `E`). -/
 @[reducible]
 def linearChartedSpace_OBD (W : Set H) (κ : ι → H → E) (hκs : ∀ i, ContDiff ℝ ∞ (κ i))
     (φ : ι → E → H) (O : ι → Set H)
@@ -133,7 +115,6 @@ def linearChartedSpace_OBD (W : Set H) (κ : ι → H → E) (hκs : ∀ i, Cont
   mem_chart_source y := mem_linearChartIdx_OBD W O hcov y
   chart_mem_atlas y := ⟨y, rfl⟩
 
-/-- **A subset in chart form is a smooth manifold** (transition maps `κ i' ∘ φ i`). -/
 theorem linearIsManifold_OBD (W : Set H) (κ : ι → H → E) (hκs : ∀ i, ContDiff ℝ ∞ (κ i))
     (φ : ι → E → H) (O : ι → Set H)
     (r : ℝ) (hO : ∀ i, IsOpen (O i)) (hφs : ∀ i, ContDiffOn ℝ ∞ (φ i) (ball 0 r))
@@ -155,7 +136,6 @@ theorem linearIsManifold_OBD (W : Set H) (κ : ι → H → E) (hκs : ∀ i, Co
   exact congrArg (κ (linearChartIdx_OBD W O hcov y))
     (linearChartAt_OBD_symm_val W κ hκs φ O r hO hφs hφ hκ hcov x hb.1)
 
-/-- **The inclusion of a subset in chart form is smooth.** -/
 theorem contMDiff_linearInclusion_OBD (W : Set H) (κ : ι → H → E) (hκs : ∀ i, ContDiff ℝ ∞
     (κ i)) (φ : ι → E → H)
     (O : ι → Set H) (r : ℝ) (hO : ∀ i, IsOpen (O i)) (hφs : ∀ i, ContDiffOn ℝ ∞ (φ i) (ball 0 r))
@@ -178,7 +158,6 @@ theorem contMDiff_linearInclusion_OBD (W : Set H) (κ : ι → H → E) (hκs : 
   exact hc.contMDiffOn.contMDiffAt (isOpen_ball.mem_nhds
     ((linearChartAt_OBD W κ hκs φ O r hO hφs hφ hκ hcov x).map_source (mem_chart_source E x)))
 
-/-- **The inclusion of a subset in chart form has injective differential** (an immersion). -/
 theorem mfderiv_linearInclusion_injective_OBD (W : Set H) (κ : ι → H → E)
     (hκs : ∀ i, ContDiff ℝ ∞ (κ i))
     (φ : ι → E → H) (O : ι → Set H) (r : ℝ) (hO : ∀ i, IsOpen (O i))
@@ -209,6 +188,5 @@ theorem mfderiv_linearInclusion_injective_OBD (W : Set H) (κ : ι → H → E)
   apply hci
   rw [hd]
   exact congrArg (mfderiv 𝓘(ℝ, H) 𝓘(ℝ, E) gk (x : H)) huv
-
 
 end DifferentialGeometry.Topology.Manifold

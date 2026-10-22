@@ -3,43 +3,13 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightEd
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightSlim
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPacketsBFR
 
-/-!
-# BCG02 at a slim reference: value AND differential clause with ONE sign (lane BCG-8, G9)
-
-Blueprint 207B, BCG02 (`B:8822–8958`), slim references (`D_a = B(p_a, .95LR_a)`, `L = 10⁶Δ`): the
-one-stratum property excludes a `(2, β₂)`-splitting at the slim centre, the raw comparison gives a
-sign `a`, and the slim chart (LC85/LFR19: `(1 + σ_s)`-Lipschitz coordinate, test on
-`B(L) × B(L/σ_s)` with separation `> L`) supplies the reference side of the differential check.
-
-* `SlimCentreOn.split_test_BCG8`: the slim chart at its centre with its test on the SAME splitting
-  `split` (coordinate vanishes at `j`, Lipschitz bound for `ρ(j)⁻¹d`, differentiable on
-  `B(j, 10⁶Δρ(j))`, the chart test);
-* `bcg02_slim_differential_of_split_BCG8`: abstract step on an enriched boundary family
-  `F : LocalPacketsOnB` — for `θ < 1`, `ν < 1`, `Δ ≥ 1`: an early `σ` and a rank-one quality bound
-  `η`; at every slim centre `j`, every rank-one approximation `φ` with real coordinate `U`
-  (`‖DU‖ ≤ 1 + δ_N` in `R⁻²g`, BCG02.b along the normalized test geodesics up to length `10⁶Δ + 2`
-  on `B(j, 950000Δρ(j))`) gives ONE sign `a` with the value clause `|U − a(η_j − η_j(j))| < θ` and the
-  differential clause `‖DU − aDη_j‖ < θ` on `B(j, 950000Δρ(j))`. Requests: `3ν ≤ β₂ < 1`,
-  `σ⁻¹ ≤ L_max`, `3β₁ ≤ σ`, `β₁(2(1950002Δ + 1)) ≤ 1` (raw comparison on the whole test domain
-  `B(j, (1950000Δ + 2)ρ(j))`), `v_s ≤ θ/4`, `0 < σ_s ≤ θ²/10⁷`, `β₁, δ_N ≤ θ²/10⁷`,
-  `ρ(j)(10⁶Δ + 2) ≤ θ²/10⁷`. Axis length `10⁶Δ + 1` (separation `10⁶Δ` of the slim test);
-* `bcg02_slim_differential_BCG8`: the LC88 binding (per carrier; BCG-4's `bcg02_slim_value_BCG4`
-  hypotheses with `β₁(2(950000Δ + 1)) ≤ 1` replaced by `β₁(2(1950002Δ + 1)) ≤ 1`, plus `θ < 1`,
-  `0 < σ_s ≤ θ²/10⁷`, `β₁ ≤ θ²/10⁷`, `ε_B, w₀ ≤ θ²/(4·10⁷)`, `10⁶Δ ≤ L_b`, B5's physical-scale clause
-  `2ρ(e_i q)(12L_b + 1000) < θ²/10⁸` on `z ≤ 96`, `32·10⁶Δ ≤ n`); route as BCG-7 G8: BCG01.b band,
-  BCP02 splitting with coordinate EXACTLY `U_b`, transport to `W°`, B4 norm and Taylor from BCG-7 G2
-  (test geodesics stay in `B_ĝ(j, 4·10⁶Δρ(j)) ⊆ {D > 4}`);
-* consumer `bcg02_slim_differential_BFR_BCG8` (the binding at the final boundary family
-  `F : LocalPacketsOnBFR`, through `F.toLocalPacketsOnB`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
-open DifferentialGeometry DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry DifferentialGeometry.Topology.ThreeManifold
   DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 
@@ -59,10 +29,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p}
 
-/-- **The slim chart at its centre, with its test on the SAME splitting** (normalized scale): the
-slim coordinate `η_j = coord_BCG2` vanishes at `j`, is `(1 + σ_s)`-Lipschitz for `ρ(j)⁻¹d`, is
-differentiable on `B(j, 10⁶Δρ(j))`, and satisfies the slim chart test against the slim splitting
-`split` on `B(10⁶Δ) × B(10⁶Δ/σ_s)` with separation `> 10⁶Δ`. -/
 theorem SlimCentreOn.split_test_BCG8 {β₁ Δ σs : ℝ} {K : ℕ} {j : X}
     (c : SlimCentreOn X g hmetric ρ hρ β₁ Δ σs K j) (hσs : 0 ≤ σs) :
     c.coord_BCG2 j = 0 ∧
@@ -124,8 +90,6 @@ theorem SlimCentreOn.split_test_BCG8 {β₁ Δ σs : ℝ} {K : ℕ} {j : X}
 
 end SlimTest
 
-/-- **BCG02 at a slim reference, value and differential clause with ONE sign** (abstract step on an
-enriched boundary family `F : LocalPacketsOnB`; see the module docstring). -/
 theorem bcg02_slim_differential_of_split_BCG8 {θ ν Δ : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1)
     (hν : 0 < ν) (hν1 : ν < 1) (hΔ : 1 ≤ Δ) :
     ∃ σ : ℝ, 0 < σ ∧ σ < 1 ∧ ∃ η : ℝ, 0 < η ∧
@@ -196,7 +160,6 @@ theorem bcg02_slim_differential_of_split_BCG8 {θ ν Δ : ℝ} (hθ : 0 < θ) (h
   have hρj := hρ j
   have hjU : j ∈ U₁ := (F.slim.centres_subset hj).1
   have hsec := F.sectional_buffer σ⁻¹ (inv_pos.mpr hσ) hσL j hjU
-  -- the one-stratum property: no `(2, ν)`-splitting at the slim centre
   have hrank : scaledSplittingRank ρ hρ β j = ((1 : Fin 4) : ℕ) := (F.slim.centres_subset hj).2.1
   have hno2 := (scaledSplittingRank_eq_iff.mp hrank).2.2 2 (by decide) (by decide)
   have hno : ¬ @HasEuclideanSplitting.{0, 0} X (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hρj)) j 2 ν := by
@@ -223,7 +186,7 @@ theorem bcg02_slim_differential_of_split_BCG8 {θ ν Δ : ℝ} (hθ : 0 < θ) (h
   have ha1 : |a| = 1 := by rcases ha with rfl | rfl <;> norm_num
   have hθ2 : θ ^ 2 < θ := by nlinarith only [hθ, hθ1]
   refine ⟨a, ha, fun y hy => ?_, fun x hx => ?_⟩
-  · -- the value clause with the same sign (LFR19's `slim_value`)
+  ·
     have hyL : y ∈ ball j (10 ^ 6 * Δ * ρ j) := by
       rw [mem_ball]
       have h1 : 950000 * Δ * ρ j ≤ 10 ^ 6 * Δ * ρ j := by nlinarith only [hΔ, hρj]
@@ -247,7 +210,7 @@ theorem bcg02_slim_differential_of_split_BCG8 {θ ν Δ : ℝ} (hθ : 0 < θ) (h
       _ ≤ |U y - a * fy| + |a * (fy - cy)| := abs_add_le _ _
       _ < 50 * τ' + vs := by linarith only [hr, h2]
       _ ≤ θ := by linarith only [hτθ, hvs, hθ2, hθ]
-  · -- the differential clause, at the normalized metric
+  ·
     have hxR : x ∈ @ball X (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hρj)).toPseudoMetricSpace j
         (950000 * Δ) := by
       change (ρ j)⁻¹ * dist x j < 950000 * Δ
@@ -323,8 +286,6 @@ theorem bcg02_slim_differential_of_split_BCG8 {θ ν Δ : ℝ} (hθ : 0 < θ) (h
 attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
   connectedSpace_interior_BDRY2
 
-/-- **BCG02 at a slim reference on the LC88 boundary data: value AND differential clause with ONE
-sign** (enriched boundary family `F : LocalPacketsOnB`; see the module docstring). -/
 theorem bcg02_slim_differential_BCG8 {θ ν Δ : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν : 0 < ν)
     (hν1 : ν < 1) (hΔ : 1 ≤ Δ) :
     ∃ σ : ℝ, 0 < σ ∧ σ < 1 ∧ ∃ η : ℝ, 0 < η ∧ η ≤ 1 / 2 ∧
@@ -383,7 +344,6 @@ theorem bcg02_slim_differential_BCG8 {θ ν Δ : ℝ} (hθ : 0 < θ) (hθ1 : θ 
   have hβ3pos : 0 < β 1 ^ 3 := pow_pos hβ1 3
   have hb2 : β 1 ^ 2 ≤ 1 / 16 := by nlinarith only [hβ1, hβ14]
   have hεB4 : εB ≤ 1 / 4 := by linarith only [hεβ, hb2]
-  -- BCG01.b: the reference centre is a band point of the `bb`th collar, `ρ(j) < 2 r_∂`
   have hsmall : ∀ (i : Fin P.cusp.count) (q : CuspHalfSpace), q.2.val 0 ≤ 96 →
       ρ ((P.cusp.collar i).toFun q) < β 1 ^ 3 / 1000 := fun i q hq => by
     have := hcol i q hq
@@ -396,7 +356,6 @@ theorem bcg02_slim_differential_BCG8 {θ ν Δ : ℝ} (hθ : 0 < θ) (hθ1 : θ 
     rw [riemannianEDistOf_self]
     exact ENNReal.ofReal_pos.mpr (by positivity)
   obtain ⟨q₀, -, hq₀j, hz19, hz91, hη19, hη91⟩ := hband j.val hjD
-  -- BCP02 at `p_a = j` with coordinate EXACTLY `U_b`
   have hρη : ρ j ≤ η ^ 3 / 2000 := by
     have h8 : (2 * β 1) ^ 3 ≤ η ^ 3 := pow_le_pow_left₀ (by positivity) hβη 3
     linarith only [hρ2, h8, (by ring : (2 * β 1) ^ 3 = 8 * β 1 ^ 3), pow_pos hη 3]
@@ -416,10 +375,9 @@ theorem bcg02_slim_differential_BCG8 {θ ν Δ : ℝ} (hθ : 0 < θ) (hθ1 : θ 
   have hKL := P.exists_kleinerLott_height_BCG1 hK hε1000 bb q₀ hρj hη
     (by linarith only [hη2]) hwη hεη hρη
     (by linarith only [hz19]) (by linarith only [hz91]) hηj5 hηj95
-  let mT : MetricSpace Torus := (inducedMetricSpace (P.cusp.collar bb).cusp.torusMetric).rescale
+  let mT : MetricSpace Topology.Torus := (inducedMetricSpace (P.cusp.collar bb).cusp.torusMetric).rescale
     ((ρ j)⁻¹ * Real.exp (-(q₀.2.val 0) / 2)) (mul_pos (inv_pos.mpr hρj) (Real.exp_pos _))
   obtain ⟨t₀, f, hf⟩ := hKL
-  -- transport to `(W°, R_a⁻¹ d_ĝ)` on the consumer ball
   have hj5 : ENNReal.ofReal 5 < distanceToBoundary W g j := hU₁ j (F.slim.centres_subset hj).1
   have hη0 : 0 ≤ η⁻¹ := (inv_pos.mpr hη).le
   obtain ⟨-, hdistC⟩ := consumer_domain_completion_BDRY5 W g ĝ heq ρ hρ hη0 hbcp hn j hj5
@@ -472,7 +430,7 @@ theorem bcg02_slim_differential_BCG8 {θ ν Δ : ℝ} (hθ : 0 < θ) (hθ1 : θ 
     rw [hq₀j]
     exact himg
   let φ := @KleinerLottApprox.transportBall_BCG1 (W.pieceInterior ⊤) W.Carrier
-    (WithLp 2 (ℝ × Torus)) ((inducedMetricSpace ĝ).rescale (ρ j)⁻¹ (inv_pos.mpr hρj))
+    (WithLp 2 (ℝ × Topology.Torus)) ((inducedMetricSpace ĝ).rescale (ρ j)⁻¹ (inv_pos.mpr hρj))
     ((inducedMetricSpace g).rescale (ρ j)⁻¹ (inv_pos.mpr hρj)) _ _ _ η f Subtype.val j
     hq₀j.symm hiso himg'
   have hθ2 : θ ^ 2 < 1 := by nlinarith only [hθ, hθ1]
@@ -483,7 +441,6 @@ theorem bcg02_slim_differential_BCG8 {θ ν Δ : ℝ} (hθ : 0 < θ) (hθ1 : θ 
     change (@KleinerLottApprox.toFun W.Carrier _
       ((inducedMetricSpace g).rescale (ρ j)⁻¹ (inv_pos.mpr hρj)) _ _ _ _ f y.val).fst = _
     rw [hf, hq₀j]
-  -- B5: the physical scale bounds `ρ(j)(10⁶Δ + 2)`
   have hρθ : ρ j * (1000000 * Δ + 2) ≤ θ ^ 2 / 10000000 := by
     have h := hB5 bb q₀ (by linarith only [hz91])
     rw [hq₀j] at h
@@ -498,7 +455,6 @@ theorem bcg02_slim_differential_BCG8 {θ ν Δ : ℝ} (hθ : 0 < θ) (hθ1 : θ 
     linarith only [h1, hρθ, hθ2]
   obtain ⟨-, hdistC'⟩ := consumer_domain_completion_BDRY5 W g ĝ heq ρ hρ (C := 1000000 * Δ)
     (by linarith only [hΔ]) hbcp hnC j hj5
-  -- every point of `D_a = B_ĝ(j, 950000Δρ(j))` is a band point of the `bb`th collar
   have hpos : ∀ x : W.pieceInterior ⊤, dist x j < 950000 * Δ * ρ j → ∃ p ∈ cuspDomain,
       (P.cusp.collar bb).toFun p = x.val ∧ 19 < p.2.val 0 ∧ p.2.val 0 < 91 := by
     intro x hx
@@ -514,7 +470,7 @@ theorem bcg02_slim_differential_BCG8 {θ ν Δ : ℝ} (hθ : 0 < θ) (hθ1 : θ 
     positivity
   obtain ⟨a, ha, hval, hdiff⟩ := @habs (W.pieceInterior ⊤) (inducedMetricSpace ĝ) _ _ hcN _ ĝ
     (inducedMetricSpace_hmetric ĝ) (fun x => ρ x) (fun x => hρ x) Λ β σs Kf σc μ b s b' s' ε γc
-    βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂ F hν2 hβ2 hσL h3β hβH hvs hσs0 hσsθ hβθ j hj Torus
+    βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂ F hν2 hβ2 hσL h3β hβH hvs hσs0 hσsθ hβθ j hj Topology.Torus
     mT t₀ η hηη₀ φ (fun y : W.pieceInterior ⊤ => (P.height bb y - P.height bb j) / ρ j) hU
     (δN := 2 * (εB + w₀)) hδN0 (by linarith only [hεθ, hwθ]) hρθ
     (fun x hx u => by
@@ -540,8 +496,6 @@ theorem bcg02_slim_differential_BCG8 {θ ν Δ : ℝ} (hθ : 0 < θ) (hθ1 : θ 
         (by linarith only [hz91, hsmall]))
   exact ⟨a, ha, hval, hdiff⟩
 
-/-- **Consumer: BCG02 (value AND differential, ONE sign) at the slim references of the final boundary
-family** `F : LocalPacketsOnBFR` (through `F.toLocalPacketsOnB`). -/
 theorem bcg02_slim_differential_BFR_BCG8 {θ ν Δ : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν : 0 < ν)
     (hν1 : ν < 1) (hΔ : 1 ≤ Δ) :
     ∃ σ : ℝ, 0 < σ ∧ σ < 1 ∧ ∃ η : ℝ, 0 < η ∧ η ≤ 1 / 2 ∧

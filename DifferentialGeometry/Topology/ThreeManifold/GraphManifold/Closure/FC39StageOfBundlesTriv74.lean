@@ -1,27 +1,17 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageOfBundlesEdge74
 
-/-!
-# Draft 74, G5 step 3a: the trivializations of a circle bundle over the stage restricted to `V`
-
-Lane S-JUNCTIONS2 (suffix `_JN74`). For a `CircleBundle R` and an open set `V` of its base, the
-trivialization of `R` over the neighbourhood `N_b = val⁻¹ (R.neighborhood b)` of `b : ↥V` restricted
-to the stage `StageProj74.ofCircleBundle74 R` restricted to `V` (parent `restrictParent V`, map
-`restrictProj V`): the same construction as `restrictTrivialization_GRIM` (lane FC39-G-RIMBOX), for
-the stage-style restricted parent used by `CircleCutFacts74`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 variable {W : CompactCarrier.{u}}
 
@@ -29,14 +19,12 @@ namespace CircleBundle
 
 variable (R : CircleBundle W) (V : TopologicalSpace.Opens R.Base) (b : V)
 
-/-- The base neighbourhood of `b` over `V`. -/
 def stageNeighborhood_JN74 : TopologicalSpace.Opens V :=
   TopologicalSpace.Opens.comap ⟨Subtype.val, continuous_subtype_val⟩ (R.neighborhood b.val)
 
 theorem mem_stageNeighborhood_JN74 : b ∈ R.stageNeighborhood_JN74 V b :=
   R.mem_neighborhood b.val
 
-/-- The old trivialization domain point of a point of the restricted trivialization domain. -/
 def stageTrivIn_JN74
     (x : TopologicalSpace.Opens.comap ((StageProj74.ofCircleBundle74 R).restrictProj V)
       (R.stageNeighborhood_JN74 V b)) :
@@ -44,7 +32,6 @@ def stageTrivIn_JN74
   ⟨TopologicalSpace.Opens.inclusion ((StageProj74.ofCircleBundle74 R).restrictParent_le V) x.val,
     x.2⟩
 
-/-- The restricted trivialization, forward map. -/
 def stageTrivFun_JN74
     (x : TopologicalSpace.Opens.comap ((StageProj74.ofCircleBundle74 R).restrictProj V)
       (R.stageNeighborhood_JN74 V b)) : R.stageNeighborhood_JN74 V b × Circle :=
@@ -54,7 +41,6 @@ def stageTrivFun_JN74
     ((R.trivialization b.val (R.stageTrivIn_JN74 V b x)).1).2⟩,
     (R.trivialization b.val (R.stageTrivIn_JN74 V b x)).2)
 
-/-- The restricted trivialization, inverse map. -/
 def stageTrivInv_JN74 (y : R.stageNeighborhood_JN74 V b × Circle) :
     TopologicalSpace.Opens.comap ((StageProj74.ofCircleBundle74 R).restrictProj V)
       (R.stageNeighborhood_JN74 V b) :=
@@ -128,7 +114,6 @@ theorem contMDiff_stageTrivInv_JN74 :
     (contMDiff_subtype_val.comp contMDiff_subtype_val).comp hT
   exact h
 
-/-- **The restricted trivialization** over the stage restricted to `V`. -/
 def stageTrivialization_JN74 :
     TopologicalSpace.Opens.comap ((StageProj74.ofCircleBundle74 R).restrictProj V)
       (R.stageNeighborhood_JN74 V b)
@@ -154,7 +139,6 @@ def stageTrivialization_JN74 :
   contMDiff_toFun := R.contMDiff_stageTrivFun_JN74 V b
   contMDiff_invFun := R.contMDiff_stageTrivInv_JN74 V b
 
-/-- The restricted trivialization lies over the restricted projection. -/
 theorem stageProjection_trivialization_JN74
     (x : TopologicalSpace.Opens.comap ((StageProj74.ofCircleBundle74 R).restrictProj V)
       (R.stageNeighborhood_JN74 V b)) :
@@ -167,4 +151,4 @@ theorem stageProjection_trivialization_JN74
 
 end CircleBundle
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

@@ -35,9 +35,9 @@ import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckLie.FirstOrder
 import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckLie.SecondOrderTerm.L2JetBound
 import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Bounds.IteratedCovariantDerivative
 import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.PalatiniDecomposition.TameEstimates
+
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
-
 
 noncomputable section
 
@@ -47,7 +47,7 @@ open scoped ENNReal NNReal BigOperators Manifold ContDiff
 
 namespace DifferentialGeometry.Analysis.Spectral
 
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
 open DifferentialGeometry.Integral.L2
 
@@ -69,13 +69,13 @@ open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
   unitModel_basis_expand_two unitModel_eq_ccTensorBilin_local operatorFieldApplication_zero_left_local ccTensor02Symm
   ccTensor02Symm_sub smoothCcTensorBilinForm_ccTensor02Symm iteratedCovGrad_ccTensor02Symm_eq domDomCongrSection
   riemannianFiberNormSq_iteratedCovGrad_domDomCongrSection)
-open DifferentialGeometry.PDE.DeTurck (deTurckVF)
-open DifferentialGeometry.PDE.DeTurck.RicciLinearization
+open DifferentialGeometry.RicciFlow.DeTurck (deTurckVF)
+open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
   (metricPerturbationPathDomain metricPerturbationPathDomain_isOpen Icc_subset_metricPerturbationPathDomain linearizedRicciAt
   ricciTensor_realized_sub_eq_integral_linearizedRicci linearizedRicciAt_eq_deriv_chartSum_on_Ioo
   realizedRicciChartSum
   hasDerivAt_realizedRicciChartSum metricPerturbationPath)
-open DifferentialGeometry.PDE.DeTurck.DeTurckLinearization
+open DifferentialGeometry.RicciFlow.DeTurck.DeTurckLinearization
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
   (symmAbsorbedCoeff symmAbsorbedCoeff_operatorFieldApplication_eq exists_iteratedCovGrad_unitModel_domDomCongrSection
   symmAbsorbedCoeff_riemannianFiberNormSq_le symmAbsorbedCoeff_jet_le)
@@ -98,13 +98,13 @@ private noncomputable def realizedDeTurckLiePathValue
     (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T') δ')
     (x : M) (v w : TangentSpace I x) (s : ℝ) : ℝ :=
   lieDerivMetricClm (I := I)
-    (DifferentialGeometry.PDE.DeTurck.RicciLinearization.realizedMetricPath
+    (DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization.realizedMetricPath
       (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ'
       (le_max_left 0 (min s 1))
       (max_le zero_le_one (min_le_right s 1)))
     (deTurckVF (I := I)
       (smoothRiemannianMetricToInfty (I := I)
-        (DifferentialGeometry.PDE.DeTurck.RicciLinearization.realizedMetricPath
+        (DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization.realizedMetricPath
           (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ'
           (le_max_left 0 (min s 1))
           (max_le zero_le_one (min_le_right s 1))))
@@ -129,16 +129,16 @@ private theorem realizedDeTurckLiePathValue_one
             (tensorSectionRealizeMetric (I := I) g₀ T hδ_lt hδ))
           (smoothRiemannianMetricToInfty (I := I) g_bg)) x v w := by
   have hmetric :
-      DifferentialGeometry.PDE.DeTurck.RicciLinearization.realizedMetricPath
+      DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization.realizedMetricPath
           (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ'
           (le_max_left 0 (min (1 : ℝ) 1))
           (max_le zero_le_one (min_le_right (1 : ℝ) 1)) =
         tensorSectionRealizeMetric (I := I) g₀ T hδ_lt hδ := by
-    refine DifferentialGeometry.PDE.DeTurck.RicciLinearization.riemannianMetric_eq_of_inner
+    refine DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization.riemannianMetric_eq_of_inner
       _ _ (fun b u z => ?_)
-    rw [DifferentialGeometry.PDE.DeTurck.RicciLinearization.realizedMetricPath_inner,
+    rw [DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization.realizedMetricPath_inner,
       tensorSectionRealizeMetric_inner,
-      DifferentialGeometry.PDE.DeTurck.RicciLinearization.ccTensorBilinSymm_convexPerturbation]
+      DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization.ccTensorBilinSymm_convexPerturbation]
     have : max (0 : ℝ) (min 1 1) = 1 := by norm_num
     rw [this]; ring
   rw [realizedDeTurckLiePathValue, hmetric]
@@ -162,16 +162,16 @@ private theorem realizedDeTurckLiePathValue_zero
             (tensorSectionRealizeMetric (I := I) g₀ T' hδ'_lt hδ'))
           (smoothRiemannianMetricToInfty (I := I) g_bg)) x v w := by
   have hmetric :
-      DifferentialGeometry.PDE.DeTurck.RicciLinearization.realizedMetricPath
+      DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization.realizedMetricPath
           (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ'
           (le_max_left 0 (min (0 : ℝ) 1))
           (max_le zero_le_one (min_le_right (0 : ℝ) 1)) =
         tensorSectionRealizeMetric (I := I) g₀ T' hδ'_lt hδ' := by
-    refine DifferentialGeometry.PDE.DeTurck.RicciLinearization.riemannianMetric_eq_of_inner
+    refine DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization.riemannianMetric_eq_of_inner
       _ _ (fun b u z => ?_)
-    rw [DifferentialGeometry.PDE.DeTurck.RicciLinearization.realizedMetricPath_inner,
+    rw [DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization.realizedMetricPath_inner,
       tensorSectionRealizeMetric_inner,
-      DifferentialGeometry.PDE.DeTurck.RicciLinearization.ccTensorBilinSymm_convexPerturbation]
+      DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization.ccTensorBilinSymm_convexPerturbation]
     have : max (0 : ℝ) (min 0 1) = 0 := by norm_num
     rw [this]; ring
   rw [realizedDeTurckLiePathValue, hmetric]
@@ -197,7 +197,7 @@ noncomputable def realizedDeTurckLieChartSum
     ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv (I := I) x v)) i *
       ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv (I := I) x w)) j *
       DeTurckCoefficients.chartLieDeTurckComp (I := I)
-        (DifferentialGeometry.PDE.DeTurck.RicciLinearization.metricPerturbationPath
+        (DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization.metricPerturbationPath
           (I := I) g₀ T T' hδ hδ' s) g_bg x i j (extChartAt I x x)
 
 omit [BoundarylessManifold I M] in
@@ -214,23 +214,23 @@ private theorem realizedDeTurckLieChartSum_contDiffAt
     (x : M) (v w : TangentSpace I x) {s₀ : ℝ}
     (hs : s₀ ∈ metricPerturbationPathDomain (δ := δ) (δ' := δ')) :
     ContDiffAt ℝ ∞ (realizedDeTurckLieChartSum (I := I) g₀ g_bg T T' hδ hδ' x v w) s₀ := by
-  have hG := DifferentialGeometry.PDE.DeTurck.RicciLinearization.metricPerturbationPath_chartGramFamilyJointSmoothOn
+  have hG := DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization.metricPerturbationPath_chartGramFamilyJointSmoothOn
     (I := I) g₀ T T' hδ hδ' x
   have hy : (extChartAt I x x) ∈ interior (extChartAt I x).target :=
     extChartAt_target_subset_interior_of_boundaryless (I := I) x (mem_extChartAt_target x)
   unfold realizedDeTurckLieChartSum
   refine ContDiffAt.sum (fun i _ => ContDiffAt.sum (fun j _ => ?_))
   refine contDiffAt_const.mul ?_
-  have hjoint := DifferentialGeometry.PDE.DeTurck.DeTurckLinearization.chartLieDeTurckComp_joint_contDiffAt
-    (I := I) (DifferentialGeometry.PDE.DeTurck.RicciLinearization.metricPerturbationPath
+  have hjoint := DifferentialGeometry.RicciFlow.DeTurck.DeTurckLinearization.chartLieDeTurckComp_joint_contDiffAt
+    (I := I) (DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization.metricPerturbationPath
       (I := I) g₀ T T' hδ hδ') x hG g_bg i j hs hy
   have hcomp : (fun s : ℝ =>
         DeTurckCoefficients.chartLieDeTurckComp (I := I)
-          (DifferentialGeometry.PDE.DeTurck.RicciLinearization.metricPerturbationPath
+          (DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization.metricPerturbationPath
             (I := I) g₀ T T' hδ hδ' s) g_bg x i j (extChartAt I x x)) =
       (fun p : ℝ × E =>
         DeTurckCoefficients.chartLieDeTurckComp (I := I)
-          (DifferentialGeometry.PDE.DeTurck.RicciLinearization.metricPerturbationPath
+          (DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization.metricPerturbationPath
             (I := I) g₀ T T' hδ hδ' p.1) g_bg x i j p.2) ∘
         (fun s : ℝ => (s, extChartAt I x x)) := by funext s; rfl
   rw [hcomp]
@@ -256,26 +256,26 @@ private theorem realizedDeTurckLiePathValue_eq_chartSum_on_Icc
   have hxgood : x ∈ DifferentialGeometry.Geometry.Connection.chartLeviCivitaGoodSet (I := I) x :=
     DifferentialGeometry.Geometry.Connection.self_mem_chartLeviCivitaGoodSet (I := I) (α := x)
   have hmetric :
-      DifferentialGeometry.PDE.DeTurck.RicciLinearization.realizedMetricPath
+      DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization.realizedMetricPath
           (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ'
           (le_max_left 0 (min s 1))
           (max_le zero_le_one (min_le_right s 1)) =
-        DifferentialGeometry.PDE.DeTurck.RicciLinearization.metricPerturbationPath
+        DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization.metricPerturbationPath
           (I := I) g₀ T T' hδ hδ' s := by
-    refine DifferentialGeometry.PDE.DeTurck.RicciLinearization.riemannianMetric_eq_of_inner
+    refine DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization.riemannianMetric_eq_of_inner
       _ _ (fun b u z => ?_)
-    rw [DifferentialGeometry.PDE.DeTurck.RicciLinearization.realizedMetricPath_inner,
-      DifferentialGeometry.PDE.DeTurck.RicciLinearization.metricPerturbationPath_inner_of_mem
+    rw [DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization.realizedMetricPath_inner,
+      DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization.metricPerturbationPath_inner_of_mem
         (I := I) g₀ T T' hδ hδ' hmem, hclamp]
   rw [realizedDeTurckLiePathValue, hmetric, lieDerivMetricClm_apply,
     realizedDeTurckLieChartSum]
-  rw [DifferentialGeometry.PDE.DeTurck.lieDerivMetric_apply]
+  rw [DifferentialGeometry.RicciFlow.DeTurck.lieDerivMetric_apply]
   refine Finset.sum_congr rfl (fun i _ => Finset.sum_congr rfl (fun j _ => ?_))
   simp only [smoothRiemannianMetricToInfty]
-  rw [DifferentialGeometry.PDE.DeTurck.lieDerivMetricMatrix_def_chart,
+  rw [DifferentialGeometry.RicciFlow.DeTurck.lieDerivMetricMatrix_def_chart,
     DeTurckCoefficients.chartLieDerivMetricMatrix_deTurckVF_eq_chartLieDeTurckComp
       (I := I)
-      (DifferentialGeometry.PDE.DeTurck.RicciLinearization.metricPerturbationPath
+      (DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization.metricPerturbationPath
         (I := I) g₀ T T' hδ hδ' s) g_bg x i j hxgood]
   simp only [DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis_repr]
 
@@ -485,7 +485,7 @@ theorem hasDerivAt_realizedDeTurckLieChartSum
               (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg x i j (extChartAt I x x)) s₀) s₀ := by
   have hmem : s₀ ∈ metricPerturbationPathDomain (δ := δ) (δ' := δ') :=
     Icc_subset_metricPerturbationPathDomain hδ_lt hδ'_lt ⟨hs₀.1.le, hs₀.2.le⟩
-  have hG := DifferentialGeometry.PDE.DeTurck.RicciLinearization.metricPerturbationPath_chartGramFamilyJointSmoothOn
+  have hG := DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization.metricPerturbationPath_chartGramFamilyJointSmoothOn
     (I := I) g₀ T T' hδ hδ' x
   have hy : (extChartAt I x x) ∈ interior (extChartAt I x).target :=
     extChartAt_target_subset_interior_of_boundaryless (I := I) x (mem_extChartAt_target x)
@@ -502,7 +502,7 @@ theorem hasDerivAt_realizedDeTurckLieChartSum
   have hcontdiff : ContDiffAt ℝ ∞
       (fun s : ℝ => DeTurckCoefficients.chartLieDeTurckComp (I := I)
         (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg x i j (extChartAt I x x)) s₀ := by
-    have hjoint := DifferentialGeometry.PDE.DeTurck.DeTurckLinearization.chartLieDeTurckComp_joint_contDiffAt
+    have hjoint := DifferentialGeometry.RicciFlow.DeTurck.DeTurckLinearization.chartLieDeTurckComp_joint_contDiffAt
       (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ') x hG g_bg i j hmem hy
     have hcomp : (fun s : ℝ =>
           DeTurckCoefficients.chartLieDeTurckComp (I := I)

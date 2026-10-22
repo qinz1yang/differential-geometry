@@ -39,7 +39,7 @@ open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.DivergenceTheorem
 open DifferentialGeometry.Analysis.Laplacian
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Analysis.Sobolev.TensorHilbert
 open DifferentialGeometry.TensorRSNabla
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
@@ -556,11 +556,11 @@ theorem covGrad_inverseMetricDifferenceSlotCoefficient_endoCov_apply
     (Y : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M) (v : TangentSpace I x) :
     ((endoCovariantDerivative (I := I) (M := M) g₀)
         (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁) x v) (Y x) =
-      - PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (metricComparisonEndomorphism (I := I) g₀ g₁ x (Y x)) v
+      - RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (metricComparisonEndomorphism (I := I) g₀ g₁ x (Y x)) v
       + inverseMetricSharpFib (I := I) g₁ x
           (dualToCotangent (I := I)
             (-(cotangentToCLM (I := I) (g0FlatCLM (I := I) g₀ x (Y x))).comp
-                ((PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x).flip v)).toLinearMap) :=
+                ((RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x).flip v)).toLinearMap) :=
   endoCov_gInvDiffRaisedField_apply (I := I) (M := M) g₀ g₁ Y x v
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
@@ -620,7 +620,7 @@ def connectionDifferenceGInvCompositePairing (g₀ g₁ : SmoothRiemannianMetric
     (om : Tensor0SSpace 1 I x) : Tensor0SSpace 2 I x :=
   (show ContinuousMultilinearMap ℝ (fun _ : Fin 2 => TangentSpace I x) ℝ from
     { toFun := fun YZ => om (fun _ : Fin 1 =>
-        PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
+        RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
           (metricComparisonEndomorphism (I := I) g₀ g₁ x (YZ 0)) (YZ 1))
       map_update_add' := by
         have hne10 : (1 : Fin 2) ≠ 0 := by decide
@@ -646,11 +646,11 @@ def connectionDifferenceGInvCompositePairing (g₀ g₁ : SmoothRiemannianMetric
         have hRaised : Continuous (metricComparisonEndomorphism (I := I) g₀ g₁ x) :=
           (metricComparisonEndomorphism (I := I) g₀ g₁ x).continuous
         have hbil : Continuous (fun YZ : Fin 2 → TangentSpace I x =>
-            PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
+            RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
               (metricComparisonEndomorphism (I := I) g₀ g₁ x (YZ 0)) (YZ 1)) := by
           have hc : Continuous (fun p : TangentSpace I x × TangentSpace I x =>
-              PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x p.1 p.2) :=
-            (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x).continuous₂
+              RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x p.1 p.2) :=
+            (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x).continuous₂
           have hcomp : Continuous (fun YZ : Fin 2 → TangentSpace I x =>
               (metricComparisonEndomorphism (I := I) g₀ g₁ x (YZ 0), YZ 1)) :=
             (hRaised.comp (continuous_apply 0)).prodMk (continuous_apply 1)
@@ -665,7 +665,7 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [Boundary
     (om : Tensor0SSpace 1 I x) (YZ : Fin 2 → TangentSpace I x) :
     (connectionDifferenceGInvCompositePairing (I := I) g₀ g₁ x om) YZ =
       om (fun _ : Fin 1 =>
-        PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
+        RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
           (metricComparisonEndomorphism (I := I) g₀ g₁ x (YZ 0)) (YZ 1)) := rfl
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
@@ -746,17 +746,17 @@ theorem connectionDifferenceGInvCompositeFib_contMDiff (g₀ g₁ : SmoothRieman
     obtain ⟨Y, hY⟩ := hframe.exists_contMDiffSection_eqOn_nhd e₁.open_baseSet he₁
     have hconn : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
         (fun x : M => TotalSpace.mk' E (E := fun z : M => TangentSpace I z) x
-          (((PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x)
+          (((RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x)
             (metricComparisonEndomorphism (I := I) g₀ g₁ x (Y (σ 0) x))) (Y (σ 1) x))) :=
-      PDE.DeTurck.connectionDifference_contMDiff (I := I) g₁ g₀
+      RicciFlow.DeTurck.connectionDifference_contMDiff (I := I) g₁ g₀
         (metricComparisonEndomorphism_section_contMDiff (I := I) g₀ g₁ (Y (σ 0))) (Y (σ 1)).contMDiff
     have hscalar : ContMDiffAt I 𝓘(ℝ, ℝ) ∞
         (fun x : M => Tensor0SSpace.toModel (om x)
-          (fun _ : Fin 1 => ((PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x)
+          (fun _ : Fin 1 => ((RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x)
             (metricComparisonEndomorphism (I := I) g₀ g₁ x (Y (σ 0) x))) (Y (σ 1) x))) x₀ :=
       TensorMultilinear.contMDiffAt_section_apply (n := 1) (x₀ := x₀)
         (fun x : M => om x) (om.contMDiff x₀)
-        (fun _ : Fin 1 => fun x : M => ((PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x)
+        (fun _ : Fin 1 => fun x : M => ((RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x)
           (metricComparisonEndomorphism (I := I) g₀ g₁ x (Y (σ 0) x))) (Y (σ 1) x))
         (fun _ => (hconn x₀))
     refine hscalar.congr_of_eventuallyEq ?_
@@ -798,7 +798,7 @@ lemma connectionDifferenceGInvComposite_pairing_apply (g₀ g₁ : SmoothRiemann
     ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 2 I x from
         (connectionDifferenceGInvComposite (I := I) g₀ g₁).toSection x) om) YZ =
       om (fun _ : Fin 1 =>
-        PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
+        RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
           (metricComparisonEndomorphism (I := I) g₀ g₁ x (YZ 0)) (YZ 1)) := by
   rw [connectionDifferenceGInvComposite_toSection, connectionDifferenceGInvCompositeFib_apply, gInvCompPairing_apply]
 
@@ -818,7 +818,7 @@ theorem covGrad_inverseMetricDifferenceSlotCoefficient_eq_operatorFieldCompositi
           inverseMetricSharpFib (I := I) g₁ x
             (dualToCotangent (I := I)
               (-(cotangentToCLM (I := I) (g0FlatCLM (I := I) g₀ x (Y x))).comp
-                  ((PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x).flip v)).toLinearMap)) := by
+                  ((RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x).flip v)).toLinearMap)) := by
   rw [covGrad_inverseMetricDifferenceSlotCoefficient_endoCov_apply (I := I) g₀ g₁ Y x v]
   rw [tensor0SOne_apply_add_comp (I := I) x om,
     tensor0SOne_apply_neg_comp (I := I) x om]
@@ -838,11 +838,11 @@ theorem endoCov_gInvDiffRaisedField_fibrewise
     (v0 w : TangentSpace I x) :
     ((endoCovariantDerivative (I := I) (M := M) g₀)
         (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁) x v0) w =
-      - PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (metricComparisonEndomorphism (I := I) g₀ g₁ x w) v0
+      - RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (metricComparisonEndomorphism (I := I) g₀ g₁ x w) v0
       + inverseMetricSharpFib (I := I) g₁ x
           (dualToCotangent (I := I)
             (-(cotangentToCLM (I := I) (g0FlatCLM (I := I) g₀ x w)).comp
-                ((PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x).flip v0)).toLinearMap) := by
+                ((RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x).flip v0)).toLinearMap) := by
   classical
   obtain ⟨Y, hYx⟩ := ContMDiffSection.exists_eq_at (I := I) (n := (⊤ : ℕ∞))
     (F := E) (V := (TangentSpace I : M → Type _)) x w

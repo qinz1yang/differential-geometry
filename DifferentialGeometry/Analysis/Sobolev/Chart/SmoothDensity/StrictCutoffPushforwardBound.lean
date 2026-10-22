@@ -4,7 +4,6 @@ import DifferentialGeometry.Analysis.Sobolev.Tools.StrictStrongSupport
 import DifferentialGeometry.Analysis.Integration.Measure.Chart.MeasureComparison
 import DifferentialGeometry.Analysis.Integration.Measure.Chart.Localization
 
-
 noncomputable section
 
 open MeasureTheory Set Filter Topology Bundle Manifold Function

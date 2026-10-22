@@ -2,44 +2,27 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.KcoreAssembly_
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.StrongNeckV2_O31
 import DifferentialGeometry.Geometry.Comparison.RadialHessianLowerBound
 
-/-!
-# CH12-O38, group 1: hKL v2 and the seven KL70.2 sub-binders (`[FROZEN v2] CH12-O31 G2`)
-
-* hKL v2 = the `hNoEscPos` binder of `hNoEsc_of_pos_O29` verbatim (no re-centred-witness
-  premise: the hKL producer takes hStrong v2 as its own binder and gets the buffered centre
-  from `exists_buffered_rcw_O31` with NK := v2 neck clause).  `hKL_v1_of_v2_O38` feeds the
-  delivered v1 consumers (`hNoEscPos_O31`, `hcore_O31`, S78's `hKL70`).
-* `hNoEscPos_of_ABC_O38`: hKL v2 from the seven sub-binders of `[FROZEN] CH12-O31` KL70.2
-  sub-statements (A1 A2 B1 B2 B3 C1 C2), pure composition.  Every sub-binder carries the full
-  premise list Σ of hKL; normalized balls are written unscaled (`B'_n(p, r) = B(p, r/√R(y n))`),
-  `r_* = ρ − (√2)⁻¹/4`; limits are pointed smooth 3-manifolds `(LM, gL, x₀)` (instances as explicit
-  binders) with explicit approximating maps `φ k : LM → (s (f k)).stage.Carrier`.
-* `hcore_of_ABC_O38`: the K-core binder `hcore` of `hKcan_v2_of_branchesA_O23` from hStrong v2
-  and the seven sub-binders.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Topology
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian Set Filter Topology
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Perelman
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff ENNReal NNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {δ : ℝ → ℝ}
 
-/-- **hKL v2 from the seven KL70.2 sub-binders** (pure composition). -/
-theorem hNoEscPos_of_ABC_O38 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
+theorem hNoEscPos_of_ABC_O38 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (capPt : ℝ → ∀ s : RegularSlice F.observation, s.stage.Carrier → Prop)
     (hA1 : ∀ A : ℝ, 0 < A → ∀ (s : ℕ → RegularSlice F.observation)
       (y z : ∀ n, (s n).stage.Carrier) (ρ : ℝ),
@@ -362,4 +345,4 @@ theorem hNoEscPos_of_ABC_O38 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
           (hC1 A hA s y ρ h1 h2 h3 h5 h6 h9 h11 LM i1 i2 i3 i4 i5 gL x₀ f hf φ hL γ hγ
             CM j1 j2 j3 gC c₀ ψ hC0 hCpos hψ0)
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

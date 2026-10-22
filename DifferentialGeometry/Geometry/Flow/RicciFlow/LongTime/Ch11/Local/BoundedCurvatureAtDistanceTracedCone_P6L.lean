@@ -1,22 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurvatureAtDistanceTracedCone
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BoundedCurvatureAtDistanceCone3_P6L
 
-/-!
-# L6-B：`BoundedCurvatureAtDistanceTracedCone:89 / 182 / 380 / 493` 的局部化（`_P6L`，接口 #14）
-
-原 `ST/BoundedCurvatureAtDistanceTracedCone.lean` 四层。改动（同 Cone5_P6L 的 Cone:603/686/880）：
-* TC:89：`hW` 限于 `U m`，加中心成员 `hyU : ∀ᶠ m in atTop, (y m).val ∈ U m`（原 l.153/165 求值点）。
-* TC:182/380/493：`U` 放 `hderiv` 前；`hderiv` footprint 形（trace 名 `B`）、`hfinal`/`hW` 限于 `U i`、
-  `htested` 中心 `HEq` 于 `U i`。xW 中心成员前提（rev1a C2.3）与 `htrace` 同形：TC:182
-  `hxWU : ∀ m n, m ≤ n → B_{Q(f n)·L}(F.map n (xW m), 1) ⊆ U (f n)`；TC:380 eventually 形（与
-  `htrace` 合并后同一 `ψ` 重标号）；TC:493 在结论内 `htrace` 后加 eventually 形。TC:182 内由
-  `Q(f(k m)) ≤ Q₂ m` 给 Cone:365_P6L 的 `hU`（中心 `y m`、半径 1）与 TC:89_P6L 的 `hyU`。
-* 接口 #14（TP:97 约定）：`…_of_trace_chains_of_radius_P6L` 收 `Rad`、`hU`（`hqQ` 后）、
-  `hradial : ∀ z : Pl.M, d(base, z) < rho`、`rho + 2 ≤ Rad`；xW 前提由桥
-  `RetainedCoreHistory.eventually_unit_ball_subset_of_radius_P6L` 供给。
-私有 TC:33/50/60 复制为 `_P6L`；其余证明体照抄；结论逐字。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -26,9 +10,9 @@ open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 universe u
 
@@ -102,7 +86,6 @@ private theorem isCompact_closedBall_of_lt_dist_puncture_P6L {W : Type*} [Metric
   exact ((UniformSpace.Completion.isUniformInducing_coe W).isInducing.isCompact_preimage_iff
     hKr).mpr hKc
 
-/-- 尺度单调：`a ≤ b` ⇒ `B_{b·g}(p, r) ⊆ B_{a·g}(p, r)`（`edistOf_scale`）。 -/
 private theorem riemannianBallOf_scaleMetric_subset_of_le_P6L {N : Type*} [TopologicalSpace N]
     [ChartedSpace ThreeSpace N] [IsManifold ThreeModel ∞ N]
     (g : SmoothRiemannianMetric ThreeModel N) {a b : ℝ} (ha : 0 < a) (hb : 0 < b) (hab : a ≤ b)
@@ -115,8 +98,6 @@ private theorem riemannianBallOf_scaleMetric_subset_of_le_P6L {N : Type*} [Topol
   refine lt_of_le_of_lt ?_ hz'
   gcongr
 
-/-- **`_P6L`**：原 `RetainedCoreHistory.final_slab_scalar_buffer_of_spatialCanonicalWitness_of_traces`
-（TC:89）。改动：`hW` 限于 `U m`；加 `hyU`。结论逐字。 -/
 theorem RetainedCoreHistory.final_slab_scalar_buffer_of_spatialCanonicalWitness_of_traces_P6L
     (H : ℕ → RetainedCoreHistory.{u}) (time : ℕ → ℝ)
     (A : ∀ m, ((H m).stage (Fin.last (H m).eventCount)).ClosedSlab
@@ -212,8 +193,6 @@ theorem RetainedCoreHistory.final_slab_scalar_buffer_of_spatialCanonicalWitness_
         div_le_div_of_nonneg_right hθθ₀ (zero_le_one.trans (hQ₂ m))
       linarith
 
-/-- **`_P6L`**：原 `RetainedCoreHistory.exists_local_backward_limit_at_final_slab_end_of_trace_chains`
-（TC:182）。改动见文件头（`U`、footprint `hderiv`、`hxWU`）。结论逐字。 -/
 theorem RetainedCoreHistory.exists_local_backward_limit_at_final_slab_end_of_trace_chains_P6L
     (H : ℕ → RetainedCoreHistory.{u}) (time : ℕ → ℝ)
     (A : ∀ i, ((H i).stage (Fin.last (H i).eventCount)).ClosedSlab
@@ -438,9 +417,6 @@ theorem RetainedCoreHistory.exists_local_backward_limit_at_final_slab_end_of_tra
     hratio.comp hj.tendsto_atTop, P₂, V, hp, hpath, tau, htau, g, hgb, hsol, hnonneg, hbase₂, C,
     hcenter, r, hr, hcpt, hcap, hdist⟩
 
-/-- **`_P6L`**：原
-`RetainedCoreHistory.exists_local_backward_limit_at_final_slab_end_of_eventual_traces`（TC:380）。
-改动见文件头（`U`、footprint `hderiv`、eventually 形 `hxWU`）。结论逐字。 -/
 theorem RetainedCoreHistory.exists_local_backward_limit_at_final_slab_end_of_eventual_traces_P6L
     (H : ℕ → RetainedCoreHistory.{u}) (time : ℕ → ℝ)
     (A : ∀ i, ((H i).stage (Fin.last (H i).eventCount)).ClosedSlab
@@ -569,9 +545,6 @@ theorem RetainedCoreHistory.exists_local_backward_limit_at_final_slab_end_of_eve
     hQWlim hcompactW hθ₂ (fun m n hmn => (hN m (ψ n) (hNψ m n hmn)).1)
     (fun m n hmn => (hN m (ψ n) (hNψ m n hmn)).2)
 
-/-- **`_P6L`（接口 #14 核心形）**：原
-`RetainedCoreHistory.final_slab_punctured_cone_end_exclusion_of_trace_chains`（TC:493）。改动见文件头
-（`U`、footprint `hderiv`；结论内 `htrace` 后 eventually 形 xW unit-ball 前提）。结论逐字。 -/
 theorem RetainedCoreHistory.final_slab_punctured_cone_end_exclusion_of_trace_chains_P6L
     (H : ℕ → RetainedCoreHistory.{u}) (time : ℕ → ℝ)
     (A : ∀ i, ((H i).stage (Fin.last (H i).eventCount)).ClosedSlab
@@ -844,9 +817,6 @@ theorem RetainedCoreHistory.final_slab_punctured_cone_end_exclusion_of_trace_cha
     rw [hdistH, hdistP] at h
     exact h
 
-/-- **桥（rev1a C2.1/C2.3，供 TP:97_P6L）**：`hU` 于 `Rad`、极限点 `z` 距基点 `< rho`、
-`rho + 2 ≤ Rad` ⇒ eventually `B_{Q(f n)·L}(F.map n z, 1) ⊆ U (f n)`（度量收敛
-`eventually_riemannianEDistOf_map_lt_of_metric_convergence` + 三角不等式）。 -/
 theorem RetainedCoreHistory.eventually_unit_ball_subset_of_radius_P6L
     (H : ℕ → RetainedCoreHistory.{u}) (time : ℕ → ℝ)
     (A : ∀ i, ((H i).stage (Fin.last (H i).eventCount)).ClosedSlab
@@ -899,10 +869,6 @@ theorem RetainedCoreHistory.eventually_unit_ball_subset_of_radius_P6L
   rw [hx0] at hn
   exact hU (f n) w (key _ _ _ _ hn hw)
 
-/-- **`_P6L`（TP:97 约定的 `Rad` 形，供 TP:97_P6L）**：TC:493_P6L 加 `Rad`、
-`hU : ∀ i, ∀ y ∈ B_{Q i·L i}(x i, Rad), y.val ∈ U i`（`hqQ` 后）、极限半径
-`hradial : ∀ z : Pl.M, d(base, z) < rho`（TL:47_P6L 的输出形）与 `hRad : rho + 2 ≤ Rad`；
-xW unit-ball 前提由桥 `RetainedCoreHistory.eventually_unit_ball_subset_of_radius_P6L` 供给。 -/
 theorem RetainedCoreHistory.final_slab_punctured_cone_end_exclusion_of_trace_chains_of_radius_P6L
     (H : ℕ → RetainedCoreHistory.{u}) (time : ℕ → ℝ)
     (A : ∀ i, ((H i).stage (Fin.last (H i).eventCount)).ClosedSlab
@@ -1004,67 +970,10 @@ theorem RetainedCoreHistory.final_slab_punctured_cone_end_exclusion_of_trace_cha
     (fun m => RetainedCoreHistory.eventually_unit_ball_subset_of_radius_P6L H time A U x hQ Rad
       hU Pl F M hcanonical hRad _ (hradial _))
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open Set
 
-/-- consumer：原 TC:89 由 `_P6L` 版（`U m = univ`）推出。 -/
-example :
-    type_of%
-      @RetainedCoreHistory.final_slab_scalar_buffer_of_spatialCanonicalWitness_of_traces.{0} := by
-  intro H time A Ctime q y Q₂ hQ₂ hQ₂y eps C1 C2 hC2 hW hqy θ₀ hθ₀ htr
-  exact RetainedCoreHistory.final_slab_scalar_buffer_of_spatialCanonicalWitness_of_traces_P6L
-    H time A Ctime q y Q₂ hQ₂ hQ₂y hC2 (fun _ => univ) (fun m z _ => hW m z) hqy
-    (Eventually.of_forall fun _ => mem_univ _) hθ₀ htr
-
-/-- consumer：原 TC:182 由 `_P6L` 版（`U i = univ`）推出。 -/
-example :
-    type_of%
-      @RetainedCoreHistory.exists_local_backward_limit_at_final_slab_end_of_trace_chains.{0} := by
-  intro H time A hinit hs Ctime q hq hderiv hfinal x hQ hqQ Phi hPhi hpinch hpinchFinal κ σ₀ σ hκ
-    hσ₀ hσQ htested eps C1 C2 hW f hf Pl F M hcanonical W xW R₀ hR₀ hQW hQWlim hcompactW θ₂ hθ₂
-    htrace
-  exact RetainedCoreHistory.exists_local_backward_limit_at_final_slab_end_of_trace_chains_P6L
-    H time A hinit hs Ctime q hq (fun _ => univ) (fun i j _ _ _ _ _ t ht h => hderiv i j _ t ht h)
-    (fun i y _ => hfinal i y) x hQ hqQ hPhi hpinch hpinchFinal σ hκ hσ₀ hσQ
-    (by
-      intro i t ht hts B' tm _ _ y _
-      exact htested i t ht hts y)
-    (fun i y _ => hW i y) hf Pl F M hcanonical W xW hR₀ hQW hQWlim hcompactW hθ₂ htrace
-    (fun _ _ _ _ _ => mem_univ _)
-
-/-- consumer：原 TC:380 由 `_P6L` 版（`U i = univ`）推出。 -/
-example :
-    type_of%
-      @RetainedCoreHistory.exists_local_backward_limit_at_final_slab_end_of_eventual_traces.{0}
-    := by
-  intro H time A hinit hs Ctime q hq hderiv hfinal x hQ hqQ Phi hPhi hpinch hpinchFinal κ σ₀ σ hκ
-    hσ₀ hσQ htested eps C1 C2 hW f hf Pl F M hcanonical W xW R₀ hR₀ hQW hQWlim hcompactW θ₂ hθ₂
-    htrace
-  exact RetainedCoreHistory.exists_local_backward_limit_at_final_slab_end_of_eventual_traces_P6L
-    H time A hinit hs Ctime q hq (fun _ => univ) (fun i j _ _ _ _ _ t ht h => hderiv i j _ t ht h)
-    (fun i y _ => hfinal i y) x hQ hqQ hPhi hpinch hpinchFinal σ hκ hσ₀ hσQ
-    (by
-      intro i t ht hts B' tm _ _ y _
-      exact htested i t ht hts y)
-    (fun i y _ => hW i y) hf Pl F M hcanonical W xW hR₀ hQW hQWlim hcompactW hθ₂ htrace
-    (fun _ => Eventually.of_forall fun _ _ _ => mem_univ _)
-
-/-- consumer：原 TC:493 由 `_P6L` 版（`U i = univ`）推出。 -/
-example :
-    type_of% @RetainedCoreHistory.final_slab_punctured_cone_end_exclusion_of_trace_chains.{0} := by
-  intro H time A hinit hs Ctime q hq hderiv hfinal x hQ hqQ Phi hPhi hpinch hpinchFinal κ σ₀ σ hκ
-    hσ₀ hσQ htested eps C1 C2 hW f hf Pl F M hcanonical W hWc instPath instPseudo instMetric qW
-    delta hdelta hK hcover hcone xW hx hQW θ₂ hθ₂ htrace
-  exact RetainedCoreHistory.final_slab_punctured_cone_end_exclusion_of_trace_chains_P6L
-    H time A hinit hs Ctime q hq (fun _ => univ) (fun i j _ _ _ _ _ t ht h => hderiv i j _ t ht h)
-    (fun i y _ => hfinal i y) x hQ hqQ hPhi hpinch hpinchFinal σ hκ hσ₀ hσQ
-    (by
-      intro i t ht hts B' tm _ _ y _
-      exact htested i t ht hts y)
-    (fun i y _ => hW i y) hf Pl F M hcanonical W hWc qW delta hdelta hK hcover hcone xW hx hQW
-    θ₂ hθ₂ htrace (fun _ => Eventually.of_forall fun _ _ _ => mem_univ _)
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

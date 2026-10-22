@@ -7,7 +7,7 @@ import Mathlib.Tactic.Linarith
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Filter
 open scoped Topology
@@ -129,4 +129,4 @@ theorem inner_sum_second_deriv_pos_of_eventually_kernel
   exact Finset.sum_pos' (fun k _ => hnonneg (deriv (v k) x))
     ⟨j, Finset.mem_univ j, hj⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

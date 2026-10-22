@@ -9,7 +9,7 @@ noncomputable section
 open Bundle Filter Set
 open scoped ContDiff Manifold Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -67,9 +67,9 @@ theorem exists_isSolutionOn_extension_past_right_endpoint [CompactSpace M] {a b 
     metricCLMSection_jointContMDiffOn_ite_of_ricciFlow S.base.metric gR hab hbd hjoint hR
       hpdeL hpdeR hmatch⟩
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
@@ -229,4 +229,4 @@ theorem exists_closed_end_lRegularized_extension [CompactSpace M] {a b : ℝ} (h
   · exact lRegularizedCurve_eq_of_closed_metric_eq hS (hT.trans hbd) hT
       (fun t ht => hmetric t (ht.2.trans hT.le)) x Z
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

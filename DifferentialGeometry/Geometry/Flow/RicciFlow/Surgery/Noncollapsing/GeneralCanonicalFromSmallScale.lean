@@ -5,11 +5,12 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.InitialRegu
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.CanonicalNeighborhood.UniformEstimates
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Pinching.ThroughSurgery
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.CanonicalNeighborhood.Continuation
+
 set_option autoImplicit false
 noncomputable section
 open scoped Manifold
-namespace GC.GeneralFlow
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 theorem general_noncollapsing_of_small_scale
@@ -28,4 +29,4 @@ theorem general_strong_canonical_of_small_scale
     (pinchingThroughSurgery P g) (general_noncollapsing_of_small_scale P g hsmall)
     (canonical_neighborhood_continuation P g) (spatial_canonical_continuation P g)
 
-end GC.GeneralFlow
+end DifferentialGeometry.RicciFlow.Surgery

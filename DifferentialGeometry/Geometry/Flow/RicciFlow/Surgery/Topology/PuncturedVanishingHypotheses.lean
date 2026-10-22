@@ -8,7 +8,7 @@ noncomputable section
 open CategoryTheory CategoryTheory.Limits AlgebraicTopology ContinuousMap Set
 open scoped Simplicial Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.Topology
 
@@ -153,12 +153,12 @@ theorem closedThreeManifoldFundamentalClassStandingHypotheses_of_noncompactPoinc
       (hpd M x₀) hv,
     htransport⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open Lean in
 run_cmd do
   let allowed : List Name := [``propext, ``Classical.choice, ``Quot.sound]
-  let ns := `DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+  let ns := `DifferentialGeometry.RicciFlow.Surgery.Topology
   let names := ["not_puncturedThreeManifoldTopHomologyVanishing_threeSpace",
     "not_closedThreeManifoldPuncturedVanishing_threeSpace",
     "not_closedThreeManifoldFundamentalClassFrontier",

@@ -1,21 +1,17 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.MixedBoundary
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryCoordinates
 
-/-!
-Genuine local model coordinates for spherical half collars, signed collars and all source points.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Topology Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 private abbrev SphereCapE2 := EuclideanSpace ℝ (Fin 2)
 private abbrev SphereCapE3 := EuclideanSpace ℝ (Fin 3)
@@ -77,4 +73,4 @@ theorem exists_sphereCapCarrierCoordinates (C : CompactCarrier.{u}) (x : C.Carri
       x ∈ d.source :=
   exists_sphereCapModelCoordinates C.kind x
 
-end GC.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

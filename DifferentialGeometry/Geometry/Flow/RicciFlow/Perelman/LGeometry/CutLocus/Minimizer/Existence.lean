@@ -5,7 +5,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle Set
 open scoped ContDiff Manifold Topology
@@ -94,4 +94,4 @@ theorem exists_lMinimizingVector_ray
       (by simpa only [b] using hreg)
   exact ⟨W, hW, hend⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

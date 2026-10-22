@@ -1,33 +1,15 @@
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainExports74
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GFinalClosed
 
-/-!
-# D74-4 heads on the closed source: rows from the geometric exports
-
-Lane S-LANDING (`_LND74`), G2 (heads). Draft 74 §1.5: with the abstract assembler `J1`
-(`rows_of_smooth_stage_geometry74`, lane S-JUNCTIONS) as the EXPLICIT theorem argument `hJ1`:
-
-* **`closed_rows_of_geometric_exports_at74_of_assembler hJ1 S B G`**: rows `Rw : FC39RowsV2 W
-  (BoundaryTori.empty W)` with `ClosedRowsLinkAt74 S B G.choice Rw`, the link kept at the SAME cut
-  choice `G.choice`;
-* **`closed_rows_of_chain_outputs74_of_assembler hJ1 S B G`**: the `∃ D` version `ClosedRowsLink`.
-
-The proof assembles `A, D, H` from the exits (`ClosedStageGeometry74.A / cut / geometry`), applies
-`hJ1`, and derives the five tables of `ClosedRowsLinkAt74` from `StageRowsLink74` through the
-identification of the stages with the chain (`RowsLinkOfStage74`). The theorem argument `hJ1` is
-EXACTLY the type of `rows_of_smooth_stage_geometry74` at `E = BoundaryTori.empty W`; once that
-theorem is delivered the heads are obtained by `hJ1 := rows_of_smooth_stage_geometry74`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry GC.Endpoint GC.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Analysis
-open GC.GraphManifold GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -38,8 +20,6 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-/-- **D74-4 head, assembler as an explicit argument**: from the exits `G` of the SAME `(S, B)`,
-rows linked to the actual objects of the chain at the SAME cut choice `G.choice`. -/
 theorem closed_rows_of_geometric_exports_at74_of_assembler {K : ℕ}
     {T : ClosedThresholdsV4 (earlyDataSharedV4 K)}
     {R : ClosedRegisterV4 (earlyDataSharedV4 K) T} {W : CompactCarrier.{u}}
@@ -85,8 +65,6 @@ theorem closed_rows_of_geometric_exports_at74_of_assembler {K : ℕ}
     circleLink_of_stage_LND74 L.circle G.stages.circle_ident G.stages.cut_circleOpen
       G.stages.cut_C₁ hM3, hreg⟩⟩
 
-/-- **D74-4 head, the `∃ D` version** (`closed_rows_of_chain_outputs74` with the assembler as an
-explicit argument): rows linked to the actual objects of the chain at SOME legal cut choice. -/
 theorem closed_rows_of_chain_outputs74_of_assembler {K : ℕ}
     {T : ClosedThresholdsV4 (earlyDataSharedV4 K)}
     {R : ClosedRegisterV4 (earlyDataSharedV4 K) T} {W : CompactCarrier.{u}}
@@ -100,8 +78,6 @@ theorem closed_rows_of_chain_outputs74_of_assembler {K : ℕ}
   obtain ⟨Rw, L⟩ := closed_rows_of_geometric_exports_at74_of_assembler hJ1 S B G
   exact ⟨Rw, L.link⟩
 
-/-- **Consumer: the exits feed GROUP G.** The rows of the closed head go to
-`exists_strongCertificate_of_rows_GFIN`: a strong certificate on `W` with the empty port family. -/
 theorem closed_strongCertificate_of_exports74_of_assembler {K : ℕ}
     {T : ClosedThresholdsV4 (earlyDataSharedV4 K)}
     {R : ClosedRegisterV4 (earlyDataSharedV4 K) T} {W : CompactCarrier.{u}}

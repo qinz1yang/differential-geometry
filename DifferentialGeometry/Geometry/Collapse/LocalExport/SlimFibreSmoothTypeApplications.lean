@@ -1,35 +1,13 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimFibreSmoothType
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14ZeroTypesInhabitant
 
-/-!
-# The smooth fibre type of the original slim pieces of the final family (physical form)
-
-Lane C14-FIBRE-PRE (class-(b) derived lemma, dispositions-task53; GAF07 B:6049). Binding of
-`SlimFibreSmoothType.lean` (abstract `SlimChart` / `SlimPacket`) to the slim centres of the final
-closed family `LocalChartPacketsC14Z` (through its projection `slim : SlimFamily`), in PHYSICAL
-units (`B(j, 10⁶Δρ(j))`; the packet lives at the normalized scale `(ρ(j)⁻¹ d, ρ(j)⁻² g)`, whose
-topology is the same).
-
-* `SlimCentre.fibre_smooth_type_FPRE`: at a slim centre `j` there is ONE compact connected smooth
-  surface `F` (the zero fibre of the original coordinate with its regular-fibre structure),
-  homeomorphic to `S²` or `T²`, such that for EVERY `|a| < 905·10³Δ` the WHOLE level set
-  `{x ∈ B(j, 10⁶Δρ(j)) | η_j x = a}` is the image of a smooth embedding `F → X` (smooth, topological
-  embedding, injective differential). The homeomorphism field `zeroLevel_type` enters only the
-  topological type of `F`; NO diffeomorphism `F ≃ₘ S²/T²` is claimed (obstruction in
-  `SlimFibreSmoothType.lean`).
-* `LocalChartPacketsC14Z.slim_fibre_smooth_type_FPRE`: the same at every slim centre of the final
-  family.
-* consumer `slim_fibre_smooth_type_pempty_FPRE`: on the structural inhabitant over `PEmpty`
-  (`nonempty_localChartPacketsC14Z_pempty_FAMZ`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -41,7 +19,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-- The model of the slim fibres (`dim X - 1`). -/
 local notation "𝓘S" => 𝓘(ℝ, Fin (Module.finrank ℝ E3 - Module.finrank ℝ ℝ) → ℝ)
 
 section Family
@@ -55,11 +32,6 @@ namespace SlimCentre
 
 variable {β₁ Δ σs : ℝ} {K : ℕ} {j : X}
 
-/-- **The smooth fibre type of an original slim piece, physical form.** At a slim centre `j`
-(`0 < Δ`) there is ONE compact connected smooth surface `F` (the zero fibre of the original
-coordinate with its regular-fibre structure), homeomorphic to `S²` or to `T²`, such that for every
-`|a| < 905·10³Δ` the WHOLE level set `{x ∈ B(j, 10⁶Δρ(j)) | η_j x = a}` is the image of a smooth
-embedding `ι : F → X` (smooth, topological embedding, injective differential). -/
 theorem fibre_smooth_type_FPRE (c : SlimCentre X g hmetric ρ hρ β₁ Δ σs K j) (hΔ : 0 < Δ) :
     ∃ (F : Type) (_ : TopologicalSpace F) (_ : ChartedSpace (Fin (Module.finrank ℝ E3 -
         Module.finrank ℝ ℝ) → ℝ) F),
@@ -108,8 +80,6 @@ variable {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3}
 
-/-- **The smooth fibre type of every original slim piece of the final family** (physical form of
-`SlimCentre.fibre_smooth_type_FPRE` at every slim centre of `LocalChartPacketsC14Z`). -/
 theorem LocalChartPacketsC14Z.slim_fibre_smooth_type_FPRE
     (P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM) (hΔ : 0 < Δ) {j : X} (hj : j ∈ P.slim.centres) :
@@ -127,17 +97,13 @@ end Family
 
 section Consumer
 
-/-- The metric on `PEmpty` (the same term as the instance of `metricPEmpty_FAM`). -/
 local instance metricSpacePEmpty_FPRE : MetricSpace PEmpty.{1} :=
   (MetricSpace.induced (PEmpty.elim : PEmpty.{1} → ℝ) (fun x => x.elim)
     inferInstance).replaceTopology (by ext s; simp only [Set.eq_empty_of_isEmpty s, isOpen_empty])
 
-/-- The empty three-manifold (the same term as the instance of `metricPEmpty_FAM`). -/
 local instance chartedSpacePEmpty_FPRE : ChartedSpace E3 PEmpty.{1} :=
   ChartedSpace.empty E3 PEmpty.{1}
 
-/-- **Consumer on the structural inhabitant over `PEmpty`**: the final family over the empty
-three-manifold carries the smooth fibre type at every slim centre (vacuously: no slim centre). -/
 theorem slim_fibre_smooth_type_pempty_FPRE (Λ : ℝ) (β : ℕ → ℝ) (Δ σs : ℝ) (K : ℕ)
     (σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ) (hΔ : 0 < Δ) :
     ∃ P : LocalChartPacketsC14Z PEmpty.{1} metricPEmpty_FAM (fun a => a.elim) (fun a => a.elim)

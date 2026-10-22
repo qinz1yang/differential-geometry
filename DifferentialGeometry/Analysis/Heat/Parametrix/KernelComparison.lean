@@ -148,7 +148,6 @@ private theorem cutoffHeatParametrix_sub_heatKernel_bound
     (by simpa only [sub_zero] using hinit)
   simpa only [sub_zero, Real.norm_eq_abs] using h
 
-
 theorem exists_cutoffHeatParametrix_sub_heatKernel_bound_of_finrank_eq_two
     {g : SmoothRiemannianMetric I M} {hEnorm : IsMetricNorm g} {p : M}
     (hn : Module.finrank ℝ E = 2) (B : ExponentialInverseBranch g hEnorm p) {χ : M → ℝ}

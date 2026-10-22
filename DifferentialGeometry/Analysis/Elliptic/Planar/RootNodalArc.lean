@@ -12,8 +12,6 @@ open scoped Topology ContDiff NNReal
 
 namespace DifferentialGeometry.Analysis
 
-/-- A continuous real height agrees with its unit rotation somewhere on each
-positive complex circle. No finite order or orbit argument is required. -/
 theorem exists_eq_unit_rotation_on_sphere
     (H : ℂ → ℝ) {ζ : ℂ} (hζ : ‖ζ‖ = 1) {r : ℝ} (hr : 0 < r)
     (hH : ContinuousOn H (Metric.sphere (0 : ℂ) r)) :
@@ -107,12 +105,6 @@ private theorem inverse_coordinate_derivative_injective_at_zero
       ((fderiv ℝ (e : ℂ → ℂ) 0).comp (fderiv ℝ (e.symm : ℂ → ℂ) 0)) v at hh
   simpa only [hder, ContinuousLinearMap.id_apply] using hh
 
-/-- Pull one actual C¹ nodal arc back through the same isothermal coordinate
-and parametrize it by its original radius. The original height difference,
-coordinate, arc index and inverse-radius map remain explicit. Smoothness is
-asserted only at positive radius; the final closed root disk lies in the supplied
-neighborhood. The nodal-family inputs are precisely the output of the analytic
-inverse-gauge nodal theorem at zero. -/
 theorem exists_original_radius_arc_of_deck_nodal_family
     (H : ℂ → ℝ) {ζ : ℂ} (hζ : ‖ζ‖ = 1)
     (e : OpenPartialHomeomorph ℂ ℂ) (he0 : (0 : ℂ) ∈ e.source) (hezero : e 0 = 0)

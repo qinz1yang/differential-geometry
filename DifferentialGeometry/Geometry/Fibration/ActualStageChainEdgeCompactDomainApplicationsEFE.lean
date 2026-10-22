@@ -1,31 +1,13 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeCompactDomainEFE
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainZeroExclusionM1Applications
 
-/-!
-# Consumer of FDC02 / EDP05 (G7): the final closed family, eventual form
-
-Lane S-EDP-FDC3, group G7. `eventually_fdc02_edgeCompactDomain_C14Z_EFE`: on the final closed
-family `LocalChartPacketsC14Z`, with the tail of `eventually_fdc02_M1_C14Z_EFC` (LC20, FDC02's
-limit argument) and a chain `C : Gaf02ChainEJA …`, for EVERY `K₃, D₃` with ZSP04's properties
-(`D₃ = K₃ ∩ C₃`, (SK), `∂K₃ ∩ F₃ = ∅`, regularity and the formula for `∂D₃` — exactly the outputs of
-`zsp04_D3_ZSP35`) the compact edge base `C₂`, the saturation `M₂ ∩ X₂ = f₂⁻¹(C₂) ∩ X₂` and the
-smooth local defining functions of `C₂ = {φ ≥ 0}` (EDP05's descent at every face) hold over the
-abstract base `B₂ ⊆ W₂` (smooth stage bases `A`). `hcpt` of `edgeCompactDomain_EFE` is discharged
-here: ZSP04's slim exclusion (`slim_far_of_relint_EFC`) feeds the FDC02 tail, whose compactness of
-the witnessed piece becomes `M₂ ∩ X₂` by D74-11's set equality (`edgePiece_eq_EFE`).
-
-The numeric premises of EDP04's whole disks (`hc … hβc1`, the register layer) are explicit. When the
-edge family is empty (`B₂ = ∅`, as on the dihedral fixture) every set of the conclusion is empty
-and the statement is vacuously true.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -44,7 +26,6 @@ attribute [local instance] LocalChartPackets.instMetricN LocalChartPackets.instC
 open DifferentialGeometry.Topology.Handle in
 attribute [local instance] closedCellChartedSpaceSucc closedCellIsManifold
 
-/-- **FDC02 / EDP05 on the final closed family** (see the module docstring). -/
 theorem eventually_fdc02_edgeCompactDomain_C14Z_EFE {Δ β₂ Λ₀ : ℝ} (hΔ : 100 ≤ Δ)
     (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1 / 1000000) (hΛ₀ : 0 < Λ₀) :
     ∃ Lc η₀ : ℝ, 0 < Lc ∧ 0 < η₀ ∧ ∃ w₀ : ℝ, 0 < w₀ ∧

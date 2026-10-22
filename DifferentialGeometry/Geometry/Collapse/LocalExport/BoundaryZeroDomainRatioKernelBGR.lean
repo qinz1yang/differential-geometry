@@ -1,21 +1,13 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEZeroRatio
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroDomainIsotopyBGR
 
-/-!
-# ZSP02 on the boundary family (lane B-BCG-ROWS): ZSP02 global linearized definer H_k and its factorization on the thin annulus
-
-GENERATED from `DifferentialGeometry/Geometry/Fibration/ActualStageChainEZeroRatio.lean` by `build-logs/scratch/B-BCG-ROWSb/gen_zsp02.py` (engine B-PORT-A's
-`portlib2.py`). Closed family → boundary family (`LocalPacketsOnB`, `ZeroModelFamilyOn`, complete
-σ-compact carrier); every ported declaration `x` ↦ `x_BGR`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Analysis
 
@@ -43,8 +35,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   [∀ a, MetricSpace (C a)] {o : ∀ a, C a} {δ εr e T V : ℝ}
   {Lmax τ γ vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
 
-/-- ZSP02's global linearized defining function `H_k = ψ(η_k) + χ(η_k)(ℓ_k ∘ f + .4 − η_k)` (the
-function of (ZH) at `τ = 1`). -/
 def zspDefiner_ZSP35_BGR (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (k : Z.finite_centres.toFinset)
     (f : X → BlockSpace (fun _ : CGPTag_BAUGP L Z => ℝ²)) : X → ℝ :=
@@ -53,8 +43,6 @@ def zspDefiner_ZSP35_BGR (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K 
       (zspQCLM_ZSP35_BGR L Z k (f z) + 2 / 5 -
         (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z)
 
-/-- **The factorization on the thin annulus**: where `.39 < η_k < .41` and `v_k ≠ 0`,
-`H_k − .4 = (v_k/R_k)(u_k/v_k − .4)`. -/
 theorem zspDefiner_sub_eq_ZSP35_BGR
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (k : Z.finite_centres.toFinset)
@@ -88,6 +76,5 @@ section Final
 variable {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3}
 
 end Final
-
 
 end DifferentialGeometry.Geometry.Collapse

@@ -2,63 +2,30 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0C
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyCycleHalfSpace
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyDiskSmale
 
-/-!
-# FC39 producer, packet P0 (gate 1), §6: the three regression tests (general form)
-
-Task-47 draft §6 (disposition D9): for each counterexample of review 46 §3.1, the OLD dry link holds
-on the data and the conclusion of the old stub fails, and the NEW contract rejects the data. The
-dry links are transcribed VERBATIM from `build-logs/scratch/FC39-DRY/FC39Dry.lean:575–606`, on the
-row parts they actually read (`DryEdgeLink`, `DrySeamLink`, `DryCircleLink`). The tests are proved
-for ALL data of the relevant shape (the S³ instances of the draft are corollaries once the S³
-inhabitants exist):
-
-* **A (duplicate handle).** `EdgeLayer.duplicate H h₀` registers the handle `h₀` twice. From ANY
-  new registration `EdgeComponentsLink P M H`: the dry `EdgeLink` holds for the duplicated layer
-  (`EdgeComponentsLink.dryEdgeLink`, `DryEdgeLink.duplicate`); the old S4 conclusion fails (no
-  `CoverLayer`: the two handle images have a common interior point) and the old S9 conclusion fails
-  (no `HandleEndLayer`: the two end disks coincide); the new contract has no registration of the
-  duplicated layer (`isEmpty_componentsLink_duplicate`: three handles cannot have pairwise disjoint
-  end disks over two components — derived from `endDisks_disjoint_of_components`).
-* **B (pseudo-seam).** A sphere seam whose side is a vertex with EMPTY model boundary (a closed
-  zero piece): the dry `SeamLink` holds when edge piece, region, ports and torus seams are empty;
-  no `FaceLayer` exists (`sphereSeam_face` + `face_exhausted`); no `SeamFacesLink` exists (the side
-  face would be an actual model boundary component of an empty boundary), and without slim pieces
-  every `SeamFacesLink` has no sphere seam at all.
-* **C (swapped corner axes).** `swapAxesRegion` and `RimChartLayer.swap` exchange the two
-  axes of every corner chart, the first / second labels and the two rim coordinates. The dry
-  `CircleLink` survives, `RimChartLayer.swap` is a rim chart layer, the old S11b formula
-  (`vertex ⇔ y ≤ 0`) fails at `(x, y) = (-1/2, 1/2)`, and the new contract rejects the swapped data
-  (`X = λx` would force `λ = 0`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 local instance diskChartsRegression_FC39P0 : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
 
 variable {W : CompactCarrier.{u}}
 
-/-! ## A — duplicate handle -/
-
-/-- The dry `EdgeLink` (FC39Dry.lean:588), on the edge bundle it reads. -/
 def DryEdgeLink (P : EdgeBundle W) (H : EdgeLayer W) : Prop :=
   (⋃ h, range (H.handle h).map) ∪ (⋃ e, range (H.edgeCircle e).piece.map) = P.edgePiece ∧
     (∀ h b, ∃ c ∈ frontier P.cbase, (H.handle h).endDisk b = P.disk c) ∧
     ∀ h (t : Icc (0 : ℝ) 1), ∃ c ∈ P.cbase,
       (fun x : ClosedCell 2 => (H.handle h).map (x, t)) '' diskRim = P.rim c
 
-/-- The layer with the handle `h₀` registered twice (the new index `0` is a copy of `h₀`). -/
 def EdgeLayer.duplicate (H : EdgeLayer W) (h₀ : Fin H.handleCount) : EdgeLayer W where
   handleCount := H.handleCount + 1
   handle := Fin.cons (H.handle h₀) H.handle
@@ -79,7 +46,6 @@ theorem EdgeLayer.duplicate_handle_cases (H : EdgeLayer W) (h₀ : Fin H.handleC
   · exact ⟨h₀, rfl⟩
   · exact ⟨j, rfl⟩
 
-/-- The old link holds for every NEW registration. -/
 theorem EdgeComponentsLink.dryEdgeLink {P : EdgeBundle W} {M : EdgeComponentModels P}
     {H : EdgeLayer W} (L : EdgeComponentsLink P M H) : DryEdgeLink P H := by
   refine ⟨L.iUnion_ranges_eq_edgePiece, fun h b =>
@@ -89,7 +55,6 @@ theorem EdgeComponentsLink.dryEdgeLink {P : EdgeBundle W} {M : EdgeComponentMode
   rw [← M.intervalBase_range]
   exact mem_range_self t
 
-/-- The old link survives the duplication. -/
 theorem DryEdgeLink.duplicate {P : EdgeBundle W} {H : EdgeLayer W} (hL : DryEdgeLink P H)
     (h₀ : Fin H.handleCount) : DryEdgeLink P (H.duplicate h₀) := by
   obtain ⟨hu, he, hr⟩ := hL
@@ -112,11 +77,9 @@ theorem DryEdgeLink.duplicate {P : EdgeBundle W} {H : EdgeLayer W} (hL : DryEdge
     rw [hj]
     exact hr j t
 
-/-- The centre of the closed disk. -/
 def diskCentre : ClosedCell 2 :=
   ⟨0, by simp⟩
 
-/-- The model-interior point `(0, 1/2)` of a product handle. -/
 theorem handleCentre_isInteriorPoint :
     ((𝓡∂ 2).prod (𝓡∂ 1)).IsInteriorPoint
       (diskCentre, (⟨1 / 2, by norm_num, by norm_num⟩ : Icc (0 : ℝ) 1)) := by
@@ -129,7 +92,6 @@ theorem handleCentre_isInteriorPoint :
   · have := congrArg Subtype.val h
     norm_num [iccEnd] at this
 
-/-- **Old S4 fails**: no cover layer for a duplicated handle. -/
 theorem not_coverLayer_duplicate (H : EdgeLayer W) (h₀ : Fin H.handleCount) (V : VertexLayer W)
     (circ : CircleRegion W) : ¬ CoverLayer W V (H.duplicate h₀) circ := by
   intro hC
@@ -139,7 +101,6 @@ theorem not_coverLayer_duplicate (H : EdgeLayer W) (h₀ : Fin H.handleCount) (V
   have hx := (H.handle h₀).map_mem_interior_range handleCentre_isInteriorPoint
   exact Set.disjoint_left.1 hd hx hx
 
-/-- **Old S9 fails**: no handle-end layer for a duplicated handle. -/
 theorem isEmpty_handleEndLayer_duplicate (H : EdgeLayer W) (h₀ : Fin H.handleCount) {n : ℕ}
     {E : BoundaryTori W n} (V : VertexLayer W) {circ : CircleRegion W} {S : SeamLayer W V circ}
     {O : PortLayer W E V} (F : FaceLayer W E V S O) :
@@ -154,8 +115,6 @@ theorem isEmpty_handleEndLayer_duplicate (H : EdgeLayer W) (h₀ : Fin H.handleC
     ⟨diskCentre, rfl⟩
   exact Set.disjoint_left.1 hd hx hx
 
-/-- **The new contract rejects the duplicated layer** (for every edge bundle and component export).
--/
 theorem isEmpty_componentsLink_duplicate (P : EdgeBundle W) (M : EdgeComponentModels P)
     (H : EdgeLayer W) (h₀ : Fin H.handleCount) :
     IsEmpty (EdgeComponentsLink P M (H.duplicate h₀)) := by
@@ -169,8 +128,6 @@ theorem isEmpty_componentsLink_duplicate (P : EdgeBundle W) (M : EdgeComponentMo
     ⟨diskCentre, rfl⟩
   exact Set.disjoint_left.1 hd hx hx
 
-/-- **Regression test A.** From any new registration of `H` and any handle `h₀`: the dry link holds
-for the duplicated layer, the old S4 and S9 conclusions fail, the new contract rejects it. -/
 theorem regressionA {P : EdgeBundle W} {M : EdgeComponentModels P} {H : EdgeLayer W}
     (L : EdgeComponentsLink P M H) (h₀ : Fin H.handleCount) :
     DryEdgeLink P (H.duplicate h₀) ∧
@@ -183,9 +140,6 @@ theorem regressionA {P : EdgeBundle W} {M : EdgeComponentModels P} {H : EdgeLaye
     fun V _ _ _ F => isEmpty_handleEndLayer_duplicate H h₀ V F,
     isEmpty_componentsLink_duplicate P M H h₀⟩
 
-/-! ## B — pseudo-seam inside a vertex with empty model boundary -/
-
-/-- The dry `SeamLink` (FC39Dry.lean:598), on the sets it reads. -/
 def DrySeamLink {n : ℕ} (P : EdgeBundle W) (R : CircleBundle W) (E : BoundaryTori W n)
     {V : VertexLayer W} {circ : CircleRegion W} (S : SeamLayer W V circ) : Prop :=
   (∀ c b, (S.torusSide c b).isSome) ∧
@@ -194,8 +148,6 @@ def DrySeamLink {n : ℕ} (P : EdgeBundle W) (R : CircleBundle W) (E : BoundaryT
     (∀ i c, Disjoint (E.collar i).target (S.torusSeam c).collar.target) ∧
     (∀ i c, Disjoint (E.collar i).target (S.sphereSeam c).collar.target)
 
-/-- The dry `SeamLink` holds when there is no edge piece, no circle region, no port and no torus
-seam. -/
 theorem drySeamLink_of_empty (P : EdgeBundle W) (R : CircleBundle W) (E : BoundaryTori W 0)
     {V : VertexLayer W} {circ : CircleRegion W} (S : SeamLayer W V circ)
     (hP : P.edgePiece = ∅) (hR : R.region = ∅) (hT : S.torusSeamCount = 0) :
@@ -206,12 +158,9 @@ theorem drySeamLink_of_empty (P : EdgeBundle W) (R : CircleBundle W) (E : Bounda
   rw [hP, hR, union_empty]
   exact disjoint_empty _
 
-/-- A point of the standard sphere. -/
 def closureSpherePoint : ClosureSphere.{u} :=
   ⟨⟨EuclideanSpace.single 0 1, by simp⟩⟩
 
-/-- **Old S8 fails**: a sphere seam with a side on a vertex with empty model boundary has no face
-layer. -/
 theorem isEmpty_faceLayer_of_side_boundary_empty {n : ℕ} {E : BoundaryTori W n}
     {V : VertexLayer W} {circ : CircleRegion W} (S : SeamLayer W V circ) (O : PortLayer W E V)
     (c : Fin S.sphereSeamCount) (b : Bool)
@@ -231,7 +180,6 @@ theorem isEmpty_faceLayer_of_side_boundary_empty {n : ℕ} {E : BoundaryTori W n
   rw [hfo, Vertex.boundaryImage, hk, image_empty] at hy
   exact hy
 
-/-- **The new contract rejects it**: a seam side must be an actual model boundary component. -/
 theorem isEmpty_seamFacesLink_of_side_boundary_empty {n : ℕ} {E : BoundaryTori W n}
     (Rw : FC39RowsV2 W E) {V : VertexLayer W} (VL : VertexModelLink Rw V) (O : PortLayer W E V)
     {circ : CircleRegion W} (S : SeamLayer W V circ) (F : FaceLayer W E V S O)
@@ -243,7 +191,6 @@ theorem isEmpty_seamFacesLink_of_side_boundary_empty {n : ℕ} {E : BoundaryTori
   rw [hk] at hx
   exact hx
 
-/-- Without slim pieces there is no actual shared face, hence no sphere seam in any joint link. -/
 theorem SeamFacesLink.sphereSeamCount_eq_zero {n : ℕ} {E : BoundaryTori W n}
     {Rw : FC39RowsV2 W E} {V : VertexLayer W} {VL : VertexModelLink Rw V} {O : PortLayer W E V}
     {circ : CircleRegion W} {S : SeamLayer W V circ} {F : FaceLayer W E V S O}
@@ -253,9 +200,6 @@ theorem SeamFacesLink.sphereSeamCount_eq_zero {n : ℕ} {E : BoundaryTori W n}
   have hσ := (L.sphereEquiv ⟨0, Nat.pos_of_ne_zero hne⟩).1.1.1.1.2
   omega
 
-/-- **Regression test B.** A sphere seam with a side on a vertex with empty model boundary, with
-empty edge piece, circle region, ports and torus seams: the dry link holds, the old S8 conclusion
-fails, the new contract rejects it. -/
 theorem regressionB (P : EdgeBundle W) (R : CircleBundle W) (E : BoundaryTori W 0)
     {V : VertexLayer W} {circ : CircleRegion W} (S : SeamLayer W V circ) (O : PortLayer W E V)
     (hP : P.edgePiece = ∅) (hR : R.region = ∅) (hT : S.torusSeamCount = 0)
@@ -268,14 +212,10 @@ theorem regressionB (P : EdgeBundle W) (R : CircleBundle W) (E : BoundaryTori W 
   ⟨drySeamLink_of_empty P R E S hP hR hT, isEmpty_faceLayer_of_side_boundary_empty S O c b hk,
     fun Rw VL F N => isEmpty_seamFacesLink_of_side_boundary_empty Rw VL O S F N c b hk⟩
 
-/-- A closed zero vertex has empty model boundary (the vertex of the draft's test B). -/
 theorem closedZero_boundary_eq_empty (C : ClosedZeroPiece W) :
     (𝓡∂ 3).boundary (Vertex.closedZero C).piece.Piece = ∅ :=
   C.boundary_empty
 
-/-! ## C — swapped corner axes -/
-
-/-- The dry `CircleLink` (FC39Dry.lean:575), on the bundles it reads. -/
 def DryCircleLink (P : EdgeBundle W) (R : CircleBundle W) (circ : CircleRegion W) : Prop :=
   circ.region = R.region ∧
     ∃ ι : circ.Base → R.Base, Topology.IsOpenEmbedding ι ∧
@@ -284,7 +224,6 @@ def DryCircleLink (P : EdgeBundle W) (R : CircleBundle W) (circ : CircleRegion W
       (∀ k, ∃ c ∈ frontier P.cbase, P.rim c = R.fibre (ι (circ.cornerChart k (0, 0)))) ∧
       (∀ c ∈ frontier P.cbase, ∃ k, P.rim c = R.fibre (ι (circ.cornerChart k (0, 0))))
 
-/-- The coordinate swap of `ℝ × ℝ`. -/
 def swapPartialDiffeomorph :
     PartialDiffeomorph 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, ℝ × ℝ) (ℝ × ℝ) (ℝ × ℝ) ∞ where
   toPartialEquiv := (Equiv.prodComm ℝ ℝ).toPartialEquiv
@@ -293,7 +232,6 @@ def swapPartialDiffeomorph :
   contMDiffOn_toFun := (contDiff_snd.prodMk contDiff_fst).contMDiff.contMDiffOn
   contMDiffOn_invFun := (contDiff_snd.prodMk contDiff_fst).contMDiff.contMDiffOn
 
-/-- The swap of the two rim coordinates of `Circle × (ℝ × ℝ)`. -/
 def rimSwapPartialDiffeomorph :
     PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ × ℝ)) ((𝓡 1).prod 𝓘(ℝ, ℝ × ℝ))
       (Circle × (ℝ × ℝ)) (Circle × (ℝ × ℝ)) ∞ where
@@ -327,8 +265,6 @@ theorem swapPartialDiffeomorph_source :
     swapPartialDiffeomorph.source = univ :=
   rfl
 
-/-- **The swapped circle region**: every corner chart precomposed with the swap, first and second
-labels exchanged; all other data unchanged. -/
 def swapAxesRegion (circ : CircleRegion W) : CircleRegion W :=
   { circ with
     cornerChart := fun k => swapPartialDiffeomorph.trans (circ.cornerChart k)
@@ -368,8 +304,6 @@ def swapAxesRegion (circ : CircleRegion W) : CircleRegion W :=
       simp only [h]
       exact circ.rounding_agree }
 
-/-- **The swapped rim charts**: every rim chart precomposed with the swap of the two rim
-coordinates. -/
 def RimChartLayer.swap {H : EdgeLayer W} {circ : CircleRegion W} (K : RimChartLayer W H circ) :
     RimChartLayer W H (swapAxesRegion circ) where
   handleCorner := K.handleCorner
@@ -402,13 +336,10 @@ def RimChartLayer.swap {H : EdgeLayer W} {circ : CircleRegion W} (K : RimChartLa
     change Disjoint ((K.rimChart h b).target ∩ _) ((K.rimChart h' b').target ∩ _)
     exact (K.rim_disjoint h b h' b' hne).mono inter_subset_left inter_subset_left
 
-/-- The dry `CircleLink` survives the swap (it only reads the corner centres). -/
 theorem DryCircleLink.swapAxes {P : EdgeBundle W} {R : CircleBundle W} {circ : CircleRegion W}
     (h : DryCircleLink P R circ) : DryCircleLink P R (swapAxesRegion circ) :=
   h
 
-/-- **The old S11b formula fails** for the swapped charts: if the original rim chart reads the
-vertex side as `y ≤ 0`, the swapped one does not (the point `(x, y) = (-1/2, 1/2)`). -/
 theorem not_rimVertex_swap {H : EdgeLayer W} {circ : CircleRegion W} (K : RimChartLayer W H circ)
     (h : Fin H.handleCount) (b : Bool) (V₀ : Set W.Carrier) (θ : Circle)
     (hv : ∀ {p}, p ∈ (K.rimChart h b).source → (K.rimChart h b p ∈ V₀ ↔ p.2.2 ≤ 0)) :
@@ -423,8 +354,6 @@ theorem not_rimVertex_swap {H : EdgeLayer W} {circ : CircleRegion W} (K : RimCha
   have h2 := (hv' hp').1 h1
   norm_num at h2
 
-/-- **The new contract rejects the swapped data**: with an original labelled compatibility, the
-swapped one would give `X = λ y = λ x` on the rim box, hence `λ = 0`. -/
 theorem isEmpty_labelled_swap {n : ℕ} {E : BoundaryTori W n} {Pr : FC39Prepared W E}
     {H : EdgeLayer W} {circ : CircleRegion W} {K : RimChartLayer W H circ}
     (L : LabelledCornerCompatibility Pr H circ K) (h : Fin H.handleCount) :
@@ -445,10 +374,6 @@ theorem isEmpty_labelled_swap {n : ℕ} {E : BoundaryTori W n} {Pr : FC39Prepare
   simp only [mul_one, mul_zero] at h2
   exact hscale.ne' h2
 
-/-- **Regression test C.** For any circle region with a rim chart layer carrying a labelled
-compatibility and the vertex formula at one rim: the dry link survives the swap, the swapped rim
-charts form a rim chart layer, the old S11b formula fails for them, and the new contract rejects
-them. -/
 theorem regressionC {n : ℕ} {E : BoundaryTori W n} {Pr : FC39Prepared W E} {H : EdgeLayer W}
     {circ : CircleRegion W} (K : RimChartLayer W H circ)
     (L : LabelledCornerCompatibility Pr H circ K) (h : Fin H.handleCount) (b : Bool)
@@ -461,4 +386,4 @@ theorem regressionC {n : ℕ} {E : BoundaryTori W n} {Pr : FC39Prepared W E} {H 
       IsEmpty (LabelledCornerCompatibility Pr H (swapAxesRegion circ) K.swap) :=
   ⟨DryCircleLink.swapAxes, ⟨K.swap⟩, not_rimVertex_swap K h b V₀ θ hv, isEmpty_labelled_swap L h⟩
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

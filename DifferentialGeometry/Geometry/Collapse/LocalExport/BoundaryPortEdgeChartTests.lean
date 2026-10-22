@@ -1,24 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeRawAlignment
 import DifferentialGeometry.Geometry.Fibration.ActualEdgeChartTests
 
-/-!
-# EGP04's chart tests on the boundary family (lane B-PORT-EDGE, G1)
-
-GENERATED from `Geometry/Fibration/ActualEdgeChartTests.lean` (section `Actual`) by
-`build-logs/scratch/B-PORT-EDGE/gen_charttests.py` (tables of `portedge.py`); do not edit by hand,
-re-run the script.
-
-The physical forms of the edge charts' value and test clauses (LFR19 / LC84) on a regional edge
-family `F : EdgeFamilyOn … U₁ U₂` over a complete σ-compact carrier (`EdgeFamilyOn.value_KC2_BAUGP`,
-`EdgeFamilyOn.test_at_scale_KC2_BAUGP`), the slim centre's test at a reference scale
-(`SlimCentreOn.test_at_scale_KC2_BAUGP`) and the Hopf–Rinow minimizing direction / segment point of
-the reference metric (`exists_minimizing_direction_KC2_BAUGP`, `geodesic_point_dist_KC2_BAUGP`,
-`actual_geodesic_swap_KC2_BAUGP`). Substitution table as in `BoundaryPortEdgeComparisonList.lean`;
-the edge coordinate unfolds to BCG-1's `coord_BCG1` (the chart coordinate); the rescaled metric
-has the carrier's topology, so σ-compactness is the carrier's. Reused unchanged (generic):
-`intrinsicGeodesic_radialScaled_swap_KC2` and the sections `Saturation`, `Lift` of the closed file.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -26,7 +8,7 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Analysis
 
@@ -51,7 +33,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p}
 
-/-- **Change of reference scale on an actual compact manifold** (the chart blocks of LC87). -/
 theorem actual_geodesic_swap_KC2_BAUGP (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
     (hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)) {R₁ R₂ : ℝ}
     (h₁ : 0 < R₁) (h₂ : 0 < R₂) (p : X) (v : TangentSpace 𝓘(ℝ, E3) p) (t : ℝ) :
@@ -91,8 +72,6 @@ theorem actual_geodesic_swap_KC2_BAUGP (g : SmoothRiemannianMetric 𝓘(ℝ, E3)
 
 variable {β : ℕ → ℝ} {Δ σc μ b s b' s' ε γc βc : ℝ} {U₁ U₂ : Set X}
 
-/-- **LFR19's value error of the actual edge chart** (physical form): on `B(j, 100Δρ(j))`,
-`|η_j − u_j| < μΔ`. -/
 theorem EdgeFamilyOn.value_KC2_BAUGP (F : EdgeFamilyOn X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc U₁ U₂)
     {j : X} (hj : j ∈ F.centres) {x : X} (hx : x ∈ ball j (100 * Δ * ρ j)) :
     |F.coord_BAUGA j x - egpRaw_BAUGP F j x| < μ * Δ := by
@@ -119,10 +98,6 @@ theorem EdgeFamilyOn.value_KC2_BAUGP (F : EdgeFamilyOn X g hmetric ρ hρ β Δ 
     exact hd
   exact C.value x hmem
 
-/-- **The original edge test at a reference scale `R`.** For `x ∈ B(j, 100Δρ(j))`,
-`y ∈ B(j, 1000Δρ(j))` with `d(x, y) > 100Δρ(j)`, and a unit vector `v` of `R⁻² g` whose geodesic
-of `R⁻² g` reaches `y` at time `R⁻¹ d(x, y)`:
-`|(ρ(j)/R) dη_j(v) − (ρ(j)/R)(u_j(y) − u_j(x))/(R⁻¹ d(x, y))| < σ`. -/
 theorem EdgeFamilyOn.test_at_scale_KC2_BAUGP (F : EdgeFamilyOn X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc U₁ U₂)
     {j : X} (hj : j ∈ F.centres) {R : ℝ} (hR : 0 < R) {x y : X}
     (hx : x ∈ ball j (100 * Δ * ρ j)) (hy : y ∈ ball j (1000 * Δ * ρ j))
@@ -144,7 +119,6 @@ theorem EdgeFamilyOn.test_at_scale_KC2_BAUGP (F : EdgeFamilyOn X g hmetric ρ h�
       ρ j / R * (egpRaw_BAUGP F j y - egpRaw_BAUGP F j x) / (R⁻¹ * dist x y)| < σc := by
   have hc := F.chart_center j hj
   have hrj := hρ j
-  -- the geodesic of the chart metric
   have hswap := actual_geodesic_swap_KC2_BAUGP g hmetric hR hrj x v (R⁻¹ * dist x y)
   have ht : R / ρ j * (R⁻¹ * dist x y) = (ρ j)⁻¹ * dist x y := by field_simp
   rw [ht] at hswap
@@ -199,11 +173,6 @@ theorem EdgeFamilyOn.test_at_scale_KC2_BAUGP (F : EdgeFamilyOn X g hmetric ρ h�
     exact hyj
   exact C.test x hxC y hyC hxyj ((ρ j / R) • v) hwj hgeoj
 
-/-- **The original slim test at a reference scale `R`** (`SlimChart.test` of the packet at the
-slim centre `j`, physical form): for `x ∈ B(j, Lρ(j))`, `y ∈ B(j, (L/σ)ρ(j))` with
-`d(x, y) > Lρ(j)` (`L = 10⁶Δ`) and a unit vector `v` of `R⁻² g` whose geodesic of `R⁻² g` reaches
-`y` at time `R⁻¹ d(x, y)`:
-`|(ρ(j)/R) dη_j(v) − (ρ(j)/R)(u_j(y) − u_j(x))/(R⁻¹ d(x, y))| < σ`. -/
 theorem SlimCentreOn.test_at_scale_KC2_BAUGP {β₁ Δ σs : ℝ} {K : ℕ} {j : X}
     (c : SlimCentreOn X g hmetric ρ hρ β₁ Δ σs K j) {R : ℝ} (hR : 0 < R) {x y : X}
     (hx : x ∈ ball j (10 ^ 6 * Δ * ρ j)) (hy : y ∈ ball j (10 ^ 6 * Δ / σs * ρ j))
@@ -257,8 +226,6 @@ theorem SlimCentreOn.test_at_scale_KC2_BAUGP {β₁ Δ σs : ℝ} {K : ℕ} {j :
   let kR : CompleteSpace X := (mX.rescale_completeSpace_iff (ρ j)⁻¹ (inv_pos.mpr (hρ j))).mpr hMc
   exact P.test x hxj y hyj hxyj ((ρ j / R) • v) hwj hgeoj
 
-/-- **A unit minimizing direction of the reference metric `R⁻² g`** (Hopf–Rinow): for `x ≠ y`
-there is `v` with `R⁻² g(v, v) = 1` whose geodesic of `R⁻² g` reaches `y` at time `R⁻¹ d(x, y)`. -/
 theorem exists_minimizing_direction_KC2_BAUGP (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
     (hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)) {R : ℝ}
     (hR : 0 < R) {x y : X} (hxy : x ≠ y) :
@@ -316,9 +283,6 @@ theorem exists_minimizing_direction_KC2_BAUGP (g : SmoothRiemannianMetric 𝓘(�
     rw [hdw]
     exact hu
 
-/-- **A point on a minimizing segment of the reference metric**: if a unit geodesic of `R⁻² g`
-from `x` reaches `y` at time `R⁻¹ d(x, y)`, its point at time `t ∈ [0, R⁻¹ d(x, y)]` is at reference
-distance `t` from `x` and `R⁻¹ d(x, y) − t` from `y`. -/
 theorem geodesic_point_dist_KC2_BAUGP (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
     (hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)) {R : ℝ}
     (hR : 0 < R) {x y : X} (v : TangentSpace 𝓘(ℝ, E3) x) (hv : R⁻¹ ^ 2 * g.inner x v v = 1)

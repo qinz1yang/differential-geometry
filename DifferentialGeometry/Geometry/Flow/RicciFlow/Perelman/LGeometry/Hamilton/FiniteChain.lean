@@ -5,7 +5,7 @@ noncomputable section
 open Set Filter MeasureTheory Manifold
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology BigOperators
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 variable {E H M N : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -94,5 +94,5 @@ theorem sum_integral_lHamSq_eq_boundary_of_local_isometries
   rw [hboundary] at hsum
   exact hsum
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 end

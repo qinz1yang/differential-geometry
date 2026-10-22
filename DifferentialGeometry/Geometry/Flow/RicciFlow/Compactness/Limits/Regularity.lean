@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedMaps
-
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.Convergence
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Equation
 import DifferentialGeometry.Geometry.Metric.Convergence.Compactness.Precompactness
@@ -11,7 +10,8 @@ import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
 import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.SpaceJets
 import DifferentialGeometry.Analysis.Calculus.TimeJet.SliceSwap
 import DifferentialGeometry.Analysis.Calculus.TimeJet.SliceBootstrap
-open DifferentialGeometry.PDE.RicciFlow
+
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
@@ -26,7 +26,7 @@ open Bundle
 
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.PDE.RicciFlow (SolutionOn)
+open DifferentialGeometry.RicciFlow (SolutionOn)
 open DifferentialGeometry.Tensor0SBundle
 open Filter _root_.Topology
 
@@ -445,7 +445,7 @@ theorem gSeqJet_of_solution
           sourceDomSmooth (I := I) Φ k
       letI : SigmaCompactSpace (SourceDomain (I := I) Φ k) :=
           sourceDomSigmaOf (I := I) Φ k (hsrc k)
-      DifferentialGeometry.PDE.RicciFlow.IsSolutionOn (I := I) S)
+      DifferentialGeometry.RicciFlow.IsSolutionOn (I := I) S)
     (hreg : Set.Icc β ψ ⊆ D.regular)
     (hmetric : letI : TopologicalSpace (SourceDomain (I := I) Φ k) :=
           sourceDomTop (I := I) Φ k

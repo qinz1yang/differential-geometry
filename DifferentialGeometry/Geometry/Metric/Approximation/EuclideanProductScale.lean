@@ -3,12 +3,6 @@ import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottIsometryTra
 import DifferentialGeometry.Geometry.Metric.Approximation.ScaledProductCollapse
 import Mathlib.Analysis.Normed.Module.Basic
 
-/-!
-Rescaling a normalized splitting in any real normed factor preserves its original full map.
-The Euclidean coordinate is multiplied by the scale after subtracting its value at the new
-centre, while the residual coordinate stays unchanged with its metric rescaled by the same factor.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -53,7 +47,7 @@ theorem normedProdRescale_apply (c : ℝ) (hc : 0 < c) (u : E) (x : WithLp 2 (E 
 
 end IsometryEquiv
 
-namespace GC.MetricGeometry.KleinerLottApprox
+namespace DifferentialGeometry.MetricGeometry.KleinerLottApprox
 
 variable {E A X : Type*} [normE : NormedAddCommGroup E] [spaceE : NormedSpace ℝ E]
     [mA : MetricSpace A] [mX : MetricSpace X] {p : X} {q : A} {ε δ c : ℝ}
@@ -86,4 +80,4 @@ theorem recenterRescaleNormedProduct_apply
     (c • ((f.toFun x).fst + -(f.toFun a).fst), (f.toFun x).snd) = _
   rw [sub_eq_add_neg]
 
-end GC.MetricGeometry.KleinerLottApprox
+end DifferentialGeometry.MetricGeometry.KleinerLottApprox

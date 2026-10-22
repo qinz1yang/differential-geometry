@@ -1,29 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.CarrierComparisonMaps
 import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.CarrierRechartApplications
 
-/-!
-# LFR49 noncompact branch, item (a): the carrier package (lane LFR49-FIN, group G1)
-
-The binding interface (a) of LFR49's assembly (`build-logs/scratch/LFR49/Assembly.lean`), frozen
-by LFR49-A with `6 ≤ r` (the original `3 ≤ r` is false: `e^*G` is only `C^{r-3}`).
-
-`lfr49A_carrier_package`: for a finite model `(N, G)` over `E3` (`G ∈ C^{r+1}`, `6 ≤ r`, a
-Riemannian manifold for `G`, proper) with smooth comparison maps `jN` in T4's shape (LFR48's
-output), a smooth Riemannian bundle `V → B` with `dim EB + dim F = 3`, LFR46's `C^{r-2}`
-diffeomorphism `e : TotalSpace F V ≃ N` and LFR47's smooth generator `W` on
-`TransportedCarrier e` with `du(W) = 1` beyond `ℓ`: the re-charted carrier `N'` over `E3`
-(LFR49-A's `CarrierRechart e Λ` for a linear `Λ : EB × F ≃L E3`) with the transported metric
-`G' ∈ C^{(r-4)+1}`, the isometry `κ : N' ≃ᵢ N` (`C¹`, `G' = κ^* G`), the SMOOTH
-`D' : TotalSpace F V ≃ N'` with `κ ∘ D' = e`, the smooth push-forward `W'` of `W` with
-`dκ W' = d(id) W` and `du'(W') = 1` beyond `ℓ`, and SMOOTH comparison maps `jt` from `N'` with
-`jt i (κ⁻¹ q) = jN i q` for every `i` and T4's clauses.
-
-Deviation from the frozen form (strengthening): the hypothesis `hcover` on `jN` and the instance
-arguments `[CompactSpace B]`, `[IsContMDiffRiemannianBundle 𝓘(ℝ, EB) ∞ F V]` are not used (the
-coverage of `jt` comes from LFR48) and are dropped; the verbatim frozen form is the `example` in
-`CarrierPackageApplications.lean`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -36,7 +13,7 @@ namespace DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.Topology (TransportedCarrier)
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.MetricSmoothing
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
@@ -49,8 +26,6 @@ section Package
 variable {X : ℕ → Type} [∀ i, MetricSpace (X i)] [∀ i, ChartedSpace E3 (X i)]
   [∀ i, IsManifold I3 ∞ (X i)] [∀ i, SigmaCompactSpace (X i)] [∀ i, CompleteSpace (X i)]
 
-/-- **(a) of LFR49's assembly: the carrier package** (`6 ≤ r`; the unused `hcover`,
-`[CompactSpace B]` and `[IsContMDiffRiemannianBundle …]` of the frozen form dropped). -/
 theorem lfr49A_carrier_package
     {N : Type} [MetricSpace N] [ProperSpace N] [ChartedSpace E3 N] [IsManifold I3 ∞ N]
     [RiemannianBundle (fun x : N => TangentSpace I3 x)] [IsRiemannianManifold I3 N]
@@ -116,13 +91,11 @@ theorem lfr49A_carrier_package
           |dist (jt i x) (jt i y) - dist x y| < ε) ∧
         (∀ a b : ℝ, 0 < a → a < b → ∀ᶠ i in atTop,
           ball (jt i (κ.symm q)) a ⊆ (jt i : N' → X i) '' ball (κ.symm q) b) := by
-  -- the linear identification of the models
   have hfin : Module.finrank ℝ (EB × F) = Module.finrank ℝ E3 := by
     rw [Module.finrank_prod, hdimP, finrank_euclideanSpace_fin]
   obtain ⟨Λ⟩ := FiniteDimensional.nonempty_continuousLinearEquiv_of_finrank_eq hfin
   have instNZ_LFR49FIN : NeZero (Module.finrank ℝ E3) :=
     ⟨by rw [finrank_euclideanSpace_fin]; norm_num⟩
-  -- the carrier, its metric and its isometry onto `N`
   have hmn := carrierRechart_order_le r
   have hms := carrierRechart_order_add_one_le (le_trans (by norm_num) hr : (4 : ℕ∞) ≤ r)
   let G' := CarrierRechart.metric Λ e G hmn hms
@@ -133,11 +106,9 @@ theorem lfr49A_carrier_package
   have h1 : (1 : ℕ∞ω) ≤ ((r - 2 : ℕ∞) : ℕ∞ω) := le_trans le_add_self hms
   have hκ1 : ContMDiff I3 I3 1 (CarrierRechart.identity Λ e) :=
     (CarrierRechart.identity Λ e).contMDiff.of_le h1
-  -- the comparison maps (LFR48 on the carrier)
   obtain ⟨jt, hjtpt, hjtexh, hjtconv, hjtdist, hjtcov⟩ :=
     CarrierRechart.exists_smooth_comparison_maps Λ e G hmn hms le_add_self g hmetric
       (WithTop.coe_le_coe.mpr le_top) jN q hexh hconv hdist
-  -- the field
   let Ψ := CarrierRechart.ofTransported e.toHomeomorph Λ
   have hinf : (∞ : ℕ∞ω) ≠ 0 := by simp
   refine ⟨CarrierRechart e.toHomeomorph Λ, inferInstance, inferInstance, inferInstance, rb, hRM,

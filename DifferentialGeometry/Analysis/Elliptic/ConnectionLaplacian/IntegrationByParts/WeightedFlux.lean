@@ -6,7 +6,6 @@ import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetr
 open DifferentialGeometry.TensorMetric (tensorInnerPointwise_eq_inner0S
   tensorInnerPointwise_smul_left)
 
-
 noncomputable section
 
 namespace DifferentialGeometry.Analysis.Elliptic
@@ -17,7 +16,7 @@ open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Integral.Connec
 open DifferentialGeometry.Integral.Measure DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Integral.DivergenceTheorem
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.PDE.RicciFlow (metricNabla0S covDiv0SField)
+open DifferentialGeometry.RicciFlow (metricNabla0S covDiv0SField)
 open scoped Manifold Topology ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]

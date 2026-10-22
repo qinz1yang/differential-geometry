@@ -10,10 +10,6 @@ open DifferentialGeometry.Geometry DifferentialGeometry.Topology
 open DifferentialGeometry.Tensor.Coordinates
 open scoped Topology ContDiff Manifold
 
-/-- The same actual Morrey branched-coordinate tuple also controls its normalized
-normal-height slope. Every coefficient, coordinate and height from the Hessian
-supplier is retained. The slope is Lipschitz through zero and differentiable away
-from zero; no derivative at zero or original-disk rank conclusion is asserted. -/
 theorem DiskRegularity.ConsumerAudit.morrey_branched_coordinate_with_normalized_gradient_bounds
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] {M : Type*} [TopologicalSpace M]

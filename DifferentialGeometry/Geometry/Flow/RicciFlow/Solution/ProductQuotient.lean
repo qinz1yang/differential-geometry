@@ -34,7 +34,7 @@ end DifferentialGeometry
 open Bundle Set
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 section
 
@@ -76,7 +76,6 @@ private theorem ricci_flow_prod_real_conjugate_pullback_eq_of_initial_isometry
   intro t ht
   exact (Diffeomorph.pullbackMetricCross_conjugate_eq_iff
     ((g t).prod (euclideanMetric (E := ℝ))) F Γ).mpr (hpersist t ht)
-
 
 variable {B : Type*} [TopologicalSpace B] [ChartedSpace G B] [IsManifold J ∞ B]
 
@@ -321,4 +320,4 @@ theorem localPullMetric_eq_prod_real_of_initial_of_compact
 
 end CompactComparison
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

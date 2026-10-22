@@ -2,14 +2,6 @@ import DifferentialGeometry.Geometry.Metric.Approximation.ShortTestAnchorCosines
 import DifferentialGeometry.Geometry.Comparison.Toponogov.UniformHyperbolicCosine
 import DifferentialGeometry.Geometry.Comparison.Toponogov.MinimizingDirectionEstimates
 
-/-!
-# Prescribed long anchors with independent curvature tolerance
-
-The anchor length is freely supplied after the error parameters. Its actual KL
-source membership is retained. Curvature is chosen after this length, so the
-hinge buffer need not lie in the much smaller KL approximation source.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -20,7 +12,7 @@ open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 theorem exists_long_supplied_anchor_parameters {R ε : ℝ} (hR : 1 ≤ R) (hε : 0 < ε) :
     ∃ s₀ > 2 * R + 10, ∃ ν₀ > 0, ∀ s, s₀ ≤ s → ∃ k₀ > 0,
@@ -138,14 +130,14 @@ theorem exists_long_supplied_anchor_parameters {R ε : ℝ} (hR : 1 ≤ R) (hε 
     · rw [neg_div]
       linarith [(abs_lt.mp hm).2, (abs_le.mp em).2]
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Comparison.Toponogov
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 theorem exists_long_supplied_anchor_inner_parameters {ρ R τ : ℝ}
     (hρ : 2 ≤ ρ) (hρR : ρ < R) (hτ : 0 < τ) :

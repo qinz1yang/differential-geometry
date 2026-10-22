@@ -7,7 +7,7 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 
@@ -69,7 +69,6 @@ theorem shi_curvDerivNorm_scaleMetric_of_localPullMetric_on_time_window
     exact bot_le
   exact hshi.2.2.2 m u hu p hpball
 
-
 theorem shi_curvDerivNorm_scaleMetric_of_localPullMetric_terminal
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
     (hS : IsSolutionOn S) (g : SmoothRiemannianMetric I N)
@@ -104,4 +103,4 @@ theorem shi_curvDerivNorm_scaleMetric_of_localPullMetric_terminal
     ← curvDerivNorm_scaleMetric] at hh
   exact hh
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

@@ -8,7 +8,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle
 open DifferentialGeometry.Geometry.Curvature
@@ -122,6 +122,6 @@ theorem exists_pointed_ambient_quadratic_control
   have h := (hk0 k hk).2 x hx v
   simpa only [(C.domain k).pullback_inner, (C.domain k).limit_inner] using h
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

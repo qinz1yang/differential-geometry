@@ -19,13 +19,12 @@ open Bundle Manifold Set MeasureTheory
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [CompleteSpace E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-
 
 def productCoverProjection : C(M × ℝ, M × Surgery.Topology.Circle) :=
   ⟨fun p => (p.1, (p.2 : Surgery.Topology.Circle)), continuous_fst.prodMk
@@ -42,9 +41,7 @@ namespace ProductCurve
 
 variable (c : ProductCurve M)
 
-
 def projection : CurveMap M := fun x t => (c.map x t).1
-
 
 def coverLift (x t : ℝ) : M × ℝ := (c.projection.lift x t, c.y x t)
 
@@ -54,9 +51,7 @@ def coverLift (x t : ℝ) : M × ℝ := (c.projection.lift x t, c.y x t)
   · rfl
   · exact c.lift_eq x t
 
-
 abbrev Field := (x t : ℝ) → TangentSpace I (c.projection.lift x t) × ℝ
-
 
 def inner (g : ℝ → SmoothRiemannianMetric I M) (lambda : ℝ) (x t : ℝ)
     (v w : TangentSpace I (c.projection.lift x t) × ℝ) : ℝ :=
@@ -73,7 +68,6 @@ def speed (g : ℝ → SmoothRiemannianMetric I M) (lambda : ℝ) (x t : ℝ) : 
 
 def unitTangent (g : ℝ → SmoothRiemannianMetric I M) (lambda : ℝ) : c.Field (I := I) :=
   fun x t => (c.speed g lambda x t)⁻¹ • c.X x t
-
 
 def Dx (g : ℝ → SmoothRiemannianMetric I M) (V : c.Field (I := I)) : c.Field (I := I) :=
   fun x t => (covDerivAlong (g t) (fun z => c.projection.lift z t)
@@ -124,7 +118,6 @@ def arcTotalCurvature (g : ℝ → SmoothRiemannianMetric I M) (lambda x₀ x₁
 def arcEnergy (g : ℝ → SmoothRiemannianMetric I M) (lambda x₀ x₁ t : ℝ) : ℝ :=
   ∫ x in x₀..x₁, c.curvatureSq g lambda x t * c.speed g lambda x t
 
-
 def SmoothOn (J : Set ℝ) : Prop :=
   c.projection.SmoothOn (I := I) J ∧
     ContDiffOn ℝ ∞ (fun p : ℝ × ℝ => c.y p.1 p.2) (univ ×ˢ J)
@@ -136,13 +129,10 @@ structure IsSolutionOn (g : ℝ → SmoothRiemannianMetric I M) (lambda : ℝ) (
   immersed : c.ImmersedOn (I := I) J
   equation : ∀ x t, t ∈ J → c.velocity (I := I) J x t = c.curvatureVector g lambda x t
 
-
 def verticalUnit (lambda : ℝ) : c.Field (I := I) := fun _ _ => (0, lambda⁻¹)
-
 
 def angle (g : ℝ → SmoothRiemannianMetric I M) (lambda : ℝ) (x t : ℝ) : ℝ :=
   c.inner g lambda x t (c.unitTangent g lambda x t) (c.verticalUnit lambda x t)
-
 
 def IsRampOn (g : ℝ → SmoothRiemannianMetric I M) (lambda : ℝ) (J : Set ℝ) : Prop :=
   c.ImmersedOn (I := I) J ∧ ∀ x t, t ∈ J → 0 < c.angle g lambda x t
@@ -180,7 +170,6 @@ theorem exists_coverProductMetric [T2Space M] (g : SmoothRiemannianMetric I M) (
       ∀ (p : M × ℝ) (v w : TangentSpace (I.prod 𝓘(ℝ, ℝ)) p),
         ĝ.inner p v w = g.inner p.1 v.1 w.1 + lambda ^ 2 * v.2 * w.2 :=
   ⟨coverProductMetric g lambda hlambda, coverProductMetric_inner g lambda hlambda⟩
-
 
 omit [CompleteSpace E] in
 theorem coverProductMetric_unique [T2Space M]
@@ -382,7 +371,6 @@ theorem exists_quotientProductGeometry (A : QuotientProductAtlas I M) [T2Space M
     localPullMetric_descendedMetric (coverProductMetric g lambda hlambda)
       (productCoverProjection (M := M)) hf hsurj hcompat]
 
-
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I ∞ M] in
 theorem ProductCurve.cover_spatial_derivative (c : ProductCurve M) (J : Set ℝ)
     (hc : c.SmoothOn (I := I) J) (x t : ℝ) (ht : t ∈ J) :
@@ -487,7 +475,6 @@ theorem ProductCurve.cover_covariantDerivative [T2Space M] (c : ProductCurve M)
 section QuotientGeometry
 
 variable (A : QuotientProductAtlas I M)
-
 
 omit [CompleteSpace E] in
 theorem isLocalDiffeomorph_productCoverProjection (A : QuotientProductAtlas I M)
@@ -623,4 +610,4 @@ theorem exists_productCurve_lift (c : CurveMap (M × Surgery.Topology.Circle)) {
   · intro z t ht
     exact hmap_eq z t ht
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening

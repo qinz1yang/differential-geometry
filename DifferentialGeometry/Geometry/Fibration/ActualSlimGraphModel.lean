@@ -3,39 +3,13 @@ import DifferentialGeometry.Geometry.Fibration.ActualSlimComparisonList
 import DifferentialGeometry.Analysis.Calculus.OrthogonalBlockDerivatives
 import DifferentialGeometry.Analysis.Calculus.SecondDerivativeComposition
 
-/-!
-# SGP04: the model slim graph `Φ_i` and its early derivative modulus
-
-Blueprint `master207B.tex`, SGP04 (`thm:fibration-actual-slim-graph`, B:4602–4665). For an actual
-slim reference `i` of CGP01's map `𝓔⁰ = cgpGlobalMap L Z`, the model graph `Φ_i : ℝ → Q₃` has the
-own block `(a, 1)` (on the axis of `ℝ²`), for every listed slim chart `j ∈ J_i = sgpSlimList`,
-`j ≠ i`, the block `(λ f(λ/(s_jℓ)), s_j f(λ/(s_jℓ)))`, `λ = sgn_j a + c_j`, `s_j = ρ(j)/ρ(i)`,
-`ℓ = 10⁵Δ` (C14-KC3's shared `sgpModelBlock` with LC87's profile `f`), and zero elsewhere
-(`sgpModelGraph`, frozen form). `sgpFullGraph` adds FC05's zero block
-`F_{s₀}(λ₀(a))` (`zeroModelBlock`, `s₀ = R₀/ρ(i)`, `λ₀(a) = zsgn a + zc`) at the zero tags whose
-support meets `D_i = B(i, .95Lρ(i))` — the model used by (SG).
-
-* `sgpBlockEmbed`: `(u, m) ↦ (u e₀, m)`, a linear isometry onto the axis of a block.
-* `contDiff_sgpModelGraph`, `sgpModelGraph_own`, `contDiff_sgpFullGraph`, `sgpFullGraph_own`.
-* `sum_cgpTag_le_SGP3`: the counting step — a nonnegative function on the tags of `𝓔⁰` that is at
-  most `c` on listed slim tags and on meeting zero tags and vanishes elsewhere sums to at most
-  `(N + 1)c` (`|J_i| ≤ N`, at most one meeting zero support).
-* `sgp04_model_bounds` / `sgp04_full_model_bounds`: `‖DΦ_i‖, ‖D²Φ_i‖, ‖iteratedFDeriv 2 Φ_i‖ ≤ C_*`,
-  `C_* = sgpGraphBound = 1000(N_* + 2)(P_* + 1)` with `N_* = egp02SlimCount` (LC87's slim
-  multiplicity) and `P_* = max(P_slim, P_zero)` (the profiles' early `C²` constants): early
-  constants, chosen before `Δ, β₂` and noncollapse.
-* Profile facts used by (SG): `fderiv_slimCutoffProfile_eq_zero_of_abs_le` (plateau),
-  `fderiv_sgpModelBlock_eq_zero_SGP3` (where the profile vanishes),
-  `fderiv_sgpModelBlock_one_apply_SGP3` (the own block on the plateau).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold
 open scoped ContDiff Topology Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -50,7 +24,6 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 
 section Embed
 
-/-- `(u, m) ↦ (u e₀, m)`: a scalar model block placed on the axis of a block of `𝓔⁰`. -/
 def sgpBlockEmbed : WithLp 2 (ℝ × ℝ) →ₗᵢ[ℝ] WithLp 2 (ℝ² × ℝ) where
   toFun m := WithLp.toLp 2 (planeAxis m.fst, m.snd)
   map_add' m n := by
@@ -79,7 +52,6 @@ theorem slimCutoffProfile_mem_Icc_SGP3 (t : ℝ) : slimCutoffProfile_LC87 t ∈ 
 theorem differentiable_slimCutoffProfile_SGP3 : Differentiable ℝ slimCutoffProfile_LC87 :=
   (contDiff_intervalPlateauProfile (-89 / 10 : ℝ) (-8) 8 (89 / 10)).differentiable (by simp)
 
-/-- LC87's slim profile has zero derivative on its plateau `|t| ≤ 8` (a global maximum). -/
 theorem fderiv_slimCutoffProfile_eq_zero_of_abs_le {t : ℝ} (ht : |t| ≤ 8) :
     fderiv ℝ slimCutoffProfile_LC87 t = 0 := by
   apply IsLocalMax.fderiv_eq_zero
@@ -90,7 +62,6 @@ theorem fderiv_slimCutoffProfile_eq_zero_of_abs_le {t : ℝ} (ht : |t| ≤ 8) :
     rw [h1]
     exact (slimCutoffProfile_mem_Icc_SGP3 y).2
 
-/-- LC87's slim profile has zero derivative where it vanishes (a global minimum). -/
 theorem fderiv_slimCutoffProfile_eq_zero_of_eq_zero {t : ℝ} (ht : slimCutoffProfile_LC87 t = 0) :
     fderiv ℝ slimCutoffProfile_LC87 t = 0 := by
   apply IsLocalMin.fderiv_eq_zero
@@ -104,7 +75,6 @@ theorem deriv_slimCutoffProfile_eq_zero_of_fderiv {t : ℝ}
   rw [h]
   rfl
 
-/-- The derivative of the slim model block. -/
 theorem hasDerivAt_sgpModelBlock_SGP3 (ℓ s y : ℝ) :
     HasDerivAt (sgpModelBlock ℓ s)
       (WithLp.toLp 2 (deriv slimCutoffProfile_LC87 (y / (s * ℓ)) / (s * ℓ) * y +
@@ -134,7 +104,6 @@ theorem hasDerivAt_sgpModelBlock_SGP3 (ℓ s y : ℝ) :
   rw [mul_one]
   rfl
 
-/-- Where LC87's profile vanishes, the slim model block has zero derivative. -/
 theorem fderiv_sgpModelBlock_eq_zero_SGP3 {ℓ s y : ℝ}
     (h : slimCutoffProfile_LC87 (y / (s * ℓ)) = 0) : fderiv ℝ (sgpModelBlock ℓ s) y = 0 := by
   have hd := deriv_slimCutoffProfile_eq_zero_of_fderiv
@@ -143,7 +112,6 @@ theorem fderiv_sgpModelBlock_eq_zero_SGP3 {ℓ s y : ℝ}
   ext1
   simp
 
-/-- On the plateau `|a| ≤ 8ℓ` the model block of scale ratio one has derivative `h ↦ (h, 0)`. -/
 theorem fderiv_sgpModelBlock_one_apply_SGP3 {ℓ a : ℝ} (hℓ : 0 < ℓ) (ha : |a| ≤ 8 * ℓ) (h : ℝ) :
     fderiv ℝ (sgpModelBlock ℓ 1) a h = WithLp.toLp 2 (h, 0) := by
   have hq : |a / (1 * ℓ)| ≤ 8 := by
@@ -174,15 +142,11 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
 variable (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
   (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V)
 
-/-- The zero support of the zero ball at `k` meets SGP01's `D_i = B(i, .95Lρ(i))`. -/
 def sgpZeroMeets (i k : X) (hk : k ∈ Z.centres) : Prop :=
   (tsupport (fun y => Calculus.annularCutoff Calculus.cutoffProfile ((Z.zero k hk).radial y)) ∩
     ball i (95 / 100 * (1000000 * Δ) * ρ i)).Nonempty
 
 open Classical in
-/-- The slim block of SGP04's model graph at the slim tag `j` (reference tag `i`): the own block
-`(a, 1)`; for a listed `j ≠ i` the block `(λ f(λ/(s_jℓ)), s_j f(λ/(s_jℓ)))`, `λ = sgn_j a + c_j`;
-zero for unlisted `j`. -/
 def sgpSlimModelBlock (i : L.slim.finite_centres.toFinset) (sgn c : X → ℝ)
     (j : L.slim.finite_centres.toFinset) (a : ℝ) : WithLp 2 (ℝ² × ℝ) :=
   if j = i then WithLp.toLp 2 (planeAxis a, 1)
@@ -191,8 +155,6 @@ def sgpSlimModelBlock (i : L.slim.finite_centres.toFinset) (sgn c : X → ℝ)
   else 0
 
 open Classical in
-/-- The zero block of SGP04's full model graph at the zero tag `k`: FC05's
-`F_{s₀}(zsgn a + zc)`, `s₀ = R₀/ρ(i)`, when the zero support meets `D_i`; zero otherwise. -/
 def sgpZeroModelBlock (i : L.slim.finite_centres.toFinset) (zsgn zc : X → ℝ)
     (k : Z.finite_centres.toFinset) (a : ℝ) : WithLp 2 (ℝ² × ℝ) :=
   if sgpZeroMeets Z (Δ := Δ) i.1 k.1 ((Set.Finite.mem_toFinset _).mp k.2) then
@@ -200,27 +162,21 @@ def sgpZeroModelBlock (i : L.slim.finite_centres.toFinset) (zsgn zc : X → ℝ)
       ρ i.1) (zsgn k.1 * a + zc k.1))
   else 0
 
-/-- The blocks of SGP04's (frozen) slim model graph: slim blocks, zero elsewhere. -/
 def sgpModelTag (i : L.slim.finite_centres.toFinset) (sgn c : X → ℝ) :
     CGPTag L Z → ℝ → WithLp 2 (ℝ² × ℝ)
   | .inr (.inl j) => sgpSlimModelBlock L i sgn c j
   | _ => fun _ => 0
 
-/-- **SGP04's model slim graph** `Φ_i : ℝ → Q₃` (frozen form): own block `(a, 1)`, the listed
-slim blocks, zero elsewhere. -/
 def sgpModelGraph (i : L.slim.finite_centres.toFinset) (sgn c : X → ℝ) :
     ℝ → BlockSpace (fun _ : CGPTag L Z => ℝ²) :=
   orthogonalBlocks (sgpModelTag L Z i sgn c)
 
-/-- The blocks of SGP04's full model graph: the slim blocks and FC05's meeting zero block. -/
 def sgpFullTag (i : L.slim.finite_centres.toFinset) (sgn c zsgn zc : X → ℝ) :
     CGPTag L Z → ℝ → WithLp 2 (ℝ² × ℝ)
   | .inr (.inl j) => sgpSlimModelBlock L i sgn c j
   | .inr (.inr (.inr (.inl k))) => sgpZeroModelBlock L Z i zsgn zc k
   | _ => fun _ => 0
 
-/-- **SGP04's full model graph** `Φ_i : ℝ → Q₃` (the model of (SG)): `sgpModelGraph` plus the
-zero block of the zero support meeting `D_i`. -/
 def sgpFullGraph (i : L.slim.finite_centres.toFinset) (sgn c zsgn zc : X → ℝ) :
     ℝ → BlockSpace (fun _ : CGPTag L Z => ℝ²) :=
   orthogonalBlocks (sgpFullTag L Z i sgn c zsgn zc)
@@ -232,7 +188,6 @@ theorem sgpFullGraph_apply (i : L.slim.finite_centres.toFinset) (sgn c zsgn zc :
     (a : ℝ) (t : CGPTag L Z) :
     sgpFullGraph L Z i sgn c zsgn zc a t = sgpFullTag L Z i sgn c zsgn zc t a := rfl
 
-/-- The own block of `Φ_i` is `(a, 1)`. -/
 theorem sgpModelGraph_own (i : L.slim.finite_centres.toFinset) (sgn c : X → ℝ) (a : ℝ) :
     sgpModelGraph L Z i sgn c a (.inr (.inl i)) = WithLp.toLp 2 (planeAxis a, 1) := by
   rw [sgpModelGraph_apply]
@@ -288,7 +243,6 @@ theorem contDiff_sgpFullTag (i : L.slim.finite_centres.toFinset) (sgn c zsgn zc 
   · exact contDiff_sgpZeroModelBlock L Z i zsgn zc k
   · exact contDiff_const
 
-/-- `Φ_i` is smooth. -/
 theorem contDiff_sgpModelGraph (i : L.slim.finite_centres.toFinset) (sgn c : X → ℝ) :
     ContDiff ℝ ∞ (sgpModelGraph L Z i sgn c) :=
   contDiff_orthogonalBlocks (contDiff_sgpModelTag L Z i sgn c)
@@ -301,9 +255,6 @@ end Model
 
 section Bounds
 
-/-- **Weighted orthogonal summation for iterated derivatives.** If the `t`-th block of
-`orthogonalBlocks f` has `n`-th derivative at most `b t` at `a` (`n ≤ 2`), the assembled map has
-`n`-th derivative at most `√(Σ b_t²)`. -/
 theorem norm_iteratedFDeriv_orthogonalBlocks_le_SGP3 {ι : Type*} [Fintype ι] {F : ι → Type*}
     [∀ t, NormedAddCommGroup (F t)] [∀ t, InnerProductSpace ℝ (F t)] (f : ∀ t, ℝ → F t)
     (hf : ∀ t, ContDiff ℝ 2 (f t)) {n : ℕ} (hn : n ≤ 2) (a : ℝ) (bd : ι → ℝ)
@@ -338,14 +289,11 @@ theorem norm_iteratedFDeriv_orthogonalBlocks_le_SGP3 {ι : Type*} [Fintype ι] {
     ‖iteratedFDeriv ℝ n (orthogonalBlocks f) a m‖), norm_nonneg (iteratedFDeriv ℝ n
       (orthogonalBlocks f) a m)]
 
-/-- `‖iteratedFDeriv 2 f x‖ = ‖D²f(x)‖`. -/
 theorem norm_iteratedFDeriv_two_eq_SGP3 {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup F] [NormedSpace ℝ F] (f : E → F) (x : E) :
     ‖iteratedFDeriv ℝ 2 f x‖ = ‖fderiv ℝ (fderiv ℝ f) x‖ := by
   rw [← norm_iteratedFDeriv_fderiv (n := 1), norm_iteratedFDeriv_one]
 
-/-- An affinely reparametrized embedded model block `a ↦ ι(W(σa + c))` (`|σ| ≤ 1`) keeps the first
-and second derivative bound `B` of `W`. -/
 theorem affine_block_derivative_bounds_SGP3 {W : ℝ → WithLp 2 (ℝ × ℝ)} (hW : ContDiff ℝ 2 W)
     {B : ℝ} (hB : 0 ≤ B) (h1 : ∀ y, ‖fderiv ℝ W y‖ ≤ B)
     (h2 : ∀ y, ‖fderiv ℝ (fderiv ℝ W) y‖ ≤ B) {σ c : ℝ} (hσ : |σ| ≤ 1) (a : ℝ) {n : ℕ}
@@ -383,7 +331,6 @@ theorem affine_block_derivative_bounds_SGP3 {W : ℝ → WithLp 2 (ℝ × ℝ)} 
   · rw [norm_iteratedFDeriv_two_eq_SGP3]
     simpa using hb2
 
-/-- The own block `a ↦ (a e₀, 1)` has first derivative at most one and second derivative zero. -/
 theorem own_block_derivative_bounds_SGP3 (a : ℝ) {n : ℕ} (hn1 : 1 ≤ n) (hn : n ≤ 2) :
     ‖iteratedFDeriv ℝ n (fun a : ℝ => (WithLp.toLp 2 (planeAxis a, (1 : ℝ)) :
       WithLp 2 (ℝ² × ℝ))) a‖ ≤ 1 := by
@@ -443,7 +390,6 @@ variable (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s
   (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V)
 
 open Classical in
-/-- The slim tags that are the reference or listed: at most `|J_i| + 1`. -/
 theorem card_slim_listed_le_SGP3 (i : L.slim.finite_centres.toFinset) :
     ((Finset.univ.filter fun j : L.slim.finite_centres.toFinset =>
       j = i ∨ j.1 ∈ sgpSlimList L.slim i.1).card : ℝ) ≤
@@ -478,9 +424,6 @@ theorem card_slim_listed_le_SGP3 (i : L.slim.finite_centres.toFinset) :
   exact h2.trans h3
 
 open Classical in
-/-- **The counting step of SGP04.** A function on the tags of `𝓔⁰` that is at most `c` on the
-reference and listed slim tags and vanishes on the other slim tags, the circle, edge and special
-tags, and whose zero tags sum to at most `c`, sums to at most `(N + 2)c` (`|J_i| ≤ N`). -/
 theorem sum_cgpTag_le_SGP3 (i : L.slim.finite_centres.toFinset) (f : CGPTag L Z → ℝ)
     {c Nc : ℝ} (hc : 0 ≤ c) (hcirc : ∀ j, f (.inl j) ≤ 0)
     (hslim : ∀ j : L.slim.finite_centres.toFinset,
@@ -510,8 +453,6 @@ theorem sum_cgpTag_le_SGP3 (i : L.slim.finite_centres.toFinset) (f : CGPTag L Z 
 
 omit [CompactSpace X] in
 open Classical in
-/-- At most one zero tag meets `D_i`: a function bounded by `c` on meeting zero tags and vanishing
-on the others sums to at most `c` over the zero tags. -/
 theorem sum_zeroTag_le_SGP3 (i : X) (f : Z.finite_centres.toFinset → ℝ) {c : ℝ} (hc : 0 ≤ c)
     (hf : ∀ k : Z.finite_centres.toFinset,
       f k ≤ if sgpZeroMeets Z (Δ := Δ) (ρ := ρ) i k.1 ((Set.Finite.mem_toFinset _).mp k.2) then c
@@ -549,11 +490,8 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
 variable (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
   (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V)
 
-/-- `C_* = 1000(N_* + 2)(P_* + 1)`: `N_*` LC87's slim multiplicity constant, `P_*` the larger of
-the slim and zero profiles' early `C²` constants (an early, numerical constant). -/
 def sgpGraphBound : ℝ := 1000 * (egp02SlimCount + 2) * (max sgpProfileBound zeroProfileBound + 1)
 
-/-- The per-block bound `50(P_* + 1)`. -/
 def sgpBlockBound : ℝ := 50 * (max sgpProfileBound zeroProfileBound + 1)
 
 theorem one_le_sgpBlockBound : 1 ≤ sgpBlockBound := by
@@ -562,8 +500,6 @@ theorem one_le_sgpBlockBound : 1 ≤ sgpBlockBound := by
   unfold sgpBlockBound
   linarith
 
-/-- The slim block of `Φ_i` has `n`-th derivative (`n = 1, 2`) at most `50(P_* + 1)` when it is the
-reference or listed, and zero otherwise. -/
 theorem sgpSlimModelBlock_iteratedFDeriv_le (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (i : L.slim.finite_centres.toFinset) (sgn c : X → ℝ)
     (hsgn : ∀ j, |sgn j| ≤ 1) (j : L.slim.finite_centres.toFinset) (a : ℝ) {n : ℕ}
@@ -596,8 +532,6 @@ theorem sgpSlimModelBlock_iteratedFDeriv_le (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
     rw [hf, zero_block_iteratedFDeriv_SGP3 a hn1]
     split_ifs <;> linarith
 
-/-- The zero block of the full `Φ_i` has `n`-th derivative at most `50(P_* + 1)` when its support
-meets `D_i` (`s₀ ≥ 1`), and zero otherwise. -/
 theorem sgpZeroModelBlock_iteratedFDeriv_le (i : L.slim.finite_centres.toFinset)
     (zsgn zc : X → ℝ) (hzsgn : ∀ k, |zsgn k| ≤ 1) (k : Z.finite_centres.toFinset)
     (hs0 : sgpZeroMeets Z (Δ := Δ) (ρ := ρ) i.1 k.1 ((Set.Finite.mem_toFinset _).mp k.2) →
@@ -625,7 +559,6 @@ theorem sgpZeroModelBlock_iteratedFDeriv_le (i : L.slim.finite_centres.toFinset)
       funext fun a => by simp [sgpZeroModelBlock, hm]
     rw [hf, zero_block_iteratedFDeriv_SGP3 a hn1, ite_eq_right hm]
 
-/-- The assembly: `√((N + 2) B²) ≤ C_*` for `B = 50(P_* + 1)`, `N ≤ N_*`. -/
 theorem sqrt_count_le_sgpGraphBound {Nc : ℝ} (hN0 : 0 ≤ Nc) (hN : Nc ≤ egp02SlimCount) :
     Real.sqrt ((Nc + 2) * sgpBlockBound ^ 2) ≤ sgpGraphBound := by
   have hB := one_le_sgpBlockBound
@@ -648,7 +581,6 @@ theorem sqrt_count_le_sgpGraphBound {Nc : ℝ} (hN0 : 0 ≤ Nc) (hN : Nc ≤ egp
   rw [e2]
   linarith
 
-/-- The iterated derivatives of the full model graph (kernel of the two `sgp04_*model_bounds`). -/
 theorem sgpFullGraph_iteratedFDeriv_le (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (i : L.slim.finite_centres.toFinset)
     (sgn c zsgn zc : X → ℝ) (hsgn : ∀ j, |sgn j| ≤ 1) (hzsgn : ∀ k, |zsgn k| ≤ 1)
@@ -690,10 +622,6 @@ theorem sgpFullGraph_iteratedFDeriv_le (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
       split_ifs <;> simp
   exact hmain.trans ((Real.sqrt_le_sqrt hsum).trans (sqrt_count_le_sgpGraphBound hN0 hN))
 
-/-- **SGP04, the model and its early modulus (full graph).** `‖DΦ_i‖, ‖D²Φ_i‖ ≤ C_*` and
-`‖iteratedFDeriv 2 Φ_i‖ ≤ C_*` everywhere, `C_* = 1000(N_* + 2)(P_* + 1)` (early), for signs of
-size at most one, zero scale ratios `s₀ ≥ 1` at the meeting zero supports and at most one such
-support (SGP01). -/
 theorem sgp04_full_model_bounds (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (i : L.slim.finite_centres.toFinset)
     (sgn c zsgn zc : X → ℝ) (hsgn : ∀ j, |sgn j| ≤ 1) (hzsgn : ∀ k, |zsgn k| ≤ 1)
@@ -714,8 +642,6 @@ theorem sgp04_full_model_bounds (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
   rw [← norm_iteratedFDeriv_two_eq_SGP3]
   exact h2
 
-/-- **SGP04, the model and its early modulus** (frozen slim graph `sgpModelGraph`):
-`‖DΦ_i‖, ‖D²Φ_i‖, ‖iteratedFDeriv 2 Φ_i‖ ≤ C_*` everywhere, for signs of size at most one. -/
 theorem sgp04_model_bounds (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000)
     (i : L.slim.finite_centres.toFinset) (sgn c : X → ℝ) (hsgn : ∀ j, |sgn j| ≤ 1) (a : ℝ) :
     ‖fderiv ℝ (sgpModelGraph L Z i sgn c) a‖ ≤ sgpGraphBound ∧

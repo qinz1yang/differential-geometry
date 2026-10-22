@@ -3,25 +3,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimBaseCuspCo
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryGeometricExportsProducerOBD
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesV2bProductionOWF
 
-/-!
-# The boundary landing with A4 produced (lane O-BD2b)
-
-Lane O-BD1 (by O-BD2b, suffix `_OBD`), group G5. A4 whole now exists
-(`BoundaryGaf02ChainE.exists_boundaryGaf02BasesV2b_OWF`, lane O-WF2 G7 + G8: `∃ Bs, WF v2b` from
-register premises). The `(Bs, WF)` data of the exports producer, of the BD2 head, of the §R form
-and of 07.g3 are replaced by that call; the A4 premises are those of O-WF2's theorem (with
-`c 2 < 10⁻⁵` read off the chain's validity), the producer's numeric premises are kept (`1140 Δ ≤
-35 n`, `β 2 < 10⁻⁶`, `γ ≤ 3/4` follow from A4's). The rows still missing in the tree stay the
-explicit inputs `hG4` (G4 / G4s), `hG6` (G6), `hG6c` (G6c), `hG7` (G7), `hdisk` (S-BCF03 G7), now
-quantified over every A4 output; the stage lift with the cut geometry is `hlift`.
-
-* `exists_boundaryGeometricExports74b_A4_OBD`: `∃ dec, BoundaryGeometricExports74b C.toChain dec`;
-* **`boundary_strongCertificate_A4_OBD`**: `∃ dec, exports ∧ ∃ Et, labels ∧ ∃ Rw,
-  BoundaryRowsLink74b ∧ Nonempty (StrongCertificate W Et)` (§R final shape, SAME rows);
-* `caaMember_A4_OBD`: the CAA02 / BBR03 member conclusion on `B`;
-* `bcg07_clause_g3_A4_OBD`: 07.g3 (D77-6 shape) on the produced A4 output and zero domains.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -29,10 +10,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Analysis DifferentialGeometry.Topology GC.GraphManifold
-  GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -60,8 +41,6 @@ namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-/-- **The exports producer with A4 produced**: `dec` and `geom` chosen together on the A4 output
-of O-WF2 (D74-16: never `∀ dec`). -/
 theorem exists_boundaryGeometricExports74b_A4_OBD
     (hβ2 : β 2 ≤ 1 / 10000000) (hγ : γ ≤ 1 / 2) (hd : γ + β 2 < 1 / 10) (hK : 5 ≤ K)
     (hn : 32 * (1000000 * Δ) ≤ (n : ℝ)) (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8)
@@ -118,9 +97,6 @@ theorem exists_boundaryGeometricExports74b_A4_OBD
     (hG4 Bs WF) (hG6 Bs WF) (hG6c Bs WF) (hG7 Bs WF) (hdisk Bs WF)
   exact ⟨dec, geom⟩
 
-/-- **§R final shape with A4 produced** (D74-16 / D76-5): the decomposition and its exports, the
-packet-labelled tori, the rows linked to the decomposition and the strong certificate on the SAME
-rows. -/
 theorem boundary_strongCertificate_A4_OBD
     (hβ2 : β 2 ≤ 1 / 10000000) (hγ : γ ≤ 1 / 2) (hd : γ + β 2 < 1 / 10) (hK : 5 ≤ K)
     (hn : 32 * (1000000 * Δ) ≤ (n : ℝ)) (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8)
@@ -181,7 +157,6 @@ theorem boundary_strongCertificate_A4_OBD
   exact ⟨dec, geom, C.boundary_strongCertificate_of_actual_decomposition74b_OBD dec geom Q hrd
     hrd4 hrdc hprem hθ (hlift dec)⟩
 
-/-- **The CAA02 / BBR03 member conclusion with A4 produced**. -/
 theorem caaMember_A4_OBD
     (hβ2 : β 2 ≤ 1 / 10000000) (hγ : γ ≤ 1 / 2) (hd : γ + β 2 < 1 / 10) (hK : 5 ≤ K)
     (hn : 32 * (1000000 * Δ) ≤ (n : ℝ)) (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8)
@@ -238,8 +213,6 @@ theorem caaMember_A4_OBD
     hμΔ h3βc hγ0 hG4 hG6 hG6c hG7 hdisk
   exact C.caaMember_of_actual_decomposition74b_OBD dec geom Q hrd hrd4 hrdc hprem hθ (hlift dec)
 
-/-- **07.g3 (D77-6 shape) with A4 produced**: on O-WF2's A4 output and the produced zero domains,
-at every cusp whose front meets `X₃`. -/
 theorem bcg07_clause_g3_A4_OBD
     (hβ2 : β 2 ≤ 1 / 10000000) (hγ : γ ≤ 1 / 2) (hd : γ + β 2 < 1 / 10) (hK : 5 ≤ K)
     (hn : 32 * (1000000 * Δ) ≤ (n : ℝ)) (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8)

@@ -1,14 +1,13 @@
 import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.SeminormCalculus
 import DifferentialGeometry.Analysis.Calculus.PartialDerivative.Iterated
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.Chart.RicciStructuralDifference
+
 open DifferentialGeometry.Analysis.Calculus
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 
-
 noncomputable section
-
 
 open Bundle Set Matrix
 open scoped Manifold Topology ContDiff BigOperators Matrix

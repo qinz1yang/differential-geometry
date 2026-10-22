@@ -2,22 +2,18 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.SphereC
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.SphereCapTransitions
 import DifferentialGeometry.Topology.Manifold.OpenTarget
 
-/-!
-Actual smooth compatibility of core, tagged-ball and signed-sphere attachment patches.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Topology TopologicalSpace
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
 open DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.MixedBoundaryCertificate
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.MixedBoundaryCertificate
 
 local instance sphereCapCompatibilityBallCharts :
     ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) := Handle.closedCellChartedSpaceSucc 2
@@ -144,7 +140,7 @@ theorem sphereCapSignedCoreTransition_apply (x : B.sphereCapCoreOpen) (i : Fin B
     (B.sphereCapSignedSeam i p)).val = B.sphereCapSignedSeam i p at he
   rw [he, hf]
   congr 1
-  change B.sphere i (p.1, halfPoint p.2 hpd.2.1.le) =
+  change B.sphere i (p.1, halfSpacePoint p.2 hpd.2.1.le) =
     B.sphere i (sphereCapPositiveHalf p)
   rw [sphereCapPositiveHalf_apply p.1 p.2 hpd.2.1]
 
@@ -187,7 +183,7 @@ theorem sphereCapSignedBallTransition_apply (i : Fin B.sphereCount)
     (B.sphereCapSignedSeam i p)).down.val = B.sphereCapSignedSeam i p at he
   rw [he, hf]
   congr 1
-  change sphereCapBallCollar (p.1, halfPoint (-p.2) (neg_nonneg.mpr hpd.2.2.le)) =
+  change sphereCapBallCollar (p.1, halfSpacePoint (-p.2) (neg_nonneg.mpr hpd.2.2.le)) =
     sphereCapBallCollar (sphereCapNegativeHalf p)
   rw [sphereCapNegativeHalf_apply p.1 p.2 hpd.2.2]
 
@@ -457,4 +453,4 @@ theorem sphereCapPatch_compatible (a b : B.SphereCapPatchIndex) :
           · rw [B.sphereCapSignedSignedTransition_empty i j hij]
             exact contMDiffOn_empty
 
-end GC.GraphManifold.MixedBoundaryCertificate
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.MixedBoundaryCertificate

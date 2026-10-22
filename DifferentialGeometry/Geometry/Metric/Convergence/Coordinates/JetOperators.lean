@@ -154,7 +154,6 @@ theorem mapCInfConvergence_chartRicci_of_gram
     chartRicciTensor_eq_jet_of_mem h p hW hWt hy i j
   exact hh.congr hW (fun n y hy => heq (g n) y hy) (fun y hy => heq ginf y hy)
 
-
 theorem mapCInfConvergence_chartInvGram_of_gram
     (g : ℕ → SmoothRiemannianMetric I M) (g₀ : SmoothRiemannianMetric I M)
     (p : M) {W : Set E} (hW : IsOpen W) (hWt : W ⊆ (extChartAt I p).target)
@@ -334,7 +333,7 @@ theorem uniform_spatial_jets_metricScalar_of_gram
       rw [chartLeviCivitaGoodSet_eq_extChartAt_source (I := I) p]
       exact (extChartAt I p).map_target (hWt hy)
     have hxy := (extChartAt I p).right_inv (hWt hy)
-    rw [DifferentialGeometry.PDE.RicciFlow.metricScalar_chartTrace_eq h p hx]
+    rw [DifferentialGeometry.RicciFlow.metricScalar_chartTrace_eq h p hx]
     dsimp only [A]
     apply Finset.sum_congr rfl
     intro i _

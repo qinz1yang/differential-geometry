@@ -1,28 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroFamilyIdx
 import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.LPA02WithCarrierMetric
 
-/-!
-# LPA02's witnesses WITH the carrier on the completed interiors (lane BFAM-ZD)
-
-External review 53 §4.1 (A-Z, binding dispositions): the type witness of the actual zero sublevels
-must be KEPT along the regional LPA02 / LPA05 path of the boundary producer, never taken from a
-second existence statement. The regional LPA02 (`lpa02_uniform_joint_zero_witnesses_boundary_BDRY2_IDX`,
-lane BDRY-IDX, sequences at `δ_{n+1}`) runs LFR49 on the complete σ-compact connected completions
-`((W n)°, d_ĝ)`; the carrier form of that kernel,
-`lfr49_finite_model_ball_type_all_scales_withCarrierMetric`, has the SAME hypotheses (no compactness
-of the sources). Running it instead, with the closed carrier step of
-`lpa02_uniform_joint_zero_witnesses_withCarrierMetric` (the core coordinate `u` and the closed cores
-of every admissible radial function at every large scale), gives:
-
-* `lpa02_uniform_joint_zero_witnesses_boundary_withCarrier_BFZD`: the regional LPA02 statement with,
-  for the SAME witnesses, a core coordinate `u : Ns → ℝ`, for the SAME selected radial function `F`
-  and every `t ∈ [1/5, 2]` a level `T₀ > 0` and an ambient partial diffeomorphism `Ψ` with
-  `{F ≤ t} ⊆ dom Ψ`, `Ψ '' {F ≤ t} = {u ≤ T₀}`, and the type of `u` (compact model with its
-  `C^{K-1}` metric of `sec ≥ 0` and `u = 0`, or the fibre radius of a point / circle / surface soul
-  bundle). The Lipschitz tolerance of `F` is `ε ≤ 1/64` (the closed LC38 margin).
-* `lpa02_total_witnesses_boundary_withCarrier_BFZD`: the same made total (BDRY-3's helper).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -32,7 +10,7 @@ open scoped Manifold ContDiff ENNReal Topology NNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-open DifferentialGeometry GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Operator
@@ -40,7 +18,7 @@ open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Analysis.Calculus
 open DifferentialGeometry.Geometry.Comparison.Toponogov
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
@@ -52,12 +30,6 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "I3" => 𝓘(ℝ, EuclideanSpace ℝ (Fin 3))
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 
-/-- **The regional LPA02 with the carrier** (lane BFAM-ZD): the statement of
-`lpa02_uniform_joint_zero_witnesses_boundary_BDRY2_IDX` (sequences at `δ_{n+1}`, eligible pairs
-`D(p) > 5`, `0 < r ≤ 2 r_p^g(w')`) with `ε ≤ 1/64` and, for the SAME witnesses: a core coordinate
-`u` of the smooth model `Ns`; for the SAME radial function `F` and every `t ∈ [1/5, 2]`, an ambient
-partial diffeomorphism carrying the actual sublevel `{F ≤ t}` onto a core `{u ≤ T₀}`; the type of
-`u` (compact model with a `C^{K-1}` metric of `sec ≥ 0`, or a soul-bundle fibre radius). -/
 theorem lpa02_uniform_joint_zero_witnesses_boundary_withCarrier_BFZD :
     ∃ δStar > 0, ∀ (K : ℕ), 10 ≤ K → ∀ (A : ℝ → ℝ),
       (∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) →
@@ -202,7 +174,6 @@ theorem lpa02_uniform_joint_zero_witnesses_boundary_withCarrier_BFZD :
   have hδ1' := eδ.2.1
   have hδδ' := eδ.2.2.1
   have hδr := eδ.2.2.2
-  -- the LC58 kernel on the eligible pairs `(p, r)`
   refine (exists_uniform_scale_interval_of_eventual_witnesses
     (X := fun n => {pr : (W n).pieceInterior ⊤ × ℝ //
       ENNReal.ofReal 5 < distanceToBoundary (W n) (g n) pr.1 ∧ 0 < pr.2 ∧
@@ -279,9 +250,6 @@ theorem lpa02_uniform_joint_zero_witnesses_boundary_withCarrier_BFZD :
                     ∀ (x : B) (u₁ u₂ : TangentSpace (𝓡 2) x), 0 ≤ kB.sectionalCurvature x u₁ u₂)) T
     (by
       intro a ha z
-      -- LPA02, first paragraph, on the completed interiors (G11)
-      -- `obtain` would re-check the (large) goal in every `cases` motive: `Exists.elim` and
-      -- projections instead
       have hsq := hseqH K (by omega) A hA hw'0 hw'c hδ₀ (hδ₀S.trans (min_le_left _ _)) W g B hcoll
         hder ĝ heq a ha (fun j => (z j).1.1) (fun j => (z j).2.1) (fun j => (z j).1.2)
         (fun j => (z j).2.2.1) (fun j => (z j).2.2.2)
@@ -292,7 +260,6 @@ theorem lpa02_uniform_joint_zero_witnesses_boundary_withCarrier_BFZD :
       have hη := hsq.2.2.2.2.1
       have hL := hsq.2.2.2.2.2.1
       have hsec' := hsq.2.2.2.2.2.2
-      -- LFR49 (T0′) on the rescaled complete σ-compact sources
       have h49 :=
         @lfr49_finite_model_ball_type_all_scales_withCarrierMetric K hK 1 _ one_pos hv0
           (fun R => (2 : ℝ) ^ (K + 2) *
@@ -331,7 +298,6 @@ theorem lpa02_uniform_joint_zero_witnesses_boundary_withCarrier_BFZD :
       have hR₃ := e16.1
       have h3 := e16.2.1
       have hcar := e16.2.2
-      -- the model clauses: four-point comparison and segments
       let instRB_BDRY3 : RiemannianBundle (fun x : N => TangentSpace I3 x) :=
         ⟨G.toRiemannianMetric⟩
       have instRM_BDRY3 : IsRiemannianManifold I3 N := hRiem
@@ -349,7 +315,6 @@ theorem lpa02_uniform_joint_zero_witnesses_boundary_withCarrier_BFZD :
         fun x y => Metric.exists_metric_segment_of_approximate_midpoints
           (DifferentialGeometry.Geometry.FiniteComparison.approximate_midpoints_finite G hn
             hGnorm) x y
-      -- LFR49 step 1 along `k`, in the `scaleMetric` form of LC57
       refine (@exists_curvature_scale_along_of_eventual
         (fun j => (W (a j)).pieceInterior ⊤)
         (fun j => (instM_BDRY3 (a j)).rescale ((z j).1.2)⁻¹ (inv_pos.mpr (z j).2.2.1))
@@ -366,7 +331,6 @@ theorem lpa02_uniform_joint_zero_witnesses_boundary_withCarrier_BFZD :
         intro j y hy
         rw [← normalizedCenterMetric_eq_scaleMetric]
         exact hsecM j y hy
-      -- LC57 (1): Kleiner–Lott maps at every large scale
       refine (exists_scale_eventually_normalized_cone_radial_witnesses
         (M := fun j => (W (a (k j))).pieceInterior ⊤) (fun j => ĝ (a (k j)))
         (fun j => inducedMetricSpace_hmetric (ĝ (a (k j))))
@@ -374,7 +338,6 @@ theorem lpa02_uniform_joint_zero_witnesses_boundary_withCarrier_BFZD :
         hδ0 hδ1' hε hε1 he he1).elim fun R₀ e18 => ?_
       have hR₀ := e18.1
       have hall := e18.2
-      -- the core coordinate and the closed cores at every large scale, in the `(R r)⁻¹` form
       have key : ∃ u : Ns → ℝ, ∃ R₄ : ℝ, 0 < R₄ ∧
           (∀ R : ℝ, ∀ hR : 0 < R, R₄ ≤ R → ∀ᶠ j in atTop,
             ∀ (ηs : (W (a (k j))).pieceInterior ⊤ → ℝ) (eη : ℝ), eη < 1 / 40 →
@@ -532,11 +495,6 @@ theorem lpa02_uniform_joint_zero_witnesses_boundary_withCarrier_BFZD :
     ⟨Hc⟩, hCp, hcone, Ns, tNs, cNs, hNs, hhom, u, hbuf', ⟨φ⟩,
     ⟨F, fun t ht => hcore F e he1 hadm t ht, f18⟩, f17.2.2⟩
 
-
-/-- **The regional LPA02 witnesses with the carrier, made total** (lane BFAM-ZD): BDRY-3's helper
-`lpa02_total_witnesses_boundary_BDRY3_IDX` on `lpa02_uniform_joint_zero_witnesses_boundary_withCarrier_BFZD`
-(`εr ≤ 1/64`): at every eligible centre also the core coordinate `u`, the closed cores of the SAME
-radial function and the type of `u`. -/
 theorem lpa02_total_witnesses_boundary_withCarrier_BFZD :
     ∃ δStar > 0, ∀ (K : ℕ), 10 ≤ K → ∀ (A : ℝ → ℝ),
       (∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) →

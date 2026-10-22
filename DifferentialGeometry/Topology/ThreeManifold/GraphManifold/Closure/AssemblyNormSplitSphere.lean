@@ -2,44 +2,18 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Assembl
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyNormRimShrinkApplications
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyL1WSideRimProduct
 
-
-/-!
-# FC42 normalization, packet N3a: the split certificate `D″` of an `S² × I` vertex
-
-Lane ASM-NRM3 (route of `build-logs/resume/state-ASM-NRM.md`, "D″ for N3a"; tools in
-`AssemblyNormSplitTools.lean`). For a certificate `D` without sphere seams, a vertex
-`k = .slim P (.sphereInterval e)` and rim charts avoiding the middle zone `P (e (S² × [1/4, 3/4]))`
-(arranged by N1, `exists_shrinkRims_avoiding_interior`):
-
-* `DecompositionCertificate.splitSphereInterval`: the certificate on the SAME `W, E` in which `k`
-  is split along its middle sphere into two distinct vertices (lower half at `castSucc k`, upper
-  half at the new last index; same piece type and model `e`, maps reparametrized by `t ↦ t/2`,
-  `t ↦ (1 + t)/2`) with the one registered sphere seam `P.middleSeam e`; the old faces keep their
-  index (a face of `k` goes to the half of its end sphere), the two sides of the middle sphere are
-  the two new faces; handles, edge circles, circle region, torus seams, ports, arcs, loops and rim
-  charts are those of `D`. Every field is proved (`splitVertex_disjoint`, `splitFace_exhausted`,
-  `splitFace_disjoint` — the only non-disjoint pair is the two new faces, the allowed V4 exception —,
-  `splitRim_vertex` — the vertex side of a rim chart at `k` lies in one half —, …).
-* What it keeps and counts: `RimProduct.splitSphereInterval` (rim charts and handles unchanged),
-  `splitSphereInterval_ne_closedZero`, and `card_filter_badVertexSet_splitSphereInterval`: the bad
-  vertices off the new seam inject into the bad vertices of `D` other than `k`.
-* `standardSphereCertificate_not_split`: why the split is not instantiated on the S³ inhabitant
-  (X118): its hypotheses fail there (one sphere seam, no bad vertex).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-/-- Face kinds of a certificate without sphere seams, read with any number of sphere seams. -/
 def FaceKind.liftNoSphere {n t s : ℕ} (hs : s = 0) (s' : ℕ) : FaceKind n t s → FaceKind n t s'
   | .external i => .external i
   | .torusSeam c b => .torusSeam c b
@@ -93,31 +67,24 @@ section SplitData
 variable (k : Fin D.vertexCount) (P : PieceEmbedding W)
   (e : (ClosureSphere.{u} × Icc (0 : ℝ) 1) ≃ₘ⟮(𝓡 2).prod (𝓡∂ 1), 𝓡∂ 3⟯ P.Piece)
 
-/-- The vertices of the split: vertex `k` becomes the lower half (index `castSucc k`), a new last
-vertex is the upper half, every other vertex is unchanged. -/
 def splitVertex (j : Fin (D.vertexCount + 1)) : Vertex W :=
   if h : (j : ℕ) < D.vertexCount then
     if (⟨j, h⟩ : Fin D.vertexCount) = k then .slim (P.sphereHalf e true) (.sphereInterval e)
     else D.vertex ⟨j, h⟩
   else .slim (P.sphereHalf e false) (.sphereInterval e)
 
-/-- The vertex of `D` containing a vertex of the split. -/
 def splitBase (j : Fin (D.vertexCount + 1)) : Fin D.vertexCount :=
   if h : (j : ℕ) < D.vertexCount then ⟨j, h⟩ else k
 
-/-- The two sides of the middle seam: the lower half (`true`) and the upper half (`false`). -/
 def splitSide (b : Bool) : Fin (D.vertexCount + 1) :=
   cond b (Fin.castSucc k) (Fin.last _)
 
-/-- The faces of the split: the old faces, then the middle sphere twice (its two sides). -/
 def splitFace (f : Fin (D.faceCount + 2)) : Set W.Carrier :=
   if h : (f : ℕ) < D.faceCount then D.face ⟨f, h⟩ else P.sphereLevel e iccMid
 
-/-- The two new face indices (the sides `true` / `false` of the middle seam). -/
 def splitNewFace (b : Bool) : Fin (D.faceCount + 2) :=
   ⟨D.faceCount + cond b 0 1, by cases b <;> simp⟩
 
-/-- The face models of the split. -/
 def splitFaceModel (f : Fin (D.faceCount + 2)) :
     (D.splitFace P e f ≃ₜ Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) ⊕
       (D.splitFace P e f ≃ₜ Circle × Circle) :=
@@ -129,25 +96,20 @@ def splitFaceModel (f : Fin (D.faceCount + 2)) :
     have hf : D.splitFace P e f = P.sphereLevel e iccMid := dite_eq_right h
     .inl ((Homeomorph.setCongr hf).trans (P.sphereLevelHomeomorph e iccMid))
 
-/-- The face kinds of the split (`D` has no sphere seam). -/
 def splitFaceKind (hσ : D.sphereSeamCount = 0) (f : Fin (D.faceCount + 2)) :
     FaceKind n D.torusSeamCount 1 :=
   if h : (f : ℕ) < D.faceCount then (D.faceKind ⟨f, h⟩).liftNoSphere hσ 1
   else .sphereSeam 0 (decide ((f : ℕ) = D.faceCount))
 
 open Classical in
-/-- The owner of an old face in the split: a face of `k` goes to the half containing it. -/
 def splitOwnerOld (f : Fin D.faceCount) : Fin (D.vertexCount + 1) :=
   if D.faceOwner f = k then
     (if D.face f = P.sphereLevel e iccZero then Fin.castSucc k else Fin.last _)
   else Fin.castSucc (D.faceOwner f)
 
-/-- The face owners of the split. -/
 def splitFaceOwner (f : Fin (D.faceCount + 2)) : Fin (D.vertexCount + 1) :=
   if h : (f : ℕ) < D.faceCount then D.splitOwnerOld k P e ⟨f, h⟩
   else D.splitSide k (decide ((f : ℕ) = D.faceCount))
-
-/-! ### Evaluation lemmas -/
 
 theorem splitVertex_castSucc {j : Fin D.vertexCount} (hj : j ≠ k) :
     D.splitVertex k P e (Fin.castSucc j) = D.vertex j := by
@@ -247,8 +209,6 @@ theorem exists_faceModel_of_splitFaceModel (f : Fin D.faceCount)
 
 end SplitData
 
-/-! ### The split vertices -/
-
 section SplitGeometry
 
 variable {D} {k : Fin D.vertexCount} {P : PieceEmbedding W}
@@ -336,13 +296,10 @@ theorem boundaryImage_splitVertex_last :
   rw [splitVertex_last]
   exact P.image_boundary_sphereHalf_false e
 
-/-! ### The split faces -/
-
 theorem iccZero_ne_iccOne : iccZero ≠ iccOne := fun h => by
   have := congrArg Subtype.val h
   norm_num [iccZero, iccOne] at this
 
-/-- The three cases of the owner of an old face. -/
 theorem splitOwnerOld_cases (hv : D.vertex k = .slim P (.sphereInterval e)) (f : Fin D.faceCount) :
     (D.faceOwner f ≠ k ∧ D.splitOwnerOld k P e f = Fin.castSucc (D.faceOwner f)) ∨
       (D.faceOwner f = k ∧ D.face f = P.sphereLevel e iccZero ∧
@@ -549,16 +506,6 @@ theorem splitFace_region_inter (hσ : D.sphereSeamCount = 0) (f : Fin (D.faceCou
 
 end SplitGeometry
 
-/-! ### The split certificate -/
-
-/-- **N3a: the split of an `S² × I` vertex at its middle sphere.** For a certificate without sphere
-seams and a vertex `k = .slim P (.sphereInterval e)` whose rim charts avoid the middle zone
-`P (e (S² × [1/4, 3/4]))`: vertex `k` is replaced by its lower half (index `castSucc k`) and a new last
-vertex, its upper half (same piece type and model `e`, map reparametrized in `t`); the middle sphere
-`t = 1/2` is the one registered sphere seam (collar `(z, s) ↦ P (e (z, 1/2 + s/4))`, side `true` =
-lower half); the faces are the old ones (a face of `k` goes to the half of its end sphere) and the
-two sides of the middle sphere. Handles, edge circles, the circle region, torus seams, ports, arcs,
-loops and rim charts are those of `D`. -/
 def splitSphereInterval (hσ : D.sphereSeamCount = 0) {k : Fin D.vertexCount}
     {P : PieceEmbedding W}
     {e : (ClosureSphere.{u} × Icc (0 : ℝ) 1) ≃ₘ⟮(𝓡 2).prod (𝓡∂ 1), 𝓡∂ 3⟯ P.Piece}
@@ -709,8 +656,6 @@ def splitSphereInterval (hσ : D.sphereSeamCount = 0) {k : Fin D.vertexCount}
   sphereSeam_region_disjoint _ := (middleSeam_target_disjoint hv).2.2.2.1
   sphereSeam_handle_disjoint _ h := (middleSeam_target_disjoint hv).2.2.1 h
 
-/-! ### What the split keeps and what it counts -/
-
 section SplitFacts
 
 variable {D} (hσ : D.sphereSeamCount = 0) {k : Fin D.vertexCount} {P : PieceEmbedding W}
@@ -735,12 +680,10 @@ theorem splitSphereInterval_rimChart : (D.splitSphereInterval hσ hv hrim).rimCh
 
 theorem splitSphereInterval_handle : (D.splitSphereInterval hσ hv hrim).handle = D.handle := rfl
 
-/-- The rim-product clause is carried: the rim charts and handles of the split are those of `D`. -/
 theorem RimProduct.splitSphereInterval (hD : D.RimProduct) :
     (D.splitSphereInterval hσ hv hrim).RimProduct :=
   hD
 
-/-- No closed zero vertex is created. -/
 theorem splitSphereInterval_ne_closedZero (hnz : ∀ j C, D.vertex j ≠ .closedZero C)
     (j : Fin (D.splitSphereInterval hσ hv hrim).vertexCount) (C : ClosedZeroPiece W) :
     (D.splitSphereInterval hσ hv hrim).vertex j ≠ .closedZero C := by
@@ -756,7 +699,6 @@ theorem splitSphereInterval_ne_closedZero (hnz : ∀ j C, D.vertex j ≠ .closed
       exact fun h => by cases h
   exact key j
 
-/-- **The bad vertices of the split off the new seam are bad vertices of `D` other than `k`.** -/
 theorem filter_badVertexSet_splitSphereInterval_subset :
     ((D.splitSphereInterval hσ hv hrim).badVertexSet.filter fun j =>
       ∀ b, j ≠ (D.splitSphereInterval hσ hv hrim).sphereSide ⟨0, Nat.one_pos⟩ b) ⊆
@@ -793,7 +735,6 @@ theorem filter_badVertexSet_splitSphereInterval_subset :
       cases hfk
   · exact (h2 rfl).elim
 
-/-- **The count of N3a**: the bad vertices of the split off the new seam are at most `b(D) - 1`. -/
 theorem card_filter_badVertexSet_splitSphereInterval (hk : k ∈ D.badVertexSet) :
     ((D.splitSphereInterval hσ hv hrim).badVertexSet.filter fun j =>
       ∀ b, j ≠ (D.splitSphereInterval hσ hv hrim).sphereSide ⟨0, Nat.one_pos⟩ b).card + 1 ≤
@@ -811,14 +752,9 @@ end SplitFacts
 
 end DecompositionCertificate
 
-/-! ## The S³ inhabitant (Codex X118) -/
-
-/-- **Why the split is not instantiated on the S³ inhabitant of X118**: its hypotheses fail there —
-the inhabitant has one sphere seam (the split needs none) and no bad vertex (the split needs a bad
-`S² × I` vertex; its two vertices are balls). -/
 theorem standardSphereCertificate_not_split :
     standardSphereCertificate.{u}.sphereSeamCount ≠ 0 ∧
       standardSphereCertificate.{u}.badVertexSet = ∅ :=
   ⟨one_ne_zero, badVertexSet_standardSphereCertificate⟩
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

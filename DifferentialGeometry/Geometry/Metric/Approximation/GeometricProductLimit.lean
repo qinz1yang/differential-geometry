@@ -7,7 +7,7 @@ set_option autoImplicit false
 open Set Metric Real Filter
 open scoped Topology
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 
@@ -147,4 +147,4 @@ theorem PointedGHConverges.exists_controlled_product_of_eventual_reciprocal_loca
   exact ⟨hkn, hdimY, hcompY, hsegY, W, m, w, φ, hφ, hφI,
     hp, hc, hz, hx, hcompW, hsegW, hdimW, e, he, R, ε, hR, heps, g, hg⟩
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

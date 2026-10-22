@@ -5,7 +5,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle
 open DifferentialGeometry.Geometry.Curvature
@@ -96,4 +96,4 @@ theorem ricci_ode_equiv_eq_comp_initial
     (hκ x v) (hι x (U x v))
     ((ι t₀ x).apply_symm_apply (κ t₀ x v)).symm ht
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

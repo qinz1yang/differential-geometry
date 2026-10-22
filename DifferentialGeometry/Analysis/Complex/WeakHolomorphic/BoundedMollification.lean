@@ -13,8 +13,6 @@ namespace DifferentialGeometry.Analysis
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [CompleteSpace V]
 
-/-- Normalized positive bump convolutions of the same globally bounded locally integrable
-function converge in every nonnegative integrable weighted `L¹` norm. -/
 theorem weighted_normed_bump_convolution_sub_tendsto_zero
     (G : ℂ → V) (hG : LocallyIntegrable G volume)
     {B : ℝ} (hB : 0 ≤ B) (hbound : ∀ z, ‖G z‖ ≤ B)

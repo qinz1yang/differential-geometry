@@ -9,7 +9,6 @@ open scoped ContDiff
 
 namespace DifferentialGeometry.Analysis
 
-
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
 

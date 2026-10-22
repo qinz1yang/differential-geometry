@@ -7,7 +7,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle _root_.Manifold Filter Set _root_.MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
@@ -176,6 +176,6 @@ theorem exists_normalized_bounded_distance_scalar_constant
   exact hy.trans_lt ((ENNReal.ofReal_lt_ofReal_iff (by positivity)).2
     (lt_of_le_of_lt (le_max_left D 0) (lt_add_one (max D 0))))
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

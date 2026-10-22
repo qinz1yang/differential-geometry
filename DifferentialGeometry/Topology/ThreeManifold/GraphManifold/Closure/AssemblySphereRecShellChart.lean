@@ -6,26 +6,6 @@ import DifferentialGeometry.Topology.Manifold.CompactLocalDiffeomorph
 import DifferentialGeometry.Topology.Manifold.SpherePolarCoordinates
 import Mathlib.Geometry.Manifold.Instances.Icc
 
-/-!
-# FC42 sphere recursion, packet S3a (tools): a shell glued to a ball is a ball
-
-Lane ASM-SPH. For an injective full-rank map `F₀ : S² × [0, 1] → N` into a three-manifold without
-boundary (smooth, injective, bijective differential everywhere — the data of a lifted `S² × I`
-vertex):
-
-* `exists_partialDiffeomorph_of_sphereIcc`: `F₀` extends to a partial diffeomorphism of `S² × ℝ`
-  defined on an open set containing `S² × [0, 1]`. Pieces: a two-sided collar at each end extending
-  the half collars `F₀ (z, τ)` and `F₀ (z, 1 - τ)` (`exists_smoothTwoSidedCollar_of_halfClosedInterval`),
-  the middle `S² × (0, 1)` (an injective local diffeomorphism there, by the inverse function theorem
-  for manifolds without boundary), glued over the compact `S² × [0, 1]`
-  (`PartialDiffeomorph.exists_gluing_of_isCompact`).
-* `exists_ballChart_of_shell_cap`: if a ball chart `G` of `N` has as boundary sphere the end
-  `F₀ (S² × {0})` and meets the shell only there, then `range F₀ ∪ G (closed ball)` is the closed ball
-  of a ball chart whose boundary sphere is the other end `F₀ (S² × {1})`
-  (`exists_ball_chart_of_recapped_nested_ball_shell`, in polar coordinates `x ↦ (x/‖x‖, 2 - ‖x‖)`).
-  No condition on how the shell and the ball are glued.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -34,7 +14,7 @@ open Set Function Manifold Metric Filter
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 local instance sphereDimShell_ASMSPH :
     Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) :=
@@ -47,15 +27,12 @@ local instance halfChartsShell_ASMSPH :
 local instance halfSmoothShell_ASMSPH : IsManifold (𝓡∂ 1) ∞ (Ico (0 : ℝ) (1 / 2)) :=
   halfClosedInterval_isManifold (by norm_num : (0 : ℝ) < 1 / 2)
 
-/-- The left end of the unit interval. -/
 def iccZero : Icc (0 : ℝ) 1 :=
   ⟨0, le_rfl, zero_le_one⟩
 
-/-- The right end of the unit interval. -/
 def iccOne : Icc (0 : ℝ) 1 :=
   ⟨1, zero_le_one, le_rfl⟩
 
-/-- The inclusion of the half-closed interval `[0, 1/2)` into `[0, 1]`. -/
 def icoToIcc (τ : Ico (0 : ℝ) (1 / 2)) : Icc (0 : ℝ) 1 :=
   ⟨τ.val, τ.2.1, by linarith [τ.2.2]⟩
 
@@ -84,7 +61,6 @@ section Shell
 variable {N : Type*} [TopologicalSpace N] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N]
   [IsManifold (𝓡 3) ∞ N] [T2Space N]
 
-/-- **The collar at the end `0`** of an injective full-rank `S² × [0, 1]`. -/
 theorem exists_collar_of_sphereIcc_zero
     (F₀ : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × Icc (0 : ℝ) 1 → N)
     (hF : ContMDiff ((𝓡 2).prod (𝓡∂ 1)) (𝓡 3) ∞ F₀) (hinj : Injective F₀)
@@ -128,7 +104,6 @@ theorem exists_collar_of_sphereIcc_zero
   exact ⟨d', hwidth, fun p hp => hd p hp⟩
 
 omit [T2Space N] in
-/-- **The middle part**: on `S² × (0, 1)` the map `F₀` is an injective local diffeomorphism. -/
 theorem exists_partialDiffeomorph_of_sphereIcc_middle
     (F₀ : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × Icc (0 : ℝ) 1 → N)
     (hF : ContMDiff ((𝓡 2).prod (𝓡∂ 1)) (𝓡 3) ∞ F₀) (hinj : Injective F₀)
@@ -208,7 +183,6 @@ theorem exists_partialDiffeomorph_of_sphereIcc_middle
   change F₀ (p.1, Set.projIcc (0 : ℝ) 1 zero_le_one p.2) = _
   rw [Set.projIcc_of_mem _ hp]
 
-/-- **An injective full-rank `S² × [0, 1]` extends to a partial diffeomorphism of `S² × ℝ`.** -/
 theorem exists_partialDiffeomorph_of_sphereIcc
     (F₀ : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × Icc (0 : ℝ) 1 → N)
     (hF : ContMDiff ((𝓡 2).prod (𝓡∂ 1)) (𝓡 3) ∞ F₀) (hinj : Injective F₀)
@@ -218,9 +192,7 @@ theorem exists_partialDiffeomorph_of_sphereIcc
       univ ×ˢ Icc (0 : ℝ) 1 ⊆ ψ.source ∧
       ∀ (z : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) (t : Icc (0 : ℝ) 1),
         ψ (z, t.val) = F₀ (z, t) := by
-  -- the collar at the end `0`
   obtain ⟨d₀, hw₀, hd₀⟩ := exists_collar_of_sphereIcc_zero F₀ hF hinj hbij
-  -- the collar at the end `1`, from the reflected shell
   let R : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × Icc (0 : ℝ) 1 →
       Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × Icc (0 : ℝ) 1 := Prod.map id iccReflect
   let F₁ := F₀ ∘ R
@@ -235,9 +207,7 @@ theorem exists_partialDiffeomorph_of_sphereIcc
     rw [mfderiv_comp p (hF.mdifferentiableAt (by simp)) (RD.contMDiff.mdifferentiableAt (by simp))]
     exact (hbij _).comp (RD.mfderivToContinuousLinearEquiv (by simp) p).bijective
   obtain ⟨d₁, hw₁, hd₁⟩ := exists_collar_of_sphereIcc_zero F₁ hF₁ hinj₁ hbij₁
-  -- the middle
   obtain ⟨φm, hφms, hφm⟩ := exists_partialDiffeomorph_of_sphereIcc_middle F₀ hF hinj hbij
-  -- the two end charts
   let φ₀ := d₀.toPartialDiffeomorph
   let L : Diffeomorph ((𝓡 2).prod 𝓘(ℝ, ℝ)) ((𝓡 2).prod 𝓘(ℝ, ℝ))
       (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × ℝ)
@@ -245,7 +215,6 @@ theorem exists_partialDiffeomorph_of_sphereIcc
     (Diffeomorph.refl (𝓡 2) (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) ∞).prodCongr
       reverseLine
   let φ₁ := L.toPartialDiffeomorph.trans d₁.toPartialDiffeomorph
-  -- the glued map
   let g : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × ℝ → N := fun p =>
     if h : p.2 ∈ Icc (0 : ℝ) 1 then F₀ (p.1, ⟨p.2, h⟩) else if p.2 < 0 then φ₀ p else φ₁ p
   let U₀ : Set (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × ℝ) :=
@@ -343,7 +312,6 @@ theorem exists_partialDiffeomorph_of_sphereIcc
   rw [hψ]
   simp only [g, dite_eq_left t.2]
 
-/-- The reflection `r ↦ 2 - r` of the line. -/
 def reverseLineTwo : Diffeomorph 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ℝ ℝ ∞ where
   toFun t := 2 - t
   invFun t := 2 - t
@@ -352,7 +320,6 @@ def reverseLineTwo : Diffeomorph 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ℝ ℝ ∞ where
   contMDiff_toFun := contMDiff_const.sub contMDiff_id
   contMDiff_invFun := contMDiff_const.sub contMDiff_id
 
-/-- The homothety by `2` of `ℝ³`. -/
 def homothetyTwo : PartialDiffeomorph (𝓡 3) (𝓡 3) (EuclideanSpace ℝ (Fin 3))
     (EuclideanSpace ℝ (Fin 3)) ∞ :=
   Diffeomorph.toPartialDiffeomorph
@@ -366,10 +333,6 @@ def homothetyTwo : PartialDiffeomorph (𝓡 3) (𝓡 3) (EuclideanSpace ℝ (Fin
 theorem homothetyTwo_apply (x : EuclideanSpace ℝ (Fin 3)) : homothetyTwo x = (2 : ℝ) • x :=
   rfl
 
-/-- **A shell glued to a ball is a ball.** If a ball chart `G` has as boundary sphere the end
-`F₀ (S² × {0})` of an injective full-rank `S² × [0, 1]` and meets it only on its boundary sphere,
-then the shell and the ball together are the closed ball of a ball chart whose boundary sphere is
-the other end `F₀ (S² × {1})`. -/
 theorem exists_ballChart_of_shell_cap
     (F₀ : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × Icc (0 : ℝ) 1 → N)
     (hF : ContMDiff ((𝓡 2).prod (𝓡∂ 1)) (𝓡 3) ∞ F₀) (hinj : Injective F₀)
@@ -407,7 +370,6 @@ theorem exists_ballChart_of_shell_cap
     intro z r hr
     refine ⟨sphereDirection_pos_smul v z hr, ?_⟩
     rw [norm_smul, Real.norm_eq_abs, abs_of_pos hr, norm_eq_of_mem_sphere, mul_one]
-  -- the images of the shell and of its two boundary spheres
   have himShell : F '' (Metric.closedBall 0 2 \ Metric.ball 0 1) = range F₀ := by
     ext y
     constructor
@@ -457,7 +419,6 @@ theorem exists_ballChart_of_shell_cap
         change 2 - ‖r • (z : EuclideanSpace ℝ (Fin 3))‖ = (t : ℝ)
         rw [hn, hrt]
       exact congrArg F₀ hp
-  -- the homothety and the identity
   let C : PartialDiffeomorph (𝓡 3) (𝓡 3) (EuclideanSpace ℝ (Fin 3)) (EuclideanSpace ℝ (Fin 3)) ∞ :=
     (Diffeomorph.refl (𝓡 3) (EuclideanSpace ℝ (Fin 3)) ∞).toPartialDiffeomorph
   have hCimg : ∀ s : Set (EuclideanSpace ℝ (Fin 3)), C '' s = s := fun s => image_id s
@@ -527,4 +488,4 @@ theorem exists_ballChart_of_shell_cap
 
 end Shell
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

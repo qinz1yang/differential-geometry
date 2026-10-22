@@ -3,7 +3,7 @@ import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottConvergence
 open Filter
 open scoped Topology
 
-namespace GC.MetricGeometry.PointedGHConverges
+namespace DifferentialGeometry.MetricGeometry.PointedGHConverges
 
 universe u v w
 variable {X : ℕ → Type u} {Y : ℕ → Type v} {Z : Type w}
@@ -32,4 +32,4 @@ theorem of_approximate_sources (h : PointedGHConverges q z)
   rw [he] at H
   exact ⟨H⟩
 
-end GC.MetricGeometry.PointedGHConverges
+end DifferentialGeometry.MetricGeometry.PointedGHConverges

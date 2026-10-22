@@ -1,29 +1,17 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySphereCutBallRelocation
 
-/-!
-# Consumers of the cap relocation
-
-* `range_relativeSphereCap_subset_interior`: the caps of a relative sphere capping lie in the
-  interior of the capped carrier (a cap meets the core only along its cut sphere, and the cut
-  spheres avoid the retained torus collars).
-* `SphereCutCapped.exists_capRelocation`: when the capped carrier of a sphere cut is connected
-  (the non-separating case of L2-relative), every cap is moved into a fibre piece of any raw
-  presentation of it, by an isotopy that fixes the boundary throughout.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-/-- The caps of a relative sphere capping lie in the interior of the capped carrier. -/
 theorem range_relativeSphereCap_subset_interior {C Q : CompactCarrier.{u}}
     {B : MixedBoundaryCertificate C} (K : RelativeSphereCapping C Q B) (i : Fin B.sphereCount) :
     range (K.cap i) ⊆ Q.interior := by
@@ -52,7 +40,6 @@ theorem range_relativeSphereCap_subset_interior {C Q : CompactCarrier.{u}}
     norm_num
   exact Set.disjoint_left.mp (B.cross_disjoint k i) h2 (heq ▸ h1)
 
-/-- **Non-separating case: every cap is relocated into a fibre piece.** -/
 theorem SphereCutCapped.exists_capRelocation {W : CompactCarrier.{u}} {S : SphereSeam W} {n : ℕ}
     {E : BoundaryTori W n} (X : SphereCutCapped W S E) [ConnectedSpace X.Q.Carrier]
     (R : RawGraphPresentation X.Q) (i : Fin X.B.sphereCount) :
@@ -65,4 +52,4 @@ theorem SphereCutCapped.exists_capRelocation {W : CompactCarrier.{u}} {S : Spher
       (range_relativeSphereCap_subset_interior X.capping i)
   exact ⟨Ψ, h0, fun t x hx => hfix t x (hU hx), j, b, hrange⟩
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

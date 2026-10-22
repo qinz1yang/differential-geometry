@@ -12,7 +12,6 @@ variable {X : Type*} [TopologicalSpace X] [CompactSpace X] [T2Space X]
   (hheight : ∀ q, r (c q) = q.2.val)
   (hsmall : ∀ x, r x ≤ a → x ∈ range c) (hc : IsEmbedding c)
 
-
 def doubleRealSeamHomeomorph :
     {q : B × ℝ | |q.2| < a} ≃ₜ {z : Double B | |doubleHeight B r hr z| < a} :=
   (show {q : B × ℝ | |q.2| < a} ≃ₜ B × Ioo (-a) a from
@@ -24,12 +23,10 @@ def doubleRealSeamHomeomorph :
       continuous_invFun := by fun_prop }).trans
     (doubleSeamHomeomorph B r hr hz hn c hheight hsmall hc)
 
-
 theorem doubleHeight_realSeamHomeomorph (q : {q : B × ℝ | |q.2| < a}) :
     doubleHeight B r hr (doubleRealSeamHomeomorph B r hr hz hn c hheight hsmall hc q).val =
       q.val.2 :=
   doubleHeight_seamHomeomorph B r hr hz hn c hheight hsmall hc _
-
 
 def doubleSeamPatch (ha : 0 < a) (b : B) : OpenPartialHomeomorph (B × ℝ) (Double B) :=
   let P : Opens (B × ℝ) := ⟨{q | |q.2| < a}, isOpen_lt continuous_snd.abs continuous_const⟩
@@ -41,17 +38,14 @@ def doubleSeamPatch (ha : 0 < a) (b : B) : OpenPartialHomeomorph (B × ℝ) (Dou
   (P.openPartialHomeomorphSubtypeCoe ⟨p⟩).symm.trans
     (s.toOpenPartialHomeomorph.trans (W.openPartialHomeomorphSubtypeCoe ⟨s p⟩))
 
-
 theorem doubleSeamPatch_source (ha : 0 < a) (b : B) :
     (doubleSeamPatch B r hr hz hn c hheight hsmall hc ha b).source = {q | |q.2| < a} := by
   simp [doubleSeamPatch]
-
 
 theorem doubleSeamPatch_target (ha : 0 < a) (b : B) :
     (doubleSeamPatch B r hr hz hn c hheight hsmall hc ha b).target =
       {z | |doubleHeight B r hr z| < a} := by
   simp [doubleSeamPatch]
-
 
 theorem doubleSeamPatch_apply (ha : 0 < a) (b : B) {q : B × ℝ} (hq : |q.2| < a) :
     doubleSeamPatch B r hr hz hn c hheight hsmall hc ha b q =
@@ -64,12 +58,10 @@ theorem doubleSeamPatch_apply (ha : 0 < a) (b : B) {q : B × ℝ} (hq : |q.2| < 
     ((P.openPartialHomeomorphSubtypeCoe ⟨p⟩).symm q)).val = _
   rw [hh]
 
-
 theorem doubleHeight_seamPatch (ha : 0 < a) (b : B) {q : B × ℝ} (hq : |q.2| < a) :
     doubleHeight B r hr (doubleSeamPatch B r hr hz hn c hheight hsmall hc ha b q) = q.2 := by
   rw [doubleSeamPatch_apply B r hr hz hn c hheight hsmall hc ha b hq]
   exact doubleHeight_realSeamHomeomorph B r hr hz hn c hheight hsmall hc _
-
 
 theorem doubleSeamPatch_symm_height (ha : 0 < a) (b : B) {z : Double B}
     (hz' : |doubleHeight B r hr z| < a) :
@@ -124,7 +116,6 @@ theorem doubleSeamPatch_of_nonpos (ha : 0 < a) (b : B) {q : B × ℝ}
       exact Prod.ext rfl (Subtype.ext heq)
     rw [hp]
     exact double_seam B ⟨_, hz _ ((hheight _).trans ht)⟩
-
 
 theorem doubleSeamPatch_transition_apply (ha : 0 < a) (b b' : B) {q : B × ℝ}
     (hq : q ∈ ((doubleSeamPatch B r hr hz hn c hheight hsmall hc ha b).trans

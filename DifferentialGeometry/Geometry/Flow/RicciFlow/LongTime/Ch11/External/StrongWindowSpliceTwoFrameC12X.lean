@@ -1,17 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.External.StrongWindowSpliceAffineC12X
 
-/-!
-# Splice: strong neck from two frames (C12X, S16 `hwin` far branch; O-C12X-S16H G4e3)
-
-The flow `S` is read in one tube `W` (open in a neck buffer) through `Ψ : W → M`, in two
-normalizations: before the surgery time `t₀` by `r⁻²` (`v ∈ [-θ, 0]`) and after it by `q`
-(`τ ∈ [0, τt]`), close in each to the shrinking cylinder (its own reference).  With
-`|q r² - 1|` and the closeness small, the point `Ψ u` at time `t = t₀ + τt / q` is the center
-of a strong `ε`-neck (`exists_strongNeck_of_two_frames_C12X`): the target embedding is
-`Ψ ∘ A`, `A z = (z.1, u + λ z.2)` with `λ = (R / q)^{-1/2}`; the scalar estimate makes the time
-shift small and the axial mismatch is `c = q r²` (G4c2).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -19,21 +7,19 @@ noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 private local instance s16h_sphereDim6 : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) :=
   ⟨by simp [ThreeSpace]⟩
 
 universe u
 
-/-- **Exact frame identity for the flow.**  For `f = Ψ ∘ A`, the normalized pullback at target
-time `s` is `A^*(κ · Ψ^*(Q₀ · S(T')))` when `R = κ Q₀` and `t + s / R = T'`. -/
 theorem strongNeckNormalizedMetric_eq_affine_C12X {M : Type u} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M] {D : RealTimeInterval}
     (S : SolutionOn (I := I3) (M := M) D) {ε δ uc lam : ℝ} {hlam : lam ≠ 0}
@@ -69,8 +55,6 @@ theorem strongNeckNormalizedMetric_eq_affine_C12X {M : Type u} [TopologicalSpace
   rw [hR]
   ring
 
-/-- One frame at one target time: if the target metric is `A^*(κ · G)` and the model is
-`A^*(κ · cylW v)`, closeness of `G` to `cylW v` on the band transfers with factor `√(κ⁻¹ ^ m)`. -/
 private theorem s16h_frame_close {ε δ uc lam η : ℝ} {hlam : lam ≠ 0}
     {W : TopologicalSpace.Opens (neckBuffer δ)}
     {hW : ∀ z : spatialNeckBuffer ε, ∃ h : s16hAffine_C12X uc lam hlam z.val ∈ neckBuffer δ,
@@ -107,8 +91,6 @@ private theorem s16h_small_arith {η δ₂ K κ a b : ℝ} {p : ℕ} (hη : 0 < 
   · linarith
 
 set_option maxHeartbeats 400000 in
--- the pre/post case analysis elaborates two explicit frame identities (200000 times out)
-/-- **Strong neck from two frames.**  See the module docstring. -/
 theorem exists_strongNeck_of_two_frames_C12X {ε μ Θ : ℝ} (hε : 0 < ε) (hε11 : ε < 1 / 11)
     (hμ : 0 < μ) (hΘ : Θ < 1) :
     ∃ η : ℝ, 0 < η ∧ ∃ p : ℕ, ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
@@ -166,7 +148,6 @@ theorem exists_strongNeck_of_two_frames_C12X {ε μ Θ : ℝ} (hε : 0 < ε) (h�
   have hκhi : κ ≤ K + 1 := by linarith only [hsc.2, hinvτK, hη8]
   have hκ : 0 < κ := by linarith only [hκlo]
   have hRq : R = κ * q := by rw [hκdef]; field_simp
-  -- the stretch `λ = κ^{-1/2}`
   set lam : ℝ := (Real.sqrt κ)⁻¹ with hlamdef
   have hsq : 0 < Real.sqrt κ := Real.sqrt_pos.mpr hκ
   have hlam0 : 0 < lam := inv_pos.mpr hsq
@@ -266,7 +247,7 @@ theorem exists_strongNeck_of_two_frames_C12X {ε μ Θ : ℝ} (hε : 0 < ε) (h�
       exact ⟨hsm.2.2, hδ₂⟩
   · intro s hs m hm x
     by_cases hp : t + s / R < t₀
-    · -- before the surgery: the `r⁻²` frame
+    ·
       set v := (t + s / R - t₀) / r ^ 2 with hvdef
       have hr2 : 0 < r ^ 2 := pow_pos hr 2
       have hsR : -R⁻¹ ≤ s / R := by
@@ -316,7 +297,7 @@ theorem exists_strongNeck_of_two_frames_C12X {ε μ Θ : ℝ} (hε : 0 < ε) (h�
       have hcl := s16h_frame_close (hW := hWA) _ _ hκf _ _ hid hcyl.symm m x
         (hpre v hv m (hm.trans le_rfl) (A x) (hbandA x))
       exact hcl.trans_lt (hfac κf hκfge m hm)
-    · -- after the surgery: the `q` frame
+    ·
       set τ := q * (t + s / R - t₀) with hτdef
       have hsR0 : s / R ≤ 0 := div_nonpos_of_nonpos_of_nonneg hs.2 hR0.le
       have hτ : τ ∈ Icc 0 τt := by
@@ -355,4 +336,4 @@ theorem exists_strongNeck_of_two_frames_C12X {ε μ Θ : ℝ} (hε : 0 < ε) (h�
         (hpost τ hτ m (hm.trans le_rfl) (A x) (hbandA x))
       exact hcl.trans_lt (hfac κ (by linarith only [hκlo]) m hm)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

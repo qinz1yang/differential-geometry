@@ -6,7 +6,7 @@ noncomputable section
 open Set Function Bundle Manifold TopologicalSpace DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Topology
 open DifferentialGeometry.Topology.Manifold.Attachment DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.PDE.RicciFlow.StandardCap
+open DifferentialGeometry.RicciFlow.StandardCap
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Geometry.Neck.normalizedDatum
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)

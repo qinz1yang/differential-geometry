@@ -1,28 +1,16 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.SolidTorusCertificateSTR
-
-/-!
-# S-SOLIDTORUS4 (suffix `_STR`), G7c consumer
-
-The geometry under the certificate is not vacuous: next to `strongCertificate_STR` the circle region
-contains the actual point `p*` over `q* = (7/8) i`, the face facts have two actual endpoints on the
-same ball face whose whole rims are disjoint, non-empty circle fibres over the distinct corner
-points `q±`, and the descended face equation has `b' ≠ 0` at both endpoints.
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.SolidTorusCertificateSTR
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-namespace GC.GraphManifold.Assembly.FC39P0.SolidTorusSTR
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.SolidTorusSTR
 
-open GC.GraphManifold.Assembly.FC39P0.SolidTorusSTI GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.SolidTorusSTI DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
-/-- **The boundary-route acceptance instance, non-vacuously**: the strong certificate, a non-empty
-circle region, and two actual corner incidences on the same ball face. -/
 theorem certificate_nonvacuous_STR :
     Nonempty (StrongCertificate Wc X135Radial.boundary) ∧
       rows_STR.circle.region.Nonempty ∧
@@ -38,4 +26,4 @@ theorem certificate_nonvacuous_STR :
         Exists.imp (fun _ hb => ⟨hb.1, hb.2.1, hb.2.2.1, hb.2.2.2.1, hb.2.2.2.2.2.1⟩) h)
         corner_incidences_STR⟩
 
-end GC.GraphManifold.Assembly.FC39P0.SolidTorusSTR
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.SolidTorusSTR

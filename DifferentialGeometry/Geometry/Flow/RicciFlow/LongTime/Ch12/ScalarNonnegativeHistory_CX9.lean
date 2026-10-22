@@ -5,27 +5,18 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryPart
 
 set_option autoImplicit false
 
-/-!
-# CH12-CX9: propagation from an arbitrary nonnegative slice
-
-The finite-history induction starts at the active stage of the chosen time.
-Earlier stages are unrestricted. The tower comparison uses actual stage equality
-and metric `HEq`, so it also identifies total volumes on different carriers.
--/
-
 noncomputable section
 
 open Set Filter MeasureTheory DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open GC.LongTime
+open DifferentialGeometry.Integral.Measure DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff ENNReal Topology
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- Smooth propagation within one history stage, from any time in its domain. -/
 theorem stage_nonnegative_volume_CX9 (H : ObservedHistory.{u})
     (j : Fin (H.eventCount + 1)) {a b : ℝ}
     (ha : a ∈ H.stageDomain j) (hb : b ∈ H.stageDomain j) (hab : a ≤ b)
@@ -52,13 +43,11 @@ theorem stage_nonnegative_volume_CX9 (H : ObservedHistory.{u})
         (fun t ht => ⟨ha.1.trans_lt ht.1, ht.2.trans_le hb.2⟩) hinit
     · exact ⟨hinit, le_rfl⟩
 
-/-- A stage's initial time belongs to its domain. -/
 theorem stage_start_mem_CX9 (H : ObservedHistory.{u}) (j : Fin (H.eventCount + 1)) :
     H.time j ∈ H.stageDomain j := by
   have h := H.activeStage_mem (H.stageTime j)
   rwa [H.activeStage_stageTime] at h
 
-/-- The left endpoint is a lower bound for every time in a stage domain. -/
 theorem stage_start_le_CX9 (H : ObservedHistory.{u}) (j : Fin (H.eventCount + 1))
     {t : ℝ} (ht : t ∈ H.stageDomain j) : H.time j ≤ t := by
   cases j using Fin.lastCases with
@@ -69,7 +58,6 @@ theorem stage_start_le_CX9 (H : ObservedHistory.{u}) (j : Fin (H.eventCount + 1)
     simp only [ObservedHistory.stageDomain, Fin.lastCases_castSucc, mem_Ico] at ht
     exact ht.1
 
-/-- Finite-history propagation, with no hypothesis before the starting time. -/
 theorem history_nonnegative_volume_CX9 (H : ObservedHistory.{u})
     {parameters : CutoffParameters}
     (records : ∀ i : Fin H.eventCount, GeometricCutoffRecord H i parameters)
@@ -129,7 +117,6 @@ theorem history_nonnegative_volume_CX9 (H : ObservedHistory.{u})
       ht (stage_start_le_CX9 H _ ht) hnext
     exact ⟨hs, hv.trans hvnext⟩
 
-/-- Transport scalar and total-volume assertions along actual stage/metric identifications. -/
 theorem nonnegative_volume_transport_CX9 {A B : OrientedThreeStage.{u}}
     (hAB : A = B) {gA : A.Metric} {gB : B.Metric} (hg : HEq gA gB) {V : ℝ≥0∞}
     (h : (∀ x, 0 ≤ metricScalarAt gA x) ∧
@@ -140,7 +127,6 @@ theorem nonnegative_volume_transport_CX9 {A B : OrientedThreeStage.{u}}
   cases eq_of_heq hg
   exact h
 
-/-- A regular slice agrees with the corresponding slice in any sufficiently long tower history. -/
 theorem regularSlice_tower_identification_CX9 {P : OrientedThreeStage.{u}} {g : P.Metric}
     {O : ObservationTower P g} (s : RegularSlice O) (n : ℕ) (hn : s.time ≤ (n : ℝ)) :
     let H := O.history n
@@ -164,9 +150,8 @@ theorem regularSlice_tower_identification_CX9 {P : OrientedThreeStage.{u}} {g : 
   rw [hj] at hr
   exact ⟨hs, hm.trans hr⟩
 
-/-- Nonnegative scalar curvature persists and physical total volume cannot increase. -/
 theorem regularSlice_nonnegative_volume_CX9 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     (s₀ s : RegularSlice F.observation) (ht : s₀.time ≤ s.time)
     (h₀ : ∀ x, 0 ≤ metricScalarAt s₀.metric x) :
     (∀ x, 0 ≤ metricScalarAt s.metric x) ∧ sliceTotalVolume_S10 s ≤ sliceTotalVolume_S10 s₀ := by
@@ -187,4 +172,4 @@ theorem regularSlice_nonnegative_volume_CX9 {P : OrientedThreeStage.{u}} {g : P.
     (H.activeStage_mono ht) s.time (H.activeStage_mem b) ht
   exact nonnegative_volume_transport_CX9 he.symm hm.symm hend
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

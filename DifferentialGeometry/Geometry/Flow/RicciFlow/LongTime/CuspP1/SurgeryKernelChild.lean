@@ -3,19 +3,14 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildCapGro
 
 set_option autoImplicit false
 
-/-!
-# CP1-D2 (G2b): a retained core component injects `π₁` into the post-surgery slice
--/
-
 noncomputable section
 open Set Manifold DifferentialGeometry.Topology DifferentialGeometry.Topology.VanKampen
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology GC.Topology GC.Surgery
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Topology DifferentialGeometry.RicciFlow.Surgery
 
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- The inclusion of a clopen subset `π₁`-injects. -/
 theorem injective_clopen_subtype_CPD2 {Y : Type*} [TopologicalSpace Y] (S : Set Y)
     (hS : IsClopen S) (x : S) :
     Function.Injective (FundamentalGroup.map (subsetToAmbient S) x) := by
@@ -41,7 +36,6 @@ section Child
 
 variable {P Q D N : OrientedThreeStage.{u}} (E : SmoothCutCapTransition P Q D N)
 
-/-- A component of a (locally connected) post-surgery slice is clopen. -/
 theorem isClopen_component_CPD2 (c : ConnectedComponents Q.Carrier) :
     IsClopen {y : Q.Carrier | ConnectedComponents.mk y = c} := by
   have : LocallyConnectedSpace Q.Carrier := ChartedSpace.locallyConnectedSpace ThreeSpace Q.Carrier
@@ -49,7 +43,6 @@ theorem isClopen_component_CPD2 (c : ConnectedComponents Q.Carrier) :
   exact (isClopen_discrete ({c} : Set (ConnectedComponents Q.Carrier))).preimage
     ConnectedComponents.continuous_coe
 
-/-- core component `→` post-surgery slice -/
 def childCoreToQ_CPD2 (c : ConnectedComponents Q.Carrier) : C(E.ChildCore c, Q.Carrier) :=
   ⟨fun y => (E.childCoreInclusion c y).1,
     continuous_subtype_val.comp (E.childCoreInclusion c).continuous⟩
@@ -98,4 +91,4 @@ theorem injective_childCoreToQ_CPD2 (c : ConnectedComponents Q.Carrier) (x : E.C
 
 end Child
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

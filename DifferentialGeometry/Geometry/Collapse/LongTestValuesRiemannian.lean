@@ -4,28 +4,6 @@ import DifferentialGeometry.Geometry.Comparison.Toponogov.EscapingRadialArms
 import DifferentialGeometry.Analysis.InnerProductSpace.DirectionalSaturation
 import DifferentialGeometry.Geometry.Metric.L2Product
 
-/-!
-# FC16: long tests control coordinate values (Riemannian form)
-
-Blueprint 207B, FC16 (`lem:fibration-adapted-values`, B:1036–1124), for a complete smooth
-Riemannian manifold. The metric part is W4-FCa's `norm_coordinate_value_sub_le_of_long_tests`;
-this file supplies its Riemannian step `hstep`:
-
-* `axis_lift_slope_lower_bound` (metric): a lift `q` of the axis point `(s eₐ, z₀)` lies at
-  distance `s ± 2δ` from `p`, and every point of `B(p, R)` sees it with coordinate slope at least
-  `1 - (2R + 4δ)/(s - R - 2δ)`.
-* `abs_sub_le_of_direction_saturation` (Riesz): a differential of norm at most `1 + α` that
-  takes a value at least `1 - ε` on a unit vector `w` differs from `g(w, ·)` by at most
-  `√(4ε + ε²)` in norm.
-* `norm_coordinate_value_sub_le_of_long_tests_riemannian`: FC16. The step integrates the
-  saturated test along the radial minimizing segment from `p` to `x`
-  (`abs_sub_le_of_minimizingDirection_test`, upper first variation only).
-
-Strengthenings: the row's hypothesis `ε ≤ 1` is not needed; the adapted test is assumed
-componentwise (implied by the row's vector test); `η` need only be differentiable on
-`B(p, R)` (the row assumes `C¹`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -37,11 +15,10 @@ open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Geometry.Topology
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Comparison.Toponogov
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-/-- **Axis lifts (metric part of FC16's step).** -/
 theorem axis_lift_slope_lower_bound {X Z : Type*} [MetricSpace X] [MetricSpace Z] {k : ℕ}
     (u : X → EuclideanSpace ℝ (Fin k)) (z : X → Z) {p q y : X} {z₀ : Z} {R s T δ : ℝ}
     (a : Fin k) (hδ : 0 ≤ δ) (hs : 2 * R + 4 * δ < s) (hup : u p = 0) (hzp : z p = z₀)
@@ -133,9 +110,6 @@ variable [RiemannianBundle (fun x : M => TangentSpace I x)]
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)] in
-/-- **Riesz step of FC16.** A differential of `g`-norm at most `1 + α` taking a value at least
-`1 - ε` (with `α ≤ ε`) on a `g`-unit vector `w` differs from `g(w, ·)` by at most `√(4ε + ε²)`
-in `g`-norm. -/
 theorem abs_sub_le_of_direction_saturation (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) g) {f : M → ℝ} {x : M} {α ε : ℝ} (hαε : α ≤ ε)
     (hε : 0 ≤ ε)
@@ -169,13 +143,6 @@ theorem abs_sub_le_of_direction_saturation (g : SmoothRiemannianMetric I M)
   exact (abs_real_inner_le_norm _ _).trans
     (mul_le_mul_of_nonneg_right hR (norm_nonneg X))
 
-/-- **FC16 (Riemannian).** On a complete smooth Riemannian manifold, a product approximation
-`φ = (u, z)` of distortion `δ` with coverage to `δ` on `B(p, T)` (the row's `H`), and `η : M → ℝᵏ` whose
-components are differentiable on `B(p, R)` with differentials of norm at most `1 + α` and pass
-the adapted test along EVERY minimizing unit direction of every segment from `B(p, R)` to
-`B(p, T)` (the row's `H`) of length greater than `R`, satisfy
-`‖η x - η p - u x‖ ≤ √k (R K + 4δ + (R + δ)² / (2(s - (R + δ))))` on `B(p, R)`,
-`K = √(4ε + ε²)`, `ε = α + (2R + 4δ)/(s - R - 2δ)`. -/
 theorem norm_coordinate_value_sub_le_of_long_tests_riemannian (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) g) {k : ℕ} {Z : Type*} [MetricSpace Z]
     (u : M → EuclideanSpace ℝ (Fin k)) (z : M → Z) (η : M → EuclideanSpace ℝ (Fin k))

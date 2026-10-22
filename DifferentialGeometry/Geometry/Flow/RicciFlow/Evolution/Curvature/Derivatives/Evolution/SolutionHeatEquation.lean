@@ -17,7 +17,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff BigOperators
@@ -210,4 +210,4 @@ theorem towerHeatSolution_any
       isSolutionOn_tailRestrict (I := I) hS halphat0 ht0omega
   exact towerHeatBoundOn_of_solution (I := I) S' hS' k
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

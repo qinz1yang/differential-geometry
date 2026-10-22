@@ -1,19 +1,12 @@
 import DifferentialGeometry.Geometry.Metric.Approximation.RankTwoRegrouping
 
-/-!
-# The transverse coordinate bound on an actual rank-two splitting
-
-A length-two minimizing prefix nearly saturating one coordinate has small
-transverse coordinate. Both endpoints remain in the source ball of the same KL map.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Metric
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 private theorem rankTwo_transverse_bound {ν e : ℝ} (he : 0 ≤ e) (he1 : e < 1)
     (hν : 0 ≤ ν) (hνe : ν ≤ e) (v : EuclideanSpace ℝ (Fin 2))
@@ -53,4 +46,4 @@ theorem rankTwo_transverse_coordinate_bound
 
 end KleinerLottApprox
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

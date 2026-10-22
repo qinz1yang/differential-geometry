@@ -7,9 +7,9 @@ noncomputable section
 open Filter Manifold Set
 open scoped Topology Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Toponogov
 
 universe u
@@ -208,7 +208,6 @@ theorem finite_horn_end_angle_of_depth :
   obtain ⟨d, hd, hmono'⟩ := hmono g H hdepth
   exact finite_horn_end_angle_of_monotone H d hd hmono'
 
-
 omit [SigmaCompactSpace W] in
 theorem finiteHorn_end_angle_monotone_of_endRay_dist_lt_sum
     (g : SmoothRiemannianMetric I3 W) (H : FiniteHorn g)
@@ -240,5 +239,4 @@ theorem finiteHorn_end_angle_monotone_of_endRay_dist_lt_sum
   rw [endRayLength, endRayLength, hfun]
   exact hfull a b
 
-
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

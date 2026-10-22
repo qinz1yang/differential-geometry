@@ -4,11 +4,11 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.ConjugateHeat.RicciS
 
 noncomputable section
 open Set Filter MeasureTheory
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open DifferentialGeometry.CheegerGromovCompactness CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Tensor.Coordinates DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Entropy
+open DifferentialGeometry.RicciFlow.Entropy
 open scoped _root_.Manifold ContDiff _root_.Topology NNReal
 universe u uH
 variable {n : ℕ} {H : Type uH} [TopologicalSpace H]
@@ -251,4 +251,4 @@ theorem backward_flow_reducedLength_limit_gradientRicciSoliton_and_hamiltonNorma
     F hF p tau htau q L Phi R G hG hmetric hT ell hell hLip hescape hconv hcomplete hr x
   simpa only [reverseFamily, flowG, normGradSqFun_def, DifferentialGeometry.Geometry.Connection.gradient_eq_gradFun] using h
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

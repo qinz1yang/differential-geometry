@@ -1,23 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6LimitKappaP6B
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.A13bSeedVolume
 
-/-!
-# P6 / L8c：只用局部 κ 的古代 pointed 极限（带 survivor maps）（O-CH11-P6B G2，后缀 `_P6B`）
-
-树内 `exists_ancient_pointed_flow_limit_with_survivor_maps_of_isTracedRegion`
-（`ST/TracedRegionAncientLimitData.lean:321`）要**全局** noncollapse `hnc`（任意点、任意 `v ≤ t n`）。
-它只在两处用到 `hnc`：(1) 终端时刻的 `hvolX`；(2) 输出的局部流 `hnc` 合取。这里把两处都局部化：
-
-* (1) 换成**基点处一个种子体积** `vol B(y n, r₀/√R n) ≥ w (r₀/√R n)³`，经树内
-  `FILL910.hvol_of_traced_seed`（A13b 的 L3，Bishop–Gromov + traced region 曲率界）给出 `hvolX`；
-* (2) 换成 **trace-local κ**：只要求 `B_{t n}(y n, D/√R n)` 中点的 backward trace（深度 `T/R n`）上
-  scale `≤ ρnc n` 的 controlled 球有 `κ r³ ≤ vol`，经 M8 单步
-  `volume_ball_ge_of_survivor_maps_of_traced_kappa_P6B` 给出输出 `hnc`（`radii = ρnc n √R n`）。
-
-结论与树内定理逐字相同（`ρ * √R n` 换成 `ρnc n * √R n`）：局部流 `W, h`、survivor maps、局部 `hnc`、
-完备连通 pointed 极限 `P`、古代流 `G`（`(−∞, 0]`）与光滑局部收敛。证明照抄树内证明，只改 (1)(2)。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -27,7 +10,7 @@ open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open private ObservedHistory.isScaledSurvivorData
   ObservedHistory.exists_isScaledSurvivorData_of_isTracedRegion from
@@ -53,8 +36,6 @@ private local instance {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpac
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (Geometry.isSigmaCompact_of_isOpen ThreeModel U.isOpen)
 
-/-- **L8c**：traced regions（所有 `A, T`）+ 基点种子体积 + trace-local κ ⇒ 带 survivor maps 与局部
-`hnc` 的古代 pointed 极限（树内 `:321` 的局部版，无全局 noncollapse）。 -/
 theorem exists_ancient_pointed_flow_limit_with_survivor_maps_of_traced_seed_P6B
     (H : ℕ → ObservedHistory.{u}) (t : ∀ n, Icc (0 : ℝ) (H n).horizon)
     (y : ∀ n, ((H n).stageAt (t n)).Carrier) (R : ℕ → ℝ) (hR : ∀ n, 0 < R n)
@@ -268,7 +249,6 @@ theorem exists_ancient_pointed_flow_limit_with_survivor_maps_of_traced_seed_P6B
       (ObservedHistory.comp_inclusion_eq_of_backward_maps (H n) hat₁ hat₂ f₁ hc₁ hl₁ f₂ hc₂ hl₂ _
         hja₁ hja₂
         hjt)
-  -- (1) 局部化：终端体积由基点种子 + traced region 给出（A13b 的 L3）
   have hvolX := FILL910.hvol_of_traced_seed H t y R hR (fun k => 2 * ((k + 2 : ℕ) : ℝ)) K
     (fun k => hKev k) hr₀ hw hseed
   refine ⟨W, h, fun k => ?_, exists_ancient_pointed_flow_limit_of_local_solutions X hcompact
@@ -280,7 +260,6 @@ theorem exists_ancient_pointed_flow_limit_with_survivor_maps_of_traced_seed_P6B
   · have := hs.1
     push_cast at this ⊢
     linarith
-  -- (2) 局部化：输出 `hnc` 由 trace-local κ 给出（M8 单步）
   intro σ hσ z r hr hrρ hsub hcpt hcurv
   have hlow := (hsub ⟨le_rfl, by nlinarith⟩).1
   obtain ⟨a, hat, ha, f, hf, hinj, hc, hlast, hp⟩ := hn.2.2.2.2.2
@@ -299,4 +278,4 @@ theorem exists_ancient_pointed_flow_limit_with_survivor_maps_of_traced_seed_P6B
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

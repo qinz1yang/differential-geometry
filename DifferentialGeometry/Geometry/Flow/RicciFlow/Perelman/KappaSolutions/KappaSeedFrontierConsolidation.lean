@@ -4,7 +4,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle _root_.DifferentialGeometry.Manifold Set
 open DifferentialGeometry.Geometry.Curvature
@@ -110,6 +110,6 @@ theorem exists_anchored_scalar_bound_of_nonpos
           F.S.scalar 0 q ≤ C :=
   (kLimHarnackCollapseBound_of_nonpos (I := I) hdim hkappa).2 v D hv hD
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

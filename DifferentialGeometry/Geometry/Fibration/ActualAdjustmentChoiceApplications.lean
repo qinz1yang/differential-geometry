@@ -1,24 +1,13 @@
 import DifferentialGeometry.Geometry.Fibration.ActualAdjustmentChoice
 import DifferentialGeometry.Geometry.Fibration.ActualGlobalDerivativeApplications
 
-/-!
-# Consumers of GAF01 on the actual constants
-
-* `gaf01_cfs31_inputs`: the choice of `gaf01_row` supplies exactly the (MB) hypotheses
-  `hc₁0 … ht₃` of CFS31's sequential cutoff assembly `actualCloud_cutoff_sequence` for
-  `N = gafMultiplicity`, `P = cgpProfileBound` and the tube radii `σ_j = Σ_j`.
-* `gaf01_derivative_bound`: on every `LocalChartPackets` with CGP02's parameter ranges, the actual
-  `𝓔⁰` is smooth and `‖d𝓔⁰(v)‖ ≤ L₀ √(g_x(v, v))` for GAF01's `L₀ = gafDerivativeBound`, so CFS20's
-  hypothesis `‖D𝓔⁰‖ ≤ L₀` is produced, not assumed.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -31,8 +20,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-- **GAF01 ⇒ CFS31 (MB)**: one choice with `c₃ < c_adjust` meeting CFS31's (MB) hypotheses
-verbatim (`c₁ = c 0`, `c₂ = c 1`, `c₃ = c 2`, `t₂ = t 1`, `t₃ = t 2`, `σ 1 = Σ₂`, `σ 2 = Σ₃`). -/
 theorem gaf01_cfs31_inputs (K : ℕ) (C : Fin 3 → ℝ) (hC : ∀ j, 0 < C j) {cadj : ℝ}
     (hcadj : 0 < cadj) :
     ∃ (c S : Fin 3 → ℝ) (t₂ t₃ : ℝ), c 2 < cadj ∧ 0 ≤ c 0 ∧ 0 ≤ c 1 ∧ 0 ≤ c 2 ∧
@@ -55,26 +42,21 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
 
-/-- The model metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricN_GAF
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPackets`, as a named local instance. -/
 local instance instChartedN_GAF
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricC_GAF
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- **GAF01's `L₀` is produced by CGP02**: on `LocalChartPackets` with CGP02's parameter ranges the
-actual `𝓔⁰` is smooth with `‖d𝓔⁰(v)‖ ≤ gafDerivativeBound · √(g_x(v, v))`. -/
 theorem gaf01_derivative_bound
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)

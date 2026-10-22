@@ -1,37 +1,12 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeBase
 
-/-!
-# EDP02's (ELoc) for EVERY preimage of the ratio base, on the chain object (no (JA), no `P₀`)
-
-Blueprint `master207B.tex`, EDP02 (B:6762–6765, B:6797–6825: "For EVERY `p ∈ X₂` and every
-witnessing base index `i`: `|η_i(p)| < 4.01Δ`, `t(p) < 4.01Δ`, `p ∈ U₂`"), used by FDC02
-(B:7259–7277) to show that EVERY point of `M₂ ∩ X₂` satisfies FDC01's hypotheses. The witness is
-only the RATIO condition `v_i > .9R_i`, `|u_i| < 4Δ v_i` (no exact marker, no GAF05 patch clause).
-
-ROUTE: segment (AM0) at `E` makes `ζ_i ≠ 0` (so `q ∈ U_i`); the strict error gives
-`ζ_i > .9 − 1.0001c₃ > .898` and `ζ_i|η_i| < 4Δ(ζ_i + 1.0001c₃) + 1.0001c₃`, hence `|η_i| < 4.01Δ`
-for `Δ ≥ 2` (GAF06 and GAF01's (JA) are not used); the height splits at `t = 8Δ` as in
-`Gaf02Chain.vertical_height_FDC`, with `z₀ ≥ 3ζ_i/4 ≥ .6` above `8Δ` (EDP02's
-`β = (1 + 2P₀)d` is not used).
-
-* Numbers: `fdc02_ratio_numbers_FDC`, `fdc02_height_high_numbers_weak_FDC`.
-* `Gaf02Chain.ratio_original_FDC` (`q ∈ U_i`, `ζ_i > .898`, `|η_i| < 4.01Δ`),
-  `Gaf02Chain.ratio_height_FDC` (`q ∈ V` ⇒ `t < 4.01Δ`), `Gaf02Chain.ratio_localization_FDC`
-  (both, and `ζ_i = 1`), `Gaf02Chain.stageTwo_ratio_localization_FDC` (the same with the ratio
-  condition read on `π₂E q`).
-* `Gaf02Chain.edgePiece_eq_witnessed_FDC` (FDC02's set identity, kernel form): for `M₂` on which
-  FDC01 holds (every point of `M₂ ∩ V` satisfying FDC01's hypotheses at some `i` has an exact
-  witness `v_k(E x) = R_k`, `|u_k(E x)| < 4ΔR_k`), `M₂ ∩ X₂` equals the witnessed piece
-  `M₂ ∩ V ∩ {∃ k, v_k(E x) = R_k, |u_k(E x)| < 4ΔR_k}` (`W₂ = C.finalBase_BAS 1`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -47,8 +22,6 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] LocalChartPackets.instMetricN LocalChartPackets.instChartedN
   LocalChartPackets.instMetricC
 
-/-- **The ratio numbers**: `a > .9`, `a < ζ + k`, `u < 4Δa`, `ζ|η| < u + k` (`k ≤ 1.0001/512`,
-`Δ ≥ 2`) give `ζ > .898` and `|η| < 4.01Δ`. -/
 theorem fdc02_ratio_numbers_FDC {Δ k ζ η a u : ℝ} (hΔ : 2 ≤ Δ)
     (hk : k ≤ 10001 / 5120000) (ha : 9 / 10 < a) (hav : a < ζ + k) (hu : u < 4 * Δ * a)
     (hζη : ζ * |η| < u + k) : 898 / 1000 < ζ ∧ |η| < 401 / 100 * Δ := by
@@ -95,8 +68,6 @@ private theorem fdc02_ratio_scaled_numbers_FDC {Δ r ζ η v U err : ℝ}
     exact lt_of_mul_lt_mul_left h2 hr.le
   exact fdc02_ratio_numbers_FDC hΔ le_rfl ha hav hu' hζη
 
-/-- **The weak high height numbers**: `z ≥ .6`, `F > 8Δr`, `zF − c₂r < A ≤ 4Δs`, `s < (1 + c₀)r`,
-`c₀, c₂ ≤ 1/512`, `Δ ≥ 1` are contradictory. -/
 theorem fdc02_height_high_numbers_weak_FDC {Δ r F A s c₀ c₂ z : ℝ} (hΔ : 1 ≤ Δ) (hr : 0 < r)
     (hc₀ : c₀ ≤ 1 / 512) (hc₂ : c₂ ≤ 1 / 512) (hz : 6 / 10 ≤ z)
     (hF : 8 * Δ * r < F) (hA : z * F - c₂ * r < A) (hAs : A ≤ 4 * Δ * s)
@@ -123,8 +94,6 @@ variable {P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' 
     T V}
   {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-/-- **The original edge block under the ratio condition**: `v_i(E q) > .9R_i` and
-`|u_i(E q)| < 4Δ v_i(E q)` (`Δ ≥ 2`) give `q ∈ U_i`, `ζ_i(q) > .898` and `|η_i(q)| < 4.01Δ`. -/
 theorem ratio_original_FDC (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hΔ : 2 ≤ Δ)
     (j : P.edge.finite_centres.toFinset) {q : X}
     (hv : 9 / 10 * ρ j.1 < blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
@@ -191,8 +160,6 @@ theorem ratio_original_FDC (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hΔ : 2 ≤ Δ
     (lt_of_le_of_lt hmd herr) hvector
   exact ⟨hball, h1, h2⟩
 
-/-- **The height under `ζ_i > .898`** in `U_i` with `|η_i| < 8Δ`, at a point of `V`:
-`t(q) < 4.01Δ`. -/
 theorem ratio_height_FDC (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
     (j : P.edge.finite_centres.toFinset) {q : X} (hball : q ∈ ball j.1 (100 * Δ * ρ j.1))
     (hη8 : |P.edge.coord j.1 q| < 8 * Δ) (hζk : 898 / 1000 < P.edge.cutoff j.1 q)
@@ -245,9 +212,6 @@ theorem ratio_height_FDC (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
       rwa [lt_div_iff₀ hrq] at ht8
     exact fdc02_height_high_numbers_weak_FDC hΔ hrq hc0 hc2 hzlo hP8 (by linarith only [hA]) hAs hsρ
 
-/-- **EDP02's (ELoc) for every ratio preimage** (`Δ ≥ 2`): `v_i(E q) > .9R_i`,
-`|u_i(E q)| < 4Δ v_i(E q)` and `q ∈ V` give `q ∈ U_i`, `|η_i(q)| < 4.01Δ`, `t(q) < 4.01Δ`,
-`ζ_i(q) = 1`. -/
 theorem ratio_localization_FDC (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hΔ : 2 ≤ Δ)
     (j : P.edge.finite_centres.toFinset) {q : X}
     (hv : 9 / 10 * ρ j.1 < blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
@@ -267,7 +231,6 @@ theorem ratio_localization_FDC (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hΔ : 2 �
   have ht := C.ratio_height_FDC j h.1 hη8 h.2.1 hV
   exact ⟨h.1, h.2.2, ht, edge_cutoff_eq_one_EDPE P hΔ0 hj h.1 hη8 (by linarith only [ht, hΔ])⟩
 
-/-- **(ELoc) with the ratio condition on `π₂E q`** (the base condition of `B₂`). -/
 theorem stageTwo_ratio_localization_FDC (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hΔ : 2 ≤ Δ)
     (j : P.edge.finite_centres.toFinset) {q : X}
     (hv : 9 / 10 * ρ j.1 < blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
@@ -287,10 +250,6 @@ theorem stageTwo_ratio_localization_FDC (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (h
   rw [gafStageQ_edgeVector_FDC] at hu
   exact C.ratio_localization_FDC hΔ j hv hu hV
 
-/-- **FDC02's set identity, kernel form**: if every point of `M₂ ∩ V` satisfying FDC01's hypotheses
-(`x ∈ U_i`, `|η_i(x)| ≤ 4.01Δ`, `t(x) ≤ 4.01Δ`) has an exact witness `v_k(E x) = R_k`,
-`|u_k(E x)| < 4ΔR_k` (`Δ ≥ 2`), then `M₂ ∩ X₂` (`X₂ = (π₂E)⁻¹(B₂) ∩ V`, `W₂ = C.finalBase_BAS 1`)
-equals the witnessed piece `M₂ ∩ V ∩ {∃ k, v_k(E x) = R_k, |u_k(E x)| < 4ΔR_k}`. -/
 theorem edgePiece_eq_witnessed_FDC (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hΔ : 2 ≤ Δ)
     (M₂ : Set X)
     (hrep : ∀ x ∈ M₂, x ∈ {p | P.edge.smoothing p / ρ p ≤ 7 / 20 * Δ} ∪ {p | 0 < C.scale p ∧

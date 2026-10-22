@@ -10,7 +10,7 @@ open Set Manifold
 open DifferentialGeometry.Topology.ThreeManifold.Surgery
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -272,4 +272,4 @@ theorem pairwise_disjoint_discardedCoreCollars :
 
 end GeometricCutoffRecord
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -8,10 +8,10 @@ noncomputable section
 open Set Filter Bundle Manifold
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff Topology NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 
@@ -173,4 +173,4 @@ theorem exists_first_event_normalized_chart_solution_of_scalar_bound_at_later_ti
     exact (hpast t ⟨ht.1, hp⟩ x).trans (le_max_left _ _)
   · exact (hlate t ⟨(lt_of_not_ge hp).le, ht.2⟩ x).trans (le_max_right _ _)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

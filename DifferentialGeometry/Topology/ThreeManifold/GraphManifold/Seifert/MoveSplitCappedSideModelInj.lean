@@ -1,26 +1,15 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSideModelPoints
-
-/-!
-# Injectivity of the lift
-
-Lane N2d, side model, step 4 (injectivity). The points `liftPt` of the solid torus model are
-pairwise distinct on the side domain (`liftPt_inj`), and so are their images in `Q`
-(`liftMap_injOn`): interior points of the cut carrier are alone in their fibre, the boundary
-torus of `V` is met only at radius `3/2`, the circle `sidePort` of `H` only at radius `3`, and
-these two tori are never glued to each other.
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSideModelPoints
 
 set_option autoImplicit false
 
 noncomputable section
 open Set Function Metric Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 theorem eq_of_norm_eq_of_unitOf_eq {z z' : ℂ} (hn : ‖z‖ = ‖z'‖) (hu : unitOf z = unitOf z') :
     z = z' := by
@@ -140,4 +129,4 @@ end Lift
 
 end ElementaryPresentation
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

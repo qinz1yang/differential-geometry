@@ -1,17 +1,5 @@
 import DifferentialGeometry.Geometry.Exponential.FiniteMetric
 
-/-!
-# Homogeneity of the geodesic flow of a finite-regularity metric (CM1.a)
-
-For `g : ContMDiffRiemannianMetric I (r + 1)` with `1 ≤ r`, the maximal geodesic flow `g.geodesicFlow`
-(ported from the Della branch) is fibrewise homogeneous: the geodesic with initial velocity `s • v`
-at time `t` is the geodesic with initial velocity `v` at time `s * t`, rescaled by `s`.
-
-The proof: the geodesic spray is quadratic in the fibre variable in every tangent chart
-(`metricSpray_smul_snd`), so `u ↦ m_s (γ (s * u))` is an integral curve of the spray whenever `γ` is
-(`hasMFDerivAt_smul_geodesicSpray`); uniqueness of maximal integral curves concludes.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -21,7 +9,6 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.MetricKoszul
 
-/-- The metric spray is quadratic in the fibre variable. -/
 theorem metricSpray_smul_snd {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [ContinuousDualEquiv E] (b : E → E →L[ℝ] E →L[ℝ] ℝ) (y w : E) (s : ℝ) :
     metricSpray b (y, s • w) =
@@ -36,7 +23,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-/-- The geodesic spray is quadratic in the fibre variable. -/
 theorem geodesicSpray_smul {n : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _))
     (q : TangentBundle I M) (s : ℝ) :
@@ -46,7 +32,6 @@ theorem geodesicSpray_smul {n : ℕ∞ω}
   exact DifferentialGeometry.MetricKoszul.metricSpray_smul_snd _ _ _ _
 
 omit [FiniteDimensional ℝ E] in
-/-- Fibre scaling is linear in a tangent-bundle chart. -/
 theorem extChartAt_tangent_smul (q p : TangentBundle I M)
     (hp : p.proj ∈ (chartAt H q.proj).source) (s : ℝ) :
     extChartAt I.tangent q (⟨p.proj, s • p.snd⟩ : TangentBundle I M) =
@@ -58,8 +43,6 @@ theorem extChartAt_tangent_smul (q p : TangentBundle I M)
 
 variable [I.Boundaryless]
 
-/-- If `γ` is an integral curve of the geodesic spray at time `s * u`, then the fibre-rescaled and
-time-rescaled curve `v ↦ m_s (γ (s * v))` is an integral curve of the spray at time `u`. -/
 theorem hasMFDerivAt_smul_geodesicSpray {n : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _))
     {γ : ℝ → TangentBundle I M} {s u : ℝ}
@@ -136,8 +119,6 @@ theorem hasMFDerivAt_smul_geodesicSpray {n : ℕ∞ω}
   · change s • (s • (g.geodesicSpray q).2) = (s * s) • (g.geodesicSpray q).2
     rw [smul_smul]
 
-/-- The time-rescaled and fibre-rescaled curve of an integral curve of the spray is an integral
-curve of the spray. -/
 theorem isMIntegralCurveOn_smul {n : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _))
     {γ : ℝ → TangentBundle I M} {a b : ℝ}
@@ -198,9 +179,6 @@ private theorem smul_mem_and_eq (hr : 1 ≤ r) (p : TangentBundle I M) {s t : �
   rw [hγeq]
 
 variable {g} in
-/-- **CM1.a** Homogeneity of the domain of the geodesic flow: the flow from `s • v` is defined at
-time `t` iff the flow from `v` is defined at time `s * t`. (`g`, `p`, `s`, `t` are implicit, as the
-`explicitVarsOfIff` linter requires.) -/
 theorem geodesicFlow_smul (hr : 1 ≤ r) {p : TangentBundle I M} {s t : ℝ} :
     ((⟨p.proj, s • p.snd⟩ : TangentBundle I M), t) ∈ g.geodesicFlowDomain ↔
       (p, s * t) ∈ g.geodesicFlowDomain := by
@@ -214,7 +192,6 @@ theorem geodesicFlow_smul (hr : 1 ≤ r) {p : TangentBundle I M} {s t : ℝ} :
       (inv_ne_zero hs) (s := s⁻¹) (t := s * t) (by rwa [inv_mul_cancel_left₀ hs])).1
     simpa only [smul_smul, inv_mul_cancel₀ hs, one_smul] using hinv
 
-/-- **CM1.a** Homogeneity of the geodesic flow. -/
 theorem geodesicFlow_smul_eq (hr : 1 ≤ r) (p : TangentBundle I M) (s t : ℝ)
     (h : (p, s * t) ∈ g.geodesicFlowDomain) :
     g.geodesicFlow ⟨p.proj, s • p.snd⟩ t =
@@ -229,7 +206,6 @@ theorem geodesicFlow_smul_eq (hr : 1 ≤ r) (p : TangentBundle I M) (s t : ℝ)
   · exact (smul_mem_and_eq g hr p hs h).2
 
 variable {g} in
-/-- `t • v` lies in the domain of `exp_x` iff the geodesic flow from `v` is defined at time `t`. -/
 theorem mem_expDomain_smul_iff (hr : 1 ≤ r) {x : M} {v : TangentSpace I x} {t : ℝ} :
     (⟨x, t • v⟩ : TangentBundle I M) ∈ g.expDomain ↔
       ((⟨x, v⟩ : TangentBundle I M), t) ∈ g.geodesicFlowDomain := by
@@ -237,8 +213,6 @@ theorem mem_expDomain_smul_iff (hr : 1 ≤ r) {x : M} {v : TangentSpace I x} {t 
   rw [mul_one] at h
   exact h
 
-/-- The exponential map along a ray: `exp_x (t • v)` is the base point of the geodesic flow from
-`v` at time `t`. -/
 theorem expMap_smul_eq_proj_geodesicFlow (hr : 1 ≤ r) (x : M) (v : TangentSpace I x) (t : ℝ)
     (h : ((⟨x, v⟩ : TangentBundle I M), t) ∈ g.geodesicFlowDomain) :
     g.expMap (⟨x, t • v⟩ : TangentBundle I M) =

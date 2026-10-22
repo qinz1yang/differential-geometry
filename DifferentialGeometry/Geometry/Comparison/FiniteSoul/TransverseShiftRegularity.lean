@@ -3,17 +3,6 @@ import DifferentialGeometry.Bundle.TangentChart
 import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 
-/-!
-# A continuous unit normal along a geodesic of a surface is `C^r` (S-SHIFT2, regularity)
-
-In dimension two, a unit vector field `ξ` along a unit-speed geodesic `γ = π φ_t(p)` of a `C^(r+1)`
-metric which is orthogonal to `γ'` and continuous (as a curve in the tangent bundle) is locally the
-Gram–Schmidt normal of the chart velocity, hence `t ↦ (γ t, ξ t)` is `C^r`
-(`contMDiffAt_unitNormal_dim_two`). No parallel transport is used: in a two-dimensional inner product
-space the unit vectors orthogonal to a unit vector are `±` one vector (`eq_smul_of_orthonormal_dim_two`),
-and the sign is locally constant.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -27,8 +16,6 @@ section Algebra
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
-/-- In a two-dimensional space with a positive symmetric bilinear form `B`, a vector `X` orthogonal to
-a unit vector `U` is a multiple of any unit vector `N` orthogonal to `U`: `X = B(X, N) N`. -/
 theorem eq_smul_of_orthonormal_dim_two (hdim : Module.finrank ℝ E = 2)
     {B : E →L[ℝ] E →L[ℝ] ℝ} (hsymm : ∀ u v, B u v = B v u) {U N X : E}
     (hU : B U U = 1) (hN : B N N = 1) (hNU : B N U = 0) (hXU : B X U = 0) :
@@ -94,7 +81,6 @@ private theorem eq_one_of_pos_mul_self {c : ℝ} (hpos : 0 < c) (hsq : c * c = 1
     c = 1 := by
   nlinarith only [hpos, hsq]
 
-/-- **Regularity of a continuous unit normal (dimension two).** -/
 theorem contMDiffAt_unitNormal_dim_two {r : ℕ∞}
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 1 ≤ r) (hdim : Module.finrank ℝ E = 2) (p : TangentBundle I M)
@@ -111,7 +97,6 @@ theorem contMDiffAt_unitNormal_dim_two {r : ℕ∞}
   set q₀ := Fl t₀ with hq₀
   set x₀ := q₀.proj with hx₀
   set ψ := extChartAt I.tangent q₀ with hψ
-  -- regularity of the flow line and its chart reading
   have hFlc : ∀ t, ContMDiffAt 𝓘(ℝ, ℝ) I.tangent r Fl t := by
     intro t
     have hin : ContMDiff 𝓘(ℝ, ℝ) (I.tangent.prod 𝓘(ℝ, ℝ)) ∞ (fun s : ℝ => (p, s)) :=
@@ -127,7 +112,6 @@ theorem contMDiffAt_unitNormal_dim_two {r : ℕ∞}
   set X : ℝ → E := fun t => (ψ (V t)).2 with hX
   have hYc : ContDiffAt ℝ r Y t₀ := hψFl.fst
   have hUc : ContDiffAt ℝ r U t₀ := hψFl.snd
-  -- the chart neighbourhood
   have hFlcont : Continuous Fl := continuous_iff_continuousAt.mpr fun t => (hFlc t).continuousAt
   have hγc : Continuous fun t => (g.geodesicFlow p t).proj :=
     (FiberBundle.continuous_proj E (TangentSpace I : M → Type _)).comp hFlcont
@@ -136,7 +120,6 @@ theorem contMDiffAt_unitNormal_dim_two {r : ℕ∞}
     hγc.continuousAt.preimage_mem_nhds
       ((chartAt H x₀).open_source.mem_nhds (by rw [hγt₀]; exact mem_chart_source H x₀))
   have hJn : ∀ᶠ t in 𝓝 t₀, t ∈ J := hJ.mem_nhds ht₀
-  -- chart readings
   have hV1 : ∀ t, (ψ (V t)).1 = Y t := fun t => by
     simp only [hY, hψ]
     rw [TangentBundle.extChartAt_tangent_apply_fst q₀, TangentBundle.extChartAt_tangent_apply_fst q₀]
@@ -157,7 +140,6 @@ theorem contMDiffAt_unitNormal_dim_two {r : ℕ∞}
     rfl
   have hYeq : ∀ t, Y t = extChartAt I x₀ (g.geodesicFlow p t).proj := fun t =>
     TangentBundle.extChartAt_tangent_apply_fst q₀
-  -- the chart coefficients along the geodesic
   set B : ℝ → E →L[ℝ] E →L[ℝ] ℝ := fun t => g.chartInner x₀ (Y t) with hB
   have hYt₀ : Y t₀ ∈ (extChartAt I x₀).target := by
     rw [hYeq, hγt₀]; exact mem_extChartAt_target x₀
@@ -191,7 +173,6 @@ theorem contMDiffAt_unitNormal_dim_two {r : ℕ∞}
     rw [hperp t htJ] at h
     rw [hXeq t ht, hUeq t ht]; exact h.symm
   have hBsymm : ∀ t (a b : E), B t a b = B t b a := fun t a b => g.chartInner_symm x₀ _ a b
-  -- the Gram–Schmidt normal
   set W : E := X t₀ with hW
   have hS₀ : (g.geodesicFlow p t₀).proj ∈ (chartAt H x₀).source := by
     rw [hγt₀]; exact mem_chart_source H x₀
@@ -217,7 +198,6 @@ theorem contMDiffAt_unitNormal_dim_two {r : ℕ∞}
     intro t ht hdt
     exact gramSchmidt_normal_orthonormal (B t) (U t) W (a t) (d t)
       (hBUU t ht) rfl (hBsymm t _ _) rfl hdt
-  -- the sign is locally constant
   have hVc : ContinuousAt V t₀ := hcont.continuousAt (hJ.mem_nhds ht₀)
   have hVsrc : V t₀ ∈ (chartAt (ModelProd H E) q₀).source := by
     rw [TangentBundle.mem_chart_source_iff]; exact hS₀
@@ -243,7 +223,6 @@ theorem contMDiffAt_unitNormal_dim_two {r : ℕ∞}
     rw [hrep]
     change c t • N t = N t
     rw [hc1, one_smul]
-  -- conclusion
   have hVeq : V =ᶠ[𝓝 t₀] fun t => ψ.symm (Y t, N t) := by
     filter_upwards [hS, hXN] with t ht hxt
     have hsrc : V t ∈ ψ.source := by

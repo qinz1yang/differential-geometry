@@ -21,9 +21,6 @@ variable {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M]
 
-/-- A joint endpoint/time graph is a C2 local diffeomorphism when its actual
-spatial endpoint differential is bijective. The parameter model may differ from
-the manifold model, and no infinite smoothness is inferred. -/
 theorem isLocalDiffeomorphAt_parameter_graph_of_slice_bijective_two
     {alpha : P × ℝ → M} {z : P} {b : ℝ}
     (halpha : ContMDiffAt (𝓘(ℝ, P).prod 𝓘(ℝ, ℝ)) I 2 alpha (z, b))
@@ -75,9 +72,6 @@ theorem isLocalDiffeomorphAt_parameter_graph_of_slice_bijective_two
   exact contMDiffAt_isLocalDiffeomorphAt_of_mfderiv (by norm_num) (by decide)
     (halpha.prodMk contMDiffAt_snd) hDinv
 
-/-- The terminal exponential germ produced by a joint variation supplies the
-required endpoint inverse. Its linear isomorphism is the chosen endpoint frame,
-not a shooting-map differential or an additional nonconjugacy hypothesis. -/
 theorem isLocalDiffeomorphAt_parameter_graph_of_exponential_germ_two
     [T2Space M]
     (g : SmoothRiemannianMetric I M) (q : M) (B : P ≃L[ℝ] E)

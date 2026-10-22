@@ -1,20 +1,12 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.EmbeddedPieces
 
-/-!
-# Native product models with every actual half collar
-
-A native planar product diffeomorphism, its complete port bijection and its collar equations
-produce the actual ProductFibredPiece of the assembled cut system. Neither a Raw profile nor
-a preassembled product-piece certificate is supplied as an input.
--/
-
 set_option autoImplicit false
 noncomputable section
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 universe u
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 def relativeCapNativeProductPiece {W : CompactCarrier.{u}} {kind : CarrierModel}
     (S : EmbeddedCutSystem W kind) (i : Fin S.count) {k : ℕ}
@@ -36,4 +28,4 @@ def relativeCapNativeProductPiece {W : CompactCarrier.{u}} {kind : CarrierModel}
     rw [S.sideCollar_eq, S.sideOf_port, S.sideCollar_apply, hcollar l p hp]
     rfl
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

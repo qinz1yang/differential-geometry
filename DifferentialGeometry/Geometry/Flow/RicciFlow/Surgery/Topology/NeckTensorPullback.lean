@@ -9,10 +9,10 @@ noncomputable section
 open Set Filter Manifold
 open DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open scoped Manifold ContDiff Topology BigOperators
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
@@ -92,10 +92,9 @@ theorem exists_normalizedNeck_tensor_pullback_bound
   exact hbound.trans_eq (congrArg (fun a => D * a)
     (Finset.sum_congr rfl fun j _ => hnat j))
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
-
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.NormalizedNeck
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.NormalizedNeck
 
 universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
@@ -136,8 +135,6 @@ theorem tensorPullback_apply
         (N.cylindricalChart_chart_apply z))
   exact hp.trans he
 
-
-
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem tensorPullback_sub {δ : ℝ} {k : ℕ} (N : NormalizedNeck g δ k)
     (A B : Tensor0SField (I := ThreeModel) (M := M) ∞ 2) :
@@ -147,4 +144,4 @@ theorem tensorPullback_sub {δ : ℝ} {k : ℕ} (N : NormalizedNeck g δ k)
   rw [N.tensorPullback_apply, N.tensorPullback_apply, N.tensorPullback_apply]
   rfl
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.NormalizedNeck
+end DifferentialGeometry.RicciFlow.Surgery.Topology.NormalizedNeck

@@ -3,32 +3,6 @@ import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.PrimeOfIrr
 import DifferentialGeometry.Geometry.Thurston.ConstantCurvatureAtlas
 import DifferentialGeometry.Geometry.Exponential.RadialFlat
 
-/-!
-# Closed flat `3`-manifolds are prime
-
-Chapter 7, survey packet P7 (`docs/geometrization/handoffs/20261003-survey-chapter7.md`, §6).
-
-* `sphereBoundsBall_euclidean`: every smoothly embedded `2`-sphere in `ℝ³` bounds a ball
-  (smooth Schoenflies, `smooth_schoenflies_three`).
-* `sphereBoundsBall_of_isCoveringMap`: if `p : ℝ³ → M` is a surjective covering map and a local
-  diffeomorphism, every smoothly embedded `2`-sphere in `M` bounds a ball (Hatcher, Prop. 1.6).
-  The sphere has pairwise disjoint lifts (`exists_disjoint_smooth_sphere_lifts`). Fibres are
-  discrete, so only finitely many lifts start in the closed compact side of a fixed lift; one of
-  them is innermost (`exists_sphereSides_compactSide_disjoint_iUnion`), and its compact side
-  meets no lift at all. The covering map is injective on the closure of that side
-  (`IsCoveringMap.injOn_closure_of_lifted_frontier`), so its Schoenflies ball filling descends
-  to a ball chart in `M`. Hence `isIrreducible_of_isCoveringMap` and `isPrime_of_isCoveringMap`,
-  also for a cover that is only diffeomorphic to `ℝ³`
-  (`isIrreducible_of_isCoveringMap_of_diffeomorph`).
-* `exists_isCoveringMap_of_euclidean`: a Euclidean structure has curvature zero
-  (`hasConstantSectionalCurvature_of_hasThurstonAtlas_euclidean`), so the exponential map at any
-  point is a covering `ℝ³ → M` and a local diffeomorphism
-  (`expMapIntrinsic_isCoveringMap_of_riemannOp_eq_zero`), surjective by Hopf–Rinow. No developing
-  map is needed.
-* `flatStructurePrime` is the statement of `FlatStructurePrime`: a closed connected oriented
-  `3`-manifold with a Euclidean structure is irreducible, hence prime (`isPrime_of_isIrreducible`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -37,7 +11,7 @@ open Set Metric
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry DifferentialGeometry.Topology
 
-namespace GC.Endpoint
+namespace DifferentialGeometry.Topology.ThreeManifold
 
 universe u
 
@@ -212,15 +186,15 @@ open Bundle DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Riemanni
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem exists_isCoveringMap_of_euclidean (P : ConnectedClosedOrientedManifold.{u} 3)
-    (g : GC.Geometry.GeometricStructure (𝓡 3) P.Carrier) (hg : g.model = .euclidean) :
+    (g : DifferentialGeometry.Geometry.GeometricStructure (𝓡 3) P.Carrier) (hg : g.model = .euclidean) :
     ∃ p : E3 → P.Carrier, IsCoveringMap p ∧ Function.Surjective p ∧
       IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ p := by
-  have hA : GC.Geometry.HasThurstonAtlas g.metric .euclidean := hg ▸ g.atlas
-  have hsec := GC.Geometry.hasConstantSectionalCurvature_of_hasThurstonAtlas_euclidean hA
+  have hA : DifferentialGeometry.Geometry.HasThurstonAtlas g.metric .euclidean := hg ▸ g.atlas
+  have hsec := DifferentialGeometry.Geometry.hasConstantSectionalCurvature_of_hasThurstonAtlas_euclidean hA
   have hR : ∀ (x : P.Carrier) (X Y Z : TangentSpace (𝓡 3) x),
       riemannOp (LeviCivita (I := 𝓡 3) g.metric) x X Y Z = 0 := by
     intro x X Y Z
-    rw [GC.Geometry.riemannOp_eq_smul_of_hasConstantSectionalCurvature hsec x X Y Z, zero_smul]
+    rw [DifferentialGeometry.Geometry.riemannOp_eq_smul_of_hasConstantSectionalCurvature hsec x X Y Z, zero_smul]
   let : IsManifold (𝓡 3) 1 P.Carrier :=
     IsManifold.of_le (I := 𝓡 3) (M := P.Carrier) (n := (∞ : WithTop ℕ∞)) (by decide)
   let : TopologicalSpace.MetrizableSpace P.Carrier := Manifold.metrizableSpace (𝓡 3) P.Carrier
@@ -242,14 +216,14 @@ theorem exists_isCoveringMap_of_euclidean (P : ConnectedClosedOrientedManifold.{
   exact ⟨v, hv⟩
 
 theorem isIrreducible_of_euclidean (P : ConnectedClosedOrientedManifold.{u} 3)
-    (g : GC.Geometry.GeometricStructure (𝓡 3) P.Carrier) (hg : g.model = .euclidean) :
+    (g : DifferentialGeometry.Geometry.GeometricStructure (𝓡 3) P.Carrier) (hg : g.model = .euclidean) :
     IsIrreducible P := by
   obtain ⟨p, hp, hsurj, hlocal⟩ := exists_isCoveringMap_of_euclidean P g hg
   exact isIrreducible_of_isCoveringMap P hp hsurj hlocal
 
 theorem flatStructurePrime :
     ∀ P : ConnectedClosedOrientedManifold.{u} 3,
-      ∀ g : GC.Geometry.GeometricStructure (𝓡 3) P.Carrier, g.model = .euclidean → IsPrime P :=
+      ∀ g : DifferentialGeometry.Geometry.GeometricStructure (𝓡 3) P.Carrier, g.model = .euclidean → IsPrime P :=
   fun P g hg => isPrime_of_isIrreducible P (isIrreducible_of_euclidean P g hg)
 
-end GC.Endpoint
+end DifferentialGeometry.Topology.ThreeManifold

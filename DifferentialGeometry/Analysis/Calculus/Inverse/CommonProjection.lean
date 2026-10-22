@@ -38,9 +38,6 @@ private theorem invertible_comp_of_range_le
   ext z
   rfl
 
-/-- The same prescribed projection gives disjoint smooth inverse germs at two
-regular preimages with the same tangent plane. The ambient map and projection
-in the conclusion are exactly those in the hypotheses. -/
 theorem exists_disjoint_common_projection_inverse_germs
     {X : V → E} {s : Set V} (hs : IsOpen s)
     (hX : ContDiffOn ℝ ∞ X s) (P : E →L[ℝ] V)

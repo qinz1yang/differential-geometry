@@ -13,7 +13,7 @@ open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -135,4 +135,4 @@ theorem isLocalStabilityInput_of_windowSlabInput_of_slabDerivativeBoundInput_of_
         (isLocalStabilityVanishingInput_of_windowSlabInput_of_slabDerivativeBoundInput
           hb hδ h θ hθ hθ1 K hK L hLpos hLtop v hv hvθ γ ℓ hsol hcurv hjet))
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

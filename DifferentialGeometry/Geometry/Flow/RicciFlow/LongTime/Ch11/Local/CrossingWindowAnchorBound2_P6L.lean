@@ -1,31 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.CrossingWindowAnchorBound_P6L
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.TracedRegionLocalLimitDepthSchedule_P6L
 
-/-!
-# window anchor（`:555`）的局部化：L7 任意深度的 anchor 层（O-CH11-P6D2 G2，后缀 `_P6L`）
-
-原定理：`RetainedCoreHistory.exists_subseq_windowAnchorBound_of_depthExtendable`
-（`ST/CrossingWindowAnchorBound.lean:555`）。原定理在 `RetainedCoreHistory` + `extendAt` 框架里用
-**全局** canonical / 导数 / 非塌缩 / pinching 前提（`hslabs`、`hbefore` 等）。局部版改写成
-**`ObservedHistory` 序列形**（`Hs, ts, ys, R`，与 P6D G2 同一组对象），全部前提 trace-local：
-
-* depth-schedule 极限 → G1 `exists_local_pointed_flow_limits_of_depth_schedule_P6L`（`hseed` +
-  trace-local `hkappa` / `hpinch`，代替全局 `hnc` / `hsliver` / `hpinch`）；
-* `hW`（`:130`）/ `hderiv`（`:227`）/ `happrox`（`:264`）→ G1 的 `_P6L`（trace-local `hwit` /
-  `hderiv`，P6D G2 逐字同形；BCAD `hbcad` 双 trace 形）；
-* `t₀ := t n`（"更早时刻好"只在 `v < t n`），例外集 `E' = {0} ∪ event 时刻`，`ζ = 0`
-  （原证明的 sliver `R(t − t₀) → 0` 退化为 `0`）；
-* 极限 κ/250 用 `ρnc √R → ∞`（`hradii`，原证明是 `ε √R`）；
-* limit 层（`exists_uniform_scalar_bound_of_local_flow_limit_on_window`、open-closed 粘接、
-  `parabolicallyKappaNoncollapsedBelowScale_of_local_flow_limit_on_openClosed`）与 window ⇒ trace 界
-  （`:335` `eventually_scalar_backwardPointTrace_le_of_window_limit`）**原样调用**（无 history 全局前提）。
-
-**D-9.5**：anchor 只由深度 `< Tstar`（已控深度，`hext`）的 traced regions 产生的极限给出，
-`∀ T' < Tstar` 的形；本文件不调用任何 `BufferedParabolicControl`（树内无此物），也不在深度 `Tstar`
-的球上用任何控制。`hbcad`（bounded curvature at bounded distance，trace 形）是**显式前提**（L6 线
-供给；见 state）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -35,7 +10,7 @@ open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metri
 open DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold NNReal Topology ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -107,10 +82,6 @@ attribute [local instance] CheegerGromovCompactness.PointedRiemannianManifold.to
   CheegerGromovCompactness.PointedRiemannianManifold.t2
   CheegerGromovCompactness.PointedRiemannianManifold.sigmaCompact
 
-/-- **window anchor（局部化，`:555_P6L`）**：深度 `< Tstar` 全部 depth-extendable（沿 `σ`）+ 基点种子
-体积 + trace-local κ / pinching / witness / 时间导数 / BCAD ⇒ 子列 `ψ` 与常数 `M`，使对每个
-`T' < Tstar`、`A`，eventually 从 `B(ys, A/√R)` 出发、到时刻 `ts − T'/R` 的所有 backward trace 上
-`R ≤ M · R`（`CrossingDepthExtension:16` 的 anchor 形）。 -/
 theorem exists_subseq_windowAnchorBound_of_depthExtendable_P6L
     (Hs : ℕ → ObservedHistory.{u}) (ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon)
     (ys : ∀ n, ((Hs n).stageAt (ts n)).Carrier) (R : ℕ → ℝ) (hR : ∀ n, 0 < R n)
@@ -260,7 +231,6 @@ theorem exists_subseq_windowAnchorBound_of_depthExtendable_P6L
       SolutionOn (I := ThreeModel) (M := W k n)
         (RealTimeInterval.closed (-(Tstar * ((k + 1 : ℕ) : ℝ) / ((k + 2 : ℕ) : ℝ))) 0
           (neg_nonpos.mpr (hτs0 k).le))) := fun k => (hblock k).mono fun _ hn => hn.2.1
-  -- 局部化：`t₀ := t n`，例外时刻集 = `{0}` ∪ event 时刻（`ζ = 0`）
   let E' : ℕ → Set ℝ := fun m => Iic 0 ∩
     ({s | (ts (σ m) : ℝ) ≤ (ts (σ m) : ℝ) + s / R (σ m)} ∪
       {s | ∃ i, (ts (σ m) : ℝ) + s / R (σ m) = (Hs (σ m)).time i})
@@ -306,7 +276,6 @@ theorem exists_subseq_windowAnchorBound_of_depthExtendable_P6L
   have hqWs : Cs ≤ qW := hqW ▸ le_max_left _ _
   have hqs' : ∀ m, qs (σ m) ≤ R (σ m) * qW := fun m =>
     (hqs (σ m)).trans ((mul_le_mul_of_nonneg_right hqWs (hRpos m).le).trans_eq (mul_comm _ _))
-  -- 局部化：witness / 导数 / BCAD 都是 trace-local（G1 的 `_P6L`）
   have hW := hL1 (Hs := fun m => Hs (σ m)) (ts := fun m => ts (σ m)) (ys := fun m => ys (σ m))
     (hR := hRpos) (W := W) (h := h)
     (c := fun k => ((k + 1 : ℕ) : ℝ) / ((k + 2 : ℕ) : ℝ) *
@@ -363,4 +332,4 @@ theorem exists_subseq_windowAnchorBound_of_depthExtendable_P6L
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

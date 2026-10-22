@@ -5,30 +5,18 @@ import DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
 
 set_option autoImplicit false
 
-/-! # CH12-S99: CX3 at `⟨H.metric⟩` with explicit instances (O35 erratum)
-
-In Ch12 contexts `IsRiemannianManifold (𝓡 3) H.Carrier` cannot be synthesized (the global
-`Tensor0SBundle` model norm on `TangentSpace` wins), so the CX3 / S15 transfer-isotopy theorems
-cannot be instantiated at `⟨H.metric⟩`.  Fix: erase those two instances (as CX3 does) and fix every
-instance binder of CX3 by an explicit `letI` built from `H` (`withS99%`); the `edist` clause is
-`riemannianEDistOf H.metric`, bridged by `riemannianEDistOf_eq_riemannianEDist`. -/
-
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Riemannian
   DifferentialGeometry.Geometry.Riemannian.Exponential Bundle Set
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 section S99
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
 
-/-- `withS99% Hm as hE, b`: all CX3 instance binders at `⟨Hm.metric⟩` (`letI`, inlined into `b`),
-and `hE : IsMetricNorm Hm.metric` (same recipe as `exists_complete_unit_geodesic_S92`).  Reusable by
-downstream files (global macro; the use site needs its own `attribute [-instance]` as above and
-`open Bundle`, otherwise `RiemannianBundle` instance search fails). -/
 macro "withS99% " Hm:ident " as " hE:ident ", " b:term : term =>
   `(letI : NeZero (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3))) := ⟨by simp⟩
     letI : IsManifold (𝓡 3) 1 ($Hm).Carrier :=
@@ -49,11 +37,6 @@ macro "withS99% " Hm:ident " as " hE:ident ", " b:term : term =>
       fun x v ↦ tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := 𝓡 3) ($Hm).metric x v
     $b)
 
-/-- The `withS99%` chain's `IsContinuousRiemannianBundle` value at `⟨Hm.metric⟩`, built once so the
-four wrappers below do not each re-elaborate the metavariable-guided
-`Hm.metric.contMDiff.continuous` instance search.  The `letI` in the type is the same device as in
-`isContinuousRiemannianBundle_of_smoothRiemannianMetric`, so no chain is needed to state it.
-Private: no public API is added. -/
 private def s99ContinuousRiemannianBundle (Hm : FiniteVolumeHyperbolicModel.{u}) :
     letI : RiemannianBundle (fun x : Hm.Carrier ↦ TangentSpace (𝓡 3) x) :=
       ⟨Hm.metric.toRiemannianMetric⟩
@@ -71,8 +54,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)] [LocallyCompactSpace M]
 
-/-- Generic CX3 with the edist clause `riemannianEDistOf g` (split from the Ch12 wrapper to keep
-each declaration under the heartbeat budget). -/
 theorem transfer_isotopy_of_Ck_close_edistOf_S99 (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm g) (A : CkAtlas_S15 I M)
     {D D1 D2 : Set M} (hD : IsCompact D) (hD1 : IsCompact D1) (hD2 : IsCompact D2)
@@ -98,7 +79,6 @@ theorem transfer_isotopy_of_Ck_close_edistOf_S99 (g : SmoothRiemannianMetric I M
   simp only [riemannianEDistOf_eq_riemannianEDist g hEnorm]
   exact transfer_isotopy_of_Ck_close_CX3 g hEnorm A hD hD1 hD2 hDD1 hD12 hD2A k hk
 
-/-- Generic `transfer_isotopy_of_field_S15` with `riemannianEDistOf g` edist clauses. -/
 theorem transfer_isotopy_of_field_edistOf_S99 (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm g) (A : CkAtlas_S15 I M) {D : Set M} (hD : IsCompact D)
     (hDA : D ⊆ A.cover) :
@@ -123,7 +103,6 @@ theorem transfer_isotopy_of_field_edistOf_S99 (g : SmoothRiemannianMetric I M)
     fun s t hs hst ht x hx =>
       (riemannianEDistOf_eq_riemannianEDist g hEnorm _ _).trans_le (h7 s t hs hst ht x hx)⟩
 
-/-- Generic `exists_CkSmall_transfer_field_CX3` with `riemannianEDistOf g` edist clauses. -/
 theorem exists_CkSmall_transfer_field_edistOf_S99 (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm g) (A : CkAtlas_S15 I M) {D1 D2 : Set M} (hD1 : IsCompact D1)
     (hD2 : IsCompact D2) (hD12 : D1 ⊆ interior D2) (k : ℕ) :
@@ -154,8 +133,6 @@ theorem exists_CkSmall_transfer_field_edistOf_S99 (g : SmoothRiemannianMetric I 
 
 end Generic
 
-/-- **CX3 at `⟨H.metric⟩`** (`transfer_isotopy_of_Ck_close_CX3` with explicit instances; the
-`edist` clause is `riemannianEDistOf H.metric`, not a restated `Manifold.riemannianEDist`). -/
 theorem transfer_isotopy_of_Ck_close_S99 (Hm : FiniteVolumeHyperbolicModel.{u})
     (A : CkAtlas_S15 (𝓡 3) Hm.Carrier) {D D1 D2 : Set Hm.Carrier}
     (hD : IsCompact D) (hD1 : IsCompact D1) (hD2 : IsCompact D2)
@@ -198,7 +175,6 @@ theorem transfer_isotopy_of_Ck_close_S99 (Hm : FiniteVolumeHyperbolicModel.{u})
     fun x v ↦ tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := 𝓡 3) Hm.metric x v
   transfer_isotopy_of_Ck_close_edistOf_S99 Hm.metric hE A hD hD1 hD2 hDD1 hD12 hD2A k hk
 
-/-- `transfer_isotopy_of_field_S15` at `⟨H.metric⟩` (edist clauses `riemannianEDistOf H.metric`). -/
 theorem transfer_isotopy_of_field_S99 (Hm : FiniteVolumeHyperbolicModel.{u})
     (A : CkAtlas_S15 (𝓡 3) Hm.Carrier) {D : Set Hm.Carrier} (hD : IsCompact D)
     (hDA : D ⊆ A.cover) :
@@ -234,7 +210,6 @@ theorem transfer_isotopy_of_field_S99 (Hm : FiniteVolumeHyperbolicModel.{u})
     fun x v ↦ tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := 𝓡 3) Hm.metric x v
   transfer_isotopy_of_field_edistOf_S99 Hm.metric hE A hD hDA
 
-/-- `transfer_isotopy_Ck_bound_CX3` at `⟨H.metric⟩` (no edist clause; instances only). -/
 theorem transfer_isotopy_Ck_bound_S99 (Hm : FiniteVolumeHyperbolicModel.{u})
     (A : CkAtlas_S15 (𝓡 3) Hm.Carrier) (k : ℕ) :
     withS99% Hm as hE,
@@ -267,7 +242,6 @@ theorem transfer_isotopy_Ck_bound_S99 (Hm : FiniteVolumeHyperbolicModel.{u})
     fun x v ↦ tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := 𝓡 3) Hm.metric x v
   transfer_isotopy_Ck_bound_CX3 Hm.metric hE A k
 
-/-- `exists_CkSmall_transfer_field_CX3` at `⟨H.metric⟩` (edist clauses `riemannianEDistOf H.metric`). -/
 theorem exists_CkSmall_transfer_field_S99 (Hm : FiniteVolumeHyperbolicModel.{u})
     (A : CkAtlas_S15 (𝓡 3) Hm.Carrier) {D1 D2 : Set Hm.Carrier} (hD1 : IsCompact D1)
     (hD2 : IsCompact D2) (hD12 : D1 ⊆ interior D2) (k : ℕ) :
@@ -305,4 +279,4 @@ theorem exists_CkSmall_transfer_field_S99 (Hm : FiniteVolumeHyperbolicModel.{u})
   exists_CkSmall_transfer_field_edistOf_S99 Hm.metric hE A hD1 hD2 hD12 k
 
 end S99
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

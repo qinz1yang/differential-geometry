@@ -179,7 +179,6 @@ private theorem exists_partialDiffeomorph_level_rectification
     rw [hpA, hCF]
     exact hpF
 
-
 private theorem linear_form_eq_smul_fst
     (L : (ℝ × ℝ) →L[ℝ] ℝ) {c : ℝ} (hfst : L (1, 0) = c) (hsnd : L (0, 1) = 0) :
     L = c • ContinuousLinearMap.fst ℝ ℝ ℝ := by
@@ -350,7 +349,6 @@ private theorem exists_transverse_band_eq_corner_chart
     filter_upwards [hgerm] with p hp
     simp only [F, hp, Pi.one_apply, sub_self, zero_smul, one_smul, zero_add]
 
-
 theorem exists_partialDiffeomorph_regular_level_arc_eq_corner_chart
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
     (hdim : Module.finrank ℝ E = 2)
@@ -420,7 +418,6 @@ theorem exists_partialDiffeomorph_regular_level_arc_eq_corner_chart
   exact exists_partialDiffeomorph_level_rectification hlr.le hβinj (fun u _ => hbase u)
     hlevel hO (by rintro y ⟨u, hu, rfl⟩; exact hβO u hu) hFlocal hHlocal χ hχ
     (fun u hu => ⟨(hcorners u hu).1, hgerm u hu⟩)
-
 
 theorem exists_partialDiffeomorph_height_arc_eq_corner_chart
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]

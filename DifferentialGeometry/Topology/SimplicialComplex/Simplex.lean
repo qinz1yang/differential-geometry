@@ -7,11 +7,9 @@ namespace DifferentialGeometry.Topology.SimplicialComplex
 
 variable {ι : Type*}
 
-
 def simplex (vertices : Finset ι) : PreAbstractSimplicialComplex ι where
   faces := {s | s.Nonempty ∧ s ⊆ vertices}
   isRelLowerSet_faces := fun {_s} hs => ⟨hs.1, fun _ hts ht => ⟨ht, hts.trans hs.2⟩⟩
-
 
 def boundarySimplex (vertices : Finset ι) : PreAbstractSimplicialComplex ι where
   faces := {s | s.Nonempty ∧ s ⊂ vertices}
@@ -54,7 +52,6 @@ theorem boundarySimplex_empty : boundarySimplex (∅ : Finset ι) = ⊥ := by
   · simpa only [simplex_empty] using boundarySimplex_le_simplex (∅ : Finset ι)
   · exact bot_le
 
-
 theorem link_simplex [DecidableEq ι] {vertices s : Finset ι} (hs : s ⊆ vertices) :
     link (simplex vertices) s = simplex (vertices \ s) := by
   ext t
@@ -66,7 +63,6 @@ theorem link_simplex [DecidableEq ι] {vertices s : Finset ι} (hs : s ⊆ verti
     exact ⟨ht, htv, hdisj.symm⟩
   · rintro ⟨ht, htv, hdisj⟩
     exact ⟨ht, hdisj.symm, ht.mono subset_union_right, hs, htv⟩
-
 
 theorem link_boundarySimplex [DecidableEq ι] {vertices s : Finset ι} (hs : s ⊆ vertices) :
     link (boundarySimplex vertices) s = boundarySimplex (vertices \ s) := by
@@ -90,7 +86,6 @@ theorem link_boundarySimplex [DecidableEq ι] {vertices s : Finset ι} (hs : s �
 
 noncomputable section
 
-
 theorem facesOfCard_simplex (vertices : Finset ι) (n : ℕ) (hn : 0 < n) :
     facesOfCard (simplex vertices) n = vertices.powersetCard n := by
   classical
@@ -106,7 +101,6 @@ theorem card_facesOfCard_simplex (vertices : Finset ι) (n : ℕ) (hn : 0 < n) :
     (facesOfCard (simplex vertices) n).card = vertices.card.choose n := by
   rw [facesOfCard_simplex vertices n hn, card_powersetCard]
 
-
 theorem facesOfCard_boundarySimplex [DecidableEq ι] (vertices : Finset ι) (n : ℕ) :
     facesOfCard (boundarySimplex vertices) n =
       (facesOfCard (simplex vertices) n).erase vertices := by
@@ -114,7 +108,6 @@ theorem facesOfCard_boundarySimplex [DecidableEq ι] (vertices : Finset ι) (n :
   simp only [mem_facesOfCard, mem_boundarySimplex, mem_erase, mem_simplex,
     lt_iff_le_and_ne]
   tauto
-
 
 theorem facesOfCard_boundarySimplex_of_lt (vertices : Finset ι) (n : ℕ)
     (hn : 0 < n) (hlt : n < vertices.card) :
@@ -129,7 +122,6 @@ theorem card_facesOfCard_boundarySimplex_of_lt (vertices : Finset ι) (n : ℕ)
     (hn : 0 < n) (hlt : n < vertices.card) :
     (facesOfCard (boundarySimplex vertices) n).card = vertices.card.choose n := by
   rw [facesOfCard_boundarySimplex_of_lt vertices n hn hlt, card_powersetCard]
-
 
 theorem facesOfCard_boundarySimplex_eq_empty (vertices : Finset ι) (n : ℕ)
     (hn : vertices.card ≤ n) : facesOfCard (boundarySimplex vertices) n = ∅ := by
@@ -156,7 +148,6 @@ private theorem boundarySimplex_faces_toFinset [DecidableEq ι] (vertices : Fins
   rw [lt_iff_le_and_ne]
   tauto
 
-
 theorem faceEulerChar_simplex {vertices : Finset ι} (hvertices : vertices.Nonempty) :
     faceEulerChar (simplex vertices) = 1 := by
   classical
@@ -166,7 +157,6 @@ theorem faceEulerChar_simplex {vertices : Finset ι} (hvertices : vertices.Nonem
   rw [sum_powerset_neg_one_pow_card_of_nonempty hvertices] at hsum
   simp only [card_empty, pow_zero] at hsum
   omega
-
 
 theorem faceEulerChar_boundarySimplex {vertices : Finset ι} (hvertices : vertices.Nonempty) :
     faceEulerChar (boundarySimplex vertices) = 1 + (-1 : ℤ) ^ vertices.card := by
@@ -183,12 +173,10 @@ theorem faceEulerChar_boundarySimplex {vertices : Finset ι} (hvertices : vertic
   rw [hsimplex] at hsum
   omega
 
-
 theorem faceEulerChar_link_simplex [DecidableEq ι] {vertices s : Finset ι}
     (hs : s ⊂ vertices) : faceEulerChar (link (simplex vertices) s) = 1 := by
   simpa only [link_simplex hs.le] using
     faceEulerChar_simplex (sdiff_nonempty.mpr hs.not_ge)
-
 
 theorem faceEulerChar_link_boundarySimplex [DecidableEq ι] {vertices s : Finset ι}
     (hs : s ⊂ vertices) :
@@ -197,14 +185,12 @@ theorem faceEulerChar_link_boundarySimplex [DecidableEq ι] {vertices s : Finset
   simpa only [link_boundarySimplex hs.le, card_sdiff_of_subset hs.le] using
     faceEulerChar_boundarySimplex (sdiff_nonempty.mpr hs.not_ge)
 
-
 theorem tetrahedron_face_counts :
     (facesOfCard (simplex (univ : Finset (Fin 4))) 1).card = 4 ∧
     (facesOfCard (simplex (univ : Finset (Fin 4))) 2).card = 6 ∧
     (facesOfCard (simplex (univ : Finset (Fin 4))) 3).card = 4 ∧
     (facesOfCard (simplex (univ : Finset (Fin 4))) 4).card = 1 := by
   norm_num [card_facesOfCard_simplex, Nat.choose]
-
 
 theorem tetrahedron_boundary_face_counts :
     (facesOfCard (boundarySimplex (univ : Finset (Fin 4))) 1).card = 4 ∧
@@ -257,7 +243,6 @@ theorem faceEulerChar_boundarySimplex_eq_two_mul_of_card_eq_four
       ⟨((mem_facesOfCard (simplex vertices)).mp hs).1.1, hsp⟩
     rw [ite_eq_left hboundary]
     exact faceEulerChar_link_simplex hsp
-
 
 theorem tetrahedron_boundary_faceEulerChar :
     faceEulerChar (boundarySimplex (univ : Finset (Fin 4))) =

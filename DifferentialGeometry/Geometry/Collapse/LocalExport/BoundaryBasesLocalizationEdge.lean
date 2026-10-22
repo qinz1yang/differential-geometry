@@ -3,15 +3,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeRimSurject
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeLimit
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeRatio
 
-/-!
-# A4 / G11 (lane S-BASES-PORT2), group G3a (part 4): marker route, edge stage
-
-`edge_height_loc_BBP` (`T ≤ 4Δ` and `ζ_j > .897` give `t < 4.01Δ`: the height part of EDP02's
-(ELoc), by the three cases `t ≤ .35Δ`, `.35Δ < t ≤ 8Δ` (`z_{E'} = 1`), `t > 8Δ` (`z_{E'} ≥ .6`)),
-`edge_final_loc_BBP` (whole-preimage localization of the final map `f₁`), `edge_orig_piece_BBP`
-(original points lie in the piece) and `edge_orig_height_BBP` (`t ≤ 3.5Δ ⟹ T < 4Δ`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -19,10 +10,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Analysis
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open scoped ENNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -49,7 +40,6 @@ namespace BoundarySupplyCore
 variable (S : BoundarySupplyCore K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
   ζ Λz W g δn n B oM)
 
-/-- The edge chart coordinate of the clean value: `κ_j(F_∂ q) = ζ_j(q) · η_j(q)`. -/
 theorem edgeKappa_boundaryOriginalMap_BBP (j : S.EdgeIdx_BAUGD) (q : W.pieceInterior ⊤) :
     S.edgeKappa_BBP j (S.boundaryOriginalMap q.val) =
       S.edgeCutoffW_BAUGP2 j q.val * S.edgeEta_BIF j.1 q := by
@@ -101,8 +91,6 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
   (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
 include C in
-/-- **The height part of (ELoc)**: `q` in the chart ball with `|η_j| < 8Δ`, `ζ_j(q) > .897` and
-`T(q) ≤ 4Δ` has `t(q) < 4.01Δ`. -/
 theorem edge_height_loc_BBP (j : S.EdgeIdx_BAUGD) {q : W.pieceInterior ⊤}
     (hd : letI := inducedMetricSpace S.completion.metric; dist q j.1 < 100 * Δ * S.rho j.1)
     (hη : |S.edgeEta_BIF j.1 q| < 8 * Δ) (hζ : 897 / 1000 < S.edgeCutoffW_BAUGP2 j q.val)

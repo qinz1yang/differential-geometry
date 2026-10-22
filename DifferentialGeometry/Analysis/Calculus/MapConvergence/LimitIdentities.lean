@@ -20,7 +20,6 @@ theorem MapCInfConvergenceOnCompacts.unique
 
 end DifferentialGeometry.CheegerGromovCompactness
 
-
 end
 
 section
@@ -94,7 +93,6 @@ theorem eq_pullbackForm_of_mapCInfConvergenceOnCompacts
 
 end DifferentialGeometry.CheegerGromovCompactness
 
-
 end
 
 section
@@ -127,6 +125,5 @@ theorem comp_eq_of_mapCInfConvergenceOnCompacts_on
   exact (tendsto_of_cInf hchi hx).congr' (hcomp.mono fun k hk => (hk x hx).symm)
 
 end DifferentialGeometry.CheegerGromovCompactness
-
 
 end

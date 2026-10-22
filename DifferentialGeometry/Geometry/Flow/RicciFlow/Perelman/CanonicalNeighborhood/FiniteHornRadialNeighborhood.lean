@@ -5,9 +5,9 @@ noncomputable section
 open Bundle Filter Manifold Set
 open scoped Topology Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
@@ -130,4 +130,4 @@ theorem finiteHorn_eventually_mem_subend (g : SmoothRiemannianMetric I3 W)
   have hnear := hw.eventually (Metric.ball_mem_nhds H.endpoint hdelta)
   exact hnear.mono (fun n hn => hball (w n) hn)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

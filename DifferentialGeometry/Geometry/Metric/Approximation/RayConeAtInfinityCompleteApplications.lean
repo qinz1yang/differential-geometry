@@ -1,25 +1,16 @@
 import DifferentialGeometry.Geometry.Metric.Approximation.RayConeAtInfinityComplete
 import DifferentialGeometry.Geometry.Metric.Approximation.RayConeAtInfinityApplications
 
-/-!
-# Consumer: the complete proper cone at infinity of a Euclidean space
-
-`exists_complete_proper_cone_at_infinity_of_innerProductSpace`: every finite-dimensional real inner
-product space has a complete, proper AC82 cone at infinity with Kleiner–Lott maps from all
-blow-downs above a positive threshold.
--/
-
 set_option autoImplicit false
 
 open Set Metric
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 
 universe u
 
-/-- The complete-and-proper form of (F) for a finite-dimensional real inner product space. -/
 theorem exists_complete_proper_cone_at_infinity_of_innerProductSpace {V : Type u}
     [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] (q : V) :
     ∃ (C : Type u) (mC : MetricSpace C) (o : C), Nonempty (@RadialConeData C mC o) ∧
@@ -30,4 +21,4 @@ theorem exists_complete_proper_cone_at_infinity_of_innerProductSpace {V : Type u
   exists_complete_proper_cone_at_infinity_of_fourPointComparison_zero
     fourPointComparison_zero_of_innerProductSpace exists_affine_segment q
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

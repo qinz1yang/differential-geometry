@@ -24,7 +24,7 @@ theorem metricAlgebraicCurvatureTensorAt_mem_curvatureOperatorNonnegativeCone_if
     apply mem_algebraicCurvatureOperatorNonnegativeCone.mpr
     intro n c v w
     obtain ⟨a, b, _hgram, hvalue⟩ :=
-      DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.three_bivector_quadratic_realized
+      DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.three_bivector_quadratic_realized
         g x hdim (metricAlgebraicCurvatureTensorAt g x) c v w
     rw [← hvalue]
     simpa only [metricAlgebraicCurvatureTensorAt_coe, metricRm04StandardAt] using h a b

@@ -52,9 +52,6 @@ private theorem planar_flux_divergence
       fderiv ℝ w x ((![1, Complex.I] : Fin 2 → ℂ) j))]
   ring
 
-/-- The literal planar nondivergence operator equals the divergence of its
-conductivity flux plus the original drift minus the column divergence of `A`.
-Only the principal coefficients and the scalar are differentiated. -/
 theorem planarScalarOperator_eq_divergenceForm
     (A : ℂ → Matrix (Fin 2) (Fin 2) ℝ) (beta : ℂ → Fin 2 → ℝ) (c : ℂ → ℝ)
     {w : ℂ → ℝ} {x : ℂ}
@@ -71,10 +68,6 @@ theorem planarScalarOperator_eq_divergenceForm
   simp only [planarScalarOperator, sub_mul, Finset.sum_sub_distrib]
   ring
 
-/-- A classical equation with `C¹` principal coefficients and the same `C²`
-scalar has the exact conductivity weak form against compactly supported `C¹`
-tests. The lower coefficients need no regularity for this implication: the
-combined right side equals the continuous negative flux divergence on `Ω`. -/
 theorem planarScalarOperator_zero_weak_divergence
     {Ω : Set ℂ} (hΩ : IsOpen Ω)
     (A : ℂ → Matrix (Fin 2) (Fin 2) ℝ) (beta : ℂ → Fin 2 → ℝ) (c : ℂ → ℝ)

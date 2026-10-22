@@ -13,7 +13,7 @@ noncomputable section
 open Set
 open scoped _root_.Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Riemannian (riemannianEDistOf_le_of_metric_lower_on_ball)
@@ -138,12 +138,12 @@ theorem curvDerivNorm_le_on_terminal_ball_of_curvature_bound
     (pow_pos (Real.sqrt_pos.mpr (by positivity : 0 < T / 4)) m) hden)
   simpa only [sub_neg_eq_add, zero_add, R, rho, beta] using hbound
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 open Bundle
 open scoped ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
@@ -357,9 +357,9 @@ private theorem shi_curvDerivNorm_on_terminal_ball_of_innerProductSpace
     (fun s hs y hy => hcurv s (hsub hs) y (hcontain hy)) m
   simpa only [show t - (t - tau) = tau by ring, tau, L] using hb
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Set
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
@@ -419,4 +419,4 @@ theorem shi_curvDerivNorm_on_terminal_ball
   rw [hnorm] at hh
   simpa only [finrank_euclideanSpace_fin] using hh
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

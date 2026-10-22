@@ -1,16 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.External.StrongNeckFullC12X
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapWindowCapWitness
 
-/-!
-# Strongly canonical points with full (depth-one) history necks (C12X, S16 G2c)
-
-`StronglyCanonical{At,Before,Where}` and `EventSlabsStronglyCanonical`
-(`Surgery/Topology/HistoryStrongNeck`) with `HistoryStrongNeck` replaced by
-`HistoryStrongNeckFull_C12X`, their projections to the tree predicates, accuracy monotonicity,
-and the two non-crossing branches of `strong_necks_of_cutoff_class`: the old-point branch
-(slab `CanonicalBefore`) and the cap-window branch (non-neck witness).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -18,9 +8,9 @@ noncomputable section
 open Set
 open scoped NNReal
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -28,27 +18,23 @@ namespace RetainedCoreHistory
 
 variable (H : RetainedCoreHistory.{u})
 
-/-- `StronglyCanonicalAt` with a full history neck. -/
 def StronglyCanonicalAtFull_C12X (k : Fin (H.eventCount + 1)) {s : ℝ}
     (G : (H.stage k).IncomingSlab (H.time k) s) (ε ε₁ C1 C2 : ℝ) (y : (H.stage k).Carrier)
     (t : ℝ) : Prop :=
   ∃ W : SpatialCanonicalWitness (G.flow.base.metric t) ε C1 C2 y, W.capTubeHasNeckChart ε ∧
     ((∃ n, W.alternative = .neck n) → H.toHistory.HistoryStrongNeckFull_C12X k G ε₁ y t)
 
-/-- `StronglyCanonicalBefore` with a full history neck. -/
 def StronglyCanonicalBeforeFull_C12X (k : Fin (H.eventCount + 1)) {s : ℝ}
     (G : (H.stage k).IncomingSlab (H.time k) s) (ε ε₁ C1 C2 qcan t₀ : ℝ) : Prop :=
   ∀ (y : (H.stage k).Carrier) (t : ℝ), t ∈ Ioo (H.time k) t₀ → qcan < G.flow.scalar t y →
     H.StronglyCanonicalAtFull_C12X k G ε ε₁ C1 C2 y t
 
-/-- `StronglyCanonicalWhere` with a full history neck. -/
 def StronglyCanonicalWhereFull_C12X (k : Fin (H.eventCount + 1)) {s : ℝ}
     (G : (H.stage k).IncomingSlab (H.time k) s) (ε ε₁ C1 C2 qcan : ℝ)
     (S : (H.stage k).Carrier → ℝ → Prop) : Prop :=
   ∀ y t, t ∈ Ioo (H.time k) s → qcan < G.flow.scalar t y → S y t →
     H.StronglyCanonicalAtFull_C12X k G ε ε₁ C1 C2 y t
 
-/-- `EventSlabsStronglyCanonical` with full history necks. -/
 def EventSlabsStronglyCanonicalFull_C12X (ε ε₁ C1 C2 qcan : ℝ) (k : Fin (H.eventCount + 1)) :
     Prop :=
   ∀ j : Fin H.eventCount, j.castSucc < k →
@@ -97,7 +83,6 @@ theorem stronglyCanonicalBeforeFull_of_where_cover_C12X
     H.StronglyCanonicalBeforeFull_C12X k G ε ε₁ C1 C2 qcan s :=
   fun y t ht hR => (hcover y t).elim (h₁ y t ht hR) fun h => h.elim (h₂ y t ht hR) (h₃ y t ht hR)
 
-/-- Old-point branch: untruncated `stronglyCanonicalWhere_of_canonicalBefore`. -/
 theorem stronglyCanonicalWhereFull_of_canonicalBefore_C12X (k : Fin (H.eventCount + 1)) {s : ℝ}
     (G : (H.stage k).IncomingSlab (H.time k) s) {τmin : ℝ} (hε : ε ≤ ε₁) (hε₁ : ε₁ < 1 / 11)
     (hG : G.CanonicalBefore ε C1 C2 qcan τmin s) :
@@ -141,8 +126,6 @@ theorem StronglyCanonicalWhereFull_C12X.mono_constants {S : (H.stage k).Carrier 
     rw [halt] at hn'
     cases hn'
 
-/-- Cap-window branch: `exists_capWindow_stronglyCanonicalWhere` for the full predicate (the
-witness is not a neck, so the neck clause is vacuous). -/
 theorem exists_capWindow_stronglyCanonicalWhereFull_C12X (P₀ : OrientedThreeStage.{u})
     (g₀ : P₀.Metric) {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
     ∀ (Ctime Cgrad : ℝ≥0) (Dw θcap : ℝ), 0 < Dw → θcap < 1 →
@@ -178,6 +161,6 @@ theorem exists_capWindow_stronglyCanonicalWhereFull_C12X (P₀ : OrientedThreeSt
 
 end RetainedCoreHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end

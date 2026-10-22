@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.CurvatureEvolution
-open DifferentialGeometry.PDE.RicciFlow
+
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
@@ -7,7 +8,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle DifferentialGeometry.Tensor0SBundle Set
 open DifferentialGeometry.Tensor.Coordinates
@@ -243,4 +244,4 @@ theorem riemann_covariant_variation_of_solution
   refine Finset.sum_congr rfl fun p _ ↦ ?_
   rw [hgammaLegacy (m 0) p (m 1) (m 2), hgammaLegacy (m 1) p (m 0) (m 2)]
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

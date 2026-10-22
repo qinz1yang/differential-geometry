@@ -6,23 +6,18 @@ import DifferentialGeometry.Topology.Manifold.ClosedCellOrientation
 import DifferentialGeometry.Topology.Manifold.StereographicAntipodal
 import DifferentialGeometry.Topology.Manifold.Orientation.TopForm
 
-/-!
-Signed spherical cap charts carry the original core orientation. Actual ball reflections realize
-its required cap sign while keeping the standard ambient Euclidean ball orientation fixed.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold TopologicalSpace
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
 open DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 attribute [local instance] Handle.closedCellChartedSpaceSucc Handle.closedCellIsManifold
 
@@ -320,4 +315,4 @@ theorem exists_sphereCapOrientations (i : Fin B.sphereCount) :
 
 end MixedBoundaryCertificate
 
-end GC.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

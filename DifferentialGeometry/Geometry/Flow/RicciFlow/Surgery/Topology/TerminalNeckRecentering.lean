@@ -3,10 +3,10 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalSph
 noncomputable section
 open Set Filter Manifold
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 
 universe u
 variable {P : OrientedThreeStage.{u}} {a s : ℝ} {G : P.IncomingSlab a s}
@@ -115,7 +115,6 @@ theorem TerminalLimitMetric.exists_spatial_neck_near_high_point_of_canonical_nei
         ENNReal.add_lt_add_of_lt_of_le (ne_top_of_le_ne_top ENNReal.ofReal_ne_top hzv') hdist hzv'
       _ = _ := neck_recentering_distance_sum hC1pos hC2pos hxpos
 
-
 theorem exists_spatial_neck_centers_of_terminal_scalar_divergence
     (P : ℕ → OrientedThreeStage.{u}) (a s : ℕ → ℝ)
     (G : ∀ n, (P n).IncomingSlab (a n) (s n))
@@ -174,7 +173,6 @@ theorem exists_spatial_neck_centers_of_terminal_scalar_divergence
   apply tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hlim'
     (fun n => bot_le) hbound
 
-
 private theorem metric_distance_limit_of_nearby_points
     {M : ℕ → Type*} [∀ n, TopologicalSpace (M n)] [∀ n, ChartedSpace ThreeSpace (M n)] [∀ n, IsManifold ThreeModel ∞ (M n)]
     (g : ∀ n, SmoothRiemannianMetric ThreeModel (M n)) (p x v : ∀ n, M n)
@@ -214,7 +212,6 @@ private theorem metric_distance_limit_of_nearby_points
   have hh := hdiff.add hdistance
   simpa only [sub_add_cancel, zero_add] using hh
 
-
 theorem exists_spatial_neck_centers_at_escape_radius
     (P : ℕ → OrientedThreeStage.{u}) (a s : ℕ → ℝ)
     (G : ∀ n, (P n).IncomingSlab (a n) (s n))
@@ -248,4 +245,4 @@ theorem exists_spatial_neck_centers_at_escape_radius
     (fun n => scaleMetric (Q n) (hQ n) (L n).metric) p x v hfinite hnear hzero hdistance
   exact ⟨v, nk, hscalar, hblowup, hfinite', hlimit⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab

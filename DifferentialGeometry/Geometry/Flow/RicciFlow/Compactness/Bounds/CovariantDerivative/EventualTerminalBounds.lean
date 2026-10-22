@@ -4,7 +4,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Shi.CurvatureDer
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Filter Set
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
@@ -120,4 +120,4 @@ theorem exists_eventually_metric_bounds_from_terminal_values_of_local_solutions
     exact hqLip.trans (mul_le_mul_of_nonneg_right
       (Finset.single_le_sum (fun r _ => hL0 r) (Finset.mem_univ _)) (abs_nonneg _))
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

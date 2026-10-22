@@ -10,11 +10,6 @@ import DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality.Var
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorMetric
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
 
-/-!
-The actual native phase frame has physical birth density divided by time squared tending to one.
-Whole birth interval angular matching and genuine chart metric transport derive the pole limit.
--/
-
 set_option autoImplicit false
 
 noncomputable section

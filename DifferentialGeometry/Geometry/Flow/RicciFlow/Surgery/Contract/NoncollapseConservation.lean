@@ -10,7 +10,7 @@ noncomputable section
 open Bundle
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery
+namespace DifferentialGeometry.RicciFlow.Surgery
 
 universe u uE uH
 
@@ -23,7 +23,7 @@ variable [IsManifold I 1 M]
 variable [T2Space M] [SigmaCompactSpace M]
 variable {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
 
-open DifferentialGeometry.PDE.RicciFlow.Perelman (FlowMetricBall KappaNoncollapsedBelowScale
+open DifferentialGeometry.RicciFlow.Perelman (FlowMetricBall KappaNoncollapsedBelowScale
   SpatiallyKappaNoncollapsedBelowScale kappaNoncollapsedBelowScale_of_metric_eqOn
   spatiallyKappaNoncollapsedBelowScale_of_metric_eqOn)
 
@@ -193,9 +193,9 @@ theorem spatiallyKappaNoncollapsedBelowScale_of_surgeryRegionMisses
   spatiallyKappaNoncollapsedBelowScale_of_isSurgeryNoncollapsingStep S S' kappa rho h
     (isSurgeryNoncollapsingStep_of_surgeryRegionMissesParabolicBalls S S' hmiss)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery
+end DifferentialGeometry.RicciFlow.Surgery
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -207,7 +207,7 @@ variable [IsManifold ThreeModel 1 M]
 variable [T2Space M] [SigmaCompactSpace M]
 variable {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
 
-open DifferentialGeometry.PDE.RicciFlow.Perelman (KappaNoncollapsedBelowScale FlowMetricBall
+open DifferentialGeometry.RicciFlow.Perelman (KappaNoncollapsedBelowScale FlowMetricBall
   mul_pow_le_volume_toReal_of_kappaNoncollapsedBelowScale)
 
 def OldData.noncollapsingBelowScale (d : OldData)
@@ -290,7 +290,7 @@ variable [IsManifold ThreeModel 1 M]
 variable [T2Space M] [SigmaCompactSpace M]
 variable {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
 
-open DifferentialGeometry.PDE.RicciFlow.Perelman (KappaNoncollapsedBelowScale FlowMetricBall
+open DifferentialGeometry.RicciFlow.Perelman (KappaNoncollapsedBelowScale FlowMetricBall
   mul_pow_le_volume_toReal_of_kappaNoncollapsedBelowScale)
 
 theorem exists_oldData_noncollapsing_not_noncollapsingBelowScale
@@ -305,4 +305,4 @@ theorem exists_oldData_noncollapsing_not_noncollapsingBelowScale
 
 end OldDataCountermodel
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

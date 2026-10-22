@@ -1,33 +1,12 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageCoreKernel
 
-/-!
-# GAF02 CORE exports: kept coordinates, the scale exit and the empty-family identity stages
-
-Blueprint `master207B.tex`, GAF02 (B:5797) and review 55 / draft 59 §3.4–3.5. For
-`Ψ = adjustmentMap Q (π_Q ∘ a) ψ` (ADJ):
-
-* `adjustmentMap_sub_mem_GAF8`: `Ψ z − z ∈ Q`, hence `proj_{Q^⊥} Ψ z = proj_{Q^⊥} z`;
-  `adjustmentMap_eq_id_of_cutoff_GAF8`: a vanishing cutoff gives `Ψ = id`;
-  `adjustmentMap_starProjection_eq_id_GAF8`: the smoothing `π_Q ∘ id` gives `Ψ = id` (inactive
-  slot).
-* `gafStage_adjust_kept_GAF8`: on the actual stage targets, every block whose tag is not a stage tag
-  is kept by the stage adjustment; `gafStage_kept_tags_GAF8`: the scale, `E'` and circle blocks are
-  not stage tags of stages two and three, and the edge blocks are not stage tags of stage three.
-* `gafScale_exit_GAF8`: if a stage-one output `g₁` has `‖g₁ − 𝓔⁰‖ < c₀ρ` with `c₀ ≤ 1` and
-  later stages keep the scale block, then `s = ℓ_ρ(E) = ℓ_ρ(g₁)`, `|s − ρ| < c₀ρ` and `s > 0`.
-* `gafStageOne_scale_blend_GAF8`: the exact first-stage scale formula
-  `ℓ_ρ(g₁) = (1 − χ)ρ + χ z_ρ`, `χ = ψ₁ ∘ 𝓔⁰`, `z_ρ = ℓ_ρ(a₀ ∘ 𝓔⁰)` (SCALE-EXIT).
-* `gafStage_cutoff_empty_GAF8`: the actual cutoffs `ψ₁, ψ₂, ψ₃` vanish identically when the circle,
-  edge, resp. slim family is empty (sum over an empty index set), so the stage is the identity.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -44,19 +23,16 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
 
-/-- The model metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricN_GAF8x
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPackets`, as a named local instance. -/
 local instance instChartedN_GAF8x
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricC_GAF8x
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.C a) :=
@@ -66,7 +42,6 @@ section Generic
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
 
-/-- (ADJ) with the smoothing `π_Q ∘ a`: the adjustment moves only inside `Q`. -/
 theorem adjustmentMap_sub_mem_GAF8 (Q : Submodule ℝ H) [Q.HasOrthogonalProjection] (a : H → H)
     (ψ : H → ℝ) (z : H) :
     adjustmentMap Q (fun y => Q.starProjection (a y)) ψ z - z ∈ Q := by
@@ -74,13 +49,11 @@ theorem adjustmentMap_sub_mem_GAF8 (Q : Submodule ℝ H) [Q.HasOrthogonalProject
   exact Q.smul_mem _ (Q.sub_mem (Submodule.starProjection_apply_mem _ _)
     (Submodule.starProjection_apply_mem _ _))
 
-/-- A vanishing cutoff makes the adjustment the identity. -/
 theorem adjustmentMap_eq_id_of_cutoff_GAF8 (Q : Submodule ℝ H) [Q.HasOrthogonalProjection]
     (P : H → H) {ψ : H → ℝ} (hψ : ∀ z, ψ z = 0) : adjustmentMap Q P ψ = id := by
   funext z
   rw [adjustmentMap_apply, hψ z, zero_smul, add_zero, id]
 
-/-- The smoothing `π_Q ∘ id` makes the adjustment the identity (the inactive stage). -/
 theorem adjustmentMap_starProjection_eq_id_GAF8 (Q : Submodule ℝ H) [Q.HasOrthogonalProjection]
     (ψ : H → ℝ) : adjustmentMap Q (fun y => Q.starProjection y) ψ = id := by
   funext z
@@ -97,7 +70,6 @@ variable (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s
   (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V)
 
 open Classical in
-/-- A vector of the stage target `Q_st` has zero blocks off the stage tags. -/
 theorem gafStageQ_apply_eq_zero_GAF8 {st : Fin 3}
     {y : BlockSpace (fun _ : CGPTag L Z => ℝ²)} (hy : y ∈ gafStageQ L Z st)
     {t : CGPTag L Z} (ht : t ∉ gafStageTags L Z st) : y t = 0 := by
@@ -106,7 +78,6 @@ theorem gafStageQ_apply_eq_zero_GAF8 {st : Fin 3}
   rw [blockRestrict_apply]
   simp [ht]
 
-/-- **Kept coordinates**: the stage adjustment keeps every block off the stage tags. -/
 theorem gafStage_adjust_kept_GAF8 (st : Fin 3)
     (a : BlockSpace (fun _ : CGPTag L Z => ℝ²) → BlockSpace (fun _ : CGPTag L Z => ℝ²))
     (ψ : BlockSpace (fun _ : CGPTag L Z => ℝ²) → ℝ) (z : BlockSpace (fun _ : CGPTag L Z => ℝ²))
@@ -116,9 +87,6 @@ theorem gafStage_adjust_kept_GAF8 (st : Fin 3)
   have h := gafStageQ_apply_eq_zero_GAF8 L Z (adjustmentMap_sub_mem_GAF8 _ a ψ z) ht
   rwa [PiLp.sub_apply, sub_eq_zero] at h
 
-/-- The tags kept by the later stages: the scale and `E'` blocks and the circle blocks are not
-stage tags of stages two (`Q₂`) and three (`Q₃`); the edge blocks are not stage tags of stage three;
-`Q₃`'s tags are `Q₂`'s tags. -/
 theorem gafStage_kept_tags_GAF8 :
     cgpScaleTag L Z ∉ gafStageTags L Z 1 ∧ cgpScaleTag L Z ∉ gafStageTags L Z 2 ∧
     cgpEdgeTag L Z ∉ gafStageTags L Z 1 ∧ cgpEdgeTag L Z ∉ gafStageTags L Z 2 ∧
@@ -148,8 +116,6 @@ theorem gafStage_kept_tags_GAF8 :
     have h' := (h3 _).mp h
     rcases t with t | t | t | t | t <;> simp_all [cgpInQ2, cgpInQ3]
 
-/-- **The scale exit.** If `‖g₁ − 𝓔⁰‖ < c₀ρ`, `c₀ ≤ 1` and `E` keeps the scale block of `g₁`, then
-`s = ℓ_ρ(E) = ℓ_ρ(g₁)`, `|s − ρ| < c₀ρ` and `s > 0`. -/
 theorem gafScale_exit_GAF8 {c₀ : ℝ} (hc₀ : c₀ ≤ 1)
     (g₁ E : X → BlockSpace (fun _ : CGPTag L Z => ℝ²))
     (hg₁ : ∀ p, ‖g₁ p - cgpGlobalMap L Z p‖ < c₀ * ρ p)
@@ -175,8 +141,6 @@ theorem gafScale_exit_GAF8 {c₀ : ℝ} (hc₀ : c₀ ≤ 1)
   nlinarith [hρ p]
 
 open Classical in
-/-- **SCALE-EXIT, first stage.** For `g₁ = Ψ₁ ∘ 𝓔⁰` with `Ψ₁ = adjustmentMap Q₁ (π_{Q₁} ∘ a₀) ψ`
-(`Q₁ = H`): `ℓ_ρ(g₁ p) = (1 − χ(p))ρ(p) + χ(p) z_ρ(p)` with `χ = ψ ∘ 𝓔⁰`, `z_ρ = ℓ_ρ ∘ a₀ ∘ 𝓔⁰`. -/
 theorem gafStageOne_scale_blend_GAF8
     (a : BlockSpace (fun _ : CGPTag L Z => ℝ²) → BlockSpace (fun _ : CGPTag L Z => ℝ²))
     (ψ : BlockSpace (fun _ : CGPTag L Z => ℝ²) → ℝ) (p : X) :
@@ -196,10 +160,6 @@ theorem gafStageOne_scale_blend_GAF8
 
 end Actual
 
-/-- **Empty-family identity stages.** The actual cutoffs vanish identically on an empty family:
-`ψ₁ ≡ 0` if there are no circle centres, `ψ₂ ≡ 0` if there are no edge centres, `ψ₃ ≡ 0` if there
-are no slim centres; hence the corresponding stage adjustment is the identity for every
-smoothing. -/
 theorem gafStage_cutoff_empty_GAF8
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V) :
     (P.circle.centres = ∅ → ∀ z,
@@ -221,9 +181,6 @@ theorem gafStage_cutoff_empty_GAF8
     rw [gafStageThreeCutoff, cfsUniformAxisCutoff, Finset.univ_eq_empty, Finset.sum_empty]
     exact cfsRamp_eq_zero (fun t ht => lc87EdgeTransition_eq_zero ht) (by norm_num) (by norm_num)
 
-/-- **Consumer of the GAF02 CORE kernel: the scale exit on the chain.** On the kernel's data, the
-final map `E` keeps the scale block of `g₁`, so `s = ℓ_ρ(E) = ℓ_ρ(g₁)`, `|s − ρ| < c₀ρ`, `s > 0`,
-and `ℓ_ρ(g₁) = (1 − χ)ρ + χ z_ρ` with `χ = ψ₁ ∘ 𝓔⁰`, `z_ρ = ℓ_ρ ∘ a₀ ∘ 𝓔⁰`. -/
 theorem gaf02_core_scale_exit_GAF8
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)

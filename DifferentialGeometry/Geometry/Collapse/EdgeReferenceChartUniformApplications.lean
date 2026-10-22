@@ -1,14 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.EdgeReferenceChartUniform
 
-/-!
-# Consumer: the LFR35 anchors are as accurate as any later choice demands
-
-With the real numerical values `γ = 1/1000`, `β₂ = 10⁻⁷`, `ι = 1/100` of the row: for every
-`Δ ≥ Δ₀` and every prescribed `δ > 0` one coarse tolerance `τ` with `τΔ < δ` works, and the
-SAME smooth chart then has its anchors `δ`-accurate, vanishes at the centre and is `γ`-close to
-the actual comparison map on the radius-`100q` ball.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -16,7 +7,7 @@ noncomputable section
 open Set Metric Bundle Manifold
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Riemannian
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -25,7 +16,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 universe uE uH uM
 
-/-- The anchors of the row's reference chart can be certified to any accuracy `δ`. -/
 theorem edgeReference_anchor_error_arbitrarily_small :
     ∃ Δ₀ > 1, ∀ Δ, Δ₀ ≤ Δ → ∀ δ > 0, ∃ τ > 0, τ * Δ < δ ∧ ∃ κ > 0,
       ∀ (E : Type uE) [NormedAddCommGroup E] [NormedSpace ℝ E]

@@ -5,11 +5,11 @@ set_option autoImplicit false
 noncomputable section
 open scoped Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped _root_.Manifold ContDiff ENNReal
 
 universe u
@@ -41,7 +41,7 @@ def TerminalLimit.ofMetricCompactLimit {eps kappa sigma : ℝ} {Phi : ℝ → �
     (hconnected : ConnectedSpace P.limit.M) :
     TerminalLimit X := by
   have hscalar_one : metricScalarAt P.limit.metric P.limit.basepoint = 1 :=
-    DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.pointedScalar_base_eq_of_metricCG_canonical_domains
+    DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.pointedScalar_base_eq_of_metricCG_canonical_domains
       P.convergence.metrics hcanonical
       (c := 1) (fun k => by
         have hk := X.base_one (P.subseq k)
@@ -124,5 +124,4 @@ theorem terminal_limit_global_bound_of_frontier {kappa sigma : ℝ} {Phi : ℝ �
             hP.2.2.2.2.1 hP.2.2.2.2.2.1 o hor hP.2.2.2.2.2.2.2.1
             hP.2.2.2.2.2.2.2.2 hP.2.1⟩
 
-
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

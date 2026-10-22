@@ -144,7 +144,6 @@ theorem kernel_isCovariantlyInvariant_at_right_endpoint
     (fun t ht => hApos t ht x) (Z x) (B x) w hU hx hwzero
     (hB x _ (hwzero x hx)) (hevolution x)).1 Y
 
-
 theorem exists_parallel_kernel_at_right_endpoint_of_constant_rank
     (g : SmoothRiemannianMetric I M) (cov : CovariantDerivative I F V)
     [ContMDiffCovariantDerivative cov ∞] (hcov : cov.IsMetricCompatible)

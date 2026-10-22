@@ -3,24 +3,6 @@ import DifferentialGeometry.Analysis.ODE.Stability.Tube
 import DifferentialGeometry.Analysis.Calculus.Compactness.Lipschitz
 import Mathlib.Analysis.Calculus.Deriv.Prod
 
-/-!
-# CM4.c: continuous dependence on a `C⁰`-converging field with a Lipschitz limit
-
-Binding kernel of the geodesic-limit package (lane CM-L; design item G5; blueprint LC50, A:22511, and
-LFR18, A:26261). The approximating fields need not be Lipschitz uniformly: under `C¹` convergence of
-metrics the Christoffel symbols converge only in `C⁰`. Grönwall is run with the Lipschitz constant of
-the LIMIT field on a compact tube around the limit trajectory; the approximants cannot leave the tube
-(first-exit argument), so no confinement hypothesis on them is needed, and the WHOLE sequence
-converges (no subsequence).
-
-* `tendstoUniformlyOn_of_tendsto_of_lipschitzOnWith_limit`: autonomous fields on a normed space.
-* `tendstoUniformlyOn_of_christoffel_tendsto`: the geodesic form (`Γ i → ΓInf` uniformly on compact
-  subsets of an open `U`, `ΓInf` of class `C¹` on `U`): position and velocity converge uniformly.
-
-The tree's `integralCurve_tendstoUniformlyOn_of_limit_tube` (`Analysis/ODE/Stability/Tube.lean`) is
-the twin with Lipschitz constants of the approximating fields.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -47,9 +29,6 @@ theorem exists_pos_gronwallBound_lt_of_pos (L T R : ℝ) (hR : 0 < R) :
   · simpa [Real.dist_eq, abs_of_pos hen] using hnSmall
   · exact (le_abs_self _).trans_lt (by simpa [Real.dist_eq] using hnBound)
 
-/-- **Continuous dependence with a Lipschitz limit field.** Solutions of `z' = v i z` on `[a,b]` whose
-initial values converge to that of a solution of `z' = vInf z` converge uniformly on `[a,b]`, provided
-`vInf` is Lipschitz and `v i → vInf` uniformly on a closed `r`-tube around the limit trajectory. -/
 theorem tendstoUniformlyOn_of_tendsto_of_lipschitzOnWith_limit
     {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] {a b r : ℝ} (hr : 0 < r)
     {v : ℕ → X → X} {vInf : X → X} {z : ℕ → ℝ → X} {zInf : ℝ → X}
@@ -111,8 +90,6 @@ theorem tendstoUniformlyOn_of_tendsto_of_lipschitzOnWith_limit
     _ < R := hdlt t ht
     _ ≤ ε := min_le_right r ε
 
-/-- Under the sup metric of a product, the first component of a point of the closed `r`-thickening of
-`(c, c') '' s` lies in the closed `r`-thickening of `c '' s`. -/
 theorem fst_mem_cthickening_image {α F G : Type*} [PseudoMetricSpace F] [PseudoMetricSpace G]
     {c : α → F} {c' : α → G} {s : Set α} {r : ℝ} {q : F × G}
     (hq : q ∈ cthickening r ((fun t => (c t, c' t)) '' s)) : q.1 ∈ cthickening r (c '' s) := by
@@ -123,10 +100,6 @@ theorem fst_mem_cthickening_image {α F G : Type*} [PseudoMetricSpace F] [Pseudo
         Metric.infEDist_le_edist_of_mem (mem_image_of_mem c ht)
     _ ≤ edist q (c t, c' t) := by rw [Prod.edist_eq]; exact le_max_left _ _
 
-/-- **CM4.c, geodesic form.** Let `Γ i → ΓInf` uniformly on compact subsets of an open `U ⊆ F`, with
-`ΓInf` of class `C¹` on `U` (a `C²` limit metric). If `(c, c')` solves the limit geodesic equation on
-`[a,b]` inside `U` and solutions `(γ i, γ' i)` of the `Γ i`-equations have converging initial data,
-then positions and velocities converge uniformly on `[a,b]` (whole sequence). -/
 theorem tendstoUniformlyOn_of_christoffel_tendsto
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
     {U : Set F} (hU : IsOpen U) (Γ : ℕ → F → F →L[ℝ] F →L[ℝ] F)
@@ -162,7 +135,6 @@ theorem tendstoUniformlyOn_of_christoffel_tendsto
     contDiffOn_snd.prodMk (((hΓInf.comp contDiffOn_fst (fun q hq => hq.1)).clm_apply
       contDiffOn_snd).clm_apply contDiffOn_snd).neg
   obtain ⟨L, hL⟩ := hvInf.exists_lipschitzOnWith_of_isCompact (hU.prod isOpen_univ) hS hSU
-  -- uniform convergence of the phase fields on the tube
   have hconvM : ∀ ε > 0, ∀ᶠ n in atTop, ∀ x ∈ cthickening r (c '' Icc a b),
       dist (ΓInf x) (Γ n x) < ε :=
     (Metric.tendstoUniformlyOn_iff (F := Γ) (f := ΓInf) (p := atTop)

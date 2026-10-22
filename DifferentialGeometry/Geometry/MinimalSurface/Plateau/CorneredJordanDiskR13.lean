@@ -6,23 +6,6 @@ import Mathlib.Analysis.SpecialFunctions.Complex.Log
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Analysis.Complex.RealDeriv
 
-/-!
-# O-MY-R13 G6b：cornered Jordan 子盘的 notion、Lipschitz 边界与 null frontier
-
-MYD3 合同 `IsCorneredJordanDisk_MYD3`（`R10R14.lean:324`，同 rev1；non-cusp `¬ SameRay v₂ (−v₁)`，D-28）
-逐字搬为 `IsCorneredJordanDisk_R13`。R13 的面积换元（G6a 引擎）需要 `volume (frontier Ω) = 0`；本文件证：
-
-* `IsCorneredJordanDisk_R13.exists_lipschitzOnWith_Icc`：边界参数 `c` 在 `[0, 1]` 上 Lipschitz
-  （非 corner 点 `C^∞` ⇒ 局部 Lipschitz；corner 点两侧 `C^∞` 闭区间上 Lipschitz、拼起来；周期平移到
-  `s + m`；紧 ⇒ 整体 Lipschitz）。
-* `IsCorneredJordanDisk_R13.frontier_eq_image_Icc`：`frontier Ω = c '' [0, 1]`。
-* **`IsCorneredJordanDisk_R13.volume_frontier`**：`volume (frontier Ω) = 0`（Lipschitz 像
-  `z ↦ c (re z)` 作用在实轴线段上，`volume_image_eq_zero_of_lipschitzOn` + `volume_complex_im_eq`）。
-* `IsCorneredJordanDisk_R13.interior_eq`、`closure_interior`：`interior Ω = Φ '' D°`、
-  `closure (interior Ω) = Ω`（R13 seam side 判定要用）。
-* inhabitant `isCorneredJordanDisk_closedBall_R13`：单位闭盘、`c t = e^{2π i t}`、无 corner。
--/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -31,8 +14,6 @@ open scoped Topology ContDiff NNReal ENNReal Real
 
 namespace DifferentialGeometry.Geometry
 
-/-- 有限 corner 的闭 Jordan 子盘（与 MYD3 `IsCorneredJordanDisk_MYD3` 逐字同形；non-cusp
-`¬ SameRay v₂ (−v₁)`，D-28）。 -/
 def IsCorneredJordanDisk_R13 (Ω : Set ℂ) (c : ℝ → ℂ) (Cr : Finset ℝ) : Prop :=
   IsCompact Ω ∧ (∃ Φ : ℂ ≃ₜ ℂ, Φ '' Metric.closedBall 0 1 = Ω) ∧ frontier Ω = Set.range c ∧
   Continuous c ∧ (∀ t, c (t + 1) = c t) ∧ InjOn c (Ico 0 1) ∧ (∀ s ∈ Cr, s ∈ Ico (0 : ℝ) 1) ∧
@@ -48,7 +29,6 @@ variable {Ω : Set ℂ} {c : ℝ → ℂ} {Cr : Finset ℝ}
 theorem periodic (h : IsCorneredJordanDisk_R13 Ω c Cr) : Function.Periodic c 1 :=
   h.2.2.2.2.1
 
-/-- 两侧 `C^∞` 的闭区间拼起来 Lipschitz。 -/
 theorem lipschitzOnWith_Icc_of_sides {f : ℝ → ℂ} {s ε : ℝ}
     (h₁ : ContDiffOn ℝ ∞ f (Icc (s - ε) s)) (h₂ : ContDiffOn ℝ ∞ f (Icc s (s + ε))) :
     ∃ K : ℝ≥0, LipschitzOnWith K f (Icc (s - ε) (s + ε)) := by
@@ -72,7 +52,6 @@ theorem lipschitzOnWith_Icc_of_sides {f : ℝ → ℂ} {s ε : ℝ}
     · exact hK₁.mono fun x hx => ⟨hx.1.1, hx.2⟩
     · exact hK₂.mono fun x hx => ⟨hx.2, hx.1.2⟩
 
-/-- `c` 局部 Lipschitz（每点有一个邻域）。 -/
 theorem exists_lipschitzOnWith_nhds (h : IsCorneredJordanDisk_R13 Ω c Cr) (x : ℝ) :
     ∃ K : ℝ≥0, ∃ t ∈ 𝓝 x, LipschitzOnWith K c t := by
   by_cases hx : ∀ s ∈ Cr, ∀ m : ℤ, x ≠ s + m
@@ -94,7 +73,6 @@ theorem exists_lipschitzOnWith_nhds (h : IsCorneredJordanDisk_R13 Ω c Cr) (x : 
     have hd : dist (x - (m : ℝ)) (y - m) = dist x y := dist_sub_right _ _ _
     simpa only [hd] using hK.dist_le_mul _ hx' _ hy'
 
-/-- `c` 在 `[0, 1]` 上 Lipschitz。 -/
 theorem exists_lipschitzOnWith_Icc (h : IsCorneredJordanDisk_R13 Ω c Cr) :
     ∃ K : ℝ≥0, LipschitzOnWith K c (Icc 0 1) := by
   apply LocallyLipschitzOn.exists_lipschitzOnWith_of_compact isCompact_Icc
@@ -102,7 +80,6 @@ theorem exists_lipschitzOnWith_Icc (h : IsCorneredJordanDisk_R13 Ω c Cr) :
   obtain ⟨K, t, ht, hK⟩ := h.exists_lipschitzOnWith_nhds x
   exact ⟨K, t, mem_nhdsWithin_of_mem_nhds ht, hK⟩
 
-/-- `frontier Ω = c '' [0, 1]`。 -/
 theorem frontier_eq_image_Icc (h : IsCorneredJordanDisk_R13 Ω c Cr) :
     frontier Ω = c '' Icc 0 1 := by
   rw [h.2.2.1]
@@ -111,7 +88,6 @@ theorem frontier_eq_image_Icc (h : IsCorneredJordanDisk_R13 Ω c Cr) :
   refine ⟨Int.fract t, ⟨Int.fract_nonneg t, (Int.fract_lt_one t).le⟩, ?_⟩
   simpa only [mul_one, Int.self_sub_floor] using h.periodic.sub_int_mul_eq ⌊t⌋ (x := t)
 
-/-- **null frontier**：`volume (frontier Ω) = 0`。 -/
 theorem volume_frontier (h : IsCorneredJordanDisk_R13 Ω c Cr) : volume (frontier Ω) = 0 := by
   obtain ⟨K, hK⟩ := h.exists_lipschitzOnWith_Icc
   let S : Set ℂ := {z | z.im = 0 ∧ z.re ∈ Icc (0 : ℝ) 1}
@@ -132,21 +108,18 @@ theorem volume_frontier (h : IsCorneredJordanDisk_R13 Ω c Cr) : volume (frontie
   exact measure_mono_null hsub
     (DifferentialGeometry.Analysis.volume_image_eq_zero_of_lipschitzOn hf hS)
 
-/-- `interior Ω = Φ '' D°`。 -/
 theorem exists_homeomorph_interior (h : IsCorneredJordanDisk_R13 Ω c Cr) :
     ∃ Φ : ℂ ≃ₜ ℂ, Φ '' Metric.closedBall 0 1 = Ω ∧ Φ '' Metric.ball 0 1 = interior Ω := by
   obtain ⟨Φ, hΦ⟩ := h.2.1
   refine ⟨Φ, hΦ, ?_⟩
   rw [← hΦ, ← Φ.image_interior, interior_closedBall _ one_ne_zero]
 
-/-- `closure (interior Ω) = Ω`。 -/
 theorem closure_interior (h : IsCorneredJordanDisk_R13 Ω c Cr) : closure (interior Ω) = Ω := by
   obtain ⟨Φ, hΦ, hint⟩ := h.exists_homeomorph_interior
   rw [← hint, ← Φ.image_closure, closure_ball _ one_ne_zero, hΦ]
 
 end IsCorneredJordanDisk_R13
 
-/-- 单位圆参数 `t ↦ e^{2π i t}`。 -/
 theorem hasDerivAt_circleParam_R13 (t : ℝ) :
     HasDerivAt (fun t : ℝ => exp (2 * π * t * I)) (exp (2 * π * t * I) * (2 * π * I)) t := by
   have h : HasDerivAt (fun t : ℝ => (2 * π * t : ℂ) * I) (2 * π * I) t := by
@@ -154,7 +127,6 @@ theorem hasDerivAt_circleParam_R13 (t : ℝ) :
     simpa using this
   exact h.cexp
 
-/-- **inhabitant**：单位闭盘是无 corner 的 cornered Jordan 盘（`c t = e^{2π i t}`）。 -/
 theorem isCorneredJordanDisk_closedBall_R13 :
     IsCorneredJordanDisk_R13 (Metric.closedBall 0 1) (fun t : ℝ => exp (2 * π * t * I)) ∅ := by
   refine ⟨isCompact_closedBall 0 1, ⟨Homeomorph.refl ℂ, by simp⟩, ?_, ?_, ?_, ?_, by simp, ?_,

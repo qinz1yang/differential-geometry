@@ -1,22 +1,12 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainSubmersionInputs
 
-/-!
-# Consumers of the stage-submersion inputs (c1)–(c4)
-
-* `surjective_of_rank_le_id_BASP`: (c1) on `ℝ²` with `Tm = ⊤` and identities.
-* `Cfs15StageOutput.ambient_injOn_tangent_BASP`: (c2)'s coframe makes `u` injective on `Tm` (the
-  form the stage-submersion assembly feeds to (c1)).
-* `Gaf02Chain.stageMap_mfderiv_eq_BASP`: (c4b) at the level of manifold derivatives: at a plateau
-  point of an active stage, `D f_st(p) = D(π_Q ∘ a ∘ π_Q ∘ g_st)(p)`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -27,7 +17,6 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-/-- (c1) on `ℝ²`: identities through the whole plane are onto. -/
 theorem surjective_of_rank_le_id_BASP :
     Surjective ((LinearMap.id : ℝ² →ₗ[ℝ] ℝ²) ∘ₗ (LinearMap.id : ℝ² →ₗ[ℝ] ℝ²) ∘ₗ
       (LinearMap.id : ℝ² →ₗ[ℝ] ℝ²)) := by
@@ -35,7 +24,6 @@ theorem surjective_of_rank_le_id_BASP :
     (fun a _ b _ h => h) (finrank_top ℝ ℝ²) ?_
   rw [LinearMap.id_comp, LinearMap.range_id, finrank_top]
 
-/-- **The retained coordinate is injective on the ambient tangent plane** ((c2) with `ε/3 < m`). -/
 theorem Cfs15StageOutput.ambient_injOn_tangent_BASP {H E : Type*} [NormedAddCommGroup H]
     [InnerProductSpace ℝ H] [FiniteDimensional ℝ H] [NormedAddCommGroup E] [NormedSpace ℝ E]
     {k K : ℕ} {ε cw : ℝ} {Sc T : Set H} {r : H → ℝ} {P : H → Submodule ℝ H}
@@ -70,8 +58,6 @@ namespace Gaf02Chain
 variable {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
     εr e T V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-/-- **(c4b) for derivatives**: at a plateau point of an active stage the manifold derivative of the
-stage map is that of `π_Q ∘ a ∘ π_Q ∘ g_st`. -/
 theorem stageMap_mfderiv_eq_BASP (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)
     {st : Fin 3}
     {O : Cfs15StageOutput (gafStageDim st) Kj (Ξ st) (cw st) (gafCloud P.toLocalChartFamily P.zero st)

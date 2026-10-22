@@ -3,16 +3,6 @@ import DifferentialGeometry.Topology.PiecewiseLinear.Triangulation
 import DifferentialGeometry.Topology.PiecewiseLinear.Barycentric
 import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedra
 
-/-!
-# S-MY-FIX2 G3：source 复形 `T` 的分层剖分（level triangles `{g = 1/2}`、`{g = 3/4}` 是子复形，`_FIX2`）
-
-revolve 模型 `curve2_FIX2` 的 double locus 在盘上是半径 `1/2` 与 `3/4` 的两个圆；`α = radialGrid_FIX`
-满足 `‖α z‖ = g z`，所以它们对应 `T` 里 `g = 1/2`、`g = 3/4` 的两个三角形环。本文件用库的
-`exists_simplicialComplex_of_forall_isHPolytope` 造一个 `R`：`|R| = |triComplex_FIX|`（同一个三角形 `Δ`），
-`R` 的每个 2-面落在 `triComplex_FIX` 的某个 cone 三角形里（所以 `α` 在其上等于某个扇区映射 `sectorMap ℓ`），
-两个 level 三角形边界 = `R` 的子复形，三个角点的缩放 `c • V₁` 是 `R` 的顶点。
--/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -22,7 +12,6 @@ open scoped Topology ContDiff NNReal Pointwise
 
 namespace DifferentialGeometry.Geometry
 
-/-- level `b`：`false ↦ 1/2`，`true ↦ 3/4`。 -/
 def levelC_FIX2 (b : Bool) : ℝ := if b then 3 / 4 else 1 / 2
 
 theorem levelC_pos_FIX2 (b : Bool) : 0 < levelC_FIX2 b := by
@@ -31,13 +20,11 @@ theorem levelC_pos_FIX2 (b : Bool) : 0 < levelC_FIX2 b := by
 theorem levelC_lt_one_FIX2 (b : Bool) : levelC_FIX2 b < 1 := by
   cases b <;> norm_num [levelC_FIX2]
 
-/-- 两个 level 三角形边界：`g = 1/2` 或 `g = 3/4`。 -/
 def levelSet_FIX2 : Set ℂ := {z | triGauge_FIX z = 1 / 2 ∨ triGauge_FIX z = 3 / 4}
 
 theorem triBoundary_space_eq_FIX2 : triBoundary_FIX.space = {z | triGauge_FIX z = 1} := by
   rw [← frontier_triSet_FIX, convexHull_triVerts_FIX, frontier_triSet_eq_FIX]
 
-/-- 缩放的仿射同胚。 -/
 def scaleEquiv_FIX2 (c : ℝ) (hc : c ≠ 0) : ℂ ≃ᵃ[ℝ] ℂ :=
   (LinearEquiv.smulOfNeZero ℝ ℂ c hc).toAffineEquiv
 
@@ -46,7 +33,6 @@ theorem scaleEquiv_image_FIX2 (c : ℝ) (hc : c ≠ 0) (S : Set ℂ) :
   ext x
   simp [scaleEquiv_FIX2, Set.mem_smul_set]
 
-/-- 剖分用的凸多边形族：`triComplex_FIX` 的每个面的凸包，以及两个 level 三角形边界的每个面的缩放凸包。 -/
 def famC_FIX2 : (triComplex_FIX.faces ⊕ (triBoundary_FIX.faces × Bool)) → Set ℂ
   | Sum.inl s => convexHull ℝ (s.1 : Set ℂ)
   | Sum.inr p => levelC_FIX2 p.2 • convexHull ℝ (p.1.1 : Set ℂ)
@@ -65,7 +51,6 @@ theorem famC_isHPolytope_FIX2 (j : triComplex_FIX.faces ⊕ (triBoundary_FIX.fac
     have h2 := h.image_affineEquiv (scaleEquiv_FIX2 (levelC_FIX2 p.2) (levelC_pos_FIX2 _).ne')
     rwa [scaleEquiv_image_FIX2] at h2
 
-/-- level piece 的像：`conv(σ) ⊆ {g = 1}`，所以 `c • conv(σ) ⊆ {g = c}`。 -/
 theorem famC_inr_subset_FIX2 (σ : triBoundary_FIX.faces) (b : Bool) :
     famC_FIX2 (Sum.inr (σ, b)) ⊆ {z | triGauge_FIX z = levelC_FIX2 b} := by
   rintro _ ⟨x, hx, rfl⟩
@@ -89,13 +74,11 @@ theorem famC_iUnion_FIX2 : (⋃ j, famC_FIX2 j) = triComplex_FIX.space := by
     obtain ⟨s, hs, hzs⟩ := triComplex_FIX.mem_space_iff.mp hz
     exact mem_iUnion.mpr ⟨Sum.inl ⟨s, hs⟩, hzs⟩
 
-/-- 一个 `ℝ²` 里的 3 个仿射无关点不能落在 `≤ 2` 点的仿射包里。 -/
 theorem card_le_of_hull_subset_FIX2 {s t : Finset ℂ} (hs : AffineIndependent ℝ ((↑) : s → ℂ))
     (h : convexHull ℝ (s : Set ℂ) ⊆ convexHull ℝ (t : Set ℂ)) : s.card ≤ t.card := by
   refine hs.card_le_card_of_subset_affineSpan ?_
   exact (subset_convexHull ℝ _).trans (h.trans (convexHull_subset_affineSpan _))
 
-/-- 剖分 `R` 的存在性与全部要用的性质。 -/
 theorem exists_subdiv_FIX2 :
     ∃ R : _root_.Geometry.SimplicialComplex ℝ ℂ, R.faces.Finite ∧
       R.space = triComplex_FIX.space ∧
@@ -205,7 +188,6 @@ theorem exists_subdiv_FIX2 :
     rw [_root_.Geometry.SimplicialComplex.mem_vertices, ← hseq]
     exact hs
 
-/-- 扇区里的子单形：`0 ∈ conv s` ⇒ `0 ∈ s`（`ℓ ≤ g`，`g = ℓ` 在 `t` 的凸包上，`g` 正定）。 -/
 theorem zero_mem_of_mem_hull_FIX2 {s t : Finset ℂ} {ℓ : ℂ →L[ℝ] ℝ}
     (hle : ∀ z, ℓ z ≤ triGauge_FIX z) (hv : ∀ v ∈ t, triGauge_FIX v = ℓ v)
     (hsub : convexHull ℝ (s : Set ℂ) ⊆ convexHull ℝ (t : Set ℂ))

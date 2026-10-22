@@ -10,7 +10,7 @@ open scoped NNReal
 
 namespace Metric
 
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 theorem eventually_pointedBallApprox_tangent_of_local_radial_control
     {X : Type*} [m : MetricSpace X] (q : X) [HasAnglesAt q]

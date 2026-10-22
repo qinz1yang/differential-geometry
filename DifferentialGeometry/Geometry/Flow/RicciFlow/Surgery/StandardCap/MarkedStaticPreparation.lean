@@ -6,7 +6,7 @@ open Set Function Manifold
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Metric
 open scoped Manifold ContDiff ENNReal
-namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.StandardCap
 open Surgery.Topology
 universe u
 private instance : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp [ThreeSpace]⟩
@@ -46,4 +46,4 @@ theorem exists_uniform_marked_recentered_static_preparation :
   rw [← N.scale_scalar] at hratio
   exact ⟨hfit, d, hmap, hside, hratio, hbound.1, hbound.2, out, hout⟩
 
-end DifferentialGeometry.PDE.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.StandardCap

@@ -1,25 +1,6 @@
 import DifferentialGeometry.Geometry.Fibration.ActualFirstGraphAssembly
 import DifferentialGeometry.Geometry.Fibration.ActualHeightComparison
 
-/-!
-# TCP05: the data of the model graph at a circle reference (listed tags, rows, height branch)
-
-Blueprint `master207B.tex`, TCP05 (B:5537–5559): the listed tags of `D_i = B(i, 10R_i)` (TCP01's
-comparison list together with the own tag), TCP03's coisometries `λ_j(a) = A_j a + c_j` assembled
-into the model rows of `tcpModelGraph`, and TCP04's three cases (no edge support / low / high)
-turned into ONE actual height input `τ` (`τ = t` high, `τ = 0` otherwise).
-
-* `card_filter_toFinset_eq_ncard_KA7`: a filter of a finite set's subtype has the `ncard` of the
-  corresponding set.
-* `tcpListedPred`, `tcpListedTags` (`S`: own circle tag and the circle / slim / zero tags whose
-  closed support meets `D_i`), `tcpListedEdges` (`S_e`), `tcpListed_card_KA7`
-  (`#S + #S_e ≤ N + 1`, `#S_e ≤ N` from TCP01's count).
-* `tcpAcOf`, `tcpCcOf`, `tcpA1Of`, `tcpC1Of`: the model rows from coisometry families.
-* `norm_smul_single_sub_KA7` and companions: TCP03's `ℝ¹` comparisons in scalar form.
-* `tcp05_height_data_KA7`: TCP04's conclusion at `i` gives `(τ, Bτ, cτ)` with the cutoff identities
-  and the scalar comparison of `τ` on `D_i`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -29,7 +10,7 @@ open scoped ContDiff Manifold Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-open DifferentialGeometry.Analysis DifferentialGeometry.Analysis.Calculus GC.MetricGeometry
+open DifferentialGeometry.Analysis DifferentialGeometry.Analysis.Calculus DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
@@ -43,8 +24,6 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 
 section Card
 
-/-- A dependent filter of the subtype of a finite set's `toFinset` has the `ncard` of the
-corresponding set. -/
 theorem card_filter_toFinset_eq_ncard_KA7 {Y : Type*} {s : Set Y} (hs : s.Finite)
     (p : (y : Y) → y ∈ s → Prop) [∀ y h, Decidable (p y h)] :
     ((Finset.univ : Finset hs.toFinset).filter
@@ -63,7 +42,6 @@ theorem card_filter_toFinset_eq_ncard_KA7 {Y : Type*} {s : Set Y} (hs : s.Finite
       exact ⟨_, hp⟩
   rw [hset, Set.ncard_coe_finset, Finset.card_map]
 
-/-- The non-dependent form: `{y | y ∈ s ∧ p y}`. -/
 theorem card_filter_toFinset_eq_ncard'_KA7 {Y : Type*} {s : Set Y} (hs : s.Finite)
     (p : Y → Prop) [DecidablePred p] :
     ((Finset.univ : Finset hs.toFinset).filter (fun j => p j.1)).card =
@@ -87,8 +65,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {N C : X → Type} [∀ a, MetricSpace (N a)] [∀ a, ChartedSpace E3 (N a)]
   [∀ a, MetricSpace (C a)] {o : ∀ a, C a} {δ εr e T V : ℝ}
 
-/-- The listed tags of `D_i` other than edges: the own circle tag, and every circle / slim / zero
-tag whose closed support meets `D_i = B(i, 10ρ(i))`. -/
 def tcpListedPred (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (i : X) : CGPTag L Z → Prop
   | .inl j => j.1 = i ∨ (tsupport (L.circle.cutoff j.1) ∩ ball i (10 * ρ i)).Nonempty
@@ -99,13 +75,11 @@ def tcpListedPred (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ
   | .inr (.inr (.inr (.inr _))) => False
 
 open Classical in
-/-- **`S`**: the listed non-edge tags of `D_i` (see `tcpListedPred`). -/
 def tcpListedTags (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (i : X) : Finset (CGPTag L Z) :=
   Finset.univ.filter (tcpListedPred L Z i)
 
 open Classical in
-/-- **`S_e`**: the edge charts whose closed support meets `D_i`. -/
 def tcpListedEdges (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (i : X) : Finset L.edge.finite_centres.toFinset :=
   Finset.univ.filter fun j => (tsupport (L.edge.cutoff j.1) ∩ ball i (10 * ρ i)).Nonempty
@@ -125,9 +99,6 @@ theorem mem_tcpListedEdges_KA7
   simp [tcpListedEdges]
 
 open Classical in
-/-- **The count of the listed tags** (`N = fc07ActiveBound`): from TCP01's count of the circle,
-slim, edge and zero supports meeting `D_i`, `#S + #S_e ≤ N + 1` (the `+1` is the own tag) and
-`#S_e ≤ N`. -/
 theorem tcpListed_card_KA7
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (i : X)
@@ -224,25 +195,21 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
 
-/-- The model metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricN_TCP05D_KA7
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPackets`, as a named local instance. -/
 local instance instChartedN_TCP05D_KA7
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricC_TCP05D_KA7
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- The circle rows `A_j` of the model from a coisometry family. -/
 def tcpAcOf (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     {N C : X → Type} [∀ a, MetricSpace (N a)] [∀ a, ChartedSpace E3 (N a)]
     [∀ a, MetricSpace (C a)] {o : ∀ a, C a}
@@ -251,14 +218,12 @@ def tcpAcOf (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b
   | .inl j => Acf j.1
   | .inr _ => 0
 
-/-- The circle offsets `c_j = s_j u_j(p_i)` of the model. -/
 def tcpCcOf
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (i : X) : CGPTag P.toLocalChartFamily P.zero → ℝ²
   | .inl j => (ρ j.1 / ρ i) • circleRaw_KA3 P j.1 i
   | .inr _ => 0
 
-/-- The scalar rows of the model: slim `e₀∘A_j`, edge `s_j⁻¹ e₀∘A_j`, zero `e₀∘A₀`. -/
 def tcpA1Of (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     {N C : X → Type} [∀ a, MetricSpace (N a)] [∀ a, ChartedSpace E3 (N a)]
     [∀ a, MetricSpace (C a)] {o : ∀ a, C a}
@@ -270,7 +235,6 @@ def tcpA1Of (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b
   | .inr (.inr (.inr (.inl k))) => (EuclideanSpace.proj (0 : Fin 1)).comp (Azf k.1)
   | .inr (.inr (.inr (.inr _))) => 0
 
-/-- The scalar offsets of the model: slim `s_j u_j(p_i)`, edge `u_j(p_i)`, zero `s₀η₀(p_i)`. -/
 def tcpC1Of (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     {N C : X → Type} [∀ a, MetricSpace (N a)] [∀ a, ChartedSpace E3 (N a)]
     [∀ a, MetricSpace (C a)] {o : ∀ a, C a}
@@ -284,7 +248,6 @@ def tcpC1Of (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b
         (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial i
   | .inr (.inr (.inr (.inr _))) => 0
 
-/-- `‖s e₀a − v − s e₀r‖ = |sa − v₀ − sr|` in `ℝ¹`. -/
 theorem norm_smul_single_sub_KA7 (s a r : ℝ) (v : ℝ¹) :
     ‖s • EuclideanSpace.single (0 : Fin 1) a - v - s • EuclideanSpace.single (0 : Fin 1) r‖ =
       |s * a - v 0 - s * r| := by
@@ -298,7 +261,6 @@ theorem norm_smul_single_sub_KA7 (s a r : ℝ) (v : ℝ¹) :
   congr 1
   ring
 
-/-- `‖s e₀d − v‖ = |sd − v₀|` in `ℝ¹`. -/
 theorem norm_smul_single_sub'_KA7 (s d : ℝ) (v : ℝ¹) :
     ‖s • EuclideanSpace.single (0 : Fin 1) d - v‖ = |s * d - v 0| := by
   have h : s • EuclideanSpace.single (0 : Fin 1) d = EuclideanSpace.single (0 : Fin 1) (s * d) := by
@@ -307,7 +269,6 @@ theorem norm_smul_single_sub'_KA7 (s d : ℝ) (v : ℝ¹) :
     simp
   rw [h, norm_single_sub_eq_KA5]
 
-/-- An `ℝ¹` row of norm at most one gives a scalar row of norm at most one. -/
 theorem norm_proj_comp_le_KA7 (A : ℝ² →L[ℝ] ℝ¹) (hA : ‖A‖ ≤ 1) :
     ‖(EuclideanSpace.proj (0 : Fin 1)).comp A‖ ≤ 1 := by
   refine (ContinuousLinearMap.opNorm_comp_le _ _).trans ?_
@@ -324,11 +285,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
 
-/-- **The height input of the edge network from TCP04** at a circle centre `i`: from TCP04's
-conclusion at `i` (no edge support / low branch / high branch) there are `τ`, a row `Bτ` of norm
-`≤ 1` and an offset `cτ` with, on `D_i`: the listed edge cutoffs are `f(η_k/Δ) g(τ/Δ)`; `τ = t` or
-(`τ = 0` and the `E'` marker vanishes); `τ` is smooth with `|τ − (Bτη_i + cτ)| ≤ θ/2` and
-`|dτ − Bτ dη_i| ≤ (θ/20)|·|`. -/
 theorem tcp05_height_data_KA7
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΔ : 1 ≤ Δ) {i : X} (hi : i ∈ P.circle.centres) {θ : ℝ} (hθ : 0 ≤ θ)
@@ -367,7 +323,6 @@ theorem tcp05_height_data_KA7
           θ / 20 * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w) := by
   have hΔ0 : 0 < Δ := by linarith
   have hg0 : edgeHeightProfile 0 = 1 := descendingIntervalProfile_one (by norm_num) (by norm_num)
-  -- the constant input `τ = 0` (no edge support or the low branch)
   have hconst : ∀ x ∈ ball i (10 * ρ i), ContMDiffAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ (fun _ : X => (0 : ℝ)) x ∧
       |(fun _ : X => (0 : ℝ)) x - ((0 : ℝ² →L[ℝ] ℝ) (cgpCircleCoord P.toLocalChartFamily i hi x) +
         0)| ≤ θ / 2 ∧

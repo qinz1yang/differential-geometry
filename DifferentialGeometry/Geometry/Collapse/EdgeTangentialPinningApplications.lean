@@ -1,15 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.EdgeTangentialPinning
 import DifferentialGeometry.Geometry.Collapse.RankOneValueCoordinatesApplications
 
-/-!
-# Consumer: the LFR19 edge coordinate is pinned to every anchor direction
-
-LFR19 with the LFR36 parameters (`exists_edge_tangential_coordinate`) composed with the
-tangential half of (LFR36.2) (`exists_edge_tangential_pinning`), on a fixed complete smooth
-manifold: one coordinate, smooth near `B̄(p, 100Δ)` with value error `μΔ`, whose gradient is
-`ι`-close to EVERY minimizing direction toward every point of almost unit coordinate slope.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -18,7 +9,7 @@ open Bundle Manifold Set Metric
 open scoped Topology ContDiff Manifold
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -35,7 +26,6 @@ variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
-/-- One LFR19 edge coordinate pinned to every almost-unit-slope direction. -/
 theorem exists_pinned_edge_tangential_coordinate (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) g) {Y : Type*} [MetricSpace Y] (p : M) (y₀ : Y)
     {ι μ : ℝ} (hι : 0 < ι) (hμ : 0 < μ) :

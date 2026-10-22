@@ -11,7 +11,6 @@ variable {E H M : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimens
   [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace H M]
   {I : ModelWithCorners ℝ E H} [IsManifold I ∞ M] [T2Space M]
 
-
 theorem exists_positive_relative_morse {f : M → ℝ}
     (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {K U S : Set M}
     (hK : IsCompact K) (hU : IsOpen U) (hKU : K ⊆ U)

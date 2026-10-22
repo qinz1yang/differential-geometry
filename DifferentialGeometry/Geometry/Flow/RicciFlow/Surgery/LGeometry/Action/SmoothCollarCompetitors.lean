@@ -5,11 +5,11 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 open Set Filter _root_.MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman
 open scoped _root_.Manifold ContDiff _root_.Topology BigOperators Interval
 
 universe u v
@@ -90,10 +90,6 @@ theorem smooth_survivor_curve_projected_actions
   · rw [hActionLeft, hActionRight]
     exact lRegularizedAction_add S T eta c w d hintLeft hintRight
 
-/-- The original fixed prefix and the same smooth ordinary, survivor and tail
-pieces form a genuine competitor in the actual history. Every metric equality
-is with that history. The past endpoint and the final clock are unrestricted
-apart from their actual domains; no minimum or cost estimate is an input. -/
 theorem regularizedCost_le_smooth_collar_action
     (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
     {T v : ℝ} (hv : 0 ≤ v)
@@ -343,4 +339,4 @@ theorem regularizedCost_le_smooth_collar_action
   rw [hleftLast, hrightFirst, hOrdAction, hT.2.2] at hcost
   exact hcost
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

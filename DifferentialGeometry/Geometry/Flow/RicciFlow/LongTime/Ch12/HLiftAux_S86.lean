@@ -4,11 +4,6 @@ import DifferentialGeometry.Geometry.Metric.Path.Composition
 import DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
 import DifferentialGeometry.Topology.Manifold.OpenEmbedding
 
-/-!
-# CH12-S86 G1 (aux): C¹ path lifts through a local diffeomorphism, reversed length comparison,
-enorm comparison from a metric comparison.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -16,11 +11,10 @@ noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic Set Manifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- A path lift of a `C¹` path through a local diffeomorphism is `C¹`. -/
 theorem isPathLiftOn_contMDiffOn_C1_S86 {X Y : Type*}
     [TopologicalSpace X] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) X]
     [TopologicalSpace Y] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) Y]
@@ -44,7 +38,6 @@ theorem isPathLiftOn_contMDiffOn_C1_S86 {X Y : Type*}
   exact (hsymm.comp_contMDiffWithinAt s (hγ s hs)).congr_of_eventuallyEq heq
     (heq.eq_of_nhdsWithin hs)
 
-/-- Reversed length comparison: `|η'| ≤ C |(F ∘ η)'|` ⇒ `L(η) ≤ C L(F ∘ η)`. -/
 theorem pathELength_le_comp_S86 {X Y : Type*}
     [TopologicalSpace X] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) X]
     [TopologicalSpace Y] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) Y]
@@ -66,7 +59,6 @@ theorem pathELength_le_comp_S86 {X Y : Type*}
   rw [hcomp]
   exact hnormt
 
-/-- `√a ≤ 2 √b` in `ℝ≥0∞` from `a ≤ 2 b`. -/
 theorem ofReal_sqrt_le_two_mul_S86 (a b : ℝ) (h : a ≤ 2 * b) :
     ENNReal.ofReal (Real.sqrt a) ≤ ((2 : NNReal) : ENNReal) * ENNReal.ofReal (Real.sqrt b) := by
   have h1 : Real.sqrt a ≤ 2 * Real.sqrt b := by
@@ -82,4 +74,4 @@ theorem ofReal_sqrt_le_two_mul_S86 (a b : ℝ) (h : a ≤ 2 * b) :
         rw [ENNReal.ofReal_mul (by norm_num)]
         simp
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

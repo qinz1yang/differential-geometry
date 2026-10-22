@@ -1,14 +1,6 @@
 import DifferentialGeometry.Topology.Ehresmann.BundleOverArcBCF
 import DifferentialGeometry.Topology.Manifold.AddCircle.Circle
 
-/-!
-# Consumer of the arc-bundle kernel: the product bundle over `[0, 1]` (lane S-BCF03)
-
-`exists_trivialization_product_BCF`: the kernel applied to the product bundle `S¹ × ℝ → ℝ` over the
-arc `a = id` with the identity as the local trivialization (a non-vacuous instance: the produced
-parametrization is a continuous injective map of `S¹ × [0, 1]` onto `S¹ × [0, 1]` over the arc).
--/
-
 set_option autoImplicit false
 
 open Set Function Topology

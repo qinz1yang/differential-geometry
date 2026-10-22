@@ -14,12 +14,12 @@ open Set Filter Bundle Manifold DifferentialGeometry
 open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.Integral.Measure
 open scoped BigOperators ContDiff Manifold Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 variable {E H M : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -207,6 +207,6 @@ theorem curvature_normSq_bound_from_initial_complete
     subst t
     exact (hinit x).trans (by nlinarith [sq_nonneg K])
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end

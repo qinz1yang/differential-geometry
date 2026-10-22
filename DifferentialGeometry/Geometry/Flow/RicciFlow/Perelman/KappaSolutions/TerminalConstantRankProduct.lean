@@ -8,7 +8,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Curvature
@@ -52,13 +52,13 @@ theorem terminalGlobalAlternative_of_terminalConstantRankParallelKernel
     [ConnectedSpace F.M] {kappa : ℝ}
     (hK : KLim (I := I) kappa F)
     (hker : TerminalConstantRankParallelKernel (I := I) F) :
-    DifferentialGeometry.PDE.RicciFlow.DimensionThree.CurvatureTimeSliceGlobalAlternative
+    DifferentialGeometry.RicciFlow.DimensionThree.CurvatureTimeSliceGlobalAlternative
       (I := I) (M := F.M) (F.S.base.metric 0) := by
   obtain ⟨hnonneg, hnull, hrank, hkernel⟩ :=
     terminalConstantRank_derivedData_hypotheses_of_kLim F hK hker
   have hcomplete : RiemannianMetricComplete (I := I) (F.S.base.metric 0) :=
     ⟨hK.complete 0 (by simpa only [hK.carrier_eq, Set.mem_Iic] using le_rfl)⟩
-  exact DifferentialGeometry.PDE.RicciFlow.DimensionThree.curvature_time_slice_global_trichotomy_of_derived_data
+  exact DifferentialGeometry.RicciFlow.DimensionThree.curvature_time_slice_global_trichotomy_of_derived_data
     (I := I) (M := F.M) (F.S.base.metric 0) hcomplete hnonneg hnull hrank hkernel
 
 theorem terminalNullPlaneRankNeTwo_of_terminalConstantRankParallelKernel
@@ -69,6 +69,6 @@ theorem terminalNullPlaneRankNeTwo_of_terminalConstantRankParallelKernel
   intro x a b _ _ h2
   exact hq2 (hconst x ▸ h2)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

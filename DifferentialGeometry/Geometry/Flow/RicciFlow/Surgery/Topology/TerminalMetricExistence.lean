@@ -8,7 +8,7 @@ open DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage
 
 universe u
 variable {P : OrientedThreeStage.{u}} {a s : ℝ}
@@ -133,4 +133,4 @@ theorem IncomingSlab.nonempty_terminalLimitMetric (G : P.IncomingSlab a s) :
       (by linarith)
   exact (mem_nhdsLT_iff_exists_mem_Ico_Ioo_subset G.lt).mp hevent
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage
+end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage

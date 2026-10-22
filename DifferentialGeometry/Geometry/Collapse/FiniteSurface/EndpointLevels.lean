@@ -1,21 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.EndpointBandBinding
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.EndpointLevelKernels
 
-/-!
-# LFR23 (ii) and the distance levels: field, frontier, connectivity
-
-Row LFR23 (master207A:26745), on a complete finite metric `g : C^{r+1}` (`2 ≤ r`), `sec ≥ 0`, with
-the endpoint model `q` (`δ ≤ 1/9600`):
-* `exists_endpoint_field` (LFR23 (ii)): ONE smooth outward field `V`, `|V| < 2`, pairing `< -3/4`
-  with EVERY inward direction on an open `O ⊇ {1/2 ≤ r ≤ 37/4}`, its complete flow `Φ`, the rate
-  `3/4`, the unique continuous hitting time and the band product
-  `{r = 5} × [1/2, 37/4] ≃ₜ {1/2 ≤ r ≤ 37/4}` — CMS-T's `exists_endpoint_band_field` with `S = {z₀}`
-  and the inward unit vectors negated;
-* `frontier_closedBall_eq_sphere_of_endpoint`: `∂B̄(z₀, a) = {r = a}` for `a ∈ [1/2, 37/4]`;
-* `isPathConnected_sphere_of_endpoint`: every level `{r = a}`, `a ∈ [1, 9]`, is path connected
-  (blueprint: two level points are `3δ`-close; project a short segment by the hitting time).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -38,9 +23,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [CompleteSpace M]
   {r : ℕ∞}
 
-/-- **LFR23 (ii).** The endpoint model gives one smooth outward field near the closed band, with
-norm `< 2` and pairing `< -3/4` against EVERY inward unit direction, its complete flow, and the
-hitting-time band product of the same flow. -/
 theorem exists_endpoint_field
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -102,8 +84,6 @@ theorem exists_endpoint_field
   exact exists_endpoint_band_field g hr hnorm isClosed_singleton (singleton_nonempty z₀) hA
     (by norm_num) ⟨by norm_num, by norm_num⟩ subset_rfl (fun x => (-(v x : E) : E)) hwunit hwout
 
-/-- **LFR23, the frontier of a ball in the band.** For `a ∈ [1/2, 37/4]`, `∂B̄(z₀, a) = {r = a}`:
-the distance increases along the outward flow. -/
 theorem frontier_closedBall_eq_sphere_of_endpoint
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -134,9 +114,6 @@ theorem frontier_closedBall_eq_sphere_of_endpoint
     rw [infDist_singleton, mem_closedBall]
   rwa [hset] at h
 
-/-- **LFR23, the levels are connected.** For `a ∈ [1, 9]` the level `{r = a}` is path connected
-(two of its points are `3δ`-close; a short segment between them stays in the band and is projected
-to the level by the hitting time of the outward flow). -/
 theorem isPathConnected_sphere_of_endpoint
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)

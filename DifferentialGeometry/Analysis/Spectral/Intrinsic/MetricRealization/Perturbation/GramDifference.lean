@@ -1,8 +1,8 @@
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Perturbation.DeTurckNonlinearity
+
 open DifferentialGeometry.Geometry.Operator
 
 noncomputable section
-
 
 open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff BigOperators
@@ -11,7 +11,6 @@ namespace DifferentialGeometry
 namespace Analysis
 namespace Spectral
 namespace MetricRealization
-
 
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.DivergenceTheorem
@@ -46,7 +45,6 @@ theorem ccTensorMultilinear_sub (g : SmoothRiemannianMetric I M)
             (fun _ : Fin 0 => TangentSpace I x) (1 : ℝ))
   rw [ContMDiffSection.coe_sub, Pi.sub_apply]
   rfl
-
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in

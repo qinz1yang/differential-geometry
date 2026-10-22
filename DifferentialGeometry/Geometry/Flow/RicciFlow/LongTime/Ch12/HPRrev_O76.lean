@@ -8,18 +8,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HPS02CkIsometr
 
 set_option autoImplicit false
 
-/-! # CH12-O76 G2: `hPRrev_O76 : <[FROZEN] CH12-O66 hPRrev>` (reverse pair rigidity)
-
-If every truncation of `H'` has fewer cusps than every truncation of `H`, a near-isometric embedding
-`f` of a large ball `B_H(bp, R)` into `H'` gives an isometry `H ≅ H'`.
-* `basepoint_preimage_O76` (G1): `f p₀ = bp'` for some `p₀ ∈ B_H(bp, 16 (D + 1))`, `D` uniform;
-* `hpi02_inverse_comparison_S86` at the source `(H', id, ⊤)` and the rebased target
-  `{H with basepoint := p₀}` (constants depend on `H'` only): `g := invFunOn f U` is a near-isometry
-  on `B_H'(bp', ξ⁻¹ + 1)`; `isSmoothEmbedding_invFunOn_comp_O46`;
-* `hHG06` at `(H', bp', 1)` (`count H' ≤ count H`): `e : H' ≃ H` isometric; answer `e.symm`
-  (`inner_mfderiv_symm_O19`).
--/
-
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
 open Set Manifold TopologicalSpace
@@ -27,9 +15,8 @@ open scoped Manifold ContDiff ENNReal
 
 universe u
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-/-- **G2 (hPRrev producer).** -/
 theorem hPRrev_O76
     (hHG03 : ∀ H : FiniteVolumeHyperbolicModel.{u}, Nonempty (HyperbolicTruncation H))
     (hHG06 : ∀ (H : FiniteVolumeHyperbolicModel.{u}) (o : H.Carrier) (η : ℝ), 0 < η →
@@ -112,4 +99,4 @@ theorem hPRrev_O76
   rw [localPullInner_apply]
   exact inner_mfderiv_symm_O19 H' H e he he' hiso y a b
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

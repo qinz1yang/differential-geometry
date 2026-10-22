@@ -2,23 +2,6 @@ import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.
 import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.ReactionPreservation
 import DifferentialGeometry.Geometry.Comparison.RadialHessianLowerBound
 
-/-!
-# Shifted sectional, curvature-operator and Ricci-upper bounds in dimension three
-
-At a point of a Riemannian 3-manifold, for every real `K` the following are equivalent:
-* `sec ≥ -K` (`SectionalBoundedBelowAt g x (-K)`);
-* the curvature operator is bounded below by `-K` (`curvatureOperatorLowerBoundAt g x Rm K`);
-* `Ric ≤ (R / 2 + K) g`, i.e. `(R / 2) g - Ric + K g ≥ 0`.
-
-There is no factor `2`: a decomposable 2-form evaluates the curvature operator to
-`Rm(v, w, w, v)` and the identity to the Gram area (`curvatureOperatorLowerBoundAt` at `n = 1`).
-The proof uses a Ricci eigenframe, in which the curvature-operator matrix is
-`diag(R/2 - r₃, R/2 - r₂, R/2 - r₁)`. The case `K = 0` is
-`algebraicCurvatureOperatorNonnegative_iff_ricci_upper_bound3`.
-
-We also record `Ric(v, v) ≤ 3 |Rm| g(v, v)`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -74,8 +57,6 @@ private theorem metric_traceData
   simpa only [metricRicci_apply, metricRm04_apply] using
     traceDataOfFirst hB hcurv hRicFirst hScalar
 
-/-- In an orthonormal Ricci eigenframe `Ric = diag(r₁, r₂, r₃)` the curvature-operator matrix
-(bivector basis `e₀∧e₁, e₀∧e₂, e₁∧e₂`) is `diag(R/2 - r₃, R/2 - r₂, R/2 - r₁)`. -/
 theorem curvatureOperatorMatrixAt_eq_diagonal_of_ricciDiag
     (g : SmoothRiemannianMetric I M) (x : M)
     (B : Module.Basis (Fin 3) ℝ (TangentSpace I x))
@@ -153,7 +134,6 @@ private theorem quad_expansion
     rw [← hv, Fin.sum_univ_three] at h
     exact h
 
-/-- A curvature-operator lower bound `-K` gives `sec ≥ -K` (decomposable 2-forms, `n = 1`). -/
 theorem sectionalBoundedBelowAt_of_curvatureOperatorLowerBoundAt
     {g : SmoothRiemannianMetric I M} {x : M} {K : ℝ}
     (hK : curvatureOperatorLowerBoundAt g x (metricAlgebraicCurvatureTensorAt g x) K) :
@@ -167,7 +147,6 @@ theorem sectionalBoundedBelowAt_of_curvatureOperatorLowerBoundAt
   rw [g.symm x w v] at hh
   nlinarith [hh]
 
-/-- `sec ≥ -K` gives `Ric ≤ (R / 2 + K) g` in dimension three. -/
 theorem metricRicciAt_le_of_sectionalBoundedBelowAt
     {g : SmoothRiemannianMetric I M} {x : M}
     (hdim : Module.finrank ℝ (TangentSpace I x) = 3) {K : ℝ}
@@ -205,7 +184,6 @@ theorem metricRicciAt_le_of_sectionalBoundedBelowAt
     mul_nonneg (sq_nonneg (B.repr v 2)) (by linarith : (0 : ℝ) ≤
       metricScalarAt g x / 2 + K - r3)]
 
-/-- `Ric ≤ (R / 2 + K) g` gives a curvature-operator lower bound `-K` in dimension three. -/
 theorem curvatureOperatorLowerBoundAt_of_metricRicciAt_le
     {g : SmoothRiemannianMetric I M} {x : M}
     (hdim : Module.finrank ℝ (TangentSpace I x) = 3) {K : ℝ}
@@ -246,7 +224,6 @@ theorem curvatureOperatorLowerBoundAt_of_metricRicciAt_le
     mul_nonneg (sq_nonneg (a 2)) (by linarith : (0 : ℝ) ≤
       metricScalarAt g x / 2 - r1 + K)]
 
-/-- In dimension three, `sec ≥ -K` iff `Ric ≤ (R / 2 + K) g`, for every real `K`. -/
 theorem sectionalBoundedBelowAt_iff_metricRicciAt_le
     {g : SmoothRiemannianMetric I M} {x : M}
     (hdim : Module.finrank ℝ (TangentSpace I x) = 3) {K : ℝ} :
@@ -257,7 +234,6 @@ theorem sectionalBoundedBelowAt_iff_metricRicciAt_le
     fun hRic => sectionalBoundedBelowAt_of_curvatureOperatorLowerBoundAt
       (curvatureOperatorLowerBoundAt_of_metricRicciAt_le hdim hRic)⟩
 
-/-- In dimension three, `sec ≥ -K` iff the curvature operator is bounded below by `-K`. -/
 theorem sectionalBoundedBelowAt_iff_curvatureOperatorLowerBoundAt
     {g : SmoothRiemannianMetric I M} {x : M}
     (hdim : Module.finrank ℝ (TangentSpace I x) = 3) {K : ℝ} :
@@ -267,7 +243,6 @@ theorem sectionalBoundedBelowAt_iff_curvatureOperatorLowerBoundAt
       (fun v => metricRicciAt_le_of_sectionalBoundedBelowAt hdim hsec v),
     sectionalBoundedBelowAt_of_curvatureOperatorLowerBoundAt⟩
 
-/-- `Ric(v, v) ≤ 3 |Rm| g(v, v)` in dimension three. -/
 theorem metricRicciAt_le_three_mul_of_rm_bound
     {g : SmoothRiemannianMetric I M} {x : M}
     (hdim : Module.finrank ℝ (TangentSpace I x) = 3) {B : ℝ}

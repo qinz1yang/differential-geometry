@@ -22,9 +22,6 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-/-- A continuous lift of a metric-Lipschitz disk through a local diffeomorphism
-is metric-Lipschitz for the literal pullback metric. The same lift selects each
-inverse branch; no smooth extension of the lift is assumed. -/
 theorem exists_lipschitz_disk_lift_of_localDiffeomorph
     (g : SmoothRiemannianMetric 𝓘(ℝ, F) N) (p : M → N)
     (hp : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, F) ∞ p)

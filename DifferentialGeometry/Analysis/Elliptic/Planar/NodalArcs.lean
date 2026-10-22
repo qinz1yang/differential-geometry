@@ -45,8 +45,6 @@ private theorem exists_common_positive_radius
     exact half_lt_self hr
   exact (hsub hmem i).le
 
-
-
 private theorem exists_finite_polar_arcs
     {ε : ℝ} (hε : 0 < ε) {W A R : ℝ × ℝ → ℝ}
     (hWc : ContinuousOn W (Ico 0 ε ×ˢ (univ : Set ℝ)))
@@ -102,10 +100,6 @@ private theorem exists_finite_polar_arcs
     refine ⟨s, ?_⟩
     rw [hΓeq s r (hsub s hr), ← heq]
 
-/-- The same real scalar at a nonzero-germ critical zero has a complete finite
-cover of its local zero set by injective radial `C¹` arcs. The inverse gauge is
-only continuous. A closed angle interval may index an endpoint ray twice; no
-pairwise-distinctness or cardinality conclusion is asserted. -/
 theorem exists_finite_nodal_arcs_of_analytic_inverse_gauge
     {Ω : Set ℂ} (hΩ : IsOpen Ω) {a : ℂ} (ha : a ∈ Ω)
     {v : ℂ → ℝ} (hv : ContDiffOn ℝ 1 v Ω)
@@ -217,9 +211,6 @@ theorem exists_finite_nodal_arcs_of_analytic_inverse_gauge
       · exact hvalue
       · exact (hbranch s r (Ioo_subset_Ico_self hr)).2
 
-/-- The same C¹ real scalar with a continuous nonvanishing complex-gradient
-factor has full finite positive-arc zero coverage near its critical center.
-The signed extension is C¹; nodality is asserted only for nonnegative radius. -/
 theorem exists_finite_nodal_arcs_of_complex_gradient_factor
     {Ω : Set ℂ} (hΩ : IsOpen Ω) {a : ℂ} (ha : a ∈ Ω)
     {v : ℂ → ℝ} (hv : ContDiffOn ℝ 1 v Ω) (hvalue : v a = 0)
@@ -325,6 +316,5 @@ theorem exists_finite_nodal_arcs_of_complex_gradient_factor
     · rintro (rfl | ⟨s, r, hr, rfl⟩)
       · exact hvalue
       · exact (hbranch s r (Ioo_subset_Ico_self hr)).2
-
 
 end DifferentialGeometry.Analysis

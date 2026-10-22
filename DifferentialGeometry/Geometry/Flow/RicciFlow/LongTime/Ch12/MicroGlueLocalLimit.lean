@@ -1,15 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.MicroGlueLocalLeaf
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurvatureAtDistanceLimit
 
-/-!
-# CH12-O3, group 1b: scalar-escape pointed convergence with a local terminal volume test
-
-Copy of `RetainedCoreHistory.exists_pointed_convergence_at_scalar_escape_of_final_slab_window`
-(`ST/BoundedCurvatureAtDistanceLimit.lean:182`); the history noncollapsing test `htested`
-(with `σ₀ ≤ σ i √Q i`) is replaced by the local terminal volume test `hloc` around `x i` at scale
-`σ i`, with `σ i √Q i → ∞`.  Only the volume step changes (`normalized_inner_ball_volume_local_O3`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -18,11 +9,11 @@ open Set Filter
 open DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -207,4 +198,4 @@ theorem exists_pointed_convergence_at_scalar_escape_local_O3
     hcapture, hmetric, fun n => hfinite (f n), hdist.comp hf.tendsto_atTop,
     hscalarEscape.comp hf.tendsto_atTop⟩
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

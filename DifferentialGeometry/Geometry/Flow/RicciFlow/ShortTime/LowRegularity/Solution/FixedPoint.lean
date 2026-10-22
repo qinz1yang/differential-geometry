@@ -7,7 +7,7 @@ noncomputable section
 open Bundle Manifold MeasureTheory Set
 open scoped Manifold Topology ContDiff ENNReal NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Analysis.Parabolic
@@ -413,6 +413,6 @@ noncomputable def lowerScaleNBall
   simp only [lowerScaleN, map_zero, lowRadialH3_zero (I := I) (M := M) g hρ,
     lowRadialHs_zero (I := I) (M := M) g hρ.le, add_zero]
 
-end DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 end

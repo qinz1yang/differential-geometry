@@ -14,14 +14,13 @@ import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ResidualCoeffi
 import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ResidualCoefficient.ConnectionCommutator
 import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ResidualCoefficient.SharpGradientKoszul
 import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ResidualCoefficient.RicciContraction
+
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 
-
 noncomputable section
-
 
 open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle MeasureTheory
 open scoped Manifold Topology ContDiff BigOperators
@@ -35,10 +34,10 @@ open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.L2
 
 open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.Analysis.Sobolev
+open DifferentialGeometry.RicciFlow DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
 open DifferentialGeometry.Analysis.Spectral.DeTurck
-open DifferentialGeometry.PDE.DeTurck.RicciLinearization
+open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -70,7 +69,6 @@ def backgroundRicciCommutatorDiffDecompositionRemainderField (g₀ g₁ : Smooth
         (metricDifferenceCcTensor (I := I) (M := M) g₀ g₁)
     - ricciContractionRemainderField (I := I) (M := M) g₀ g₁
         (metricDifferenceCcTensor (I := I) (M := M) g₀ g₁)
-
 
 omit [SigmaCompactSpace M] in
 theorem bgRDiffDecompositionRemainderField_self (g₀ : SmoothRiemannianMetric I M) :
@@ -205,7 +203,7 @@ private lemma inverseMetricSharpKoszul_eq_connectionDifference (g₀ g₁ : Smoo
     (X Y : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M) :
     inverseMetricSharpFib (I := I) g₁ x
         (koszulCovGradCovec (I := I) (M := M) g₀ g₁ X Y x) =
-      PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (Y x) (X x) := by
+      RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (Y x) (X x) := by
   apply inner_ext_vec (I := I) (M := M) g₁ x
   intro z
   rw [inverseMetricSharpFib_inner (I := I) g₁ x _ z, cotangentToDualLinear_apply,
@@ -561,10 +559,10 @@ private lemma ricciOrderZero_core_pointwise (g₀ g₁ : SmoothRiemannianMetric 
                   tangentSpaceModelContinuousLinearEquiv (I := I) x (Bs x),
                   tangentSpaceModelContinuousLinearEquiv (I := I) x (Xs x),
                   tangentSpaceModelContinuousLinearEquiv (I := I) x z])
-      - g₁.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (Bs x) (As x))
-          (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x z (Xs x))
-      + g₁.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (Bs x) (Xs x))
-          (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x z (As x)) := by
+      - g₁.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (Bs x) (As x))
+          (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x z (Xs x))
+      + g₁.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (Bs x) (Xs x))
+          (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x z (As x)) := by
   classical
   have hX : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% (fun b : M => Xs b)) := Xs.contMDiff
   have hA : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% (fun b : M => As b)) := As.contMDiff
@@ -607,7 +605,7 @@ private lemma ricciOrderZero_core_pointwise (g₀ g₁ : SmoothRiemannianMetric 
       (koszulCovGradCovec (I := I) (M := M) g₀ g₁ Xs
         ⟨smoothExtensionTangent (I := I) x z,
           smoothExtensionTangent_contMDiff (I := I) x z⟩ x) =
-      PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x z (Xs x) := by
+      RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x z (Xs x) := by
     rw [inverseMetricSharpKoszul_eq_connectionDifference (I := I) (M := M) g₀ g₁ Xs
       ⟨smoothExtensionTangent (I := I) x z,
         smoothExtensionTangent_contMDiff (I := I) x z⟩ x]
@@ -620,7 +618,7 @@ private lemma ricciOrderZero_core_pointwise (g₀ g₁ : SmoothRiemannianMetric 
       (koszulCovGradCovec (I := I) (M := M) g₀ g₁ As
         ⟨smoothExtensionTangent (I := I) x z,
           smoothExtensionTangent_contMDiff (I := I) x z⟩ x) =
-      PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x z (As x) := by
+      RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x z (As x) := by
     rw [inverseMetricSharpKoszul_eq_connectionDifference (I := I) (M := M) g₀ g₁ As
       ⟨smoothExtensionTangent (I := I) x z,
         smoothExtensionTangent_contMDiff (I := I) x z⟩ x]
@@ -631,34 +629,34 @@ private lemma ricciOrderZero_core_pointwise (g₀ g₁ : SmoothRiemannianMetric 
     rw [smoothExtensionTangent_eq (I := I) x z]
   have hsharpAB : inverseMetricSharpFib (I := I) g₁ x
       (koszulCovGradCovec (I := I) (M := M) g₀ g₁ As Bs x) =
-      PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (Bs x) (As x) :=
+      RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (Bs x) (As x) :=
     inverseMetricSharpKoszul_eq_connectionDifference (I := I) (M := M) g₀ g₁ As Bs x
   have hsharpXB : inverseMetricSharpFib (I := I) g₁ x
       (koszulCovGradCovec (I := I) (M := M) g₀ g₁ Xs Bs x) =
-      PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (Bs x) (Xs x) :=
+      RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (Bs x) (Xs x) :=
     inverseMetricSharpKoszul_eq_connectionDifference (I := I) (M := M) g₀ g₁ Xs Bs x
   rw [hsharpz1, hsharpAB] at hc1
   rw [hsharpz2, hsharpXB] at hc2
   have hdel1 : diffSec (LeviCivita (I := I) g₀) (LeviCivita (I := I) g₁)
       (fun b : M => As b) (fun b : M => Bs b) x =
-      PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (Bs x) (As x) := rfl
+      RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (Bs x) (As x) := rfl
   have hdel2 : diffSec (LeviCivita (I := I) g₀) (LeviCivita (I := I) g₁)
       (fun b : M => Xs b) (fun b : M => Bs b) x =
-      PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (Bs x) (Xs x) := rfl
+      RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (Bs x) (Xs x) := rfl
   have hDelta1 : CovariantDerivative.difference (LeviCivita (I := I) g₁)
       (LeviCivita (I := I) g₀) x
       (diffSec (LeviCivita (I := I) g₀) (LeviCivita (I := I) g₁)
         (fun b : M => As b) (fun b : M => Bs b) x) ((fun b : M => Xs b) x) =
-      PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
-        (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (Bs x) (As x)) (Xs x) := by
+      RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
+        (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (Bs x) (As x)) (Xs x) := by
     rw [hdel1]
     rfl
   have hDelta2 : CovariantDerivative.difference (LeviCivita (I := I) g₁)
       (LeviCivita (I := I) g₀) x
       (diffSec (LeviCivita (I := I) g₀) (LeviCivita (I := I) g₁)
         (fun b : M => Xs b) (fun b : M => Bs b) x) ((fun b : M => As b) x) =
-      PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
-        (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (Bs x) (Xs x)) (As x) := by
+      RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
+        (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (Bs x) (Xs x)) (As x) := by
     rw [hdel2]
     rfl
   rw [hDelta1, hDelta2] at hinner
@@ -1057,7 +1055,7 @@ private lemma sharpRaisedKoszulVec_eq_connectionDifference (g₀ g₁ : SmoothRi
     (hccTensor02Symm : ccTensor02Symm (I := I) (M := M) g₀ P = P)
     (x : M) (u ζ : TangentSpace I x) :
     sharpRaisedKoszulVec (I := I) g₀ g₁ P x u ζ =
-      PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x u ζ := by
+      RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x u ζ := by
   apply inner_ext_vec (I := I) (M := M) g₁ x
   intro z
   rw [sharpRaisedKoszulVec,
@@ -1081,31 +1079,31 @@ private lemma connectionDifference_quadratic_kernel_split (g₀ g₁ : SmoothRie
       g₁.inner y v w = g₀.inner y v w + ccTensorBilinSymm (I := I) g₀ P y v w)
     (hccTensor02Symm : ccTensor02Symm (I := I) (M := M) g₀ P = P)
     (x : M) (p q v0 v1 : TangentSpace I x) :
-    - g₁.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x q p)
-        (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x v1 v0)
-      + g₁.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x q v0)
-          (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x v1 p) =
+    - g₁.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x q p)
+        (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x v1 v0)
+      + g₁.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x q v0)
+          (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x v1 p) =
     connectionDifferenceIteratedCommKernelBilin (I := I) g₀ g₁ x p q v0 v1
       + sharpGradKoszulKernelBilin (I := I) g₀ g₁ P x p q v0 v1 := by
   rw [connectionDifferenceAACommKernelBilin_apply, sharpGradKoszulKernelBilin_apply]
   rw [sharpRaisedKoszulVec_eq_connectionDifference (I := I) (M := M) g₀ g₁ P htie hccTensor02Symm x q v0,
     sharpRaisedKoszulVec_eq_connectionDifference (I := I) (M := M) g₀ g₁ P htie hccTensor02Symm x q p]
-  rw [show PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
-        (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x q v0) p =
-      PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x p
-        (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x q v0) from
-    PDE.DeTurck.connectionDifference_symm (I := I) g₁ g₀ x _ p]
-  rw [show PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
-        (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x q p) v0 =
-      PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x v0
-        (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x q p) from
-    PDE.DeTurck.connectionDifference_symm (I := I) g₁ g₀ x _ v0]
-  rw [show PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x v1 v0 =
-      PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x v0 v1 from
-    PDE.DeTurck.connectionDifference_symm (I := I) g₁ g₀ x v1 v0]
-  rw [show PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x v1 p =
-      PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x p v1 from
-    PDE.DeTurck.connectionDifference_symm (I := I) g₁ g₀ x v1 p]
+  rw [show RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
+        (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x q v0) p =
+      RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x p
+        (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x q v0) from
+    RicciFlow.DeTurck.connectionDifference_symm (I := I) g₁ g₀ x _ p]
+  rw [show RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
+        (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x q p) v0 =
+      RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x v0
+        (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x q p) from
+    RicciFlow.DeTurck.connectionDifference_symm (I := I) g₁ g₀ x _ v0]
+  rw [show RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x v1 v0 =
+      RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x v0 v1 from
+    RicciFlow.DeTurck.connectionDifference_symm (I := I) g₁ g₀ x v1 v0]
+  rw [show RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x v1 p =
+      RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x p v1 from
+    RicciFlow.DeTurck.connectionDifference_symm (I := I) g₁ g₀ x v1 p]
   ring
 
 omit [I.Boundaryless] in

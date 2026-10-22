@@ -2,33 +2,13 @@ import DifferentialGeometry.Geometry.Fibration.ActualStageChainEZeroDomains
 import DifferentialGeometry.Geometry.Fibration.ActualReplacementExclusionsApplications
 import DifferentialGeometry.Topology.Maps.RelativeInteriorRemoval
 
-/-!
-# FDC01–FDC04: the zero exclusion of `M₂` from the ACTUAL zero domains of ZSP02
-
-Blueprint `master207B.tex`, FDC01 (B:7175–7185: "ZSP02 puts this ball in `int Z`, contradicting
-`q ∈ M₂ ⊂ M \ int Z`"), with ZSP03's `M₁ = M \ int_M Z`, `Z = ⋃_k Z_k` (B:6483) and ZSP05's
-`M₂ = M₁ \ int_{M₁} M^slim` (B:6601). Here `Z_k = zspDomain_ZSP35 … Ĉ.E` are ZSP02's actual zero
-domains of the enhanced chain `Ĉ : Gaf02ChainE` (lane C14-ZSP35b).
-
-* `Gaf02ChainE.zero_far_of_mem_M1_EFC`: a point of the actual `M₁` has `d(q, z) > (.381 − e)R_z`
-  from every selected zero centre (ZSP02's (ZB), unconditional radius).
-* `Gaf02ChainE.zero_far_verbatim_of_mem_M1_EFC`: under LC30's tolerance `e ≤ 1/1000`,
-  `d(q, z) ≥ .38R_z` — exactly the hypothesis `hZ` of lane C14-FDCb's FDC01–FDC04 consumers.
-* `isClosed_relative_removal_EFC`: `M₁ \ int_{M₁} S` is closed for a closed `M₁` and EVERY `S`
-  (so the actual `M₂` is closed whatever the slim piece is).
-* `fdc01_zero_exclusion_sharp_EFC`, `Gaf02ChainE.fdc01_not_zero_of_mem_M1_EFC`: the sharp form of
-  FDC01's zero step — `d(q, z) < .107R_z` for the covering zero ball of a zero-stratum centre, so a
-  point of the actual `M₁` near an edge centre `p_i` forces `p_i` out of the zero stratum with only
-  the chain's `e < 1/40` (no `e ≤ 1/1000`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -46,8 +26,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
   {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-/-- **The relative removal is closed** (ZSP05's (RC) shape): for a closed `M₁` and EVERY `S`,
-`M₁ \ int_{M₁} S` (relative interior, subtype topology) is closed. -/
 theorem isClosed_relative_removal_EFC {M : Type*} [TopologicalSpace M] {M₁ : Set M} (S : Set M)
     (hM₁ : IsClosed M₁) :
     IsClosed (M₁ \ Subtype.val '' interior (Subtype.val ⁻¹' S : Set M₁)) := by
@@ -64,9 +42,6 @@ theorem isClosed_relative_removal_EFC {M : Type*} [TopologicalSpace M] {M₁ : S
         ⟨hy.1, O, hO, hyO, hOA⟩), hO, hxO⟩
   · exact ⟨M₁ᶜ, fun y hy hy2 => hy hy2.1, hM₁.isOpen_compl, hxM⟩
 
-/-- **A point of the actual `M₁` is outside every `(.381 − e)`-zero ball** (ZSP02's (ZB),
-unconditional radius): if `q ∉ int ⋃_k Z_k`, then `d(q, z) > (.381 − e)R_z` for every selected
-zero centre `z`. -/
 theorem Gaf02ChainE.zero_far_of_mem_M1_EFC
     {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz} (Ĉ : Gaf02ChainE P Kj Ξ Γ S eg c cw) (hεr : εr < 1 / 2) {q : X}
@@ -86,8 +61,6 @@ theorem Gaf02ChainE.zero_far_of_mem_M1_EFC
     zspDomain_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E) ⟨z, (Set.Finite.mem_toFinset _).mpr hz⟩)
     (h4 hmem))
 
-/-- **FDC01's `hZ` from the actual `M₁`** (ZSP02 (ZB) verbatim, LC30's tolerance `e ≤ 1/1000`): a
-point `q ∉ int ⋃_k Z_k` lies outside every selected `.38`-zero ball, `.38R_z ≤ d(q, z)`. -/
 theorem Gaf02ChainE.zero_far_verbatim_of_mem_M1_EFC
     {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz} (Ĉ : Gaf02ChainE P Kj Ξ Γ S eg c cw) (hεr : εr < 1 / 2) (he : e ≤ 1 / 1000)
@@ -101,10 +74,6 @@ theorem Gaf02ChainE.zero_far_verbatim_of_mem_M1_EFC
     mul_le_mul_of_nonneg_right (by linarith) hR.le
   linarith
 
-/-- **The actual `M₂` is closed and avoids the `.38`-zero balls** (ZSP03 / ZSP05 shapes): with
-`Z = ⋃_k Z_k` (ZSP02's actual domains), `M₁ = M \ int Z` and `M₂ = M₁ \ int_{M₁} Sl` for ANY slim
-set `Sl`, the set `M₂` is closed and every `q ∈ M₂` has `.38R_z ≤ d(q, z)` (`e ≤ 1/1000`). These
-are the hypotheses `IsClosed M₂`, `hZ` of lane C14-FDCb's FDC02 / FDC04 consumers. -/
 theorem Gaf02ChainE.relative_removal_zero_far_EFC
     {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz} (Ĉ : Gaf02ChainE P Kj Ξ Γ S eg c cw) (hεr : εr < 1 / 2) (he : e ≤ 1 / 1000)
@@ -126,9 +95,6 @@ theorem Gaf02ChainE.relative_removal_zero_far_EFC
   rw [hM₁, hZ] at hq1
   exact Ĉ.zero_far_verbatim_of_mem_M1_EFC hεr he hq1
 
-/-- **FDC01's zero step, sharp metric form**: a zero-stratum point `p` and `q` with
-`d(q, p) < 6Δρ(p)` give a selected zero centre `z` with `p ∈ B(z, R_z/10)` and
-`d(q, z) < .107R_z` (`T ≥ 1000Δ`, `100ΔΛ ≤ 1/100`; LPA05's tenth-radius cover). -/
 theorem fdc01_zero_exclusion_sharp_EFC
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΔ : 0 < Δ) (hΛ : 0 ≤ Λ) (hΔΛ : 100 * Δ * Λ ≤ 1 / 100) (hT : 1000 * Δ ≤ T) {p q : X}
@@ -163,9 +129,6 @@ theorem fdc01_zero_exclusion_sharp_EFC
   have h3 := dist_triangle q p z
   linarith
 
-/-- **FDC01's zero step from the actual `M₁`, without `e ≤ 1/1000`**: for `q ∈ U_i` with
-`|η_i(q)| ≤ 4.01Δ`, `t(q) ≤ 4.01Δ` and `q ∉ int ⋃_k Z_k`, the selected edge centre `p_i` is not
-zero-stratum. Uses only the chain's `e < 1/40` (`(.381 − e)R > .356R > .107R`). -/
 theorem Gaf02ChainE.fdc01_not_zero_of_mem_M1_EFC
     {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz} (Ĉ : Gaf02ChainE P Kj Ξ Γ S eg c cw) (hεr : εr < 1 / 2)

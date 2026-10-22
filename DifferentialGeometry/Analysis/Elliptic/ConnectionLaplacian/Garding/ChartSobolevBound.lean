@@ -2,6 +2,7 @@ import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.Garding.Pointw
 import DifferentialGeometry.Analysis.Sobolev.Embedding.Reverse.Hebey
 import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.Garding.IntegratedSecondOrder
 import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.Garding.CurvatureCrossTerm
+
 open DifferentialGeometry.Analysis.Elliptic
 
 noncomputable section
@@ -52,7 +53,6 @@ theorem exists_Ccross_for_secondCovGrad
                   (covGrad (I := I) (M := M) g 0 2 T).toFun) :=
   exists_integrated_curvatureCrossBound (I := I) (M := M) g 2
 
-
 theorem exists_secondCovGrad_l2NormSq_le_rawConnLap
     (g : SmoothRiemannianMetric I M) :
     ∃ Cg : ℝ, 0 ≤ Cg ∧
@@ -79,7 +79,6 @@ private lemma le_sqrt_mul_add_of_sq_le (a x y z : ℝ)
     nlinarith [mul_le_mul_of_nonneg_left hcross ha]
   exact le_of_sq_le_sq hkey (mul_nonneg (Real.sqrt_nonneg _) (add_nonneg hy hz))
 
-
 theorem exists_secondCovGrad_l2Norm_le_rawConnLap_add_self
     (g : SmoothRiemannianMetric I M) :
     ∃ Cg : ℝ, 0 ≤ Cg ∧
@@ -102,7 +101,6 @@ theorem exists_secondCovGrad_l2Norm_le_rawConnLap_add_self
   have hnT_nn : 0 ≤ nT := tensorL2Norm_nonneg (I := I) (M := M) g 0 2 _
   have hsq : nHess ^ 2 ≤ Cg * (nLap ^ 2 + nT ^ 2) := hbound T
   exact le_sqrt_mul_add_of_sq_le Cg nHess nLap nT hCg hnLap_nn hnT_nn hsq
-
 
 theorem exists_tensorPouSobolevHsNorm_one_le_rawConnLap_add_self
     (g : SmoothRiemannianMetric I M) :
@@ -177,7 +175,6 @@ theorem exists_tensorPouSobolevHsNorm_one_le_rawConnLap_add_self
     _ ≤ Cb * ((1 + Cg + 1) * (nLap + nT)) :=
         mul_le_mul_of_nonneg_left hsum_le hCb
     _ = Cb * (1 + Cg + 1) * (nLap + nT) := by ring
-
 
 theorem exists_tensorPouSobolevHsNorm_one_le_sum_rawConnLapIter
     (g : SmoothRiemannianMetric I M) :

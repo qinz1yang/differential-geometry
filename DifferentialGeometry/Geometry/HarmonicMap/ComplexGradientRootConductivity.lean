@@ -40,8 +40,6 @@ private theorem quadratic_value_linear_derivative_of_zero_fderiv
     rfl
   exact ⟨by simpa [f] using h.1, by simpa [hcomp] using h.2.2⟩
 
-/-- Private receiving step: the position has vanishing first derivative,
-whereas the slope is only Lipschitz through zero and C1 away from zero. -/
 private theorem quadratic_root_composition
     {F : X × Y → Z} {a : X} (hF : ContDiffAt ℝ 2 F (a, 0))
     (hbound : ∃ r C : ℝ, 0 < r ∧ 0 < C ∧ ∀ q ∈ ball (a, (0 : Y)) r,
@@ -148,10 +146,6 @@ namespace DifferentialGeometry.Geometry
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-/-- The first-sheet conductivity has quadratic deviation from the identity and
-linear derivative decay in the literal root coordinate. The actual height
-Hessian bound produces the slope estimates; neither desired coefficient bound
-is a hypothesis. -/
 theorem chartLeadingPlaneProjection_root_conductivity_bounds
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {p x : M}
     (hsrc : x ∈ (chartAt E p).source)
@@ -265,10 +259,6 @@ namespace DifferentialGeometry.Geometry
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-/-- Every full-jet interpolation of two literal root-coordinate sheets remains
-in the original chart and positive Gram domain. Its slope derivative has a
-linear bound uniform in both the root of unity and the interpolation parameter.
-The same constant controls the full jet distance from its central value. -/
 theorem chartLeadingPlaneProjection_interpolated_root_slope_bound
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {p x : M}
     (hsrc : x ∈ (chartAt E p).source)

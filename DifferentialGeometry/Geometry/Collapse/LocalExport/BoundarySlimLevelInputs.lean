@@ -5,31 +5,15 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedInter
 import DifferentialGeometry.Geometry.Collapse.LocalExport.OriginalSlabCompactness
 import DifferentialGeometry.Geometry.Fibration.ActualOriginalSlabs
 
-/-!
-# O-WF G3a: the original slim level of a REGIONAL slim centre — compact slab, standard type
-
-Generic over a regional slim centre `c : SlimCentreOn X …` (complete σ-compact carrier, the
-boundary route's family; closed twins on `SlimCentre`):
-
-* `SlimCentreOn.isCompact_slab_OWF`: the closed slab `{x ∈ B(j, 10⁶Δρ_j) | |η_j x| ≤ a}` is
-  compact for `a < 905·10³Δ` (LFR20's proper restriction, `SlimChart.isCompact_closedSlab_FPRE`);
-* **`SlimCentreOn.standard_level_embedding_OWF`** (review 70 D70-2/D70-4 on the regional
-  centre): for `K ≥ 5`, `Δ ≥ 1` and an orientation of `X`, EITHER every whole level
-  `{x ∈ B(j, 10⁶Δρ_j) | η_j x = a}`, `|a| < 905·10³Δ`, is the image of a smooth embedding of the
-  standard `ClosureSphere`, OR every one is the image of a smooth embedding of the standard `Torus`
-  (`SlimChart.exists_standard_level_embedding_SSTD` on the stored packet and model, the surface
-  factor from route β; closed twin `SlimCentre.fibre_standard_type_SSTD`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open GC.GraphManifold GC.Endpoint
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -47,7 +31,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
 
 namespace SlimCentreOn
 
-/-- **The closed slim slab is compact**: `{x ∈ B(j, 10⁶Δρ_j) | |η_j x| ≤ a}`, `a < 905·10³Δ`. -/
 theorem isCompact_slab_OWF (c : SlimCentreOn X g hmetric ρ hρ β₁ Δ σs K j) {a : ℝ}
     (ha : a < 905 * 10 ^ 3 * Δ) :
     IsCompact {x | x ∈ ball j (10 ^ 6 * Δ * ρ j) ∧ |c.coord_BCG2 x| ≤ a} := by
@@ -67,13 +50,12 @@ theorem isCompact_slab_OWF (c : SlimCentreOn X g hmetric ρ hρ β₁ Δ σs K j
   ext x
   exact and_congr_left' (mem_ball_rescale_iff_FPRE (m := mX) hr (k := 10 ^ 6 * Δ)).symm
 
-/-- **The standard smooth type of the whole original slim levels** (see the module docstring). -/
 theorem standard_level_embedding_OWF (c : SlimCentreOn X g hmetric ρ hρ β₁ Δ σs K j)
     (hK : 5 ≤ K) (hΔ : 1 ≤ Δ) (oM : DifferentialGeometry.ManifoldOrientation (𝓡 3) X 3) :
     (∀ a : ℝ, |a| < 905 * 10 ^ 3 * Δ → ∃ e : ClosureSphere.{0} → X,
       IsSmoothEmbedding (𝓡 2) 𝓘(ℝ, E3) ∞ e ∧
         range e = {x | x ∈ ball j (10 ^ 6 * Δ * ρ j) ∧ c.coord_BCG2 x = a}) ∨
-    (∀ a : ℝ, |a| < 905 * 10 ^ 3 * Δ → ∃ e : Torus → X,
+    (∀ a : ℝ, |a| < 905 * 10 ^ 3 * Δ → ∃ e : Topology.Torus → X,
       IsSmoothEmbedding torusModel 𝓘(ℝ, E3) ∞ e ∧
         range e = {x | x ∈ ball j (10 ^ 6 * Δ * ρ j) ∧ c.coord_BCG2 x = a}) := by
   have hr := hρ j

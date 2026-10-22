@@ -4,20 +4,13 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.Comp_S71
 
 set_option autoImplicit false
 
-/-! # CH12-S72 G1a': S61's G2b/G2c with `hcomp` substituted by `hcomp_S71` (no inline binder)
-
-`smoothed_ckErr_threshold_S72` / `exists_alpha_ckErr_S72` = `smoothed_ckErr_threshold_S61` /
-`exists_alpha_ckErr_S61` (same proofs) with the `hcomp` binder removed: `hcomp_S71 H k hε` is applied
-at `f := f j t ht`, `E := E j (μ, ·)`, `R := 2m`; the two extra binders of `hcomp_S71` are fed by
-`(hEb j μ).2.injective.injOn` and `(hacc j t ht).1.mono` (image of `B(2m)` stays in `B(4ρ_j)`). -/
-
 noncomputable section
 open Set Filter Topology DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open Manifold GC.LongTime
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open Manifold DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 theorem isotopy_image_ball_S72 (H : FiniteVolumeHyperbolicModel.{u}) (E : ℕ → ℝ × H.Carrier → H.Carrier)
@@ -31,7 +24,7 @@ theorem isotopy_image_ball_S72 (H : FiniteVolumeHyperbolicModel.{u}) (E : ℕ �
     (riemannianBallOf_mono _ _ hRr hx)
 
 theorem smoothed_ckErr_threshold_S72 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) {T : ℝ} (K : ℕ)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) {T : ℝ} (K : ℕ)
     (f : (j : ℕ) → (t : ℝ) → t ∈ Icc (dyadicTime_CX5 T j) (dyadicTime_CX5 T (j + 1)) →
       H.Carrier → (postStage F.observation t).Carrier)
     (E : ℕ → ℝ × H.Carrier → H.Carrier) (η ρ : ℕ → ℝ) (ν : ℕ → ℕ)
@@ -89,9 +82,8 @@ theorem smoothed_ckErr_threshold_S72 {P : OrientedThreeStage.{u}} {g : P.Metric}
   exact ⟨J, fun j hj μ hμ t ht k hk p hp =>
     hJ j hj k (Finset.mem_range.2 (Nat.lt_succ_of_le hk)) μ hμ t ht p hp⟩
 
-
 theorem exists_alpha_ckErr_S72 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) {T : ℝ} (hT : 0 < T) (K : ℕ) (B : ℝ)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) {T : ℝ} (hT : 0 < T) (K : ℕ) (B : ℝ)
     (f : (j : ℕ) → (t : ℝ) → t ∈ Icc (dyadicTime_CX5 T j) (dyadicTime_CX5 T (j + 1)) →
       H.Carrier → (postStage F.observation t).Carrier)
     (E : ℕ → ℝ × H.Carrier → H.Carrier) (η ρ : ℕ → ℝ) (ν : ℕ → ℕ)
@@ -150,4 +142,4 @@ theorem exists_alpha_ckErr_S72 {P : OrientedThreeStage.{u}} {g : P.Metric}
     rw [hαm]
     exact (hP hm).2 μ hμ t hw k hk p hp
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

@@ -1,23 +1,14 @@
 import DifferentialGeometry.Geometry.Thurston.FlatTorusRaw
 import DifferentialGeometry.Geometry.Thurston.PlaneLattice
 
-/-!
-# Actual torus fibres of primitive affine deck coordinates
-
-The actual coordinate plane and its constructed translation lattice descend through the
-original Euclidean cover. Primitive integer increments identify its entire embedded quotient
-with the actual circle level set. The ambient cover and pointwise circle equation are retained;
-no torus fibre, raw presentation or metric-model identification is supplied.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-open Set Module Function DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint Manifold
+open Set Module Function DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold Manifold
 open scoped Manifold ContDiff BigOperators
 
-namespace GC.GraphManifold.FlatTorus
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FlatTorus
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "A1" => AddCircle (1 : ℝ)
@@ -214,4 +205,4 @@ theorem exists_torusFibre_of_primitiveDeckCoordinate
     rw [hfq]
     exact (hrel _ _).mpr ⟨γ, hy⟩
 
-end GC.GraphManifold.FlatTorus
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FlatTorus

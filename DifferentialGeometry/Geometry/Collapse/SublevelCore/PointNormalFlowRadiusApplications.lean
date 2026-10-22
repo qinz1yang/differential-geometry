@@ -1,18 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.PointNormalFlowRadius
 
-/-!
-# Consumers of the normal-flow radius data
-
-* `point_outward_normalFlow_kernel_u_inputs`: LC54's soul radius supplies, for every level
-  `T₀ > ℓ`, exactly the `u`-hypotheses of the LC55 kernel `point_distance_core_isotopy`
-  (continuity, compact sublevels, an open `Wu ⊇ {T₀ ≤ u}` on which `u` and `V` are smooth, and
-  `du(V) > 0` on `{T₀ ≤ u}`).
-* `normalFlow_unitDisc_core_diffeomorph_nonempty`: with the soul's normal bundle as a smooth
-  Riemannian bundle (fibre inner product `g`), X84's disc-core transport gives an actual
-  diffeomorphism of manifolds with boundary `D(νS) ≅ {x | ‖(e.symm x).2‖ ≤ T}` for every
-  diffeomorphism `e : νS ≃ M` and every `T > 0`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -39,7 +26,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
   [T2Space (TangentBundle I M)]
 
-/-- **LC54 supplies the LC55 kernel's `u`-hypotheses.** -/
 theorem point_outward_normalFlow_kernel_u_inputs [NoncompactSpace M]
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
     (hsec : ∀ x : M, metricRm04At (I := I) g x ∈
@@ -59,10 +45,6 @@ theorem point_outward_normalFlow_kernel_u_inputs [NoncompactSpace M]
   · rw [hdu x (lt_of_lt_of_le hT₀ hx)]
     exact one_pos
 
-/-- **`D(νS) ≅ {‖(e.symm ·).2‖ ≤ T}` as manifolds with boundary.** For the soul's normal bundle
-(a smooth Riemannian bundle, `normalBundle_isContMDiffRiemannianBundle`) and ANY diffeomorphism
-`e : νS ≃ M`, X84's `unitDiscCoreDiffeomorph` is an actual diffeomorphism from the unit disc
-bundle onto the radius-`T` disc core of `e`. -/
 theorem normalFlow_unitDisc_core_diffeomorph_nonempty (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g) {S : Set M} (hconv : IsTotallyConvex g S)
     (hB : relBoundary I S = ∅) {T : ℝ} (hT : 0 < T) :

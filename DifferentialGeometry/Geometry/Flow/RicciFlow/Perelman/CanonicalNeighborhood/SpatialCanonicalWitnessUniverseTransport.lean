@@ -7,16 +7,16 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness (tensor02CovDerivNormWith)
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Measure
   (riemannianVolumeMeasure_image_eq_of_injective_local_isometry)
 open DifferentialGeometry.Topology (uliftChartedSpace isManifold_ulift uliftDiffeomorph)
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions (pullbackTensor02FieldCross
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions (pullbackTensor02FieldCross
   pullbackTensor02FieldCross_apply tensor02CovDerivNormWith_pullbackTensor02FieldCross)
 
 universe u v
@@ -54,7 +54,7 @@ private theorem image_riemannianClosedBall_eq_of_isometric_on_compact_ball_lift
     have hxR : riemannianEDistOf h p x < ENNReal.ofReal R :=
       lt_of_le_of_lt hx ((ENNReal.ofReal_lt_ofReal_iff hR).mpr hbuffer)
     have hle :=
-      DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.edistOf_map_le_of_metric_upper_on_ball
+      DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.edistOf_map_le_of_metric_upper_on_ball
         h g F p x hR (show (0 : ℝ) < 1 by norm_num) hsource
         (fun z hz v => by rw [one_pow, one_mul, hmetric z hz v]) hxR
     change riemannianEDistOf g (F p) (F x) ≤ ENNReal.ofReal r
@@ -81,7 +81,7 @@ private theorem image_riemannianBall_eq_of_isometric_on_compact_ball_lift
   · rintro y ⟨x, hx, rfl⟩
     have hxR := hx.trans ((ENNReal.ofReal_lt_ofReal_iff hR).mpr hbuffer)
     have hle :=
-      DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.edistOf_map_le_of_metric_upper_on_ball
+      DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.edistOf_map_le_of_metric_upper_on_ball
         h g F p x hR (show (0 : ℝ) < 1 by norm_num) hsource
         (fun z hz v => by rw [one_pow, one_mul, hmetric z hz v]) hxR
     exact lt_of_le_of_lt (by simpa only [ENNReal.ofReal_one, one_mul] using hle) hx
@@ -437,7 +437,6 @@ private theorem secLower_image_of_isometryOn_lift (e : PartialDiffeomorph I3 I3 
   exact hsec y hy v w
 
 end Isometry
-
 
 section Transport
 
@@ -845,7 +844,6 @@ private def SpatialCanonicalAlternative.pushforwardLift {x : N} {V : Set N}
 
 end Transport
 
-
 section WitnessTransport
 
 variable {N : Type v} [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold I3 ∞ N]
@@ -1075,7 +1073,6 @@ private theorem SpatialCanonicalWitness.capTubeHasNeckChart.pushforwardLift {x :
 
 end WitnessTransport
 
-
 section Corollaries
 
 variable {N : Type v} [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold I3 ∞ N]
@@ -1129,4 +1126,4 @@ theorem SpatialCanonicalWitness.capTubeHasNeckChart.pushforwardOfInjectiveULift 
 
 end Corollaries
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

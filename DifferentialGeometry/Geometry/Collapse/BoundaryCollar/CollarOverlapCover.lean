@@ -1,25 +1,11 @@
 import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarOverlapVertical
 
-/-!
-# Overlapping collars cover the carrier (BCP03, route R-V, steps P3 and P4)
-
-Same setting as `CollarOverlapVertical`: `B` a nearly cuspidal boundary, `i ≠ j`, and `η` a
-smoothing of the `j`-height with the BCP01 bounds on the band `2 ≤ z_j ≤ 98`.
-
-* `NearlyCuspidalBoundary.vertical_antitone`: along an `i`-vertical whose points between
-  heights `s₁ < s₂` lie in `e_j{z < 97}`, `η + (7/10)·z_i` is antitone (step B).
-* `NearlyCuspidalBoundary.vertical_propagate` (P3): if `e_i(t, s₁)` lies in `e_j{z ≤ 96}`
-  (`3 ≤ s₁ ≤ 97.5`), the whole `i`-vertical above it up to height `97.5` stays in
-  `e_j{z < 96.5}` and `η` drops at rate `≥ 7/10` along it (a first exit through the level
-  `z_j = 96.5` would contradict the drop).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Filter
-open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold
   DifferentialGeometry.Topology.Manifold DifferentialGeometry.Geometry.Connection
 open scoped Manifold ContDiff Topology ENNReal
 
@@ -29,13 +15,11 @@ universe u
 
 variable {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {δ : ℝ}
 
-/-- A point of a collar is the image of its lifted chart point. -/
 theorem cusp_eq_lift (q : CuspHalfSpace) : q = (q.1, halfSpaceOneLift (q.2.val 0)) := by
   refine Prod.ext rfl ?_
   change q.2 = halfSpaceOneLift (q.2.1 0)
   rw [halfSpaceOneLift_val_zero_self]
 
-/-- **`η + (7/10) z_i` is antitone along an `i`-vertical inside `e_j{z < 97}`.** -/
 theorem NearlyCuspidalBoundary.vertical_antitone (B : NearlyCuspidalBoundary W g K δ)
     {i j : Fin B.count} (hij : i ≠ j) (hK : 1 ≤ K) (hδ : δ ≤ 1 / 1000) {η : W.Carrier → ℝ}
     (hη : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ η) {ε : ℝ} (hε1 : ε ≤ 1 / 1000)
@@ -54,7 +38,7 @@ theorem NearlyCuspidalBoundary.vertical_antitone (B : NearlyCuspidalBoundary W g
             ((B.collar j).toFun p) u w| ≤
           3 / 2 * Real.sqrt (g.inner ((B.collar j).toFun p) u u) *
             Real.sqrt (g.inner ((B.collar j).toFun p) w w))
-    (t : Torus) {s₁ s₂ : ℝ} (hs₁ : 3 ≤ s₁) (hs₂ : s₂ ≤ 975 / 10)
+    (t : Topology.Torus) {s₁ s₂ : ℝ} (hs₁ : 3 ≤ s₁) (hs₂ : s₂ ≤ 975 / 10)
     (hin : ∀ s ∈ Ioo s₁ s₂, (B.collar i).toFun (t, halfSpaceOneLift s) ∈
       (B.collar j).toFun '' {q : CuspHalfSpace | q.2.val 0 < 97}) :
     AntitoneOn (fun s => η ((B.collar i).toFun (t, halfSpaceOneLift s)) + 7 / 10 * s)
@@ -88,7 +72,6 @@ theorem NearlyCuspidalBoundary.vertical_antitone (B : NearlyCuspidalBoundary W g
     have hB' : Ds ≤ -7 / 10 := hB
     linarith
 
-/-- **P3: propagation along an `i`-vertical.** -/
 theorem NearlyCuspidalBoundary.vertical_propagate (B : NearlyCuspidalBoundary W g K δ)
     {i j : Fin B.count} (hij : i ≠ j) (hK : 1 ≤ K) (hδ : δ ≤ 1 / 1000) {η : W.Carrier → ℝ}
     (hη : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ η) {ε : ℝ} (hε1 : ε ≤ 1 / 1000)
@@ -107,7 +90,7 @@ theorem NearlyCuspidalBoundary.vertical_propagate (B : NearlyCuspidalBoundary W 
             ((B.collar j).toFun p) u w| ≤
           3 / 2 * Real.sqrt (g.inner ((B.collar j).toFun p) u u) *
             Real.sqrt (g.inner ((B.collar j).toFun p) w w))
-    (t : Torus) {s₁ : ℝ} (hs₁3 : 3 ≤ s₁) (hs₁ : s₁ ≤ 975 / 10) {q₁ : CuspHalfSpace}
+    (t : Topology.Torus) {s₁ : ℝ} (hs₁3 : 3 ≤ s₁) (hs₁ : s₁ ≤ 975 / 10) {q₁ : CuspHalfSpace}
     (hq₁ : q₁ ∈ cuspDomain) (hq₁z : q₁.2.val 0 ≤ 96)
     (hx₁ : (B.collar i).toFun (t, halfSpaceOneLift s₁) = (B.collar j).toFun q₁) :
     ∀ s ∈ Icc s₁ (975 / 10), (B.collar i).toFun (t, halfSpaceOneLift s) ∈
@@ -123,7 +106,6 @@ theorem NearlyCuspidalBoundary.vertical_propagate (B : NearlyCuspidalBoundary W 
   have hU'o : IsOpen U' := ej.isOpen_image_height_lt (by unfold cuspDepth; norm_num)
   have hxc : ∀ s ∈ Icc s₁ (975 / 10), ContinuousAt x s := fun s hs =>
     ei.continuousAt_vertical t (by linarith [hs.1]) (by unfold cuspDepth; linarith [hs.2])
-  -- the `j`-height of `x s₁` is at least `2.39`
   have hq₁low : 239 / 100 ≤ q₁.2.val 0 := by
     have hx₁' : ei.toFun (t, halfSpaceOneLift s₁) =
         ej.toFun (q₁.1, halfSpaceOneLift (q₁.2.val 0)) := by rw [← cusp_eq_lift]; exact hx₁
@@ -140,7 +122,6 @@ theorem NearlyCuspidalBoundary.vertical_propagate (B : NearlyCuspidalBoundary W 
   have hU'sub : ∀ s, x s ∈ U' → x s ∈ ej.toFun '' {q : CuspHalfSpace | q.2.val 0 < 97} := by
     rintro s ⟨q, hq, hqx⟩
     exact ⟨q, lt_trans (show q.2.val 0 < 193 / 2 from hq) (by norm_num), hqx⟩
-  -- no exit through the level `z_j = 96.5`
   set T : Set ℝ := Icc s₁ (975 / 10) ∩ x ⁻¹' U'ᶜ with hT
   have hTc : IsClosed T := (ContinuousOn.preimage_isClosed_of_isClosed
     (fun s hs => (hxc s hs).continuousWithinAt) isClosed_Icc hU'o.isClosed_compl)
@@ -167,7 +148,6 @@ theorem NearlyCuspidalBoundary.vertical_propagate (B : NearlyCuspidalBoundary W 
       (fun s hs => hU'sub s (hbefore s hs.1.le hs.2))
     have hdropτ := hanti ⟨le_rfl, hτpos.le⟩ ⟨hτpos.le, le_rfl⟩ hτpos.le
     simp only at hdropτ
-    -- `x τ` lies on the level `z_j = 96.5`
     have hcl : x τ ∈ closure U' := by
       have htend : Tendsto x (𝓝[<] τ) (𝓝 (x τ)) :=
         ((hxc τ hτT.1).tendsto).mono_left nhdsWithin_le_nhds
@@ -203,12 +183,9 @@ theorem NearlyCuspidalBoundary.vertical_propagate (B : NearlyCuspidalBoundary W 
   simp only at h
   linarith
 
-/-- **Level tori are small: spreading along an `i`-level.** If `e_i(t₀, H)` is `e_j q`
-(`0 ≤ H < 100`, `z_j(q) ≤ 97`), then every point `e_i(t, H)` of the same `i`-level is `e_j q'`
-with `|z_j(q') − z_j(q)| < 1/100` (`δ ≤ 1/1000`; G-diam and the slab membership). -/
 theorem NearlyCuspidalBoundary.level_spread (B : NearlyCuspidalBoundary W g K δ)
     (i j : Fin B.count) (hδ : δ ≤ 1 / 1000) {H : ℝ} (hH0 : 0 ≤ H) (hH : H < cuspDepth)
-    (t t₀ : Torus) {q : CuspHalfSpace} (hqz : q.2.val 0 ≤ 97)
+    (t t₀ : Topology.Torus) {q : CuspHalfSpace} (hqz : q.2.val 0 ≤ 97)
     (hq : (B.collar i).toFun (t₀, halfSpaceOneLift H) = (B.collar j).toFun q) :
     ∃ q' ∈ cuspDomain, (B.collar j).toFun q' = (B.collar i).toFun (t, halfSpaceOneLift H) ∧
       |q'.2.val 0 - q.2.val 0| < 1 / 100 := by
@@ -251,9 +228,6 @@ theorem NearlyCuspidalBoundary.level_spread (B : NearlyCuspidalBoundary W g K δ
   exact (B.collar j).exists_preimage_of_riemannianEDistOf_lt
     (by unfold cuspDepth; linarith) hdist
 
-/-- **The upper `i`-levels lie low in the `j`-collar.** If `e_i(pi) = e_j(pj)` with both heights
-`< 92` (the enlarged collars overlap), every point `e_i(t, H)`, `91.9 ≤ H ≤ 97.5`, is `e_j q`
-with `z_j(q) < 92.3`. -/
 theorem NearlyCuspidalBoundary.overlap_levels (B : NearlyCuspidalBoundary W g K δ)
     {i j : Fin B.count} (hij : i ≠ j) (hK : 1 ≤ K) (hδ : δ ≤ 1 / 1000) {η : W.Carrier → ℝ}
     (hη : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ η) {ε : ℝ} (hε1 : ε ≤ 1 / 1000)
@@ -274,21 +248,20 @@ theorem NearlyCuspidalBoundary.overlap_levels (B : NearlyCuspidalBoundary W g K 
             Real.sqrt (g.inner ((B.collar j).toFun p) w w))
     {pi pj : CuspHalfSpace} (hpj : pj ∈ cuspDomain) (hpiz : pi.2.val 0 < 92)
     (hpjz : pj.2.val 0 < 92) (hp : (B.collar i).toFun pi = (B.collar j).toFun pj)
-    (t : Torus) {H : ℝ} (hH1 : 919 / 10 ≤ H) (hH2 : H ≤ 975 / 10) :
+    (t : Topology.Torus) {H : ℝ} (hH1 : 919 / 10 ≤ H) (hH2 : H ≤ 975 / 10) :
     ∃ q ∈ cuspDomain, (B.collar j).toFun q = (B.collar i).toFun (t, halfSpaceOneLift H) ∧
       q.2.val 0 < 923 / 10 := by
   have hδ0 : 0 ≤ δ := (B.collar i).delta_nonneg
   obtain ⟨hs1, hs2⟩ := sqrt_one_sub_add_bounds hδ
   set a : ℝ := pi.2.val 0 with ha
   set b : ℝ := pj.2.val 0 with hb
-  set t₀ : Torus := pi.1 with ht₀
+  set t₀ : Topology.Torus := pi.1 with ht₀
   have hpi' : pi = (t₀, halfSpaceOneLift a) := cusp_eq_lift pi
   have hy₀ : (B.collar i).toFun (t₀, halfSpaceOneLift a) =
       (B.collar j).toFun (pj.1, halfSpaceOneLift b) := by
     rw [← hpi', hp, ← cusp_eq_lift]
   have hb0 : 0 ≤ b := pj.2.2
   have ha0 : 0 ≤ a := pi.2.2
-  -- `a ≥ 7.88`
   have hale : 788 / 100 ≤ a := by
     have h1 := B.height_lower_of_mem_two_collars hij.symm (by linarith) (by linarith) ha0
       (by unfold cuspDepth; linarith) hy₀.symm
@@ -301,7 +274,6 @@ theorem NearlyCuspidalBoundary.overlap_levels (B : NearlyCuspidalBoundary W g K 
     have h2 := mul_le_mul_of_nonneg_right hs1 (by linarith : (0 : ℝ) ≤ 999 / 10 - a)
     have h3 := mul_le_mul_of_nonneg_right hs2 hb0
     nlinarith
-  -- the point of the `t₀`-vertical at height `H`
   have hlow : ∃ q ∈ cuspDomain, (B.collar j).toFun q =
       (B.collar i).toFun (t₀, halfSpaceOneLift H) ∧ q.2.val 0 < 9225 / 100 := by
     rcases le_or_gt a H with haH | haH
@@ -310,7 +282,6 @@ theorem NearlyCuspidalBoundary.overlap_levels (B : NearlyCuspidalBoundary W g K 
         ⟨haH, hH2⟩
       have hq' : q.2.val 0 < 193 / 2 := hq
       have hqd : q ∈ cuspDomain := lt_trans hq' (by unfold cuspDepth; norm_num)
-      -- the `j`-height of `q` is not small
       have hqlow : 239 / 100 ≤ q.2.val 0 := by
         have hxq : (B.collar i).toFun (t₀, halfSpaceOneLift H) =
             (B.collar j).toFun (q.1, halfSpaceOneLift (q.2.val 0)) := by
@@ -351,10 +322,6 @@ theorem NearlyCuspidalBoundary.overlap_levels (B : NearlyCuspidalBoundary W g K 
     (by unfold cuspDepth; linarith) t t₀ (q := q) (by linarith) hqx.symm
   exact ⟨q', hq'd, hq'x, by linarith [(abs_lt.mp hq'z).2]⟩
 
-/-- **P4: two overlapping enlarged collars cover the carrier.** If `e_i(pi) = e_j(pj)` with both
-heights `< 92`, then `W = e_i{z < 97} ∪ e_j{z < 97}` (`W` connected): this union is open, and
-closed because the level `z_i = 97` lies in `e_j{z < 92.3}` and the level `z_j = 97` in
-`e_i{z < 92.3}`. -/
 theorem NearlyCuspidalBoundary.overlap_cover [ConnectedSpace W.Carrier]
     (B : NearlyCuspidalBoundary W g K δ) {i j : Fin B.count} (hij : i ≠ j) (hK : 1 ≤ K)
     (hδ : δ ≤ 1 / 1000) {ηi ηj : W.Carrier → ℝ} (hηi : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ ηi)

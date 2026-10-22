@@ -17,7 +17,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-/-- The self covariant derivative vanishes wherever the original field vanishes. -/
 theorem tsupport_leviCivita_self_subset
     (g : SmoothRiemannianMetric I M) (X : ∀ x : M, TangentSpace I x) :
     tsupport (fun x => (LeviCivita (I := I) g).toFun X x (X x)) ⊆ tsupport X := by
@@ -33,8 +32,6 @@ theorem hasCompactSupport_leviCivita_self
 
 variable [I.Boundaryless] [T2Space M]
 
-/-- Smoothness of the actual ambient acceleration field, from the existing smooth
-Levi-Civita connection engine. -/
 theorem contMDiff_leviCivita_self
     (g : SmoothRiemannianMetric I M) (X : ∀ x : M, TangentSpace I x)
     (hX : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞

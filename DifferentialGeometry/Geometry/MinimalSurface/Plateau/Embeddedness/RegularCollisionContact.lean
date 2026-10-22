@@ -6,8 +6,6 @@ import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.BoundedCoefficien
 import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.BoundedGauge
 import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.WeakGaugeApproximation
 
--- Exact original source body: IMS03Embeddedness.ActualMorreyIsothermalContact
-
 set_option autoImplicit false
 
 noncomputable section
@@ -18,9 +16,6 @@ open DifferentialGeometry.Tensor.Coordinates
 open DifferentialGeometry.Geometry.Riemannian.Geodesic
 open scoped Topology ContDiff Manifold Interval
 
-/-- The same original Morrey graph-height difference admits a local full scalar
-Laplacian equation. This changes only scalar graph coordinates and retains both
-lower-order terms and the exact zero-set image equation. -/
 theorem CuspIncompressibility.ConsumerAudit.morrey_regular_collision_isothermal_height_difference_with_contact
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] {M : Type*} [TopologicalSpace M]
@@ -133,9 +128,7 @@ theorem CuspIncompressibility.ConsumerAudit.morrey_regular_collision_isothermal_
       fun y hy => ⟨(hpde y hy).1, hEq y hy⟩, hep, heO, he0, he, hei, hlam, hlampos,
       hv0, hDv0, hv, hB, hq, hpdeIso, hmap, hzeros⟩
 
-end -- original module scope boundary
-
--- Exact original source body: IMS03Embeddedness.ActualMorreyAugmentedContact
+end
 
 set_option autoImplicit false
 
@@ -147,9 +140,6 @@ open DifferentialGeometry.Tensor.Coordinates
 open DifferentialGeometry.Geometry.Riemannian.Geodesic
 open scoped Topology ContDiff Manifold Interval ComplexConjugate
 
-/-- The literal isothermal height difference of the original Morrey disk supplies
-an augmented first-order equation and a local differential inequality at contact.
-This preserves the original scalar equation, coordinates, and zero-set transport. -/
 theorem CuspIncompressibility.ConsumerAudit.morrey_regular_collision_augmented_height_difference_with_contact
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] {M : Type*} [TopologicalSpace M]
@@ -262,9 +252,7 @@ theorem CuspIncompressibility.ConsumerAudit.morrey_regular_collision_augmented_h
   · intro y _
     exact Analysis.planarGradientSection_eq_zero_iff v y
 
-end -- original module scope boundary
-
--- Exact original source body: IMS03Embeddedness.ActualMorreyBoundedGaugeContact
+end
 
 set_option autoImplicit false
 
@@ -296,10 +284,6 @@ private theorem small_ball_pair_coefficient_data
   · exact (hK.comp measurable_subtype_coe).aestronglyMeasurable
   · exact Eventually.of_forall fun z => hbound z
 
-
-/-- The same augmented Morrey section supplies the actual bounded measurable
-gauge data on a smaller disk. The constructed unit gauge uses that same coefficient
-and satisfies its literal weak equation; no gauge differentiability is assumed. -/
 theorem CuspIncompressibility.ConsumerAudit.morrey_regular_collision_bounded_gauge_with_contact
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] {M : Type*} [TopologicalSpace M]
@@ -438,9 +422,7 @@ theorem CuspIncompressibility.ConsumerAudit.morrey_regular_collision_bounded_gau
       T, C, hTo, h0T, hTe, hC, hbound, R, hR, hRT, hk, K, hKmeas, hKeq,
       hKbound, hKzero, P, hnear, hunit, hH0, hweak⟩
 
-end -- original module scope boundary
-
--- Exact original source body: IMS03Embeddedness.ActualMorreyWeakInverseGaugeContact
+end
 
 set_option autoImplicit false
 
@@ -452,9 +434,6 @@ open DifferentialGeometry.Tensor.Coordinates
 open DifferentialGeometry.Geometry.Riemannian.Geodesic
 open scoped Topology ContDiff Manifold Interval ComplexConjugate
 
-/-- The same actual Morrey graph section and same bounded integral gauge satisfy
-weak inverse-gauge cancellation. Every original graph, metric, scalar PDE and
-zero-set conclusion is retained in the same existential tuple. -/
 theorem CuspIncompressibility.ConsumerAudit.morrey_regular_collision_weak_inverse_gauge_with_contact
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] {M : Type*} [TopologicalSpace M]
@@ -603,5 +582,4 @@ theorem CuspIncompressibility.ConsumerAudit.morrey_regular_collision_weak_invers
       T, C, hTo, h0T, hTe, hC, hbound, R, hR, hRT, hk, K, hKmeas, hKeq,
       hKbound, hKzero, P, hnear, hunit, hH0, hrep, hPunit, hweak, hcontinuous, hintegral⟩
 
-end -- original module scope boundary
-
+end

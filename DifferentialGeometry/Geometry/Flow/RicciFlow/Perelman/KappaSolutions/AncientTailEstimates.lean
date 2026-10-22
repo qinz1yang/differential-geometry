@@ -7,7 +7,7 @@ import DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.Integrability
 
 noncomputable section
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open Bundle Set MeasureTheory
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.CheegerGromovCompactness CanonicalNeighborhood
@@ -262,19 +262,19 @@ theorem riemannianEDist_scaled_endpoint_le_exp_redLength_on_half_tail_of_ancient
         ENNReal.inv_mul_cancel (by simp only [ne_eq, ENNReal.ofReal_eq_zero, not_le]; exact hb)
           ENNReal.ofReal_ne_top, one_mul]
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.IsAncientKappaSolution
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.IsAncientKappaSolution
 
 open Bundle Set MeasureTheory
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open scoped _root_.Manifold ContDiff
 
 universe u uE uH
@@ -486,4 +486,4 @@ theorem riemannianEDist_scaled_endpoint_le_exp_redLength_on_half_tail
         ENNReal.inv_mul_cancel (by simp only [ne_eq, ENNReal.ofReal_eq_zero, not_le]; exact hb)
           ENNReal.ofReal_ne_top, one_mul]
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.IsAncientKappaSolution
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.IsAncientKappaSolution

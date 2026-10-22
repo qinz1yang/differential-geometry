@@ -1,19 +1,6 @@
 import Mathlib.Geometry.Manifold.Instances.Real
 import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
 
-/-!
-# Charts of one-manifolds with boundary
-
-For a manifold modelled on the closed half-line `EuclideanHalfSpace 1`, a chart is recorded by
-its real coordinate `(e x).val 0 ≥ 0`. This file proves:
-
-* `halfPt`: the point of the half-line with a given (nonnegative) coordinate;
-* `isInteriorPoint_iff_coord_pos`, `isBoundaryPoint_iff_coord_eq_zero`: a point of a chart
-  source is interior iff its coordinate is positive;
-* `contDiffOn_coord_transition`: coordinate changes between two charts of the atlas are smooth
-  as real functions on the positive half-line.
--/
-
 set_option autoImplicit false
 
 open Set
@@ -23,7 +10,6 @@ noncomputable section
 
 namespace DifferentialGeometry.Topology.Manifold.OneManifold
 
-/-- The point of `EuclideanHalfSpace 1` with coordinate `max t 0`. -/
 def halfPt (t : ℝ) : EuclideanHalfSpace 1 :=
   ⟨EuclideanSpace.single 0 (max t 0), by simp⟩
 

@@ -7,6 +7,7 @@ import DifferentialGeometry.Geometry.Connection.TensorNabla.InducedConnection
 import Mathlib.Geometry.Manifold.VectorBundle.MDifferentiable
 import Mathlib.Geometry.Manifold.VectorBundle.Tangent
 import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Torsion
+
 open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
@@ -723,7 +724,6 @@ private theorem connectionRiemannCurvatureField_smul_right_smooth
   simp [YZ, XZ, Xf, Yf, hscalar]
   module
 
-
 omit [FiniteDimensional ℝ E] [CompleteSpace E] in
 private theorem connectionRiemannCurvatureField_add_right_smooth
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
@@ -998,7 +998,6 @@ theorem connectionRiemannCurvatureField_congr_point
               (I := I) cov hcov X' Y' σ (f := fun p : M => f p)
               f.contMDiff x)
           hZ
-
 
 end CovariantDerivative
 

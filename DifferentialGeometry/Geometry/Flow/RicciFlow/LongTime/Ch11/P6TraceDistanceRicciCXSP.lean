@@ -2,23 +2,15 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6TraceFirstEx
 
 set_option autoImplicit false
 
-/-!
-# CX-SPINE G18：实际 stage Ricci 与 protected crossings 支付整史距离估计
-
-每个 smooth stage 用公开 I.8.3(b)，每个实际 event 用公开 no-shortcut；
-有限 stage 链相加，误差仅为一次 (8/ℓ)(t-v)。不假设整窗已在 seed footprint 中。
--/
-
 noncomputable section
 
 open Set DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.BackwardPointTrace
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.BackwardPointTrace
 
 universe u
 
-/-- 同一对 trace 上的实际 Ricci 与 crossing 保护生产定量整史距离界。 -/
 theorem pair_distance_le_of_stage_ricci_CXSP
     {H : ObservedHistory.{u}} {a t : Icc (0 : ℝ) H.horizon} (hat : a ≤ t)
     {p q : (H.stageAt t).Carrier}
@@ -81,7 +73,6 @@ theorem pair_distance_le_of_stage_ricci_CXSP
       exact hw.2)
   exact hchain
 
-/-- 全史 first-exit 的实际 Ricci consumer：保护与曲率只在未退出后缀的条件下要求。 -/
 theorem pair_firstExit_of_window_ricci_CXSP
     {H : ObservedHistory.{u}} {a t : Icc (0 : ℝ) H.horizon} (hat : a ≤ t)
     {p q : (H.stageAt t).Carrier}
@@ -136,4 +127,4 @@ theorem pair_firstExit_of_window_ricci_CXSP
       (fun e hf hl he b => hprot v hav hvt hstay e hf hl he.le b) hℓ
       (hRic v hav hvt hstay)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.BackwardPointTrace
+end DifferentialGeometry.RicciFlow.Surgery.Topology.BackwardPointTrace

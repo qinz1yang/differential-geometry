@@ -1,34 +1,18 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventCapNoShortcut
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalDistanceUpperLimit
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.PhysicalWeightedMinimum
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.PhysicalWeightedMinimumPortC11P
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.EventContinuation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryStageMetric
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryRestriction
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.MasterFlowCompatibility
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TowerInductionStep
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySlices
-
-/-!
-# S-CH11-FIX8 port of astra `EventWeightedContinuation`（`PortC11P`）
-
-来源：donor `EventWeightedContinuation.lean`（Jui-Hui `chapter11-astra` @ `a73e4bdbfd`）。
-donor 文本在本树 elaboration 失败。本 port 只有 elaboration 层面修补
-（no statement / definition / proof idea altered；不加 `set_option`）：
-* `hpost`：`simp only [physicalWeightedCost, hpostMetric, hinside, ite_true, hcost, …]` 里 `hinside`
-  讲 `(H.event i).outputMetric`，目标里是 let 变量 `E`（`E := H.event i`），simp 不 zeta-delta，
-  四个 simp 参数都 unused、`if` 没化简 → 先把 `hinside` / `hcost` 用 `E` 重述为
-  `hins` / `hcostE`（defeq 转型），simp 里换用它们；
-* 三处 `add_le_add_right`（本树左右约定相反）→ `add_le_add … le_rfl`；
-* `E.terminal.eventually_ambient_edist_le (E.oldTerminal O) …`：本树的字段记法把
-  `(E.oldTerminal O)` 填给显式参数 `G`（`IncomingSlab`）→ 写成
-  `OrientedThreeStage.IncomingSlab.TerminalLimitMetric.eventually_ambient_edist_le _ E.terminal …`。
-
-原路径 `EventWeightedContinuation` 是只 import 本文件的 re-export shim。
--/
 
 set_option autoImplicit false
 noncomputable section
 open Set Filter
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology ENNReal
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 private theorem exists_weighted_upper_neighborhood
@@ -236,4 +220,4 @@ theorem ObservedHistory.exists_physicalWeightedCost_lt_after_event_of_outside_ca
   intro v hv
   exact hd ⟨hv.1, hv.2.trans_le (min_le_left _ _)⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

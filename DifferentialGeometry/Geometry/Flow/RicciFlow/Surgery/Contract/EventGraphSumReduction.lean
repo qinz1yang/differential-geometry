@@ -6,7 +6,7 @@ noncomputable section
 open Manifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery
+namespace DifferentialGeometry.RicciFlow.Surgery
 
 universe u
 
@@ -140,4 +140,4 @@ theorem componentConnectedSumDecomposition_of_eventSphericalGraphSumRealization
 
 end FiniteSurgeryHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery
+end DifferentialGeometry.RicciFlow.Surgery

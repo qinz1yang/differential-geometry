@@ -3,20 +3,6 @@ import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.Horospherical
 import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.Correspondence
 import Mathlib.Geometry.Euclidean.Angle.Oriented.Rotation
 
-/-!
-# HG03：周边稳定子恰为平移格（代数半，O-HG-HG03 G3a，后缀 `_HG03`）
-
-设计 §2 的 L2。`Γ ≤ PO 3 1` 离散、free、有限 covolume，ξ 是 parabolic 不动点。donor 的
-`exists_cobounded_chart` 给出把 ξ 送到 ∞ 的 `a`，共轭后的周边群 `P' = a·Stab_Γ(ξ)·a⁻¹` 在
-horospherical 坐标作用为水平仿射等距 `x ↦ A x + b`（`affineAction`）。
-
-* `linearIsometryEquiv_eq_one_of_fixed_HG03`：2 维正 det 线性等距（= rotation）有非零不动向量 ⇒ 恒等。
-* `exists_fixed_of_linear_ne_one_HG03`：正 det 且线性部分 ≠ 1 的平面仿射等距有不动点。
-* `peripheral_lattice_of_det_pos_HG03`：若每个共轭元素的线性部分 det > 0（orientation 半，G3b），
-  free action 排除 rotation，线性部分全平凡 ⇒ `P' = latticeGroup (translationModule …)`，
-  离散 / 满秩由 donor `translationModule_{discrete,full}`。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -34,7 +20,6 @@ open CrystallographicActions (linearPart translationModule affine_eq_linear_add)
 private local instance (Δ : Subgroup (PO 3 1)) : MulAction Δ (HUpper 3) :=
   EquivariantMap.subAction (Nat.le_add_left 1 2) Δ
 
-/-- 2 维：正 det 的线性等距若有非零不动向量则为恒等（mathlib：正 det ⇒ rotation）。 -/
 theorem linearIsometryEquiv_eq_one_of_fixed_HG03 (A : Horizontal 2 ≃ₗᵢ[ℝ] Horizontal 2)
     (hA : 0 < LinearMap.det (A.toLinearEquiv : Horizontal 2 →ₗ[ℝ] Horizontal 2))
     {v : Horizontal 2} (hv : v ≠ 0) (hAv : A v = v) : A = 1 := by
@@ -47,7 +32,6 @@ theorem linearIsometryEquiv_eq_one_of_fixed_HG03 (A : Horizontal 2 ≃ₗᵢ[ℝ
   rw [o.rotation_zero]
   rfl
 
-/-- 正 det、线性部分 ≠ 1 的平面仿射等距有不动点（`A − 1` 单 ⇒ 满）。 -/
 theorem exists_fixed_of_linear_ne_one_HG03 (f : Horizontal 2 ≃ᵃⁱ[ℝ] Horizontal 2)
     (hdet : 0 < LinearMap.det
       (f.linearIsometryEquiv.toLinearEquiv : Horizontal 2 →ₗ[ℝ] Horizontal 2))
@@ -70,8 +54,6 @@ theorem exists_fixed_of_linear_ne_one_HG03 (f : Horizontal 2 ≃ᵃⁱ[ℝ] Hori
     _ = -f 0 + x + f 0 := by rw [hx']
     _ = x := by abel
 
-/-- 周边格（代数半）：若共轭到 ∞ 的周边元素的水平线性部分 det > 0（由 orientation 给出，G3b），
-则 free action 给出 `(endStabilizer Γ {ξ}).map (conj a) = latticeGroup Λ`，Λ 离散满秩。 -/
 theorem peripheral_lattice_of_det_pos_HG03
     (Γ : Subgroup (PO 3 1)) [DiscreteTopology Γ] [IsCancelSMul Γ (HUpper 3)]
     [hfd : HasFundamentalDomain Γ (PO 3 1)] (hcov : covolume Γ (PO 3 1) ≠ ⊤)

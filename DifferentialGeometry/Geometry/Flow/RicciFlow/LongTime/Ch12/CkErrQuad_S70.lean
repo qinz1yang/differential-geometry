@@ -3,23 +3,15 @@ import DifferentialGeometry.Geometry.Curvature.RiemannRicciNorm
 
 set_option autoImplicit false
 
-/-!
-# CH12-S70 / G2b: order-zero `ckErr_S45` from a quadratic-form bound
-
-Converse of `pullback_inner_le_of_ckErr_S49`: if `|c f^*g'(w,w) - h(w,w)| ≤ e h(w,w)` for all `w` at `p`,
-then `ckErr_S45 H g' c f 0 p ≤ 3 e` (polarisation over an `h`-orthonormal basis, `3 = √(card Fin 3 ^ 2)`).
-This turns the bi-Lipschitz-type output of `metric_variation_S45` into the `ckErr` clause of `hLTF04_lift_k0`.
--/
-
 noncomputable section
 
 open Set DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Tensor.RSTensor DifferentialGeometry.Geometry.Curvature
-open Manifold GC.LongTime
+open Manifold DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 theorem abs_pullbackErr_basis_le_S70 (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
@@ -95,4 +87,4 @@ theorem ckErr_zero_le_of_quad_S70 (H : FiniteVolumeHyperbolicModel.{u}) {N : Typ
   rw [h9] at h
   exact h
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

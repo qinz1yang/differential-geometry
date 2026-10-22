@@ -1,20 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeCoarseKernels
 import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeFullCollarFamilyQF
 
-/-!
-# LFR44 and the LC84 edge charts with LFR27's clauses of the shared smoothing (QF re-chain)
-
-LC87's `exists_strong_edge_full_collar_cover_Q` and `exists_edgeCharts_of_strong_edge_family_Q`
-(`EdgeCoarseKernels.lean`, frozen) re-chained over `exists_edge_full_collar_family_QF`: same binders,
-same parameter order, same proofs; the per-centre conclusions also carry LC87's clauses L1–L5 of the
-ONE shared smoothing `F` at normalized scale (`F_p = F/ρ(p)`, `ρ_p = ρ/ρ(p)`):
-
-* `exists_strong_edge_full_collar_cover_QF`;
-* `exists_edgeCharts_of_strong_edge_family_QF`: at every strong edge centre `p`,
-  `∃ c : EdgeChart gR hnR Δ σ μ b γ β A ρ_p F_p, c.center = p ∧ (Qn clauses) ∧ L1 ∧ … ∧ L5` in the
-  same normalized let-block (the input of `exists_edgeDiskPacket_threshold`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -25,7 +11,7 @@ open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Topology
-open GC.MetricGeometry DifferentialGeometry.Analysis
+open DifferentialGeometry.MetricGeometry DifferentialGeometry.Analysis
 
 universe u w uE uH uM
 
@@ -34,8 +20,6 @@ namespace DifferentialGeometry.Geometry.Collapse
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-/-- **LFR44 with the coarse-border composite and LFR27's clauses (QF).** `exists_strong_edge_full_collar_cover_Q`
-(LC87, same binders and proof) with LC87's clauses L1–L5 of the shared smoothing at every centre. -/
 theorem exists_strong_edge_full_collar_cover_QF {β γ : ℝ} (hβ : 0 < β) (hβγ : β < γ / 1000)
     (hγ : 0 < γ) (hγ1 : γ < 1 / 100) :
     ∃ σ₀ : ℝ, 0 < σ₀ ∧ ∃ Δ₀ : ℝ, 0 < Δ₀ ∧ ∀ Δ : ℝ, Δ₀ ≤ Δ → 1 ≤ Δ →
@@ -217,10 +201,6 @@ theorem exists_strong_edge_full_collar_cover_QF {β γ : ℝ} (hβ : 0 < β) (h�
         ∀ z ∈ ball p (200 * Δ), (Q p z).fst = ρ p * (Fp.toFun z).fst := fun z _ => hrel z
     exact (hcent p hp).2.2 Y q Fp hsecbR hQα f hfs hfL hfval htest x hx hfx hη hη'
 
-
-/-- **LC84 items 1–3 with the coarse-border composite and LFR27's clauses (QF).**
-`exists_edgeCharts_of_strong_edge_family_Q` (LC87, same binders and proof) whose per-centre conclusion
-also carries LC87's clauses L1–L5 of the shared smoothing at normalized scale. -/
 theorem exists_edgeCharts_of_strong_edge_family_QF {β γ : ℝ} (hβ : 0 < β) (hβγ : β < γ / 1000)
     (hγ : 0 < γ) (hγ1 : γ < 1 / 100) :
     ∃ σ₀ : ℝ, 0 < σ₀ ∧ ∃ Δ₀ : ℝ, 0 < Δ₀ ∧ ∀ Δ : ℝ, Δ₀ ≤ Δ → 1 ≤ Δ →

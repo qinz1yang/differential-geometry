@@ -3,7 +3,6 @@ import DifferentialGeometry.Geometry.Comparison.CradleEnlargementThreeFifths
 
 set_option autoImplicit false
 
-
 open Set Metric
 
 namespace DifferentialGeometry.Geometry.Comparison.Toponogov

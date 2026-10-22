@@ -3,36 +3,20 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6CapWindowDis
 
 set_option autoImplicit false
 
-/-!
-# Window 孪生第二行 ⇐ CC（records 情形，`hdisj` 消去；O-CH11-NATIVE-CC G1b，后缀 `_C11SP`）
-
-G1 `P6LargeCapCrossingC11SP` 的两个 consumer 余 binder [CC, hdisj]；records 情形 `hdisj` 由
-NATIVE-SHORT G3 `GeometricCutoffRecord.hdisj_C11SP`（PROVED）逐字填，`hOld` 由
-`GeometricCutoffRecord.old_eq_retained` 填 ⇒ **唯一合同 binder = CC**。
-每个非保护 crossing 的 (D4′) 因子与 NATIVE-SHORT record consumer
-`surgery_no_shortcut_buffer_of_record_C11SP` 同一个 `C_buf`（文件末 `example` 把它直接喂进
-G1 的单 crossing 跳跃 `jump_of_eventually_C11SP`）。
-**关于 hshort**：G1 交付版（sha256 64968c85…）的 `pairEDist_window_of_largeCap_count_C11SP` 与
-`pairEDist_window_of_CC_C11SP` **都没有 hshort 槽**（交付前已改接 NATIVE-SHORT twin）；带 A2 原形 `hshort`
-槽的是 G1 未交付的草稿 v1（`build-logs/scratch/O-CH11-NATIVE-CC/wip/G1_v1_A2hshort.lean`），不在树内。
--/
-
 noncomputable section
 
 open Set Filter DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Metric GC.GeneralFlow
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Metric DifferentialGeometry.RicciFlow.Surgery
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
 variable {H : ObservedHistory.{u}} {a t : Icc (0 : ℝ) H.horizon} {hat : a ≤ t}
   {p q : (H.stageAt t).Carrier}
 
-/-- **G1b history 层（PROVISIONAL[CC 计数 hCCA/hCCB]）**：G1 `pairEDist_window_of_largeCap_count_C11SP`
-在 records 情形，`hOld := old_eq_retained`、`hdisj := hdisj_C11SP`（NATIVE-SHORT G3）。 -/
 theorem pairEDist_window_of_largeCap_count_record_C11SP
     {params : CutoffParameters}
     (records : ∀ e : Fin H.eventCount, GeometricCutoffRecord H e params)
@@ -89,12 +73,10 @@ theorem pairEDist_window_of_largeCap_count_record_C11SP
   pairEDist_window_of_largeCap_count_C11SP records (fun e => (records e).old_eq_retained) hcan hε hD
     (fun e => (records e).hdisj_C11SP) A B hΛ n₀ hclassA hclassB hCCA hCCB hslab
 
-/-- **G1b（PROVISIONAL[CC] 唯一 binder）**：CC 合同（统一形）⇒ Window 孪生第二行，records 情形，
-`hdisj` 已由 `hdisj_C11SP` 消去。 -/
 theorem pairEDist_window_of_CC_record_C11SP (P : OrientedThreeStage.{u}) (g : P.Metric)
     (hCC : ∃ ε₀ : ℝ, 0 < ε₀ ∧ ∃ (θbar : ℝ) (n₀ : ℕ), 0 < θbar ∧
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
-        (S : PreparedSpatialChain pBase Γf P g) (F : GC.Interface.RawSurgery P g),
+        (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g),
         F.tower = S.tower → ∀ q : CutoffParameters,
         (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
           q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
@@ -141,7 +123,7 @@ theorem pairEDist_window_of_CC_record_C11SP (P : OrientedThreeStage.{u}) (g : P.
             ((records n e).static b).neck.scale ≤ 4 * (B * Q)} ≤ n₀) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧ ∃ (θbar : ℝ) (n₀ : ℕ), 0 < θbar ∧
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
-        (S : PreparedSpatialChain pBase Γf P g) (F : GC.Interface.RawSurgery P g),
+        (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g),
         F.tower = S.tower → ∀ q : CutoffParameters,
         (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
           q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
@@ -238,37 +220,4 @@ theorem pairEDist_window_of_CC_record_C11SP (P : OrientedThreeStage.{u}) (g : P.
   exact hmain n θ hθ hθB t ht Q hQ a hat hwin y x A A' hRA hRA' hε hD
     (fun e => (records n e).hdisj_C11SP)
 
-/-- consumer：NATIVE-SHORT record consumer `surgery_no_shortcut_buffer_of_record_C11SP` 直接喂
-G1 的单 crossing 跳跃（非保护 crossing 的 `C_buf` 因子，0 合同 binder）。 -/
-example {params : CutoffParameters}
-    (records : ∀ e : Fin H.eventCount, GeometricCutoffRecord H e params)
-    (hcan : ∀ e b, ((records e).static b).hasCanonicalWindow)
-    (hε : params.modelAccuracy ≤ 1 / 2)
-    (hD : StandardCap.transitionEnd + 10 < params.modelRadius)
-    (A : BackwardPointTrace H (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat) p)
-    (B : BackwardPointTrace H (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat) q)
-    {Λ : ℝ} (hΛ : 0 ≤ Λ) {X : ℝ≥0∞}
-    (hslab : ∀ (v w : Icc (0 : ℝ) H.horizon) (hav : a ≤ v) (hvt : v ≤ t) (haw : a ≤ w)
-      (hwt : w ≤ t), v ≤ w → H.activeStage v = H.activeStage w →
-      (∀ (s : Icc (0 : ℝ) H.horizon) (has : a ≤ s) (hst : s ≤ t), v < s →
-        A.pairEDist_CXSP (hat := hat) B s has hst < X) →
-      A.pairEDist_CXSP (hat := hat) B v hav hvt ≤
-        A.pairEDist_CXSP (hat := hat) B w haw hwt + ENNReal.ofReal (Λ * ((w : ℝ) - v)))
-    (e : Fin H.eventCount) (hf : H.activeStage a ≤ e.castSucc) (hl : e.succ ≤ H.activeStage t)
-    (hpb : (∀ b, A.point e.succ (hf.trans e.castSucc_lt_succ.le) hl ∉
-          ((records e).static b).window ''
-        {y : standardCapWindow params.modelRadius | ‖y.val‖ ≤ StandardCap.transitionEnd + 10}) ∨
-      ∃ (b₀ : (H.event e).RetainedBoundaryIndex) (x : standardCapWindow params.modelRadius),
-        StandardCap.transitionEnd < ‖x.val‖ ∧ ‖x.val‖ ≤ StandardCap.transitionEnd + 10 ∧
-        ((records e).static b₀).window x = A.point e.succ (hf.trans e.castSucc_lt_succ.le) hl)
-    (hqb : (∀ b, B.point e.succ (hf.trans e.castSucc_lt_succ.le) hl ∉
-          ((records e).static b).window ''
-        {y : standardCapWindow params.modelRadius | ‖y.val‖ ≤ StandardCap.transitionEnd + 10}) ∨
-      ∃ (b₀ : (H.event e).RetainedBoundaryIndex) (x : standardCapWindow params.modelRadius),
-        StandardCap.transitionEnd < ‖x.val‖ ∧ ‖x.val‖ ≤ StandardCap.transitionEnd + 10 ∧
-        ((records e).static b₀).window x = B.point e.succ (hf.trans e.castSucc_lt_succ.le) hl) :=
-  jump_of_eventually_C11SP A B hΛ hslab e hf hl
-    (fun _ hδ => ObservedHistory.surgery_no_shortcut_buffer_of_record_C11SP H e (records e)
-      (hcan e) hε hD (A.crossing e hf hl) (B.crossing e hf hl) hpb hqb hδ)
-
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

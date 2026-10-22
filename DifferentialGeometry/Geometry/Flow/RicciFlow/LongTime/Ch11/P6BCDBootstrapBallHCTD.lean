@@ -1,15 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6BCDBootstrapBallP6BB
 
-/-!
-# D1：traced-region 转换引理的 hTR‴ gate + 天花板孪生（O-CH11-HCTD，后缀 `_HCTD`）
-
-`hgridTr_of_tracedRegion_P6BB` / `hballT_of_tracedRegion_P6BB` 逐字：`hTR` 合同与结论 frame 在
-`hsm` 之后插 Aseed gate 块（体积 `Aseed⁻¹`、`2 < Tn`、nr），在 `hradii` 之后插 `hdσ`（`∀ᶠ`）与
-天花板 `hceil : R ≤ ((q.rescale c).nr(Tn)²)⁻¹`（= hTR‴，HCEILT `hTR_of_driver_gate_HCT` 的输出形）。
-`q`、`Aseed` 为隐式参数。证明：在新前缀处 intro 并原样传给 `hTR`。槽形收窄 = 义务变弱（§0.2）；
-旧 → 新由忽略新前缀得。无新 binder / Prop。生成器 build-logs/scratch/O-CH11-HCTD/gen/gen_d1.py。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -17,22 +7,17 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- **转换引理 2 的塔层形（`_P6BB`，PROVED）traced-region 合同 ⇒ trace 形格点 anchor（任意网格 `β`）**：
-`∀ᶠ t ↑ σ`，端点 `(tt, y′ ≍ p′)` 处 `isTracedRegion tt y′ (r/√R_k) (T/R_k) (Ktr(r,T)·R_k)`
-（DepthExtendable 的形，中心移到塔层端点）⇒ `Cgrid r T := 9·Ktr r T` 的 trace 形 anchor；端点球成员关系由
-`ball_transport_P6BB` + `stageMetric_castSucc_apply` 搬到 `stageAt tt`。**不需要邻域加厚**（traced region 本身
-沿 trace 给界）。 -/
 theorem hgridTr_of_tracedRegion_gate_HCTD {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     {Ktr β : ℝ → ℝ → ℝ} {q : CutoffParameters} {Aseed : ℝ} (hK : ∀ r T, 0 ≤ Ktr r T)
     (hTR :
       ∀ (T r : ℝ), 0 < T → 0 < r →
@@ -43,7 +28,7 @@ theorem hgridTr_of_tracedRegion_gate_HCTD {P : OrientedThreeStage.{u}} {g : P.Me
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
           (∀ k, ENNReal.ofReal (Aseed⁻¹ * 1 ^ 3) ≤
             riemannianVolumeMeasure ThreeModel ((Kh k).stageAt (Tn k)).Carrier
               ((Kh k).stageMetric ((Kh k).activeStage (Tn k)) (Tn k))
@@ -100,7 +85,7 @@ theorem hgridTr_of_tracedRegion_gate_HCTD {P : OrientedThreeStage.{u}} {g : P.Me
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
           (∀ k, ENNReal.ofReal (Aseed⁻¹ * 1 ^ 3) ≤
             riemannianVolumeMeasure ThreeModel ((Kh k).stageAt (Tn k)).Carrier
               ((Kh k).stageMetric ((Kh k).activeStage (Tn k)) (Tn k))
@@ -187,12 +172,8 @@ theorem hgridTr_of_tracedRegion_gate_HCTD {P : OrientedThreeStage.{u}} {g : P.Me
   exact (Kh k).hgrid_of_isTracedRegion_P6BB (hRpos k) (hK r T) (ht tt htt y' hy') hzy hat hτa A w
     haw hwt
 
-/-- **`hballσ` ⇐ traced-region 合同（`_P6BB`，PROVED）**：`hTR` 在 `T := 1` 处的 traced region 在端点时刻
-`tt = t` 本身给 `|Rm| ≤ Ktr r 1·R_k`（trace 的 `endpoint_eq`）⇒ 端点球 `B_t(p′, r/√R_k)` 上
-`R ≤ 9·Ktr r 1·R_k`，即 J10WIRE2 `hballT`（`Cball r := 9·Ktr r 1`）。⇒ traced-region 路线下 `hballσ` 不是
-独立 binder。 -/
 theorem hballT_of_tracedRegion_gate_HCTD {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     {Ktr : ℝ → ℝ → ℝ} {q : CutoffParameters} {Aseed : ℝ} (hK : ∀ r T, 0 ≤ Ktr r T)
     (hTR :
       ∀ (T r : ℝ), 0 < T → 0 < r →
@@ -203,7 +184,7 @@ theorem hballT_of_tracedRegion_gate_HCTD {P : OrientedThreeStage.{u}} {g : P.Met
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
           (∀ k, ENNReal.ofReal (Aseed⁻¹ * 1 ^ 3) ≤
             riemannianVolumeMeasure ThreeModel ((Kh k).stageAt (Tn k)).Carrier
               ((Kh k).stageMetric ((Kh k).activeStage (Tn k)) (Tn k))
@@ -260,7 +241,7 @@ theorem hballT_of_tracedRegion_gate_HCTD {P : OrientedThreeStage.{u}} {g : P.Met
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
           (∀ k, ENNReal.ofReal (Aseed⁻¹ * 1 ^ 3) ≤
             riemannianVolumeMeasure ThreeModel ((Kh k).stageAt (Tn k)).Carrier
               ((Kh k).stageMetric ((Kh k).activeStage (Tn k)) (Tn k))
@@ -344,4 +325,4 @@ theorem hballT_of_tracedRegion_gate_HCTD {P : OrientedThreeStage.{u}} {g : P.Met
     ObservedHistory.stageMetric_castSucc_apply] at hb
   exact hb
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

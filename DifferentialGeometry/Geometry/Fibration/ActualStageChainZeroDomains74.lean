@@ -2,35 +2,15 @@ import DifferentialGeometry.Geometry.Fibration.ActualStageChainEZeroRatio
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEZeroDomains
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.ZeroDomainsOfExits74
 
-/-!
-# Draft 74, package Z2 on the chain: ZSP02's zero exits + Z0's global ratio + Z1's solid cores
-# give `ZeroDomains W`
-
-Lane C14-REG-CHAIN (by S-REG-CHAIN2), G28 (chain binding). For a chain `Ĉ : Gaf02ChainE` over the
-original source `X` and `εr < 1/2`, with ZSP02's index set `k : P.zero.finite_centres.toFinset`:
-
-* `Gaf02ChainE.zero_exits_data74`: the exits of the zero stratum in the format of the assembler
-  `zeroDomainsOfExits74` — ZSP02's ambient diffeomorphisms `Ψ k` with `Ψ k {η_k ≤ 2/5} = Z_k`,
-  pairwise disjointness of the `Z_k`, and Z0's definers `F k` with open buffers `N k ⊇ (ZF)`:
-  `{F k ≤ 0} = Z_k`, `{F k = 0} = frontier Z_k`, smooth, regular on the zero level, and the EXACT
-  buffer normalization `F k = u_k/v_k − 2/5` on `N k` (D74-7: not `rfl`; it is Z0's output);
-* **`Gaf02ChainE.zeroDomains_of_actual_zero_exit74`** (Z2): with the selected solid cores `Q k`
-  of the sublevels `{η_k ≤ 2/5}` (Z1 data) and a diffeomorphism `φ` of `X` onto a member `W` with
-  empty boundary (`M.ψ`), there is a `ZeroDomains W` whose pieces are the `φ`-images of the
-  zero domains `Z_k` (range and model boundary), whose ratios are Z0's definers pulled back by
-  `φ⁻¹` with the exact normalization on the buffers `φ(N k)`, and whose models are the selected
-  cores' branches.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry GC.Endpoint
-open GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
-open GC.GraphManifold.Assembly.FC39P0 (pieceBoundary)
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0 (pieceBoundary)
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -52,10 +32,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
   {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-/-- **The zero exits in the assembler's format** (ZSP02 + Z0): for a chain `Ĉ` with `εr < 1/2`,
-ambient diffeomorphisms `Ψ k` carrying the SAME original sublevel `{η_k ≤ 2/5}` onto `Z_k`,
-pairwise disjoint domains, and Z0's global definers `F k` with buffers `N k` (exact normalization
-`F k = u_k/v_k − 2/5` on `N k`). -/
 theorem Gaf02ChainE.zero_exits_data74
     {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz} (Ĉ : Gaf02ChainE P Kj Ξ Γ S eg c cw) (hεr : εr < 1 / 2) :
@@ -100,12 +76,6 @@ theorem Gaf02ChainE.zero_exits_data74
 
 universe u
 
-/-- **Z2, `zeroDomains_of_actual_zero_exit74`** (draft 74 §3.1, D74-7 / D74-8): ZSP02's zero
-domains, Z0's exact global ratio and Z1's selected solid cores assemble to `ZeroDomains W`. The
-pieces are the `φ`-images of the solid cores (range `φ(Z_k)`, model boundary `φ(∂Z_k)`), the ratios
-are Z0's definers pulled back by `φ⁻¹` with the EXACT normalization `u_k/v_k − 2/5` on the buffers
-`φ(N k)` (an open neighbourhood of the whole face), and the models are the branches of the
-selected cores (the closed branch is a `ClosedZeroPiece`). -/
 theorem Gaf02ChainE.zeroDomains_of_actual_zero_exit74
     {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz} (Ĉ : Gaf02ChainE P Kj Ξ Γ S eg c cw) (hεr : εr < 1 / 2)

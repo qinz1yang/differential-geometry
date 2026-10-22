@@ -1,33 +1,13 @@
 import DifferentialGeometry.Geometry.Fibration.ActualCloudPlaneCoherenceApplications
 import DifferentialGeometry.Geometry.Metric.LargeCloudCoverBindings
 
-/-!
-# CFS11 on the three actual clouds of FC07 / FC27
-
-Blueprint `master207B.tex`, CFS11 (`lem:fibration-cloud-large-cover`, B:2451) with the standing
-hypotheses of B:2425–2449 ("the actual (CS) tests hold with quality `δ` and chosen affine
-`k`-planes", (MCb), (DS)), bound on the final family `LocalChartPackets` to the actual clouds of
-`ActualCloudPackets`. The (CS) tests and (DS) are the row's own hypotheses; boundedness of `S`, the
-radius bounds and (MCb) (`B = 5/3`, buffer `128b`, `Σ ≤ 1/(640b)`) are discharged from the compact
-carrier, CGP01's continuity (`cgp01_rowE`) and CFS07 (G1). `S ≠ ∅` is not needed (strengthening).
-
-* `cfs11_of_scale_ratio_KA3`: CFS11 for any totally bounded cloud with radius bounds and (MCb);
-  kernel `exists_large_cloud_cover_of_blueprint_smallness` (`D = 80B + 31 ≤ 165`).
-* `cfs11_first_cloud` (FC04's radius, `k = 2`), `cfs11_edge_cloud`, `cfs11_slim_cloud` (FC26's
-  selected radius for ANY selection of preimages, `k = 1`).
-Conclusion: finite `T ⊆ S` with disjoint `B(x_i, r_i)`, the greedy cover (`|x − x_i| < 3r_i`,
-`r(x) ≤ 2r_i`), `N_{8br}(S) ⊆ U_b ⊆ Ω_b`, and for the reference ball `B(x, 30b r(x))` of EVERY
-`x ∈ S` (it contains `V_x = B(x, 8b r(x))` and is `V_i` at selected centres) the list `J` of
-selected centres whose closed `80b r_j`-ball meets it: `|J| ≤ (1 + 2BDb)^k`, (LM) and (LP).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -43,11 +23,6 @@ section Generic
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
 
-/-- **CFS11** for a totally bounded cloud `S ⊆ S̃` whose radius is bounded above and away from zero
-on `S` and satisfies (MCb) with `B = 5/3` at the buffer `128b`: under (DS) and the (CS) tests on
-`S`, the greedy selection `T ⊆ S` with CFS11's cover, tube inclusions, and (LM) (`D = 165`) / (LP)
-for the reference ball `B(x, 30b r(x))` of every `x ∈ S` (it contains `V_x = B(x, 8b r(x))` and
-equals `V_i` at selected centres). -/
 theorem cfs11_of_scale_ratio_KA3 (S St : Set H) (hSSt : S ⊆ St) (hS : TotallyBounded S)
     (r : H → ℝ) {rmin R : ℝ} (hrmin : 0 < rmin) (hlower : ∀ x ∈ S, rmin ≤ r x)
     (hupper : ∀ x ∈ S, r x ≤ R) (k : ℕ) (plane : H → Submodule ℝ H)
@@ -95,7 +70,6 @@ theorem cfs11_of_scale_ratio_KA3 (S St : Set H) (hSSt : S ⊆ St) (hS : TotallyB
 
 end Generic
 
-/-- A positive continuous function on a compact space is bounded above and away from zero. -/
 theorem exists_pos_bounds_KA3 {Y : Type*} [TopologicalSpace Y] [CompactSpace Y] (f : Y → ℝ)
     (hf : Continuous f) (hpos : ∀ p, 0 < f p) : ∃ m M : ℝ, 0 < m ∧ ∀ p, m ≤ f p ∧ f p ≤ M := by
   rcases isEmpty_or_nonempty Y with hY | hY
@@ -110,25 +84,21 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
 
-/-- The model metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricN''_KA3
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPackets`, as a named local instance. -/
 local instance instChartedN''_KA3
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricC''_KA3
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- CGP01's continuity on `LocalChartPackets` and of every projection `π_t 𝓔⁰`. -/
 theorem continuous_cgpProjMap_packets
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
@@ -142,9 +112,6 @@ theorem continuous_cgpProjMap_packets
   classical
   exact (ContinuousLinearMap.continuous _).comp hc
 
-/-- **CFS11 on FC07's first cloud** (`LocalChartPackets`): `S₁ = 𝓔⁰(A₁) ⊆ S̃₁ = 𝓔⁰(Ã₁)`, FC04's
-exact radius `r₁ = Σ x_ρ` with `0 < Σ`, `128bΣ ≤ 1/5`, two-dimensional planes, (DS) with `B = 5/3`
-and the (CS) tests on `S₁`. Boundedness, the radius bounds and (MCb) are discharged. -/
 theorem cfs11_first_cloud
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
@@ -211,10 +178,6 @@ theorem cfs11_first_cloud
     rw [hr]
     exact mul_le_mul_of_nonneg_left (hmM p).2 hsg.le
 
-/-- **CFS11 on FC27's edge cloud** (`LocalChartPackets`): `S₂ = π₂𝓔⁰(A₂) ⊆ S̃₂ = π₂𝓔⁰(Ã₂)`, FC26's
-selected radius `Σρ ∘ select` for ANY selection of preimages over `S̃₂` (`0 < Σ`, `128bΣ ≤ 1/5`),
-one-dimensional planes, (DS) with `B = 5/3` and the (CS) tests on `S₂`. Boundedness, the radius
-bounds and (MCb) are discharged. -/
 theorem cfs11_edge_cloud
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100) (he : e ≤ 1 / 8)
@@ -280,10 +243,6 @@ theorem cfs11_edge_cloud
     (fun x _ => mul_le_mul_of_nonneg_left (hmM _).2 hsg.le) 1 plane hdim hbb
     (fun x hx y hy hd => hmc x (hsub hx) y (hsub hy) hd) hδ hds hcloud
 
-/-- **CFS11 on FC27's slim cloud** (`LocalChartPackets`): `S₃ = π₃𝓔⁰(A₃) ⊆ S̃₃ = π₃𝓔⁰(Ã₃)`, FC26's
-selected radius `Σρ ∘ select` for ANY selection of preimages over `S̃₃` (`0 < Σ`, `128bΣ ≤ 1/5`),
-one-dimensional planes, (DS) with `B = 5/3` and the (CS) tests on `S₃`. Boundedness, the radius
-bounds and (MCb) are discharged. -/
 theorem cfs11_slim_cloud
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100) (he : e ≤ 1 / 8)

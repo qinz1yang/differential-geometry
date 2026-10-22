@@ -1,16 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6ClosedConditionalP6CD
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6DistWFirstExitP6DW
 
-/-!
-# consumer：(TR₀) `hdistW` 槽由首出时刻 σ₂ = 0 基点版填（O-CH11-HDISTW G1，后缀 `_P6DW`）
-
-`false_of_selection_eventSlab_late_closed_cond_distW_P6DW`：P6COND G1 条件化 closed 主形
-`false_of_selection_eventSlab_late_closed_cond_P6CD` 的 binder 逐字，只把 `hdistW` 换成 P6ANCH4 同款数据
-（K0 种子 `hsmallS/hclockS`、`R rS² → ∞`、HI `hpinS`）+ Anchor₀ 残余 `hscalW`；`hdistW` 由
-`hdistW_of_firstExit_P6DW` 生产（slab 结构 `activeStage σ = (j n)⁻` 由 `hjt/htj/hσ` 给，`hlate` 由 `hwin`）。
-由 build-logs/scratch/O-CH11-HDISTW/mk_g1c.py 从 P6CD 文本生成。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -18,19 +8,17 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
 namespace ObservedHistory
 
-/-- **consumer（`_P6DW`）**：条件化 closed 主形，`hdistW` 槽 ⇐ `hdistW_of_firstExit_P6DW`（PROVISIONAL：
-唯一新残余 `hscalW`，Anchor₀，不与 L1 `hscalU` 合并）。 -/
 theorem false_of_selection_eventSlab_late_closed_cond_distW_P6DW :
     ∃ epsW : ℝ, 0 < epsW ∧ ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW →
     ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} → ε ≤ coneAccuracy →
@@ -72,7 +60,7 @@ theorem false_of_selection_eventSlab_late_closed_cond_distW_P6DW :
       (R : ℕ → ℝ) → (hσ : ∀ n, (σ n : ℝ) = t n) → (hyG : ∀ n, HEq (y n) (yG n)) →
       (hRn : ∀ n, R n = ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n)) →
       (hRpos : ∀ n, 0 < R n) →
-      (d : GC.LongTime.Ch11.Pre841Data_C11K Kh σ y R hRpos) →
+      (d : DifferentialGeometry.RicciFlow.LongTime.Pre841Data_C11K Kh σ y R hRpos) →
       (hT₀ : ∀ B : ℝ, ∀ᶠ n in atTop, T₀ n ≤ (σ n : ℝ) - B / R n) →
       (Tn aSeed : ∀ n, Icc (0 : ℝ) (Kh n).horizon) → (haT : ∀ n, aSeed n ≤ Tn n) →
       (hsT : ∀ n, σ n ≤ Tn n) → (has : ∀ n, aSeed n ≤ σ n) →
@@ -112,7 +100,7 @@ theorem false_of_selection_eventSlab_late_closed_cond_distW_P6DW :
                   ((Kh n).activeStage_mono (hsT n))) (y n) +
               ENNReal.ofReal (L n / 4 / Real.sqrt (R n))) →
       (rS : ℕ → ℝ) →
-      (hsmallS : ∀ n, GC.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) (rS n)) →
+      (hsmallS : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) (rS n)) →
       (hclockS : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - rS n ^ 2) →
       (hRrS : Tendsto (fun n => R n * rS n ^ 2) atTop atTop) →
       {a₁ : ℝ} → (ha₁ : 0 ≤ a₁) →
@@ -217,4 +205,4 @@ theorem false_of_selection_eventSlab_late_closed_cond_distW_P6DW :
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -81,7 +81,6 @@ theorem tendsto_spatialSteklovAverage (v : E) (u : X) :
 
 end MeasureTheory.Lp
 
-
 namespace MeasureTheory.Lp
 
 variable {d : ℕ} {μ : Measure ℝ} [IsLocallyFiniteMeasure μ]

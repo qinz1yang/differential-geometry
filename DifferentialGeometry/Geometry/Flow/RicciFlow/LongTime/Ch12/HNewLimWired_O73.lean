@@ -3,30 +3,22 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HComp_O73
 
 set_option autoImplicit false
 
-/-! # CH12-O73 G2: `newLimReg_O73`, `hNewLim_of_parts_O73` (`[FROZEN v2] CH12-O73`)
-
-`newLimReg_O68` / `hNewLim_of_parts_O68` with the `hComp` binder discharged by `hComp_O73 F H`
-(`hComp` is used only at the fixed `H`).  Proof of `newLimReg_O73` = that of `newLimReg_O68`
-with `hComp ξ n' hξ` ↦ `hComp_O73 F H ξ n' hξ`; `hNewLim_of_parts_O73` = `hNewLim_O68` applied to
-`hEvt` and `newLimReg_O73`. -/
-
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology Set
-open Manifold GC.LongTime DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.RicciFlow.Surgery.Topology Set
+open Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.CheegerGromovCompactness
 open TopologicalSpace Filter
 open scoped Manifold ContDiff ENNReal Topology
 
 universe u
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-/-- G2: `newLimReg_O68` with `hComp` discharged (`hComp_O73 F H`). -/
 theorem newLimReg_O73 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) (wstar : ℝ)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) (wstar : ℝ)
     (old : ℕ) (Hold : Fin old → FiniteVolumeHyperbolicModel.{u}) (sold : Fin old → ℝ)
     (mold : ∀ i (t : ℝ), sold i ≤ t → (Hold i).Carrier → (postStage F.observation t).Carrier)
     (hw : 0 < wstar)
@@ -97,9 +89,8 @@ theorem newLimReg_O73 {P : OrientedThreeStage.{u}} {g : P.Metric}
       (min_le_right _ _)) hU' hψs hψe hψck (hψbp I)
   exact ⟨σ, hσ, H', S', hthS, hconvS, hescS, ψ, hψbp, hψ, U, f, hU, hfs, hfe, hfck⟩
 
-/-- G2: `hNewLim_of_parts_O68` with `hComp` discharged; wired `hNewLim` from `hcpt`, `hthickW`, `hEvt`. -/
 theorem hNewLim_of_parts_O73 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) (wstar : ℝ)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) (wstar : ℝ)
     (old : ℕ) (Hold : Fin old → FiniteVolumeHyperbolicModel.{u}) (sold : Fin old → ℝ)
     (mold : ∀ i (t : ℝ), sold i ≤ t → (Hold i).Carrier → (postStage F.observation t).Carrier)
     (hw : 0 < wstar)
@@ -215,4 +206,4 @@ theorem hNewLim_of_parts_O73 {P : OrientedThreeStage.{u}} {g : P.Metric}
   hNewLim_O68 F H wstar old Hold sold mold hEvt
     (newLimReg_O73 F H wstar old Hold sold mold hw hcpt hthickW)
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

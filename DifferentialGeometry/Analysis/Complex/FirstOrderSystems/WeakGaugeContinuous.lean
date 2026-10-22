@@ -274,8 +274,6 @@ private theorem weakSection_global_operator
   · simpa only [ContinuousLinearMap.coe_fst', fst_integral hl, Prod.fst_neg, fst_integral hr] using he₁
   · simpa only [ContinuousLinearMap.coe_snd', snd_integral hl, Prod.snd_neg, snd_integral hr] using he₂
 
-/-- A continuous weak solution obeys the product rule for a locally smooth complex
-linear multiplier. Only the test functions and the multiplier are differentiated. -/
 theorem integral_complexDbar_smul_clm_apply_of_weak_equation
     {Ω : Set ℂ} (hΩ : IsOpen Ω) (ξ f : ℂ → ℂ × ℂ)
     (hξ : ContinuousOn ξ Ω) (hf : LocallyIntegrableOn f Ω volume)
@@ -313,7 +311,6 @@ theorem integral_complexDbar_smul_clm_apply_of_weak_equation
     · rw [image_eq_zero_of_notMem_tsupport hz, zero_smul, zero_smul]
   have hresult := weakSection_global_operator hΩ ξ f hξ hf hweak G hG hφ hc hs
   rwa [hleft, hright] at hresult
-
 
 private theorem complexDbar_ringInverse
     {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [CompleteSpace V]
@@ -497,9 +494,6 @@ private theorem integral_complexDbar_smul_inverse_continuous_gauge_eq_zero_of_ap
       (fun z => complexDbar φ z • (Fₙ n z - F z))
   exact tendsto_nhds_unique hJlimit hJzero
 
-/-- The same continuous bounded disk gauge cancels a continuous pair-valued section
-with its actual smooth-test weak equation. No derivative of the section or of the
-limiting gauge is required. -/
 theorem disk_gauge_inverse_continuous_section_weak_equation
     (a : ℂ) (R : ℝ) (hR : 0 < R)
     (P : C(closedBall a R, (ℂ × ℂ) →L[ℂ] ℂ × ℂ)) (P₀ A : ℂ → (ℂ × ℂ) →L[ℂ] ℂ × ℂ)

@@ -57,7 +57,6 @@ theorem curvatureOperatorReactionEndomorphism3_isPositive
   rw [hsum, hsumsq]
   nlinarith [sq_nonneg (d i)]
 
-
 theorem curvatureOperatorReactionEndomorphism3_inner_nonneg
     {A : V →ₗ[ℝ] V} (hA : A.IsPositive) (v : V) :
     0 ≤ inner ℝ (curvatureOperatorReactionEndomorphism3 A v) v := by

@@ -52,9 +52,6 @@ private theorem integral_complex_collar_eq_euclidean_collar
     e.toHomeomorph.toMeasurableEquiv.measurableEmbedding f S
   rwa [hpre] at h
 
-
-
-
 variable {ι : Type*} [Fintype ι]
 
 theorem weak_energy_ball_le_annulus_of_minimal

@@ -41,7 +41,6 @@ theorem exists_localInverse_of_hasFDerivAt_equiv_of_ne_zero
     exact (hfe.differentiableAt hn).hasFDerivAt
   exact (e.contDiffAt_symm hy hde hfe).contDiffWithinAt
 
-
 theorem exists_localInverse_of_hasFDerivAt_equiv
     {f : E → F} {U : Set E} {x₀ : E} {A : E ≃L[ℝ] F}
     (hf : ContDiffOn ℝ ∞ f U) (hU : IsOpen U) (hx₀ : x₀ ∈ U)

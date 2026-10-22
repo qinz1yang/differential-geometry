@@ -126,11 +126,6 @@ private theorem exists_pos_radius_im_neg_of_real_trace
   simpa only [η, ContinuousAffineMap.coe_lineMap_eq, AffineMap.lineMap_apply_one,
     AffineMap.lineMap_apply_zero, hzero] using hlt
 
-/-- Opposite actual inward conormals reverse the transverse side in the fixed
-common graph coordinates. The same graph inverses are retained, and the common
-target can be shrunk inside any prescribed open neighborhood. This is a local
-geometric implication of the supplied no-fold output, not an immersion or
-coincidence theorem for an alternate disk. -/
 theorem exists_graph_side_reversal_of_trace_conormal_cancellation
     {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [TopologicalSpace M] [ChartedSpace E M]

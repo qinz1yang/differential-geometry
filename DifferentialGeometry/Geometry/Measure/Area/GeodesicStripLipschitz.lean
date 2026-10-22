@@ -1,8 +1,6 @@
 import DifferentialGeometry.Geometry.Measure.Area.GeodesicStrip
 import DifferentialGeometry.Geometry.Metric.CompactSourceLipschitz
 
-
-
 noncomputable section
 
 open Bundle Manifold Set DifferentialGeometry
@@ -16,9 +14,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
-
-
-
 
 theorem exists_geodesicStrip_lipschitz_radius (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) :
     ∃ ρ : ℝ≥0, 0 < ρ ∧ ∀ (γ₀ γ₁ : ℝ → M) (L₀ L₁ : ℝ≥0),

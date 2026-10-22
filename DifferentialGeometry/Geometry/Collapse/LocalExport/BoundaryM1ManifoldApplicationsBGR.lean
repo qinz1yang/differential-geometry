@@ -1,14 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryM1ManifoldBGR
 
-/-!
-# BCG07 07.b2, consumer: the manifold boundary of `M₁` is its frontier in `W` (S-BCG-ROWS3, G37)
-
-* **`BoundaryGaf02ChainE.M₁_manifold_boundary_eq_frontier_BGR`**: with the `𝓡∂ 3`-structure of
-  `M₁_isManifold_BGR`, a point of `↥M₁` is a boundary point of the manifold `M₁` iff it lies in
-  the frontier of `M₁` in `W` (F4c: `∂M₁ = ⋃ zero faces ∪ ⋃ H_b`); `M₁` is a compact smooth
-  manifold with boundary `∂M₁` and `M₁ ⊆ {D ≥ 35}`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -16,8 +7,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -46,8 +37,6 @@ namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-/-- **The manifold boundary of `M₁` is `∂M₁`**: `M₁` is a compact smooth 3-manifold with boundary
-whose boundary points are those of the frontier of `M₁` in `W`. -/
 theorem M₁_manifold_boundary_eq_frontier_BGR (hεr : εr < 1 / 2) {rd : ℝ} (hrd : 0 < rd)
     (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)

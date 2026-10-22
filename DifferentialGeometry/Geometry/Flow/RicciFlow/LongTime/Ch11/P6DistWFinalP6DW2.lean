@@ -1,29 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HscalUFinalP6M6
 
-/-!
-# (TR₀) `hdistW` 的 final slab 孪生：基点 `σ` 落在 final slab（S-CH11-HDISTW2 G1，后缀 `_P6DW2`）
-
-`Ch11/P6DistWFirstExitP6DW`（event 版 `hdistW_of_firstExit_P6DW`，`σ` 在 event slab
-`activeStage σ = e⁻`）与 `Local/SeedWindowFirstExit_P6DW` 三件套的 **final slab 孪生**，消费 S-CH11-HSCALU2 的
-`hscalW_final_P6M6`（Anchor₀ 的 final 版，PROVISIONAL 合同 Prop）与 `P6FirstExitFinalP6M6` 的 final 首出核
-（`edist_le_add_of_final_ricci_P6M6`、`ricci_seed_or_scal_final_P6M6`）。**槽形冻结**：结论 =
-`P6ClosedConditionalP6CD:122–137` 的 `hdistW` binder 逐字（stage 泛型，`activeStage` 参数化），不改。
-
-* `firstExit_distance_closed_final_P6DW2`：`firstExit_distance_final_P6M6` 的闭左端版（`time last ≤ a`）；
-  USC 一步在 `[(a + τ⋆)/2, τ⋆]` 上做（`firstExit_distance_closed_P6DW` 的 final 版，`(finalSlab hlt).flow`）。
-* `seed_window_firstExit_final_P6DW2`：`seed_window_firstExit_P6DW` 的 final 版
-  （stage `Fin.last`，窗顶 `σ < horizon`）。
-* `distW_transport_final_P6DW2`：stage 指标形（`kv = kσ = Fin.last`，`tr` 单点）⇒ final 层，
-  供序列形逐字对接。
-* **`hdistW_of_firstExit_final_P6DW2`**：结论 = `hdistW` 槽逐字；前提 = event 版同源数据（K0 `hsmall/hclock`、
-  `R r² → ∞`、HI `hpin`、`hwin`、`hL`）+ `hσfin`（`activeStage σ = Fin.last`）+ `hσlt`（`σ < horizon`）+
-  **唯一残余 `hscalW_final_P6M6`**（Anchor₀ 的 final 版，HSCALU2 登记的合同 Prop，本文件不证它）。
-  `σ < horizon` 是 final 支已有数据（HCLOSEF `htK : t < horizon`，`σ = t`）；它替代 event 版里由
-  `hσev` 给出的 `σ < time e⁺`（USC 左延拓需要 `σ` 在 `regular` 内，`σ = horizon` 时不可用）。
-* `hfinalBranch_slab_P6DW2`：HCLOSEF `hcloseF_plus_P6HF` / RERUN8 final 支的数据形（`htl`、`htK`、`hKh`、
-  `hσ : σ n = t n`）⇒ `hσfin ∧ hσlt`。consumer `example` 把它与主定理接成 final 支可直接消费的 `hdistW`。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -32,14 +8,10 @@ open Set Function Filter
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- **首出时刻距离引理，final slab 闭左端版（`_P6DW2`）**：`firstExit_distance_final_P6M6` 把
-`time last < a` 放宽为 `time last ≤ a`；结论同：`∀ s ∈ [a, t]，d_s(p, q) ≤ d_t(p, q) + (8/ℓ)(t − s)`。
-Perelman I.8.3(b) 只要 `time last ≤ s`（`edist_le_add_of_final_ricci_P6M6`）；USC 一步在
-`[(a + τ⋆)/2, τ⋆]` 上做，避开左端点。 -/
 theorem ObservedHistory.firstExit_distance_closed_final_P6DW2 (H : ObservedHistory.{u})
     {a t ℓ : ℝ} (hℓ : 0 < ℓ) (hat : a ≤ t) (ha : H.time (Fin.last H.eventCount) ≤ a)
     (ht : t < H.horizon) (p q : (H.stage (Fin.last H.eventCount)).Carrier) {X : ℝ≥0∞}
@@ -56,7 +28,6 @@ theorem ObservedHistory.firstExit_distance_closed_final_P6DW2 (H : ObservedHisto
       riemannianEDistOf (H.stageMetric (Fin.last H.eventCount) t) p q +
         ENNReal.ofReal ((8 / ℓ) * (t - s)) := by
   have hlt : H.time (Fin.last H.eventCount) < H.horizon := lt_of_le_of_lt ha (hat.trans_lt ht)
-  -- 区间 `[s, t]`（`a ≤ s`）上 Good ⇒ I.8.3(b) final 形
   have hdist : ∀ s, a ≤ s → s ≤ t →
       (∀ s' ∈ Ioo s t, riemannianEDistOf (H.stageMetric (Fin.last H.eventCount) s') p q < X) →
       riemannianEDistOf (H.stageMetric (Fin.last H.eventCount) s) p q ≤
@@ -65,7 +36,6 @@ theorem ObservedHistory.firstExit_distance_closed_final_P6DW2 (H : ObservedHisto
     intro s has hst hgood
     exact H.edist_le_add_of_final_ricci_P6M6 hℓ hst (ha.trans has) ht.le p q
       (fun r hr z ξ hz => hRic r ⟨has.trans_lt hr.1, hr.2⟩ (hgood r hr) z ξ hz)
-  -- Good 集合与首出时刻
   let S : Set ℝ := {s | a ≤ s ∧ s ≤ t ∧
     ∀ s' ∈ Icc s t, riemannianEDistOf (H.stageMetric (Fin.last H.eventCount) s') p q < X}
   have htS : t ∈ S := by
@@ -93,7 +63,6 @@ theorem ObservedHistory.firstExit_distance_closed_final_P6DW2 (H : ObservedHisto
     · rw [← h]
       exact hstar_lt
     · exact hup s' ⟨h, hs'.2⟩
-  -- 首出时刻 = `a`（USC 左延拓，在 `[(a + τ⋆)/2, τ⋆]` 上，避开左端点；用 `(finalSlab hlt).flow`）
   have hstar_eq : sInf S = a := by
     by_contra hne'
     have hlt' : a < sInf S := lt_of_le_of_ne hastar (Ne.symm hne')
@@ -119,15 +88,9 @@ theorem ObservedHistory.firstExit_distance_closed_final_P6DW2 (H : ObservedHisto
   rw [hstar_eq]
   exact hs.1.trans hs'.1.le
 
-/-- **基点窗口 seed 距离（final slab 层，`_P6DW2`）**：`seed_window_firstExit_P6DW` 的 final 孪生。
-slab = `last`、窗顶 `σ < horizon`，`y, x` 于 `g_last(σ)` 满足 `d_σ(y, x) < D/√R`、`d_σ(O, y) ≤ dσ = A`；
-窗 `τ ∈ [σ − T/R, σ]`（`time last ≤ τ`）；K0 种子 + pinching + **条件** U 端标量界 `hscal`（开窗
-`s ∈ (σ − T/R, σ)`、`time last < s`、`d_s(O, x) ≤ dσ + L/√R` 时，`B_s(x, 1/√(CR))` 上 `R ≤ CR`）+
-`L ≥ D⁺ + 8√K T⁺`、`2500 K ≤ R r²`（`K := max 1 (2√3(C/2 + max C (2e⁴)))`）
-⇒ `d_τ(O, x) ≤ dσ + L/√R`。 -/
 theorem ObservedHistory.seed_window_firstExit_final_P6DW2 (H : ObservedHistory.{u})
     {Tn aSeed : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ Tn) {pT : (H.stageAt Tn).Carrier} {r : ℝ}
-    (hsmall : GC.LongTime.hasSmallParabolicCurvature H Tn pT r)
+    (hsmall : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature H Tn pT r)
     (hclock : (aSeed : ℝ) = (Tn : ℝ) - r ^ 2)
     (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage Tn)
       (H.activeStage_mono haT) pT)
@@ -186,7 +149,6 @@ theorem ObservedHistory.seed_window_firstExit_final_P6DW2 (H : ObservedHistory.{
   have hL0 : 0 ≤ L := by
     have : 0 ≤ 8 * Real.sqrt K * max T 0 := by positivity
     linarith
-  -- 漂移与初始余量（σ 时刻三角）
   have hdrift := drift_le_P6L4 (by linarith : (0 : ℝ) < K) hR le_rfl hτT
   have hdr0 : 0 ≤ 8 / (1 / Real.sqrt K / Real.sqrt R) * (σ - τ) :=
     mul_nonneg (by positivity) (by linarith)
@@ -228,7 +190,6 @@ theorem ObservedHistory.seed_window_firstExit_final_P6DW2 (H : ObservedHistory.{
           ENNReal.ofReal (8 / (1 / Real.sqrt K / Real.sqrt R) * (σ - τ)) :=
           ENNReal.add_lt_add_right ENNReal.ofReal_ne_top hd2
       _ ≤ dσ + ENNReal.ofReal (L / Real.sqrt R) := hd3
-  -- 首出时刻（闭左端）
   have hfe := H.firstExit_distance_closed_final_P6DW2 hℓ hτσ hτ1 hσ2
     (seedTrace.point (Fin.last H.eventCount) h1 h2) x hmargin
     (fun s hs hgood => H.ricci_seed_or_scal_final_P6M6 haT hsmall hclock seedTrace ha₀ hpin h1 h2 x
@@ -238,12 +199,9 @@ theorem ObservedHistory.seed_window_firstExit_final_P6DW2 (H : ObservedHistory.{
         (hz.trans_le (ENNReal.ofReal_le_ofReal hℓCR)))) τ ⟨le_rfl, hτσ⟩
   exact (lt_of_le_of_lt hfe hmargin).le
 
-/-- **stage 指标形 ⇒ final 层（`_P6DW2`）**：`kv = kσ = Fin.last`（同 slab）、`tr` 单点 trace
-（`tr.point kv = x`）；`stageMetric last ·` 就是 final 首出核的度量；把 `seed_window_firstExit_final_P6DW2`
-搬到 hdistW 的 stage 形（`distW_transport_P6DW` 的 final 版，不需要 `stageMetric_castSucc_apply`）。 -/
 theorem ObservedHistory.distW_transport_final_P6DW2 (H : ObservedHistory.{u})
     {Tn aSeed : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ Tn) {pT : (H.stageAt Tn).Carrier} {r : ℝ}
-    (hsmall : GC.LongTime.hasSmallParabolicCurvature H Tn pT r)
+    (hsmall : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature H Tn pT r)
     (hclock : (aSeed : ℝ) = (Tn : ℝ) - r ^ 2)
     (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage Tn)
       (H.activeStage_mono haT) pT)
@@ -281,10 +239,6 @@ theorem ObservedHistory.distW_transport_final_P6DW2 (H : ObservedHistory.{u})
     hA hR hC1 hRr hL le_rfl hxy hvT hvσ hv1 hσ2 hav hσT hRv
     (fun s hs1 hs2 hs3 hs4 z hz => hscal s hs1 hs2 hs3 hs4 z hz)
 
-/-- **(TR₀) `hdistW` ⇐ final slab 首出时刻 σ₂ = 0 基点版（`_P6DW2`）**：结论逐字 = `hdistW` 槽
-（`P6ClosedConditionalP6CD:122–137`、`hdistW_of_firstExit_P6DW` 的结论）；`σ` 在 final slab
-（`hσfin`），`σ < horizon`（`hσlt`）；唯一残余 `hscalW_final_P6M6`（Anchor₀ 的 final 版，开窗、
-单时刻 ExitGuard，`C` 在 `n` 之前）。`hlate` 由 `hwin (T + 1)` + `aSeed ≥ 0` 推出，不另设。 -/
 theorem ObservedHistory.hdistW_of_firstExit_final_P6DW2 (Kh : ℕ → ObservedHistory.{u})
     (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
@@ -293,7 +247,7 @@ theorem ObservedHistory.hdistW_of_firstExit_final_P6DW2 (Kh : ℕ → ObservedHi
       ((Kh n).activeStage (Tn n)) ((Kh n).activeStage_mono (haT n)) (pT n))
     (y : ∀ n, ((Kh n).stageAt (σ n)).Carrier) (R L : ℕ → ℝ) (hR : ∀ n, 0 < R n)
     (r : ℕ → ℝ) (hL : Tendsto L atTop atTop)
-    (hsmall : ∀ n, GC.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) (r n))
+    (hsmall : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) (r n))
     (hclock : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - r n ^ 2)
     (hRr : Tendsto (fun n => R n * r n ^ 2) atTop atTop)
     (hwin : ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, (aSeed n : ℝ) ≤ σ n - T / R n)
@@ -359,9 +313,6 @@ theorem ObservedHistory.hdistW_of_firstExit_final_P6DW2 (Kh : ℕ → ObservedHi
     ((Kh n).activeStage_mono hvs) (y n) x tr (ENNReal.ofReal_toReal htop).symm
     ENNReal.toReal_nonneg hRn hC hrn hLn hx hvT hvσ' hv1 (hσlt n) hav' (hsT n) hRv (hn x hx)
 
-/-- **final 支数据形 ⇒ `hσfin ∧ hσlt`（`_P6DW2`）**：HCLOSEF `hcloseF_plus_P6HF` / RERUN8 final 支的
-数据（`htl : time last < t`、`htK : t < horizon`、`Kh = (K ·).toHistory`、`σ = t`）给出
-`activeStage σ = Fin.last` 与 `σ < horizon`，即 `hdistW_of_firstExit_final_P6DW2` 的两条 slab 前提。 -/
 theorem hfinalBranch_slab_P6DW2 {K : ℕ → RetainedCoreHistory.{u}} {t : ℕ → ℝ}
     (htl : ∀ n, (K n).time (Fin.last (K n).eventCount) < t n) (htK : ∀ n, t n < (K n).horizon)
     (Kh : ℕ → ObservedHistory.{u}) (hKh : Kh = fun n => (K n).toHistory)
@@ -375,45 +326,4 @@ theorem hfinalBranch_slab_P6DW2 {K : ℕ → RetainedCoreHistory.{u}} {t : ℕ �
   · rw [hσ n]
     exact htK n
 
-/-- **consumer（`_P6DW2`）**：HCLOSEF / RERUN8 final 支的数据形（`htl`、`htK`、`hKh`、`hσ : σ = t`）+
-`hscalW_final_P6M6` ⇒ `hdistW` 槽（结论逐字）。`hσfin` / `hσlt` 由 `hfinalBranch_slab_P6DW2` 给。 -/
-example {K : ℕ → RetainedCoreHistory.{u}} {t : ℕ → ℝ}
-    (htl : ∀ n, (K n).time (Fin.last (K n).eventCount) < t n) (htK : ∀ n, t n < (K n).horizon)
-    (Kh : ℕ → ObservedHistory.{u}) (hKh : Kh = fun n => (K n).toHistory)
-    (σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon) (hσ : ∀ n, (σ n : ℝ) = t n)
-    (Tn aSeed : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
-    (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
-    (pT : ∀ n, ((Kh n).stageAt (Tn n)).Carrier)
-    (seedTrace : ∀ n, BackwardPointTrace (Kh n) ((Kh n).activeStage (aSeed n))
-      ((Kh n).activeStage (Tn n)) ((Kh n).activeStage_mono (haT n)) (pT n))
-    (y : ∀ n, ((Kh n).stageAt (σ n)).Carrier) (R L : ℕ → ℝ) (hR : ∀ n, 0 < R n)
-    (r : ℕ → ℝ) (hL : Tendsto L atTop atTop)
-    (hsmall : ∀ n, GC.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) (r n))
-    (hclock : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - r n ^ 2)
-    (hRr : Tendsto (fun n => R n * r n ^ 2) atTop atTop)
-    (hwin : ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, (aSeed n : ℝ) ≤ σ n - T / R n)
-    {a₀ : ℝ} (ha₀ : 0 ≤ a₀)
-    (hpin : ∀ n (τ' : Icc (0 : ℝ) (Kh n).horizon) (x : ((Kh n).stageAt τ').Carrier),
-      InFixedHamiltonIveyRegion ((Kh n).stageMetric ((Kh n).activeStage τ') τ') (a₀ + τ') x)
-    (hscalW : ObservedHistory.hscalW_final_P6M6 Kh Tn aSeed σ haT hsT has pT seedTrace y R L) :
-    ∀ D T : ℝ, 0 < D → 0 < T → ∀ᶠ n in atTop,
-      ∀ x ∈ riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n)) (y n)
-          (D / Real.sqrt (R n)),
-      ∀ (v : Icc (0 : ℝ) (Kh n).horizon) (hav : aSeed n ≤ v) (hvs : v ≤ σ n),
-        (σ n : ℝ) - T / R n ≤ v →
-        (Kh n).activeStage v = (Kh n).activeStage (σ n) →
-      ∀ tr : BackwardPointTrace (Kh n) ((Kh n).activeStage v) ((Kh n).activeStage (σ n))
-          ((Kh n).activeStage_mono hvs) x,
-        riemannianEDistOf ((Kh n).stageMetric ((Kh n).activeStage v) v)
-            ((seedTrace n).point ((Kh n).activeStage v) ((Kh n).activeStage_mono hav)
-              ((Kh n).activeStage_mono (hvs.trans (hsT n))))
-            (tr.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvs)) ≤
-          riemannianEDistOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n))
-              ((seedTrace n).point ((Kh n).activeStage (σ n)) ((Kh n).activeStage_mono (has n))
-                ((Kh n).activeStage_mono (hsT n))) (y n) +
-            ENNReal.ofReal (L n / Real.sqrt (R n)) :=
-  ObservedHistory.hdistW_of_firstExit_final_P6DW2 Kh Tn aSeed σ haT hsT has pT seedTrace y R L hR r
-    hL hsmall hclock hRr hwin ha₀ hpin (hfinalBranch_slab_P6DW2 htl htK Kh hKh σ hσ).1
-    (hfinalBranch_slab_P6DW2 htl htK Kh hKh σ hσ).2 hscalW
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

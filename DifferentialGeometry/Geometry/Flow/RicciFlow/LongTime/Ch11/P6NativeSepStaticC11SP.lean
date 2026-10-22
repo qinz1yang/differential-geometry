@@ -2,33 +2,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6CapWindowDis
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StaticNeckChildCore
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Backward
 
-/-!
-# O-CH11-NATIVE-SEP G1：NR 两两核 `hSEP` 的静态片（M1 + M5，后缀 `_C11SP`，无 binder）
-
-G0 判定 `hSEP`（`P6NativeNRC11SP.lean` G3b）BLOCKED：原陈述缺 `T(e₂⁺) − T(e₁⁺)` 上界，且需 Perelman II
-Lemma 4.5 的 chart-reach（M2–M4）。本文件交其中**静态**部分（PROVED，只用 record / event 结构字段）：
-
-* M5b `not_regularCrossing_window_tip_C11SP`：record `e₁` 的 static cap window 的 tip（`window 0`）不是
-  `e₁` 处任何点的 regular crossing 像（`tip_interior` + `cap_eq` + `core_cap_intersection` +
-  `Capping.boundary_eq` + cap 单射：tip 是 cap 内点，不在 attaching sphere 上）。
-* M5a `exists_neckChart_of_regularCrossing_window_C11SP`：若 `y` 在 `e₂` 处 regular-cross 到
-  `window(e₂,b₂) z₂`（任意 `z₂`，buffer 条件不需要），则 `y` = record neck `b₂.1.1` 的 chart 点，高度
-  `|z| ≤ 1 + (static δ)⁻¹`（retained collar 情形经 `staticNeckChart_eq_neckChart` 平移；cap∩core 情形
-  是 core 边界球，高度 `±1`）。
-* M1 `backwardTrace_point_eq_stageChart_C11SP`：终点在 `e₂` backward neck chart 里的 trace，在
-  backward neck 覆盖的每个 stage 上都等于 `B.stageChart`（`B.crossing` + regular crossing 左唯一）。
-* M5 `stageChart_ne_window_tip_C11SP`：跨过 `T(e₁⁺)` 的 backward neck，其 stage `e₁.succ` 上的 chart
-  像不含 `e₁` 的 cap tip。
-* 合成 `sep_static_C11SP`：在 `hSEP` 的语境（trace `A : e₁⁺ → e₂⁻`、`A.point e₁.succ = window(e₁,b) x`、
-  `RegularCrossing_{e₂} y y₂`、`window(e₂,b₂) z₂ = y₂`）加时间前提 `T(e₂⁺) − r₂² < T(e₁⁺)`
-  （`r₂` = record `e₂` 的 nominal radius）⇒ `window(e₁,b) x` 是 `e₂` backward neck 在 stage `e₁.succ`
-  的 chart 点（高度界同 M5a），而该 chart 像不含 `e₁` 的 cap tip。剩下的 M2–M4（chart 像含从
-  `window(e₁,b) x` 到 tip 的整条径向路径）是解析部分，见 `state-O-CH11-NATIVE-SEP.md` HANDOVER。
-* 时间前提的来源 `time_sub_le_half_nominalRadius_sq_C11SP`：`T(e₂⁺) − T(e₁⁺) ≤ θ/Q`、`16·(B·θ) ≤ 1`、
-  static scale `≤ 4BQ`、`Rc·δ ≤ 1/2`（`recenter_scale_comparison`、`scale_eq`）⇒
-  `T(e₂⁺) − T(e₁⁺) ≤ r₂²/2`（即 backward neck 时间参数 `v₁ ∈ [−1/2, 0]`），从而 `< r₂²`。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -36,7 +9,7 @@ noncomputable section
 open Set Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -44,7 +17,6 @@ namespace GeometricCutoffRecord
 
 variable {H : ObservedHistory.{u}} {parameters : CutoffParameters}
 
-/-- **M5b（PROVED）**：record static cap window 的 tip 不是该 event 的 regular crossing 像。 -/
 theorem not_regularCrossing_window_tip_C11SP {j : Fin H.eventCount}
     (G : GeometricCutoffRecord H j parameters) (b : (H.event j).RetainedBoundaryIndex)
     (hx : (0 : ThreeSpace) ∈ standardCapWindow parameters.modelRadius)
@@ -78,8 +50,6 @@ theorem not_regularCrossing_window_tip_C11SP {j : Fin H.eventCount}
   rw [hkk] at hnorm
   linarith
 
-/-- **M5a（PROVED）**：regular-cross 到 record static cap window 点的 incoming 点是 record neck
-`b.1.1` 的 chart 点，高度 `≤ 1 + (static δ)⁻¹`（window 点任意，不需要 buffer 条件）。 -/
 theorem exists_neckChart_of_regularCrossing_window_C11SP {i : Fin H.eventCount}
     (G : GeometricCutoffRecord H i parameters) (b : (H.event i).RetainedBoundaryIndex)
     (z : standardCapWindow parameters.modelRadius) {y : (H.stage i.castSucc).Carrier}
@@ -137,8 +107,6 @@ namespace IncomingBackwardNeck
 
 variable {H : ObservedHistory.{u}}
 
-/-- **M1（PROVED）**：终点 `y = neck.chart w` 的 backward trace，在 backward neck 覆盖的每个
-event stage `m.castSucc`（`j.succ ≤ m.castSucc`，`m ≤ i`，`T(i⁺) − r² < T(m⁺)`）上等于 `B.stageChart m`。 -/
 theorem backwardTrace_point_eq_stageChart_C11SP {i j : Fin H.eventCount}
     {δ : ℝ} {k : ℕ} {neck : NormalizedNeck (H.event i).terminal.metric δ k} {r : ℝ}
     (B : IncomingBackwardNeck H i neck r) (w : neckBuffer δ)
@@ -189,8 +157,6 @@ namespace GeometricCutoffRecord
 
 variable {H : ObservedHistory.{u}} {parameters : CutoffParameters}
 
-/-- **M5（PROVED）**：跨过 `T(j⁺)` 的（更晚 event `i` 的）backward neck，其 stage `j.succ` 上的 chart
-像不含 record `j` 的 static cap tip。 -/
 theorem stageChart_ne_window_tip_C11SP {i j : Fin H.eventCount} (hji : j.val < i.val)
     (G : GeometricCutoffRecord H j parameters) (b : (H.event j).RetainedBoundaryIndex)
     (hx : (0 : ThreeSpace) ∈ standardCapWindow parameters.modelRadius)
@@ -206,10 +172,6 @@ theorem stageChart_ne_window_tip_C11SP {i j : Fin H.eventCount} (hji : j.val < i
   rw [h] at hc
   exact G.not_regularCrossing_window_tip_C11SP b hx _ hc
 
-/-- **时间前提（PROVED，(iii) 的算术）**：`T(i⁺) − T(j⁺) ≤ θ/Q`、`16·(Bq·θ) ≤ 1`、static scale `≤ 4·Bq·Q`、
-`Rc·δ_α ≤ 1/2` ⇒ `T(i⁺) − T(j⁺) ≤ r_α²/2`（`r_α` = nominal radius，`α = b.1.1`；
-`recenter_scale_comparison` 给 record scale `≤ 2·` static scale，`scale_eq` 给
-`r_α² = (record scale)⁻¹`）。 -/
 theorem time_sub_le_half_nominalRadius_sq_C11SP {i j : Fin H.eventCount}
     (G : GeometricCutoffRecord H i parameters) (b : (H.event i).RetainedBoundaryIndex)
     {Bq Q θ : ℝ} (hQ : 0 < Q) (hθ : 0 ≤ θ) (hBθ : 16 * (Bq * θ) ≤ 1)
@@ -233,11 +195,6 @@ theorem time_sub_le_half_nominalRadius_sq_C11SP {i j : Fin H.eventCount}
   rw [hr2, div_le_div_iff₀ hQ (by norm_num : (0 : ℝ) < 2), ← div_eq_inv_mul]
   exact h5
 
-/-- **合成（PROVED，SEP 的静态核）**：`hSEP` 语境（trace `A : e₁⁺ → e₂⁻`，`A.point e₁.succ = window(e₁,b) x`，
-`RegularCrossing_{e₂} y y₂`，`window(e₂,b₂) z₂ = y₂`）+ 时间前提 `T(e₂⁺) − r₂² < T(e₁⁺)` ⇒
-`window(e₁,b) x` 是 `e₂` 的 backward neck `B := G₂.backward b₂.1.1` 在 stage `e₁.succ` 的 chart 点
-（高度 `≤ 1 + (static δ₂)⁻¹`），
-而 `B` 在该 stage 的 chart 像**不含** `e₁` 的 cap tip。SEP′ 只差 chart-reach（M2–M4）。 -/
 theorem sep_static_C11SP {e₁ e₂ : Fin H.eventCount} (hl : e₁.succ ≤ e₂.castSucc)
     (G₁ : GeometricCutoffRecord H e₁ parameters) (G₂ : GeometricCutoffRecord H e₂ parameters)
     {y : (H.stage e₂.castSucc).Carrier} (A : BackwardPointTrace H e₁.succ e₂.castSucc hl y)
@@ -279,35 +236,4 @@ theorem sep_static_C11SP {e₁ e₂ : Fin H.eventCount} (hl : e₁.succ ≤ e₂
 
 end GeometricCutoffRecord
 
-/-- **consumer**：(i)(ii)(iii) 形前提经 `time_sub_le_half_nominalRadius_sq_C11SP` 给时间前提，再由
-`sep_static_C11SP`：只要 `e₂` backward neck 在 stage `e₁.succ` 的 chart 像含 `e₁` 的 cap tip（M2–M4 的
-chart-reach 结论），`hSEP` 的最内层结论 `window(e₂,b₂) z₂ ≠ y₂` 成立。 -/
-example {H : ObservedHistory.{u}} {parameters : CutoffParameters} {e₁ e₂ : Fin H.eventCount}
-    (hl : e₁.succ ≤ e₂.castSucc)
-    (G₁ : GeometricCutoffRecord H e₁ parameters) (G₂ : GeometricCutoffRecord H e₂ parameters)
-    {y : (H.stage e₂.castSucc).Carrier} (A : BackwardPointTrace H e₁.succ e₂.castSucc hl y)
-    (b : (H.event e₁).RetainedBoundaryIndex) (x : standardCapWindow parameters.modelRadius)
-    (hanchor : A.point e₁.succ le_rfl hl = (G₁.static b).window x)
-    (hx0 : (0 : ThreeSpace) ∈ standardCapWindow parameters.modelRadius)
-    {y₂ : (H.stage e₂.succ).Carrier} (hcross : (H.event e₂).RegularCrossing y y₂)
-    (b₂ : (H.event e₂).RetainedBoundaryIndex) (z₂ : standardCapWindow parameters.modelRadius)
-    {Bq Q θ : ℝ} (hQ : 0 < Q) (hθ : 0 ≤ θ) (hBθ : 16 * (Bq * θ) ≤ 1)
-    (hscale : (G₂.static b₂).neck.scale ≤ 4 * (Bq * Q))
-    (hRc : parameters.recenterConstant * G₂.delta b₂.1.1 ≤ 1 / 2)
-    (hT2 : H.time e₂.succ - H.time e₁.succ ≤ θ / Q)
-    (hreach : ∀ (hji : e₁.val < e₂.val) (hn : H.time e₂.succ -
-        (G₂.nominalRadius ⟨b₂.1.1⟩) ^ 2 < H.time (⟨e₁.val + 1, by omega⟩ : Fin H.eventCount).succ),
-      (G₁.static b).window ⟨0, hx0⟩ ∈ Set.range ((G₂.backward b₂.1.1).stageChart
-        ⟨e₁.val + 1, by omega⟩ (by change e₁.val + 1 ≤ e₂.val; omega) hn)) :
-    (G₂.static b₂).window z₂ ≠ y₂ := by
-  intro heq
-  have hr : 0 < G₂.nominalRadius ⟨b₂.1.1⟩ := G₂.nominal_pos ⟨b₂.1.1⟩
-  have hhalf := G₂.time_sub_le_half_nominalRadius_sq_C11SP (j := e₁) b₂ hQ hθ hBθ hscale hRc hT2
-  have hT : H.time e₂.succ - (G₂.nominalRadius ⟨b₂.1.1⟩) ^ 2 < H.time e₁.succ := by
-    nlinarith [pow_pos hr 2]
-  obtain ⟨hji, hn, -, -, -, hne⟩ :=
-    G₁.sep_static_C11SP hl G₂ A b x hanchor hx0 hcross b₂ z₂ heq hT
-  obtain ⟨w', hw'⟩ := hreach hji hn
-  exact hne w' hw'
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

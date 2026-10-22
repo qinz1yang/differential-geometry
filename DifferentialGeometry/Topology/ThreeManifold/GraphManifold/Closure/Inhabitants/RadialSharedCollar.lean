@@ -1,13 +1,12 @@
-import
-DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.RadialSeamCoordinates
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.RadialSeamCoordinates
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
 
 set_option autoImplicit false
 noncomputable section
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
-namespace GC.GraphManifold.Assembly.FC39P0.X135Radial
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X135Radial
 local instance carrierCharts_SharedCollarX135 :
     ChartedSpace (EuclideanHalfSpace 3) carrier.Carrier := by
   change ChartedSpace (EuclideanHalfSpace 3) solidTorusSet.{0}
@@ -124,7 +123,7 @@ theorem radialSharedCollar_interior : radialSharedCollar.target ⊆ carrier.inte
   have hn : height p < 0 := lt_trans hh.2 (by norm_num1 : -(3 / 16 : ℝ) < 0)
   exact (solidTorus_isInteriorPoint_iff p).mpr hn
 
-def radialTorusSeam : Assembly.TorusSeam carrier where
+def radialTorusSeam : GraphManifold.TorusSeam carrier where
   collar := radialSharedCollar
   source_eq := radialSharedCollar_source
   target_interior := radialSharedCollar_interior
@@ -157,4 +156,4 @@ theorem radialSharedCollar_zero : range (fun t : Torus => radialSharedCollar (t,
     rw [radialSharedCollar_apply _ hs, he]
     exact hq
 
-end GC.GraphManifold.Assembly.FC39P0.X135Radial
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X135Radial

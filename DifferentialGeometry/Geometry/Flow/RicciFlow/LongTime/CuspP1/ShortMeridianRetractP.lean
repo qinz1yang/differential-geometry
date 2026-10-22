@@ -1,19 +1,15 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.ShortMeridianRegion
 
-/-!
-# CP1-A3 (G2, stage level): the exterior region retracts onto the deeper exterior region
--/
-
 set_option autoImplicit false
 noncomputable section
-open Set Function Filter Manifold GC.Endpoint DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open Set Function Filter Manifold DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff Topology
 universe u
-namespace GC.LongTime.CuspP1
-open GC.LongTime
+namespace DifferentialGeometry.RicciFlow.LongTime
+open DifferentialGeometry.RicciFlow.LongTime
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g} {K : ℕ}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
   {cores : PersistentHyperbolicCores F K}
 
 theorem intImg_deepen_CPA3 {H : FiniteVolumeHyperbolicModel.{u}} (T : HyperbolicTruncation H)
@@ -50,8 +46,6 @@ theorem region_deep_subset_CPA3 (E : PersistentCuspExterior cores) {b : ℝ} (hb
 
 section Retr
 
-/-- The retraction of the stage carrier: on the `i`-th model patch it is the model retraction
-`rho_CPA3`, elsewhere the identity. -/
 def retr_CPA3 (E : PersistentCuspExterior cores) (b : ℝ) (t : ℝ) (hc : cores.start ≤ t)
     (p : (postStage F.observation t).Carrier) : (postStage F.observation t).Carrier :=
   open Classical in
@@ -106,7 +100,6 @@ theorem rho_mem_domain_CPA3 (E : PersistentCuspExterior cores) {b : ℝ} (hb : 2
   · rw [h]; exact hx
   · exact deepSet_subset_domain_CPA3 E hb ht i h
 
-/-- The set of stage points moved by the retraction lies in this compact set. -/
 def collarSet_CPA3 (E : PersistentCuspExterior cores) (b : ℝ) (t : ℝ) (hc : cores.start ≤ t) :
     Set (postStage F.observation t).Carrier :=
   ⋃ i, cores.map i t hc '' (⋃ q, cuspCollar_CPA2 (E.truncation i) q b)
@@ -270,14 +263,12 @@ theorem retr_eq_of_mem_region_deep_CPA3 (E : PersistentCuspExterior cores) {b : 
     obtain ⟨q, c, rfl⟩ := mem_iUnion.mp hxE
     rw [rho_eq_self_of_deepHeight_nonneg_CPA3 (E.truncation i) hb q c h0]
 
-/-- **The retraction of the exterior region onto the deeper exterior region.** -/
 def retrMap_CPA3 (E : PersistentCuspExterior cores) {b : ℝ} (hb : 2 ≤ b) {t : ℝ}
     (ht : (deepExteriorOf_CPA2 E hb).start ≤ t) :
     C(↥(E.region t), ↥((deepExteriorOf_CPA2 E hb).region t)) :=
   ⟨fun p => ⟨retr_CPA3 E b t (hc_of_deep_CPA3 E hb ht) p.1, retr_mem_region_deep_CPA3 E hb ht p.2⟩,
     (continuousOn_iff_continuous_domRestrict.mp (continuousOn_retr_CPA3 E hb ht)).subtype_mk _⟩
 
-/-- The inclusion of the deeper exterior region into the exterior region. -/
 def inclMap_CPA3 (E : PersistentCuspExterior cores) {b : ℝ} (hb : 2 ≤ b) {t : ℝ}
     (ht : (deepExteriorOf_CPA2 E hb).start ≤ t) :
     C(↥((deepExteriorOf_CPA2 E hb).region t), ↥(E.region t)) :=
@@ -292,4 +283,4 @@ theorem retrMap_comp_inclMap_CPA3 (E : PersistentCuspExterior cores) {b : ℝ} (
 
 end Retr
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

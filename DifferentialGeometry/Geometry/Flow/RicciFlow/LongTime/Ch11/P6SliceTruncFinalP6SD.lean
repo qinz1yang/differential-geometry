@@ -1,22 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SliceTruncUVCP6SD
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SliceFinalCenterP6SD
 
-/-!
-# SLICEDICH 链截断孪生 G6c：核心 F4 / F5 与 F7（O-CH11-SLICEDICH G6c，后缀 `_P6SD`）
-
-F7 `hbcadC_final_of_hclosC_sepRhoF_P6SD` 的截断孪生。`hslabK` / `hderF` 为截断形
-（`min (time e.succ) (tK n)` / `min horizon (tK n)`），连接行 `hTnK : ∀ n, (Tn n : ℝ) ≤ tK n`
-放在 `has` 之后。**使用点核查**（G0）：F7 链对两类 Dt 前提只有三处消费——
-(a) 逐点 (A)：slab `i` 上 `v′ < v ≤ σ`；(b) 核心 F4 的 `hmain` / `hmainF` 槽：slab `i < j′`（终点
-`≤ time j′.castSucc < v`）、slab `j′` 与 final slab 上 `t′ < v`；(c) (B) 反证：`v < t ≤ vJ ≤ σ`
-（G6a 的 `_lt_` 件只在 `v < t` 取导数界）。全部 `≤ σ ≤ Tn ≤ tK`，故截断形足够。
-* `hsliceR_lateHI_core_final_local_T_P6SD`（G4b F4）；
-* `hbcadC_lateHI_of_slice_data_final_cond_local_T_P6SD`（G4b F5）；
-* `hbcadC_final_of_hclosC_sepRhoF_T_P6SD`（G5 F7″）；
-* consumer：`tK := Tn` 时 T 形的前提由全形 `hslabK` / `hderF` 单调给出（`min_le_left`）。
-生成器 `build-logs/scratch/O-CH11-SLICEDICH/gen/gen6c.py`。无新 binder / Prop。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -25,18 +9,15 @@ open Set Function Filter
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
-/-- **F4 late 切片二分核心形 final 孪生的局部版，截断形（`_P6SD`，PROVED）**：`hsliceR_lateHI_core_final_P6HF`
-（P6SliceLateCgFinalP6HF:34）逐字，改动同 G2 L3：`hqR` → `hRn1`；单切片换 G4a F3；event / final 两个 U 侧块
-各多 D2 / D1 两合取（D1 = full-history trace 形，证明里经 `backwardPointTraceOfPrefix` 转 F3 的 prefix 形）。 -/
 theorem ObservedHistory.hsliceR_lateHI_core_final_local_T_P6SD
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi)
@@ -366,7 +347,7 @@ theorem ObservedHistory.hsliceR_lateHI_core_final_local_T_P6SD
   have hvK : (v : ℝ) ≤ tK n :=
     (show (v : ℝ) ≤ σ n from hvt).trans ((show (σ n : ℝ) ≤ Tn n from hsT n).trans (hTnK n))
   by_cases hlastF : (K n).toHistory.activeStage v = Fin.last (K n).eventCount
-  · -- final slab 内部切片：final 单切片二分
+  ·
     have ht1 : (K n).time (Fin.last (K n).eventCount) < v := by
       have h := hage
       rw [hlastF] at h
@@ -499,9 +480,6 @@ theorem ObservedHistory.hsliceR_lateHI_core_final_local_T_P6SD
   rw [← add_div]
   exact div_le_div_of_nonneg_right (by linarith only [e9]) hsq.le
 
-/-- **F5 final 支条件形 `hbcadC`，截断形 ⇐ late 切片数据 + 条件形 U 侧（局部孪生，`_P6SD`，PROVED）**：DEPTH3 §2
-`hbcadC_lateHI_of_slice_data_final_cond_P6DP3` 逐字，`hqR` → `hRn1`，`hUVC` / `hUVCF` 多 D2 / D1，
-核心换 F4。 -/
 theorem ObservedHistory.hbcadC_lateHI_of_slice_data_final_cond_local_T_P6SD
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {Cg : ℝ} (hCg : 1 ≤ Cg)
@@ -778,9 +756,6 @@ theorem ObservedHistory.hbcadC_lateHI_of_slice_data_final_cond_local_T_P6SD
   rw [sub_eq_add_neg, ← neg_div]
   linarith
 
-/-- **F7″ final 支 `hbcadC` producer，无 stay binder（`_P6SD`，PROVISIONAL[`hclosC`, `hclosCF`,
-`hdistQC`, `hslabK` / `hderF` / `hscaleK`@同一阈值 `Q n`, CXJD 结构输入族]）**：G4b F7 去掉
-`hstaySlCF`，final slab 中心的 U 侧经 F6″（三分）。**无 `hqR`、无 `hstaySlC` / `hstaySlCF`**。 -/
 theorem ObservedHistory.hbcadC_final_of_hclosC_sepRhoF_T_P6SD
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime' : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {Cg : ℝ} (hCg : 1 ≤ Cg)
@@ -979,7 +954,7 @@ theorem ObservedHistory.hbcadC_final_of_hclosC_sepRhoF_T_P6SD
                   ((Kh n).activeStage_mono (hsT n))) (y n) +
               ENNReal.ofReal (L n / Real.sqrt (R n)))
     {rX : ℝ} (hrX : 0 < rX)
-    (hsmall : ∀ n, GC.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) rX)
+    (hsmall : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) rX)
     (hclock : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - rX ^ 2)
     (aP : ℕ → ℝ) (haP : ∀ n, 0 ≤ aP n)
     (hpin : ∀ n (s : Icc (0 : ℝ) (Kh n).horizon) (x : ((Kh n).stageAt s).Carrier),
@@ -1030,8 +1005,6 @@ theorem ObservedHistory.hbcadC_final_of_hclosC_sepRhoF_T_P6SD
     recordsF hHI hcanK hδF hacc hrad hord hscaleK hbirthA hpinchK0 hslabK hpinchF hderF σ y R hRpos
     hRn1 hT₀ Tn aSeed haT hsT has hTnK pT seedTrace L hL hwin ρV hρV hdistQC hUVC hUVCF
 
-/-- **consumer（`_P6SD`）**：`tK := Tn` 时 F7 全形由截断孪生复原——全形 `hslabK` / `hderF` 经 `min_le_left`
-给出截断形，`hTnK := le_rfl`。即 T 形严格推广 F7（前提更弱）。 -/
 theorem ObservedHistory.hbcadC_final_of_hclosC_sepRhoF_of_trunc_P6SD
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime' : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {Cg : ℝ} (hCg : 1 ≤ Cg)
@@ -1227,7 +1200,7 @@ theorem ObservedHistory.hbcadC_final_of_hclosC_sepRhoF_of_trunc_P6SD
                   ((Kh n).activeStage_mono (hsT n))) (y n) +
               ENNReal.ofReal (L n / Real.sqrt (R n)))
     {rX : ℝ} (hrX : 0 < rX)
-    (hsmall : ∀ n, GC.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) rX)
+    (hsmall : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) rX)
     (hclock : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - rX ^ 2)
     (aP : ℕ → ℝ) (haP : ∀ n, 0 ≤ aP n)
     (hpin : ∀ n (s : Icc (0 : ℝ) (Kh n).horizon) (x : ((Kh n).stageAt s).Carrier),
@@ -1271,4 +1244,4 @@ theorem ObservedHistory.hbcadC_final_of_hclosC_sepRhoF_of_trunc_P6SD
     hC2 r hgood hroom hdistσ hκR hclosC hκRF hclosCF hrX hsmall hclock aP haP hpin hRa T₀X hT₀X
     hOldX hdfin
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

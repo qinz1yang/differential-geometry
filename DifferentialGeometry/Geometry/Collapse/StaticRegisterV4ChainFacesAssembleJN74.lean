@@ -2,30 +2,16 @@ import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainFacesLabelJN7
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainSharedRemovedJN74
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageFaceDisjointJN74
 
-/-!
-# Draft 74, the face facts `JunctionFaceFacts74` at `D_R` (exit `slimExitAt3_OCL`)
-
-Lane S-JUNCTIONS (by S-JUNCTIONS5), G30 (suffix `_JN74`). The input `faces` of the gate at `D_R`,
-PRODUCED:
-
-* `edgeSet_frontier_subset_disks_JN74`: `M^edge ∩ ∂M₂` lies in the union of the horizontal disks
-  (`edge_edgeSet_frontier_EFE` through `horizontalDisks_at_JN74`);
-* `faces3_JN74`: g1, g2 (`label_at_JN74`), g3 (`edge_faces_of_JN74` from g4, the disks and the
-  disjointness `residualSet_disjoint_JN74` with `hKR` from `zeroFace_slim_relInt_at_JN74` and
-  `hNew` from `newEnd_subset_M₂_at_JN74`), g4 (`frontier_M₂_at_JN74`), g5
-  (`region_boundary_at_JN74`), g6 (`slim_M₂_at_JN74`), g7 (`shared_removed_at_JN74`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry GC.Endpoint GC.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Analysis
 open DifferentialGeometry.Topology
-open GC.GraphManifold GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -47,7 +33,6 @@ variable (S : ClosedChainEZRowsSource_RGC K R M δ εr Λz) (B : ClosedBases74 S
   (hT : ClosedStrategyBelowV4 T (closedStrategyCompleteV4C (earlyDataSharedV4 K)))
   (hεr : εr < 1 / 2) (A : SmoothStageBases74 S) (zero : ZSP02SmoothExit74 S)
 
-/-- **`M^edge ∩ ∂M₂ ⊆` the horizontal disks of the rows** (any edge facts). -/
 theorem edgeSet_frontier_subset_disks_JN74 (Htail : ClosedFdcFacts74 (S.goodCut_OCL B hT hεr))
     (F : EdgeCutFacts74 (S.closedStagesAt_OCL B hT hεr A zero).A
       (S.closedStagesAt_OCL B hT hεr A zero).cut)
@@ -71,8 +56,6 @@ theorem edgeSet_frontier_subset_disks_JN74 (Htail : ClosedFdcFacts74 (S.goodCut_
 variable (hK : 5 ≤ K) (edge : EDP04WholeDiskExitU74 (S.stagesAtZ_OCL B hT hεr A))
   (final : FDC03ActualRemainderU74 (S.stagesAtZ_OCL B hT hεr A))
 
-/-- **The face facts of the rows at `D_R` with the exit `slimExitAt3_OCL`, produced** (the input
-`faces` of the gate, for any edge and remainder exits): fields g1–g7. -/
 def faces3_JN74 (Htail : ClosedFdcFacts74 (S.goodCut_OCL B hT hεr))
     (hNb : T.Nb = maxNb_V4C) (hcw : T.cw = maxCw_V4C) :
     EDP05HorizontalExitU74 (S.stagesAtZ_OCL B hT hεr A)

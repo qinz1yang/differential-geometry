@@ -10,10 +10,10 @@ noncomputable section
 open Filter Set
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Integral.Measure
 
 universe u
@@ -70,7 +70,6 @@ private theorem exists_highCurvatureFlowSequence_metric_compact_limit
       (fun _ _ => ⟨rho, hrho, hinj.mono fun _ hi y _ => hi y⟩)
   exact ⟨P, hcanonical, hgeometry⟩
 
-
 theorem exists_highCurvatureFlowSequence_noncollapsed_metric_limit
     {T : ℝ} (hT : 0 < T)
     (S : SolutionOn (I := I3) (M := M) (RealTimeInterval.closedOpen 0 T hT))
@@ -96,8 +95,6 @@ theorem exists_highCurvatureFlowSequence_noncollapsed_metric_limit
             0 ≤ metricRm04StandardAt P.limit.metric y v w w v) ∧
           MetricNoncollapsed P.limit kappa univ := by
   have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
-  -- Optimization: bind the numeral-smoothness instances once instead of letting
-  -- typeclass search re-derive `IsManifold I3 1 _` at every `S.scalar`/`metricScalarAt` use.
   haveI : IsManifold I3 1 M :=
     IsManifold.of_le (I := I3) (M := M) (n := ∞) (by decide : (1 : WithTop ℕ∞) ≤ ∞)
   obtain ⟨kappa, hkappa, hbelow⟩ :=
@@ -164,4 +161,4 @@ theorem exists_highCurvatureFlowSequence_noncollapsed_metric_limit
   simpa only [hdim, ENNReal.ofReal_mul hkappa.le, ENNReal.ofReal_pow hr.le] using
     hn y r hr hcurv
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

@@ -1,18 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.BoundarySequenceAssignmentBSTD1
 import DifferentialGeometry.Geometry.Collapse.Inhabitants.DoubleCuspStandingSequenceInstApplications
 
-/-!
-# The boundary sequence assignment on the double-cusp standing sequence (lane BSTG-D1, consumer)
-
-Task 61, D61-11 / draft §7.5: the double-cusp instance is a non-emptiness regression of the
-sequence entry. With the derivative-control function `A` of the double-cusp standing sequence
-(`exists_doubleCusp_standing_sequence_ratio_INST`, lane BDRY-INST; members `T² × [0, 240]`, two
-boundary components), the early choices over the exported boundary thresholds are inhabited (a
-staged prefix at the trivial requests), and for EVERY early choice the double-cusp sequence at
-`δ₀ = δStar` carries the per-sequence assignment: a zero scale `V`, a register over `(early, V)`
-and a tail of members with nonempty output. No counterfactual hypothesis.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -21,11 +9,6 @@ open Set Function Filter
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-/-- **Consumer: the boundary sequence assignment is nonempty on the double cusps** (D61-11,
-draft §7.5): one derivative-control function `A`; the early choices over the exported boundary
-thresholds are inhabited; and for every early choice the double-cusp standing sequence at
-`δ₀ = δStar` (two boundary components per member) has a zero scale `V`, a boundary register over
-`(early, V)` and `n₀` with nonempty member output for every `n ≥ n₀`. -/
 theorem boundarySequenceAssignment_doubleCusp_BSTD1 (K : ℕ) (hK : 10 ≤ K) :
     ∃ A : ℝ → ℝ, ∃ hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w,
       Nonempty (BoundaryEarlyChoices_BSTD1 K hK A hA) ∧

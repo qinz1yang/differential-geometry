@@ -5,11 +5,11 @@ import DifferentialGeometry.Geometry.Metric.Distance.Finiteness
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open Filter Set
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 universe u
@@ -262,4 +262,4 @@ theorem exists_compatible_local_backward_flows_on_exhaustion_of_terminal_metric_
   exact ⟨U, fun _ => rfl, hexhausts, hcompact,
     hlocal eps heps hle sigma hsigma Phi hPhi X P hcanonical U hbase hbounded⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

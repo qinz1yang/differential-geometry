@@ -1,15 +1,14 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.RadialTorusCores
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.RadialTorusCores
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold.Assembly.FC39P0.X135Radial
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X135Radial
 
 local instance sphereSecondCountable_SlimX135 : SecondCountableTopology SphereCarrier.{0} :=
   secondCountableTopology_sphereCarrier
@@ -42,10 +41,6 @@ instance slimCompact : CompactSpace slimSet :=
       continuous_const).isCompact
 
 instance slimSecondCountable : SecondCountableTopology slimSet := inferInstance
-
-/- Private arithmetic helpers for the proofs below.  Each one collects the
-elementary real-arithmetic fact that the surrounding estimations need, so that
-the individual proofs only have to apply it. -/
 
 private theorem slimSet_height_bounds (p : slimSet) :
     -(1 / 2 : ℝ) ≤ cliffordHeight p.val ∧ cliffordHeight p.val ≤ -(1 / 4 : ℝ) :=
@@ -199,11 +194,11 @@ def slimProduct :
 instance slimConnected : ConnectedSpace slimSet :=
   slimProduct.toHomeomorph.connectedSpace_iff.mp inferInstance
 
-def slimPiece : Assembly.PieceEmbedding carrier where
+def slimPiece : GraphManifold.PieceEmbedding carrier where
   Piece := slimSet
   map := slimToCarrier
   smooth := slimToCarrier_smooth
   mfderiv_bijective := slimToCarrier_mfderiv
   injective := slimToCarrier_injective
 
-end GC.GraphManifold.Assembly.FC39P0.X135Radial
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X135Radial

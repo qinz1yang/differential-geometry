@@ -5,26 +5,6 @@ Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Geometry.Measure.Area.PiecewiseReparametrization
 
-/-!
-# S-MY-AREA G1：没有全局左逆的面积换元（`area_precomp_of_local_bilipschitz_exhaustion_AREA`）
-
-外审 R-MY3 Q4(a) / D-R-MY3-11：R9 的 `α : |T| ≅ D̄` 只有单向 Lipschitz，在顶点处退化（逆不 Lipschitz），
-所以不能整块调用要求**全局** Lipschitz 左逆的 `riemannianArea_precomp`。本文件给的 adapter：
-
-* `riemannianArea_precomp_subset_AREA`：`riemannianArea_precomp_on` 的 measurable 子集版——`φ` 只在
-  开集 `W` 上 bi-Lipschitz，`s ⊆ W` 可测即可（树内版要求 `s` 本身是开集）。
-* `integrableOn_density_comp_lipschitzOn_AREA`：`u` Lipschitz、`φ` 在开集 `U` 上 Lipschitz，
-  `U` 有限测度 ⇒ `u ∘ φ` 的面积密度在 `U` 上可积（面积换元两边都是有限值，避开 junk 积分）。
-* `area_precomp_of_local_bilipschitz_exhaustion_AREA`（**G1**）：`u` 全局 Riemannian-Lipschitz，
-  `U` 有界开集，`α` 在 `U` 上 Lipschitz、`U` 上单射、**局部** bi-Lipschitz（每点有邻域使
-  `edist y z ≤ L * edist (α y) (α z)`）⇒ `A(u ∘ α, U) = A(u, α '' U)`。证明：Lindelöf 取可数个
-  bi-Lipschitz 开块覆盖 `U`，`disjointed` 切成互不相交的可测块，每块用 `riemannianArea_precomp_subset_AREA`，
-  再用非负密度的可数可加性求和——这是「紧 exhaustion + 单调收敛」的等价形式（不需要紧性 / `CompactExhaustion`）。
-  **没有**用 `α` 的全局左逆，也**没有**要求 `α` 在顶点附近 bi-Lipschitz（顶点不在 `U` 里）。
-* `area_precomp_of_local_bilipschitz_null_AREA`：`K ⊇ U`、`K ∖ U` 零测（顶点 / 边等例外集）、`α` 在 `K` 上
-  Lipschitz ⇒ `A(u ∘ α, K) = A(u, α '' K)`（例外集的像由 Lipschitz 映零测集到零测集，不影响右边）。
--/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -37,8 +17,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
   [T3Space M]
 
-/-- `riemannianArea_precomp_on` 的 measurable 子集版：`φ` 在开集 `W` 上 Lipschitz 且有下界
-`edist x y ≤ L * edist (φ x) (φ y)`，`s ⊆ W` 可测 ⇒ `A(u ∘ φ, s) = A(u, φ '' s)`。 -/
 theorem riemannianArea_precomp_subset_AREA (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {u : ℂ → M} {φ : ℂ → ℂ} {W s : Set ℂ} {C K L : ℝ≥0}
     (hu : ∀ x y, riemannianEDistOf g (u x) (u y) ≤ (C : ℝ≥0∞) * edist x y)
@@ -71,8 +49,6 @@ theorem riemannianArea_precomp_subset_AREA (g : SmoothRiemannianMetric 𝓘(ℝ,
     _ = riemannianArea g u (Φ '' s) := riemannianArea_precomp g hu hΦ hΨ hs hi'
     _ = riemannianArea g u (φ '' s) := by rw [(heΦ.mono hsW).image_eq]
 
-/-- `u` 全局 Riemannian-Lipschitz，`φ` 在开集 `U` 上 Lipschitz，`U` 有限测度 ⇒ `u ∘ φ` 的面积密度在
-`U` 上可积（用 `φ` 的 Lipschitz 延拓把密度换成全局 Lipschitz 映射 `u ∘ Φ` 的密度）。 -/
 theorem integrableOn_density_comp_lipschitzOn_AREA (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {u : ℂ → M} {φ : ℂ → ℂ} {U : Set ℂ} {C K : ℝ≥0}
     (hu : ∀ x y, riemannianEDistOf g (u x) (u y) ≤ (C : ℝ≥0∞) * edist x y)
@@ -96,17 +72,12 @@ theorem integrableOn_density_comp_lipschitzOn_AREA (g : SmoothRiemannianMetric �
   filter_upwards [hU.mem_nhds hz] with w hw
   exact congrArg u (heΦ hw)
 
-/-- 有界集的 Lipschitz 像仍有有限测度（延拓成全局 Lipschitz 后像有界）。 -/
 theorem volume_image_ne_top_of_lipschitzOn_AREA {α : ℂ → ℂ} {U : Set ℂ} {K : ℝ≥0}
     (hα : LipschitzOnWith K α U) (hUb : Bornology.IsBounded U) : volume (α '' U) ≠ ⊤ := by
   obtain ⟨Φ, hΦ, heΦ⟩ := hα.extend_finite_dimension
   rw [heΦ.image_eq]
   exact (hΦ.isBounded_image hUb).measure_lt_top.ne
 
-/-- **G1**（`area_precomp_of_local_bilipschitz_exhaustion_AREA`）：没有全局左逆的面积换元。
-`u` 全局 Riemannian-Lipschitz；`U` 有界开集（避开顶点的 2-面内部）；`α` 在 `U` 上 Lipschitz 且单射，
-并且**局部** bi-Lipschitz（每点 `x ∈ U` 有邻域 `W` 与常数 `L` 使 `edist y z ≤ L * edist (α y) (α z)`
-对 `y z ∈ W` 成立）⇒ `A(u ∘ α, U) = A(u, α '' U)`。 -/
 theorem area_precomp_of_local_bilipschitz_exhaustion_AREA
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {u : ℂ → M} {C K : ℝ≥0}
@@ -126,7 +97,6 @@ theorem area_precomp_of_local_bilipschitz_exhaustion_AREA
     exact integrableOn_riemannianAreaDensity_of_lipschitz g hu _
   rcases U.eq_empty_or_nonempty with rfl | hne
   · simp [riemannianArea]
-  -- 局部 bi-Lipschitz 开块 `O x ⊆ U`
   choose! Wf hWf Lf hLf using hloc
   let O : ℂ → Set ℂ := fun x => interior (Wf x ∩ U)
   have hOnhds : ∀ x ∈ U, O x ∈ 𝓝[U] x := fun x hx =>
@@ -180,8 +150,6 @@ theorem area_precomp_of_local_bilipschitz_exhaustion_AREA
       exact (integral_iUnion himm himd (by rw [himU]; exact hiR)).symm
     _ = riemannianArea g u (α '' U) := by rw [himU]
 
-/-- **G1 的例外集版本**：`K ⊇ U`，`K ∖ U` 零测（顶点 / 边等），`α` 在 `K` 上 Lipschitz ⇒
-`A(u ∘ α, K) = A(u, α '' K)`。例外集在 `α` 下的像是零测的（Lipschitz 映零测到零测），不影响右边。 -/
 theorem area_precomp_of_local_bilipschitz_null_AREA
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {u : ℂ → M} {C K : ℝ≥0}

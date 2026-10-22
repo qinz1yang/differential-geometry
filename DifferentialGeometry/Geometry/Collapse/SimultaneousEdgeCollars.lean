@@ -1,31 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.SimultaneousLocalCoverSkeleton
 import DifferentialGeometry.Geometry.Collapse.StrongEdgeFullCollarCover
 
-/-!
-# The edge bracket of LPA04/LPA06 on the shared tail: one smoothing, disk domains, full collars
-
-Blueprint `master207A.tex`, LPA04 (A:30447: "every strong edge point has LFR28's disk packet and
-LFR38's full collar"; A:30535–30542: "For any later finite strong-edge family, LFR33/LFR38 use ONE
-smoothing … The same smoothing gives all its disk bundles, cutoffs and full lower collars") and
-LPA06 (A:30610–30612: "LFR33/LFR38 supply its one shared smoothing after that finite family is
-fixed, as in LPA04").
-
-* `exists_edge_collars_of_aligned_family`: F7-EDGE's `exists_strong_edge_full_collar_cover`
-  (LFR44's last clause) for a compact manifold with an aligned metric (the standing convention,
-  no Riemannian-bundle instance assumed), a finite SET of strong edges (possibly empty) and the
-  two curvature hypotheses at the centres.
-* `eventually_simultaneous_local_cover_with_edge_collars`: `eventually_simultaneous_local_cover`
-  with, on the SAME tail and scale and for the SAME strong-edge family `Je`, ONE smoothing `F` of
-  the distance to the closed weak edge set, and at every centre the actual splitting, the
-  normalized strip chart, the edge disk domain containing `B(p, 3Δ)` with cutoff one, and the full
-  LFR38 collar of `(f, F/ρ)` for every LFR19-type `f`. The curvature at the centres is LPA01's
-  all-radius clause at the fixed radii `(10⁴Δ + κ₀⁻¹)ρ` and `b⁻¹ρ`; the collar constants
-  (`βc, γc → σ₀, Δ₀ → Δ → τ₀, κ₀, bc₀ → ε, τ → b′, s′ → s → b < bc₀`) precede LFR44's `b₀`, `β`,
-  `σ`, `Λ`, `w` and the tail.
-
-The proper smooth disk BUNDLES of LFR28 are not supplied (LFR28 is blocked).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -36,7 +11,7 @@ open DifferentialGeometry.Topology.Ehresmann
 open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
-open GC.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
+open DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Topology
@@ -56,10 +31,6 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-/-- **LFR44's collars on an aligned closed manifold.** F7-EDGE's
-`exists_strong_edge_full_collar_cover` in the standing convention: a compact manifold with an
-aligned metric, a finite set `Je` of strong edges (possibly empty), the curvature hypotheses at the
-centres with the theorem's `κ₀` and the strong tolerance `b`. -/
 theorem exists_edge_collars_of_aligned_family {βc γc : ℝ} (hβc : 0 < βc)
     (hβγ : βc < γc / 1000) (hγc : 0 < γc) (hγc1 : γc < 1 / 100) :
     ∃ σ₀ : ℝ, 0 < σ₀ ∧ ∃ Δ₀ : ℝ, 0 < Δ₀ ∧ ∀ Δ : ℝ, Δ₀ ≤ Δ → 1 ≤ Δ →
@@ -175,8 +146,6 @@ theorem exists_edge_collars_of_aligned_family {βc γc : ℝ} (hβc : 0 < βc)
     (fun p hp => hsecb p (hfin.mem_toFinset.mp hp)) hρ hρs
   exact ⟨F, hF0, hFL, fun p hp => hF p (hfin.mem_toFinset.mpr hp)⟩
 
-
-/-- **The edge bracket on LPA04's tail.** See the module docstring. -/
 theorem eventually_simultaneous_local_cover_with_edge_collars (hdim : Module.finrank ℝ E = 3) :
     ∃ a₂ : ℝ, 0 < a₂ ∧ ∀ γ : ℝ, 0 < γ → γ < 1 / 10 → ∃ β₀ : ℝ, 0 < β₀ ∧ β₀ ≤ a₂ ∧
       ∀ βc γc : ℝ, 0 < βc → βc < γc / 1000 → 0 < γc → γc < 1 / 100 →
@@ -512,6 +481,5 @@ theorem eventually_simultaneous_local_cover_with_edge_collars (hdim : Module.fin
       hbudget hΛ44 hend hb'd hs'd hb'e hs'e hsb' hss' hbs (X i) (g i) (hmetric i) ρ hρpos Je hJefin
       hJeE hsecκ hsecb hρ.2.1 hρ.1,
     hJsJe.2.2.2.2.2.2.2.2.2.2.2.1, hJsJe.2.2.2.2.2.2.2.2.2.2.2.2⟩
-
 
 end DifferentialGeometry.Geometry.Collapse

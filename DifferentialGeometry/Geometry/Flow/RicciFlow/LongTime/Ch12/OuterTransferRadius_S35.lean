@@ -7,7 +7,7 @@ open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Collapse
 open Filter Set
 open scoped Manifold ContDiff ENNReal Topology
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -16,8 +16,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [T2Space M] [SigmaCompactSpace M]
 
 omit [CompleteSpace E] [T2Space M] [SigmaCompactSpace M] in
-/-- **(G2-radius)** The curvature radius sandwich from a lower sectional bound on a ball and a
-single plane violating `-1/8` at the centre: `r₀ ≤ r ≤ √8`. -/
 theorem curvatureRadius_bounds_S35 (g : SmoothRiemannianMetric I M) (x : M) {r₀ : ℝ}
     (hr₀ : 0 < r₀)
     (hlow : ∀ q ∈ riemannianBallOf g x r₀, SectionalBoundedBelowAt g q (-(r₀ ^ 2)⁻¹))
@@ -51,4 +49,4 @@ theorem curvatureRadius_bounds_S35 (g : SmoothRiemannianMetric I M) (x : M) {r�
     have h4 := Real.sq_sqrt (show (0 : ℝ) ≤ 8 by norm_num)
     nlinarith [Real.sqrt_nonneg 8]
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

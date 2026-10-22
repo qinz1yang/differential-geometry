@@ -2,14 +2,6 @@ import DifferentialGeometry.Analysis.Calculus.Inverse.SmoothLocalInverse
 import Mathlib.Geometry.Manifold.MFDeriv.Atlas
 import Mathlib.Geometry.Manifold.ContMDiffMap
 
-
-
-
-
-
-
-
-
 noncomputable section
 
 open Set Filter Function Manifold
@@ -80,8 +72,6 @@ theorem exists_manifold_local_leftInverse {e : M → F}
       exact hq.2
     change c.symm (r₀ (e q)) = q
     rw [← hqf, hleft (c q) hmem, c.left_inv hqs]
-
-
 
 theorem exists_local_retraction_of_embedding {e : M → F}
     (he : ContMDiff I 𝓘(ℝ, F) ∞ e) (hemb : _root_.Topology.IsEmbedding e)

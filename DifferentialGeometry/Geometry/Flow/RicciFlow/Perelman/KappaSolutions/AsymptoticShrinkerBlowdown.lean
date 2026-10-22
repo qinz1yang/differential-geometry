@@ -7,7 +7,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Filter Set
 open DifferentialGeometry.Geometry
@@ -41,7 +41,6 @@ def backwardSliceApproximateMetricCompactness (hF : IsAncientKappaSolution kappa
       ((backwardSliceSequence_complete F hF tau htau q).complete k)
       (backwardSliceSequence_connected F hF tau htau q k))
 
-
 def backwardSliceLimitGradientShrinker
     (tau : ℕ → ℝ) (htau : ∀ i, 0 < tau i) (q : ℕ → F.M) (p : F.M) : Prop :=
   AntitoneOn (intrinsicReducedVolume F.S 0 p) (Ioi 0) →
@@ -59,7 +58,6 @@ def backwardSliceLimitGradientShrinker
        ConnectedSpace L.M →
        (∃ x : L.M, metricScalarAt (I := I) L.metric x ≠ 0) ∧
        ∃ f : C^∞⟮I, L.M; ℝ⟯, gradientRicciSoliton (I := I) L.metric f 1)
-
 
 theorem exists_backward_slice_pointed_limit
     (hF : IsAncientKappaSolution kappa F)
@@ -93,7 +91,6 @@ theorem exists_backward_slice_pointed_limit
     exact CC.canonical.reference_eq_limit k
   · exact CC.canonical.compactness.limit_complete
   · exact CC.connected
-
 
 theorem exists_backward_slice_asymptotic_shrinker_of_blowdownInput
     (hF : IsAncientKappaSolution kappa F)
@@ -198,6 +195,6 @@ theorem not_forall_complete_pointed_gradientShrinker_nonflat :
 
 end ModelWitness
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

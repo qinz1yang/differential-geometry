@@ -5,7 +5,7 @@ import DifferentialGeometry.Geometry.Connection.MetricTrace.CovariantDerivative
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Integral.Connection
@@ -137,4 +137,4 @@ theorem covDiv0SField_sub (g : SmoothRiemannianMetric I M)
 
 end Operators
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

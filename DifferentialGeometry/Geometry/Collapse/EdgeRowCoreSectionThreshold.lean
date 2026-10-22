@@ -1,23 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.EdgeRowThreshold
 import DifferentialGeometry.Geometry.Collapse.EdgeRowCoreSection
 
-/-!
-# The core-line section of the edge coordinate, threshold form (EGP05 / CGP03)
-
-`edgeSourceSlab_core_section_threshold` (statement frozen by lane C14-KA,
-build-logs/scratch/C14-KA/EdgeSectionTargets.lean; blueprint 207B EGP05 B:5042–5085, CGP03 edge case
-B:4029–4053): binders and parameter order of `edgeSourceSlab_disk_bundle_threshold`; the conclusion
-is the continuous section `sec : (-8.5Δ, 8.5Δ) → M` of the LFR19 coordinate `f` with
-`F/ρ < Δ/100` and `d(sec a, p) < 10Δ`.
-
-Proof: the compactness-contradiction frame of `edgeSourceSlab_disk_bundle_threshold`
-(`exists_threshold_of_sequence`, the L-CONS merge `exists_lcons_merge_noncompact_oriented`) with
-the sequence form `eventually_edgeSourceSlab_core_section`. The counterexamples are taken below
-`min(1/(1000Δ), b₁)`, `b₁` the threshold of `edgeSourceSlab_disk_bundle_threshold` for the same
-data, so the threshold produced here also works for the slab bundle (the two consumers take one
-`b₀`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -36,7 +19,7 @@ open DifferentialGeometry.Geometry.Riemannian.Geodesic
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Integral.Measure
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
@@ -57,8 +40,6 @@ private theorem exists_counterexample_family {ι : Sort*} {α : ι → Sort*}
   exact ⟨fun i => Classical.choose (not_forall.mp (h i)),
     fun i => Classical.choose_spec (not_forall.mp (h i))⟩
 
-/-- **Augmented LFR28 (core-line section), threshold form** — consumed by EGP05 (`(−8.5Δ, 8.5Δ)`)
-and CGP03 (`[−23Δ/4, 23Δ/4]`, by restriction). -/
 theorem edgeSourceSlab_core_section_threshold {Δ σ ε μ τ : ℝ} {Λ : ℝ≥0} (hΔ : 1 ≤ Δ)
     (hσ : 0 < σ) (hσ1 : σ ≤ 1 / 10 ^ 10) (hε : 0 ≤ ε) (hε1 : ε ≤ 1 / 10 ^ 8) (hμ : 0 < μ)
     (hμ1 : μ ≤ 1 / 10 ^ 8) (hτ : 0 < τ) (hτ1 : τ ≤ 1 / 10 ^ 30)

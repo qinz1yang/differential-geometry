@@ -1,10 +1,5 @@
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryOriginalPhaseSeed
 
-/-!
-Actual original joint geodesic families agree uniformly with their constructed native seeds.
-A common velocity neighborhood and time interval are derived from genuine open phase domains.
--/
-
 set_option autoImplicit false
 
 noncomputable section

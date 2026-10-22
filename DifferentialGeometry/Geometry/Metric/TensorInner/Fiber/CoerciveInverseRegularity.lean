@@ -3,13 +3,6 @@ import DifferentialGeometry.Analysis.FiniteDimensional.Coercivity
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 
-/-!
-# Finite-order regularity of the actual coercive bilinear inverse
-
-The inverse operator uses the original bilinear form and agrees with its coercive Riesz
-inverse. Regularity follows locally from inversion at the actual invertible Gram operator.
--/
-
 set_option autoImplicit false
 
 noncomputable section

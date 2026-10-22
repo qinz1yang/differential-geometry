@@ -14,8 +14,8 @@ import DifferentialGeometry.Topology.Order.InfimumAddition
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import Mathlib.Algebra.BigOperators.WithTop
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Minimizer.CarrierC1RegularityJointMetric
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalActionCompactness
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalActionRegularity
+
 set_option autoImplicit false
 section
 
@@ -59,7 +59,7 @@ private theorem exists_finset_subsequence_limits
     · obtain ⟨y, hy, hconvj⟩ := hlim j hj
       exact ⟨y, hy, hconvj.comp hpsi.tendsto_atTop⟩
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.MetricCutCapEvent
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.MetricCutCapEvent
 
 universe u
 
@@ -82,7 +82,7 @@ private theorem exists_old_of_tendsto
   obtain ⟨z, hz⟩ := hmem
   exact ⟨z, congrArg Prod.fst hz, congrArg Prod.snd hz⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.MetricCutCapEvent
+end DifferentialGeometry.RicciFlow.Surgery.Topology.MetricCutCapEvent
 
 end
 
@@ -90,10 +90,10 @@ noncomputable section
 
 open Set Filter Manifold MeasureTheory
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman
 open scoped Manifold ContDiff Topology Interval BigOperators
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe uOldLimit
 variable (H : ObservedHistory.{uOldLimit})
@@ -199,9 +199,9 @@ private theorem exists_subsequence_old_stage_action_le_of_tendsto_action
     · simpa only [hlag] using hInt
     · simpa only [H.stageRegularizedAction_castSucc] using hbound
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe uFinal
 
@@ -290,9 +290,9 @@ private theorem exists_subsequence_stageAction_le_of_tendsto_at_observed_time
   · rwa [hlag] at hInt
   · rwa [hactionEq] at hle
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe uStageZero
 variable (H : ObservedHistory.{uStageZero})
@@ -349,9 +349,9 @@ private theorem exists_zero_final_stage_limit
     exact Manifold.absolutelyContinuousOnInterval_of_contMDiffOn contMDiffOn_const
   · rw [hs, he]
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe uStageLimit
 variable (H : ObservedHistory.{uStageLimit})
@@ -448,9 +448,9 @@ private theorem exists_subsequence_stage_action_le_of_tendsto_action
     · simpa only [hs] using hInt
     · simpa only [hs] using hbound
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe uHistoryLimit
 
@@ -602,7 +602,7 @@ theorem exists_subsequence_sum_stageRegularizedAction_le_of_tendsto_action_of_te
           ∑ j, values j := Finset.sum_le_sum (fun j _ => hgammaAction j)
       _ = ell := hvaluesSum
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 end
 
@@ -610,10 +610,10 @@ noncomputable section
 
 open Set MeasureTheory
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe uHistoryClosedC1
 
@@ -775,7 +775,7 @@ theorem contMDiffOn_stage_of_regularizedExtendedAction_eq_regularizedCost
         exact (sub_le_sub_left hsq T).trans_lt (hstartPhys.trans_lt (not_le.mp hreach))
       exact ⟨(hclock r hr).1, hbefore⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 end
 
@@ -783,10 +783,10 @@ noncomputable section
 
 open Set Filter MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman
 open scoped Manifold ContDiff Topology BigOperators
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 
@@ -840,6 +840,6 @@ theorem stageRegularizedAction_piecewise_Iic
   rw [← intervalIntegral.integral_add_adjacent_intervals hintLeft hintRight,
     intervalIntegral.integral_congr_uIoo hlagLeft, intervalIntegral.integral_congr_uIoo hlagRight]
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 end

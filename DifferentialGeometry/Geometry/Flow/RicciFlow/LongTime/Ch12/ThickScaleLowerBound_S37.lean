@@ -5,30 +5,21 @@ import DifferentialGeometry.Geometry.Curvature.Bounds.ScalarNorm
 
 set_option autoImplicit false
 
-/-!
-# CH12-S37 / G1: Q1-scale, a lower bound for the curvature radius of thick points
-
-`thick_scale_lower_bound_S37`: from the zero-order part of W1 and the Hamilton–Ivey pinching, a
-point of a late regular slice whose normalised ball of radius equal to its curvature radius `ρ`
-has volume `≥ w ρ³` satisfies `ρ ≥ a_w` (`a_w` independent of the slice, the point and the time).
--/
-
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Tensor0SBundle
-open GC.LongTime Set Filter
+open DifferentialGeometry.RicciFlow.LongTime Set Filter
 open scoped Manifold ContDiff ENNReal Topology
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 section Geometry
 
 variable (Q : OrientedThreeStage.{u}) (ĝ : Q.Metric)
 
-/-- The closed ball is in the closure of the open ball (compact slice, minimising geodesics). -/
 theorem closedBall_subset_closure_ball_S37 (p : Q.Carrier) {r : ℝ} (hr : 0 < r) :
     riemannianClosedBallOf ĝ p r ⊆ closure (riemannianBallOf ĝ p r) := by
   intro x hx
@@ -53,7 +44,6 @@ theorem closedBall_subset_closure_ball_S37 (p : Q.Carrier) {r : ℝ} (hr : 0 < r
   simpa only [zero_sub, abs_neg, abs_of_nonneg hs.1] using
     (ENNReal.ofReal_lt_ofReal_iff hr).mpr hs.2
 
-/-- Tube lemma: an open set containing the closed `ρ`-ball contains a larger open ball. -/
 theorem exists_gt_ball_subset_of_closedBall_subset_S37 (p : Q.Carrier) {ρ : ℝ} (hρ : 0 < ρ)
     {U : Set Q.Carrier} (hU : IsOpen U) (hsub : riemannianClosedBallOf ĝ p ρ ⊆ U) :
     ∃ r' : ℝ, ρ < r' ∧ riemannianBallOf ĝ p r' ⊆ U := by
@@ -75,7 +65,6 @@ theorem exists_gt_ball_subset_of_closedBall_subset_S37 (p : Q.Carrier) {ρ : ℝ
     by_contra hyU
     exact hne ⟨y, hyU⟩
 
-/-- A finite curvature radius `ρ` gives the sectional bound `-ρ⁻²` on the open `ρ`-ball. -/
 theorem sec_lower_on_ball_of_curvatureRadius_S37 (p : Q.Carrier) {ρ : ℝ} (hρ : 0 < ρ)
     (hcr : curvatureRadius ĝ p = ENNReal.ofReal ρ) :
     ∀ q ∈ riemannianBallOf ĝ p ρ, SectionalBoundedBelowAt ĝ q (-(ρ ^ 2)⁻¹) := by
@@ -123,7 +112,6 @@ theorem sec_lower_on_ball_of_curvatureRadius_S37 (p : Q.Carrier) {ρ : ℝ} (hρ
   have hsec := hP q hqr' v w
   linarith
 
-/-- If the curvature radius of `p` is finite, the component of `p` has a negative plane. -/
 theorem exists_negative_plane_of_curvatureRadius_S37 (p : Q.Carrier) {ρ : ℝ} (hρ : 0 < ρ)
     (hcr : curvatureRadius ĝ p = ENNReal.ofReal ρ) :
     ∃ z ∈ connectedComponent p, ¬ SectionalBoundedBelowAt ĝ z 0 := by
@@ -151,4 +139,4 @@ theorem exists_negative_plane_of_curvatureRadius_S37 (p : Q.Carrier) {ρ : ℝ} 
 
 end Geometry
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

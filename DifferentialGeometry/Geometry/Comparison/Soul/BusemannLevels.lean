@@ -33,23 +33,18 @@ private theorem rayValues_bddAbove (p x : X) : BddAbove (rayValues p x) :=
 
 def rayExhaustion (p x : X) : ℝ := sSup (rayValues p x)
 
-
 theorem rayExhaustion_nonneg (p x : X) : 0 ≤ rayExhaustion p x :=
   le_csSup (rayValues_bddAbove p x) (Or.inl rfl)
 
-
 theorem rayExhaustion_le_dist (p x : X) : rayExhaustion p x ≤ dist x p :=
   csSup_le (rayValues_nonempty p x) (rayValues_le_dist p x)
-
 
 theorem busemann_le_rayExhaustion {c : ℝ≥0 → X} (hc : Isometry c) {p : X} (hc0 : c 0 = p)
     (x : X) : busemann c x ≤ rayExhaustion p x :=
   le_csSup (rayValues_bddAbove p x) (Or.inr ⟨c, hc, hc0, rfl⟩)
 
-
 @[simp] theorem rayExhaustion_self (p : X) : rayExhaustion p p = 0 :=
   le_antisymm (by simpa only [dist_self] using rayExhaustion_le_dist p p) (rayExhaustion_nonneg p p)
-
 
 theorem rayExhaustion_le_iff {p x : X} {t : ℝ} (ht : 0 ≤ t) :
     rayExhaustion p x ≤ t ↔ x ∈ rayBusemannSublevel p t := by

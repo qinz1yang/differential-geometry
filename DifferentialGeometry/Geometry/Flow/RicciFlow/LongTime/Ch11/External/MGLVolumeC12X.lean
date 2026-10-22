@@ -11,25 +11,6 @@ import DifferentialGeometry.Geometry.Collapse.CutPieceBallsImage
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
 
-/-!
-# MGL 后半 (B)：thick 点 ⇒ 一致 ball-volume 下界（O-C12X-MGLB，后缀 `_C12X`）
-
-`exists_ballVolume_lower_of_thick_C12X`：给定 `ε > 0`，存在只依赖 `ε` 的 `c > 0`，使对每个
-`H : FiniteVolumeHyperbolicModel`、每个 uniformization 数据 `(Γ, e)`（`e ∘ π[Γ]` local diffeo，
-度量拉回 = `4 ×` hyperboloid 度量）与每个 `x ∈ thickPart Γ ε`，
-`ofReal c ≤ ballVolume H.metric (e (π[Γ] x)) 1`。
-
-证明（绕开 ball-lifting）：源流形取 hyperboloid `𝕃 = Hyperboloid E₃`，度量 `g₄ = 4 g_hyp`，
-`f = (e ∘ π[Γ]) ∘ ψ⁻¹`（`ψ = hUpperDiffeomorph 3`，一个等距）。
-
-1. `f` 在 `ball (ψ x) ρ` 上单射（`2ρ ≤ ε`，thick + PO 作用等距）。
-2. 单射 local diffeo ⇒ `PartialDiffeomorph`，`f^* H.metric = g₄` ⇒ 体积相等
-   （`riemannianVolumeMeasure_image_of_partialIsometry`）。
-3. 齐性：`boost z` 是 `g₄` 的 Riemannian 等距 ⇒ `vol_{g₄} (ball z ρ)` 与 `z` 无关。
-4. `riemannianBallOf g₄ z (√4 ρ) = ball z ρ`（`riemannianEDistOf_eq_edist` + scale），
-   局部等距不增距离（`riemannianEDistOf_map_le_of_isometricOn`）⇒ 像落在 `H` 的 1-球里。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -47,7 +28,7 @@ open DifferentialGeometry.LatticeCompactness (thickPart)
 open DifferentialGeometry.Integral.Measure (riemannianVolumeMeasure
   riemannianVolumeMeasure_image_of_partialIsometry riemannianVolumeMeasure_isOpenPosMeasure)
 
-namespace GC.LongTime.Ch11.External
+namespace DifferentialGeometry.RicciFlow.LongTime.External
 
 universe u
 
@@ -67,8 +48,6 @@ local notation "g₄" => scaleMetric (I := 𝓡 3) 4 (by norm_num : (0 : ℝ) < 
 private local instance : MeasurableSpace (Hyperboloid E₃) := borel (Hyperboloid E₃)
 private local instance : BorelSpace (Hyperboloid E₃) := ⟨rfl⟩
 
-/-- 链式法则：`F^* g = 4 ψ^* g_hyp` ⇒ `(F ∘ ψ⁻¹)^* g = 4 g_hyp`
-（照抄 `Cusps/Metric.lean` 的 private `metric_inner_comp_hUpperDiffeomorph_symm`，维数 3）。 -/
 private theorem mglB_inner_comp_symm {N : Type*} [TopologicalSpace N] [ChartedSpace E₃ N]
     [IsManifold (𝓡 3) ∞ N] (g : SmoothRiemannianMetric (𝓡 3) N) (F : HUpper 3 → N)
     (hF : ContMDiff (𝓡 3) (𝓡 3) ∞ F)
@@ -104,7 +83,6 @@ private theorem mglB_inner_comp_symm {N : Type*} [TopologicalSpace N] [ChartedSp
       (J.symm.contMDiff.mdifferentiableAt (by simp))] at he
   exact he
 
-/-- `ψ⁻¹` 把 hyperboloid 上的球映成 `HUpper 3` 上的同半径球。 -/
 private theorem mglB_symm_image_ball (x : HUpper 3) (ρ : ℝ) :
     (ψ).symm '' Metric.ball ((ψ) x) ρ = Metric.ball x ρ := by
   have h := (Hyperboloid.hUpperIsometryEquiv 3).symm.image_ball
@@ -112,7 +90,6 @@ private theorem mglB_symm_image_ball (x : HUpper 3) (ρ : ℝ) :
   rw [IsometryEquiv.symm_apply_apply] at h
   exact h
 
-/-- 第 1 步：thick 点附近 `f = (e ∘ π[Γ]) ∘ ψ⁻¹` 在半径 `ρ`（`2ρ ≤ ε`）的球上单射。 -/
 private theorem mglB_injOn {Γ : Subgroup (PO 3 1)} {X : Type*} [TopologicalSpace X]
     (e : Q[Γ] ≃ₜ X) {ε ρ : ℝ} (hρ : 2 * ρ ≤ ε) {x : HUpper 3}
     (hx : x ∈ thickPart (Nat.le_add_left 1 2) Γ ε) :
@@ -147,7 +124,6 @@ private theorem mglB_injOn {Γ : Subgroup (PO 3 1)} {X : Type*} [TopologicalSpac
     rw [dist_comm x ((ψ).symm a)] at htri
     linarith
 
-/-- 第 3 步（齐性）：`boost z` 是 `g₄` 的 Riemannian 等距，所以 `g₄`-球体积与中心无关。 -/
 private theorem mglB_volume_ball_eq (z : Hyperboloid E₃) (ρ : ℝ) :
     riemannianVolumeMeasure (𝓡 3) (Hyperboloid E₃) g₄ (Metric.ball z ρ) =
       riemannianVolumeMeasure (𝓡 3) (Hyperboloid E₃) g₄ (Metric.ball Hyperboloid.origin ρ) := by
@@ -173,7 +149,6 @@ private theorem mglB_volume_ball_eq (z : Hyperboloid E₃) (ρ : ℝ) :
   conv_lhs => rw [← hmap]
   rw [Measure.map_apply D.continuous.measurable Metric.isOpen_ball.measurableSet, hpre]
 
-/-- `g₄`-Riemannian 球 = hyperboloid 度量球（半径 `√4 ρ` 对 `ρ`）。 -/
 private theorem mglB_riemannianBallOf_eq (z : Hyperboloid E₃) (ρ : ℝ) :
     riemannianBallOf g₄ z (Real.sqrt 4 * ρ) = Metric.ball z ρ := by
   rw [riemannianBallOf_scaleMetric]
@@ -181,8 +156,6 @@ private theorem mglB_riemannianBallOf_eq (z : Hyperboloid E₃) (ρ : ℝ) :
   change riemannianEDistOf Hyperboloid.riemannianMetric z y < ENNReal.ofReal ρ ↔ _
   rw [Hyperboloid.riemannianEDistOf_eq_edist, edist_lt_ofReal, Metric.mem_ball, dist_comm]
 
-/-- 第 1–2 步合起来：thick 点附近有一个 source = `ball (ψ x) ρ`、函数 = `(e ∘ π[Γ]) ∘ ψ⁻¹`
-的 `PartialDiffeomorph`。 -/
 private theorem mglB_exists_partialDiffeomorph {ε ρ : ℝ} (hρ0 : 0 < ρ) (hρ : 2 * ρ ≤ ε)
     (H : FiniteVolumeHyperbolicModel.{u}) {Γ : Subgroup (PO 3 1)} (e : Q[Γ] ≃ₜ H.Carrier)
     (he : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ (e ∘ π[Γ])) {x : HUpper 3}
@@ -199,8 +172,6 @@ private theorem mglB_exists_partialDiffeomorph {ε ρ : ℝ} (hρ0 : 0 < ρ) (h�
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-/-- 第 1–3 步：thick 点 `x` 处半径 `ρ`（`0 < ρ`，`2ρ ≤ ε`）的球在 `H` 中的像，体积恰为
-`g₄`-球在 origin 处的体积（与 `H`、`Γ`、`x` 无关）。 -/
 theorem mglB_volume_image_ball_C12X {ε ρ : ℝ} (hρ0 : 0 < ρ) (hρ : 2 * ρ ≤ ε)
     (H : FiniteVolumeHyperbolicModel.{u}) (Γ : Subgroup (PO 3 1)) (e : Q[Γ] ≃ₜ H.Carrier)
     (he : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ (e ∘ π[Γ]))
@@ -234,8 +205,6 @@ theorem mglB_volume_image_ball_C12X {ε ρ : ℝ} (hρ0 : 0 < ρ) (hρ : 2 * ρ 
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-/-- 第 4 步：thick 点 `x` 处半径 `ρ`（`0 < ρ`，`2ρ ≤ ε`，`2ρ ≤ 1`）的球的像落在
-`riemannianBallOf H.metric (e (π[Γ] x)) 1` 里（局部等距不增 Riemannian 距离）。 -/
 theorem mglB_image_ball_subset_C12X {ε ρ : ℝ} (hρ0 : 0 < ρ) (hρ : 2 * ρ ≤ ε) (hρ1 : 2 * ρ ≤ 1)
     (H : FiniteVolumeHyperbolicModel.{u}) (Γ : Subgroup (PO 3 1)) (e : Q[Γ] ≃ₜ H.Carrier)
     (he : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ (e ∘ π[Γ]))
@@ -283,9 +252,6 @@ theorem mglB_image_ball_subset_C12X {ε ρ : ℝ} (hρ0 : 0 < ρ) (hρ : 2 * ρ 
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-/-- **(B)** thick 点 ⇒ 一致 ball-volume 下界：`c` 只依赖 `ε`（取 `ρ = min (ε/2) (1/4)`，
-`c = (min (vol_{g₄} (ball origin ρ)) 1).toReal`），对每个 `H`、每个 uniformization 数据与每个
-`ε`-thick 点 `x` 都有 `ofReal c ≤ ballVolume H.metric (e (π[Γ] x)) 1`。 -/
 theorem exists_ballVolume_lower_of_thick_C12X {ε : ℝ} (hε : 0 < ε) :
     ∃ c : ℝ, 0 < c ∧ ∀ (H : FiniteVolumeHyperbolicModel.{u}) (Γ : Subgroup (PO 3 1))
       (e : Q[Γ] ≃ₜ H.Carrier),
@@ -322,4 +288,4 @@ theorem exists_ballVolume_lower_of_thick_C12X {ε : ℝ} (hε : 0 < ε) :
     _ ≤ ballVolume H.metric (e (π[Γ] x)) 1 :=
       measure_mono (mglB_image_ball_subset_C12X hρ0 hρε hρ1 H Γ e he hmetric hx)
 
-end GC.LongTime.Ch11.External
+end DifferentialGeometry.RicciFlow.LongTime.External

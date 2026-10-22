@@ -1,30 +1,11 @@
 import DifferentialGeometry.Geometry.Collapse.BoundaryScale.BoundaryRowBindings
 
-/-!
-# BSA05 with STRICT LC02 bounds (BDRY-4, for T2 clause (i) of the LC88 boundary packet)
-
-The frozen T2 (LC88 boundary route, review 45) asks for the strict bounds
-`r_p(w)/2 < ρ(p) < 2 r_p(w')`, as LC02 and the closed producer state them; the delivered BSA05
-chain (`exists_smooth_scale_of_envelope` → `H_smooth_scale` → `H_bsa05_eventually` →
-`bsa06_row_eventually`) exports only `≤`. Its smoothing step already proves the strict form: with
-`l ≤ f ≤ u`, `m = min f > 0` and `|ρ - f| < min (m/2) (Λ/2)`, one has `ρ > f - m/2 ≥ f/2 ≥ l/2`
-and `ρ < f + m/2 ≤ (3/2) f ≤ (3/2) u < 2u`. This module re-proves the chain with the strict
-conclusions (new names, the delivered statements are unchanged):
-
-* `exists_smooth_scale_of_envelope_strict_BDRY4` (the smoothing step, strict);
-* `H_smooth_scale_strict_BDRY4` (BSA05.a, strict);
-* `H_bsa05_eventually_strict_BDRY4` (BSA05 along the counterexample ratios, strict);
-* `bsa06_row_eventually_strict_BDRY4` (BSA06 / BCP04.a clauses on the same scale, strict);
-* consumer `eventually_strict_scale_boundary_BDRY4`: T2 clause (i) verbatim (`2 * Λ⁻¹`, strict
-  bounds, collar smallness for every `ε > 0` on a further tail).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian
 open scoped Manifold ContDiff ENNReal NNReal Topology
@@ -33,9 +14,6 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 universe u
 
-/-- BSA05 smoothing step with STRICT bounds: a pairwise envelope `l p - (Λ/2) d(p, q) ≤ u q` with
-`l > 0` gives a smooth (up to the boundary) positive `Λ`-Lipschitz scale `ρ` with
-`l / 2 < ρ < 2 u`. -/
 theorem exists_smooth_scale_of_envelope_strict_BDRY4 (W : CompactCarrier.{u})
     [ConnectedSpace W.Carrier] (g : SmoothRiemannianMetric W.model W.Carrier)
     {l u : W.Carrier → ℝ} {Λ : ℝ} (hΛ : 0 < Λ) (hl : ∀ p, 0 < l p)
@@ -82,8 +60,6 @@ theorem exists_smooth_scale_of_envelope_strict_BDRY4 (W : CompactCarrier.{u})
   · exact mul_le_mul_of_nonneg_right
       (ENNReal.ofReal_le_ofReal (by linarith only [hL, hεΛ])) zero_le
 
-/-- **BSA05.a with strict bounds.** On the uniform tail of `H_envelope`, a smooth positive
-`Λ`-Lipschitz `ρ` on all of `W` with `r_p(w)/2 < ρ(p) < 2 r_p(w')`. -/
 theorem H_smooth_scale_strict_BDRY4 :
     ∃ δStar > 0, ∀ (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
       (g : SmoothRiemannianMetric W.model W.Carrier) (K : ℕ) (δ : ℝ),
@@ -104,9 +80,6 @@ theorem H_smooth_scale_strict_BDRY4 :
     (fun p => firstVolumeScale_pos_everywhere W g p hw hwc)
     (hH W g K δ hK hδ0 hδ B hcoll hΛ hw hwc hn hnS hnw hδn hδa)
 
-/-- **BSA05 along the boundary counterexample sequence, strict bounds.** One smooth scale `ρ_n`
-per member: smooth, positive, `Λ`-Lipschitz, `r_p(w)/2 < ρ_n(p) < 2 r_p(w')` on one tail, and for
-every `ε > 0`, `ρ_n < ε` on all collar regions `0 ≤ z ≤ 96` of all components on a further tail. -/
 theorem H_bsa05_eventually_strict_BDRY4 :
     ∃ δStar > 0, ∀ {δ₀ : ℝ}, 0 < δ₀ → δ₀ ≤ δStar → ∀ (K : ℕ), 2 ≤ K →
       ∀ (W : ℕ → CompactCarrier.{u}) [∀ n, ConnectedSpace (W n).Carrier]
@@ -164,8 +137,6 @@ theorem H_bsa05_eventually_strict_BDRY4 :
     exact (B n).lt_of_le_two_mul_firstVolumeScale ((hδle n).trans (min_le_right _ _)) hw' hε
       hsmall (fun p => ((hρ n hn).2.2.1 p).2.le) i hp
 
-/-- **BSA06 along the counterexample ratios, strict LC02 bounds.** `bsa06_row_eventually` with
-`r_p(w)/2 < ρ_n(p) < 2 r_p(w')`. -/
 theorem bsa06_row_eventually_strict_BDRY4 :
     ∃ δStar > 0, ∀ {δ₀ : ℝ}, 0 < δ₀ → δ₀ ≤ δStar → ∀ (K : ℕ), 2 ≤ K → ∀ (A : ℝ → ℝ),
       (∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) →
@@ -227,10 +198,6 @@ theorem bsa06_row_eventually_strict_BDRY4 :
     ((boundaryCounterexampleRatio_le δ₀ n).trans (hδ₀S.trans (min_le_right _ _))) (B n)
     (hcoll n) (hder n) hA h3 hδn hnw hw'c (ρ n) hpos (fun p => (hbd p).2.le)⟩
 
-/-- **Consumer: T2 clause (i) verbatim.** Along the counterexample ratios, one scale `ρ_n` with,
-on one tail, smoothness, positivity, the `Λ`-Lipschitz bound for `g_n`, the STRICT LC02 bounds
-written as in T2 (`2 * Λ⁻¹`), and for every `ε > 0` the collar smallness `ρ_n ≤ ε` on `z ≤ 96` on
-a further tail. -/
 theorem eventually_strict_scale_boundary_BDRY4 :
     ∃ δStar > 0, ∀ {δ₀ : ℝ}, 0 < δ₀ → δ₀ ≤ δStar → ∀ (K : ℕ), 2 ≤ K →
       ∀ (W : ℕ → CompactCarrier.{u}) [∀ n, ConnectedSpace (W n).Carrier]

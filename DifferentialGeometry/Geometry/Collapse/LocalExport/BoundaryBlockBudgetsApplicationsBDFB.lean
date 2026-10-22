@@ -1,18 +1,6 @@
 import DifferentialGeometry.Geometry.Fibration.ActualBlockBudgetsApplications
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBlockBudgetsBDFB
 
-/-!
-# Boundary port (lane B-DFB, G1): CGP02 (b) tag budgets of `cgpGlobalMap_BAUGP`
-
-GENERATED from `DifferentialGeometry/Geometry/Fibration/ActualBlockBudgetsApplications.lean` by `build-logs/scratch/B-DFB/gen_g1.py` (engine: lane B-PORT-A's
-`build-logs/scratch/B-PORT-A/portlib2.py`); do not edit by hand, re-run the script. Closed family →
-boundary family (`LocalPacketsOnB`, complete σ-compact carrier, regional `…On` families, ACTIVE edge
-`edgeB` with BAUG-A's actual cutoff `cutoff_BAUGA` = the closed formula `f(η/Δ) g(F/(ρΔ))`); every
-ported declaration `x` ↦ `x_BDFB` (namespaced `T.m` ↦ `TOn.m_BDFB`); B-PORT-A's ports keep `_BAUGP`.
-Closed generic lemmas (profiles `cgpProfileBound`, Leibniz / chain rules, the arithmetic budgets,
-`zeroModelBall_radial_facts_KA2`) are reused from the closed import.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -20,7 +8,7 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -48,7 +36,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   [∀ a, MetricSpace (C a)] {o : ∀ a, C a} {δ εr e T V : ℝ}
   {τ γ vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
 
-/-- **The scale block of `𝓔⁰`**: `‖d(0, ρ)(v)‖ ≤ Λ ν`. -/
 theorem cgp02_scale_tag_budget_BDFB
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (hΛ : 0 ≤ Λ) (x : X)
@@ -59,8 +46,6 @@ theorem cgp02_scale_tag_budget_BDFB
   exact norm_mvfderiv_scaleBlock_le_riemannian (W := ℝ²) g hmetric hΛ L.lipschitz_scale
     ((L.contMDiff_scale x).mdifferentiableAt (by simp)) (hρ x).le v
 
-/-- **The constant-radius blocks of `𝓔⁰`** (circle, slim, edge, zero): at a point of the block's
-closed support, `‖d(block)(v)‖ ≤ (2 + 80 P₀) ν`. -/
 theorem cgp02_constant_radius_tag_budget_BDFB
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (hΔ : 1 ≤ Δ)
@@ -96,8 +81,6 @@ theorem cgp02_constant_radius_tag_budget_BDFB
     · exact absurd rfl hiE
 
 open Classical in
-/-- **The `E'` block of `𝓔⁰`**: on its closed support, `‖d(block)(v)‖ ≤ 500 (n + 1) P₀² ν`,
-`n` the number of edge cutoffs whose closed support contains `x`. -/
 theorem cgp02_edgeMarker_tag_budget_BDFB
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
@@ -116,6 +99,5 @@ theorem cgp02_edgeMarker_tag_budget_BDFB
     hγc.2 hΛ hΔΛ (Nat.cast_nonneg _)) hν)
 
 end Tags
-
 
 end DifferentialGeometry.Geometry.Collapse

@@ -1,28 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SliceBCBDGuardR4A2B
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HanchorFineRecordsRU
 
-/-!
-# R4 中心 guarded 切片 BCBD：K 帧细 records 内部化（O-CH11-RECUP G2，`_RU`）
-
-lead R32 U3/U4（G8 侧）。`sliceBCBD_kernel_R4center_G_A2B`（G8）要逐 `n` 的 K 帧参数 `p n` 与 records，
-带对角条款 `hacc : acc(p n) ≤ 1/(n+1)`、`hrad2 : n + 2 ≤ radius(p n)`、`hord`
-（R27 BLOCKED 的参数级障碍）。
-本文件：
-* `ObservedHistory.sliceBCBD_kernel_R4center_fine_RU`（PROVED ⇐ G8）：结论逐字；删去
-  `p / recordsK / hcanK / hacc / hrad2 / hord`，换成粗 records `recordsK0`
-  （`hsepT / hsep4 / hsepρ` 改述于其上）
-  加 `hfineK`：每档 `l`，eventually 在 `n` 上有第 `l` 档精度的晚 records（canonical window，neck scale
-  与粗 record 相同）。证明：结论 `∀ A ∃ Q ∀ᶠ n` 反证 + 子列（`Filter.extraction_forall_of_frequently`），
-  子列第 `l` 项取第 `l` 档细 records ⇒ G8 的对角条款对全部 `l` 成立；`hRlt` 因 `l ≤ φ l`；
-  `ρs′ l s := (√(max (φ l + 1) (ρs (φ l) s ^ 2)⁻¹))⁻¹` 使 `max (l+1) (ρs′⁻²)` 与原阈值逐字相同
-  （`hpre1/2` 原样），
-  `hsepρ` 由 `(l+1) ≤ (φ l + 1)` 单调；其余前提随 `φ → ∞` 保持。
-* `hfineK_of_tower_RU`（PROVED）：塔原尺度的 `hfine`（= `GC.LongTime.Ch11.hfine_of_scrsPlus_RU` 的输出）
-  + K 帧 = 塔层 `ind n` 按 `c n` 重标度 + `c n · T₀ n → ∞` ⇒ `hfineK`
-  （records / 粗 records 均经 `rescale_P6M`）。
-无新 binder / Prop。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -30,18 +8,17 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- **塔 `hfine` ⇒ K 帧 `hfineK`（`_RU`，PROVED）**：见模块文档。 -/
 theorem hfineK_of_tower_RU {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {pF : CutoffParameters}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {pF : CutoffParameters}
     (records : ∀ n (e : Fin (F.tower.history n).eventCount),
       GeometricCutoffRecord (F.tower.history n).toHistory e pF)
     (hfine : ∀ (D ζ : ℝ) (m : ℕ), 0 < ζ → ∃ T₀ : ℝ, ∀ n, ∃ p : CutoffParameters,
@@ -83,8 +60,6 @@ theorem hfineK_of_tower_RU {P : OrientedThreeStage.{u}} {g : P.Metric}
     rw [hsc i (hlate i hi) b] at e1
     exact e1.trans e2.symm
 
-/-- **R4 中心 guarded 切片 BCBD，K 帧细 records 内部化（`_RU`，PROVISIONAL[G8 清单去掉
-`p / recordsK / hcanK / hacc / hrad2 / hord`；`hfineK` 由 `hfineK_of_tower_RU` ∘ SCRS⁺ 付]）**：见模块文档。 -/
 theorem ObservedHistory.sliceBCBD_kernel_R4center_fine_RU
     {ε C1' C2' : ℝ} {Ctime' : ℝ≥0} (hεcone : ε ≤ coneAccuracy) (hC20 : 0 ≤ C2')
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {θ₀ : ℝ} (hθ₀ : 0 < θ₀)
@@ -133,7 +108,7 @@ theorem ObservedHistory.sliceBCBD_kernel_R4center_fine_RU
         (Kh n).HasSpatialCanonicalTimeControl ε C1' C2' Ctime' v z)
     (hwin : ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, (aSeed n : ℝ) ≤ σ n - T / Rt n)
     {r : ℝ} (hr : 0 < r)
-    (hsmall : ∀ n, GC.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) r)
+    (hsmall : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) r)
     (hclock : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - r ^ 2)
     (a₀ : ℕ → ℝ) (ha₀ : ∀ n, 0 ≤ a₀ n)
     (hpin : ∀ n (s : Icc (0 : ℝ) (Kh n).horizon)
@@ -268,27 +243,4 @@ theorem ObservedHistory.sliceBCBD_kernel_R4center_fine_RU
     (hRn (φ l)) ▸ hRpos (φ l)
   exact mul_le_mul_of_nonneg_right ((Nat.le_ceil Q₀).trans h2) hR0.le
 
-/-- consumer：塔 bridge 的输出即 `hfineK`（K 帧 = 塔层重标度，粗 records = `rescale_P6M`）。 -/
-example {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {pF : CutoffParameters}
-    (records : ∀ n (e : Fin (F.tower.history n).eventCount),
-      GeometricCutoffRecord (F.tower.history n).toHistory e pF)
-    (hS : ∀ (D ζ : ℝ) (m : ℕ), 0 < ζ → ∃ T₀ : ℝ, ∀ n, ∃ p : CutoffParameters,
-      D ≤ p.modelRadius ∧ p.modelAccuracy ≤ ζ ∧ m ≤ p.modelOrder ∧
-      ∃ records' : ∀ i : Fin (F.tower.history n).eventCount,
-          T₀ ≤ (F.tower.history n).time i.succ →
-          GeometricCutoffRecord (F.tower.history n).toHistory i p,
-        (∀ i hi b, ((records' i hi).static b).hasCanonicalWindow) ∧
-        ∀ i hi b, ((records' i hi).static b).neck.scale = ((records n i).static b).neck.scale)
-    (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ n, 0 < c n) (T₀ : ℕ → ℝ)
-    (hT₀ : Tendsto (fun n => c n * T₀ n) atTop atTop) : True := by
-  have _h := fun {ε C1' C2' : ℝ} {Ctime' : ℝ≥0} =>
-    @ObservedHistory.sliceBCBD_kernel_R4center_fine_RU.{u} ε C1' C2' Ctime'
-  have _k := hfineK_of_tower_RU records hS ind c hc T₀ hT₀
-  trivial
-
-/-- consumer：签名稳定。 -/
-example : type_of% @ObservedHistory.sliceBCBD_kernel_R4center_fine_RU :=
-  @ObservedHistory.sliceBCBD_kernel_R4center_fine_RU
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

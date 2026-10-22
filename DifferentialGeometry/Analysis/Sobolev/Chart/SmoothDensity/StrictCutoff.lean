@@ -1,7 +1,6 @@
 import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Basic
 import Mathlib.Geometry.Manifold.PartitionOfUnity
 
-
 noncomputable section
 
 open Set Topology Bundle Manifold Filter

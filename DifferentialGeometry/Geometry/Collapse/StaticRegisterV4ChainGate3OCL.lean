@@ -1,28 +1,15 @@
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainGate2OCL
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainCbaseDomainOCL
 
-/-!
-# Draft 74, FC39 gate 1A at `D_R`, third form: the edge facts from `rank_two` alone
-
-Lane O-CL1 (`_OCL`), group G7b. The gate head of G6 with the clauses (d) (FDC02's frontier data,
-G7a) and (e) (FDC02's set equality, G6a) PRODUCED: the only edge input left is EDP05's rim rank
-two (`rank_two`, clause (c)).
-
-**`closed_rows_gate3_OCL`**: rows `Rw : FC39RowsV2 W ∅` linked at `D_R` and GROUP G's certificate
-from: FDC04's member facts `Htail` at `D_R` (S-REG-NUM), the zero exit (a), `SlimExit74` on `P`
-(b), `rank_two` (c), the circle facts (f), the junction face facts (g), the rim facts (h) with the
-corner descent and rank data (i).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry GC.Endpoint GC.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Analysis
-open GC.GraphManifold GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -35,7 +22,6 @@ variable {K : ℕ} {T : ClosedThresholdsV4 (earlyDataSharedV4 K)}
   {R : ClosedRegisterV4 (earlyDataSharedV4 K) T} {W : CompactCarrier.{0}}
   {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
 
-/-- **FC39 gate 1A at `D_R`, third form**: the edge facts from `rank_two` alone. -/
 theorem closed_rows_gate3_OCL (S : ClosedChainEZRowsSource_RGC K R M δ εr Λz)
     (B : ClosedBases74 S)
     (hT : ClosedStrategyBelowV4 T (closedStrategyCompleteV4C (earlyDataSharedV4 K)))

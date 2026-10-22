@@ -8,18 +8,6 @@ import DifferentialGeometry.Geometry.Measure.Area.ManifoldLipschitz
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.CompactTransfer
 import DifferentialGeometry.Topology.Manifold.OpenSubtypeDiffeomorph
 
-/-!
-# R7C：completion buffer 上的局部 quasi-minimality（route M 的 L4 核心不等式）
-
-设 `uₙ` 是 `(M, g)`（`g = Gₙ`）的 Morrey 盘，像在开集 `O ⊆ W` 里；`(W, Ĝ)` 是 `C` 的 completion
-buffer（`VaryingMetricCompactnessR7CCompletion`）。若 `g ≤ 2Ĝ` 于 `W`、`G ≤ 2g` 于 `O`、`Ĝ = G` 于 `O`，
-则对 `W` 里任何 `Ĝ`-Lipschitz、trace 类为 `Γ`、在闭集 `R` 外与 `uₙ` 相同的 competitor `w`：
-`∫_{D ∩ R} e_Ĝ(uₙ) ≤ 4 ∫_{D ∩ R} e_Ĝ(w)`。链：`e_Ĝ(uₙ) = e_G(uₙ) ≤ 2 e_g(uₙ) = 2 a_g(uₙ)`（共形）、
-`∫_R a_g(uₙ) ≤ ∫_R a_g(ι∘w)`（`uₙ` 面积极小 + `R` 外相同）、`a_g(ι∘w) ≤ 2 a_Ĝ(w) ≤ 2 e_Ĝ(w)`。
-这是"每个 `uₙ` 对自己的度量精确极小 ⇒ 对固定的 `Ĝ` 局部 4-quasi-minimal"，常数与 `n` 无关；
-树内 HR 版 competitor 构造（常数只依赖 `(W, Ĝ)`）因此给出所有尺度的 hole-filling（无 defect）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -36,7 +24,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 omit [FiniteDimensional ℝ E] in
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-/-- 开包含的距离比较（R7C）：`g ≤ 4Ĝ` 于 `W`（逐点二次型）⇒ `d_g(a, b) ≤ 2 d_Ĝ(a, b)`。 -/
 theorem riemannianEDistOf_val_le_two_mul_R7C (W : Opens M)
     (Ghat : SmoothRiemannianMetric 𝓘(ℝ, E) W) (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (hle : ∀ (x : W) (v : TangentSpace 𝓘(ℝ, E) x), g.inner x v v ≤ 4 * Ghat.inner x v v)
@@ -57,7 +44,6 @@ theorem riemannianEDistOf_val_le_two_mul_R7C (W : Opens M)
     exact hle z v) a b
   rwa [happ a, happ b] at h
 
-/-- 开包含下 area density 的比较（R7C）：`g ≤ c·Ĝ` 于 `W` ⇒ `a_g(ι ∘ w) ≤ c · a_Ĝ(w)`。 -/
 theorem riemannianAreaDensity_val_le_R7C [T2Space M] (W : Opens M)
     (Ghat : SmoothRiemannianMetric 𝓘(ℝ, E) W) (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {c : ℝ} (hc : 0 < c)
@@ -72,9 +58,6 @@ theorem riemannianAreaDensity_val_le_R7C [T2Space M] (W : Opens M)
   rw [scaleMetric_inner, SmoothRiemannianMetric.restrictOpen_inner]
   exact hle _ v
 
-/-- **局部 quasi-minimality**（R7C）：见文件头。`u` 为 `(M, g)` 的 Morrey 盘、像在 `O`；`u'` 为其
-`W`-lift；`w` 为 `W` 里 `Ĝ`-Lipschitz、`ι∘w` 的 weak trace 为 `Γ`、在闭集 `R` 外与 `u'` 相同 ⇒
-`∫_{D∩R} e_Ĝ(u') ≤ 4 ∫_{D∩R} e_Ĝ(w)`。 -/
 theorem local_quasi_minimality_R7C [T3Space M]
     {G g : SmoothRiemannianMetric 𝓘(ℝ, E) M} (W : Opens M)
     (Ghat : SmoothRiemannianMetric 𝓘(ℝ, E) W) {O : Set M}
@@ -108,7 +91,6 @@ theorem local_quasi_minimality_R7C [T3Space M]
   have hiu : IntegrableOn (riemannianAreaDensity g (diskExtension u)) D := hu.integrableArea
   have hiv : IntegrableOn (riemannianAreaDensity g (diskExtension v)) D :=
     integrable_riemannianDiskAreaDensity g hvL
-  -- `R` 外两者 area density 相同
   have hdv : diskExtension v = Subtype.val ∘ diskExtension w := rfl
   have houtEq : (∫ z in D \ (D ∩ R), riemannianAreaDensity g (diskExtension v) z) =
       ∫ z in D \ (D ∩ R), riemannianAreaDensity g (diskExtension u) z := by
@@ -133,7 +115,6 @@ theorem local_quasi_minimality_R7C [T3Space M]
       ∫ z in D ∩ R, riemannianAreaDensity g (diskExtension v) z := by
     rw [houtEq] at hsv
     linarith
-  -- 逐点：`e_Ĝ(u') ≤ 2 a_g(u)` 于开盘
   have hpu : ∀ᵐ z ∂volume.restrict (D ∩ R),
       diskMapEnergyDensity Ghat (diskExtension u') z ≤
         2 * riemannianAreaDensity g (diskExtension u) z := by
@@ -174,7 +155,6 @@ theorem local_quasi_minimality_R7C [T3Space M]
       ring
     rw [he1, ← he3]
     exact he2
-  -- 逐点：`a_g(ι∘w) ≤ 2 e_Ĝ(w)`
   have hpw : ∀ z, riemannianAreaDensity g (diskExtension v) z ≤
       2 * diskMapEnergyDensity Ghat (diskExtension w) z := by
     intro z

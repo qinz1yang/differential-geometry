@@ -1,30 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegion
 import DifferentialGeometry.Geometry.Metric.Pullback.LocalRestriction
 
-/-!
-# Compatible common flows from a traced region (chapters 9–10, adapter A12, errata form)
-
-The second external review (task 37, §7; dispositions D7) generalises A12 to per-radius depths
-`τ k` and bounds `K k`: the common flow `S k` lives on `[a k, t]`, `a k = t - τ k`, and two of
-them agree on `U k ⊓ U l` for `v ∈ [max (a k) (a l), t]`.
-
-The reason is not that the terminal metrics agree.  Two families of stage maps with the same
-endpoint and the same `RegularCrossing` data are equal on every common stage, by
-`BackwardPointTrace.point_unique`; so the two flows are local pull-backs of the same stage metric
-by maps that agree on the overlap.
-
-* `ObservedHistory.backwardMaps_comp_inclusion_eq`: the public copy of the private
-  `comp_inclusion_eq_of_backward_maps` (`ST/TracedRegionAncientLimit.lean`; two start times).
-* `ObservedHistory.restrictOpenOfSubset_eq_of_backward_maps`: the two-flow lemma.  It takes two
-  metric families, each the local pull-back of the stage metrics by its own backward maps, and
-  needs no family; a consumer with `∀ k, eventually n` inputs chooses the flows per `(k, n)` and
-  applies it for fixed `k, ℓ` on the intersection of the two eventual sets.
-* `FILL910.A12_compatible_common_flows`: the family version (errata form), for one history.
-* `FILL910.A12_eventually_compatible_common_flows`: the family version for a sequence of histories
-  with the quantifier order of the review kept: inputs `∀ k, ∀ᶠ n`, flows chosen separately for
-  every `(k, n)`, compatibility `∀ k l, ∀ᶠ n` on the intersection of the two eventual sets.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -32,14 +8,12 @@ noncomputable section
 open Set Filter TopologicalSpace
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 
 open DifferentialGeometry.Geometry.Curvature
 
-/-- Two families of backward stage maps with the same endpoint and `RegularCrossing` data agree
-on the overlap of their domains, at every common stage (two start times `a, b`). -/
 theorem backwardMaps_comp_inclusion_eq (H : ObservedHistory.{u})
     {a b t : Icc (0 : ℝ) H.horizon} (hat : a ≤ t) (hbt : b ≤ t)
     {U V : Opens (H.stageAt t).Carrier}
@@ -70,9 +44,6 @@ theorem backwardMaps_comp_inclusion_eq (H : ObservedHistory.{u})
       crossing := fun i hi hl => hcg i (hjb.trans hi) hl _ }
   exact A.point_unique B j le_rfl hjt
 
-/-- The two-flow lemma (D7).  Two metric families on `U` and `V` that are, on `[a, t]` and
-`[b, t]` respectively, the local pull-backs of the stage metrics by backward stage maps with the
-same endpoint and `RegularCrossing` data, agree on `U ⊓ V` at every `v ∈ [max a b, t]`. -/
 theorem restrictOpenOfSubset_eq_of_backward_maps (H : ObservedHistory.{u})
     {a b t : Icc (0 : ℝ) H.horizon} (hat : a ≤ t) (hbt : b ≤ t)
     {U V : Opens (H.stageAt t).Carrier}
@@ -112,21 +83,16 @@ theorem restrictOpenOfSubset_eq_of_backward_maps (H : ObservedHistory.{u})
   exact localPullMetric_restrictOpenOfSubset_eq_of_comp_eq _ _ _ _ _ _ _
     (H.backwardMaps_comp_inclusion_eq hat hbt f hcf hlf g hcg hlg _ hja hjb hjt)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 namespace FILL910
 
 universe u
 
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Tensor0SBundle
 
-/-- A12 (I12 overlap compatibility, M; errata form after the second review): per-radius depths
-`τ k` and bounds `K k`.  For each `k` the common flow `S k` on `U k = B(p, ρ k)` lives on
-`[a k, t]`, `a k = t - τ k`; it is the current-stage metric where defined, it has `|Rm| ≤ K k`, and
-two of them agree on `U k ⊓ U l` for `v ∈ [max (a k) (a l), t]`.  This is the `hcompat` input of
-`exists_pointed_local_flow_limits_of_local_solutions` before rescaling. -/
 theorem A12_compatible_common_flows (H : ObservedHistory.{u}) (t : Icc (0 : ℝ) H.horizon)
     (p : (H.stageAt t).Carrier) (ρ τ K : ℕ → ℝ)
     (h : ∀ k, H.isTracedRegion t p (ρ k) (τ k) (K k)) :
@@ -152,10 +118,6 @@ theorem A12_compatible_common_flows (H : ObservedHistory.{u}) (t : Icc (0 : ℝ)
   exact H.restrictOpenOfSubset_eq_of_backward_maps (hat k) (hat l) (f k) (hf k) (hcross k)
     (hlast k) (f l) (hf l) (hcross l) (hlast l) _ _ (hmetric k) (hmetric l) v hv
 
-/-- A12 for a sequence of histories, keeping the quantifier order `∀ k, ∀ᶠ n` (review §7, D7).
-The common flow of the `k`-th window is chosen separately for every `n` (a placeholder flow on the
-trivial window `[t n, t n]` where the traced region is not available); for fixed `k, l` the two
-flows agree on the overlap for all large `n`, on `[max (a k n) (a l n), t n]`. -/
 theorem A12_eventually_compatible_common_flows (H : ℕ → ObservedHistory.{u})
     (t : ∀ n, Icc (0 : ℝ) (H n).horizon) (p : ∀ n, ((H n).stageAt (t n)).Carrier)
     (ρ τ K : ℕ → ℝ)

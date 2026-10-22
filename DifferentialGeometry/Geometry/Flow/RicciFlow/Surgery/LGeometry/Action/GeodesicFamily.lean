@@ -7,10 +7,10 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.
 noncomputable section
 open Set Bundle Filter Manifold TopologicalSpace MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman
 open scoped Manifold ContDiff _root_.Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 universe u vA
 variable {A : Type vA} [NormedAddCommGroup A] [NormedSpace ℝ A]
 
@@ -307,7 +307,6 @@ theorem exists_survivor_geodesic_family_to_older_time_of_regularizedExtendedActi
   intro p hp
   exact hθeq ⟨hp.1, ⟨hp.2.1.1, hp.2.1.2, hp.2.2⟩, hp.2.2⟩
 
-
 private theorem exists_stage_incomingSlab_metric
     (H : ObservedHistory.{u})
     (j : Fin (H.eventCount + 1)) (hj : H.time j < H.stageEndTime j) :
@@ -343,7 +342,6 @@ private theorem event_clock_strict_bounds
   constructor
   · exact (Real.lt_sqrt hu).mpr (by linarith)
   · exact (Real.sqrt_lt' hv0).mpr (by linarith)
-
 
 private theorem stage_geodesic_of_minimizer
     (H : ObservedHistory.{u})
@@ -552,7 +550,6 @@ private def stageFamily
   ∀ (k : Fin H.eventCount) (hk : first ≤ k.castSucc) (hl : k.succ ≤ last), f ≤ k.castSucc →
     seamFamily H k T U (α ⟨k.castSucc, hk, k.castSucc_lt_succ.le.trans hl⟩)
       (α ⟨k.succ, hk.trans k.castSucc_lt_succ.le, hl⟩)
-
 
 section
 variable {E H M : Type*}
@@ -1060,7 +1057,6 @@ private theorem reverse_stage_induction
             (ih (hf.trans i.castSucc_lt_succ.le) (Fin.castSucc_lt_iff_succ_le.mp (lt_of_le_of_ne hl heq)))
   exact hrec first le_rfl hle
 
-
 private theorem exists_stage_family
     (H : ObservedHistory.{u})
     (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
@@ -1135,7 +1131,6 @@ private theorem exists_stage_family
       hgammaAC hgammaInt hgammaNodes hmin G hGmetric a0 α0 V i hf hl (hcross i hf hl)
       (hIH (hf.trans i.castSucc_lt_succ.le) hl) hb
   exact (reverse_stage_induction P hle hbase hstep) le_rfl hle q hq
-
 
 private theorem exists_stage_family_on_prefix
     (H : ObservedHistory.{u})
@@ -1323,18 +1318,17 @@ theorem exists_regularizedGeodesic_family_on_stage_prefix_of_regularizedExtended
   exact ⟨G, hGmetric, exists_stage_family_on_prefix H first last hle hu huv hupper hpast hscalar gamma
     hgammaAC hgammaInt hgammaNodes hmin G hGmetric a0 α0 V K₀ hV haV hK₀ huK₀ hα0 hgeo hα0center hcross hq⟩
 
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 end
 
 noncomputable section
 open Set Bundle Filter Manifold MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman
 open scoped Manifold ContDiff _root_.Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 universe u
 variable (H : ObservedHistory.{u})
 
@@ -1424,16 +1418,16 @@ theorem exists_regularizedGeodesic_extension_at_ordinary_endpoint_of_regularized
     (by rw [hregular]; exact hpast) (fun r hr => hwhole r ⟨hsc.trans hr.1, hr.2⟩)
   exact ⟨d, ⟨hsc.trans hd.1, hd.2⟩, U, hU, hI, β, hβ, hβgeo, hβeq⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 end
 
 noncomputable section
 open Set Bundle Filter Manifold MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman
 open scoped Manifold ContDiff _root_.Topology
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 universe u vA
 variable {A : Type vA} [NormedAddCommGroup A] [NormedSpace ℝ A]
 
@@ -1684,12 +1678,12 @@ theorem exists_regularizedGeodesic_family_of_regularizedExtendedAction_eq_regula
     rw [hα'eq jn hn]
     exact Filter.Eventually.of_forall (fun _ _ _ => rfl)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 end
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Set Bundle Filter
 open DifferentialGeometry.Geometry.Curvature
@@ -1746,7 +1740,7 @@ private theorem exists_initial_family_of_contMDiffOn_one
   · intro r hr
     exact (hcenter hr.1.1).trans (hηeq ⟨hr.2, hr.1.2.le⟩)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end
 
@@ -1754,10 +1748,10 @@ noncomputable section
 
 open Set Filter Manifold MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman
 open scoped _root_.Manifold ContDiff _root_.Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 
@@ -1855,17 +1849,16 @@ private theorem exists_initial_family_of_history_minimum
   exact ⟨Z, V, hV, hZV, K, hK, hKconn, h0K,
     fun r hr => (hKb hr).trans hbe, α, hα, hcurves, hcenter⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 end
-
 
 noncomputable section
 open Set Bundle Filter Manifold MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman
 open scoped Manifold ContDiff _root_.Topology
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 universe u
 
 theorem exists_regularizedGeodesic_pole_family_of_regularizedExtendedAction_eq_regularizedCost
@@ -1975,5 +1968,5 @@ theorem exists_regularizedGeodesic_pole_family_of_regularizedExtendedAction_eq_r
     exact ⟨(hphase z hz).1.trans (hcurves z (hUV hz)).1,
       (hphase z hz).2.1.trans (hcurves z (hUV hz)).2.1⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 end

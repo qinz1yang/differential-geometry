@@ -110,7 +110,6 @@ theorem smoothAbsEpigraph_image_boundary {ε : ℝ} (hε : 0 < ε) :
 
 end Homeomorph
 
-
 namespace DifferentialGeometry.Topology.Manifold
 
 theorem isLocalDiffeomorphAt_prod_smoothAbs {P : Type*}

@@ -3,6 +3,7 @@ import DifferentialGeometry.Analysis.ODE.Flow.Complete
 import DifferentialGeometry.Analysis.ODE.IntegralCurveNaturality
 import DifferentialGeometry.Analysis.Calculus.Cutoff.GraphPacketProfiles
 import Mathlib.Topology.Algebra.ConstMulAction
+
 set_option autoImplicit false
 noncomputable section
 open Bundle Set Manifold
@@ -185,7 +186,6 @@ theorem capRadialProductFlow_joint (Δ : ℝ) (hΔ : 0 < Δ) :
   ((capIntervalFlow_joint Δ hΔ).comp
     (contMDiff_fst.prodMk (contMDiff_fst.comp contMDiff_snd))).prodMk
       (contMDiff_snd.comp contMDiff_snd)
-
 
 theorem capRadialProductFlow_zero (Δ : ℝ) (hΔ : 0 < Δ) :
     capRadialProductFlow Δ hΔ 0 =

@@ -7,12 +7,11 @@ open Bundle Manifold Set
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+namespace DifferentialGeometry.RicciFlow.Extinction.Families
 
 open Surgery.Topology Width
 
 variable {Q : Type*} [TopologicalSpace Q]
-
 
 def constantContractibleLoops : C(Q, ContractibleContinuousLoop Q) :=
   ⟨fun q => ⟨constantLoops q, isContractibleLoop_constant q⟩,
@@ -93,4 +92,4 @@ theorem rfs_essential_short_family (g : SmoothRiemannianMetric I Q) :
       (γ.1.isLipschitz g) u).trans
       (hu.trans (mul_le_mul_of_nonneg_left hsq hK))
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+end DifferentialGeometry.RicciFlow.Extinction.Families

@@ -1,10 +1,9 @@
 import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.PositiveSpaceForm
 
-
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 universe u
 
@@ -38,7 +37,6 @@ private theorem mfderiv_subtype_val_tangentOpenEquiv
     tangentSpaceModelContinuousLinearEquiv (I := 𝓡 n) (x : Q) v
   rw [tangentSpaceModelContinuousLinearEquiv_symm_apply]
   exact tangentSpaceModelContinuousLinearEquiv_apply (I := 𝓡 n) (x : Q) v
-
 
 theorem roundSphereQuotient_metric_eq_of_projection_inner
     (D : RoundSphereQuotient A n) (g : SmoothRiemannianMetric (𝓡 n) D.Q)
@@ -81,7 +79,6 @@ theorem roundSphereQuotient_metric_eq_of_projection_inner
       congrArg₂ (fun a b => g.inner (D.proj (S.toSphere xW)) a b) (hd v) (hd w)
     _ = g.inner x v w := by rw [hx]
 
-
 theorem roundSphereQuotientUC_metric
     {Q : Type*} [TopologicalSpace Q] [ChartedSpace (EuclideanSpace ℝ (Fin n)) Q]
     [IsManifold (𝓡 n) ∞ Q] [T2Space Q] [SigmaCompactSpace Q]
@@ -116,7 +113,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M]
-
 
 theorem exists_roundSphereQuotient_metric
     (hcompact : CompactSpace M) (hconn : ConnectedSpace M) (hbdry : I.Boundaryless)
@@ -187,4 +183,4 @@ theorem exists_roundSphereQuotient_metric
     metric.inner (S.equiv x) (mfderiv I (𝓡 3) S.equiv x v) (mfderiv I (𝓡 3) S.equiv x w))
       hD).trans (hmetric x v w)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

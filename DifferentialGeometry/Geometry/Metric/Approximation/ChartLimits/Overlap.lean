@@ -14,7 +14,7 @@ noncomputable section
 open Set Filter Topology Manifold Metric
 open scoped ContDiff NNReal
 open DifferentialGeometry.CheegerGromovCompactness (MapCPConvergenceOn mapDerivNorm)
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 theorem exists_countable_open_cover_with_property
     {E : Type*} [TopologicalSpace E] [SecondCountableTopology E]
@@ -85,4 +85,4 @@ theorem pullbackMetricCoefficients_eq_bilinearComp_transition
   exact (DifferentialGeometry.Geometry.pullbackMetricCoefficients_fderiv_symm g b
     (a.mdifferentiableAt (by simp) hu.1) hu.2 v w).symm
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

@@ -3,62 +3,40 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GSa
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageJunctions74
 import DifferentialGeometry.Topology.Maps.RelativeInteriorRemoval
 
-/-!
-# Draft 74, `local_faces`, step 4: the local model of `M₂` at a residual face
-
-Lane S-JUNCTIONS (by S-JUNCTIONS4), G24 part 2 (suffix `_JN74`). On any rows `R` of a stage geometry
-with no cusp pieces (`IsEmpty (Fin n)`, the closed route), a residual face `Fl` and a point `x₀` of
-it, with `x₀ ∈ M₂` and the removal property `hKR` of the zero faces over `D₃`
-(`∂Z_i ∩ f₃⁻¹(D₃) ⊆ relInt_{M₁} f₃⁻¹(D₃)`):
-
-* `exists_faceModel_JN74`: an open `O ∋ x₀` inside the face neighbourhood on which
-  `M₂ = {residualFn ≥ 0}` and `{residualFn = 0} = Fl`.
-
-Zero face: the other zero pieces and the slim set are absent near `x₀` (`hKR`),
-`int Z = {ratio < 0}` by regularity, and the face is open in `∂Z_i` (components of the boundary
-manifold). New end: `hKR` keeps the zero pieces away, the other slim pieces are disjoint, the slim
-piece is `{fn ≤ 0}`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
 
-/-- The relative interior as an existence of an open set. -/
 theorem mem_relInt_iff_exists_open_JN74 {X : Type*} [TopologicalSpace X] {A S : Set X} {x : X} :
     x ∈ relInt A S ↔ x ∈ A ∧ ∃ O : Set X, IsOpen O ∧ x ∈ O ∧ O ∩ A ⊆ S :=
   DifferentialGeometry.Topology.mem_image_interior_preimage_val_iff
 
-/-- `M₂` is closed. -/
 theorem isClosed_M₂_JN74 {A : SmoothStageGeometry74 W E} (D : StageCutChoice74 A) :
     IsClosed D.M₂ :=
   isClosed_diff_relInt_GSAFE (isClosed_regionM1_GSAFE A.zero A.cusp) _
 
-/-- The slim set is closed when the slim pieces fill it. -/
 theorem isClosed_slimSet_JN74 {A : SmoothStageGeometry74 W E} {D : StageCutChoice74 A}
     (R : StageCutRows74 A D) : IsClosed D.slimSet := by
   rw [← R.slim.union_eq]
   exact isClosed_iUnion_of_finite fun j => (R.slimPieces.piece j).isClosed_range
 
-/-- `M₁` has no cusp part when there are no cusp pieces. -/
 theorem regionM1_eq_of_isEmpty_JN74 [IsEmpty (Fin n)] (Z : ZeroDomains W) (C : CuspCores W E) :
     regionM1 Z C = (interior (⋃ i, range (Z.piece i).map))ᶜ := by
   have h : (⋃ b, range (C.piece b).map) = ∅ := iUnion_of_empty _
   unfold regionM1
   rw [h, union_empty]
 
-/-- **The local model of `M₂` at a point of an unshared zero face.** -/
 theorem faceModel_zero_JN74 [IsEmpty (Fin n)] {A : SmoothStageGeometry74 W E}
     {D : StageCutChoice74 A} (R : StageCutRows74 A D)
     (hKR : ∀ i, pieceBoundary (A.zero.piece i) ∩ D.slimSet ⊆
@@ -137,7 +115,6 @@ theorem faceModel_zero_JN74 [IsEmpty (Fin n)] {A : SmoothStageGeometry74 W E}
       exact hr
     exact (Set.ext_iff.1 hOfeq x).1 ⟨hxOf, hxb⟩
 
-/-- **The local model of `M₂` at a point of a new slim end.** -/
 theorem faceModel_newEnd_JN74 [IsEmpty (Fin n)] {A : SmoothStageGeometry74 W E}
     {D : StageCutChoice74 A} (R : StageCutRows74 A D)
     (hKR : ∀ i, pieceBoundary (A.zero.piece i) ∩ D.slimSet ⊆
@@ -248,7 +225,6 @@ namespace SlimPiecesV2
 
 variable {Z : ZeroDomains W} {C : CuspCores W E} (S : SlimPiecesV2 W Z C)
 
-/-- **The face functions are regular on their faces.** -/
 theorem residualFn_mfderiv_ne_zero_JN74 (Fl : S.ResidualFace) {x : W.Carrier}
     (hx : x ∈ S.residualSet Fl) : mfderiv W.model 𝓘(ℝ, ℝ) (S.residualFn Fl) x ≠ 0 := by
   rcases Fl with ⟨F | F, hF⟩ | e
@@ -279,9 +255,6 @@ theorem residualFn_mfderiv_ne_zero_JN74 (Fl : S.ResidualFace) {x : W.Carrier}
 
 end SlimPiecesV2
 
-/-- **The local model of `M₂` at a point of a residual face** (zero face or new slim end): an open
-neighbourhood of the point in the face neighbourhood on which `M₂ = {h_F ≥ 0}` and the zero set of
-`h_F` is the face. -/
 theorem exists_faceModel_JN74 [IsEmpty (Fin n)] {A : SmoothStageGeometry74 W E}
     {D : StageCutChoice74 A} (R : StageCutRows74 A D) (F : JunctionFaceFacts74 A D R)
     (hKR : ∀ i, pieceBoundary (A.zero.piece i) ∩ D.slimSet ⊆
@@ -300,4 +273,4 @@ theorem exists_faceModel_JN74 [IsEmpty (Fin n)] {A : SmoothStageGeometry74 W E}
     exact (IsEmpty.false b).elim
   · exact faceModel_newEnd_JN74 R hKR e hx₀ hM
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

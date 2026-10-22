@@ -5,9 +5,7 @@ import DifferentialGeometry.Analysis.Integration.L2.Pairing.Algebra
 open DifferentialGeometry.TensorMetric (tensorInnerPointwise)
 open DifferentialGeometry.Geometry.Curvature
 
-
 noncomputable section
-
 
 open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle MeasureTheory
 open scoped Manifold Topology ContDiff BigOperators

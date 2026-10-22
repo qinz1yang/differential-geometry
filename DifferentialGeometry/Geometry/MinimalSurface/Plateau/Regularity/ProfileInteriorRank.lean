@@ -142,12 +142,6 @@ private theorem morrey_interior_rank_of_finite_restriction
     · simpa only [sub_zero, Function.comp_apply] using hΓ
     · exact hcover
 
-/-- The same confined Morrey disk in the completed profile metric has no
-interior branch points. Its closed-disk smooth extension, finite exceptional
-fibers and boundary singleton structure determine the original disk's regular
-value restriction. A nontrivial deck root is excluded in both analytic cases:
-coincident regular germs for the zero germ, and the actual paired slit for a
-nonzero nodal germ. No new minimizer or rank hypothesis is introduced. -/
 theorem interior_immersion_of_completed_profile
     {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]

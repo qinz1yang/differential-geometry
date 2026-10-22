@@ -3,7 +3,6 @@ import DifferentialGeometry.Geometry.Metric.Distance.RadialCutoff.ChartLipschitz
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.Calculus.ContDiff.RCLike
 
-
 noncomputable section
 
 namespace DifferentialGeometry.Geometry.Riemannian

@@ -2,23 +2,18 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.SurgeryExter
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.SurgeryExteriorParent
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.SurgeryExteriorLPC
 
-/-!
-# CP1-D8 (G4): the left side of a surgery time (Q5)
--/
-
 set_option autoImplicit false
 noncomputable section
-open Set Filter Topology Manifold DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint
+open Set Filter Topology Manifold DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology GC.LongTime
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {K : ℕ} {slices : ℕ → RegularSlice F.observation}
 
-/-- points outside the exterior region are exactly the images of interior points of the cores -/
 theorem notMem_region_iff_CPD8 {L : LateCutFamily F K slices} (E : PersistentCuspExterior L.cores)
     (t : ℝ) (ht : E.start ≤ t) (o : (postStage F.observation t).Carrier) :
     o ∉ E.region t ↔ ∃ (i : Fin L.cores.count) (c : (E.truncation i).core.Carrier),
@@ -39,4 +34,4 @@ theorem continuous_cuspZero_CPD8 {L : LateCutFamily F K slices} (E : PersistentC
   have := ((E.truncation i).cuspEmbedding q).contMDiff.continuous
   exact this.comp (continuous_id.prodMk continuous_const)
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

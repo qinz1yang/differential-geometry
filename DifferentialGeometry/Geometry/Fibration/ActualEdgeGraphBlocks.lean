@@ -1,26 +1,5 @@
 import DifferentialGeometry.Geometry.Fibration.ActualEdgeGraphKernel
 
-/-!
-# EGP06 (EG): the blocks of `R_i⁻¹π₂F` at a point of `{|η_i| ≤ 8Δ, t ≤ 8Δ}`, tag by tag
-
-Blueprint `master207B.tex`, EGP06 (B:5088–5139), proof. At a point `x` of the edge core of the
-reference `i` each block of the actual map `𝓔⁰ = cgpGlobalMap L Z` is, to first order at `x`, the
-model block of EGP06 evaluated at the actual coordinate `U_t = s_t c_t`:
-
-* `egp06_own_tag_KC4`: the own block `(ρ_i ζ_i η_i, ρ_i ζ_i)` equals `ρ_i (η_i, 1)` in value and
-  derivative (`ζ_i(x) = 1`, `dζ_i = 0`: `ζ_i ≤ 1` has a maximum at `x`).
-* `egp06_edge_tag_KC4` (listed edge `j ≠ i`): `ζ_j ≤ f(η_j/Δ)` near `x` with equality at `x`
-  (`t(x) ≤ 8Δ`), so `d(ζ_j − f(η_j/Δ))_x = 0` and the block is
-  `graphPacketModelBlock Δ s_j (s_jη_j)`
-  to first order; with EGP04's (EC) at `x` the block error is at most `4Bθ`, `B = 50(P† + 1)`.
-* `egp06_slim_tag_KC4` (listed slim `j`): `ζ_j = f_s(η_j/10⁵Δ)` on `B(j, 10⁶Δρ_j)`;
-  `egp06_zero_tag_KC4` (zero `k` meeting `D_i`): `ζ_k = Φ(η_k)` everywhere.
-* `egp06_unlisted_tag_KC4`: a tag whose cutoff support misses `x` and whose model block is zero
-  contributes nothing.
-* `EdgeFamily.coord_lipschitz_max_KC4`, `EdgeFamily.abs_deriv_le_max_KC4`: the coordinate bound
-  with `max(1 + σ, 0)` (no sign hypothesis on `σ`), giving `|dη_i(w)| ≤ 2` for `σ ≤ 1`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -28,7 +7,7 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -52,7 +31,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
 
 section Coordinate
 
-/-- The edge coordinate `η_j` is `max(1 + σ, 0)/ρ(j)`-Lipschitz (no sign hypothesis on `σ`). -/
 theorem EdgeFamily.coord_lipschitz_max_KC4
     (F : EdgeFamily X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc) {j : X} (hj : j ∈ F.centres)
     (y z : X) : |F.coord j y - F.coord j z| ≤ max (1 + σc) 0 / ρ j * dist y z := by
@@ -78,8 +56,6 @@ theorem EdgeFamily.coord_lipschitz_max_KC4
   change |C.coord y - C.coord z| ≤ max (1 + σc) 0 / ρ j * @dist X mX.toDist y z
   linarith
 
-/-- The derivative of the reference coordinate on a `ρ_i⁻²g`-unit vector:
-`|dη_i(w)| ≤ max(1 + σ, 0)` on the chart ball (no sign hypothesis on `σ`). -/
 theorem EdgeFamily.abs_deriv_le_max_KC4
     (F : EdgeFamily X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc) {i : X} (hi : i ∈ F.centres)
     {x : X} (hx : x ∈ ball i (100 * Δ * ρ i)) (w : TangentSpace 𝓘(ℝ, E3) x)
@@ -103,7 +79,6 @@ end Coordinate
 
 section Tags
 
-/-- The common block bound `B = 50(P† + 1)` of EGP06's model blocks. -/
 theorem egp06_block_bounds_KC4 :
     0 ≤ 50 * (egpProfileConst + 1) ∧ 50 * (edgeProfileDerivativeBound + 1) ≤
       50 * (egpProfileConst + 1) ∧ 50 * (sgpProfileBound + 1) ≤ 50 * (egpProfileConst + 1) ∧
@@ -114,9 +89,6 @@ theorem egp06_block_bounds_KC4 :
   have hPz : zeroProfileBound ≤ egpProfileConst := (le_max_right _ _).trans (le_max_right _ _)
   refine ⟨by linarith, by linarith, by linarith, by linarith⟩
 
-/-- **The own block at a core point.** At `x ∈ B(i, 100Δρ_i)` with `|η_i(x)| ≤ 8Δ` and
-`t(x) ≤ 8Δ`, the own block of `R_i⁻¹𝓔⁰` and its derivative equal EGP06's own model block
-`(η_i, 1)` and its derivative. -/
 theorem egp06_own_tag_KC4
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (hΔ : 0 < Δ)
@@ -171,10 +143,6 @@ theorem egp06_own_tag_KC4
     inv_smul_smul₀ hri.ne', one_mul, one_mul]
   exact ⟨rfl, rfl⟩
 
-/-- **A listed edge block at a core point.** For `j ∈ J_e`, `j ≠ i`, at `x ∈ B(j, 100Δρ_j)` with
-`t(x) ≤ 8Δ`, EGP04's (EC) at `x` with sign `σ = sgn_j` and translation `c_j` (`|σ| ≤ 1`), and
-`|dη_i(w)| ≤ 2`: the block of `R_i⁻¹𝓔⁰` and its derivative differ from EGP06's model block
-`graphPacketModelBlock Δ s_j (σa + c_j)` at `a = η_i(x)` by at most `4Bθ`, `B = 50(P† + 1)`. -/
 theorem egp06_edge_tag_KC4
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (hΔ : 1 ≤ Δ)
@@ -264,10 +232,6 @@ theorem egp06_edge_tag_KC4
     (fun y => (hb y).1.trans hBe) (fun y => (hb y).2.trans hBe) hθ1 hri.ne' hu hdu hσ hda hcomp
     hv hd
 
-/-- **A listed slim block at a point of its chart ball.** For `j ∈ J_s` at
-`x ∈ B(j, 10⁶Δρ_j)` (where `ζ_j = f_s(η_j/10⁵Δ)`), EGP04's (EC) at `x` with sign `σ = sgn_j`,
-translation `c_j` (`|σ| ≤ 1`) and `|dη_i(w)| ≤ 2`: the block of `R_i⁻¹𝓔⁰` and its derivative differ
-from EGP06's model block `sgpModelBlock (10⁵Δ) s_j (σa + c_j)` at `a = η_i(x)` by at most `4Bθ`. -/
 theorem egp06_slim_tag_KC4 {Lmax : ℝ}
     (L : LocalChartFamilyQ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (hΔ : 1 ≤ Δ) {i : X}
@@ -305,7 +269,6 @@ theorem egp06_slim_tag_KC4 {Lmax : ℝ}
     exact (fc18_slim_row L.toLocalChartFamily hΔ0 hjc).2.2.2.contMDiffAt
       (isOpen_ball.mem_nhds hxj)
   have hcd : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) cj x := hcc.mdifferentiableAt (by simp)
-  -- the slim cutoff is its profile on the chart ball
   have hcut : ∀ y ∈ ball j (10 ^ 6 * Δ * ρ j),
       L.slim.cutoff j y = sgpProfile (10 ^ 5 * Δ) (cj y) := by
     intro y hy
@@ -361,10 +324,6 @@ theorem egp06_slim_tag_KC4 {Lmax : ℝ}
     (fun y => (hb y).1.trans hBs) (fun y => (hb y).2.trans hBs) hθ1 hri.ne' hu hdu hσ hda hcomp
     hv hd
 
-/-- **A zero block meeting `D_i`.** For a zero support `k` meeting `D_i` (zero ratio
-`s₀ = R_k/ρ_i ≥ 1`, LC80's radial coordinate differentiable at `x`), EGP04's (EC) at `x` with
-sign `σ`, translation `c_k` (`|σ| ≤ 1`) and `|dη_i(w)| ≤ 2`: the block of `R_i⁻¹𝓔⁰` and its
-derivative differ from EGP06's model block `zeroModelBlock s₀ (σa + c_k)` by at most `4Bθ`. -/
 theorem egp06_zero_tag_KC4
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) {i : X}
@@ -446,8 +405,6 @@ theorem egp06_zero_tag_KC4
     (fun y => (hb y).1.trans hBz) (fun y => (hb y).2.trans hBz) hθ1 hri.ne' hu hdu hσ hda hcomp
     hv hd
 
-/-- **An inactive tag.** A tag whose cutoff support misses `x` and whose model block is the zero
-function contributes nothing: value and derivative errors vanish. -/
 theorem egp06_unlisted_tag_KC4
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (i : X)

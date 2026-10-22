@@ -1,32 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspTorusClauseBCF
 
-/-!
-# BCF03's cusp dichotomy, point-set part (lane S-BCF134c, suffix `_BCF`; text v3.1 G7 part 2)
-
-Blueprint BCF03: "If `H_b` meets `X₃`, BCF01 already identifies it with a whole torus boundary
-fiber of `S` [...]. Otherwise it is disjoint from `S` and remains an entire component of `∂M₂`.
-[...] `H_b` is disjoint from `P`, hence `H_b ⊂ R`, and a whole smooth boundary component of `R`."
-
-Everything of this that is point-set topology on the delivered objects (no smoothness of `M₂`, no
-face count), on ANY slim cut or the arc form:
-
-* generic: `eq_connectedComponentIn_of_closed_split_BCF` (a preconnected closed `H ⊆ F ⊆ H ∪ Q`, `Q`
-  closed and disjoint from `H`, is the connected component of `F` at any of its points),
-  `isClosed_sdiff_relInterior_BCF`, `relInterior_subset_BCF`, `frontier_remainder_subset_BCF`
-  (`∂(M \ int_M P) ⊆ ∂M ∪ P` for closed `M`, `P`);
-* `BoundaryGaf02ChainE.isPreconnected_cuspFront_BCF`: a cusp front is connected (the smooth
-  `T² × [0,1]` of BCG06);
-* `BoundaryActualZeroDomains_BIFc.isClosed_slimPieceOf_BCF`: the slim piece of a compact cut is
-  closed;
-* **`BoundaryGaf02ChainE.cuspFront_component_frontier_M₂_BCF`** (L1): a cusp front disjoint from
-  `X₃` lies in `∂M₂`, is disjoint from `S`, and IS a connected component of `∂M₂`;
-* **`BoundaryGaf02ChainE.cuspFront_component_frontier_remainder_BCF`** (L2, arc form): if moreover
-  the edge piece is closed (BCF02's compactness) and misses the front (the disk count of a torus
-  face, FC40 on the BCF03 partition — the inputs left to those rows), then the front is a
-  connected component of `∂R_c`, lies in `R_c` and misses `P_e`: the right branch of the frozen
-  dichotomy.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -34,8 +7,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -44,8 +17,6 @@ section Generic
 
 variable {X : Type*} [TopologicalSpace X]
 
-/-- A closed preconnected `H ⊆ F ⊆ H ∪ Q` with `Q` closed and disjoint from `H` is the connected
-component of `F` at each of its points. -/
 theorem eq_connectedComponentIn_of_closed_split_BCF {H Q F : Set X} (hHc : IsClosed H)
     (hQc : IsClosed Q) (hHQ : Disjoint H Q) (hH : IsPreconnected H) (hHF : H ⊆ F)
     (hF : F ⊆ H ∪ Q) {p : X} (hp : p ∈ H) : H = connectedComponentIn F p := by
@@ -58,12 +29,10 @@ theorem eq_connectedComponentIn_of_closed_split_BCF {H Q F : Set X} (hHc : IsClo
   · exact h
   · exact absurd (h hpF) (Set.disjoint_left.mp hHQ hp)
 
-/-- The relative interior of `Z` in `Y` lies in `Z`. -/
 theorem relInterior_subset_BCF {Y Z : Set X} : relInterior_BIF Y Z ⊆ Z := fun x hx => by
   obtain ⟨hxY, O, -, hxO, hO⟩ := mem_relInterior_iff_BCF.mp hx
   exact hO ⟨hxO, hxY⟩
 
-/-- `M \ int_M A` is closed for a closed `M`. -/
 theorem isClosed_sdiff_relInterior_BCF {M : Set X} (hM : IsClosed M) (A : Set X) :
     IsClosed (M \ relInterior_BIF M A) := by
   have h : M \ relInterior_BIF M A = Subtype.val '' (interior (Subtype.val ⁻¹' A : Set M))ᶜ := by
@@ -78,7 +47,6 @@ theorem isClosed_sdiff_relInterior_BCF {M : Set X} (hM : IsClosed M) (A : Set X)
   rw [h]
   exact hM.isClosedEmbedding_subtypeVal.isClosedMap _ isOpen_interior.isClosed_compl
 
-/-- **The frontier of the remainder**: `∂(M \ int_M P) ⊆ ∂M ∪ P` for closed `M` and `P`. -/
 theorem frontier_remainder_subset_BCF {M P : Set X} (hM : IsClosed M) (hP : IsClosed P) :
     frontier (M \ relInterior_BIF M P) ⊆ frontier M ∪ P := by
   intro x hx
@@ -121,7 +89,6 @@ variable {Φ : BoundaryInteriorSlots_BIF S} {D : BoundaryAugmentedData S Φ} {Kj
   {Ξ Sg eg c cw : Fin 3 → ℝ} {bcut bder κ : ℝ}
   {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ} {Bs : BoundaryGaf02BasesV2 C}
 
-/-- **The slim piece of a compact cut is closed** (properness of `f₃|X₃`, `S ⊆ M₁` closed). -/
 theorem isClosed_slimPieceOf_BCF (Z : BoundaryActualZeroDomains_BIFc C Bs)
     {Kset : Set (BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count))}
     (hK : IsCompact Kset) (hKB : Kset ⊆ Bs.base 2) : IsClosed (Bs.slimPieceOf_BIFc Kset) := by
@@ -145,8 +112,6 @@ namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-/-- **A cusp front is connected and nonempty** (the smooth `T² × [0,1]` of BCG06: the front is the
-image of `T² × {1}`). -/
 theorem isConnected_cuspFront_BCF {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
     (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
@@ -184,7 +149,6 @@ theorem isConnected_cuspFront_BCF {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 100
     exact isConnected_univ.prod isConnected_singleton
   exact hP.image _ (continuous_subtype_val.comp D.continuous).continuousOn
 
-/-- A cusp front is preconnected. -/
 theorem isPreconnected_cuspFront_BCF {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
     (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
@@ -192,9 +156,6 @@ theorem isPreconnected_cuspFront_BCF {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 
     IsPreconnected (C.toChain.cuspFront_BIF i) :=
   (C.isConnected_cuspFront_BCF hrd hrd4 hrdc hprem hθ i).isPreconnected
 
-/-- **The closed split of `∂M₂` at a cusp front off `X₃`**: for a front `H` disjoint from `X₃` there
-is a closed `Q` disjoint from `H` with `S ⊆ Q` and `H ⊆ ∂M₂ ⊆ H ∪ Q` (`Q` = the other faces and
-fronts of `∂M₁` together with the slim piece; F4c, G3). -/
 theorem cuspFront_split_BCF {Bs : BoundaryGaf02BasesV2 C.toChain}
     (Z : BoundaryActualZeroDomains_BIFc C.toChain Bs) {rd : ℝ} (hrd : 0 < rd)
     (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
@@ -244,9 +205,6 @@ theorem cuspFront_split_BCF {Bs : BoundaryGaf02BasesV2 C.toChain}
       · exact Or.inr (Or.inl (mem_iUnion.mpr ⟨⟨t, hti⟩, ht⟩))
     · exact Or.inr (Or.inr (hSc.frontier_subset hx2))
 
-/-- **L1: a cusp front off `X₃` is a whole connected component of `∂M₂`** (and misses `S`): the
-first half of the right branch of BCF03's dichotomy ("remains an entire component of `∂M₂`"),
-for ANY slim cut. -/
 theorem cuspFront_component_frontier_M₂_BCF {Bs : BoundaryGaf02BasesV2 C.toChain}
     (Z : BoundaryActualZeroDomains_BIFc C.toChain Bs) {rd : ℝ} (hrd : 0 < rd)
     (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
@@ -265,11 +223,6 @@ theorem cuspFront_component_frontier_M₂_BCF {Bs : BoundaryGaf02BasesV2 C.toCha
   exact ⟨hHF, hHQ.mono_right hSQ, eq_connectedComponentIn_of_closed_split_BCF (hcl (Sum.inr i)) hQc
     hHQ (C.isPreconnected_cuspFront_BCF hrd hrd4 hrdc hprem hθ i) hHF hF hp⟩
 
-/-- **L2: the right branch of BCF03's cusp dichotomy** (arc form): a cusp front off `X₃` whose torus
-face carries no horizontal disk (`H_b ∩ P_e = ∅`) and whose edge piece is closed (BCF02) is a whole
-connected component of `∂R_c`, lies in `R_c` and misses `P_e`. The two inputs `hPe`, `hdisk` are
-exactly what this lane cannot supply: BCF02's compactness of `P_e` and the disk count of a torus
-(FC40 on the BCF03 partition). -/
 theorem cuspFront_component_frontier_remainder_BCF {Bs : BoundaryGaf02BasesV2 C.toChain}
     (Z : BoundaryActualZeroDomains_BIFc C.toChain Bs) {rd : ℝ} (hrd : 0 < rd)
     (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)

@@ -1,31 +1,17 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.PreparedClosedBirthClass
 
-/-!
-# PreparedClosedBirthClass 的 `∀ mmod` 导出孪生（车道 C12-3，后缀 `_C12P`）
-
-事实（`PreparedClosedBirthClass.lean:40–178` 私有引擎）：class preparer `prepare` 的 order 请求是任意
-`ℕ`——原证明请求 `max (max mAnal mS) 2`，内部用 `mAnal ≤ modelOrder`（analytic 的 `mcap`）与
-`mS ≤ modelOrder`（S16 uniform packet），导出时只留 `2 ≤ modelOrder`（`:401` 公开形）。
-本文件是两层定理的孪生（新名字，原文件不动）：请求改成 `max (max mAnal mS) (max 2 mmod)`，
-导出多一条 `mmod ≤ p₀.modelOrder`（`mmod` 由调用方在 `P g` 之前给定；`Dstar` 原本就任意）。
-其余陈述、证明逐字。
-* `exists_prepared_class_native_order_C12P`（私有引擎孪生，certificate 泛型）；
-* `exists_prepared_class_distance_order_C12P`（`:401` 公开形孪生）。
--/
-
 set_option autoImplicit false
 noncomputable section
 
-open Set DifferentialGeometry DifferentialGeometry.PDE.RicciFlow
+open Set DifferentialGeometry DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff NNReal
 
-namespace GC.GeneralFlow
+namespace DifferentialGeometry.RicciFlow.Surgery
 universe u
 
-/-- **私有引擎的 `∀ mmod` 孪生**：`2 ≤ p₀.modelOrder` 之后多 `mmod ≤ p₀.modelOrder`。 -/
 theorem exists_prepared_class_native_order_C12P
     (Dstar εReserve : ℝ) (mmod : ℕ) (hDstar : 0 < Dstar) (hεReserve : 0 < εReserve)
     (certificate : RetainedCoreHistory.{u} → Prop)
@@ -168,9 +154,6 @@ theorem exists_prepared_class_native_order_C12P
     exact ⟨hnc, control p₀ δb ρb hacc hrad hord hδAnalB hρAnalBound hrec
       V IV pV records hVB hclass hnc⟩
 
-
-/-- **`:401` 公开形的 `∀ mmod` 孪生**（distance-scalar certificate）：`2 ≤ p₀.modelOrder` 之后多
-`mmod ≤ p₀.modelOrder`；`Dstar` 任意（原本就是）。 -/
 theorem exists_prepared_class_distance_order_C12P
     (Dstar εReserve : ℝ) (mmod : ℕ) (hDstar : 0 < Dstar) (hεReserve : 0 < εReserve)
     (Cdist : ℝ≥0)
@@ -244,4 +227,4 @@ theorem exists_prepared_class_distance_order_C12P
       (K.toHistory.event i).HasUniformDistanceScalar Cdist) fixed recenter
     prepareClass.toNative ε C1 C2 C1s C2s Cs τmin Cbirth Ctime Cgrad hε hstr analytic P g
 
-end GC.GeneralFlow
+end DifferentialGeometry.RicciFlow.Surgery

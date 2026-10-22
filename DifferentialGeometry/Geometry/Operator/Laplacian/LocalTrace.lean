@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Laplacian
 
-
 noncomputable section
 
 namespace DifferentialGeometry.Geometry.Operator

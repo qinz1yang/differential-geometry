@@ -1,14 +1,5 @@
 import DifferentialGeometry.Topology.Manifold.OneManifold.DoubleManifold
 
-/-!
-# The upper sheet of the double
-
-`doubleIncl x = (x, bdryFn x)` embeds `M` as the upper sheet of `Double M`. In the charts of `M`
-and of the double it is `y ↦ c · y₀` with `c ≠ 0` (`c = 1` over the interior, `c = 1 / r` at a
-boundary point), so it is smooth with nonvanishing derivative. The double of a connected `M` is
-connected (upper and lower sheets meet over the boundary).
--/
-
 set_option autoImplicit false
 
 open Set Filter
@@ -21,13 +12,11 @@ namespace DifferentialGeometry.Topology.Manifold.OneManifold
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanHalfSpace 1) M]
   [IsManifold (𝓡∂ 1) ∞ M] [CompactSpace M] [T2Space M]
 
-/-- The upper sheet `x ↦ (x, bdryFn x)` of the double. -/
 def doubleIncl (x : M) : Double M :=
   ⟨(x, bdryFn x), by
     change |bdryFn x| = bdryFn x
     exact abs_of_nonneg (bdryFn_nonneg x)⟩
 
-/-- The lower sheet `x ↦ (x, -bdryFn x)` of the double. -/
 def doubleInclNeg (x : M) : Double M :=
   ⟨(x, -bdryFn x), by
     change |-bdryFn x| = bdryFn x

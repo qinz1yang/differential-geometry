@@ -1,10 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.SmallResidualRows
 
-/-!
-The produced external small packet has invariant quantitative fields on its original source.
-Its same scale and same selected zero radius supply actual original smooth cutoff consumers.
--/
-
 set_option autoImplicit false
 
 noncomputable section

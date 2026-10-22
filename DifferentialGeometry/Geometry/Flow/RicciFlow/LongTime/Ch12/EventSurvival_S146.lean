@@ -1,23 +1,15 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.EventSurvival_S140
 
-/-!
-# CH12-S146, group 1a: forward survival of a point through ONE event (G1c of S140)
-
-`event_survival_S146` = the slab forward estimate `hslab` (S137 `slab_forward_ball_S137` at `E.incoming`, `E.terminal`,
-an inline binder) + `terminal_ball_survives_S140`.  The protected ball is the OPEN ball `B_out(q, A)` produced by the
-barrier, and survivors are measured strictly inside it (`exp(9 Kb (s-a)) ℓ < A`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Riemannian
+  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Riemannian
   DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -52,4 +44,4 @@ theorem event_survival_S146 {P Q : OrientedThreeStage.{u}} {a s : ℝ} (E : Metr
   obtain ⟨y, hy1, hy2⟩ := terminal_ball_survives_S140 E hcross' hr0 hmid hprot' w' hd
   exact ⟨y, hw' ▸ hy2, hy1⟩
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

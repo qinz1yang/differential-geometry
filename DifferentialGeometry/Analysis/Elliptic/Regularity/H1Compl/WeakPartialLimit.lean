@@ -4,7 +4,6 @@ import DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.L2
 import Mathlib.Analysis.Normed.Operator.Extend
 import Mathlib.MeasureTheory.Function.LpSpace.Complete
 
-
 noncomputable section
 
 open Bundle Manifold Set MeasureTheory Filter Topology Function

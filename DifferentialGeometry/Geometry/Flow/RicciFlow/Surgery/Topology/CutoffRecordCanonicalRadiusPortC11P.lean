@@ -1,26 +1,13 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.CutoffRecordConcatenation
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffRecordAccuracy
 
-/-!
-# S-CH11-FIX7 port of astra `CutoffRecordCanonicalRadius`（`PortC11P`）
-
-来源：donor `CutoffRecordCanonicalRadius.lean`（Jui-Hui `chapter11-astra` @ `a73e4bdbfd`）。
-donor 文本在本树有 1 个 parse error（`exists_canonical_radius_records_at_join` 陈述里的
-struct-instance 续行）；本 port 只做 elaboration 层面修补（no statement / definition /
-proof idea altered）：
-* 陈述里 `q.spliceAfter { q with neckRadius := fun _ => ρ,` 换行后接 `neckRadius_pos := …`
-  在本树 parse 不过，改成同一个 struct-instance 写在一行；证明里 `let future` 同样改法。
--/
-
 set_option autoImplicit false
 noncomputable section
 open Set
-namespace GC.GeneralFlow
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
-/-- A positive radius chosen after a known analytic threshold and before a
-new event can also respect the existing radius at the join. -/
 theorem exists_canonical_radius_below {R q : ℝ} (hR : 0 < R) (hq : 0 < q) :
     ∃ ρ : ℝ, 0 < ρ ∧ ρ ≤ R ∧ q ≤ (ρ ^ 2)⁻¹ := by
   let ρ := min R (Real.sqrt q⁻¹)
@@ -74,9 +61,6 @@ private theorem affine_future_neckRadius_budget
   exact ((translate_cutoff_parameters_eval pK (H.time (Fin.last H.eventCount))
     (K.time i.succ) (K.toHistory.time_nonneg _)).2.1).trans_le (hcut i)
 
-/-- Enlarge only the new records' parameter radius to the prospectively chosen
-constant. Every old radius value and all six actual geometric data fields are
-retained; the joined radius is antitone by the true boundary inequality. -/
 theorem exists_canonical_radius_records_at_join
     {H K J : RetainedCoreHistory.{u}}
     (A : AffineEventPrefix K J (H.time (Fin.last H.eventCount)) H.eventCount
@@ -152,4 +136,4 @@ theorem exists_canonical_radius_records_at_join
       rfl rfl rfl rfl HEq.rfl rfl rfl rfl rfl
       (R i).static (S i).static (hS i).2.2.2.2.2 (hwin i)
 
-end GC.GeneralFlow
+end DifferentialGeometry.RicciFlow.Surgery

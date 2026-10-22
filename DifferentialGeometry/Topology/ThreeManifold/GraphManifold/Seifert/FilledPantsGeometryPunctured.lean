@@ -1,35 +1,16 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPantsGeometrySeam
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPantsGeometryRegressions
 
-/-!
-# The punctured block chart
-
-Lane A5 (design `docs/geometrization/handoffs/20261004-design-a5-filled-pants-assembly.md`, §1,
-§3.1 and §3.3 step 1, with review 21 §1.3 and §4.1). Let `C` be charts of a block with `d.k = 3`
-whose fillings all sit at inner holes, with positive first slope coordinate. For a filling `m` with
-centre `c = C.tubeCentre m` (`± 3/2`), X13's seam model is `seamFwd` (`seamModel_eq_seamFwd`), so
-on the collar `1/2 < |ζ - c| < C.collarRadius m` the tube composed with the seam inverse
-`C.seamInv m = seamBwd` is the product chart (`tubeMap_seamInv`). The punctured chart
-`C.puncturedChart hk : ℂ × S¹ → W.pieceInterior ⊤` is the product chart over `planarOpen d.k` and
-`tube m ∘ seamInv m` over the punctured collar `0 < |ζ - c| < C.collarRadius m`
-(`puncturedChart_of_mem_planarOpen`, `puncturedChart_of_collar`), a local diffeomorphism at every
-point of `C.puncturedDomain` (`isLocalDiffeomorphAt_puncturedChart`), injective there
-(`puncturedChart_injOn`), never on a central fibre `tube m (0, w)`
-(`puncturedChart_ne_tubeMap_zero`),
-and every point of the interior is in its image or on a central fibre (`exists_puncturedChart_eq`).
-The collar radius is capped at `3/2`, so distinct collars are disjoint.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 open Set
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold GC.Geometry
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Geometry
 open scoped Manifold ContDiff Topology ComplexConjugate
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 variable {W : CompactCarrier.{u}} {d : SeifertData}
 
@@ -517,4 +498,4 @@ end Punctured
 
 end SeifertBlockCharts
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

@@ -1,12 +1,5 @@
 import DifferentialGeometry.Geometry.Comparison.FiniteMetric.RiemannianHingeSegments
 
-/-!
-# Consumer of the segment-input hinge (CM5.b, LFR21 G3)
-
-The three-point hinge for a complete `C³` metric (`r = 2`, the lowest covered order) with
-`sec ≥ 0`, and its cosine form: `g_o(u, v) ≤ cos θ̃`, `θ̃` the comparison angle at `o`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -28,8 +21,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
 
-/-- Three-point hinge for a complete `C³` metric with `sec ≥ 0`, cosine form: the unit directions
-`u, v` of minimizing geodesics from `o` to `y, z` satisfy `g_o(u, v) ≤ cos θ̃(o; y, z)`. -/
 theorem inner_le_cos_comparisonAngle_of_points_C3
     (g : ContMDiffRiemannianMetric I 3 E (TangentSpace I : M → Type _))
     (hnorm : ∀ (x : M) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w)))

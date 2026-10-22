@@ -1,32 +1,13 @@
 import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspBoundaryInverse
 import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarLevelTorus
 
-/-!
-# The collar height is `C¹` up to the boundary and transverse to it (F-e, E6(i) input)
-
-For a cusp embedding `e : CuspEmbedding W g K δ X` let `z = height ∘ e⁻¹`, i.e.
-`z y = (invFunOn e.toFun cuspDomain y).2.val 0` (lane B-5a's `C¹` inverse up to the boundary).
-
-* `CuspEmbedding.contMDiffOn_height`, `CuspEmbedding.height_apply`, `height_nonneg`: `z` is `C¹`
-  on the open collar `e '' cuspDomain` (boundary included), `z (e p) = p.2.val 0`, `z ≥ 0`.
-* `CuspEmbedding.mfderiv_height_pos_of_mem`: at a point of `X = e (T² × {0})`, `dz v > 0` for
-  every chart vector `v` with `v 0 > 0` (an inward vector). Proof: `z ∘ ψ⁻¹` has a minimum on the
-  half space at `ψ y`, so `dz ≥ 0` on inward vectors and `dz = 0` on the boundary hyperplane;
-  `dz ≠ 0` because `dz ∘ de = d(height) ≠ 0`.
-* `CuspEmbedding.continuousOn_mfderiv_height_apply`: `y ↦ dz_y (V y)` is continuous on the open
-  collar for every smooth vector field `V`.
-* `CuspEmbedding.exists_pos_on_collar`: a function continuous on the open collar and positive on
-  `X` is positive on a uniform collar `e (T² × [0, s₀])`, `0 < s₀ ≤ 1` (applied to `dz (V)` for a
-  smooth field `V` inward at the boundary).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Filter
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold
   DifferentialGeometry.Topology.Manifold
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -36,7 +17,6 @@ universe u
 variable {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {δ : ℝ}
   {X : Set W.Carrier}
 
-/-- The collar height is `C¹` on the open collar, boundary included. -/
 theorem CuspEmbedding.contMDiffOn_height (e : CuspEmbedding W g K δ X) :
     ContMDiffOn W.model 𝓘(ℝ, ℝ) 1 (fun y => (invFunOn e.toFun cuspDomain y).2.val 0)
       (e.toFun '' cuspDomain) :=
@@ -51,8 +31,6 @@ theorem CuspEmbedding.height_nonneg (e : CuspEmbedding W g K δ X) (y : W.Carrie
     0 ≤ (invFunOn e.toFun cuspDomain y).2.val 0 :=
   (invFunOn e.toFun cuspDomain y).2.2
 
-/-- **Transversality of the height at the boundary torus.** At a point of `X`, the derivative of
-the collar height is positive on every inward chart vector. -/
 theorem CuspEmbedding.mfderiv_height_pos_of_mem (e : CuspEmbedding W g K δ X) {y : W.Carrier}
     (hy : y ∈ X) {v : EuclideanSpace ℝ (Fin 3)} (hv : 0 < v 0) :
     0 < (show ℝ from
@@ -69,7 +47,6 @@ theorem CuspEmbedding.mfderiv_height_pos_of_mem (e : CuspEmbedding W g K δ X) {
   have hzd : MDifferentiableAt W.model 𝓘(ℝ, ℝ) z (e.toFun p) :=
     (e.contMDiffOn_height.contMDiffAt (hU.mem_nhds hyU)).mdifferentiableAt (by simp)
   set L : EuclideanSpace ℝ (Fin 3) →L[ℝ] ℝ := mfderiv W.model 𝓘(ℝ, ℝ) z (e.toFun p) with hLdef
-  -- the chart at the boundary point
   have hby : W.model.IsBoundaryPoint (e.toFun p) := (e.boundary_preimage hp).mpr rfl
   have hrange := CompactCarrier.range_model_eq_of_isBoundaryPoint W hby
   set ψ := extChartAt W.model (e.toFun p) with hψ
@@ -79,7 +56,6 @@ theorem CuspEmbedding.mfderiv_height_pos_of_mem (e : CuspEmbedding W g K δ X) {
     have hsub := frontier_le_subset_eq (continuous_const (y := (0 : ℝ)))
       ((EuclideanSpace.proj (0 : Fin 3)).continuous) h
     exact hsub.symm
-  -- `z ∘ ψ⁻¹` has a minimum on the half space at `ψ y`
   have hfd : HasFDerivWithinAt (writtenInExtChartAt W.model 𝓘(ℝ, ℝ) (e.toFun p) z) L
       (range W.model) (ψ (e.toFun p)) := hzd.hasMFDerivAt.2
   have hmin : IsLocalMinOn (writtenInExtChartAt W.model 𝓘(ℝ, ℝ) (e.toFun p) z)
@@ -107,7 +83,6 @@ theorem CuspEmbedding.mfderiv_height_pos_of_mem (e : CuspEmbedding W g K δ X) {
     have h2 := hnonneg (-w) (by simp [hw])
     rw [map_neg] at h2
     linarith
-  -- `L ≠ 0`: `L ∘ de = d(height)`
   have hLne : L ≠ 0 := by
     intro hL0
     have hed : MDifferentiableAt halfCollarModel W.model e.toFun p :=
@@ -134,7 +109,6 @@ theorem CuspEmbedding.mfderiv_height_pos_of_mem (e : CuspEmbedding W g K δ X) {
       PiLp.single_eq_same] at h1
     have h2 : (0 : ℝ) = 1 := h1
     exact zero_ne_one h2
-  -- `L = L(b) · proj₀` with `L(b) > 0`
   set b : EuclideanSpace ℝ (Fin 3) := EuclideanSpace.single 0 1 with hbdef
   have hdecomp : ∀ w : EuclideanSpace ℝ (Fin 3), L w = w 0 * L b := by
     intro w
@@ -153,8 +127,6 @@ theorem CuspEmbedding.mfderiv_height_pos_of_mem (e : CuspEmbedding W g K δ X) {
   rw [hdecomp v]
   exact mul_pos hv hLb
 
-/-- The derivative of the collar height along a smooth field is continuous on the open
-collar. -/
 theorem CuspEmbedding.continuousOn_mfderiv_height_apply (e : CuspEmbedding W g K δ X)
     {V : (y : W.Carrier) → TangentSpace W.model y}
     (hV : ContMDiff W.model W.model.tangent ∞
@@ -174,36 +146,34 @@ theorem CuspEmbedding.continuousOn_mfderiv_height_apply (e : CuspEmbedding W g K
     mfderivWithin W.model 𝓘(ℝ, ℝ) z (e.toFun '' cuspDomain) y (V y)
   rw [mfderivWithin_of_isOpen hU hy]
 
-/-- **A uniform collar.** A function continuous on the open collar and positive on `X` is
-positive on `e (T² × [0, s₀])` for some `0 < s₀ ≤ 1`. -/
 theorem CuspEmbedding.exists_pos_on_collar (e : CuspEmbedding W g K δ X) {G : W.Carrier → ℝ}
     (hG : ContinuousOn G (e.toFun '' cuspDomain)) (hX : ∀ y ∈ X, 0 < G y) :
-    ∃ s₀ : ℝ, 0 < s₀ ∧ s₀ ≤ 1 ∧ ∀ x : Torus, ∀ s ∈ Icc (0 : ℝ) s₀,
+    ∃ s₀ : ℝ, 0 < s₀ ∧ s₀ ≤ 1 ∧ ∀ x : Topology.Torus, ∀ s ∈ Icc (0 : ℝ) s₀,
       0 < G (e.toFun (x, halfSpaceOneLift s)) := by
-  set G' : Torus × ℝ → ℝ := fun q => G (e.toFun (q.1, halfSpaceOneLift q.2)) with hGdef
-  set D₀ : Set (Torus × ℝ) := univ ×ˢ Icc (0 : ℝ) 1 with hD₀
+  set G' : Topology.Torus × ℝ → ℝ := fun q => G (e.toFun (q.1, halfSpaceOneLift q.2)) with hGdef
+  set D₀ : Set (Topology.Torus × ℝ) := univ ×ˢ Icc (0 : ℝ) 1 with hD₀
   have hD₀c : IsCompact D₀ := isCompact_univ.prod isCompact_Icc
   have hmem : ∀ q ∈ D₀, ((q.1, halfSpaceOneLift q.2) : CuspHalfSpace) ∈ cuspDomain := by
     intro q hq
     change (halfSpaceOneLift q.2).1 0 < cuspDepth
     rw [halfSpaceOneLift_val_zero, max_eq_left hq.2.1]
     exact hq.2.2.trans_lt (by norm_num [cuspDepth])
-  have hφc : ContinuousOn (fun q : Torus × ℝ => e.toFun (q.1, halfSpaceOneLift q.2)) D₀ :=
+  have hφc : ContinuousOn (fun q : Topology.Torus × ℝ => e.toFun (q.1, halfSpaceOneLift q.2)) D₀ :=
     e.contMDiffOn.continuousOn.comp
       (contMDiffOn_cuspVertical.continuousOn.mono (prod_mono subset_rfl fun s hs => hs.1))
       hmem
   have hGc : ContinuousOn G' D₀ := hG.comp hφc fun q hq => mem_image_of_mem _ (hmem q hq)
-  have hG0 : ∀ x : Torus, 0 < G' (x, 0) := by
+  have hG0 : ∀ x : Topology.Torus, 0 < G' (x, 0) := by
     intro x
     have h0 : halfSpaceOneLift 0 = halfZero := by
       apply Subtype.ext
       ext i
       fin_cases i
-      simp [halfSpaceOneLift_val_zero, halfZero, halfPoint]
+      simp [halfSpaceOneLift_val_zero, halfZero, halfSpacePoint]
     change 0 < G (e.toFun (x, halfSpaceOneLift 0))
     rw [h0]
     exact hX _ ((Set.ext_iff.mp e.boundary_image _).mp ⟨x, rfl⟩)
-  set Kbad : Set (Torus × ℝ) := D₀ ∩ G' ⁻¹' Iic 0 with hKbad
+  set Kbad : Set (Topology.Torus × ℝ) := D₀ ∩ G' ⁻¹' Iic 0 with hKbad
   have hKc : IsCompact Kbad := hD₀c.of_isClosed_subset
     (hGc.preimage_isClosed_of_isClosed hD₀c.isClosed isClosed_Iic) inter_subset_left
   rcases Kbad.eq_empty_or_nonempty with hE | hNE

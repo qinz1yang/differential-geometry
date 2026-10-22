@@ -3,19 +3,16 @@ import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusDecomposi
 
 set_option autoImplicit false
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold GC.Seifert GC.Topology
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology
 open DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology Set
+open DifferentialGeometry.RicciFlow.Surgery.Topology Set
 open scoped Manifold ContDiff
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {K : ℕ} {slices : ℕ → RegularSlice F.observation}
 
-/-- Glue: the `TorusPresentation` of a `DecompositionPresentation` has seam tori equal to the
-decomposition seam tori (with `e = id`), so `hseam` of `hglue_of_presentation_CPE2` is automatic
-for the presentation supplied by the tree. -/
 theorem hseam_of_decompositionPresentation_CPH {M : ConnectedClosedOrientedManifold.{u} 3}
     {D : TorusDecomposition M} (Pr : TorusDecomposition.DecompositionPresentation D) :
     ∀ s : Fin D.boundary.count, ∃ (k : Fin Pr.presentation.pairing.count)
@@ -25,8 +22,6 @@ theorem hseam_of_decompositionPresentation_CPH {M : ConnectedClosedOrientedManif
   refine ⟨Pr.seamIndex s, Homeomorph.refl _, fun x => ?_⟩
   exact (Pr.seam_zero_eq s x).symm
 
-/-- The cusp torus of port `q` of the `i`-th truncation of a persistent exterior, at time `t`
-after its start, as a continuous map into the stage. -/
 def portLoopMap_CPH {L : LateCutFamily F K slices} (E : PersistentCuspExterior L.cores)
     (i : Fin L.cores.count) (q : Fin (E.truncation i).count) (t : ℝ) (ht : E.start ≤ t) :
     C(Torus, (postStage F.observation t).Carrier) :=
@@ -47,4 +42,4 @@ theorem portLoopMap_apply_CPH {L : LateCutFamily F K slices} (E : PersistentCusp
     portLoopMap_CPH E i q t ht x =
       L.cores.map i t (E.after_cores.trans ht) ((E.truncation i).cuspMap q (x, halfZero)) := rfl
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

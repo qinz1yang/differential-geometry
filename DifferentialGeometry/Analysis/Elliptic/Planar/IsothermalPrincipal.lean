@@ -11,13 +11,9 @@ open scoped Topology ContDiff
 
 namespace DifferentialGeometry.Analysis
 
-/-- The scalar factor of the pushed principal matrix in determinant-one
-isothermal coordinates; it depends on the coefficient and chart alone. -/
 def planarIsothermalFactor (A : Matrix (Fin 2) (Fin 2) ℝ) (L : ℂ →L[ℝ] ℂ) : ℝ :=
   Complex.normSq (L 1) / A 1 1
 
-/-- The Beltrami law for determinant-one conductivity gives the full bilinear
-principal contraction. Symmetry of the test Hessian is unnecessary. -/
 theorem planar_principal_contraction_of_beltrami
     (A : Matrix (Fin 2) (Fin 2) ℝ) (L : ℂ →L[ℝ] ℂ)
     (hA : A.PosDef) (hdet : A.det = 1)
@@ -83,8 +79,6 @@ theorem planarIsothermalFactor_pos
     exact hL (by simpa only [map_zero] using hh)
   exact div_pos (Complex.normSq_pos.mpr hne) hA.diag_pos
 
-/-- Existing smooth determinant-one coordinates supply the exact principal
-contraction required by the full scalar coordinate-change theorem. -/
 theorem exists_local_scalar_principal_coordinates
     {Ω : Set ℂ} (hΩ : IsOpen Ω) (A : ℂ → Matrix (Fin 2) (Fin 2) ℝ)
     (hA : ∀ i j, ContDiffOn ℝ ∞ (fun x => A x i j) Ω)
@@ -111,7 +105,6 @@ theorem exists_local_scalar_principal_coordinates
     exact planar_principal_contraction_of_beltrami (A x) (fderiv ℝ e x)
       (hpos x (heΩ hx)) (hdet x (heΩ hx)) (heBel x hx) H
 
-/-- Smoothness of the explicit principal factor wherever the denominator is positive. -/
 theorem contDiffOn_planarIsothermalFactor
     {Ω : Set ℂ} (hΩ : IsOpen Ω) {A : ℂ → Matrix (Fin 2) (Fin 2) ℝ} {e : ℂ → ℂ}
     (hA : ContDiffOn ℝ ∞ (fun x => A x 1 1) Ω)
@@ -124,8 +117,6 @@ theorem contDiffOn_planarIsothermalFactor
   simpa only [planarIsothermalFactor, Complex.normSq_apply, pow_two] using!
     ((hr.mul hr).add (hi.mul hi)).div hA (fun x hx => (hpos x hx).ne')
 
-/-- Normalizing a smooth positive definite planar matrix and reusing the existing
-isothermal coordinate theorem gives a smooth positive scalar principal factor. -/
 theorem exists_local_scalar_principal_coordinates_of_posDef
     {Ω : Set ℂ} (hΩ : IsOpen Ω) (A : ℂ → Matrix (Fin 2) (Fin 2) ℝ)
     (hA : ∀ i j, ContDiffOn ℝ ∞ (fun x => A x i j) Ω)
@@ -178,9 +169,6 @@ theorem exists_local_scalar_principal_coordinates_of_posDef
     rw [hprincipal x hx H]
     exact (mul_assoc _ _ _).symm
 
-/-- Every smooth positive planar scalar equation has local smooth isothermal
-coordinates for its full equation. Drift and potential remain explicit and smooth,
-and the original scalar map and zero set are carried by this very coordinate map. -/
 theorem exists_local_isothermal_scalar_equation
     {Ω : Set ℂ} (hΩ : IsOpen Ω) (A : ℂ → Matrix (Fin 2) (Fin 2) ℝ)
     (beta : ℂ → Fin 2 → ℝ) (c w : ℂ → ℝ)

@@ -19,7 +19,6 @@ structure SmoothSideClosure
   isManifold : let _ := chartedSpace
     IsManifold (𝓡∂ 3) ∞ (closure B)
 
-
   inclusion_isSmoothEmbedding : let _ := chartedSpace
     Manifold.IsSmoothEmbedding (𝓡∂ 3) (𝓘(ℝ, EuclideanThree)) ∞
       (Subtype.val : closure B → N)

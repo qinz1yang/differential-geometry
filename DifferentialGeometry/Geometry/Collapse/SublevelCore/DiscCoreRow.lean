@@ -1,27 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.PointNormalFlowRadius
 import DifferentialGeometry.Topology.VectorBundle.DiscCoreTransport
 
-/-!
-# LC45 as one statement: disc cores and the normal-flow coordinate
-
-Blueprint LC45 (master207A.tex:22169). For a smooth Riemannian vector bundle `V → B` over a
-COMPACT boundaryless base, of total dimension `m + 1`, and ONE supplied smooth diffeomorphism
-`e : TotalSpace F V ≃ N`, write `u x = ‖(e.symm x).2‖` and `D_T = {u ≤ T}`.
-
-* `lc45_disc_cores_and_normal_flow_coordinate`: `u` is continuous and proper, smooth off
-  `e (zero section)`, `u²` is smooth; every `D_T` is compact; for `T > 0` it is a smooth manifold
-  with boundary (smooth inclusion) whose boundary points are exactly `{u = T}`; the restriction of
-  `(q, v) ↦ e (q, T v)` to the unit disc bundle is a diffeomorphism `D(V) ≃ D_T`;
-  `D_T ⊆ int D_{T'}` for `T < T'`; the interiors of the `D_T` (`T > 0`) cover `N`; every compact
-  set lies in `int D_T` for all large `T`. If moreover a flow `ϕ` with generator `W` satisfies the
-  ray identity `e (q, t v) = ϕ (t - ℓ) (e (q, ℓ v))` (`‖v‖ = 1`, `t > ℓ ≥ 0`), then `du(W) = 1` on
-  `{u > ℓ}`; in particular `W` is strictly outward transverse to every `∂D_T`, `T > ℓ`.
-  The bundle, map and flow are the SAME witnesses throughout.
-
-Assembly of X84 (`Topology/VectorBundle/DiscCoreTransport.lean`) and the generic flow clause
-`mvfderiv_discCoreRadius_eq_one_of_ray` (`SublevelCore/PointNormalFlowRadius.lean`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -46,7 +25,6 @@ variable {EB F : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB]
   {N : Type*} [TopologicalSpace N] [ChartedSpace HN N]
   (e : Diffeomorph (IB.prod 𝓘(ℝ, F)) IN (TotalSpace F V) N ∞)
 
-/-- **LC45 (row form).** -/
 theorem lc45_disc_cores_and_normal_flow_coordinate [CompactSpace B] {m : ℕ}
     (hd : Module.finrank ℝ (EB × F) = m + 1) :
     Continuous (fun x : N => ‖(e.symm x).2‖) ∧

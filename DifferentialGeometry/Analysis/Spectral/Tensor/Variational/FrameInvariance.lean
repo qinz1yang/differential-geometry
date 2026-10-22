@@ -15,6 +15,7 @@ import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import Mathlib.MeasureTheory.Function.L1Space.Integrable
 import Mathlib.MeasureTheory.Function.LocallyIntegrable
 import Mathlib.Topology.ContinuousOn
+
 open DifferentialGeometry.TensorMetric
   (gramMatrixAt
     gramMatrixAt_apply
@@ -34,9 +35,7 @@ open DifferentialGeometry.TensorMetric
     tensorInnerPointwise_zero_right)
 open DifferentialGeometry.Geometry.Curvature
 
-
 noncomputable section
-
 
 open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal BigOperators Matrix

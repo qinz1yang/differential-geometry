@@ -24,9 +24,7 @@ open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
-
 noncomputable section
-
 
 open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle MeasureTheory
 open scoped Manifold Topology ContDiff BigOperators
@@ -40,10 +38,10 @@ open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.L2
 
 open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
 open DifferentialGeometry.Analysis.Spectral.DeTurck
-open DifferentialGeometry.PDE.DeTurck.RicciLinearization
+open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -78,7 +76,6 @@ lemma riemannianFiberNormSq_add3_le (g : SmoothRiemannianMetric I M)
   nlinarith [riemannianFiberNormSq_nonneg (I := I) (M := M) g r s x u,
     riemannianFiberNormSq_nonneg (I := I) (M := M) g r s x v,
     riemannianFiberNormSq_nonneg (I := I) (M := M) g r s x w]
-
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 omit [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
@@ -145,7 +142,6 @@ private lemma curvatureDecompositionSlotPerm_natAdd (σ : Equiv.Perm (Fin 4)) (k
   rw [curvatureDecompositionSlotPerm, Equiv.trans_apply, hpad]
   exact (by decide : ∀ k' : Fin 2,
     termPairTraceSlotPerm6 (Fin.natAdd 4 k') = (![0, 2] : Fin 2 → Fin 6) k') k
-
 
 private lemma curvatureDecomposition_pairTrace_slotTuple {X : Type*}
     (a b : X) (v : Fin 2 → X) (k : Fin 4) :
@@ -606,8 +602,6 @@ private theorem iteratedCovGrad_normSq_tameEnvelope_of_gridWindow_rank42
     exact add_le_add (le_refl (1 : ℝ)) hsub
   exact le_trans (mul_le_mul_of_nonneg_left hsum_le hC)
     (le_of_eq (mul_assoc _ _ _).symm)
-
-
 
 theorem exists_curvatureDecompositionMonomialCoeffField_ccTensor02Symm_metricPerturbationPath_l2JetWindow
     (g₀ : SmoothRiemannianMetric I M) (a : ℕ)

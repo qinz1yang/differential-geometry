@@ -1,20 +1,16 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.SphereCapQuotient
 
-/-!
-Actual open quotient patches off spherical attachments, including all retained torus collars.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Topology TopologicalSpace
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.MixedBoundaryCertificate
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.MixedBoundaryCertificate
 
 variable {C : CompactCarrier.{u}} (B : MixedBoundaryCertificate C)
 
@@ -115,4 +111,4 @@ theorem torus_collar_mem_sphereCapCoreOpen (i : Fin B.torusCount)
   have hs : B.tori.collar i p ∈ (B.sphere j).target := hz ▸ (B.sphere j).map_source' hzero
   exact (B.cross_disjoint i j).le_bot ⟨ht, hs⟩
 
-end GC.GraphManifold.MixedBoundaryCertificate
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.MixedBoundaryCertificate

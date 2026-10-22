@@ -1,22 +1,6 @@
 import DifferentialGeometry.Geometry.Connection.Hessian.ChartEstimate
 import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.RelativeEuclidean
 
-/-!
-# `C²` smooth approximation on a compact set, with covariant first and second derivatives
-
-`exists_smooth_approx_C2_on_compact`: on a compact manifold `M` (the model may have boundary)
-with a smooth Riemannian metric `g`, let `u` be of class `C²` on an open set `U` of interior points
-and `B ⊆ U` compact. For every `ε > 0` there is a smooth `η : M → ℝ` with, at every `y ∈ B`,
-`|η - u| < ε`, `|d(η - u)(X)| ≤ ε |X|_g` and `|Hess_g(η - u)(X, Y)| ≤ ε |X|_g |Y|_g`, where `Hess_g`
-is the EXISTING Hessian `(CovariantDerivative.trivial I M ℝ).hessian (LeviCivita g)`.
-
-Route: `η` is a member of the relative approximating sequence of `ρ u` (`ρ` a cutoff equal to `1`
-near `B`, `exists_smooth_seq_rel_chart_tendsto_normedSpace` with `k = 2`); near each point of `B`
-the chart bounds `abs_mvfderiv_le_chart`, `abs_hessian_le_chart` and
-`exists_norm_trivToE_le_sqrt_inner` turn chart `C²` convergence on a closed ball into the
-covariant bounds; compactness of `B` (`eventually_forall_of_isCompact_of_local`) finishes.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -29,8 +13,6 @@ namespace DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Topology.Manifold.SmoothApproximation
 open DifferentialGeometry.CheegerGromovCompactness
 
-/-- An eventual property holding uniformly near every point of a compact set holds uniformly on
-the compact set. -/
 theorem eventually_forall_of_isCompact_of_local {X ι : Type*} [TopologicalSpace X]
     {l : Filter ι} {K : Set X} (hK : IsCompact K) {P : ι → X → Prop}
     (h : ∀ x ∈ K, ∃ V ∈ 𝓝 x, ∀ᶠ j in l, ∀ y ∈ V, P j y) : ∀ᶠ j in l, ∀ y ∈ K, P j y := by
@@ -49,8 +31,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   [CompactSpace M]
 
-/-- A function `C²` on an open set of interior points agrees near a compact subset with a global
-`C²` function that is smooth on a neighbourhood `O ⊇ closure O' ⊇ ∂M`. -/
 theorem exists_C2_extension_eq_near_compact {u : M → ℝ} {U : Set M} (hU : IsOpen U)
     (hUi : U ⊆ I.interior M) (hu : ContMDiffOn I 𝓘(ℝ, ℝ) 2 u U) {B : Set M}
     (hB : IsCompact B) (hBU : B ⊆ U) :
@@ -86,7 +66,6 @@ theorem exists_C2_extension_eq_near_compact {u : M → ℝ} {U : Set M} (hU : Is
     exact compl_subset_compl.mpr (hV₂V₃.trans (interior_maximal subset_closure hV₃))
   · exact contMDiffOn_const.congr fun y hy => hv0 y fun h => hy (subset_closure h)
 
-/-- **`C²` smooth approximation on a compact set with covariant bounds.** -/
 theorem exists_smooth_approx_C2_on_compact (g : SmoothRiemannianMetric I M) {u : M → ℝ}
     {U : Set M} (hU : IsOpen U) (hUi : U ⊆ I.interior M) (hu : ContMDiffOn I 𝓘(ℝ, ℝ) 2 u U)
     {B : Set M} (hB : IsCompact B) (hBU : B ⊆ U) {ε : ℝ} (hε : 0 < ε) :

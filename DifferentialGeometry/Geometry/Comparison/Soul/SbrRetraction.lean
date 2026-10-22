@@ -39,7 +39,6 @@ def selectedMaximalAscent (x : M) : ℝ → M :=
 
 local notation "c" => selectedMaximalAscent g hEnorm F L hF hconc hC hmax
 
-
 theorem selectedMaximalAscent_spec (x : M) (hx : 0 ≤ F x ∧ F x < m) :
     ContinuousOn (c x) (Icc (F x) m) ∧ c x (F x) = x ∧
       MapsTo (c x) (Icc (F x) m) {z : M | 0 ≤ F z} ∧
@@ -95,7 +94,6 @@ theorem sharafutdinovLevelMap_image {s : ℝ} (hs : s ∈ Icc 0 m) :
   · intro hy
     exact ⟨y, hs.1.trans hy,
       sharafutdinovLevelMap_of_le g hEnorm F L hF hconc hC hmax s y hy⟩
-
 
 theorem sharafutdinovLevelMap_mapsTo {s : ℝ} (hs : s ∈ Icc 0 m) :
     MapsTo (R s) {z : M | 0 ≤ F z} {z : M | 0 ≤ F z} := by

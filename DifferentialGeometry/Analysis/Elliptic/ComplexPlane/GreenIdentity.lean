@@ -2,15 +2,12 @@ import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.PolarDivergence
 import Mathlib.Analysis.InnerProductSpace.Laplacian
 import Mathlib.Analysis.Calculus.FDeriv.CompCLM
 
-
-
 noncomputable section
 
 open Set MeasureTheory InnerProductSpace
 open scoped Topology ContDiff
 
 namespace DifferentialGeometry.Analysis
-
 
 theorem laplacian_complex_eq_fderiv (f : ℂ → ℝ) (z : ℂ) :
     Laplacian.laplacian f z =
@@ -27,14 +24,12 @@ private theorem fderiv_partial {f : ℂ → ℝ} {z : ℂ}
   rw [fderiv_clm_apply hd (differentiableAt_const v)]
   simp
 
-
 theorem complexDivergence_gradient {f : ℂ → ℝ} {z : ℂ}
     (hf : ContDiffAt ℝ 2 f z) :
     complexDivergence (fun q => fderiv ℝ f q 1)
       (fun q => fderiv ℝ f q Complex.I) z = Laplacian.laplacian f z := by
   rw [complexDivergence, fderiv_partial hf, fderiv_partial hf,
     laplacian_complex_eq_fderiv]
-
 
 theorem complexDivergence_green {u v : ℂ → ℝ} {z : ℂ}
     (hu : ContDiffAt ℝ 2 u z) (hv : ContDiffAt ℝ 2 v z) :
@@ -59,7 +54,6 @@ theorem complexDivergence_green {u v : ℂ → ℝ} {z : ℂ}
     fderiv_partial hu, fderiv_partial hv, laplacian_complex_eq_fderiv]
   ring
 
-
 theorem apply_polar_unit (L : ℂ →L[ℝ] ℝ) (θ : ℝ) :
     L (Complex.polarCoord.symm (1, θ)) = Real.cos θ * L 1 + Real.sin θ * L Complex.I := by
   have h : Complex.polarCoord.symm (1, θ) =
@@ -68,14 +62,10 @@ theorem apply_polar_unit (L : ℂ →L[ℝ] ℝ) (θ : ℝ) :
   rw [h, map_add, map_smul, map_smul]
   rfl
 
-
 def greenRadialFlux (u v : ℂ → ℝ) (r θ : ℝ) : ℝ :=
   let z := Complex.polarCoord.symm (r, θ)
   let e := Complex.polarCoord.symm (1, θ)
   r * (u z * fderiv ℝ v z e - v z * fderiv ℝ u z e)
-
-
-
 
 theorem integral_green_annulus {u v : ℂ → ℝ} {r R : ℝ}
     (hr : 0 < r) (hrR : r ≤ R)

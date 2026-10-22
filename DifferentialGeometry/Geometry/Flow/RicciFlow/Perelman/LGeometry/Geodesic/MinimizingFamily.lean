@@ -11,7 +11,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle Filter Set
 open scoped ContDiff Manifold Topology
@@ -452,7 +452,6 @@ theorem exists_lRegularizedGeodesicFamily_with_injective_endpoint_mfderiv_of_min
   exact ⟨V, hVopen, hA0V, Ktime, hKopen, hKconn, h0K, hs0K, hbK,
     alpha, halpha, hcurves, hinj⟩
 
-
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem exists_lRegularizedGeodesicFamily_with_injective_endpoint_mfderiv
     (S : SolutionOn (I := I) (M := M) D)
@@ -486,4 +485,4 @@ theorem exists_lRegularizedGeodesicFamily_with_injective_endpoint_mfderiv
   exact exists_lRegularizedGeodesicFamily_with_injective_endpoint_mfderiv_of_minimal
     S hS T x hb hbdom (lMinimizingVector_min_rm S hS K T x hmin hreg hRm) hs00 hs0b
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

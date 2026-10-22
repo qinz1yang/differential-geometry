@@ -17,7 +17,6 @@ variable {𝕜 E F H K M N : Type*} [NontriviallyNormedField 𝕜]
   {I : ModelWithCorners 𝕜 E H} {J : ModelWithCorners 𝕜 F K} {n : ℕ∞ω}
   [IsManifold I n M] [IsManifold J n N]
 
-
 theorem isImmersion_prodMk_const_of_centered_chart (y : N)
     (c : OpenPartialHomeomorph N K) (hy : y ∈ c.source)
     (hc : c ∈ IsManifold.maximalAtlas J n N) (hz : J (c y) = 0) :
@@ -42,7 +41,6 @@ theorem isSmoothEmbedding_prodMk_const_of_centered_chart (y : N)
     (hc : c ∈ IsManifold.maximalAtlas J n N) (hz : J (c y) = 0) :
     IsSmoothEmbedding I (I.prod J) n (fun x : M => (x, y)) :=
   ⟨isImmersion_prodMk_const_of_centered_chart y c hy hc hz, isEmbedding_prodMkLeft y⟩
-
 
 theorem isImmersion_const_prodMk_of_centered_chart (y : N)
     (c : OpenPartialHomeomorph N K) (hy : y ∈ c.source)

@@ -2,7 +2,7 @@ import DifferentialGeometry.Geometry.Metric.Product
 import DifferentialGeometry.Geometry.Metric.CompletenessPullback
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
 
-namespace GC.Geometry
+namespace DifferentialGeometry.Geometry
 open DifferentialGeometry
 open scoped Manifold ContDiff
 set_option autoImplicit false
@@ -72,4 +72,4 @@ theorem CompleteModelAtlas.pullback
     hg.2.pullback f⟩
 
 end
-end GC.Geometry
+end DifferentialGeometry.Geometry

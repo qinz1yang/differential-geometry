@@ -2,7 +2,6 @@ import DifferentialGeometry.Analysis.Parabolic.Moser.EvolvingMetric.SmallExponen
 import DifferentialGeometry.Analysis.Calculus.Cutoff.Clamp.Smooth
 import DifferentialGeometry.Geometry.Operator.Laplacian.LeviCivitaIdentification
 
-
 set_option autoImplicit false
 
 noncomputable section

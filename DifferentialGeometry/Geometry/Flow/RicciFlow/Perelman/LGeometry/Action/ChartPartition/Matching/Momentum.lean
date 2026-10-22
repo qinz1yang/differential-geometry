@@ -8,7 +8,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle Filter Function MeasureTheory Set
 open scoped ContDiff Manifold Topology
@@ -504,6 +504,6 @@ theorem lRegularizedAction_minimizer_momentum_pairing_eq
         (tangentCoordChange I (p 0) (p 1) (gamma (t 1)) z) := by
       rw [hheadDeriv]
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end

@@ -1,16 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.PushedCollarPacket
 import DifferentialGeometry.Geometry.Collapse.RiemannianOutwardPoint
 
-/-!
-# Consumer of LC51 on the real line
-
-On `N = ℝ` with the Euclidean metric, the open buffer `U = (-11, 11)`, the constant sequence of
-inclusion maps and the outward unit field `V = 1`, the only inward unit minimizing direction at
-`1` towards `0` is `-1` (derived from the geodesic's displacement bound and initial velocity).
-LC51's first half (`eventually_pushed_field_collar_margin`) then gives, on one tail, the pushed
-field bound `|Z| ≤ 2` and the margin `g(Z, w) ≤ -1/2` for every inward direction `w`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -38,7 +28,6 @@ private instance realContinuousRiemannian :
     IsContinuousRiemannianBundle ℝ (fun x : ℝ => TangentSpace 𝓘(ℝ, ℝ) x) :=
   realEuclideanNorm.isContinuousRiemannianBundle
 
-/-- On the Euclidean line, the inward unit minimizing directions at `1` towards `0` are `-1`. -/
 theorem real_inwardMinimizingDirections_one {v : TangentSpace 𝓘(ℝ, ℝ) (1 : ℝ)}
     (hv : v ∈ inwardMinimizingDirections (euclideanMetric (E := ℝ)) realEuclideanNorm 0 1) :
     (v : ℝ) = -1 := by
@@ -54,7 +43,6 @@ theorem real_inwardMinimizingDirections_one {v : TangentSpace 𝓘(ℝ, ℝ) (1 
   have hsqrt : Real.sqrt (g.inner (1 : ℝ) v v) = 1 := by
     change Real.sqrt (euclideanMetric.inner (1 : ℝ) v v) = 1
     rw [hunit, Real.sqrt_one]
-  -- displacement bound: `γ t ≤ 1 - t` on `[0, 1]`
   have hbound : ∀ t ∈ Icc (0 : ℝ) 1, γ t + t ≤ 1 := by
     intro t ht
     have h := dist_intrinsicGeodesic_le_mul g realEuclideanNorm (1 : ℝ) v ht.2
@@ -63,7 +51,6 @@ theorem real_inwardMinimizingDirections_one {v : TangentSpace 𝓘(ℝ, ℝ) (1 
     have h1 : γ 1 = 0 := hend
     rw [h1, Real.dist_eq, sub_zero] at h
     linarith [le_abs_self (γ t)]
-  -- initial velocity
   have hdiff : MDifferentiableAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) γ 0 :=
     ((intrinsicGeodesic_contMDiffOn g realEuclideanNorm (1 : ℝ) v).contMDiffAt
       univ_mem).mdifferentiableAt one_ne_zero
@@ -88,9 +75,6 @@ theorem real_inwardMinimizingDirections_one {v : TangentSpace 𝓘(ℝ, ℝ) (1 
   · linarith
   · exact h
 
-/-- **Consumer of LC51 (first half).** The real-line instance of
-`eventually_pushed_field_collar_margin`: constant inclusions of `(-11, 11)`, collar `{1}`, field
-`V = 1`, constants `α = 1/2`, `B = 1`. -/
 theorem realOpen_pushed_field_collar_margin :
     let U : TopologicalSpace.Opens ℝ := ⟨Ioo (-11) 11, isOpen_Ioo⟩
     let n : U := ⟨0, by constructor <;> norm_num⟩

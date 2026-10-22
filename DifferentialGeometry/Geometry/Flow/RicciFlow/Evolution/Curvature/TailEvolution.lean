@@ -5,7 +5,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle
 open DifferentialGeometry.Tensor.Coordinates
@@ -78,4 +78,4 @@ theorem rm04EvolutionFamTail
     (fun y => coordInvDt (I := I) _ y)
     (fun y => tailCoordFrameRegularity (I := I) hS hAlphaT0 hT0Omega y)
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

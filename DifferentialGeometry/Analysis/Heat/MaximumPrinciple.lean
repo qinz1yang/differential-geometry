@@ -12,7 +12,6 @@ import Mathlib.Topology.Order.Compact
 
 open DifferentialGeometry.Geometry.Operator
 
-
 noncomputable section
 
 open Bundle Manifold MeasureTheory Set Filter SignType

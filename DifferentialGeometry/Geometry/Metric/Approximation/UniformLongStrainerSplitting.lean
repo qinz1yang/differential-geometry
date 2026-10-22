@@ -8,7 +8,7 @@ open scoped Topology
 
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 universe u
 
@@ -103,4 +103,4 @@ theorem exists_prescribed_splitting_parameter {n : ℕ} (hn : 1 ≤ n)
   obtain ⟨i, hi⟩ := (happrox δ hδ hδone).exists
   exact hfail (χ i) ⟨Z, mZ, z, hi⟩
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

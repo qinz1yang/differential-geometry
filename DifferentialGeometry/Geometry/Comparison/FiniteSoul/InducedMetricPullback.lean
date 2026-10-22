@@ -1,17 +1,6 @@
 import DifferentialGeometry.Geometry.Metric.Pullback.FiniteRegularityProof
 import DifferentialGeometry.Analysis.FiniteDimensional.Coercivity
 
-/-!
-# Pullback of a finite-order metric along an immersion (lane CMS3-CARRIER, group G3)
-
-EXIT-51's metric leaf (review §14, disposition D10): for a `C^s` map `f : M → N` with injective
-differential and a `C^n` metric `g` on `N`, the form `h_x(v, w) = g_{f x}(df_x v, df_x w)` is a
-`C^m` Riemannian metric on `M` whenever `m ≤ n` and `m + 1 ≤ s` (`finiteImmersionPullbackMetric`).
-The regularity proof is the tree's diffeomorphism version (`contMDiffAt_finitePullbackInner`), which
-only uses that `f` is `C^s`; positivity uses the injectivity of `df`, and boundedness of the unit
-ball is coercivity in finite dimension.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -32,7 +21,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {N : Type*} [TopologicalSpace N] [ChartedSpace G N] [IsManifold J ∞ N]
   {n s m : WithTop ℕ∞}
 
-/-- The pulled-back bilinear form `h_x(v, w) = g_{f x}(df_x v, df_x w)` along any map. -/
 def finiteImmersionInner (g : ContMDiffRiemannianMetric J n F (TangentSpace J : N → Type _))
     (f : M → N) (x : M) : TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ :=
   (ContinuousLinearMap.precomp ℝ (mfderiv I J f x) :
@@ -46,7 +34,6 @@ omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
     finiteImmersionInner g f x v w = g.inner (f x) (mfderiv I J f x v) (mfderiv I J f x w) :=
   rfl
 
-/-- The regularity of the pulled-back form along a `C^s` map: `C^m` for `m ≤ n`, `m + 1 ≤ s`. -/
 theorem contMDiffAt_finiteImmersionInner
     (g : ContMDiffRiemannianMetric J n F (TangentSpace J : N → Type _)) {f : M → N}
     (hf : ContMDiff I J s f) (hmn : m ≤ n) (hms : m + 1 ≤ s) (x₀ : M) :
@@ -85,8 +72,6 @@ theorem contMDiffAt_finiteImmersionInner
   rw [contMDiffAt_section]
   exact h_total.2
 
-/-- **Pullback of a `C^n` metric along a `C^s` immersion**: for `m ≤ n` and `m + 1 ≤ s`, a `C^m`
-Riemannian metric. -/
 def finiteImmersionPullbackMetric
     (g : ContMDiffRiemannianMetric J n F (TangentSpace J : N → Type _)) (f : M → N)
     (hf : ContMDiff I J s f) (himm : ∀ x, Function.Injective (mfderiv I J f x))

@@ -2,32 +2,13 @@ import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspHeightHessian
 import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspAngleComparison
 import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarHeightLevels
 
-/-!
-# Cusp verticals are almost geodesic (row BCP03, route R-V, step A1)
-
-For a cusp embedding `e : CuspEmbedding W g K δ X` (`K ≥ 1`, `0 ≤ δ ≤ 1/4`) let `V` be the
-vertical chart-constant field `∂_z` near a point `q` of the cusp domain, and
-`w = ∇^g_{De ∂_z} (e_* ∂_z)` (Levi-Civita connection of `g`, `e_*` the pushforward through
-`e⁻¹`).
-
-* `cusp_leviCivita_vertical_vertical`: for the model metric, `∇^H_{∂_z} ∂_z = 0` (vertical lines
-  of the cusp are geodesics): the three Koszul terms are derivatives of locally constant
-  functions.
-* `CuspEmbedding.vertical_acceleration_le`: `|w|_g ≤ 3δ` (the argument of FT-C's Z-H for
-  `a = b = ∂_z`: the Koszul formula of `g` on pushforwards of chart-constant fields, compared with
-  the Koszul formula of `H` and the Leibniz evaluation of `∇_H (e^*g − H)`).
-* `CuspEmbedding.abs_iteratedDeriv_two_vertical_sub_hessian_le` (A1): for every smooth `f` on
-  `W` and every vertical `s ↦ e(t, s)` at a height `0 < s < 100`,
-  `|(f ∘ e(t, ·))''(s) − Hess_g f(De ∂_z, De ∂_z)| ≤ 3δ L` whenever `|df(u)| ≤ L |u|_g`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Bundle Set Filter Function DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
-open GC.Endpoint DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -37,17 +18,14 @@ universe u
 local notation "Ec" => (EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)) × EuclideanSpace ℝ (Fin 1)
 local notation "Et" => EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)
 
-/-- The half-line is Hausdorff. -/
 private theorem vertT2Half_BCP23 : T2Space (EuclideanHalfSpace 1) := by
   unfold EuclideanHalfSpace
   infer_instance
 
 attribute [local instance] vertT2Half_BCP23
 
-/-- The unit vertical vector of the cusp model space. -/
 def cuspUnitVertical : Ec := ((0 : Et), EuclideanSpace.single 0 1)
 
-/-- The Koszul formula for three differentiable vector fields with vanishing brackets at `x`. -/
 private theorem vert_koszul {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
@@ -66,7 +44,6 @@ private theorem vert_koszul {E H M : Type*} [NormedAddCommGroup E] [NormedSpace 
   rw [h]
   simp only [koszulScalar, directionalDerivAlong, hXY, hYZ, hZX, map_zero, sub_zero, add_zero]
 
-/-- The chart-constant fields at `q`, near `q`: the vertical one is literally `∂_z`. -/
 private theorem vert_V_vertical (q : CuspHalfSpace)
     (V : Ec → ContMDiffSection halfCollarModel Ec ∞
       (TangentSpace halfCollarModel : CuspHalfSpace → Type _))
@@ -82,7 +59,6 @@ private theorem vert_V_vertical (q : CuspHalfSpace)
   rw [map_zero]
   rfl
 
-/-- `H(∂_z, c) = c_z` for the model metric. -/
 private theorem vert_model_inner_vertical (Hc : HyperbolicCusp) (r : CuspHalfSpace)
     (c : TangentSpace halfCollarModel r) :
     Hc.metric.inner r (cuspUnitVertical : TangentSpace halfCollarModel r) c = c.2 0 := by
@@ -95,8 +71,6 @@ private theorem vert_model_inner_vertical (Hc : HyperbolicCusp) (r : CuspHalfSpa
   rw [h0, mul_zero, add_zero]
   simp
 
-/-- **Vertical lines of the cusp are geodesics**: `∇^H_{∂_z} ∂_z = 0` for chart-constant fields
-at `q`. -/
 theorem cusp_leviCivita_vertical_vertical (Hc : HyperbolicCusp) (q : CuspHalfSpace)
     (V : Ec → ContMDiffSection halfCollarModel Ec ∞
       (TangentSpace halfCollarModel : CuspHalfSpace → Type _))
@@ -119,7 +93,6 @@ theorem cusp_leviCivita_vertical_vertical (Hc : HyperbolicCusp) (q : CuspHalfSpa
       (fun r => (⟨r, V c r⟩ : TotalSpace Ec (TangentSpace halfCollarModel))) q := fun c =>
     (V c).contMDiff.mdifferentiableAt (by simp)
   have hloc := vert_V_vertical q V hV
-  -- the three inner products are locally constant
   have hconst1 : ∀ c : Ec, (fun r => Hc.metric.inner r (V cuspUnitVertical r) (V c r)) =ᶠ[𝓝 q]
       fun _ => c.2 0 := fun c => by
     filter_upwards [hloc] with r hr
@@ -170,9 +143,6 @@ private theorem vert_alg {δ na nb nD : ℝ} (hδ0 : 0 ≤ δ) (hδ : δ ≤ 1 /
 variable {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ}
   {δ : ℝ} {X : Set W.Carrier}
 
-/-- **Connection difference on pushforwards of chart-constant fields.** For chart-constant
-fields `V` at `q` and `γ` with `De γ = ∇^g_{De a} (e_* V_b)`, the difference with the model
-connection `∇^H_a V_b` has `H`-norm at most `2δ |a|_H |b|_H` (`K ≥ 1`, `0 ≤ δ ≤ 1/4`). -/
 theorem CuspEmbedding.connection_pushforward_sub_model_le (e : CuspEmbedding W g K δ X)
     (hK : 1 ≤ K) (hδ0 : 0 ≤ δ) (hδ : δ ≤ 1 / 4) {q : CuspHalfSpace} (hq : q ∈ cuspDomain)
     (V : Ec → ContMDiffSection halfCollarModel Ec ∞
@@ -201,7 +171,6 @@ theorem CuspEmbedding.connection_pushforward_sub_model_le (e : CuspEmbedding W g
   have hd : ∀ c : Ec, MDifferentiableAt halfCollarModel (halfCollarModel.prod 𝓘(ℝ, Ec))
       (fun r => (⟨r, V c r⟩ : TotalSpace Ec (TangentSpace halfCollarModel))) q := fun c =>
     (V c).contMDiff.mdifferentiableAt (by simp)
-  -- notation
   let Gp : Ec → Ec → ℝ := fun u v => g.inner (e.toFun q)
     (mfderiv halfCollarModel W.model e.toFun q u) (mfderiv halfCollarModel W.model e.toFun q v)
   let Hp : Ec → Ec → ℝ := fun u v => e.cusp.metric.inner q u v
@@ -215,7 +184,6 @@ theorem CuspEmbedding.connection_pushforward_sub_model_le (e : CuspEmbedding W g
   let nT : Ec → Ec → Ec → ℝ := fun x y z =>
     metricCovariantDerivative e.cusp.metric 2 (cuspMetricError g e.cusp e.toFun) q
       (Fin.cons x ![y, z])
-  -- Koszul on W
   have hKW : ∀ c : Ec, Gp γ c = (1 / 2 : ℝ) * (dG a b c + dG b c a - dG c a b) := fun c => by
     have h := e.inner_leviCivita_pushforward (g := g) hK hq (V a) (V b) (V c) (hbr a b) (hbr b c)
       (hbr c a)
@@ -224,20 +192,17 @@ theorem CuspEmbedding.connection_pushforward_sub_model_le (e : CuspEmbedding W g
       (mfderiv halfCollarModel W.model e.toFun q c) = _
     rw [hγ]
     exact h
-  -- Koszul on the model
   have hKH : ∀ c : Ec, Hp (Γ a b) c = (1 / 2 : ℝ) * (dH a b c + dH b c a - dH c a b) :=
     fun c => by
     have h := vert_koszul e.cusp.metric (hd a) (hd b) (hd c) (hbr a b) (hbr b c) (hbr c a)
     rw [hVp a, hVp b, hVp c] at h
     exact h
-  -- Leibniz evaluation of `∇T`
   have hG1 : ∀ x y z : Ec, nT x y z = dG x y z - dH x y z -
       ((Gp (Γ x y) z - Hp (Γ x y) z) + (Gp y (Γ x z) - Hp y (Γ x z))) := by
     intro x y z
     have h := e.metricCovariantDerivative_metricError_apply (g := g) hK hq (V x) (V y) (V z)
     rw [hVp x, hVp y, hVp z] at h
     exact h
-  -- symmetries
   have hΓs : ∀ x y : Ec, Γ x y = Γ y x := fun x y => cusp_leviCivita_symm e.cusp q V hV x y
   have hGs : ∀ u v : Ec, Gp u v = Gp v u := fun u v => g.symm _ _ _
   have hHs : ∀ u v : Ec, Hp u v = Hp v u := fun u v => e.cusp.metric.symm _ _ _
@@ -257,7 +222,6 @@ theorem CuspEmbedding.connection_pushforward_sub_model_le (e : CuspEmbedding W g
     congr 2
     funext r
     exact e.cusp.metric.symm _ _ _
-  -- the key identity
   have hkey : ∀ c : Ec, Gp (γ - Γ a b) c =
       (1 / 2 : ℝ) * (nT a b c + nT b c a - nT c a b) := fun c => by
     have e1 : Gp (γ - Γ a b) c = Gp γ c - Gp (Γ a b) c := by
@@ -282,7 +246,6 @@ theorem CuspEmbedding.connection_pushforward_sub_model_le (e : CuspEmbedding W g
     rw [hdHs b c a, hdHs c a b] at h5
     rw [e1]
     linarith only [h1, h2, h3, h4, h5, e1]
-  -- the bound on `γ - Γ a b`
   set Dv : Ec := γ - Γ a b with hDvdef
   have hnT : ∀ x y z : Ec, |nT x y z| ≤ δ * Real.sqrt (Hp x x) * Real.sqrt (Hp y y) *
       Real.sqrt (Hp z z) := fun x y z =>
@@ -309,7 +272,6 @@ theorem CuspEmbedding.connection_pushforward_sub_model_le (e : CuspEmbedding W g
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-/-- The norm estimate for the acceleration of a pushed forward vertical field. -/
 private theorem vert_acceleration_norm_le (e : CuspEmbedding W g K δ X)
     (hK : 1 ≤ K) (hδ0 : 0 ≤ δ) (hδ : δ ≤ 1 / 4) {q : CuspHalfSpace}
     (hq : q ∈ cuspDomain)
@@ -366,7 +328,6 @@ private theorem vert_acceleration_norm_le (e : CuspEmbedding W g K δ X)
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-/-- The scalar Hessian differs from differentiating a field evaluation by acceleration. -/
 private theorem vert_hessian_sub_eq {p : W.Carrier} {f : W.Carrier → ℝ}
     (hf2 : ContMDiffAt W.model 𝓘(ℝ, ℝ) 2 f p)
     (P : (y : W.Carrier) → TangentSpace W.model y)
@@ -391,10 +352,9 @@ private theorem vert_hessian_sub_eq {p : W.Carrier} {f : W.Carrier → ℝ}
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-/-- Differentiate the first derivative along a vertical using its pushed forward field. -/
 private theorem vert_iteratedDeriv_two_eq (e : CuspEmbedding W g K δ X)
     {f : W.Carrier → ℝ} (hf : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ f)
-    (t : Torus) {s : ℝ} (hs : 0 < s) (hs' : s < cuspDepth)
+    (t : Topology.Torus) {s : ℝ} (hs : 0 < s) (hs' : s < cuspDepth)
     (V : Ec → ContMDiffSection halfCollarModel Ec ∞
       (TangentSpace halfCollarModel : CuspHalfSpace → Type _))
     (hV : ∀ᶠ r in 𝓝 (t, halfSpaceOneLift s), ∀ c : Ec, V c r = FiberBundle.extend
@@ -434,7 +394,6 @@ private theorem vert_iteratedDeriv_two_eq (e : CuspEmbedding W g K δ X)
     rw [hvert.deriv]
     rw [mfderiv_comp q hΨd hed]
     rfl
-  -- `Ψ ∘ e ∘ c₀` is the first derivative of `f` along the vertical
   have hc₀cont : ContinuousAt c₀ s :=
     (continuousAt_const : ContinuousAt (fun _ : ℝ => t) s).prodMk
       (hasMFDerivAt_halfSpaceOneLift_of_pos hs).continuousAt
@@ -474,13 +433,9 @@ private theorem vert_iteratedDeriv_two_eq (e : CuspEmbedding W g K δ X)
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-/-- **A1: cusp verticals are almost geodesic.** For every smooth `f` on `W` with
-`|df(u)| ≤ L |u|_g` at `e(t, s)`, `0 < s < 100`, the second derivative of `f` along the vertical
-`σ ↦ e(t, σ)` differs from `Hess_g f(De ∂_z, De ∂_z)` by at most `3δ L` (`K ≥ 1`,
-`0 ≤ δ ≤ 1/4`). -/
 theorem CuspEmbedding.abs_iteratedDeriv_two_vertical_sub_hessian_le (e : CuspEmbedding W g K δ X)
     (hK : 1 ≤ K) (hδ0 : 0 ≤ δ) (hδ : δ ≤ 1 / 4) {f : W.Carrier → ℝ}
-    (hf : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ f) (t : Torus) {s : ℝ} (hs : 0 < s) (hs' : s < cuspDepth)
+    (hf : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ f) (t : Topology.Torus) {s : ℝ} (hs : 0 < s) (hs' : s < cuspDepth)
     {L : ℝ} (hL0 : 0 ≤ L)
     (hdf : ∀ u : TangentSpace W.model (e.toFun (t, halfSpaceOneLift s)),
       |mvfderiv W.model f (e.toFun (t, halfSpaceOneLift s)) u| ≤
@@ -512,7 +467,6 @@ theorem CuspEmbedding.abs_iteratedDeriv_two_vertical_sub_hessian_le (e : CuspEmb
     with hwdef
   have hw : Real.sqrt (g.inner (e.toFun q) w w) ≤ 3 * δ :=
     vert_acceleration_norm_le e hK hδ0 hδ hq V hV
-  -- the Hessian on the pushforward slot
   have hinvC2 := e.contMDiffAt_invFunOn_two hK hq
   have hP :=
     MDifferentiableAt.mpullback_vectorField

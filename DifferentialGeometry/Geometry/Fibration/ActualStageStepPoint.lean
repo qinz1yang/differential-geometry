@@ -1,24 +1,5 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageNearestApplications
 
-/-!
-# GAF02's stage step at one point, localized by the cutoff's closed support (CFS16 + CFS17/CFS20)
-
-Blueprint `master207B.tex`, GAF02 (B:5797, proof: "At each step its CLOSED support localizes the
-original point to the corresponding original core. CFS16 puts the perturbed input inside that
-core's half-tube. … CFS20 gives the cumulative value and derivative bounds"), for one stage
-`Ψ = adjustmentMap Q P ψ` applied after a map `f` with prior error `‖f p − F p‖ ≤ Eρ(p)`:
-
-* `adjustmentMap_eventuallyEq_id_GAF5`: off `tsupport ψ` the adjustment is the identity near `y`.
-* `stage_step_local_GAF5` (CFS16): if `f p ∈ tsupport ψ` localizes `x = π_Q F(p)` into the cloud
-  `S`, then with `E ≤ 3Σ/10` and the two-sided preimage ratio `3/5`, `π_Q f(p)` lies in the half
-  tube of `B(x, Σρ(sel x))` and `‖P(π_Q f p) − π_Q f p‖ ≤ aρ(p)`, `a = (5/3)ΞΣ + (1 + Ξ)E`
-  (GAF01's budget).
-* `stage_step_value_point_GAF5`: `‖Ψ(f p) − F p‖ ≤ (E + a)ρ(p)`.
-* `stage_step_deriv_point_GAF5`: on a manifold, pointwise along `w` with any weight `N(w) ≥ 0`:
-  `‖d(Ψ ∘ f)_p w − dF_p w‖ ≤ (ab(L + H₀) + Ξ(L + H₀) + ν + 2H₀)N(w)` (GAF01's derivative budget),
-  and `Ψ` is differentiable at `f p`.
--/
-
 set_option autoImplicit false
 
 open Filter Set Metric
@@ -31,7 +12,6 @@ open DifferentialGeometry.Analysis
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
 
 omit [FiniteDimensional ℝ H] in
-/-- Off the closed support of the cutoff the adjustment is the identity near `y`. -/
 theorem adjustmentMap_eventuallyEq_id_GAF5 (Q : Submodule ℝ H) [Q.HasOrthogonalProjection]
     (P : H → H) {ψ : H → ℝ} {y : H} (hy : y ∉ tsupport ψ) :
     adjustmentMap Q P ψ =ᶠ[𝓝 y] id := by
@@ -42,8 +22,6 @@ theorem adjustmentMap_eventuallyEq_id_GAF5 (Q : Submodule ℝ H) [Q.HasOrthogona
 
 variable {X : Type*}
 
-/-- **CFS16 at one point**: the closed support localizes, the perturbed input lies in the half tube
-and the stage projection moves it by at most `aρ(p)`, `a = (5/3)ΞΣ + (1 + Ξ)E`. -/
 theorem stage_step_local_GAF5 (Q : Submodule ℝ H) [Q.HasOrthogonalProjection] (S : Set H)
     (sel : H → X) (ρ : X → ℝ) (plane : H → Submodule ℝ H)
     (Pst : H → H) (ψ : H → ℝ) {Ξ sg E : ℝ}
@@ -85,8 +63,6 @@ theorem stage_step_local_GAF5 (Q : Submodule ℝ H) [Q.HasOrthogonalProjection] 
     _ ≤ Ξ * (sg * (5 / 3 * ρ p)) + E * ρ p := add_le_add h3 hzx
     _ ≤ (5 / 3 * Ξ * sg + (1 + Ξ) * E) * ρ p := by nlinarith
 
-/-- **CFS20's value step at one point, localized**: `‖Ψ(f p) − F p‖ ≤ (E + a)ρ(p)` with GAF01's
-`a = (5/3)ΞΣ + (1 + Ξ)E` (off the closed support of `ψ` the stage does not move `f p`). -/
 theorem stage_step_value_point_GAF5 (Q : Submodule ℝ H) [Q.HasOrthogonalProjection] (S : Set H)
     (sel : H → X) (ρ : X → ℝ) (plane : H → Submodule ℝ H) (Pst : H → H) (ψ : H → ℝ)
     (hψI : ∀ y, ψ y ∈ Icc (0 : ℝ) 1) {Ξ sg E : ℝ} (hΞ : 0 ≤ Ξ) (hsg : 0 < sg) (hE0 : 0 ≤ E)
@@ -113,12 +89,6 @@ theorem stage_step_value_point_GAF5 (Q : Submodule ℝ H) [Q.HasOrthogonalProjec
 variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] {G : Type*} [TopologicalSpace G]
   {I : ModelWithCorners ℝ E' G} {M : Type*} [TopologicalSpace M] [ChartedSpace G M]
 
-/-- **CFS20's derivative step at one point of a manifold, localized**: pointwise along `w` with a
-weight `N(w) ≥ 0`, from `‖dF w‖ ≤ LN(w)`, the normal error `‖(I − Π_x)π_Q dF w‖ ≤ νN(w)` at the
-localized cloud point `x = π_Q F(p)`, the prior error `‖df w − dF w‖ ≤ H₀N(w)`, the stage
-projection's derivative `‖DP − Π_x‖ ≤ Ξ` on `B(x, Σρ(sel x))` and the cutoff bound
-`‖Dψ(f p)‖ ≤ b/ρ(p)` on the closed support: `Ψ` is differentiable at `f p` and
-`‖d(Ψ ∘ f)_p w − dF_p w‖ ≤ (ab(L + H₀) + Ξ(L + H₀) + ν + 2H₀)N(w)`. -/
 theorem stage_step_deriv_point_GAF5 (Q : Submodule ℝ H) [Q.HasOrthogonalProjection] (S : Set H)
     (sel : H → M) (ρ : M → ℝ) (plane : H → Submodule ℝ H) (Pst : H → H) (ψ : H → ℝ)
     (hψI : ∀ y, ψ y ∈ Icc (0 : ℝ) 1) {Ξ sg E b L H₀ ν : ℝ} (hΞ : 0 ≤ Ξ) (hsg : 0 < sg)

@@ -3,29 +3,15 @@ import DifferentialGeometry.Topology.PiecewiseLinear.ExtendedLoopTheoremOrientab
 import DifferentialGeometry.Topology.PiecewiseLinear.ExistsCombinatorialTriangulation
 import DifferentialGeometry.Topology.PiecewiseLinear.CenteredDiskSimplexMap
 import DifferentialGeometry.Topology.PiecewiseLinear.CylinderEndExtension
+
 set_option autoImplicit false
-
-/-!
-# Compressing discs and π₁-injectivity of embedded tori
-
-A compressing disc for a map `τ : S → X` is a topological embedding of the closed unit disc
-whose boundary circle runs through the image of `τ` along a loop that is not nullhomotopic in
-`S`, while its interior misses that image. Such a disc makes `π₁(τ)` non-injective. Conversely,
-let `τ` be an injective two-sided torus in a Hausdorff space `X` that becomes a polyhedron under
-a homeomorphism from an oriented closed combinatorial 3-manifold `|K|`. If `π₁(τ)` is not
-injective, the PL loop theorem gives a PL compressing disc in `|K|`, which is carried back to
-`X`. Such a presentation exists as soon as `X` has a PL atlas in which `τ` is a PL piece and
-every combinatorial triangulation of `X` is orientable. The tori of a reconstruction of a
-smooth torus assembly are two-sided through their seams, so incompressibility is equivalent to
-the absence of compressing discs once these two triangulation inputs are available.
--/
 
 noncomputable section
 open Set Topology
 open DifferentialGeometry DifferentialGeometry.Topology
 open DifferentialGeometry.Topology.PiecewiseLinear
 
-namespace GC.Topology
+namespace DifferentialGeometry.Topology
 universe u v w
 variable {S : Type u} {X : Type v} [TopologicalSpace S] [TopologicalSpace X]
 
@@ -395,11 +381,11 @@ theorem hasPLPresentation_of_hasPLPieceAtlas [T2Space X] [CompactSpace X] {τ : 
   rw [heq, ← htr.1.image_eq]
   exact (isPolyhedron_space S.complex).image_of_isPiecewiseAffineOn htr.2.1 htr.1.injOn
 
-end GC.Topology
+end DifferentialGeometry.Topology
 
-namespace GC.Endpoint
+namespace DifferentialGeometry.Topology.ThreeManifold
 namespace SmoothAssembly
-open GC.Topology
+open DifferentialGeometry.Topology
 universe u
 variable {C : CompactCarrier.{u}} {G : TorusGluing C}
 
@@ -456,4 +442,4 @@ theorem incompressible_iff_of_hasPLPieceAtlas (A : SmoothAssembly G)
     hasPLPresentation_of_hasPLPieceAtlas (hA i) hO
 
 end SmoothAssembly
-end GC.Endpoint
+end DifferentialGeometry.Topology.ThreeManifold

@@ -3,20 +3,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6J11OrigFrame
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6GapProducersLocP6KT2c
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionMaximalDepth
 
-/-!
-# hgap J11 ⇐ FRESH + interior footprint `hfpL_hPN` ⇐ `hDext`（O-CH11-J11STAY G3，后缀 `_J11S`）
-
-KT2c 局部阈值 producer `hgapJ_loc_of_producers_P6KT2c` 的 OPEN binder `hJ11`（κ 沿任意已存在的 backward
-trace，原尺度帧 + `scaleMetric (R/c)`）。分解（J8KAPPA 判定）：
-* **footprint `hfpL_hPN`**（重标度帧，`hfpL_hPN_of_depthExt_J11S`，PROVED ⇐ 塔层 interior stay 的实例
-  `hstayK` + `hDext` + top gate `hdistσ`）：`∀ D B > 0, ∀ᶠ n`，从 `B_σ(y, D/√R)` 出发、深度 `B/R` 的任意
-  trace 在 `v` 处落在 `B_v(O_v, A + 3)`。traced region 由 `hDext`（hPN 中心 driver 输出）沿子列给，
-  子列 → `∀ᶠ` 用子列原理（`eventually_of_subseq_J11S`）。
-* **κ 半边**（`hJ11_of_fresh_fpL_J11S`，PROVED ⇐ 重标度 FRESH(A + 3) + `hfpL_hPN`）：FRESH 在 footprint
-  内给 κ（`b ≤ 1/200`），G3a `volume_orig_of_rescale_J11S` 搬回原尺度；结论 = J11 体逐字。
-* **binder 级 producer** 见 G3c（`P6J11HgapWireJ11S`）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -24,18 +10,17 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 namespace ObservedHistory
 
-/-- 子列原理（`_J11S`）：每个子列都有更细的子列使 `P` 终将成立 ⇒ `P` 终将成立。 -/
 theorem eventually_of_subseq_J11S {P : ℕ → Prop}
     (h : ∀ φ : ℕ → ℕ, StrictMono φ → ∃ ψ : ℕ → ℕ, StrictMono ψ ∧ ∀ᶠ k in atTop, P (φ (ψ k))) :
     ∀ᶠ n in atTop, P n := by
@@ -46,9 +31,6 @@ theorem eventually_of_subseq_J11S {P : ℕ → Prop}
   obtain ⟨k, hk⟩ := hk.exists
   exact hφP (ψ k) hk
 
-/-- **footprint `hfpL_hPN` ⇐ `hDext`（`_J11S`，PROVED ⇐ `hstayK` + `hDext` + top gate）**：重标度帧，
-`∀ D B > 0, ∀ᶠ n`，从 `B_σ(y, D/√R)` 出发、起点 `v ∈ [σ − B/R, σ]` 的任意 trace 满足
-`d_v(O_v, tr(v)) < (A + 3)·1`。`hstayK` = G1 `hstay_interior_tower_J11S` 在本实例上的结论。 -/
 theorem hfpL_hPN_of_depthExt_J11S {Kh : ℕ → ObservedHistory.{u}}
     {Tn aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon} {haT : ∀ k, aSeed k ≤ Tn k}
     {pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier}
@@ -118,9 +100,6 @@ theorem hfpL_hPN_of_depthExt_J11S {Kh : ℕ → ObservedHistory.{u}}
 
 end ObservedHistory
 
-/-- **J11 ⇐ FRESH + `hfpL_hPN`（实例，`_J11S`，PROVED）**：重标度 FRESH（footprint 系数 `A + 3`、`r = 1`，
-`nrK` / `TfK` 任意，FRESH 前提逐项给出）+ footprint ⇒ J11 体逐字（原尺度帧，`scaleMetric (R/c)`，
-`κd = κ`）。 -/
 theorem hJ11_of_fresh_fpL_J11S {Ho : ℕ → RetainedCoreHistory.{u}} {c : ℕ → ℝ}
     (hc : ∀ k, 0 < c k)
     {Tn aSeed : ∀ k, Icc (0 : ℝ) ((Ho k).rescale_P6N (c k) (hc k)).toHistory.horizon}
@@ -138,7 +117,7 @@ theorem hJ11_of_fresh_fpL_J11S {Ho : ℕ → RetainedCoreHistory.{u}} {c : ℕ �
     (hsupK : ∀ k, KappaSeedWindowFwd_C11PK (nrK k) (A + 3) κ (TfK k)
       ((Ho k).rescale_P6N (c k) (hc k)).toHistory)
     (hTf : ∀ᶠ k in atTop, TfK k ≤ (Tn k : ℝ)) (h2 : ∀ k, 2 * (1 : ℝ) ^ 2 < (Tn k : ℝ))
-    (hsm : ∀ k, GC.LongTime.hasSmallParabolicCurvature ((Ho k).rescale_P6N (c k) (hc k)).toHistory
+    (hsm : ∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature ((Ho k).rescale_P6N (c k) (hc k)).toHistory
       (Tn k) (pT k) 1)
     (hvol : ∀ k, ENNReal.ofReal ((A + 3)⁻¹ * (1 : ℝ) ^ 3) ≤
       ballVolume (((Ho k).rescale_P6N (c k) (hc k)).toHistory.stageMetric
@@ -217,4 +196,4 @@ theorem hJ11_of_fresh_fpL_J11S {Ho : ℕ → RetainedCoreHistory.{u}} {c : ℕ �
       (((Ho n).rescale_P6N (c n) (hc n)).toHistory.activeStage_mono hvt)) hmem b hb.le
     (by linarith) hctrl
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

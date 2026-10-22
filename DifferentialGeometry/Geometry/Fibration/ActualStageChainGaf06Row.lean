@@ -1,36 +1,13 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainGaf06Axis
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEJA
 
-/-!
-# GAF06 as ONE row on the chain with (JA)
-
-Blueprint `master207B.tex`, GAF06 (`lem:fibration-whole-ratio-preimage-localization`,
-B:6008–6047): `H_τ = (1 − τ)F + τE`, `0 ≤ τ ≤ 1`; for ANY original `i ∈ I_+` and ANY `p ∈ M`,
-(RP) `v_i(H_τ p) > .9R_i`, `|u_i(H_τ p)|/v_i(H_τ p) ≤ 4ℓ_i` ⇒ the original coordinate is defined and
-`|η_i(p)| < 4.01ℓ_i`; for circles and slim charts the original cutoff is one; for edge charts only
-the tangential coordinate is controlled.
-
-`Gaf02ChainEJA.gaf06_row_GAFD (C)` — no hypothesis beyond the object (`c₃ = c 2 < 1/1000` is GAF01's
-(JA), the field `C.c_two_lt`; `F = 𝓔⁰ = cgpGlobalMap`, `E = C.toChain.E`; (AM0) on the segment and
-`|E − F| < c₃ρ` are the chain's fields). Conjuncts:
-
-1. every retained index `i` (circle, slim, edge), every `ℓ ≥ 1`, (RP) with the full block norm
-   `‖u_i‖` ⇒ positive cutoff, `p` in the chart domain (coordinate defined), `‖η_i(p)‖ < 4.01ℓ`;
-2. the same with (RP) for the AXIS coordinate `|axis u_i|` (the blueprint's real `u_i` of a
-   one-dimensional chart; weaker hypothesis) ⇒ `|axis η_i(p)| < 4.01ℓ`;
-3. circles (`ℓ = 1`, full `ℝ²` norm): `p ∈ B(c_j, 200ρ(c_j))`, `‖η_j(p)‖ < 4.01`, cutoff ONE;
-4. slim charts (`ℓ = 10⁵Δ`, axis): `p ∈ B(c_j, 10⁶Δρ(c_j))`, `|η_j(p)| < 4.01·10⁵Δ`, cutoff ONE;
-5. edge charts (`ℓ = Δ`, axis): positive cutoff, `p ∈ B(c_j, 100Δρ(c_j))`, tangential `|η_j(p)| <
-   4.01Δ` — no height claim.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -52,11 +29,6 @@ namespace Gaf02ChainEJA
 variable {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
     εr e T V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ} {cadj : ℝ}
 
-/-- **GAF06, the whole row, on the chain with (JA)** (B:6008–6047): for every retained index and
-every point of the global segment `H_τ = (1 − τ)𝓔⁰ + τE`, (RP) localizes `p` in the original chart
-with `|η_i(p)| < 4.01ℓ_i`; full `ℝ²` norm for circles, the real (axis) coordinate for slim and edge
-charts; cutoff one for circles and slim charts, tangential bound only for edges. No hypothesis
-beyond the object. -/
 theorem gaf06_row_GAFD (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj) :
     (∀ ℓ : ℝ, 1 ≤ ℓ → ∀ (i : CGPMarkerIndex P.toLocalChartFamily) (p : X), ∀ t ∈ Icc (0 : ℝ) 1,
       9 / 10 * ρ (cgpMarkerCentre P.toLocalChartFamily i) <

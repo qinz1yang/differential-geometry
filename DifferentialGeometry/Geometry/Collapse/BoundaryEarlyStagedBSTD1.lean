@@ -1,26 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.BoundaryEarlyThresholdsBSTD1
 import DifferentialGeometry.Geometry.Collapse.BoundaryStagedRequestsBSTG
 
-/-!
-# Staged inhabitants of the boundary early choices (lane BSTG-D1, D61-11 D1 consumer)
-
-The early choices `BoundaryEarlyChoices_BSTD1 K hK A hA` over the exported boundary thresholds are
-inhabited by the staged adapter of lane BSTG, now run on the EXPORTED threshold chain instead of an
-existential producer: for every early tolerance record `t`, every early boundary layer
-(`ϑ`, `c₃`, `P_*`, `N ≥ N_TCP + 1`, fixed first, so requests may read it) and every interior request
-record `Rq` (each request read at its STG prefix; `β₂`'s before `βc`), ONE admissible staged prefix
-`P` meets `Rq` with `3βc ≤ β 2`, and its producer outputs ARE the exported thresholds at its
-parameters, so `P` is an early choice (`w < ω₃/4`, `vs < ϑ₃/4` from lane BSTG's caps).
-
-* `BoundaryProducerThresholds_BSTD1.chain_BSTD1`: the exported thresholds as a producer chain in
-  the shape of the STG stage lemmas, each output equal to its threshold function.
-* `C14PreFinal.toBdryParams_BSTD1`: the parameters of a staged prefix.
-* `exists_boundaryEarlyChoices_staged_BSTD1`: the staged inhabitant.
-* consumer `exists_bdry_staged_early_continuation_BSTD1`: the staged boundary assignment through the
-  export — the inhabitant AND, for every standing sequence with `δ₀ ≤ δStar`, the producer's
-  continuation at exactly its parameters (lane BSTG G1's statement with `early` an input).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -28,10 +8,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Analysis.Calculus
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Riemannian.Geodesic
@@ -41,9 +21,6 @@ namespace DifferentialGeometry.Geometry.Collapse
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-/-- **The exported thresholds as a producer chain** in the binder shape of the boundary producer
-(and of the STG stage lemmas): every output exists, has the producer's facts, and EQUALS the
-exported threshold at the parameters before it. -/
 theorem BoundaryProducerThresholds_BSTD1.chain_BSTD1 (Θ : BoundaryProducerThresholds_BSTD1) :
     ∀ γ : ℝ, 0 < γ → γ < 1 / 10 → ∃ β₀ : ℝ, 0 < β₀ ∧ β₀ ≤ Θ.a₂ ∧ (β₀ = Θ.B0 γ ∧
     ∀ βc γc : ℝ, 0 < βc → βc < γc / 1000 → 0 < γc → γc < 1 / 100 →
@@ -98,8 +75,6 @@ theorem BoundaryProducerThresholds_BSTD1.chain_BSTD1 (Θ : BoundaryProducerThres
   exact ⟨_, _, _, Θ.ER_pos _, Θ.ER_lt _, Θ.ER_lt_cap ⟨⟨⟨⟨⟨⟨⟨γ, βc, γc⟩, β₂, Δ⟩, σc, ε, μ, τ, s,
     b', s'⟩, σ, Λ⟩, w⟩, b, σs, vs⟩, β, ζ, cap⟩ hcap, Θ.DP_pos _, Θ.LZ_pos _, rfl, rfl, rfl⟩
 
-/-- **Stage 11 with a `cap`-dependent continuation** (the STG zero stage `c14_stage_zero_FAM2b`,
-whose continuation `Q` may also read `cap`). -/
 theorem c14_stage_zero_dep_BSTD1 (p : C14PreBeta) {r : ℝ} (hr : 0 < r)
     {Q : ℝ → ℝ → ℝ → ℝ → Prop}
     (h : ∀ cap : ℝ, 0 < cap → ∃ εr δ' Λ' : ℝ, 0 < εr ∧ εr < 1 / 4 ∧ εr < cap ∧ 0 < δ' ∧
@@ -121,16 +96,10 @@ theorem c14_stage_zero_dep_BSTD1 (p : C14PreBeta) {r : ℝ} (hr : 0 < r)
     δ'_pos := hδ'
     Λz_pos := hΛz }, rfl, min_le_left _ _, hQ⟩
 
-/-- The producer parameters of a staged prefix. -/
 def C14PreFinal.toBdryParams_BSTD1 (P : C14PreFinal) : BoundaryEarlyParams_BSTD1 :=
   ⟨⟨⟨⟨⟨⟨⟨⟨P.γ, P.βc, P.γc⟩, P.β₂, P.Δ⟩, P.σc, P.ε, P.μ, P.τ, P.s, P.b', P.s'⟩, P.σ, P.Λ⟩, P.w⟩,
     P.b, P.σs, P.vs⟩, P.β, P.ζ, P.cap⟩, P.T, P.e⟩
 
-/-- **Staged inhabitants of the boundary early choices** (D61-11 D1): for every early tolerance
-record `t`, every early boundary layer (`ϑ`, `c₃ ≥ 0`, `P_* ≥ 1`, `N ≥ N_TCP + 1`) and every
-interior request record `Rq`, there is an early choice with exactly this layer whose parameters are
-those of ONE admissible staged prefix `P` meeting `Rq` (each request at its STG prefix) with
-`3βc ≤ β 2`. -/
 theorem exists_boundaryEarlyChoices_staged_BSTD1 (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) (t : C14Tol)
     (ϑ : Fin 3 → ℝ) (hϑ : ∀ j, 0 < ϑ j) (c₃ : ℝ) (hc₃ : 0 ≤ c₃) (Pstar : ℝ) (hP : 1 ≤ Pstar)
@@ -273,12 +242,6 @@ theorem exists_boundaryEarlyChoices_staged_BSTD1 (K : ℕ) (hK : 10 ≤ K) (A : 
             vs_lt_ϑ := hvs8.trans_lt (by linarith only [hϑ2]) }, rfl, rfl, rfl, rfl, P, rfl, hMR,
     by rw [P.β_two]; exact h3βc, rfl⟩
 
-/-- **Consumer: the staged boundary assignment through the export** (lane BSTG G1's statement with
-`early` an INPUT, on T3B-BFRZ): for every early tolerance record, early boundary layer and interior
-request record there is an early choice, carried by ONE staged prefix meeting the requests, such
-that every standing sequence with `δ₀ ≤ δStar` has the producer's continuation at exactly its
-parameters (`V ≥ T`, `δ < δ'`, then T3B-BFRZ's per-member conclusion at `δ_{n+1}`, index
-`n + 1`). -/
 theorem exists_bdry_staged_early_continuation_BSTD1 (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) (t : C14Tol)
     (ϑ : Fin 3 → ℝ) (hϑ : ∀ j, 0 < ϑ j) (c₃ : ℝ) (hc₃ : 0 ≤ c₃) (Pstar : ℝ) (hP : 1 ≤ Pstar)

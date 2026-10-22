@@ -10,7 +10,7 @@ noncomputable section
 open Set Bundle
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.SolutionOn
+namespace DifferentialGeometry.RicciFlow.SolutionOn
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Tensor.Coordinates
@@ -92,4 +92,4 @@ theorem chartScalarDeriv_contDiffOn_of_jointContMDiffOn (α : M)
     (I := I) α ((scalarSmoothOfSolution (I := I) S p.1).mdifferentiableAt (by simp))
     hxsrc (by simpa only [hright] using hp.2) j
 
-end DifferentialGeometry.PDE.RicciFlow.SolutionOn
+end DifferentialGeometry.RicciFlow.SolutionOn

@@ -16,8 +16,6 @@ open scoped Simplicial
 
 namespace DifferentialGeometry.Topology.SphereSeparation
 
-
-
 private noncomputable def integerSimplicialChainsEvalIso (n : ℕ) :
     ((SSet.chainComplexFunctor (ModuleCat ℤ)).obj (ModuleCat.of ℤ ℤ) ⋙
         HomologicalComplex.eval (ModuleCat ℤ) (ComplexShape.down ℕ) n) ≅
@@ -133,8 +131,6 @@ noncomputable def integerChainsRelativeUnionIso
           (ModuleCat.of ℤ ℤ)) := by
   let _ := isIso_integerChainsRelativeUnionComparison A B
   exact asIso (integerChainsRelativeUnionComparison A B)
-
-
 
 theorem mem_range_toSSet_subspace_iff
     {X : Type} [TopologicalSpace X] (A : Set X)
@@ -299,13 +295,9 @@ theorem integerSingularChains_mayerVietoris_shortExact_subspaces
     infer_instance
   · exact h.epi_shortComplex_g
 
-
-
-
 theorem isOpen_sphereTwoPuncture (p : SphereTwo) :
     IsOpen ({p}ᶜ : Set SphereTwo) :=
   isClosed_singleton.isOpen_compl
-
 
 theorem sphereTwoPunctureCover
     {p q : SphereTwo} (hpq : p ≠ q) :

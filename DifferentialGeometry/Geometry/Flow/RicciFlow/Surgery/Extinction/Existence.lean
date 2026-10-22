@@ -7,11 +7,11 @@ noncomputable section
 
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery
+namespace DifferentialGeometry.RicciFlow.Surgery
 
 universe u
 
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology in
+open DifferentialGeometry.RicciFlow.Surgery.Topology in
 theorem exists_poincare_controlled_extinction
     (M : DifferentialGeometry.Topology.ClosedOrientedManifold.{u} 3)
     [SimplyConnectedSpace M.Carrier]
@@ -24,6 +24,6 @@ theorem exists_poincare_controlled_extinction
     (uniform_debit_surgery_step (OrientedThreeStage.ofClosedOrientedManifold M) g)
     (canonical_neighborhoods_through_surgery (OrientedThreeStage.ofClosedOrientedManifold M) g)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery
+end DifferentialGeometry.RicciFlow.Surgery
 
 end

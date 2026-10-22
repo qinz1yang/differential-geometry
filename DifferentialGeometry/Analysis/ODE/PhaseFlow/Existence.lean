@@ -12,15 +12,12 @@ namespace PhaseFlow
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 
-
 def phaseBox (P V : NNReal) : Set (E × E) :=
   {z | ‖z.1‖ ≤ (P : Real) ∧ ‖z.2‖ ≤ (V : Real)}
-
 
 def phaseScale (P V : NNReal) : (E × E) →L[Real] (E × E) :=
   (((P : Real)⁻¹) • ContinuousLinearMap.fst Real E E).prod
     (((V : Real)⁻¹) • ContinuousLinearMap.snd Real E E)
-
 
 def phaseUnscale (P V : NNReal) : (E × E) →L[Real] (E × E) :=
   ((P : Real) • ContinuousLinearMap.fst Real E E).prod
@@ -43,7 +40,6 @@ theorem unscale_scale {P V : NNReal} (hP : P ≠ 0) (hV : V ≠ 0)
 theorem scale_unscale {P V : NNReal} (hP : P ≠ 0) (hV : V ≠ 0)
     (z : E × E) : phaseScale P V (phaseUnscale P V z) = z := by
   ext <;> simp [phaseUnscale, phaseScale, hP, hV, smul_smul]
-
 
 theorem unscale_maps_box (P V : NNReal) :
     MapsTo (phaseUnscale P V) (closedBall (0 : E × E) 1) (phaseBox P V) := by
@@ -91,7 +87,6 @@ theorem scale_maps_ball {P V b q : NNReal} (hP : 0 < P) (hV : 0 < V)
         div_le_div_of_nonneg_right hz2 hVr.le
       _ ≤ (b : Real) := (div_le_iff₀ hVr).2 (by
         simpa only [mul_comm] using hqVr)
-
 
 def scaledPhase (P V : NNReal) (a : E × E → E) (z : E × E) : E × E :=
   phaseScale P V (phaseField a (phaseUnscale P V z))

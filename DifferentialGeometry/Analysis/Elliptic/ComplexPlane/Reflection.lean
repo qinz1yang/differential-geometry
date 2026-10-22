@@ -210,7 +210,6 @@ private theorem integral_smul_oddReflection
   filter_upwards with z
   rw [sub_smul, sub_eq_add_neg]
 
-
 private theorem integrableOn_smul_of_bound_on_tsupport
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     {φ : ℂ → ℝ} {f : ℂ → F} {s : Set ℂ} {B : ℝ}

@@ -3,38 +3,13 @@ import DifferentialGeometry.Geometry.Collapse.ZeroStratumRiemannian
 import DifferentialGeometry.Geometry.Collapse.RiemannianConeScale
 import DifferentialGeometry.Geometry.Metric.Approximation.OriginalRadialExport
 
-/-!
-# LCP04: the selected zero packets with their original comparison buffer
-
-Blueprint `master207A.tex`, LCP04 (`prop:collapse-zero-comparison-consumer-binding`, A:30123).
-The comparison premises of LC66, LC70, LC73, LC76, LC77 and LC80 are discharged from the
-ORIGINAL curvature buffer `sec_g ≥ -(1/60)² r⁻²` on `B_g(i, 400 r)` (via the eight-ball
-comparison theorem), and all consumers act on ONE selection with the SAME radius, cone, actual
-Kleiner–Lott map, model and radial function.
-
-* `selected_center_adapted_coordinate_of_original_buffer`: LC73 (Codex X83's
-  `exists_prescribed_annular_adapted_parameters`) at an arbitrary scale `r`: the metric space
-  `(M, r⁻¹ d)` with tensor `r⁻² g`, the original buffer at scale `r`, a supplied radial function
-  with LC73's smoothness and error hypotheses at scale `r`.
-* `exists_selected_zero_packets_of_original_buffer` (LCP04): on a closed connected Riemannian
-  three-manifold, one LC64 selection `J` from LC66; under the original data at the selected
-  centers it exports LC66's shell splitting and tenth-radius cover, X82's ORIGINAL radial
-  coordinate (LC70) at every point of every closed shell, LC73's adapted coordinate built from
-  the SAME supplied radial function at every such point and every admissible scale, and LC77's
-  end count for the SAME model.
-
-Models, cones, maps, errors and radial functions are families fixed before the selection
-(LC80's order); their properties are required at the selected centers only. LC61's core
-identification (LC80 item 2) is not part of this row.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Bundle Manifold Set Metric
 open scoped Topology ContDiff Manifold ENNReal
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 open DifferentialGeometry
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
@@ -53,11 +28,6 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-/-- **LC73 at an actual center and scale `r`.** The prescribed annular adapted coordinate of
-LC73 for the metric space `(M, r⁻¹ d)` with tensor `r⁻² g`, under the original buffer
-`sec_g ≥ -(1/60)² r⁻²` on `B(i, 400 r)`, an actual Kleiner–Lott map from `(M, r⁻¹ d, i)` and a
-supplied radial function with LC73's hypotheses at scale `r`. The constants precede every
-manifold, center, scale and function. -/
 theorem selected_center_adapted_coordinate_of_original_buffer {β ζ : ℝ}
     (hβ : 0 < β) (hβζ : β < ζ) (hζone : ζ < 1) :
     ∃ ε δstar Λstar : ℝ, 0 < ε ∧ ε < 1 / 4 ∧ 0 < δstar ∧ 0 < Λstar ∧
@@ -130,18 +100,6 @@ theorem selected_center_adapted_coordinate_of_original_buffer {β ζ : ℝ}
   exact @hLC73 M (m.rescale r⁻¹ hrinv) _ _ _ hMr _ _ hmr i hsecr C _ o hcone δ F hδ η hη herr q
     hq1' hq2' lam hlam hΛ
 
-/-- **LCP04: the selected zero packets keep their data, with the original buffer.** On a closed
-connected Riemannian three-manifold, ONE LC64 selection `J` (from LC66) of the LC16 zero stratum
-`Z` at radii `r ∈ [Tρ, Uρ]`. Suppose at every selected center: the ORIGINAL buffer
-`sec_g ≥ -(1/60)² r_i⁻²` on `B_g(i, 400 r_i)`; the model `N i` is a geodesic nonnegatively curved
-proper space whose cone at infinity is `C i`; an actual Kleiner–Lott `δ_i`-map from
-`(M, r_i⁻¹ d, i)` to `(C i, o i)` with `δ_i < δ'`; and the radial function `η i` has LC73's
-smoothness and error hypotheses at scale `r_i`. Then: LC66's splitting at every point of every
-closed shell and the tenth-radius cover of `Z`; X82's ORIGINAL radial coordinate
-`(ρ q)⁻¹ (d(i,·) - d(i,q))` splits at every shell point (LC70); LC73's adapted coordinate
-`λ (η i - η i q)` from the SAME `η i` at every shell point and every `λ ≥ Λ'`; and LC77: the SAME
-model `N i` has at most one end. No comparison hypothesis is assumed; the constants precede every
-manifold, family and selection. -/
 theorem exists_selected_zero_packets_of_original_buffer (hE : Module.finrank ℝ E = 3)
     {β : ℕ → ℝ} (hβ : 0 < β 1) (hβone : β 1 < 1) {ζ : ℝ} (hβζ : β 1 < ζ) (hζone : ζ < 1) :
     ∃ ε δ' Λ' : ℝ, 0 < ε ∧ ε < 1 / 4 ∧ 0 < δ' ∧ 0 < Λ' ∧

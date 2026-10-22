@@ -3,17 +3,11 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ThinBoundaryNa
 
 set_option autoImplicit false
 
-/-! # CH12-S136 G1b: `local_curve_S136` — the implicit curve `σ ↦ c σ` with `Θ (σ, c σ) = const`
-
-`Θ : ℝ × M → D` smooth on an open `U ∋ (σ1, x1)`, with `d_x Θ (σ1, ·)` injective at `x1` (`dim M = dim D = 3`).
-Then `Θ̂ (σ, x) = (σ, Θ (σ, x))` is a local diffeomorphism at `(σ1, x1)` (inverse function theorem on the open
-subtype `U`), and `c σ := (Θ̂⁻¹ (σ, Θ (σ1, x1))).2` is smooth near `σ1`, `c σ1 = x1`, `Θ (σ, c σ) = Θ (σ1, x1)`. -/
-
 noncomputable section
 open Set Filter Topology DifferentialGeometry Manifold TopologicalSpace DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 theorem local_curve_S136 {M D : Type u} [TopologicalSpace M]
@@ -99,4 +93,4 @@ theorem local_curve_S136 {M D : Type u} [TopologicalSpace M]
       exact (contMDiffAt_snd.comp _ ((contMDiff_subtype_val (I := 𝓘(ℝ, ℝ).prod (𝓡 3)) (U := U)).contMDiffAt.comp
         _ (h1.comp σ h2)))
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

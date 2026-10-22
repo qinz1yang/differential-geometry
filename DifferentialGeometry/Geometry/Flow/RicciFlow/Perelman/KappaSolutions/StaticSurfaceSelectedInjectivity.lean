@@ -5,11 +5,10 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Surf
 import DifferentialGeometry.Geometry.Comparison.BonnetMyers.SectionalRicci
 import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
 
-
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Filter _root_.Manifold MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
@@ -290,7 +289,6 @@ def staticScalarNormalizedBaseInjBound [ConnectedSpace M]
   have hinj := (selectedCGTInjRadius_le_quotient (E := E) hkappa.le hR).trans hcgt
   simpa only [Y, PointedRiemannianManifold.intrinsicInjRadius] using hinj
 
-
 theorem exists_static_surface_blowup_with_baseInjBound [ConnectedSpace M]
     (g : SmoothRiemannianMetric I M) (hg : RiemannianMetricComplete (I := I) g)
     (hdim : Module.finrank ℝ E = 2)
@@ -358,6 +356,6 @@ theorem exists_static_surface_blowup_with_baseInjBound [ConnectedSpace M]
     rw [metricScalarAt_scaleMetric, Real.sq_sqrt (hQ (N + i)).le]
     exact inv_mul_cancel₀ (hQ (N + i)).ne'
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

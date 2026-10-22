@@ -1,35 +1,14 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainFc38Row
 
-/-!
-# FC38 / FDC03: saturation of the remainder `M₃` by whole circle fibres, from EDP06 and EDP05
-
-Lane S-FC-WRAP2, group G6 (suffix `_FCW`). Blueprint `master207B.tex`, FDC03
-(`thm:fibration-actual-circle-remainder`, B:7285–7365): `M^{2-stratum} := M₃ = E⁻¹(C₁) ∩ X₁`,
-`C₁ = E(M₃) ⊆ B₁`. The blueprint's proof: EDP06 proves that `M₂ ∩ X₁` is saturated by whole circle
-fibres; membership in `X₂` is constant on each fibre (the base point `π₂E` and the height `T` are
-functions of `E`); for a point of `M^edge` the relative interior in (Last) is characterized by
-`T < 4Δ` (EDP05's charts, including the horizontal face); hence `M₃` is saturated.
-
-* `remainder_fibre_saturated_FCW` (kernel, any map `F`): from the relative-interior
-  characterization `int_{M₂} A = M₂ ∩ X₂`, `F`-constancy of `X₂`, and the saturation of `M₂ ∩ X₁`
-  by `F`-fibres, the remainder `M₃ = M₂ ∖ int_{M₂} A ⊆ X₁` equals `F⁻¹(F(M₃)) ∩ X₁`.
-* `Gaf02ChainEJA.fdc03_saturation_FCW` (final family): the kernel for `F = π₁E`
-  (`= E`, the stage-0 projection is the identity) and ZSP04's `K₃` and the actual `Z`, `M₁`, `M₂`,
-  edge piece `A`, `M₃`; `X₂° = {T < 4Δ} ∩ {∃ k, v_k(E) = R_k, |u_k(E)| < 4ΔR_k}` and the
-  `E`-fibre constancy of `X₂°` is `fdc03_remainder_C14Z_FDC`; `M₃ ⊆ X₁` is
-  `fdc03_remainder_subset_X₁_C14Z_EFC`. The two EXPLICIT hypotheses are the two not yet delivered
-  clauses: (hint) EDP05's relative-interior characterization and (hsat) EDP06's saturation.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
-open GC.Endpoint
+open DifferentialGeometry.Topology.ThreeManifold
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -44,9 +23,6 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] LocalChartPackets.instMetricN LocalChartPackets.instChartedN
   LocalChartPackets.instMetricC
 
-/-- **FDC03 kernel (saturation of the remainder by `F`-fibres).** If the relative interior of `A`
-in `M₂` is `M₂ ∩ X₂`, membership in `X₂` is constant on the fibres of `F`, `M₂ ∩ X₁` is a union of
-`F`-fibres, and `M₃ = M₂ ∖ int_{M₂} A` lies in `X₁`, then `M₃ = F⁻¹(F(M₃)) ∩ X₁`. -/
 theorem remainder_fibre_saturated_FCW {Y Z : Type*} [TopologicalSpace Y] (F : Y → Z)
     {M₂ A X₂ X₁ : Set Y}
     (hint : Subtype.val '' interior (Subtype.val ⁻¹' A : Set M₂) = M₂ ∩ X₂)
@@ -76,11 +52,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
 
 namespace Gaf02ChainEJA
 
-/-- **FDC03's saturation of the remainder, from EDP06 and EDP05** (see the module docstring): for
-ZSP04's `K₃` and the actual pieces `Z`, `M₁`, `M₂`, `A`, `M₃`, if (hint) the relative interior of
-`A` in `M₂` is `M₂ ∩ X₂°` (EDP05's charts: the relative interior of the edge piece is cut out by
-`T < 4Δ`) and (hsat) `M₂ ∩ X₁` is a union of whole circle fibres of `π₁E` (EDP06), then
-`M₃ = (π₁E)⁻¹(C₁) ∩ X₁` with `C₁ = π₁E(M₃) ⊆ B₁`. -/
 theorem fdc03_saturation_FCW {cadj : ℝ}
     {P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM}

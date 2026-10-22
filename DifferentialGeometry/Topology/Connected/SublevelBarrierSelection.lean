@@ -95,7 +95,6 @@ theorem isCompact_closure_connectedComponentIn_compl_frontiers
     have h := closure_connectedComponentIn_compl_frontiers_subset_lt f hf hab U hU hhigh hcover hx hfx hz
     exact ⟨h.1, h.2.le⟩)
 
-
 theorem exists_finite_region_barriers
     [T2Space X] (f : X → ℝ) (hf : Continuous f) {a b : ℝ}
     (hlevel : IsCompact {x | f x = b}) (hne : ({x | f x = b} : Set X).Nonempty)
@@ -148,7 +147,6 @@ theorem exists_finite_region_barriers
   exact isPreconnected_subset_lt_of_avoids_region_frontiers f hf hab V
     (fun p x hx => hhigh p.1 x hx) hcovV hC hlow havoidV
 
-
 theorem exists_compact_region_of_finite_sublevel_barriers
     {X ι : Type*} [TopologicalSpace X] [Finite ι]
     (f : X → ℝ) (hf : Continuous f) {a b : ℝ} (hab : a ≤ b)
@@ -199,7 +197,6 @@ theorem exists_compact_region_of_finite_sublevel_barriers
   intro x hx
   obtain ⟨i, hi⟩ := mem_iUnion.mp (hfront hx)
   exact hhigh i x ((hU i).frontier_subset hi)
-
 
 variable [LocallyConnectedSpace X] [Finite ι]
   (R : X → ℝ) (hR : Continuous R) (A T : ℝ) (hAT : A ≤ T)

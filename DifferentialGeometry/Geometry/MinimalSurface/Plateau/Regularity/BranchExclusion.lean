@@ -11,9 +11,6 @@ open DifferentialGeometry.Geometry DifferentialGeometry.Topology
 open DifferentialGeometry.Tensor.Coordinates
 open scoped Topology ContDiff Manifold
 
-/-- A conditional factor of the original disk restriction through its original-metric
-leading projection. Contact rigidity is explicit; no rank, replacement disk, or
-extension to the full closed disk is asserted. -/
 theorem DifferentialGeometry.Geometry.exists_continuous_factor_of_leading_projection_contact_germs
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]

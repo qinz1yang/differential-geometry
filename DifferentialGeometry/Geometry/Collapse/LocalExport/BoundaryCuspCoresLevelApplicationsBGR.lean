@@ -1,14 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoresLevelBGR
 
-/-!
-# Consumer of BD0 with E4c (level variant) delivered: the empty-family enhanced chain (G30)
-
-On BAUG-D's enhanced-chain inhabitant (A2-mk v3's numbers, separated supply, EMPTY stage families)
-the cusp pieces exist: for every `r_∂` block with `θ < 1/100` there are augmented data, a chain on
-them, and for each boundary component a `PieceEmbedding` with `range = C_b`, end `0` onto `∂_bW`,
-end `1` onto the front `H_b`, and BCG6-K's level affine along the product (the half-collar input).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -16,10 +7,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Analysis DifferentialGeometry.Topology GC.GraphManifold
-  GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -33,7 +24,6 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
   connectedSpace_interior_BDRY2
 
-/-- **Consumer on the enhanced-chain inhabitant**: the cusp pieces of the same product exist. -/
 theorem exists_chainE_cuspPieces_of_empty_BAUGD_BGR (Kj : ℕ) {cadj : ℝ} (hcadj : 0 < cadj) :
     ∃ (Ξ Γ Sg eg c cw : Fin 3 → ℝ), BoundaryChainChoiceValidity_BAUGD Ξ Γ Sg eg c cw cadj ∧
       ∀ {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}

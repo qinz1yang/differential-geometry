@@ -8,7 +8,7 @@ noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Topology
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
-open GC.Endpoint GC.Topology Set
+open DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology Set
 open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.Geometry.Collapse

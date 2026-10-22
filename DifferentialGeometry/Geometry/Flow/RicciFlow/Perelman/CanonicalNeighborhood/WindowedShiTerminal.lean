@@ -6,19 +6,18 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.Derivatives.Te
 import DifferentialGeometry.Geometry.Curvature.ScalarGradientNorm
 import DifferentialGeometry.Geometry.Metric.SmoothLipschitz
 
-
 set_option autoImplicit false
 noncomputable section
 open Bundle Manifold Filter Set
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Integral.Measure
 
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -32,7 +31,6 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
 
 private local instance shiTerminalC1 : IsManifold I3 1 M :=
   IsManifold.of_le (n := ∞) (by decide)
-
 
 def windowedShiConstant (K : ℝ) (m : ℕ) : ℝ :=
   shiLocalUniformBound 3 m (sourceCurvatureBound 3 K) (Real.sqrt (sourceCurvatureBound 3 K)) *
@@ -64,7 +62,6 @@ theorem WindowedModelWitness.normalized_window
       change t + s / S.scalar t x < t
       linarith
 
-
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem WindowedModelWitness.normalized_fixed_window
     {eps kappa : ℝ} {x : M} {t : ℝ}
@@ -79,7 +76,6 @@ theorem WindowedModelWitness.normalized_fixed_window
   obtain ⟨hcarrier, hreg⟩ := W.normalized_window hregular
   exact ⟨(Icc_subset_Icc (neg_le_neg hdepth) le_rfl).trans hcarrier,
     (Ioo_subset_Ioo (neg_le_neg hdepth) le_rfl).trans hreg⟩
-
 
 theorem WindowedModelWitness.normalized_curvDerivNorm_bound_on_model_ball
     (hS : IsSolutionOn S) {eps kappa K R a b : ℝ} {x : M} {t : ℝ}
@@ -149,7 +145,6 @@ theorem WindowedModelWitness.normalized_curvDerivNorm_bound_on_model_ball
   change curvDerivNorm m (P.base.metric s) (W.embedding y) ≤ _
   simpa only [show Module.finrank ℝ ThreeSpace = 3 by simp [ThreeSpace], K0] using h
 
-
 theorem WindowedModelWitness.normalized_interior_curvature_derivative_bound
     (hS : IsSolutionOn S) {eps kappa K : ℝ} {x : M} {t : ℝ}
     (W : WindowedModelWitness eps kappa S x t) (heps4 : eps ≤ 1 / 4) (hK : 0 ≤ K)
@@ -195,7 +190,6 @@ theorem WindowedModelWitness.normalized_interior_curvature_derivative_bound
       windowedShiConstant, K0] using hb
   exact hb'
 
-
 theorem WindowedModelWitness.normalized_terminal_curvature_derivative_bound
     (hS : IsSolutionOn S) {eps kappa K : ℝ} {x : M} {t : ℝ}
     (W : WindowedModelWitness eps kappa S x t) (heps4 : eps ≤ 1 / 4) (hK : 0 ≤ K)
@@ -216,7 +210,6 @@ theorem WindowedModelWitness.normalized_terminal_curvature_derivative_bound
   exact le_sq_of_sqrt_le (normSq0S_nonneg _ _ _ _)
     (W.normalized_interior_curvature_derivative_bound hS heps4 hK hregular hmodel m hr)
 
-
 theorem WindowedModelWitness.terminal_curvature_derivative_bound
     (hS : IsSolutionOn S) {eps kappa K : ℝ} {x : M} {t : ℝ}
     (W : WindowedModelWitness eps kappa S x t) (heps4 : eps ≤ 1 / 4) (hK : 0 ≤ K)
@@ -236,7 +229,7 @@ theorem WindowedModelWitness.terminal_curvature_derivative_bound
   rw [← hunscale]
   exact mul_le_mul_of_nonneg_left hbound (pow_nonneg W.scalar_pos.le _)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 end
 
@@ -245,10 +238,10 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Riemannian
 
 universe u
@@ -323,7 +316,7 @@ theorem WindowedModelWitness.terminal_ball_isCompact_subset_inner_ball
   exact closedBall_isCompact_subset_of_local_metric_lower (P.base.metric (-1))
     (P.base.metric 0) x (by norm_num) hL hr hhalf hlower
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 end
 
@@ -332,10 +325,10 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Operator
 
@@ -423,7 +416,7 @@ theorem WindowedModelWitness.normalized_terminal_scalar_gradient_bound_on_inner_
   norm_num [ThreeSpace] at hstep ⊢
   exact hstep
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 end
 
@@ -432,10 +425,10 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Operator
 
 universe u
@@ -505,6 +498,6 @@ theorem exists_windowedModelWitness_normalized_terminal_scalar_lower_bound
   change (1 / 2 : ℝ) ≤ metricScalarAt g y
   linarith
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 end

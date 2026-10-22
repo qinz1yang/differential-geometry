@@ -3,16 +3,6 @@ import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.FiniteJetRe
 import DifferentialGeometry.Geometry.Curvature.FiniteNumeratorTransfer
 import DifferentialGeometry.Geometry.Curvature.Naturality.OpenRestriction
 
-/-!
-# Second-order numerator transfer by jet replacement
-
-An arbitrary section `T` of `(0,2)`-tensors on `M` with small metric covariant derivatives up to
-order two at `x` controls the curvature numerator of every smooth metric `g'`, defined on an open
-neighbourhood `U` of `x` on which `M` has no boundary, whose difference with the reference metric
-has the same second-order chart jet as `T` at `x`. This is the explicit conversion of finite
-second-order data into smooth second-order data used by the cusp curvature binding.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -29,9 +19,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
-/-- **Jet replacement transfer (G2-T).** If the restriction of `T` to `U` and the difference
-`g' - G` have the same second-order chart jet at `x`, the `k ≤ 2` smallness of `T` at `x` gives the
-`ε (360 + K)` numerator estimate for `g'`. -/
 theorem abs_metricRm04_sub_le_of_chart_jet_replacement (G : SmoothRiemannianMetric I M)
     (U : Opens M) [T2Space U] [BoundarylessManifold I U] (g' : SmoothRiemannianMetric I U)
     (T : (x : M) → Tensor0SSpace 2 I x) (x : U) {ε K : ℝ} (hε : ε ≤ 1 / 2)

@@ -3,32 +3,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BallCont
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6DistWFirstExitP6DW
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6DistWFinalP6DW2
 
-/-!
-# Anchor₀：`hscalW` / `hscalW_final_P6M6` 的条件 producer（O-CH11-ANCHOR G1，后缀 `_P6AN`）
-
-G0 判定 (b)（lead 18:3x 批准）：路线 (iii)（独立 κ / HI 紧性 = 深度驱动的 local flow limit）。
-`hscalW`（`hdistW_of_firstExit_P6DW` 的残余前提）与其 final 版不再是独立分析叶子：
-* **同 slab 换算**（树内已证，`scalar_le_on_ball_of_isTracedRegion_sameSlab_P6L2`）：traced region
-  `(2D/√R, T/R, KR)` 于 `(σ, y)` ⇒ 同 slab 时刻 `s` 的 `B_s(x, ℓ)` 上 `R ≤ 9KR`（`ℓ e^{9KT} ≤ D/√R`）；
-  **不用 ExitGuard**（Good 区只在 hwitC / hderivC 里出现）。
-* `scalar_le_of_tracedRegion_P6AN`：逐 n 的常数形（`C ≥ 9K`、`C ≥ (e^{9KT}/D)²`、`C ≥ 1`）。
-* `exists_const_eventually_of_subseq_P6AN`：子列 → `∀ᶠ n` 的反证 wrapper（`C_k = k + 1`，
-  `Filter.extraction_forall_of_frequently`）。
-* **`hscalW_of_depthExtendable_P6AN`**（PROVED）：遗传子列深度可延拓 `hdepth`
-  （任意子列 `φ` 有再子列 `ψ`，`∀ T > 0, DepthExtendable Kh σ y R (φ ∘ ψ) T`）⇒ `hscalW`
-  binder **逐字**。`_final_` 版 ⇒ `hscalW_final_P6M6`。
-* `hdepth_of_driver_P6AN`（INTEGRATION-ONLY）：driver `exists_subseq_forall_depthExtendable_bcadC_P6L2`
-  对 `Kh ∘ φ` 重标（全部前提对子列遗传）⇒ `hdepth`。
-* **`hscalW_of_independent_P6AN`** / **`hscalW_final_of_independent_P6AN`**（PROVISIONAL）：
-  driver 前提 ⇒ `hscalW` / `hscalW_final_P6M6`。具名分析 binder 只有两个：
-  `hanchor0`（σ 切片 BCBD，owner = KSW 的 σ′ = 0 实例；**禁止**经
-  `hanchor0_of_closure_data_window_q_P6M` ⇐ `hgrad_of_selection_sameSlab_Cg_P6CD`（hdistW ⇐ hscalW）
-  生产——循环）与 `hbcadC`（= `ShallowBcadC_C11SH` T0，owner = SHALLOW / KSW；**禁止** P6S3 /
-  hclosG / HU 路线）。其余为 supplies：`hsurvive / hextend`（extendAt 实例树内已证）、
-  `hseed / hkappa / hpinch`、`hwitC / hderivC`（⇐ hgood + hdistC）。前提中无 HU、hgapJ、hclosG、
-  CanonicalLateCore、hspine（D-20）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -38,7 +12,7 @@ open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metri
 open DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -46,8 +20,6 @@ open Perelman.CanonicalNeighborhood.FiniteHorn
 
 namespace ObservedHistory
 
-/-- **子列 → eventually 的反证 wrapper（`_P6AN`）**：若任意子列 `φ` 都有再子列 `ψ` 与门槛 `C₀`，使
-`∀ᶠ i, ∀ C ≥ C₀, P (φ (ψ i)) C`，则 `∃ C ≥ 1, ∀ᶠ n, P n C`（反设取 `C_k = k + 1`）。 -/
 theorem exists_const_eventually_of_subseq_P6AN {P : ℕ → ℝ → Prop}
     (h : ∀ φ : ℕ → ℕ, StrictMono φ → ∃ ψ : ℕ → ℕ, StrictMono ψ ∧ ∃ C₀ : ℝ,
       ∀ᶠ i in atTop, ∀ C : ℝ, C₀ ≤ C → P (φ (ψ i)) C) :
@@ -65,9 +37,6 @@ theorem exists_const_eventually_of_subseq_P6AN {P : ℕ → ℝ → Prop}
   have hψi : (N : ℝ) ≤ (ψ i : ℝ) := by exact_mod_cast hiN.trans (hψ.id_le i)
   exact hbad (ψ i) (hi _ (by linarith))
 
-/-- **逐 n 常数形（`_P6AN`）**：traced region `(2D/√R, T/R, KR)` 于 `(σ, y)`、`C ≥ max 1 (9K)`、
-`C ≥ (e^{9KT}/D)²` ⇒ `x ∈ B_σ(y, D/√R)`、同 slab `s ∈ (σ − T/R, σ)`、`z ∈ B_s(x, 1/√(CR))` 上
-`R(s, z) ≤ C R`（同 slab 换算 `scalar_le_on_ball_of_isTracedRegion_sameSlab_P6L2`，`ℓ = 1/√(CR)`）。 -/
 theorem scalar_le_of_tracedRegion_P6AN (H : ObservedHistory.{u}) (σ : Icc (0 : ℝ) H.horizon)
     (y : (H.stageAt σ).Carrier) {R D T K C : ℝ} (hR : 0 < R) (hD : 0 < D) (hK : 0 ≤ K)
     (hC1 : 1 ≤ C) (hC9 : 9 * K ≤ C) (hCe : (Real.exp (9 * K * T) / D) ^ 2 ≤ C)
@@ -109,10 +78,6 @@ theorem scalar_le_of_tracedRegion_P6AN (H : ObservedHistory.{u}) (σ : Icc (0 : 
     _ = (9 * K) * R := by ring
     _ ≤ C * R := mul_le_mul_of_nonneg_right hC9 hR.le
 
-/-- **`hscalW ⇐ 遗传子列深度可延拓`（`_P6AN`，PROVED）**：结论 = `hdistW_of_firstExit_P6DW` 的 `hscalW`
-binder 逐字。`hdepth`：任意子列 `φ` 有再子列 `ψ`，`∀ T > 0, DepthExtendable Kh σ y R (φ ∘ ψ) T`
-（driver `exists_subseq_forall_depthExtendable_bcadC_P6L2` 的遗传形，见 `hdepth_of_driver_P6AN`）。
-ExitGuard 前件不被使用（traced region 覆盖整个 `B_σ(y, 2D/√R)`）。 -/
 theorem hscalW_of_depthExtendable_P6AN (Kh : ℕ → ObservedHistory.{u})
     (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
@@ -149,8 +114,6 @@ theorem hscalW_of_depthExtendable_P6AN (Kh : ℕ → ObservedHistory.{u})
     ((le_max_right _ _).trans ((le_max_left _ _).trans hC)) ((le_max_right _ _).trans hC)
     hi x hx s hs1 hs2 hs3 z hz
 
-/-- **final 孪生的展开（`_P6AN`）**：stage 泛型 `hscalW` ⇒ `hscalW_final_P6M6`（`activeStage σ = last` 时
-`time (activeStage σ) = time last`）。 -/
 theorem hscalW_final_of_hscalW_P6AN (Kh : ℕ → ObservedHistory.{u})
     (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
@@ -182,7 +145,6 @@ theorem hscalW_final_of_hscalW_P6AN (Kh : ℕ → ObservedHistory.{u})
     exact hs3
   exact hn x hx s hs1 hs2 hs3' hg z hz
 
-/-- **`hscalW_final_P6M6` ⇐ 遗传子列深度可延拓（`_P6AN`，PROVED）**。 -/
 theorem hscalW_final_of_depthExtendable_P6AN (Kh : ℕ → ObservedHistory.{u})
     (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
@@ -196,10 +158,6 @@ theorem hscalW_final_of_depthExtendable_P6AN (Kh : ℕ → ObservedHistory.{u})
   hscalW_final_of_hscalW_P6AN Kh Tn aSeed σ haT hsT has pT seedTrace y R L
     (hscalW_of_depthExtendable_P6AN Kh Tn aSeed σ haT hsT has pT seedTrace y R L hR hdepth)
 
-/-- **driver 子列重标（`_P6AN`，INTEGRATION-ONLY）**：`exists_subseq_forall_depthExtendable_bcadC_P6L2`
-的前提（对 `Kh σ y R` 陈述，逐字）对任意子列遗传，故对 `Kh ∘ φ` 应用 driver 得再子列 `ψ`，
-`DepthExtendable (Kh ∘ φ) … ψ ≡ DepthExtendable Kh σ y R (φ ∘ ψ)`（定义等）。driver 里子列变量 `σ`
-改名 `χ`（`σ` 已是基点时刻）。 -/
 theorem hdepth_of_driver_P6AN (Kh : ℕ → ObservedHistory.{u})
     (σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (y : ∀ n, ((Kh n).stageAt (σ n)).Carrier) (R : ℕ → ℝ) (hR : ∀ n, 0 < R n)
@@ -347,10 +305,6 @@ theorem hdepth_of_driver_P6AN (Kh : ℕ → ObservedHistory.{u})
       exact ⟨C, fun φ' hφ' => hC (φ ∘ φ') (hφ.comp hφ')⟩)
   exact ⟨ψ, hψ, fun T hT => hdep T hT⟩
 
-/-- **`hscalW_of_independent_P6AN`（Anchor₀ event 版，`_P6AN`，PROVISIONAL）**：结论 = `hscalW` binder 逐字。
-前提 = driver `exists_subseq_forall_depthExtendable_bcadC_P6L2` 的前提（对 `Kh σ y R`）。具名分析 binder：
-`hanchor0`（σ 切片 BCBD，owner KSW σ′ = 0；禁 hgrad / hdistW 循环路线）、`hbcadC`（= ShallowBcadC T0，
-owner SHALLOW / KSW；禁 P6S3 / HU 路线）；其余 supplies。 -/
 theorem hscalW_of_independent_P6AN (Kh : ℕ → ObservedHistory.{u})
     (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
@@ -496,8 +450,6 @@ theorem hscalW_of_independent_P6AN (Kh : ℕ → ObservedHistory.{u})
     (hdepth_of_driver_P6AN Kh σ y R hR hRlim hsurvive hanchor0 hextend hr₀ hw hseed hκ ρnc hradii
       hkappa hPhi hpinch hε hεX hεN hqs hwitC hqcan hderivC hbcadC)
 
-/-- **`hscalW_final_of_independent_P6AN`（Anchor₀ final 孪生，`_P6AN`，PROVISIONAL）**：结论 =
-`hscalW_final_P6M6`；前提同 `hscalW_of_independent_P6AN`（driver 与同 slab 换算都是 stage 泛型）。 -/
 theorem hscalW_final_of_independent_P6AN (Kh : ℕ → ObservedHistory.{u})
     (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
@@ -629,55 +581,6 @@ theorem hscalW_final_of_independent_P6AN (Kh : ℕ → ObservedHistory.{u})
     (hdepth_of_driver_P6AN Kh σ y R hR hRlim hsurvive hanchor0 hextend hr₀ hw hseed hκ ρnc hradii
       hkappa hPhi hpinch hε hεX hεN hqs hwitC hqcan hderivC hbcadC)
 
-/-- **consumer（event，`_P6AN`）**：`hdepth` 经 `hscalW_of_depthExtendable_P6AN` 喂
-`hdistW_of_firstExit_P6DW` 的 `hscalW` 槽（类型由 elaboration 核对）。 -/
-example (Kh : ℕ → ObservedHistory.{u})
-    (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
-    (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
-    (pT : ∀ n, ((Kh n).stageAt (Tn n)).Carrier)
-    (seedTrace : ∀ n, BackwardPointTrace (Kh n) ((Kh n).activeStage (aSeed n))
-      ((Kh n).activeStage (Tn n)) ((Kh n).activeStage_mono (haT n)) (pT n))
-    (y : ∀ n, ((Kh n).stageAt (σ n)).Carrier) (R L : ℕ → ℝ) (hR : ∀ n, 0 < R n)
-    (r : ℕ → ℝ) (hL : Tendsto L atTop atTop)
-    (hsmall : ∀ n, GC.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) (r n))
-    (hclock : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - r n ^ 2)
-    (hRr : Tendsto (fun n => R n * r n ^ 2) atTop atTop)
-    (hwin : ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, (aSeed n : ℝ) ≤ σ n - T / R n)
-    {a₀ : ℝ} (ha₀ : 0 ≤ a₀)
-    (hpin : ∀ n (τ' : Icc (0 : ℝ) (Kh n).horizon) (x : ((Kh n).stageAt τ').Carrier),
-      InFixedHamiltonIveyRegion ((Kh n).stageMetric ((Kh n).activeStage τ') τ') (a₀ + τ') x)
-    (hσev : ∀ n, ∃ e : Fin (Kh n).eventCount, (Kh n).activeStage (σ n) = e.castSucc)
-    (hdepth : ∀ φ : ℕ → ℕ, StrictMono φ → ∃ ψ : ℕ → ℕ, StrictMono ψ ∧
-      ∀ T : ℝ, 0 < T → DepthExtendable Kh σ y R (φ ∘ ψ) T) :=
-  ObservedHistory.hdistW_of_firstExit_P6DW Kh Tn aSeed σ haT hsT has pT seedTrace y R L hR r hL
-    hsmall hclock hRr hwin ha₀ hpin hσev
-    (hscalW_of_depthExtendable_P6AN Kh Tn aSeed σ haT hsT has pT seedTrace y R L hR hdepth)
-
-/-- **consumer（final，`_P6AN`）**：`hdepth` 经 `hscalW_final_of_depthExtendable_P6AN` 喂
-`hdistW_of_firstExit_final_P6DW2` 的 `hscalW` 槽。 -/
-example (Kh : ℕ → ObservedHistory.{u})
-    (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
-    (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
-    (pT : ∀ n, ((Kh n).stageAt (Tn n)).Carrier)
-    (seedTrace : ∀ n, BackwardPointTrace (Kh n) ((Kh n).activeStage (aSeed n))
-      ((Kh n).activeStage (Tn n)) ((Kh n).activeStage_mono (haT n)) (pT n))
-    (y : ∀ n, ((Kh n).stageAt (σ n)).Carrier) (R L : ℕ → ℝ) (hR : ∀ n, 0 < R n)
-    (r : ℕ → ℝ) (hL : Tendsto L atTop atTop)
-    (hsmall : ∀ n, GC.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) (r n))
-    (hclock : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - r n ^ 2)
-    (hRr : Tendsto (fun n => R n * r n ^ 2) atTop atTop)
-    (hwin : ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, (aSeed n : ℝ) ≤ σ n - T / R n)
-    {a₀ : ℝ} (ha₀ : 0 ≤ a₀)
-    (hpin : ∀ n (τ' : Icc (0 : ℝ) (Kh n).horizon) (x : ((Kh n).stageAt τ').Carrier),
-      InFixedHamiltonIveyRegion ((Kh n).stageMetric ((Kh n).activeStage τ') τ') (a₀ + τ') x)
-    (hσfin : ∀ n, (Kh n).activeStage (σ n) = Fin.last (Kh n).eventCount)
-    (hσlt : ∀ n, (σ n : ℝ) < (Kh n).horizon)
-    (hdepth : ∀ φ : ℕ → ℕ, StrictMono φ → ∃ ψ : ℕ → ℕ, StrictMono ψ ∧
-      ∀ T : ℝ, 0 < T → DepthExtendable Kh σ y R (φ ∘ ψ) T) :=
-  ObservedHistory.hdistW_of_firstExit_final_P6DW2 Kh Tn aSeed σ haT hsT has pT seedTrace y R L hR r
-    hL hsmall hclock hRr hwin ha₀ hpin hσfin hσlt
-    (hscalW_final_of_depthExtendable_P6AN Kh Tn aSeed σ haT hsT has pT seedTrace y R L hR hdepth)
-
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

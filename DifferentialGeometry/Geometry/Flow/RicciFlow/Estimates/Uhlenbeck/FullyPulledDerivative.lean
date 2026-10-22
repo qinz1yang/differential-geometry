@@ -7,7 +7,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff
@@ -145,4 +145,4 @@ theorem uhlenbeckPulledNablaKRm04At_succ
     uhlenbeckPulledCovariantDerivativeAt, nablaKRm04Field_succ]
   rfl
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

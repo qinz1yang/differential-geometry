@@ -17,23 +17,18 @@ open scoped Topology ContDiff ComplexConjugate
 
 namespace DifferentialGeometry.Analysis
 
-/-- The actual complex gradient of a real scalar function, with the Wirtinger
-normalization used by the elliptic equation. -/
 def planarComplexGradient (v : ℂ → ℝ) (z : ℂ) : ℂ :=
   ⟨fderiv ℝ v z 1 / 2, -fderiv ℝ v z Complex.I / 2⟩
 
-/-- Augment the scalar gradient by the same scalar value, retaining the potential term. -/
 def planarGradientSection (v : ℂ → ℝ) (z : ℂ) : ℂ × ℂ :=
   (planarComplexGradient v z, (v z : ℂ))
 
-/-- Complex-linear part of the full augmented equation for `Δv + Dv(B) + q*v = 0`. -/
 def planarGradientLinearCoefficient (B : ℂ) (q : ℝ) : (ℂ × ℂ) →L[ℂ] (ℂ × ℂ) :=
   (-(1 / 4 : ℂ) * B) •
     ((ContinuousLinearMap.inl ℂ ℂ ℂ).comp (ContinuousLinearMap.fst ℂ ℂ ℂ)) +
   (-(1 / 4 : ℂ) * (q : ℂ)) •
     ((ContinuousLinearMap.inl ℂ ℂ ℂ).comp (ContinuousLinearMap.snd ℂ ℂ ℂ))
 
-/-- Coefficient acting on the conjugate augmented section. This term is not discarded. -/
 def planarGradientConjugateCoefficient (B : ℂ) : (ℂ × ℂ) →L[ℂ] (ℂ × ℂ) :=
   (-(1 / 4 : ℂ) * conj B) •
     ((ContinuousLinearMap.inl ℂ ℂ ℂ).comp (ContinuousLinearMap.fst ℂ ℂ ℂ)) +
@@ -56,7 +51,6 @@ private theorem fderiv_planarComplexGradient_apply {v : ℂ → ℝ} {z : ℂ}
     simp [ContinuousLinearMap.comp_apply, ContinuousLinearMap.prod_apply,
       smul_eq_mul, div_eq_mul_inv] <;> ring
 
-/-- The actual scalar gradient has `∂bar ∂v = Δv/4`, including at gradient zeros. -/
 theorem planarComplexGradient_dbar_laplacian {v : ℂ → ℝ} {z : ℂ}
     (hv : ContDiffAt ℝ 2 v z) :
     (fderiv ℝ (planarComplexGradient v) z 1 +
@@ -91,8 +85,6 @@ private theorem fderiv_eq_planarComplexGradient_pair (v : ℂ → ℝ) (z B : �
   apply Complex.ext <;>
     simp [planarComplexGradient, Complex.mul_re, Complex.mul_im, smul_eq_mul] <;> ring
 
-/-- The full scalar equation gives a smooth linear-plus-conjugate first-order
-system for the actual augmented section. No solution-dependent quotient appears. -/
 theorem planarGradientSection_dbar_eq {v : ℂ → ℝ} {z : ℂ} (B : ℂ) (q : ℝ)
     (hv : ContDiffAt ℝ 2 v z)
     (hpde : Laplacian.laplacian v z + fderiv ℝ v z B + q * v z = 0) :
@@ -130,7 +122,6 @@ theorem planarGradientSection_dbar_eq {v : ℂ → ℝ} {z : ℂ} (B : ℂ) (q :
     simp only [mul_zero, zero_add]
     apply Complex.ext <;> simp [planarComplexGradient, Complex.mul_re, Complex.mul_im] <;> ring
 
-/-- The augmented section vanishes exactly at an actual critical zero. -/
 theorem planarGradientSection_eq_zero_iff (v : ℂ → ℝ) (z : ℂ) :
     planarGradientSection v z = 0 ↔ v z = 0 ∧ fderiv ℝ v z = 0 := by
   constructor
@@ -156,7 +147,6 @@ theorem planarGradientSection_eq_zero_iff (v : ℂ → ℝ) (z : ℂ) :
     apply Prod.ext <;> simp [planarGradientSection, planarComplexGradient, hv, hd]
     rfl
 
-/-- Smooth real scalar data give a smooth actual augmented section. -/
 theorem contDiffOn_planarGradientSection {Ω : Set ℂ} (hΩ : IsOpen Ω)
     {v : ℂ → ℝ} (hv : ContDiffOn ℝ ∞ v Ω) :
     ContDiffOn ℝ ∞ (planarGradientSection v) Ω := by
@@ -172,7 +162,6 @@ theorem contDiffOn_planarGradientSection {Ω : Set ℂ} (hΩ : IsOpen Ω)
       Complex.equivRealProdCLM_symm_apply, div_eq_mul_inv]
   exact hg.prodMk (Complex.ofRealCLM.contDiff.comp_contDiffOn hv)
 
-/-- The two coefficient fields are constructed smoothly from the actual drift and potential. -/
 theorem contDiffOn_planarGradientCoefficients {Ω : Set ℂ}
     {B : ℂ → ℂ} {q : ℂ → ℝ}
     (hB : ContDiffOn ℝ ∞ B Ω) (hq : ContDiffOn ℝ ∞ q Ω) :
@@ -206,9 +195,6 @@ private theorem planarGradientSection_dbar_norm_le
         ((planarGradientConjugateCoefficient B).le_opNorm _)
     _ = _ := by rw [hc]; ring
 
-/-- Every point of the full smooth scalar equation has an actual neighborhood
-on which its augmented section satisfies the first-order differential inequality.
-This includes critical zeros and imposes no sign on the potential. -/
 theorem exists_local_planarGradientSection_dbar_bound
     {Ω : Set ℂ} (hΩ : IsOpen Ω) {v : ℂ → ℝ} {B : ℂ → ℂ} {q : ℂ → ℝ}
     (hv : ContDiffOn ℝ ∞ v Ω) (hB : ContDiffOn ℝ ∞ B Ω)

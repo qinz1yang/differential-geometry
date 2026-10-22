@@ -1,17 +1,15 @@
 import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetricField
 import DifferentialGeometry.Geometry.Connection.TensorNabla.Differentiability.Cotangent
 import DifferentialGeometry.Geometry.Metric.DeTurck.ConnectionDifference.Basic
+
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 
-
 noncomputable section
-
 
 open Bundle Manifold Set Filter FiberBundle
 open scoped Manifold Topology ContDiff BigOperators
 open DifferentialGeometry.Tensor0SBundle
-
 
 namespace DifferentialGeometry
 namespace Geometry
@@ -101,7 +99,7 @@ theorem cotangentCov_leviCivita_connectionDifference
     (v w : TangentSpace I x) :
     ((cotangentCov (LeviCivita (I := I) g₁)).toFun θ x v) w -
         ((cotangentCov (LeviCivita (I := I) g₀)).toFun θ x v) w =
-      -θ x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x w v) := by
+      -θ x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x w v) := by
   classical
   set Y : Π b : M, TangentSpace I b := FiberBundle.extend E w with hYdef
   have hY : MDifferentiableAt I (I.prod 𝓘(ℝ, E))
@@ -118,9 +116,9 @@ theorem cotangentCov_leviCivita_connectionDifference
         θ x ((LeviCivita (I := I) g₁).toFun Y x v) := by
     have h := hpair₁.symm.trans hpair₀
     linarith [h]
-  have hconn : PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (Y x) v =
+  have hconn : RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (Y x) v =
       (LeviCivita (I := I) g₁).toFun Y x v - (LeviCivita (I := I) g₀).toFun Y x v :=
-    PDE.DeTurck.connectionDifference_apply (I := I) g₁ g₀ (σ := Y) hY v
+    RicciFlow.DeTurck.connectionDifference_apply (I := I) g₁ g₀ (σ := Y) hY v
   rw [hYx] at hsub hconn
   rw [hsub, hconn, map_sub]
   ring
@@ -142,22 +140,22 @@ theorem covGrad_inverseMetricSharpFib_cross
           (dualToCotangent (I := I)
             ((cotangentCov (LeviCivita (I := I) g₀)).toFun
               (fun b : M => cotangentToCLM (I := I) (β b)) x v))
-        - PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
+        - RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
             ((inverseMetricSharpFib (I := I) g₁ x) (β x)) v
         + inverseMetricSharpFib (I := I) g₁ x
             (dualToCotangent (I := I)
               (-(cotangentToCLM (I := I) (β x)).comp
-                  ((PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x).flip v)).toLinearMap) := by
+                  ((RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x).flip v)).toLinearMap) := by
   classical
   set X : Π b : M, TangentSpace I b :=
     fun b : M => (inverseMetricSharpFib (I := I) g₁ b) (β b) with hX
   set D : TangentSpace I x →L[ℝ] ℝ :=
     -(cotangentToCLM (I := I) (β x)).comp
-        ((PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x).flip v) with hD
+        ((RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x).flip v) with hD
   have hg₀ : (LeviCivita (I := I) g₀).toFun X x v =
       (LeviCivita (I := I) g₁).toFun X x v -
-        PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (X x) v := by
-    have h := PDE.DeTurck.connectionDifference_apply (I := I) g₁ g₀ (σ := X) hβ v
+        RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (X x) v := by
+    have h := RicciFlow.DeTurck.connectionDifference_apply (I := I) g₁ g₀ (σ := X) hβ v
     rw [h]; abel
   have hpar := inverseMetricSharpField_covGrad_eq_zero (I := I) g₁ β hβ v
   have hbridge :

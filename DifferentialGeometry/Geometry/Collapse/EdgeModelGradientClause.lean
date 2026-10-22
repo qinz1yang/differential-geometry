@@ -1,24 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.AxisMinimizingDirectionsApplications
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.CarrierRescale
 
-/-!
-# LFR28 B7: the model gradient clause `hGgrad` of (LFR28.4)
-
-Blueprint 207A, LFR28 (A:27223), proof step 2: "The model smoothing has its own `10⁻⁸` error against
-those same radial directions." On the product model `N = ℝ × S` (isometric product chart
-`Θ : ℝ × S → N`, `e (Θ (t, s)) = (t, ψ s)`, `Θ^*G = dt² + κ`) the model height is
-`G_N = Δ · F ∘ (Θ⁻¹ ·).2` for a smoothing `F` of the distance to `s₀` on the rescaled carrier.
-
-* `mfderiv_diffeomorph_apply_mfderiv_symm`: `dΘ_{Θ⁻¹ x} ∘ dΘ⁻¹_x = id` (any order `≠ 0`).
-* `mvfderiv_snd_comp_symm_mfderiv`: `dG_N(dΘ_p(a, w)) = Δ dF(w)`.
-* `edgeModel_gradient_clause_of_product` (**B7 kernel**): if `|Δ dF(w) + κ(u, w)| ≤ ε|w|_κ` for every
-  `κ`-minimizing direction `u` from `s` to `s₀` at the radii `5/2 Δ ≤ d(s, s₀) ≤ 13/2 Δ`, then
-  `|dG_N(X) + G(v, X)| ≤ ε|X|_G` for every `G`-minimizing direction `v` from `x` to the axis
-  `e⁻¹{snd = ψ s₀}` at the same radii (R1, `inner_mfderiv_axisMinimizingDirection`).
-* `gradient_clause_of_rescaled` (R2 bridge): the gradient clause of LFR24 on the rescaled carrier
-  `(S, Δ⁻¹ d, κΔ = Δ⁻² κ)` gives the unscaled clause above.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -34,7 +16,6 @@ attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddC
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 
-/-- `dΘ_{Θ⁻¹ x} (dΘ⁻¹_x X) = X` for a diffeomorphism of any positive order. -/
 theorem mfderiv_diffeomorph_apply_mfderiv_symm
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -55,7 +36,6 @@ theorem mfderiv_diffeomorph_apply_mfderiv_symm
 variable {S : Type*} [TopologicalSpace S] [ChartedSpace E2 S]
   {N : Type*} [TopologicalSpace N] [ChartedSpace E3 N]
 
-/-- The derivative of the model height `G_N = Δ · F ∘ (Θ⁻¹ ·).2` along `dΘ`. -/
 theorem mvfderiv_snd_comp_symm_mfderiv {m : WithTop ℕ∞} (hm : m ≠ 0)
     (Θ : Diffeomorph (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, E3) (ℝ × S) N m) {F : S → ℝ} (Δ : ℝ)
     (p : ℝ × S) (hF : MDifferentiableAt (𝓡 2) 𝓘(ℝ, ℝ) F p.2) (Y : ℝ × E2) :
@@ -79,9 +59,6 @@ theorem mvfderiv_snd_comp_symm_mfderiv {m : WithTop ℕ∞} (hm : m ≠ 0)
   have happ := congrArg (fun A : TangentSpace (𝓘(ℝ, ℝ).prod (𝓡 2)) p →L[ℝ] ℝ => A Y) hchain
   exact happ.symm
 
-/-- **LFR28 B7 (kernel).** On an isometric product chart, the model height `Δ · F ∘ (Θ⁻¹ ·).2`
-satisfies the gradient clause `hGgrad` of `(LFR28.4)` against the minimizing directions to the
-axis, with the error of `F`'s own clause against the minimizing directions to `s₀`. -/
 theorem edgeModel_gradient_clause_of_product {N W S : Type} [MetricSpace N]
     [ChartedSpace E3 N] [IsManifold 𝓘(ℝ, E3) ∞ N] [CompleteSpace N]
     [RiemannianBundle (fun x : N => TangentSpace 𝓘(ℝ, E3) x)]
@@ -132,7 +109,6 @@ theorem edgeModel_gradient_clause_of_product {N W S : Type} [MetricSpace N]
   rw [← hpp] at hv
   obtain ⟨u, hu, hinner⟩ := inner_mfderiv_axisMinimizingDirection G hr hGnorm κ hr' hκnorm e ψ
     Θ Θ.symm Θ.symm_apply_apply Θ.apply_symm_apply hΘ2 he hpull s₀ p.1 p.2 hs v hv
-  -- the model coordinates of `X`
   set Y : ℝ × E2 := mfderiv 𝓘(ℝ, E3) (𝓘(ℝ, ℝ).prod (𝓡 2)) Θ.symm (Θ p) X with hYdef
   have hXY : mfderiv (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, E3) Θ p Y = X := by
     have h := mfderiv_diffeomorph_apply_mfderiv_symm hm0 Θ (Θ p) X
@@ -151,9 +127,6 @@ theorem edgeModel_gradient_clause_of_product {N W S : Type} [MetricSpace N]
   exact (hFg u hu Y.2).trans
     (mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt hn) hε)
 
-/-- **LFR28 B7 (R2 bridge).** The gradient clause on the rescaled carrier `(S, Δ⁻¹ d, κΔ)` with
-`κΔ = Δ⁻² κ` and R2's direction transfer gives the unscaled clause of
-`edgeModel_gradient_clause_of_product`. -/
 theorem gradient_clause_of_rescaled {S : Type} [mS : MetricSpace S] [ChartedSpace E2 S]
     [IsManifold (𝓡 2) ∞ S] {n : ℕ∞ω}
     (κ κΔ : ContMDiffRiemannianMetric (𝓡 2) n E2 (TangentSpace (𝓡 2) : S → Type _))

@@ -2,21 +2,13 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.HUVSlabG
 
 set_option autoImplicit false
 
-/-!
-# CX-SPINE G7：移动种子球的完整 Good 给实际 incoming 微分控制
-
-使用现有 stage 指标、HEq、scalar 与距离转换；时间导数来自 Good 的真实第二分量，
-空间梯度来自同一 witness 的 gradient 字段。这里不从 spatial (b) 恢复时间分量。
-时间窗口严格处于同一个 slab；所有测试点都由同一移动种子球供给。
--/
-
 noncomputable section
 
 open Set DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -41,7 +33,6 @@ private theorem incoming_control_of_good_CXSP (H : ObservedHistory.{u})
   obtain ⟨W, -⟩ := H.witness_of_stage_P6L3 j hact τ x y hxy hgood.1
   exact ⟨hbound, fun ξ => W.gradient ξ⟩
 
-/-- 移动球中的完整 Good 供给给同一实际 slab 上的局部时间与空间微分控制。 -/
 theorem ObservedHistory.incoming_controls_of_moving_good_CXSP (H : ObservedHistory.{u})
     {Tn aSeed : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ Tn)
     {pT : (H.stageAt Tn).Carrier}
@@ -95,4 +86,4 @@ theorem ObservedHistory.incoming_controls_of_moving_good_CXSP (H : ObservedHisto
   exact incoming_control_of_good_CXSP H j τ hact (hja.trans hw.1)
     (hw.2.trans_le (htT.trans Tn.2.2)) x y hxy hG
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -179,11 +179,9 @@ theorem FlowMetricConvergenceData.tendsto_lintegral_mul_chartDensity_mul_density
   simpa only [F, f, μ, vol, volLim, red, redLim] using
     (tendsto_lintegral_filter_of_dominated_convergence' C hFMeas hBound hFin hLim)
 
-
 end DifferentialGeometry.CheegerGromovCompactness
 
 end
-
 
 noncomputable section
 
@@ -302,7 +300,6 @@ private theorem eventually_source_weighted_integral
 
 end Source
 
-
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
@@ -408,7 +405,6 @@ theorem FlowMetricConvergenceData.tendsto_lintegral_mul_density_chartParametriza
   have hResult := Filter.Tendsto.congr' (Filter.EventuallyEq.symm hTerm) hCommon
   convert hResult using 1
   exact congrArg nhds hLimit
-
 
 end DifferentialGeometry.CheegerGromovCompactness
 

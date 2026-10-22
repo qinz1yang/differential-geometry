@@ -1,18 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.TracedTerminalCompactness_P6L
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.HistorySurvivorIncomingDerivatives2_P6L
 
-/-!
-# L6-B 第 2 层：`TracedTerminalCompactness:1576` 的局部化（`_P6L`）
-
-局部化合同 §2：原
-`ObservedHistory.exists_eventually_historical_solution_with_curvature_bounds_of_pointed_convergence`
-（`ST/TracedTerminalCompactness.lean:1576`，Cone:365 的 historical solution 步）的 `hderiv`/`hfinal`
-只经 `HistorySurvivorIncomingDerivatives:107` 在 buffer 球 `K = B_{Q·g}(x, R + r)` 的足迹上用
-（`R + r < rho`）。这里加 `U`、`hU : ∀ n, B_{Q n·g}(x n, rho) ⊆ U n`（在 `hderiv` 之前），
-`hderiv` 改 footprint 形、`hfinal` 限于 `U n`，叶子换 `…_P6L`。私有 `centered_ball_in_scaled_buffer`
-（`:1534`）一并复制。证明体照抄。
--/
-
 set_option autoImplicit false
 
 section
@@ -61,7 +49,7 @@ private theorem centered_ball_in_scaled_buffer_P6L (g : SmoothRiemannianMetric I
 
 end DifferentialGeometry.Geometry.Metric
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
@@ -71,10 +59,6 @@ private local instance {H : ObservedHistory.{u}} {last : Fin (H.eventCount + 1)}
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)
 
-/-- **`_P6L`**：原
-`ObservedHistory.exists_eventually_historical_solution_with_curvature_bounds_of_pointed_convergence`
-（`TracedTerminalCompactness:1576`）。改动：加 `U`、`hU`（`hderiv` 之前）；`hderiv` footprint 形、
-`hfinal` 限于 `U n`。结论逐字。 -/
 theorem exists_eventually_historical_solution_with_curvature_bounds_of_pointed_convergence_P6L
     (H : ℕ → ObservedHistory.{u}) (last : ∀ i, Fin ((H i).eventCount + 1))
     {s : ℕ → ℝ} (G : ∀ i, ((H i).stage (last i)).IncomingSlab ((H i).time (last i)) (s i))
@@ -255,7 +239,7 @@ theorem exists_eventually_historical_solution_with_curvature_bounds_of_pointed_c
     (by nlinarith [htime])
   exact h m t ht
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 end
 end

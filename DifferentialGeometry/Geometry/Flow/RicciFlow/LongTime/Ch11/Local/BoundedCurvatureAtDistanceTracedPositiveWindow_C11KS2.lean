@@ -2,19 +2,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BoundedC
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BoundedCurvatureAtDistanceTracedLimit2Window_C11KS2
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BoundedCurvatureAtDistanceTracedConeWindow_C11KS2
 
-/-!
-# KSW2 G3 / F5：`TracedPositive:55`（`TP:97` 装配）窗口版的 Age_β 形（O-CH11-KSW2，`_C11KS2`）
-
-`BoundedCurvatureAtDistanceTracedPositiveWindow_P6WB` 的副本（R-C11-12 D-4）：
-* `hQa : Q i (time i − a i) → ∞` 换 **Age_β**
-  `hQa : ∃ β : ℝ, 0 < β ∧ ∀ᶠ i in atTop, β ≤ Q i * (time i - a i)`；
-* 第一层叶子换 F3（`TL2:73` 的 Age 版，直接透传 `hQa`），锥点层叶子换 F4（TC `of_radius` 的 Age 版，
-  `age_comp_C11KS2 hQa hind.tendsto_atTop`）；`BT:98` / `Necks:413` / `TSL:231` 窗口版无深度前提
-  （`TSL` 用的是 `htime : Q · time → ∞`，即绝对年龄 / 尺度分离，D-4 要求保留），原样调用；
-* `htrace`（整条被选球链的真实 backward traces，`C_time M τ ≤ 1/2`、`4 M τ ≤ θ`）逐字保留（D-5）。
-结论逐字。consumer：窗口版 `_P6WB` 由 Age 版推回。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -24,9 +11,9 @@ open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 universe u
 
@@ -44,8 +31,6 @@ private local instance pointedLimitRegular (L : PointedRiemannianManifold.{u, 0,
   let _ : LocallyCompactSpace L.M := ChartedSpace.locallyCompactSpace ThreeSpace L.M
   infer_instance
 
-/-- **`TP:55` 的 Age_β 形（`_age_C11KS2`）**：`…_window_P6WB` 副本，`hQa` 换 Age_β，叶子换 F3 / F4 的
-Age 版；`htrace`、`hW`、`hU`、结论逐字。 -/
 theorem RetainedCoreHistory.exists_normalized_scalar_bound_of_chain_traces_age_C11KS2
     (H : ℕ → RetainedCoreHistory.{u}) (time : ℕ → ℝ)
     (A : ∀ i, ((H i).stage (Fin.last (H i).eventCount)).ClosedSlab
@@ -290,14 +275,4 @@ theorem RetainedCoreHistory.exists_normalized_scalar_bound_of_chain_traces_age_C
     hcover hcone (fun n => xW (n + m₀)) (hxW.comp (tendsto_add_atTop_nat m₀))
     (hQW'.comp (tendsto_add_atTop_nat m₀)) θ₂ hθ₂ htr₂ _ (by norm_num) hlower' hupper'
 
-open RetainedCoreHistory in
-/-- consumer（新版推出旧版，`TP:55` 窗口版）：`Tendsto ⇒ Age_β`（`β = 1`）。 -/
-example : type_of% @exists_normalized_scalar_bound_of_chain_traces_window_P6WB.{u} := by
-  intro H time A hinit hs Ctime Cgrad q hq U a ha hderiv hfinal hgradient x hQ hqQ hQa Rad hU hQlim
-    Phi hPhi hpinch hpinchFinal κ σ₀ σ hκ hσ₀ hσQ htested eps C1 C2 heps hW htime Kc lam θ hlam hθ D
-    hD htrace
-  exact exists_normalized_scalar_bound_of_chain_traces_age_C11KS2 H time A hinit hs Ctime Cgrad q hq
-    U a ha hderiv hfinal hgradient x hQ hqQ (age_of_tendsto_C11KS2 hQa) Rad hU hQlim hPhi hpinch
-    hpinchFinal σ hκ hσ₀ hσQ htested heps hW htime hlam hθ D hD htrace
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

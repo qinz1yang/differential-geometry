@@ -1,37 +1,14 @@
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Analysis.Calculus.Deriv.Inv
 
-/-!
-# BCD 时间 bootstrap：ODE 比较路线的精确障碍（O-CH11-HTR-BCD G1，后缀 `_P6TB`；**BLOCKED 证据**）
-
-本文件**不**证 `hTR`（BCDBOOT traced-region 合同）。它给出简报 G1 路线
-"canonical nbhd 曲率界 + ODE 比较 ⇒ 在 sup 深度 `T*` 处延伸一步" 为什么**单独**推不出 `hTR` 的
-精确证据（纯实分析，无新 Prop、无 binder）：
-* `odeCeiling_le_P6TB`（PROVED，ODE comparison）：沿一条 trace，若 `R(0) ≤ M₀`、`R > 0` 且
-  `∂_s R ≤ C·R²`（深度 `s` 方向，即 canonical nbhd 的 `|∂_t R| ≤ C R²`），则在 `C·M₀·S < 1` 时
-  `R(s) ≤ M₀ / (1 − C·M₀·s)`。⇒ ODE 路线从 anchor `M₀` 出发**最多**到深度 `1/(C·M₀)`。
-* `odeCeiling_double_P6TB`（PROVED）：步长 `1/(2·C·M₀)` 上 ceiling 恰好翻倍（`≤ 2·M₀`）——即
-  BCDBOOT 置顶口径的"ceiling 每段翻倍"；逐段重启时步长几何收缩、总深度 `< 1/(C·M₀)`。
-* `odeCeiling_sharp_P6TB`（PROVED，**反例**）：饱和 profile `f(s) = M₀ / (1 − C·M₀·s)` 满足
-  `f(0) = M₀`、`f′ = C·f²`（导数界取等号），在每个 `[0, T′]`（`T′ < T* := 1/(C·M₀)`）上有界，
-  但在 `[0, T*)` 上**无界**。⇒ 只用导数信息（canonical nbhd 的时间导数估计 + 任意 `T′ < T*` 的
-  traced region），**推不出** `T*` 处一致的 window anchor（`depthExtendable_add_of_windowAnchorBound`
-  的 `∀ T′ < Tstar` 一致 `M` 前提）。
-缺的是**非 ODE** 的输入：极限流 `(−T*, 0]` 上的一致标量界（树内
-`exists_uniform_scalar_bound_of_local_flow_limit_on_window`，其非结构输入为极限的 κ `hpar` 与切片
-BCBD `happrox`），见 DELIVERIES 块的障碍表。
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-/-- **ODE ceiling（`_P6TB`，PROVED）**：`g > 0`、`g′ ≤ C·g²`、`g(0) ≤ M₀`、`C·M₀·S < 1` ⇒
-`[0, S]` 上 `g(s) ≤ M₀ / (1 − C·M₀·s)`。证明：`s ↦ g(s)⁻¹ + C·s` 单调不减。 -/
 theorem odeCeiling_le_P6TB {C M₀ S : ℝ} {g g' : ℝ → ℝ} (hC : 0 ≤ C) (hM₀ : 0 < M₀)
     (hS : C * M₀ * S < 1) (hpos : ∀ s ∈ Icc 0 S, 0 < g s)
     (hder : ∀ s ∈ Icc 0 S, HasDerivAt g (g' s) s)
@@ -79,7 +56,6 @@ theorem odeCeiling_le_P6TB {C M₀ S : ℝ} {g g' : ℝ → ℝ} (hC : 0 ≤ C) 
         mul_le_mul_of_nonneg_left key2 hgs.le
     _ = M₀ := by field_simp
 
-/-- **ceiling 翻倍（`_P6TB`，PROVED）**：步长 `S = 1/(2·C·M₀)` 上 `g ≤ 2·M₀`（BCDBOOT 的逐段翻倍）。 -/
 theorem odeCeiling_double_P6TB {C M₀ : ℝ} {g g' : ℝ → ℝ} (hC : 0 < C) (hM₀ : 0 < M₀)
     (hpos : ∀ s ∈ Icc 0 (1 / (2 * C * M₀)), 0 < g s)
     (hder : ∀ s ∈ Icc 0 (1 / (2 * C * M₀)), HasDerivAt g (g' s) s)
@@ -101,8 +77,6 @@ theorem odeCeiling_double_P6TB {C M₀ : ℝ} {g g' : ℝ → ℝ} (hC : 0 < C) 
   have e : M₀ / (1 / 2) = 2 * M₀ := by ring
   linarith
 
-/-- **饱和反例（`_P6TB`，PROVED）**：`f(s) = M₀ / (1 − C·M₀·s)` 满足 `f(0) = M₀`、`f′ = C·f²`，在每个
-`[0, S]`（`C·M₀·S < 1`）上 `≤ f(S)`，但在 `[0, 1/(C·M₀))` 上无界。 -/
 theorem odeCeiling_sharp_P6TB {C M₀ : ℝ} (hC : 0 < C) (hM₀ : 0 < M₀) :
     M₀ / (1 - C * M₀ * 0) = M₀ ∧
     (∀ s : ℝ, C * M₀ * s < 1 → 0 < M₀ / (1 - C * M₀ * s) ∧
@@ -150,15 +124,4 @@ theorem odeCeiling_sharp_P6TB {C M₀ : ℝ} (hC : 0 < C) (hM₀ : 0 < M₀) :
     have hMle : M ≤ |M| := le_abs_self M
     linarith
 
-/-- **consumer（`_P6TB`）**：饱和 profile 满足 `odeCeiling_le_P6TB` 的全部前提（导数界取等号），
-ceiling 在 `[0, S]` 上被逐点达到——ODE 比较的深度 `1/(C·M₀)` 不能再改进；同时 `[0, 1/(C·M₀))` 上无界。 -/
-example {C M₀ S : ℝ} (hC : 0 < C) (hM₀ : 0 < M₀) (hS : C * M₀ * S < 1) :
-    (∀ s ∈ Icc 0 S, M₀ / (1 - C * M₀ * s) ≤ M₀ / (1 - C * M₀ * s)) ∧
-    ¬ ∃ M : ℝ, ∀ s ∈ Ico 0 (1 / (C * M₀)), M₀ / (1 - C * M₀ * s) ≤ M := by
-  obtain ⟨h0, hder, -, hunb⟩ := odeCeiling_sharp_P6TB hC hM₀
-  have hlt : ∀ s ∈ Icc 0 S, C * M₀ * s < 1 := fun s hs =>
-    lt_of_le_of_lt (mul_le_mul_of_nonneg_left hs.2 (by positivity)) hS
-  refine ⟨odeCeiling_le_P6TB hC.le hM₀ hS (fun s hs => (hder s (hlt s hs)).1)
-    (fun s hs => (hder s (hlt s hs)).2) (fun s _ => le_rfl) h0.le, hunb⟩
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

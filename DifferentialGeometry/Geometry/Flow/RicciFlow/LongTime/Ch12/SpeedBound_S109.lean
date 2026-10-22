@@ -3,17 +3,11 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.TransferIsotop
 
 set_option autoImplicit false
 
-/-! # CH12-S109 G3: speed of the backward isotopy `μ ↦ G μ p` and the assembly `hCX3ext_S109`
-
-Differentiating `E_{clamp r} (G r p) = p` (with `clamp = id` near `[0,1]`) at `r = μ` gives
-`dE_μ (∂_μ G) = -∂_t E_t q |_{t = μ}`, the velocity of the geodesic `t ↦ exp_q (t X q)`, whose `g`-speed
-is `|X q|_g`; the QI lemma transports this back to `g_q (∂_μ G, ∂_μ G)`. -/
-
 noncomputable section
 open scoped Manifold ContDiff Topology ENNReal
 open Set Function Bundle Filter Metric
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Riemannian
   DifferentialGeometry.Geometry.Riemannian.Exponential DifferentialGeometry.Geometry.Hyperbolic
 
@@ -26,7 +20,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M] in
-/-- chain rule with partial derivatives: `d/dr F (r, c r) = ∂_t F + ∂_x F · c'`. -/
 theorem mfderiv_partial_S109 (F : ℝ × M → M) (hF : ContMDiff (𝓘(ℝ, ℝ).prod I) I ∞ F)
     (c : ℝ → M) (hc : ContMDiff 𝓘(ℝ, ℝ) I ∞ c) (μ : ℝ) :
     (mfderiv 𝓘(ℝ, ℝ) I (fun r => F (r, c r)) μ (1 : ℝ) : E) =
@@ -34,7 +27,6 @@ theorem mfderiv_partial_S109 (F : ℝ × M → M) (hF : ContMDiff (𝓘(ℝ, ℝ
       (mfderiv I I (fun x => F (μ, x)) (c μ) (mfderiv 𝓘(ℝ, ℝ) I c μ (1 : ℝ)) : E) := by
   have hFd : MDifferentiableAt (𝓘(ℝ, ℝ).prod I) I F (μ, c μ) := hF.mdifferentiableAt (by simp)
   have hcd : MDifferentiableAt 𝓘(ℝ, ℝ) I c μ := hc.mdifferentiableAt (by simp)
-  -- the graph map and its derivative
   have hg : mfderiv 𝓘(ℝ, ℝ) (𝓘(ℝ, ℝ).prod I) (fun r : ℝ => (r, c r)) μ =
       (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (id : ℝ → ℝ) μ).prod (mfderiv 𝓘(ℝ, ℝ) I c μ) :=
     mfderiv_prodMk mdifferentiableAt_id hcd
@@ -43,7 +35,6 @@ theorem mfderiv_partial_S109 (F : ℝ × M → M) (hF : ContMDiff (𝓘(ℝ, ℝ
         (mfderiv 𝓘(ℝ, ℝ) (𝓘(ℝ, ℝ).prod I) (fun r : ℝ => (r, c r)) μ) :=
     mfderiv_comp μ hFd ((contMDiff_id.prodMk hc : ContMDiff 𝓘(ℝ, ℝ) (𝓘(ℝ, ℝ).prod I) ∞
       (fun r : ℝ => (r, c r))).mdifferentiableAt (by simp))
-  -- the two slices
   have hι1 : mfderiv 𝓘(ℝ, ℝ) (𝓘(ℝ, ℝ).prod I) (fun t : ℝ => (t, c μ)) μ =
       (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (id : ℝ → ℝ) μ).prod (mfderiv 𝓘(ℝ, ℝ) I (fun _ : ℝ => c μ) μ) :=
     mfderiv_prodMk mdifferentiableAt_id mdifferentiableAt_const
@@ -100,9 +91,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 variable (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (hEnorm : IsMetricNorm g)
 
-/-- **Speed bound.**  If `E_μ = exp(μ X)` satisfies the QI inequality with constant `K ≥ 0` and
-`X` has pointwise `g`-length `< ε`, the backward isotopy `r ↦ G r p = Ψ r 0 p` (`G` the inverse
-family of `E_{clamp r}`) has `g`-speed squared `≤ K ε²` at `μ ∈ [0,1]`. -/
 theorem speed_bound_S109 (X : ∀ y : M, TangentSpace 𝓘(ℝ, E) y)
     (hX : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, E).tangent ∞ (secBundle_S15 X)) (G : ℝ → M → M)
     (hGs : ContMDiff (𝓘(ℝ, ℝ).prod 𝓘(ℝ, E)) 𝓘(ℝ, E) ∞ (fun q : ℝ × M => G q.1 q.2))
@@ -126,12 +114,10 @@ theorem speed_bound_S109 (X : ∀ y : M, TangentSpace 𝓘(ℝ, E) y)
     hGs.comp (contMDiff_id.prodMk contMDiff_const)
   have hfun : (fun r => psi_S109 g hEnorm X G r 0 p) = fun r => G r p :=
     funext fun r => psi_zero_right_S109 g hEnorm X G r p
-  -- `v = d/dr (G r p)` as an element of `E`
   set dv : TangentSpace 𝓘(ℝ, E) q := mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) (fun r => G r p) μ (1 : ℝ) with hdv
   have hvdv : (v : E) = (dv : E) := by
     have := congrArg (fun f : ℝ → M => (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) f μ (1 : ℝ) : E)) hfun
     exact this
-  -- differentiate `F (r, G r p) = p`
   have hev : (fun r => F (r, G r p)) =ᶠ[𝓝 μ] fun _ => p := by
     filter_upwards [clamp_eventuallyEq_id_S102 hμ] with r hr
     have h := hG2 r p
@@ -181,4 +167,4 @@ theorem speed_bound_S109 (X : ∀ y : M, TangentSpace 𝓘(ℝ, E) y)
 
 end Speed
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

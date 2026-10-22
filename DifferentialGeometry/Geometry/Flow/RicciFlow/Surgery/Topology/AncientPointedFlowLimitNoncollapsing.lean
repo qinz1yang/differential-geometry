@@ -9,11 +9,11 @@ noncomputable section
 open Set Filter TopologicalSpace
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open private opensInclusion opensInclusion_symm_apply mfderiv_restrict_open_apply from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.AncientLimitCanonicalWitness
@@ -443,4 +443,4 @@ theorem parabolicallyKappaNoncollapsedBelowScale_of_local_pinching_flow_limit
   exact parabolicallyKappaNoncollapsedBelowScale_of_local_flow_limit hsol hκ hradii hnc hf F hmono
     hcover hVF φ hφ hφF hG hcomplete hψ hconv ρ hρ
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

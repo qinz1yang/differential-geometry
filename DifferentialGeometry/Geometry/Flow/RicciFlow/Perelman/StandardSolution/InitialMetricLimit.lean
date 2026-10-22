@@ -8,7 +8,7 @@ open Set Filter Bundle Manifold
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff Topology ENNReal
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 
 theorem exists_standard_solution_limit_of_initial_convergence_on_open_cover
@@ -63,4 +63,4 @@ theorem exists_standard_solution_limit_of_initial_convergence_on_open_cover
   rw [hQ t ht]
   exact hj i hi t (Ico_subset_Icc_self ht)
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

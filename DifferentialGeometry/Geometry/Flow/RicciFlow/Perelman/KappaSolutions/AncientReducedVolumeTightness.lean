@@ -5,7 +5,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Filter Set MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
@@ -142,4 +142,4 @@ theorem ancient_exp_neg_redLength_uniform_tightness
   exact (ancient_lintegral_exp_neg_redLength_tail_le F hF p q htau hbase N).trans
     (hN N le_rfl).le
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

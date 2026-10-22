@@ -5,24 +5,14 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurv
 
 set_option autoImplicit false
 
-/-!
-# CH12-S107 / G1b-(L): the glued survivor flow is the stage flow pulled back along the survivor map
-
-For the smooth flow `G` on the fixed open domain `D = backwardSurvivorDomain first last` produced by
-`ObservedHistory.exists_backwardSurvivor_isSolutionOn` (slab clause + initial-metric clause), at every time
-`ρ ≤ time last` of the stage `j ∈ [first, last]` one has `G ρ = ψ_j^* (stageMetric j ρ)`
-(`survivorFlow_eq_stage_pullback_S107`), hence the inner product / Ricci tensor of `G ρ` at `y` on `(V, V)`
-are those of `stageMetric j ρ` at `ψ_j y` on `(dψ_j V, dψ_j V)`.
--/
-
 noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
-  DifferentialGeometry.Geometry.Riemannian GC.LongTime
+  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
+  DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff Topology
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -45,7 +35,6 @@ theorem lt_time_succ_of_mem_stageDomain_S107 (K : ObservedHistory.{u}) (i : Fin 
   rw [ObservedHistory.stageDomain, Fin.lastCases_castSucc] at hρ
   exact hρ.2
 
-/-- (L): the glued survivor flow is the pulled-back stage flow. -/
 theorem survivorFlow_eq_stage_pullback_S107 (K : ObservedHistory.{u})
     (first last : Fin (K.eventCount + 1)) (hle : first ≤ last)
     (G : ℝ → SmoothRiemannianMetric ThreeModel (K.backwardSurvivorDomain first last hle))
@@ -106,4 +95,4 @@ theorem survivorFlow_inner_S107 (K : ObservedHistory.{u})
     localPullMetric_inner, ricciTensor_localPullMetric]
   exact ⟨rfl, rfl⟩
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

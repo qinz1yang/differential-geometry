@@ -8,7 +8,7 @@ open MeasureTheory Set
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -64,4 +64,4 @@ theorem aestronglyMeasurable_lRegularizedLagrangian_of_absolutelyContinuousOnInt
   exact (Manifold.absolutelyContinuousOnInterval_ae_mdifferentiableAt hγ).filter_mono
     (ae_mono (Measure.restrict_mono (Ioo_subset_Icc_self.trans Icc_subset_uIcc) le_rfl))
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

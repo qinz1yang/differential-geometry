@@ -2,11 +2,6 @@ import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryMetricChart
 import DifferentialGeometry.Geometry.Metric.Construction.LocalExtension
 import DifferentialGeometry.Geometry.Metric.CompleteMetricExists
 
-/-!
-The original boundary-chart tensor is realized locally by an actual complete ambient
-metric. Completeness is on the model vector space and does not change the original metric.
--/
-
 set_option autoImplicit false
 
 noncomputable section

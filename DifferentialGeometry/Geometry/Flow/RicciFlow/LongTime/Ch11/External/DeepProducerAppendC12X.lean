@@ -1,25 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.IncomingBackwardNeckAppend
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.External.StrongWindowDeepC12X
 
-/-!
-# Deep backward necks at an appended event (C12X, S16 round 3, O-C12X-S16K G1a)
-
-Producer side of the route-β record contract `IncomingBackwardNeckDeep_C12X` (S16H G4a).  The
-record backward necks of the main chain are produced by
-`NormalizedNeck.exists_incomingBackwardNeck_appendEvent` (ST/IncomingBackwardNeckAppend) from a
-historical row: a solution `S` on a closed window `[-θS, 0]`, the metric identification of `S`
-with the rescaled backward survivor metric, the survivor footprint chart, and the time-difference
-jets with parabolic closeness on `[-1, 0]`.  The rows of the main chain
-(ST/ProspectiveNeckSurvivalVariableThreshold) have depth two (`θS = 2`) and converge to the
-shrinking cylinder on `[-3/2, 0]`.
-
-`NormalizedNeck.exists_incomingBackwardNeckDeep_appendEvent_C12X` is the deep analogue: for a
-depth factor `1 < θ < θS`, metric identification on `Ico (-θ) 0`, the deep start
-`time first ≤ s - θ / scale`, and jets with closeness on both `[-1, 0]` and `[-θ, 0]`, it builds
-the deep backward neck (same metric, same charts on the depth-one range).  No tracked file is
-changed: the private transport lemmas of the depth-one construction are reused via `open private`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -30,7 +11,7 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -46,7 +27,6 @@ private local instance deepNeckBufferSigmaCompact_C12X {δ : ℝ} :
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (Geometry.isSigmaCompact_of_isOpen NeckCylinderModel (neckBuffer δ).isOpen)
 
-/-- Local smooth coefficients of a solution metric on the deep window `[-θ, 0]`. -/
 private theorem solution_metric_smooth_on_neckBuffer_deep_C12X {δ θ θS : ℝ} (hθ : 0 < θ)
     (hθS : θ < θS)
     (S : SolutionOn (I := NeckCylinderModel) (M := neckBuffer δ)
@@ -80,12 +60,6 @@ private theorem solution_metric_smooth_on_neckBuffer_deep_C12X {δ θ θS : ℝ}
     fun s hs x hx v w => hEq s hs.2 x hx v w⟩
 
 set_option maxHeartbeats 400000 in
--- One structure literal with both the depth-one and the deep fields (two copies of the slab
--- metric transport); the depth-one original alone is close to the default budget.
-/-- **Deep backward neck at an appended event.**  Same data as
-`NormalizedNeck.exists_incomingBackwardNeck_appendEvent`, with the metric identification on the
-deep window `Ico (-θ) 0`, the deep start `time first ≤ s - θ / scale`, and jets with closeness on
-`[-θ, 0]` in addition to `[-1, 0]` (`1 < θ < θS`, the row solution lives on `[-θS, 0]`). -/
 theorem NormalizedNeck.exists_incomingBackwardNeckDeep_appendEvent_C12X
     (H : ObservedHistory.{u}) (first : Fin (H.eventCount + 1))
     (hle : first ≤ Fin.last H.eventCount) {Q : OrientedThreeStage.{u}} {s : ℝ}
@@ -331,6 +305,6 @@ theorem NormalizedNeck.exists_incomingBackwardNeckDeep_appendEvent_C12X
   · intro j hj ha v hv htlo hthi x V W
     exact slabMetric j (hfd j ha) v hv htlo hthi x V W
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end

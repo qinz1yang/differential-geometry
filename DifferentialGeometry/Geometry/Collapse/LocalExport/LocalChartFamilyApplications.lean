@@ -1,30 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyProducer
 
-/-!
-# LC87 items 2–3: cutoffs, plateaus and the joint multiplicity of the local chart family
-
-Consumers of `LocalChartFamily` (LPA06, master207A:30586–30659: "The circle, edge and slim cutoffs
-equal one on their respective covering balls; all cutoffs have closed supports strictly within their
-smooth domains … The nonzero-family support multiplicity is bounded by one numerical constant …
-Sum three such bounds for the three families").
-
-* `SlimChart.abs_coord_lt_of_dist_lt`, `SlimChart.cutoff_eq_one_of_dist_lt` (abstract, normalized):
-  `|η| < 3Δ` and cutoff one on `B(p, 2Δ)`.
-* `SlimCentre.coord`, `SlimCentre.cutoff` (the packet's coordinate and cutoff as functions on `X`),
-  `SlimCentre.abs_coord_lt`, `SlimCentre.cutoff_eq_one` (on the PHYSICAL covering ball
-  `B(j, 2Δρ(j))`), `SlimCentre.tsupport_cutoff_subset` (`⊆ B̄(j, 0.91·10⁶Δρ(j))`),
-  `SlimCentre.contMDiffOn_coord` (smooth on `B(j, 10⁶Δρ(j))`), `SlimCentre.contMDiff_cutoff`,
-  `SlimCentre.cutoff_mem_Icc`.
-* `SlimFamily.cutoff`, `EdgeFamily.cutoff` (the edge cutoff `Φ(η/Δ) ψ(F/(Δρ))` of the chart),
-  `EdgeFamily.cutoff_eq_one` (on `B(j, 3Δρ(j))`), `EdgeFamily.tsupport_cutoff_subset`
-  (`⊆ B̄(j, 100Δρ(j))`).
-* `LocalChartFamily.exists_cutoff_eq_one`: every point lies in the zero stratum or in the plateau of a
-  circle, slim or edge cutoff.
-* `LocalChartFamily.support_multiplicity`: at every point the number of active circle, slim and edge
-  supports is at most the sum of the three numerical constants.
-* `eventually_localChartFamily_plateaus_and_multiplicity`: both, on the producer's tail.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -32,7 +7,7 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Analysis
 
@@ -61,7 +36,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {Y : Type*} [MetricSpace Y] {p : M} {y₀ : Y} {β : ℝ}
   {α : KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), y₀)) β}
 
-/-- On `B(p, 2Δ)` the slim coordinate is smaller than `3Δ`. -/
 theorem SlimChart.abs_coord_lt_of_dist_lt (c : SlimChart g hEnorm Δ σ α) (hΔ : 0 < Δ)
     (hσ : 0 ≤ σ) (hσ1 : σ ≤ 1 / 2) {x : M} (hx : dist x p < 2 * Δ) : |c.coord x| < 3 * Δ := by
   have hK : ((Real.toNNReal (1 + σ) : NNReal) : ℝ) = 1 + σ := Real.coe_toNNReal _ (by linarith)
@@ -76,7 +50,6 @@ theorem SlimChart.abs_coord_lt_of_dist_lt (c : SlimChart g hEnorm Δ σ α) (hΔ
       mul_lt_mul_of_pos_left hx (by linarith)
     nlinarith
 
-/-- On `B(p, 2Δ)` the slim cutoff is one. -/
 theorem SlimChart.cutoff_eq_one_of_dist_lt (c : SlimChart g hEnorm Δ σ α) (hΔ : 0 < Δ)
     (hσ : 0 ≤ σ) (hσ1 : σ ≤ 1 / 2) {x : M} (hx : dist x p < 2 * Δ) : c.cutoff x = 1 := by
   have hc := c.abs_coord_lt_of_dist_lt hΔ hσ hσ1 hx
@@ -84,7 +57,6 @@ theorem SlimChart.cutoff_eq_one_of_dist_lt (c : SlimChart g hEnorm Δ σ α) (h�
 
 end Abstract
 
-/-- A physical ball of radius `k ρ(j)` is the normalized ball of radius `k`. -/
 theorem inv_mul_dist_lt_of_mem_ball_LC87 {X : Type*} [MetricSpace X] {ρ : X → ℝ} {j x : X}
     {k : ℝ} (hj : 0 < ρ j) (hx : x ∈ ball j (k * ρ j)) : (ρ j)⁻¹ * dist x j < k := by
   rw [inv_mul_lt_iff₀ hj]
@@ -102,7 +74,6 @@ namespace SlimCentre
 
 variable {β₁ Δ σs : ℝ} {K : ℕ} {j : X}
 
-/-- The slim coordinate `η_j` of the packet, as a function on `X`. -/
 def coord (c : SlimCentre X g hmetric ρ hρ β₁ Δ σs K j) : X → ℝ :=
   let P := c.packet
   letI := c.instZ
@@ -117,7 +88,6 @@ def coord (c : SlimCentre X g hmetric ρ hρ β₁ Δ σs K j) : X → ℝ :=
     (mX.rescale_completeSpace_iff (ρ j)⁻¹ (inv_pos.mpr (hρ j))).mpr hMc
   P.coord
 
-/-- The LC85 cutoff of the packet, as a function on `X`. -/
 def cutoff (c : SlimCentre X g hmetric ρ hρ β₁ Δ σs K j) : X → ℝ :=
   let P := c.packet
   letI := c.instZ
@@ -132,7 +102,6 @@ def cutoff (c : SlimCentre X g hmetric ρ hρ β₁ Δ σs K j) : X → ℝ :=
     (mX.rescale_completeSpace_iff (ρ j)⁻¹ (inv_pos.mpr (hρ j))).mpr hMc
   P.cutoff
 
-/-- On the physical covering ball `B(j, 2Δρ(j))` the slim coordinate is smaller than `3Δ`. -/
 theorem abs_coord_lt (c : SlimCentre X g hmetric ρ hρ β₁ Δ σs K j) (hΔ : 0 < Δ) (hσs : 0 ≤ σs)
     (hσs1 : σs ≤ 1 / 100) {x : X} (hx : x ∈ ball j (2 * (Δ * ρ j))) : |c.coord x| < 3 * Δ := by
   have hd : (ρ j)⁻¹ * dist x j < 2 * Δ :=
@@ -149,7 +118,6 @@ theorem abs_coord_lt (c : SlimCentre X g hmetric ρ hρ β₁ Δ σs K j) (hΔ :
   let kR : CompleteSpace X := (mX.rescale_completeSpace_iff (ρ j)⁻¹ (inv_pos.mpr (hρ j))).mpr hMc
   exact P.abs_coord_lt_of_dist_lt hΔ hσs (by linarith) hd
 
-/-- The slim cutoff is one on the physical covering ball `B(j, 2Δρ(j))`. -/
 theorem cutoff_eq_one (c : SlimCentre X g hmetric ρ hρ β₁ Δ σs K j) (hΔ : 0 < Δ) (hσs : 0 ≤ σs)
     (hσs1 : σs ≤ 1 / 100) {x : X} (hx : x ∈ ball j (2 * (Δ * ρ j))) : c.cutoff x = 1 := by
   have hd : (ρ j)⁻¹ * dist x j < 2 * Δ :=
@@ -166,7 +134,6 @@ theorem cutoff_eq_one (c : SlimCentre X g hmetric ρ hρ β₁ Δ σs K j) (hΔ 
   let kR : CompleteSpace X := (mX.rescale_completeSpace_iff (ρ j)⁻¹ (inv_pos.mpr (hρ j))).mpr hMc
   exact P.cutoff_eq_one_of_dist_lt hΔ hσs (by linarith) hd
 
-/-- The closed support of the slim cutoff lies in the physical ball `B̄(j, 0.91·10⁶Δρ(j))`. -/
 theorem tsupport_cutoff_subset (c : SlimCentre X g hmetric ρ hρ β₁ Δ σs K j) :
     tsupport c.cutoff ⊆ closedBall j (91 / 100 * (10 ^ 6 * Δ) * ρ j) := by
   intro x hx
@@ -187,7 +154,6 @@ theorem tsupport_cutoff_subset (c : SlimCentre X g hmetric ρ hρ β₁ Δ σs K
   change @dist X mX.toDist x j ≤ 91 / 100 * (10 ^ 6 * Δ) * ρ j
   linarith
 
-/-- The slim coordinate is smooth on the physical ball `B(j, 10⁶Δρ(j))`. -/
 theorem contMDiffOn_coord (c : SlimCentre X g hmetric ρ hρ β₁ Δ σs K j) :
     ContMDiffOn 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ c.coord (ball j (10 ^ 6 * Δ * ρ j)) := by
   have hr := hρ j
@@ -206,7 +172,6 @@ theorem contMDiffOn_coord (c : SlimCentre X g hmetric ρ hρ β₁ Δ σs K j) :
   let kR : CompleteSpace X := (mX.rescale_completeSpace_iff (ρ j)⁻¹ (inv_pos.mpr (hρ j))).mpr hMc
   exact P.contMDiffOn_coord.mono (hsub.trans P.closedBall_subset_domain)
 
-/-- The slim cutoff is smooth. -/
 theorem contMDiff_cutoff (c : SlimCentre X g hmetric ρ hρ β₁ Δ σs K j) :
     ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ c.cutoff := by
   let P := c.packet
@@ -221,7 +186,6 @@ theorem contMDiff_cutoff (c : SlimCentre X g hmetric ρ hρ β₁ Δ σs K j) :
   let kR : CompleteSpace X := (mX.rescale_completeSpace_iff (ρ j)⁻¹ (inv_pos.mpr (hρ j))).mpr hMc
   exact P.contMDiff_cutoff
 
-/-- The slim cutoff takes values in `[0, 1]`. -/
 theorem cutoff_mem_Icc (c : SlimCentre X g hmetric ρ hρ β₁ Δ σs K j) (x : X) :
     c.cutoff x ∈ Icc (0 : ℝ) 1 := by
   let P := c.packet
@@ -239,7 +203,6 @@ theorem cutoff_mem_Icc (c : SlimCentre X g hmetric ρ hρ β₁ Δ σs K j) (x :
 end SlimCentre
 
 open Classical in
-/-- The slim cutoff at `j` (zero off the centres). -/
 def SlimFamily.cutoff {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
     (S : SlimFamily X g hmetric ρ hρ β Δ σs K) (j : X) : X → ℝ :=
   if hj : j ∈ S.centres then (S.centre j hj).cutoff else 0
@@ -249,8 +212,6 @@ namespace EdgeFamily
 variable {β : ℕ → ℝ} {Δ σc μ b s b' s' ε γc βc : ℝ}
 
 open Classical in
-/-- The edge cutoff `Φ(η_j/Δ) ψ(F/(Δρ))` of the chart at `j` (normalized at `j`; zero off the
-centres). -/
 def cutoff (F : EdgeFamily X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc) (j : X) : X → ℝ :=
   if hj : j ∈ F.centres then
     let C := F.chart j hj
@@ -269,7 +230,6 @@ def cutoff (F : EdgeFamily X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc)
         edgeHeightProfile (Fs x.val / ρ j / (Δ * (ρ x.val / ρ j)))) 0
   else 0
 
-/-- The edge cutoff is one on the physical ball `B(j, 3Δρ(j))`. -/
 theorem cutoff_eq_one (F : EdgeFamily X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc) {j : X}
     (hj : j ∈ F.centres) {x : X} (hx : dist x j < 3 * Δ * ρ j) : F.cutoff j x = 1 := by
   have hd : (ρ j)⁻¹ * dist x j < 3 * Δ := inv_mul_dist_lt_of_mem_ball_LC87 (hρ j) hx
@@ -291,7 +251,6 @@ theorem cutoff_eq_one (F : EdgeFamily X g hmetric ρ hρ β Δ σc μ b s b' s' 
     exact hd
   exact C.cutoff_eq_one hmem
 
-/-- The closed support of the edge cutoff lies in the physical ball `B̄(j, 100Δρ(j))`. -/
 theorem tsupport_cutoff_subset (F : EdgeFamily X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc)
     (j : X) : tsupport (F.cutoff j) ⊆ closedBall j (100 * Δ * ρ j) := by
   by_cases hj : j ∈ F.centres
@@ -337,8 +296,6 @@ namespace LocalChartFamily
 
 variable {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ} {σc μ b s b' s' ε γc βc : ℝ}
 
-/-- **LPA06's plateau exhaustion.** Every point lies in the zero stratum or in the plateau
-(cutoff `= 1`) of a circle, slim or edge cutoff of the family. -/
 theorem exists_cutoff_eq_one
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc) (hΔ : 0 < Δ)
     (hσs : 0 ≤ σs) (hσs1 : σs ≤ 1 / 100) (x : X) :
@@ -357,8 +314,6 @@ theorem exists_cutoff_eq_one
     have hr := hρ j
     nlinarith
 
-/-- **LPA06's joint multiplicity.** At every point the number of active circle, slim and edge
-supports is at most the sum of the three numerical constants. -/
 theorem support_multiplicity
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc) (hΔ : 0 < Δ)
     (x : X) :
@@ -412,10 +367,6 @@ section Tail
 
 open DifferentialGeometry.Geometry.Comparison.Toponogov DifferentialGeometry.Geometry.Curvature
 
-/-- **Consumer of `eventually_nonempty_localChartFamily`.** On ONE tail, in the blueprint parameter
-order, there is a local chart family whose circle, slim and edge plateaus together with the zero
-stratum exhaust the manifold, and whose active nonzero supports have at most the sum of the three
-numerical multiplicity constants at every point. -/
 theorem eventually_localChartFamily_plateaus_and_multiplicity
     {σs : ℝ} (hσs : 0 < σs) (hσs1 : σs ≤ 1 / 100) (K : ℕ) (hK : 5 ≤ K) (A : ℝ → ℝ → ℝ)
     (hA : ∀ C v, 0 < C → 0 < v → v < 4 * Real.pi / 3 → 0 < A C v) :

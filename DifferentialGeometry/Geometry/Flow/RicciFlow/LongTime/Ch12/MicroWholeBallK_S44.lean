@@ -1,35 +1,24 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.MicroWholeBallShi_O13
 
-/-!
-# CH12-S44, group 3: order-capped version of the pointwise glue (`T = T(K)`)
-
-`microWholeBallK_of_pointwise_S44` is `microWholeBall_of_pointwise_O13` with an order cap `K`
-(constants and the late time `T` may depend on `K`, the bound is for `k ≤ K`).  Reason: recent-cap
-jets of order `k` need cap witnesses of order `≥ k+2`, available only after a time `T_k → ∞`; see
-"[FROZEN v2] CH12-S44".  Same proof.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Topology
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian Set
 open scoped Manifold ContDiff ENNReal NNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {δ : ℝ → ℝ}
 
-/-- **`MicroWholeBallK_S44 Hp K`** (hypothesis shape, K-indexed variant of `MicroWholeBall_O2`,
-authorised by the lead for CH12-S44): derivative orders `k ≤ K`, constants and `T` depending on `K`. -/
-def MicroWholeBallK_S44 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ) (K : ℕ) : Prop :=
+def MicroWholeBallK_S44 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ) (K : ℕ) : Prop :=
   ∀ w : ℝ, 0 < w → ∀ Λ : ℝ, 1 ≤ Λ → ∃ (b T : ℝ) (A : ℕ → ℝ), 0 < b ∧
     ∀ s : RegularSlice F.observation, T ≤ s.time →
     ∀ (p : s.stage.Carrier) (ρ : ℝ), 0 < ρ → ρ ≤ b * Real.sqrt s.time →
@@ -43,11 +32,7 @@ def MicroWholeBallK_S44 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ) (K : ℕ)
       ∀ k : ℕ, k ≤ K → ∀ q ∈ riemannianBallOf s.metric p ρ,
         curvatureDerivativeNorm s.metric k q ≤ A k * (ρ ^ (k + 2))⁻¹
 
-/-- **D (orders `k ≥ 0` on the whole ball), pointwise form.**  At every late micro test ball and
-every `q ∈ B(p, ρ)`: a traced backward region about `q` at scale `aρ` (non-cap points), or a direct
-all-order bound (recent-cap points) ⇒ `MicroWholeBall_O2 Hp`, with
-`A k = max (shiTracedConst_O13 τ C k · a^{-(k+2)}) (B k)`. -/
-theorem microWholeBallK_of_pointwise_S44 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
+theorem microWholeBallK_of_pointwise_S44 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (hpt : ∀ w : ℝ, 0 < w → ∀ Λ : ℝ, 1 ≤ Λ → ∀ K : ℕ, ∃ (b T a τ C : ℝ) (B : ℕ → ℝ),
       0 < b ∧ 0 < a ∧ 0 < τ ∧ 0 < C ∧
       ∀ s : RegularSlice F.observation, T ≤ s.time →
@@ -86,4 +71,4 @@ theorem microWholeBallK_of_pointwise_S44 (Hp : GC.LongTime.AnalyticSurgeryProfil
           mul_le_mul_of_nonneg_right (le_max_left _ _) hpos
   · exact (hcap k hk).trans (mul_le_mul_of_nonneg_right (le_max_right _ _) hpos)
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

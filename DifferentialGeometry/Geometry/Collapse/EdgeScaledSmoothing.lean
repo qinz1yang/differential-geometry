@@ -3,31 +3,6 @@ import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.LocalizedDistanc
 import DifferentialGeometry.Geometry.Collapse.DistancePerturbationGradient
 import DifferentialGeometry.Analysis.Calculus.Cutoff.EdgeSublevelProfile
 
-/-!
-# LFR27 and LFR34: scaled distance smoothing with a smooth constant core
-
-Blueprint 207A, LFR27 (`lem:collapse-edge-scaled-core-smoothing`, A:27151–27221) and LFR34
-(`lem:collapse-edge-low-collar-smoothing`, A:27872–27920), on a complete Riemannian manifold.
-
-Tiers.
-* `inner_gradFun_le_of_mem_minimizingDirectionsTo`: LC29 for a closed SET — if `F - d_A` is `ε`-Lipschitz
-  and `F` is differentiable at `x ∉ A`, every nearest direction `v` has `g(∇F, v) ≤ -(1 - ε)`.
-* `exists_distance_smoothing_with_gradient`: LC28 (with `ε' = ε²/5`) plus that bound give LFR02's gradient
-  clause `‖∇F + v‖ < ε` for every `v ∈ V_x(A)` on the compact set, under the direction diameter `< ε²/20`.
-  (LFR02's optional threshold `min{1, ε}/100` needs LFR02's Rademacher route; this is the recorded deviation.)
-* `mfderiv_div_apply`, `sqrt_gInner_gradFun_div_sub_le`: the quotient rule for `η = F/ρ` and the derivative
-  estimate (LFR27.2), keeping the `dρ` term.
-* `edgeProfile_core_clauses`: `H = Δ ψ(η/Δ)` with the fixed profile `ψ = edgeSublevelProfile` is smooth on
-  `B(p, 20Δ) ∩ {d_A < 10.25Δ}` (constant zero near the nonsmooth core), has EXACTLY the sublevels of `η` for
-  levels `≥ 2Δ`, the same level sets above `2Δ`, and agrees with `η` near every point where `η > 2Δ`.
-* `exists_edge_scaled_smoothing` (LFR27) and `exists_edge_low_collar_smoothing` (LFR34).
-
-Deviations (all recorded in the lane sheet): threshold `30√τ < ε²/20` (LFR34: `140√τ < ε²/20`); `ρ` is taken
-globally `Λ`-Lipschitz (the LFR29.1 form used by LFR28/LFR33) instead of `|dρ| ≤ Λ` on the ball, and its
-positivity on the ball is derived; the quotient estimate is proved as `≤ 100ΔΛ`, which gives the row's strict
-`< 150ΔΛ` whenever `Λ > 0` (for `Λ = 0` the row's strict form is false: both sides vanish).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -40,7 +15,7 @@ open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Topology
 open DifferentialGeometry.Analysis.Calculus
 open DifferentialGeometry.Analysis
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -56,8 +31,6 @@ variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
-/-- LC29 for a closed set: if `F - d_A` is `ε`-Lipschitz (`ε ≥ 0`) and `F` is differentiable at `q` with
-`d_A(q) > 0`, then `g(∇F(q), v) ≤ -(1 - ε)` for every nearest direction `v ∈ V_q(A)`. -/
 theorem inner_gradFun_le_of_mem_minimizingDirectionsTo (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm g) {A : Set M} {ε : ℝ} (hε : 0 ≤ ε) {F : M → ℝ}
     (hlip : ∀ x y, |(F x - infDist x A) - (F y - infDist y A)| ≤ ε * dist x y) {q : M}
@@ -96,7 +69,6 @@ theorem inner_gradFun_le_of_mem_minimizingDirectionsTo (g : SmoothRiemannianMetr
   exact h.trans_le hD
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [CompleteSpace M] in
-/-- A `L`-Lipschitz function has gradient norm at most `L` at every differentiability point. -/
 theorem sqrt_gInner_gradFun_le_of_lipschitzWith (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm g) {f : M → ℝ} {L : ℝ≥0} (hf : LipschitzWith L f) {x : M}
     (hx : MDifferentiableAt I 𝓘(ℝ, ℝ) f x) :
@@ -119,8 +91,6 @@ theorem gInner_self_nonneg_of_isMetricNorm {M : Type*} [TopologicalSpace M] [Cha
   rw [Real.sqrt_eq_zero'.mpr hneg.le, mul_zero] at hcs
   linarith [abs_pos.mpr hneg.ne]
 
-/-- LC28 plus the set version of LC29: with direction diameter `δ < ε²/20` on `U` the smoothing has, at every
-point of the compact set, `‖∇F + v‖ < ε` for EVERY nearest direction `v`. -/
 theorem exists_distance_smoothing_with_gradient (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm g) {ε δ e : ℝ} (hε : 0 < ε) (hε1 : ε < 1) {A U C : Set M}
     (hA : IsClosed A) (hAne : A.Nonempty) (hU : IsOpen U) (hUA : U ⊆ Aᶜ)
@@ -166,7 +136,6 @@ omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] 
   [SigmaCompactSpace M] [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)] in
-/-- The quotient rule for `F / ρ` on a manifold, evaluated on a tangent vector. -/
 theorem mvfderiv_div_apply {F ρ : M → ℝ} {x : M} (hF : MDifferentiableAt I 𝓘(ℝ, ℝ) F x)
     (hρ : MDifferentiableAt I 𝓘(ℝ, ℝ) ρ x) (hne : ρ x ≠ 0) (w : TangentSpace I x) :
     mvfderiv (I := I) (fun y => F y / ρ y) x w =
@@ -190,8 +159,6 @@ theorem mvfderiv_div_apply {F ρ : M → ℝ} {x : M} (hF : MDifferentiableAt I 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M]
   [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)] in
-/-- LFR27.2 tier: if `|∇F| ≤ 1 + ε`, `|∇ρ| ≤ Λ'`, `|ρ(x) - 1| ≤ r ≤ 1/2` and `|F(x)| ≤ K`, then
-`‖∇(F/ρ) - ∇F‖ ≤ 2r(1 + ε) + 4KΛ'` (the `dρ` term is kept). -/
 theorem sqrt_gInner_gradFun_div_sub_le (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm g)
     {F ρ : M → ℝ} {x : M} {ε Λ' K r : ℝ}
     (hF : MDifferentiableAt I 𝓘(ℝ, ℝ) F x) (hρ : MDifferentiableAt I 𝓘(ℝ, ℝ) ρ x)
@@ -260,9 +227,6 @@ omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] 
   [SigmaCompactSpace M]
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)] in
-/-- The profile clauses of LFR27: with `η = F/ρ` and `H = Δ ψ(η/Δ)`, `H` is smooth on
-`B(p, 20Δ) ∩ {d_A < 10.25Δ}` (constant zero near the core `d_A < cΔ`), has exactly the sublevels of `η` for
-levels `≥ 2Δ`, the same level sets above `2Δ`, and agrees with `η` near every point where `η > 2Δ`. -/
 theorem edgeProfile_core_clauses {F ρ : M → ℝ} {A O : Set M} {p : M} {Δ μ c : ℝ} {Λ : ℝ≥0}
     (hΔ : 0 < Δ) (hO : IsOpen O) (hFO : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ F O)
     (hcollar : ∀ x ∈ ball p (20 * Δ), c * Δ ≤ infDist x A → infDist x A < 41 / 4 * Δ → x ∈ O)
@@ -331,8 +295,6 @@ theorem edgeProfile_core_clauses {F ρ : M → ℝ} {A O : Set M} {p : M} {Δ μ
     rw [edgeSublevelProfile_eq_self ((le_div_iff₀ hΔ).mpr (by linarith))]
     field_simp
 
-/-- The assembly behind LFR27 and LFR34: one LC28 smoothing on `U` with every direction set of diameter
-`≤ δ < ε²/20`, followed by the gradient, quotient and profile clauses on the compact collar `C`. -/
 theorem exists_edge_profile_smoothing_of_directions (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm g) {A U C : Set M} {p : M} {ρ : M → ℝ} {Λ : ℝ≥0} {Δ ε μ δ c : ℝ}
     (hA : IsClosed A) (hpA : p ∈ A) (hΔ : 0 < Δ) (hε : 0 < ε) (hε1 : ε < 1 / 100)
@@ -399,12 +361,6 @@ theorem exists_edge_profile_smoothing_of_directions (g : SmoothRiemannianMetric 
     have hΔΛ : 0 ≤ Δ * Λ := by positivity
     nlinarith [mul_le_mul_of_nonneg_left hε1.le hΔΛ]
 
-/-- **LFR27**: scaled distance smoothing with a smooth constant core. Coarse-border chart (LFR25.1,
-unbundled), `sec ≥ -κ²` on `B(p, 1000Δ)`, `κΔ ≤ 1/100`, `0 < ε, μ < 1/100`, `30√τ < ε²/20`, and a
-`Λ`-Lipschitz scale `ρ`, smooth on `B(p, 100Δ)`, `ρ(p) = 1`, `100ΔΛ < 1/100`. Then there is a global
-nonnegative Lipschitz `F` with `|F - d_A| < μΔ`, `Lip(F - d_A) ≤ ε`, smooth near
-`C = B̄(p, 20Δ) ∩ {3Δ/4 ≤ d_A ≤ 10.5Δ}` with `‖∇F + v‖ < ε` for EVERY `v ∈ V_x(A)`, the quotient estimate
-for `η = F/ρ` on `C`, and the profile clauses for `H = Δ ψ(η/Δ)`. -/
 theorem exists_edge_scaled_smoothing (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm g) {Q : M → WithLp 2 (ℝ × ℝ)} {p : M} {A : Set M} {ρ : M → ℝ}
     {Λ : ℝ≥0} {Δ τ κ ε μ : ℝ}
@@ -471,9 +427,6 @@ theorem exists_edge_scaled_smoothing (g : SmoothRiemannianMetric I M)
       (by linarith) hρ hρp hρs hlam
   exact ⟨F, O, hO, hCO, hFO, hnn, hlip, hclose, hdiff, hgrad, hquot, hprof⟩
 
-/-- **LFR34**: distance smoothing down to the full collar. As LFR27 with `140√τ < ε²/20` and
-`μ < 10⁻³`: `F` is smooth near `C⁺ = B̄(p, 20Δ) ∩ {Δ/25 ≤ d_A ≤ 10.5Δ}` with all LFR27 clauses there, and
-`F - d_A` has compact support inside `U⁺ = B(p, 30Δ) ∩ {Δ/50 < d_A < 12Δ}`. -/
 theorem exists_edge_low_collar_smoothing (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm g) {Q : M → WithLp 2 (ℝ × ℝ)} {p : M} {A : Set M} {ρ : M → ℝ}
     {Λ : ℝ≥0} {Δ τ κ ε μ : ℝ}

@@ -3,11 +3,10 @@ import DifferentialGeometry.Geometry.Metric.Product.ScalarCurvature
 import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PullbackCross
 import DifferentialGeometry.Geometry.Metric.UniversalCover.Curvature
 
-
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle
 open DifferentialGeometry.Geometry.Curvature
@@ -27,7 +26,6 @@ private local instance terminalProductBaseC1 : IsManifold I 1 N :=
 
 private local instance terminalProductCoverC1 : IsManifold I 1 (UniversalCover N) :=
   IsManifold.of_le (n := ∞) (by decide)
-
 
 theorem metricScalarAt_lifted_native
     (g : SmoothRiemannianMetric I N) (x' : UniversalCover N) :
@@ -63,7 +61,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin
 private local instance terminalProductSurfaceC1 : IsManifold (𝓡 2) 1 M :=
   IsManifold.of_le (n := ∞) (by decide)
 
-
 theorem universalCover_product_scalar_eq
     (g : SmoothRiemannianMetric I N) (h : SmoothRiemannianMetric (𝓡 2) M)
     (Phi : (M × ℝ) ≃ₘ⟮(𝓡 2).prod 𝓘(ℝ, ℝ), I⟯ UniversalCover N)
@@ -85,7 +82,6 @@ theorem universalCover_product_scalar_eq
   have hc := metricScalar_cross (UniversalCover.liftedMetric (I := I) g) Phi (y, s)
   have hl := metricScalarAt_lifted_native g (Phi (y, s))
   exact (hc.trans hl).symm.trans hp
-
 
 theorem bddAbove_scalar_iff_of_universalCover_product
     [ConnectedSpace N]
@@ -126,4 +122,4 @@ theorem bddAbove_scalar_iff_of_universalCover_product
 
 end SurfaceProduct
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

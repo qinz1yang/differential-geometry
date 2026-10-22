@@ -3,7 +3,6 @@ import DifferentialGeometry.Analysis.Integration.Lp.BoundedLinearPairing
 import DifferentialGeometry.Topology.LipschitzSupport
 import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 
-
 noncomputable section
 
 open MeasureTheory Filter Set

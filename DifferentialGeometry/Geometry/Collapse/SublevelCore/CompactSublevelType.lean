@@ -2,15 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.SublevelCore.F5aApplications
 import DifferentialGeometry.Topology.Manifold.OpenEmbedding
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.OpenCodRestrict
 
-/-!
-# The compact LC38 sublevel on the actual compact model
-
-An equal-dimensional smooth embedding of a nonempty compact manifold into a connected manifold
-is a diffeomorphism. The compact packet's strict radial bound makes every relevant sublevel open
-and equal to the whole target. Its inherited charts and the displayed diffeomorphism use that
-same sublevel and the original embedding, including every point of the compact model.
--/
-
 set_option autoImplicit false
 
 noncomputable section

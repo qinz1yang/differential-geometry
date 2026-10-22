@@ -16,7 +16,6 @@ variable {E F H Y : Type*}
   [TopologicalSpace Y] [ChartedSpace H Y] [IsManifold I ∞ Y]
   [I.Boundaryless] [T2Space Y] [SigmaCompactSpace Y]
 
-/-- Level-only transversality yields a uniform band and an ambient transport of the WHOLE level. -/
 theorem exists_ambient_levelTransport_and_band_margin
     (h : Y × ℝ → F) (hh : ContMDiff (I.prod 𝓘(ℝ)) 𝓘(ℝ, F) ∞ h) (a : F)
     (hreg : ∀ τ ∈ Icc (0 : ℝ) 1, ∀ y, h (y, τ) = a →

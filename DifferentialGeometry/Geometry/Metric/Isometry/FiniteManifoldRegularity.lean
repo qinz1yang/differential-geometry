@@ -4,13 +4,6 @@ import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Basic
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Chart
 import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.SplittingFrameExamples
 
-/-!
-# Finite manifold regularity of the same metric diffeomorphism
-
-Actual native chart coefficients satisfy the metric bootstrap equation. Identifying the two
-model spaces by the original differential upgrades both directions of the same equivalence.
--/
-
 set_option autoImplicit false
 noncomputable section
 open Bundle Set Filter

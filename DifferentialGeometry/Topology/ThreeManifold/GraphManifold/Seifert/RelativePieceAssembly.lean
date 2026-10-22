@@ -2,49 +2,16 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Element
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Contract
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledGoodness
 
-/-!
-# Relative piece assembly
-
-Packet BA of the X38 survey (`handoffs/20261004-survey-b-with-tori.md` §3, review 20 §6). Given a
-torus presentation `T` of `W` and, for every piece `i`, a torus presentation `R i` of the component
-carrier whose external tori are the ports of `i` (`port`, with the half collars equal on the whole
-collar, `hcollar`), the pieces of all `R i` form a torus presentation of `W`: the sigma pieces
-`(i, j)` are mapped by `T.cutMap ∘ ι_i ∘ (R i).cutMap ∘ ι_{i,j}`, the seams are those of `T`
-followed by the seams of every `R i` carried into `W`, and the external tori are those of `T`.
-This is MD6's `TorusPresentation.Refinement.splice` (`SF/ElementarizeProof.lean`) applied to the
-cut systems of the `R i`; no flattening map is assumed.
-
-All pieces of a cut system share one `CarrierModel`. `cutSystemOfKind` is
-`TorusPresentation.cutSystem` with its pieces recast (`recastCarrier`) to any kind equal to the
-kind of the cut carrier, with the same seams, matchings, sides and external tori.
-A `LocalCutSystem k i R` is a cut system of the component `i` of kind `k`, a bijection of its
-seams with those of `R` preserving seams and matchings, and the port bijection with its collar
-equation; `LocalCutSystem.exists_piecewisePresentation` assembles a family of them into the frozen
-conclusion: the external collars of `T`, the old seams `T.seam j` and the inserted seams
-`T.pieceToCarrier i ∘ (R i).seam j` on `signedCollarSource`, and both matchings, through one
-bijection `Fin T.pairing.count ⊕ Σ i, Fin (R i).pairing.count ≃ Fin S.pairing.count`. Self-seams
-of `T` are two distinct ports of one piece, each an external torus of the local presentation.
-
-The kind obligation is derived, not assumed. A cut carrier of kind `.closed` has no boundary
-point (`kind_eq_withBoundary_of_isBoundaryPoint`), so a presentation with a seam or an external
-torus has kind `.withBoundary` (`cutCarrier_kind_eq_withBoundary_of_pairing_count_pos`,
-`…_of_externalCount_pos`), and a presentation of kind `.closed` has neither. Hence:
-`exists_piecewisePresentation_of_kind` (all `R i` of one kind), `…_of_ownedSide` (every piece
-of `T` owns a side, so every `R i` has an external torus), and `…_of_withBoundary` (the cut
-carrier of `T` has kind `.withBoundary`; a closed-kind `R i` has no seams and its component is
-represented by itself, `LocalCutSystem.ofPiece`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace TorusPresentation
 
@@ -112,11 +79,11 @@ def cutSystemOfKind (k : CarrierModel) (hk : T.cutCarrier.kind = k) : EmbeddedCu
   seam_source := T.seam_source
   seam_neg c t s hs h1 := (T.seam_negative c t s hs h1).trans (congrArg T.cutMap
     ((congrArg Subtype.val (recastPD_apply (T.Component _) k hk _ _)).trans
-      (T.pieceCollar_sideEquiv (.inl c) (p := (t, halfPoint (-s) (neg_nonneg.2 hs)))
+      (T.pieceCollar_sideEquiv (.inl c) (p := (t, halfSpacePoint (-s) (neg_nonneg.2 hs)))
         (show -s < 1 by linarith))).symm)
   seam_pos c t s hs h1 := (T.seam_positive c t s hs h1).trans (congrArg T.cutMap
     ((congrArg Subtype.val (recastPD_apply (T.Component _) k hk _ _)).trans
-      (T.pieceCollar_sideEquiv (.inr (.inl c)) (p := (T.pairing.matching c t, halfPoint s hs))
+      (T.pieceCollar_sideEquiv (.inr (.inl c)) (p := (T.pairing.matching c t, halfSpacePoint s hs))
         h1)).symm)
   seam_interior := T.seam_interior
   external_local i t := by
@@ -332,4 +299,4 @@ end Assembly
 
 end TorusPresentation
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

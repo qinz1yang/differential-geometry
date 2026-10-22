@@ -8,7 +8,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle
 open DifferentialGeometry.Geometry.Curvature
@@ -182,6 +182,6 @@ theorem metricAlgebraicCurvatureTensorAt_product_real_mem_operatorCone_iff
     have ht := hh n c (fun i => (v i).1) (fun i => (w i).1)
     with_unfolding_all simpa only [hRm] using ht
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

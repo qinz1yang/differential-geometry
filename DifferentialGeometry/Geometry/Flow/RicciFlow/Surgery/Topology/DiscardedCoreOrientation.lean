@@ -6,7 +6,7 @@ noncomputable section
 open Set Manifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.SmoothCutCapTransition
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.SmoothCutCapTransition
 
 universe u
 
@@ -111,4 +111,4 @@ theorem discardedCoreInclusion_positive :
     (P.orientation.orientation x.val.val)).symm.trans
     ((congrArg (Orientation.map (Fin 3) C) hcore').trans hpres')
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.SmoothCutCapTransition
+end DifferentialGeometry.RicciFlow.Surgery.Topology.SmoothCutCapTransition

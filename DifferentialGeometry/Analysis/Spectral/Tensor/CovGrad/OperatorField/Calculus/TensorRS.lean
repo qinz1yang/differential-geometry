@@ -5,16 +5,13 @@ open DifferentialGeometry.TensorMetric (coframeS fiberNormSqComponent fiberNormS
   riemannianFiberNormSq riemannianFiberNormSq_eq_sum_componentRS_sq riemannianFiberNormSq_nonneg
   riemannianFiberNormSq_sum_le_card_mul tensorS_coframe_expansion)
 
-
 open DifferentialGeometry.Geometry.Connection.Realization
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
-
 noncomputable section
-
 
 open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal BigOperators
@@ -407,7 +404,6 @@ theorem covGrad_operatorFieldComposition_eq (g : SmoothRiemannianMetric I M) (a 
   rw [add_apply, ContinuousLinearMap.comp_apply, ContinuousLinearMap.comp_apply,
     Tensor0SSpace.toModel_add, add_apply]
 
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] [CompleteSpace E] in
 private lemma exists_orthoFrame_repr_anyRank
@@ -446,7 +442,6 @@ private lemma exists_orthoFrame_repr_anyRank
     exact hite
   · intro p q S
     rfl
-
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
     [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] [CompleteSpace E] in
@@ -500,7 +495,6 @@ private lemma fiberNormSqComponent_comp_anyRank_eq
   have hwcomp : Tensor0SSpace.eval wval (fun k : Fin b => e (P k)) =
       fiberNormSqComponent (I := I) (M := M) g x a b Wx n e K P := rfl
   rw [hwcomp, smul_eq_mul]
-
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] [CompleteSpace E] in
@@ -570,7 +564,6 @@ theorem riemannianFiberNormSq_compRS_le_mul
   refine le_trans (Finset.sum_le_sum (fun K (_ : K ∈ Finset.univ) => hper_row K)) ?_
   rw [← Finset.sum_mul, hWrepr, mul_comm]
 
-
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M]
     [CompleteSpace E] in
 theorem exists_uniform_riemannianFiberNormSq_operatorFieldComposition_le
@@ -586,7 +579,6 @@ theorem exists_uniform_riemannianFiberNormSq_operatorFieldComposition_le
     (Φ.toSection x) (W.toSection x)) ?_
   exact mul_le_mul_of_nonneg_right (hK x)
     (riemannianFiberNormSq_nonneg (I := I) (M := M) g a b x (W.toSection x))
-
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M]
     [CompleteSpace E] in
@@ -609,7 +601,6 @@ def NormalFormRS (g : SmoothRiemannianMetric I M) (r : ℕ)
           ccOperatorFieldComp (I := I) (M := M) g r (rr + k) (rr + p) (Ψ k)
             (iteratedCovGrad g r rr k W)
 
-
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem covGrad_normalFormRS_sum (g : SmoothRiemannianMetric I M) (r p rr : ℕ)
@@ -631,7 +622,6 @@ theorem covGrad_normalFormRS_sum (g : SmoothRiemannianMetric I M) (r p rr : ℕ)
       iteratedCovGrad g r rr (k + 1) W from (iteratedCovGrad_succ g r rr k W).symm]
   rfl
 
-
 omit [BoundarylessManifold I M] [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem castRankCc_operatorFieldComposition_iteratedCovGrad_covGrad (g : SmoothRiemannianMetric I M) (r p rr k : ℕ)
@@ -650,7 +640,6 @@ theorem castRankCc_operatorFieldComposition_iteratedCovGrad_covGrad (g : SmoothR
   refine HEq.trans ?_ (iteratedCovGrad_covGrad_comm_heq g r rr k W)
   exact castCcTensorRank_heq g r (by omega : (rr + 1) + k = rr + (k + 1))
     (iteratedCovGrad g r (rr + 1) k (covGrad g r rr W))
-
 
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
@@ -755,7 +744,6 @@ theorem normalFormRS_succ (g : SmoothRiemannianMetric I M) (r : ℕ)
       (covGrad (I := I) (M := M) g (rr + k) (rr + p) (Ψr k)) (iteratedCovGrad g r rr k W)) p]
   abel
 
-
 omit [BoundarylessManifold I M] [SigmaCompactSpace M] [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem normalForm_zeroRS (g : SmoothRiemannianMetric I M) (r : ℕ)
@@ -767,7 +755,6 @@ theorem normalForm_zeroRS (g : SmoothRiemannianMetric I M) (r : ℕ)
   refine ⟨fun k => match k with | 0 => Φ₀ | (_ + 1) => 0, fun W => ?_⟩
   rw [hbase W, Finset.sum_range_one]
   rfl
-
 
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
@@ -785,7 +772,6 @@ theorem normalForm_of_baseRS (g : SmoothRiemannianMetric I M) (r : ℕ)
   induction p with
   | zero => exact fun rr => normalForm_zeroRS (I := I) (M := M) g r op rr (Φ₀ rr) (hbase rr)
   | succ p ih => exact fun rr => normalFormRS_succ (I := I) (M := M) g r op covGrad_op p ih rr
-
 
 omit [BoundarylessManifold I M] [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -865,7 +851,6 @@ theorem operatorFieldComposition_sub_right (g : SmoothRiemannianMetric I M) (a b
     _ = ccOperatorFieldComp (I := I) (M := M) g a b c Φ W₁ -
         ccOperatorFieldComp (I := I) (M := M) g a b c Φ W₂ := by
       rw [sub_eq_add_neg]
-
 
 end Spectral
 end Analysis

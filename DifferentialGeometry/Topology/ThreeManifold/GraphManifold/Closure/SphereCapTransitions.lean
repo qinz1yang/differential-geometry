@@ -1,22 +1,18 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.SphereCapBallCollar
 import DifferentialGeometry.Topology.Manifold.HalfSpaceInteriorChart
 
-/-!
-Genuine smooth positive and negative transition charts on full signed spherical collars.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 local instance sphereCapTransitionBallCharts :
     ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) := Handle.closedCellChartedSpaceSucc 2
@@ -54,8 +50,8 @@ theorem sphereCapNegativeHalf_source :
   simp
 
 theorem sphereCapPositiveHalf_apply (z : ClosureSphere.{u}) (s : ℝ) (hs : 0 < s) :
-    sphereCapPositiveHalf (z, s) = (z, halfPoint s hs.le) := by
-  change (z, halfSpaceInteriorChart 0 s) = (z, halfPoint s hs.le)
+    sphereCapPositiveHalf (z, s) = (z, halfSpacePoint s hs.le) := by
+  change (z, halfSpaceInteriorChart 0 s) = (z, halfSpacePoint s hs.le)
   apply congrArg (fun y : EuclideanHalfSpace 1 => (z, y))
   apply Subtype.ext
   ext i
@@ -65,7 +61,7 @@ theorem sphereCapPositiveHalf_apply (z : ClosureSphere.{u}) (s : ℝ) (hs : 0 < 
   rw [sub_zero, max_eq_left hs.le]
 
 theorem sphereCapNegativeHalf_apply (z : ClosureSphere.{u}) (s : ℝ) (hs : s < 0) :
-    sphereCapNegativeHalf (z, s) = (z, halfPoint (-s) (neg_nonneg.mpr hs.le)) :=
+    sphereCapNegativeHalf (z, s) = (z, halfSpacePoint (-s) (neg_nonneg.mpr hs.le)) :=
   sphereCapPositiveHalf_apply z (-s) (neg_pos.mpr hs)
 
 namespace MixedBoundaryCertificate
@@ -107,4 +103,4 @@ theorem sphereCapBallTransition_source :
 
 end MixedBoundaryCertificate
 
-end GC.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

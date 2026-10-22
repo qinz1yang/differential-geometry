@@ -2,28 +2,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.TracedRe
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CrossingAncientLimitSpatialC11X
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalTimeControlPointSelection
 
-/-!
-# P6 / L8 装配：局部古代 κ-solution 极限 + EXT2 witness + 完整 time control（O-CH11-P6D G2）
-
-后缀 `_P6D`。模板 = 树内全局装配 `CrossingAncientLimitSpatialC11X:53`
-（`exists_eventually_canonicalWitness_survivor_of_isTracedRegion_at_closed_time`）：
-`:42` ⇒ Rm ≥ 0 + 完备 ⇒ 基点 `R = 1` ⇒ orientation ⇒
-`isAncientKappaSolution_flowOfMetric_of_curvatureOperator_nonnegative` ⇒ EXT2 的
-`eventually_exists_canonicalWitness_survivor_of_normalized_local_flow_limit`（astra `:43`，M7）。
-
-* 底座换成 G1 的 `exists_bounded_ancient_pointed_flow_limit_of_spatially_canonical_before_P6L`：
-  前提（κ / pinching / witness / 时间导数）全部 **trace-local**，与 P6B M8 逐字同形；
-  `hpinchW` 照 P6B M8（trace 点）。
-* **D-9.2（外审 R-C11-1）**：恢复定理输出**完整** `HasSpatialCanonicalTimeControl`
-  （`ST/CanonicalTimeControlPointSelection:44`）：空间部分照 `:226` 用
-  `exists_spatialCanonicalWitness_of_canonicalWitness_restrictOpen`；时间部分 = EXT2 的
-  `CanonicalWitness.time_derivative` 经树内 private
-  `scalar_derivative_bounds_of_local_canonicalWitness`
-  （`ST/AncientLimitCanonicalWitness:447`）拉回 ambient 中心点，ambient 流 = `closedPrefixAt`
-  （`time(activeStage t) < t` 正是 time clause 的条件；`hid` 照 `CrossingAncientLimit:34`）。
-  常数 `Ctime' := C.toNNReal` 与 witness 常数 `C` 同时在序列之前取（"预选 Ctime′"）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -33,7 +11,7 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open Perelman.CanonicalNeighborhood (IsAncientKappaSolution PointedFlowScalarAtBase
   ancientTimeInterval)
@@ -116,10 +94,6 @@ private theorem scalar_time_control_of_closedPrefix_canonicalWitness
   rw [hfun, hSR] at key
   exact key
 
-/-- **P6 / L8 装配（`_P6D`）**：局部前提（traced regions、基点种子体积、trace-local κ / pinching /
-witness / 时间导数）⇒ (i) 子列的局部古代极限是 `κ/250/30³`-ancient κ-solution（基点 `R = 1`）；
-(ii) 另一子列上坏点 `(t, y)` **eventually 满足完整 `HasSpatialCanonicalTimeControl`**
-（空间 witness + 单侧时间导数界，常数 `C` 先取）。 -/
 theorem exists_eventually_hasSpatialCanonicalTimeControl_of_traced_seed_P6D :
     ∃ epsW : ℝ, 0 < epsW ∧ ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW →
     ∃ C : ℝ, 1 ≤ C ∧
@@ -240,7 +214,6 @@ theorem exists_eventually_hasSpatialCanonicalTimeControl_of_traced_seed_P6D :
     apply DifferentialGeometry.SmoothRiemannianMetric.ext_inner
     intro x v w
     rfl
-  -- 局部化：pinching 只在 survivor maps 的 backward trace 点上用（照 P6B M8）
   have hpinchW : ∀ k : ℕ, ∀ᶠ n in atTop, ∀ q ∈ Icc (-((k + 1 : ℕ) : ℝ)) 0,
       ∀ x : W k n, curvatureOperatorLowerBoundAt (h k n q) x
         (metricAlgebraicCurvatureTensorAt (h k n q) x)
@@ -262,7 +235,6 @@ theorem exists_eventually_hasSpatialCanonicalTimeControl_of_traced_seed_P6D :
     let j : (H n).StageInterval ((H n).activeStage a) ((H n).activeStage (t n)) :=
       ⟨(H n).activeStage v, (H n).activeStage_mono hav, (H n).activeStage_mono hvt⟩
     have hq' := hp q hqθ j ((H n).activeStage_mem v)
-    -- the actual backward trace of `x` carried by the survivor maps
     let tr0 : BackwardPointTrace (H n) ((H n).activeStage a) ((H n).activeStage (t n))
         ((H n).activeStage_mono hat) x.val :=
       { point := fun i hi hl => fs ⟨i, hi, hl⟩ x
@@ -311,7 +283,6 @@ theorem exists_eventually_hasSpatialCanonicalTimeControl_of_traced_seed_P6D :
   have hfψ : Tendsto (fun i => f (ψ i)) atTop atTop := (hf.comp hψ).tendsto_atTop
   filter_upwards [hK, hfψ.eventually (hblock k)] with i hKi hn
   obtain ⟨hy, K, hKc⟩ := hKi
-  -- 空间部分：照 `CrossingAncientLimitSpatialC11X:226`
   have hdom0 : (t (f (ψ i)) : ℝ) + 0 / R (f (ψ i)) ∈
       (H (f (ψ i))).stageDomain ((H (f (ψ i))).activeStage (t (f (ψ i)))) := by
     simpa only [zero_div, add_zero] using (H (f (ψ i))).activeStage_mem (t (f (ψ i)))
@@ -331,20 +302,11 @@ theorem exists_eventually_hasSpatialCanonicalTimeControl_of_traced_seed_P6D :
     (neg_nonpos.mpr (Nat.cast_nonneg _)) (h k (f (ψ i))) hh0 K hKc hball
   unfold HasSpatialCanonicalTimeControl
   refine ⟨⟨Wt, hWt⟩, fun hlt _ => ?_⟩
-  -- 时间部分（D-9.2）：`K.time_derivative` 经 private `:447` 拉回 `closedPrefixAt` 流的中心点
   rw [Real.coe_toNNReal C (zero_le_one.trans hC), hscal]
   exact scalar_time_control_of_closedPrefix_canonicalWitness
     (H (f (ψ i))) (t (f (ψ i))) (hR (f (ψ i))) (hscal (f (ψ i))) k
     (W k (f (ψ i))) hy (h k (f (ψ i))) hn.2.2.1 K hlt
 
-/-- consumer：同一组局部前提下，坏点序列不可能处处违反 time-controlled canonical 条件
-（P6 反证的收口形：point selection 返回 `¬ HasSpatialCanonicalTimeControl`）。 -/
-example : ∃ epsW : ℝ, 0 < epsW ∧ ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW →
-    ∃ C : ℝ, 1 ≤ C := by
-  obtain ⟨epsW, hepsW, hB⟩ :=
-    exists_eventually_hasSpatialCanonicalTimeControl_of_traced_seed_P6D.{0}
-  exact ⟨epsW, hepsW, fun ε hε hs hεW => (hB ε hε hs hεW).imp fun _ hC => hC.1⟩
-
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

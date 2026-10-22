@@ -16,7 +16,6 @@ variable {E F H Y : Type*}
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace Y] [ChartedSpace H Y] [IsManifold I ∞ Y]
 
-/-- The actual compact face trace has compact neighbourhoods inside both spatial rank sets. -/
 theorem exists_compact_faceTrace_rankNeighborhoods
     (h : Y × ℝ → F) (T : Y × ℝ → ℝ)
     (hh : ContMDiff (I.prod 𝓘(ℝ)) 𝓘(ℝ, F) ∞ h)

@@ -13,7 +13,7 @@ open DifferentialGeometry.Topology.Handle
 open DifferentialGeometry.Manifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {M : Type*} [TopologicalSpace M] [T2Space M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeModel ∞ M] {ι : Type} [Fintype ι] {δ : ι → ℝ} {L : ℝ}
@@ -169,4 +169,4 @@ theorem bufferedRetainedCore_metric_eq
     (mfderiv (𝓡∂ 3) ((𝓡 2).prod (𝓡∂ 1)) D x v)
     (mfderiv (𝓡∂ 3) ((𝓡 2).prod (𝓡∂ 1)) D x w)).trans hRight.symm)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

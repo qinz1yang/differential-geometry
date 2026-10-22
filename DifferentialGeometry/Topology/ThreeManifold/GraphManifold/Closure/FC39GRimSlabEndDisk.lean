@@ -3,32 +3,18 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GRi
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySeamCollar
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyDiskSmale
 
-/-!
-# FC39 GROUP G, RIMBOX route B (sheet §4, binding G5c part 1): the polar end disk in the edge slab
-
-Lane FC39-G-RIMBOX, dispositions D62-6. For an interval component `i` of the edge export with its
-two-sided axial coordinate `φ` (`FC39GRimAxialCoordinate.lean`), on the boundaryless edge-slab
-interior `Y` (`edgeSlab_GRIM`, interior charts): POLAR-2 on the slice `{φ ∘ proj = 0}` applied to the
-OLD end disk `ι₀ = intervalTriv i (·, 0)` (K2, `exists_polarEndCollar_GRIM` with the model
-`interiorSeamModel`), transported back to `𝓘(ℝ, ℝ³)` (`ContinuousLinearEquiv.toTransContinuousLinearEquiv`),
-gives the NEW end disk `D` with the same image (the whole end disk), polar near the rim, whose height
-is the level exactly on the rim, and the two-sided collar `C` with the inner matching `D = C`
-(`edgeSlab_polarEndDisk_GRIM`). Derivatives move carrier → interior (`mfderiv_interiorAtlas`) →
-seam (`mfderiv_transContinuousLinearEquiv`); `rank_two` gives the slice regularity at the rim.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 local instance diskChartsSED_GRIM : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
@@ -38,7 +24,6 @@ local instance diskSmoothSED_GRIM : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=
 
 variable {W : CompactCarrier.{u}}
 
-/-- The carrier-model derivative of the axial coordinate on the slab. -/
 theorem edgeSlab_mfderiv_axial_GRIM (P : EdgeBundle W) {V : Set P.Base} (hV : IsOpen V)
     {φ : P.Base → ℝ} (hφ : ContMDiffOn (𝓡 1) 𝓘(ℝ, ℝ) ∞ φ V)
     (y : W.pieceInterior (edgeSlab_GRIM P V hV)) :
@@ -59,7 +44,6 @@ theorem edgeSlab_mfderiv_axial_GRIM (P : EdgeBundle W) {V : Set P.Base} (hV : Is
     DifferentialGeometry.mfderiv_opens_incl]
   rfl
 
-/-- The carrier-model derivative of the height on the slab. -/
 theorem edgeSlab_mfderiv_height_GRIM (P : EdgeBundle W) {V : Set P.Base} (hV : IsOpen V)
     (y : W.pieceInterior (edgeSlab_GRIM P V hV)) :
     mfderiv W.model 𝓘(ℝ, ℝ) (fun y => P.height (edgeSlabIncl_GRIM P V hV y)) y =
@@ -73,9 +57,6 @@ theorem edgeSlab_mfderiv_height_GRIM (P : EdgeBundle W) {V : Set P.Base} (hV : I
   rw [mfderiv_comp y hhd hιd, DifferentialGeometry.mfderiv_opens_incl]
   rfl
 
-/-- **The polar end disk of an interval component in its edge slab** (binding of K2): same image as
-the old end disk, polar near the rim, height = level exactly on the rim, two-sided collar with the
-inner matching. -/
 theorem edgeSlab_polarEndDisk_GRIM {P : EdgeBundle W} (M : EdgeComponentModels P)
     (i : Fin M.intervalCount) {V : Set P.Base} (hV : IsOpen V) {φ : P.Base → ℝ}
     (hφ : ContMDiffOn (𝓡 1) 𝓘(ℝ, ℝ) ∞ φ V)
@@ -128,7 +109,6 @@ theorem edgeSlab_polarEndDisk_GRIM {P : EdgeBundle W} (M : EdgeComponentModels P
   have hTS : ContMDiff interiorSeamModel 𝓘(ℝ, ℝ) ∞
       (fun y : W.pieceInterior (edgeSlab_GRIM P V hV) => P.height (edgeSlabIncl_GRIM P V hV y)) :=
     interiorSeamRechart.contMDiff_transContinuousLinearEquiv_left.mpr hTE
-  -- derivative transfer: seam ← interior ← carrier
   have hSW : ∀ {F : Type} [NormedAddCommGroup F] [NormedSpace ℝ F]
       (f : W.pieceInterior (edgeSlab_GRIM P V hV) → F)
       (hf : ContMDiff W.model 𝓘(ℝ, F) ∞ f) (y : W.pieceInterior (edgeSlab_GRIM P V hV))
@@ -142,7 +122,6 @@ theorem edgeSlab_polarEndDisk_GRIM {P : EdgeBundle W} (M : EdgeComponentModels P
       𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) interiorSeamRechart hE]
     have h := DifferentialGeometry.Manifold.mfderiv_interiorAtlas W.model hf y
     exact congrArg (fun L : EuclideanSpace ℝ (Fin 3) →L[ℝ] F => L (interiorSeamRechart.symm v)) h
-  -- regularity of the axial coordinate (seam model)
   have hgsurjW : ∀ y : W.pieceInterior (edgeSlab_GRIM P V hV),
       Surjective (mfderiv W.model 𝓘(ℝ, ℝ)
         (fun y => φ (P.proj (edgeSlabIncl_GRIM P V hV y))) y) := by
@@ -162,7 +141,6 @@ theorem edgeSlab_polarEndDisk_GRIM {P : EdgeBundle W} (M : EdgeComponentModels P
     rw [e, hu] at h1
     have h2 : (0 : ℝ) = 1 := h1
     exact absurd h2 (by norm_num)
-  -- the old end disk in the slab
   set H₀ := M.intervalTriv i with hH₀
   have hs₀ : ContMDiff (𝓡∂ 2) W.model ∞ (fun w : ClosedCell 2 => H₀.map (w, iccEnd false)) :=
     H₀.smooth.comp (contMDiff_id.prodMk contMDiff_const)
@@ -240,7 +218,6 @@ theorem edgeSlab_polarEndDisk_GRIM {P : EdgeBundle W} (M : EdgeComponentModels P
     change P.height (edgeSlabIncl_GRIM P V hV (ι₀ w)) ≤ P.level
     rw [← hxe]
     exact hxl
-  -- the pair (g, T) is submersive at the rim (rank_two)
   have hpairW : ContMDiff W.model 𝓘(ℝ, ℝ × ℝ) ∞
       (fun y : W.pieceInterior (edgeSlab_GRIM P V hV) =>
         (φ (P.proj (edgeSlabIncl_GRIM P V hV y)), P.height (edgeSlabIncl_GRIM P V hV y))) :=
@@ -299,11 +276,9 @@ theorem edgeSlab_polarEndDisk_GRIM {P : EdgeBundle W} (M : EdgeComponentModels P
       rw [hv1, hw']
     · rw [edgeSlab_mfderiv_height_GRIM P hV y]
       exact hv2
-  -- POLAR-2 on the slice (K2)
   obtain ⟨δ, hδ0, hδη, d, C, hC, hCinj, hCimm, hCT, -, hCD, hdS, -⟩ :=
     exists_polarEndCollar_GRIM (I := interiorSeamModel) hgS hTS hgr ι₀ hι₀ hι₀inj hι₀imm hι₀g
       hTc hTle hpair hκ hη0 hη1
-  -- back to the model 𝓘(ℝ, ℝ³)
   let Ψ := ContinuousLinearEquiv.toTransContinuousLinearEquiv (n := ∞)
     𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) (W.pieceInterior (edgeSlab_GRIM P V hV)) interiorSeamRechart
   have hΨinj : ∀ y, Injective (mfderiv interiorSeamModel 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) Ψ.symm y) :=
@@ -367,4 +342,4 @@ theorem edgeSlab_polarEndDisk_GRIM {P : EdgeBundle W} (M : EdgeComponentModels P
   · intro z hz
     exact hCT z hz
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

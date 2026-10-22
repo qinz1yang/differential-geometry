@@ -11,22 +11,18 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
-
 def patchOnOpen (U : TopologicalSpace.Opens M) (V : ∀ x : M, TangentSpace I x)
     (W : ∀ x : U, TangentSpace I x) (x : M) : TangentSpace I x := by
   classical
   exact if hx : x ∈ U then W ⟨x, hx⟩ else V x
 
-
 theorem patchOnOpen_of_mem (U : TopologicalSpace.Opens M)
     (V : ∀ x : M, TangentSpace I x) (W : ∀ x : U, TangentSpace I x)
     {x : M} (hx : x ∈ U) : patchOnOpen U V W x = W ⟨x, hx⟩ := dite_eq_left hx
 
-
 theorem patchOnOpen_of_not_mem (U : TopologicalSpace.Opens M)
     (V : ∀ x : M, TangentSpace I x) (W : ∀ x : U, TangentSpace I x)
     {x : M} (hx : x ∉ U) : patchOnOpen U V W x = V x := dite_eq_right hx
-
 
 theorem patchOnOpen_eq_self_off (U : TopologicalSpace.Opens M)
     (V : ∀ x : M, TangentSpace I x) (W : ∀ x : U, TangentSpace I x) {K : Set M}
@@ -35,7 +31,6 @@ theorem patchOnOpen_eq_self_off (U : TopologicalSpace.Opens M)
   by_cases hxU : x ∈ U
   · exact (patchOnOpen_of_mem U V W hxU).trans (hW ⟨x, hxU⟩ hx)
   · exact patchOnOpen_of_not_mem U V W hxU
-
 
 theorem patchOnOpen_eventuallyEq_self (U : TopologicalSpace.Opens M)
     (V : ∀ x : M, TangentSpace I x) (W : ∀ x : U, TangentSpace I x) {K : Set M}

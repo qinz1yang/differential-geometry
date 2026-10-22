@@ -201,7 +201,6 @@ theorem exists_radial_segment_of_punctured_compact_ball
     rw [show (1 - s / L) - (1 - t / L) = (t - s) / L by ring,
       abs_div, abs_of_pos hL, mul_div_cancel₀ _ hL.ne', abs_sub_comm]
 
-
 theorem exists_smooth_geodesic_minimizer_of_completion_point_avoidance
     (g : SmoothRiemannianMetric I M)
     (hmetric : ∀ x y : M, edist x y = riemannianEDistOf g x y)

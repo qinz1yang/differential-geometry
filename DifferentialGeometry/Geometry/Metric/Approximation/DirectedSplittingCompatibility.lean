@@ -6,7 +6,7 @@ set_option autoImplicit false
 
 open Set Metric
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 variable {X A B : Type*} [MetricSpace X] [MetricSpace A] [MetricSpace B]
 variable {p : X} {a : A} {b : B} {j k : ℕ} {δ ε τ : ℝ}
@@ -45,4 +45,4 @@ theorem splittingCompatible_of_exact_factorization
   rw [← hfactor x hx, dist_self]
   exact hτ.le
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

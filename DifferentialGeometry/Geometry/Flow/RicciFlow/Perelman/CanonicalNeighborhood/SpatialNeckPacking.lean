@@ -6,11 +6,11 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff Topology ENNReal Bundle
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private instance neckPackingSphereDimension : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) :=
   ⟨by simp [ThreeSpace]⟩
@@ -140,4 +140,4 @@ theorem exists_uniform_central_sphere_packing_bound {eta : ℝ} (heta : 0 < eta)
     linarith only [hy, hz, ht, hl, heta]
   simpa only [Fintype.card_coe] using Fintype.card_le_of_injective f hinj
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

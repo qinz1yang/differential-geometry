@@ -7,9 +7,7 @@ import Mathlib.Analysis.Normed.Module.Completion
 import Mathlib.Analysis.InnerProductSpace.Completion
 import Mathlib.Analysis.Normed.Operator.Extend
 
-
 noncomputable section
-
 
 open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal BigOperators Matrix
@@ -52,7 +50,6 @@ omit [NeZero (Module.finrank ℝ E)] in
       (S : TensorH1Compl g r s) :=
   rfl
 
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 lemma SmoothCcTensor.norm_sq_eq_inner_self
     {g : SmoothRiemannianMetric I M} {r s : ℕ}
@@ -61,7 +58,6 @@ lemma SmoothCcTensor.norm_sq_eq_inner_self
   have h := real_inner_self_eq_norm_sq S
   rw [SmoothCcTensor.inner_def] at h
   exact h.symm
-
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -73,7 +69,6 @@ lemma SmoothCcTensorH1.norm_sq_eq_inner_self
   have h := real_inner_self_eq_norm_sq S
   rw [SmoothCcTensorH1.inner_def] at h
   exact h.symm
-
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -94,7 +89,6 @@ lemma SmoothCcTensorH1.l2NormSq_le_h1NormSq
       S.toCcTensor x
   linarith
 
-
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 lemma SmoothCcTensorH1.l2Norm_le_h1Norm
@@ -104,7 +98,6 @@ lemma SmoothCcTensorH1.l2Norm_le_h1Norm
   have h_sq := SmoothCcTensorH1.l2NormSq_le_h1NormSq (I := I) (M := M) S
   have h_rhs_nn : 0 ≤ ‖S‖ := norm_nonneg _
   exact abs_le_of_sq_le_sq' h_sq h_rhs_nn |>.2
-
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -135,7 +128,6 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
     (S : SmoothCcTensorH1 g r s) :
     smoothCcTensorH1ToTensorL2Lin (I := I) (M := M) g r s S =
       (S.toCcTensor : TensorL2 r s g) := rfl
-
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in

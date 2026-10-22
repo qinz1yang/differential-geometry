@@ -1,17 +1,6 @@
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.VaryingMetricCompactnessR7CBoundaryCap
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Rotation
 
-/-!
-# R7C L5（二）：局部 quasi-minimality 在盘旋转下不变
-
-边界 cap 引理（`boundary_lens_hole_filling_qm_R7C`）固定在边界点 `−1`；一般边界点 `c = ζ·(−1)` 用旋转
-`rotatedDiskMap u ζ`（`ζ = exp(2πi d)`）搬过去。本文件证明：若 `u` 对**一切**中心 `c`、半径 `s` 局部
-`Λ`-quasi-minimal（competitor 在 `B̄_s(c)` 外与 `u` 相同、trace 类为 `γ`、Lipschitz），则旋转后的盘同样如此。
-competitor 反向旋转（`ζ⁻¹`）后是 `u` 的 competitor；能量经树内
-`integral_diskMapEnergyDensity_rotatedDiskMap_preimage`
-换元；trace 类经 `IsWeaklyMonotoneOnce.comp` 与圆周平移。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -25,7 +14,6 @@ namespace DifferentialGeometry.Geometry
 variable {E N : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace N] [ChartedSpace E N] [IsManifold 𝓘(ℝ, E) ∞ N]
 
-/-- 圆周平移 `t ↦ t + d` 作为 `C(loopCircle, loopCircle)`（R7C 辅助）。 -/
 def loopShift_R7C (d : ℝ) : C(loopCircle, loopCircle) :=
   ⟨fun t => t + (d : loopCircle), continuous_id.add continuous_const⟩
 
@@ -50,7 +38,6 @@ theorem rotation_exp_cancel_neg_R7C (d : ℝ) (z : ℂ) :
   have h := rotation_exp_neg_cancel_R7C (-d) z
   rwa [neg_neg] at h
 
-/-- 旋转回去（R7C 辅助）：`rotatedDiskMap (rotatedDiskMap w ζ⁻¹) ζ = w`。 -/
 theorem rotatedDiskMap_rotatedDiskMap_neg_R7C (w : C(closedDisk, N)) (d : ℝ) :
     rotatedDiskMap (rotatedDiskMap w (Circle.exp (2 * Real.pi * -d)))
       (Circle.exp (2 * Real.pi * d)) = w := by
@@ -60,7 +47,6 @@ theorem rotatedDiskMap_rotatedDiskMap_neg_R7C (w : C(closedDisk, N)) (d : ℝ) :
   apply Subtype.ext
   exact rotation_exp_neg_cancel_R7C d z
 
-/-- **旋转不变的局部 quasi-minimality**（R7C）：见文件头。 -/
 theorem rotated_local_quasi_min_R7C (g : SmoothRiemannianMetric 𝓘(ℝ, E) N) (γ : freeLoop N)
     (u : C(closedDisk, N)) {Λ : ℝ}
     (hqm : ∀ (c : ℂ) (s : ℝ) (w : C(closedDisk, N)) (Lw : ℝ≥0),

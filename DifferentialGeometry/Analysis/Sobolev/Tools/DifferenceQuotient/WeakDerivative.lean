@@ -167,7 +167,6 @@ private lemma locallyIntegrable_translate_restrict_univ
   rw [Measure.restrict_univ] at hu ⊢
   exact locallyIntegrable_translate (d := d) k h hu
 
-
 omit [NeZero d] in
 theorem hasWeakPartialDeriv_diffQuot
     (k j : Fin d) (h : ℝ) {u g_j : E → ℝ}
@@ -261,6 +260,5 @@ theorem hasWeakPartialDeriv_diffQuot
       h_smul_translate_u_localInt h_smul_orig_u_localInt
       h_smul_translate_g_localInt h_smul_orig_g_localInt
     exact h_add
-
 
 end DifferentialGeometry.Analysis.Sobolev

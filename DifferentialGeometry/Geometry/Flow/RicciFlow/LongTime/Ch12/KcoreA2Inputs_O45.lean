@@ -1,35 +1,21 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.KcoreA1Seq_O45
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SeedsKL84Sub86RmBoundSlice_O22
 
-/-!
-# CH12-O45, group 2: slice-side inputs of the A2 limit (`[FROZEN] CH12-O45 G2`)
-
-Along a sequence as in the `hA2` binder of `hNoEscPos_of_ABC_O38` (`R(y n) → ∞`, `R ≤ C(r) R(y n)`
-on the normalized balls `B(y n, r/√R(y n))`, `r < ρ`):
-
-* `rm_bound_on_ball_O45`: `|Rm| ≤ C R(y n)` on those balls (pinching, `slice_rm_bound_of_scalar_O22`);
-* `sectional_almost_nonneg_on_ball_O45`: `sec ≥ -ε R(y n)` there, for every `ε > 0` eventually
-  (`Rm ≥ -Φ(R)`, `Φ(C' R(y))/R(y) → 0`) — the input that gives `sec ≥ 0` in the limit.
-
-Generic: `sectional_of_curvatureOperatorLowerBound_O45` (`Rm ≥ -K` ⇒ `sec ≥ -K`) and
-`sectionalBoundedBelowAt_mono_O45` (Cauchy–Schwarz).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Topology
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Curvature.DimensionThree DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Riemannian Set Filter Topology
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Perelman
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff ENNReal NNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -40,7 +26,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
-/-- Curvature operator `≥ -K` gives sectional curvature `≥ -K`. -/
 theorem sectional_of_curvatureOperatorLowerBound_O45 (g : SmoothRiemannianMetric I M) (q : M)
     {K : ℝ} (hRm : curvatureOperatorLowerBoundAt g q (metricAlgebraicCurvatureTensorAt g q) K) :
     SectionalBoundedBelowAt g q (-K) := by
@@ -58,7 +43,6 @@ section Three
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
 
-/-- Lowering the sectional lower bound (Cauchy–Schwarz). -/
 theorem sectionalBoundedBelowAt_mono_O45 (g : SmoothRiemannianMetric ThreeModel M) (x : M)
     {K K' : ℝ} (h : SectionalBoundedBelowAt g x K) (hK : K' ≤ K) :
     SectionalBoundedBelowAt g x K' := by
@@ -71,11 +55,10 @@ end Three
 
 section Slice
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {δ : ℝ → ℝ}
 
-/-- `slice_rm_bound_of_scalar_O22` read on the slice metric. -/
-theorem slice_rm_bound_O45 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ) :
+theorem slice_rm_bound_O45 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ) :
     ∃ C0 : ℝ, 0 < C0 ∧ ∀ (s : RegularSlice F.observation) (x : s.stage.Carrier) (Mb : ℝ),
       1 ≤ Mb → metricScalarAt s.metric x ≤ Mb →
       Real.sqrt (normSq0S s.metric x 4 (metricRm04At s.metric x)) ≤ C0 * Mb := by
@@ -91,8 +74,7 @@ theorem slice_rm_bound_O45 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ) :
     exact hb s (sliceTop_S8 s) le_rfl
   exact key (Fin.last _) s.history.activeStage_at_horizon
 
-/-- **`|Rm| ≤ C R(y)` on the normalized balls of radius `< ρ`.** -/
-theorem rm_bound_on_ball_O45 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
+theorem rm_bound_on_ball_O45 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (s : ℕ → RegularSlice F.observation) (y : ∀ n, (s n).stage.Carrier) (ρ : ℝ)
     (hRy : Tendsto (fun n => metricScalarAt (s n).metric (y n)) atTop atTop)
     (hbdd : ∀ r : ℝ, r < ρ → ∃ C : ℝ, ∀ᶠ n in atTop,
@@ -116,8 +98,7 @@ theorem rm_bound_on_ball_O45 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
   calc _ ≤ C0 * (max C 1 * metricScalarAt (s n).metric (y n)) := hle
     _ = C0 * max C 1 * metricScalarAt (s n).metric (y n) := by ring
 
-/-- **Almost nonnegative sectional curvature on the normalized balls of radius `< ρ`.** -/
-theorem sectional_almost_nonneg_on_ball_O45 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
+theorem sectional_almost_nonneg_on_ball_O45 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (s : ℕ → RegularSlice F.observation) (y : ∀ n, (s n).stage.Carrier) (ρ : ℝ)
     (hRy : Tendsto (fun n => metricScalarAt (s n).metric (y n)) atTop atTop)
     (hbdd : ∀ r : ℝ, r < ρ → ∃ C : ℝ, ∀ᶠ n in atTop,
@@ -152,4 +133,4 @@ theorem sectional_almost_nonneg_on_ball_O45 (Hp : GC.LongTime.AnalyticSurgeryPro
 
 end Slice
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

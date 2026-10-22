@@ -415,7 +415,6 @@ theorem curveDensity_smul
       · simp)
   simpa only [Matrix.det_diagonal, Finset.prod_const, Finset.card_univ, abs_pow] using h
 
-
 end VolumeComparison
 
 end Riemannian

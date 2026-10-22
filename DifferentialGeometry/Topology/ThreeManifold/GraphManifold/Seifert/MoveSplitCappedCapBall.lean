@@ -5,22 +5,6 @@ import DifferentialGeometry.Topology.ThreeManifold.RadialTube
 import DifferentialGeometry.Topology.Manifold.SphereDegreeReflection
 import DifferentialGeometry.Topology.Manifold.SpherePolarCoordinates
 
-/-!
-# Cap balls of a spherical capping
-
-Lane N2c, tier 2 (caps). For a spherical capping `C` of `M` along a tube system `T` and a
-boundary sphere `b`, the cap `C.cap b` and the shell of the tube next to it form one smooth ball
-chart of the capped manifold (`exists_capBall`): a map `Φ` from the Euclidean ball of radius
-`1 + r` which is a local diffeomorphism and injective there, sends the closed unit ball onto the
-cap, and on the shell `1 ≤ ‖x‖ < 1 + r` reads the core through the tube,
-`Φ x = coreInclusion (radialTube x) = coreInclusion (tube (attaching (x/‖x‖), ±‖x‖))`.
-
-It is assembled from the collar matching `exists_cap_core_collar_matching`: inside, the cap
-composed with the ambient diffeomorphism `D` (a local diffeomorphism through the cap ball chart);
-near and beyond the unit sphere, the radial collar coordinates of the core half collar, which agree
-with the cap side through `D` on a neighbourhood of the sphere.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -28,7 +12,7 @@ open Set Function Metric Manifold
 open DifferentialGeometry DifferentialGeometry.Topology
 open scoped Manifold ContDiff Topology
 
-namespace GC.Seifert.SplitTube
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.SplitTube
 
 universe u
 
@@ -442,4 +426,4 @@ theorem exists_capBall (b : T.Boundary) :
     rw [hy, hRdef, sphereDirection_shellTwist (C.attaching b) J r hx0, shellStep_of_ge hr hx1, hJ1]
     simp
 
-end GC.Seifert.SplitTube
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.SplitTube

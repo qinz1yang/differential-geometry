@@ -5,10 +5,10 @@ import DifferentialGeometry.Analysis.Sobolev.Chart.ChartTransition.MeasurablePul
 import DifferentialGeometry.Analysis.Integration.Measure.Chart.Localization
 import DifferentialGeometry.Analysis.Integration.Measure.Chart.MeasureComparison
 import Mathlib.MeasureTheory.Function.LpSeminorm.TriangleInequality
+
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
-
 
 noncomputable section
 

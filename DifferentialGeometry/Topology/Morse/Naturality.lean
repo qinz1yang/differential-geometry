@@ -322,7 +322,6 @@ theorem isNondegenerateCriticalPointAt_add_of_eventuallyEq_const
   exact (isNondegenerateCriticalPointAt_congr_of_eventuallyEq heq).trans
     (isNondegenerateCriticalPointAt_add_const_iff f c x)
 
-
 end Manifold
 
 end DifferentialGeometry.Topology.Morse

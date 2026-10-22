@@ -2,32 +2,13 @@ import DifferentialGeometry.Geometry.Fibration.ActualReplacementCentreDecision
 import DifferentialGeometry.Geometry.Fibration.ActualEdgeCentreStratumApplications
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14ZeroTypes
 
-/-!
-# FDC01's part free of the final map, on the final closed family `LocalChartPacketsC14Z`
-
-Blueprint `master207B.tex`, FDC01 (B:7157–7243); draft 61 §6.2, steps one to three of (Repl∂)
-in the closed form: (1) the selected centre `p_i` is a nonslim one-stratum point, (2) the weak
-border witness of the SAME smoothing and the LFR44.2 density witness (`weak_edge_density`),
-(3) eligibility `j ∈ J_e(i)` before the EGP comparison.
-
-* `eventually_fdc01_efree_C14Z_FDC` (consumer, on LC20's eventual tail and LC02's scale window,
-  which the producer `eventually_nonempty_localChartPacketsC14Z_FAMZ` outputs next to the family):
-  for every family `LocalChartPacketsC14Z` on that scale, every edge index `i` and every
-  `q ∈ U_i` with `|η_i(q)| ≤ 4.01Δ`, `t(q) ≤ 4.01Δ`, outside every selected zero ball
-  `B(z, .38R_z)` and every selected slim region `{d(q, k) < 9Δρ(k), |η_k(q)| < 10Δ}` (the two
-  original-coordinate consequences of `q ∈ M₂`): `p_i` is one-stratum and nonslim, and some
-  selected edge index `j ∈ J_e(i)` has `d(q, j) < 7Δρ(j)`, `|η_j(q)| < 2Δ` and `ζ_j(q) = 1`.
-  Composes `fdc01_centre_exclusions_FDC`, `eventually_edge_centre_one_stratum_FDC2` and
-  `eventually_fdc01_replacement_index_FDC2` through the projection `toLocalChartPacketsC14D`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -41,11 +22,6 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] LocalChartPackets.instMetricN LocalChartPackets.instChartedN
   LocalChartPackets.instMetricC
 
-/-- **FDC01 without the final map, on the final closed family** (LC20's tail, LC02's window):
-for `q ∈ U_i` with `|η_i(q)| ≤ 4.01Δ`, `t(q) ≤ 4.01Δ`, outside every selected zero ball
-`B(z, .38R_z)` and every selected slim region `{d(q, k) < 9Δρ(k), |η_k(q)| < 10Δ}`, the centre
-`p_i` is a nonslim one-stratum point and a selected edge index `j ∈ J_e(i)` has `d(q, j) < 7Δρ(j)`,
-`|η_j(q)| < 2Δ`, `ζ_j(q) = 1`. -/
 theorem eventually_fdc01_efree_C14Z_FDC {Δ β₂ Λ₀ : ℝ} (hΔ : 100 ≤ Δ) (hβ₂ : 0 < β₂)
     (hβ₂1 : β₂ < 1 / 1000000) (hΛ₀ : 0 < Λ₀) :
     ∃ Lc η₀ : ℝ, 0 < Lc ∧ 0 < η₀ ∧ ∃ w₀ : ℝ, 0 < w₀ ∧

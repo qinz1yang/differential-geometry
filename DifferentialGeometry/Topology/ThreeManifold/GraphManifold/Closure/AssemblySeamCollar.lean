@@ -8,42 +8,22 @@ import DifferentialGeometry.Topology.Manifold.ContMDiff.OpenSubtype
 import DifferentialGeometry.Topology.Manifold.OpenSubtype
 import Mathlib.Geometry.Manifold.Immersion
 
-/-!
-# Chapter-14 assembly, bridge B2-interior: torus and sphere seams of regular levels
-
-The frozen statements `exists_torusSeam_of_regular_level` and `exists_sphereSeam_of_regular_level`
-of the chapter-14 assembly design (`docs/geometrization/chapter14/design-fc39-fc42-assembly-20261004.md`,
-§3 "B2-interior", §4 row §2). A compact connected component of a regular interior level, given by
-an actual torus (resp. sphere) parametrization, gets a signed two-sided collar whose source is
-exactly `signedCollarSource` (resp. `sphereSignedCollarSource`), inside any prescribed open set,
-with `f (seam (t, s)) = c + δ s`.
-
-Route. On an open subset of the interior we use the interior charts, recharted to `MorseModel 3`
-(`interiorSeamModel`), and the flow collar of a compact regular level
-(`RegularLevel/Collar/ManifoldFlow.lean:57`). The collar is `(t, s) ↦ F (param t, -r s)`; its
-inverse is `y ↦ (param⁻¹ (F (y, f y - c)), (f y - c) / r)`, smooth by the local immersion criterion
-`ContMDiffAt.iff_comp_isImmersionAt`. For the sphere the isolation of the surface in its level is
-proved (`exists_isolating_open_of_regular_level`), so no `hiso` hypothesis is needed.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.Morse
-  GC.Endpoint
+  DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-/-- The linear rechart of `ℝ³` onto the Morse model `Fin 3 → ℝ`. -/
 abbrev interiorSeamRechart : EuclideanSpace ℝ (Fin 3) ≃L[ℝ] MorseModel 3 :=
   EuclideanSpace.equiv (Fin 3) ℝ
 
-/-- The boundaryless model of the interior of a carrier, recharted to `MorseModel 3`. -/
 abbrev interiorSeamModel : ModelWithCorners ℝ (MorseModel 3) (EuclideanSpace ℝ (Fin 3)) :=
   𝓘(ℝ, EuclideanSpace ℝ (Fin 3)).transContinuousLinearEquiv interiorSeamRechart
 
@@ -57,7 +37,6 @@ section Interior
 
 variable (W : CompactCarrier.{u}) (O : TopologicalSpace.Opens W.Carrier)
 
-/-- The interior charts on an open subset of the interior of a carrier. -/
 abbrev interiorSeamCharts : ChartedSpace (EuclideanSpace ℝ (Fin 3)) (W.pieceInterior O) :=
   DifferentialGeometry.Manifold.interiorChartedSpace W.model ∞
 
@@ -66,7 +45,6 @@ theorem interiorSeamCharts_isManifold :
     IsManifold 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) ∞ (W.pieceInterior O) :=
   DifferentialGeometry.Manifold.interiorIsManifold W.model ∞
 
-/-- The inclusion, from the recharted interior model to the carrier model, is smooth. -/
 theorem contMDiff_val_interiorSeamModel :
     letI := interiorSeamCharts W O
     ContMDiff interiorSeamModel W.model ∞ (Subtype.val : W.pieceInterior O → W.Carrier) := by
@@ -77,7 +55,6 @@ theorem contMDiff_val_interiorSeamModel :
       (DifferentialGeometry.Manifold.contMDiff_interiorAtlas_id W.model ∞)
   exact interiorSeamRechart.contMDiff_transContinuousLinearEquiv_left.mpr h
 
-/-- The identity, from the open-subset structure to the recharted interior model, is smooth. -/
 theorem contMDiff_id_interiorSeamModel :
     letI := interiorSeamCharts W O
     ContMDiff W.model interiorSeamModel ∞ (id : W.pieceInterior O → W.pieceInterior O) := by
@@ -85,8 +62,6 @@ theorem contMDiff_id_interiorSeamModel :
   exact interiorSeamRechart.contMDiff_transContinuousLinearEquiv_right.mpr
     (DifferentialGeometry.Manifold.contMDiff_id_interiorAtlas W.model ∞)
 
-/-- A map out of the interior is smooth at a point if its restriction is smooth in the recharted
-interior model there. -/
 theorem contMDiffAt_of_interiorSeamModel {F G : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     [TopologicalSpace G] {K : ModelWithCorners ℝ F G} {Y : Type*} [TopologicalSpace Y]
     [ChartedSpace G Y] {g : W.Carrier → Y} (x : W.pieceInterior O) :
@@ -97,8 +72,6 @@ theorem contMDiffAt_of_interiorSeamModel {F G : Type*} [NormedAddCommGroup F] [N
   have hid := (contMDiff_id_interiorSeamModel W O) x
   exact contMDiffAt_subtype_iff.mp (ContMDiffAt.comp (g := g ∘ Subtype.val) (f := id) x h hid)
 
-/-- A smooth map with values in an open subset of the interior is smooth into that subset with
-the recharted interior model. -/
 theorem contMDiff_codRestrict_interiorSeamModel {F G : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     [TopologicalSpace G] {K : ModelWithCorners ℝ F G} {X : Type*} [TopologicalSpace X]
     [ChartedSpace G X] {g : X → W.Carrier} (hg : ContMDiff K W.model ∞ g)
@@ -117,8 +90,6 @@ section MFDeriv
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H M : Type*} [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace H M]
 
-/-- Local form of `mfderiv_interiorAtlas` (`MFDeriv/Interior.lean:45`): only differentiability at
-the point is assumed. -/
 theorem mfderiv_interiorAtlas_of_mdifferentiableAt (I : ModelWithCorners ℝ E H)
     [IsManifold I ∞ M] [BoundarylessManifold I M] {f : M → ℝ} {x : M}
     (hf : MDifferentiableAt I 𝓘(ℝ, ℝ) f x) :
@@ -144,7 +115,6 @@ section Regular
 
 variable (W : CompactCarrier.{u}) (O : TopologicalSpace.Opens W.Carrier)
 
-/-- Regularity transfers from the carrier model to the recharted interior model. -/
 theorem mfderiv_interiorSeamModel_ne_zero {f : W.Carrier → ℝ} (x : W.pieceInterior O)
     (hf : ContMDiffAt W.model 𝓘(ℝ, ℝ) ∞ f x) (hne : mfderiv W.model 𝓘(ℝ, ℝ) f x ≠ 0) :
     letI := interiorSeamCharts W O
@@ -194,11 +164,6 @@ variable {ES HS : Type*} [NormedAddCommGroup ES] [NormedSpace ℝ ES] [Topologic
   {IS : ModelWithCorners ℝ ES HS} {S : Type*} [TopologicalSpace S] [ChartedSpace HS S]
   [CompactSpace S] [Nonempty S]
 
-/-- **Signed collar of an isolated regular embedded surface.** On an open subset `O` of the
-interior of a carrier, a compact smoothly embedded surface which is exactly the level `{f = c}`
-inside `O`, and at which `f` is regular, has a signed two-sided collar with source exactly
-`univ ×ˢ (-1, 1)`, target inside `O`, zero section the embedding, and `f (Φ (z, s)) = c + δ s`.
-Kernel: `RegularLevel/Collar/ManifoldFlow.lean:57` on `O` with the recharted interior model. -/
 theorem exists_signedCollar_of_isolated_level (W : CompactCarrier.{u})
     (O : TopologicalSpace.Opens W.Carrier) (f : W.Carrier → ℝ) (c : ℝ)
     (hf : ContMDiffOn W.model 𝓘(ℝ, ℝ) ∞ f (W.pieceInterior O))
@@ -402,11 +367,6 @@ variable {ES HS : Type*} [NormedAddCommGroup ES] [NormedSpace ℝ ES] [FiniteDim
   [TopologicalSpace HS] {IS : ModelWithCorners ℝ ES HS} [IS.Boundaryless]
   {S : Type*} [TopologicalSpace S] [ChartedSpace HS S] [IsManifold IS ∞ S] [CompactSpace S]
 
-/-- **Isolation of a regular embedded surface in its level.** A compact smoothly embedded surface
-of dimension two lying in a regular level of `f` is open in that level, so some open neighbourhood
-meets the level only in the surface. Route: regular neighbourhood
-(`RegularLevel/Collar/ManifoldField.lean:62`), level atlas (`LevelAtlas.lean:135`), and an injective
-immersion of equal dimension is an open embedding (`Manifold/OpenEmbedding.lean:68`). -/
 theorem exists_isolating_open_of_regular_level (hdim : Module.finrank ℝ ES = 2)
     (W : CompactCarrier.{u}) (U : TopologicalSpace.Opens W.Carrier)
     (f : W.Carrier → ℝ) (c : ℝ) (hf : ContMDiffOn W.model 𝓘(ℝ, ℝ) ∞ f (W.pieceInterior U))
@@ -500,20 +460,14 @@ end Isolation
 
 section Frozen
 
-/-- The closure sphere is nonempty. -/
 instance closureSphere_nonempty_ASMB2 : Nonempty ClosureSphere.{u} :=
   ⟨ULift.up ⟨EuclideanSpace.single 0 1, by simp⟩⟩
 
-/-- The signed collar source as a product set. -/
 theorem univ_prod_Ioo_eq_signedCollarSource :
     (univ ×ˢ Ioo (-1 : ℝ) 1 : Set (Torus × ℝ)) = signedCollarSource := by
   ext p
   simp [signedCollarSource]
 
-/-- **B2-interior, torus seam.** A compact connected component `Σ` of a regular interior level,
-with an actual torus parametrization, gets a signed two-sided collar whose source is exactly
-`signedCollarSource`, inside any prescribed neighbourhood, with `f (seam (t, s)) = c + δ s`.
-Kernel: `RegularLevel/Collar/ManifoldSmooth.lean:17` on the boundaryless open submanifold `U`. -/
 theorem exists_torusSeam_of_regular_level (W : CompactCarrier.{u})
     (U : TopologicalSpace.Opens W.Carrier) (hU : (U : Set W.Carrier) ⊆ W.interior)
     (f : W.Carrier → ℝ) (c : ℝ) (hf : ContMDiffOn W.model 𝓘(ℝ, ℝ) ∞ f U)
@@ -539,7 +493,6 @@ theorem exists_torusSeam_of_regular_level (W : CompactCarrier.{u})
     fun y hy => ⟨(hOsub (htgt hy)).1.1, (hOsub (htgt hy)).2⟩, hzero, fun p hp => ?_⟩
   exact hval p (hsrc'.symm ▸ hp)
 
-/-- **B2-interior, sphere seam.** Same with `ClosureSphere` (`MixedBoundary.lean:26–41`). -/
 theorem exists_sphereSeam_of_regular_level (W : CompactCarrier.{u})
     (U : TopologicalSpace.Opens W.Carrier) (hU : (U : Set W.Carrier) ⊆ W.interior)
     (f : W.Carrier → ℝ) (c : ℝ) (hf : ContMDiffOn W.model 𝓘(ℝ, ℝ) ∞ f U)
@@ -568,4 +521,4 @@ theorem exists_sphereSeam_of_regular_level (W : CompactCarrier.{u})
 
 end Frozen
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

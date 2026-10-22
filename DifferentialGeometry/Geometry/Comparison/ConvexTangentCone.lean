@@ -29,8 +29,6 @@ variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
   [T2Space (TangentBundle I M)]
 
-
-
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
   [IsManifold I ∞ M] [SigmaCompactSpace M] [ConnectedSpace M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
@@ -79,7 +77,6 @@ private theorem dist_intrinsicGeodesic_le (g : SmoothRiemannianMetric I M)
   refine (ENNReal.toReal_mono ENNReal.ofReal_ne_top h).trans ?_
   rw [ENNReal.toReal_ofReal (mul_nonneg (Real.sqrt_nonneg _) (by linarith))]
 
-
 private theorem tendsto_mul_nhdsGT_zero {t : ℝ} (ht : 0 < t) :
     Tendsto (fun s : ℝ => t * s) (𝓝[>] (0 : ℝ)) (𝓝[>] (0 : ℝ)) := by
   refine tendsto_nhdsWithin_of_tendsto_nhds_of_eventually_within _ ?_ ?_
@@ -103,8 +100,6 @@ theorem sdiff_relBoundary {C : Set M} : C \ relBoundary I C = maxSliceLocus I C 
     exact hx ⟨hxC, hxN⟩
   · intro hx
     exact ⟨maxSliceLocus_subset hx, fun h => h.2 hx⟩
-
-
 
 theorem isInnerDirection_of_frequently
     {g : SmoothRiemannianMetric I M} (hEnorm : IsMetricNorm (I := I) g)
@@ -193,8 +188,6 @@ theorem not_isInnerDirection_neg
     (hv.and (eventually_not_mem_maxSliceLocus_of_back hEnorm hC hp hback)).exists
   exact hns hs
 
-
-
 def IsSupportingDirection (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) g) (C : Set M) (p : M) (w : TangentSpace I p) :
     Prop :=
@@ -278,8 +271,6 @@ theorem isInnerDirection_of_eventually_mem
   have hfinal := isInnerDirection_smul (t := n) hn hscaled
   rwa [smul_smul, mul_inv_cancel₀ (ne_of_gt hn), one_smul] at hfinal
 
-
-
 def HasOpenTangentCone (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) g) (C : Set M) : Prop :=
   ∀ p ∈ relBoundary I C, ∀ v w : TangentSpace I p,
@@ -294,8 +285,6 @@ def HasAcuteTangentCone (g : SmoothRiemannianMetric I M)
       ∀ v z : TangentSpace I p, IsInnerDirection (I := I) g hEnorm C p v →
         (∃ a b : ℝ, z = a • v + b • w) → 0 < g.inner p z w →
           ∀ᶠ s in 𝓝[>] (0 : ℝ), intrinsicGeodesic (I := I) g hEnorm p z s ∈ C
-
-
 
 theorem not_isInnerDirection_of_inner_lt_zero
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)

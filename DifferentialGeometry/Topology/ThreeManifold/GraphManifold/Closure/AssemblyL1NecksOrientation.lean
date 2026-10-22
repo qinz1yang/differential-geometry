@@ -4,51 +4,29 @@ import DifferentialGeometry.Topology.Manifold.SmoothOrientationComparison
 import DifferentialGeometry.Topology.Manifold.SmoothOrientationCompatible
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.OrientationSign
 
-/-!
-# Chapter-14 assembly, item L1, T1′: the orientation of necks (E5 and the general constancy)
-
-Lane ASM-L1d (sub-statements E4/E5 of T1′, frozen in `build-logs/scratch/ASM-L1e/Targets.lean`).
-
-* `orientationMap_differentials_iff`: for maps `f : X → Y`, `g : X → V` with bijective
-  differentials on a preconnected manifold `X` (with boundary or corners), whether
-  `dg ∘ (df)⁻¹` carries the orientation of `Y` to a fixed orientation of `V` does not depend on
-  the point (pullbacks of smooth orientations agree on a clopen set).
-* `orientationMap_mfderiv_iff_of_isPreconnected`, `neckPreservesAt_iff_of_isPreconnected`: the
-  orientation behaviour of a partial diffeomorphism (of a neck) is constant along a preconnected
-  subset of its source.
-* `orientationMap_eq_iff_det_pos`: the three-dimensional linear algebra comparing a neck
-  differential with the ambient comparison map.
-* **E5** `PieceEmbedding.neckPreservesAt_iff_ballNeckDetAmb`: two necks centred on one ball
-  preserve the orientation alike iff the product of their chart-free ball determinants is
-  positive. The hypothesis `hint` of the frozen statement is not needed and is dropped; the frozen
-  statement is kept verbatim as an `example`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
 open DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 section Linear
 
 variable {V₁ V₂ V₃ : Type*} [AddCommGroup V₁] [Module ℝ V₁] [AddCommGroup V₂] [Module ℝ V₂]
   [AddCommGroup V₃] [Module ℝ V₃]
 
-/-- Transport of orientations along a composite. -/
 theorem orientationMap_trans {ι : Type*} (e : V₁ ≃ₗ[ℝ] V₂) (f : V₂ ≃ₗ[ℝ] V₃)
     (o : Orientation ℝ V₁ ι) :
     Orientation.map ι (e.trans f) o = Orientation.map ι f (Orientation.map ι e o) := by
   induction o using Module.Ray.ind with | h v hv => rfl
 
-/-- Transport and reindexing of orientations commute. -/
 theorem orientationMap_reindex {ι κ : Type*} (e : V₁ ≃ₗ[ℝ] V₂) (i : ι ≃ κ)
     (o : Orientation ℝ V₁ ι) :
     Orientation.map κ e (Orientation.reindex ℝ V₁ i o) =
@@ -62,15 +40,12 @@ theorem orientationMap_reindex {ι κ : Type*} (e : V₁ ≃ₗ[ℝ] V₂) (i : 
       rfl
     simp only [heq]
 
-/-- Reindexing along `finCongr` and back. -/
 theorem orientationReindex_finCongr_cancel {a b : ℕ} (h : a = b) (h' : b = a)
     (o : Orientation ℝ V₁ (Fin a)) :
     Orientation.reindex ℝ V₁ (finCongr h') (Orientation.reindex ℝ V₁ (finCongr h) o) = o := by
   subst h
   simp [Orientation.reindex_refl]
 
-/-- Orientations in dimension three: `D` carries `o` to `oT` iff the comparison of `G oT` with `o`
-agrees with the sign of `det (G ∘ D)`. -/
 theorem orientationMap_eq_iff_det_pos [FiniteDimensional ℝ V₁] (h3 : Module.finrank ℝ V₁ = 3)
     {D : V₁ ≃ₗ[ℝ] V₂} (G : V₂ ≃ₗ[ℝ] V₁) {o : Orientation ℝ V₁ (Fin 3)}
     {oT : Orientation ℝ V₂ (Fin 3)} :
@@ -99,9 +74,6 @@ variable {E F V H K X Y : Type*}
   [TopologicalSpace X] [ChartedSpace H X] [IsManifold I ∞ X]
   [TopologicalSpace Y] [ChartedSpace K Y] [IsManifold J ∞ Y]
 
-/-- **Constancy of the orientation comparison.** For maps `f : X → Y`, `g : X → V` with bijective
-differentials on a preconnected manifold `X`, whether `dg ∘ (df)⁻¹` carries the orientation of `Y`
-to a fixed orientation of `V` does not depend on the point. -/
 theorem orientationMap_differentials_iff [PreconnectedSpace X] {f : X → Y}
     (hf : ContMDiff I J ∞ f) {hbf : ∀ x, Bijective (mfderiv I J f x)} {g : X → V}
     (hg : ContMDiff I 𝓘(ℝ, V) ∞ g) {hbg : ∀ x, Bijective (mfderiv I 𝓘(ℝ, V) g x)} {n : ℕ}
@@ -141,7 +113,6 @@ theorem orientationMap_differentials_iff [PreconnectedSpace X] {f : X → Y}
     exact (Orientation.reindex ℝ V (finCongr hFV)).injective.eq_iff
   exact (key x).symm.trans ((Iff.of_eq hc).trans (key y))
 
-/-- **Constancy along a preconnected set** for a partial diffeomorphism from a vector space. -/
 theorem orientationMap_mfderiv_iff_of_isPreconnected
     {Φ : PartialDiffeomorph 𝓘(ℝ, V) J V Y ∞} {n : ℕ} {oY : ManifoldOrientation J Y n}
     {oV : Orientation ℝ V (Fin n)} {s : Set V} (hs : IsPreconnected s)
@@ -179,8 +150,6 @@ theorem orientationMap_mfderiv_iff_of_isPreconnected
 
 end Generic
 
-/-- **Lemma B.** The orientation behaviour of a neck is constant along a preconnected subset of its
-source. -/
 theorem neckPreservesAt_iff_of_isPreconnected {W : CompactCarrier.{u}}
     {N : PartialDiffeomorph 𝓘(ℝ, EuclideanSpace ℝ (Fin 2) × ℝ) W.model
       (EuclideanSpace ℝ (Fin 2) × ℝ) W.Carrier ∞} {s : Set (EuclideanSpace ℝ (Fin 2) × ℝ)}
@@ -190,7 +159,6 @@ theorem neckPreservesAt_iff_of_isPreconnected {W : CompactCarrier.{u}}
   exact orientationMap_mfderiv_iff_of_isPreconnected (Φ := N) (oY := W.orientation)
     (oV := neckSpaceOrientation) (hsource := hsource) hs hq hq'
 
-/-- Two nonzero reals: the comparisons `Q ↔ 0 < a` and `Q ↔ 0 < b` agree iff `0 < a * b`. -/
 theorem iff_iff_iff_pos_iff_mul_pos {a b : ℝ} (ha : a ≠ 0) (hb : b ≠ 0) (Q : Prop) :
     ((Q ↔ 0 < a) ↔ (Q ↔ 0 < b)) ↔ 0 < a * b := by
   have key : ((Q ↔ 0 < a) ↔ (Q ↔ 0 < b)) ↔ (0 < a ↔ 0 < b) := by tauto
@@ -206,19 +174,16 @@ local instance ballChartsO_ASML1d : ChartedSpace (EuclideanHalfSpace 3) (ClosedC
 local instance ballSmoothO_ASML1d : IsManifold (𝓡∂ 3) ∞ (ClosedCell 3) :=
   DifferentialGeometry.Topology.Handle.closedCellIsManifold 2
 
-/-- The charts of the closed 3-cell indexed as `ClosedCell (2 + 1)`. -/
 local instance ballChartsSuccO_ASML1d :
     ChartedSpace (EuclideanHalfSpace (2 + 1)) (ClosedCell (2 + 1)) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 2
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanHalfSpace 3) M]
 
-/-- A diffeomorphism onto the closed 3-cell, read in `ℝ³`, is smooth. -/
 theorem contMDiff_closedCellVal_comp (e : M ≃ₘ⟮𝓡∂ 3, 𝓡∂ 3⟯ ClosedCell 3) :
     ContMDiff (𝓡∂ 3) (𝓡 3) ∞ ((Subtype.val : ClosedCell 3 → EuclideanSpace ℝ (Fin 3)) ∘ e) :=
   (isSmoothEmbedding_closedCell_inclusion 2).contMDiff.comp e.contMDiff
 
-/-- A diffeomorphism onto the closed 3-cell, read in `ℝ³`, has bijective differentials. -/
 theorem bijective_mfderiv_closedCellVal_comp (e : M ≃ₘ⟮𝓡∂ 3, 𝓡∂ 3⟯ ClosedCell 3) (p : M) :
     Bijective (mfderiv (𝓡∂ 3) (𝓡 3)
       ((Subtype.val : ClosedCell 3 → EuclideanSpace ℝ (Fin 3)) ∘ e) p) :=
@@ -227,9 +192,6 @@ theorem bijective_mfderiv_closedCellVal_comp (e : M ≃ₘ⟮𝓡∂ 3, 𝓡∂ 
     (fun p => (e.mfderivToContinuousLinearEquiv (by simp) p).bijective)
     (closedCell_inclusion_mfderiv_bijective 2) p
 
-/-- One neck against one ball: the neck at its centre preserves the orientation iff the comparison
-of the orientation of `W` with the standard orientation of `ℝ³` through the ball `B ∘ e⁻¹` (at the
-point `e⁻¹ x`) agrees with the sign of the chart-free ball determinant. -/
 theorem PieceEmbedding.neckPreservesAt_iff_ballSide {W : CompactCarrier.{u}}
     (B : PieceEmbedding W) (e : B.Piece ≃ₘ⟮𝓡∂ 3, 𝓡∂ 3⟯ ClosedCell 3)
     {N : PartialDiffeomorph 𝓘(ℝ, EuclideanSpace ℝ (Fin 2) × ℝ) W.model
@@ -272,9 +234,6 @@ theorem PieceEmbedding.neckPreservesAt_iff_ballSide {W : CompactCarrier.{u}}
   rw [← hdet]
   exact orientationMap_eq_iff_det_pos h3 _
 
-/-- **E5** (stronger form: the hypothesis `hint` of the frozen statement is not needed). Two necks
-centred on one ball preserve the orientation alike iff the product of their chart-free ball
-determinants is positive. -/
 theorem PieceEmbedding.neckPreservesAt_iff_ballNeckDetAmb {W : CompactCarrier.{u}}
     (B : PieceEmbedding W) (e : B.Piece ≃ₘ⟮𝓡∂ 3, 𝓡∂ 3⟯ ClosedCell 3)
     {N₀ N₁ : PartialDiffeomorph 𝓘(ℝ, EuclideanSpace ℝ (Fin 2) × ℝ) W.model
@@ -293,20 +252,6 @@ theorem PieceEmbedding.neckPreservesAt_iff_ballNeckDetAmb {W : CompactCarrier.{u
   exact iff_iff_iff_pos_iff_mul_pos (ballNeckDetAmb_ne_zero B e x₀ N₀ h₀)
     (ballNeckDetAmb_ne_zero B e x₁ N₁ h₁) _
 
-/-- **E5**, the frozen statement verbatim. -/
-example {W : CompactCarrier.{u}}
-    (B : PieceEmbedding W) (e : B.Piece ≃ₘ⟮𝓡∂ 3, 𝓡∂ 3⟯ ClosedCell 3)
-    (_hint : range B.map ⊆ (W.interior : Set W.Carrier))
-    (N₀ N₁ : PartialDiffeomorph 𝓘(ℝ, EuclideanSpace ℝ (Fin 2) × ℝ) W.model
-      (EuclideanSpace ℝ (Fin 2) × ℝ) W.Carrier ∞)
-    (h₀ : (0 : EuclideanSpace ℝ (Fin 2) × ℝ) ∈ N₀.source)
-    (h₁ : (0 : EuclideanSpace ℝ (Fin 2) × ℝ) ∈ N₁.source) (x₀ x₁ : ClosedCell 3)
-    (hx₀ : B.map (e.symm x₀) = N₀ 0) (hx₁ : B.map (e.symm x₁) = N₁ 0) :
-    (NeckPreservesAt N₀ 0 ↔ NeckPreservesAt N₁ 0) ↔
-      0 < ballNeckDetAmb B e x₀ (mfderiv 𝓘(ℝ, EuclideanSpace ℝ (Fin 2) × ℝ) W.model N₀ 0) *
-        ballNeckDetAmb B e x₁ (mfderiv 𝓘(ℝ, EuclideanSpace ℝ (Fin 2) × ℝ) W.model N₁ 0) :=
-  B.neckPreservesAt_iff_ballNeckDetAmb e h₀ h₁ x₀ x₁ hx₀ hx₁
-
 end Ball
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

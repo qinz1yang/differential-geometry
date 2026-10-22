@@ -12,55 +12,13 @@ import DifferentialGeometry.Topology.Manifold.ChartSupportedExtension
 import DifferentialGeometry.Topology.Manifold.CompactPlanarIsotopy
 import Mathlib.Analysis.Complex.ReImTopology
 
-/-!
-# Straightening an arc in the square
-
-Chapter 6, packet K08, lane MC3 of the `TorusMappingClassLinear` programme
-(`docs/geometrization/handoffs/20261004-survey-torus-mapping-class.md`, corrected by review 12).
-
-`exists_isotopy_square_arc`: a smooth regular arc `γ` of the unit square from `1/2` to `1/2 + i`,
-injective on `[0, 1]`, inside the open square for `0 < t < 1`, and equal to the parametrised segment
-`t ↦ 1/2 + t i` for `t ≤ δ` and `t ≥ 1 - δ`, is `H 1 ∘ (segment)` for an isotopy `H` of `ℂ` with
-`H 0 = id`, jointly smooth with its inverse, fixing everything outside one compact subset of the
-open square: `H 1 (1/2 + t i) = γ t` on the common parametrisation. Straightening uses `(H 1)⁻¹`.
-
-Route.
-* `squareChart`: the open square onto `ℂ`, `z ↦ tan (π (Re z - 1/2)) + tan (π (Im z - 1/2)) i`,
-  smooth both ways. In this chart, and after the linear identification `planeOfComplex` of `ℂ`
-  with `Plane` sending `s i` to `(s, 0)`, the arc becomes a regular injective line `Γ` equal to
-  the axis `s ↦ (s, 0)` for `|s| ≥ s₀` (regularity is kept by the chain rule).
-* S-MC3, `exists_axis_germ`: the tube map `tubeMap Γ (x₀, x₁) = Γ x₀ + x₁ • perp (Γ' x₀)` has
-  determinant `‖Γ'‖² > 0` along the axis (regularity of `Γ` is used here), hence is a local
-  diffeomorphism there; it is injective on the compact axis segment, hence on a neighbourhood
-  (`exists_isOpen_injOn_of_isCompact`); it is the identity for `|x₀| > s₀`. Glued with the
-  identity near the circle of radius `R`, it is one partial diffeomorphism `c` with
-  `c (s, 0) = Γ s`: the common tubular germ along the shared arc, the identity germ near the outer
-  boundary.
-* The two half discs `halfDisc R (±1)`, bounded by a semicircle and the axis segment, have
-  right-angle corners at `(±R, 0)`; `bandChart R` straightens them into the band model, and the
-  band corner Schoenflies theorem (`PlanarJordan.CutBoundaryExtension`) gives `F±` equal to `c`
-  near each half disc boundary and mapping it onto the closed inside of
-  `semicircle ∪ Γ [-R, R]`. The hypothesis that `c` respects the closed insides is
-  `exists_closure_inside_iff_of_outside`: both sides of a collar `e⁻¹ (annulus)` of the first
-  curve (topological Schoenflies) are connected, a point just outside the circle is fixed by `c`
-  and outside both curves, and the second curve lies in the frontier of its inside.
-* `exists_diffeomorph_axis_line`: `Q = F₊` on the upper half disc, `F₋` on the lower one, the
-  identity outside the disc; the general crosscut theorem for `Γ [-R, R]` in the disc shows that
-  the two target regions tile the disc and meet along `Γ [-R, R]`, and `Q` is locally one of
-  `F±`, `c`, `id` (its inverse locally `F±⁻¹`, `c⁻¹`, `id`), so it is a diffeomorphism of `Plane`
-  fixing everything outside the disc, with `Q (s, 0) = Γ s`.
-* Back in the square: the compactly supported planar isotopy of the conjugate of `Q`
-  (`exists_compactly_supported_planar_isotopy`) is transported through `squareChart`
-  (`exists_diffeomorph_extension_of_chart_family`) and reversed in time.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 open Set Metric
 open scoped Manifold ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 def openSquare : Set ℂ := Complex.reProdIm (Ioo 0 1) (Ioo 0 1)
 
@@ -273,7 +231,6 @@ theorem exists_closure_inside_iff_of_outside {J₀ J₁ : Set Plane} (hJ₀ : Is
       · exact absurd h' (disjoint_left.mp Schoenflies.disjoint_inside_outside.symm (hVout h))
       · exact absurd h' (hVout h).1
 
-
 private theorem planeNormSq (x : Plane) : ‖x‖ ^ 2 = x 0 ^ 2 + x 1 ^ 2 := by
   rw [EuclideanSpace.real_norm_sq_eq, Fin.sum_univ_two]
 
@@ -437,7 +394,6 @@ private theorem isArcBetween_semicircle {R b : ℝ} (hR : 0 < R) (hb : b ^ 2 = 1
   · simp [semicircleParam]
   · simp [semicircleParam]
 
-
 private theorem isArcBetween_axisSegment {R : ℝ} (hR : 0 < R) :
     Schoenflies.IsArcBetween (axisSegment R) (Schoenflies.Plane.mk (-R) 0)
       (Schoenflies.Plane.mk R 0) := by
@@ -592,7 +548,6 @@ private theorem isCutPair_semicircles {R : ℝ} (hR : 0 < R) :
       · refine ⟨⟨?_, by simp⟩, ⟨?_, by simp⟩⟩ <;>
         · rw [← sq_eq_sq₀ (norm_nonneg _) hR.le, planeNormSq]; simp
 
-
 private def diffeoOfContDiff {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup F] [NormedSpace ℝ F] (f : E → F) (g : F → E) (hf : ContDiff ℝ ∞ f)
     (hg : ContDiff ℝ ∞ g) (hgf : ∀ x, g (f x) = x) (hfg : ∀ y, f (g y) = y) : E ≃ₘ[ℝ] F where
@@ -707,7 +662,6 @@ private theorem bandChart_profile {R b : ℝ} (hR : 2 ≤ R) :
       have : (a * z.1) ^ 2 ≤ 1 := by nlinarith
       nlinarith
   rw [key]
-
 
 private theorem norm_eq_abs_of_coord_one_eq_zero {x : Plane} (hx : x 1 = 0) : ‖x‖ = |x 0| := by
   have hn := planeNormSq x
@@ -1987,4 +1941,4 @@ theorem exists_isotopy_square_arc {γ : ℝ → ℂ} (hγ : ContDiff ℝ ∞ γ)
       · exact (hend 0 (Or.inl hδ.le)).symm
       · exact (hend 1 (Or.inr (by linarith))).symm
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

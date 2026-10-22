@@ -3,18 +3,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SliceBCBDSup
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SLTLocalStayCXWireP6SP
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6StayCapCeilFinalP6HK
 
-/-!
-# hslabs 前缀形（final 中心）的 final 换帧（O-CH11-G9SHIFT G7，后缀 `_G9S`）
-
-SLICE-BCBD3 G8″ `hslabs_of_sepRho_prefixDt_P6SB3` 及其链（SB2 `exists_historyTrace_of_prefix`、
-SB3 `hbound_of_prefixDt / scalar_gt_of_prefixDt`、SLTPROD G3b `stay_cstar_prefix_of_firstExit_P6SP`、
-SB2 `stay_cstar_prefix_sepRho`）在 σ 落 final slab 时的换帧：`(j n).castSucc` ↦ `Fin.last (K n).eventCount`，
-中心 slab `(event (j n)).incoming` ↦ `G n`（`hG : G n = finalSlab.restrictIncoming …`），
-stay 核换 HARNACK `stay_cstar_final_P6HK`、条件保护换 CXJF `hprotC_gen_of_ceiling_CXJF`。
-结论 = kernel G4 `hanchor0_lateW_local_starG_theta_ev_A2B` 的 `hslabsLocStar` 槽在
-`H n := (K n).prefixAt (Fin.last _)` 处逐字。生成器 `gen/genF3.py`。无新分析、无新 binder。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -22,16 +10,15 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Integral.Measure DifferentialGeometry.Geometry.Collapse
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- prefix trace ⇒ history trace，final 中心（`_G9S`，SB2 同名引理的换帧）。 -/
 theorem RetainedCoreHistory.exists_historyTrace_of_prefixF_G9S (K : RetainedCoreHistory.{u})
     (σ : Icc (0 : ℝ) K.toHistory.horizon) (hact : K.toHistory.activeStage σ = (Fin.last
         K.eventCount))
@@ -77,9 +64,6 @@ theorem RetainedCoreHistory.exists_historyTrace_of_prefixF_G9S (K : RetainedCore
   exact (heq_of_eq e1).trans (ofPrefix_point_heq_P6SP K (Fin.last K.eventCount) Btr i.castSucc hf
     (Fin.le_last _) _ (by rw [hvact]; rfl) (hfn.trans (K.toHistory.activeStage_mono le_rfl)) hnl)
 
-/-- **前缀 Dt ⇒ TimeLocal 严格端点型逐点导数界，final 中心（`_G9S`，PROVED）**：`σ` 在 final slab
-（`activeStage σ = Fin.last`），`EventSlabsDerivative C q last` + `G.DerivativeBoundBefore C q σ`
-（`G` = final slab `restrictIncoming`）⇒ 沿 `[a, σ]` 的 trace 上 `v < σ`、`q < R` 处 `|∂R| ≤ C·R²`。 -/
 theorem RetainedCoreHistory.hbound_of_prefixDtF_G9S (K : RetainedCoreHistory.{u}) {C : ℝ≥0} {q : ℝ}
     (hfin : K.time (Fin.last K.eventCount) < K.horizon)
     (G : (K.stage (Fin.last K.eventCount)).IncomingSlab (K.time (Fin.last K.eventCount)) K.horizon)
@@ -143,7 +127,6 @@ theorem RetainedCoreHistory.hbound_of_prefixDtF_G9S (K : RetainedCoreHistory.{u}
       exact hpre1 e (Fin.castSucc_lt_last e) _ v ⟨htm, hv2⟩ hqm
     exact hgen _ he _ _ htv hq
 
-/-- **情形 (B) 排除，前缀形供给，final（`_G9S`）**：SB3 `scalar_gt_of_prefixDt` 换帧。 -/
 theorem RetainedCoreHistory.scalar_gt_of_prefixDtF_G9S (K : RetainedCoreHistory.{u}) {C : ℝ≥0} {Q :
     ℝ}
     (hQ : 0 < Q) (hfin : K.time (Fin.last K.eventCount) < K.horizon)
@@ -179,7 +162,6 @@ theorem RetainedCoreHistory.scalar_gt_of_prefixDtF_G9S (K : RetainedCoreHistory.
   rw [hsc2] at hlow
   exact hlow
 
-/-- **G3b 逐点 c⋆ stay，final 中心（`_G9S`）**：SLTPROD G3b 换帧，核换 `stay_cstar_final_P6HK`。 -/
 theorem ObservedHistory.stay_cstar_prefix_of_firstExitF_G9S {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
     {Cg Qb T Kc ℓ D : ℝ} (hC2 : 0 ≤ C2') (hCg : 1 ≤ Cg) (K : RetainedCoreHistory.{u})
     (hfin : K.time (Fin.last K.eventCount) < K.horizon)
@@ -188,7 +170,7 @@ theorem ObservedHistory.stay_cstar_prefix_of_firstExitF_G9S {eps C1' C2' : ℝ} 
     {t : ℝ} (htl : K.time (Fin.last K.eventCount) < t) (htK : t < K.horizon)
     {Tn aSeed σ : Icc (0 : ℝ) K.toHistory.horizon} (hσt : (σ : ℝ) = t) (haT : aSeed ≤ Tn)
     {pT : (K.toHistory.stageAt Tn).Carrier}
-    {r : ℝ} (hsmall : GC.LongTime.hasSmallParabolicCurvature K.toHistory Tn pT r)
+    {r : ℝ} (hsmall : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature K.toHistory Tn pT r)
     (hclock : (aSeed : ℝ) = (Tn : ℝ) - r ^ 2)
     (seedTrace : BackwardPointTrace K.toHistory (K.toHistory.activeStage aSeed)
       (K.toHistory.activeStage Tn) (K.toHistory.activeStage_mono haT) pT)
@@ -326,7 +308,6 @@ theorem ObservedHistory.stay_cstar_prefix_of_firstExitF_G9S {eps C1' C2' : ℝ} 
   rw [hxA]
   exact hd
 
-/-- **SB2 `stay_cstar_prefix_sepRho` 的 final 换帧（`_G9S`）**：保护换 `hprotC_gen_of_ceiling_CXJF`。 -/
 theorem ObservedHistory.stay_cstar_prefix_sepRhoF_G9S {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
     {Cg Qb T Kc ℓ D : ℝ} (hC2 : 0 ≤ C2') (hCg : 1 ≤ Cg) (K : RetainedCoreHistory.{u})
     (hfin : K.time (Fin.last K.eventCount) < K.horizon)
@@ -335,7 +316,7 @@ theorem ObservedHistory.stay_cstar_prefix_sepRhoF_G9S {eps C1' C2' : ℝ} {Ctime
     {t : ℝ} (htl : K.time (Fin.last K.eventCount) < t) (htK : t < K.horizon)
     {Tn aSeed σ : Icc (0 : ℝ) K.toHistory.horizon} (hσt : (σ : ℝ) = t) (haT : aSeed ≤ Tn)
     {pT : (K.toHistory.stageAt Tn).Carrier}
-    {r : ℝ} (hsmall : GC.LongTime.hasSmallParabolicCurvature K.toHistory Tn pT r)
+    {r : ℝ} (hsmall : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature K.toHistory Tn pT r)
     (hclock : (aSeed : ℝ) = (Tn : ℝ) - r ^ 2)
     (seedTrace : BackwardPointTrace K.toHistory (K.toHistory.activeStage aSeed)
       (K.toHistory.activeStage Tn) (K.toHistory.activeStage_mono haT) pT)
@@ -462,8 +443,6 @@ theorem ObservedHistory.stay_cstar_prefix_sepRhoF_G9S {eps C1' C2' : ℝ} {Ctime
       A rec' hDm (fun e he w hw => hncK e (hT₀v.trans he) w hw)
       (fun e he b hve => hscaleK e (hT₀v.trans he) b hve (hact ▸ Fin.le_last _))) hdσ hnum
 
-/-- **G8″ `hslabs_of_sepRho_prefixDt` 的 final 换帧（`_G9S`）**：结论 = kernel G4 `hslabsLocStar` 在
-`H n := (K n).prefixAt (Fin.last _)` 处逐字。 -/
 theorem ObservedHistory.hslabs_of_sepRho_prefixDtF_G9S {eps C1' C2' : ℝ}
     {Ctime' : ℝ≥0} {Cg : ℝ}
     (hC2 : 0 ≤ C2') (hCg : 1 ≤ Cg) {K : ℕ → RetainedCoreHistory.{u}}
@@ -500,7 +479,7 @@ theorem ObservedHistory.hslabs_of_sepRho_prefixDtF_G9S {eps C1' C2' : ℝ}
           z →
         (K n).toHistory.HasSpatialCanonicalTimeControl eps C1' C2' Ctime' v z)
     {r : ℝ} (hr : 0 < r)
-    (hsmall : ∀ n, GC.LongTime.hasSmallParabolicCurvature (K n).toHistory (Tn n) (pT n) r)
+    (hsmall : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (K n).toHistory (Tn n) (pT n) r)
     (hclock : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - r ^ 2)
     (a₀ : ℕ → ℝ) (ha₀ : ∀ n, 0 ≤ a₀ n)
     (hpin : ∀ n (s : Icc (0 : ℝ) (K n).toHistory.horizon)
@@ -632,7 +611,7 @@ theorem ObservedHistory.hslabs_of_sepRho_prefixDtF_G9S {eps C1' C2' : ℝ}
   by_cases hA : max ((n : ℝ) + 1) (ρs n (t n) ^ 2)⁻¹ <
       (((K n).prefixAt (Fin.last (K n).eventCount)).toHistory.event i).incoming.flow.scalar v
         (Btr.point i.castSucc hf (Fin.le_last _))
-  · -- (A) 天花板以上：先验供给逐点
+  ·
     have hilt : (Fin.castLE (Nat.le_of_lt_succ (Fin.last (K n).eventCount).isLt) i).castSucc <
         (Fin.last (K n).eventCount) := Fin.castSucc_lt_last _
     exact hpre1 n (Fin.castLE (Nat.le_of_lt_succ (Fin.last (K n).eventCount).isLt) i) hilt _ v
@@ -640,7 +619,7 @@ theorem ObservedHistory.hslabs_of_sepRho_prefixDtF_G9S {eps C1' C2' : ℝ}
   · push Not at hA
     by_cases hB : 2 * max ((n : ℝ) + 1) (ρs n (t n) ^ 2)⁻¹ <
         (G n).flow.scalar (t n) z
-    · -- (B) 不可能：trace 下界
+    ·
       exfalso
       have hRz : (t n - v) * (G n).flow.scalar (t n) z ≤
           1 / (2 * max (Ctime' : ℝ) 1) :=
@@ -662,7 +641,7 @@ theorem ObservedHistory.hslabs_of_sepRho_prefixDtF_G9S {eps C1' C2' : ℝ}
       have hgt := (K n).scalar_gt_of_prefixDtF_G9S hQ0 (hfin n) (G n) (hG n) (hpre1 n) (σ n) hpre2σ
         hact i first hf z Btr v' hv.1 hv.2 hvs (by rw [hσ n]; exact hB) htime
       exact absurd hgt (not_lt.mpr hA)
-    · -- (C) 天花板以下：CXJD stay（保护由 guarded producer + (SEP-ρ⁺) 付）+ hgood
+    ·
       push Not at hB
       obtain ⟨Qb, hQbdef⟩ : ∃ Qb : ℝ, Qb = max (max
           ((G n).flow.scalar (t n) z / R n) Cg) 1 := ⟨_, rfl⟩
@@ -739,4 +718,4 @@ theorem ObservedHistory.hslabs_of_sepRho_prefixDtF_G9S {eps C1' C2' : ℝ}
         (has n) (seedTrace n) (y n) (R n) (L n) (hgood n) i
         (Btr.point i.castSucc hf (Fin.le_last _)) v' hav hvs hv.1 hv.2 hLv hstay hq
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

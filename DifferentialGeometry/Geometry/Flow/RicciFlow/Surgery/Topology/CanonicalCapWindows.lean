@@ -8,7 +8,7 @@ open Set Function Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -54,7 +54,6 @@ theorem hasCanonicalWindow_of_family_heq
 
 end MetricCutCapEvent.PresentedStaticCap
 
-
 theorem RetainedCoreHistory.exists_canonical_cutoff_records_at_appendEvent
     {Q : OrientedThreeStage.{u}} (H : RetainedCoreHistory.{u}) {s : ℝ}
     (hs : H.time (Fin.last H.eventCount) < s)
@@ -96,7 +95,6 @@ theorem RetainedCoreHistory.exists_canonical_cutoff_records_at_appendEvent
       (H.appendEvent_time_castSucc hs E hinit i.succ)
       hE
       rfl rfl rfl rfl (old i).static (R i.castSucc).static (hOld i) (hold i)
-
 
 namespace RetainedCoreHistory
 
@@ -185,4 +183,4 @@ theorem hasCanonicalCutoffRecords_appendEvent
 
 end RetainedCoreHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

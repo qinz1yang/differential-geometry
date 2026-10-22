@@ -2,6 +2,7 @@ import DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.Semigroup.Basi
 import Mathlib.Analysis.SpecialFunctions.Exp
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
+
 open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section

@@ -6,7 +6,7 @@ noncomputable section
 open Bundle Manifold Set MeasureTheory
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+namespace DifferentialGeometry.RicciFlow.Extinction.Families
 
 open Surgery.Topology Width
 
@@ -75,4 +75,4 @@ theorem exists_uniform_flatPolygon_area_error {K : Type*} [TopologicalSpace K] [
     C * (2 * (L : ℝ) / n) * (2 * L) = 4 * C * (L : ℝ) ^ 2 / n := by ring
     _ < eta := (div_lt_iff₀ hnR).mpr (by nlinarith)
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+end DifferentialGeometry.RicciFlow.Extinction.Families

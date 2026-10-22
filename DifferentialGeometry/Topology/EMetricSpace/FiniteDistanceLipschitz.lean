@@ -65,5 +65,4 @@ theorem lipschitzWith_toReal_edist_excess_comp
 
 end EMetric
 
-
 end

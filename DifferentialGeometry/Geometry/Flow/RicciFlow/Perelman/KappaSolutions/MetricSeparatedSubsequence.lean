@@ -7,7 +7,7 @@ set_option autoImplicit false
 open Filter Set
 open scoped _root_.Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 theorem exists_metric_separated_subsequence
     {X : Type*} [MetricSpace X] {x : ℕ → X} (p : X)
@@ -65,4 +65,4 @@ theorem exists_disjoint_closedBall_subsequence
   have htriangle := dist_triangle (x (phi i)) q (x (phi j))
   linarith
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

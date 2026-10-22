@@ -1,16 +1,11 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopCoreBase
 
-/-!
-The actual core boundary has a globally smooth regular defining function on the true circle base.
-Its sign is strictly negative on both entire prescribed corner charts.
--/
-
 set_option autoImplicit false
 noncomputable section
-open Set Function Metric Manifold DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint
-open GC.GraphManifold
+open Set Function Metric Manifold DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 private def corePlaneDefining (z : EuclideanSpace ℝ (Fin 2)) : ℝ := 1 / 8 - ‖z‖ ^ 2
 
@@ -87,4 +82,4 @@ theorem loopCoreDefining_corner (b : Bool) {v : ℝ × ℝ} (hv : v ∈ rimBox 2
   rw [he, modelPlaneComplex.symm.norm_map, norm_sphereSecond_sq_eq]
   linarith
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

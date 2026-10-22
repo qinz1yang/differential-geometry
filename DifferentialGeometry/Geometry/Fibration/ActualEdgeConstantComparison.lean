@@ -3,38 +3,13 @@ import DifferentialGeometry.Geometry.Collapse.RiemannianOutwardPoint
 import DifferentialGeometry.Geometry.Fibration.RiemannianDerivativeTools
 import DifferentialGeometry.Geometry.Fibration.ActualRawAlignmentApplications
 
-/-!
-# TCP03 (edge blocks): constant-radius block comparisons of the edge charts with the reference
-
-Blueprint `master207B.tex`, TCP03 (`lem:fibration-first-constant-comparison`, B:5370), for the
-listed EDGE charts on `LocalChartPackets`, after the circle blocks (`ActualConstantComparison.lean`)
-and TCP02's raw alignment (`tcp02_pair_KA3`).
-
-* `exists_scaled_minimizing_seg_KA4`: a physical minimizing segment with its intermediate points,
-  for every normalized scale.
-* `circle_test_of_scaled_KA4`, `edge_test_of_scaled_KA4`: the original long tests (packet (i),
-  `EdgeChart.test`) along a physical direction; `edge_value_KA4`: `EdgeChart.value` (`< μΔ`).
-* `edge_lift_KA4`: the edge chart's OWN raw-axis lift; `edge_raw_coarse_KA4`: coarse Lipschitz of
-  the edge raw coordinate (distortion of its splitting).
-* `long_test_scalar_KA4`, `rank_one_reference_side_KA4`, `edge_own_side_KA4`,
-  `edge_reference_side_KA4`: the two saturations (the edge test at the lift `y`; the circle test at
-  `z`, reference distance `400` on the long segment, with FC22's short gain).
-* `edge_component_saturation_KA4`, `edge_derivative_comparison_KA4` (FC15, `k = 1`),
-  `edge_value_comparison_KA4`.
-* `tcp03_edge_row`: TCP03 (TR) + (TC) for every listed edge chart; the circle choices (`σ`, `γ₀`)
-  precede `Δ`, the edge splitting bound `η₁(Δ)` follows it; the edge quality `σ_c ≤ θ²/1000` and
-  the edge value tolerance `μΔ ≤ θ/100` are the row's later parameter bounds.
-
-Deviation: `Δ ≥ 3` (only `200Δρ(j) ≥ 400ρ(i)` is used) instead of the blueprint's `Δ ≥ 10⁶`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -51,10 +26,6 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X]
 
-/-- A physical minimizing segment serves every normalized scale at every intermediate time: for
-`x ≠ y` there is a `g`-unit `w₀` such that for every `t ∈ [0, d(x, y)]` some `z` has `d(x, z) = t`,
-`d(z, y) = d(x, y) − t`, and for every `R > 0` the intrinsic geodesic of `R⁻² g` with initial
-velocity `R w₀` reaches `z` at time `R⁻¹ d(x, z)`. -/
 theorem exists_scaled_minimizing_seg_KA4 (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
     (hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)) {x y : X}
     (hxy : x ≠ y) :
@@ -125,26 +96,21 @@ variable {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
 
-/-- The model metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricN_TCP03E_KA4
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPackets`, as a named local instance. -/
 local instance instChartedN_TCP03E_KA4
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricC_TCP03E_KA4
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- The original long test of the circle chart `j` (packet (i)) along a physical direction `w₀`
-whose normalized geodesics reach `z`. -/
 theorem circle_test_of_scaled_KA4
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     {j : X} (hj : j ∈ P.circle.centres) {x z : X} (hx : x ∈ ball j (200 * ρ j))
@@ -191,9 +157,6 @@ theorem circle_test_of_scaled_KA4
   rw [hlin, hinv] at hT
   exact hT
 
-/-- The original long test of the edge chart `j` (LFR19.1, field `EdgeChart.test`) along a
-physical direction `w₀` whose normalized geodesics reach `x'`:
-`|ρ(j) dη_j(w₀) − (ρ(j)/d(x, x'))(u_j(x') − u_j(x))| < σ_c`. -/
 theorem edge_test_of_scaled_KA4
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc) {j : X}
     (hj : j ∈ L.edge.centres) {x x' : X} (hx : x ∈ ball j (100 * Δ * ρ j))
@@ -268,8 +231,6 @@ theorem edge_test_of_scaled_KA4
   rw [he] at hT
   exact hT
 
-/-- The edge value error (LFR19, field `EdgeChart.value`): `|η_j − u_j| < μΔ` on
-`B(j, 100Δρ(j))`. -/
 theorem edge_value_KA4
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc) {j : X}
     (hj : j ∈ L.edge.centres) {x : X} (hx : x ∈ ball j (100 * Δ * ρ j)) :
@@ -298,9 +259,6 @@ theorem edge_value_KA4
     exact hxR
   exact C.value x hxB
 
-/-- The edge chart's own raw-axis lift: for `d(x, j) < R_x ρ(j)` and `t ≥ 0` with
-`R_x + t + 2b ≤ b⁻¹`, some `y` has `|ρ(j)⁻¹ d(x, y) − t| ≤ 3b`, `|u_j(y) − u_j(x) − t| < 2b` and
-`ρ(j)⁻¹ d(y, j) < R_x + t + 4b`. -/
 theorem edge_lift_KA4 (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     {j : X} (hj : j ∈ L.edge.centres) {x : X} {Rx t : ℝ} (hx : dist x j < Rx * ρ j)
     (ht : 0 ≤ t) (hroom : Rx + t + 2 * b ≤ b⁻¹) :
@@ -328,8 +286,6 @@ theorem edge_lift_KA4 (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σ
   rw [he, PiLp.norm_single, Real.norm_eq_abs] at h2
   exact h2
 
-/-- Coarse Lipschitz of the edge raw coordinate (distortion of its splitting):
-`|u_j(y) − u_j(z)| ≤ ρ(j)⁻¹ d(y, z) + b` on `B(j, b⁻¹ρ(j))`. -/
 theorem edge_raw_coarse_KA4
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc) {j : X}
     (hj : j ∈ L.edge.centres) {y z : X} (hy : (ρ j)⁻¹ * dist y j < b⁻¹)
@@ -352,8 +308,6 @@ theorem edge_raw_coarse_KA4
   rw [hf y, hf z, Real.dist_eq] at hfst
   linarith [(abs_le.mp hd).2]
 
-/-- Scalar step of the long test: `|T − qU| < σ`, `q ≥ 1/(ℓ + 3b)`, `U ≥ ℓ − 2b` with `ℓ ≥ 5`,
-`0 ≤ b ≤ 1/1000` give `T ≥ 1 − (σ + b)`. -/
 theorem long_test_scalar_KA4 {T q U σ' ℓ b : ℝ} (hℓ : 5 ≤ ℓ) (hb0 : 0 ≤ b) (hb : b ≤ 1 / 1000)
     (hq : 1 / (ℓ + 3 * b) ≤ q) (hU : ℓ - 2 * b ≤ U) (hT : |T - q * U| < σ') :
     1 - (σ' + b) ≤ T := by
@@ -371,9 +325,6 @@ theorem long_test_scalar_KA4 {T q U σ' ℓ b : ℝ} (hℓ : 5 ≤ ℓ) (hb0 : 0
   have h2 : q * (ℓ - 2 * b) ≤ q * U := mul_le_mul_of_nonneg_left hU hq0
   linarith [(abs_lt.mp hT).1]
 
-/-- Vector step for the reference side of a rank-one block: the circle test
-`‖v − (1/400)(W_z − W_x)‖ < γ`, (TR) at `x, z` (translation `c`) and the short gain
-`G ≤ s(U_z − U_x)` give `(A v)₀ ≥ (G − 2E₀)/400 − γ`. -/
 theorem rank_one_reference_side_KA4 (A : ℝ² →L[ℝ] ℝ¹)
     (hA : A.comp (ContinuousLinearMap.adjoint A) = ContinuousLinearMap.id ℝ _)
     {v Wz Wx : ℝ²} {c : ℝ¹} {Uz Ux s E₀ γ G : ℝ}
@@ -403,9 +354,6 @@ theorem rank_one_reference_side_KA4 (A : ℝ² →L[ℝ] ℝ¹)
   have h1' := (abs_le.mp h1).1
   linarith
 
-/-- The edge chart's own side of TCP03's saturation: the long test at `(x, y)` for the raw-axis
-lift `y` (`|u_j(y) − u_j(x) − 200Δ| < 2b`, `d(x, y) ∈ [(200Δ − 3b)ρ(j), (200Δ + 3b)ρ(j)]`) gives
-`ρ(j) dη_j(w₀) ≥ 1 − (σ_c + b)`, and `σ_c ≥ 0`. -/
 theorem edge_own_side_KA4
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc) {j : X}
     (hj : j ∈ L.edge.centres) {x y : X} (hx100 : x ∈ ball j (100 * Δ * ρ j))
@@ -437,9 +385,6 @@ theorem edge_own_side_KA4
   exact ⟨long_test_scalar_KA4 (by linarith) hbpos.le hb1 hq
     (by linarith [(abs_lt.mp hlift).1]) hT, (abs_nonneg _).trans hT.le⟩
 
-/-- The reference side of TCP03's edge saturation: the circle test at `(x, z)` (`d(x, z) = 400ρ(i)`
-on the long segment toward the lift `y`), FC22's short gain through the coarse Lipschitz bound of
-the edge raw coordinate, and (TR) at `x, z` give `(A(ρ(i) dη_i(w₀)))₀ ≥ 1 − (γ + E₀ + b)`. -/
 theorem edge_reference_side_KA4
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     {i j : X} (hi : i ∈ P.circle.centres) (hj : j ∈ P.edge.centres)
@@ -523,12 +468,6 @@ theorem edge_reference_side_KA4
     linarith
   linarith
 
-/-- **TCP03, edge block saturation** (its own raw-axis lift of length `200Δ`, the point `z` at
-reference distance `400` on the long minimizing segment, FC22). At `x ∈ D_i` with
-`x ∈ B(j, (14Δ + 40)ρ(j))`, for a listed edge chart `j` (ratio in `(.99, 1.01)`, `Δ ≥ 3`,
-`b ≤ 1/(1000Δ)`) with (TR) `|s u_j e₀ − A u_i − s u_j(i) e₀| < E₀` on `B(i, 1000ρ(i))`, some
-`g`-unit `w₀` has `ρ(j) dη_j(w₀) ≥ 1 − ε` and `(A(ρ(i) dη_i(w₀)))₀ ≥ 1 − ε`,
-`ε = γ + σ_c + E₀ + b` (and the edge quality `σ_c` is nonnegative). -/
 theorem edge_component_saturation_KA4
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     {i j : X} (hi : i ∈ P.circle.centres) (hj : j ∈ P.edge.centres)
@@ -592,7 +531,6 @@ theorem edge_component_saturation_KA4
     w₀ hw₀ hgz A hA hTR
   exact ⟨hσc, w₀, hw₀, by linarith, by linarith⟩
 
-/-- `t ↦ t e₀` as the rank-one coordinate: `L.smulRight e₀` evaluates to `e₀ (L v)`. -/
 theorem smulRight_single_apply_KA4 {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
     (L : V →L[ℝ] ℝ) (v : V) :
     L.smulRight (EuclideanSpace.single (0 : Fin 1) (1 : ℝ)) v = EuclideanSpace.single 0 (L v) := by
@@ -600,10 +538,6 @@ theorem smulRight_single_apply_KA4 {V : Type*} [NormedAddCommGroup V] [NormedSpa
   fin_cases k
   simp
 
-/-- **TCP03, edge derivative clause** (FC15 with `k = 1` on the normalized tangent space of
-`ρ(i)⁻² g`): under the hypotheses of `edge_component_saturation_KA4`, with
-`ε = γ + σ_c + E₀ + b`, every tangent vector `w` at `x` has
-`‖s dη_j(w) e₀ − A dη_i(w)‖ ≤ 2√(4ε + ε²) · √(ρ(i)⁻² g(w, w))`. -/
 theorem edge_derivative_comparison_KA4
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     {i j : X} (hi : i ∈ P.circle.centres) (hj : j ∈ P.edge.centres)
@@ -734,8 +668,6 @@ theorem edge_derivative_comparison_KA4
   rw [← hfw]
   exact hw.trans (mul_le_mul_of_nonneg_right hR (Real.sqrt_nonneg _))
 
-/-- **TCP03, edge value clause**: `|s η_j(x) e₀ − A η_i(x) − s u_j(i) e₀| < s μΔ + E₀ + γ` from the
-edge value error (`EdgeChart.value`), the circle adaptation error and (TR) at `x`. -/
 theorem edge_value_comparison_KA4
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hγ : 0 ≤ γ) {i j : X} (hi : i ∈ P.circle.centres) (hj : j ∈ P.edge.centres) {x : X}
@@ -791,15 +723,6 @@ theorem edge_value_comparison_KA4
         gcongr; exact norm_add_le _ _
     _ < ρ j / ρ i * (μ * Δ) + E₀ + γ := by linarith only [h1, hTR, h3]
 
-/-- **TCP03 (edge blocks)** (`lem:fibration-first-constant-comparison`, B:5370) on
-`LocalChartPackets`: for an early `0 < θ < 1` (and `ν`, `3ν ≤ β₃ < 1`) there are an early `σ` and an
-early circle adaptation bound `γ₀`, and for every `Δ ≥ 3` a later edge splitting bound `η₁(Δ)`, such
-that, with FC07's parameter ranges, `3β₂ ≤ σ`, `γ ≤ γ₀`, `b ≤ η₁`, the later edge quality
-`σ_c ≤ θ²/1000`, the edge value tolerance `μΔ ≤ θ/100` and `σ⁻¹ ≤ Lmax`: at every circle centre
-`i`, every listed edge chart `j` (closed support meeting `D_i`) has ONE coisometry
-`A_j : ℝ² → ℝ¹` with TCP02's (TR) at accuracy `θ²/2000` on `B(i, 1000ρ(i))` and (TC) on `D_i` for
-the SAME smooth coordinates (rank one as `t e₀`): value `≤ θ/2` and differential `≤ (θ/2)|w|` in
-the norm of `ρ(i)⁻² g`. -/
 theorem tcp03_edge_row {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν : 0 < ν) (hν1 : ν < 1) :
     ∃ σ : ℝ, 0 < σ ∧ σ ≤ 1 / 1000 ∧ ∃ γ₀ : ℝ, 0 < γ₀ ∧ ∀ Δ : ℝ, 3 ≤ Δ → ∃ η₁ : ℝ, 0 < η₁ ∧
     ∀ {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]

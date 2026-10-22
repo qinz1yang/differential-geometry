@@ -1,24 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6J10CrossSlabCeilingCXJD
 
-/-!
-# c⋆ 版 `hstayLoc` ⇐ CXJD 跨 slab first-exit（逐点 `Cball`）（O-CH11-SLTPROD G3，后缀 `_P6SP`）
-
-G1 的 binder `hstayLoc`（前 slab 坏点尺度 trace stay，距离形）在**固定 `c⋆ := 1/(2·max(Ctime′, 1))`** 档的来源：
-树内 `ObservedHistory.hstop_of_firstExit_CXJD`（`P6J10CrossSlabCeilingCXJD:27`）已是**跨 slab** trace stay
-（`∀ v ∈ [a, σ]`，`d_v(seed(v), A(v)) ≤ d_σ(O, y) + L/√R`；surgery crossing 由 `hprotC` 保护前提处理，
-`hprotC_of_ceiling_CXJD` 可从 ceiling + scale 分离产出）。它要 `R_σ(z) ≤ Cball·R` 与深度
-`σ − a ≤ T/R`、`2·Ctime′·Qb·T ≤ 1`、`Qb ≥ max(Cball, Cg, 1)`。
-* **逐点 `Cball := R_σ(z)/R`**：`hz` 平凡（等号）；`Qb := max(R_σ(z)/R, Cg, 1)` ⇒ `Qb·R = max(Cg·R, R_σ(z))`
-  （`Cg ≥ 1`），`T := c⋆/Qb` ⇒ `2·Ctime′·Qb·T = Ctime′/max(Ctime′, 1) ≤ 1`，深度条件
-  `σ − a ≤ T/R ⇔ (σ − a)·max(Cg·R, R_σ(z)) ≤ c⋆` = `hslabsLoc` 的固定 `c⋆` guard。
-* **循环在哪里断**（R-C11-19）：旧链 anchor `hslabsSel` ⇐ `hderivL_of_hgood_firstExit_P6JW` ⇐ `hstopE` ⇐
-  CXJD (c) **端点球控制**（`∀ z ∈ B(y, D/√R)`，`R(z) ≤ Cball·R`，`Cball` 是**与 z 无关的常数**）= anchor 自身结论 ⇒ 循环。
-  本文件对**每个 z 单独**取 `Cball := R_σ(z)/R`（依赖 z，可以 ≫ 1），`hz` 不再是球界而是恒等式；代价全部进深度
-  `c⋆/max(Cg·R, R_σ(z))`——正是局部合同允许的坏点尺度深度。故不经 anchor 球界，循环不出现。
-* **∀ `c` 版仍不可得**：`hstep` 把深度锁在一次 ODE 的 `T ≤ 1/(2·Ctime′·Qb)`（即 `c ≤ c⋆`）；任意 `c` 需多步
-  ceiling 拼接（每步 `R ≤ 2^k·M`、深度递减），不在本文件。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -26,24 +7,19 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- **逐点实例（`_P6SP`，PROVED ⇐ CXJD 结构输入）**：`hstop_of_firstExit_CXJD` 取 `Cball := R_σ(z)/R`、
-`Qb := max(R_σ(z)/R, Cg, 1)`、`T := c⋆/Qb`（`c⋆ = 1/(2·max(Ctime′, 1))`）；`hz` / `hQb` / `hstep` /
-`hdepth` 全部由 c⋆ guard `(σ − a)·max(Cg·R, R_σ(z)) ≤ c⋆` 与 `1 ≤ Cg` 给出。结论 = CXJD 逐字（整窗
-`[a, σ]` 跨 slab trace stay）。剩余输入 = CXJD 结构输入（K0 seed、HI、hgood、records / hOld / hcan /
-hacc / hDm、`hprotC`、`hRa`、`hdσ`）+ 数值（`ℓ`、`K`、`hKC`、`hℓρ`、`hρL`、`hnum`，以 `Qb`、`T` 表述）。 -/
 theorem ObservedHistory.stay_cstar_of_firstExit_P6SP {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
     {Cg Qb T K ℓ D : ℝ} (hC2 : 0 ≤ C2') (hCg : 1 ≤ Cg) (H : ObservedHistory.{u})
     {Tn aSeed a σ : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ Tn) {pT : (H.stageAt Tn).Carrier}
-    {r : ℝ} (hsmall : GC.LongTime.hasSmallParabolicCurvature H Tn pT r)
+    {r : ℝ} (hsmall : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature H Tn pT r)
     (hclock : (aSeed : ℝ) = (Tn : ℝ) - r ^ 2)
     (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage Tn)
       (H.activeStage_mono haT) pT)
@@ -150,4 +126,4 @@ theorem ObservedHistory.stay_cstar_of_firstExit_P6SP {eps C1' C2' : ℝ} {Ctime'
     hstep haS haσ hσlast haL hdepth hRa hz A hℓ hKℓ hℓr hKr hKC hℓρ hρL hT₀ records hOld hcan hacc
     hDm hprotC hzy hdσ hnum
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

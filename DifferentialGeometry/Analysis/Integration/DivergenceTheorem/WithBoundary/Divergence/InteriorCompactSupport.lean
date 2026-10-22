@@ -21,7 +21,6 @@ import Mathlib.Topology.Algebra.Support
 import Mathlib.Topology.Compactness.LocallyFinite
 import Mathlib.Topology.Compactness.LocallyCompact
 
-
 noncomputable section
 
 open Bundle Manifold Set MeasureTheory
@@ -134,7 +133,6 @@ lemma divergence_g_with_boundary_zero_of_eventuallyEq_zero
   rw [divergence_g_with_boundary_def]
   exact localDivergenceWithin_zero_of_eventuallyEq_zero (I := I) g x X
     (mem_chart_source H x) hev
-
 
 lemma support_divergence_g_with_boundary_subset
     (g : SmoothRiemannianMetric I M)

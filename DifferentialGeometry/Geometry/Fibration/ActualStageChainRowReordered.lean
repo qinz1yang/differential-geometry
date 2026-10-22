@@ -1,25 +1,12 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainRow
 
-/-!
-# GAF02 CORE: the reordered producer of the chain object (lane C14-CHAIN-INST, G2)
-
-`gaf02_chain_row_GAF8` (`ActualStageChainRow.lean`) states its ordered quantifiers with
-`β₂` before FC27's first-test thresholds `σ, η₂`, but its packet premises contain `3 * β 2 ≤ σ`,
-`β 2 ≤ η₂` and `β 2 = β₂`. A consumer must choose `β₂` before it sees `σ, η₂`, so from the statement
-alone the premises are not known to be satisfiable together.
-
-* `gaf02_chain_row_reordered_CHI`: the same producer with `β₂` quantified after
-  `σ, η₂, γ₀, ηc, θt` (and before `Δ`). The proof is the original one; the first test does not use
-  `β₂`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -30,13 +17,6 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-/-- **GAF02 CORE producer with the thresholds BEFORE `β₂`** (lane C14-CHAIN-INST; the statement of
-`gaf02_chain_row_GAF8` with one binder moved). In `gaf02_chain_row_GAF8` the edge/slim quality `β₂` is
-fixed before FC27's first-test thresholds `σ, η₂`, while the packet premises require `3β₂ ≤ σ` and
-`β₂ ≤ η₂`; from that statement alone no `β₂` is guaranteed to meet them. Here `σ, η₂, γ₀, ηc, θt`
-(and GAF01's numbers, the weight constants) come first, then every `β₂ ∈ (0, 10⁻⁶)`, then every
-`Δ ≥ 1200`; the premises are verbatim. The proof is `gaf02_chain_row_GAF8`'s: the first test
-`fc27_first_test_pps_GAF5` does not use `β₂`; only the edge and slim tests do. -/
 theorem gaf02_chain_row_reordered_CHI (Kj : ℕ) {ν cadj : ℝ} (hν : 0 < ν) (hν1 : ν < 1)
     (hcadj : 0 < cadj) :
     ∃ (θ : Fin 3 → ℝ) (Ξ : Fin 3 → ℝ → ℝ) (c Γ S eg cw : Fin 3 → ℝ),

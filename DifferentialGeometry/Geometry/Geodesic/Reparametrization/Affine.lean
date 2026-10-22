@@ -671,7 +671,6 @@ theorem isMIntegralCurveOn_geodesicVectorField_comp_affine [I.Boundaryless]
 
 section AffinePathELengthReparam
 
-
 variable [Bundle.RiemannianBundle (fun (x : M) ↦ TangentSpace I x)]
 
 omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M]

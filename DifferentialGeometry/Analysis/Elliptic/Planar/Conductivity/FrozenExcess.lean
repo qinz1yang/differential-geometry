@@ -211,9 +211,6 @@ private theorem transfer_gradient_integral_bound
       mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left houter (by positivity)) (sq_nonneg N)
     _ = _ := by dsimp only [S]; ring
 
-/-- Physical-ball excess of the exact smooth representative returned by
-`exists_frozen_harmonic_replacement_with_gradient_comparison`. The transformed
-harmonicity premise is that producer's conclusion for the same `v`. -/
 theorem frozen_harmonic_physical_gradient_excess
     (K : Matrix (Fin 2) (Fin 2) ℝ) (hK : K.PosDef) (hdet : K.det = 1)
     {c : E} {r R M N : ℝ} (hR : 0 < R) (hr : 0 < r)
@@ -253,7 +250,6 @@ theorem frozen_harmonic_physical_gradient_excess
     ring
   rwa [hscale] at he
 
-/-- Companion physical-ball energy decay for the same frozen comparator. -/
 theorem frozen_harmonic_physical_gradient_energy
     (K : Matrix (Fin 2) (Fin 2) ℝ) (hK : K.PosDef) (hdet : K.det = 1)
     {c : E} {r R M N : ℝ} (hR : 0 < R) (hr : 0 < r)
@@ -309,10 +305,6 @@ private theorem frozen_comparison_error_sq
   have hU : 0 ≤ ∫ x in Ω, ‖wu.weakGrad x‖ ^ 2 := integral_nonneg fun _ => sq_nonneg _
   rwa [mul_pow, Real.sq_sqrt hE, Real.sq_sqrt hU] at hs
 
-/-- Energy and mean-gradient excess decay for the same original weak solution.
-The comparator's smooth gradient is identified a.e. with the supplied `wh`, and
-its transformed harmonicity is the literal conclusion of `FrozenReplacement`.
-The coercivity divisor remains exactly `B.lam`. No C1 representative is assumed. -/
 theorem weakGrad_energy_and_excess_le_of_frozen_replacement
     {c : E} {r R M N : ℝ} (hR : 0 < R) (hr : 0 < r)
     (A B : EllipticCoeff 2 (Metric.ball c R))

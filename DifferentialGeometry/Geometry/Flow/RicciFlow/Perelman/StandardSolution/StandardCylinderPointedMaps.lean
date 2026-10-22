@@ -7,10 +7,10 @@ set_option autoImplicit false
 noncomputable section
 open Set Filter Function Bundle Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.Neck DifferentialGeometry.PDE.RicciFlow.StandardCap
+open DifferentialGeometry.Geometry.Neck DifferentialGeometry.RicciFlow.StandardCap
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev Q := cylinderReferenceCopy.Q
@@ -165,6 +165,6 @@ theorem exists_standard_cylinder_pointed_maps (τ : ℝ) (hτ : 0 < τ)
     exact standardCylinderPointedMaps_initial τ hτ hlt S x φ hfit
       (standardClosedPointedMaps_sourceSigma Φ) (standardClosedPointedMaps_targetSigma Φ) k
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end

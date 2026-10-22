@@ -1,16 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SliceBCBDGuardAlignedA2B
 
-/-!
-# guarded G9″ 的逐 `n` FRESH（seq）孪生（O-CH11-G9SHIFT G1′，后缀 `_seq_G9S`）
-
-BCBD-A2 G5 / G6 的 guarded 链里只有 `hkappaSG_of_fresh_A2B`、`hnc_window_of_freshG_A2B`、G5″、G9″ 四个声明带
-统一 `nr / Tκ`；hPN 帧的 FRESH 供给（`fresh_rescale_adapter_P6JA`）逐 `k` 是
-`nr_k w = ρ(4 c_k w / 3) / √c_k`、`Tκ_k = Tf / c_k`，不是统一函数。本文件把这四个声明的 `nr / Tκ` 机械换成逐 `n`
-（`KappaSeedWindowFwd_C11PK (nr n) Aκ κ (Tκ n) (·)`、`hTκ : Tκ n ≤ Tn n`、`hnrS : nr n w ≤ r`），其余逐字
-（照 SLICE-BCBD G8 `…_seq_P6SB` 对 G7 的同一改动）。生成器 `gen/genS.py`（从 A2B G5 / G6 源切片 + 断言替换）。
-无新分析、无新 binder。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -18,17 +7,15 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Integral.Measure DifferentialGeometry.Geometry.Collapse
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- **guarded 同 stage trace-κ（`_A2B`，PROVED ⇐ FRESH + `hdistWG`）**：
-`hkappaS_of_fresh_P6SB` 逐字加 guard。 -/
 theorem ObservedHistory.hkappaSG_of_fresh_seq_G9S {H : ℕ → ObservedHistory.{u}} {Cg : ℝ}
     {Ctime' : ℝ≥0}
     {nr : ℕ → ℝ → ℝ} {Tκ : ℕ → ℝ} {Aκ κ r : ℝ}
@@ -41,7 +28,7 @@ theorem ObservedHistory.hkappaSG_of_fresh_seq_G9S {H : ℕ → ObservedHistory.{
     (y : ∀ n, ((H n).stageAt (σ n)).Carrier) (R L : ℕ → ℝ) (hRpos : ∀ n, 0 < R n)
     (hL : Tendsto L atTop atTop)
     (hTκ : ∀ n, Tκ n ≤ (Tn n : ℝ)) (htimeS : ∀ n, 2 * r ^ 2 < (Tn n : ℝ))
-    (hsmallS : ∀ n, GC.LongTime.hasSmallParabolicCurvature (H n) (Tn n) (pT n) r)
+    (hsmallS : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (H n) (Tn n) (pT n) r)
     (hvolS : ∀ n, ENNReal.ofReal (Aκ⁻¹ * r ^ 3) ≤ ballVolume ((H n).stageMetric
       ((H n).activeStage (Tn n)) (Tn n)) (pT n) r)
     (hnrS : ∀ n (w : ℝ), (Tn n : ℝ) - r ^ 2 / 2 ≤ w → w ≤ (Tn n : ℝ) → nr n w ≤ r)
@@ -114,8 +101,6 @@ theorem ObservedHistory.hkappaSG_of_fresh_seq_G9S {H : ℕ → ObservedHistory.{
   exact hWK n (Tn n) (pT n) r (hTκ n) (htimeS n) (hsmallS n) (hvolS n) (hnrS n) (aSeed n)
     (haT n) (hclock n) (seedTrace n) v hav hvTn hTv _ hmem r'' hr''.le (by linarith) hball
 
-/-- **guarded kernel `hnc` ⇐ FRESH + `hdistWG`（`_A2B`，PROVED）**：
-`hnc_window_of_fresh_P6SB` 加 guard。 -/
 theorem ObservedHistory.hnc_window_of_freshG_seq_G9S {K : ℕ → RetainedCoreHistory.{u}} {Cg : ℝ}
     {Ctime' : ℝ≥0} (hCg0 : 0 ≤ Cg)
     {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ} (hjt : ∀ n, (K n).time (j n).castSucc < t n)
@@ -133,7 +118,7 @@ theorem ObservedHistory.hnc_window_of_freshG_seq_G9S {K : ℕ → RetainedCoreHi
       ((K n).toHistory.activeStage (Tn n)) ((K n).toHistory.activeStage_mono (haT n)) (pT n))
     (L : ℕ → ℝ) (hL : Tendsto L atTop atTop)
     (hTκ : ∀ n, Tκ n ≤ (Tn n : ℝ)) (htimeS : ∀ n, 2 * r ^ 2 < (Tn n : ℝ))
-    (hsmallS : ∀ n, GC.LongTime.hasSmallParabolicCurvature (K n).toHistory (Tn n) (pT n) r)
+    (hsmallS : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (K n).toHistory (Tn n) (pT n) r)
     (hvolS : ∀ n, ENNReal.ofReal (Aκ⁻¹ * r ^ 3) ≤ ballVolume ((K n).toHistory.stageMetric
       ((K n).toHistory.activeStage (Tn n)) (Tn n)) (pT n) r)
     (hnrS : ∀ n (w : ℝ), (Tn n : ℝ) - r ^ 2 / 2 ≤ w → w ≤ (Tn n : ℝ) → nr n w ≤ r)
@@ -202,7 +187,6 @@ theorem ObservedHistory.hnc_window_of_freshG_seq_G9S {K : ℕ → RetainedCoreHi
       (hkappaSG_of_fresh_seq_G9S hWK Tn aSeed σ haT hsT has pT seedTrace y R L hRpos hL hTκ
         htimeS hsmallS hvolS hnrS hclock hwinF hgate hdistWG)
 
-/-- **G5″ guarded 孪生（`_A2B`）**：G5″ 逐字，删 `hdistW`。 -/
 theorem ObservedHistory.sliceBCBD_kernel_fresh_theta_ev_noProtC_alignedG_seq_G9S
     {ε C1' C2' : ℝ} {Ctime' : ℝ≥0} (hεcone : ε ≤ coneAccuracy) (hC20 : 0 ≤ C2')
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {θ₀ : ℝ} (hθ₀ : 0 < θ₀)
@@ -255,7 +239,7 @@ theorem ObservedHistory.sliceBCBD_kernel_fresh_theta_ev_noProtC_alignedG_seq_G9S
         (Kh n).HasSpatialCanonicalTimeControl ε C1' C2' Ctime' v z)
     (hwin : ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, (aSeed n : ℝ) ≤ σ n - T / R n)
     {r : ℝ} (hr : 0 < r)
-    (hsmall : ∀ n, GC.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) r)
+    (hsmall : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) r)
     (hclock : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - r ^ 2)
     (a₀ : ℕ → ℝ) (ha₀ : ∀ n, 0 ≤ a₀ n)
     (hpin : ∀ n (s : Icc (0 : ℝ) (Kh n).horizon)
@@ -381,7 +365,6 @@ theorem ObservedHistory.sliceBCBD_kernel_fresh_theta_ev_noProtC_alignedG_seq_G9S
     (fun n => Cg * R n) hCg0 hqC
     hslabs hder hW hgrad hnc hρ
 
-/-- **G9″ guarded 孪生（`_A2B`）**：G9″ 逐字，删 `hdistW`；结论 = 验收终点形逐字。 -/
 theorem ObservedHistory.sliceBCBD_kernel_fresh_sep_noProtC_alignedG_seq_G9S
     {ε C1' C2' : ℝ} {Ctime' : ℝ≥0} (hεcone : ε ≤ coneAccuracy) (hC20 : 0 ≤ C2')
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {θ₀ : ℝ} (hθ₀ : 0 < θ₀)
@@ -425,7 +408,7 @@ theorem ObservedHistory.sliceBCBD_kernel_fresh_sep_noProtC_alignedG_seq_G9S
         (Kh n).HasSpatialCanonicalTimeControl ε C1' C2' Ctime' v z)
     (hwin : ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, (aSeed n : ℝ) ≤ σ n - T / R n)
     {r : ℝ} (hr : 0 < r)
-    (hsmall : ∀ n, GC.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) r)
+    (hsmall : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) r)
     (hclock : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - r ^ 2)
     (a₀ : ℕ → ℝ) (ha₀ : ∀ n, 0 ≤ a₀ n)
     (hpin : ∀ n (s : Icc (0 : ℝ) (Kh n).horizon)
@@ -525,4 +508,4 @@ theorem ObservedHistory.sliceBCBD_kernel_fresh_sep_noProtC_alignedG_seq_G9S
     (hgate := hgate) (ρs := ρs) (hsepρ := hsepρ) (hpre1 := hpre1)
     (hpre2 := hpre2)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

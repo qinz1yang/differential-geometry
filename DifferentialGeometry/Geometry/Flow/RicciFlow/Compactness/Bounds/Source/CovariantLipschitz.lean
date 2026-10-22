@@ -1,7 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.MetricExtension
-
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.SourceEstimates
-open DifferentialGeometry.PDE.RicciFlow
+
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
@@ -152,7 +152,7 @@ theorem source_metric_covariant_lipschitz_bounds_of_flow
         sourceDomSmooth (I := I) Φ k
       letI : SigmaCompactSpace (SourceDomain (I := I) Φ k) :=
         sourceDomSigmaOf (I := I) Φ k (hsrc k)
-      DifferentialGeometry.PDE.RicciFlow.SolutionOn
+      DifferentialGeometry.RicciFlow.SolutionOn
         (I := I) (M := SourceDomain (I := I) Φ k) (D k))
     (hS : ∀ k : Nat,
       letI : TopologicalSpace (SourceDomain (I := I) Φ k) :=
@@ -165,7 +165,7 @@ theorem source_metric_covariant_lipschitz_bounds_of_flow
         sourceDomSmooth (I := I) Φ k
       letI : SigmaCompactSpace (SourceDomain (I := I) Φ k) :=
         sourceDomSigmaOf (I := I) Φ k (hsrc k)
-      DifferentialGeometry.PDE.RicciFlow.IsSolutionOn (I := I) (S k))
+      DifferentialGeometry.RicciFlow.IsSolutionOn (I := I) (S k))
     (hmet : ∀ (k : Nat) (r : ℝ),
       letI : TopologicalSpace (SourceDomain (I := I) Φ k) :=
         sourceDomTop (I := I) Φ k

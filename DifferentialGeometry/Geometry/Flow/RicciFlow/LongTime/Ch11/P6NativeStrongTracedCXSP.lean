@@ -4,43 +4,30 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegio
 
 set_option autoImplicit false
 
-/-!
-# Native strong neck to an actual traced region / 原 history 上的 native neck 窗
-
-使用 S16 选出的同一 witness，由其 neck implication 取得实际 survivor flow。
-空间半径为 1/(2 sqrt R)、时间深度为 1/R、Rm 界为 1200 R。
-该 universal constant 仅需 neck 自带的 eps < 1/11；未新增 trace、curvature bound 或 S11 输入。
-
-同 W 的 neck 分支仍须由实际 minimizing segment 的双端 scalar gap 证明。
-本文件不声称整个 native Claim 2 分支或 hspine 已闭合，也不处理非 regular 查询时刻。
-S16 原 history 的全窗 metric identity 支付 ordinary 点；RegularCrossing 的
-Rm 等式支付每个 incoming terminal face。
--/
-
 noncomputable section
 
 open Set Manifold
 open DifferentialGeometry DifferentialGeometry.Topology
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
-open GC.GeneralFlow
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery
 open scoped Manifold ContDiff Topology
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
 private local instance : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp⟩
 
 private theorem cylinder_rmNormSq_le_one_CXSP {s : ℝ} (hs : s ≤ 0) (y : Cylinder) :
-    normSq0S (cylinderReferenceMetric s) y 4
-      (metricRm04At (cylinderReferenceMetric s) y) ≤ 1 := by
+    normSq0S (Perelman.CanonicalNeighborhood.FiniteHorn.cylinderReferenceMetric s) y 4
+      (metricRm04At (Perelman.CanonicalNeighborhood.FiniteHorn.cylinderReferenceMetric s) y) ≤ 1 := by
   have hmax : max (2 * (1 - s)) 1 = 2 * (1 - s) := max_eq_left (by linarith only [hs])
   have hp : 0 < 2 * (1 - s) := by linarith only [hs]
-  have hprod : cylinderReferenceMetric s =
+  have hprod : Perelman.CanonicalNeighborhood.FiniteHorn.cylinderReferenceMetric s =
       (scaleMetric (max (2 * (1 - s)) 1)
         (lt_of_lt_of_le zero_lt_one (le_max_right _ _))
         (Geometry.roundMetric (E := ThreeSpace) (n := 2))).prod
@@ -54,7 +41,7 @@ private theorem cylinder_rmNormSq_le_one_CXSP {s : ℝ} (hs : s ≤ 0) (y : Cyli
     change v.2 * w.2 = w.2 * v.2
     ring
   rw [hprod, normSq0S_metricRm04At_productReal,
-    GC.Geometry.normSq0S_metricRm04At_eq_sq_of_finrank_two (by simp),
+    DifferentialGeometry.Geometry.normSq0S_metricRm04At_eq_sq_of_finrank_two (by simp),
     metricScalarAt_scaleMetric, metricScalarAt_roundMetric_eq (by norm_num), hmax]
   have hi : 0 ≤ (2 * (1 - s))⁻¹ := inv_nonneg.mpr hp.le
   have hi' : (2 * (1 - s))⁻¹ ≤ 1 / 2 := by
@@ -62,7 +49,6 @@ private theorem cylinder_rmNormSq_le_one_CXSP {s : ℝ} (hs : s ≤ 0) (y : Cyli
     linarith only [hs]
   nlinarith only [hi, hi']
 
-/-- The actual spatial comparison at every normalized time bounds Rm, without PDE reuse. -/
 private theorem strongNeck_rmNormSq_map_le_CXSP
     {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold I3 ∞ M] [T2Space M]
@@ -162,7 +148,6 @@ private theorem trace_normSq_eq_of_stage_eq_CXSP {H : ObservedHistory.{u}}
   subst hjk
   rfl
 
-/-- S16's full-window branch gives a genuine original-history canonical-scale traced ball. -/
 theorem native_strong_branch_traced_CXSP
     (H : ObservedHistory.{u}) {eps : ℝ}
     {y : (H.stage (Fin.last H.eventCount)).Carrier}
@@ -298,11 +283,10 @@ theorem native_strong_branch_traced_CXSP
   refine ⟨by positivity, inv_pos.mpr hQ, a, a.property.2, ha, ?_⟩
   exact htraced _ rfl yt hyt
 
-/-- chain 实际供给同一 W；其 neck alternative 留给 minimizing-geodesic consumer 支付。 -/
 theorem native_chosen_neck_traced_of_chain_CXSP
     {pBase : CutoffParameters} {C : ClosedBirthConstants}
     {P : OrientedThreeStage.{u}} {g : P.Metric} (S : PreparedSpatialChain pBase C P g)
-    (F : GC.Interface.RawSurgery P g) (hTower : F.tower = S.tower) (q : CutoffParameters)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (hTower : F.tower = S.tower) (q : CutoffParameters)
     (hdiag : ∀ t : ℝ, 0 ≤ t → q.neckRadius t = (chainDiagonal_C11A S).neckRadius t)
     {C1 C2 : ℝ} (hC1 : C1ceil_C11SC.{u} C ≤ C1) (hC2 : C2ceil_C11SC.{u} C ≤ C2) :
     ∃ T : ℝ, ∀ s : RegularSlice F.observation, T ≤ s.time →
@@ -325,6 +309,6 @@ theorem native_chosen_neck_traced_of_chain_CXSP
     (lt_of_le_of_lt (inv_nonneg.mpr (sq_nonneg _)) hR)
     U hxU a E flow ha hwindow htop strong
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime
 
 end

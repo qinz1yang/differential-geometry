@@ -9,8 +9,6 @@ namespace DifferentialGeometry.Topology
 
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 
-/-- Distinct points of the supplied map with the same value and the same
-image-neighborhood filter. Other collisions are not included. -/
 def coincidentGermPairs (f : X → Y) : Set (X × X) :=
   {p | p.1 ≠ p.2 ∧ f p.1 = f p.2 ∧
     Filter.map f (𝓝 p.1) = Filter.map f (𝓝 p.2)}
@@ -30,10 +28,6 @@ private theorem map_nhds_eq_image_nhdsWithin
         (congrArg (Filter.map f) hval).symm
     _ = 𝓝[f '' U] (f x) := he
 
-/-- The first projection of the actual coincident-germ relation is open.
-The images of two embedded source neighborhoods agree on a target
-neighborhood, so nearby points still have a distinct coincident germ.
-No closedness or global collision classification is assumed here. -/
 theorem isOpen_fst_image_coincidentGermPairs
     [CompactSpace X] [T2Space X] [T2Space Y]
     {f : X → Y} (hf : Continuous f) (hloc : IsLocallyInjective f) :
@@ -74,10 +68,6 @@ theorem isOpen_fst_image_coincidentGermPairs
   apply eventuallyEqSet_iff.mpr
   exact Filter.mem_of_superset (hWopen.mem_nhds hzW) hWsub
 
-/-- If the coincident-germ subset is closed inside the actual compact
-off-diagonal collision relation, a singleton fiber on a connected source
-excludes every distinct coincident germ. The required closedness is a
-separate analytic input; the conclusion does not exclude other collisions. -/
 theorem coincidentGermPairs_eq_empty_of_isClosed
     [CompactSpace X] [T2Space X] [PreconnectedSpace X] [T2Space Y]
     {f : X → Y} (hf : Continuous f) (hloc : IsLocallyInjective f)

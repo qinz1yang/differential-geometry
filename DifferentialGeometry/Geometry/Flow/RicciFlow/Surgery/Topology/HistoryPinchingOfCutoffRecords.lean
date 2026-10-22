@@ -9,7 +9,7 @@ noncomputable section
 
 open Set
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -42,6 +42,6 @@ theorem exists_pos_le_terminal_time_of_hasCanonicalCutoffRecords
   obtain ⟨p, -, -, -, -, -, records, -, -, -⟩ := hrec
   exact hsing H.toHistory hinit (fun i => (records i).singular) k s G hG hs
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end

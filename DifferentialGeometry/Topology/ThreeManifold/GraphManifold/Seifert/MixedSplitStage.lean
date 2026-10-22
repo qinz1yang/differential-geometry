@@ -1,46 +1,20 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedSplitNativeSystem
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeCutCapPresentationData
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeCutCapPresentationPassive
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeCutCapPresentationModels
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeSeifertNormalizationInitial
-
-/-!
-# The mixed stages on the capped components
-
-Lane MS, tier MS5 (design `handoffs/20261004-design-ms-mixed-split.md` §3.5, review 30 §5.3, §6.1).
-A product certificate of a piece of a `MixedClosedSystem` is a planar base, an INTRINSIC
-diffeomorphism of the product onto the piece, a port bijection and the collar equation
-(`MixedClosedSystem.ProductCert`); it survives restriction to a component and becomes Codex X45's
-`RelativeCapNativeProduct` of the reindexed cut system (`ProductCert.toNative`).
-
-For the capped system of a mixed split every non-frozen piece has one (`capCert`): a passive
-product piece the product of the fixed presentation (the stage's own product, shrunk by `δ₂`;
-the reparametrisation is the identity on its sides, `capProduct`) followed by the recast onto
-the native piece, a capped solid torus the intrinsic model `discTheta : D² × S¹ ≃ cutModelPiece 1`
-(its map into the capped manifold is `D.solid t ∘ discTheta⁻¹`). A frozen piece carries the old
-hyperbolic geometry on its old component carrier together with the recast onto the native piece
-(`capPart_frozen_geom`). `capStage c` is the mixed stage of the component `c`: the presentation of
-the restricted cut system, frozen pieces the passive frozen pieces, protected seams exactly the
-surviving old protected seams, product pieces from `capCert` through X45's `.piece`, hyperbolic
-geometries through the transport of X45's `Build`, and every side of a frozen piece protected
-because it is an old side of an old frozen piece (`capStage_left_prot`, `capStage_right_prot`).
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeCutCapPresentationData
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeCutCapPresentationPassive
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeCutCapPresentationModels
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeSeifertNormalizationInitial
 
 set_option autoImplicit false
 
 noncomputable section
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
-open GC.Topology (componentCarrier)
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry.Topology (componentCarrier)
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace MixedClosedSystem
 
@@ -266,4 +240,4 @@ end MixedStage
 
 end RelativeNormalization
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

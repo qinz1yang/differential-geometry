@@ -85,7 +85,6 @@ theorem exists_norm_h1ComplDirichlet_chartPullback_mul_le_wkpNorm
   have hh := mul_le_mul_of_nonneg_left (hmul hf).2 hB
   exact ⟨e, he, hne.trans (by simpa only [mul_assoc] using hh)⟩
 
-
 theorem exists_norm_h1ComplDirichlet_lift_chartPullback_mul
     (q : SmoothRiemannianMetric I_hs M) (α : M) {Ω : Set EuStd}
     (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))
@@ -269,7 +268,6 @@ theorem ae_dirichletLocalWeakPartialLp_eq_of_chartPullback_mul_eq_one
     (((Lp.memLp _).mono_measure (Measure.restrict_mono hsub le_rfl)).locallyIntegrable (by norm_num))
     hHt
 
-
 theorem ae_cutoff_gradient_flux_eq
     {Z : Type*} [MeasurableSpace Z] {μ : Measure Z}
     (q : SmoothRiemannianMetric I_hs M) (α : M) {Ω Ω₀ : Set EuStd}
@@ -345,6 +343,5 @@ theorem memWkp_succ_chartInverse_of_cutoff_localWeakPartial
   intro i
   exact DeGiorgi.HasWeakPartialDeriv.restrict hΩ' hsub
     (hasWeakPartialDeriv_dirichletLocalWeakPartialLp q α hΩ hΩc hΩs i u)
-
 
 end DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet

@@ -23,7 +23,7 @@ theorem injective_fundamentalGroup_map_of_comp_eq {T K H : Type*} [TopologicalSp
     (h : Function.Injective (FundamentalGroup.map slice x₀)) :
     Function.Injective (FundamentalGroup.map k x₀) := by
   have hEq : i.comp k = slice := ContinuousMap.ext hslice
-  exact GC.Topology.injective_inner_of_composite k i x₀
+  exact DifferentialGeometry.Topology.injective_inner_of_composite k i x₀
     (injective_fundamentalGroup_map_of_eq hEq.symm x₀ h)
 
 theorem injective_fundamentalGroup_map_of_conj {X Y X' Y' : Type*} [TopologicalSpace X]
@@ -35,7 +35,7 @@ theorem injective_fundamentalGroup_map_of_conj {X Y X' Y' : Type*} [TopologicalS
     Function.Injective (FundamentalGroup.map f' x₀) := by
   have hEq : (v.comp f).comp u = f' := ContinuousMap.ext fun x => (hconj x).symm
   refine injective_fundamentalGroup_map_of_eq hEq x₀ ?_
-  rw [GC.Topology.fundamentalGroup_map_comp, GC.Topology.fundamentalGroup_map_comp]
+  rw [DifferentialGeometry.Topology.fundamentalGroup_map_comp, DifferentialGeometry.Topology.fundamentalGroup_map_comp]
   exact ((injective_fundamentalGroup_map_of_leftInverse v v' hv (f (u x₀))).comp hf).comp
     (injective_fundamentalGroup_map_of_leftInverse u u' hu x₀)
 
@@ -111,7 +111,7 @@ theorem injective_fundamentalGroup_map_of_isEmbedding {X H : Type*} [Topological
       (hσ.toHomeomorph : C(X, Set.range σ)) = σ :=
     ContinuousMap.ext fun _ => rfl
   refine injective_fundamentalGroup_map_of_eq hEq x ?_
-  rw [GC.Topology.fundamentalGroup_map_comp]
+  rw [DifferentialGeometry.Topology.fundamentalGroup_map_comp]
   exact h.comp (injective_fundamentalGroup_map_of_leftInverse
     (hσ.toHomeomorph : C(X, Set.range σ)) (hσ.toHomeomorph.symm : C(Set.range σ, X))
     hσ.toHomeomorph.symm_apply_apply x)

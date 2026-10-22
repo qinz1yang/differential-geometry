@@ -1,26 +1,20 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FibreMarkedRestoration
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgerySeamOrientation
-
-/-!
-The chosen physical reversing matching forces the actual marked filling map to be positive.
-Both radial halves use the same regular-fibre signed tube.
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgerySeamOrientation
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Filter Manifold TopologicalSpace
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert
-open GC.Endpoint.CompactCarrier GC.GraphManifold.TorusPairing
-open GC.Seifert.ElementaryPresentation
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry.Topology.ThreeManifold.CompactCarrier DifferentialGeometry.Topology.ThreeManifold.GraphManifold.TorusPairing
+open DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
 open DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 def markedRestorationFill
     (M : ConnectedClosedOrientedManifold.{u} 3)
@@ -190,7 +184,6 @@ private theorem markedNative_reversing
   let O : Type _ := Orientation ℝ (TangentSpace halfCollarModel p) (Fin 3)
   exact hOL.symm.trans (hO.trans (congrArg (fun o : O => -o) hOR))
 
-
 theorem markedRestorationFill_positive
     (M : ConnectedClosedOrientedManifold.{u} 3)
     (φ : PartialDiffeomorph (𝓘(ℝ, ℂ).prod (𝓡 1)) (𝓡 3)
@@ -328,4 +321,4 @@ theorem markedRestorationFill_positive
   rw [hsame] at hy
   exact hy
 
-end GC.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

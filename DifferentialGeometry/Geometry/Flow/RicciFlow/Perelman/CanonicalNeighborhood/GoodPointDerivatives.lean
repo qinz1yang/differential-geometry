@@ -7,7 +7,8 @@ import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Poi
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.IntrinsicDerivation
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Curvature.TowerBridge
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Data.UniformBounds
-open DifferentialGeometry.PDE.RicciFlow
+
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
@@ -16,7 +17,7 @@ open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 noncomputable section
 
@@ -29,8 +30,6 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 variable [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompleteSpace E]
 variable {H : Type uH} [TopologicalSpace H]
 
-
-
 section WitnessData
 
 variable {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -38,7 +37,6 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ 
 variable [IsManifold I 1 M] [T2Space M] [SigmaCompactSpace M]
 variable {D : RealTimeInterval} {S : SolutionOn (I := I) (M := M) D} {x : M}
 variable {t eps kappa : ℝ}
-
 
 def witnessGhat (W : KappaModelWitness.{u, uE, uH} (I := I) eps kappa S x t) :
     ℝ → SmoothRiemannianMetric I M :=
@@ -59,7 +57,6 @@ def witnessModelBall (W : KappaModelWitness.{u, uE, uH} (I := I) eps kappa S x t
   letI : T2Space W.model.M := W.model.t2
   riemannianClosedBallOf (I := I) (W.model.S.base.metric 0) W.model.basepoint (modelRadius eps)
 
-
 def witnessImage (W : KappaModelWitness.{u, uE, uH} (I := I) eps kappa S x t) : Set M :=
   letI : TopologicalSpace W.model.M := W.model.topology
   letI : ChartedSpace H W.model.M := W.model.charted
@@ -71,8 +68,6 @@ theorem scalar_pos_of_isGoodPoint
   hgood.elim fun W => W.scalar_pos
 
 end WitnessData
-
-
 
 section Interfaces
 
@@ -138,8 +133,6 @@ def ScalarLaplacianCurvatureJetBound (I : ModelWithCorners ℝ E H) (c : ℝ) :
         c * Real.sqrt (nablaKRm04NormSqIntrinsic (I := I) Sc 2 tau z)
 
 end Interfaces
-
-
 
 section OperatorNorm
 
@@ -219,8 +212,6 @@ theorem rmNormSq_le_of_riemannOp_norm_le (g : SmoothRiemannianMetric I M) (z : M
   rw [hc]
 
 end OperatorNorm
-
-
 
 section Naturality
 
@@ -306,8 +297,6 @@ theorem rmNormSq_openPullbackMetric
   rw [h1, rmNormSq_restrictOpen (I := I) g W' (Phi y), hval]
 
 end Naturality
-
-
 
 section ScalarGradient
 
@@ -430,8 +419,6 @@ theorem abs_scalarDifferential_le (S : SolutionOn (I := I) (M := M) D) (t : ℝ)
         ring
 
 end ScalarGradient
-
-
 
 section Transport
 
@@ -571,8 +558,6 @@ theorem witnessSourceCurvature {kappa K : ℝ} (hK0 : 0 ≤ K)
   nlinarith [hbase]
 
 end Transport
-
-
 
 section MainTheorem
 
@@ -951,4 +936,4 @@ end MainTheorem
 
 end
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

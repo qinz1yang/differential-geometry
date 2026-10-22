@@ -1,12 +1,5 @@
 import DifferentialGeometry.Topology.Ehresmann.SurfaceIntervalProductEFE
 
-/-!
-# Sub-arcs of a smooth embedded base arc (lane S-BD2d, suffix `_OBDd`), group G10c
-
-* `SmoothEmbeddedBaseArc_EFE.subArc_OBDd γ s e`: the arc `u ↦ γ (s + (e - s) u)` for
-  `0 ≤ s < e ≤ 1` (smooth, injective, regular), with its image `γ '' [s, e]` and its end values.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -18,7 +11,6 @@ namespace DifferentialGeometry.Topology.Ehresmann
 
 variable {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H] {Bs : Set H}
 
-/-- The sub-arc `u ↦ γ (s + (e - s) u)` of a base arc, `0 ≤ s < e ≤ 1`. -/
 def subArc_OBDd (γ : SmoothEmbeddedBaseArc_EFE Bs) (s e : ℝ) (hs : 0 ≤ s) (hse : s < e)
     (he : e ≤ 1) : SmoothEmbeddedBaseArc_EFE Bs where
   toFun u := γ.toFun (s + (e - s) * u)
@@ -56,7 +48,6 @@ theorem subArc_toFun_OBDd (γ : SmoothEmbeddedBaseArc_EFE Bs) {s e : ℝ} (hs : 
     (he : e ≤ 1) (u : ℝ) : (subArc_OBDd γ s e hs hse he).toFun u = γ.toFun (s + (e - s) * u) :=
   rfl
 
-/-- The image of the sub-arc is the image of `[s, e]`. -/
 theorem image_subArc_OBDd (γ : SmoothEmbeddedBaseArc_EFE Bs) {s e : ℝ} (hs : 0 ≤ s)
     (hse : s < e) (he : e ≤ 1) :
     (subArc_OBDd γ s e hs hse he).toFun '' Icc 0 1 = γ.toFun '' Icc s e := by
@@ -72,7 +63,6 @@ theorem image_subArc_OBDd (γ : SmoothEmbeddedBaseArc_EFE Bs) {s e : ℝ} (hs : 
       congr 1
       ring
 
-/-- The end values of the sub-arc. -/
 theorem subArc_zero_OBDd (γ : SmoothEmbeddedBaseArc_EFE Bs) {s e : ℝ} (hs : 0 ≤ s)
     (hse : s < e) (he : e ≤ 1) : (subArc_OBDd γ s e hs hse he).toFun 0 = γ.toFun s := by
   change γ.toFun (s + (e - s) * 0) = γ.toFun s

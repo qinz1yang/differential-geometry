@@ -2,20 +2,6 @@ import DifferentialGeometry.Topology.VectorBundle.CircleBase.FrameAlong
 import DifferentialGeometry.Topology.Manifold.SmoothOrientation
 import DifferentialGeometry.Topology.VectorBundle.CircleBase.OrientationSign
 
-/-!
-# Orientation of the total space along the zero section over the circle (P1a, holonomy)
-
-`V` is a smooth rank-two bundle over `S¹ = AddCircle 1`, `oV` a smooth orientation of its total
-space (`DifferentialGeometry.Topology.Manifold.SmoothOrientation`). Along the zero section, a frame
-`u` along the covering line gives the tangent frame `(∂_t 0, vertical u₀, vertical u₁)`
-(`zeroSectionFrame`). In the chart at any zero-section point it has block form
-(`mfderiv_extChartAt_comp_zeroSectionFrame`), so whether its sign matches `oV` is locally constant
-(`eventually_orientation_sign_iff`). Comparing a frame with its own shift by one period
-(`frameShift`), which has the same tangent frame one period later (`zeroSectionFrame_frameShift`),
-gives the orientation relation: the holonomy of a frame along the line is a rotation
-(`planeDet_frameShift_pos`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -60,13 +46,11 @@ theorem extChartAt_totalSpace_apply (p z : TotalSpace F V)
   rw [(trivializationAt F V p.proj).coe_fst' he]
 
 variable (F V) in
-/-- The velocity at `t` of the zero section along the covering line. -/
 def circleZeroTangent (t : ℝ) : ℝ × F :=
   mfderiv 𝓘(ℝ, ℝ) (𝓘(ℝ, ℝ).prod 𝓘(ℝ, F))
     (fun s : ℝ => zeroSection F V (s : AddCircle (1 : ℝ))) t (1 : ℝ)
 
 variable (F) in
-/-- The vertical tangent vector at the zero of the fibre `V b` given by `v ∈ V b`. -/
 def verticalTangent (b : AddCircle (1 : ℝ)) (v : V b) : ℝ × F :=
   mfderiv 𝓘(ℝ, ℝ) (𝓘(ℝ, ℝ).prod 𝓘(ℝ, F)) (fun s : ℝ => (⟨b, s • v⟩ : TotalSpace F V)) 0 (1 : ℝ)
 
@@ -145,7 +129,6 @@ theorem mfderiv_extChartAt_verticalTangent (p : TotalSpace F V) {b : AddCircle (
 
 omit [FiniteDimensional ℝ F] [ContMDiffVectorBundle ∞ F V 𝓘(ℝ, ℝ)]
   [IsContMDiffRiemannianBundle 𝓘(ℝ, ℝ) ∞ F V] in
-/-- The chart derivative of the covering line does not vanish. -/
 theorem deriv_extChartAt_coe_ne_zero (b₀ : AddCircle (1 : ℝ)) {t : ℝ}
     (hc : ((t : ℝ) : AddCircle (1 : ℝ)) ∈ (chartAt ℝ b₀).source) :
     deriv (fun s : ℝ => extChartAt 𝓘(ℝ, ℝ) b₀ ((s : ℝ) : AddCircle (1 : ℝ))) t ≠ 0 := by
@@ -175,7 +158,6 @@ theorem deriv_extChartAt_coe_ne_zero (b₀ : AddCircle (1 : ℝ)) {t : ℝ}
 
 omit [FiniteDimensional ℝ F] [ContMDiffVectorBundle ∞ F V 𝓘(ℝ, ℝ)]
   [IsContMDiffRiemannianBundle 𝓘(ℝ, ℝ) ∞ F V] in
-/-- The chart derivative of the covering line is continuous where it is defined. -/
 theorem continuousOn_deriv_extChartAt_coe (b₀ : AddCircle (1 : ℝ)) :
     ContinuousOn (deriv (fun s : ℝ => extChartAt 𝓘(ℝ, ℝ) b₀ ((s : ℝ) : AddCircle (1 : ℝ))))
       ((fun s : ℝ => ((s : ℝ) : AddCircle (1 : ℝ))) ⁻¹' (chartAt ℝ b₀).source) := by
@@ -188,14 +170,12 @@ theorem continuousOn_deriv_extChartAt_coe (b₀ : AddCircle (1 : ℝ)) :
 
 omit [FiniteDimensional ℝ F] [VectorBundle ℝ F V] [ContMDiffVectorBundle ∞ F V 𝓘(ℝ, ℝ)]
   [IsContMDiffRiemannianBundle 𝓘(ℝ, ℝ) ∞ F V] in
-/-- Vertical tangent vectors along equal base points agree. -/
 theorem verticalTangent_cast {b b' : AddCircle (1 : ℝ)} (h : b = b') (v : V b) :
     verticalTangent F b' (cast (congrArg V h) v) = verticalTangent F b v := by
   subst h
   rfl
 
 omit [FiniteDimensional ℝ F] [IsContMDiffRiemannianBundle 𝓘(ℝ, ℝ) ∞ F V] in
-/-- The vertical tangent vector is linear in the fibre vector. -/
 theorem verticalTangent_add_smul (b : AddCircle (1 : ℝ)) (a a' : ℝ) (v w : V b) :
     verticalTangent F b (a • v + a' • w) =
       a • verticalTangent F b v + a' • verticalTangent F b w := by
@@ -217,7 +197,6 @@ theorem verticalTangent_add_smul (b : AddCircle (1 : ℝ)) (a a' : ℝ) (v w : V
 
 omit [FiniteDimensional ℝ F] [ContMDiffVectorBundle ∞ F V 𝓘(ℝ, ℝ)]
   [IsContMDiffRiemannianBundle 𝓘(ℝ, ℝ) ∞ F V] in
-/-- The zero-section velocity is periodic. -/
 theorem circleZeroTangent_add_one (t : ℝ) :
     circleZeroTangent F V (t + 1) = circleZeroTangent F V t := by
   let γ : ℝ → TotalSpace F V := fun s => zeroSection F V ((s : ℝ) : AddCircle (1 : ℝ))
@@ -244,8 +223,6 @@ theorem circleZeroTangent_add_one (t : ℝ) :
 omit [∀ b, NormedAddCommGroup (V b)] [∀ b, InnerProductSpace ℝ (V b)]
   [TopologicalSpace (TotalSpace F V)] [FiberBundle F V] [VectorBundle ℝ F V]
   [ContMDiffVectorBundle ∞ F V 𝓘(ℝ, ℝ)] [IsContMDiffRiemannianBundle 𝓘(ℝ, ℝ) ∞ F V] in
-/-- A block family `(c, 0), (0, f₀), (0, f₁)` with `c ≠ 0` and `f` independent has nonzero
-determinant. -/
 theorem det_block_ne_zero (b3 : Module.Basis (Fin 3) ℝ (ℝ × F)) {c : ℝ} (hc : c ≠ 0)
     {f₀ f₁ : F} (hf : ∀ s₀ s₁ : ℝ, s₀ • f₀ + s₁ • f₁ = 0 → s₀ = 0 ∧ s₁ = 0) :
     b3.det ![((c, 0) : ℝ × F), (0, f₀), (0, f₁)] ≠ 0 := by
@@ -275,7 +252,6 @@ theorem det_block_ne_zero (b3 : Module.Basis (Fin 3) ℝ (ℝ × F)) {c : ℝ} (
 omit [∀ b, NormedAddCommGroup (V b)] [∀ b, InnerProductSpace ℝ (V b)]
   [TopologicalSpace (TotalSpace F V)] [FiberBundle F V] [VectorBundle ℝ F V]
   [ContMDiffVectorBundle ∞ F V 𝓘(ℝ, ℝ)] [IsContMDiffRiemannianBundle 𝓘(ℝ, ℝ) ∞ F V] in
-/-- The determinant of a continuously varying family is continuous. -/
 theorem continuousAt_basis_det {X : Type*} [TopologicalSpace X]
     (b3 : Module.Basis (Fin 3) ℝ (ℝ × F)) {W : X → Fin 3 → ℝ × F} {x₀ : X}
     (hW : ∀ i, ContinuousAt (fun x => W x i) x₀) :
@@ -292,13 +268,11 @@ theorem continuousAt_basis_det {X : Type*} [TopologicalSpace X]
     exact (b3.coord i).continuous_of_finiteDimensional.continuousAt.comp (hW j)
   exact (continuous_id.matrix_det).continuousAt.comp hent
 
-/-- The tangent frame `(∂_t 0, vertical u₀, vertical u₁)` at the zero of the fibre over `t`. -/
 def zeroSectionFrame (u : Fin 2 → (t : ℝ) → V t) (t : ℝ) : Fin 3 → ℝ × F :=
   ![circleZeroTangent F V t, verticalTangent F (t : AddCircle (1 : ℝ)) (u 0 t),
     verticalTangent F (t : AddCircle (1 : ℝ)) (u 1 t)]
 
 omit [FiniteDimensional ℝ F] [IsContMDiffRiemannianBundle 𝓘(ℝ, ℝ) ∞ F V] in
-/-- In the chart at `p`, the tangent frame along the zero section has block form. -/
 theorem mfderiv_extChartAt_comp_zeroSectionFrame (p : TotalSpace F V)
     (u : Fin 2 → (t : ℝ) → V t) {t : ℝ}
     (he : ((t : ℝ) : AddCircle (1 : ℝ)) ∈ (trivializationAt F V p.proj).baseSet)
@@ -318,7 +292,6 @@ theorem mfderiv_extChartAt_comp_zeroSectionFrame (p : TotalSpace F V)
 
 omit [FiniteDimensional ℝ F] [ContMDiffVectorBundle ∞ F V 𝓘(ℝ, ℝ)]
   [IsContMDiffRiemannianBundle 𝓘(ℝ, ℝ) ∞ F V] in
-/-- A trivialization keeps an orthonormal pair independent. -/
 theorem trivialization_pair_independent (b' : AddCircle (1 : ℝ)) {b : AddCircle (1 : ℝ)}
     (hb : b ∈ (trivializationAt F V b').baseSet) {y : Fin 2 → V b} (hy : Orthonormal ℝ y) :
     ∀ s₀ s₁ : ℝ, s₀ • ((trivializationAt F V b') ⟨b, y 0⟩).2 +
@@ -339,10 +312,6 @@ theorem trivialization_pair_independent (b' : AddCircle (1 : ℝ)) {b : AddCircl
   exact LinearIndependent.pair_iff.mp hli s₀ s₁ h0
 
 omit [IsContMDiffRiemannianBundle 𝓘(ℝ, ℝ) ∞ F V] in
-/-- **Local constancy of the orientation sign along the zero section.** For a smooth orthonormal
-frame `u` along the line on an open `U` and `t₀ ∈ U`, the tangent frame
-`(∂_t 0, vertical u₀, vertical u₁)` at the zero over `t₀` is a basis, and whether its sign agrees
-with the total-space orientation does not change near `t₀`. -/
 theorem eventually_orientation_sign_iff
     (oV : DifferentialGeometry.Topology.Manifold.SmoothOrientation (𝓘(ℝ, ℝ).prod 𝓘(ℝ, F))
       (TotalSpace F V))
@@ -398,14 +367,12 @@ theorem eventually_orientation_sign_iff
     have := orientation_sign_iff_map (β₀ := β₀) (D t h1 h2).toLinearEquiv
       (o := oV.1 (zeroSection F V (q t))) (hY t ht h1 h2)
     rwa [hcomp t h1 h2] at this
-  -- the chart orientation is locally constant
   have hlc := oV.2 p
   have hev := hlc.eventually_eq ⟨zeroSection F V (q t₀), hmem t₀ ht₀1 ht₀2⟩
   rw [nhds_subtype_eq_comap, Filter.eventually_comap] at hev
   have hzs : Continuous (fun t : ℝ => zeroSection F V (q t)) :=
     (contMDiff_zeroSection ℝ V (n := ∞) (IB := 𝓘(ℝ, ℝ))).continuous.comp hq
   have hevΩ := (hzs.tendsto t₀).eventually hev
-  -- the sign of the chart determinant is locally constant
   have hgcont : ContinuousAt (fun t => b3.det (W t)) t₀ := by
     refine continuousAt_basis_det b3 fun i => ?_
     have hsec : ∀ j, ContinuousAt (fun t : ℝ => e (⟨q t, u j t⟩ : TotalSpace F V)) t₀ := by
@@ -441,7 +408,6 @@ omit [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
   [∀ b, InnerProductSpace ℝ (V b)] [TopologicalSpace (TotalSpace F V)] [FiberBundle F V]
   [VectorBundle ℝ F V] [ContMDiffVectorBundle ∞ F V 𝓘(ℝ, ℝ)]
   [IsContMDiffRiemannianBundle 𝓘(ℝ, ℝ) ∞ F V] in
-/-- Transport along an equality of base points does not change the total-space point. -/
 theorem totalSpace_mk_cast {b b' : AddCircle (1 : ℝ)} (h : b = b') (v : V b) :
     (⟨b', cast (congrArg V h) v⟩ : TotalSpace F V) = ⟨b, v⟩ := by
   subst h
@@ -450,7 +416,6 @@ theorem totalSpace_mk_cast {b b' : AddCircle (1 : ℝ)} (h : b = b') (v : V b) :
 omit [FiniteDimensional ℝ F] [TopologicalSpace (TotalSpace F V)] [FiberBundle F V]
   [VectorBundle ℝ F V] [ContMDiffVectorBundle ∞ F V 𝓘(ℝ, ℝ)]
   [IsContMDiffRiemannianBundle 𝓘(ℝ, ℝ) ∞ F V] in
-/-- Transport along an equality of base points preserves inner products. -/
 theorem inner_cast_cast {b b' : AddCircle (1 : ℝ)} (h : b = b') (v w : V b) :
     ⟪cast (congrArg V h) v, cast (congrArg V h) w⟫_ℝ = ⟪v, w⟫_ℝ := by
   subst h
@@ -461,8 +426,6 @@ theorem coe_sub_one_eq (t : ℝ) :
   rw [AddCircle.coe_sub, AddCircle.coe_period, sub_zero]
 
 variable (V) in
-/-- The frame along the line shifted by one period: `(shift u)(t) = u(t - 1)`, transported to the
-fibre over `t`. -/
 def frameShift (u : Fin 2 → (t : ℝ) → V t) : Fin 2 → (t : ℝ) → V t :=
   fun i t => cast (congrArg V (coe_sub_one_eq t)) (u i (t - 1))
 
@@ -477,7 +440,6 @@ theorem totalSpace_frameShift (u : Fin 2 → (t : ℝ) → V t) (i : Fin 2) (t :
 
 omit [FiniteDimensional ℝ F] [VectorBundle ℝ F V] [ContMDiffVectorBundle ∞ F V 𝓘(ℝ, ℝ)]
   [IsContMDiffRiemannianBundle 𝓘(ℝ, ℝ) ∞ F V] in
-/-- The shifted frame is smooth and orthonormal on the shifted set. -/
 theorem frameShift_smooth {U : Set ℝ} {u : Fin 2 → (t : ℝ) → V t}
     (hu : ∀ i, ContMDiffOn 𝓘(ℝ, ℝ) (𝓘(ℝ, ℝ).prod 𝓘(ℝ, F)) ∞
       (fun t : ℝ => (⟨(t : AddCircle (1 : ℝ)), u i t⟩ : TotalSpace F V)) U)
@@ -499,7 +461,6 @@ theorem frameShift_smooth {U : Set ℝ} {u : Fin 2 → (t : ℝ) → V t}
 
 omit [FiniteDimensional ℝ F] [ContMDiffVectorBundle ∞ F V 𝓘(ℝ, ℝ)]
   [IsContMDiffRiemannianBundle 𝓘(ℝ, ℝ) ∞ F V] in
-/-- The tangent frame of the shifted frame one period later is the original tangent frame. -/
 theorem zeroSectionFrame_frameShift (u : Fin 2 → (t : ℝ) → V t) (t : ℝ) :
     zeroSectionFrame (F := F) (frameShift V u) (t + 1) = zeroSectionFrame (F := F) u t := by
   have key : ∀ (j : Fin 2) (r : ℝ), r = t →
@@ -520,8 +481,6 @@ theorem zeroSectionFrame_frameShift (u : Fin 2 → (t : ℝ) → V t) (t : ℝ) 
     exact key 1 (t + 1 - 1) (by ring) (coe_sub_one_eq (t + 1))
 
 omit [FiniteDimensional ℝ F] [IsContMDiffRiemannianBundle 𝓘(ℝ, ℝ) ∞ F V] in
-/-- **Comparison of two frames at one point.** If the orientation-sign statements of two orthonormal
-frames at the same point agree, their orientation determinant is positive. -/
 theorem planeDet_pos_of_sign_iff (hF : Module.finrank ℝ F = 2)
     {ι : Type*} [Fintype ι] [DecidableEq ι] (β₀ : Module.Basis ι ℝ (ℝ × F))
     (b3 : Module.Basis (Fin 3) ℝ (ℝ × F)) (o : Orientation ℝ (ℝ × F) ι)
@@ -564,10 +523,6 @@ theorem planeDet_pos_of_sign_iff (hF : Module.finrank ℝ F = 2)
   · exact hpos
 
 omit [IsContMDiffRiemannianBundle 𝓘(ℝ, ℝ) ∞ F V] in
-/-- **The holonomy of a frame along the line is a rotation.** If the total space of the rank-two
-bundle is orientable, a smooth orthonormal frame `u` along the covering line on `(a, T)` returns
-after one period with positive orientation determinant: for `a < t₁` and `t₁ + 1 < T`, the frame
-`u(t₁)`, transported to `t₁ + 1`, and `u(t₁ + 1)` have `planeDet > 0`. -/
 theorem planeDet_frameShift_pos (hF : Module.finrank ℝ F = 2)
     (oV : DifferentialGeometry.Topology.Manifold.SmoothOrientation (𝓘(ℝ, ℝ).prod 𝓘(ℝ, F))
       (TotalSpace F V))

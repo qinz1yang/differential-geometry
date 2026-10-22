@@ -3,14 +3,6 @@ import DifferentialGeometry.Geometry.Connection.TensorNabla.Regularity.Tensor0S
 import DifferentialGeometry.Geometry.Connection.TensorNabla.FixedChart.Models
 import DifferentialGeometry.Geometry.Connection.TensorNabla.Connection.Tangent
 
-/-!
-# Leibniz evaluation of the metric covariant derivative of an arbitrary section
-
-`metricCovariantDerivative` is defined for every section, not only smooth ones. When the chart
-representative at the base point is differentiable there, its evaluation on smooth vector fields
-is the usual Leibniz expression; only the chart at the base point enters.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -133,9 +125,6 @@ private theorem finiteJet_eval_center_eq_mvfderiv {s : ℕ}
   rw [hpair.mfderiv]
   rfl
 
-/-- **Leibniz evaluation (G1.a).** For an arbitrary section `T` whose chart representative at
-`x₀` is differentiable there, `∇T(x₀)` evaluated on smooth vector fields is the derivative of the
-contraction minus the connection terms. -/
 theorem metricCovariantDerivative_apply_smooth_slots (G : SmoothRiemannianMetric I M) {s : ℕ}
     (T : (x : M) → Tensor0SSpace s I x) (x₀ : M)
     (hT : DifferentiableWithinAt ℝ

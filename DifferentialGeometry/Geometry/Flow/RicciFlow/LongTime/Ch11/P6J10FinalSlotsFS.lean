@@ -1,15 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HsepTwinHSX
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6J10FinalTransFS
 
-/-!
-# FSUP W2-B：J10 包 ⇒ `hsurvive` / `hextend`（Hs 帧，无 K 搬运，`_FS`）
-
-`drvSlots_K_of_J10_sepT_HSX`（`P6HsepTwinHSX`）的 Hs 帧版：前提逐字（`H G s t` 保持一般，final 实例化在调用点），
-结论是 Hs 帧的 `hsurvive` / `hextend` 槽（`hsurvive_K_of_final_FS` / `hextend_K_of_final_FS` 的 `hE` 前提形），
-证明体 = 原证明去掉末尾 `eventPrefix` 搬运。PROVED（相对 J10 包前提）；无新 binder。生成器
-`build-logs/scratch/O-CH11-FSUP/gen/g2_slots.py`（切片 `P6HsepTwinHSX.lean:528–618`）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -18,20 +9,19 @@ open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
-open ObservedHistory (DepthExtendable)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (DepthExtendable)
 
 namespace ObservedHistory
 
-/-- **J10 包 ⇒ Hs 帧 `hsurvive` / `hextend`（`_FS`，PROVED 相对 J10 包前提）**。 -/
 theorem drvSlots_Hs_of_J10_sepT_FS
     {Ctime : ℝ≥0} {phi : ℝ → ℝ}
     (hphi : Perelman.AdmissiblePinchingFunction phi)
@@ -101,7 +91,7 @@ theorem drvSlots_Hs_of_J10_sepT_FS
         (Hs n).HasSpatialCanonicalTimeControl eps C1' C2' Ctime' v z)
     (hwin : ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, (aSeed n : ℝ) ≤ ts n - T / R n)
     {r : ℝ} (hC2 : 0 ≤ C2') (hr : 0 < r)
-    (hsmall : ∀ n, GC.LongTime.hasSmallParabolicCurvature (Hs n) (Tn n) (pT n) r)
+    (hsmall : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Hs n) (Tn n) (pT n) r)
     (hclock : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - r ^ 2)
     (a₀X : ℕ → ℝ) (ha₀X : ∀ n, 0 ≤ a₀X n)
     (hpinX : ∀ n (τ : Icc (0 : ℝ) (Hs n).horizon) (x : ((Hs n).stageAt τ).Carrier),
@@ -164,4 +154,4 @@ theorem drvSlots_Hs_of_J10_sepT_FS
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -742,5 +742,4 @@ theorem abelianizationHomotopyGroupOne_equiv_of_hurewiczOne (x : X)
     rw [MonoidHom.mem_ker] at ha
     exact hker a (by simpa [hurewiczSphereMonoidHom] using ha)
 
-
 end DifferentialGeometry.Topology

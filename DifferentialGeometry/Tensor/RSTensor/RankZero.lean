@@ -5,7 +5,6 @@ namespace Tensor0SBundle
 
 noncomputable section
 
-
 open Bundle Set IsManifold ContinuousLinearMap
 open scoped Manifold Topology Bundle ContDiff
 

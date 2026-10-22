@@ -1,15 +1,13 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.FlowReduction
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.RampFrontierData
 
-
-
 noncomputable section
 
 open Bundle Manifold Set MeasureTheory
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+namespace DifferentialGeometry.RicciFlow.Extinction.Families
 
 open Surgery.Topology Width CurveShortening
 
@@ -279,4 +277,4 @@ theorem rampFamilyProjectedDeformation_zero
   exact absurd (hdata p).2.1
     (not_isRampOn_zero_of_nonempty (solutions p) B.family.metric ⟨a, le_rfl, B.lt.le⟩)
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+end DifferentialGeometry.RicciFlow.Extinction.Families

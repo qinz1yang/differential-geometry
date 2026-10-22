@@ -3,13 +3,6 @@ import DifferentialGeometry.Geometry.Collapse.RiemannianOutwardPoint
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.Defs
 import DifferentialGeometry.Geometry.Metric.Euclidean
 
-/-!
-# Actual minimizing segments lift inside a buffered source ball
-
-The same partial diffeomorphism and its two metric bounds control every point of the original
-intrinsic minimizing geodesic. No confinement or lifted-curve hypothesis is needed.
--/
-
 set_option autoImplicit false
 
 noncomputable section

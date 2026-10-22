@@ -1,8 +1,6 @@
 import DifferentialGeometry.Analysis.InnerProductSpace.NearestNormalEquationAllJets
 import DifferentialGeometry.Analysis.InnerProductSpace.NearestTangentCorrectionJets
 
-/-! Uniform higher tangent corrections for the prescribed whole-target nearest map. -/
-
 set_option autoImplicit false
 noncomputable section
 open Set Metric Filter

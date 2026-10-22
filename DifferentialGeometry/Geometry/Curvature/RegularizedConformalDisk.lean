@@ -1,12 +1,6 @@
 import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Regularization.Boundary
 import DifferentialGeometry.Geometry.Curvature.ConformalGaussBonnet
 
-
-
-
-
-
-
 noncomputable section
 
 open Set MeasureTheory InnerProductSpace Bundle Manifold
@@ -16,13 +10,11 @@ namespace DifferentialGeometry.Geometry
 
 open DifferentialGeometry.Analysis DifferentialGeometry
 
-
 def regularizedConformalMetric (a f : ℂ → ℝ)
     (ha : ContDiff ℝ ∞ a) (hf : ContDiff ℝ ∞ f) (han : ∀ z, 0 ≤ a z)
     (ε : ℝ) (hε : ε ≠ 0) : SmoothRiemannianMetric 𝓘(ℝ, ℂ) ℂ :=
   conformalEuclideanMetric (regularizedConformalLogFactor a f ε)
     (contDiff_regularizedConformalLogFactor ha hf han hε)
-
 
 theorem regularizedConformalMetric_inner {a f : ℂ → ℝ}
     (ha : ContDiff ℝ ∞ a) (hf : ContDiff ℝ ∞ f) (han : ∀ z, 0 ≤ a z)
@@ -31,8 +23,6 @@ theorem regularizedConformalMetric_inner {a f : ℂ → ℝ}
       regularizedConformalCoefficient a f ε z * inner ℝ v w := by
   rw [regularizedConformalMetric, conformalEuclideanMetric_inner,
     exp_two_regularizedConformalLogFactor (han z) hε]
-
-
 
 theorem regularizedConformalMetric_curvatureDensity {a f : ℂ → ℝ}
     (ha : ContDiff ℝ ∞ a) (hf : ContDiff ℝ ∞ f) (han : ∀ z, 0 ≤ a z)
@@ -48,8 +38,6 @@ theorem regularizedConformalMetric_curvatureDensity {a f : ℂ → ℝ}
       (hf.contDiffAt.of_le (ENat.natCast_le_of_coe_top_le_withTop le_rfl 2)) (han z) hε]
   ring
 
-
-
 theorem regularizedConformalMetric_curvatureDensity_le {a f : ℂ → ℝ}
     (ha : ContDiff ℝ ∞ a) (hf : ContDiff ℝ ∞ f) (han : ∀ z, 0 ≤ a z)
     {ε : ℝ} (hε : ε ≠ 0) (z : ℂ) :
@@ -64,8 +52,6 @@ theorem regularizedConformalMetric_curvatureDensity_le {a f : ℂ → ℝ}
     (ha.contDiffAt.of_le (ENat.natCast_le_of_coe_top_le_withTop le_rfl 2))
     (hf.contDiffAt.of_le (ENat.natCast_le_of_coe_top_le_withTop le_rfl 2))
     (Filter.Eventually.of_forall han) hε
-
-
 
 theorem regularizedConformalMetric_boundaryDensity {a f : ℂ → ℝ}
     (ha : ContDiff ℝ ∞ a) (hf : ContDiff ℝ ∞ f) (han : ∀ z, 0 ≤ a z)

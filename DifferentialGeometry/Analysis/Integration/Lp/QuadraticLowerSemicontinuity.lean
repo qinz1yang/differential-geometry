@@ -94,8 +94,6 @@ theorem tendsto_integral_bilinear_of_weak
   simpa only [integralBilinearLpRight, ContinuousLinearMap.coe_mk',
     LinearMap.coe_mk, AddHom.coe_mk, sub_add_cancel, zero_add] using herr.add hfixed
 
-
-
 theorem isBoundedUnder_integral_quadratic_of_weak
     (B : ℕ → P → X →L[ℝ] X →L[ℝ] ℝ)
     (hB : ∀ n x y, AEStronglyMeasurable (fun t => B n t x y) μ)
@@ -211,7 +209,6 @@ namespace MeasureTheory
 variable {P X : Type*} [MeasurableSpace P] {μ : Measure P}
   [NormedAddCommGroup X] [NormedSpace ℝ X]
 
-
 private theorem norm_integral_dual_apply_le
     (W : Lp (X →L[ℝ] ℝ) 2 μ) (u : Lp X 2 μ) :
     ‖∫ t, W t (u t) ∂μ‖ ≤ ‖W‖ * ‖u‖ := by
@@ -225,7 +222,6 @@ private theorem norm_integral_dual_apply_le
     (fun _ _ => aestronglyMeasurable_const) zero_le_one
     (Eventually.of_forall fun _ => hB) W u
   simpa only [one_mul, B, ContinuousLinearMap.flip_apply, ContinuousLinearMap.apply_apply] using h
-
 
 theorem tendsto_integral_bilinear_of_weak_of_ae_tendsto
     (B : ℕ → P → X →L[ℝ] X →L[ℝ] ℝ) (B₀ : P → X →L[ℝ] X →L[ℝ] ℝ)
@@ -290,7 +286,6 @@ theorem tendsto_integral_bilinear_of_weak_of_ae_tendsto
   simpa only [F, integralBilinearLpRight, ContinuousLinearMap.coe_mk',
     LinearMap.coe_mk, AddHom.coe_mk,
     sub_add_cancel, zero_add] using herr.add hfixed
-
 
 theorem integral_quadratic_le_liminf_of_weak_of_ae_tendsto
     (B : ℕ → P → X →L[ℝ] X →L[ℝ] ℝ) (B₀ : P → X →L[ℝ] X →L[ℝ] ℝ)

@@ -1,26 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6PickedBallFixedC11PB
 
-/-!
-# hgrad ⇐ hgood + 窗口 seed closure（O-CH11-PICKBALL G4，后缀 `_C11PB`）
-
-`SpatialCanonicalWitness` 自带 `gradient` 字段（`|dR| ≤ C2 R^{3/2}`），故 hUside 的梯度半
-`PickedBallGrad_C11PB` 不需要独立的 canonical 梯度估计：只要窗口 `[v − β/q, v)` 上球点处 selection 的
-`HgoodCg_C11SH` 可用，即球点在那些时刻的 **seed-distance closure**。本文件把它登记成精确的 binder：
-* `PickedBallWindowSeed_C11PB β Rad qthr K j v w O D`（**hseed**，PROVISIONAL）：`B_v(w, Rad/√q)` 的点
-  `x`、`v′ ∈ (time j⁻, v)`、`v − β/q ≤ v′`、`R(v′, x) > qthr` ⇒ `d_{v′}(O, x) ≤ D`
-  （`O` = seed 点，`D = dσ + L/√R_n`）。
-  这就是 first-exit closure 的窗口形；owner = SHALLOW-TOOLS M1 / DIST（输入 = G1 `SurvivalOrCap` 的 Rm 界，
-  距离畸变 `e^{C Λ β}`；不得走 `hscalU` / M4 循环路线）。
-* `pickedBallGrad_of_hgood_C11PB`（PROVED）：hgood + hseed + 时间域 + `C2 ≤ Cgrad` ⇒
-  `PickedBallGrad_C11PB`。
-* `ObservedHistory.shallowSliceRC_of_pickedBall_seed_C11PB`（consumer，PROVISIONAL）：G3 的 SHALLOW T1
-  定理，`hgradPB` 换成 `hseedPB`（同一量词前缀）+ `hC2`；时间域 `aSeed ≤ v − θ₀/R(v,w)`
-  （`hwin (θ₀ − σ₁)`）、`σ − L²/R_n ≤ v − θ₀/R(v,w)`（`L ≥ max 1 (θ₀ − σ₁)`）eventually。
-  T1 的 U 侧 binder 只剩 **hseed + hκ**。
-非循环：只 import G3（→ G1–G2、KSW2 G4）；不经 hscalU / hclosG / hclosC / hUVC 生产者 / CanonicalLateCore /
-hspine。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -28,19 +7,15 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
-/-- **hseed（`_C11PB`，PROVISIONAL binder）**：窗口 seed-distance closure。球 `B_v(w, Rad/√q)`
-（`q = R(v, w)`）的点 `x` 在 `v′ ∈ (time j⁻, v)`、`v − β/q ≤ v′`、`R(v′, x) > qthr` 时 `d_{v′}(O, x) ≤ D`
-（`K.event j` incoming metric；`O` 为 seed 点在 stage `j⁻` 的位置）。owner = SHALLOW-TOOLS M1 / DIST
-（first-exit，输入 = G1 `PickedBallSurvivalOrCap` 的整球存活与 Rm 界）。 -/
 def PickedBallWindowSeed_C11PB (β Rad qthr : ℝ) (K : RetainedCoreHistory.{u})
     (j : Fin K.eventCount) (v : ℝ) (w : (K.stage j.castSucc).Carrier)
     (O : (K.stage j.castSucc).Carrier) (D : ℝ≥0∞) : Prop :=
@@ -51,16 +26,12 @@ def PickedBallWindowSeed_C11PB (β Rad qthr : ℝ) (K : RetainedCoreHistory.{u})
     qthr < (K.toHistory.event j).incoming.flow.scalar v' x →
     riemannianEDistOf ((K.toHistory.event j).incoming.flow.base.metric v') O x ≤ D
 
-/-- **inhabitant（`_C11PB`）**：`Rad = 0` 时球空，hseed 平凡成立（定义一致性检查）。 -/
 theorem pickedBallWindowSeed_zero_C11PB (β qthr : ℝ) (K : RetainedCoreHistory.{u})
     (j : Fin K.eventCount) (v : ℝ) (w O : (K.stage j.castSucc).Carrier) (D : ℝ≥0∞) :
     PickedBallWindowSeed_C11PB β 0 qthr K j v w O D := by
   intro x hx
   simp [riemannianBallOf] at hx
 
-/-- **hgrad ⇐ hgood + hseed（`_C11PB`，PROVED）**：窗口 `[v − β/q, v)` 上球点 `x` 在 `R(v′, x) > Cg·R_n` 处，
-hseed 把 `x` 放进 hgood 的 seed 域（时间域由 `aSeed ≤ v − β/q`、`v ≤ σ`、`σ − L²/R_n ≤ v − β/q` 给出），
-hgood 给 `SpatialCanonicalWitness`，其 `gradient` 字段即 `|dR| ≤ C2 R^{3/2} ≤ Cgrad R^{3/2}`。 -/
 theorem pickedBallGrad_of_hgood_C11PB {Cg β : ℝ} {Cgrad : ℝ≥0} (K : ℕ → RetainedCoreHistory.{u})
     {Tn aSeed σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon}
     {haT : ∀ n, aSeed n ≤ Tn n} {hsT : ∀ n, σ n ≤ Tn n} {has : ∀ n, aSeed n ≤ σ n}
@@ -138,10 +109,6 @@ theorem pickedBallGrad_of_hgood_C11PB {Cg β : ℝ} {Cgrad : ℝ≥0} (K : ℕ �
   exact (W.gradient ξ).trans (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right
     (mul_le_mul_of_nonneg_right hC2 hR0) (Real.sqrt_nonneg _)) (Real.sqrt_nonneg _))
 
-/-- **SHALLOW T1 ⇐ hgood + hseed + hκ（`_C11PB`，PROVISIONAL：binder `hseedPB` / `hκPB`）**：
-`shallowSliceRC_of_pickedBall_C11PB`（G3）的 `hgradPB` 由 `pickedBallGrad_of_hgood_C11PB` 从 `hseedPB`（同一
-量词前缀）+ `hgood` + `hC2` 产出；时间域：`R_n ≤ R(v, w)` ⇒ `θ₀/R(v, w) ≤ θ₀/R_n`，`aSeed ≤ σ − (θ₀ − σ₁)/R_n`
-（`hwin`），`θ₀ − σ₁ ≤ L²`（`L ≥ max 1 (θ₀ − σ₁)`），均 eventually。 -/
 theorem ObservedHistory.shallowSliceRC_of_pickedBall_seed_C11PB
     {θ₀ : ℝ} (hθ₀ : 0 < θ₀) (hθ₀2 : θ₀ ≤ 1 / 2)
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
@@ -290,4 +257,4 @@ theorem ObservedHistory.shallowSliceRC_of_pickedBall_seed_C11PB
   exact pickedBallGrad_of_hgood_C11PB K hgood hC2 n j' v hv2 h1 h2 w (by linarith) (by linarith)
     (by linarith) (hs j' v hv1 hv2 hvσ1 hvσ2 x₁ hx₁ hjσ tr h1 h2 w hw hzw hRw)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

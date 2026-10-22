@@ -4,39 +4,21 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCu
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.MetricCutCapScalarLower
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryPartition
 
-/-!
-# S-CH11-FIX8 port of astra `CapWindowActionRecentNode`（`PortC11P`）
-
-来源：donor `CapWindowActionRecentNode.lean`（Jui-Hui `chapter11-astra` @ `a73e4bdbfd`）。
-donor 文本在本树 elaboration / parse 失败。本 port 只有 elaboration 层面修补
-（no statement / definition / proof idea altered）：
-* 主定理的 `open … in` 与 docstring 的顺序对调（docstring 不能放在 `open … in` 前面）；
-* 补 `import …CapWindowActionC11X`：它用的
-  `exists_uniform_prepared_cap_birth_action_lower_bound_of_parabolicallyRmControlledBall_…`
-  （`…_with_window_scale_bound`）在本树是 EXT2 的 extension；
-* `obtain … := hcanonical` 会清掉 `hcanonical`（下一行还要用）：改 `:= id hcanonical`。
-
-原路径 `CapWindowActionRecentNode` 是只 import 本文件的 re-export shim。
--/
-
 set_option autoImplicit false
 noncomputable section
 
 open Set Filter Manifold MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman
 open scoped Manifold ContDiff Topology NNReal BigOperators
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 
 private local instance : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
 
 open DifferentialGeometry.Tensor0SBundle in
-/-- Fine quality is requested only for the actual cap at this node; later
-accuracy and derivative control are used only from its birth to the query.
-The selected prepared witness is evaluated in the original birth postmetric. -/
 theorem exists_uniform_cap_window_exclusion_of_raw_cap_requests_with_window_scale_bound
     (Aact E rTerm qDeriv a₀ ρ c Rbirth : ℝ) (Cderiv : ℝ≥0)
     (hE : 0 ≤ E) (hrTerm : 0 < rTerm) (hqDeriv : 0 < qDeriv)
@@ -299,4 +281,4 @@ theorem exists_uniform_regularCrossing_at_node_of_raw_cap_requests
     hstart.le hpc hδ hρp hlater hderiv b Dbig ζ m S hRadius hm hζ hcanonical hscaleEq
     ⟨xPast, hxPast.trans hRbirth, hwindowPoint.trans hpoint.symm⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

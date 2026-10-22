@@ -11,11 +11,11 @@ open Bundle Set Filter Manifold
 open DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Tensor.Multilinear
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open DifferentialGeometry.Tensor.Coordinates DifferentialGeometry.Geometry.Operator
 open scoped Manifold ContDiff Topology BigOperators
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 
 universe u
 variable {P : OrientedThreeStage.{u}} {a s : ℝ} {G : P.IncomingSlab a s}
@@ -167,7 +167,6 @@ theorem TerminalLimitMetric.exists_time_derivative_fields_clipped_convergence
   rw [hz, Real.dist_eq, sub_zero] at hh
   exact lt_of_le_of_lt (le_abs_self _) hh
 
-
 theorem TerminalLimitMetric.exists_time_derivative_fields_clipped_convergence_of_strongNecks
     (L : G.TerminalLimitMetric) {τ : ℕ → ℝ} (hτ : Tendsto τ atTop (𝓝[<] s))
     (x : G.terminalRegularOpen) (hx : 0 < metricScalarAt L.metric x)
@@ -296,7 +295,6 @@ theorem TerminalLimitMetric.exists_time_fields_clipped_neck_pullback_convergence
     linarith
   exact hpull.trans_lt ((mul_le_mul_of_nonneg_left hsum hD).trans_lt hsmall)
 
-
 theorem TerminalLimitMetric.exists_time_fields_clipped_neck_pullback_convergence_of_strongNecks
     (L : G.TerminalLimitMetric)
     {τ : ℕ → ℝ} (hτ : Tendsto τ atTop (𝓝[<] s))
@@ -359,4 +357,4 @@ theorem TerminalLimitMetric.exists_time_fields_clipped_neck_pullback_convergence
 
 end NeckPullback
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab

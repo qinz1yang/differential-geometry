@@ -1,16 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6J11StayDrvJ11S
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6PickedBallKappaC11PK
 
-/-!
-# driver `hkappaC`（hPN interior 中心）⇐ driver records 包 + FRESH（无 `hfamT`；O-CH11-J11STAY G7，`_J11S`）
-
-G2 `hkappaC_driver_interior_J11S` 的孪生：`hfamT` 换成 driver 在同一中心的 records 包（G4
-`hstayK_of_drv_J11S` 的输入，= DEPTH4C2 anyPos driver `recordsK / hsep / hT₀ / hcanK / hacc / hrad /
-hord` 逐字形）+ pinching（任一全 records 族）；端点有限由 top gate `hdσ` 付；FRESH 以 K 帧形
-（`fresh_rescale_adapter_P6JA` 的输出）进入。结论 = driver `hkappaC` 槽逐字（`Hs = (KH ·).toHistory`、
-`ts = σ`、`ys = y`、`ρnc = 1/200`）。**`hkappaC_driver_of_drv_J11S`**（PROVED）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -18,24 +8,23 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 namespace ObservedHistory
 
-/-- **driver `hkappaC` ⇐ driver records 包 + FRESH（`_J11S`，PROVED）**。 -/
 theorem hkappaC_driver_of_drv_J11S {ε C1 C2 Cg : ℝ} {Ctime : ℝ≥0} (hC2 : 0 ≤ C2)
     (KH : ℕ → RetainedCoreHistory.{u})
     {Tn aSeed : ∀ k, Icc (0 : ℝ) (KH k).toHistory.horizon} {haT : ∀ k, aSeed k ≤ Tn k}
     {pT : ∀ k, ((KH k).toHistory.stageAt (Tn k)).Carrier}
     (hclock : ∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) (hone : ∀ k, 1 ≤ (aSeed k : ℝ))
-    (hsm : ∀ k, GC.LongTime.hasSmallParabolicCurvature (KH k).toHistory (Tn k) (pT k) 1)
+    (hsm : ∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (KH k).toHistory (Tn k) (pT k) 1)
     (seedTrace : ∀ k, BackwardPointTrace (KH k).toHistory ((KH k).toHistory.activeStage (aSeed k))
       ((KH k).toHistory.activeStage (Tn k)) ((KH k).toHistory.activeStage_mono (haT k)) (pT k))
     (σ : ∀ k, Icc (0 : ℝ) (KH k).toHistory.horizon)
@@ -153,47 +142,6 @@ theorem hkappaC_driver_of_drv_J11S {ε C1 C2 Cg : ℝ} {Ctime : ℝ≥0} (hC2 : 
     (tr.point ((KH k).toHistory.activeStage v) le_rfl ((KH k).toHistory.activeStage_mono hvt))
     hmem b hb0.le (by linarith) hctrl
 
-
-/-- **consumer（`_J11S`）**：本结论 = driver `hkappaC` 槽文本（`Hs := fun k => (KH k).toHistory`，
-`ts := σ`、`ys := y`、`ρnc := 1/200`；槽文本从 `P6DepthDriverAnyPosLocalP6DP4C2.lean` 抽取）。 -/
-example (KH : ℕ → RetainedCoreHistory.{u}) (σ : ∀ k, Icc (0 : ℝ) (KH k).toHistory.horizon)
-    (y : ∀ k, ((KH k).toHistory.stageAt (σ k)).Carrier) (R : ℕ → ℝ) (κ : ℝ)
-    (X :
-    ∀ φ : ℕ → ℕ, StrictMono φ → ∀ D T K : ℝ, 0 < D → 0 < T → 0 ≤ K →
-    (∀ᶠ n in map φ atTop, (KH n).toHistory.isTracedRegion (σ n) (y n)
-      (2 * D / Real.sqrt (R n)) (T / R n) (K * R n)) → ∀ᶠ n in map φ atTop,
-    ∀ x ∈ riemannianBallOf ((KH n).toHistory.stageMetric ((KH n).toHistory.activeStage (σ n))
-        (σ n)) (y n) (D / Real.sqrt (R n)),
-    ∀ (v : Icc (0 : ℝ) (KH n).toHistory.horizon) (hvt : v ≤ σ n), (σ n : ℝ) - T / R n ≤ v →
-    ∀ tr : BackwardPointTrace (KH n).toHistory ((KH n).toHistory.activeStage v)
-      ((KH n).toHistory.activeStage (σ n)) ((KH n).toHistory.activeStage_mono hvt) x,
-    ∀ r'' : ℝ, 0 < r'' → r'' ≤ (fun _ : ℕ => (1 : ℝ) / 200) n →
-      (KH n).toHistory.isParabolicallyRmControlledBall v
-        (tr.point ((KH n).toHistory.activeStage v) le_rfl
-          ((KH n).toHistory.activeStage_mono hvt)) r'' →
-      ENNReal.ofReal (κ * r'' ^ 3) ≤
-        Geometry.Collapse.ballVolume ((KH n).toHistory.stageMetric
-          ((KH n).toHistory.activeStage v) v)
-          (tr.point ((KH n).toHistory.activeStage v) le_rfl
-            ((KH n).toHistory.activeStage_mono hvt)) r'') :
-    let Hs : ℕ → ObservedHistory.{u} := fun k => (KH k).toHistory
-    ∀ φ : ℕ → ℕ, StrictMono φ → ∀ D T K : ℝ, 0 < D → 0 < T → 0 ≤ K →
-        (∀ᶠ n in map φ atTop, (Hs n).isTracedRegion (σ n) (y n) (2 * D / Real.sqrt (R n))
-          (T / R n) (K * R n)) → ∀ᶠ n in map φ atTop,
-        ∀ x ∈ riemannianBallOf ((Hs n).stageMetric ((Hs n).activeStage (σ n)) (σ n)) (y n)
-            (D / Real.sqrt (R n)),
-        ∀ (v : Icc (0 : ℝ) (Hs n).horizon) (hvt : v ≤ σ n), (σ n : ℝ) - T / R n ≤ v →
-        ∀ tr : BackwardPointTrace (Hs n) ((Hs n).activeStage v) ((Hs n).activeStage (σ n))
-          ((Hs n).activeStage_mono hvt) x,
-        ∀ r'' : ℝ, 0 < r'' → r'' ≤ (fun _ : ℕ => (1 : ℝ) / 200) n →
-          (Hs n).isParabolicallyRmControlledBall v
-            (tr.point ((Hs n).activeStage v) le_rfl ((Hs n).activeStage_mono hvt)) r'' →
-          ENNReal.ofReal (κ * r'' ^ 3) ≤
-            Geometry.Collapse.ballVolume ((Hs n).stageMetric ((Hs n).activeStage v) v)
-              (tr.point ((Hs n).activeStage v) le_rfl ((Hs n).activeStage_mono hvt)) r'' := by
-  intro Hs
-  exact X
-
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

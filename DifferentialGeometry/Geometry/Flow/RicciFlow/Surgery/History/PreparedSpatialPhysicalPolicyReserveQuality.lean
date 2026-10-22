@@ -1,38 +1,18 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialPhysicalPolicy
 
-/-!
-# S-CH11-FIX12 patched-at-path `PreparedSpatialPhysicalPolicyReserveQuality`
-
-来源：donor `PreparedSpatialPhysicalPolicyReserveQuality.lean`（Jui-Hui `chapter11-astra` @
-`a73e4bdbfd`）。donor 文本在本树 elaboration 失败；本文件只有 elaboration 层面修补（no statement /
-definition / proof idea altered；不加 `set_option`）。patched-at-path：下游
-`PreparedSpatialBirthVolumeOrReserve` 对它做 `open private … from` 原路径，故不做 PortC11P + shim
-（原路径文本 = 本文件）：
-* 6 个陈述里裸名 `volume`（`IntervalIntegrable … volume`）在本树 unknown identifier
-  （autoImplicit false；同 `PreparedSpatialPhysicalPolicy`）→ `MeasureTheory.volume`（折行）。
-* S-CH11-HCOF（statement 级新增，非 elaboration 修补）：private
-  `prepared_spatial_closed_physical_request_chains_with_window_scale_bound` 的 `request` 换成共尾
-  request `preparedSpatialCofinalRequest request₀`（`E → ∞` 时 `εcut → 0`、`Dcut → ∞`、`mcut → ∞`），
-  ∃ 陈述在 `hRequest` 后多带一个共尾子句 `hCof`；`hWindowScale / hWindow / hSupport` 对更严的
-  request 单调（`req.2.1 ≤ Dbig → req.2.2.1 ≤ m → ζ ≤ req.1` 都在前件），逐个提升；
-  public `…_at_closed_poles` 只改 obtain 模式（`_hCof`）。
--/
-
 set_option autoImplicit false
 noncomputable section
 
-open Set Filter DifferentialGeometry DifferentialGeometry.PDE.RicciFlow
+open Set Filter DifferentialGeometry DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.RicciFlow.Perelman
 open scoped Manifold ContDiff NNReal ENNReal Topology BigOperators
 
-namespace GC.GeneralFlow
+namespace DifferentialGeometry.RicciFlow.Surgery
 universe u
 
-/-- S-CH11-HCOF：共尾 request。`request` 换成 `(min ε (E + 1)⁻¹, max D E, max m ⌈E⌉₊, δ)`，
-于是 `E → ∞` 时 `εcut → 0`、`Dcut → ∞`、`mcut → ∞`（`δ` 分量不变）；四个子句对更严的 request 单调。 -/
 def preparedSpatialCofinalRequest
     (request : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ × ℝ × ℕ × ℝ) : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ × ℝ × ℕ × ℝ :=
   fun Aact E rTerm qDeriv ρ =>
@@ -41,7 +21,6 @@ def preparedSpatialCofinalRequest
       max (request Aact E rTerm qDeriv ρ).2.2.1 ⌈E⌉₊,
       (request Aact E rTerm qDeriv ρ).2.2.2)
 
-/-- One closed-pole physical request and one genuine chain retain the same class quality and callbacks. -/
 private theorem prepared_spatial_closed_physical_request_chains_with_window_scale_bound
     (Dstar εReserve : ℝ) (hDstar : 0 < Dstar) (hεReserve : 0 < εReserve) :
     ∃ Cdist : ℝ≥0, 1 ≤ Cdist ∧ ∃ constants : ClosedBirthConstants,
@@ -70,7 +49,7 @@ private theorem prepared_spatial_closed_physical_request_chains_with_window_scal
       (∀ (Aact Ebound rTerm qDeriv ρ : ℝ),
     0 ≤ Ebound → 0 < rTerm → 0 < qDeriv → 0 < ρ →
   let req := request Aact Ebound rTerm qDeriv ρ
-  ∀ {P Q : OrientedThreeStage.{u}} {a s : ℝ} (event : MetricCutCapEvent P Q a s)
+  ∀ {P Q : OrientedThreeStage.{u}} {a s : ℝ} (event : Topology.MetricCutCapEvent P Q a s)
     {fixed : StaticCapScaffold} {Dbig ζ : ℝ} {m : ℕ},
     req.2.1 ≤ Dbig → req.2.2.1 ≤ m → ζ ≤ req.1 →
     ∀ {b : event.RetainedBoundaryIndex}
@@ -619,7 +598,6 @@ theorem exists_prepared_spatial_physical_request_chains_with_cap_exclusion_and_r
     hRadiusConstant, hFit, hBaseQuality, hDistance, request,
     hrequest, hcapExclusion, hsupport, hChain⟩
 
-/-- One physical request and one genuine chain retain class quality and both action callbacks. -/
 theorem exists_prepared_spatial_physical_request_chains_with_cap_exclusion_and_reserve_quality
     (Dstar εReserve : ℝ) (hDstar : 0 < Dstar) (hεReserve : 0 < εReserve) :
     ∃ Cdist : ℝ≥0, 1 ≤ Cdist ∧ ∃ constants : ClosedBirthConstants,
@@ -870,4 +848,4 @@ theorem exists_prepared_spatial_physical_request_chains_with_cap_exclusion_and_r
   exact hsupport H parameters records hrecenter hfixed hscalar t p x r A hr hA hT hseed
     aSeed hSeedTime hSeedClock seedTrace a has hat v hv hhalf hclock
 
-end GC.GeneralFlow
+end DifferentialGeometry.RicciFlow.Surgery

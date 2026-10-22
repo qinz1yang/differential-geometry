@@ -5,7 +5,6 @@ set_option autoImplicit false
 
 noncomputable section
 
-
 universe u uE uH
 
 namespace DifferentialGeometry
@@ -119,7 +118,6 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H}
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
 variable [IsManifold I ∞ M]
-
 
 noncomputable def normalFrame (g : SmoothRiemannianMetric I M) (x : M) :
     E ≃L[Real] TangentSpace I x := by

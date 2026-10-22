@@ -12,7 +12,7 @@ noncomputable section
 open Set Filter Manifold
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff Topology ENNReal
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 
 theorem exists_uniform_positive_standard_tip_ricci_bound
@@ -132,4 +132,4 @@ theorem exists_uniform_standard_tip_ricci_lower_bound_of_metric_close
   convert hbudget using 1
   ring
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

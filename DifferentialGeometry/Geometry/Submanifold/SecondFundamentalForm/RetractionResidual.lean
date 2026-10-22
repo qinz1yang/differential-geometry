@@ -36,7 +36,6 @@ private theorem covariantAcceleration_opens_eq_deriv_deriv_add
         (deriv (fun s => (c s : F)) t) (c t))
   simpa only [tangentSpaceModelContinuousLinearEquiv_apply] using h
 
-
 variable {E H M : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -159,7 +158,6 @@ theorem retraction_christoffel_residual_fderiv_eq_zero_open
   dsimp [P] at h ⊢
   rw [hvel]
   exact h
-
 
 theorem retraction_christoffel_residual_eq_zero_of_extension
     (g : SmoothRiemannianMetric I M) {U : TopologicalSpace.Opens F}

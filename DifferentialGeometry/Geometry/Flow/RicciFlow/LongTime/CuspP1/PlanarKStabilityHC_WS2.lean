@@ -3,15 +3,6 @@ import DifferentialGeometry.Geometry.MinimalSurface.Variation.UnitNormalWS2
 import DifferentialGeometry.Geometry.Curvature.ConformalScalarPlaneWS2
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.RegularStabilityHC_WS
 
-/-!
-# S-W-STAB-2 G4 consumer（Route W）：`_HC2` 盘共形 stability 的平面 `K_Σ` 形式（c3 的 (1)(2)(3)）
-
-K16b：`_HC2` 给出的 Morrey disk `q`（开单位盘 `D` 上 `mfderiv` 单射）。无 `ν` 参数（G2），
-`K_Σ` 用平面公式（G4 `scalarCurv_pullback_conformal_WS2`）：`∃ VJ ∈ C^∞(D)`，
-`VJ z ≤ −Δ(log λ)(z)/(2λ(z)) − R(Q z)/2`（`λ = diskMapConformalCoefficient G Q`，`C^∞`、`> 0`），且
-`∀ Ω ⊆ D`，`∀ ψ ∈ C_c^∞(Ω)`，`0 ≤ ∫_Ω ‖dψ‖² + λ·VJ·ψ²`。
--/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -20,7 +11,7 @@ open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geo
 open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.MinimalSurface
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology GC.Endpoint GC.LongTime
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff Topology
 
 local notation "D" => TopologicalSpace.Opens.mk (Metric.ball (0 : ℂ) 1) Metric.isOpen_ball
@@ -31,14 +22,13 @@ private local instance : LocallyCompactSpace D :=
   (D : TopologicalSpace.Opens ℂ).isOpen.locallyCompactSpace
 private local instance : SigmaCompactSpace D := by infer_instance
 
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g} {K : ℕ}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
   {cores : PersistentHyperbolicCores F K}
 
-/-- Route W 的共形 stability，平面 `K_Σ` 形式、无 `ν`：`VJ`（`C^∞(D)`）、`λ`（`C^∞(D)`、`> 0`）。 -/
 theorem PrescribedCuspMeridianTop_CPQ.exists_planarK_stability_nu_free_HC_WS2
     (M : PrescribedCuspMeridianTop_CPQ cores) (tmin : ℝ) :
     ∃ T₀ : ℝ, M.exterior.start ≤ T₀ ∧ ∀ (T : ℝ) (_ : T₀ ≤ T) (t : ℝ) (_ : T ≤ t),
@@ -103,6 +93,6 @@ theorem PrescribedCuspMeridianTop_CPQ.exists_planarK_stability_nu_free_HC_WS2
       obtain ⟨h1, h2⟩ := fderiv_eq_zero_of_notMem_tsupport_WS2 hx'
       simp [h1, h2]
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime
 
 end

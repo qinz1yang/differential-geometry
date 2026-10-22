@@ -12,10 +12,6 @@ open DifferentialGeometry.Geometry.Riemannian.Geodesic
 open scoped Topology ContDiff Manifold Interval
 
 set_option maxHeartbeats 800000 in
--- The full graph-jet and scalar-PDE tuple exceeds the default elaboration budget.
-/-- The unchanged Morrey disk supplies a smooth elliptic height-difference
-equation at any distinct regular nontransverse collision, with no assumption
-that the two source points share a small branch neighborhood. -/
 theorem CuspIncompressibility.ConsumerAudit.morrey_regular_collision_elliptic_height_difference
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] {M : Type*} [TopologicalSpace M]

@@ -18,10 +18,6 @@ namespace DifferentialGeometry.Analysis
 variable {E Q : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [PseudoEMetricSpace Q]
 
-/-- A radial local extended-distance estimate on a convex set is a global
-Lipschitz estimate. Finiteness of all distances in the actual image is derived
-from continuity and preconnectedness, rather than assumed of the target.
-The image pseudometric retains the original extended distance definitionally. -/
 theorem lipschitzOnWith_of_eventually_edist_le
     {f : E → Q} {S : Set E} {K : ℝ≥0} (hS : Convex ℝ S)
     (hlocal : ∀ x ∈ S, ∀ᶠ y in 𝓝[S] x,
@@ -68,10 +64,6 @@ theorem lipschitzOnWith_of_eventually_edist_le
   change edist (F x : Q) (F y : Q) ≤ (K : ℝ≥0∞) * edist x y at hxy
   simpa only [hF x hx, hF y hy] using hxy
 
-/-- Lipschitz bounds on a finite relative-closed cover of a convex source
-give a global bound with the supremum of the piecewise constants. Only the
-whole source must be convex. No continuity or finite-distance hypothesis is
-needed beyond the actual within-cell Lipschitz bounds. -/
 theorem lipschitzOnWith_of_finite_closed_cover
     {ι : Type*} [Fintype ι] {f : E → Q} {S : Set E} (hS : Convex ℝ S)
     (A : ι → Set E)

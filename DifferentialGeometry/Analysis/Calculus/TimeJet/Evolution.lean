@@ -10,7 +10,6 @@ namespace Analysis
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-
 def jet2 {F' : Type*} [NormedAddCommGroup F'] [NormedSpace ℝ F'] (g : E → F') (w : E) :
     F' × (E →L[ℝ] F') × (E →L[ℝ] (E →L[ℝ] F')) :=
   (g w, fderiv ℝ g w, fderiv ℝ (fun y => fderiv ℝ g y) w)

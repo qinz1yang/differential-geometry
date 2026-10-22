@@ -9,7 +9,6 @@ universe u
 variable {X Y : TopCat.{u}} {s : Set X} {t : Set Y}
   {f g : X ⟶ Y} (hf : MapsTo f s t) (hg : MapsTo g s t)
 
-
 def relativeSubspaceHomotopy (H : TopCat.Homotopy f g)
     (hH : ∀ a : I, MapsTo (fun x => H (a,x)) s t) :
     TopCat.Homotopy (relativeSubspaceMap f hf) (relativeSubspaceMap g hg) where
@@ -19,7 +18,6 @@ def relativeSubspaceHomotopy (H : TopCat.Homotopy f g)
   map_zero_left x := Subtype.ext (H.map_zero_left x.val)
   map_one_left x := Subtype.ext (H.map_one_left x.val)
 
-
 @[simp]
 theorem relativeSubspaceHomotopy_apply (H : TopCat.Homotopy f g)
     (hH : ∀ a : I, MapsTo (fun x => H (a,x)) s t) (a : I) (x : s) :
@@ -28,7 +26,6 @@ theorem relativeSubspaceHomotopy_apply (H : TopCat.Homotopy f g)
 variable {k : Type u} [Ring k] (A : ModuleCat.{u} k)
   [ContractibleSpace X] [ContractibleSpace Y]
 
-
 theorem relativeHomologyMap_eq_of_subspace_homotopy
     (H : TopCat.Homotopy (relativeSubspaceMap f hf) (relativeSubspaceMap g hg)) (n : ℕ) :
     relativeHomologyMap A f hf (n + 1) = relativeHomologyMap A g hg (n + 1) := by
@@ -36,7 +33,6 @@ theorem relativeHomologyMap_eq_of_subspace_homotopy
   rw [← relativeReducedConnectingIso_naturality A f hf n,
     ← relativeReducedConnectingIso_naturality A g hg n,
     reducedSingularHomologyMap_eq_of_homotopy A H n]
-
 
 theorem relativeHomologyMap_eq_of_homotopy_of_contractible
     (H : TopCat.Homotopy f g) (hH : ∀ a : I, MapsTo (fun x => H (a,x)) s t) (n : ℕ) :

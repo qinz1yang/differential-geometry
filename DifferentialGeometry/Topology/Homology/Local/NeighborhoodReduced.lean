@@ -17,7 +17,6 @@ def reducedPuncturedNeighborhoodHomologyIso (n : ℕ) :
     puncturedNeighborhoodHomologyIso X U x hx R hU (n + 1) ≪≫
       relativeReducedConnectingIso X ({x}ᶜ : Set X) R n
 
-
 @[simp]
 theorem reducedPuncturedNeighborhoodHomologyIso_hom (n : ℕ) :
     (reducedPuncturedNeighborhoodHomologyIso X U x hx hU R n).hom =

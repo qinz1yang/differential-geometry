@@ -1,7 +1,6 @@
 import DifferentialGeometry.Topology.Covering.DeckGroup
 import Mathlib.Analysis.Normed.Affine.MazurUlam
 import Mathlib.Topology.Algebra.Order.ArchimedeanDiscrete
-
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 import Mathlib.Analysis.Convex.Contractible
 import Mathlib.Topology.Algebra.Module.LocallyConvex
@@ -66,8 +65,6 @@ theorem coveringDeckGroup_zero_hom
   intro gamma x
   exact coveringDeckGroup_translation_law hp gamma (hIso gamma) x
 
-
-
 theorem coveringDeckGroup_translation_range_cyclic
     {X : Type*} [TopologicalSpace X] {p : ℝ → X} (hp : IsCoveringMap p)
     (hIso : ∀ gamma : coveringDeckGroup p, Isometry (gamma.1 : ℝ → ℝ))
@@ -96,8 +93,6 @@ theorem coveringDeckGroup_translation_range_cyclic
   obtain ⟨c, hclosure⟩ := AddSubgroup.cyclic_of_isolated_zero hδ hdisj
   exact ⟨τ, c, hτ, hclosure.trans (AddSubgroup.zmultiples_eq_closure c).symm⟩
 
-
-
 theorem nonzero_translation_period_of_compact_base
     {X : Type*} [TopologicalSpace X] [CompactSpace X]
     {p : ℝ → X} (hp : IsCoveringMap p) (hsurj : Function.Surjective p)
@@ -124,8 +119,6 @@ theorem nonzero_translation_period_of_compact_base
   let eh : ℝ ≃ₜ X := e.toHomeomorphOfContinuousOpen hp.continuous hp.isOpenMap
   have hc : CompactSpace ℝ := eh.symm.compactSpace
   exact (not_compactSpace_iff.mpr inferInstance) hc
-
-
 
 theorem real_cover_fiber_eq_iff_translation_range
     {X : Type*} [TopologicalSpace X] {p : ℝ → X} (hp : IsCoveringMap p)
@@ -207,8 +200,6 @@ theorem exists_addCircle_homeomorph_of_real_cover_isometric_decks
   obtain ⟨c, e, τ, he, hτ, hc⟩ :=
     exists_addCircle_homeomorph_with_translation_range hp hsurj hIso
   exact ⟨c, e, he⟩
-
-
 
 theorem exists_circle_homeomorph_of_compact_real_cover_isometric_decks
     {X : Type*} [TopologicalSpace X] [CompactSpace X]

@@ -2,11 +2,6 @@ import DifferentialGeometry.Geometry.Connection.Hessian.Scalar
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryGeodesicContact
 import Mathlib.Analysis.Convex.Deriv
 
-/-!
-A negative ambient covariant Hessian makes its defining function concave along actual
-geodesics. Nonnegative endpoint values then keep the entire segment on the positive side.
--/
-
 set_option autoImplicit false
 
 noncomputable section

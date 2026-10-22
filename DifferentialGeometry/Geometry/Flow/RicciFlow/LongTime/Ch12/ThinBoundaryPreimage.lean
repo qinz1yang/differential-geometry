@@ -2,23 +2,15 @@ import DifferentialGeometry.Geometry.Collapse.CuspBoundary
 import DifferentialGeometry.Topology.InvarianceOfDomainManifold
 import DifferentialGeometry.Topology.Manifold.InteriorChart
 
-/-!
-# CH12 C4: the `boundary_preimage` field of a cusp collar from invariance of domain
-
-For a continuous map `toFun` of the cusp half space which is injective on `cuspDomain`, whose
-height-zero slice lands in `∂W`, a point of positive height cannot land in `∂W` (invariance of
-domain in a chart), so `toFun p ∈ ∂W ↔ height p = 0` on `cuspDomain`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Manifold
-open GC.Endpoint
+open DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -34,7 +26,7 @@ private theorem eq_halfZero_C4 {q : EuclideanHalfSpace 1} (h : q.val 0 = 0) : q 
 
 theorem halfCollar_interior_C4 {p : CuspHalfSpace} (hpos : 0 < p.2.val 0) :
     halfCollarModel.IsInteriorPoint p := by
-  change p ∈ (torusModel.prod (𝓡∂ 1)).interior (Torus × EuclideanHalfSpace 1)
+  change p ∈ (torusModel.prod (𝓡∂ 1)).interior (Topology.Torus × EuclideanHalfSpace 1)
   rw [ModelWithCorners.interior_prod]
   refine ⟨BoundarylessManifold.isInteriorPoint, ?_⟩
   change (𝓡∂ 1).IsInteriorPoint p.2
@@ -42,8 +34,6 @@ theorem halfCollar_interior_C4 {p : CuspHalfSpace} (hpos : 0 < p.2.val 0) :
     interior_range_modelWithCornersEuclideanHalfSpace, mem_ofPred_eq,
     modelWithCornersEuclideanHalfSpace_apply] using hpos
 
-/-- A point of positive height of a continuous injective cusp collar is an interior point of the
-target. -/
 theorem interior_of_pos_C4 {W : CompactCarrier.{u}} {toFun : CuspHalfSpace → W.Carrier}
     (hcont : ContinuousOn toFun cuspDomain) (hinj : InjOn toFun cuspDomain)
     {p : CuspHalfSpace} (hp : p ∈ cuspDomain) (hpos : 0 < p.2.val 0) :
@@ -98,10 +88,9 @@ theorem interior_of_pos_C4 {W : CompactCarrier.{u}} {toFun : CuspHalfSpace → W
     (hopen.subset_interior_iff.mpr hsub) ⟨ψ p, hmem, hFp⟩
   exact hint
 
-/-- **`boundary_preimage` for a cusp collar.** -/
 theorem boundary_preimage_C4 {W : CompactCarrier.{u}} {toFun : CuspHalfSpace → W.Carrier}
     (hcont : ContinuousOn toFun cuspDomain) (hinj : InjOn toFun cuspDomain)
-    (hslice : ∀ t : Torus, toFun (t, halfZero) ∈ W.model.boundary W.Carrier) :
+    (hslice : ∀ t : Topology.Torus, toFun (t, halfZero) ∈ W.model.boundary W.Carrier) :
     ∀ {p : CuspHalfSpace}, p ∈ cuspDomain →
       (toFun p ∈ W.model.boundary W.Carrier ↔ p.2.val 0 = 0) := by
   intro p hp
@@ -117,4 +106,4 @@ theorem boundary_preimage_C4 {W : CompactCarrier.{u}} {toFun : CuspHalfSpace →
     rw [this]
     exact hslice p.1
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

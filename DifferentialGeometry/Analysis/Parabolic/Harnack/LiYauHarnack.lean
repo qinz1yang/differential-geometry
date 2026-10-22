@@ -4,7 +4,6 @@ import DifferentialGeometry.Analysis.Calculus.Derivative.Curve
 import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
 import DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
 
-
 noncomputable section
 
 open Bundle Manifold MeasureTheory Set

@@ -18,7 +18,7 @@ section
 
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Width.SmoothTubularRetraction
+namespace DifferentialGeometry.RicciFlow.Extinction.Width.SmoothTubularRetraction
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -32,7 +32,7 @@ private theorem contMDiffOn_of_contDiffOn_comp {N : ℕ}
   exact R.leftInverse.contMDiffOn_of_comp (R.smoothOn.of_le hn) hg.contMDiffOn
     (fun x _ => R.range_subset (Set.mem_range_self (g x)))
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Width.SmoothTubularRetraction
+end DifferentialGeometry.RicciFlow.Extinction.Width.SmoothTubularRetraction
 
 end
 
@@ -40,7 +40,7 @@ section
 
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+namespace DifferentialGeometry.RicciFlow.Extinction.Width
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] {H : Type*} [TopologicalSpace H]
@@ -57,17 +57,16 @@ private theorem exists_smoothLoopEmbedding_with_retraction :
       e.isClosedEmbedding.isEmbedding e.injective_mfderiv
   exact ⟨N, e, ⟨⟨U, hU, hrange, r, hr, hleft⟩⟩⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+end DifferentialGeometry.RicciFlow.Extinction.Width
 
 end
-
 
 noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.CurveMap
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] {H : Type*} [TopologicalSpace H]
@@ -151,7 +150,7 @@ theorem exists_embedded_spatial_endpoint_extension
   · intro z
     simpa only [closed, lt_self_iff_false, ite_false] using hcTpoint z
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.CurveMap
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
 
 end
 
@@ -162,9 +161,9 @@ open Set Filter
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.CurveMap
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
 
-open DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+open DifferentialGeometry.RicciFlow.Extinction.Width
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] {H : Type*} [TopologicalSpace H]
@@ -241,17 +240,16 @@ theorem exists_spatially_smooth_immersed_endpoint_extension
   rw [hs]
   exact (hbound x t hat).1
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.CurveMap
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
 
 end
 
 end
-
 
 noncomputable section
 open Bundle Manifold Set
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E]
@@ -307,7 +305,7 @@ theorem isSolutionOn_Icc_of_Ico
   exact congrArg (fun z : TangentBundle I M => z.2) htotal
 
 end CurveMap
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 end
 
@@ -316,7 +314,7 @@ section
 open Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.CurveMap
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -343,7 +341,7 @@ theorem smoothOn_Icc_of_Ico_of_locally_Icc
     rw [modelWithCornersSelf_prod, ← chartedSpaceSelf_prod] at hcV
     exact hcV
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.CurveMap
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
 
 end
 
@@ -352,7 +350,7 @@ open Set Filter
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.CurveMap
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E]
@@ -412,7 +410,7 @@ theorem contMDiffOn_Icc_prod_of_chart_spatial_jets
     (fun p hp => (extChartAt I β).mapsTo (hchart hp))
   exact hback.congr (fun p hp => ((extChartAt I β).left_inv (hchart hp)).symm)
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.CurveMap
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
 
 end
 
@@ -420,9 +418,9 @@ noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+open DifferentialGeometry.RicciFlow.Extinction.Width
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.CurveMap
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E]
@@ -494,7 +492,7 @@ theorem isSolutionOn_Icc_of_embedded_spatial_jets
   exact isSolutionOn_Icc_of_Ico (has.trans_lt hsT) g hg hreg hc hsclosed hiclosed
     (fun x t ht => heq (x : AddCircle (1 : ℝ)) t ht)
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.CurveMap
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
 
 end
 
@@ -502,9 +500,9 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+open DifferentialGeometry.RicciFlow.Extinction.Width
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.CurveMap
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E]
@@ -534,7 +532,7 @@ theorem exists_isSolutionOn_Icc_of_curvature_le
     (fun x => hi x T ⟨hsT.le, le_rfl⟩) e R
     (fun t ht => (hGs t ht).contDiffOn) hjets
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.CurveMap
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
 
 end
 
@@ -544,7 +542,7 @@ open Set
 open scoped Manifold ContDiff
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E]
@@ -619,7 +617,6 @@ theorem CurveMap.curvature_unbounded_of_maximal
       (le_max_right K 0) hc hcurv
   exact hmax (T + τ) (lt_add_of_pos_right T hτ) hτb ⟨extended, hsol, heq⟩
 
-
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 end

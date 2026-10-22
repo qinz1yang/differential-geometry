@@ -5,26 +5,6 @@ import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Homogeneity
 import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.FlowLemmas
 import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Speed
 
-/-!
-# The gradient of the distance to a soul on its normal tube (lane CMS3-FLOW2, G2)
-
-LFR46 (blueprint A:28926–28930, "in the calibrated tube `∇d_S` has norm one and pairs to `−1` with
-the inward minimizing direction"), finite-order metric. Data: a normal tube `(ε, ψ)` of `S` in the
-form of S3-TUBE (`exists_normalTube_finite`): `ψ x` is the unique normal vector of length `< ε` with
-`exp (ψ x) = x`, calibrated `|ψ x| = d_S x`.
-
-* `tubeGradField g S ψ x = d_S(x)⁻¹ · (geodesicFlow (ψ x) 1).snd`: the velocity at time `d_S x` of the
-  unit normal geodesic through `x`. It is read off the geodesic flow, so no index is raised.
-* `tubeGradField_radial`: unit normal rays `t ↦ exp (t • u)` (`0 < t < ε`) are calibrated and are
-  integral curves of `tubeGradField`.
-* `inner_tubeGradField_self`: `g(∇d_S, ∇d_S) = 1` on the punctured tube.
-* `hasMFDerivAt_infDist_tubeGradField`: `d(d_S) = g(∇d_S, ·)` on the punctured tube (the
-  derivative of `d_S` is `≤ |·|` because `d_S` is `1`-Lipschitz, and `= 1` on `∇d_S`; equality in
-  the resulting Cauchy–Schwarz inequality).
-* `inner_tubeGradField_le_neg_one`: `g(∇d_S, u) ≤ −1` for every unit minimizing direction `u` to `S`.
-* `contMDiffOn_tubeGradField`: `∇d_S` is a `C^(r−1)` field on the punctured tube.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -34,9 +14,6 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.FiniteSoul
 
-/-! ### Real-variable lemmas -/
-
-/-- A derivative at `0` is at most any right upper slope bound. -/
 theorem le_of_hasDerivAt_of_eventually_le_add_mul {f : ℝ → ℝ} {a C : ℝ} (hf : HasDerivAt f a 0)
     (hle : ∀ᶠ t in 𝓝[>] (0 : ℝ), f t ≤ f 0 + C * t) : a ≤ C := by
   refine le_of_tendsto hf.tendsto_slope_zero_right ?_
@@ -45,8 +22,6 @@ theorem le_of_hasDerivAt_of_eventually_le_add_mul {f : ℝ → ℝ} {a C : ℝ} 
   rw [zero_add, smul_eq_mul, inv_mul_le_iff₀ htpos']
   linarith
 
-/-- **Equality case of Cauchy–Schwarz for a linear form.** If `L ≤ √B` (with `B` symmetric),
-`B Z Z = 1` and `L Z = 1`, then `L = B Z`. -/
 theorem eq_apply_of_le_sqrt_of_eq_one {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     {B : F →L[ℝ] F →L[ℝ] ℝ} (hsym : ∀ u w, B u w = B w u) {L : F →L[ℝ] ℝ} {Z : F}
     (hZ : B Z Z = 1) (hLZ : L Z = 1) (hL : ∀ w, L w ≤ Real.sqrt (B w w)) (w : F) :
@@ -78,8 +53,6 @@ theorem eq_apply_of_le_sqrt_of_eq_one {F : Type*} [NormedAddCommGroup F] [Normed
   rw [hq0, Real.sqrt_one] at h0
   linarith
 
-/-! ### The gradient field on the tube -/
-
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
@@ -92,7 +65,6 @@ variable {r : ℕ∞}
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless]
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M] [CompleteSpace M] in
-/-- The metric does not see a propositional change of base point. -/
 theorem inner_congr_base_tube {n : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) {x y : M} (h : x = y)
     (v w : E) : g.inner x v w = g.inner y v w := by
@@ -101,7 +73,6 @@ theorem inner_congr_base_tube {n : ℕ∞ω}
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M]
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M] [CompleteSpace M] in
-/-- A point of `TM` is the pair of any base point equal to its projection and its vector. -/
 theorem mk_snd_eq_of_proj_eq_tube (p : TangentBundle I M) {y : M} (h : p.proj = y) :
     (⟨y, p.snd⟩ : TangentBundle I M) = p := by
   obtain ⟨a, b⟩ := p
@@ -110,7 +81,6 @@ theorem mk_snd_eq_of_proj_eq_tube (p : TangentBundle I M) {y : M} (h : p.proj = 
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M]
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M] [CompleteSpace M] in
-/-- Chain rule for a real function along a curve with prescribed velocity. -/
 theorem hasDerivAt_comp_curve_tube {γ : ℝ → M} {f : M → ℝ} {t : ℝ} {w : TangentSpace I (γ t)}
     {L : TangentSpace I (γ t) →L[ℝ] ℝ}
     (hγ : HasMFDerivAt 𝓘(ℝ, ℝ) I γ t ((1 : ℝ →L[ℝ] ℝ).smulRight w))
@@ -124,15 +94,12 @@ theorem hasDerivAt_comp_curve_tube {γ : ℝ → M} {f : M → ℝ} {t : ℝ} {w
       simp only [ContinuousLinearMap.smulRight_apply, one_apply_eq_self, one_smul]))
   simpa using h2.hasDerivAt
 
-/-- **The gradient of `d_S` on the tube**: the velocity at time `d_S x` of the unit normal
-geodesic ending at `x`. -/
 def tubeGradField {n : ℕ∞ω} (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _))
     (S : Set M) (ψ : M → TangentBundle I M) (x : M) : TangentSpace I x :=
   (infDist x S)⁻¹ • ((g.geodesicFlow (ψ x) 1).snd : E)
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless]
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M] [CompleteSpace M] in
-/-- Normal vectors are stable under scaling. -/
 theorem smul_mem_normalSetFinite_tube {n : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) {S : Set M} {s : M}
     {u : TangentSpace I s} (hu : (⟨s, u⟩ : TangentBundle I M) ∈ normalSetFinite g S) (t : ℝ) :
@@ -143,9 +110,6 @@ theorem smul_mem_normalSetFinite_tube {n : ℕ∞ω}
   change g.inner s u w = 0 at h
   rw [map_smul, smul_apply, h, smul_zero]
 
-/-- **Unit normal rays are calibrated integral curves of `∇d_S`.** For a unit normal `u` at
-`s ∈ S` and `0 < t < ε`: `d_S (exp (t u)) = t`, `ψ (exp (t u)) = t u`, and the ray has velocity
-`∇d_S` at time `t`. -/
 theorem tubeGradField_radial
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -185,7 +149,6 @@ theorem tubeGradField_radial
   refine hder.congr_mfderiv ?_
   congr 1
   symm
-  -- the gradient at `exp (t u)` is the velocity of the ray
   have hsm := g.geodesicFlow_smul_eq hr1 (⟨s, u⟩ : TangentBundle I M) t 1 (hdom _)
   rw [mul_one] at hsm
   change (infDist (g.expMap (⟨s, t • u⟩ : TangentBundle I M)) S)⁻¹ •
@@ -198,7 +161,6 @@ theorem tubeGradField_radial
 
 omit [I.Boundaryless] [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M] in
-/-- The unit normal through a point of the punctured tube: `ψ x = d_S x • u`, `u` unit normal. -/
 theorem exists_unit_normal_tube
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     {S : Set M} {ε : ℝ} {ψ : M → TangentBundle I M}
@@ -226,7 +188,6 @@ theorem exists_unit_normal_tube
   · rw [hu, g.inner_smul_self_smul, hq, inv_pow, inv_mul_cancel₀ (pow_ne_zero 2 hx0.ne')]
   · rw [hψu, hexp]
 
-/-- **`g(∇d_S, ∇d_S) = 1`** on the punctured tube. -/
 theorem inner_tubeGradField_self
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -253,7 +214,6 @@ theorem inner_tubeGradField_self
   refine (g.inner_smul_self_smul x (infDist x S)⁻¹ (g.geodesicFlow (ψ x) 1).snd).trans ?_
   rw [hspeed', inv_pow, inv_mul_cancel₀ (pow_ne_zero 2 hx0.ne')]
 
-/-- `d_S` has derivative at most `|w|` in every direction `w` (it is `1`-Lipschitz). -/
 theorem hasMFDerivAt_infDist_apply_le
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -286,7 +246,6 @@ theorem hasMFDerivAt_infDist_apply_le
   rw [abs_of_pos ht'] at hdist
   linarith
 
-/-- **`d(d_S) = g(∇d_S, ·)`** on the punctured tube. -/
 theorem hasMFDerivAt_infDist_tubeGradField
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -308,7 +267,6 @@ theorem hasMFDerivAt_infDist_tubeGradField
       (zero_lt_one.trans_le (one_le_coe_sub_one_tube hr)).ne'
   set L := mfderiv I 𝓘(ℝ, ℝ) (fun y => infDist y S) x with hLdef
   have hL : HasMFDerivAt I 𝓘(ℝ, ℝ) (fun y => infDist y S) x L := hdiff.hasMFDerivAt
-  -- `L (∇d_S) = 1` along the normal ray through `x`
   obtain ⟨s, u, hnu, hu1, hxs, -⟩ := exists_unit_normal_tube g hψ hx0 hxε
   obtain ⟨-, -, -, hray⟩ := tubeGradField_radial g hr hnorm hψexp hnu hu1 hx0 hxε
   have hL2 : HasMFDerivAt I 𝓘(ℝ, ℝ) (fun y => infDist y S)
@@ -332,8 +290,6 @@ theorem hasMFDerivAt_infDist_tubeGradField
   rw [← hLeq]
   exact hL
 
-/-- **`g(∇d_S, u) ≤ −1`** for every unit minimizing direction `u` to `S` at a point of the
-punctured tube. -/
 theorem inner_tubeGradField_le_neg_one
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -373,7 +329,6 @@ theorem inner_tubeGradField_le_neg_one
   have hle := infDist_le_dist_of_mem (x := (g.geodesicFlow p t).proj) hend
   linarith
 
-/-- **`∇d_S` is a `C^(r−1)` field on the punctured tube.** -/
 theorem contMDiffOn_tubeGradField
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)

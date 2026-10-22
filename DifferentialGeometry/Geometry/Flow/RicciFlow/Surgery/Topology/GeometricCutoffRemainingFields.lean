@@ -14,7 +14,7 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem neckBuffer_le_of_le {δ δ' : ℝ} (hδ : 0 < δ) (h : δ ≤ δ') :
     neckBuffer δ' ≤ neckBuffer δ := by
@@ -32,7 +32,7 @@ theorem isSmoothEmbedding_opens_inclusion {E : Type*} [NormedAddCommGroup E] [No
     (TopologicalSpace.Opens.inclusion hVU) ?_
   exact IsSmoothEmbedding.of_opens (I := I) V
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 namespace DifferentialGeometry.CheegerGromovCompactness
 
@@ -61,7 +61,7 @@ theorem metricDerivNormSupOn_restrictOpenOfSubset {U V : TopologicalSpace.Opens 
 
 end DifferentialGeometry.CheegerGromovCompactness
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 def NormalizedNeck.monoDelta {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold ThreeModel ∞ M]
@@ -144,7 +144,6 @@ def NormalizedNeck.monoDelta {M : Type u} [TopologicalSpace M] [ChartedSpace Thr
     intro a ha x hx
     exact CheegerGromovCompactness.derivNorm_le_sup (isCompact_neckClosedTest δ) ha _ _ _
       (hsub hx)
-
 
 theorem NormalizedNeck.nonempty_monoDelta {M : Type u} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
@@ -404,7 +403,6 @@ theorem retained_meets_protected_anti_protectedRadius {ρ₁ ρ₂ : ℝ} (h₁ 
     simpa only [one_div] using one_div_le_one_div_of_le (pow_pos h₁ 2) hsq
   exact ⟨x, hx, hmk, hsc.trans hinv⟩
 
-
 theorem sumEmpty_symm_apply {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] [IsEmpty Y]
     (x : X) : (Homeomorph.sumEmpty X Y).symm x = Sum.inl x := rfl
 
@@ -460,7 +458,6 @@ theorem not_twoBallRetainedCutCap_one_retained_side :
   fun h => (h.mp twoBallRetainedCutCap_retainedBoundary_true)
     twoBallRetainedCutCap_retainedBoundary_false
 
-
 structure GeometricCutoffScaleFrontier (H : ObservedHistory.{u}) (i : Fin H.eventCount)
     (parameters : CutoffParameters) where
   neck : (H.event i).transition.trace.tubes.Index →
@@ -509,7 +506,6 @@ structure GeometricCutoffScaleFrontier (H : ObservedHistory.{u}) (i : Fin H.even
       (recenterNeck (H := H) (i := i) (parameters := parameters) recenter neck
         (fun _ => le_rfl) (fun _ => le_rfl) b) b
 
-
 namespace GeometricCutoffScaleFrontier
 
 variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffParameters}
@@ -554,4 +550,4 @@ theorem nonempty_geometricCutoffRecord
 
 end GeometricCutoffScaleFrontier
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

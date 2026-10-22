@@ -3,7 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Homology
 noncomputable section
 open CategoryTheory CategoryTheory.Limits AlgebraicTopology Bundle Manifold Set
 open scoped Simplicial Manifold ContDiff Topology
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -127,4 +127,4 @@ theorem fundamentalClass_generator_of_subsingleton [T2Space M] [CompactSpace M]
   fundamentalClass_generator_of o x hlocal
     (absoluteToRelative_compl_singleton_injective_of_subsingleton x hsub)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

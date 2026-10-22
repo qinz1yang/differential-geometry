@@ -5,15 +5,6 @@ import DifferentialGeometry.Topology.Manifold.OrientationCoverComponents
 import DifferentialGeometry.Topology.Manifold.BoundaryOrientationVariation
 import DifferentialGeometry.Topology.Manifold.SmoothOrientationCompatible
 
-/-!
-# Unit vectors identify the actual tangent orientation double cover
-
-The derivative of the zero section and the vertical derivative split the actual total tangent
-space. An orientation of that space and a unit normal induce a base tangent orientation. Local
-vector-bundle coordinates prove continuity, while reversing the normal reverses the orientation.
-Compactness turns the resulting bijection into a homeomorphism over the original base.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -119,7 +110,6 @@ theorem unitTangentOrientation_neg (h2 : finrank ℝ EB = 2) (h1 : finrank ℝ F
   rw [he]
   exact normalFirstOrientation_reflect_normal _ _ _
 
-
 def unitTangentCoverMap (h2 : finrank ℝ EB = 2) (h1 : finrank ℝ F = 1)
     (o : ManifoldOrientation (𝓘(ℝ, EB).prod 𝓘(ℝ, F)) (TotalSpace F V) 3)
     (z : {z : TotalSpace F V // ‖z.2‖ = 1}) : tangentOrientationCover (M := B) h2 :=
@@ -160,7 +150,6 @@ theorem unitTangentCoverMap_bijective (h2 : finrank ℝ EB = 2) (h1 : finrank �
         (unitTangentOrientation_neg h2 h1 o z).trans hh.symm
       exact ⟨zn, congrArg (fun r : Orientation ℝ EB (Fin 2) =>
         (⟨b, r⟩ : tangentOrientationCover (M := B) h2)) hneg⟩
-
 
 private def unitChartDomain (c : B) : Opens {z : TotalSpace F V // ‖z.2‖ = 1} :=
   ⟨{z | z.val.proj ∈ (chartAt EB c).source ∧

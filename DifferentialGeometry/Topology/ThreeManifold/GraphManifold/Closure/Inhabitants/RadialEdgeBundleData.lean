@@ -1,13 +1,12 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.RadialFibreTarget
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.RadialFibreTarget
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0Base
 
 set_option autoImplicit false
 noncomputable section
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
-namespace GC.GraphManifold.Assembly.FC39P0.X135Radial
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X135Radial
 
 local instance carrierCharts_BundleX135 :
     ChartedSpace (EuclideanHalfSpace 3) carrier.Carrier := by
@@ -65,7 +64,7 @@ theorem edgeLongitude_fibre (c : Circle) (x : ClosedCell 2) :
   change (solidTorusDiscCircle (edgeAsSolidTorus (edgeCoreFibreAt c x))).2 = c
   rw [edgeCoreFibreAt_product]
   have hh := congrArg Prod.snd (edgeProduct.left_inv
-    (GC.Seifert.unitDiscClosedCell.{0}.symm x, c))
+    (DifferentialGeometry.Topology.ThreeManifold.Seifert.unitDiscClosedCell.{0}.symm x, c))
   exact hh
 
 theorem edgeFibreAt_range (c : Circle) :
@@ -80,7 +79,7 @@ theorem edgeFibreAt_range (c : Circle) :
       rw [edgeToCarrier_range]
       exact hh
     obtain ⟨q, hq⟩ := hpr
-    let x := GC.Seifert.unitDiscClosedCell.{0} (edgeProductInverse q).1
+    let x := DifferentialGeometry.Topology.ThreeManifold.Seifert.unitDiscClosedCell.{0} (edgeProductInverse q).1
     refine ⟨x, ?_⟩
     have hc : (edgeProductInverse q).2 = c := by
       rw [← hphase, ← hq]
@@ -88,9 +87,9 @@ theorem edgeFibreAt_range (c : Circle) :
     have he : edgeCoreFibreAt c x = q := by
       rw [edgeCoreFibreAt_product]
       change edgeProductMap
-        (GC.Seifert.unitDiscClosedCell.{0}.symm
-          (GC.Seifert.unitDiscClosedCell.{0} (edgeProductInverse q).1), c) = q
-      rw [GC.Seifert.unitDiscClosedCell.symm_apply_apply, ← hc]
+        (DifferentialGeometry.Topology.ThreeManifold.Seifert.unitDiscClosedCell.{0}.symm
+          (DifferentialGeometry.Topology.ThreeManifold.Seifert.unitDiscClosedCell.{0} (edgeProductInverse q).1), c) = q
+      rw [DifferentialGeometry.Topology.ThreeManifold.Seifert.unitDiscClosedCell.symm_apply_apply, ← hc]
       exact edgeProduct.right_inv q
     change edgeToCarrier (edgeCoreFibreAt c x) = p
     rw [he, hq]
@@ -133,4 +132,4 @@ theorem edgeBundle_fibre_disk (c : Circle) :
   · rintro ⟨q, ⟨hc, hh⟩, rfl⟩
     exact ⟨hc, hh⟩
 
-end GC.GraphManifold.Assembly.FC39P0.X135Radial
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X135Radial

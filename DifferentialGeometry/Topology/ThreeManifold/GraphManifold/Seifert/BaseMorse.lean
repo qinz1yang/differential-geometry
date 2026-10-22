@@ -8,29 +8,17 @@ import Mathlib.Geometry.Manifold.SmoothEmbedding
 import Mathlib.Geometry.Manifold.IntegralCurve.Basic
 import Mathlib.Analysis.LocallyConvex.SeparatingDual
 
-/-!
-# Morse data on the base of a circle fibration
-
-Lane MD1 of the P1 Morse-decomposition plan (`20261003-survey-p1-morse-decomposition.md`, §3).
-A `BaseMorseData B` on a compact surface `B` is a smooth function `f ≥ 0` whose zero set is the
-boundary of `B`, whose critical points form a finite set `crit` of nondegenerate critical points,
-together with finitely many regular levels `level 0 < ⋯ < level m` such that every critical
-point lies alone in the open slab between two consecutive levels, every extremum lies in a thin
-slab whose component is the image of a closed Euclidean disc under a chart (`thin`), and a smooth
-vector field `field` with `df (field) = 1` within `2 κ` of every level.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 open Set Metric Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open DifferentialGeometry.Topology.Morse
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 structure BaseMorseData (B : CompactSurface.{u}) where
   f : B.Carrier → ℝ
@@ -478,4 +466,4 @@ theorem isSmoothEmbedding_core_val (D : BaseMorseData B) :
 
 end BaseMorseData
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

@@ -2,48 +2,21 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6GuardWireFin
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6PickedBallSeedClosureLocalC11SC2
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6FirstExitFinalP6M6
 
-/-!
-# GUARDWIRE-FINAL G2：stopped first-exit 核 + seed closure 的 final-slab 孪生（`_P6GWF`）
-
-GUARDWIRE G2b `hseedG` 的 repair target 第 2 项：SEEDCL2
-`ObservedHistory.firstExit_distance_stopped_C11SC2` /
-`ObservedHistory.seed_closure_firstExit_stopped_C11SC2`
-（event `j` 的 incoming flow）→ final slab 形。替换表（文件头 GW Final 逐字）：
-`j : Fin H.eventCount` → `Fin.last`（`h1 h2` 仍为显式实参，消费端 `h1 := Fin.le_last _`）、
-`(H.event j).incoming` → `(K.finalSlab h).restrictIncoming le_rfl h le_rfl`、
-`H.time j.castSucc` → `K.time last`、
-`hv2 : v < H.time j.succ` → `hv2 : v < K.horizon`、seed 点 `seedTrace.point (Fin.last _) h1 h2`。
-
-* `firstExit_distance_stopped_final_P6GWF`：核 = `firstExit_window_CXJD`；链 = G1
-  `edist_le_add_of_final_ricci_P6GWF`；左延拓 = `edist_lt_near_left_P6L4`（对 flow 通用，直接用于 restrict
-  final slab flow）。证明体逐字。
-* `ricci_seed_or_scal_final_restrict_P6GWF`：P6L4 `ricci_seed_or_scal_P6L4` 的 final 孪生在树内已有
-  stageMetric 形（S-CH11-HSCALU2 `ricci_seed_or_scal_final_P6M6`）；本条只做
-  `stageMetric_last_restrict_P6HF` 改写到 restrict final slab 形（无新数学）。
-* `seed_closure_firstExit_stopped_final_P6GWF`：SEEDCL2 stopped closure 逐字（`hscal` 只在 `[s, v]` 上已
-  seed-Good 的时刻要）。
-
-无额外前提（final slab 不需要 regular 性：`IncomingSlab` 定义域 `Ico (time last) horizon` 与 event 同形）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 section StoppedFirstExitFinal
 
-/-- **stopped first-exit 距离引理（final slab，`_P6GWF`，PROVED）**：SEEDCL2
-`firstExit_distance_stopped_C11SC2` 的 final 孪生——`hRic` 只在 `[s, t]` 上 `d(p, q) < X` 已成立时要。
-核 = `firstExit_window_CXJD`；链 = G1；左延拓 = `edist_lt_near_left_P6L4`。证明体逐字。 -/
 theorem RetainedCoreHistory.firstExit_distance_stopped_final_P6GWF (K : RetainedCoreHistory.{u})
     (h : K.time (Fin.last K.eventCount) < K.horizon) {a t ℓ : ℝ} (hℓ : 0 < ℓ) (hat : a ≤ t)
     (ha : K.time (Fin.last K.eventCount) < a) (ht : t < K.horizon)
@@ -82,14 +55,11 @@ theorem RetainedCoreHistory.firstExit_distance_stopped_final_P6GWF (K : Retained
         (hG s ⟨le_rfl, hs.2⟩)
       exact ⟨s₁, ⟨has₁, hs₁⟩, hnear⟩)
 
-/-- **Good 时刻端点 Ricci 界（final slab，restrict 形，`_P6GWF`，PROVED）**：P6M6
-`ricci_seed_or_scal_final_P6M6`（stageMetric 形）经 `stageMetric_last_restrict_P6HF` 改写；U 端标量前提与结论
-均为 restrict final slab flow 形（= SEEDCL2 closure 内部对 `ricci_seed_or_scal_P6L4` 的用法）。 -/
 theorem RetainedCoreHistory.ricci_seed_or_scal_final_restrict_P6GWF (K : RetainedCoreHistory.{u})
     (h : K.time (Fin.last K.eventCount) < K.horizon)
     {Tn aSeed : Icc (0 : ℝ) K.toHistory.horizon} (haT : aSeed ≤ Tn)
     {pT : (K.toHistory.stageAt Tn).Carrier} {r : ℝ}
-    (hsmall : GC.LongTime.hasSmallParabolicCurvature K.toHistory Tn pT r)
+    (hsmall : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature K.toHistory Tn pT r)
     (hclock : (aSeed : ℝ) = (Tn : ℝ) - r ^ 2)
     (seedTrace : BackwardPointTrace K.toHistory (K.toHistory.activeStage aSeed)
       (K.toHistory.activeStage Tn) (K.toHistory.activeStage_mono haT) pT)
@@ -136,16 +106,11 @@ theorem RetainedCoreHistory.ricci_seed_or_scal_final_restrict_P6GWF (K : Retaine
   rw [K.stageMetric_last_restrict_P6HF h] at hres
   exact hres
 
-/-- **单 history seed closure 的 stopped 版（final slab，`_P6GWF`，PROVED）**：SEEDCL2
-`seed_closure_firstExit_stopped_C11SC2` 的 final 孪生。U 端标量界 `hscal` 只在 **`[s, v]` 上已 seed-Good**
-（`d_{s′}(O, x) < d_σ + L/√R`，`s′ ∈ [s, v]`）的时刻 `s` 要；首出时刻用
-`firstExit_distance_stopped_final_P6GWF`，端点 Ricci 用 `ricci_seed_or_scal_final_restrict_P6GWF`。
-证明体逐字。 -/
 theorem RetainedCoreHistory.seed_closure_firstExit_stopped_final_P6GWF
     (K : RetainedCoreHistory.{u}) (h : K.time (Fin.last K.eventCount) < K.horizon)
     {Tn aSeed : Icc (0 : ℝ) K.toHistory.horizon} (haT : aSeed ≤ Tn)
     {pT : (K.toHistory.stageAt Tn).Carrier} {r : ℝ}
-    (hsmall : GC.LongTime.hasSmallParabolicCurvature K.toHistory Tn pT r)
+    (hsmall : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature K.toHistory Tn pT r)
     (hclock : (aSeed : ℝ) = (Tn : ℝ) - r ^ 2)
     (seedTrace : BackwardPointTrace K.toHistory (K.toHistory.activeStage aSeed)
       (K.toHistory.activeStage Tn) (K.toHistory.activeStage_mono haT) pT)
@@ -212,7 +177,6 @@ theorem RetainedCoreHistory.seed_closure_firstExit_stopped_final_P6GWF
   have hL0 : 0 ≤ L := by
     have : 0 ≤ 16 * Real.sqrt Kc * max B 0 := by positivity
     linarith
-  -- 漂移与初始余量
   have hdrift := drift_le_P6L4 (by linarith : (0 : ℝ) < Kc) hR hRQ hτB
   have hdr0 : 0 ≤ 8 / (1 / Real.sqrt Kc / Real.sqrt Q) * (v - τ) :=
     mul_nonneg (by positivity) (by linarith)
@@ -270,7 +234,6 @@ theorem RetainedCoreHistory.seed_closure_firstExit_stopped_final_P6GWF
           ENNReal.ofReal (8 / (1 / Real.sqrt Kc / Real.sqrt Q) * (v - τ)) :=
           ENNReal.add_lt_add_right ENNReal.ofReal_ne_top hd2
       _ ≤ dσ + ENNReal.ofReal (L / Real.sqrt R) := hd3
-  -- 首出时刻（stopped）
   have hfe := K.firstExit_distance_stopped_final_P6GWF h hℓ hτv hτ1 hv2
     (seedTrace.point (Fin.last K.eventCount) h1 h2) x hmargin
     (fun s hs hG => K.ricci_seed_or_scal_final_restrict_P6GWF h haT hsmall hclock seedTrace ha₀
@@ -283,8 +246,4 @@ theorem RetainedCoreHistory.seed_closure_firstExit_stopped_final_P6GWF
 
 end StoppedFirstExitFinal
 
-/-- consumer（G2，`_P6GWF`）：stopped closure 常量登记；真正的消费者 = G4 `windowSeed_pointAnchor_final_P6GWF`
-（closure 步 + G3 `windowScal` 喂 `hscal`）。 -/
-example := @RetainedCoreHistory.seed_closure_firstExit_stopped_final_P6GWF.{u}
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

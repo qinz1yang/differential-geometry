@@ -196,7 +196,6 @@ theorem exists_scalar_vectorH1_time_composition_on_symmetric_translated_closedBa
             scalarH1ToContinuous g (J f i + v.val i) x
           rw [hpoint]
 
-
 theorem exists_scalar_vectorH1_time_composition_on_translated_closedBall
     {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) M) (n : ℕ)

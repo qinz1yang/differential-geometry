@@ -1,16 +1,6 @@
 import DifferentialGeometry.Topology.Surface.Recognition.DiskCollarGluing
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.FieldBand
 
-/-!
-# A topological-disk sublevel stays a disk across a regular band (SF6, step 1)
-
-Let `f` be smooth on an open set `W` of a boundaryless manifold, with a smooth field `Y` on `W` such
-that `df(Y) > 0` on the compact band `f⁻¹[s, s']`.  Lane LC46's `exists_field_band_product_of_contMDiffOn`
-gives product coordinates `{f = s} × [s, s'] ≃ₜ f⁻¹[s, s']`.  If the sublevel `{f ≤ s}` is a topological
-disk with boundary sphere `{f = s}`, attaching this collar (`exists_disk_of_disk_union_collar`) shows that
-`{f ≤ s'}` is a topological disk with boundary sphere `{f = s'}`.
--/
-
 set_option autoImplicit false
 
 open Set Metric Function
@@ -25,9 +15,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {Z : Type*} [TopologicalSpace Z] [ChartedSpace H Z] [IsManifold I ∞ Z]
   [T2Space Z] [SigmaCompactSpace Z]
 
-/-- **SF6, step 1.** Across a band `f⁻¹[s, s']` carrying a smooth field with `df(Y) > 0`, a
-topological-disk sublevel `{f ≤ s}` with boundary `{f = s}` extends to the topological disk
-`{f ≤ s'}` with boundary `{f = s'}`. -/
 theorem exists_disk_sublevel_of_field {m : ℕ} {f : Z → ℝ} (hf : Continuous f) {W : Set Z}
     (hW : IsOpen W) (hfW : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ f W) {s s' : ℝ} (hss' : s < s')
     (hK : IsCompact (f ⁻¹' Icc s s')) (hKW : f ⁻¹' Icc s s' ⊆ W)
@@ -97,7 +84,6 @@ theorem exists_disk_sublevel_of_field {m : ℕ} {f : Z → ℝ} (hf : Continuous
     have h3 : (w.2 : ℝ) ≤ 0 := by nlinarith
     exact le_antisymm h3 w.2.2.1
   obtain ⟨φ', hφc, hφi, hφr, hφb⟩ := exists_disk_of_disk_union_collar hφ hφ' hc hc' hmatch hinter
-  -- every point of the band is on the collar
   have hband : ∀ y : Z, f y ∈ Icc s s' →
       ∃ w, c w = y := by
     intro y hy

@@ -137,7 +137,7 @@ end FiniteCutCapTrace
 
 end DifferentialGeometry.Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery
+namespace DifferentialGeometry.RicciFlow.Surgery
 
 universe u
 
@@ -164,4 +164,4 @@ theorem finiteSurgeryHistory_event_hsum_of_cutComponentGluing_of_cutCapSummandCo
   fun i => metricCutCapEvent_hsum_of_cutComponentGluing_of_cutCapSummandCountDetermined
     (H.event i) S hS (hglue i) (hcount i)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery
+end DifferentialGeometry.RicciFlow.Surgery

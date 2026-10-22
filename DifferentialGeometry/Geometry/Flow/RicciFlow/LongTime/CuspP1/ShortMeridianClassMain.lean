@@ -1,15 +1,11 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.ShortMeridianClass
 import DifferentialGeometry.Topology.FundamentalGroup.TorusMapDegree
 
-/-!
-# CP1-A3 (G1): closed geodesic of a prescribed primitive class on a flat torus (main)
--/
-
 set_option autoImplicit false
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Topology Set Function GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Topology Set Function DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff ContinuousMap
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 theorem cb_cast_CPA3 {X : Type*} [TopologicalSpace X] {p m z : X} (hz : z = p) (β₀ : Path p m)
     (g : FundamentalGroup X m) (y : FundamentalGroup X z)
@@ -26,9 +22,6 @@ theorem cb_cast_CPA3 {X : Type*} [TopologicalSpace X] {p m z : X} (hz : z = p) (
   induction c using Path.Homotopic.Quotient.ind with
   | mk p => rfl
 
-/-- **Closed geodesic of a prescribed primitive class.** For a flat metric `g` on `Circle × Circle`
-and a free loop `γ` whose class is a basis element of `π₁`, there is an embedded smooth closed
-`g`-geodesic `loop` whose class equals that of `γ` after a change of basepoint along a path. -/
 theorem exists_closed_geodesic_of_class_CPA3 (g : SmoothRiemannianMetric torusModel Torus)
     (hflat : ∀ (x : Torus) (v w : TangentSpace torusModel x),
       DifferentialGeometry.Geometry.Curvature.metricRm04StandardAt g x v w w v = 0)
@@ -56,7 +49,7 @@ theorem exists_closed_geodesic_of_class_CPA3 (g : SmoothRiemannianMetric torusMo
     fundamentalGroupMulEquivOfHomotopyEquiv h.toHomotopyEquiv ((1 : Circle), (1 : Circle))
       ((1 : Circle), (1 : Circle)) hh1
   let Θ : FundamentalGroup Torus ((1 : Circle), (1 : Circle)) ≃*
-      Multiplicative ℤ × Multiplicative ℤ := e₁.symm.trans GC.Topology.torusFundamentalGroup
+      Multiplicative ℤ × Multiplicative ℤ := e₁.symm.trans DifferentialGeometry.Topology.torusFundamentalGroup
   let β₀ : Path ((1 : Circle), (1 : Circle)) (γ 0) := PathConnectedSpace.somePath _ _
   let c' : FundamentalGroup Torus ((1 : Circle), (1 : Circle)) :=
     fundamentalGroupChangeBasepoint β₀ (loopDegreeClass γ 1)
@@ -97,7 +90,6 @@ theorem exists_closed_geodesic_of_class_CPA3 (g : SmoothRiemannianMetric torusMo
     have hemb' : _root_.Topology.IsEmbedding (sl.comp φC) :=
       ((sl.comp φC).continuous.isClosedEmbedding hin).isEmbedding
     exact h.isEmbedding.comp hemb'
-  -- the class of the loop
   have ha₀ : fundamentalGroupUnitAddCircleEquivInt
       (loopDegreeClass (ContinuousMap.id loopCircle) 1) = Multiplicative.ofAdd (1 : ℤ) := by
     have hgen : loopDegreeClass (ContinuousMap.id loopCircle) 1 =
@@ -137,15 +129,15 @@ theorem exists_closed_geodesic_of_class_CPA3 (g : SmoothRiemannianMetric torusMo
       FundamentalGroup Torus (loop 0) =>
         f (loopDegreeClass (ContinuousMap.id loopCircle) 1)) this
     exact h2
-  have htf : GC.Topology.torusFundamentalGroup (FundamentalGroup.mapOfEq sl hs1 b) = w := by
-    rw [GC.Topology.torusFundamentalGroup_map_slope, hdeg]
+  have htf : DifferentialGeometry.Topology.torusFundamentalGroup (FundamentalGroup.mapOfEq sl hs1 b) = w := by
+    rw [DifferentialGeometry.Topology.torusFundamentalGroup_map_slope, hdeg]
     refine Prod.ext ?_ ?_ <;> simp [w]
-  have hb' : FundamentalGroup.mapOfEq sl hs1 b = GC.Topology.torusFundamentalGroup.symm w := by
+  have hb' : FundamentalGroup.mapOfEq sl hs1 b = DifferentialGeometry.Topology.torusFundamentalGroup.symm w := by
     rw [← htf, MulEquiv.symm_apply_apply]
-  have hc'w : c' = e₁ (GC.Topology.torusFundamentalGroup.symm w) := by
-    change c' = e₁ (GC.Topology.torusFundamentalGroup.symm (Θ c'))
-    change c' = e₁ (GC.Topology.torusFundamentalGroup.symm
-      (GC.Topology.torusFundamentalGroup (e₁.symm c')))
+  have hc'w : c' = e₁ (DifferentialGeometry.Topology.torusFundamentalGroup.symm w) := by
+    change c' = e₁ (DifferentialGeometry.Topology.torusFundamentalGroup.symm (Θ c'))
+    change c' = e₁ (DifferentialGeometry.Topology.torusFundamentalGroup.symm
+      (DifferentialGeometry.Topology.torusFundamentalGroup (e₁.symm c')))
     rw [MulEquiv.symm_apply_apply, MulEquiv.apply_symm_apply]
   have hcomp : ∀ y : FundamentalGroup Torus ((1 : Circle), (1 : Circle)),
       FundamentalGroup.mapOfEq (ContinuousMap.id Torus) hl0.symm (e₁ y) = e₁l y := by
@@ -166,4 +158,4 @@ theorem exists_closed_geodesic_of_class_CPA3 (g : SmoothRiemannianMetric torusMo
     rw [← hβ, MulEquiv.symm_apply_apply]
     exact he
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

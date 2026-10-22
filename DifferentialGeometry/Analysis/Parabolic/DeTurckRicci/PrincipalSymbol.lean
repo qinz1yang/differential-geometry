@@ -3,6 +3,7 @@ import DifferentialGeometry.Analysis.Parabolic.PrincipalSymbol.Defs
 import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.Symbol.SecondOrderPart
 import DifferentialGeometry.Analysis.Parabolic.DeTurckLinearization.PrincipalSymbol.Remainder
 import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Local.Formula
+
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 
@@ -12,11 +13,10 @@ open Bundle
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry
-namespace PDE
 namespace RicciFlow
 
-open DifferentialGeometry.PDE.DeTurck
-open DifferentialGeometry.PDE.DeTurck.RicciLinearization
+open DifferentialGeometry.RicciFlow.DeTurck
+open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.DivergenceTheorem
 
@@ -182,7 +182,7 @@ def IsPrincipalSymbolOfSecondOrderPart
     (g₀ : SmoothRiemannianMetric I M)
     (P : ChartMetricPerturbation E → M → Fin (Module.finrank ℝ E) →
          Fin (Module.finrank ℝ E) → E → ℝ)
-    (σ : DifferentialGeometry.PDE.DeTurck.TensorSymbol (E := E) I M) : Prop :=
+    (σ : DifferentialGeometry.RicciFlow.DeTurck.TensorSymbol (E := E) I M) : Prop :=
   ∀ (x : M) (ξ : E), ξ ≠ 0 →
     ∀ t : TangentSpace I x →ₗ[ℝ] TangentSpace I x →ₗ[ℝ] ℝ,
       (∀ v w, t v w = t w v) →
@@ -191,15 +191,15 @@ def IsPrincipalSymbolOfSecondOrderPart
               - (σ x ξ t) (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i)
                 (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x j)) ∧
           σ x ξ t =
-              (- DifferentialGeometry.PDE.DeTurck.metricCovectorNormSq (I := I) g₀ x ξ) •
+              (- DifferentialGeometry.RicciFlow.DeTurck.metricCovectorNormSq (I := I) g₀ x ξ) •
                 t ∧
-            0 < DifferentialGeometry.PDE.DeTurck.metricCovectorNormSq (I := I) g₀ x ξ
+            0 < DifferentialGeometry.RicciFlow.DeTurck.metricCovectorNormSq (I := I) g₀ x ξ
 
 def HasPrincipalSymbol
     (F : SmoothRiemannianMetric I M →
          (∀ x : M, TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ))
     (g₀ : SmoothRiemannianMetric I M)
-    (σ : DifferentialGeometry.PDE.DeTurck.TensorSymbol (E := E) I M) : Prop :=
+    (σ : DifferentialGeometry.RicciFlow.DeTurck.TensorSymbol (E := E) I M) : Prop :=
   ∃ P : ChartMetricPerturbation E → M → Fin (Module.finrank ℝ E) →
         Fin (Module.finrank ℝ E) → E → ℝ,
     IsChartLinearizationSecondOrderPart (I := I) F g₀ P ∧
@@ -210,14 +210,14 @@ theorem HasPrincipalSymbol.isotropic_of
     {F : SmoothRiemannianMetric I M →
          (∀ x : M, TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ)}
     {g₀ : SmoothRiemannianMetric I M}
-    {σ : DifferentialGeometry.PDE.DeTurck.TensorSymbol (E := E) I M}
+    {σ : DifferentialGeometry.RicciFlow.DeTurck.TensorSymbol (E := E) I M}
     (h : HasPrincipalSymbol (I := I) F g₀ σ)
     (x : M) (ξ : E) (hξ : ξ ≠ 0)
     (t : TangentSpace I x →ₗ[ℝ] TangentSpace I x →ₗ[ℝ] ℝ)
     (ht : ∀ v w, t v w = t w v) :
     σ x ξ t =
-        (- DifferentialGeometry.PDE.DeTurck.metricCovectorNormSq (I := I) g₀ x ξ) • t ∧
-      0 < DifferentialGeometry.PDE.DeTurck.metricCovectorNormSq (I := I) g₀ x ξ := by
+        (- DifferentialGeometry.RicciFlow.DeTurck.metricCovectorNormSq (I := I) g₀ x ξ) • t ∧
+      0 < DifferentialGeometry.RicciFlow.DeTurck.metricCovectorNormSq (I := I) g₀ x ξ := by
   obtain ⟨_, _, hσ⟩ := h
   exact (hσ x ξ hξ t ht).2
 
@@ -226,13 +226,13 @@ theorem HasPrincipalSymbol.symbol_apply_eq_neg_normSq_smul
     {F : SmoothRiemannianMetric I M →
          (∀ x : M, TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ)}
     {g₀ : SmoothRiemannianMetric I M}
-    {σ : DifferentialGeometry.PDE.DeTurck.TensorSymbol (E := E) I M}
+    {σ : DifferentialGeometry.RicciFlow.DeTurck.TensorSymbol (E := E) I M}
     (h : HasPrincipalSymbol (I := I) F g₀ σ)
     (x : M) (ξ : E) (hξ : ξ ≠ 0)
     (t : TangentSpace I x →ₗ[ℝ] TangentSpace I x →ₗ[ℝ] ℝ)
     (ht : ∀ v w, t v w = t w v) :
     σ x ξ t =
-      (- DifferentialGeometry.PDE.DeTurck.metricCovectorNormSq (I := I) g₀ x ξ) • t :=
+      (- DifferentialGeometry.RicciFlow.DeTurck.metricCovectorNormSq (I := I) g₀ x ξ) • t :=
   (h.isotropic_of x ξ hξ t ht).1
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
@@ -250,7 +250,7 @@ theorem not_hasPrincipalSymbol_zero_operator [I.Boundaryless]
     (hfam : ∀ (h : ChartMetricPerturbation E),
       ∃ gfam : ℝ → SmoothRiemannianMetric I M,
         IsMetricPerturbationFamily (I := I) g₀ x h gfam) :
-    ¬ ∃ σ : DifferentialGeometry.PDE.DeTurck.TensorSymbol (E := E) I M,
+    ¬ ∃ σ : DifferentialGeometry.RicciFlow.DeTurck.TensorSymbol (E := E) I M,
         HasPrincipalSymbol (I := I)
           (fun (_ : SmoothRiemannianMetric I M) (_ : M) => (0 :
             TangentSpace I _ →L[ℝ] TangentSpace I _ →L[ℝ] ℝ)) g₀ σ := by
@@ -294,16 +294,15 @@ theorem not_hasPrincipalSymbol_zero_operator [I.Boundaryless]
   have hσt_isotropic := (hσ x ξ hξ t ht).2.1
   rw [hσt_zero] at hσt_isotropic
   have hnorm_pos := (hσ x ξ hξ t ht).2.2
-  have htneg : (- DifferentialGeometry.PDE.DeTurck.metricCovectorNormSq (I := I) g₀ x ξ)
+  have htneg : (- DifferentialGeometry.RicciFlow.DeTurck.metricCovectorNormSq (I := I) g₀ x ξ)
       • t = 0 := hσt_isotropic.symm
-  have hcoeff_ne : (- DifferentialGeometry.PDE.DeTurck.metricCovectorNormSq (I := I) g₀ x ξ)
+  have hcoeff_ne : (- DifferentialGeometry.RicciFlow.DeTurck.metricCovectorNormSq (I := I) g₀ x ξ)
       ≠ 0 := by
     rw [neg_ne_zero]
     exact ne_of_gt hnorm_pos
   exact ht0 ((smul_eq_zero.mp htneg).resolve_left hcoeff_ne)
 
 end RicciFlow
-end PDE
 end DifferentialGeometry
 
 end

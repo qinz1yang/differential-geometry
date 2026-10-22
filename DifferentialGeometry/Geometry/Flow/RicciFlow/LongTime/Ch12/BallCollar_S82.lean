@@ -2,25 +2,17 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.WBCore_S82
 
 set_option autoImplicit false
 
-/-!
-# CH12-S82 / G2: concentric-ball collar levels (lead ruling on K2)
-
-`ballLevel_S82 H U R k j = {x : ↥U | x ∈ B(2R - j R/(k+1))}`: nested, `K 0 ⊆ B(2R)`, `B(R) ⊆ K k`
-(collar width `ℓ = R/(k+1)` between consecutive levels).
--/
-
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
 open DifferentialGeometry.Geometry.Riemannian.Geodesic
 open Set TopologicalSpace Manifold
 open scoped Manifold ContDiff Topology
 universe u
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-/-- the `j`-th concentric level of the collar, as a subset of `↥U`. -/
 def ballLevel_S82 (H : FiniteVolumeHyperbolicModel.{u}) (U : Opens H.Carrier) (R : ℝ) (k j : ℕ) :
     Set U :=
   {x | (x : H.Carrier) ∈ riemannianBallOf H.metric H.basepoint (2 * R - j * (R / (k + 1)))}
@@ -47,7 +39,6 @@ theorem ball_subset_ballLevel_S82 (H : FiniteVolumeHyperbolicModel.{u}) (U : Ope
     linarith
   exact riemannianBallOf_mono H.metric H.basepoint h1 hx
 
-
 theorem ballLevel_succ_subset_S82_trans (H : FiniteVolumeHyperbolicModel.{u}) (U : Opens H.Carrier)
     {R : ℝ} (hR : 0 < R) (k : ℕ) {j : ℕ} {x : U} (hx : x ∈ ballLevel_S82 H U R k j) :
     x ∈ ballLevel_S82 H U R k 0 := by
@@ -55,10 +46,6 @@ theorem ballLevel_succ_subset_S82_trans (H : FiniteVolumeHyperbolicModel.{u}) (U
   | zero => exact hx
   | succ j ih => exact ih (ballLevel_succ_subset_S82 H U hR k j hx)
 
-/-- **W-B2 core on the concentric collar.**  `K j := ballLevel_S82 H U R k j`, `ℓ := R/(k+1)`; the conclusion is
-on `B(R) ⊆ K k`; the threshold is `wbEta_S82 k (R/(k+1)) B ε` (closed formula in `k R B ε`).  Inputs: the
-`hCollar` body for these levels (`hgeo`), the coarse jets on `K 0 ⊆ B(2R)`, the order-0 defect bound on `K 0`
-(`hdef0`; see state file: NOT a consequence of the C⁰ metric hypothesis), and `ckErr(t) < ε/2` on `B(2R)`. -/
 theorem wbCoreBall_S82 (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u} [TopologicalSpace N]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N] [IsManifold (𝓡 3) ∞ N]
     (g : ℝ → SmoothRiemannianMetric (𝓡 3) N) (f : H.Carrier → N) (U : Opens H.Carrier)
@@ -105,4 +92,4 @@ theorem wbCoreBall_S82 (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u} [Topol
       (ballLevel_succ_subset_S82_trans H U hR k hy))) j hj s hs x
     (ball_subset_ballLevel_S82 H U hR k hx)
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

@@ -1,15 +1,14 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.RadialTorusCarrier
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.RadialTorusCarrier
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold.Assembly.FC39P0.X135Radial
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X135Radial
 
 theorem radial_height_regular (p : SphereCarrier.{0})
     (hp : -1 < cliffordHeight p ∧ cliffordHeight p < 1) :
@@ -104,4 +103,4 @@ theorem bandDefiner_zero_iff {a b : ℝ} {p : SphereCarrier.{0}} :
     bandDefiner a b p = 0 ↔ cliffordHeight p = a ∨ cliffordHeight p = b := by
   simp only [bandDefiner, mul_eq_zero, sub_eq_zero]
 
-end GC.GraphManifold.Assembly.FC39P0.X135Radial
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X135Radial

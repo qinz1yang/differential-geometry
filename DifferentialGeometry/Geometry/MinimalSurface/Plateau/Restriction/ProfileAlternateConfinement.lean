@@ -20,10 +20,6 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry
 
-/-- An alternate Morrey disk spanning the literal inner trace has a uniform negative
-profile margin below the original outer level. The full inverse image of its
-range under the original disk is compact and interior. Both disks and the metric
-are unchanged; no boundary phase inverse or rank hypothesis is used. -/
 theorem profile_alternate_negative_margin_and_compact_original_preimage
     {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]

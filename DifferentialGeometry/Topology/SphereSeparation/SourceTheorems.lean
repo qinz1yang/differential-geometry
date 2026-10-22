@@ -34,7 +34,6 @@ noncomputable def smoothSphereSidesOpenThreeSpace
     (embeddedSphere_hasAlexanderDualityH0Certificate
       (ψ ∘ e) (he.postcomp_diffeomorph ψ))
 
-
 noncomputable def compactSideOpenThreeSpace
     {N : Type*} [TopologicalSpace N] [ChartedSpace EuclideanThree N]
     [IsManifold (modelWithCornersSelf ℝ EuclideanThree) ∞ N]
@@ -44,7 +43,6 @@ noncomputable def compactSideOpenThreeSpace
     (ψ : Diffeomorph (𝓘(ℝ, EuclideanThree)) (𝓘(ℝ, EuclideanThree))
       N EuclideanThree ∞) : Set N :=
   (smoothSphereSidesOpenThreeSpace e he ψ).compactSide
-
 
 noncomputable def endSideOpenThreeSpace
     {N : Type*} [TopologicalSpace N] [ChartedSpace EuclideanThree N]

@@ -2,31 +2,18 @@ import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.SupportListsCollar
 import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarOverlapBCP03Unit
 import DifferentialGeometry.Geometry.Collapse.BoundaryScale.BoundaryModifiedScaleSmooth
 
-/-!
-# Consumers of the BCG01 binding
-
-* `BoundaryCollarPacket.exists_scale_bcg01`: with BSA05's smooth scale `ρ` (`H_bsa05`, on its
-  uniform tail, for the packet's own boundary and volume premises), every original reference
-  domain `B(p_a, C_a ρ(p_a))` meeting the `b`th closed boundary support has `ρ(p_a) < 2 r_∂` and
-  lies in `{19 < η_b < 91}` (BCG01.b), for every `r_∂ > 0` on the further BSA05 tail.
-* `BoundaryCollarPacket.product_or_supports_subsingleton`: on a connected carrier, BCP03's
-  alternative for the packet: the carrier is `T² × [0, 1]` with its two labels, or at most one
-  closed boundary support meets any set of diameter `< 1`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set
-open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 universe u
 
-/-- **BCG01.b with BSA05's scale.** -/
 theorem BoundaryCollarPacket.exists_scale_bcg01 :
     ∃ δStar > 0, ∀ (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
       (g : SmoothRiemannianMetric W.model W.Carrier) (K : ℕ) (A : ℝ → ℝ) (w₀ ε : ℝ)
@@ -55,15 +42,12 @@ theorem BoundaryCollarPacket.exists_scale_bcg01 :
     P.bcg01_reference_domain (ρ := ρ) (Λ := Λ)
       hε hρ hΛ.le hlip (hsmall r hr hδr) hL hC hΛC hrL hmeet⟩
 
-/-- **BCP03's alternative for the packet.** On a connected carrier: either `W ≅ T² × [0, 1]`
-with two distinct labelled boundary components at the ends, or at most one closed boundary
-support meets any set of diameter `< 1` (tolerance `ε ≤ 1/2`). -/
 theorem BoundaryCollarPacket.product_or_supports_subsingleton {W : CompactCarrier.{u}}
     [ConnectedSpace W.Carrier] {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ}
     {A : ℝ → ℝ} {w₀ ε : ℝ} (P : BoundaryCollarPacket W g K A w₀ ε) (hK : 1 ≤ K)
     (hε : ε ≤ 1 / 2) :
     (∃ (i j : Fin P.cusp.count), i ≠ j ∧
-      ∃ D : Diffeomorph (torusModel.prod (𝓡∂ 1)) W.model (Torus × Icc (0 : ℝ) 1) W.Carrier ∞,
+      ∃ D : Diffeomorph (torusModel.prod (𝓡∂ 1)) W.model (Topology.Torus × Icc (0 : ℝ) 1) W.Carrier ∞,
         (∀ p, D p ∈ P.cusp.component i ↔ p.2.1 = 0) ∧
           ∀ p, D p ∈ P.cusp.component j ↔ p.2.1 = 1) ∨
     ∀ D : Set W.Carrier, (∀ x ∈ D, ∀ y ∈ D, riemannianEDistOf g x y < ENNReal.ofReal 1) →

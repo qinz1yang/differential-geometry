@@ -2,20 +2,15 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabit
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.BasicModels
 import DifferentialGeometry.Geometry.Boundary.EmbeddingFrontier
 
-/-!
-The complementary solid core is an actual solid-torus vertex with one whole torus face.
-Its actual model boundary is the frontier of its embedded compact image.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-open Set Function Metric Manifold DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint
-open GC.GraphManifold DifferentialGeometry.Geometry.Boundary
+open Set Function Metric Manifold DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Geometry.Boundary
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 def loopComplementModel : Vertex (NoCuts.carrier standardThreeSphereLift.{0}) :=
   .zero loopComplementVertex (.solidTorus (Diffeomorph.refl (𝓡∂ 3) solidTorusSet.{0} ∞))
@@ -106,4 +101,4 @@ theorem loopComplementFace_height :
     change (cliffordSeamInv p).1 ∈ univ ∧ (cliffordSeamInv p).2 ∈ {3 / 4}
     exact ⟨mem_univ _, hp⟩
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

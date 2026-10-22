@@ -3,24 +3,6 @@ import DifferentialGeometry.Geometry.Comparison.FiniteSoul.HittingTime
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.OutwardPatch
 import DifferentialGeometry.Geometry.Comparison.FiniteMetric.FirstVariation
 
-/-!
-# Distance bands as products along an outward flow (S-HIT binding for LFR23, S6, LFR46)
-
-Package CM-S (finite soul), lane CMS-H. The flow mechanism of LFR23 (master207A:26787–26806) and of
-LFR46 (A:28944–28958) on a complete finite-order manifold, for the distance `d_S` to a closed set:
-
-* `infDist_add_mul_le_flow`: along the flow of a field pairing `≤ -κ` with every minimizing
-  direction to `S` on an open set `U` disjoint from `S`, `d_S` grows at rate `κ` on every orbit
-  segment inside `U` (CM-D first variation, `le_infDist_sub_of_forall_finite`).
-* `exists_flow_infDist_band_product` (LFR23 form): S-FLOW's complete flow and the band product
-  `{d_S = c} × [a, b] ≃ₜ {a ≤ d_S ≤ b}` of S-HIT for the SAME flow.
-* `exists_flow_infDist_halfBand_product` (S6 / LFR46 form): a compact `S`, a strict pairing `< 0` on
-  an open set containing `{d_S ≥ a}`, compact margins (S-PATCH), and
-  `{d_S = c} × [a, ∞) ≃ₜ {d_S ≥ a}`.
-* Consumers: pointwise outward vectors ⇒ S-PATCH ⇒ S-FLOW ⇒ the products
-  (`exists_outward_flow_infDist_band_product`, `exists_outward_flow_infDist_halfBand_product`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -41,7 +23,6 @@ attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddC
 
 variable {r : ℕ∞}
 
-/-- **Rate of the distance along an outward flow.** -/
 theorem infDist_add_mul_le_flow [CompleteSpace M]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -66,10 +47,6 @@ theorem infDist_add_mul_le_flow [CompleteSpace M]
   rw [hΦ0, sub_zero] at h
   linarith
 
-/-- **S-HIT binding, LFR23 form.** A bounded `C^n` field pairing `≤ -κ` with every minimizing
-direction to `S` on an open set containing the band `{a ≤ d_S ≤ b}`, `a > 0`: its complete flow
-(S-FLOW), the continuous hitting time of every level of the band, and the band product
-`{d_S = c} × [a, b] ≃ₜ {a ≤ d_S ≤ b}` along the SAME flow. -/
 theorem exists_flow_infDist_band_product [CompleteSpace M]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -114,7 +91,6 @@ theorem exists_flow_infDist_band_product [CompleteSpace M]
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [IsManifold I ∞ M]
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M] in
-/-- The closed distance band to a compact set is compact (proper `M`). -/
 theorem isCompact_infDist_band [ProperSpace M] {S : Set M} (hS : IsCompact S)
     (hSne : S.Nonempty) (a b : ℝ) : IsCompact ((fun x => infDist x S) ⁻¹' Icc a b) := by
   obtain ⟨s₀, hs₀⟩ := hSne
@@ -127,11 +103,6 @@ theorem isCompact_infDist_band [ProperSpace M] {S : Set M} (hS : IsCompact S)
   rw [mem_closedBall]
   linarith [dist_triangle x y s₀]
 
-/-- **S-HIT binding, S6 / LFR46 form.** A compact `S`, a bounded `C^n` field strictly outward
-(pairing `< 0`) against every minimizing direction to `S` at every point with `d_S ≥ a`, `a > 0`
-(compact margins and their open neighbourhoods come from S-PATCH): its complete flow, the
-continuous hitting time, and the exterior product `{d_S = c} × [a, ∞) ≃ₜ {d_S ≥ a}` along that
-flow. -/
 theorem exists_flow_infDist_halfBand_product [CompleteSpace M]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -194,9 +165,6 @@ theorem exists_flow_infDist_halfBand_product [CompleteSpace M]
     hΦ.continuous hΦ0 hΦadd (continuous_infDist_pt S) hc hrate
   exact ⟨Φ, hΦ, hΦ0, hΦadd, hder, hcont, hspec, e, he1, he2, he3, he4, he5⟩
 
-/-- **Consumer (LFR23 mechanism).** Pointwise vectors on a closed set `A ⊇ {a ≤ d_S ≤ b}`,
-`a > 0`, of `g`-length `< 2` and pairing `< -κ` with every minimizing direction: ONE smooth field
-of norm `< 2` (S-PATCH), its complete flow (S-FLOW), and the band product along it (S-HIT). -/
 theorem exists_outward_flow_infDist_band_product [SigmaCompactSpace M] [CompleteSpace M]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -221,10 +189,6 @@ theorem exists_outward_flow_infDist_band_product [SigmaCompactSpace M] [Complete
     (fun x hx u hu => (hOout x hx u hu).le)
   exact ⟨V, hV, hVR, Φ, hΦ, hder, e, he1⟩
 
-/-- **Consumer (S6 / LFR46 mechanism).** LFR45.1-type data — at every point with `d_S ≥ a` a unit
-vector strictly outward against ALL minimizing directions to the compact `S` — gives ONE smooth
-field of norm `< 2`, its complete flow, and the exterior product
-`{d_S = c} × [a, ∞) ≃ₜ {d_S ≥ a}` along it. -/
 theorem exists_outward_flow_infDist_halfBand_product [SigmaCompactSpace M] [CompleteSpace M]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)

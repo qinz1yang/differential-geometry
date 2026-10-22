@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Recurrence
 import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.MetricComparison
+
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
@@ -7,7 +8,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Tensor.Coordinates
@@ -105,4 +106,4 @@ theorem sqrt_norm_sq_iter_cov_le_of_component_bound
           (I := I) g gRef T frame hframe hu hx hinv k).symm]
   exact hineq
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

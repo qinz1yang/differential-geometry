@@ -11,7 +11,7 @@ noncomputable section
 open Filter MeasureTheory Set
 open scoped ContDiff Interval Manifold Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Geometry.Curvature
@@ -175,7 +175,7 @@ theorem lChartAction_minimizer_velocity_contDiffOn_one
   exact exists_contDiffOn_one_velocity_representative_of_weak_euler hS.smoothMetric p hL tau htau1 htaureg
     hKchart u huK hA C hC F hF hEuler'
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end
 section
@@ -184,7 +184,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Filter Set
 open scoped ContDiff Manifold Topology
@@ -241,7 +241,7 @@ theorem lChartAction_minimizer_contDiffOn_two_of_spatial_derivatives
   exact (contDiffOn_succ_iff_deriv_of_isOpen isOpen_Ioo).2
     ⟨(hu1.mono Ioo_subset_Icc_self).differentiableOn (by norm_num), by simp, hderiv⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end
 

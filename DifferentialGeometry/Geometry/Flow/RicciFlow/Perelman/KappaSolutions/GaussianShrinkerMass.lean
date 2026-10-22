@@ -5,12 +5,11 @@ import DifferentialGeometry.Analysis.Integration.Measure.PullbackCross
 import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Euclidean
 import Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform
 
-
 noncomputable section
 
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open MeasureTheory
 open DifferentialGeometry.Geometry
@@ -114,6 +113,6 @@ theorem normalizedGradientRicciSoliton_scalar_pos_of_mass_lt_one
   rw [heq] at hmass
   exact (lt_irrefl (1 : ℝ≥0∞)) hmass
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

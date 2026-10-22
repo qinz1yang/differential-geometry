@@ -2,34 +2,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6LeftShiftCor
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6CapWindowWitnessP6CW
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HrestBoundaryP6HR
 
-/-!
-# hbd 的 (S) / (H°) 支：transfer 版 + late `hcapW`（O-CH11-HREST2 G3a，后缀 `_P6HB`）
-
-**修正 G1 / G2 的坏点谓词链**（STAB4 14:2x 回报）：G1 / G2 经 fine-margin 坏 ⇒ `¬Good η₁`，需要 binder
-`hcw`（cap / whole-component 型 witness ⇒ fine-margin witness）；但 `HasMargins` 第一合取要求 alternative 是
-neck / cap，positive / round 型**永远**不能成 fine-margin witness ⇒ `hcw` 的 whole 半不可填。本文件改为在
-**目标层直接取 transfer 逆否**：binder **`htrans`**（crossing 对 + footprint 数据 `D` + 目标层无 witness ⇒
-frequently `(D.v n, p')` 无 `(η₁, C1₁, C2₁)` spatial witness），坏点谓词即 `¬∃ W η₁`，直接给 `¬Good η₁`。
-`htrans` 的 producer 按 witness 类型分拆（neck：STAB4 G1′ neck 改善 + STAB2 G1 transfer；positive：STAB4 G3
-`wholeComponent_positive_transfer_P6ST4`；cap：深度余量 BLOCKED；round：BLOCKED），frequently 形需各型
-transfer 的 frequently 版 + 类型鸽笼（STAB4 已提议 `eventually_capOrRound_of_target_not`）。
-另把 G1 的 `hcapW`（对所有 event）收窄为 **late** `hcapWL`（沿 stage 序列 eventually），并由 HCAPW 归约到
-late records：
-* `stage_localizedBad_trans_P6HB`：G1a 局部化的 transfer 版（证明照 G1a，换 `htrans`）。
-* `rerun_data_of_localized_ev_P6HB`：G1a 序列引理的 eventual 局部化版（尾部 `N` 同时吸收）。
-* **`hbd_stage_late_P6HB`**：结论 = `hstage` 槽逐字；binder `hcapWL`、`hfoot`、`htrans`、`hseedFP`、
-  `hcen`、`hrerunE8`。lateness `c k · time (i k).succ → ∞` 由前缀证出：
-  `c σ ≥ c (Tn − 1) ≥ c·Tn/2 ≥ (k+1)/2`。
-* **`hbd_hor_late_P6HB`**：结论 = `hhor` 槽逐字；binder **`hlocH`**（坏点谓词 `¬∃ W η₁`）、`hrerunF8`。
-* **`hcapWL_of_records_P6HB`**：HCAPW `hcapW_of_standardClose_P6CW` ⇒ `hcapWL`，剩 late records binder
-  （late event eventually 有 `hasCanonicalWindow` 且三参数阈值任意细的 record）。
-`hrerunE8` / `hrerunF8` 与 G1 / G2 逐字相同（坏点 `¬Good η₁ C1₁ C2₁ Ctime₁`、阈值 `8 * R k`）。
-**rev1**（lead 14:4x / STAB4 G4 核对）：`hcen` 加前件 `RegularCrossing p' q →` 与种子 terminal footprint
-（`seedDist_seq_le_P6ST4` 的 `hco / hd0 / hd / hr / hK / hKold` 形，种子点经 `HEq` 对到 seed trace），后者由新
-binder **`hseedFP`** 供给——弱化 `hcen`，owner 同 P-F `hL` 家族（STAB3 / STAB4）。
-陈述由 build-logs/scratch/O-CH11-HREST2/mk_g3a.py 从 G1a 文本与 HREST G2 binder 文本生成。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -37,11 +9,11 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -51,9 +23,6 @@ namespace GeometricCutoffRecord
 
 variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {pp : CutoffParameters}
 
-/-- **(S) 的局部化（单 history，transfer 版）**：见文件头。`hcapW` + `hfoot` + **`htrans`**（目标层
-无 witness ⇒ frequently `(D.v n, p')` 无 `η₁` witness）+ `hcen` + `hsel` ⇒ `σ` 左侧 localized 坏点
-（Bad = 无 `(η₁, C1₁, C2₁)` spatial witness，曲率比任意接近 1、seed distance 余量 `L/(4√R)`）。 -/
 theorem stage_localizedBad_trans_P6HB (Rc : GeometricCutoffRecord H i pp)
     {ε C1 C2 C1f C2f m η₁ C1₁ C2₁ : ℝ} {kk : ℕ} {Ctime : ℝ≥0}
     (hcapW : ∀ (b : (H.event i).RetainedBoundaryIndex) (x : ThreeBall),
@@ -191,11 +160,6 @@ end GeometricCutoffRecord
 
 namespace ObservedHistory
 
-/-- **重跑数据（eventual 局部化版）**：同 G1a `rerun_data_of_localized_P6HB`，但逐项局部化只要
-`∀ᶠ k`（尾部 `N` 同时吸收）。尾部 `N`（`hwin` 取 `T = 1` ⇒ `aSeed < σ`；
-`L → ∞` ⇒ `L > 0`）、子列 `φ k = 2(k+N)+2`；CX-STAGE `localized_left_bad_sequence_CXST`（左端
-`max aSeed lo`）选坏点 `(t k, z k)`；P6BND2 `leftShift_rerun_P6S2` 给阈值 `8R'` 的新 `hgood`；新窗口条件由
-`R(σ−t) → 0`、`R'/R → 1`、`R/2 ≤ R'` 推出。 -/
 theorem rerun_data_of_localized_ev_P6HB {Kh : ℕ → ObservedHistory.{u}} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     {Bad : ∀ k (t : Icc (0 : ℝ) (Kh k).horizon), ((Kh k).stageAt t).Carrier → Prop}
     (Tn aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k)
@@ -378,9 +342,8 @@ theorem rerun_data_of_localized_ev_P6HB {Kh : ℕ → ObservedHistory.{u}} {ε C
       (tendsto_atTop_add_const_right atTop 1 tendsto_natCast_atTop_atTop)
     exact Tendsto.const_mul_atTop (by norm_num) (Real.tendsto_sqrt_atTop.comp hR'top)
 
-/-- **(S) 支（`hstage` 槽），transfer + late `hcapWL` 版**：见文件头。 -/
 theorem hbd_stage_late_P6HB {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     {C1f C2f m η₁ C1₁ C2₁ : ℝ} {kk : ℕ} {Ctime₁ : ℝ≥0}
     (hcapWL : ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
       let Kh : ℕ → ObservedHistory.{u} := fun k =>
@@ -475,7 +438,7 @@ theorem hbd_stage_late_P6HB {P : OrientedThreeStage.{u}} {g : P.Metric}
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
@@ -510,7 +473,7 @@ theorem hbd_stage_late_P6HB {P : OrientedThreeStage.{u}} {g : P.Metric}
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
@@ -611,9 +574,8 @@ theorem hbd_stage_late_P6HB {P : OrientedThreeStage.{u}} {g : P.Metric}
     hgood' hwin2 hwin3 hroom' hradii'
     (fun k => ⟨i (φ k), (hlt k).1, (hlt k).2.trans_eq (hi (φ k))⟩) hR'r
 
-/-- **(H°) 支（`hhor` 槽），transfer 版**：见文件头。`hlocH` 直接给 `¬∃ W η₁` 的 localized 坏点。 -/
 theorem hbd_hor_late_P6HB {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     {η₁ C1₁ C2₁ : ℝ} {Ctime₁ : ℝ≥0}
     (hlocH : ∀ (nn : ℕ) (cc : ℝ) (hcc : 0 < cc),
       let H : ObservedHistory.{u} := ((F.tower.history nn).rescale_P6N cc hcc).toHistory
@@ -647,7 +609,7 @@ theorem hbd_hor_late_P6HB {P : OrientedThreeStage.{u}} {g : P.Metric}
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
@@ -682,7 +644,7 @@ theorem hbd_hor_late_P6HB {P : OrientedThreeStage.{u}} {g : P.Metric}
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
@@ -751,11 +713,8 @@ theorem hbd_hor_late_P6HB {P : OrientedThreeStage.{u}} {g : P.Metric}
     hgood' hwin2 hwin3 hroom' hradii'
     (fun k => ⟨(hlt k).1, (hlt k).2.trans_eq (hH (φ k)).2⟩)
 
-/-- **HCAPW ⇒ `hcapWL`**：`hcapW_of_standardClose_P6CW` 的常数 `Cs`（只依赖 `ε`）先取；`C1, C2 ≥ Cs`
-时，late records binder（late event eventually 有 `hasCanonicalWindow` 且参数任意细的 record）给出
-`hbd_stage_late_P6HB` 的 `hcapWL` 槽逐字。 -/
 theorem hcapWL_of_records_P6HB {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
     ∃ Cs : ℝ, 1 ≤ Cs ∧ ∀ C1 C2 : ℝ, Cs ≤ C1 → Cs ≤ C2 →
     (∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
       let Kh : ℕ → ObservedHistory.{u} := fun k =>
@@ -786,4 +745,4 @@ theorem hcapWL_of_records_P6HB {P : OrientedThreeStage.{u}} {g : P.Metric}
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -14,7 +14,6 @@ namespace DifferentialGeometry.ProjectiveSpace
 
 variable (E : Type u) [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-
 def diskBoundaryInclusion : TopCat.of (sphere (0 : E) 1) ⟶ TopCat.of (closedBall (0 : E) 1) :=
   TopCat.ofHom ⟨fun x ↦ ⟨x.val, sphere_subset_closedBall x.prop⟩,
     continuous_subtype_val.subtype_mk _⟩
@@ -24,19 +23,15 @@ theorem isClosedEmbedding_diskBoundaryInclusion : IsClosedEmbedding (diskBoundar
   IsClosedEmbedding.inclusion sphere_subset_closedBall
     (isClosed_sphere.preimage continuous_subtype_val)
 
-
 def diskAttachingMap : TopCat.of (sphere (0 : E) 1) ⟶ TopCat.of (Projectivization ℝ E) :=
   TopCat.ofHom ⟨sphereProjection, continuous_sphereProjection⟩
-
 
 def diskCellMap : TopCat.of (closedBall (0 : E) 1) ⟶ TopCat.of (Projectivization ℝ (E × ℝ)) :=
   TopCat.ofHom ⟨diskCharacteristicMap, continuous_diskCharacteristicMap⟩
 
-
 def projectiveCoordinateInclusion :
     TopCat.of (Projectivization ℝ E) ⟶ TopCat.of (Projectivization ℝ (E × ℝ)) :=
   TopCat.ofHom ⟨coordinateInclusion, continuous_coordinateInclusion⟩
-
 
 @[reassoc (attr := simp)]
 theorem diskAttachingMap_comm :

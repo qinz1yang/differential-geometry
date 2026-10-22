@@ -2,21 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.RescaledLimits.ModifiedScale
 import DifferentialGeometry.Geometry.Collapse.RescaledLimits.KL618Tail
 import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.LipschitzSmoothing
 
-/-!
-# LC02: the smooth modified volume scale
-
-Blueprint 207A, LC02 (`prop:collapse-modified-scale`, A:20013), last paragraph: the
-`(Λ/2)`-Lipschitz function `f` with `r_p(w) ≤ f ≤ r_p(w')`
-(`eventually_exists_lipschitz_modifiedScale`) has positive minimum `m` on the closed manifold;
-smoothing with `0 < η < min {m/2, Λ/2}` (`exists_contMDiff_lipschitz_approx`, lane W3-LC28, the
-KL Corollary 3.15 input) gives a smooth `ρ` with `|ρ - f| < η` and Lipschitz constant at most
-`Λ/2 + η < Λ`; then `r_p(w)/2 < ρ(p) < 2 r_p(w')`.
-
-* `eventually_exists_smooth_modifiedScale`: LC02 as stated in the blueprint.
-* `exists_kl618_metric_model_at_smooth_modifiedScale` (consumer, LC02 + LC09): eventually every
-  point has LC08's metric model at the smooth modified scale.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -24,7 +9,7 @@ noncomputable section
 open Set Metric Filter
 open scoped Manifold ContDiff ENNReal NNReal Topology
 open DifferentialGeometry.Geometry.Comparison.Toponogov
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -37,9 +22,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   {X : ℕ → Type u} [∀ i, MetricSpace (X i)] [∀ i, ChartedSpace H (X i)]
   [∀ i, IsManifold I ∞ (X i)] [∀ i, CompactSpace (X i)]
 
-/-- **LC02.** Along a standing closed sequence, for all sufficiently large indices and
-uniformly over the points, there is a smooth positive `Λ`-Lipschitz function `ρ` with
-`r_p(w)/2 < ρ(p) < 2 r_p(w')`, `w' = w / (2 (1 + 2Λ⁻¹)³)`. -/
 theorem eventually_exists_smooth_modifiedScale (hdim : Module.finrank ℝ E = 3)
     (g : ∀ i, SmoothRiemannianMetric I (X i))
     (hmetric : ∀ i a b, riemannianEDistOf (g i) a b = ENNReal.ofReal (dist a b))
@@ -88,9 +70,6 @@ section Consumer
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-/-- **LC02 + LC09 consumer**: along a standing closed sequence, for every small fixed `w`,
-eventually there is a smooth `Λ`-Lipschitz modified scale `ρ` (LC02) at which every point has
-LC08's two-dimensional metric model (LC09). -/
 theorem exists_kl618_metric_model_at_smooth_modifiedScale (hdim : Module.finrank ℝ E = 3)
     {σ Λ : ℝ} (hσ : 0 < σ) (hσ1 : σ < 1) (hΛ : 0 < Λ) :
     ∃ w₀ : ℝ, 0 < w₀ ∧ ∀ w : ℝ, 0 < w → w < w₀ → w < 4 * Real.pi / 3 →

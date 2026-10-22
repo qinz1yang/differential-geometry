@@ -1,33 +1,19 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.TracedBallSeeds_S95
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.MicroGlueSliceTransfer
 
-/-!
-# CH12-S106, group 1: tower trace -> slice-prefix trace (the `hglue` trace glue, A4 of S95/S96)
-
-`prefixTrace_S106` restricts a trace of the tower history `H.toHistory` ending at the stage `k` to the
-retained-core prefix `H.prefixAt k` (the reverse of `RetainedCoreHistory.backwardPointTraceOfPrefix`);
-`hbar_tower_of_prefix_S106` turns the located barrier stated on the slice prefix
-`(sliceHistoryR_O3 F s).toHistory` (records live there) with the prefix trace as centre into the
-tower-indexed barrier clause `hbar` of `traced_of_seeds_ball_S95` for the tower trace
-`traceAtOfRestriction_CX2 … A`.  Events/stages of the prefix are those of the tower at `Fin.castLE`
-(NOTE CH12-S95 A4), so all identifications below are `rfl`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+  DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
   DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- A trace of `H.toHistory` ending at the stage `k`, restricted to the prefix `H.prefixAt k`: the trace
-from the event `j.succ` of the prefix to its last stage, with the same endpoint. -/
 def prefixTrace_S106 (H : RetainedCoreHistory.{u}) (k : Fin (H.eventCount + 1))
     {first : Fin (H.eventCount + 1)} {hle : first ≤ k} {x : (H.stage k).Carrier}
     (A : BackwardPointTrace H.toHistory first k hle x)
@@ -43,10 +29,8 @@ def prefixTrace_S106 (H : RetainedCoreHistory.{u}) (k : Fin (H.eventCount + 1))
     (hfj.trans (Fin.le_iff_val_le_val.mpr (Fin.le_iff_val_le_val.mp hf)))
     (Fin.le_iff_val_le_val.mpr (Fin.le_iff_val_le_val.mp hl))
 
-/-- The located barrier stated on the slice prefix (centre = prefix trace of the endpoint) gives the
-tower-indexed barrier clause `hbar` of `traced_of_seeds_ball_S95` for the tower trace of `A`. -/
 theorem hbar_tower_of_prefix_S106
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     (s : RegularSlice F.observation)
     {l : Icc (0 : ℝ) s.history.horizon} (hlt : l ≤ sliceTop_S8 s) {r τ K : ℝ}
     {y : (s.history.stageAt (sliceTop_S8 s)).Carrier}
@@ -93,4 +77,4 @@ theorem hbar_tower_of_prefix_S106
     (hf.trans i.castSucc_lt_succ.le)
   exact hbarP j B ht U hUb hU hs x z hz hc
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

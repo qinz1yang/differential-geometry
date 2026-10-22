@@ -19,14 +19,12 @@ theorem contDiff_jetVal (a b : Fin n) :
     ((ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin n => Fin n → ℝ) a).contDiff.comp
       contDiff_fst)
 
-
 theorem contDiff_jetD1 (d : E) (a b : Fin n) :
     ContDiff ℝ ∞ (fun p : MatJet E n => (p.2.1 d) a b) :=
   (ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin n => ℝ) b).contDiff.comp
     ((ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin n => Fin n → ℝ) a).contDiff.comp
       ((ContinuousLinearMap.apply ℝ (Fin n → Fin n → ℝ) d).contDiff.comp
         (contDiff_fst.comp contDiff_snd)))
-
 
 theorem contDiff_jetD2 (d e : E) (a b : Fin n) :
     ContDiff ℝ ∞ (fun p : MatJet E n => (p.2.2 d e) a b) :=
@@ -61,19 +59,16 @@ def jetChristoffelDeriv (b : Fin n → E) (p : MatJet E n) (m i j k : Fin n) : �
       + (Matrix.of p.1)⁻¹ k l
         * ((p.2.2 (b m) (b i)) l j + (p.2.2 (b m) (b j)) l i - (p.2.2 (b m) (b l)) i j))
 
-
 def jetRiemann (b : Fin n → E) (p : MatJet E n) (i j k l : Fin n) : ℝ :=
   jetChristoffelDeriv b p j i k l - jetChristoffelDeriv b p k i j l
     + ∑ m : Fin n, (jetChristoffel b p j m l * jetChristoffel b p i k m
         - jetChristoffel b p k m l * jetChristoffel b p i j m)
-
 
 def jetRicci (b : Fin n → E) (p : MatJet E n) (i k : Fin n) : ℝ :=
   ∑ j : Fin n, jetRiemann b p i j k j
 
 def jetRicciFlow (b : Fin n → E) (p : MatJet E n) : Fin n → Fin n → ℝ :=
   fun i k => -2 * jetRicci b p i k
-
 
 theorem contDiffAt_jetChristoffel (b : Fin n → E) {p₀ : MatJet E n}
     (hp₀ : (Matrix.of p₀.1).det ≠ 0) (i j k : Fin n) :
@@ -83,7 +78,6 @@ theorem contDiffAt_jetChristoffel (b : Fin n → E) {p₀ : MatJet E n}
   refine (contDiffAt_jetInvGram hp₀ k l).mul ?_
   exact (((contDiff_jetD1 (b i) l j).contDiffAt).add (contDiff_jetD1 (b j) l i).contDiffAt).sub
     (contDiff_jetD1 (b l) i j).contDiffAt
-
 
 theorem contDiffAt_jetChristoffelDeriv (b : Fin n → E) {p₀ : MatJet E n}
     (hp₀ : (Matrix.of p₀.1).det ≠ 0) (m i j k : Fin n) :
@@ -98,7 +92,6 @@ theorem contDiffAt_jetChristoffelDeriv (b : Fin n → E) {p₀ : MatJet E n}
   · exact (((contDiff_jetD2 (b m) (b i) l j).contDiffAt).add
       (contDiff_jetD2 (b m) (b j) l i).contDiffAt).sub (contDiff_jetD2 (b m) (b l) i j).contDiffAt
 
-
 theorem contDiffAt_jetRiemann (b : Fin n → E) {p₀ : MatJet E n}
     (hp₀ : (Matrix.of p₀.1).det ≠ 0) (i j k l : Fin n) :
     ContDiffAt ℝ ∞ (fun p : MatJet E n => jetRiemann b p i j k l) p₀ := by
@@ -107,7 +100,6 @@ theorem contDiffAt_jetRiemann (b : Fin n → E) {p₀ : MatJet E n}
     (contDiffAt_jetChristoffelDeriv b hp₀ k i j l)).add (ContDiffAt.sum (fun m _ => ?_))
   exact ((contDiffAt_jetChristoffel b hp₀ j m l).mul (contDiffAt_jetChristoffel b hp₀ i k m)).sub
     ((contDiffAt_jetChristoffel b hp₀ k m l).mul (contDiffAt_jetChristoffel b hp₀ i j m))
-
 
 theorem contDiffAt_jetRicci (b : Fin n → E) {p₀ : MatJet E n}
     (hp₀ : (Matrix.of p₀.1).det ≠ 0) (i k : Fin n) :

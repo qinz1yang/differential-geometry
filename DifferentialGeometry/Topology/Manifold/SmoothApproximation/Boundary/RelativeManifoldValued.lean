@@ -3,21 +3,6 @@ import DifferentialGeometry.Analysis.Calculus.MapConvergence.FiniteComposition
 import DifferentialGeometry.Analysis.Calculus.MapConvergence.EventualCongruence
 import DifferentialGeometry.Analysis.Calculus.MapConvergence.FiniteLocality
 
-/-!
-# Relative smooth approximation of maps between manifolds with boundary
-
-`exists_smooth_seq_rel_chart_tendsto`: let `A`, `B` be compact Hausdorff manifolds whose models may
-have boundary, `h : A → B` a `C^k` map, smooth on an open `O ⊇ ∂A`, sending interior points to
-interior points. Then there are an open `O' ⊇ ∂A`, `O' ⊆ O`, and smooth maps `hs j : A → B` with
-`hs j = h` on `O'` for every `j`, converging to `h` locally uniformly and chart-wise in `C^k` on
-every compact subset of a chart target lying in the interior of the model range.
-
-Route: `h(A ∖ O')` is a compact subset of `int B`; a Whitney embedding `e` of `B` and a smooth
-retraction `r` near `e '' h(A ∖ O')` (`exists_smooth_retraction_near_interior_compact`); the
-relative Euclidean approximants `us j` of `e ∘ h` (equal to `e ∘ h` on `O'`); then
-`hs j x = r (us j x)` where `us j x ∈ U` and `h x` otherwise. On `O'` both formulas give `h`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -61,7 +46,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {B : Type*} [TopologicalSpace B] [ChartedSpace H' B] [IsManifold J ∞ B]
   [T2Space B] [CompactSpace B]
 
-/-- **Relative smooth approximation (manifold values, boundary allowed).** -/
 theorem exists_smooth_seq_rel_chart_tendsto (k : ℕ) {h : A → B} (hh : ContMDiff I J k h)
     {O : Set A} (hO : IsOpen O) (hbO : I.boundary A ⊆ O) (hsm : ContMDiffOn I J ∞ h O)
     (hint : ∀ x, I.IsInteriorPoint x → J.IsInteriorPoint (h x)) :
@@ -88,7 +72,7 @@ theorem exists_smooth_seq_rel_chart_tendsto (k : ℕ) {h : A → B} (hh : ContMD
     rw [I.isInteriorPoint_iff_not_isBoundaryPoint]
     exact fun hb => hx (hbO' hb)
   rcases (h '' O'ᶜ).eq_empty_or_nonempty with hempty | hne
-  · -- `O' = univ`: `h` itself is smooth
+  ·
     have hO'u : ∀ x, x ∈ O' := fun x => by
       by_contra hx
       exact (hempty ▸ (mem_image_of_mem h hx) : h x ∈ (∅ : Set B))
@@ -143,7 +127,7 @@ theorem exists_smooth_seq_rel_chart_tendsto (k : ℕ) {h : A → B} (hh : ContMD
       exact hcomp.congr_of_eventuallyEq
         (Filter.eventually_of_mem (hO'.mem_nhds hxO') fun y hy => hsO' j hy)
   refine ⟨O', hs, hO', hbO', hO'O₀, hssm, hsO', ?_, ?_⟩
-  · -- local uniform convergence
+  ·
     intro a V hV ha
     by_cases haO' : a ∈ O'
     · refine ⟨O' ∩ h ⁻¹' V, inter_mem (hO'.mem_nhds haO')
@@ -198,7 +182,6 @@ theorem exists_smooth_seq_rel_chart_tendsto (k : ℕ) {h : A → B} (hh : ContMD
       have hz2 := hz.2
       rw [mem_preimage, hψ, extChartAt_source] at hz2
       exact hz2
-    -- local statement at each point of `K`
     have hloc : ∀ y ∈ K, ∃ Vy ∈ 𝓝 y,
         (∀ᶠ j in atTop, ∀ z ∈ K ∩ Vy, hs j (φ.symm z) ∈ ψ.source) ∧
         MapCPConvergenceOn (K ∩ Vy) k (fun j z => ψ (hs j (φ.symm z)))
@@ -262,7 +245,7 @@ theorem exists_smooth_seq_rel_chart_tendsto (k : ℕ) {h : A → B} (hh : ContMD
           refine hconvW.congr_eventually isOpen_ball (U := ball y (ε / 2 + ε / 4)) ?_ ?_ ?_
           · intro z hz
             exact mem_ball.mpr ((mem_closedBall.mp hz.2).trans_lt (by linarith))
-          · -- eventually `hs j = r ∘ us` near the closed ball
+          ·
             have hcb' : closedBall y (ε / 2 + ε / 4) ⊆ W := fun z hz =>
               hεW (mem_ball.mpr ((mem_closedBall.mp hz).trans_lt (by linarith)))
             have hL' : IsCompact ((fun z => u (φ.symm z)) '' closedBall y (ε / 2 + ε / 4)) :=

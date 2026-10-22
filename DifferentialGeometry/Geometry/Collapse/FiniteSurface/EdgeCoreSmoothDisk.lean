@@ -1,18 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.EdgeModelCore
 import DifferentialGeometry.Topology.Surface.Recognition.SublevelSmoothDisk
 
-/-!
-# LFR24: the core sublevel `D_s` is a smooth closed disk (binding of SF6)
-
-Lane W4-F7c's kernel `EdgeModelCore.lean` proves every clause of LFR24 (blueprint master207A:26862)
-except "`D_s` is a smooth compact disk", which the blueprint takes from Hirsch 9.3.7.  Lane SF-C's
-`exists_smooth_disk_of_sublevel` replaces Hirsch: with LFR24's own hypotheses (`F` smooth on `U ⊇
-{3/4 ≤ r ≤ 9}`, `|F - r| < μ ≤ 1/100`, a smooth outward field `V` on `U` with `dF(V) > 1/2` on
-`2.1 ≤ r ≤ 8`), a compact ball `{r ≤ 7}`, and the topological disk structure of `D_s` (LFR23), the
-sublevel `D_s` (`s ∈ [3,6]`) is the image of a smooth embedding of the closed unit disk, with boundary
-circle the level `{F = s}`.  The regular band used is `[s, s + 1/10]`.
--/
-
 set_option autoImplicit false
 
 open Set Function
@@ -30,9 +18,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {Z : Type*} [TopologicalSpace Z] [ChartedSpace H Z] [IsManifold I ∞ Z]
   [T2Space Z] [SigmaCompactSpace Z]
 
-/-- **LFR24, the smooth disk.** Under LFR24's hypotheses, if the core sublevel `D_s`, `s ∈ [3,6]`, is
-a topological closed disk with boundary circle `{F = s}`, it is a smooth closed disk with that
-boundary circle. -/
 theorem edgeCoreSublevel_smooth_disk (hE : Module.finrank ℝ E = 2) {r F : Z → ℝ} {μ : ℝ}
     (hF : Continuous F) {U : Set Z} (hU : IsOpen U) (hFU : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ F U)
     (hA : ∀ x, 3 / 4 ≤ r x → r x ≤ 9 → x ∈ U) (hμ : μ ≤ 1 / 100) (hFr : ∀ x, |F x - r x| < μ)

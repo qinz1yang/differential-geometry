@@ -102,7 +102,6 @@ theorem contMDiff_covariantDifferential [IsManifold IP 1 P]
   have hA := L.contMDiff.comp hω
   exact hdf.sub (hA.clm_apply hfv)
 
-
 variable [MulAction G P] [ContMDiffSMul I IP 1 G P]
 
 theorem covariantDifferential_fundamental_eq_zero (ρ : ContRepresentation k G W)

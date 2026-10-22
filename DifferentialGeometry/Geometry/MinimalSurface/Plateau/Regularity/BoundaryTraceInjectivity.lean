@@ -38,8 +38,6 @@ private theorem injective_circleMap_of_strictMono_lift
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-/-- Boundary rank makes the original weakly monotone boundary phase injective.
-No global injectivity of the disk is assumed. -/
 theorem SmoothDiskExtension.injective_boundary_phase
     {γ : freeLoop M} {q : C(closedDisk, M)} {Q : ℂ → M}
     (hQ : SmoothDiskExtension (E := E) q Q)
@@ -68,9 +66,6 @@ theorem SmoothDiskExtension.injective_boundary_phase
     change -σ θ = -σ η
     exact congrArg Neg.neg h
 
-/-- Every boundary value has a singleton fiber when boundary rank holds and
-the interior misses the prescribed boundary curve. The disk and its phase
-are the supplied ones, with either orientation. -/
 theorem SmoothDiskExtension.boundary_fiber_eq
     {γ : freeLoop M} {q : C(closedDisk, M)} {Q : ℂ → M}
     (hQ : SmoothDiskExtension (E := E) q Q)

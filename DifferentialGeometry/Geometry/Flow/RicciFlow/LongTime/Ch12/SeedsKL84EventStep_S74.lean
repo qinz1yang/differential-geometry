@@ -2,25 +2,14 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SeedsKL84SlabB
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SeedsKL84CapExclude_S74
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SeedsKL84TraceBuild_S74
 
-/-!
-# CH12-S74 G2 (b1'), the one-event step of the backward trace with the single global barrier
-
-`event_step_S74`: the `hstep` of `exists_backwardTrace_of_step_S74` for
-`Good j q := ∀ t ∈ H.stageDomain j, a0 ≤ t → t ≤ u → metricScalarAt (H.stageMetric j t) q ≤ (β - 2C (u - t))⁻¹`
-(window start `a0`): a point `q` of the output stage of event `i` whose initial scalar satisfies the
-barrier has a regular-crossing preimage (cap exclusion, `(β - 2C(u - a0))⁻¹ < C₁²/(4 r0²)`) with the
-barrier on the whole part `[a0, time i.succ)` of the slab (terminal limit = output scalar, slab barrier
-from `σ₀ = u - time i.succ` restarted at `c = max a0 (time i.castSucc)`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-open Set Filter DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
+open Set Filter DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
 open scoped Topology
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -78,4 +67,4 @@ theorem event_step_S74 {H : ObservedHistory.{u}} (i : Fin H.eventCount) {p : Cut
   rw [hs]
   exact hbar
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

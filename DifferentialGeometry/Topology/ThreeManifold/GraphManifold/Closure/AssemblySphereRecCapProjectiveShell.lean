@@ -6,40 +6,19 @@ import DifferentialGeometry.Topology.Manifold.InverseFunction.ContDiffOn
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Boundary
 import DifferentialGeometry.Topology.ThreeManifold.Geometrization.NoCuts
 
-/-!
-# FC42 sphere recursion, packet S3b (tools): the complement of a ball chart as a piece
-
-Lane ASM-SPH3. Let `Y` be a closed three-manifold, `c` a chart of `Y` defined on the closed ball of
-radius `2`, and `f : M → Y` a smooth embedding of a compact three-manifold with boundary whose image
-is the complement of the open unit ball `c (B¹)` (the data of a punctured-`ℝP³` zero vertex):
-
-* `isBoundaryPoint_iff_mem_image_sphere`: the model boundary of `M` is exactly `f⁻¹ (c (S²))`
-  (interior criterion `immersion_image_mem_nhds`; boundary criterion
-  `not_mem_interior_range_of_isBoundaryPoint` read on the carrier `NoCuts.carrier Y`);
-* `exists_partialDiffeomorph_comp_inv`: for a smooth injective full-rank `g : M → T` into a
-  three-manifold without boundary, `g ∘ f⁻¹` is a partial diffeomorphism of `Y` with source the
-  open complement of `c (closed unit ball)`;
-* `shellRadial`: the radial shell `(z, t) ↦ (1 + t / 2) z` of `S² × [0, 1]`, smooth with bijective
-  differential, and the shell map `g ∘ f⁻¹ ∘ c ∘ shellRadial` (`shellLift`), smooth, injective and of
-  bijective differential (`IsSmoothEmbedding.contMDiff_lift`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold Metric Filter
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.Manifold
-open GC.Endpoint
+open DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-/-! ## The radial shell -/
-
-/-- The radial shell `(z, t) ↦ (1 + t / 2) z` between the spheres of radius `1` and `3 / 2`. -/
 def shellRadial (p : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × Icc (0 : ℝ) 1) :
     EuclideanSpace ℝ (Fin 3) :=
   (1 + (p.2 : ℝ) / 2) • (p.1 : EuclideanSpace ℝ (Fin 3))
@@ -86,7 +65,6 @@ theorem contMDiff_shellRadial : ContMDiff ((𝓡 2).prod (𝓡∂ 1)) (𝓡 3) �
     exact ha.comp (hs.comp contMDiff_snd)
   exact ht.smul (contMDiff_coe_sphere.comp contMDiff_fst)
 
-/-- The affine diffeomorphism `t ↦ 1 + t / 2` of the line. -/
 def shellAffineHalf : Diffeomorph 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ℝ ℝ ∞ where
   toFun t := 1 + t / 2
   invFun t := 2 * (t - 1)
@@ -129,8 +107,6 @@ theorem mfderiv_shellRadial_bijective
   rw [hcomp, mfderiv_comp p (hg.mdifferentiableAt (by simp)) (he.mdifferentiableAt (by simp))]
   exact hBg.comp hBe
 
-/-! ## The complement of a ball chart as the image of a piece -/
-
 section Punctured
 
 variable {Y : ConnectedClosedOrientedManifold.{u} 3}
@@ -141,14 +117,12 @@ variable {Y : ConnectedClosedOrientedManifold.{u} 3}
   {f : M → Y.Carrier}
 
 omit [IsManifold (𝓡∂ 3) ∞ M] [CompactSpace M] in
-/-- The differential of a full-dimensional smooth embedding is bijective. -/
 theorem mfderiv_bijective_of_isSmoothEmbedding (hf : IsSmoothEmbedding (𝓡∂ 3) (𝓡 3) ∞ f) (q : M) :
     Bijective (mfderiv (𝓡∂ 3) (𝓡 3) f q) :=
   bijective_mfderiv_of_isImmersionAt (𝓡∂ 3) (𝓡 3) f q (hf.isImmersion.isImmersionAt q) (by simp)
 
 omit [TopologicalSpace M] [ChartedSpace (EuclideanHalfSpace 3) M] [IsManifold (𝓡∂ 3) ∞ M]
   [CompactSpace M] in
-/-- The interior of the complement of an open unit ball chart image. -/
 theorem interior_range_eq_compl_image_closedBall
     (hc : Metric.closedBall 0 1 ⊆ c.source)
     (hrange : range f = {x | x ∉ c '' Metric.ball (0 : EuclideanSpace ℝ (Fin 3)) 1}) :
@@ -158,7 +132,6 @@ theorem interior_range_eq_compl_image_closedBall
   rw [interior_compl, closure_image_ball_of_partialDiffeomorph c hc]
 
 omit [IsManifold (𝓡∂ 3) ∞ M] in
-/-- **Boundary of the punctured piece.** A model-boundary point goes to the sphere `c (S²)`. -/
 theorem mem_image_sphere_of_isBoundaryPoint (hf : IsSmoothEmbedding (𝓡∂ 3) (𝓡 3) ∞ f)
     (hc : Metric.closedBall 0 1 ⊆ c.source)
     (hrange : range f = {x | x ∉ c '' Metric.ball (0 : EuclideanSpace ℝ (Fin 3)) 1})
@@ -178,8 +151,6 @@ theorem mem_image_sphere_of_isBoundaryPoint (hf : IsSmoothEmbedding (𝓡∂ 3) 
   exact ⟨x, mem_ball_zero_iff.mpr hlt, hxq⟩
 
 omit [CompactSpace M] in
-/-- **Interior of the punctured piece.** A model-interior point goes off the closed ball
-`c (B̄¹)`. -/
 theorem notMem_image_closedBall_of_isInteriorPoint (hf : IsSmoothEmbedding (𝓡∂ 3) (𝓡 3) ∞ f)
     (hc : Metric.closedBall 0 1 ⊆ c.source)
     (hrange : range f = {x | x ∉ c '' Metric.ball (0 : EuclideanSpace ℝ (Fin 3)) 1})
@@ -193,7 +164,6 @@ theorem notMem_image_closedBall_of_isInteriorPoint (hf : IsSmoothEmbedding (𝓡
   rw [interior_range_eq_compl_image_closedBall c hc hrange] at hint
   exact hint
 
-/-- **The model boundary of the punctured piece is `f⁻¹ (c (S²))`.** -/
 theorem isBoundaryPoint_iff_mem_image_sphere (hf : IsSmoothEmbedding (𝓡∂ 3) (𝓡 3) ∞ f)
     (hc : Metric.closedBall 0 1 ⊆ c.source)
     (hrange : range f = {x | x ∉ c '' Metric.ball (0 : EuclideanSpace ℝ (Fin 3)) 1}) {q : M} :
@@ -207,8 +177,6 @@ theorem isBoundaryPoint_iff_mem_image_sphere (hf : IsSmoothEmbedding (𝓡∂ 3)
 variable {T : Type*} [TopologicalSpace T] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) T]
   [IsManifold (𝓡 3) ∞ T]
 
-/-- **`g ∘ f⁻¹` is a partial diffeomorphism** on the open complement of `c (B̄¹)`, for a smooth
-injective full-rank `g` into a manifold without boundary. -/
 theorem exists_partialDiffeomorph_comp_inv [Nonempty M] (hf : IsSmoothEmbedding (𝓡∂ 3) (𝓡 3) ∞ f)
     (hc : Metric.closedBall 0 1 ⊆ c.source)
     (hrange : range f = {x | x ∉ c '' Metric.ball (0 : EuclideanSpace ℝ (Fin 3)) 1})
@@ -286,8 +254,6 @@ theorem exists_partialDiffeomorph_comp_inv [Nonempty M] (hf : IsSmoothEmbedding 
   exact congrFun hGf q
 
 omit [IsManifold (𝓡∂ 3) ∞ M] [CompactSpace M] [IsManifold (𝓡 3) ∞ T] in
-/-- **The shell map** `g ∘ f⁻¹ ∘ c ∘ shellRadial` on `S² × [0, 1]`: smooth, injective, of bijective
-differential; its value at `p` is `g q` for the point `q` with `f q = c (shellRadial p)`. -/
 theorem exists_shellLift (hf : IsSmoothEmbedding (𝓡∂ 3) (𝓡 3) ∞ f)
     (hc : Metric.closedBall 0 2 ⊆ c.source)
     (hrange : range f = {x | x ∉ c '' Metric.ball (0 : EuclideanSpace ℝ (Fin 3)) 1})
@@ -354,4 +320,4 @@ theorem exists_shellLift (hf : IsSmoothEmbedding (𝓡∂ 3) (𝓡 3) ∞ f)
 
 end Punctured
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

@@ -5,7 +5,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Module
 open DifferentialGeometry.Geometry
@@ -119,7 +119,6 @@ theorem curvatureOperatorPositiveAt_iff_sectional (g : SmoothRiemannianMetric I 
     simpa only [metricAlgebraicCurvatureTensorAt_coe, metricRm04StandardAt] using
       h a b (hgram.symm ▸ hnorm)
 
-
 theorem curvatureOperatorPositiveAt_of_leastCurvatureOperatorEigenvalueAt_pos
     (g : SmoothRiemannianMetric I M) (x : M)
     (hdim : Module.finrank ℝ E = 3)
@@ -137,6 +136,6 @@ theorem curvatureOperatorPositiveAt_of_leastCurvatureOperatorEigenvalueAt_pos
   have hquad := hbound n c v w
   exact lt_of_lt_of_le (mul_pos hleast hnorm) (by linarith [hquad])
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

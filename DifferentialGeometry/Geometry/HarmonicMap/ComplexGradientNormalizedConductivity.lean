@@ -10,8 +10,6 @@ noncomputable section
 open Set Filter Metric Manifold Bundle DifferentialGeometry
 open DifferentialGeometry.Tensor.Coordinates
 open scoped Topology ContDiff Manifold
--- This scope supplies the finite-dimensional matrix regularity structures.
--- Every quantitative estimate below still uses the complex-plane operator norm.
 open scoped Matrix.Norms.Elementwise
 
 namespace DifferentialGeometry.Geometry
@@ -71,10 +69,6 @@ private theorem complexPlaneMatrixOperator_power_conjugate
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-/-- The literal matrix principal in the normalized branch coordinate extends
-with one continuous derivative and zero derivative at the center. Its operator
-bounds and physical chart domain come from the same original-metric height and
-leading frame. No coefficient estimate is an additional hypothesis. -/
 theorem chartLeadingPlaneProjection_normalized_conductivity
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {p x : M}
     (hsrc : x ∈ (chartAt E p).source)

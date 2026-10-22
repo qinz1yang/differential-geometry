@@ -1,38 +1,14 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusCurveStraightening
 
-/-!
-# Torus curves: the relative bigon push for the second circle
-
-Chapter 6, packet K08, lane MC4 of the `TorusMappingClassLinear` programme: the hypothesis
-`hrel` of `exists_isotopic_eqOn_nhds_axes_of_push` (review 12, §4.3, §4.6).
-
-Let `φ` have matrix `1`, be the identity on an open `U ⊇ α`, and let `s` be a regular value of
-`w ↦ (φ (β w)).1` attained along `β`. The lift `Φ` normalised at the origin is the identity on a
-band `|y| < ε`; the arc `x (t) = (Φ (0, t)).1` stays in `0 < y < 1` for `t ∈ (0, 1)` and is
-`0` at the ends. A max (or min) argument on `[0, 1]` (`exists_upperArc_Icc`) gives an arc of
-`± (x - θ)` between consecutive crossings of one vertical line inside `(0, 1)`.
-
-In the coordinates `A (x, y) = (y, ± x)` the vertical lines become horizontal and the lifted
-family `t ↦ Φ (n, t)` becomes `t ↦ Ψ (t, n)` with `Ψ = A Φ A⁻¹` commuting with `ℤ²` and equal to
-the identity near the vertical integer lines. Among the upper arcs inside `(0, 1)` one of minimal
-extent bounds an empty bigon (`IsUpperBigon.family_mem_region`: arcs of the family inside the
-bigon have their parameters in `(0, 1)` because the bigon lies in the strip `0 < y < 1`); the
-bigon lies in the box `(0, 1) × [c, c + 1)`, so it is disjoint from its integer translates, and
-its neighbourhood `N` is taken inside the strip (`exists_relative_bigon`). The torus push
-`exists_torus_bigon_push_vertical` of MC2 then removes the two corners with support in a
-compact subset of the projection of `N`, which misses `α`; so a neighbourhood of `α` stays
-pointwise fixed and the crossing count drops by exactly two (`exists_isotopic_beta_push`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter Metric
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 open AnnulusStraightening
 
@@ -902,4 +878,4 @@ theorem exists_isotopic_eqOn_nhds_axes (φ : TDiff) (h : torusMatrix φ = 1) {U 
       range alphaCircle ∪ range betaCircle ⊆ V ∧ ∀ p ∈ V, ψ p = p :=
   exists_isotopic_eqOn_nhds_axes_of_push exists_isotopic_beta_push φ h hU hαU hφU
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

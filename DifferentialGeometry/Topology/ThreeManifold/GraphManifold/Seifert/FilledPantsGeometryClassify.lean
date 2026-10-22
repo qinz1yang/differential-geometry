@@ -1,29 +1,15 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPantsGeometryReduce
 
-/-!
-# Classification of the pairs of the two-cone fold
-
-Lane A5 (design `docs/geometrization/handoffs/20261004-design-a5-filled-pants-assembly.md`, §3.3,
-with review 21 §4.3). Two points of the fold domain with the same image under `foldMap` are related
-by `FoldRel` (`foldRel_of_foldMap_eq`). Each point is first moved over the doubled triangle
-(`exists_foldRel_domain`) and then into a normal position: over `T` minus its vertices, over
-`σ₀T \ T` away from `σ₀ v₁`, or over a vertex `v₁`, `v₂` (`exists_foldRel_normal`). Points in
-normal position with the same image differ by a deck translation (same base point, by injectivity
-of the punctured chart, of `f` on `T` and of `eC` modulo `ℤ`), by a side pairing `γᵢ` followed by
-a deck translation (the wall case of A4Q's `pairRel_of_foldExt_eq`), or, over a vertex, by a power
-of the screw `Sᵢ` followed by a deck translation (Bézout `pᵢ bᵢ - aᵢ qᵢ = 1`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 open Set Complex Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold GC.Geometry
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Geometry
 open scoped Topology ComplexConjugate ContDiff Manifold
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace TwoConeFold
 
@@ -478,4 +464,4 @@ end Fold
 
 end TwoConeFold
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

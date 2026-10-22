@@ -1,33 +1,20 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageSlimOnly74
 
-/-!
-# Draft 74, A0 / D from existing bundles: the stage geometry and cut choice with `V = ⊤`
-
-Lane S-JUNCTIONS2 (suffix `_JN74`), G5, step 1. For an existing `EdgeBundle P` and `CircleBundle R`
-(rows of an older decomposition) the stage geometry whose edge stage is `P`'s map and height
-(`EdgeStage74.ofBundle74`), whose circle stage is `R`'s map (`StageProj74.ofCircleBundle74`), with
-an arbitrary slim stage, and the cut choice with the whole bases as good open bases
-(`edgeBaseOpen = circleBaseOpen = ⊤`, `C₂ = P.cbase`, `C₁ = R.cbase`). The sets of the cut are the
-sets of the bundles: `edgeSet = P.edgePiece`, `circleRegion = R.region`, and over `⊤` the restricted
-parents are the parents.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
 
-/-- The edge stage of an existing edge bundle. -/
 def EdgeStage74.ofBundle74 (P : EdgeBundle W) : EdgeStage74 W where
   Base := P.Base
   parent := P.source
@@ -39,7 +26,6 @@ def EdgeStage74.ofBundle74 (P : EdgeBundle W) : EdgeStage74 W where
   height_smooth := P.height_smooth
   level := P.level
 
-/-- The circle stage of an existing circle bundle. -/
 def StageProj74.ofCircleBundle74 (R : CircleBundle W) : StageProj74 W 2 where
   Base := R.Base
   parent := R.domain
@@ -48,7 +34,6 @@ def StageProj74.ofCircleBundle74 (R : CircleBundle W) : StageProj74 W 2 where
   proj_smooth := R.proj_smooth
   proj_submersion := R.proj_submersion
 
-/-- The stage geometry of given zero / cusp / slim data and existing edge and circle bundles. -/
 def SmoothStageGeometry74.ofBundles74 (Z : ZeroDomains W) (C : CuspCores W E) (Sl : SlimStage74 W)
     (P : EdgeBundle W) (R : CircleBundle W) : SmoothStageGeometry74 W E where
   zero := Z
@@ -57,8 +42,6 @@ def SmoothStageGeometry74.ofBundles74 (Z : ZeroDomains W) (C : CuspCores W E) (S
   edge := EdgeStage74.ofBundle74 P
   circle := StageProj74.ofCircleBundle74 R
 
-/-- The cut choice with the whole bases as good open bases (`P.cbase` nonempty, so that
-`edgeBaseOpen ≠ ⊥` is allowed). -/
 def StageCutChoice74.ofBundles74 (Z : ZeroDomains W) (C : CuspCores W E) (Sl : SlimStage74 W)
     (P : EdgeBundle W) (R : CircleBundle W) (hP : P.cbase.Nonempty) (K₃ D₃ : Set Sl.Base)
     (hK : IsCompact K₃) (hD : IsCompact D₃) (hD₃ : D₃ = K₃ ∩ Sl.C₃)
@@ -88,7 +71,6 @@ variable (Z : ZeroDomains W) (C : CuspCores W E) (Sl : SlimStage74 W)
   (hreq : Sl.slabImage ∪ Sl.facePoints ⊆ interior K₃)
   (hfaces : Disjoint (frontier K₃) Sl.facePoints)
 
-/-- The edge piece of the cut is the edge piece of the bundle. -/
 theorem edgeSet_ofBundles74 :
     (StageCutChoice74.ofBundles74 Z C Sl P R hP K₃ D₃ hK hD hD₃ hreq hfaces).edgeSet =
       P.edgePiece := by
@@ -99,7 +81,6 @@ theorem edgeSet_ofBundles74 :
   · rintro ⟨y, ⟨hc, hl⟩, rfl⟩
     exact ⟨y.2, hc, hl⟩
 
-/-- The circle region of the cut is the region of the bundle. -/
 theorem circleRegion_ofBundles74 :
     (StageCutChoice74.ofBundles74 Z C Sl P R hP K₃ D₃ hK hD hD₃ hreq hfaces).circleRegion =
       R.region := by
@@ -112,4 +93,4 @@ theorem circleRegion_ofBundles74 :
 
 end Sets
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

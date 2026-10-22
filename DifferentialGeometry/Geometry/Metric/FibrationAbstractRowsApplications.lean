@@ -2,18 +2,6 @@ import DifferentialGeometry.Analysis.Calculus.FibrationCalculusRows
 import DifferentialGeometry.Analysis.InnerProductSpace.FibrationGraphRows
 import DifferentialGeometry.Geometry.Metric.CloudRows
 
-/-!
-# Consumers of the abstract chapter 14 row wrappers (FC05, FC06, FC46, FC32)
-
-* `fc46_two_node_chain`: a two-node chain `c ≺ Δ` with `0 < c < 1` (upper-bound node) and
-  `Δ > 1/c` (lower-bound node) has a simultaneous solution.
-* `fc06_identity_graph_onto`: the graph `z ↦ (z, 0)` of `ℝ` in `ℝ ⊕ ℝ` with `L = id`, `D = T L`:
-  the projected map is onto the plane.
-* `fc05_zero_cutoff_pointwise`: FC05's pointwise bound for the zero profile.
-* `fc32_trivial_adjustment`: with the cutoff `0` the adjustment is the identity on `Q⊥`
-  coordinates (FC32's third clause, concrete subspace `⊤` of `ℝ`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -22,7 +10,6 @@ open Set Metric
 
 namespace DifferentialGeometry.Analysis
 
-/-- FC46 on a two-node chain. -/
 theorem fc46_two_node_chain :
     ∃ f : Fin 2 → ℝ, (∀ i, 0 < f i) ∧ f 0 < 1 ∧ 1 / f 0 < f 1 := by
   let r : Fin 2 → Fin 2 → Prop := fun j i => j < i
@@ -45,7 +32,6 @@ theorem fc46_two_node_chain :
   · have h1 : 0 < f 1 ∧ (f 0)⁻¹ < f 1 := by simpa [A] using hf 1
     simpa using h1.2
 
-/-- FC06 for the identity graph of `ℝ` in `ℝ ⊕ ℝ`. -/
 theorem fc06_identity_graph_onto :
     let T : ℝ →L[ℝ] WithLp 2 (ℝ × ℝ) :=
       (WithLp.prodContinuousLinearEquiv 2 ℝ ℝ ℝ).symm.toContinuousLinearMap.comp
@@ -59,7 +45,6 @@ theorem fc06_identity_graph_onto :
     (T.comp (ContinuousLinearMap.id ℝ ℝ)) (by simp) one_pos
   exact h.1
 
-/-- FC05's pointwise bound for the zero profile (all four constants zero). -/
 theorem fc05_zero_cutoff_pointwise (y₁ y₂ : ℝ) (a b : ℝ →L[ℝ] ℝ) {ε : ℝ} (hε : 0 ≤ ε)
     (hclose : ‖y₁ - y₂‖ ≤ ε) (hDclose : ‖a - b‖ ≤ ε) :
     max ‖scaledCutoffBlock 1 (fun _ : ℝ => (0 : ℝ)) y₁ - scaledCutoffBlock 1 (fun _ => 0) y₂‖
@@ -71,7 +56,6 @@ theorem fc05_zero_cutoff_pointwise (y₁ y₂ : ℝ) (a b : ℝ →L[ℝ] ℝ) {
     y₁ y₂ a b hε (norm_nonneg b) hclose hDclose le_rfl
   simpa using h
 
-/-- FC32's `Q⊥` clause for the whole line `Q = ⊤` and cutoff `0`. -/
 theorem fc32_trivial_adjustment (y : ℝ) :
     (⊤ : Submodule ℝ ℝ)ᗮ.starProjection
         (adjustmentMap ⊤ id ((fun _ : ℝ => (0 : ℝ)) ∘ (⊤ : Submodule ℝ ℝ).starProjection) y) =

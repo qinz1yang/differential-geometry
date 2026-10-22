@@ -182,8 +182,6 @@ end ReferenceSwap
 
 end MetricReferenceSwap
 
-
-
 section SourceReferenceSwap
 
 variable {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}

@@ -38,10 +38,6 @@ private theorem uniqueMDiffOn_conormal_halfdisk {r : ℝ} (hr : 0 < r) :
     linarith
 
 omit [FiniteDimensional ℝ E] in
-/-- For the already chosen paired charts, original transversality prevents
-cancellation of the actual inward conormals at their common seam center.
-The closed-half differentials and their common tangent are derived from the
-smooth chart buffer and the literal common real parameter. -/
 theorem paired_halfdisk_inward_conormals_ne_zero_of_transverse
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {U : ℂ → M} {S : Set ℂ} {a b : ℂ}
@@ -227,8 +223,6 @@ theorem paired_halfdisk_inward_conormals_ne_zero_of_transverse
     let c₂ : ℝ := (Real.sqrt a₂ * densityWithin g F₂ H 0)⁻¹
     have ha₂ : 0 < a₂ := g.pos (F₂ 0) (D₂ 1) hT₂
     have hform : (ν₂ : E) = c₂ • (a₂ • D₂ Complex.I - b₂ • D₂ 1) := rfl
-    -- Unit length rules out a zero normalization coefficient; no private
-    -- density-positivity theorem or extra positivity premise is used.
     have hc₂ : c₂ ≠ 0 := by
       intro h
       have hz : c₂ • (a₂ • D₂ Complex.I - b₂ • D₂ 1 : E) = (0 : E) := by

@@ -2,24 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.LPA05WithCarrierApp
 import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.CoreCollar
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.PointNormalFlowRadius
 
-/-!
-# The boundaries of the selected closed cores (items (2), (3) of review 43's checklist)
-
-* `core_cases_frontier`: for the core coordinate `u` of the carrier export, every core
-  `{u ≤ T}`, `T > 0`, is closed and its frontier is the level `{u = T}` (empty on a compact model,
-  the top level of a disc core otherwise, `frontier_discCore_eq`).
-* `lpa05_selected_core_boundary_withCarrier`: in LPA05's selection with the carrier, at every
-  selected centre `c` and every `ρ ∈ [1/5, 2]`, for the SAME radial function `η_c`:
-  - the actual sublevel `A = {η_c ≤ ρ}` has boundary `frontier A = {η_c = ρ}` (regular level,
-    `frontier_sublevel_eq_level_of_regular`);
-  - the gradient of `η_c` (metric `r_c⁻² g`) is strictly transverse to it,
-    `dη_c(∇η_c) > 0` (`mvfderiv_gradFun_pos`);
-  - enclosure: `B(c, (ρ - e) r_c) ⊆ A ⊆ B(c, (ρ + e) r_c)`;
-  - the ambient partial diffeomorphism `Ψ` of the closed LC38 carries `A` onto `{u_c ≤ T}` AND its
-    boundary `{η_c = ρ}` onto the level `{u_c = T}` (`partialDiffeomorph_image_frontier_of_subset_source`).
-The radial collar of `A` is `core_radial_collar` applied to the soul bundle of the model.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -41,7 +23,6 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "I3" => 𝓘(ℝ, EuclideanSpace ℝ (Fin 3))
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 
-/-- **The cores of the carrier export are closed with the level as frontier.** -/
 theorem core_cases_frontier {Ns : Type} [TopologicalSpace Ns] [ChartedSpace E3 Ns] (u : Ns → ℝ)
     (hcases : ((CompactSpace Ns ∧ ∀ y, u y = 0) ∨
        (∃ (F : Type) (_ : NormedAddCommGroup F) (_ : InnerProductSpace ℝ F)
@@ -97,10 +78,6 @@ theorem core_cases_frontier {Ns : Type} [TopologicalSpace Ns] [ChartedSpace E3 N
     exact ⟨isClosed_le hcont continuous_const,
       frontier_discCore_eq D.toHomeomorph hcont hT⟩
 
-/-- **The boundaries of the selected closed cores.** In LPA05's selection with the carrier, at every
-selected centre and every `ρ ∈ [1/5, 2]`: `frontier {η_c ≤ ρ} = {η_c = ρ}`, `dη_c(∇η_c) > 0` on
-it, the enclosure `B(c, (ρ - e) r_c) ⊆ {η_c ≤ ρ} ⊆ B(c, (ρ + e) r_c)`, and an ambient partial
-diffeomorphism carrying `{η_c ≤ ρ}` onto `{u_c ≤ T}` and `{η_c = ρ}` onto `{u_c = T}`. -/
 theorem lpa05_selected_core_boundary_withCarrier
     {β : ℕ → ℝ} (hβ : 0 < β 1) (hβone : β 1 < 1) {ζ : ℝ} (hβζ : β 1 < ζ) (hζone : ζ < 1) :
     ∃ ε δ' Λ' : ℝ, 0 < ε ∧ ε < 1 / 4 ∧ 0 < δ' ∧ 0 < Λ' ∧

@@ -1,31 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.SliceDichotomyFinalP6HF
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6KSWFixedWindowC11KS2
 
-/-!
-# 短窗单切片二分的 event + final 合取版（O-CH11-T1FINAL G1 kernel，后缀 `_P6TF`）
-
-T1 壳 final 孪生的单切片层。HCLOSEF 的 `_both_P6HF` 两层（`SliceDichotomyFinalP6HF.lean`）是**深窗**版：
-SLT 窗口 kernel
-`exists_scalar_bound_at_distance_of_not_capWindowPoint_terminal_window_P6WB` 给存在量 `Bw`，
-U 侧窗口 `[v − Bw/R(v, w), v]`；PICKT1 中心邻域合同只覆盖固定短窗 `θ₀`，盖不住 `Bw`。本文件把这两层换成
-**短窗**（K-SW 型）：
-* `slice_scalar_bound_of_not_capWindowPoint_short_both_P6TF`（PROVISIONAL[binder `ShortSLT_C11KS θ`]，
-  实际调用时由 `shortSLT_C11KS2` PROVED 付）：`_both_P6HF` 非 CWP 层逐字，只把 P6WB kernel 换成
-  `ShortSLT_C11KS θ`（KSW 的 binder X；它本来就对构形 `(H, G)` 泛型），`Bw ↦ θ`、`hnot` 的 CWP 年龄
-  `1/2 ↦ θ`。第一合取项 = KSW `slice_scalar_bound_of_not_capWindowPoint_short_C11KS` 逐字；第二合取项 =
-  final slab 孪生（`H := K.prefixAt last`、
-  `G := (K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl`、
-  `s := horizon`、`hG := K.final_initial hfin`、κ 桥 `tested_noncollapse_final_P6M`）。常数只从 `hS` 取一次
-  ⇒ 两合取项共用（序列层统一二分的前提）。
-* `slice_dichotomy_short_both_P6TF`（PROVED，`0 < θ₀ ≤ 1/2`）：
-  `slice_dichotomy_late_Cg_window_both_P6HF`
-  逐字，`Bw ↦ θ₀`（存在量删去）；非 CWP 层 = 上式喂 `shortSLT_C11KS2 hθ₀`；CWP 谓词年龄取 `θ₀`，CWP 层仍是
-  `capWindow_branch_late_both_P6HF`（年龄 `1/2`），`θ₀ ≤ 1/2` 单调送入（同 KSW `ksw_of_shortSLT_C11KS`）。
-  第一合取项 = `KSW_C11KS θ₀` 的展开逐字。
-非循环：只 import `_both_P6HF` 层 + KSW2（SLT 短窗核 / CWP late 核）；无 hscalU / hclosG / hclosC /
-CanonicalLateCore / hspine / hdistW。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -33,20 +8,15 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
-/-- **非 CWP 分支（单切片，短窗）：event slab 与 final slab 两版共用常数（`_P6TF`）**：
-`slice_scalar_bound_of_not_capWindowPoint_window_pinch_both_P6HF` 逐字，SLT 深窗 kernel（P6WB，`Bw` 存在量、
-CWP 年龄 `1/2`）换成 binder `hS : ShortSLT_C11KS θ`（窗口 `v − θ/R(v, w)`、CWP 年龄 `θ`）。第一合取项 =
-`slice_scalar_bound_of_not_capWindowPoint_short_C11KS`；第二合取项 = final slab 孪生
-（`H := prefixAt last`、`G := (finalSlab hfin).restrictIncoming …`、`s := horizon`）。 -/
 theorem RetainedCoreHistory.slice_scalar_bound_of_not_capWindowPoint_short_both_P6TF
     {θ : ℝ} (hS : ShortSLT_C11KS.{u} θ)
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) (κ C1 C2 : ℝ) (hκ : 0 < κ) (Ctime Cgrad : ℝ≥0)
@@ -213,12 +183,6 @@ theorem RetainedCoreHistory.slice_scalar_bound_of_not_capWindowPoint_short_both_
             Btr, b, x, h1,
           h2, h3⟩)
 
-/-- **短窗单切片二分：event / final 两版共用常数（`_P6TF`，PROVED，`0 < θ₀ ≤ 1/2`）**：
-`slice_dichotomy_late_Cg_window_both_P6HF` 逐字，`Bw ↦ θ₀`（固定短窗，存在量删去）：U 侧梯度 / 区域 κ 只在
-`[v − θ₀/R(v, w), v]` 上要求，`T₀ ≤ v − θ₀/R_n`。非 CWP 层 =
-`slice_scalar_bound_of_not_capWindowPoint_short_both_P6TF`
-喂 `shortSLT_C11KS2 hθ₀`；CWP 谓词年龄 `θ₀`，经 `θ₀ ≤ 1/2` 单调送入 `capWindow_branch_late_both_P6HF`。
-第一合取项 = `KSW_C11KS θ₀` 的定义展开；第二合取项 = 其 final slab 孪生（度量 `GF.flow.base.metric`）。 -/
 theorem RetainedCoreHistory.slice_dichotomy_short_both_P6TF
     {θ₀ : ℝ} (hθ₀ : 0 < θ₀) (hθ₀2 : θ₀ ≤ 1 / 2)
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) (κ C1 C2 : ℝ) (hκ : 0 < κ) (Ctime Cgrad : ℝ≥0) (Cg : ℝ)
@@ -488,5 +452,4 @@ theorem RetainedCoreHistory.slice_dichotomy_short_both_P6TF
           (mul_le_mul_of_nonneg_right hθ₀2
             (inv_nonneg.mpr ((records i hT).static b).neck.scale_pos.le))⟩
 
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

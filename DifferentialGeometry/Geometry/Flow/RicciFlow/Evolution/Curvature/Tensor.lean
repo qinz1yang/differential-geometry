@@ -5,7 +5,7 @@ import DifferentialGeometry.Geometry.Curvature.RicciAction
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle
 open DifferentialGeometry.Tensor.Coordinates
@@ -153,4 +153,4 @@ theorem riemann_differentiableAt_of_solution
     DifferentiableAt ℝ (fun s => S.base.rm04 s x) (t : ℝ) :=
   (riemann_tensor_hasDerivAt_of_solution S hS t x).differentiableAt
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

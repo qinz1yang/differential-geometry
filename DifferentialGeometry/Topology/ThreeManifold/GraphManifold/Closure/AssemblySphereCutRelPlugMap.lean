@@ -4,35 +4,17 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Assembl
 import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Tangent
 import DifferentialGeometry.Topology.Manifold.OpenSubtypeDiffeomorph
 
-/-!
-# Chapter-14 assembly, relative COMPARE G4: the placed plug in the capped carrier
-
-Lane ASM-L2e, group G4. For a solid-cap plug `Y` and a placement of its two solid tori into two
-tubes `φ t` of a capped carrier `X.Q` (G2 shape, with diffeomorphisms `Θ t` of the solid torus and
-a diffeomorphism `Ψ` of `X.Q`), `SolidCapPlug.placedMap`: the capped carrier of the plug is mapped
-into `X.Q` piece by piece, `x ↦ Ψ⁻¹ (solidTubeFill (φ t) (Θ t (solid t)⁻¹ x))`.
-
-* `contMDiff_solidTubeFill`, `injective_solidTubeFill`, `bijective_mfderiv_solidTubeFill`,
-  `range_solidTubeFill`: the fill of the solid torus into a tube.
-* `placedMap_of_mem`, `contMDiff_placedMap`, `bijective_mfderiv_placedMap`, `injective_placedMap`,
-  `placedMap_image_piece`: the placed map is a smooth injective immersion with image the placed
-  closed unit tubes.
-* `placedMap_capChart`: it carries the cap ball charts of the plug onto the given ball charts
-  (the matching of the placement).
-* `placedMap_retained`: on the retained port collars it is the radial tube collar.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold Metric
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
@@ -45,7 +27,6 @@ variable {E E' E'' H H' H'' M M' M'' : Type*} [NormedAddCommGroup E] [NormedSpac
   [TopologicalSpace M] [ChartedSpace H M] [TopologicalSpace M'] [ChartedSpace H' M']
   [TopologicalSpace M''] [ChartedSpace H'' M'']
 
-/-- Bijective differentials compose. -/
 theorem bijective_mfderiv_comp {f : M → M'} {g : M' → M''} {x : M}
     (hf : MDifferentiableAt I I' f x) (hg : MDifferentiableAt I' I'' g (f x))
     (hbf : Bijective (mfderiv I I' f x)) (hbg : Bijective (mfderiv I' I'' g (f x))) :
@@ -53,20 +34,16 @@ theorem bijective_mfderiv_comp {f : M → M'} {g : M' → M''} {x : M}
   rw [mfderiv_comp x hg hf]
   exact hbg.comp hbf
 
-/-- A partial diffeomorphism has bijective differentials on its source. -/
 theorem bijective_mfderiv_of_mem_source (φ : PartialDiffeomorph I I' M M' ∞) {x : M}
     (hx : x ∈ φ.source) : Bijective (mfderiv I I' φ x) := by
   have h := φ.isLocalDiffeomorphAt _ _ _ hx
   exact (h.mfderivToContinuousLinearEquiv (by simp)).bijective
 
-/-- A diffeomorphism has bijective differentials. -/
 theorem bijective_mfderiv_diffeomorph (Φ : M ≃ₘ⟮I, I'⟯ M') (x : M) :
     Bijective (mfderiv I I' Φ x) :=
   bijective_mfderiv_of_mem_source Φ.toPartialDiffeomorph (mem_univ x)
 
 end Bijective
-
-/-! ### The fill of the solid torus into a tube -/
 
 section Fill
 
@@ -166,8 +143,6 @@ theorem solidTubeFill_val_norm (x : solidSet.{u}) {r : ℝ} (hr : ‖x.val.1.dow
 
 end Fill
 
-/-! ### The placed plug -/
-
 namespace SolidCapPlug
 
 variable {P : CompactCarrier.{u}} (Y : SolidCapPlug P)
@@ -184,7 +159,6 @@ theorem exists_mem_piece (x : Y.cut.Q.Carrier) : ∃ t, x ∈ Y.piece t := by
 theorem not_mem_piece_one {x : Y.cut.Q.Carrier} (hx : x ∈ Y.piece 0) : x ∉ Y.piece 1 :=
   fun h => Set.disjoint_left.mp Y.piece_disjoint hx h
 
-/-- The inverse of the inclusion of a piece. -/
 def pieceInv (t : Fin 2) :
     PartialDiffeomorph Y.cut.Q.model Y.cut.Q.model Y.cut.Q.Carrier ↥(Y.piece t) ∞ :=
   (DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph Y.cut.Q.model (Y.piece t)
@@ -206,11 +180,9 @@ variable {W : CompactCarrier.{u}} {S : SphereSeam W} {n : ℕ} {E : BoundaryTori
     (PlaneLift.{u} × Circle) X.Q.Carrier ∞)
   (Θ : Fin 2 → solidSet.{u} ≃ₘ⟮𝓡∂ 3, 𝓡∂ 3⟯ solidSet.{u})
 
-/-- The placed solid torus of side `t`. -/
 def placedSide (t : Fin 2) (x : Y.piece t) : X.Q.Carrier :=
   Ψ.symm (solidTubeFill (φ t) (Θ t ((Y.solid t).symm x)))
 
-/-- **The placed plug in the capped carrier.** -/
 def placedMap (x : Y.cut.Q.Carrier) : X.Q.Carrier :=
   haveI := Classical.propDecidable
   if h : x ∈ Y.piece 0 then Y.placedSide Ψ φ Θ 0 ⟨x, h⟩
@@ -359,4 +331,4 @@ theorem injective_placedMap
 
 end SolidCapPlug
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

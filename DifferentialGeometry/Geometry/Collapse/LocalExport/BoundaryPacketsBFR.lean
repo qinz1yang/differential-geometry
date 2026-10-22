@@ -1,25 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPacketsBF
 import DifferentialGeometry.Geometry.Collapse.RescaledLimits.RankExclusionApplications
 
-/-!
-# The final boundary family with the two-stratum bound `LocalPacketsOnBFR` (lane BCG-5)
-
-Producer gap found by lane BCG-4: BCG01's edge-collar cover on `edgeB` needs "no 3-splitting at
-the collar points `x ∈ B(j, 100Δρ_j) ⊆ U₁`" (the two-stratum fact; closed route: LC20's tail).
-The regional kernel proves the rank bound `≤ 2` on `U₁` (from the model hypothesis,
-`exists_regional_chartFamilyEAB_BCG2`) but neither `LocalPacketsOnBF` nor the producers export it.
-Lead's decision: one more extension, never a row hypothesis.
-
-* `LocalPacketsOnBFR … U₁ U₂ Ue₁ Ue₂` (structure): `LocalPacketsOnBF` with the field
-  `rank_le_two : ∀ x ∈ U₁, scaledSplittingRank ρ hρ β x ≤ 2` (the kernel's `hrank` verbatim);
-* `eventually_nonempty_localPacketsOnBFR_closed_BCG5`: non-vacuous use — the closed producer of
-  the final boundary family (`eventually_nonempty_localPacketsOnBF_closed_BCG3`) with the closed
-  rank exclusion (`exists_eventual_scaled_strata_without_three`): on one tail of every closed
-  standing sequence the extended family with regions `univ` exists on the same scale `ρ`.
-The boundary producers on the extended family are in `BoundaryPacketsBFRProducerV2` and
-`BoundaryPacketsBFRProducerT3`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -27,7 +8,7 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
@@ -41,9 +22,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-- **The final boundary family with the two-stratum bound** (lane BCG-5): `LocalPacketsOnBF`
-whose scale has splitting rank `≤ 2` at every point of the first region `U₁` (no 3-splitting at
-tolerance `β 3` in `ρ(x)⁻¹ d`; the regional kernel's `hrank`). -/
 structure LocalPacketsOnBFR (X : Type) [mX : MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [hXc : CompleteSpace X] [SigmaCompactSpace X]
     (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
@@ -52,14 +30,8 @@ structure LocalPacketsOnBFR (X : Type) [mX : MetricSpace X] [ChartedSpace E3 X]
     (σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ) (U₁ U₂ Ue₁ Ue₂ : Set X)
     extends LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz U₁ U₂ Ue₁ Ue₂ where
-  /-- The splitting rank of the scale is `≤ 2` on `U₁` (the two-stratum bound of the model). -/
   rank_le_two : ∀ x ∈ U₁, scaledSplittingRank.{0, 0} ρ hρ β x ≤ 2
 
-/-- **Non-vacuous use: the extended final boundary family on closed standing sequences.** The
-closed producer `eventually_nonempty_localPacketsOnBF_closed_BCG3` with the closed rank exclusion
-`exists_eventual_scaled_strata_without_three` (same scale `ρ`, same `β`): on one tail of every
-closed standing sequence the extended family with regions `univ` exists, for every slim value
-tolerance `vs > 0`, every adapted quality `β₁ < ζ < 1` and every requested zero cap. -/
 theorem eventually_nonempty_localPacketsOnBFR_closed_BCG5 (K : ℕ) (hK : 10 ≤ K)
     (A : ℝ → ℝ → ℝ) (hA : ∀ C v, 0 < C → 0 < v → v < 4 * Real.pi / 3 → 0 < A C v) :
     ∃ a₂ : ℝ, 0 < a₂ ∧ ∀ γ : ℝ, 0 < γ → γ < 1 / 10 → ∃ β₀ : ℝ, 0 < β₀ ∧ β₀ ≤ a₂ ∧
@@ -119,7 +91,6 @@ theorem eventually_nonempty_localPacketsOnBFR_closed_BCG5 (K : ℕ) (hK : 10 ≤
     s' hs hssmall hsb' hss' hb'd hs'd hb'e hs'e
   refine ⟨a₀, b₁, ha₀, hb₁, fun σ hσ hσa hση hσa₀ Λ hΛ hΛΔ hΛ44 hlam hbudget hend hΛ8 => ?_⟩
   obtain ⟨w₀, hw₀, h⟩ := h σ hσ hσa hση hσa₀ Λ hΛ hΛΔ hΛ44 hlam hbudget hend hΛ8
-  -- the closed rank exclusion at the same `Λ`
   obtain ⟨w₁, hw₁, hR⟩ := exists_eventual_scaled_strata_without_three.{0, 0, 0, 0}
     (E := E3) (H := E3) (I := 𝓘(ℝ, E3)) hdim hΛ
   refine ⟨min w₀ w₁, lt_min hw₀ hw₁, fun w hw hww hwc => ?_⟩

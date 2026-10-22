@@ -4,25 +4,18 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.LargeTriggerSe
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.LargeTriggerRicci_S21
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.LargeTriggerTransfer_S21
 
-/-!
-# CH12-S21 / T3 (TCF04): large volume triggers disappear, from LTF03 (explicit input)
-
-Quantifier order (review CH12-R1 Q3 3.1): `w, b` first, then the seed constants and the thickness
-lower bound, then `w'`, then the thresholds coming from `L.alternatives w'` and TCF02.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Topology
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian
-open GC.LongTime Set Filter
+open DifferentialGeometry.RicciFlow.LongTime Set Filter
 open scoped Manifold ContDiff ENNReal Topology
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -37,10 +30,9 @@ theorem ballVolume_mono_S21 {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ 
   intro q hq
   exact lt_of_lt_of_le hq (ENNReal.ofReal_le_ofReal h)
 
-/-- Collapse of a thin piece at its curvature scale, from the `thin` alternative. -/
 theorem LateCutFamily.thin_collapse_S21 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {K : ℕ} {slices : ℕ → RegularSlice F.observation}
-    (L : GC.LongTime.LateCutFamily F K slices) (j : ℕ)
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ} {slices : ℕ → RegularSlice F.observation}
+    (L : DifferentialGeometry.RicciFlow.LongTime.LateCutFamily F K slices) (j : ℕ)
     (c : ConnectedComponents (slices j).stage.Carrier)
     (i : Fin (L.decomposition j c).components.count) (w' : ℝ)
     (A : (i : Fin (L.decomposition j c).components.count) →
@@ -57,7 +49,6 @@ theorem LateCutFamily.thin_collapse_S21 {P : OrientedThreeStage.{u}} {g : P.Metr
     · exact hall p
     · exact hbv p (by simpa [boundaryBufferDistance] using hD)
 
-/-- The numerical contradiction: seed volume `v a³` versus collapse `w' ρ³` with `ρ ≤ 5`. -/
 theorem trigger_numeric_S21 {v a w' w₁ ρ : ℝ} (hv : 0 < v) (ha : 0 < a) (hw'pos : 0 < w')
     (hw₁ : w₁ = v * a ^ 3 / 125) (hw'₁ : w' ≤ w₁ / 2) (hρ : 0 < ρ) (hρ5 : ρ ≤ 5)
     (hchain : v * a ^ 3 ≤ w' * ρ ^ 3) : False := by
@@ -73,10 +64,9 @@ theorem trigger_numeric_S21 {v a w' w₁ ρ : ℝ} (hv : 0 < v) (ha : 0 < a) (hw
   have : 0 < v * a ^ 3 := by positivity
   linarith
 
-/-- The per-ball contradiction (everything about one fixed bad ball). -/
 theorem LateCutFamily.trigger_false_S21 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {K : ℕ} {slices : ℕ → RegularSlice F.observation}
-    (L : GC.LongTime.LateCutFamily F K slices) (j : ℕ)
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ} {slices : ℕ → RegularSlice F.observation}
+    (L : DifferentialGeometry.RicciFlow.LongTime.LateCutFamily F K slices) (j : ℕ)
     (c : ConnectedComponents (slices j).stage.Carrier)
     (i : Fin (L.decomposition j c).components.count) (hthin : L.thin j c i)
     (p : ((L.decomposition j c).component i).Carrier) {v a w' w₁ b r : ℝ}
@@ -121,12 +111,12 @@ theorem LateCutFamily.trigger_false_S21 {P : OrientedThreeStage.{u}} {g : P.Metr
   exact trigger_numeric_S21 hv ha hw'pos hw₁ hw'₁ hρpos hρ5 hchain
 
 theorem LateCutFamily.hT3_of_LTF03_S21 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (K : ℕ) (δ : ℝ → ℝ)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ) (δ : ℝ → ℝ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
     (H : AnalyticSurgeryProfile F δ) (hneg : EventuallyNegativeScalar_S13 F)
     (slices : ℕ → RegularSlice F.observation)
     (htimes : ∀ j : ℕ, (j : ℝ) < (slices j).time)
-    (L : GC.LongTime.LateCutFamily F K slices)
+    (L : DifferentialGeometry.RicciFlow.LongTime.LateCutFamily F K slices)
     (hLTF03 : ∀ (S : LatePointSequence_S13 F) (a v Lr : ℝ),
       SeedHyperbolicOnFixedBallsSeq_S13 H hdec hneg S a v Lr) :
     ∀ w : ℝ, 0 < w → w < euclideanThreeUnitBallVolume → ∀ b : ℝ, 0 < b →
@@ -168,9 +158,7 @@ theorem LateCutFamily.hT3_of_LTF03_S21 {P : OrientedThreeStage.{u}} {g : P.Metri
   have hN1' : ∀ ℓ, N1 ≤ J ℓ := fun ℓ => (le_max_left _ _).trans ((le_max_left _ _).trans (hJ ℓ))
   have hN2' : ∀ ℓ, N2 ≤ J ℓ := fun ℓ => (le_max_right _ _).trans ((le_max_left _ _).trans (hJ ℓ))
   have hℓJ : ∀ ℓ, ℓ ≤ J ℓ := fun ℓ => (le_max_right _ _).trans (hJ ℓ)
-  -- the core data of TCF02 at the `ℓ`-th bad ball
   have hcore := fun ℓ => hN2 (J ℓ) (hN2' ℓ) (c ℓ) (i ℓ) (hthin ℓ) (p ℓ) (hD ℓ)
-  -- the ambient point
   let x : ∀ ℓ, (slices (J ℓ)).stage.Carrier := fun ℓ =>
     (cutPieceMap (L.decomposition (J ℓ) (c ℓ)) (i ℓ) (p ℓ)).val
   have hrD : ∀ ℓ, ENNReal.ofReal (r ℓ) <
@@ -197,7 +185,6 @@ theorem LateCutFamily.hT3_of_LTF03_S21 {P : OrientedThreeStage.{u}} {g : P.Metri
       hapos (hab.trans (hbr ℓ)) hsec hvolr
   have hev := hLTF03 S a v 1 hapos hvpos one_pos hS (1 / 4) (by norm_num)
   obtain ⟨ℓ, hℓ⟩ := hev.exists
-  -- the center lies in the ball of radius 1
   have hxin : x ℓ ∈ riemannianBallOf (S.slices ℓ).normalizedMetric (S.point ℓ) 1 := by
     change riemannianEDistOf _ (x ℓ) (x ℓ) < ENNReal.ofReal 1
     rw [riemannianEDistOf_self]; exact ENNReal.ofReal_pos.mpr one_pos
@@ -209,4 +196,4 @@ theorem LateCutFamily.hT3_of_LTF03_S21 {P : OrientedThreeStage.{u}} {g : P.Metri
   exact LateCutFamily.trigger_false_S21 L (J ℓ) (c ℓ) (i ℓ) (hthin ℓ) (p ℓ) hvpos hapos hab
     (hbr ℓ) hw'pos hw₁ hw'₁ (hrR ℓ) (hcore ℓ).2.1 hcol (hS ℓ).2 hR5
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

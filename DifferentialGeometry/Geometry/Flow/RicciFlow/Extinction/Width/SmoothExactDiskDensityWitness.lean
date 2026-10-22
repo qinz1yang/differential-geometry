@@ -7,7 +7,7 @@ open scoped Manifold ContDiff Topology NNReal ENNReal
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+namespace DifferentialGeometry.RicciFlow.Extinction.Width
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -29,4 +29,4 @@ theorem smooth_exact_disk_density_witness [I.Boundaryless] [T2Space Q] [CompactS
   · simpa only [hul] using (tendsto_const_nhds :
       Filter.Tendsto (fun _ : ℕ => diskArea g u.map) Filter.atTop (𝓝 (diskArea g u.map)))
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+end DifferentialGeometry.RicciFlow.Extinction.Width

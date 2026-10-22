@@ -2,36 +2,18 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.TorusIn
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageGeometryH74
 import DifferentialGeometry.Topology.Manifold.ModelTransport
 
-/-!
-# Draft 74, package S2 (arcs), part 1: the model faces of the interval pieces
-
-Lane S-JUNCTIONS (suffix `_JN74`, group G4a). For a smooth injective full-rank map
-`F : S² × [0, 1] → W` (resp. `T² × [0, 1] → W`) the piece `sphereIntervalPiece F …` (resp.
-`torusIntervalPiece F …`) has the model boundary `S² × {0, 1}` (resp. `T² × {0, 1}`), whose two
-actual components are the end slices. These are the generic versions (for every `F`) of the
-face facts of the S³ slim piece (`FC39P0SphereSlim.lean`): the `SlimPiecesV2` fields
-`endFace`, `endFace_eq`, `endFace_exhausted` of an interval slim piece are
-
-* `sphereIntervalFace74 F … b : ModelBoundaryFace (sphereIntervalPiece F …)` with
-  `sphereIntervalFace74_val` (`= slimModelEnd (.sphereInterval …) b`) and
-  `sphereIntervalFace74_exhausted`;
-* the same for the torus (`torusIntervalFace74 …`), `W : CompactCarrier.{0}`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open DifferentialGeometry.Topology.Manifold Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly.FC39P0
-
-/-! ## The sphere interval piece -/
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 section Sphere
 
@@ -45,7 +27,6 @@ variable {W : CompactCarrier.{u}} (F : ClosureSphere.{u} × Icc (0 : ℝ) 1 → 
   (hF : ContMDiff ((𝓡 2).prod (𝓡∂ 1)) W.model ∞ F)
   (hFb : ∀ p, Bijective (mfderiv ((𝓡 2).prod (𝓡∂ 1)) W.model F p)) (hFi : Injective F)
 
-/-- The end sphere `S² × {b}` of the model `S² × [0, 1]`. -/
 def sphereEndSet74 (b : Bool) : Set (ClosureSphere.{u} × Icc (0 : ℝ) 1) :=
   range fun z => (z, iccEnd b)
 
@@ -57,7 +38,6 @@ theorem mem_sphereEndSet74 {b : Bool} {p : ClosureSphere.{u} × Icc (0 : ℝ) 1}
   · intro h
     exact ⟨p.1, Prod.ext rfl h.symm⟩
 
-/-- **The model boundary of the sphere interval piece is `S² × {0, 1}`.** -/
 theorem sphereInterval_boundary_eq74 :
     (𝓡∂ 3).boundary (sphereIntervalPiece F hF hFb hFi).Piece =
       sphereEndSet74 false ∪ sphereEndSet74 true := by
@@ -81,7 +61,6 @@ theorem sphereInterval_boundary_eq74 :
     · exact ⟨mem_univ _, Or.inl (hp.trans hbot.symm)⟩
     · exact ⟨mem_univ _, Or.inr (hp.trans htop.symm)⟩
 
-/-- The actual components of `S² × {0, 1}` are the two end spheres. -/
 theorem connectedComponentIn_sphereEnd74 (b : Bool) {x : ClosureSphere.{u} × Icc (0 : ℝ) 1}
     (hx : x ∈ sphereEndSet74 b) :
     connectedComponentIn (sphereEndSet74 false ∪ sphereEndSet74 true) x = sphereEndSet74 b := by
@@ -140,7 +119,6 @@ theorem connectedComponentIn_sphereEnd74 (b : Bool) {x : ClosureSphere.{u} × Ic
         norm_num at h1
       · exact h'
 
-/-- A base point of the model sphere. -/
 def sphereBasePoint74 : ClosureSphere.{u} :=
   ULift.up ⟨EuclideanSpace.single 0 1, by simp⟩
 
@@ -150,13 +128,11 @@ theorem sphereEnd_mem_boundary74 (b : Bool) :
   cases b
   exacts [Or.inl ⟨_, rfl⟩, Or.inr ⟨_, rfl⟩]
 
-/-- **The actual model face of the end `b` of the sphere interval piece** (`S² × {b}`). -/
 def sphereIntervalFace74 (b : Bool) : ModelBoundaryFace (sphereIntervalPiece F hF hFb hFi) :=
   ⟨sphereEndSet74 b, (sphereBasePoint74, iccEnd b), sphereEnd_mem_boundary74 F hF hFb hFi b, by
     rw [sphereInterval_boundary_eq74]
     exact (connectedComponentIn_sphereEnd74 b ⟨_, rfl⟩).symm⟩
 
-/-- The face of the end `b` is the model end slice of `SlimModel.sphereInterval`. -/
 theorem sphereIntervalFace74_val (b : Bool) :
     (sphereIntervalFace74 F hF hFb hFi b).1 =
       slimModelEnd (SlimModel.sphereInterval (sphereIntervalPieceDiffeo F hF hFb hFi)) b :=
@@ -180,7 +156,6 @@ theorem sphereIntervalFace74_exhausted (Fc : ModelBoundaryFace (sphereIntervalPi
   rcases hx' with h | h
   exacts [key false h, key true h]
 
-/-- The image of the end slice under the piece map is `{F (z, b)}`. -/
 theorem image_sphereInterval_end74 (b : Bool) :
     (sphereIntervalPiece F hF hFb hFi).map ''
         slimModelEnd (SlimModel.sphereInterval (sphereIntervalPieceDiffeo F hF hFb hFi)) b =
@@ -194,15 +169,12 @@ theorem image_sphereInterval_end74 (b : Bool) :
 
 end Sphere
 
-/-! ## The torus interval piece -/
-
 section Torus
 
 variable {W : CompactCarrier.{0}} (F : Torus × Icc (0 : ℝ) 1 → W.Carrier)
   (hF : ContMDiff (torusModel.prod (𝓡∂ 1)) W.model ∞ F)
   (hFb : ∀ p, Bijective (mfderiv (torusModel.prod (𝓡∂ 1)) W.model F p)) (hFi : Injective F)
 
-/-- The end torus `T² × {b}` of the model `T² × [0, 1]`. -/
 def torusEndSet74 (b : Bool) : Set (Torus × Icc (0 : ℝ) 1) :=
   range fun z => (z, iccEnd b)
 
@@ -214,7 +186,6 @@ theorem mem_torusEndSet74 {b : Bool} {p : Torus × Icc (0 : ℝ) 1} :
   · intro h
     exact ⟨p.1, Prod.ext rfl h.symm⟩
 
-/-- **The model boundary of the torus interval piece is `T² × {0, 1}`.** -/
 theorem torusInterval_boundary_eq74 :
     (𝓡∂ 3).boundary (torusIntervalPiece F hF hFb hFi).Piece =
       torusEndSet74 false ∪ torusEndSet74 true := by
@@ -241,7 +212,6 @@ theorem torusInterval_boundary_eq74 :
     · exact ⟨mem_univ _, Or.inl (hp.trans hbot.symm)⟩
     · exact ⟨mem_univ _, Or.inr (hp.trans htop.symm)⟩
 
-/-- The actual components of `T² × {0, 1}` are the two end tori. -/
 theorem connectedComponentIn_torusEnd74 (b : Bool) {x : Torus × Icc (0 : ℝ) 1}
     (hx : x ∈ torusEndSet74 b) :
     connectedComponentIn (torusEndSet74 false ∪ torusEndSet74 true) x = torusEndSet74 b := by
@@ -306,13 +276,11 @@ theorem torusEnd_mem_boundary74 (b : Bool) :
   cases b
   exacts [Or.inl ⟨_, rfl⟩, Or.inr ⟨_, rfl⟩]
 
-/-- **The actual model face of the end `b` of the torus interval piece** (`T² × {b}`). -/
 def torusIntervalFace74 (b : Bool) : ModelBoundaryFace (torusIntervalPiece F hF hFb hFi) :=
   ⟨torusEndSet74 b, ((1 : Torus), iccEnd b), torusEnd_mem_boundary74 F hF hFb hFi b, by
     rw [torusInterval_boundary_eq74]
     exact (connectedComponentIn_torusEnd74 b ⟨_, rfl⟩).symm⟩
 
-/-- The face of the end `b` is the model end slice of `SlimModel.torusInterval`. -/
 theorem torusIntervalFace74_val (b : Bool) :
     (torusIntervalFace74 F hF hFb hFi b).1 =
       slimModelEnd (SlimModel.torusInterval (torusIntervalPieceDiffeo F hF hFb hFi)) b :=
@@ -336,7 +304,6 @@ theorem torusIntervalFace74_exhausted (Fc : ModelBoundaryFace (torusIntervalPiec
   rcases hx' with h | h
   exacts [key false h, key true h]
 
-/-- The image of the end slice under the piece map is `{F (z, b)}`. -/
 theorem image_torusInterval_end74 (b : Bool) :
     (torusIntervalPiece F hF hFb hFi).map ''
         slimModelEnd (SlimModel.torusInterval (torusIntervalPieceDiffeo F hF hFb hFi)) b =
@@ -350,4 +317,4 @@ theorem image_torusInterval_end74 (b : Bool) :
 
 end Torus
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

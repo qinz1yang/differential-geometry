@@ -9,7 +9,7 @@ open Set Filter
 open scoped Topology
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -60,7 +60,6 @@ theorem scalar_gt_protected_on_discarded_core_component
     (ConnectedComponents.coe_eq_coe'.mp hcomponent)
 
 section
-
 
 theorem exists_late_retained_component_scalar_anchors
     {η : ℝ} (hη : 0 < η) :
@@ -124,4 +123,4 @@ end
 
 end GeometricCutoffRecord
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

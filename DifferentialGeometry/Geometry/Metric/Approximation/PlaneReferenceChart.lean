@@ -2,35 +2,14 @@ import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximati
 import DifferentialGeometry.Geometry.Metric.Approximation.CoarseBorderDistance
 import DifferentialGeometry.Geometry.Metric.Scaling.Rescale
 
-/-!
-# LFR35, metric part: the plane comparison map of a coarse-border chart and its anchors
-
-Blueprint 207A, LFR35 (`lem:collapse-edge-plane-reference`, A:27944–28071), first paragraph of the
-proof. For a coarse-border chart `Q = (u, b)` (LFR25.1, taken unbundled as in
-`CoarseBorderDistance.lean`), a point `x ∈ B(p, 15Δ)` at height `b(x) ∈ [.08Δ, 10.2Δ]` and a scale
-`q ∈ [.99, 1.01]`, the ACTUAL map
-`Φ_x(y) = (Q(y) - Q(x)) / q` on `B(p, 200Δ)`, extended by zero,
-is a pointed KL `β₂`-approximation from `(X, d/q, x)` to the Euclidean plane (a two-splitting with
-singleton residual factor), once `Δ > 10⁵/β₂` and `4τΔ < β₂`. The four anchor targets
-`Q(x) ± (Δ/40) e_j` (more generally every `Q(x) + v`, `‖v‖ ≤ Δ/40`) have actual lifts in `B(p, 20Δ)`
-with `Q`-error at most `τΔ`.
-
-`exists_planeComparison_kleinerLott_of_infDist` derives the height window from the row's
-hypothesis `.09Δ ≤ d_A(x) ≤ 10.1Δ` through LFR25.2 (`coarseBorder_abs_infDist_sub_height_le`, lane
-W4-F7d1). Only the distortion, the rectangle coverage and `Q p = 0` enter the kernel; no curvature,
-completeness or continuity is used. The smooth reference coordinates `χ_x` (items 1–3 of the row) are
-not part of this file.
--/
-
 set_option autoImplicit false
 
 open Set Metric
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 variable {X : Type*} [mX : MetricSpace X]
 
-/-- The plane comparison map of LFR35.2: `(Q y - Q x)/q` on `B(p, 200Δ)`, zero elsewhere. -/
 noncomputable def planeComparisonMap (Q : X → WithLp 2 (ℝ × ℝ)) (p x : X) (Δ q : ℝ) :
     X → WithLp 2 (ℝ × ℝ) :=
   (ball p (200 * Δ)).indicator fun y => q⁻¹ • (Q y - Q x)
@@ -47,7 +26,6 @@ theorem planeComparisonMap_of_not_mem {y : X} (hy : y ∉ ball p (200 * Δ)) :
     planeComparisonMap Q p x Δ q y = 0 :=
   indicator_of_notMem hy _
 
-/-- Height and center bounds put every target `Q x + v`, `‖v‖ ≤ Δ/10`, inside the chart rectangle. -/
 theorem planeComparison_target_mem_rectangle (hΔ : 0 < Δ) (hτ : τ ≤ 1 / 10000)
     (hQp : Q p = 0)
     (hdist : ∀ x ∈ ball p (200 * Δ), ∀ y ∈ ball p (200 * Δ),
@@ -79,8 +57,6 @@ theorem planeComparison_target_mem_rectangle (hΔ : 0 < Δ) (hτ : τ ≤ 1 / 10
     have := abs_le.mp (h3.trans hv)
     constructor <;> linarith
 
-/-- **LFR35, anchors.** Every target `Q(x) + v` with `‖v‖ ≤ Δ/40` (in particular the four anchors
-`Q(x) ± (Δ/40) e_j`) has an actual lift `a ∈ B(p, 20Δ)` with `Q`-error at most `τΔ`. -/
 theorem exists_planeComparison_anchor (hΔ : 0 < Δ) (hτ : τ ≤ 1 / 10000)
     (hQp : Q p = 0)
     (hdist : ∀ x ∈ ball p (200 * Δ), ∀ y ∈ ball p (200 * Δ),
@@ -105,8 +81,6 @@ theorem exists_planeComparison_anchor (hΔ : 0 < Δ) (hτ : τ ≤ 1 / 10000)
   change dist a p < 20 * Δ
   linarith
 
-/-- **LFR35, the plane comparison map.** In the metric `d/q`, `planeComparisonMap` is a pointed KL
-`β₂`-approximation to the Euclidean plane based at `x`. -/
 theorem exists_planeComparison_kleinerLott (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂small : β₂ < 1 / 100)
     (hβ₂Δ : 100000 / β₂ < Δ) (hτ : τ ≤ 1 / 10000) (hτβ : 4 * (τ * Δ) < β₂)
     (hQp : Q p = 0)
@@ -135,7 +109,6 @@ theorem exists_planeComparison_kleinerLott (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂)
     rw [inv_le_comm₀ hq0 (by norm_num)]
     linarith
   have hqinv0 : 0 < q⁻¹ := inv_pos.mpr hq0
-  -- source radius in the original metric
   have hsrc (y : X) (hy : q⁻¹ * dist y x < β₂⁻¹) : y ∈ ball p (200 * Δ) := by
     have h1 : dist y x < q * β₂⁻¹ := by
       rw [← div_eq_inv_mul, div_lt_iff₀ hq0] at hy
@@ -201,10 +174,6 @@ theorem exists_planeComparison_kleinerLott (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂)
       exact hyx
     exact (infDist_le_dist_of_mem (mem_image_of_mem _ hymem)).trans himg
 
-/-- **LFR35, metric part, with the row's hypotheses.** For a coarse-border chart (LFR25.1 clauses),
-`x ∈ B(p, 15Δ)` with `.09Δ ≤ d_A(x) ≤ 10.1Δ` and `q ∈ [.99, 1.01]`: the plane comparison map is a pointed
-KL `β₂`-approximation in `d/q`, and every anchor target `Q(x) + v`, `‖v‖ ≤ Δ/40`, has an actual lift
-in `B(p, 20Δ)` with `Q`-error at most `τΔ`. The height window comes from LFR25.2. -/
 theorem exists_planeComparison_of_infDist {A : Set X} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂)
     (hβ₂small : β₂ < 1 / 100) (hβ₂Δ : 100000 / β₂ < Δ) (hτ : τ ≤ 1 / 10000)
     (hτβ : 4 * (τ * Δ) < β₂)
@@ -236,4 +205,4 @@ theorem exists_planeComparison_of_infDist {A : Set X} (hΔ : 1 ≤ Δ) (hβ₂ :
 
 end Chart
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

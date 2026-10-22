@@ -3,11 +3,6 @@ import DifferentialGeometry.Geometry.Metric.Distance.LocalBall
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 
-/-!
-Actual short ambient minimizing geodesic segments remain inside a prescribed chart
-neighborhood, by compact trapping of near-minimizers and the native smooth minimizer producer.
--/
-
 set_option autoImplicit false
 
 noncomputable section

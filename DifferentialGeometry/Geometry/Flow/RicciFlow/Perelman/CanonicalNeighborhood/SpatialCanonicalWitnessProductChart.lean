@@ -6,10 +6,10 @@ noncomputable section
 open Set Manifold
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -137,4 +137,4 @@ theorem SpatialCanonicalWitness.exists_localNeck_of_ball_product_chart
   exact W.exists_localNeck_of_product_chart hchart heps h hdim O V Φ (hsub.trans hcapture)
     heta hsmall (fun z hz m hm => hclose z (hsub hz) m hm)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

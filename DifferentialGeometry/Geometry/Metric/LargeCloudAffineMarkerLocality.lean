@@ -1,16 +1,12 @@
 import DifferentialGeometry.Analysis.InnerProductSpace.AffineMarkerSpectralSection
 import DifferentialGeometry.Geometry.Metric.LargeCloudNearestSubmersion
 
-/-! GAF03 (master207B, B:5871) bound to the literal large-cloud spectral construction of
-`exists_uniform_large_cloud_buffered_graph_manifold_with_nearest_submersion` (CFS11–CFS14):
-the same weights `w`, spectral projector `Q`, section `η` and nearest map. -/
-
 set_option autoImplicit false
 noncomputable section
 open Set Metric DifferentialGeometry.Analysis
 open scoped BigOperators NNReal ContDiff Manifold
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 theorem large_cloud_affine_marker_locality
     {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
@@ -90,9 +86,6 @@ theorem large_cloud_affine_marker_locality
 
 universe u
 
-/-- Consumer: the nearest-point submersion produced by
-`exists_uniform_large_cloud_buffered_graph_manifold_with_nearest_submersion` keeps every affine
-coordinate that all contributing centres and planes of a core ball share (GAF03, `JP = c`). -/
 theorem exists_large_cloud_nearest_map_affine_marker_locality
     (k : ℕ) (B ε : ℝ) (hB : 1 ≤ B) (hε : 0 < ε) (hεsmall : ε ≤ 1 / 10) :
     ∃ δ₀ : ℝ, 0 < δ₀ ∧
@@ -156,4 +149,4 @@ theorem exists_large_cloud_nearest_map_affine_marker_locality
   exact (large_cloud_affine_marker_locality I hI r P hε (by linarith) hr x htubex K c
     hcontrib).2.2 z hz (p z) hηq hvalz
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

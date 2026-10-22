@@ -7,7 +7,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Filter Function Set
 open scoped ContDiff Manifold Topology
@@ -188,13 +188,13 @@ theorem lRegularizedCostC1_eq_on
 
 end Compact
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Set Filter MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
@@ -292,6 +292,6 @@ theorem lRegularizedAction_minimal_on_subinterval_of_absolutelyContinuousOnInter
     hactLeft, hactMiddle, hactRight] at hwhole
   linarith
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end

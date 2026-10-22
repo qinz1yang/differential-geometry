@@ -3,27 +3,6 @@ import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PreparedSheetComplex
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.TowerEngineR12
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.FoldCompetitorR4rR12
 
-/-!
-# S-MY-R12 G3：tower 总装 conditional engine 的 consumers（`_HC2` 的 (U, G) 实例 + 平坦盘 n = 0 实例）
-
-G2 `prepared_least_area_embedded_R12`（`Plateau/TowerEngineR12`）的五条 ∀-前提里，R4r 已由 G4
-`reparametrized_fold_competitor_R12`（`Plateau/FoldCompetitorR4rR12`）discharge；其余四条（R10.1 / R10.2
-producer `hR10` + 投影 `hspine`、10.3/10.4 弱版 producer `hcaps`、R11-step `hR11`、R14 descent `hR14`）
-尚无 producer，所以 consumer 里它们仍是**显式 hypothesis**（`variable` + `include`，原样重述一次；
-不新建具名 Prop）。这里验证：
-
-* `prepared_least_area_embedded_HC2_R12`：G2 在 `_HC2` 的 (U, G)（`U = {ρ < a}`，`G` = canonical positive
-  domain metric；binder 前缀与 `FoldCompetitorSeamHC_R4C` 逐字相同）上的实例：`E = ℝ³ = E3_FIX`，
-  `M = ↥U`，所有 `[ChartedSpace]`、`[IsManifold]`、`[T2Space]` 实例在 `↥U` 上解析；
-* `flatDisk_injective_of_tower_R12`：对 S-MY-FIX 的 `flatDisk_prepared_FIX`（`E = M = ℝ³`）取
-  `n = 0`（归纳起点由 `flatDisk_complexity_zero_FIX`：`|P_T(f, α)| = 0` 给出），得平坦盘单射——空真起点，
-  展示 `IsPreparedSheetComplex_FIX` 的输出类型确实被 G2 吃进去（`T = triComplex_FIX`、`α = radialGrid_FIX`、
-  `A = bipyramid_FIX`）。`IsMorreyDisk g Γ flatDisk_FIX` 作为 hypothesis（树里没有“平坦盘是 Morrey 盘”）。
-
-`RelNbhd` 是谓词参数 `RelNbhd f F T α Nb R`；O-MY-R10PL 的输出形状
-`IsRelRegularNbhd_R10 f Nb R ∧ IsSectorControlledCollapse_R10 F T α Nb R` 实例化它。
--/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -34,11 +13,11 @@ open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Geometry.MinimalSurface
 open DifferentialGeometry.Geometry.ImmersedDiskDivergence.Within
 open DifferentialGeometry.Geometry.ImmersedDiskDivergence.HalfDisk
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology GC.Endpoint GC.LongTime
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.RicciFlow.LongTime
 open DifferentialGeometry.Geometry.Hyperbolic
 open scoped Manifold ContDiff Topology NNReal ENNReal ComplexConjugate
 
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -133,9 +112,6 @@ variable (hR14 : ∀ {M M' : Type}
 
 include hspine hR10 hcaps hR11 hR14
 
-/-- **G3 consumer（平坦盘，`n = 0`）。** `flatDisk_prepared_FIX` 的 prepared 数据（`E = M = ℝ³`）喂给 G2：
-`|P_T(f, α)| = 0`（`flatDisk_complexity_zero_FIX`）⇒ 归纳起点 `n = 0`；R4r 由 G4 discharge，
-其余四条前提仍是 hypothesis。 -/
 theorem flatDisk_injective_of_tower_R12 (g : SmoothRiemannianMetric 𝓘(ℝ, E3_FIX) E3_FIX)
     (Γ : freeLoop E3_FIX) (hf : IsMorreyDisk g Γ flatDisk_FIX) :
     Function.Injective flatDisk_FIX :=
@@ -238,11 +214,8 @@ variable (hR14 : ∀ {M M' : Type u}
 
 include hspine hR10 hcaps hR11 hR14
 
-/-- **G3 consumer（`_HC2` 的 (U, G)）。** G2 在 `U = {ρ < a}`、`G = canonicalPositiveDomainMetric_P2A`
-上的实例：`γU` 的 `IsMorreyDisk G γU f` + `IsPreparedSheetComplex_FIX`（`E = ℝ³`）+ complexity 上界 `n`
-⇒ `f` 单射。 -/
 theorem prepared_least_area_embedded_HC2_R12
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g} (t : ℝ)
+    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} (t : ℝ)
     (a : ℝ) (ha : 0 < a)
     (ρ : (postStage F.observation t).Carrier → ℝ) (hρ : ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ ρ) :
     let U : Opens (postStage F.observation t).Carrier :=
@@ -266,4 +239,4 @@ theorem prepared_least_area_embedded_HC2_R12
 
 end HC2
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

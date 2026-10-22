@@ -5,16 +5,15 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventData
 set_option autoImplicit false
 noncomputable section
 open Set MeasureTheory DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.Integral.Measure DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open scoped Manifold ContDiff ENNReal
 universe u
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 variable {P : OrientedThreeStage.{u}} {D : RealTimeInterval}
 
-/-- Volume (real) of the stage along a Ricci flow. -/
 def flowVolume_S10 (S : SolutionOn (I := ThreeModel) (M := P.Carrier) D) (t : ℝ) : ℝ :=
   (riemannianVolumeMeasure ThreeModel P.Carrier (S.family.metric t) univ).toReal
 
@@ -29,7 +28,6 @@ theorem flowVolume_hasDerivAt_S10 (S : SolutionOn (I := ThreeModel) (M := P.Carr
     simp [flowVolume_S10, integral_const, Measure.real_def]
   · refine integral_congr_ae (Filter.Eventually.of_forall fun x => ?_)
     simp
-
 
 theorem integral_neg_scalar_le_S10 (S : SolutionOn (I := ThreeModel) (M := P.Carrier) D)
     (t : ℝ) {k : ℝ} (hk0 : 0 ≤ k) (hk : ∀ x, -k ≤ S.scalar t x) :
@@ -51,7 +49,6 @@ theorem integral_neg_scalar_le_S10 (S : SolutionOn (I := ThreeModel) (M := P.Car
   · rw [integral_neg, integral_undef hint]
     simpa using mul_nonneg hk0 hV
 
-/-- Normalised volume `V(t)(t+c)^{-3/2}` is antitone along a Ricci flow with `R ≥ -3/(2(t+c))`. -/
 theorem flowVolume_normalized_antitone_S10 (S : SolutionOn (I := ThreeModel) (M := P.Carrier) D)
     (hS : IsSolutionOn S) {c : ℝ} (hconv : Convex ℝ D.carrier)
     (hint : interior D.carrier ⊆ D.regular) (hpos : ∀ t ∈ D.carrier, 0 < t + c)
@@ -90,4 +87,4 @@ theorem flowVolume_normalized_antitone_S10 (S : SolutionOn (I := ThreeModel) (M 
       ring
     nlinarith [mul_le_mul_of_nonneg_right hle hq.le]
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

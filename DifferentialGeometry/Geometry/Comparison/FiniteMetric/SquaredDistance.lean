@@ -1,28 +1,6 @@
 import DifferentialGeometry.Geometry.Comparison.FiniteMetric.RiemannianHinge
 import DifferentialGeometry.Geometry.Comparison.GermAngle
 
-/-!
-# CM5.d: squared-distance comparison and arm-wise monotonicity for a finite metric (LFR55)
-
-Lane CM-A2, 2026-10-04 (addition requested by the lead after the external review of the
-foundations design, §2.8). For a complete finite-regularity metric with `sec_g ≥ 0` everywhere
-(LFR55's setting), with the global four-point comparison of CM-A
-(`fourPointComparison_zero_univ_finite`):
-
-* `convexOn_sq_sub_sq_dist_of_fourPointComparison` (metric kernel) and
-  `convexOn_sq_sub_sq_dist_finite`: along every isometric segment `σ` (unit-speed minimizing
-  geodesic) and for every `q`, `t ↦ t² - d(q, σ t)²` is convex;
-* `sq_dist_le_point_on_side_finite`: the point-on-side inequality it comes from;
-* `sq_dist_expMap_le_finite`: the hinge in distance form,
-  `d(exp_p (a v), exp_p (b w))² ≤ a² + b² - 2ab g_p(v,w) = |a v - b w|²_{g_p}` (from CM5.b);
-* `comparisonAngle_expMap_antitone_finite`: the comparison angle `θ_{v,w}(s, t)` of the hinge is
-  nonincreasing in EACH arm length separately while both arms stay minimizing (the tree's
-  `comparisonAngleNegCurvature_antitone_on_segments`).
-
-Not covered here: LFR55's convexity along NON-minimizing unit-speed geodesics (needs: short
-geodesic arcs minimize, CM-N's CM1.d/e, and local-to-global convexity on an interval).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -32,8 +10,6 @@ open scoped Manifold ContDiff ENNReal Topology
 
 namespace DifferentialGeometry.Geometry.Comparison.Toponogov
 
-/-- **Metric kernel.** Under the four-point comparison at curvature `0`, `t ↦ t² - d(q, σ t)²` is
-convex along every isometric segment `σ` of the comparison set. -/
 theorem convexOn_sq_sub_sq_dist_of_fourPointComparison {X : Type*} [MetricSpace X] {S : Set X}
     (hS : fourPointComparison 0 S) {J : Set ℝ} (hJ : Convex ℝ J) {σ : ℝ → X}
     (hσ : ∀ s ∈ J, ∀ t ∈ J, dist (σ s) (σ t) = |s - t|) (hmem : ∀ t ∈ J, σ t ∈ S)
@@ -73,9 +49,6 @@ attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddC
 
 variable {r : ℕ∞}
 
-/-- **Point-on-side comparison** for a complete finite metric with `sec ≥ 0`: if `z` divides a
-segment `[a, b]` in the ratio `t : 1 - t`, then
-`(1 - t) d(v,a)² + t d(v,b)² - t(1 - t) d(a,b)² ≤ d(v,z)²`. -/
 theorem sq_dist_le_point_on_side_finite
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 1 ≤ r)
@@ -92,8 +65,6 @@ theorem sq_dist_le_point_on_side_finite
     (fourPointComparison_zero_univ_finite g hn hnorm hsec)
     (mem_univ a) (mem_univ b) (mem_univ z) (mem_univ v) ht haz hzb
 
-/-- **LFR55, convexity of `t² - d(q, σ t)²`** along every isometric segment (unit-speed minimizing
-geodesic) of a complete finite metric with `sec ≥ 0`. -/
 theorem convexOn_sq_sub_sq_dist_finite
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 1 ≤ r)
@@ -110,8 +81,6 @@ theorem convexOn_sq_sub_sq_dist_finite
     (fourPointComparison_zero_univ_finite g hn hnorm hsec) hJ hσ (fun _ _ => mem_univ _)
     (mem_univ q)
 
-/-- **LFR55 on a minimizing exponential ray**: if `t ↦ exp_o (t u)` (unit `u`) realizes the
-distance at time `a`, then `t ↦ t² - d(q, exp_o (t u))²` is convex on `[0, a]`. -/
 theorem convexOn_sq_sub_sq_dist_expMap_finite
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 1 ≤ r)
@@ -124,9 +93,6 @@ theorem convexOn_sq_sub_sq_dist_expMap_finite
   convexOn_sq_sub_sq_dist_finite g hr hnorm hsec (convex_Icc 0 a)
     (g.dist_expMap_smul_eq_of_dist_eq hr hnorm hu hmin).2 q
 
-/-- **LFR55, the hinge in distance form**: for a minimizing hinge at `o` with unit initial vectors
-`u, v` and arm lengths `a, b`, `d(exp_o (a u), exp_o (b v))² ≤ a² + b² - 2ab g_o(u, v)`
-(`= |a u - b v|²_{g_o}`). -/
 theorem sq_dist_expMap_le_finite
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 1 ≤ r)
@@ -153,9 +119,6 @@ theorem sq_dist_expMap_le_finite
     le_div_iff₀ (by positivity)] at hcos
   linarith
 
-/-- **LFR55, arm-wise monotonicity**: the comparison angle `θ(s, t)` of a minimizing hinge
-`(exp_o (s u), o, exp_o (t v))` is nonincreasing in EACH arm length separately on
-`(0, a] × (0, b]` (in particular `0 < a' ≤ a'' ≤ a ⇒ θ(a'', t) ≤ θ(a', t)`, and symmetrically). -/
 theorem comparisonAngle_expMap_antitone_finite
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 1 ≤ r)

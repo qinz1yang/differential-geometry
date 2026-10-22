@@ -121,7 +121,7 @@ theorem homotopyThree_subsingleton_of_homologyThree_of_sphereNullhomotopic
     Subsingleton (HomotopyGroup (Fin 3) X x) :=
   subsingleton_homotopyGroup_of_subsingleton_homology_of_sphereNullhomotopic 2 x h
 
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology in
+open DifferentialGeometry.RicciFlow.Surgery.Topology in
 theorem injective_hurewiczThree_of_freeSphereNullhomotopic [SimplyConnectedSpace X] (x : X)
     (h : ∀ f : C(Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1, X),
       freeSphereHomologyImage 2 cubeSphereFundamentalClass (ZerothHomotopy.mk f) = 0 →

@@ -2,18 +2,13 @@ import DifferentialGeometry.Geometry.Collapse.Inhabitants.DoubleCuspProfile
 import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
 import DifferentialGeometry.Geometry.Collapse.Inhabitants.CuspBoundaryModel
 
-/-!
-The fixed compact double cusp metric has two actual depth 100 end collars. The reference
-flat torus carries the actual fibre scale, and both collars have zero metric error.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Manifold.Interval
-open GC.Endpoint GC.Seifert GC.GraphManifold Bundle DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold Bundle DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.TensorLieDeriv DifferentialGeometry.Geometry.Connection
 open scoped Manifold ContDiff Topology
 
@@ -57,7 +52,7 @@ theorem doubleCuspCollar_smooth (i : Fin 2) :
       ((doubleCuspInterval_smooth i).comp contMDiff_snd.contMDiffOn
         (fun p hp => show p.2.val 0 < 100 from hp)))
 
-def doubleCuspEndCoordinate (i : Fin 2) (p : CuspHalfSpace) : ℝ × Torus :=
+def doubleCuspEndCoordinate (i : Fin 2) (p : CuspHalfSpace) : ℝ × Topology.Torus :=
   (if i = 0 then p.2.val 0 else 240 - p.2.val 0, p.1)
 
 theorem doubleCuspEndCoordinate_smooth (i : Fin 2) :
@@ -234,12 +229,12 @@ def doubleCuspBoundary (i : Fin 2) : Set (productSet.{u} 2) :=
   torusMonodromyEnd.{u} (if i = 0 then 0 else 1)
 
 theorem doubleCuspCollar_boundary_image (i : Fin 2) :
-    Set.range (fun t : Torus => doubleCuspCollar.{u} i (t, halfZero)) =
+    Set.range (fun t : Topology.Torus => doubleCuspCollar.{u} i (t, halfZero)) =
       doubleCuspBoundary.{u} i := by
   have hz : doubleCuspInterval i halfZero = (if i = 0 then 0 else 1) := by
     apply Subtype.ext
     rw [doubleCuspInterval_val i (by change (0 : ℝ) < 100; norm_num)]
-    split_ifs <;> norm_num [halfZero, halfPoint]
+    split_ifs <;> norm_num [halfZero, halfSpacePoint]
   ext x
   change (∃ t, torusMonodromyPolarDiffeomorph.{u}.symm
     (t, doubleCuspInterval i halfZero) = x) ↔
@@ -258,7 +253,7 @@ theorem doubleCuspCollar_boundary_image (i : Fin 2) :
 theorem doubleCuspCollar_boundary_preimage {i : Fin 2} {p : CuspHalfSpace}
     (hp : p ∈ cuspDomain) :
     (doubleCuspCollar.{u} i p ∈ (𝓡∂ 3).boundary (productSet.{u} 2) ↔ p.2.val 0 = 0) := by
-  rw [torusMonodromyGluing_boundary (Diffeomorph.refl torusModel Torus ∞)]
+  rw [torusMonodromyGluing_boundary (Diffeomorph.refl torusModel Topology.Torus ∞)]
   change (doubleCuspCollar.{u} i p ∈
     ⋃ j : Fin 1, (torusMonodromyEnd.{u} 1 ∪ torusMonodromyEnd.{u} 0)) ↔ _
   simp only [Set.mem_iUnion, Fin.exists_fin_one]

@@ -8,29 +8,6 @@ import DifferentialGeometry.Topology.Embedding.Extension
 import DifferentialGeometry.Topology.Handle.Embedding
 import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 
-/-!
-# A germ of diffeomorphism of the closed disk along its boundary is realized globally
-
-Review 44 item (2) (R1, lane LFR28-ROW2), frozen interface:
-`exists_diskDiffeomorph_eq_boundaryGerm`. A partial diffeomorphism `g` of the closed disk
-`ClosedCell 2` whose source contains the boundary circle and which fixes it pointwise agrees, on a
-collar `{1 - δ < ‖z‖}` (`δ < η`), with a diffeomorphism `ψ` of the whole closed disk that is the
-identity on `{‖z‖ ≤ 1 - η}`.
-
-Construction (the germ-to-ambient step is new; the ambient step is the tree's):
-1. `δ₀`: the collar `{1 - δ₀ < ‖z‖}` lies in the source (`IsCompact.exists_thickening_subset_open`
-   and `mem_thickening_sphere_of_abs_norm_sub_one_lt`);
-2. the cut-off germ `u = χ(‖z‖) · g z` (`χ = 0` on `‖z‖ ≤ 1 - δ₀/2`, `χ = 1` on `‖z‖ ≥ 1 - δ₀/4`)
-   is smooth on the closed disk; its half-space extension `G : ℝ² → ℝ²`
-   (`IsSmoothEmbedding.exists_contDiff_compact_extension_halfspace`) has bijective derivative on the
-   circle (as in `Handle.exists_contDiff_closedCell_extension_bijective_fderiv`, pointwise), hence is
-   a partial diffeomorphism near the circle (`IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_isCompact`),
-   restricted to `{‖x‖ > 1 - δ₀/4}`;
-3. the compactly supported ambient isotopy of
-   `PartialDiffeomorph.exists_contDiff_compact_isotopy_eqOn_sphere_neighborhood`, with support in
-   `{‖x‖ > 1 - η}`, at time one, restricted to the closed disk (`closedCellDiffeomorph`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -44,8 +21,6 @@ local notation "E2" => EuclideanSpace ℝ (Fin 2)
 
 attribute [local instance] Handle.closedCellChartedSpaceSucc Handle.closedCellIsManifold
 
-/-- A point at distance `< δ` from the unit circle in norm lies in the `δ`-thickening of the unit
-sphere. -/
 theorem mem_thickening_sphere_of_abs_norm_sub_one_lt {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] {z : E} {δ : ℝ} (hz0 : z ≠ 0) (hz : |‖z‖ - 1| < δ) :
     z ∈ thickening δ (sphere (0 : E) 1) := by
@@ -60,7 +35,6 @@ theorem mem_thickening_sphere_of_abs_norm_sub_one_lt {E : Type*} [NormedAddCommG
     rw [h]
     exact hz
 
-/-- **R1: a boundary germ of a disk diffeomorphism is realized by a global one.** -/
 theorem exists_diskDiffeomorph_eq_boundaryGerm
     (g : PartialDiffeomorph (𝓡∂ 2) (𝓡∂ 2) (ClosedCell 2) (ClosedCell 2) ∞)
     (hsrc : {z : ClosedCell 2 | ‖(z : E2)‖ = 1} ⊆ g.source)
@@ -69,7 +43,6 @@ theorem exists_diskDiffeomorph_eq_boundaryGerm
       {z : ClosedCell 2 | 1 - δ < ‖(z : E2)‖} ⊆ g.source ∧
       EqOn ψ g {z : ClosedCell 2 | 1 - δ < ‖(z : E2)‖} ∧
       EqOn ψ id {z : ClosedCell 2 | ‖(z : E2)‖ ≤ 1 - η} := by
-  -- 1. a collar inside the source
   obtain ⟨U, hUo, hUs⟩ := isOpen_induced_iff.mp g.open_source
   have hSU : sphere (0 : E2) 1 ⊆ U := by
     intro x hx
@@ -94,7 +67,6 @@ theorem exists_diskDiffeomorph_eq_boundaryGerm
     have hzU : (z : E2) ∈ U := hthick (mem_thickening_sphere_of_abs_norm_sub_one_lt hz0 habs)
     rw [← hUs]
     exact hzU
-  -- 2. the cut-off germ and its extension
   set a : ℝ := 1 - δ₀ / 2 with hadef
   set b : ℝ := 1 - δ₀ / 4 with hbdef
   have hab : a < b := by rw [hadef, hbdef]; linarith
@@ -146,7 +118,6 @@ theorem exists_diskDiffeomorph_eq_boundaryGerm
     have h := hGu (mem_univ z)
     change G (z : E2) = χ (z : E2) • _ at h
     rw [h, hχ1 _ hz, one_smul]
-  -- the derivative of `G` on the circle
   have hbij : ∀ x : E2, ‖x‖ = 1 → Bijective (fderiv ℝ G x) := by
     intro x hx
     let xc : ClosedCell 2 := ⟨x, hx.le⟩
@@ -224,7 +195,6 @@ theorem exists_diskDiffeomorph_eq_boundaryGerm
     have hxb : b < ‖x‖ := by rw [hFsrc] at hx; exact hx.2.2
     rw [hFapp, hGg ⟨x, hx1⟩ hxb.le, mem_closedBall_zero_iff]
     exact (g ⟨x, hx1⟩).2
-  -- 3. the ambient isotopy, supported in `{‖x‖ > 1 - η}`
   have hOo : IsOpen {x : E2 | 1 - η < ‖x‖} := isOpen_lt continuous_const continuous_norm
   have hSO : sphere (0 : E2) 1 ⊆ {x : E2 | 1 - η < ‖x‖} := fun x hx => by
     change 1 - η < ‖x‖

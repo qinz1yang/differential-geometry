@@ -1,37 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.BoundarySequenceAssignmentBSTD1
 
-/-!
-# BCP04 and BCP05 on the per-sequence boundary assignment (lane B-BBR-BSA)
-
-Blueprint 207B, BCP04 (B:8443–8615, restricted interior packets and the actual remaining cover)
-and BCP05 (B:8617–8676, actual zero balls are disjoint from the cusp collars). Both rows are read
-off ONE member output of the per-sequence assignment `exists_boundarySequenceAssignment_BSTD1`
-(T3B on the final boundary family `LocalPacketsOnBFRZ`, lane BFAM-ZD; per member at
-`δ_{n+1} = boundaryCounterexampleRatio δ₀ (n+1)` and the BCP04.a index `n + 1`).
-
-`bcp04_bcp05_row_BBS`: for every early choice `E` and every standing sequence `S` (BBR03's
-sequence below `δStar`) there are ONE zero scale `V`, ONE register `R` over `(E, V)` and ONE tail
-`n₀` such that every member `n ≥ n₀` has, on its SAME carrier and labelled boundary (`P.cusp = B`):
-
-* BCP04.a: `(n + 1)·d/(d + 3) < d/ρ(p)` at every point with `d = d(p, ∂M) > 0`;
-* the completed interior `(W°, ĝ)` (`ĝ = g` on an open set containing `{d ≥ 4}`, `g ≤ ĝ`) and, for
-  every orientation, ONE family `F : LocalPacketsOnBFRZ` on the regions `{d > 10}` (circle, slim,
-  strong-edge and zero centres; their eligible covers), `{d ≥ 20}` (the actual four-family cover
-  `F.exhaustion`), `{d > 20}`, `{d ≥ 35}` (revised edges) — with its SAME packets, compact supports,
-  enclosures, zero witnesses, multiplicity bounds, tenth-radius zero cover of the eligible zero
-  stratum, and zero balls that MEET the stratum (centres need not be zero points);
-* BCP04's rank region: the splitting ranks of `(W°, ĝ)` and of `(W, g)` agree on `{d > 5}`;
-* every per-centre consumer domain of radius `4(2010000 + 2·10⁶Δ + 400V + β₁⁻¹ + b⁻¹)ρ_j` at
-  `d(j) > 10` is an actual `g`-ball with the distances of `W`; every zero ball is a `g`-ball;
-* BCP05 on the SAME zero family: EITHER the labelled product `T² × [0,1]` (BCP03's exception) OR the
-  collection of all `B_i⁺ = e_i{z < 92}` and all selected open zero balls `B_g(z, R_z⁰)` is pairwise
-  disjoint (collar–collar, zero–zero, zero–collar), including selected centres that are not zero
-  points themselves.
-
-The zero–zero clause is new here (from `F.zero.disjoint` through the `g`-ball identity); everything
-else is a projection of the member output.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -39,10 +7,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Analysis.Calculus
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Riemannian.Geodesic
@@ -67,11 +35,6 @@ private theorem disjoint_image_eq_BBS {α β : Type*} (f : α → β)
   rw [← hs, ← ht]
   exact Set.disjoint_image_of_injective hf h
 
-/-- **BCP04 and BCP05 on the standing tail** (B:8443–8676): ONE zero scale, ONE register and ONE
-tail for every early choice and every standing sequence; on each late member, BCP04.a, the
-restricted interior family `F : LocalPacketsOnBFRZ` on `{d > 10}`, `{d ≥ 20}` (ranks on `{d > 5}`,
-actual `g`-ball domains and zero balls) and, on the SAME zero family, BCP05: the labelled product
-OR the pairwise disjointness of all `B_i⁺ = e_i{z < 92}` and all selected zero balls. -/
 theorem bcp04_bcp05_row_BBS {K : ℕ} {hK : 10 ≤ K} {A : ℝ → ℝ}
     {hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w}
     (E : BoundaryEarlyChoices_BSTD1 K hK A hA)
@@ -81,7 +44,6 @@ theorem bcp04_bcp05_row_BBS {K : ℕ} {hK : 10 ≤ K} {A : ℝ → ℝ}
       (cuspTolerance_BCUSP1 (E.β 1) R.βd R.εN),
     P.cusp = S.B n ∧
     ∃ ρ : (S.W n).Carrier → ℝ, ∃ hρpos : ∀ p, 0 < ρ p,
-      -- BCP04.a at the member's index `n + 1`
       (∀ p, 0 < distanceToBoundary (S.W n) (S.g n) p →
         ((n + 1 : ℕ) : ℝ) * (distanceToBoundary (S.W n) (S.g n) p).toReal /
             ((distanceToBoundary (S.W n) (S.g n) p).toReal + 3) <
@@ -106,14 +68,12 @@ theorem bcp04_bcp05_row_BBS {K : ℕ} {hK : 10 ≤ K} {A : ℝ → ℝ}
             {x | ENNReal.ofReal 20 ≤ distanceToBoundary (S.W n) (S.g n) x}
             {x | ENNReal.ofReal 20 < distanceToBoundary (S.W n) (S.g n) x}
             {x | ENNReal.ofReal 35 ≤ distanceToBoundary (S.W n) (S.g n) x} oM,
-          -- BCP04: the ranks on `{d > 5}`
           (∀ x : (S.W n).pieceInterior ⊤,
             ENNReal.ofReal 5 < distanceToBoundary (S.W n) (S.g n) x →
             scaledSplittingRank.{0, 0} (fun y : (S.W n).pieceInterior ⊤ => ρ y)
                 (fun y => hρpos y) E.β x =
               @scaledSplittingRank.{0, 0} (S.W n).Carrier (inducedMetricSpace (S.g n)) ρ hρpos
                 E.β x) ∧
-          -- BCP04: every per-centre consumer domain is an actual `g`-ball with the distances of `W`
           (∀ j : (S.W n).pieceInterior ⊤,
             ENNReal.ofReal 10 < distanceToBoundary (S.W n) (S.g n) j →
             Subtype.val '' Metric.ball j
@@ -127,13 +87,11 @@ theorem bcp04_bcp05_row_BBS {K : ℕ} {hK : 10 ≤ K} {A : ℝ → ℝ}
           (letI := F.instMetricN
           letI := F.instChartedN
           letI := F.instMetricC
-          -- BCP04: the zero balls are actual `g`-balls of `W`
           (∀ z (hz : z ∈ F.zero.centres),
             Subtype.val '' Metric.ball z (F.zero.zero z hz).radius =
               riemannianBallOf (S.g n) z.val (F.zero.zero z hz).radius) ∧
-          -- BCP05 (on the SAME zero family): labelled product OR pairwise disjointness
           ((∃ (i j : Fin P.cusp.count), i ≠ j ∧
-            ∃ D : Diffeomorph (torusModel.prod (𝓡∂ 1)) (S.W n).model (Torus × Icc (0 : ℝ) 1)
+            ∃ D : Diffeomorph (torusModel.prod (𝓡∂ 1)) (S.W n).model (Topology.Torus × Icc (0 : ℝ) 1)
               (S.W n).Carrier ∞,
               (∀ p, D p ∈ P.cusp.component i ↔ p.2.1 = 0) ∧
                 ∀ p, D p ∈ P.cusp.component j ↔ p.2.1 = 1) ∨

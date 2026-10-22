@@ -1,27 +1,5 @@
 import DifferentialGeometry.Topology.Manifold.OneManifold.CompactOneManifoldChoiceBCF
 
-/-!
-# The shared `K₃` kernel, package K1: `D₃ = K₃ ∩ C₃` and its faces (review 74, D74-9; lane B-BCF134)
-
-D74-9: with `∂K₃ ∩ ∂C₃ = ∅` (the avoidance condition excludes two opposite half-intervals pinching an
-isolated point),
-`∂D₃ = (∂K₃ ∩ int C₃) ⊔ (int K₃ ∩ ∂C₃)`, and `D₃` has finitely many interval / circle components.
-All interiors and frontiers are RELATIVE to the base `Bs` (`∂X := X \ int_{Bs} X`).
-
-* `relInterior_inter_BCF`: `int_{Bs}(K ∩ C) = int_{Bs} K ∩ int_{Bs} C`;
-* `relFrontier_inter_BCF`: the frontier identity and the disjointness of its two parts (pure set
-  theory, from `∂K ∩ ∂C = ∅`);
-* `HalfChart_BCF.restrict_BCF`: a half chart of `T` cut down by an open `G` is a half chart of any `T'`
-  agreeing with `T` on `O ∩ G`;
-* `HalfChart_BCF.mem_closure_relInterior_BCF`: chart points are limits of relative interior points
-  (half charts make a set regular);
-* `GraphAtlas1_BCF.exists_compact_intersection_faces_BCF` (K1): for a compact `Kset ⊆ Bs` and a
-  relatively closed `C ⊆ Bs` with finite relative frontier `∂C ⊆ Kset` and half charts of `C` at the
-  points of `∂C`, smooth compact one-dimensional domains `K₃` and `D₃` (arcs AND loops) with
-  `D₃ = K₃ ∩ C`, `Kset ⊆ int K₃`, `∂K₃ ∩ ∂C = ∅`, the frontier identity for `∂D₃`, and `K₃ ∩ C`
-  regular.
--/
-
 set_option autoImplicit false
 
 open Set Function Filter Topology
@@ -34,7 +12,6 @@ namespace DifferentialGeometry.Topology
 variable {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
 
 omit [NormedAddCommGroup H] [NormedSpace ℝ H] in
-/-- The relative interior of an intersection is the intersection of the relative interiors. -/
 theorem relInterior_inter_BCF {X : Type*} [TopologicalSpace X] {Bs K C : Set X} :
     Subtype.val '' interior (Subtype.val ⁻¹' (K ∩ C) : Set Bs) =
       Subtype.val '' interior (Subtype.val ⁻¹' K : Set Bs) ∩
@@ -42,8 +19,6 @@ theorem relInterior_inter_BCF {X : Type*} [TopologicalSpace X] {Bs K C : Set X} 
   rw [preimage_inter, interior_inter, image_inter Subtype.val_injective]
 
 omit [NormedAddCommGroup H] [NormedSpace ℝ H] in
-/-- **The faces of `K ∩ C`** (D74-9): when the relative frontiers of `K` and `C` are disjoint,
-`∂(K ∩ C) = (∂K ∩ int C) ∪ (int K ∩ ∂C)`, and the two parts are disjoint. -/
 theorem relFrontier_inter_BCF {X : Type*} [TopologicalSpace X] {Bs K C : Set X}
     (hdisj : Disjoint (K \ Subtype.val '' interior (Subtype.val ⁻¹' K : Set Bs))
       (C \ Subtype.val '' interior (Subtype.val ⁻¹' C : Set Bs))) :
@@ -83,8 +58,6 @@ namespace HalfChart_BCF
 
 variable {Bs T : Set H} (d : HalfChart_BCF Bs T)
 
-/-- **Restriction of a half chart** to `O ∩ G` for an open `G`: a half chart of every `T'` that agrees
-with `T` on `O ∩ G`. -/
 def restrict_BCF {T' : Set H} (G : Set H) (hG : IsOpen G) (hTT' : T' ∩ (d.O ∩ G) = T ∩ (d.O ∩ G)) :
     HalfChart_BCF Bs T' where
   L := d.L
@@ -113,7 +86,6 @@ def restrict_BCF {T' : Set H} (G : Set H) (hG : IsOpen G) (hTT' : T' ∩ (d.O �
 theorem restrict_O_BCF {T' : Set H} (G : Set H) (hG : IsOpen G)
     (hTT' : T' ∩ (d.O ∩ G) = T ∩ (d.O ∩ G)) : (d.restrict_BCF G hG hTT').O = d.O ∩ G := rfl
 
-/-- **Half charts make a set regular**: a chart point is a limit of relative interior points. -/
 theorem mem_closure_relInterior_BCF {z : H} (hzT : z ∈ T) (hzO : z ∈ d.O) :
     z ∈ closure (Subtype.val '' interior (Subtype.val ⁻¹' T : Set Bs)) := by
   obtain ⟨ht, hz⟩ := d.exists_param_BCF hzT hzO
@@ -139,11 +111,6 @@ namespace GraphAtlas1_BCF
 variable {ι : Type*} {Bs : Set H} (At : GraphAtlas1_BCF ι Bs)
 
 include At in
-/-- **K1 (D74-9): `K₃`, `D₃ = K₃ ∩ C₃` and the faces of `D₃`.** For a compact `Kset ⊆ Bs` and a
-relatively closed `C ⊆ Bs` whose relative frontier `∂C` is finite, lies in `Kset`, and carries half
-charts of `C`, there are compact smooth one-dimensional domains `K` and `D` of `Bs` (arcs AND loops)
-with `D = K ∩ C`, `Kset ⊆ int K`, `∂K ∩ ∂C = ∅`, `∂D = (∂K ∩ int C) ⊔ (int K ∩ ∂C)`, and `D`
-regular in `Bs`. -/
 theorem exists_compact_intersection_faces_BCF {Kset C : Set H} (hK : IsCompact Kset)
     (hKB : Kset ⊆ Bs) (hCcl : ∃ F : Set H, IsClosed F ∧ C = F ∩ Bs)
     (hCfin : (C \ Subtype.val '' interior (Subtype.val ⁻¹' C : Set Bs)).Finite)

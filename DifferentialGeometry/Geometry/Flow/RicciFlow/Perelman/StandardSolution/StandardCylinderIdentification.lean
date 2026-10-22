@@ -9,13 +9,13 @@ import DifferentialGeometry.Geometry.Metric.Tensor.CompactBounds
 
 noncomputable section
 open Set Filter Bundle Manifold DifferentialGeometry
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Tensor.Coordinates
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 section
 
@@ -38,7 +38,6 @@ private theorem solutionOn_closed_of_joint_gram
     (metricCLMSection_jointContMDiffOn_of_chartGram_on g (Icc a b) hgram)
   intro t ht q v w
   exact (hpde t ht q v w).hasDerivWithinAt
-
 
 end
 
@@ -94,7 +93,6 @@ private theorem shrinkingCylinder_curvature_bound {b : ℝ} (hb : b < 1) :
   have hisq : (c⁻¹) ^ 2 ≤ (A⁻¹) ^ 2 :=
     pow_le_pow_left₀ (inv_nonneg.mpr hc.le) hi 2
   exact mul_le_mul hisq hrm (normSq0S_nonneg _ _ _ _) (sq_nonneg _)
-
 
 private theorem cylinder_limit_eq_shrinking_of_closed_solution
     {τ : ℝ} (hτ : 0 < τ) (g : ℝ → SmoothRiemannianMetric (𝓡 3) Q)
@@ -198,5 +196,4 @@ theorem standard_cylinder_closed_limit_eq_shrinking
   apply cylinder_limit_eq_shrinking_of_closed_solution hτ co.gInf hgram hpde hzero
   exact standard_closed_limit_curvature_bound Φ hsrc htgt hinit bf co
 
-
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

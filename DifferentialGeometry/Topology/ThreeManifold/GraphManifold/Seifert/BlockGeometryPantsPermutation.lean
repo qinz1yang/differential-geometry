@@ -1,21 +1,15 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FillingProduct
 import DifferentialGeometry.Topology.Diffeomorph.CompactLocalIsotopy
 import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Basic
-/-!
-# A height-zero boundary permutation of the round pants
-A circle inversion exchanges the outer circle with the first hole. A compact smooth
-isotopy restores the remaining disk inside the annulus between the retained circles.
-Explicit Möbius isotopies remove all boundary parameters by disjoint supported twists.
-The resulting whole product diffeomorphism swaps ports 0/1 with identity collar germs.
--/
+
 set_option autoImplicit false
 noncomputable section
 open Set Metric Filter Topology
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff ComplexConjugate
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 def pantsInversion (z : ℂ) : ℂ := (9 / 7 : ℂ) + (60 / 49 : ℂ) / (z - 9 / 7)
 
@@ -1276,4 +1270,4 @@ theorem exists_pantsIdentityGermPermutation (ρ : Fin 3 ≃ Fin 3) :
   · exact h02.trans h01
   · exact h01.trans (h02.trans h01)
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

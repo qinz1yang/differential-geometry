@@ -15,10 +15,10 @@ noncomputable section
 open Set Bundle Manifold MeasureTheory
 open scoped Manifold ContDiff Topology ENNReal BigOperators
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 private local instance (U : TopologicalSpace.Opens E3) : SigmaCompactSpace U :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
@@ -197,7 +197,6 @@ theorem exists_uniform_standard_metric_scalar_upper_comparison
         exact mul_le_mul_of_nonneg_right hcoef
           (metric_inner_self_nonneg (StandardCap.metric.restrictOpen U) x v)
 
-
 theorem exists_unweighted_action_lower_bound_of_standard_metric_approximation
     (Lambda : ℝ) (hLambda : 0 < Lambda) :
     ∃ theta r eta : ℝ, theta ∈ Ioo (0 : ℝ) 1 ∧ 0 < r ∧ 0 < eta ∧
@@ -284,7 +283,6 @@ theorem exists_unweighted_action_lower_bound_of_standard_metric_approximation_of
   exact halt.imp id (fun hfar => standard_endpoint_separation_of_ball_exit hr.le
     (alpha 0).val (alpha tau).val hstart hfar)
 
-
 universe u
 
 theorem exists_unweighted_action_lower_bound_of_rescaled_standard_metric_approximation
@@ -363,7 +361,6 @@ theorem exists_unweighted_action_lower_bound_of_rescaled_standard_metric_approxi
   apply hb N Q U g Ξ hΞ alpha b s q hq hbs horizon halpha hclose
   exact halt.imp id (fun hfar => standard_endpoint_separation_of_ball_exit hr.le
     (alpha b).val (alpha s).val hstart hfar)
-
 
 private theorem exists_uniform_standard_scaled_pullback_scalar_nonneg
     (T : ℝ) (hT : 0 ≤ T) (hT1 : T < 1) :
@@ -507,4 +504,4 @@ theorem exists_uniform_disjointness_of_standard_metric_approximation_of_curvatur
       (mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt (hRm (Φ x) hx)) (by norm_num)))
   exact (not_lt_of_ge (hlo.trans hu)) hscale
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

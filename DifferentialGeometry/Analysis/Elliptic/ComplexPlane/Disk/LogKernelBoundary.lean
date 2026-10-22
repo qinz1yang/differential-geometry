@@ -1,13 +1,10 @@
 import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Disk.LogKernel
 
-
-
 noncomputable section
 
 open scoped Topology ContDiff ComplexConjugate RealInnerProductSpace
 
 namespace DifferentialGeometry.Analysis
-
 
 theorem disk_log_boundary_denominator {w z : ℂ} (hz : ‖z‖ = 1) :
     ‖1 - conj w * z‖ ^ 2 = ‖z - w‖ ^ 2 := by
@@ -19,7 +16,6 @@ theorem disk_log_boundary_denominator {w z : ℂ} (hz : ‖z‖ = 1) :
     Complex.conj_re, Complex.conj_im]
   nlinarith [hm]
 
-
 theorem disk_log_boundary_numerator {w z : ℂ} (hz : ‖z‖ = 1) :
     inner ℝ (z - w) z + inner ℝ (1 - conj w * z) (-(conj w * z)) = ‖z - w‖ ^ 2 := by
   have hzs : z.re * z.re + z.im * z.im = 1 := by
@@ -30,9 +26,6 @@ theorem disk_log_boundary_numerator {w z : ℂ} (hz : ‖z‖ = 1) :
     Complex.one_re, Complex.one_im, Complex.mul_re, Complex.mul_im,
     Complex.conj_re, Complex.conj_im]
   nlinarith [hm]
-
-
-
 
 theorem hasDerivAt_diskNeumannLogKernel_radial {w z : ℂ} (hw : ‖w‖ < 1) (hz : ‖z‖ = 1) :
     HasDerivAt (fun r : ℝ => diskNeumannLogKernel w (r • z)) 1 1 := by

@@ -447,5 +447,4 @@ theorem radialComparisonAngle_nonincreasing_of_completion_segments
       hs.1 (hs.2.trans_lt (hLr i)) (hrad i s hs) (hL j) (hLr j) (hzero j) (hdist j) ht₁.1 ht ht₂.2
     simpa only [radialComparisonAngle, comparisonAngle_comm, dist_comm] using h
 
-
 end DifferentialGeometry.Toponogov

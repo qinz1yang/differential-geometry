@@ -7,7 +7,7 @@ set_option autoImplicit false
 noncomputable section
 open scoped NNReal
 
-namespace GC.MetricGeometry.RadialConeData
+namespace DifferentialGeometry.MetricGeometry.RadialConeData
 
 open Set DifferentialGeometry.Geometry.Comparison.Toponogov
 
@@ -61,4 +61,4 @@ theorem exists_pointed_product_at_second_apex
     rwa [H.twoApexLine_zero, zero_sub] at hh
   exact ⟨Y, m, w, e, hq, hp, he, hpY, hcY, hsY, hgY, hdY⟩
 
-end GC.MetricGeometry.RadialConeData
+end DifferentialGeometry.MetricGeometry.RadialConeData

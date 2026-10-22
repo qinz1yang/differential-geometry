@@ -1,7 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci.Components
 import DifferentialGeometry.Geometry.Curvature.Riemann.Basic.Sections
-
 import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.Control
+
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
@@ -9,7 +9,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Tensor.Coordinates
@@ -161,4 +161,4 @@ theorem aN_intrinsic_point
   exact ⟨Cpp, Cppp, hpp0, hppp0,
     tower_bound_to_intrinsic gRef ricSec (metricTensorField (I := I) g) frame hframe hu hy hinvON N Cpp Cppp (hcomp y hy)⟩
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

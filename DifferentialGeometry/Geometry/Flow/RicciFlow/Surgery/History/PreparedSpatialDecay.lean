@@ -1,13 +1,13 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialChain
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffAccuracyGluing
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffAccuracyGluingPortC11P
 
 set_option autoImplicit false
 noncomputable section
 
 open Set
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
-namespace GC.GeneralFlow.PreparedSpatialChain
+namespace DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialChain
 universe u
 
 variable {pBase : CutoffParameters} {C : ClosedBirthConstants}
@@ -63,8 +63,6 @@ private theorem diagonal_delta_at_three_pow
   rw [hceil, hcompat]
   exact (S.successor n).delta_after _ hafter
 
-/-- The accuracy of the actual observation diagonal tends to zero. Its values
-at the geometric checkpoints are the selected accuracies of the same chain. -/
 theorem diagonal_delta_tendsto
     {pBase : CutoffParameters} {C : ClosedBirthConstants}
     {P : OrientedThreeStage.{u}} {g : P.Metric}
@@ -92,4 +90,4 @@ theorem diagonal_delta_tendsto
       one_div_le_one_div_of_le (by positivity) (by linarith)
     _ < ε := hn
 
-end GC.GeneralFlow.PreparedSpatialChain
+end DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialChain

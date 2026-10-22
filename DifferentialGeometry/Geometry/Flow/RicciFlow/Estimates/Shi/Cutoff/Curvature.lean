@@ -5,7 +5,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivati
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle Filter Set
 open Geometry.Curvature Geometry.Operator Analysis.Parabolic
@@ -138,4 +138,4 @@ theorem nablaRm_normSq_cutoff_le
       (rmTowerCost_nonneg _ 0).trans (le_max_left _ _)
     positivity
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

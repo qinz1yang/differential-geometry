@@ -1,48 +1,20 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.RowsLinkOfStageSrc74
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageRows74
 
-/-!
-# Plain-data kernel of the boundary landing exits (`BoundaryLandingExits74` / `…74b`) and its link
-
-Lane S-LANDING (by S-LANDING2, suffix `_LND`), G6. The boundary landing exits
-(`BoundaryLandingExits74 C dec` of S-LANDING G3b, `BoundaryLandingExits74b C dec` of O-BD2 on the
-v2b decomposition) are records over a boundary chain `C : BoundaryGaf02Chain` over a boundary
-supply, which exists only inside the counterexample-sequence existence theorems: no compiled S-level
-inhabitant can exist before the boundary acceptance instance (S-SOLIDTORUS). This file is the
-chain-free mirror, on PLAIN DATA, of the exits and of the head
-`boundary_rows_of_actual_decomposition74` (the same proof, on plain sets):
-
-* `BoundaryExitsData_LND W Bs n ι`: the plain data of the chain / decomposition side (the final
-  maps `q₀, q₁, q₂` into the ambient base `Bs`, the sources `X₀, X₁, X₂`, the open edge parent, the
-  bases, the height and level, the slim base domain `D₃`, the pieces `S`, `P_e`, `R_c`, `M₁`, `M₂`,
-  the zero domains and defining functions, the cusp cores, fronts and `cuspFn`);
-* `BoundaryExitsKernel_LND d labels`: the mirror of `BoundaryLandingExits74b`: tori with the
-  packet's labels, zero rows and cusp rows linked to the data, three stages with
-  `StageIdentSrc_LND74`, the cut identified with the data, the A0 cut geometry `H` and the defining
-  equations of the data (`M₁`, `src₁`, the slim piece, `M₂`, `R_c`) and the saturation of `R_c`;
-* `BoundaryExitsKernel_LND.rows_link`: the J1 rows of the stage geometry satisfy the plain form of
-  `BoundaryRowsLink` (zero, cusp, slim, edge, circle, regions).
-
-The boundary records project to this kernel in `LocalExport/BoundaryExitsKernelBridgeLND.lean`;
-the kernel is inhabited (`n = 0`) on the S³ singleton and the S² × S¹ loop in
-`BoundaryExitsKernelApplicationsLND.lean`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
-open GC.GraphManifold.Assembly
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
 universe u w z
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
-/-- **The plain data of the boundary landing exits**. -/
 structure BoundaryExitsData_LND (W : CompactCarrier.{u}) (Bs : Type w) (n : ℕ) (ι : Type z) where
   q0 : W.Carrier → Bs
   q1 : W.Carrier → Bs
@@ -67,7 +39,6 @@ structure BoundaryExitsData_LND (W : CompactCarrier.{u}) (Bs : Type w) (n : ℕ)
   cuspFront : Fin n → Set W.Carrier
   cuspFn : Fin n → W.Carrier → ℝ
 
-/-- The stage geometry `A` of the boundary landing with given zero, cusp and stages. -/
 abbrev assembleBoundaryStagesC_LND {W : CompactCarrier.{u}} {n : ℕ} {Et : BoundaryTori W n}
     (zero : ZeroDomains W) (cusp : CuspCores W Et) (sl : SlimStage74 W) (ed : EdgeStage74 W)
     (ci : StageProj74 W 2) : SmoothStageGeometry74 W Et where
@@ -79,10 +50,6 @@ abbrev assembleBoundaryStagesC_LND {W : CompactCarrier.{u}} {n : ℕ} {Et : Boun
 
 variable {W : CompactCarrier.{u}} {Bs : Type w} [TopologicalSpace Bs] {n : ℕ} {ι : Type z}
 
-/-- **The mirror of `BoundaryLandingExits74b`** on plain data (`labels i` the packet's cusp
-components): tori with labels, zero rows and cusp rows linked to the data, the three stages with
-their sources (`StageIdentSrc_LND74`), the cut identified with the data, the A0 cut geometry `H`,
-and the defining equations of the data. -/
 structure BoundaryExitsKernel_LND (d : BoundaryExitsData_LND W Bs n ι)
     (labels : Fin n → Set W.Carrier) where
   Et : BoundaryTori W n
@@ -123,9 +90,6 @@ structure BoundaryExitsKernel_LND (d : BoundaryExitsData_LND W Bs n ι)
   remainder_eq : d.remainder = d.M₂ \ relInt d.M₂ d.edgePiece
   remainder_sat : d.remainder = d.src0 ∩ d.q0 ⁻¹' (d.q0 '' d.remainder)
 
-/-- **The head on plain data**: the J1 rows of the stage geometry of the boundary exits satisfy the
-plain form of `BoundaryRowsLink` (zero rows, cusp rows, slim components = whole `f₃`-preimages,
-edge / circle base embeddings with the final maps, height, level, whole disks / fibres, regions). -/
 theorem BoundaryExitsKernel_LND.rows_link {d : BoundaryExitsData_LND W Bs n ι}
     {labels : Fin n → Set W.Carrier} (E : BoundaryExitsKernel_LND d labels) :
     ∃ Rw : FC39RowsV2 W E.Et,
@@ -182,4 +146,4 @@ theorem BoundaryExitsKernel_LND.rows_link {d : BoundaryExitsData_LND W Bs n ι}
       (M₃c := d.remainder) E.M₂_eq E.remainder_eq
     exact ⟨hreg.1, hreg.2.1, hreg.2.2.1⟩
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

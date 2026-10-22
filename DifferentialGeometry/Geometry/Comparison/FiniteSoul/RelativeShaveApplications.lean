@@ -2,21 +2,6 @@ import DifferentialGeometry.Geometry.Comparison.FiniteSoul.RelativeShaveTopDimen
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.RelativeShaveSteps
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftGeneral
 
-/-!
-# Consumers of the CMS3-REL group G1 (theorem A and the REL sub-lemmas)
-
-* CMS-B's two-dimensional B4.5 `concaveOn_infDist_frontier_geodesicFlow` (verbatim signature) is
-  re-derived from theorem A (`hdim` only supplies `NeZero`).
-* `relShift_hypothesis_of_sectional_nonneg`: CMS3-SHIFT's prefix supplier
-  (`exists_transverse_shift_lipschitz_prefix`) with `Z = maxSliceLocusOfOrder I r C` (a totally geodesic
-  `C^r` slice by S3-SLICE) is exactly the REL kernel's inline hypothesis (errata D3: prefix-uniform
-  tangency inside the same `∃ ξ`).
-* `exists_relative_orthogonal_shift_of_sectional_nonneg`: the relative orthogonal boundary shift (A1-rel)
-  for `sec ≥ 0`, `3 ≤ r`, any dimension.
-* `infDist_relBoundaryOfOrder_step_of_sectional_nonneg`: the relative hinge step (SL4) with the shift
-  supplied.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -37,22 +22,6 @@ attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddC
 
 variable {r : ℕ∞}
 
-/-- CMS-B's B4.5 `concaveOn_infDist_frontier_geodesicFlow` (verbatim signature) from theorem A. -/
-example
-    (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
-    (hr : 3 ≤ r)
-    (hnorm : ∀ (x : M) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w)))
-    (hsec : ∀ y : M, ∀ w₁ w₂ : TangentSpace I y, 0 ≤ g.sectionalCurvature y w₁ w₂)
-    (hdim : Module.finrank ℝ E = 2) {C : Set M} (hCcl : IsClosed C)
-    (hconv : IsTotallyConvexFinite g C) (p : TangentBundle I M) (ℓ : ℝ)
-    (hmaps : ∀ t ∈ Icc 0 ℓ, (g.geodesicFlow p t).proj ∈ C) :
-    ConcaveOn ℝ (Icc 0 ℓ) (fun t => infDist (g.geodesicFlow p t).proj (frontier C)) := by
-  have : NeZero (Module.finrank ℝ E) := ⟨by rw [hdim]; norm_num⟩
-  exact concaveOn_infDist_frontier_geodesicFlow_of_parallel g hr hnorm hsec hCcl hconv p ℓ hmaps
-
-/-- **The REL kernel's inline hypothesis from S3-SHIFT** (`3 ≤ r`, `sec ≥ 0`, any dimension): the
-parallel transverse shift of `exists_transverse_shift_lipschitz_prefix`, with prefix-uniform tangency
-to the relative interior `Z = maxSliceLocusOfOrder I r C` (a totally geodesic `C^r` slice). -/
 theorem relShift_hypothesis_of_sectional_nonneg
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 3 ≤ r)
@@ -82,7 +51,6 @@ theorem relShift_hypothesis_of_sectional_nonneg
   obtain ⟨ξ, hξ0, -, -, hξu, hξL, hξZ⟩ := hb p hxp hp w hw hwp
   exact ⟨ξ, hξ0, fun t _ => hξu t, fun T hT hγ hwZ => hξZ r hr _ _ hZ htg T hT hγ hwZ, hξL⟩
 
-/-- **A1-rel for `sec ≥ 0`** (`3 ≤ r`, any dimension): the relative orthogonal boundary shift. -/
 theorem exists_relative_orthogonal_shift_of_sectional_nonneg [NeZero (Module.finrank ℝ E)]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 3 ≤ r)
@@ -101,7 +69,6 @@ theorem exists_relative_orthogonal_shift_of_sectional_nonneg [NeZero (Module.fin
   fun _ hx => exists_relative_orthogonal_shift_of_transverseShift g (le_trans (by norm_num) hr) hnorm
     hsec hCcl hconv (relShift_hypothesis_of_sectional_nonneg g hr hnorm hsec hconv) hx
 
-/-- **The relative hinge step for `sec ≥ 0`** (`3 ≤ r`, any dimension). -/
 theorem infDist_relBoundaryOfOrder_step_of_sectional_nonneg [NeZero (Module.finrank ℝ E)]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 3 ≤ r)

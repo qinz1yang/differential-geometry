@@ -2,35 +2,16 @@ import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeRowFacesEFE
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainSlimFullRowZSP35
 import DifferentialGeometry.Topology.Maps.RelativeInteriorRemovalEdge
 
-/-!
-# FDC04, clause "finite lists of compact pieces": the cover and the edge pieces (G1, part 2)
-
-Lane S-FDC04 (`_FD4`), group G1. Blueprint `master207B.tex`, FDC04 (B:7367-7435): the four domains
-"are finite unions of compact embedded pieces, cover the carrier, and have disjoint ambient
-interiors". On the final family, for an admissible `K₃, D₃` (the five properties of
-`zsp04_D3_ZSP35`) and `hcpt` = FDC02's compactness of `M^edge` (discharged by the tail in G3):
-
-* `fdc04_cover_FD4`: with `Z = ⋃ Z_k`, `M^slim = f₃⁻¹(D₃)`, the actual `M₂ = M₁ ∖ int_{M₁} M^slim`,
-  `M^edge = M₂ ∩ X₂` (low part) and `M₃ = M₂ ∖ int_{M₂} M^edge`: `M^edge` and `M₃` are compact,
-  `M₂ = M^edge ∪ M₃`, `M^edge ∩ M₃` is the relative frontier, `Z ∪ M^slim ∪ M^edge ∪ M₃ = M`, and
-  the four ambient interiors are pairwise disjoint (the point-set content of
-  `eventually_fdc04_M2_C14Z_EFC`, for the pair `K₃, D₃` of the other rows, from `hcpt` alone);
-* `edge_pieces_FD4`: the edge base `C₂ = f₂(M^edge)` is the disjoint union of the finitely many
-  compact components of E2 (`edge_components_EFE`), and `M^edge` is the disjoint union of the
-  compact pieces over them (properness below `4Δ`, `edgeBundleData_EFE`); the saturation of E1
-  makes each piece a union of whole fibres.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Topology
-open GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -63,27 +44,22 @@ variable {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3} {cadj : ℝ}
   {P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
     T V vs ζ Λz oM}
 
-/-- FDC02's edge piece `M^edge = M₂ ∩ X₂` (the low part, `T ≤ 4Δ`), in the form of
-`edgeRow_EFE`'s compactness hypothesis. -/
 abbrev edgeA_FD4
     (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
     (K₃ : SmoothCompactOneDomain_BCF C.slimBs_ZSP35) (Δ : ℝ) : Set X :=
   C.edgeM2_EFE K₃ ∩ Subtype.val '' {x : C.edgeSource_EFE | C.edgeHeight_EFE x ≤ 4 * Δ}
 
-/-- FDC03's remainder `M₃ = M₂ ∖ int_{M₂} M^edge`. -/
 abbrev edgeM3_FD4
     (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
     (K₃ : SmoothCompactOneDomain_BCF C.slimBs_ZSP35) (Δ : ℝ) : Set X :=
   C.edgeM2_EFE K₃ \ Subtype.val '' interior
     (Subtype.val ⁻¹' C.edgeA_FD4 K₃ Δ : Set (C.edgeM2_EFE K₃))
 
-/-- The piece of the edge bundle over a set `B` of base points: the whole low fibres over `B`. -/
 abbrev edgePieceOver_FD4
     (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
     (Δ : ℝ) (B : Set C.edgeBaseOpens_EFE) : Set X :=
   Subtype.val '' {x : C.edgeSource_EFE | C.edgeProj_EFE x ∈ B ∧ C.edgeHeight_EFE x ≤ 4 * Δ}
 
-/-- Pieces over disjoint sets of base points are disjoint. -/
 theorem edgePieceOver_disjoint_FD4
     (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
     {B B' : Set C.edgeBaseOpens_EFE} (h : Disjoint B B') :
@@ -95,7 +71,6 @@ theorem edgePieceOver_disjoint_FD4
   subst this
   exact Set.disjoint_left.mp h hxB hxB'
 
-/-- **FDC04's four-piece cover for the pair `K₃, D₃`** (see the module docstring). -/
 theorem fdc04_cover_FD4
     (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
     (hεr : εr < 1 / 2) (K₃ D₃ : SmoothCompactOneDomain_BCF C.slimBs_ZSP35)
@@ -176,8 +151,6 @@ private theorem image_family_cover_FD4
     · obtain ⟨j, x, ⟨hxB, hxq⟩, rfl⟩ := mem_iUnion.mp hy
       exact ⟨x, ⟨hB.symm ▸ Or.inr (mem_iUnion.mpr ⟨j, hxB⟩), hxq⟩, rfl⟩
 
-/-- **The edge pieces** (see the module docstring): the finitely many compact components of
-`C₂ = f₂(M^edge)` and the compact pieces of `M^edge` over them. -/
 theorem edge_pieces_FD4
     (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
     (A : SmoothStageBasesOn74 C.toChain)

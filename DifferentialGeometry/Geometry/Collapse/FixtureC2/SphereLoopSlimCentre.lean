@@ -3,28 +3,13 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimChartValueToleranc
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamily
 import DifferentialGeometry.Geometry.Collapse.InducedVolumeComparison
 
-/-!
-# The LC87 slim centre at a centre of the sphere loop (S-FIXTURE-C2b, F2, G3 file 2)
-
-At the constant scale `ρ ≡ R` the normalized metric `R⁻² g` of the sphere loop has uniform
-constants: the volume of the unit ball is `≥ v = w / R³` (`exists_loopMetric3_volume_FXC2`), the
-curvature derivatives of order `≤ K` are `≤ R^(K+2) A`, and `sec ≥ 0`. Hence the threshold form
-`exists_slimCentre_with_formula_threshold_vs` applies at EVERY centre
-`j = loopDiffeo (π_a (z₀, 0))` with the single threshold `slimBeta0_FXC2` (depending on
-`Δ, σs, vs, K, R, z₀` only):
-
-* `exists_slimCentre_loop_FXC2`: for `β 1 < slimBeta0_FXC2 …` there is an LC87 `SlimCentre` at `j`
-  whose packet cutoff is the formula cutoff and whose coordinate is within `vs` of the first
-  component of the actual splitting on `B(j, 10⁶ Δ R)`.
--/
-
 set_option autoImplicit false
 noncomputable section
 open Bundle Manifold Set Metric MeasureTheory
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 open scoped Manifold ContDiff ENNReal
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
@@ -44,22 +29,18 @@ section Data
 
 variable {R : ℝ} (hR : 0 < R) (z₀ : S2)
 
-/-- The volume constant of the normalized unit ball. -/
 def slimVol_FXC2 : ℝ := Classical.choose (exists_loopMetric3_volume_FXC2 hR z₀) / R ^ 3
 
 theorem slimVol_pos_FXC2 : 0 < slimVol_FXC2 hR z₀ :=
   div_pos (Classical.choose_spec (exists_loopMetric3_volume_FXC2 hR z₀)).1 (by positivity)
 
-/-- The curvature-derivative constant (nonnegative). -/
 def slimCurvA_FXC2 (K : ℕ) : ℝ :=
   max 0 (Classical.choose (exists_loopMetric3_curvature_bounds_FXC2 K))
 
-/-- The function `𝒜` of the threshold: `R^(K+2) A`. -/
 def slimA_FXC2 (K : ℕ) (R : ℝ) : ℝ → ℝ := fun _ => R ^ (K + 2) * slimCurvA_FXC2 K
 
 variable {Δ σs vs : ℝ} {K : ℕ}
 
-/-- **The threshold `β₀` of the slim centres of the sphere loop at scale `R`.** -/
 def slimBeta0_FXC2 (hΔ : 1 ≤ Δ) (hσs : 0 < σs) (hσs1 : σs ≤ 1 / 100) (hvs : 0 < vs)
     (hK : 5 ≤ K) : ℝ :=
   Classical.choose (exists_slimCentre_with_formula_threshold_vs hΔ hσs hσs1 hvs K hK
@@ -72,7 +53,6 @@ theorem slimBeta0_pos_FXC2 (hΔ : 1 ≤ Δ) (hσs : 0 < σs) (hσs1 : σs ≤ 1 
 
 end Data
 
-/-- The ball volume of the normalized metric is `R⁻³` times the volume of the radius-`R` ball. -/
 theorem ballVolume_nCM_FXC2 (ℓ : LoopLen_FXC2) {R : ℝ} (hR : 0 < R) (j : LoopC_FXC2 ℓ) :
     ballVolume (normalizedCenterMetric (loopMetric3_FXC2 ℓ) R hR) j 1 =
       ENNReal.ofReal R⁻¹ ^ 3 *
@@ -96,8 +76,6 @@ theorem loopVolume_lt_top_FXC2 (ℓ : LoopLen_FXC2) (S : Set (LoopC_FXC2 ℓ)) :
     (loopMetric3_FXC2 ℓ)
   exact (measure_mono (subset_univ S)).trans_lt isCompact_univ.measure_lt_top
 
-/-- **The LC87 slim centre at a centre of the sphere loop** (threshold form, constants uniform in
-the length and the shift). -/
 theorem exists_slimCentre_loop_FXC2 {Δ σs vs : ℝ} {K : ℕ} (hΔ : 1 ≤ Δ) (hσs : 0 < σs)
     (hσs1 : σs ≤ 1 / 100) (hvs : 0 < vs) (hK : 5 ≤ K) {R : ℝ} (hR : 0 < R) (hR1 : 1 ≤ R)
     (z₀ : S2) (ℓ : LoopLen_FXC2) (hℓ2 : 2 * R ≤ ℓ.1) (j : LoopC_FXC2 ℓ) (a : ℝ)

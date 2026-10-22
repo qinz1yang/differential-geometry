@@ -1,30 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.TracedRegionAncientLimitTimeControl_P6L
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionLocalLimitDepthSchedule
 
-/-!
-# depth-schedule 局部流极限的局部化副本（O-CH11-P6D2 G1，后缀 `_P6L`）
-
-原定理：
-`ObservedHistory.exists_local_pointed_flow_limits_with_time_lipschitz_survivor_maps_of_depth_schedule`
-（`ST/TracedRegionLocalLimitDepthSchedule.lean:271`），L7 任意深度 window anchor（`:555`）的极限底座
-（深度 schedule `τ k`，window `c k = (k+1)/(k+2)·τ k`）。名字缩成
-`exists_local_pointed_flow_limits_of_depth_schedule_P6L`（原名 + `_P6L` 超 100 列）。
-
-**改动的前提（只有两类，与 P6D G1 `TimeControl_P6L` / P6B M8 逐字同形）**：
-* 全局 `hnc`（`∀ v < t₀`, `∀ p`）+ `hsliver`（`R(t − t₀) → 0`）→ 基点种子体积 `hseed` + trace-local
-  `hkappa`（尺度 `≤ ρnc n`）。原证明用 `hnc` 的三处：(1) `hvolX`（private
-  `volume_ball_ge_of_isScaledSurvivorData_at_depth`）→ 树内 `FILL910.hvol_of_traced_seed`（深度 `τ`）；
-  (2) 输出 block 的局部 `hnc` 与 (3) `hncW` → P6B 单步
-  `volume_ball_ge_of_survivor_maps_of_traced_kappa_P6B`（`hkappa` 在 `D = k+3`, `T = τ k`）。
-  `t₀` 消失：block 的 `t n + σ/R n < t₀ n` 子句删去；`hncW` 的半径上界 `ρ √R n` → `ρnc n √R n`
-  （`σ < 0` 前提保留，形状不变）。
-* 全局 `hpinch`（`∀ v ≤ t n`, `∀ x`）→ trace-local `hpinch`：只在 survivor 点 `f j x` 用（`hpinchW`），
-  成员关系 = survivor maps 的 backward trace（`tr0.restrictFirst`，`tr.point = f j x` 是 `rfl`）。
-其余（`hlowW` / jets / `hcompat` / `hlipW` / `hscalW` / 极限抽取）证明体逐字照抄；private
-`exists_curvDerivNorm_bound_of_inner_window` 照抄为 `_P6L`（`:202`）。不加原文件的 borel
-`MeasurableSpace` 本地实例（P6D HANDOVER：会让 `hnc` 子句与 P6B 单步的测度实例不一致）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -34,7 +10,7 @@ open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open private ObservedHistory.isScaledSurvivorData
   ObservedHistory.exists_isScaledSurvivorData_of_isTracedRegion from
@@ -136,8 +112,6 @@ private theorem exists_curvDerivNorm_bound_of_inner_window_P6L {θ c K r₀ : �
   simp only [hab] at key
   exact key
 
-/-- **depth-schedule 局部流极限（局部化）**：traced regions（深度 schedule `τ k`）+ 基点种子体积 +
-trace-local κ / pinching ⇒ 原定理的全部输出（block 的 `hnc` 去掉 `t₀` 子句，半径 `≤ ρnc n √R n`）。 -/
 theorem exists_local_pointed_flow_limits_of_depth_schedule_P6L
     (H : ℕ → ObservedHistory.{u}) (t : ∀ n, Icc (0 : ℝ) (H n).horizon)
     (y : ∀ n, ((H n).stageAt (t n)).Carrier) (R : ℕ → ℝ) (hR : ∀ n, 0 < R n)
@@ -355,7 +329,6 @@ theorem exists_local_pointed_flow_limits_of_depth_schedule_P6L
     apply ObservedHistory.isCompact_riemannianClosedBallOf_restrictOpen
     exact (riemannianClosedBallOf_subset_of_add_radius_le _ hr0 hr₀ le_rfl hx).trans
       (hsubW k n hn hr)
-  -- 局部化：pinching 只在 survivor maps 给出的 backward trace 点上用（照 TimeControl_P6L）
   have hpinchW : ∀ k : ℕ, ∀ᶠ n in atTop, ∀ q ∈ Icc (-τ k) 0,
       ∀ x : W k n, curvatureOperatorLowerBoundAt (h k n q) x
         (metricAlgebraicCurvatureTensorAt (h k n q) x)
@@ -489,7 +462,6 @@ theorem exists_local_pointed_flow_limits_of_depth_schedule_P6L
     exact localPullMetric_restrictOpenOfSubset_eq_of_comp_eq _ _ _ _ _ _ _
       (ObservedHistory.comp_inclusion_eq_of_backward_maps (H n) hat₁ hat₂ f₁ hc₁ hl₁ f₂ hc₂ hl₂ _
         hja₁ hja₂ hjt)
-  -- 局部化：终端体积由基点种子 + traced region 给出（A13b 的 L3，照 TimeControl_P6L）
   have hvolX := FILL910.hvol_of_traced_seed H t y R hR τ K (fun k => hKev k) hr₀ hw hseed
   have hlipW : ∀ k p : ℕ, ∃ L : ℝ, ∀ᶠ n in atTop,
       ∀ σ ∈ Icc (-(((k + 1 : ℕ) : ℝ) / ((k + 2 : ℕ) : ℝ) * τ k)) 0,
@@ -539,7 +511,6 @@ theorem exists_local_pointed_flow_limits_of_depth_schedule_P6L
   have hlimits := exists_pointed_local_flow_limits_of_local_solutions X hcompact hvolX τ
       (fun k => ((k + 1 : ℕ) : ℝ) / ((k + 2 : ℕ) : ℝ) * τ k) hc hcτ W h hball hsolτ hzero hjets
       hcompat
-  -- 局部化：输出 `hnc`（block 与 `hncW`）由 trace-local κ 给出（P6B M8 单步）
   have hncB : ∀ k : ℕ, ∀ᶠ n in atTop,
       ∀ σ ∈ Icc (-(((k + 1 : ℕ) : ℝ) / ((k + 2 : ℕ) : ℝ) * τ k)) 0, ∀ z : W k n, ∀ r : ℝ,
         0 < r → r ≤ ρnc n * Real.sqrt (R n) → Icc (σ - r ^ 2) σ ⊆ Icc (-τ k) 0 →
@@ -581,4 +552,4 @@ theorem exists_local_pointed_flow_limits_of_depth_schedule_P6L
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

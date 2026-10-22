@@ -1,11 +1,10 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CylinderCovariantJets
 import DifferentialGeometry.Geometry.Curvature.Naturality.OpenSubtype
 
-
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Manifold
 open DifferentialGeometry.Geometry.Connection
@@ -16,11 +15,10 @@ open scoped Manifold ContDiff
 
 private abbrev CylinderModel := EuclideanSpace ℝ (Fin 2) × ℝ
 
-
 theorem shrinkingCylinder_open_connectionDifference_eq_zero
     (s t : ℝ) (hs : s < 1) (ht : t < 1)
     (U : TopologicalSpace.Opens SpatialNeckCylinder) :
-    DifferentialGeometry.PDE.DeTurck.connectionDifference
+    DifferentialGeometry.RicciFlow.DeTurck.connectionDifference
       ((scalarOneShrinkingCylinderMetric s hs).restrictOpen U)
       ((scalarOneShrinkingCylinderMetric t ht).restrictOpen U) = 0 := by
   classical
@@ -34,7 +32,7 @@ theorem shrinkingCylinder_open_connectionDifference_eq_zero
     (F := CylinderModel)
     (V := (TangentSpace SpatialNeckCylinderModel : SpatialNeckCylinder → Type _))
     (x : SpatialNeckCylinder) w
-  have hdiff := DifferentialGeometry.PDE.DeTurck.connectionDifference_apply
+  have hdiff := DifferentialGeometry.RicciFlow.DeTurck.connectionDifference_apply
     ((scalarOneShrinkingCylinderMetric s hs).restrictOpen U)
     ((scalarOneShrinkingCylinderMetric t ht).restrictOpen U)
     (mdiffAt_restrictOpen_section U sigma x) v
@@ -49,7 +47,6 @@ theorem shrinkingCylinder_open_connectionDifference_eq_zero
   have hzero := hdiff.trans (sub_eq_zero.mpr heq)
   simpa only [restrictOpenTangentField_apply, hsigma, Pi.zero_apply, zero_apply] using hzero
 
-
 theorem shrinkingCylinder_open_leviCivita_apply_eq
     (s t : ℝ) (hs : s < 1) (ht : t < 1)
     (U : TopologicalSpace.Opens SpatialNeckCylinder) (x : U)
@@ -63,11 +60,10 @@ theorem shrinkingCylinder_open_leviCivita_apply_eq
   have hz := congrArg (fun D => D x (sigma x) v)
     (shrinkingCylinder_open_connectionDifference_eq_zero s t hs ht U)
   simp only [Pi.zero_apply, zero_apply] at hz
-  have hdiff := DifferentialGeometry.PDE.DeTurck.connectionDifference_apply
+  have hdiff := DifferentialGeometry.RicciFlow.DeTurck.connectionDifference_apply
     ((scalarOneShrinkingCylinderMetric s hs).restrictOpen U)
     ((scalarOneShrinkingCylinderMetric t ht).restrictOpen U) hsigma v
   exact sub_eq_zero.mp (hdiff.symm.trans hz)
-
 
 theorem shrinkingCylinder_open_connectionEndomorphism_eq
     (s t : ℝ) (hs : s < 1) (ht : t < 1)
@@ -101,7 +97,6 @@ theorem shrinkingCylinder_open_connectionEndomorphism_eq
   · rw [DifferentialGeometry.TensorLieDeriv.connectionEndomorphismInChartL_apply_of_notMem Cs p hy,
       DifferentialGeometry.TensorLieDeriv.connectionEndomorphismInChartL_apply_of_notMem Ct p hy]
 
-
 theorem shrinkingCylinder_open_metricCovDerivStep_eq
     (s t : ℝ) (hs : s < 1) (ht : t < 1)
     (U : TopologicalSpace.Opens SpatialNeckCylinder) (a : ℕ)
@@ -113,7 +108,6 @@ theorem shrinkingCylinder_open_metricCovDerivStep_eq
   rw [metricCovDerivStep_apply, metricCovDerivStep_apply]
   unfold totalNabla0SFun
   rw [shrinkingCylinder_open_connectionEndomorphism_eq s t hs ht U]
-
 
 theorem shrinkingCylinder_open_tensor02CovDeriv_eq
     (s t : ℝ) (hs : s < 1) (ht : t < 1)
@@ -133,7 +127,6 @@ theorem shrinkingCylinder_open_tensor02CovDeriv_eq
   unfold tensor02CovDeriv
   rw [hstep]
 
-
 theorem shrinkingCylinder_open_tensor02CovDerivNormWith_eq
     (s t : ℝ) (hs : s < 1) (ht : t < 1)
     (U : TopologicalSpace.Opens SpatialNeckCylinder)
@@ -144,4 +137,4 @@ theorem shrinkingCylinder_open_tensor02CovDerivNormWith_eq
   rw [tensor02CovDerivNormWith, tensor02CovDerivNormWith,
     shrinkingCylinder_open_tensor02CovDeriv_eq s t hs ht U]
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

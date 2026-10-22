@@ -1,28 +1,16 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeRimSmoothGenJN74
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainRimBaseJN74
 
-/-!
-# Draft 74, the rim base is smooth at `D_R` (field `rimBase_smooth` of `JunctionRimFacts74`)
-
-Lane S-JUNCTIONS (by S-JUNCTIONS3), G15 (suffix `_JN74`). On the produced stage geometry
-`P = S.closedStagesAt_OCL B hT hεr A zero`: **every** map `rimBase` of the rows' edge base into the
-rows' circle base with `rim c = fibre (rimBase c)` on `cbase` is smooth on `cbase`
-(`rimBase_contMDiffOn_at_JN74`: `rimBase_contMDiffOn_gen_JN74` for `Y = ↥edgeBaseOpen`,
-`j` its inclusion into `B₂`, `rb = opensTop ∘ rimBase`; the rim point over `c ∈ C₂` is in `X₁` by
-`rim_whole_fibre_at_JN74`'s construction); with `exists_rimBase_at_JN74` this gives
-`exists_rimBase_smooth_at_JN74`: a `rimBase` with `rim_fibre` AND `rimBase_smooth`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry GC.Endpoint GC.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Analysis
 open DifferentialGeometry.Topology.Manifold
-open GC.GraphManifold GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -41,8 +29,6 @@ variable (S : ClosedChainEZRowsSource_RGC K R M δ εr Λz) (B : ClosedBases74 S
   (hT : ClosedStrategyBelowV4 T (closedStrategyCompleteV4C (earlyDataSharedV4 K)))
   (hεr : εr < 1 / 2)
 
-/-- **A rim point in `X₁` over every point of `C₂(D_R)`** (the first half of
-`rim_whole_fibre_at_JN74`). -/
 theorem exists_rimPoint_at_JN74 (A : SmoothStageBases74 S) (hNb : T.Nb = maxNb_V4C)
     (hcw : T.cw = maxCw_V4C) {w : S.blockSpace_R74} (hw : w ∈ (S.goodCut_OCL B hT hεr).C₂) :
     ∃ xs : S.chain.toGaf02ChainE.edgeSource_EFE,
@@ -79,8 +65,6 @@ theorem exists_rimPoint_at_JN74 (A : SmoothStageBases74 S) (hNb : T.Nb = maxNb_V
       (S.goodCut_D₃_reg_OCL B hT hεr) (S.goodCut_D₃_bdry_OCL B hT hεr) hxE hxT
   exact ⟨xs, hq1.trans hx'w, hxT, S.chain.mem_circleDomain_of_EFE (hfacts hx3).1 (hfacts hx3).2⟩
 
-/-- **Points below the level over the edge base of `D_R` lie in the edge parent** (the
-identification input `hparE` of `exists_rimBase_JN74`). -/
 theorem edge_parent_of_below_JN74 (A : SmoothStageBases74 S) (zero : ZSP02SmoothExit74 S) :
     ∀ y, S.chain.toGaf02ChainE.cutQ_R74 1 y ∈
         (S.closedStagesAt_OCL B hT hεr A zero).ιedge ''
@@ -97,7 +81,6 @@ theorem edge_parent_of_below_JN74 (A : SmoothStageBases74 S) (zero : ZSP02Smooth
   rw [(S.closedStagesAt_OCL B hT hεr A zero).edge_ident.parent_eq]
   exact ⟨y, hU, rfl⟩
 
-/-- **Any `rimBase` with `rim = fibre ∘ rimBase` on `cbase` is smooth on `cbase`.** -/
 theorem rimBase_contMDiffOn_at_JN74 (A : SmoothStageBases74 S) (zero : ZSP02SmoothExit74 S)
     (hNb : T.Nb = maxNb_V4C) (hcw : T.cw = maxCw_V4C)
     (F : EdgeCutFacts74 (S.closedStagesAt_OCL B hT hεr A zero).A
@@ -195,9 +178,6 @@ theorem rimBase_contMDiffOn_at_JN74 (A : SmoothStageBases74 S) (zero : ZSP02Smoo
     τ.symm.contMDiff.comp_contMDiffOn hsm
   exact h2.congr fun c _ => (τ.symm_apply_apply (rimBase c)).symm
 
-/-- **The rim base with `rim_fibre` AND smoothness** (fields `rimBase`, `rimBase_smooth`,
-`rim_fibre` of `JunctionRimFacts74`): `exists_rimBase_at_JN74` with
-`rimBase_contMDiffOn_at_JN74`. -/
 theorem exists_rimBase_smooth_at_JN74 (A : SmoothStageBases74 S) (zero : ZSP02SmoothExit74 S)
     (hNb : T.Nb = maxNb_V4C) (hcw : T.cw = maxCw_V4C)
     (F : EdgeCutFacts74 (S.closedStagesAt_OCL B hT hεr A zero).A

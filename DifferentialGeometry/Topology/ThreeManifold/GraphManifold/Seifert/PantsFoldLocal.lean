@@ -3,26 +3,13 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsFo
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsCornerInf
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsCornerZero
 
-/-!
-# Local form, smoothness and Jacobian of the K16f fold outside the core disc
-
-Packet K16f, tier 2. Near every point `z` of the upper half-plane outside the closed disc
-`(x - 1/4)² + (y - 37/100)² ≤ (12/125)²` the fold `foldMap` coincides with one of the explicit
-maps `cornerZero`, `cornerHalf`, `bridgeTwo`, `cornerInf` (`foldMap_local`): on the horocycle
-`heightOne = 3/5` all branches agree by `horocycle_zero_cases` (either all equal `bridgeZero`,
-or all equal `bridgeTwo`), the boundary of the lens meets the region only inside the core disc
-or inside a horoball (`lens_arc_inside`, `lens_boundary_heightHalf`), and the cusp `1/2` follows
-by the mirror symmetry `foldMap_foldMirror`. Hence `foldMap` is smooth there with nonzero
-Jacobian determinant (`contDiffAt_foldMap`, `det_fderiv_foldMap_ne_zero`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open scoped ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 theorem normSq_sub_half_lt_iff {w : ℂ} (hw : 0 < w.im) :
     Complex.normSq (w - 1 / 2) < 1 / 4 ↔ holeX w.re w.im < -(1 / 4) := by
@@ -283,4 +270,4 @@ theorem det_fderiv_foldMap_ne_zero {z : ℂ} (hz : 0 < z.im)
   · rw [h.fderiv_eq]; exact det_fderiv_bridgeTwo_ne_zero hz
   · rw [h.fderiv_eq]; exact det_fderiv_cornerInf_ne_zero hz
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

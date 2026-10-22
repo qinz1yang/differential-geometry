@@ -7,11 +7,11 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Set Manifold
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff
 
 universe u
@@ -57,4 +57,4 @@ theorem pointedLimit_not_antipodalProduct_diffeomorph
   exact (SphereAntipodalQuotient.productProjection_eq_iff p (-p.1, p.2)).mpr
     (Or.inr rfl) |>.symm
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

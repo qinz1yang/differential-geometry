@@ -2,15 +2,15 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Comparison
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Descendants
 
 attribute [local instance]
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.SmoothCutCapTransition.coreCharts
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.SmoothCutCapTransition.coreSmooth
+  DifferentialGeometry.RicciFlow.Surgery.Topology.SmoothCutCapTransition.coreCharts
+  DifferentialGeometry.RicciFlow.Surgery.Topology.SmoothCutCapTransition.coreSmooth
 
 noncomputable section
 
 open Set Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -160,4 +160,4 @@ theorem exists_rfs_whole_parent_map_singleton_fiber :
 
 end ComparisonSupport
 end GeometricCutoffRecord
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

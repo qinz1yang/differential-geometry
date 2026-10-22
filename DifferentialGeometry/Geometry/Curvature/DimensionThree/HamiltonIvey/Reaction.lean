@@ -9,7 +9,6 @@ import Mathlib.Analysis.SpecialFunctions.Exp
 import Mathlib.Analysis.Complex.ExponentialBounds
 import Mathlib.Analysis.Calculus.LocalExtr.Basic
 
-
 set_option autoImplicit false
 
 noncomputable section
@@ -312,7 +311,6 @@ private lemma concave {K tau t : Real} (hK : 0 < K) (htau : 0 <= tau) (ht : 0 <=
   rw [hconv1, hconv2]
   linarith [hmain]
 
-
 private lemma scalarBarrier_ineq_small
     {K tau : Real} (hK : 0 < K) (htau : 0 <= tau)
     (S S' : Real) (hSb : scalarSectionalLowerBarrier3 K tau <= S) (hS' : 0 <= S') (hS'ge : 4 * S ^ 2 / 3 <= S') :
@@ -517,7 +515,6 @@ private lemma barrier_ineq_small
       dsimp [X, X', S, S'] at hB' ⊢
       ring_nf at hB' ⊢
       exact hB'
-
 
 private lemma reactionDiagonal_trace (l1 l2 l3 : ℝ) :
     (hamiltonIveyMatrixReaction (Matrix.diagonal ![l1, l2, l3])).trace =
@@ -1442,7 +1439,6 @@ private lemma inner_le_support_formula_of_mem_region
     nlinarith [hmul]
   exact le_trans hle' hmain
 
-
 private lemma support_formula_tail_nonpos
     {K τ : ℝ} (hK : 0 < K) (hτ : 0 ≤ τ)
     {ν : Fin 3 → ℝ} (hν0 : ν 0 < 0)
@@ -1548,7 +1544,6 @@ private lemma support_formula_bddAbove
     exact le_trans hle (le_max_left _ _)
   · have hX₁le' : X₁ ≤ X := le_of_lt (lt_of_not_ge hX₁le)
     exact le_trans (htail X hX₁le') (le_max_right _ _)
-
 
 private lemma support_formula_feasible_le_supportFunction
     {K τ : ℝ} (hK : 0 < K) (hτ : 0 ≤ τ)
@@ -2238,7 +2233,6 @@ private lemma continuousOn_sSup_image_Icc
   rw [abs_sub_lt_iff]
   constructor <;> linarith
 
-
 private lemma support_formula_continuousOn
     {K T : ℝ} (hK : 0 < K)
     {ν : Fin 3 → ℝ} (hν0 : ν 0 < 0) :
@@ -2427,7 +2421,6 @@ private lemma support_formula_min_branch
         rw [min_eq_right h', min_eq_right (add_le_add_left h' c)]
   exact hdist
 
-
 private lemma hamiltonIveyBarrier_at_star_point
     {K τ : ℝ} (hK : 0 < K) (hτ : 0 ≤ τ)
     {ν : Fin 3 → ℝ} :
@@ -2598,7 +2591,6 @@ private lemma deriv_hamiltonIveyBarrier_x
     deriv (fun Y : ℝ => hamiltonIveyBarrier K τ Y) X =
       Real.log (X / K) + Real.log (1 + 2 * K * τ) - 2 :=
   (hasDerivAt_hamiltonIveyBarrier_x hK hX).deriv
-
 
 private lemma monotoneOn_Fh_left
     {K τ : ℝ} (hK : 0 < K) (hτ : 0 ≤ τ)

@@ -2,32 +2,17 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SurvivorFlowId
 
 set_option autoImplicit false
 
-/-!
-# CH12-S107 / G1b: the Grönwall chain `g_t / t` vs `g_s / s` along the tracked survivor, across events
-
-`metric_chain_S107` : with the dyadic-defect hypothesis `DefectAllAt_S85 … η r` on `[t, s]`, at every point
-`y` of the survivor domain `D = backwardSurvivorDomain j0 last` (`last = actS s`, `ψ_{j0} y = J p`, `p ∈ B`)
-and every vector `V`,
-`g^{j0}_t(ψ_{j0} y)(dψ V, dψ V) / t ≤ (s/t)^η · (g^{last}_s(y)(V,V) / s)` and the reverse.
-Proof: on `[t, time last]` the glued smooth flow `G` of `exists_backwardSurvivor_isSolutionOn`
-(`survivorFlow_inner_S107` = `G ρ = ψ_j^* stageMetric j ρ`) + `gronwall_variation_open_S104`; on
-`[time last, s]` the stage flow of `last` itself (`stage_inner_hasDerivAt_S104`); glued by
-`(b/t)^η (s/b)^η = (s/t)^η`.
--/
-
 noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
-  DifferentialGeometry.Geometry.Riemannian GC.LongTime
+  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
+  DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff Topology
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u v
 
-/-- `g^j_r (ψ_j y) (dψ_j V, dψ_j V)` : the stage-`j` metric at time `r`, evaluated on the push-forward of
-`V ∈ T_y D` through the survivor map `ψ_j`. -/
 def pushInner_S107 (K : ObservedHistory.{u}) (first last : Fin (K.eventCount + 1))
     (hle : first ≤ last) (j : Fin (K.eventCount + 1)) (hj : first ≤ j) (hl : j ≤ last) (r : ℝ)
     (y : K.backwardSurvivorDomain first last hle) (V : TangentSpace ThreeModel y) : ℝ :=
@@ -93,7 +78,6 @@ theorem metric_chain_S107 (K : ObservedHistory.{u}) (j0 : Fin (K.eventCount + 1)
   have hTs : K.time last ≤ s := hlast ▸ actS_time_le_S70 K hs'
   have hj0t : K.time j0 ≤ t := hj0 ▸ actS_time_le_S70 K ht'
   have hsdom : s ∈ K.stageDomain last := hlast ▸ actS_mem_stageDomain_S85 K hs'
-  -- the last-stage piece on `[a, s]`
   have piece2 : ∀ a : ℝ, 0 < a → K.time last ≤ a → a ≤ s → t ≤ a →
       (K.stageMetric last a).inner y.val V V / a ≤
           (s / a) ^ η * ((K.stageMetric last s).inner y.val V V / s) ∧
@@ -140,7 +124,7 @@ theorem metric_chain_S107 (K : ObservedHistory.{u}) (j0 : Fin (K.eventCount + 1)
         ((hsol.smoothMetric.coeff_cont y V V).mono (fun ρ hρ => ⟨hj0t.trans hρ.1, hρ.2⟩))
         (fun ρ hρ => ?_) (fun ρ hρ => ?_)
       · have hreg : ρ ∈ Ioo (K.time j0) (K.time last) := ⟨hj0t.trans_lt hρ.1, hρ.2⟩
-        refine (DifferentialGeometry.PDE.RicciFlow.metricDerivAt _ hsol ⟨ρ, hreg⟩ y V V).congr_deriv ?_
+        refine (DifferentialGeometry.RicciFlow.metricDerivAt _ hsol ⟨ρ, hreg⟩ y V V).congr_deriv ?_
         congr 1
         exact metricRicciAt_apply_eq_ricciTensor (G ρ) y V V
       · have hr : ρ ∈ Icc t s := ⟨hρ.1.le, hρ.2.le.trans hTs⟩
@@ -158,4 +142,4 @@ theorem metric_chain_S107 (K : ObservedHistory.{u}) (j0 : Fin (K.eventCount + 1)
     have hTpos : 0 < K.time last := ht0.trans_le hTt
     exact chain_combine_S107 ht0 hTt hTs p1 (piece2 (K.time last) hTpos le_rfl hTs hTt)
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

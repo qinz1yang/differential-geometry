@@ -4,26 +4,22 @@ import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Subsequen
 
 set_option autoImplicit false
 
-/-! # CH12-CX6: actual thick limits are sequentially compact -/
-
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Curvature
-open GC.LongTime Set Filter
+open DifferentialGeometry.RicciFlow.LongTime Set Filter
 open scoped Manifold ContDiff ENNReal Topology
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
 
 attribute [local instance] PointedRiemannianManifold.topology
   PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
   PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
   PointedRiemannianManifold.t2TangentBundle
 
-/-- Closedness is proved by the two diagonals, using only S13 extraction.
-No model-family convergence or closedness premise is supplied. -/
 theorem actualThickLimitsSequentiallyCompact_of_extraction_CX6
     {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
@@ -51,7 +47,6 @@ theorem actualThickLimitsSequentiallyCompact_of_extraction_CX6
   obtain ⟨D', hD'⟩ := exists_canonical_subseq_convergence_CX6 Ψ D hD
   exact ⟨σ ∘ k, hσ.comp hk, M, hactual, sequence_subseq_maps_CX6 Ψ, D', hD'⟩
 
-/-- LTF03 and explicit fixed-ball CG bounds prove the frozen S13 closedness statement. -/
 theorem actualThickLimitsSequentiallyCompact_CX6 {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
     (hneg : EventuallyNegativeScalar_S13 F)
@@ -72,4 +67,4 @@ theorem actualThickLimitsSequentiallyCompact_CX6 {δ : ℝ → ℝ} (Hp : Analyt
   actualThickLimitsSequentiallyCompact_of_extraction_CX6 Hp hdec hneg w
     (thickSequenceHasHyperbolicSubsequence_CX6 Hp hdec hneg hLTF03 w hjets hinj)
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

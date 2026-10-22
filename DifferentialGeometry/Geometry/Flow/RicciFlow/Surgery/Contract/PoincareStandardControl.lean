@@ -11,7 +11,7 @@ open DifferentialGeometry.Topology (ClosedOrientedManifold ConnectedClosedOrient
   finiteConnectedSum isSphereTwoTimesCircleFactor isStandardFactor
   isStandardFactor_of_isSphereTwoTimesCircleFactor)
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -75,13 +75,13 @@ theorem
   · intro n j
     exact Fin.elim0 (Fin.cast (RetainedCoreObservationTower.empty_eventCount P g n) j)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery
+namespace DifferentialGeometry.RicciFlow.Surgery
 
 universe u
 
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem hasCoreCompatibleObservationTower_of_retainedCoreTower_positiveCurvature
     (M : DifferentialGeometry.Topology.ConnectedClosedOrientedManifold.{u} 3)
@@ -111,4 +111,4 @@ theorem exists_poincare_controlled_extinction_of_retainedCoreTower_positiveCurva
   exists_poincare_controlled_extinction_of_retainedCoreTower_cutCap M g T hbfr
     (T.hasPoincareStandardDiscarded_of_componentwisePositiveCurvatureOrSphereProduct h) hextinct
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery
+end DifferentialGeometry.RicciFlow.Surgery

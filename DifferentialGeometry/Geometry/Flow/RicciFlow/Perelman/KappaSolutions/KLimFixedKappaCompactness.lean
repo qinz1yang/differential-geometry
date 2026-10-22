@@ -2,17 +2,16 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.KLim
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PreliminaryCompactness
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.NoncompactPointedLimit
 
-
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Filter Set DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Curvature
 open CanonicalNeighborhood CanonicalNeighborhood.FiniteHorn
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 universe u
@@ -31,7 +30,6 @@ attribute [local instance] terminalTrichotomyInhabited
 private local instance fixedKappaCompactnessC1 {D : RealTimeInterval}
     (F : PointedFlowData.{u, 0, 0} (I := I3) D) : IsManifold I3 1 F.M :=
   IsManifold.of_le (I := I3) (M := F.M) (n := ∞) (by decide)
-
 
 theorem exists_fixed_kappa_compactness_of_rankOne
     (X : PointedFlowSeq.{u, 0, 0} (I := I3))
@@ -60,7 +58,6 @@ theorem exists_fixed_kappa_compactness_of_rankOne
   have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
   exact hL.isAncientKappaSolution_of_rankOne L hdim hrankOne
 
-
 theorem klim_pointedLimit_noncompact {X : PointedFlowSeq.{u, 0, 0} (I := I3)}
     {L : PointedFlowData.{u, 0, 0} (I := I3) X.D} {phi : ℕ → ℕ}
     (Phi : PointedCGHMaps (I := I3) X (L.atTime (I := I3) 0) phi)
@@ -70,6 +67,6 @@ theorem klim_pointedLimit_noncompact {X : PointedFlowSeq.{u, 0, 0} (I := I3)}
   pointedLimit_noncompact_of_connected_noncompact_sources
     (Phi.atTime (L := L) 0) (fun k => hconnected (phi k)) (fun k => hnoncompact (phi k))
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

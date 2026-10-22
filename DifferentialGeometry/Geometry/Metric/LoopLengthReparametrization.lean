@@ -2,8 +2,6 @@ import DifferentialGeometry.Geometry.Metric.CurveLengthReparametrization
 import DifferentialGeometry.Geometry.Metric.LoopDistance
 import DifferentialGeometry.Topology.LoopSpace.AffineLift
 
-
-
 noncomputable section
 
 open Bundle Manifold Set DifferentialGeometry Function

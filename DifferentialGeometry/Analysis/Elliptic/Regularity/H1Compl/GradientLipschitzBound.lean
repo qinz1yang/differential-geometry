@@ -5,7 +5,6 @@ import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import Mathlib.MeasureTheory.Function.LpSpace.Basic
 import Mathlib.Analysis.Calculus.ContDiff.Basic
 
-
 noncomputable section
 
 open Bundle Manifold Set MeasureTheory Filter Topology Function

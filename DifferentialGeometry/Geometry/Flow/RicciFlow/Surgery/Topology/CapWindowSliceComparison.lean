@@ -8,7 +8,7 @@ noncomputable section
 open Set Function
 open scoped Manifold ContDiff NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.RetainedCoreHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory
 
 universe u
 
@@ -86,4 +86,4 @@ theorem exists_capWindow_embedding_standard_close (C : ℝ≥0) :
   have h := (hclose T hTmem).2 m hm u
   exact hST ▸ h
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.RetainedCoreHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory

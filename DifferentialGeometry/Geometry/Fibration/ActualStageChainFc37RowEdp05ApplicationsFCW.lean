@@ -1,28 +1,15 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeCompactDomainApplicationsEFE
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainFc37RowEdp05FCW
 
-/-!
-# Consumer of the FC37 row candidate (G7): the final closed family, eventual form
-
-Lane S-FC-WRAP2, group G7. `eventually_fc37_row_C14Z_FCW`: on the final closed family
-`LocalChartPacketsC14Z`, with the tail of `eventually_fdc02_M1_C14Z_EFC` (LC20, FDC02's limit
-argument), for EVERY chain with (JA), stage bases `A` and ZSP04's `K₃, D₃` the conjunction of the
-chain-level EDP02 / EDP04 row (`fc37_row_edp02_FCW`), E1 (compact edge base `C₂`, saturation of
-`M₂ ∩ X₂`, smooth defining functions at every frontier point: `eventually_fdc02_edgeCompactDomain_
-C14Z_EFE`, FDC02's compactness discharged by the tail) and FDC02's finite arc / circle components
-of `C₂` (`edgeBase_components_FCW`). The numerics are the register's.
--/
-
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
-open GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -40,8 +27,6 @@ attribute [local instance] LocalChartPackets.instMetricN LocalChartPackets.instC
 open DifferentialGeometry.Topology.Handle in
 attribute [local instance] closedCellChartedSpaceSucc closedCellIsManifold
 
-/-- **FC37, the row candidate on the final closed family, eventual form** (see the module
-docstring). -/
 theorem eventually_fc37_row_C14Z_FCW {Δ β₂ Λ₀ : ℝ} (hΔ : 100 ≤ Δ)
     (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1 / 1000000) (hΛ₀ : 0 < Λ₀) :
     ∃ Lc η₀ : ℝ, 0 < Lc ∧ 0 < η₀ ∧ ∃ w₀ : ℝ, 0 < w₀ ∧
@@ -122,7 +107,7 @@ theorem eventually_fc37_row_C14Z_FCW {Δ β₂ Λ₀ : ℝ} (hΔ : 100 ≤ Δ)
             (∀ i, range (a i) = (e (Sum.inl i)).1) ∧
             (∀ j, Manifold.IsSmoothEmbedding (𝓡 1) (𝓡 1) ∞ (c j)) ∧
             (∀ j, range (c j) = (e (Sum.inr j)).1) ∧
-            ∀ i b, (ε (i, b)).1 = a i (GC.GraphManifold.Assembly.iccEnd b))
+            ∀ i b, (ε (i, b)).1 = a i (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.iccEnd b))
   := by
   obtain ⟨Lc, η₀, hLc, hη₀, w₀, hw₀, htail⟩ :=
     eventually_fdc02_edgeCompactDomain_C14Z_EFE hΔ hβ₂ hβ₂1 hΛ₀

@@ -1,19 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.SliceDichotomyNear_P6L3
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.CapWindowStdCompLate_P6LL
 
-/-!
-# 窗口切片二分（单切片）的 late-records 形：CWP 分支换 P6LATE（O-CH11-P6ANCH3 G3，后缀 `_P6L3`）
-
-`slice_dichotomy_near_P6L3`（near-trace 形）的 late 版：
-* CWP 分支 = P6LATE `exists_capWindow_embedding_standard_close_late_P6LL`（冻结；late records `T₀`、hybrid
-  full family `pF recordsF` + late delta 界 `δbound`、birth 只对 late event）的切片度量改写版
-  `capWindow_branch_late_P6L3`（G2p `capWindow_branch_of_records_P6M` 的 late 对应）；
-* `CWP` 谓词 = late 展开形 `∃ i (hT : T₀ ≤ time i.succ) hl B b x, B.point = window x ∧ ‖x‖ < Dcap + 1 ∧
-  v − time i.succ ≤ ½·scale⁻¹`（与 SLT 窗口版 `hnot` 逐字同形 ⇒ 非 CWP 分支直接透传 `¬ CWP`）；
-* 非 CWP 分支：SLT 窗口版收同一 late `records`（不再 `fun i _ => records i`），`T₀ ≤ v − Bw/R(w)` ⇐
-  新前提 `T₀ ≤ v − Bw/Rn`（`Rn ≤ R(w)`）；`IsCanonicalCutoffRecordFamily` 换成 `hcan` + 直接参数界。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -21,18 +8,15 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
-/-- **CWP 分支（late，切片形，`_P6L3`）**：P6LATE `exists_capWindow_embedding_standard_close_late_P6LL`
-在 incoming slab `(event e).incoming`、切片 `v` 上；结论的度量改写成 `stageMetric e.castSucc v`、
-`lam := scale`。 -/
 theorem RetainedCoreHistory.capWindow_branch_late_P6L3 (C : ℝ≥0) :
     ∃ Cbirth : ℝ, 0 < Cbirth ∧
     ∀ (Dw D₂ η : ℝ), 0 < Dw → Dw < D₂ → 0 < η →
@@ -83,12 +67,6 @@ theorem RetainedCoreHistory.capWindow_branch_late_P6L3 (C : ℝ≥0) :
   rw [ObservedHistory.stageMetric_castSucc_apply]
   exact ⟨Ξ, hΞ, z₀, hinj, hz₀, hn, _, _, Q, τw, hτw, hcl⟩
 
-/-- **切片二分（单切片，near-trace + late records，`_P6L3`）**：`slice_dichotomy_near_P6L3` 的 late 版
-（CWP 分支 = `capWindow_branch_late_P6L3`）。event slab `j` 内部切片 `v`、stage 变量 `k = j.castSucc`（`subst`；
-供序列层取 `k := activeStage v`）、基点 `z`（trace 点）与 seed 点 `sk`（`HEq sk sj`）、`d(sk, z) ≤ d1`；
-U 侧前提（Good 区 `d(sj, w) ≤ d1 + Dd/√Rn`、`Rn ≤ R(w)` 的每个 `w` 上：witness / 梯度 / 区域 κ，阈值 `4Rn`）
-+ slab 导数数据（同时喂 SLT 的 `hslabs`/`hder` 与 G2p）+ CWP 分支数据 ⇒ Kdata `hslice` 的二分体
-（`CWP := K.CapWindowPoint records j.castSucc · v Dcap (1/2)`）。 -/
 theorem RetainedCoreHistory.slice_dichotomy_late_P6L3
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) (κ C1 C2 : ℝ) (hκ : 0 < κ) (Ctime Cgrad : ℝ≥0)
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {η₃ Lc : ℝ}
@@ -225,4 +203,4 @@ theorem RetainedCoreHistory.slice_dichotomy_late_P6L3
       (hacc.trans (min_le_right _ _)) recordsF δb hdelta hδ qcan a₀ hq0 hHI hlow hbirth
       j hslab v hv1 hv2 hder w hcw
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

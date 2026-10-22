@@ -9,7 +9,6 @@ import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Smoothness
 import DifferentialGeometry.Bundle.SmoothSubbundle.Kernel
 import DifferentialGeometry.Geometry.Metric.BundlePullbackSmooth
 import DifferentialGeometry.Geometry.Connection.ModelNorm
-
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.CurvatureOperatorParallel
 
 noncomputable section
@@ -20,7 +19,7 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor0SBundle (MetricFiberData)
 open scoped Manifold ContDiff RealInnerProductSpace
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -417,4 +416,4 @@ theorem curvatureOperatorKernelAt_parallel_of_constant_rank
   rw [heq] at h
   exact h
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

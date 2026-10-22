@@ -1,13 +1,5 @@
 import DifferentialGeometry.Geometry.Fibration.ActualSupportRows
 
-/-!
-# Consumers of the FC14 / FC17 / FC18 (slim) bindings
-
-* `fc18_slim_cutoff_eq_zero_of_far`: an actual slim cutoff vanishes outside `B(j, 950000Δρ(j))`.
-* `fc17_weak_edge_point_low`: every weak edge point (own scale) near an actual strong-edge centre
-  sits below height `Δ/10` in the centre's original composite chart.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -32,7 +24,6 @@ variable {X : Type u} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p}
   {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ} {σc μ b s b' s' ε γc βc : ℝ}
 
-/-- An actual slim cutoff vanishes outside `B(j, 950000Δρ(j))`. -/
 theorem fc18_slim_cutoff_eq_zero_of_far
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc) (hΔ : 0 < Δ)
     {j : X} (hj : j ∈ L.slim.centres) {x : X} (hx : x ∉ ball j (950000 * Δ * ρ j)) :
@@ -41,8 +32,6 @@ theorem fc18_slim_cutoff_eq_zero_of_far
   by_contra hne
   exact hx (hB (hS (subset_tsupport _ hne)))
 
-/-- Every weak edge point within `120Δ` (normalized) of an actual strong-edge centre is below
-height `Δ/10` in the centre's original composite chart. -/
 theorem fc17_weak_edge_point_low
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (hΛ : 0 ≤ Λ) {j : X} (hj : j ∈ L.edge.centres) {τ : ℝ} (hΔ : 1 ≤ Δ) (hτ : 0 < τ)
@@ -52,7 +41,7 @@ theorem fc17_weak_edge_point_low
     (hb'error : b' < τ * Δ / 1000000000) (hs'error : s' < τ * Δ / 1000000000)
     (hsb' : s < b' / 100000) (hss' : s < s' / 100000) (hbs : b < s / 100000) :
     ∃ Q : X → WithLp 2 (ℝ × ℝ), Q j = 0 ∧
-      ∀ z : X, @GC.MetricGeometry.isEdgePoint.{u, 0} X (mX.rescale (ρ z)⁻¹ (inv_pos.mpr (hρ z))) z Δ b' s' →
+      ∀ z : X, @DifferentialGeometry.MetricGeometry.isEdgePoint.{u, 0} X (mX.rescale (ρ z)⁻¹ (inv_pos.mpr (hρ z))) z Δ b' s' →
         (ρ j)⁻¹ * dist z j < 120 * Δ → (Q z).snd < Δ / 10 := by
   obtain ⟨Q, h0, -, -, -, hlow⟩ := fc17_row L hΛ hj hΔ hτ hτsmall hscale hend hb'domain
     hs'domain hb'error hs'error hsb' hss' hbs

@@ -3,10 +3,9 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.ScalarGradientSlab
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.MinVector
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.LowerBound
 
-
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle Filter Set
 open DifferentialGeometry.Geometry.Curvature
@@ -80,4 +79,4 @@ theorem lMinSlice_closed_of_rm
   exact lRegularizedCosts_bdd_rm S hS K T 0 (Real.sqrt tau) le_rfl hb.le
     hregSq hKsq x y
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

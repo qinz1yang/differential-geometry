@@ -1,21 +1,13 @@
 import DifferentialGeometry.Geometry.Fibration.ActualZeroConstantComparison
 import DifferentialGeometry.Geometry.Fibration.ActualConstantComparisonApplications
 
-/-!
-# Consumer of TCP03 (zero block): the strict `C¹` form with the native operator norm
-
-* `tcp03_zero_c1_lt`: TCP03's literal `‖s₀ η₀ − λ₀ η_i‖_{C¹(D_i)} < θ` for the meeting zero block
-  on `LocalChartPacketsZ` (`λ₀(a) = A₀a + s₀η₀(p_i)`, rank one as `t e₀`): value `< θ` and
-  `‖s₀ Dη₀ e₀ − A₀ Dη_i‖ < θ` in the operator norm of `ρ(i)⁻² g`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -29,7 +21,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-- The model metrics of `LocalChartPacketsZ`, as a named local instance. -/
 local instance instMetricNZ_TCP03ZA_KA5 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -39,7 +30,6 @@ local instance instMetricNZ_TCP03ZA_KA5 {X : Type} [MetricSpace X] [ChartedSpace
       ζ Λz) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPacketsZ`, as a named local instance. -/
 local instance instChartedNZ_TCP03ZA_KA5 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -49,7 +39,6 @@ local instance instChartedNZ_TCP03ZA_KA5 {X : Type} [MetricSpace X] [ChartedSpac
       ζ Λz) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPacketsZ`, as a named local instance. -/
 local instance instMetricCZ_TCP03ZA_KA5 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -59,9 +48,6 @@ local instance instMetricCZ_TCP03ZA_KA5 {X : Type} [MetricSpace X] [ChartedSpace
       ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- **TCP03 (zero block), literal `C¹` form**: the meeting zero block has one unit row
-`A₀ : ℝ² → ℝ¹` with `|s₀(η₀ − η₀(p_i)) e₀ − A₀ η_i| < θ` on `D_i` and
-`‖s₀ Dη₀ e₀ − A₀ Dη_i‖ < θ` in the operator norm of `ρ(i)⁻² g`. -/
 theorem tcp03_zero_c1_lt {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν : 0 < ν) (hν1 : ν < 1) :
     ∃ σ : ℝ, 0 < σ ∧ σ ≤ 1 / 1000 ∧ ∃ η₂ : ℝ, 0 < η₂ ∧ ∃ γ₀ : ℝ, 0 < γ₀ ∧ ∃ η₁ : ℝ, 0 < η₁ ∧
     ∀ {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]

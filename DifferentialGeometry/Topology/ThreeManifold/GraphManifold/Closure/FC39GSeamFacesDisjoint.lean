@@ -1,40 +1,18 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GSeamFacesBase
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GTraceRows
 
-/-!
-# FC39 GROUP G, target `stub_exists_seams_faces` (lane FC39-G-SF): disjointness of the faces
-
-Step G8 of the lane sheet (`build-logs/resume/sheet-FC39-G-SF.md`): two distinct catalogue faces
-meet only when they are the two sides of one seam (`catImage_disjoint_GSF`, the `face_disjoint`
-field of the face layer). Route, at the level of the rows:
-
-* faces of different rows meet only along a shared face, with the two rows its slim owner and its
-  neighbour (`rowBoundary_meet_GSF`): rows of the same kind have disjoint ranges (`disjoint`,
-  `zero_cusp_disjoint`); a face of a slim piece is an end (`endFace_exhausted`); a cusp external face
-  lies in `∂W`, every slim end in `W.interior`; a slim end meeting a neighbour face is the registered
-  shared end of that face (`neighbourSet_disjoint_GSAFE`, `endSet_disjoint_GSAFE`), except possibly a
-  NEW end against an UNREGISTERED neighbour face, two residual faces of different owners:
-* `newEnd_disjoint_residualNeighbour_GSF` — they are disjoint: a new end lies in `M₂`
-  (`slim_M2`), and `M₂ ⊆ R ∪ P` (`region_eq`); on the circle region a point lies on at most one
-  residual face (the trace-atlas lemma `residualFace_eq_of_mem_region_GTR` of the common pack, draft
-  58 §二 F2, HH), on the edge piece a residual face is the union of its registered end disks
-  (`edge_faces`) and distinct end disks are disjoint;
-* for catalogue entries, equal vertices force equal faces (`catalogue_eq_of_meet_GSF`), and the two
-  sides of a shared face are the seam entries `sEntry_GSF` / `tEntry_GSF`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
 
@@ -42,13 +20,9 @@ namespace FC39RowsV2
 
 variable (Rw : FC39RowsV2 W E)
 
-/-- The image of the model boundary of the row piece of an index. -/
 def rowBoundary_GSF (a : Rw.slim.RowIndex) : Set W.Carrier :=
   (Rw.rowPiece a).map '' (𝓡∂ 3).boundary (Rw.rowPiece a).Piece
 
-/-! ## The new ends against the unregistered neighbour faces -/
-
-/-- `M₂ ⊆ R ∪ P` (`region_eq`). -/
 theorem regionM2_subset_GSF : regionM2 Rw.slim ⊆ Rw.circle.region ∪ Rw.edge.edgePiece := by
   intro x hx
   by_cases h : x ∈ relInt (regionM2 Rw.slim) Rw.edge.edgePiece
@@ -59,7 +33,6 @@ theorem regionM2_subset_GSF : regionM2 Rw.slim ⊆ Rw.circle.region ∪ Rw.edge.
     rw [← Rw.junctions.region_eq]
     exact ⟨hx, h⟩
 
-/-- A new end lies in `M₂` (`slim_M2`). -/
 theorem newEndSet_subset_regionM2_GSF (e : Rw.slim.NewEnd) :
     Rw.slim.endSet e.1 ⊆ regionM2 Rw.slim := by
   intro x hx
@@ -67,8 +40,6 @@ theorem newEndSet_subset_regionM2_GSF (e : Rw.slim.NewEnd) :
   rw [← Rw.junctions.slim_M2] at h
   exact h.2
 
-/-- **G8-HARD.** A new end and an unregistered neighbour face (two residual faces of different
-owners) are disjoint. -/
 theorem newEnd_disjoint_residualNeighbour_GSF (e : Rw.slim.NewEnd)
     (F : {F : NeighbourFace Rw.zero Rw.cusp // ∀ e, Rw.slim.endKind e ≠ some F}) :
     Disjoint (Rw.slim.endSet e.1) (neighbourSet F.1) := by
@@ -91,9 +62,6 @@ theorem newEnd_disjoint_residualNeighbour_GSF (e : Rw.slim.NewEnd)
     subst hcc
     exact hGG (hc.symm.trans hc')
 
-/-! ## Faces of the rows -/
-
-/-- A slim end lies in `W.interior` (shared: through its neighbour; new: in `endNear`). -/
 theorem endSet_subset_interior_GSF (e : Rw.slim.End) : Rw.slim.endSet e ⊆ W.interior := by
   rcases h : Rw.slim.endKind e with _ | F
   · intro x hx
@@ -104,7 +72,6 @@ theorem endSet_subset_interior_GSF (e : Rw.slim.End) : Rw.slim.endSet e ⊆ W.in
   · have hs : (Rw.slim.endKind e).isSome := by rw [h]; rfl
     exact Rw.sharedSet_subset_interior_GSF ⟨e, hs⟩
 
-/-- A point of the model boundary image of a slim piece lies on one of its ends. -/
 theorem exists_end_of_mem_slimBoundary_GSF {j : Fin Rw.slim.count} {x : W.Carrier}
     (hx : x ∈ Rw.rowBoundary_GSF (.inr (.inr j))) :
     ∃ e : Rw.slim.End, e.1.1 = j ∧ x ∈ Rw.slim.endSet e := by
@@ -119,7 +86,6 @@ theorem exists_end_of_mem_slimBoundary_GSF {j : Fin Rw.slim.count} {x : W.Carrie
   rw [Rw.slim.endFace_eq e] at hq'
   exact hq'
 
-/-- A slim end meeting a neighbour face is the registered shared end of that face. -/
 theorem exists_shared_of_end_meet_GSF (e : Rw.slim.End) (F : NeighbourFace Rw.zero Rw.cusp)
     {x : W.Carrier} (hxe : x ∈ Rw.slim.endSet e) (hxF : x ∈ neighbourSet F) :
     ∃ σ : Rw.SharedFace, σ.1 = e ∧ Rw.sharedNeighbour σ = F := by
@@ -146,7 +112,6 @@ theorem exists_shared_of_end_meet_GSF (e : Rw.slim.End) (F : NeighbourFace Rw.ze
     rw [Rw.junctions.shared_eq e G h] at hxe
     exact Set.disjoint_left.1 (Rw.neighbourSet_disjoint_GSAFE hne) hxe hxF
 
-/-- A point of the model boundary image of a zero domain lies on one of its neighbour faces. -/
 theorem exists_zeroFace_of_mem_GSF {i : Fin Rw.zero.count} {x : W.Carrier}
     (hx : x ∈ Rw.rowBoundary_GSF (.inl i)) :
     ∃ A : ModelBoundaryFace (Rw.zero.piece i),
@@ -154,8 +119,6 @@ theorem exists_zeroFace_of_mem_GSF {i : Fin Rw.zero.count} {x : W.Carrier}
   obtain ⟨q, hq, rfl⟩ := hx
   exact ⟨ActualComponent.of hq, q, mem_connectedComponentIn hq, rfl⟩
 
-/-- A point of the model boundary image of a cusp core lies on its internal face or on its
-external torus. -/
 theorem cuspFace_cases_GSF {b : Fin n} {x : W.Carrier}
     (hx : x ∈ Rw.rowBoundary_GSF (.inr (.inl b))) :
     x ∈ neighbourSet (Sum.inr ⟨b, Rw.cusp.internalModelFace b, rfl⟩ :
@@ -172,7 +135,6 @@ theorem cuspFace_cases_GSF {b : Fin n} {x : W.Carrier}
     obtain ⟨t, rfl⟩ := hqC
     exact ⟨t, (Rw.cusp.external_end b t).symm⟩
 
-/-- Faces of a slim piece and of a non-slim row meet only along a shared face. -/
 theorem slim_meet_GSF {j : Fin Rw.slim.count} {a : Rw.slim.RowIndex}
     (ha : ∀ j', a ≠ .inr (.inr j')) {x : W.Carrier}
     (hx : x ∈ Rw.rowBoundary_GSF (.inr (.inr j))) (hx' : x ∈ Rw.rowBoundary_GSF a) :
@@ -200,8 +162,6 @@ theorem slim_meet_GSF {j : Fin Rw.slim.count} {a : Rw.slim.RowIndex}
         (Rw.endSet_subset_interior_GSF e hxe) (Rw.range_torusMap_subset_boundary_GSF b h)).elim
   · exact (ha j' rfl).elim
 
-/-- **G8, rows.** Faces of two different rows meet only along a shared face, the two rows being its
-slim owner and its neighbour. -/
 theorem rowBoundary_meet_GSF {a a' : Rw.slim.RowIndex} (haa : a ≠ a') {x : W.Carrier}
     (hx : x ∈ Rw.rowBoundary_GSF a) (hx' : x ∈ Rw.rowBoundary_GSF a') :
     ∃ σ : Rw.SharedFace, x ∈ Rw.sharedSet σ ∧
@@ -231,8 +191,6 @@ theorem rowBoundary_meet_GSF {a a' : Rw.slim.RowIndex} (haa : a ≠ a') {x : W.C
 
 end FC39RowsV2
 
-/-! ## G8 for the catalogue -/
-
 section Catalogue
 
 variable (Rw : FC39RowsV2 W E) (V : VertexLayer W) (vlink : VertexModelLink Rw V)
@@ -245,8 +203,6 @@ theorem catImage_subset_rowBoundary_GSF (p : Catalogue_GSF V) :
     rw [vlink.vertex_piece]
   exact hb ▸ h
 
-/-- The catalogue entry of a vertex whose image meets a shared face from the side `b` is the side
-entry. -/
 theorem eq_sideEntry_GSF {p : Catalogue_GSF V} {σ : Rw.SharedFace} {b : Bool}
     (hp : vlink.index p.1 = Rw.sideIndex_GSF σ b) {x : W.Carrier} (hx : x ∈ catImage_GSF p)
     (hσ : x ∈ Rw.sharedSet σ) :
@@ -259,7 +215,6 @@ theorem eq_sideEntry_GSF {p : Catalogue_GSF V} {σ : Rw.SharedFace} {b : Bool}
     rw [sideFace_image_GSF]
     exact hσ
 
-/-- **G8.** Two distinct catalogue faces that are not the two sides of one seam are disjoint. -/
 theorem catImage_disjoint_GSF {p p' : Catalogue_GSF V} (hne : p ≠ p')
     (hs : ∀ c b, ¬ (p = sEntry_GSF Rw V vlink c b ∧ p' = sEntry_GSF Rw V vlink c (!b)))
     (ht : ∀ c b, ¬ (p = tEntry_GSF Rw V vlink c b ∧ p' = tEntry_GSF Rw V vlink c (!b))) :
@@ -271,7 +226,6 @@ theorem catImage_disjoint_GSF {p p' : Catalogue_GSF V} (hne : p ≠ p')
   obtain ⟨σ, hσ, hcase⟩ := Rw.rowBoundary_meet_GSF haa
     (catImage_subset_rowBoundary_GSF Rw V vlink p hx)
     (catImage_subset_rowBoundary_GSF Rw V vlink p' hx')
-  -- the side `b` of `p` and `!b` of `p'`
   obtain ⟨b, hb, hb'⟩ : ∃ b, vlink.index p.1 = Rw.sideIndex_GSF σ b ∧
       vlink.index p'.1 = Rw.sideIndex_GSF σ (!b) := by
     rcases hcase with ⟨h1, h2⟩ | ⟨h1, h2⟩
@@ -305,4 +259,4 @@ theorem catImage_disjoint_GSF {p p' : Catalogue_GSF V} (hne : p ≠ p')
 
 end Catalogue
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

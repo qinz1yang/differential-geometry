@@ -6,33 +6,6 @@ import DifferentialGeometry.Topology.Embedding.Diffeomorph
 import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingCompositionBoundary
 import DifferentialGeometry.Topology.Handle.Manifold
 
-/-!
-# The edge disk kernel (c) with side boundary (lane O-EDGEDISK, G1)
-
-`exists_diskChart_of_sideBoundary_trivialization_OED` (N-level, generic, chain-free): `N` a smooth
-boundaryless `3`-manifold (any boundaryless model), `P : N → ℝ¹`, `Bh : N → ℝ` smooth, `R ⊆ N` open
-with `P` a submersion on `R ∩ {Bh ≥ 0}`, `(P, Bh)` a submersion on `R ∩ {Bh = 0}`, `P` proper on
-`R ∩ {Bh ≥ 0}` over `ball b₀ ε`, and a smooth embedding `ψ` of the closed disk onto the whole fibre
-`R ∩ {P = b₀, Bh ≥ 0}` with rim `{Bh = 0}`. Then for `ε' = ε / 2` there is a smooth embedding
-`Φ : ℝ¹ × D² → N` onto `R ∩ {P ∈ ball b₀ ε', Bh ≥ 0}` with `P ∘ Φ = univBall b₀ ε' ∘ pr₁` and rim
-`Bh (Φ (x, w)) = 0 ↔ ‖w‖ = 1`.
-
-Route (statement frozen in `build-logs/scratch/S-BAUG-D/EdgeDiskKernelSkeleton.lean`; the two
-hypotheses `hmaps`, `hsurj` of the frozen text are not needed: strengthened theorem + verbatim
-`example`):
-1. `exists_sideBoundary_ball_trivialization` on `V = R` for `P - b₀`, `Bh` (radius `ε / 2 < ε`):
-   `Θ : Fb × base → V` with left inverse `(Rmap, P - b₀)` on the sublevel;
-2. `Fb ≅ D²` by `IsSmoothEmbedding.diffeomorphOfRangeEq` (the inclusion of the regular sublevel `Fb`
-   is a smooth embedding for ANY boundaryless model: `regularSublevel_isSmoothEmbedding_val_OED`);
-3. the image `S' = {Bh ≥ 0}` inside `W = R ∩ P⁻¹ ball b₀ ε'` is a codimension-`0` regular sublevel
-   (`Ψ = 0 : W → ℝ⁰`), and `Θ` is an explicit diffeomorphism `Fb × base ≃ S'`;
-4. `D : ℝ¹ × D² ≃ S'` (cross-model) and `Φ = val ∘ val ∘ D` a smooth embedding by
-   `IsSmoothEmbedding.comp_diffeomorph_linear_OCX` with the coordinates `diskProdCoordinates_OED`;
-5. the rim: boundary points are invariant under the diffeomorphisms `D` and `D² ≅ Fb`, the boundary
-   of `ℝ¹ × D²` is `ℝ¹ × ∂D²` (`boundary_of_boundaryless_left`), and the boundaries of the regular
-   sublevels are `{Bh = 0}` (`regularSublevel_isBoundaryPoint_iff`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -51,8 +24,6 @@ local notation "ℝ¹" => EuclideanSpace ℝ (Fin 1)
 
 section Coordinates
 
-/-- Coordinates `ℝ¹ × ℝ² ≃ ℝ³`, `(x, v) ↦ (v₀, v₁, x₀)`: the half-space coordinate of the disk
-factor becomes the half-space coordinate of `ℝ³`. -/
 def diskProdCoordinates_OED : (ℝ¹ × ℝ²) ≃L[ℝ] EuclideanSpace ℝ (Fin (2 + 1)) :=
   LinearEquiv.toContinuousLinearEquiv <|
     (LinearEquiv.prodCongr (EuclideanSpace.equiv (Fin 1) ℝ).toLinearEquiv
@@ -78,7 +49,6 @@ theorem diskProdCoordinates_OED_apply_zero (p : ℝ¹ × ℝ²) :
   rw [h, show (finSumFinEquiv (m := 2) (n := 1)).symm (0 : Fin (2 + 1)) = Sum.inl 0 from rfl,
     LinearEquiv.sumArrowLequivProdArrow_symm_apply_inl]
 
-/-- The coordinates match the model ranges: `(𝓡 1).prod (𝓡∂ 2)` with `𝓡∂ 3`. -/
 theorem diskProdCoordinates_OED_range {v : ℝ¹ × ℝ²} :
     diskProdCoordinates_OED v + 0 ∈ range (𝓡∂ (2 + 1)) ↔ v ∈ range ((𝓡 1).prod (𝓡∂ 2)) := by
   rw [add_zero, ModelWithCorners.range_prod, range_modelWithCornersEuclideanHalfSpace,
@@ -97,7 +67,6 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensiona
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ N] [T2Space N]
   [LocallyCompactSpace N] [SecondCountableTopology N] in
-/-- Submersivity is unchanged by subtracting a constant. -/
 theorem surjective_mfderiv_sub_const_OED {F : Type} [NormedAddCommGroup F] [NormedSpace ℝ F]
     {M : Type} [TopologicalSpace M] [ChartedSpace HN M] {f : M → F} {x : M} (c : F)
     (hf : MDifferentiableAt I 𝓘(ℝ, F) f x) (hs : Surjective (mfderiv I 𝓘(ℝ, F) f x)) :
@@ -108,8 +77,6 @@ theorem surjective_mfderiv_sub_const_OED {F : Type} [NormedAddCommGroup F] [Norm
   rw [h]
   exact hs
 
-/-- **The edge disk kernel (c) with side boundary** (strengthened: without the frozen hypotheses
-`hmaps`, `hsurj`; verbatim form below). -/
 theorem exists_diskChart_of_sideBoundary_trivialization_OED
     (hdim : Module.finrank ℝ E = 1 + 1 + 1)
     (P : N → EuclideanSpace ℝ (Fin 1)) (Bh : N → ℝ)
@@ -133,7 +100,6 @@ theorem exists_diskChart_of_sideBoundary_trivialization_OED
   have : Nontrivial ℝ¹ :=
     Module.nontrivial_of_finrank_pos (R := ℝ) (by rw [finrank_euclideanSpace_fin]; exact one_pos)
   have hε2 : (0 : ℝ) < ε / 2 := half_pos hε
-  ------------------------------------------------------------------ step 1: the trivialization
   let V : TopologicalSpace.Opens N := ⟨R, hR⟩
   have : LocallyCompactSpace V := hR.locallyCompactSpace
   let P' : V → ℝ¹ := fun y => P y - b₀
@@ -191,7 +157,6 @@ theorem exists_diskChart_of_sideBoundary_trivialization_OED
   let _ := regularSublevelChartedSpace hdim1 hP' hB' hreg0 hregb0
   have := regularSublevel_isManifold hdim1 hP' hB' hreg0 hregb0
   let base : TopologicalSpace.Opens ℝ¹ := ⟨ball 0 (ε / 2), isOpen_ball⟩
-  ------------------------------------------------------------------ step 2: `D² ≅ Fb`
   have hFb : IsSmoothEmbedding (𝓡∂ (1 + 1)) I ∞
       (Subtype.val : {y : V // P' y = 0 ∧ 0 ≤ B' y} → V) :=
     regularSublevel_isSmoothEmbedding_val_OED hdim1 hP' hB' hreg0 hregb0
@@ -209,7 +174,6 @@ theorem exists_diskChart_of_sideBoundary_trivialization_OED
       exact ⟨z.1.2, sub_eq_zero.mp z.2.1, z.2.2⟩
   let e₁ := hψ.diffeomorphOfRangeEq hι hrange1
   have he₁ : ∀ w, ((e₁ w).1 : N) = ψ w := hψ.comp_diffeomorphOfRangeEq hι hrange1
-  ------------------------------------------------------------------ the base parametrization
   obtain ⟨hcsm, hcemb, hcrange, -, hcinj⟩ := univBall_data_BAUGD b₀ hε2
   let β : ℝ¹ → ℝ¹ := fun x => OpenPartialHomeomorph.univBall b₀ (ε / 2) x - b₀
   have hβemb : IsSmoothEmbedding 𝓘(ℝ, ℝ¹) 𝓘(ℝ, ℝ¹) ∞ β := by
@@ -239,7 +203,6 @@ theorem exists_diskChart_of_sideBoundary_trivialization_OED
   let e₂ := hβemb.diffeomorphOfRangeEq (IsSmoothEmbedding.of_opens base) hβrange
   have he₂ : ∀ x, ((e₂ x : base) : ℝ¹) = β x :=
     hβemb.comp_diffeomorphOfRangeEq (IsSmoothEmbedding.of_opens base) hβrange
-  ------------------------------------------------------------------ step 3: the image `S'`
   let W : TopologicalSpace.Opens N :=
     ⟨R ∩ P ⁻¹' ball b₀ (ε / 2), hR.inter (isOpen_ball.preimage hP.continuous)⟩
   let Ψ₀ : W → (Fin 0 → ℝ) := fun _ => 0
@@ -280,7 +243,6 @@ theorem exists_diskChart_of_sideBoundary_trivialization_OED
   have hval : IsSmoothEmbedding (𝓡∂ (2 + 1)) I ∞
       ((Subtype.val : W → N) ∘ (Subtype.val : {y : W // Ψ₀ y = 0 ∧ 0 ≤ Bw y} → W)) :=
     (IsSmoothEmbedding.of_opens W).comp_of_boundarylessManifold_middle hS (by simp)
-  ------------------------------------------------------------------ `Θ : Fb × base ≃ S'`
   have hmemW : ∀ p : {y : V // P' y = 0 ∧ 0 ≤ B' y} × base, ((Θ p : V) : N) ∈ W := by
     intro p
     refine ⟨(Θ p).2, ?_⟩
@@ -332,7 +294,6 @@ theorem exists_diskChart_of_sideBoundary_trivialization_OED
           exact hRm.comp_contMDiff hιV (fun s => hOm (ιV s) (hmemO s).1 (hmemO s).2)
         · apply (ContMDiff.subtypeVal_comp_iff base _).mp
           exact hP'.comp hιV }
-  ------------------------------------------------------------------ step 4: the chart
   let D := (e₂.prodCongr e₁).trans
     ((Diffeomorph.prodComm 𝓘(ℝ, ℝ¹) (𝓡∂ (1 + 1)) base {y : V // P' y = 0 ∧ 0 ≤ B' y} ∞).trans Θ')
   have hΦ : IsSmoothEmbedding ((𝓡 1).prod (𝓡∂ 2)) I ∞
@@ -352,7 +313,6 @@ theorem exists_diskChart_of_sideBoundary_trivialization_OED
     change P ((Θ (e₁ w, e₂ x) : V) : N) = OpenPartialHomeomorph.univBall b₀ (ε / 2) x
     have h1 : P' (Θ (e₁ w, e₂ x)) = β x := (hΘd (e₁ w, e₂ x)).1.trans (he₂ x)
     exact sub_left_inj.mp h1
-  ------------------------------------------------------------------ step 5: the rim
   · intro x w
     have hD := (D.isLocalDiffeomorph (x, w)).isBoundaryPoint_iff (by simp)
     have he := (e₁.isLocalDiffeomorph w).isBoundaryPoint_iff (by simp)
@@ -368,30 +328,6 @@ theorem exists_diskChart_of_sideBoundary_trivialization_OED
     change Bh ((e₁ w).1 : N) = 0 ↔ _
     rw [he₁ w]
     exact hψrim w
-
-/-- The frozen statement of `build-logs/scratch/S-BAUG-D/EdgeDiskKernelSkeleton.lean`, verbatim. -/
-example (hdim : Module.finrank ℝ E = 1 + 1 + 1)
-    (P : N → EuclideanSpace ℝ (Fin 1)) (Bh : N → ℝ)
-    (hP : ContMDiff I 𝓘(ℝ, EuclideanSpace ℝ (Fin 1)) ∞ P) (hB : ContMDiff I 𝓘(ℝ, ℝ) ∞ Bh)
-    (R : Set N) (hR : IsOpen R) {b₀ : EuclideanSpace ℝ (Fin 1)} {ε : ℝ} (hε : 0 < ε)
-    (hmaps : ∀ x ∈ R, P x ∈ ball b₀ ε)
-    (hreg : ∀ x ∈ R, 0 ≤ Bh x →
-      Surjective (mfderiv I 𝓘(ℝ, EuclideanSpace ℝ (Fin 1)) P x))
-    (hregb : ∀ x ∈ R, Bh x = 0 →
-      Surjective (mfderiv I 𝓘(ℝ, EuclideanSpace ℝ (Fin 1) × ℝ) (fun z => (P z, Bh z)) x))
-    (hprop : ∀ K ⊆ ball b₀ ε, IsCompact K → IsCompact {x | x ∈ R ∧ P x ∈ K ∧ 0 ≤ Bh x})
-    (hsurj : ∀ b ∈ ball b₀ ε, ∃ x ∈ R, P x = b ∧ 0 ≤ Bh x)
-    (ψ : ClosedCell 2 → N) (hψ : IsSmoothEmbedding (𝓡∂ 2) I ∞ ψ)
-    (hψr : range ψ = {x | x ∈ R ∧ P x = b₀ ∧ 0 ≤ Bh x})
-    (hψrim : ∀ w, Bh (ψ w) = 0 ↔ ‖(w : ℝ²)‖ = 1) :
-    ∃ ε' : ℝ, 0 < ε' ∧ ball b₀ ε' ⊆ ball b₀ ε ∧
-      ∃ Φ : EuclideanSpace ℝ (Fin 1) × ClosedCell 2 → N,
-        IsSmoothEmbedding ((𝓡 1).prod (𝓡∂ 2)) I ∞ Φ ∧
-        range Φ = {x | x ∈ R ∧ P x ∈ ball b₀ ε' ∧ 0 ≤ Bh x} ∧
-        (∀ x w, P (Φ (x, w)) = OpenPartialHomeomorph.univBall b₀ ε' x) ∧
-        ∀ x w, Bh (Φ (x, w)) = 0 ↔ ‖(w : ℝ²)‖ = 1 := by
-  exact (fun _ _ => exists_diskChart_of_sideBoundary_trivialization_OED hdim P Bh hP hB R hR hε
-    hreg hregb hprop ψ hψ hψr hψrim) hmaps hsurj
 
 end Kernel
 

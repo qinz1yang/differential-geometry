@@ -1,40 +1,15 @@
 import DifferentialGeometry.Geometry.Metric.Approximation.LineUnitBallSplitting
 import DifferentialGeometry.Topology.MetricSpace.ZeroSetSmallCoreCover
 
-/-!
-# Annular one-splitting and the selected small-core cover (LC66, metric kernel)
-
-Blueprint `master207A.tex`, LC66 (`thm:collapse-annular-splitting-cover`, lines 23841–23897).
-On a compact geodesic space of Hausdorff dimension at most three, with a positive continuous
-scale `ρ`, a radius assignment `T ρ ≤ r ≤ U ρ` fixed once and the LC16 zero stratum
-`Z = {q | splittingRank (X, ρ(q)⁻¹ d, q) β 3 = 0}`, the LC64 selection `I` is taken first. If
-every selected center carries the LC65 data at its own scale `r(i)` (curvature at least
-`-(1/60)²` for `r(i)⁻¹ d` on the `21`-ball, and a pointed
-Kleiner–Lott map of error below `δ'` from `(X, r(i)⁻¹ d, i)` to a cone with `RadialConeData`),
-then every point `q` of every CLOSED shell `r(i)/10 ≤ d(i,q) ≤ 10 r(i)` admits a normalized
-`(1, β₁)`-splitting of `(X, ρ(q)⁻¹ d, q)`, is not in `Z`, and the selected open tenth-radius
-balls cover `Z`. The constants `δ', Λ'` depend only on `β₁`, and `T ≥ 20 Λ'` is imposed before the
-selection.
-
-Proof: LC62's neighboring bound (exported by LC64) gives `λ = r(i)/ρ(q) ≥ T/20 ≥ Λ'`; LC65 in
-the distance `r(i)⁻¹ d` gives an exact-scale one-strainer for `λ r(i)⁻¹ d = ρ(q)⁻¹ d`; AC55
-(`hasEuclideanSplitting_one_of_rescaled_strainer`) gives the splitting; LC16 excludes the shell
-from `Z`; LC64's conditional clause gives the cover. The curvature data are stated in the
-original distance: comparison at curvature `-(1/60)² r(i)⁻²` on `B(i, 21 r(i))` is comparison at
-`-(1/60)²` for `r(i)⁻¹ d` (`fourPointComparison_rescale_iff`); the weaker levels consumed by AC55
-come from `fourPointComparison.forall_ge` (lane MON).
--/
-
 set_option autoImplicit false
 
 open Set Metric Real
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 universe u v
 
-/-- Segments survive a rescaling of the distance. -/
 theorem rescale_segments {X : Type*} (m : MetricSpace X) {c : ℝ} (hc : 0 < c)
     (hsegments : ∀ x y : X, ∃ f : Icc (0 : ℝ) 1 → X,
       Continuous f ∧ f ⟨0, by norm_num⟩ = x ∧ f ⟨1, by norm_num⟩ = y ∧
@@ -50,7 +25,6 @@ theorem rescale_segments {X : Type*} (m : MetricSpace X) {c : ℝ} (hc : 0 < c)
   simp only [MetricSpace.rescale_dist, hd]
   ring
 
-/-- **LC66 (metric kernel).** -/
 theorem exists_zero_stratum_small_core_cover {β : ℕ → ℝ} (hβ : 0 < β 1) (hβone : β 1 < 1) :
     ∃ δ' Λ' : ℝ, 0 < δ' ∧ 0 < Λ' ∧
       ∀ (X : Type u) [m : MetricSpace X] [CompactSpace X],
@@ -108,7 +82,6 @@ theorem exists_zero_stratum_small_core_cover {β : ℕ → ℝ} (hβ : 0 < β 1)
     have hlamΛ : max Λσ σ⁻¹ ≤ r i / ρ q := by linarith
     have hlamΛσ : Λσ ≤ r i / ρ q := (le_max_left _ _).trans hlamΛ
     have hlamσ : σ⁻¹ ≤ r i / ρ q := (le_max_right _ _).trans hlamΛ
-    -- LC65 in the distance `r(i)⁻¹ d`.
     have hcomp21 : @fourPointComparison X (m.rescale (r i)⁻¹ hri') ((1 / 60) ^ 2)
         (@ball X (m.rescale (r i)⁻¹ hri').toPseudoMetricSpace i 21) := by
       have hb := MetricSpace.rescale_ball m (r i)⁻¹ hri' i (21 * r i)
@@ -170,4 +143,4 @@ theorem exists_zero_stratum_small_core_cover {β : ℕ → ℝ} (hβ : 0 < β 1)
   intro i hi z hz hshellz
   exact hrank i hi z hshellz.1 hshellz.2 hz
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

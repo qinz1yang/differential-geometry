@@ -6,19 +6,13 @@ import DifferentialGeometry.Geometry.Metric.PullbackScaling
 import DifferentialGeometry.Geometry.Metric.Pullback.ProductReal
 import DifferentialGeometry.Geometry.Metric.Sphere.Isometry.OrthogonalAction
 
-/-!
-The standard projective-space connected sum carries an actual descended thin cylindrical
-metric. The sphere and line scales are independent and positive, the quotient map is the fixed
-dihedral presentation recharted on the source, and the pullback is literally that product metric.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Bundle Manifold Set Function
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Topology
-open GC.Endpoint GC.Geometry.SphericalProduct
+open DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.SphericalProduct
 open scoped Manifold ContDiff
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup

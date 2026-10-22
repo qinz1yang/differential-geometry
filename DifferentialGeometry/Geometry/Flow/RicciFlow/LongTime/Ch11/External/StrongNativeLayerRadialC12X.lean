@@ -1,17 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.External.StrongNativeLayerDeepC12X
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.External.StrongWindowSpliceFinalC12X
 
-/-!
-# Uniform native strong-neck layer with the window input discharged (C12X, S16 round 3)
-
-O-C12X-S16K G3c.  S16H G4e6 (`StrongWindowSpliceFinalC12X`) proves the window input
-`HwinYoungDeep_C12X (RecordHypFar_C12X θ) ε D₀ θ₀ Cu` unconditionally for `1 < θ`
-(`exists_hwinYoungDeep_theta_of_far_radial_C12X`).  Feeding it to the v3 engine
-`native_strongFull_uniform_of_classFull_C12X` removes the window binder: the uniform constants
-`Ccore Cu` are chosen once from `ε` (and `θ`), and the class conclusion only assumes the route β′
-record hypothesis `RecordHypFar_C12X θ` of the native history.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -19,11 +8,10 @@ noncomputable section
 open Set
 open scoped NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- **v3 engine, window input discharged** (main instance `θ = 5/4`). -/
 theorem native_strongFull_uniform_of_classFull_radial_C12X {θ : ℝ} (hθ : 1 < θ) (ε : ℝ)
     (hε : 0 < ε) (hεs : ε ≤ εStrong_C12X.{u}) :
     ∃ Ccore Cu : ℝ, 1 ≤ Ccore ∧ 1 ≤ Cu ∧
@@ -41,7 +29,7 @@ theorem native_strongFull_uniform_of_classFull_radial_C12X {θ : ℝ} (hθ : 1 <
         K.horizon ≤ B → K.IsCanonicalCutoffRecordFamily p₀ δbound ρbound records →
         RecordHypFar_C12X θ K records →
         K.NoncollapsedBefore κ ε K.horizon →
-        GC.GeneralFlow.NativeEstimates K ε C1 C2 C1s C2s qcan qs τmin Ctime Cgrad →
+        DifferentialGeometry.RicciFlow.Surgery.NativeEstimates K ε C1 C2 C1s C2s qcan qs τmin Ctime Cgrad →
         K.EventSlabsStronglyCanonicalFull_C12X ε ε (max C1 (max Ccore Cu))
           (max C2 (max (max Ccore Cu) (Cgrad : ℝ))) qh (Fin.last K.eventCount) ∧
         ∀ hfinal : K.time (Fin.last K.eventCount) < K.horizon,
@@ -56,6 +44,6 @@ theorem native_strongFull_uniform_of_classFull_radial_C12X {θ : ℝ} (hθ : 1 <
     native_strongFull_uniform_of_classFull_C12X.{u} θ ε hε hεs D₀ θ₀ hD₀ hθ₀
   exact ⟨Ccore, Cu, hCcore, hCu, hU Cu hwin⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end

@@ -3,33 +3,16 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6TraceAnalyti
 
 set_option autoImplicit false
 
-/-!
-# native pair first-exit（history 层；O-CH11-NATIVE-WINDOW G1b，后缀 `_C11SP`）
-
-CXSP G20 `exists_pair_firstExit_of_local_analytic_CXSP` 的 native 孪生：删 `hscale`
-（全部 crossed cap `scale > 4M`，来自 `nr ≤ r`），换成
-* **crossing 分类**（条件化在 stay 上）：`scale > 4M` 的 cap 由 G19 保护
-  `exists_trace_protection_of_good_suffix_CXSP` 排除；`scale ≤ 4M` 的 cap 内窗点由 `hCE`（core exclusion：
-  regular-crossing 像不在 `window '' {‖z‖ ≤ TE}`）落进 buffer `TE < ‖z‖ ≤ TE + 10`；
-* **CC 计数** `hcount`（= CC 合同结论在本 history、本窗的特化；子窗 `[v', t]` 上用）；
-* **乘性链**：子窗 `[v', t]`（`v'` 与 `v` 同 stage，严格在 `v` 右侧，使 R ≤ 2M 在整个子窗成立）上
-  NATIVE-CC `pairEDist_window_of_largeCap_count_record_C11SP`，再加 `[v, v']` 的 slab drift；
-* first-exit = G1a `pair_distance_of_unexited_suffix_mul_C11SP`（buffer crossing 左延拓用
-  NATIVE-SHORT `surgery_no_shortcut_buffer_of_record_C11SP`）。
-**PROVED**（`hCE`、`hcount` 是本 history 层引理的前提，由 tower 层装配供给）。
--/
-
 noncomputable section
 
 open Set Filter DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- `activeStage w ≤ e⁻` ⇒ `w < time e⁺`。 -/
 theorem lt_time_succ_of_activeStage_le_C11SP {H : ObservedHistory.{u}}
     (w : Icc (0 : ℝ) H.horizon) (e : Fin H.eventCount) (hf : H.activeStage w ≤ e.castSucc) :
     (w : ℝ) < H.time e.succ := by
@@ -37,7 +20,6 @@ theorem lt_time_succ_of_activeStage_le_C11SP {H : ObservedHistory.{u}}
   have he := H.le_activeStage w e.succ (le_of_not_gt h)
   exact (not_le_of_gt e.castSucc_lt_succ) (he.trans hf)
 
-/-- 同 stage 的严格右点：`v < t` ⇒ `∃ v' ∈ (v, t)`，`activeStage v' = activeStage v`。 -/
 theorem exists_right_sameStage_C11SP {H : ObservedHistory.{u}}
     (v t : Icc (0 : ℝ) H.horizon) (hvt : v < t) :
     ∃ v' : Icc (0 : ℝ) H.horizon, v < v' ∧ v' < t ∧ H.activeStage v' = H.activeStage v := by
@@ -60,7 +42,6 @@ theorem exists_right_sameStage_C11SP {H : ObservedHistory.{u}}
   exact H.activeStage_eq_of_regular_stage_CXSP v' (H.activeStage v)
     ((H.activeStage_time_le v).trans h1.le) (fun e he => h2.trans_le (hτ e he))
 
-/-- `C_buf ≥ 1`。 -/
 theorem one_le_cbuf_C11SP (D : ℝ) :
     (1 : ℝ) ≤ max (1 + 4 * (22 / min (1 / (2 * (StandardCap.transitionEnd + 11)))
           ((D - (StandardCap.transitionEnd + 10)) /
@@ -70,8 +51,6 @@ theorem one_le_cbuf_C11SP (D : ℝ) :
   refine le_max_of_le_right ?_
   nlinarith
 
-/-- crossing 分类（PROVED）：stay 后缀上的 Good（`s ≤ τ_e`）+ G19 保护 + `hCE` ⇒ 每个 crossed
-端点受保护，或在某 `scale ≤ 4M` 的 cap buffer `TE < ‖z‖ ≤ TE + 10`。 -/
 theorem crossing_class_of_good_suffix_C11SP {ε₀ : ℝ}
     (hprotect : ∀ {H : ObservedHistory.{u}} {a t : Icc (0 : ℝ) H.horizon} (hat : a ≤ t)
         {p : (H.stageAt t).Carrier}
@@ -139,8 +118,6 @@ theorem crossing_class_of_good_suffix_C11SP {ε₀ : ℝ}
         (lt_of_not_ge hlt) ⟨z, hz, hzeq⟩
   · exact Or.inl fun b hb => hin ⟨b, hb⟩
 
-/-- **G1b（PROVED）native pair first-exit**：G20 孪生，`hscale` 换成 crossing 分类（G19 保护 + `hCE`）
-+ CC 计数 `hcount` + 乘性 first-exit；结论 `d_v < X` 且 `d_v ≤ C_buf^{2n₀}(d_t + (8/ℓ)(t − v))`。 -/
 theorem exists_pair_firstExit_native_C11SP :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
       ∀ {H : ObservedHistory.{u}} {a t : Icc (0 : ℝ) H.horizon} (hat : a ≤ t)
@@ -256,12 +233,10 @@ theorem exists_pair_firstExit_native_C11SP :
       Ctime * M * ((t : ℝ) - v) ≤ 1 / 2 :=
     (mul_le_mul_of_nonneg_left (sub_le_sub_left (show (a : ℝ) ≤ v from hav) (t : ℝ))
       (mul_nonneg Ctime.coe_nonneg hM.le)).trans htime
-  -- d_t < X
   have hdt : A.pairEDist_CXSP (hat := hat) B t hat le_rfl < X := by
     refine lt_of_le_of_lt ?_ hmargin
     exact le_self_add.trans ((le_mul_of_one_le_left zero_le hK1).trans
       (le_mul_of_one_le_left zero_le hc))
-  -- Ricci（stay 条件化）：原 G20 证明体逐字
   have hRicJ (v : Icc (0 : ℝ) H.horizon) (hav : a ≤ v) (hvt : v ≤ t)
       (hstay : ∀ (w : Icc (0 : ℝ) H.horizon) (haw : a ≤ w) (hwt : w ≤ t),
         v < w → w < t → A.pairEDist_CXSP (hat := hat) B w haw hwt < X)
@@ -295,7 +270,6 @@ theorem exists_pair_firstExit_native_C11SP :
         (fun y hy hR η => hgrad v hav hvt hstay w haw hwt hvs hst hjs y (Or.inr hy) hR η)
         ha₀ hQ hlateW hℓ hspace hKℓ hK z
         (hpin v hav hvt hstay w haw hwt hvs hst hjs z (Or.inr hz)) hz ξ
-  -- slab drift（同 stage，stay 条件化）
   have hslabAB (v : Icc (0 : ℝ) H.horizon) (hav : a ≤ v) (hvt : v ≤ t)
       (hstay : ∀ (w : Icc (0 : ℝ) H.horizon) (haw : a ≤ w) (hwt : w ≤ t),
         v < w → w < t → A.pairEDist_CXSP (hat := hat) B w haw hwt < X)
@@ -315,7 +289,6 @@ theorem exists_pair_firstExit_native_C11SP :
         ((show (v : ℝ) ≤ v₁ from hvv₁).trans_lt hs.1) (hk.trans_lt hs.1)
         (hs.2.trans_le hwt)
         (fun e he => hs.2.trans (H.lt_time_succ_of_activeStage_eq_C11D w e he)) z ξ hz)
-  -- crossing 分类（两条 trace）
   have hgoodA (v : Icc (0 : ℝ) H.horizon) (hav : a ≤ v) (hvt : v ≤ t)
       (hstay : ∀ (w : Icc (0 : ℝ) H.horizon) (haw : a ≤ w) (hwt : w ≤ t),
         v < w → w < t → A.pairEDist_CXSP (hat := hat) B w haw hwt < X) :
@@ -336,7 +309,6 @@ theorem exists_pair_firstExit_native_C11SP :
         H.HasSpatialCanonicalTimeControl ε C1 C2 Ctime w
           (B.point (H.activeStage w) (H.activeStage_mono haw) (H.activeStage_mono hwt)) :=
     fun w haw hwt hvw hwtlt hR => hgood v hav hvt hstay w haw hwt hvw hwtlt _ (Or.inr rfl) hR
-  -- (D4′) 左极限（stay 条件化）
   have hev : ∀ (v : Icc (0 : ℝ) H.horizon) (_hav : a < v) (_hvt : v ≤ t),
       (∀ (w : Icc (0 : ℝ) H.horizon) (haw : a ≤ w) (hwt : w ≤ t),
         v < w → w < t → A.pairEDist_CXSP (hat := hat) B w haw hwt < X) →
@@ -372,7 +344,6 @@ theorem exists_pair_firstExit_native_C11SP :
       (hcan e) haccHalf hD (A.crossing e hf hl) (B.crossing e hf hl) hpb hqb hδ
     rw [← hCb] at h
     exact h
-  -- 条件乘性链
   have hbound : ∀ (v : Icc (0 : ℝ) H.horizon) (hav : a ≤ v) (hvt : v ≤ t),
       (∀ (w : Icc (0 : ℝ) H.horizon) (haw : a ≤ w) (hwt : w ≤ t),
         v < w → w < t → A.pairEDist_CXSP (hat := hat) B w haw hwt < X) →
@@ -465,4 +436,4 @@ theorem exists_pair_firstExit_native_C11SP :
           rw [hsplit, ← mul_add, add_assoc]
   exact pair_distance_of_unexited_suffix_mul_C11SP A B hc hΛ hev hmargin hbound
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

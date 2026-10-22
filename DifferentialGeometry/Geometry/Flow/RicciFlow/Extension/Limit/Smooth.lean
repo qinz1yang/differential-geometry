@@ -1,17 +1,17 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.Existence
 import DifferentialGeometry.Analysis.Calculus.Derivative.EndpointLimit
 import Mathlib.Analysis.Calculus.FDeriv.Extend
+
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle Set Filter
 open scoped Manifold ContDiff Topology
-
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -387,4 +387,4 @@ theorem ricci_flow_extends_construction
   · exact hglue.gram_cont
   · exact gluedFamily_pde (I := I) g_fam r hαomega hε hεT hleft hr_pde hcross
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

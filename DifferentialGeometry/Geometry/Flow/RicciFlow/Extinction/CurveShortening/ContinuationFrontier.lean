@@ -5,7 +5,7 @@ open Bundle Manifold Set Filter
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -52,7 +52,6 @@ theorem curveShorteningExtension_of_terminalClosure_and_localWindow
   exact exists_extension_of_localWindow B.toSmoothMetricWindow e haT hTb hc
     ⟨closed, hsol, hagr⟩ hwin huniq
 
-
 omit [CompleteSpace E] [SigmaCompactSpace M] t2M compactM nonemptyM hBoundary in
 theorem curveShorteningLocalWindow_of_uniformLocalWindow
     (B : SmoothMetricWindow (I := I) (M := M) D a b)
@@ -98,5 +97,4 @@ theorem curveShorteningLocalWindow_of_uniformLocalWindow
     le_min (le_of_lt p.2.2) (by linarith [hρle])
   exact ⟨le_of_lt p.2.2, hsol.mono_Icc le_rfl hle (by linarith), fun z => hinit z⟩
 
-
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening

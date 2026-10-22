@@ -1,23 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsFold
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 
-/-!
-# The truncated hexagon and the three cusp collars of the pants group
-
-Packet K16f, tier 1. For a height `h > 1/2` the three horoball regions
-`h ≤ cuspHeight j z` (about `1/2`, `0` and `∞`, the heights of `Seifert/PantsFold.lean`) are
-pairwise disjoint on all of `ℍ` (`cuspHeight_disjoint`). The ideal triangle is the union of the
-truncated hexagon `pantsHexagon h` (all three heights `≤ h`) and the three collars
-`pantsCollar h j` (`idealTriangle_eq_union`), and the hexagon is compact
-(`isCompact_pantsHexagon`): on it `Im z ≥ 1/(8h)`.
-
-The collar of the cusp `∞` is identified with `S¹ × [h, ∞)`: for `h > 1/4` an element of
-`pantsGroup` moving a point of the horoball `h ≤ Im z` into it acts as a power of `T`
-(`exists_zpow_T_smul_eq_of_mem_horoball`), so `horoCoord z = (exp (2πi Re z), Im z)` takes
-equal values exactly on `pantsGroup`-orbits of the horoball (`horoCoord_eq_iff`) and maps it
-onto `S¹ × [h, ∞)` (`horoCoord_surjOn`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -25,7 +8,7 @@ noncomputable section
 open UpperHalfPlane Matrix
 open scoped MatrixGroups
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 theorem cuspHeight_zero_eq (z : ℂ) :
     cuspHeight 0 z = z.im / (4 * ((z.re - 1 / 2) ^ 2 + z.im ^ 2)) := by
@@ -286,4 +269,4 @@ theorem horoCoord_surjOn {h : ℝ} (hh : 0 < h) :
       rw [hre, ha]
     · exact him
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

@@ -9,10 +9,10 @@ noncomputable section
 open Set Filter Manifold
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Toponogov
 
 variable {M : Type*} [MetricSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
@@ -65,7 +65,6 @@ private theorem exists_separated_radial_segments
     dist (gamma L) (mu L) / L, div_pos hsep hLy, ?_⟩
   intro s hs t ht
   exact min_mul_dist_div_le_dist_of_radialComparisonAngle_nonincreasing hLy hrad hmono hs ht
-
 
 private theorem radius_div_scale_le_of_two_points
     {r h D c s t d : ℝ} (hh : 0 < h) (hc : 0 < c)
@@ -166,4 +165,4 @@ theorem exists_scalar_distance_upper_bound_of_convergent_neck_separators
   rw [mul_pow, Real.sq_sqrt nk.Q_pos.le] at hsq
   simpa only [show (2 : ℝ) * 7 = 14 by norm_num, mul_comm] using hsq
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

@@ -12,7 +12,6 @@ open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
-
 open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff BigOperators Matrix
 
@@ -23,7 +22,7 @@ namespace TensorSpectral
 
 open DifferentialGeometry.Integral.L2
 
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.Analysis.Sobolev
+open DifferentialGeometry.RicciFlow DifferentialGeometry.Analysis.Sobolev
     DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Spectral.DeTurck
 open DifferentialGeometry.Analysis.Sobolev.TensorHilbert
@@ -76,7 +75,7 @@ omit [SigmaCompactSpace M] in
 private lemma connectionDifferenceLoweredCc_unitModel_apply (g₀ g₁ : SmoothRiemannianMetric I M) (x : M)
     (m : Fin 3 → E) :
     unitModel (I := I) (M := M) g₀ 3 (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁) x m =
-      g₀.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
+      g₀.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
         ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 0))
         ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 1)))
         ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 2)) := by
@@ -140,18 +139,18 @@ private lemma connectionDifferenceSection_eq_cometricRaiseSlot0Field (g₀ g₁ 
   have hLHS : Tensor0SSpace.eval
       ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 2 I x from
         connectionDifferenceFib (I := I) g₁ g₀ x) om) YZ =
-      g₀.inner x u (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (YZ 0) (YZ 1)) := by
+      g₀.inner x u (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (YZ 0) (YZ 1)) := by
     rw [Tensor0SSpace.eval_eq, connectionDifferenceFib_apply_eval]
-    rw [show om (fun _ : Fin 1 => PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (YZ 0) (YZ 1)) =
+    rw [show om (fun _ : Fin 1 => RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (YZ 0) (YZ 1)) =
         cotangentToDual (I := I) (x := x) om
-          (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (YZ 0) (YZ 1)) from
+          (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (YZ 0) (YZ 1)) from
       (cotangentToDual_apply (I := I) om _).symm]
     rw [show cotangentToDual (I := I) (x := x) om
-          (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (YZ 0) (YZ 1)) =
+          (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (YZ 0) (YZ 1)) =
         cotangentToDualLinear (I := I) (x := x) om
-          (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (YZ 0) (YZ 1)) from rfl]
+          (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (YZ 0) (YZ 1)) from rfl]
     rw [← inverseMetricSharpFib_inner (I := I) g₀ x om
-      (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (YZ 0) (YZ 1)), ← hu]
+      (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (YZ 0) (YZ 1)), ← hu]
   have hRHS : Tensor0SSpace.eval
       ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 2 I x from
         cometricRaiseSlot0Fib (I := I) g₀ 1 x D) om) YZ =
@@ -194,7 +193,7 @@ private lemma connectionDifferenceSection_eq_cometricRaiseSlot0Field (g₀ g₁ 
   rw [connectionDifferenceLoweredCc_unitModel_apply]
   simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
     Matrix.cons_val_two, Matrix.tail_cons, ContinuousLinearEquiv.symm_apply_apply]
-  rw [g₀.symm x u (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (YZ 0) (YZ 1))]
+  rw [g₀.symm x u (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (YZ 0) (YZ 1))]
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem metricLoweredConnectionDifferenceCoefficient_fiber_norm_sq_eq
@@ -255,7 +254,7 @@ private lemma flatTermCoeffCc_true_eq_cometricRaiseSlot0Field
             (flatTermCc (I := I) g₀ g₁ true).toSection x).comp
           (show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 1 I x from
             (omRecoverEndoCc (I := I) g₀ g₁).toSection x))) om) YZ =
-      - g₀.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x u (YZ 0)) (YZ 1) := by
+      - g₀.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x u (YZ 0)) (YZ 1) := by
     rw [ContinuousLinearMap.comp_apply]
     rw [show (show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 1 I x from
           (omRecoverEndoCc (I := I) g₀ g₁).toSection x) om =
@@ -264,7 +263,7 @@ private lemma flatTermCoeffCc_true_eq_cometricRaiseSlot0Field
     rw [Tensor0SSpace.eval_eq, flatTermCc_toSection, flatTermFib_apply, flatTermPairing_apply]
     rw [show flatTermVec (I := I) g₀ g₁ true x
           (g0FlatCLM (I := I) g₁ x (inverseMetricSharpFib (I := I) g₀ x om)) (YZ 0) =
-        - PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
+        - RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
             (inverseMetricSharpFib (I := I) g₀ x om) (YZ 0) from by
       simp only [flatTermVec, ite_true]
       rw [inverseMetricSharpFib_g0FlatCLM]]
@@ -301,7 +300,7 @@ private lemma flatTermCoeffCc_true_eq_cometricRaiseSlot0Field
       neg_apply, Tensor0SSpace.toModel_neg]
   rw [← hum, hneg]
   change -g₀.inner x
-      (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x u (YZ 0)) (YZ 1) =
+      (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x u (YZ 0)) (YZ 1) =
     -(unitModel (I := I) (M := M) g₀ 3
       (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁) x
       (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x u)

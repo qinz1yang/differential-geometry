@@ -2,15 +2,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspExterior
 import DifferentialGeometry.Geometry.Comparison.Variation.FirstVariation.Basic
 import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 
-/-!
-# IMS04 / G4c（S-A10-BOUNDARY, suffix `_BD`）：`PrescribedCuspMeridian.loop` 处处正则
-
-`PrescribedCuspMeridian.geodesic`（`torusMetric` 下的 geodesic）+ `embedded`（单射）⇒ `loop'(s) ≠ 0`
-处处成立。曲率估计（`riemannianCurveCurvature` 的 `σ⁻¹`、unit tangent 光滑性）需要这一点：
-geodesic 的 speed 为常数（`d/ds g(γ',γ') = 2 g(D γ', γ') = 0`），speed = 0 则 `γ' ≡ 0`，
-`γ` locally constant ⇒ 常值，与 `embedded` 矛盾。
--/
-
 set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology Set
@@ -18,9 +9,9 @@ open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
 open DifferentialGeometry.Geometry.Riemannian.Variation
 open DifferentialGeometry.Geometry.Riemannian.Geodesic
 open scoped Manifold ContDiff
-namespace GC.LongTime
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
-open GC.Endpoint DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.RicciFlow.Surgery.Topology
 
 section Generic
 
@@ -28,7 +19,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-/-- geodesic 的 speed² 是常数。 -/
 theorem inner_velocity_const_of_isGeodesic_BD (g : SmoothRiemannianMetric I M) {γ : ℝ → M}
     (hγ : ContMDiff 𝓘(ℝ, ℝ) I ∞ γ) (hgeo : IsGeodesic (I := I) g γ) (s : ℝ) :
     g.inner (γ s) (mfderiv 𝓘(ℝ, ℝ) I γ s 1) (mfderiv 𝓘(ℝ, ℝ) I γ s 1) =
@@ -52,8 +42,6 @@ theorem inner_velocity_const_of_isGeodesic_BD (g : SmoothRiemannianMetric I M) {
   exact is_const_of_deriv_eq_zero hdiff hzero s 0
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M] in
-/-- `ℝ → M` 光滑曲线速度处处为 `0` ⇒ locally constant（`Topology/Diffeomorph/Product.lean` 里
-同名 private 引理的 `V = ℝ` 版本，原样搬运）。 -/
 theorem isLocallyConstant_of_mfderiv_eq_zero_BD [IsManifold I 1 M] {f : ℝ → M}
     (hf : MDifferentiable 𝓘(ℝ, ℝ) I f) (hz : ∀ r, mfderiv 𝓘(ℝ, ℝ) I f r = 0) :
     IsLocallyConstant f := by
@@ -81,7 +69,6 @@ theorem isLocallyConstant_of_mfderiv_eq_zero_BD [IsManifold I 1 M] {f : ℝ → 
   filter_upwards [hopen.mem_nhds hxmem] with r hr
   exact e.injOn hr.1 hxU hr.2
 
-/-- 嵌入的 geodesic 圈速度处处非零：speed 常数；为 `0` 则 `γ` 常值，与单射矛盾。 -/
 theorem loop_velocity_ne_zero_BD (g : SmoothRiemannianMetric I M) (loop : freeLoop M)
     (hs : ContMDiff 𝓘(ℝ, ℝ) I ∞ (loopLift loop)) (hgeo : IsGeodesic (I := I) g (loopLift loop))
     (hemb : Topology.IsEmbedding loop) (s : ℝ) :
@@ -115,12 +102,11 @@ theorem loop_velocity_ne_zero_BD (g : SmoothRiemannianMetric I M) (loop : freeLo
 
 end Generic
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g} {K : ℕ}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
   {cores : PersistentHyperbolicCores F K}
 
-/-- **G4c**：`PrescribedCuspMeridian.loop` 的速度（`torusMetric` 下）处处非零。 -/
 theorem PrescribedCuspMeridian.loop_velocity_ne_zero_BD (M : PrescribedCuspMeridian cores)
     (s : ℝ) : mfderiv 𝓘(ℝ, ℝ) torusModel (loopLift M.loop) s 1 ≠ 0 :=
-  GC.LongTime.loop_velocity_ne_zero_BD _ M.loop M.smooth M.geodesic M.embedded s
+  DifferentialGeometry.RicciFlow.LongTime.loop_velocity_ne_zero_BD _ M.loop M.smooth M.geodesic M.embedded s
 
-end GC.LongTime
+end DifferentialGeometry.RicciFlow.LongTime

@@ -1,23 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldTwoConeCorner
 
-/-!
-# The swap of the two cones
-
-Lane A4b3 (design `docs/geometrization/handoffs/20261004-design-a4-cone-fold.md`, §2, two-cone
-shapes). For a shape with a second cone (`θ₂ > 0`) the swapped shape `σ.swap hθ` has the angles
-`(θ₂, θ₁)`; it has the same width `W` and the same constant `K`, and the anti-holomorphic
-isometry `swapPt z = W - z̄` carries the triangle of `σ` onto that of the swap, exchanging the
-vertices (`swap_vertexOne`, `swap_vertexTwo`), the walls `0 ↔ 1` and fixing the circle wall
-(`swap_wallSide_zero/one/two`, `swap_refl_zero/one/two`). Disc coordinates are conjugated
-(`coneDisc_swapPt`), so the virtual heights are exchanged (`swap_etaOne`, `swap_etaTwoC`), and
-under the target mirror `u ↦ -ū` the wall-1 bridge of the swap is the wall-0 bridge of `σ`
-(`swap_bridgeOne`), and on the triangle the two-cone wall-2 bridges correspond
-(`swap_bridgeTwoC`, from equal moduli and the common sign of the wall functions). Maps of the
-form `-conj ∘ g ∘ swapPt` have the regularity and the Jacobian of `g` (`contDiffAt_mirror`,
-`det_fderiv_mirror`): this is how the corner at `v₂` is obtained from the corner at `v₁` of the
-swap.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -25,7 +7,7 @@ noncomputable section
 open Complex Filter
 open scoped ComplexConjugate ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 theorem outerBridge_neg_b (K y η w q : ℝ) :
     outerBridge K (-(3 / 2)) y η w q = -conj (outerBridge K (3 / 2) y η w q) := by
@@ -322,8 +304,6 @@ theorem swap_bridgeTwoC {z : ℂ} (hz : z ∈ σ.domTwoC) (hz' : σ.swapPt z ∈
   rw [innerCofactor_eq, innerCofactor_eq, hC', ← hC, Real.sqrt_mul hC0, Real.sqrt_mul hC0]
   linear_combination (Real.sqrt C) * key.symm
 
-/-! ### Mirrored maps -/
-
 theorem contDiffAt_mirror {g : ℂ → ℂ} {z : ℂ} (hg : ContDiffAt ℝ ∞ g (σ.swapPt z)) :
     ContDiffAt ℝ ∞ (fun w => -conj (g (σ.swapPt w))) z := by
   have hs : ContDiffAt ℝ ∞ σ.swapPt z :=
@@ -357,4 +337,4 @@ end Swap
 
 end ConeShape
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

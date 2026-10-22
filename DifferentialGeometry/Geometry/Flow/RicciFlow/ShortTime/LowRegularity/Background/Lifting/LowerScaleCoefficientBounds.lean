@@ -6,11 +6,10 @@ import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.PalatiniDecomp
 
 noncomputable section
 
-
 open Bundle Manifold MeasureTheory Set DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
-namespace DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Analysis.Parabolic
@@ -24,7 +23,7 @@ open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.Connection
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.PDE.DeTurck.RicciLinearization
+open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
 open LieCorrectionZeroFiberOperators
 
@@ -268,7 +267,6 @@ private theorem topNorm_le
       (fun j _ => sq_nonneg _) hmem).trans hP
   nlinarith [norm_nonneg (iteratedCovGrad (I := I) g 0 2 3 P)]
 
-
 theorem exists_deTurckLieConnectionDifferenceDerivCoeffField_background_difference_jet_two_tame_bound
     (hDim : Module.finrank ℝ E = 3)
     (g₀ gB : SmoothRiemannianMetric I M)
@@ -307,7 +305,6 @@ theorem exists_deTurckLieConnectionDifferenceDerivCoeffField_background_differen
     Combinatorics.antidiagonalTupleGrid] using
       hpt g₁ P htie hδ_le hδ_nonneg hbound i x
 
-
 theorem exists_deTurckLieCovariantDerivativeInsertion_backgroundDifference_covariantJetNormSq_two_tame_bound
     (hDim : Module.finrank ℝ E = 3)
     (g₀ gB : SmoothRiemannianMetric I M)
@@ -345,7 +342,6 @@ theorem exists_deTurckLieCovariantDerivativeInsertion_backgroundDifference_covar
   simpa only [lowJetGrid, Combinatorics.antidiagonalTupleGridWindow,
     Combinatorics.antidiagonalTupleGrid] using
       hpt g₁ P htie hδ_le hδ_nonneg hbound i x
-
 
 private theorem insertion_tame_square (s c b₀ b₁ b a : ℝ) :
     s ^ 2 * (c * (b₀ + b₁ * a) * b) ^ 2 =
@@ -616,7 +612,6 @@ private theorem bgAmix_eq
                 (lieCorrectionZeroMixedConnectionTraceOutputSwapPermutation * lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne))) by module,
     h0, h1]
 
-
 private theorem amixHalf_tame
     (hDim : Module.finrank ℝ E = 3)
     (g₀ gB : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
@@ -761,7 +756,6 @@ private theorem amixHalf_tame
       simp only [Ob, Mb, Nb, Qb, B]
       ring
 
-
 theorem exists_lieCorrectionZeroMixedConnection_backgroundDifference_covariantJetNormSq_two_tame_bound
     (hDim : Module.finrank ℝ E = 3)
     (g₀ gB : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
@@ -849,7 +843,6 @@ private theorem bgCorrection_eq
     ← deTurckLieConnectionDifferenceDerivCoeffField_add_deTurckLieCovariantDerivativeInsertionField,
     lieCorrectionZero_decomp, lieCorrectionZero_decomp]
   abel
-
 
 private theorem bgCorrectionFam_tame
     (hDim : Module.finrank ℝ E = 3)
@@ -1037,7 +1030,6 @@ theorem exists_lowOrderPathIntegrand_backgroundDifference_covariantJetNormSq_two
   intro T δ hδ_le hδ_nonneg hδ hδZ R A hR hA hT2 hT3 s hs
   simpa only [bgCorrectionFam] using
     hcorr T hδ_le hδ_nonneg hδ hδZ R A hR hA hT2 hT3 s hs
-
 
 private theorem bgCorrectionFam_h2
     (hDim : Module.finrank ℝ E = 3)
@@ -1240,7 +1232,6 @@ private theorem bgCorrectionInt_h2
     hcoeff
   simpa only [bgCorrectionInt] using hpath
 
-
 theorem exists_lowOrderPathIntegral_backgroundDifference_covariantJetNormSq_two_bound
     (hDim : Module.finrank ℝ E = 3)
     (g₀ gB : SmoothRiemannianMetric I M)
@@ -1287,7 +1278,6 @@ private theorem fixedBackground_h2
   refine ⟨Real.sqrt Q, Real.sqrt_nonneg _, ?_⟩
   rw [Real.sq_sqrt hQ]
 
-
 private theorem bgCorrection_tame
     (hDim : Module.finrank ℝ E = 3)
     (g₀ gB : SmoothRiemannianMetric I M)
@@ -1320,7 +1310,6 @@ private theorem bgCorrection_tame
     (lt_of_le_of_lt hδ_le hδ₀) hδ hδZ (B0 R + B1 R * A)
   intro s hs
   exact hfam T hδ_le hδ_nonneg hδ hδZ R A hR hA hT2 hT3 s hs
-
 
 theorem exists_lowerScaleZeroCoefficient_backgroundDifference_covariantJetNormSq_two_tame_bound
     (hDim : Module.finrank ℝ E = 3)
@@ -1657,6 +1646,6 @@ theorem exists_lowerScaleFirstOrderAction_background_bounds
   · intro W D hD hW
     exact hlow L W (B A) D hBA hD hL hW
 
-end DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 end

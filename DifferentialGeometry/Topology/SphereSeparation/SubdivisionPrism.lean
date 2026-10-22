@@ -113,13 +113,10 @@ theorem standardSimplexPositiveContraction_fillsCycle
   rw [← Category.assoc, hz, zero_comp, zero_add] at h
   simpa only [Category.assoc, Nat.add_comm] using h.symm
 
-
-
 noncomputable def standardSimplexIdentitySingularSimplex (n : ℕ) :
     (TopCat.toSSet.obj (TopCat.of (Convexity.StdSimplex ℝ (Fin (n + 1))))) _⦋n⦌ :=
   ((TopCat.of (Convexity.StdSimplex ℝ (Fin (n + 1)))).toSSetObjEquiv _).symm
     (ContinuousMap.id _)
-
 
 noncomputable def singularSimplexRealizationMap
     (X : TopCat) {n : ℕ} (s : (TopCat.toSSet.obj X) _⦋n⦌) :
@@ -173,7 +170,6 @@ theorem ι_standardSimplex_comp_singularSimplexRealizationMap
       (TopCat.toSSet.obj X).ιChainComplex (R := ModuleCat.of ℤ ℤ) s := by
   rw [SSet.ι_chainComplexMap_f,
     toSSet_map_standardSimplexIdentitySingularSimplex]
-
 
 noncomputable def signedBarycentricSubdivisionDifference (X : TopCat) :
     PrismChains X ⟶ PrismChains X :=

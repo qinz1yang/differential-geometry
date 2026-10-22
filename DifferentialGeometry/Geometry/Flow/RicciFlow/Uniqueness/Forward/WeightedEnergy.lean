@@ -5,7 +5,7 @@ import DifferentialGeometry.Analysis.Integration.Measure.Family.DominatedIntegra
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Analysis DifferentialGeometry.Analysis.ODE
@@ -156,4 +156,4 @@ theorem forward_unique_on_Ioo_of_uniform_bounds_of_dominated_density_tendsto_zer
   · filter_upwards [hzero] with x hx
     simpa only [mul_zero] using hx.const_mul (η x ^ 2)
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

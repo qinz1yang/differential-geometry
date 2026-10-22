@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapPlane
 import DifferentialGeometry.Geometry.Metric.Approximation.SplittingRank
 import DifferentialGeometry.Geometry.Fibration.ActualSlimRawAlignment
+
 set_option autoImplicit false
 noncomputable section
 open Bundle Set Function Manifold Metric
@@ -11,7 +12,7 @@ open DifferentialGeometry.Geometry.Collapse.EdgeCapProduct
 open DifferentialGeometry.Geometry.Collapse.EdgeCapCarrier
 open DifferentialGeometry.Geometry.Collapse.EdgeCapSplitting
 open DifferentialGeometry.Geometry.Collapse.EdgeCapPlane
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 attribute [local instance] capExampleSigma capExampleMetricSpace capExampleEDist

@@ -1,14 +1,15 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.RoundCoverVolume
 import DifferentialGeometry.Topology.FundamentalGroup.HomotopyEquiv
+
 set_option autoImplicit false
 noncomputable section
 open Set MeasureTheory
 open scoped Manifold ContDiff ENNReal
-namespace GC.GeneralFlow
+namespace DifferentialGeometry.RicciFlow.Surgery
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
@@ -90,4 +91,4 @@ theorem spatialRound_volume_lower_div_fundamental_degree
     exact hvolZ.trans hlower
   exact (ENNReal.mul_le_mul_iff_right hB0 ENNReal.ofReal_ne_top).mp hchain
 
-end GC.GeneralFlow
+end DifferentialGeometry.RicciFlow.Surgery

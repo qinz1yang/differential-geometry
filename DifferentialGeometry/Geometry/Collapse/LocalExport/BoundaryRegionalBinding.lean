@@ -3,37 +3,13 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPointData
 import DifferentialGeometry.Geometry.Collapse.BoundaryScale.VolumeLowerEverywhere
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorOrientation
 
-/-!
-# LC88 / BCP04, packet P5 → P6: binding of the shared regionalised kernel to `(W°, d_ĝ)` (BDRY-5)
-
-Review 45 §3.3 (binding route: ONE shared regionalised kernel). The kernel
-`exists_regional_chartFamilyEA_BDRY4` (G17) is a statement about an abstract complete, proper,
-σ-compact, connected, oriented carrier with explicit local data. This module discharges its
-hypotheses on the interior carrier `W° = W.pieceInterior ⊤` (interior atlas, the completed metric
-`ĝ = g°` on `{D ≥ 4}`, `ĝ ≥ g°`), with the ORIGINAL scale `ρ ∘ val` of `W` (never recomputed),
-the regions `U₁ = {D > 10}`, `U₂ = {D ≥ 20}` and the compact candidate envelope `{D ≥ 10}`; every
-radius is budgeted by BCP04.a at one `n` (`8 Lbig ≤ n`):
-
-* `contMDiff_comp_val_BDRY5`, `lipschitzWith_comp_val_completion_BDRY5`: smoothness and the
-  Lipschitz bound of `ρ ∘ val` for `d_ĝ` (`d_g ≤ d_ĝ`);
-* `ofReal_ten_lt_of_near_BDRY5`, `margin_completion_BDRY5`: the margin of LFR44's witnesses
-  (`p ∈ U₂`, `d_ĝ(a, p) < Δρ(a)` ⇒ `a ∈ U₁`, for `13Δ ≤ 10n`);
-* `sectional_of_normalized_buffer_BDRY5`, `regional_point_data_BDRY5`: the buffer, the volume of
-  the unit ball of `ρ⁻² ĝ` and the derivative bounds at `q ∈ U₁`, from BSA06 at `(q, ρ(q))`
-  through G11's pair data;
-* `model_completion_BDRY5`: the collapsed model of quality `σ` at `q ∈ U₁` (G15, first-hit
-  witness `r = r_q(w) < 2ρ(q)`, the `g`-buffer from BSA06);
-* `exists_interior_chartFamilyEA_BDRY5`: the kernel on `(W°, d_ĝ)` — a `ChartFamilyEOn` with
-  circle adapted packets, centres in `U₁`, covers of `U₁`/`U₂`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Manifold Bundle Filter
 open scoped ContDiff Manifold Topology ENNReal NNReal
-open DifferentialGeometry GC.Endpoint GC.MetricGeometry DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Comparison.Toponogov
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -55,12 +31,10 @@ variable (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
   (ĝ : SmoothRiemannianMetric (𝓡 3) (W.pieceInterior ⊤))
 
 omit [ConnectedSpace W.Carrier] in
-/-- The original scale read on `W°` (interior atlas) is smooth. -/
 theorem contMDiff_comp_val_BDRY5 {ρ : W.Carrier → ℝ} (hρ : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ ρ) :
     ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ (fun x : W.pieceInterior ⊤ => ρ x) :=
   hρ.comp (isLocalDiffeomorph_pieceInterior_val W ⊤).contMDiff
 
-/-- A scale `Λ`-Lipschitz for `d_g` is `Λ`-Lipschitz for `d_ĝ` on `W°` when `ĝ ≥ g°`. -/
 theorem lipschitzWith_comp_val_completion_BDRY5
     (hle : ∀ (x : W.pieceInterior ⊤) (v : TangentSpace (𝓡 3) x),
       (pieceInteriorMetric W g ⊤).inner x v v ≤ ĝ.inner x v v)
@@ -74,8 +48,6 @@ theorem lipschitzWith_comp_val_completion_BDRY5
   exact (hlip x y).trans (mul_le_mul' (le_of_eq rfl)
     (riemannianEDistOf_val_le_completion_BDRY1 W g ĝ hle x y))
 
-/-- **Margin.** A point `v` of `W°` that is `V ρ_v`-close for `d_ĝ` to a point `z` with
-`D(z) ≥ 10 + m` has `D(v) > 10`, by BCP04.a at `v` and `13 V ≤ m n` (`ĝ ≥ g°`). -/
 theorem ofReal_ten_lt_of_near_BDRY5
     (hle : ∀ (x : W.pieceInterior ⊤) (v : TangentSpace (𝓡 3) x),
       (pieceInteriorMetric W g ⊤).inner x v v ≤ ĝ.inner x v v)
@@ -123,8 +95,6 @@ theorem ofReal_ten_lt_of_near_BDRY5
           rw [← ENNReal.ofReal_add (by norm_num) hm.le]
   exact (lt_irrefl _) (hz.trans_lt hlt)
 
-/-- **The margin of the kernel on `(W°, d_ĝ)`**: `p ∈ U₂ = {D ≥ 20}`, `d_ĝ(a, p) < Δ ρ(a)` ⇒
-`a ∈ U₁ = {D > 10}`, for `13 Δ ≤ 10 n` and BCP04.a. -/
 theorem margin_completion_BDRY5
     (hle : ∀ (x : W.pieceInterior ⊤) (v : TangentSpace (𝓡 3) x),
       (pieceInteriorMetric W g ⊤).inner x v v ≤ ĝ.inner x v v)
@@ -150,8 +120,6 @@ theorem margin_completion_BDRY5
   exact hp
 
 omit [ConnectedSpace W.Carrier] in
-/-- A buffer of `ρ⁻² g` on the normalized ball of radius `n/4` gives `sec_g ≥ -(Lρ)⁻²` on
-`B_g(p, Lρ)` for `0 < L ≤ n/4`. -/
 theorem sectional_of_normalized_buffer_BDRY5 {p : W.Carrier} {r n L : ℝ} (hr : 0 < r)
     (hsec : ∀ y ∈ riemannianBallOf (normalizedCenterMetric g r hr) p (n / 4),
       SectionalBoundedBelowAt (normalizedCenterMetric g r hr) y (-((n / 4) ^ 2)⁻¹))
@@ -174,11 +142,6 @@ theorem sectional_of_normalized_buffer_BDRY5 {p : W.Carrier} {r n L : ℝ} (hr :
     exact mul_le_mul_of_nonneg_right hLn hr.le
   linarith
 
-/-- **Per-point analytic data on the completion.** At `q ∈ W°` with `D(q) > 5`, BCP04.a at
-`(q, r)` and BSA06's clauses at `(q, r)` (volume ratio `≥ v`, buffer of `r⁻² g` on the normalized
-ball of radius `n/4`, derivative bounds for `2R + 2 < n`), with `8 Lbig ≤ n`, `8 ≤ n`:
-the buffer `sec_ĝ ≥ -(Lr)⁻²` on `B_ĝ(q, Lr)` (`0 < L ≤ Lbig`), the volume of the unit ball of
-`r⁻² ĝ` is `≥ v`, and the derivative bounds of `r⁻² ĝ` hold for `R ≤ Lbig`. -/
 theorem regional_point_data_BDRY5
     (heq : ∀ x : W.pieceInterior ⊤, ENNReal.ofReal 4 ≤ distanceToBoundary W g x →
       ĝ.inner x = (pieceInteriorMetric W g ⊤).inner x)
@@ -231,12 +194,6 @@ theorem regional_point_data_BDRY5
     exact hpd.2.2.1 K (Aprof R) (fun k' hk' y' hy' => hder R hR (by linarith) k' hk' y' hy')
       k hk y hy
 
-/-- **The collapsed model at eligible points of the completion** (G15 + first-hit witness + the
-BSA06 buffer). For `0 < σ < 1` there are `w₀, L₀` such that, for the ORIGINAL scale `ρ` with the
-LC02 lower bound `r_p(w)/2 < ρ(p)` (`w < w₀`), BCP04.a, BSA06's normalized buffer of radius `n/4`
-and `8 L₀ ≤ n`, every `q ∈ W°` with `D(q) > 5` carries a Kleiner–Lott `σ`-map of
-`(W°, ρ(q)⁻¹ d_ĝ, q)` to a complete proper model of dimension `≤ 2` with nonnegative four-point
-comparison and segments. -/
 theorem model_completion_BDRY5 {σ : ℝ} (hσ : 0 < σ) (hσ1 : σ < 1) :
     ∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < 4 * Real.pi / 3 ∧ ∃ L₀ : ℝ, 4 ≤ L₀ ∧
       ∀ (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
@@ -279,14 +236,6 @@ theorem model_completion_BDRY5 {σ : ℝ} (hσ : 0 < σ) (hσ1 : σ < 1) :
   exact hmodel W g ĝ hcomp heq ρ hρ hbcp hnL hn16 q hq hw
     hww hpos (by linarith only [hfirst q.val]) hvol hsec
 
-/-- **Binding of the shared regionalised kernel to `(W°, d_ĝ)` (P5 → P6).** The kernel
-`exists_regional_chartFamilyEA_BDRY4` applied to the interior carrier `W° = W.pieceInterior ⊤`
-(interior atlas, the metric `ĝ`, complete, `= g°` on `{D ≥ 4}`, `≥ g°`; orientation from
-`W.orientation`), the ORIGINAL scale `ρ ∘ val` (smooth, `Λ`-Lipschitz for `g`, LC02 lower bound
-`r(w)/2 < ρ`), the regions `U₁ = {D > 10}`, `U₂ = {D ≥ 20}`, the candidate envelope `{D ≥ 10}`,
-and BSA06's clauses at one `n` with `8 Lbig ≤ n`, `13 Δ ≤ 10 n`, `16 ≤ n`. Parameter prefix =
-the kernel's, with `0 < σ` and `∃ w₀, ∀ w < w₀` (G15's model threshold) in place of `v, A`
-(`v = w'/(24 ∫ sinh²)`, `A R = 2^(K+2) C_A(K, 2R+2, w')`, `w' = w/(2(1 + 2/Λ)³)`). -/
 theorem exists_interior_chartFamilyEA_BDRY5
     {σs : ℝ} (hσs : 0 < σs) (hσs1 : σs ≤ 1 / 100) (K : ℕ) (hK : 5 ≤ K) (A : ℝ → ℝ) :
     ∃ a₂ : ℝ, 0 < a₂ ∧ ∀ γ : ℝ, 0 < γ → γ < 1 / 10 → ∃ β₀ : ℝ, 0 < β₀ ∧ β₀ ≤ a₂ ∧

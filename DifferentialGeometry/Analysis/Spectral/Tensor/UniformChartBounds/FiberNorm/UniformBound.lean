@@ -1,6 +1,7 @@
 import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.FiberNorm.ChartBound
 import DifferentialGeometry.Analysis.Integration.Measure.Family.Basic
 import Mathlib.Topology.Order.Compact
+
 open DifferentialGeometry.TensorMetric
   (fiberNormSqSummand
     riemannianFiberNormSq)
@@ -9,7 +10,6 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
-
 
 open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff BigOperators

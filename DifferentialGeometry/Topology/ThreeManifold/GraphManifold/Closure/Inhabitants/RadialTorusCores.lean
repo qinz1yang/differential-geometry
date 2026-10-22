@@ -1,15 +1,14 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.RadialTorusCuspFaces
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.RadialTorusCuspFaces
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold.Assembly.FC39P0.X135Radial
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X135Radial
 
 local instance carrierCharts_CuspFunctions :
     ChartedSpace (EuclideanHalfSpace 3) carrier.Carrier := by
@@ -94,9 +93,9 @@ theorem cuspEnd_map_false (t : Torus) :
     cuspPiece.map (cuspEnd false t) = boundary.torusMap 0 t := by
   rw [boundary_torusMap]
   apply Subtype.ext
-  change cliffordSeamMap.{0} (t, -((Assembly.iccEnd false).val / 4)) =
+  change cliffordSeamMap.{0} (t, -((GraphManifold.iccEnd false).val / 4)) =
     cliffordSeamMap.{0} (t, -halfZero.val 0)
-  norm_num [Assembly.iccEnd, halfZero, GC.Endpoint.halfPoint]
+  norm_num [GraphManifold.iccEnd, halfZero, DifferentialGeometry.Topology.ThreeManifold.halfSpacePoint]
 
 theorem cuspEnd_map_range (b : Bool) :
     range (fun t => cuspPiece.map (cuspEnd b t)) =
@@ -135,7 +134,7 @@ theorem cusp_internal_eq :
   · intro hp
     exact (sub_eq_zero.mp hp.2).symm
 
-def radialCuspCores : Assembly.FC39P0.CuspCores carrier boundary where
+def radialCuspCores : GraphManifold.FC39P0.CuspCores carrier boundary where
   ports := boundary_exhausted
   piece := fun _ => cuspPiece
   product := fun _ => cuspPieceProduct
@@ -181,4 +180,4 @@ theorem radialCuspCores_piece : radialCuspCores.piece 0 = cuspPiece := rfl
 
 theorem radialCuspCores_product : radialCuspCores.product 0 = cuspPieceProduct := rfl
 
-end GC.GraphManifold.Assembly.FC39P0.X135Radial
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X135Radial

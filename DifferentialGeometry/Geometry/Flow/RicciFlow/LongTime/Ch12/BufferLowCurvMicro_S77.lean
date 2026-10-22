@@ -1,32 +1,21 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.BufferLowCurv_S77
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.MicroWholeBallShi_O13
 
-/-!
-# CH12-S77, group 1b: slab-end continuity and the micro-scale form of the buffer estimate
-
-* `slab_scalar_near_end_S77`: the scalar of a point on the last slab is continuous up to `s.time`
-  (closed slab), so a bound `R(y, s.time) ≤ M` gives, for each `ε > 0`, a time `t₁ < s.time` of the slab with
-  `R(y, t₁) ≤ M + ε` (to feed `buffer_lowcurv_S77`, whose hypothesis is at a time `t₁ < s.time`).
-* `buffer_lowcurv_micro_S77`: at micro scale (`ρ < Λ · nominalRadius` of a recent event), the neck threshold
-  condition `neckRadius(s.time)⁻² ≤ M` is automatic for `M = C₀ / ρ²`, `C₀ ≥ 1`
-  (`micro_scale_le_neckRadius_O13` with `c = 1`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter
-open DifferentialGeometry DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open scoped Manifold ContDiff NNReal Topology
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ}
 
 theorem slab_scalar_near_end_S77 (s : RegularSlice F.observation)
     (y : ((sliceHistoryR_O3 F s).stage (Fin.last (sliceHistoryR_O3 F s).eventCount)).Carrier)
@@ -49,7 +38,7 @@ theorem slab_scalar_near_end_S77 (s : RegularSlice F.observation)
   obtain ⟨t₁, h1, h2⟩ := (hnear'.and (Ioo_mem_nhdsLT hlt)).exists
   exact ⟨t₁, h2.1.le, h2.2, h1.le⟩
 
-theorem buffer_lowcurv_micro_S77 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ) (Ctime : ℝ≥0)
+theorem buffer_lowcurv_micro_S77 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ) (Ctime : ℝ≥0)
     (hP2 : P2_O2 Hp Ctime) (Λ : ℝ) (hΛ : 0 < Λ) :
     ∃ T : ℝ, 0 < T ∧ ∀ s : RegularSlice F.observation, T ≤ s.time → ∀ ρ : ℝ, 0 < ρ →
       (∃ n, ∃ i : Fin (F.tower.history n).eventCount, ∃ h,
@@ -78,4 +67,4 @@ theorem buffer_lowcurv_micro_S77 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ) 
       _ ≤ C₀ / ρ ^ 2 := by gcongr
   exact buffer_lowcurv_S77 Hp s Ctime hP2 (by positivity) hq hlt ht₁ first hle y A hy htime
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

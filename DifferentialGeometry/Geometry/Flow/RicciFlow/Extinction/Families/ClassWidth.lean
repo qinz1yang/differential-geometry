@@ -8,7 +8,7 @@ open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+namespace DifferentialGeometry.RicciFlow.Extinction.Families
 
 open Surgery.Topology CurveShortening
 
@@ -208,4 +208,4 @@ theorem rfs_smooth_class_width (B : RicciBackground (I := I) (M := Q) D a b)
       mul_nonneg (areaIntegratingFactor_pos B.family t v).le hW
     exact ⟨mul_pos (mul_pos (by norm_num) Real.pi_pos) hpositive, by linarith⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+end DifferentialGeometry.RicciFlow.Extinction.Families

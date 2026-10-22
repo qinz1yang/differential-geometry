@@ -2,39 +2,15 @@ import DifferentialGeometry.Geometry.Metric.Approximation.ZeroStratumSmallCoreCo
 import DifferentialGeometry.Geometry.Metric.Approximation.MultipleEndsBlowdown
 import DifferentialGeometry.Geometry.Metric.Scaling.RescaleComposition
 
-/-!
-# Multiple-ended models and the selected model with at most one end (LC75, LC77)
-
-Blueprint `master207A.tex`, LC75 (`lem:collapse-model-line-cone`, lines 24436–24478) and LC77
-(`thm:collapse-selected-model-one-end`, lines 24531–24557).
-
-* LC75 (adapter): a proper geodesic space with nonnegative four-point comparison and two
-  distinct unbounded components outside a compact set is isometric to `ℝ × Y` with `Y` compact
-  (the zero slice meeting the compact set), and the SAME supplied LC21 cone, approximated by
-  the globally rescaled model at every large scale, is pointed isometric to `(ℝ, 0)`. Both
-  kernels already exist (`exists_isometryEquiv_real_prod_compact_of_unbounded_components`,
-  `exists_isometryEquiv_real_of_rescaled_approximations`); the adapter states the row as one
-  theorem.
-* LC77 (metric kernel, per selected center): for every `0 < β₁ < 1` there are `δℓ, Λℓ > 0`
-  such that, at a center `i` whose ball `B(i, r_i)` meets the LC16 zero stratum and on which the
-  scale ratio `r_i / ρ(q)` is at least `Λℓ`, with LC76's curvature data at scale `r_i` and an
-  actual pointed `δ`-map (`δ < δℓ`) from `(X, r_i⁻¹ d, i)` to the SAME supplied cone of a
-  nonnegatively curved proper geodesic model `N`, the model `N` has at most one end. The
-  selection version takes the LC64 selection, where LC62 supplies the scale ratio from
-  `T ≥ 20 Λℓ`.
--/
-
 set_option autoImplicit false
 
 open Set Metric Real
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 universe u v w
 
-/-- **LC75 (adapter).** A multiple-ended nonnegatively curved proper geodesic model splits off
-a line with compact factor, and its supplied LC21 cone is pointed isometric to the real line. -/
 theorem multiple_ends_model_splits_and_cone_is_line
     {N : Type w} {C : Type v} [mN : MetricSpace N] [ProperSpace N] [MetricSpace C] [ProperSpace C]
     (n₀ : N) (o : C)
@@ -59,7 +35,6 @@ theorem multiple_ends_model_splits_and_cone_is_line
   exact ⟨⟨Y, mY, y₀, e, hY, hYcomp, hK0⟩,
     exists_isometryEquiv_real_of_rescaled_approximations n₀ o hcone hcomp hsegments hK ha hb hab⟩
 
-/-- **LC77 (metric kernel, one selected center).** -/
 theorem exists_selected_model_one_end_parameter {β : ℕ → ℝ} (hβ : 0 < β 1) (hβone : β 1 < 1) :
     ∃ δℓ Λℓ : ℝ, 0 < δℓ ∧ 0 < Λℓ ∧
       ∀ (X : Type u) [m : MetricSpace X] [CompleteSpace X],
@@ -135,4 +110,4 @@ theorem exists_selected_model_one_end_parameter {β : ℕ → ℝ} (hβ : 0 < β
   have hq0 : @splittingRank.{u, 0} X (m.rescale (ρ q)⁻¹ (inv_pos.mpr hρq)) q β 3 = 0 := hqZ
   omega
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

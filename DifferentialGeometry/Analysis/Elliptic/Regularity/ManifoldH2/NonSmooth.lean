@@ -6,7 +6,6 @@ import DifferentialGeometry.Analysis.Elliptic.Operator.VariationalLaplacian
 import DifferentialGeometry.Analysis.Sobolev.Chart.Defs
 import Mathlib.MeasureTheory.Function.LpSeminorm.Basic
 
-
 noncomputable section
 
 open Bundle Manifold Set MeasureTheory Filter Topology Function

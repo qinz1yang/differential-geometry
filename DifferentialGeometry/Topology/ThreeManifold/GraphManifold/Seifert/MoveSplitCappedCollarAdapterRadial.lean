@@ -1,12 +1,6 @@
-import
-DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedCollarAdapterScalar
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedCollarAdapterScalar
 import DifferentialGeometry.Topology.Diffeomorph.Radial
 import DifferentialGeometry.Topology.Homeomorph.Ball
-
-/-!
-The scalar compression acts on polar radius and extends smoothly across zero because it is the
-identity there. The resulting actual plane diffeomorphism preserves the closed radius-three disc.
--/
 
 set_option autoImplicit false
 
@@ -16,7 +10,7 @@ open Set Metric TopologicalSpace
 open DifferentialGeometry
 open scoped Manifold ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 private local instance : Fact (Module.finrank ℝ ℂ = 1 + 1) := ⟨by simp⟩
 
@@ -120,4 +114,4 @@ theorem exists_ambientCollarCompression {k : ℝ} (hk : 0 < k) (hk1 : k ≤ 1) :
   exact R.toHomeomorph.image_closedBall_of_image_sphere_eq_of_map_center
     (by norm_num) (by norm_num) hsphere (hRf 0 (by norm_num))
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

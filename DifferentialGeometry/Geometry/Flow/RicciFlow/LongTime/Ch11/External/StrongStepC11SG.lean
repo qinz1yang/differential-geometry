@@ -1,36 +1,18 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.External.StrongChainJoinC12X
 
-/-!
-# Strong-invariant maintenance along one prepared step (C11SG, S16 producer)
-
-Producer spec v2 §3.5 (successor `hstrong`): the `strong` field of `PreparedSpatialState` is
-maintained by a step on the old window `t < E` (from the old state through `SamePresentation`
-(TA) and `restrict` (TB⁻¹)) and on the new window `E ≤ t < B` (from the old class
-`strongControl` on the extended old native `Kplus`, through the affine prefix (TC)).
-
-All statements here are about plain histories (no `PreparedSpatialState`), so the file only
-imports the ch12 chain layer.
-
-* `StrongAtC11SG X ε C1 C2 t x` is the body of the `strong` field at one point `(t, x)`;
-* `strongAt_transport_C11SG`: stage-level transport (witness, constants enlarged, neck clause);
-* `strongAt_of_slabs_C11SG`: the slab-level output of `strongControl` gives the pointwise clause.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
-namespace GC.GeneralFlow
+namespace DifferentialGeometry.RicciFlow.Surgery
 
 universe u
 
-/-- The body of the `strong` field of `PreparedSpatialState` at a stage index `k`, a real time `τ`
-and a point `x` of the stage `k`. -/
 def StrongAtIdxC11SG (X : ObservedHistory.{u}) (ε C1 C2 : ℝ) (k : Fin (X.eventCount + 1))
     (τ : ℝ) (x : (X.stage k).Carrier) : Prop :=
   ∃ W : SpatialCanonicalWitness (X.stageMetric k τ) ε C1 C2 x,
@@ -40,12 +22,10 @@ def StrongAtIdxC11SG (X : ObservedHistory.{u}) (ε C1 C2 : ℝ) (k : Fin (X.even
         (∀ τ' ∈ Icc (X.time k) τ, G.flow.base.metric τ' = X.stageMetric k τ') ∧
         X.HistoryStrongNeckFull_C12X k G ε x τ
 
-/-- The `strong` field body at a regular time `t` (active stage). -/
 def StrongAtC11SG (X : ObservedHistory.{u}) (ε C1 C2 : ℝ) (t : Icc (0 : ℝ) X.horizon)
     (x : (X.stage (X.activeStage t)).Carrier) : Prop :=
   StrongAtIdxC11SG X ε C1 C2 (X.activeStage t) (t : ℝ) x
 
-/-- The clause only depends on the stage index through equality (point cast along `HEq`). -/
 theorem strongAtIdx_congr_C11SG {X : ObservedHistory.{u}} {ε C1 C2 : ℝ}
     {k k' : Fin (X.eventCount + 1)} (hk : k = k') {τ : ℝ} {y : (X.stage k).Carrier}
     {y' : (X.stage k').Carrier} (hy : HEq y y') (h : StrongAtIdxC11SG X ε C1 C2 k τ y) :
@@ -54,8 +34,6 @@ theorem strongAtIdx_congr_C11SG {X : ObservedHistory.{u}} {ε C1 C2 : ℝ}
   cases eq_of_heq hy
   exact h
 
-/-- **Stage-level transport of the pointwise `strong` clause**: matched stage, metric and point;
-the neck clause transports through the explicit `hneck`; the constants may be enlarged. -/
 theorem strongAtIdx_transport_C11SG {X Y : ObservedHistory.{u}} {kX : Fin (X.eventCount + 1)}
     {kY : Fin (Y.eventCount + 1)} {τX τY : ℝ} (hstage : X.stage kX = Y.stage kY)
     (hmet : HEq (X.stageMetric kX τX) (Y.stageMetric kY τY))
@@ -90,8 +68,6 @@ theorem strongAtIdx_transport_C11SG {X Y : ObservedHistory.{u}} {kX : Fin (X.eve
   obtain ⟨s', G, hG, hN⟩ := himp nk0 hnk0
   exact hneck s' G hG hN
 
-/-- Slab-level statement at a stage index `j` and a real time `τ` (the body of
-`StrongAtC11SG` with `X.activeStage t` and `t` abstracted). -/
 private theorem strongAt_of_slabs_aux (X : RetainedCoreHistory.{u}) {ε C1 C2 q : ℝ}
     (hev : X.EventSlabsStronglyCanonicalFull_C12X ε ε C1 C2 q (Fin.last X.eventCount))
     (hfin : ∀ hfinal : X.time (Fin.last X.eventCount) < X.horizon,
@@ -137,9 +113,6 @@ private theorem strongAt_of_slabs_aux (X : RetainedCoreHistory.{u}) {ε C1 C2 q 
     exact ⟨W, hW, fun nk hnk => ⟨_, (X.toHistory.event i).incoming,
       fun τ' _ => hGm τ', himp ⟨nk, hnk⟩⟩⟩
 
-/-- **Slab level to pointwise**: the output of `strongControl` (event slabs and final slab of `X`
-strongly canonical with full necks above `q`) gives the pointwise clause at every regular time
-`t < X.horizon` and every point of the active stage above `q`. -/
 theorem strongAt_of_slabs_C11SG (X : RetainedCoreHistory.{u}) {ε C1 C2 q : ℝ}
     (hev : X.EventSlabsStronglyCanonicalFull_C12X ε ε C1 C2 q (Fin.last X.eventCount))
     (hfin : ∀ hfinal : X.time (Fin.last X.eventCount) < X.horizon,
@@ -159,10 +132,6 @@ theorem strongAt_of_slabs_C11SG (X : RetainedCoreHistory.{u}) {ε C1 C2 q : ℝ}
     exact hmem.2
   exact strongAt_of_slabs_aux X hev hfin t htH _ hnext hreg x hx
 
-/-! ## New window: the affine prefix (TC) -/
-
-/-- **TC at the pointwise level**: the clause of the extended old native `Kp` at `(k, τ, y)` gives
-the clause of the new full history `J` at `(stageIndex k, τ + c, y)`. -/
 theorem strongAtIdx_affine_C11SG {Kp J : RetainedCoreHistory.{u}} {c : ℝ} {offset : ℕ}
     (A : AffineEventPrefix Kp J c offset (Fin.last Kp.eventCount))
     (hfinal : ∀ t : ℝ, HEq (J.toHistory.stageMetric (Fin.last J.eventCount) (t + c))
@@ -178,9 +147,6 @@ theorem strongAtIdx_affine_C11SG {Kp J : RetainedCoreHistory.{u}} {c : ℝ} {off
   exact ⟨s' + c, A.s16d_slab k G, A.incomingAgree_affine_C12X hfinal k G hagree,
     A.historyStrongNeckFull_affine_C12X k G hN⟩
 
-/-! ## Old window: `SamePresentation` (TA) and `restrict` (TB⁻¹) -/
-
-/-- The stage domain is closed under lowering the time down to the stage start. -/
 theorem stageDomain_of_ge_time_C11SG (X : ObservedHistory.{u}) (k : Fin (X.eventCount + 1))
     {τ τ' : ℝ} (hτ : τ ∈ X.stageDomain k) (h1 : X.time k ≤ τ') (h2 : τ' ≤ τ) :
     τ' ∈ X.stageDomain k := by
@@ -192,7 +158,6 @@ theorem stageDomain_of_ge_time_C11SG (X : ObservedHistory.{u}) (k : Fin (X.event
     simp only [ObservedHistory.stageDomain, Fin.lastCases_castSucc, Set.mem_Ico] at hτ ⊢
     exact ⟨h1, h2.trans_lt hτ.2⟩
 
-/-- **TA at the pointwise level**: along `SamePresentation` (matched stage indices). -/
 theorem strongAtIdx_samePresentation_C11SG {H K : ObservedHistory.{u}} (R : H.SamePresentation K)
     {k : Fin (H.eventCount + 1)} {k' : Fin (K.eventCount + 1)} (hk : k.val = k'.val) {τ : ℝ}
     (hdom : τ ∈ H.stageDomain k) {x : (H.stage k).Carrier} {y : (K.stage k').Carrier}
@@ -215,8 +180,6 @@ theorem strongAtIdx_samePresentation_C11SG {H K : ObservedHistory.{u}} (R : H.Sa
     · exact ObservedHistory.HistoryStrongNeckFull_C12X.of_samePresentation_C12X R hk
         (s16d_castSlab_heq hstage htime G) hxy hN
 
-/-- **TB⁻¹ at the pointwise level**: from `H.restrict b` to `H` (same point: the stages agree
-definitionally). -/
 theorem strongAtIdx_restrict_C11SG (H : ObservedHistory.{u}) (b : Icc (0 : ℝ) H.horizon)
     (k : Fin ((H.restrict b).eventCount + 1)) {τ : ℝ}
     (hdom : τ ∈ (H.restrict b).stageDomain k)
@@ -230,8 +193,6 @@ theorem strongAtIdx_restrict_C11SG (H : ObservedHistory.{u}) (b : Icc (0 : ℝ) 
     (fun τ' hτ' => stageDomain_of_ge_time_C11SG _ k hdom hτ'.1 hτ'.2) hagree,
     H.historyStrongNeckFull_of_restrict_C12X b k G hN⟩
 
-/-- **Old window**: the clause of a prefix `H ⊑ J` at a time `tH` is the clause of `J` at the
-same time (TA along `J.restrict ≅ H`, then TB⁻¹). -/
 theorem strongAt_prefix_C11SG {H J : ObservedHistory.{u}} (hIJ : H.IsPrefixOf J)
     {ε C1 C2 C1' C2' : ℝ} (hC1 : C1 ≤ C1') (hC2 : C2 ≤ C2')
     (tH : Icc (0 : ℝ) H.horizon) (tJ : Icc (0 : ℝ) J.horizon) (htJ : (tJ : ℝ) = tH)
@@ -253,9 +214,6 @@ theorem strongAt_prefix_C11SG {H J : ObservedHistory.{u}} (hIJ : H.IsPrefixOf J)
   refine strongAtIdx_congr_C11SG (J.restrict_activeStage b tR) ?_ h2
   exact (s16d_castPoint_heq hst xH).trans hxy
 
-/-- **New window**: the slab-level output of `strongControl` on the extended old native `Kp`
-(an affine tail of `J`) gives the clause of `J` at every regular time `tJ = t' + c` and every
-point above `q`. -/
 theorem strongAt_newWindow_C11SG {Kp J : RetainedCoreHistory.{u}} {c : ℝ} {offset : ℕ}
     (A : AffineEventPrefix Kp J c offset (Fin.last Kp.eventCount))
     (hhor : J.horizon = Kp.horizon + c)
@@ -285,9 +243,6 @@ theorem strongAt_newWindow_C11SG {Kp J : RetainedCoreHistory.{u}} {c : ℝ} {off
   refine strongAtIdx_congr_C11SG (A.activeStage_shift_eq hhor t').symm ?_ h1
   exact (s16d_castPoint_heq _ xK).trans hxK
 
-/-! ## Assembly for one prepared step -/
-
-/-- The active stage and its time agree on a prefix (the same real time). -/
 theorem prefix_activeTime_eq_C11SG {H J : ObservedHistory.{u}} (hIJ : H.IsPrefixOf J)
     (tH : Icc (0 : ℝ) H.horizon) (tJ : Icc (0 : ℝ) J.horizon) (htJ : (tJ : ℝ) = tH) :
     H.time (H.activeStage tH) = J.time (J.activeStage tJ) := by
@@ -302,7 +257,6 @@ theorem prefix_activeTime_eq_C11SG {H J : ObservedHistory.{u}} (hIJ : H.IsPrefix
   rw [e1, ← J.restrict_activeStage b tR]
   rfl
 
-/-- Final-metric identity of the extended old native in the new full history. -/
 theorem finalMetric_join_C11SG {N J Kp : ObservedHistory.{u}} {a b c : ℝ} (hba : b = a + c)
     (hJ : ∀ t : ℝ, HEq (J.stageMetric (Fin.last J.eventCount) (t + b))
       (N.stageMetric (Fin.last N.eventCount) t))
@@ -318,12 +272,6 @@ theorem finalMetric_join_C11SG {N J Kp : ObservedHistory.{u}} {a b c : ℝ} (hba
   rw [e2] at h2
   exact h1.trans h2.symm
 
-/-- **Maintenance of the `strong` field by one prepared step** (producer spec v2 §3.5).
-Old window `t < E`: the old state's clause through the prefix `H ⊑ J`; new window `E ≤ t < B`:
-the old class `strongControl` output on the extended old native `Kp` (an affine tail of `J`).
-`ρL ρ` are the neck-radius functions of the old / new state, `r` the old radius, `qS` the old
-class's `qStrong`; the constants of the new state are any upper bounds `C1' C2'` of the old state's
-and the old class's. -/
 theorem step_strong_C11SG {H J Kp : RetainedCoreHistory.{u}}
     {c E B r qS ε C1 C2 C1c C2c C1' C2' : ℝ} {offset : ℕ} (ρL ρ : ℝ → ℝ)
     (hHE : H.horizon = E) (hJB : J.horizon = B)
@@ -396,6 +344,6 @@ theorem step_strong_C11SG {H J Kp : RetainedCoreHistory.{u}}
         (pow_le_pow_left₀ hρt.le (hρle t hEt) 2))).trans_lt hx
     exact strongAt_newWindow_C11SG A hhor hfinal hC1c hC2c hev hfin t' t htJ ht'H hregK x hq
 
-end GC.GeneralFlow
+end DifferentialGeometry.RicciFlow.Surgery
 
 end

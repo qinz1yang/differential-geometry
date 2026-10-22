@@ -1,38 +1,22 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySphereCutDrillBoundary
 
-/-!
-# Chapter-14 assembly, L2-relative DRILL (c), part 1: the ports of a drilled carrier as data
-
-Lane ASM-L2c, row DRILL. A carrier `C` with torus ports `E` is drilled along a regular-fibre chart
-`φ`: the retained carrier `K` embeds in `C` by `ι`, with a partial inverse `O` off the closed unit
-tube. The old ports are transported to `K` after one recorded shrinking (`drilledPort`), and the
-new radial torus is appended last (`drilledBoundaryTori`).
-
-* `closedRadius_one_subset_two`, `subset_source_of_avoid_radiusTwo`, `radialCollar_zero`,
-  `radialCollar_target_mem`: the radial collar of the new port lies in the closed radius-two tube.
-* `drilledPort` with `_source`, `_apply`, `_zero`, `_target`, `_boundary`, `_disjoint`.
-* `drilledBoundaryTori` with `_castSucc`, `_last`, `_image`, `_boundary`, `_disjoint_blocks`:
-  the `n + 1` ports and the relative boundary decomposition (blocks, old ports, new port).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 section Radial
 
 variable {C K : CompactCarrier.{u}}
   (φ : PartialDiffeomorph (𝓘(ℝ, ℂ).prod (𝓡 1)) C.model (PlaneLift.{u} × Circle) C.Carrier ∞)
 
-/-- The closed unit tube lies in the closed radius-two tube. -/
 theorem closedRadius_one_subset_two :
     φ '' {p : PlaneLift.{u} × Circle | ‖p.1.down‖ ≤ 1} ⊆
       φ '' {p : PlaneLift.{u} × Circle | ‖p.1.down‖ ≤ 2} := by
@@ -42,7 +26,6 @@ theorem closedRadius_one_subset_two :
   change ‖p.1.down‖ ≤ 2
   linarith
 
-/-- A set off the closed radius-two tube lies in the source of the retained partial inverse. -/
 theorem subset_source_of_avoid_radiusTwo
     (O : PartialDiffeomorph C.model K.model C.Carrier K.Carrier ∞)
     (hOs : O.source = (φ '' {p : PlaneLift.{u} × Circle | ‖p.1.down‖ ≤ 1})ᶜ) {T : Set C.Carrier}
@@ -51,7 +34,6 @@ theorem subset_source_of_avoid_radiusTwo
   intro x hx h
   exact hT hx (closedRadius_one_subset_two φ h)
 
-/-- The zero section of the radial collar is the unit-radius torus. -/
 theorem radialCollar_zero (ι : K.Carrier → C.Carrier)
     (Γ : PartialDiffeomorph halfCollarModel K.model (Torus × EuclideanHalfSpace 1) K.Carrier ∞)
     (hΓ : ∀ p, p ∈ halfCollarSource →
@@ -61,7 +43,6 @@ theorem radialCollar_zero (ι : K.Carrier → C.Carrier)
   change ι (Γ (t, halfZero)) = φ (ULift.up ((1 + 0 / 2) • (t.1 : ℂ)), t.2) at he
   simpa using he
 
-/-- The radial collar of the new port lies over the closed radius-two tube. -/
 theorem radialCollar_target_mem (ι : K.Carrier → C.Carrier)
     (Γ : PartialDiffeomorph halfCollarModel K.model (Torus × EuclideanHalfSpace 1) K.Carrier ∞)
     (hΓs : Γ.source = halfCollarSource)
@@ -87,7 +68,6 @@ section Ports
 
 variable {C K : CompactCarrier.{u}} {n : ℕ}
 
-/-- An old port, shrunk by `δ` and transported to the drilled carrier through `O`. -/
 def drilledPort (E : BoundaryTori C n) (O : PartialDiffeomorph C.model K.model C.Carrier K.Carrier ∞)
     {δ : ℝ} (hδ : 0 < δ) (j : Fin n) :
     PartialDiffeomorph halfCollarModel K.model (Torus × EuclideanHalfSpace 1) K.Carrier ∞ :=
@@ -143,7 +123,6 @@ theorem drilledPort_disjoint (E : BoundaryTori C n) {ι : K.Carrier → C.Carrie
   exact Set.disjoint_left.mp (E.disjoint hij) (drilledPort_target E O hO hδ i hxi)
     (drilledPort_target E O hO hδ j hxj)
 
-/-- **The `n + 1` ports of a drilled carrier**: the transported old ports, then the new port. -/
 def drilledBoundaryTori (E : BoundaryTori C n) {ι : K.Carrier → C.Carrier} (hι : Injective ι)
     {S : Set C.Carrier}
     (hbK : ι '' K.model.boundary K.Carrier = C.model.boundary C.Carrier ∪ S)
@@ -195,7 +174,6 @@ theorem drilledBoundaryTori_image (E : BoundaryTori C n) {ι : K.Carrier → C.C
         range fun t : Torus => Γ (t, halfZero) :=
   appendBoundaryTori_image _ _ _ _ _ _ _ _
 
-/-- **Relative boundary of the drilled carrier**: blocks, transported old ports, new port. -/
 theorem drilledBoundaryTori_boundary (E : BoundaryTori C n) {ι : K.Carrier → C.Carrier}
     (hι : Injective ι) (newC : Torus → C.Carrier)
     (hbK : ι '' K.model.boundary K.Carrier = C.model.boundary C.Carrier ∪ range newC)
@@ -215,7 +193,6 @@ theorem drilledBoundaryTori_boundary (E : BoundaryTori C n) {ι : K.Carrier → 
     (fun j t => drilledPort E O hδ j (t, halfZero)) (drilledPort_zero E O hO hδ hδ1 hsO)
     newC (fun t => Γ (t, halfZero)) hnew hbC hbK
 
-/-- The blocks of the drilled carrier avoid all of its ports. -/
 theorem drilledBoundaryTori_disjoint_blocks (E : BoundaryTori C n) {ι : K.Carrier → C.Carrier}
     (hι : Injective ι) {S : Set C.Carrier}
     (hbK : ι '' K.model.boundary K.Carrier = C.model.boundary C.Carrier ∪ S)
@@ -241,4 +218,4 @@ theorem drilledBoundaryTori_disjoint_blocks (E : BoundaryTori C n) {ι : K.Carri
 
 end Ports
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

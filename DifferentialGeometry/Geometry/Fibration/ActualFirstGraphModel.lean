@@ -3,31 +3,6 @@ import DifferentialGeometry.Geometry.Fibration.ActualEdgeGraphModel
 import DifferentialGeometry.Geometry.Fibration.ActualAdjustmentChoice
 import DifferentialGeometry.Analysis.Calculus.JointCutoffNetwork
 
-/-!
-# TCP05: the model first graph `Φ_i : ℝ² → H` of a circle reference and its early bounds
-
-Blueprint `master207B.tex`, TCP05 (`thm:fibration-actual-first-graph`, B:5518–5598): "Use the own
-block `(a, 1)`, the constant scale coordinate `1`, and for the other circle and slim blocks
-substitute `λ_j(a)` into their original scaled cutoff formulas. Use `F_{s₀}(λ₀(a))` for the
-possible zero block. Unlisted model blocks are zero." For the edge blocks "use the WHOLE joint
-network of FC10 with affine inputs `u_j(a) = λ_j(a)/s_j`, `v(a) = λ_t(a)`".
-
-* `tcpEdgeRows`, `norm_tcpEdgeRows_le`: the linear part of the affine network input
-  (`‖M‖ ≤ √#(Option ι) · r` for rows of norm `≤ r`).
-* `tcpNetwork Δ s`: FC10's joint network with the actual profiles of `𝓔⁰`
-  (`f = edgeCoordinateProfile`, `g = edgeHeightProfile`, `h = cgpEdgeH`, `χ = edgeSumProfile`),
-  `tcpNetwork_bounds`.
-* `tcpModelComponent L Z i S Se Ac cc A1 c1 Bτ cτ`, `tcpModelGraph` (= `Φ_i`): own circle tag
-  `↦ (a, 1)`; listed circle `j ≠ i` (`∈ S`) `↦ scaledCutoffBlock s_j ψ (Ac_j a + cc_j)` (`ψ` the
-  circle bump); listed slim `↦ sgpModelBlock (10⁵Δ) s_j (A1_j a + c1_j)`; listed zero
-  `↦ zeroModelBlock (R₀/ρ(i)) (A1_k a + c1_k)` (scalar blocks lifted by `blockLift_KC3`); edge
-  `j ∈ Se` and `E'` `↦` the corresponding block of `tcpNetwork Δ s (U a)` with
-  `U(a)_j = A1_j a + c1_j`, `U(a)_none = Bτ a + cτ`; scale `↦ (0, 1)`; every other tag `↦ 0`.
-* `contDiff_tcpModelGraph`, `tcpModelGraph_own`, and `tcp05_model_bounds`:
-  `‖DΦ_i‖, ‖D²Φ_i‖ ≤ tcpGraphConst = (N + 3) · tcpBlockBound` with `N = fc07ActiveBound`, an
-  early constant (profiles and FC07's count only).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -37,7 +12,7 @@ open scoped ContDiff Manifold Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-open DifferentialGeometry.Analysis DifferentialGeometry.Analysis.Calculus GC.MetricGeometry
+open DifferentialGeometry.Analysis DifferentialGeometry.Analysis.Calculus DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
@@ -46,8 +21,6 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-/-- The scalar action on a block `ℓ²(ℝ² × ℝ)` is continuous (given directly: the instance search
-for it times out). -/
 local instance instContinuousSMulPlaneBlock_KA6 : ContinuousSMul ℝ (WithLp 2 (ℝ² × ℝ)) :=
   IsBoundedSMul.continuousSMul
 
@@ -55,7 +28,6 @@ section Network
 
 variable {ι : Type*} [Fintype ι]
 
-/-- The linear part `a ↦ (A_o a)_o` of the affine network input. -/
 def tcpEdgeRows (A : Option ι → ℝ² →L[ℝ] ℝ) : ℝ² →L[ℝ] EuclideanSpace ℝ (Option ι) :=
   (EuclideanSpace.equiv (Option ι) ℝ).symm.toContinuousLinearMap.comp
     (ContinuousLinearMap.pi A)
@@ -65,7 +37,6 @@ theorem tcpEdgeRows_apply (A : Option ι → ℝ² →L[ℝ] ℝ) (a : ℝ²) (o
     tcpEdgeRows A a o = A o a :=
   rfl
 
-/-- Rows of norm at most `r` give `‖M‖ ≤ √#(Option ι) · r`. -/
 theorem norm_tcpEdgeRows_le (A : Option ι → ℝ² →L[ℝ] ℝ) {r : ℝ} (hr : 0 ≤ r)
     (hA : ∀ o, ‖A o‖ ≤ r) :
     ‖tcpEdgeRows A‖ ≤ Real.sqrt (Fintype.card (Option ι) : ℝ) * r := by
@@ -77,7 +48,6 @@ theorem norm_tcpEdgeRows_le (A : Option ι → ℝ² →L[ℝ] ℝ) {r : ℝ} (h
   rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul, Real.sqrt_mul (by positivity),
     Real.sqrt_sq hr]
 
-/-- **FC10's joint network of the first graph**, with the actual profiles of `𝓔⁰`. -/
 def tcpNetwork (Δ : ℝ) (s : ι → ℝ) :
     EuclideanSpace ℝ (Option ι) → PiLp 2 (fun _ : Option ι => WithLp 2 (ℝ × ℝ)) :=
   jointCutoffNetwork Δ s edgeCoordinateProfile edgeHeightProfile cgpEdgeH edgeSumProfile
@@ -87,7 +57,6 @@ theorem contDiff_tcpNetwork (Δ : ℝ) (s : ι → ℝ) : ContDiff ℝ ∞ (tcpN
   contDiff_jointCutoffNetwork edgeProfiles_contDiff.1 edgeProfiles_contDiff.2.1 cgpEdgeH_contDiff
     edgeProfiles_contDiff.2.2.2 Δ s _ _
 
-/-- The closed support of `cgpEdgeH` lies in `[1/5, 9]`. -/
 theorem tsupport_cgpEdgeH_subset_KA6 : tsupport cgpEdgeH ⊆ Icc (1 / 5) 9 := by
   refine closure_minimal (fun x hx => ?_) isClosed_Icc
   by_contra hout
@@ -101,7 +70,6 @@ theorem norm_euclideanProj_le_KA6 {κ : Type*} [Fintype κ] (o : κ) :
     rw [one_mul]
     exact PiLp.norm_apply_le x o
 
-/-- FC10's bounds for `tcpNetwork` (`N = #ι + 1`, `K = 10N²P³`, `P = tcpProfileBound`). -/
 theorem tcpNetwork_bounds {Δ : ℝ} (hΔ : 1 ≤ Δ) (s : ι → ℝ) (hs : ∀ j, s j ∈ Icc (1 / 2) 2)
     (y : EuclideanSpace ℝ (Option ι)) :
     ‖fderiv ℝ (tcpNetwork Δ s) y‖ ≤ Real.sqrt ((Fintype.card ι : ℝ) + 1) *
@@ -125,17 +93,13 @@ theorem tcpNetwork_bounds {Δ : ℝ} (hΔ : 1 ≤ Δ) (s : ι → ℝ) (hs : ∀
 
 end Network
 
-/-- `FC10`'s constant `K* = 10(N + 1)²P³` at the count bound `N = fc07ActiveBound`. -/
 def tcpNetworkK : ℝ := 10 * (fc07ActiveBound + 1) ^ 2 * tcpProfileBound ^ 3
 
-/-- The common `C²` bound of every block of the first model graph. -/
 def tcpBlockBound : ℝ :=
   50 * (tcpProfileBound + 1) + 4 * (fc07ActiveBound + 1) *
     (Real.sqrt (fc07ActiveBound + 1) * (2 + 20 * tcpNetworkK) +
       24 * Real.sqrt (fc07ActiveBound + 1) * tcpNetworkK)
 
-/-- **TCP05's early graph constant** `C = (N + 3) · tcpBlockBound` (profiles and FC07's count
-only; fixed before `Δ` and noncollapse). -/
 def tcpGraphConst : ℝ := (fc07ActiveBound + 3) * tcpBlockBound
 
 theorem one_le_tcpBlockBound : 1 ≤ tcpBlockBound := by
@@ -166,8 +130,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {N C : X → Type} [∀ a, MetricSpace (N a)] [∀ a, ChartedSpace E3 (N a)]
   [∀ a, MetricSpace (C a)] {o : ∀ a, C a} {δ εr e T V : ℝ}
 
-/-- The affine network input `U(a)`: `u_j`-coordinate `A1_j a + c1_j` (edge tag `j ∈ Se`) and
-`v`-coordinate `Bτ a + cτ`. -/
 def tcpEdgeInput (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V)
     (Se : Finset L.edge.finite_centres.toFinset) (A1 : CGPTag L Z → ℝ² →L[ℝ] ℝ)
@@ -176,8 +138,6 @@ def tcpEdgeInput (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ 
     WithLp.toLp 2 (fun o => Option.elim o cτ fun j => c1 (.inr (.inr (.inl j.1))))
 
 open Classical in
-/-- **The blocks of TCP05's model graph** at the circle reference `i` (see the module
-docstring). -/
 def tcpModelComponent (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (i : X)
     (S : Finset (CGPTag L Z)) (Se : Finset L.edge.finite_centres.toFinset)
@@ -211,7 +171,6 @@ def tcpModelComponent (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σ
       fun a => blockLift_KC3 (tcpNetwork Δ (fun k : Se => ρ k.1.1 / ρ i)
         (tcpEdgeInput L Z Se A1 c1 Bτ cτ a) none)
 
-/-- **TCP05's model graph** `Φ_i : ℝ² → H`. -/
 def tcpModelGraph (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (i : X)
     (S : Finset (CGPTag L Z)) (Se : Finset L.edge.finite_centres.toFinset)
@@ -223,8 +182,6 @@ end Model
 
 section BlockBounds
 
-/-- The planar own block `a ↦ (a, 1)`: smooth, derivative norm at most one, second derivative
-zero. -/
 theorem tcp_own_bounds_KA6 :
     ContDiff ℝ ∞ (fun a : ℝ² => (WithLp.toLp 2 (a, (1 : ℝ)) : WithLp 2 (ℝ² × ℝ))) ∧
       ∀ a : ℝ², ‖fderiv ℝ (fun a : ℝ² => (WithLp.toLp 2 (a, (1 : ℝ)) : WithLp 2 (ℝ² × ℝ))) a‖ ≤
@@ -267,8 +224,6 @@ theorem tcpBlockBound_ge_KA6 :
   rw [tcpBlockBound]
   constructor <;> linarith
 
-/-- A listed circle block `a ↦ scaledCutoffBlock s ψ (A a + c)` (`s ∈ [1/2, 2]`, `‖A‖ ≤ 1`) has
-first and second derivatives at most `tcpBlockBound`. -/
 theorem tcp_circle_block_bounds_KA6 {s : ℝ} (hs : s ∈ Icc (1 / 2 : ℝ) 2) (A : ℝ² →L[ℝ] ℝ²)
     (hA : ‖A‖ ≤ 1) (c : ℝ²) (a : ℝ²) :
     ‖fderiv ℝ (fun a => scaledCutoffBlock s (circleCutoffBump_LC87 : ℝ² → ℝ) (A a + c)) a‖ ≤
@@ -302,7 +257,6 @@ theorem tcp_circle_block_bounds_KA6 {s : ℝ} (hs : s ∈ Icc (1 / 2 : ℝ) 2) (
   · exact h.1.trans (by linarith)
   · exact h.2.trans (by nlinarith)
 
-/-- A lifted scalar block `a ↦ blockLift (W (A a + c))` (`‖A‖ ≤ 1`) keeps the `C²` bounds of `W`. -/
 theorem tcp_lifted_block_bounds_KA6 {W : ℝ → WithLp 2 (ℝ × ℝ)} (hW : ContDiff ℝ 2 W) {B : ℝ}
     (hB : 0 ≤ B) (h1 : ∀ y, ‖fderiv ℝ W y‖ ≤ B) (h2 : ∀ y, ‖fderiv ℝ (fderiv ℝ W) y‖ ≤ B)
     (A : ℝ² →L[ℝ] ℝ) (hA : ‖A‖ ≤ 1) (c : ℝ) (a : ℝ²) :
@@ -314,8 +268,6 @@ theorem tcp_lifted_block_bounds_KA6 {W : ℝ → WithLp 2 (ℝ × ℝ)} (hW : Co
     (fun y => (haff y).1.trans (by rw [one_mul])) (fun y => (haff y).2.trans (by norm_num)) a
   exact h
 
-/-- A block of the network along the affine input `a ↦ M a + u₀` (`#ι ≤ N`, rows of norm `≤ 2`,
-`s ∈ [1/2, 2]`, `Δ ≥ 1`) has first and second derivatives at most `tcpBlockBound`. -/
 theorem tcp_network_block_bounds_KA6 {ι : Type*} [Fintype ι] {Δ : ℝ} (hΔ : 1 ≤ Δ)
     (s : ι → ℝ) (hs : ∀ j, s j ∈ Icc (1 / 2) 2) (hcard : (Fintype.card ι : ℝ) ≤ fc07ActiveBound)
     (A : Option ι → ℝ² →L[ℝ] ℝ) (hA : ∀ o, ‖A o‖ ≤ 2) (u₀ : EuclideanSpace ℝ (Option ι))
@@ -439,7 +391,6 @@ theorem tcpEdgeInput_eq (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K 
   rfl
 
 open Classical in
-/-- Every block of the model is smooth. -/
 theorem contDiff_tcpModelComponent
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (i : X)
@@ -496,7 +447,6 @@ theorem contDiff_tcpModelGraph
     ContDiff ℝ ∞ (tcpModelGraph L Z i S Se Ac cc A1 c1 Bτ cτ) :=
   contDiff_orthogonalBlocks (contDiff_tcpModelComponent L Z i S Se Ac cc A1 c1 Bτ cτ)
 
-/-- The own block of the model is `(a, 1)`. -/
 theorem tcpModelGraph_own
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (i : X)
@@ -508,7 +458,6 @@ theorem tcpModelGraph_own
   change tcpModelComponent L Z i S Se Ac cc A1 c1 Bτ cτ (.inl j) a = _
   simp only [tcpModelComponent, hj, ite_true]
 
-/-- The scale block of the model is the constant `(0, 1)`. -/
 theorem tcpModelGraph_scale
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (i : X)
@@ -519,8 +468,6 @@ theorem tcpModelGraph_scale
   rfl
 
 open Classical in
-/-- The active tags of the model: the listed set `S`, the network edges `Se`, the scale and
-`E'` tags. -/
 def tcpModelActive (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V)
     (S : Finset (CGPTag L Z)) (Se : Finset L.edge.finite_centres.toFinset) :
@@ -528,7 +475,6 @@ def tcpModelActive (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc �
   S ∪ Se.image (fun j => (.inr (.inr (.inl j)) : CGPTag L Z)) ∪ {cgpScaleTag L Z, cgpEdgeTag L Z}
 
 open Classical in
-/-- Off the active tags every block of the model is the zero function (the own tag is in `S`). -/
 theorem tcpModelComponent_eq_zero
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (i : X)
@@ -549,7 +495,6 @@ theorem tcpModelComponent_eq_zero
   · simp only [tcpModelComponent, hS, ite_false]
   · exact (ht (Finset.mem_union_right _ (by cases q <;> simp [cgpScaleTag, cgpEdgeTag]))).elim
 
-/-- The zero block has `C²` bounds `tcpBlockBound`. -/
 theorem zero_block_bounds_KA6 (b : ℝ²) :
     ‖fderiv ℝ (0 : ℝ² → WithLp 2 (ℝ² × ℝ)) b‖ ≤ tcpBlockBound ∧
       ‖fderiv ℝ (fderiv ℝ (0 : ℝ² → WithLp 2 (ℝ² × ℝ))) b‖ ≤ tcpBlockBound := by
@@ -561,7 +506,6 @@ theorem zero_block_bounds_KA6 (b : ℝ²) :
   rw [h1, fderiv_const_apply, norm_zero]
   exact ⟨hB0, by rw [norm_zero]; exact hB0⟩
 
-/-- The constant scale block has `C²` bounds `tcpBlockBound`. -/
 theorem scale_block_bounds_KA6 (b : ℝ²) :
     ‖fderiv ℝ (fun _ : ℝ² => (WithLp.toLp 2 (0, 1) : WithLp 2 (ℝ² × ℝ))) b‖ ≤ tcpBlockBound ∧
       ‖fderiv ℝ (fderiv ℝ (fun _ : ℝ² => (WithLp.toLp 2 (0, 1) : WithLp 2 (ℝ² × ℝ)))) b‖ ≤
@@ -572,7 +516,6 @@ theorem scale_block_bounds_KA6 (b : ℝ²) :
   rw [h1, fderiv_const_apply, norm_zero]
   exact ⟨hB0, by rw [norm_zero]; exact hB0⟩
 
-/-- Every network block of the model (edge `j ∈ Se` or `E'`) has `C²` bounds `tcpBlockBound`. -/
 theorem tcp_network_component_bounds_KA6
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (i : X)
@@ -599,7 +542,6 @@ theorem tcp_network_component_bounds_KA6
     (WithLp.toLp 2 (fun o' => Option.elim o' cτ fun j => c1 (.inr (.inr (.inl j.1))))) o b
 
 open Classical in
-/-- Every active block of the model has `C²` bounds `tcpBlockBound`. -/
 theorem tcpModelComponent_bounds_KA6
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (i : X)
@@ -653,7 +595,6 @@ theorem tcpModelComponent_bounds_KA6
     · exact hnet none b
 
 open Classical in
-/-- The active set of the model has at most `N + 3` tags. -/
 theorem tcpModelActive_card_le_KA6
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V)
@@ -674,10 +615,6 @@ theorem tcpModelActive_card_le_KA6
   linarith
 
 open Classical in
-/-- **TCP05's model bounds (kernel form).** With `Δ ≥ 1`, the own tag in `S`, coisometric circle
-rows (`‖Ac‖ ≤ 1`, `s_j ∈ [1/2, 2]`), slim rows `‖A1‖ ≤ 1` with `s_j ≥ 99/100`, zero rows
-`‖A1‖ ≤ 1` with `R₀/ρ(i) ≥ 1`, edge input rows `‖A1‖ ≤ 2` with `s_j ∈ [1/2, 2]`, `‖Bτ‖ ≤ 2`, and
-`#S + #Se ≤ N + 1`, `#Se ≤ N` (`N = fc07ActiveBound`): `‖DΦ_i‖, ‖D²Φ_i‖ ≤ tcpGraphConst`. -/
 theorem tcp05_model_bounds
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (i : X)

@@ -1,23 +1,6 @@
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ClosedGeodesicTube
 import DifferentialGeometry.Geometry.Exponential.FiniteMetric.UniformNormalCharts
 
-/-!
-# Forms and consumers of the tube around the soul (S-TUBE, D3)
-
-Package CM-S (finite soul), lane CMS-T.
-
-* `exists_closedGeodesic_tube`: the FROZEN interface statement of
-  `build-logs/scratch/D-CMS/FiniteSoulInterfaces.lean` (injective, onto `{d_S < ε}` and calibrated
-  on `[0, ℓ) × (−ε, ε)`), kept as a lemma (D3); derived from the quotient tube.
-* `exists_closedGeodesic_normalTube_homeomorph`: the holonomy `σ` of `ν` is produced, and the
-  open `ε`-tube of `NormalLineBundle σ` is homeomorphic to `{d_S < ε}` by the tube map (the form
-  consumed by the S6 gluing).
-* `exists_point_normalTube`: the tube of a point soul, CM1.d's normal chart repackaged as a `C^r`
-  partial diffeomorphism from the `g_x`-ball onto `{d_{x} < ε}` with `d_{x}(Φ v) = |v|_{g_x}`.
-* Consumer: `exists_closedGeodesic_normalTube_C2_of_C3`: for a `C³` metric (`r = 2`) the tube
-  map is a `C²` partial diffeomorphism.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -37,8 +20,6 @@ attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddC
 
 variable {r : ℕ∞}
 
-/-- **The frozen S-TUBE statement** (kept as a lemma, disposition D3): injective on
-`[0, ℓ) × (−ε, ε)`, image `{d_S < ε}`, calibration `d_S = |h|`. -/
 theorem exists_closedGeodesic_tube [CompleteSpace M]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -64,7 +45,6 @@ theorem exists_closedGeodesic_tube [CompleteSpace M]
   obtain ⟨ε, hε, F, hFexp, -, hcal, himage, hFinj, -⟩ :=
     exists_closedGeodesic_normalLineBundle_tube g hr hnorm hdim p hℓ hunit hper hinj hν hνunit
       hνperp hσ
-  -- the strip in `ℓ`-units is the tube in normalised units
   have hF : ∀ z : ℝ × ℝ, g.expMap (⟨(g.geodesicFlow p z.1).proj, z.2 • ν z.1⟩ : TangentBundle I M) =
       F (NormalLineBundle.mk σ (z.1 / ℓ) z.2) := by
     intro z
@@ -103,11 +83,6 @@ theorem exists_closedGeodesic_tube [CompleteSpace M]
   · intro z hz
     rw [hF, hcal _ (hmemT z hz), NormalLineBundle.fiberAbs_mk]
 
-/-- **The tube as a homeomorphism** (holonomy produced): for a continuous unit normal `ν` along a
-simple closed unit geodesic of a complete surface there are a sign `σ` with
-`ν (t + ℓ) = σ • ν t`, a radius `ε > 0` and the tube map `F` on `NormalLineBundle σ`, which fixes
-the zero section, is calibrated, and restricts to a homeomorphism from the open `ε`-tube onto
-`{d_S < ε}`. -/
 theorem exists_closedGeodesic_normalTube_homeomorph [CompleteSpace M]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -140,9 +115,6 @@ theorem exists_closedGeodesic_normalTube_homeomorph [CompleteSpace M]
   change Φ q = F q
   rw [hΦ]
 
-/-- **The tube of a point soul** (CM1.d bound directly): `exp_x` is a `C^r` partial
-diffeomorphism from the `g_x`-ball of radius `ε` onto `{d_{x} < ε}`, fixing `0 ↦ x`, with
-`d_{x}(exp_x v) = |v|_{g_x}`. -/
 theorem exists_point_normalTube
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -179,8 +151,6 @@ theorem exists_point_normalTube
     rw [infDist_singleton, dist_comm]
     exact hdist v hv
 
-/-- **Consumer** (C³ metric): for `r = 2` the tube map of a closed geodesic is a `C²` partial
-diffeomorphism from the open `ε`-tube of its normal line bundle onto `{d_S < ε}`. -/
 theorem exists_closedGeodesic_normalTube_C2_of_C3 [CompleteSpace M]
     (g : ContMDiffRiemannianMetric I (((2 : ℕ∞) : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hnorm : ∀ (x : M) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w)))

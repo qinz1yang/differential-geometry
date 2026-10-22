@@ -1,18 +1,12 @@
 import DifferentialGeometry.Geometry.Metric.ActualCloudStagePreservation
 import DifferentialGeometry.Geometry.Metric.ActualCloudContributorApplications
 
-/-! Consumer of CFS29's stage kernel on explicit data in `ℝ³`: blocks `span{e₀}` (`R = 1`), `span{e₁}` (`R = 1/100`,
-small) and `span{e₂}` (`R = 1`), original image `e₀` at scale `ρ = 1`, an input perturbed by `10⁻⁴ e₂` (within
-`3Σ/10`, `Σ = 1/640`), the stage projection `z ↦ z₀ e₀` (its small block vanishes on the core ball), and the half
-blend `ψ = 1/2`. The blended adjustment moves the input but keeps the small marker exactly zero. -/
-
 set_option autoImplicit false
 noncomputable section
 open Set Metric DifferentialGeometry.Analysis
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
-/-- CFS29 consumer: the blended output differs from the input, and its small (`e₁`) block is zero. -/
 theorem actualCloud_stage_preservation_consumer :
     let e : Fin 3 → EuclideanSpace ℝ (Fin 3) := fun j => EuclideanSpace.single j 1
     let V : Fin 3 → Submodule ℝ (EuclideanSpace ℝ (Fin 3)) := fun j => ℝ ∙ e j
@@ -93,4 +87,4 @@ theorem actualCloud_stage_preservation_consumer :
     smul_eq_mul, he00, he02, he20, he22] at h2
   norm_num at h2
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

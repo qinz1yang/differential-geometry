@@ -10,7 +10,7 @@ open Set MeasureTheory
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -289,6 +289,6 @@ theorem noncollapsingThroughSurgery_of_reducedVolume_of_smallScale
       RetainedCoreHistory.noncollapsedBefore_min_of_noncollapsedAboveBefore _
         (habove T hT hTs hTt) (hbelow T hT hTs hTt)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end

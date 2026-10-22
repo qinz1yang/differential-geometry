@@ -1,7 +1,6 @@
 import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotient
 import DifferentialGeometry.Analysis.Sobolev.Tools.Mollification.WeakDerivative
 
-
 noncomputable section
 
 open MeasureTheory Metric Filter Topology Set Function

@@ -5,7 +5,6 @@ import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.
 
 open DifferentialGeometry.Geometry.Operator
 
-
 noncomputable section
 
 open Bundle Manifold MeasureTheory Set Filter

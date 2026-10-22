@@ -1,19 +1,6 @@
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.CarrierChart
 import DifferentialGeometry.Topology.Manifold.SmoothCarrier.Orientation
 
-/-!
-# Orientation of the carrier chart parametrizations (LFR14, lane L-BIND, for I-LIM-OR)
-
-Let `𝒜` be a smooth compatible atlas whose transitions have positive Jacobian determinant and let
-`O` be an orientation of `SmoothCarrier 𝒜` that reads as `oE` in every chart (`O.inChart = oE`,
-as produced by `SmoothCarrier.exists_of_contDiff_atlas_oriented`). If the chart `j` of `𝒜` is
-`ψ⁻¹ ≫ κ` with `κ` a `C^K` homeomorphism of positive Jacobian determinant, then the
-parametrization `carrierChartParam 𝒜 ψ j κ …` maps `oE` to `O` at EVERY point of its source
-(`orientation_map_mfderiv_carrierChartParam`): in the chart of `O` at the image point its
-derivative is the derivative of `(transition of 𝒜) ∘ κ`, a product of two positive determinants.
-No connectedness of the source is used.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -29,8 +16,6 @@ variable {E X ι : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDime
   [MetricSpace X]
 
 omit [FiniteDimensional ℝ E] in
-/-- In the chart `j'` of the carrier, the parametrization `carrierChartParam 𝒜 ψ j κ …` is the
-transition `(𝒜.chart j)⁻¹ ≫ 𝒜.chart j'` after `κ`, on all of `ψ.source`. -/
 theorem chart_comp_carrierChartParam_eqOn (𝒜 : SmoothCompatibleAtlas E X ι) {K : ℕ}
     (ψ : OpenPartialHomeomorph E X) (j j' : ι) (κ : E ≃ₜ E)
     (hchart : 𝒜.chart j = ψ.symm.trans κ.toOpenPartialHomeomorph) (hκ : ContDiff ℝ K κ)
@@ -43,8 +28,6 @@ theorem chart_comp_carrierChartParam_eqOn (𝒜 : SmoothCompatibleAtlas E X ι) 
   rw [hchart, OpenPartialHomeomorph.coe_trans_symm]
   simp
 
-/-- **Orientation of `σ`.** The parametrization `carrierChartParam 𝒜 ψ j κ …` maps `oE` to the
-carrier orientation `O` at every point of its source. -/
 theorem orientation_map_mfderiv_carrierChartParam (𝒜 : SmoothCompatibleAtlas E X ι) {K : ℕ}
     (hK : 1 ≤ K) (ψ : OpenPartialHomeomorph E X) (j : ι) (κ : E ≃ₜ E)
     (hchart : 𝒜.chart j = ψ.symm.trans κ.toOpenPartialHomeomorph) (hκ : ContDiff ℝ K κ)
@@ -79,7 +62,6 @@ theorem orientation_map_mfderiv_carrierChartParam (𝒜 : SmoothCompatibleAtlas 
   apply (Orientation.map (Fin n) T).injective
   rw [hT, DifferentialGeometry.VectorBundle.map_orientation_trans_between L T oE,
     Orientation.map_eq_iff_det_pos _ _ hcard]
-  -- the composite derivative is the Euclidean derivative of `chart ∘ σ`
   have hσd : MDifferentiableAt 𝓘(ℝ, E) 𝓘(ℝ, E) σ u :=
     ((σ.contMDiffOn_toFun u hu).contMDiffAt (σ.open_source.mem_nhds hu)).mdifferentiableAt hK0
   have hcd : MDifferentiableAt 𝓘(ℝ, E) 𝓘(ℝ, E) (extChartAt 𝓘(ℝ, E) (σ u)) (σ u) :=
@@ -98,7 +80,6 @@ theorem orientation_map_mfderiv_carrierChartParam (𝒜 : SmoothCompatibleAtlas 
     rfl
   rw [hlin]
   change 0 < (fderiv ℝ (extChartAt 𝓘(ℝ, E) (σ u) ∘ σ) u).det
-  -- local form `transition ∘ κ`
   have hu' : u ∈ ψ.source := hu
   have hev : (extChartAt 𝓘(ℝ, E) (σ u) ∘ σ) =ᶠ[𝓝 u]
       (fun w => ((𝒜.chart j).symm.trans (𝒜.chart j')) (κ w)) := by

@@ -3,20 +3,12 @@ import Mathlib.GroupTheory.QuotientGroup.Basic
 import Mathlib.Algebra.Group.Action.Hom
 import Mathlib.Topology.Algebra.ConstMulAction
 
-/-!
-# The actual torus quotient of an affine deck group
-
-The induced torus action factors faithfully through the actual translation kernel. Freeness
-is inherited from the original affine action, and the torus orbit quotient is identified with
-the same covering base by the literal periodic and covering maps.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Topology
-open GC.GraphManifold.FlatTorus
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FlatTorus
 open scoped Manifold
 
 namespace DifferentialGeometry.Geometry.FlatSurface

@@ -1,19 +1,12 @@
 import DifferentialGeometry.Geometry.Fibration.ActualCfs27RowCFSB
 
-/-!
-# Consumer of CFS27: the pruned planes are the chain's planes and kill every deleted block
-
-* `Gaf02ChainE.cfs27_deleted_CFSB`: at every stage, a retained block with `R_i ≤ R_{a(x)}/2` is
-  zero at `x ∈ S_st` and on the chain's plane `L_x` (the input CFS28 / CFS24 use).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -37,7 +30,6 @@ variable {X : Type} [MetricSpace X] [ChartedSpace E3 X]
   {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
     V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-/-- CFS27's deleted blocks at stage `1`: zero at `x` and on the edge plane `L_x`. -/
 theorem cfs27_deleted_CFSB (C : Gaf02ChainE P Kj Ξ Γ S eg c cw)
     {x : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)}
     (hx : x ∈ gafCloud P.toLocalChartFamily P.zero 1) (i : CGPMarkerIndex P.toLocalChartFamily)

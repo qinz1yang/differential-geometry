@@ -5,22 +5,6 @@ import DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier
 import Mathlib.Topology.Semicontinuity.Basic
 import Mathlib.Topology.Order.WithTop
 
-/-!
-# S-CH11-FIX4 port of `Surgery.LGeometry.Action.PhysicalWeightedMinimum` (`PortC11P`)
-
-Source: donor file of the same relative path in the chapter-11 branch (ch11 HEAD a73e4bdbfd).
-Verbatim it does not elaborate against this tree (3 errors).  Three elaboration-level repairs:
-* `hshift` / `hbase` (donor line 188): `rw [mul_div_assoc]` before `linarith`, so the atom
-  `2 * v ^ 2 / r ^ 2` is read as `2 * (v ^ 2 / r ^ 2)` and `hratio` applies.
-* `hsubDist` (donor lines 236-237): the composite `dist ∘ Subtype.val` is named `hcomp` with its
-  type and `ContinuousAt.comp` is given `f`, `x` explicitly (the first-order approximation
-  otherwise picks `f := dist`, `x := ↑y`).
-* `hLaction` (donor line 322): `(mul_le_mul_left h).mp hh` (an iff in the donor Mathlib) becomes
-  `le_of_mul_le_mul_left hh h`.
-No statement, definition or proof idea is altered.  The module
-`Surgery.LGeometry.Action.PhysicalWeightedMinimum` is a shim re-exporting this file.
--/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -28,10 +12,9 @@ open Set Filter
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology BigOperators
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 universe u
 
-/-- The cutoff objective preserves infinity at unreachable and exterior endpoints. -/
 noncomputable def physicalWeightedCost
     (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
     (T B r A v : ℝ) (p : (H.stage last).Carrier) (O q : (H.stage first).Carrier) :
@@ -102,8 +85,6 @@ private theorem physicalWeightedCost_eq_top_of_cost
     H.physicalWeightedCost first last hle T B r A v p O q = ⊤ := by
   simp only [physicalWeightedCost, hcost, WithTop.map_top, ite_self]
 
-/-- The original controlled trace supplies a finite plateau competitor. Its comparison
-localizes a genuine extended-cost minimum uniformly through small positive clocks. -/
 theorem exists_seeded_physicalWeightedCost_minimum_of_cutoff_records
     (H : ObservedHistory.{u}) (parameters : CutoffParameters)
     (records : ∀ i : Fin H.eventCount, GeometricCutoffRecord H i parameters)
@@ -373,7 +354,6 @@ theorem exists_seeded_physicalWeightedCost_minimum_of_cutoff_records
   exact ⟨action, hmem, hseed, haction, haction', q, L, hL.symm, hqinner,
     hLaction, hLone, hZq, hWq, hmpos, hmseed, hglobal⟩
 
-/-- Untopping is used only after this same support proves nearby costs finite. -/
 theorem isLocalMin_physical_weighted_of_extended_minimum_and_same_support
     (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
     (T B r A : ℝ) {v : ℝ} (hv : 0 < v)
@@ -434,4 +414,4 @@ theorem isLocalMin_physical_weighted_of_extended_minimum_and_same_support
   rw [hvalue q hinside hqfinite, hvalue y hyinside hyfinite] at hcompare
   exact WithTop.coe_le_coe.mp hcompare
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

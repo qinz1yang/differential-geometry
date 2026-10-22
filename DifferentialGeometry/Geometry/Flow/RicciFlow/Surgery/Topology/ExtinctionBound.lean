@@ -9,7 +9,7 @@ noncomputable section
 open Bundle Manifold Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -68,7 +68,6 @@ theorem eventCount_mul_le_of_debit (H : ObservedHistory.{u}) {δ : ℝ}
     (H.eventCount : ℝ) * δ ≤ vol 0 :=
   mul_le_of_step vol δ hvol hdebit
 
-
 theorem mul_le_time_of_gap (H : ObservedHistory.{u}) {η : ℝ}
     (hgap : ∀ i : Fin H.eventCount, H.time i.castSucc + η ≤ H.time i.succ) :
     ∀ i : Fin (H.eventCount + 1), (i.val : ℝ) * η ≤ H.time i := by
@@ -118,4 +117,4 @@ theorem exists_extinct_finiteHistory_bounds (H : ObservedHistory.{u}) {δ B : �
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

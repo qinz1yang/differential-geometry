@@ -19,9 +19,6 @@ private theorem fderiv_eq_planarComplexGradient_pair (v : ℂ → ℝ) (z B : �
   apply Complex.ext <;>
     simp [planarComplexGradient, Complex.mul_re, Complex.mul_im, smul_eq_mul] <;> ring
 
-/-- The literal weak right-hand side has the same linear-plus-conjugate
-coefficients as the classical augmented equation. This is pointwise algebra and
-does not differentiate the augmented section. -/
 theorem planarGradientSection_weak_rhs_eq (v : ℂ → ℝ) (z B : ℂ) (q : ℝ) :
     (-((fderiv ℝ v z B + q * v z : ℝ) : ℂ) / 4,
       conj (planarComplexGradient v z)) =
@@ -41,8 +38,6 @@ theorem planarGradientSection_weak_rhs_eq (v : ℂ → ℝ) (z B : ℂ) (q : ℝ
       (-(1 / 4 : ℂ) * conj B * 0 + conj (planarComplexGradient v z))
     simp
 
-/-- Uniform bounds for the original drift and potential bound the two actual
-coefficient operators, without any regularity assumption on those fields. -/
 theorem norm_planarGradientCoefficients_le (B : ℂ) (q : ℝ) :
     ‖planarGradientLinearCoefficient B q‖ + ‖planarGradientConjugateCoefficient B‖ ≤
       ‖B‖ / 2 + |q| / 4 + 1 := by
@@ -86,8 +81,6 @@ theorem norm_planarGradientCoefficients_le (B : ℂ) (q : ℝ) :
     _ ≤ (‖B‖ / 4 + |q| / 4) + (‖B‖ / 4 + 1) := add_le_add hM hN
     _ = _ := by ring
 
-/-- The literal right-hand side is controlled by the same augmented section,
-including at every zero of that section. -/
 theorem planarGradientSection_weak_rhs_norm_le (v : ℂ → ℝ) (z B : ℂ) (q : ℝ) :
     ‖(-((fderiv ℝ v z B + q * v z : ℝ) : ℂ) / 4,
       conj (planarComplexGradient v z))‖ ≤
@@ -113,7 +106,6 @@ theorem planarGradientSection_weak_rhs_norm_le (v : ℂ → ℝ) (z B : ℂ) (q 
     _ ≤ _ := mul_le_mul_of_nonneg_right (norm_planarGradientCoefficients_le B q)
       (norm_nonneg _)
 
-/-- A `C¹` scalar has a continuous literal augmented gradient. -/
 theorem continuousOn_planarGradientSection_of_contDiffOn_one
     {Ω : Set ℂ} (hΩ : IsOpen Ω) {v : ℂ → ℝ} (hv : ContDiffOn ℝ 1 v Ω) :
     ContinuousOn (planarGradientSection v) Ω := by
@@ -129,9 +121,6 @@ theorem continuousOn_planarGradientSection_of_contDiffOn_one
       Complex.equivRealProdCLM_symm_apply, div_eq_mul_inv]
   exact hg.prodMk (Complex.ofRealCLM.continuous.comp_continuousOn hv.continuousOn)
 
-/-- Bounded measurable lower fields and the same `C¹` scalar give a globally
-bounded measurable coefficient for its literal weak augmented right-hand side.
-The equation is pointwise on the domain, and the coefficient is zero outside it. -/
 theorem exists_measurable_planarGradientSection_weak_coefficient
     {Ω : Set ℂ} (hΩ : IsOpen Ω) {v : ℂ → ℝ} (hv : ContDiffOn ℝ 1 v Ω)
     {B : ℂ → ℂ} {q : ℂ → ℝ}

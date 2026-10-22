@@ -1,13 +1,6 @@
 import DifferentialGeometry.Analysis.Calculus.EdgeLineSection
 import Mathlib.Analysis.Calculus.Deriv.Basic
 
-/-!
-# Consumer of EGP05's section kernel: the identity line with zero height
-
-On `X = ℝ` with `j = η = id`, height `t = 0`, `Δ = 1`, `μ = 1/400`, the section over `[-8.5, 8.5]` exists,
-with `η ∘ s = id` and zero height.
--/
-
 set_option autoImplicit false
 open Set
 

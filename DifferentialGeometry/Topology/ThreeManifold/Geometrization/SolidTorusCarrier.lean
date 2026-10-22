@@ -10,7 +10,7 @@ noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff
 
-namespace GC.Endpoint
+namespace DifferentialGeometry.Topology.ThreeManifold
 
 attribute [local instance] Handle.closedCellChartedSpaceSucc Handle.closedCellIsManifold
 
@@ -173,4 +173,4 @@ theorem closedSolidTorusCarrierCollar_zero (z : Torus) :
     closedSolidTorusCarrierCollar (z, halfZero) = closedSolidTorusBoundary z :=
   closedSolidTorusRadialCollar_zero z halfZero rfl
 
-end GC.Endpoint
+end DifferentialGeometry.Topology.ThreeManifold

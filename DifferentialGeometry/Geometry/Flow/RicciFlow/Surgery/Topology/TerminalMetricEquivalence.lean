@@ -8,7 +8,7 @@ open Set Manifold
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage
 
 universe u
 
@@ -61,4 +61,4 @@ theorem IncomingSlab.exists_terminalRegular_metric_bounds
   obtain ⟨U, hU, hxU, c, hc, K, hK, hcurv⟩ := hx
   exact ⟨U, c, K, hU, hxU, hc, hK, G.metric_inner_bounds_on_tail hc hK U hcurv⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage
+end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage

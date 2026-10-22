@@ -1,14 +1,6 @@
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteParallelChart
 import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Completeness
 
-/-!
-# Consumers of the finite parallel-transport chart toolkit (lane CMS3-PT, group G1)
-
-In the frozen setting of CM-S-three (complete `M`, metric of class `C^{r+1}`, `1 ≤ r`, `hnorm`):
-the velocity of a geodesic is a parallel field along it (`IsParallelAlongFinite` along `univ`), and on a
-degenerate interval every field is parallel.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -27,7 +19,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
 
-/-- **The velocity of a geodesic is parallel** (`C²` metric, complete `M`). -/
 theorem isParallelAlongFinite_geodesicFlow_velocity
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 1 ≤ r)
@@ -44,7 +35,6 @@ theorem isParallelAlongFinite_geodesicFlow_velocity
 
 omit [I.Boundaryless] [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M] in
-/-- On a degenerate interval `Icc a a` every field along every curve is parallel. -/
 theorem isParallelAlongFinite_Icc_self
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (c : ℝ → M) (V : ℝ → E) (a : ℝ) : IsParallelAlongFinite g c V (Icc a a) := by

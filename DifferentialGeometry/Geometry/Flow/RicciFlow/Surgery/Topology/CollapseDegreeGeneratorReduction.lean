@@ -46,7 +46,7 @@ theorem not_exists_linearMap_eq_one_of_comp_eq_id_of_eq_zsmul :
 
 end DifferentialGeometry.Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffParameters}
   {G : GeometricCutoffRecord H i parameters}
@@ -169,13 +169,13 @@ theorem rfs_collapse_degree_of_localTerminalEDistComparison_and_bijective_zsmul
 
 end GeometricCutoffRecord
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open Lean in
 run_cmd do
   let allowed : List Name := [``propext, ``Classical.choice, ``Quot.sound]
   let top := `DifferentialGeometry.Topology
-  let record := `DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.GeometricCutoffRecord
+  let record := `DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord
   let support := record ++ `ComparisonSupport
   for n in [top ++ `surjective_of_bijective_zsmul,
       top ++ `exists_linearMap_eq_one_iff_surjective_of_bijective_zsmul,

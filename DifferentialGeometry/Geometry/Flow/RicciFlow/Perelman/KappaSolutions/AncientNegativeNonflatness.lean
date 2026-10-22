@@ -4,15 +4,14 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.TraceCorolla
 import DifferentialGeometry.Geometry.Curvature.Bounds.ScalarNorm
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.TensorNormFinrankNeZero
 
-
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.IsAncientKappaSolution
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.IsAncientKappaSolution
 
 open Set
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open DifferentialGeometry.Tensor0SBundle
 open scoped _root_.Manifold ContDiff
 
@@ -91,6 +90,6 @@ theorem exists_rmNormSq_ne_zero_at_of_negative
   have habs : |F.S.scalar b y| = 0 := le_antisymm hbound (abs_nonneg _)
   exact (ne_of_gt hscalar_b) (abs_eq_zero.mp habs)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.IsAncientKappaSolution
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.IsAncientKappaSolution
 
 end

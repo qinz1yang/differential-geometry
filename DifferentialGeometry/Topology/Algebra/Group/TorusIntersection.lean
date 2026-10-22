@@ -58,7 +58,6 @@ theorem card_slopeMap_intersection (v w : Fin 2 → ℤ)
       Nat.card_congr ((rootsOfUnityEquivZPow n).trans (slopeIntersectionEquiv v w hv hw)).symm
     _ = _ := HasEnoughRootsOfUnity.natCard_rootsOfUnity Circle n.natAbs
 
-
 theorem finite_slopeSet_intersection {s t : Int.PrimitiveSlope} (h : s ≠ t) :
     (slopeSet s ∩ slopeSet t).Finite := by
   revert h

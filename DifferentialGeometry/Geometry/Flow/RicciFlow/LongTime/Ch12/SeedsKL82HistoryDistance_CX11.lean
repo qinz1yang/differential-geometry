@@ -6,13 +6,12 @@ set_option autoImplicit false
 noncomputable section
 open Set Manifold TopologicalSpace DifferentialGeometry
   DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
-  DifferentialGeometry.Geometry.Metric DifferentialGeometry.PDE.RicciFlow
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+  DifferentialGeometry.Geometry.Metric DifferentialGeometry.RicciFlow
+  DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-/-- Distance of two actual backward traces at a physical observation time. -/
 def traceEDist_CX11 (H : ObservedHistory.{u})
     {a t : Icc (0 : ℝ) H.horizon} {hat : a ≤ t} {p q : (H.stageAt t).Carrier}
     (X : BackwardPointTrace H (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat) p)
@@ -34,9 +33,6 @@ theorem traceEDist_at_stage_CX11 (H : ObservedHistory.{u})
   subst j
   rfl
 
-/-- The G4 distance bound across every event, in extended distance. The unscathed
-input is used only to put the short outgoing ball in the regular survivor domain.
-Finite induction reuses CX2's physical stage and closed-prefix machinery. -/
 theorem dist_trace_le_CX11 (H : ObservedHistory.{u})
     {a t : Icc (0 : ℝ) H.horizon} (hat : a ≤ t) {p q : (H.stageAt t).Carrier}
     (X : BackwardPointTrace H (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat) p)
@@ -217,4 +213,4 @@ theorem dist_trace_le_CX11 (H : ObservedHistory.{u})
   intro v hav hvt
   exact hstage (H.activeStage v) v hav hvt rfl
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

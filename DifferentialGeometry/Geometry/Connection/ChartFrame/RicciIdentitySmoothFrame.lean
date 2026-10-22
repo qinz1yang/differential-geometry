@@ -2,15 +2,14 @@ import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.Ricc
 import DifferentialGeometry.Geometry.Connection.ChartFrame.ChartMetric
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Geometry.Manifold.BumpFunction
+
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-
 
 noncomputable section
 
 open Bundle Manifold Set FiberBundle NormedSpace Filter
 open scoped Manifold Topology ContDiff
-
 
 namespace DifferentialGeometry
 namespace Geometry
@@ -350,7 +349,6 @@ private lemma g_inner_sum_left
     rw [show ((g.inner b) (c a • v a)) w = c a * ((g.inner b) (v a)) w from by
       rw [map_smul]; rfl]
     rw [ih]
-
 
 omit [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
 private theorem chartFrameNormFiber_orth_strong
@@ -811,7 +809,6 @@ private lemma chartBasisVec_contMDiffOn_section
   intro x hx
   have h := DifferentialGeometry.Tensor.Coordinates.chartBasisVec_contMDiffOn (I := I) α i x hx
   exact h
-
 
 omit [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
 private theorem chartFrameNormFiber_contMDiffOn_strong

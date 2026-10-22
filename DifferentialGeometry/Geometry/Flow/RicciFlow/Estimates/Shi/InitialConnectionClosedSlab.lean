@@ -8,7 +8,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle Filter Set
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection
@@ -68,7 +68,7 @@ private theorem continuousWithinAt_initial_connection_pairing_of_metric_regular
     g (g 0) (g 0) x hconn u w v
   have hzero : CovariantDerivative.difference
       (LeviCivita (g 0)) (LeviCivita (g 0)) x u w = 0 := by
-    have h := congrFun (DifferentialGeometry.PDE.DeTurck.connectionDifference_self
+    have h := congrFun (DifferentialGeometry.RicciFlow.DeTurck.connectionDifference_self
       (I := I) (g 0)) x
     exact congrArg (fun A : TangentSpace I x →L[ℝ]
       TangentSpace I x →L[ℝ] TangentSpace I x => A u w) h
@@ -118,7 +118,6 @@ theorem initialConnectionDifferenceBound_of_metric_regular
     rw [uIcc_of_le ht.1.le, uIcc_of_le hT.le]
     exact Icc_subset_Icc le_rfl ht.2)
 
-
 theorem initialDistanceFlowLaplacianBound_of_metric_regular
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
     (hS : IsSolutionOn S) {T K Ksec r₁ : ℝ} {B : Set M} (p : M)
@@ -153,4 +152,4 @@ theorem initialDistanceFlowLaplacianBound_of_metric_regular
       (initialConnectionDifferenceBound_of_metric_regular S hS hT hcarrier hregular
         hgram hcurv) hCconn hcont) p
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

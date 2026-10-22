@@ -2,23 +2,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HrestFinalPl
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6CloseLateKappaOnlyP6CK
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6JointFinalP6CK
 
-/-!
-# final 侧冻结合同 `hgapJF`（阈值 4 / 耦合精度；O-CH11-RERUN8B G2，后缀 `_P6R8B`）
-
-lead 15:5x：final 侧先定 `hgapJF` 冻结合同（jointD 的 final-slab 版）。本文件给出合同的 Lean 载体
-（陈述由 build-logs/scratch/O-CH11-RERUN8B/g3.py 生成，证明照抄）：
-* `hcloseF_plus_kappaOnly_P6R8B`：HCLOSEF `hcloseF_plus_P6HF` 的 **κ-only** 版（`Pre841Data` d → P6CK G1
-  三件套，消费点 C1–C6；耦合精度，常数结构同 HCLOSEF）。
-* **`false_of_jointPrefix_final_P6R8B`**：binder **`hgapJF`**
-  （文本 build-logs/scratch/O-CH11-RERUN8B/hgapJF.txt）
-  → [冻结 hgapJ 前缀逐字（event 类换 final 类 `time last < σ < horizon`）+ 阈值 `4 * R k` + 耦合 hsel] → False。
-  `hgapJF` 结论 = HCLOSEF `hgapF⁺` 的 K 帧结论，改三处：`hcwpLF` → 常数无关 `¬∃` cap-window 形；
-  `Nonempty Pre841Data`（S3）→ κ-only 三件套；κ 组 `r := 1`、`Aκ := A + 3`（hroom / hdistσ 由前缀给，D-5）。
-  8 孪生 `hgapJF8` 与其 core 见 `P6RerunJointFinal8P6R8B`。消费端 = hrestP 的 final 支（HRESTP，D-4）。
-  **OPEN 结论项**：`hdistQ`（无条件；final 侧无条件化 kernel）、`∀ n, Q n < R n`（J10 同型）、`hκRF / hclosGF`、
-  final 版 diagonal (CWS)。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -26,19 +9,18 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
 namespace ObservedHistory
 
-/-- **HCLOSEF final closed 主形，κ-only（`_P6R8B`）**：见文件头。 -/
 theorem hcloseF_plus_kappaOnly_P6R8B :
     ∃ epsW : ℝ, 0 < epsW ∧ ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW →
     ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} → ε ≤ coneAccuracy →
@@ -306,7 +288,6 @@ theorem hcloseF_plus_kappaOnly_P6R8B :
     exact div_le_div_of_nonneg_right (by linarith only [hL0]) (Real.sqrt_nonneg _)
   have hqRR : ∀ n : ℕ, max ((n : ℝ) + 1) (Q n) ≤ R n :=
     fun n => (hqR n).le.trans_eq (hRn n).symm
-  -- U 侧：event 块（逐字 P6CG）+ final slab 块（G3a，`hκRF` / `hclosGF`）
   have hUVG := ObservedHistory.hUVG_of_selection_Cg_P6S3 (Ctime' := Ctime') (Cg := Cg) hC2'
     (fun n => (K n).toHistory) Tn aSeed σ haT hsT has pT seedTrace y R L r ρV hRpos hL hgood hwin
     hroom hdistσ hκR hclosG
@@ -319,7 +300,6 @@ theorem hcloseF_plus_kappaOnly_P6R8B :
     hRpos hqRR hT₀ Tn aSeed haT hsT has pT seedTrace L hL hwin ρV hρV hdistQ hUVG hUVGF
   have hRt := tendsto_scalar_mul_time_of_window_P6LS hσ hRn hRpos hwin
   obtain ⟨qcan, θcap, D, hqc, hθ, hD, hqcan, hQq, hθcap, hDn⟩ := exists_params_P6D Q
-  -- K 层 → prefix 形（prefix 取 `Fin.last`）
   have hpar : ∀ n : ℕ, (p n).modelAccuracy ≤ 1 / ((n : ℝ) + 1) ∧ (n : ℝ) + 1 ≤ D n ∧
       D n ≤ (p n).modelRadius ∧ n + 2 ≤ (p n).modelOrder ∧
       (1 : ℝ) / ((n : ℝ) + 1) ≤ 1 / ((n : ℝ) + 1) :=
@@ -401,7 +381,6 @@ theorem hcloseF_plus_kappaOnly_P6R8B :
       (pF n).delta (((K n).prefixAt (Fin.last (K n).eventCount)).time i.succ) ≤
         1 / ((n : ℝ) + 1) :=
     fun n i hi => hδF n (Fin.castLE (Nat.le_of_lt_succ (Fin.last (K n).eventCount).isLt) i) hi
-  -- selection / `Pre841` 侧（final slab 版）
   obtain ⟨ρnc, hradii, hkappa⟩ := exists_tracedKappa_of_kseq_P6D2 hvolK
   obtain ⟨Phi, hPhi, hpinchK⟩ := exists_tracedPinching_of_late_P6CK (y := y) haP hpinL
   have hC20 : 0 ≤ C2' := (zero_le_one.trans hC).trans hC2
@@ -444,12 +423,11 @@ theorem hcloseF_plus_kappaOnly_P6R8B :
     hpinchK (Cs := Cg) (Cq := Cg) (qs := fun n => Cg * R n)
     (qd := fun n => Cg * R n) (fun _ => le_rfl) (fun _ => le_rfl) hwit hderivK hbcad hsel
 
-/-- **final 侧冻结合同 `hgapJF` 的 Lean 载体（`_P6R8B`）**：见文件头。 -/
 theorem false_of_jointPrefix_final_P6R8B :
     ∃ epsW : ℝ, 0 < epsW ∧ ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW →
     ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} → ε ≤ coneAccuracy →
     ∃ C : ℝ, 1 ≤ C ∧ ∀ {C1 C2 : ℝ} {Ctime : ℝ≥0}, C ≤ C1 → C ≤ C2 → C.toNNReal ≤ Ctime →
-      ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+      ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
         {q : CutoffParameters} (T₀ Qt : ℕ → ℝ),
       (hgapJF : ∀ A : ℝ, 1 < A → ∀ (ind : ℕ → ℕ),
         let Ho : ℕ → RetainedCoreHistory.{u} := fun k => F.tower.history (ind k)
@@ -457,7 +435,7 @@ theorem false_of_jointPrefix_final_P6R8B :
           (pTo : ∀ k, ((Ho k).toHistory.stageAt (Tno k)).Carrier) (r : ℕ → ℝ)
           (hr : ∀ k, 0 < r k), (∀ k : ℕ, (k : ℝ) + 1 ≤ (Tno k : ℝ)) →
           (∀ k, 2 * r k ^ 2 < (Tno k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
           (∀ k, ENNReal.ofReal (A⁻¹ * r k ^ 3) ≤ ballVolume ((Ho k).toHistory.stageMetric
             ((Ho k).toHistory.activeStage (Tno k)) (Tno k)) (pTo k) (r k)) →
         let c : ℕ → ℝ := fun k => r k ^ 2
@@ -469,7 +447,7 @@ theorem false_of_jointPrefix_final_P6R8B :
           (Ho k).castRescale_P6X (hc k) (Tno k) (pTo k)
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
           (∀ k, T₀ k ≤ c k * (aSeed k : ℝ)) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
@@ -700,7 +678,7 @@ theorem false_of_jointPrefix_final_P6R8B :
             (pTo : ∀ k, ((Ho k).toHistory.stageAt (Tno k)).Carrier) (r : ℕ → ℝ)
             (hr : ∀ k, 0 < r k), (∀ k : ℕ, (k : ℝ) + 1 ≤ (Tno k : ℝ)) →
             (∀ k, 2 * r k ^ 2 < (Tno k : ℝ)) →
-            (∀ k, GC.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
+            (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
             (∀ k, ENNReal.ofReal (A⁻¹ * r k ^ 3) ≤ ballVolume ((Ho k).toHistory.stageMetric
               ((Ho k).toHistory.activeStage (Tno k)) (Tno k)) (pTo k) (r k)) →
           let c : ℕ → ℝ := fun k => r k ^ 2
@@ -712,7 +690,7 @@ theorem false_of_jointPrefix_final_P6R8B :
             (Ho k).castRescale_P6X (hc k) (Tno k) (pTo k)
           ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
             (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-            (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+            (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
             (∀ k, T₀ k ≤ c k * (aSeed k : ℝ)) →
           ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
               ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
@@ -787,10 +765,6 @@ theorem false_of_jointPrefix_final_P6R8B :
     (by norm_num) hgood hwin hdistQ (Aκ := A + 3) hκ (fun _ => 1) ρV hρV hroom hdistσ hκR hclosG
     hκRF hclosGF hsel
 
-/-- consumer：常数层（`hgapJF` 合同的 `∃ epsW > 0`）。 -/
-example : ∃ epsW : ℝ, 0 < epsW :=
-  false_of_jointPrefix_final_P6R8B.{0}.imp fun _ h => h.1
-
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

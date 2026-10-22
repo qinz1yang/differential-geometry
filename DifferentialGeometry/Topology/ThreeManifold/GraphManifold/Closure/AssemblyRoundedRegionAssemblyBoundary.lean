@@ -1,43 +1,21 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyRoundedRegionAssemblyCover
 
-/-!
-# FC42 packet T4a §4: the boundaries of the final pieces; seam sides and port lifts
-
-* `mem_boundaryImage_cases_of_not_isBall` (and the frozen `boundaryImage_subset_of_not_isBall`): the
-  model boundary of a non-ball vertex consists of its external port tori, its vertex–vertex seam
-  tori and points of the new zero level `Z_R` (`μ = 0`);
-* `edgeCircle_boundary_subset_roundedLevel`, `roundedUnion_boundary_subset_roundedLevel`,
-  `CircleRegion.roundedRegionPiece_boundary_subset_roundedLevel`: the boundaries of the edge circles,
-  of the cycle unions and of the rounded pieces lie on `Z_R`;
-* `not_isBall_externalOwner`: the owner of an external port is a non-ball vertex;
-* `range_vertex_inter_collar_target`: a vertex on side `b` of a vertex–vertex seam meets the seam
-  collar exactly in the closed side-`b` half collar (the input of B2-side);
-* `TorusSeam.shrink` and `TorusSeam.range_inter_shrink_target`: the shrunk seam, which keeps the
-  side property; `TorusSeam.shrink_target_subset_image` with `TorusSeam.isCompact_image_Icc`: the
-  shrunk target lies in a compact part of the old one;
-* `exists_halfCollar_of_target_subset_range`: an external half collar whose target lies in an
-  injective piece lifts to a half collar of the piece (B2 for ports).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
-
-/-! ## Shrunk torus seams -/
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 namespace TorusSeam
 
 variable {W : CompactCarrier.{u}} (S : TorusSeam W) {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1)
 
-/-- The seam with the collar parameter scaled by `ε`. -/
 def shrink : TorusSeam W where
   collar := shrinkSignedCollar hε S.collar
   source_eq := shrinkSignedCollar_source hε hε1 S.source_eq
@@ -56,7 +34,6 @@ theorem range_shrink_collar_zero :
     (range fun t => (S.shrink hε hε1).collar (t, 0)) = range fun t => S.collar (t, 0) := by
   simp only [shrink_collar_zero]
 
-/-- The shrunk target lies in the image of the closed band `|s| ≤ ε`. -/
 theorem shrink_target_subset_image :
     (S.shrink hε hε1).collar.target ⊆ S.collar '' (univ ×ˢ Icc (-ε) ε) := by
   intro y hy
@@ -86,7 +63,6 @@ theorem image_Icc_subset_target {ε : ℝ} (hε1 : ε < 1) :
   rintro _ ⟨p, hp, rfl⟩
   exact S.collar.map_source (S.image_Icc_subset_source hε1 hp)
 
-/-- **The side property survives the shrink.** -/
 theorem range_inter_shrink_target {X : Set W.Carrier} (b : Bool)
     (hX : X ∩ S.collar.target =
       S.collar '' {p | p ∈ signedCollarSource ∧ if b then p.2 ≤ 0 else 0 ≤ p.2}) :
@@ -132,9 +108,6 @@ theorem range_inter_shrink_target {X : Set W.Carrier} (b : Bool)
 
 end TorusSeam
 
-/-! ## B2 for ports: half collars in an injective piece -/
-
-/-- **An external half collar inside an injective piece lifts to the piece.** -/
 theorem exists_halfCollar_of_target_subset_range {W : CompactCarrier.{u}} (P : PieceEmbedding W)
     (c : PartialDiffeomorph halfCollarModel W.model (Torus × EuclideanHalfSpace 1) W.Carrier ∞)
     (hc : c.source = halfCollarSource) (hsub : c.target ⊆ range P.map) :
@@ -181,7 +154,7 @@ theorem exists_halfCollar_of_target_subset_range {W : CompactCarrier.{u}} (P : P
     rw [P.isClosedEmbedding_map.isEmbedding.continuousOn_iff]
     exact (c.contMDiffOn_toFun.continuousOn.mono fun p hp => hcs p hp).congr fun p hp => hL0 p hp
   have hL0sm : ContMDiffOn halfCollarModel (𝓡∂ 3) ∞ L0 halfCollarSource :=
-    contMDiffOn_of_leftInverse_of_bijective_mfderiv hAopen GC.Seifert.isOpen_halfCollarSource'
+    contMDiffOn_of_leftInverse_of_bijective_mfderiv hAopen DifferentialGeometry.Topology.ThreeManifold.Seifert.isOpen_halfCollarSource'
       hΨsm hΨsrc hLA hΨL hLΨ hL0c hbijΨ
   let L : PartialDiffeomorph halfCollarModel (𝓡∂ 3) (Torus × EuclideanHalfSpace 1) P.Piece ∞ :=
     { toFun := L0
@@ -192,7 +165,7 @@ theorem exists_halfCollar_of_target_subset_range {W : CompactCarrier.{u}} (P : P
       map_target' := hΨsrc
       left_inv' := hΨL
       right_inv' := hLΨ
-      open_source := GC.Seifert.isOpen_halfCollarSource'
+      open_source := DifferentialGeometry.Topology.ThreeManifold.Seifert.isOpen_halfCollarSource'
       open_target := hAopen
       contMDiffOn_toFun := hL0sm
       contMDiffOn_invFun := hΨsm }
@@ -203,13 +176,10 @@ theorem exists_halfCollar_of_target_subset_range {W : CompactCarrier.{u}} (P : P
   exact ((L.isLocalDiffeomorphAt halfCollarModel (𝓡∂ 3) ∞ hmem).isBoundaryPoint_iff (by simp)).mp
     (halfCollar_isBoundaryPoint_halfZero t)
 
-/-! ## The boundaries of the final pieces -/
-
 namespace CircleRegion
 
 variable {W : CompactCarrier.{u}} (R : CircleRegion W)
 
-/-- The boundary of a rounded piece lies on the new zero level. -/
 theorem roundedRegionPiece_boundary_subset_roundedLevel (j : ConnectedComponents R.roundedBase) :
     (R.roundedRegionPiece j).map '' (𝓡∂ 3).boundary (R.roundedRegionPiece j).Piece ⊆
       R.roundedLevel := by
@@ -225,13 +195,11 @@ namespace DecompositionCertificate
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} (D : DecompositionCertificate W E)
 
-/-- **The owner of an external port is not a ball.** -/
 theorem not_isBall_externalOwner (i : Fin n) : ¬ (D.vertex (D.externalOwner i)).IsBall := by
   intro hk
   obtain ⟨f, hf⟩ := D.external_face i
   exact D.faceKind_ne_external_of_isBall hk (D.face_external f i hf).2.symm i hf
 
-/-- A partitioned face whose owner is not a handle end lies in the circle region. -/
 theorem face_subset_region_of_partitioned {f : Fin D.faceCount}
     (hf : D.faceKind f = .partitioned) (hk : ∀ h b, D.handleEnd h b ≠ D.faceOwner f) :
     D.face f ⊆ D.circ.region := by
@@ -256,8 +224,6 @@ theorem boundaryImage_subset_image (k : Fin D.vertexCount) :
   rw [Vertex.image_eq_range_piece]
   exact image_subset_range _ _
 
-/-- **The boundary of a non-ball vertex** (`μ = 0`): external port tori owned by it, vertex–vertex
-seam tori with it on one side, and points of the new zero level. -/
 theorem mem_boundaryImage_cases_of_not_isBall (hsph : D.sphereSeamCount = 0)
     (hbad : D.badVertexCount = 0) (k : Fin D.vertexCount) (hk : ¬ (D.vertex k).IsBall)
     {x : W.Carrier} (hx : x ∈ (D.vertex k).boundaryImage) :
@@ -294,7 +260,6 @@ theorem mem_boundaryImage_cases_of_not_isBall (hsph : D.sphereSeamCount = 0)
     exact Or.inr (Or.inr (D.mem_roundedLevel_of_mem_vertex_of_mem_region k
       (D.handleEnd_ne_of_not_isBall hbad hk) hxk hxR))
 
-/-- **T4a §4 (frozen form).** -/
 theorem boundaryImage_subset_of_not_isBall (hsph : D.sphereSeamCount = 0)
     (hbad : D.badVertexCount = 0) (k : Fin D.vertexCount) (hk : ¬ (D.vertex k).IsBall) :
     (D.vertex k).boundaryImage ⊆ E.image ∪
@@ -307,7 +272,6 @@ theorem boundaryImage_subset_of_not_isBall (hsph : D.sphereSeamCount = 0)
   · exact Or.inl (Or.inr (mem_iUnion₂.mpr ⟨c, hc, hxc⟩))
   · exact Or.inr hZ
 
-/-- **The boundary of an edge circle lies on the new zero level.** -/
 theorem edgeCircle_boundary_subset_roundedLevel (e : Fin D.edgeCircleCount) :
     (D.edgeCircle e).piece.map '' (𝓡∂ 3).boundary (D.edgeCircle e).piece.Piece ⊆
       D.circ.roundedLevel := by
@@ -315,14 +279,11 @@ theorem edgeCircle_boundary_subset_roundedLevel (e : Fin D.edgeCircleCount) :
   exact D.mem_roundedLevel_of_mem_edgeCircle_of_mem_region e (mem_range_self q)
     (D.edgeCircle_vertical e ⟨q, hq, rfl⟩)
 
-/-- **The boundary of a cycle union lies on the new zero level.** -/
 theorem roundedUnion_boundary_subset_roundedLevel (P : D.CyclePartition) (j : Fin P.cnt) :
     (P.roundedUnion j).map '' (𝓡∂ 3).boundary (P.roundedUnion j).Piece ⊆ D.circ.roundedLevel := by
   rw [P.image_boundary_roundedUnion, D.circ.roundedLevel_eq]
   exact inter_subset_right
 
-/-- **B2-side input for a vertex–vertex seam.** The vertex on side `b` meets the seam collar exactly
-in the closed side-`b` half collar. -/
 theorem range_vertex_inter_collar_target {c : Fin D.torusSeamCount} (hc : D.IsVertexSeam c)
     (b : Bool) {k : Fin D.vertexCount} (hk : D.torusSide c b = some k) :
     range (D.vertex k).piece.map ∩ (D.torusSeam c).collar.target =
@@ -333,7 +294,6 @@ theorem range_vertex_inter_collar_target {c : Fin D.torusSeamCount} (hc : D.IsVe
     · exact Option.isSome_iff_exists.mp hc.1
     · exact Option.isSome_iff_exists.mp hc.2
   have hS := (D.torusSeam c).source_eq
-  -- every collar point on the closed side `b'` lies in the vertex on that side
   have hclosed : ∀ (b' : Bool) {k₀ : Fin D.vertexCount}, D.torusSide c b' = some k₀ →
       ∀ p ∈ signedCollarSource, (if b' then p.2 ≤ 0 else 0 ≤ p.2) →
         (D.torusSeam c).collar p ∈ (D.vertex k₀).image := by
@@ -367,7 +327,6 @@ theorem range_vertex_inter_collar_target {c : Fin D.torusSeamCount} (hc : D.IsVe
     rw [← Vertex.image_eq_range_piece] at hxk
     by_cases hkk : k' = k
     · subst hkk
-      -- both sides are the same vertex: the seam torus is interior, but it is a face
       have hTI : (D.torusSeam c).collar.target ⊆ interior (D.vertex k').image := by
         refine interior_maximal (fun y hy => ?_) (D.torusSeam c).collar.open_target
         have hq := (D.torusSeam c).collar.map_target hy
@@ -406,4 +365,4 @@ theorem range_vertex_inter_collar_target {c : Fin D.torusSeamCount} (hc : D.IsVe
 
 end DecompositionCertificate
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

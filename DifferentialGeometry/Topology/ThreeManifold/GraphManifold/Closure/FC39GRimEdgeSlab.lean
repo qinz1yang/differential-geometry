@@ -2,36 +2,21 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0E
 import DifferentialGeometry.Topology.Manifold.InteriorAtlas
 import DifferentialGeometry.Topology.Manifold.MFDeriv.Interior
 
-/-!
-# FC39 GROUP G, RIMBOX route B (sheet §3 K0, the gate G4 part 2): the edge slab and the transport hypotheses
-
-Lane FC39-G-RIMBOX, dispositions D62-3 (a), D62-6. For an open set `V` of the edge base and a smooth regular
-coordinate `φ` on `V` (the axial coordinate of an interval component, `FC39GRimAxialCoordinate.lean`),
-the edge slab `edgeSlab_GRIM P V` (the edge-source points over `V`) lies in `W.interior`; with the
-boundaryless interior charts (`interiorChartedSpace W.model ∞`, model `𝓘(ℝ, ℝ³)`) the axial coordinate
-`g = φ ∘ proj` and `B = level − height` satisfy the hypotheses of the side-boundary transport
-(`exists_sideBoundary_interval_trivialization_preserving`): smooth, `g` a submersion (`proj_submersion`
-and `dφ` onto), `(g, B)` a submersion on the wall (`rank_two`), `g` proper on `{B ≥ 0}` over the window
-(`EdgeBundle.proper` on `V ∩ φ⁻¹ K`). Derivatives are transported from the carrier model by
-`mfderiv_interiorAtlas`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 variable {W : CompactCarrier.{u}}
 
-/-- The edge slab over an open set `V` of the edge base: the points of the edge source over `V`. -/
 def edgeSlab_GRIM (P : EdgeBundle W) (V : Set P.Base) (hV : IsOpen V) :
     TopologicalSpace.Opens W.Carrier :=
   ⟨{x | ∃ h : x ∈ P.source, P.proj ⟨x, h⟩ ∈ V}, by
@@ -49,15 +34,10 @@ theorem pieceInterior_edgeSlab_le_GRIM (P : EdgeBundle W) (V : Set P.Base) (hV :
     W.pieceInterior (edgeSlab_GRIM P V hV) ≤ P.source :=
   fun _ hx => hx.1.fst
 
-/-- The edge-source point of a point of the slab interior. -/
 abbrev edgeSlabIncl_GRIM (P : EdgeBundle W) (V : Set P.Base) (hV : IsOpen V) :
     W.pieceInterior (edgeSlab_GRIM P V hV) → P.source :=
   TopologicalSpace.Opens.inclusion (pieceInterior_edgeSlab_le_GRIM P V hV)
 
-/-- **The side-boundary transport hypotheses on the edge slab** (sheet §3 K0): on the boundaryless
-recharted slab interior, the axial coordinate `g = φ ∘ proj` and `B = level − height` are smooth,
-`g` is a submersion, `(g, B)` is a submersion on the wall `B = 0`, and `g` is proper on `{B ≥ 0}`
-over the axial window. -/
 theorem edgeSlab_transportHypotheses_GRIM (P : EdgeBundle W) {V : Set P.Base} (hV : IsOpen V)
     {φ : P.Base → ℝ} (hφ : ContMDiffOn (𝓡 1) 𝓘(ℝ, ℝ) ∞ φ V)
     (hφs : ∀ c ∈ V, Surjective (mfderiv (𝓡 1) 𝓘(ℝ, ℝ) φ c)) {ε : ℝ}
@@ -91,7 +71,6 @@ theorem edgeSlab_transportHypotheses_GRIM (P : EdgeBundle W) {V : Set P.Base} (h
   have hBW : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ B := contMDiff_const.sub (P.height_smooth.comp hι)
   have hid := DifferentialGeometry.Manifold.contMDiff_interiorAtlas_id W.model ∞
     (M := W.pieceInterior (edgeSlab_GRIM P V hV))
-  -- the derivative of g in the carrier model
   have hdg : ∀ y, mfderiv W.model 𝓘(ℝ, ℝ) g y =
       (mfderiv (𝓡 1) 𝓘(ℝ, ℝ) φ (P.proj (edgeSlabIncl_GRIM P V hV y))).comp
         (mfderiv W.model (𝓡 1) P.proj (edgeSlabIncl_GRIM P V hV y)) := by
@@ -144,7 +123,6 @@ theorem edgeSlab_transportHypotheses_GRIM (P : EdgeBundle W) {V : Set P.Base} (h
       intro r
       obtain ⟨v, hv⟩ := hs r
       exact ⟨v, (h' v).trans hv⟩
-    -- components of the pair derivative
     have hpd : MDifferentiableAt W.model 𝓘(ℝ, ℝ × ℝ) (fun y => (g y, B y)) y :=
       (hpairW y).mdifferentiableAt hn
     have hfst : ∀ v, (mfderiv W.model 𝓘(ℝ, ℝ × ℝ) (fun y => (g y, B y)) y v).1 =
@@ -199,4 +177,4 @@ theorem edgeSlab_transportHypotheses_GRIM (P : EdgeBundle W) {V : Set P.Base} (h
     rw [← himg] at hc
     exact hc
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

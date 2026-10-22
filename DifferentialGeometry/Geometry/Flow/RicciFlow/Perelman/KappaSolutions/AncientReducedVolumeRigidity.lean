@@ -11,7 +11,7 @@ import DifferentialGeometry.Geometry.Metric.Family.TimeComposition
 
 noncomputable section
 open Set Filter MeasureTheory
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open DifferentialGeometry.CheegerGromovCompactness CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Tensor.Coordinates DifferentialGeometry.Integral.Measure Entropy
@@ -184,4 +184,4 @@ theorem ancient_asymptoticReducedVolume_lt_one
     exact ⟨hf, by simpa only [zero_sub] using hn⟩
   exact (ne_of_gt (ancientKappa_scalar_pos F hF le_rfl p)) hzero
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

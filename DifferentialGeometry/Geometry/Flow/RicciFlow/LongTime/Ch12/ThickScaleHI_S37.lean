@@ -3,29 +3,19 @@ import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorR
 
 set_option autoImplicit false
 
-/-!
-# CH12-S37: sharp Hamilton–Ivey conversion on a regular slice
-
-If the normalised sectional curvature fails to be `≥ -Λ` at `y` (some plane with
-`sec < -Λ`, `2Λ ≥ e³`), the Hamilton–Ivey pinching forces the normalised scalar curvature to be
-at least `2Λ (log (2Λ) - 3)`.  This is the logarithmic improvement of
-`sec_lower_of_normScalar_le_S20`.
--/
-
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Curvature.DimensionThree
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Tensor0SBundle
-open GC.LongTime Set Filter
+open DifferentialGeometry.RicciFlow.LongTime Set Filter
 open scoped Manifold ContDiff ENNReal Topology
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-/-- **Sharp HI at a regular slice.** -/
 theorem scalar_ge_of_not_sectionalBoundedBelow_S37 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ} (H : AnalyticSurgeryProfile F δ)
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (H : AnalyticSurgeryProfile F δ)
     (s : RegularSlice F.observation) (y : s.stage.Carrier) {Λ : ℝ}
     (hΛ : Real.exp 3 ≤ 2 * Λ)
     (hnot : ¬ SectionalBoundedBelowAt s.normalizedMetric y (-Λ)) :
@@ -37,7 +27,6 @@ theorem scalar_ge_of_not_sectionalBoundedBelow_S37 {P : OrientedThreeStage.{u}} 
   obtain ⟨B, hB⟩ := exists_orthonormalBasisAt s.metric y hdim
   have hΛpos : 0 < 2 * Λ := lt_of_lt_of_le (Real.exp_pos 3) hΛ
   have hlog3 : 3 ≤ Real.log (2 * Λ) := (Real.le_log_iff_exp_le hΛpos).mpr hΛ
-  -- the failure of the bound for the normalised metric, transported to `s.metric`
   have hnot' : ¬ SectionalBoundedBelowAt s.metric y (-(Λ / s.time)) := by
     intro hsec
     apply hnot
@@ -45,7 +34,6 @@ theorem scalar_ge_of_not_sectionalBoundedBelow_S37 {P : OrientedThreeStage.{u}} 
     have heq : -(Λ / s.time) / s.time⁻¹ = -Λ := by field_simp
     rw [heq] at this
     exact this
-  -- least curvature operator eigenvalue
   have hlam : Λ / s.time < -leastCurvatureOperatorEigenvalueAt s.metric y
       (metricAlgebraicCurvatureTensorAt s.metric y) := by
     by_contra hle
@@ -94,4 +82,4 @@ theorem scalar_ge_of_not_sectionalBoundedBelow_S37 {P : OrientedThreeStage.{u}} 
     _ = s.time * (X * (Real.log ((H.pinchingShift + s.time) * X) - 3)) := by ring
     _ ≤ s.time * metricScalarAt s.metric y := mul_le_mul_of_nonneg_left hbar' ht.le
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

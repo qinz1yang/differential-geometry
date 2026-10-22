@@ -14,8 +14,8 @@ open Bundle Set
 open scoped Manifold ContDiff
 namespace DifferentialGeometry.Geometry
 open Curvature Operator Connection
-open DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.RicciFlow.Soliton
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Soliton
 open DifferentialGeometry.Geometry.Curvature.DimensionThree
 open DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover
 variable {H : Type*} [TopologicalSpace H]
@@ -94,7 +94,6 @@ theorem gradientRicciSoliton_hasCurvatureSurfaceProductSplitting_of_nonnegative_
     rw [← heqscalar, hpull, metricScalarAt_lifted]
     exact hscalar _
 end DifferentialGeometry.Geometry
-
 
 set_option autoImplicit false
 

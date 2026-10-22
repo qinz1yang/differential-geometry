@@ -13,13 +13,11 @@ variable (X : TopCat.{u}) {ι : Type u} (U : ι → Set X) (t : Set X)
 private def sigmaInclusion : TopCat.of (Σ i, U i) ⟶ X :=
   TopCat.ofHom ⟨fun q => q.2.val, continuous_sigma_iff.mpr (fun _ => continuous_subtype_val)⟩
 
-
 def disjointRelativeChainMap :
     relativeChainComplex (TopCat.of (Σ i, U i)) {q : Σ i, U i | q.2.val ∈ t} R ⟶
       relativeChainComplex X t R :=
   relativeChainMap (X := TopCat.of (Σ i, U i)) (Y := X) R (sigmaInclusion X U)
     (s := {q : Σ i, U i | q.2.val ∈ t}) (t := t) (fun _ hx => hx)
-
 
 theorem quasiIso_disjointRelativeChainMap (hU : ∀ i, IsOpen (U i))
     (hd : Pairwise (Disjoint on U)) (ht : IsOpen t) (hcover : (⋃ i, U i) ∪ t = univ) :
@@ -39,7 +37,6 @@ theorem quasiIso_disjointRelativeChainMap (hU : ∀ i, IsOpen (U i))
   rw [heq]
   exact quasiIso_comp e.hom J
 
-
 def disjointRelativeHomologyIso (hU : ∀ i, IsOpen (U i))
     (hd : Pairwise (Disjoint on U)) (ht : IsOpen t) (hcover : (⋃ i, U i) ∪ t = univ)
     [Finite ι] (n : ℕ) :
@@ -48,7 +45,6 @@ def disjointRelativeHomologyIso (hU : ∀ i, IsOpen (U i))
   letI := quasiIso_disjointRelativeChainMap X U t R hU hd ht hcover
   exact relativeHomologySigmaIso (fun i => TopCat.of (U i)) (fun i => {y : U i | y.val ∈ t}) R n ≪≫
     isoOfQuasiIsoAt (disjointRelativeChainMap X U t R) n
-
 
 @[reassoc (attr := simp)]
 theorem disjointRelativeHomologyIso_ι_hom (hU : ∀ i, IsOpen (U i))

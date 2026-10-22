@@ -4,23 +4,18 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Carrier
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryOrientedQuotient
 import DifferentialGeometry.Topology.ThreeManifold.Geometrization.NoCuts
 
-/-!
-Actual torus-pairing quotient surgery, with retained external boundary or with no external tori.
-A common collar shrink installs the quotient atlas and orientation before forming the presentation.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Topology TopologicalSpace
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
-open DifferentialGeometry.Topology.Manifold GC.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Topology.ThreeManifold.Seifert
 open scoped Manifold ContDiff
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 theorem exists_torusQuotientPresentation (C : CompactCarrier.{u}) (D : C.Components)
     (P : TorusPairing C) (n : ℕ) (E : BoundaryTori C n)
@@ -110,4 +105,4 @@ theorem exists_closedTorusQuotientPresentation (C : CompactCarrier.{u}) (D : C.C
   exact ⟨δ, hδ, hδ1, Q, T, rfl, rfl, rfl,
     Homeomorph.refl P.QuotientSpace, fun x => rfl⟩
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

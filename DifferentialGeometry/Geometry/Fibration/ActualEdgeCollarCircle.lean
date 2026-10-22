@@ -1,27 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.EdgeFullCollarTwoStratum
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14
 
-/-!
-# EDP06, E-free step: an edge collar point is two-stratum and lies in a circle chart
-
-Lane C14-EDP6. Blueprint 207B, EDP06 (B:7103–7108): "At a point of (EV), (ELoc) and (EH) give
-`|η_i| < 4.01Δ` and `|t − 4Δ| < h_*` for a witnessing edge index. LFR38 applies to the SAME original
-pair on this full band and makes the point two-stratum, using the retained no-three result. LPA06's
-original circle cover supplies a circle chart with `|η_a| < 2`." The (ELoc)/(EH) input and GAF07's
-conclusion need the adjusted map `E`; this file proves the step between them on the family.
-
-* `KleinerLottApprox.nonempty_of_le_EDP6`: a `δ`-Kleiner–Lott map is a `δ'`-map for `3δ ≤ δ' < 1`.
-* `EdgeFamily.collar_plane_EDP6`: at a point of an edge chart's collar band (physical form:
-  `d(x, j) < 100Δρ(j)`, `|η_j(x)| ≤ 10Δ`, `Δ/10 ≤ F(x)/ρ(x) ≤ 10Δ`) the chart's own LFR38 clause
-  (`EdgeChart.collar`) gives a plane `(β 2)`-map at `x` in the point's own metric `ρ(x)⁻¹ d`, as
-  soon as `3βc ≤ β 2 < 1` (the normalized pair `(ρ(j)⁻¹ d, ρ/ρ(j))` has own-scale metric
-  `ρ(x)⁻¹ d`).
-* `EdgeFamily.collar_two_stratum_EDP6`: with the row's no-three input at `x`, `x` is two-stratum.
-* `LocalChartPackets.circle_chart_of_two_EDP6`: a two-stratum point lies, by the stored circle cover
-  and the circle adapted packet, at distance `< 2ρ(a)` from a circle centre `a` with
-  `‖η_a(x)‖ < 2(1 + γ)` (GAF07 needs `≤ 3.5`, B:6059).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -29,7 +8,7 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology NNReal
 open DifferentialGeometry.Geometry.Riemannian
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -40,8 +19,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-- **Weakening a Kleiner–Lott map**: a `δ`-approximation is a `δ'`-approximation (same map) when
-`3δ ≤ δ' < 1`. -/
 theorem KleinerLottApprox.nonempty_of_le_EDP6 {X Y : Type*} [MetricSpace X] [MetricSpace Y]
     {p : X} {q : Y} {δ δ' : ℝ} (f : KleinerLottApprox p q δ) (h3 : 3 * δ ≤ δ') (h1 : δ' < 1) :
     Nonempty (KleinerLottApprox p q δ') := by
@@ -72,10 +49,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {β : ℕ → ℝ} {Δ σc μ b s b' s' ε γc βc : ℝ}
 
-/-- **The collar's plane map at the point's own scale** (LFR38 through `EdgeChart.collar`, physical
-form): at an edge centre `j` and a point `x` with `d(x, j) < 100Δρ(j)`, `|η_j(x)| ≤ 10Δ` (`η_j` the
-chart's coordinate) and `Δ/10 ≤ F(x)/ρ(x) ≤ 10Δ`, there is a plane Kleiner–Lott `(β 2)`-map at `x`
-in the metric `ρ(x)⁻¹ d`, provided `3βc ≤ β 2 < 1`. -/
 theorem EdgeFamily.collar_plane_EDP6
     (Fe : EdgeFamily X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc) (h3βc : 3 * βc ≤ β 2)
     (hβ2 : β 2 < 1) {j : X} (hj : j ∈ Fe.centres) {x : X} (hx : dist x j < 100 * Δ * ρ j)
@@ -129,9 +102,6 @@ theorem EdgeFamily.collar_plane_EDP6
   exact @KleinerLottApprox.nonempty_of_le_EDP6 X (WithLp 2 (ℝ × ℝ))
     (mX.rescale (ρ x)⁻¹ (inv_pos.mpr (hρ x))) _ x _ βc (β 2) Φ' h3βc hβ2
 
-/-- **An edge collar point is two-stratum** (EDP06, B:7105–7106): at a point of an edge chart's
-collar band (physical form), with the row's no-three input at `x` (scale `ρ(x)`, tolerance `β 3`)
-and `3βc ≤ β 2 < 1`, `x` lies in the LC16 two-stratum. -/
 theorem EdgeFamily.collar_two_stratum_EDP6
     (Fe : EdgeFamily X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc) (h3βc : 3 * βc ≤ β 2)
     (hβ2 : β 2 < 1) {j : X} (hj : j ∈ Fe.centres) {x : X} (hx : dist x j < 100 * Δ * ρ j)
@@ -154,9 +124,6 @@ theorem EdgeFamily.collar_two_stratum_EDP6
 
 variable {Λ : ℝ} {Δ σs : ℝ} {K : ℕ} {Lmax τ γ δ εr e T V : ℝ}
 
-/-- **A two-stratum point lies in a circle chart** (LPA06's circle cover, EDP06 B:7107 and FDC03
-B:7334): some circle centre `a` has `d(x, a) < 2ρ(a)` and, normalized at `a`, `‖η_a(x)‖ < 2(1 + γ)`
-(the circle adapted packet's `(1 + γ)`-Lipschitz bound on `B(a, 200)`). -/
 theorem LocalChartPackets.circle_chart_of_two_EDP6
     (L : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hγ : 0 ≤ γ) {x : X} (hx : x ∈ scaledSplittingStratum.{0, 0} ρ hρ β 2) :

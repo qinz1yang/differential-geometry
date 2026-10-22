@@ -7,7 +7,7 @@ set_option autoImplicit false
 open Set Metric Real Filter
 open scoped Topology
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 
@@ -52,4 +52,4 @@ theorem eventual_fourPointComparison_of_growing_local_geometry
     (hκ i) hR ((dimH_mono hsub).trans (hdim i))
     (fun z hz => hlocal i z (hsub hz))).mono (ball_subset_ball (by linarith))
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

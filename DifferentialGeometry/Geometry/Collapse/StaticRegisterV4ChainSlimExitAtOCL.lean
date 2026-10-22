@@ -5,47 +5,21 @@ import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainSlimZeroEndFa
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.SlimPiecesOfExits74
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.RowsLinkOfStage74
 
-/-!
-# Draft 74, clause (b) of the closed gate: `SlimExit74` at the produced cut choice `D_R`
-
-Lane C14-REG-CHAIN (by S-REG-CHAIN5), G40 (with the binding rules of review 78, D78-6). For ANY
-stage-geometry record `P` of the closed route at `D_R` (so in particular
-`S.stagesAtZ_OCL B hT hεr A`) one slim piece exit for every arc (G39 `slim_arc_exit74`,
-zero-face ends by G38 `zero_end_face74`) and every loop (G39 `slim_loop_exit_rel74`) of `D₃` of
-`D_R`, assembled into `SlimExit74 P.A P.cut` through the component equivalence `P.comp`:
-
-* `exists_slimExit74_of_exits` (kernel): `SlimExit74 A D` from per-arc and per-loop exits with
-  image `ψ(q⁻¹(piece))` over the one-dimensional domain `Dc` of a stage identification
-  (`StageIdent_LND74`) and a component equivalence `comp : ActualComponent D.D₃ ≃
-  ActualComponent Dc.carrier` compatible with `ι`; the exit of the component of arc `k` (resp.
-  loop `j`) satisfies any predicate the per-arc (resp. per-loop) exit satisfies;
-* `ClosedChainEZRowsSource_RGC.exists_slimExit_rel_OCL`: the exit of the component of every arc is
-  the sphere / torus arc exit with the projection identity and both whole end fibres, the exit
-  of the component of every loop is the sphere / torus `overCircle` loop exit whose circle
-  projection satisfies `p y = exp(2π t) ↔ f₃(ψ⁻¹ y) = loop j t` (monodromy kept, no product
-  asserted); `nonempty_slimExit_OCL` is the clause (b) input `X : SlimExit74 P.A P.cut`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry GC.Endpoint GC.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Analysis
 open DifferentialGeometry.Topology
-open GC.GraphManifold GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 universe v w
 
-/-- **`SlimExit74` from per-arc and per-loop exits**: given the identification `hid` of the slim
-stage with a map `q` through `ψ`, a one-dimensional domain `Dc` whose components correspond to
-those of `D.D₃` (`comp`, compatible with `ι`), and for every arc and loop of `Dc` a slim piece
-exit with image `ψ(q⁻¹(arc))` resp. `ψ(q⁻¹(loop))` satisfying `Parc k` resp. `Ploop j`. The exit
-assigned to the component of arc `k` (resp. loop `j`) satisfies `Parc k` (resp. `Ploop j`). -/
 theorem exists_slimExit74_of_exits {W : CompactCarrier.{0}} {n : ℕ} {E : BoundaryTori W n}
     {A : SmoothStageGeometry74 W E} {D : StageCutChoice74 A} {X : Type v}
     {H : Type w} [NormedAddCommGroup H] [NormedSpace ℝ H] {Bs : Set H} {ψ : X ≃ W.Carrier}
@@ -107,7 +81,7 @@ theorem exists_slimExit74_of_exits {W : CompactCarrier.{0}} {n : ℕ} {E : Bound
   · rw [hexit]
     exact (hxl j).2
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -124,12 +98,6 @@ variable (S : ClosedChainEZRowsSource_RGC K R M δ εr Λz) (B : ClosedBases74 S
   (hεr : εr < 1 / 2) (zero : ZSP02SmoothExit74 S)
   (P : ClosedStageGeometryU74 (S.goodCut_OCL B hT hεr) zero)
 
-/-- **Clause (b) of the closed gate at `D_R`, with the binding relations**: the slim exit of the
-stage geometry `P` and its cut, over the arcs and loops of `D₃` of `D_R`. The exit of the
-component of arc `k` is a sphere / torus arc exit with the projection identity
-`f₃(ψ⁻¹(F (z, t))) = arc k t` and both end slices the whole end fibres; the exit of the component
-of loop `j` is a sphere / torus loop exit over the whole preimage of the loop whose circle
-projection satisfies `p y = exp(2π t) ↔ f₃(ψ⁻¹ y) = loop j t`. -/
 theorem exists_slimExit_rel_OCL (hK : 5 ≤ K) :
     ∃ Xe : SlimExit74 P.A P.cut,
       (∀ k : Fin (S.chain.slimD₃_OCL hεr).m, ∃ jx : Fin Xe.count,
@@ -185,7 +153,6 @@ theorem exists_slimExit_rel_OCL (hK : 5 ≤ K) :
       (S.chain.slimD₃_OCL hεr) j
     exact ⟨x, hx, hrel⟩
 
-/-- **Clause (b) of the closed gate at `D_R`**: `X : SlimExit74 P.A P.cut`. -/
 theorem nonempty_slimExit_OCL (hK : 5 ≤ K) : Nonempty (SlimExit74 P.A P.cut) :=
   (S.exists_slimExit_rel_OCL B hT hεr zero P hK).elim fun Xe _ => ⟨Xe⟩
 

@@ -1,21 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.SimultaneousSlimFibreTypeReordered
 
-/-!
-# Consumers of the reordered edge / slim theorems (F8-LPA3 R2)
-
-* `eventually_edge_centres_noncollapsed_reordered` (of
-  `eventually_edge_coordinates_with_analytic_data_reordered`): the strong-edge family covers every
-  strong edge and every centre has positive normalized unit-ball volume.
-* `eventually_slim_cutoffs_on_covering_balls_reordered` (of
-  `eventually_simultaneous_local_cover_with_slim_and_edge_packets_reordered`): LPA06's slim cutoff
-  field.
-* `eventually_slim_zero_fibres_sphere_or_torus_reordered` (of
-  `eventually_simultaneous_slim_packets_with_models_reordered`): on ONE tail every slim centre's
-  entire zero fibre is connected and is a sphere or a torus (LFR20 item 2 on LPA04's tail).
-The other reordered theorems are consumed inside the chain (`…_edge_collars_reordered` by
-`…_edge_coordinates_reordered`, which is consumed by the G1–G3 reorderings; G3's by G5's).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -26,7 +10,7 @@ open DifferentialGeometry.Topology.Ehresmann
 open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
-open GC.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
+open DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Topology
@@ -49,7 +33,6 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-/-- **Consumer of `eventually_edge_coordinates_with_analytic_data_reordered`.** -/
 theorem eventually_edge_centres_noncollapsed_reordered (hdim : Module.finrank ℝ E = 3)
     (K : ℕ) (A : ℝ → ℝ → ℝ)
     (hA : ∀ C v, 0 < C → 0 < v → v < 4 * Real.pi / 3 → 0 < A C v) :
@@ -116,7 +99,6 @@ theorem eventually_edge_centres_noncollapsed_reordered (hdim : Module.finrank �
   obtain ⟨ρ, hρpos, -, -, -, hdata, Je, hJefin, -, hJecovE, -⟩ := hi
   exact ⟨ρ, hρpos, Je, hJefin, hJecovE, fun p _ => (hdata p).1.trans_le (hdata p).2.1⟩
 
-/-- **Consumer of `eventually_simultaneous_local_cover_with_slim_and_edge_packets_reordered`.** -/
 theorem eventually_slim_cutoffs_on_covering_balls_reordered
     (hdim : Module.finrank ℝ E = 3) {σs : ℝ} (hσs : 0 < σs) (hσs1 : σs ≤ 1 / 100)
     (K : ℕ) (A : ℝ → ℝ → ℝ)
@@ -196,13 +178,9 @@ theorem eventually_slim_cutoffs_on_covering_balls_reordered
 
 end Generic
 
-/-- `finrank ℝ ℝ³ ≠ 0`, for the chain theorems' `NeZero` argument. -/
 local instance nezero_finrank_euclideanThree_apps_F8LPA3 : NeZero (Module.finrank ℝ E3) :=
   ⟨by rw [finrank_euclideanSpace_fin]; decide⟩
 
-/-- **Consumer of `eventually_simultaneous_slim_packets_with_models_reordered`: on ONE tail every
-slim centre's entire zero fibre `{x | d(x, j) < 10⁶Δρ(j), η x = 0}` is connected and is a sphere
-or a torus.** -/
 theorem eventually_slim_zero_fibres_sphere_or_torus_reordered
     {σs : ℝ} (hσs : 0 < σs) (hσs1 : σs ≤ 1 / 100) (K : ℕ) (hK : 5 ≤ K) (A : ℝ → ℝ → ℝ)
     (hA : ∀ C v, 0 < C → 0 < v → v < 4 * Real.pi / 3 → 0 < A C v) :

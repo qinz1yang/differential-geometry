@@ -2,29 +2,12 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.RawConn
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Sphere
 import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Prime
 
-/-!
-# Consumers of the raw connected-sum endpoint
-
-`rawGraphPresentation_connectedSum` gives a raw graph presentation of the fixed oriented
-`connectedSum M N` from raw graph presentations of `M` and `N`. Combined with
-`rawGraphPresentation_of_diffeomorph`, which allows a diffeomorphism of either orientation
-behaviour, this gives:
-
-* a raw graph presentation of every closed manifold diffeomorphic to `connectedSum M N`;
-* by induction on the list, a raw graph presentation of the fixed iterated sum
-  `finiteConnectedSum L` whenever every factor of `L` has one (the empty list is the standard
-  three-sphere, presented by `standardThreeSphereLiftRawGraphPresentation`);
-* the same for a `Fin n`-indexed family, and for every manifold diffeomorphic to the iterated sum;
-* reassembly: a prime decomposition of `M` whose factors all have raw graph presentations gives
-  one of `M`.
--/
-
 set_option autoImplicit false
 
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff
 
-namespace GC.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 universe u
 
@@ -82,4 +65,4 @@ theorem nonempty_rawGraphPresentation_of_primeDecomposition_get
   obtain ⟨i, rfl⟩ := List.get_of_mem hP
   exact h i
 
-end GC.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

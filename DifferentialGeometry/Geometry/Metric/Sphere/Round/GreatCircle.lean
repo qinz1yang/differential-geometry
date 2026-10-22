@@ -3,7 +3,6 @@ import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Gradient
 import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.ChainRule
 import Mathlib.Analysis.InnerProductSpace.LinearMap
 
-
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 

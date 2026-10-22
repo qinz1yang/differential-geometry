@@ -68,11 +68,9 @@ private theorem hinge_perp_aux {D a b t : ℝ} (ha : 0 < a) (hb : 0 < b) (ht : 0
   nlinarith [mul_pos (mul_pos ha hb) ht, mul_self_le_mul_self ha.le hge,
     mul_le_mul_of_nonneg_left hba hb.le]
 
-
 private theorem hinge_pyth_aux {h a b K : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (hK : K ≤ 0)
     (hhinge : h ^ 2 ≤ a ^ 2 + b ^ 2 - 2 * a * b * -K) : h ^ 2 ≤ a ^ 2 + b ^ 2 := by
   nlinarith [mul_nonneg ha hb]
-
 
 private theorem hinge_foot_lower_aux {a h c b : ℝ} (ha : 0 < a)
     (h1 : b ^ 2 ≤ a ^ 2 + h ^ 2 - 2 * a * h * c) (h2 : h ^ 2 ≤ a ^ 2 + b ^ 2) :
@@ -212,7 +210,6 @@ private theorem exists_unit_direction_to_boundary
   refine ⟨by rw [hdist]; exact hpos, u, hu, ?_⟩
   rw [hdist, huz]
   exact hz
-
 
 private theorem hinge_dist_sq
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)

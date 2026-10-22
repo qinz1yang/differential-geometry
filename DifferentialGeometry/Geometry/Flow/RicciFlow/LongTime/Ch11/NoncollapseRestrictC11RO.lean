@@ -1,29 +1,14 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreHistoryRestriction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedRecordPrefix
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreTower
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoff
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreHistoryPrefix
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreHistoryPrefixTransport
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryNoncollapse.Basic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalCutoffRecordFamily
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalCapWindows
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalNeighborhoodContinuationLeaves
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.HistoryNoncollapsePrefixC11RO
 
 set_option autoImplicit false
-
-/-!
-# O-CH11-REPROVE-O (G5)：noncollapse 与 records 沿 `restrict` 回拉（S6 链的 observation 环节）
-
-astra 的整数层 observation（`SH/PreparedSpatialChain.lean:56–70`）把 state history（horizon > n）
-限制到时刻 n：noncollapse 用 `noncollapsedBefore_restrict`，records 用 `restrictRecords`
-（`ST/CutoffRecordHistoryRestriction/Basic.lean`，197 行；C11-B2-LANDED 记为 FAIL：`open private`
-的 helper 用了 dot-notation `H.volume_lower_bound_of_stage_index`，环境里找不到）。这里按 reference
-在树内重证（两个私有 helper 在本文件重写，后缀 `_C11RO`）：
-
-* `RetainedCoreHistory.noncollapsedBefore_restrict_C11RO`：`H.NoncollapsedBefore κ ρ t₀`、`a ≤ t₀`
-  ⇒ `(H.restrict a).NoncollapsedBefore κ ρ a`（slice 与 crossed-terminal 两类控制都保留）。
-* `RetainedCoreHistory.restrictRecords_C11RO` /
-  `isCanonicalCutoffRecordFamily_restrict_C11RO`：records 与 canonical family 沿 `restrict` 保留
-  （G3 的输入在 observation 上仍成立）。
-* 与 G1 合起来（新，reference 没有单独陈述）：`noncollapsedBefore_of_extension_C11RO`
-  （extension ⇒ prefix，直到 prefix 的 horizon）与
-  `noncollapsedBefore_iff_of_isPrefixOf_C11RO`（`t₀ = H.horizon` 时 prefix 与 extension 等价）。
--/
 
 noncomputable section
 
@@ -31,7 +16,7 @@ open Set DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Integral.Measure
 open scoped Manifold ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -95,8 +80,6 @@ private def incomingBackwardNeck_restrict_C11RO
   cases N
   constructor <;> assumption
 
-/-- records 沿 `restrict` 保留：只改 backward-history 的索引；nominal radius、accuracy、order、
-neck、cap 不变。 -/
 def restrictRecords_C11RO (a : Icc (0 : ℝ) H.horizon) {p : CutoffParameters}
     (records : ∀ i : Fin H.eventCount, GeometricCutoffRecord H.toHistory i p) :
     ∀ i : Fin (H.restrict a).eventCount, GeometricCutoffRecord (H.restrict a).toHistory i p :=
@@ -104,7 +87,6 @@ def restrictRecords_C11RO (a : Icc (0 : ℝ) H.horizon) {p : CutoffParameters}
     backward := fun α => H.incomingBackwardNeck_restrict_C11RO a
       ((H.prefixRecords (H.toHistory.activeStage a) records i).backward α) }
 
-/-- canonical cutoff record family 沿 `restrict` 保留（同 `p₀ δ₀ ρ₀`）。 -/
 theorem isCanonicalCutoffRecordFamily_restrict_C11RO (a : Icc (0 : ℝ) H.horizon)
     {p₀ p : CutoffParameters} {δ₀ ρ₀ : ℝ}
     {records : ∀ i : Fin H.eventCount, GeometricCutoffRecord H.toHistory i p}
@@ -190,24 +172,18 @@ private theorem noncollapsedBefore_restrict_aux_C11RO (a : Icc (0 : ℝ) H.horiz
       (Fin.le_def.mpr hi') (Fin.le_def.mpr hil')
     exact h
 
-/-- **noncollapse 沿 `restrict` 回拉**：系数与半径不变；regular-slice 与 crossed-terminal 控制都保留。
-（证明在 `H.toHistory.restrict a` 上做，事件是 `H.event (castLE i)` 本身，避开
-`RetainedCoreEvent.transport` 的展开。） -/
 theorem noncollapsedBefore_restrict_C11RO (a : Icc (0 : ℝ) H.horizon) {κ ρ t₀ : ℝ}
     (hH : H.NoncollapsedBefore κ ρ t₀) (ha : (a : ℝ) ≤ t₀) :
     (H.restrict a).NoncollapsedBefore κ ρ a :=
   fun τ p r hτ hr hball =>
     noncollapsedBefore_restrict_aux_C11RO H a hH ha τ p r hτ hr hball
 
-/-- **extension ⇒ prefix**（G1 的反方向）：`J` 上直到 `t₀ ≥ H.horizon` 的 noncollapse 推出 prefix `H`
-在其整个 horizon 之前的 noncollapse（`J.restrict ⟨H.horizon, _⟩` 与 `H` same presentation）。 -/
 theorem noncollapsedBefore_of_extension_C11RO {H J : RetainedCoreHistory.{u}}
     (hp : H.toHistory.IsPrefixOf J.toHistory) {κ ρ t₀ : ℝ} (ht : H.horizon ≤ t₀)
     (hnc : J.NoncollapsedBefore κ ρ t₀) : H.NoncollapsedBefore κ ρ H.horizon :=
   (noncollapsedBefore_iff_of_samePresentation_C11RO hp.presentation).mp
     (J.noncollapsedBefore_restrict_C11RO ⟨H.horizon, H.horizon_nonneg, hp.horizon_le⟩ hnc ht)
 
-/-- prefix 与 extension 在 prefix 的 horizon 之前的 noncollapse 等价（G1 + G5）。 -/
 theorem noncollapsedBefore_iff_of_isPrefixOf_C11RO {H J : RetainedCoreHistory.{u}}
     (hp : H.toHistory.IsPrefixOf J.toHistory) {κ ρ : ℝ} :
     H.NoncollapsedBefore κ ρ H.horizon ↔ J.NoncollapsedBefore κ ρ H.horizon :=
@@ -216,4 +192,4 @@ theorem noncollapsedBefore_iff_of_isPrefixOf_C11RO {H J : RetainedCoreHistory.{u
 
 end RetainedCoreHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

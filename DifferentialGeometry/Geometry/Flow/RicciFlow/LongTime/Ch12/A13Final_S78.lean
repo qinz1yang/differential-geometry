@@ -12,27 +12,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.L862KappaCert_
 
 set_option autoImplicit false
 
-/-!
-# CH12-S78: A13 terminal wiring (conditional theorem)
-
-`A13_of_supplies_S78` has the conclusion of `late_derivative_tests_of_flow`
-(`LateCutGeometry.lean:158`, binders `F K hK δ hadm hdec slices htimes hnonempty L` and conclusion
-`L.hasEventualDerivativeBounds`, verbatim), plus a profile `Hp` (as in S32 / S46) and explicit
-hypotheses.  Every proved piece is imported and substituted:
-
-* K-indexed A13 wiring `late_derivative_tests_of_flow_of_supplies_K_S46` (S46 / S32 / CX9 / CX2);
-* `hMicroK` := `microWholeBallK_of_pointwise_S44` applied to `hptK_of_Z0_ZT_ZC_S64` (S44 / S64);
-* `hZ0` := `micro_zero_order_doubled_v2_O23` with `hZ1` := `micro_low_scalar_point_S33` and
-  `hKcan` := `hKcan_v2_of_branchesA_O23` (O23) at the cap predicate `kcapPt_O29` (O29),
-  `hcap` := `hcap_of_Kcap_O29` fed with `hKcap_S73` (S73), `hcore` := `hcore_O31` (O31 G2);
-* `hZC` := `hZC_S64` (S64);
-* `hG2` := `hG2_of_kl82_kappa_O22` (O22) with `hpinchS_O16` (O16) and `hG2c_kappa_of_cert_O28` (O28).
-
-Remaining explicit ch12 inputs: `hKL82`, `hG2c` (κ-cert), `hKL70` (the KL70.2 core consumed by
-`hcore_O31`, with the free cap radius `Dcap` existentially quantified), `hZT`.  ch11 supplies:
-`hP1`, `hP2`, `hP3`, `hP4`, `hP6`, `hP5`, `hStrong`, `hcompat`.
--/
-
 noncomputable section
 
 open Set Filter TopologicalSpace Manifold
@@ -40,27 +19,24 @@ open DifferentialGeometry DifferentialGeometry.Topology
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Integral.Measure
-open GC.LongTime
+open DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-/-- **A13 from the supplies (terminal conditional theorem).**  Conclusion = that of
-`late_derivative_tests_of_flow`; see the file header for the substituted pieces and the remaining
-explicit inputs. -/
 theorem A13_of_supplies_S78 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (K : ℕ) (hK : lateDerivativeOrder ≤ K) (δ : ℝ → ℝ)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ) (hK : lateDerivativeOrder ≤ K) (δ : ℝ → ℝ)
     (hadm : hasAnalyticAdmissibility F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
     (slices : ℕ → RegularSlice F.observation)
     (htimes : ∀ j : ℕ, (j : ℝ) < (slices j).time)
     (hnonempty : ∀ j : ℕ, Nonempty (slices j).stage.Carrier)
-    (L : GC.LongTime.LateCutFamily F K slices)
+    (L : DifferentialGeometry.RicciFlow.LongTime.LateCutFamily F K slices)
     (Hp : AnalyticSurgeryProfile F δ)
     (hP1 : P1_O2 Hp) (Ctime : ℝ≥0) (hP2 : P2_O2 Hp Ctime) (hP3 : P3_O2 Hp) (hP4 : P4_O2 Hp)
     (hP6 : P6_S23 Hp) (hP5 : P5Linked_O13 Hp)
@@ -217,18 +193,13 @@ theorem A13_of_supplies_S78 {P : OrientedThreeStage.{u}} {g : P.Metric}
               (C / (a * ρ) ^ 2))
     : L.hasEventualDerivativeBounds := by
   classical
-  -- KL84.2: `hG2` from KL82.1, the slice pinching and the κ-certified KL Lemma 86.2
   have hG2 := hG2_of_kl82_kappa_O22 Hp hdec hKL82 (hpinchS_O16 Hp) (hG2c_kappa_of_cert_O28 Hp hG2c)
-  -- K-cap (S73) and the cap predicate (O29)
   have hKcap := hKcap_S73 Hp hdec hP3 hcompat Ctime hP2
   obtain ⟨Dcap, hD, hKL⟩ := hKL70
   have hcore := hcore_O31 Hp (kcapPt_O29 Hp hKcap Dcap hD) hStrong hKL
   have hcap := hcap_of_Kcap_O29 Hp hKcap Dcap hD
-  -- Z0 on the doubled ball (O23), then the K-indexed pointwise glue (S64) and the micro glue (S44)
   have hKcan := hKcan_v2_of_branchesA_O23 Hp (kcapPt_O29 Hp hKcap Dcap hD) hcore hcap
   have hZ0 := micro_zero_order_doubled_v2_O23 Hp (micro_low_scalar_point_S33 Hp) hKcan
-  -- S64's `hZC_S64` states the records data as one conjunction; `hptK_of_Z0_ZT_ZC_S64` takes it curried
-  -- (adapter as in `scratch/AxS64G1.lean`)
   have hpt := hptK_of_Z0_ZT_ZC_S64 Hp hP5 Ctime hP2 hZ0
     (fun Ctime' hP2' => by
       obtain ⟨θ, hθ, h⟩ := hZC_S64 Hp hdec hP3 hcompat Ctime' hP2'
@@ -240,4 +211,4 @@ theorem A13_of_supplies_S78 {P : OrientedThreeStage.{u}} {g : P.Metric}
     Hp hP1 Ctime hP2 hP3 hP4 hP6 hG2
     (fun _ _ _ => microWholeBallK_of_pointwise_S44 Hp hpt K)
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

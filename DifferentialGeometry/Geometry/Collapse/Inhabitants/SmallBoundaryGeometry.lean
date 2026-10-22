@@ -1,17 +1,12 @@
 import DifferentialGeometry.Geometry.Collapse.Inhabitants.DoubleCuspCollars
 import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspBoundaryBandUpperDistance
 
-/-!
-The actual double cusp has two nearly cuspidal boundary components at every finite order.
-Their ambient diameters follow from the original torus bound and the same metric scaling.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
-open GC.Seifert GC.GraphManifold GC.Endpoint Set
+open DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold Set
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -19,7 +14,7 @@ namespace DifferentialGeometry.Geometry.Collapse
 universe u
 
 theorem doubleCuspBoundary_distance (a : ℝ) (ha : 0 < a) (D : ℝ) (hD : 0 ≤ D)
-    (hbound : ∀ x y : Torus,
+    (hbound : ∀ x y : Topology.Torus,
       riemannianEDistOf standardCuspTorusMetric x y ≤ ENNReal.ofReal D)
     (K : ℕ) (i : Fin 2) {x y : annulusCircleCarrier.{u}.Carrier}
     (hx : x ∈ doubleCuspBoundary i) (hy : y ∈ doubleCuspBoundary i) :
@@ -27,7 +22,7 @@ theorem doubleCuspBoundary_distance (a : ℝ) (ha : 0 < a) (D : ℝ) (hD : 0 ≤
   rw [← doubleCuspCollar_boundary_image] at hx hy
   rcases hx with ⟨t, rfl⟩
   rcases hy with ⟨t', rfl⟩
-  have hp (v : Torus) : (v, halfZero) ∈ cuspDomain := by
+  have hp (v : Topology.Torus) : (v, halfZero) ∈ cuspDomain := by
     change (0 : ℝ) < 100
     norm_num
   have hu := (doubleCuspEmbedding.{u} a ha K i).riemannianEDistOf_le_flat (hp t) (hp t')
@@ -48,7 +43,7 @@ theorem doubleCuspBoundary_distance (a : ℝ) (ha : 0 < a) (D : ℝ) (hD : 0 ≤
     hu.trans (ENNReal.ofReal_le_ofReal (by simpa using hreal))
 
 def doubleCuspNearlyCuspidalBoundary (a : ℝ) (ha : 0 < a) (D : ℝ) (hD : 0 ≤ D)
-    (hbound : ∀ x y : Torus,
+    (hbound : ∀ x y : Topology.Torus,
       riemannianEDistOf standardCuspTorusMetric x y ≤ ENNReal.ofReal D) (K : ℕ) :
     NearlyCuspidalBoundary annulusCircleCarrier.{u} (doubleCuspMetric a ha) K (a * D) where
   count := 2
@@ -62,32 +57,32 @@ def doubleCuspNearlyCuspidalBoundary (a : ℝ) (ha : 0 < a) (D : ℝ) (hD : 0 �
   collar i := (doubleCuspEmbedding a ha K i).weaken (mul_nonneg ha.le hD)
 
 theorem doubleCuspNearlyCuspidalBoundary_count (a : ℝ) (ha : 0 < a) (D : ℝ)
-    (hD : 0 ≤ D) (hbound : ∀ x y : Torus,
+    (hD : 0 ≤ D) (hbound : ∀ x y : Topology.Torus,
       riemannianEDistOf standardCuspTorusMetric x y ≤ ENNReal.ofReal D) (K : ℕ) :
     (doubleCuspNearlyCuspidalBoundary.{u} a ha D hD hbound K).count = 2 := rfl
 
 theorem doubleCuspNearlyCuspidalBoundary_component (a : ℝ) (ha : 0 < a) (D : ℝ)
-    (hD : 0 ≤ D) (hbound : ∀ x y : Torus,
+    (hD : 0 ≤ D) (hbound : ∀ x y : Topology.Torus,
       riemannianEDistOf standardCuspTorusMetric x y ≤ ENNReal.ofReal D)
     (K : ℕ) (i : Fin 2) :
     (doubleCuspNearlyCuspidalBoundary.{u} a ha D hD hbound K).component i =
       doubleCuspBoundary i := rfl
 
 def doubleCuspNearlyCuspidalBoundaryAt (a : ℝ) (ha : 0 < a) (D : ℝ) (hD : 0 ≤ D)
-    (hbound : ∀ x y : Torus,
+    (hbound : ∀ x y : Topology.Torus,
       riemannianEDistOf standardCuspTorusMetric x y ≤ ENNReal.ofReal D)
     (K : ℕ) (w : ℝ) (hw : a * D ≤ w) :
     NearlyCuspidalBoundary annulusCircleCarrier.{u} (doubleCuspMetric a ha) K w :=
   (doubleCuspNearlyCuspidalBoundary a ha D hD hbound K).weaken hw
 
 theorem doubleCuspNearlyCuspidalBoundaryAt_count (a : ℝ) (ha : 0 < a) (D : ℝ)
-    (hD : 0 ≤ D) (hbound : ∀ x y : Torus,
+    (hD : 0 ≤ D) (hbound : ∀ x y : Topology.Torus,
       riemannianEDistOf standardCuspTorusMetric x y ≤ ENNReal.ofReal D)
     (K : ℕ) (w : ℝ) (hw : a * D ≤ w) :
     (doubleCuspNearlyCuspidalBoundaryAt.{u} a ha D hD hbound K w hw).count = 2 := rfl
 
 theorem doubleCuspNearlyCuspidalBoundaryAt_component (a : ℝ) (ha : 0 < a) (D : ℝ)
-    (hD : 0 ≤ D) (hbound : ∀ x y : Torus,
+    (hD : 0 ≤ D) (hbound : ∀ x y : Topology.Torus,
       riemannianEDistOf standardCuspTorusMetric x y ≤ ENNReal.ofReal D)
     (K : ℕ) (w : ℝ) (hw : a * D ≤ w) (i : Fin 2) :
     (doubleCuspNearlyCuspidalBoundaryAt.{u} a ha D hD hbound K w hw).component i =

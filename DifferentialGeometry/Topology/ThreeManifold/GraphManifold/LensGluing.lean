@@ -1,30 +1,12 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.LensSeam
 
-/-!
-# Gluing two solid tori into a lens space
-
-Let `L = L(p, q)` and `a p + b q = 1`. The quotient of the solid torus `‖z₁‖ ≤ ‖z₂‖` is the solid
-torus `lensLeftCover.pieceSet = {h ≤ 0}` of `L` and the quotient of `‖z₂‖ ≤ ‖z₁‖` is
-`lensRightCover.pieceSet = {h ≥ 0}`, where `h` is the descended Clifford height. In the disc and
-circle coordinates of the two pieces the common boundary torus is identified by the linear map
-`lensMatching`, `(x, y) ↦ (x^{-q} y^a, x^p y^b)` with matrix `!![-q, a; p, b]` of determinant
-`-1`: the left seam at height `s` equals the right seam at height `-s` after `lensMatching`
-(`lensRight_seamMap_lensMatching`).
-
-The disjoint union of the two pieces maps to `L` by the two inclusions; we pull back the orientation
-of `L` along this fold, build the boundary gluing, the homeomorphism from its quotient onto `L`, and
-show that the two half collars induce opposite boundary orientations. The last step is a general
-statement (`reversesBoundaryOrientation_of_seam`): two half collars which fold into one signed
-collar through `s ↦ -s` and `s ↦ s` reverse the boundary orientation.
--/
-
 set_option autoImplicit false
 noncomputable section
 open Set Function Metric Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 universe u
 
@@ -209,10 +191,10 @@ theorem lensMatrix_det : (lensMatrix p q hpq).det = -1 := by
   linear_combination -(lensCoeff_spec p q hpq)
 
 def lensMatrixUnit : GL (Fin 2) ℤ :=
-  GC.Seifert.PrimitiveSlope.unitOfDet (lensMatrix p q hpq) (Or.inr (lensMatrix_det p q hpq))
+  DifferentialGeometry.Topology.ThreeManifold.Seifert.PrimitiveSlope.unitOfDet (lensMatrix p q hpq) (Or.inr (lensMatrix_det p q hpq))
 
 def lensMatching : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus :=
-  GC.Seifert.linearTorusDiffeomorph (lensMatrixUnit p q hpq)
+  DifferentialGeometry.Topology.ThreeManifold.Seifert.linearTorusDiffeomorph (lensMatrixUnit p q hpq)
 
 omit [NeZero p] in
 theorem lensMatching_apply (t : Torus) :
@@ -288,17 +270,17 @@ theorem mfderiv_lensFold_bijective (x : LensCut p q hpq) :
 def lensCutOrientation : ManifoldOrientation (𝓡∂ 3) (LensCut p q hpq) 3 :=
   Manifold.manifoldOrientationPullback (𝓡∂ 3) (𝓡 3) finrank_euclideanSpace_fin (lensFold p q hpq)
     (contMDiff_lensFold p q hpq) (mfderiv_lensFold_bijective p q hpq)
-    (GC.Seifert.lensSpaceFormGroup p q hpq).manifold.orientation
+    (DifferentialGeometry.Topology.ThreeManifold.Seifert.lensSpaceFormGroup p q hpq).manifold.orientation
 
 theorem orientation_map_lensCutOrientation (x : LensCut p q hpq) :
     Orientation.map (Fin 3) (Manifold.differentialEquivOfBijective (𝓡∂ 3) (𝓡 3) (lensFold p q hpq)
       (mfderiv_lensFold_bijective p q hpq) x).toLinearEquiv
       ((lensCutOrientation p q hpq).orientation x) =
-      (GC.Seifert.lensSpaceFormGroup p q hpq).manifold.orientation.orientation
+      (DifferentialGeometry.Topology.ThreeManifold.Seifert.lensSpaceFormGroup p q hpq).manifold.orientation.orientation
         (lensFold p q hpq x) :=
   Manifold.orientation_map_manifoldOrientationPullback (𝓡∂ 3) (𝓡 3) finrank_euclideanSpace_fin
     (lensFold p q hpq) (contMDiff_lensFold p q hpq) (mfderiv_lensFold_bijective p q hpq)
-    (GC.Seifert.lensSpaceFormGroup p q hpq).manifold.orientation x
+    (DifferentialGeometry.Topology.ThreeManifold.Seifert.lensSpaceFormGroup p q hpq).manifold.orientation x
 
 theorem secondCountable_lensCarrier : SecondCountableTopology (LensCarrier p q hpq) :=
   ChartedSpace.secondCountable_of_sigmaCompact (EuclideanSpace ℝ (Fin 3)) _
@@ -507,4 +489,4 @@ theorem lensReversing :
 
 end Lens
 
-end GC.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

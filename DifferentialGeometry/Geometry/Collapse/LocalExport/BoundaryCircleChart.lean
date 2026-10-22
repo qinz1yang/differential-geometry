@@ -3,28 +3,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryProductChartLo
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalRecord
 import DifferentialGeometry.Topology.Manifold.SubmersionOpenMap
 
-/-!
-# O-WF G2f: the circle-stage whole-fibre charts of the boundary chain
-
-**`BoundaryGaf02ChainE.circle_chart_OWF`**: at every point `y` of the circle base
-`B₀ = C.baseSet_BBP 0`, the final stage map `f₀ = C.toChain.stageMap 0` on the source
-`X₀ = C.baseSource_BBP 0` has a smooth local product chart with fibre `S¹`
-(`SmoothProductChartAt_BIFc W.model (𝓡 1) (F := Circle) 2`), the `circle_chart` field of the
-whole-fibre layer. Route (local, no global CGP07 record):
-
-1. a chart `j` of the ratio piece of `y`, a source point `q₀` over `y` in `Y_j`, the active slot
-   `O` and the local inverse `ζ` of `κ_j` on `Z₀` at `f₀⁰(q₀)` (`circle_localInverse_OWF`);
-2. the open-mapping property of `κ_j ∘ f₀ ∘ val` at `q₀` (`map_nhds_eq_of_mfderiv_surjective_at`
-   with the final submersion `final_submersion_circle_BBP` through `val`,
-   `surjective_mfderiv_comp_val_OWF`);
-3. the local record `σ₀ = Θ₀ ∘ ζ` (`exists_localRecord_OWF`, with no merging
-   `circle_later_isEmbedding_OWF`);
-4. the chart from the local record and the connected whole fibre
-   (`smoothProductChartAt_circle_of_localRecord_OWF`, `isConnected_circle_fibre_OWF`).
-
-Register premises: `c₂ < 1/1000`, `β₂ ≤ 10⁻⁷`, `γ ≤ 1/2`, `γ + β₂ < 1/10`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -32,9 +10,9 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open scoped ENNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -57,7 +35,6 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
 
 omit [ConnectedSpace W.Carrier] in
-/-- **A submersion of `W` at an interior point stays one on `W°`** (through `val`). -/
 theorem surjective_mfderiv_comp_val_OWF {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     {f : W.Carrier → F} (q : W.pieceInterior ⊤) (hf : MDifferentiableAt W.model 𝓘(ℝ, F) f q.val)
     (hs : Surjective (mfderiv W.model 𝓘(ℝ, F) f q.val)) :
@@ -75,8 +52,6 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
   (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-/-- **The final circle submersion on `W°`** at every point whose value lies in the ratio piece of
-chart `j`. -/
 theorem circle_submersion_interior_OWF (hβ : β 2 ≤ 1 / 10000000) (hγ : γ ≤ 1 / 2)
     (j : S.CircleIdx_BAUGD) (x : W.pieceInterior ⊤)
     (hx : C.toChain.stageMap 0 x.val ∈
@@ -93,7 +68,6 @@ theorem circle_submersion_interior_OWF (hβ : β 2 ≤ 1 / 10000000) (hγ : γ �
   exact surjective_mfderiv_comp_val_OWF q hfd
     (C.final_submersion_circle_BBP hβ hγ j hd (by linarith))
 
-/-- The circle source is open in `W°` (as a preimage under `val`). -/
 theorem isOpen_circle_source_interior_OWF :
     IsOpen ((Subtype.val : W.pieceInterior ⊤ → W.Carrier) ⁻¹' C.baseSource_BBP 0) := by
   have h : IsOpen (C.baseSource_BBP 0) := by
@@ -101,7 +75,6 @@ theorem isOpen_circle_source_interior_OWF :
     exact (S.isOpen_ratioSet_BBP 0).preimage (C.continuous_stageMap_V2_BAUGD 0)
   exact h.preimage continuous_subtype_val
 
-/-- **The circle-stage whole-fibre chart at every base point** (see the module docstring). -/
 theorem circle_chart_OWF (hc : c 2 < 1 / 1000) (hβ : β 2 ≤ 1 / 10000000) (hγ : γ ≤ 1 / 2)
     (hd : γ + β 2 < 1 / 10) {y : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)}
     (hy : y ∈ C.baseSet_BBP 0) :
@@ -118,7 +91,6 @@ theorem circle_chart_OWF (hc : c 2 < 1 / 1000) (hβ : β 2 ≤ 1 / 10000000) (h�
   obtain ⟨O, hO⟩ := C.exists_active_of_source_OWF 0 hp₀
   obtain ⟨V, δ, ζ, hV, hmem, hδ, hζs, -, hl⟩ :=
     C.circle_localInverse_OWF hβ hγ O hO j hq₀Y.1 (by linarith [hq₀Y.2])
-  -- the open mapping at `q₀`
   have hfun : (fun x : W.pieceInterior ⊤ =>
       S.circleKappa_BBP j (C.toChain.nativeStageMap_BIFc 0 x.val)) =
       fun x => S.circleKappa_BBP j (C.toChain.stageMap 0 x.val) :=
@@ -134,7 +106,6 @@ theorem circle_chart_OWF (hc : c 2 < 1 / 1000) (hβ : β 2 ≤ 1 / 10000000) (h�
       𝓝 (S.circleKappa_BBP j (C.toChain.nativeStageMap_BIFc 0 q₀.val)) := by
     rw [hfun, (congrFun (C.circle_kappa_final_eq_BBP j) q₀.val).symm]
     exact hmap₀
-  -- the local record
   obtain ⟨σ₀, Mk, Dset, hMk, hDo, hyMk, -, hσs, hσb, hσc⟩ :=
     exists_localRecord_OWF (N := W.pieceInterior ⊤) continuous_subtype_val
       C.isOpen_circle_source_interior_OWF (C.continuous_native_OWF 0) (Zs := O.Z)

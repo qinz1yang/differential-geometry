@@ -160,7 +160,6 @@ theorem convexHull_cut_inter :
       convexHull ℝ ((insert m F : Finset E) : Set E) :=
   convexHull_insert_inter_convexHull_insert_of_separating ℓ hℓ hℓc hℓd
 
-
 end CutModel
 
 end DifferentialGeometry.Topology.PiecewiseLinear

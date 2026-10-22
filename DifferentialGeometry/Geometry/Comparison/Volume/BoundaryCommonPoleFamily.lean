@@ -2,11 +2,6 @@ import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPoleFlowFamily
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryOriginalPhaseSeed
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorEquation
 
-/-!
-One original pole chooses a common auxiliary metric, open family domain, and interior lift.
-Every strictly inward velocity enters that same family on its actual positive birth interval.
--/
-
 set_option autoImplicit false
 
 noncomputable section

@@ -1,13 +1,12 @@
 import DifferentialGeometry.Geometry.Metric.Coordinates.InverseGramPerturbation
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.Christoffel.Perturbation
 import DifferentialGeometry.Geometry.Metric.DeTurck.Coordinates.Components
+
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 
-
 noncomputable section
-
 
 open Bundle Set Matrix
 open scoped Manifold Topology ContDiff BigOperators Matrix
@@ -21,8 +20,8 @@ namespace DeTurckCoefficients
 
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.PDE.DeTurck.DeTurckLinearization
-open DifferentialGeometry.PDE.DeTurck.RicciLinearization
+open DifferentialGeometry.RicciFlow.DeTurck.DeTurckLinearization
+open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -45,7 +44,6 @@ private lemma exists_bound_of_contDiffOn_int
     obtain ⟨y₀, _hy₀K, hy₀max⟩ := hK.exists_isMaxOn hKne hcont_abs
     exact ⟨|f y₀|, abs_nonneg _, fun y hy => hy₀max hy⟩
   · exact ⟨0, le_refl 0, fun y hy => absurd ⟨y, hy⟩ hKne⟩
-
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [SigmaCompactSpace M]
     [T2Space M] [I.Boundaryless] in
@@ -891,7 +889,6 @@ private lemma sum_prod_sub_abs_le
       _ = (Ca * Mb + Ma * Cb) * jet := by ring
   · simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, le_refl]
 
-
 omit [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem chartLie_sub_abs_le
@@ -1001,7 +998,6 @@ theorem chartLie_sub_abs_le
     _ = (Module.finrank ℝ E : ℝ) *
           ((Cw * Q + U * 1) + (1 * V + Gb * Cdw) + (1 * V + Gb * Cdw)) * jet2 := by
       ring
-
 
 omit [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] in
 private lemma exists_partialDeriv_chartDeTurckVFComp_lipschitz_alldir

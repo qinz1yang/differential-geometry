@@ -1,34 +1,16 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarBundleMobiusPullback
 import DifferentialGeometry.Topology.Manifold.OrientationDiffeomorphTransport
 
-/-!
-# Circle bundles over a Möbius base
-
-Chapter 6, lane MD5, tier T4 of the P1 Morse-decomposition plan, third file (after
-`SF/PlanarBundleMobiusCover.lean` and `SF/PlanarBundleMobiusPullback.lean`; the chart itself is
-assembled in `SF/PlanarBundleMobius.lean`).
-The pulled-back fibration over the annulus is a product by T1 (`exists_pullProduct`). The annulus
-is oriented by pulling back the constant orientation of `ℂ` (`annOrientation`); the deck involution
-reverses it (`annDeckDiffeo_reverses`: at `7/4` the derivative of `deck` is complex conjugation,
-`fderiv_deck_seven_quarters`). The deck of the fibre product (`deckP`, `deckT`) preserves the
-pulled-back orientation of the total space (`orientation_map_deckP`), so for a positive fibre
-coordinate `τ` the twisted coordinate `twistCoord τ = (deck × conj) ∘ τ ∘ deck` is again positive
-(`twistCoord_isPositive`). The half annuli `rightOpen`, `leftOpen` overlap in a contractible
-sector (`sectorHomeomorph` onto a convex box, `isSimplyConnected_sector`), the cutoff
-`seamCutoff` is a function of `re w / ‖w‖`, and `exists_upperCoord` glues `τ` with its twist
-once (`FibreCoordinate.glue`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 open Set
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology ComplexConjugate
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace MobiusCover
 
@@ -655,7 +637,6 @@ theorem exists_pullProduct :
   circleBundlesOverPlanarBases_planar (pullCarrier F hE hrange) ⊤ (pullFibration F hE hrange) 2
     (by simp) annulusPlanarBase.{u} (Diffeomorph.refl _ _ ∞)
 
-
 def deckP (q : (pullCarrier F hE hrange).Carrier) : (pullCarrier F hE hrange).Carrier :=
   ⟨(annDeck q.val.1, q.val.2), (cover_annDeck hE hrange q.val.1).trans q.2⟩
 
@@ -954,4 +935,4 @@ theorem exists_upperCoord (τ : FibreCoordinate (pullFibration F hE hrange) ⊤)
 
 end MobiusCover
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

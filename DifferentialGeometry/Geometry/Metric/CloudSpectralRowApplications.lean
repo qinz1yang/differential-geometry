@@ -1,14 +1,5 @@
 import DifferentialGeometry.Geometry.Metric.CloudSpectralRow
 
-/-!
-# Consumers of CFS04's span clause
-
-* `cfs04_single_centre_span_clause`: a one-centre selection `{x₀}` with positive radius: on
-  `B(x₀, λ r₀)` the spectral cluster fixes `V⊥` and the displacement has the normal
-  `V⊥`-component of `z − x₀`, where `V = span{0, L_{x₀}}`.
-* `cfs04_span_clause_euclidean_plane`: the same in `EuclideanSpace ℝ (Fin 2)` with the plane `⊥`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -16,11 +7,10 @@ noncomputable section
 open Set Metric Module DifferentialGeometry.Analysis
 open scoped BigOperators
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
 
-/-- The span clause for a one-centre selection. -/
 theorem cfs04_single_centre_span_clause (x₀ : H) (r : H → ℝ) (hr : 0 < r x₀)
     (P : H → Submodule ℝ H) {ℓ : ℝ} (hℓ : 0 < ℓ) :
     let V : Submodule ℝ H := ⨆ (i ∈ ({x₀} : Finset H)) (_ : (closedBall i (20 * ℓ * r i) ∩
@@ -36,7 +26,6 @@ theorem cfs04_single_centre_span_clause (x₀ : H) (r : H → ℝ) (hr : 0 < r x
     r (fun i hi => by rw [Finset.mem_singleton.mp hi]; exact hr)
     P hℓ (Finset.mem_singleton_self x₀) (mem_ball_self (by positivity))
 
-/-- The one-centre clause in the Euclidean plane with the zero plane. -/
 theorem cfs04_span_clause_euclidean_plane (z : EuclideanSpace ℝ (Fin 2))
     (hz : z ∈ ball (0 : EuclideanSpace ℝ (Fin 2)) (1 / 100)) :
     let V : Submodule ℝ (EuclideanSpace ℝ (Fin 2)) :=
@@ -54,4 +43,4 @@ theorem cfs04_span_clause_euclidean_plane (z : EuclideanSpace ℝ (Fin 2))
     (fun _ => ⊥) one_pos z (mem_ball.mpr
       (lt_trans (mem_ball.mp hz) (by norm_num : (1 : ℝ) / 100 < 1 * 1)))).1 y hy
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

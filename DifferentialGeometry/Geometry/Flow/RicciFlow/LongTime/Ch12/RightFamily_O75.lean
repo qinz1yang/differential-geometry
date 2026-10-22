@@ -3,28 +3,17 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.TowerFiniteP
 
 set_option autoImplicit false
 
-/-!
-# CH12-O75 G2a: right smooth family at any positive time, right regular slices
-
-`exists_right_family_O75`: the S38 GLUE (`exists_smooth_right_family_S38`) without the event-time
-hypothesis: just after any `t > 0` the post stage is one fixed stage `Q` carrying one smooth family
-`G`, and `postMetric s ≅ G s`.  `hRegRight_O75`: regular slices arbitrarily close to the right of
-`t` with the same post stage (the `hRegRight` binder of `[FROZEN] CH12-O66 hEvt_of_parts`).
--/
-
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open GC.LongTime Set Filter
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.LongTime Set Filter
 open scoped Manifold ContDiff ENNReal Topology
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 section Observe
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} (O : ObservationTower P g)
 
-/-- No event in `(t, t + ε0]` forces the last stage of `observe b` (`b ∈ [t, t + ε0]`) to start
-by time `t`. -/
 theorem observe_last_time_le_O75 {t ε0 b : ℝ} (ht : 0 < t)
     (hgap : ∀ s ∈ O.eventTimes, t < s → s ≤ t + ε0 → False) (htb : t ≤ b) (hb : b ≤ t + ε0) :
     (O.observe b (ht.le.trans htb)).time
@@ -39,8 +28,6 @@ theorem observe_last_time_le_O75 {t ε0 b : ℝ} (ht : 0 < t)
     by_contra hcon
     exact hgap _ hmem.1 (not_le.mp hcon) (hmem.2.2.trans hb)
 
-/-- The data behind both results: an event-free gap `(t, t + ε0]`, a fixed stage `Q`, a smooth
-family `G` on `[t, t + ε0]` with `postStage s = Q`, `postMetric s ≅ G s` there. -/
 theorem rightData_O75 (t : ℝ) (ht : 0 < t) :
     ∃ (Q : OrientedThreeStage.{u}) (G : ℝ → Q.Metric) (ε0 : ℝ), 0 < ε0 ∧
       (∀ s ∈ O.eventTimes, t < s → s ≤ t + ε0 → False) ∧
@@ -76,7 +63,6 @@ theorem rightData_O75 (t : ℝ) (ht : 0 < t) :
   exact ⟨(postStage_eq_observe_S38 O s hs0).1.trans e,
     (postStage_eq_observe_S38 O s hs0).2.trans (hm s (htl.trans hts) le_rfl)⟩
 
-/-- `[FROZEN] CH12-O75 G2`: the right smooth family at any `t > 0`. -/
 theorem exists_right_family_O75 (t : ℝ) (ht : 0 < t) :
     ∃ (Q : OrientedThreeStage.{u}) (G : ℝ → Q.Metric) (ε0 : ℝ), 0 < ε0 ∧
       Q.MetricSmoothUpTo G (Icc t (t + ε0)) ∧
@@ -84,7 +70,6 @@ theorem exists_right_family_O75 (t : ℝ) (ht : 0 < t) :
   obtain ⟨Q, G, ε0, hε0, -, hG, hs⟩ := rightData_O75 O t ht
   exact ⟨Q, G, ε0, hε0, hG, hs⟩
 
-/-- `[FROZEN] CH12-O75 G2` = the `hRegRight` binder of `[FROZEN] CH12-O66 hEvt_of_parts`. -/
 theorem hRegRight_O75 :
     ∀ t : ℝ, 0 < t → ∀ δ : ℝ, 0 < δ → ∃ s : RegularSlice O,
       t ≤ s.time ∧ s.time < t + δ ∧ postStage O t = postStage O s.time := by
@@ -98,7 +83,7 @@ theorem hRegRight_O75 :
   have hs0 : 0 < s := ht.trans hts
   have hreg : s ∉ O.eventTimes := fun he => hgap s he hts hsε
   have hpre : (O.observe s hs0.le).time (Fin.last (O.observe s hs0.le).eventCount) < s := by
-    apply GC.Surgery.final_time_lt_of_non_event (O.observe s hs0.le) hs0
+    apply DifferentialGeometry.RicciFlow.Surgery.final_time_lt_of_non_event (O.observe s hs0.le) hs0
     intro he
     rw [← O.eventTimes_inter s hs0.le] at he
     exact hreg he.1
@@ -109,4 +94,4 @@ theorem hRegRight_O75 :
 
 end Observe
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

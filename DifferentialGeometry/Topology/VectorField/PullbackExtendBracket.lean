@@ -2,19 +2,6 @@ import Mathlib.Geometry.Manifold.VectorField.LieBracket
 import Mathlib.Geometry.Manifold.VectorBundle.MDifferentiable
 import Mathlib.Geometry.Manifold.MFDeriv.Atlas
 
-/-!
-# Lie brackets of chart-constant fields and of their pullbacks vanish
-
-`FiberBundle.extend E v` is the vector field which is constant, equal to `v`, in the chart at the
-base point `x` of `v`. Boundary and corners are allowed throughout.
-
-* `mlieBracket_fiberBundleExtend_eq_zero`: the Lie bracket of two such fields vanishes at `x`;
-* `mlieBracket_mpullback_fiberBundleExtend_eq_zero`: if `f` is `C²` at `x₀`, the pullbacks
-  `f^* (extend v)`, `f^* (extend w)` of two chart-constant fields at `f x₀` have vanishing bracket
-  at `x₀` (naturality of the bracket, `VectorField.mpullback_mlieBracket`). For a local inverse
-  `f` of a `C²` embedding these pullbacks are the pushforwards of chart-constant fields.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -28,8 +15,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-/-- A chart-constant field is the inverse trivialization applied to the coordinates of its value at
-the base point. -/
 theorem fiberBundleExtend_eq_symmL
     (x : M) (v : TangentSpace I x) {y : M}
     (hy : y ∈ (trivializationAt E (TangentSpace I) x).baseSet) :
@@ -63,7 +48,6 @@ private theorem extendBracket_pullback_eventuallyEq (x : M) (v : TangentSpace I 
   exact ContinuousLinearMap.IsInvertible.inverse_apply_self
     (isInvertible_mfderivWithin_extChartAt_symm (I := I) hy) _
 
-/-- The Lie bracket of two chart-constant fields vanishes at the base point. -/
 theorem mlieBracket_fiberBundleExtend_eq_zero (x : M) (v w : TangentSpace I x) :
     VectorField.mlieBracket I (FiberBundle.extend E v) (FiberBundle.extend E w) x = 0 := by
   rw [← VectorField.mlieBracketWithin_univ, VectorField.mlieBracketWithin_apply]
@@ -81,8 +65,6 @@ variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [CompleteSpac
   {H' : Type*} [TopologicalSpace H'] {I' : ModelWithCorners ℝ E' H'}
   {M' : Type*} [TopologicalSpace M'] [ChartedSpace H' M'] [IsManifold I' ∞ M']
 
-/-- **Pullbacks of chart-constant fields commute.** If `f` is `C²` at `x₀`, the pullbacks by `f`
-of two fields that are constant in the chart at `f x₀` have vanishing Lie bracket at `x₀`. -/
 theorem mlieBracket_mpullback_fiberBundleExtend_eq_zero {f : M → M'} {x₀ : M}
     (hf : ContMDiffAt I I' 2 f x₀) (v w : TangentSpace I' (f x₀)) :
     VectorField.mlieBracket I (VectorField.mpullback I I' f (FiberBundle.extend E' v))
@@ -99,8 +81,6 @@ theorem mlieBracket_mpullback_fiberBundleExtend_eq_zero {f : M → M'} {x₀ : M
   rw [VectorField.mpullback_apply, mlieBracket_fiberBundleExtend_eq_zero]
   exact ContinuousLinearMap.map_zero _
 
-/-- **Pullbacks of commuting fields commute.** If `f` is `C²` at `x₀` and the bracket of `V, W`
-vanishes at `f x₀`, so does the bracket of their pullbacks at `x₀`. -/
 theorem mlieBracket_mpullback_eq_zero {f : M → M'} {x₀ : M} (hf : ContMDiffAt I I' 2 f x₀)
     {V W : (y : M') → TangentSpace I' y}
     (hV : MDifferentiableAt I' (I'.prod 𝓘(ℝ, E'))

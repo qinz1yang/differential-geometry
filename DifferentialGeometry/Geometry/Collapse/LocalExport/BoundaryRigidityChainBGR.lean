@@ -1,25 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRigidityContributorBGR
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryActualSlot
 
-/-!
-# BCG04 on the boundary chain, part 2: A3b's value errors, exact isolation, (BI) (lane B-BCG-ROWS)
-
-Blueprint `master207B.tex`, BCG04 (B:9132); frozen target E1 of
-`docs/geometrization/chapter14/evidence/boundary/TargetsBoundary.lean.txt` (with the register clause
-`0 ≤ Λ`, `1 ≤ Δ`, `1000000 * Δ * Λ < 1 / 100000` approved by the lead 2026-10-05 13:3x).
-
-* `BoundaryStageSlot_BIF.stage_step_BGR`: one stage of the chain (active: CFS15's output; inactive:
-  identity) — `‖Ψ_j z − z‖ ≤ ‖z − F_∂ p‖ + Ξ_jΣ_jρ(p)` and `J_b`-isolation for `ρ(p) > 20r_∂`.
-* `BoundaryGaf02Chain.stageCloud_{zero,one,two}_of_tsupport_BGR`: the chain's CFS31 bindings with
-  the stage-core inclusion (A0a's `⊇`) put `π_j F_∂ p` into the stage cloud.
-* `BoundaryGaf02Chain.chain_steps_BGR`: `‖g_j − F_∂‖ < c_{j−1}ρ` (tube membership at every stage)
-  and `ρ > 20r_∂ ⟹ J_b g_j = 0`.
-* **`BoundaryGaf02Chain.bcg04_kernel_BGR`**: E1's three clauses on any slot with the stage-core
-  inclusion; `bcg04_BI_BGR`: BCG06's (BI)
-  premise at
-  `C.E` with `ε_∂ = 20c₃r_∂`; `markerPair_eq_chainBoundary_BGR` (review 72 D72-5: physical units).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -27,8 +8,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -59,7 +40,6 @@ section StageStepAux
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
   {k K : ℕ} {ε cw : ℝ} {S T : Set H} {r : H → ℝ} {P : H → Submodule ℝ H}
 
-/-- Value half of the generic active-stage step (A3b): a general reusable form. -/
 private theorem stage_step_value_aux_BGR
     (O : Cfs15StageOutput k K ε cw S T r P) (Q : Submodule ℝ H)
     (ψ : H → ℝ) (hψ : ∀ z, ψ z ∈ Icc (0 : ℝ) 1) (ℓ : H →L[ℝ] ℝ) {σ : ℝ}
@@ -90,7 +70,6 @@ private theorem stage_step_value_aux_BGR
     simp only [sub_self, norm_zero]
     exact add_nonneg (norm_nonneg _) (mul_nonneg hε.le hσl.le)
 
-/-- Isolation half of the generic active-stage step (BCG04): a general reusable form. -/
 private theorem stage_step_isolation_aux_BGR {F' : Type*} [NormedAddCommGroup F']
     [NormedSpace ℝ F'] (O : Cfs15StageOutput k K ε cw S T r P) (Q : Submodule ℝ H)
     (J : H →L[ℝ] F') (hQJ : Qᗮ ≤ LinearMap.ker (J : H →ₗ[ℝ] F'))
@@ -145,10 +124,6 @@ private theorem stage_step_isolation_aux_BGR {F' : Type*} [NormedAddCommGroup F'
 
 end StageStepAux
 
-/-- **One stage of the boundary chain** (A3b's value step and BCG04's isolation step): for an
-input `z` within `Σ_j ρ(p)` of `F_∂ p`, whose cutoff support localizes `π_j F_∂ p` into the stage
-cloud, `‖Ψ_j z − z‖ ≤ ‖z − F_∂ p‖ + Ξ_jΣ_jρ(p)`; if moreover `ρ(p) > 20r_∂` and `J_b z = 0`, then
-`J_b(Ψ_j z) = 0` (every window contributor has `J_b y = 0`, `L_y ≤ ker J_b`). -/
 theorem stage_step_BGR (hc : BoundaryEnhancedPlaneSpec D.circle Γc (Sg 0) ec)
     (he : BoundaryEnhancedPlaneSpec D.edge Γe (Sg 1) ee)
     (hs : BoundaryEnhancedPlaneSpec D.slim Γs (Sg 2) es)
@@ -214,7 +189,6 @@ end BoundaryStageSlot_BIF
 
 namespace BoundarySupply
 
-/-- `J_b F_∂ = 0` off the small scales (`ρ ≥ r_∂`). -/
 theorem boundaryBlock_original_eq_zero_BGR (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b'
     s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ W g δn n B oM) {rd : ℝ} (hrd : 0 < rd)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
@@ -233,14 +207,11 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
   {Kj : ℕ} {Ξ Sg eg c cw : Fin 3 → ℝ} {bcut bder κ : ℝ}
   (C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ) {Γc Γe Γs ec ee es : ℝ}
 
-/-- `(u_b, v_b) = J_b(C.E)` in physical units is BCG6-K's pair (review 72, D72-5). -/
 theorem markerPair_eq_chainBoundary_BGR (i : Fin S.packet.cusp.count) (x : W.Carrier) :
     C.markerPair i x = (chainBoundaryU_BCG6K C.E i x, chainBoundaryV_BCG6K C.E i x) :=
   rfl
 
 include C in
-/-- **Stage-`0` localization** (CFS31 binding + the stage-core inclusion A0a): if `F_∂ p` is in the
-closed support of `ψ₀`, then `π₀ F_∂ p` is in the circle stage cloud. -/
 theorem stageCloud_zero_of_tsupport_BGR
     (hcore : ∀ st, ⋃ m ∈ {m : S.MarkerIdx_BAUGC | S.markerStage_BAUGC m = st},
       S.markerCore7_BAUGC m ⊆ Φ.stageCore st)
@@ -255,7 +226,6 @@ theorem stageCloud_zero_of_tsupport_BGR
   exact ⟨q, hcore 0 (Set.mem_iUnion₂.mpr ⟨Sum.inl ⟨j, hj'⟩, rfl, hmem⟩),
     congrArg (fun y => Φ.stageProj 0 (S.boundaryOriginalMap y)) hq⟩
 
-/-- **Stage-`1` localization**: `g₁ p ∈ tsupport ψ₁ ⟹ π₁ F_∂ p` is in the edge stage cloud. -/
 theorem stageCloud_one_of_tsupport_BGR
     (hcore : ∀ st, ⋃ m ∈ {m : S.MarkerIdx_BAUGC | S.markerStage_BAUGC m = st},
       S.markerCore7_BAUGC m ⊆ Φ.stageCore st)
@@ -270,7 +240,6 @@ theorem stageCloud_one_of_tsupport_BGR
   exact ⟨q, hcore 1 (Set.mem_iUnion₂.mpr ⟨Sum.inr (Sum.inr ⟨j, hj'⟩), rfl, hmem⟩),
     congrArg (fun y => Φ.stageProj 1 (S.boundaryOriginalMap y)) hq⟩
 
-/-- **Stage-`2` localization**: `g₂ p ∈ tsupport ψ₂ ⟹ π₂ F_∂ p` is in the slim stage cloud. -/
 theorem stageCloud_two_of_tsupport_BGR
     (hcore : ∀ st, ⋃ m ∈ {m : S.MarkerIdx_BAUGC | S.markerStage_BAUGC m = st},
       S.markerCore7_BAUGC m ⊆ Φ.stageCore st)
@@ -292,9 +261,6 @@ theorem stageCloud_two_of_tsupport_BGR
     congrArg (fun y => Φ.stageProj 2 (S.boundaryOriginalMap y)) hq⟩
 
 include C in
-/-- **A3b with BCG04's isolation along the chain** (value errors `‖g_j − F_∂‖ < c_jρ` in the
-ORIGINAL metric of `H^∂`, tube membership at every stage, and exact isolation `ρ > 20r_∂ ⟹ J_b g_j =
-0`). -/
 theorem chain_steps_BGR
     (hcore : ∀ st, ⋃ m ∈ {m : S.MarkerIdx_BAUGC | S.markerStage_BAUGC m = st},
       S.markerCore7_BAUGC m ⊆ Φ.stageCore st)
@@ -317,7 +283,6 @@ theorem chain_steps_BGR
   have hψ1 := C.cutoff_bindings.2.1.2.1
   have hψ2 := C.cutoff_bindings.2.2.2.1
   have hρ := S.rho_pos p
-  -- stage 0
   have hz0 : ‖S.boundaryOriginalMap p - S.boundaryOriginalMap p‖ < Sg 0 * S.rho p := by
     rw [sub_self, norm_zero]; positivity
   have st0 := (C.slot 0).stage_step_BGR hc he hs hΞ0 hSΞ0 hψ0 hrd hprem hΛ hΔ hΛΔ i p
@@ -331,7 +296,6 @@ theorem chain_steps_BGR
       mul_lt_mul_of_pos_right (by linarith only [hx0, h0]) hρ
     have st01 := st0.1
     linarith only [st01, h3]
-  -- stage 1
   have hz1 : ‖C.g₁ p - S.boundaryOriginalMap p‖ < Sg 1 * S.rho p := by
     have h3 : c 0 * S.rho p < Sg 1 * S.rho p :=
       mul_lt_mul_of_pos_right (by linarith only [hc01, hS1]) hρ
@@ -349,7 +313,6 @@ theorem chain_steps_BGR
       mul_lt_mul_of_pos_right (by linarith only [h1, hΞc0, hΞS1]) hρ
     have st11 := st1.1
     linarith only [htri, st11, he0, hb]
-  -- stage 2
   have hz2 : ‖C.g₂ p - S.boundaryOriginalMap p‖ < Sg 2 * S.rho p := by
     have h3 : c 1 * S.rho p < Sg 2 * S.rho p :=
       mul_lt_mul_of_pos_right (by linarith only [hc12, hS2]) hρ
@@ -375,12 +338,6 @@ theorem chain_steps_BGR
   exact ⟨hJ1, hJ2, st2.2 hρ20 hJ2⟩
 
 include C in
-/-- **BCG04 (BI) on the boundary chain, kernel form** (frozen target E1 of
-`TargetsBoundary.lean.txt` on any slot `Φ` whose stage cores contain the threshold-`7` marker cores
-— A0a's `⊇` — and any augmented data `D` with BAUG-C's plane spec on the three tables; the register
-clause `0 ≤ Λ`, `1 ≤ Δ`, `10⁶ΔΛ < 10⁻⁵` approved by the lead 2026-10-05): exact isolation
-`ρ(p) > 20r_∂ ⟹ J_b g_j(p) = J_b F_∂(p) = 0`, `|J_b(g_j − F_∂)| < 20c₃r_∂` componentwise everywhere
-(`c₃ = c 2`), and on the segment `[F_∂ p, E p]`. -/
 theorem bcg04_kernel_BGR
     (hcore : ∀ st, ⋃ m ∈ {m : S.MarkerIdx_BAUGC | S.markerStage_BAUGC m = st},
       S.markerCore7_BAUGC m ⊆ Φ.stageCore st)
@@ -424,7 +381,6 @@ theorem bcg04_kernel_BGR
       S.packet.toBoundaryCollarPacket.block i p =
         augmentedBoundaryCoord_BC7C i (S.boundaryOriginalMap p) := fun i p =>
     (S.augmentedBoundaryCoord_boundaryOriginalMap_BIF p i).symm
-  -- clause 1
   have cl1 : ∀ (k : Fin 4) (i : Fin S.packet.cusp.count) (p : W.Carrier), 20 * rd < S.rho p →
       augmentedBoundaryCoord_BC7C i (C.stage k p) = (0, 0) ∧
         S.packet.toBoundaryCollarPacket.block i p = (0, 0) := by
@@ -440,7 +396,6 @@ theorem bcg04_kernel_BGR
     · exact augmentedBoundaryCoord_eq_zero_BGR hJ1
     · exact augmentedBoundaryCoord_eq_zero_BGR hJ2
     · exact augmentedBoundaryCoord_eq_zero_BGR hJ3
-  -- the stage distances at small scales
   have hdist : ∀ (k : Fin 4) (i : Fin S.packet.cusp.count) (p : W.Carrier), S.rho p ≤ 20 * rd →
       ‖C.stage k p - S.boundaryOriginalMap p‖ < 20 * c 2 * rd := by
     intro k i p hρ
@@ -462,7 +417,6 @@ theorem bcg04_kernel_BGR
       linarith only [he1, hm1, hm]
     · change ‖C.E p - S.boundaryOriginalMap p‖ < 20 * c 2 * rd
       linarith only [he2, hm]
-  -- clause 2
   have cl2 : ∀ (k : Fin 4) (i : Fin S.packet.cusp.count) (p : W.Carrier),
       |(augmentedBoundaryCoord_BC7C i (C.stage k p)).1 -
           (S.packet.toBoundaryCollarPacket.block i p).1| < 20 * c 2 * rd ∧
@@ -530,11 +484,7 @@ theorem bcg04_kernel_BGR
           mul_le_mul_of_nonneg_right hb1 (abs_nonneg _)
       _ < 20 * c 2 * rd := by rw [one_mul]; exact h32
 
-
 include C in
-/-- **BCG06's (BI) premise from E1** (review 72 D72-2 form): globally, `|u_b(E) − (P.block b).1| <
-ε_∂` and `|v_b(E) − (P.block b).2| < ε_∂` with `ε_∂ = 20c₃r_∂`, against the ACTUAL block
-`P.block b` (zero off the band). -/
 theorem bcg04_BI_BGR
     (hcore : ∀ st, ⋃ m ∈ {m : S.MarkerIdx_BAUGC | S.markerStage_BAUGC m = st},
       S.markerCore7_BAUGC m ⊆ Φ.stageCore st)
@@ -553,4 +503,3 @@ theorem bcg04_BI_BGR
 end BoundaryGaf02Chain
 
 end DifferentialGeometry.Geometry.Collapse
-

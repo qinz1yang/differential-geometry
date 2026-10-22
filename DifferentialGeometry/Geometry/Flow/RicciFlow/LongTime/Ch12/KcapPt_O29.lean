@@ -2,31 +2,21 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.MicroZeroOrder
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.MicroSliceKernelThetaL_S44
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.LateLinkedWitness_S48
 
-/-!
-# CH12-O29, group 3: the A-indexed cap predicate and `hcap` from the K-cap (`[FROZEN] CH12-O29 G3`)
-
-* `kcapPt_O29 Hp hKcap Dcap hD`: the split predicate of `hKcan_v2_of_branchesA_O23` — `y` is a recent cap
-  point in the sense of the K-cap of `[FROZEN v2] CH12-S48` at `Dcap A`, with that K-cap's `θ(A)` and
-  threshold `T'(A)` (chosen by `Classical.choose`).
-* `hcap_of_Kcap_O29`: the K-cap binder `hcap` for this predicate.
--/
-
 set_option autoImplicit false
 noncomputable section
 open Set Filter
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff Topology NNReal ENNReal
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ}
 
-/-- The A-indexed cap predicate (brief O29 (d)). -/
-def kcapPt_O29 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
+def kcapPt_O29 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (hKcap :
       ∀ A : ℝ, 0 < A → ∃ Q _T θ : ℝ, 1 ≤ Q ∧ 0 < θ ∧ ∀ Dcap : ℝ, StandardCap.transitionEnd < Dcap →
         ∃ T' : ℝ, ∀ s : RegularSlice F.observation, T' ≤ s.time → ∀ T₀ : ℝ, T' ≤ T₀ → T₀ ≤ s.time →
@@ -78,8 +68,7 @@ def kcapPt_O29 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
                 θ * (((records j hj).static b).neck.scale)⁻¹)
     else False
 
-/-- `hcap` (K-cap binder of `hKcan_v2_of_branchesA_O23`) for `kcapPt_O29`. -/
-theorem hcap_of_Kcap_O29 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
+theorem hcap_of_Kcap_O29 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (hKcap :
       ∀ A : ℝ, 0 < A → ∃ Q _T θ : ℝ, 1 ≤ Q ∧ 0 < θ ∧ ∀ Dcap : ℝ, StandardCap.transitionEnd < Dcap →
         ∃ T' : ℝ, ∀ s : RegularSlice F.observation, T' ≤ s.time → ∀ T₀ : ℝ, T' ≤ T₀ → T₀ ≤ s.time →
@@ -120,4 +109,4 @@ theorem hcap_of_Kcap_O29 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
   obtain ⟨T₀, hT₀, hT₀s, p, records, hrec, hcp⟩ := hc
   exact hT' s (hT₀.trans hT₀s) T₀ hT₀ hT₀s p records hrec y hcp z hz
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

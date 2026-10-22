@@ -100,5 +100,4 @@ theorem exists_integralSingularHomologyMap_inclusion_eq_zero_of_directed_open_co
   rw [← hcomp, integralSingularChainMap_comp]
   rfl
 
-
 end DifferentialGeometry.Topology

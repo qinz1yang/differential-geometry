@@ -4,26 +4,17 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.TimeSmoothingD
 
 set_option autoImplicit false
 
-/-! CH12-O21 G1 — H5 assembly (blueprint HPI06–HPI08 bookkeeping).
-
-From a finite family of persistent models (HPI05 output, domains already shrunk so that the
-late slice images are disjoint) and a coverage statement (HPI06 + HPI07 + diagonal accuracy),
-build `BufferedPersistentCores F K` with a common start (a finite bound) and a common accuracy
-`β + Σ αᵢ`; every patch is moved by `persistentModelPatch_mono_O15`. -/
-
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology Set
-open Manifold GC.LongTime
+open DifferentialGeometry.RicciFlow.Surgery.Topology Set
+open Manifold DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff ENNReal
 universe u
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-/-- C^k pullback error `|∇^k (c • f^*g' - h)|_h` at `p` (the `metric_error` expression; lead
-ruling D4: ℝ-valued helper, same body as the sheet's `ckErr_O15s`). -/
 def ckErr_O21 (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u} [TopologicalSpace N]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N] [IsManifold (𝓡 3) ∞ N]
     (g' : SmoothRiemannianMetric (𝓡 3) N) (c : ℝ) (f : H.Carrier → N) (k : ℕ)
@@ -34,8 +25,6 @@ def ckErr_O21 (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u} [TopologicalSpa
         ((continuousMultilinearCurryFin1 ℝ (TangentSpace (𝓡 3) q) ℝ).symm.toContinuousLinearMap.comp
           (c • localPullInner g' f q - H.metric.inner q)).uncurryLeft) k p)
 
-/-- A compact subset of a finite-volume hyperbolic model lies in a Riemannian ball
-(same proof as `CuspP1.exists_ball_of_isCompact_CPA2`, restated to keep the import closure small). -/
 theorem exists_ball_of_isCompact_O21 {H : FiniteVolumeHyperbolicModel.{u}} {S : Set H.Carrier}
     (hS : IsCompact S) : ∃ R : ℝ, 0 < R ∧ S ⊆ riemannianBallOf H.metric H.basepoint R := by
   let B : ℕ → Set H.Carrier := fun n => riemannianBallOf H.metric H.basepoint (n : ℝ)
@@ -55,7 +44,6 @@ theorem exists_ball_of_isCompact_O21 {H : FiniteVolumeHyperbolicModel.{u}} {S : 
     (fun n => isOpen_riemannianBallOf H.metric H.basepoint (n : ℝ)) hcover hmono.directed_le
   exact ⟨(n : ℝ) + 1, by positivity, hn.trans (riemannianBallOf_mono _ _ (by linarith))⟩
 
-/-- A finite sum of terms each `< e / (2 (n + 1))` is `≤ e / 2`. -/
 theorem sum_le_half_O21 {n : ℕ} (f : Fin n → ℝ) {e : ℝ} (he : 0 < e)
     (hf : ∀ i, f i ≤ e / (2 * ((n : ℝ) + 1))) : ∑ i, f i ≤ e / 2 := by
   calc ∑ i, f i ≤ ∑ _i : Fin n, e / (2 * ((n : ℝ) + 1)) := Finset.sum_le_sum fun i _ => hf i
@@ -64,16 +52,12 @@ theorem sum_le_half_O21 {n : ℕ} (f : Fin n → ℝ) {e : ℝ} (he : 0 < e)
       rw [mul_div_assoc', div_le_div_iff₀ (by positivity) (by positivity)]
       nlinarith
 
-/-- One term of a finite family is bounded by the sum of absolute values. -/
 theorem le_sum_abs_O21 {n : ℕ} (f : Fin n → ℝ) (i : Fin n) : f i ≤ ∑ j, |f j| :=
   (le_abs_self _).trans
     (Finset.single_le_sum (f := fun j => |f j|) (fun j _ => abs_nonneg (f j)) (Finset.mem_univ i))
 
-/-- **H5 assembly** (sheet S5 conclusion, verbatim).  `hfam` = HPI05 (finite disjoint family of
-persistent models, S4 per-model fields) + HPI06/HPI07 coverage with a diagonal accuracy `β`
-(shape frozen in `[FROZEN] CH12-O21`). -/
 theorem exists_bufferedCores_of_family_O21 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (K : ℕ)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ)
     (hHG03 : ∀ H : FiniteVolumeHyperbolicModel.{u}, Nonempty (HyperbolicTruncation H))
     (hfam : ∃ (count : ℕ) (model : Fin count → FiniteVolumeHyperbolicModel.{u})
       (start : Fin count → ℝ) (α : Fin count → ℝ → ℝ)
@@ -222,4 +206,4 @@ theorem exists_bufferedCores_of_family_O21 {P : OrientedThreeStage.{u}} {g : P.M
         (hballα i t ht 2 le_rfl hp)).trans_le (hαle i t ht) }, ⟨?_⟩⟩
   exact fun i => Classical.choice (hHG03 _)
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

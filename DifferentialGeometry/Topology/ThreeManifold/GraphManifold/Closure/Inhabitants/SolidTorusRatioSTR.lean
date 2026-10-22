@@ -1,27 +1,17 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.SolidTorusPlanarSTR
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.SolidTorusBallConsumerSTI
-
-/-!
-# S-SOLIDTORUS2 (suffix `_STR`), G3 part 2: the ball zero domains with the descending ratio
-
-`ballZeroDomainsL_STR : ZeroDomains Wc` is the cap `Re z₂ ≥ 4/5` (same piece as
-`ballZeroDomains_STI`) with the ratio `Λ(z₂) (κ - Re z₂)` (`Λ > 0` smooth): same zero set, same
-sublevel, same regular zeros, and a function of the edge coordinate near the rim fibres.
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.SolidTorusPlanarSTR
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.SolidTorusBallConsumerSTI
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold.Assembly.FC39P0.SolidTorusSTR
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.SolidTorusSTR
 
-open GC.GraphManifold.Assembly.FC39P0.SolidTorusSTI GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.SolidTorusSTI DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 local instance carrierCharts_RatioSTR : ChartedSpace (EuclideanHalfSpace 3) Wc.Carrier := by
   change ChartedSpace (EuclideanHalfSpace 3) solidTorusSet.{0}
@@ -34,10 +24,8 @@ local instance carrierSmooth_RatioSTR : IsManifold (𝓡∂ 3) ∞ Wc.Carrier :=
 attribute [local instance] DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc
   DifferentialGeometry.Topology.Handle.closedCellIsManifold
 
-/-- The planar ratio `Λ(q)(κ - Re q)`. -/
 def ratioP_STR (q : ℂ) : ℝ := lamMix_STR q * (kap_STR - q.re)
 
-/-- The descending ratio of the ball on the carrier. -/
 def ratioL_STR (p : Wc.Carrier) : ℝ := ratioP_STR (sphereSecond p.val)
 
 theorem contDiff_ratioP_STR : ContDiff ℝ ∞ ratioP_STR := by
@@ -85,7 +73,6 @@ theorem ratioL_regular_STR (p : Wc.Carrier) (hp : ratioL_STR p = 0) :
   rw [hg, zero_mul, add_zero] at h2
   exact (mul_eq_zero.mp h2).resolve_left hpos
 
-/-- **The ball zero domains with the descending ratio.** -/
 def ballZeroDomainsL_STR : ZeroDomains Wc where
   count := 1
   piece _ := capPiece_STI
@@ -105,4 +92,4 @@ def ballZeroDomainsL_STR : ZeroDomains Wc where
     exact Set.ext fun _ => ratioL_le_zero_iff_STR.symm
   model _ := Sum.inl (.ball (Diffeomorph.refl (𝓡∂ 3) (ClosedCell 3) ∞))
 
-end GC.GraphManifold.Assembly.FC39P0.SolidTorusSTR
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.SolidTorusSTR

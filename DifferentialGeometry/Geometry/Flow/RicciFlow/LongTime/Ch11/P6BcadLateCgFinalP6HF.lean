@@ -2,15 +2,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SliceLateCgF
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HUVFinalP6HF
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6BcadLateCgP6S3
 
-/-!
-# `hbcad` ⇐ late 切片数据的 final 孪生（O-CH11-HCLOSEF G3b，后缀 `_P6HF`）
-
-* `hbcad_of_slice_dichotomy_open_final_P6HF`：`Local/BoundedCurvatureAtDistanceAnchorOpen_P6L2` 的
-  final 版（去 `σ < time last`；`v = time last` 的切片在 final slab 上右移）。
-* `hbcad_lateHI_of_slice_data_final_P6HF`：`P6BcadLateCgP6S3.hbcad_lateHI_of_slice_data_P6S3` 的
-  final 版（G2 `hsliceR_lateHI_of_slice_data_final_P6HF` + 上式）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -18,19 +9,15 @@ noncomputable section
 open Set Function Filter
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
-/-- **`hbcad` ⇐ `hsliceR`（final 孪生，`_P6HF`）**：`hbcad_of_slice_dichotomy_open_P6L2` 去掉
-`σ < time last`：stage 时刻切片 `v = time m` 若 `m = last`（`σ` 在 final slab 内）则在限制 final slab
-`((K n).finalSlab _).restrictIncoming …` 上右移（`scalar_le_of_right_shift_P6L2` 复用），否则同原证明。
-`Kh := (K n).toHistory`。 -/
 theorem ObservedHistory.hbcad_of_slice_dichotomy_open_final_P6HF :
     ∃ η₃ Cup Lc : ℝ, 0 < η₃ ∧ 0 < Cup ∧ 0 < Lc ∧
     ∀ (K : ℕ → RetainedCoreHistory.{u}) (σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon)
@@ -131,14 +118,14 @@ theorem ObservedHistory.hbcad_of_slice_dichotomy_open_final_P6HF :
   have hsA' : 0 ≤ 2 * (Dd + 1) * Real.sqrt (max A 1 + 1) := by positivity
   have hsL' : 0 ≤ 2 * (Dd + 1) * Lc * Real.sqrt (2 * (max A 1 + 1)) := by positivity
   rcases lt_or_eq_of_le (ObservedHistory.activeStage_time_le (K n).toHistory v) with hopen | hevent
-  · -- 开 slab：直接用 `hsliceR`（区间 `[σ', σ']`）+ rebase 二分
+  ·
     obtain ⟨CWP, hB3e, hP1⟩ := hn₁ x₁ hx₁ v hvt hv.ge hv.le hopen tr₁ hA1'
     have h := scalar_le_of_rebase_capWindow_dichotomy_P6L _ CWP _ (hR n) hA' hDd hQB₁ hCup hLc
       (by linarith) (by linarith) hD₂₁ hB3e hP1 hP3 _ hA1' hD
     exact h.trans (mul_le_mul_of_nonneg_right (le_max_left _ _) (hR n).le)
-  · -- event 时刻：`v = time (activeStage v)`，在 incoming slab 上右移
+  ·
     by_cases hlF : (K n).toHistory.activeStage v = Fin.last (K n).eventCount
-    · -- final 时刻 `v = time last`（`σ` 在 final slab 内）：在 final slab 上右移
+    ·
       have hva : (K n).toHistory.time (Fin.last (K n).eventCount) = v := by
         have h := hevent
         rw [hlF] at h
@@ -266,7 +253,6 @@ theorem ObservedHistory.hbcad_of_slice_dichotomy_open_final_P6HF :
       le_rfl he zS ?_ xS hzA hzx
     · exact (scalar_stage_eq_P6L2 i hi.symm v _ xS hxS).trans_le
         (key.trans (mul_le_mul_of_nonneg_right (le_max_right _ _) hRn0.le))
-    -- 右移切片 `τ ∈ (v, v + e)` 上的统一界（hsliceR 区间 `[σ', σ'/2]` + rebase）
     intro τ hvτ hτe hτb hzτ x hx
     have hvσ : (v : ℝ) = σ n + σ' / R n := hv
     have hτσ2 : τ ≤ σ n + σ' / 2 / R n := by
@@ -314,9 +300,6 @@ theorem ObservedHistory.hbcad_of_slice_dichotomy_open_final_P6HF :
       (by linarith) (by linarith) hD₂₂ hB3e hP1 hP3 xm hzτm hxτm
     exact (scalar_stage_eq_P6L2 i hτact τ xm x hxm).symm.trans_le h
 
-/-- **`hbcad` ⇐ late 切片数据（final 孪生，`_P6HF`）**：`hbcad_lateHI_of_slice_data_P6S3` 的 final 版；
-U 侧 = event 块 `hUVG` + final slab 块 `hUVGF`；结论 = G1
-`false_of_selection_finalSlab_lateHI_prefix_P6HF` 的 `hbcad` binder（`Kh := (K n).toHistory`）。 -/
 theorem ObservedHistory.hbcad_lateHI_of_slice_data_final_P6HF
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {Cg : ℝ} (hCg : 1 ≤ Cg)
@@ -524,4 +507,4 @@ theorem ObservedHistory.hbcad_lateHI_of_slice_data_final_P6HF
     linarith
   exact hB K σ y R hRpos hR1 hsl
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

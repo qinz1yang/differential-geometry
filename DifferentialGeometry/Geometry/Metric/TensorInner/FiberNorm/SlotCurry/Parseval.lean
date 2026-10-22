@@ -1,12 +1,9 @@
 import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.SlotCurry.Defs
 import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Commutation.ParallelNaturality
 
-
 open DifferentialGeometry.Geometry.Connection
 
-
 noncomputable section
-
 
 open Bundle Manifold Set
 open scoped Manifold Topology ContDiff BigOperators RealInnerProductSpace
@@ -25,7 +22,6 @@ noncomputable def tensor0SToTensorRS {s : ℕ} (x : M) (C : Tensor0SSpace s I x)
     TensorRSSpace 0 s I x :=
   (tensor00Scalar (I := I) (M := M) x).smulRight C
 
-
 lemma tensor0SAsRS_apply {s : ℕ} (x : M) (C : Tensor0SSpace s I x)
     (τ : Tensor0SSpace 0 I x) :
     (tensor0SToTensorRS (I := I) (M := M) x C :
@@ -33,7 +29,6 @@ lemma tensor0SAsRS_apply {s : ℕ} (x : M) (C : Tensor0SSpace s I x)
       tensor00Scalar (I := I) (M := M) x τ • C := by
   change ((tensor00Scalar (I := I) (M := M) x).smulRight C) τ = _
   rw [ContinuousLinearMap.smulRight_apply]
-
 
 lemma coframeS_zero_eq_unitZeroSec
     (g : SmoothRiemannianMetric I M) (x : M)
@@ -146,7 +141,6 @@ theorem sq_unit_eval_le
     _ = g.inner x X X *
         riemannianFiberNormSq (I := I) (M := M) g 0 1 x W := by
       rw [hcoef, hcomp]
-
 
 lemma slot0Curry_eq_tensor0SToTensorRS_curry_unitZeroSec
     (g : SmoothRiemannianMetric I M) (x : M) (s : ℕ)

@@ -1,17 +1,6 @@
 import DifferentialGeometry.Geometry.Geodesic.Convergence.FiniteMetricFlow
 import DifferentialGeometry.Analysis.Calculus.MapConvergence.FiniteOrder
 
-/-!
-# G5-M at moving times (an LFR18 / LC50 ingredient for finite-order metrics)
-
-`finite_geodesicFlow_tendsto_at_moving_time`: under the hypotheses of G5-M on `[a, b]`, for an
-interior time `t ∈ (a, b)` and times `time i → t`, the states `(h i).geodesicFlow (p i) (time i)`
-converge to `g.geodesicFlow p∞ t` (one tangent chart around the limit state, uniform chart
-convergence on a small time interval). This is the finite-order analogue of Codex's smooth
-`geodesicFlow_tendsto_at_moving_time_of_metricCP`; in LFR18 the times are the source lengths
-`ℓ_i → ℓ` of the minimizing segments.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -28,9 +17,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
-/-- **G5-M at moving times.** `C^{r+1}` metrics (`1 ≤ r`) `h i → g` in `C¹` in every extended
-chart, orbits defined on `[a, b]`, states converging at time `a`, `t ∈ (a, b)` and `time i → t`:
-`(h i).geodesicFlow (p i) (time i) → g.geodesicFlow p∞ t`. -/
 theorem finite_geodesicFlow_tendsto_at_moving_time {r : ℕ∞} (hr : 1 ≤ r)
     (h : ℕ → ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
@@ -94,8 +80,6 @@ theorem finite_geodesicFlow_tendsto_at_moving_time {r : ℕ∞} (hr : 1 ≤ r)
   filter_upwards [hstay, htimes] with i hi hs
   exact e.left_inv ((heSource _).mpr (hi (time i) hs))
 
-/-- **Consumer.** For one `C^{r+1}` metric (`1 ≤ r`), the geodesic flow is jointly sequentially
-continuous in the initial vector and an interior time of a common domain interval. -/
 theorem finite_geodesicFlow_tendsto_joint {r : ℕ∞} (hr : 1 ≤ r)
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     {p : ℕ → TangentBundle I M} {pInf : TangentBundle I M} (hp : Tendsto p atTop (𝓝 pInf))

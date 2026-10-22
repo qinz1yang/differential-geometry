@@ -1,25 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SepTailP6SN
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6CwsUniformP6SN
 
-/-!
-# SEPTN G3 的 (CWS) diagonal 包接进 `P6SepTailP6SN` 的 ev / native 定理（S-CH11-KDIAG G2，后缀 `_P6KD2`）
-
-`false_of_selection_eventSlab_late_closed_residual_cond_ev_P6SN` 的 binder `{η} (hcws : ∀ᶠ n …)`
-（(CWS)：late cap-window 点的标量下界）由 SEPTN G3 `cws_uniform_of_diagonal_P6SN` 供给，**η := c 统一**，
-诊断序列 `Cb Rn ζ δ₀ m₀` 只依赖 `(Ctime, n)`，故在 `∃ …` 里放在 `Ctime phi hphi` 之后、`K` 之前。
-**INTEGRATION-ONLY**（无新数学）：
-* **`…_cond_ev_diag_P6KD2`**：statement = ev 形，K 层 binder `hδF hacc hrad hord hscaleK` 换成
-  diagonal 档 `δ₀ ζ Rn m₀` + `hbirth`（`max (Q n) 1 ≤ Cb n·scale`）+ `hbirthA`（`1 ≤ a₀·scale`，**∀ n**）；
-  `{η} hcws` 删去，`hsepK` 的 `η` 取 `c`（`∃ c > 0` 在最前）。证明：ev 形 + G3 `hdiag` 给 `hcws`
-  （∀ n ⇒ eventually），主形 `hδF hacc hrad hord hscaleK` 由 diagonal 蕴含
-  （`min`/`max` 取过的界 + `hscaleK_of_diag_P6SN`）。
-* **`…_cond_native_diag_P6KD2`**：native 形（`hsepWK hsepK` 换 native 输入 `hlate hsel4 hδK hnomId`；`η`
-  固定为 `c`，内部 `hη := hc`），K 层同 ev_diag；证明经 ev_diag。
-K 层 diagonal 档的 producer = S-CH11-KDIAG G1 `diagonalPack_of_lateKdata_P6KD2`（conjunct 顺序
-`hcanK hδF hacc hrad hord hbirth hbirthA` 逐字）。
-由 build-logs/scratch/S-CH11-KDIAG/mk_g2.py 生成。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -27,18 +8,17 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
 namespace ObservedHistory
 
-/-- **closed 主形残余形，条件化，(CWS) 取 SEPTN G3 diagonal 包（`_P6KD2`）**：见文件头。 -/
 theorem false_of_selection_eventSlab_late_closed_residual_cond_ev_diag_P6KD2 :
     ∃ c : ℝ, 0 < c ∧ ∃ epsW : ℝ, 0 < epsW ∧ ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW →
     ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} → ε ≤ coneAccuracy →
@@ -76,7 +56,7 @@ theorem false_of_selection_eventSlab_late_closed_residual_cond_ev_diag_P6KD2 :
       (R : ℕ → ℝ) → (hσ : ∀ n, (σ n : ℝ) = t n) → (hyG : ∀ n, HEq (y n) (yG n)) →
       (hRn : ∀ n, R n = ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n)) →
       (hRpos : ∀ n, 0 < R n) →
-      (d : GC.LongTime.Ch11.Pre841Data_C11K Kh σ y R hRpos) →
+      (d : DifferentialGeometry.RicciFlow.LongTime.Pre841Data_C11K Kh σ y R hRpos) →
       (hT₀ : ∀ B : ℝ, ∀ᶠ n in atTop, T₀ n ≤ (σ n : ℝ) - B / R n) →
       (Tn aSeed : ∀ n, Icc (0 : ℝ) (Kh n).horizon) → (haT : ∀ n, aSeed n ≤ Tn n) →
       (hsT : ∀ n, σ n ≤ Tn n) → (has : ∀ n, aSeed n ≤ σ n) →
@@ -102,7 +82,7 @@ theorem false_of_selection_eventSlab_late_closed_residual_cond_ev_diag_P6KD2 :
       (hρV : Tendsto (fun n => ρV n * Real.sqrt (R n)) atTop atTop) →
       (hroom : ∀ n, (Tn n : ℝ) - r n ^ 2 / 2 ≤ σ n - L n ^ 2 / R n) →
       (htime : ∀ n, 2 * r n ^ 2 < (Tn n : ℝ)) →
-      (hsmallS : ∀ n, GC.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) (r n)) →
+      (hsmallS : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) (r n)) →
       (hclock : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - r n ^ 2) →
       (hsepWK : ∀ T : ℝ, 0 < T → ∀ C : ℝ, 0 ≤ C → ∀ᶠ n in atTop,
         ∀ (i : Fin (K n).eventCount) (_hij : i.val < (j n).val) (hi : T₀ n ≤ (K n).time i.succ) b,
@@ -213,10 +193,6 @@ theorem false_of_selection_eventSlab_late_closed_residual_cond_ev_diag_P6KD2 :
     hκ r ρV hρV hroom htime hsmallS hclock hsepWK hdistW hsepK hr A hA hAκ R0 hR0 hR0R hLdef hdiv
     hball hκR hclosG hsel
 
-
-/-- **closed 主形残余形，(SEP) / (SEP′) 取 native 输入、(CWS) 取 diagonal 包（`_P6KD2`）**：
-`…_native_P6SN` 的 `{η} hcws hη` 删去（`η := c` 由 G3 给），K 层 `hδF hacc hrad hord hscaleK` 换 diagonal
-档 + `hbirth hbirthA`；证明经 `…_ev_diag_P6KD2`。 -/
 theorem false_of_selection_eventSlab_late_closed_residual_cond_native_diag_P6KD2 :
     ∃ epsW : ℝ, 0 < epsW ∧ ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW →
     ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} → ε ≤ coneAccuracy →
@@ -254,7 +230,7 @@ theorem false_of_selection_eventSlab_late_closed_residual_cond_native_diag_P6KD2
       (R : ℕ → ℝ) → (hσ : ∀ n, (σ n : ℝ) = t n) → (hyG : ∀ n, HEq (y n) (yG n)) →
       (hRn : ∀ n, R n = ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n)) →
       (hRpos : ∀ n, 0 < R n) →
-      (d : GC.LongTime.Ch11.Pre841Data_C11K (fun n => (K n).toHistory) σ y R hRpos) →
+      (d : DifferentialGeometry.RicciFlow.LongTime.Pre841Data_C11K (fun n => (K n).toHistory) σ y R hRpos) →
       (hT₀ : ∀ B : ℝ, ∀ᶠ n in atTop, T₀ n ≤ (σ n : ℝ) - B / R n) →
       (Tn aSeed : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon) → (haT : ∀ n, aSeed n ≤ Tn n) →
       (hsT : ∀ n, σ n ≤ Tn n) → (has : ∀ n, aSeed n ≤ σ n) →
@@ -284,7 +260,7 @@ theorem false_of_selection_eventSlab_late_closed_residual_cond_native_diag_P6KD2
       (hρV : Tendsto (fun n => ρV n * Real.sqrt (R n)) atTop atTop) →
       (hroom : ∀ n, (Tn n : ℝ) - r n ^ 2 / 2 ≤ σ n - L n ^ 2 / R n) →
       (htime : ∀ n, 2 * r n ^ 2 < (Tn n : ℝ)) →
-      (hsmallS : ∀ n, GC.LongTime.hasSmallParabolicCurvature (K n).toHistory (Tn n) (pT n) (r n)) →
+      (hsmallS : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (K n).toHistory (Tn n) (pT n) (r n)) →
       (hclock : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - r n ^ 2) →
       (hlate : ∀ n : ℕ, (n : ℝ) + 1 ≤ (Tn n : ℝ)) →
       (hsel4 : ∀ n, R n ≤ (d.native.params.neckRadius (Tn n) ^ 2)⁻¹) →
@@ -426,4 +402,4 @@ theorem false_of_selection_eventSlab_late_closed_residual_cond_native_diag_P6KD2
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

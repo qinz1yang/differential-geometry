@@ -1,7 +1,6 @@
 import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
 import DifferentialGeometry.Analysis.Parabolic.WeakEquation.IntegralLinearity
 
-
 noncomputable section
 
 namespace DifferentialGeometry.Geometry.Operator

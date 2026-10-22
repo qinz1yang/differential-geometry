@@ -3,7 +3,6 @@ import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.TranslatedCu
 import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotient
 import DifferentialGeometry.Analysis.Sobolev.Tools.Mollification.Basic
 
-
 noncomputable section
 
 open Bundle Manifold Set MeasureTheory Filter Topology Function

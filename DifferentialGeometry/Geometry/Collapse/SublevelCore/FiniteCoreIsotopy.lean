@@ -4,26 +4,6 @@ import DifferentialGeometry.Geometry.Collapse.SublevelCore.FiniteUniformCollarAp
 import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Basic
 
-/-!
-# LC51′, isotopy half: the model core is carried onto every radial sublevel (finite limit)
-
-Finite-order twin of LC51's isotopy clause (`exists_collar_constants_core_isotopy`,
-SublevelCore/PushedCollarPacket.lean), for LFR14-shaped data whose comparison maps are SMOOTH (the
-output of LFR48, `exists_smooth_comparison_maps_of_finite_limit`) and whose limit metric `G` has
-finite order. Lane F8-NEW2, task 5.
-
-* `finite_core_enclosure`: the core enclosure `{η ≤ 1/8} ⊆ int j(D)`, `j(D) ⊆ {η < 3}` from the
-  pointed distance distortion `< 1/10` and the strict-radius coverage (replacing the two-sided
-  smooth metric comparison of `transverse_core_enclosure`).
-* `exists_finite_collar_constants_core_isotopy` (**LC51′, full**): LC51′'s collar constants
-  (`exists_uniform_collar_finite_limit`, through `PartialDiffeomorph.ofLE`), then for EVERY
-  smoothing tolerance `ε < 1` with `ε · 2B < α` and LC30-type radial functions on a tail, one
-  tail carries, for every `ρ ∈ [1/5, 2]`, a compactly supported smooth isotopy of `M i` moving
-  `j i (D)` onto `{η i ≤ ρ}`. The isotopy is LC48's source side
-  (`exists_isotopy_of_collar_direction_margin`) for the pushed field `(j i)_* V`, its direction
-  margin converted to `𝒰` by B5.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -46,7 +26,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {N : Type*} [MetricSpace N] [ChartedSpace H N]
 
 omit [FiniteDimensional ℝ E] in
-/-- **Core enclosure from distance distortion.** -/
 theorem finite_core_enclosure {M : Type*} [MetricSpace M] [ChartedSpace H M]
     (j : PartialDiffeomorph I I N M ∞) (q n : N) {R : ℝ} (hnR : dist q n + 3 ≤ R)
     (hsrc : ball q R ⊆ j.source)
@@ -96,14 +75,6 @@ variable [I.Boundaryless] [IsManifold I ∞ N] [NeZero (Module.finrank ℝ E)]
   [∀ i, IsManifold I ∞ (M i)]
   [ProperSpace N] [RiemannianBundle (fun x : N => TangentSpace I x)] [IsRiemannianManifold I N]
 
-/-- **LC51′ (full) for a finite-order limit with smooth comparison maps.** LFR14-shaped data with
-`2 ≤ r`, SMOOTH maps `j i` (LFR48), a compact model core `D` with `B̄(n, 1/2) ⊆ int D`,
-`D ⊆ B(n, 2)`, its own field `V` smooth on an open `O ⊇ ∂D`, strictly outward on `∂D` and pairing
-strictly negatively with every limit minimizing direction to `n` along `∂D`. First `α, B > 0` and
-an open collar `U ⊇ ∂D` are fixed, with the pushed-field bounds on one tail; then for EVERY
-`ε < 1` with `ε · 2B < α` and radial functions `η i` with the LC30 clauses on a tail, one tail
-carries, for every `ρ ∈ [1/5, 2]`, a compactly supported smooth isotopy moving `j i (D)` onto
-`{η i ≤ ρ}`. -/
 theorem exists_finite_collar_constants_core_isotopy [∀ i, SigmaCompactSpace (M i)]
     [∀ i, CompleteSpace (M i)] {r : ℕ∞} (hr : 2 ≤ r)
     (G : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : N → Type _))

@@ -1,28 +1,17 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.SolidTorusRimsConsumerSTR
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.SolidTorusRimsConsumerSTR
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageCornerLocalJN74
-
-/-!
-# S-SOLIDTORUS4 (suffix `_STR`), G7b part 1: the local data of the corner facts
-
-The descended face equation `b(t) = 4 t (1 - t)` (`bE_STR`; `b' = ±4` at the endpoints `t = 0, 1`),
-the open patch `P = {‖q‖² > 9/10, |Re q - κ| < 1/100}` of the circle base (it contains both rim base
-points, and over it the cutoff is `1`, so that the ball ratio is `λ₁ (κ - u) = 4 t (1 - t)`,
-`four_t_STR`), the open set `N` of the circle domain over `P` (inside the edge source and the
-residual buffer), and the descent data `Tb = 15/16 - ‖q‖²`, `hb = ratioP`.
--/
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology RealInnerProductSpace
 
-namespace GC.GraphManifold.Assembly.FC39P0.SolidTorusSTR
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.SolidTorusSTR
 
-open GC.GraphManifold.Assembly.FC39P0.SolidTorusSTI GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.SolidTorusSTI DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 local instance carrierCharts_CornerDataSTR : ChartedSpace (EuclideanHalfSpace 3) Wc.Carrier := by
   change ChartedSpace (EuclideanHalfSpace 3) solidTorusSet.{0}
@@ -32,9 +21,6 @@ local instance carrierSmooth_CornerDataSTR : IsManifold (𝓡∂ 3) ∞ Wc.Carri
   change IsManifold (𝓡∂ 3) ∞ solidTorusSet.{0}
   exact inferInstance
 
-/-! ## The descended equation on the edge base -/
-
-/-- The descended face equation `b(t) = 4 t (1 - t)`. -/
 def bE_STR (c : rows_STR.edge.Base) : ℝ := 4 * coordE_STR c * (1 - coordE_STR c)
 
 def bAmb_STR (w : EuclideanSpace ℝ (Fin 1)) : ℝ := 4 * w 0 * (1 - w 0)
@@ -80,4 +66,4 @@ theorem mfderiv_bE_ne_STR (e : rows_STR.edge.EdgeEnd) :
     linarith
   rcases hτ with hv | hv <;> (rw [hv] at h3; norm_num at h3)
 
-end GC.GraphManifold.Assembly.FC39P0.SolidTorusSTR
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.SolidTorusSTR

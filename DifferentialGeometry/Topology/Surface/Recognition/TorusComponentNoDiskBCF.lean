@@ -1,20 +1,6 @@
 import DifferentialGeometry.Topology.Surface.Recognition.DiskRimBaseBCF
 import DifferentialGeometry.Topology.Surface.Recognition.PartitionOfBaseCurveBCF
 
-/-!
-# A torus component of `∂M₂` meets no horizontal disk (lane S-BCF03b; BCF03 G7 `hdisk`, FC40)
-
-Kernel of the cusp branch of BCF03: let `Y` be a connected component of `Bd = ∂M₂` homeomorphic to
-a torus and `P` an `EmbeddedFacePartition_BCF` of `Y` whose pieces cover `Y ∩ R_c`. FC40
-(`diskCount_eq_zero_of_torus`) gives no disk, so `Y ⊆ R_c`; a point of `Y ∩ X₂` would put its whole
-edge disk `D` in `Y ⊆ R_c`, hence in `P_e ∩ R_c = V_e ⊆ {T = c}`, contradicting that only the rim
-of `D` lies at the level `c` (the centre of the disk does not).
-
-* `subset_remainder_of_diskCount_zero_BCF`: no disk ⟹ `Y ⊆ R_c`;
-* `component_inter_source_eq_empty_of_torus_BCF`: **`Y ∩ X₂ = ∅`** (the input `hdisk` of the cusp
-  dichotomy, proved from the partition of the torus component).
--/
-
 set_option autoImplicit false
 
 open Set Function Topology
@@ -30,7 +16,6 @@ section NoDisk
 variable {Wt H : Type*} [TopologicalSpace Wt] {fib₁ : H → Set Wt} {f₂ : Wt → H} {T : Wt → ℝ}
   {c : ℝ} {X₂ Bd Rc : Set Wt}
 
-/-- No disk in a partition of `Y` whose pieces cover `Y ∩ Rc` forces `Y ⊆ Rc`. -/
 theorem subset_remainder_of_diskCount_zero_BCF {Y : Set Wt}
     (P : EmbeddedFacePartition_BCF ↥Y) (h0 : P.diskCount = 0)
     (hpieces : Subtype.val '' (⋃ j, P.piece j) = Y ∩ Rc) : Y ⊆ Rc := by
@@ -43,10 +28,6 @@ theorem subset_remainder_of_diskCount_zero_BCF {Y : Set Wt}
     rw [hpieces] at this
     exact this.2
 
-
-/-- **A torus component of `∂M₂` meets no horizontal disk** (`hdisk`): `Y ∩ X₂ = ∅`, from the
-partition of `Y` (FC40 for the torus count), the whole edge disks `≃ ClosedCell 2` and
-`P_e ∩ R_c ⊆ {T = c}`. -/
 theorem component_inter_source_eq_empty_of_torus_BCF
     (hfib₁ : ∀ y, fib₁ y = X₂ ∩ f₂ ⁻¹' {y})
     (hHe : ∀ p ∈ Bd ∩ X₂, ∀ q ∈ X₂, f₂ q = f₂ p → q ∈ Bd ∩ X₂)

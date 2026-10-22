@@ -4,7 +4,6 @@ import Mathlib.Analysis.Normed.Operator.Bilinear
 
 noncomputable section
 
-
 open scoped ENNReal NNReal
 
 namespace DifferentialGeometry.Analysis.Schauder

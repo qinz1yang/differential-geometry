@@ -45,14 +45,12 @@ theorem topFormNormal_spec (s : S) (hη : η s ≠ 0)
       topFormNormal I J e η Ω s v * η s u :=
   DifferentialGeometry.ContinuousAlternatingMap.normalCovector_spec _ _ _ _ hη v u
 
-
 theorem ker_topFormNormal [I.Boundaryless] [J.Boundaryless] {s : S}
     (he : Manifold.IsImmersionAt I J ∞ e s) (hη : η s ≠ 0) (hΩ : Ω (e s) ≠ 0) :
     (topFormNormal I J e η Ω s).ker = (mfderiv I J e s).range :=
   DifferentialGeometry.ContinuousAlternatingMap.ker_normalCovector _ _ _ _ hη
     (by change finrank ℝ (MorseModel (m + 1)) = m + 1; simp [MorseModel]) hΩ
     (injective_mfderiv_of_isImmersionAt I J he)
-
 
 theorem topFormNormal_ne_zero [I.Boundaryless] [J.Boundaryless] {s : S}
     (he : Manifold.IsImmersionAt I J ∞ e s) (hη : η s ≠ 0) (hΩ : Ω (e s) ≠ 0) :

@@ -61,7 +61,7 @@ theorem lipschitzOnWith_comp_of_metric_upper
       change riemannianEDistOf h y w ≤ ENNReal.ofReal (R / 4)
       rw [hhedist, edist_dist]
       exact ENNReal.ofReal_le_ofReal (by simpa only [dist_comm] using (Metric.mem_ball.mp hw).le)
-    have hbound := PDE.RicciFlow.Perelman.KappaSolutions.edistOf_map_le_of_metric_upper_on_buffered_ball
+    have hbound := DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.edistOf_map_le_of_metric_upper_on_buffered_ball
       h g Φ y z w (by positivity : 0 ≤ R / 4) (by linarith : 3 * (R / 4) < R)
       hL (fun x hx => hsource (hRV (hball x hx)))
       (fun x hx => hupper x (hRV (hball x hx))) hzball hwball
@@ -278,7 +278,6 @@ theorem tendsto_dist_symm_curve_of_compact_metric_bounds
     filter_upwards [eventually_lipschitzOnWith_symm_comp_of_compact_metric_lower
       Φ g h hgnorm hhnorm hlower gamma hgamma htarget hcompact hD] with n hn
     exact hn.dist_le_mul s hs t ht
-
 
 end DistanceConvergence
 

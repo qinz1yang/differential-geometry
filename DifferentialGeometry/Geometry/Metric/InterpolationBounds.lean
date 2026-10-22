@@ -2,8 +2,6 @@ import DifferentialGeometry.Geometry.Metric.GeodesicInterpolation
 import DifferentialGeometry.Geometry.Metric.ShortGeodesicBounds
 import DifferentialGeometry.Geometry.Metric.SmoothLipschitz
 
-
-
 noncomputable section
 
 open Bundle Manifold Set DifferentialGeometry
@@ -21,8 +19,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
 set_option backward.isDefEq.respectTransparency false in
-
-
 
 theorem exists_geodesicInterpolation_ambient_bound (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) :
     ∃ (n : ℕ) (e : M → EuclideanSpace ℝ (Fin n)) (r : EuclideanSpace ℝ (Fin n) → M),

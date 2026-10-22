@@ -1,37 +1,13 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainZeroExclusionM1
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainFourPieceCover
 
-/-!
-# Consumers: FDC01, FDC02, FDC04 with the ACTUAL zero domains (the zero half of `q ∈ M₂`)
-
-Blueprint `master207B.tex`, FDC01 (B:7157–7244), FDC02 (B:7246–7283), FDC04 (B:7367–7383), on the
-final closed family `LocalChartPacketsC14Z` with an enhanced chain
-`Ĉ : Gaf02ChainE P.toLocalChartPacketsC14D.toLocalChartPacketsC14 …`. Lane C14-FDCb's consumers
-carry `q ∈ M₂` as two original-coordinate exclusions `hZ` (outside every `.38`-zero ball) and `hS`
-(outside every slim region). Here `hZ` is DISCHARGED by ZSP02's actual zero domains
-`Z = ⋃_k Z_k` (`zspDomain_ZSP35 … Ĉ.E`, lane C14-ZSP35b), `M₁ = M \ int Z` (ZSP03, B:6483) and
-`M₂ = M₁ \ int_{M₁} Sl` (ZSP05's (RC), B:6601) for an arbitrary slim set `Sl`:
-
-* `eventually_fdc01_M1_C14Z_EFC` — FDC01 for `q ∉ int Z` (and `hS`);
-* `eventually_fdc02_M1_C14Z_EFC` — FDC02 (`M₂ ∩ X₂` = witnessed piece, compact; `C₂` compact) for
-  the actual `M₂` of ANY `Sl` (closedness of `M₂` is now proved, `isClosed_relative_removal_EFC`);
-* `eventually_fdc04_M1_C14Z_EFC` — FDC04's four-piece cover with the actual `Z`.
-
-Parameter premises: `εr < 1/2` (ZSP02) and LC30's tolerance `e ≤ 1/1000` (ZSP02's verbatim (ZB)
-radius `.38`; the unconditional radius is `.381 − e`, and FDC01's zero step alone needs only
-`e < 1/40`: `Gaf02ChainE.fdc01_not_zero_of_mem_M1_EFC`). `e` is requestable (`C14Requests.e_le`).
-
-STILL a hypothesis: `hS` (slim exclusion), i.e. `M₂ ∩ int_{M₁} M^slim = ∅` needs the actual
-`M^slim = M₁ ∩ f₃⁻¹(K₃)` with (SK) — ZSP04's `K₃` (lane C14-ZSP35c), not yet delivered.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -47,10 +23,6 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] LocalChartPackets.instMetricN LocalChartPackets.instChartedN
   LocalChartPackets.instMetricC
 
-/-- **FDC01 with the actual zero domains** (LC20's tail, LC02's window): for `q ∈ U_i`,
-`|η_i(q)| ≤ 4.01Δ`, `t(q) ≤ 4.01Δ`, `q ∉ int ⋃_k Z_k` (ZSP02's actual domains) and outside every
-selected slim region: `p_i` is a nonslim one-stratum point and a selected `k ∈ J_e(i)` satisfies
-(Repl) with `π₂E(q) ∈ W₂ ∩ {v_k > .9R_k, |u_k| < 4Δ v_k} ⊆ B₂`. -/
 theorem eventually_fdc01_M1_C14Z_EFC {Δ β₂ Λ₀ : ℝ} (hΔ : 100 ≤ Δ)
     (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1 / 1000000) (hΛ₀ : 0 < Λ₀) :
     ∃ Lc η₀ : ℝ, 0 < Lc ∧ 0 < η₀ ∧ ∃ w₀ : ℝ, 0 < w₀ ∧
@@ -125,9 +97,6 @@ theorem eventually_fdc01_M1_C14Z_EFC {Δ β₂ Λ₀ : ℝ} (hΔ : 100 ≤ Δ)
     hbη hs hβ1 hLmax hμ hτ hσc hμΔ P Kj Ξ Γ S eg c cw Ĉ j hj q hq hηq htq
     (Ĉ.zero_far_verbatim_of_mem_M1_EFC hεr he hM₁) hS
 
-/-- **FDC02 with the actual zero domains** (LC20's tail): with `Z = ⋃_k Z_k` (ZSP02),
-`M₁ = M \ int Z` and `M₂ = M₁ \ int_{M₁} Sl` for any slim set `Sl` whose regions `M₂` avoids,
-`M₂ ∩ X₂` equals the witnessed piece, is compact, and has compact base `C₂ = π₂E(M₂ ∩ X₂)`. -/
 theorem eventually_fdc02_M1_C14Z_EFC {Δ β₂ Λ₀ : ℝ} (hΔ : 100 ≤ Δ)
     (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1 / 1000000) (hΛ₀ : 0 < Λ₀) :
     ∃ Lc η₀ : ℝ, 0 < Lc ∧ 0 < η₀ ∧ ∃ w₀ : ℝ, 0 < w₀ ∧
@@ -233,11 +202,6 @@ theorem eventually_fdc02_M1_C14Z_EFC {Δ β₂ Λ₀ : ℝ} (hΔ : 100 ≤ Δ)
   · exact hM.2
   · exact hS
 
-/-- **FDC04's four-piece cover with the actual zero domains** (point-set level): with
-`Z = ⋃_k Z_k` (ZSP02), `Sl` with ZSP05's point-set hypotheses, `M₁ = M \ int Z`,
-`M₂ = M₁ \ int_{M₁} Sl` avoiding the slim regions, the compact edge piece `M^edge` and
-`M₃ = M₂ \ int_{M₂} M^edge`: the four pieces cover the carrier, `M₂ = M^edge ∪ M₃`, and the four
-ambient interiors are pairwise disjoint. -/
 theorem eventually_fdc04_M1_C14Z_EFC {Δ β₂ Λ₀ : ℝ} (hΔ : 100 ≤ Δ)
     (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1 / 1000000) (hΛ₀ : 0 < Λ₀) :
     ∃ Lc η₀ : ℝ, 0 < Lc ∧ 0 < η₀ ∧ ∃ w₀ : ℝ, 0 < w₀ ∧

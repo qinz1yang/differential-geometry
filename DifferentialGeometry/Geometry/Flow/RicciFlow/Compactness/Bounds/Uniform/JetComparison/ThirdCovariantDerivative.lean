@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Connection.SecondDerivative
 
-
 set_option autoImplicit false
 
 noncomputable section
@@ -11,7 +10,6 @@ open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Connection
 
 namespace DifferentialGeometry
-namespace PDE
 namespace RicciFlow
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -342,7 +340,6 @@ theorem exists_third_iterated_covariant_derivative_comparison_bound
   · exact third_iterated_covariant_derivative_le_comparison_constant (I := I) g₁ g₂ r hEq hjet hJet1 hJet2 hJet3
 
 end RicciFlow
-end PDE
 end DifferentialGeometry
 
 end

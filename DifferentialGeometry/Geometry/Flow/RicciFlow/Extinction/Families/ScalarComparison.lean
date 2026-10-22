@@ -8,7 +8,7 @@ noncomputable section
 open Set Filter
 open scoped Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+namespace DifferentialGeometry.RicciFlow.Extinction.Families
 
 structure ScalarComparisonHypotheses (c H : ℝ) (E : Set ℝ) (W : ℝ → ℝ) : Prop where
   c_pos : 0 < c
@@ -204,4 +204,4 @@ theorem scalarComparison_false_of_threshold_lt {c H : ℝ} {E : Set ℝ} {W : �
     (hH : extinctionThreshold c (W 0) < H) : False :=
   (not_lt_of_ge (scalarComparison_horizon_le_threshold h)) hH
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+end DifferentialGeometry.RicciFlow.Extinction.Families

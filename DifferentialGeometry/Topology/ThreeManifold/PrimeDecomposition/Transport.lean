@@ -1,15 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.Geometrization.SphereExample
 import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.FiniteLaws
 
-/-!
-# Transport of primality and prime decompositions
-
-Primality of a closed connected oriented `3`-manifold only depends on its smooth carrier, so it is
-invariant under arbitrary diffeomorphisms and under orientation reversal. A prime decomposition of
-`M` induces one of `M.opposite` with the reversed factors, a prime manifold has the one-factor
-decomposition, and in particular the standard `3`-sphere is prime with decomposition `[S³]`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -17,7 +8,7 @@ noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology
 open scoped Manifold ContDiff
 
-namespace GC.Endpoint
+namespace DifferentialGeometry.Topology.ThreeManifold
 
 universe u v
 
@@ -84,4 +75,4 @@ theorem standardThreeSphereLiftPrimeDecomposition_factors :
     standardThreeSphereLiftPrimeDecomposition.{u}.factors = [standardThreeSphereLift.{u}] :=
   rfl
 
-end GC.Endpoint
+end DifferentialGeometry.Topology.ThreeManifold

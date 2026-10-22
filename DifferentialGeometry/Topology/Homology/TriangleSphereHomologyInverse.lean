@@ -44,5 +44,4 @@ theorem sphereHurewicz_integralSingularTriangleSphereHomologyPairing
   rw [integralSingularTriangleSphereHomologyPairing_cycle,
     sphereHurewicz_integralSingularTriangleSpherePairing, integralSingularTwoCycleProjection_cycle]
 
-
 end DifferentialGeometry.Topology

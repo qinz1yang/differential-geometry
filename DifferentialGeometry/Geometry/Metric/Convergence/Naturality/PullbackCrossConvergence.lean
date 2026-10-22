@@ -4,7 +4,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff
@@ -88,6 +88,6 @@ theorem metricCInfConvOnCompacts_pullbackCross
   exact metricCPConvOn_pullbackCross K p gSeq gInf gRef Phi
     (hconv (Phi '' K) (hK.image Phi.continuous) p)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

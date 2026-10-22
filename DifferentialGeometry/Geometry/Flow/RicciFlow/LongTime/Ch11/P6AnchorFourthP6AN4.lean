@@ -1,49 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6AnchorThirdKappaP6AN3
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6PickedBallSeedC11PB
 
-/-!
-# ANCHOR 第四轮 G1：top 梯度半 ⇐ hgood 的 witness `gradient` 字段（O-CH11-ANCHOR4，后缀 `_P6AN4`）
-
-ANCHOR3 G4 的 `topAnchorInputs_of_hgood_hkappa_P6AN3` 用旧全域背景 `hgradG`（event `j` incoming slab 的
-`GradientBoundBefore Cgrad qg (t n)`）付 top 版 `hgradPB`。**唯一用点**：top 点 `v = t n`、中心 `w = yG n`、
-球 `B_t(yG, Rad/√R_n)`（`Rad` 任意，ShortSLT 给）、窗口 `v′ ∈ (time j⁻, t) ∩ [t − β/R_n, t)`、阈值 `Cg·R_n`。
-本文件把它换成 hgood 的局域来源：
-* `SpatialCanonicalWitness.gradient` 是 **witness 点本身** 的逐点界 `|dR(x)| ≤ C₂ R(x)^{3/2}`；hgood
-  （`HgoodCg_C11SH`）在其区域（`d_v(seed(v), z) ≤ d_σ(seed(σ), y) + L/√R_n`、`R(v, z) ≥ Cg·R_n`、
-  `v ∈ [aSeed, σ] ∩ [σ − L²/R_n, σ]`）每点给一个 witness ⇒ 梯度在 hgood 区域**逐点**成立。窗口球点要先
-  **定位**进 hgood 区域：这就是 binder **hseedTop**（下）。
-* `pickedBallWindowSeed_top_of_window_P6AN4`（PROVED，桥）：hseedTop 的 activeStage 形（`Kh` 层，度量
-  `stageMetric (activeStage σ) s`，与 `hscalW` 的 ExitGuard 同形）⇒ PICKBALL
-  `PickedBallWindowSeed_C11PB` 在 top 点（`v := t n`、`w := yG n`、seed 点 `seedTrace.point (j n)⁻`）。
-* `hgradL_of_hgood_witness_P6AN4`（G1 主定理，PROVED ⇐ hgood + hseedTop 在 `n` 处）：结论 =
-  `pickedBallGrad_of_gradientBound_P6AN3` 的输出**逐字**
-  （`PickedBallGrad_C11PB β Rad (Cg·R_n) Cgrad (K n) (j n) (t n) (yG n)`），`C₂ ≤ Cgrad`；
-  证明 = PICKBALL G4 `pickedBallGrad_of_hgood_C11PB` 在 top 点实例化。
-  序列版 `hgradL_seq_of_hgood_witness_P6AN4`（时间域 `aSeed ≤ t − β/R` ⇐ `hwin β`，`σ − L²/R ≤ t − β/R` ⇐
-  `L → ∞`）= ANCHOR3 `hgradPB` 槽逐字。
-* 组合 `topAnchorInputs_of_hgood_local_P6AN4` 与全链 `hdistW_eventSlab_of_hgood_local_P6AN4`：
-  `GradientBoundBefore` / `hgradG` / `qg` 全部消去，换成 `hC2 : C2g ≤ Cgrad` + **hseedTop**。
-
-**hseedTop（PROVISIONAL binder；单列 BLOCKED：两条已知来源都循环）**：
-`∀ Rad, ∀ᶠ n, ∀ x ∈ B_σ(y, Rad/√R_n), ∀ s ∈ [σ − β/R_n, σ)`（`time (activeStage σ) < s`）、
-`Cg·R_n < R(s, x)` ⇒ `d_s(seed(σ⁻), x) ≤ d_σ(seed(σ), y) + L/√R_n`（窗口 seed-distance closure，带阈值守卫）。
-1. 它是 `hdistW` 槽（链自身结论）在 `(D := Rad, T := β)`、同 stage 的限制（再加阈值守卫，更弱）⇒ 用链结论付 = 循环。
-2. CXJD `hstop_of_firstExit_CXJD`（first-exit seed closure）要端点 top 球 ceiling `R(σ, x) ≤ Q_b·R_n`
-   （`x ∈ B_σ(y, Rad/√R_n)`）= 半径 `Rad` 的 `hanchor0`，而 `hanchor0` 是 ShortSLT 的输出，ShortSLT 又吃本梯度 ⇒ 循环。
-3. SEEDCL2 `pickedBallWindowSeed_of_firstExit_local_C11SC2`（22:08 交付，内部 stopped first-exit，产
-   `PickedBallWindowSeed_C11PB` 逐字）由 hpick `PickedBallTop_C11PB Λ Rad` 门控；在 top 点（`v = σ`、`w = y`）
-   hpick = top 球 `B_t(y, Rad/√R_n)` 上 `R ≤ Λ R_n` = 半径 `Rad` 的 `hanchor0` ⇒ 同 2 循环
-   （ANCHOR3 G3 发现的同一个点）。
-三条共同缺口 = **top 切片在半径 `Rad` 处的 BCBD**（`hanchor0`）先于窗口梯度。
-**非循环 repair target**（owner KSW / 外审 R-C11-18）：`ShortSLT_C11KS` 的 U 侧前提（witness / 导数 / 梯度，
-`∀ x ∈ U, ∀ v ∈ [t − θ/R, t)`）加 ExitGuard / ceiling guard（只在 `[v, t]` 上轨迹留在 hgood 区域、或 `R ≤ Λ·R`
-的点要求），让 first-exit 在 KSW 证明内部完成；等价的半径归纳形：U 侧数据只在 top 球 BCBD 已成立的半径
-`ρ < ρ₀` 内要求（此时 SEEDCL2 的 hpick 门控在半径 `ρ` 处可付）。届时 hseedTop 由 KSW 内部 continuity 付，
-本文件结论形不变。
-非循环（本文件层面）：前提中无 `hdistW` 槽 / `HU` / `hgapJ` / `hclosG` / `CanonicalLateCore` / `hspine` /
-`GradientBoundBefore`（审计做传递依赖名字扫描）。不声称闭合。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -52,22 +9,17 @@ open Set Function Filter
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
 section GradLocal
 
-/-- **桥（`_P6AN4`，PROVED）**：hseedTop 在 `n` 处的 activeStage 形（度量 `stageMetric (activeStage σ) s`、
-球 `B_σ(y, Rad/√R_n)`、开窗 `[σ − β/R_n, σ)`、阈值守卫 `Cg·R_n < R`）⇒ PICKBALL
-`PickedBallWindowSeed_C11PB β Rad (Cg·R_n)` 在 top 点（`v := t n`、`w := yG n`、seed 点
-`seedTrace.point (j n)⁻`）。`activeStage σ = (j n)⁻`（`activeStage_eq_castSucc_C11PB`）经一般化 `k` +
-`subst` 换掉，`stageMetric_castSucc_apply` 把 stage 度量换成 event incoming 度量，`y ≅ yG`、`R_n = R(t, yG)`。 -/
 theorem pickedBallWindowSeed_top_of_window_P6AN4 {Cg β Rad : ℝ}
     (K : ℕ → RetainedCoreHistory.{u})
     {Tn aSeed σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon}
@@ -151,13 +103,6 @@ theorem pickedBallWindowSeed_top_of_window_P6AN4 {Cg β Rad : ℝ}
   rw [ObservedHistory.stageMetric_castSucc_apply] at hres
   exact hres
 
-/-- **G1 `hgradL_of_hgood_witness_P6AN4`（`_P6AN4`，PROVED ⇐ hgood + hseedTop 在 `n` 处）**：
-ANCHOR3 `hgradG` 槽的局域替换。结论 = `pickedBallGrad_of_gradientBound_P6AN3` 的输出逐字
-（`qthr := Cg·R_n`、`v := t n`、
-`w := yG n`）。来源：hgood 的 `SpatialCanonicalWitness.gradient`（witness 点逐点界）经 PICKBALL G4
-`pickedBallGrad_of_hgood_C11PB`；窗口球点进 hgood 区域由 hseedTop
-（经 `pickedBallWindowSeed_top_of_window_P6AN4`）；
-时间域 `aSeed ≤ σ − β/R_n`（`hav`）、`σ − L²/R_n ≤ σ − β/R_n`（`hvL`）、`t ≤ σ`（`hσ`）。 -/
 theorem hgradL_of_hgood_witness_P6AN4 {Cg β Rad : ℝ} {Cgrad : ℝ≥0}
     (K : ℕ → RetainedCoreHistory.{u})
     {Tn aSeed σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon}
@@ -220,9 +165,6 @@ theorem hgradL_of_hgood_witness_P6AN4 {Cg β Rad : ℝ} {Cgrad : ℝ≥0}
   exact pickedBallGrad_of_hgood_C11PB K hgood hC2 n (j n) (t n) (htj n) h1 h2 (yG n) hav'
     (hσ n).ge hvL' hseed
 
-/-- **G1 序列版（`_P6AN4`，PROVED ⇐ hgood + hseedTop）**：结论 = ANCHOR3 `hgradPB` 槽逐字
-（`∀ Rad, ∀ᶠ n, PickedBallGrad_C11PB β Rad (Cg·R_n) Cgrad (K n) (j n) (t n) (yG n)`）。时间域：`hwin β`
-给 `aSeed ≤ σ − β/R_n`；`L ≥ max β 1` 给 `β ≤ L²`（`L → ∞`）。 -/
 theorem hgradL_seq_of_hgood_witness_P6AN4 {Cg β : ℝ} {Cgrad : ℝ≥0}
     (K : ℕ → RetainedCoreHistory.{u})
     {Tn aSeed σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon}
@@ -274,12 +216,6 @@ end GradLocal
 
 section LocalChain
 
-/-- **`topAnchorInputs_of_hgood_local_P6AN4`（G1 组合，PROVISIONAL：binder = hseedTop（BLOCKED，见文件头）+
-旧全域导数 `hslab / hderG`（J10GEN 迁移义务）+ P6CD 层 supplies（含 `hkappa`）+ hgood；
-**无** `GradientBoundBefore`）**：
-= `topAnchorInputs_of_hgood_hkappa_P6AN3`，只把 `hgradPB` 的来源从
-`pickedBallGrad_of_gradientBound_P6AN3 … hgradG` 换成
- `hgradL_seq_of_hgood_witness_P6AN4`（hgood witness 的 `gradient` 字段 + hseedTop），`Cgrad ≥ C2`。 -/
 theorem topAnchorInputs_of_hgood_local_P6AN4 {β : ℝ} (hβ0 : 0 < β) (hβ : β ≤ 1 / 2)
     {K : ℕ → RetainedCoreHistory.{u}} {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ}
     (hjt : ∀ n, (K n).time (j n).castSucc < t n) (htj : ∀ n, t n < (K n).time (j n).succ)
@@ -380,13 +316,6 @@ theorem topAnchorInputs_of_hgood_local_P6AN4 {β : ℝ} (hβ0 : 0 < β) (hβ : �
     (hgradL_seq_of_hgood_witness_P6AN4 K hgood hC2 hjt htj hσ hyG hRn hRpos hβ0 hwin hL hseedTop)
     (pickedBallKappa_top_seq_of_hkappa_P6AN3 hjt htj hσ hyG hRn hRpos hκ.le hkappa)
 
-/-- **`hdistW_eventSlab_of_hgood_local_P6AN4`（G1 全链，PROVISIONAL：binder = hseedTop（BLOCKED：两条已知来源
-循环，repair = guarded ShortSLT，见文件头）+ `hbcadC` + P6CD 层 supplies（含 `hkappa / hseed / hwitC`）+ hgood +
-旧全域导数背景 `hslab / hderG`（J10GEN 迁移义务））**：= `hdistW_eventSlab_of_hgood_P6AN3`，其中
-`∀ {qg Cgrad}, qg ≤ Cg·R → GradientBoundBefore Cgrad qg t →` 换成
-`∀ {Cgrad}, C2g ≤ Cgrad → hseedTop →`
-（`Kh` 层 activeStage 形，`hscalW` ExitGuard 同度量）。**`GradientBoundBefore` 不再出现**。结论 = `hdistW` 槽逐字
-（event 支）。 -/
 theorem hdistW_eventSlab_of_hgood_local_P6AN4 :
       ∀ {Ctime : ℝ≥0} {phi : ℝ → ℝ},
       {ε : ℝ} → (hε : 0 < ε) → (hεX : ε ≤ crossingWindowNeckAccuracy.{u}) →
@@ -529,7 +458,7 @@ theorem hdistW_eventSlab_of_hgood_local_P6AN4 :
                   ((Kh n).activeStage_mono (hsT n))) (y n) +
               ENNReal.ofReal (L n / Real.sqrt (R n))) →
       Tendsto L atTop atTop →
-      (∀ n, GC.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) (r n)) →
+      (∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) (r n)) →
       (∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - r n ^ 2) →
       Tendsto (fun n => R n * r n ^ 2) atTop atTop →
       (∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, (aSeed n : ℝ) ≤ σ n - T / R n) →
@@ -566,15 +495,6 @@ theorem hdistW_eventSlab_of_hgood_local_P6AN4 :
     R hσ hyG hRn hr₀ hw hseed hκ ρnc hradii hkappa hqs hwitC hbcadC Tn aSeed haT hsT has pT
     seedTrace L r hL hsmall hclock hRr hwin ha₁ hpin
 
-
 end LocalChain
 
-/-- consumer（G1，`_P6AN4`）：全链 `hdistW_eventSlab_of_hgood_local_P6AN4` 在 `Cgrad := C2g.toNNReal` 处
-（`hC2 := Real.le_coe_toNNReal`）——梯度常数直接取 hgood witness 的 `C₂`，无独立梯度背景。 -/
-example {C2g : ℝ} : C2g ≤ ((Real.toNNReal C2g : ℝ≥0) : ℝ) := Real.le_coe_toNNReal C2g
-
-/-- consumer（G1，`_P6AN4`）：G1 序列版即 ANCHOR3 `topAnchorInputs_of_hgood_P6AN3` 的 `hgradPB` 槽：喂进去得到
-`TopAnchorInputs_P6AN2`（κ 半仍由调用方给 `hκPB`）。 -/
-example := @hgradL_seq_of_hgood_witness_P6AN4.{u}
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

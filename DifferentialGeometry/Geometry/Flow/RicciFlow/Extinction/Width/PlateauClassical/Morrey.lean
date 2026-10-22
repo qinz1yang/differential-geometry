@@ -9,7 +9,7 @@ import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Existence
 noncomputable section
 open Bundle Manifold Set MeasureTheory
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+namespace DifferentialGeometry.RicciFlow.Extinction.Width
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {Q : Type*} [TopologicalSpace Q] [ChartedSpace H Q] [IsManifold I ∞ Q]
@@ -95,5 +95,4 @@ theorem classical_plateau_morrey
   exact classical_plateau_morrey_of_finite_lipschitz g d htop hdist hcomplete
     hcoords gamma hsmooth hemb himm v hvtrace
 
-
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+end DifferentialGeometry.RicciFlow.Extinction.Width

@@ -12,10 +12,6 @@ namespace DifferentialGeometry.Analysis
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F] [CompleteSpace F]
 
-/-- The literal Cauchy integral of bounded almost-everywhere strongly measurable disk data
-satisfies the weak `∂bar` equation for every real compactly supported test in the open disk.
-Both sides use the original disk comap measure; joint integrability follows from the
-accepted scalar kernel estimate and the almost-everywhere bound on the actual data. -/
 theorem integrable_and_weak_equation_diskCauchyIntegral
     {a : ℂ} {R : ℝ} (f : closedBall a R → F)
     (hf : AEStronglyMeasurable f (volume.comap ((↑) : closedBall a R → ℂ)))

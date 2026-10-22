@@ -2,19 +2,6 @@ import Batteries.Tactic.OpenPrivate
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CrossingAncientLimitSpatial
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.AncientLimitSurvivorCanonicalWitnessC11X
 
-/-!
-# CrossingAncientLimitSpatialC11X（S-CH11-EXT2，extension of 已跟踪宿主
-`Topology/CrossingAncientLimitSpatial.lean`）
-
-astra 新增 `exists_eventually_canonicalWitness_survivor_of_isTracedRegion_at_closed_time` 与
-`exists_eventually_spatialCanonicalWitness_of_isTracedRegion_at_closed_time`（traced region
-的闭终端面，
-允许 ambient point 恰在 surgery birth 时间）。旧两个定理在 donor 里改写成它们的推论；W8 宿主保持
-不变。本文件逐字抄写两个新增定理；它们用的 `eventually_exists_…_normalized_local_flow_limit` 来自
-`AncientLimitSurvivorCanonicalWitnessC11X`。直接用户：`UniformBirthSpatialCanonicalWitness`
-（EXT1 的 port）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -24,7 +11,7 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness CanonicalWitness I3
   eventually_exists_canonicalWitness_survivor_of_normalized_local_flow_limit
@@ -47,9 +34,6 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
-/-- The traced local flows include their closed terminal face, so ambient
-surgery-birth times are allowed. No backward existence of the whole post-event
-stage is asserted or needed. -/
 theorem exists_eventually_canonicalWitness_survivor_of_isTracedRegion_at_closed_time :
     ∃ epsW : ℝ, 0 < epsW ∧ ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW →
     ∃ C : ℝ, 1 ≤ C ∧
@@ -219,10 +203,6 @@ theorem exists_eventually_canonicalWitness_survivor_of_isTracedRegion_at_closed_
     f hf P F hPc hballF V N hV hVF φ hφ hφF G hG hG0 ψ hψ hconv _ hanc hbase o
   exact ⟨W, h, hblock, f ∘ ψ, hf.comp hψ, k, hk, hK⟩
 
-
-/-- Spatial canonicality from an actual traced region also holds at surgery
-birth. The same postmetric is recovered from the local flow's zero slice. This
-is conditional on traced regions of every required spatial and temporal size. -/
 theorem exists_eventually_spatialCanonicalWitness_of_isTracedRegion_at_closed_time :
     ∃ epsW : ℝ, 0 < epsW ∧ ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW →
     ∃ C : ℝ, 1 ≤ C ∧
@@ -294,4 +274,4 @@ theorem exists_eventually_spatialCanonicalWitness_of_isTracedRegion_at_closed_ti
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

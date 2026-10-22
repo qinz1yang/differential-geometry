@@ -1,45 +1,21 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0Adapted
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GSafeRows
 
-/-!
-# FC39 GROUP G, target `stub_exists_safeNeighbourhoods` (lane FC39-G-SAFE)
-
-The frozen target `T:313–315` (`docs/geometrization/chapter14/evidence/fc39-p0/Targets.lean.txt`),
-proved as a general theorem on the contract (external review 56, D56-1; route: external draft
-task 58 §一 S1–S7, dispositions D58-2; lane sheet `build-logs/resume/sheet-FC39-G-SAFE.md`):
-
-* `exists_sharedSafe_GSAFE` (S4) — safe open neighbourhoods of the actual shared faces: the
-  shared sets are compact and pairwise disjoint, and avoid the closed obstacle
-  `edgePiece ∪ region ∪ ⋃ i, closure (E.collar i).target` (`FC39GSafeRows.lean`, S2–S3); the
-  finite closure separation of `FC39GSafeTopology.lean` gives pairwise disjoint closures off it;
-* `exists_safeNeighbourhoods_GSAFE` (S7) — **the frozen statement verbatim**: the shared
-  neighbourhoods are chosen FIRST; the rim base points of the endpoints are pairwise distinct
-  (`rimBase_injective_GSAFE`) and get pairwise disjoint open neighbourhoods `D`; inside
-  `D ∩ labelledTubes.base e` the ambient-closure shrinking of saturated tubes
-  (`CircleBundle.exists_tube_closure_subset_GSAFE`) keeps the closure of each corner tube off the
-  closures of the shared neighbourhoods and of the port collars (the whole fibre is the rim, which
-  lies in the edge piece and avoids the port-collar closures), and inside `tube (D e)`.
-
-The final `ProtectionLayer`, seam collars, global face functions and any width hypothesis are
-NOT used.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
 
-/-- **S4: safe neighbourhoods of the actual shared faces.** -/
 theorem exists_sharedSafe_GSAFE (Rw : FC39RowsV2 W E) :
     ∃ N : Rw.SharedFace → TopologicalSpace.Opens W.Carrier, SharedSafe Rw N := by
   have := Rw.finite_sharedFace_GSAFE
@@ -63,7 +39,6 @@ theorem exists_sharedSafe_GSAFE (Rw : FC39RowsV2 W E) :
       off_external := fun σ i => (hUB σ).mono_right (subset_closure.trans
         ((subset_iUnion (fun i => closure (E.collar i).target) i).trans subset_union_right)) }
 
-/-- **`stub_exists_safeNeighbourhoods` (`T:313–315`), the frozen statement verbatim.** -/
 theorem exists_safeNeighbourhoods_GSAFE (Rw : FC39RowsV2 W E) :
     Nonempty (ProducerSafeNeighbourhoods Rw) := by
   obtain ⟨N, hN⟩ := exists_sharedSafe_GSAFE Rw
@@ -120,4 +95,4 @@ theorem exists_safeNeighbourhoods_GSAFE (Rw : FC39RowsV2 W E) :
     refine Set.disjoint_left.2 fun x hx hxσ => ?_
     exact (hVcl e hx).1 (Or.inl (mem_iUnion.2 ⟨σ, hxσ⟩))
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

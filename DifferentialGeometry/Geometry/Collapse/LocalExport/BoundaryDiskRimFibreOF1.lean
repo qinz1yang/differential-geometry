@@ -2,27 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceFibre
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainBasesSplit
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeRimFibreEFE
 
-/-!
-# BCG07 F1, conjunct 2: a rim point in `X₁` makes the rim ONE whole circle fibre (lane O-F1, G2)
-
-Boundary twin of `Gaf02ChainEJA.edp06_rim_eq_whole_fibre_EFE` (lane S-EDP-FDC2 G5; blueprint
-EDP06, B:7092–7133). On the actual v2 slot `actualSlotsV2_BAUGD S` the stage-`0` projection is the
-identity (`stageProj_zero_V2_BAUGD`), so `f₁ = π₀ ∘ E = E` and the NESTING `(f₂, T) = G ∘ f₁` is
-`f₁ q = f₁ p ⟹ E q = E p ⟹ f₂ q = f₂ p ∧ T q = T p` (no rank-2 argument).
-
-* `BoundaryGaf02Chain.stageMap_zero_eq_E_OF1`: `f₁ = E` on the actual v2 slot;
-* `BoundaryGaf02Chain.edgeData_eq_of_stageMap_zero_eq_OF1`: the nesting `f₁ q = f₁ p ⟹
-  f₂ q = f₂ p ∧ T q = T p`;
-* `BoundaryWholeFiberSpecV2b.circleFibre_subset_rim_OF1`: for `p ∈ X₁` on the rim of the whole
-  edge disk over `y`, the whole circle fibre `Bs.fibre 0 (f₁ p)` lies in the rim
-  `Bs.fibre 1 y ∩ {T = 4Δ}`;
-* **`BoundaryWholeFiberSpecV2b.rim_eq_circleFibre_of_mem_source_OF1`**: and it is EQUAL to the rim
-  (an embedded circle inside the boundary circle of an embedded disk fills it,
-  `circle_range_eq_boundary_EFE`);
-* **`BoundaryWholeFiberSpecV2b.diskRim_of_rim_subset_source_OF1`**: the F1 / `diskRim` shape
-  (`TargetsBoundary-v3.1` l.388, `BoundaryGeometricExports74.diskRim`) from conjunct 1 (`rim ⊆ X₁`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -30,8 +9,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -59,12 +38,9 @@ namespace BoundaryGaf02Chain
 
 variable (C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ)
 
-/-- On the actual v2 slot the circle stage map is `E` (`π₀ = id`). -/
 theorem stageMap_zero_eq_E_OF1 (p : W.Carrier) : C.stageMap 0 p = C.E p :=
   stageProj_zero_V2_BAUGD S (C.E p)
 
-/-- **The nesting `(f₂, T) = G ∘ f₁`** on the actual v2 slot: `f₁ q = f₁ p` gives `f₂ q = f₂ p`
-and `T q = T p` (both are functions of `E = f₁`). -/
 theorem edgeData_eq_of_stageMap_zero_eq_OF1 {p q : W.Carrier}
     (h : C.stageMap 0 q = C.stageMap 0 p) :
     C.stageMap 1 q = C.stageMap 1 p ∧ C.heightRatio q = C.heightRatio p := by
@@ -88,9 +64,6 @@ variable {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ} {Bs : Boundary
 include WF
 
 omit WF in
-/-- **The whole circle fibre through a rim point of `X₁` lies in the rim**: for `p ∈ X₁` with
-`f₂ p = y ∈ B₂` and `T p = 4Δ`, every `q` with `q ∈ X₁`, `f₁ q = f₁ p` lies in
-`X₂ ∩ f₂⁻¹{y} ∩ {T = 4Δ}`. -/
 theorem circleFibre_subset_rim_OF1
     {y : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)} (hy : y ∈ Bs.base 1)
     {p : W.Carrier} (hp : p ∈ Bs.fibre 1 y) (hT : C.heightRatio p = 4 * Δ) :
@@ -105,9 +78,6 @@ theorem circleFibre_subset_rim_OF1
   rw [Bs.edge_source_eq]
   exact ⟨by rw [mem_preimage, hqy]; exact hy, le_of_eq hqT⟩
 
-/-- **EDP06 on the boundary: the rim is ONE whole circle fibre** (given a rim point in `X₁`):
-for `p ∈ X₁` on the rim of the whole edge disk over `y ∈ B₂` (`f₂ p = y`, `T p = 4Δ`), the rim
-`Bs.fibre 1 y ∩ {T = 4Δ}` IS the whole circle fibre `Bs.fibre 0 (f₁ p)`. -/
 theorem rim_eq_circleFibre_of_mem_source_OF1
     {y : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)} (hy : y ∈ Bs.base 1)
     {p : W.Carrier} (hp : p ∈ Bs.fibre 1 y) (hT : C.heightRatio p = 4 * Δ)
@@ -150,9 +120,6 @@ theorem rim_eq_circleFibre_of_mem_source_OF1
   rw [← hrd, ← hrf]
   exact (circle_range_eq_boundary_EFE hf hd hsub).symm
 
-/-- **F1 (`diskRim` shape) from conjunct 1**: if the rim of every whole edge disk lies in `X₁`,
-then every rim is ONE whole circle fibre of the same final map (`TargetsBoundary-v3.1` l.388,
-`BoundaryGeometricExports74.diskRim`). -/
 theorem diskRim_of_rim_subset_source_OF1
     (hrim : ∀ y ∈ Bs.base 1, ∀ p ∈ Bs.fibre 1 y, C.heightRatio p = 4 * Δ → p ∈ Bs.source 0) :
     ∀ y ∈ Bs.base 1, ∀ p ∈ Bs.fibre 1 y, C.heightRatio p = 4 * Δ →

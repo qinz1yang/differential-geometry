@@ -1,27 +1,14 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedSideDataGerm
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedSideDataAdapter
 
-/-!
-# The side data of a mixed split (ledger item N4 in mixed form, proved)
-
-Lane N2f, tier 2. For a linear split seam of a mixed stage `σ`, a split datum `SD` and a spherical
-capping `K` along the split tube `σ.splitSeamTube SD hlin`, choose for each side the ball chart and
-the cap filling (`nonempty_sideCap`). The two solid tori `germSolid` with the ports `sidePort`, the
-holonomy `sideHol`, the collar germ `η = 1/3` and the collar width `δ* = 1` form a mixed
-`SideDataGerm` (`sideDataGerm`); the radius-three disc compression turns it into `SideData` for
-every collar height `0 < δ₂ ≤ δ₀`. This proves `ExistsMixedSideData`
-(`existsMixedSideData_proved`), and through `exists_sideData_of_existsMixedSideData` again the
-elementary statement.
--/
-
 set_option autoImplicit false
 
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 universe u
 
-namespace GC.Seifert.RelativeNormalization
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization
 
 namespace MixedStage
 
@@ -59,4 +46,4 @@ theorem existsMixedSideData_proved : ExistsMixedSideData.{u} := by
   exact MixedStage.exists_sideData_of_collarGerm
     (MixedStage.sideDataGerm fun t => Classical.choice (σ.nonempty_sideCap h SD hlin K t))
 
-end GC.Seifert.RelativeNormalization
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization

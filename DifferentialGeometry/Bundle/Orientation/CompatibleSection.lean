@@ -1,7 +1,5 @@
 import DifferentialGeometry.Bundle.Orientation.Section
 
-
-
 noncomputable section
 open Bundle Set Filter
 open scoped Topology

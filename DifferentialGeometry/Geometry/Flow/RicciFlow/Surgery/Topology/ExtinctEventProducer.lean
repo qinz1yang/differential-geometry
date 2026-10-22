@@ -13,7 +13,7 @@ noncomputable section
 open Bundle Manifold Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -222,7 +222,6 @@ private theorem standardNeckCapBoundaryFrame_not_pos
   intro h
   exact standardNeckCapDictionaryFrame_det_not_pos hi hj (hfun ▸ h)
 
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end

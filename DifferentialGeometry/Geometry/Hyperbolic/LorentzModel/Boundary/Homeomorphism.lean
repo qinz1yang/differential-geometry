@@ -563,8 +563,6 @@ theorem bratioB_bExt_le {K C : ℝ} {Φ : HUpper n → HUpper n}
           radial (Φ (geodesicRay η (m : ℝ))))) atTop (nhds ((φ ξ).val, (φ η).val)) := by
         rw [nhds_prod_eq]
         exact hξ.prodMk hη
-      -- Bind the composition first: elaborating it directly against the expected
-      -- `Tendsto` type makes unification unfold `nhds` and is pathologically slow.
       have hcomp := (continuous_lorB_pair.tendsto ((φ ξ).val, (φ η).val)).comp hprod
       exact hcomp
     have hneg := hL.neg

@@ -2,31 +2,16 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpat
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialStep
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialDistanceData
 
-/-!
-# S-CH11-FIX11 port of astra `PreparedSpatialRecursion`（`PortC11P`）
-
-来源：donor `PreparedSpatialRecursion.lean`（Jui-Hui `chapter11-astra` @ `a73e4bdbfd`）。
-donor 文本在本树 elaboration 失败。本 port 只有 elaboration 层面修补
-（no statement / definition / proof idea altered；不加 `set_option`）：
-* 4 个陈述里 `PreparedDistanceClassProvider pBase.fixed …` → `PreparedDistanceClassProvider.{u}`
-  （universe 被自动成 `u_1`，与 `.{u}` 的 `toNative` / `analytic` application mismatch ×4，
-  同 `GeometricObservationFineQuality` / `PreparedSpatialStep`）；
-* 11 个陈述 binder `I` / `IL` 不被引用 → `_I` / `_IL`（unusedVariables）；
-* 2 处孤立 `·`（单独成行）与下一行合并（`linter.style.cdot`）。
-
-原路径 `PreparedSpatialRecursion` 是只 import 本文件的 re-export shim。
--/
-
 set_option autoImplicit false
 noncomputable section
-open Set DifferentialGeometry DifferentialGeometry.PDE.RicciFlow
+open Set DifferentialGeometry DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open scoped NNReal
 
-namespace GC.GeneralFlow
+namespace DifferentialGeometry.RicciFlow.Surgery
 
 open private exists_prepared_spatial_step_with_quality_and_native_certificate_and_small_test_margin_with_reserve_quality from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialStep
@@ -34,7 +19,6 @@ open private reserve_quality_of_same_prepared_class from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialReserveQualityData
 universe u
 
-/-- Read the scalar threshold of the same prepared class after its index transports. -/
 private theorem preparedClass_Qall_eq_of_heq
     {pBase : CutoffParameters} {C : ClosedBirthConstants}
     {P Q : OrientedThreeStage.{u}} {g : P.Metric} {g' : Q.Metric} {B B' : ℝ}
@@ -48,8 +32,6 @@ private theorem preparedClass_Qall_eq_of_heq
   cases (eq_of_heq hK)
   rfl
 
-/-- One certified recursion retains the actual model request and buffered native certificate.
-The selected future class/radius precede the requested quality and all fine events. -/
 private theorem exists_prepared_spatial_chain_with_quality_and_native_certificate_and_small_test_margin_with_conditional_reserve_quality
     (Dstar εReserve : ℝ) (hDstar : 0 < Dstar) (hεReserve : 0 < εReserve)
     (certificate : RetainedCoreHistory.{u} → Prop)
@@ -295,7 +277,6 @@ private theorem exists_prepared_spatial_chain_with_quality_and_native_certificat
     fun n => (hRetained n).2.2.2.2.2.2.2.2.1,
     ⟨fun n => Classical.choice (hRetained n).2.2.2.2.2.2.2.2.2.2⟩⟩
 
-/-- Retain all states of this same chain from the supplied base quality. -/
 private theorem exists_prepared_spatial_chain_with_quality_and_native_certificate_and_small_test_margin_with_reserve_quality
     (Dstar εReserve : ℝ) (hDstar : 0 < Dstar) (hεReserve : 0 < εReserve)
     (certificate : RetainedCoreHistory.{u} → Prop)
@@ -391,7 +372,6 @@ private theorem exists_prepared_spatial_chain_with_quality_and_native_certificat
       hrbase hbaseFit request hrequest
   exact ⟨S, future, r, hFuture, hStates hbaseQuality, hOld⟩
 
-/-- Preserve the arbitrary-base API without asserting any base reserve quality. -/
 private theorem exists_prepared_spatial_chain_with_quality_and_native_certificate_and_small_test_margin
     (certificate : RetainedCoreHistory.{u} → Prop)
     (joinCertificate :
@@ -483,7 +463,6 @@ private theorem exists_prepared_spatial_chain_with_quality_and_native_certificat
       hrbase hbaseFit request hrequest
   exact ⟨S, future, r, hOld⟩
 
-/-- The original quality interface forgets only the margin on the same recursion. -/
 private theorem exists_prepared_spatial_chain_with_quality_and_native_certificate
     (certificate : RetainedCoreHistory.{u} → Prop)
     (joinCertificate :
@@ -578,7 +557,6 @@ private theorem exists_prepared_spatial_chain_with_quality_and_native_certificat
       base hbase hbaseFull hbaseNative hbaseExtension hrbase hbaseFit request hrequest
   exact ⟨S, future, r, hInitial, hCertificate, hState, hQuarter, hRequest, hW⟩
 
-/-- Preserve the original private interface by projecting the same retained recursion. -/
 private theorem exists_prepared_spatial_chain_with_native_certificate
     (certificate : RetainedCoreHistory.{u} → Prop)
     (joinCertificate :
@@ -652,7 +630,6 @@ private theorem exists_prepared_spatial_chain_with_native_certificate
   obtain ⟨hr, hRadius, hPrepared, _, _, _, _⟩ := hState n
   exact ⟨future n, r n, hr, hRadius, hPrepared, hBudget n⟩
 
-/-- Compatibility through the same engine with the trivial certificate. -/
 theorem exists_prepared_spatial_chain
     (pBase : CutoffParameters) (C : ClosedBirthConstants)
     (prepareClass :
@@ -724,7 +701,6 @@ theorem exists_prepared_spatial_chain
   refine ⟨distanceProjectionfield2, ?_⟩
   exact (distanceProjectionh3.2)
 
-/-- The same selected successor/chain retaining its actual distance certificates. -/
 theorem exists_prepared_spatial_chain_with_distance_scalars
     (Cdist : ℝ≥0)
     (pBase : CutoffParameters) (C : ClosedBirthConstants)
@@ -788,8 +764,6 @@ theorem exists_prepared_spatial_chain_with_distance_scalars
     exact ⟨distanceProjectionh4.1, distanceProjectionh4.2.1, distanceProjectionh4.2.2⟩
   · exact distanceProjectionh3.2
 
-
-/-- The same requested-quality chain with its actual distance certificates. -/
 theorem exists_prepared_spatial_chain_with_quality_and_distance_scalars
     (Cdist : ℝ≥0)
     (pBase : CutoffParameters) (C : ClosedBirthConstants)
@@ -869,7 +843,6 @@ theorem exists_prepared_spatial_chain_with_quality_and_distance_scalars
     fun n => ⟨(hCertificate n).1, (hCertificate n).2.1, (hCertificate n).2.2⟩,
     hState, hQuarter, hRequest, hW⟩
 
-/-- The same quality/distance chain, with every own-class radius fixed before fine requests. -/
 theorem exists_prepared_spatial_chain_with_quality_and_distance_scalars_and_small_test_margin
     (Cdist : ℝ≥0) (cMax : ℝ) (hcMax : 0 < cMax)
     (pBase : CutoffParameters) (C : ClosedBirthConstants)
@@ -951,7 +924,6 @@ theorem exists_prepared_spatial_chain_with_quality_and_distance_scalars_and_smal
     fun n => ⟨(hCertificate n).1, (hCertificate n).2.1, (hCertificate n).2.2⟩,
     hState, hQuarter, hRequest, hW⟩
 
-/-- The same distance-certified chain with its base, future and state quality. -/
 theorem exists_prepared_spatial_chain_with_quality_and_distance_scalars_and_small_test_margin_with_reserve_quality
     (Dstar εReserve : ℝ) (hDstar : 0 < Dstar) (hεReserve : 0 < εReserve)
     (Cdist : ℝ≥0) (cMax : ℝ) (hcMax : 0 < cMax)
@@ -1038,4 +1010,4 @@ theorem exists_prepared_spatial_chain_with_quality_and_distance_scalars_and_smal
     fun n => ⟨(hCertificate n).1, (hCertificate n).2.1, (hCertificate n).2.2⟩,
     hState, hQuarter, hRequest, hW⟩
 
-end GC.GeneralFlow
+end DifferentialGeometry.RicciFlow.Surgery

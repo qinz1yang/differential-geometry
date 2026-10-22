@@ -1,38 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphWalls
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidCore
 
-/-!
-# The spherical compact fold with its core replaced
-
-Lane CF-S3w (for CF-S2), tier 3, curvature `+1` (design `docs/geometrization/handoffs/
-20261004-design-cf-compact-triangle-fold.md`, §6, review 23 §6). Template: `CompactFoldEuclidCore`.
-Every declaration carries `sph`.
-
-**Image bounds (layout-free).** Every branch of `sphPreFold` is `c + S e^{iΘ}` with `c` real,
-`0 ≤ S`, `|c| + S < 7/2` and `Θ ∈ [0, π]`, strictly `0 < S`, `Θ ∈ (0, π)` where all three side
-functions are positive: the disc angles lie in the sectors of the vertices, and the bridge angles
-are `halfArg`/`negHalfArg` of points of the upper half plane at the distance given by the modulus.
-Hence `‖sphPreFold‖ < 7/2` and `0 ≤ Im` on `T \ {0}`, `0 < Im` on the open triangle
-(`norm_sphPreFold_lt`, `im_sphPreFold_nonneg`, `im_sphPreFold_pos`); near `v₃ = 0` the fold is the
-outer germ (`sphPreFold_eq_outerGerm_of_mem`).
-
-**The chart of the core.** The core is a Euclidean disc in `ζ = rotTwo z` (CF-S2's `sphCoreCenter`,
-`sphCoreRadius`, `sphCoreMargin`). `sphChartTwo` is the inverse Möbius map (`rotTwo_sphChartTwo`,
-`sphChartTwo_rotTwo`, both with positive Jacobian). In `ζ` the triangle is the convex region
-`sphChartRegion = {Im ζ ≥ 0, f₀ ≥ 0, f₁ ≥ 0}`: `f₀ = Im(e^{iθ₂} ζ̄)` is linear and `f₁` (wall 1, a
-disc in this chart) is concave with `f₁(segment) = interpolation + sin θ₁ t₁₂ s(1-s)|b - a|²`
-(`sphChartSideOne_segment`); `mem_triangle_sphChartTwo`, `chartRegion_of_mem_triangle_sph`, and
-`wallSide_pos_sphChartTwo` (strict inequalities in `ζ` ⇒ open triangle, for the hypothesis `hin`).
-
-**Core replacement** (`exists_sphFoldCore_of`, `exists_sphFoldCore`). K16f's
-`exists_core_replacement` is applied to `E' = sphPreFold ∘ sphChartTwo` on the `ζ`-annulus; `hout`
-uses `E'(coreOut) ∪ ray`, `coreOut = {ζ ∈ region, ζ ≠ rotTwo 0, ‖ζ - c‖ > r}` being preconnected by
-segments towards the centre (convexity of the region), and a point of `coreOut` close to
-`rotTwo 0 = v₃` where `sphPreFold` is the outer germ of modulus close to `7/2`. The fold is
-`Q ∘ rotTwo` on the core and `sphPreFold` elsewhere; the set `{r < ‖rotTwo z - c‖}` is open also at
-the pole of `rotTwo` (`isOpen_rotTwo_far_sph`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -40,7 +8,7 @@ noncomputable section
 open Complex Filter Set Metric
 open scoped ComplexConjugate ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 theorem halfArg_mem_Icc_sph {S R J : ℝ} (hSR : 0 ≤ S + R) (hJ : 0 ≤ J) :
     0 ≤ halfArg S R J ∧ halfArg S R J ≤ Real.pi := by
@@ -1417,4 +1385,4 @@ end Spherical
 
 end CompactShape
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

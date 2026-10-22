@@ -11,7 +11,7 @@ noncomputable section
 open Set Topology Manifold
 open scoped Manifold ContDiff ContinuousMap unitInterval
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 namespace TubeSystem
 
@@ -871,4 +871,4 @@ end Assembly
 
 end TubeSystem
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

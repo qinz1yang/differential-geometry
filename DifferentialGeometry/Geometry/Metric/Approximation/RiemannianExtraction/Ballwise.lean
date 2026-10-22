@@ -9,7 +9,7 @@ open scoped Manifold ContDiff ENNReal Topology
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 universe u
 variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -59,4 +59,4 @@ theorem exists_pointed_limit_of_ballwise_sectional_lower_bounds
       (hconv.arbitrarily_short_curves hcurves),
     hconv.exists_metric_segment_of_source_curves hcurves⟩
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

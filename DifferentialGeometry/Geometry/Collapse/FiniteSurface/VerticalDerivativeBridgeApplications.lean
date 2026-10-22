@@ -1,15 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.VerticalDerivativeBridge
 
-/-!
-# Consumers of the LFR18 → LFR20 / LFR28 bridge
-
-* `eventually_three_quarters_lt_mvfderiv_vertical`: (LFR20.1) `∂_t f_i > 3/4` eventually on `C`, for
-  `σ ≤ 1/100` (LFR20's quality range).
-* `eventually_abs_mvfderiv_sub_inner_vertical_le_thousandth`: (LFR28.3)
-  `‖d(f_i j_i) − dt‖ ≤ 10⁻³` (so `‖d(f_i j_i) − dt‖² ≤ 10⁻⁶`) eventually on `C`, for
-  `σ ≤ 10⁻¹⁰` (LFR28's `σ₀`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -32,7 +22,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [∀ i, IsManifold I ∞ (M i)]
   [ProperSpace N] [RiemannianBundle (fun x : N => TangentSpace I x)] [IsRiemannianManifold I N]
 
-/-- **(LFR20.1).** For `σ ≤ 1/100`: `D f_i(V) > 3/4` eventually, uniformly on `C`. -/
 theorem eventually_three_quarters_lt_mvfderiv_vertical [∀ i, CompleteSpace (M i)]
     {r : ℕ∞} (hr : 2 ≤ r)
     (G : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : N → Type _))
@@ -71,8 +60,6 @@ theorem eventually_three_quarters_lt_mvfderiv_vertical [∀ i, CompleteSpace (M 
     with i hi x hx
   linarith [hi x hx]
 
-/-- **(LFR28.3), numerical form.** For `σ ≤ 10⁻¹⁰`: `|d f_i(X) − G(V, X)| ≤ 10⁻³ |X|_G` eventually,
-uniformly on `C`. -/
 theorem eventually_abs_mvfderiv_sub_inner_vertical_le_thousandth [∀ i, CompleteSpace (M i)]
     {r : ℕ∞} (hr : 2 ≤ r)
     (G : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : N → Type _))

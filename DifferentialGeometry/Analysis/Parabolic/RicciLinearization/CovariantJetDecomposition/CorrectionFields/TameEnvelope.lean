@@ -14,7 +14,6 @@ open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
-
 noncomputable section
 
 open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle MeasureTheory
@@ -28,11 +27,11 @@ namespace TensorSpectral
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.L2
 
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.Analysis.Sobolev
+open DifferentialGeometry.RicciFlow DifferentialGeometry.Analysis.Sobolev
     DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
 open DifferentialGeometry.Analysis.Spectral.DeTurck
-open DifferentialGeometry.PDE.DeTurck.RicciLinearization
+open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -53,7 +52,6 @@ private theorem iteratedCovGrad_smul_real (g : SmoothRiemannianMetric I M) (r s 
   | zero => simp only [iteratedCovGrad_zero]
   | succ j ih => rw [iteratedCovGrad_succ, iteratedCovGrad_succ, ih,
       DifferentialGeometry.Analysis.Parabolic.TensorSpectral.covGrad_smul]
-
 
 theorem linearizedRicciConnectionDifferenceOrder1CoeffField_perOrder_l2_tameEnvelope
     (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
@@ -207,7 +205,6 @@ theorem linearizedRicciConnectionDifferenceOrder1CoeffField_perOrder_l2_tameEnve
             ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2) := by
         ring
 
-
 private theorem norm_convexCombination_le_of_le {V : Type*} [SeminormedAddCommGroup V]
     [NormedSpace ℝ V] (x y : V) {s R : ℝ} (hs0 : 0 ≤ s) (hs1 : s ≤ 1)
     (hx : ‖x‖ ≤ R) (hy : ‖y‖ ≤ R) :
@@ -239,7 +236,6 @@ private theorem norm_sub_sq_le_of_sq_le {V : Type*} [SeminormedAddCommGroup V]
     ‖x - y‖ ^ 2 ≤ (2 * A + 2 * B) * W := by
   nlinarith only [norm_sub_le x y, hx, hy, norm_nonneg x, norm_nonneg y,
     norm_nonneg (x - y), sq_nonneg (‖x‖ - ‖y‖)]
-
 
 theorem exists_correctionTerm1Field_metricPerturbationPath_jetL2_tameEnvelope
     (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
@@ -436,7 +432,6 @@ private lemma pJetGridWindow_eq_tripleSum (g₀ : SmoothRiemannianMetric I M)
             ∏ m : Fin n,
               riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + e m) x
                 ((iteratedCovGrad (I := I) g₀ 0 2 (e m) P).toSection x) := rfl
-
 
 theorem riemannianFiberNormSq_iteratedCovGrad_linearizedRicciConnectionDifferenceOrder0Coeff_diagGrid_le
     (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
@@ -920,7 +915,6 @@ theorem riemannianFiberNormSq_iteratedCovGrad_linRicciOrder0RiemannHalfBackgroun
     hCK g₁ P htie hδ_le hδ0 hbound i x
   linarith
 
-
 theorem riemannianFiberNormSq_iteratedCovGrad_linRicciOrder0RiemannHalfCombInputSymm_gridWindow_le
     (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ C : ℕ → ℝ, (∀ i, 0 ≤ C i) ∧
@@ -1013,7 +1007,6 @@ theorem riemannianFiberNormSq_iteratedCovGrad_linRicciOrder0RiemannHalfCombInput
         (fun l => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + l) x
           ((iteratedCovGrad (I := I) g₀ 0 2 l P).toSection x)) (i + 2) (i + 3)) from by ring]
   linarith
-
 
 theorem riemannianFiberNormSq_iteratedCovGrad_linRicciOrder0RiemannHalfCombInputAsymmRem_diagGrid_le
     (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
@@ -1286,7 +1279,6 @@ theorem riemannianFiberNormSq_iteratedCovGrad_linRicciOrder0RiemannHalfCombInput
     linarith only [hu, hv]
   exact hcombine _ _ _ _ _ hGi hXb
 
-
 theorem linearizedRicciConnectionDifferenceOrder0RiemannHalfCombination_perOrder_l2_tameEnvelope
     (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
     (ha_super : 2 * Module.finrank ℝ E + 10 ≤ a) {R : ℝ} (hR : 0 ≤ R)
@@ -1530,7 +1522,6 @@ theorem linearizedRicciConnectionDifferenceOrder0RiemannHalfCombination_perOrder
       mul_nonneg (hCG_nn i) (mul_nonneg (by positivity)
         (Finset.sum_nonneg (fun k _ => hKt_nn k)))
     nlinarith only [hwin_nn, h1, h2]
-
 
 theorem exists_correctionTerm0Field_metricPerturbationPath_jetL2_tameEnvelope
     (g₀ : SmoothRiemannianMetric I M) (a : ℕ)

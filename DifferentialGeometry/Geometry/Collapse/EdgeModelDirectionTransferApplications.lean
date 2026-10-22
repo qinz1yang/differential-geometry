@@ -1,14 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.EdgeModelDirectionTransfer
 
-/-!
-# LFR26 consumer: pulled-back nearest-set directions are pairwise close
-
-Consumer of `eventually_inverse_nearest_directions_close_radial`: on the collar, any two pulled-back
-source nearest-set directions at the same point are within `2c` of each other for every
-`c > 40 √(h + τ)` (a radial inward direction of the model exists by CM3.a and serves as the common
-comparison vector). This is the model-side form of LFR25.4's diameter bound.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -53,9 +44,6 @@ private theorem pairwise_inner_le_of_norm_bounds {V : Type*} [NormedAddCommGroup
         (Real.sq_sqrt (hnonneg (u - u'))).symm
     _ ≤ (2 * c) ^ 2 := pow_le_pow_left₀ (Real.sqrt_nonneg _) htri 2
 
-/-- **LFR26, pairwise form.** Under the hypotheses of LFR26, for every `c > 40 √(h + τ)`,
-eventually any two pulled-back source nearest-set directions at a collar point are within `2c`
-in the `G`-norm. -/
 theorem eventually_inverse_nearest_directions_pairwise_close [∀ i, CompleteSpace (M i)]
     [CompleteSpace N] {r : ℕ∞} (hr : 2 ≤ r)
     (G : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : N → Type _))

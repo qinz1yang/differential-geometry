@@ -4,7 +4,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Ordi
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Filter Set
 open scoped _root_.Manifold ContDiff _root_.Topology
@@ -37,7 +37,6 @@ theorem closedWindow_metric_time_jet_components_contDiffOn {D : RealTimeInterval
   exact ordinary_metric_time_jet_components_contDiffOn_of_closed_interval
     S hS hac hcb hcarrier hregular ht q x₀ hWt slots
 
-
 theorem closedWindow_metric_time_jet_components_mapCInf_of_gram {D D₀ : RealTimeInterval}
     (S : ℕ → SolutionOn (I := I) (M := M) D) (hS : ∀ n, IsSolutionOn (S n))
     (S₀ : SolutionOn (I := I) (M := M) D₀) (hS₀ : IsSolutionOn S₀)
@@ -64,4 +63,4 @@ theorem closedWindow_metric_time_jet_components_mapCInf_of_gram {D D₀ : RealTi
     S hS S₀ hS₀ hac hcb ha₀c₀ hc₀b₀ hcarrier hregular hcarrier₀ hregular₀
     τ hτ t₀ ht₀ x₀ hW hWt hgram q slots
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

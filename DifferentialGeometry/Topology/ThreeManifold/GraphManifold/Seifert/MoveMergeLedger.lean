@@ -2,22 +2,14 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveMer
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveMergeLedgerProduct
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveAbsorbLedgerGeometry
 
-/-!
-# Ledger-retaining mixed merge and absorption
-
-Selected whole product models give a genuine contraction. Finite native indices retain all
-protected seams and frozen compact pieces. Genuine common collar germs produce a strict mixed
-stage, and passive oriented compact maps supply its frozen ledger and exact decrease in seams.
--/
-
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-open Set Function DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
-open GC.Topology (componentCarrier)
+open Set Function DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry.Topology (componentCarrier)
 open scoped Manifold ContDiff Topology
 universe u
-namespace GC.Seifert.RelativeNormalization
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization
 namespace MixedStage
 variable {Q : ConnectedClosedOrientedManifold.{u} 3} (σ : MixedStage Q)
 
@@ -109,4 +101,4 @@ theorem mx_moves : MX.{u} := by
   · exact σ.exists_mergeLedger j b hm
   · exact σ.exists_absorbLedger j b ha
 
-end GC.Seifert.RelativeNormalization
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization

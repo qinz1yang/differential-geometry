@@ -2,26 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimArcExitOBD
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimPiecesOBDd
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.SlimExitOfArcPiecesOBDd
 
-/-!
-# `SlimExit74` of the boundary cut, with the end classification exposed (lane S-BD2d2, `_OBDd`),
-group G10f
-
-Lane O-BD1 (by S-BD2d2), hlift, `SlimCutPieces74`. Boundary twin of `exists_slimExit_rel3_OCL`
-(closed route, clause (b) of the gate with the end classification): over the sub-arcs `γ i` of
-`exists_slimD3Arcs_OBDd` (the components of `D₃ = K₃ ∩ C₃`, no loops) the slim exit of the cut
-`P.cut` of a stage geometry `P`, one sphere / torus arc exit per component, with
-
-* the projection identity `f₃ (a.F z) = γ i z.2` and both end slices the whole end fibres
-  `X₃ ∩ f₃⁻¹{γ i (iccEnd b)}` (rel3, clause 2);
-* for every free end a smooth `e` with `a.ends.fn b y = e (f₃ y)` on `a.ends.near b`
-  (rel3, clause 1);
-* the end `b` is free iff the end value is not a face point `f₃(∂M₁ ∩ X₃)` (rel3, clause 3);
-* the end values are face points or arc ends of `dec.slim`, and an arc end of `dec.slim` is never a
-  face point.
-
-`BoundaryGaf02ChainE.exists_slimExit_rel3_OBDd`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -29,10 +9,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Analysis DifferentialGeometry.Topology GC.GraphManifold
-  GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -62,8 +42,6 @@ namespace BoundaryGaf02ChainE
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
 include C in
-/-- **The slim exit over given sub-arcs `γ'`** (the kernel `exists_slimExit74_of_arcPieces_OBDd`
-fed with the arc exits of `exists_slimArcExit_OBDd`). -/
 theorem slimExit_of_arcs_OBDd (dec : BoundaryActualDecompositionV2b C.toChain)
     (zc : BoundaryZeroCuspExit74b C.toChain dec) (P : BoundaryStageGeometry74b zc)
     {N : ℕ} (γ' : Fin N → SmoothEmbeddedBaseArc_EFE (dec.bases.base 2))
@@ -147,8 +125,6 @@ theorem slimExit_of_arcs_OBDd (dec : BoundaryActualDecompositionV2b C.toChain)
               (frontier C.toChain.M₁_BIFc ∩ dec.bases.source 2)))) harc
 
 include C in
-/-- **The slim exit over the sub-arcs of `D₃`, with the produced slim submersion and face lemma
-(helper of `exists_slimExit_rel3_OBDd`).** -/
 theorem slimExit_rel3_of_arcs_OBDd (dec : BoundaryActualDecompositionV2b C.toChain)
     (zc : BoundaryZeroCuspExit74b C.toChain dec) (P : BoundaryStageGeometry74b zc)
     (hεr : εr < 1 / 2) {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
@@ -194,7 +170,6 @@ theorem slimExit_rel3_of_arcs_OBDd (dec : BoundaryActualDecompositionV2b C.toCha
     (fun y hy hs => C.exists_neighbourFace_of_face_OBDd dec zc hεr hrd hrd4 hrdc hprem hθ hy hs)
 
 include C in
-/-- **The slim exit of the boundary cut with the end classification** (`rel3`, boundary form). -/
 theorem exists_slimExit_rel3_OBDd (dec : BoundaryActualDecompositionV2b C.toChain)
     (zc : BoundaryZeroCuspExit74b C.toChain dec) (P : BoundaryStageGeometry74b zc)
     (hεr : εr < 1 / 2) {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)

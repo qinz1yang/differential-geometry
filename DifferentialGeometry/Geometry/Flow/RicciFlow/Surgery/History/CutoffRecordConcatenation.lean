@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.ConcatenationHorizon
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffRecordSplicing
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffRecordSplicingPortC11P
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalCapWindows
 
 set_option autoImplicit false
@@ -9,13 +9,12 @@ open Set Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff
 
-namespace GC.GeneralFlow
+namespace DifferentialGeometry.RicciFlow.Surgery
 
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- O-CH11-FIX3：本树的 `omega` 不再展开 `Fin.last` / `Fin.succ` 的 `val`，先 `simp only` 再 `omega`。 -/
 local macro "omega_fin" : tactic =>
   `(tactic| ((try simp only [Fin.val_last, Fin.val_succ, Fin.val_castSucc] at *) <;> omega))
 
@@ -51,7 +50,6 @@ private theorem cast_open_neck_chart {P : OrientedThreeStage.{u}}
   cases hUV
   rfl
 
-/-- The same terminal neck after translating the incoming slab. -/
 def translate_terminal_neck
     {P Q : OrientedThreeStage.{u}} {a s : ℝ} (E : RetainedCoreEvent P Q a s) (c : ℝ)
     {δ : ℝ} {k : ℕ} (N : NormalizedNeck E.terminal.metric δ k) :
@@ -148,8 +146,6 @@ private theorem translated_metric_transport
   cases eq_of_heq hE
   rfl
 
-/-- The time translation is defined on the whole real line. Clamping before the new
-time origin retains the positivity requirements of `CutoffParameters`. -/
 def translate_cutoff_parameters (p : CutoffParameters) (c : ℝ) : CutoffParameters where
   delta t := p.delta (max (t - c) 0)
   neckRadius t := p.neckRadius (max (t - c) 0)
@@ -174,9 +170,6 @@ theorem translate_cutoff_parameters_eval (p : CutoffParameters) (c t : ℝ) (ht 
   simp only [translate_cutoff_parameters, add_sub_cancel_right, max_eq_left ht,
     and_self]
 
-/- The following presentation removes only the incoming slab's time indices. It
-allows equality elimination on the terminal open set without asserting equality
-of events at different times. All geometric fields are the original fields. -/
 private structure TerminalStaticPresentation
     {P Q D₀ N₀ : OrientedThreeStage.{u}} (X : SmoothCutCapTransition P Q D₀ N₀)
     (U : TopologicalSpace.Opens P.Carrier) (h : SmoothRiemannianMetric ThreeModel U)
@@ -204,7 +197,7 @@ private structure TerminalStaticPresentation
       Sum.inl (inclusion (witness.retained x))
 
 private def TerminalStaticPresentation.ofPresented
-    {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : MetricCutCapEvent P Q a s}
+    {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : Topology.MetricCutCapEvent P Q a s}
     {fixed : StaticCapScaffold} {D ε : ℝ} {m : ℕ} {b : E.RetainedBoundaryIndex}
     (S : E.PresentedStaticCap fixed D m ε b) :
     TerminalStaticPresentation E.transition E.incoming.terminalRegularOpen
@@ -223,7 +216,7 @@ private def TerminalStaticPresentation.ofPresented
   retained_eq := S.retained_eq
 
 private def TerminalStaticPresentation.toPresented
-    {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : MetricCutCapEvent P Q a s}
+    {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : Topology.MetricCutCapEvent P Q a s}
     {fixed : StaticCapScaffold} {D ε : ℝ} {m : ℕ} {b : E.RetainedBoundaryIndex}
     (S : TerminalStaticPresentation E.transition E.incoming.terminalRegularOpen
       E.terminal.metric E.outputMetric fixed D m ε b) :
@@ -263,7 +256,7 @@ private def TerminalStaticPresentation.Canonical
       ∀ y, X.trace.tubes.coreBoundarySphere b y ∈ X.trace.retainedCore}}
     (S : TerminalStaticPresentation X U h g fixed D m ε b) : Prop :=
   ∃ (x₀ : U) (δ : ℝ) (k : ℕ) (d : normalizedDatum h x₀ δ k)
-    (w : DifferentialGeometry.PDE.RicciFlow.StandardCap.CanonicalStaticInsertionWitness
+    (w : DifferentialGeometry.RicciFlow.StandardCap.CanonicalStaticInsertionWitness
       d fixed.collarLength fixed.collar_pos D m ε),
     metricScalarAt h x₀ = S.neck.scale ∧
     (∀ x (v z : TangentSpace ThreeModel x), w.windowMetric.inner x v z =
@@ -271,7 +264,7 @@ private def TerminalStaticPresentation.Canonical
         (mfderiv ThreeModel ThreeModel (S.inclusion.comp S.witness.window) x v)
         (mfderiv ThreeModel ThreeModel (S.inclusion.comp S.witness.window) x z)) ∧
     ∀ z : ThreeBall, ∃ x : standardCapWindow D,
-      ‖x.val‖ ≤ DifferentialGeometry.PDE.RicciFlow.StandardCap.transitionEnd ∧
+      ‖x.val‖ ≤ DifferentialGeometry.RicciFlow.StandardCap.transitionEnd ∧
       (S.inclusion.comp S.witness.window) x = S.inclusion (S.witness.cap z)
 
 private theorem TerminalStaticPresentation.castOpen_canonical
@@ -310,24 +303,19 @@ private theorem TerminalStaticPresentation.castOpen_geometry
   exact ⟨rfl, rfl, HEq.rfl, HEq.rfl, rfl, HEq.rfl, HEq.rfl, HEq.rfl,
     HEq.rfl, HEq.rfl, rfl, rfl⟩
 
-/- O-CH11-FIX3B：elaboration 辅助引理（`exact` 的期望类型传播在 `hasCanonicalWindow` 与
-`Canonical` 之间 whnf 超时；拆成三步）。 -/
 private theorem TerminalStaticPresentation.toPresented_canonical
-    {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : MetricCutCapEvent P Q a s}
+    {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : Topology.MetricCutCapEvent P Q a s}
     {fixed : StaticCapScaffold} {D ε : ℝ} {m : ℕ} {b : E.RetainedBoundaryIndex}
     (S : TerminalStaticPresentation E.transition E.incoming.terminalRegularOpen
       E.terminal.metric E.outputMetric fixed D m ε b) (hS : S.Canonical) :
     S.toPresented.hasCanonicalWindow := hS
 
 private theorem TerminalStaticPresentation.ofPresented_canonical
-    {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : MetricCutCapEvent P Q a s}
+    {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : Topology.MetricCutCapEvent P Q a s}
     {fixed : StaticCapScaffold} {D ε : ℝ} {m : ℕ} {b : E.RetainedBoundaryIndex}
     (S : E.PresentedStaticCap fixed D m ε b) (hS : S.hasCanonicalWindow) :
     (TerminalStaticPresentation.ofPresented S).Canonical := hS
 
-/-- The selected cap at a translated event. The original output geometry and
-canonical insertion datum are transported across the equality of terminal opens;
-the distinct event time indices are never identified. -/
 def translate_presented_static_cap
     {P Q : OrientedThreeStage.{u}} {a s : ℝ} (E : RetainedCoreEvent P Q a s) (c : ℝ)
     {fixed : StaticCapScaffold} {D ε : ℝ} {m : ℕ}
@@ -351,9 +339,6 @@ theorem translate_presented_static_cap_canonical
     (translated_terminal_open E.incoming c).symm h1
   exact TerminalStaticPresentation.toPresented_canonical _ h2
 
-/-- Every listed object is the supplied cap's geometry. Equality of complete
-`PresentedStaticCap` values would additionally identify the event time indices,
-so the public contract states the actual geometric equalities instead. -/
 theorem translate_presented_static_cap_geometry
     {P Q : OrientedThreeStage.{u}} {a s : ℝ} (E : RetainedCoreEvent P Q a s) (c : ℝ)
     {fixed : StaticCapScaffold} {D ε : ℝ} {m : ℕ}
@@ -411,9 +396,6 @@ private theorem append_core_event_last_heq
   rw [H.extendCoreEventFamily_last]
   exact retained_event_transport_heq _ _ _ _ _
 
-/-- The entire translated finite tail, including its selected events. This stores
-presentation identities, not cutoff records or estimates. The endpoint `n` may
-be an intermediate construction stage. -/
 structure AffineEventPrefix
     (K J : RetainedCoreHistory.{u}) (c : ℝ) (offset : ℕ)
     (n : Fin (K.eventCount + 1)) where
@@ -443,8 +425,6 @@ private theorem retained_event_incoming_heq
   cases eq_of_heq hE
   exact HEq.rfl
 
-/-- The affine presentation retains the actual incoming metric at every real
-time, including the times needed to transport backward parabolic necks. -/
 theorem AffineEventPrefix.incoming_metric_heq
     {K J : RetainedCoreHistory.{u}} {c : ℝ} {offset : ℕ}
     {n : Fin (K.eventCount + 1)} (A : AffineEventPrefix K J c offset n)
@@ -463,9 +443,6 @@ def AffineEventPrefix.eventIndex
     (i : Fin K.eventCount) : Fin J.eventCount :=
   ⟨offset + i.val, by have := A.count_eq; omega_fin⟩
 
-/-- An actual backward neck remains entirely in the translated tail: its source
-left endpoint is nonnegative, so its translated left endpoint is at least the
-join time. Old-prefix events therefore never require a new chart. -/
 def AffineEventPrefix.translateBackwardNeck
     {K J : RetainedCoreHistory.{u}} {c : ℝ} {offset : ℕ}
     (A : AffineEventPrefix K J c offset (Fin.last K.eventCount)) (hc : 0 ≤ c)
@@ -739,8 +716,6 @@ private theorem affine_prefix_start
     subst j
     exact hm.symm
 
-/-- O-CH11-FIX3B：`concatenation_step` 内部 event 与 `hinit`（原 `by` 块里的 `let`/`have`）
-的显式副本；本树 elaborator 不再从目标反推 `appendEvent` 的证明实参。 -/
 private abbrev concatStepEvent {H K : RetainedCoreHistory.{u}} (i : Fin K.eventCount)
     (L : ConcatenationLayer H K i.castSucc) :=
   RetainedCoreEvent.transport L.stage_eq.symm rfl L.time_eq.symm rfl
@@ -860,8 +835,6 @@ private theorem concatenation_layers_with_presentations
         ⟨I.append (concatStepEvent i L).incoming.lt (concatStepEvent i L)
           (concatStepEvent_init i L)⟩⟩
 
-/-- The existing concatenation recursion retains a presentation of every selected
-tail event, not only its final stage and metric. -/
 theorem concatenation_layers_with_affine_prefix
     (H K : RetainedCoreHistory.{u}) (hH : HistoryEventControl H) (hK : HistoryEventControl K)
     (hs : K.stage 0 = H.stage (Fin.last H.eventCount))
@@ -944,8 +917,6 @@ private theorem finite_history_concatenation_with_presentations
       ObservedHistory.stageMetric_last_of_le (H := K.toHistory) ht.ge]
     exact L.metric_heq
 
-/-- Actual finite concatenation with every affine tail identity retained. The
-last-stage metric identity also covers a nonempty final closed slab of the tail. -/
 theorem finite_history_concatenation_with_affine_prefix
     (H K : RetainedCoreHistory.{u}) (hH : HistoryEventControl H) (hK : HistoryEventControl K)
     (hs : K.stage 0 = H.stage (Fin.last H.eventCount))
@@ -1025,7 +996,6 @@ private structure TerminalCutoffFields
   scalar_preserving : ∀ L : ℝ, L ≤ 0 → (∀ x : U, L ≤ metricScalarAt h x) →
     ∀ x : Q.Carrier, L ≤ metricScalarAt g x
 
-/-- O-CH11-FIX3B：`static` 字段单独成声明（原 struct-instance 内 isDefEq 超时）。 -/
 private def TerminalCutoffFields.staticOf
     {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : RetainedCoreEvent P Q a s}
     {F : {δ : ℝ} → {k : ℕ} → NormalizedNeck E.terminal.metric δ k → ℝ → Type u}
@@ -1239,9 +1209,6 @@ private def AffineEventPrefix.tailBackwardFamily
   (N' : NormalizedNeck (J.coreEvent (A.eventIndex i)).terminal.metric δ k) →
     HEq N' N → IncomingBackwardNeck J.toHistory (A.eventIndex i) N' r
 
-/-- Transport the selected record to the actual translated tail event. Its
-backward charts are constructed above, including every crossing since their
-left endpoint. The parameter values are the actual affine translations. -/
 def AffineEventPrefix.translateRecord
     {K J : RetainedCoreHistory.{u}} {c : ℝ} {offset : ℕ}
     (A : AffineEventPrefix K J c offset (Fin.last K.eventCount)) (hc : 0 ≤ c)
@@ -1297,7 +1264,6 @@ theorem AffineEventPrefix.translateRecord_neck_heq
   exact ((TerminalCutoffFields.ofCutoffFields (CutoffFields.ofRecord R)).castOpen_fields
     (translated_terminal_open (K.coreEvent i).incoming c).symm).2.2.2.1
 
-/-- Full-static HEq is asserted only against the explicitly translated view. -/
 theorem AffineEventPrefix.translateRecord_static_heq
     {K J : RetainedCoreHistory.{u}} {c : ℝ} {offset : ℕ}
     (A : AffineEventPrefix K J c offset (Fin.last K.eventCount)) (hc : 0 ≤ c)
@@ -1398,11 +1364,6 @@ private theorem concatenation_event_time_gt_horizon
   exact L.isPrefix.horizon_le.trans_lt
     (actual_singular_event_after_horizon L.history E hinit hE.1)
 
-/-- Concatenate the two actual histories and the two supplied cutoff families.
-The old family keeps all five raw data HEqs. The tail family keeps its nominal
-radii, finite orders and terminal necks; its static family is compared with the
-explicit translated view, whose original output geometry is preserved above.
-All three old parameter functions remain unchanged through the old horizon. -/
 theorem finite_history_concatenation_with_cutoff_records_and_raw_prefix
     (H K : RetainedCoreHistory.{u}) (hH : HistoryEventControl H) (hK : HistoryEventControl K)
     (hs : K.stage 0 = H.stage (Fin.last H.eventCount))
@@ -1517,8 +1478,6 @@ theorem finite_history_concatenation_with_cutoff_records_and_raw_prefix
       h₁.2.2.2.1.trans (A.translateRecord_neck_heq hc (tail i)),
       h₁.2.2.2.2.trans (A.translateRecord_static_heq hc (tail i))⟩
 
-/-- The original API, obtained by one call to the stronger concatenation and
-forgetting only its already constructed raw-prefix witness. -/
 theorem finite_history_concatenation_with_cutoff_records
     (H K : RetainedCoreHistory.{u}) (hH : HistoryEventControl H) (hK : HistoryEventControl K)
     (hs : K.stage 0 = H.stage (Fin.last H.eventCount))
@@ -1563,4 +1522,4 @@ theorem finite_history_concatenation_with_cutoff_records
       H K hH hK hs hm hB old tail hstatic hold htail
   exact ⟨J, A, hn, records, hresult⟩
 
-end GC.GeneralFlow
+end DifferentialGeometry.RicciFlow.Surgery

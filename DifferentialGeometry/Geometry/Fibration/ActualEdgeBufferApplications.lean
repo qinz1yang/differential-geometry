@@ -1,14 +1,5 @@
 import DifferentialGeometry.Geometry.Fibration.ActualEdgeBuffer
 
-/-!
-# Consumer of EDP03's buffer: the LFR28 slab sits inside the compact original buffer
-
-`edp03_slab_in_buffer`: on the actual edge chart at `j` of `L : LocalChartFamilyE`, LFR28's closed
-slab `{p ∈ U_j : |η_j| ≤ 4Δ, H₀ ≤ 4Δ}` (`H₀ = edgeRowHeight Δ F ρ`, `H₀ ≤ 4Δ ↔ t ≤ 4Δ`) lies in
-the interior of EDP03's compact buffer `Q_j ⊆ Y_j`, inside `B(j, 6Δρ(j))`, and `η_j` has nonzero
-differential at each of its points (`edp03_buffer`'s `dη_j > .99`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -16,7 +7,7 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology NNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -36,7 +27,6 @@ variable {X : Type u} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ : ℝ}
 
-/-- **The LFR28 slab inside EDP03's compact buffer.** -/
 theorem edp03_slab_in_buffer
     (L : LocalChartFamilyE X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ)
     (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8) (hlam : 100 * Δ * Λ ≤ 1 / 10 ^ 8)

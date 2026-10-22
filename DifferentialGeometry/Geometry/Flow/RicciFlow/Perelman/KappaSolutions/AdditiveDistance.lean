@@ -10,7 +10,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Set
 open DifferentialGeometry.Geometry.Curvature
@@ -250,6 +250,6 @@ theorem ricciFlow_additive_distance_bound_of_ricci_upper [I.Boundaryless]
       = F (b - a) - F 0 := by rw [← hF_delta, ← hF_zero]
     _ ≤ (10 / 3 : ℝ) * ((Module.finrank ℝ E : ℝ) - 1) * Real.sqrt K * (b - a) := hmain
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

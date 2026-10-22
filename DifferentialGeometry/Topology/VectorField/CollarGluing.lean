@@ -17,13 +17,11 @@ def normalizedCollarExtension
   if p.2 ≤ 0 then collarNormalization V ε 1 p else
     collarExtension (fun x => (V (x, 0)).1) (fun x => (V (x, 0)).2) collarTransition p
 
-
 theorem normalizedCollarExtension_of_nonpos
     (V : ∀ p : M × ℝ, TangentSpace (I.prod 𝓘(ℝ, ℝ)) p) (ε : ℝ)
     {p : M × ℝ} (hp : p.2 ≤ 0) :
     normalizedCollarExtension V ε p = collarNormalization V ε 1 p :=
   ite_eq_left hp
-
 
 theorem normalizedCollarExtension_of_pos
     (V : ∀ p : M × ℝ, TangentSpace (I.prod 𝓘(ℝ, ℝ)) p) (ε : ℝ)
@@ -68,7 +66,6 @@ private theorem contMDiff_boundaryExtension [IsManifold I 1 M]
     ((contMDiff_snd_tangentBundle_modelSpace ℝ 𝓘(ℝ, ℝ)).comp hcomponents.snd)
     contDiff_collarTransition
 
-
 theorem contMDiff_normalizedCollarExtension [IsManifold I 1 M]
     {V : ∀ p : M × ℝ, TangentSpace (I.prod 𝓘(ℝ, ℝ)) p}
     (hV : ContMDiff (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, ℝ)).tangent ∞
@@ -86,12 +83,10 @@ theorem contMDiff_normalizedCollarExtension [IsManifold I 1 M]
   funext p
   by_cases hp : p.2 ≤ 0 <;> simp [normalizedCollarExtension, Set.piecewise, hp]
 
-
 theorem normalizedCollarExtension_boundary
     (V : ∀ p : M × ℝ, TangentSpace (I.prod 𝓘(ℝ, ℝ)) p) (ε : ℝ) (x : M) :
     normalizedCollarExtension V ε (x, 0) = V (x, 0) := by
   rw [normalizedCollarExtension_of_nonpos V ε (by simp), collarNormalization_boundary]
-
 
 theorem normalizedCollarExtension_eq_self
     (V : ∀ p : M × ℝ, TangentSpace (I.prod 𝓘(ℝ, ℝ)) p) {ε : ℝ}
@@ -99,7 +94,6 @@ theorem normalizedCollarExtension_eq_self
     normalizedCollarExtension V ε p = V p := by
   rw [normalizedCollarExtension_of_nonpos V ε (by linarith)]
   exact collarNormalization_eq_self V 1 hε hp
-
 
 theorem normalizedCollarExtension_eq_outwardPair
     (V : ∀ p : M × ℝ, TangentSpace (I.prod 𝓘(ℝ, ℝ)) p) (ε : ℝ)
@@ -131,7 +125,6 @@ theorem normalizedCollarExtension_eq_zero_iff
     simpa only [hp, false_and, false_or, lt_of_not_ge hp, true_and] using!
       collarExtension_eq_zero_iff (I := I) (boundary_normal_ne_zero (I := I) (V := V)
         (hstrip p.1 0 ⟨by linarith, le_rfl⟩)) (collarTransition_mem_Icc p.2)
-
 
 theorem normalizedCollarExtension_eventuallyEq_of_zero
     {V : ∀ p : M × ℝ, TangentSpace (I.prod 𝓘(ℝ, ℝ)) p} {ε : ℝ}

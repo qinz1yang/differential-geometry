@@ -1,11 +1,6 @@
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryFlowJacobiRegularity
 import DifferentialGeometry.Geometry.Comparison.Variation.FirstVariation.Basic
 
-/-!
-Actual incomplete-flow fiber variations have the prescribed initial covariant derivative.
-Local smooth clamps permit the native variation commutation without global completeness.
--/
-
 set_option autoImplicit false
 
 noncomputable section

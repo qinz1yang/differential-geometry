@@ -1,21 +1,11 @@
 import DifferentialGeometry.Topology.Manifold.OneManifold.CompactIntersectionFacesBCF
 
-/-!
-# Consumer of the shared `K₃` kernel K1 (lane B-BCF134)
-
-On the one-chart atlas of the real line, with `Kset = [0, 1]` and `C = [1/2, ∞)` (relative frontier
-`{1/2}`, a half chart of `C` at `1/2` from `GraphAtlas1_BCF.halfChart_BCF`), K1 gives `K₃` and
-`D₃ = K₃ ∩ C` with `[1/2, 1] ⊆ D₃`, and the new face `1/2 ∈ int K₃ ∩ ∂C` is a frontier point of `D₃`
-(the second part of the face identity is non-empty).
--/
-
 set_option autoImplicit false
 
 open Set Function Filter Topology
 
 namespace DifferentialGeometry.Topology
 
-/-- The relative frontier of `[1/2, ∞)` in the line is `{1/2}`. -/
 theorem relFrontier_Ici_half_BCF :
     Ici (1 / 2 : ℝ) \ Subtype.val '' interior (Subtype.val ⁻¹' Ici (1 / 2 : ℝ) : Set (univ : Set ℝ)) =
       {1 / 2} := by
@@ -36,7 +26,6 @@ theorem relFrontier_Ici_half_BCF :
     exact absurd (sub_lt_self (1 / 2 : ℝ) (half_pos hε))
       (not_lt.mpr (mem_Ici.mp (hOC ⟨hz, mem_univ _⟩)))
 
-/-- The half chart of `[1/2, ∞)` at `1/2` on the line atlas. -/
 theorem exists_halfChart_Ici_half_BCF :
     ∃ d : HalfChart_BCF (univ : Set ℝ) (Ici (1 / 2 : ℝ)), (1 / 2 : ℝ) ∈ d.O := by
   have hTO : Ici (1 / 2 : ℝ) ∩ Ioo (-1 / 2) (3 / 2) =
@@ -58,8 +47,6 @@ theorem exists_halfChart_Ici_half_BCF :
       change (1 / 2 : ℝ) ∈ Ioo (-1 / 2) (3 / 2)
       exact ⟨by linarith only [], by linarith only []⟩⟩
 
-/-- **Consumer of K1** on the line: `D₃ = K₃ ∩ [1/2, ∞)` contains `[1/2, 1]` and has the new face
-`1/2` (an interior point of `K₃` on `∂C`) in its relative frontier. -/
 theorem exists_compact_intersection_line_BCF :
     ∃ K D : SmoothCompactOneDomain_BCF (univ : Set ℝ), D.carrier = K.carrier ∩ Ici (1 / 2) ∧
       Icc (1 / 2 : ℝ) 1 ⊆ D.carrier ∧

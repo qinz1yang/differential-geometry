@@ -2,25 +2,16 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6StageVolumeF
 
 set_option autoImplicit false
 
-/-!
-# CX-SPINE：原 compact stage 的实际 pointed compactness consumer
-
-canonical base/scalar gap 与内球 normalized jets 经 G45 生产 volume；ambient compactness
-直接来自原 stage 的 compact carrier。保留完整 source/target、canonical domains 与 metric bounds。
-不引入 volume/trace/global derivative 假设，也不要求正 stage age 或 RegularSlice。
-这是实际 kernel consumer；其 sequence jets、canonical base 必须由真实种子/窗口生产。
--/
-
 noncomputable section
 
 open Set Filter DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff ENNReal Topology
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -28,7 +19,6 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
-/-- 从原 stage 的实际 canonical base 与 jets 生产带全部 metric-domain 数据的 pointed limit。 -/
 theorem exists_stage_pointed_convergence_of_jets_CXSP
     (P : ℕ → OrientedThreeStage.{u}) (g : ∀ n, (P n).Metric)
     (Q : ℕ → ℝ) (hQ : ∀ n, 0 < Q n) (x : ∀ n, (P n).Carrier)
@@ -72,4 +62,4 @@ theorem exists_stage_pointed_convergence_of_jets_CXSP
     (Geometry.Metric.isClosed_riemannianClosedBallOf (X.obj n).metric
       (X.obj n).basepoint R).isCompact
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

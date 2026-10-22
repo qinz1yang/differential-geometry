@@ -8,14 +8,14 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Filter _root_.DifferentialGeometry.Manifold Set
 open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
 open CanonicalNeighborhood CanonicalNeighborhood.FiniteHorn
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped _root_.DifferentialGeometry.Manifold ContDiff _root_.Topology ENNReal
 
 universe u uE uH
@@ -43,7 +43,6 @@ private local instance localBoundT2 {D : RealTimeInterval}
 private local instance localBoundSigma {D : RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : SigmaCompactSpace F.M := F.sigmaCompact
 
-
 def KLimLocalCurvatureBound (kappa : ℝ) : Prop :=
   ∃ C : ℝ → ℝ, (∀ A, 0 < C A) ∧
     ∀ (D : RealTimeInterval) (F : PointedFlowData.{u, uE, uH} (I := I) D),
@@ -55,13 +54,11 @@ def KLimLocalCurvatureBound (kappa : ℝ) : Prop :=
             (0 ≤ F.S.scalar t y ∧ F.S.scalar t y ≤ C A) ∧
               F.rmNormSq (I := I) t y ≤ 3 * (C A) ^ 2
 
-
 def AncientKappaUniversalKappaGap : Prop :=
   ∀ (kappa : ℝ) (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval),
     IsAncientKappaSolution (I := I) kappa F →
       IsShrinkingSphericalSpaceFormFlow (I := I) F ∨
         IsAncientKappaSolution (I := I) universalKappaConstant F
-
 
 theorem exists_normalized_klim_spatial_jet_constants_of_localCurvatureBound
     (hdim : Module.finrank ℝ E = 3) (kappa : ℝ)
@@ -125,7 +122,6 @@ theorem exists_normalized_klim_spatial_jet_constants_of_localCurvatureBound
     shiLocalUniformBound 3 m K (Real.sqrt K) * K
   simpa only [hdim, hspan, mul_one, Real.sqrt_one, one_pow, div_one] using hb
 
-
 theorem exists_normalized_klim_mixed_jet_bound_of_localCurvatureBound
     (hdim : Module.finrank ℝ E = 3) (kappa A : ℝ) (hA : 0 ≤ A) (p q : ℕ)
     (h : KLimLocalCurvatureBound.{u, uE, uH} (I := I) kappa) :
@@ -171,7 +167,6 @@ theorem exists_normalized_klim_mixed_jet_bound_of_localCurvatureBound
 
 end LocalCurvatureBound
 
-
 section ThreeSpace
 
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
@@ -180,7 +175,6 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 
 private theorem localBoundThreeSpaceFinrank : Module.finrank ℝ ThreeSpace = 3 := by
   simp [ThreeSpace]
-
 
 theorem ancientKappa_mixedCurvatureTensor_differentiableWithinAt_of_rmNormSqBounded
     {kappa : ℝ} (P : PointedFlowData.{u, 0, 0} (I := I3) ancientTimeInterval)
@@ -202,7 +196,6 @@ theorem ancientKappa_mixedCurvatureTensor_differentiableWithinAt_of_rmNormSqBoun
   obtain ⟨C', _, hbound⟩ := exists_mixed_jet_bound_of_rmNormSq_bound (I := I3)
     localBoundThreeSpaceFinrank (K := max (Real.sqrt 3 * C) 1) hKpos p q
   exact (hbound kappa ancientTimeInterval P hG hcurv t ht P.basepoint).1
-
 
 theorem exists_universal_mixed_jet_bound_of_not_round_of_localCurvatureBound (a b : ℕ)
     (h : KLimLocalCurvatureBound.{u, 0, 0} (I := I3)
@@ -247,7 +240,6 @@ theorem exists_universal_mixed_jet_bound_of_not_round_of_localCurvatureBound (a 
   have hfinal := (inv_mul_le_iff₀ hw).1 hnorm'
   linarith [hfinal]
 
-
 theorem exists_universal_mixed_jet_bound_of_localCurvatureBound (a b : ℕ) {C₁ : ℝ}
     (hround : RoundMixedJetBound.{u} a b C₁)
     (h : KLimLocalCurvatureBound.{u, 0, 0} (I := I3)
@@ -265,7 +257,6 @@ theorem exists_universal_mixed_jet_bound_of_localCurvatureBound (a b : ℕ) {C�
       (mul_le_mul_of_nonneg_right (le_max_right _ _) hR)
   · exact (hmain kappa F hF hsph t ht x).trans
       (mul_le_mul_of_nonneg_right (le_max_left _ _) hR)
-
 
 theorem exists_kappa_universal_derivatives_of_localCurvatureBound (a b : ℕ)
     (h : KLimLocalCurvatureBound.{u, 0, 0} (I := I3)
@@ -293,7 +284,6 @@ theorem exists_kappa_universal_derivatives_of_localCurvatureBound (a b : ℕ)
   rw [hbridge]
   exact hjet
 
-
 theorem exists_kappa_universal_derivatives_of_roundMixedJetBound (a b : ℕ) {C₁ : ℝ}
     (hround : RoundMixedJetBound.{u} a b C₁) :
     ∃ C : ℝ, 0 < C ∧ ∀ kappa : ℝ, 0 < kappa →
@@ -317,7 +307,6 @@ theorem exists_kappa_universal_derivatives_of_roundMixedJetBound (a b : ℕ) {C�
   rw [hbridge]
   exact hjet.trans (le_max_left _ _)
 
-
 theorem roundShrinker_localCurvatureBound {kappa : ℝ}
     (P : PointedFlowData.{u, 0, 0} (I := I3) ancientTimeInterval)
     (hP : IsAncientKappaSolution (I := I3) kappa P)
@@ -338,6 +327,6 @@ theorem roundShrinker_localCurvatureBound {kappa : ℝ}
 
 end ThreeSpace
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

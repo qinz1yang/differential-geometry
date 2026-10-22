@@ -1,10 +1,5 @@
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorAtlasMetric
 
-/-!
-The actual original interior geodesic equation also lifts into the genuine interior atlas.
-Both directions use the original restricted metric and the native atlas identity.
--/
-
 set_option autoImplicit false
 
 noncomputable section

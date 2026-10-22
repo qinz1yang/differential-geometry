@@ -2,21 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRowsFinalBGR
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryFc43RowOfChainBGR
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryV2bConsumersBGR
 
-/-!
-# FC43 on the production chain with A4 as the parameter; headline consumer (S-BCG-ROWS2 G33)
-
-* **`fc43_rowAll_V2b_BGR`**: FC43's conjunction (`fc43_row_V2b_BGR`: FC43 block ∧ BCG03 ∧ BCG04 ∧
-  BCG06) on a GIVEN chain from an A4 output of that chain (v2b) as the hypothesis `hA4`. The
-  production-prefix form of FC43 (A2 v3's quantifier prefix) was not stated: the statement alone
-  exhausts the elaboration heartbeats of a declaration (the conjunction under ~110 binders); the
-  instantiation is `obtain ⟨DP, C, hact⟩ := <A2 v3 at the premises>; exact C.fc43_rowAll_V2b_BGR
-  (hA4 DP C) hrd hrd4 hrdc hprem hθ`, with A4 (S-BAUG-D2 G19 / S-BASES-PORT2, not yet whole) as the
-  parameter.
-* **`bcg_rows_final_headline_BGR`** (consumer of `bcg04_05_06_rows_final_BGR`): on the production
-  chain, BCG04's isolation, BCG05's exact marker `1` on `Safe_b` and BCG06's `frontier C_b = H_b`
-  for every component hold together.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -24,8 +9,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -51,12 +36,10 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
 
-
 namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-/-- FC43's conjunction on a given chain with an A4 output of the chain (v2b). -/
 theorem fc43_rowAll_V2b_BGR
     (hA4 : ∃ Bs : BoundaryGaf02BasesV2 C.toChain, BoundaryWholeFiberSpecV2b C.toChain Bs)
     {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
@@ -118,8 +101,6 @@ theorem fc43_rowAll_V2b_BGR
 
 end BoundaryGaf02ChainE
 
-/-- **Headline consumer on the production chain**: isolation (BCG04), exact marker `1` on `Safe_b`
-(BCG05) and `frontier C_b = H_b` for every component (BCG06), on ONE chain. -/
 theorem bcg_rows_final_headline_BGR (Kj : ℕ) {cadj ν : ℝ} (hcadj : 0 < cadj)
     (hν : 0 < ν) (hν1 : ν < 1) :
     ∃ (Ξ Γ Sg eg c cw : Fin 3 → ℝ),
@@ -136,14 +117,10 @@ theorem bcg_rows_final_headline_BGR (Kj : ℕ) {cadj ν : ℝ} (hcadj : 0 < cadj
         {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
         (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ
           Λz θ W g δn n B oM),
-        -- BEGIN premise block
-        -- (i)+(ii) the uniform register block (A2-mk's, verbatim)
         0 ≤ Λ → 0 < Δ → μ ≤ 1 / 100 → τ ≤ 1 / 100 → 100 * Δ * Λ ≤ 1 / 100 → 0 ≤ V → 0 < β 1 →
         0 < b → e ≤ 1 / 10 → 1 ≤ Δ → 1000000 * Δ * Λ < 1 / 100000 →
         4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax → e < 1 / 40 → 1600 * (1000000 * Δ) ≤ T →
         σs ∈ Icc (0 : ℝ) 1 → σc ∈ Icc (0 : ℝ) 1 → γc ∈ Icc (0 : ℝ) 1 → εr ∈ Icc (0 : ℝ) 1 →
-        -- (iii) ProducerDP v3's premise block (verbatim)
-        -- circle port block (PortTargets v3.1, port_circle_interior_table_BAUGP), eg ↦ eg / 2
         0 ≤ Λ → μ ≤ 1 / 100 → τ ≤ 1 / 100 → 10 ^ 6 * Δ * Λ < 1 / 10 ^ 5 →
         4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax → e < 1 / 40 → 1600 * (1000000 * Δ) ≤ T →
         0 ≤ ε → ε ≤ 1 → 0 ≤ σc → σc ≤ θt ^ 2 / 1000 → μ * Δ ≤ θt / 100 →
@@ -152,7 +129,6 @@ theorem bcg_rows_final_headline_BGR (Kj : ℕ) {cadj ν : ℝ} (hcadj : 0 < cadj
         ζ ≤ θt ^ 2 / 1000 → εr ≤ θt / 100 → 20 * Λz ≤ T → σ⁻¹ ≤ Lmax →
         1000 * tcpGraphConst * Δ * Λ < eg 0 / 2 →
         0 < Δ → 100 * Δ * Λ ≤ 1 / 100 → 0 ≤ V → 0 < β 1 → 0 < b → e ≤ 1 / 10 →
-        -- edge port block (PortTargets v3.1, port_edge_interior_table_BAUGP), eg ↦ eg / 2
         b ≤ η₀ → s < 1 / 1000000 → β 1 ≤ η₀ → Lc ≤ Lmax →
         σc ≤ (eg 1 / 2 / (20 * egpGraphConst)) ^ 2 / 10 ^ 8 →
         μ * Δ < eg 1 / 2 / (20 * egpGraphConst) / 100 →
@@ -160,13 +136,10 @@ theorem bcg_rows_final_headline_BGR (Kj : ℕ) {cadj ν : ℝ} (hcadj : 0 < cadj
         vs < eg 1 / 2 / (20 * egpGraphConst) / 100 → 0 < ζ →
         ζ ≤ (eg 1 / 2 / (20 * egpGraphConst)) ^ 2 / 10 ^ 8 → ζ ≤ 1 / (1000 * (1000000 * Δ)) →
         εr < eg 1 / 2 / (20 * egpGraphConst) / (100 * (1000000 * Δ)) → β 2 = β₂ →
-        -- slim port block (PortTargets v3.1, port_slim_interior_table_BAUGP; 0 < σs, 0 < ζ above)
         σs < θs ^ 2 / 10 ^ 6 → vs < θs / 100 →
         ζ < θs ^ 2 / 10 ^ 6 → ζ < 1 / (100 * (1000000 * Δ)) →
         εr < θs / (100 * (1000000 * Δ)) → 0 ≤ εr →
-        -- N76-7 and the transfer budget (R1) at every stage
         0 ≤ θ → (∀ j, 16 * bmConst_BAUGC * θ ≤ eg j) →
-        -- END premise block
         S.SeparatedCollarZero_BIF →
         ∀ {rd : ℝ}, 0 < rd → rd < 1 / 10000 → 20 * (c 2 + 1) * rd < 1 / 1000000 →
         1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2 →

@@ -551,7 +551,6 @@ end LeviCivitaParallel
 
 end DifferentialGeometry.Geometry.Connection
 
-
 open Bundle Set
 open scoped Manifold ContDiff
 

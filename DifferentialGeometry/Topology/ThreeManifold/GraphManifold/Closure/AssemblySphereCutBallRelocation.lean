@@ -4,37 +4,17 @@ import DifferentialGeometry.Topology.Manifold.AffineBallIsotopy
 import DifferentialGeometry.Topology.Manifold.ConnectedInterior
 import DifferentialGeometry.Topology.Manifold.InteriorChart
 
-/-!
-# Chapter-14 assembly, L2-relative: relocation of an interior cap ball
-
-Lane ASM-L2b, group G2b. The V2 statement `exists_capRelocation_into_fibrePiece`
-(`build-logs/scratch/ASM-FIX/AssemblyInterfacesV2.lean:912–924`, review item 6, D9): in a connected
-carrier with a raw presentation, a smoothly embedded closed ball in the interior is moved, by a
-jointly smooth ambient isotopy that is fixed on an open neighbourhood of the whole boundary, into
-the relocation target `capRelocationTarget R j b` of G2a.
-
-* `interiorIsotopy_comp`: two isotopies supported in compact subsets of the interior compose
-  pointwise in time (no time concatenation is needed).
-* `exists_interiorIsotopy_translate_in_chart`: a compactly supported translation inside a chart.
-* `isInteriorPoint_imp_of_chart_moves`: a property of points that propagates along straight
-  segments in interior charts holds on the whole interior of a connected manifold.
-* `exists_interiorIsotopy_image_subset_of_ballChart`: the image of the closed unit ball of an
-  interior ball chart is pushed into any nonempty open subset of the interior (contraction to the
-  centre, then chart moves).
-* `exists_capRelocation_into_fibrePiece` (V2 text).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 section Isotopy
 
@@ -43,7 +23,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Finit
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [T2Space M] in
-/-- Pointwise-in-time composition of two isotopies supported in compact subsets of the interior. -/
 theorem interiorIsotopy_comp {Ψ₁ Ψ₂ : ℝ → Diffeomorph I I M M ∞}
     (h₁ : ContMDiff (𝓘(ℝ, ℝ).prod I) I ∞ (fun q : ℝ × M => Ψ₁ q.1 q.2))
     (h₂ : ContMDiff (𝓘(ℝ, ℝ).prod I) I ∞ (fun q : ℝ × M => Ψ₂ q.1 q.2))
@@ -67,7 +46,6 @@ theorem interiorIsotopy_comp {Ψ₁ Ψ₂ : ℝ → Diffeomorph I I M M ∞}
     rw [hfix₁ t x (fun h => hx (Or.inl h)), hfix₂ t x (fun h => hx (Or.inr h))]
 
 omit [IsManifold I ∞ M] in
-/-- A compactly supported translation inside a chart whose image lies in the interior. -/
 theorem exists_interiorIsotopy_translate_in_chart
     (φ : PartialDiffeomorph 𝓘(ℝ, E) I E M ∞) (hφI : ∀ y ∈ φ.target, I.IsInteriorPoint y)
     {a b : E} {ε δ : ℝ} (hε : 0 ≤ ε) (hεδ : ε < δ)
@@ -106,17 +84,12 @@ theorem exists_interiorIsotopy_translate_in_chart
     rw [hi, hT1 y hy]
 
 omit [FiniteDimensional ℝ E] [T2Space M] in
-/-- **Chart moves.** A property of points that passes from `φ a` to `φ b` whenever the segment
-from `a` to `b`, thickened by some `δ > 0`, lies in the source of an interior chart `φ`, holds at
-every interior point once it holds at one interior point (the interior of a connected manifold is
-connected). -/
 theorem isInteriorPoint_imp_of_chart_moves [PreconnectedSpace M] {P : M → Prop}
     (hmove : ∀ (φ : PartialDiffeomorph 𝓘(ℝ, E) I E M ∞) (a b : E) (δ : ℝ), 0 < δ →
       (∀ y ∈ φ.target, I.IsInteriorPoint y) →
       (∀ t ∈ Icc (0 : ℝ) 1, closedBall (a + t • (b - a)) δ ⊆ φ.source) → P (φ a) → P (φ b))
     {q₀ : M} (hq₀ : I.IsInteriorPoint q₀) (h₀ : P q₀) {q : M} (hq : I.IsInteriorPoint q) :
     P q := by
-  -- the interior chart neighbourhood of an interior point, on which `P` is constant
   have hloc : ∀ p : M, I.IsInteriorPoint p → ∃ N : Set M, IsOpen N ∧ p ∈ N ∧
       ∀ p' ∈ N, (P p ↔ P p') := by
     intro p hp
@@ -193,9 +166,6 @@ theorem isInteriorPoint_imp_of_chart_moves [PreconnectedSpace M] {P : M → Prop
   obtain ⟨hP₂, hpN₂⟩ := mem_iUnion.mp hp₂'
   exact hP₂ ((hNP p₂ hp₂I p hpN₂).mpr (hmemU p hpU))
 
-/-- **Relocation of an interior ball.** In a connected manifold, the image of the closed unit ball
-of a ball chart with image in the interior is moved, by a jointly smooth isotopy supported in a
-compact subset of the interior, into any open set meeting the interior. -/
 theorem exists_interiorIsotopy_image_subset_of_ballChart [PreconnectedSpace M]
     (φ₀ : PartialDiffeomorph 𝓘(ℝ, E) I E M ∞) (hφ₀ : closedBall (0 : E) 1 ⊆ φ₀.source)
     (hφ₀I : ∀ y ∈ φ₀.target, I.IsInteriorPoint y) {O : Set M} (hO : IsOpen O)
@@ -206,7 +176,6 @@ theorem exists_interiorIsotopy_image_subset_of_ballChart [PreconnectedSpace M]
       (∃ K : Set M, IsCompact K ∧ K ⊆ I.interior M ∧ ∀ t x, x ∉ K → Ψ t x = x) ∧
       Ψ 1 '' (φ₀ '' closedBall 0 1) ⊆ O := by
   let A : Set M := φ₀ '' closedBall 0 1
-  -- `P p`: the ball can be pushed into every open neighbourhood of `p`
   let P : M → Prop := fun p => ∀ O' : Set M, IsOpen O' → p ∈ O' →
     ∃ Ψ : ℝ → Diffeomorph I I M M ∞,
       ContMDiff (𝓘(ℝ, ℝ).prod I) I ∞ (fun q : ℝ × M => Ψ q.1 q.2) ∧
@@ -214,7 +183,6 @@ theorem exists_interiorIsotopy_image_subset_of_ballChart [PreconnectedSpace M]
       (∃ K : Set M, IsCompact K ∧ K ⊆ I.interior M ∧ ∀ t x, x ∉ K → Ψ t x = x) ∧
       Ψ 1 '' A ⊆ O'
   have h0S : (0 : E) ∈ φ₀.source := hφ₀ (mem_closedBall_self zero_le_one)
-  -- base: contraction towards the centre
   have hbase : P (φ₀ 0) := by
     intro O' hO' h0O'
     obtain ⟨ε₀, hε₀, hε₀O⟩ := Metric.isOpen_iff.mp
@@ -252,7 +220,6 @@ theorem exists_interiorIsotopy_image_subset_of_ballChart [PreconnectedSpace M]
           _ ≤ ε := by rw [mul_one]; exact hexp
           _ < ε₀ := half_lt_self hε₀
       exact (hε₀O hsmall).2
-  -- chart moves
   have hmove : ∀ (φ : PartialDiffeomorph 𝓘(ℝ, E) I E M ∞) (a b : E) (δ : ℝ), 0 < δ →
       (∀ y ∈ φ.target, I.IsInteriorPoint y) →
       (∀ t ∈ Icc (0 : ℝ) 1, closedBall (a + t • (b - a)) δ ⊆ φ.source) →
@@ -303,12 +270,6 @@ local instance relocationCellCharts_ASML2b : ChartedSpace (EuclideanHalfSpace 3)
 local instance relocationCellSmooth_ASML2b : IsManifold (𝓡∂ 3) ∞ (ClosedCell 3) :=
   Handle.closedCellIsManifold 2
 
-/-- **V2 (review item 6, D9): relative plug reassembly input — move the cap ball into a fibre
-piece.** In a connected carrier with a raw presentation, a cap ball in the interior is moved by a
-smooth ambient isotopy, fixed on an open neighbourhood of the whole boundary (so the support of the
-WHOLE operation avoids the old ports, not only the initial ball), into the interior of one local
-trivialization domain of one fibred piece. The comparison with the original fold is then
-`Ψ 1 ∘ core`. -/
 theorem exists_capRelocation_into_fibrePiece (Q : CompactCarrier.{u}) [ConnectedSpace Q.Carrier]
     (R : RawGraphPresentation Q) (c : ClosedCell 3 → Q.Carrier)
     (hc : IsSmoothEmbedding (𝓡∂ 3) Q.model ∞ c) (hcI : range c ⊆ Q.interior) :
@@ -337,4 +298,4 @@ theorem exists_capRelocation_into_fibrePiece (Q : CompactCarrier.{u}) [Connected
 
 end Cap
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

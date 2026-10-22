@@ -1,25 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeChartsQF
 import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeDiskPacket
 
-/-!
-# LFR33 / LFR44: the edge disk packets of the strong-edge family (QF re-chain, packet form)
-
-Blueprint 207A, LFR44 (`thm:collapse-strong-edge-density-cover`, A:28614), last sentence ("If the
-common analytic/curvature hypotheses and parameter bounds of LFR33 and LFR38 are supplied at these
-centers, the SAME family has ONE distance smoothing, actual proper smooth disk bundles and full
-adapted collars ... No choice of a new strong tolerance is made after the family is selected.") and
-LFR33 (A:27771, "Each has the actual proper trivial smooth `D²`-bundle ... LFR28 now applies at
-every `p_i`, with this SAME `η` and `H` and its own tangential adapted function").
-
-`exists_edgeDiskPackets_of_strong_edge_family`: `exists_edgeCharts_of_strong_edge_family_QF` (same
-parameter order) with LFR28's universal bounds added, and, after `Λ` and the common analytic data
-`(K, r, v, A_curv)` (LPA04's row-10 slot), its own threshold `bd₀`; for every `b` below all thresholds,
-every oriented `M : Type` with the normalized noncollapse and curvature-derivative bounds at every
-centre, the ONE shared smoothing `F` and, at every strong edge centre `p` of the family, the chart
-`c` together with an `EdgeDiskPacket P` (LC84) with `P.toEdgeChart = c`
-(`exists_edgeDiskPacket_threshold` applied at every centre in its normalization).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -31,7 +12,7 @@ open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Topology
 open DifferentialGeometry.Integral.Measure
-open GC.MetricGeometry DifferentialGeometry.Analysis
+open DifferentialGeometry.MetricGeometry DifferentialGeometry.Analysis
 open DifferentialGeometry.CheegerGromovCompactness
 
 universe w
@@ -46,7 +27,6 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local instance nezero_finrank_euclidean_three_family_LFR28ROW2 : NeZero (Module.finrank ℝ E3) :=
   ⟨by rw [finrank_euclideanSpace_fin]; decide⟩
 
-/-- **LFR33 / LFR44, the disk packets of the strong-edge family.** See the module docstring. -/
 theorem exists_edgeDiskPackets_of_strong_edge_family {β γ : ℝ} (hβ : 0 < β) (hβγ : β < γ / 1000)
     (hγ : 0 < γ) (hγ1 : γ < 1 / 100) :
     ∃ σ₀ : ℝ, 0 < σ₀ ∧ ∃ Δ₀ : ℝ, 0 < Δ₀ ∧ ∀ Δ : ℝ, Δ₀ ≤ Δ → 1 ≤ Δ →

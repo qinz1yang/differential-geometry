@@ -7,7 +7,7 @@ open Set Manifold
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -263,7 +263,6 @@ theorem RetainedCoreHistory.exists_static_cap_family_before_appendEvent
     (H.appendEvent_time_castSucc hs E hinit i.succ) hE S
   exact ⟨e, S', hE, hrest⟩
 
-
 theorem RetainedCoreHistory.exists_static_cap_families_at_appendEvent
     {Q : OrientedThreeStage.{u}} (H : RetainedCoreHistory.{u}) {s : ℝ}
     (E : MetricCutCapEvent (H.stage (Fin.last H.eventCount)) Q
@@ -321,4 +320,4 @@ theorem RetainedCoreHistory.exists_static_cap_families_at_appendEvent
   · refine ⟨eNew, ?_⟩
     exact hNewFamily.symm ▸ hnew
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

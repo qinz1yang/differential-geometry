@@ -3,24 +3,11 @@ import DifferentialGeometry.Geometry.Collapse.FixtureC1.LatticeTorusFlat
 import DifferentialGeometry.Geometry.Collapse.LocalExport.CircleChart
 import DifferentialGeometry.Geometry.Collapse.AnnularAdaptedCoordinates
 
-/-!
-# The circle chart of the flat torus at a centre (S-FIXTURE-C1, F1, file 1)
-
-At the constant scale `ρ ≡ R` with `R > 0` and the thin torus of the K1 kernel
-(`L₂ ≤ R β₂`, `Lp ≥ 8R/β₂`, `β₂ ≤ 10⁻⁷`), the LC83 circle chart at a point `j = π pt` is
-`η_j = R⁻¹ · ell(pt)` (the plane chart of K1 at normalized scale), produced by the LC83 producer
-`CircleChart.ofLocalModel` on the rescaled complete Riemannian manifold `(T³, R⁻¹ d, R⁻² g)`.
-
-* `torEta_FXC1`: the normalized coordinate; `torEta_*`: smoothness, rank, Lipschitz bound,
-  enclosure on `B(j, 200)`;
-* `torChart_FXC1`: the `CircleChart` at normalized scale with `center = j`, `coord = torEta`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-open Set Function Metric Bundle GC.MetricGeometry
+open Set Function Metric Bundle DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian
 open scoped Manifold ContDiff Topology ENNReal
 
@@ -34,7 +21,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] torMS_FXC1
 
-/-- A chosen lift of a point of the torus. -/
 def torLift_FXC1 (Λ : TorusPeriods_FXC1) (j : Tor_FXC1 Λ) : E3 :=
   (torPi_surjective_FXC1 Λ j).choose
 
@@ -42,7 +28,6 @@ theorem torPi_torLift_FXC1 (Λ : TorusPeriods_FXC1) (j : Tor_FXC1 Λ) :
     torPi_FXC1 Λ (torLift_FXC1 Λ j) = j :=
   (torPi_surjective_FXC1 Λ j).choose_spec
 
-/-- The normalized plane coordinate `η_j = R⁻¹ · ell(j̃)`. -/
 def torEta_FXC1 (Λ : TorusPeriods_FXC1) (R : ℝ) (j : Tor_FXC1 Λ) (q : Tor_FXC1 Λ) : ℝ² :=
   R⁻¹ • ell_FXC1 Λ (torLift_FXC1 Λ j) q
 
@@ -65,7 +50,6 @@ theorem torLp_ge_FXC1 : 8 * 10 ^ 7 * R ≤ planePeriod_FXC1 Λ := by
     mul_le_mul_of_nonneg_left hβ2s (mul_nonneg (by norm_num) hR.le)
   linarith
 
-/-- Points of the torus within `r ≤ Lp/2` of `j = π pt` lie in the image of the slab. -/
 theorem mem_image_ellDom_of_dist_lt_FXC1 (pt : E3) (q : Tor_FXC1 Λ) {r : ℝ}
     (hr : r ≤ planePeriod_FXC1 Λ / 2) (h : dist (torPi_FXC1 Λ pt) q < r) :
     q ∈ torPi_FXC1 Λ '' ellDom_FXC1 Λ pt := by
@@ -76,7 +60,6 @@ theorem mem_image_ellDom_of_dist_lt_FXC1 (pt : E3) (q : Tor_FXC1 Λ) {r : ℝ}
   linarith [norm_planeL_le_FXC1 (y - pt)]
 
 include hR hβ2 hβ2s hLp in
-/-- The normalized coordinate is smooth on `B(j, 200)`. -/
 theorem contMDiffOn_torEta_FXC1 (j : Tor_FXC1 Λ) :
     ContMDiffOn 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) ∞ (torEta_FXC1 Λ R j)
       (@ball _ ((torMS_FXC1 Λ).rescale R⁻¹ (inv_pos.mpr hR)).toPseudoMetricSpace j 200) := by
@@ -94,7 +77,6 @@ theorem contMDiffOn_torEta_FXC1 (j : Tor_FXC1 Λ) :
   linarith
 
 include hR hβ2 hβ2s hLp in
-/-- Two-sided distance bound for the normalized coordinate on the physical ball `B(j, 200 R)`. -/
 theorem torEta_dist_bounds_FXC1 (j q q' : Tor_FXC1 Λ) (hq : dist q j < 200 * R)
     (hq' : dist q' j < 200 * R) :
     ‖torEta_FXC1 Λ R j q - torEta_FXC1 Λ R j q'‖ ≤ R⁻¹ * dist q q' ∧
@@ -116,7 +98,6 @@ theorem torEta_dist_bounds_FXC1 (j q q' : Tor_FXC1 Λ) (hq : dist q j < 200 * R)
         mul_add R⁻¹ _ _
 
 include hR hβ2 hβ2s hLp in
-/-- The normalized coordinate is a submersion on `B(j, 200 R)`. -/
 theorem surjective_mfderiv_torEta_FXC1 (j q : Tor_FXC1 Λ) (hq : dist q j < 200 * R) :
     Surjective (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) (torEta_FXC1 Λ R j) q) := by
   have hLp' := torLp_ge_FXC1 Λ hR hβ2 hβ2s hLp
@@ -155,7 +136,6 @@ theorem surjective_mfderiv_torEta_FXC1 (j q : Tor_FXC1 Λ) (hq : dist q j < 200 
   exact h3
 
 include hR hβ2s hL2 in
-/-- `R⁻¹ (L₂/2) ≤ 10⁻⁷`: the thin circle direction is negligible at the normalized scale. -/
 theorem torEps_le_FXC1 : R⁻¹ * (Λ.L 2 / 2) ≤ 1 / 10 ^ 7 := by
   have hRi := inv_pos.mpr hR
   have h1 : R⁻¹ * (Λ.L 2 / 2) ≤ R⁻¹ * (R * β 2 / 2) := by
@@ -165,7 +145,6 @@ theorem torEps_le_FXC1 : R⁻¹ * (Λ.L 2 / 2) ≤ 1 / 10 ^ 7 := by
   linarith
 
 include hR hβ2 hβ2s hLp in
-/-- The normalized coordinate is `1`-Lipschitz (hence `2`-Lipschitz) on `B(j, 200)`. -/
 theorem torEta_dist_le_FXC1 (j q q' : Tor_FXC1 Λ) (hq : dist q j < 200 * R)
     (hq' : dist q' j < 200 * R) :
     dist (torEta_FXC1 Λ R j q) (torEta_FXC1 Λ R j q') ≤ 2 * (R⁻¹ * dist q q') := by
@@ -175,7 +154,6 @@ theorem torEta_dist_le_FXC1 (j q q' : Tor_FXC1 Λ) (hq : dist q j < 200 * R)
   linarith
 
 include hR in
-/-- The rescaled ball `B(j, r)` is the physical ball `B(j, r R)`. -/
 theorem torRescaledBall_FXC1 {x j : Tor_FXC1 Λ} {r : ℝ}
     (h : @dist _ ((torMS_FXC1 Λ).rescale R⁻¹ (inv_pos.mpr hR)).toDist x j < r) :
     dist x j < r * R := by
@@ -208,8 +186,6 @@ theorem torEta_enclosure_FXC1 (j x : Tor_FXC1 Λ) {a : ℝ}
   exact hb.trans_lt (add_lt_add_of_lt_of_le h (torEps_le_FXC1 Λ hR hβ2s hL2))
 
 include hR hβ2 hβ2s hL2 hLp in
-/-- **The LC83 circle chart of the flat torus at `j`** (normalized scale `R⁻¹ d`): the LC83
-producer applied to the plane chart `η_j = R⁻¹ ell(j̃)`. -/
 def torChart_FXC1 (j : Tor_FXC1 Λ) :
     letI := (torMS_FXC1 Λ).rescale R⁻¹ (inv_pos.mpr hR)
     CircleChart 𝓘(ℝ, E3) (Tor_FXC1 Λ) := by

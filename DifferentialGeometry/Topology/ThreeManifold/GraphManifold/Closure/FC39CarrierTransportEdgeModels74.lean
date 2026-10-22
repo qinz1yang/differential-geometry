@@ -1,37 +1,22 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39CarrierTransportEdge74
 
-/-!
-# Draft 74, D74-6: transport of the edge component models (handles and edge-circle pieces)
-
-Lane C14-REG-CHAIN (by C14-REG-CHAINc), G20 (bundle package of `FC39RowsV2.transport74`, last
-row structure of the "pieces / bundles" half besides the cusp / slim rows). Along a carrier
-diffeomorphism `e` between carriers of the same kind:
-
-* `EdgeHandle.mapCarrier74 e H` (map `e ∘ H.map`; no kind condition);
-* `EdgeComponentModels.mapCarrier74 e hk M : EdgeComponentModels (P.mapCarrier74 e hk)`: the same
-  counts, base parametrizations and endpoint labels (the base is unchanged), handles carried by
-  `e`, edge-circle pieces `e ∘ circleTriv j`; every whole-component / disk / rim identity is the
-  `e`-image of the original one (`Diffeomorph.image_restrictOpens74`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold TopologicalSpace
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 attribute [local instance] diskCharts_ASMCERT
 
 variable {W₀ W₁ : CompactCarrier.{u}}
 
-/-- **An edge handle transported along `e`** (map `e ∘ H.map`). -/
 def EdgeHandle.mapCarrier74 (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.model⟯ W₁.Carrier)
     (H : EdgeHandle W₀) : EdgeHandle W₁ where
   map := e ∘ H.map
@@ -46,21 +31,19 @@ def EdgeHandle.mapCarrier74 (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.model⟯
     rw [range_comp, ← image_interior_carrier_R74 e]
     exact image_mono H.interior
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 attribute [local instance] diskChartsEdges_FC39P0
 
 variable {W₀ W₁ : CompactCarrier.{u}}
 
-/-- The restricted inverse sends `e y` (with `y ∈ source`) back to `y`. -/
 theorem restrictOpens74_apply_image (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.model⟯ W₁.Carrier)
     (U : Opens W₀.Carrier) {y : W₀.Carrier} (hy : y ∈ U) (hx : e y ∈ e.imageOpens74 U) :
     e.restrictOpens74 U ⟨e y, hx⟩ = ⟨y, hy⟩ :=
   Subtype.ext (e.symm_apply_apply y)
 
-/-- **The edge component models transported along `e`** (carriers of the same kind). -/
 def EdgeComponentModels.mapCarrier74 (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.model⟯ W₁.Carrier)
     (hk : W₀.kind = W₁.kind) {P : EdgeBundle W₀} (M : EdgeComponentModels P) :
     EdgeComponentModels (P.mapCarrier74 e hk) where
@@ -150,7 +133,6 @@ def EdgeComponentModels.mapCarrier74 (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁
     rw [h, image_comp, M.circleTriv_rim j z]
     rfl
 
-/-- The transported edge-circle pieces are `e ∘ circleTriv j` and keep the counts. -/
 theorem EdgeComponentModels.mapCarrier74_circleTriv
     (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.model⟯ W₁.Carrier) (hk : W₀.kind = W₁.kind)
     {P : EdgeBundle W₀} (M : EdgeComponentModels P) (j : Fin M.circleCount) :
@@ -159,4 +141,4 @@ theorem EdgeComponentModels.mapCarrier74_circleTriv
       (M.mapCarrier74 e hk).circleCount = M.circleCount :=
   ⟨rfl, rfl, rfl⟩
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

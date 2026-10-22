@@ -1,30 +1,18 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySeamFamilies
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.MixedCutSystem
 
-/-!
-# Consumer of the seam families: the seam fields of `MixedCutSystem`
-
-`exists_mixedSeamFields_of_regular_levels` turns pairwise disjoint regular torus and sphere faces
-into the seam data of the existing `MixedCutSystem` (`Closure/MixedCutSystem.lean:65–96`): the two
-families of signed collars with the field statements `torus_seam_source`, `sphere_seam_source`,
-`torus_seam_interior`, `sphere_seam_interior`, `torus_seam_disjoint`, `sphere_seam_disjoint` and
-`seam_cross_disjoint`, in their exact shapes, together with avoidance of the external torus ports
-(the certificate clause `external_protected` for sphere seams).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-/-- The seam fields of `MixedCutSystem` from pairwise disjoint regular faces. -/
 theorem exists_mixedSeamFields_of_regular_levels (W : CompactCarrier.{u}) {m m' : ℕ}
     (U : Fin m → TopologicalSpace.Opens W.Carrier) (hU : ∀ k, (U k : Set W.Carrier) ⊆ W.interior)
     (f : Fin m → W.Carrier → ℝ) (c : Fin m → ℝ)
@@ -71,4 +59,4 @@ theorem exists_mixedSeamFields_of_regular_levels (W : CompactCarrier.{u}) {m m' 
     fun b => (S' b).source_eq, fun a => (S a).target_interior, fun b => (S' b).target_interior,
     hd, hd', hx, hp, hp', hz, hz'⟩
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

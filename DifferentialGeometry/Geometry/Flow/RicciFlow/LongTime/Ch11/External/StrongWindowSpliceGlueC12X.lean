@@ -4,18 +4,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.External.Stron
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.External.RecordHypFarC12X
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.UniformCapWindowSpatialCanonicalWitness
 
-/-!
-# Splice glue: the far-early branch `HwinFar_C12X` (C12X, S16 `hwin`; O-C12X-S16H G4e5)
-
-* `hwinFar_of_splicePost_C12X`: for `0 < ε < 1/11`, `1 < θ`, `θ₀ < 1`, the far-early branch
-  `HwinFar_C12X (RecordHypFar_C12X θ) ε θ₀ D₀ CS` holds, given the post-surgery closeness
-  statement of S16J (`RetainedCoreHistory.exists_splicePost_C12X`, G3 [FROZEN v2]) as an explicit
-  hypothesis.  Constants: `CS` = the uniform cap-window spatial witness constant,
-  `D₀ = max D₀(post) transitionEnd`; per history: Deep neck (`RecordHypFar_C12X.deep`) ⇒
-  survivor (`exists_spliceSurvivor_C12X`) ⇒ post (`hPost`, band `2 (ε⁻¹ + 1)`) ⇒ point lemma
-  (`far_full_of_splice_C12X`) ⇒ full neck clause of the spatial witness.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -23,15 +11,14 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 universe u
 
-/-- **Far-early branch, conditional on the post-surgery closeness (S16J G3).** -/
 theorem hwinFar_of_splicePost_C12X {ε : ℝ} (hε : 0 < ε) (hε11 : ε < 1 / 11) {θ : ℝ}
     (hθ : 1 < θ) {θ₀ : ℝ} (hθ₀ : θ₀ < 1)
     (hPost : ∀ (r : ℕ) {η : ℝ}, 0 < η → ∀ {L : ℝ}, 0 ≤ L →
@@ -116,4 +103,4 @@ theorem hwinFar_of_splicePost_C12X {ε : ℝ} (hε : 0 < ε) (hε11 : ε < 1 / 1
   exact hpt hrec (hδb.trans (min_le_right _ _)) ((le_max_right _ _).trans hord) Gk ht d hT D Sv
     P u ys hys hyu hu hsc hpost
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

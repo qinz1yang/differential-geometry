@@ -17,7 +17,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Set
 open DifferentialGeometry.Geometry.Curvature
@@ -210,4 +210,4 @@ theorem metric_inner_eq_affine_ricci_of_terminal_rank_one_and_scalar_constant_of
   exact metric_inner_eq_affine_ricci_model U hU hab
     hcar hreg hRU hcU hbU (e.symm x₀) hrU htU
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

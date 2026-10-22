@@ -1,22 +1,14 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PrimitiveFillingCutMaps
 import DifferentialGeometry.Topology.Manifold.OpenSubtypeDifferential
 
-/-!
-# Labelled actual piece maps for primitive filling
-
-The full finite filling correspondence reindexes actual host and solid maps into a diffeomorphism
-of the whole cut carrier. Its formula on each labelled piece is literal. A positive host map
-therefore gives the real ambient orientation equality at every point of that host.
--/
-
 set_option autoImplicit false
 noncomputable section
 open Set
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 universe u
 
-namespace GC.Seifert.PrimitiveFillingPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.PrimitiveFillingPresentation
 
 private theorem label_point_eq {C : CompactCarrier.{u}} {I : Type*}
     (S : I → TopologicalSpace.Opens C.Carrier) (x : C.Carrier) (i j : I)
@@ -116,4 +108,4 @@ theorem cutDiffeomorph_host_orientation
   rw [he]
   exact ho x
 
-end GC.Seifert.PrimitiveFillingPresentation
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.PrimitiveFillingPresentation

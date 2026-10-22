@@ -7,33 +7,13 @@ import DifferentialGeometry.Geometry.Fibration.ActualStageSmallMarkers
 import DifferentialGeometry.Geometry.Fibration.ActualStagePlaneData
 import DifferentialGeometry.Geometry.Fibration.ActualStagePlaneFullMarker
 
-/-!
-# Facts on SGP04's full model graph and the zero blocks on the boundary family (lane B-PORT-SLIMb)
-
-Hand-written ports (no closed compactness is used) of the model-graph facts that the slim stage
-table reads, on the ported model `sgpFullGraph_BAUGP L Z` (G2a, `L : LocalPacketsOnB`,
-`Z : ZeroModelFamilyOn`) and the boundary family `LocalPacketsOnBF`:
-
-* `sgpFullGraph_blockRestrict_BPS` — the model is `Q₃`-valued (twin `sgpFullGraph_blockRestrict_GAF3`);
-* `sgpFullGraph_marker_fderiv_BPS` — the slim marker of `j` annihilates `DΦ_i(a)` when `j = i`, `j` is
-  unlisted, or its argument lies in the plateau (twin `sgpFullGraph_marker_fderiv_GAFS`);
-* `sgpFullGraph_slim_block_eq_zero_BPS`, `sgpFullGraph_circle_block_BPS`, `sgpFullGraph_edge_block_BPS`
-  — the whole block of a small slim marker (`ρ(j) ≤ .99ρ(i)`), of every circle and edge tag is zero
-  (twins `SlimStagePlanes_PLN.small_block_zero`, `sgpFullGraph_smallMarker_GAF4`);
-* `sgpFullGraph_zero_block_of_not_meets_BPS` — the zero block of a zero support missing `D_i`;
-* `fderiv_block_eq_zero_of_block_zero_BPS` (generic) — a vanishing block has vanishing derivative;
-* `zero_cutoff_ratio_BPS`, `zsp01_original_zero_block_BPS` — LPA05 on the zero supports and ZSP01's
-  original zero block (twins `zero_cutoff_ratio_GAF`, `zsp01_original_zero_block`), from the boundary
-  family's own `zero_local_comparison` and the band `zero_cutoff_tsupport_band_BCNT`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -51,7 +31,6 @@ section Generic
 variable {κ : Type*} {V : κ → Type*} [∀ i, NormedAddCommGroup (V i)]
   [∀ i, InnerProductSpace ℝ (V i)] {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- A block that vanishes identically has vanishing derivative: `(DΦ(a)h)_t = 0`. -/
 theorem fderiv_block_eq_zero_of_block_zero_BPS [Finite κ] (Φ : E → BlockSpace V) (t : κ)
     (h0 : ∀ u, Φ u t = 0) (a h : E) : fderiv ℝ Φ a h t = 0 := by
   have := Fintype.ofFinite κ
@@ -87,7 +66,6 @@ variable (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s'
   (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂)
 
 open Classical in
-/-- SGP04's full model graph is `Q₃`-valued: `π_{Q₃}(Φ_i(u)) = Φ_i(u)`. -/
 theorem sgpFullGraph_blockRestrict_BPS (i : L.slim.finite_centres.toFinset)
     (sgn c zsgn zc : X → ℝ) (u : ℝ) :
     blockRestrict (cgpQ3Tags_BPS L Z) (sgpFullGraph_BAUGP L Z i sgn c zsgn zc u) =
@@ -104,9 +82,6 @@ theorem sgpFullGraph_blockRestrict_BPS (i : L.slim.finite_centres.toFinset)
     · exact (ht (Finset.mem_filter.mpr ⟨Finset.mem_univ _, rfl⟩)).elim
     · rfl
 
-/-- **GAF04's plane half for SGP04's model** (slim tags): the marker of the slim block `j` of
-`Φ_i = sgpFullGraph_BAUGP` annihilates `DΦ_i(a)` when `j = i`, `j` is unlisted, or listed with
-`|s_j⁻¹(sgn_j a + c_j)| < 8·10⁵Δ` (`s_j = ρ(j)/ρ(i)`). -/
 theorem sgpFullGraph_marker_fderiv_BPS (hΔ : 0 < Δ) (i : L.slim.finite_centres.toFinset)
     (sgn c zsgn zc : X → ℝ) (j : L.slim.finite_centres.toFinset) (a : ℝ)
     (hplat : j ≠ i → j.1 ∈ sgpSlimList_BAUGP L.slim i.1 →
@@ -143,8 +118,6 @@ theorem sgpFullGraph_marker_fderiv_BPS (hΔ : 0 < Δ) (i : L.slim.finite_centres
       simp only [sgpSlimModelBlock_BAUGP, hji, hS, ite_false]
       rfl
 
-/-- **Whole small slim block** (CGP04): a slim tag `j` with `ρ(j) ≤ .99ρ(i)` is neither the own tag
-nor listed (listed tags have ratio `> 99/100`), so the WHOLE block of `Φ_i` vanishes. -/
 theorem sgpFullGraph_slim_block_eq_zero_BPS (hΔ : 0 < Δ) (hΛ : 0 ≤ Λ)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (i : L.slim.finite_centres.toFinset)
     (sgn c zsgn zc : X → ℝ) (j : L.slim.finite_centres.toFinset)
@@ -164,19 +137,16 @@ theorem sgpFullGraph_slim_block_eq_zero_BPS (hΔ : 0 < Δ) (hΛ : 0 ≤ Λ)
   unfold sgpSlimModelBlock_BAUGP
   rw [ite_eq_right hji, ite_eq_right hS]
 
-/-- The circle blocks of `Φ_i` vanish. -/
 theorem sgpFullGraph_circle_block_BPS (i : L.slim.finite_centres.toFinset)
     (sgn c zsgn zc : X → ℝ) (j : L.circle.finite_centres.toFinset) (u : ℝ) :
     sgpFullGraph_BAUGP L Z i sgn c zsgn zc u (.inl j) = 0 :=
   rfl
 
-/-- The `edgeB` blocks of `Φ_i` vanish. -/
 theorem sgpFullGraph_edge_block_BPS (i : L.slim.finite_centres.toFinset)
     (sgn c zsgn zc : X → ℝ) (j : L.edgeB.finite_centres.toFinset) (u : ℝ) :
     sgpFullGraph_BAUGP L Z i sgn c zsgn zc u (.inr (.inr (.inl j))) = 0 :=
   rfl
 
-/-- The zero block of a zero support missing `D_i` vanishes. -/
 theorem sgpFullGraph_zero_block_of_not_meets_BPS (i : L.slim.finite_centres.toFinset)
     (sgn c zsgn zc : X → ℝ) (k : Z.finite_centres.toFinset)
     (habs : ¬ sgpZeroMeets_BAUGP Z (Δ := Δ) (ρ := ρ) i.1 k.1 ((Set.Finite.mem_toFinset _).mp k.2))
@@ -186,7 +156,6 @@ theorem sgpFullGraph_zero_block_of_not_meets_BPS (i : L.slim.finite_centres.toFi
   unfold sgpZeroModelBlock_BAUGP
   rw [ite_eq_right habs]
 
-/-- The slim block of the ported map: `𝓔⁰(q)_i = (ρ(i)ζ_i(q) η_i(q), ρ(i)ζ_i(q))`. -/
 theorem cgpGlobalMap_slim_block_BPS (i : L.slim.finite_centres.toFinset) (q : X) :
     cgpGlobalMap_BAUGP L Z q (.inr (.inl i)) =
       WithLp.toLp 2 ((ρ i.1 * L.slim.cutoff_BCNT i.1 q) •
@@ -194,9 +163,6 @@ theorem cgpGlobalMap_slim_block_BPS (i : L.slim.finite_centres.toFinset) (q : X)
         ρ i.1 * L.slim.cutoff_BCNT i.1 q) :=
   rfl
 
-/-- **SGP06, the own coordinate** (twin `sgp06_own_coordinate_SGP5`): a `1`-Lipschitz functional `P`
-(the first axis coordinate of the own block of `i`) with `P ∘ Φ_i = id` and
-`P(ρ(i)⁻¹π₃𝓔⁰(q)) = η_i(q)` wherever the slim cutoff of `i` is `1`. -/
 theorem sgp06_own_coordinate_BPS (i : L.slim.finite_centres.toFinset) (sgn c zsgn zc : X → ℝ) :
     ∃ Pc : BlockSpace (fun _ : CGPTag_BAUGP L Z => ℝ²) →L[ℝ] ℝ, (∀ z, ‖Pc z‖ ≤ ‖z‖) ∧
       (∀ u, Pc (sgpFullGraph_BAUGP L Z i sgn c zsgn zc u) = u) ∧
@@ -233,10 +199,6 @@ theorem sgp06_own_coordinate_BPS (i : L.slim.finite_centres.toFinset) (sgn c zsg
       rw [← mul_assoc, inv_mul_cancel₀ (hρ i.1).ne', one_mul]
     simpa [planeAxis_apply] using hc
 
-/-- **(FM*)'s plane half from a (TG) value bound** (closed `SlimStagePlanes_PLN.full_marker`, plateau
-step): if `‖ρ(a)⁻¹y − Φ_a(u)‖ < e` with `e < 1/100`, the `i`-block of `y` is the full block
-`(ρ(i)·1 η, ρ(i)·1)` with `|η| ≤ (351/49)ℓ` and `ρ(i)/ρ(a) ≥ 99/100`, then the slim marker of `i`
-annihilates `DΦ_a(u)`. -/
 theorem sgpFullGraph_marker_fderiv_of_close_BPS (hΔ : 0 < Δ) (i a : L.slim.finite_centres.toFinset)
     (sgn c zsgn zc : X → ℝ) {y : BlockSpace (fun _ : CGPTag_BAUGP L Z => ℝ²)} {u η eg : ℝ}
     (heg0 : 0 ≤ eg) (heg : eg < 1 / 100) (hs : 99 / 100 ≤ ρ i.1 / ρ a.1)
@@ -260,8 +222,6 @@ theorem sgpFullGraph_marker_fderiv_of_close_BPS (hΔ : 0 < Δ) (i a : L.slim.fin
     exact harg
   exact sgpFullGraph_marker_fderiv_BPS L Z hΔ a sgn c zsgn zc i u hplat v
 
-/-- **A small slim block of SGP04's model is zero** (block level): `ρ(j) ≤ .99ρ(i)` excludes the own tag
-and the listed tags. -/
 theorem sgpSlimModelBlock_eq_zero_of_small_BPS (hΔ : 0 < Δ) (hΛ : 0 ≤ Λ)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (i : L.slim.finite_centres.toFinset) (sgn c : X → ℝ)
     (j : L.slim.finite_centres.toFinset) (hj : ρ j.1 ≤ 99 / 100 * ρ i.1) (u : ℝ) :
@@ -289,26 +249,21 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
 
-/-- The model metrics of `LocalPacketsOnBF`, as a named local instance. -/
 local instance instMetricNBF_BPSm
     (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
       ζ Λz U₁ U₂ Ue₁ Ue₂) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalPacketsOnBF`, as a named local instance. -/
 local instance instChartedNBF_BPSm
     (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
       ζ Λz U₁ U₂ Ue₁ Ue₂) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalPacketsOnBF`, as a named local instance. -/
 local instance instMetricCBF_BPSm
     (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
       ζ Λz U₁ U₂ Ue₁ Ue₂) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- **LPA05 on the zero supports** of the boundary family: on the closed support of LC31's annular
-cutoff of the zero ball at `c`, `ρ(p) ≤ 20R_c/T` (`e < 1/40`). -/
 theorem zero_cutoff_ratio_BPS
     (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
       ζ Λz U₁ U₂ Ue₁ Ue₂) (hT : 0 < T) (he : e < 1 / 40) {c : X} (hc : c ∈ P.zero.centres) {p : X}
@@ -324,8 +279,6 @@ theorem zero_cutoff_ratio_BPS
   rw [le_div_iff₀ hT]
   linarith
 
-/-- **ZSP01 (ZI), original half** on the boundary family: if `20R_c/T < ρ(p)` the WHOLE zero block of
-`𝓔⁰(p)` at the zero ball of `c` vanishes. -/
 theorem zsp01_original_zero_block_BPS
     (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
       ζ Λz U₁ U₂ Ue₁ Ue₂) (hT : 0 < T) (he : e < 1 / 40) (i : P.zero.finite_centres.toFinset)

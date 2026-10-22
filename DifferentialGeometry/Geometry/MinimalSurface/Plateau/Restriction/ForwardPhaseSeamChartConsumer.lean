@@ -17,11 +17,6 @@ open scoped Topology ContDiff Manifold ComplexConjugate
 
 namespace DifferentialGeometry.Geometry.IMS03ConsumerAudit
 
-/-- Consume the once-chosen branch, phase and splice from
-`IMS03Embeddedness.ConsumerAudit.actual_morrey_oriented_forward_phase_splice`.
-The original Morrey records discharge all conformality and smooth-extension
-requirements. In the reflected branch the original alternate map is still `A`,
-with the explicit section `conj ∘ ψAlt`; no reflected Morrey record is needed. -/
 theorem actual_morrey_regular_forward_phase_seam_chart
     {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]

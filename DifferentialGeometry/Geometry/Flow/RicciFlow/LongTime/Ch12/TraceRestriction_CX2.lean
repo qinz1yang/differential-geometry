@@ -7,21 +7,19 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+  DifferentialGeometry.RicciFlow.Surgery.Topology
   DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
 variable (H : ObservedHistory.{u}) (cut : Icc (0 : ℝ) H.horizon)
 
-/-- The actual index embedding of a restricted history. -/
 def restrictIndex_CX2 (j : Fin ((H.restrict cut).eventCount + 1)) : Fin (H.eventCount + 1) :=
   Fin.castLE (Nat.add_le_add_right (Nat.le_of_lt_succ (H.activeStage cut).isLt) 1) j
 
-/-- An observation time of the prefix as a time of its source history. -/
 def restrictTime_CX2 (t : Icc (0 : ℝ) (H.restrict cut).horizon) : Icc (0 : ℝ) H.horizon :=
   ⟨t.val, t.property.1, t.property.2.trans cut.property.2⟩
 
@@ -29,7 +27,6 @@ theorem restrict_active_CX2 (t : Icc (0 : ℝ) (H.restrict cut).horizon) :
     restrictIndex_CX2 H cut ((H.restrict cut).activeStage t) =
       H.activeStage (restrictTime_CX2 H cut t) := H.restrict_activeStage cut t
 
-/-- Trace transport along equal stage indices, retaining the actual endpoint. -/
 def traceReindex_CX2 {first last first' last' : Fin (H.eventCount + 1)}
     {hle : first ≤ last} {hle' : first' ≤ last'}
     {x : (H.stage last).Carrier} {x' : (H.stage last').Carrier}
@@ -41,7 +38,6 @@ def traceReindex_CX2 {first last first' last' : Fin (H.eventCount + 1)}
   cases hx
   exact A
 
-/-- Extend a prefix trace to the same event-index interval in the original history. -/
 def traceOfRestriction_CX2
     {first last : Fin ((H.restrict cut).eventCount + 1)} {hle : first ≤ last}
     {x : ((H.restrict cut).stage last).Carrier}
@@ -58,7 +54,6 @@ def traceOfRestriction_CX2
     have h₂ := last.isLt
     omega⟩ hf hl
 
-/-- Restrict a trace whose endpoints lie before the cutoff. -/
 def traceToRestriction_CX2
     {first last : Fin ((H.restrict cut).eventCount + 1)} {hle : first ≤ last}
     {x : ((H.restrict cut).stage last).Carrier}
@@ -77,7 +72,6 @@ theorem traceOfRestriction_point_CX2
     (j : Fin ((H.restrict cut).eventCount + 1)) (hf : first ≤ j) (hl : j ≤ last) :
     (traceOfRestriction_CX2 H cut A).point (restrictIndex_CX2 H cut j) hf hl = A.point j hf hl := rfl
 
-/-- Reindexing does not replace the physical trace point. -/
 theorem traceReindex_point_CX2 {first last first' last' : Fin (H.eventCount + 1)}
     {hle : first ≤ last} {hle' : first' ≤ last'}
     {x : (H.stage last).Carrier} {x' : (H.stage last').Carrier}
@@ -91,7 +85,6 @@ theorem traceReindex_point_CX2 {first last first' last' : Fin (H.eventCount + 1)
   cases hx
   rfl
 
-/-- The carrier transport induced by the actual prefix's active-stage equality. -/
 def restrictPoint_CX2 (t : Icc (0 : ℝ) (H.restrict cut).horizon)
     (x : ((H.restrict cut).stageAt t).Carrier) : (H.stageAt (restrictTime_CX2 H cut t)).Carrier :=
   cast (congrArg OrientedThreeStage.Carrier (H.restrict_stageAt cut t)) x
@@ -100,7 +93,6 @@ theorem restrictPoint_heq_CX2 (t : Icc (0 : ℝ) (H.restrict cut).horizon)
     (x : ((H.restrict cut).stageAt t).Carrier) : HEq (restrictPoint_CX2 H cut t x) x :=
   cast_heq _ _
 
-/-- Lift a trace at two actual times, rather than only at two indices. -/
 def traceAtOfRestriction_CX2
     {a t : Icc (0 : ℝ) (H.restrict cut).horizon} {hat : a ≤ t}
     {x : ((H.restrict cut).stageAt t).Carrier}
@@ -113,7 +105,6 @@ def traceAtOfRestriction_CX2
   traceReindex_CX2 H (restrict_active_CX2 H cut a) (restrict_active_CX2 H cut t)
     (restrictPoint_heq_CX2 H cut t x).symm (traceOfRestriction_CX2 H cut A)
 
-/-- Equality of indices transports trace points without changing their values. -/
 theorem tracePoint_heq_CX2 {first last : Fin (H.eventCount + 1)} {hle : first ≤ last}
     {x : (H.stage last).Carrier} (A : BackwardPointTrace H first last hle x)
     {j k : Fin (H.eventCount + 1)} (hjk : j = k)
@@ -152,7 +143,6 @@ theorem traceAtOfRestriction_point_heq_CX2
     (restrictIndex_CX2 H cut ((H.restrict cut).activeStage v))
     ((H.restrict cut).activeStage_mono hav) ((H.restrict cut).activeStage_mono hvt) hf hl
 
-/-- Curvature norms commute with the stage and metric equalities of a prefix. -/
 theorem rmNormSq_heq_CX2 {P Q : OrientedThreeStage.{u}} {g : P.Metric} {h : Q.Metric}
     (hPQ : P = Q) (hgh : HEq g h) {x : P.Carrier} {y : Q.Carrier} (hxy : HEq x y) :
     normSq0S g x 4 (metricRm04At g x) = normSq0S h y 4 (metricRm04At h y) := by
@@ -172,8 +162,6 @@ theorem terminalRmNormSq_congr_CX2 (i : Fin H.eventCount)
   subst y
   rfl
 
-/-- Prefix transport preserves both ordinary-time and incoming-terminal
-curvature bounds; the second clause is needed at every surgery seam. -/
 theorem traceAtOfRestriction_bounded_CX2
     {a t : Icc (0 : ℝ) (H.restrict cut).horizon} {hat : a ≤ t}
     {x : ((H.restrict cut).stageAt t).Carrier}
@@ -219,4 +207,4 @@ theorem traceAtOfRestriction_bounded_CX2
       (i'.castSucc_lt_succ.le.trans hl') at hp
     exact (terminalRmNormSq_congr_CX2 H i _ _ hp).trans_le (hA.2 i' hf' hl')
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

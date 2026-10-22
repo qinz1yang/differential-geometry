@@ -1,17 +1,5 @@
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShaveGeneralShift
 
-/-!
-# Consumers of A1 (general-dimension orthogonal boundary shift)
-
-Lane CMS3-SHAVE, group 1.
-
-* CMS-B's 2D theorem `exists_orthogonal_boundary_shift_dim_two`, verbatim signature, re-derived as an
-  `example` from A1 `exists_orthogonal_boundary_shift_of_transverseShift` and CMS-J's supplier
-  `exists_transverse_shift_lipschitz_dim_two`;
-* `exists_orthogonal_boundary_shift_at_of_shift`: the shift at the base point itself (`y = x`), in any
-  dimension, from the transverse-shift hypothesis.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -32,26 +20,6 @@ attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddC
 
 variable {r : ℕ∞}
 
-/-- CMS-B's B3 `exists_orthogonal_boundary_shift_dim_two` (verbatim signature) from A1 + CMS-J. -/
-example
-    (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
-    (hr : 3 ≤ r)
-    (hnorm : ∀ (x : M) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w)))
-    (hsec : ∀ y : M, ∀ w₁ w₂ : TangentSpace I y, 0 ≤ g.sectionalCurvature y w₁ w₂)
-    (hdim : Module.finrank ℝ E = 2) {C : Set M} (hC : IsTotallyConvexFinite g C)
-    (hCcl : IsClosed C) {x : M} (hx : x ∈ interior C) :
-    ∃ ρ > 0, ∀ y : M, dist x y < ρ → ∀ u w : E, g.inner y u u = 1 → g.inner y w w = 1 →
-      g.inner y u w = 0 →
-      g.expMap (⟨y, infDist y (frontier C) • u⟩ : TangentBundle I M) ∈ frontier C →
-      ∀ h ∈ Ico 0 ρ, infDist (g.expMap (⟨y, h • w⟩ : TangentBundle I M)) (frontier C) ≤
-        infDist y (frontier C) := by
-  have : NeZero (Module.finrank ℝ E) := ⟨by rw [hdim]; norm_num⟩
-  exact exists_orthogonal_boundary_shift_of_transverseShift g (le_trans (by norm_num) hr) hnorm
-    (exists_transverse_shift_lipschitz_dim_two g hr hnorm hsec hdim) hC hCcl hx
-
-/-- **The orthogonal shift at the base point** (any dimension): if `u` points from `x ∈ int C` to a
-nearest point of `∂C`, then moving from `x` orthogonally to `u` by less than `ρ` does not increase the
-distance to `∂C`. -/
 theorem exists_orthogonal_boundary_shift_at_of_shift [NeZero (Module.finrank ℝ E)]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)

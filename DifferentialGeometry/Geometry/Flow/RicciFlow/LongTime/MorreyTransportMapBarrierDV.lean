@@ -1,37 +1,21 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TransportMapBarrierDV
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MorreyAreaFlowAT
 
-/-!
-# G5'（S-A10-DERIV，Route W）：`morreyAreaS` 的 C¹ barrier（A.5 window 形状）
-
-`TransportMapBarrierDV` 的类无关核心在 Route W 的**光滑竞争者类**
-`{v | DiskSmoothUpToBoundary v ∧ DiskWeakJordanTrace γ v ∧ range v ⊆ W}`
-（S-A08-ATTAIN 的 `morreyAreaS`，`morreyAreaS_le`）下的特例。与 G4prime 不同，这里 transported
-盘 `ι s ∘ Φ s ∘ u` 的三个类条款被**证明**而非假设：
-
-* 光滑到边界：`SmoothDiskExtension.comp` 两次 + `SmoothDiskExtension.smoothUpToBoundary`；
-* weak Jordan trace：`σ` 不变，`ι s (Φ s (γ₀ θ)) = γ s hs θ`（A.5 的 γ 字段）；
-* `range ⊆ W s`：A.5 的 `MapsTo (ι s ∘ Φ s) W₀ (W s)` 与 `range u ⊆ W₀`。
-
-没有新 def / structure / 具名 Prop。
--/
-
 set_option autoImplicit false
 noncomputable section
 
 open Set Function Bundle Manifold DifferentialGeometry Filter MeasureTheory
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Topology DifferentialGeometry.Geometry.MinimalSurface
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Topology ContDiff Bundle Manifold
 
-namespace GC.LongTime
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
 variable {P : OrientedThreeStage.{u}} {g : P.Metric}
 
-/-- transported 盘属于 Route W 的光滑竞争者类（一个时刻 `s`）。 -/
 theorem transported_mem_smoothClass_DV
     {N Q : Type*} [TopologicalSpace N] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N]
     [TopologicalSpace Q] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) Q]
@@ -63,9 +47,6 @@ theorem transported_mem_smoothClass_DV
     rw [hv z]
     exact hmaps (hrange ⟨z, rfl⟩)
 
-/-- G5' 主定理（Route W，A.5 window 形状）：`A = morreyAreaS O W T γ` 在 `t₀` 的 C¹ barrier。
-`u` 是 `N = M t₀` 上 `G t₀`-conformal harmonic 的光滑盘，`γ₀` 是它的弱 Jordan trace 曲线
-（`hu0`），`W₀` 是 `range u` 所在的区域，A.5 的 `γ` 字段与 `MapsTo` 字段原样作为 `hγι`、`hmaps`。 -/
 theorem exists_C1_barrier_morreyAreaS_of_transport_map_DV
     (O : ObservationTower P g) (W : (t : ℝ) → Set (postStage O t).Carrier) (T : ℝ)
     (γ : (t : ℝ) → T ≤ t → freeLoop (postStage O t).Carrier) {t₀ : ℝ}
@@ -109,4 +90,4 @@ theorem exists_C1_barrier_morreyAreaS_of_transport_map_DV
     exact ⟨hsS, transported_mem_smoothClass_DV (ι s) (hιsm s hsI) (Φ s) hu hu0
       (hγι s hsI hsS) hrange (hmaps s hsI hsS) v hv⟩
 
-end GC.LongTime
+end DifferentialGeometry.RicciFlow.LongTime

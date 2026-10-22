@@ -1,15 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.EdgeSourceSlabEnclosure
 import DifferentialGeometry.Geometry.Collapse.EdgeEndpointModelApplications
 
-/-!
-# Consumer: the flat half-plane slab lies in the model cylinder
-
-Model and source `ℓ²(ℝ × ℝ≥0)`, `j_i = id`, `Φ = id`, chart `Q(t, r) = (t, r)`, border `A = {r = 0}`,
-`F = d_A`, `f = t`, `ρ = 1`. B5 (`eventually_edgeSourceSlab_mem_image`) gives: every point of the slab
-`{|t| ≤ 4Δ, d_A ≤ 4Δ}` in `B(q, 100Δ)` lies in `B(q, 6.5Δ)` with `|t| < 5Δ` and `r < 5Δ`
-(`halfPlane_edgeSourceSlab_mem_cylinder`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -19,7 +10,6 @@ open scoped NNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-/-- **Concrete consumer.** The flat half-plane edge slab lies in LFR24's cylinder window. -/
 theorem halfPlane_edgeSourceSlab_mem_cylinder {Δ : ℝ} (hΔ : 0 < Δ) :
     ∀ y ∈ ball (WithLp.toLp 2 ((0 : ℝ), (0 : ℝ≥0))) (100 * Δ),
       |y.fst| ≤ 4 * Δ →

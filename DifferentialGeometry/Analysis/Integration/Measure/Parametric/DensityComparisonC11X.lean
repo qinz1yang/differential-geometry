@@ -3,19 +3,6 @@ import Mathlib.Analysis.Matrix.Order
 import Mathlib.Analysis.Matrix.PosDef
 import Mathlib.LinearAlgebra.Matrix.BilinearForm
 
-/-!
-# DensityComparisonC11X（S-CH11-EXT2，extension of 已跟踪宿主
-`Analysis/Integration/Measure/Parametric/DensityComparison.lean`）
-
-astra（`chapter11-astra` @ a73e4bdbfd）新增 `paramDensity_le_of_inner_mfderiv_le`：
-目标 differential 允许 singular，用 quadratic contraction `h(dv z, dv z) ≤ g(du z, du z)`
-与 `du` injective 得 `paramDensity h v x ≤ paramDensity g u x`。W8 宿主（
-`rpow_mul_sqrt_det_le_paramDensity` 等 5 个声明）保持不变，不替换已跟踪文件；
-本文件逐字抄写 donor 的新增声明（6 个 private helper + 1 个 public theorem），证明体不改，
-只在 import 里加宿主。直接用户：`Analysis/Integration/Measure/Riemannian/LipschitzImage`
-（EXT1 的 port）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -25,8 +12,6 @@ open scoped Manifold ContDiff Matrix MatrixOrder
 
 namespace DifferentialGeometry.Integral.Measure
 
--- The determinant argument is adapted from the private positive-semidefinite /
--- positive-definite comparison in Riemannian/MetricComparison.lean.
 section MatrixDet
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
@@ -170,9 +155,6 @@ private theorem paramGramMatrix_quad_of_map
 variable {H' N : Type*} [TopologicalSpace H'] {J : ModelWithCorners ℝ E H'}
   [TopologicalSpace N] [ChartedSpace H' N] [IsManifold J ∞ N]
 
-/-- A quadratic contraction between the actual parametric differentials
-contracts their volume densities. The target differential may be singular.
-The algebra is valid also in dimension zero and for boundary models. -/
 theorem paramDensity_le_of_inner_mfderiv_le
     (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric J N)
     {u : E → M} {v : E → N} {x : E}

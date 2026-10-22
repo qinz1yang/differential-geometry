@@ -24,10 +24,8 @@ namespace SeqSystem
 
 variable {A : ℕ → Type u} [∀ k, TopologicalSpace (A k)] (S : SeqSystem A)
 
-
 def succMap (f : ∀ k, A k → A (k + 1)) {k ℓ : ℕ} (h : k ≤ ℓ) : A k → A ℓ :=
   fun x => Nat.leRecOn h (@fun k => f k) x
-
 
 theorem succMap_isOpenEmb (f : ∀ k, A k → A (k + 1))
     (hf : ∀ k, IsOpenEmbedding (f k)) {k ℓ : ℕ} (h : k ≤ ℓ) :
@@ -46,7 +44,6 @@ theorem succMap_isOpenEmb (f : ∀ k, A k → A (k + 1))
       rw [hfun]
       exact (hf ℓ).comp ih
 
-
 def ofSucc (f : ∀ k, A k → A (k + 1)) (hf : ∀ k, IsOpenEmbedding (f k)) : SeqSystem A where
   map h := succMap f h
   map_self _ x := Nat.leRecOn_self x
@@ -57,11 +54,9 @@ theorem map_proof_irrel {k ℓ : ℕ} (h₁ h₂ : k ≤ ℓ) :
     S.map h₁ = S.map h₂ := by
   rw [Subsingleton.elim h₁ h₂]
 
-
 theorem map_apply_irrel {k ℓ : ℕ} (h₁ h₂ : k ≤ ℓ) (x : A k) :
     S.map h₁ x = S.map h₂ x := by
   rw [S.map_proof_irrel h₁ h₂]
-
 
 def Rel (p q : Σ k, A k) : Prop :=
   ∃ (m : ℕ) (hp : p.1 ≤ m) (hq : q.1 ≤ m), S.map hp p.2 = S.map hq q.2
@@ -83,7 +78,6 @@ theorem rel_trans {p q r : Σ k, A k} (h1 : S.Rel p q) (h2 : S.Rel q r) : S.Rel 
   rw [S.map_map, S.map_map] at e2'
   exact e1'.trans e2'
 
-
 def setoid : Setoid (Σ k, A k) :=
   ⟨S.Rel, fun p => S.rel_refl p, fun h => S.rel_symm h, fun h1 h2 => S.rel_trans h1 h2⟩
 
@@ -92,16 +86,13 @@ def Lim : Type u := Quotient S.setoid
 instance : TopologicalSpace S.Lim :=
   instTopologicalSpaceQuotient
 
-
 def incl (ℓ : ℕ) : A ℓ → S.Lim :=
   fun x => Quotient.mk S.setoid ⟨ℓ, x⟩
-
 
 theorem incl_comp {k ℓ : ℕ} (h : k ≤ ℓ) (x : A k) :
     S.incl ℓ (S.map h x) = S.incl k x := by
   refine Quotient.sound ⟨ℓ, le_refl ℓ, h, ?_⟩
   rw [S.map_self]
-
 
 theorem incl_injective (ℓ : ℕ) : Function.Injective (S.incl ℓ) := by
   intro x y h
@@ -109,7 +100,6 @@ theorem incl_injective (ℓ : ℕ) : Function.Injective (S.incl ℓ) := by
   have h12 : h1 = h2 := rfl
   rw [h12] at he
   exact (S.isOpenEmb h2).injective he
-
 
 theorem exists_incl_eq (z : S.Lim) : ∃ (ℓ : ℕ) (x : A ℓ), S.incl ℓ x = z := by
   obtain ⟨⟨ℓ, x⟩, rfl⟩ := Quotient.exists_rep z
@@ -138,24 +128,20 @@ theorem incl_isOpenMap (ℓ : ℕ) : IsOpenMap (S.incl ℓ) := by
       ((S.isOpenEmb hℓp).isOpenMap U hU).preimage (S.isOpenEmb hmp).continuous
   exact isOpen_coinduced.mpr hsat
 
-
 theorem incl_isOpenEmb (ℓ : ℕ) : IsOpenEmbedding (S.incl ℓ) :=
   IsOpenEmbedding.of_continuous_injective_isOpenMap (S.continuous_incl ℓ)
     (S.incl_injective ℓ) (S.incl_isOpenMap ℓ)
-
 
 theorem range_incl_mono {k ℓ : ℕ} (h : k ≤ ℓ) :
     Set.range (S.incl k) ⊆ Set.range (S.incl ℓ) := by
   rintro - ⟨x, rfl⟩
   exact ⟨S.map h x, S.incl_comp h x⟩
 
-
 theorem iUnion_range_incl : ⋃ ℓ : ℕ, Set.range (S.incl ℓ) = Set.univ := by
   ext z
   simp only [Set.mem_iUnion, Set.mem_range, Set.mem_univ, iff_true]
   obtain ⟨ℓ, x, hx⟩ := S.exists_incl_eq z
   exact ⟨ℓ, x, hx⟩
-
 
 theorem isOpen_iff_incl {U : Set S.Lim} :
     IsOpen U ↔ ∀ k : ℕ, IsOpen (S.incl k ⁻¹' U) := by
@@ -191,7 +177,6 @@ theorem compact_subset_range {K : Set S.Lim} (hK : IsCompact K) :
   rintro z ⟨x, _hx, rfl⟩
   exact ⟨x, rfl⟩
 
-
 theorem sigmaCompact [∀ k, SigmaCompactSpace (A k)] : SigmaCompactSpace S.Lim := by
   refine ⟨⟨fun n =>
     S.incl (Nat.unpair n).1 '' compactCovering (A (Nat.unpair n).1) (Nat.unpair n).2,
@@ -207,7 +192,6 @@ theorem sigmaCompact [∀ k, SigmaCompactSpace (A k)] : SigmaCompactSpace S.Lim 
     refine ⟨Nat.pair ℓ j, ?_⟩
     rw [Nat.unpair_pair]
     exact ⟨x, hj, hx⟩
-
 
 theorem t2Space [∀ k, T2Space (A k)] : T2Space S.Lim := by
   refine ⟨fun x y hxy => ?_⟩
@@ -229,7 +213,6 @@ theorem t2Space [∀ k, T2Space (A k)] : T2Space S.Lim := by
   · rw [← hbx]
     exact Set.mem_image_of_mem _ hbV
   · exact (Set.disjoint_image_iff (S.incl_injective _)).mpr hUV
-
 
 def lift {X : Type*} (ψ : ∀ k, A k → X)
     (hψ : ∀ {k ℓ : ℕ} (h : k ≤ ℓ) (x : A k), ψ ℓ (S.map h x) = ψ k x) : S.Lim → X :=

@@ -134,11 +134,11 @@ theorem dirichletHeat_mild_solution_exists_unique_on_Icc
     (hF : Continuous F) :
     ∃ T : ℝ, ∃ u : ℝ →
       Lp ℝ 2 (riemannianVolumeMeasure (I := I_half n) (M := M) g),
-      DifferentialGeometry.PDE.IsLinearTensorParabolicMildSolution
+      DifferentialGeometry.Analysis.Parabolic.QuasiLinear.IsLinearTensorParabolicMildSolution
         (dirichletHeatSemigroup g) u₀ F T u ∧
       ∀ v : ℝ →
         Lp ℝ 2 (riemannianVolumeMeasure (I := I_half n) (M := M) g),
-        DifferentialGeometry.PDE.IsLinearTensorParabolicMildSolution
+        DifferentialGeometry.Analysis.Parabolic.QuasiLinear.IsLinearTensorParabolicMildSolution
           (dirichletHeatSemigroup g) u₀ F T v →
         Set.EqOn u v (Set.Icc (0 : ℝ) T) := by
   obtain ⟨T, u, hu⟩ := dirichletHeat_mild_solution_exists g u₀ F hF

@@ -2,47 +2,27 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.RetainedConf
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.NeckBandPostNK2
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.NeckBandShiftNK2
 
-/-!
-# c9a 的供给：S-W-NECK-2 的平移 band ⇒ `exists_retained_confinement_WA2` 的 band 前提
-（O-W-ASSEMBLY-2 G9，第 3 部分，后缀 `_WA2`）
-
-对 record `R`（晚期：`∀ b, R.delta b.1.1 ≤ 1/40000`）与 retained boundary `b`，取原 neck 的 backward
-`B_b := R.backward b.1.1`、`c₀ := σ_b · 51`（S-W-NECK-2 G2：`Σ_b = {z_s = 50}` ↔ `Z = σ_b · 51`）：
-
-* `N b := range (postSliceChart_TG … B_b)`、`Z b := postSliceHeight_TG … B_b − σ_b · 51`、
-  `c_b := (r_b²)⁻¹`（`postSliceMetric_TG = scaleMetric (r_b²)⁻¹ g_post`，定义上相等）；
-* 五联数据 ⇐ S-W-NECK-2 G3 `slice_band_estimates_center_post_NK2`（`w = 20`，`|c₀| + w = 71 ≤ δ⁻¹`；
-  `R ≥ 3/5 ≥ 1/2`、`(dZ)² ≤ 2 g′ ≤ 4 g′`；`d(Z − c₀) = dZ`）；
-* 切割球面 `e_s '' Σ_b ⊆ {Z b = 0}` ⇐ `neckSlab_fifty_height_NK2` + `e_s` 与 TOPGLUE 的 stage cast
-  互逆（`carrierHomeo_cancel_TG`）。
-
-`d` 对所有 `b` 一致（`exists_pos_le_of_finite_NK2`）。
--/
-
 set_option autoImplicit false
 noncomputable section
 
 open Set Function Filter Manifold
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology GC.Endpoint GC.LongTime
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff Topology
 
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- `d(f − c) = df`（实值函数，可微点）。 -/
 theorem mfderiv_sub_const_WA2 {X : Type*} [TopologicalSpace X] [ChartedSpace ThreeSpace X]
     {f : X → ℝ} {x : X} (hf : MDifferentiableAt ThreeModel 𝓘(ℝ, ℝ) f x) (c : ℝ) :
     mfderiv ThreeModel 𝓘(ℝ, ℝ) (fun y => f y - c) x = mfderiv ThreeModel 𝓘(ℝ, ℝ) f x :=
   (hf.hasMFDerivAt.sub (hasMFDerivAt_const (I := ThreeModel) (I' := 𝓘(ℝ, ℝ)) c x)).mfderiv.trans
     (sub_zero _)
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
 
-/-- **c9a（逐 record）**：晚期 record `R` 的每个 retained boundary `b`，`s ∈ [τ₀ − d, τ₀)`
-（`activeStage s = i.castSucc`）时给出 `exists_retained_confinement_WA2` 的 band 前提。 -/
 theorem retained_band_data_WA2 (N : ℕ) (i : Fin (F.observation.history N).eventCount)
     {p : CutoffParameters} (R : GeometricCutoffRecord (F.observation.history N) i p)
     (hδ : ∀ b : ((F.observation.history N).event i).RetainedBoundaryIndex,
@@ -133,4 +113,4 @@ theorem retained_band_data_WA2 (N : ℕ) (i : Fin (F.observation.history N).even
       rw [hcancel, hyZ]
       ring
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

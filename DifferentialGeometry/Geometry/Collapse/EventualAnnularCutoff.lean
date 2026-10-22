@@ -4,24 +4,6 @@ import DifferentialGeometry.Geometry.Collapse.CurvatureScaleBalls
 import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
 import DifferentialGeometry.Geometry.Metric.Scaling.RescaleGeometry
 
-/-!
-# LC31: the eventual radial function and compact annular cutoff
-
-Blueprint 207A, LC31 (`thm:collapse-eventual-radial-cutoff`, A:21294–21355). LC24 selects, on a
-tail of the standing sequence, a cone scale `r_p^0 = s ρ_α(p)` with `s ∈ [T, V]`, an AC82 cone and an
-actual Kleiner–Lott `δ`-map in the metric `ĝ = (r_p^0)⁻² g_α`
-(`exists_good_annulus_cone_scale`, now unconditional through the Tits-cone producer). On a later
-tail (`L_α ≥ 400 V`, chosen after `V`) the curvature buffer transfers to `sec_ĝ ≥ -(1/60)²` on
-`B_ĝ(p, 400)` (the blueprint's `H > 400 V`), and LC31 at a supplied cone scale
-(`exists_annularCutoff_of_kleinerLottApprox`, lane W3-LC28) applies to the SAME cone map in the
-metric `ĝ`: its Riemannian package (bundle `⟨ĝ⟩`, `IsRiemannianManifold` from LC24's identity
-`riemannianEDistOf ĝ = d̂`, completeness of the rescaled metric) is installed inside the proof.
-
-The conclusion is stated in the rescaled units: within the `letI`, `dist`, balls, `infDist` and
-Lipschitz constants refer to the metric `d̂ = (r_p^0)⁻¹ d`, which LC24's identity shows to be the
-distance of `ĝ`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -32,7 +14,7 @@ open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Analysis.Calculus
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -48,13 +30,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [∀ α, IsManifold I ∞ (M α)] [∀ α, T2Space (TangentBundle I (M α))]
   [∀ α, SigmaCompactSpace (M α)] [∀ α, CompleteSpace (M α)]
 
-/-- **LC31** (eventual clause): with the curvature buffer of the standing sequence, for every
-`0 < ε < 1`, `0 < e < 1/40` and `T > 0` there are `V ≥ T` and `α₀` such that for `α > α₀` and every
-`p ∈ M^α` there is a cone scale `r_p^0 = s ρ_α(p)`, `s ∈ [T, V]`, at which (in the metric
-`ĝ = (r_p^0)⁻² g_α`, whose distance is the rescaled `d̂`): an AC82 cone and an actual
-Kleiner–Lott map with error `δ₀(ε)/2` (LC24), an LC30 radial function `η = F` and the cutoff
-`ζ = Φ ∘ η`, globally smooth, compactly supported, `[0,1]`-valued, one on `η⁻¹[3/10, 4/5]`,
-topologically supported in `{1/5 - e < d̂_p < 9/10 + e}`, with `‖∇ζ‖_ĝ ≤ L_Φ (1 + ε)`. -/
 theorem exists_eventual_annularCutoff (g : ∀ α, SmoothRiemannianMetric I (M α))
     (hmetric : ∀ α a b, riemannianEDistOf (g α) a b = ENNReal.ofReal (dist a b))
     (ρ : ∀ α, M α → ℝ) (hρ : ∀ α x, 0 < ρ α x) {L : ℕ → ℝ} (hL : Tendsto L atTop atTop)
@@ -104,7 +79,6 @@ theorem exists_eventual_annularCutoff (g : ∀ α, SmoothRiemannianMetric I (M �
   have hLα : 400 * V ≤ L α := hα₂ α ((le_max_right _ _).trans hα.le)
   have hcpos : 0 < s * ρ α p := mul_pos hs (hρ α p)
   have hρpos := hρ α p
-  -- the curvature transfer to the cone scale (before the rescaled metric is installed)
   have hsec' : ∀ y ∈ @Metric.ball (M α) ((mM α).rescale (s * ρ α p)⁻¹
       (inv_pos.mpr hcpos)).toPseudoMetricSpace p 400,
       SectionalBoundedBelowAt (scaleMetric ((s * ρ α p)⁻¹ ^ 2)
@@ -143,7 +117,6 @@ theorem exists_eventual_annularCutoff (g : ∀ α, SmoothRiemannianMetric I (M �
     rw [heq]
     exact neg_le_neg hinv
   refine ⟨s, hs, hTs, hsV, ?_⟩
-  -- the Riemannian package of the metric `ĝ` at the cone scale
   let mR : MetricSpace (M α) := (mM α).rescale (s * ρ α p)⁻¹ (inv_pos.mpr hcpos)
   let ĝ : SmoothRiemannianMetric I (M α) := scaleMetric ((s * ρ α p)⁻¹ ^ 2)
     (pow_pos (inv_pos.mpr hcpos) 2) (g α)

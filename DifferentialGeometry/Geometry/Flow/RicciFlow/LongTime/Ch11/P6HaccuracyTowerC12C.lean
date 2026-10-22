@@ -3,58 +3,28 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.A12GapTopBudge
 
 set_option autoImplicit false
 
-/-!
-# C12-7′c：tower 请求 cap 的 min 孪生 ⇒ SCRS⁺ 的 `q₀` 满足 haccuracy（后缀 `_C12C`）
-
-**G0（不循环）**：`BlockStep_C11W` 的量词序是 `∃ ℓ, LookaheadReady ∧ ∀ req, RequestReady → ∃ Y d, …`，
-`ℓ.rNext = Y.radius = r_{j+1}`（`radius_eq`）在 request 之前选、与 request 无关；`accuracy j ≤ cap_j`
-（`accuracy_le_cap`）。所以块 `j` 的 cap 可以依赖 `r_{j+1}`，没有回路
-（`tower_of_blockSteps_policy_C11Q6` 正是先 look 再 req）。
-
-**时间骨架**：`b_0 = 0`、`b_{j+1} = 3^j`、块 `j+1` 的半径在 `(5/6)·3^j` 之后生效。`u ∈ (b_j, b_{j+1}]` 时
-`δ_diag(u) = accuracy j`、`ρ_diag(u) ≤ r_j`、`ρ_diag(2u) ≥ r_{j+1}`（`2u ≤ 2·3^j ≤ (5/6)·3^{j+1}`）、
-`u + 1 ≤ 3^j + 1`；`accuracy < 1` ⇒ `a² < a`，所以条款
-`cap_j · r_j · (3^j + 1) ≤ r_{j+1}`（不开方）就给出 `δ(u)²ρ(u) < ρ(2u)/(u+1)`；`u = 0` 由 `δ(0) < 1`。
-
-* `chainDiagonal_haccuracy_C12C`：chain 条款 ⇒ diag 上 haccuracy（PROVED）。
-* `exists_budget_tower_scaled_C12C`：`exists_budget_tower_C11GT2` 的孪生（同前提），cap 再取
-  `min · (rNext / (r_j·(3^j+1)))`；证书（`.mono`）、共尾、`cap ≤ δ₀`、ready 全保持（PROVED）。
-* **`haccuracy_of_scrsPlus_C12H`**（裁定原名）：满足 cap 条款的 `T` 上，SCRS⁺ 解包的 `q₀` 满足 haccuracy。
-* `exists_tower_q0_haccuracy_C12C`：孪生 builder + SCRS⁺ producer
-  `sameConstructionRetentionSupplyPlus_of_tower_C11GT6` 端到端。
-
-**与冻结槽的关系**：冻结 ch8 槽对 `∀ T`（带证书 ∧ 共尾）全称，不带 cap 条款；孪生 builder 产出的 `T`
-满足槽的全部前提，所以是槽的合法实例；但槽体内部拿不到 haccuracy——要在槽内用，需要槽带 cap 条款
-（或 ch8 把 C12-7′c 作显式 profile 前提），本文件不改槽。
--/
-
 noncomputable section
 
 open Set Filter
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open GC.GeneralFlow
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery
 open scoped NNReal Topology
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
 variable {pBase : CutoffParameters} {C : ClosedBirthConstants}
   {P : OrientedThreeStage.{u}} {g : P.Metric}
 
-/-! ### §1 时间骨架与 chain 前缀相容 -/
-
-/-- `b_n` 单调（`_C12C`）。 -/
 theorem preparedSpatialHorizon_mono_C12C : Monotone preparedSpatialHorizon :=
   monotone_nat_of_le_succ fun n => (preparedSpatialHorizon_lt_succ_C12H n).le
 
-/-- `t ≤ b_{⌈t⌉+1}`（`_C12C`）。 -/
 theorem le_preparedSpatialHorizon_ceil_C12C (t : ℝ) :
     t ≤ preparedSpatialHorizon (Nat.ceil t + 1) := by
   change t ≤ (3 : ℝ) ^ (Nat.ceil t)
   exact (Nat.le_ceil t).trans (nat_lt_three_pow _).le
 
-/-- `0 < u` ⇒ 存在块 `j` 使 `b_j < u ≤ b_{j+1}`（`_C12C`）。 -/
 theorem exists_block_C12C {u : ℝ} (hu : 0 < u) :
     ∃ j : ℕ, preparedSpatialHorizon j < u ∧ u ≤ preparedSpatialHorizon (j + 1) := by
   classical
@@ -70,7 +40,6 @@ theorem exists_block_C12C {u : ℝ} (hu : 0 < u) :
     rw [hk]
     exact lt_of_not_ge hmin
 
-/-- 前缀相容：`t ≤ b_M` ⇒ `state (M+k)` 与 `state M` 在 `t` 处 delta / neckRadius 相同（`_C12C`）。 -/
 theorem chainState_compat_C12C (S : PreparedSpatialChain pBase C P g) {M : ℕ} {t : ℝ}
     (ht : t ≤ preparedSpatialHorizon M) (k : ℕ) :
     (S.state (M + k)).parameters.delta t = (S.state M).parameters.delta t ∧
@@ -83,7 +52,6 @@ theorem chainState_compat_C12C (S : PreparedSpatialChain pBase C P g) {M : ℕ} 
     have hp := (S.successor (M + k)).parameters_past t hle
     exact ⟨hp.1.trans ih.1, hp.2.1.trans ih.2⟩
 
-/-- diag 在 `t ≤ b_M` 处等于 `state M`（`_C12C`）。 -/
 theorem chainDiagonal_eq_state_C12C (S : PreparedSpatialChain pBase C P g) {M : ℕ} {t : ℝ}
     (ht : t ≤ preparedSpatialHorizon M) :
     (chainDiagonal_C11A S).delta t = (S.state M).parameters.delta t ∧
@@ -98,9 +66,6 @@ theorem chainDiagonal_eq_state_C12C (S : PreparedSpatialChain pBase C P g) {M : 
     rw [hk]
     exact chainState_compat_C12C S ht k
 
-/-! ### §2 块内读出与 haccuracy -/
-
-/-- 块 `j` 内（`b_j < u ≤ b_{j+1}`）：`δ(u) = accuracy j`、`ρ(u) ≤ r_j`、`r_{j+1} ≤ ρ(2u)`（`_C12C`）。 -/
 theorem chainDiagonal_block_C12C (S : PreparedSpatialChain pBase C P g) (j : ℕ) {u : ℝ}
     (hlo : preparedSpatialHorizon j < u) (hhi : u ≤ preparedSpatialHorizon (j + 1)) :
     (chainDiagonal_C11A S).delta u = S.accuracy j ∧
@@ -134,8 +99,6 @@ theorem chainDiagonal_block_C12C (S : PreparedSpatialChain pBase C P g) (j : ℕ
     rw [(S.state (j + 1)).radius_after _ (le_max_right _ _)] at hanti
     exact hanti
 
-/-- **chain 条款 ⇒ diag haccuracy（`_C12C`，PROVED）**：
-`∀ j, accuracy j · r_j · (3^j + 1) ≤ r_{j+1}` ⇒ `∀ u ≥ 0, δ(u)²ρ(u) < ρ(2u)/(u+1)`。 -/
 theorem chainDiagonal_haccuracy_C12C (S : PreparedSpatialChain pBase C P g)
     (hS : ∀ j : ℕ, S.accuracy j * (S.state j).radius * ((3 : ℝ) ^ j + 1) ≤
       (S.state (j + 1)).radius) :
@@ -171,9 +134,6 @@ theorem chainDiagonal_haccuracy_C12C (S : PreparedSpatialChain pBase C P g)
       _ ≤ (S.state (j + 1)).radius := hS j
       _ ≤ (chainDiagonal_C11A S).neckRadius (2 * u) := hρ2
 
-/-! ### §3 tower：cap 条款与孪生 builder -/
-
-/-- tower cap 条款 ⇒ chain 条款（`accuracy_le_cap`、`radius_eq`）（`_C12C`）。 -/
 theorem chain_scale_of_tower_C12C {Cdist : ℝ≥0} {cMax Dstar εReserve : ℝ}
     (T : BlockTower_C11W pBase C P g Cdist cMax Dstar εReserve)
     (hcap : ∀ j : ℕ, (T.request j).accuracyCap * (T.block j).radius * ((3 : ℝ) ^ j + 1) ≤
@@ -190,14 +150,11 @@ theorem chain_scale_of_tower_C12C {Cdist : ℝ≥0} {cMax Dstar εReserve : ℝ}
       ≤ (T.request j).accuracyCap * (T.block j).radius * ((3 : ℝ) ^ j + 1) := by gcongr
     _ ≤ _ := hcap j
 
-/-- 孪生请求：cap 再取 `min · (rNext / (r_j·(3^j+1)))`，其余字段不动（`_C12C`）。 -/
 def scaledRequest_C12C {j : ℕ} (X : BlockState_C11W pBase C P g j) (ℓ : BlockLookahead_C11W X)
     (req : BlockRequest_C11W) : BlockRequest_C11W :=
   ⟨req.epsCut, req.Dcut, req.mcut,
     min req.accuracyCap (ℓ.rNext / (X.radius * ((3 : ℝ) ^ j + 1)))⟩
 
-/-- **孪生预算 tower（`_C12C`，PROVED）**：前提与 `exists_budget_tower_C11GT2` 逐字相同；产出的 tower 每块
-带证书 ∧ 共尾 ∧ `cap ≤ δ₀`，且满足 cap 条款。 -/
 theorem exists_budget_tower_scaled_C12C {Cdist : ℝ≥0} {cMax Dstar εReserve : ℝ} {Λrec : ℝ}
     (hΛ : 0 < Λrec) (Cderiv : ℝ≥0) (δ₀ : ℝ) (hδ₀ : 0 < δ₀)
     (hstep : ∀ j, BlockStep_C11W pBase C P g Cdist cMax Dstar εReserve j)
@@ -232,17 +189,13 @@ theorem exists_budget_tower_scaled_C12C {Cdist : ℝ≥0} {cMax Dstar εReserve 
         mul_le_mul_of_nonneg_right (min_le_right _ _) hc.le
     _ = ℓ.rNext := div_mul_cancel₀ _ hc.ne'
 
-/-! ### §4 交付：SCRS⁺ 的 `q₀` 上的 haccuracy -/
-
-/-- **`haccuracy_of_scrsPlus_C12H`（PROVED）**：tower `T` 满足 cap 条款（孪生 builder 产出）时，SCRS⁺ 解包的
-`q₀`（records 的参数）在 `[0, ∞)` 上 link 到 diag，且 `∀ u ≥ 0, δ(u)²ρ(u) < ρ(2u)/(u+1)`。 -/
 theorem haccuracy_of_scrsPlus_C12H {pB : CutoffParameters} {Γ : ClosedBirthConstants}
     {Cdist : ℝ≥0} {cMax Dstar εReserve : ℝ}
     {T : BlockTower_C11W pB Γ P g Cdist cMax Dstar εReserve}
     (hcap : ∀ j : ℕ, (T.request j).accuracyCap * (T.block j).radius * ((3 : ℝ) ^ j + 1) ≤
       (T.lookahead j).rNext)
     (h : SameConstructionRetentionSupplyPlus_C11GT6 T) :
-    ∃ (F₀ : GC.Interface.RawSurgery P g) (q₀ : CutoffParameters)
+    ∃ (F₀ : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q₀ : CutoffParameters)
       (_records : CutoffRecords_C11S F₀ q₀),
       F₀.tower = T.toChain.tower ∧
       (∀ t : ℝ, 0 ≤ t → q₀.delta t = (chainDiagonal_C11A T.toChain).delta t ∧
@@ -255,9 +208,6 @@ theorem haccuracy_of_scrsPlus_C12H {pB : CutoffParameters} {Γ : ClosedBirthCons
     hacc_of_chainDiagonal_C12H T.toChain q₀ hdiag
       (chainDiagonal_haccuracy_C12C T.toChain (chain_scale_of_tower_C12C T hcap))⟩
 
-/-- **端到端（`_C12C`，PROVED）**：孪生 builder + SCRS⁺ producer。前提 = `exists_budget_tower_C11GT2` 的
-前提（`Λrec := pB.recenterConstant`、`Cderiv := Γ.Ctime`、冻结槽的 `cMax = 1`、`Dstar = R+1`）+ producer 的
-model 条件；结论：带证书 ∧ 共尾的 tower 及其 SCRS⁺ `q₀` 上的 haccuracy。 -/
 theorem exists_tower_q0_haccuracy_C12C (P : OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ εS : ClosedBirthConstants → ℝ, (∀ Γ, 0 < εS Γ) ∧
     ∀ {pB : CutoffParameters} {Γ : ClosedBirthConstants} (Cdist : ℝ≥0) (εReserve δ₀ : ℝ),
@@ -272,7 +222,7 @@ theorem exists_tower_q0_haccuracy_C12C (P : OrientedThreeStage.{u}) (g : P.Metri
         (∀ j, BudgetCertificate_C11GT2 pB.recenterConstant Γ.Ctime j (T.block j)
           (T.lookahead j) (T.request j) ∧ RequestCofinal_C11W4 j (T.request j)) ∧
         SameConstructionRetentionSupplyPlus_C11GT6 T ∧
-        ∃ (F₀ : GC.Interface.RawSurgery P g) (q₀ : CutoffParameters)
+        ∃ (F₀ : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q₀ : CutoffParameters)
           (_records : CutoffRecords_C11S F₀ q₀),
           F₀.tower = T.toChain.tower ∧
           (∀ t : ℝ, 0 ≤ t → q₀.delta t = (chainDiagonal_C11A T.toChain).delta t ∧
@@ -292,4 +242,4 @@ theorem exists_tower_q0_haccuracy_C12C (P : OrientedThreeStage.{u}) (g : P.Metri
     haccuracy_of_scrsPlus_C12H (fun j => (hT j).2) hS
   exact ⟨T, hQ, hS, F₀, q₀, records, hTw, hdiag, hacc'⟩
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

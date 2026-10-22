@@ -1,23 +1,14 @@
 import DifferentialGeometry.Geometry.Thurston.PlaneFibre
 import DifferentialGeometry.Geometry.Thurston.PrimitiveDeck
 
-/-!
-# Whole torus fibres of actual cyclic affine deck covers
-
-The ordinary free cocompact deck action supplies its actual lattice and invariant coordinate.
-Its integer character is normalized primitively, and the kernel plane descends through the
-same covering to the entire embedded torus level. This gives a raw presentation of the same
-closed carrier in the cyclic case, without assuming a coordinate, fibre or torus bundle.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-open Set Module Function DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint Manifold
+open Set Module Function DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold Manifold
 open scoped Manifold ContDiff
 
-namespace GC.GraphManifold.FlatTorus
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FlatTorus
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 open DifferentialGeometry.Geometry.FlatSurface
@@ -65,7 +56,7 @@ theorem exists_torusFibre_of_cyclicDeck (Q : ConnectedClosedOrientedManifold 3)
     exists_torusFibre_of_primitiveDeckCoordinate Q G p hp hs hrel ell' hel' hlin' hint'
       hprim hk' c hc
   refine ⟨ell', F, f, hel', hprim, hF, hdF, he, hr, hFp, ?_⟩
-  exact Assembly.exists_rawGraphPresentation_of_torusBundle (NoCuts.carrier Q)
+  exact GraphManifold.exists_rawGraphPresentation_of_torusBundle (NoCuts.carrier Q)
     (closedCarrier_boundary_eq_empty Q) F hF hdF f he hr
 
-end GC.GraphManifold.FlatTorus
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FlatTorus

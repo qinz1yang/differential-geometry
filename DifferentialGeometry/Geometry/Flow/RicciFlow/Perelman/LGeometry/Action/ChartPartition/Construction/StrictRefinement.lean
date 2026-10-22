@@ -6,7 +6,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Set
 
@@ -70,6 +70,6 @@ theorem exists_strict_chart_partition
   exact ⟨k, s, q, p', u', hs, hq, hfirst, hlast, hseg,
     fun i ↦ rfl, hsrc', hrep'⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end

@@ -1,23 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.IncomingSliceBandNK
 
-/-!
-# Route W, R3：surgery 前 slice 的 wide neck band（S-W-NECK-2 G1，后缀 `_NK2`）
-
-S-W-NECK G5 的 `slice_band_estimates_NK` 只给 band `|z| < 20`。R3 的切割球面分离需要覆盖整段
-static collar `{0 ≤ z_s ≤ 50}` = 原 neck 坐标 `z ∈ ±[1, 51]` 的 band。但 G5 的圆柱侧估计
-`IncomingBackwardNeck.band_cyl_NK` 本来就在整个 `neckClosedTest δ = {|z| ≤ δ⁻¹}` 上成立
-（`parabolic_closeness` 的 `x ∈ neckClosedTest δ`），所以 band 的宽度只是 `chart_band_estimates_NK`
-里写死的 `20`。本文件把它换成任意高度集 `T ⊆ [-δ⁻¹, δ⁻¹]`：
-
-* `closure_height_set_chart_NK2`、`chart_band_estimates_wide_NK2`：一般嵌入 `c` 上的转运
-  （`chart_band_estimates_NK` 的 `|z| < 20` → `z ∈ T`）；
-* **`IncomingBackwardNeck.slice_band_estimates_wide_NK2`**：`∃ d > 0`，`s ∈ [τ₀ − d, τ₀)` 时，
-  对所有 `T ⊆ [-δ⁻¹, δ⁻¹]`：`closure {p ∈ range c | Z p ∈ T} ⊆ range c`、`R ≥ 3/5`、
-  `(dz)² ≤ 2 g`（`d` 与 `T` 无关）；
-* **`IncomingBackwardNeck.slice_band_estimates_center_NK2`**：`T = {|z − c₀| < w}`，`|c₀| + w ≤ δ⁻¹`
-  （例如 `c₀ = ±26, w = 26`，`δ ≤ 1/40000` 时 `|c₀| + w = 52 ≤ δ⁻¹`）。
--/
-
 set_option autoImplicit false
 noncomputable section
 open Set Manifold Filter
@@ -26,7 +8,7 @@ open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private local instance : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp [ThreeSpace]⟩
 
@@ -40,7 +22,6 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeModel ∞ M] [T2Space M]
 
 omit [IsManifold ThreeModel ∞ M] in
-/-- 高度落在 `T ⊆ [-δ⁻¹, δ⁻¹]` 的点集的闭包仍在 `range c` 内（紧集 `c '' {|z| ≤ δ⁻¹}`）。 -/
 theorem closure_height_set_chart_NK2 {δ : ℝ} {c : neckBuffer δ → M}
     (hc : IsSmoothEmbedding NeckCylinderModel ThreeModel ∞ c) {T : Set ℝ}
     (hT : ∀ z ∈ T, |z| ≤ δ⁻¹) :
@@ -54,8 +35,6 @@ theorem closure_height_set_chart_NK2 {δ : ℝ} {c : neckBuffer δ → M}
     exact ⟨y, hT _ hy, rfl⟩
   exact (closure_minimal hsub hK.isClosed).trans (Set.image_subset_range _ _)
 
-/-- **一般嵌入、一般高度集的 band 估计转运**：`ĝ = c^* gm` 在 `z ∈ T`（`T ⊆ [-δ⁻¹, δ⁻¹]`）上满足
-`a ≤ R`、`(dz)² ≤ C ĝ`，则 `gm` 在 `range c` 的 `{Z ∈ T}` 上满足同样估计。 -/
 theorem chart_band_estimates_wide_NK2 {δ : ℝ} {c : neckBuffer δ → M}
     (hc : IsSmoothEmbedding NeckCylinderModel ThreeModel ∞ c)
     (gm : SmoothRiemannianMetric ThreeModel M)
@@ -113,8 +92,6 @@ section Slice
 variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {δ : ℝ} {k : ℕ}
   {neck : NormalizedNeck (H.event i).terminal.metric δ k} {r : ℝ}
 
-/-- **G1：surgery 前 slice 的 wide neck band 估计**。`d` 与高度集 `T` 无关；`T` 任意
-`⊆ [-δ⁻¹, δ⁻¹]`（整个 `neckClosedTest δ`）。常数同 G5：`R ≥ 3/5`、`(dz)² ≤ 2 g`。 -/
 theorem IncomingBackwardNeck.slice_band_estimates_wide_NK2
     (B : IncomingBackwardNeck H i neck r) (hk : 2 ≤ k) (hδ : δ ≤ 1 / 40000) :
     ∃ d : ℝ, 0 < d ∧ ∀ s : ℝ, H.time i.succ - d ≤ s → s < H.time i.succ →
@@ -164,7 +141,6 @@ theorem IncomingBackwardNeck.slice_band_estimates_wide_NK2
     (fun x hx => (B.band_cyl_NK hk hδ v ⟨hvhalf, hv0.le⟩ x (hclosed x hx)).1)
     (fun x hx w => (B.band_cyl_NK hk hδ v ⟨hvhalf, hv0.le⟩ x (hclosed x hx)).2 w)
 
-/-- **G1（带中心）**：band `{|z − c₀| < w}`，`|c₀| + w ≤ δ⁻¹`；`d` 与 `(c₀, w)` 无关。 -/
 theorem IncomingBackwardNeck.slice_band_estimates_center_NK2
     (B : IncomingBackwardNeck H i neck r) (hk : 2 ≤ k) (hδ : δ ≤ 1 / 40000) :
     ∃ d : ℝ, 0 < d ∧ ∀ s : ℝ, H.time i.succ - d ≤ s → s < H.time i.succ →
@@ -189,4 +165,4 @@ theorem IncomingBackwardNeck.slice_band_estimates_center_NK2
 
 end Slice
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -18,7 +18,6 @@ variable {E F H M : Type*}
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-/-- A spatial submersion has an actual local smooth lift of time tangent to every fibre. -/
 theorem exists_local_smoothTimeLift_of_spatial_surjective
     (h : M × ℝ → F) (hh : ContMDiff (I.prod 𝓘(ℝ)) 𝓘(ℝ, F) ∞ h)
     (x₀ : M × ℝ)
@@ -88,7 +87,6 @@ variable {E V H M ι : Type*}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
-/-- Partition of unity preserves every specified affine equation on its own stratum. -/
 theorem exists_smoothAffineConstraintSection_of_local
     (A : ∀ _i : ι, ∀ x : M, TangentSpace I x →L[ℝ] V)
     (b : ι → M → V) (stratum : ι → Set M)
@@ -129,7 +127,6 @@ theorem exists_smoothAffineConstraintSection_of_local
 open DifferentialGeometry.Analysis.ODE
 
 omit [SigmaCompactSpace M] in
-/-- A jointly smooth field with common compact spatial support gives ambient diffeomorphisms. -/
 theorem exists_compactSupport_ambientTransport
     [I.Boundaryless]
     (X : ℝ → ∀ x : M, TangentSpace I x)

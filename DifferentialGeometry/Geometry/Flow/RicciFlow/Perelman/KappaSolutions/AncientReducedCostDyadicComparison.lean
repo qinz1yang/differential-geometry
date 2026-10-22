@@ -7,7 +7,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Anci
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Set MeasureTheory CanonicalNeighborhood
 open DifferentialGeometry.CheegerGromovCompactness
@@ -160,7 +160,6 @@ private theorem lCost_le_mul_action_add_of_distance_bound
     exact (add_le_add hscaled hcube).trans_eq (by ring)
   exact hjoin.trans ((add_le_add hpreFinal (htailBound.trans htailLe)).trans_eq (by ring))
 
-
 theorem exists_ancientKappa_lCost_shift_le_mul_terminal_add
     (hdim : 2 ≤ Module.finrank ℝ E) {kappa : ℝ}
     (hF : IsAncientKappaSolution kappa F) :
@@ -199,4 +198,4 @@ theorem exists_ancientKappa_lCost_shift_le_mul_terminal_add
   have hstrict := (lt_div_iff₀ hfactor).mp hsmall
   nlinarith [hcompare, hstrict]
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

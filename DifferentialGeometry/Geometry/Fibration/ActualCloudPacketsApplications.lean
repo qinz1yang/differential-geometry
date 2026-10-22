@@ -1,25 +1,13 @@
 import DifferentialGeometry.Geometry.Fibration.ActualCloudPackets
 import DifferentialGeometry.Geometry.Fibration.ActualActiveSupportPacket
 
-/-!
-# Consumers of the actual cloud data: (MCb) for every selection of preimages
-
-* `fc27_edge_cloud_mcb`, `fc27_slim_cloud_mcb`: for ANY selection `select` of preimages over the
-  enlarged projected image `S̃_j = π_j𝓔⁰(Ã_j)`, FC26's selected radius `r = Σρ ∘ select` satisfies
-  the large-scale comparison (MCb) of CFS11/CFS14 (B:2437) at every scale `L'` with `L'Σ ≤ 1/5`.
-* `actual_clouds_mcb_packets`: on the final family `LocalChartPackets` with FC07's parameter range
-  `10⁶ΔΛ < 10⁻⁵`, the three actual clouds (FC04's exact radius on the first image, FC26's selected
-  radius on the edge and slim projected images) satisfy (MCb) at CFS11's buffer `128b`, for
-  `128bΣ ≤ 1/5` (TCP06's `Σ ≤ 1/(640b)`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -39,7 +27,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {N C : X → Type} [∀ a, MetricSpace (N a)] [∀ a, ChartedSpace E3 (N a)]
   [∀ a, MetricSpace (C a)] {o : ∀ a, C a}
 
-/-- From a scale ratio of the selected preimages to the (MCb) form of the selected radius. -/
 theorem selected_radius_ratio_KA3 {sg ρx ρy : ℝ} (hsg : 0 ≤ sg)
     (h : (3 / 5 : ℝ) * ρx ≤ ρy ∧ ρy ≤ (5 / 3 : ℝ) * ρx) :
     sg * ρx / (5 / 3) ≤ sg * ρy ∧ sg * ρy ≤ (5 / 3) * (sg * ρx) := by
@@ -50,7 +37,6 @@ theorem selected_radius_ratio_KA3 {sg ρx ρy : ℝ} (hsg : 0 ≤ sg)
   · have := mul_le_mul_of_nonneg_left h2 hsg
     linarith
 
-/-- (MCb) on the actual edge cloud `S̃₂` for ANY selection of preimages. -/
 theorem fc27_edge_cloud_mcb
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
@@ -71,7 +57,6 @@ theorem fc27_edge_cloud_mcb
   rw [hx', hy']
   exact hd
 
-/-- (MCb) on the actual slim cloud `S̃₃` for ANY selection of preimages. -/
 theorem fc27_slim_cloud_mcb
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
@@ -92,27 +77,21 @@ theorem fc27_slim_cloud_mcb
   rw [hx', hy']
   exact hd
 
-/-- The model metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricN_KA3
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPackets`, as a named local instance. -/
 local instance instChartedN_KA3
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricC_KA3
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- **The three actual clouds satisfy (MCb) at CFS11's buffer** on `LocalChartPackets` (FC07's
-range `10⁶ΔΛ < 10⁻⁵`, `128bΣ ≤ 1/5`): FC04's exact radius on the image of `𝓔⁰`, and FC26's selected
-radius `Σρ ∘ select` on `S̃₂` and `S̃₃` for any selections of preimages. -/
 theorem actual_clouds_mcb_packets
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000) {bb sg : ℝ} (hbb : 0 ≤ bb)

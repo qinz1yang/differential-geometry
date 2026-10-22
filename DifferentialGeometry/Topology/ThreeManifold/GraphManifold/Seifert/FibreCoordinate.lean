@@ -5,51 +5,16 @@ import DifferentialGeometry.Topology.Manifold.ProductOrientationCongruence
 import DifferentialGeometry.Topology.Manifold.DiffeomorphOrientationDichotomy
 import DifferentialGeometry.Analysis.Calculus.SmoothExtension.HalfSpaceExtension
 
-/-!
-# Fibre coordinates of a circle fibration
-
-Chapter 6, lane MD4 of the P1 Morse-decomposition plan
-(`docs/geometrization/handoffs/20261003-survey-p1-morse-decomposition.md`, §3).
-
-A `FibreCoordinate F V` over an open set `V` of the base of a circle fibration `F` is a
-diffeomorphism `π⁻¹ V ≃ V × S¹` over the projection (`fst_eq`), the shape of the charts of
-`GM/Presentation.lean`. It is `IsPositive` for an orientation `o` of `V` when it carries the
-orientation of the total space to `o × circleOrientation`. A `LiftedBicollar F c` is a smooth
-flow of the total space (zero time, composition, inverse by `Diffeomorph`) covering a flow of
-the base that moves points of a bicollar `c : S¹ × ℝ → base` along the `ℝ`-lines of `c` for
-`|s| < width` (`baseFlow_apply`) and fixes everything off `c (S¹ × [-reach, reach])`
-(`baseFlow_eq_self`, `flow_eq_self`), the transverse data the sweep and the seams use.
-
-Positivity (review 8, item 5): `preservesOrientation_or_opposite` holds for diffeomorphisms
-between connected manifolds over arbitrary models, boundary included, so `exists_isPositive`
-replaces `τ` by `τ` or `τ.conj`; positivity is local (`isPositive_of_local`).
-
-Flow normalisation (review 8, item 1): `flowNormalize` changes `τ` only over
-`c (S¹ × (-ε, ε))` (`0 < ε ≤ width`, that collar inside `V`) by the explicit formula
-`τ'⁻¹ (b, v) = flow (m b) (τ⁻¹ (pull b, v))`, `m = s · bump(s)`, and gives
-`τ'⁻¹ (c (θ, s), v) = flow s (τ'⁻¹ (c (θ, 0), v))` for `|s| < ε / 4` on both sides of the seam.
-A one-sided version that leaves the other side unchanged is false (smoothness at `s = 0`).
-
-Gluing (review 8, items 2 and 3): on each simply connected component `O'` of `V₁ ∩ V₂` the
-transition `τ₂ ∘ τ₁⁻¹` is lifted on `O' × ℝ` (`transitionLift`), is periodic
-(`transitionLift_add_one`) and has positive fibre derivative (`deriv_transitionLift_pos`, from
-the positivity of both coordinates via `orientation_map_fibrewise_lift`). The interpolation
-`(1 - ℓ) t + ℓ K` with `0 ≤ ℓ ≤ 1` has positive derivative, its inverse is jointly smooth over a
-base with boundary (`contMDiffOn_inverse_param`: half-plane extension and the parameterised
-inverse function theorem), and `glue` assembles a positive coordinate over `V₁ ∪ V₂` equal to
-`τ₁` where `ℓ (π x) = 0` and to `τ₂` where `ℓ (π x) = 1`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 open Set
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 variable {C : CompactCarrier.{u}} {U : TopologicalSpace.Opens C.Carrier}
 
@@ -527,7 +492,6 @@ theorem FibreCoordinate.IsPositive.restrict
 
 end Locality
 
-
 section ParametricInverse
 
 def halfPlaneFlip (p : EuclideanSpace ℝ (Fin 2) × ℝ) : (ℝ × ℝ) × ℝ := ((p.1 1, p.2), p.1 0)
@@ -598,7 +562,6 @@ theorem exists_extension_halfPlane {f : EuclideanSpace ℝ (Fin 2) × ℝ → �
       inter_subset_left, f,
       hf.mono fun p hp => ⟨hp.1, show 0 ≤ p.1 0 from (show 0 < p.1 0 from hp.2).le⟩,
       fun p _ => rfl⟩
-
 
 theorem exists_extension_surfaceModel (k : SurfaceModel) {f : EuclideanSpace ℝ (Fin 2) × ℝ → ℝ}
     {N : Set (EuclideanSpace ℝ (Fin 2) × ℝ)} (hN : IsOpen N) {p₀ : EuclideanSpace ℝ (Fin 2) × ℝ}
@@ -1618,7 +1581,6 @@ theorem exists_transition_lift {O' : TopologicalSpace.Opens F.base.Carrier}
   exact ⟨K, isLocalDiffeomorph_cexp.contMDiff_of_continuous_of_comp hKc
     (hf.congr fun q => hK q) le_rfl, hK⟩
 
-
 open scoped Classical in
 def liftOn (O' : TopologicalSpace.Opens F.base.Carrier) (p : F.base.Carrier × ℝ) : ℝ :=
   if h : O' ≤ V₁ ⊓ V₂ ∧ IsSimplyConnected (O' : Set F.base.Carrier) ∧ p.1 ∈ O' then
@@ -1678,7 +1640,6 @@ theorem transitionLift_eq {O : Finset (TopologicalSpace.Opens F.base.Carrier)}
   exact hm
 
 variable {τ₁ τ₂}
-
 
 variable {O : Finset (TopologicalSpace.Opens F.base.Carrier)}
 
@@ -2316,5 +2277,4 @@ end FibreCoordinate
 
 end Glue
 
-
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

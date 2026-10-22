@@ -1,29 +1,12 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Slope
 
-/-!
-# Classical inputs for Seifert pieces
-
-Chapter 6, packet K08. Proved: `linearTorusDiffeomorph A`, `(u, v) ↦ (u ^ a v ^ b, u ^ c v ^ d)`
-for `A = !![a, b; c, d] : GL (Fin 2) ℤ`; `IsotopicDiffeomorph` (smooth isotopy through
-diffeomorphisms) is an equivalence relation, and isotopic diffeomorphisms of `Torus` have the same
-`torusMatrix`, so act equally on `PrimitiveSlope` and preserve `delta`. Named inputs:
-`TorusMatrixLinear` (the matrix of `linearTorusDiffeomorph A` is `A`); `TorusMappingClassLinear`
-(every `φ` is isotopic to `linearTorusDiffeomorph (torusUnit φ)`, so isotopy is equality of
-matrices); RG01 `CircleBundlesOverElementarySurfacesStandard` (a circle fibration of an oriented
-carrier over a disc, annulus or pants is a product over the base; over a Möbius band it is
-`(S¹ × I × S¹) / ((z, t, v) ∼ (-z, 1 - t, v⁻¹))`); RG03 `CollaredSurfaceDecomposition` (every
-compact surface is glued from embedded elementary pieces along boundary circles) and
-`ExistsEssentialCurveOrArc` (if π₁ has an element of infinite order). Models: `discModel`,
-`annulusModel`, `pantsModel` in `ℂ`, `mobiusModel` in `ℝ³`, reached by `IsModelEmbedding`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 universe u
 
 theorem contMDiff_circle_zpow (n : ℤ) :
@@ -119,7 +102,7 @@ theorem torusAut_eq_of_homotopy {f g : C(Torus, Torus)} (F : f.Homotopy g) :
     (F.evalAt torusBase))]
   change fundamentalGroupChangeBasepoint _ (FundamentalGroup.map f torusBase p) =
     fundamentalGroupChangeBasepoint _ (FundamentalGroup.map g torusBase p)
-  rw [changeBasepoint_trans, ← GC.Topology.homotopy_track f g F torusBase]
+  rw [changeBasepoint_trans, ← DifferentialGeometry.Topology.homotopy_track f g F torusBase]
   rfl
 
 theorem torusMatrix_eq_of_isotopic {φ ψ : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus}
@@ -245,4 +228,4 @@ def ExistsEssentialCurveOrArc : Prop :=
     (∃ g : FundamentalGroup B.Carrier b, ¬ IsOfFinOrder g) →
       (∃ c, IsEssentialCurve B c) ∨ ∃ a, IsEssentialArc B a
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

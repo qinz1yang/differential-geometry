@@ -1,25 +1,6 @@
 import DifferentialGeometry.Topology.Manifold.AddCircle.Circle
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MobiusRefibration
 
-/-!
-# Coordinates of the twisted `I`-bundle model `mobiusBundleCarrier`
-
-Lane LFR54-QUOT (Q2, the Klein row of LFR52/LFR54). The fixed model `GC.Seifert.mobiusBundleCarrier`
-is `{Q ≤ 0} ⊆ L(4, -1)`; its points have model coordinates `(z, u) ∈ S¹ × ℂˣ`
-(`GC.Seifert.modelPoint`), the lens generator acting by `(z, u) ↦ (-z, u⁻¹)`.
-
-This file supplies explicit coordinates relating it to the Klein deck involution
-`(x, y, t) ↦ (x + ½, -y, -t)` of `T² × ℝ`:
-* the angle `circleArg z ∈ AddCircle 1` of a nonzero complex number, smooth off `0`
-  (`contMDiffAt_circleArg`), with `circleArg (-z) = circleArg z + ½` and
-  `circleArg u⁻¹ = -circleArg u`;
-* the radial coordinate `kleinT u` and its inverse `kleinU ω t` (`kleinT_kleinU`,
-  `kleinU_kleinT`), odd under `u ↦ u⁻¹` (`kleinT_inv`), with `|kleinT u| ≤ 1` exactly on the
-  model annulus `‖joukowski u‖ ≤ 3` (`norm_joukowski_le_three_iff`);
-* an explicit smooth map `kleinW : ℝ × ℝ × ℝ → S³ ⊆ ℂ²` whose model point is
-  `(e^{2πix}, kleinU (e^{2πiy}) t)` (`modelPoint_kleinW`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -29,13 +10,9 @@ open scoped Manifold ContDiff Topology ComplexConjugate Real
 
 namespace DifferentialGeometry.Geometry.Collapse.ZeroModel.Klein
 
-/-! ### The angle of a nonzero complex number -/
-
-/-- `ℂ` has real dimension `1 + 1`. -/
 local instance finrankComplexFact_LFR54QUOT : Fact (finrank ℝ ℂ = 1 + 1) :=
   ⟨by rw [Complex.finrank_real_complex]⟩
 
-/-- The unit complex number `z / ‖z‖` (and `1` at `0`). -/
 def unitCircleOf (z : ℂ) : Circle :=
   if h : z = 0 then 1 else
     ⟨z / (‖z‖ : ℂ), by
@@ -46,7 +23,6 @@ def unitCircleOf (z : ℂ) : Circle :=
 theorem coe_unitCircleOf {z : ℂ} (hz : z ≠ 0) : (unitCircleOf z : ℂ) = z / (‖z‖ : ℂ) := by
   simp only [unitCircleOf, hz, ↓reduceDIte]
 
-/-- The angle `circleArg z ∈ ℝ / ℤ` of `z`, i.e. `e^{2πi circleArg z} = z / ‖z‖`. -/
 def circleArg (z : ℂ) : AddCircle (1 : ℝ) := AddCircle.diffeomorphCircle.symm (unitCircleOf z)
 
 theorem diffeomorphCircle_apply (a : AddCircle (1 : ℝ)) :
@@ -74,7 +50,6 @@ theorem coe_toCircle_coe (x : ℝ) :
     (AddCircle.toCircle (x : AddCircle (1 : ℝ)) : ℂ) = Circle.exp (2 * π * x) := by
   rw [AddCircle.toCircle_apply_mk, div_one]
 
-/-- The angle of a unit complex number of the form `toCircle a` is `a`. -/
 theorem circleArg_toCircle (a : AddCircle (1 : ℝ)) :
     circleArg (AddCircle.toCircle a : ℂ) = a := by
   have hz : (AddCircle.toCircle a : ℂ) ≠ 0 := Circle.coe_ne_zero _
@@ -105,7 +80,6 @@ theorem circleArg_inv {u : ℂ} (hu : u ≠ 0) : circleArg u⁻¹ = -circleArg u
   have hn : (‖u‖ : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr (norm_ne_zero_iff.mpr hu)
   field_simp
 
-/-- The angle is smooth off the origin. -/
 theorem contMDiffAt_circleArg {z : ℂ} (hz : z ≠ 0) :
     ContMDiffAt 𝓘(ℝ, ℂ) 𝓘(ℝ, ℝ) ∞ circleArg z := by
   let U : TopologicalSpace.Opens ℂ := ⟨{w | w ≠ 0}, isOpen_ne⟩
@@ -140,21 +114,14 @@ theorem contMDiffAt_circleArg {z : ℂ} (hz : z ≠ 0) :
     rfl
   exact contMDiffAt_subtype_iff.mp (hc ⟨z, hz⟩)
 
-/-! ### The radial coordinate of the model annulus -/
-
-/-- `8 - Re u² / |u|²`, in `[7, 9]`. -/
 def kleinC (u : ℂ) : ℝ := 8 - (u ^ 2).re / normSq u
 
-/-- `t √(c² - 1)`, the value of `sinh (2 log |u|)` on the radial coordinate `t`. -/
 def kleinQ (η : ℂ) (t : ℝ) : ℝ := t * √(kleinC η ^ 2 - 1)
 
-/-- `|u|²` as a function of the angle and the radial coordinate. -/
 def kleinRho (η : ℂ) (t : ℝ) : ℝ := kleinQ η t + √(1 + kleinQ η t ^ 2)
 
-/-- The annulus point with angle `η` and radial coordinate `t`. -/
 def kleinU (η : ℂ) (t : ℝ) : ℂ := ((√(kleinRho η t) : ℝ) : ℂ) * η
 
-/-- The radial coordinate `(|u|² - |u|⁻²) / (2 √(c² - 1))` of `u`. -/
 def kleinT (u : ℂ) : ℝ := (normSq u - (normSq u)⁻¹) / (2 * √(kleinC u ^ 2 - 1))
 
 theorem re_sq_eq (u : ℂ) : (u ^ 2).re = u.re ^ 2 - u.im ^ 2 := by
@@ -231,13 +198,11 @@ theorem kleinU_ne_zero {η : ℂ} (hη : η ≠ 0) (t : ℝ) : kleinU η t ≠ 0
 theorem kleinC_kleinU (η : ℂ) (t : ℝ) : kleinC (kleinU η t) = kleinC η :=
   kleinC_ofReal_mul (Real.sqrt_pos.mpr (kleinRho_pos η t)).ne' η
 
-/-- The radial coordinate of `kleinU η t` is `t`. -/
 theorem kleinT_kleinU {η : ℂ} (hη : ‖η‖ = 1) (t : ℝ) : kleinT (kleinU η t) = t := by
   rw [kleinT, normSq_kleinU hη, kleinRho_sub_inv, kleinC_kleinU, kleinQ]
   have hk := (sqrt_kleinC_pos η).ne'
   field_simp
 
-/-- Every nonzero `u` is `kleinU` of its angle and its radial coordinate. -/
 theorem kleinU_kleinT {u : ℂ} (hu : u ≠ 0) : kleinU (u / (‖u‖ : ℂ)) (kleinT u) = u := by
   have hn : 0 < ‖u‖ := norm_pos_iff.mpr hu
   have hs : normSq u = ‖u‖ ^ 2 := normSq_eq_norm_sq u
@@ -265,9 +230,8 @@ theorem kleinT_inv (u : ℂ) : kleinT u⁻¹ = -kleinT u := by
   congr 1
   ring
 
-/-- The model annulus `‖J u‖ ≤ 3` is exactly `|kleinT u| ≤ 1`. -/
 theorem norm_joukowski_le_three_iff {u : ℂ} (hu : u ≠ 0) :
-    ‖GC.Seifert.joukowski u‖ ≤ 3 ↔ |kleinT u| ≤ 1 := by
+    ‖DifferentialGeometry.Topology.ThreeManifold.Seifert.joukowski u‖ ≤ 3 ↔ |kleinT u| ≤ 1 := by
   set s := normSq u with hsdef
   have hs : 0 < s := normSq_pos.mpr hu
   set c := kleinC u with hcdef
@@ -281,8 +245,8 @@ theorem norm_joukowski_le_three_iff {u : ℂ} (hu : u ≠ 0) :
     field_simp
     rw [hs']
     ring
-  have key1 : ‖GC.Seifert.joukowski u‖ ≤ 3 ↔ s + s⁻¹ ≤ 2 * c := by
-    rw [GC.Seifert.joukowski, norm_mul, show ‖(3 / 4 : ℂ)‖ = 3 / 4 by norm_num]
+  have key1 : ‖DifferentialGeometry.Topology.ThreeManifold.Seifert.joukowski u‖ ≤ 3 ↔ s + s⁻¹ ≤ 2 * c := by
+    rw [DifferentialGeometry.Topology.ThreeManifold.Seifert.joukowski, norm_mul, show ‖(3 / 4 : ℂ)‖ = 3 / 4 by norm_num]
     have h4 : ‖u + u⁻¹‖ ≤ 4 ↔ normSq (u + u⁻¹) ≤ 16 := by
       rw [normSq_eq_norm_sq]
       constructor
@@ -337,20 +301,15 @@ theorem kleinU_conj_neg {η : ℂ} (hη : ‖η‖ = 1) (t : ℝ) :
 theorem kleinC_of_norm_eq_one {u : ℂ} (hu : ‖u‖ = 1) : kleinC u = 8 - (u ^ 2).re := by
   rw [kleinC, normSq_eq_norm_sq, hu, one_pow, div_one]
 
-/-! ### The explicit map to `S³ ⊆ ℂ²` -/
-
-/-- `e^{2πiy}`. -/
 abbrev kleinAngle (y : ℝ) : ℂ := Circle.exp (2 * π * y)
 
 theorem norm_kleinAngle (y : ℝ) : ‖kleinAngle y‖ = 1 := Circle.norm_coe _
 
 theorem kleinAngle_ne_zero (y : ℝ) : kleinAngle y ≠ 0 := Circle.coe_ne_zero _
 
-/-- The normalising factor `e^{πi(x + ½ - y)} / √(2 (1 + ρ))`. -/
 def kleinLam (x y t : ℝ) : ℂ :=
   (((√(2 * (1 + kleinRho (kleinAngle y) t)))⁻¹ : ℝ) : ℂ) * Circle.exp (π * (x + 1 / 2 - y))
 
-/-- The point `λ (U - 1, U + 1)` of `S³` with model point `(e^{2πix}, kleinU (e^{2πiy}) t)`. -/
 def kleinW (x y t : ℝ) : ℂ × ℂ :=
   (kleinLam x y t * (kleinU (kleinAngle y) t - 1), kleinLam x y t * (kleinU (kleinAngle y) t + 1))
 
@@ -417,21 +376,21 @@ theorem kleinW_sq_sub_sq_ne_zero (x y t : ℝ) :
   positivity
 
 theorem modelFibrePoint_kleinW (x y t : ℝ) :
-    GC.Seifert.modelFibrePoint (kleinW x y t) = kleinAngle x := by
+    DifferentialGeometry.Topology.ThreeManifold.Seifert.modelFibrePoint (kleinW x y t) = kleinAngle x := by
   have h1 := Real.sqrt_pos.mpr (kleinRho_pos (kleinAngle y) t)
   have h2 : 0 < (√(2 * (1 + kleinRho (kleinAngle y) t)))⁻¹ :=
     inv_pos.mpr (Real.sqrt_pos.mpr (by linarith [kleinRho_pos (kleinAngle y) t]))
   set r : ℝ := 4 * √(kleinRho (kleinAngle y) t) * (√(2 * (1 + kleinRho (kleinAngle y) t)))⁻¹ ^ 2
   have hr : 0 < r := by positivity
-  rw [GC.Seifert.modelFibrePoint, kleinW_sq_sub_sq, norm_mul, norm_kleinAngle, mul_one,
+  rw [DifferentialGeometry.Topology.ThreeManifold.Seifert.modelFibrePoint, kleinW_sq_sub_sq, norm_mul, norm_kleinAngle, mul_one,
     Complex.norm_real, Real.norm_of_nonneg hr.le]
   have hr' : (r : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr hr.ne'
   exact mul_div_cancel_left₀ _ hr'
 
 theorem modelAnnulusPoint_kleinW (x y t : ℝ) :
-    GC.Seifert.modelAnnulusPoint (kleinW x y t) = kleinU (kleinAngle y) t := by
+    DifferentialGeometry.Topology.ThreeManifold.Seifert.modelAnnulusPoint (kleinW x y t) = kleinU (kleinAngle y) t := by
   have hl := kleinLam_ne_zero x y t
-  rw [GC.Seifert.modelAnnulusPoint, kleinW]
+  rw [DifferentialGeometry.Topology.ThreeManifold.Seifert.modelAnnulusPoint, kleinW]
   dsimp only
   have h2 : kleinLam x y t * (kleinU (kleinAngle y) t - 1) -
       kleinLam x y t * (kleinU (kleinAngle y) t + 1) = -2 * kleinLam x y t := by ring
@@ -439,10 +398,9 @@ theorem modelAnnulusPoint_kleinW (x y t : ℝ) :
   ring
 
 theorem modelPoint_kleinW (x y t : ℝ) :
-    GC.Seifert.modelPoint (kleinW x y t) = (kleinAngle x, kleinU (kleinAngle y) t) :=
+    DifferentialGeometry.Topology.ThreeManifold.Seifert.modelPoint (kleinW x y t) = (kleinAngle x, kleinU (kleinAngle y) t) :=
   Prod.ext (modelFibrePoint_kleinW x y t) (modelAnnulusPoint_kleinW x y t)
 
-/-- `kleinW` is smooth. -/
 theorem contDiff_kleinW :
     ContDiff ℝ ∞ (fun q : (ℝ × ℝ) × ℝ => kleinW q.1.1 q.1.2 q.2) := by
   have hexp : ∀ {f : (ℝ × ℝ) × ℝ → ℝ}, ContDiff ℝ ∞ f →

@@ -331,7 +331,6 @@ theorem absolutelyContinuousOnInterval_of_extChartAt
     (extChartAt I q) (γ r)
   rw [(extChartAt I p).left_inv (hsrc' (hsub hr))]
 
-
 omit [I.Boundaryless] [IsManifold I 1 M] in
 theorem absolutelyContinuousOnInterval_of_finite_partition
     {γ : ℝ → M} {m : ℕ} (t : Fin (m + 1) → ℝ) (ht : Monotone t)

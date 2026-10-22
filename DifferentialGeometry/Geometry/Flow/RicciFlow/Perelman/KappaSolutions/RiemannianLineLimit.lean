@@ -12,7 +12,7 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.CheegerGromovCompactness
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 universe u uE uH
 
@@ -183,6 +183,6 @@ theorem exists_riemannian_line_in_rescaled_metricCompactness
       (spatialRescaledPointedSeq_complete g hg x lam hlam)
       (spatialRescaledPointedSeq_connected g x lam hlam))
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

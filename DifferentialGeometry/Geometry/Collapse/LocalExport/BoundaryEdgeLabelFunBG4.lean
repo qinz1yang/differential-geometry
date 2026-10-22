@@ -2,24 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeSlimCoverB
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeZeroFaceFunBG4
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeCuspFaceFunBG4
 
-/-!
-# BCF02 G4, group G5b: the uniform face function of a label (lane S-BCF02-G4b)
-
-The three families of face functions of G2--G4 (zero labels, cusp labels, the two interval
-functions of every arc) are put in ONE uniform pointwise form, indexed by the label type
-`Kc.EdgeFaceLabel_BIFc` of the relative edge restriction:
-
-* `labelRemoved_BG4 Kc ℓ` (open): `int Z_k`, `int core_b`, `f₃⁻¹ γ_j((lo e, hi e))` with
-  `(lo, hi) = (0, 2/3)` for the end `e = false` and `(1/3, 1)` for `e = true` (so that the two
-  open sub-arcs of an arc cover `γ_j((0, 1))`; the extra zero at `2/3` resp. `1/3` lies over
-  `int_{M₁} S`, outside `M₂`);
-* `labelZero_BG4 Kc ℓ`: the zero face, the cusp front, `f₃⁻¹{γ_j lo, γ_j hi}`;
-* **`exists_labelFun_BG4`**: a function `h` of the edge base, continuous on `B₂`, with, for every
-  `p ∈ X₂`, `h (f₂ p) < 0 ⟺ p ∈ labelRemoved`, `h (f₂ p) = 0 ⟺ p ∈ labelZero`,
-  `0 < h (f₂ p) ⟺ p ∉ labelRemoved ∪ labelZero`; smooth on an open set of `H` around each zero in
-  `B₂`; smooth / regular / transverse after `f₂` at every zero in `X₂`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -27,8 +9,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -45,12 +27,10 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
   connectedSpace_interior_BDRY2
 
-/-- The lower parameter of the sub-arc of the slim-end label of end `e`. -/
 def slimLabelLo_BG4 : Bool → ℝ
   | false => 0
   | true => 1 / 3
 
-/-- The upper parameter of the sub-arc of the slim-end label of end `e`. -/
 def slimLabelHi_BG4 : Bool → ℝ
   | false => 2 / 3
   | true => 1
@@ -64,7 +44,6 @@ theorem slimLabelLo_lt_Hi_BG4 (e : Bool) : slimLabelLo_BG4 e < slimLabelHi_BG4 e
 theorem slimLabelHi_le_one_BG4 (e : Bool) : slimLabelHi_BG4 e ≤ 1 := by
   cases e <;> norm_num [slimLabelHi_BG4]
 
-/-- The two open sub-arcs `(0, 2/3)` and `(1/3, 1)` cover `(0, 1)`. -/
 theorem Ioo_zero_one_subset_labels_BG4 {t : ℝ} (ht : t ∈ Ioo (0 : ℝ) 1) :
     ∃ e : Bool, t ∈ Ioo (slimLabelLo_BG4 e) (slimLabelHi_BG4 e) := by
   by_cases h : t < 2 / 3
@@ -73,7 +52,6 @@ theorem Ioo_zero_one_subset_labels_BG4 {t : ℝ} (ht : t ∈ Ioo (0 : ℝ) 1) :
       simp only [slimLabelLo_BG4, slimLabelHi_BG4]
       exact ⟨by linarith, ht.2⟩⟩
 
-/-- The sub-arc of a label lies inside `(0, 1)`. -/
 theorem Ioo_label_subset_BG4 (e : Bool) {t : ℝ} (ht : t ∈ Ioo (slimLabelLo_BG4 e)
     (slimLabelHi_BG4 e)) : t ∈ Ioo (0 : ℝ) 1 := by
   cases e
@@ -82,9 +60,6 @@ theorem Ioo_label_subset_BG4 (e : Bool) {t : ℝ} (ht : t ∈ Ioo (slimLabelLo_B
   · simp only [slimLabelLo_BG4, slimLabelHi_BG4] at ht
     exact ⟨by linarith [ht.1], ht.2⟩
 
-/-- **From whole fibres to points** (pure logic): if `R` and `P` are disjoint and the signs of `h`
-are the whole-fibre memberships, then, for a point `p` of the fibre, they are the point
-memberships. -/
 theorem pointwise_sign_of_fibre_BG4 {W' H' : Type*} {X : Set W'} {f : W' → H'} {R P : Set W'}
     (hRP : Disjoint R P) {h : ℝ} {y : H'} {p : W'} (hp : p ∈ X ∩ f ⁻¹' {y})
     (h1 : h < 0 ↔ X ∩ f ⁻¹' {y} ⊆ R) (h2 : h = 0 ↔ X ∩ f ⁻¹' {y} ⊆ P)
@@ -117,7 +92,6 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
   (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-/-- **The removed open set of a label**: `int Z_k`, `int core_b`, `f₃⁻¹ γ_j((lo e, hi e))`. -/
 def labelRemoved_BG4 {Bs : BoundaryGaf02BasesV2 C.toChain} (Kc : BoundaryCompactSlimChoiceV2 Bs) :
     Kc.EdgeFaceLabel_BIFc → Set W.Carrier
   | .inl k => interior (C.toChain.actualZeroDomain_BIFc k)
@@ -125,7 +99,6 @@ def labelRemoved_BG4 {Bs : BoundaryGaf02BasesV2 C.toChain} (Kc : BoundaryCompact
   | .inr (.inr je) => {q | C.toChain.stageMap 2 q ∈
       Kc.arc je.1 '' Ioo (slimLabelLo_BG4 je.2) (slimLabelHi_BG4 je.2)}
 
-/-- **The zero set of a label**: the zero face, the cusp front, `f₃⁻¹{γ_j lo, γ_j hi}`. -/
 def labelZero_BG4 {Bs : BoundaryGaf02BasesV2 C.toChain} (Kc : BoundaryCompactSlimChoiceV2 Bs) :
     Kc.EdgeFaceLabel_BIFc → Set W.Carrier
   | .inl k => C.toChain.actualZeroFace_BIFc k
@@ -133,14 +106,12 @@ def labelZero_BG4 {Bs : BoundaryGaf02BasesV2 C.toChain} (Kc : BoundaryCompactSli
   | .inr (.inr je) => {q | C.toChain.stageMap 2 q = Kc.arc je.1 (slimLabelLo_BG4 je.2) ∨
       C.toChain.stageMap 2 q = Kc.arc je.1 (slimLabelHi_BG4 je.2)}
 
-/-- `f₃ = π₃ ∘ f₂` on the actual slot. -/
 theorem stageMap_two_eq_proj_BG4 (p : W.Carrier) :
     C.toChain.stageMap 2 p =
       (actualSlotsV2_BAUGD S).stageProj 2 (C.toChain.stageMap 1 p) :=
   ((stageProj_one_two_V2_BAUGD S (C.toChain.E p)).1).symm
 
 variable {C} in
-/-- An arc over `[lo, hi]` is the open sub-arc together with its two end points. -/
 theorem arc_Icc_iff_BG4 {Bs : BoundaryGaf02BasesV2 C.toChain}
     {Kc : BoundaryCompactSlimChoiceV2 Bs} {j : Fin Kc.arcCount} {ta tb : ℝ} (hab : ta ≤ tb)
     {z : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)} :
@@ -158,7 +129,6 @@ theorem arc_Icc_iff_BG4 {Bs : BoundaryGaf02BasesV2 C.toChain}
     · exact ⟨ta, ⟨le_rfl, hab⟩, rfl⟩
     · exact ⟨tb, ⟨hab, le_rfl⟩, rfl⟩
 
-/-- **The uniform face function of a label** (see the module docstring). -/
 theorem exists_labelFun_BG4 {Bs : BoundaryGaf02BasesV2 C.toChain}
     (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) (Z : BoundaryActualZeroDomains_BIFc C.toChain Bs)
     {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)

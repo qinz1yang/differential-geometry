@@ -7,7 +7,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Set Geometry.Curvature
 open DifferentialGeometry.Tensor0SBundle
@@ -61,4 +61,4 @@ theorem curvatureOperatorImageAt_finrank_le_one_of_initial_product
   exact Geometry.Curvature.DimensionThree.curvatureOperatorImageAt_finrank_prod_scaled_real_le_one
     ((S.base.metric t).sliceFst 0) hdim ((S.base.metric t).vertical_inner_pos x.1 0) x
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

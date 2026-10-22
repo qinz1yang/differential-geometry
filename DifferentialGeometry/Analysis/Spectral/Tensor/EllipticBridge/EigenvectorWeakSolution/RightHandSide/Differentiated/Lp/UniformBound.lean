@@ -2,6 +2,7 @@ import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorW
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevSpace.IteratedSobolevQuant
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.RightHandSide.Differentiated.Lp.RestrictedVolume
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.RightHandSide.Differentiated.Lp.AtomEnvelope
+
 open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
@@ -360,7 +361,6 @@ private lemma eigenvectorChartRHSDiffNumerator_layerE_eLpNorm_le_uniform
   refine le_trans (eLpNorm_le_wkpNorm (d := Module.finrank ℝ E) 0 2 Ω _) ?_
   exact le_trans (wkpNorm_chosenWeakPartial_le (d := Module.finrank ℝ E) 0
     _ (l (Fin.last m))) (h_atom_le i)
-
 
 omit [CompleteSpace E] in
 theorem eigenvectorChartRHSDiffNumerator_eLpNorm_le_uniform

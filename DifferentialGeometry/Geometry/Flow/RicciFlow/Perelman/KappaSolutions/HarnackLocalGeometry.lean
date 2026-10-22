@@ -6,7 +6,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Filter
 open DifferentialGeometry.Geometry.Curvature
@@ -86,7 +86,6 @@ private theorem harnackLocal_edist_triangle
   change Manifold.riemannianEDist I x z ≤
     Manifold.riemannianEDist I x y + Manifold.riemannianEDist I y z
   exact Manifold.riemannianEDist_triangle (I := I) (x := x) (y := y) (z := z)
-
 
 theorem terminalCurvatureNormalizedFlowSeq_edist_zero_le (hK : KLim kappa F)
     (x : ℕ → F.M) (hQ : ∀ i, 0 < F.S.scalar 0 (x i)) (i : ℕ)
@@ -229,7 +228,6 @@ theorem terminalCurvatureNormalizedFlowSeq_closedBall_isCompact (hK : KLim kappa
     ⟨(terminalCurvatureNormalizedFlowSeq_complete F hK x hQ).complete_on i s hs⟩
   exact hcomplete.closedEBall_isCompact p R
 
-
 def terminalHalfScaleVolData (hK : KLim kappa F)
     (x : ℕ → F.M) (hQ : ∀ i, 0 < F.S.scalar 0 (x i)) :
     FlowNoncollapsingScale (I := I) (terminalCurvatureNormalizedFlowSeq F hK x hQ) where
@@ -311,6 +309,6 @@ theorem exists_terminalHalfScaleVolData_bound_tail (hK : KLim kappa F)
   intro i
   exact hN (N + i) (Nat.le_add_right N i)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

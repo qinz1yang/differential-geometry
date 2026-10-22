@@ -1,19 +1,15 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.LensCarrierProductModel
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyCutSystem
 
-/-!
-The actual two hemispheres of the sphere-circle product give a regular cut with one equator seam.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 def standardRegularSystem :
     EmbeddedCutSystem (NoCuts.carrier sphereTwoTimesCircleLift) .withBoundary :=
@@ -89,11 +85,11 @@ def standardRegularCut :
     cases b
     · exact (standardRegularSystem.seam_pos c t s hs h1).symm
     · change standardRegularSystem.map _
-        (standardRegularSystem.collar _ _ (t, halfPoint s hs)) =
+        (standardRegularSystem.collar _ _ (t, halfSpacePoint s hs)) =
           standardRegularSystem.seam c (t, -s)
       convert (standardRegularSystem.seam_neg c t (-s)
         (neg_nonpos.mpr hs) (by linarith )).symm using 1
-      simp only [GC.Endpoint.halfPoint, neg_neg]
+      simp only [DifferentialGeometry.Topology.ThreeManifold.halfSpacePoint, neg_neg]
   externalOwner := Fin.elim0
   externalLift i := i.elim0
   externalLift_source i := i.elim0
@@ -137,4 +133,4 @@ def standardRegularCut :
 theorem standardRegularCut_counts :
     standardRegularCut.count = 2 ∧ standardRegularCut.seamCount = 1 := ⟨rfl, rfl⟩
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

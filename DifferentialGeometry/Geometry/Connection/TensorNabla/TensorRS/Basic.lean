@@ -3,7 +3,6 @@ import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.Basic
 
 noncomputable section
 
-
 open scoped Manifold ContDiff Topology
 open Bundle CovariantDerivative
 open DifferentialGeometry.Tensor0SBundle

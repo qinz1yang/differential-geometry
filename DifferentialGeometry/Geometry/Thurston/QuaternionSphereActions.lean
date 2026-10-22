@@ -2,12 +2,6 @@ import DifferentialGeometry.Geometry.Thurston.SphericalScrew
 import DifferentialGeometry.Topology.ThreeManifold.StandardFactors
 import Mathlib.GroupTheory.SpecificGroups.Quaternion
 
-/-!
-Finite left-quaternion groups act freely and positively on the round three-sphere and preserve
-its actual Hopf fibration. The eight quaternion units construct a noncyclic spherical action,
-with its group equivalence and Hopf equivariance retained for quotient Seifert constructions.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -15,7 +9,7 @@ noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology
 open scoped Manifold ContDiff
 
-namespace GC.Geometry
+namespace DifferentialGeometry.Geometry
 
 def quaternionLeftHom : unitary (Quaternion ℝ) →*
     (EuclideanSpace ℝ (Fin 4) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 4)) where
@@ -194,4 +188,4 @@ theorem quaternionEightSpaceForm_noncommutative :
   have hn : (QuaternionGroup.a 1 : QuaternionGroup 2) * .xa 0 ≠ .xa 0 * .a 1 := by decide
   exact hn he
 
-end GC.Geometry
+end DifferentialGeometry.Geometry

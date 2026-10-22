@@ -14,10 +14,10 @@ noncomputable section
 open Set Filter Manifold
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -91,7 +91,6 @@ theorem terminal_scalar_limit_tendsto_atTop_of_endpoint_blowup
     nlinarith only [hlocal]
   exact hlarge.not_ge hquot
 
-
 attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
@@ -151,8 +150,7 @@ theorem terminal_pointed_scalar_tendsto_atTop_of_endpoint_blowup
     metricScalarAt (scaleMetric (Q n) (hQ n) (L n).metric) (γ n t)
   rw [metricScalarAt_scaleMetric, inv_mul_eq_div]
 
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end
 
@@ -160,7 +158,7 @@ noncomputable section
 open Set Filter Manifold
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology NNReal ENNReal
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 universe u
 private local instance {P : OrientedThreeStage.{u}} {a s : ℝ}
     (G : P.IncomingSlab a s) : SigmaCompactSpace G.terminalRegularOpen :=
@@ -332,7 +330,7 @@ theorem exists_terminal_ray_cap_offset_exclusion_of_vanishing_age
     (Eventually.of_forall hu) x hnear' γ ell hell hmin hpoint
     (by simpa only [hscalar] using hmark) (by simpa only [hscalar] using hend)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 end
 
@@ -341,10 +339,10 @@ noncomputable section
 open Set Filter Manifold
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
@@ -479,7 +477,7 @@ theorem exists_isometric_terminal_scalar_blowup_curve_of_minimizing_segments
     (hhigh.comp hφ.tendsto_atTop) rho (ell ∘ φ) (hellconv.comp hφ.tendsto_atTop)
     (fun n t => γ (φ n) t) hdist (fun t => metricScalarAt limit.metric (g t)) hlimit
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end
 
@@ -488,10 +486,10 @@ noncomputable section
 open Set Filter Manifold
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
@@ -615,6 +613,6 @@ theorem exists_isometric_terminal_scalar_blowup_curve_of_scalar_escape
     hends, hγ, hbelow, hbound, hmin, φ, g, hφ, hg, hbase, hconv, hstay, hscalar,
     hescape, hmissing, hblowup⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end

@@ -1,19 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurvatureAtDistanceNecks
 
-/-!
-# CH12-O47, group 1: KL70.2 B1 — the isometric ray with spatial necks on the escape limit
-
-`[FROZEN] CH12-O47` G1.  The limit of B1 is the tree's escape limit `(Pl, F, M)` (the data of
-`exists_pointed_convergence_at_scalar_escape_of_traced_buffer`); on it the tree theorem
-`exists_isometric_ray_with_spatialNecks_of_scalar_escape` gives an isometric ray
-`g : C(Ico 0 rho, Pl.M)` from the basepoint with `R → ∞` and eventual spatial necks along the
-filter `comap val (𝓝 rho)`.  `ray_of_isometry_O47` converts this to the O38/O39 ray form
-(`γ : ℝ → X`, the ray clause written with the given distance `dX`, blow-up along `𝓝[<] rho`,
-necks on a tail `Ico t₀ rho` with `0 ≤ t₀ < rho`); `escape_ray_necks_O47` is the result on the
-escape limit, with finiteness of the Riemannian distance on `Pl.M` (so that
-`EMetricSpace.toMetricSpace` gives the metric-space structure of B1 v2).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -21,16 +7,15 @@ noncomputable section
 open Set Filter Topology
 open DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff NNReal ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- The ray of an isometry `C(Ico 0 ρ, X)`, extended to `ℝ`, in the O38/O39 form. -/
 theorem ray_of_isometry_O47 {X : Type u} [PseudoEMetricSpace X] (dX : X → X → ℝ≥0∞)
     (hd : ∀ a b, edist a b = dX a b) {ρ : ℝ} (hρ : 0 < ρ) (g : C(Ico (0 : ℝ) ρ, X))
     (hg : Isometry g) (Rf : X → ℝ)
@@ -79,8 +64,6 @@ private local instance {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingS
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)
 
-/-- **B1 on the escape limit**: binders of `exists_isometric_ray_with_spatialNecks_of_scalar_escape`
-verbatim; output in the O38/O39 ray form, plus finiteness of the distance on `Pl.M`. -/
 theorem escape_ray_necks_O47
     (P : ℕ → OrientedThreeStage.{u}) (a s : ℕ → ℝ) (A : ∀ i, (P i).ClosedSlab (a i) (s i))
     (Ctime Cgrad : ℝ≥0) (q : ℕ → ℝ)
@@ -161,4 +144,4 @@ theorem escape_ray_necks_O47
       (metricScalarAt Pl.metric) hblow (fun y => Nonempty (SpatialNeck Pl.metric alpha y)) hnecks
   exact ⟨hfin, γ, hγ0.trans hg0, hiso, hγblow, t₀, ht₀, ht₀ρ, hγnk⟩
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

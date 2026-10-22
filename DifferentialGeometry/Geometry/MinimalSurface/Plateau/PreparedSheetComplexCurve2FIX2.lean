@@ -4,21 +4,6 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 import Mathlib.Analysis.SpecialFunctions.Complex.Arg
 import Mathlib.Analysis.SpecialFunctions.Complex.Log
 
-/-!
-# S-MY-FIX2 G2a：revolve 模型的 F 侧 collision interface（沿一个 double *circle* 自交的 immersed disk，`_FIX2`）
-
-`E = ℂ × ℝ`（水平 ℂ + 高度 ℝ），`F(w) = ((19/16 − ‖w‖²) • w, (‖w‖² − 1/4)(‖w‖² − 9/16))`，旋转曲面，轮廓
-`ρ ↦ (r(ρ), z(ρ)) = (ρ (19/16 − ρ²), (ρ² − 1/4)(ρ² − 9/16))`：
-`r(1/2) = r(3/4) = 15/32`，`z(1/2) = z(3/4) = 0`，
-所以半径 `1/2` 与 `3/4` 的两个圆被 `F` 粘在一起——**唯一**的 double circle（纯代数：见 `curve2_collision_cases_FIX2`）。
-`F` 是整个 ℂ 上的多项式映射，在闭单位盘上是 immersion（`ρ = √(19/48)` 的折点处 `z' = 2ρ b'(ρ²) ≠ 0`，
-`b'(19/48) = -1/48`），两张 sheet 的轮廓切向 `(7/16, -5/16)` 与 `(-1/2, 15/32)` 行列式 `25/512 ≠ 0`，横截。
-
-**这个文件证什么 / 不证什么**：F 侧的 collision interface——S4 `rank` / `collar`（F 侧）、S6 的集合侧（碰撞集 =
-两个圆）、S7（所有碰撞都 transverse）、S8（Ico 版 k = 1，弧 = 圆周上两条反向 half-arcs，真证明）。**不证**：
-`T`、`α`（S1–S3、S6 的 `α(子复形)` 形）、thickening `A`/`h`（S5）、`local_product`、`ambient_collar`。
--/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -27,19 +12,14 @@ open scoped Topology Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry
 
-/-- 目标空间 `ℂ × ℝ`（水平 + 高度）。 -/
 abbrev EcR_FIX2 := ℂ × ℝ
 
-/-- `s(w) = ‖w‖²`（坐标形）。 -/
 def sFun_FIX2 (w : ℂ) : ℝ := w.re ^ 2 + w.im ^ 2
 
-/-- 轮廓的高度函数 `b(s) = (s − 1/4)(s − 9/16)`。 -/
 def bFun_FIX2 (s : ℝ) : ℝ := (s - 1 / 4) * (s - 9 / 16)
 
-/-- `b'(s) = 2s − 13/16`。 -/
 def bD_FIX2 (s : ℝ) : ℝ := 2 * s - 13 / 16
 
-/-- revolve 模型。 -/
 def curve2_FIX2 (w : ℂ) : EcR_FIX2 :=
   (((19 / 16 : ℝ) - sFun_FIX2 w) • w, bFun_FIX2 (sFun_FIX2 w))
 
@@ -51,7 +31,6 @@ theorem coef_pos_FIX2 {w : ℂ} (hw : ‖w‖ ≤ 1) : 3 / 16 ≤ (19 / 16 : ℝ
   rw [sFun_eq_FIX2]
   nlinarith [norm_nonneg w]
 
-/-- `s` 的 Fréchet 导数 `h ↦ 2 (re z · re h + im z · im h)`。 -/
 def dsCLM_FIX2 (z : ℂ) : ℂ →L[ℝ] ℝ :=
   (2 * z.re) • Complex.reCLM + (2 * z.im) • Complex.imCLM
 
@@ -59,7 +38,6 @@ theorem dsCLM_apply_FIX2 (z h : ℂ) : dsCLM_FIX2 z h = 2 * (z.re * h.re + z.im 
   simp [dsCLM_FIX2]
   ring
 
-/-- `F` 的 Fréchet 导数。 -/
 def curve2D_FIX2 (z : ℂ) : ℂ →L[ℝ] EcR_FIX2 :=
   (((19 / 16 : ℝ) - sFun_FIX2 z) • ContinuousLinearMap.id ℝ ℂ +
       (-(dsCLM_FIX2 z)).smulRight z).prod (bD_FIX2 (sFun_FIX2 z) • dsCLM_FIX2 z)
@@ -97,7 +75,6 @@ theorem sFun_smul_FIX2 (t : ℝ) (w : ℂ) : sFun_FIX2 (t • w) = t ^ 2 * sFun_
   simp only [sFun_FIX2, Complex.smul_re, Complex.smul_im, smul_eq_mul]
   ring
 
-/-- S4 `rank`：闭盘上 `F` 是 immersion（`s = 19/48` 处 `b' = -1/48 ≠ 0`）。 -/
 theorem curve2D_injective_FIX2 {z : ℂ} (hz : ‖z‖ ≤ 1) : Function.Injective (curve2D_FIX2 z) := by
   rw [injective_iff_map_eq_zero]
   intro h hh
@@ -121,14 +98,12 @@ theorem curve2D_injective_FIX2 {z : ℂ} (hz : ‖z‖ ≤ 1) : Function.Injecti
     simp only [bD_FIX2] at hb
     linarith
 
-/-- S4 `rank`（mfderiv 形）。 -/
 theorem curve2_rank_FIX2 {z : ℂ} (hz : z ∈ closedBall (0 : ℂ) 1) :
     Function.Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, EcR_FIX2) curve2_FIX2 z) := by
   have h := curve2D_injective_FIX2 (mem_closedBall_zero_iff.mp hz)
   rw [← mfderiv_curve2_FIX2] at h
   exact h
 
-/-- 碰撞的刻画（闭盘内）：`F w = F w'` ⇒ `w = w'` 或 `‖w‖ ∈ {1/2, 3/4}` 且 `w'` 在同一条射线上的配对点。 -/
 theorem curve2_collision_cases_FIX2 {w w' : ℂ} (hw : ‖w‖ ≤ 1) (hw' : ‖w'‖ ≤ 1)
     (h : curve2_FIX2 w = curve2_FIX2 w') :
     w = w' ∨ (‖w‖ = 1 / 2 ∧ w' = (3 / 2 : ℝ) • w) ∨ (‖w‖ = 3 / 4 ∧ w' = (2 / 3 : ℝ) • w) := by
@@ -190,7 +165,6 @@ theorem curve2_collision_cases_FIX2 {w w' : ℂ} (hw : ‖w‖ ≤ 1) (hw' : ‖
       calc w' = (16 / 15 : ℝ) • ((15 / 16 : ℝ) • w') := by rw [smul_smul]; norm_num
         _ = (2 / 3 : ℝ) • w := by rw [← h1', smul_smul]; norm_num
 
-/-- 配对（半径 `1/2 ↔ 3/4`）：`‖z‖ = 1/2` ⇒ `F z = F ((3/2) • z)`。 -/
 theorem curve2_pair_FIX2 {z : ℂ} (hz : ‖z‖ = 1 / 2) :
     curve2_FIX2 z = curve2_FIX2 ((3 / 2 : ℝ) • z) := by
   have hs : sFun_FIX2 z = 1 / 4 := by rw [sFun_eq_FIX2, hz]; norm_num
@@ -201,7 +175,6 @@ theorem curve2_pair_FIX2 {z : ℂ} (hz : ‖z‖ = 1 / 2) :
   rw [smul_smul]
   norm_num
 
-/-- 反向配对：`‖z‖ = 3/4` ⇒ `F z = F ((2/3) • z)`。 -/
 theorem curve2_pair'_FIX2 {z : ℂ} (hz : ‖z‖ = 3 / 4) :
     curve2_FIX2 z = curve2_FIX2 ((2 / 3 : ℝ) • z) := by
   have h2 : ‖(2 / 3 : ℝ) • z‖ = 1 / 2 := by
@@ -212,7 +185,6 @@ theorem curve2_pair'_FIX2 {z : ℂ} (hz : ‖z‖ = 3 / 4) :
   rw [smul_smul, e, one_smul] at this
   exact this.symm
 
-/-- S6 的集合侧：闭盘内的碰撞集 = 半径 `1/2` 与 `3/4` 的两个圆。 -/
 theorem curve2_collision_set_FIX2 :
     {z : ℂ | z ∈ closedBall (0 : ℂ) 1 ∧ ∃ w ∈ closedBall (0 : ℂ) 1, w ≠ z ∧
         curve2_FIX2 w = curve2_FIX2 z} =
@@ -259,7 +231,6 @@ theorem curve2_collision_set_FIX2 :
           simp
         exact hz0 ((smul_eq_zero.mp this).resolve_left (by norm_num))
 
-/-- collar（F 侧）：`‖z‖ > 7/8` 处无碰撞。 -/
 theorem curve2_collar_FIX2 {z w : ℂ} (hz : ‖z‖ ≤ 1) (hw : ‖w‖ ≤ 1) (hzn : 7 / 8 < ‖z‖)
     (hF : curve2_FIX2 z = curve2_FIX2 w) : z = w := by
   rcases curve2_collision_cases_FIX2 hz hw hF with h | ⟨h1, _⟩ | ⟨h1, _⟩
@@ -267,7 +238,6 @@ theorem curve2_collar_FIX2 {z w : ℂ} (hz : ‖z‖ ≤ 1) (hw : ‖w‖ ≤ 1)
   · linarith
   · linarith
 
-/-- 满射性对 `(A, B)` 与 `(B, A)` 对称（像 = `ran A + ran B`）。 -/
 theorem coprod_neg_swap_FIX2 {Y : Type*} [AddCommGroup Y] [Module ℝ Y] [TopologicalSpace Y]
     [IsTopologicalAddGroup Y]
     (A B : ℂ →L[ℝ] Y) (h : Function.Surjective (A.coprod (-B))) :
@@ -284,8 +254,6 @@ theorem coprod_neg_swap_FIX2 {Y : Type*} [AddCommGroup Y] [Module ℝ Y] [Topolo
     abel
   simpa [sub_eq_add_neg] using this
 
-/-- 横截性（半径 `1/2 ↔ 3/4`）：配对点处联合微分满射（轮廓切向 `(7/16, -5/16)` 与 `(-1/2, 15/32)`
-行列式 `25/512 ≠ 0`，加上同一个 circle 方向 `i z`）。 -/
 theorem curve2_surjective_aux_FIX2 {z : ℂ} (hz : ‖z‖ = 1 / 2) :
     Function.Surjective
       ((curve2D_FIX2 z).coprod (-(curve2D_FIX2 ((3 / 2 : ℝ) • z)))) := by
@@ -338,7 +306,6 @@ theorem curve2_surjective_aux_FIX2 {z : ℂ} (hz : ‖z‖ = 1 / 2) :
   · simp only [Prod.snd_add, Prod.snd_neg, bD_FIX2]
     linear_combination eq2
 
-/-- 横截性：任意配对点处联合微分满射。 -/
 theorem curve2_surjective_FIX2 {z w : ℂ} (hz : ‖z‖ ≤ 1) (hw : ‖w‖ ≤ 1) (hne : z ≠ w)
     (hF : curve2_FIX2 z = curve2_FIX2 w) :
     Function.Surjective
@@ -359,15 +326,11 @@ theorem curve2_surjective_FIX2 {z w : ℂ} (hz : ‖z‖ ≤ 1) (hw : ‖w‖ �
     refine coprod_neg_swap_FIX2 _ _ ?_
     exact curve2_surjective_aux_FIX2 h3
 
-/-! ## 圆周上的弧：`z ↦ z · exp(i x)` 与弦长公式 -/
-
-/-- 圆周弧 `circArc z x = z · exp (i x)`。 -/
 def circArc_FIX2 (z : ℂ) (x : ℝ) : ℂ := z * Complex.exp (Complex.I * (x : ℂ))
 
 theorem norm_circArc_FIX2 (z : ℂ) (x : ℝ) : ‖circArc_FIX2 z x‖ = ‖z‖ := by
   rw [circArc_FIX2, norm_mul, mul_comm Complex.I, Complex.norm_exp_ofReal_mul_I, mul_one]
 
-/-- 弦长：`‖z e^{ix} − z‖ = ‖z‖ · 2 |sin (x/2)|`。 -/
 theorem norm_circArc_sub_FIX2 (z : ℂ) (x : ℝ) :
     ‖circArc_FIX2 z x - z‖ = ‖z‖ * (2 * |Real.sin (x / 2)|) := by
   have h : circArc_FIX2 z x - z = z * (Complex.exp (Complex.I * (x : ℂ)) - 1) := by
@@ -376,7 +339,6 @@ theorem norm_circArc_sub_FIX2 (z : ℂ) (x : ℝ) :
   rw [h, norm_mul, Complex.norm_exp_I_mul_ofReal_sub_one, Real.norm_eq_abs, abs_mul,
     abs_of_pos (by norm_num : (0 : ℝ) < 2)]
 
-/-- 弧参数的半角 `θ₀ = 2 arcsin (1/24)`（弦长 `‖z‖ / 12`）。 -/
 def theta0_FIX2 : ℝ := 2 * Real.arcsin (1 / 24)
 
 theorem theta0_pos_FIX2 : 0 < theta0_FIX2 := by
@@ -405,7 +367,6 @@ theorem abs_sin_half_FIX2 {x : ℝ} (hx : |x| ≤ Real.pi) :
     rw [h1, h3, abs_neg, abs_of_nonneg
       (Real.sin_nonneg_of_nonneg_of_le_pi (by linarith) (by rw [h1] at hx; linarith))]
 
-/-- `|x| < θ₀ ⇒ |sin (x/2)| < 1/24`。 -/
 theorem abs_sin_lt_FIX2 {x : ℝ} (hx : |x| < theta0_FIX2) : |Real.sin (x / 2)| < 1 / 24 := by
   have hpi := theta0_lt_pi_FIX2
   rw [abs_sin_half_FIX2 (by linarith), ← sin_theta0_FIX2]
@@ -415,7 +376,6 @@ theorem abs_sin_lt_FIX2 {x : ℝ} (hx : |x| < theta0_FIX2) : |Real.sin (x / 2)| 
   · linarith
   · linarith
 
-/-- `|x| ≤ π`、`|sin (x/2)| < 1/24 ⇒ |x| < θ₀`。 -/
 theorem lt_theta0_of_abs_sin_lt_FIX2 {x : ℝ} (hx : |x| ≤ Real.pi)
     (h : |Real.sin (x / 2)| < 1 / 24) : |x| < theta0_FIX2 := by
   by_contra hcon
@@ -430,7 +390,6 @@ theorem lt_theta0_of_abs_sin_lt_FIX2 {x : ℝ} (hx : |x| ≤ Real.pi)
     · linarith
   linarith
 
-/-- `exp (I x) = exp (I y)`、`|x − y| < 2π ⇒ x = y`。 -/
 theorem exp_I_inj_FIX2 {x y : ℝ} (h : Complex.exp (Complex.I * (x : ℂ)) =
     Complex.exp (Complex.I * (y : ℂ))) (hxy : |x - y| < 2 * Real.pi) : x = y := by
   have h1 : Complex.exp (Complex.I * (((x - y : ℝ)) : ℂ)) = 1 := by
@@ -448,7 +407,6 @@ theorem exp_I_inj_FIX2 {x y : ℝ} (h : Complex.exp (Complex.I * (x : ℂ)) =
   rw [hn0, Int.cast_zero, zero_mul] at h2
   linarith
 
-/-- 弦长上界：`|x| < θ₀ ⇒ ‖z e^{ix} − z‖ < ‖z‖ / 12`（`z ≠ 0`）。 -/
 theorem chord_lt_FIX2 {z : ℂ} (hz : z ≠ 0) {x : ℝ} (hx : |x| < theta0_FIX2) :
     ‖circArc_FIX2 z x - z‖ < ‖z‖ / 12 := by
   rw [norm_circArc_sub_FIX2]
@@ -456,7 +414,6 @@ theorem chord_lt_FIX2 {z : ℂ} (hz : z ≠ 0) {x : ℝ} (hx : |x| < theta0_FIX2
   have := abs_sin_lt_FIX2 hx
   nlinarith
 
-/-- 参数化弧 `t ↦ z e^{i c t}`。 -/
 def gam_FIX2 (z : ℂ) (c t : ℝ) : ℂ := circArc_FIX2 z (c * t)
 
 theorem gam_props_FIX2 {z : ℂ} (hz : z ≠ 0) (hz34 : ‖z‖ / 12 ≤ 1 / 16) {c : ℝ}
@@ -505,8 +462,6 @@ theorem gam_props_FIX2 {z : ℂ} (hz : z ≠ 0) (hz34 : ‖z‖ / 12 ≤ 1 / 16)
       exact mul_lt_mul_of_pos_left ht.2 (abs_pos.mpr hc0)
     exact (chord_lt_FIX2 hz hxt).trans_le hz34
 
-/-- 近点引理：`x` 在 `ball z (1/16)`、`‖z‖ = r ∈ {1/2, 3/4}` 且 `x` 有碰撞伙伴 `x'` ⇒ `x` 同半径、
-伙伴是配对点。 -/
 theorem curve2_pair_near_FIX2 {z : ℂ} {r κ : ℝ} (hrκ : (r = 1 / 2 ∧ κ = 3 / 2) ∨
     (r = 3 / 4 ∧ κ = 2 / 3)) (hz : ‖z‖ = r) {x x' : ℂ} (hx : x ∈ ball z (1 / 16))
     (hx' : ‖x'‖ ≤ 1) (hne : x ≠ x') (hF : curve2_FIX2 x = curve2_FIX2 x') :
@@ -566,9 +521,6 @@ theorem abs_sgn2_FIX2 (m : Fin (2 * 1)) : |sgn2_FIX2 m.val| = 1 := by
   have h1 : |sgn2_FIX2 m.val| ^ 2 = 1 := by rw [sq_abs]; exact h
   nlinarith [abs_nonneg (sgn2_FIX2 m.val)]
 
-/-- **S8（Ico 版）**：单位开盘内每个碰撞对 `(z, w)`（半径 `1/2 ↔ 3/4`）有 `k = 1` 的 nodal 数据：
-圆周上两条反向 half-arcs `t ↦ z e^{± i 16 θ₀ t}`，`ρ = 1/16`；Ico 覆盖等式与 `Ioo` 上的联合微分满射
-都是真证明（弧长 `16 θ₀ ρ = θ₀`，弦长 `‖z‖/12` 恰是配对点仍在 `ball w ρ` 里的临界值）。 -/
 theorem curve2_nodal_FIX2 {z w : ℂ} (hz : z ∈ ball (0 : ℂ) 1) (hw : w ∈ ball (0 : ℂ) 1)
     (hne : z ≠ w) (hF : curve2_FIX2 z = curve2_FIX2 w) :
     IsCollisionNodal_FIX2 (E := EcR_FIX2) curve2_FIX2 z w := by
@@ -776,7 +728,6 @@ theorem curve2_nodal_FIX2 {z w : ℂ} (hz : z ∈ ball (0 : ℂ) 1) (hw : w ∈ 
       (Set.disjoint_left.mp hdisj hmaps) (h ▸ hw')
     exact curve2_surjective_FIX2 hz'' hw'1 hne' hF'
 
-/-- S7：闭盘内所有碰撞都 transverse（tangency 顶点集 = ∅）。 -/
 theorem curve2_all_transverse_FIX2 {z w : ℂ} (hz : z ∈ ball (0 : ℂ) 1) (hw : w ∈ ball (0 : ℂ) 1)
     (hne : z ≠ w) (hF : curve2_FIX2 z = curve2_FIX2 w) :
     Function.Surjective
@@ -784,7 +735,6 @@ theorem curve2_all_transverse_FIX2 {z w : ℂ} (hz : z ∈ ball (0 : ℂ) 1) (hw
         (-(show ℂ →L[ℝ] EcR_FIX2 from mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, EcR_FIX2) curve2_FIX2 w))) :=
   curve2_surjective_FIX2 (mem_ball_zero_iff.mp hz).le (mem_ball_zero_iff.mp hw).le hne hF
 
-/-- `F` 是整个 ℂ 上的 `C^∞` 映射（多项式）。 -/
 theorem curve2_contDiff_FIX2 : ContDiff ℝ ∞ curve2_FIX2 := by
   have hre : ContDiff ℝ ∞ (fun w : ℂ => w.re) := Complex.reCLM.contDiff
   have him : ContDiff ℝ ∞ (fun w : ℂ => w.im) := Complex.imCLM.contDiff

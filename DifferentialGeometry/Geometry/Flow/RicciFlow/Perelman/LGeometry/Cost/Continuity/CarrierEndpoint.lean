@@ -6,10 +6,9 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.Appr
 import Mathlib.Topology.Semicontinuity.Basic
 import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Approximation.Ramp
 
-
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle Filter Function MeasureTheory Set
 open scoped ContDiff Manifold Topology Interval
@@ -664,6 +663,6 @@ theorem upperSemicontinuous_lCost_of_carrier_of_scalar_nonneg
   obtain ⟨n, hnmem, hnlt⟩ := ((Frequently.of_forall hqmem).and_eventually hevent).exists
   exact (not_lt_of_ge hnmem) hnlt
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end

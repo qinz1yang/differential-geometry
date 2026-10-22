@@ -12,7 +12,6 @@ import Mathlib.LinearAlgebra.Dimension.Free
 
 noncomputable section
 
-
 open Bundle Set IsManifold ContinuousLinearMap
 open scoped Manifold Topology Bundle ContDiff
 

@@ -7,7 +7,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open DifferentialGeometry.Geometry.Curvature
 open Bundle Filter Set
@@ -521,4 +521,4 @@ theorem lRegularizedInner_deriv
     exact htime.congr_deriv (by ring)
   exact (hasDerivAt_diag F s hFdiff htimeF hspaceF).congr_deriv (by ring)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

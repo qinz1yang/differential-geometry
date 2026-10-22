@@ -1,32 +1,13 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEGaf07Circle
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainGaf07LevelSlim
 
-/-!
-# GAF07: whole stage fibre = whole final fibre (circle), and the slim submersion
-
-Blueprint `master207B.tex`, GAF07 (B:6150–6165): "let `f_j = π_j𝓔^j` and `Θ_j : V_j⁰ → W_j` be
-CGP08's later diffeomorphism … `π_jE = Θ_j f_j` … GAF06 puts every such final preimage inside the
-original threshold-5 chart, where CGP08 puts `f_j(p)` in `V_j⁰`. Injectivity of `Θ_j` then forces
-`f_j(p) = Θ_j⁻¹(w)`. These two inclusions prove equality of the WHOLE stage and final fibres."
-
-* `Gaf02ChainE.gaf07_circle_stage_fibre_GAFC` (circle, BASES' `Θ₁`, `V_i⁰`, `W₁`): for `w ∈ B₁`
-  in the ratio piece of `i` there is `w₀ ∈ V_i⁰` with `Θ₁(w₀) = w`, and the WHOLE stage fibre
-  `f₁⁻¹(w₀)` EQUALS the WHOLE final fibre `(π₁E)⁻¹(w)` (injectivity through the retained circle
-  coordinate on `V_i⁰`, CGP07).
-* `Gaf02Chain.gaf07_slim_submersion_GAFC` (slim, BASES-free): at every `p` whose final slim image
-  `π₃E(p)` lies in the ratio piece of `i`, `p ∈ Y_i` and the adjusted axis coordinate
-  `g_i = R_i⁻¹ proj₀ u_i(π₃E)` has surjective differential (LFR20.1 + `‖Dg_i − Dη_i‖ < c₃`).
-* Consumer `Gaf02ChainEJA.gaf07_circle_stage_fibre_connected_GAFC`: on a chain with (JA) (TCP01
-  range of the packet), every whole stage circle fibre over `B₁` is connected.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -53,9 +34,6 @@ namespace Gaf02ChainE
 variable {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
     εr e T V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-/-- **GAF07, whole stage fibre = whole final fibre, circle stage** (B:6150–6165): for `w ∈ W₁` in
-the ratio piece of `i` there is `w₀ ∈ V_i⁰` with `Θ₁(w₀) = w`, and `f₁⁻¹(w₀) = (π₁E)⁻¹(w)` as WHOLE
-subsets of `M`. -/
 theorem gaf07_circle_stage_fibre_GAFC (C : Gaf02ChainE P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 1000)
     (w : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))
     (hW : w ∈ C.toChain.finalBase_BAS 0)
@@ -111,9 +89,6 @@ variable {P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' 
     T V}
   {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-/-- **GAF07, submersion, slim stage** (B:6092–6093; BASES-free): at every `p` whose final slim
-image `π₃E(p)` lies in the ratio piece of `i` (`v_i > .9R_i`, `‖u_i‖ < 4·10⁵Δ v_i`), `p ∈ Y_i` and
-the adjusted axis coordinate `g_i` has surjective differential at `p`. -/
 theorem gaf07_slim_submersion_GAFC (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 1000)
     (i : P.toLocalChartFamily.slim.finite_centres.toFinset) (p : X)
     (hm : 9 / 10 * ρ i.1 < blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
@@ -182,9 +157,6 @@ namespace Gaf02ChainEJA
 variable {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
     εr e T V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ} {cadj : ℝ}
 
-/-- **Consumer: whole stage circle fibres are connected** (chain with (JA), TCP01 range of the
-packet): for `w ∈ W₁` in the ratio piece of `i`, the stage point `w₀ = Θ₁⁻¹(w) ∈ V_i⁰` has a
-connected WHOLE stage fibre `f₁⁻¹(w₀)`, equal to the whole final fibre. -/
 theorem gaf07_circle_stage_fibre_connected_GAFC (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj)
     (hβ : β 2 ≤ 1 / 10000000) (hd : γ + β 2 < 1 / 10)
     (w : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))

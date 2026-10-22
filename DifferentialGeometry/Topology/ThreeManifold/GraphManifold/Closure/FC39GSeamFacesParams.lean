@@ -6,42 +6,18 @@ import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingDiffeomorph
 import DifferentialGeometry.Topology.Manifold.SmoothModelTransportSource
 import DifferentialGeometry.Topology.PiecewiseLinear.BoundarySurfaceEmbedding
 
-/-!
-# FC39 GROUP G, target `stub_exists_seams_faces` (lane FC39-G-SF): side parametrizations
-
-Steps G0/G2 of the lane sheet (`build-logs/resume/sheet-FC39-G-SF.md`), in the form recorded in
-`build-logs/resume/state-FC39-G-SF.md` (successor design): a side parametrization is NOT obtained
-by inverting the piece map at boundary points. Instead:
-
-* every actual model boundary face `m` of a piece is an open (and compact) subset of the boundary
-  manifold `BoundaryManifold (𝓡∂ 3) P.Piece` (components of a locally connected space are open), so
-  its inclusion `boundaryFaceIncl_GSF P m` is a smooth embedding of a compact boundaryless surface
-  (`isSmoothEmbedding_boundaryFaceIncl_GSF`, through the universe-polymorphic form
-  `isSmoothEmbedding_coe_of_boundary_opens_GSF` of the boundary-surface lemma of
-  `PiecewiseLinear/BoundarySurfaceEmbedding.lean`, there stated for `M : Type`);
-* `isSmoothEmbedding_of_interior_GSF`: a smooth map of a boundaryless manifold into `W.interior`
-  with injective differential that is a topological embedding is a smooth embedding into `W`
-  (route: the recharted interior `interiorSeamModel`);
-* `exists_sideParam_GSF`: given a smooth embedding `param : S → W` of a surface with model `𝓡 2`
-  onto the image `P.map '' m.1 ⊆ W.interior`, the side parametrization is
-  `boundaryFaceIncl ∘ D` with `D` the diffeomorphism of equal ranges
-  (`IsSmoothEmbedding.diffeomorphOfRangeEq`) between `param` and `P.map ∘ boundaryFaceIncl`;
-  `exists_sideParam_torus_GSF` is the same for `Torus` (model `torusModel`), through the linear
-  model change `E¹ × E¹ ≃ E²` (`chartedSpaceTransHomeomorph`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold Topology
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 local instance boundaryNonempty_GSF : Nonempty (HasSmoothBoundary.boundaryH (𝓡∂ 3)) :=
   show Nonempty (EuclideanSpace ℝ (Fin 2)) from inferInstance
@@ -56,12 +32,6 @@ local instance boundarySmooth_GSF {M : Type*} [TopologicalSpace M]
     IsManifold (𝓡 2) ∞ (BoundaryManifold (𝓡∂ 3) M) :=
   BoundaryManifold.isManifold (I := 𝓡∂ 3)
 
-/-! ## Smooth embeddings into the interior of a carrier -/
-
-/-- **Smooth embeddings into the interior of a carrier.** A smooth map from a boundaryless
-manifold into a carrier, with values in the interior, injective differential and a topological
-embedding, is a smooth embedding (the immersion criterion at interior image points,
-`Manifold/ImmersionCriterionInteriorTarget.lean`). -/
 theorem isSmoothEmbedding_of_interior_GSF (W : CompactCarrier.{u}) {ES HS : Type*}
     [NormedAddCommGroup ES] [NormedSpace ℝ ES] [FiniteDimensional ℝ ES] [Nontrivial ES]
     [TopologicalSpace HS] {IS : ModelWithCorners ℝ ES HS} [IS.Boundaryless] {S : Type*}
@@ -72,8 +42,6 @@ theorem isSmoothEmbedding_of_interior_GSF (W : CompactCarrier.{u}) {ES HS : Type
   DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_of_injective_mfderiv_of_interior_GSF
     (by simp) hg hemb hmf hint
 
-/-- A smooth embedding of a compact boundaryless manifold composed with a piece map, landing in
-`W.interior`, is a smooth embedding into `W`. -/
 theorem isSmoothEmbedding_piece_comp_GSF {W : CompactCarrier.{u}} (P : PieceEmbedding W)
     {ES HS : Type*} [NormedAddCommGroup ES] [NormedSpace ℝ ES] [FiniteDimensional ℝ ES]
     [Nontrivial ES] [TopologicalSpace HS] {IS : ModelWithCorners ℝ ES HS} [IS.Boundaryless]
@@ -88,12 +56,6 @@ theorem isSmoothEmbedding_piece_comp_GSF {W : CompactCarrier.{u}} (P : PieceEmbe
   rw [mfderiv_comp z (P.mdifferentiable_map (ζ z)) (hζ.contMDiff.mdifferentiableAt (by simp))]
   exact (P.mfderiv_bijective (ζ z)).injective.comp (hζ.isImmersion.mfderiv_injective (by simp) z)
 
-/-! ## Boundary faces as embedded surfaces -/
-
-/-- Universe-polymorphic form of
-`PiecewiseLinear.isSmoothEmbedding_coe_of_boundary_surface_openPartialHomeomorph`
-(`PiecewiseLinear/BoundarySurfaceEmbedding.lean:15`, stated there for `M : Type`), for the identity
-of an open subset of the boundary manifold. -/
 theorem isSmoothEmbedding_coe_of_boundary_opens_GSF
     {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanHalfSpace 3) M]
     [IsManifold (𝓡∂ 3) ∞ M] (U : TopologicalSpace.Opens (BoundaryManifold (𝓡∂ 3) M))
@@ -173,7 +135,6 @@ section BoundaryFace
 
 variable {W : CompactCarrier.{u}} (P : PieceEmbedding W) (m : ModelBoundaryFace P)
 
-/-- The points of the boundary manifold of a piece lying in the model boundary face `m`. -/
 def boundaryFaceSet_GSF : Set (BoundaryManifold (𝓡∂ 3) P.Piece) :=
   {p | (p : P.Piece) ∈ m.1}
 
@@ -204,11 +165,9 @@ theorem isClosed_boundaryFaceSet_GSF : IsClosed (boundaryFaceSet_GSF P m) := by
   rw [hy]
   exact isClosed_connectedComponent
 
-/-- The face `m` as an open subset of the boundary manifold. -/
 def boundaryFaceOpens_GSF : TopologicalSpace.Opens (BoundaryManifold (𝓡∂ 3) P.Piece) :=
   ⟨boundaryFaceSet_GSF P m, isOpen_boundaryFaceSet_GSF P m⟩
 
-/-- The inclusion of the face `m` into the piece. -/
 def boundaryFaceIncl_GSF : boundaryFaceOpens_GSF P m → P.Piece :=
   fun x => ((x : BoundaryManifold (𝓡∂ 3) P.Piece) : P.Piece)
 
@@ -239,11 +198,6 @@ theorem range_boundaryFaceIncl_GSF : range (boundaryFaceIncl_GSF P m) = m.1 := b
 
 end BoundaryFace
 
-/-! ## Side parametrizations -/
-
-/-- **The side parametrization, model `𝓡 2`.** A smooth embedding `param` of a surface onto the
-image of a model boundary face, inside `W.interior`, factors through the piece as a smooth
-embedding onto the face. -/
 theorem exists_sideParam_GSF {W : CompactCarrier.{u}} (P : PieceEmbedding W)
     (m : ModelBoundaryFace P) {S : Type*} [TopologicalSpace S]
     [ChartedSpace (EuclideanSpace ℝ (Fin 2)) S] [IsManifold (𝓡 2) ∞ S]
@@ -273,12 +227,10 @@ theorem exists_sideParam_GSF {W : CompactCarrier.{u}} (P : PieceEmbedding W)
     change boundaryFaceIncl_GSF P m (D (D.symm y)) = _
     rw [Diffeomorph.apply_symm_apply]
 
-/-- The linear model change `E¹ × E¹ ≃ E²` of the torus model. -/
 def torusModelLinearEquiv_GSF :
     (EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)) ≃L[ℝ] EuclideanSpace ℝ (Fin 2) :=
   ContinuousLinearEquiv.ofFinrankEq (by simp)
 
-/-- The homeomorphism of model spaces of the torus model change. -/
 def torusModelHomeomorph_GSF :
     ModelProd (EuclideanSpace ℝ (Fin 1)) (EuclideanSpace ℝ (Fin 1)) ≃ₜ EuclideanSpace ℝ (Fin 2) :=
   torusModelLinearEquiv_GSF.toHomeomorph
@@ -288,7 +240,6 @@ theorem torusModelHomeomorph_compat_GSF
     (𝓡 2) (torusModelHomeomorph_GSF y) = torusModelLinearEquiv_GSF (torusModel y) :=
   rfl
 
-/-- **The side parametrization, the torus.** -/
 theorem exists_sideParam_torus_GSF {W : CompactCarrier.{u}} (P : PieceEmbedding W)
     (m : ModelBoundaryFace P) {param : Torus → W.Carrier}
     (hparam : IsSmoothEmbedding torusModel W.model ∞ param)
@@ -310,4 +261,4 @@ theorem exists_sideParam_torus_GSF {W : CompactCarrier.{u}} (P : PieceEmbedding 
     torusModel (𝓡 2) torusModelHomeomorph_GSF torusModelLinearEquiv_GSF
     torusModelHomeomorph_compat_GSF (𝓡∂ 3)).mp hψ
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

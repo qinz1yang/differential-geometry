@@ -1,34 +1,16 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryHypMoves
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatReduce
-
-/-!
-# Reduction of a hyperbolic closed triangle fold to the doubled triangle
-
-Lane B3c (design `docs/geometrization/handoffs/20261004-design-b3c-hyperbolic-rows.md`, §3; the
-hyperbolic analogue of B3's `ClosedTriangleGeometryFlatReduce`, both rows at once). Every point `y`
-of the fold domain is related by the local composite relation to a point over a vertex `v₁`, `v₂`,
-`0`, or over the triangle minus its vertices, or over the mirrored triangle minus its vertices
-(`exists_foldRel_reduced`): in a vertex disc a power of the screw of the vertex turns the Möbius
-coordinate into the window `[a, a + 2θ)` (`exists_rot_window`), which is the triangle sector and
-the adjacent mirrored sector (`mem_triangle_of_discOne`, …: on the unit disc the side functions
-are positive multiples of the imaginary parts of the rotated coordinates); on the mirrored disc
-about `v̄₁` the inverse of `S₃` moves to the disc about `v₁`; a wall patch point outside the
-triangle reflects into the open triangle, and the matching side pairing (`S₃` for wall 1, `S₂⁻¹`
-for wall 2) moves it into the mirrored open triangle.
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryHypMoves
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatReduce
 
 set_option autoImplicit false
 
 noncomputable section
 open Set Complex
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold GC.Geometry
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Geometry
 open scoped Topology ComplexConjugate ContDiff Manifold
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace ClosedTriangle
 
@@ -487,4 +469,4 @@ end Hyp
 
 end ClosedTriangle
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

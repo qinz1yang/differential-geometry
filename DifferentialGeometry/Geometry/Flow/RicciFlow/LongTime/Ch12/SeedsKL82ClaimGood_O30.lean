@@ -1,14 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SeedsKL82ClaimSelVol_O30
 
-/-!
-# CH12-O30, G3c: monotonicity of the window claim (C) in the window start
-
-Source: corrected w-dependent local variant of KL 82.1 / Perelman II.6.5; not a verbatim
-transcription.  The claim on `(s, top]` with base `s` implies the claim on `(s', top]` with base
-`s'` for `s ≤ s'`, because `(v − s)⁻¹ ≤ (v − s')⁻¹`.  This is the `hmono` input of
-`exists_late_bad_start_O30`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -16,13 +7,12 @@ noncomputable section
 open Set Manifold DifferentialGeometry
   DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
   DifferentialGeometry.Geometry.Collapse
-  DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+  DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- The window claim (C) is monotone in the window start. -/
 theorem kl82_good_mono_O30 (H : ObservedHistory.{u}) (top a : Icc (0 : ℝ) H.horizon)
     (hat : a ≤ top) {x0 : (H.stageAt top).Carrier}
     (X : BackwardPointTrace H (H.activeStage a) (H.activeStage top)
@@ -47,4 +37,4 @@ theorem kl82_good_mono_O30 (H : ObservedHistory.{u}) (top a : Icc (0 : ℝ) H.ho
   have h3 := mul_le_mul_of_nonneg_left h2 hB₀
   linarith
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

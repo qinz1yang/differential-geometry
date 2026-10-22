@@ -2,9 +2,10 @@ import Mathlib.Algebra.Order.Floor.Ring
 import Mathlib.Algebra.Order.Archimedean.Real.Basic
 import Mathlib.Order.Monotone.Basic
 import Mathlib.Tactic.NormNum
+
 set_option autoImplicit false
 noncomputable section
-namespace GC.GeneralFlow
+namespace DifferentialGeometry.RicciFlow.Surgery
 
 def prefixBudget (b : ℕ → ℝ) : ℕ → ℝ
   | 0 => min (1 / 2) (b 0 / 2)
@@ -69,4 +70,4 @@ theorem commonProfile_two_registers {b c : ℕ → ℝ}
   exact ⟨h₀.trans_le (min_le_left _ _), h₀.trans_le (min_le_right _ _),
     h₁.trans_le (min_le_left _ _), h₁.trans_le (min_le_right _ _)⟩
 
-end GC.GeneralFlow
+end DifferentialGeometry.RicciFlow.Surgery

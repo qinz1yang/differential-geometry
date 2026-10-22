@@ -33,9 +33,6 @@ private theorem slit_map_closedBall {R : ℝ} (hR : 0 < R) :
   · rw [scaledSlitMap_eq_self_of_notMem hr.ne' hs]
     exact hz
 
-/-- The old map outside the square and the actual paired slit composite on the
-square glue on a finite closed cover. This uses no continuity of the raw slit
-map across its internal cut. -/
 private theorem slit_composite_lipschitz_ball {Y : Type*} [PseudoEMetricSpace Y]
     {f : ℂ → Y} {R : ℝ} (hR : 0 < R) {K : ℝ≥0}
     (hf : LipschitzOnWith K f (Metric.closedBall (0 : ℂ) R))
@@ -112,11 +109,6 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-/-- Construct the literal finite-slit disk in the same original source patch.
-The single supplied straightening is only Lipschitz at the center. The chart
-used for global pasting is the original C1 inverse coordinate and a dilation.
-The output records the exact area subtraction identity; its finite-piece area
-equality and the later fold shortening are separate receiving statements. -/
 theorem exists_actual_branch_slit_filling
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (u : C(closedDisk, M))
     {L : ℝ≥0} (huLip : ∀ z w, riemannianEDistOf g (u z) (u w) ≤

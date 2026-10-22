@@ -8,7 +8,6 @@ import Mathlib.Analysis.Normed.Operator.Bilinear
 import Mathlib.Analysis.Normed.Operator.NormedSpace
 import Mathlib.Analysis.InnerProductSpace.Basic
 
-
 noncomputable section
 
 open Bundle Set IsManifold ContinuousLinearMap Filter

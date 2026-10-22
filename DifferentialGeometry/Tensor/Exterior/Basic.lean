@@ -12,7 +12,6 @@ import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
 
 noncomputable section
 
-
 open Bundle Set ContinuousAlternatingMap Function Filter
 open scoped Topology Manifold ContDiff Bundle
 

@@ -1,12 +1,13 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.TerminalTimeTranslation
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.ActualEventGeometry
+
 set_option autoImplicit false
 noncomputable section
 open Set Manifold
 open scoped Manifold ContDiff
-namespace GC.GeneralFlow
+namespace DifferentialGeometry.RicciFlow.Surgery
 open DifferentialGeometry
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 private theorem transfer_old_metric {P Q D N : OrientedThreeStage.{u}}
@@ -76,7 +77,7 @@ theorem translated_event_actual_geometry {P Q : OrientedThreeStage.{u}} {a s : ‚
     (E : RetainedCoreEvent P Q a s) (c : ‚Ñù)
     (hb : E.transition.boundaryFrameReversing)
     (hd : E.toMetricCutCapEvent.poincareStandardDiscarded) :
-    GC.Surgery.ActualMetricEventGeometry (translate_retained_event E c).toMetricCutCapEvent :=
-  GC.Surgery.actual_metric_event_geometry (translate_retained_event E c).toMetricCutCapEvent hb hd
+    DifferentialGeometry.RicciFlow.Surgery.ActualMetricEventGeometry (translate_retained_event E c).toMetricCutCapEvent :=
+  DifferentialGeometry.RicciFlow.Surgery.actual_metric_event_geometry (translate_retained_event E c).toMetricCutCapEvent hb hd
 
-end GC.GeneralFlow
+end DifferentialGeometry.RicciFlow.Surgery

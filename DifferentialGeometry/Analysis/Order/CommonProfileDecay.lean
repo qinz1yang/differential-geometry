@@ -7,7 +7,7 @@ set_option autoImplicit false
 open Filter
 open scoped Topology
 
-namespace GC.GeneralFlow
+namespace DifferentialGeometry.RicciFlow.Surgery
 
 theorem commonProfile_tendsto_zero {b : ℕ → ℝ}
     (hb : ∀ n, 0 < b n)
@@ -37,4 +37,4 @@ theorem exists_decaying_commonProfile {b : ℕ → ℝ} (hb : ∀ n, 0 < b n) :
   obtain ⟨h₀, h₁⟩ := commonProfile_interval_budgets ha n t ht
   exact ⟨h₀.trans_le (min_le_left _ _), h₁.trans_le (min_le_left _ _)⟩
 
-end GC.GeneralFlow
+end DifferentialGeometry.RicciFlow.Surgery

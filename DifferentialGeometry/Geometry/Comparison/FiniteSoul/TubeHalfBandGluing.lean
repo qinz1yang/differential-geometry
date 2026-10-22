@@ -4,27 +4,6 @@ import Mathlib.Topology.Instances.AddCircle.Defs
 import Mathlib.Analysis.Normed.Module.Basic
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 
-/-!
-# Gluing a calibrated tube to a half-infinite band product (S6 gluing kernel, disposition D7)
-
-Package CM-S (finite soul), lane CMS-T, part C (S6 as a HOMEOMORPHISM). Pure topology.
-
-Data on both sides: continuous "distance" functions `ρ : P → ℝ` (the model) and `η : M → ℝ`, a
-gluing level `0 < a < ε`,
-* a calibrated tube `T : {ρ < ε} ≃ₜ {η < ε}` with `η ∘ T = ρ`;
-* half-band products `{ρ = a} × [a, ∞) ≃ₜ {ρ ≥ a}` and `{η = a} × [a, ∞) ≃ₜ {η ≥ a}` that are the
-  identity on the level `a` and carry the second coordinate to the distance.
-
-* `exists_continuous_tube_halfBand_glue`: one direction of the glued map (pasting on the closed
-  pieces `{ρ ≤ a}` and `{ρ ≥ a}`, which meet in the level `a` where both pieces agree).
-* `exists_homeomorph_tube_halfBand_glue`: `P ≃ₜ M`, calibrated (`η ∘ F = ρ`) and equal to the tube
-  on `{ρ ≤ a}`.
-* `exists_scaling_halfBand_product`: the model half-band product from a scaling action with
-  `ρ (scale t p) = t ρ p` (`p ↦ (scale (a / ρ p) p, ρ p)`).
-* `exists_smul_sqrt_halfBand_product` (a normed space with `ρ v = √(B v v)`, e.g. `(T_x M, g_x)`)
-  and `exists_cylinder_halfBand_product` (`AddCircle 1 × ℝ` with `ρ = |h|`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -38,10 +17,6 @@ section Glue
 variable {P M : Type*} [TopologicalSpace P] [TopologicalSpace M] {ρ : P → ℝ} {η : M → ℝ}
   {a ε : ℝ}
 
-/-- **One direction of the gluing.** From a continuous tube map on `{ρ < ε}`, a continuous level
-map `L` agreeing with it, the model half-band product `eP` and a continuous half-band map `eM`
-fixing the level `a`, a continuous `F : P → M` that is the tube on `{ρ ≤ a}` and is
-`eP (z, s) ↦ eM (L z, s)` on `{ρ ≥ a}`. -/
 theorem exists_continuous_tube_halfBand_glue (hρ : Continuous ρ) (haε : a < ε)
     (T : {p // ρ p < ε} → M) (hT : Continuous T)
     (L : {p // ρ p = a} → {y // η y = a}) (hL : Continuous L)
@@ -76,7 +51,6 @@ theorem exists_continuous_tube_halfBand_glue (hρ : Continuous ρ) (haε : a < �
       funext fun q => dite_eq_left q.2
     rw [he]
     exact hG₀c.comp (continuous_subtype_val.subtype_mk _)
-  -- on the level `a` the outer piece is the tube
   have hG₀lev : ∀ p (h : a ≤ ρ p) (hp : ρ p < ε), ρ p = a → G₀ ⟨p, h⟩ = T ⟨p, hp⟩ := by
     intro p h hp hpa
     set w := eP.symm ⟨p, h⟩ with hw
@@ -127,9 +101,6 @@ theorem exists_continuous_tube_halfBand_glue (hρ : Continuous ρ) (haε : a < �
   have hq : (⟨(eP (z, s) : P), hmem⟩ : {p // ρ p ∈ Ici a}) = eP (z, s) := Subtype.coe_eta _ _
   rw [hq, eP.symm_apply_apply]
 
-/-- **S6 gluing kernel.** A calibrated tube `{ρ < ε} ≃ₜ {η < ε}` and half-band products on both
-sides (identity on the level `a < ε`, second coordinate = distance) glue to a calibrated
-homeomorphism `P ≃ₜ M` that is the tube on `{ρ ≤ a}`. -/
 theorem exists_homeomorph_tube_halfBand_glue (hρ : Continuous ρ) (hη : Continuous η)
     (haε : a < ε) (T : {p // ρ p < ε} ≃ₜ {y // η y < ε}) (hT : ∀ p, η (T p) = ρ p)
     (eP : ({p // ρ p = a} × Ici a) ≃ₜ {p // ρ p ∈ Ici a}) (heP : ∀ z, ρ (eP z) = z.2)
@@ -163,7 +134,6 @@ theorem exists_homeomorph_tube_halfBand_glue (hρ : Continuous ρ) (hη : Contin
   obtain ⟨F₂, hF₂c, hF₂T, hF₂e⟩ := exists_continuous_tube_halfBand_glue hη haε
     (fun y => (T.symm y : P)) (continuous_subtype_val.comp T.symm.continuous) L' hL'c
     (fun _ => rfl) eM heM heM0 eP eP.continuous heP0
-  -- points of the closed outer pieces are images of the half-band products
   have hPout : ∀ p, a ≤ ρ p → ∃ w, (eP w : P) = p := fun p h =>
     ⟨eP.symm ⟨p, h⟩, by rw [eP.apply_symm_apply]⟩
   have hMout : ∀ y, a ≤ η y → ∃ w, (eM w : M) = y := fun y h =>
@@ -217,8 +187,6 @@ end Glue
 
 section Radial
 
-/-- **Model half-band product from a scaling.** If `ρ (scale t p) = t ρ p` for `t ≥ 0`, then for
-`a > 0`, `(z, s) ↦ scale (s / a) z` is a homeomorphism `{ρ = a} × [a, ∞) ≃ₜ {ρ ≥ a}`. -/
 theorem exists_scaling_halfBand_product {P : Type*} [TopologicalSpace P] {ρ : P → ℝ}
     (hρ : Continuous ρ) (scale : ℝ → P → P) (hscale : Continuous (fun q : ℝ × P => scale q.1 q.2))
     (hscale1 : ∀ p, scale 1 p = p) (hscale_mul : ∀ s t p, scale s (scale t p) = scale (s * t) p)
@@ -263,8 +231,6 @@ theorem exists_scaling_halfBand_product {P : Type*} [TopologicalSpace P] {ρ : P
   · change scale (a / a) (z : P) = z
     rw [div_self ha.ne', hscale1]
 
-/-- **The model `(V, √(B v v))`**: for a continuous bilinear form `B` on a normed space, radial
-scaling gives `{√(B v v) = a} × [a, ∞) ≃ₜ {√(B v v) ≥ a}` (`(z, s) ↦ (s / a) • z`). -/
 theorem exists_smul_sqrt_halfBand_product {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
     (B : V →L[ℝ] V →L[ℝ] ℝ) {a : ℝ} (ha : 0 < a) :
     ∃ e : ({v // Real.sqrt (B v v) = a} × Ici a) ≃ₜ {v // Real.sqrt (B v v) ∈ Ici a},
@@ -279,8 +245,6 @@ theorem exists_smul_sqrt_halfBand_product {V : Type*} [NormedAddCommGroup V] [No
         ring
       rw [hB, Real.sqrt_mul (mul_self_nonneg t), Real.sqrt_mul_self ht]) ha
 
-/-- **The model `AddCircle 1 × ℝ` with `ρ = |h|`**: `(z, s) ↦ (z.1, (s / a) z.2)` is a
-homeomorphism `{|h| = a} × [a, ∞) ≃ₜ {|h| ≥ a}`. -/
 theorem exists_cylinder_halfBand_product {a : ℝ} (ha : 0 < a) :
     ∃ e : ({q : AddCircle (1 : ℝ) × ℝ // |q.2| = a} × Ici a) ≃ₜ
         {q : AddCircle (1 : ℝ) × ℝ // |q.2| ∈ Ici a},

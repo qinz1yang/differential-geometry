@@ -8,7 +8,7 @@ open Set Function Manifold
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -68,4 +68,4 @@ theorem coreInclusion_isSmoothEmbedding_of_diffeomorph_opens {P Q D N : Oriented
 
 end SmoothCutCapTransition
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

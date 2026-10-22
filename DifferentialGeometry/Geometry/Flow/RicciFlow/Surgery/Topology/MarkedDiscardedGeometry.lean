@@ -1,8 +1,9 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DiscardedComponentGeometry
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.MarkedReconstruction
-namespace GC.Surgery
+
+namespace DifferentialGeometry.RicciFlow.Surgery
 open DifferentialGeometry DifferentialGeometry.Topology
-open GC.Geometry
+open DifferentialGeometry.Geometry
 set_option autoImplicit false
 noncomputable section
 universe u
@@ -74,4 +75,4 @@ theorem terminal_reconstruction_has_geometric_slot
   · exact ⟨R,hR,s,hd⟩
 
 end
-end GC.Surgery
+end DifferentialGeometry.RicciFlow.Surgery

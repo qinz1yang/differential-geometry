@@ -3,15 +3,6 @@ import DifferentialGeometry.Topology.LoopSpace.Lipschitz
 import DifferentialGeometry.Geometry.Metric.CompactSourceCurves
 import DifferentialGeometry.Geometry.Metric.SmoothLipschitz
 
-
-
-
-
-
-
-
-
-
 noncomputable section
 
 open Set Function ContinuousMap Manifold Bundle DifferentialGeometry

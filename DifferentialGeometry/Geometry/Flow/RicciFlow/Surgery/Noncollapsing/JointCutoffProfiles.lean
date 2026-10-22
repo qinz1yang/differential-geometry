@@ -1,9 +1,10 @@
 import DifferentialGeometry.Analysis.Order.CommonProfile
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoff
+
 set_option autoImplicit false
 noncomputable section
-namespace GC.GeneralFlow
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 theorem exists_two_register_cutoff_parameters
@@ -34,4 +35,4 @@ theorem exists_two_register_cutoff_parameters
   exact ⟨(R.delta_le α).trans_lt hb₀, (R.delta_le α).trans_lt hc₀,
     (R.delta_le α).trans_lt hb₁, (R.delta_le α).trans_lt hc₁⟩
 
-end GC.GeneralFlow
+end DifferentialGeometry.RicciFlow.Surgery

@@ -1,14 +1,10 @@
 import DifferentialGeometry.Analysis.Elliptic.Euclidean.MaximumPrinciple
 import Mathlib.Analysis.Complex.Basic
 
-
-
 open Filter
 open scoped Topology
 
 namespace DifferentialGeometry.Analysis
-
-
 
 theorem differential_laplacian_at_nonnegative_zero {f : ℂ → ℝ} {z : ℂ}
     (hf : ContDiffAt ℝ 2 f z) (hn : ∀ᶠ q in 𝓝 z, 0 ≤ f q) (hz : f z = 0) :

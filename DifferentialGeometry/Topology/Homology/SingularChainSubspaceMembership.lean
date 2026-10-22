@@ -10,7 +10,7 @@ universe u
 
 namespace DifferentialGeometry.Topology
 
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {X : Type u} [TopologicalSpace X]
 

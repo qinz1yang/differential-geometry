@@ -9,7 +9,7 @@ noncomputable section
 open Bundle Manifold Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -177,7 +177,7 @@ theorem hasExtinctObservationTower_of_hasExtinctRetainedCoreTower
     (g : SmoothRiemannianMetric (𝓡 3) M.Carrier)
     (h : HasExtinctRetainedCoreTower M g) : hasExtinctObservationTower M g := by
   obtain ⟨T, hbfr, hctrl, hlevel⟩ := h
-  exact DifferentialGeometry.PDE.RicciFlow.Surgery.hasExtinctObservationTower_of_retainedCoreTower_cutCap
+  exact DifferentialGeometry.RicciFlow.Surgery.hasExtinctObservationTower_of_retainedCoreTower_cutCap
     M g T hbfr hctrl (T.towerExtinct_toObservationTower_of_hasExtinctionLevel hlevel)
 
 theorem exists_pos_hasControlledExtinctionWithin_of_hasExtinctRetainedCoreHistory
@@ -191,7 +191,7 @@ theorem exists_pos_hasControlledExtinctionWithin_of_hasExtinctRetainedCoreHistor
   have hn : 0 < H.eventCount := H.eventCount_pos_of_final_empty A hempty
   refine ⟨H.time (Fin.last H.eventCount),
     ObservedHistory.last_time_pos (H := H.toHistory) hn, ?_⟩
-  exact DifferentialGeometry.PDE.RicciFlow.Surgery.hasControlledExtinctionWithin_of_observedHistory
+  exact DifferentialGeometry.RicciFlow.Surgery.hasControlledExtinctionWithin_of_observedHistory
     (OrientedThreeStage.ofClosedOrientedManifold M.toClosedOrientedManifold) g H.toHistory A
     (fun i => ((H.coreEvent i).toMetricCutCapEvent_hasCutCapCompletion (hbfr i)).some)
     (fun i => (H.coreEvent i).toMetricCutCapEvent_coreInclusionIsSmoothEmbedding)
@@ -242,4 +242,4 @@ theorem exists_retainedCoreHistory_extinctAtTime_of_isEmpty (P : OrientedThreeSt
     (fun i => Fin.elim0 (Fin.cast (RetainedCoreObservationTower.empty_eventCount P g n) i)),
     ht⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

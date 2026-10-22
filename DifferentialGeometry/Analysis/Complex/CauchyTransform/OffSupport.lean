@@ -11,11 +11,8 @@ open scoped Topology ContDiff Convolution
 
 namespace DifferentialGeometry.Analysis
 
-
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F] [CompleteSpace F]
 
-/-- The density is extended by zero solely for integration. No continuity
-across the original disk boundary is asserted or used. -/
 private def diskZeroExtension {a : ℂ} {R : ℝ} (f : C(closedBall a R, F)) (z : ℂ) : F := by
   classical
   exact if hz : z ∈ closedBall a R then f ⟨z, hz⟩ else 0
@@ -67,9 +64,6 @@ private theorem convolution_diskZeroExtension {a : ℂ} {R : ℝ}
     change k (z - (w : ℂ)) • diskZeroExtension f w = k (z - (w : ℂ)) • f w
     rw [diskZeroExtension_coe]
 
-/-- A compact smooth modification of `1/z` agrees with the genuine kernel on
-an annulus. The inner cutoff removes the singularity; no differentiability
-of a zero-extended density is required by this construction. -/
 private theorem exists_smooth_compact_inverse_kernel {d L : ℝ}
     (hd : 0 < d) (hL : 0 < L) :
     ∃ k : ℂ → ℂ, ContDiff ℝ ∞ k ∧ HasCompactSupport k ∧
@@ -105,10 +99,6 @@ private theorem exists_smooth_compact_inverse_kernel {d L : ℝ}
   simp only [k, ho, hi, Complex.ofReal_one, Complex.ofReal_zero, sub_zero, one_mul]
 
 omit [CompleteSpace F] in
-/-- The SAME ambient Cauchy integral is smooth at every point outside the
-compact image of the actual density's support. This is the regularity of the
-far term in an interior cutoff argument. Neither positive radius nor a
-smooth density extension across the original circle is assumed. -/
 theorem contDiffAt_ambientCauchyIntegral_off_support {a : ℂ} {R : ℝ}
     (f : C(closedBall a R, F)) {q : ℂ}
     (hq : q ∉ ((↑) : closedBall a R → ℂ) '' tsupport f) :

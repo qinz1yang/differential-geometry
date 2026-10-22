@@ -1,31 +1,10 @@
 import DifferentialGeometry.Geometry.Thurston.EquivariantRoundMetricA5Background
 import DifferentialGeometry.Geometry.Curvature.DimensionTwo.RicciScalar
-import
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Evolution.SolutionHeatEquation
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Evolution.SolutionHeatEquation
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Regularity.Norm
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.JointRegularity
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SurfaceEntropyDerivative
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.HigherDerivativeReaction
-
-/-!
-# Derivative decay of the normalised scalar curvature along a surface flow
-
-Chapter 7, surface lemma U1, route (a), step a5.3 D (lane U1C; design D18,
-`docs/geometrization/handoffs/20261004-design-u1-a5-potential-gauge.md`, and review 18 §2).
-
-* `covStep_metricRm04_apply_of_finrank_two`, `normSq0S_covStep_metricRm04_of_finrank_two`: in
-  dimension two `Rm = (R / 2) (g ⊙ g)` and `∇g = 0` give `∇Rm = (dR / 2) ⊗ (g ⊙ g)`, hence
-  `|∇Rm|² = |∇R|²` (the order-one case of the two-dimensional identity `|∇^q Rm| = |∇^q R|`).
-* `surfaceFlow_scalar_derivative_decay`: if `|R · 2 (Tm - t) - 2| ≤ C (Tm - t)^δ` on `[0, Tm)`,
-  then every normalised curvature derivative `(2 (Tm - t))^(q + 3) |∇^(q + 1) Rm|²` is
-  `O((Tm - t)^(2 δ))` on every terminal interval. The family `u₀ = (R̂ - 2)²`,
-  `u_q = (2 (Tm - t))^(q + 2) |∇^q Rm|²` (`q ≥ 1`) satisfies the linear tower of review 18 §2,
-  `∂ₜ u_q ≤ Δ u_q + (-2 u_{q+1} + C_q Σ_{j ≤ q} u_j) / (2 (Tm - t))`: order zero from
-  `∂ₜ R = Δ R + R²` and `|∇Rm|² = |∇R|²`, orders `q ≥ 1` from the curvature tower
-  `towerHeatBoundOn_of_solution` with the a5.1 bounds
-  (`surfaceFlow_normalized_curvatureDerivative_bound`) on the reaction factors.
-  `flow_linear_tower_decay` then propagates the rate of `u₀`.
--/
 
 set_option autoImplicit false
 
@@ -34,13 +13,13 @@ noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open DifferentialGeometry.Analysis.Parabolic
 open Set
 open scoped Manifold ContDiff
 
-namespace GC.Geometry
+namespace DifferentialGeometry.Geometry
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -559,5 +538,4 @@ theorem surfaceFlow_scalar_derivative_decay [ConnectedSpace M] (hdim : Module.fi
   obtain ⟨K, hK⟩ := hdec (q + 1)
   exact ⟨K, 2 * δ, by positivity, fun t ht x => hK t ht x⟩
 
-
-end GC.Geometry
+end DifferentialGeometry.Geometry

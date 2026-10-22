@@ -3,7 +3,6 @@ import Mathlib.Topology.Separation.Regular
 import Mathlib.Topology.Algebra.MetricSpace.Lipschitz
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 
-
 noncomputable section
 
 open Bundle Filter Manifold Set

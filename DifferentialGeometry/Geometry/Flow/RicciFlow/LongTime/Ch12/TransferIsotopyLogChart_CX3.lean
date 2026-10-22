@@ -3,13 +3,11 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.TransferIsotop
 
 set_option autoImplicit false
 
-/-! # CH12-CX3: chartwise smooth cutoff logarithms -/
-
 noncomputable section
 open scoped Manifold ContDiff Topology ENNReal
 open Set Function Bundle Filter Metric
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 open DifferentialGeometry DifferentialGeometry.Geometry.Riemannian
   DifferentialGeometry.Geometry.Riemannian.Exponential
 
@@ -125,8 +123,6 @@ theorem cutoffLogCoord_zero_CX3 (c : M) (χ : M → ℝ) {x : E}
     (zeroSection E (TangentSpace I) ((extChartAt I c).symm x))).2 = 0
   rw [(trivializationAt E (TangentSpace I) c).zeroSection (R := ℝ) hp]
 
-/-- Uniform control of the metric length follows from continuity of the bundle
-map, separately from its coordinate derivatives. -/
 theorem exists_cutoffLog_length_bound_CX3 (c : M) {N : Set (M × M)} (hN : IsOpen N)
     (hdiag : ∀ p : M, (p, p) ∈ N)
     (hlog : ContMDiffOn (I.prod I) I.tangent ∞ (transferLog_CX3 g hEnorm) N)
@@ -153,4 +149,4 @@ theorem exists_cutoffLog_length_bound_CX3 (c : M) {N : Set (M × M)} (hN : IsOpe
       exact hε⟩)
   exact ⟨δ, hδ, fun x hx w hw => hsub ⟨hx, by simpa only [mem_closedBall, dist_zero_right] using hw⟩⟩
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

@@ -3,7 +3,6 @@ import DifferentialGeometry.Geometry.Metric.RicciSoliton.Defs
 import Mathlib.Analysis.Calculus.FDeriv.CompCLM
 import Mathlib.LinearAlgebra.Basis.Bilinear
 
-
 noncomputable section
 
 open Bundle Manifold Set

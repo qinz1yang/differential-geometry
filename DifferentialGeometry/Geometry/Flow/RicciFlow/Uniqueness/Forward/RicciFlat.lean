@@ -2,7 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.NoncompactRicciFla
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle Manifold Set DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff BigOperators
@@ -62,4 +62,4 @@ theorem metric_eq_initial_of_ricci_flat_of_complete_forward_uniqueness
     exact ⟨C, hC, fun t ht x => hCb x⟩
   exact hunique S S₀ hbound hbound₀ rfl
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

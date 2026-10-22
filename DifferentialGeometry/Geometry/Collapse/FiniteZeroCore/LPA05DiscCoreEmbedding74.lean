@@ -3,24 +3,6 @@ import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingDiffeomorph
 import DifferentialGeometry.Topology.Manifold.SmoothModelTransportTarget
 import DifferentialGeometry.Topology.Manifold.SmoothModelTransport
 
-/-!
-# Draft 74, G32: a disc core carried back to the source is a smooth embedding
-
-Lane C14-REG-CHAIN (by S-REG-CHAIN3), G32. LPA05's sublevel clauses (`PointSoulCoreSublevel` and
-its four siblings) carry a sublevel `A` of the original source `X` by an ambient partial
-diffeomorphism `Ψ : X ⇀ Nc` onto a disc core `D_T = {‖(D⁻¹ ·).2‖ ≤ T}` of the model `Nc`. The
-model `Nc` is only a charted space (`ChartedSpace E3 Nc`, no `IsManifold`), so the inclusion of
-the core into `Nc` cannot be called an embedding; but the composite into `X` can:
-
-* `discCore_comp_isSmoothEmbedding_R74`: `y ↦ Ψ⁻¹ y : D_T → X` is a smooth embedding for the
-  core's boundary charts (model `morseModelWithCornersHalfSpace`), whenever `D_T ⊆ Ψ.target`.
-  Route: the regular-sublevel embedding of the closed disc bundle into its total space
-  (`isSmoothEmbedding_sublevel_val`), precomposed with the pull-back diffeomorphism of the core,
-  seen in the total space with the model `𝓘(ℝ, E3)` (model change by a linear equivalence), then
-  the partial diffeomorphism `Ψ⁻¹ ∘ D` into the manifold `X`
-  (`isSmoothEmbedding_comp_partialDiffeomorph`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -55,7 +37,6 @@ variable {EB F : Type} [NormedAddCommGroup EB] [NormedSpace ℝ EB]
   {X : Type} [TopologicalSpace X] [ChartedSpace E3 X] [IsManifold I3 ∞ X]
   {N : Type} [TopologicalSpace N] [ChartedSpace E3 N]
 
-/-- The core inclusion into the total space (`x ↦ D⁻¹ x`) is a smooth embedding. -/
 theorem discCore_symm_isSmoothEmbedding_R74
     (D : Diffeomorph (IB.prod 𝓘(ℝ, F)) I3 (TotalSpace F V) N ∞)
     (hd : Module.finrank ℝ (EB × F) = 2 + 1) (T : ℝ) (hT : 0 < T) :
@@ -88,10 +69,6 @@ theorem discCore_symm_isSmoothEmbedding_R74
         exact (isCriticalPointAt_transContinuousLinearEquiv_iff (IB.prod 𝓘(ℝ, F))
           (bundleRadiusBoundaryEquiv hd) (fiberRadiusSquared (F := F) (V := V)) z).mp hzero)
 
-/-- **A disc core carried back to the source is a smooth embedding.** For a diffeomorphism `D` of
-the total space onto the model `N` and an ambient partial diffeomorphism `Ψ : X ⇀ N` whose target
-contains the disc core `{x | ‖(D.symm x).2‖ ≤ T}`, the map `y ↦ Ψ.symm y` of the core (with its
-boundary charts) into `X` is a smooth embedding. -/
 theorem discCore_comp_isSmoothEmbedding_R74
     (D : Diffeomorph (IB.prod 𝓘(ℝ, F)) I3 (TotalSpace F V) N ∞)
     (hd : Module.finrank ℝ (EB × F) = 2 + 1) (T : ℝ) (hT : 0 < T)

@@ -3,40 +3,21 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0A
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
 import DifferentialGeometry.Topology.Manifold.InteriorAtlas
 
-/-!
-# FC39 GROUP G, RIMBOX route B (sheet §3 K6, K7): the row-level pieces of the per-end rim charts
-
-Lane FC39-G-RIMBOXc, dispositions D62-3 (e), (g), (h).
-
-* `exists_pieceInterior_partialDiffeomorph_GRIM` — the inclusion of a piece interior (interior charts
-  `𝓘(ℝ, ℝ³)`) into the carrier (model with boundary) as a partial diffeomorphism with source
-  everything (`liftTargetOpen` of the interior-atlas diffeomorphism);
-* `FC39PreparedV2.exists_cornerChartScale_GRIM` — the corner chart `κ_e = chart_e⁻¹ (lam ·)` on
-  `rimBox 3` for every small scale (ONE `lam` for both coordinates, D62-3 (h)): the closed box `3`
-  lands in `safe.cornerBase e ∩ V_e^can ∩ GF.base ∩ {other face functions < 0}` (the LOCAL witness
-  `V_e^can` of `canonical_near_corner`), whence the two normal forms and the negativity of the other
-  global face functions on `rimBox 3`;
-* `FC39RowsV2.proj_eq_chart_symm_GRIM` — a point of the raw tube with height `level + X` and
-  horizontal function `Y` projects to `chart_e⁻¹ (X, Y)` (D62-3 (g): height_eq / face_eq of the tube).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
 
-/-- **The inclusion of a piece interior as a partial diffeomorphism** (interior charts → carrier
-model), defined on the whole piece interior. -/
 theorem exists_pieceInterior_partialDiffeomorph_GRIM (O : TopologicalSpace.Opens W.Carrier)
     [Nonempty (W.pieceInterior O)] :
     let _ := DifferentialGeometry.Manifold.interiorChartedSpace W.model ∞ (M := W.pieceInterior O)
@@ -49,7 +30,6 @@ theorem exists_pieceInterior_partialDiffeomorph_GRIM (O : TopologicalSpace.Opens
     (M := W.pieceInterior O)).symm
   exact ⟨PartialDiffeomorph.liftTargetOpen Ψ.toPartialDiffeomorph rfl, rfl, fun _ => rfl⟩
 
-/-- **The corner chart of an endpoint at every small scale** (sheet §3 K6, D62-3 (e), (h)). -/
 theorem FC39PreparedV2.exists_cornerChartScale_GRIM (Pr : FC39PreparedV2 W E)
     (safe : ProducerSafeNeighbourhoods Pr.rows) (e : Pr.rows.edge.EdgeEnd) :
     ∃ l₀ : ℝ, 0 < l₀ ∧ ∀ lam, 0 < lam → lam ≤ l₀ →
@@ -81,7 +61,6 @@ theorem FC39PreparedV2.exists_cornerChartScale_GRIM (Pr : FC39PreparedV2 W E)
     rw [hκ₀, Pr.rows.labelledTubes.chart_source e]
     exact Pr.rows.labelledTubes.rimBase_mem e
   have hc0 : κ₀ (Pr.rows.junctions.rimBase e.1) = 0 := Pr.rows.labelledTubes.chart_center e
-  -- the open set of good base points
   set A : GF.Face → Set Pr.rows.circle.Base := fun f =>
     {c | c ∈ GF.base ∧ (f ≠ fv → f ≠ fh → GF.fn f c < 0)} with hA
   have hAo : ∀ f, IsOpen (A f) := by
@@ -103,7 +82,6 @@ theorem FC39PreparedV2.exists_cornerChartScale_GRIM (Pr : FC39PreparedV2 W E)
     (safe.cornerBase e : Set _) ∩ (Vc : Set _) ∩ ((GF.base : Set _) ∩ ⋂ f, A f) with hO
   have hOo : IsOpen O :=
     ((safe.cornerBase e).isOpen.inter Vc.isOpen).inter (GF.base.isOpen.inter (isOpen_iInter_of_finite hAo))
-  -- the rim base point is good
   have hcanon0 := hVc _ hVc0
   have hfv0 : GF.fn fv (Pr.rows.junctions.rimBase e.1) = 0 := by
     rw [hcanon0.1, ← hκ₀, hc0]
@@ -153,8 +131,6 @@ theorem FC39PreparedV2.exists_cornerChartScale_GRIM (Pr : FC39PreparedV2 W E)
   · have hmem := hgood v hv
     exact (mem_iInter.mp hmem.2.2 f).2 h1 h2
 
-/-- **A raw-tube point projects to `chart_e⁻¹ (X, Y)`** when its height is `level + X` and its
-horizontal function is `Y`. -/
 theorem FC39RowsV2.proj_eq_chart_symm_GRIM (Rw : FC39RowsV2 W E) (e : Rw.edge.EdgeEnd)
     {x : W.Carrier} (hx : x ∈ Rw.circle.tube (Rw.labelledTubes.base e))
     (hxs : x ∈ Rw.edge.source) {X Y : ℝ}
@@ -183,4 +159,4 @@ theorem FC39RowsV2.proj_eq_chart_symm_GRIM (Rw : FC39RowsV2 W E) (e : Rw.edge.Ed
     rw [← hch]
     exact ((Rw.labelledTubes.chart e).toPartialEquiv.left_inv hsrc).symm
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

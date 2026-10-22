@@ -2,30 +2,15 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFol
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledCarrier
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsGeometry
 
-/-!
-# The total-space fold of the one-cone block
-
-In the log coordinates `p = (x, log y, s)` of `ModelCoordinates` (`logPoint p = x + i e^{log y}`),
-the fold of the block `(p, ⊤, ⊤)` is `liftMap p = coneLift (f (logPoint p), e^{2πis} Ψ⁻¹)` off the
-cone fibre, with `Ψ = foldPhase q` from `ConeFoldDescentPhase`, and the screw tube
-`tubeMap p = (3 ω e^{2πias}, e^{2πips})` on the cone fibre; `totalMap` selects between them and
-`tubeMap_eq_liftMap` shows that they agree near the apex, where `f` is the branched model and `Ψ =
-unitOf ω ^ q`. The mirror half is `mirrorMap p = conjMap (totalMap (flipMap p))` for `x < 0`, where
-`flipMap (x, Y, s) = (-x, Y, -s)` lifts the reflection `σ₀` and `conjMap (z, w) = (conj z, w⁻¹)`
-is the orientation-reversing involution of `filledSet` covering `u ↦ conj u`. Base points:
-`conePoint (liftMap p) = f (logPoint p)` and `conePoint (tubeMap p) = coneApexOne p (logPoint p)`.
-Smoothness of all pieces (as maps `𝓡 3 → PlaneCircleModel`) is proved pointwise.
--/
-
 set_option autoImplicit false
 noncomputable section
 open Complex Set Filter Topology
-open DifferentialGeometry GC.GraphManifold GC.Geometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Geometry
 open scoped ContDiff ComplexConjugate Manifold
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 theorem unitOf_pos_smul {r : ℝ} (hr : 0 < r) {w : ℂ} (hw : w ≠ 0) :
     unitOf ((r : ℂ) * w) = unitOf w := by
@@ -256,4 +241,4 @@ def mirrorMap (p : ModelCoordinates) : PlaneLift.{u} × Circle :=
 
 end ConeShape.FoldData
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

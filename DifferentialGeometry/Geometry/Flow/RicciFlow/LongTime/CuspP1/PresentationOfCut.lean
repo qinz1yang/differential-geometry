@@ -3,15 +3,14 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.Presentation
 set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology GC.Endpoint GC.Topology GC.Seifert Set
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.Seifert Set
 open scoped Manifold ContDiff
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {K : ℕ} {slices : ℕ → RegularSlice F.observation}
 
-/-- `hglue` of `exists_compressible_exterior_port_CPE`, with no extra hypotheses. -/
 theorem hglue_CPG (L : LateCutFamily F K slices) (j : ℕ) (hj : L.first ≤ j)
     (C : ConnectedComponents (slices j).stage.Carrier) :
     (∀ (s' : Fin (L.decomposition j C).boundary.count) (y : Torus),
@@ -43,4 +42,4 @@ theorem exists_compressible_exterior_port_CPG
         (extPortMap_CPE L j hj (L.port j hj ⟨C, s'⟩).1 (L.port j hj ⟨C, s'⟩).2) y) :=
   exists_compressible_exterior_port_CPE L j hj C s x hcomp hperi (hglue_CPG L j hj C)
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

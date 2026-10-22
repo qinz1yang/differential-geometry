@@ -2,34 +2,6 @@ import DifferentialGeometry.Topology.Manifold.FiniteOrderFlow.BufferedFibreStabi
 import DifferentialGeometry.Topology.Manifold.RegularLevel.RegularSublevelSlice
 import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.EmptyBoundary
 
-/-!
-# LFR05: the interpolation on `[0, 1]` and the fibres as manifolds with boundary
-
-Blueprint LFR05 (`master207A.tex`, label `prop:collapse-finite-packet-consumer`):
-
-* `lfr05_exists_isotopy_image_source_fibre_Icc` — the ambient part with the interpolation `F`
-  given only on `[0, 1] × M` (jointly `C^r`, `2 ≤ r`) and transversality only for `t ∈ [0, 1]`;
-  this removes the deviation "`F` on `ℝ × M`" of W-2b's `lfr05_exists_isotopy_image_source_fibre`,
-  using W5-FLOW2's LFR03 (`lfr03_exists_isotopy_fibre`, time reparametrised by
-  `Real.smoothTransition`).
-* `lfr05_nonempty_diffeomorph_source_fibre` — with the model-to-source map an actual `C^r`
-  diffeomorphism `j` onto its open image (`PartialDiffeomorph` with source `univ`), a smooth source
-  map `f` and a smooth model map `F (0, ·)`, the model fibre `{φ ∘ F (0, ·) = 0, β ∘ F (0, ·) ≥ 0}`
-  and the ENTIRE source fibre `{φ ∘ f = 0, β ∘ f ≥ 0}` — both with the manifold-with-boundary
-  structure of lane SUB-BDY (`regularSublevelChartedSpace`) — are `C^{r-1}` diffeomorphic, by the
-  restriction of `j ∘ Φ`.
-* `lfr05_nonempty_diffeomorph_fibre_type` — hence a compact fibre `H` that is `C^{r-1}`
-  diffeomorphic to the model fibre is `C^{r-1}` diffeomorphic to the source fibre;
-  `lfr05_nonempty_smooth_diffeomorph_of_boundary_eq_empty` — smoothly when `∂H = ∅` (W-2b's
-  empty-boundary LFR04); the with-boundary smooth type is LFR04 with boundary (collar straightening,
-  lane W-2c).
-* consumer `lfr05_point_nonempty_smooth_diffeomorph` — point fibres (`β = 1`): the source fibre is
-  smoothly diffeomorphic to `H`, with no boundary hypothesis.
-
-Regularity of the source fibre is derived (`lfr05_source_regular`, `lfr05_source_regular_boundary`)
-from transversality at time `1` and `F (1, ·) = f ∘ j`; it is not assumed.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -50,9 +22,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G] [FiniteDimensional ℝ G]
   {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
 
-/-- **LFR05, ambient part, interpolation on `[0, 1]`.** The model-to-source map composed with the
-compactly supported `C^{r-1}` isotopy of LFR03 carries the model fibre onto the entire source
-fibre, side boundary onto side boundary. -/
 theorem lfr05_exists_isotopy_image_source_fibre_Icc {r : ℕ} (hr : 2 ≤ r)
     {Y : Type*} (j : M → Y) {f : Y → E'} {F : ℝ × M → E'}
     (hF : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, E') r F (Icc 0 1 ×ˢ univ))
@@ -112,7 +81,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
   [FiniteDimensional ℝ G] [IsManifold I ∞ M] [IsManifold I ∞ Y] in
-/-- Surjectivity of a derivative descends from a composite with a differentiable map. -/
 theorem surjective_mfderiv_of_surjective_mfderiv_comp {G₁ : Type*} [NormedAddCommGroup G₁]
     [NormedSpace ℝ G₁] {r : ℕ} (hr : 1 ≤ r) (j : PartialDiffeomorph I I M Y r) {x : M}
     (hx : x ∈ j.source) {g : Y → G₁} (hg : ContMDiff I 𝓘(ℝ, G₁) ∞ g)
@@ -131,7 +99,6 @@ theorem surjective_mfderiv_of_surjective_mfderiv_comp {G₁ : Type*} [NormedAddC
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
   [FiniteDimensional ℝ G] [IsManifold I ∞ M] [IsManifold I ∞ Y] in
-/-- Regularity of the source fibre, derived from transversality at time `1`. -/
 theorem lfr05_source_regular {r : ℕ} (hr : 1 ≤ r) (j : PartialDiffeomorph I I M Y r)
     (hj : j.source = univ) {f : Y → E'} (hf : ContMDiff I 𝓘(ℝ, E') ∞ f) {F : ℝ × M → E'}
     {φ : E' → G} (hφ : ContDiff ℝ ∞ φ) {β : E' → ℝ} (hF1 : ∀ x, F (1, x) = f (j x))
@@ -151,7 +118,6 @@ theorem lfr05_source_regular {r : ℕ} (hr : 1 ≤ r) (j : PartialDiffeomorph I 
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
   [FiniteDimensional ℝ G] [IsManifold I ∞ M] [IsManifold I ∞ Y] in
-/-- Regularity of the side boundary of the source fibre, derived from transversality at time `1`. -/
 theorem lfr05_source_regular_boundary {r : ℕ} (hr : 1 ≤ r) (j : PartialDiffeomorph I I M Y r)
     (hj : j.source = univ) {f : Y → E'} (hf : ContMDiff I 𝓘(ℝ, E') ∞ f) {F : ℝ × M → E'}
     {φ : E' → G} (hφ : ContDiff ℝ ∞ φ) {β : E' → ℝ} (hβ : ContDiff ℝ ∞ β)
@@ -174,12 +140,6 @@ theorem lfr05_source_regular_boundary {r : ℕ} (hr : 1 ≤ r) (j : PartialDiffe
   have h := surjective_mfderiv_of_surjective_mfderiv_comp hr j hx hg hs
   rwa [hjy] at h
 
-/-- **LFR05, fibre clause in finite regularity.** For an actual `C^r` model-to-source
-diffeomorphism `j` onto its open image (defined on the whole model domain), a smooth source map
-`f`, a smooth model map `F (0, ·)` and a jointly `C^r` interpolation `F` on `[0, 1] × M` satisfying
-LFR03, with the entire source fibre in the image of `j`, the model fibre and the source fibre
-(manifolds with boundary by lane SUB-BDY's `regularSublevelChartedSpace`) are `C^{r-1}`
-diffeomorphic. -/
 theorem lfr05_nonempty_diffeomorph_source_fibre {r : ℕ} (hr : 2 ≤ r) {d : ℕ}
     (hdim : Module.finrank ℝ E = d + 1 + Module.finrank ℝ G)
     (j : PartialDiffeomorph I I M Y r) (hj : j.source = univ)
@@ -228,7 +188,6 @@ theorem lfr05_nonempty_diffeomorph_source_fibre {r : ℕ} (hr : 2 ≤ r) {d : �
     exact (contMDiffOn_univ.mp h).of_le hr1
   have hjsymm : ContMDiffOn I I ((r - 1 : ℕ) : WithTop ℕ∞) j.symm j.target :=
     j.symm.contMDiffOn.of_le hr1
-  -- membership
   have hto : ∀ x : {x : M // φ (F (0, x)) = 0 ∧ 0 ≤ β (F (0, x))},
       φ (f (j (P x))) = 0 ∧ 0 ≤ β (f (j (P x))) := by
     intro x
@@ -285,8 +244,6 @@ theorem lfr05_nonempty_diffeomorph_source_fibre {r : ℕ} (hr : 2 ≤ r) {d : �
     exact P.symm.contMDiff.comp (hjsymm.comp_contMDiff hval
       (fun y => henc y.1 y.2.1 y.2.2))
 
-/-- **LFR05, fibre type in finite regularity.** A compact fibre `Hf` that is `C^{r-1}`
-diffeomorphic to the model fibre is `C^{r-1}` diffeomorphic to the entire source fibre. -/
 theorem lfr05_nonempty_diffeomorph_fibre_type {r : ℕ} (hr : 2 ≤ r) {d : ℕ}
     (hdim : Module.finrank ℝ E = d + 1 + Module.finrank ℝ G)
     (j : PartialDiffeomorph I I M Y r) (hj : j.source = univ)
@@ -330,8 +287,6 @@ theorem lfr05_nonempty_diffeomorph_fibre_type {r : ℕ} (hr : 2 ≤ r) {d : ℕ}
     htransb hQ hencl henc
   exact ⟨ψ.trans e⟩
 
-/-- **LFR05, smooth fibre type when the fibre `Hf` has empty boundary** (via W-2b's
-empty-boundary LFR04; the with-boundary case is LFR04 with collar straightening). -/
 theorem lfr05_nonempty_smooth_diffeomorph_of_boundary_eq_empty {r : ℕ} (hr : 2 ≤ r) {d : ℕ}
     (hdim : Module.finrank ℝ E = d + 1 + Module.finrank ℝ G)
     (j : PartialDiffeomorph I I M Y r) (hj : j.source = univ)
@@ -377,9 +332,6 @@ theorem lfr05_nonempty_smooth_diffeomorph_of_boundary_eq_empty {r : ℕ} (hr : 2
   exact nonempty_diffeomorph_of_diffeomorph_of_boundary_eq_empty (n := d) (k := r - 1)
     (by omega) e hHb
 
-/-- **Consumer: LFR05 with empty side boundary** (e.g. point fibres, `β = 1`). When `β > 0`, a
-compact fibre `Hf` that is `C^{r-1}` diffeomorphic to the model fibre is SMOOTHLY diffeomorphic to
-the entire source fibre; no boundary hypothesis on `Hf` is needed. -/
 theorem lfr05_nonempty_smooth_diffeomorph_of_pos {r : ℕ} (hr : 2 ≤ r) {d : ℕ}
     (hdim : Module.finrank ℝ E = d + 1 + Module.finrank ℝ G)
     (j : PartialDiffeomorph I I M Y r) (hj : j.source = univ)

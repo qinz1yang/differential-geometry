@@ -1,57 +1,16 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveMerge
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TwoFillingDetection
 
-/-!
-# The terminal move M4 of the (S⁺) normalization
-
-Lane P2b: `moveTerminal : MoveTerminal` (`Seifert/Normalize.lean`), the partial assembly P2. A
-move-free elementary presentation of a closed `Q` is grouped into Seifert blocks and `Q` is shown
-to be a union of good blocks (`GoodBlockUnion`).
-
-Transfers. A `PieceTransfer` moves a piece with its owned sides and collars to another
-presentation; product pieces and `PieceBlock`s (a Seifert block on one piece with its ports) are
-carried along it, a block through an orientation preserving map. The transfers used are the
-restriction to a set of pieces (`restrictTransfer`) and the pieces off a contracted set
-(`contractTransfer`, oriented through the fold maps by `preservesOrientation_of_comp`); the merged
-piece of `contract` is the restricted carrier (`restrictContractDiffeomorph`).
-
-Star groups. A `StarGroup T d` is a product piece over `P_{d.k}` (the centre, no self-seam) with
-`d.fillingCount` solid tori on the left of seams into it, the meridians going to the filling
-slopes of `d`. The restriction of `T` to the group is a `SeifertBlock` with data `d`
-(`restrictBlock`), hence a `PieceBlock` of the contraction on its merged piece
-(`contractBlock`); a group disjoint from the contracted set survives the contraction
-(`StarGroup.transfer`, through `contractSeam`). A `Grouping T n` is `n` disjoint star groups whose
-data are good for every block (`GoodData`) and good blocks on the other pieces. Contracting the
-groups one at a time (`Grouping.nextGrouping`) ends in `BlockedPresentation.ofPieceBlocks`:
-`Grouping.exists_isGood`.
-
-Move-free presentations. Seams are flipped (`TorusPresentation.flipSeams`,
-`ElementaryPresentation.flip`) so that every solid torus whose partner is not a solid torus lies
-on the left (`solidFlip`); then each solid torus hangs on a pants at distance `≥ 2`. Every pants
-with `m ≥ 1` such arms is a centre with `m` cones (`coneData`, cones from the host coordinates of
-the meridians by `exists_cone_of_two_le_delta`); the other pieces are unfilled product blocks
-over `P₂` or `P₃`. Goodness: one cone by K10c, two cones by K10e's `filledBlockGoodness`, three
-cones and unfilled blocks directly (`seifertFactor_of_isMoveFree_of_normal`). A seam between two
-solid tori makes them the whole of `Q` (`TorusPresentation.mem_of_not_isCrossing`), a single
-block over `P₁` with no port and one filling when the distance is `≥ 1` on one side
-(`seifertFactor_of_solidSeam`, after a flip in `seifertFactor_of_solidSeam_flip`).
-
-Two configurations are local `sorry`s: two solid tori at distance `0` on both sides (the
-three-sphere; a Dehn twist must re-trivialise one solid torus, `seifertFactor_of_solidSeam_zero`)
-and a centre with a self-seam (`seifertFactor_of_centre_selfSeam`; `contract` glues every
-internal seam, so the self-seam cannot remain a seam of the block presentation).
--/
-
 set_option autoImplicit false
 
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
-open GC.Topology (componentCarrier)
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry.Topology (componentCarrier)
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 section Orient
 
@@ -387,7 +346,7 @@ theorem isConnected_pieceImage' (i : Fin T.components.count) : IsConnected (T.pi
 
 theorem pieceImage'_inter_seamCollar (k : Fin T.pairing.count) (b : Bool) :
     (T.pieceImage' (T.sidePiece (T.pairSide k b)) ∩ T.seamCollar k).Nonempty := by
-  have hp : ((1 : Torus), halfPoint (1 / 2) (by norm_num)) ∈ halfCollarSource := by
+  have hp : ((1 : Torus), halfSpacePoint (1 / 2) (by norm_num)) ∈ halfCollarSource := by
     change (1 / 2 : ℝ) < 1
     norm_num
   have hmem := (T.sideCollar (T.pairSide k b)).map_source' ((T.sideCollar_source _).symm ▸ hp)
@@ -717,9 +676,9 @@ end LastSides
 
 end TorusPresentation
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 structure StarGroup {W : CompactCarrier.{u}} (T : TorusPresentation.{u} W) (d : SeifertData) where
   center : Fin T.components.count
@@ -910,9 +869,9 @@ def restrictBlock : SeifertBlock (T.restrictCarrier G.set hext) d where
 
 end StarGroup
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 section FlipGluing
 
@@ -1297,7 +1256,7 @@ theorem flipSeam_zero (k : Fin T.pairing.count) (t : Torus) :
 theorem flipSeam_positive (k : Fin T.pairing.count) (t : Torus) (a : ℝ) (ha : 0 ≤ a)
     (h1 : a < 1) : T.flipSeam σ k (t, a) = T.flipReconstruction σ
       ((flipPairing T.pairing σ).quotientMap ((flipPairing T.pairing σ).rightCollar k
-        ((flipPairing T.pairing σ).matching k t, halfPoint a ha))) := by
+        ((flipPairing T.pairing σ).matching k t, halfSpacePoint a ha))) := by
   change _ = T.reconstruction (T.pairing.quotientMap _)
   rw [flipPairing_rightCollar, flipPairing_matching]
   unfold flipSeam
@@ -1312,7 +1271,7 @@ theorem flipSeam_positive (k : Fin T.pairing.count) (t : Torus) (a : ℝ) (ha : 
 theorem flipSeam_negative (k : Fin T.pairing.count) (t : Torus) (a : ℝ) (ha : a ≤ 0)
     (h1 : -1 < a) : T.flipSeam σ k (t, a) = T.flipReconstruction σ
       ((flipPairing T.pairing σ).quotientMap ((flipPairing T.pairing σ).leftCollar k
-        (t, halfPoint (-a) (neg_nonneg.mpr ha)))) := by
+        (t, halfSpacePoint (-a) (neg_nonneg.mpr ha)))) := by
   change _ = T.reconstruction (T.pairing.quotientMap _)
   rw [flipPairing_leftCollar]
   unfold flipSeam
@@ -1536,9 +1495,9 @@ theorem fillingDistance_flip (j : Fin E.toTorus.pairing.count) (b : Bool) :
 
 end ElementaryPresentation
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace StarGroup
 
@@ -1573,9 +1532,9 @@ theorem contractBlock_data : (G.contractBlock hext hk r0).data = d := rfl
 
 end StarGroup
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace ProductFibredPiece
 
@@ -1684,9 +1643,9 @@ def transfer : StarGroup (T.contract S hext hk hconn) d where
 
 end StarGroup
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 def GoodData (d : SeifertData) : Prop :=
   ∀ (V : CompactCarrier.{u}) (B : SeifertBlock V d), B.IsGoodBlock
@@ -1756,9 +1715,9 @@ theorem exists_isGood_zero (Γ : Grouping T 0) : ∃ B : BlockedPresentation W, 
 
 end Grouping
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace Grouping
 
@@ -1857,9 +1816,9 @@ theorem Grouping.exists_isGood {W : CompactCarrier.{u}} :
   | 0, _, _, Γ => Γ.exists_isGood_zero
   | n + 1, _, hW, Γ => Grouping.exists_isGood n (T := Γ.next hW) hW (Γ.nextGrouping hW)
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 theorem exists_cone_of_two_le_delta (s : PrimitiveSlope)
     (h : 2 ≤ PrimitiveSlope.delta s fiberSlope) :
@@ -1927,9 +1886,9 @@ theorem goodData_coneData_one (c : Fin 1 → ℕ × ℤ) (hc2 : ∀ l, 2 ≤ (c 
     GoodData.{u} (coneData 1 (by norm_num) c hc2 hcg) :=
   fun _ B => B.isGoodBlock_of_one_filling rfl (coneData_fillingCount _ _ _ _ _)
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 theorem goodData_coneData_three (c : Fin 3 → ℕ × ℤ) (hc2 : ∀ l, 2 ≤ (c l).1)
     (hcg : ∀ l, Int.gcd ((c l).1 : ℤ) (c l).2 = 1) :
@@ -1940,9 +1899,9 @@ theorem goodData_productData (k : ℕ) (hk1 : 1 ≤ k) (hk2 : 2 ≤ k) (hk3 : k 
     GoodData.{u} (productData k hk1 hk3) :=
   fun _ B => SeifertBlock.isGoodBlock_of_fillingCount_eq_zero B (by exact hk2) rfl
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace ElementaryPresentation
 
@@ -1996,9 +1955,9 @@ theorem two_le_fillingDistance (hE : E.IsMoveFree)
 
 end ElementaryPresentation
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace ElementaryPresentation
 
@@ -2062,9 +2021,9 @@ def centreGroup (hc3 : E.kind c = 3)
 
 end ElementaryPresentation
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 theorem goodData_coneData_two (c : Fin 2 → ℕ × ℤ) (hc2 : ∀ l, 2 ≤ (c l).1)
     (hcg : ∀ l, Int.gcd ((c l).1 : ℤ) (c l).2 = 1) :
@@ -2157,9 +2116,9 @@ theorem kind_ne_one_of_not_mem (hW : E.toTorus.externalCount = 0)
 
 end ElementaryPresentation
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace ElementaryPresentation
 
@@ -2199,9 +2158,9 @@ theorem seifertFactor_of_isMoveFree_of_normal {Q : ConnectedClosedOrientedManifo
   Or.inr (Or.inr (E.exists_isGood_blockedPresentation hE hR hS
     E.toTorus.externalCount_eq_zero))
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace ElementaryPresentation
 
@@ -2238,9 +2197,9 @@ theorem kind_rightPiece_flip_ne
 
 end ElementaryPresentation
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace TorusPresentation
 
@@ -2281,9 +2240,9 @@ theorem mem_of_not_isCrossing {Q : ConnectedClosedOrientedManifold.{u} 3}
 
 end TorusPresentation
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 theorem exists_pos_of_one_le_delta (s : PrimitiveSlope)
     (h : 1 ≤ PrimitiveSlope.delta s fiberSlope) :
@@ -2326,9 +2285,9 @@ theorem lensNormalData_fillingSlope (q : ℤ) (l : Fin (lensNormalData q).fillin
     Fin.ext (by have := l.isLt; simp [lensNormalData, SeifertData.fillingCount] at this; omega)
   rfl
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace ElementaryPresentation
 
@@ -2421,9 +2380,9 @@ end Lens
 
 end ElementaryPresentation
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace ElementaryPresentation
 
@@ -2450,4 +2409,4 @@ theorem seifertFactor_of_solidSeam_flip {Q : ConnectedClosedOrientedManifold.{u}
 
 end ElementaryPresentation
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

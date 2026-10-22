@@ -18,7 +18,6 @@ private theorem convex_coordinateSimplex (n : ℕ) :
   intro x hx y hy a b ha hb hab
   exact (Convexity.StdSimplex.convex_coordinateSet ℝ (Fin (n + 1))) hx hy ha hb hab
 
-
 def affineSimplexCoordinateLift {n : ℕ} (v : Fin (n + 1) → ULift.{u} (Fin (n + 1) → ℝ))
     (hv : ∀ i, (v i).down ∈ Convexity.StdSimplex.coordinateSet ℝ (Fin (n + 1))) :
     C(Convexity.StdSimplex ℝ (Fin (n + 1)), Convexity.StdSimplex ℝ (Fin (n + 1))) :=
@@ -27,7 +26,6 @@ def affineSimplexCoordinateLift {n : ℕ} (v : Fin (n + 1) → ULift.{u} (Fin (n
         range_affineSimplex_subset v (convex_coordinateSimplex n) hv ⟨x, rfl⟩⟩,
     (Convexity.StdSimplex.coordinateHomeomorph ℝ (Fin (n + 1))).symm.continuous.comp
       ((continuous_uliftDown.comp (affineSimplex v).continuous).subtype_mk _)⟩
-
 
 theorem dist_affineSimplexCoordinateLift_le {n : ℕ}
     (v : Fin (n + 1) → ULift.{u} (Fin (n + 1) → ℝ))
@@ -38,7 +36,6 @@ theorem dist_affineSimplexCoordinateLift_le {n : ℕ}
   change dist (affineSimplex v x) (affineSimplex v y) ≤ D
   exact dist_affineSimplex_le v hD x y
 
-
 def affineSingularSimplexCoordinateLift {n : ℕ}
     (v : Fin (n + 1) → ULift.{u} (Fin (n + 1) → ℝ))
     (hv : ∀ i, (v i).down ∈ Convexity.StdSimplex.coordinateSet ℝ (Fin (n + 1))) :
@@ -46,7 +43,6 @@ def affineSingularSimplexCoordinateLift {n : ℕ}
   ((SimplexCategory.toTop.obj ⦋n⦌).toSSetObjEquiv (op ⦋n⦌)).symm
     ⟨fun x ↦ ULift.up (affineSimplexCoordinateLift v hv x),
       continuous_uliftUp.comp (affineSimplexCoordinateLift v hv).continuous⟩
-
 
 theorem affineSingularSimplexCoordinateLift_embedding {n : ℕ}
     (v : Fin (n + 1) → ULift.{u} (Fin (n + 1) → ℝ))
@@ -59,7 +55,6 @@ theorem affineSingularSimplexCoordinateLift_embedding {n : ℕ}
   rfl
 
 variable {k : Type u} [Ring k] (R : ModuleCat.{u} k)
-
 
 theorem singularSubdivision_pow_naturality {X Y : TopCat.{u}} (f : X ⟶ Y) (m : ℕ) :
     (End.of (singularSubdivision R X) ^ m) ≫ SSet.chainComplexMap (TopCat.toSSet.map f) R =

@@ -1,25 +1,16 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ThinBoundaryDensity
 import DifferentialGeometry.Geometry.Collapse.CuspBoundary
 
-/-!
-# CH12 C4 (G1): transfer of the `C^k` error from `H` to the cusp coordinates (boundary included)
-
-`rawNorm_eq_all_C4`: for every point `p` of `cuspDomain` (height `0` included) the raw `C^k` error
-norm of `(f ∘ cuspMap)^*g - H_cusp` at `p` equals that of `f^*g - H.metric` at `cuspMap p`
-(interior points by the diffeomorphism `cuspInteriorDiffeo_C4`; boundary points by continuity and
-density).  `cuspMetricErrorBound_of_H_C4` is the resulting `metric_error` field.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set TopologicalSpace DifferentialGeometry DifferentialGeometry.Tensor0SBundle
   DifferentialGeometry.Geometry.Connection DifferentialGeometry.CheegerGromovCompactness
-  DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse GC.Endpoint
+  DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -57,7 +48,6 @@ theorem rawNorm_eq_all_C4 (g : SmoothRiemannianMetric W.model W.Carrier)
       himme k x
   have hH := fun y : Uo =>
     rawNorm_eq_metricDerivNorm_C4 g H.metric f Uo hf himm k y
-  -- the two sides as continuous functions on `cuspDomainOpens_C4`
   let A : cuspDomainOpens_C4 → ℝ := fun x => metricDerivNorm k
     (g.pullbackOfImmersion (I := halfCollarModel) (fun z : cuspDomainOpens_C4 => (f ∘ T.cuspMap i) z)
       (contMDiff_restrict_C4 _ _ hfe) (fun z => by
@@ -103,9 +93,6 @@ theorem rawNorm_eq_all_C4 (g : SmoothRiemannianMetric W.model W.Carrier)
   have := congrFun hAB ⟨p, hp⟩
   exact (hcusp ⟨p, hp⟩).trans (this.trans (hH (ι ⟨p, hp⟩)).symm)
 
-/-- **`metric_error` from the `H`-side error.** If the raw `C^k` error `f^*g - H.metric`
-(`k ≤ K`) is `≤ δ` at the points of `cuspMap '' cuspDomain`, then the cusp-coordinate error of
-`f ∘ cuspMap` against `T.cusp i` is `≤ δ` on `cuspDomain`. -/
 theorem cuspMetricErrorBound_of_H_C4 (g : SmoothRiemannianMetric W.model W.Carrier)
     (K : ℕ) (δ : ℝ) (f : H.Carrier → W.Carrier) (Uo : Opens H.Carrier)
     (hrange : ∀ p ∈ cuspDomain, T.cuspMap i p ∈ Uo)
@@ -118,4 +105,4 @@ theorem cuspMetricErrorBound_of_H_C4 (g : SmoothRiemannianMetric W.model W.Carri
     cuspMetricErrorBound g K δ (T.cusp i) (f ∘ T.cuspMap i) := fun k hk p hp =>
   (rawNorm_eq_all_C4 T i g f Uo hrange hf himm k p hp).trans_le (herr k hk p hp)
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

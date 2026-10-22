@@ -8,7 +8,7 @@ open Set Bundle Manifold
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -184,4 +184,4 @@ theorem curvature_bound_of_normalized_scalar_bound_of_fixedHamiltonIveyRegion
   rw [heq]
   exact hbound t ht x
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

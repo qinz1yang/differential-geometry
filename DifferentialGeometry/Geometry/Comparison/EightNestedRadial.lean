@@ -130,7 +130,6 @@ theorem exists_same_radial_lifts_intrinsic_8_buffer
 
 end DifferentialGeometry.Geometry.Comparison.Toponogov
 
-
 open Set Metric Real Topology
 open DifferentialGeometry.Analysis.ODE
 

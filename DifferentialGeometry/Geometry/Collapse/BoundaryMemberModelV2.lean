@@ -3,41 +3,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.ClosedMemberModel
 import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspFinitePatch
 import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspVolumeTransfer
 
-/-!
-# The universe-`0` boundary model with both transport groups (lane FC39-BQ3, review 54 §7)
-
-External review 54, §7 (dispositions row 7, work item 2): the boundary analogue of the closed
-route's `ClosedModel` (`LocalExport/ClosedMemberModel.lean`) must carry the WHOLE carrier with
-boundary (never the interior with a closed atlas) and two transport groups — analytic (curvature
-scale, ball volumes, derivative control, distance to the boundary, original-metric balls, scale
-function) through the EXACT pulled-back metric, and boundary (all component labels, cusp maps with
-their torus metrics, height / level, actual collar subsets); the small models are chosen for the
-WHOLE sequence first.
-
-* Generic transport along any diffeomorphism `ψ : W₀ ≃ₘ W` of carriers:
-  `mfderiv_apply_symm_comp_BQ3`, `localPullInner_pullbackMetricCross_symm_comp_BQ3`,
-  `cuspMetricError_pullback_BQ3`, `CuspEmbedding.pullback_BQ3` (`ψ⁻¹ ∘ e`, same cusp, preimage
-  component), `NearlyCuspidalBoundary.pullback_BQ3` (same count, same `K, δ`).
-* Volume transport for carriers WITH boundary (the tree's `riemannianVolumeMeasure_pullback_cross`
-  needs a boundaryless source model): `paramDensity_pullbackMetricCross_BQ3`,
-  `riemannianVolumeMeasure_preimage_patch_BQ3` (area formula on interior chart patches),
-  `map_riemannianVolumeMeasure_pullbackMetricCross_BQ3` (+ null boundaries).
-* `BoundaryModelV2_BQ3 W g B` extends `BoundaryModel` (`BoundaryRegisterValidity.lean:144`) by
-  `collar_toFun` (`ψ ∘ B₀.collar i = B.collar (cast i)`) and `collar_cusp` (same cusp).
-* Analytic transport on every `BoundaryModel` (`edist_eq_BQ3`, `inner_eq_BQ3`,
-  `ball_eq_preimage_BQ3`, `ballVolume_eq_BQ3`, `firstVolumeScale_eq_BQ3`, `curvatureRadius_eq_BQ3`,
-  `curvatureDerivativeNorm_eq_BQ3`, `distanceToBoundary_eq_BQ3`,
-  `volumeCollapsedAtCurvatureScale_iff_BQ3`, `boundaryVolumeCollapsed_iff_BQ3`,
-  `curvatureDerivativesControlled_iff_BQ3`) and labels (`preimage_boundary_BQ3`,
-  `component_eq_preimage_BQ3`, `image_sublevel_BQ3`); cusp data on the V2 model
-  (`collar_apply_BQ3`, `collar_toFun_eq_BQ3`, `image_collar_image_BQ3`, `torusMetric_eq_BQ3`,
-  `invFunOn_collar_eq_BQ3`).
-* `nonempty_boundaryModelV2_BQ3`: existence on the whole carrier (`smallManifoldModel` for
-  `W.model` itself). Consumers: `exists_boundaryModelsV2_standing_BQ3` (models of the whole
-  sequence first, standing hypotheses transported) and `exists_boundaryModels_standing_BQ3` (the
-  frozen target (h1) of the V2 targets file, verbatim).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -45,7 +10,7 @@ noncomputable section
 open DifferentialGeometry DifferentialGeometry.Manifold Set MeasureTheory
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Integral.Measure GC.Endpoint
+open DifferentialGeometry.Integral.Measure DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -66,8 +31,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] [IsManifold I ∞ M] [T2Space M]
   [IsManifold J ∞ N] in
-/-- The differential of `ψ ∘ (ψ⁻¹ ∘ f)` is that of `f`, at EVERY point (both sides vanish where `f`
-is not differentiable). -/
 theorem mfderiv_apply_symm_comp_BQ3 (ψ : M ≃ₘ⟮I, J⟯ N) (f : X → N) (x : X)
     (a : TangentSpace I' x) :
     mfderiv I J ψ ((ψ.symm ∘ f) x) (mfderiv I' I (ψ.symm ∘ f) x a) = mfderiv I' J f x a := by
@@ -86,7 +49,6 @@ theorem mfderiv_apply_symm_comp_BQ3 (ψ : M ≃ₘ⟮I, J⟯ N) (f : X → N) (x
     rfl
 
 omit [FiniteDimensional ℝ F] in
-/-- The local pull-back of the pulled-back metric along `ψ⁻¹ ∘ f` is that of `g` along `f`. -/
 theorem localPullInner_pullbackMetricCross_symm_comp_BQ3 (g : SmoothRiemannianMetric J N)
     (ψ : M ≃ₘ⟮I, J⟯ N) (f : X → N) (x : X) :
     localPullInner (I := I') (J := I) (Diffeomorph.pullbackMetricCross g ψ) (ψ.symm ∘ f) x =
@@ -117,7 +79,6 @@ private local instance measurableTargetBQ3 : MeasurableSpace M := borel M
 private local instance borelTargetBQ3 : BorelSpace M := ⟨rfl⟩
 
 omit [SigmaCompactSpace M₀] [T2Space M] [SigmaCompactSpace M] in
-/-- The parametrized density of `ψ⁻¹ ∘ f` for the pulled-back metric is that of `f`. -/
 theorem paramDensity_pullbackMetricCross_BQ3 (g : SmoothRiemannianMetric I M)
     (ψ : M₀ ≃ₘ⟮I₀, I⟯ M) (f : E → M) :
     paramDensity (I := I₀) (Diffeomorph.pullbackMetricCross g ψ) (ψ.symm ∘ f) =
@@ -133,10 +94,6 @@ theorem paramDensity_pullbackMetricCross_BQ3 (g : SmoothRiemannianMetric I M)
     exact h
   rw [paramDensity_apply, paramDensity_apply, hG]
 
-/-- **Volume transport on an interior chart patch**: for a measurable set inside the interior part
-of a chart domain, the volume of its preimage for the pulled-back metric is its volume. (Area
-formula on both sides with the parametrization `(extChartAt I α)⁻¹` and `ψ⁻¹ ∘ (extChartAt I α)⁻¹`
-over the interior of the chart target.) -/
 theorem riemannianVolumeMeasure_preimage_patch_BQ3 (g : SmoothRiemannianMetric I M)
     (ψ : M₀ ≃ₘ⟮I₀, I⟯ M) (α : M) {B : Set M} (hB : MeasurableSet B)
     (hBs : B ⊆ (chartAt H α).source ∩ I.interior M) :
@@ -190,12 +147,8 @@ theorem riemannianVolumeMeasure_preimage_patch_BQ3 (g : SmoothRiemannianMetric I
 
 end Volume
 
-/-! ## The transported nearly cuspidal boundary -/
-
 variable {W₀ : CompactCarrier.{v}} {W : CompactCarrier.{u}}
 
-/-- The cusp error tensor of the transported cusp map for the pulled-back metric is that of the
-original cusp map. -/
 theorem cuspMetricError_pullback_BQ3 (g : SmoothRiemannianMetric W.model W.Carrier)
     (ψ : W₀.Carrier ≃ₘ⟮W₀.model, W.model⟯ W.Carrier) (Hc : HyperbolicCusp)
     (f : CuspHalfSpace → W.Carrier) :
@@ -205,8 +158,6 @@ theorem cuspMetricError_pullback_BQ3 (g : SmoothRiemannianMetric W.model W.Carri
   unfold cuspMetricError
   rw [localPullInner_pullbackMetricCross_symm_comp_BQ3]
 
-/-- **The transported cusp embedding**: `ψ⁻¹ ∘ e` on the diffeomorphic carrier, the same cusp, for
-the pulled-back metric, with the preimage of the boundary component. -/
 def CuspEmbedding.pullback_BQ3 {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {δ : ℝ}
     {X : Set W.Carrier} (ψ : W₀.Carrier ≃ₘ⟮W₀.model, W.model⟯ W.Carrier)
     (e : CuspEmbedding W g K δ X) :
@@ -241,8 +192,6 @@ def CuspEmbedding.pullback_BQ3 {g : SmoothRiemannianMetric W.model W.Carrier} {K
     rw [cuspMetricError_pullback_BQ3]
     exact e.metric_error
 
-/-- **The transported nearly cuspidal boundary**: the same count, the preimages of the components,
-the transported cusp embeddings, for the pulled-back metric, at the same `K, δ`. -/
 def NearlyCuspidalBoundary.pullback_BQ3 {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ}
     {δ : ℝ} (ψ : W₀.Carrier ≃ₘ⟮W₀.model, W.model⟯ W.Carrier) (B : NearlyCuspidalBoundary W g K δ) :
     NearlyCuspidalBoundary W₀ (Diffeomorph.pullbackMetricCross g ψ) K δ where
@@ -266,9 +215,6 @@ private local instance measurableSmallCarrierBQ3 : MeasurableSpace W₀.Carrier 
   borel W₀.Carrier
 private local instance borelSmallCarrierBQ3 : BorelSpace W₀.Carrier := ⟨rfl⟩
 
-/-- **Volume transport on carriers WITH boundary**: the push-forward by `ψ` of the volume of the
-pulled-back metric is the volume of the member (interior chart patches + null boundaries; the
-tree's `riemannianVolumeMeasure_pullback_cross` needs a boundaryless source model). -/
 theorem map_riemannianVolumeMeasure_pullbackMetricCross_BQ3
     (g : SmoothRiemannianMetric W.model W.Carrier)
     (ψ : W₀.Carrier ≃ₘ⟮W₀.model, W.model⟯ W.Carrier) :
@@ -318,19 +264,11 @@ theorem map_riemannianVolumeMeasure_pullbackMetricCross_BQ3
 
 end CarrierVolume
 
-/-! ## The model with both transport groups -/
-
-/-- **The universe-`0` boundary model with both transport groups** (external review 54 §7): a
-`BoundaryModel` (carrier, diffeomorphism `ψ`, EXACT pulled-back metric, transported boundary with
-`count_eq`, `component_eq`) whose cusp maps are those of the member through `ψ`, with the same
-hyperbolic cusps (same torus metrics). -/
 structure BoundaryModelV2_BQ3 (W : CompactCarrier.{u})
     (g : SmoothRiemannianMetric W.model W.Carrier) {K : ℕ} {δ : ℝ}
     (B : NearlyCuspidalBoundary W g K δ) extends BoundaryModel W g B where
-  /-- The cusp maps of the model are those of the member, through `ψ`. -/
   collar_toFun : ∀ i, (ψ : W₀.Carrier → W.Carrier) ∘ (B₀.collar i).toFun =
     (B.collar (Fin.cast count_eq i)).toFun
-  /-- The same hyperbolic cusps. -/
   collar_cusp : ∀ i, (B₀.collar i).cusp = (B.collar (Fin.cast count_eq i)).cusp
 
 namespace BoundaryModel
@@ -343,15 +281,11 @@ private local instance borelMemberBQ3 : BorelSpace W.Carrier := ⟨rfl⟩
 private local instance measurableModelBQ3 : MeasurableSpace M.W₀.Carrier := borel M.W₀.Carrier
 private local instance borelModelBQ3 : BorelSpace M.W₀.Carrier := ⟨rfl⟩
 
-/-! ### Analytic transport (through the exact pulled-back metric) -/
-
-/-- Riemannian distances of the model are those of the member. -/
 theorem edist_eq_BQ3 (a b : M.W₀.Carrier) :
     riemannianEDistOf M.g₀ a b = riemannianEDistOf g (M.ψ a) (M.ψ b) := by
   rw [M.metric_eq]
   exact riemannianEDistOf_pullbackMetricCross g M.ψ a b
 
-/-- Inner products of the model are those of the member through `dψ`. -/
 theorem inner_eq_BQ3 (x : M.W₀.Carrier) (a b : TangentSpace M.W₀.model x) :
     M.g₀.inner x a b =
       g.inner (M.ψ x) (mfderiv M.W₀.model W.model M.ψ x a)
@@ -359,7 +293,6 @@ theorem inner_eq_BQ3 (x : M.W₀.Carrier) (a b : TangentSpace M.W₀.model x) :
   rw [M.metric_eq]
   exact Diffeomorph.pullbackMetricCross_inner g M.ψ x a b
 
-/-- Riemannian balls of the model are the preimages of the member's balls (original metric). -/
 theorem ball_eq_preimage_BQ3 (p : M.W₀.Carrier) (r : ℝ) :
     riemannianBallOf M.g₀ p r = M.ψ ⁻¹' riemannianBallOf g (M.ψ p) r := by
   ext x
@@ -367,7 +300,6 @@ theorem ball_eq_preimage_BQ3 (p : M.W₀.Carrier) (r : ℝ) :
     riemannianEDistOf g (M.ψ p) (M.ψ x) < ENNReal.ofReal r
   rw [M.edist_eq_BQ3]
 
-/-- Ball volumes of the model are those of the member. -/
 theorem ballVolume_eq_BQ3 (p : M.W₀.Carrier) (r : ℝ) :
     ballVolume M.g₀ p r = ballVolume g (M.ψ p) r := by
   have hmeas : MeasurableSet (riemannianBallOf g (M.ψ p) r) :=
@@ -376,13 +308,11 @@ theorem ballVolume_eq_BQ3 (p : M.W₀.Carrier) (r : ℝ) :
     ← Measure.map_apply M.ψ.continuous.measurable hmeas,
     map_riemannianVolumeMeasure_pullbackMetricCross_BQ3]
 
-/-- First volume scales of the model are those of the member. -/
 theorem firstVolumeScale_eq_BQ3 (p : M.W₀.Carrier) (w : ℝ) :
     firstVolumeScale M.g₀ p w = firstVolumeScale g (M.ψ p) w := by
   unfold firstVolumeScale
   simp only [M.ballVolume_eq_BQ3]
 
-/-- Curvature scales of the model are those of the member. -/
 theorem curvatureRadius_eq_BQ3 (p : M.W₀.Carrier) :
     curvatureRadius M.g₀ p = curvatureRadius g (M.ψ p) := by
   have hback : Diffeomorph.pullbackMetricCross M.g₀ M.ψ.symm = g := by
@@ -413,18 +343,15 @@ theorem curvatureRadius_eq_BQ3 (p : M.W₀.Carrier) :
       exact hb (M.ψ y) ((M.ball_eq_preimage_BQ3 p r).le hy)
     exact le_iSup_of_le hbd le_rfl
 
-/-- Curvature derivative norms of the model are those of the member. -/
 theorem curvatureDerivativeNorm_eq_BQ3 (k : ℕ) (p : M.W₀.Carrier) :
     curvatureDerivativeNorm M.g₀ k p = curvatureDerivativeNorm g k (M.ψ p) :=
   curvatureDerivativeNorm_of_injective_local_isometry M.g₀ g M.ψ M.ψ.isLocalDiffeomorph
     M.ψ.injective M.inner_eq_BQ3 k p
 
-/-- The boundary of the model is the preimage of the member's boundary. -/
 theorem preimage_boundary_BQ3 :
     M.ψ ⁻¹' W.model.boundary W.Carrier = M.W₀.model.boundary M.W₀.Carrier :=
   M.ψ.preimage_boundary (by simp)
 
-/-- Distances to the boundary of the model are those of the member. -/
 theorem distanceToBoundary_eq_BQ3 (p : M.W₀.Carrier) :
     distanceToBoundary M.W₀ M.g₀ p = distanceToBoundary W g (M.ψ p) := by
   let e : M.W₀.model.boundary M.W₀.Carrier ≃ W.model.boundary W.Carrier :=
@@ -436,13 +363,11 @@ theorem distanceToBoundary_eq_BQ3 (p : M.W₀.Carrier) :
   exact iInf_congr fun q => M.edist_eq_BQ3 p q
 
 variable {M} in
-/-- Volume collapse at the curvature scale transports. -/
 theorem volumeCollapsedAtCurvatureScale_iff_BQ3 {w : ℝ} {p : M.W₀.Carrier} :
     volumeCollapsedAtCurvatureScale M.g₀ w p ↔ volumeCollapsedAtCurvatureScale g w (M.ψ p) := by
   simp only [volumeCollapsedAtCurvatureScale, M.curvatureRadius_eq_BQ3, M.ballVolume_eq_BQ3]
 
 variable {M} in
-/-- **The standing collapse hypothesis transports** (both directions). -/
 theorem boundaryVolumeCollapsed_iff_BQ3 {w : ℝ} :
     boundaryVolumeCollapsed M.W₀ M.g₀ w ↔ boundaryVolumeCollapsed W g w := by
   unfold boundaryVolumeCollapsed
@@ -451,7 +376,6 @@ theorem boundaryVolumeCollapsed_iff_BQ3 {w : ℝ} :
     volumeCollapsedAtCurvatureScale_iff_BQ3]
 
 variable {M} in
-/-- **The standing derivative control transports** (both directions). -/
 theorem curvatureDerivativesControlled_iff_BQ3 {k₀ : ℕ} {A : ℝ → ℝ} {w₀ : ℝ} :
     curvatureDerivativesControlled M.g₀ k₀ A w₀ ↔ curvatureDerivativesControlled g k₀ A w₀ := by
   unfold curvatureDerivativesControlled
@@ -466,16 +390,11 @@ theorem curvatureDerivativesControlled_iff_BQ3 {k₀ : ℕ} {A : ℝ → ℝ} {w
   · intro h w r hw hw' hr hrad hvol k hk q hq
     exact h w r hw hw' hr hrad hvol k hk (M.ψ q) hq
 
-/-! ### Boundary and label transport available on every model -/
-
-/-- The components of the model are the preimages of the member's components (same labels through
-`Fin.cast count_eq`). -/
 theorem component_eq_preimage_BQ3 (i : Fin M.B₀.count) :
     M.B₀.component i = M.ψ ⁻¹' B.component (Fin.cast M.count_eq i) := by
   rw [← M.component_eq i]
   exact (preimage_image_eq _ M.ψ.injective).symm
 
-/-- Level sets of a function on the model, seen in the member. -/
 theorem image_sublevel_BQ3 (F : M.W₀.Carrier → ℝ) (c : ℝ) :
     M.ψ '' {x | F x ≤ c} = {y | F (M.ψ.symm y) ≤ c} := by
   ext y
@@ -492,32 +411,23 @@ namespace BoundaryModelV2_BQ3
 variable {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {δ : ℝ}
   {B : NearlyCuspidalBoundary W g K δ} (M : BoundaryModelV2_BQ3 W g B)
 
-/-! ### Boundary transport of the cusp data -/
-
-/-- The cusp maps of the model are those of the member through `ψ`, pointwise. -/
 theorem collar_apply_BQ3 (i : Fin M.B₀.count) (q : CuspHalfSpace) :
     M.ψ ((M.B₀.collar i).toFun q) = (B.collar (Fin.cast M.count_eq i)).toFun q :=
   congrFun (M.collar_toFun i) q
 
-/-- The cusp maps of the model are `ψ⁻¹ ∘` those of the member. -/
 theorem collar_toFun_eq_BQ3 (i : Fin M.B₀.count) :
     (M.B₀.collar i).toFun = M.ψ.symm ∘ (B.collar (Fin.cast M.count_eq i)).toFun := by
   funext q
   rw [Function.comp_apply, ← M.collar_apply_BQ3 i q, Diffeomorph.symm_apply_apply]
 
-/-- Actual collar subsets correspond: `ψ` maps the model's collar image of any set of cusp points
-onto the member's collar image of the same set (e.g. the depth-`92` collars). -/
 theorem image_collar_image_BQ3 (i : Fin M.B₀.count) (S : Set CuspHalfSpace) :
     M.ψ '' ((M.B₀.collar i).toFun '' S) = (B.collar (Fin.cast M.count_eq i)).toFun '' S := by
   rw [← image_comp, M.collar_toFun i]
 
-/-- The torus metrics of the cusps are the member's. -/
 theorem torusMetric_eq_BQ3 (i : Fin M.B₀.count) :
     (M.B₀.collar i).cusp.torusMetric = (B.collar (Fin.cast M.count_eq i)).cusp.torusMetric := by
   rw [M.collar_cusp i]
 
-/-- The collar coordinates (hence the collar height `z`) of a model point are those of its image:
-`invFunOn` of the model's cusp map at `x` is `invFunOn` of the member's at `ψ x`. -/
 theorem invFunOn_collar_eq_BQ3 (i : Fin M.B₀.count) (x : M.W₀.Carrier) :
     Function.invFunOn (M.B₀.collar i).toFun cuspDomain x =
       Function.invFunOn (B.collar (Fin.cast M.count_eq i)).toFun cuspDomain (M.ψ x) := by
@@ -542,12 +452,6 @@ theorem invFunOn_collar_eq_BQ3 (i : Fin M.B₀.count) (x : M.W₀.Carrier) :
 
 end BoundaryModelV2_BQ3
 
-/-! ## Existence on the whole carrier with boundary, and the standing transport for sequences -/
-
-/-- **Existence of the universe-`0` boundary model with both transport groups**, on the WHOLE
-carrier with boundary (X122's `smallManifoldModel` for the member's own model `W.model`, no
-interior atlas): the small carrier with the pulled-back charts, the transported orientation, the
-EXACT pulled-back metric and the transported nearly cuspidal boundary (`pullback_BQ3`). -/
 theorem nonempty_boundaryModelV2_BQ3 (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
     (g : SmoothRiemannianMetric W.model W.Carrier) {K : ℕ} {δ : ℝ}
     (B : NearlyCuspidalBoundary W g K δ) : Nonempty (BoundaryModelV2_BQ3 W g B) := by
@@ -571,9 +475,6 @@ theorem nonempty_boundaryModelV2_BQ3 (W : CompactCarrier.{u}) [ConnectedSpace W.
       exact ψ.apply_symm_apply _
     collar_cusp := fun i => rfl }⟩
 
-/-- **(h1), models for the WHOLE sequence first** (review 54 §7): universe-`0` boundary models of
-every member of a boundary standing sequence, chosen at once, with the standing hypotheses
-transported to the model sequence. -/
 theorem exists_boundaryModelsV2_standing_BQ3 (K : ℕ) (A : ℝ → ℝ) (δStar : ℝ)
     (W : ℕ → CompactCarrier.{u}) [∀ n, ConnectedSpace (W n).Carrier]
     (g : ∀ n, SmoothRiemannianMetric (W n).model (W n).Carrier)
@@ -588,8 +489,6 @@ theorem exists_boundaryModelsV2_standing_BQ3 (K : ℕ) (A : ℝ → ℝ) (δStar
     ⟨BoundaryModel.boundaryVolumeCollapsed_iff_BQ3.mpr (hs n).1,
       BoundaryModel.curvatureDerivativesControlled_iff_BQ3.mpr (hs n).2⟩⟩
 
-/-- **(h1), exactly the frozen target** `target_exists_boundaryModels_standing_BQ3` of the V2
-targets file (V1 models: the projections of the V2 models). -/
 theorem exists_boundaryModels_standing_BQ3 (K : ℕ) (A : ℝ → ℝ) (δStar : ℝ)
     (W : ℕ → CompactCarrier.{u}) [∀ n, ConnectedSpace (W n).Carrier]
     (g : ∀ n, SmoothRiemannianMetric (W n).model (W n).Carrier)

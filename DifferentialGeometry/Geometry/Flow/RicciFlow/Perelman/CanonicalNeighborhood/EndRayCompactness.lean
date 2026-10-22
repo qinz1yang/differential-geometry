@@ -8,7 +8,7 @@ open scoped Topology
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 private theorem tendsto_atTop_of_one_le_mul_sub_sq {ell : ℝ} (hell : 0 < ell)
     {f : ℝ → ℝ} (hf : ∀ s ∈ Ico 0 ell, 1 ≤ f s * (ell - s) ^ 2) :
@@ -68,7 +68,6 @@ private theorem exists_endRay_of_convergent_curves {ell : ℝ} (hell : 0 < ell)
       hlower (ell - s) ⟨by linarith [hs.2], by linarith [hs.1]⟩
         (gamma (ell - s)) (hgamma (ell - s) ⟨by linarith [hs.2], by linarith [hs.1]⟩)
 
-
 private theorem exists_endRay_subseq_of_equicontinuous {ell : ℝ} (hell : 0 < ell)
     (beta : ℕ → C(Ico 0 ell, W))
     (hequi : Equicontinuous (fun i => (beta i : Ico 0 ell → W)))
@@ -106,7 +105,6 @@ private theorem exists_endRay_subseq_of_equicontinuous {ell : ℝ} (hell : 0 < e
     ⟨sub_pos.mpr s.property.2, sub_le_self _ s.property.1⟩
   simpa only [sub_sub_cancel, b, dite_eq_left s.property] using haconv (ell - (s : ℝ)) hs
 
-
 theorem exists_endRay_subseq_of_scalar_distance_lower_bound {ell : ℝ} (hell : 0 < ell)
     (beta : ℕ → C(Ico 0 ell, W))
     (hequi : Equicontinuous (fun i => (beta i : Ico 0 ell → W)))
@@ -132,7 +130,6 @@ theorem exists_endRay_subseq_of_scalar_distance_lower_bound {ell : ℝ} (hell : 
   have hradius := (hr s).comp hphi.tendsto_atTop
   exact ge_of_tendsto (hscalar.mul (hradius.pow 2))
     (hphi.tendsto_atTop.eventually (hlower s))
-
 
 open scoped NNReal in
 theorem exists_endRay_subseq_of_eventually_lipschitzOnWith {ell : ℝ} (hell : 0 < ell)
@@ -177,5 +174,4 @@ theorem exists_endRay_subseq_of_eventually_lipschitzOnWith {ell : ℝ} (hell : 0
   rw [← hgamma]
   exact hconv r hr
 
-
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

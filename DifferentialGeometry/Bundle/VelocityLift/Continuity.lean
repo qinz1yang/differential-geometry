@@ -60,7 +60,6 @@ theorem continuousOn_velocityLift_slice_of_leftInverse
   rw [heq] at ht'
   exact ht'.trans htr.symm
 
-
 end DifferentialGeometry
 
 end

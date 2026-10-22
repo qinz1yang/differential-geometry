@@ -145,5 +145,4 @@ theorem IsPLCellOn.exists_annular_band_with_carrier_trace {M : Type*}
     (hcell hr₁ hD₁S hLA hb₁).isConnected_sdiff_boundary.isPreconnected
     hmeet₀ hmeet₁ hout.1 hout.2 hCfront
 
-
 end DifferentialGeometry.Topology.PiecewiseLinear

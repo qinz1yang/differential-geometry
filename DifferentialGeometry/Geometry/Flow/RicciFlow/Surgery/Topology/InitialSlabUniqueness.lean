@@ -9,10 +9,10 @@ noncomputable section
 
 open Set Filter
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman (FlowMetricBall)
+open DifferentialGeometry.RicciFlow.Perelman (FlowMetricBall)
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -148,4 +148,4 @@ theorem exists_uniform_kappaNoncollapsed_initial (P : OrientedThreeStage.{u}) (g
 
 end OrientedThreeStage
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

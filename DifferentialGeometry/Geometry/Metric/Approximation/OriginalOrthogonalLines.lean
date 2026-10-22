@@ -11,7 +11,7 @@ open scoped Topology
 
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 variable {A : ℕ → Type*} [∀ i, MetricSpace (A i)] [∀ i, CompleteSpace (A i)]
 variable {Y ι : Type*} [MetricSpace Y] [ProperSpace Y] [Finite ι]
@@ -123,4 +123,4 @@ theorem PointedGHConverges.exists_orthogonal_calibrated_lines_of_reciprocal_loca
     Q hLip hbase (fun i j t => (halign i j t).1) (fun i j t => (halign i j t).2)
     f hε γ hγ hγ0 hconv
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

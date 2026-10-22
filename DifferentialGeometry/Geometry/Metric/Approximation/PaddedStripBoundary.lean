@@ -5,7 +5,7 @@ import Mathlib.Tactic.FieldSimp
 set_option autoImplicit false
 open Set Metric
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 private def orthogonalCross (i : Fin 2 × Bool) : WithLp 2 (ℝ × ℝ) :=
   let t : ℝ := if i.2 then 1 else -1
@@ -188,4 +188,4 @@ theorem padded_strip_height_lt_of_half_plane_model {p z : X} {Δ δ C : ℝ}
     Q W hQp hWz hQdist hcover hWheight hWdist hz
   exact h.trans (by linarith)
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

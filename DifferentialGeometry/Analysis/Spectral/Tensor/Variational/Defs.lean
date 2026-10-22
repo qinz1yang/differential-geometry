@@ -2,7 +2,6 @@ import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.H1Compl
 import Mathlib.Analysis.InnerProductSpace.LaxMilgram
 import Mathlib.Analysis.InnerProductSpace.Dual
 
-
 noncomputable section
 
 open Bundle Manifold MeasureTheory Set Filter
@@ -34,12 +33,10 @@ noncomputable def tensorH1ComplBilin (g : SmoothRiemannianMetric I M) (r s : ℕ
     TensorH1Compl g r s →L[ℝ] TensorH1Compl g r s →L[ℝ] ℝ :=
   innerSL ℝ
 
-
 omit [NeZero (Module.finrank ℝ E)] in
 @[simp] lemma tensorH1ComplBilin_apply (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (u v : TensorH1Compl g r s) :
     tensorH1ComplBilin (I := I) (M := M) g r s u v = ⟪u, v⟫_ℝ := rfl
-
 
 omit [NeZero (Module.finrank ℝ E)] in
 lemma tensorH1ComplBilin_isCoercive (g : SmoothRiemannianMetric I M) (r s : ℕ) :
@@ -62,7 +59,6 @@ noncomputable def tensorLpFunctionalCLM (g : SmoothRiemannianMetric I M) (r s : 
   ((applyL.flip) (TensorH1ComplToTensorL2 (I := I) (M := M) g r s)).comp
     (innerSL ℝ : TensorL2 r s g →L[ℝ] TensorL2 r s g →L[ℝ] ℝ)
 
-
 omit [NeZero (Module.finrank ℝ E)] in
 @[simp] lemma tensorLpFunctionalCLM_apply (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (f : TensorL2 r s g) (v : TensorH1Compl g r s) :
@@ -78,7 +74,6 @@ noncomputable def tensorH1ComplLaxMilgramEquiv
     TensorH1Compl g r s ≃L[ℝ] TensorH1Compl g r s :=
   IsCoercive.continuousLinearEquivOfBilin
     (tensorH1ComplBilin_isCoercive (I := I) (M := M) g r s)
-
 
 omit [NeZero (Module.finrank ℝ E)] in
 @[simp] lemma tensorH1ComplLaxMilgramEquiv_apply
@@ -106,7 +101,6 @@ noncomputable def tensorH1ComplRieszRepr
       exact le_of_eq
         ((InnerProductSpace.toDual ℝ (TensorH1Compl g r s)).symm.norm_map φ))
 
-
 omit [NeZero (Module.finrank ℝ E)] in
 lemma tensorH1ComplRieszRepr_inner (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (φ : TensorH1Compl g r s →L[ℝ] ℝ) (w : TensorH1Compl g r s) :
@@ -120,7 +114,6 @@ noncomputable def tensorResolvent (g : SmoothRiemannianMetric I M) (r s : ℕ) :
   (tensorH1ComplRieszRepr (I := I) (M := M) g r s).comp
     (tensorLpFunctionalCLM (I := I) (M := M) g r s)
 
-
 omit [NeZero (Module.finrank ℝ E)] in
 theorem tensorResolvent_inner_eq_lpFunctional
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
@@ -130,7 +123,6 @@ theorem tensorResolvent_inner_eq_lpFunctional
   unfold tensorResolvent
   rw [ContinuousLinearMap.comp_apply, tensorH1ComplRieszRepr_inner,
     tensorLpFunctionalCLM_apply]
-
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem tensorResolvent_bilin_eq_lpFunctional

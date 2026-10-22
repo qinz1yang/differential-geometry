@@ -5,17 +5,6 @@ import Mathlib.Geometry.Manifold.SmoothEmbedding
 open private sublevelCoordinates sublevelCoordinates_spec sublevelChart sublevelChart_apply
   from DifferentialGeometry.Topology.Manifold.RegularLevel.Sublevel
 
-/-!
-# The inclusion of a regular sublevel is a smooth embedding
-
-Lane LFR54-QUOT (Q1). A regular sublevel `{f ≤ a}` of a boundaryless manifold, with its native
-boundary charts `RegularLevel.sublevelChartedSpace` (model `morseModelWithCornersHalfSpace m`),
-includes as a smooth embedding into the ambient manifold (`isSmoothEmbedding_sublevel_val`). The
-ambient model is any boundaryless `J` transported to `MorseModel (m + 1)` by a linear equivalence
-`e`; the embedding is stated for `J` itself. The codomain chart at a point is the sublevel's own
-ambient chart followed by `e⁻¹` and `J⁻¹`, in which the inclusion is `u ↦ e⁻¹ u`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -29,7 +18,6 @@ variable {m : ℕ} {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {J : ModelWithCorners ℝ E H} [J.Boundaryless]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold J ∞ M]
 
-/-- The inverse of a boundaryless model, as a partial diffeomorphism. -/
 def modelInverse (J : ModelWithCorners ℝ E H) [J.Boundaryless] :
     PartialDiffeomorph 𝓘(ℝ, E) J E H ∞ where
   toPartialEquiv := J.toHomeomorph.symm.toPartialEquiv
@@ -40,7 +28,6 @@ def modelInverse (J : ModelWithCorners ℝ E H) [J.Boundaryless] :
     simpa only [J.range_eq_univ] using J.contMDiffOn_symm (n := ∞)
   contMDiffOn_invFun := J.contMDiff.contMDiffOn
 
-/-- **The inclusion of a regular sublevel is a smooth embedding.** -/
 theorem isSmoothEmbedding_sublevel_val (e : E ≃L[ℝ] MorseModel (m + 1)) {f : M → ℝ} {a : ℝ}
     (hf : ContMDiff (J.transContinuousLinearEquiv e) 𝓘(ℝ, ℝ) ∞ f)
     (hr : ∀ x, f x = a → mfderiv (J.transContinuousLinearEquiv e) 𝓘(ℝ, ℝ) f x ≠ 0) :

@@ -136,7 +136,6 @@ theorem exists_scalarH1Pi_ball_range_subset
   obtain ⟨r, hr, hb⟩ := Metric.eventually_nhds_iff.mp hball
   exact ⟨r, hr, K, hK, hKU, fun u hu => hb hu⟩
 
-
 theorem exists_scalarH1_composition_on_ball
     [BoundarylessManifold 𝓘(ℝ, ℝ) M]
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) M)

@@ -8,7 +8,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature
@@ -646,4 +646,4 @@ theorem curvatureBlock_eq_hamiltonCoordinate_sum
             hamiltonCoordinateTwoForm basis V (slots 2) (slots 3)) := by
   exact curvatureBlock_eq_sum g A U V basis hinv
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

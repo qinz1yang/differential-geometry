@@ -1,28 +1,17 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySphereCutShellChart
 
-/-!
-# Consumer of the shell ball chart: the two cut spheres of a sphere-cut-capped carrier
-
-`SphereCutCapped.exists_shellBallChart`: for the cut of a carrier `W` along an interior sphere seam
-`S`, each of the two cut spheres has a shell ball chart in the capped carrier whose shell is
-carried by the core and the fold onto the signed sphere collar of `S` at heights
-`± (s₀ + μ (r - 1))` (the sign is the side of the cut). This is the form in which the closed
-comparison (A6) and the relative comparison (A4) use A6-a.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-/-- **Shell ball charts of the two cut spheres.** -/
 theorem SphereCutCapped.exists_shellBallChart {W : CompactCarrier.{u}} {S : SphereSeam W} {n : ℕ}
     {E : BoundaryTori W n} (X : SphereCutCapped W S E) (j : Fin 2) :
     ∃ (c : PartialDiffeomorph (𝓡 3) X.Q.model (EuclideanSpace ℝ (Fin 3)) X.Q.Carrier ∞)
@@ -35,8 +24,8 @@ theorem SphereCutCapped.exists_shellBallChart {W : CompactCarrier.{u}} {S : Sphe
   obtain ⟨c, s₀, μ, hs₀, hμ, hsum, hsrc, htgt, hshell, -⟩ :=
     RelativeSphereCapping.exists_shellBallChart X.capping (Fin.cast X.h2.symm j)
   refine ⟨c, s₀, μ, hs₀, hμ, hsum, hsrc, htgt, fun z r hr hr2 => ?_⟩
-  refine ⟨X.B.sphere (Fin.cast X.h2.symm j) (ULift.up z, halfPoint (s₀ + μ * (r - 1))
+  refine ⟨X.B.sphere (Fin.cast X.h2.symm j) (ULift.up z, halfSpacePoint (s₀ + μ * (r - 1))
     (add_nonneg hs₀.le (mul_nonneg hμ.le (sub_nonneg.mpr hr)))), (hshell z r hr hr2).symm, ?_⟩
   exact X.spheres j (ULift.up z) _ _ (by nlinarith)
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

@@ -7,21 +7,19 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
+  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
   DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Riemannian
   DifferentialGeometry.Geometry.Riemannian.VolumeComparison DifferentialGeometry.Geometry.Collapse
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
   (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
 
-/- The frozen O4 G2 consumer statement, expanded inline below: its final
-clause is an actual backward trace with the specified earlier centre. -/
 variable (hG2 : ∀ w : ℝ, 0 < w → ∃ a c c₁ Λ₀ b₀ T₀ : ℝ,
     0 < a ∧ 2 * a ^ 2 < c ∧ 0 < c₁ ∧ 1 ≤ Λ₀ ∧ 0 < b₀ ∧ 0 < T₀ ∧
     ∀ s : RegularSlice F.observation, T₀ ≤ s.time →
@@ -50,8 +48,6 @@ variable (hG2 : ∀ w : ℝ, 0 < w → ∃ a c c₁ Λ₀ b₀ T₀ : ℝ,
 
 include hdec hG2
 
-/-- Exact hW2, using the frozen backward-seed supplier and the proved G3a/G3b.
-No traced-region or surgery-avoidance hypothesis remains. -/
 theorem W2_of_G2_CX2 :
     ∀ w : ℝ, 0 < w → ∃ T Λ b τ C : ℝ, 0 < T ∧ 1 ≤ Λ ∧ 0 < b ∧ 0 < τ ∧ 0 < C ∧
       τ * b ^ 2 < 1 / 2 ∧
@@ -105,8 +101,6 @@ theorem W2_of_G2_CX2 :
   exact slice_seed_tracedRegion_CX2 Hp s hτ hr hK hΛ hKΛ hexp (a := l) rfl hlt hlow.1.le
     hy Y (fun v hlv _ => hY v hlv) (hδ s.time hsδ) hrec
 
-/-- G1 in the exact O4/O6 shape. Once its frozen G2 consumer is supplied,
-G1 is an upstream input rather than an additional analytic gap in G3b. -/
 theorem W2_of_G1_G2_CX2
     (_hG1 : ∀ w : ℝ, 0 < w → ∀ ε : ℝ, 0 < ε → ∃ θ : ℝ, 0 < θ ∧
       ∀ (X : Type u) [TopologicalSpace X] [ChartedSpace ThreeSpace X]
@@ -133,11 +127,9 @@ theorem W2_of_G1_G2_CX2
         s.history.isTracedRegion (sliceTop_S8 s) p (2 * r) (τ * r ^ 2) (C / r ^ 2) :=
   W2_of_G2_CX2 Hp hdec hG2
 
-/-- Direct application to the existing W2-to-whole-ball consumer. -/
 theorem macroWholeBall_of_G2_CX2 : MacroWholeBall_O2 Hp :=
   macroWholeBall_O2_of_W2_S8 Hp (W2_of_G2_CX2 Hp hdec hG2)
 
-/-- The requested G1/G2 interface feeds the unchanged whole-ball consumer. -/
 theorem macroWholeBall_of_G1_G2_CX2
     (hG1 : ∀ w : ℝ, 0 < w → ∀ ε : ℝ, 0 < ε → ∃ θ : ℝ, 0 < θ ∧
       ∀ (X : Type u) [TopologicalSpace X] [ChartedSpace ThreeSpace X]
@@ -151,4 +143,4 @@ theorem macroWholeBall_of_G1_G2_CX2
     MacroWholeBall_O2 Hp :=
   macroWholeBall_O2_of_W2_S8 Hp (W2_of_G1_G2_CX2 Hp hdec hG2 hG1)
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

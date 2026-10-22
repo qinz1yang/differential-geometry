@@ -4,7 +4,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Filter MeasureTheory Set
 open scoped Manifold ContDiff Topology
@@ -85,7 +85,6 @@ theorem lRegularizedAction_congr
   simp only [lRegularizedLagrangian]
   rw [hval, hvel]
 
-
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
 theorem lRegularizedAction_const
@@ -97,4 +96,4 @@ theorem lRegularizedAction_const
     rfl
   simp only [lRegularizedAction, lRegularizedLagrangian, hv, map_zero, mul_zero, zero_add]
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

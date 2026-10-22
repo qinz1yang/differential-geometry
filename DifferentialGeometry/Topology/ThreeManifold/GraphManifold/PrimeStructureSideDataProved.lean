@@ -1,23 +1,11 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.PrimeStructureProved
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTerminalPrimeProved
 
-/-!
-# Graph prime structure modulo the side data
-
-Chapter 5 plan P0 with P1 and P5 closed. The elementarization `hE` is proved
-(`Wiring.elementarizeOnSubCollar`) and both three-cone certificates are theorems
-(`closedTriangle_finite_fundamentalGroup`, `closedTriangle_fibre_nontrivial`), so P0a's consumers
-keep only `hN4`, the statement of the ledger item N4 `exists_sideData`:
-`graphPrimeStructure_of_sideData_proved`, `endpoint_prime_decomposition_of_sideData_proved`
-(Endpoint A) and `endpoint_geometrizes_of_sideData_proved` (with the per-prime geometric input
-`hgeo` of the geometric consumer).
--/
-
 set_option autoImplicit false
 
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
 
-namespace GC.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 universe u
 
@@ -62,4 +50,4 @@ theorem endpoint_geometrizes_of_sideData_proved
   geometrizes_of_rawGraphPresentation_of_graphPrimeStructure
     (graphPrimeStructure_of_sideData_proved hN4) hgeo M G
 
-end GC.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

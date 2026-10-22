@@ -1,23 +1,18 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FibreMarkedRestoration
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FibrePlugMeridian
 
-/-!
-The same recognised plug side supplies the actual marked solid and its retained collar for
-regular-fibre restoration, without an input side model or an input reversing matching.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold GC.Seifert
-open GC.Endpoint.CompactCarrier
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry.Topology.ThreeManifold.CompactCarrier
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert.ElementaryPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
 
 open SplitTube
 
@@ -34,7 +29,7 @@ variable {W : CompactCarrier.{u}} (E : ElementaryPresentation W)
   (t : Bool)
 
 abbrev boundedPlugMarkedSideCarrier : CompactCarrier.{u} :=
-  GC.Topology.componentCarrier (E.fibrePlugCutBoundary d hs hρ hρ1 hI havρ).sphereCapCarrier
+  DifferentialGeometry.Topology.componentCarrier (E.fibrePlugCutBoundary d hs hρ hρ1 hI havρ).sphereCapCarrier
     (E.fibrePlugCapComponents h hlin hc hn d hs heq hρ hρ1 hI havρ)
       (boundedPlugSideSolidIndex t)
 
@@ -128,4 +123,4 @@ theorem exists_boundedPlugMarkedRestoration
   rw [hm θ]
   exact E.boundedPlugMeridionalMarking_meridian h hlin εs θ
 
-end GC.Seifert.ElementaryPresentation
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation

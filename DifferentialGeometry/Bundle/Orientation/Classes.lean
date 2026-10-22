@@ -1,8 +1,6 @@
 import Mathlib.LinearAlgebra.Orientation
 import Mathlib.Basic.Real.Basic
 
-
-
 noncomputable section
 namespace DifferentialGeometry.VectorBundle
 
@@ -23,7 +21,6 @@ theorem orientation_two_classes (b : Module.Basis (Fin n) ℝ V) :
     b.orientation ≠ -b.orientation ∧
       ∀ o : Orientation ℝ V (Fin n), o = b.orientation ∨ o = -b.orientation :=
   ⟨Module.Ray.ne_neg_self _, b.orientation_eq_or_eq_neg⟩
-
 
 theorem map_orientation_eq_iff (hdim : Module.finrank ℝ V = n)
     (o : Orientation ℝ V (Fin n)) (A : V ≃ₗ[ℝ] V) :

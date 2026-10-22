@@ -5,7 +5,7 @@ import DifferentialGeometry.Geometry.Metric.Approximation.ProductCoordinateAppro
 open Filter
 open scoped Topology
 
-namespace GC.MetricGeometry.PointedGHConverges
+namespace DifferentialGeometry.MetricGeometry.PointedGHConverges
 
 universe u v w z
 variable {X : ℕ → Type u} {E : Type v} {Z : ℕ → Type w} {Y : Type z}
@@ -77,4 +77,4 @@ theorem exists_controlled_product_limit_of_approximate_products
   rw [hB (ψ i) x] at hh
   exact hh
 
-end GC.MetricGeometry.PointedGHConverges
+end DifferentialGeometry.MetricGeometry.PointedGHConverges

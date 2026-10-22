@@ -3,7 +3,6 @@ import DifferentialGeometry.Geometry.Connection.DifferenceJets
 import DifferentialGeometry.Geometry.Connection.MixedDerivativeBounds
 import DifferentialGeometry.Geometry.Metric.Tensor.CompactBounds
 
-
 noncomputable section
 
 namespace DifferentialGeometry.Geometry.Curvature

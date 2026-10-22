@@ -5,12 +5,12 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ShrinkingCy
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open Set Filter Bundle
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 private local instance : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp⟩
@@ -51,7 +51,7 @@ theorem exists_subsequence_converges_to_shrinkingCylinder_of_neck_terminal_conve
       ∀ n, ∀ K : Set (neckBuffer (δ n)), IsCompact K → ∀ p : ℕ, ∀ η : ℝ, 0 < η →
         ∃ j : ℕ, ∀ i ≥ j, ∀ t ∈ Icc a 0,
           metricDerivNormSupOn K p ((S n (rho i - N n)).base.metric t)
-            ((PDE.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) t).restrictOpen (neckBuffer (δ n)))
+            ((DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) t).restrictOpen (neckBuffer (δ n)))
             (roundCylinderMetric.restrictOpen (neckBuffer (δ n))) < η := by
   obtain ⟨rho, hrho, G, hGzero, hGsol, hcone, _, _, hRm, hconv⟩ :=
     exists_global_complete_nonnegative_neck_limit_of_curvature_bound
@@ -68,7 +68,7 @@ theorem exists_subsequence_converges_to_shrinkingCylinder_of_neck_terminal_conve
   obtain ⟨j, hj⟩ := hconv n K hK p η hη
   refine ⟨j, fun i hi t ht => ?_⟩
   have h := hj i hi t ht
-  have heq : G t = PDE.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) t := hmodel t ht
+  have heq : G t = DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) t := hmodel t ht
   rwa [heq] at h
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

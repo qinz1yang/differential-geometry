@@ -214,7 +214,6 @@ theorem exists_finite_order_subseq_on
   obtain ⟨k0, hk0⟩ := eventually_atTop.mp hfin
   exact ⟨k0, fun k hk r hr x hx => hk0 k hk r (Set.mem_Iic.mpr hr) x hx⟩
 
-
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] in
 private theorem finite_order_bound_of_eventually_bounded
     {U : Set E} (hU : IsOpen U) (p : ℕ) (Φ : ℕ → E → F)

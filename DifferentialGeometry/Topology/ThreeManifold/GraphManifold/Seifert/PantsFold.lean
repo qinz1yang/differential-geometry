@@ -1,38 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsFoldDomain
 import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 
-/-!
-# The fold map of the ideal triangle onto the pants
-
-Packet K16d, tier 2. On the ideal triangle `(0, 1/2, ∞)` of `Seifert/IdealTriangle.lean` the
-cusp `i` is the vertex opposite `wall i`, with coordinate `cuspCoord i` (`-1/(4z - 2)`,
-`-1/(4z)` and `-z̄`), height `cuspHeight i` (its imaginary part) and polar model
-`cuspModel i`: `3/2 + r(Y) e^{2πiX}`, `-3/2 - r(Y) e^{2πiX}` and `-R(y) e^{-2πix}`, with
-`r = holeRadius` decreasing to `1/2` and `R = outerRadius` increasing to `3`, the radii of the
-holes and of the outer circle of `planarModel 3`. `foldCore` glues the three models with the
-weights `foldWeight (cuspHeight i)` (a smooth step from height `3/10` to `6/10`); their sum is
-positive on the triangle (`foldDenom_pos`), so `foldCore` is smooth near it
-(`contDiffAt_foldCore`).
-
-Each wall reflection acts on the two other cusp coordinates by `ζ ↦ n - ζ̄`
-(`cuspCoord_wallReflection`), which conjugates their models and fixes their heights, while the
-weight of the opposite cusp vanishes on `wallNbhd i`, a neighbourhood of `wall i`. Hence
-`foldCore (σᵢ • z) = conj (foldCore z)` near `wall i` (`foldCore_wallReflection`), exactly, and
-`foldCore` is real on the walls. The models have nonnegative imaginary part on the triangle and
-positive imaginary part inside it (`cuspModel_im_nonneg`, `cuspModel_im_pos`), so the same holds
-for `foldCore`.
-
-`pantsFold z = κ(w) (foldCore (w • z))` for any `w` of the reflection group with `w • z` in the
-triangle, `κ(w)` the identity or complex conjugation according to the sign of `det w`, is well
-defined (`pantsFold_eq`), satisfies `pantsFold (σᵢ • z) = conj (pantsFold z)` and is invariant
-under `pantsGroup` (`pantsFold_smul`). Near every point it is given by one such formula
-(`pantsFold_eventuallyEq`; across a wall the reflected formula agrees by the exact symmetry),
-so it is smooth (`contDiffOn_pantsFold`). If `foldCore` is injective on the triangle, two points
-with the same value of `pantsFold` are in one `pantsGroup` orbit
-(`exists_mem_pantsGroup_smul_eq_of_pantsFold_eq`): equal values with opposite signs of `κ` are
-real, hence come from a wall, where the wall reflection corrects the sign.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -40,7 +8,7 @@ noncomputable section
 open UpperHalfPlane Matrix
 open scoped MatrixGroups ComplexConjugate ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 def outerRadius (t : ℝ) : ℝ := 3 / (1 + Real.exp Real.pi / 5 * Real.exp (-(2 * Real.pi * t)))
 
@@ -815,4 +783,4 @@ theorem exists_mem_pantsGroup_smul_eq_of_pantsFold_eq
       at h
     exact hdirect (hinj hζ hζ' ((starRingEnd ℂ).injective h)) (by rw [hd, hd'])
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

@@ -5,11 +5,10 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Loca
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ReducedCostBounds
 import DifferentialGeometry.Geometry.Curvature.Bounds.ScalarNorm
 
-
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Set _root_.MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
@@ -59,7 +58,6 @@ private theorem curvature_controlled_point_scalar_le
   apply (le_div_iff₀ (sq_pos_of_pos hr)).mpr
   nlinarith [mul_le_mul_of_nonneg_right hscalarUpper (sq_nonneg r)]
 
-
 theorem ancientKappaThree_controlledBall_scalar_bound
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F) (hdim : Module.finrank ℝ E = 3)
     (p : F.M) {r : ℝ} (hr : 0 < r)
@@ -71,7 +69,6 @@ theorem ancientKappaThree_controlledBall_scalar_bound
   refine ⟨(hC t ht x).1, ?_⟩
   exact ((ancientKappaThree_toKLim F hF hdim).scalar_le_terminal ht x).trans
     (curvature_controlled_point_scalar_le F hdim hr x (hcontrol x hx))
-
 
 theorem ancientKappaThree_controlledBall_backward_volume
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F) (hdim : Module.finrank ℝ E = 3)
@@ -118,7 +115,6 @@ theorem ancientKappaThree_controlledBall_backward_volume
   rw [hQ] at hvolume
   exact (measure_mono hballs).trans hvolume
 
-
 theorem ancientKappaThree_controlledBall_pole_reducedCost
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F) (hdim : Module.finrank ℝ E = 3)
     (p : F.M) {r theta : ℝ} (hr : 0 < r) (htheta : 0 < theta)
@@ -152,4 +148,4 @@ theorem ancientKappaThree_controlledBall_pole_reducedCost
   field_simp [hr.ne']
   ring
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

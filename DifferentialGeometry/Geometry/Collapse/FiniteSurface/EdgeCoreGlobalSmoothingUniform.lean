@@ -1,16 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.EdgeCoreBinding
 
-/-!
-# LFR24 with the global smoothing exported, uniform threshold (LFR28 row parameter order)
-
-`finiteSurface_edge_model_core_global_uniform`: B6's `finiteSurface_edge_model_core_global`
-(FiniteSurface/EdgeCoreGlobalSmoothing.lean) with its threshold made EXPLICIT and universal:
-every `0 < δ ≤ ε² / 24000000` works, for every surface. B6's statement has `∃ δ₀ > 0` AFTER the
-surface `(Z, k)`, which is too late for the LFR28 row (its `τ₀` precedes the limit and its carrier,
-blueprint A:27223, "These choices precede `K ≥ 5`, ..."). The proof is B6's proof verbatim (B6's
-file is frozen and untouched; its `δ₀` is this constant).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -35,9 +24,6 @@ variable {Z : Type*} [MetricSpace Z] [ChartedSpace E2 Z] [IsManifold (𝓡 2) �
   [RiemannianBundle (fun x : Z => TangentSpace (𝓡 2) x)] [IsRiemannianManifold (𝓡 2) Z]
   [CompleteSpace Z] [ConnectedSpace Z]
 
-/-- **LFR24 with the global smoothing exported, uniform threshold `ε² / 24000000`.** The row `finiteSurface_edge_model_core`, and
-moreover its LFR02 smoothing `F`: continuous, `|F - r| < μ` everywhere, smooth with the all-direction
-gradient clause on an open `O_F ⊇ {3/4 ≤ r ≤ 9.1}`, and `h = edgeModelCore F`. -/
 theorem finiteSurface_edge_model_core_global_uniform (o : ManifoldOrientation (𝓡 2) Z 2) {r : ℕ∞}
     (k : ContMDiffRiemannianMetric (𝓡 2) ((r : ℕ∞ω) + 1) E2 (TangentSpace (𝓡 2) : Z → Type _))
     (hr : 3 ≤ r)
@@ -92,7 +78,6 @@ theorem finiteSurface_edge_model_core_global_uniform (o : ManifoldOrientation (�
   have hdim : Module.finrank ℝ E2 = 2 := by simp
   have hε2 : ε ^ 2 ≤ 1 := by nlinarith only [hε, hε']
   have hδ1 : δ ≤ 1 / 9600 := hδ₀.trans (by linarith only [hε2])
-  ---------------------------------------------------------------- LFR02 with `ε` and `μ`
   set U : Set Z := {x | 1 / 2 < dist x z₀ ∧ dist x z₀ < 37 / 4} with hU
   set C : Set Z := {x | 3 / 4 ≤ dist x z₀ ∧ dist x z₀ ≤ 91 / 10} with hC
   have hUo : IsOpen U :=
@@ -127,7 +112,6 @@ theorem finiteSurface_edge_model_core_global_uniform (o : ManifoldOrientation (�
     rwa [infDist_singleton] at h
   have hA : ∀ x, 3 / 4 ≤ (fun x => dist x z₀) x → (fun x => dist x z₀) x ≤ 9 → x ∈ OF :=
     fun x h1 h2 => hCOF ⟨h1, by linarith only [h2]⟩
-  ---------------------------------------------------------------- LFR23's field
   obtain ⟨V, hV, hVR, O, hO, hAO, hOout, -⟩ :=
     exists_endpoint_field k hr2 hnorm hK hδ hδ1 hq0 hqnn hdist hdense
   have hdFV : ∀ x, 21 / 10 ≤ (fun x => dist x z₀) x → (fun x => dist x z₀) x ≤ 8 →

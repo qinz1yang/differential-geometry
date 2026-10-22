@@ -1,7 +1,8 @@
 import DifferentialGeometry.Geometry.Metric.Family.Continuity
 import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.ChartBridge
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Regularity
-open DifferentialGeometry.PDE.RicciFlow
+
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
@@ -10,7 +11,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle Filter MeasureTheory Set
 open scoped Manifold ContDiff Interval Topology
@@ -248,4 +249,4 @@ theorem ricciEdgeImproper
     exact ricciEdgeIntegral (I := I) g hsmooth hpde hsa hst.le ht.2 x v w
   exact Filter.Tendsto.congr' heq.symm hdiff
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

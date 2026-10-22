@@ -4,37 +4,13 @@ import DifferentialGeometry.Tensor.LinearAlgebra.ComplexDeterminant
 import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 import DifferentialGeometry.Compat.Ch567.Tensor.LinearAlgebra.ComplexDeterminant
 
-/-!
-# The corner maps of the K16f fold
-
-Packet K16f, tier 2 (definitions). The fold `foldMap` of the ideal triangle onto the upper half
-of the round-hole pants, outside a small core disc, is assembled from four explicit maps
-(design `docs/geometrization/handoffs/20261004-design-k16f-fold.md`, §4):
-
-* `cornerInf z = foldRho y · e^{i angleInf x y}`, where `foldRho` is `bridgeRho` for `y ≤ 12/25`
-  bent smoothly below `3`, and `angleInf` blends `angleZero x y` and `π - angleZero (1/2 - x) y`
-  with the weight `foldNu x` (a smooth step on `[23/100, 27/100]`);
-* `cornerZero z = 3/2 + bridgeSigma (heightOne x y) · e^{i angleHole x y}`, where `angleHole`
-  blends `angleZeroHole` and `angleTwoHole` with the weight `foldMu (holeX x y)` (a smooth step,
-  `1` for `holeX ≤ -35/100` and `0` for `holeX ≥ -31/100`);
-* `cornerHalf z = -conj (cornerZero (1/2 - z̄))`, the mirror image;
-* `bridgeTwo` on the lens `foldLens`.
-
-`foldMap` uses `cornerZero` on the horoball `3/5 < heightOne x y` of the cusp `0`, `cornerHalf`
-on the horoball of the cusp `1/2`, `bridgeTwo` on the lens and `cornerInf` elsewhere. The core
-disc is centred at `foldCenter = 1/4 + (37/100) i` with radius `1/10` and collar half-width
-`1/250`. Two generic lemmas compute real Jacobians: `det_fderiv_eq_of_partials` (the determinant
-of `fderiv ℝ F z` from the partial derivatives along `1` and `i`) and `polar_partials_det`
-(for a map `R e^{iA}` it is `-(R R' ∂A)`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open scoped ContDiff
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 def foldTau (y : ℝ) : ℝ := Real.smoothTransition ((y - 12 / 25) / (1 / 100))
 
@@ -142,4 +118,4 @@ theorem polar_partials_det (ρ ρ' a b A : ℝ) :
   have hcs := Real.cos_sq_add_sin_sq A
   linear_combination (-(ρ * ρ' * a)) * hcs
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

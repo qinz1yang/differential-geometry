@@ -4,7 +4,7 @@ set_option autoImplicit false
 noncomputable section
 open scoped Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open Bundle Filter Set
 open scoped _root_.Manifold ContDiff
@@ -156,4 +156,4 @@ theorem IsSlabLimit.metricCoeff_continuousOn
   exact slabComparison_metricCoeff_continuousOn L hle hcomp
     (by linarith) Set.Subset.rfl x v w
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

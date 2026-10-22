@@ -45,7 +45,6 @@ def gramB (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (U : ℂ → M) (z : ℂ) 
 def gramC (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (U : ℂ → M) (z : ℂ) : ℝ :=
   g.inner (U z) (diskMapPartial U z Complex.I) (diskMapPartial U z Complex.I)
 
-/-- The area-weighted trace in the original, possibly nonconformal, frame. -/
 def immersedSectionDivergence (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (U : ℂ → M) (W : ∀ z, TangentSpace 𝓘(ℝ, E) (U z)) (z : ℂ) : ℝ :=
   (gramC g U z * g.inner (U z)
@@ -531,9 +530,6 @@ private theorem complexDivergence_flux
   simp only [div_eq_mul_inv]
   ring
 
-/-- On the actual minimal immersion, the divergence of its inverse-Gram flux
-equals the area-weighted ambient derivative trace. This identity is local and
-does not impose boundary regularity or zero boundary flux. -/
 theorem complexDivergence_flux_eq_immersedSectionDivergence_of_mean_zero
     (N : TopologicalSpace.Opens ℂ)
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (U : ℂ → M)
@@ -604,9 +600,6 @@ private theorem integral_immersedSectionDivergence_of_meanDensity_zero
         mul_zero, sub_zero, zero_mul, add_zero]
     rw [hzero, intervalIntegral.integral_zero]
 
-/-- Fixed boundary sections have zero integrated area-weighted divergence on a
-minimal immersed disk, in its original parametrization.  The mean vector uses
-the canonical pullback metric and the actual inverse Gram matrix. -/
 theorem integral_immersedSectionDivergence_eq_zero
     (N : TopologicalSpace.Opens ℂ)
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (U : ℂ → M)
@@ -628,9 +621,6 @@ theorem integral_immersedSectionDivergence_eq_zero
 
 abbrev diskInterior : TopologicalSpace.Opens ℂ := ⟨Metric.ball 0 1, Metric.isOpen_ball⟩
 
-/-- The mean vector may be supplied on the canonical open disk itself.  The
-larger neighborhood is used only to control the actual flux through the outer
-boundary; no second-fundamental-form restriction identity is assumed. -/
 theorem integral_immersedSectionDivergence_eq_zero_of_interior_mean
     (N : TopologicalSpace.Opens ℂ)
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (U : ℂ → M)
@@ -653,15 +643,12 @@ theorem integral_immersedSectionDivergence_eq_zero_of_interior_mean
   exact meanDensity_eq_zero_of_inducedMeanTrace_eq_zero diskInterior g U hUD hiD
     ⟨z, hz⟩ (hmean ⟨z, hz⟩)
 
-/-- Actual covariant acceleration of the time tracks of the same variation. -/
 def actualTimeAcceleration
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (F : ℝ × ℂ → M) (z : ℂ) :
     TangentSpace 𝓘(ℝ, E) (F (0, z)) :=
   covDerivAlong g (fun t => F (t, z))
     (fun t => mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) (fun r => F (r, z)) t (1 : ℝ)) 0
 
-/-- Fixed time tracks at the boundary remove the actual acceleration term in
-the second area variation, without conformality of the original disk. -/
 theorem integral_actual_acceleration_eq_zero
     (N : TopologicalSpace.Opens ℂ)
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (F : ℝ × ℂ → M)
@@ -684,8 +671,6 @@ theorem integral_actual_acceleration_eq_zero
   exact centralVariationAcceleration_eq_zero_of_eventually_constant g
     (fun t (_ : ℝ) => F (t, z)) 0 (F (0, z)) (hfix z hz)
 
-/-- The original-parametrization acceleration cancellation consumes the mean
-vector on the same canonical disk interior as the actual stationarity producer. -/
 theorem integral_actual_acceleration_eq_zero_of_interior_mean
     (N : TopologicalSpace.Opens ℂ)
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (F : ℝ × ℂ → M)
@@ -741,8 +726,6 @@ def ambientPartialWithin (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (z v : ℂ) : TangentSpace 𝓘(ℝ, E) (U z) :=
   (leviCivitaConnectionOfMetric g) Y (U z) (partialWithin (E := E) U S z v)
 
-/-- The extension uses first derivatives of the sheet and the actual ambient
-Levi-Civita derivative of the supplied field, not boundary second derivatives. -/
 def ambientDivergenceWithin (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (U : ℂ → M) (S : Set ℂ) (Y : ∀ p : M, TangentSpace 𝓘(ℝ, E) p) (z : ℂ) : ℝ :=
   (gramWithin g U S z Complex.I Complex.I * g.inner (U z)
@@ -821,9 +804,6 @@ private theorem densityWithin_pos
   exact Real.sqrt_pos.mpr (Matrix.posDef_gram_of_linearIndependent hli).det_pos
 
 omit [T2Space M] in
-/-- Actual stress and actual first-order ambient divergence are continuous
-on a one-sided C¹ immersed source. `UniqueMDiffOn` holds for the closed half-plane.
-No extension of second derivatives or of the second fundamental form is used. -/
 theorem continuousOn_stress_and_ambientDivergenceWithin
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (U : ℂ → M) {S : Set ℂ}
     (hS : UniqueMDiffOn 𝓘(ℝ, ℂ) S)
@@ -909,8 +889,6 @@ private theorem sourceSectionCovariantDerivative_ambient
   rw [hline0]
 
 omit [FiniteDimensional ℝ E] [T2Space M] in
-/-- The same within-defined stress is smooth on every actual smooth immersed
-interior patch. This supplies the interior C¹ input to the seam-limit theorem. -/
 theorem contDiffOn_stressWithin_of_smooth_interior
     (N : TopologicalSpace.Opens ℂ) (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (U : ℂ → M) {S : Set ℂ} (hNS : (N : Set ℂ) ⊆ interior S)
@@ -943,8 +921,6 @@ theorem contDiffOn_stressWithin_of_smooth_interior
     DifferentialGeometry.Geometry.ImmersedDiskDivergence.gramA, DifferentialGeometry.Geometry.ImmersedDiskDivergence.gramB,
     DifferentialGeometry.Geometry.ImmersedDiskDivergence.gramC, riemannianAreaDensity, diskMapPartial]
 
-/-- The genuine continuous first-order expression equals the actual interior
-stress divergence when the same induced immersion has zero mean trace. -/
 theorem complexDivergence_eq_ambientDivergenceWithin_of_mean_zero
     (N : TopologicalSpace.Opens ℂ) (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (U : ℂ → M) {S : Set ℂ} (hNS : (N : Set ℂ) ⊆ interior S)
@@ -1023,7 +999,6 @@ private theorem trace_pair_eq_diagonal (L : (ℝ × ℝ) →L[ℝ] (ℝ × ℝ))
   rw [hL, map_add, LinearMap.trace_smulRight, LinearMap.trace_smulRight]
   rfl
 
-/-- Exact trace transport for the literal coordinate map `(s,n) ↦ s+nI`. -/
 theorem trace_fderiv_comp_equivRealProd
     {β : ℂ → ℝ × ℝ} {p : ℝ × ℝ}
     (hβ : DifferentiableAt ℝ β (Complex.equivRealProdCLM.symm p)) :
@@ -1047,8 +1022,6 @@ theorem trace_fderiv_comp_equivRealProd
     simp [Complex.equivRealProdCLM_symm_apply]
   rw [h1, hI]
 
-/-- Lebesgue measure transport is exactly the complex volume-preserving real-pair
-coordinate equivalence, with no extra factor. -/
 theorem integral_upper_eq_real_pair (D : ℂ → ℝ) :
     (∫ z in upperOpen, D z) =
       ∫ p in (univ : Set ℝ) ×ˢ Ioi (0 : ℝ), D (Complex.equivRealProdCLM.symm p) := by
@@ -1067,8 +1040,6 @@ theorem integral_upper_eq_real_pair (D : ℂ → ℝ) :
   rw [hs, hmap] at hi
   exact hi.symm
 
-/-- Complex-coordinate form of the genuine C¹ seam-limit identity. The actual
-trace and measure transports are proved, not assumed as inputs. -/
 theorem integral_complex_divergence_extension_eq_boundary
     (β : ℂ → ℝ × ℝ) (D : ℂ → ℝ)
     (hβ : ContinuousOn β upperClosed)
@@ -1097,8 +1068,6 @@ theorem integral_complex_divergence_extension_eq_boundary
   simpa only [Function.comp_apply, e, Complex.equivRealProdCLM_symm_apply,
     Complex.ofReal_zero, zero_mul, add_zero] using h
 
-/-- Source localization, rather than compact target support, supplies compact
-support of the stress. No continuity is needed for this support statement. -/
 theorem hasCompactSupport_ball_indicator {F : Type*} [Zero F]
     (f : ℂ → F) (p : ℂ) (r : ℝ) : HasCompactSupport ((Metric.ball p r).indicator f) := by
   classical
@@ -1174,9 +1143,6 @@ private theorem complexDivergence_congr_eventually
   have hsnd : (fun q => (β q).2) =ᶠ[𝓝 z] (fun q => (γ q).2) := h.fun_comp Prod.snd
   rw [hfst.fderiv_eq, hsnd.fderiv_eq]
 
-/-- A local half-disk suffices. The stress is extended by zero across its
-artificial circular boundary using the actual zero collar; it need not be
-defined by an immersion on the rest of the half-plane. -/
 theorem integral_local_complex_divergence_extension_eq_boundary
     (p : ℂ) {r : ℝ} (hr : 0 < r) (β : ℂ → ℝ × ℝ) (D : ℂ → ℝ)
     (hβ : ContinuousOn β (upperClosed ∩ Metric.closedBall p r))
@@ -1254,9 +1220,6 @@ private theorem ambientDerivative_eq_zero_off_tsupport
   exact h
 
 omit [T2Space M] in
-/-- The actual target support avoidance supplied by the cutoff construction
-forces both stress and the first-order divergence expression to vanish on a
-source collar. It does not assume any second boundary derivative. -/
 theorem stress_and_divergence_zero_on_source_collar
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (U : ℂ → M) (S : Set ℂ)
     (Y : ∀ x : M, TangentSpace 𝓘(ℝ, E) x)
@@ -1282,8 +1245,6 @@ theorem stress_and_divergence_zero_on_source_collar
       _root_.zero_apply, map_zero, mul_zero, add_zero, sub_self, zero_div]
 
 omit [FiniteDimensional ℝ E] [T2Space M] in
-/-- Gram stress equals actual conormal flux per seam arclength, and reversing
-the inward conormal produces exactly the outward sign in the half-plane formula. -/
 theorem gram_stress_eq_inward_and_outward_flux
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (x : M)
     (T N V : TangentSpace 𝓘(ℝ, E) x) (hT : T ≠ 0)
@@ -1311,8 +1272,6 @@ theorem gram_stress_eq_inward_and_outward_flux
   rw [hin, map_neg, mul_neg]
 
 omit [FiniteDimensional ℝ E] [T2Space M] in
-/-- The Gram formula is a genuine unit conormal: it is perpendicular to the
-seam tangent and has positive pairing with the inward coordinate derivative. -/
 theorem gram_inward_conormal_geometry
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (x : M)
     (T N : TangentSpace 𝓘(ℝ, E) x) (hT : T ≠ 0)
@@ -1361,8 +1320,6 @@ theorem gram_inward_conormal_geometry
   · rw [hscale, hQN]
     exact mul_pos (inv_pos.mpr hd) hΔ
 
-/-- The inward conormal determined by the actual one-sided disk differential.
-The positive imaginary coordinate is the inward coordinate. -/
 def inwardConormalWithin (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (U : ℂ → M) (S : Set ℂ) (z : ℂ) : TangentSpace 𝓘(ℝ, E) (U z) :=
   (Real.sqrt (gramWithin g U S z 1 1) * densityWithin g U S z)⁻¹ •
@@ -1382,8 +1339,6 @@ private theorem partialWithin_one_ne_zero {U : ℂ → M} {S : Set ℂ} {z : ℂ
   exact h
 
 omit [FiniteDimensional ℝ E] [T2Space M] in
-/-- Unit length, tangential orthogonality and inward orientation are derived
-from the actual rank-two differential, without an assumed conormal law. -/
 theorem inwardConormalWithin_geometry
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {U : ℂ → M} {S : Set ℂ} {z : ℂ}
     (hi : Function.Injective (mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U S z)) :
@@ -1395,7 +1350,6 @@ theorem inwardConormalWithin_geometry
     (partialWithin U S z Complex.I) (partialWithin_one_ne_zero hi) hdet
 
 omit [FiniteDimensional ℝ E] [T2Space M] in
-/-- The actual second stress component has the precise seam-arclength factor. -/
 theorem stressWithin_snd_eq_seamSpeed_inner_inwardConormal
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {U : ℂ → M} {S : Set ℂ} {z : ℂ}
     (hi : Function.Injective (mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U S z))
@@ -1418,9 +1372,6 @@ theorem stressWithin_snd_eq_seamSpeed_inner_inwardConormal
   ring
 
 omit [T2Space M] in
-/-- Only continuity of the actual conormal pairing is needed by the strict
-seam-flux argument. It follows from one-sided C¹ sheet data and a smooth
-ambient field; the conormal itself is not presumed to extend smoothly. -/
 theorem continuousOn_inner_inwardConormalWithin
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (U : ℂ → M) {S : Set ℂ}
     (hS : UniqueMDiffOn 𝓘(ℝ, ℂ) S)
@@ -1491,9 +1442,6 @@ private theorem injective_restrict_of_closedHalfDisk
   exact hi z (mem_of_mem_nhds hS)
 
 omit [FiniteDimensional ℝ E] [T2Space M] in
-/-- The circle cutoff converts the actual localized boundary stress to the
-closed seam interval used by the strict flux lemma. Its endpoints contribute
-zero pointwise, and the outward conormal is the negative inward conormal. -/
 theorem boundary_stress_integral_eq_outward_conormal_flux
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (U : ℂ → M) (p r : ℝ)
     (hi : ∀ z ∈ closedHalfDisk p r,
@@ -1539,10 +1487,6 @@ theorem boundary_stress_integral_eq_outward_conormal_flux
   rw [← integral_neg]
   exact integral_congr_ae (Eventually.of_forall hpoint)
 
-/-- The local immersed half-sheet supplies the actual divergence integral.
-Only first derivatives are required up to the seam; smoothness and zero mean
-trace are required on the open half-disk. The source zero collar is derived
-from the actual ambient support avoidance on the circular boundary. -/
 theorem integral_actual_halfdisk_ambient_divergence_eq_outward_conormal_flux
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (U : ℂ → M)
     (p : ℝ) {r : ℝ} (hr : 0 < r)

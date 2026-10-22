@@ -4,7 +4,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open scoped BigOperators
 
@@ -179,7 +179,7 @@ theorem compL2_smul {r : ℕ} (c : Real) (T : (Fin r → Idx) → Real) :
       exact Finset.sum_congr rfl fun idx _ => by ring,
     Real.sqrt_mul (sq_nonneg c), Real.sqrt_sq_eq_abs]
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 namespace DifferentialGeometry.CheegerGromovCompactness
 

@@ -50,7 +50,6 @@ theorem covDerivAlong_coe_parameterTangent_eq_zero (t : ℝ) :
       (fun s => parameterTangent (s : AddCircle (1 : ℝ))) t = 0 :=
   covDerivAlong_parameterTangent_eq_zero (contMDiff_coe.mdifferentiableAt (by decide))
 
-
 theorem covDerivAlong_curveVelocity_of_local_lift
     {γ : ℝ → AddCircle (1 : ℝ)} {θ : ℝ → ℝ} {x : ℝ}
     (hθ : ContDiffAt ℝ 2 θ x)
@@ -90,6 +89,5 @@ theorem covDerivAlong_curveVelocity_of_local_lift
   rw [covDerivAlong_smulFun flatMetric γ (deriv θ) _ x
     ((hθ.derivWithin (m := 1) (by norm_num)).differentiableAt (by norm_num)) hV,
     covDerivAlong_parameterTangent_eq_zero hγ, smul_zero, add_zero]
-
 
 end AddCircle

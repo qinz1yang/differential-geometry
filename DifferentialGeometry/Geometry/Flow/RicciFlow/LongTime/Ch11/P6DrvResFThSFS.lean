@@ -2,20 +2,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6DrvResFThDef
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6DextDriverDrvHIDHTHFT
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6DextDriverDrvHIDHTCgHFT
 
-/-!
-# FSUP G1：过渡形 ThS ⇒ `DrvResF_DT`（HI / κ / pinching 族桥内付，`_FS`）
-
-`drvResF_DT_of_ThS_FS` / `drvResF_DT_Cg_of_ThS_FS`：F 线的 E3 桥。结论 `DrvResF_DT` /
-`DrvResF_DT_Cg_DF`（final 帧 driver 剩余输入核，38 项），前提 `DrvResF_DT_ThS_FS`（records 族 +
-`Cst hsurv hext` + `hscaleK hbirthA` + θ₀ 尾）。`r₀ w hseed Phi hPhi hpinch κU phi a₀K hHI hδF
-hpinchK0 hpinchF hκR hκRF hpinchK0′ hpinchF′` 由桥内付：`hpinch_of_initial_P6HP`（同一 Phi，event /
-final 常值族）、`hanchor0_hPN_frame_final_RU`（final anchor，`hevF`）、`hkappaC_driver_of_drv_J11S`
-（`hσH` ⇐ `hevF.2`）、FRESH 逐 n 窗口 `hκR_K_DH` / `hκRF_K_DH`；证明体 = `hDext_of_drvRes3_DT_HFT`
-（E3）与 `hDextJF_of_drvResF_DT`（F 桥）逐段拼接（`j` 换 `hevF`，records 域 T₀K 抬到 `T₁`）。
-PROVED 相对引擎级前提 `hfresh / records / hfine / hder / hanti / ha₀ / hHI0 / hT₀δ`；无新 binder。
-生成器 `build-logs/scratch/O-CH11-FSUP/gen/g1_bridge.py`。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -25,27 +11,27 @@ open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open ObservedHistory (DepthExtendable)
+open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (DepthExtendable)
 
 theorem drvResF_DT_of_ThS_FS {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     {T₀ Qt : ℕ → ℝ} {a₀ : ℝ}
     (hεle : ε ≤ coneAccuracy) (hC2 : 0 ≤ C2)
     (hanti : AntitoneOn q.neckRadius (Ici 0))
-    (hder : GC.LongTime.Ch11.TimeDerivativeSupply_C11E F q.neckRadius Ctime)
+    (hder : DifferentialGeometry.RicciFlow.LongTime.TimeDerivativeSupply_C11E F q.neckRadius Ctime)
     (hfresh : ∀ A : ℝ, 0 < A → ∃ κ : ℝ, 0 < κ ∧ ∃ Tf : ℝ, ∀ n,
       KappaSeedWindowFwd_C11PK (fun w => q.neckRadius (4 * w / 3)) A κ Tf
         (F.tower.history n).toHistory)
-    (records : GC.LongTime.Ch11.CutoffRecords_C11S F q)
+    (records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords_C11S F q)
     (hfine : ∀ (D ζ : ℝ) (m : ℕ), 0 < ζ → ∃ T₀ : ℝ, ∀ n, ∃ p : CutoffParameters,
       D ≤ p.modelRadius ∧ p.modelAccuracy ≤ ζ ∧ m ≤ p.modelOrder ∧
       ∃ records' : ∀ i : Fin (F.tower.history n).eventCount,
@@ -71,8 +57,7 @@ theorem drvResF_DT_of_ThS_FS {P : OrientedThreeStage.{u}} {g : P.Metric}
   have hσH : ∀ k, (σ k : ℝ) < (Kh k).horizon := fun k => (hevF k).2
   have hfin : ∀ n, (K n).time (Fin.last (K n).eventCount) < (K n).horizon := fun n =>
     (hevF n).1.trans (hevF n).2
-  -- Q 统一（§0.4）：hslabK / hderF 截断于 Tn，由 TDS 先验在原尺度天花板 Tno = c·Tn 处付
-  obtain ⟨hslab0, hderF0⟩ := GC.LongTime.Ch11.hkernelDtT_of_supply_P6KT hder le_rfl hanti
+  obtain ⟨hslab0, hderF0⟩ := DifferentialGeometry.RicciFlow.LongTime.hkernelDtT_of_supply_P6KT hder le_rfl hanti
     q.neckRadius_pos ind c hc (fun n => (q.neckRadius (c n * (Tn n : ℝ)) ^ 2)⁻¹)
     (fun n => c n * (Tn n : ℝ)) (fun _ => le_rfl)
   have hTc : ∀ n, c n * (Tn n : ℝ) / c n = (Tn n : ℝ) := fun n =>
@@ -95,7 +80,6 @@ theorem drvResF_DT_of_ThS_FS {P : OrientedThreeStage.{u}} {g : P.Metric}
     beta_reduce at h
     rw [hQe n, hTc n] at h
     exact h
-  -- T₁ := max (max 1 (T₀/c)) T₀K：records 定义域限制，使 1 ≤ T₁ 且 δ 阈值过
   obtain ⟨T₁, hT₁a, hT₁b, hT₁c, hT₁ev⟩ : ∃ T₁ : ℕ → ℝ, (∀ n, 1 ≤ T₁ n) ∧
       (∀ n, T₀ n / c n ≤ T₁ n) ∧ (∀ n, T₀K n ≤ T₁ n) ∧
       ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, T₁ n ≤ (σ n : ℝ) - T / R n := by
@@ -130,7 +114,7 @@ theorem drvResF_DT_of_ThS_FS {P : OrientedThreeStage.{u}} {g : P.Metric}
     have : (0 : ℝ) ≤ (k : ℝ) := Nat.cast_nonneg k
     linarith
   obtain ⟨κ, hκ, Tf, hsup⟩ := hfresh (A + 3 + 7) (by linarith)
-  have hsupK := GC.LongTime.Ch11.fresh_rescale_adapter_P6JA hsup ind c hc
+  have hsupK := DifferentialGeometry.RicciFlow.LongTime.fresh_rescale_adapter_P6JA hsup ind c hc
   have hprep0 := fun k => ObservedHistory.freshK_prep_J11S hanti (Ho k) (Tno k) (pTo k) (hr k)
     hA0 (Tno k).2.1 (h2r k) (hvolo k) (hR1 k) (hRρ k)
   have hTf : ∀ᶠ k in atTop, Tf / c k ≤ (Tn k : ℝ) := by
@@ -139,7 +123,6 @@ theorem drvResF_DT_of_ThS_FS {P : OrientedThreeStage.{u}} {g : P.Metric}
     have h1' : (N : ℝ) ≤ k := by exact_mod_cast hkN
     exact (ObservedHistory.freshK_prep_J11S hanti (Ho k) (Tno k) (pTo k) (hr k) hA0
       (by linarith [hk k]) (h2r k) (hvolo k) (hR1 k) (hRρ k)).1
-  -- 同一个 Phi：HI、pinching（event / final）
   have ha₀K : ∀ n, 0 < a₀ / c n := fun n => div_pos ha₀ (hc n)
   have hHIK : ∀ n x, InFixedHamiltonIveyRegion ((K n).initialMetric 0) (a₀ / c n) x ∧
       -3 / (a₀ / c n) ≤ metricScalarAt ((K n).initialMetric 0) x :=
@@ -198,7 +181,6 @@ theorem drvResF_DT_of_ThS_FS {P : OrientedThreeStage.{u}} {g : P.Metric}
     have hvh : (v : ℝ) < (K n).horizon := lt_of_le_of_lt hvt (hσH n)
     exact ObservedHistory.curvatureOperatorLowerBoundAt_stage_of_pinched_HF (K n) (hpinchK0 n)
       (fun _ => hpinchF n) v (hn.trans hv) hvh _
-  -- hanchor0 ⇐ G9SHIFT final（FRESH 经 rescale adapter）
   have hsupA : ∀ Aseed : ℝ, 1 < Aseed → ∃ κ : ℝ, 0 < κ ∧ ∃ Tf : ℝ,
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k) (k : ℕ),
         KappaSeedWindowFwd_C11PK
@@ -206,12 +188,11 @@ theorem drvResF_DT_of_ThS_FS {P : OrientedThreeStage.{u}} {g : P.Metric}
           (Tf / c k) ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory := by
     intro Aseed hAs
     obtain ⟨κ, hκ, Tf, hsup⟩ := hfresh (Aseed + 7) (by linarith)
-    exact ⟨κ, hκ, Tf, GC.LongTime.Ch11.fresh_rescale_adapter_P6JA hsup⟩
+    exact ⟨κ, hκ, Tf, DifferentialGeometry.RicciFlow.LongTime.fresh_rescale_adapter_P6JA hsup⟩
   have hanc := hanchor0_hPN_frame_final_RU
     hεle hC2 hanti hder T₀ hsupA hPhi hθ₀ records hfine hA ind Tno pTo r hr hk h2r hsmo hvolo
     aSeed haT hclock h1 hsm hlate seedTrace σ y R hsT has L hRdef hRpos hRr hL hgood hwin hwin'
     hRρ hball hdistσ hpinchK0' (fun k => (hevF k).1) (fun k => (hevF k).2) hpinchF' hsepρ
-  -- hkappaC ⇐ J11STAY（Aseed := A + 3）
   have hdσ' : ∀ᶠ k in atTop,
       riemannianEDistOf ((Kh k).stageMetric ((Kh k).activeStage (σ k)) (σ k))
           ((seedTrace k).point ((Kh k).activeStage (σ k)) ((Kh k).activeStage_mono (has k))
@@ -226,7 +207,6 @@ theorem drvResF_DT_of_ThS_FS {P : OrientedThreeStage.{u}} {g : P.Metric}
     hsupK hTf (fun k => by simpa using (hprep0 k).2.1) (fun k => (hprep0 k).2.2.1)
     (fun k => (hprep0 k).2.2.2)
     hwin hwin' hdσ'
-  -- hseed ⇐ hsurvive（A = 2·1，小 T）+ hanchor0 + hkappaC
   obtain ⟨Qa, hQa2, hQaev⟩ := hanc (2 * 1) (by norm_num)
   have hCst0 : (0 : ℝ) ≤ (Cst : ℝ) := NNReal.coe_nonneg Cst
   have hden : 0 < 4 * (Cst : ℝ) * Qa + 1 := by
@@ -259,7 +239,6 @@ theorem drvResF_DT_of_ThS_FS {P : OrientedThreeStage.{u}} {g : P.Metric}
     (hRpos n) hK1 hr₀pos hr₀1 hr₀T hr₀K hn
   have hseed := ObservedHistory.hseed_of_tracedKappa_smallT_DH hRpos (fun _ : ℕ => (1 : ℝ) / 200)
     hradii hT0pos hkap1 hr₀pos hctrl
-  -- hκR / hκRF ⇐ 逐 n FRESH 窗口
   have hvolW : ∀ k, ENNReal.ofReal ((A + 3 + 7)⁻¹ * (1 : ℝ) ^ 3) ≤
       ballVolume ((Kh k).stageMetric ((Kh k).activeStage (Tn k)) (Tn k)) (pT k) 1 :=
     fun k => le_trans (ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_right
@@ -280,19 +259,18 @@ theorem drvResF_DT_of_ThS_FS {P : OrientedThreeStage.{u}} {g : P.Metric}
     _, _, hr₀pos, hκ, hseed, Phi, hPhi, hpinch, κ, Phi, hκ, hPhi, fun n => a₀ / c n, hHIK, hδF',
     hscaleK', hbirthA', hpinchK0, hpinchF, hκR, hκRF, hpinchK0', hpinchF', θ₀, hθ₀, hsepρ⟩
 
-
 theorem drvResF_DT_Cg_of_ThS_FS {Cg : ℝ} (hCg : 4 ≤ Cg)
     {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     {εb C1b C2b : ℝ} {Ctimeb : ℝ≥0}
     {T₀ Qt : ℕ → ℝ} {a₀ : ℝ}
     (hεle : ε ≤ coneAccuracy) (hC2 : 0 ≤ C2)
     (hanti : AntitoneOn q.neckRadius (Ici 0))
-    (hder : GC.LongTime.Ch11.TimeDerivativeSupply_C11E F q.neckRadius Ctime)
+    (hder : DifferentialGeometry.RicciFlow.LongTime.TimeDerivativeSupply_C11E F q.neckRadius Ctime)
     (hfresh : ∀ A : ℝ, 0 < A → ∃ κ : ℝ, 0 < κ ∧ ∃ Tf : ℝ, ∀ n,
       KappaSeedWindowFwd_C11PK (fun w => q.neckRadius (4 * w / 3)) A κ Tf
         (F.tower.history n).toHistory)
-    (records : GC.LongTime.Ch11.CutoffRecords_C11S F q)
+    (records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords_C11S F q)
     (hfine : ∀ (D ζ : ℝ) (m : ℕ), 0 < ζ → ∃ T₀ : ℝ, ∀ n, ∃ p : CutoffParameters,
       D ≤ p.modelRadius ∧ p.modelAccuracy ≤ ζ ∧ m ≤ p.modelOrder ∧
       ∃ records' : ∀ i : Fin (F.tower.history n).eventCount,
@@ -318,8 +296,7 @@ theorem drvResF_DT_Cg_of_ThS_FS {Cg : ℝ} (hCg : 4 ≤ Cg)
   have hσH : ∀ k, (σ k : ℝ) < (Kh k).horizon := fun k => (hevF k).2
   have hfin : ∀ n, (K n).time (Fin.last (K n).eventCount) < (K n).horizon := fun n =>
     (hevF n).1.trans (hevF n).2
-  -- Q 统一（§0.4）：hslabK / hderF 截断于 Tn，由 TDS 先验在原尺度天花板 Tno = c·Tn 处付
-  obtain ⟨hslab0, hderF0⟩ := GC.LongTime.Ch11.hkernelDtT_of_supply_P6KT hder le_rfl hanti
+  obtain ⟨hslab0, hderF0⟩ := DifferentialGeometry.RicciFlow.LongTime.hkernelDtT_of_supply_P6KT hder le_rfl hanti
     q.neckRadius_pos ind c hc (fun n => (q.neckRadius (c n * (Tn n : ℝ)) ^ 2)⁻¹)
     (fun n => c n * (Tn n : ℝ)) (fun _ => le_rfl)
   have hTc : ∀ n, c n * (Tn n : ℝ) / c n = (Tn n : ℝ) := fun n =>
@@ -342,7 +319,6 @@ theorem drvResF_DT_Cg_of_ThS_FS {Cg : ℝ} (hCg : 4 ≤ Cg)
     beta_reduce at h
     rw [hQe n, hTc n] at h
     exact h
-  -- T₁ := max (max 1 (T₀/c)) T₀K：records 定义域限制，使 1 ≤ T₁ 且 δ 阈值过
   obtain ⟨T₁, hT₁a, hT₁b, hT₁c, hT₁ev⟩ : ∃ T₁ : ℕ → ℝ, (∀ n, 1 ≤ T₁ n) ∧
       (∀ n, T₀ n / c n ≤ T₁ n) ∧ (∀ n, T₀K n ≤ T₁ n) ∧
       ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, T₁ n ≤ (σ n : ℝ) - T / R n := by
@@ -377,7 +353,7 @@ theorem drvResF_DT_Cg_of_ThS_FS {Cg : ℝ} (hCg : 4 ≤ Cg)
     have : (0 : ℝ) ≤ (k : ℝ) := Nat.cast_nonneg k
     linarith
   obtain ⟨κ, hκ, Tf, hsup⟩ := hfresh (A + 3 + 7) (by linarith)
-  have hsupK := GC.LongTime.Ch11.fresh_rescale_adapter_P6JA hsup ind c hc
+  have hsupK := DifferentialGeometry.RicciFlow.LongTime.fresh_rescale_adapter_P6JA hsup ind c hc
   have hprep0 := fun k => ObservedHistory.freshK_prep_J11S hanti (Ho k) (Tno k) (pTo k) (hr k)
     hA0 (Tno k).2.1 (h2r k) (hvolo k) (hR1 k) (hRρ k)
   have hTf : ∀ᶠ k in atTop, Tf / c k ≤ (Tn k : ℝ) := by
@@ -386,7 +362,6 @@ theorem drvResF_DT_Cg_of_ThS_FS {Cg : ℝ} (hCg : 4 ≤ Cg)
     have h1' : (N : ℝ) ≤ k := by exact_mod_cast hkN
     exact (ObservedHistory.freshK_prep_J11S hanti (Ho k) (Tno k) (pTo k) (hr k) hA0
       (by linarith [hk k]) (h2r k) (hvolo k) (hR1 k) (hRρ k)).1
-  -- 同一个 Phi：HI、pinching（event / final）
   have ha₀K : ∀ n, 0 < a₀ / c n := fun n => div_pos ha₀ (hc n)
   have hHIK : ∀ n x, InFixedHamiltonIveyRegion ((K n).initialMetric 0) (a₀ / c n) x ∧
       -3 / (a₀ / c n) ≤ metricScalarAt ((K n).initialMetric 0) x :=
@@ -445,7 +420,6 @@ theorem drvResF_DT_Cg_of_ThS_FS {Cg : ℝ} (hCg : 4 ≤ Cg)
     have hvh : (v : ℝ) < (K n).horizon := lt_of_le_of_lt hvt (hσH n)
     exact ObservedHistory.curvatureOperatorLowerBoundAt_stage_of_pinched_HF (K n) (hpinchK0 n)
       (fun _ => hpinchF n) v (hn.trans hv) hvh _
-  -- hanchor0 ⇐ G9SHIFT final（FRESH 经 rescale adapter）
   have hsupA : ∀ Aseed : ℝ, 1 < Aseed → ∃ κ : ℝ, 0 < κ ∧ ∃ Tf : ℝ,
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k) (k : ℕ),
         KappaSeedWindowFwd_C11PK
@@ -453,12 +427,11 @@ theorem drvResF_DT_Cg_of_ThS_FS {Cg : ℝ} (hCg : 4 ≤ Cg)
           (Tf / c k) ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory := by
     intro Aseed hAs
     obtain ⟨κ, hκ, Tf, hsup⟩ := hfresh (Aseed + 7) (by linarith)
-    exact ⟨κ, hκ, Tf, GC.LongTime.Ch11.fresh_rescale_adapter_P6JA hsup⟩
+    exact ⟨κ, hκ, Tf, DifferentialGeometry.RicciFlow.LongTime.fresh_rescale_adapter_P6JA hsup⟩
   have hanc := hanchor0_hPN_frame_final_RU_Cg_DF (by linarith)
     hεle hC2 hanti hder T₀ hsupA hPhi hθ₀ records hfine hA ind Tno pTo r hr hk h2r hsmo hvolo
     aSeed haT hclock h1 hsm hlate seedTrace σ y R hsT has L hRdef hRpos hRr hL hgood hwin hwin'
     hRρ hball hdistσ hpinchK0' (fun k => (hevF k).1) (fun k => (hevF k).2) hpinchF' hsepρ
-  -- hkappaC ⇐ J11STAY（Aseed := A + 3）
   have hdσ' : ∀ᶠ k in atTop,
       riemannianEDistOf ((Kh k).stageMetric ((Kh k).activeStage (σ k)) (σ k))
           ((seedTrace k).point ((Kh k).activeStage (σ k)) ((Kh k).activeStage_mono (has k))
@@ -473,7 +446,6 @@ theorem drvResF_DT_Cg_of_ThS_FS {Cg : ℝ} (hCg : 4 ≤ Cg)
     hsupK hTf (fun k => by simpa using (hprep0 k).2.1) (fun k => (hprep0 k).2.2.1)
     (fun k => (hprep0 k).2.2.2)
     hwin hwin' hdσ'
-  -- hseed ⇐ hsurvive（A = 2·1，小 T）+ hanchor0 + hkappaC
   obtain ⟨Qa, hQa2, hQaev⟩ := hanc (2 * 1) (by norm_num)
   have hCst0 : (0 : ℝ) ≤ (Cst : ℝ) := NNReal.coe_nonneg Cst
   have hden : 0 < 4 * (Cst : ℝ) * Qa + 1 := by
@@ -506,7 +478,6 @@ theorem drvResF_DT_Cg_of_ThS_FS {Cg : ℝ} (hCg : 4 ≤ Cg)
     (hRpos n) hK1 hr₀pos hr₀1 hr₀T hr₀K hn
   have hseed := ObservedHistory.hseed_of_tracedKappa_smallT_DH hRpos (fun _ : ℕ => (1 : ℝ) / 200)
     hradii hT0pos hkap1 hr₀pos hctrl
-  -- hκR / hκRF ⇐ 逐 n FRESH 窗口
   have hvolW : ∀ k, ENNReal.ofReal ((A + 3 + 7)⁻¹ * (1 : ℝ) ^ 3) ≤
       ballVolume ((Kh k).stageMetric ((Kh k).activeStage (Tn k)) (Tn k)) (pT k) 1 :=
     fun k => le_trans (ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_right
@@ -527,5 +498,4 @@ theorem drvResF_DT_Cg_of_ThS_FS {Cg : ℝ} (hCg : 4 ≤ Cg)
     _, _, hr₀pos, hκ, hseed, Phi, hPhi, hpinch, κ, Phi, hκ, hPhi, fun n => a₀ / c n, hHIK, hδF',
     hscaleK', hbirthA', hpinchK0, hpinchF, hκR, hκRF, hpinchK0', hpinchF', θ₀, hθ₀, hsepρ⟩
 
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

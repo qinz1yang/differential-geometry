@@ -1,20 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.ClosedRankHC_KP
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Embeddedness.RegularDisk
 
-/-!
-# S-MY-K13 G2 consumer: IMS03 K13 `isEmbedding_of_no_transverse` on the `_HC2` disks
-
-K13 (`IsMorreyDisk.isEmbedding_of_no_transverse`, ported verbatim in G1) has three conditions
-besides the Morrey disk itself: `hrank` (closed-disk rank), `hseparate` (interior points are
-not mapped to the loop) and `hNoTransverse` (the MY-G obligation).
-
-* an `example := @…isEmbedding_of_no_transverse`: the verbatim type check of the K13 receiver.
-* `isEmbedding_of_HC_clauses_of_no_transverse_MYK`: K13 instantiated on the confined Morrey
-  disk of `exists_eventual_confined_morrey_disk_HC2` (target `U = {ρ < a}`, metric `G` the
-  canonical positive-domain metric). `hrank` is fed by `closed_rank_of_HC_clauses_KP` (K16a),
-  so only `hseparate` and `hNoTransverse` remain as hypotheses; no other premise is added.
--/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -22,22 +8,16 @@ open Bundle Filter Manifold Set TopologicalSpace
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Geometry.MinimalSurface
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology GC.Endpoint GC.LongTime
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.RicciFlow.LongTime
 open DifferentialGeometry.Geometry.Hyperbolic
 open scoped Manifold ContDiff Topology
 
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- Verbatim type check of the K13 receiver (IMS03 tip `66cbb8d61`). -/
-example := @DifferentialGeometry.Geometry.IsMorreyDisk.isEmbedding_of_no_transverse
-
-/-- K13 on the clauses of `exists_eventual_confined_morrey_disk_HC2`: the Morrey disk `q` is an
-embedding as soon as `hseparate` and `hNoTransverse` (MY-G) hold. The closed-disk rank `hrank`
-comes from `closed_rank_of_HC_clauses_KP` applied to a smooth extension `Q` of `q`. -/
 theorem isEmbedding_of_HC_clauses_of_no_transverse_MYK
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g} (t : ℝ)
+    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} (t : ℝ)
     (a : ℝ) (ha : 0 < a)
     (ρ : (postStage F.observation t).Carrier → ℝ) (hρ : ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ ρ)
     (hcvx : ∀ x, 0 ≤ ρ x → ρ x < a →
@@ -75,4 +55,4 @@ theorem isEmbedding_of_HC_clauses_of_no_transverse_MYK
   exact hMor.isEmbedding_of_no_transverse hsm hd3 hQ (fun z hz => ((hall Q hQ).2 z hz).1)
     hsep hnt
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

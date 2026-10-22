@@ -1,20 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Kappa.KappaSeedScaleC11Q4b
 
-/-!
-# κ 链的前向种子尺度变体（O-CH11-FRESH G1a，后缀 `_C11FR`）
-
-`KappaSeedScaleC11Q4b` 的种子尺度前提 `nr t / 100 ≤ r` 唯一的实质消费是 EventNodeData 的
-`nodeR ≤ r`（`KappaFineNodesC11Q6` 的 `rad(blk+1)/100 ≤ r`，A 类：event 块半径 ≤ 种子尺度），
-而块子句给 `rad(m+1) ≤ nr T` 对任意 `T ∈ [τ, 2τ]`；半窗 `τ ≥ t − r²/2` ⇒ `[t, 2t − r²] ⊂ [τ, 2τ]`。
-故种子尺度换成**前向形** `∃ T, t ≤ T ≤ 2t − r², nr T / 100 ≤ r`（`T = t` 退回原形，严格更弱）：
-* 合同 `WeightedMinBoundEndFwd_C11FR` / `BoundedReducedLengthFwd_C11FR` / `SeedReducedVolumeFwd_C11FR`
-  = Q4b 三合同逐字，只换种子尺度一行；测试尺度 `nr t / 100 ≤ ϱ₀` 不变；
-* K4 ⇐ 端点形 + K3、K5 ⇐ K4 + block、端点形 ⇐ records + node 数据：Q4b 证明体逐字
-  （种子尺度只原样转交）；
-* `seedReducedVolumeScaled_of_fwd_C11FR`：前向 K5 ⇒ Q4b 尺度 K5（`T := t`），供 P6B `hloc`。
-设计：`docs/geometrization/chapter8/design-C11-fresh-20261007.md` §1–§2。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -23,21 +8,17 @@ open Set Filter DifferentialGeometry MeasureTheory
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal NNReal Topology
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
   (eventLowSublevelContact_of_nodeData_C11Q4)
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-! ## 1. 前向种子尺度合同 -/
-
-/-- **端点形 WeightedMinBound（前向种子尺度）**：`WeightedMinBoundEnd_C11Q3` 逐字，种子尺度换成前向形
-`∃ T ∈ [t, 2t − r²], nr T/100 ≤ r`。 -/
 def WeightedMinBoundEndFwd_C11FR {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (δ : ℝ → ℝ) (α : ℝ → ℝ → ℝ) (nr : ℝ → ℝ) (C : ℝ → ℝ) :
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (δ : ℝ → ℝ) (α : ℝ → ℝ → ℝ) (nr : ℝ → ℝ) (C : ℝ → ℝ) :
     Prop :=
   ∀ A, 0 < A → ∀ n, let R := F.tower.history n; let H := R.toHistory;
   ∀ (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier) (r : ℝ),
@@ -56,10 +37,8 @@ def WeightedMinBoundEndFwd_C11FR {P : OrientedThreeStage.{u}} {g : P.Metric}
           Real.exp (C A * (r / Real.sqrt 2) ^ 2 / r ^ 2 + 32 * (r / Real.sqrt 2) / r) : ℝ) :
           WithTop ℝ)
 
-/-- **K4（前向种子尺度）**：`BoundedReducedLengthNearSeed_C11Q` 逐字，种子尺度换成
-前向形 `∃ T ∈ [t, 2t − r²], nr T/100 ≤ r`。 -/
 def BoundedReducedLengthFwd_C11FR {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (δ : ℝ → ℝ) (α : ℝ → ℝ → ℝ) (nr : ℝ → ℝ) (C₄ : ℝ → ℝ) :
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (δ : ℝ → ℝ) (α : ℝ → ℝ → ℝ) (nr : ℝ → ℝ) (C₄ : ℝ → ℝ) :
     Prop :=
   ∀ A, 0 < A → ∀ n, let R := F.tower.history n; let H := R.toHistory;
   ∀ (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier) (r : ℝ),
@@ -80,10 +59,8 @@ def BoundedReducedLengthFwd_C11FR {P : OrientedThreeStage.{u}} {g : P.Metric}
             (H.activeStage_mono hs₁t)) (r / 10),
         IsLowActionEndpoint_C11Q R Bf t s₁ x (C₄ A) q
 
-/-- **K5（前向种子尺度）**：`SeedReducedVolumeLower_C11Q` 逐字，种子尺度换成
-前向形 `∃ T ∈ [t, 2t − r²], nr T/100 ≤ r`。 -/
 def SeedReducedVolumeFwd_C11FR {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (δ : ℝ → ℝ) (α : ℝ → ℝ → ℝ) (nr : ℝ → ℝ) (v : ℝ → ℝ) :
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (δ : ℝ → ℝ) (α : ℝ → ℝ → ℝ) (nr : ℝ → ℝ) (v : ℝ → ℝ) :
     Prop :=
   ∀ A, 0 < A → 0 < v A ∧ ∀ n, let H := (F.tower.history n).toHistory;
   ∀ (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier) (r : ℝ),
@@ -95,11 +72,8 @@ def SeedReducedVolumeFwd_C11FR {P : OrientedThreeStage.{u}} {g : P.Metric}
     ∀ ϱ₀ : ℝ, nr t / 100 ≤ ϱ₀ → H.isParabolicallyRmControlledBall t x ϱ₀ →
       ENNReal.ofReal (v A) ≤ redVolTau_C11Q (F.tower.history n) t x (3 / 4 * r ^ 2)
 
-/-! ## 2. 链：端点形 ⇒ K4 ⇒ K5；端点形的生产 -/
-
-/-- **K4 ⇐ 端点形 + K3（前向种子尺度）**：`boundedReducedLength_of_weightedMinBoundEnd_C11Q3` 的证明逐字。 -/
 theorem boundedReducedLengthFwd_of_end_C11FR {P : OrientedThreeStage.{u}}
-    {g : P.Metric} {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ}
+    {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ}
     {nr C Λ : ℝ → ℝ} (hW : WeightedMinBoundEndFwd_C11FR F δ α nr C)
     (hK3 : SurgeryActionBarrier_C11Q F δ α nr Λ)
     (hΛ : ∀ A, 0 < A → weightedMinLevel_C11Q2 C A ≤ Λ A) :
@@ -168,9 +142,8 @@ theorem boundedReducedLengthFwd_of_end_C11FR {P : OrientedThreeStage.{u}}
     rw [hconst]
     exact hLb
 
-/-- **K5 ⇐ K4 + block（前向种子尺度）**：`seedReducedVolumeLower_of_block_C11Q2` 的证明逐字。 -/
 theorem seedReducedVolumeFwd_of_block_C11FR {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {nr C₄ D κ : ℝ → ℝ}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {nr C₄ D κ : ℝ → ℝ}
     (hκ : ∀ A, 0 < A → 0 < κ A)
     (hK4 : BoundedReducedLengthFwd_C11FR F δ α nr C₄)
     (hB : SeedRegularBlock_C11Q2 F δ α nr C₄ D κ) :
@@ -232,11 +205,8 @@ theorem seedReducedVolumeFwd_of_block_C11FR {P : OrientedThreeStage.{u}} {g : P.
   rw [show 3 / 4 * r ^ 2 = w ^ 2 from hw2.symm, Real.sqrt_sq hw.le]
   exact hfinal
 
-/-- **`WeightedMinBoundEndFwd_C11FR` ⇐ records + 前向尺度种子的 event node 数据**：无 event 半窗口种子由
-`cutoffMin_le_of_noEventWindow_C11Q3`（DPWSP:859），有 event 种子由 G2 contact + G1 跨 event 归纳；
-`A' = max A 1`（`v₁ = r/√2` 处 cutoff 与 `A` 无关）。 -/
 theorem weightedMinBoundEndFwd_of_nodeData_C11FR {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {nr : ℝ → ℝ}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {nr : ℝ → ℝ}
     (params : CutoffParameters)
     (records : ∀ n i, GeometricCutoffRecord (F.tower.history n).toHistory i params)
     (Cderiv : ℝ≥0)
@@ -277,11 +247,8 @@ theorem weightedMinBoundEndFwd_of_nodeData_C11FR {P : OrientedThreeStage.{u}} {g
   exact weightedMinBound_of_traced_C11Q2 R (F.tower.initial n) (records n) hspec.1 hspec.2.1
     hBf hbt seedTrace hb x hr hbound (r / Real.sqrt 2) ⟨div_pos hr0 hs2, le_rfl⟩
 
-/-! ## 3. 前向 ⇒ 原尺度形（P6B `hloc` 用） -/
-
-/-- **前向 K5 ⇒ Q4b 尺度 K5**：原种子尺度 `nr t/100 ≤ r` 取 `T := t`（`2r² < t` ⇒ `t ≤ 2t − r²`）。 -/
 theorem seedReducedVolumeScaled_of_fwd_C11FR {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {nr v : ℝ → ℝ}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {nr v : ℝ → ℝ}
     (hK5 : SeedReducedVolumeFwd_C11FR F δ α nr v) :
     SeedReducedVolumeScaled_C11Q4 F δ α nr v := by
   intro A hA
@@ -291,13 +258,12 @@ theorem seedReducedVolumeScaled_of_fwd_C11FR {P : OrientedThreeStage.{u}} {g : P
   exact h5 n t p r hr hacc hsmall hvol ⟨t, le_rfl, by nlinarith [sq_nonneg r], hscale⟩ x hx ϱ₀
     hϱ₀ hball
 
-/-- **consumer**：前向链 K4 ⇒ K5 ⇒ P6B `LocalKappaSupply_P6B`（经尺度形）。 -/
 theorem localKappaP6B_of_fwdChain_C11FR {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {nr C₄ D κ : ℝ → ℝ}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {nr C₄ D κ : ℝ → ℝ}
     (hκ : ∀ A, 0 < A → 0 < κ A) (hK4 : BoundedReducedLengthFwd_C11FR F δ α nr C₄)
     (hB : SeedRegularBlock_C11Q2 F δ α nr C₄ D κ) :
     LocalKappaSupply_P6B F δ α nr :=
   localKappaP6B_of_reducedVolumeScaled_C11Q4
     (seedReducedVolumeScaled_of_fwd_C11FR (seedReducedVolumeFwd_of_block_C11FR hκ hK4 hB))
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

@@ -18,10 +18,10 @@ open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology BigOperators NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 section Scalar
 
@@ -133,9 +133,9 @@ theorem StrongNeck.exists_terminal_neckBuffer_pullback_bound
           (Surgery.Topology.roundCylinderMetric.restrictOpen (neckBuffer δ)) z ≤ eps := by
   exact nk.toSpatialNeck.exists_terminal_neckBuffer_pullback_bound G hfit hregular
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 
 universe u
 variable {P : OrientedThreeStage.{u}} {a s : ℝ} {G : P.IncomingSlab a s}
@@ -318,7 +318,6 @@ private theorem center_mem_compact
   obtain ⟨y, hy, heq⟩ := hn z hz
   have he : y = x n := Subtype.ext (heq.trans (neck n).center_eq)
   exact he ▸ hy
-
 
 theorem TerminalLimitMetric.eventually_normalizedNeck_of_moving_spatialNecks
     (L : G.TerminalLimitMetric) {τ : ℕ → ℝ} (hτ : Tendsto τ atTop (𝓝[<] s))
@@ -698,4 +697,4 @@ theorem TerminalLimitMetric.eventually_normalizedNeck_of_moving_spatialNecks_of_
   · intro z
     exact (hmap z).trans (congrArg (fun i => (neck i).map z.val) heq)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab

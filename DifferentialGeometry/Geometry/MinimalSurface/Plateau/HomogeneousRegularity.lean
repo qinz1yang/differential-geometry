@@ -18,16 +18,12 @@ def plateauClosedCube : Set plateauCoordinateSpace := {y | ∀ i, |y i| ≤ 1}
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-
 def plateauChartCoefficient (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (ψ : OpenPartialHomeomorph plateauCoordinateSpace M) (i j : Fin 3)
     (y : plateauCoordinateSpace) : ℝ :=
   g.inner (ψ y)
     (mfderiv 𝓘(ℝ, plateauCoordinateSpace) 𝓘(ℝ, E) ψ y (EuclideanSpace.single i (1 : ℝ)))
     (mfderiv 𝓘(ℝ, plateauCoordinateSpace) 𝓘(ℝ, E) ψ y (EuclideanSpace.single j (1 : ℝ)))
-
-
-
 
 def HomogeneouslyRegularMetric (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) : Prop :=
   ∃ m A : ℝ, 0 < m ∧ m ≤ A ∧
@@ -44,7 +40,5 @@ def HomogeneouslyRegularMetric (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) : Pro
             (mfderiv 𝓘(ℝ, plateauCoordinateSpace) 𝓘(ℝ, E) (ψ p) y ξ) ≤ A * ‖ξ‖ ^ 2) ∧
       ∀ k : ℕ, ∃ C : ℝ, 0 ≤ C ∧ ∀ p i j y, y ∈ plateauOpenCube →
         ‖iteratedFDeriv ℝ k (plateauChartCoefficient g (ψ p) i j) y‖ ≤ C
-
-
 
 end DifferentialGeometry.Geometry

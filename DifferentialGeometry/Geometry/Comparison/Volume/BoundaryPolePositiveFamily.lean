@@ -1,10 +1,5 @@
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPoleFlowFamily
 
-/-!
-One genuine open pole-family domain contains the entire positive original birth segment.
-Every velocity-time point in that domain gives an original interior smooth geodesic.
--/
-
 set_option autoImplicit false
 
 noncomputable section

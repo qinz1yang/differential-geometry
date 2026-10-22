@@ -15,6 +15,7 @@ import Mathlib.Topology.Algebra.Support
 import Mathlib.MeasureTheory.Measure.Regular
 import Mathlib.Geometry.Manifold.Metrizable
 import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
+
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
@@ -46,7 +47,6 @@ omit [FiniteDimensional ℝ E] in
 theorem metricForMeasure_inner (g : SmoothRiemannianMetric I M) (x : M) :
     (metricForMeasure (I := I) (M := M) g).inner x = g.inner x := rfl
 
-
 abbrev volumeMeasureAt [T2Space M] [SigmaCompactSpace M]
     (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Time)
       (t : Time) :
@@ -59,7 +59,6 @@ theorem volumeMeasureAt_eq [T2Space M] [SigmaCompactSpace M]
       (t : Time) :
     volumeMeasureAt (I := I) (M := M) G t =
       riemannianVolumeMeasure (I := I) (M := M) (G.metric t) := rfl
-
 
 abbrev volumeMeasureOn [T2Space M] [SigmaCompactSpace M]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}

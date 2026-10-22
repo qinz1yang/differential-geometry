@@ -4,23 +4,15 @@ import DifferentialGeometry.Geometry.Measure.LocalIsometry
 import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Scaling
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.LocalPullbackScaling
 
-/-!
-# CH12-O7 / C1, group L (1): the realisation inequality
-
-`deficit_ge_of_pullback_O7`: if `f : W → X` is an injective local diffeomorphism into a compact
-stage with `R ≥ -3/(2(T+c))`, and `h = t⁻¹ f^* m`, then a scalar lower bound
-`κ ≤ R_h + 3t/(2(T+c))` on `B ⊆ W` gives `√t κ vol_h(B) ≤ 𝒟(m)` (the deficit at time `T`).
--/
-
 set_option autoImplicit false
 noncomputable section
 open Set Filter MeasureTheory DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Integral.Measure DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
 open scoped Manifold ContDiff ENNReal Topology
 universe u
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 section Realization
 
@@ -30,7 +22,6 @@ variable {W : Type*} [TopologicalSpace W] [ChartedSpace ThreeSpace W]
 private local instance measW_O7 : MeasurableSpace W := borel W
 private local instance borelW_O7 : BorelSpace W := ⟨rfl⟩
 
-/-- **Realisation inequality** (static). -/
 theorem deficit_ge_of_pullback_O7 {X : OrientedThreeStage.{u}} (m : X.Metric) {c T t : ℝ}
     (hTc : 0 < T + c) (ht : 0 < t)
     (hRlow : ∀ x, -(3 / (2 * (T + c))) ≤ metricScalarAt m x)
@@ -51,7 +42,6 @@ theorem deficit_ge_of_pullback_O7 {X : OrientedThreeStage.{u}} (m : X.Metric) {c
     unfold metricDeficit_O7
     rw [integral_add hint (integrable_const _), integral_const, smul_eq_mul, Measure.real_def,
       mul_comm]
-  -- the image region
   have hopen : Topology.IsOpenEmbedding f :=
     .of_continuous_injective_isOpenMap hf.contMDiff.continuous hinj hf.isOpenMap
   have hfB : MeasurableSet (f '' B) := hopen.measurableEmbedding.measurableSet_image.mpr hB
@@ -59,7 +49,6 @@ theorem deficit_ge_of_pullback_O7 {X : OrientedThreeStage.{u}} (m : X.Metric) {c
   have hint2 : Integrable (fun x => metricScalarAt m x + k) μ := hint.add (integrable_const _)
   have hsub : ∫ x in f '' B, (metricScalarAt m x + k) ∂μ ≤ ∫ x, (metricScalarAt m x + k) ∂μ :=
     setIntegral_le_integral hint2 (Eventually.of_forall hnonneg)
-  -- pointwise lower bound on the image
   have hlow : ∀ x ∈ f '' B, κ / t ≤ metricScalarAt m x + k := by
     rintro _ ⟨y, hy, rfl⟩
     have h1 := hκB y hy
@@ -73,7 +62,6 @@ theorem deficit_ge_of_pullback_O7 {X : OrientedThreeStage.{u}} (m : X.Metric) {c
     have := setIntegral_ge_of_const_le_real hfB hfin hlow
       (hint2.integrableOn)
     simpa [Measure.real_def, mul_comm] using this
-  -- volumes
   have hvol : μ (f '' B) = riemannianVolumeMeasure ThreeModel W (localPullMetric m f hf) B :=
     (Geometry.Measure.riemannianVolumeMeasure_image_eq_of_injective_local_isometry
       (localPullMetric m f hf) m f hf hinj (localPullMetric_inner m f hf) hB).symm
@@ -106,4 +94,4 @@ theorem deficit_ge_of_pullback_O7 {X : OrientedThreeStage.{u}} (m : X.Metric) {c
 
 end Realization
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

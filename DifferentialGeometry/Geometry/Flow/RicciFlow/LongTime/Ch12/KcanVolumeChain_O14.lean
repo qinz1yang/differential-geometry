@@ -3,20 +3,6 @@ import DifferentialGeometry.Geometry.Comparison.DistanceHessianLocal
 import DifferentialGeometry.Geometry.Comparison.Distance.Continuity
 import DifferentialGeometry.Geometry.Metric.Distance.Ball
 
-/-!
-# CH12-O14, group 1a: Bishop–Gromov chain on compact balls (the K-can volume step)
-
-The K-can kernel (`[FROZEN v2] CH12-O14`) takes the volume at the blow-up centre from the
-canonical witness and propagates it through the normalized ball by a Bishop–Gromov chain.
-Everything here is local: compactness of closed balls replaces completeness (the terminal
-regular opens of the KL70.2 chain are incomplete).
-
-* `ballVolume_ratio_of_isCompact_O14`: `vol B(p,r) ≥ e^{-q(n-1)R} (r/2R)^n vol B(p,R)` from
-  `Ric ≥ -(n-1)q²` on `B(p,R)` and compactness of `B̄(p,R)`.
-* `exists_intermediate_point_O14`: approximate intermediate points of the length structure.
-* `ballVolume_step_O14`, `ballVolume_chain_O14`: one step and `k` steps of the chain.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -24,7 +10,7 @@ noncomputable section
 open Bundle Manifold MeasureTheory Set
 open scoped ContDiff ENNReal Manifold
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 open DifferentialGeometry DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
@@ -70,7 +56,6 @@ private theorem bishop_gromov_of_isCompact_O14
     (fun y v hy => hRic y hy v)
   simpa only [riemannianBallOf, riemannianEDistOf] using hrel
 
-/-- Local Bishop–Gromov ratio on a compact ball (completeness replaced by compactness). -/
 theorem ballVolume_ratio_of_isCompact_O14
     (g : SmoothRiemannianMetric I M) (p : M) {q r R : ℝ} (hq : 0 ≤ q) (hr : 0 < r)
     (hrR : r ≤ R) (hcpt : IsCompact (riemannianClosedBallOf g p R))
@@ -128,8 +113,6 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space (TangentBundle I 
   [SigmaCompactSpace M] in
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-/-- Approximate intermediate points: if `d(x,y) < D` and `0 ≤ c < D`, some `z` has
-`d(x,z) ≤ c` and `d(z,y) < D - c`. -/
 theorem exists_intermediate_point_O14 (g : SmoothRiemannianMetric I M) {x y : M} {c D : ℝ}
     (hc : 0 ≤ c) (hcD : c < D) (hxy : riemannianEDistOf g x y < ENNReal.ofReal D) :
     ∃ z : M, riemannianEDistOf g x z ≤ ENNReal.ofReal c ∧
@@ -165,7 +148,6 @@ theorem exists_intermediate_point_O14 (g : SmoothRiemannianMetric I M) {x y : M}
   rw [ENNReal.ofReal_sub _ hc]
   exact (AddLECancellable.lt_tsub_iff_left (ENNReal.cancel_of_ne ENNReal.ofReal_ne_top)).mpr hsum
 
-/-- The chain constant of one step (`r = h`, `R = 3h`). -/
 def chainConst_O14 (n : ℕ) (q h : ℝ) : ℝ :=
   Real.exp (-(q * ((n - 1 : ℕ) : ℝ) * (3 * h))) * (1 / 6) ^ n
 
@@ -179,7 +161,6 @@ theorem isClosed_riemannianClosedBallOf_O14 (g : SmoothRiemannianMetric I M) (y 
   isClosed_le (DifferentialGeometry.Geometry.Riemannian.continuous_riemannianEDist g y)
     continuous_const
 
-/-- One chain step: from `vol B(u,h)` to `vol B(y,h)` when `d(u,y) < 2h`. -/
 theorem ballVolume_step_O14 (g : SmoothRiemannianMetric I M) {u y : M} {q h : ℝ}
     (hq : 0 ≤ q) (hh : 0 < h) (huy : riemannianEDistOf g u y < ENNReal.ofReal (2 * h))
     (hcpt : IsCompact (riemannianClosedBallOf g y (3 * h)))
@@ -203,8 +184,6 @@ theorem ballVolume_step_O14 (g : SmoothRiemannianMetric I M) {u y : M} {q h : �
     _ = ENNReal.ofReal (3 * h) := by
         rw [← ENNReal.ofReal_add (by linarith) hh.le]; ring_nf
 
-/-- **Bishop–Gromov chain.** On a compact ball `B̄(x,(N+4)h)` with `Ric ≥ -(n-1)q²`, the volume
-of `B(x,h)` controls `vol B(y,h)` for every `y` with `d(x,y) < (k+1)h`, `k ≤ N`. -/
 theorem ballVolume_chain_O14 (g : SmoothRiemannianMetric I M) (x : M) {q h : ℝ}
     (hq : 0 ≤ q) (hh : 0 < h) (N : ℕ)
     (hcpt : IsCompact (riemannianClosedBallOf g x ((N + 4) * h)))
@@ -216,7 +195,6 @@ theorem ballVolume_chain_O14 (g : SmoothRiemannianMetric I M) (x : M) {q h : ℝ
           riemannianVolumeMeasure I M g (riemannianBallOf g x h) ≤
         riemannianVolumeMeasure I M g (riemannianBallOf g y h) := by
   have hc0 := (chainConst_pos_O14 (Module.finrank ℝ E) q h).le
-  -- the step is available at every centre `y` with `d(x,y) < (N+1)h`
   have hstep : ∀ u y : M, riemannianEDistOf g x y < ENNReal.ofReal ((N + 1) * h) →
       riemannianEDistOf g u y < ENNReal.ofReal (2 * h) →
       ENNReal.ofReal (chainConst_O14 (Module.finrank ℝ E) q h) *
@@ -274,4 +252,4 @@ theorem ballVolume_chain_O14 (g : SmoothRiemannianMetric I M) (x : M) {q h : ℝ
           riemannianVolumeMeasure I M g (riemannianBallOf g z h) := mul_le_mul' le_rfl h1
       _ ≤ _ := h2
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

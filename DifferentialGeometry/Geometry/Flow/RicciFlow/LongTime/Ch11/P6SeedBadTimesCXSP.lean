@@ -1,32 +1,22 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6PreparedEarlyScalarCXSP
 import Mathlib.Order.Filter.AtTopBot.Field
 
-/-!
-# CX-SPINE: a seed scalar counterexample sequence has unbounded query times
-
-The bounded-time estimate is produced from the actual prepared chain inside
-the proof. The sequence carries its own small seeds and normalized scalar
-escape; no non-Good sequence from P6(b) is used.
--/
-
 set_option autoImplicit false
 noncomputable section
 
 open Set Filter DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open GC.GeneralFlow
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- The scalar counterexample sequence for P6(c) must escape every bounded time
-interval. Its scale and scalar escape hypotheses are those of that sequence. -/
 theorem seed_bad_times_tendsto_atTop_CXSP
     {P : OrientedThreeStage.{u}} {g : P.Metric}
     {pBase : CutoffParameters} {C : ClosedBirthConstants}
-    (S : PreparedSpatialChain pBase C P g) (F : GC.Interface.RawSurgery P g)
+    (S : PreparedSpatialChain pBase C P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (hTower : F.tower = S.tower) (A : ℝ) (hA : 0 < A)
     (idx : ℕ → ℕ)
     (t : ∀ i, Icc (0 : ℝ) (F.tower.history (idx i)).horizon)
@@ -71,4 +61,4 @@ theorem seed_bad_times_tendsto_atTop_CXSP
   rw [mul_assoc, inv_mul_cancel₀ (pow_ne_zero 2 hr.ne'), mul_one] at hmul
   exact (not_lt_of_ge hmul) hRi
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

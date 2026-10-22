@@ -1,10 +1,6 @@
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Bounds.FiniteNormalChartInputs
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.FiniteNormalCharts
 
-
-
-
-
 set_option autoImplicit false
 noncomputable section
 open Bundle Set Manifold

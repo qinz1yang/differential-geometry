@@ -1,31 +1,6 @@
 import DifferentialGeometry.Geometry.Fibration.ActualEdgeSupportLink
 import DifferentialGeometry.Geometry.Metric.SupportComparisonLists
 
-/-!
-# EGP02: whole edge comparison lists on the actual families
-
-Blueprint `master207B.tex`, EGP02 (`lem:fibration-edge-comparison-list`, B:4845–4895), on the actual
-LC87 family with packet (iv) (`L : LocalChartFamilyE`) and the SAME LC80 zero family
-`Z : ZeroModelFamily` as CGP01's `cgpGlobalMap L.toLocalChartFamily Z`. For an edge centre `i`,
-`D_i = B(i, 20Δρ(i))`; `J_e`, `J_s` are the edge and slim centres whose ACTUAL closed supports
-(`tsupport` of `L.edge.cutoff j`, `L.slim.cutoff j`) meet `D_i` (`egpEdgeList`, `egpSlimList`).
-
-* `egp02_list_count`: `|J_e| + |J_s| ≤ N†` with the numerical `N† = egp02ListBound` (the sum of the
-  two family multiplicity constants of LC87, independent of `Δ`, noncollapse and the number of
-  charts): every listed centre has `i` within `2·10⁶Δρ(j)`.
-* `zero_support_shell_of_lipschitz` (kernel, NEW: the tree's FC09/FC13 kernels need LC62's local
-  comparison, which `ZeroModelFamily` does not store; here `ℓΛ` and `ℓ/T` small replace it) and
-  `zero_supports_meeting_ball_shell`: at most one zero support of `Z` meets `B(p, ℓρ(p))`, the
-  whole ball lies in its buffered shell `{3/20 < d(k,·)/R < 19/20}`, and the ORIGINAL radial
-  function is smooth on an open neighbourhood of it.
-* `egp02_row`: the row. Hypotheses `1 ≤ Δ`, `LΛ < 10⁻⁵` (`L = 10⁶Δ`), `T₀ ≥ 1600L`, the zero
-  tolerance `e < 1/40`, and packet (iv)'s `μ, τ ≤ 1/100`.
-
-Deviation: LC87's slim closed support radius is `.91L` (`fc18_slim_row`), not FC18's `901002Δ`;
-the slim inclusion is therefore `D_i ⊆ B(j, .92Lρ(j))` (still inside the original smooth domain
-`B(j, Lρ(j))`), instead of `.91L`. The edge lines are verbatim (support `14Δ ≤ 15Δ`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -33,7 +8,7 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Analysis
 
@@ -50,9 +25,6 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 
 section Kernel
 
-/-- **Zero shell from slow variation alone.** A support `S` in the band `7R/40 < d(z,·) < 37R/40`
-of a zero ball with `R ≥ Tρ(z)` meeting `B(p, ℓρ(p))` forces the whole ball into
-`3R/20 < d(z,·) < 19R/20`, when `2ℓ/T + 2ℓΛ ≤ 1/40`. -/
 theorem zero_support_shell_of_lipschitz {Y : Type*} [PseudoMetricSpace Y] {ρ : Y → ℝ}
     {Λ : NNReal} (hρ : LipschitzWith Λ ρ) {p z : Y} (hz : 0 < ρ z) {ℓ T R : ℝ} (hℓ : 0 < ℓ)
     (hT : 0 < T) (hR : T * ρ z ≤ R) (hsmall : 2 * (ℓ / T) + 2 * (ℓ * Λ) ≤ 1 / 40) {S : Set Y}
@@ -119,35 +91,25 @@ variable {X : Type u} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p}
   {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ} {σc μ b s b' s' ε γc βc Lmax τ : ℝ}
 
-/-- EGP02's edge list `J_e` at `i`: the edge centres whose ACTUAL closed support meets
-`D_i = B(i, 20Δρ(i))`. -/
 def egpEdgeList (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (i : X) : Set X :=
   {j | j ∈ L.edge.centres ∧ (tsupport (L.edge.cutoff j) ∩ ball i (20 * Δ * ρ i)).Nonempty}
 
-/-- EGP02's slim list `J_s` at `i`. -/
 def egpSlimList (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (i : X) : Set X :=
   {j | j ∈ L.slim.centres ∧ (tsupport (L.slim.cutoff j) ∩ ball i (20 * Δ * ρ i)).Nonempty}
 
-/-- The edge family's multiplicity constant (LC87, numerical). -/
 def egp02EdgeCount : ℝ :=
   modelVolume (-((1 / (4 * (1 + 2 * 2000000 + 1 / 3)) : ℝ) ^ 2)) 3
       (4 * (1 + 2 * 2000000 + 1 / 3)) /
     modelVolume (-((1 / (4 * (1 + 2 * 2000000 + 1 / 3)) : ℝ) ^ 2)) 3 (1 / 3)
 
-/-- The slim family's multiplicity constant (LC87, numerical). -/
 def egp02SlimCount : ℝ :=
   modelVolume (-((1 / 2000000 : ℝ) ^ 2)) 3 (3 * 2000000 + 2 / 3) /
     modelVolume (-((1 / 2000000 : ℝ) ^ 2)) 3 (1 / 3)
 
-/-- EGP02's early numerical list bound `N†` (independent of `Δ`, noncollapse and the number of
-charts). -/
 def egp02ListBound : ℝ := egp02EdgeCount + egp02SlimCount
 
-/-- **EGP02, the count**: `|J_e| + |J_s| ≤ N†`. A listed centre has its support within
-`100Δρ(j)` (edge) or `.91·10⁶Δρ(j)` (slim) of `j`, so slow variation puts `i` in
-`B(j, 2·10⁶Δρ(j))`, and the family multiplicity fields at `i` apply. -/
 theorem egp02_list_count
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc) (hΛ : 0 ≤ Λ)
     (hΔ : 0 < Δ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (i : X) :
@@ -155,7 +117,6 @@ theorem egp02_list_count
   have hρL : LipschitzWith (Real.toNNReal Λ) ρ := L.lipschitz_scale
   have hc : ((Real.toNNReal Λ : NNReal) : ℝ) = Λ := Real.coe_toNNReal _ hΛ
   have hΔΛ : 0 ≤ Δ * Λ := mul_nonneg hΔ.le hΛ
-  -- a listed centre `j` with support radius `c Δ ρ(j)` has `i ∈ B(j, 2·10⁶Δρ(j))`
   have hnear : ∀ (j : X) (c : ℝ), 0 ≤ c → c ≤ 910000 →
       (closedBall j (c * Δ * ρ j) ∩ ball i (20 * Δ * ρ i)).Nonempty →
       i ∈ ball j (2000000 * (Δ * ρ j)) := by
@@ -205,8 +166,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {N C : X → Type} [∀ a, MetricSpace (N a)] [∀ a, ChartedSpace E3 (N a)]
   [∀ a, MetricSpace (C a)] {o : ∀ a, C a} {δ εr e T V : ℝ}
 
-/-- The closed support of an LC31 zero cutoff `Φ ∘ radial` lies in the physical band
-`7R/40 < d(k,·) < 37R/40` once `e < 1/40`. -/
 theorem zero_cutoff_tsupport_band (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V)
     (he : e < 1 / 40) {k : X} (hk : k ∈ Z.centres) {x : X}
     (hx : x ∈ tsupport (fun y =>
@@ -224,10 +183,6 @@ theorem zero_cutoff_tsupport_band (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ 
   rw [inv_mul_lt_iff₀ hR] at h2
   constructor <;> nlinarith
 
-/-- **FC09 + FC13 on the actual zero family, from slow variation** (EGP02's zero assertions with
-comparison radius `ℓ`): at most one zero support of `Z` meets `B(p, ℓρ(p))`; for a meeting one the
-whole ball lies in the buffered shell `3R/20 < d(k,·) < 19R/20` and the ORIGINAL radial function
-is smooth on an open neighbourhood of the ball. -/
 theorem zero_supports_meeting_ball_shell
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) {Λ : NNReal}
     (hρL : LipschitzWith Λ ρ) (he : e < 1 / 40) (hT : 0 < T) (p : X) {ℓ : ℝ} (hℓ : 0 < ℓ)
@@ -287,17 +242,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {N C : X → Type} [∀ a, MetricSpace (N a)] [∀ a, ChartedSpace E3 (N a)]
   [∀ a, MetricSpace (C a)] {o : ∀ a, C a} {δ εr e T V : ℝ}
 
-/-- **EGP02** (`lem:fibration-edge-comparison-list`) on `LocalChartFamilyE` and the zero family of
-CGP01. For an edge centre `i` and `D_i = B(i, 20Δρ(i))`:
-1. `|J_e| + |J_s| ≤ N†` (`egp02ListBound`, numerical);
-2. `i ∈ J_e`;
-3. (EL), edge line: `.99 < ρ(j)/ρ(i) < 1.01`, `d(i,j) < 36Δρ(i)`, `D_i ⊆ B(j, 57Δρ(j))`, and the
-   original coordinate `η_j` is smooth on that open neighbourhood of `D_i`;
-4. (EL), slim line: the ratio bounds, `d(i,j) < .92Lρ(i)`, `D_i ⊆ B(j, .92Lρ(j))` with `η_j` smooth
-   there (`L = 10⁶Δ`);
-5. the original edge enlargement `{|η_i| ≤ 8Δ, F/ρ ≤ 8Δ}` (in the chart ball) lies in `D_i`;
-6. at most one zero support meets `D_i`; a meeting one has `D_i` in its buffered shell and its
-   radial function smooth on an open neighbourhood of `D_i`. -/
 theorem egp02_row
     (L : LocalChartFamilyE X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ)
@@ -340,13 +284,13 @@ theorem egp02_row
   have hT0 : 0 < T := by nlinarith
   refine ⟨egp02_list_count L.toLocalChartFamily hΛ hΔ0 hLΛ i, ⟨hi, i, ?_, ?_⟩,
     fun j hj => ?_, fun j hj hmeet => ?_, fun x hx hcx hFx => ?_, ?_⟩
-  · -- `i ∈ J_e`: the cutoff is one at its centre
+  ·
     refine subset_tsupport _ ?_
     rw [mem_support, L.edge.cutoff_eq_one hi (by rw [dist_self]; have := hρ i; positivity)]
     exact one_ne_zero
   · have := hρ i
     exact mem_ball_self (by positivity)
-  · -- edge line
+  ·
     obtain ⟨hjc, y, hy1, hy2⟩ := hj
     have h14 := (fc18_edge_rowE L hΛ hΔ0 hμ hτ hΔΛ hjc).1 hy1
     have hm : (closedBall j (15 * Δ * ρ j) ∩ ball i (20 * Δ * ρ i)).Nonempty := by
@@ -355,7 +299,7 @@ theorem egp02_row
     obtain ⟨h1, h2, h3, h4⟩ := edge_comparison_list_edge_bounds hρL (hρ i) (hρ j) hΔ hLΛ' hm
     refine ⟨h1, h2, h3, h4, (L.edge.contMDiffOn_coord hjc).mono (ball_subset_ball ?_)⟩
     nlinarith [hρ j]
-  · -- slim line
+  ·
     obtain ⟨y, hy1, hy2⟩ := hmeet
     have hsl := fc18_slim_row L.toLocalChartFamily hΔ0 hj
     have hm : (closedBall j ((910000 * Δ) * ρ j) ∩ ball i ((20 * Δ) * ρ i)).Nonempty :=
@@ -369,7 +313,7 @@ theorem egp02_row
       (h4 (20 * Δ) (by positivity)).trans (ball_subset_ball (by nlinarith))
     refine ⟨h1, h2, h3.trans_le (by nlinarith), hsub, hsl.2.2.2.mono (ball_subset_ball ?_)⟩
     nlinarith
-  · -- the original enlargement
+  ·
     have hcut := L.edge.cutoff_eq_coordinateProfile_of_le hΔ0 hi hx hFx
     have hle : |L.edge.coord i x / Δ| ≤ 8 := by
       rw [abs_div, abs_of_pos hΔ0, div_le_iff₀ hΔ0]
@@ -385,7 +329,7 @@ theorem egp02_row
     rw [mem_closedBall] at h14
     rw [mem_ball]
     nlinarith [mul_pos hΔ0 (hρ i)]
-  · -- the zero assertions (FC09/FC13 on the SAME zero family)
+  ·
     have hsmall : 2 * (20 * Δ / T) + 2 * (20 * Δ * ((Real.toNNReal Λ : NNReal) : ℝ)) ≤ 1 / 40 := by
       rw [hc]
       have hq : 20 * Δ / T ≤ 1 / 80000000 := by

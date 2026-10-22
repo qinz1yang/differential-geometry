@@ -3,7 +3,6 @@ import DifferentialGeometry.Geometry.Comparison.VaryingLocalGeometry
 
 set_option autoImplicit false
 
-
 open Set Metric
 
 namespace DifferentialGeometry.Geometry.Comparison.Toponogov

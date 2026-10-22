@@ -6,7 +6,7 @@ noncomputable section
 
 open Set
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -41,4 +41,4 @@ theorem RetainedCoreHistory.exists_forall_neck_scale_le
   exact ⟨max S₀ 1, lt_max_of_lt_right one_pos,
     fun i b => (hS₀ ⟨⟨i, b⟩, rfl⟩).trans (le_max_left _ _)⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -7,7 +7,6 @@ import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Closedness
 import Mathlib.Analysis.Calculus.ContDiff.Bounds
 import Mathlib.Data.Nat.Choose.Bounds
 
-
 noncomputable section
 
 open MeasureTheory Set Filter Topology Metric Function

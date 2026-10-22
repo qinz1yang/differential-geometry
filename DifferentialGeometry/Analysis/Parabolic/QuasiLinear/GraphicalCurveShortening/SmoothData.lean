@@ -49,7 +49,6 @@ private theorem graph_initial_derivative_eval
   rw [hc, scalarH1ToContinuous_apply_ccTensorToHs,
     AddCircle.scalar0_parameterDerivativeCcTensor, scalar0_scalarCc]
 
-
 private theorem mfderiv_coordinate_apply
     {ι : Type*} [Fintype ι]
     (F : C^∞⟮𝓘(ℝ, ℝ), AddCircle (1 : ℝ); 𝓘(ℝ, EuclideanSpace ℝ ι), EuclideanSpace ℝ ι⟯)
@@ -65,7 +64,6 @@ private theorem mfderiv_coordinate_apply
   rw [mfderiv_eq_fderiv, L.fderiv] at h
   exact congrArg (fun A => A v) h
 
-
 private theorem hasDerivWithinAt_of_integral_equation
     {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [CompleteSpace X]
     {T : ℝ} (f q : ℝ → X)
@@ -80,7 +78,6 @@ private theorem hasDerivWithinAt_of_integral_equation
   have hd : HasDerivWithinAt (fun z => f 0 + ∫ s in 0..z, q s) (q t) (Icc 0 T) t :=
     (intervalIntegral.integral_hasDerivWithinAt_right (hint t ht).1 hm (hq t ht)).const_add _
   exact hd.congr (fun s hs => (hint s hs).2) (hint t ht).2
-
 
 private theorem hasDerivWithinAt_of_joint_integral_equation
     {X Y : Type*} [TopologicalSpace X]
@@ -134,7 +131,6 @@ private theorem integral_eq_of_timeH1_ae_derivative
   have hu := u.toFun_sub_toFun (show 0 ∈ Icc 0 T from ⟨le_rfl, hT.le⟩) ht
   rw [← hu, map_sub, map_add, map_add]
   abel
-
 
 private theorem continuousOn_iteratedDeriv_of_circle_h3_representative
     {ι X : Type*} [Fintype ι] [TopologicalSpace X]
@@ -205,7 +201,6 @@ private theorem graphical_rhs_continuousOn_of_circle_h3_representative
       (s ×ˢ univ) :=
     (PiLp.continuous_toLp 2 (fun _ : ι => ℝ)).comp_continuousOn hfirst
   exact (contDiff_graphDiffusionCoefficient.continuous.comp_continuousOn hslope).smul hsecond
-
 
 private theorem exists_graphical_curve_shortening_coordinates
     {ι : Type*} [Fintype ι]
@@ -370,7 +365,6 @@ private theorem hasDerivAt_graphical_curve_shortening_toLp
   have h := (PiLp.hasFDerivAt_toLp 2 (f t x)).comp_hasDerivAt t (ht x)
   convert h using 1 <;> rfl
 
-
 private theorem exists_graphical_curve_shortening_integral_with_continuous_derivatives
     {ι : Type*} [Fintype ι]
     (F₀ : C^∞⟮𝓘(ℝ, ℝ), AddCircle (1 : ℝ); 𝓘(ℝ, EuclideanSpace ℝ ι), EuclideanSpace ℝ ι⟯) :
@@ -443,7 +437,6 @@ private theorem exists_graphical_curve_shortening_integral_with_continuous_deriv
   · filter_upwards [hpde] with t ht
     exact hasDerivAt_graphical_curve_shortening_toLp f ht.1 ht.2
 
-
 theorem exists_graphical_curve_shortening_classical_of_smooth
     {ι : Type*} [Fintype ι]
     (F₀ : C^∞⟮𝓘(ℝ, ℝ), AddCircle (1 : ℝ); 𝓘(ℝ, EuclideanSpace ℝ ι), EuclideanSpace ℝ ι⟯) :
@@ -475,7 +468,6 @@ theorem exists_graphical_curve_shortening_classical_of_smooth
   refine ⟨T, hT, F, hinit, hperiod, hcont, hint, hC2, hjets, hwithin, ?_⟩
   intro t ht x
   exact (hwithin t ⟨ht.1.le, ht.2.le⟩ x).hasDerivAt (Icc_mem_nhds ht.1 ht.2)
-
 
 theorem exists_unique_graphical_curve_shortening_classical_of_smooth
     {ι : Type*} [Fintype ι]
@@ -520,7 +512,6 @@ theorem exists_unique_graphical_curve_shortening_classical_of_smooth
     (fun x => (hinit x).trans (hGinit x).symm)
   exact fun t ht x => (hsame t ht x).symm
 
-
 theorem exists_graphical_curve_shortening_integral_with_contDiff_two_slices_of_smooth
     {ι : Type*} [Fintype ι]
     (F₀ : C^∞⟮𝓘(ℝ, ℝ), AddCircle (1 : ℝ); 𝓘(ℝ, EuclideanSpace ℝ ι), EuclideanSpace ℝ ι⟯) :
@@ -547,7 +538,6 @@ theorem exists_graphical_curve_shortening_integral_with_contDiff_two_slices_of_s
   filter_upwards [hmem] with t ht
   exact ⟨hC2 t ⟨ht.1.le, ht.2.le⟩, hpde t ht⟩
 
-
 theorem exists_graphical_curve_shortening_integral_of_smooth
     {ι : Type*} [Fintype ι]
     (F₀ : C^∞⟮𝓘(ℝ, ℝ), AddCircle (1 : ℝ); 𝓘(ℝ, EuclideanSpace ℝ ι), EuclideanSpace ℝ ι⟯) :
@@ -566,7 +556,6 @@ theorem exists_graphical_curve_shortening_integral_of_smooth
   obtain ⟨T, hT, F, hinit, hperiod, hcont, hint, _, hpde⟩ :=
     exists_graphical_curve_shortening_integral_with_contDiff_two_slices_of_smooth F₀
   exact ⟨T, hT, F, hinit, hperiod, hcont, hint, hpde⟩
-
 
 theorem exists_graphical_curve_shortening_ae_of_smooth
     {ι : Type*} [Fintype ι]

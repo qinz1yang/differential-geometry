@@ -3,11 +3,10 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Univ
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.NormalizedRoundRigidity
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ScalarPositive
 
-
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Set
 open DifferentialGeometry.Geometry.Curvature
@@ -29,7 +28,6 @@ local instance universalGapSmooth : IsManifold I ∞ F.M := F.smooth
 local instance universalGapC1 : IsManifold I 1 F.M := IsManifold.of_le (n := ∞) (by decide)
 local instance universalGapT2 : T2Space F.M := F.t2
 local instance universalGapSigma : SigmaCompactSpace F.M := F.sigmaCompact
-
 
 theorem ancientKappaThree_universal_noncollapsed
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F) (hdim : Module.finrank ℝ E = 3)
@@ -79,7 +77,6 @@ theorem ancientKappaThree_universal_noncollapsed
     FlowMetricBall.set, FlowMetricBall.setAt,
     B0, parabolicFlowTime_coe, s, parabolicTime_zero] using hback
 
-
 theorem ancientKappaThree_universal_kappa_gap
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F) (hdim : Module.finrank ℝ E = 3) :
     IsShrinkingSphericalSpaceFormFlow F ∨ IsAncientKappaSolution universalKappaConstant F := by
@@ -96,7 +93,7 @@ theorem ancientKappaThree_universal_kappa_gap
         noncollapsed := ancientKappaThree_universal_noncollapsed F hF hdim hround
         notFlat := hF.notFlat }
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 section
 set_option autoImplicit false
@@ -105,12 +102,12 @@ noncomputable section
 
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Curvature
 open CanonicalNeighborhood CanonicalNeighborhood.FiniteHorn
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -128,7 +125,7 @@ theorem IsAncientKappaSolution.universal_kappa_of_noncompact
     exact (hnoncompact.noncompact_univ hcompact.isCompact_univ).elim
   · exact hgap
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end
 

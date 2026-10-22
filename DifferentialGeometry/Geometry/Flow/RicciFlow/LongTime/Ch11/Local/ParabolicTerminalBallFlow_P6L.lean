@@ -1,17 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ParabolicTerminalBallFlow
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.HistorySurvivorIncomingCurvature_P6L
 
-/-!
-# L6-B 叶子：`ParabolicTerminalBallFlow:461/561` 的足迹局部化（`_P6L`）
-
-局部化合同 §2 (D-event)：原 `ST/ParabolicTerminalBallFlow.lean:461`
-（`exists_parabolically_controlled_incoming_terminal_ball`）与 `:561`
-（`exists_uniform_parabolically_controlled_incoming_terminal_ball_radius`）的 `hbound`（stage 全局）
-只整体传给 `HSIC:198`（唯一求值点 `HSIC:271`，trace 点）；这里改 footprint 形，加 `U`、
-`hKU : ∀ y ∈ B(x, r), y.val ∈ U`，调 `exists_backwardSurvivorIncomingFootprint_curvature_bound_P6L`。
-私有引理 `Perelman.exists_uniform_pinching_test_radius`（`:186`）与 footprint 局部实例一并复制。证明体照抄。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -19,10 +8,8 @@ open Set
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff ENNReal NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
-/-- **`_P6L` 私有副本**：原 private `Perelman.exists_uniform_pinching_test_radius`
-（`ParabolicTerminalBallFlow:186`），陈述与证明逐字。 -/
 private theorem exists_uniform_pinching_test_radius_P6L {Phi : ℝ → ℝ}
     (hPhi : AdmissiblePinchingFunction Phi) {θ : ℝ} (hθ : 0 < θ) :
     ∃ α : ℝ, 0 < α ∧ α ≤ 1 ∧ α ^ 2 ≤ θ ∧
@@ -72,7 +59,7 @@ private theorem exists_uniform_pinching_test_radius_P6L {Phi : ℝ → ℝ}
     _ = (α ^ 2 * B) ^ 2 := heq
     _ ≤ 1 := by nlinarith [mul_nonneg (sq_nonneg α) hB.le]
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 noncomputable section
 open Set
@@ -80,7 +67,7 @@ open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff ENNReal NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 variable (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
@@ -103,8 +90,6 @@ private local instance (K : Set G.terminalRegularOpen) :
     (Geometry.isSigmaCompact_of_isOpen ThreeModel
       (H.backwardSurvivorIncomingFootprint first last hle G K).isOpen)
 
-/-- **`_P6L`**：原 `ObservedHistory.exists_parabolically_controlled_incoming_terminal_ball`
-（`ParabolicTerminalBallFlow:461`）。改动：`hbound` 改 footprint 形，加 `U`、`hKU`。结论逐字。 -/
 theorem exists_parabolically_controlled_incoming_terminal_ball_P6L
     (hinit : G.flow.base.metric (H.time last) = H.initialMetric last)
     (x : G.terminalRegularOpen) {r : ℝ} (hr : 0 < r)
@@ -214,11 +199,6 @@ theorem exists_parabolically_controlled_incoming_terminal_ball_P6L
   exact ⟨p, S, hp, hrange, hsol, hterminal, hslabs, hlast,
     B, rfl, rfl, htest, rfl, himage, hvolume, hcompact' ρ hρr⟩
 
-
-/-- **`_P6L`**：原
-`ObservedHistory.exists_uniform_parabolically_controlled_incoming_terminal_ball_radius`
-（`ParabolicTerminalBallFlow:561`）。改动：在 `IsCompact …` 之后加 `∀ U, (B(x, r) ⊆ U) →`，
-`hbound` 改 footprint 形。常数 `α` 仍在历史之前取。结论逐字。 -/
 theorem exists_uniform_parabolically_controlled_incoming_terminal_ball_radius_P6L
     {Phi : ℝ → ℝ} (hPhi : Perelman.AdmissiblePinchingFunction Phi)
     {θ : ℝ} (hθ : 0 < θ) :
@@ -298,4 +278,4 @@ theorem exists_uniform_parabolically_controlled_incoming_terminal_ball_radius_P6
     hradius
     hwindow (hchoice Q hQ).2
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

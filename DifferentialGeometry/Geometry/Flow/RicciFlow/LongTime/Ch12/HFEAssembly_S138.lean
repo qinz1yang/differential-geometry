@@ -1,33 +1,24 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HTraceBall_S138
 
-/-!
-# CH12-S138, group 2c: `hFEcore_S138`, `hFE_S138` -- the hFE glue with the hTrace producer plugged in
-
-`hFEcore_S138 Hp hP2 hFront hshift hCapWin hBall := hFEcore_of_trace_S133 Hp hFront hshift (hTrace_S138 Hp hP2 hCapWin hBall)`,
-`hFE_S138 … := hFE_of_core_S127 Hp (hFEcore_S138 …)`.  The remaining inline binders: `hFront` (S113 text, discharged by
-`hFront_of_collar_S95`), `hshift` (v4; producer `hshift_of_hbirth_S131` after regeneration / hbirth -> hsurv), `hCapWin`
-(`[FROZEN] CH12-S133 hCapWin`, ch11 candidate RFC-c), `hBall` (`[FROZEN] CH12-S138 hBall`, group 2).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-  DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+  DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
+  DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
   DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
   DifferentialGeometry.Geometry.Riemannian
 open scoped Manifold ContDiff ENNReal NNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ}
 
 theorem hFEcore_S138
-    (Hp : GC.LongTime.AnalyticSurgeryProfile F δ) {Ctime : ℝ≥0} (hP2 : P2_O2 Hp Ctime)
+    (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ) {Ctime : ℝ≥0} (hP2 : P2_O2 Hp Ctime)
     (hFront : ∀ (θ Dcap : ℝ), StandardCap.transitionEnd + 3 < Dcap → ∃ (Tf εFr : ℝ), 0 < εFr ∧
       ∀ s : RegularSlice F.observation, Tf ≤ s.time → ∀ T₀ : ℝ, Tf ≤ T₀ → T₀ ≤ s.time →
       ∀ (pp : CutoffParameters)
@@ -206,7 +197,7 @@ theorem hFEcore_S138
   hFEcore_of_trace_S133 Hp hFront hshift (hTrace_S138 Hp hP2 hCapWin hBall)
 
 theorem hFE_S138
-    (Hp : GC.LongTime.AnalyticSurgeryProfile F δ) {Ctime : ℝ≥0} (hP2 : P2_O2 Hp Ctime)
+    (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ) {Ctime : ℝ≥0} (hP2 : P2_O2 Hp Ctime)
     (hFront : ∀ (θ Dcap : ℝ), StandardCap.transitionEnd + 3 < Dcap → ∃ (Tf εFr : ℝ), 0 < εFr ∧
       ∀ s : RegularSlice F.observation, Tf ≤ s.time → ∀ T₀ : ℝ, Tf ≤ T₀ → T₀ ≤ s.time →
       ∀ (pp : CutoffParameters)
@@ -387,4 +378,4 @@ theorem hFE_S138
                     ballVolume (s.history.stageMetric (s.history.activeStage (sliceTop_S8 s)) s.time) q' ρ') :=
   hFE_of_core_S127 Hp (hFEcore_S138 Hp hP2 hFront hshift hCapWin hBall)
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

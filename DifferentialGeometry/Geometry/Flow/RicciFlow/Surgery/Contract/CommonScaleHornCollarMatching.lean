@@ -6,7 +6,7 @@ noncomputable section
 open Set Function Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.Topology.Manifold
 
@@ -75,4 +75,4 @@ theorem exists_common_scale_horn_collar_matching_tolerance :
     hC c e (N c e) hδε hk hcenter' hCQ hfit₀
   exact ⟨ht,hcenter,hscale,hδε,hk,a c e,β,σ,ha c e,hβ,hσ,F,hF,K,hK,hKρ,hfix,hfixi⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -10,7 +10,7 @@ open Set Filter MeasureTheory
 open DifferentialGeometry.Integral.Measure
 open scoped Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 open DifferentialGeometry.Geometry.Curvature (metricScalarAt)
 
@@ -114,4 +114,4 @@ theorem lintegral_image_historyMinDomain_tail_le {hle : first ≤ last}
         setLIntegral_mono' hKm hpt
     _ ≤ _ := lintegral_mono_set inter_subset_right
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

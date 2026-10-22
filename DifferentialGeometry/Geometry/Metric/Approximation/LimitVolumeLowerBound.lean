@@ -11,7 +11,7 @@ set_option autoImplicit false
 open Set Metric Filter Real MeasureTheory
 open scoped Topology ENNReal NNReal
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 
@@ -65,4 +65,4 @@ theorem PointedGHConverges.eventually_normalizedHausdorffMeasure_ball_lower_boun
   rw [mem_ball]
   linarith
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

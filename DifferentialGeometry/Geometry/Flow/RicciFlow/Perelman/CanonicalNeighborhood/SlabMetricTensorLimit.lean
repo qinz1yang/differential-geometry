@@ -6,12 +6,12 @@ set_option autoImplicit false
 noncomputable section
 open scoped Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open Bundle Filter Set DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology (ThreeSpace)
+open DifferentialGeometry.RicciFlow.Surgery.Topology (ThreeSpace)
 open DifferentialGeometry.Integral.Measure
 open scoped _root_.Manifold ContDiff
 
@@ -210,4 +210,4 @@ theorem IsSlabLimit.metricTensor_cont
     exact hi.2.2
   exact slabComparison_metricTensor_cont L hle hk hcomp (by linarith) Set.Subset.rfl
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

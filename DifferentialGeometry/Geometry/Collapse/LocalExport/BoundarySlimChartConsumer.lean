@@ -1,13 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimChart
 
-/-!
-# Consumer of the slim-stage whole-fibre layer (O-WF G3)
-
-`BoundaryGaf02ChainE.slim_stage_OWF`: on the BASES core sources / bases of the boundary chain,
-every whole slim fibre `X₂ ∩ f₂⁻¹{y}`, `y ∈ B₂`, is homeomorphic to the standard `ClosureSphere`
-or to `Circle × Circle` (the derived exit of `slim_chart_OWF`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -15,9 +7,9 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped ENNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -46,7 +38,6 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
   (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-/-- **The slim stage of the boundary chain**: whole fibres `≃ₜ S²` or `≃ₜ T²`. -/
 theorem slim_stage_OWF (hc : c 2 < 1 / 1000) (hK : 5 ≤ K) :
     ∀ y ∈ C.baseSet_BBP 2,
       Nonempty ((C.baseSource_BBP 2 ∩ C.toChain.stageMap 2 ⁻¹' {y} : Set W.Carrier) ≃ₜ

@@ -10,7 +10,7 @@ open Set Manifold TopologicalSpace DifferentialGeometry
 open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff
-namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.StandardCap
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 
 theorem exists_uniform_scalar_bound_of_standard_metric_close_on_opens
@@ -53,4 +53,4 @@ theorem exists_uniform_scalar_lower_bound_of_standard_metric_close_on_opens
   rw [metricScalarAt_restrictOpen] at hcompare
   linarith
 
-end DifferentialGeometry.PDE.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.StandardCap

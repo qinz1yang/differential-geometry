@@ -1,23 +1,5 @@
 import DifferentialGeometry.Geometry.Exponential.FiniteMetric.UniformNormalCharts
 
-/-!
-# Short geodesic interpolation near the diagonal (shared interface D5 of the finite soul package)
-
-For a metric `g` of class `C^{r+1}` (`1 ≤ r`) and a point `x₀`, read everything in the chart
-`κ = extChartAt I x₀`. Near `(κ x₀, κ x₀)` there is a `C^r` map `L : E × E → E` (the chart reading
-of `log_x y`) with `exp_x (dκ⁻¹ (L (κ x, κ y))) = y`, and the short geodesic interpolation
-`J(x, y, s) = exp_x (s · log_x y)`, read in the chart, is `C^r` with derivative
-`(1 - s) · fst + s · snd` at the diagonal point (`exists_shortInterpolation_chart`):
-`D J_s |(q, q) = (1 - s) I ⊕ s I`.
-
-With the length distance of `g` (`hnorm`, `2 ≤ r`), the interpolation is minimizing:
-`d(x, J_s) = s d(x, y)` and `d(J_s, y) = (1 - s) d(x, y)` (`exists_shortInterpolation_chart_dist`).
-
-Route: the two-point map `F(a, ξ) = (a, κ(exp(T⁻¹(a, ξ))))` (`expChartPair`) has derivative
-`(a, b) ↦ (a, a + b)` at `(κ x₀, 0)`; `L = (F⁻¹).2` for its local inverse, and
-`κ(J_s) = (F(a, s L(a, b))).2`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -36,7 +18,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {r : ℕ∞}
 
 omit [T2Space M] in
-/-- The second component of the two-point map, read through the base point of the chart. -/
 theorem expChartPair_snd_eq {n : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) (x₀ : M) {w : E × E}
     (hw : w.1 ∈ (extChartAt I x₀).target) :
@@ -56,12 +37,6 @@ theorem expChartPair_snd_eq {n : ℕ∞ω}
     = _
   rw [hT]
 
-/-- **Short geodesic interpolation (shared interface D5).** Near `(κ x₀, κ x₀)` (`κ` the chart at
-`x₀`), with `x = κ⁻¹ z.1`, `v_z = dκ⁻¹(L z) ∈ T_x M`:
-* `L` is `C^r`, vanishes on the diagonal, and `D L = snd - fst` at `(κ x₀, κ x₀)`;
-* `exp_x v_z = κ⁻¹ z.2`, and the whole arc `exp_x (s v_z)`, `s ∈ [0, 1]`, stays in the chart;
-* `z ↦ κ(exp_x (s v_z))` is `C^r` for `s ∈ [0, 1]` and has derivative `(1 - s) fst + s snd` at the
-  diagonal point, for every `s`. -/
 theorem exists_shortInterpolation_chart
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 1 ≤ r) (x₀ : M) :
@@ -107,7 +82,6 @@ theorem exists_shortInterpolation_chart
   have hΨF : ∀ w, Ψ w = F w := fun _ => rfl
   have hx₀ : x₀ ∈ (chartAt H x₀).source := mem_chart_source H x₀
   have ha₀t : a₀ ∈ κ.target := mem_extChartAt_target x₀
-  -- the two-point map preserves the first coordinate and fixes the zero section
   have hF1 : ∀ w, (F w).1 = w.1 := fun _ => rfl
   have hFzero : ∀ a ∈ κ.target, F (a, 0) = (a, a) := by
     intro a ha
@@ -129,7 +103,6 @@ theorem exists_shortInterpolation_chart
   have hΨw₀ : Ψ.symm w₀ = z₀ := by
     rw [← hFz₀]
     exact Ψ.left_inv hz₀src
-  -- the locus of invertible derivative
   have hFC1 : ContDiffOn ℝ 1 F U₀ := fun w hw => ((hFc w hw).of_le hr1).contDiffWithinAt
   set S₁ := Ψ.source ∩ (U₀ ∩ fderiv ℝ F ⁻¹'
     range ((↑) : ((E × E) ≃L[ℝ] (E × E)) → (E × E →L[ℝ] E × E))) with hS₁
@@ -138,7 +111,6 @@ theorem exists_shortInterpolation_chart
       ContinuousLinearEquiv.isOpen)
   have hz₀S₁ : z₀ ∈ S₁ := ⟨hz₀src, hz₀U, ⟨Lq, hFd.fderiv.symm⟩⟩
   obtain ⟨β, hβ, hβU⟩ := Metric.isOpen_iff.mp hU₀ z₀ hz₀U
-  -- the neighbourhood
   set W : Set (E × E) := (Ψ.target ∩ Ψ.symm ⁻¹' (S₁ ∩ ball z₀ β)) ∩
     ((κ.target ×ˢ κ.target) ∩ ((fun z : E × E => ((z.1, (0 : E)) : E × E)) ⁻¹' Ψ.source ∩
       {z : E × E | z.1 ∈ ball a₀ β})) with hW
@@ -155,7 +127,6 @@ theorem exists_shortInterpolation_chart
       exact ⟨hz₀S₁, mem_ball_self hβ⟩
     · exact hz₀src
   set L : E × E → E := fun z => (Ψ.symm z).2 with hLdef
-  -- basic facts on `W`
   have hsymm1 : ∀ z ∈ W, (Ψ.symm z).1 = z.1 := by
     intro z hz
     have h := congrArg Prod.fst (Ψ.right_inv hz.1.1)
@@ -204,7 +175,6 @@ theorem exists_shortInterpolation_chart
         g.expDomain ∩ g.expMap ⁻¹' (extChartAt I x₀).source := hU
     rw [hT] at hU'
     exact hU'.2
-  -- `L` is `C^r` on `W`
   have hLc : ∀ z ∈ W, ContDiffAt ℝ r L z := by
     intro z hz
     obtain ⟨⟨hzt, hzS, -⟩, -⟩ := hz

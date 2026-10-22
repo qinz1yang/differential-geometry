@@ -3,36 +3,13 @@ import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeRimFibreEFE
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainCircleBundleBaseEFE
 import DifferentialGeometry.Geometry.Collapse.EdgeDisk.CornerTube
 
-/-!
-# EDP06: saturation of `M₂ ∩ X₁`, the corner descent on the circle base and the rim, group G10
-
-Lane S-EDP-FDC4, group G10. Blueprint `master207B.tex`, EDP06 (B:7092–7133). On the final-family
-chain `C : Gaf02ChainEJA …` with the abstract circle base `B₁ = W₁ ∩ R₁` (`circleBaseOpens_EFE`,
-projection `circleProj_EFE = π₁E`, G6) and the edge data of G9 / G11:
-
-* `edp06_saturation_EFE` (B:7118–7122, "`M₂ ∩ X₁` is saturated by whole connected circle fibers"):
-  a point of `X₁` on a circle fibre meeting `M₂` lies in `M₂` (connected fibre meets `∂M₂`; the
-  whole `π₂E`-fibre through a point of `∂M₂` lies in `M₂`);
-* `edge_rim_point_EFE`: over every point of `B₂` the rim `{T = 4Δ}` is nonempty (the boundary
-  circle of the whole disk);
-* `circle_descent_EFE` (**layer 1 of D74-14, the field `desc` of `CornerDescent74`**): `T − 4Δ` and
-  `F = hh ∘ π₂E` descend to smooth `Tb`, `hb` on a patch `V` of `B₁` around `π₁E q₀`, on the WHOLE
-  preimage of `V`, which lies in the edge source;
-* `edge_corner_rank_raw_EFE` (**field `rank` of `CornerRank74`**, generic form): at a rim point
-  with `db ≠ 0` the pair `(T − 4Δ, F)` has onto differential into `ℝ × ℝ`;
-* `edge_rim_fibre_in_source_EFE`: the whole circle fibre through a rim point lies in the edge
-  source;
-* `edp06_corner_EFE`: at an endpoint `c₀` of `C₂` and a rim point `q₀ ∈ X₁` over it, the face data
-  of G11, the rank, and the descent with `Tb = hb = 0` at `π₁E q₀`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Topology DifferentialGeometry.Topology.Ehresmann
 
@@ -59,7 +36,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
   {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-/-- A preconnected set meeting `t` and `tᶜ` meets the frontier of `t`. -/
 theorem inter_frontier_nonempty_of_isPreconnected_EFE {Y : Type*} [TopologicalSpace Y]
     {s t : Set Y} (hs : IsPreconnected s) (h1 : (s ∩ t).Nonempty) (h2 : (s ∩ tᶜ).Nonempty) :
     (s ∩ frontier t).Nonempty := by
@@ -77,8 +53,6 @@ namespace Gaf02ChainE
 variable {L : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
     εr e T V vs ζ Λz}
 
-/-- **The rim is nonempty over every point of `B₂`**: the boundary circle of the whole disk
-(`edgeBase_fibre_disk_EDP23`) lies in `{T = 4Δ}`. -/
 theorem edge_rim_point_EFE (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw) (hΔ2 : 2 ≤ Δ)
     (hc : c 2 < 1 / 100000)
     (hϑ : 100 * (gafDerivativeBound + 1) * (1 + gafCutoffConstant + 1 * cw 0 / S 0) * Λ * Δ <
@@ -96,9 +70,6 @@ theorem edge_rim_point_EFE (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw) (hΔ2 : 2 ≤
   have hys : y ∈ Ĉ.edgeSource_EFE := Ĉ.mem_edgeSource_EFE hΔ2 (h1 ▸ cc.2) h2.le
   refine ⟨⟨_, hys⟩, Subtype.ext (Subtype.ext h1), h2⟩
 
-/-- **The rank of `(T − 4Δ, F)` at a rim point, ambient form** (field `rank` of `CornerRank74`;
-EDP04's rank two + `db ≠ 0`): for `F = hh ∘ π₂E` with `hh` smooth on `N ∋ π₂E x`, `T x = 4Δ` and
-`d(hh ∘ ι)(f₂ x) ≠ 0`, the differential of `y ↦ (T y − 4Δ, F y)` at `x` is onto `ℝ × ℝ`. -/
 theorem edge_corner_rank_raw_EFE (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw)
     (A : SmoothStageBasesOn74 Ĉ.toChain) (hΔ2 : 2 ≤ Δ) (hc : c 2 < 1 / 100000)
     (hϑ : 100 * (gafDerivativeBound + 1) * (1 + gafCutoffConstant + 1 * cw 0 / S 0) * Λ * Δ <
@@ -154,7 +125,6 @@ variable {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3} {cadj : ℝ}
   {P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
     T V vs ζ Λz oM}
 
-/-- **EDP06: `M₂ ∩ X₁` is saturated by whole circle fibres** (B:7118–7122). -/
 theorem edp06_saturation_EFE
     (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
     (hβ : β 2 ≤ 1 / 10000000) (hd : γ + β 2 < 1 / 10)
@@ -203,11 +173,6 @@ theorem edp06_saturation_EFE
   · exact hy (C.toGaf02ChainE.edge_zero_fibre_subset_M2_EFE hεr K₃.carrier k hk hK hyz).2
   · exact hy ((C.edge_slim_face_descent_EFE hεr K₃ D₃ hSD hy₀ hyC hxy₀).1 y.1 hyz)
 
-/-- **Corner descent on the circle base (layer 1 of D74-14)**: let `F = hh ∘ π₂E` with `hh` smooth
-on an open `N ∋ π₂E q₀`, and let the whole circle fibre through `q₀ ∈ X₁` lie in the edge source.
-Then on a patch `V ∋ π₁E q₀` of `B₁` the functions `Tb = T̃ − 4Δ` and `hb = hh ∘ π₂` are smooth,
-the WHOLE preimage of `V` lies in the edge source and in `{π₂E ∈ N}`, and
-`T − 4Δ = Tb ∘ π₁E`, `F = hb ∘ π₁E` on it. -/
 theorem circle_descent_EFE
     (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
     (A : SmoothStageBasesOn74 C.toChain)
@@ -287,8 +252,6 @@ theorem circle_descent_EFE
     rw [hvc]
     rfl
 
-/-- **The whole circle fibre through a rim point lies in the edge source** (EDP06's equality of
-circles `edp06_rim_eq_whole_fibre_EFE` + (ELoc)). -/
 theorem edge_rim_fibre_in_source_EFE
     (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
     (hβ : β 2 ≤ 1 / 10000000) (hd : γ + β 2 < 1 / 10)
@@ -324,11 +287,6 @@ theorem edge_rim_fibre_in_source_EFE
     exact (C.toGaf02ChainE.edgeSource_mem_EFE q₀.2).2
   exact C.toGaf02ChainE.mem_edgeSource_EFE hΔ2 hR hyF.2.le
 
-/-- **EDP06 / FDC03, the corner at an endpoint** (fields `desc` of `CornerDescent74` and `rank` of
-`CornerRank74`): at an endpoint `c₀` of `C₂` and a rim point `q₀ ∈ X₁` over it, the face data of
-EDP05 (`hh`, `d(hh ∘ ι)(c₀) ≠ 0`), the rank two of `(T − 4Δ, F)` at `q₀` (ambient, onto `ℝ × ℝ`),
-and the descent of `T − 4Δ` and `F = hh ∘ π₂E` to smooth functions `Tb`, `hb` of `B₁` on the
-WHOLE preimage of a patch `V ∋ π₁E q₀`, vanishing at `π₁E q₀`. -/
 theorem edp06_corner_EFE
     (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
     (A : SmoothStageBasesOn74 C.toChain)
@@ -397,11 +355,6 @@ theorem edp06_corner_EFE
     C.toGaf02ChainE.edge_corner_rank_raw_EFE A hΔ2 hc hϑ hε0 hε hγc hγc1 hβc1 hN hhN q₀ hq₀N hT hdb,
     V, hxV, Tb, hb', hTb, hhb, hdes, hTc.trans (sub_eq_zero.mpr hT), hbc.trans hzero⟩
 
-/-- **EDP06's base coordinates** (B:7124–7131, "`(g_i, T)` are actual local base coordinates",
-D74-14 layer 2, R0 bound to the circle bundle): from the descent data and the rank two of
-`(T − 4Δ, F)` at `q₀` (the output of `edp06_corner_EFE`), the descended pair `(Tb, hb)` is a
-partial diffeomorphism of `B₁` onto an open set of `ℝ × ℝ` on a neighbourhood of `π₁E q₀` inside
-the patch (`exists_rankTwo_descended_chart74` with `f = circleProj_EFE`). -/
 theorem edp06_base_chart_EFE
     (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
     (A : SmoothStageBasesOn74 C.toChain)
@@ -452,13 +405,6 @@ theorem edp06_base_chart_EFE
   exact EdgeDisk.exists_rankTwo_descended_chart74 (I := 𝓘(ℝ, E3)) (IB := 𝓘(ℝ, ℝ²))
     (by simp) ((hf x₀).mdifferentiableAt (by simp)) hxV hTb hhb hev hrank'
 
-/-- **The EDP06 row on the actual chain** (blueprint B:7092–7133), for a chain whose rim lies in
-`X₁` (`hX₁`, the first clause of EDP06, `eventually_edp06_rim_mem_X₁_C14Z_EFC`): (1) `M₂ ∩ X₁` is
-saturated by the whole circle fibres (`edp06_saturation_EFE`); (2) every point of `B₂` carries a
-rim point (`edge_rim_point_EFE`; the rim is the whole circle fibre by G5's
-`edp06_rim_eq_whole_fibre_EFE`); (3) at every endpoint of `C₂` and every rim point over it: the
-face data, the rank two of `(T − 4Δ, F)`, and the descent of `T − 4Δ`, `F` to the circle base on the
-whole preimage of a patch (`edp06_corner_EFE`; the base chart is `edp06_base_chart_EFE`). -/
 theorem edp06_row_EFE
     (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
     (A : SmoothStageBasesOn74 C.toChain)

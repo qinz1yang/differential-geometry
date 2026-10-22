@@ -53,7 +53,6 @@ theorem affineGradientFlow_contMDiff
     rw [curveAt_zero, affineGradientFlow_zero]
   simpa only [heq] using contMDiff_curveAt_joint V hc
 
-
 theorem affineGradientFlow_slice_contMDiff
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
     {b : M → ℝ} (hb : ContMDiff I 𝓘(ℝ, ℝ) ∞ b)

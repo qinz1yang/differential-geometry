@@ -2,30 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.InducedVolumeComparison
 import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Carrier
 import DifferentialGeometry.Topology.Manifold.ClosedOriented
 
-/-!
-# Volume at the curvature scale on closed three-manifolds
-
-Consumer of `InducedVolumeComparison.lean` combining the curvature-scale toolkit (A1), the first
-volume scale (X67) and the three-dimensional local Bishop–Gromov kernels (X68), bound to an
-arbitrary metric `g` through the induced-metric package (A2).
-
-On a closed connected three-manifold whose metric has somewhere negative sectional curvature,
-every curvature scale `R = R_p` is finite and positive. For `0 < w < 4π/3` and
-`r = r_p(w)` (`firstVolumeScale`), with `I₁ = ∫₀¹ sinh²`:
-
-* always `Vol B(p, R) / R³ ≤ 4π I₁` (absolute Bishop–Gromov at the curvature scale);
-* if `R < r`, then `w < Vol B(p, R) / R³` (LC01);
-* if `r ≤ R`, then `Vol B(p, R) / R³ ≤ 3 I₁ w` (LC03 with `2ρ = R`);
-* if `r ≤ R ≤ 2r`, then `w / (24 I₁) ≤ Vol B(p, R) / R³` (LC04 with `u = r`, `ρ = R`).
-
-`curvatureScale_ballVolume_bounds` is the statement for a compact connected boundaryless
-manifold; `closedManifold_curvatureScale_ballVolume_bounds` (a
-`ConnectedClosedOrientedManifold 3`) and `compactCarrier_curvatureScale_ballVolume_bounds`
-(a boundaryless connected `GC.Endpoint.CompactCarrier`) are its instances on actual carriers.
-In terms of the collapse predicate, `volumeCollapsedAtCurvatureScale g w p` forces `r ≤ R`, and
-`r ≤ R` gives `volumeCollapsedAtCurvatureScale g (3 I₁ w) p`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -46,9 +22,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M] [CompactSpace M]
 
-/-- At every point, the volume of the curvature-scale ball is bounded above by the absolute
-Bishop–Gromov constant, and above and below by the LC03/LC04 constants at the first volume
-scale `r_p(w)` in the corresponding regimes. -/
 theorem curvatureScale_ballVolume_bounds (g : SmoothRiemannianMetric I M)
     (hdim : Module.finrank ℝ E = 3) (hneg : ¬ SectionalBoundedBelow g 0) {w : ℝ}
     (hw : 0 < w) (hwc : w < 4 * Real.pi / 3) (p : M) :
@@ -95,8 +68,6 @@ theorem curvatureScale_ballVolume_bounds (g : SmoothRiemannianMetric I M)
       ((ENNReal.ofReal_le_ofReal hle).trans hRp)).2
 
 omit [ConnectedSpace M] in
-/-- Volume collapse at the curvature scale forces the first volume scale below the curvature
-scale. -/
 theorem firstVolumeScale_le_of_volumeCollapsedAtCurvatureScale (g : SmoothRiemannianMetric I M)
     (hdim : Module.finrank ℝ E = 3) {w : ℝ} (hw : 0 < w) (hwc : w < 4 * Real.pi / 3) {p : M}
     (hfin : curvatureRadius g p ≠ ⊤) (hcol : volumeCollapsedAtCurvatureScale g w p) :
@@ -109,8 +80,6 @@ theorem firstVolumeScale_le_of_volumeCollapsedAtCurvatureScale (g : SmoothRieman
     (hcol _ hR (ENNReal.ofReal_toReal hfin).symm)
   linarith
 
-/-- If the first volume scale lies below the curvature scale, then the curvature-scale ball is
-volume collapsed with the LC03 constant `3 I₁ w`. -/
 theorem volumeCollapsedAtCurvatureScale_of_firstVolumeScale_le (g : SmoothRiemannianMetric I M)
     (hdim : Module.finrank ℝ E = 3) {w : ℝ} (hw : 0 < w) (hwc : w < 4 * Real.pi / 3) {p : M}
     (hle : firstVolumeScale g p w ≤ (curvatureRadius g p).toReal) :
@@ -135,9 +104,6 @@ theorem volumeCollapsedAtCurvatureScale_of_firstVolumeScale_le (g : SmoothRieman
 
 end Closed
 
-/-! ### Actual carriers -/
-
-/-- The curvature-scale volume bounds on a closed connected oriented three-manifold. -/
 theorem closedManifold_curvatureScale_ballVolume_bounds
     (N : DifferentialGeometry.Topology.ConnectedClosedOrientedManifold.{u} 3)
     (g : SmoothRiemannianMetric 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) N.Carrier)
@@ -159,8 +125,7 @@ theorem closedManifold_curvatureScale_ballVolume_bounds
             (curvatureRadius g p).toReal ^ 3) :=
   curvatureScale_ballVolume_bounds g (by simp) hneg hw hwc p
 
-/-- The curvature-scale volume bounds on a boundaryless connected compact carrier. -/
-theorem compactCarrier_curvatureScale_ballVolume_bounds (W : GC.Endpoint.CompactCarrier.{u})
+theorem compactCarrier_curvatureScale_ballVolume_bounds (W : DifferentialGeometry.Topology.ThreeManifold.CompactCarrier.{u})
     [W.model.Boundaryless] [ConnectedSpace W.Carrier]
     (g : SmoothRiemannianMetric W.model W.Carrier)
     (hneg : ¬ SectionalBoundedBelow g 0) {w : ℝ} (hw : 0 < w) (hwc : w < 4 * Real.pi / 3)

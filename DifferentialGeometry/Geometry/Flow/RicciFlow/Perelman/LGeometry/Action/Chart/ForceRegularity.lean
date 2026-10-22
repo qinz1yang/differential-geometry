@@ -6,7 +6,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Filter MeasureTheory Set
 open scoped ContDiff Manifold Topology
@@ -194,7 +194,7 @@ theorem lChartForce_ae_eq_lChartForceRepresentative
     rfl
   rw [lChartForce, lChartForceRepresentative, hpos]
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end
 
@@ -202,7 +202,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Filter MeasureTheory Set
 open scoped ContDiff Manifold Topology
@@ -343,7 +343,7 @@ theorem lChartForce_ae_eq_lChartSpatialForceRepresentative
   rw [← hqr]
   rfl
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end
 section
@@ -352,7 +352,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Set
 open scoped ContDiff Manifold Topology
@@ -387,7 +387,7 @@ theorem lChartSpatialForceRepresentative_eq_lChartForceRepresentative
   rw [hG, hR]
   rfl
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end
 

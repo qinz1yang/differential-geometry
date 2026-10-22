@@ -1,20 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldTwoConeBridges
 
-/-!
-# The angle of the two-cone wall-2 bridge along circles about `v₁`
-
-Lane A4b3 (design `docs/geometrization/handoffs/20261004-design-a4-cone-fold.md`, §2 and §5, for the
-two-cone shapes `(p₁, p₂, ⊤)`). Along the hyperbolic circle about `v₁` through `z`, oriented from
-wall 1 to wall 2, the rotated disc coordinate is `ω' = X + iY = ω'₀ e^{it}` and the disc coordinate
-`μ = |ω₂|` at the second cone satisfies `μ² = N/D` with `N = (X - t)² + Y²`, `D = (1 - tX)² + t²Y²`
-(`moebius_rel`, `t = tCone`). Since `N' = D' = 2tY`, one gets
-`d μ²/dψ = 2tY (D - N)/D² = -2t (1 - r²)(1 - t²) wallTwo/D²` (`Y = -wallTwo`), so the virtual height
-`η₂ = y₂ (1 + μ)/(1 - μ)` has derivative `wallTwo · κ` with `κ < 0` off `v₂`
-(`exists_hasDerivAt_etaTwoC_circle`). As for the cusp, the angle `angleTwoConeC` of the bridge
-`bridgeTwoC` about `-3/2` therefore strictly decreases along these circles
-(`exists_hasDerivAt_angleTwoConeC`), and it is smooth on `domTwoC` (`contDiffAt_angleTwoConeC`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -22,7 +7,7 @@ noncomputable section
 open Complex Filter
 open scoped ComplexConjugate ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace ConeShape
 
@@ -341,4 +326,4 @@ theorem exists_hasDerivAt_angleTwoConeC (hθ : 0 < σ.θ₂) {z : ℂ} (hz : z �
 
 end ConeShape
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

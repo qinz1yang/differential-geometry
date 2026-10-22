@@ -3,35 +3,17 @@ import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainSlimDomainCom
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainSlimFullRowZSP35
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainSlimEndFaceZSP35
 
-/-!
-# Draft 74, S0 on the chain: the slim piece exit over an arc of any `D₃`
-
-Lane C14-REG-CHAIN (by S-REG-CHAIN5), G39. For a chain `C` on the final family (`K ≥ 5`,
-`εr < 1/2`), the carrier identification `φ : X ≃ₘ W` (`W` without boundary), the `K₃, D₃` of a
-cut choice (with `zsp04`'s regularity data) and every arc `k` of `D₃`, a slim piece exit over the
-arc with range `φ(f₃⁻¹(arc k [0, 1]))`:
-
-* `slim_arcEnd74`: the end datum of one end `y = arc k (iccEnd b)`: a ZERO-FACE end
-  (`slim_arc_end_kinds_ZSP35`, first alternative) is a whole neighbour face by the argument
-  `hz` (G38 supplies it on the closed route); a FREE end uses `slim_free_end_tube_ZSP35`, whose
-  tube `U` is shrunk to `U ∩ f₃⁻¹(Rᶜ)` with `R` the union of all other components of `D₃`
-  (compact, `isClosed_others74`) so that `M^slim ∩ U'` is the preimage of THIS arc only;
-* `slim_arc_exit74`: the exit, from the whole interval product of `slim_arc_product_EFE`
-  (sphere or torus) carried by `φ` (`SphereArcExit74.ofProduct74`), the end data of both ends
-  (the end fibres are connected: images of the standard whole fibre).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
-open GC.GraphManifold GC.Endpoint
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Topology DifferentialGeometry.Topology.Ehresmann
-open GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -46,14 +28,12 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] LocalChartPackets.instMetricN LocalChartPackets.instChartedN
   LocalChartPackets.instMetricC
 
-/-- `ClosureSphere` is connected. -/
 local instance closureSphereConnected_R74b : ConnectedSpace ClosureSphere.{0} :=
   have hS : ConnectedSpace (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :=
     isConnected_iff_connectedSpace.mp (isConnected_sphere (by
       rw [← Module.finrank_eq_rank]; simp) 0 zero_le_one)
   Homeomorph.ulift.symm.surjective.connectedSpace Homeomorph.ulift.symm.continuous
 
-/-- The `ArcEnds74` of an arc exit from end-by-end data given on plain sets. -/
 theorem arcEnds_of_sets74 {W : CompactCarrier.{0}} {n : ℕ} {E : BoundaryTori W n}
     {Z : ZeroDomains W} {Cu : CuspCores W E} {pieceSet A : Set W.Carrier}
     {slice : Bool → Set W.Carrier} (S : Bool → Set W.Carrier) (hp : pieceSet = A)
@@ -84,8 +64,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
     T V vs ζ Λz oM}
 
-/-- **The end datum of one end of an arc of `D₃`**: a zero-face end is a whole neighbour face
-(by `hz`), a free end carries a defining function `fn` on `near = φ(U')`. -/
 theorem slim_arcEnd74
     (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
     (hεr : εr < 1 / 2) {W : CompactCarrier.{0}} (φ : X ≃ₘ⟮𝓘(ℝ, E3), W.model⟯ W.Carrier)
@@ -194,8 +172,6 @@ theorem slim_arcEnd74
     exact ⟨none, fn, near, fun F hF => absurd hF.symm (Option.some_ne_none F), fun _ => h1,
       fun _ => h2, fun _ => h3, fun _ => h4, fun _ => h5⟩
 
-/-- **The end data of an arc exit from a whole interval product** (sphere and torus alike): the
-end fibres are the images of the connected standard fibre. -/
 theorem slim_arcEnds_of_product74
     (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
     (hεr : εr < 1 / 2) {W : CompactCarrier.{0}} (φ : X ≃ₘ⟮𝓘(ℝ, E3), W.model⟯ W.Carrier)
@@ -239,12 +215,6 @@ theorem slim_arcEnds_of_product74
     (by rw [← hrange b]; exact isPreconnected_range (hcont b))
     (by rw [← hrange b]; exact range_nonempty _)
 
-/-- **The slim piece exit over an arc of `D₃`** (S0 in `W`-form, review 78 D78-6): the exit of the
-arc `k` is a sphere or torus arc exit `a` (the full interval product `φ ∘ m`, smooth injective
-full rank by the fields of `a`) with image `φ(f₃⁻¹(arc k [0, 1]))`, the projection identity
-`f₃(φ⁻¹(a.F (z, t))) = arc k t`, both end slices the whole end fibres
-`φ(f₃⁻¹{arc k (iccEnd b)})`, and the end data of `a.ends` (zero-face ends: whole neighbour faces;
-free ends: regular defining functions). -/
 theorem slim_arc_exit74
     (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
     (hεr : εr < 1 / 2) (hK : 5 ≤ K) {W : CompactCarrier.{0}}

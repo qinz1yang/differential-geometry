@@ -309,7 +309,6 @@ theorem exists_whitney_filling (h6 : 6 ≤ n) (hf : MorseStrip I f a b) (B : Blo
       by_contra hin; exact hyb (hin_of y hy hin)
     exact hYL h3 _ (hFint y hin)
 
-
 theorem exists_whitneyDisc (h6 : 6 ≤ n) (hf : MorseStrip I f a b) (B : BlockConfig I f a b ℓ)
     (hℓ : 2 ≤ ℓ) (hℓn : ℓ + 3 ≤ n) {p q : M} (hp : p ∈ B.lowerIndexCriticalPoints) (hq : q ∈ B.upperIndexCriticalPoints)
     (htr : B.pairTransverse p q) {w₁ w₂ : Fin (B.D.chart q (B.mem_upperIndexCriticalPoints.1 hq).1).k → ℝ}
@@ -436,7 +435,6 @@ theorem exists_whitneyDisc (h6 : 6 ≤ n) (hf : MorseStrip I f a b) (B : BlockCo
   exact GradientLikeStrip.whitneyDisc_of_embedding hfs B.D hpc hqc hv hr hr4 hN hcol hW₂ hHW₂ hψ
     hψc hN''o hN'' hN''N hψψ₀ himm hinj havoid
 
-
 theorem exists_whitneyChart (h6 : 6 ≤ n) (hf : MorseStrip I f a b) (B : BlockConfig I f a b ℓ)
     (hℓ : 2 ≤ ℓ) (hℓn : ℓ + 3 ≤ n) {p q : M} (hp : p ∈ B.lowerIndexCriticalPoints) (hq : q ∈ B.upperIndexCriticalPoints)
     (htr : B.pairTransverse p q) {w₁ w₂ : Fin (B.D.chart q (B.mem_upperIndexCriticalPoints.1 hq).1).k → ℝ}
@@ -502,7 +500,6 @@ theorem exists_whitneyChart (h6 : 6 ≤ n) (hf : MorseStrip I f a b) (B : BlockC
   refine ⟨η, κ, hη, Ch, hU, ?_, ?_, hx₁, hx₂⟩
   · rw [hL]; exact hAs
   · rw [hR]; exact hBs
-
 
 theorem whitney_removes_pair (hf : MorseStrip I f a b) (B : BlockConfig I f a b ℓ) {p q : M}
     (hp : p ∈ B.lowerIndexCriticalPoints) (hq : q ∈ B.upperIndexCriticalPoints) (htr : B.pairTransverse p q)
@@ -986,7 +983,6 @@ theorem whitney_removes_pair (hf : MorseStrip I f a b) (B : BlockConfig I f a b 
   · rw [hcd.2.2, hZset]
     conv_rhs => rw [hdecomp, Set.ncard_insert_of_notMem hn₁ (hfin'.insert w₂),
       Set.ncard_insert_of_notMem hn₂ hfin']
-
 
 end BlockConfig
 

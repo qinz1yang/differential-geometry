@@ -13,11 +13,11 @@ noncomputable section
 open Set Manifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold I3 ∞ M] [T2Space M]
@@ -66,7 +66,6 @@ theorem SpatialNeck.exists_neckBuffer_pullback_bound (nk : SpatialNeck g eps x)
   have hclose := nk.comparison.close a 0 (by simpa using ha) 0 (by norm_num)
     z.val (hdomain z.property)
   simpa only [href] using hclose
-
 
 theorem SpatialNeck.exists_normalizedNeck (nk : SpatialNeck g eps x)
     (hδ1 : δ < 1) (hepsδ : eps < δ) (k : ℕ) (hk : k ≤ ⌈eps⁻¹⌉₊)
@@ -142,7 +141,6 @@ private theorem doubled_precision_order (nk : SpatialNeck g eps x) {ε : ℝ}
     linarith
   exact_mod_cast hresult
 
-
 theorem SpatialNeck.exists_normalizedNeck_of_two_mul_le (nk : SpatialNeck g eps x)
     {ε : ℝ} (hreserve : 2 * eps ≤ ε) :
     ∃ N : NormalizedNeck g (2 * eps) (⌊ε⁻¹⌋₊ + 1),
@@ -151,4 +149,4 @@ theorem SpatialNeck.exists_normalizedNeck_of_two_mul_le (nk : SpatialNeck g eps 
   exact nk.exists_normalizedNeck hδ1 (by linarith [nk.eps_pos]) (⌊ε⁻¹⌋₊ + 1)
     (doubled_precision_order nk hreserve) (doubled_precision_buffer nk)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

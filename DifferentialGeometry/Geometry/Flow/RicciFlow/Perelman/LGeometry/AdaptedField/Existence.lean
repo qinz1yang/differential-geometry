@@ -15,7 +15,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -665,4 +665,4 @@ theorem exists_lAdaptedField
   exact exists_lAdaptedField_on_Icc S hS T alpha halpha hb.le isOpen_Ioo
     (fun s hs => ⟨ha.trans_le hs.1, hs.2.trans_lt hc⟩) hreg V
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

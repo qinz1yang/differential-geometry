@@ -5,7 +5,7 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Filter Set
 open DifferentialGeometry.Geometry.Curvature
@@ -93,4 +93,4 @@ theorem not_exists_terminal_extension_of_not_contDiffAt_zero
   rintro ⟨D', S', hcover, hbase, hS'⟩
   exact hbad (contDiffAt_zero_of_terminal_extension F D' hcover S' hbase hS' x v w)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

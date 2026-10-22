@@ -4,39 +4,21 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.External.Radia
 
 set_option autoImplicit false
 
-/-!
-# records 合取 v3 = +linked +radial（CH12 C12-1 / C12-2，后缀 `_C12R`）
-
-`exists_records_of_prepared_chain_v3_C12R`：`exists_records_of_prepared_chain_CXSP` 的孪生（原件不改）。
-同一个 producer `S.exists_surgery_with_spatial_control_and_decay`，同一批 `records`、同一个 `F`，
-结论 = 原 8 条 + `hasLinkedCanonicalWindow_C12X` + `witness.HasRadialCoordinates`。
-
-**同一批 records、同一 witness**：linked 与 radial 都是对 *同一个* `records`（tuple 里取出的那一族）
-的逐点陈述，分别经 tuple 的 `hbridge`（`HEq` static）从 `(S.observation n).records` 搬回；而
-`(S.observation n)` 的 linked / radial 都是 `S.state (n+1)` 的字段（`PreparedSpatialState.linked`、
-`PreparedSpatialState.radial`），后者在 `PreparedSpatialStep` 的同一次 step 构造里与 `linked` 并列
-产出（见 tracked diff 块）。所以不是 "∃ linked records" 与 "∃ radial records" 的拼接。
-
-前提：本文件依赖 tracked 改动块 `PreparedSpatialState.radial`（State / Base / Step 三文件）。
--/
-
 noncomputable section
 
 open Set Filter DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open GC.GeneralFlow
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery
 open scoped Manifold ContDiff Topology
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- narrow tuple 的出口（radial 版，`hlink_of_narrowTuple_C11SL` 的孪生）：
-tuple 的 `records` 每个 static cap 的 witness 有径向坐标。 -/
 theorem hradial_of_narrowTuple_C12R {pBase : CutoffParameters}
     {C : ClosedBirthConstants} {P : OrientedThreeStage.{u}} {g : P.Metric}
     (S : PreparedSpatialChain pBase C P g)
-    (F : GC.Interface.RawSurgery P g) (q : CutoffParameters)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters)
     (records : ∀ n (i : Fin (F.tower.history n).eventCount),
       GeometricCutoffRecord (F.tower.history n).toHistory i q)
     (hTower : F.tower = S.tower)
@@ -66,13 +48,10 @@ theorem hradial_of_narrowTuple_C12R {pBase : CutoffParameters}
       (Fin.castLE (Nat.le_of_lt_succ ((S.state (n + 1)).history.toHistory.activeStage
         (S.observationTime n)).isLt) i) b)
 
-/-- **C12-1 / C12-2（v3）**：G21 `exists_records_of_prepared_chain_CXSP` 的孪生，同一批 records
-同时带 `hasLinkedCanonicalWindow_C12X`（第 6 条）与 `HasRadialCoordinates`（第 7 条）。
-原 8 条的次序保持（5 → canonical；8 → old = retainedCore；9 → δ → 0；10 → recent）。 -/
 theorem exists_records_of_prepared_chain_v3_C12R
     {P : OrientedThreeStage.{u}} {g : P.Metric}
     {pBase : CutoffParameters} {Γ : ClosedBirthConstants}
-    (S : PreparedSpatialChain pBase Γ P g) (F : GC.Interface.RawSurgery P g)
+    (S : PreparedSpatialChain pBase Γ P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (hTower : F.tower = S.tower) (q : CutoffParameters)
     (hdiag : ∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
       q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) :
@@ -111,6 +90,6 @@ theorem exists_records_of_prepared_chain_v3_C12R
   have hnr : params.neckRadius t = (chainDiagonal_C11A S).neckRadius t := hp.2.1
   exact ⟨hδ.trans (hdiag t ht).1.symm, hnr.trans (hdiag t ht).2.symm⟩
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime
 
 end

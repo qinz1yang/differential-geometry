@@ -6,7 +6,7 @@ noncomputable section
 open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal NNReal InnerProductSpace
 
-namespace DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral hiding TensorEigenIdx
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
@@ -157,6 +157,6 @@ theorem exists_weighted_energy_bound_up_to_three (hDim : Module.finrank ℝ E = 
       (fun u => (timeModeCoeff (I := I) (M := M) fLo i) u) t)
     (fun i => hconv i t ht) Φ hpartial
 
-end DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 end

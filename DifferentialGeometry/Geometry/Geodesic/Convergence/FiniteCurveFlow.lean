@@ -1,21 +1,5 @@
 import DifferentialGeometry.Geometry.Geodesic.Convergence.FinitePullbackSpray
 
-/-!
-# LC50′, propagation step: curves solving converging chart equations converge to a geodesic
-
-Curve version of CM-L4's G5-M (`finite_geodesicFlow_chart_confinement`,
-`finite_geodesicFlow_tendsto_on_Icc`, FiniteMetricFlow.lean), for the finite-order twin of X84's
-LC50 chain. The approximants are arbitrary continuous curves `Γ i : ℝ → TN`, not flows of metrics
-on `N`: in the tangent chart at every `q` they solve, while over the base chart, an equation with
-a field `v q.proj i`, and these fields converge locally uniformly on the chart targets to the
-metric spray of a `C^{r+1}` metric `G` (`1 ≤ r`). If the states converge at time `a` to a
-`G`-geodesic state, they converge at every time of `[a, b]`.
-
-* `finite_curve_chart_confinement`: one chart along the limit orbit (X84's metric-free first-exit
-  kernels `eventually_mapsTo_chart_of_coordinate_ODE`, `tendstoUniformlyOn_chart_of_coordinate_ODE`).
-* `finite_curve_tendsto_on_Icc`: the whole interval (supremum argument over charts).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -36,11 +20,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 private local instance curveFlowDual : DifferentialGeometry.ContinuousDualEquiv E :=
   IsCoercive.continuousDualEquivOfFiniteDimensional
 
-/-- **One chart along the limit orbit, for curves.** Curves `Γ i` continuous on `[a, b]` solving in
-the tangent chart at `q`, while over its base chart, equations with fields `v q.proj i` that
-converge locally uniformly on the chart target to the spray of a `C^{r+1}` metric `G` (`1 ≤ r`);
-the `G`-orbit of `pInf` defined on `[a, b]` and over the base chart; convergence at time `a`.
-Then eventually the curves stay over the chart, and they converge uniformly in the chart. -/
 theorem finite_curve_chart_confinement {r : ℕ∞} (hr : 1 ≤ r)
     (G : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : N → Type _))
     (v : N → ℕ → E × E → E × E)
@@ -131,11 +110,6 @@ private theorem finite_curve_converges_on_chart_interval {r : ℕ∞} (hr : 1 �
   filter_upwards [hstay] with i hi
   exact e.left_inv ((heSource _).mpr (hi t ht))
 
-/-- **Whole interval, for curves.** Curves `Γ i` continuous on `[a, b]` solving, in the tangent
-chart at EVERY `q` and while over its base chart, equations with fields `v q.proj i` converging
-locally uniformly to the spray of a `C^{r+1}` metric `G` (`1 ≤ r`); the `G`-orbit of `pInf`
-defined on `[a, b]`; convergence of the states at time `a`. Then `Γ i t → G.geodesicFlow pInf t`
-for every `t ∈ [a, b]`. -/
 theorem finite_curve_tendsto_on_Icc {r : ℕ∞} (hr : 1 ≤ r)
     (G : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : N → Type _))
     (v : N → ℕ → E × E → E × E)

@@ -7,7 +7,6 @@ open scoped Manifold ContDiff ENNReal Topology
 
 namespace DifferentialGeometry.PartialDiffeomorph
 
-
 theorem ball_subset_image_closedBall_of_enorm_mfderiv_lower
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]

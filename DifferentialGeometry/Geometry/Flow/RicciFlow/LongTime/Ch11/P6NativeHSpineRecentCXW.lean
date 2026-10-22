@@ -11,28 +11,19 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6GuardRegimeF
 
 set_option autoImplicit false
 
-/-!
-# Recent producer 接通完整 native spine / Complete native spine from actual recent data
-
-新 X0 在实际 params/records 处生产 SEPseq，故此综合 consumer 无全球 SEPseq 前提。
-复用 X1–X11 的已选请求函数与全部几何输出；epsilon_sp(Γ,Γf) 仍先于 A 选择。
-公开结论保留原 hspine 的 TimeDerivativeSupply、same-tower 与 seed footprint 合同。
-这是 spine 接线，不宣称其余 A12 slots 或 S14 的任意-q 旧槽已经关闭。
--/
-
 noncomputable section
 
 open Set Filter DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Metric
-open GC.GeneralFlow
+open DifferentialGeometry.RicciFlow.Surgery
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -40,13 +31,12 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
-/-- 复用十一层并实际消去 SEPseq / Eleven-layer consumer with actual SEPseq producer. -/
 theorem hspineTwoLevelTime_of_recent_PB_CXW (P : OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ (Rn : ClosedBirthConstants → ℝ) (mn : ClosedBirthConstants → ℕ),
     ∃ εsp : ClosedBirthConstants → ClosedBirthConstants → ℝ,
       (∀ Γ Γf, 0 < εsp Γ Γf) ∧
       ∀ {pB : CutoffParameters} {Γ Γf : ClosedBirthConstants}, FineOf_C11G2.{u} Γf Γ → ∀
-      (S : PreparedSpatialChain pB Γf P g) (F : GC.Interface.RawSurgery P g) (q : CutoffParameters),
+      (S : PreparedSpatialChain pB Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters),
       F.tower = S.tower →
       (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
         q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
@@ -88,4 +78,4 @@ theorem hspineTwoLevelTime_of_recent_PB_CXW (P : OrientedThreeStage.{u}) (g : P.
               (native_trace_window_of_CC_radial_SupFn_P6XS P g Rn mn
                 (largeCap_crossing_count_of_nonResurgery_SupFn_P6XS P g Rn mn hN)))))))
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

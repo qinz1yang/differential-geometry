@@ -3,20 +3,15 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.ShortGeodesi
 
 set_option autoImplicit false
 noncomputable section
-open Set Function Filter Manifold GC.Endpoint DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open Set Function Filter Manifold DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry DifferentialGeometry.Topology
+  DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff Topology
 universe u
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-open GC.LongTime in
-/-- **`hshort` (geometric part).** For a persistent cusp exterior `E` whose cusp ranges are closed,
-and any port `q` of the model `i`, there are a depth `b ≥ 2`, a deeper exterior
-`deepExterior_CPA2 E hclosed hb` (starting no earlier than `E`) and an embedded smooth primitive
-closed geodesic of the cusp torus of the port that has speed `≤ L < 1`: the `loop`, `embedded`,
-`smooth`, `geodesic`, `primitive`, `short` fields of `PrescribedCuspMeridian`. -/
+open DifferentialGeometry.RicciFlow.LongTime in
 theorem exists_short_meridian_deepExterior_CPA2 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {K : ℕ} {cores : PersistentHyperbolicCores F K}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ} {cores : PersistentHyperbolicCores F K}
     (E : PersistentCuspExterior cores)
     (hclosed : ∀ i (q : Fin (E.truncation i).count), IsClosed (range ((E.truncation i).cuspMap q)))
     (i : Fin cores.count) (q : Fin (E.truncation i).count) :
@@ -37,4 +32,4 @@ theorem exists_short_meridian_deepExterior_CPA2 {P : OrientedThreeStage.{u}} {g 
   obtain ⟨hgeo, hshort⟩ := hb₀ (max 2 b₀) (le_max_right _ _)
   exact ⟨max 2 b₀, hb, loop, deepExterior_start_CPA2 E hclosed hb, hemb, hsm, hgeo, hprim, hshort⟩
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

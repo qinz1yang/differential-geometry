@@ -9,7 +9,7 @@ open Set Filter
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+namespace DifferentialGeometry.RicciFlow.Extinction.Families
 
 open Surgery.Topology Width CurveShortening
 
@@ -56,4 +56,4 @@ theorem exists_continuous_prepared_ramp_family_on_Icc
       (fun z => congrArg Prod.snd (htrace p z))).trans (hseedsol p).2.2.1
   exact ⟨hsol p, hramp p, hdegree, fun z => (htrace p z).trans ((hseedsol p).2.2.2 z)⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+end DifferentialGeometry.RicciFlow.Extinction.Families

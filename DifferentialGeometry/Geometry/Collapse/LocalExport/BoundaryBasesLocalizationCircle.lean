@@ -1,13 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesLocalization
 
-/-!
-# A4 / G11 (lane S-BASES-PORT2), group G3a (part 2): marker route, circle stage
-
-Chain level (any marker chart `m`): `final_err_le_BBP`, `final_marker_pos_BBP`; circle instances
-`circle_final_loc_BBP` (whole-preimage localization) and `circle_orig_piece_BBP` (original points
-lie in the piece). See `LE/BoundaryBasesLocalization.lean`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -15,10 +7,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Analysis
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open scoped ENNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -45,7 +37,6 @@ namespace BoundarySupplyCore
 variable (S : BoundarySupplyCore K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
   ζ Λz W g δn n B oM)
 
-/-- The circle chart coordinate of the clean value: `κ_j(F_∂ q) = ζ_j(q) • η_j(q)`. -/
 theorem circleKappa_boundaryOriginalMap_BBP (j : S.CircleIdx_BAUGD) (q : W.pieceInterior ⊤) :
     S.circleKappa_BBP j (S.boundaryOriginalMap q.val) =
       S.circleCutoffW_BAUGD j q.val • S.circleEta_BIF j.1 q := by
@@ -65,13 +56,10 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
   (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
 include C in
-/-- `c₃ ≤ 1/512`. -/
 theorem c_two_le_BBP : c 2 ≤ 1 / 512 :=
   C.toChain.numbers.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 include C in
-/-- **The final value is `ρ_m/400`-close to the clean value on a marker support**:
-`ζ_m(p) > 0 ⟹ ‖E p − F_∂ p‖ ≤ ρ_m/400` (`‖E − F_∂‖ < c₃ρ`, `ρ ≤ 5ρ_m/4`, `c₃ ≤ 1/512`). -/
 theorem final_err_le_BBP (m : S.MarkerIdx_BAUGC) {p : W.Carrier}
     (hζ : 0 < S.markerCutoffW_BAUGD m p) :
     ‖C.toChain.E p - S.boundaryOriginalMap p‖ ≤ S.rho (S.markerCentre_BAUGC m) / 400 := by
@@ -91,8 +79,6 @@ theorem final_err_le_BBP (m : S.MarkerIdx_BAUGC) {p : W.Carrier}
   linarith only [h, h1, h2, hρm]
 
 include C in
-/-- **A large final marker forces a positive marker cutoff** (retained marker `(AM0)`):
-`v_m(E p) > .9ρ_m ⟹ ζ_m(p) > 0`. -/
 theorem final_marker_pos_BBP (m : S.MarkerIdx_BAUGC) {p : W.Carrier}
     (h : 9 / 10 * S.rho (S.markerCentre_BAUGC m) < S.markerCLM_BAUGC m (C.toChain.E p)) :
     0 < S.markerCutoffW_BAUGD m p := by
@@ -107,8 +93,6 @@ theorem final_marker_pos_BBP (m : S.MarkerIdx_BAUGC) {p : W.Carrier}
   linarith only [h, hv, hρ]
 
 include C in
-/-- **Circle: whole-preimage localization** of the final map: `f₀(p)` in the ratio piece of chart
-`j` puts `p` in the chart domain `B(j, 200ρ_j)` with `‖η_j‖ < 4.01`. -/
 theorem circle_final_loc_BBP (j : S.CircleIdx_BAUGD) {p : W.Carrier}
     (hp : C.toChain.stageMap 0 p ∈
       ratioPiece_BBP (S.circleKappa_BBP j) (S.circleMarker_BAUGD j) (S.rho j.1) 1) :
@@ -144,8 +128,6 @@ theorem circle_final_loc_BBP (j : S.CircleIdx_BAUGD) {p : W.Carrier}
     (subset_tsupport _ hpos.ne'))
 
 include C in
-/-- **Circle: original points lie in the piece**: `q` in the chart domain with `‖η_j‖ ≤ 3.5` has
-`f₀(q)` in the ratio piece of chart `j`. -/
 theorem circle_orig_piece_BBP (j : S.CircleIdx_BAUGD) {q : W.pieceInterior ⊤}
     (hq : letI := inducedMetricSpace S.completion.metric; dist q j.1 < 200 * S.rho j.1)
     (hη : ‖S.circleEta_BIF j.1 q‖ ≤ 7 / 2) :

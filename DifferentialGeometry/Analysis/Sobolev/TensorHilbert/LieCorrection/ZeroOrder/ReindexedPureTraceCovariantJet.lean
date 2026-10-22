@@ -6,7 +6,7 @@ noncomputable section
 open Manifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 open DifferentialGeometry.Analysis.Sobolev
@@ -43,4 +43,4 @@ theorem covariantJetNormSq_reindexedPureTrace
         (pureTrace (I := I) (M := M) g gm p) := by
   rw [reindexedPureTrace, covariantJetNormSq_reindexCoefficientInputSlots]
 
-end DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.RicciFlow.IntrinsicSpectral

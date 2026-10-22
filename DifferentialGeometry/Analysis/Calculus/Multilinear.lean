@@ -79,7 +79,6 @@ theorem hasDerivAt_of_basis_eval
   rw [← hasDerivWithinAt_univ]
   exact hasDerivWithinAt_of_basis_eval b (fun m => (hf m).hasDerivWithinAt)
 
-
 end ContinuousMultilinearMap
 
 theorem HasDerivWithinAt.continuousMultilinearMap_apply

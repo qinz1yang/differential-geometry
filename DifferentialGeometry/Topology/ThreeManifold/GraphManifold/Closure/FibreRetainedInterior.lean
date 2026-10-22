@@ -1,21 +1,16 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.RawFibreAmbient
 
-/-!
-The exact interior of the chosen cut complement identifies smoothly with its actual retained
-ambient image through genuine partial diffeomorphisms and the original reconstruction square.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.RawGraphPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RawGraphPresentation
 
 variable {W : CompactCarrier.{u}} (G : RawGraphPresentation W)
 variable (φ : PartialDiffeomorph (𝓘(ℝ, ℂ).prod (𝓡 1)) G.cutCarrier.model
@@ -273,4 +268,4 @@ theorem exists_fibreRetainedInterior
   · exact G.fibreRetainedInteriorImage_subset φ h3 hI K ι hι hK hboundary O_K hOKs hOKt L O_L
       hOLs
 
-end GC.GraphManifold.RawGraphPresentation
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RawGraphPresentation

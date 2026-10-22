@@ -6,27 +6,6 @@ import DifferentialGeometry.Analysis.Calculus.Cutoff.EdgeNetworkProfiles
 import DifferentialGeometry.Geometry.Fibration.GraphModelBlocks
 import DifferentialGeometry.Geometry.Fibration.ActualGlobalBlockMap
 
-/-!
-# TCP05 kernel: block graphs over a planar source, compositions, pointwise `C¹` errors
-
-Blueprint `master207B.tex`, TCP05 (`thm:fibration-actual-first-graph`, B:5518–5598). The model
-graph `Φ_i : ℝ² → H` of a circle reference is a block graph `a ↦ (φ_t(a))_t` whose listed blocks
-are fixed `C²` maps composed with affine maps of the plane. This file has the generic analysis.
-
-* `fderiv_orthogonalBlocks_apply_KA6`, `orthogonalBlocks_support_bounds_KA6`: the components of the
-  derivative of a block graph over any normed source, and `‖D‖, ‖D²‖ ≤ √#s · B` when the blocks
-  vanish off a finite set `s` and have `C²` bounds `B` on `s`.
-* `affine_comp_bounds_KA6` (`‖A‖ ≤ c`: bounds `cB`, `c²B`) and `clm_comp_bounds_KA6`
-  (postcomposition with a map of norm at most one).
-* `comp_c1_pointwise_KA6`: the pointwise `C¹` composition error of a fixed `C²` map `G`:
-  `‖G y₁ − G y₂‖ ≤ A₁ε` and `‖DG(y₁) d₁ − DG(y₂) d₂‖ ≤ (A₁ + A₂L) ε ν` for
-  `‖y₁ − y₂‖ ≤ ε`, `‖d₁ − d₂‖ ≤ εν`, `‖d₂‖ ≤ Lν` (directional derivatives along one tangent vector).
-* `tcpProfileBound` (`P ≥ 1`): one early constant bounding the first two derivatives of the
-  circle bump and of the four profiles of the edge network (`edgeCoordinateProfile`,
-  `edgeHeightProfile`, `cgpEdgeH`, `edgeSumProfile`), and at least `sgpProfileBound`,
-  `zeroProfileBound`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -46,7 +25,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {κ : Type*} [Fi
   {V : κ → Type*} [∀ t, NormedAddCommGroup (V t)] [∀ t, InnerProductSpace ℝ (V t)]
 
 omit [Fintype κ] in
-/-- The components of the derivative of a block graph are the derivatives of its blocks. -/
 theorem fderiv_orthogonalBlocks_apply_KA6 [Finite κ] {φ : ∀ t, E → V t}
     (hφ : ∀ t, Differentiable ℝ (φ t)) (a x : E) (t : κ) :
     fderiv ℝ (orthogonalBlocks φ) a x t = fderiv ℝ (φ t) a x := by
@@ -61,7 +39,6 @@ theorem fderiv_orthogonalBlocks_apply_KA6 [Finite κ] {φ : ∀ t, E → V t}
   rw [h.fderiv]
   rfl
 
-/-- **Orthogonal square summation over the active blocks** (planar or any normed source). -/
 theorem orthogonalBlocks_support_bounds_KA6 {φ : ∀ t, E → V t} (hφ : ∀ t, ContDiff ℝ 2 (φ t))
     (s : Finset κ) {B : ℝ} (hB : 0 ≤ B) (hz : ∀ t, t ∉ s → φ t = 0)
     (h1 : ∀ t, t ∈ s → ∀ a, ‖fderiv ℝ (φ t) a‖ ≤ B)
@@ -124,8 +101,6 @@ section Compositions
 variable {E F' G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F']
   [NormedSpace ℝ F'] [NormedAddCommGroup G] [NormedSpace ℝ G]
 
-/-- Precomposition with an affine map `a ↦ A a + y₀`, `‖A‖ ≤ c`, multiplies the `C²` bounds by
-`c` and `c²`. -/
 theorem affine_comp_bounds_KA6 {W : F' → G} (hW : ContDiff ℝ 2 W) {B c : ℝ} (hB : 0 ≤ B)
     (h1 : ∀ y, ‖fderiv ℝ W y‖ ≤ B) (h2 : ∀ y, ‖fderiv ℝ (fderiv ℝ W) y‖ ≤ B)
     (A : E →L[ℝ] F') (hA : ‖A‖ ≤ c) (y₀ : F') (a : E) :
@@ -158,7 +133,6 @@ theorem affine_comp_bounds_KA6 {W : F' → G} (hW : ContDiff ℝ 2 W) {B c : ℝ
           mul_le_mul (h2 _) hA2 (sq_nonneg _) hB
       _ = c ^ 2 * B := mul_comm _ _
 
-/-- Postcomposition with a continuous linear map of norm at most one keeps `C²` bounds. -/
 theorem clm_comp_bounds_KA6 {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
     (L : G →L[ℝ] H) (hL : ‖L‖ ≤ 1) {h : E → G} (hh : ContDiff ℝ 2 h) {B : ℝ}
     (h1 : ∀ y, ‖fderiv ℝ h y‖ ≤ B) (h2 : ∀ y, ‖fderiv ℝ (fderiv ℝ h) y‖ ≤ B) (a : E) :
@@ -182,9 +156,6 @@ theorem clm_comp_bounds_KA6 {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ 
     rw [hDDL, norm_zero, zero_mul, zero_add, L.fderiv]
     exact (mul_le_mul hL (h2 a) (norm_nonneg _) zero_le_one).trans (by linarith)
 
-/-- **The pointwise `C¹` composition error of a fixed `C²` map** (FC05/FC10 at one point, along
-one direction): `‖G y₁ − G y₂‖ ≤ A₁ε` and `‖DG(y₁) d₁ − DG(y₂) d₂‖ ≤ (A₁ + A₂L) ε ν` whenever
-`‖y₁ − y₂‖ ≤ ε`, `‖d₁ − d₂‖ ≤ εν` and `‖d₂‖ ≤ Lν`. -/
 theorem comp_c1_pointwise_KA6 {W : F' → G} (hW : ContDiff ℝ 2 W) {A₁ A₂ ε L ν : ℝ}
     (h1 : ∀ y, ‖fderiv ℝ W y‖ ≤ A₁) (h2 : ∀ y, ‖fderiv ℝ (fderiv ℝ W) y‖ ≤ A₂)
     (y₁ y₂ d₁ d₂ : F') (hy : ‖y₁ - y₂‖ ≤ ε) (hd : ‖d₁ - d₂‖ ≤ ε * ν) (hd₂ : ‖d₂‖ ≤ L * ν) :
@@ -220,7 +191,6 @@ end Compositions
 
 section Profiles
 
-/-- The circle bump has bounded first and second derivatives. -/
 theorem exists_circleBump_bounds_KA6 : ∃ P : ℝ, 1 ≤ P ∧
     ∀ v : ℝ², ‖fderiv ℝ (circleCutoffBump_LC87 : ℝ² → ℝ) v‖ ≤ P ∧
       ‖fderiv ℝ (fderiv ℝ (circleCutoffBump_LC87 : ℝ² → ℝ)) v‖ ≤ P := by
@@ -239,7 +209,6 @@ theorem exists_circleBump_bounds_KA6 : ∃ P : ℝ, 1 ≤ P ∧
   · exact (hA ⟨v, rfl⟩).trans ((le_max_left _ _).trans (le_max_right _ _))
   · exact (hB ⟨v, rfl⟩).trans ((le_max_right _ _).trans (le_max_right _ _))
 
-/-- One early constant for the profiles of the first graph (see the module docstring). -/
 theorem exists_tcpProfileBound : ∃ P : ℝ, 1 ≤ P ∧ sgpProfileBound ≤ P ∧
     zeroProfileBound ≤ P ∧
     (∀ v : ℝ², ‖fderiv ℝ (circleCutoffBump_LC87 : ℝ² → ℝ) v‖ ≤ P ∧
@@ -269,7 +238,6 @@ theorem exists_tcpProfileBound : ∃ P : ℝ, 1 ≤ P ∧ sgpProfileBound ≤ P 
   · have h := edgeProfiles_derivative_le (f := edgeSumProfile) (by simp)
     exact ⟨fun x => (h.1 x).trans (by linarith), fun x => (h.2 x).trans (by linarith)⟩
 
-/-- The early profile constant `P ≥ 1` of the first graph. -/
 def tcpProfileBound : ℝ := Classical.choose exists_tcpProfileBound
 
 theorem tcpProfileBound_spec : 1 ≤ tcpProfileBound ∧ sgpProfileBound ≤ tcpProfileBound ∧

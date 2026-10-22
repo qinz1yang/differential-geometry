@@ -5,7 +5,6 @@ import Mathlib.Data.Fin.VecNotation
 
 set_option autoImplicit false
 
-
 open Set Metric Real
 
 namespace DifferentialGeometry.Geometry.Comparison.Toponogov

@@ -1,44 +1,29 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarBundlePieces
 
-/-!
-# A circle fibration over an embedded Möbius piece
-
-Lane MD5b, step (2) of `exists_syncedMobiusPiece`: the Möbius analogue of the piece atlas and the
-piece diffeomorphism of `SF/PlanarBundlePieces.lean`.
-
-Data: a `MobiusBase` `M`, a smooth embedding `ι : M → B` into the interior of the base, a bicollar
-`c : S¹ × (-1, 1) → B` of the boundary circle with `ι (M.collar (t, s)) = c (σ t, ±s)`.
-The image `K = range ι` is the closure of its interior, its frontier lies on the zero section of
-`c`, so it carries a `SmoothBoundaryAtlas` (`nonempty_mobiusAtlas`), and `mobiusDiffeo`
-identifies `M.surface` with the restricted base. Near the zero section, `K` lies on the side of
-`c` prescribed by the collar formula (`exists_side_mobius`), and a point `ι q` lies on the zero
-section of `c` exactly when `q` is on the boundary collar of `M` (`mem_zero_mobius_iff`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 open Set
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 section MobiusAtlas
 
 private theorem mobius_collar_mem_source (M : MobiusBase.{u}) (t : Circle) {s : ℝ} (hs : 0 ≤ s)
-    (hs1 : s < 1) : (t, halfPoint s hs) ∈ M.collar.source := by
+    (hs1 : s < 1) : (t, halfSpacePoint s hs) ∈ M.collar.source := by
   rw [M.source_eq]
   exact hs1
 
 private theorem mobius_isInteriorPoint_collar (M : MobiusBase.{u}) (t : Circle) {s : ℝ}
     (hs : 0 < s) (hs1 : s < 1) :
-    (SurfaceModel.model M.surface.kind).IsInteriorPoint (M.collar (t, halfPoint s hs.le)) := by
+    (SurfaceModel.model M.surface.kind).IsInteriorPoint (M.collar (t, halfSpacePoint s hs.le)) := by
   rw [ModelWithCorners.isInteriorPoint_iff_not_isBoundaryPoint]
   intro hb
-  have hb' : M.collar (t, halfPoint s hs.le) ∈
+  have hb' : M.collar (t, halfSpacePoint s hs.le) ∈
       (SurfaceModel.model M.surface.kind).boundary M.surface.Carrier := hb
   rw [M.boundary_exhausted] at hb'
   obtain ⟨t', hj⟩ := hb'
@@ -57,7 +42,7 @@ variable {B : CompactSurface.{u}} (M : MobiusBase.{u})
   (hc : c.source = {p | -1 < p.2 ∧ p.2 < 1}) (b : Bool)
   (σ : Circle ≃ₘ⟮𝓡 1, 𝓡 1⟯ Circle)
   (hcol : ∀ t s (hs : 0 ≤ s), s < 1 →
-    ι (M.collar (t, halfPoint s hs)) = c (σ t, if b then s else -s))
+    ι (M.collar (t, halfSpacePoint s hs)) = c (σ t, if b then s else -s))
   (hint : ∀ q, (SurfaceModel.model B.kind).IsInteriorPoint (ι q))
 
 include hcol in
@@ -246,4 +231,4 @@ theorem mobiusDiffeo_apply_val (q : M.surface.Carrier) :
 
 end MobiusDiffeo
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

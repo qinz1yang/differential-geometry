@@ -4,7 +4,6 @@ import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Derivatives.
 import Mathlib.Analysis.Calculus.ParametricIntegral
 import Mathlib.Analysis.Convolution
 
-
 noncomputable section
 
 open MeasureTheory Real Set Filter

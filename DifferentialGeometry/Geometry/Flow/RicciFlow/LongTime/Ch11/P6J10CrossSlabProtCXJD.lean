@@ -1,29 +1,16 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6J10CrossSlabCeilingCXJD
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Dist.EndpointProtectionC11G
 
-/-!
-# crossing 条件保护的生产 + 跨 slab ceiling 的 ε₀ 形（CX-J10DIST G5，后缀 `_CXJD`）
-
-G2/G4 的 crossing 保护 `hprotC` 是**条件**形（`[time e⁺, σ]` 上 trace 在 Ω′ 内时才要）。本文件：
-* `hprotC_of_ceiling_CXJD`：Good ⇒ CXJT0 stopped ceiling 在 `time e⁺` 给 `R_out(A(e⁺)) ≤ 2·Q_b·R`，
-  种子端 K0
-  `R ≤ 3/r²`；scale 分离 + 树内 cap window 标量下界（`exists_not_ageZeroCapPoint_of_scalar_lt_C11G` 的单
-  record 形 `hnc`）⇒ 两点不在 cap window 内区（DIST (D4) 的保护前提）。
-* `exists_crossSlab_ceiling_CXJD`：`∃ ε₀ > 0`，records 精度 `≤ ε₀`、阶 `≥ 2`、scale 分离 ⇒
-  跨 slab 沿 trace `R ≤ 2·Q_b·R`（无 `hprotC`、无 `hstop` 前提）。
-scale 分离比较的是 surgery cap 的 `neck.scale` 与 `2Q_bR`，不是 `qcap` 与 `R`。
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 
@@ -47,14 +34,10 @@ private theorem activeStage_eq_of_mem_CXJD5 (H : ObservedHistory.{u}) (e : Fin H
     simpa only [ObservedHistory.stageDomain, Fin.lastCases_castSucc] using
       (show (v : ℝ) ∈ Ico (H.time e.castSucc) (H.time e.succ) from ⟨h1, h2⟩))
 
-/-- **条件保护 `hprotC` 的生产（`_CXJD`）**：`[time e⁺, σ]` 上 Good ⇒ CXJT0 stopped ceiling 在 `time e⁺`
-给 trace 点 `R_out ≤ 2·Q_b·R`；种子端 K0 `R ≤ 3/r²`；scale 分离 `2·max{3/r², 2Q_bR} < scale_b` ⇒ 两点都
-`< scale_b/2` ⇒（`hnc`：树内 `exists_not_ageZeroCapPoint_of_scalar_lt_C11G` 的单 record 形）
-不在 cap window 内区。 -/
 theorem hprotC_of_ceiling_CXJD
     {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg Cball Qb T : ℝ} (H : ObservedHistory.{u})
     {Tn aSeed a σ : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ Tn) {pT : (H.stageAt Tn).Carrier} {r : ℝ}
-    (hsmall : GC.LongTime.hasSmallParabolicCurvature H Tn pT r)
+    (hsmall : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature H Tn pT r)
     (hclock : (aSeed : ℝ) = (Tn : ℝ) - r ^ 2)
     (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage Tn)
       (H.activeStage_mono haT) pT)
@@ -153,15 +136,12 @@ theorem hprotC_of_ceiling_CXJD
   · have hx' : ‖x.val‖ ≤ StandardCap.transitionEnd + 10 := hx
     linarith
 
-/-- **跨 slab ceiling，ε₀ 形（`_CXJD`）**：存在绝对常数 `ε₀ > 0`（树内 cap window 标量下界的常数），
-records 精度 `≤ ε₀`、阶 `≥ 2`、scale 分离 `2·max{3/r², 2Q_bR} < scale_b` ⇒ 条件保护由 ceiling 自付，
-`scalar_le_two_mul_crossSlab_ceiling_CXJD` 无 `hprotC` 前提。 -/
 theorem exists_crossSlab_ceiling_CXJD :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
     ∀ {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg Cball Qb T K ℓ D : ℝ} (_ : 0 ≤ C2')
     (H : ObservedHistory.{u}) {Tn aSeed a σ : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ Tn)
     {pT : (H.stageAt Tn).Carrier} {r : ℝ}
-    (_ : GC.LongTime.hasSmallParabolicCurvature H Tn pT r)
+    (_ : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature H Tn pT r)
     (_ : (aSeed : ℝ) = (Tn : ℝ) - r ^ 2)
     (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage Tn)
       (H.activeStage_mono haT) pT)
@@ -240,4 +220,4 @@ theorem exists_crossSlab_ceiling_CXJD :
       haS haσ hσlast haL hdepth hz A records hDm hnc hscale)
     hzy hdσ hnum
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

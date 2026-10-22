@@ -1,7 +1,5 @@
 import DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.Covariant
 
-
-
 set_option autoImplicit false
 
 namespace DifferentialGeometry.Tensor.Coordinates

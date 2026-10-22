@@ -5,7 +5,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle Filter Set
 open scoped ContDiff Manifold Topology
@@ -205,4 +205,4 @@ theorem laplacian_lRegularizedAction_endpointBranch_le_index_sum
           (fun s ↦ ((s - a) / (b - a)) • P i s)
           (fun s ↦ ((s - a) / (b - a)) • P i s) a b := rfl
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

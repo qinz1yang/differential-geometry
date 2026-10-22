@@ -2,33 +2,6 @@ import DifferentialGeometry.Geometry.Fibration.FinitePacketCalculus
 import DifferentialGeometry.Analysis.InnerProductSpace.AdjustmentFactorization
 import DifferentialGeometry.Analysis.Calculus.CutoffAdjustment
 
-/-!
-# Abstract chapter 14 calculus rows: FC05, FC10, FC31, FC32 (row-named wrappers)
-
-Blueprint `master207B.tex`: FC05 (`lem:fibration-scaled-cutoff`, 251–296), FC10
-(`lem:fibration-joint-cutoff`, 586–650), FC31 (`lem:fibration-adjustment-estimate`, 2808–2838),
-FC32 (`lem:fibration-postcomposition`, 2847–2864). These rows are stated for abstract data
-(cutoff profiles, maps into Euclidean or Hilbert spaces); the existing kernels prove them. Each
-theorem below has the row's hypotheses and the row's conclusions, in the row's notation.
-
-* `fc05_row`: `F_s(u) = (u φ(u/s), s φ(u/s))` (`scaledCutoffBlock s φ`) has `‖DF_s‖ ≤ A`,
-  `‖D²F_s‖ ≤ B/s` everywhere, and `‖F_s∘u − F_s∘v‖_{C¹} ≤ (A + BL/s) ε` on a domain `D`;
-  `fc05_row_pointwise`: the same bound at one point of a Riemannian domain, stated for the values
-  `u(p), v(p)` and the differentials `Du(p), Dv(p) : T → ℝᵏ` on ANY normed space `T` of tangent
-  vectors (so the norms may be the `g`-norms); `fc05_row_blocks`: at most `N` orthogonal blocks
-  with `s ≥ s_* > 0` give `√N (A + BL/s_*) ε`.
-* `fc10_row`: the joint edge network `W` (`jointCutoffNetwork`, `n` edge blocks, `N = n + 1`)
-  satisfies `|W| ≤ 20√N Δ`, `‖DW‖ ≤ A_n`, `‖D²W‖ ≤ B_n/Δ` globally, and the `C¹` composition bound
-  `(A_n + B_n L₀/Δ) ε` on a domain. The hypothesis `χ(0) = 0` is not needed (strengthening);
-  the coordinates `u_j, v` are any linear functionals of norm `≤ 1` (the coordinates of `ℝⁿ⁺¹`).
-* `fc31_row`: the adjustment `g = Ψ f` has `|g − f| ≤ aρ`, `‖Dg − Df‖ ≤ abL + dL + e`;
-  `fc31_row_plateau`: where `ψ ∘ f = 1` near `x`, `D(π_Q g) = DP ∘ π_Q ∘ Df`, so `π_Q g` is a
-  submersion onto whatever `DP D(π_Q f)` is onto.
-* `fc32_row`: fibres and kernels are kept (inclusion), `π_{Q⊥} Ψ = π_{Q⊥}`, and for `Q₃ ≤ Q₂` with
-  a cutoff depending only on the `Q₂`-coordinates, `π₂ Ψ₃ = Ψ₃₂ π₂`; an injective `Ψ` keeps fibres
-  exactly.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -42,8 +15,6 @@ section FC05
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- FC05 (`lem:fibration-scaled-cutoff`): global derivative bounds of `F_s` and the `C¹`
-composition bound on a domain `D` of a normed space. -/
 theorem fc05_row {φ : E → ℝ} (hφ : ContDiff ℝ 2 φ) {s C L₁ L₂ : ℝ} (hs : 0 < s) (hC : 0 ≤ C)
     (hL₁ : 0 ≤ L₁) (hL₂ : 0 ≤ L₂) (hvalue : ∀ y, φ y ∈ Icc 0 1)
     (hsupport : tsupport φ ⊆ closedBall 0 C) (hfirst : ∀ y, ‖fderiv ℝ φ y‖ ≤ L₁)
@@ -62,8 +33,6 @@ theorem fc05_row {φ : E → ℝ} (hφ : ContDiff ℝ 2 φ) {s C L₁ L₂ : ℝ
     fun x hx => scaledCutoffBlock_c1_comp_sub_le hφ hs hC hL₁ hL₂ hvalue hsupport hfirst hsecond
       (hu x hx) (hv x hx) hε hL (hclose x hx) (hDclose x hx) (hDv x hx)⟩
 
-/-- FC05 at one point of a Riemannian domain: values `y₁ = u(p)`, `y₂ = v(p)` and differentials
-`a = Du(p)`, `b = Dv(p)` on any normed space `T` of tangent vectors. -/
 theorem fc05_row_pointwise {φ : E → ℝ} (hφ : ContDiff ℝ 2 φ) {s C L₁ L₂ : ℝ} (hs : 0 < s)
     (hC : 0 ≤ C) (hL₁ : 0 ≤ L₁) (hL₂ : 0 ≤ L₂) (hvalue : ∀ y, φ y ∈ Icc 0 1)
     (hsupport : tsupport φ ⊆ closedBall 0 C) (hfirst : ∀ y, ‖fderiv ℝ φ y‖ ≤ L₁)
@@ -94,7 +63,6 @@ theorem fc05_row_pointwise {φ : E → ℝ} (hφ : ContDiff ℝ 2 φ) {s C L₁ 
   rw [hcU, hcV] at h
   simpa using h
 
-/-- FC05 for at most `N` orthogonal blocks with common bounds and `s ≥ s_* > 0`. -/
 theorem fc05_row_blocks {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] {ι : Type*}
     [Fintype ι] {N : ℕ} (hN : Fintype.card ι ≤ N)
     (φ : ι → E → ℝ) (s : ι → ℝ) {s₀ C L₁ L₂ ε L : ℝ}
@@ -126,8 +94,6 @@ section FC10
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- FC10 (`lem:fibration-joint-cutoff`) with `n` edge blocks (`N = n + 1`), constant
-`s_j ∈ [1/2, 2]`, profiles bounded by `P ≥ 1` with the row's supports. -/
 theorem fc10_row {n : ℕ} {f g h χ : ℝ → ℝ}
     (hf : ContDiff ℝ 2 f) (hg : ContDiff ℝ 2 g) (hh : ContDiff ℝ 2 h) (hχ : ContDiff ℝ 2 χ)
     {Δ P : ℝ} (hΔ : 1 ≤ Δ) (hP : 1 ≤ P)
@@ -174,8 +140,6 @@ section FC31FC32
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
 
-/-- FC31 (`lem:fibration-adjustment-estimate`): `g = Ψ f` with
-`Ψ x = x + ψ(x)(P(π_Q x) − π_Q x)` satisfies `|g − f| ≤ aρ` and `‖Dg − Df‖ ≤ abL + dL + e`. -/
 theorem fc31_row {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (Q : Submodule ℝ H) [Q.HasOrthogonalProjection] {P : H → H} {ψ : H → ℝ} {f : E → H} {x : E}
     (A : H →L[ℝ] H) (hf : DifferentiableAt ℝ f x) (hψ : DifferentiableAt ℝ ψ (f x))
@@ -196,8 +160,6 @@ theorem fc31_row {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     hcomparison hnormal
   simpa only [adjustmentMap_apply, ContinuousLinearMap.id_apply] using h
 
-/-- FC31's plateau clause: where `ψ ∘ f = 1` near `x`, the derivative of `π_Q g = P π_Q f` is
-`DP ∘ π_Q ∘ Df`; hence `π_Q g` is onto exactly what `DP D(π_Q f)` is onto. -/
 theorem fc31_row_plateau {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (Q : Submodule ℝ H) [Q.HasOrthogonalProjection] {P : H → H} (hPQ : ∀ z, P z ∈ Q)
     {ψ : H → ℝ} {f : E → H} {x : E} {Df : E →L[ℝ] H} {DP : H →L[ℝ] H}
@@ -215,9 +177,6 @@ theorem fc31_row_plateau {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   filter_upwards [hone] with y hy
   exact starProjection_adjustmentMap_of_eq_one Q hPQ hy
 
-/-- FC32 (`lem:fibration-postcomposition`): fibres and kernels are kept (inclusion), the
-`Q⊥`-coordinates are unchanged, an injective adjustment keeps fibres exactly, and for `Q ≤ Q₂`
-with a cutoff depending only on the `Q₂`-coordinates the adjustment factors over `π₂`. -/
 theorem fc32_row {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (Q : Submodule ℝ H) [Q.HasOrthogonalProjection] [Qᗮ.HasOrthogonalProjection]
     {P : H → H} (hPQ : ∀ z, P z ∈ Q) (Q₂ : Submodule ℝ H) [Q₂.HasOrthogonalProjection]

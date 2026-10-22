@@ -8,40 +8,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HgwResEngMJ
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HP6bAssemblyV7LocFinASM
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HgwResJFConj2FS
 
-/-!
-# FSUP G2：候选 C 引擎的 F 侧孪生（`_Fin2FS`）：`hresJF` / `hresJF8` binder 缩到 conj2
-
-**本件是 `P6HP6bAssemblyV7LocFin2ASM`（sha256 `3062754480999828`）的文本孪生**，只动 F 侧：
-`hresJF` / `hresJF8` 的核由 `HgwResJFE_DT_J6W_MJF` / `HgwResJF8E_DT_J6W_CH2_MJF` 换成其 conj2 缩写
-`HgwResJFE_Conj2_FS` / `HgwResJF8E_Conj2_CH2_FS`（`∀ records hrcs` J6W 形）；`hΘF4` / `hΘF84` 换成
-`hgwResJFD_J6W_of_engine_FS` / `hgwResJF8D_J6W_of_engine_CH2_FS`（conj1 在实际 records 上由
-`hDextJF{,8}_of_engine_FS` bypass 生产）；`T₀` 选取并入 `thetaF_FS`（两元组 `ΘFF` / `ΘFF8`），
-`recentThrN_HNS (n+1)` 位置后移两格。其余逐字。生成器 `build-logs/scratch/O-CH11-FSUP/gen/g6_engine.py`。
-下段为 Fin2 前版说明。
-
-# O-CH11-ASM：候选 C 引擎（去 hresJ / hresJ8 binder；后缀 `_Fin2ASM`）
-
-`P6HP6bAssemblyV7LocFinASM` 的 J 侧换 MJ3 形：引擎签名删 `hresJ` / `hresJ8`，`HgwResE4_V11` /
-`HgwResJ8H_V11_CH2` 由 `hgwResE4_of_engine_MJ` / `hgwResJ8H_of_engine_MJ` 在 SCRS⁺ **实际 records**
-上直接供给（**bypass**：引擎在实际 records 上证出消费结论，不是 `∀ records` 槽的 producer）。
-`T₀` 选取并入 `thetaJ_MJ`（两元组）、`recentThrN_HNS (n+1)`、`Tδ`（MJ3 引擎形）与 F 两线的 `lateLambdaThr /
-recentThr`（MJF 形）。其余（hresJF / hresJF8 / hinit / hrecT / hdistLA 槽，`A12Actual_ASM` 的使用点）逐字
-同 `P6HP6bAssemblyV7LocFinASM`。`A12Actual_ASM` 定义复用 FinASM 引擎文件。生成器
-`build-logs/scratch/O-CH11-ASM/gen/gen_fin2_eng.py`（MJ2→MJ3 hunk 移植，每处断言）。下段为前版说明。
-
-[CEILHN2：自 `P6HP6bAssemblyV7LocDTFullHcolCHN_HPC.lean` 机械克隆]
-# HPCCAP：v11m CHN 装配引擎的 hcap + hcollar 透传孪生（后缀 `_HPC`）
-
-`hP6bTwoLevelTimeCollar_of_slots_v7_loc_v11m_V11_CH2` 逐字，只改四处：
-(1) `hresJ` / `hresJ8` 槽的核在 `∃ Θ … ∀ {ε …}` 内、核前加 `SurgeryParamCompat_P6PC q 2 →`
-（原槽 ⇒ 孪生平凡：`fun _ => h`；孪生槽的义务 = 原核去掉第一合取 hpc）；
-(2) 结论合同在 `LateLinkedRecordsSupply` 后加 tower 的 cap 条款 `hcap`
-（与 `HP6bTwoLevelTimeCollarHcap_P6KT3H` 同一条款、同一位置形）；
-(3) `hpc := paramCompat_q_of_requestCap_P6SS hq (hcap ⇒ cap·r ≤ rNext)`，用同一 `T`、同一 `q`
-（SCRS⁺ 解包，`hq` 即其 chainDiagonal 对齐）；(4) 两处 hres 取用点喂 hpc，其余证明逐字。
-hdistLA 槽在 `2 ≤ pB.modelOrder` 后加 hcollar 前提（env 中的 `hcol` 传入）；hresJF / hresJF8 / hinit / hrecT 槽不动。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -50,22 +16,21 @@ open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold NNReal Topology ContDiff ENNReal
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 open Perelman.CanonicalNeighborhood.FiniteHorn
-open GC.GeneralFlow (ClosedBirthConstants)
-open GC.LongTime.Ch11 (p6CoarseC_C11GT6 p6FineEta_C11GT6 p6FineEta_pos_C11GT6 epsW_CXOU2)
-open GC.LongTime.Ch11 (BlockTower_C11W capWindowRadius_C11E FineOf_C11G2 BudgetCertificate_C11GT2
+open DifferentialGeometry.RicciFlow.Surgery (ClosedBirthConstants)
+open DifferentialGeometry.RicciFlow.LongTime (p6CoarseC_C11GT6 p6FineEta_C11GT6 p6FineEta_pos_C11GT6 epsW_CXOU2)
+open DifferentialGeometry.RicciFlow.LongTime (BlockTower_C11W capWindowRadius_C11E FineOf_C11G2 BudgetCertificate_C11GT2
   SameConstructionRetentionSupplyPlus_C11GT6 chainDiagonal_C11A C1P6_C11GT6 C2P6_C11GT6
   p6X1HN_CH2 p6X2HN_CH2 p6CtimeHN_CH2 p6BadCH2_CH2 htransMBadHN_CH2)
 namespace ObservedHistory
-open GC.LongTime.Ch11
-open GC.LongTime.Ch11 (p6CoarseCH2_CH2 one_le_p6CoarseCH2_CH2 p6CoarseC_le_p6CoarseCH2_CH2)
+open DifferentialGeometry.RicciFlow.LongTime
+open DifferentialGeometry.RicciFlow.LongTime (p6CoarseCH2_CH2 one_le_p6CoarseCH2_CH2 p6CoarseC_le_p6CoarseCH2_CH2)
 
-/-- 引擎孪生（W10）：基底引擎删 `hstaySlot`（HSTAY G9/G10 full producer）。 -/
 theorem hP6bTwoLevelTimeCollar_of_slots_v7_loc_v11fin2_hcap_hcol_FS
     (P : OrientedThreeStage.{u}) (g : P.Metric)
     (εP6 : ClosedBirthConstants → ClosedBirthConstants → ℝ)
@@ -80,7 +45,7 @@ theorem hP6bTwoLevelTimeCollar_of_slots_v7_loc_v11fin2_hcap_hcol_FS
       (∀ j, BudgetCertificate_C11GT2 pB.recenterConstant Γf.Ctime j
         (T.block j) (T.lookahead j) (T.request j)) →
       SameConstructionRetentionSupplyPlus_C11GT6 T →
-      ∀ (F : GC.Interface.RawSurgery P g) (q : CutoffParameters), F.tower = T.toChain.tower →
+      ∀ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters), F.tower = T.toChain.tower →
       (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A T.toChain).delta t ∧
         q.neckRadius t = (chainDiagonal_C11A T.toChain).neckRadius t) →
       pB.modelAccuracy ≤ εP6 Γ Γf → capWindowRadius_C11E + 1 ≤ pB.modelRadius →
@@ -102,7 +67,7 @@ theorem hP6bTwoLevelTimeCollar_of_slots_v7_loc_v11fin2_hcap_hcol_FS
       (∀ j, BudgetCertificate_C11GT2 pB.recenterConstant Γf.Ctime j
         (T.block j) (T.lookahead j) (T.request j)) →
       SameConstructionRetentionSupplyPlus_C11GT6 T →
-      ∀ (F : GC.Interface.RawSurgery P g) (q : CutoffParameters), F.tower = T.toChain.tower →
+      ∀ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters), F.tower = T.toChain.tower →
       (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A T.toChain).delta t ∧
         q.neckRadius t = (chainDiagonal_C11A T.toChain).neckRadius t) →
       pB.modelAccuracy ≤ εP6 Γ Γf → capWindowRadius_C11E + 1 ≤ pB.modelRadius →
@@ -124,7 +89,7 @@ theorem hP6bTwoLevelTimeCollar_of_slots_v7_loc_v11fin2_hcap_hcol_FS
       (∀ j, BudgetCertificate_C11GT2 pB.recenterConstant Γf.Ctime j
         (T.block j) (T.lookahead j) (T.request j)) →
       SameConstructionRetentionSupplyPlus_C11GT6 T →
-      ∀ (F : GC.Interface.RawSurgery P g) (q : CutoffParameters), F.tower = T.toChain.tower →
+      ∀ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters), F.tower = T.toChain.tower →
       (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A T.toChain).delta t ∧
         q.neckRadius t = (chainDiagonal_C11A T.toChain).neckRadius t) →
       pB.modelAccuracy ≤ εP6 Γ Γf → capWindowRadius_C11E + 1 ≤ pB.modelRadius →
@@ -140,7 +105,7 @@ theorem hP6bTwoLevelTimeCollar_of_slots_v7_loc_v11fin2_hcap_hcol_FS
       (∀ j, BudgetCertificate_C11GT2 pB.recenterConstant Γf.Ctime j
         (T.block j) (T.lookahead j) (T.request j)) →
       SameConstructionRetentionSupplyPlus_C11GT6 T →
-      ∀ (F : GC.Interface.RawSurgery P g) (q : CutoffParameters), F.tower = T.toChain.tower →
+      ∀ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters), F.tower = T.toChain.tower →
       (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A T.toChain).delta t ∧
         q.neckRadius t = (chainDiagonal_C11A T.toChain).neckRadius t) →
       pB.modelAccuracy ≤ εP6 Γ Γf → capWindowRadius_C11E + 1 ≤ pB.modelRadius →
@@ -155,12 +120,12 @@ theorem hP6bTwoLevelTimeCollar_of_slots_v7_loc_v11fin2_hcap_hcol_FS
       (∀ j, BudgetCertificate_C11GT2 pB.recenterConstant Γf.Ctime j
         (T.block j) (T.lookahead j) (T.request j)) →
       SameConstructionRetentionSupplyPlus_C11GT6 T →
-      ∀ (F : GC.Interface.RawSurgery P g) (q : CutoffParameters), F.tower = T.toChain.tower →
+      ∀ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters), F.tower = T.toChain.tower →
       (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A T.toChain).delta t ∧
         q.neckRadius t = (chainDiagonal_C11A T.toChain).neckRadius t) →
       pB.modelAccuracy ≤ εP6 Γ Γf → capWindowRadius_C11E + 1 ≤ pB.modelRadius →
       2 ≤ pB.modelOrder →
-      GC.LongTime.Ch11.collarAdmitsAllOrders_C11E.{u} pB.fixed.collarLength pB.fixed.collar_pos →
+      DifferentialGeometry.RicciFlow.LongTime.collarAdmitsAllOrders_C11E.{u} pB.fixed.collarLength pB.fixed.collar_pos →
       ∀ {ε C1 C2 : ℝ} {Ctime : ℝ≥0}, ε = Γ.epsilon →
       C1 = C1P6_C11GT6.{u} p6X1HN_CH2.{u} Γ →
       C2 = C2P6_C11GT6.{u} p6X2HN_CH2.{u} Γ →
@@ -174,7 +139,7 @@ theorem hP6bTwoLevelTimeCollar_of_slots_v7_loc_v11fin2_hcap_hcol_FS
             (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
           ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
             (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-            (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+            (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
             (∀ k, ENNReal.ofReal (Aseed⁻¹ * 1 ^ 3) ≤
               riemannianVolumeMeasure ThreeModel ((Kh k).stageAt (Tn k)).Carrier
                 ((Kh k).stageMetric ((Kh k).activeStage (Tn k)) (Tn k))
@@ -236,33 +201,33 @@ theorem hP6bTwoLevelTimeCollar_of_slots_v7_loc_v11fin2_hcap_hcol_FS
     (∀ j, BudgetCertificate_C11GT2 pB.recenterConstant Γf.Ctime j (T.block j) (T.lookahead j)
       (T.request j)) →
     SameConstructionRetentionSupplyPlus_C11GT6 T →
-    ∀ (F : GC.Interface.RawSurgery P g) (q : CutoffParameters), F.tower = T.toChain.tower →
+    ∀ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters), F.tower = T.toChain.tower →
     (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A T.toChain).delta t ∧
       q.neckRadius t = (chainDiagonal_C11A T.toChain).neckRadius t) →
-    GC.LongTime.Ch11.LateLinkedRecordsSupply_C11E F q →
+    DifferentialGeometry.RicciFlow.LongTime.LateLinkedRecordsSupply_C11E F q →
     (∀ j : ℕ, (T.request j).accuracyCap * (T.block j).radius * ((3 : ℝ) ^ j + 1) ≤
         (T.lookahead j).rNext) →
     pB.modelAccuracy ≤ εP6 Γ Γf → capWindowRadius_C11E + 1 ≤ pB.modelRadius →
     2 ≤ pB.modelOrder → collarAdmitsAllOrders_C11E.{u} pB.fixed.collarLength pB.fixed.collar_pos →
     CanonicalLateTimeCore_P6X F Γ.epsilon (C1P6_C11GT6.{u} p6X1HN_CH2.{u} Γ)
       (C2P6_C11GT6.{u} p6X2HN_CH2.{u} Γ) (p6CtimeHN_CH2.{u} Γ) := by
-  refine ⟨fun Γ Γf => min (εP6 Γ Γf) (min GC.LongTime.Ch11.εProf_C11E.{u}
-        (GC.LongTime.Ch11.epsilon0_C11FR Γf.epsilon (GC.LongTime.Ch11.chainC1_C11KD Γf)
-          (GC.LongTime.Ch11.chainC2_C11KD Γf) P)),
-    fun Γ Γf => lt_min (hεP6 Γ Γf) (lt_min GC.LongTime.Ch11.εProf_pos_C11E.{u}
-      (GC.LongTime.Ch11.epsilon0_pos_C11FR.{u} _ _ _ _)), ?_⟩
+  refine ⟨fun Γ Γf => min (εP6 Γ Γf) (min DifferentialGeometry.RicciFlow.LongTime.εProf_C11E.{u}
+        (DifferentialGeometry.RicciFlow.LongTime.epsilon0_C11FR Γf.epsilon (DifferentialGeometry.RicciFlow.LongTime.chainC1_C11KD Γf)
+          (DifferentialGeometry.RicciFlow.LongTime.chainC2_C11KD Γf) P)),
+    fun Γ Γf => lt_min (hεP6 Γ Γf) (lt_min DifferentialGeometry.RicciFlow.LongTime.εProf_pos_C11E.{u}
+      (DifferentialGeometry.RicciFlow.LongTime.epsilon0_pos_C11FR.{u} _ _ _ _)), ?_⟩
   intro pB Γ Γf hfine hs hW Cdist εReserve T hcert hS F _q hF _hq _hLate hcap hacc₂ hrad hord hcol
   let C1 : ℝ := C1P6_C11GT6.{u} p6X1HN_CH2.{u} Γ
   let C2 : ℝ := C2P6_C11GT6.{u} p6X2HN_CH2.{u} Γ
   let Ct : ℝ≥0 := p6CtimeHN_CH2.{u} Γ
-  have hacc' : pB.modelAccuracy ≤ min (εP6 Γ Γf) (min GC.LongTime.Ch11.εProf_C11E.{u}
-      (GC.LongTime.Ch11.epsilon0_C11FR Γf.epsilon (GC.LongTime.Ch11.chainC1_C11KD Γf)
-        (GC.LongTime.Ch11.chainC2_C11KD Γf) P)) := hacc₂
+  have hacc' : pB.modelAccuracy ≤ min (εP6 Γ Γf) (min DifferentialGeometry.RicciFlow.LongTime.εProf_C11E.{u}
+      (DifferentialGeometry.RicciFlow.LongTime.epsilon0_C11FR Γf.epsilon (DifferentialGeometry.RicciFlow.LongTime.chainC1_C11KD Γf)
+        (DifferentialGeometry.RicciFlow.LongTime.chainC2_C11KD Γf) P)) := hacc₂
   have hacc : pB.modelAccuracy ≤ εP6 Γ Γf := hacc'.trans (min_le_left _ _)
-  obtain ⟨-, hε11, -, hεX, hεN, hεc⟩ := GC.LongTime.Ch11.joint_gates_of_closedBirth_CXOU2.{u} hs hW
+  obtain ⟨-, hε11, -, hεX, hεN, hεc⟩ := DifferentialGeometry.RicciFlow.LongTime.joint_gates_of_closedBirth_CXOU2.{u} hs hW
   obtain ⟨F₀, q, -, records, ⟨hF₀, hq, -⟩, -, -, ⟨-, -, hδ₀⟩, ⟨-, hrcs, -, hP5L₀⟩, -, hTD, -, -,
     hnom⟩ := id hS
-  have hFF : F = F₀ := GC.LongTime.Ch11.rawSurgery_eq_of_tower_eq_C11KW (hF.trans hF₀.symm)
+  have hFF : F = F₀ := DifferentialGeometry.RicciFlow.LongTime.rawSurgery_eq_of_tower_eq_C11KW (hF.trans hF₀.symm)
   subst F₀
   have hmargin := @hmargin_slot_P6F5_CH2 P g εP6
   have hrecords := @hrecords_slot_P6NC_CH2 P g εP6
@@ -274,18 +239,18 @@ theorem hP6bTwoLevelTimeCollar_of_slots_v7_loc_v11fin2_hcap_hcol_FS
   obtain ⟨_c₀r, -, Cbr, Rnr, ζr, δ₀r, m₀r, hCbr, hζr, hδ₀r, hRnr, hm₀r, -, hB⟩ :=
     hrestP_of_jointPrefix_bad_coarse_gate_KC_KFP_HCT_CH2.{u}
   have hLate := hP5L₀
-  have hOS := GC.LongTime.Ch11.outerSupply_twoLevel_C11G2 hS hfine F q hF hq
-    (le_refl (GC.GeneralFlow.C1ceil_C11SC.{u} Γ)) (le_refl (GC.GeneralFlow.C2ceil_C11SC.{u} Γ))
+  have hOS := DifferentialGeometry.RicciFlow.LongTime.outerSupply_twoLevel_C11G2 hS hfine F q hF hq
+    (le_refl (DifferentialGeometry.RicciFlow.Surgery.C1ceil_C11SC.{u} Γ)) (le_refl (DifferentialGeometry.RicciFlow.Surgery.C2ceil_C11SC.{u} Γ))
     (le_refl Γ.Ctime)
-  have hp6bc := GC.LongTime.Ch11.p6BadC_le_p6BadCH2_CH2.{u} Γ
-  have hcan₁ := GC.LongTime.Ch11.historyCanonicalSupply_mono_all_C11G2
-    (GC.LongTime.Ch11.hcan1_of_scrsPlus_fine_C11G2 hS hfine F q hF hq) le_rfl
-    (GC.LongTime.Ch11.p6FineEta_lt_eleventh_C11G2 Γ) hp6bc hp6bc
+  have hp6bc := DifferentialGeometry.RicciFlow.LongTime.p6BadC_le_p6BadCH2_CH2.{u} Γ
+  have hcan₁ := DifferentialGeometry.RicciFlow.LongTime.historyCanonicalSupply_mono_all_C11G2
+    (DifferentialGeometry.RicciFlow.LongTime.hcan1_of_scrsPlus_fine_C11G2 hS hfine F q hF hq) le_rfl
+    (DifferentialGeometry.RicciFlow.LongTime.p6FineEta_lt_eleventh_C11G2 Γ) hp6bc hp6bc
   obtain ⟨hcb, hL1, hL2, -⟩ := hrestP_bad_numerics_CH2.{u} Γ
     (C1 := C1) (C2 := C2)
     (Ctime := Ct) le_rfl le_rfl le_rfl
-  have hdom := GC.LongTime.Ch11.hdomL_badHN_CH2.{u} Γ
-  have hc1 := GC.LongTime.Ch11.one_le_p6BadCH2_CH2.{u} Γ
+  have hdom := DifferentialGeometry.RicciFlow.LongTime.hdomL_badHN_CH2.{u} Γ
+  have hc1 := DifferentialGeometry.RicciFlow.LongTime.one_le_p6BadCH2_CH2.{u} Γ
   let c1fHi : ℝ := max (p6BadCH2_CH2.{u} Γ) 9 + Real.sqrt (p6BadCH2_CH2.{u} Γ)
   let c2fHi : ℝ := 1200 * p6BadCH2_CH2.{u} Γ
   let kkHi : ℕ := max 2 ⌈Γ.epsilon⁻¹⌉₊
@@ -300,8 +265,8 @@ theorem hP6bTwoLevelTimeCollar_of_slots_v7_loc_v11fin2_hcap_hcol_FS
     (C2f := c2fHi) (m := htransMBadHN_CH2.{u} Γ)
     (η₁ := p6FineEta_C11GT6 Γ.epsilon) (C1₁ := p6BadCH2_CH2.{u} Γ) (C2₁ := p6BadCH2_CH2.{u} Γ)
     (kk := kkHi) hP5L₀ hδ₀ Γ.epsilon_pos (p6FineEta_pos_C11GT6 Γ.epsilon_pos)
-    (GC.LongTime.Ch11.thirteenK_mul_fineEta_le_C11CL3 Γ.epsilon)
-    (GC.LongTime.Ch11.fineEta_le_bJS_C11CL3 Γ.epsilon)
+    (DifferentialGeometry.RicciFlow.LongTime.thirteenK_mul_fineEta_le_C11CL3 Γ.epsilon)
+    (DifferentialGeometry.RicciFlow.LongTime.fineEta_le_bJS_C11CL3 Γ.epsilon)
     hc1 hc1 le_rfl le_rfl (min_le_left _ _) (min_le_right _ _) hdom.1 (by linarith only [hdom.2])
   obtain ⟨a₀, ha₀, hHI⟩ := exists_initialHI_P6WR F
   have hP3 : CollarWindowSupply_C11E.{u} pB := ⟨hcol, hrad⟩
@@ -333,13 +298,13 @@ theorem hP6bTwoLevelTimeCollar_of_slots_v7_loc_v11fin2_hcap_hcol_FS
     ha₀ hHI
   have hanti := hOS.1
   have hCtt : Γf.Ctime ≤ Ct :=
-    (GC.LongTime.Ch11.ctime_le_p6Ctime_of_fine_V11 hfine).trans
-      (GC.LongTime.Ch11.p6Ctime_le_p6CtimeHN_CH2.{u} Γ)
+    (DifferentialGeometry.RicciFlow.LongTime.ctime_le_p6Ctime_of_fine_V11 hfine).trans
+      (DifferentialGeometry.RicciFlow.LongTime.p6Ctime_le_p6CtimeHN_CH2.{u} Γ)
   have hC2pos : (0 : ℝ) ≤ C2 := by
-    have h1 := GC.LongTime.Ch11.one_le_p6BadCH2_CH2.{u} Γ
+    have h1 := DifferentialGeometry.RicciFlow.LongTime.one_le_p6BadCH2_CH2.{u} Γ
     have h2 : 1200000 * p6BadCH2_CH2.{u} Γ ≤ p6X2HN_CH2.{u} Γ :=
       (le_max_left _ _).trans (le_max_right _ _)
-    have h3 := GC.LongTime.Ch11.X_le_C2P6_C11GT6.{u} p6X2HN_CH2.{u} Γ
+    have h3 := DifferentialGeometry.RicciFlow.LongTime.X_le_C2P6_C11GT6.{u} p6X2HN_CH2.{u} Γ
     linarith only [h1, h2, h3]
   have hfineR :
       ∀ (D ζ : ℝ) (m : ℕ), 0 < ζ → ∃ T₀ : ℝ, ∀ n, ∃ p : CutoffParameters,
@@ -355,12 +320,12 @@ theorem hP6bTwoLevelTimeCollar_of_slots_v7_loc_v11fin2_hcap_hcol_FS
     refine ⟨T₀', fun n => ?_⟩
     obtain ⟨p, -, -, -, -, hD, hζ', hm, rec', hlink, hrel⟩ := hT n
     exact ⟨p, hD, hζ', hm, rec', fun i hi b =>
-      GC.LongTime.Ch11.linkedCanonicalWindow_hasCanonicalWindow_C11E _ (hlink i hi b),
+      DifferentialGeometry.RicciFlow.LongTime.linkedCanonicalWindow_hasCanonicalWindow_C11E _ (hlink i hi b),
       fun i hi b => (hrel i hi).2.2.2.2.1 b⟩
-  have hderC := GC.LongTime.Ch11.timeDerivativeSupply_congr_mono_CXOU hTD (fun _ _ => rfl) hCtt
+  have hderC := DifferentialGeometry.RicciFlow.LongTime.timeDerivativeSupply_congr_mono_CXOU hTD (fun _ _ => rfl) hCtt
   have hε11' : Γ.epsilon < 1 / 11 := hε11
   have hηpos : 0 < p6FineEta_C11GT6 Γ.epsilon := p6FineEta_pos_C11GT6 Γ.epsilon_pos
-  have hη11 : p6FineEta_C11GT6 Γ.epsilon < 1 / 11 := GC.LongTime.Ch11.p6FineEta_lt_eleventh_C11G2 Γ
+  have hη11 : p6FineEta_C11GT6 Γ.epsilon < 1 / 11 := DifferentialGeometry.RicciFlow.LongTime.p6FineEta_lt_eleventh_C11G2 Γ
   let ΘJ : ℕ → ℝ := thetaJ_MJ.{u} records hrcs hanti hδ₀ hfineR ha₀ hHI Γ.epsilon_pos hε11'
     (Ct)
   let ΘJ8 : ℕ → ℝ := thetaJ_MJ.{u} records hrcs hanti hδ₀ hfineR ha₀ hHI hηpos hη11
@@ -369,7 +334,7 @@ theorem hP6bTwoLevelTimeCollar_of_slots_v7_loc_v11fin2_hcap_hcol_FS
     (Ct)
   let ΘFF8 : ℕ → ℝ := thetaF_FS.{u} records hrcs hanti hδ₀ hfineR ha₀ hHI hηpos hη11
     (Ct)
-  have hnd := GC.LongTime.Ch11.hn_dominated_CH2.{u} Γ
+  have hnd := DifferentialGeometry.RicciFlow.LongTime.hn_dominated_CH2.{u} Γ
   have hΘF4 := fun {T₀' : ℕ → ℝ} (h : ∀ n, ΘF n ≤ T₀' n)
       (hT₀δ' : ∀ (n : ℕ) (s : ℝ), T₀' n ≤ s → q.delta s ≤ 1 / ((n : ℝ) + 1))
       (hTF : ∀ n, ΘFF n ≤ T₀' n)
@@ -379,7 +344,7 @@ theorem hP6bTwoLevelTimeCollar_of_slots_v7_loc_v11fin2_hcap_hcol_FS
       hnd.1 hnd.2.1
       hnd.2.2 hC2pos hanti hderC hfresh records hrcs hδ₀
       hfineR ha₀ hHI hT₀δ' hTF hTr hΛ (hΘF rfl rfl rfl rfl rfl h)
-  have hndF := GC.LongTime.Ch11.hn_dominated_fine_CH2.{u} Γ
+  have hndF := DifferentialGeometry.RicciFlow.LongTime.hn_dominated_fine_CH2.{u} Γ
   have hΘF84 := fun {T₀' : ℕ → ℝ} (h : ∀ n, ΘF8 n ≤ T₀' n)
       (hT₀δ' : ∀ (n : ℕ) (s : ℝ), T₀' n ≤ s → q.delta s ≤ 1 / ((n : ℝ) + 1))
       (hTF : ∀ n, ΘFF8 n ≤ T₀' n)
@@ -607,13 +572,13 @@ theorem hP6bTwoLevelTimeCollar_of_slots_v7_loc_v11fin2_hcap_hcol_FS
     T hcert hF hq hacc' hrad hord
     (hdistLA hfine hs hW Cdist εReserve T hcert hS F q hF hq hacc hrad hord hcol rfl rfl rfl rfl)
     (hscaleSep hfine hs hW Cdist εReserve T hcert hS F q hF hq hLate hacc hrad hord rfl rfl rfl rfl)
-    Γ.epsilon_pos hε11 hC1f hC2f (GC.LongTime.Ch11.htransMBadHN_pos_CH2.{u} Γ) hm1 le_rfl
+    Γ.epsilon_pos hε11 hC1f hC2f (DifferentialGeometry.RicciFlow.LongTime.htransMBadHN_pos_CH2.{u} Γ) hm1 le_rfl
   have hrest := (hB Γ.epsilon Γ.epsilon_pos hε11 hW hW hεX hεN hεc).2
     (C1 := C1) (C2 := C2)
     (Ctime := Ct)
-    (GC.LongTime.Ch11.coarse_le_C1P6HN_CH2.{u} Γ)
-    (GC.LongTime.Ch11.coarse_le_C2P6HN_CH2.{u} Γ)
-    (GC.LongTime.Ch11.coarseTime_le_p6CtimeHN_CH2.{u} Γ)
+    (DifferentialGeometry.RicciFlow.LongTime.coarse_le_C1P6HN_CH2.{u} Γ)
+    (DifferentialGeometry.RicciFlow.LongTime.coarse_le_C2P6HN_CH2.{u} Γ)
+    (DifferentialGeometry.RicciFlow.LongTime.coarseTime_le_p6CtimeHN_CH2.{u} Γ)
     (P := P) (g := g) (F := F) (q := q)
     (C1f := c1fHi)
     (C2f := c2fHi) (m := htransMBadHN_CH2.{u} Γ) (kk := kkHi)
@@ -636,8 +601,8 @@ theorem hP6bTwoLevelTimeCollar_of_slots_v7_loc_v11fin2_hcap_hcol_FS
       hq
         hacc hrad hord
       rfl rfl rfl rfl rfl rfl rfl)
-    hfoot hE hcan₁ (GC.LongTime.Ch11.hdomF_twoLevel_CH2.{u} Γ).2.2
-  have hbnd := GC.LongTime.Ch11.p6CtimeHN_bounds_CH2.{u} Γ
+    hfoot hE hcan₁ (DifferentialGeometry.RicciFlow.LongTime.hdomF_twoLevel_CH2.{u} Γ).2.2
+  have hbnd := DifferentialGeometry.RicciFlow.LongTime.p6CtimeHN_bounds_CH2.{u} Γ
   exact hWr Γ.epsilon T hS hfine rfl hs hW (F := F) (q := q) hF hq
     (Ctime := Ct) rfl rfl
     hbnd.1
@@ -653,4 +618,4 @@ theorem hP6bTwoLevelTimeCollar_of_slots_v7_loc_v11fin2_hcap_hcol_FS
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

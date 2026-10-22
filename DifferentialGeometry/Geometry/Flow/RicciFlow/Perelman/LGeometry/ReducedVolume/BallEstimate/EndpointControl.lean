@@ -14,7 +14,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle MeasureTheory Set
 open scoped ENNReal Manifold ContDiff Topology
@@ -1129,4 +1129,4 @@ theorem lExp_small_ball
     rw [abs_of_nonneg (Real.sqrt_nonneg tau)]
     exact htau)).2
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

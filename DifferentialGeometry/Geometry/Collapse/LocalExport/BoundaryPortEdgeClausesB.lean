@@ -1,25 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeModelFacts
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeTableA
 
-/-!
-# Pointwise marker clauses of the edge stage table on a boundary supply (lane S-PORT-EDGE)
-
-The clauses (SB-int), (PP-int), (FM*-int), (ZB*-int) of `port_edge_interior_table_BAUGP` for ONE
-reference `a`, signs / translations `sgn c` and EGP06's model `Φ_a = S.edgeModelOf_BPE a sgn c`, on
-the actual slot (`f(q) = π₁F_∂(q)`, `q ∈ W°`, `d_ĝ`). Closed twins:
-`EdgeStagePlanes_PLN.small_block_zero`, `…small_pp`, `…full_marker` (`ActualStagePlaneFullMarker`),
-`zero_chain_PLN` / `…zero_block` (`ActualStagePlaneZeroBlock`); the cloud-level CFS07 / GAF04 (FD)
-inputs are applied to the ACTUAL `f` on `{q : f(q) ∈ S̃₁}` (`edge_scale_ratio_BPE`,
-`contributor_dist_lt_fiftieth_of_full_marker`).
-
-* `edge_small_block_BPE` — the whole block of a marker with `ρ(c) ≤ .99ρ(a)` vanishes;
-* `edge_pp_point_BPE` — for every preimage `q` of `f(p₀)` (`p₀` in the core of `a`) and every marker
-  with `ρ(c) < ρ(q)/5`, the marker of `DΦ_a` vanishes;
-* `edge_full_marker_point_BPE` — (FM*): full marker of `i` at `f(q)` and `v_i ∘ DΦ_a(η_a q) = 0`;
-* `edge_zero_block_point_BPE` — (ZB*): the zero block of `f(q)` and of `DΦ_a(η_a q)` vanish.
-Twin of `BoundaryPortSlimClausesB`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -27,8 +8,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -113,17 +94,14 @@ namespace BoundarySupply
 variable (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
   θ W g δn n B oM)
 
-/-- The marker functional of an edge marker chart is its edge marker. -/
 theorem markerCLM_edge_BPE (j : S.EdgeIdx_BAUGD) :
     S.markerCLM_BAUGC (.inr (.inr j)) = S.edgeMarker_BAUGD j :=
   rfl
 
-/-- The interior tag of an edge marker chart. -/
 theorem markerTag_edge_BPE (j : S.EdgeIdx_BAUGD) :
     S.markerTag_BAUGC (.inr (.inr j)) = .inr (.inr (.inl j)) :=
   rfl
 
-/-- **(SB-int) for EGP06's model**: a marker block with `ρ(c) ≤ .99ρ(a)` vanishes identically. -/
 theorem edge_small_block_BPE (hΔ : 0 < Δ) (hΛ : 0 ≤ Λ) (hΛΔ : 1000000 * Δ * Λ < 1 / 100000)
     (a : S.EdgeIdx_BAUGD) (sgn c : S.IntTag_BAUGA → ℝ) (m : S.MarkerIdx_BAUGC)
     (hm : S.rho (S.markerCentre_BAUGC m) ≤ 99 / 100 * S.rho a.1) (u : ℝ) :
@@ -133,9 +111,6 @@ theorem edge_small_block_BPE (hΔ : 0 < Δ) (hΛ : 0 ≤ Λ) (hΛΔ : 1000000 * 
   · exact S.edgeModelOf_slim_eq_zero_of_small_BPE a sgn c hΔ hΛ hΛΔ j hm u
   · exact S.edgeModelOf_edge_eq_zero_of_small_BPE a sgn c hΔ hΛ hΛΔ j hm u
 
-/-- **(PP-int) at one core witness** (closed `EdgeStagePlanes_PLN.small_pp`): every preimage `q` of
-`f(p₀)`, `p₀` in the threshold-`8` core of `a`, has `ρ(q) ≤ 5ρ(a)/4` (full marker of `a`); a marker
-with `ρ(c) < ρ(q)/5` is then small and the marker of `DΦ_a(u)` vanishes. -/
 theorem edge_pp_point_BPE (hΔ1 : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hΛΔ : 1000000 * Δ * Λ < 1 / 100000)
     (hV : 0 ≤ V) (hβ1 : 0 < β 1) (hb : 0 < b) (a : S.EdgeIdx_BAUGD) (sgn c : S.IntTag_BAUGA → ℝ)
     {p₀ q : W.pieceInterior ⊤}
@@ -160,12 +135,6 @@ theorem edge_pp_point_BPE (hΔ1 : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hΛΔ : 1000000 * 
   rw [fderiv_block_eq_zero_of_block_zero_BPS (S.edgeModelOf_BPE a sgn c) _ h0 u v]
   rfl
 
-/-- **(FM*-int) at one window** (closed `EdgeStagePlanes_PLN.full_marker`): for an edge chart `i`
-with a threshold-`7` core point `p`, a cloud point `f(q)` (`q` in the threshold-`7` core of the
-reference `a`), EGP06's model `Φ_a = S.edgeModelOf_BPE a sgn c` with the (TG) value bound at `q`,
-radius preimages `r_y`, `r_x` of `f(q)`, `f(p)` and the contributor window
-`B̄(f(q), 80ε⁻¹σρ(r_y)) ∩ B(f(p), 8ε⁻¹σρ(r_x)) ≠ ∅` (`0 ≤ σ ≤ ε/10000`): the edge marker of `i` is
-full at `f(q)` and annihilates `DΦ_a(η_a q)`. -/
 theorem edge_full_marker_point_BPE (hΔ1 : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
     (hΛΔ : 1000000 * Δ * Λ < 1 / 100000) (hV : 0 ≤ V) (hβ1 : 0 < β 1) (hb : 0 < b) {eg : ℝ}
     (heg0 : 0 ≤ eg) (heg : eg < 1 / 100) {εc σ' : ℝ} (hε : 0 < εc) (hσ : 0 ≤ σ')
@@ -204,7 +173,6 @@ theorem edge_full_marker_point_BPE (hΔ1 : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
     (edgeClause_seven_le_eight hΔ hpt)
   have hq8 := S.stageProj_mem_stageCloudEnlarged_one_BPE a hqd (edgeClause_seven_le_eight hΔ hqη)
     (edgeClause_seven_le_eight hΔ hqt)
-  -- (FD): the contributor is within `ρ_i/50`
   have hFD : dist ((actualSlotsV2_BAUGD S).stageProj 1 (S.boundaryOriginalMap q.val))
       ((actualSlotsV2_BAUGD S).stageProj 1 (S.boundaryOriginalMap p.val)) < S.rho i.1 / 50 := by
     have h : dist ((actualSlotsV2_BAUGD S).stageProj 1 (S.boundaryOriginalMap ry.val))
@@ -231,7 +199,6 @@ theorem edge_full_marker_point_BPE (hΔ1 : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
           exact hmeet)
     rw [hry, hrx] at h
     exact h
-  -- the `i`-block of `f(q)` is near the full block of `f(p)`
   have hxb : (actualSlotsV2_BAUGD S).stageProj 1 (S.boundaryOriginalMap p.val)
       (Sum.inl (.inr (.inr (.inl i)))) =
       WithLp.toLp 2 ((S.rho i.1 * 1) • planeAxis (S.edgeEta_BIF i.1 p), S.rho i.1 * 1) := by
@@ -250,7 +217,6 @@ theorem edge_full_marker_point_BPE (hΔ1 : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
     (edgeClause_seven_le_eight hΔ hqt)
   refine ⟨?_, fun v => ?_⟩
   · rw [S.markerCLM_edge_BPE i, S.edgeMarker_stageOne_BPE i q, hcq, mul_one]
-  -- the plateau of the model block
   have hC : Λ * (100 * Δ) ≤ 1 / 200 := (edgeClause_lambda_bounds hΛΔ).1
   have hratio := ratio_ge_of_common_point_PLN (ρ := fun x : W.pieceInterior ⊤ => S.rho x)
     S.family.lipschitz_scale hΛ hra hri hqd hqi hC hC
@@ -274,8 +240,6 @@ theorem edge_full_marker_point_BPE (hΔ1 : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
         rfl
       exact snd_fderiv_eq_zero_of_const_BPS (S.edgeModelOf_BPE a sgn c) _ 0 hc _ v
 
-/-- A kept interior block of `f(q) = π₁F_∂(q)` is the interior formula: `f(q)_t = F_int(q)_t` for
-`t ∈ Q₂`. -/
 theorem stageOne_inl_of_mem_BPE (q : W.pieceInterior ⊤) {t : S.IntTag_BAUGA}
     (ht : t ∈ S.stageTagsV2_BAUGD 1) :
     (actualSlotsV2_BAUGD S).stageProj 1 (S.boundaryOriginalMap q.val) (Sum.inl t) =
@@ -284,15 +248,12 @@ theorem stageOne_inl_of_mem_BPE (q : W.pieceInterior ⊤) {t : S.IntTag_BAUGA}
     blockRestrict_apply, Finset.inl_mem_disjSum, actualSlotsV2_stageTags_BAUGD, ht, ite_true]
   exact S.boundaryOriginalMap_inl_BPS q t
 
-/-- The zero block of `f(q)` is the zero block of the interior formula. -/
 theorem zeroBlockCLM_stageOne_BPE (k : S.ZeroIdx_BAUGC) (q : W.pieceInterior ⊤) :
     S.zeroBlockCLM_BAUGC k ((actualSlotsV2_BAUGD S).stageProj 1 (S.boundaryOriginalMap q.val)) =
       S.interiorMapOn_BAUGA q (S.zeroTag_BAUGC k) := by
   rw [BoundarySupplyCore.zeroBlockCLM_BAUGC, blockProjCLM_apply_PLN]
   exact S.stageOne_inl_of_mem_BPE q (BoundarySupplyCore.mem_stageTagsV2_one_BAUGD.mpr rfl)
 
-/-- **No zero support meets a large edge reference** (closed `zero_meet_absurd_PLN`): if
-`ρ(a) > (80/3)R_k/T`, the zero support of `k` misses `D_a = B(a, 20Δρ(a))`. -/
 theorem not_zeroMeets_edge_BPE (hΛ : 0 ≤ Λ) (hΛΔ : 1000000 * Δ * Λ < 1 / 100000)
     (hT : 0 < T) (he : e < 1 / 40) (a : S.EdgeIdx_BAUGD) (k : S.ZeroIdx_BAUGC)
     (hρa : 80 / 3 * (S.zeroRadius_BAUGC k / T) < S.rho a.1) :
@@ -322,11 +283,6 @@ theorem not_zeroMeets_edge_BPE (hΛ : 0 ≤ Λ) (hΛΔ : 1000000 * Δ * Λ < 1 /
   rw [h3] at h1
   exact edgeClause_zero_meeting_absurd h1 h2 hρa
 
-/-- **(ZB*-int) at one window** (closed `zero_chain_PLN` + `EdgeStagePlanes_PLN.zero_block`): for a
-zero centre `k`, a preimage `p` of a point of `S₁` with `ρ(p) > 200R_k/T`, a cloud point `f(q)`
-(`q` in the threshold-`7` core of the reference `a`), radius preimages `r_y`, `r_x` of `f(q)`,
-`f(p)` and the contributor window (`σ ≤ ε/10000`): the zero block of `f(q)` and of `DΦ_a(η_a q)`
-vanish. -/
 theorem edge_zero_block_point_BPE (hΔ1 : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
     (hΛΔ : 1000000 * Δ * Λ < 1 / 100000) (hV : 0 ≤ V) (hβ1 : 0 < β 1) (hb : 0 < b)
     (hT : 1600 * (1000000 * Δ) ≤ T) (he : e < 1 / 40) {εc σ' : ℝ} (hε : 0 < εc)
@@ -376,7 +332,6 @@ theorem edge_zero_block_point_BPE (hΔ1 : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
       (actualSlotsV2_BAUGD S).stageCloudEnlarged 1 := by rw [hrx]; exact hp8
   have hry8 : (actualSlotsV2_BAUGD S).stageProj 1 (S.boundaryOriginalMap ry.val) ∈
       (actualSlotsV2_BAUGD S).stageCloudEnlarged 1 := by rw [hry]; exact hq8
-  -- the window radius is positive, the window distance is `≤ 88ε⁻¹·max`
   obtain ⟨z, hz1, hz2⟩ := hmeet
   have hrxp := S.rho_pos rx.val
   have h1 := mem_closedBall.mp hz1
@@ -393,7 +348,6 @@ theorem edge_zero_block_point_BPE (hΔ1 : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
     rw [hry, hrx]
     exact hwindow.2
   have hLs : 88 * εc⁻¹ * σ' ≤ 1 / 5 := edgeClause_window_scale hε hσε
-  -- CFS07 (MCb) and the two preimage ratios: `ρ(q) ≥ (27/125)ρ(p)`
   have hm := (S.edge_scale_ratio_BPE hΛ hΔ1 hΛΔ hV hβ1 hb hσ.le (by positivity) hLs hrx8 hry8
     hd).1
   have hpr1 := (S.edge_scale_ratio_BPE hΛ hΔ1 hΛΔ hV hβ1 hb (σ := 0) (L' := 0) le_rfl le_rfl
@@ -407,7 +361,6 @@ theorem edge_zero_block_point_BPE (hΔ1 : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
   refine ⟨?_, fun v => ?_⟩
   · rw [S.zeroBlockCLM_stageOne_BPE k q]
     exact S.interiorMapOn_zero_eq_zero_BPS hT0 he k hρq20
-  -- the zero support misses `D_a`: the model's zero block vanishes
   have hqa := (scale_mem_of_dist_lt_KC (ρ := fun x : W.pieceInterior ⊤ => S.rho x)
     S.family.lipschitz_scale hΛ hra hqd ((edgeClause_lambda_bounds hΛΔ).1.trans
       (by norm_num))).2

@@ -2,36 +2,24 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6KRouteLateP6
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6BcadCondP6M3
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6CondBridgeP6CD
 
-/-!
-# 条件形 K-route：driver 包装 + prefix 主形（O-CH11-P6COND G1，后缀 `_P6CD`）
-
-* `exists_subseq_htraced_extendAt_late_cond_P6CD`：P6LT driver 包装的条件形副本（G4′ driver）；
-* `false_of_selection_eventSlab_late_prefix_cond_P6CD`：P6LT prefix 主形的条件形副本——trace-local
-  `hwit / hderivK / hbcad` 只在已控深度（traced region 沿同一子列）取值，消掉 closed 主形的 (TR) 循环。
-由 build-logs/scratch/O-CH11-P6COND/mk_g1b.py 从 tracked 文本生成（证明体逐字，改动处见各 docstring）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
 namespace ObservedHistory
 
-/-- **`_P6CD`（`htraced`，条件形 driver）**：`exists_subseq_htraced_extendAt_late_P6LT` 的副本；末步换
-P6ANCH2 G4′ 条件 driver `exists_subseq_forall_depthExtendable_bcadC_P6L2`，`hwit` / `hbcad` 换条件形
-`hwitC` / `hbcadC`（driver binder 逐字），`hderivC` ⇐ 数据给的全局 `hderiv`（`hcondC_of_global_P6CD`）。 -/
 theorem exists_subseq_htraced_extendAt_late_cond_P6CD
     {Ctime : ℝ≥0} {phi : ℝ → ℝ}
     (hphi : Perelman.AdmissiblePinchingFunction phi)
@@ -164,7 +152,6 @@ theorem exists_subseq_htraced_extendAt_late_cond_P6CD
     (hcondC_of_global_P6CD Hs ts ys R
       (hderiv_of_extendAt_P6D2 hend hGi hat hts hqcan hslab hderG Hs ts ys R hHs hts')) hbcadC
 
-/-- 标量按 stage 指标搬运（`m = m'`、度量 `g = stageMetric m v`、`HEq` 点）。 -/
 private theorem scalar_congr_P6CD (H : ObservedHistory.{u}) {m m' : Fin (H.eventCount + 1)}
     (hm : m = m') (v : ℝ) (g : (H.stage m).Metric) (hg : g = H.stageMetric m v)
     (p : (H.stage m).Carrier) (p' : (H.stage m').Carrier) (hp : HEq p p') :
@@ -174,7 +161,6 @@ private theorem scalar_congr_P6CD (H : ObservedHistory.{u}) {m m' : Fin (H.event
   obtain rfl := eq_of_heq hp
   rfl
 
-/-- 基点标量：E（`K.eventPrefix j T`）层 = K 层（同实时刻、`HEq` 点）。 -/
 private theorem scalar_eq_of_eventPrefix_P6CD (K : RetainedCoreHistory.{u}) (j : Fin K.eventCount)
     {T : ℝ} (hjT : K.time j.castSucc < T) (hTj : T < K.time j.succ)
     (τ : Icc (0 : ℝ) (K.eventPrefix j T hjT hTj).toHistory.horizon)
@@ -193,10 +179,6 @@ private theorem scalar_eq_of_eventPrefix_P6CD (K : RetainedCoreHistory.{u}) (j :
   rw [hττ]
   exact scalar_congr_P6CD K.toHistory hidx τ' _ hmet p p' hp
 
-/-- **`_P6CD`（K-route 收口，条件形）**：`false_of_selection_eventSlab_late_prefix_P6LT` 的副本；
-`hwit / hderivK / hbcad` 换 K 层条件形 `hwitC / hderivKC / hbcadC`（traced `(2D, T, Kc)` 沿子列 `φ`）。
-driver 段经 E 层条件桥喂 `exists_subseq_htraced_extendAt_late_cond_P6CD`；P6D G2 段沿输出子列 `ψ` 取值：
-`hallK T`（全深度 `DepthExtendable`）在半径 `2D` 给 `Kc`，再喂条件形（`φ := ψ`）。其余逐字。 -/
 theorem false_of_selection_eventSlab_late_prefix_cond_P6CD :
     ∃ epsW : ℝ, 0 < epsW ∧ ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW →
     ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} →
@@ -357,7 +339,6 @@ theorem false_of_selection_eventSlab_late_prefix_cond_P6CD :
     w hr₀ hw hseed κ hκ ρnc hradii hkappa Phi hPhi hpinchK C1s C2s Cs Cq Ctr qs qd hqs hqd hwitC
     hderivKC hbcadC hsel
   subst hKh
-  -- E 层（`Hs n = (K n).eventPrefix (j n) (t n)`）的基点对象
   let Hs : ℕ → ObservedHistory.{u} := fun n =>
     ((K n).eventPrefix (j n) (t n) (hjt n) (htj n)).toHistory
   let ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon := fun n =>
@@ -373,7 +354,6 @@ theorem false_of_selection_eventSlab_late_prefix_cond_P6CD :
   have hys : ∀ n, HEq (ys n) (yG n) := fun n => (hysK n).trans (hyG n)
   have hHs' : ∀ n, Hs n = ((K n).eventPrefix (j n) (t n) (hjt n) (htj n)).toHistory :=
     fun _ => rfl
-  -- 1. P6D2 G3 在 E 上给 htraced（E 层 trace-local 前提由 G3 桥从 K 层拉回）
   obtain ⟨ψ, hψ, hall⟩ := exists_subseq_htraced_extendAt_late_cond_P6CD
     (H := fun n => (K n).prefixAt (j n).castSucc)
     (G := fun n => ((K n).toHistory.event (j n)).incoming)
@@ -385,10 +365,8 @@ theorem false_of_selection_eventSlab_late_prefix_cond_P6CD :
     (hkappa_seq_of_eventPrefix_P6M hHs' hσ' hysK hkappa) hε hεX hεN hqs
     (hwitC_seq_of_eventPrefix_P6CD hHs' hσ' hysK hwitC)
     (hbcadC_seq_of_eventPrefix_P6CD hHs' hσ' hysK hbcadC)
-  -- 2. htraced 回 K
   have hallK : ∀ T : ℝ, 0 < T → DepthExtendable (fun n => (K n).toHistory) σ y R ψ T :=
     fun T hT => depthExtendable_of_eventPrefix_P6M hHs' hσ' hysK (hall T hT)
-  -- 3. P6D G2 直接在 K 上
   have hR : ∀ n, 0 < R n := fun n => by
     rw [hRn n]
     exact (lt_of_lt_of_le (by positivity) (hqcan n)).trans (hqR n)
@@ -418,10 +396,9 @@ theorem false_of_selection_eventSlab_late_prefix_cond_P6CD :
       obtain ⟨Kc, hKc, hev⟩ := hallK T hT (2 * D) (by positivity)
       exact Filter.eventually_map.mp
         (hderivKC ψ hψ D T Kc hD hT hKc (Filter.eventually_map.mpr hev)))
-  -- 4. AD-good
   exact false_of_not_good_of_eventually_good_P6L hC1 hC2 hCt (fun m => (K (ψ m)).toHistory)
     (fun m => σ (ψ m)) (fun m => y (ψ m)) (fun m => hsel (ψ m)) ⟨ψ', hψ', hev⟩
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

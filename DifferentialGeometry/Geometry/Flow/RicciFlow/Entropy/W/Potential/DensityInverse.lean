@@ -2,7 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Potential.Defs
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.PDE.RicciFlow.Entropy
+namespace DifferentialGeometry.RicciFlow.Entropy
 
 variable {M : Type*}
 
@@ -19,4 +19,4 @@ theorem perelmanDensity_injective (n : ℕ) {tau : ℝ} (htau : 0 < tau) :
   have hh := congrArg (perelmanPotential n tau) h
   simpa only [potential_density n htau] using hh
 
-end DifferentialGeometry.PDE.RicciFlow.Entropy
+end DifferentialGeometry.RicciFlow.Entropy

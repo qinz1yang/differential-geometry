@@ -9,8 +9,8 @@ namespace DifferentialGeometry.Analysis.Spectral
 
 open Bundle
 open scoped Manifold ContDiff
-open DifferentialGeometry.PDE
-open DifferentialGeometry.PDE.DeTurck
+open DifferentialGeometry
+open DifferentialGeometry.RicciFlow.DeTurck
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -22,18 +22,18 @@ omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
 theorem deturck_ricci_rhs_linearization_at_g0 [I.Boundaryless]
     (g_bg g₀ : SmoothRiemannianMetric I M) :
-    ∃ σ : DifferentialGeometry.PDE.DeTurck.TensorSymbol (E := E) I M,
-      σ = DifferentialGeometry.PDE.DeTurck.isotropicSymbol
+    ∃ σ : DifferentialGeometry.RicciFlow.DeTurck.TensorSymbol (E := E) I M,
+      σ = DifferentialGeometry.RicciFlow.DeTurck.isotropicSymbol
             (E := E)
             (fun x : M => TangentSpace I x →ₗ[ℝ] TangentSpace I x →ₗ[ℝ] ℝ)
-            (DifferentialGeometry.PDE.DeTurck.deTurckSymbolCoeff (I := I) g₀) ∧
-      DifferentialGeometry.PDE.RicciFlow.HasPrincipalSymbol (I := I)
-        (DifferentialGeometry.PDE.RicciFlow.deTurckRicciRHS (I := I) g_bg)
+            (DifferentialGeometry.RicciFlow.DeTurck.deTurckSymbolCoeff (I := I) g₀) ∧
+      DifferentialGeometry.RicciFlow.HasPrincipalSymbol (I := I)
+        (DifferentialGeometry.RicciFlow.deTurckRicciRHS (I := I) g_bg)
         g₀ σ :=
-  ⟨DifferentialGeometry.PDE.DeTurck.isotropicSymbol
+  ⟨DifferentialGeometry.RicciFlow.DeTurck.isotropicSymbol
       (E := E)
       (fun x : M => TangentSpace I x →ₗ[ℝ] TangentSpace I x →ₗ[ℝ] ℝ)
-      (DifferentialGeometry.PDE.DeTurck.deTurckSymbolCoeff (I := I) g₀),
+      (DifferentialGeometry.RicciFlow.DeTurck.deTurckSymbolCoeff (I := I) g₀),
     rfl,
     DifferentialGeometry.Analysis.Parabolic.deTurckRicciRHS_hasPrincipalSymbol_at_self g₀ g_bg⟩
 

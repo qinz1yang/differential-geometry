@@ -1,23 +1,18 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.BoundaryCappingCommutation
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgerySeamOrientation
-
-/-!
-Actual relative sphere capping preserves the induced torus collar orientations and physical gluing.
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgerySeamOrientation
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Filter TopologicalSpace
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert
-open GC.Endpoint.CompactCarrier GC.GraphManifold.TorusPairing
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry.Topology.ThreeManifold.CompactCarrier DifferentialGeometry.Topology.ThreeManifold.GraphManifold.TorusPairing
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 set_option backward.isDefEq.respectTransparency false in
 private theorem cappingCollarPullback_comp {C Q : CompactCarrier.{u}}
@@ -108,7 +103,7 @@ private theorem cappingMatchedCollar_source {C : CompactCarrier.{u}}
   rfl
 
 private def cappingHalfPoint : surgeryHalfDomain :=
-  ⟨(torusBase, halfPoint (1 / 2) (by norm_num)), by
+  ⟨(torusBase, halfSpacePoint (1 / 2) (by norm_num)), by
     change (1 / 2 : ℝ) < 1
     norm_num⟩
 
@@ -317,7 +312,6 @@ theorem boundaryCapping_reverses
   exact hleft1.symm.trans (hleft0.trans (h.trans
     (congrArg Neg.neg (hright0.symm.trans (hc.trans hright1)))))
 
-
 def boundaryCappingCorePuncture_of_reverses
     (hrev0 : ReversesBoundaryOrientation (withBoundarySum C1 C2 hC1 hC2)
       (boundaryPortLeftCollar C1 C2 hC1 hC2 E1)
@@ -329,6 +323,5 @@ def boundaryCappingCorePuncture_of_reverses
   boundaryCappingCorePunctureHomeomorph C1 C2 Q2 hC1 hC2 hQ2 B ht K E1 f hrev0
     (boundaryCapping_reverses C1 C2 Q2 hC1 hC2 hQ2 B ht K E1 f hrev0)
 
-
 end RelativeSphereCapping
-end GC.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

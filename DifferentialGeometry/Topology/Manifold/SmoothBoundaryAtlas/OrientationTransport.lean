@@ -89,7 +89,6 @@ theorem orientation_map_of_ambient_germ
   rw [DifferentialGeometry.VectorBundle.map_orientation_trans_between, hlin]
   rw [← DifferentialGeometry.VectorBundle.map_orientation_trans_between, hC, hD, hG]
 
-
 theorem orientation_map_of_open_ambient_germ
     (O : ManifoldOrientation I M n) (P : ManifoldOrientation J N n)
     (f : K → L) (U : TopologicalSpace.Opens M) (g : U → N) (x : K) (hx : x.val ∈ U)

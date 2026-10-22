@@ -8,7 +8,7 @@ open Bundle Manifold Set MeasureTheory
 open scoped Manifold ContDiff Topology ENNReal
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -16,7 +16,6 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
 namespace CurveMap
-
 
 def arcLength (c : CurveMap M) (g : ℝ → SmoothRiemannianMetric I M) (p q t : ℝ) : ℝ :=
   ∫ x in p..q, c.speed g x t
@@ -619,4 +618,4 @@ theorem rfs_csf_good_times (B : RicciBackground (I := I) (M := M) D a b)
         (min K.radius (K.delta ^ 2 / threshold)) ^ 2 / 2 ≤ t - tstar) (m + 1)
       simpa only [Nat.cast_add, Nat.cast_one] using hpow
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening

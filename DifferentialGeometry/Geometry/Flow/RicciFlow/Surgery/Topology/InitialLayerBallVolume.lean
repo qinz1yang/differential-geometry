@@ -8,16 +8,13 @@ open Set
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 open private ObservedHistory.ball_volume_lower_bound_of_closedSlab_stage_zero from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.InitialLayerNoncollapsing
 
-/-- Every ball below the prescribed radius ceiling has a uniform volume bound in
-an initial smooth layer. The layer is chosen before the history, and no parabolic
-backward-time condition or cutoff-model class is required. -/
 theorem exists_initial_layer_all_ball_volume_lower_bound
     (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric)
     {ρmax : ℝ} (hρmax : 0 < ρmax) :
@@ -75,6 +72,6 @@ theorem exists_initial_layer_all_ball_volume_lower_bound
     _ ≤ _ := hv
     _ ≤ _ := MeasureTheory.measure_mono (riemannianBallOf_mono _ _ hmr)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end

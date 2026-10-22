@@ -2,18 +2,19 @@ import DifferentialGeometry.Topology.VanKampen.FreeFactors.FiniteCollarFreeFacto
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildCapGroups
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutCapFreeFactor
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildCoreSimplyConnected
+
 set_option autoImplicit false
 noncomputable section
 open Set DifferentialGeometry.Topology
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-namespace GC.Surgery
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery
 universe u
 
 theorem puncturedCore_componentIn_freeFactor {M : Type u} [TopologicalSpace M]
     [T2Space M] [ConnectedSpace M] [LocallyPathConnectedSpace M]
     (T : TubeSystem M) (hopen : ∀ a, IsOpen (T.removedBand a))
     {x : M} (hx : x ∈ T.puncturedCore) :
-    GC.Group.IsFreeFactor
+    DifferentialGeometry.GroupTheory.IsFreeFactor
       (FundamentalGroup ↥(connectedComponentIn T.puncturedCore x)
         ⟨x, mem_connectedComponentIn hx⟩) (FundamentalGroup M x) := by
   let : SimplyConnectedSpace (Sphere 2) := sphereTwoSimplyConnectedSpace
@@ -22,7 +23,7 @@ theorem puncturedCore_componentIn_freeFactor {M : Type u} [TopologicalSpace M]
       T.tube a (y, (⟨0, by norm_num⟩ : Icc (-2 : ℝ) 2))))ᶜ = T.puncturedCore := by
     rw [T.puncturedCore_eq_compl_iUnion_middleSphereCollar_zero_range hopen]
     simp only [T.middleSphereCollar_zero]
-  have h := GC.Topology.isFreeFactor_compl_iUnion c
+  have h := DifferentialGeometry.Topology.isFreeFactor_compl_iUnion c
     (T.pairwise_disjoint_middleSphereCollar_range hopen) (x := x) (by rw [he]; exact hx)
   let E := Homeomorph.setCongr (congrArg (fun A : Set M => connectedComponentIn A x) he)
   let z := (⟨x, mem_connectedComponentIn (show x ∈ _ from he.symm ▸ hx)⟩ :
@@ -34,7 +35,7 @@ theorem puncturedCore_componentIn_freeFactor {M : Type u} [TopologicalSpace M]
 theorem puncturedCore_componentCarrier_freeFactor {M : Type u} [TopologicalSpace M]
     [T2Space M] [ConnectedSpace M] [LocallyPathConnectedSpace M]
     (T : TubeSystem M) (hopen : ∀ a, IsOpen (T.removedBand a)) (x : T.puncturedCore) :
-    GC.Group.IsFreeFactor
+    DifferentialGeometry.GroupTheory.IsFreeFactor
       (FundamentalGroup (ComponentCarrier (ConnectedComponents.mk x)) ⟨x, rfl⟩)
       (FundamentalGroup M x.val) := by
   have he : ({y : T.puncturedCore | ConnectedComponents.mk y = ConnectedComponents.mk x} :
@@ -50,7 +51,7 @@ theorem child_freeFactor_parent {P Q D N : OrientedThreeStage.{u}}
     (E : SmoothCutCapTransition P Q D N) (c : ConnectedComponents Q.Carrier)
     (z : E.trace.tubes.puncturedCoreComponent (E.childCoreComponent c))
     (y : E.ChildCarrier c) :
-    GC.Group.IsFreeFactor (FundamentalGroup (E.ChildCarrier c) y)
+    DifferentialGeometry.GroupTheory.IsFreeFactor (FundamentalGroup (E.ChildCarrier c) y)
       (FundamentalGroup (P.component (E.childParent c)).Carrier
         ⟨z.val.val, E.puncturedCoreComponent_mem_parent c z⟩) := by
   let : LocallyPathConnectedSpace P.Carrier :=
@@ -70,7 +71,7 @@ theorem child_freeFactor_parent {P Q D N : OrientedThreeStage.{u}}
 
 theorem smooth_retained_freeFactor {P Q D N : OrientedThreeStage.{u}}
     (E : SmoothCutCapTransition P Q D N) (q : Q.Carrier) :
-    ∃ p : P.Carrier, GC.Group.IsFreeFactor (FundamentalGroup Q.Carrier q)
+    ∃ p : P.Carrier, DifferentialGeometry.GroupTheory.IsFreeFactor (FundamentalGroup Q.Carrier q)
       (FundamentalGroup P.Carrier p) := by
   let c := ConnectedComponents.mk q
   let H := E.trace.tubes.puncturedCoreComponentHomotopyEquivCoreComponent
@@ -85,4 +86,4 @@ theorem smooth_retained_freeFactor {P Q D N : OrientedThreeStage.{u}}
     ⟨z.val.val, E.puncturedCoreComponent_mem_parent c z⟩
   exact ⟨z.val.val, h.congr a b⟩
 
-end GC.Surgery
+end DifferentialGeometry.RicciFlow.Surgery

@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.SmoothCylinder
 import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere.QuotientCoordinateFibers
-import DifferentialGeometry.Topology.Manifold.LatticeQuotient
+import DifferentialGeometry.Topology.Manifold.LatticeQuotientPortHGI
 
 noncomputable section
 

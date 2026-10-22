@@ -1,12 +1,5 @@
 import DifferentialGeometry.Geometry.Exponential.FiniteMetric.UniformNormalCharts
 
-/-!
-# Infinitesimal distances for a finite-regularity Riemannian metric
-
-The actual finite normal chart identifies first-order distance with the metric norm. Exact
-local distance equality between differentiable maps therefore preserves their metric pairings.
--/
-
 set_option autoImplicit false
 
 noncomputable section

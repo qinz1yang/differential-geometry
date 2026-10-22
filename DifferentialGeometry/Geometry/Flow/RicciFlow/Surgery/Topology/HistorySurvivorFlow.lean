@@ -11,7 +11,7 @@ open Set Filter Manifold Bundle
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 variable (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
@@ -157,7 +157,7 @@ theorem backwardSurvivorClosedSlab_isSolutionOn
   intro t ht x v w
   exact (H.backwardSurvivorSlabMetric_hasDerivAt first last hle i hf hl ht x v w).hasDerivWithinAt
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 end
 
@@ -167,7 +167,7 @@ open Set Bundle
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 variable (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hlt : first < last)
@@ -296,7 +296,7 @@ theorem exists_backwardSurvivor_isSolutionOn :
     · change Ioo _ _ ⊆ Ioo _ _
       simp only [hstart, hend, Set.Subset.rfl]
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 end
 
@@ -308,7 +308,7 @@ open Set Manifold Bundle TopologicalSpace
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 
@@ -478,7 +478,7 @@ theorem backwardSurvivorTerminalFaceClosedSlab_isSolutionOn :
   intro t ht x v w
   exact (H.backwardSurvivorTerminalFaceMetric_hasDerivAt first i hle ht x v w).hasDerivWithinAt
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 end
 
@@ -488,7 +488,7 @@ open Set Manifold Bundle
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 variable (H : ObservedHistory.{u}) (first : Fin (H.eventCount + 1))
@@ -597,16 +597,15 @@ theorem exists_backwardSurvivorTerminal_isSolutionOn :
         hL hR hpdeL hpdeR hmatch
     · exact isSolutionOn_ite_of_ricciFlow gL gR ha hb hL hR hpdeL hpdeR hmatch
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 end
-
 
 noncomputable section
 open Manifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 variable (H : ObservedHistory.{u}) (first last₁ last₂ : Fin (H.eventCount + 1))
@@ -664,17 +663,15 @@ theorem localPullMetric_backwardSurvivorTerminalFaceMetric_eq_slab_of_initial_eq
   · exact DifferentialGeometry.isLocalDiffeomorph_comp
       (H.backwardSurvivorTerminalFaceMap_isLocalDiffeomorph first i hf) hF₁
 
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 end
-
 
 noncomputable section
 
 open Manifold TopologicalSpace
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 variable (H : ObservedHistory.{u}) {first next last : Fin (H.eventCount + 1)}
@@ -700,6 +697,6 @@ theorem localPullMetric_backwardSurvivorSlabMetric_restrictFirst
   simp only [localPullMetric_inner, backwardSurvivorSlabMetric_inner]
   rw [heq]
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 end

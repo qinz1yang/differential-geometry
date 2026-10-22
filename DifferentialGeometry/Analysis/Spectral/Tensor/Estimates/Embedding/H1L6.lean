@@ -4,6 +4,7 @@ import DifferentialGeometry.Analysis.Spectral.Tensor.NormEstimates.TensorCompone
 import DifferentialGeometry.Analysis.Sobolev.Manifold.Embedding.Subcritical
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.L2
 import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Inner
+
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq
   riemannianFiberNormSq_eq_tensorInnerPointwise)
 open DifferentialGeometry.Analysis.Sobolev.HebeyBlock

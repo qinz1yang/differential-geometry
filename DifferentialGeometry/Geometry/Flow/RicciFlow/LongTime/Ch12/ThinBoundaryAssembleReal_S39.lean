@@ -4,25 +4,15 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ThinBoundaryMe
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ThinBoundaryAssemble
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.CutMetricPullback_S25
 
-/-!
-# CH12-S39 G2a: `NearlyCuspidalBoundary` of a block of the real cut from collar data in `M`
-
-For the cut presentation of a collared torus family `F` in `M`, a block `j` owning no left torus,
-and for every `i` a collar `φ i : CuspHalfSpace → M.Carrier` (agreeing with `F.collar i` below height 1,
-avoiding all closed slabs above, an embedding/immersion with `g`-error `≤ δ` against a cusp `H i` of
-torus diameter `≤ D₀`): the block has a `NearlyCuspidalBoundary` of size `max δ (√(1+δ) D₀)` for the
-induced cut metric.  Slice-specific producer facts are in the next group.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry.Hyperbolic
-  DifferentialGeometry.Geometry.Collapse GC.Endpoint GC.Topology
+  DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -36,7 +26,6 @@ section Lift
 variable {M : ConnectedClosedOrientedManifold.{u} 3} (F : CollaredTorusFamily_C2a M.Carrier)
   (j : Fin (cutPresentation_S12 M F).toTorusDecomposition.components.count)
 
-/-- The lift of a collar `φ i` to the block `j` which owns the torus `σ_i(·, 1/2)`. -/
 theorem exists_blockLift_S39 (i : Fin F.count) (φ : CuspHalfSpace → M.Carrier)
     (hcol : ∀ p : CuspHalfSpace, p.2.val 0 < 1 → φ p = F.collar i (p.1, p.2.val 0))
     (hout : ∀ p ∈ cuspDomain, 1 ≤ p.2.val 0 →
@@ -80,8 +69,6 @@ end Lift
 
 section Generic
 
-/-- **Generic assembly over an index type.** Collars `L' i` with disjoint height-zero slices covering
-`∂W` give a `NearlyCuspidalBoundary`. -/
 theorem ncb_of_lifts_S39 {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier}
     {K : ℕ} {δ : ℝ} (D₀ : ℝ) (hD₀ : 0 ≤ D₀) {ι : Type} [Finite ι] [Nonempty ι]
     (H : ι → HyperbolicCusp) (L' : ι → CuspHalfSpace → W.Carrier)
@@ -118,14 +105,12 @@ section Main
 variable {M : ConnectedClosedOrientedManifold.{u} 3} (F : CollaredTorusFamily_C2a M.Carrier)
   (j : Fin (cutPresentation_S12 M F).toTorusDecomposition.components.count)
 
-/-- Right tori `σ_i(·, 1/2)` owned by the block `j`. -/
 abbrev ownedIdx_S39 : Type :=
   {i : Fin F.count // ∃ t, (sideTorus_C2a F i hR_C2a t :
         (cutPresentation_S12 M F).toTorusDecomposition.carrier.Carrier) ∈
       ((cutPresentation_S12 M F).toTorusDecomposition.components.piece j :
         Set (cutPresentation_S12 M F).toTorusDecomposition.carrier.Carrier)}
 
-/-- **G2a (generic assembly).** See the module docstring. -/
 theorem nearlyCuspidal_of_collars_S39
     (g : SmoothRiemannianMetric (𝓡 3) M.Carrier) (K : ℕ) (δ D₀ : ℝ) (hD₀ : 0 ≤ D₀)
     (hnoleft : ∀ x : ((cutPresentation_S12 M F).toTorusDecomposition.component j).Carrier,
@@ -197,4 +182,4 @@ theorem nearlyCuspidal_of_collars_S39
 
 end Main
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

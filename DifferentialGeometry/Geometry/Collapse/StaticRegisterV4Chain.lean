@@ -1,37 +1,13 @@
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainCaps
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainRow
 
-/-!
-# Register V4 yields the GAF02 chain on its OWN stage data
-
-Lane C14-REG-CHAIN (review 66, D66-2/D66-3/D66-5). For every threshold strategy `U` of register V4
-on `earlyDataSharedV4 K` there is a strategy `U'` refining it (the chain caps,
-`ClosedThresholdsV4.withChainCaps_RGC`, with FC27's three test thresholds chosen as functions of the
-earlier register values) such that at EVERY register `R` of EVERY strategy below `U'`, on every
-packet of the final family at exactly the register's values (with `0 ≤ ε_r < ε₀` and
-`20Λ_z ≤ T₀Low`, the realization's prefix facts), every selection of original preimages carries a
-chain object
-
-`C : Gaf02Chain P K (Ξ_j(Γ_j)) Γ Σ e c (stageCwAt_V4C R.stage)`, `C.sel = sel`,
-
-whose numbers ARE the register's stage values (by its type: `Ξ_j = Ξ_j(Γ_j)` of the register's
-modulus, `Γ = R.stage.Γ`, `Σ = R.stage.Sig`, `e = R.stage.e`, `c = R.stage.c`, and the PR10 weight
-constants `c_w^{(j)} = stageCwAt_V4C R.stage j`), whose `numbers` field is
-`ClosedStage.chain_numbers_RGC` (the register's own inequalities, no second GAF01 choice), whose
-planes are FC27's tests at `(Γ_j, Σ_j, e_j)` and whose slots are the native outputs of
-`earlyDataSharedV4_stageOutput_C15` at the register's `Ξ_j(Γ_j)` (`ClosedStage.stageOutput_RGC`).
-No independent `gaf02_chain_row_GAF8` call is spliced to the register.
-
-* `exists_chainStrategy_RGC K U`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -42,7 +18,6 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-/-- **Register V4 yields the chain** (see the module header). -/
 theorem exists_chainStrategy_RGC (K : ℕ) (U : ClosedThresholdsV4 (earlyDataSharedV4 K)) :
     ∃ U' : ClosedThresholdsV4 (earlyDataSharedV4 K), ClosedStrategyRefinesV4 U' U ∧
       ∀ T : ClosedThresholdsV4 (earlyDataSharedV4 K), ClosedStrategyBelowV4 T U' →
@@ -69,7 +44,6 @@ theorem exists_chainStrategy_RGC (K : ℕ) (U : ClosedThresholdsV4 (earlyDataSha
             R.stage.c (stageCwAt_V4C R.stage),
           C.sel = sel := by
   classical
-  -- FC27's first test at `(Γ₀, Σ₀, e₀, ν)`
   have hfirst := fun (st : ClosedStage (earlyDataSharedV4 K)) (ν : ℝ) (hν : 0 < ν)
       (hν1 : ν < 1) =>
     fc27_first_test_pps_GAF5 (st.chain_ranges_RGC 0).1 (st.chain_ranges_RGC 0).2.1
@@ -79,7 +53,6 @@ theorem exists_chainStrategy_RGC (K : ℕ) (U : ClosedThresholdsV4 (earlyDataSha
   choose! σf hσ hσ1 hfirst' using hfirst
   choose! η₂f γ₀f ηcf θf hη₂ hγ₀ hηc hθ hθ1 hrow1 using hfirst'
   choose! η₁f hη₁ hrow1' using hrow1
-  -- FC27's edge test at `(Γ₁, Σ₁, e₁, Δ, β₂)`
   have hedge := fun (st : ClosedStage (earlyDataSharedV4 K)) (Δ β₂ : ℝ) (hΔ : 1 ≤ Δ)
       (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1 / 1000000) =>
     fc27_edge_test_pp_GAF4 (Γ := st.Γ 1) (Sg := st.Sig 1) (eg := st.e 1) hΔ hβ₂ hβ₂1
@@ -90,7 +63,6 @@ theorem exists_chainStrategy_RGC (K : ℕ) (U : ClosedThresholdsV4 (earlyDataSha
         (lt_min (st.chain_ranges_RGC 1).2.2.2.2.2.2.2.1
           (st.chain_ranges_RGC 1).2.2.2.2.2.2.2.2.1))
   choose! Lc₁f η₀₁f hLc₁ hη₀₁ hrowE using hedge
-  -- FC27's slim test at `(Γ₂, Σ₂, e₂, Δ, β₂)`
   have hslim := fun (st : ClosedStage (earlyDataSharedV4 K)) (Δ β₂ : ℝ) (hΔ : 1 ≤ Δ)
       (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1) =>
     fc27_slim_test_pp_C14_GAF4 (Γ := st.Γ 2) (sg := st.Sig 2) (eg := st.e 2) hΔ hβ₂ hβ₂1
@@ -102,7 +74,6 @@ theorem exists_chainStrategy_RGC (K : ℕ) (U : ClosedThresholdsV4 (earlyDataSha
   refine ⟨U.withChainCaps_RGC σf η₂f γ₀f ηcf θf η₁f Lc₁f η₀₁f θsf Lc₂f η₀₂f,
     U.withChainCaps_refines_RGC _ _ _ _ _ _ _ _ _ _ _, ?_⟩
   intro T hT R X _ _ _ _ g hmetric ρ hρ Kf δ εr Λz P hεr0 hεr hΛz sel hsel
-  -- the register's arguments
   have hβ₃ := R.later.β₃_pos
   have hβ₃1 : R.later.excl.β₃ < 1 :=
     R.later.β₃_lt.trans_le (hT.lc18_le.trans (min_le_right _ _))
@@ -118,7 +89,6 @@ theorem exists_chainStrategy_RGC (K : ℕ) (U : ClosedThresholdsV4 (earlyDataSha
     norm_num at this ⊢
     exact this
   have hβ₂1 : R.later.excl.β₂ < 1 := by linarith only [hβ₂a]
-  -- the thresholds at the register
   have hσR := hσ R.stage _ hν hν1
   obtain ⟨-, hσβ, hηβ, hγγ, hγcγ, hγc1, hβcη, herr, hμc, hbη, hβ₁η, hσT, hL₁T, hL₂T⟩ :=
     ClosedRegisterV4.chainCaps_RGC hT R hσR (hη₂ R.stage _ hν hν1) (hγ₀ R.stage _ hν hν1)
@@ -138,7 +108,6 @@ theorem exists_chainStrategy_RGC (K : ℕ) (U : ClosedThresholdsV4 (earlyDataSha
   obtain ⟨-, -, hε₀θ, -, -, -, hε₀E, -, -, -, hε₀S⟩ :=
     lt_of_lt_chainErrCap_RGC (herr R.later.err.co.ε₀ (by simp))
   obtain ⟨hμθ, hμE⟩ := mul_lt_of_lt_chainSectionCap_RGC hΔ0 hμc
-  -- register facts used by the tests
   have hΛ : 0 ≤ R.later.scale.Λ := R.later.Λ_pos.le
   have hμ : R.later.err.bd.μ ≤ 1 / 100 := by linarith only [R.later.μ_lt_VAL6]
   have hτ : R.later.err.bd.τ ≤ 1 / 100 := by linarith only [R.later.τ_lt_VAL6]
@@ -183,7 +152,6 @@ theorem exists_chainStrategy_RGC (K : ℕ) (U : ClosedThresholdsV4 (earlyDataSha
     have := R.later.s_lt_audit_VAL6
     norm_num at this ⊢
     exact this
-  -- the three stage tests on `P`
   obtain ⟨plane₀, hp₀⟩ := hrow1' R.stage _ hν hν1 _ hΔ1200 P hΛ hμ hτ h4 h5 he₀ hT₀
     R.later.ε_pos.le hε1.le R.later.qe_pos.le hqeθ.le hμθ.le hβ3 hβ3' hβ2σ hβ2η hγγ
     R.later.γc_pos hγcγ hβcη (hbη.trans_le (min_le_left _ _)).le hβ1η₁ R.later.qs_pos hqsθ.le
@@ -204,7 +172,6 @@ theorem exists_chainStrategy_RGC (K : ℕ) (U : ClosedThresholdsV4 (earlyDataSha
     R.later.split.V R.later.err.co.ve R.later.err.co.ζ Λz P
     R.β_two_VAL6 hβ1η₀₂ (hL₂T.trans hT₀L) hΛ h4 he₀ hT₀ hΛzT R.later.qs_pos hqsS hveS
     R.later.ζ_pos hζS hζΔ' (hεr.trans hε₀S)
-  -- the three native outputs at the register's `Ξ_j(Γ_j)` and `c_w^{(j)}`
   have he8 : R.later.err.co.e₀ ≤ 1 / 8 := by linarith only [he₀]
   have O₀ := (R.stage.stageOutput_RGC 0 P hΛ hΔ1 hμ hτ he8 h4 (sel 0) (hsel 0) plane₀
     (fun x hx => (hp₀.1 x hx).1) (hp₀.2.1 (sel 0) (hsel 0))).some

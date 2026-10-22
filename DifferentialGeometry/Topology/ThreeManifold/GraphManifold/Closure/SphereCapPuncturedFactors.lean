@@ -1,22 +1,17 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.SphereCapComponents
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.SphereCappingCore
 
-/-!
-Each actual capped component recovers its original cut component after removal of the same
-open cap balls. The whole homeomorphism retains the literal core map and its inverse square.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.MixedBoundaryCertificate
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.MixedBoundaryCertificate
 
 variable {C : CompactCarrier.{u}} (B : MixedBoundaryCertificate C) (D : C.Components)
 
@@ -73,4 +68,4 @@ theorem sphereCapPuncturedFactorHomeomorph_symm_apply (j : Fin D.count)
     B.sphereCapCore ((B.sphereCapPuncturedFactorHomeomorph D j).symm x).val = x.val :=
   B.puncturedFactorInverse_square D j x
 
-end GC.GraphManifold.MixedBoundaryCertificate
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.MixedBoundaryCertificate

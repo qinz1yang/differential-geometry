@@ -14,11 +14,10 @@ import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.WeakSolution.Weak
 import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.Bootstrap.BootstrapSource
 import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.DirichletForm.RotatedTestSection
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Product.Scalar
+
 open DifferentialGeometry.Geometry.Curvature
 
-
 noncomputable section
-
 
 open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal NNReal BigOperators
@@ -586,7 +585,6 @@ private lemma principalIntegrand_eigenvectorPouApprox_eqOn
       rw [hu_partial_zero k]; ring
     rw [hLHS_zero, hRHS_zero]
 
-
 omit [CompleteSpace E] in
 private lemma bilin_eigenvectorPouApprox_eq_sum
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
@@ -694,7 +692,6 @@ private lemma bilin_eigenvectorPouApprox_eq_sum
         euclidPartial (E := E) l ψ y from (euclidPartial_def _ _ _).symm]
     exact mul_right_comm _ _ _
   rw [hbilin_eq, hPI_volume_to_target, hPI_target_eq, hreorg]
-
 
 omit [CompleteSpace E] in
 lemma bilin_eigenvectorPouApprox_tendsto

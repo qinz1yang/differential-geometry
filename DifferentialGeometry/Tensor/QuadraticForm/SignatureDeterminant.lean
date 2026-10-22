@@ -9,14 +9,11 @@ open scoped BigOperators
 namespace DifferentialGeometry.QuadraticForm
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-
 def operatorForm (T : E →ₗ[ℝ] E) : QuadraticForm ℝ E :=
   LinearMap.BilinMap.toQuadraticMap ((innerₗ E).comp T)
 
-
 theorem operatorForm_apply (T : E →ₗ[ℝ] E) (x : E) :
     operatorForm T x = inner ℝ (T x) x := rfl
-
 
 theorem associated_operatorForm {T : E →ₗ[ℝ] E} (hT : T.IsSymmetric) :
     QuadraticMap.associated (operatorForm T) = (innerₗ E).comp T := by
@@ -26,7 +23,6 @@ theorem associated_operatorForm {T : E →ₗ[ℝ] E} (hT : T.IsSymmetric) :
   rw [hT x y, real_inner_comm]
 
 variable [FiniteDimensional ℝ E]
-
 
 theorem operatorForm_separatingLeft_iff {T : E →ₗ[ℝ] E} (hT : T.IsSymmetric) :
     (QuadraticMap.associated (operatorForm T)).SeparatingLeft ↔ T.det ≠ 0 := by
@@ -41,7 +37,6 @@ theorem operatorForm_separatingLeft_iff {T : E →ₗ[ℝ] E} (hT : T.IsSymmetri
   · intro h x hx
     apply h x
     exact (inner_self_eq_zero (𝕜 := ℝ)).mp (hx (T x))
-
 
 theorem operatorForm_equivalent_eigenvalues {T : E →ₗ[ℝ] E} (hT : T.IsSymmetric) :
     QuadraticMap.Equivalent (operatorForm T)
@@ -60,7 +55,6 @@ theorem operatorForm_equivalent_eigenvalues {T : E →ₗ[ℝ] E} (hT : T.IsSymm
     ((hT.eigenvectorBasis rfl).repr x) i *
       (hT.eigenvalues rfl i * ((hT.eigenvectorBasis rfl).repr x) i)
   ring
-
 
 theorem operatorForm_sigNeg {T : E →ₗ[ℝ] E} (hT : T.IsSymmetric) :
     _root_.sigNeg (operatorForm T) = {i | hT.eigenvalues rfl i < 0}.ncard :=
@@ -82,7 +76,6 @@ private theorem sign_prod {ι : Type*} (s : Finset ι) (w : ι → ℝ)
     · simp [hn, Finset.filter_insert, ha, pow_succ, mul_comm]
     · have hp : 0 < w a := lt_of_le_of_ne (le_of_not_gt hn) (Ne.symm haw)
       simp [hp, hn, Finset.filter_insert]
-
 
 theorem sign_det_eq_neg_one_pow_sigNeg {T : E →ₗ[ℝ] E}
     (hT : T.IsSymmetric) (hdet : LinearMap.det T ≠ 0) :

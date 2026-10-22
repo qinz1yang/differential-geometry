@@ -9,11 +9,11 @@ noncomputable section
 open Bundle Filter Set
 open scoped Manifold ContDiff Topology NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature (RealTimeInterval)
 open DifferentialGeometry.Geometry.Riemannian (IsMetricNorm)
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology (ThreeSpace)
+open DifferentialGeometry.RicciFlow.Surgery.Topology (ThreeSpace)
 open DifferentialGeometry.Topology.SphereSeparation (axialZero)
 open KappaSolutions (SpatialNeckSphere SpatialNeckWitness SpatialNeckSideData StrongNeckWitness
   spatialNeckBuffer spatialNeckCentralDomain spatialNeckControlEpsilon)
@@ -70,4 +70,4 @@ theorem exists_strongNeck_compactSide_contains_compact_of_disjoint_escaping_fami
   rw [hside]
   exact hn
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

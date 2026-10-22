@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventDistanceScalar
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapPhysicalScalarGlue
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapPhysicalScalarGluePortC11P
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventSurvivorMap
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.CanonicalCapChart
 import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteFullWitnessMap
@@ -10,38 +10,6 @@ import DifferentialGeometry.Geometry.Metric.CurveVariation.Distance
 import DifferentialGeometry.Geometry.Metric.Distance.Neighborhood
 import DifferentialGeometry.Geometry.Metric.Euclidean
 
-/-!
-# S-CH11-FIX7 port of astra `FiniteOutputDistanceScalar`（`PortC11P`）
-
-来源：donor `FiniteOutputDistanceScalar.lean`（Jui-Hui `chapter11-astra` @ `a73e4bdbfd`）。
-donor 文本在本树有若干 elaboration error（`CapPhysicalScalarGlue` 落地后暴露）；本 port 只做
-elaboration 层面修补（no statement / definition / proof idea altered）：
-* namespace 开头加 `attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace` 与 file-local `Nonempty (Sphere 2)` 实例（同
-  `NeckAnnulusControl` / `CapSeamScalarGlue` 的 port；本树里这两个 Tensor0S 实例是全局的，抢在
-  Riemannian bundle 实例前面，`InnerProductSpace ℝ (TangentSpace ThreeModel x)` 综合失败）。
-* `hsource ▸ …`（`hmetric` 的实参与 `hxW`）：`▸` 的目标是 `Opens` 成员，找不到等式两端，
-  改 `by rw [hsource] at …; exact …`。`hUclosed`：`fun _ hy => hy.le` 改成带 `show` 的 `.le`。
-* 若干 `simpa only [...] using X`（`htrunc` / `hinv` / `hret` / `hwin` / `hvalue` 收尾 /
-  `hcenter` / 最后的 `h`）：simp 之后类型只差 let / `Sum.rec` / `Carrier` 展开，改成
-  `have h := X; simp only [...] at h; exact h`。`windowMap_eq_capChart` 的 `rw` 改
-  `rw [show … from …]`；`mul_le_mul_right'` 改 `mul_le_mul' … le_rfl`；`hxwindow` 的 `linarith`
-  先把 `x.property` 落成原子形；`hclosedWindow` 里 `let := radialCapAttachmentChartedSpace …`
-  （`finiteCapFullInsertionDiffeomorph_symm_cap` 要求）。
-* 全局化的最后一步里 `U : Opens Ret` 写成 `(U : Set ↥Ret)`。
-* heartbeat（donor 主定理 `exists_uniform_finite_output_distance_scalar` 约 240 行，单声明
-  1.4M heartbeat > 200000；不加 `set_option`，拆声明）：把证明按块抽成五个 `private theorem`，
-  主定理陈述不变、证明变成这些块的组合：
-  `fods_closed_window`（`hclosedWindow`）、`fods_boundary_scalar`（`hboundary` + 商上的标量
-  `Gfull`）、`fods_collar_value`（`hGcollar`，对一般 `E` 陈述）、`fods_local_patch`（`hGloc`
-  的 cap 一支，对一般 `E` 陈述）、`fods_global_of_local`（最后的 Riemannian 距离全局化）。
-  证明体逐行取自 donor，只有：`rw [hw]`（motive 太大，单步 840k heartbeat）换成
-  `congrArg (fun y => …) hw`；`obtain … := <term>` 换成 `have h := <term>; obtain … := h`
-  （单步 163k → 6k）。`[Fintype ι]` 在 helper 陈述里写成 `[Finite ι]`（只在证明里用到，
-  `unusedFintypeInType`）；helper 里的 `letI` 写成 `let`（haveILetI）。
-原路径 `FiniteOutputDistanceScalar` 是只 import 本文件的 re-export shim。
--/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -51,7 +19,7 @@ open DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.S
 open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Topology.Manifold.Attachment
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -179,8 +147,6 @@ private theorem local_distance_scalar_bound_on_old_interior
         simp only [ENNReal.ofReal_one, one_mul] at hinv
         exact hinv)
 
-/-- Descent along the literal generating relation; the actual scalar data and
-boundary agreement are supplied by the finite construction below. -/
 private theorem exists_scalar_on_finite_quotient
     {ι M : Type*} {precision : ι → ℝ} {L : ℝ}
     (hL : 0 < L) (hδ : ∀ i, 0 < precision i)
@@ -207,7 +173,6 @@ private theorem real_edistOf_euclidean (x y : ℝ) :
       (DifferentialGeometry.euclideanMetric (E := ℝ)) x y = edist x y :=
   (IsRiemannianManifold.out (I := 𝓘(ℝ, ℝ)) x y).symm
 
-/-- The closed part of a presented cap window is the literal finite-cap point. -/
 private theorem fods_closed_window :
     ∀ (P : OrientedThreeStage.{u}) {ι : Type} [Finite ι] {precision : ι → ℝ}
       (hδ : ∀ j, 0 < precision j)
@@ -297,8 +262,6 @@ private theorem fods_closed_window :
     (preparedFullCapWidth_bounds c (precision (eB b).val.1) hc (hδ (eB b).val.1)).1).symm y).val)
     hw
 
-/-- Outside the closed core, on the seam ball, a scalar already equal to the old distance on the
-old part takes the prescribed physical value. -/
 private theorem fods_collar_value
     {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : MetricCutCapEvent P Q a s}
     {fixed : StaticCapScaffold} {D η : ℝ} {m : ℕ} {b : E.RetainedBoundaryIndex}
@@ -350,8 +313,6 @@ private theorem fods_collar_value
   rw [hz] at hvalue
   rw [hpoint, hGold, hvalue]
 
-/-- One cap chart: a scalar that agrees with the Lipschitz chart value on the seam ball is
-locally `C`-Lipschitz at the chart centre. -/
 private theorem fods_local_patch
     {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : MetricCutCapEvent P Q a s}
     {fixed : StaticCapScaffold} {D η : ℝ} {m : ℕ} {b : E.RetainedBoundaryIndex}
@@ -378,7 +339,6 @@ private theorem fods_local_patch
   rw [hequal y hy, hequal z hz]
   exact hΨ y hy z hz
 
-/-- Local `C`-Lipschitz control of a real scalar along the Riemannian distance globalizes. -/
 private theorem fods_global_of_local {Q : OrientedThreeStage.{u}} (g : Q.Metric)
     (G : Q.Carrier → ℝ) (C : ℝ≥0) (hC : 1 ≤ C)
     (hloc : ∀ q : Q.Carrier, ∃ U : TopologicalSpace.Opens Q.Carrier, q ∈ U ∧
@@ -401,8 +361,6 @@ private theorem fods_global_of_local {Q : OrientedThreeStage.{u}} (g : Q.Metric)
   intro y z
   simpa only [real_edistOf_euclidean] using hglobal y z
 
-/-- The physical scalar descends to the finite cap quotient: it is the old distance on the
-retained core and the selected extension on every closed cap. -/
 private theorem fods_boundary_scalar :
     ∀ (P : OrientedThreeStage.{u}) {ι : Type} [Finite ι] {precision : ι → ℝ}
       (hδ : ∀ j, 0 < precision j)
@@ -591,9 +549,6 @@ private theorem fods_boundary_scalar :
     exact dif_pos b.property
   exact ⟨Gfull, fun z => hGold z, fun b x => hGcapPoint b x⟩
 
-/-- A fixed physical constant for the literal finite cap output. The single
-scalar for each truncated original distance is descended from the same selected
-cap extensions; no global distance comparison is assumed. -/
 theorem exists_uniform_finite_output_distance_scalar :
     ∃ C : ℝ≥0, 1 ≤ C ∧
       ∀ (P : OrientedThreeStage.{u}) {ι : Type} [Fintype ι] {precision : ι → ℝ}
@@ -722,4 +677,4 @@ theorem exists_uniform_finite_output_distance_scalar :
       exact ⟨U, hcenter ▸ hU, hUloc⟩
   exact ⟨G, hGold, fods_global_of_local E.outputMetric G C hC hGloc⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

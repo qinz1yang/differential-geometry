@@ -7,7 +7,7 @@ open scoped Manifold ContDiff Topology ENNReal NNReal
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+namespace DifferentialGeometry.RicciFlow.Extinction.Width
 
 open Surgery.Topology CurveShortening
 
@@ -49,4 +49,4 @@ theorem diskArea_le_of_minimizingSmoothDisk_of_areaUpperApproximation
   obtain ⟨w, hw, hle⟩ := hupper v ε hε
   exact (hmin w hw).trans hle
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+end DifferentialGeometry.RicciFlow.Extinction.Width

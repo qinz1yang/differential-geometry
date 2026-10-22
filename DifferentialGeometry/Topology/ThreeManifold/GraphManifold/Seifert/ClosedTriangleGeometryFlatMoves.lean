@@ -1,35 +1,16 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatSurj
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryRelation
-
-/-!
-# The generator moves of a flat closed triangle fold
-
-Lane B3 (design `docs/geometrization/handoffs/20261004-design-b3-closed-triangle-assembly.md`,
-§3, with review 27). For the fold `F = flatMap` on `N = flatDomain` and the model metric, the local
-composite relation `FoldRel` holds between a point and its image under each generator move, on an
-open piece where the move preserves `F`:
-* the deck translations `h^n = fibreTranslation (n ℓ)` on all of `N` (`foldRel_deck`);
-* the screws `S₁`, `S₂`, `S₃` on the discs about `v₁`, `v₂`, `0` (`foldRel_screwOne`, ...): the
-  tube coordinates rotate by `e^{-2πi/p}` and the fibre coordinate drops by `k = q/p`, which the
-  Bézout identity `1 + a q = p b` absorbs (`tube_rot`);
-* `S₃` on the disc about `v₁` (it carries the disc to its mirror, where `F = F ∘ S₃⁻¹` by
-  definition) and on the wall-1 patch (wall rule `theta_wallOne`);
-* `S₂⁻¹` on the wall-2 patch (wall rule `theta_wallTwo` with the closing equation).
--/
-
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatSurj
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryRelation
 
 set_option autoImplicit false
 
 noncomputable section
 open Set Complex
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold GC.Geometry
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Geometry
 open scoped Topology ComplexConjugate ContDiff Manifold
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace ClosedTriangle
 
@@ -592,4 +573,4 @@ end PatchMoves
 
 end ClosedTriangle
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

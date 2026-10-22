@@ -44,7 +44,6 @@ private theorem mdifferentiableWithinAt_tangentBundle_prod {γ : ℝ → M} {γ'
     (Set.subset_univ s)
   exact hcomp.congr (fun u _ => rfl) rfl
 
-
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [FiniteDimensional ℝ F] [IsManifold I' ∞ N] in
 private theorem derivWithin_pair {Y : Type*} [NormedAddCommGroup Y] [NormedSpace ℝ Y]
     {Y' : Type*} [NormedAddCommGroup Y'] [NormedSpace ℝ Y']

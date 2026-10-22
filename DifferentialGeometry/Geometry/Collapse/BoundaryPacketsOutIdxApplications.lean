@@ -2,20 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterValidityIdx
 import DifferentialGeometry.Geometry.Collapse.BoundaryPacketsOutBFRSeqIdx
 import DifferentialGeometry.Geometry.Collapse.StaticCounterexamples
 
-/-!
-# The index-shifted packet-out statements at BBR03's counterexample sequence (lane BDRY-IDX4)
-
-Consumers (non-vacuity) of `lc88_boundaryPacketsOut_VAL_IDX4` and
-`lc88_boundary_packets_BFR_out_BQ_IDX4`: the accepted forms take sequences at `δ_n` for ALL `n`, an
-EMPTY hypothesis (`isEmpty_boundarySequence_ratio_IDX`); the restated forms take sequences at
-`δ_{n+1}`, the TYPE produced by BBR03's framework
-`exists_boundary_counterexample_sequence_of_no_threshold` (`StaticCounterexamples.lean`,
-B:10624–10625). Both are applied there without an adapter.
-
-* `lc88_boundaryPacketsOut_bbr03_IDX4` (T3's `BoundaryPacketsOut`);
-* `lc88_boundary_packets_BFR_out_bbr03_IDX4` (T3B-R's `BoundaryPacketsOutBFR_BQ`, index `n + 1`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -23,10 +9,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Analysis.Calculus
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Riemannian.Geodesic
@@ -43,11 +29,6 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
   connectedSpace_interior_BDRY2
 
-/-- **T3's `BoundaryPacketsOut` at BBR03's counterexample sequence (non-vacuity of
-`lc88_boundaryPacketsOut_VAL_IDX4`).** Under T3's prefix, for every `0 < δ₀ ≤ δStar` and every
-certificate `Good` without a nonempty-boundary threshold, a connected counterexample sequence at
-the ratios `δ_{n+1}` (collapsed, derivative-controlled, no member satisfying `Good`) whose late
-members carry T3's per-member conclusion `BoundaryPacketsOut … (δ_{n+1}) (B n) …`. -/
 theorem lc88_boundaryPacketsOut_bbr03_IDX4
     {σs : ℝ} (hσs : 0 < σs) (hσs1 : σs ≤ 1 / 100) (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) :
@@ -117,7 +98,6 @@ theorem lc88_boundaryPacketsOut_bbr03_IDX4
                   ⟨εr, δ', Λ', hR⟩
                 exact ⟨εr, δ', Λ', hR.1, hR.2.1, hR.2.2.1, hR.2.2.2.1,
                   fun T hT hTΛ e he he1 Lmax hLmax δ₀ hδ₀ hδ₀S Good hno => by
-                  -- BBR03's counterexample sequence (universe `0`) at the ratios `δ_{n+1}` for THIS `δ₀`
                   rcases exists_boundary_counterexample_sequence_of_no_threshold.{0} K A hδ₀
                     Good hno with ⟨W, hW, g, B, hseq⟩
                   exact ⟨W, hW, g, B, fun n => (hseq n).1, fun n => (hseq n).2.1,
@@ -125,13 +105,6 @@ theorem lc88_boundaryPacketsOut_bbr03_IDX4
                     hR.2.2.2.2 T hT hTΛ e he he1 Lmax hLmax δ₀ hδ₀ hδ₀S W g B
                       (fun n => (hseq n).1) (fun n => (hseq n).2.1)⟩⟩⟩⟩⟩⟩⟩⟩⟩
 
-/-- **T3B-R's `BoundaryPacketsOutBFR_BQ` at BBR03's counterexample sequence (non-vacuity of
-`lc88_boundary_packets_BFR_out_BQ_IDX4`).** Under T3B-R's prefix, for every `0 < δ₀ ≤ δStar` and
-every certificate `Good` without a nonempty-boundary threshold, a connected counterexample sequence
-at the ratios `δ_{n+1}` (collapsed, derivative-controlled, no member satisfying `Good`) with one
-`V ≥ T`, one `δ < δ'` and, for every `Lmax` and every cusp request `βd εN`, the per-member
-conclusion `BoundaryPacketsOutBFR_BQ … (δ_{n+1}) (B n) ((n + 1 : ℕ) : ℝ) …` on a tail — the
-member clause of lane FC39-BQ's `PartialBoundaryFamilyOnSeqV2_BQ`. -/
 theorem lc88_boundary_packets_BFR_out_bbr03_IDX4
     (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) :
@@ -200,7 +173,6 @@ theorem lc88_boundary_packets_BFR_out_bbr03_IDX4
     hR β hβ2 hβ1 hβ1b hβ11 hβ3 ζ cap hζ1 hζ2 hcap
   refine ⟨εr, δ', Λ', hεr, hεr1, hεrcap, hδ', hΛ', fun T hT hTΛ e he he1 δ₀ hδ₀ hδ₀S Good
     hno => ?_⟩
-  -- BBR03's counterexample sequence (universe `0`) at the ratios `δ_{n+1}` for THIS `δ₀`
   obtain ⟨W, hW, g, B, hseq⟩ :=
     exists_boundary_counterexample_sequence_of_no_threshold.{0} K A hδ₀ Good hno
   exact ⟨W, hW, g, B, fun n => (hseq n).1, fun n => (hseq n).2.1, fun n => (hseq n).2.2,

@@ -3,19 +3,6 @@ import Mathlib.Analysis.Calculus.FDeriv.Mul
 import Mathlib.Analysis.SpecificLimits.Normed
 import Mathlib.Analysis.Normed.Ring.Units
 
-/-!
-# Smooth square roots near the identity in a complete real normed algebra
-
-Lane CMS-BUN (S-BUNDLE, kernel G1). In a real normed algebra, square roots within distance `1` of
-the identity are unique, and they commute with everything that commutes with the radicand
-(a Sylvester-type estimate: `Y D + D Z = 0` with `‖Y - 1‖, ‖Z - 1‖ < 1` forces `D = 0`).
-In a complete real normed algebra the inverse function theorem for `R ↦ R * R` at `1`
-(derivative `2 • id`) gives a square root `sqrtNearOne 𝔸`, defined on a ball around `1`, which is
-`C^∞` at every point of that ball.
-
-Used for the polar correction `B = T (T* T)^{-1/2}` of the norm-preserving bundle smoothing (LFR47).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -29,8 +16,6 @@ section Algebra
 
 variable {𝔸 : Type*} [NormedRing 𝔸] [NormedAlgebra ℝ 𝔸]
 
-/-- Sylvester-type uniqueness: `Y D + D Z = 0` with `Y`, `Z` within distance `1` of the
-identity forces `D = 0`. -/
 theorem eq_zero_of_mul_add_mul_eq_zero {Y Z D : 𝔸} (hY : ‖Y - 1‖ < 1) (hZ : ‖Z - 1‖ < 1)
     (h : Y * D + D * Z = 0) : D = 0 := by
   have hsplit : (Y - 1) * D + D * (Z - 1) = (Y * D + D * Z) - (2 : ℝ) • D := by
@@ -48,7 +33,6 @@ theorem eq_zero_of_mul_add_mul_eq_zero {Y Z D : 𝔸} (hY : ‖Y - 1‖ < 1) (hZ
   have h0 : ‖D‖ ≤ 0 := by nlinarith [norm_nonneg D]
   exact norm_le_zero_iff.mp h0
 
-/-- Square roots within distance `1` of the identity are unique. -/
 theorem eq_of_mul_self_eq {Y Z : 𝔸} (hY : ‖Y - 1‖ < 1) (hZ : ‖Z - 1‖ < 1) (h : Y * Y = Z * Z) :
     Y = Z := by
   have hD : Y * (Y - Z) + (Y - Z) * Z = 0 := by
@@ -56,8 +40,6 @@ theorem eq_of_mul_self_eq {Y Z : 𝔸} (hY : ‖Y - 1‖ < 1) (hZ : ‖Z - 1‖ 
     abel
   exact sub_eq_zero.mp (eq_zero_of_mul_add_mul_eq_zero hY hZ hD)
 
-/-- A square root within distance `1` of the identity commutes with everything that commutes with
-its square. -/
 theorem commute_of_mul_self_eq {C X Y : 𝔸} (hY : ‖Y - 1‖ < 1) (hYX : Y * Y = X)
     (hC : Commute C X) : Commute C Y := by
   have h : Y * (C * Y - Y * C) + (C * Y - Y * C) * Y = 0 := by
@@ -67,7 +49,6 @@ theorem commute_of_mul_self_eq {C X Y : 𝔸} (hY : ‖Y - 1‖ < 1) (hYX : Y * 
     rw [e1, hYX, hC.eq, sub_self]
   exact sub_eq_zero.mp (eq_zero_of_mul_add_mul_eq_zero hY hY h)
 
-/-- The derivative of squaring at `R`, `H ↦ R * H + H * R`, has the expected form. -/
 theorem hasFDerivAt_mul_self (R : 𝔸) :
     HasFDerivAt (fun X : 𝔸 => X * X)
       (ContinuousLinearMap.mul ℝ 𝔸 R + (ContinuousLinearMap.mul ℝ 𝔸).flip R) R := by
@@ -85,7 +66,6 @@ section Complete
 
 variable {𝔸 : Type*} [NormedRing 𝔸] [NormedAlgebra ℝ 𝔸] [CompleteSpace 𝔸]
 
-/-- Existence and smoothness of square roots near the identity (inverse function theorem). -/
 theorem exists_contDiffAt_sqrt :
     ∃ η > 0, ∃ R : 𝔸 → 𝔸, R 1 = 1 ∧ ∀ X ∈ ball (1 : 𝔸) η,
       ContDiffAt ℝ ∞ R X ∧ R X * R X = X ∧ ‖R X - 1‖ < 1 := by
@@ -154,11 +134,9 @@ theorem exists_contDiffAt_sqrt :
     exact lt_of_lt_of_le hclose (min_le_right _ _)
 
 variable (𝔸) in
-/-- The radius of the ball around `1` on which `sqrtNearOne 𝔸` is a smooth square root. -/
 def sqrtRadius : ℝ := Classical.choose (exists_contDiffAt_sqrt (𝔸 := 𝔸))
 
 variable (𝔸) in
-/-- A square root near the identity, `C^∞` on `ball 1 (sqrtRadius 𝔸)`. -/
 def sqrtNearOne : 𝔸 → 𝔸 :=
   Classical.choose (Classical.choose_spec (exists_contDiffAt_sqrt (𝔸 := 𝔸))).2
 
@@ -192,12 +170,10 @@ theorem isUnit_sqrtNearOne {X : 𝔸} (hX : X ∈ ball (1 : 𝔸) (sqrtRadius �
     exact norm_sqrtNearOne_sub_one_lt hX
   simpa using isUnit_one_sub_of_norm_lt_one h
 
-/-- Every square root of `X` within distance `1` of the identity is `sqrtNearOne 𝔸 X`. -/
 theorem eq_sqrtNearOne {X Y : 𝔸} (hX : X ∈ ball (1 : 𝔸) (sqrtRadius 𝔸)) (hY : ‖Y - 1‖ < 1)
     (hYX : Y * Y = X) : Y = sqrtNearOne 𝔸 X :=
   eq_of_mul_self_eq hY (norm_sqrtNearOne_sub_one_lt hX) (by rw [hYX, sqrtNearOne_mul_self hX])
 
-/-- `sqrtNearOne 𝔸 X` commutes with everything that commutes with `X`. -/
 theorem commute_sqrtNearOne {C X : 𝔸} (hX : X ∈ ball (1 : 𝔸) (sqrtRadius 𝔸))
     (hC : Commute C X) : Commute C (sqrtNearOne 𝔸 X) :=
   commute_of_mul_self_eq (norm_sqrtNearOne_sub_one_lt hX) (sqrtNearOne_mul_self hX) hC

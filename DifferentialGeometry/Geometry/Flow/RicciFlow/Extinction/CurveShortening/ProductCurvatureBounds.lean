@@ -9,7 +9,7 @@ open scoped Manifold ContDiff
 open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature (RealTimeInterval)
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E]
@@ -64,4 +64,4 @@ theorem RicciBackground.exists_uniform_product_curvature_bounds
       _ = K j := Real.sqrt_sq (zero_le_one.trans (hK j))
       _ ≤ max 1 C₀ := hKC j hj
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening

@@ -115,7 +115,6 @@ private theorem integral_cutoff_weak_equation
   rw [hs]
   linarith
 
-
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]
   [ChartedSpace (EuclideanHalfSpace n) M]

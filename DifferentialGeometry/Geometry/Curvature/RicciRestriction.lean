@@ -101,7 +101,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [T2Space M] [SigmaCompactSpace M] [BoundarylessManifold I M]
   [IsManifold I 1 M] [IsManifold I 2 M]
 
-
 omit [IsManifold I 2 M] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [I.Boundaryless] in
@@ -334,7 +333,6 @@ theorem metricRm04_restrictOpen_eval
       (mfderiv I I (Subtype.val : U → M) x (slots 3))).symm
   rw [hLHS, hRHS]
   exact metricRm04StandardAt_restrictOpen (I := I) g U x (slots 0) (slots 1) (slots 2) (slots 3)
-
 
 end DifferentialGeometry.CheegerGromovCompactness
 end

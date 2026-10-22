@@ -5,7 +5,7 @@ import Mathlib.Data.Nat.Find
 
 set_option autoImplicit false
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 universe u v
 variable {X : Type u} [MetricSpace X]
@@ -51,4 +51,4 @@ theorem splittingRank_zero_iff (p : X) (β : ℕ → ℝ) (N : ℕ) :
   classical
   exact Nat.findGreatest_eq_zero_iff (P := fun j => HasEuclideanSplitting.{u, v} p j (β j))
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

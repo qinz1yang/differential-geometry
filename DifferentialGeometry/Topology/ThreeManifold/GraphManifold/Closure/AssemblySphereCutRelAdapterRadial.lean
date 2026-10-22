@@ -1,36 +1,18 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySphereCutRelNeck
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySphereCutRelPlaceBox
 
-/-!
-# Chapter-14 assembly, relative COMPARE side adapters (d): the radial reparametrization of a tube
-
-Lane ASM-L2f, group G1. Drilling a second fibre shrinks the radial port of the first drilled tube:
-its collar becomes `(τ, s) ↦ φ ((1 + δ s / 2) w, θ)`. To present it again in the standard form
-`(τ, s) ↦ φ' ((1 + s / 2) w, θ)`, the tube is reparametrized by a radial diffeomorphism of the plane
-factor which is the identity near the axis and `ρ ↦ 1 + δ (ρ - 1)` for `ρ ≥ 1/2`.
-
-* `exists_tubeRadialProfile`: the profile (from the neck profile G3, `exists_neckProfile`) and its
-  inverse.
-* `innerRadialMap` (`_eq_smul`, `_zero`, `contDiff_innerRadialMap`, `norm_innerRadialMap`,
-  `innerRadialMap_innerRadialMap`): the radial map of a profile in a real inner product space.
-* `exists_tubeRadial`: the reparametrization of `PlaneLift × Circle`, with its norm and band
-  properties.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-/-- **The radial profile.** For `0 < δ ≤ 1`, a smooth strictly increasing bijection of the line
-with smooth inverse, the identity on `(-∞, 1/4]` and `ρ ↦ 1 + δ (ρ - 1)` on `[1/2, ∞)`. -/
 theorem exists_tubeRadialProfile {δ : ℝ} (hδ : 0 < δ) (hδ1 : δ ≤ 1) :
     ∃ f g : ℝ → ℝ, ContDiff ℝ ∞ f ∧ ContDiff ℝ ∞ g ∧ StrictMono f ∧ (∀ ρ, g (f ρ) = ρ) ∧
       (∀ y, f (g y) = y) ∧ (∀ ρ, ρ ≤ 1 / 4 → f ρ = ρ) ∧ (∀ ρ, ρ ≤ 1 / 4 → g ρ = ρ) ∧
@@ -68,7 +50,6 @@ section Radial
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- The radial map of a profile `f`: `x ↦ x + ((f ‖x‖ - ‖x‖) / ‖x‖) • x`. -/
 def innerRadialMap (f : ℝ → ℝ) (x : E) : E :=
   x + ((f ‖x‖ - ‖x‖) / ‖x‖) • x
 
@@ -130,10 +111,6 @@ theorem innerRadialMap_innerRadialMap {f g : ℝ → ℝ} (hg : ∀ r, 0 < r →
 
 end Radial
 
-/-- **The radial reparametrization of a tube.** For `0 < δ ≤ 1`, a diffeomorphism `Λ` of
-`PlaneLift × Circle` over the circle factor which preserves the open and the closed unit tube and
-the closed radius-three tube, and carries the radial band `((1 + s/2) w, θ)` (`s ≥ 0`, `|w| = 1`)
-to `((1 + δ s/2) w, θ)`. -/
 theorem exists_tubeRadial {δ : ℝ} (hδ : 0 < δ) (hδ1 : δ ≤ 1) :
     ∃ Λ : (PlaneLift.{u} × Circle) ≃ₘ⟮𝓘(ℝ, ℂ).prod (𝓡 1), 𝓘(ℝ, ℂ).prod (𝓡 1)⟯
         (PlaneLift.{u} × Circle),
@@ -211,4 +188,4 @@ theorem exists_tubeRadial {δ : ℝ} (hδ : 0 < δ) (hδ1 : δ ≤ 1) :
       ring
     · rfl
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

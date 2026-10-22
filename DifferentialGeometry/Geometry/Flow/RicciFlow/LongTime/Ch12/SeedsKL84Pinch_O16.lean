@@ -1,38 +1,21 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SeedsKL84GlueV2_O12
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.MicroGlueSliceTransfer
 
-/-!
-# CH12-O16 G1: slice pinching `hpinchS` from `Hp.pinching`
-
-`hpinchS_O16 Hp` is the `hpinchS` input of `hG2_of_kl82_v2_O12` (shape frozen in
-`[FROZEN] CH12-O12 addendum`): one admissible pinching function `Phi` (depending only on the
-profile) with `Rm ≥ -Phi(R)` (curvature-operator form) at every point of every stage of every slice
-history, at every time `v ≤ sliceTop_S8 s`.
-
-Proof: the fixed Hamilton–Ivey region of `Hp.pinching` at time `v` is transported to the active
-stage of the slice history at `v` (`observe_slice_stage` / `observe_slice_metric` and
-`postData_observe_O3`); the pointwise Hamilton–Ivey bound
-`exists_admissiblePinchingFunction_neg_le_of_fixedHamiltonIveyRegion` (shift `a₀ = pinchingShift`)
-then gives the curvature-operator lower bound.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
+  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
   DifferentialGeometry.Geometry.Curvature.DimensionThree
   DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open scoped Manifold ContDiff
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- Pointwise: a point in the fixed Hamilton–Ivey region with shift `a ≥ a₀` satisfies the
-curvature-operator lower bound `Phi(R)`, for the admissible `Phi` of the pointwise HI lemma. -/
 theorem curvatureOperatorLowerBoundAt_of_fixedHI_O16 {X : Type u} [TopologicalSpace X]
     [ChartedSpace ThreeSpace X] [IsManifold ThreeModel ∞ X] [T2Space X]
     {a₀ : ℝ} {Phi : ℝ → ℝ} (hPhi : Perelman.AdmissiblePinchingFunction Phi)
@@ -57,9 +40,7 @@ section Slice
 
 variable {P : OrientedThreeStage.{u}} {g : P.Metric}
 
-/-- The fixed Hamilton–Ivey region of `Hp.pinching`, on the active stage of the slice history at
-any time `v` of the slice history. -/
-theorem slice_history_region_O16 {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ}
+theorem slice_history_region_O16 {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ}
     (Hp : AnalyticSurgeryProfile F δ) (s : RegularSlice F.observation)
     (v : Icc (0 : ℝ) s.history.horizon) :
     ∀ x, InFixedHamiltonIveyRegion (s.history.stageMetric (s.history.activeStage v) v)
@@ -89,9 +70,7 @@ theorem slice_history_region_O16 {F : GC.Interface.RawSurgery P g} {δ : ℝ →
     (fun Q m => ∀ x : Q.Carrier, InFixedHamiltonIveyRegion m (Hp.pinchingShift + v) x)
     (Hp.pinching v hv0)
 
-/-- **G1 (`hpinchS`)**: the slice-form admissible pinching input of `hG2_of_kl82_v2_O12`, frozen
-in `[FROZEN] CH12-O12 addendum`, from `Hp.pinching`. -/
-theorem hpinchS_O16 {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ}
+theorem hpinchS_O16 {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ}
     (Hp : AnalyticSurgeryProfile F δ) :
     ∃ Phi : ℝ → ℝ, Perelman.AdmissiblePinchingFunction Phi ∧
       ∀ s : RegularSlice F.observation, ∀ v : Icc (0 : ℝ) s.history.horizon, v ≤ sliceTop_S8 s →
@@ -108,4 +87,4 @@ theorem hpinchS_O16 {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ}
 
 end Slice
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

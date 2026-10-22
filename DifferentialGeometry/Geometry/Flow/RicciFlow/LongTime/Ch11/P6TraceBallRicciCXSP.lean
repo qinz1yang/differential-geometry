@@ -4,25 +4,17 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Dist.EndpointC
 
 set_option autoImplicit false
 
-/-!
-# CX-SPINE G20：实际 trace 的局部端点球 Ricci producer
-
-只在测试时刻的两倍球消费梯度；同一 Good 后缀给中心 R≤2M，再得内球 R≤8M。
-实际 Hamilton–Ivey 与数值 ℓ 预算给 Ricci≤3/ℓ²。此处不假设全空间曲率控制。
--/
-
 noncomputable section
 
 open Set DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff ENNReal NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- 实际 regular stage 的时间界识别 activeStage，包括末 stage。 -/
 theorem ObservedHistory.activeStage_eq_of_regular_stage_CXSP
     (H : ObservedHistory.{u}) (w : Icc (0 : ℝ) H.horizon)
     (j : Fin (H.eventCount + 1)) (hleft : H.time j ≤ w)
@@ -32,7 +24,6 @@ theorem ObservedHistory.activeStage_eq_of_regular_stage_CXSP
   | last => exact H.activeStage_eq_of_maximal w _ hleft (fun k _ => Fin.le_last k)
   | cast e => exact H.activeStage_eq_castSucc_C11G e w hleft (hright e rfl)
 
-/-- 正 stage-age 的实际度量上，中心 R≤2M 与两倍球梯度给内球 R≤8M。 -/
 theorem ObservedHistory.scalar_ball_le_eight_mul_CXSP
     (H : ObservedHistory.{u}) (w : Icc (0 : ℝ) H.horizon)
     (hage : H.time (H.activeStage w) < (w : ℝ)) (x : (H.stageAt w).Carrier)
@@ -79,7 +70,6 @@ theorem ObservedHistory.scalar_ball_le_eight_mul_CXSP
 
 namespace BackwardPointTrace
 
-/-- 同一 trace 的 Good 后缀与局部梯度、HI 数据给 regular 时刻的端点球 Ricci 界。 -/
 theorem ricci_on_ball_of_good_suffix_CXSP
     {H : ObservedHistory.{u}} {a t : Icc (0 : ℝ) H.horizon} (hat : a ≤ t)
     {p : (H.stageAt t).Carrier}
@@ -138,4 +128,4 @@ theorem ricci_on_ball_of_good_suffix_CXSP
     _ = 3 / ℓ ^ 2 := by ring
 
 end BackwardPointTrace
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

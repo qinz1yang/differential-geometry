@@ -2,42 +2,10 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.Clo
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.RecentNodePhysicalSupport
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.C1Attainment
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialPhysicalPolicy
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ParabolicSeedVolume
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryParabolicSeedRicci
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ParabolicSeedVolumePortC11P
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryParabolicSeedRicciPortC11P
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Estimates.Connector
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.ReducedVolumeBounds
-
-/-!
-# C12X (by S-C12X-URE) port of astra `UniformRegularEndpointBlock`（patched-at-path）
-
-来源：donor `UniformRegularEndpointBlock.lean`（Jui-Hui `chapter11-astra` @ `a73e4bdbfd`）。
-donor 文本在本树 elaboration 失败。本文件只有 elaboration 层面修补（no definition / proof idea
-altered；不加 `set_option`；声明、证明步骤与 donor 一一对应）：
-* `open private … from`：两条都改用 `open private <短名> from <模块>`（`open private` 按后缀匹配；
-  短名使调用处保持 donor 的裸名，行宽 ≤ 100）；`ricciTensor_abs_le_dim_mul_sqrt_rmNormSq` 的
-  私有声明在 `HistoryParabolicSeedRicciPortC11P`（FIX5 的 port），原路径只是 shim；
-* `open scoped` 补 `NNReal`（陈述里的 `ℝ≥0`）；
-* `capture_terminal_quarter`：`hSeedA : aSeed ≤ a` 是 `Icc` 子类型的序，用作实数不等式处先
-  `have hSeedA' : (aSeed : ℝ) ≤ a := hSeedA`（主定理里同理 `has'`）；`hcapture` 的
-  `simpa only [hΦ, localPullMetric_inner] using …` → `have h := …; simp only [..] at h; exact h`；
-* 主定理陈述（zeta / 记法等价）：`x ^ 2` / `x ^ 3` 写成 `x ^ (2 : ℕ)` / `x ^ (3 : ℕ)`；4 个
-  结论 `let`（`v` / `a` / `Dfull` / `κ₀`）加类型标注；结论里 `y ∈ H.regularMinimizerEndpoints …`
-  在本树触发整条声明的 `unknown free variable`（`U = …` 形式不触发）→ 在 `let κ₀ …` 之后加
-  `let E : Set (H.stage first).Carrier := H.regularMinimizerEndpoints first last hle t.val
-  (3 / a₀) v x`，结论用 `y ∈ E`；证明 `intro` 补 `E`；hdata 里两个未用 binder `hf hl` 改 `_hf _hl`；
-* `localPullMetric_subtype_val`：3 处 `simp(a) only [.., localPullMetric_subtype_val, ← h]` 在本树不
-  触发 → `rw`；`hyClosed` 的 `hy.le` → `(show … from hy).le`；`hdist` 的 `simpa only
-  [riemannianEDistOf_comm]` → `rw … ; exact`；
-* `has : aSeed ≤ a`（子类型序）作实数不等式处（`betaV` 的 `Icc_subset_Icc` / `Ioo_subset_Ioo` /
-  `hmetricConnector` / `hC1Value` 的时钟区间）→ `has'`；2 条 donor 代码行（101 / 103 字符）仅换行；
-* `hcanonical` 被 `obtain ⟨…⟩ := hcanonical` 清除后又被引用 → 先 `have hcanonicalCopy := hcanonical`；
-* 2 处 `letI : SigmaCompactSpace _ := …`（目标是命题）→ `let : …`（linter）；`field_simp … <;> ring`
-  的 `ring` 无事可做 / 单目标（linter）→ 去掉 `<;>`；
-* heartbeat（根因，非拆分）：主定理共用 200000 超限的原因是 7 处 `nlinarith [..]`（`hrealSq`
-  `henergy` `htwoLower` `hthreeLower` `hbUpper` `hvLower` 与 `hPastExp`）把整个大局部上下文当假设
-  搜索，实测占 ~83% 的 heartbeat（432k 中 ~358k）；全部改 `nlinarith only [..]`（同一组事实）后整条
-  主定理 ~99k heartbeat，无需 `set_option`、无需拆分。
--/
 
 set_option autoImplicit false
 
@@ -46,8 +14,8 @@ noncomputable section
 open Set Filter Manifold MeasureTheory TopologicalSpace
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Perelman
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff ENNReal Topology BigOperators NNReal
 
@@ -56,16 +24,13 @@ open private ricciTensor_abs_le_dim_mul_sqrt_rmNormSq from
 open private exists_closed_stage_action_splice_preserving_prefix from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.ClosedTimeACSplice
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 
 private local instance (P : OrientedThreeStage.{u}) : MeasurableSpace P.Carrier :=
   borel P.Carrier
 
-/-- Local smoothness helper for this module: the use sites below ask for
-`IsManifold ThreeModel 1 _`, which is otherwise only reached through the
-`minSmoothness` instance chain.  `Prop`-valued and derives nothing new. -/
 private local instance isManifold_one_of_infty {X : Type*} [TopologicalSpace X]
     [ChartedSpace ThreeSpace X] [IsManifold ThreeModel ∞ X] : IsManifold ThreeModel 1 X :=
   IsManifold.of_le (n := ∞) (by decide)
@@ -73,7 +38,7 @@ private local instance isManifold_one_of_infty {X : Type*} [TopologicalSpace X]
 private theorem strong_seed_traced_region
     (H : ObservedHistory.{u}) (t : Icc (0 : ℝ) H.horizon)
     (p : (H.stageAt t).Carrier) (r : ℝ)
-    (hseed : GC.LongTime.hasSmallParabolicCurvature H t p r) :
+    (hseed : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature H t p r) :
     H.isTracedRegion t p r (r ^ 2) (3 * r ^ 2)⁻¹ := by
   obtain ⟨hr, a, hat, ha, htrace⟩ := hseed
   refine ⟨hr, sq_pos_of_pos hr, a, hat, ha, ?_⟩
@@ -222,7 +187,7 @@ theorem exists_uniform_regular_endpoint_block_of_half_clock_action
     (hscalar : ∀ y, -3 / a₀ ≤ metricScalarAt (H.initialMetric 0) y)
     (t : Icc (0 : ℝ) H.horizon) (p x : (H.stageAt t).Carrier)
     (r A : ℝ) (hA : 1 ≤ A) (hT : 2 * r ^ (2 : ℕ) < t.val)
-    (hseed : GC.LongTime.hasSmallParabolicCurvature H t p r)
+    (hseed : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature H t p r)
     (hvolume : ENNReal.ofReal (A⁻¹ * r ^ (3 : ℕ)) ≤
       DifferentialGeometry.Geometry.Collapse.ballVolume
         (H.stageMetric (H.activeStage t) t) p r)
@@ -240,7 +205,7 @@ theorem exists_uniform_regular_endpoint_block_of_half_clock_action
     (hActionHalf : (actionHalf : WithTop ℝ) ∈ H.regularizedActionValues
       (H.activeStage aHalf) (H.activeStage t) (H.activeStage_mono hHalfTime)
       t.val (3 / a₀) 0 (r / Real.sqrt 2) x qHalf)
-    (hHalfBudget : actionHalf < GC.GeneralFlow.preparedSpatialPhysicalActionFactor A * r) :
+    (hHalfBudget : actionHalf < DifferentialGeometry.RicciFlow.Surgery.preparedSpatialPhysicalActionFactor A * r) :
     let v : ℝ := Real.sqrt 3 * r / 2
     let a : Icc (0 : ℝ) H.horizon := projIcc 0 H.horizon H.horizon_nonneg (t.val - v ^ (2 : ℕ))
     ∀ (has : aSeed ≤ a) (hat : a ≤ t),
@@ -248,7 +213,7 @@ theorem exists_uniform_regular_endpoint_block_of_half_clock_action
     let last := H.activeStage t
     let hle := H.activeStage_mono hat
     let O := seedTrace.point first (H.activeStage_mono has) hle
-    let Dfull : ℝ := GC.GeneralFlow.preparedSpatialPhysicalActionFactor A + Real.exp (9 / 2) + 4
+    let Dfull : ℝ := DifferentialGeometry.RicciFlow.Surgery.preparedSpatialPhysicalActionFactor A + Real.exp (9 / 2) + 4
     let κ₀ : ℝ := A⁻¹ * Real.exp (-57) / (512 * (100 : ℝ) ^ (3 : ℕ))
     let E : Set (H.stage first).Carrier :=
       H.regularMinimizerEndpoints first last hle t.val (3 / a₀) v x
@@ -445,7 +410,7 @@ theorem exists_uniform_regular_endpoint_block_of_half_clock_action
   have hApos : 0 < A := lt_of_lt_of_le zero_lt_one hA
   have hκ : 0 < κ₀ := by dsimp only [κ₀]; positivity
   have hD : 0 < Dfull := by
-    dsimp only [Dfull, GC.GeneralFlow.preparedSpatialPhysicalActionFactor]
+    dsimp only [Dfull, DifferentialGeometry.RicciFlow.Surgery.preparedSpatialPhysicalActionFactor]
     positivity
   have hrTwoV : r ≤ 2 * v := by nlinarith only [hv2, hr2, hr, hv]
   let U : Set (H.stage first).Carrier :=
@@ -678,6 +643,6 @@ theorem exists_uniform_regular_endpoint_block_of_half_clock_action
   exact hCostLt.le.trans (WithTop.coe_le_coe.mpr (by
     linarith only [mul_le_mul_of_nonneg_left hrTwoV hD.le]))
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 end

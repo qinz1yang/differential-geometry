@@ -1,24 +1,11 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedSideDataCover
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSideModelGermSmooth
-
-/-!
-# The capped solid tori of a mixed split on the filling disc
-
-Lane N2f, tier 2. The texts of `MoveSplitCappedSideModelGermSolid` and
-`MoveSplitCappedSideModelGermSmooth` for a mixed split site: the solid tori `germSolid` on the
-filling disc, their holonomy `sideHol`, the collar formula on the germ `s < 1/3` with width `1`
-(`germSolid_collar`), injectivity, cover, image and boundary clauses, and smoothness with bijective
-differential at every point, boundary points included (`contMDiff_germSolid`,
-`bijective_mfderiv_germSolid`).
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedSideDataCover
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSideModelGermSmooth
 
 set_option autoImplicit false
 
 noncomputable section
 open Set Function Metric Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
@@ -26,9 +13,9 @@ universe u
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "S2" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 
-namespace GC.Seifert.RelativeNormalization.MixedStage
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization.MixedStage
 
-open GC.Seifert.ElementaryPresentation (clampDisc clampPants clampDisc_val clampPants_val
+open DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation (clampDisc clampPants clampDisc_val clampPants_val
   discCollar_eq pantsCollar_eq isLocalDiffeomorphAt_clampDisc isLocalDiffeomorphAt_clampPants
   sideHeight sideHeight_not sideHeight_neg seamRadius_one OnSolidBoundary neg_three_lt_sgnR_mul
   sgnR_mul_lt_three sqrt_three_half_sq sqrt_three_half_lt_one seamHeight_pos_of_lt
@@ -42,7 +29,6 @@ open GC.Seifert.ElementaryPresentation (clampDisc clampPants clampDisc_val clamp
 section
 
 open SplitTube
-
 
 section Collar
 
@@ -59,15 +45,15 @@ theorem hostPt_collar_of_lt (l : Fin 3) (θ ν : Circle) {s : ℝ} (hs : 0 ≤ s
     σ.hostPt h SD (planarCollarFormula 3 l ((θ : ℂ), s)) ν =
       σ.toTorus.sideCollar
         (σ.standardPort (σ.hostPiece j b) (σ.hostPiece_not_frozen h) h.2.2.1 l).val
-        ((θ, ν), halfPoint s hs) := by
-  have hp : ((θ, ν), halfPoint s hs) ∈ halfCollarSource := hs1
+        ((θ, ν), halfSpacePoint s hs) := by
+  have hp : ((θ, ν), halfSpacePoint s hs) ∈ halfCollarSource := hs1
   have e1 := TorusPresentation.pieceCollar_apply σ.toTorus (σ.hostPiece j b)
     (σ.standardPort (σ.hostPiece j b) (σ.hostPiece_not_frozen h) h.2.2.1 l) hp
-  have e2 := (SD).hH l ((θ, ν), halfPoint s hs) hp hδ
+  have e2 := (SD).hH l ((θ, ν), halfSpacePoint s hs) hp hδ
   rw [← e1, e2]
   change ((SD).ΘH (clampPants (planarCollarFormula 3 l ((θ : ℂ), s)), ν) :
       σ.toTorus.cutCarrier.Carrier) =
-    ((SD).ΘH (pantsPlanarBase.{u}.collar l (θ, halfPoint s hs), ν) :
+    ((SD).ΘH (pantsPlanarBase.{u}.collar l (θ, halfSpacePoint s hs), ν) :
       σ.toTorus.cutCarrier.Carrier)
   rw [pantsCollar_eq l hs hs1]
 
@@ -75,7 +61,7 @@ theorem liftMap_eq_sideCollar (t : Bool) (θ u : Circle) {s : ℝ} (hs : 0 ≤ s
     (hδ : s < (SD).δ) :
     (σ.splitCharts SD hlin).liftMap t ((3 - 3 * s / 2 : ℝ) • (θ : ℂ), u) =
       σ.toTorus.cutMap (σ.toTorus.sideCollar (σ.portSide' h t)
-        (σ.sideHol h SD hlin (θ, u), halfPoint s hs)) := by
+        (σ.sideHol h SD hlin (θ, u), halfSpacePoint s hs)) := by
   have hn := norm_three_sub_smul (s := s) (by linarith) θ
   rw [SplitCharts.liftMap_of_gt _ t (by rw [hn]; linarith)]
   unfold SplitCharts.liftH
@@ -93,8 +79,6 @@ variable {Q : ConnectedClosedOrientedManifold.{u} 3} {σ : MixedStage Q}
   {N : ClosedOrientedManifold.{u} 3}
   {K : SphericalCapping Q.toClosedOrientedManifold N (σ.splitSeamTube SD hlin)}
 
-
-
 variable (S : ∀ t, σ.SideCap h SD hlin K t)
 
 def germSolid (t : Bool) (q : (discPlanarBase.{u} 1).surface.Carrier × Circle) : N.Carrier :=
@@ -107,7 +91,7 @@ theorem germSolid_injective (t : Bool) : Injective (germSolid S t) := by
   exact Prod.ext (embedding_injective e1) e2
 
 theorem germSolid_collar (t : Bool) (p : Torus) (s : ℝ) (hs : 0 ≤ s) (hs3 : s < 1 / 3) :
-    germSolid S t ((discPlanarBase.{u} 1).collar 0 (p.1, halfPoint s hs), p.2) =
+    germSolid S t ((discPlanarBase.{u} 1).collar 0 (p.1, halfSpacePoint s hs), p.2) =
       coreMap K (σ.hostMap SD (planarCollarFormula 3 (sidePort (σ.hostSide h) t)
         (((σ.sideHol h SD hlin p).1 : ℂ), 1 * s), (σ.sideHol h SD hlin p).2)) := by
   have hn := norm_three_sub_smul (s := s) (by linarith) p.1
@@ -164,7 +148,6 @@ theorem bijective_mfderiv_of_localDiffeo {E' H' M' F' G' N' : Type*} [NormedAddC
     Bijective (mfderiv I J f x) := by
   rw [← hf.mfderivToContinuousLinearEquiv_coe (by simp)]
   exact (hf.mfderivToContinuousLinearEquiv (by simp)).bijective
-
 
 section Chart
 
@@ -347,4 +330,4 @@ theorem bijective_mfderiv_germSolid (t : Bool)
 
 end
 
-end GC.Seifert.RelativeNormalization.MixedStage
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization.MixedStage

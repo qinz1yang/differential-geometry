@@ -1,8 +1,6 @@
 import DifferentialGeometry.Topology.LoopSpace.Family
 import DifferentialGeometry.Topology.LoopSpace.RegularHomotopyClasses
 
-
-
 noncomputable section
 
 open Set Function ContinuousMap Manifold DifferentialGeometry
@@ -14,11 +12,9 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M]
 
-
 def regularLoopFamilyClass (e : M → F) (he : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, F) 1 e) : Type _ :=
   letI : TopologicalSpace (regularContractibleLoop E M) := regularContractibleLoopTopology e he
   ZerothHomotopy C(familySphere, regularContractibleLoop E M)
-
 
 def regularLoopFamilyClassInclusion (e : M → F)
     (he : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, F) 1 e) (hemb : _root_.Topology.IsEmbedding e) :
@@ -31,8 +27,6 @@ def regularLoopFamilyClassInclusion (e : M → F)
 
 variable [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M]
   [CompactSpace M] [T3Space M] [Nonempty M]
-
-
 
 theorem regularLoopFamilyClassInclusion_bijective
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {n : ℕ}

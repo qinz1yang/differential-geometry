@@ -1,13 +1,5 @@
 import DifferentialGeometry.Topology.Manifold.AddCircle.Circle
 
-/-!
-# Two `simp` lemmas for `AddCircle.diffeomorphCircle` (S-HG-INTAKE, suffix `_HGI`)
-
-Verbatim: the declarations `diffeomorphCircle_apply_coe` and `diffeomorphCircle_symm_apply_exp`
-that the donor branch `codex/della-mostow-smooth-adapter-20261004` (467465bc6c) adds to
-`Topology/Manifold/AddCircle/Circle.lean`; the tracked file does not have them.
--/
-
 set_option autoImplicit false
 
 open scoped ContDiff Manifold

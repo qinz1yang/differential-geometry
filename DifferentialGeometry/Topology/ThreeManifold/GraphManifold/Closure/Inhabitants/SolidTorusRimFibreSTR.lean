@@ -1,29 +1,17 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.SolidTorusRimsSTR
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.RadialFibreFaces
-
-/-!
-# S-SOLIDTORUS4 (suffix `_STR`), G7 part 2: the circle fibres, `rim_fibre` and `edge_region`
-
-* `mem_fibre_STR`: `x ∈ fibre c ↔ x ∈ circle domain ∧ z₂(x) = q(c)` for the restricted circle
-  bundle `rows_STR.circle`; `fibre_height_STR`: the height on a fibre is `1 - 2‖q(c)‖²`;
-  `fibre_nonempty_STR`.
-* `rimBase_STR`, `rimBase_smooth_STR`, `rim_fibre_STR` (the whole rim over `t` equals the whole
-  circle fibre over `rimBase t`), and `edge_region_STR` (`M^edge ∩ M₃ = V`).
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.SolidTorusRimsSTR
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.RadialFibreFaces
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold.Assembly.FC39P0.SolidTorusSTR
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.SolidTorusSTR
 
-open GC.GraphManifold.Assembly.FC39P0.SolidTorusSTI GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.SolidTorusSTI DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 local instance carrierCharts_RimFibreSTR : ChartedSpace (EuclideanHalfSpace 3) Wc.Carrier := by
   change ChartedSpace (EuclideanHalfSpace 3) solidTorusSet.{0}
@@ -32,8 +20,6 @@ local instance carrierCharts_RimFibreSTR : ChartedSpace (EuclideanHalfSpace 3) W
 local instance carrierSmooth_RimFibreSTR : IsManifold (𝓡∂ 3) ∞ Wc.Carrier := by
   change IsManifold (𝓡∂ 3) ∞ solidTorusSet.{0}
   exact inferInstance
-
-/-! ## The fibres of the restricted circle bundle -/
 
 theorem mem_fibre_STR {c : rows_STR.circle.Base} {x : Wc.Carrier} :
     x ∈ rows_STR.circle.fibre c ↔ ∃ _ : x ∈ X135Radial.radialCircleDomain,
@@ -80,9 +66,6 @@ theorem fibre_nonempty_STR (c : rows_STR.circle.Base) : ∃ x, x ∈ rows_STR.ci
         (X135Radial.radialFibrePoint_projection c.1)
       exact h2.symm.trans h3⟩⟩
 
-/-! ## The rim base -/
-
-/-- The rim base of the edge base point `c`. -/
 def rimBase_STR (c : rows_STR.edge.Base) : rows_STR.circle.Base :=
   ⟨rimPoint_STR (coordE_STR c), trivial⟩
 
@@ -103,7 +86,6 @@ theorem qOfBase_rimBase_STR (c : rows_STR.edge.Base) :
     qOfBase_STR (rimBase_STR c).1 = qRim_STR (coordE_STR c) :=
   qOfBase_rimPoint_STR _
 
-/-- **`rim_fibre`**: the whole rim over `t` is the whole circle fibre over its rim base point. -/
 theorem rim_fibre_STR (c : rows_STR.edge.Base) :
     rows_STR.edge.rim c = rows_STR.circle.fibre (rimBase_STR c) := by
   have hr : rows_STR.edge.rim c = rimSet_STR (coordE_STR c) := rim_eq_STR _ c
@@ -142,4 +124,4 @@ theorem rim_fibre_STR (c : rows_STR.edge.Base) :
       exact re_lt_norm_qRim_STR _
     exact ⟨hp, by rw [hs]; exact tOf_qRim_STR _, hs1⟩
 
-end GC.GraphManifold.Assembly.FC39P0.SolidTorusSTR
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.SolidTorusSTR

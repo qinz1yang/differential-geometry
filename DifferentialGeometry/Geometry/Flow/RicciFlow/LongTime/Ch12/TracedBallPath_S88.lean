@@ -2,31 +2,20 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HistoryPathInd
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.TracedBarrier_S88
 import DifferentialGeometry.Geometry.Comparison.DistanceHessianLocal
 
-/-!
-# CH12-S88, group 1e: the backward path induction with a ball-located `hprotect`
-
-Copy of `pathState_prepend_CX2` / `bounded_trace_of_seed_path_CX2` (HistoryPathStep / HistoryPathInduction)
-whose per-event clause `hprotect` additionally knows that the outgoing path lies in the `20 r`-ball of
-the post-event metric about `Y.point i.succ` (the trace of the centre): in the step this follows from the
-slab length estimate (`length ≤ pathBudget < 20 r` at the birth metric).  Everything else is unchanged.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+  DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
   DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
   DifferentialGeometry.Geometry.Riemannian
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- A concrete constructor for the preceding state. The only event input
-is the single-surgery path lifting theorem, separately proved from records. -/
 theorem pathState_prepend_ball_S88 {H : ObservedHistory.{u}}
     {a t : Icc (0 : ℝ) H.horizon} {hat : a ≤ t} {y x : (H.stageAt t).Carrier}
     {Y : BackwardPointTrace H (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat) y}
@@ -164,8 +153,6 @@ theorem pathState_prepend_ball_S88 {H : ObservedHistory.{u}}
       have hp := htail k.castSucc hik (k.castSucc_lt_succ.le.trans hl)
       exact (terminalRmNormSq_congr_CX2 H k _ _ hp).trans_le (S.seams k hik hl)
 
-/-- Finite backward induction across all actual events, with a single
-cumulative path-length budget. -/
 theorem bounded_trace_of_seed_path_ball_S88 (H : ObservedHistory.{u})
     {a t : Icc (0 : ℝ) H.horizon} (hat : a < t)
     (hregular : H.time (H.activeStage t) < t.val)
@@ -239,9 +226,6 @@ theorem bounded_trace_of_seed_path_ball_S88 (H : ObservedHistory.{u})
   obtain ⟨S⟩ := pathState_initial_CX2 H hat hregular Y hr htop γ hγ0 hγ1 hγ hclip hlen.le
   exact hfinish _ S
 
-/-- G3b on an actual history with the barrier asked only for sets `U` inside the `20 r`-ball (post-event
-metric) about the trace point `Y.point i.succ` of the centre (`record_seed_tracedRegion_barrier_S88` with
-a located barrier; the location is supplied by `bounded_trace_of_seed_path_ball_S88`). -/
 theorem record_seed_tracedRegion_ball_S88 (H : ObservedHistory.{u})
     {a t : Icc (0 : ℝ) H.horizon} {τ r K : ℝ}
     (hτ : 0 < τ) (hr : 0 < r) (hK : 0 < K)
@@ -280,4 +264,4 @@ theorem record_seed_tracedRegion_ball_S88 (H : ObservedHistory.{u})
   intro i hf hl γ hγ hclip hRm hball q hcross
   exact lift_outgoing_path_of_barrier_in_S88 _ (hbar i hf hl) γ hball hγ hclip hRm q hcross
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

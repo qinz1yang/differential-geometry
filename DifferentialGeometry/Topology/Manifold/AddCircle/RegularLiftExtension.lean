@@ -17,10 +17,6 @@ open scoped ContDiff Manifold
 
 namespace AddCircle
 
-/-- A regular degree-one lift yields the actual circle diffeomorphism and an
-ambient disk-preserving extension of that same phase. The extension is
-constructed by the existing periodic-curve isotopy theorem, with support away
-from the center. No diffeomorphism, injectivity, or extension is assumed. -/
 theorem exists_diffeomorph_extension_of_regular_degree_one_lift
     {σ : C(loopCircle, loopCircle)} {ψ : ℝ → ℝ}
     (hψ : ContDiff ℝ ∞ ψ) (hperiod : ∀ t, ψ (t + 1) = ψ t + 1)

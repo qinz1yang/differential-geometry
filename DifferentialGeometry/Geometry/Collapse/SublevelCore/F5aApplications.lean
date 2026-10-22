@@ -5,25 +5,6 @@ import DifferentialGeometry.Geometry.Metric.Comparison.BufferedEmbedding
 import DifferentialGeometry.Analysis.InnerProductSpace.BilinearConormalStability
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.RadialGraphIsotopy
 
-/-!
-# Consumers of the first half of family F5 (LC32–LC46)
-
-* `conormal_scalar_regression` (LC40 binding): the bilinear-form conormal test on `ℝ` with the
-  metric `h = (1 + δ) g`, `δ = 1/2`, and the exact budget `σ = 0`.
-* `radial_inner_gradient_pos_of_direction_margin` (LC44 applied to an LC30 radial function):
-  smoothness on an open set gives differentiability, so the radial gradient pairs positively
-  with any field obeying a strict point-direction margin. The blueprint-shaped LC44 statement
-  (open `W`, `F` smooth on `W`) is replayed as an `example`; continuity of `Z` is not needed.
-* `buffered_embedding_of_complete` (LC39 with completeness of the source instead of compactness
-  of the closed ball, PC setting on `N`).
-* `radialSublevel_band_package` (LC32 + LC33 for the same radial function).
-* `radialSublevels_isotopic` (LC33 + LC35): for the LC30 radial function all sublevels
-  `A_ρ`, `ρ ∈ [1/5, 2]`, are smoothly ambient isotopic, through the gradient-product flow.
-* `compact_alternative_sublevel_type` (LC43 + LC38, compact alternative): under the LC43
-  hypotheses every radial sublevel `A_ρ`, `ρ ≥ 1/5`, is the whole manifold and the model
-  embedding is a diffeomorphism.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -33,7 +14,6 @@ open scoped Manifold ContDiff Topology NNReal ENNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-/-- LC40 binding regression on `ℝ`: `g(u,v) = uv`, `h = (3/2) g`, `β = ξ = id`. -/
 theorem conormal_scalar_regression :
     0 < (ContinuousLinearMap.id ℝ ℝ) (2 / 3) := by
   have hG : (ContinuousLinearMap.mul ℝ ℝ) 1 = ContinuousLinearMap.id ℝ ℝ := by
@@ -67,9 +47,6 @@ variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
-/-- LC44 for the LC30 radial function: on its smooth region away from `p`, the radial gradient
-pairs positively with any vector of length `≤ B` making the margin `a` with every inward unit
-minimizing direction, as soon as `εB < a`. -/
 theorem radial_inner_gradient_pos_of_direction_margin (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g) {p : M} {η : M → ℝ} {ε : ℝ≥0}
     (hlip : LipschitzWith ε (fun x => η x - dist p x)) {W : Set M} (hW : IsOpen W)
@@ -81,21 +58,6 @@ theorem radial_inner_gradient_pos_of_direction_margin (g : SmoothRiemannianMetri
   inner_gradientFun_pos_of_lipschitz_sub_dist g hEnorm hpq
     ((hηW.contMDiffAt (hW.mem_nhds hq)).mdifferentiableAt (by simp)) hlip hZB hdir hmargin
 
-/-- LC44 in the blueprint's form (open `W ⊆ M \ {p}`, `F` smooth on `W`, a field `Z` on `W`).
-The blueprint's continuity of `Z` is not needed and is omitted. -/
-example (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g) (p : M)
-    (W : Set M) (hW : IsOpen W) (hpW : p ∉ W) (F : M → ℝ) (hF : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ F W)
-    (ε : ℝ≥0) (hlip : LipschitzWith ε (fun x => F x - dist p x))
-    (Z : (x : M) → TangentSpace I x) (a B : ℝ)
-    (hZB : ∀ q ∈ W, √(g.inner q (Z q) (Z q)) ≤ B)
-    (hdir : ∀ q ∈ W, ∀ u ∈ inwardMinimizingDirections (I := I) g hEnorm p q,
-      g.inner q (Z q) u ≤ -a) :
-    ∀ q ∈ W, a - ε * B ≤ mvfderiv (I := I) F q (Z q) := fun q hq =>
-  sub_mul_le_mvfderiv_of_lipschitz_sub_dist g hEnorm (fun h => hpW (by rw [h]; exact hq))
-    ((hF.contMDiffAt (hW.mem_nhds hq)).mdifferentiableAt (by simp)) hlip (hZB q hq) (hdir q hq)
-
-/-- LC32 and LC33 for one LC30 radial function: the band is compact, the product coordinates
-over `η⁻¹(1)` exist, and the distance grows along them. -/
 theorem radialSublevel_band_package (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g) {p : M} {η : M → ℝ} {ε : ℝ≥0} {e : ℝ}
     (hε1 : (ε : ℝ) < 1) (he : e < 1 / 40) (hclose : ∀ x, |η x - dist p x| < e)
@@ -124,8 +86,6 @@ theorem radialSublevel_band_package (g : SmoothRiemannianMetric I M)
   have h := hval x (by rw [hx]; norm_num) t ⟨hs.trans hst, ht⟩
   rwa [hx] at h
 
-/-- LC33 + LC35: all radial sublevels `A_ρ`, `ρ ∈ [1/5, 2]`, of an LC30 radial function are
-smoothly ambient isotopic, by isotopies supported in one compact subset of `η⁻¹(1/8, 3)`. -/
 theorem radialSublevels_isotopic (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g) {p : M} {η : M → ℝ} {ε : ℝ≥0} {e : ℝ}
     (hε1 : (ε : ℝ) < 1) (he : e < 1 / 40) (hclose : ∀ x, |η x - dist p x| < e)
@@ -178,7 +138,6 @@ variable [RiemannianBundle (fun x : N => TangentSpace I x)]
   [IsRiemannianManifold I N] [CompleteSpace N]
   [IsContinuousRiemannianBundle E (fun x : N => TangentSpace I x)]
 
-/-- LC39 for a complete source (compactness of the closed `L`-ball by Hopf–Rinow). -/
 theorem buffered_embedding_of_complete (h : SmoothRiemannianMetric I N)
     (hEnorm : IsMetricNorm (I := I) (M := N) h) (g : SmoothRiemannianMetric I M)
     (j : PartialDiffeomorph I I N M ∞) (n : N) {L lam : ℝ} (hL : 0 < L) (hlam0 : 0 ≤ lam)
@@ -217,8 +176,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-/-- LC43 + LC38 (compact alternative): every radial sublevel `A_ρ`, `ρ ≥ 1/5`, is all of `M`,
-and the model embedding is a diffeomorphism `N ≃ M`. -/
 theorem compact_alternative_sublevel_type [CompactSpace N] [Nonempty N] [ConnectedSpace M]
     [T2Space M] (h : SmoothRiemannianMetric I N) (g : SmoothRiemannianMetric I M)
     (j : PartialDiffeomorph I I N M ∞) (hsrc : j.source = univ)

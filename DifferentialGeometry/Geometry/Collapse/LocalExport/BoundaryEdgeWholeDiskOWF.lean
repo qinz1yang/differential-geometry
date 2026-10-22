@@ -1,25 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeHomotopyRankOWF
 import DifferentialGeometry.Topology.Ehresmann.WholeDiskTransport
 
-/-!
-# O-WF G6b: EDP04 on the boundary chain — the whole adjusted edge fibre is a smooth disk
-
-**`BoundaryGaf02ChainE.edge_wholeDisk_OWF`**: for an `edgeB` centre `j`, `|a| < 4.05Δ` and a
-level shift `0 ≤ δ ≤ Δ/10`, the whole adjusted fibre `{q ∈ Y_j : g(q) = a, T(q) ≤ 4Δ + δ}` of
-the original source `Y_j = S.edgeSource_OWF j ⊆ W°` (`g = λ_j ∘ E ∘ val`, `T = A/s ∘ val`) is the
-range of a smooth embedding `ClosedCell 2 → W°`, with boundary circle onto the rim
-`{q ∈ Y_j : g = a, T = 4Δ + δ}` (`δ = 0`: the BASES fibre; `δ > 0`: used for the parent clause
-`hsub`).
-
-E0 (`wholeDisk_of_compact_transverse_trace_opens_EFC`) is applied ONCE, to the family
-`h_θ = (1 − θ)η_j + θ(g − a)`, `T_θ = (1 − θ)H₀ + θ(T − δ)` at level `(0, 4Δ)` on the open source
-`Y_j`: time `0` is the ORIGINAL ZERO fibre `{η_j = 0, H₀ ≤ 4Δ}` (`edge_zeroDisk_OWF`), time `1`
-the adjusted fibre at level `a`. The whole trace lies in EDP03's compact buffer
-(`edge_trace_OWF`, `edge_buffer_OWF`), `dh_θ ≠ 0` (`homotopy_reg_OWF`) and the pair has rank two
-on the rim (`homotopy_face_OWF`). Closed twin: `Gaf02Chain.edp04_whole_disk_EFE` (which goes
-through the original disk at level `a`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -27,8 +8,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -61,8 +42,6 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
   (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
 include C in
-/-- **EDP04 on the boundary chain: the whole adjusted edge fibre is a smooth disk** (see the
-module docstring). -/
 theorem edge_wholeDisk_OWF (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8) (hσc : σc ≤ 1 / 1000)
     (hb : b ≤ 1 / (1000 * Δ)) (hc : c 2 < 1 / 100000)
     (hC : 100 * (bder + 1) * (1 + bcut + cw 0 / Sg 0) * Λ * Δ < 1 / 1000000)

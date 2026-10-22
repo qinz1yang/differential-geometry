@@ -15,13 +15,13 @@ noncomputable section
 open Set Filter
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
   (SpatialCanonicalWitness SpatialCanonicalAlternative SpatialNeck neckModelTolerance
     neckModelTolerance_pos neckModelTolerance_le_smallness backgroundJetSmallness_ceil_lt_self
     exists_spatialNeck_of_pointed_spatialNecks_on_compact_ball)
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 
@@ -281,6 +281,6 @@ theorem exists_tolerance_eventually_neckAlternative_of_isTracedRegion_uniform :
   obtain ⟨i, hi⟩ := hev.exists
   exact hbad (σ i) hi
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 end

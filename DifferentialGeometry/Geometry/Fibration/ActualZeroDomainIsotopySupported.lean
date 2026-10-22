@@ -1,35 +1,13 @@
 import DifferentialGeometry.Geometry.Fibration.ActualZeroDomainIsotopy
 import DifferentialGeometry.Topology.Manifold.FiniteOrderFlow.RegularSublevelIsotopy
 
-/-!
-# ZSP02, the SUPPORTED isotopy: identity off a compact part of the zero ball
-
-Lane C14-ZSP35c. Blueprint `master207B.tex`, ZSP02 (B:6374–6479), strengthened as the boundary
-carrier version needs it (B:9532–9544, B:10537: the isotopy is extended by the identity near
-`∂M`; review 72 D72-2: the flow fixes every original zero ball). The earlier kernel
-`zsp02_kernel_ZSP35` gives only ONE diffeomorphism (FC34b's band transport, no support control).
-Here the same family (ZH) `h_τ = ψ(η_k) + τχ(η_k)(q − η_k)` is followed by the tree's Kernel C
-(`DifferentialGeometry.Analysis.ODE.exists_isotopy_regularSublevel_smooth`, the compactly
-supported flow of a time lift) applied to the moving LEVEL `{h_{s(t)} = .4}` (`s` =
-`Real.smoothTransition`); its levels lie in `|η_k − .4| < 1/500`, so the flow is the identity off
-a compact subset of the thin annulus `{.39 < η_k < .41}`. The sublevels follow from the levels by
-a clopen argument along the isotopy (`image_sublevel_of_level_isotopy_ZSP35`).
-
-* `level_sign_of_isotopy_ZSP35`, `image_sublevel_of_level_isotopy_ZSP35` (generic, topological);
-* `zsp02_supported_isotopy_kernel_ZSP35`: for every `f` with ZSP01's (ZE) and the derivative bound
-  (the hypotheses of `zsp02_kernel_ZSP35`): a jointly smooth `Φ : ℝ → X ≃ₘ X`, `Φ 0 = id`, the
-  identity off a compact `K' ⊆ {.39 < η_k < .41}`, `Φ 1 {η_k ≤ .4} = Z_k`,
-  `Φ 1 {η_k = .4} =` (ZF), and in metric form the identity on `B̄(c_k, (.39 − e)R_k)` and off
-  `B(c_k, (.41 + e)R_k)`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Analysis
 
@@ -47,11 +25,6 @@ section Generic
 
 variable {M : Type*} [TopologicalSpace M]
 
-/-- **The sign of a moving function along an isotopy that carries its zero level** (generic): if
-`Φ` is jointly continuous, `Φ 0 = id`, every `Φ t` injective, and `Φ t` carries the zero level of
-`Ψ (0, ·)` onto that of `Ψ (t, ·)`, then along every orbit `Ψ (t, Φ t x)` vanishes exactly when
-`Ψ (0, x)` does, and is negative exactly when `Ψ (0, x)` is (the set of negative times is
-clopen in `ℝ`). -/
 theorem level_sign_of_isotopy_ZSP35 (Ψ : ℝ × M → ℝ) (hΨ : Continuous Ψ) (Φ : ℝ → M → M)
     (hΦ : Continuous fun q : ℝ × M => Φ q.1 q.2) (hΦ0 : ∀ x, Φ 0 x = x)
     (hinj : ∀ t, Injective (Φ t))
@@ -101,9 +74,6 @@ theorem level_sign_of_isotopy_ZSP35 (Ψ : ℝ × M → ℝ) (hΨ : Continuous Ψ
       exact mem_univ 0
     exact iff_of_true ht (h00.mp h0')
 
-/-- **Sublevels follow levels along an isotopy** (generic): under the hypotheses of
-`level_sign_of_isotopy_ZSP35` and surjectivity of every `Φ t`, `Φ t` carries the closed sublevel
-`{Ψ (0, ·) ≤ 0}` onto `{Ψ (t, ·) ≤ 0}`. -/
 theorem image_sublevel_of_level_isotopy_ZSP35 (Ψ : ℝ × M → ℝ) (hΨ : Continuous Ψ)
     (Φ : ℝ → M → M) (hΦ : Continuous fun q : ℝ × M => Φ q.1 q.2) (hΦ0 : ∀ x, Φ 0 x = x)
     (hinj : ∀ t, Injective (Φ t)) (hsurj : ∀ t, Surjective (Φ t))
@@ -131,8 +101,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {N C : X → Type} [∀ a, MetricSpace (N a)] [∀ a, ChartedSpace E3 (N a)]
   [∀ a, MetricSpace (C a)] {o : ∀ a, C a} {δ εr e T V : ℝ}
 
-/-- The moving level function of (ZH) along `s = Real.smoothTransition`:
-`(t, x) ↦ h_{s(t)}(x) − .4` with `h_τ = ψ(η_k) + τχ(η_k)(q − η_k)`, `q = ℓ ∘ f + .4`. -/
 def zspIsoFamily_ZSP35 (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (k : Z.finite_centres.toFinset)
     (f : X → BlockSpace (fun _ : CGPTag L Z => ℝ²)) : ℝ × X → ℝ :=
@@ -142,10 +110,6 @@ def zspIsoFamily_ZSP35 (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K �
         (zspQCLM_ZSP35 L Z k (f q.2) + 2 / 5 -
           (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial q.2)) - 2 / 5
 
-/-- **ZSP02, the supported isotopy (kernel form)**: under the hypotheses of `zsp02_kernel_ZSP35`
-there are a compact `K'` inside the thin annulus `{.39 < η_k < .41}` and a jointly smooth family
-`Φ : ℝ → X ≃ₘ X` of diffeomorphisms with `Φ 0 = id`, `Φ t = id` off `K'` for every `t`,
-`Φ 1 {η_k ≤ .4} = Z_k` and `Φ 1 {η_k = .4} =` (ZF). -/
 theorem zsp02_supported_isotopy_kernel_ZSP35
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (k : Z.finite_centres.toFinset)
@@ -191,7 +155,6 @@ theorem zsp02_supported_isotopy_kernel_ZSP35
     intro q hq
     unfold zspIsoFamily_ZSP35 at hq
     linarith
-  -- the moving level lies in the thin annulus
   have hloc : ∀ q : ℝ × X, zspIsoFamily_ZSP35 L Z k f q = 0 →
       |(Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial q.2 - 2 / 5| < 1 / 500 := by
     intro q hq

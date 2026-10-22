@@ -142,7 +142,6 @@ theorem image_saddle_band_cutoff_region
     exact ⟨saddleBandCurve y (-(θ (t, y.1) * (t₀ - t))),
       ⟨by rw [hfst]; exact hy.1, hlower, hupper⟩, hforward⟩
 
-
 theorem saddleBandLevelCurve_mem_image_cutoff_region
     {s h t₀ ε t σ u : ℝ} {θ : ℝ × ℝ → ℝ}
     (hs : 0 < s) (hh : h < 1) (ht₀ : 0 < t₀) (hε : ε < s * h ^ 2 / 16)

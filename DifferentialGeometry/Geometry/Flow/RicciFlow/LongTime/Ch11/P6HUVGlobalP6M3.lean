@@ -1,13 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HUVCondP6M3
 
-/-!
-# 全局形 U 侧 `hUVG` ⇐ selection + 全局 seed closure + 区域 κ（O-CH11-P6ANCH3 G4，后缀 `_P6M3`）
-
-G2 `hUVC_of_selection_P6M3` 的全局版（去掉子列 `φ` 与 traced 条件），供 late 主形 `hbcad` 链
-（`hbcad_late_of_slice_data_P6M3` 的 `hUVG`）。剩余几何缺口 = 全局 seed closure `hclosG`（DF-1；
-near-trace 点在 `[v − B/R(w), v]` 上的 parabolic seed-distance closure，全局 eventually 形）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -15,18 +7,15 @@ noncomputable section
 open Set Function Filter
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
-/-- **全局形 `hUVG` ⇐ selection `hgood` + 全局 seed closure `hclosG` + 区域 κ `hκR`**（`_P6M3`）：结论逐字 =
-`hsliceR_late_of_slice_data_P6M3` / `hbcad_late_of_slice_data_P6M3` 的 `hUVG` binder（`ε C1 C2 :=
-eps C1' C2'`、`Cgrad := C2'.toNNReal`）。证明 = `hUVC_of_selection_P6M3` 去掉子列 / traced 条件。 -/
 theorem ObservedHistory.hUVG_of_selection_P6M3 {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} (hC2 : 0 ≤ C2')
     {κ Aκ : ℝ} (Kh : ℕ → ObservedHistory.{u}) (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
@@ -194,4 +183,4 @@ theorem ObservedHistory.hUVG_of_selection_P6M3 {eps C1' C2' : ℝ} {Ctime' : ℝ
       hκn hdσ j' _ _ v ha (hvσ.trans (hsT n)) h1 h2
       (fun τ haτ hτv hτ1 _ x hx => hcl' x hx τ haτ hτv hτ1)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

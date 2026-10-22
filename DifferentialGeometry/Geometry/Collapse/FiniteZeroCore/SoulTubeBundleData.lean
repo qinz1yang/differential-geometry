@@ -4,28 +4,6 @@ import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulCarrierBase
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulBaseApplications
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ClosedGeodesicSlice
 
-/-!
-# LFR49 (c): the soul data of a noncompact finite three-model, every soul dimension
-
-Frozen blueprint master207A, LFR49 (A:29096): "If it is noncompact, apply LFR45–LFR47". The restated
-LFR46 (`exists_finite_normalFlowMap_tube`, lane CMS3-FLOW2) needs, for the SAME soul `S`: LFR45's
-tube `(ε, ψ)` and strict outward directions, a compact smooth base `B` with a smooth Riemannian
-vector bundle `V`, the base map `b : B → M` with its inverse contract, and the normal
-parametrization `ι : V → T M`. This file supplies all of them for a complete connected noncompact
-finite-order three-manifold with `sec ≥ 0`, in every soul dimension:
-
-* dimension 0 (BASE-0, new here): a connected `0`-slice is one point
-  (`eq_singleton_of_isEmbeddedSliceOfOrder_zero`); the base is `Fin 0 → ℝ`
-  (`soulBase_point_finite`);
-* dimension 1: BASE-1a `exists_closedGeodesic_of_slice_dim_one` and BASE-1b
-  `soulBase_closedGeodesic` (base `AddCircle 1`);
-* dimension 2: BASE-2 `soulBase_surface_carrier` (W-SUB's carrier `Ŝ`);
-* in every case `Ê` (`exists_soulNormalBundle`).
-
-`exists_finite_soul_tube_bundle_data_dim_three` is item (c) of the LFR49 assembly
-(build-logs/scratch/LFR49/Assembly.lean, `lfr49C_soul_tube_bundle_data`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -46,7 +24,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
-/-- **A connected slice of dimension zero is one point.** -/
 theorem eq_singleton_of_isEmbeddedSliceOfOrder_zero [T1Space M] {k : WithTop ℕ∞} {S : Set M}
     (hS : IsEmbeddedSliceOfOrder I k 0 S) (hconn : IsPreconnected S) {x : M} (hx : x ∈ S) :
     S = {x} := by
@@ -79,7 +56,6 @@ theorem eq_singleton_of_isEmbeddedSliceOfOrder_zero [T1Space M] {k : WithTop ℕ
     · exact absurd (h hx) (by simp)
   exact Subset.antisymm (fun y hy => hloc ⟨hy, hsub hy⟩) (singleton_subset_iff.mpr hx)
 
-/-- **BASE-0.** The base of a point soul: `Fin 0 → ℝ`, the constant map, its constant inverse. -/
 theorem soulBase_point_finite (x : M) (n : WithTop ℕ∞) :
     ∃ b : (Fin 0 → ℝ) → M, ContMDiff 𝓘(ℝ, Fin 0 → ℝ) I n b ∧ Injective b ∧ range b = {x} ∧
       ∃ R : M → (Fin 0 → ℝ), (∀ s, R (b s) = s) ∧
@@ -96,9 +72,6 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDime
 
 omit [I.Boundaryless] [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
   [CompleteSpace M] in
-/-- **The bundle data over a given base.** For a `d`-dimensional `C^r` slice `S` (`2 ≤ r`) and a
-compact smooth base `B` of dimension `d` with a base map `b` satisfying the base contract, `Ê`
-supplies a smooth Riemannian bundle `V` of rank `dim E - d` and the normal parametrization `ι`. -/
 theorem exists_soul_bundle_data_of_base {r : ℕ∞} (hr : 2 ≤ r)
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     {S : Set M} {d : ℕ} (hS : IsEmbeddedSliceOfOrder I (r : ℕ∞ω) d S) (hdE : d ≤ Module.finrank ℝ E)
@@ -128,11 +101,6 @@ theorem exists_soul_bundle_data_of_base {r : ℕ∞} (hr : 2 ≤ r)
   rw [hEB, finrank_euclideanSpace_fin]
   omega
 
-/-- **LFR49 (c).** For a complete connected noncompact finite-order (`C^{r+1}`, `3 ≤ r`)
-three-manifold with `sec ≥ 0`: the soul `S`, LFR45's tube `(ε, ψ)` and strict outward directions,
-a compact smooth base `B` with a smooth Riemannian vector bundle `V`, `dim B + rank V = 3`, the base
-map `b` with its inverse contract and the normal parametrization `ι` — the hypotheses of the
-restated LFR46 (`exists_finite_normalFlowMap_tube`), in every soul dimension. -/
 theorem exists_finite_soul_tube_bundle_data_dim_three [NoncompactSpace M] [ConnectedSpace M]
     (hdim : Module.finrank ℝ E = 3) {r : ℕ∞} (hr : 3 ≤ r)
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
@@ -172,7 +140,6 @@ theorem exists_finite_soul_tube_bundle_data_dim_three [NoncompactSpace M] [Conne
   have hr2 : 2 ≤ r := le_trans (by norm_num) hr
   obtain ⟨S, hSne, hSc, hSconn, -, hslice, -, hd3, htg, hout, ε, hε, ψ, hψs, hψ, hψexp, -, hdS,
       -, -⟩ := exists_finite_soul_strict_outward_tube_data g hr hnorm hsec
-  -- the common finishing step over a base of dimension `d`
   have finish : ∀ {d : ℕ} (_ : IsEmbeddedSliceOfOrder I (r : ℕ∞ω) d S) (_ : d ≤ 3)
       {EB : Type} [NormedAddCommGroup EB] [NormedSpace ℝ EB] [FiniteDimensional ℝ EB]
       (_ : Module.finrank ℝ EB = d)
@@ -224,11 +191,10 @@ theorem exists_finite_soul_tube_bundle_data_dim_three [NoncompactSpace M] [Conne
         inferInstance, inferInstance, inferInstance, F, i1, i2, i3, V, j1, j2, j3, j4, j5, j6, j7,
         b, ι, hdimEF.trans hdim, hSc, hSne, hout, hε, hψs, hψ, hψexp, hdS, hbinj, hbS, hbinv, hι,
         hιb, hιlin, hιnorm, hιν, hιonto⟩
-  -- the case split on the soul dimension
   set d := maxSliceDimOfOrder I (r : ℕ∞ω) S with hddef
   have hd : d < 3 := hdim ▸ hd3
   rcases (by omega : d = 0 ∨ d = 1 ∨ d = 2) with h0 | h1 | h2
-  · -- point soul
+  ·
     rw [h0] at hslice
     obtain ⟨x, hx⟩ := hSne
     have hSx : S = {x} := eq_singleton_of_isEmbeddedSliceOfOrder_zero hslice
@@ -237,7 +203,7 @@ theorem exists_finite_soul_tube_bundle_data_dim_three [NoncompactSpace M] [Conne
       ((r - 1 : ℕ∞) : ℕ∞ω)
     exact finish hslice (by norm_num) (EB := Fin 0 → ℝ) (Module.finrank_fin_fun ℝ) b hb hbinj
       (hbS.trans hSx.symm) ⟨R, hRb, hSx ▸ hR⟩
-  · -- closed geodesic soul
+  ·
     rw [h1] at hslice
     obtain ⟨p, ℓ, hℓ, hunit, hper, hinj, hSrange⟩ :=
       exists_closedGeodesic_of_slice_dim_one g hr2 hnorm hSc hSconn hslice htg
@@ -245,7 +211,7 @@ theorem exists_finite_soul_tube_bundle_data_dim_three [NoncompactSpace M] [Conne
       soulBase_closedGeodesic g hr2 hnorm p hℓ hunit hper hinj
     exact finish hslice (by norm_num) (EB := ℝ) (Module.finrank_self ℝ) b hb hbinj
       (hbS.trans hSrange.symm) ⟨R, hRb, fun x hx => hR x (hSrange ▸ hx)⟩
-  · -- surface soul
+  ·
     rw [h2] at hslice
     obtain ⟨Shat, hShat, hrest⟩ := soulBase_surface_carrier g hr2 hnorm hdim hSc ⟨hSne.some,
       hSne.some_mem⟩ hslice

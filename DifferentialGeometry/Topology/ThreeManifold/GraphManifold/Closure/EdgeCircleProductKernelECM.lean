@@ -1,50 +1,16 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyEdgeCircleSolidTorus
-
-/-!
-# E4a–E4c kernel: a smooth disk bundle over the circle is a fibre-preserving product
-
-Draft 74, packages E4a / E4b / E4c (`EdgeComponentModels.circleTriv`, disposition D74-12). The
-abstract kernel on a compact connected oriented manifold `M` with boundary (model `𝓡∂ 3`) with a
-smooth submersion `p : M → S¹` that is also a submersion on `∂M` (curve form) and a smooth disk
-`fibre` onto the whole fibre `p⁻¹{1}`.
-
-The tree already contains the whole chain (lift flow, orientation of the monodromy, the disk
-isotopy kernel, the mapping-torus lemma) in the D2S1 lane; what is NEW here is
-
-* the explicit fibre-preserving product (`p (T (x, z)) = z`; the tree's
-  `nonempty_solidTorus_diffeomorph_of_liftFlow` only returns `Nonempty` of a solid-torus
-  diffeomorphism), with its slices and its boundary (`range_slice_edge_circle_product_ECM`,
-  `isBoundaryPoint_edge_circle_product_ECM`);
-* an AMBIENT form: the disk is not required to be a smooth embedding into `M` (the immersion
-  criterion needs a boundaryless source, so for a sublevel manifold `M` with boundary this is not
-  available), only `ι ∘ fibre` is a smooth embedding into an ambient manifold `N` for a smooth
-  `ι : M → N` (here `ι = Subtype.val` into the carrier). The smoothness of the inverse of the disk
-  chart is then taken from the ambient embedding (`IsSmoothEmbedding.contMDiff_lift`).
-
-* **E4a** `diskCircle_cut_returnMap_ECM`: the boundary-preserving lift flow `Φ` of the rotation, cut
-  open along the fibre over `1`: the return map `μ` of `Φ` on the disk is a diffeomorphism of the
-  disk, and it preserves the orientation (`monodromy_preservesOrientation_ECM`).
-* **E4b** `diskReturnMap_product_correction_ECM`: an orientation-preserving disk diffeomorphism is
-  smoothly isotopic to the identity. This is the tree's
-  `exists_diskIsotopy_from_refl_of_preservesOrientation` (rim lift plus the rel-rim Smale-level
-  step of lane D2S1-RIM): the kernel NEEDS NO new named input.
-  `diskReturnMap_seam_isotopy_ECM` is the seam form used for the product.
-* **E4c** `edge_circle_product_kernel_ECM`: the explicit fibre-preserving product
-  `T : D² × S¹ ≃ₘ M` with `p (T (x, z)) = z`.
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyEdgeCircleSolidTorus
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 local instance diskChartsKernel_ECM : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
@@ -57,10 +23,6 @@ attribute [local instance] finrank_real_complex_fact'
 local instance closedCellNonemptyKernel_ECM : Nonempty (ClosedCell 2) :=
   ⟨closedCellCenter 2⟩
 
-/-! ## E4a: the return map of the lift flow -/
-
-/-- The return map of the flow on the fibre is smooth, the smoothness of the disk chart being taken
-from the ambient embedding `ι ∘ fibre`. -/
 theorem contMDiff_fibreReturnMap_ECM {M : Type u} [TopologicalSpace M]
     [ChartedSpace (EuclideanHalfSpace 3) M] {E' : Type*} [NormedAddCommGroup E']
     [NormedSpace ℝ E'] {H' : Type*} [TopologicalSpace H'] {J' : ModelWithCorners ℝ E' H'}
@@ -85,7 +47,6 @@ theorem contMDiff_fibreReturnMap_ECM {M : Type u} [TopologicalSpace M]
   rw [hlift]
   exact hφ.contMDiff_lift hg hgf
 
-/-- The monodromy of the flow on the fibre over `1` is a diffeomorphism of the disk. -/
 theorem exists_monodromy_ECM {M : Type u} [TopologicalSpace M]
     [ChartedSpace (EuclideanHalfSpace 3) M] {E' : Type*} [NormedAddCommGroup E']
     [NormedSpace ℝ E'] {H' : Type*} [TopologicalSpace H'] {J' : ModelWithCorners ℝ E' H'}
@@ -116,9 +77,6 @@ section Orientation
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace (EuclideanHalfSpace 3) M]
   [IsManifold (𝓡∂ 3) ∞ M]
 
-/-- The monodromy preserves every orientation of the disk when the total space is oriented and
-connected (copy of the tree's `monodromyDiffeomorph_preservesOrientation`, with the smooth disk
-inclusion given by its smoothness and injective differential only). -/
 theorem monodromy_preservesOrientation_ECM [ConnectedSpace M]
     (oM : ManifoldOrientation (𝓡∂ 3) M 3) {p : M → Circle} (hp : ContMDiff (𝓡∂ 3) (𝓡 1) ∞ p)
     {Φ : ℝ → (M ≃ₘ⟮𝓡∂ 3, 𝓡∂ 3⟯ M)}
@@ -135,14 +93,12 @@ theorem monodromy_preservesOrientation_ECM [ConnectedSpace M]
   set q₀ := fibre x₀ with hq₀
   have hq₀fix : Φ (2 * Real.pi) q₀ = q₀ := by
     rw [hq₀, ← hfμ, hx₀]
-  -- `Φ (2π)` preserves `oM`, hence has positive determinant at its fixed point `q₀`
   have hΦpres : (Φ (2 * Real.pi)).preservesOrientation oM oM :=
     DifferentialGeometry.Topology.Manifold.preservesOrientation_of_contMDiff_flow oM Φ hΦ0 hΦ
       (2 * Real.pi)
   have hdetΦ := (preservesOrientation_iff_det_mfderiv_pos_of_apply_eq oM q₀
     hq₀fix).mp hΦpres
   rw [preservesOrientation_iff_det_mfderiv_pos_of_apply_eq o x₀ hx₀]
-  -- the data of the block decomposition
   have hp1 : ∀ x, p (fibre x) = 1 := by
     intro x
     have h : fibre x ∈ p ⁻¹' {1} := hrange ▸ mem_range_self x
@@ -167,7 +123,6 @@ theorem monodromy_preservesOrientation_ECM [ConnectedSpace M]
     fun q => (Φ (2 * Real.pi)).contMDiff.mdifferentiableAt (by simp)
   have hmd_μ : MDifferentiableAt (𝓡∂ 2) (𝓡∂ 2) μ x₀ := μ.contMDiff.mdifferentiableAt (by simp)
   have hmd_γ : MDifferentiableAt 𝓘(ℝ, ℝ) (𝓡∂ 3) γ 0 := hγ.mdifferentiableAt (by simp)
-  -- `ℓ` kills the fibre directions
   have hℓi : ∀ w, ℓ (i w) = 0 := by
     intro w
     have hconst : (fun q => (p q : ℂ)) ∘ fibre = fun _ => (1 : ℂ) := by
@@ -176,7 +131,6 @@ theorem monodromy_preservesOrientation_ECM [ConnectedSpace M]
     have h := mfderiv_comp_apply_of_eq x₀ hmd_cp (hmd_fibre x₀) rfl w
     rw [hconst, mfderiv_const] at h
     exact h.symm
-  -- `ℓ` does not kill the flow direction
   have hX : ℓ X ≠ 0 := by
     have hcomp : (fun q => (p q : ℂ)) ∘ γ = fun t : ℝ => ((Circle.exp t * p q₀ : Circle) : ℂ) := by
       funext t
@@ -186,7 +140,6 @@ theorem monodromy_preservesOrientation_ECM [ConnectedSpace M]
     change _ = ℓ X at h
     rw [← h]
     exact mfderiv_circle_rotation_coe_ne_zero (p q₀)
-  -- `T` acts on the fibre directions as `A`
   have hTA : ∀ w, T (i w) = i (A w) := by
     intro w
     have hfun : fibre ∘ μ = (Φ (2 * Real.pi)) ∘ fibre := by
@@ -196,7 +149,6 @@ theorem monodromy_preservesOrientation_ECM [ConnectedSpace M]
     have h2 := mfderiv_comp_apply_of_eq x₀ (hmd_Φ q₀) (hmd_fibre x₀) rfl w
     rw [hfun] at h1
     exact h2.symm.trans h1
-  -- `T` fixes the flow direction
   have hTX : T X = X := by
     have hfun : (Φ (2 * Real.pi)) ∘ γ = γ := by
       funext t
@@ -217,10 +169,6 @@ theorem monodromy_preservesOrientation_ECM [ConnectedSpace M]
 
 end Orientation
 
-/-! ## The inverse of the turn map -/
-
-/-- The inverse of the turn map is smooth (ambient form of the tree's
-`contMDiff_liftFlowTurnInv`). -/
 theorem contMDiff_liftFlowTurnInv_ECM {M : Type*} [TopologicalSpace M]
     [ChartedSpace (EuclideanHalfSpace 3) M] {E' : Type*} [NormedAddCommGroup E']
     [NormedSpace ℝ E'] {H' : Type*} [TopologicalSpace H'] {J' : ModelWithCorners ℝ E' H'}
@@ -333,9 +281,6 @@ theorem contMDiff_liftFlowTurnInv_ECM {M : Type*} [TopologicalSpace M]
       (invFun fibre (Φ (-(2 * Real.pi * (σ q + 1))) q))) = K (σ q + 1) (g q)
     rw [Diffeomorph.apply_symm_apply, ← hfK, Function.leftInverse_invFun hfibre_inj]
 
-/-! ## E4a, E4b, E4c -/
-
-/-- The differential of the disk chart is injective. -/
 theorem mfderiv_fibre_injective_ECM {M : Type u} [TopologicalSpace M]
     [ChartedSpace (EuclideanHalfSpace 3) M] {E' : Type*} [NormedAddCommGroup E']
     [NormedSpace ℝ E'] {H' : Type*} [TopologicalSpace H'] {J' : ModelWithCorners ℝ E' H'}
@@ -348,9 +293,6 @@ theorem mfderiv_fibre_injective_ECM {M : Type u} [TopologicalSpace M]
     at hinj
   exact Function.Injective.of_comp hinj
 
-/-- **E4a: the cut map and the return map.** The lift flow of the rotation of the circle, and the
-return map `μ` of the flow on the fibre over `1`: a diffeomorphism of the disk preserving the
-orientation. -/
 theorem diskCircle_cut_returnMap_ECM {M : Type u} [TopologicalSpace M]
     [ChartedSpace (EuclideanHalfSpace 3) M] [IsManifold (𝓡∂ 3) ∞ M] [CompactSpace M] [T2Space M]
     [ConnectedSpace M] (oM : ManifoldOrientation (𝓡∂ 3) M 3) {E' : Type*}
@@ -378,10 +320,6 @@ theorem diskCircle_cut_returnMap_ECM {M : Type u} [TopologicalSpace M]
     hfibre_sm (mfderiv_fibre_injective_ECM ι hι hfibre_sm hφ) hrange μ hμ
     DifferentialGeometry.Topology.Manifold.closedDiskPositiveOrientation⟩
 
-/-- **E4b: the product correction.** An orientation-preserving diffeomorphism of the closed disk is
-smoothly isotopic to the identity: a family `K t` of diffeomorphisms, jointly smooth with jointly
-smooth inverses, equal to the identity for `t < ε` and to `μ` for `t > 1 − ε`. No collar or rim
-hypothesis is needed (the rim is handled inside the tree's kernel). -/
 theorem diskReturnMap_product_correction_ECM
     (μ : ClosedCell 2 ≃ₘ⟮𝓡∂ 2, 𝓡∂ 2⟯ ClosedCell 2)
     (hμ : μ.preservesOrientation
@@ -394,9 +332,6 @@ theorem diskReturnMap_product_correction_ECM
   exists_diskIsotopy_from_refl_of_preservesOrientation
     DifferentialGeometry.Topology.Manifold.closedDiskPositiveOrientation μ hμ
 
-/-- **E4b, seam form.** If `μ` is the return map of a flow `Φ` on the fibre `fibre`, the isotopy of
-the inverse return map starts at the identity and ends at a diffeomorphism that undoes one full turn
-of the flow on the fibre. -/
 theorem diskReturnMap_seam_isotopy_ECM {M : Type u} [TopologicalSpace M]
     [ChartedSpace (EuclideanHalfSpace 3) M] (Φ : ℝ → (M ≃ₘ⟮𝓡∂ 3, 𝓡∂ 3⟯ M))
     (fibre : ClosedCell 2 → M) (μ : ClosedCell 2 ≃ₘ⟮𝓡∂ 2, 𝓡∂ 2⟯ ClosedCell 2)
@@ -414,9 +349,6 @@ theorem diskReturnMap_seam_isotopy_ECM {M : Type u} [TopologicalSpace M]
   refine ⟨K, hK, hKi, ε, hε, hlo, fun t x ht => ?_⟩
   rw [hhi t x ht, ← hμ, Diffeomorph.apply_symm_apply]
 
-/-- **E4c: the fibre-preserving product.** The disk bundle `p : M → S¹` is the direct product
-`D² × S¹`: a diffeomorphism `T : D² × S¹ ≃ₘ M` with `p (T (x, z)) = z`. It is the turn map
-`(x, z) ↦ Φ (2π r) (fibre (K r x))`, `r` the angle of `z` in turns. -/
 theorem edge_circle_product_kernel_ECM {M : Type u} [TopologicalSpace M]
     [ChartedSpace (EuclideanHalfSpace 3) M] [IsManifold (𝓡∂ 3) ∞ M] [CompactSpace M] [T2Space M]
     [ConnectedSpace M] (oM : ManifoldOrientation (𝓡∂ 3) M 3) {E' : Type*}
@@ -451,7 +383,6 @@ theorem edge_circle_product_kernel_ECM {M : Type u} [TopologicalSpace M]
   change p (Φ (2 * Real.pi * circleTurnAngle z) (fibre (K (circleTurnAngle z) x))) = z
   rw [hΦp, hp1, mul_one, exp_circleTurnAngle]
 
-/-- The slices of the product are the whole fibres of `p`. -/
 theorem range_slice_edge_circle_product_ECM {M : Type u} [TopologicalSpace M]
     [ChartedSpace (EuclideanHalfSpace 3) M] {p : M → Circle}
     (T : (ClosedCell 2 × Circle) ≃ₘ⟮(𝓡∂ 2).prod (𝓡 1), 𝓡∂ 3⟯ M) (hT : ∀ q, p (T q) = q.2)
@@ -470,8 +401,6 @@ theorem range_slice_edge_circle_product_ECM {M : Type u} [TopologicalSpace M]
     change T ((T.symm y).1, z) = y
     rw [← h3, Diffeomorph.apply_symm_apply]
 
-/-- The product carries `∂D² × S¹` onto the boundary of `M`: a point of the slice over `z` is a
-boundary point of `M` iff it lies on the rim of the disk. -/
 theorem isBoundaryPoint_edge_circle_product_ECM {M : Type u} [TopologicalSpace M]
     [ChartedSpace (EuclideanHalfSpace 3) M]
     (T : (ClosedCell 2 × Circle) ≃ₘ⟮(𝓡∂ 2).prod (𝓡 1), 𝓡∂ 3⟯ M) {x : ClosedCell 2} (z : Circle) :
@@ -483,4 +412,4 @@ theorem isBoundaryPoint_edge_circle_product_ECM {M : Type u} [TopologicalSpace M
   rw [hb]
   exact ⟨fun h => h.1, fun h => ⟨h, mem_univ _⟩⟩
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

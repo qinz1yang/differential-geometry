@@ -6,7 +6,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle _root_.Manifold Filter Set _root_.MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
@@ -84,7 +84,6 @@ theorem exists_seed_local_curvature_constants [I.Boundaryless]
 
 variable (X : PointedFlowSeq.{u, uE, uH} (I := I)) {kappa : ℝ}
 
-
 abbrev seedFlowTail (N : ℕ) : PointedFlowSeq.{u, uE, uH} (I := I) where
   D := X.D
   term i := X.term (i + N)
@@ -118,7 +117,6 @@ theorem seedRescaledFlowSeq_klim (hK : ∀ i, KLim (I := I) kappa (X.term i))
     (inv_pos.mpr (pow_pos (hdelta i) 2))
     (by simpa only [(hK i).carrier_eq, Set.mem_Iic] using (le_rfl : (0 : ℝ) ≤ 0))
     (X.term i).basepoint (by rw [hbase i]; exact one_ne_zero)
-
 
 theorem seedRescaledFlowSeq_scalar_base
     (hK : ∀ i, KLim (I := I) kappa (X.term i))
@@ -231,6 +229,6 @@ theorem exists_seedNormalizedSequence [I.Boundaryless]
     simpa only [zero_pow (by decide : 2 ≠ 0)] using hzero.pow 2
   exact hpower.congr' (Filter.Eventually.of_forall (fun i => (hscalar i).symm))
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

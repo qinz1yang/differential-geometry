@@ -7,9 +7,9 @@ noncomputable section
 open Bundle Manifold Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+open DifferentialGeometry.RicciFlow.Extinction.Families
 
 universe u
 
@@ -123,9 +123,9 @@ theorem isExtinctAtHorizon_empty (P : OrientedThreeStage.{u}) [hP : IsEmpty P.Ca
 
 end ObservationTower
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+namespace DifferentialGeometry.RicciFlow.Extinction.Families
 
 theorem exists_pos_nat_gt_extinctionThreshold {c A : ℝ} :
     ∃ n : ℕ, 0 < n ∧ extinctionThreshold c A < (n : ℝ) := by
@@ -138,4 +138,4 @@ theorem exists_pos_nat_gt_extinctionThreshold {c A : ℝ} :
     linarith
   linarith
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+end DifferentialGeometry.RicciFlow.Extinction.Families

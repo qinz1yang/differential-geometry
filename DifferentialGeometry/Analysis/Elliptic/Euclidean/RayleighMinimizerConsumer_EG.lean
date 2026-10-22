@@ -1,12 +1,5 @@
 import DifferentialGeometry.Analysis.Elliptic.Euclidean.RayleighMinimizer_EG
 
-/-!
-# Consumer of `exists_rayleigh_minimizer_EG` (S-W-EIG, G1)
-
-The special case `ρ = 1`, `W = 0`: for every nonempty bounded open `Ω ⊂ ℝᵈ` the Dirichlet
-Poincaré inequality `μ ∫ v² ≤ ∫ |∇v|²` on `H¹₀(Ω)` holds with an attained constant `μ ≥ 0`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -17,8 +10,6 @@ namespace DifferentialGeometry.Analysis.Sobolev.Euclidean
 
 variable {d : ℕ} [NeZero d] {Ω : Set (EuclideanSpace ℝ (Fin d))}
 
-/-- The best Dirichlet-Poincaré constant on a bounded open set is attained by a unit vector
-of `H¹₀(Ω)`. -/
 theorem exists_attained_dirichlet_gap_EG (hΩ : IsOpen Ω) (hΩb : Bornology.IsBounded Ω)
     (hne : Ω.Nonempty) :
     ∃ μ : ℝ, 0 ≤ μ ∧ ∃ u : EuclideanSpace ℝ (Fin d) → ℝ, DeGiorgi.MemW01p 2 u Ω ∧

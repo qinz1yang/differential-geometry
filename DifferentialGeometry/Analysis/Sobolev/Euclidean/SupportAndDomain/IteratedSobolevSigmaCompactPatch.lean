@@ -1,7 +1,6 @@
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevSpace.IteratedSobolev
 import Mathlib.MeasureTheory.Function.LpSpace.Complete
 
-
 noncomputable section
 
 open MeasureTheory Set Filter Topology

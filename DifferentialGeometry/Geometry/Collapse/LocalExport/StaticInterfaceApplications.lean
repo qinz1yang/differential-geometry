@@ -2,28 +2,14 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalization
 import DifferentialGeometry.Geometry.Collapse.LocalExport.StaticInterface
 import DifferentialGeometry.Geometry.Curvature.Metric.DerivativeNorm
 
-/-!
-# Consumers of the LC88 localisation and the LC90 closed interface
-
-* `boundary_localization_of_hyperbolic_plane`: the LC88 localisation at a point carrying a plane of
-  exact cusp curvature `-1/4` (the reference curvature of the depth-100 cusp collar): the selected
-  zero radius is below `1/20` and the whole selected ball stays at distance greater than nine from
-  the boundary.
-* `eventual_bound_of_fixed_family`: for a FIXED finite family of compact carriers (constant in `j`)
-  the eventual whole-ball derivative tests hold by compactness, with `N = 0`.
-* `exists_threshold_fixed_closed_family_rawGraph`: hence LC90's closed interface applies to any
-  finite list of connected closed carriers with no analytic input beyond the static theorem.
--/
-
 set_option autoImplicit false
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Geometry.Riemannian GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.Geometry.Collapse
 universe u
 
-/-- LC88 localisation at a plane of exact cusp curvature `-1/4`. -/
 theorem boundary_localization_of_hyperbolic_plane (W : CompactCarrier.{u})
     (g : SmoothRiemannianMetric W.model W.Carrier) {i x : W.Carrier} {r : ℝ} (hr : 0 < r)
     (v w : TangentSpace W.model x)
@@ -37,8 +23,6 @@ theorem boundary_localization_of_hyperbolic_plane (W : CompactCarrier.{u})
       -(1 / 8) * (g.inner x v v * g.inner x w w - g.inner x v w ^ 2) from by linarith only [hplane])
   exact (boundary_localization W g hr v w hplane hlower hmono hi).2
 
-/-- For a fixed finite family of compact carriers, the eventual whole-ball derivative tests of
-LC89/LC90 hold from the start (`N = 0`), by compactness. -/
 theorem eventual_bound_of_fixed_family (K : ℕ) (ι : Type*) [Finite ι]
     (W : ι → CompactCarrier.{u}) (g : (i : ι) → SmoothRiemannianMetric (W i).model (W i).Carrier) :
     ∀ w : ℝ, 0 < w → w < euclideanThreeUnitBallVolume →
@@ -69,9 +53,6 @@ theorem eventual_bound_of_fixed_family (K : ℕ) (ι : Type*) [Finite ι]
   have hq := mul_le_mul_of_nonneg_right (hbound i k hk q) hrk.le
   linarith
 
-/-- LC90's closed interface for a fixed finite list of connected carriers: given the closed static
-theorem at order `K`, one threshold `w₀` serves the whole list, and each closed carrier volume
-collapsed below `w₀` has a raw graph presentation. -/
 theorem exists_threshold_fixed_closed_family_rawGraph (K : ℕ) (ι : Type*) [Finite ι]
     (W : ι → CompactCarrier.{u}) [∀ i, ConnectedSpace (W i).Carrier]
     (g : (i : ι) → SmoothRiemannianMetric (W i).model (W i).Carrier)

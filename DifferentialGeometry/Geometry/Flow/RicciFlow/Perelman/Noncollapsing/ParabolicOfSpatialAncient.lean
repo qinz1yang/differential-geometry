@@ -9,7 +9,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Set DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open scoped _root_.Manifold ContDiff ENNReal
@@ -125,9 +125,9 @@ theorem spatiallyKappaNoncollapsedBelowScale_of_parabolically_of_curvatureOperat
   congr 1
   ring
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open Set DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness
@@ -181,4 +181,4 @@ theorem pointedFlowNoncollapsedAllScales_of_parabolic_of_curvatureOperator_nonne
     F.isSolution hcompleteR hcurv hR hdim hback (hP B.radius B.radius_pos)).2 time B
     (by linarith [B.radius_pos])
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

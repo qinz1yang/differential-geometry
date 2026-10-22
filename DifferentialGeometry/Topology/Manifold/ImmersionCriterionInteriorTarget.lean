@@ -3,26 +3,6 @@ import DifferentialGeometry.Topology.Manifold.InteriorChart
 import Mathlib.Analysis.LocallyConvex.SeparatingDual
 import Mathlib.Geometry.Manifold.SmoothEmbedding
 
-/-!
-# Immersion criterion at interior points of a target with boundary
-
-`isImmersionAt_of_injective_mfderiv` (`ImmersionCriterion.lean:103`) needs a boundaryless target
-model. Here the target model `J` may have boundary, but the image point is an interior point:
-
-* `modelInverseInterior_GSF J n` — the inverse of `J` on the interior of its range, as a partial
-  diffeomorphism `𝓘(𝕜, F) → J`;
-* `affinePartialDiffeomorph_GSF B w` — the affine map `z ↦ B (z + w)` of a normed space, as a
-  partial diffeomorphism on `univ`;
-* `isImmersionAt_of_injective_mfderiv_of_isInteriorPoint_GSF` — a smooth map from a boundaryless
-  manifold with injective differential at `x`, with `f x` an interior point, is an immersion at `x`.
-  Route: the normal form of `isImmersionAt_of_injective_hasFDerivAt` in the extended chart at `x`
-  and the INTERIOR chart at `f x` (`interiorChart`), then a translation of the domain chart and the
-  matching translation and a linear change of the codomain chart that move the base point into
-  `interior (range J)` (the normal form stays linear), then `J⁻¹` on the interior of its range;
-* `isImmersion_of_injective_mfderiv_of_interior_GSF`, `isSmoothEmbedding_of_injective_mfderiv_of_interior_GSF`
-  — the global forms.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -32,8 +12,6 @@ open scoped ContDiff Manifold
 
 namespace DifferentialGeometry.Topology.Manifold
 
-/-- The inverse of a model with corners on the interior of its range, as a partial
-diffeomorphism. -/
 def modelInverseInterior_GSF {𝕜 : Type*} [NontriviallyNormedField 𝕜] {F G : Type*}
     [NormedAddCommGroup F] [NormedSpace 𝕜 F] [TopologicalSpace G]
     (J : ModelWithCorners 𝕜 F G) (n : ℕ∞ω) : PartialDiffeomorph 𝓘(𝕜, F) J F G n where
@@ -54,8 +32,6 @@ def modelInverseInterior_GSF {𝕜 : Type*} [NontriviallyNormedField 𝕜] {F G 
   contMDiffOn_toFun := (J.contMDiffOn_symm (n := n)).mono interior_subset
   contMDiffOn_invFun := J.contMDiff.contMDiffOn
 
-/-- The inverse of a boundaryless model with corners, as a partial diffeomorphism on `univ` (the
-private `modelInverse` of `ImmersionCriterion.lean`). -/
 def modelInverse_GSF {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E H : Type*}
     [NormedAddCommGroup E] [NormedSpace 𝕜 E] [TopologicalSpace H]
     (I : ModelWithCorners 𝕜 E H) [I.Boundaryless] (n : ℕ∞ω) :
@@ -68,7 +44,6 @@ def modelInverse_GSF {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E H : Type*}
     simpa only [I.range_eq_univ] using I.contMDiffOn_symm (n := n)
   contMDiffOn_invFun := I.contMDiff.contMDiffOn
 
-/-- The affine map `z ↦ B (z + w)` as a partial diffeomorphism on `univ`. -/
 def affinePartialDiffeomorph_GSF {𝕜 : Type*} [NontriviallyNormedField 𝕜] {F : Type*}
     [NormedAddCommGroup F] [NormedSpace 𝕜 F] (B : F ≃L[𝕜] F) (w : F) (n : ℕ∞ω) :
     PartialDiffeomorph 𝓘(𝕜, F) 𝓘(𝕜, F) F F n where
@@ -88,7 +63,6 @@ def affinePartialDiffeomorph_GSF {𝕜 : Type*} [NontriviallyNormedField 𝕜] {
   contMDiffOn_invFun :=
     (B.symm.contDiff.sub contDiff_const).contMDiff.contMDiffOn
 
-/-- **Immersion criterion at an interior image point.** -/
 theorem isImmersionAt_of_injective_mfderiv_of_isInteriorPoint_GSF
     {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [Nontrivial E] [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
@@ -136,7 +110,6 @@ theorem isImmersionAt_of_injective_mfderiv_of_isInteriorPoint_GSF
       open_target := h.codChart.open_target
       contMDiffOn_toFun := contMDiffOn_of_mem_maximalAtlas h.codChart_mem_maximalAtlas
       contMDiffOn_invFun := contMDiffOn_symm_of_mem_maximalAtlas h.codChart_mem_maximalAtlas }
-  -- the normal form, pointwise
   have hnf : ∀ z ∈ h.domChart.target, h.codChart (g (h.domChart.symm z)) = h.equiv (z, 0) := by
     intro z hz
     exact h.writtenInCharts (by simpa using hz)
@@ -145,7 +118,6 @@ theorem isImmersionAt_of_injective_mfderiv_of_isInteriorPoint_GSF
   have hbase : h.codChart (g (c x)) = h.equiv (h.domChart (c x), 0) := by
     have := hnf _ hz₁
     rwa [h.domChart.left_inv hcxd] at this
-  -- a nonzero target vector and a nonzero point of `interior (range J)`
   obtain ⟨u₀, hu₀⟩ := exists_ne (0 : E)
   have hAu₀ : h.equiv (u₀, 0) ≠ 0 := by
     intro h0
@@ -168,7 +140,6 @@ theorem isImmersionAt_of_injective_mfderiv_of_isInteriorPoint_GSF
       · exact smul_ne_zero (by positivity) hAu₀
     · exact ⟨d (f x), hq, hq0⟩
   obtain ⟨B, hB⟩ := SeparatingDual.exists_continuousLinearEquiv_apply_eq (R := ℝ) hAu₀ hp0
-  -- the shifted charts
   set v : E := u₀ - h.domChart (c x) with hv
   let T₁ := affinePartialDiffeomorph_GSF (ContinuousLinearEquiv.refl ℝ E) v n
   let T₂ := affinePartialDiffeomorph_GSF B (h.equiv (v, 0)) n
@@ -221,7 +192,6 @@ theorem isImmersionAt_of_injective_mfderiv_of_isInteriorPoint_GSF
       B (h.equiv (z, 0))
     rw [hIz, hnf _ hzt, ← map_add, Prod.mk_add_mk, add_zero, sub_add_cancel]
 
-/-- **Immersion criterion into the interior**: global form. -/
 theorem isImmersion_of_injective_mfderiv_of_interior_GSF
     {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [Nontrivial E] [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
@@ -235,8 +205,6 @@ theorem isImmersion_of_injective_mfderiv_of_interior_GSF
   isImmersion_of_isImmersionAt fun x =>
     isImmersionAt_of_injective_mfderiv_of_isInteriorPoint_GSF hn hf x (hinj x) (hx x)
 
-/-- **Smooth embeddings into the interior**: a smooth topological embedding of a boundaryless
-manifold with injective differential and values in the interior is a smooth embedding. -/
 theorem isSmoothEmbedding_of_injective_mfderiv_of_interior_GSF
     {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [Nontrivial E] [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]

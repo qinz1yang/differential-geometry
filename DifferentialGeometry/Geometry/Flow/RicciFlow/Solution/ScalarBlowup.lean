@@ -4,7 +4,7 @@ import Mathlib.Topology.Order.Compact
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Filter Set
 open DifferentialGeometry.Geometry.Curvature
@@ -47,4 +47,4 @@ theorem IsSolutionOn.tendsto_time_of_scalar_tendsto_atTop
   · intro b hb
     exact htmem.mono fun _ hi => hi.2.trans hb
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

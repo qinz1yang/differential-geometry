@@ -530,7 +530,6 @@ theorem g_inner_gradFun_le_chartInvGramMatrix_l1Sum_mul_sum_sq_partials_of_mem_i
       rw [mul_assoc, abs_mul]
     _ ≤ _ := mul_le_mul_of_nonneg_left (hprod i j) (abs_nonneg _)
 
-
 theorem grad_norm_sq_chart
     (g : SmoothRiemannianMetric I M) [I.Boundaryless]
     (α : M) {f : M → ℝ} {x : M}

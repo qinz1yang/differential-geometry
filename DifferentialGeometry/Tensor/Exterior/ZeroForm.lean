@@ -5,7 +5,6 @@ import Mathlib.Geometry.Manifold.Algebra.SmoothFunctions
 
 noncomputable section
 
-
 open Bundle Set ContinuousAlternatingMap Function Filter
 open scoped Topology Manifold ContDiff Bundle
 

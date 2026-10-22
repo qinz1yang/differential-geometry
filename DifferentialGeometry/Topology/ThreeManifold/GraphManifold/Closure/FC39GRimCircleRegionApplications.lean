@@ -1,40 +1,20 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GRimCircleRegion
 
-/-!
-# FC39 GROUP G, RIMBOX G8a: consumer and the rim-chart conversions for G8
-
-Lane FC39-RIMBOX-ROUND. For any circle region with a restriction link `L` to the row circle bundle:
-
-* `CircleRestrictionLink.proj_eq_of_rowProj_GRND` — a point of the row domain whose row projection is
-  `L.ι c` lies in the region's domain and projects to `c`;
-* `CircleRestrictionLink.rim_proj_of_rowProj_GRND` — the `rim_proj` field of `RimChartLayer` from the
-  row form `R.proj ∘ χ = κ ∘ snd` of a rim chart and the corner identification
-  `L.ι (cornerChart k v) = κ v` (the shape of G6's output and of G8a's second clause);
-* `CircleRestrictionLink.target_full_of_tube_GRND` — the `target_full` field of
-  `LabelledCornerCompatibilityV2` from the row form `χ.target = R.tube (κ '' rimBox 2)` and G8a's third
-  clause.
-
-Consumer: `FC39PreparedV2.exists_circleRegion_safe_GRND` — the G8a circle region keeps the row circle
-region, its rounding changes the cornered base only inside the unit corner boxes, and every corner
-chart target lies over the safe corner base of its endpoint.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
 
-/-- A point of the row domain over `L.ι c` lies in the region's domain and projects to `c`. -/
 theorem CircleRestrictionLink.proj_eq_of_rowProj_GRND {R : CircleBundle W} {circ : CircleRegion W}
     (L : CircleRestrictionLink R circ) {x : W.Carrier} (hx : x ∈ R.domain) {c : circ.Base}
     (h : R.proj ⟨x, hx⟩ = L.ι c) : ∃ hx' : x ∈ circ.domain, circ.proj ⟨x, hx'⟩ = c := by
@@ -45,7 +25,6 @@ theorem CircleRestrictionLink.proj_eq_of_rowProj_GRND {R : CircleBundle W} {circ
   obtain ⟨hx'', h''⟩ := L.proj_eq ⟨x, hx'⟩
   rw [← h'', ← h]
 
-/-- **`rim_proj` from the row form** of a rim chart over a corner chart. -/
 theorem CircleRestrictionLink.rim_proj_of_rowProj_GRND {R : CircleBundle W}
     {circ : CircleRegion W} (L : CircleRestrictionLink R circ) {k : Fin circ.cornerCount}
     {κ : PartialDiffeomorph 𝓘(ℝ, ℝ × ℝ) (𝓡 2) (ℝ × ℝ) R.Base ∞}
@@ -58,7 +37,6 @@ theorem CircleRestrictionLink.rim_proj_of_rowProj_GRND {R : CircleBundle W}
   obtain ⟨hx, hpr⟩ := hproj p hp
   exact L.proj_eq_of_rowProj_GRND hx (hpr.trans (hκ p.2 ((hsrc p).1 hp)).symm)
 
-/-- **`target_full` from the row form** `χ.target = R.tube (κ '' rimBox 2)`. -/
 theorem CircleRestrictionLink.target_full_of_tube_GRND {R : CircleBundle W}
     {circ : CircleRegion W} (L : CircleRestrictionLink R circ) {k : Fin circ.cornerCount}
     {κ : PartialDiffeomorph 𝓘(ℝ, ℝ × ℝ) (𝓡 2) (ℝ × ℝ) R.Base ∞}
@@ -82,9 +60,6 @@ theorem CircleRestrictionLink.target_full_of_tube_GRND {R : CircleBundle W}
     rw [hpr]
     exact (htarget _).1 hz
 
-/-- **Consumer of G8a.** The circle region of `exists_circleRegion_of_cornerCharts_GRND` keeps the
-row circle region, its rounding changes the cornered base only inside the unit corner boxes, and every
-corner chart target lies over the safe corner base of its endpoint. -/
 theorem FC39PreparedV2.exists_circleRegion_safe_GRND (Pr : FC39PreparedV2 W E)
     (safe : ProducerSafeNeighbourhoods Pr.rows) (lam : Pr.rows.edge.EdgeEnd → ℝ)
     (κ : Pr.rows.edge.EdgeEnd → PartialDiffeomorph 𝓘(ℝ, ℝ × ℝ) (𝓡 2) (ℝ × ℝ) Pr.rows.circle.Base ∞)
@@ -118,4 +93,4 @@ theorem FC39PreparedV2.exists_circleRegion_safe_GRND (Pr : FC39PreparedV2 W E)
   rw [hsrc]
   exact rimBox_mono (by norm_num) hv
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

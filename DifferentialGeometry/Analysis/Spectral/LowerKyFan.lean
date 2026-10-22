@@ -364,7 +364,6 @@ theorem lowerKyFanSum_eq_of_intertwining
         rw [hcomm, e.inner_map_map]
       _ = hT.lowerKyFanSum k := hvsum
 
-
 private theorem trace_starProjection_comp_eq_sum {T : E →ₗ[ℝ] E} (hT : T.IsSymmetric)
     {U : Submodule ℝ E} [U.HasOrthogonalProjection] {ι : Type*} [Fintype ι]
     (b : OrthonormalBasis ι ℝ U) :

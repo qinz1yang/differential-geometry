@@ -1,19 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceScalarControl
 
-/-!
-# L6-A spine 叶子：`BackwardTraceScalarControl` 的 footprint 局部化（`_P6L`，合同 §5 通用叶子）
-
-局部化合同 §2 (D-event)/(D-final) 与 rev1a-centers C2：原 `ST/BackwardTraceScalarControl.lean`
-`:56,:82,:105,:168` 的导数界前提（`DerivativeBoundBefore` / `EventSlabsDerivative`，carrier 全局）
-在证明里只在**一条 backward trace 的点**上求值 [V]：
-* `hslabs` 只经 `BackwardTraceScalarTime:16`（`inv_max_scalar_sub_endpoint_le_at_time`，其 `hbound`
-  本就是 trace 点形）在 `A.point i.castSucc …` 上用（原 l.127）；
-* `hcurrent` / `hfinal` 只在 trace 端点 `x`（`:168` 中为 `p`）上用（原 l.97、l.103 经 `:56`）。
-⇒ `hslabs` 改 trace 点形；`hcurrent`/`hfinal` 改"在端点"形（stage 依赖用 `HEq y x`，同 P6C
-`htested` 的写法）；`:56` 的 `hG` 改为点 `y` 处。无具名新 Prop。私有 `:20,:33` 无前提，原样复制。
-证明体照抄；结论逐字。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -22,7 +8,7 @@ open Set
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff NNReal Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -41,7 +27,7 @@ private theorem le_two_mul_of_abs_inv_max_sub_le_P6L {M R Rt Δ : ℝ} {C : ℝ�
 
 private theorem lipschitzOnWith_inv_max_scalar_Icc_P6L {P : OrientedThreeStage.{u}}
     {D : RealTimeInterval} {S : SolutionOn (I := ThreeModel) (M := P.Carrier) D}
-    (hS : DifferentialGeometry.PDE.RicciFlow.IsSolutionOn S) {a b q : ℝ} {C : ℝ≥0}
+    (hS : DifferentialGeometry.RicciFlow.IsSolutionOn S) {a b q : ℝ} {C : ℝ≥0}
     (hq : 0 < q) (hsub : Icc a b ⊆ D.carrier) (x : P.Carrier)
     (hbound : ∀ v ∈ Ioo a b, q < S.scalar v x →
       |derivWithin (fun w => S.scalar w x) (Iic v) v| ≤ C * S.scalar v x ^ 2) :
@@ -62,8 +48,6 @@ namespace OrientedThreeStage.IncomingSlab
 
 variable {P : OrientedThreeStage.{u}} {a s : ℝ}
 
-/-- **`_P6L`**：原 `IncomingSlab.lipschitzOnWith_inv_max_scalar_of_derivativeBoundBefore`
-（`BTSC:56`）；`hG` 只在点 `y` 处。 -/
 theorem lipschitzOnWith_inv_max_scalar_of_derivativeBoundBefore_P6L (G : P.IncomingSlab a s)
     {Ctime : ℝ≥0} {qcan q t : ℝ} (hq : 0 < q) (hqcan : qcan ≤ q) (hts : t < s) (y : P.Carrier)
     (hG : ∀ v ∈ Ioo a t, qcan < G.flow.scalar v y →
@@ -109,8 +93,6 @@ private theorem lipschitzOnWith_inv_max_stageMetric_scalar_P6L (k : Fin (K.event
     exact (K.event i).incoming.lipschitzOnWith_inv_max_scalar_of_derivativeBoundBefore_P6L hq
       hqcan (hnext i rfl) x (hcurrent i x rfl HEq.rfl)
 
-/-- **`_P6L`**：原 `BackwardPointTrace.inv_max_stageMetric_scalar_sub_le_of_derivativeBoundBefore`
-（`BTSC:105`）；`hslabs` 改 trace 点形，`hcurrent`/`hfinal` 改端点 `x` 形。结论逐字。 -/
 theorem inv_max_stageMetric_scalar_sub_le_of_derivativeBoundBefore_P6L
     {first k : Fin (K.eventCount + 1)} {hle : first ≤ k} {x : (K.stage k).Carrier}
     (A : BackwardPointTrace K first k hle x) {Ctime : ℝ≥0} {qcan q t : ℝ}
@@ -189,8 +171,6 @@ private theorem lt_time_succ_of_activeStage_eq_P6L (t : Icc (0 : ℝ) H.toHistor
   rw [he] at h
   exact h
 
-/-- **`_P6L`**：原 `RetainedCoreHistory.scalar_le_two_mul_of_backwardPointTrace_of_derivative_bounds`
-（`BTSC:168`）；`hslabs` 改 trace `A` 的点形，`hcurrent`/`hfinal` 改端点 `p` 形（`HEq`）。 -/
 theorem scalar_le_two_mul_of_backwardPointTrace_of_derivative_bounds_P6L
     {Ctime : ℝ≥0} {qcan M : ℝ} {u t : Icc (0 : ℝ) H.toHistory.horizon} (hut : u ≤ t)
     {p : (H.toHistory.stage (H.toHistory.activeStage t)).Carrier}
@@ -238,31 +218,6 @@ theorem scalar_le_two_mul_of_backwardPointTrace_of_derivative_bounds_P6L
   have hC : 0 ≤ (Ctime : ℝ) * M := mul_nonneg Ctime.coe_nonneg hM.le
   nlinarith
 
-/-- consumer：原 `BTSC:168`（carrier 全局 `EventSlabsDerivative` / `DerivativeBoundBefore`）由 `_P6L`
-版推出（全局界在 trace 点 / 端点处特化）。 -/
-example
-    {Ctime : ℝ≥0} {qcan M : ℝ} {u t : Icc (0 : ℝ) H.toHistory.horizon} (hut : u ≤ t)
-    {p : (H.toHistory.stage (H.toHistory.activeStage t)).Carrier}
-    (A : BackwardPointTrace H.toHistory (H.toHistory.activeStage u)
-      (H.toHistory.activeStage t) (H.toHistory.activeStage_mono hut) p)
-    (hslabs : H.EventSlabsDerivative Ctime qcan (H.toHistory.activeStage t))
-    (hcurrent : ∀ j : Fin H.eventCount, j.castSucc = H.toHistory.activeStage t →
-      (H.toHistory.event j).incoming.DerivativeBoundBefore Ctime qcan t)
-    (hfinal : ∀ h : H.time (Fin.last H.eventCount) < H.horizon,
-      H.toHistory.activeStage t = Fin.last H.eventCount →
-      ((H.finalSlab h).restrictIncoming le_rfl h le_rfl).DerivativeBoundBefore Ctime qcan t)
-    (hM : 0 < M) (hqcan : qcan ≤ M)
-    (hscalar : metricScalarAt (H.toHistory.stageMetric (H.toHistory.activeStage t) t) p ≤ M)
-    (htime : Ctime * M * ((t : ℝ) - u) ≤ 1 / 2) :
-    ∀ (v : Icc (0 : ℝ) H.toHistory.horizon) (huv : u ≤ v) (hvt : v ≤ t),
-      metricScalarAt (H.toHistory.stageMetric (H.toHistory.activeStage v) v)
-        (A.point (H.toHistory.activeStage v) (H.toHistory.activeStage_mono huv)
-          (H.toHistory.activeStage_mono hvt)) ≤ 2 * M :=
-  scalar_le_two_mul_of_backwardPointTrace_of_derivative_bounds_P6L H hut A
-    (fun i _ hl v hv hR => hslabs i (i.castSucc_lt_succ.trans_le hl) _ v hv hR)
-    (fun j y hj _ v hv hR => hcurrent j hj y v hv hR)
-    (fun h y ht _ v hv hR => hfinal h ht y v hv hR) hM hqcan hscalar htime
-
 end RetainedCoreHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

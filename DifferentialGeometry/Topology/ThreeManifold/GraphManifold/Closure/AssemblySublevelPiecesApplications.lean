@@ -2,34 +2,18 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Assembl
 import DifferentialGeometry.Topology.Manifold.OpenSubtypeDiffeomorph
 import DifferentialGeometry.Topology.Manifold.OpenTarget
 
-/-!
-# Consumer of B1-relative: the `external_local` shape
-
-The field `EmbeddedCutSystem.external_local` (`Seifert/EmbeddedPieces.lean:292`) asks that a piece
-map be a local diffeomorphism at the physical boundary points of the piece. For a B1-relative piece
-this holds at every point off the level `{f = c}`: there the sublevel is the open set
-`{f < c}` of `W`, and the slice structure agrees with the open-subset structure of `W`.
-
-* `isLocalDiffeomorphAt_carrierSublevel_val`: the inclusion of the sublevel is a local
-  diffeomorphism at every point with `f < c`;
-* `carrierSublevelPiece_isLocalDiffeomorphAt`: the same for each component piece;
-* `exists_pieces_of_regular_sublevel_isLocalDiffeomorphAt`: B1-relative with the extra conclusion
-  that every piece map is a local diffeomorphism at every point over `∂W` (the `external_local`
-  shape) and, more generally, at every point with `f < c`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry GC.Endpoint Manifold
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold Manifold
 open DifferentialGeometry.Manifold.RegularLevel
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 section Local
 
@@ -38,16 +22,12 @@ variable (W : CompactCarrier.{u}) (f : W.Carrier → ℝ) (c : ℝ)
   (hreg : ∀ x, f x = c → mfderiv W.model 𝓘(ℝ, ℝ) f x ≠ 0)
   (hint : ∀ x, f x = c → x ∈ W.interior)
 
-/-- The open part `{f < c}` of the sublevel. -/
 def carrierSublevelOpenPart (hfc : Continuous f) : TopologicalSpace.Opens {x : W.Carrier // f x ≤ c} :=
   ⟨{y | f y.1 < c}, isOpen_lt (hfc.comp continuous_subtype_val) continuous_const⟩
 
-/-- The open set `{f < c}` of `W`. -/
 def carrierStrictSublevel (hfc : Continuous f) : TopologicalSpace.Opens W.Carrier :=
   ⟨{x | f x < c}, isOpen_lt hfc continuous_const⟩
 
-/-- The open part of the sublevel, with the slice structure, is diffeomorphic to the open set
-`{f < c}` of `W` by the identity. -/
 def carrierSublevelOpenPartDiffeomorph :
     letI := carrierSublevelChartedSpace W f c hf hreg hint
     carrierSublevelOpenPart W f c hf.continuous ≃ₘ⟮𝓡∂ 3, W.model⟯
@@ -68,7 +48,6 @@ def carrierSublevelOpenPartDiffeomorph :
           ((slice_contMDiff_iff (d := 2) (carrierSublevel_sliceCharts W f c hf hreg hint)
             le_rfl).mpr contMDiff_subtype_val) }
 
-/-- The inclusion of a regular sublevel is a local diffeomorphism at every point with `f < c`. -/
 theorem isLocalDiffeomorphAt_carrierSublevel_val (y : {x : W.Carrier // f x ≤ c})
     (hy : f y.1 < c) :
     letI := carrierSublevelChartedSpace W f c hf hreg hint
@@ -102,7 +81,6 @@ theorem isLocalDiffeomorphAt_carrierSublevel_val (y : {x : W.Carrier // f x ≤ 
   rw [DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph_symm_apply (𝓡∂ 3) V hV hzV]
   rfl
 
-/-- A B1-relative piece map is a local diffeomorphism at every point with `f < c`. -/
 theorem carrierSublevelPiece_isLocalDiffeomorphAt
     (i : ConnectedComponents {x : W.Carrier // f x ≤ c})
     (q : (carrierSublevelPiece W f c hf hreg hint i).Piece)
@@ -119,9 +97,6 @@ theorem carrierSublevelPiece_isLocalDiffeomorphAt
 
 end Local
 
-/-- **B1-relative with the `external_local` shape.** The pieces of `exists_pieces_of_regular_sublevel`
-can be chosen so that every piece map is a local diffeomorphism at every point with `f < c`, in
-particular at every point over the physical boundary `∂W`. -/
 theorem exists_pieces_of_regular_sublevel_isLocalDiffeomorphAt (W : CompactCarrier.{u})
     (f : W.Carrier → ℝ) (c : ℝ) (hf : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ f)
     (hreg : ∀ x, f x = c → mfderiv W.model 𝓘(ℝ, ℝ) f x ≠ 0)
@@ -165,4 +140,4 @@ theorem exists_pieces_of_regular_sublevel_isLocalDiffeomorphAt (W : CompactCarri
         hint _ heq
       exact ((W.model.isInteriorPoint_iff_not_isBoundaryPoint _).mp hi) hb
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

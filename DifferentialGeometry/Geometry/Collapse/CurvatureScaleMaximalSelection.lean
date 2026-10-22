@@ -1,23 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.CurvatureScaleCoverApplications
 import DifferentialGeometry.Geometry.Comparison.Volume.RicciScaleMultiplicityFamily
 
-/-!
-# LC86 for maximal families at the curvature scale (consumer)
-
-The whole-row form of LC86 (`maximal_scale_selection_of_ricci_bound`,
-`Geometry/Comparison/Volume/RicciScaleMultiplicityFamily.lean`) is bound to the actual curvature
-scale `ρ p = c R_p` of a smooth metric `g` on a compact connected manifold, with the distance
-induced by `g`; every ball in the statements is a `g`-ball.  Nothing about the selection is
-assumed: maximal families exist, and EVERY maximal disjoint family of `a ρ`-balls with centres in a
-stratum `S` is finite, its `4 a ρ`-balls cover `S`, and its `C ρ`-balls have multiplicity at most
-`V_{-q²}(3C + 2a) / V_{-q²}(a)`, `q = (3C + 2a)⁻¹`.
-
-* `maximal_curvatureScale_selection_riemannianBallOf`: general `c, a, C` with `c a ≤ 1/100`,
-  `c C ≤ 1/4`.
-* `closedThreeManifold_maximal_curvatureScale_selection`: on an actual connected closed oriented
-  3-manifold with somewhere negative sectional curvature, `ρ = R / 100`, `a = 1/3`, `C = 1`.
--/
-
 set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Riemannian
@@ -40,7 +23,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [IsManifold I ∞ M] [T2Space (TangentBundle I M)]
   [T3Space M] [ConnectedSpace M] [CompactSpace M]
 
-/-- LC86 for maximal families at the curvature scale `ρ p = c R_p`, every ball a `g`-ball. -/
 theorem maximal_curvatureScale_selection_riemannianBallOf
     (g : SmoothRiemannianMetric I M) (hfin : ∀ p : M, curvatureRadius g p ≠ ⊤) (S : Set M)
     {c a C : ℝ} (hc : 0 < c) (ha : 0 < a) (hC : 0 ≤ C)
@@ -75,10 +57,6 @@ theorem maximal_curvatureScale_selection_riemannianBallOf
 
 end Inner
 
-/-- LC86 for maximal families on an actual connected closed oriented 3-manifold with somewhere
-negative sectional curvature, at `ρ = R / 100` with `a = 1/3`, `C = 1`: every maximal disjoint
-family of `R/300`-balls with centres in `S` is finite, its `R/75`-balls cover `S`, and every point
-lies in at most `V_{-q²}(11/3) / V_{-q²}(1/3)` of its `R/100`-balls (`q = 3/11`). -/
 theorem closedThreeManifold_maximal_curvatureScale_selection
     (M : ConnectedClosedOrientedManifold.{u} 3)
     (g : SmoothRiemannianMetric 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) M.Carrier)

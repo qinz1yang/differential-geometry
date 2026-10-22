@@ -2,34 +2,17 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Assembl
 import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingCompositionBoundarySource
 import DifferentialGeometry.Topology.Embedding.FiniteDimension
 
-/-!
-# Chapter-14 assembly, relative COMPARE side adapters (e1): composing two drills
-
-Lane ASM-L2f, group G1. The non-separating adapter drills the capped carrier twice; the doubly
-drilled carrier embeds in the capped carrier through the composite of the two drill embeddings.
-The composition of smooth embeddings between manifolds with boundary is not available in general;
-here each drill embedding has a partial inverse off a closed tube, and every point of the doubly
-drilled carrier is either sent off the first closed tube or (in the middle) off the second one.
-
-* `isImmersionAtOfComplement_partialDiffeomorph_comp`,
-  `isImmersionAtOfComplement_comp_partialDiffeomorph`: an immersion at a point composed with a
-  partial diffeomorphism (same model) on either side.
-* `isSmoothEmbedding_comp_of_partialInverses`: the composite of two drill embeddings is a smooth
-  embedding (closed target: `IsSmoothEmbedding.comp_of_smoothBoundary`; target with boundary: the
-  two pointwise lemmas).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 section Pointwise
 
@@ -41,7 +24,6 @@ variable {E E' F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddC
   [ChartedSpace H W'] [TopologicalSpace M] [ChartedSpace G M] [TopologicalSpace N]
   [ChartedSpace G N]
 
-/-- An immersion at a point followed by a partial diffeomorphism is an immersion there. -/
 theorem isImmersionAtOfComplement_partialDiffeomorph_comp [IsManifold J ∞ N]
     (Φ : PartialDiffeomorph J J M N ∞) {f : W → M} {x : W}
     (hf : IsImmersionAtOfComplement F I J ∞ f x) (hfc : ContinuousAt f x) (hx : f x ∈ Φ.source) :
@@ -93,7 +75,6 @@ theorem isImmersionAtOfComplement_partialDiffeomorph_comp [IsManifold J ∞ N]
   rw [hleft]
   exact hf.writtenInCharts hz'
 
-/-- A partial diffeomorphism followed by an immersion at the image point is an immersion. -/
 theorem isImmersionAtOfComplement_comp_partialDiffeomorph [IsManifold I ∞ W']
     (Φ : PartialDiffeomorph I I W' W ∞) {f : W → M} {x : W'} (hx : x ∈ Φ.source)
     (hf : IsImmersionAtOfComplement F I J ∞ f (Φ x)) :
@@ -128,9 +109,6 @@ theorem isImmersionAtOfComplement_comp_partialDiffeomorph [IsManifold I ∞ W']
 
 end Pointwise
 
-/-- **The composite of two drill embeddings is a smooth embedding.** `η₁ : L₁ ↪ C` and
-`η₂ : L₂ ↪ L₁` have partial inverses `O₁`, `O₂` (with `O.target = η ⁻¹' O.source`); every point of
-`L₂` is sent by `η₁ ∘ η₂` into the source of `O₁` or by `η₂` into the source of `O₂`. -/
 theorem isSmoothEmbedding_comp_of_partialInverses {C L₁ L₂ : CompactCarrier.{u}}
     (hk₁ : L₁.kind = .withBoundary) (hk₂ : L₂.kind = .withBoundary)
     {η₁ : L₁.Carrier → C.Carrier} {η₂ : L₂.Carrier → L₁.Carrier}
@@ -180,4 +158,4 @@ theorem isSmoothEmbedding_comp_of_partialInverses {C L₁ L₂ : CompactCarrier.
       exact (isImmersionAtOfComplement_comp_partialDiffeomorph O₂.symm hxt
         h₁x).congr_of_eventuallyEq hev
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

@@ -2,34 +2,13 @@ import DifferentialGeometry.Geometry.Fibration.ActualStageFirstPlanes
 import DifferentialGeometry.Geometry.Fibration.ActualStageEdgePlanes
 import DifferentialGeometry.Geometry.Fibration.ActualStageSlimPlanes
 
-/-!
-# Consumers of the enhanced stage planes: TCP05's package, CFS15 inputs, the present tests
-
-Draft 59 §1 (D59-2), review 60 (consumption packages). On the witnesses of
-`exists_firstStagePlanes_PLN` / `exists_edgeStagePlanes_PLN` / `exists_slimStagePlanes_PLN`:
-
-* `FirstStagePlanes_PLN.tcp05_package`: review 60's TCP05 joint output on the SAME model table:
-  at every circle reference `a`, `K_a ∘ Φ_a` is smooth, has the own block `(u, 1)`, the global `C²`
-  bounds, (TG), the frozen scale (`v_scale ∘ D(K_aΦ_a) = 0`) and CFS27's pruning (the marker of
-  every block with `ρ(c_b) ≤ ρ(a)/2` annihilates `D(K_aΦ_a)`).
-* `FirstStagePlanes_PLN.cfs15_inputs`, `EdgeStagePlanes_PLN.cfs15_inputs`,
-  `SlimStagePlanes_PLN.cfs15_inputs`: the three inputs of `gafStage_package_of_output_C15`
-  (`hsel` for `sel = A.rsel x₀`, planes in `Q_st`, (PP)) for the plane slot `A.plane` and the
-  radius slot `A.radius x₀ Σ ρ`.
-* `fc27_edge_test_pp_of_planes_PLN`, `fc27_slim_test_pp_of_planes_PLN`: the present edge and slim
-  tests recovered verbatim from the producers through the forgetful exits (witness `A.plane`). (The
-  first-cloud analogue is `FirstStagePlanes_PLN.to_first_test_pps` applied to the witness of
-  `exists_firstStagePlanes_PLN`; restating `fc27_first_test_pps_GAF5` verbatim here only costs a
-  WithLp instance-path conversion, so it is not repeated.)
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -42,7 +21,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-- The model metrics of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instMetricNC14_PLNa {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -52,7 +30,6 @@ local instance instMetricNC14_PLNa {X : Type} [MetricSpace X] [ChartedSpace E3 X
       V vs ζ Λz) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instChartedNC14_PLNa {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -62,7 +39,6 @@ local instance instChartedNC14_PLNa {X : Type} [MetricSpace X] [ChartedSpace E3 
       V vs ζ Λz) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instMetricCC14_PLNa {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -81,9 +57,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
 
 open Classical in
-/-- **TCP05's joint package on the same model table** (review 60): at every circle reference `a`
-of a stage-`0` witness, the pruned model `K_a ∘ Φ_a` is smooth, has the own block `(u, 1)`, the
-global `C²` bounds and (TG), frozen scale and CFS27's pruning. -/
 theorem FirstStagePlanes_PLN.tcp05_package
     {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz} {Γ sg eg : ℝ} (A : FirstStagePlanes_PLN P Γ sg eg)
@@ -122,9 +95,6 @@ theorem FirstStagePlanes_PLN.tcp05_package
   · rw [hD, ContinuousLinearMap.comp_apply, A.prune_eq a]
     exact firstPrune_marker_GAF5 P.toLocalChartFamily P.zero c hc _
 
-/-- **CFS15 inputs, stage `0`**: for any `x₀ : X`, the radius selection `A.rsel x₀` is a selection
-of preimages over `S̃₁`, the planes lie in `Q₁`, and (PP) — the hypotheses `hsel`, `hplaneQ`, `hpp` of
-`gafStage_package_of_output_C15` for the slots `A.plane`, `A.radius x₀ Σ ρ`. -/
 theorem FirstStagePlanes_PLN.cfs15_inputs
     {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz} {Γ sg eg : ℝ} (A : FirstStagePlanes_PLN P Γ sg eg) (x₀ : X) :
@@ -145,7 +115,6 @@ theorem FirstStagePlanes_PLN.cfs15_inputs
   ⟨A.toStagePlaneData_PLN.rsel_spec x₀ _ fun x => (A.rpre_spec x).2,
     fun x hx => (A.dimension x hx).2, A.small_pp⟩
 
-/-- **CFS15 inputs, stage `1`** (as `FirstStagePlanes_PLN.cfs15_inputs`). -/
 theorem EdgeStagePlanes_PLN.cfs15_inputs
     {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz} {Γ sg eg : ℝ} (A : EdgeStagePlanes_PLN P Γ sg eg) (x₀ : X) :
@@ -166,7 +135,6 @@ theorem EdgeStagePlanes_PLN.cfs15_inputs
   ⟨A.toStagePlaneData_PLN.rsel_spec x₀ _ fun x => (A.rpre_spec x).2,
     fun x hx => (A.dimension x hx).2, A.small_pp⟩
 
-/-- **CFS15 inputs, stage `2`** (as `FirstStagePlanes_PLN.cfs15_inputs`). -/
 theorem SlimStagePlanes_PLN.cfs15_inputs
     {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz} {Γ sg eg : ℝ} (A : SlimStagePlanes_PLN P Γ sg eg) (x₀ : X) :
@@ -189,8 +157,6 @@ theorem SlimStagePlanes_PLN.cfs15_inputs
 
 end C14
 
-/-- **The present edge test from the producer** (`fc27_edge_test_pp_GAF4`'s statement verbatim;
-witness `A.plane` of `exists_edgeStagePlanes_PLN` through `to_edge_test_pp`). -/
 theorem fc27_edge_test_pp_of_planes_PLN {Δ β₂ Γ Sg eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂)
     (hβ₂1 : β₂ < 1 / 1000000) (hΓ : Γ ∈ Ioo (0 : ℝ) 1) (hS : 0 < Sg)
     (hSmin : Sg < min (Γ / 200) (Γ ^ 3 / (100 * egpGraphConst)))
@@ -268,8 +234,6 @@ theorem fc27_edge_test_pp_of_planes_PLN {Δ β₂ Γ Sg eg : ℝ} (hΔ : 1 ≤ �
   exact @EdgeStagePlanes_PLN.to_edge_test_pp X mX cX iX kX g hmetric ρ hρ Λ β Δ σs K
     σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz P Γ Sg eg A
 
-/-- **The present slim test from the producer** (`fc27_slim_test_pp_C14_GAF4`'s statement verbatim;
-witness `A.plane` of `exists_slimStagePlanes_PLN` through `to_slim_test_pp`). -/
 theorem fc27_slim_test_pp_of_planes_PLN {Δ β₂ Γ sg eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂)
     (hβ₂1 : β₂ < 1)
     (hΓ : 0 < Γ) (hΓ1 : Γ < 1) (hsg : 0 < sg) (hsgΓ : sg < Γ / 200)

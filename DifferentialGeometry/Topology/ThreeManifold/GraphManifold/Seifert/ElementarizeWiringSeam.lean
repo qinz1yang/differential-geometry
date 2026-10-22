@@ -3,42 +3,19 @@ import DifferentialGeometry.Topology.Manifold.HalfLine
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Product
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
 
-/-!
-# Synced seams between two product pieces
-
-Lane P1W (P1 wiring), `docs/geometrization/handoffs/20261003-survey-p1-morse-decomposition.md` §2
-(synchronisation) and MD6 T2 (new seams `(t, s) ↦ Φ̃ (κ s) …`).
-
-Two product pieces `Φ_L : Q_L × S¹ → X`, `Φ_R : Q_R × S¹ → X` (smooth, injective, bijective
-differential) meet along the boundary circles `l_L`, `l_R`, and a flow `φ` of `X` synchronises
-both collars: `Φ_L (Q_L.collar l_L (t, s), v) = φ (-d s) (Φ_L (… (t, 0), v))` and
-`Φ_R (Q_R.collar l_R (t, s), v) = φ (d s) (Φ_R (… (t, 0), v))` for `0 ≤ s < 1`. If the two side tori
-`sideTorus` have the same image and the sweep `(t, s) ↦ φ (d s) (y_L t)` is injective on
-`T² × (-1, 1)`, then `exists_syncedSeam` gives the seam chart: a partial diffeomorphism with that
-formula, reading the left collar for `s ≤ 0` and, through a torus diffeomorphism `m` with
-`y_R ∘ m = y_L`, the right collar for `s ≥ 0`, with target in the interior.
-
-The sweep is a local diffeomorphism at every point of `T² × (-1, 1)`: near `(t, s)` it is
-`φ (d a) ∘ collarDepthMap ∘ (t, a - s)` with `a = (s + 1)/2`, where `collarDepthMap` is the left
-collar map read at depth `a - s ∈ (0, 1)`, a local diffeomorphism by the inverse function theorem
-at the interior points of `Q_L × S¹` (`isLocalDiffeomorphAt_collarDepthMap`). The matching is
-`m t = (P_R⁻¹ (φ (d/2) (y_L t))).1` for the partial diffeomorphism `P_R` of the right collar
-sweep on `T² × (0, 1)`, smooth because `P_R⁻¹` is; its inverse comes from the left side.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 open Set Filter Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert.Wiring
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.Wiring
 
 theorem halfSpaceOneLift_eq_halfPoint {r : ℝ} (hr : 0 ≤ r) :
-    DifferentialGeometry.Topology.Manifold.halfSpaceOneLift r = halfPoint r hr :=
+    DifferentialGeometry.Topology.Manifold.halfSpaceOneLift r = halfSpacePoint r hr :=
   (halfPoint_eq_self _ hr (max_eq_left hr).symm).symm
 
 def torusRealSwap : (Torus × ℝ) ≃ₘ⟮signedCollarModel, ((𝓡 1).prod 𝓘(ℝ, ℝ)).prod (𝓡 1)⟯
@@ -139,7 +116,7 @@ theorem injective_sideTorus {k : ℕ} (Q : PlanarBase.{u} k) (l : Fin k)
 omit [TopologicalSpace X] [ChartedSpace H X] [IsManifold I ∞ X] in
 theorem collarDepthMap_eq {k : ℕ} (Q : PlanarBase.{u} k) (l : Fin k)
     (Φ : Q.surface.Carrier × Circle → X) (z : Torus × ℝ) (hz : 0 ≤ z.2) :
-    collarDepthMap Q l Φ z = Φ (Q.collar l (z.1.1, halfPoint z.2 hz), z.1.2) := by
+    collarDepthMap Q l Φ z = Φ (Q.collar l (z.1.1, halfSpacePoint z.2 hz), z.1.2) := by
   rw [collarDepthMap, halfSpaceOneLift_eq_halfPoint hz]
 
 omit [TopologicalSpace X] [ChartedSpace H X] [IsManifold I ∞ X] in
@@ -150,7 +127,7 @@ theorem injOn_collarDepthMap {k : ℕ} (Q : PlanarBase.{u} k) (l : Fin k)
   rw [collarDepthMap_eq Q l Φ z hz.1.le, collarDepthMap_eq Q l Φ z' hz'.1.le] at h
   have h' := hi h
   have hs : ∀ (t : Circle) (r : ℝ) (h0 : 0 ≤ r), r < 1 →
-      (t, halfPoint r h0) ∈ (Q.collar l).source :=
+      (t, halfSpacePoint r h0) ∈ (Q.collar l).source :=
     fun t r h0 h1 => by
       rw [Q.source_eq l]
       exact h1
@@ -172,7 +149,7 @@ theorem isLocalDiffeomorphOn_flowSweep {k : ℕ} (Q : PlanarBase.{u} k) (l : Fin
     (hb : ∀ q, Bijective (mfderiv ((SurfaceModel.model Q.surface.kind).prod (𝓡 1)) I Φ q))
     {φ : ℝ → (X ≃ₘ⟮I, I⟯ X)} (hφadd : ∀ s t x, φ (s + t) x = φ s (φ t x)) {d : ℝ}
     (hs : ∀ t v s (hs : 0 ≤ s), s < 1 →
-      Φ (Q.collar l (t, halfPoint s hs), v) = φ (-(d * s)) (Φ (Q.collar l (t, halfZero), v))) :
+      Φ (Q.collar l (t, halfSpacePoint s hs), v) = φ (-(d * s)) (Φ (Q.collar l (t, halfZero), v))) :
     IsLocalDiffeomorphOn signedCollarModel I ∞
       (fun y : Torus × ℝ => φ (d * y.2) (sideTorus Q l Φ y.1)) signedCollarSource := by
   rintro ⟨y, hy1, hy2⟩
@@ -194,7 +171,7 @@ theorem isLocalDiffeomorphOn_flowSweep {k : ℕ} (Q : PlanarBase.{u} k) (l : Fin
     φ (d * a) (collarDepthMap Q l Φ (z.1, a - z.2))
   rw [collarDepthMap_eq Q l Φ (z.1, a - z.2) hz.1.le]
   change φ (d * z.2) (sideTorus Q l Φ z.1) =
-    φ (d * a) (Φ (Q.collar l (z.1.1, halfPoint (a - z.2) hz.1.le), z.1.2))
+    φ (d * a) (Φ (Q.collar l (z.1.1, halfSpacePoint (a - z.2) hz.1.le), z.1.2))
   rw [hs z.1.1 z.1.2 (a - z.2) hz.1.le hz.2, ← hφadd]
   congr 2
   ring
@@ -205,7 +182,7 @@ theorem isLocalDiffeomorphOn_collarFlow {k : ℕ} (Q : PlanarBase.{u} k) (l : Fi
     (hb : ∀ q, Bijective (mfderiv ((SurfaceModel.model Q.surface.kind).prod (𝓡 1)) I Φ q))
     {φ : ℝ → (X ≃ₘ⟮I, I⟯ X)} {e : ℝ}
     (hs : ∀ t v s (hs : 0 ≤ s), s < 1 →
-      Φ (Q.collar l (t, halfPoint s hs), v) = φ (e * s) (Φ (Q.collar l (t, halfZero), v))) :
+      Φ (Q.collar l (t, halfSpacePoint s hs), v) = φ (e * s) (Φ (Q.collar l (t, halfZero), v))) :
     IsLocalDiffeomorphOn signedCollarModel I ∞
       (fun y : Torus × ℝ => φ (e * y.2) (sideTorus Q l Φ y.1)) {y | 0 < y.2 ∧ y.2 < 1} := by
   rintro ⟨y, hy0, hy1⟩
@@ -221,7 +198,7 @@ omit [IsManifold I ∞ X] in
 theorem injOn_collarFlow {k : ℕ} (Q : PlanarBase.{u} k) (l : Fin k)
     {Φ : Q.surface.Carrier × Circle → X} (hi : Injective Φ) {φ : ℝ → (X ≃ₘ⟮I, I⟯ X)} {e : ℝ}
     (hs : ∀ t v s (hs : 0 ≤ s), s < 1 →
-      Φ (Q.collar l (t, halfPoint s hs), v) = φ (e * s) (Φ (Q.collar l (t, halfZero), v))) :
+      Φ (Q.collar l (t, halfSpacePoint s hs), v) = φ (e * s) (Φ (Q.collar l (t, halfZero), v))) :
     InjOn (fun y : Torus × ℝ => φ (e * y.2) (sideTorus Q l Φ y.1)) {y | 0 < y.2 ∧ y.2 < 1} := by
   intro z hz z' hz' h
   refine injOn_collarDepthMap Q l hi hz hz' ?_
@@ -239,9 +216,9 @@ theorem exists_syncedSeam {kL kR : ℕ} (QL : PlanarBase.{u} kL) (QR : PlanarBas
     (hiL : Injective ΦL) (hiR : Injective ΦR) {φ : ℝ → (X ≃ₘ⟮I, I⟯ X)}
     (hφadd : ∀ s t x, φ (s + t) x = φ s (φ t x)) {d : ℝ}
     (hsL : ∀ t v s (hs : 0 ≤ s), s < 1 →
-      ΦL (QL.collar lL (t, halfPoint s hs), v) = φ (-(d * s)) (ΦL (QL.collar lL (t, halfZero), v)))
+      ΦL (QL.collar lL (t, halfSpacePoint s hs), v) = φ (-(d * s)) (ΦL (QL.collar lL (t, halfZero), v)))
     (hsR : ∀ t v s (hs : 0 ≤ s), s < 1 →
-      ΦR (QR.collar lR (t, halfPoint s hs), v) = φ (d * s) (ΦR (QR.collar lR (t, halfZero), v)))
+      ΦR (QR.collar lR (t, halfSpacePoint s hs), v) = φ (d * s) (ΦR (QR.collar lR (t, halfZero), v)))
     (hrange : range (sideTorus QL lL ΦL) = range (sideTorus QR lR ΦR))
     (hinj : InjOn (fun y : Torus × ℝ => φ (d * y.2) (sideTorus QL lL ΦL y.1))
       signedCollarSource) :
@@ -250,9 +227,9 @@ theorem exists_syncedSeam {kL kR : ℕ} (QL : PlanarBase.{u} kL) (QR : PlanarBas
       S.source = signedCollarSource ∧
       (∀ y, S y = φ (d * y.2) (sideTorus QL lL ΦL y.1)) ∧
       (∀ t s (hs : s ≤ 0), -1 < s →
-        S (t, s) = ΦL (QL.collar lL (t.1, halfPoint (-s) (neg_nonneg.2 hs)), t.2)) ∧
+        S (t, s) = ΦL (QL.collar lL (t.1, halfSpacePoint (-s) (neg_nonneg.2 hs)), t.2)) ∧
       (∀ t s (hs : 0 ≤ s), s < 1 →
-        S (t, s) = ΦR (QR.collar lR ((m t).1, halfPoint s hs), (m t).2)) ∧
+        S (t, s) = ΦR (QR.collar lR ((m t).1, halfSpacePoint s hs), (m t).2)) ∧
       (∀ y ∈ S.target, I.IsInteriorPoint y) ∧
       ∀ t, sideTorus QR lR ΦR (m t) = sideTorus QL lL ΦL t := by
   set yL := sideTorus QL lL ΦL with hyL
@@ -270,7 +247,7 @@ theorem exists_syncedSeam {kL kR : ℕ} (QL : PlanarBase.{u} kL) (QR : PlanarBas
     (isLocalDiffeomorphOn_collarFlow QR lR hΦR hbR hsR).exists_partialDiffeomorph_of_injOn hV hVne
       (injOn_collarFlow QR lR hiR hsR)
   have hsL' : ∀ t v s (hs : 0 ≤ s), s < 1 →
-      ΦL (QL.collar lL (t, halfPoint s hs), v) =
+      ΦL (QL.collar lL (t, halfSpacePoint s hs), v) =
         φ ((-d) * s) (ΦL (QL.collar lL (t, halfZero), v)) :=
     fun t v s hs h1 => by rw [hsL t v s hs h1, neg_mul]
   obtain ⟨PL, hPLs, hPLt, hPLf⟩ :=
@@ -361,4 +338,4 @@ theorem exists_syncedSeam {kL kR : ℕ} (QL : PlanarBase.{u} kL) (QR : PlanarBas
 
 end Seam
 
-end GC.Seifert.Wiring
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.Wiring

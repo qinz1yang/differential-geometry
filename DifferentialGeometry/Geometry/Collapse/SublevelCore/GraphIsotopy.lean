@@ -3,27 +3,6 @@ import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
 import Mathlib.Analysis.ODE.ExistUnique
 import Mathlib.Topology.Order.IntermediateValue
 
-/-!
-# Moving a graph to a constant level in product coordinates
-
-Shared kernel of the sublevel-and-core family (chapter 13): the vertical isotopy used in the proofs
-of LC35 (`lem:collapse-smooth-graph-isotopy`, master207A 21535–21571), LC47
-(`lem:collapse-common-field-isotopy`, 22289–22347) and LC55
-(`thm:collapse-point-distance-model-core`, 22905–23003).
-
-Let `Σ` be a compact manifold (any model, no boundary assumption), `a < b`, `ρ ∈ (a, b)` and
-`h : Σ → (a, b)` of class `C^n`. We build `Φ : ℝ → Σ × ℝ ≃ Σ × ℝ`, each `Φ t` a `C^n`
-diffeomorphism, with `Φ 0 = id`, `(t, z) ↦ Φ t z` and `(t, z) ↦ (Φ t)⁻¹ z` jointly `C^n`,
-preserving the `Σ`-coordinate, strictly increasing on every fibre, equal to the identity off the
-compact slab `Σ × [a', b']` for some `a < a' < b' < b`, and with `Φ 1` carrying the closed subgraph
-`{u ≤ h x}`, the graph and the open subgraph onto `{u ≤ ρ}`, `{u = ρ}` and `{u < ρ}`.
-
-The construction uses ONE autonomous compactly supported field `β(u) ∂_u` on `ℝ` with `β = 1` near
-`[min (h ∪ ρ), max (h ∪ ρ)]` and its smooth global flow `φ` (`Analysis/ODE/Flow/CompactSupport`):
-`Φ t (x, u) = (x, φ (t (ρ - h x)) u)`. On the region where `β = 1` the flow is a unit-speed
-translation, so `φ (ρ - h x) (h x) = ρ`. No time-dependent ODE is needed.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -35,9 +14,6 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 open DifferentialGeometry.Analysis.ODE
 
-/-- **One-dimensional compactly supported flow.** For `a < m₁ ≤ m₂ < b` there are
-`a < a' < b' < b` and a jointly smooth flow `φ` on `ℝ` that fixes every point outside `[a', b']`,
-consists of strictly increasing maps, and translates at unit speed inside `[m₁, m₂]`. -/
 theorem exists_real_flow_translating {a b m₁ m₂ : ℝ} (ha : a < m₁) (hm : m₁ ≤ m₂) (hb : m₂ < b) :
     ∃ a' b' : ℝ, a < a' ∧ a' < b' ∧ b' < b ∧ ∃ φ : ℝ → ℝ → ℝ,
       ContDiff ℝ ∞ (fun p : ℝ × ℝ => φ p.1 p.2) ∧
@@ -45,7 +21,6 @@ theorem exists_real_flow_translating {a b m₁ m₂ : ℝ} (ha : a < m₁) (hm :
       (∀ s u, u ∉ Icc a' b' → φ s u = u) ∧ (∀ s, StrictMono (φ s)) ∧
       ∀ s u, u ∈ Icc m₁ m₂ → u + s ∈ Icc m₁ m₂ → φ s u = u + s := by
   classical
-  -- The bump `β`: equal to one on `[m₁ - ε, m₂ + ε]`, supported in `[m₁ - 2ε, m₂ + 2ε]`.
   set ε : ℝ := min (m₁ - a) (b - m₂) / 3 with hεdef
   have hε : 0 < ε := by
     simp only [hεdef]; exact div_pos (lt_min (by linarith) (by linarith)) (by norm_num)
@@ -72,7 +47,6 @@ theorem exists_real_flow_translating {a b m₁ m₂ : ℝ} (ha : a < m₁) (hm :
     change -(rIn + ε) ≤ u - c ∧ u - c ≤ rIn + ε at hu
     simp only [hrIndef, hcdef] at hu
     constructor <;> linarith [hu.1, hu.2]
-  -- The field on the manifold `ℝ`.
   let v : (x : ℝ) → TangentSpace 𝓘(ℝ, ℝ) x := fun x => β x
   have hv : ContMDiff 𝓘(ℝ, ℝ) (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) ∞
       (fun x : ℝ => (⟨x, v x⟩ : TangentBundle 𝓘(ℝ, ℝ) ℝ)) :=
@@ -93,7 +67,6 @@ theorem exists_real_flow_translating {a b m₁ m₂ : ℝ} (ha : a < m₁) (hm :
     curveAt_add v hv1 hcomplete u s t
   have hfix : ∀ s u, u ∉ Icc a' b' → φ s u = u := fun s u hu =>
     curveAt_eq_self_of_not_mem_tsupport v hv hcomplete (fun h => hu (hβsupp h)) s
-  -- Each time-`s` map is continuous and injective, fixes `a' - 1 < b' + 1`, hence is increasing.
   have hmono : ∀ s, StrictMono (φ s) := by
     intro s
     have hc : Continuous (φ s) :=
@@ -108,7 +81,6 @@ theorem exists_real_flow_translating {a b m₁ m₂ : ℝ} (ha : a < m₁) (hm :
       have := hsa hlt
       rw [h1, h2] at this
       linarith
-  -- Each orbit is a differentiable solution of `u' = β u`.
   have hderiv : ∀ u t, HasDerivAt (fun s => φ s u) (β (φ t u)) t := by
     intro u t
     have hγ := curveAt_integralCurve v hcomplete u t
@@ -122,7 +94,6 @@ theorem exists_real_flow_translating {a b m₁ m₂ : ℝ} (ha : a < m₁) (hm :
       (by norm_num : (1 : WithTop ℕ∞) ≠ 0)
     exact ⟨K, hK⟩
   obtain ⟨K, hK⟩ := hβlip
-  -- Unit-speed translation for nonnegative times inside the plateau.
   have htrans_nonneg : ∀ s u, 0 ≤ s → u ∈ Icc m₁ m₂ → u + s ∈ Icc m₁ m₂ → φ s u = u + s := by
     intro s u hs hu hus
     have hEq := ODE_solution_unique (v := fun _ => (β : ℝ → ℝ)) (K := K) (a := 0) (b := s)
@@ -141,7 +112,7 @@ theorem exists_real_flow_translating {a b m₁ m₂ : ℝ} (ha : a < m₁) (hm :
     intro s u hu hus
     rcases le_total 0 s with hs | hs
     · exact htrans_nonneg s u hs hu hus
-    · -- Run the nonnegative case backwards from `u + s`.
+    ·
       have hback := htrans_nonneg (-s) (u + s) (by linarith) hus (by simpa using hu)
       have hcalc : φ s (φ (-s) (u + s)) = φ (-s + s) (u + s) := (hadd (-s) s (u + s)).symm
       rw [hback, neg_add_cancel, hzero] at hcalc
@@ -156,12 +127,6 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   {HQ : Type*} [TopologicalSpace HQ] {J : ModelWithCorners ℝ F HQ}
   {Q : Type*} [TopologicalSpace Q] [ChartedSpace HQ Q]
 
-/-- **Graph-to-level isotopy in product coordinates** (shared kernel for LC35, LC47, LC55).
-`Q` is any compact manifold (the level `Σ` of the blueprint), `h : Q → (a, b)` is `C^n`, and
-`ρ ∈ (a, b)`. The family `Φ t` consists of `C^n` diffeomorphisms of `Q × ℝ`, jointly `C^n` in
-`(t, z)` together with their inverses, preserving the first coordinate, strictly increasing on
-fibres, fixed off the slab `Q × [a', b']` with `a < a' < b' < b`, with `Φ 0 = id`, and `Φ 1` maps
-the closed subgraph, the graph and the open subgraph of `h` onto `{u ≤ ρ}`, `{u = ρ}`, `{u < ρ}`. -/
 theorem exists_graphIsotopy [CompactSpace Q] {n : ℕ∞} {a b ρ : ℝ} (h : Q → ℝ)
     (hh : ContMDiff J 𝓘(ℝ, ℝ) n h) (hah : ∀ x, a < h x) (hhb : ∀ x, h x < b)
     (hρ : ρ ∈ Ioo a b) :
@@ -179,7 +144,6 @@ theorem exists_graphIsotopy [CompactSpace Q] {n : ℕ∞} {a b ρ : ℝ} (h : Q 
       Φ 1 '' {z | z.2 = h z.1} = {z | z.2 = ρ} ∧
       Φ 1 '' {z | z.2 < h z.1} = {z | z.2 < ρ} := by
   classical
-  -- A closed interval `[m₁, m₂] ⊆ (a, b)` containing `ρ` and all values of `h`.
   set K : Set ℝ := insert ρ (range h) with hKdef
   have hK : IsCompact K := (isCompact_range hh.continuous).insert ρ
   have hKne : K.Nonempty := ⟨ρ, mem_insert ρ _⟩
@@ -197,12 +161,10 @@ theorem exists_graphIsotopy [CompactSpace Q] {n : ℕ∞} {a b ρ : ℝ} (h : Q 
   have hhm : ∀ x, h x ∈ Icc m₁ m₂ := fun x => hmemK (h x) (mem_insert_of_mem ρ ⟨x, rfl⟩)
   obtain ⟨a', b', ha', hab', hb', φ, hφ, hzero, hadd, hfix, hmono, htrans⟩ :=
     exists_real_flow_translating (hKab hm₁K).1 (hρm.1.trans hρm.2) (hKab hm₂K).2
-  -- The flow as a map of manifolds.
   have hφm : ContMDiff (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) n (fun p : ℝ × ℝ => φ p.1 p.2) := by
     have h' := contMDiff_iff_contDiff.mpr hφ
     rw [← modelWithCornersSelf_prod, chartedSpaceSelf_prod]
     exact h'.of_le (by exact_mod_cast le_top)
-  -- Forward and backward maps.
   let fwd : ℝ → Q × ℝ → Q × ℝ := fun t z => (z.1, φ (t * (ρ - h z.1)) z.2)
   let bwd : ℝ → Q × ℝ → Q × ℝ := fun t z => (z.1, φ (-(t * (ρ - h z.1))) z.2)
   have hinv₁ : ∀ s u, φ (-s) (φ s u) = u := fun s u => by
@@ -244,7 +206,6 @@ theorem exists_graphIsotopy [CompactSpace Q] {n : ℕ∞} {a b ρ : ℝ} (h : Q 
       contMDiff_invFun := hslice hbwd t }
   have hΦ : ∀ t z, Φ t z = (z.1, φ (t * (ρ - h z.1)) z.2) := fun _ _ => rfl
   have hΦs : ∀ t z, (Φ t).symm z = (z.1, φ (-(t * (ρ - h z.1))) z.2) := fun _ _ => rfl
-  -- The time-one inverse sends the level `ρ` over `x` back to `h x`.
   have hlevel : ∀ x, φ (-(1 * (ρ - h x))) ρ = h x := by
     intro x
     have ht := htrans (ρ - h x) (h x) (hhm x) (by simpa using hρm)
@@ -290,8 +251,6 @@ theorem exists_graphIsotopy [CompactSpace Q] {n : ℕ∞} {a b ρ : ℝ} (h : Q 
     ext w
     exact hsymm_lt w
 
-/-- **Graph-to-level isotopy, compact-support form** (the form consumed by LC35/LC47/LC55): one
-compact `S ⊆ Q × (a, b)` outside which every `Φ t` and its inverse are the identity. -/
 theorem exists_graphIsotopy_compactSupport [CompactSpace Q] {n : ℕ∞} {a b ρ : ℝ} (h : Q → ℝ)
     (hh : ContMDiff J 𝓘(ℝ, ℝ) n h) (hah : ∀ x, a < h x) (hhb : ∀ x, h x < b)
     (hρ : ρ ∈ Ioo a b) :

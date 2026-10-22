@@ -1,9 +1,10 @@
 import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.Embedding.H2Pointwise
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.Defs
+
 open DifferentialGeometry.Analysis.Spectral DifferentialGeometry.Analysis.Spectral.MetricRealization
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open scoped ContDiff Manifold Topology
 open DifferentialGeometry.Integral.L2
@@ -118,4 +119,4 @@ theorem exists_h3_metric_perturbation_radius
   exact mul_le_mul_of_nonneg_right
     (mul_le_mul_of_nonneg_right hdelta hsv) hsw
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

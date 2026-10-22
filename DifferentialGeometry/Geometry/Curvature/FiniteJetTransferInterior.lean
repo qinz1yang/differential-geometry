@@ -1,16 +1,5 @@
 import DifferentialGeometry.Geometry.Curvature.FiniteJetTransfer
 
-/-!
-# Second-order numerator transfer by jet replacement at interior points, ambient charts
-
-The jet replacement transfer `abs_metricRm04_sub_le_of_chart_jet_replacement` reads its jet
-hypotheses in the charts of the open subset `U`. At an intrinsic interior point the chart
-representatives on `U` agree near the base point with those of the ambient manifold, and
-derivatives within the model range are ordinary Fréchet derivatives. This file restates the
-transfer with ambient chart hypotheses: an arbitrary section `T` (the finite datum) and a section
-`T'` which, on `U`, is the difference of the smooth metric `g'` and the reference metric.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -28,8 +17,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
 omit [CompleteSpace E] in
-/-- The restriction of an arbitrary section to an open subset, read in the subset's fibres and
-charts, agrees with the ambient chart representative on the subset's chart target. -/
 private theorem finiteJetI_model_eq {s : ℕ} (U : Opens M) (A : (x : M) → Tensor0SSpace s I x)
     (x : U) {y : E} (hy : y ∈ (extChartAt I x).target) :
     tensor0SModelInChart (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := U) s x
@@ -80,8 +67,6 @@ private theorem finiteJetI_eventuallyEq {s : ℕ} (U : Opens M) (A : (x : M) →
   exact finiteJetI_model_eq U A x hy
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I ∞ M] in
-/-- Near an interior point of the model range, derivatives within the range are Fréchet
-derivatives, to second order. -/
 private theorem finiteJetI_fderivWithin {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     {f : E → F} {y₀ : E} (hy₀ : y₀ ∈ interior (range I)) :
     fderivWithin ℝ f (range I) y₀ = fderiv ℝ f y₀ ∧
@@ -95,12 +80,6 @@ private theorem finiteJetI_fderivWithin {F : Type*} [NormedAddCommGroup F] [Norm
 
 variable [T2Space M]
 
-/-- **Jet replacement transfer at interior points, ambient charts.** Let `x` be an intrinsic
-interior point lying in an open set `U` without boundary, `T` an arbitrary section of
-`(0,2)`-tensors with `k ≤ 2` norms at most `ε ≤ 1/2` at `x`, and `T'` a section which on `U` is
-the difference of a smooth metric `g'` on `U` and the reference metric. If the ambient chart
-representatives of `T` and `T'` at `x` are `C²` with the same second-order jet, the curvature
-numerators of `g'` and of the reference metric differ by at most `ε (360 + K)`. -/
 theorem abs_metricRm04_sub_le_of_chart_jet_replacement_interior (G : SmoothRiemannianMetric I M)
     (U : Opens M) [T2Space U] [BoundarylessManifold I U] (g' : SmoothRiemannianMetric I U)
     (T T' : (x : M) → Tensor0SSpace 2 I x) (x : U) {ε K : ℝ} (hε : ε ≤ 1 / 2)

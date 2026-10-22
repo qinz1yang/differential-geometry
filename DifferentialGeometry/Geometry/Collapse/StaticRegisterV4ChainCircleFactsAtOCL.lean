@@ -1,30 +1,14 @@
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainCbaseDomainOCL
 
-/-!
-# Draft 74 CL0, G8a: the circle facts of the produced stage geometry at `D_R`, partly produced
-
-Lane O-CL1 (`_OCL`), group G8a. Of the seven fields of `CircleCutFacts74 P.A P.cut` for the
-produced stage geometry `P` at `D_R` (clause (f) of the gate-1A table), two are PRODUCED here:
-
-* **`circle_proper_at_OCL`** (`proper`): the whole restricted preimage of a compact base set is
-  `M.ψ(q₀⁻¹(ι K))` (whole fibres: `circleStage_ident_OCL`), closed in the compact `X`;
-* **`circle_cbase_compact_at_OCL`** (`cbase_compact`): `C₁ = q₀(M₃)` with `M₃` compact (FDC04's
-  `remainder_compact` in `Htail`);
-* **`circleCutFactsAt_OCL`**: the record from the remaining fields — the local trivializations
-  (`neighborhood`, `mem_neighborhood`, `trivialization`, `projection_trivialization`: S-EDP-FDC2's
-  `circleProj_trivial_EFE` carried by `M.ψ`, not yet transported) and FDC03's saturation
-  `M₃ = q₀⁻¹(C₁)` (EDP06 (3), open).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry GC.Endpoint GC.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Analysis
-open GC.GraphManifold GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -37,7 +21,6 @@ variable {K : ℕ} {T : ClosedThresholdsV4 (earlyDataSharedV4 K)}
   {R : ClosedRegisterV4 (earlyDataSharedV4 K) T} {W : CompactCarrier.{0}}
   {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
 
-/-- The final circle projection `q₀` is continuous on `X`. -/
 theorem continuous_cutQ0_OCL (S : ClosedChainEZRowsSource_RGC K R M δ εr Λz) :
     Continuous (S.chain.toGaf02ChainE.cutQ_R74 0) :=
   (gafStageQ S.F.family.toLocalChartPacketsC14.toLocalChartFamily
@@ -50,7 +33,6 @@ variable (S : ClosedChainEZRowsSource_RGC K R M δ εr Λz) (B : ClosedBases74 S
   (hT : ClosedStrategyBelowV4 T (closedStrategyCompleteV4C (earlyDataSharedV4 K)))
   (hεr : εr < 1 / 2) (A : SmoothStageBases74 S) (zero : ZSP02SmoothExit74 S)
 
-/-- **`proper`** of the circle facts at `D_R`. -/
 theorem circle_proper_at_OCL
     (Kc : Set (S.closedStagesAt_OCL B hT hεr A zero).cut.circleBaseOpen) (hK : IsCompact Kc) :
     IsCompact (Subtype.val '' ((S.closedStagesAt_OCL B hT hεr A zero).A.circle.restrictProj
@@ -83,7 +65,6 @@ theorem circle_proper_at_OCL
       (S.closedStagesAt_OCL B hT hεr A zero).circle_ident.emb.continuous
   exact (hKι.isClosed.preimage S.continuous_cutQ0_OCL).isCompact.image M.ψ.continuous
 
-/-- **`cbase_compact`** of the circle facts at `D_R` (`C₁ = q₀(M₃)`, `M₃` compact). -/
 theorem circle_cbase_compact_at_OCL (Htail : ClosedFdcFacts74 (S.goodCut_OCL B hT hεr)) :
     IsCompact (Subtype.val ⁻¹' (S.closedStagesAt_OCL B hT hεr A zero).cut.C₁ :
       Set (S.closedStagesAt_OCL B hT hεr A zero).cut.circleBaseOpen) := by
@@ -99,8 +80,6 @@ theorem circle_cbase_compact_at_OCL (Htail : ClosedFdcFacts74 (S.goodCut_OCL B h
     exact ⟨⟨b, trivial⟩, rfl⟩
   exact (hι.isInducing.isCompact_preimage_iff hsub).2 hC
 
-/-- **The circle facts at `D_R` from the trivializations and the saturation** (`proper` and
-`cbase_compact` produced). -/
 def circleCutFactsAt_OCL (Htail : ClosedFdcFacts74 (S.goodCut_OCL B hT hεr))
     (nb : (S.closedStagesAt_OCL B hT hεr A zero).cut.circleBaseOpen →
       TopologicalSpace.Opens (S.closedStagesAt_OCL B hT hεr A zero).cut.circleBaseOpen)

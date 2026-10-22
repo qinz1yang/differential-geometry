@@ -4,17 +4,6 @@ import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Analysis.InnerProductSpace.PiL2
 
-/-!
-# Chapter-14 assembly, item L1, step T2′ (handles in product form): rotations of the plane
-
-Lane ASM-L1b2. `handlePlaneRot s` is the rotation of `ℝ²` by the angle `s`, read through the
-identification `ℂ ≃ ℝ²` of `planeOfCircle` (`Complex.orthonormalBasisOneI.repr`). Every linear
-isometry of `ℝ²` of determinant `1` is one of them (`exists_handlePlaneRot_eq`, from
-`linear_isometry_complex`: the reflections `conj ∘ rotation` have determinant `-1`), and the
-rotation depends smoothly on the angle and the point (`contDiff_handlePlaneRot`). This is the
-`O(2)` path between the two end isometries of a handle in product form.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -22,9 +11,8 @@ noncomputable section
 open Set Function
 open scoped ContDiff
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-/-- The rotation of `ℝ²` by the angle `s` (through `ℂ ≃ ℝ²`). -/
 def handlePlaneRot (s : ℝ) : EuclideanSpace ℝ (Fin 2) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 2) :=
   (Complex.orthonormalBasisOneI.repr.symm.trans (rotation (Circle.exp s))).trans
     Complex.orthonormalBasisOneI.repr
@@ -38,7 +26,6 @@ theorem handlePlaneRot_zero (z : EuclideanSpace ℝ (Fin 2)) : handlePlaneRot 0 
   rw [handlePlaneRot_apply, Complex.ofReal_zero, zero_mul, Complex.exp_zero, one_mul,
     LinearIsometryEquiv.apply_symm_apply]
 
-/-- The rotation is smooth in the angle and the point. -/
 theorem contDiff_handlePlaneRot :
     ContDiff ℝ ∞ (fun p : ℝ × EuclideanSpace ℝ (Fin 2) => handlePlaneRot p.1 p.2) := by
   have hexp : ContDiff ℝ ∞ (fun p : ℝ × EuclideanSpace ℝ (Fin 2) =>
@@ -60,8 +47,6 @@ theorem contDiff_handlePlaneRot :
   rw [he]
   exact h
 
-/-- The determinant of a linear isometry of `ℂ` that is a reflection `conj` followed by a
-rotation is `-1`. -/
 theorem det_conjLIE_trans_rotation (a : Circle) :
     LinearMap.det ((Complex.conjLIE.trans (rotation a)).toLinearEquiv : ℂ →ₗ[ℝ] ℂ) = -1 := by
   have h : ((Complex.conjLIE.trans (rotation a)).toLinearEquiv : ℂ →ₗ[ℝ] ℂ) =
@@ -69,7 +54,6 @@ theorem det_conjLIE_trans_rotation (a : Circle) :
     LinearMap.ext fun z => rfl
   rw [h, LinearMap.det_comp, det_rotation, Complex.det_conjAe, one_mul]
 
-/-- **A linear isometry of `ℝ²` of determinant `1` is a rotation.** -/
 theorem exists_handlePlaneRot_eq (B : EuclideanSpace ℝ (Fin 2) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 2))
     (hB : LinearMap.det B.toLinearMap = 1) : ∃ α : ℝ, B = handlePlaneRot α := by
   set ι := Complex.orthonormalBasisOneI.repr with hι
@@ -94,4 +78,4 @@ theorem exists_handlePlaneRot_eq (B : EuclideanSpace ℝ (Fin 2) ≃ₗᵢ[ℝ] 
     rw [ha, det_conjLIE_trans_rotation] at hdet
     norm_num at hdet
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalChart.Defs
-
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Phase.Endpoint
 
 set_option autoImplicit false
@@ -35,14 +34,12 @@ def phaseRadius
     (d : BoundedGeometryNormalChartData (I := I) X hd) (R : Real) : Real :=
   d.ratio * hd.mu R / 4
 
-
 theorem phaseRadius_pos
     {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {hd : InjectivityRadiusDecay (I := I) X}
     (d : BoundedGeometryNormalChartData (I := I) X hd) (R : Real) :
     0 < d.phaseRadius R := by
   exact div_pos (mul_pos d.ratio_pos (hd.mu_pos R)) (by norm_num)
-
 
 theorem phaseRadius_metric
     {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
@@ -67,7 +64,6 @@ theorem phaseRadius_metric
   exact (div_le_self (mul_nonneg d.ratio_pos.le (hd.mu_nonneg R))
     (by norm_num)).trans
       (mul_le_mul_of_nonneg_left (hd.mu_antitone hx) d.ratio_pos.le)
-
 
 theorem phaseRadius_chart
     {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
@@ -108,7 +104,6 @@ def phaseK
       (mul_nonneg (mul_nonneg (by norm_num) (d.metricC_nonneg 1))
         R.coe_nonneg)
 
-
 theorem chartPhaseK_eq
     {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {hd : InjectivityRadiusDecay (I := I) X}
@@ -128,7 +123,6 @@ theorem chartPhaseK_eq
   apply NNReal.eq
   rfl
 
-
 theorem phaseErr_lt_ev
     {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {hd : InjectivityRadiusDecay (I := I) X}
@@ -146,7 +140,6 @@ theorem phaseErr_lt_ev
   let b₀ := d.metricBounds 0 x₀
   with_unfolding_all
     exact chartPhaseErr_lt_ev (I := I) Y.metric b₀ heps
-
 
 theorem exists_phase_scale
     {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}

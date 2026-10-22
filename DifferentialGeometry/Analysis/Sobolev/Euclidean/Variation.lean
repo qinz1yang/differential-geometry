@@ -92,7 +92,6 @@ theorem weakGradientColumn_componentAffineVariationWitness
   simpa only [weakGradientColumn, PiLp.toLp_apply, PiLp.add_apply, PiLp.smul_apply,
     smul_eq_mul] using componentAffineVariationWitness_weakGrad hΩ hu hφ hφs t i x j
 
-
 end DeGiorgi
 
 end

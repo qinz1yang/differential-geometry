@@ -7,21 +7,16 @@ open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology Set
-open Manifold GC.LongTime DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.RicciFlow.Surgery.Topology Set
+open Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff ENNReal
 
 universe u
 
-namespace GC.LongTime.Ch12
-
-/-! CH12-O32 G3a: β-linked versions of `hstep_of_window_v5_O24` and `hpi03_discrete_from_v5_O24`
-(same proofs, `β` a parameter instead of an existential), so that the S-indexed initial conjunct
-of hEnd-S reaches the escape-start form: `hpi03_discrete_from_endS_O32` starts the dyadic
-construction from S's own approximating map at slice `i`, for every large `i` (hone / NEWESC). -/
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 theorem hstep_of_window_beta_O32 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) (wstar a : ℝ)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) (wstar a : ℝ)
     (hLTF04 : ∀ (H' : FiniteVolumeHyperbolicModel.{u}) (R' ε' : ℝ) (k' : ℕ), 0 < R' → 0 < ε' →
       ∃ δ' T : ℝ, 0 < δ' ∧ 0 < T ∧ ∀ (t : ℝ) (_ht0 : 0 < t) (_htT : T ≤ t)
         (U : TopologicalSpace.Opens H'.Carrier)
@@ -180,7 +175,7 @@ theorem hstep_of_window_beta_O32 {P : OrientedThreeStage.{u}} {g : P.Metric}
     fun r hr hrs p hp => hheq r hr hrs p (hsub hp)⟩
 
 theorem hpi03_discrete_from_beta_O32 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) (wstar a : ℝ)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) (wstar a : ℝ)
     (β : ℝ → ℝ)
     (hreq :
       ∀ (ε R : ℝ) (k : ℕ), 0 < ε → 0 < R → ∃ Tth : ℝ,
@@ -380,4 +375,4 @@ theorem hpi03_discrete_from_beta_O32 {P : OrientedThreeStage.{u}} {g : P.Metric}
   · intro h0 p hp
     exact ((hSj 0).2.1 h0 p hp).trans (congrFun hst0 p)
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

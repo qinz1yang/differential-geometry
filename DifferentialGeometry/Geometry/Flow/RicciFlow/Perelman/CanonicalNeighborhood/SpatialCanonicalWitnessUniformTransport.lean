@@ -12,11 +12,11 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Integral.Measure DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -155,7 +155,6 @@ theorem SpatialNeck.exists_scale_invariant_transport_tolerance {alpha Lam : ℝ}
     linarith)
   exact nk.exists_transport_of_local_comparisons hc F hcmp ha hsmall ht.le le_rfl horder rfl
     hout hUF
-
 
 omit [T2Space P] [SigmaCompactSpace P] in
 private theorem SpatialNeck.map_mem_closedBall_of_mem_window {g : SmoothRiemannianMetric I3 P}
@@ -397,7 +396,6 @@ private theorem depth_image_of_comparison
         mul_le_mul_of_nonneg_left (hdeep y hy) (Real.sqrt_nonneg _)
     _ ≤ metricDistance g' (F x) (F y) := hlow
 
-
 omit [SigmaCompactSpace N] in
 private theorem rm_image_le_of_comparison
     {g : SmoothRiemannianMetric I3 P} {g' : SmoothRiemannianMetric I3 N}
@@ -589,7 +587,6 @@ private theorem exists_spatialCanonicalWitness_of_bounds {g' : SmoothRiemannianM
      alternative := A
      volume := fun _ => hvol
      gradient := hgrad }, hA, rfl⟩
-
 
 private theorem window_radius_real {r C1 C2 ai q qv : ℝ} (hq : 0 < q) (hqv : q ≤ C2 * qv)
     (hC2 : 1 ≤ C2) (hC1 : 0 ≤ C1) (hai : 0 < ai) (hr : r ≤ C1 / Real.sqrt q) :
@@ -910,4 +907,4 @@ theorem SpatialCanonicalWitness.exists_uniform_comparison_transport_tolerance
       (hW c d hcd) hnecktr hdepth
     exact hbuild A' hA'
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

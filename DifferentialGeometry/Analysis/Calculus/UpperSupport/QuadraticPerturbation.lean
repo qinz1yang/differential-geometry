@@ -5,7 +5,6 @@ import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Topology.MetricSpace.Lipschitz
 
-
 noncomputable section
 
 open Filter Set

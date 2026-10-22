@@ -54,7 +54,7 @@ private theorem riemannianBallOf_subset_of_mul_inner_le
 
 end DifferentialGeometry
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -253,4 +253,4 @@ end IncomingSlab
 
 end OrientedThreeStage
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -2,8 +2,6 @@ import DifferentialGeometry.Geometry.Measure.Area.AttachmentArea
 import DifferentialGeometry.Geometry.Measure.Area.SpanningCompetitors
 import DifferentialGeometry.Geometry.Metric.LoopDistance
 
-
-
 noncomputable section
 
 open Bundle Manifold Set DifferentialGeometry MeasureTheory Metric
@@ -15,8 +13,6 @@ namespace DifferentialGeometry.Geometry
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
   [CompactSpace M] [T3Space M] [PreconnectedSpace M]
-
-
 
 theorem exists_competitor_attach_geodesicAnnulus
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {γ₀ γ₁ : freeLoop M} {Kh : ℝ≥0}
@@ -47,9 +43,6 @@ theorem exists_competitor_attach_geodesicAnnulus
   rw [riemannianDiskArea_eq_of_extension g v A (fun _ => rfl), attachDiskAnnulus_area g hU hH hglue]
   rw [← geodesicAnnulusArea_eq_cylinderArea]
   rfl
-
-
-
 
 theorem exists_nearby_loop_annulus [Nonempty M]
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) :

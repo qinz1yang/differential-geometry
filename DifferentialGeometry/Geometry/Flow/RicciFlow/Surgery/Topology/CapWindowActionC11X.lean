@@ -1,24 +1,14 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapWindowAction
 
-/-!
-# CapWindowActionC11X（S-CH11-EXT2，extension of 已跟踪宿主 `Topology/CapWindowAction.lean`）
-
-astra 新增 `exists_uniform_prepared_cap_birth_action_lower_bound_of_`
-`parabolicallyRmControlledBall_with_window_scale_bound`
-（cap birth action 下界，附带 window scale bound `qWindow * ell ^ 2 ≤ 18`）；旧
-`…_of_parabolicallyRmControlledBall` 在 donor 里改写成它的推论。W8 宿主保持不变；本文件逐字抄写
-新增定理。直接用户：`CapWindowActionRecentNode`（EXT1 的 port）。
--/
-
 set_option autoImplicit false
 noncomputable section
 open Set Filter Manifold MeasureTheory
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Neck
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman
 open scoped Manifold ContDiff Topology NNReal ENNReal BigOperators
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u uE uH uM
 
@@ -238,4 +228,4 @@ theorem exists_uniform_prepared_cap_birth_action_lower_bound_of_parabolicallyRmC
       obtain ⟨old, hold, _⟩ := hnode i (hfirst.trans hfi) hit
       exact Set.disjoint_left.mp hdisjoint hinside ⟨old, hold⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

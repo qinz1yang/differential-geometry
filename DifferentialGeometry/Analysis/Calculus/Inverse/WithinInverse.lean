@@ -10,9 +10,6 @@ open scoped ContDiff Topology
 
 namespace DifferentialGeometry.Analysis
 
-/-- A continuous right inverse on sets with unique derivatives inherits every
-finite order of differentiability when the forward derivative is invertible.
-All regularity and inverse identities are required only on the stated sets. -/
 theorem contDiffOn_rightInverse_of_invertible_fderivWithin
     {E F : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]

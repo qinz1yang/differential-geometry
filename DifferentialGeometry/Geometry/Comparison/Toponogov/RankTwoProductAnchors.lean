@@ -1,14 +1,6 @@
 import DifferentialGeometry.Geometry.Comparison.Toponogov.ProductAnchorInnerRadius
 import DifferentialGeometry.Geometry.Metric.Approximation.RankTwoAnchorMetric
 
-/-!
-# Buffered rank-two anchors and their actual Gram estimate
-
-A genuine length-two minimizing prefix nearly saturates one splitting coordinate.
-The same KL distortion bounds the transverse coordinate, and the other tested
-anchor estimate gives the mixed inner product for every minimizing direction.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -17,7 +9,7 @@ open Set Bundle Manifold Filter
 open scoped Manifold ContDiff ENNReal Topology
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Comparison.Toponogov
 

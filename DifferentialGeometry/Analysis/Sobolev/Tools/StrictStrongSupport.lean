@@ -1,6 +1,5 @@
 import DifferentialGeometry.Analysis.Sobolev.Approximation.Density.Smooth
 
-
 noncomputable section
 
 open MeasureTheory Set Filter Topology Bundle Manifold Function

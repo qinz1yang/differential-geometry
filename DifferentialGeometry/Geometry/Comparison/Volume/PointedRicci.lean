@@ -32,7 +32,6 @@ variable {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
   {subseq : ℕ → ℕ}
   (Phi : PointedRiemannianConvergenceMaps (I := I) X L subseq)
 
-
 def nestedSourceOpen (k₀ k : ℕ) :
     letI : TopologicalSpace L.M := L.topology
     letI : ChartedSpace H L.M := L.charted
@@ -168,7 +167,6 @@ variable {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
   {subseq : ℕ → ℕ}
   (Phi : PointedRiemannianConvergenceMaps (I := I) X L subseq)
 
-
 noncomputable def fixedSourceLimitMetric (k₀ : ℕ) :
     letI : TopologicalSpace L.M := L.topology
     letI : ChartedSpace H L.M := L.charted
@@ -191,7 +189,6 @@ theorem fixedSourceLimitMetric_eq_restrictOpen (k₀ : ℕ) :
     fixedSourceLimitMetric (I := I) Phi k₀ =
       L.metric.restrictOpen (I := I) (metricSourceOpenSubset (I := I) Phi k₀) := by
   rfl
-
 
 noncomputable def transportedSourceMetric (k₀ k : ℕ) (hkk : k₀ ≤ k) :
     letI : TopologicalSpace L.M := L.topology
@@ -230,7 +227,6 @@ noncomputable def transportedSourceMetric (k₀ k : ℕ) (hkk : k₀ ≤ k) :
   let F := nestedSourceDiffeomorph (I := I) Phi k₀ k hkk
   exact Diffeomorph.pullbackMetric (I := I)
     (sourceMetric.restrictOpen (I := I) (nestedSourceOpen (I := I) Phi k₀ k)) F
-
 
 noncomputable def transportedLimitMetric (k₀ k : ℕ) (hkk : k₀ ≤ k) :
     letI : TopologicalSpace L.M := L.topology

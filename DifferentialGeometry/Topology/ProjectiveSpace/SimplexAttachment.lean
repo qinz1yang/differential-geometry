@@ -22,7 +22,6 @@ def simplexCellMap (n : ℕ) :
   (TopCat.isoOfHomeo (DifferentialGeometry.Simplex.stdSimplexBallHomeomorph n)).hom ≫
     diskCellMap (Fin n → ℝ)
 
-
 @[reassoc]
 theorem boundarySphereHomeomorph_diskBoundaryInclusion (n : ℕ) :
     (TopCat.isoOfHomeo (DifferentialGeometry.Simplex.stdSimplexBoundarySphereHomeomorph n)).hom ≫

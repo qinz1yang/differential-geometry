@@ -1,13 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6KernelBodyProducerA6K
 
-/-!
-# kernel body producer（coarse exp 形，`C = p6CoarseC ε`；O-CH11-KERNB-A6 / W7 G3f，`_A6K`）
-
-`notKBodyT_producer_coarse_A6K` = G2b `notKBody_noJ10_coarse_A6K` 陈述删三槽（`hWBloc` / `hslabsLoc` /
-`hbcadC`）+ `hCtt : Ctime ≤ Ctime′`；证明 = 原 coarse 证明（`ancientWitness_decoupled_P6P` 钉常数）
-改调 G3e `notKBodyT_producer_noJ10_exp_A6K`。PROVISIONAL[`hCtt`、行 `hclock hsmall hhalf ha₀ hRa hRQ`]。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -16,15 +8,15 @@ open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
-open GC.LongTime.Ch11 (epsW_CXOU2 p6CoarseC_C11GT6 p6CoarseC_eq_C11GT6)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.LongTime (epsW_CXOU2 p6CoarseC_C11GT6 p6CoarseC_eq_C11GT6)
 
 attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
@@ -32,7 +24,6 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
 
 namespace ObservedHistory
 
-/-- **coarse exp kernel body producer（`_A6K`）**：见文件头。 -/
 theorem notKBodyT_producer_coarse_A6K :
     ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW_CXOU2.{u} →
     ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} → ε ≤ coneAccuracy →
@@ -219,7 +210,7 @@ theorem notKBodyT_producer_coarse_A6K :
                     ((Kh n).activeStage_mono (hsT n))) (y n) +
                 ENNReal.ofReal (L n / Real.sqrt (R n))) →
       (hclock : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - 1 ^ 2) →
-      (hsmall : ∀ n, GC.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) 1) →
+      (hsmall : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) 1) →
       (hhalf : ∀ n, (Tn n : ℝ) - 1 ^ 2 / 2 ≤ σ n) →
       (ha₀ : ∀ n, 0 < a₀ n) →
       (hRa : ∀ n, 1 ≤ (aSeed n : ℝ)) →
@@ -236,4 +227,4 @@ theorem notKBodyT_producer_coarse_A6K :
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

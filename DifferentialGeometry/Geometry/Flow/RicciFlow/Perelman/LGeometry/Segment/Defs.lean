@@ -4,7 +4,7 @@ import DifferentialGeometry.Analysis.Calculus.AbsolutelyContinuous
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open MeasureTheory Set
 open DifferentialGeometry.Geometry.Curvature (RealTimeInterval)
@@ -41,4 +41,4 @@ theorem isFiniteActionLCurve_congr_region
   · rintro ⟨hac, hdiff, hint, hgraph⟩
     exact ⟨hac, hdiff, hint, fun r hr => (hΩ r hr).mpr (hgraph r hr)⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

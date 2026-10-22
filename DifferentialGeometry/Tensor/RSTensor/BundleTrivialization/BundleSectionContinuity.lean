@@ -11,7 +11,6 @@ import Mathlib.Topology.VectorBundle.Riemannian
 
 noncomputable section
 
-
 open Bundle Set IsManifold ContinuousLinearMap
 open scoped Manifold Topology Bundle ContDiff
 

@@ -20,7 +20,7 @@ theorem smooth_poincare_conjecture
   obtain ⟨g⟩ := Geometry.nonempty_smoothRiemannianMetric (I := 𝓡 3) (M := M)
   obtain ⟨o⟩ := Manifold.exists_manifoldOrientation_of_simply_connected
     (E := EuclideanSpace ℝ (Fin 3)) (M := M) (n := 3) (by simp)
-  obtain ⟨W⟩ := PDE.RicciFlow.Surgery.exists_poincare_controlled_extinction
+  obtain ⟨W⟩ := DifferentialGeometry.RicciFlow.Surgery.exists_poincare_controlled_extinction
     { Carrier := M, orientation := o } g
   exact W.nonempty_diffeomorph_sphere
 

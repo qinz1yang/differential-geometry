@@ -15,6 +15,7 @@ import DifferentialGeometry.Analysis.Spectral.Tensor.Spectrum.SlotSwapEquivarian
 import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Equivalence.Norm
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.SobolevNonlinearity.RemainderDifferenceBounds
 import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation.TensorSymmetrizationNorm
+
 open DifferentialGeometry.Analysis.Calculus
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Geometry.Curvature

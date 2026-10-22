@@ -7,20 +7,15 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Assembl
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Sphere
 import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Tangent
 
-/-!
-The accepted two-piece rotational model is assembled on its same fixed regular solid-torus
-sublevel, retaining the actual four rims, their local rounding and the complete union geometry.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Manifold DifferentialGeometry DifferentialGeometry.Topology
-open DifferentialGeometry.Topology.Manifold GC.Endpoint GC.GraphManifold
+open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 attribute [local instance] Handle.closedCellChartedSpaceSucc Handle.closedCellIsManifold
 
@@ -328,4 +323,4 @@ theorem standardBallHandleCycle_len : standardBallHandleCycle.len = 2 := rfl
 theorem standardBallHandleCycle_union :
     range standardBallHandleCycle.union.map = solidTorusSet.{0} := Subtype.range_coe
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

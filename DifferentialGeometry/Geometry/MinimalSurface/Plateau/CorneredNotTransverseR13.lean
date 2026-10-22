@@ -3,31 +3,6 @@ import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CorneredSeamChartR13
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.FoldCompetitorSeamR4C
 import DifferentialGeometry.Geometry.MinimalSurface.Boundary.ConormalTangentPlane
 
-/-!
-# O-MY-R13 G6c：R13 本体（cornered paired source disks 不横截），以 R13-S 的 Schoenflies 映射为输入
-
-外审 R13（D-24 YES，source-domain parametrized-area 替换，允许 `Ω₁ = Ω₂`）：`u` Morrey 极小、`D°` 上 immersed，
-`Ω₁ Ω₂ ⊆ D°` 是 cornered Jordan 子盘，`b : ∂Ω₂ → ∂Ω₁` 边界双射、`U ∘ b = U`；`w = c₂ t₀` 是 `∂Ω₂` 的非 corner
-点。若有 R13-S 的 bi-Lipschitz Schoenflies 映射 `B`（`BijOn B Ω₂ Ω₁`、`B = b` on `∂Ω₂`，在 `w` 附近 `Ω₂` 一侧
-`C^∞`、`fderivWithin` 单射——即 MYD3 `bilipschitz_schoenflies_seam_MYD3` 的结论），则
-`(dU_{b w}, −dU_w)` **不**满射。
-
-证明：
-1. G6a：exchange disk `v`（`Ω₂` 上 `U ∘ B`、`interior Ω₂` 外 `u`），`A(v) = A(u)`，`v` 也面积极小。
-2. G6b：`w` 处 seam chart `χ`（上半在 `Ω₂` 外、下半在 `Ω₂` 里，像落在 `B` 的光滑区与 `D°` 内）。
-3. R4C `fold_seam_conormal_sum_eq_zero_of_minimal_R4C`（`ψ₁ = χ`、`ψ₂ = B ∘ χ ∘ conj`，
-   `U₀ = U`）⇒ seam 点 `η₊ + η₋ = 0`。
-4. `mfderivWithin_range_eq_of_conormal_sum_eq_zero`（tree，`Boundary/ConormalTangentPlane`）
-   ⇒ 两个 sheet 的切平面相同（共同 seam 切向由两 sheet 在实轴上相等推出：`seam_tangent_eq_of_real_R13`）⇒
-   `range dU_w ⊆ range dU_{b w}` ⇒ `range (dU_{b w}, −dU_w) ⊆ range dU_{b w}`，维数 `≤ 2 < 3`。
-
-本文件不含 R13-S 的 G3（cornered straightening）/ G5（拼装）：`B` 作为显式函数与性质参数输入。
-
-* `mfderivWithin_comp_eq_R13`：`mfderivWithin (U ∘ G) S z = mfderiv U (G z) ∘ fderivWithin G S z`。
-* `seam_tangent_eq_of_real_R13`：两 sheet 在实轴段上相等 ⇒ `D₁ 1 = D₂ 1`。
-* **`IsMorreyDisk.not_transverse_cornered_of_schoenflies_R13`**（G6c 主定理）。
--/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -44,8 +19,6 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsManifold 𝓘(ℝ, E) ∞ M]
 
 omit [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] in
-/-- 链式法则（target 为流形、source map 为 `ℂ → ℂ`）：
-`mfderivWithin (U ∘ G) S z = mfderiv U (G z) ∘ fderivWithin G S z`。 -/
 theorem mfderivWithin_comp_eq_R13 {U : ℂ → M} {G : ℂ → ℂ} {S : Set ℂ} {z : ℂ}
     (hS : UniqueDiffWithinAt ℝ S z) (hU : MDifferentiableAt 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U (G z))
     (hG : DifferentiableWithinAt ℝ G S z) :
@@ -58,7 +31,6 @@ theorem mfderivWithin_comp_eq_R13 {U : ℂ → M} {G : ℂ → ℂ} {S : Set ℂ
   rfl
 
 omit [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] in
-/-- 两个 sheet 在实轴段 `[−a, a]`（`⊆ S`）上相等 ⇒ 在 `0` 处沿实方向的导数相等。 -/
 theorem seam_tangent_eq_of_real_R13 {F₁ F₂ : ℂ → M} {S : Set ℂ} {a : ℝ} (ha : 0 < a)
     (hseg : ∀ x : ℝ, x ∈ Icc (-a) a → (x : ℂ) ∈ S)
     (hd₁ : MDifferentiableWithinAt 𝓘(ℝ, ℂ) 𝓘(ℝ, E) F₁ S 0)
@@ -79,7 +51,6 @@ theorem seam_tangent_eq_of_real_R13 {F₁ F₂ : ℂ → M} {S : Set ℂ} {a : �
   exact h
 
 omit [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] in
-/-- `EqOn` 的两个映射在 `H` 内一点的 `mfderivWithin` 相同（R4C 同名 private 引理的公开重证）。 -/
 theorem mfderivWithin_congr_R13 {F G : ℂ → M} {H : Set ℂ} (heq : EqOn F G H) {z : ℂ}
     (hz : z ∈ H) :
     (show ℂ →L[ℝ] E from mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) F H z) =
@@ -88,7 +59,6 @@ theorem mfderivWithin_congr_R13 {F G : ℂ → M} {H : Set ℂ} (heq : EqOn F G 
   ext w
   exact congrArg (fun D : ℂ →L[ℝ] E => D w) hd
 
-/-- `C^∞` partial diffeomorphism 在 source 点的 `fderiv` 双射。 -/
 theorem bijective_fderiv_partialDiffeomorph_R13
     (χ : PartialDiffeomorph 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ℂ ℂ ∞) {x : ℂ} (hx : x ∈ χ.source) :
     Function.Bijective (fderiv ℝ (χ : ℂ → ℂ) x) := by
@@ -98,7 +68,6 @@ theorem bijective_fderiv_partialDiffeomorph_R13
   rw [mfderiv_eq_fderiv] at h
   exact h
 
-/-- `ℂ →L[ℝ] ℂ` 单射 ⇒ 双射。 -/
 theorem bijective_of_injective_R13 {L : ℂ →L[ℝ] ℂ} (h : Function.Injective L) :
     Function.Bijective L :=
   ⟨h, LinearMap.injective_iff_surjective (f := L.toLinearMap).mp h⟩
@@ -153,11 +122,6 @@ private theorem not_surjective_coprod_neg_of_range_comp_eq_cornered_R13
 
 variable [T3Space M]
 
-/-- **G6c 主定理（R13 本体，以 R13-S 的 Schoenflies 映射 `B` 为输入）。**  `u` Morrey 极小、`D°` 上
-immersed、`dim E = 3`；`Ω₁ Ω₂ ⊆ D°` cornered Jordan 子盘（允许相交、允许相等）；`b : ∂Ω₂ → ∂Ω₁` 双射、
-`U ∘ b = U`；`t₀` 不是 `Ω₂` 的 corner；`B` 是 bi-Lipschitz 双射 `Ω₂ → Ω₁`、`B = b` on `∂Ω₂`，在
-`w = c₂ t₀` 附近 `Ω₂` 一侧 `C^∞`、`fderivWithin` 单射（MYD3 `bilipschitz_schoenflies_seam_MYD3` 的结论形）。
-则 `(dU_{b w}, −dU_w)` 不满射。 -/
 theorem IsMorreyDisk.not_transverse_cornered_of_schoenflies_R13
     {g : SmoothRiemannianMetric 𝓘(ℝ, E) M} {γ : freeLoop M} {u : C(closedDisk, M)}
     (hu : IsMorreyDisk g γ u) {Uext : ℂ → M} (hUext : SmoothDiskExtension (E := E) u Uext)
@@ -185,11 +149,9 @@ theorem IsMorreyDisk.not_transverse_cornered_of_schoenflies_R13
   have hUs := hu.smoothInterior
   have hUd : ∀ y ∈ Metric.ball (0 : ℂ) 1, MDifferentiableAt 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U y := fun y hy =>
     (hUs.contMDiffAt (Metric.isOpen_ball.mem_nhds hy)).mdifferentiableAt (by simp)
-  -- (1) exchange disk
   obtain ⟨-, v, L, hvLip, hvtr, -, hvin, hvout, -, hvmin⟩ :=
     exists_minimal_exchange_cornered_R13 hu hUext h₁ h₂ hsub₁ hsub₂ hbij hfb hB hBK hBb
       (W := Set.univ) (subset_univ _)
-  -- (2) seam chart
   obtain ⟨δ₀, hδ₀, hδ₀sub⟩ := Metric.isOpen_iff.mp Metric.isOpen_ball w (hsub₂ hwΩ)
   obtain ⟨χ, hsrc, himg, hχ0, hup, hdn, hdnint⟩ :=
     exists_seam_chart_R13 h₂ ht₀ (δ := min δ δ₀) (lt_min hδ hδ₀)
@@ -202,7 +164,6 @@ theorem IsMorreyDisk.not_transverse_cornered_of_schoenflies_R13
     exact hχball z hz
   have hχD : ∀ z ∈ Metric.closedBall (0 : ℂ) 1, χ z ∈ Metric.closedBall (0 : ℂ) 1 :=
     fun z hz => Metric.ball_subset_closedBall (hχball z hz)
-  -- half disks
   set S : Set ℂ := closedHalfDisk 0 (1 / 2) with hSdef
   have hSD : ∀ z ∈ S, z ∈ Metric.closedBall (0 : ℂ) 1 ∧ 0 ≤ z.im := by
     intro z hz
@@ -232,7 +193,6 @@ theorem IsMorreyDisk.not_transverse_cornered_of_schoenflies_R13
     refine ⟨by simp, ?_⟩
     rw [Metric.mem_ball, ofReal_zero, dist_zero_right, norm_div, Complex.norm_I]
     norm_num
-  -- sheet identities
   have hF₁ : ∀ z ∈ Metric.closedBall (0 : ℂ) 1, 0 ≤ z.im →
       diskExtension v (χ z) = U (χ z) := by
     intro z hz him
@@ -244,7 +204,6 @@ theorem IsMorreyDisk.not_transverse_cornered_of_schoenflies_R13
     intro z hz him
     let q : closedDisk := ⟨χ z, hχD z hz⟩
     exact (diskExtension_coe v q).trans (hvin q (hdn z hz him))
-  -- second sheet reparametrization `G₂ = B ∘ χ ∘ conj`
   let G₂ : ℂ → ℂ := fun z => B (χ (conj z))
   have hχcd := contMDiffOn_iff_contDiffOn.mp χ.contMDiffOn_toFun
   have hmapsc : MapsTo (fun z => χ (conj z)) S (Metric.ball w δ ∩ Ω₂) := by
@@ -256,7 +215,6 @@ theorem IsMorreyDisk.not_transverse_cornered_of_schoenflies_R13
   have hG₂cd : ContDiffOn ℝ ∞ G₂ S := hBs.comp hχconj hmapsc
   have hG₂ball : MapsTo G₂ S (Metric.ball (0 : ℂ) 1) := fun z hz =>
     hsub₁ (hBK.mapsTo (hmapsc hz).2)
-  -- derivative of `G₂` within `S`
   have hG₂deriv : ∀ z ∈ S, Function.Injective (fderivWithin ℝ G₂ S z) := by
     clear! E M
     intro z hz
@@ -281,7 +239,6 @@ theorem IsMorreyDisk.not_transverse_cornered_of_schoenflies_R13
     rw [hfd]
     exact (hBi _ hy).comp ((bijective_fderiv_partialDiffeomorph_R13 χ hχs).injective.comp
       conjCLE.injective)
-  -- sheets on `S`
   have hF₁S : EqOn (diskExtension v ∘ χ) (U ∘ χ) S := fun z hz =>
     hF₁ z (hSD z hz).1 (hSD z hz).2
   have hF₂S : EqOn (diskExtension v ∘ χ ∘ conj) (U ∘ G₂) S := fun z hz =>
@@ -295,7 +252,6 @@ theorem IsMorreyDisk.not_transverse_cornered_of_schoenflies_R13
     (hUχ.of_le (by simp)).congr hF₁S
   have hUr1 : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) 1 (diskExtension v ∘ χ ∘ conj) S :=
     (hUG₂.of_le (by simp)).congr hF₂S
-  -- derivative formulas on `S`
   have hD₁ : ∀ z ∈ S, (show ℂ →L[ℝ] E from
       mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (diskExtension v ∘ χ) S z) =
       (show ℂ →L[ℝ] E from mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U (χ z)).comp (fderiv ℝ (χ : ℂ → ℂ) z) := by
@@ -326,7 +282,6 @@ theorem IsMorreyDisk.not_transverse_cornered_of_schoenflies_R13
   have hi₂ : ∀ z ∈ S, Function.Injective
       (mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (diskExtension v ∘ χ ∘ conj) S z) := fun z hz =>
     injective_of_eq_comp_cornered_R13 (hD₂ z hz) (hiU _ (hG₂ball hz)) (hG₂deriv z hz)
-  -- open half disk data
   have hψ₁ : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ (χ : ℂ → ℂ) (openHalfDisk 0 (1 / 2)) :=
     χ.contMDiffOn_toFun.mono fun z hz => hsrc (hSD z (hOS hz)).1
   have hψ₂ : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ G₂ (openHalfDisk 0 (1 / 2)) :=
@@ -344,13 +299,11 @@ theorem IsMorreyDisk.not_transverse_cornered_of_schoenflies_R13
     rw [fderivWithin_of_mem_nhds_cornered_R13 hSn] at h
     rw [mfderiv_eq_fderiv]
     exact bijective_of_injective_R13 h
-  -- R4C：exchange disk 是极小盘 ⇒ seam 点 `η₊ + η₋ = 0`
   have hsum := fold_seam_conormal_sum_eq_zero_of_minimal_R4C g v hvLip (W := Set.univ)
     (subset_univ _) (fun v' h1 _ h3 => hvmin v' h1 h3) χ hsrc hinside U (χ : ℂ → ℂ) G₂ hUs
     hu.conformal hu.harmonic (p := 0) (R := 1 / 2) (by norm_num) (by norm_num) hU1 hUr1 hi₁ hi₂
     hψ₁ hψ₂ (fun z hz => hχS (hOS hz)) (fun z hz => hG₂ball (hOS hz)) hbij₁ hbij₂
     (hF₁S.mono hOS) (hF₂S.mono hOS) (by simp)
-  -- 两 sheet 切平面相同
   have h0S : (0 : ℂ) ∈ S := ⟨by simp, by simp⟩
   have hsame : (show ℂ →L[ℝ] E from
       mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (diskExtension v ∘ χ) S 0) 1 =
@@ -377,7 +330,6 @@ theorem IsMorreyDisk.not_transverse_cornered_of_schoenflies_R13
     rw [map_zero, hχ0']
     exact hBb hwfr
   rw [hχ0', hG₂0] at hrange
-  -- `range dU_w ⊆ range dU_{b w}`
   exact not_surjective_coprod_neg_of_range_comp_eq_cornered_R13
     (show ℂ →L[ℝ] E from mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U (b w))
     (show ℂ →L[ℝ] E from mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U w)

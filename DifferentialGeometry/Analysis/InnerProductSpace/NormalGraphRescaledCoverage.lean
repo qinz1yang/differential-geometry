@@ -51,9 +51,9 @@ theorem hausdorffEDist_rescaled_normal_graph_truncations_le
         rw [← ENNReal.ofReal_mul (inv_nonneg.mpr hr.le), ← mul_assoc,
           inv_mul_cancel₀ hr.ne', one_mul]
   constructor
-  · rw [GC.MetricGeometry.hausdorffEDist_rescaled_closedBall o hr]
+  · rw [DifferentialGeometry.MetricGeometry.hausdorffEDist_rescaled_closedBall o hr]
     exact (mul_le_mul_right hclosed _).trans hscale
-  · rw [GC.MetricGeometry.hausdorffEDist_rescaled_ball o hr]
+  · rw [DifferentialGeometry.MetricGeometry.hausdorffEDist_rescaled_ball o hr]
     exact (mul_le_mul_right hopen _).trans hscale
 
 theorem hausdorffEDist_rescaled_normal_graph_truncations_le_of_accuracy_bounds

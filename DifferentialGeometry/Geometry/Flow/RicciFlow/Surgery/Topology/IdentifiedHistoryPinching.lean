@@ -1,19 +1,19 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HamiltonIveyPinching
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryPinching
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryStageMetric
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreTower
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.PinchingDatum
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalNeighborhoodInduction
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryRestriction
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.MasterFlowCompatibility
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TowerInductionStep
 
 set_option autoImplicit false
 noncomputable section
 open Set
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
-/-- A single pinching function is selected from the actual initial stage and
-metric before any history or cutoff parameters. The closed final certificate
-uses the actual final stage domain; it does not close an open continuation
-estimate or assert the existence of a positive final slab. -/
 theorem exists_pinching_certificates_for_identified_histories
     (P : OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ phi : ℝ → ℝ, Perelman.AdmissiblePinchingFunction phi ∧
@@ -48,4 +48,4 @@ theorem exists_pinching_certificates_for_identified_histories
     rw [ObservedHistory.stageMetric_last_of_lt (h := hfinal)] at hp
     exact hp
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -1,14 +1,6 @@
 import DifferentialGeometry.Topology.Homology.LiftedSphere
 import DifferentialGeometry.Topology.Homotopy.SphereNaturality
 
-
-
-
-
-
-
-
-
 noncomputable section
 
 open ContinuousMap Metric
@@ -17,14 +9,11 @@ universe u
 
 namespace DifferentialGeometry.Topology
 
-
 def liftedHomotopySphereDown (n : ℕ) :
     C(liftedHomotopySphere.{u} n, sphere (0 : EuclideanSpace ℝ (Fin (n + 2))) 1) :=
   ⟨ULift.down, Homeomorph.ulift.continuous⟩
 
 variable {X Y : Type u} [TopologicalSpace X] [TopologicalSpace Y]
-
-
 
 def freeSphereHomologyImage (n : ℕ)
     (c : integralSingularHomology (n + 1) (liftedHomotopySphere.{u} n)) :
@@ -35,13 +24,11 @@ def freeSphereHomologyImage (n : ℕ)
       LinearMap.congr_fun (integralSingularHomologyMap_homotopic (n + 1)
         (((homotopic_iff_joined _ _).mpr ⟨h⟩).comp (Homotopic.refl (liftedHomotopySphereDown n)))) c)
 
-
 theorem freeSphereHomologyImage_mk (n : ℕ)
     (c : integralSingularHomology (n + 1) (liftedHomotopySphere.{u} n))
     (f : C(sphere (0 : EuclideanSpace ℝ (Fin (n + 2))) 1, X)) :
     freeSphereHomologyImage n c (ZerothHomotopy.mk f) =
       integralSingularHomologyMap (n + 1) (f.comp (liftedHomotopySphereDown n)) c := rfl
-
 
 theorem freeSphereHomologyImage_natural (n : ℕ)
     (c : integralSingularHomology (n + 1) (liftedHomotopySphere.{u} n)) (f : C(X, Y))
@@ -55,7 +42,6 @@ theorem freeSphereHomologyImage_natural (n : ℕ)
       rw [integralSingularHomologyMap_comp]
       rfl
 
-
 theorem freeSphereHomologyImage_zsmul (n : ℕ) (k : ℤ)
     (c : integralSingularHomology (n + 1) (liftedHomotopySphere.{u} n))
     (a : ZerothHomotopy C(sphere (0 : EuclideanSpace ℝ (Fin (n + 2))) 1, X)) :
@@ -63,13 +49,10 @@ theorem freeSphereHomologyImage_zsmul (n : ℕ) (k : ℤ)
   induction a using ZerothHomotopy.rec with
   | mk f => simp only [freeSphereHomologyImage_mk, map_zsmul]
 
-
-
 def sphereHurewicz (n : ℕ) (x : X)
     (c : integralSingularHomology (n + 1) (liftedHomotopySphere.{u} n)) :
     HomotopyGroup (Fin (n + 1)) X x → integralSingularHomology (n + 1) X :=
   (freeSphereHomologyImage n c) ∘ (homotopyGroupToFreeSphere n x)
-
 
 theorem sphereHurewicz_mk (n : ℕ) (x : X)
     (c : integralSingularHomology (n + 1) (liftedHomotopySphere.{u} n))
@@ -77,13 +60,11 @@ theorem sphereHurewicz_mk (n : ℕ) (x : X)
     sphereHurewicz n x c ⟦Γ⟧ = integralSingularHomologyMap (n + 1)
       ((genLoopSphereHomeomorph n x Γ).val.comp (liftedHomotopySphereDown n)) c := rfl
 
-
 theorem sphereHurewicz_zsmul (n : ℕ) (k : ℤ) (x : X)
     (c : integralSingularHomology (n + 1) (liftedHomotopySphere.{u} n))
     (a : HomotopyGroup (Fin (n + 1)) X x) :
     sphereHurewicz n x (k • c) a = k • sphereHurewicz n x c a :=
   freeSphereHomologyImage_zsmul n k c _
-
 
 theorem sphereHurewicz_zero (n : ℕ) (x : X)
     (a : HomotopyGroup (Fin (n + 1)) X x) :
@@ -91,7 +72,6 @@ theorem sphereHurewicz_zero (n : ℕ) (x : X)
       (liftedHomotopySphere.{u} n)) a = 0 := by
   rw [← zero_zsmul (0 : integralSingularHomology (n + 1) (liftedHomotopySphere.{u} n)),
     sphereHurewicz_zsmul, zero_smul]
-
 
 theorem sphereHurewicz_one (n : ℕ) (x : X)
     (c : integralSingularHomology (n + 1) (liftedHomotopySphere.{u} n)) :
@@ -102,7 +82,6 @@ theorem sphereHurewicz_one (n : ℕ) (x : X)
   rw [integralSingularHomologyMap_const (n + 1) (by omega)]
   rfl
 
-
 theorem sphereHurewicz_transport (n : ℕ) {x y : X} (p : Path x y)
     (c : integralSingularHomology (n + 1) (liftedHomotopySphere.{u} n))
     (a : HomotopyGroup (Fin (n + 1)) X x) :
@@ -110,7 +89,6 @@ theorem sphereHurewicz_transport (n : ℕ) {x y : X} (p : Path x y)
   unfold sphereHurewicz
   rw [Function.comp_apply, homotopyGroupToFreeSphere_transport]
   rfl
-
 
 theorem sphereHurewicz_natural (n : ℕ) (f : C(X, Y)) (x : X) (y : Y) (hf : f x = y)
     (c : integralSingularHomology (n + 1) (liftedHomotopySphere.{u} n))

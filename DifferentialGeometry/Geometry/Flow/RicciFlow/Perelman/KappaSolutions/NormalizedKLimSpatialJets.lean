@@ -5,7 +5,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Filter _root_.Manifold
 open DifferentialGeometry.Geometry.Curvature
@@ -99,6 +99,6 @@ theorem exists_normalized_klim_spatial_jet_constants
     shiLocalUniformBound 3 m K (Real.sqrt K) * K
   simpa only [hdim, hspan, mul_one, Real.sqrt_one, one_pow, div_one] using hb
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

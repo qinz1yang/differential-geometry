@@ -8,7 +8,7 @@ open scoped Manifold ContDiff Topology ENNReal NNReal
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+namespace DifferentialGeometry.RicciFlow.Extinction.Width
 
 open Surgery.Topology CurveShortening
 
@@ -219,4 +219,4 @@ theorem rfs_plateau_upper_comparison_of_minimizingDiskCompetitor_and_transported
     · exact transportedArea_at_base_eq_loopFamilyLeastArea_of_minimizingDiskCompetitor W t₀ ht₀
         gamma hgamma hctr u sigma htrace hmin Phi hid
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+end DifferentialGeometry.RicciFlow.Extinction.Width

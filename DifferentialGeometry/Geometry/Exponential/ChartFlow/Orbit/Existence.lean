@@ -4,6 +4,7 @@ import DifferentialGeometry.Geometry.Exponential.Smoothness.AtZero.ZeroSectionCo
 import DifferentialGeometry.Geometry.Exponential.Smoothness.AtZero.ZeroSectionMatch
 import DifferentialGeometry.Geometry.Exponential.ChartFlow.Orbit.UniformExistence
 import DifferentialGeometry.Geometry.Geodesic.Flow.ChartPhase
+
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 

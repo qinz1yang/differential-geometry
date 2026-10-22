@@ -5,48 +5,23 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.A12GapTopV3C11
 
 set_option autoImplicit false
 
-/-!
-# hK 端到端接线（S-CH11-KWIRE G2，后缀 `_C11KW`；INTEGRATION-ONLY / PROVISIONAL）
-
-v3 顶层 `a12EnhancedFull_of_gaps_v3_C11GT3` 的 `hK`（budget 形，结论是 **未缩放**
-`LocalKappaWideSupply_C11Q F q.delta (diagonalAccuracy_C11S q.delta) q.neckRadius`）由树内产物接线：
-
-* ADP-3 `LocalKappaWideSupply_C11Q.congr_C11KW`：`δ`、`α`、`nr` 只在非负轴上被读，非负轴上相等即可换；
-  ADP-2 `LocalKappaWideSupply_C11Q.of_tower_eq_C11KW`：该供给只经 `F.tower` 依赖 `F`。
-* ADP-1 `blockData_of_certifiedTower_C11KW`：`exists_blockData_C11Q6`（FINEPACK）证明体在 `htower` 之后的部分，
-  `hQ := hcert`（`BudgetCertificate_C11GT2` 的四块就是 `hQ m` 的四个 conjunct），对 **任意带预算证书的
-  `BlockTower_C11W`** 给出 raw caps 的 `F'`（`F'.tower = T.toChain.tower`）、native 数据 `N`、块数据。
-* `localKappaWide_of_blocks_C11KW`：块数据 ⇒ K3（`surgeryActionBarrier_of_blocks_C11Q6`）+ 缩放 event node +
-  URE node（`nodes_of_retention_C11Q6`），再加 **OPEN-1** 的小种子 event node 数据 ⇒ 未缩放 `hnode` ⇒
-  `localKappa_of_weightedMinBoundEnd_block_C11Q4` ⇒ `LocalKappaWideSupply_C11Q`。
-* `hK_of_producers_C11KW`：v3 `hK` 槽逐字；唯一剩余 binder = `hsmallNode`（OPEN-1，逐字）。
-
-**OPEN-1**（`r < N.params.neckRadius t / 100` 的种子的 `EventNodeData_C11Q4`）不是 selection 定理能给的：
-`EventNodeData` 要 `0 < nodeR i ≤ r`，而块 cap 只支配 `nodeR = rad (m+1)/100` 一处，chooser 无单调性
-（FINEPACK R-a）。lead 13:4x 裁定 (b)：hK 换 seedScale 形（G3）。
--/
-
 noncomputable section
 
 open Set Filter DifferentialGeometry MeasureTheory
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
-open GC.GeneralFlow
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery
 open scoped Manifold ContDiff ENNReal NNReal Topology
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-! ## 1. ADP-3 / ADP-2：congruence 与 tower transport -/
-
-/-- **ADP-3**：`LocalKappaWideSupply_C11Q` 只在非负轴上读 `δ`（`s ∈ [t/2, t]`）、`α`（同点）、`nr`（`t ≥ 0`），
-非负轴上逐点相等即可整体换。 -/
 theorem LocalKappaWideSupply_C11Q.congr_C11KW {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {δ δ' : ℝ → ℝ} {α α' : ℝ → ℝ → ℝ} {nr nr' : ℝ → ℝ}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ δ' : ℝ → ℝ} {α α' : ℝ → ℝ → ℝ} {nr nr' : ℝ → ℝ}
     (hδ : ∀ s, 0 ≤ s → δ s = δ' s) (hα : ∀ A s, 0 ≤ s → α A s = α' A s)
     (hnr : ∀ t, 0 ≤ t → nr t = nr' t) (h : LocalKappaWideSupply_C11Q F δ α nr) :
     LocalKappaWideSupply_C11Q F δ' α' nr' := by
@@ -62,33 +37,26 @@ theorem LocalKappaWideSupply_C11Q.congr_C11KW {P : OrientedThreeStage.{u}} {g : 
   · rw [hnr t ht0]
     exact hlow
 
-/-- `RawSurgery` 的另一个字段 `event_control` 是 `Prop`，所以 tower 相等即 `F = F'`（证明无关）。 -/
 theorem rawSurgery_eq_of_tower_eq_C11KW {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F F' : GC.Interface.RawSurgery P g} (h : F.tower = F'.tower) : F = F' := by
+    {F F' : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} (h : F.tower = F'.tower) : F = F' := by
   cases F
   cases F'
   cases h
   rfl
 
-/-- **ADP-2**：`LocalKappaWideSupply_C11Q F …` 只经 `F.tower` 依赖 `F`。 -/
 theorem LocalKappaWideSupply_C11Q.of_tower_eq_C11KW {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F F' : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {nr : ℝ → ℝ}
+    {F F' : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {nr : ℝ → ℝ}
     (h : F'.tower = F.tower) (hW : LocalKappaWideSupply_C11Q F' δ α nr) :
     LocalKappaWideSupply_C11Q F δ α nr := by
   obtain rfl := rawSurgery_eq_of_tower_eq_C11KW h.symm
   exact hW
 
-/-! ## 2. ADP-1：certified tower ⇒ 块数据 -/
-
-/-- **ADP-1（certified tower ⇒ 块数据）**：`exists_blockData_C11Q6` 的 `htower` 之后部分，tower 取给定的
-带预算证书的 `T`（`hQ := hcert`）。输出的 `F` 满足 `F.tower = T.toChain.tower`，`N.params` 的 `delta`、
-`neckRadius` 在非负轴上等于 `chainDiagonal_C11A T.toChain`；块数据部分逐字同 `exists_blockData_C11Q6`。 -/
 theorem blockData_of_certifiedTower_C11KW {pB : CutoffParameters} {Γ : ClosedBirthConstants}
     {P : OrientedThreeStage.{u}} {g : P.Metric} {Cdist : ℝ≥0} {εReserve : ℝ}
     (T : BlockTower_C11W pB Γ P g Cdist 1 (capWindowRadius_C11E + 1) εReserve)
     (hcert : ∀ j, BudgetCertificate_C11GT2 pB.recenterConstant Γ.Ctime j (T.block j)
       (T.lookahead j) (T.request j)) :
-    ∃ (F : GC.Interface.RawSurgery P g) (_ : F.tower = T.toChain.tower)
+    ∃ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (_ : F.tower = T.toChain.tower)
       (N : Pre841NativeData_C11K (fun n => (F.tower.history n).toHistory))
       (rad Df εf cap : ℕ → ℝ) (mf : ℕ → ℕ),
       (∀ t : ℝ, 0 ≤ t → N.params.delta t = (chainDiagonal_C11A T.toChain).delta t ∧
@@ -227,13 +195,8 @@ theorem blockData_of_certifiedTower_C11KW {pB : CutoffParameters} {Γ : ClosedBi
     exact ⟨a1.trans (W m).fine_radius, a2.trans (W m).fine_order, (W m).fine_accuracy.trans a3,
       hcap0.trans a4⟩
 
-/-! ## 3. 组装：块数据 + OPEN-1 ⇒ 未缩放 wide supply -/
-
-/-- **块数据 + 小种子 event node（OPEN-1）⇒ `LocalKappaWideSupply_C11Q`**（未缩放）。K3、缩放 event node、
-URE node 来自 `nodes_of_retention_C11Q6`；未缩放 `hnode` = 缩放形（`nr t/100 ≤ r`）与 `hnodeSmall`
-（`r < nr t/100`）按种子分情形。 -/
 theorem localKappaWide_of_blocks_C11KW {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     (N : Pre841NativeData_C11K (fun n => (F.tower.history n).toHistory))
     (rad Df εf cap : ℕ → ℝ) (mf : ℕ → ℕ) (hrad : ∀ m, 0 < rad m)
     (hnr1 : ∀ s, 0 ≤ s → N.params.neckRadius s ≤ 1)
@@ -304,12 +267,8 @@ theorem localKappaWide_of_blocks_C11KW {P : OrientedThreeStage.{u}} {g : P.Metri
   · exact hnodeSc A hA n t p r hr hacc hsmall hvol hsc x hx ϱ₀ hϱ₀ hball hevt
   · exact hnodeSmall A hA n t p r hr hacc hsmall hvol (not_le.1 hsc) x hx ϱ₀ hϱ₀ hball hevt
 
-/-! ## 4. `hK_of_producers_C11KW`：v3 `hK` 槽 -/
-
-/-- **`hK` 的 producer（v3 `hK` 槽逐字）**，唯一剩余 binder `hsmallNode` = **OPEN-1**（小种子 event node 数据，
-对一切块数据 `N rad Df εf cap mf`）。`εκ := 1`（本路线不消费 `pB.modelAccuracy`、`hguard`、`hrad`、`hord`）。 -/
 theorem hK_of_producers_C11KW (P : OrientedThreeStage.{u}) (g : P.Metric)
-    (hsmallNode : ∀ {F : GC.Interface.RawSurgery P g}
+    (hsmallNode : ∀ {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     (N : Pre841NativeData_C11K (fun n => (F.tower.history n).toHistory))
     (rad Df εf cap : ℕ → ℝ) (mf : ℕ → ℕ), (∀ m, 0 < rad m) →
     (∀ s, 0 ≤ s → N.params.neckRadius s ≤ 1) →
@@ -371,7 +330,7 @@ theorem hK_of_producers_C11KW (P : OrientedThreeStage.{u}) (g : P.Metric)
         (T : BlockTower_C11W pB Γ P g Cdist 1 (capWindowRadius_C11E + 1) εReserve),
       (∀ j, BudgetCertificate_C11GT2 pB.recenterConstant Γ.Ctime j (T.block j) (T.lookahead j)
         (T.request j)) →
-      ∀ (F : GC.Interface.RawSurgery P g) (q : CutoffParameters), F.tower = T.toChain.tower →
+      ∀ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters), F.tower = T.toChain.tower →
       (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A T.toChain).delta t ∧
         q.neckRadius t = (chainDiagonal_C11A T.toChain).neckRadius t) →
       (∀ (m : ℕ) (i : Fin (T.toChain.state (m + 1)).native.eventCount) (A : ℝ), 0 < A →
@@ -395,106 +354,4 @@ theorem hK_of_producers_C11KW (P : OrientedThreeStage.{u}) (g : P.Metric)
     rw [(hdiagN _ hm).1.trans (hq _ hm).1.symm]
   · exact (hdiagN t ht).2.trans (hq t ht).2.symm
 
-/-- consumer：喂 v3 顶层的 `hK` 槽（`hspine hP6b hfull` 三个 binder 逐字保留，只多 OPEN-1）。 -/
-example (P : OrientedThreeStage.{u}) (g : P.Metric)
-    (hsmallNode : ∀ {F : GC.Interface.RawSurgery P g}
-    (N : Pre841NativeData_C11K (fun n => (F.tower.history n).toHistory))
-    (rad Df εf cap : ℕ → ℝ) (mf : ℕ → ℕ), (∀ m, 0 < rad m) →
-    (∀ s, 0 ≤ s → N.params.neckRadius s ≤ 1) →
-    (∀ n (j : Fin (F.tower.history n).toHistory.eventCount), ∃ m : ℕ,
-      preparedSpatialHorizon m < (F.tower.history n).toHistory.time j.succ ∧
-      (F.tower.history n).toHistory.time j.succ ≤ (3 : ℝ) ^ m ∧
-      N.params.delta ((F.tower.history n).toHistory.time j.succ) ≤ cap m ∧
-      (∀ T ∈ Icc ((F.tower.history n).toHistory.time j.succ)
-          (2 * (F.tower.history n).toHistory.time j.succ),
-        rad (m + 1) ≤ N.params.neckRadius T) ∧
-      (∀ A : ℝ, 0 < A → N.params.delta ((F.tower.history n).toHistory.time j.succ) <
-        diagonalAccuracy_C11S N.params.delta A ((F.tower.history n).toHistory.time j.succ) →
-        A < 12 * (3 : ℝ) ^ m) ∧
-      ∀ b', ∃ raw : ((F.tower.history n).toHistory.event j).PresentedStaticCap N.params.fixed
-          (Df m) (mf m) (εf m) b',
-        raw.hasCanonicalWindow ∧ raw.neck.scale = ((N.records n j).static b').neck.scale ∧
-        ∀ z, raw.inclusion (raw.witness.cap z) =
-          ((N.records n j).static b').inclusion (((N.records n j).static b').witness.cap z)) →
-    (∀ m : ℕ,
-      (k3BlockConsts_C11Q6 P g N.params.recenterConstant N.Ctime m (rad (m + 1))).2.2.1 ≤ Df m ∧
-      (k3BlockConsts_C11Q6 P g N.params.recenterConstant N.Ctime m (rad (m + 1))).2.2.2 ≤ mf m ∧
-      εf m ≤ (k3BlockConsts_C11Q6 P g N.params.recenterConstant N.Ctime m (rad (m + 1))).2.1 ∧
-      cap m ≤ (k3BlockConsts_C11Q6 P g N.params.recenterConstant N.Ctime m (rad (m + 1))).1 ∧
-      (k3BlockConsts_C11Q6 P g N.params.recenterConstant N.Ctime m (rad (m + 1))).2.2.1 ≤
-        Df (m + 1) ∧
-      (k3BlockConsts_C11Q6 P g N.params.recenterConstant N.Ctime m (rad (m + 1))).2.2.2 ≤
-        mf (m + 1) ∧
-      εf (m + 1) ≤
-        (k3BlockConsts_C11Q6 P g N.params.recenterConstant N.Ctime m (rad (m + 1))).2.1 ∧
-      cap (m + 1) ≤
-        (k3BlockConsts_C11Q6 P g N.params.recenterConstant N.Ctime m (rad (m + 1))).1) →
-    (∀ m : ℕ,
-      (eventBlockRequest_C11Q6 P g N.params.recenterConstant N.Ctime m (rad (m + 1))).2.1 ≤ Df m ∧
-      (eventBlockRequest_C11Q6 P g N.params.recenterConstant N.Ctime m (rad (m + 1))).2.2.1 ≤ mf m ∧
-      εf m ≤ (eventBlockRequest_C11Q6 P g N.params.recenterConstant N.Ctime m (rad (m + 1))).1 ∧
-      cap m ≤
-        (eventBlockRequest_C11Q6 P g N.params.recenterConstant N.Ctime m (rad (m + 1))).2.2.2) →
-    (∀ m : ℕ,
-      (ureBlockRequest_C11Q6 P g N.params.recenterConstant N.Ctime m (rad (m + 1))).2.1 ≤ Df m ∧
-      (ureBlockRequest_C11Q6 P g N.params.recenterConstant N.Ctime m (rad (m + 1))).2.2.1 ≤ mf m ∧
-      εf m ≤ (ureBlockRequest_C11Q6 P g N.params.recenterConstant N.Ctime m (rad (m + 1))).1 ∧
-      cap m ≤
-        (ureBlockRequest_C11Q6 P g N.params.recenterConstant N.Ctime m (rad (m + 1))).2.2.2) →
-    (∀ A, 0 < A → ∀ n, let R := F.tower.history n; let H := R.toHistory;
-      ∀ (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier) (r : ℝ),
-        2 * r ^ 2 < (t : ℝ) →
-        (∀ s ∈ Icc ((t : ℝ) / 2) t, N.params.delta s < diagonalAccuracy_C11S N.params.delta A s) →
-        hasSmallParabolicCurvature H t p r →
-        ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ ballVolume (H.stageMetric (H.activeStage t) t) p r →
-        r < N.params.neckRadius t / 100 →
-        ∀ x ∈ riemannianBallOf (H.stageMetric (H.activeStage t) t) p (A * r),
-        ∀ ϱ₀ : ℝ, N.params.neckRadius t / 100 ≤ ϱ₀ → H.isParabolicallyRmControlledBall t x ϱ₀ →
-        (t : ℝ) - r ^ 2 / 2 ≤ H.time (H.activeStage t) →
-        ∃ nodeA nodeE nodeR nodeQ nodeRho : Fin H.eventCount → ℝ,
-          EventNodeData_C11Q4 P g N.Ctime H N.params (N.records n) t x r (max A 1)
-            nodeA nodeE nodeR nodeQ nodeRho))
-    (hspine : ∃ εsp : ClosedBirthConstants → ℝ, (∀ Γ, 0 < εsp Γ) ∧
-      ∀ {pB : CutoffParameters} {Γ : ClosedBirthConstants}
-      (S : PreparedSpatialChain pB Γ P g) (F : GC.Interface.RawSurgery P g) (q : CutoffParameters),
-      F.tower = S.tower →
-      (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
-        q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
-      pB.modelAccuracy ≤ εsp Γ → capWindowRadius_C11E + 1 ≤ pB.modelRadius → 2 ≤ pB.modelOrder →
-      ∀ A : ℝ, 1 < A → (∃ κ'' : ℝ, 0 < κ'' ∧ LocalKappaWindowAt_P6B F (fun _ => 0) A κ'') →
-        LargerBallCanonicalLateSupply_C11E F Γ.epsilon (max Γ.C1s Γ.Cbirth)
-          (max Γ.C2s (max Γ.Cbirth (Γ.Cgrad : ℝ))) →
-        LargerBallScalarAt_C11S F q.delta (diagonalAccuracy_C11S q.delta) A)
-    (hP6b : ∃ εP6 : ClosedBirthConstants → ℝ, (∀ Γ, 0 < εP6 Γ) ∧
-      ∀ {pB : CutoffParameters} {Γ : ClosedBirthConstants}
-      (S : PreparedSpatialChain pB Γ P g) (F : GC.Interface.RawSurgery P g) (q : CutoffParameters),
-      F.tower = S.tower →
-      (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
-        q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
-      pB.modelAccuracy ≤ εP6 Γ → capWindowRadius_C11E + 1 ≤ pB.modelRadius → 2 ≤ pB.modelOrder →
-      CanonicalLateCore_P6X F Γ.epsilon (max Γ.C1s Γ.Cbirth)
-        (max Γ.C2s (max Γ.Cbirth (Γ.Cgrad : ℝ))))
-    (hfull : ∃ εfull : ClosedBirthConstants → ℝ, (∀ Γ, 0 < εfull Γ) ∧
-      ∀ {pB : CutoffParameters} {Γ : ClosedBirthConstants}
-      (S : PreparedSpatialChain pB Γ P g) (F : GC.Interface.RawSurgery P g) (q : CutoffParameters),
-      F.tower = S.tower →
-      (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
-        q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
-      pB.modelAccuracy ≤ εfull Γ → capWindowRadius_C11E + 1 ≤ pB.modelRadius →
-      2 ≤ pB.modelOrder →
-      ∃ T : ℝ, ∀ s : RegularSlice F.observation, T ≤ s.time →
-        ∀ x : s.stage.Carrier, (q.neckRadius s.time ^ 2)⁻¹ < metricScalarAt s.metric x →
-        ∃ W : SpatialCanonicalWitness s.metric Γ.epsilon (max Γ.C1s Γ.Cbirth)
-            (max Γ.C2s (max Γ.Cbirth (Γ.Cgrad : ℝ))) x,
-          W.capTubeHasNeckChart Γ.epsilon ∧
-          ∀ nk, W.alternative = SpatialCanonicalAlternative.neck nk →
-            ∃ (s' : ℝ)
-              (G : s.stage.IncomingSlab (s.history.time (Fin.last s.history.eventCount)) s'),
-              (∀ τ ∈ Icc (s.history.time (Fin.last s.history.eventCount)) s.time,
-                G.flow.base.metric τ = s.history.stageMetric (Fin.last s.history.eventCount) τ) ∧
-              s.history.HistoryStrongNeckFull_C12X (Fin.last s.history.eventCount) G Γ.epsilon x
-                s.time) :
-    A12EnhancedFullConclusion_C11F P g :=
-  a12EnhancedFull_of_gaps_v3_C11GT3 P g (hK_of_producers_C11KW P g hsmallNode) hspine hP6b hfull
-
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

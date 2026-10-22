@@ -63,7 +63,6 @@ theorem exists_riemann_map_on_univalent_disk_image
     Complex.riemann_mapping e.open_target hsc hproper hp
   exact ⟨e, f, hes, het, heW, he, hei, hfs, hft, hfp, hf, hfi, hfd, hfid⟩
 
-
 theorem exists_buffered_univalent_disk_riemann_map
     {r : ℝ} (hr : 1 < r) {W : ℂ → ℂ} (hW : ContDiffOn ℝ ∞ W (Metric.ball (0 : ℂ) r))
     (hi : InjOn W (Metric.ball (0 : ℂ) r))

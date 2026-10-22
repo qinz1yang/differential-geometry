@@ -2,24 +2,6 @@ import DifferentialGeometry.Geometry.Thurston.HyperbolicPrime
 import DifferentialGeometry.Topology.Covering.DeckGroup
 import Mathlib.Analysis.Convex.Contractible
 
-/-!
-# The exponential cover of a hyperbolic manifold without boundary
-
-Tier T2 of lane BHD (`handoffs/20261004-design-bhd-relative-hyperbolic-pieces.md`, §1). K18's
-closed wrappers are restated for an arbitrary connected, Hausdorff, σ-compact `3`-manifold `N`
-without boundary, such as the interior of a compact piece with its interior atlas:
-
-* `inner_riemannOp_le_zero_of_hyperbolic'`: a hyperbolic structure has `⟪R(v, Y) Y, v⟫ ≤ 0`;
-* `exists_isCoveringMap_of_hyperbolic'`: the framed exponential map at a point is a surjective
-  covering `ℝ³ → N` and a local diffeomorphism (Cartan–Hadamard,
-  `framedExpMap_isCoveringMap_of_nonpos`); no closedness is used.
-
-For such a cover `p` the deck group `coveringDeckGroup p` acts properly discontinuously, its
-quotient map is `p` (`isQuotientCoveringMap_coveringDeckGroup`), and π₁ of `N` at any point is
-anti-isomorphic to it by monodromy (`IsQuotientCoveringMap.fundamentalGroupEquiv`), hence
-isomorphic to it (`fundamentalGroupEquivDeck'`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -27,7 +9,7 @@ noncomputable section
 open Set Function Bundle
 open scoped Manifold ContDiff Topology
 
-namespace GC.Geometry.HyperbolicPiece
+namespace DifferentialGeometry.Geometry.HyperbolicPiece
 
 open DifferentialGeometry
 
@@ -74,9 +56,9 @@ theorem exists_isCoveringMap_of_hyperbolic' [ConnectedSpace N] [Nonempty N]
     framedExpMap_surjective g.metric hEg x₀,
     framedExpMap_isLocalDiffeomorph_of_nonpos g.metric hEg x₀ hR⟩
 
-end GC.Geometry.HyperbolicPiece
+end DifferentialGeometry.Geometry.HyperbolicPiece
 
-namespace GC.Geometry.HyperbolicPiece
+namespace DifferentialGeometry.Geometry.HyperbolicPiece
 
 open DifferentialGeometry
 
@@ -106,4 +88,4 @@ theorem fundamentalGroupEquivDeck'_smul (hp : IsCoveringMap p) (hsurj : Function
   simp only [fundamentalGroupEquivDeck', MulEquiv.trans_apply, MulEquiv.inv'_symm_apply]
   exact h
 
-end GC.Geometry.HyperbolicPiece
+end DifferentialGeometry.Geometry.HyperbolicPiece

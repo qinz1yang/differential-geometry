@@ -3,31 +3,16 @@ import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainLocalFacesCla
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainRimSmoothJN74
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageLocalFacesAssembleJN74
 
-/-!
-# Draft 74, the rim facts at `D_R` given the face facts and the endpoint primitives
-
-Lane S-JUNCTIONS (by S-JUNCTIONS5), G31 exit-3 copy of G26's consumer (suffix `_JN74`). On the
-rows of the gate with the exit `slimExitAt3_OCL` (any edge and remainder exits):
-`localFaces_assemble_JN74` with
-`edge_region`, `edgeSet ⊆ M₂`, `hKR` (`zeroFace_slim_relInt_at_JN74`), the fibre constancy of `T`
-(`cornerT_fibreConst_at_JN74`) and of the face functions (`hconstH_atExit3_JN74`) produced, and with
-`rimBase`, `rimBase_smooth`, `rim_fibre` from `exists_rimBase_smooth_at_JN74` into
-`junctionRimFacts_ofPrimitives_JN74`:
-
-* `exists_rims_of_faces3_JN74`: the whole `JunctionRimFacts74` at `D_R`, given the face facts `F`
-  (the gate has `faces` as an input) and the per-endpoint EDP05 primitives (`hprim`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry GC.Endpoint GC.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Analysis
 open DifferentialGeometry.Topology.Manifold
-open GC.GraphManifold GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -48,7 +33,6 @@ variable (S : ClosedChainEZRowsSource_RGC K R M δ εr Λz) (B : ClosedBases74 S
   (edge : EDP04WholeDiskExitU74 (S.stagesAtZ_OCL B hT hεr A))
   (final : FDC03ActualRemainderU74 (S.stagesAtZ_OCL B hT hεr A))
 
-/-- **The rim facts at `D_R`, given the face facts and the endpoint primitives.** -/
 theorem exists_rims_of_faces3_JN74 (hNb : T.Nb = maxNb_V4C) (hcw : T.cw = maxCw_V4C)
     (Rw : StageCutRows74 (S.stagesAtZ_OCL B hT hεr A).A (S.stagesAtZ_OCL B hT hεr A).cut)
     (hRw : Rw = (S.stagesAtZ_OCL B hT hεr A).rows

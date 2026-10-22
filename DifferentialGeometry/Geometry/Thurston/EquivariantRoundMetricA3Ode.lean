@@ -2,28 +2,17 @@ import DifferentialGeometry.Geometry.Thurston.EquivariantRoundMetricA3Flow
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.FiniteTime.CurvatureBlowupRate
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Restriction
 
-/-!
-# ODE comparison for the scalar curvature of a surface flow
-
-Chapter 7, packet P8, surface lemma U1, route (a), lane a3. In dimension two the scalar curvature
-satisfies `∂ₜ R = Δ R + R²` (`surfaceScalar_hasDerivAt`), so it is a heat-potential subsolution
-(`surfaceFlow_scalar_heatSubsolution`). `surfaceFlow_scalar_le_of_ode`: if `R(a, ·) ≤ q` with
-`q > 0` and `q (t - a) < 1` then `R(t, ·) ≤ q / (1 - q (t - a))`, by the weak maximum principle
-with ODE comparison (`scalar_weak_maximum_principle_ode_compare_subsolution_of_heat_pot`) applied
-to the flow restricted to `[a, t]` and shifted to `[0, t - a]`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Analysis.Parabolic
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open Filter Topology Set
 open scoped Manifold ContDiff
 
-namespace GC.Geometry
+namespace DifferentialGeometry.Geometry
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -114,4 +103,4 @@ theorem surfaceFlow_scalar_le_of_ode (hdim : Module.finrank ℝ E = 2)
   change U.scalar (t - a + a) x ≤ q / (1 - q * (t - a)) at h
   rwa [sub_add_cancel] at h
 
-end GC.Geometry
+end DifferentialGeometry.Geometry

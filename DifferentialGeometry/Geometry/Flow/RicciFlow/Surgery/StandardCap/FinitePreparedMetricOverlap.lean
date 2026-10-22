@@ -7,7 +7,7 @@ noncomputable section
 open Set Function TopologicalSpace Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Metric DifferentialGeometry.Topology.ThreeManifold.Surgery
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.StandardCap
 private abbrev PreparedOverlapE3 := EuclideanSpace ℝ (Fin 3)
 private abbrev PreparedOverlapIC := (𝓡 2).prod 𝓘(ℝ)
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -60,4 +60,4 @@ theorem finitePreparedMetricOverlap_inner :
       f b.1 (cuttingCollarCylinderMap (hδ b.1) b.2
         (p.val.1, ⟨p.val.2, p.property.1.le, p.property.2.trans_le hfit⟩))
   rw [hOriginal]
-end DifferentialGeometry.PDE.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.StandardCap

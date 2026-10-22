@@ -1,29 +1,15 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSideModelGermSolid
-
-/-!
-# Smoothness of the capped solid tori up to the boundary
-
-Lane N2f, side model, step 7 (germ smoothness). The embedding of the filling disc into `ℂ` is an
-immersion between surfaces, so its differential is bijective at every point
-(`bijective_mfderiv_embedding`); at interior points `germSolid` is `solMap` after this embedding, a
-local diffeomorphism. Near the boundary circle `germSolid` is the side collar of the port in the
-cut carrier, read through the inverse collar chart of the disc and the holonomy (`collarY`),
-followed by the cut map (bijective differential) and the core map (a local diffeomorphism at these
-core points). Hence `germSolid` is smooth with bijective differential at every point, boundary
-points included (`contMDiff_germSolid`, `bijective_mfderiv_germSolid`).
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSideModelGermSolid
 
 set_option autoImplicit false
 
 noncomputable section
 open Set Function Metric Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert.ElementaryPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
 
 open SplitTube
 
@@ -79,10 +65,9 @@ theorem embedding_eq_of_mem_target {x : (discPlanarBase.{u} 1).surface.Carrier}
   have hxe : (discPlanarBase.{u} 1).collar 0 σ = x :=
     ((discPlanarBase.{u} 1).collar 0).right_inv hx
   have h1 : σ.2.val 0 < 1 := hsrc
-  conv_lhs => rw [← hxe, show σ = (σ.1, halfPoint (σ.2.val 0) σ.2.2) by
+  conv_lhs => rw [← hxe, show σ = (σ.1, halfSpacePoint (σ.2.val 0) σ.2.2) by
     rw [halfPoint_coord]]
   exact embedding_collar.{u} σ.1 σ.2.2 h1
-
 
 section Chart
 
@@ -266,4 +251,4 @@ theorem bijective_mfderiv_germSolid (t : Bool)
       (𝓡 3) (germSolid S t) q) :=
   (germSolid_smooth_bijective S t q).2
 
-end GC.Seifert.ElementaryPresentation
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation

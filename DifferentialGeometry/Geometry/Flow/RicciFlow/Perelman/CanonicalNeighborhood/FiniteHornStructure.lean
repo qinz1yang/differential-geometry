@@ -19,11 +19,11 @@ set_option autoImplicit false
 noncomputable section
 open scoped Topology _root_.Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped _root_.Manifold ContDiff ENNReal
 
 universe u
@@ -112,7 +112,6 @@ theorem finite_horn_end_angle {g : SmoothRiemannianMetric I3 W}
     (hdepth : hornEndGeometryDepth.{u} ≤ H.collarDepth) : Nonempty (EndAngles H) :=
   (hornEndGeometryDepth_spec W g H hdepth).2.1
 
-
 omit [SigmaCompactSpace W] in
 theorem finite_horn_direction_compactness {g : SmoothRiemannianMetric I3 W}
     (H : FiniteHorn g) (_endData : EndGeometry H) (angles : EndAngles H)
@@ -125,7 +124,6 @@ theorem finite_horn_direction_compactness {g : SmoothRiemannianMetric I3 W}
     totallyBounded_quotient_of_scaleDirectionNet H angles hnet
   exact ⟨htb, Metric.compactSpace_completion_of_totallyBounded htb,
     exists_pos_angle_of_separatedEndRays H angles (separatedEndRays_of_scaleSeparated H angles hsep)⟩
-
 
 theorem finite_horn_cone_convergence {g : SmoothRiemannianMetric I3 W}
     (H : FiniteHorn g) (_endData : EndGeometry H) (angles : EndAngles H)
@@ -1016,7 +1014,6 @@ theorem eventually_endChart_tip_side_radial_lt {g : SmoothRiemannianMetric I3 W}
   intro hx E x hxle
   exact hj x (hi hx E hxle)
 
-
 omit [SigmaCompactSpace W] in
 theorem endRay_dist_lt_sum_of_scalar_radius_tendsto_atTop
     {g : SmoothRiemannianMetric I3 W} (H : FiniteHorn g)
@@ -1177,7 +1174,6 @@ theorem endComparisonAngle_tendsto_zero_of_scalar_radius_tendsto_atTop
   rw [heq]
   convert! hlim using 1
   rw [Real.arccos_one]
-
 
 omit [SigmaCompactSpace W] in
 private theorem endRay_point_eq_of_scalar_radius_tendsto_atTop
@@ -1527,7 +1523,6 @@ theorem finite_horn_produces_cone {kappa sigma : ℝ} {Phi : ℝ → ℝ}
   let _ := hPhi
   exact ⟨1, one_pos, fun _ _ _ _ _ => coneFlowLimit_not_nonempty⟩
 
-
 def TerminalParabolicCurvatureBound {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     (X : NormalizedSequence.{u} eps kappa sigma Phi) (start : ℝ) : Prop :=
   ∀ rho : ℝ, 0 < rho → ∃ curvature radius : ℝ, 0 < curvature ∧ 0 < radius ∧
@@ -1740,4 +1735,4 @@ theorem bounded_curvature_at_distance {kappa sigma : ℝ} {Phi : ℝ → ℝ}
   have hb := hbound eps heps (hle.trans (min_le_left _ _)) sigma hsigma Phi hPhi X
   exact ⟨hb, hderiv eps heps (hle.trans (min_le_right _ _)) sigma hsigma Phi hPhi X hb⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

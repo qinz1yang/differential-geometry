@@ -1,22 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ChartC0L1_O58
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.InverseJets_S126
 
-/-!
-# CH12-O62 G1: the single-chart step of L1
-
-`[FROZEN v2] CH12-O62` (`chart_step_O62`, statement in `build-logs/ch12/scratch/FrozenO62.lean`
-without the `hRE` binder, which is discharged by `inverse_jets_S126`).  In one chart at `c`, for a
-compact `Kc ⊆ target` lying over the open set `W'` on which `Ψ` is `C⁰`-close to the identity
-(and `Ψ` has small `ckErr` on the open `W ⊇ W'`):
-
-* R-B (`chart_C0_of_dist_O58`) makes the displacement `u = chartDisplacement_CX3 c Ψ` `C⁰`-small on
-  `Kz = cthickening τ₀ Kc`, R-C (`chart_small_jets_O58`, order `k + 1`) makes its jets small on
-  `thickening (4τ) Kc`, so `‖Du‖ ≤ 1/2` there;
-* R-D (`exists_preimage_of_small_O58`) gives chart preimages on `thickening (3τ) Kc`, which by
-  injectivity are the values of `Function.invFunOn Ψ U`;
-* R-E (`inverse_jets_S126`) on small balls gives smoothness and small jets of the chart inverse.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -25,20 +9,17 @@ open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
 open Set Metric Filter
 open scoped Manifold ContDiff Topology NNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-/-- Thickening arithmetic: a point within `b` of a point of `thickening a K` lies in
-`thickening c' K` once `a + b ≤ c'`. -/
 theorem mem_thickening_of_O62 {K : Set E3} {a b c' : ℝ} {y z : E3} (hy : y ∈ thickening a K)
     (hz : dist z y ≤ b) (h : a + b ≤ c') : z ∈ thickening c' K := by
   obtain ⟨w, hw, hyw⟩ := mem_thickening_iff.1 hy
   exact mem_thickening_iff.2 ⟨w, hw, (dist_triangle z y w).trans_lt (by linarith)⟩
 
-/-- **Single-chart step of L1** (`[FROZEN v2] CH12-O62`). -/
 theorem chart_step_O62 (H : FiniteVolumeHyperbolicModel.{u}) (c : H.Carrier)
     {W W' : Set H.Carrier} (hW : IsOpen W) (hW' : IsOpen W') (hWW : W' ⊆ W)
     {Kc : Set E3} (hKc : IsCompact Kc) (hKct : Kc ⊆ (extChartAt (𝓡 3) c).target)
@@ -58,7 +39,6 @@ theorem chart_step_O62 (H : FiniteVolumeHyperbolicModel.{u}) (c : H.Carrier)
         (∀ x ∈ N, Function.invFunOn Ψ U ((extChartAt (𝓡 3) c).symm x) ∈ W' ∧
           Ψ (Function.invFunOn Ψ U ((extChartAt (𝓡 3) c).symm x)) = (extChartAt (𝓡 3) c).symm x ∧
           ContMDiffAt (𝓡 3) (𝓡 3) ∞ (Function.invFunOn Ψ U) ((extChartAt (𝓡 3) c).symm x)) := by
-  -- Step A: the compact chart neighbourhood `Kz` of `Kc` over `W'`.
   have hT : IsOpen (extChartAt (𝓡 3) c).target := isOpen_extChartAt_target c
   have hG : IsOpen ((extChartAt (𝓡 3) c).target ∩ (extChartAt (𝓡 3) c).symm ⁻¹' W') :=
     (continuousOn_extChartAt_symm c).isOpen_inter_preimage hT hW'
@@ -72,7 +52,6 @@ theorem chart_step_O62 (H : FiniteVolumeHyperbolicModel.{u}) (c : H.Carrier)
     fun y hy => ⟨(hτ₀G hy).1, hWW (hτ₀G hy).2⟩
   have hthK : ∀ a : ℝ, a ≤ 6 * τ → thickening a Kc ⊆ cthickening τ₀ Kc := fun a ha =>
     (thickening_subset_cthickening _ _).trans (cthickening_mono (by linarith) _)
-  -- Step B: constants.
   obtain ⟨η, hη, hRE⟩ := inverse_jets_S126 (E := E3) k ε hε
   set ε₁ : ℝ := min (min ε (1 / 2)) η with hε₁def
   have hε₁ : 0 < ε₁ := lt_min (lt_min hε (by norm_num)) hη
@@ -88,7 +67,6 @@ theorem chart_step_O62 (H : FiniteVolumeHyperbolicModel.{u}) (c : H.Carrier)
     self_subset_thickening (by positivity) _, fun y hy => (hKzW (hthK _ (by linarith) hy)).1, ?_⟩
   intro U Ψ hWU hΨ hinj herr hdist
   set u := chartDisplacement_CX3 (I := 𝓡 3) c Ψ with hu_def
-  -- Step C: `C⁰` smallness of `u` on `Kz` (R-B).
   have hu0 : ∀ y ∈ cthickening τ₀ Kc, Ψ ((extChartAt (𝓡 3) c).symm y) ∈
       (extChartAt (𝓡 3) c).source ∧ ‖u y‖ < min θ₀ (τ / 2) := by
     intro y hy
@@ -104,7 +82,6 @@ theorem chart_step_O62 (H : FiniteVolumeHyperbolicModel.{u}) (c : H.Carrier)
       h2.le.trans (min_le_left _ _)⟩
     rw [dist_eq_norm, add_sub_cancel_left]
     exact (h2.trans_le (min_le_right _ _)).le.trans (by linarith)
-  -- Step D: small jets on `thickening (4τ) Kc` (R-C at order `k + 1`).
   have hΨW : ContMDiffOn (𝓡 3) (𝓡 3) ∞ Ψ W := hΨ.mono hWU
   have hjet := hsmall Ψ hΨW (fun j hj p hp => herr j (by omega) p hp) _ isOpen_thickening
     (hthK _ (by linarith)) hV5
@@ -120,7 +97,6 @@ theorem chart_step_O62 (H : FiniteVolumeHyperbolicModel.{u}) (c : H.Carrier)
       (thickening_mono (by linarith) _ hy))).differentiableAt (by simp), ?_⟩
     rw [← norm_iteratedFDeriv_one]
     exact (hJ4 1 (by omega) y hy).le.trans ((min_le_left _ _).trans (min_le_right _ _))
-  -- Step E: chart preimages and `invFunOn` (R-D + injectivity).
   have hinv : ∀ x ∈ thickening (3 * τ) Kc, ∃ y ∈ closedBall x τ, y + u y = x ∧
       y ∈ thickening (4 * τ) Kc ∧
       Function.invFunOn Ψ U ((extChartAt (𝓡 3) c).symm x) = (extChartAt (𝓡 3) c).symm y ∧
@@ -144,7 +120,6 @@ theorem chart_step_O62 (H : FiniteVolumeHyperbolicModel.{u}) (c : H.Carrier)
     have hex : ∃ a ∈ U, Ψ a = (extChartAt (𝓡 3) c).symm x := ⟨_, hyU, hΨy⟩
     refine ⟨y, hy, hyx, hy4, hinj (Function.invFunOn_mem hex) hyU ?_, Function.invFunOn_eq hex⟩
     rw [Function.invFunOn_eq hex, hΨy]
-  -- the chart inverse `Φ x = ext (invFunOn Ψ U (symm x))`
   set Φ : E3 → E3 := fun z =>
     extChartAt (𝓡 3) c (Function.invFunOn Ψ U ((extChartAt (𝓡 3) c).symm z)) with hΦ_def
   have hΦy : ∀ x ∈ thickening (3 * τ) Kc, ∃ y ∈ closedBall x τ, y + u y = x ∧
@@ -157,7 +132,6 @@ theorem chart_step_O62 (H : FiniteVolumeHyperbolicModel.{u}) (c : H.Carrier)
     rw [hΦ_def]
     simp only
     rw [hinvy, (extChartAt (𝓡 3) c).right_inv (hKzW (hthK _ (by linarith) hy4)).1]
-  -- Step F: R-E on the ball `ball x₀ (2τ)`.
   have hloc : ∀ x₀ ∈ thickening (2 * τ) Kc, ContDiffAt ℝ ∞ Φ x₀ ∧
       ∀ j : ℕ, j ≤ k → ‖iteratedFDeriv ℝ j (fun z => Φ z - z) x₀‖ < ε := by
     intro x₀ hx₀
@@ -191,7 +165,7 @@ theorem chart_step_O62 (H : FiniteVolumeHyperbolicModel.{u}) (c : H.Carrier)
     rw [hinvy]
     exact (extChartAt (𝓡 3) c).map_target (hKzW (hthK _ (by linarith) hy4)).1
   · exact (hloc x (hK2 x hx)).2 j hj
-  · -- membership, image, and smoothness of `invFunOn` near `symm x`
+  ·
     have hx3 : x ∈ thickening (3 * τ) Kc := thickening_mono (by linarith) _ hx
     obtain ⟨y, -, -, hy4, -, hinvy, hΨinv⟩ := hΦy x hx3
     have hyz : y ∈ cthickening τ₀ Kc := hthK _ (by linarith) hy4
@@ -238,4 +212,4 @@ theorem chart_step_O62 (H : FiniteVolumeHyperbolicModel.{u}) (c : H.Carrier)
       hsym.comp ((extChartAt (𝓡 3) c).symm x) (hΦp.comp ((extChartAt (𝓡 3) c).symm x) hext)
     exact hcomp.congr_of_eventuallyEq heq
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

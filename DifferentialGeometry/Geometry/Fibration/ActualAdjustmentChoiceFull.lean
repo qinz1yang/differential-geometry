@@ -1,49 +1,12 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainERow
 
-/-!
-# GAF01 as ONE statement: one actual choice for the three adjustments, with the actual clouds
-
-Blueprint `master207B.tex`, GAF01 (`prop:fibration-actual-adjustment-choices`, B:5704–5795):
-"For every early target `c_adjust > 0` there is one choice, in the retained order, supplying the
-actual hypotheses of CFS31, CFS20 and CGP07 for ALL three stages. One may additionally require (JA)
-`Σ_j ≤ ε_j/10000, c₃ < min{c_adjust, 1/1000, 1/512}`. These choices use the actual SGP, EGP and
-TCP producers."
-
-The three earlier GAF01 statements were tiers: `gaf01_row` (choice for arbitrary positive graph
-moduli), `gaf01_row_nearest_shared_GAFS4` (shared CFS15 modulus, stage maps, choice), and the
-chain producers (`gaf02_chain_choice_full_GAF8`: the choice at the ACTUAL graph moduli
-`C_TCP, C_EGP, C_SGP` with all its evidence; `gaf02_chainE_row_GAF8`: the actual clouds on the
-same choice, but keeping only part of the evidence). `gaf01_full_row_RFC` is the row: ONE call of
-`gaf02_chain_choice_full_GAF8` at the early target `min c_adjust (1/1000)` and, on the SAME
-numbers, the actual-cloud clause (enhanced planes with FC27's tests, CFS15's native stage outputs,
-the rough-graph rows TCP05 / EGP06 / SGP04 at `e_j`, (OS), one-sheet budget and rank margin:
-`Gaf02ChainE`). Its conclusion lists
-
-1. per stage: CFS15's modulus `Cfs15ModulusAtV2 k_j K_j (5/3) Ξ_j` at `Γ_j < θ_j`, CFS12's
-   interior condition, and (JB): `Σ_j < min{1/2, ε_j/10000, Γ_j/200, Γ_j³/(100C_j)}`,
-   `e_j < min{1/100, Γ_jΣ_j/100, Σ_j/1000, 1/(200Ω)}`, `0 ≤ c_w`;
-2. the retained order `c₁ ≤ c₂ ≤ c₃` and (JA) `c₃ < min{c_adjust, 1/1000, 1/512}` (the `Σ`-part
-   of (JA) is in 1.);
-3. per stage, verbatim from the choice: CGP07's (OS) `ε_j < 1/(1000(Ω+1))`, `e_j < Σ_j/1000`,
-   `2e_j < 1/(48Ω)`; `ε_j < 1/10`; `ε_j < α_j`; CFS20's three budgets for every `E, H ≤ t_j`,
-   `ν ≤ Γ_j`, `σ ≤ 1/2`; CGP06's rank margin `ν + e_j ≤ 1/(48Ω)`; the one-sheet budget (SN);
-   `Ω = gafGraphOmega_BAS = max{1, C_TCP, C_EGP, C_SGP}`;
-4. CFS31's (MB) order constraints and the kernel numbers (`gaf02_chain_choice_full_GAF8`'s);
-5. the actual clouds: the thresholds of the actual producers in their order (first stage; then
-   `β₂`; then `Δ ≥ 1200` and the edge / slim thresholds), then on every packet of the final
-   family with the producers' hypotheses and every base point `x₀`, a chain
-   `Ĉ : Gaf02ChainE` on the SAME numbers with `Ĉ.x₀ = x₀`.
-
-Consumer: `gaf01_full_row_ja_RFC` reads (JA) and (JB) off the row.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -54,7 +17,6 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-/-- The model metrics of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instMetricNC14_RFC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -64,7 +26,6 @@ local instance instMetricNC14_RFC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
       V vs ζ Λz) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instChartedNC14_RFC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -74,7 +35,6 @@ local instance instChartedNC14_RFC {X : Type} [MetricSpace X] [ChartedSpace E3 X
       V vs ζ Λz) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instMetricCC14_RFC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -84,7 +44,6 @@ local instance instMetricCC14_RFC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
       V vs ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- `e < 1/(200Ω)` from `e < ΓΣ/100`, `Γ < 1`, `Σ < ε/10000` and `ε < 1/(1000(Ω+1))`. -/
 theorem rough_lt_omega_RFC {Ω eg Γ S Ξ : ℝ} (hΩ : 1 ≤ Ω) (hΓ1 : Γ < 1) (hS : 0 < S)
     (heΓ : eg < Γ * S / 100) (hSΞ : S < Ξ / 10000) (hΞΩ : Ξ < 1 / (1000 * (Ω + 1))) :
     eg < 1 / (200 * Ω) := by
@@ -98,14 +57,6 @@ theorem rough_lt_omega_RFC {Ω eg Γ S Ξ : ℝ} (hΩ : 1 ≤ Ω) (hΓ1 : Γ < 1
   have hΞ0 : 0 < Ξ := by linarith only [hS, hSΞ]
   nlinarith only [h1, hΞ', hΩ0, hΞ0]
 
-/-- **GAF01** (`prop:fibration-actual-adjustment-choices`, B:5704–5795) as ONE statement on ONE
-choice. For the jet order `Kj`, the exclusion quality `ν ∈ (0, 1)` and every early target
-`c_adj > 0`: the shared CFS15 moduli `θ, Ξ`, one choice `c, Γ, Σ, e` (graph moduli of TCP05,
-EGP06, SGP04) and the stage weight constants `c_w` with (1) CFS15 at `Γ_j` and (JB), (2) the
-retained order and (JA), (3) CGP07's (OS), CFS20's `α_j`, `t_j` budgets, CGP06's rank margin and
-(SN), (4) CFS31's (MB) numbers, and (5) the ACTUAL clouds: after the producers' thresholds, every
-packet of the final family with their hypotheses carries, for every `x₀`, a chain on the enhanced
-planes on the SAME numbers (rough-graph rows TCP05 / EGP06 / SGP04 at `e_j`, CFS15 outputs). -/
 theorem gaf01_full_row_RFC (Kj : ℕ) {ν cadj : ℝ} (hν : 0 < ν) (hν1 : ν < 1) (hcadj : 0 < cadj) :
     ∃ (θ : Fin 3 → ℝ) (Ξ : Fin 3 → ℝ → ℝ) (c Γ S eg cw : Fin 3 → ℝ),
       (∀ j, 0 < θ j ∧ 0 < Γ j ∧ Γ j < θ j ∧ Γ j < 1 ∧ 0 < Ξ j (Γ j) ∧

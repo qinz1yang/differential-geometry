@@ -95,7 +95,6 @@ theorem gradientRicciSoliton_exists_roundThreeCylinder_solitonModelCovering_of_r
 
 end Classification
 
-
 end DifferentialGeometry.Geometry
 
 namespace DifferentialGeometry.Geometry
@@ -226,6 +225,5 @@ theorem gradientRicciSoliton_classification_with_scaling_and_orientation
         exact ⟨cover, hcover⟩
   · intro D hD
     exact hu D ⟨hD.1, hD.2.1⟩
-
 
 end DifferentialGeometry.Geometry

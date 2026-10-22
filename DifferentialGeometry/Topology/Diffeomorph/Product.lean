@@ -46,7 +46,6 @@ private theorem isLocallyConstant_of_mfderiv_eq_zero_model
   filter_upwards [hopen.mem_nhds hxmem] with r hr
   exact e.injOn hr.1 hxU hr.2
 
-
 private theorem product_snd_mfderiv
     (Φ : (M × ℝ) ≃ₘ⟮I.prod 𝓘(ℝ, ℝ), I.prod 𝓘(ℝ, ℝ)⟯ (M × ℝ))
     (r : ℝ) (y : M) (v : TangentSpace I y) :

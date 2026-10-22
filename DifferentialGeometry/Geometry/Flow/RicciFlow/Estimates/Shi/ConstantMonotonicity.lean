@@ -8,7 +8,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle Filter DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Analysis
@@ -93,7 +93,6 @@ private theorem exp_window_mono (d : ℕ) (K : Real) {T T' : Real} (hTT : T ≤ 
     mul_nonneg hk (mul_nonneg (sq_nonneg _) (Real.sqrt_nonneg _))
   nlinarith
 
-
 private theorem shiInitialCutoffA_mono (d : ℕ) (K r₁ r₂ : Real) {T T' : Real} (hTT : T ≤ T') :
     shiInitialCutoffA d T K r₁ r₂ ≤ shiInitialCutoffA d T' K r₁ r₂ := by
   have hcoef : (0 : Real) ≤ shiCutoffDerivSqConst * (2 / (r₂ - r₁)) ^ 2 :=
@@ -173,11 +172,8 @@ theorem shiFixedCutoffError_mono (d : ℕ) {r₁ r₂ : Real} (hr : r₁ ≤ r�
   unfold shiFixedCutoffError
   exact max_le_max (shiInitialCutoffA_mono d 1 _ _ hTT) (by linarith)
 
-
-
 private theorem sq_le_sq_of_nonneg {A A' : Real} (hA : 0 ≤ A) (hAA : A ≤ A') :
     A ^ 2 ≤ A' ^ 2 := by nlinarith
-
 
 private theorem shiShiftRatio_mono {A A' : Real} (hA : 0 ≤ A) (hAA : A ≤ A') :
     (1 + 5 * A ^ 2) / (1 + 4 * A ^ 2) ≤ (1 + 5 * A' ^ 2) / (1 + 4 * A' ^ 2) := by
@@ -349,7 +345,6 @@ theorem shiAllOrdersBound_mono (d : ℕ) {T T' : Real} {eps eps' : ℕ → Real}
       refine le_trans (sqrt_max_one_le _) ?_
       exact max_le (le_trans hprev1 (le_max_left _ _)) (le_max_right _ _)
 
-
 theorem shiLocalClap_mono (d : ℕ) {T T' R : Real} (hR : 0 < R) (hTT : T ≤ T') :
     shiLocalClap d T R ≤ shiLocalClap d T' R := by
   have h4 : (0 : Real) ≤ 4 / R + 1 := by
@@ -407,7 +402,6 @@ theorem shiLocalUniformBound_mono (d m : ℕ) {T T' R : Real} (hR : 0 < R) (hT :
     (fun j => shiLocalCutoffError_nonneg d T R _ _ _ j)
     (fun j => shiLocalCutoffError_mono d hR hTT hClap hCconn0 hCconn hHb0 hHb j) m
 
-
 theorem shiHigherBernsteinConst_mono_time (d m : ℕ) (Astar : Real) (hA : 0 ≤ Astar) :
     MonotoneOn (fun T => shiHigherBernsteinConst d m T Astar) (Set.Ici 0) := by
   intro θ hθ T hT hθT
@@ -424,4 +418,4 @@ theorem bernsteinMaximumBound_mono {c C C' eps eps' T T' : Real}
 
 end ScalarMonotonicity
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

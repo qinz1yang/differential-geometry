@@ -185,7 +185,6 @@ theorem exists_wkpNorm_nirenbergTestFunction_le_local
 
 end DifferentialGeometry.Analysis.Sobolev.Euclidean
 
-
 namespace DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction
 
 variable {d : ℕ}

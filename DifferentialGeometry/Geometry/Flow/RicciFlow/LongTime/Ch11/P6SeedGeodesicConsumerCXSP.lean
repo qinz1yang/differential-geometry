@@ -3,26 +3,17 @@ import DifferentialGeometry.Geometry.Geodesic.Ray
 
 set_option autoImplicit false
 
-/-!
-# CX-SPINE G1：complete connected slice 的实际 minimizing-geodesic consumer
-
-由现有 Hopf-Rinow producer 选同一 γ，再调用 last-threshold engine。
-connected/complete 是本 consumer 的真实几何假设；未把 disconnected history stage 当 connected。
-history consumer 可直接用 P6SeedGeodesicCXSP 的 supplied-segment 版本。
--/
-
 noncomputable section
 
 open Set DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- 从 actual complete metric 生产 γ，保留 smooth / geodesic / unit-speed 与整段距离等式。 -/
 theorem exists_scalar_high_tail_of_complete_CXSP
     {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold ThreeModel ∞ M] [T2Space M] [T2Space (TangentBundle ThreeModel M)]
@@ -79,4 +70,4 @@ theorem exists_scalar_high_tail_of_complete_CXSP
     simpa only [hstart] using hclosed v hv
   · simpa only [hend] using hdistend
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

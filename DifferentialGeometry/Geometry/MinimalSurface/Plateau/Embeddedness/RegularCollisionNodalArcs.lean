@@ -62,12 +62,6 @@ private theorem analytic_and_nodal_arcs_of_weak_inverse_gauge
         hPunit
         (hanalytic 0 (mem_ball_self (half_pos hR))) hgerm hv0 hDv0
 
-/-- The same actual nontransverse Morrey collision supplies an analytic inverse-
-gauge section and either a zero germ or a complete finite smooth radial nodal
-cover for its original isothermal graph difference. Every original witness and
-its metric, PDE, contact, zero-set transport and weak equation are retained.
-The finite angle index may duplicate an endpoint ray; no simultaneous sheet
-cellularity or global embedding conclusion is asserted. -/
 theorem CuspIncompressibility.ConsumerAudit.morrey_regular_collision_zero_germ_or_smooth_nodal_arcs
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] {M : Type*} [TopologicalSpace M]

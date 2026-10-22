@@ -2,22 +2,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.KL70B1SlicePt_
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.KcapPt_O29
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurvatureAtDistanceTracedPositive
 
-/-!
-# CH12-O56, group 1: the union cap predicate `capPtU_O56`, its cap branch, and HTRACE
-
-`[FROZEN] CH12-O56 G1/G2` (lead ruling O56-1 (a)).  With a fixed cap radius `Dcap A` the backward
-traces needed by the escape limit at radius `ρ` are not available (the chain-trace argument needs a
-cap window radius `≳ R √B`, with `B` the unbounded scalar bound near the escape radius), so the cap
-predicate is the union over the cap radii `te + 1 + m`:
-* `capPtU_O56`: `∃ m, kcapPt_O29 … (fun _ => te + 1 + m) … A s y`;
-* `hcap_U_O56`: the K-cap branch for `capPtU_O56` (the K-cap constant `Q` does not depend on `Dcap`);
-* `htrace_core_O56`: per-slice non-cap data with cap radii `D i → ∞` ⇒ the traced-buffer premise
-  (`htrace`) of `exists_pointed_convergence_at_scalar_escape_of_traced_buffer_kcan_O23` on the slice
-  slabs (`chain_traces_of_not_capWindowPoint_of_closedSlab_O3L` + `traced_buffer_of_chain_traces`);
-* `htrace_U_O56`: `¬ capPtU_O56` along the sequence ⇒ the same `htrace` (records from
-  `P5Linked_O13`, cap scalar bound from `exists_presented_cap_scalar_lower_bound_of_canonical_window_core`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -26,16 +10,16 @@ open Set Filter
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {δ : ℝ → ℝ}
 
 theorem dcapU_pos_O56 (m : ℕ) :
@@ -43,9 +27,7 @@ theorem dcapU_pos_O56 (m : ℕ) :
   have : (0 : ℝ) ≤ m := m.cast_nonneg
   linarith
 
-/-- The union cap predicate (lead ruling O56-1 (a)): `y` is a recent cap point for some cap radius
-`te + 1 + m`. -/
-def capPtU_O56 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
+def capPtU_O56 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (hKcap :
       ∀ A : ℝ, 0 < A → ∃ Q _T θ : ℝ, 1 ≤ Q ∧ 0 < θ ∧ ∀ Dcap : ℝ, StandardCap.transitionEnd < Dcap →
         ∃ T' : ℝ, ∀ s : RegularSlice F.observation, T' ≤ s.time → ∀ T₀ : ℝ, T' ≤ T₀ → T₀ ≤ s.time →
@@ -74,8 +56,7 @@ def capPtU_O56 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
   fun A s y => ∃ m : ℕ,
     kcapPt_O29 Hp hKcap (fun _ => StandardCap.transitionEnd + 1 + m) (dcapU_pos_O56 m) A s y
 
-/-- The K-cap branch (`hcap` of `hKcan_v2_of_branchesA_O23`) for `capPtU_O56`. -/
-theorem hcap_U_O56 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
+theorem hcap_U_O56 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (hKcap :
       ∀ A : ℝ, 0 < A → ∃ Q _T θ : ℝ, 1 ≤ Q ∧ 0 < θ ∧ ∀ Dcap : ℝ, StandardCap.transitionEnd < Dcap →
         ∃ T' : ℝ, ∀ s : RegularSlice F.observation, T' ≤ s.time → ∀ T₀ : ℝ, T' ≤ T₀ → T₀ ≤ s.time →
@@ -116,9 +97,7 @@ theorem hcap_U_O56 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
   obtain ⟨T₀, hT₀, hT₀s, p, records, hrec, hcp⟩ := hc
   exact hT' s (hT₀.trans hT₀s) T₀ hT₀ hT₀s p records hrec y hcp z hz
 
-/-- **HTRACE core**: non-cap-window data at cap radii `D i → ∞` on the slice slabs give the
-traced-buffer premise of the O23 escape theorem at `x i := y i`. -/
-theorem htrace_core_O56 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ) (Ctime : ℝ≥0)
+theorem htrace_core_O56 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ) (Ctime : ℝ≥0)
     (hP2 : P2_O2 Hp Ctime)
     (s : ℕ → RegularSlice F.observation) (y : ∀ n, (s n).stage.Carrier)
     (hQ : ∀ i, 1 ≤ (sliceSlabR_O3 F (s i)).flow.scalar (s i).time (y i))
@@ -202,9 +181,7 @@ theorem htrace_core_O56 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ) (Ctime : 
   rw [zero_add]
   exact hDi
 
-/-- **HTRACE for the union cap predicate**: along a KL70 sequence of non-`capPtU` centres, the
-traced-buffer premise of the O23 escape theorem holds on the slice slabs at `x i := y i`. -/
-theorem htrace_U_O56 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
+theorem htrace_U_O56 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (hKcap :
       ∀ A : ℝ, 0 < A → ∃ Q _T θ : ℝ, 1 ≤ Q ∧ 0 < θ ∧ ∀ Dcap : ℝ, StandardCap.transitionEnd < Dcap →
         ∃ T' : ℝ, ∀ s : RegularSlice F.observation, T' ≤ s.time → ∀ T₀ : ℝ, T' ≤ T₀ → T₀ ≤ s.time →
@@ -332,4 +309,4 @@ theorem htrace_U_O56 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
   exact ⟨(s n).time, hT'le, le_rfl, p, records,
     ⟨hpd, hpn, hpf, hpc, hRp, fun i hi b => hlink _ _ b⟩, hw⟩
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

@@ -54,7 +54,7 @@ theorem FlowMetricConvergenceData.exists_eventually_edist_map_le_on_ball
     FlowMetricConvergenceData.exists_eventually_metricUniformEquivalentOn
       Φ R bf hsrc htgt co hK hL hlimit
   have hevent := co.strictMono.tendsto_atTop.eventually
-    (DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.eventually_gSeqExt_eq_pullback
+    (DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.eventually_gSeqExt_eq_pullback
       Φ R bf hsrc htgt K hK)
   obtain ⟨N₂, hN₂⟩ := eventually_atTop.mp hevent
   have hLpos : 0 < 2 * L := by linarith
@@ -112,7 +112,6 @@ theorem FlowMetricConvergenceData.exists_eventually_edist_map_le_on_ball
   rw [hbase, edist_comm, IsRiemannianManifold.out (I := I)] at hmem
   exact hmem.trans (ENNReal.ofReal_le_ofReal (le_max_right _ _))
 
-
 theorem FlowMetricConvergenceData.exists_eventually_edist_map_le_on_ball_of_metricFamilySmoothOn
     (Φ : PointedCGHMaps (I := I) X P subseq)
     (R : SmoothRiemannianMetric I P.M)
@@ -126,7 +125,6 @@ theorem FlowMetricConvergenceData.exists_eventually_edist_map_le_on_ball_of_metr
         (X.term (subseq (co.φ k))).basepoint (Φ.map (co.φ k) x) ≤ ENNReal.ofReal B :=
   co.exists_eventually_edist_map_le_on_ball Φ R bf hsrc htgt
     (metricTensor_cont_restrict_of_metricFamilySmoothOn co.gInf hG hcarrier) hK
-
 
 theorem FlowMetricConvergenceData.exists_eventually_edist_map_map_le_on_ball
     (Φ : PointedCGHMaps (I := I) X P subseq)
@@ -162,7 +160,6 @@ theorem FlowMetricConvergenceData.exists_eventually_edist_map_map_le_on_ball
     _ ≤ ENNReal.ofReal B + ENNReal.ofReal B := add_le_add hxB hyB
     _ = ENNReal.ofReal (2 * B) := by
       rw [← ENNReal.ofReal_add hB.le hB.le, two_mul]
-
 
 attribute [local instance] PointedRiemannianManifold.t2TangentBundle
 

@@ -2,20 +2,12 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.DefectJetsLand
 
 set_option autoImplicit false
 
-/-!
-# CH12-S67 / G2b: all orders `j ≤ N` at once
-
-`defectJet_small_of_landau_S67` gives order `N` only; `ckErr_window_lt_S57` needs the defect-jet bound
-`η r` for every order `j ≤ k` on the same set `K`.  Taking the minimum of the finitely many `η₀_j`
-gives `defectJet_small_all_orders_S67` (conclusion on `K N ⊆ K j`).
--/
-
 noncomputable section
 open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.RicciFlow
 open DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff Topology
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 section Pure
 
@@ -74,8 +66,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
 omit [I.Boundaryless] in
-/-- **W-B2 reduced, all orders `j ≤ N`** — the shape of the `hdef` clause of `ckErr_window_lt_S57`
-(`R = Ioo t u`, `K := K N`). -/
 theorem defectJet_small_all_orders_S67 {D : RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D) (h : SmoothRiemannianMetric I M)
     (R : Set ℝ) (hR : ∀ r ∈ R, 0 < r) (K : ℕ → Set M) (hKm : ∀ j, K (j + 1) ⊆ K j) (N : ℕ)
@@ -98,4 +88,4 @@ theorem defectJet_small_all_orders_S67 {D : RealTimeInterval}
 
 end Concrete
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

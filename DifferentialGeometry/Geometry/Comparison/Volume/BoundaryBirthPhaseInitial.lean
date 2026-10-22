@@ -1,11 +1,6 @@
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryBirthPhaseContinuation
 import DifferentialGeometry.Geometry.Connection.ParallelTransport.AffineReparam
 
-/-!
-The constructed native phase seeds have the actual birth velocity and angular covariant jet.
-Actual common point and field matching yields initial data by genuine affine time transport.
--/
-
 set_option autoImplicit false
 
 noncomputable section

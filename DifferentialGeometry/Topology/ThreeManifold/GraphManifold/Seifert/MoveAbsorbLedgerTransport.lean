@@ -1,23 +1,16 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.UnionGeometry
 
-/-!
-# Interior geometry transport through actual compact component maps
-
-A whole compact component diffeomorphism restricts to its intrinsic interior. Composing the
-native component-interior identifications transports the existing geometry and keeps its model.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
-open GC.Topology (componentCarrier)
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry.Topology (componentCarrier)
 open scoped Manifold ContDiff Topology
 
 universe u v
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 variable {W : CompactCarrier.{u}} {W' : CompactCarrier.{v}}
   {T : TorusPresentation W} {U : TorusPresentation W'}
@@ -74,4 +67,4 @@ theorem exists_transportComponentHyperbolicGeometry
   ⟨transportComponentInteriorGeometry e g,
     (transportComponentInteriorGeometry_model e g).trans hg⟩
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

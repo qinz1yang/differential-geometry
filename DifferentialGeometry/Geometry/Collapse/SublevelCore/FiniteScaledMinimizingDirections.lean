@@ -3,26 +3,6 @@ import DifferentialGeometry.Geometry.Metric.Scaling
 import DifferentialGeometry.Geometry.Metric.Scaling.RescaleGeometry
 import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Curvature
 
-/-!
-# Minimizing directions of a rescaled finite-order metric (LC55 at scale `R`, finite case)
-
-Finite-order analogue of LC5X's `mem_inwardMinimizingDirections_radialScaled_iff`
-(SublevelCore/ScaledMinimizingDirections.lean), the GAP B lemma of sheet-LC5X.md for a limit metric
-`G` of finite order. Lane F8-NEW2, task 6.
-
-* `finiteScaleMetric c hc G`: the metric `c • G` of the same order (the finite-order twin of
-  `scaleMetric`; for a smooth metric the two agree, `finiteScaleMetric_eq_scaleMetric`).
-* `metricSpray_const_smul_of_isCoercive`: a constant positive factor does not change the metric
-  spray of chart coefficients (the Christoffel symbols are scale invariant).
-* `geodesicSpray_finiteScaleMetric`, `geodesicFlow_finiteScaleMetric`,
-  `expMap_finiteScaleMetric`: hence `c • G` and `G` have the same geodesic spray, flow and
-  exponential map.
-* `finiteMinimizingDirectionsTo_scaleMetric`: `R⁻¹ • v` is a minimizing unit direction of `G`
-  from `q` to `{n}` iff `v` is one of `R⁻² • G` in the rescaled metric space `(M, R⁻¹ d)`, the
-  shape of LC5X's smooth lemma (only the rescaled metric space is needed: the finite direction
-  set uses no bundle instances).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -36,7 +16,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-/-- The metric `c • G` of the same (finite) order. -/
 def finiteScaleMetric {n : ℕ∞ω} (c : ℝ) (hc : 0 < c)
     (G : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) :
     ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _) where
@@ -84,7 +63,6 @@ def finiteScaleMetric {n : ℕ∞ω} (c : ℝ) (hc : 0 < c)
     (finiteScaleMetric c hc G).inner x v w = c * G.inner x v w :=
   rfl
 
-/-- For a smooth metric the finite-order scaling is `scaleMetric`. -/
 theorem finiteScaleMetric_eq_scaleMetric (c : ℝ) (hc : 0 < c) (g : SmoothRiemannianMetric I M) :
     finiteScaleMetric c hc g = scaleMetric c hc g :=
   rfl
@@ -117,7 +95,6 @@ private local instance scaledSprayTriNormedSpace :
     NormedSpace ℝ (E →L[ℝ] E →L[ℝ] E →L[ℝ] ℝ) :=
   ContinuousLinearMap.toNormedSpace
 
-/-- **The metric spray is scale invariant.** -/
 theorem metricSpray_const_smul_of_isCoercive {c : ℝ} (hc : 0 < c)
     (φ : E → E →L[ℝ] E →L[ℝ] ℝ) (z : E × E) (hφ : IsCoercive (φ z.1)) :
     metricSpray (fun x => c • φ x) z = metricSpray φ z := by
@@ -154,7 +131,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 private local instance scaledSprayDualEquiv : DifferentialGeometry.ContinuousDualEquiv E :=
   IsCoercive.continuousDualEquivOfFiniteDimensional
 
-/-- `c • G` and `G` have the same geodesic spray. -/
 theorem geodesicSpray_finiteScaleMetric {n : ℕ∞ω} (c : ℝ) (hc : 0 < c)
     (G : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) :
     (DifferentialGeometry.finiteScaleMetric c hc G).geodesicSpray = G.geodesicSpray := by
@@ -175,7 +151,6 @@ theorem geodesicSpray_finiteScaleMetric {n : ℕ∞ω} (c : ℝ) (hc : 0 < c)
   rw [hcoef]
   exact metricSpray_const_smul_of_isCoercive hc _ _ hco
 
-/-- `c • G` and `G` have the same geodesic flow. -/
 theorem geodesicFlow_finiteScaleMetric {n : ℕ∞ω} (c : ℝ) (hc : 0 < c)
     (G : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) :
     (DifferentialGeometry.finiteScaleMetric c hc G).geodesicFlow = G.geodesicFlow := by
@@ -183,7 +158,6 @@ theorem geodesicFlow_finiteScaleMetric {n : ℕ∞ω} (c : ℝ) (hc : 0 < c)
   unfold geodesicFlow
   rw [geodesicSpray_finiteScaleMetric]
 
-/-- `c • G` and `G` have the same exponential map. -/
 theorem expMap_finiteScaleMetric {n : ℕ∞ω} (c : ℝ) (hc : 0 < c)
     (G : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) :
     (DifferentialGeometry.finiteScaleMetric c hc G).expMap = G.expMap := by
@@ -201,9 +175,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [I.Boundaryless] [m : MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-/-- **Minimizing directions of the rescaled finite metric** (finite analogue of
-`mem_inwardMinimizingDirections_radialScaled_iff`): `R⁻¹ • v` is a minimizing unit direction of
-`G` from `q` to `{o}` iff `v` is one of `R⁻² • G` in the rescaled metric space `(M, R⁻¹ d)`. -/
 theorem finiteMinimizingDirectionsTo_scaleMetric {n : ℕ∞ω}
     {G : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)} {R : ℝ} (hR : 0 < R)
     {o q : M} {v : TangentSpace I q} :

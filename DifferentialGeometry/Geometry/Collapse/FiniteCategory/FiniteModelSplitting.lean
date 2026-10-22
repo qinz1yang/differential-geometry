@@ -1,23 +1,6 @@
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.SplittingLimitMerge
 import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.FiniteLimitSplitting
 
-/-!
-# LFR15: the same finite model tracks the actual splitting (the row)
-
-Chapter 13, row LFR15 (`cor:collapse-finite-model-splitting-producer`, A:26086). Under LFR14's
-hypotheses with the expanding-ball sectional lower bounds and normalized `(j, δᵢ)`-splittings
-`Φᵢ : Xᵢ → F × Zᵢ` (`F` Euclidean of dimension `j`, `δᵢ → 0`), along ONE subsequence the SAME
-complete finite limit `(N, G)` (order `K - 1`, `K ≥ 4`, with LFR14's actual comparison maps
-`jᵢ` and their `C^{K-1}` metric convergence) is nonnegatively curved and is an exact product
-`e : N ≃ᵢ F × W`, with `(Φᵢ ∘ jᵢ)_F → t = e_F` uniformly on bounded sets; by LFR11 at order
-`K - 1` the factor `Z = t⁻¹(0)` is a complete nonnegatively curved `C^{K-1}` Riemannian manifold
-with a `C^K` atlas and the actual product map is a `C^K` diffeomorphism with `Ψ^* G = du² + h`
-(`exists_finite_model_exact_splitting`).
-
-The orientation sentence of LFR15 (oriented sources) needs the oriented limit of LFR14 on the same
-subsequence; it is delivered separately, together with the LFR16 row.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -29,7 +12,7 @@ namespace DifferentialGeometry.Geometry.Collapse.FiniteCategory
 
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.ExactSplitting
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.MetricSmoothing
-open DifferentialGeometry.Integral.Measure GC.MetricGeometry
+open DifferentialGeometry.Integral.Measure DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Topology DifferentialGeometry.Geometry.Riemannian
 
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
@@ -37,9 +20,6 @@ attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddC
 
 universe u v w
 
-/-- **LFR15 (row).** One subsequence and one finite limit carry T0's package, `sec_G ≥ 0`, the exact
-product `e : N ≃ᵢ F × W` tracked by the actual maps (`(Φ_{φ i} ∘ jᵢ)_F → e_F` uniformly on bounded
-sets), and LFR11's product regularity at order `K - 1` for that actual isometry. -/
 theorem exists_finite_model_exact_splitting
     (n K : ℕ) (hn : 2 ≤ n) (hK : 4 ≤ K) {r v : ℝ} (hr : 0 < r) (hv : 0 < v)
     (A : ℝ → ℝ) (hA : ∀ R > 0, 0 < A R)

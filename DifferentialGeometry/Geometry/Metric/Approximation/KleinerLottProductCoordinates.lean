@@ -1,27 +1,12 @@
 import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottBallTransport
 
-/-!
-# Kleiner–Lott approximations with BOTH product coordinates prescribed (lane BCUSP-1)
-
-`PointedBallApprox.exists_kleinerLott_with_first_coordinate_BCG1` (lane BCG-1) turns a bi-Lipschitz
-product map `x ↦ (Φ x, φT (τ x))` into `ℝ ×₂ Y` with coverage into a Kleiner–Lott approximation whose
-FIRST coordinate is `Φ` everywhere; it does not record the second coordinate. The same construction
-also has second coordinate `φT (τ x)` on the whole test ball of radius `β⁻¹ + β` (which contains the
-Kleiner–Lott ball of radius `β⁻¹`): the residual factor is read through the given map `φT ∘ τ`, not
-replaced.
-
-* `PointedBallApprox.toKleinerLottWithFirstCoordinate_toFun_BCUSP1`: on the ball of radius `R` the
-  Kleiner–Lott map of `toKleinerLottWithFirstCoordinate` is the given ball map;
-* `PointedBallApprox.exists_kleinerLott_with_product_coordinates_BCUSP1`: the product form.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Metric Function
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 universe u v
 
@@ -30,8 +15,6 @@ namespace PointedBallApprox
 variable {X E Y : Type*} [MetricSpace X] [MetricSpace E] [MetricSpace Y]
 variable {p : X} {a : E} {b : Y} {R ε δ : ℝ}
 
-/-- On the ball of radius `R`, the Kleiner–Lott map of `toKleinerLottWithFirstCoordinate` is the
-ball map of the pointed approximation. -/
 theorem toKleinerLottWithFirstCoordinate_toFun_BCUSP1
     (f : PointedBallApprox p (WithLp.toLp 2 (a, b)) R ε) (h : X → E)
     (hδ : 0 < δ) (hδone : δ < 1) (hε : ε < δ / 2) (hR : δ⁻¹ ≤ R) (x : BallCarrier p R) :
@@ -40,11 +23,6 @@ theorem toKleinerLottWithFirstCoordinate_toFun_BCUSP1
   change (if hx : dist x.val p ≤ R then f.toFun ⟨x.val, hx⟩ else WithLp.toLp 2 (h x.val, b)) = _
   rw [dite_eq_left x.property]
 
-/-- **Both coordinates prescribed.** For `x ↦ (Φ x, φT (τ x))` `(1 ± a)`-bi-Lipschitz on the closed
-ball of radius `β⁻¹ + β` about `p₀` and `β/4`-covering (measured with `√(ΔΦ² + (c d_T)²)`, `φT` a
-surjective metric model of `c d_T`), there is a Kleiner–Lott `β`-approximation of `(X, p₀)` to
-`(ℝ ×₂ Y, (0, φT (τ p₀)))` whose first coordinate is `Φ` everywhere and whose second coordinate is
-`φT (τ x)` on the whole closed ball of radius `β⁻¹ + β`. -/
 theorem exists_kleinerLott_with_product_coordinates_BCUSP1 {Xs : Type u} [MetricSpace Xs]
     {p₀ : Xs} {β a c : ℝ} (hβ : 0 < β) (hβ1 : β < 1) (ha : 0 ≤ a) (ha1 : a < 1)
     (herr : 2 * a * (β⁻¹ + β) < β / 4) {T : Type v} (Φ : Xs → ℝ) (τ : Xs → T)
@@ -105,4 +83,4 @@ theorem exists_kleinerLott_with_product_coordinates_BCUSP1 {Xs : Type u} [Metric
 
 end PointedBallApprox
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

@@ -5,7 +5,7 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open Surgery.Topology
 
@@ -61,4 +61,4 @@ theorem half_slab_subset_restricted_neck
     ⟨hz.1, by linarith [hz.2.1], by linarith [hz.2.2]⟩
   exact (hmap z hzdom).trans heq
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

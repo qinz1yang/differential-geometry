@@ -1,40 +1,13 @@
 import DifferentialGeometry.Geometry.Fibration.ActualGlobalDerivativeApplications
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsResidualApplications
 
-/-!
-# TCP01 (bindable part): whole two-stratum comparison lists and early buffers
-
-Blueprint `master207B.tex`, TCP01 (`lem:fibration-first-comparison-list`, B:5250–5315), on the
-final LC87 family `P : LocalChartPackets`, for a circle centre `p_i` with `R_i = ρ(p_i)` and
-`D_i = B(p_i, 10R_i)`:
-
-* `tcp01_row`: the circle, slim and edge indices whose ACTUAL closed supports meet `D_i` together
-  with the meeting zero supports number at most the numerical `fc07ActiveBound` (independent of `Δ`
-  and noncollapse); for `L = 10⁶Δ`, `LΛ < 10⁻⁵` every listed ratio `R_j/R_i` lies in
-  `(99/100, 101/100)`; every listed original smooth coordinate is smooth on `D_i`; at most one zero
-  support meets `D_i`, and `D_i` lies in its buffered shell with the original radial function smooth
-  on an open neighbourhood of `D_i`; the circle coordinate's early quality: value error `< γ` and
-  `(1 + γ)/R_i`-Lipschitz on `B(p_i, 200R_i)` (the long tests of packet (i) at derivative
-  separation `201` on the far-test ball `B(p_i, 201·10⁴R_i) ⊇ B(p_i, 1000R_i)` are the field
-  `CircleAdaptedCentre.test`); and `|η_i(q)| ≤ 8` on `B(p_i, 200R_i)` puts `q` in `B(p_i, 102R_i)`.
-* `ratio_mem_Ioo_of_lipschitz_KA2`: the slow-scale ratio bound.
-
-* `tcp01_rowR`: on `LocalChartPacketsR` (LC87b: LFR07's residual enclosure and LC62's local
-  comparison) additionally every original point `|η_i| ≤ 8` of `B(p_i, 200R_i)` lies in `D_i`, and
-  every meeting zero support has `s₀ = r₀/R_i ≥ T/20`.
-
-NOT bound here: the Gram bound `‖Dη(Dη)* − I‖ < γ/4` (derivable from packet (i): two-sided singular
-values from the Lipschitz bound and the long tests against the splitting's coverage; plan in
-`build-logs/resume/sheet-C14-KA2.md`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -47,8 +20,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-- Slow variation of a `Λ`-Lipschitz scale: `d(j, p) ≤ c ρ(p)` and `Λc < 1/100` give
-`ρ(j)/ρ(p) ∈ (99/100, 101/100)`. -/
 theorem ratio_mem_Ioo_of_lipschitz_KA2 {Y : Type*} [PseudoMetricSpace Y] {ρ : Y → ℝ} {Λ : ℝ}
     (hΛ : 0 ≤ Λ) (hρL : LipschitzWith (Real.toNNReal Λ) ρ) {j p : Y} (hp : 0 < ρ p) {c : ℝ}
     (hd : dist j p ≤ c * ρ p) (hc : Λ * c < 1 / 100) :
@@ -73,26 +44,21 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
 
-/-- The model metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricNT_C14KA2
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPackets`, as a named local instance. -/
 local instance instChartedNT_C14KA2
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricCT_C14KA2
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- The first (`ℝ²`) component of the original normalized `(2, β₂)`-splitting of the circle
-adapted packet (i) at `j`. -/
 def circleSplitFst_KA2
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (j : X) (hj : j ∈ P.circle.centres) : X → ℝ² :=
@@ -102,8 +68,6 @@ def circleSplitFst_KA2
   letI := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))
   fun x => (sp.toFun x).fst
 
-/-- The circle coordinate of the adapted packet (i): value error `< γ` against the SAME splitting
-and the physical Lipschitz bound `(1 + γ)/ρ(j)` on `B(j, 200ρ(j))`. -/
 theorem circleAdapted_physical_KA2
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hγ : 0 ≤ γ) {j : X} (hj : j ∈ P.circle.centres) :
@@ -132,8 +96,6 @@ theorem circleAdapted_physical_KA2
     exact h
   linarith [he y z]
 
-/-- The circle chart's enclosure at physical scale: `|η_j(q)| < 100` on `B(j, 200ρ(j))` puts `q` in
-`B(j, 102ρ(j))`. -/
 theorem circle_enclosure_physical_KA2
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc) {j : X}
     (hj : j ∈ L.circle.centres) {q : X} (hq : q ∈ ball j (200 * ρ j))
@@ -158,11 +120,6 @@ theorem circle_enclosure_physical_KA2
   rw [hc'] at h
   exact h
 
-/-- **TCP01, bindable part** (`lem:fibration-first-comparison-list`) on `LocalChartPackets`, at a
-circle centre `i` (`R_i = ρ(i)`, `D_i = B(i, 10R_i)`): the whole comparison list count, the listed
-ratios in `(99/100, 101/100)`, the listed original coordinates smooth on `D_i`, the zero
-assertions, the early circle-coordinate quality and the enclosure of `|η_i| ≤ 8` in
-`B(i, 102R_i)`. -/
 theorem tcp01_row
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
@@ -219,27 +176,22 @@ theorem tcp01_row
     exact ⟨ratio_mem_Ioo_of_lipschitz_KA2 hΛ P.lipschitz_scale hri hd (by nlinarith),
       (P.edge.contMDiffOn_coord hj).mono (hsub.trans hsub')⟩
 
-/-- The model metrics of `LocalChartPacketsR`, as a named local instance. -/
 local instance instMetricNR_C14KA2
     (P : LocalChartPacketsR X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPacketsR`, as a named local instance. -/
 local instance instChartedNR_C14KA2
     (P : LocalChartPacketsR X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPacketsR`, as a named local instance. -/
 local instance instMetricCR_C14KA2
     (P : LocalChartPacketsR X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
 omit [CompactSpace X] in
-/-- The closed support of LC31's annular cutoff of a zero ball lies in the open ball of its radius
-(`e < 1/10`). -/
 theorem zero_tsupport_subset_ball_KA2 {N' C' : X → Type} [∀ a, MetricSpace (N' a)]
     [∀ a, ChartedSpace E3 (N' a)] [∀ a, MetricSpace (C' a)] {o' : ∀ a, C' a} {δ' εr' e' : ℝ}
     (Zb : ZeroModelBall 𝓘(ℝ, E3) X g N' C' o' δ' εr' e') (hεr : 0 ≤ 1 + εr') (he : e' < 1 / 10) :
@@ -253,10 +205,6 @@ theorem zero_tsupport_subset_ball_KA2 {N' C' : X → Type} [∀ a, MetricSpace (
   rw [inv_mul_lt_iff₀ hr] at h
   nlinarith
 
-/-- **TCP01** (`lem:fibration-first-comparison-list`) on `LocalChartPacketsR` (LC87 with LFR07's
-residual enclosure and LC62's local comparison), at a circle centre `i`: every clause of
-`tcp01_row`, and in addition every original point `|η_i| ≤ 8` of `B(i, 200R_i)` lies in
-`D_i = B(i, 10R_i)` and every zero support meeting `D_i` has `s₀ = r₀/R_i ≥ T/20`. -/
 theorem tcp01_rowR
     (P : LocalChartPacketsR X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)

@@ -5,8 +5,7 @@ set_option autoImplicit false
 open Set Filter Metric
 open scoped Topology
 
-
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 universe u v w z
 variable {T : ℕ → Type u} {E : Type v} {Z : ℕ → Type w} {Y : Type z}
@@ -126,4 +125,4 @@ theorem exists_full_product_limit_of_approximate_products_with_given_maps
   have hh := hi x' hxS
   rwa [hA, hB] at hh
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

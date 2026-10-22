@@ -4,6 +4,7 @@ import DifferentialGeometry.Bundle.FiberBundleHausdorff
 import DifferentialGeometry.Topology.Covering.SemilocallySimplyConnected
 import DifferentialGeometry.Geometry.Metric.UniversalCover.Completeness
 import DifferentialGeometry.Geometry.Metric.UniversalCover.Curvature
+
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false

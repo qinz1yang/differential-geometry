@@ -1,8 +1,6 @@
 import DifferentialGeometry.Topology.LoopSpace.RegularTopology
 import DifferentialGeometry.Geometry.Metric.SourceTangent
 
-
-
 noncomputable section
 
 open Set Function ContinuousMap Bundle Manifold
@@ -18,7 +16,6 @@ variable {K E F : Type*} [TopologicalSpace K]
   [CompactSpace M] [Nonempty M]
 
 set_option backward.isDefEq.respectTransparency false in
-
 
 theorem exists_regular_family_tangent_velocity
     (e : M → F) (he : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, F) ∞ e)

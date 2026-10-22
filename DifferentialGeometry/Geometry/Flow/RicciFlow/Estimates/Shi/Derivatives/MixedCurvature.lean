@@ -9,7 +9,7 @@ noncomputable section
 
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor0SBundle
@@ -68,6 +68,6 @@ theorem exists_mixedCurvatureNorm_bound_on_curvature_cylinder
     (mixedCurvatureTensor S p q (a + tau) y) hpoly B hspatial
   exact hbound.trans (le_add_of_nonneg_left zero_le_one)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

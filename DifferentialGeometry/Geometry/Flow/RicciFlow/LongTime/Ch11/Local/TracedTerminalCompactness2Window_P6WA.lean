@@ -2,18 +2,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.TracedTe
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.HistorySurvivorIncomingDerivatives2Window_P6WA
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.TracedTerminalCompactnessWindow_P6WA
 
-/-!
-# L6-B 第 2 层窗口版：`TracedTerminalCompactness:1576`（`TTC2:78` in `_P6L`，`_P6WA`）
-
-P6WIN 接口约定：`U` 之后加 `(c : ℕ → ℝ)` 与子列层窗口量
-`hQc : Tendsto (fun i => Q (phi i) * (s (phi i) - c (phi i))) atTop atTop`（`phi` 在 `F` 的类型里没有
-单调性字段，所以放在子列层；坑 F5 给 `c (phi i) ≤ s (phi i) - θ / Q (phi i)`，`θ` 是 `hbuffer` 的存在量）；
-`hderiv` / `hfinal` guard `c n ≤ t →`，pinching 取 `Ico … ∩ Ici (c n)`；叶子换 `HSID:107` 窗口版
-（窗口起点 `s - θ / Q`）。结论逐字，证明体照抄 `_P6L`。
-consumer：`phi` 无单调性假设，`_P6L` 不能在本层独立推回；用法（`phi = f₂` 严格单调）的 consumer 在
-`BoundedCurvatureAtDistanceCone3Window_P6WA.lean` 的 `Cone:365` 窗口版推回 `_P6L` 里。
--/
-
 set_option autoImplicit false
 
 section
@@ -62,7 +50,7 @@ private theorem centered_ball_in_scaled_buffer_window_P6WA (g : SmoothRiemannian
 
 end DifferentialGeometry.Geometry.Metric
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
@@ -72,10 +60,6 @@ private local instance {H : ObservedHistory.{u}} {last : Fin (H.eventCount + 1)}
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)
 
-/-- **`_window_P6WA`**：`_P6L` 的时间窗版；原
-`ObservedHistory.exists_eventually_historical_solution_with_curvature_bounds_of_pointed_convergence`
-（`TracedTerminalCompactness:1576`）。改动：`U` 后加 `c`、`hQc`；`hderiv` / `hfinal` guard
-`c n ≤ t`，pinching 取 `Ici (c n)`。结论逐字。 -/
 theorem
     exists_eventually_historical_solution_with_curvature_bounds_of_pointed_convergence_window_P6WA
     (H : ℕ → ObservedHistory.{u}) (last : ∀ i, Fin ((H i).eventCount + 1))
@@ -267,7 +251,7 @@ theorem
     (by nlinarith [htime])
   exact h m t ht
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 end
 end

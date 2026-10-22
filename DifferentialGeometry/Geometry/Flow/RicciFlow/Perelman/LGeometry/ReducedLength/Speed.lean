@@ -6,7 +6,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle Set
 open scoped Manifold ContDiff Topology
@@ -124,4 +124,4 @@ theorem lSpeedSq_lExp_eq_of_mem_lMinDomain
     ((mem_lMinDomain S T x Z tau).1 hmin).1
     ((mem_lMinDomain S T x Z tau).1 hmin).2
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

@@ -4,28 +4,6 @@ import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
 import DifferentialGeometry.Geometry.Metric.Pullback.FiniteCoefficients
 import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 
-/-!
-# LFR14, interface I-CHART: `C^m` pullback convergence along a fixed coordinate change
-
-Blueprint LFR14 (master207A.tex:25869), step 4 ("`f_{i,a}^* g_i → g` in `C^{K-1}`") and step 5:
-the convergence of the pulled-back metric coefficients proved in one coordinate system transfers
-to any other coordinate system related by a fixed `C^{m+1}` change of coordinates `τ`.
-
-* `MapCPConvergenceOn.of_comp_add`: `C^p` convergence of a tail `k ↦ Φ (k + k₁)` is `C^p`
-  convergence of `Φ`.
-* `mapCPConvergenceOn_pullbackMetricCoefficients_comp`: the frozen interface I-CHART of
-  `build-logs/scratch/D-LFR14/Interfaces.lean:262`, verbatim.
-* Consumer `mapCPConvergenceOn_pullbackMetricCoefficients_comp_clm`: the case of a fixed linear
-  change of coordinates.
-
-Route: chain rule (`mfderiv_comp`) on the open `U` gives
-`pullbackMetricCoefficients (g i) (f i ∘ τ) = pullbackForm (pullbackMetricCoefficients (g i) (f i) ∘ τ, Dτ)`
-for every `i` past the regularity threshold; after the index shift, lane P2's
-`mapCPConvergenceOn_pullbackForm_comp_fderiv_locally` (MapConvergence/FinitePullback.lean:77)
-with the constant inner sequence `τ` gives the convergence, and the finite-order regularity of the
-coefficients is `Bundle.ContMDiffRiemannianMetric.contDiffOn_pullback_inner`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -37,7 +15,6 @@ namespace DifferentialGeometry.CheegerGromovCompactness
 
 open DifferentialGeometry.Geometry
 
-/-- `C^p` convergence of a tail of a sequence implies `C^p` convergence of the sequence. -/
 theorem MapCPConvergenceOn.of_comp_add {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup F] [NormedSpace ℝ F] {K : Set E} {p : ℕ} {Φ : ℕ → E → F}
     {Φinf : E → F} (k₁ : ℕ) (h : MapCPConvergenceOn K p (fun k => Φ (k + k₁)) Φinf) :
@@ -52,7 +29,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 
 omit [FiniteDimensional ℝ E] in
-/-- The chain rule for pulled-back metric coefficients along a coordinate change. -/
 theorem pullbackMetricCoefficients_comp_eq_pullbackForm {M : Type*} [TopologicalSpace M]
     [ChartedSpace H M] [IsManifold I ∞ M] (g : SmoothRiemannianMetric I M) {f : E → M}
     {τ : E → E} {u : E} (hf : MDifferentiableAt 𝓘(ℝ, E) I f (τ u))
@@ -68,8 +44,6 @@ theorem pullbackMetricCoefficients_comp_eq_pullbackForm {M : Type*} [Topological
     pullbackMetricCoefficients_apply]
   rfl
 
-/-- **I-CHART (LFR14 step 4).** `C^m` convergence of pulled-back smooth metrics along `fᵢ` on the
-compacts of `V` transfers along a fixed `C^{m+1}` coordinate change `τ : U → V`. -/
 theorem mapCPConvergenceOn_pullbackMetricCoefficients_comp
     {Y : ℕ → Type*} [∀ i, TopologicalSpace (Y i)] [∀ i, ChartedSpace H (Y i)]
     [∀ i, IsManifold I ∞ (Y i)]
@@ -109,7 +83,6 @@ theorem mapCPConvergenceOn_pullbackMetricCoefficients_comp
   exact MapCPConvergenceOn.of_comp_add k₁
     (hmain.congr hU hLU heq (Set.eqOn_refl _ _))
 
-/-- Consumer: the case of a fixed linear change of coordinates `A` (`U = A⁻¹ V`). -/
 theorem mapCPConvergenceOn_pullbackMetricCoefficients_comp_clm
     {Y : ℕ → Type*} [∀ i, TopologicalSpace (Y i)] [∀ i, ChartedSpace H (Y i)]
     [∀ i, IsManifold I ∞ (Y i)]

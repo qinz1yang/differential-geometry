@@ -3,40 +3,17 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Assembl
 import DifferentialGeometry.Topology.Embedding.Extension
 import DifferentialGeometry.Analysis.Calculus.SmoothExtension.Closed
 
-/-!
-# Chapter-14 assembly, item L1, G3b / T1′: the ball-side collar of a rim (E2a)
-
-Lane ASM-L1e3, group C1. Near the end disk `b` of a handle `H`, inside a ball chart `Bh` of the
-ball containing that end disk, the handle read in product coordinates
-`(z, s) ↦ Bh⁻¹ (H (handleDiskMap A P z, endCoord b (σ s)))` (`s ≥ 0`) extends across `s = 0` to a
-local diffeomorphism `G` of a thin slab `collarDomain η` into the chart, with values in the open
-unit ball for `s < 0` (the ball side) and equal to the rim chart read in polar coordinates near the
-rim (`‖z‖ ≥ 59/64`).
-
-* `contMDiffAt_diskClamp`: `diskClamp` is smooth inside the open unit disk.
-* `EdgeHandle.exists_endExtension`: the handle near an end disk, read in `Bh`, extends to a smooth
-  map of `ℝ² × ℝ` (Seeley extension
-  `IsSmoothEmbedding.exists_contDiff_extension_prod_halfspace_of_isClosed_image` on
-  `ℝ² × [0, 1]`), with bijective derivative along the end.
-* `inner_fderiv_pos_of_sphere`, `norm_lt_one_of_inner_fderiv_pos`: the inward direction (`dG` onto
-  and `‖G (·, 0)‖ ≡ 1` force `⟪G, ∂ₛ G⟫ ≠ 0`; the handle side `s > 0` lies outside the ball, so the
-  sign is positive; monotonicity puts `s < 0` inside the ball).
-* `collarWeight`, `collarBlend`: the blend of the handle read with the rim read.
-* `exists_ballSideCollar` (E2a, frozen statement of `build-logs/scratch/ASM-L1e2/Targets.lean`;
-  `collarDomain` from `AssemblyL1NecksCollarDomain`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Filter Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 local instance diskCharts_ASML1e3 : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
@@ -57,7 +34,6 @@ local instance iccCharts_ASML1e3 : ChartedSpace (EuclideanHalfSpace (0 + 1)) (Ic
 theorem diskClamp_coe (w : ClosedCell 2) : diskClamp (w : EuclideanSpace ℝ (Fin 2)) = w :=
   Subtype.ext (diskClamp_val w.2)
 
-/-- `diskClamp` is smooth inside the open unit disk. -/
 theorem contMDiffAt_diskClamp {w : EuclideanSpace ℝ (Fin 2)} (hw : ‖w‖ < 1) :
     ContMDiffAt 𝓘(ℝ, EuclideanSpace ℝ (Fin 2)) (𝓡∂ 2) ∞ diskClamp w := by
   have hev : (fun v => (diskClamp v : EuclideanSpace ℝ (Fin 2))) =ᶠ[𝓝 w] id := by
@@ -72,9 +48,6 @@ theorem contMDiffAt_diskClamp {w : EuclideanSpace ℝ (Fin 2)} (hw : ‖w‖ < 1
 
 variable {W : CompactCarrier.{u}}
 
-/-- **The handle near an end disk, extended across the end.** Read in a chart `Bh` whose target
-contains the end disk, the handle `(w, t) ↦ Bh⁻¹ (H (w, t))` extends, near `‖w‖ ≤ R < 1` and
-`t` near the end, to a smooth map of `ℝ² × ℝ` with bijective derivative along the end. -/
 theorem EdgeHandle.exists_endExtension (H : EdgeHandle W) (b : Bool)
     (Bh : PartialDiffeomorph (𝓡 3) W.model (EuclideanSpace ℝ (Fin 3)) W.Carrier ∞)
     (hdisk : H.endDisk b ⊆ Bh.target) {R : ℝ} (hR0 : 0 ≤ R) (hR : R < 1) :
@@ -232,8 +205,6 @@ theorem EdgeHandle.exists_endExtension (H : EdgeHandle W) (b : Bool)
     rw [← hι0]
     exact (Function.Bijective.of_comp_iff _ hιb).mp hall
 
-/-! ## The end coordinate -/
-
 theorem endCoord_zero (b : Bool) : endCoord b 0 = (iccEnd b : ℝ) := by
   cases b <;> simp [endCoord, iccEnd]
 
@@ -280,7 +251,6 @@ theorem contDiff_endCoord (b : Bool) : ContDiff ℝ ∞ (endCoord b) := by
     rw [h]
     exact contDiff_const.sub contDiff_id
 
-/-- A nonzero real multiple is a linear bijection of `ℝ`. -/
 theorem bijective_smulRight_one {c : ℝ} (hc : c ≠ 0) :
     Bijective ((1 : ℝ →L[ℝ] ℝ).smulRight c) := by
   refine ⟨fun v w hvw => ?_, fun w => ⟨w / c, ?_⟩⟩
@@ -289,10 +259,6 @@ theorem bijective_smulRight_one {c : ℝ} (hc : c ≠ 0) :
   · have h2 : w / c * c = w := div_mul_cancel₀ w hc
     simpa using h2
 
-/-! ## Calculus of the inward direction -/
-
-/-- **The inward derivative is positive.** If `‖G (·, 0)‖ ≡ 1` near `z`, `‖G (z, s)‖ > 1` for
-small `s > 0` and `dG (z, 0)` is onto, then `⟪G (z, 0), ∂ₛ G (z, 0)⟫ > 0`. -/
 theorem inner_fderiv_pos_of_sphere
     {G : EuclideanSpace ℝ (Fin 2) × ℝ → EuclideanSpace ℝ (Fin 3)}
     {z : EuclideanSpace ℝ (Fin 2)} (hG : DifferentiableAt ℝ G (z, 0))
@@ -304,7 +270,6 @@ theorem inner_fderiv_pos_of_sphere
   set L := fderiv ℝ G (z, 0) with hL
   have hGL : HasFDerivAt G L (z, 0) := hG.hasFDerivAt
   have hp1 : ‖p‖ = 1 := hsph.self_of_nhds
-  -- the horizontal derivative of `‖G‖²` vanishes
   have hhor : ∀ v : EuclideanSpace ℝ (Fin 2), inner ℝ p (L (v, 0)) = 0 := by
     have h1 : HasFDerivAt (fun z' : EuclideanSpace ℝ (Fin 2) => ‖G (z', 0)‖ ^ 2)
         (2 • (innerSL ℝ p).comp (L.comp (ContinuousLinearMap.inl ℝ _ ℝ))) z :=
@@ -320,7 +285,6 @@ theorem inner_fderiv_pos_of_sphere
     rw [two_nsmul] at h4
     linarith
   set c := inner ℝ p (L (0, 1)) with hc
-  -- `c ≠ 0`, else `dG` maps into `p^⊥`
   have hc0 : c ≠ 0 := by
     intro hc0
     obtain ⟨q, hq⟩ := hsurj p
@@ -331,7 +295,6 @@ theorem inner_fderiv_pos_of_sphere
         mul_zero, add_zero]
     rw [hq, real_inner_self_eq_norm_sq, hp1] at h1
     norm_num at h1
-  -- `c ≥ 0`, since `‖G (z, s)‖ > 1 = ‖G (z, 0)‖` for small `s > 0`
   have hφ : HasDerivAt (fun s : ℝ => ‖G (z, s)‖ ^ 2) (2 * c) 0 := by
     have h1 : HasFDerivAt (fun s : ℝ => ‖G (z, s)‖ ^ 2)
         (2 • (innerSL ℝ p).comp (L.comp (ContinuousLinearMap.inr ℝ _ ℝ))) 0 :=
@@ -361,7 +324,6 @@ theorem inner_fderiv_pos_of_sphere
     nlinarith [norm_nonneg (G (z, s))]
   · exact hpos
 
-/-- **Monotonicity in the inward direction.** -/
 theorem norm_lt_one_of_inner_fderiv_pos
     {G : EuclideanSpace ℝ (Fin 2) × ℝ → EuclideanSpace ℝ (Fin 3)}
     {z : EuclideanSpace ℝ (Fin 2)} {η : ℝ}
@@ -396,9 +358,6 @@ theorem norm_lt_one_of_inner_fderiv_pos
   have := norm_nonneg (G (z, s))
   nlinarith
 
-/-! ## Compactness -/
-
-/-- A slab around a compact set of the plane inside an open set. -/
 theorem exists_slab_subset {K : Set (EuclideanSpace ℝ (Fin 2))} (hK : IsCompact K)
     {V : Set (EuclideanSpace ℝ (Fin 2) × ℝ)} (hV : IsOpen V)
     (hKV : ∀ z ∈ K, (z, (0 : ℝ)) ∈ V) :
@@ -415,7 +374,6 @@ theorem exists_slab_subset {K : Set (EuclideanSpace ℝ (Fin 2))} (hK : IsCompac
   rw [Prod.dist_eq, dist_self, Real.dist_eq, sub_zero]
   exact max_le hε.le hs.le
 
-/-- The set where `dG` is bijective and the inward derivative is positive is open. -/
 theorem isOpen_bijective_inner_pos
     {G : EuclideanSpace ℝ (Fin 2) × ℝ → EuclideanSpace ℝ (Fin 3)}
     {D : Set (EuclideanSpace ℝ (Fin 2) × ℝ)} (hD : IsOpen D) (hG : ContDiffOn ℝ ∞ G D) :
@@ -448,9 +406,6 @@ theorem mem_range_coe_of_bijective {L : (EuclideanSpace ℝ (Fin 2) × ℝ) →L
       (EuclideanSpace ℝ (Fin 2) × ℝ) →L[ℝ] EuclideanSpace ℝ (Fin 3)) :=
   ⟨(LinearEquiv.ofBijective L.toLinearMap h).toContinuousLinearEquiv, rfl⟩
 
-/-! ## The blending weight -/
-
-/-- The blending weight of the collar: `0` for `‖z‖ ≤ 235/256`, `1` for `‖z‖ ≥ 59/64`. -/
 def collarWeight (z : EuclideanSpace ℝ (Fin 2)) : ℝ :=
   Real.smoothTransition ((‖z‖ ^ 2 - (235 / 256) ^ 2) / ((59 / 64) ^ 2 - (235 / 256) ^ 2))
 
@@ -471,7 +426,6 @@ theorem collarWeight_eq_one {z : EuclideanSpace ℝ (Fin 2)} (hz : 59 / 64 ≤ �
   rw [le_div_iff₀ (by norm_num)]
   nlinarith
 
-/-- The blend of the handle read `Γ` and the rim read `Ψ`. -/
 def collarBlend (Γ Ψ : EuclideanSpace ℝ (Fin 2) × ℝ → EuclideanSpace ℝ (Fin 3))
     (q : EuclideanSpace ℝ (Fin 2) × ℝ) : EuclideanSpace ℝ (Fin 3) :=
   Γ q + collarWeight q.1 • (Ψ q - Γ q)
@@ -488,8 +442,6 @@ theorem collarBlend_of_ge {Γ Ψ : EuclideanSpace ℝ (Fin 2) × ℝ → Euclide
     {q : EuclideanSpace ℝ (Fin 2) × ℝ} (h : 59 / 64 ≤ ‖q.1‖) : collarBlend Γ Ψ q = Ψ q := by
   rw [collarBlend, collarWeight_eq_one h, one_smul, add_sub_cancel]
 
-/-! ## The handle near the rim, read in the rim chart -/
-
 theorem handleDiskMap_eq_rim (A : EuclideanSpace ℝ (Fin 2) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 2))
     {P ρ : ℝ → ℝ} (hPρ : ∀ r, 1 - 11 / 128 ≤ r → r ≤ 1 → r * P (r ^ 2) = ρ (8 * (r - 1)))
     {z : EuclideanSpace ℝ (Fin 2)} (hz1 : 1 - 11 / 128 ≤ ‖z‖) (hz2 : ‖z‖ ≤ 1) :
@@ -501,13 +453,6 @@ theorem handleDiskMap_eq_rim (A : EuclideanSpace ℝ (Fin 2) ≃ₗᵢ[ℝ] Eucl
   rw [handleDiskMap_eq_of_mul A hz0 (hPρ _ hz1 hz2), planeOfCircle_planeUnit hz0, map_smul,
     smul_smul, div_eq_mul_inv]
 
-/-! ## E2a: the ball-side collar -/
-
-/-- **E2a (ball-side collar; self-contained).** In a ball chart `Bh` (the ball is
-`Bh '' closedBall 0 1`) of the ball containing the end disk `b` of a handle `H`, the handle read
-in product coordinates `(handleDiskMap A P z, endCoord b (σ s))` extends across `s = 0` to a
-local diffeomorphism `G` into the chart, with values in the open unit ball for `s < 0`, equal to
-the rim chart read in polar coordinates near the rim. -/
 theorem exists_ballSideCollar (H : EdgeHandle W) (b : Bool)
     (χ : PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ × ℝ)) W.model (Circle × (ℝ × ℝ)) W.Carrier ∞)
     (hχsrc : ∀ {p : Circle × (ℝ × ℝ)}, p ∈ χ.source ↔ p.2 ∈ rimBox 2)
@@ -536,12 +481,10 @@ theorem exists_ballSideCollar (H : EdgeHandle W) (b : Bool)
       (∀ q ∈ collarDomain η, 59 / 64 ≤ ‖q.1‖ →
         Bh (G q) = χ (planeUnit q.1, (8 * (‖q.1‖ - 1), q.2))) ∧
       (∀ q ∈ collarDomain η, q.2 < 0 → ‖G q‖ < 1) := by
-  /- (0) the end disk lies in the chart target -/
   have hBt : H.endDisk b ⊆ Bh.target := by
     intro y hy
     obtain ⟨x, hx, rfl⟩ := hdisk hy
     exact Bh.map_source (hBhsrc hx)
-  /- (1) a bound for the handle disk map on `‖z‖ ≤ 61/64` -/
   have hmono := strictMonoOn_handleRadius hP hPmono
   have hRh1 : 61 / 64 * P ((61 / 64) ^ 2) < 1 := by
     have := hmono ⟨by norm_num, by norm_num⟩ ⟨zero_le_one, le_rfl⟩ (show (61 / 64 : ℝ) < 1 by
@@ -556,9 +499,7 @@ theorem exists_ballSideCollar (H : EdgeHandle W) (b : Bool)
     exact hmono.monotoneOn ⟨norm_nonneg z, hz.trans (by norm_num)⟩ ⟨by norm_num, by norm_num⟩ hz
   have hDM1 : ∀ z : EuclideanSpace ℝ (Fin 2), ‖z‖ ≤ 61 / 64 → ‖handleDiskMap A P z‖ ≤ 1 :=
     fun z hz => (hDMR z hz).trans hRh1.le
-  /- (2) the handle extended across its end -/
   obtain ⟨δ, hδ, Gt, hGt, hGtv, hGtb⟩ := H.exists_endExtension b Bh hBt hRh0 hRh1
-  /- (3) heights -/
   have hσmono : StrictMonoOn σ (Ico 0 a) := by
     apply strictMonoOn_of_deriv_pos (convex_Ico 0 a) hσ.continuous.continuousOn
     intro x hx
@@ -588,7 +529,6 @@ theorem exists_ballSideCollar (H : EdgeHandle W) (b : Bool)
     intro s hs0 hs1
     have := hσmono ⟨le_rfl, by linarith only [ha]⟩ ⟨hs0.le, hs1.trans hη₁a⟩ hs0
     rwa [hσ0] at this
-  /- (4) the handle read `Γ` -/
   let T : ℝ → Icc (0 : ℝ) 1 := fun s => Set.projIcc 0 1 zero_le_one (endCoord b (σ s))
   have hT : ∀ s, 0 ≤ s → s < η₁ → (T s : ℝ) = endCoord b (σ s) := by
     intro s hs0 hs1
@@ -615,7 +555,6 @@ theorem exists_ballSideCollar (H : EdgeHandle W) (b : Bool)
         exact (hσsmall q.2 hs0 hs1).2.1)
     rw [diskClamp_val (hDM1 q.1 hq), hT q.2 hs0 hs1] at h
     exact h
-  /- (5) the rim read `Ψ` -/
   let κ : EuclideanSpace ℝ (Fin 2) × ℝ → Circle × (ℝ × ℝ) :=
     fun q => (planeUnit q.1, (8 * (‖q.1‖ - 1), q.2))
   let Ψ : EuclideanSpace ℝ (Fin 2) × ℝ → EuclideanSpace ℝ (Fin 3) := fun q => Bh.symm (χ (κ q))
@@ -675,7 +614,6 @@ theorem exists_ballSideCollar (H : EdgeHandle W) (b : Bool)
     rw [hrim (z, 0) hz.1 hz.2 le_rfl hη₁, hT0]
     exact hBt ⟨_, rfl⟩
   obtain ⟨ηΨ, hηΨ, hηΨU⟩ := exists_slab_subset hKΨ hUΨ hKΨU
-  /- (6) the blend `G` on the slab `D` -/
   set η₃ : ℝ := min η₁ ηΨ with hη₃def
   have hη₃ : 0 < η₃ := lt_min hη₁ hηΨ
   let G := collarBlend Γ Ψ
@@ -705,7 +643,6 @@ theorem exists_ballSideCollar (H : EdgeHandle W) (b : Bool)
     by_cases h : ‖q.1‖ ≤ 235 / 256
     · exact collarBlend_of_le h
     · exact collarBlend_of_eq (hΓΨ q (by linarith only [h]) hq.1.le hs0 hs1)
-  /- (7) the differential along `s = 0` -/
   have hΓb : ∀ z : EuclideanSpace ℝ (Fin 2), ‖z‖ ≤ 61 / 64 → Bijective (fderiv ℝ Γ (z, 0)) := by
     intro z hz
     have hφ : HasDerivAt (endCoord b ∘ σ) ((if b then -1 else 1) * deriv σ 0) 0 :=
@@ -753,7 +690,6 @@ theorem exists_ballSideCollar (H : EdgeHandle W) (b : Bool)
       ((hGs.contDiffAt (hD.mem_nhds hzD)).of_le (by simp)) (hΓ.contDiffAt.of_le (by simp))
   have hGb0 : ∀ z : EuclideanSpace ℝ (Fin 2), ‖z‖ < 61 / 64 → Bijective (fderiv ℝ G (z, 0)) :=
     fun z hz => (hGd0 z hz).symm ▸ hΓb z hz.le
-  /- (8) the inward direction along `s = 0` -/
   have hsph : ∀ z : EuclideanSpace ℝ (Fin 2), ‖z‖ < 61 / 64 → ‖G (z, 0)‖ = 1 := by
     intro z hz
     have hzD : (z, (0 : ℝ)) ∈ D := ⟨hz, by simpa using hη₃⟩
@@ -794,7 +730,6 @@ theorem exists_ballSideCollar (H : EdgeHandle W) (b : Bool)
     · filter_upwards [Ioo_mem_nhdsGT hη₃] with s hs
       exact hout z hz s hs
     · exact (hGb0 z hz).2
-  /- (9) the good slab -/
   let V : Set (EuclideanSpace ℝ (Fin 2) × ℝ) := {q | q ∈ D ∧
     fderiv ℝ G q ∈ range ((↑) : ((EuclideanSpace ℝ (Fin 2) × ℝ) ≃L[ℝ]
       EuclideanSpace ℝ (Fin 3)) → (EuclideanSpace ℝ (Fin 2) × ℝ) →L[ℝ] EuclideanSpace ℝ (Fin 3)) ∧
@@ -808,7 +743,6 @@ theorem exists_ballSideCollar (H : EdgeHandle W) (b : Bool)
   have hCV : ∀ q ∈ collarDomain η, q ∈ V := by
     intro q hq
     exact hηV q.1 (mem_closedBall_zero_iff.mpr hq.1.le) q.2 hq.2
-  /- (10) the conclusions -/
   have hneg : ∀ q ∈ collarDomain η, q.2 < 0 → ‖G q‖ < 1 := by
     intro q hq hs
     have hz : ‖q.1‖ < 61 / 64 := lt_of_lt_of_le hq.1 (by norm_num)
@@ -842,5 +776,4 @@ theorem exists_ballSideCollar (H : EdgeHandle W) (b : Bool)
     rw [hGq]
     exact Bh.right_inv hU.2
 
-
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

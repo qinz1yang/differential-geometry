@@ -7,7 +7,7 @@ open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold ContDiff Topology ENNReal NNReal
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 open Surgery.Topology
 
@@ -156,7 +156,7 @@ theorem not_loopFamilyDiskAreaVariation_of_static_family
   fun hvar => not_rfs_csf_embedded_area_of_static_family B γ hγ hctr hstatic hfixed hErr hS
     (rfs_csf_embedded_area_of_loopFamilyDiskAreaVariation B γ hvar)
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 namespace DifferentialGeometry.Geometry
 

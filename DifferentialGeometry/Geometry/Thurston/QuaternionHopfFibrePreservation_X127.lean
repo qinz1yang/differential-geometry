@@ -4,15 +4,15 @@ import DifferentialGeometry.Geometry.Thurston.QuaternionAmbientHopf_X127
 set_option autoImplicit false
 
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Topology GC.Geometry GC.GraphManifold
-open GC.Geometry.QuaternionProjectiveX127
-open GC.Geometry.QuaternionAmbientHopfX127
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry.Geometry.QuaternionProjectiveX127
+open DifferentialGeometry.Geometry.QuaternionAmbientHopfX127
 open scoped Manifold ContDiff
 
 local notation "E4" => EuclideanSpace ℝ (Fin 4)
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-namespace GC.Geometry.QuaternionHopfFibreX127
+namespace DifferentialGeometry.Geometry.QuaternionHopfFibreX127
 
 def ambientHopfToHopfS3Reflection_X127 (v : E3) : E3 := !₂[v 0, -v 1, v 2]
 
@@ -100,4 +100,4 @@ theorem quaternionEightSpaceForm_hopfFibrePreserving_X127 :
   rw [← hq]
   exact quaternionEightHopfFibresPreserved_X127 q x y hxy
 
-end GC.Geometry.QuaternionHopfFibreX127
+end DifferentialGeometry.Geometry.QuaternionHopfFibreX127

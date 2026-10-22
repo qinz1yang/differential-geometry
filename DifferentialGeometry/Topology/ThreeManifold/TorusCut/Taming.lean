@@ -4,31 +4,15 @@ import DifferentialGeometry.Topology.Homeomorph.ExtendNearIdentity
 import DifferentialGeometry.Topology.PiecewiseLinear.Approximation.Homeomorph
 import DifferentialGeometry.Topology.PiecewiseLinear.Atlas.Compact
 import DifferentialGeometry.Topology.InvarianceOfDomainManifold
+
 set_option autoImplicit false
-
-/-!
-# Taming the seam tori of a smooth torus assembly
-
-Let `σ` be a bicollar of a torus `τ` in a compact metric space `X` with a PL atlas, and let `Φ`
-be the polyhedral bicollar of the square donut in Euclidean three-space. The composite
-`σ ∘ Φ⁻¹` is a homeomorphism from an open subset of Euclidean space onto an open neighbourhood
-`V ≠ X` of the torus. Viewing `V` as a PL manifold through the single chart `Φ ∘ σ⁻¹`, the
-Moise approximation theorem gives a PL homeomorphism `f` of `V` onto itself that moves each
-point by less than half its distance to the complement of `V`. Such a homeomorphism extends by
-the identity to a homeomorphism `G` of `X`, the torus `G ∘ τ` is the PL image of the polyhedral
-square donut, hence a PL piece, and pulling the atlas back along `G` makes `τ` a PL piece
-(`hasPLPieceAtlas_of_bicollar`). Every compact topological 3-manifold carries a PL atlas and a
-compatible metric, so every bicollared torus in it has a PL piece atlas. This applies to the
-seam tori of a reconstruction of a smooth torus assembly, which removes the PL piece hypothesis
-from the compressing disc criterion for incompressibility.
--/
 
 noncomputable section
 open Set Topology
 open DifferentialGeometry DifferentialGeometry.Topology
 open DifferentialGeometry.Topology.PiecewiseLinear
 
-namespace GC.Topology
+namespace DifferentialGeometry.Topology
 universe u
 
 theorem isPLHomeomorphInto_comp_symm_of_singleton {M N : Type*} [TopologicalSpace M]
@@ -181,11 +165,11 @@ theorem hasPLPieceAtlas_of_openPartialHomeomorph {X : Type u} [TopologicalSpace 
   let := TopologicalSpace.metrizableSpaceMetric X
   exact hasPLPieceAtlas_of_bicollar B hB Φ σ hΦ hσ hQ τ hτ
 
-end GC.Topology
+end DifferentialGeometry.Topology
 
-namespace GC.Endpoint
+namespace DifferentialGeometry.Topology.ThreeManifold
 namespace SmoothAssembly
-open GC.Topology
+open DifferentialGeometry.Topology
 universe u
 variable {C : CompactCarrier.{u}} {G : TorusGluing C}
 
@@ -202,4 +186,4 @@ theorem incompressible_iff_of_isTriangulationOrientable (A : SmoothAssembly G)
   A.incompressible_iff_of_hasPLPieceAtlas r (A.hasPLPieceAtlas_torusInPrime r) hO
 
 end SmoothAssembly
-end GC.Endpoint
+end DifferentialGeometry.Topology.ThreeManifold

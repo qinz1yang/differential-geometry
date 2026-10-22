@@ -61,7 +61,6 @@ theorem simplyConnectedSpace_capComponent [SimplyConnectedSpace M.Carrier]
     not_simplyConnectedSpace_sphereTwoTimesCircleLift_ulift).mp hsc
   exact h.2 _ (List.mem_map.mpr ⟨K, hcov K, rfl⟩)
 
-
 theorem exists_connectedSum_capComponents_of_simplyConnected [SimplyConnectedSpace M.Carrier] :
     ∃ L : List (ConnectedComponents E.capped.Carrier), L.Nodup ∧ (∀ K, K ∈ L) ∧
       Nonempty (M.Carrier ≃ₜ (finiteConnectedSum (L.map E.capped.component)).Carrier) := by

@@ -9,18 +9,6 @@ import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
 import DifferentialGeometry.Topology.Manifold.InverseFunction
 import DifferentialGeometry.Geometry.Metric.PolarCoordinates
 
-/-!
-# Stereographic ball charts on an antipodal quotient of `S³`
-
-Chapter 7, packet P8c. Let `p : S³ → Z` present `Z` as the antipodal quotient of `S³` and let
-`σ⁻¹` be the inverse stereographic projection from a fixed pole, so that `-σ⁻¹ w = σ⁻¹ (-4 w/‖w‖²)`.
-The map `w ↦ p (σ⁻¹ (κ w))` is a ball chart of `Z` (`AntipodalSpherePresentation.exists_ballChart`)
-and, up to a linear isometry, an oriented one (`exists_orientedBallChart`). The core map
-`(y, t) ↦ p (σ⁻¹ (μ t • R y))` built from the profile `μ` is a local diffeomorphism on
-`S² × (-5/12, 5/12)`, is invariant under `(y, t) ↦ (-y, -t)`, is injective modulo that involution,
-and fills the complement of the unit ball of the chart for `|t| ≤ 1/4`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -29,7 +17,7 @@ open Set Function Manifold
 open DifferentialGeometry DifferentialGeometry.Topology
 open scoped Manifold ContDiff Topology
 
-namespace GC.Geometry.SphericalProduct
+namespace DifferentialGeometry.Geometry.SphericalProduct
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "E4" => EuclideanSpace ℝ (Fin 4)
@@ -453,4 +441,4 @@ theorem isLocalDiffeomorphAt_core {y : S2} {t : ℝ} (ht : t ∈ dihedralDomain)
 
 end DihedralChart
 
-end GC.Geometry.SphericalProduct
+end DifferentialGeometry.Geometry.SphericalProduct

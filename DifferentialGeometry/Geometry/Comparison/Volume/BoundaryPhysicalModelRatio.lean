@@ -18,11 +18,6 @@ import DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality.Var
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorMetric
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
 
-/-!
-Actual pole families have model-normalized physical birth density tending to one.
-Real near-pole bounds and angular rank provide the initial input for Ricci comparison.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -44,7 +39,6 @@ variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
   [modelBoundary : HasSmoothBoundary E H I]
   {M : Type*} [manifoldTopology : TopologicalSpace M] [manifoldCharts : ChartedSpace H M]
   [manifoldSmooth : IsManifold I ∞ M] [manifoldT2 : T2Space M]
-
 
 private theorem physicalModelRatio_infty_ne_zero : (∞ : WithTop ℕ∞) ≠ 0 := by simp
 

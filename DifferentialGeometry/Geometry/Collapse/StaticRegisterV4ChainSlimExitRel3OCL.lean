@@ -1,27 +1,16 @@
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainSlimExitRel2OCL
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainSlimArcExits3OCL
 
-/-!
-# Draft 74, clause (b) of the closed gate, with the end classification exposed
-
-Lane C14-REG-CHAIN (by S-REG-CHAIN6), G4 (suffix `_OCL`). `exists_slimExit_rel3_OCL` (G1,
-untouched) with ONE more conjunct in each arc disjunct (sphere and torus): the end of the arc is
-free iff its end value is not a slim face point,
-`∀ b, a.ends.kind b = none ↔
-  (S.chain.slimD₃_OCL hεr).arc k (iccEnd b) ∉ S.chain.slimFacePoints_ZSP35`.
-The loop exits are G1's (`exists_slimLoopExit_OCL`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry GC.Endpoint GC.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Analysis
 open DifferentialGeometry.Topology
-open GC.GraphManifold GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -41,10 +30,6 @@ variable (S : ClosedChainEZRowsSource_RGC K R M δ εr Λz) (B : ClosedBases74 S
   (hεr : εr < 1 / 2) (zero : ZSP02SmoothExit74 S)
   (P : ClosedStageGeometryU74 (S.goodCut_OCL B hT hεr) zero)
 
-/-- **The slim arc exit of the component of arc `k` at `D_R`, with the end coordinate of every
-free end and the end classification**: the arc exit of G39 for the data of `D_R`
-(`zero_end_face74` for the zero-face ends), the descent clause and the classification clause of
-`slim_arc_exit3_OCL`. -/
 theorem exists_slimArcExit3_OCL (hK : 5 ≤ K) (k : Fin (S.chain.slimD₃_OCL hεr).m) :
     ∃ x : SlimPieceExit74 P.A.zero P.A.cusp,
       range x.piece.map = M.ψ '' (S.chain.slimMap_ZSP35 ⁻¹'
@@ -83,14 +68,6 @@ theorem exists_slimArcExit3_OCL (hK : 5 ≤ K) (k : Fin (S.chain.slimD₃_OCL h�
     (S.goodCut_D₃_reg_OCL B hT hεr) (S.goodCut_D₃_bdry_OCL B hT hεr)
     (fun y hy hs hne => S.zero_end_face74 zero hεr hy hs hne) k
 
-/-- **Clause (b) of the closed gate at `D_R`, with the binding relations of G40, the end
-coordinate of every free slim end (G1) and the end classification** (G4): the slim exit of the
-stage geometry `P` and its cut, over the arcs and loops of `D₃` of `D_R`. The exit of the
-component of arc `k` is a sphere / torus arc exit with the projection identity
-`f₃(ψ⁻¹(F (z, t))) = arc k t`, both end slices the whole end fibres, for every free end `b` a
-smooth `e` on an open `Ne` with `a.ends.fn b y = e (f₃ (ψ⁻¹ y))` on `a.ends.near b`, and the end
-`b` is free iff its end value `arc k (iccEnd b)` is not a slim face point; the exit of the
-component of loop `j` is as in G40. -/
 theorem exists_slimExit_rel3_OCL (hK : 5 ≤ K) :
     ∃ Xe : SlimExit74 P.A P.cut,
       (∀ k : Fin (S.chain.slimD₃_OCL hεr).m, ∃ jx : Fin Xe.count,

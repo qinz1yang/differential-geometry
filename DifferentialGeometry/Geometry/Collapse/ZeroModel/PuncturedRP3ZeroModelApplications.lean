@@ -1,14 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.ZeroModel.PuncturedRP3ZeroModel
 
-/-!
-# Consumer of Q1: the punctured `ℝP³` zero model with its boundary sphere
-
-Lane LFR54-QUOT. The embedding of Q1 can be chosen so that, in addition, the boundary unit sphere
-bundle `‖z‖ = 1` of `D(V)` is carried exactly onto the boundary sphere `c.chart '' S²` of the removed
-ball (`exists_puncturedRP3_embedding_boundary_of_antipodal_unit_map`): the form used by the
-connected-sum gluing of the `puncturedRP3` zero model (LFR52, ZSP02 boundary type `S²`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -33,8 +24,6 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimension
   [FiberBundle F V] [VectorBundle ℝ F V] [ContMDiffVectorBundle ∞ F V (𝓡 2)]
   [IsContMDiffRiemannianBundle (𝓡 2) ∞ F V]
 
-/-- **Punctured `ℝP³` zero model with boundary.** Q1 together with the boundary correspondence:
-the unit sphere bundle of `D(V)` goes exactly onto the boundary sphere of the removed ball. -/
 theorem exists_puncturedRP3_embedding_boundary_of_antipodal_unit_map
     (hd : Module.finrank ℝ (E2 × F) = 2 + 1)
     (ν : S2 → TotalSpace F V) (hν : ContMDiff (𝓡 2) ((𝓡 2).prod 𝓘(ℝ, F)) ∞ ν)

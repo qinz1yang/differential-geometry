@@ -1,22 +1,14 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.MicroGlueVolumeTest
 
-/-!
-# CH12-S21 / T3, group S: Bishop--Gromov scale-down of a test ball
-
-A ball `B(p, r)` with `sec ≥ -r⁻²` and `vol ≥ w r³` has, at every smaller scale `a ≤ r`,
-`sec ≥ -a⁻²` on `B(p, a)` and `vol B(p, a) ≥ c w a³` with a numerical `c` (independent of `w`,
-`a`, `r` and the manifold).
--/
-
 set_option autoImplicit false
 noncomputable section
 open Set
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 theorem seed_scale_down_S21 :
@@ -70,4 +62,4 @@ theorem seed_scale_down_S21 :
     exact (ENNReal.mul_le_mul_iff_right (ENNReal.ofReal_pos.mpr (by positivity)).ne'
       ENNReal.ofReal_ne_top).mp hkey
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

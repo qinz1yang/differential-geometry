@@ -1,35 +1,17 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPantsGeometryShapes
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPantsGeometryNormalise
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPantsGeometryNormalise
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsBlockGeometry
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusMappingClassProof
-
-/-!
-# Assembly of `FilledPantsBlockGeometry` from the two families
-
-Lane A5 (design `docs/geometrization/handoffs/20261004-design-a5-filled-pants-assembly.md`, §0,
-§6 tier T4). The frozen interface quantifies over blocks with `k = 3`, a filling, a port and
-`openModelOf = .hyperbolicProduct`; by `filledPants_cases` the data are the one-cone family or the
-two-cone family. For the one-cone family route R (`Seifert/FilledPantsGeometryNormalise.lean`)
-transports any interior geometry of the standard carrier `oneConeStandardCarrier p q`
-(`exists_oneConeInteriorGeometry_of_standard`); charts exist for every block because
-`TorusMappingClassLinear` is proved (`torusMappingClassLinear_holds`). The two-cone family is
-reduced to an explicit datum `twoConeData` (`eq_twoConeData`) with the cones at the holes `1`
-and `2` and the port at the outer circle (`exists_twoConePortCharts`).
-`filledPantsBlockGeometry_of_families` assembles the frozen statement from a geometry on every
-standard one-cone carrier (lane A4D) and a geometry on every two-cone block (route D, this lane's
-remaining tiers); nothing is assumed beyond these two explicit inputs.
--/
 
 set_option autoImplicit false
 
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold GC.Geometry
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Geometry
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 variable {W : CompactCarrier.{u}} {d : SeifertData}
 
@@ -65,7 +47,7 @@ theorem SeifertBlock.exists_oneConeInteriorGeometry_of_standard (B : SeifertBloc
       letI := Manifold.interiorChartedSpace W.model ∞ (M := W.pieceInterior ⊤)
       letI := Manifold.interiorIsManifold W.model ∞ (M := W.pieceInterior ⊤)
       G.model = ThurstonModel.hyperbolicProduct :=
-  GC.Seifert.exists_oneConeInteriorGeometry_of_standard p q hp hpq
+  DifferentialGeometry.Topology.ThreeManifold.Seifert.exists_oneConeInteriorGeometry_of_standard p q hp hpq
     (Classical.choice (B.exists_charts torusMappingClassLinear_holds)) hports hcones hG
 
 end OneCone
@@ -165,4 +147,4 @@ theorem filledPantsBlockGeometry_of_families
     exact B.exists_oneConeInteriorGeometry_of_standard p q hp hpq hports hcones (hone p q hp hpq)
   · exact htwo W d B p₁ q₁ p₂ q₂ hports hcones hne
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

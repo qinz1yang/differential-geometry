@@ -4,7 +4,6 @@ import DifferentialGeometry.Analysis.Spectral.Tensor.ChartLeviCivitaParallelCLMO
 
 noncomputable section
 
-
 open Bundle Set IsManifold ContinuousLinearMap Filter
 open scoped Manifold Topology Bundle ContDiff BigOperators
 

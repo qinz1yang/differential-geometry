@@ -12,7 +12,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle Filter Function Manifold MeasureTheory Set
 open scoped ContDiff ENNReal Manifold Topology
@@ -739,4 +739,4 @@ theorem exists_lMinimizingVector_rm
     _ = lCost S T x y tau := hcost
     _ = lCost S T x (lExp S T x Z tau) tau := by rw [hExp]
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

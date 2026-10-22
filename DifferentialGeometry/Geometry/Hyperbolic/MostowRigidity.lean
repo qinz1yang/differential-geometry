@@ -391,7 +391,6 @@ private theorem existsUnique_isometry_of_normalized_cover_data
   apply IsometryEquiv.ext
   exact congrFun hfun
 
-
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem mostow_prasad_rigidity

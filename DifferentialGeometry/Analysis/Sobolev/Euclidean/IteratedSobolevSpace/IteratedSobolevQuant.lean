@@ -1,7 +1,6 @@
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.SupportAndDomain.IteratedSobolevSupportPromotion
 import DifferentialGeometry.Analysis.Estimates.WeightedSums
 
-
 noncomputable section
 
 open MeasureTheory Set Filter Topology

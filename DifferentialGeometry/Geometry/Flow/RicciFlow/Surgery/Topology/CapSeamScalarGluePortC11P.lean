@@ -1,27 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapBoundaryChord
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StaticCapCoordinates
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckAnnulusControl
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckAnnulusControlPortC11P
 import DifferentialGeometry.Topology.MetricSpace.BallPasting
-
-/-!
-# S-CH11-FIX5 port of astra `CapSeamScalarGlue`（`PortC11P`）
-
-来源：donor `CapSeamScalarGlue.lean`（Jui-Hui `chapter11-astra` @ `a73e4bdbfd`）。
-donor 文本在本树有 7 个 error（`NeckAnnulusControl` 落地后暴露），均为实例 / 型对齐问题；本 port 只做
-elaboration 层面修补（no statement / definition / proof idea altered）：
-* 在 namespace 开头加 `attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace`（同 `NeckAnnulusControl` / `CapWindowLocalInverse` donor 文件
-  的第一行；W8 fat 宿主里这两个 Tensor0S 实例是全局的，会抢在 Riemannian bundle 实例前面）。
-* 加 file-local `Nonempty (Sphere 2)` 实例（同 `CapAnnulusCoordinatesPortC11P`）。
-* `truncatedAnnulusDistance_lipschitzOn`：开头 `have : LocallyCompactSpace M :=
-  ChartedSpace.locallyCompactSpace ThreeSpace M`（给 `PseudoEMetricSpace.ofRiemannianMetric` 要的
-  `RegularSpace M`）；`apply (show … by simpa only [truncatedAnnulusDistance, …] using h).trans`
-  改为 `simp only [ENNReal.coe_one, one_mul] at h; exact h`（`edist` 与 `riemannianEDistOf`、以及
-  `truncatedAnnulusDistance` 的 delta 只差默认透明度的 defeq，`simpa` 收尾只做 reducible 匹配）。
-* `PresentedStaticCap` 一节开头加 `private local instance terminalSigmaCompact :
-  SigmaCompactSpace E.incoming.terminalRegularOpen`（同树内 `BackwardNeckMetric` 的写法；
-  `NormalizedNeck` 的 `annulusPoint_boundary` / `annulusPoint_retained` 需要它）。
--/
 
 set_option autoImplicit false
 noncomputable section
@@ -30,7 +10,7 @@ open Set Bundle Manifold Function
 open DifferentialGeometry DifferentialGeometry.Geometry
 open scoped Manifold ContDiff NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
@@ -96,7 +76,6 @@ theorem oldOutput_collarOldPoint (hOld : E.old = E.transition.trace.retainedCore
     E.oldOutput (S.collarOldPoint hOld x) = S.inclusion (S.witness.retained x) :=
   Sum.inl.inj ((E.oldOutput_eq (S.collarOldPoint hOld x)).symm.trans (S.retained_eq x))
 
-/-- The actual post-window labels agree with the same retained old-output map. -/
 theorem window_collarOldPoint (hOld : E.old = E.transition.trace.retainedCore)
     (hcoord : S.witness.HasRadialCoordinates) (x : neckRetainedCollar S.delta)
     (hx : (standardCapL + x.val.2) • (x.val.1 : ThreeSpace) ∈ standardCapWindow D) :
@@ -105,8 +84,6 @@ theorem window_collarOldPoint (hOld : E.old = E.transition.trace.retainedCore)
         E.oldOutput (S.collarOldPoint hOld x) := by
   rw [hcoord.2 x hx, S.oldOutput_collarOldPoint hOld x]
 
-/-- Glue the supplied boundary extension to the original terminal-distance data
-on both sides of a fixed coordinate neighborhood of every seam point. -/
 theorem exists_local_scalar_glue (p : E.incoming.terminalRegularOpen) (R : ℝ≥0) :
     ∃ (f φ : ThreeSpace → ℝ),
       LipschitzWith S.boundaryExtensionConstant f ∧
@@ -153,9 +130,6 @@ theorem exists_local_scalar_glue (p : E.incoming.terminalRegularOpen) (R : ℝ�
     · exact (S.neck.truncatedAnnulusDistance_lipschitzOn p R hx₀).mono inter_subset_left
     · exact hseam.mono inter_subset_right
 
-/-- A coordinate-local receiver for the same actual cap and retained maps. The
-coordinate companion is produced by the canonical finite constructor. This gives
-no global output Lipschitz bound and no whole-event distance comparison. -/
 theorem exists_actual_local_scalar_glue
     (hOld : E.old = E.transition.trace.retainedCore)
     (hcoord : S.witness.HasRadialCoordinates)
@@ -199,4 +173,4 @@ theorem exists_actual_local_scalar_glue
       S.oldTerminal_collarOldPoint hOld x hbuffer]
 
 end MetricCutCapEvent.PresentedStaticCap
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -1,7 +1,6 @@
 import DifferentialGeometry.Geometry.Operator.Laplacian.Basic
 import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Local.ChartInvariance
 
-
 noncomputable section
 
 open DifferentialGeometry.Integral.DivergenceTheorem

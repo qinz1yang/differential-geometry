@@ -1,7 +1,6 @@
 import DifferentialGeometry.Analysis.Elliptic.Operator.ChartLocalLaplacian
 import DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity.SmoothWeakSolutionH2
 
-
 noncomputable section
 
 open Bundle Manifold Set MeasureTheory Filter Topology Function

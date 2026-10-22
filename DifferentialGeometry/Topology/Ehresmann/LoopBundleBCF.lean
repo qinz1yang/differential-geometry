@@ -2,17 +2,6 @@ import DifferentialGeometry.Topology.Ehresmann.FibreProjectionOpenBCF
 import Mathlib.Topology.Connected.Basic
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 
-/-!
-# Bundles over a loop of the base (lane S-BCF03b; kernels of `circle_base` and of connectedness)
-
-* `preconnectedSpace_of_isOpenMap_fibres_BCF`: a surjective open map with preconnected fibres onto
-  a preconnected space has a preconnected total space;
-* `exists_circleBase_of_loop_BCF`: over an injective loop `l : S¹ → Bs ⊆ H` (target Hausdorff) the
-  union of the whole fibres of a map `f` with local product charts has a continuous OPEN projection
-  to `S¹`, `l (p x) = f x` (the field `circle_base` of `EmbeddedFacePartition_BCF`);
-* `isPreconnected_preimage_loop_BCF`: that union is preconnected when the fibres are.
--/
-
 set_option autoImplicit false
 
 open Set Function Topology
@@ -25,8 +14,6 @@ section Connected
 
 variable {α β : Type*} [TopologicalSpace α] [TopologicalSpace β]
 
-/-- **A surjective open map with preconnected fibres onto a preconnected space has a preconnected
-total space.** -/
 theorem preconnectedSpace_of_isOpenMap_fibres_BCF [PreconnectedSpace β] {g : α → β}
     (hg : IsOpenMap g) (hs : Surjective g) (hfib : ∀ b, IsPreconnected (g ⁻¹' {b})) :
     PreconnectedSpace α := by
@@ -69,8 +56,6 @@ section Loop
 variable {E Q Wt H : Type*} [TopologicalSpace E] [TopologicalSpace Q] [TopologicalSpace Wt]
   [TopologicalSpace H] [T2Space H] {X : Set Wt} {f : Wt → H} {Bs : Set H} {l : Circle → H}
 
-/-- **The projection of the bundle over a loop of the base to the circle** (`circle_base`): a
-continuous open map `p` with `l (p x) = f x`. -/
 theorem exists_circleBase_of_loop_BCF (hlc : Continuous l) (hli : Injective l)
     (hlB : range l ⊆ Bs) (hfc : ContinuousOn f X)
     (hchart : ∀ y ∈ range l, ∃ (σ : E → H) (φ : E × Q → Wt) (O : Set H) (x₀ : E), σ x₀ = y ∧
@@ -90,7 +75,6 @@ theorem exists_circleBase_of_loop_BCF (hlc : Continuous l) (hli : Injective l)
   exact h
 
 omit [T2Space H] in
-/-- **The bundle over a loop of the base is preconnected** when its fibres are. -/
 theorem isPreconnected_preimage_loop_BCF (hlc : Continuous l) (hlB : range l ⊆ Bs)
     (hchart : ∀ y ∈ range l, ∃ (σ : E → H) (φ : E × Q → Wt) (O : Set H) (x₀ : E), σ x₀ = y ∧
       IsEmbedding σ ∧ IsOpen O ∧ range σ = Bs ∩ O ∧ Continuous φ ∧

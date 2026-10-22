@@ -1,14 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRowsFinalA4WholeBGR
 
-/-!
-# Headline consumer of A4 whole on the PRODUCTION chain (S-BCG-ROWS3, G35)
-
-* **`bcg07_whole_headline_BGR`**: A2 v3's statement with the premises of
-  `bcg07_row_whole_final_BGR`;
-  one chain with every slot active, one A4 output, `M₁` compact in `{D ≥ 35}` with
-  `∂M₁ = ⋃ zero faces ∪ ⋃ H_b`, and every cusp front meeting `X₃` is one whole slim fibre.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -16,8 +7,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -33,9 +24,6 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
   connectedSpace_interior_BDRY2
 
-/-- **Headline consumer** of A4 whole and the BCG07 row on the PRODUCTION chain: one chain, one A4
-output, `M₁` compact in `{D ≥ 35}`, `∂M₁ = ⋃ zero faces ∪ ⋃ H_b`, every cusp front meeting `X₃`
-is one whole slim fibre. -/
 theorem bcg07_whole_headline_BGR (Kj : ℕ) {cadj ν : ℝ} (hcadj : 0 < cadj)
     (hν : 0 < ν) (hν1 : ν < 1) :
     ∃ (Ξ Γ Sg eg c cw : Fin 3 → ℝ),
@@ -52,14 +40,10 @@ theorem bcg07_whole_headline_BGR (Kj : ℕ) {cadj ν : ℝ} (hcadj : 0 < cadj)
         {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
         (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ
           Λz θ W g δn n B oM),
-        -- BEGIN premise block
-        -- (i)+(ii) the uniform register block (A2-mk's, verbatim)
         0 ≤ Λ → 0 < Δ → μ ≤ 1 / 100 → τ ≤ 1 / 100 → 100 * Δ * Λ ≤ 1 / 100 → 0 ≤ V → 0 < β 1 →
         0 < b → e ≤ 1 / 10 → 1 ≤ Δ → 1000000 * Δ * Λ < 1 / 100000 →
         4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax → e < 1 / 40 → 1600 * (1000000 * Δ) ≤ T →
         σs ∈ Icc (0 : ℝ) 1 → σc ∈ Icc (0 : ℝ) 1 → γc ∈ Icc (0 : ℝ) 1 → εr ∈ Icc (0 : ℝ) 1 →
-        -- (iii) ProducerDP v3's premise block (verbatim)
-        -- circle port block (PortTargets v3.1, port_circle_interior_table_BAUGP), eg ↦ eg / 2
         0 ≤ Λ → μ ≤ 1 / 100 → τ ≤ 1 / 100 → 10 ^ 6 * Δ * Λ < 1 / 10 ^ 5 →
         4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax → e < 1 / 40 → 1600 * (1000000 * Δ) ≤ T →
         0 ≤ ε → ε ≤ 1 → 0 ≤ σc → σc ≤ θt ^ 2 / 1000 → μ * Δ ≤ θt / 100 →
@@ -68,7 +52,6 @@ theorem bcg07_whole_headline_BGR (Kj : ℕ) {cadj ν : ℝ} (hcadj : 0 < cadj)
         ζ ≤ θt ^ 2 / 1000 → εr ≤ θt / 100 → 20 * Λz ≤ T → σ⁻¹ ≤ Lmax →
         1000 * tcpGraphConst * Δ * Λ < eg 0 / 2 →
         0 < Δ → 100 * Δ * Λ ≤ 1 / 100 → 0 ≤ V → 0 < β 1 → 0 < b → e ≤ 1 / 10 →
-        -- edge port block (PortTargets v3.1, port_edge_interior_table_BAUGP), eg ↦ eg / 2
         b ≤ η₀ → s < 1 / 1000000 → β 1 ≤ η₀ → Lc ≤ Lmax →
         σc ≤ (eg 1 / 2 / (20 * egpGraphConst)) ^ 2 / 10 ^ 8 →
         μ * Δ < eg 1 / 2 / (20 * egpGraphConst) / 100 →
@@ -76,13 +59,10 @@ theorem bcg07_whole_headline_BGR (Kj : ℕ) {cadj ν : ℝ} (hcadj : 0 < cadj)
         vs < eg 1 / 2 / (20 * egpGraphConst) / 100 → 0 < ζ →
         ζ ≤ (eg 1 / 2 / (20 * egpGraphConst)) ^ 2 / 10 ^ 8 → ζ ≤ 1 / (1000 * (1000000 * Δ)) →
         εr < eg 1 / 2 / (20 * egpGraphConst) / (100 * (1000000 * Δ)) → β 2 = β₂ →
-        -- slim port block (PortTargets v3.1, port_slim_interior_table_BAUGP; 0 < σs, 0 < ζ above)
         σs < θs ^ 2 / 10 ^ 6 → vs < θs / 100 →
         ζ < θs ^ 2 / 10 ^ 6 → ζ < 1 / (100 * (1000000 * Δ)) →
         εr < θs / (100 * (1000000 * Δ)) → 0 ≤ εr →
-        -- N76-7 and the transfer budget (R1) at every stage
         0 ≤ θ → (∀ j, 16 * bmConst_BAUGC * θ ≤ eg j) →
-        -- END premise block
         S.SeparatedCollarZero_BIF →
         3 * βc ≤ β 2 → 0 ≤ γ → γ ≤ 1 / 2 → γ + β 2 < 1 / 10 → β 2 ≤ 1 / 10000000 → 5 ≤ K →
         32 * (1000000 * Δ) ≤ (n : ℝ) → μ ≤ 1 / 10 ^ 8 → τ ≤ 1 / 10 ^ 8 → b ≤ 1 / (1000 * Δ) →
@@ -132,6 +112,5 @@ theorem bcg07_whole_headline_BGR (Kj : ℕ) {cadj ν : ℝ} (hcadj : 0 < cadj)
     hA4.choose_spec
   exact ⟨DP, C, hact, hA4.choose, hA4.choose_spec, hrow.2.2.2.1, hrow.2.2.2.2.1, hrow.2.2.2.2.2.1,
     hrow.2.2.2.2.2.2.2⟩
-
 
 end DifferentialGeometry.Geometry.Collapse

@@ -1,34 +1,13 @@
 import DifferentialGeometry.Geometry.Collapse.SelectedZeroPacketsOriginalBuffer
 import DifferentialGeometry.Geometry.Collapse.RadialAnnularCutoff
 
-/-!
-# LPA05's selected zero packets and LPA06's zero cutoffs
-
-Blueprint `master207A.tex`, LPA05 (`thm:collapse-simultaneous-selected-zero-packets`,
-A:30548–30584) and the zero kind of LPA06 (`thm:collapse-simultaneous-finite-local-cover`,
-A:30586–30660: "Zero cutoffs from LC31 are supported strictly within their selected radius balls:
-their outer profile level is 9/10 and their value error is e < 1/40. Those balls are pairwise
-disjoint", and "the zero tenth-radius balls lie inside the actual smooth cores, since
-η < 1/10 + e < 1/5 there").
-
-* `selected_zero_cutoffs`: the LC31 cutoffs of a disjoint selected family (kernel).
-* `exists_selected_zero_packets_of_aligned_metric`: LCP04 transported from `inducedMetricSpace g`
-  to any aligned metric (the standing-sequence convention `mX i` + `hmetric`), via
-  `MetricSpace.ext` and `subst`; LC73's clause is not transported (see its docstring).
-* `exists_selected_zero_packets_with_cutoffs`: LPA05's post-selection content with ONE global
-  zero-scale buffer, together with the zero cutoffs.
-
-The witnesses at every centre (LPA02), LFR54's sublevel types and the selected LC61 identifications
-are NOT produced here: LPA02 needs LFR49, LFR54 is not started (sheet `sheet-F8-LPA.md`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Bundle Manifold Set Metric
 open scoped Topology ContDiff Manifold ENNReal
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 open DifferentialGeometry
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
@@ -49,15 +28,6 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-/-- **LPA06, zero kind (kernel).** For a family `J` of centres with pairwise disjoint balls
-`B(i, r_i)` and, at every selected centre, a radial function `η_i` with LC31's inputs at scale
-`r_i` (continuous, smooth on an open `O_i ⊇ η_i⁻¹[1/5, 9/10]`, value error
-`|η_i − d(·,i)/r_i| < e` with `e < 1/40`, gradient at most `1 + ε` in `r_i⁻² g` on the band),
-the LC31 cutoffs `ζ_i = Φ ∘ η_i` are smooth, `[0,1]`-valued, equal to one on
-`η_i ∈ [3/10, 4/5]`, have closed support in `{(1/5 − e) r_i < d(·,i) < (9/10 + e) r_i}`, hence
-strictly inside `B(i, r_i)` and compact, have gradient at most `L (1 + ε)` in `r_i⁻² g` for ONE
-`L`, the tenth ball `B(i, r_i/10)` lies in `{η_i < 1/5}`, and the closed supports are pairwise
-disjoint. -/
 theorem selected_zero_cutoffs {M : Type u} [MetricSpace M] [ChartedSpace H M]
     [IsManifold I ∞ M] [ProperSpace M] (g : SmoothRiemannianMetric I M) (J : Set M)
     (r : M → ℝ) (hr : ∀ i, 0 < r i) (hdisj : J.PairwiseDisjoint fun i => ball i (r i))
@@ -129,11 +99,6 @@ theorem selected_zero_cutoffs {M : Type u} [MetricSpace M] [ChartedSpace H M]
   refine ⟨L, hL0, key, ?_⟩
   exact hdisj.mono_on fun i hi => (key i hi).2.2.2.2.1
 
-/-- **LCP04 for an aligned metric.** LCP04 (`exists_selected_zero_packets_of_original_buffer`)
-for ANY metric space structure `m` whose distance is the real form of the `g`-length distance,
-with the original buffer stated on `m`-balls. The LC73 clause is not included: it installs
-`radialScaledManifold`, whose type requires the ambient topology to BE the metric's, so it cannot
-be transported by `subst` (it stays available for `inducedMetricSpace g` in LCP04 itself). -/
 theorem exists_selected_zero_packets_of_aligned_metric (hE : Module.finrank ℝ E = 3)
     {β : ℕ → ℝ} (hβ : 0 < β 1) (hβone : β 1 < 1) {ζ : ℝ} (hβζ : β 1 < ζ) (hζone : ζ < 1) :
     ∃ ε δ' Λ' : ℝ, 0 < ε ∧ ε < 1 / 4 ∧ 0 < δ' ∧ 0 < Λ' ∧
@@ -214,16 +179,6 @@ theorem exists_selected_zero_packets_of_aligned_metric (hE : Module.finrank ℝ 
     rw [inducedMetricSpace_ball g]; exact hy), (hdata i hi).2⟩
   exact ⟨h1, h2, h3, h5⟩
 
-
-/-- **LPA05 kernel with LPA06's zero cutoffs.** On a closed connected manifold `M` with an aligned
-metric, for every `r` with `T ρ ≤ r ≤ U ρ` and ONE curvature buffer `sec ≥ −(1/60)² r(p)⁻²` on
-`B(p, 400 r(p))` at every point (on the LPA04 tail this is LPA01's zero-scale clause, see
-`SharedInteriorAssignment`), and for ANY families of models, cones, maps and radial functions fixed
-before the selection: one LC66 selection `J` (finite, disjoint `r`-balls meeting the zero stratum,
-LC62 locality) such that, under the original data at the selected centres, LC80's shell splitting,
-tenth-radius cover of the zero stratum, ORIGINAL radial coordinate and LC77's end count hold for
-the SAME data, and the LC31 cutoffs of the SAME radial functions have the conclusions of
-`selected_zero_cutoffs` (disjoint closed supports strictly inside the selected balls). -/
 theorem exists_selected_zero_packets_with_cutoffs (hE : Module.finrank ℝ E = 3)
     {β : ℕ → ℝ} (hβ : 0 < β 1) (hβone : β 1 < 1) {ζ : ℝ} (hβζ : β 1 < ζ) (hζone : ζ < 1) :
     ∃ ε δ' Λ' : ℝ, 0 < ε ∧ ε < 1 / 4 ∧ 0 < δ' ∧ 0 < Λ' ∧
@@ -325,6 +280,5 @@ theorem exists_selected_zero_packets_with_cutoffs (hE : Module.finrank ℝ E = 3
     (fun i hi => (hdata i hi).2.2.2.2.2.2.2.2.2.2.1)
     (fun i hi => (hdata i hi).2.2.2.2.2.2.2.2.2.2.2.1)
     (fun i hi => (hdata i hi).2.2.2.2.2.2.2.2.2.2.2.2)
-
 
 end DifferentialGeometry.Geometry.Collapse

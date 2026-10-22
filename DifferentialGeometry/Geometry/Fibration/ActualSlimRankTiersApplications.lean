@@ -1,23 +1,12 @@
 import DifferentialGeometry.Geometry.Fibration.ActualSlimRankTiers
 
-/-!
-# Consumer of SGP05's tiers: the reference bounds at EVERY preimage
-
-Blueprint `master207B.tex`, SGP05 (B:4684–4693): "The full marker of `i` at `x` forces
-`ζ_i(q) = 1` and `q ∈ U_i` … The original reference-axis test used in SGP03, now with its positive
-sign, gives `‖R_i dη_i(q)‖ > 9/10` in the original metric, while its upper bound is at most two."
-`sgp05_reference_bounds_of_preimage`: for every `q` with `π₃𝓔⁰(q) = π₃𝓔⁰(p)`
-(`p ∈ B(i, Lρ(i))`, `|η_i(p)| ≤ 8ℓ`), `q ∈ D_i`, `η_i(q) = η_i(p)` and both reference bounds hold
-at `q`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Metric
 open scoped Manifold ContDiff
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -36,9 +25,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {N C : X → Type} [∀ a, MetricSpace (N a)] [∀ a, ChartedSpace E3 (N a)]
   [∀ a, MetricSpace (C a)] {o : ∀ a, C a} {δ εr e T V : ℝ}
 
-/-- **SGP05's reference bounds at every preimage.** For `p ∈ B(i, Lρ(i))` with `|η_i(p)| ≤ 8ℓ`
-and every `q` with `π₃𝓔⁰(q) = π₃𝓔⁰(p)`: `q ∈ D_i`, `η_i(q) = η_i(p)`, a `ρ(i)⁻²g`-unit `w` with
-`dη_i(q)(w) > 9/10`, and `|dη_i(q)(w)| ≤ 2√(ρ(i)⁻²g(w, w))` for all `w`. -/
 theorem sgp05_reference_bounds_of_preimage
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (hΔ : 1 ≤ Δ) (hσs : 0 < σs)

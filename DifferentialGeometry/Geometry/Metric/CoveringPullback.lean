@@ -12,7 +12,6 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M C : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [TopologicalSpace C] [ChartedSpace H C] [IsManifold I ∞ C] [T2Space C]
 
-
 theorem localPullMetric_deck_isometry (g : SmoothRiemannianMetric I M)
     (proj : C → M) (hproj : IsLocalDiffeomorph I I ∞ proj) (τ : C ≃ₘ⟮I, I⟯ C)
     (hdeck : ∀ z, proj (τ z) = proj z) (z : C) (v w : TangentSpace I z) :

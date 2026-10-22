@@ -7,10 +7,10 @@ noncomputable section
 
 open Set Bundle
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 variable {M : Type*} [TopologicalSpace M] [T2Space M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
   {g : SmoothRiemannianMetric I3 M} {δ α : ℝ} {v : M}
@@ -79,4 +79,4 @@ theorem SpatialNeck.exists_at_minimizing_point_of_frontier_eq_slice
       (fun x hx y hy => EMetric.edist_lt_edist_add_edist_of_close_to_center (by positivity)
         (hboundary x hx) (hboundary y hy) hgap)) ht)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

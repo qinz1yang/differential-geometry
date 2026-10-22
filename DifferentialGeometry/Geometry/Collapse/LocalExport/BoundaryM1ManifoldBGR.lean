@@ -4,25 +4,6 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Assembl
 import DifferentialGeometry.Topology.Manifold.RatioCompatibleDefiner
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageCornerRankKernel74
 
-/-!
-# BCG07 clause 07.b2: `M₁` is a compact smooth manifold with boundary (S-BCG-ROWS3, G37)
-
-`M₁ = W ∖ int(Z ∪ C)` is the superlevel set `{∏ t_i ≥ 0}` of the product of the defining
-functions `t_i` of the pairwise disjoint regular faces (the actual zero domains
-`Z_k = {F_k ≤ 0}` and the cusp cores `C_b = {G_b − 40 ≤ 0}`): at most one factor is `≤ 0` at a
-point, so `∏ t_i ≥ 0` iff no factor is negative iff the point is outside every interior, and at a
-zero of the product exactly one factor vanishes and `d(∏ t_i) = (∏_{j ≠ i} t_j) dt_i ≠ 0`. The
-tree's regular-sublevel kernel for carriers of both kinds
-(`GC.GraphManifold.Assembly.carrierSublevel*`) then gives the manifold-with-boundary structure.
-
-* generic: `interior_sublevel_eq_BGR`, `compl_interior_iUnion_sublevel_BGR`,
-  `exists_isManifold_of_sublevel_set_BGR`, **`isManifold_compl_interior_union_BGR`**;
-* **`BoundaryGaf02ChainE.M₁_isManifold_BGR`** (07.b2): a `𝓡∂ 3`-structure on `↥M₁` for which
-  `M₁` is a compact smooth 3-manifold with boundary, the inclusion into `W` is smooth with
-  bijective differential, and its boundary points are exactly the actual zero faces and the cusp
-  fronts `H_b` (`M₁ ⊆ {D ≥ 35}`, so no point of `∂W` occurs).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -30,8 +11,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -46,13 +27,10 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
   connectedSpace_interior_BDRY2
 
-
 section Carrier
 
 variable {W : CompactCarrier.{0}} {ι : Type*}
 
-/-- **The interior of a regular sublevel is the strict sublevel** (Fermat at the interior points
-of the level). -/
 theorem interior_sublevel_eq_BGR {t : W.Carrier → ℝ} (ht : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ t)
     (hreg : ∀ x, t x = 0 → mfderiv W.model 𝓘(ℝ, ℝ) t x ≠ 0)
     (hint : ∀ x, t x = 0 → W.model.IsInteriorPoint x) :
@@ -79,8 +57,6 @@ theorem interior_sublevel_eq_BGR {t : W.Carrier → ℝ} (ht : ContMDiff W.model
     rw [h0] at h2
     linarith
 
-/-- **`M₁` as a superlevel set of the product**: for pairwise disjoint regular sublevels
-`{t_i ≤ 0}`, `(int ⋃ {t_i ≤ 0})ᶜ = {∏ t_i ≥ 0}`. -/
 theorem compl_interior_iUnion_sublevel_BGR [Fintype ι] {t : ι → W.Carrier → ℝ}
     (hsm : ∀ i, ContMDiff W.model 𝓘(ℝ, ℝ) ∞ (t i))
     (hreg : ∀ i x, t i x = 0 → mfderiv W.model 𝓘(ℝ, ℝ) (t i) x ≠ 0)
@@ -113,8 +89,6 @@ theorem compl_interior_iUnion_sublevel_BGR [Fintype ι] {t : ι → W.Carrier �
       exact mul_neg_of_neg_of_pos hneg (Finset.prod_pos hpos)
     linarith
 
-/-- **A regular sublevel set of a carrier is a manifold with boundary** (the tree's kernel,
-`carrierSublevel*`, stated for a set equal to the sublevel). -/
 theorem exists_isManifold_of_sublevel_set_BGR {S : Set W.Carrier} (f : W.Carrier → ℝ)
     (hS : S = {x | f x ≤ 0}) (hf : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ f)
     (hreg : ∀ x, f x = 0 → mfderiv W.model 𝓘(ℝ, ℝ) f x ≠ 0)
@@ -126,18 +100,13 @@ theorem exists_isManifold_of_sublevel_set_BGR {S : Set W.Carrier} (f : W.Carrier
         (mfderiv (𝓡∂ 3) W.model (fun y : ↥S => y.1) x)) ∧
       (∀ x : ↥S, (𝓡∂ 3).IsBoundaryPoint x ↔ (W.model.IsBoundaryPoint x.1 ∨ f x.1 = 0)) := by
   subst hS
-  exact ⟨GC.GraphManifold.Assembly.carrierSublevelChartedSpace W f 0 hf hreg hint,
-    GC.GraphManifold.Assembly.carrierSublevel_isManifold W f 0 hf hreg hint,
-    GC.GraphManifold.Assembly.carrierSublevel_contMDiff_val W f 0 hf hreg hint,
-    fun x => GC.GraphManifold.Assembly.carrierSublevel_mfderiv_val_bijective W f 0 hf hreg hint x,
-    fun x => GC.GraphManifold.Assembly.carrierSublevel_isBoundaryPoint_iff hf hreg hint
+  exact ⟨DifferentialGeometry.Topology.ThreeManifold.GraphManifold.carrierSublevelChartedSpace W f 0 hf hreg hint,
+    DifferentialGeometry.Topology.ThreeManifold.GraphManifold.carrierSublevel_isManifold W f 0 hf hreg hint,
+    DifferentialGeometry.Topology.ThreeManifold.GraphManifold.carrierSublevel_contMDiff_val W f 0 hf hreg hint,
+    fun x => DifferentialGeometry.Topology.ThreeManifold.GraphManifold.carrierSublevel_mfderiv_val_bijective W f 0 hf hreg hint x,
+    fun x => DifferentialGeometry.Topology.ThreeManifold.GraphManifold.carrierSublevel_isBoundaryPoint_iff hf hreg hint
       (x := x)⟩
 
-/-- **The removed-region complement of pairwise disjoint regular sublevels is a manifold with
-boundary**: for finitely many smooth `t_i` with nonzero differential at their zeros, zeros in the
-interior of `W`, and pairwise disjoint sublevels `{t_i ≤ 0}`, the set `(int ⋃ {t_i ≤ 0})ᶜ` is a
-smooth 3-manifold with boundary `(∂W ∩ S) ∪ ⋃ {t_i = 0}` (the inclusion is smooth with bijective
-differential). -/
 theorem isManifold_compl_interior_union_BGR [Finite ι] {t : ι → W.Carrier → ℝ}
     (hsm : ∀ i, ContMDiff W.model 𝓘(ℝ, ℝ) ∞ (t i))
     (hreg : ∀ i x, t i x = 0 → mfderiv W.model 𝓘(ℝ, ℝ) (t i) x ≠ 0)
@@ -218,9 +187,6 @@ namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-/-- **Each cusp core is the regular sublevel `{G_b − 40 ≤ 0}`** of BCG06's modified level `G_b`
-(smooth, no critical point on `{G_b ≤ 40}`, level `40` in the interior of `W`), and its front is
-the level `{G_b − 40 = 0}`. -/
 theorem cuspLevel_data_BGR {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
     (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
@@ -254,7 +220,7 @@ theorem cuspLevel_data_BGR {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
     fun x hx => ?_, fun x hx => ?_, ?_, ?_⟩
   · have hx40 : S.packet.toBoundaryCollarPacket.coreLevel_BCG6K i
         (chainBoundaryU_BCG6K C.toChain.E i) x = 40 := by linarith
-    rw [GC.GraphManifold.Assembly.FC39P0.mfderiv_sub_const_JN74]
+    rw [DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.mfderiv_sub_const_JN74]
     exact S.packet.toBoundaryCollarPacket.mfderiv_coreLevel_ne_zero_BCG6K i
       (cuspTolerance_le_thousandth_BCUSP1 _ _ _) hu C.toChain.c_two_pos_BCG6K.le hR
       (fun y _ => (hBI y).1) (C.bcg04_derivative_on_boundary_chain_BGR i) (le_of_eq hx40)
@@ -273,10 +239,6 @@ theorem cuspLevel_data_BGR {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
     ext x
     simp only [mem_ofPred_eq, sub_eq_zero]
 
-/-- **BCG07 clause 07.b2: `M₁` is a compact smooth manifold with boundary.** `↥M₁` carries a
-`𝓡∂ 3`-structure for which the inclusion into `W` is smooth with bijective differential, and its
-boundary points are exactly the actual zero faces and the cusp fronts `H_b` (no point of `∂W`
-occurs, `M₁ ⊆ {D ≥ 35}`). Premises: `εr < 1/2` (ZSP02's defining functions) and E4's block. -/
 theorem M₁_isManifold_BGR (hεr : εr < 1 / 2) {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
     (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)

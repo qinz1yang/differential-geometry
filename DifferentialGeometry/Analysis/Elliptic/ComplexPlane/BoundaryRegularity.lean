@@ -29,8 +29,6 @@ theorem exists_holder_fderiv_oddReflection
   intro φ hφ hcφ
   exact integral_laplacian_smul_oddReflection hφ hcφ hf hg hB
 
-
-
 theorem exists_contDiff_one_extension_of_norm_laplacian_le
     {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [CompleteSpace F]
     {f : ℂ → F} {R β : ℝ} (hR : 0 < R) (hβ : 0 ≤ β)

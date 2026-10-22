@@ -3,18 +3,6 @@ import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.OrientedSp
 import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.SplittingOrientation
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceOrientation
 
-/-!
-# LFR15 in the oriented case
-
-LFR15's last sentence (A:26103): "When the source manifolds are oriented, so is `Z` with the
-ordered Euclidean normal factor." `exists_finite_model_exact_splitting_oriented`: for oriented
-sources, the SAME limit of LFR15 (the oriented limit of LFR14, with orientation `oN` preserved
-eventually by the actual maps `jᵢ`) carries all clauses of `exists_finite_model_exact_splitting`
-and, in addition, the zero factor `Z` has a compatible smooth carrier `S` (`C^K`-diffeomorphic
-to `Z`) oriented by `oN` and the ordered basis `bF` of the Euclidean factor:
-`(X_{bF a})_a, (dι dψ b'_i)_i` is positive for `oN` exactly when `b'` is positive.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -26,7 +14,7 @@ namespace DifferentialGeometry.Geometry.Collapse.FiniteCategory
 
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.ExactSplitting
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.MetricSmoothing
-open DifferentialGeometry.Integral.Measure GC.MetricGeometry
+open DifferentialGeometry.Integral.Measure DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Topology DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Geometry.Collapse
 
@@ -35,7 +23,6 @@ attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddC
 
 universe u v w
 
-/-- **LFR15, oriented case (row).** -/
 theorem exists_finite_model_exact_splitting_oriented
     (n K : ℕ) (hn : 2 ≤ n) (hK : 4 ≤ K) {r v : ℝ} (hr : 0 < r) (hv : 0 < v)
     (A : ℝ → ℝ) (hA : ∀ R > 0, 0 < A R)

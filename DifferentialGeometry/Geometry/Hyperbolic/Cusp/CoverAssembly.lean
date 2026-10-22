@@ -12,7 +12,7 @@ import DifferentialGeometry.Geometry.Hyperbolic.ProjectedNormalizedCoverJet
 set_option autoImplicit false
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Geometry.Riemannian.Topology
 open DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Bundle
@@ -33,7 +33,7 @@ theorem exists_native_cover_square_of_curvature_identity
         -(1 / 4 : ℝ) * (H.metric.inner x X X * H.metric.inner x Y Y -
           H.metric.inner x X Y * H.metric.inner x X Y))
     (r₀ : ℝ) (hr₀ : 0 < r₀) :
-    ∃ q : C(V₂, Torus), ∃ P : C(Hyperboloid E₃, H.Carrier),
+    ∃ q : C(V₂, Topology.Torus), ∃ P : C(Hyperboloid E₃, H.Carrier),
       IsCoveringMap q ∧ Function.Surjective q ∧ IsCoveringMap P ∧
       ∀ (r : ℝ) (_ : 0 < r) (z : V₂),
         P (modelSlice r₀ r z) = Tr.cuspMap i (q z, halfSpaceOneLift r) := by

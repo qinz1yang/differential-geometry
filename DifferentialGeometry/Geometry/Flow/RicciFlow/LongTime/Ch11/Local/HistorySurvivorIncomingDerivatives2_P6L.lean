@@ -1,15 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.HistorySurvivorIncomingDerivatives_P6L
 
-/-!
-# L6-B 叶子：`curvDerivNorm_historical_localPullback_le_of_backwardPointTrace` 的足迹局部化（`_P6L`）
-
-局部化合同 §2 (D-event)：原 `ST/HistorySurvivorIncomingDerivatives.lean:107` 的 `hbound`（stage 全局）
-只整体传给 `HSIC:198`（同一 `K`）；这里改 footprint 形，加 `U`、`hKU : ∀ y ∈ K, y.val ∈ U`，
-调 `exists_backwardSurvivorIncomingFootprint_curvature_bound_P6L`。证明体照抄（局部实例一并复制）。
--/
-
 set_option autoImplicit false
-
 
 noncomputable section
 open Set Filter
@@ -17,7 +8,7 @@ open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 variable (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
@@ -41,9 +32,6 @@ variable {E XH M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace XH] {I : ModelWithCorners ℝ E XH}
   [TopologicalSpace M] [ChartedSpace XH M] [IsManifold I ∞ M] [T2Space M]
 
-/-- **`_P6L`**：原 `ObservedHistory.curvDerivNorm_historical_localPullback_le_of_backwardPointTrace`
-（`HistorySurvivorIncomingDerivatives:107`）。改动：`hbound` 改 footprint 形，加 `U`、
-`hKU : ∀ y ∈ K, y.val ∈ U`（在 `hPhi` 之后）。结论逐字。 -/
 theorem curvDerivNorm_historical_localPullback_le_of_backwardPointTrace_P6L
     (hinit : G.flow.base.metric (H.time last) = H.initialMetric last)
     (K : Set G.terminalRegularOpen)
@@ -158,5 +146,4 @@ theorem curvDerivNorm_historical_localPullback_le_of_backwardPointTrace_P6L
   have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
   simpa only [hdim, Nat.cast_ofNat, show (3 : ℝ) ^ 2 = 9 by norm_num] using hh
 
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

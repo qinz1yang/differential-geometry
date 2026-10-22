@@ -1,13 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleCornerIndependenceG6C
 
-/-!
-# Consumer of the corner independence (lane O-G6C, G2h)
-
-`BoundaryGaf02ChainE.surjective_zeroDefFn_height_of_plane_G6C`: at a rim point of the edge parent
-lying on the zero face `k`, the zero defining function and `T` have jointly onto differentials as
-soon as `d(defFn_k)` and `df₂` vanish on a common plane (the tangent plane of the edge disk).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -15,8 +7,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -45,7 +37,6 @@ namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-/-- **Zero-face corner independence from the edge-disk plane.** -/
 theorem surjective_zeroDefFn_height_of_plane_G6C {Bs : BoundaryGaf02BasesV2 C.toChain}
     (Z : BoundaryActualZeroDomains_BIFc C.toChain Bs) (k : S.ZeroIdx_BAUGC) {p : W.Carrier}
     (hp : p ∈ Bs.edgeParent) (hT : C.toChain.heightRatio p = 4 * Δ)

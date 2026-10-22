@@ -2,27 +2,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RecenterAux
 import DifferentialGeometry.Geometry.Metric.CompactSourceDerivative
 import DifferentialGeometry.Topology.Manifold.SphereDirection
 
-/-!
-# CapAnnulusCoordinates (port, S-CH11-PORT-B1)
-
-Source: donor `CapAnnulusCoordinates.lean` (chapter11 HEAD a73e4bdbfd), verbatim except for the
-elaboration-level patches below. 来源：donor 原文，仅做 elaboration 层面修补。
-
-Patches (port-file line numbers):
-* L38: file-local `Nonempty (Sphere 2)` instance
-  (from `NormedSpace.sphere_nonempty`); no global instance exists for the `Metric.sphere` abbrev.
-  `Classical.choice (inferInstance : Nonempty (Sphere 2))` in the donor text now resolves.
-* L41: file-local `ChartedSpace
-  (E × ℝ) NeckCylinder` instance (`ModelProd` is not unfolded by the instance discrimination tree);
-  needed by the unchanged signature of `compact_bound_of_self_model`.
-* L46: matching file-local `IsManifold` instance for that
-  charted-space tag (the call site passes `NeckCylinderModel`).
-* L102: explicit `(E := ThreeSpace) (n := 2)` for
-  `contMDiffOn_sphereDirection` (the `Fact (finrank = n + 1)` instance was stuck on a metavariable).
-
-No statement/definition/proof idea altered. 声明名、陈述、证明思路均未改动。
--/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -31,7 +10,7 @@ open DifferentialGeometry DifferentialGeometry.Geometry
 open DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private local instance : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp⟩
 
@@ -48,7 +27,6 @@ private local instance :
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-/-- A fixed annulus width, selected before any neck, event or fine accuracy. -/
 def capSeamWidth : ℝ := min (standardCapL / 8) (1 / 8)
 
 theorem capSeamWidth_pos : 0 < capSeamWidth := by
@@ -66,7 +44,6 @@ def capSeamAnnulus : Set ThreeSpace :=
   {x | standardCapL - 2 * capSeamWidth ≤ ‖x‖ ∧
     ‖x‖ ≤ standardCapL + 2 * capSeamWidth}
 
-/-- The value at the origin is irrelevant to the fixed annulus and makes the map total. -/
 def capRadialCoordinates (x : ThreeSpace) : NeckCylinder :=
   (sphereDirection (Classical.choice (inferInstance : Nonempty (Sphere 2))) x,
     ‖x‖ - standardCapL)
@@ -117,7 +94,6 @@ private theorem compact_bound_of_self_model
   cases hJ
   exact exists_compact_source_mfderiv_bound g hU hf hK hKU
 
-/-- A single fixed-model derivative constant precedes every actual neck and cap scale. -/
 theorem exists_capRadialCoordinates_bound :
     ∃ B : ℝ≥0, 1 ≤ B ∧ ∀ x ∈ capSeamAnnulus, ∀ v : ThreeSpace,
       Real.sqrt (roundCylinderMetric.inner (capRadialCoordinates x)
@@ -132,4 +108,4 @@ theorem exists_capRadialCoordinates_bound :
   refine ⟨max B 1, le_max_right _ _, fun x hx v => (hB x hx v).trans ?_⟩
   exact mul_le_mul_of_nonneg_right (by exact_mod_cast le_max_left B 1) (norm_nonneg v)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

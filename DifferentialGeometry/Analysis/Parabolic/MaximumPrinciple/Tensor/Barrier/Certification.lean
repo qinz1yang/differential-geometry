@@ -1,11 +1,12 @@
 import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.Regularity
 import DifferentialGeometry.Geometry.Operator.Laplacian.Minimum
-open DifferentialGeometry.PDE.RicciFlow
+
+open DifferentialGeometry.RicciFlow
 
 set_option autoImplicit false
 
 open DifferentialGeometry.Geometry.Operator
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 noncomputable section
 
@@ -382,4 +383,4 @@ theorem certSlab_of_sectionRegularity
 
 end
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

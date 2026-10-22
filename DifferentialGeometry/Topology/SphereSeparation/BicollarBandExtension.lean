@@ -7,7 +7,7 @@ noncomputable section
 
 open Set Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 theorem connectedComponentIn_compl_frontier_eq
     {M : Type*} [TopologicalSpace M] {D : Set M}
@@ -104,4 +104,4 @@ theorem bicollar_band_extends_compact_side
   rw [hDclosure]
   exact hLc
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

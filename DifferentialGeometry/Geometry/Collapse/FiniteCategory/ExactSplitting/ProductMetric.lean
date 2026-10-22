@@ -2,13 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.Prod
 import DifferentialGeometry.Geometry.Metric.Product
 import DifferentialGeometry.Geometry.Metric.Distance.FiniteProductDifferential
 
-/-!
-# The finite product metric of the actual zero factor
-
-The product bilinear form uses the actual coordinate factor and induced zero-fibre metric.
-Its finite regularity is tested in native local frames without imposing a smooth atlas.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -184,7 +177,6 @@ def finiteEuclideanMetric (n : ℕ∞ω) :
   isVonNBounded := (riemannianMetricVectorSpace W).isVonNBounded
   contMDiff := (riemannianMetricVectorSpace W).contMDiff.of_le le_top
 
-
 section Actual
 
 variable {E H M F Y : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -231,7 +223,6 @@ theorem splittingProductMetric_inner
   intro p v w
   exact finiteProductMetric_inner (finiteEuclideanMetric ((r : ℕ∞ω) + 1))
     (inducedMetric g hr hnorm e) p v w
-
 
 omit [CompleteSpace M] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F] in
 theorem splittingProductMap_dist_sq (e : M ≃ᵢ WithLp 2 (F × Y))

@@ -2,21 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenBallCoreType
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenDiskBundle
 import DifferentialGeometry.Topology.VectorBundle.DiscCoreTransport
 
-/-!
-# LC61, bundle side: the interior of a disc core is diffeomorphic to the whole bundle
-
-Master207A, A:23460 (LC61): the open ball is identified with the interior of the model core,
-which is a disc core `{x | ‖(e.symm x).2‖ ≤ T}` of a diffeomorphism `e : E ≃ N` from the total
-space of a smooth Riemannian vector bundle (LC55, `point_distance_core_normalFlow_discCore`);
-its interior is the image of the open disc bundle `{‖z.2‖ < T}`, which is diffeomorphic to the
-whole total space by the fibrewise map of `exists_openDisk_partialDiffeomorph` (for the quadratic
-`Q = T⁻² ‖·‖²`).
-
-* `interior_closedDisc_eq_openDisc`: `int {‖z.2‖ ≤ T} = {‖z.2‖ < T}` for `T > 0`.
-* `exists_partialDiffeomorph_discCore_interior`: `int {x | ‖(e.symm x).2‖ ≤ T} ≃ E` as an open
-  partial diffeomorphism with target everything.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -38,14 +23,12 @@ variable {EB F : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB]
 
 variable (IB) in
 include IB in
-/-- The fibre norm is continuous on the total space of a smooth Riemannian bundle. -/
 theorem continuous_fiberNorm : Continuous (fun z : TotalSpace F V => ‖z.2‖) := by
   have h := (contMDiff_fiberRadiusSquared (IB := IB) (F := F) (V := V)).continuous.sqrt
   simpa only [fiberRadiusSquared, ← norm_eq_sqrt_real_inner] using h
 
 variable (IB) in
 include IB in
-/-- The interior of the closed radius-`T` disc bundle is the open radius-`T` disc bundle. -/
 theorem interior_closedDisc_eq_openDisc {T : ℝ} (hT : 0 < T) :
     interior {z : TotalSpace F V | ‖z.2‖ ≤ T} = {z | ‖z.2‖ < T} := by
   have hc := continuous_fiberNorm IB (F := F) (V := V)
@@ -80,14 +63,10 @@ variable {EN : Type*} [NormedAddCommGroup EN] [NormedSpace ℝ EN]
   {HN : Type*} [TopologicalSpace HN] {IN : ModelWithCorners ℝ EN HN}
   {N : Type*} [TopologicalSpace N] [ChartedSpace HN N]
 
-/-- **The interior of a disc core is the whole bundle.** For a diffeomorphism `e` from the total
-space of a smooth Riemannian bundle and `T > 0`, there is an open partial diffeomorphism with
-source `int {x | ‖(e.symm x).2‖ ≤ T}` and target the whole total space. -/
 theorem exists_partialDiffeomorph_discCore_interior
     (e : Diffeomorph (IB.prod 𝓘(ℝ, F)) IN (TotalSpace F V) N ∞) {T : ℝ} (hT : 0 < T) :
     ∃ Ψ : PartialDiffeomorph IN (IB.prod 𝓘(ℝ, F)) N (TotalSpace F V) ∞,
       Ψ.source = interior {x : N | ‖(e.symm x).2‖ ≤ T} ∧ Ψ.target = univ := by
-  -- the open disc bundle of radius `T` is the whole bundle
   let Q : TotalSpace F V → ℝ := fun z => (T⁻¹) ^ 2 * fiberRadiusSquared z
   have hQ : ContMDiff (IB.prod 𝓘(ℝ, F)) 𝓘(ℝ, ℝ) ∞ Q :=
     contMDiff_const.mul (contMDiff_fiberRadiusSquared (IB := IB) (F := F) (V := V))
@@ -114,7 +93,6 @@ theorem exists_partialDiffeomorph_discCore_interior
       have h1 : ‖z.2‖ / T < 1 := (div_lt_one hT).mpr h
       have h0 : 0 ≤ ‖z.2‖ / T := div_nonneg (norm_nonneg _) hT.le
       nlinarith
-  -- the interior of the disc core is carried by `e⁻¹` onto the open disc bundle
   set O : Set N := interior {x : N | ‖(e.symm x).2‖ ≤ T} with hOdef
   have hOimg : e.symm '' O = {z : TotalSpace F V | ‖z.2‖ < T} := by
     have hpre : {x : N | ‖(e.symm x).2‖ ≤ T} = e.symm ⁻¹' {z : TotalSpace F V | ‖z.2‖ ≤ T} :=

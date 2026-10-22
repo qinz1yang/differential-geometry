@@ -162,7 +162,6 @@ theorem lintegral_gaussian_le_of_ball_growth {X : Type*} [PseudoMetricSpace X]
       congr 1
       exact tsum_congr fun k => by rw [Nat.add_comm N k]
 
-
 theorem lintegral_gaussian_lt_top_of_exponential_ball_growth
     {X : Type*} [PseudoMetricSpace X] [MeasurableSpace X]
     (μ : Measure X) (q : X) {C : ℝ≥0∞} (hC : C ≠ ∞) {growth decay : ℝ}

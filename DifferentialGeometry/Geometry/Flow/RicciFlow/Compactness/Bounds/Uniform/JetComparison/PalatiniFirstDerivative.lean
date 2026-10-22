@@ -1,13 +1,11 @@
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ConnectionDifference.DifferentiatedPalatini
 import DifferentialGeometry.Geometry.Metric.Coordinates.InnerExpansion
-
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Uniform.Curvature.JetDifference
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Connection.SecondDerivative
 
 set_option autoImplicit false
 
 noncomputable section
-
 
 open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff BigOperators
@@ -17,7 +15,6 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
 
 namespace DifferentialGeometry
-namespace PDE
 namespace RicciFlow
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -118,7 +115,6 @@ noncomputable def palatiniJet1At
 def palatiniOneC (Λ : ℝ) : ℝ :=
   2 * (3 / 2 * Λ ^ 5 * Λ + 9 / 2 * Λ ^ 6 * Λ * Λ + 3 * Λ ^ 7 * Λ ^ 3) +
     4 * (3 / 2 * Λ ^ 3 * Λ) * (3 / 2 * Λ ^ 4 * (Λ + Λ * Λ ^ 2))
-
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
   [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
@@ -295,13 +291,13 @@ theorem uniformPalatini1_le
     positivity
   have hC₀ : ∀ (x : M) (v w : TangentSpace I x),
       Real.sqrt (gBase.inner x
-          (DifferentialGeometry.PDE.DeTurck.connectionDifference (I := I) g₀ gBase x v w)
-          (DifferentialGeometry.PDE.DeTurck.connectionDifference (I := I) g₀ gBase x v w)) ≤
+          (DifferentialGeometry.RicciFlow.DeTurck.connectionDifference (I := I) g₀ gBase x v w)
+          (DifferentialGeometry.RicciFlow.DeTurck.connectionDifference (I := I) g₀ gBase x v w)) ≤
         C₀ * Real.sqrt (gBase.inner x v v) *
           Real.sqrt (gBase.inner x w w) := by
     intro x v w
     have h := connectionDifference_gJet_le (I := I) hEq hjet1 (Set.mem_univ x) w v
-    unfold DifferentialGeometry.PDE.DeTurck.connectionDifference
+    unfold DifferentialGeometry.RicciFlow.DeTurck.connectionDifference
       DifferentialGeometry.Geometry.Connection.LeviCivita
     rw [mul_right_comm C₀ (Real.sqrt (gBase.inner x v v))
       (Real.sqrt (gBase.inner x w w))]
@@ -403,12 +399,12 @@ theorem uniformPalatini1_le
   have hAYZ : L (AYZs x) ≤ C₀ * L Y * L Z := by
     have h := hC₀ x Z Y
     rw [mul_right_comm C₀ (L Y) (L Z)]
-    simpa only [AYZs, Ys, Zs, L, DifferentialGeometry.PDE.DeTurck.connectionDifference,
+    simpa only [AYZs, Ys, Zs, L, DifferentialGeometry.RicciFlow.DeTurck.connectionDifference,
       diffSec, ContMDiffSection.coeFn_mk, extSec_apply, mul_assoc] using h
   have hAXZ : L (AXZs x) ≤ C₀ * L X * L Z := by
     have h := hC₀ x Z X
     rw [mul_right_comm C₀ (L X) (L Z)]
-    simpa only [AXZs, Xs, Zs, L, DifferentialGeometry.PDE.DeTurck.connectionDifference,
+    simpa only [AXZs, Xs, Zs, L, DifferentialGeometry.RicciFlow.DeTurck.connectionDifference,
       diffSec, ContMDiffSection.coeFn_mk, extSec_apply, mul_assoc] using h
   have hCdyz : L (Cdyzs x) ≤ C₁ * L D * L Y * L Z := by
     exact hC₁ x D Y Z
@@ -448,14 +444,14 @@ theorem uniformPalatini1_le
     have h := hC₀ x (Cdyzs x) (Xs x)
     exact palatini_aux_q C₀ C₁ (L Q) (L (Cdyzs x)) (L D) (L X) (L Y) (L Z)
       hC₀0 (Real.sqrt_nonneg _)
-      (by simpa only [Q, Cdyzs, Xs, L, DifferentialGeometry.PDE.DeTurck.connectionDifference,
+      (by simpa only [Q, Cdyzs, Xs, L, DifferentialGeometry.RicciFlow.DeTurck.connectionDifference,
         diffSec, extSec_apply] using h)
       hCdyz
   have hS : L S ≤ C₀ * C₁ * prod4 := by
     have h := hC₀ x (Cdxzs x) (Ys x)
     exact palatini_aux_s C₀ C₁ (L S) (L (Cdxzs x)) (L D) (L X) (L Y) (L Z)
       hC₀0 (Real.sqrt_nonneg _)
-      (by simpa only [S, Cdxzs, Ys, L, DifferentialGeometry.PDE.DeTurck.connectionDifference,
+      (by simpa only [S, Cdxzs, Ys, L, DifferentialGeometry.RicciFlow.DeTurck.connectionDifference,
         diffSec, extSec_apply] using h)
       hCdxz
   have hcore :
@@ -512,5 +508,4 @@ theorem uniformPalatini1
       hΛ hcomp hjet1 hjet2 hjet3
 
 end RicciFlow
-end PDE
 end DifferentialGeometry

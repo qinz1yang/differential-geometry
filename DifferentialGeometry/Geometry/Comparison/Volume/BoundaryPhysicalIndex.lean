@@ -21,11 +21,6 @@ import DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality.Var
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorMetric
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
 
-/-!
-Actual pole minima produce global smooth native curves near every positive truncated interval.
-Real minimizing subsegments yield nonnegative index forms on actual native smooth fields.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -47,7 +42,6 @@ variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
   [modelBoundary : HasSmoothBoundary E H I]
   {M : Type*} [manifoldTopology : TopologicalSpace M] [manifoldCharts : ChartedSpace H M]
   [manifoldSmooth : IsManifold I ∞ M] [manifoldT2 : T2Space M]
-
 
 private theorem physicalIndex_infty_ne_zero : (∞ : WithTop ℕ∞) ≠ 0 := by simp
 

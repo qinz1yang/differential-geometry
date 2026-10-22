@@ -5,7 +5,6 @@ Modified by: Ziyang Qin
 import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
 import Mathlib.Geometry.Manifold.BumpFunction
 
-
 open scoped Manifold Topology ContDiff
 open Bundle Filter
 

@@ -40,7 +40,6 @@ variable
       (fun k => ((c a.1.1 k).toNormalBallChart (g k) (hEnorm k) (x a.1.1 k) hρ).transition
         ((c a.1.2 k).toNormalBallChart (g k) (hEnorm k) (x a.1.2 k) hρ)) (J a))
 
-
 theorem IntrinsicBallChart.exists_mfderiv_eq_comp_transition_of_buffered_inclusion_eq
     (hdiff : ∀ a, DifferentiableOn ℝ (J a) (Metric.ball (0 : E) (ρ / 2))) :
     let U : TopologicalSpace.Opens E := ⟨Metric.ball 0 (ρ / 8), Metric.isOpen_ball⟩
@@ -118,7 +117,6 @@ variable
     (hconv : ∀ a, CheegerGromovCompactness.MapCInfConvergenceOnCompacts (Metric.ball (0 : E) (ρ / 2))
       (fun k => ((c a.1.1 k).toNormalBallChart (g k) (hEnorm k) (x a.1.1 k) hρ).transition
         ((c a.1.2 k).toNormalBallChart (g k) (hEnorm k) (x a.1.2 k) hρ)) (J a))
-
 
 theorem IntrinsicBallChart.exists_smoothMetric_bufferedTransitionGlueData
     (B : ι → E → E →L[ℝ] E →L[ℝ] ℝ)

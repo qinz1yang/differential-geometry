@@ -102,7 +102,6 @@ private theorem integralCompactlySupportedCohomology_cap_family_inter
   rw [hX (A ⊓ B) (A ⊔ B) (inf_le_left.trans le_sup_left)]
   exact integralCompactlySupportedCohomology_cap_family_on k m W cX cW hc (A ⊓ B) hABW
 
-
 theorem integralCompactlySupportedCohomology_cap_mayerVietoris
     {X : Type} [TopologicalSpace X] [T2Space X]
     (k m : ℕ) (U V : Set X) (hU : IsOpen U) (hV : IsOpen V)

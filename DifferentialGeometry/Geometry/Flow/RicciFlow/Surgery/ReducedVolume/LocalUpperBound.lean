@@ -12,10 +12,10 @@ noncomputable section
 open Set MeasureTheory
 open DifferentialGeometry.Integral.Measure
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.Geometry.Curvature (metricScalarAt)
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman
 
 universe u
 
@@ -95,4 +95,4 @@ theorem historyReducedVolumeLocalUpperBound_holds :
   · refine (ObservedHistory.lintegral_image_historyMinDomain_tail_le hfloor hTIco hv R).trans ?_
     exact htail g p
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

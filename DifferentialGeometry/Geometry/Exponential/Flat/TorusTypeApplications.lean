@@ -1,12 +1,5 @@
 import DifferentialGeometry.Geometry.Exponential.Flat.TorusType
 
-/-!
-# SF4(c): consumers
-
-* Lattice translations are periods of the cover of a compact flat surface.
-* A compact connected orientable smooth flat surface is homeomorphic to `ℝ/ℤ × ℝ/ℤ`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -31,7 +24,6 @@ variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 variable [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
 
-/-- The periodic cover of a compact flat surface is invariant under every lattice translation. -/
 theorem exists_periodic_cover_add_zsmul_of_flat (hdim : Module.finrank ℝ E = 2) [CompactSpace M]
     [ConnectedSpace M] (o : DifferentialGeometry.ManifoldOrientation I M 2)
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
@@ -42,7 +34,6 @@ theorem exists_periodic_cover_add_zsmul_of_flat (hdim : Module.finrank ℝ E = 2
   refine ⟨cov, v₁, v₂, hsurj, hli, fun y m n => ((hfib y _).mpr ⟨m, n, ?_⟩).symm⟩
   abel
 
-/-- A compact connected orientable smooth flat surface is homeomorphic to `ℝ/ℤ × ℝ/ℤ`. -/
 theorem nonempty_homeomorph_addCircle_prod_of_flat (hdim : Module.finrank ℝ E = 2)
     [CompactSpace M] [ConnectedSpace M] (o : DifferentialGeometry.ManifoldOrientation I M 2)
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)

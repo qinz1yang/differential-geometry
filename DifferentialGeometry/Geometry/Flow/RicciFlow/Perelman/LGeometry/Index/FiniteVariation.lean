@@ -13,12 +13,12 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Index.Min
 import DifferentialGeometry.Geometry.Comparison.Variation.EndpointAccelerationSum
 import DifferentialGeometry.Geometry.Comparison.Variation.Field.PrescribedEndpoints
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.LagrangianRegularity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.AdaptedField.ExistenceIcc
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Hamilton.TraceIntegralGeodesic
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Index.MinimizerNonnegativitySum
+
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Set Bundle Filter MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
@@ -680,4 +680,4 @@ theorem sum_integral_lRegularizedLagrangian_mul_add_scalar_le_of_variational_min
       (fun i k l => hON i (b i) (right_mem_Icc.mpr (hab i).le) k l)
       hindexInt hscalar hlag hfinal hindex
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

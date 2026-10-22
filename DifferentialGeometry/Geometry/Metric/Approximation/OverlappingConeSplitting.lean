@@ -6,7 +6,7 @@ import DifferentialGeometry.Geometry.Metric.Approximation.MovingPointedLimit
 
 set_option autoImplicit false
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 open Set Filter Metric
 open scoped Topology
@@ -116,4 +116,4 @@ theorem exists_overlapping_cone_splitting_parameter {n : ℕ} (hn : 1 ≤ n)
     (0 : EuclideanSpace ℝ (Fin 1)) hδ hδone (Frequently.of_forall (fun i => hno (γ i)))
   exact hmax ⟨W, mW, w, eW, heW⟩
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

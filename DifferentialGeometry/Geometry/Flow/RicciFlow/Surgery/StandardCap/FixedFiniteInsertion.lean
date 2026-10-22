@@ -12,7 +12,7 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Metric DifferentialGeometry.Topology.ThreeManifold.Surgery DifferentialGeometry.Topology.Manifold.Attachment
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.StandardCap
 universe u v w z
 private abbrev UniformE3 := EuclideanSpace ℝ (Fin 3)
 private abbrev UniformIC := (𝓡 2).prod 𝓘(ℝ)
@@ -256,4 +256,4 @@ theorem exists_fixed_finite_insertion :
       (wideModelMap_isLocalDiffeomorph (inv_pos.mpr (d b).precision_pos))
       (wideModelMap_isSmoothEmbedding (inv_pos.mpr (d b).precision_pos)).isEmbedding.injective
       (w b).data.tip
-end DifferentialGeometry.PDE.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.StandardCap

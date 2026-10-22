@@ -1,74 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldGerms
 
-/-!
-# The compact triangle fold: shared specification for the three curvatures
-
-Lane CF (design `docs/geometrization/handoffs/20261004-design-cf-compact-triangle-fold.md`, §0–§2
-and §7, with the errata of review 23). This file fixes the interface consumed by B3 and the
-statements the per-curvature lanes deliver.
-
-**Shapes.** A `CompactShape` is an ordered triple of cone orders `pᵢ ≥ 2` with a curvature
-`curv : CompactCurvature` matching the angle sum (`hyperbolic`: `Σ 1/pᵢ < 1`, `flat`: `= 1`,
-`spherical`: `> 1`). The chart is the ε-model with `ε = eps = 1, 0, -1`: the unit disc with the
-Poincaré metric, the plane, the stereographic chart of the sphere; `plane = {ε‖z‖² < 1}`.
-The disc coordinate at `v` is `disc v z = (z - v)/(1 - ε v̄ z)`, an isometry onto the model
-sending `v` to `0` (a disc automorphism, a translation, a rotation of the sphere); its inverse is
-`discInv v`. The flat chart is normalised to circumdiameter one (sides `sin θₖ`, as `EuclidShape`);
-for `ε = ±1`, `‖disc v z‖ = t_ε(d(z, v)/2)` with `t₁ = tanh`, `t₋₁ = tan`.
-
-**Triangle.** `v₃ = 0`, `v₂ = t₂₃ > 0`, `v₁ = t₁₃ e^{iθ₃}` with the side tangents `sideTan` from the
-ε-law of cosines (`cosh ℓ`, `cos ℓ` equal to `sideCos`; `sin θₖ` for `ε = 0`). The side functions
-are `w₀ = Im z`, `w₁ = Im(e^{iθ₃} z̄)` and the polynomial
-`w₂ = Im(-e^{iθ₂}(z - v₂) conj(1 - ε v̄₂ z)) = Im rotTwo · |1 - ε v̄₂ z|²` (`wallSide_two_eq`);
-`triangle = plane ∩ {wᵢ ≥ 0}`. Rotated disc coordinates `rotOne = -e^{-iθ₃} disc v₁`,
-`rotTwo = -e^{iθ₂} disc v₂` put the sector of `vⱼ` on `[0, θⱼ]`.
-Reflections: `refl 0 = conj`, `refl 1 = e^{2iθ₃} conj`, `refl 2 = discInv v₂ ∘ (e^{-2iθ₂} conj) ∘
-disc v₂`, the last one defined on its chart domain `reflChart 2` (both denominators nonzero).
-Apex discs are taken over chart domains: `apexDisc v r = {1 - ε v̄ z ≠ 0 ∧ ‖disc v z‖ < r}`.
-
-**Target and fold data.** `basePlusSeven = {‖u‖ < 7/2, Im u ≥ 0}`; the outer cone `v₃` goes to the
-outer hole through `compactOuterGerm p₃`. `CompactShape.FoldData` collects: an open `U ⊆ plane`
-with `T \ {0} ⊆ U`, `0 ∉ U`; a smooth `f` on `U` with positive Jacobian off `v₁, v₂`; open wall
-neighbourhoods `V i ⊆ U ∩ reflChart i`, stable under `refl i`, containing `wall i \ {0}`, with
-`f ∘ refl i = conj ∘ f`; `BijOn f (T \ {0}) basePlusSeven`; explicit apex radii with the germs
-`3/2 + rotOne^{p₁}/2` on `apexDisc v₁`, `-3/2 + rotTwo^{p₂}/2` on `apexDisc v₂` and
-`compactOuterGerm p₃` on the punctured disc about `0`. The double domain
-`doubleDomain = (T ∪ refl₀ T) \ {0}`, the mirror extension `doubleFold` and the pairings
-`pairThree = refl₀ refl₁`, `pairOne = refl₁ refl₂`, `pairTwo = refl₂ refl₀` are defined here.
-The common profile slope is `compactProfileSlope = 2/5`; with the circumdiameter normalisation
-`|Tⱼ| < 1` on `T` in all three curvatures (`tanh`, `tan` of half a side defect `< π/4`, the flat
-bound `CompactFoldEuclidBridges.canon_lt_of_mem`), so `R₁, R₂ ∈ (11/10, 19/10)`,
-`R₃ ∈ (13/5, 17/5)` (review 23 §4.4 concerned the `ρ = 1` scaling only).
-
-**Deliverables per curvature** (lanes CF-H for `hyperbolic`, CF-S for `spherical`, in new files
-`SF/CompactFoldHyp*.lean`, `SF/CompactFoldSph*.lean`; CF does `flat` through `EuclidShape`,
-`toEuclidShape` and the `*_flat` lemmas below):
-* T1, shape: bounds on `θᵢ`; side tangents in `(0, 1)` (resp. `(0, 1]`) with the ε-law of cosines;
-  `wallSide i` vanishes at the vertices of wall `i`; `triangle` compact, inside `plane`, containing
-  the vertices; `refl i` involutive on `reflChart i`,
-  `wallSide i ∘ refl i = -(positive)·wallSide i`,
-  `refl i z = z` on `wallSide i = 0`, `‖disc v ·‖` invariant for the vertices `v` on wall `i`;
-  `rotOne`, `rotTwo` map `T` near `vⱼ` into the sector `[0, θⱼ]`; canonical radii `rⱼ`,
-  `Tⱼ = t_ε((dⱼ - rⱼ)/2)` with `|Tⱼ| < 1` on `T`, `Tᵢ + Tⱼ = 0` on wall `ij` and the bracket
-  factorisation `Tᵢ + Tⱼ = wᵢⱼ² Qᵢⱼ` with `Qᵢⱼ > 0` off the vertices.
-* T2, maps: moduli `3/2 + κT₁`, `3/2 + κT₂`, `3 - κT₃` (`κ = compactProfileSlope`) with the
-  bounds above; bridges `M₀, M₁, M₂` by `twoCircle`, smooth on the domains, positive polar
-  Jacobians, `M ∘ refl = conj ∘ M`; the corners at `v₁`, `v₂` (apex blends) and at `v₃` (outer
-  germ blend, modulus decreasing), positive Jacobian off the apices, wall identities where the
-  weights are constant, strict angle derivatives including the wall branches.
-* T3, assembly: incircle core layout (lens arc and switch windows in the shrunk core, parameters
-  proportional to the inradius, uniform over the family), open pieces with one formula each and
-  their cover of `T \ ({0} ∪ core)`, injectivity (structural separation of the branch images,
-  per-branch injectivity, global angle order of the corner at `v₃`), `exists_core_replacement` on a
-  Euclidean annulus, `MapsTo`, `Im > 0` inside, surjectivity (open–closed and the intermediate
-  value theorem on the walls), wall neighbourhoods, and finally
-  `exists_foldData_hyperbolic (σ) (h : σ.curv = .hyperbolic) : Nonempty σ.FoldData`
-  (resp. `exists_foldData_spherical`).
-* Generic, curvature-free (CF): wall images `(-7/2, -3/2]`, `[3/2, 7/2)`, `[-3/2, 3/2]` and
-  `Im f > 0` on the open triangle from the fields, the quotient bijection on `doubleDomain`, the
-  seam exports for B3.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -76,7 +7,7 @@ noncomputable section
 open Complex Set
 open scoped ComplexConjugate ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 inductive CompactCurvature
   | hyperbolic
@@ -338,4 +269,4 @@ def EuclidShape.toCompactShape (σ : EuclidShape) : CompactShape where
 
 theorem EuclidShape.toCompactShape_curv (σ : EuclidShape) : σ.toCompactShape.curv = .flat := rfl
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

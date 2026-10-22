@@ -3,21 +3,13 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.LoopTamingTr
 
 set_option autoImplicit false
 
-/-!
-# Taming finitely many bicollared tori at once (LT-P2)
-
-`ι × Torus` version of `hasPLPieceAtlas_of_bicollar`, `hasPLPieceAtlas_of_openPartialHomeomorph`
-and `hasPLPresentation_of_hasPLPieceAtlas`. The proof of the bicollar step is that of
-`TorusCut/Taming` with the torus replaced by `ι × Torus`.
--/
-
 noncomputable section
 open Set Topology
 open DifferentialGeometry DifferentialGeometry.Topology
 open DifferentialGeometry.Topology.PiecewiseLinear
 
-namespace GC.LongTime.CuspP1
-open GC.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime
+open DifferentialGeometry.Topology
 universe u
 
 theorem plPieceAtlas_of_bicollar_family_LTP2 {ι : Type} [TopologicalSpace ι] [Nonempty ι]
@@ -157,4 +149,4 @@ theorem hasPLPresentation_of_openPartialHomeomorph_family_LTP2 {ι : Type} [Fini
   exact plPresentation_of_plPieceAtlas_set_LTP2
     (hasPLPieceAtlas_of_openPartialHomeomorph_family_LTP2 σ hσ τ hτ) hO
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

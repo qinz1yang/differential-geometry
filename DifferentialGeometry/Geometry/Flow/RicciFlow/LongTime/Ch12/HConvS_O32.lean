@@ -15,21 +15,14 @@ open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology Set
-open Manifold GC.LongTime DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.RicciFlow.Surgery.Topology Set
+open Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff ENNReal
 
 universe u
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-/-! CH12-O32 G5: P1 `hconvS` of `[FROZEN] CH12-O32` from canonical pointed convergence
-(`PointedSmoothConverges_S13`): S's maps are eventually GOOD at any fixed accuracy, radius and order.
-Route: `eventually_map_metric_approximation` on a compact closed ball, `pullback_metric_deriv_norm_le`,
-`ckErr_S45_eq_metricDerivNorm_S57`, transport along `postStage_eq_sliceStage_CX4`. -/
-
-/-- Transport of smoothness, embedding and `ckErr_S45` along a stage equality `A = B` carrying
-`HEq`-equal metrics. -/
 theorem stageCast_transport_O32 (H : FiniteVolumeHyperbolicModel.{u})
     {A B : OrientedThreeStage.{u}} (h : A = B) (mA : A.Metric) (mB : B.Metric) (hm : HEq mA mB)
     (f : H.Carrier → B.Carrier) (U : TopologicalSpace.Opens H.Carrier) (c : ℝ) :
@@ -43,9 +36,8 @@ theorem stageCast_transport_O32 (H : FiniteVolumeHyperbolicModel.{u})
   obtain rfl := eq_of_heq hm
   exact ⟨id, id, fun _ _ => rfl⟩
 
-/-- `[FROZEN] CH12-O32 G5`: P1 from canonical convergence. -/
 theorem hconvS_O32 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u})
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u})
     (S : LatePointSequence_S13 F)
     (Φ : PointedRiemannianConvergenceMaps S.pointedSeq (modelPointed_S13 H) id)
     (C : MetricConvergenceData Φ)
@@ -116,4 +108,4 @@ theorem hconvS_O32 {P : OrientedThreeStage.{u}} {g : P.Metric}
           ⟨p, hp⟩
     _ < δ := hεδ
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

@@ -9,28 +9,18 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.PatchWiringTai
 
 set_option autoImplicit false
 
-/-!
-# CH12-S132 / G3c: `hWA_S132 : hWA v4` (lead ruling A\': `hprof` + `hdec`, no bare `hscale` / `hrc`)
-
-Statement = `[FROZEN v4] CH12-S117 hWA` (scratch/FrozenS117v4.lean) verbatim plus the profile clause `hprof`
-(`[FROZEN] CH12-S119`, with `ε₀ := (hscale_of_prof_S119).choose`); `hW2` / `hW1` are kept for the frozen shape
-(named `_hW2`, `_hW1`, unused by the proof).  Proof: `hico_S132` (the `Ico` datum on the whole window, G3b),
-`hscale_of_prof_S119` (hprof ⟹ the exact S89 `hscale`), `hrc_of_hdec_S118` (hdec ⟹ `hrc` for events at times
-`≥ Trc`), the K-level bridge `ioo_of_ico_S132` at the left end `t`, and the restriction `a'' := (a' + t) / 2`.
--/
-
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology Set
-open Manifold GC.LongTime GC.LongTime.Ch12
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology Set
+open Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff ENNReal
 universe u
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem hWA_S132 {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+theorem hWA_S132 {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
     (hneg : EventuallyNegativeScalar_S13 F)
@@ -38,7 +28,7 @@ theorem hWA_S132 {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.R
       SeedHyperbolicOnFixedBallsSeq_S13 Hp hdec hneg S a v L)
     (_hW2 : ∀ w : ℝ, 0 < w → ∃ T Λ b τ C : ℝ, 0 < T ∧ 1 ≤ Λ ∧ 0 < b ∧ 0 < τ ∧ 0 < C ∧
       τ * b ^ 2 < 1 / 2 ∧
-      ∀ s : GC.LongTime.RegularSlice F.observation, T ≤ s.time →
+      ∀ s : DifferentialGeometry.RicciFlow.LongTime.RegularSlice F.observation, T ≤ s.time →
       ∀ (p : (s.history.stageAt (sliceTop_S8 s)).Carrier) (r : ℝ), 0 < r →
         r ≤ b * Real.sqrt s.time →
         (∀ q ∈ riemannianBallOf (s.history.stageMetric (s.history.activeStage (sliceTop_S8 s))
@@ -154,4 +144,4 @@ theorem hWA_S132 {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.R
     exact defect_pt_eq_S132 _ (hEq r (hmem r hr) (hr0 r hrI) hrI p hp).symm _ _
       (hDEF r (hr0 r hrI) hrI p hp) V
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

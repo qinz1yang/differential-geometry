@@ -1,7 +1,6 @@
 import DifferentialGeometry.Geometry.Metric.RicciSoliton.Models
 import DifferentialGeometry.Geometry.Operator.Laplacian.Minimum
 
-
 noncomputable section
 
 open scoped Manifold ContDiff

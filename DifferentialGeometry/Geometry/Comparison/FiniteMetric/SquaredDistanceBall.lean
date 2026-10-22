@@ -1,20 +1,6 @@
 import DifferentialGeometry.Geometry.Comparison.FiniteMetric.SquaredDistance
 import DifferentialGeometry.Geometry.Comparison.FiniteMetric.FourPoint
 
-/-!
-# CM5.d on balls: squared-distance comparison with `sec ≥ 0` only on a ball
-
-Ball-local forms of CM-A2's CM5.d (LFR55's conclusions) for a complete finite-regularity metric
-with `sec_g ≥ 0` on `ball o (32 R)` only, through CM-A's four-point comparison on `ball o R`
-(`fourPointComparison_zero_ball_finite`):
-
-* `sq_dist_le_point_on_side_ball_finite`: the point-on-side inequality for points of `ball o R`;
-* `convexOn_sq_sub_sq_dist_ball_finite`: `t ↦ t² - d(q, σ t)²` is convex along every isometric
-  segment `σ` inside `ball o R`, for `q ∈ ball o R`;
-* `comparisonAngle_expMap_antitone_ball_finite`: arm-wise monotonicity of the comparison angle of
-  a minimizing hinge at `o` with arm lengths `a, b < R`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -38,15 +24,11 @@ attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddC
 
 variable {r : ℕ∞}
 
-/-- `2 ≤ r + 1` in `ℕ∞ω` from `1 ≤ r`. -/
 theorem two_le_coe_add_one_of_one_le (hr : 1 ≤ r) : (2 : ℕ∞ω) ≤ (r : ℕ∞ω) + 1 := by
   have h1 : ((1 : ℕ∞) : ℕ∞ω) ≤ (r : ℕ∞ω) := by exact_mod_cast hr
   calc (2 : ℕ∞ω) = 1 + 1 := by norm_num
     _ ≤ (r : ℕ∞ω) + 1 := by gcongr; simpa using h1
 
-/-- **Point-on-side comparison on a ball**: with `sec ≥ 0` on `ball o (32 R)`, for points of
-`ball o R` with `z` dividing `[a, b]` in the ratio `t : 1 - t`,
-`(1 - t) d(v,a)² + t d(v,b)² - t(1 - t) d(a,b)² ≤ d(v,z)²`. -/
 theorem sq_dist_le_point_on_side_ball_finite
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 1 ≤ r)
@@ -62,8 +44,6 @@ theorem sq_dist_le_point_on_side_ball_finite
     (fourPointComparison_zero_ball_finite g (two_le_coe_add_one_of_one_le hr) hnorm o R hsec)
     ha hb hz hv ht haz hzb
 
-/-- **Convexity of `t² - d(q, σ t)²` on a ball**: with `sec ≥ 0` on `ball o (32 R)`, along every
-isometric segment `σ` inside `ball o R` and for every `q ∈ ball o R`. -/
 theorem convexOn_sq_sub_sq_dist_ball_finite
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 1 ≤ r)
@@ -79,9 +59,6 @@ theorem convexOn_sq_sub_sq_dist_ball_finite
     (fourPointComparison_zero_ball_finite g (two_le_coe_add_one_of_one_le hr) hnorm o R hsec)
     hJ hσ hmem hq
 
-/-- **Arm-wise monotonicity on a ball**: with `sec ≥ 0` on `ball o (32 R)`, the comparison angle
-`θ(s, t)` of a minimizing hinge `(exp_o (s u), o, exp_o (t v))` with arm lengths `a, b < R` is
-nonincreasing in each arm length on `(0, a] × (0, b]`. -/
 theorem comparisonAngle_expMap_antitone_ball_finite
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 1 ≤ r)

@@ -7,7 +7,7 @@ set_option autoImplicit false
 
 open Set Metric
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 variable {X E Y ι : Type*} [MetricSpace X] [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable [MetricSpace Y] {p : X} {y : Y} {ε r : ℝ}
@@ -120,7 +120,6 @@ theorem KleinerLottApprox.exists_exact_radius_unit_vector_lifts
         |s * ‖v j - v l‖ - r * ‖v j - v l‖| := abs_add_three _ _ _
     _ < 27 * ε := by linarith
 
-
 theorem KleinerLottApprox.exists_exact_radius_signed_axis_lifts {k : ℕ}
     (φ : KleinerLottApprox p
       (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin k)), y)) ε)
@@ -157,4 +156,4 @@ theorem KleinerLottApprox.exists_exact_radius_signed_axis_lifts {k : ℕ}
   · intro j
     simpa only [hsmul] using hamap j
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

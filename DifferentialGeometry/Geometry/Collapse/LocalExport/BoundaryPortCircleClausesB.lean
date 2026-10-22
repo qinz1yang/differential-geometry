@@ -2,25 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortCircleTran
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortCircleModelFacts
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimClausesB
 
-/-!
-# The marker clauses of the circle stage table on a boundary supply (lane O-PORT-A)
-
-The clauses (FM*-int) and (ZB*-int) of `port_circle_interior_table_BAUGP` (PortTargets v3.1) at
-ONE window, on the actual slot `actualSlotsV2_BAUGD S` (`f(q) = π₀F_∂(q) = F_∂(q)`, `q ∈ W°`), for
-the stage-`0` model `circleModelOf_BPC` (TCP05's model graph pruned by CFS27). Closed twins:
-`FirstStagePlanes_PLN.pre_plateau_PLN` / `.full_marker` (`ActualStagePlaneFullMarker.lean`) and
-`zero_chain_PLN` / `FirstStagePlanes_PLN.zero_block` (`ActualStagePlaneZeroBlock.lean`); the
-boundary differences are only that the preimages lie in `W°` and that the circle blocks of `F_∂`
-are read through BAUG-D's `circleBlock_boundaryOriginalMap_BAUGD`.
-
-* the circle marker layer of `S̃₀`: `interiorMapOn_circle_block_BPC`, `circleBlock_stageZero_BPC`,
-  `circleMarker_stageZero_BPC`, `circle_cutoff_eq_one_BPC` (plateau), `circle_full_marker_BPC`,
-  `circle_marker_scale_BPC` ((AS)), `lipschitzWith_circleMarker_BPC`,
-  **`circle_scale_ratio_BPC`** (CFS07's (MC) for ANY preimages of points of `S̃₀`);
-* `zeroBlockCLM_stageZero_BPC`, `markerCLM_circle_BPC`, `markerTag_circle_BPC`;
-* **`circle_full_marker_point_BPC`** (FM*) and **`circle_zero_block_point_BPC`** (ZB*).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -28,8 +9,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -56,7 +37,6 @@ namespace BoundarySupply
 variable (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
   θ W g δn n B oM)
 
-/-- The circle block of the interior formula: `F_int(q)_j = (ρ_jζ_j(q) η_j(q), ρ_jζ_j(q))`. -/
 theorem interiorMapOn_circle_block_BPC (j : S.CircleIdx_BAUGD) (q : W.pieceInterior ⊤) :
     S.interiorMapOn_BAUGA q (.inl j) =
       WithLp.toLp 2 ((S.rho j.1 * (letI := inducedMetricSpace S.completion.metric
@@ -68,7 +48,6 @@ theorem interiorMapOn_circle_block_BPC (j : S.CircleIdx_BAUGD) (q : W.pieceInter
   rw [S.circleEta_eq_circleCoordW_BAUGD j q, S.circleCoordW_val_BAUGD j q]
   rfl
 
-/-- The circle block of `f(q) = π₀F_∂(q)` is the circle block of the interior formula. -/
 theorem circleBlock_stageZero_BPC (j : S.CircleIdx_BAUGD) (q : W.pieceInterior ⊤) :
     (actualSlotsV2_BAUGD S).stageProj 0 (S.boundaryOriginalMap q.val) (Sum.inl (.inl j)) =
       WithLp.toLp 2 ((S.rho j.1 * (letI := inducedMetricSpace S.completion.metric
@@ -80,7 +59,6 @@ theorem circleBlock_stageZero_BPC (j : S.CircleIdx_BAUGD) (q : W.pieceInterior �
   rw [stageProj_zero_V2_BAUGD S, S.boundaryOriginalMap_inl_BPS q (.inl j),
     S.interiorMapOn_circle_block_BPC j q]
 
-/-- The circle marker `j` of `f(q) = π₀F_∂(q)` is `ρ_j ζ_j(q)`. -/
 theorem circleMarker_stageZero_BPC (j : S.CircleIdx_BAUGD) (q : W.pieceInterior ⊤) :
     S.circleMarker_BAUGD j ((actualSlotsV2_BAUGD S).stageProj 0 (S.boundaryOriginalMap q.val)) =
       S.rho j.1 * (letI := inducedMetricSpace S.completion.metric
@@ -89,7 +67,6 @@ theorem circleMarker_stageZero_BPC (j : S.CircleIdx_BAUGD) (q : W.pieceInterior 
   rw [BoundarySupplyCore.circleMarker_BAUGD, blockMarkerCLM_apply, S.circleBlock_stageZero_BPC j q]
   rfl
 
-/-- **The circle plateau**: `ζ_j(q) = 1` on the threshold-`8` core of `j`. -/
 theorem circle_cutoff_eq_one_BPC (j : S.CircleIdx_BAUGD) {q : W.pieceInterior ⊤}
     (hd : letI := inducedMetricSpace S.completion.metric; dist q j.1 < 200 * S.rho j.1)
     (hη : ‖S.circleEta_BIF j.1 q‖ ≤ 8) :
@@ -104,7 +81,6 @@ theorem circle_cutoff_eq_one_BPC (j : S.CircleIdx_BAUGD) {q : W.pieceInterior �
   rw [S.circleEta_eq_cgpCircleCoord_BBP j] at hη
   exact circle_cutoff_eq_one_of_coord_le_GAF_BAUGP S.family.toLocalPacketsOnB S.family.zero j hd hη
 
-/-- **Full markers on `S̃₀`**: at a point of the enlarged cloud some circle marker is `ρ_j`. -/
 theorem circle_full_marker_BPC {x : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)}
     (hx : x ∈ (actualSlotsV2_BAUGD S).stageCloudEnlarged 0) :
     ∃ j : S.CircleIdx_BAUGD, S.circleMarker_BAUGD j x = S.rho j.1 := by
@@ -112,7 +88,6 @@ theorem circle_full_marker_BPC {x : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.pa
   refine ⟨j, ?_⟩
   rw [S.circleMarker_stageZero_BPC j p, S.circle_cutoff_eq_one_BPC j hd hη, mul_one]
 
-/-- **(AS)**: a positive circle marker `j` at `f(q)` gives `3ρ_j/4 ≤ ρ(q) ≤ 5ρ_j/4`. -/
 theorem circle_marker_scale_BPC (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ) (hΛΔ : 1000000 * Δ * Λ < 1 / 100000)
     (hV : 0 ≤ V) (hβ1 : 0 < β 1) (hb : 0 < b) (j : S.CircleIdx_BAUGD) (q : W.pieceInterior ⊤)
     (hpos : 0 < S.circleMarker_BAUGD j
@@ -124,15 +99,12 @@ theorem circle_marker_scale_BPC (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ) (hΛΔ : 1000
   obtain ⟨h1, h2⟩ := S.circle_scale_comparable_BAUGD hΛ hΔ1 hΛΔ hV hβ1 hb j q.val hc
   constructor <;> linarith only [h1, h2]
 
-/-- The circle markers are `1`-Lipschitz on `H^∂`. -/
 theorem lipschitzWith_circleMarker_BPC (j : S.CircleIdx_BAUGD) :
     LipschitzWith 1 (S.circleMarker_BAUGD j) :=
   ContinuousLinearMap.lipschitzWith_of_opNorm_le (by
     rw [NNReal.coe_one]
     exact norm_blockMarkerCLM_le _)
 
-/-- **CFS07's (MC) on the enlarged circle cloud for ANY preimages**: if `f(p), f(q) ∈ S̃₀` and
-`|f(q) − f(p)| ≤ L'·max(σρ(q), σρ(p))` with `L'σ ≤ 1/5`, then `3/5 ≤ ρ(q)/ρ(p) ≤ 5/3`. -/
 theorem circle_scale_ratio_BPC (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ) (hΛΔ : 1000000 * Δ * Λ < 1 / 100000)
     (hV : 0 ≤ V) (hβ1 : 0 < β 1) (hb : 0 < b) {σ L' : ℝ} (hσ : 0 ≤ σ) (hL' : 0 ≤ L')
     (hLσ : L' * σ ≤ 1 / 5) {p q : W.pieceInterior ⊤}
@@ -154,16 +126,13 @@ theorem circle_scale_ratio_BPC (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ) (hΛΔ : 10000
     (fun j => S.lipschitzWith_circleMarker_BPC j)
     (fun j q h => S.circle_marker_scale_BPC hΛ hΔ1 hΛΔ hV hβ1 hb j q h) hσ hL' hLσ hi hj hd
 
-/-- The marker functional of a circle marker chart is its circle marker. -/
 theorem markerCLM_circle_BPC (j : S.CircleIdx_BAUGD) :
     S.markerCLM_BAUGC (.inl j) = S.circleMarker_BAUGD j :=
   rfl
 
-/-- The interior tag of a circle marker chart. -/
 theorem markerTag_circle_BPC (j : S.CircleIdx_BAUGD) : S.markerTag_BAUGC (.inl j) = .inl j :=
   rfl
 
-/-- The zero block of `f(q)` is the zero block of the interior formula. -/
 theorem zeroBlockCLM_stageZero_BPC (k : S.ZeroIdx_BAUGC) (q : W.pieceInterior ⊤) :
     S.zeroBlockCLM_BAUGC k ((actualSlotsV2_BAUGD S).stageProj 0 (S.boundaryOriginalMap q.val)) =
       S.interiorMapOn_BAUGA q (S.zeroTag_BAUGC k) := by
@@ -174,10 +143,6 @@ variable (a : S.CircleIdx_BAUGD) (Ac : S.IntTag_BAUGA → ℝ² →L[ℝ] ℝ²)
   (A1 : S.IntTag_BAUGA → ℝ² →L[ℝ] ℝ) (c1 : S.IntTag_BAUGA → ℝ) (Bτ : ℝ² →L[ℝ] ℝ) (cτ : ℝ)
 
 set_option backward.isDefEq.lazyProjDelta false in
-/-- **The plateau step of (FM*), transported**: if the (TG) value bound holds at `q` (a point of
-the threshold-`8` core of `a`) and the circle chart `j` is in its plateau at `q`
-(`ζ_j(q) = 1`, `‖η_j(q)‖ ≤ 351/49`, `q ∈ B(j, 200ρ_j)`), the circle marker of `j` annihilates the
-derivative of the stage-`0` model of `a` at `η_a(q)`. -/
 theorem circleModelOf_marker_fderiv_BPC (hΛ : 0 ≤ Λ) (hΛΔ : 1000000 * Δ * Λ < 1 / 100000)
     (hΔ1 : 1 ≤ Δ) {eg : ℝ} (heg0 : 0 ≤ eg) (heg : eg < 1 / 100) (j : S.CircleIdx_BAUGD)
     {q : W.pieceInterior ⊤}
@@ -218,12 +183,6 @@ theorem circleModelOf_marker_fderiv_BPC (hΛ : 0 ≤ Λ) (hΛΔ : 1000000 * Δ *
   rw [blockMarkerCLM_apply] at h
   exact h
 
-/-- **(FM*-int) at one window** (closed `FirstStagePlanes_PLN.pre_plateau_PLN` + `.full_marker`):
-for a circle chart `j` with a threshold-`7` core point `p`, a cloud point `f(q)` (`q` in the
-threshold-`7` core of the reference `a`), the (TG) value bound at `q`, radius preimages `r_y`,
-`r_x` of `f(q)`, `f(p)` and the contributor window
-`B̄(f(q), 80ε⁻¹σρ(r_y)) ∩ B(f(p), 8ε⁻¹σρ(r_x)) ≠ ∅` (`0 ≤ σ ≤ ε/10000`): the circle marker of `j`
-is full at `f(q)` and annihilates `D(K_aΦ_a)(η_a q)`. -/
 theorem circle_full_marker_point_BPC (hΔ1 : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
     (hΛΔ : 1000000 * Δ * Λ < 1 / 100000) (hV : 0 ≤ V) (hβ1 : 0 < β 1) (hb : 0 < b) {eg : ℝ}
     (heg0 : 0 ≤ eg) (heg : eg < 1 / 100) {εc σ' : ℝ} (hε : 0 < εc) (hσ : 0 ≤ σ')
@@ -248,16 +207,12 @@ theorem circle_full_marker_point_BPC (hΔ1 : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
   have hrj := S.rho_pos j.1
   have hcp := S.circle_cutoff_eq_one_BPC j hpd (hpη.trans (by norm_num))
   have hq8 := S.stageProj_mem_stageCloudEnlarged_zero_BPC a hqd (hqη.trans (by norm_num))
-  -- the `j`-block of `f(p)` is full
   have hfullp : S.circleMarker_BAUGD j ((actualSlotsV2_BAUGD S).stageProj 0
       (S.boundaryOriginalMap p.val)) = S.rho j.1 := by
     rw [S.circleMarker_stageZero_BPC j p, hcp, mul_one]
-  -- the `j`-marker is full at `f(q)` as well
   have hqfull : ∃ i : S.CircleIdx_BAUGD, S.circleMarker_BAUGD i y = S.rho i.1 := by
     obtain ⟨i, hi⟩ := S.circle_full_marker_BPC hq8
     exact ⟨i, by rw [hqy] at hi; exact hi⟩
-  -- (FD): the contributor is within `ρ_j/50`; the abstract lemma is instantiated on the two
-  -- contributing preimages only, so no subtype/global full-marker hypothesis is formed.
   have hFD : dist ((actualSlotsV2_BAUGD S).stageProj 0 (S.boundaryOriginalMap q.val))
       ((actualSlotsV2_BAUGD S).stageProj 0 (S.boundaryOriginalMap p.val)) < S.rho j.1 / 50 := by
     have h : dist y ((actualSlotsV2_BAUGD S).stageProj 0 (S.boundaryOriginalMap p.val)) <
@@ -286,7 +241,6 @@ theorem circle_full_marker_point_BPC (hΔ1 : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
         hε hσ hσε true false j hfullp hmeet
     rw [← hqy] at h
     exact h
-  -- the `j`-block of `f(q)` is near the full block of `f(p)`
   have hxb : (actualSlotsV2_BAUGD S).stageProj 0 (S.boundaryOriginalMap p.val)
       (Sum.inl (.inl j)) =
       WithLp.toLp 2 ((S.rho j.1 * 1) • S.circleEta_BIF j.1 p, S.rho j.1 * 1) := by
@@ -306,8 +260,6 @@ theorem circle_full_marker_point_BPC (hΔ1 : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
   exact S.circleModelOf_marker_fderiv_BPC a Ac cc A1 c1 Bτ cτ hΛ hΛΔ hΔ1 heg0 heg j hqd hqj hcq
     hv.le hTG v
 
-/-- **The model's zero block vanishes at a large reference**: if `ρ(a) > (80/3)R_k/T`, the zero
-block of the stage-`0` model of `a` is identically zero. -/
 theorem circleModelOf_zero_eq_zero_BPC (hΛ : 0 ≤ Λ) (hΛΔ : 1000000 * Δ * Λ < 1 / 100000)
     (hΔ1 : 1 ≤ Δ) (hT : 0 < T) (he : e < 1 / 40) (k : S.ZeroIdx_BAUGC)
     (hρa : 80 / 3 * (S.zeroRadius_BAUGC k / T) < S.rho a.1) (u : ℝ²) :
@@ -323,11 +275,6 @@ theorem circleModelOf_zero_eq_zero_BPC (hΛ : 0 ≤ Λ) (hΛΔ : 1000000 * Δ * 
   exact tcpPrunedModel_zero_of_not_listed_BPC S.family.toLocalPacketsOnB S.family.zero a.1 Ac cc
     A1 c1 Bτ cτ k habs u
 
-/-- **(ZB*-int) at one window** (closed `zero_chain_PLN` + `FirstStagePlanes_PLN.zero_block`): for
-a zero centre `k`, a preimage `p` of a point of `S₀` with `ρ(p) > 200R_k/T`, a cloud point `f(q)`
-(`q` in the threshold-`7` core of the reference `a`), radius preimages `r_y`, `r_x` of `f(q)`,
-`f(p)` and the contributor window (`σ ≤ ε/10000`): the zero block of `f(q)` and of
-`D(K_aΦ_a)(η_a q)` vanish. -/
 theorem circle_zero_block_point_BPC (hΔ1 : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
     (hΛΔ : 1000000 * Δ * Λ < 1 / 100000) (hV : 0 ≤ V) (hβ1 : 0 < β 1) (hb : 0 < b)
     (hT : 1600 * (1000000 * Δ) ≤ T) (he : e < 1 / 40) {εc σ' : ℝ} (hε : 0 < εc)
@@ -367,7 +314,6 @@ theorem circle_zero_block_point_BPC (hΔ1 : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
       (actualSlotsV2_BAUGD S).stageCloudEnlarged 0 := by rw [hrx]; exact hp8
   have hry8 : (actualSlotsV2_BAUGD S).stageProj 0 (S.boundaryOriginalMap ry.val) ∈
       (actualSlotsV2_BAUGD S).stageCloudEnlarged 0 := by rw [hry]; exact hq8
-  -- the window radius is positive, the window distance is `≤ 88ε⁻¹·max`
   obtain ⟨z, hz1, hz2⟩ := hmeet
   have hεi : 0 < εc⁻¹ := inv_pos.mpr hε
   have hrxp := S.rho_pos rx.val
@@ -404,7 +350,6 @@ theorem circle_zero_block_point_BPC (hΔ1 : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
       rw [inv_mul_le_iff₀ hε]
       linarith only [hσε]
     linarith only [h7]
-  -- CFS07 (MCb) and the two preimage ratios: `ρ(q) ≥ (27/125)ρ(p)`
   have hm := (S.circle_scale_ratio_BPC hΛ hΔ1 hΛΔ hV hβ1 hb hσ.le (by positivity) hLs hrx8 hry8
     hd).1
   have hpr1 := (S.circle_scale_ratio_BPC hΛ hΔ1 hΛΔ hV hβ1 hb (σ := 0) (L' := 0) le_rfl le_rfl
@@ -424,7 +369,6 @@ theorem circle_zero_block_point_BPC (hΔ1 : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
   refine ⟨?_, fun v => ?_⟩
   · rw [S.zeroBlockCLM_stageZero_BPC k q]
     exact S.interiorMapOn_zero_eq_zero_BPS hT0 he k hρq20
-  -- the zero support misses `D_a`: the model's zero block vanishes
   have hqa := (scale_mem_of_dist_lt_KC (ρ := fun x : W.pieceInterior ⊤ => S.rho x)
     S.family.lipschitz_scale hΛ hra hqd (by nlinarith only [hΛΔ, hΛ, hΔ1])).2
   change S.rho q.val ≤ 5 / 4 * S.rho a.1 at hqa

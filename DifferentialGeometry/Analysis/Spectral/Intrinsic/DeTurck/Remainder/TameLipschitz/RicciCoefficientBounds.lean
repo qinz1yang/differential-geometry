@@ -35,12 +35,12 @@ import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckLie.FirstOrder
 import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckLie.SecondOrderTerm.L2JetBound
 import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Bounds.IteratedCovariantDerivative
 import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.PalatiniDecomposition.TameEstimates
+
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
-
 
 noncomputable section
 
@@ -54,7 +54,7 @@ open DifferentialGeometry.TensorMetric (riemannianFiberNormSq riemannianFiberNor
   riemannianFiberNormSq_eq_tensorInnerPointwise riemannianFiberNormSq_nonneg
   tensorInnerPointwise_smul_left tensorInnerPointwise_smul_right)
 
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.Analysis.Sobolev
+open DifferentialGeometry.RicciFlow DifferentialGeometry.Analysis.Sobolev
     DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
 open DifferentialGeometry.Integral.L2
@@ -77,8 +77,8 @@ open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
   unitModel_basis_expand_two unitModel_eq_ccTensorBilin_local operatorFieldApplication_zero_left_local ccTensor02Symm
   ccTensor02Symm_sub smoothCcTensorBilinForm_ccTensor02Symm iteratedCovGrad_ccTensor02Symm_eq domDomCongrSection
   riemannianFiberNormSq_iteratedCovGrad_domDomCongrSection)
-open DifferentialGeometry.PDE.DeTurck (deTurckVF)
-open DifferentialGeometry.PDE.DeTurck.RicciLinearization
+open DifferentialGeometry.RicciFlow.DeTurck (deTurckVF)
+open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
   (metricPerturbationPathDomain metricPerturbationPathDomain_isOpen Icc_subset_metricPerturbationPathDomain linearizedRicciAt
   ricciTensor_realized_sub_eq_integral_linearizedRicci linearizedRicciAt_eq_deriv_chartSum_on_Ioo
   realizedRicciChartSum
@@ -403,10 +403,10 @@ private theorem linearizedRicciOrderZeroCorrectionField_perOrder_riemannianFiber
           DifferentialGeometry.Analysis.Parabolic.TensorSpectral.covGrad_smul]
     have hδP : metricCauchySchwarzBound (I := I) (M := M) g₀
         (ccTensorBilinSymm (I := I) g₀
-          (DifferentialGeometry.PDE.DeTurck.RicciLinearization.convexPerturbation
+          (DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization.convexPerturbation
             (I := I) g₀ T T' s))
         ((1 - s) * δ' + s * δ) :=
-      DifferentialGeometry.PDE.DeTurck.RicciLinearization.convexPerturbation_gFibreOpBound
+      DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization.convexPerturbation_gFibreOpBound
         (I := I) (M := M) g₀ T T' hδ hδ' hs0 hs1
     have hδP_le : (1 - s) * δ' + s * δ ≤ δ₀ := by
       have e1 : (1 - s) * δ' ≤ (1 - s) * δ₀ := mul_le_mul_of_nonneg_left hδ'_le h1ms
@@ -418,22 +418,22 @@ private theorem linearizedRicciOrderZeroCorrectionField_perOrder_riemannianFiber
         (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s).inner y v w =
           g₀.inner y v w +
             ccTensorBilinSymm (I := I) g₀
-              (DifferentialGeometry.PDE.DeTurck.RicciLinearization.convexPerturbation
+              (DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization.convexPerturbation
                 (I := I) g₀ T T' s) y v w :=
       fun y v w =>
-        DifferentialGeometry.PDE.DeTurck.RicciLinearization.metricPerturbationPath_inner_of_mem
+        DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization.metricPerturbationPath_inner_of_mem
           (I := I) g₀ T T' hδ hδ' (Icc_subset_metricPerturbationPathDomain hδ_lt hδ'_lt hs) y v w
     have hPball : ∀ j : ℕ, j ≤ a + 2 →
         ‖iteratedCovGrad (I := I) g₀ 0 2 j
-          (DifferentialGeometry.PDE.DeTurck.RicciLinearization.convexPerturbation
+          (DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization.convexPerturbation
             (I := I) g₀ T T' s)‖ ≤ R := by
       intro j hj
       have heq : iteratedCovGrad (I := I) g₀ 0 2 j
-          (DifferentialGeometry.PDE.DeTurck.RicciLinearization.convexPerturbation
+          (DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization.convexPerturbation
             (I := I) g₀ T T' s) =
           (1 - s) • iteratedCovGrad (I := I) g₀ 0 2 j T' +
             s • iteratedCovGrad (I := I) g₀ 0 2 j T := by
-        rw [show DifferentialGeometry.PDE.DeTurck.RicciLinearization.convexPerturbation
+        rw [show DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization.convexPerturbation
             (I := I) g₀ T T' s = (1 - s) • T' + s • T from rfl,
           iteratedCovGrad_add, hiteratedCovGrad_smul, hiteratedCovGrad_smul]
       rw [heq]
@@ -450,10 +450,10 @@ private theorem linearizedRicciOrderZeroCorrectionField_perOrder_riemannianFiber
               (mul_le_mul_of_nonneg_left (hTball j hj) hs0)
         _ = R := by ring
     have hRmDiff := hKR (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s)
-      (DifferentialGeometry.PDE.DeTurck.RicciLinearization.convexPerturbation
+      (DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization.convexPerturbation
         (I := I) g₀ T T' s) hδP_le hδP htie hPball i hi
     have hCvDiff := hKC (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s)
-      (DifferentialGeometry.PDE.DeTurck.RicciLinearization.convexPerturbation
+      (DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization.convexPerturbation
         (I := I) g₀ T T' s) hδP_le hδP htie hPball i hi
     obtain ⟨_, _, hbound, _⟩ :=
       (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.exists_orderZero_firstOrder_correctionFields

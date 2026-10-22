@@ -1,13 +1,5 @@
 import DifferentialGeometry.Topology.Surface.Recognition.PartitionOfBaseCurveBCF
 
-/-!
-# Consumer of the base-curve partition assembly (lane S-BCF03b)
-
-The torus `Bd = S¹ × S¹ ⊆ ℝ² × S¹` over the plane base `f₁ = fst`, with no horizontal disk
-(`X₂ = ∅`) and the unit circle of the base as the single loop component: the assembly gives an
-`EmbeddedFacePartition_BCF` of every component of `Bd`, and it has no disk.
--/
-
 set_option autoImplicit false
 
 open Set Function Topology Metric
@@ -20,7 +12,6 @@ open DifferentialGeometry.Topology
 
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 
-/-- The unit circle of the plane as a loop `S¹ → ℝ²`. -/
 def unitLoop_BCF : Circle → E2 := fun z => (circleSphereHomeomorph_BCF z : E2)
 
 theorem continuous_unitLoop_BCF : Continuous unitLoop_BCF :=
@@ -38,8 +29,6 @@ theorem range_unitLoop_BCF : range unitLoop_BCF = sphere (0 : E2) 1 := by
     obtain ⟨z, hz⟩ := circleSphereHomeomorph_BCF.surjective ⟨y, hy⟩
     exact ⟨z, congrArg Subtype.val hz⟩
 
-/-- **Consumer**: the torus `S¹ × S¹ ⊆ ℝ² × S¹` has an embedded face partition on each of its
-components, without disk. -/
 theorem torus_partition_example_BCF :
     ∀ x ∈ (sphere (0 : E2) 1 ×ˢ (univ : Set Circle) : Set (E2 × Circle)),
       ∃ Pt : EmbeddedFacePartition_BCF

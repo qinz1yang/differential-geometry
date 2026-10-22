@@ -2,50 +2,19 @@ import DifferentialGeometry.Geometry.Fibration.ActualStageClouds
 import DifferentialGeometry.Geometry.Fibration.ActualCfs15StageOutputMean
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14
 
-/-!
-# CFS14 and CFS15 on the three actual stage clouds (whole rows)
-
-Blueprint `master207B.tex`, CFS14 (`thm:fibration-cloud-controlled-global-smoothing`, B:2628–2709)
-and CFS15 (`cor:fibration-cloud-marker-modulus`, B:2711–2748), with the standing hypotheses of
-B:2425–2449. The actual data are the three stage clouds `S_st = π_st𝓔⁰(A_st) ⊆ S̃_st` of CGP01's
-`𝓔⁰ = cgpGlobalMap` on the final family `LocalChartPacketsC14` (FC07's parameter range), the radius
-`Σρ(sel x)` for ANY selection `sel` of preimages over `S̃_st` (FC04 at `st = 0`, FC26 at `st = 1, 2`)
-and planes of the stage dimension `gafStageDim st`. The (CS) tests at quality `δ` are the rows' own
-standing hypothesis (B:2429–2430, "the actual (CS) tests hold with quality `δ`"); boundedness, the
-radius bounds and (MCb) at the buffer `128 ε⁻¹` are discharged (`cfs14_stage_inputs_GAF2`).
-
-* `Cfs15StageOutput.cfs14_clauses_CFSA`: CFS14's listed conclusions (1)–(3) read off a native output.
-* `cfs14_row_CFSA`: CFS14 — for `k = gafStageDim st`, jet order `K`, `0 < ε ≤ 1/10`: a threshold
-  `d_* > 0` (before the data) such that every actual stage cloud with (CS) at quality `δ ≤ d_*`
-  and `128 ε⁻¹ Σ ≤ 1/5` has a smoothing `W = O.Z` with (1)–(3).
-* `cfs15_row_CFSA`: CFS15 — `θ₁ > 0`, `Ξ → 0`, and for `0 < Γ < θ₁`, `0 < Σ ≤ Ξ(Γ)/640` ((MO)) every
-  actual stage cloud of quality `Γ` has a native output at accuracy `Ξ(Γ)` (CFS14's conclusions,
-  explicit through `Cfs15StageOutput.cfs14_clauses_CFSA`).
-* Consumers (the (CS) hypothesis supplied by the producer): `cfs15_firstStagePlanes_CFSA`,
-  `cfs15_edgeStagePlanes_CFSA`, `cfs15_slimStagePlanes_CFSA` (FC27's `cloudy` field of the enhanced
-  stage planes at their own radius selection `A.rsel x₀`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 
-namespace GC.MetricGeometry.Cfs15StageOutput
+namespace DifferentialGeometry.MetricGeometry.Cfs15StageOutput
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
   {k K : ℕ} {ε cw : ℝ} {S T : Set H} {r : H → ℝ} {P : H → Submodule ℝ H}
 
-/-- **CFS14's listed conclusions on a native output** `O` (the smoothing is `W = O.Z`):
-(1) at every core centre the `r_x⁻¹`-rescaled enlarged cloud and `W` have truncated Hausdorff
-error `≤ ε` on the closed and on the open radius-`ε⁻¹` ball, and `W ⊆ N_{εr}(S̃)` (radius at the
-witness); (2) `W ∩ N_r(S)` is properly embedded in `N_r(S)` and the normal projectors on
-`W ∩ B(x, r_x)` are `ε`-close to `P_x`; (3) the nearest-point map `p : N_r(S) → W` is a smooth
-submersion onto its unique nearest points, with `|P − P_{A_x}| ≤ εr_x` and
-`‖D^q(P − P_{A_x})‖ ≤ εr_x^{1−q}` (`1 ≤ q ≤ K`) on every `B(x, r_x)`, `P = O.ambient = ι ∘ p`. -/
 theorem cfs14_clauses_CFSA (O : Cfs15StageOutput k K ε cw S T r P) :
     ((∀ x ∈ S,
       hausdorffEDist (((fun y => (r x)⁻¹ • (y - x)) '' T) ∩ closedBall 0 ε⁻¹)
@@ -85,7 +54,7 @@ theorem cfs14_clauses_CFSA (O : Cfs15StageOutput k K ε cw S T r P) :
     _ ≤ ε * (r x * (r x)⁻¹ ^ q) := mul_le_mul_of_nonneg_right (by linarith) hnn
     _ = ε * r x * (r x)⁻¹ ^ q := by ring
 
-end GC.MetricGeometry.Cfs15StageOutput
+end DifferentialGeometry.MetricGeometry.Cfs15StageOutput
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -97,7 +66,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-- The model metrics of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instMetricNC14_CFSA {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -107,7 +75,6 @@ local instance instMetricNC14_CFSA {X : Type} [MetricSpace X] [ChartedSpace E3 X
       V vs ζ Λz) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instChartedNC14_CFSA {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -117,7 +84,6 @@ local instance instChartedNC14_CFSA {X : Type} [MetricSpace X] [ChartedSpace E3 
       V vs ζ Λz) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instMetricCC14_CFSA {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -127,13 +93,6 @@ local instance instMetricCC14_CFSA {X : Type} [MetricSpace X] [ChartedSpace E3 X
       V vs ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- **CFS14 on the actual stage clouds** (B:2628). Fix the stage `st` (model dimension
-`k = gafStageDim st`), the jet order `K` and `0 < ε ≤ 1/10` (`b = ε⁻¹`). There are a threshold
-`d_* > 0` and CFS12's early weight constant `c_w ≥ 0`, chosen before the data, such that for every
-packet of the final family in FC07's range, every selection `sel` of preimages over `S̃_st`, every
-`Σ > 0` with `128 ε⁻¹ Σ ≤ 1/5`, every plane field of the stage dimension, and every quality
-`0 < δ ≤ d_*` of the actual (CS) tests, the native output `O` (smoothing `W = O.Z`, nearest map
-`p`, `P = O.ambient`) exists and has all CFS14 conclusions (1)–(3). -/
 theorem cfs14_row_CFSA (st : Fin 3) (Kj : ℕ) (εa : ℝ) (hεa : 0 < εa) (hεa10 : εa ≤ 1 / 10) :
     ∃ dstar : ℝ, 0 < dstar ∧ ∃ cw : ℝ, 0 ≤ cw ∧
       ∀ (X : Type) [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
@@ -231,7 +190,6 @@ theorem cfs14_row_CFSA (st : Fin 3) (Kj : ℕ) (εa : ℝ) (hεa : 0 < εa) (hε
   refine ⟨O, ?_⟩
   with_reducible exact O.cfs14_clauses_CFSA
 
-/-- `(MO)`: `Σ ≤ Ξ/640` gives the buffer bound `128 Ξ⁻¹ Σ ≤ 1/5` of (MCb). -/
 theorem mo_buffer_CFSA {Ξ sg : ℝ} (hΞ : 0 < Ξ) (hsg : sg ≤ Ξ / 640) :
     128 * Ξ⁻¹ * sg ≤ 1 / 5 := by
   have h1 : 128 * Ξ⁻¹ * sg ≤ 128 * Ξ⁻¹ * (Ξ / 640) :=
@@ -241,13 +199,6 @@ theorem mo_buffer_CFSA {Ξ sg : ℝ} (hΞ : 0 < Ξ) (hsg : sg ≤ Ξ / 640) :
     norm_num
   linarith
 
-/-- **CFS15 on the actual stage clouds** (B:2711). For the stage `st` (`k = gafStageDim st`) and the
-jet order `K` there are `θ₁ > 0` and a modulus `Ξ` with `Ξ(Γ) → 0` as `Γ ↓ 0` such that: first
-choose `0 < Γ < θ₁` (then `0 < Ξ(Γ) ≤ 1/10`, and CFS12's weight constant `c_w ≥ 0` is fixed), then
-choose `0 < Σ ≤ Ξ(Γ)/640` ((MO)); every actual stage cloud of quality `Γ` (the (CS) tests at radius
-`Σρ(sel x)`, any selection of preimages, FC04 / FC26 marker data of the final family) has a native
-output `Cfs15StageOutput … (Ξ Γ) …`, i.e. all CFS14 conclusions (1)–(3) at accuracy `Ξ(Γ)` (read off
-explicitly by `Cfs15StageOutput.cfs14_clauses_CFSA`). -/
 theorem cfs15_row_CFSA (st : Fin 3) (Kj : ℕ) :
     ∃ θ₁ : ℝ, 0 < θ₁ ∧ ∃ Ξ : ℝ → ℝ, Tendsto Ξ (𝓝[>] 0) (𝓝 0) ∧
       ∀ Γ, 0 < Γ → Γ < θ₁ → 0 < Ξ Γ ∧ Ξ Γ ≤ 1 / 10 ∧ ∃ cw : ℝ, 0 ≤ cw ∧

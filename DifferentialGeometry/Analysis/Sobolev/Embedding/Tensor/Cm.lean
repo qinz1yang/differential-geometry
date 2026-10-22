@@ -7,8 +7,8 @@ import DifferentialGeometry.Analysis.Sobolev.HebeyBlock.FiberNorm.FiberNormRiema
 import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.ComponentL2.TensorSection
 import DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.ManifoldC0
 import Mathlib.Geometry.Manifold.ContMDiff.Basic
-open DifferentialGeometry.Geometry.Curvature
 
+open DifferentialGeometry.Geometry.Curvature
 
 namespace DifferentialGeometry.Analysis.Sobolev
 
@@ -51,7 +51,6 @@ theorem tensorPouSobolevHilbert_embedding_Ck
   tensorPouSobolevHilbert_embedding_Ck_gNorm (I := I) (M := M) g r s k m h_super
 
 end
-
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]

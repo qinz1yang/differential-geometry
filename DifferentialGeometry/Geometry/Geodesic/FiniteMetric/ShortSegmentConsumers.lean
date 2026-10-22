@@ -1,15 +1,6 @@
 import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.ShortSegment
 import DifferentialGeometry.Geometry.Metric.Basic
 
-/-!
-# Consumers of the short-segment theorem (CM1.e)
-
-For a smooth metric (`r = ⊤`, a `SmoothRiemannianMetric` regarded as finite-order, definitionally)
-and for a `C³` metric (`r = 2`): over a compact set there is one radius `ρ > 0` below which every
-unit-speed metric segment is a radial geodesic `t ↦ exp_x (t • u)` with `|u| = 1`. Obtained by
-feeding the charts of `exists_uniform_normal_charts` into `eq_expMap_of_short_segment`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -28,7 +19,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
   [NeZero (Module.finrank ℝ E)]
 
-/-- Smooth metric: short unit-speed segments from points of a compact set are radial geodesics. -/
 theorem exists_radius_eq_expMap_of_short_segment_of_smooth
     (g : DifferentialGeometry.SmoothRiemannianMetric I M)
     (hnorm : ∀ (x : M) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w)))
@@ -43,7 +33,6 @@ theorem exists_radius_eq_expMap_of_short_segment_of_smooth
   obtain ⟨e, he⟩ := hch x hx
   exact eq_expMap_of_short_segment (r := ⊤) g (by exact_mod_cast le_top) hnorm e he hℓ hℓρ hc0 hseg
 
-/-- `C³` metric: short unit-speed segments from points of a compact set are radial geodesics. -/
 theorem exists_radius_eq_expMap_of_short_segment_of_C3
     (g : ContMDiffRiemannianMetric I 3 E (TangentSpace I : M → Type _))
     (hnorm : ∀ (x : M) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w)))

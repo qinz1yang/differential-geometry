@@ -8,7 +8,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle Filter Set
 open DifferentialGeometry.Analysis.Parabolic
@@ -22,8 +22,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 variable [IsManifold I ∞ M]
 
 variable [IsManifold I 1 M]
-
-
 
 structure ShiSelfCoupledCutoff
     (G : MetricConnectionFamily (I := I) (M := M) Real)
@@ -425,7 +423,6 @@ theorem bernstein_maximum_of_selfCoupled_cutoff
     rw [cut.support_zero x hx, zero_mul]
     exact hZ0
 
-
 theorem bernstein_maximum_sq_of_selfCoupled_cutoff
     {G : MetricConnectionFamily (I := I) (M := M) Real}
     {T A B Dcoef kappa c C : Real} {Theta : Real → M → Real}
@@ -463,6 +460,6 @@ theorem bernstein_maximum_sq_of_selfCoupled_cutoff
     nlinarith [mul_nonneg (sub_nonneg.mpr hrange.2) (mul_nonneg hrange.1 hFnn)]
   linarith
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end

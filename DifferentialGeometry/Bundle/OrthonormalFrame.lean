@@ -104,7 +104,6 @@ theorem continuousAt_gramSchmidtNormed_bundle
   exact (hg.norm_bundle.inv₀ (norm_ne_zero_iff.mpr
     (InnerProductSpace.gramSchmidt_ne_zero i hlin))).smul_bundle hg
 
-
 theorem exists_continuous_orthonormal_sections
     (x₀ : B) {n : ℕ} (v : Fin n → V x₀) (hv : Orthonormal ℝ v) :
     ∃ U : Set B, IsOpen U ∧ x₀ ∈ U ∧

@@ -1,13 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyMonodromyOrientation
 
-/-!
-# Consumer of D2S1 input (c): the inverse monodromy in the seam shape
-
-The D2S1 assembly needs a diffeomorphism `ν` of the disk with `Φ (2π) ∘ fibre ∘ ν = fibre` (the seam
-identity of the mapping-torus lemma `nonempty_solidTorus_diffeomorph_of_liftFlow`) that preserves the
-orientation of the disk. It is the inverse of the monodromy of `exists_monodromy_preservesOrientation`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -18,7 +10,7 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 local instance diskChartsMonodromyApp_D2S1C : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
@@ -26,8 +18,6 @@ local instance diskChartsMonodromyApp_D2S1C : ChartedSpace (EuclideanHalfSpace 2
 local instance diskSmoothMonodromyApp_D2S1C : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellIsManifold 1
 
-/-- The inverse monodromy: an orientation-preserving diffeomorphism `ν` of the disk with
-`Φ (2π) (fibre (ν x)) = fibre x`. -/
 theorem exists_inverseMonodromy_preservesOrientation {M : Type u} [TopologicalSpace M]
     [ChartedSpace (EuclideanHalfSpace 3) M] [IsManifold (𝓡∂ 3) ∞ M] [ConnectedSpace M]
     (oM : ManifoldOrientation (𝓡∂ 3) M 3)
@@ -45,4 +35,4 @@ theorem exists_inverseMonodromy_preservesOrientation {M : Type u} [TopologicalSp
   refine ⟨μ.symm, fun x => ?_, Diffeomorph.preservesOrientation_symm hμo⟩
   rw [← hμ, Diffeomorph.apply_symm_apply]
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

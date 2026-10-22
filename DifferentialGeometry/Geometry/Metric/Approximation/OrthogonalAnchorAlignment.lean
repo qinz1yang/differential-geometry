@@ -2,30 +2,16 @@ import DifferentialGeometry.Geometry.Metric.Approximation.DirectedSplittingCompa
 import DifferentialGeometry.Analysis.InnerProductSpace.AnchorAlignment
 import Mathlib.Analysis.InnerProductSpace.ProdL2
 
-/-!
-# Raw alignment of two equal-rank splittings (TCP02, circle rows)
-
-Blueprint `master207B.tex`, TCP02 (`lem:fibration-first-raw-alignment`, lines 5311–5368): for a listed
-circle chart, AC76 (reference rank two, no three-splitting) makes the recentred, rescaled circle
-splitting `φ` compatible with the reference splitting `ψ`, and FC20–FC21 replace the Euclidean factor map
-by an orthogonal map. Kernel form: AC76's witness `SplittingCompatible φ ψ τ` for ranks `(n, n)` and
-FC20 (W4-FCa's `InnerProductSpace.exists_linearIsometryEquiv_anchor_alignment_euclidean`, on the ball of
-radius `τ⁻¹/2`, which needs `40 n τ² ≤ 1`) give one linear isometry `A` of `ℝⁿ` with
-`‖φ₁ - A ψ₁‖ ≤ (24 n + 1) τ` wherever `‖ψ₁‖ ≤ τ⁻¹/2`. For `n = 2` this is (TR) with `A_j = A`
-(a coisometry `ℝ² → ℝ²`); the rank-one rows are `exists_unit_row_alignment_of_splittingCompatible`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Metric
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 variable {X A B : Type*} [MetricSpace X] [MetricSpace A] [MetricSpace B]
 
-/-- TCP02's circle rows: equal-rank compatible splittings are aligned by one orthogonal map. -/
 theorem exists_orthogonal_alignment_of_splittingCompatible_equal_rank {p : X} {a₀ : A} {b₀ : B}
     {n : ℕ} {δ ε τ : ℝ}
     (φ : KleinerLottApprox p (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin n)), a₀)) δ)
@@ -36,7 +22,6 @@ theorem exists_orthogonal_alignment_of_splittingCompatible_equal_rank {p : X} {a
         ‖(φ.toFun x).fst - Aₒ (ψ.toFun x).fst‖ ≤ (24 * n + 1) * τ := by
   obtain ⟨-, Q, E, Fac, hQ⟩ := hcomp
   have hτ : 0 < τ := E.error_pos
-  -- the first factor of `Q` is a linear isometry (its second factor is `ℝ⁰`)
   have hsnd (u : EuclideanSpace ℝ (Fin n)) : (Q u).snd = 0 := by
     ext i
     exact absurd i.isLt (by simp)
@@ -50,7 +35,6 @@ theorem exists_orthogonal_alignment_of_splittingCompatible_equal_rank {p : X} {a
         ((WithLp.linearEquiv 2 ℝ _).toLinearMap.comp Q.toLinearEquiv.toLinearMap)
       norm_map' := hnorm }
   have hG (u : EuclideanSpace ℝ (Fin n)) : G u = (Q u).fst := rfl
-  -- FC20 for the factor map `E`
   have ha : 0 < τ⁻¹ / 2 := by positivity
   have hδa : 20 * (n : ℝ) * τ ≤ τ⁻¹ / 2 := by
     rw [le_div_iff₀ (by norm_num : (0 : ℝ) < 2), ← one_div, le_div_iff₀ hτ]
@@ -87,4 +71,4 @@ theorem exists_orthogonal_alignment_of_splittingCompatible_equal_rank {p : X} {a
     _ ≤ τ + 24 * n * τ := add_le_add hclose hfc
     _ = (24 * n + 1) * τ := by ring
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

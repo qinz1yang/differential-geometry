@@ -2,32 +2,6 @@ import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulStrictOutward
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShaveMaximalSet
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulPlaneCylinder
 
-/-!
-# S-SOUL2 and S6: the finite surface soul and the plane / cylinder theorem
-
-Frozen interfaces of the finite soul package (`build-logs/scratch/D-CMS/FiniteSoulInterfaces.lean`):
-* **S-SOUL2** `exists_finite_soul_strict_outward_dim_two`: a complete connected noncompact surface
-  with a metric of class `C^{r+1}`, `r ≥ 3`, and `sec ≥ 0` has a soul `S` — a point or a simple closed
-  unit geodesic, compact and totally convex — with strict outward unit vectors at every point
-  outside `S` against every minimizing direction to `S` (LFR45.1 in dimension two).
-* **S6** `nonempty_homeomorph_plane_or_cylinder_finite`: if moreover the surface is oriented, it is
-  HOMEOMORPHIC to `ℝ²` or to `S¹ × ℝ` (disposition D7: a homeomorphism statement only; no
-  differentiability of the identification is claimed).
-
-Construction (design §3, review §3): `f = rayExhaustion o`, `C₀ = {f ≤ 0}` (compact, totally
-convex). If `int C₀ = ∅`, the soul is found in `C₀` (S-SHAPE2: point, closed geodesic, or the
-midpoint of an arc). Otherwise `∂C₀ ≠ ∅` (`M` is connected and noncompact) and CMS-B's shaving
-gives `C₁ = argmax_{C₀} d(·, ∂C₀)` (compact, totally convex, empty interior), where the soul is
-found. Strict outward vectors: `SoulStrictOutward.lean`. S6 is CMS-T's gluing
-(`nonempty_homeomorph_plane_or_cylinder_of_soul`) applied to this soul.
-
-Deviations (strengthenings): the instance arguments `[NeZero (finrank ℝ E)]` and
-`[SigmaCompactSpace M]` of the interface block are not assumed (they follow from `hdim` and from
-properness); the verbatim forms are kept as `example`s in `SoulSurfaceConsumers.lean`.
-LFR21 stays PARTIAL (disposition D1): the non-orientable case and the normal-bundle form
-`∃ S, ∃ e : ν_g S ≃ₜ M, ∀ s, e (s, 0) = s` are not delivered here.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -50,7 +24,6 @@ attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddC
 
 variable {r : ℕ∞}
 
-/-- **S-SOUL2 (frozen interface).** The finite surface soul with strict outward directions. -/
 theorem exists_finite_soul_strict_outward_dim_two [NoncompactSpace M] [ConnectedSpace M]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 3 ≤ r)
@@ -83,9 +56,6 @@ theorem exists_finite_soul_strict_outward_dim_two [NoncompactSpace M] [Connected
       fun S hS hScl hSne q hq hq' => exists_unit_strict_outward_middle_layer g hr hnorm hsec hdim
         hC₀c.isClosed hC₀conv hS hScl hSne hq hq'
 
-/-- **S6 (frozen interface; LFR21's orientable output, a HOMEOMORPHISM).** A complete connected
-noncompact oriented surface with a metric of class `C^{r+1}`, `r ≥ 3`, and `sec ≥ 0` is homeomorphic
-to `ℝ²` or to `S¹ × ℝ`. -/
 theorem nonempty_homeomorph_plane_or_cylinder_finite [NoncompactSpace M] [ConnectedSpace M]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 3 ≤ r)

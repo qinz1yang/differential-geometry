@@ -1,26 +1,16 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ThinBoundaryNaturalityFull
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ThinBoundaryAssemble
 
-/-!
-# CH12 C4: a `CuspEmbedding` collar from `H`-side data
-
-`CuspEmbedding.ofTruncation_C4`: for a (level-`S`) truncation `T`, a map `f` which is smooth and
-an immersion on an open set `Uo ⊇ cuspMap '' cuspDomain` with `H`-side `C^K` error `≤ δ`, and
-whose composite `f ∘ cuspMap` is an embedding of `cuspDomain` with height-zero slice `X ⊆ ∂W`,
-the collar `f ∘ T.cuspMap i` is a `CuspEmbedding W g K δ X` with cusp `T.cusp i`
-(`metric_error` by `cuspMetricErrorBound_of_H_C4`, `boundary_preimage` by `boundary_preimage_C4`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set TopologicalSpace DifferentialGeometry DifferentialGeometry.Tensor0SBundle
   DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Hyperbolic
-  DifferentialGeometry.Geometry.Collapse GC.Endpoint
+  DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -37,7 +27,7 @@ def CuspEmbedding.ofTruncation_C4 {W : CompactCarrier.{u}} {H : FiniteVolumeHype
           (rawPullbackError_C4 g H.metric f) k (T.cuspMap i p)) ≤ δ)
     (X : Set W.Carrier)
     (hemb : _root_.Topology.IsEmbedding (fun p : cuspDomain => (f ∘ T.cuspMap i) p))
-    (hslice : Set.range (fun t : Torus => (f ∘ T.cuspMap i) (t, halfZero)) = X)
+    (hslice : Set.range (fun t : Topology.Torus => (f ∘ T.cuspMap i) (t, halfZero)) = X)
     (hX : X ⊆ W.model.boundary W.Carrier) :
     CuspEmbedding W g K δ X :=
   CuspEmbedding.ofSlice_C4 (T.cusp i) (f ∘ T.cuspMap i)
@@ -55,4 +45,4 @@ def CuspEmbedding.ofTruncation_C4 {W : CompactCarrier.{u}} {H : FiniteVolumeHype
       exact cuspMap_immersion_C4 T i p (himm _ hyU h))
     hslice hX (cuspMetricErrorBound_of_H_C4 T i g K δ f Uo hrange hf himm herr)
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

@@ -2,42 +2,13 @@ import DifferentialGeometry.Geometry.Fibration.ActualStageChainChartTools
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainPatches
 import DifferentialGeometry.Geometry.Fibration.ActualInnerSections
 
-/-!
-# GAF02 BASES on the chain: CGP06 and CGP07 for the edge charts (stage two)
-
-Blueprint `master207B.tex`, CGP06 (B:4130–4174), CGP07 (B:4176–4247); external draft 59 §4, third
-to fifth steps (D59-5); review 66 §5.4 (D66-7); review 71 D71-2 (one rough-graph choice), D71-4
-(the edge stage's own one-dimensional adapter and its four bindings). Indexed by ONE chain
-`C : Gaf02Chain P.toLocalChartPackets …` and its rough data `R`. Edge retained coordinates are the
-ACTUAL one-dimensional axis coordinate `u_j = axisCoordCLM_BAS ∘ gafEdgeVector j`.
-
-* One-dimensional adapters (D71-4): `exists_bounded_preimage_line_BAS` (unit witness ⇒ bounded
-  preimages + homogeneous normal error) and `retained_coordinate_of_unit_pp_BAS` (the unit-vector
-  (PP) + rough-graph error at the same preimage ⇒ CGP06's `‖v‖ ≤ 2Ω‖π v‖` on the line).
-* Generic: `cgp07_of_cfs15_BAS` (CGP07 for any CFS15 stage output with its own local graphs).
-* `edge_section_BAS` (CGP03's edge inner section, extended to `ℝ`).
-* Given ONE rough graph `(sgn, cc)` with EGP06's clause: `Gaf02Chain.cgp06_edge_of_graph_BAS`,
-  `Gaf02Chain.cgp07_edge_of_graph_BAS` (with the input lemmas `edge_chart_inputs_BAS`,
-  `edge_section_inputs_BAS`, `edge_assemble_BAS`); from `R` alone: `Gaf02Chain.cgp06_edge_BAS`,
-  `Gaf02Chain.cgp07_edge_BAS` (`R_j⁻¹u_j : V_j⁰ → (-5.5Δ, 5.5Δ)` bijective, exhaustion by the
-  ORIGINAL threshold-6 plateau `|η_j| < 6Δ`, `t < 6Δ`, smooth inverse chart, compact preimages).
-
-D71-4 bindings: (i) (PP) and the rough graph are used at the SAME preimage `q`
-(`cgp06_edge_of_graph_BAS`: `C.test1`'s clause at `q` and `hcl q`); (ii) the reference scales
-`ρ_i`, `ρ_j` are unified by rescaling the unit vector (`hD`, `hwu` there); (iii) `π T = id` by the
-chain rule on the rough graph (`clm_fderiv_of_left_inverse_BAS` + `egp06_model`'s own block);
-(iv) `‖T‖ ≤ egpGraphConst ≤ Ω` at every point and the error at every point of the thickened chart
-domain `B(c_j, 100Δρ_j) ∩ {|η_j| ≤ 8Δ, t ≤ 8Δ}`, applied at every section point
-(`edge_chart_inputs_BAS`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -48,9 +19,6 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-/-- **CGP06 for a line from the unit-vector (PP)** (the edge stage's form): `L` one-dimensional,
-`d₀ = D w` for a unit vector with `‖π_L d₀‖ ≥ 1/2` and normal error `< e`, the rough graph's error
-`‖d₀ − T y₀‖ < e` (`y₀ = Dη w`), `pr T = I`, `‖T‖ ≤ Ω`, `8e(1+Ω) ≤ 1` ⇒ `‖v‖ ≤ 2Ω‖pr v‖` on `L`. -/
 theorem retained_coordinate_of_unit_pp_BAS {H E : Type*} [NormedAddCommGroup H]
     [InnerProductSpace ℝ H] [NormedAddCommGroup E] [NormedSpace ℝ E] (L : Submodule ℝ H)
     [L.HasOrthogonalProjection] (hL : Module.finrank ℝ L = 1) (pr : H →L[ℝ] E) (hpr : ‖pr‖ ≤ 1)
@@ -62,7 +30,6 @@ theorem retained_coordinate_of_unit_pp_BAS {H E : Type*} [NormedAddCommGroup H]
   set v₀ := L.starProjection d0 with hv₀
   have hv₀L : v₀ ∈ L := Submodule.starProjection_apply_mem L d0
   have he : 0 < e := lt_of_le_of_lt (norm_nonneg _) hclose
-  -- the bound at `v₀`
   have hclose2 : ‖v₀ - Tm y0‖ < 2 * e := by
     have h := norm_sub_le (d0 - Tm y0) (d0 - v₀)
     rw [show d0 - Tm y0 - (d0 - v₀) = v₀ - Tm y0 by abel] at h
@@ -83,7 +50,6 @@ theorem retained_coordinate_of_unit_pp_BAS {H E : Type*} [NormedAddCommGroup H]
   have key : ‖v₀‖ ≤ 2 * Ω * ‖pr v₀‖ := by
     have h1 : Ω * (‖y0‖ - 2 * e) ≤ Ω * ‖pr v₀‖ := mul_le_mul_of_nonneg_left hpr0 hΩ0.le
     nlinarith
-  -- every vector of the line is a multiple of `v₀`
   have hne : (⟨v₀, hv₀L⟩ : L) ≠ 0 := by
     intro h
     have h' : v₀ = 0 := congrArg Subtype.val h
@@ -96,11 +62,6 @@ theorem retained_coordinate_of_unit_pp_BAS {H E : Type*} [NormedAddCommGroup H]
   have := norm_nonneg t
   nlinarith
 
-/-- **The one-dimensional (PP) adapter** (review 71 D71-4, edge stage): `L` one-dimensional,
-`P_m : V → L` linear, a unit vector `w₀` (`N w₀ = 1`, `N` absolutely homogeneous) with
-`‖P_m w₀‖ ≥ 1/2` and normal error `‖D w₀ − P_m w₀‖ ≤ e` ⟹ every `v ∈ L` has a preimage `w`
-(a multiple of `w₀`) with `N w ≤ 2‖v‖`, and the normal error extends by homogeneity:
-`‖D w − P_m w‖ ≤ e N(w)`. -/
 theorem exists_bounded_preimage_line_BAS {V H : Type*} [AddCommGroup V] [Module ℝ V]
     [NormedAddCommGroup H] [NormedSpace ℝ H] (L : Submodule ℝ H) (hL : Module.finrank ℝ L = 1)
     (Pm D : V →ₗ[ℝ] H) (hPL : ∀ w, Pm w ∈ L) (N : V → ℝ) (hN : ∀ (t : ℝ) w, N (t • w) = |t| * N w)
@@ -122,14 +83,12 @@ theorem exists_bounded_preimage_line_BAS {V H : Type*} [AddCommGroup V] [Module 
     have := abs_nonneg t
     nlinarith
 
-/-- Numeric helper (CGP07's `r_x ≥ (9/20)ΣR`): `3ρ_q/5 ≤ ρ_s`, `3ρ_j/4 ≤ ρ_q`, `0 ≤ Σ`. -/
 theorem nine_twenty_le_BAS {Sg ρj ρq ρs : ℝ} (hS : 0 ≤ Sg) (h1 : 3 / 5 * ρq ≤ ρs)
     (h2 : 3 / 4 * ρj ≤ ρq) : 9 / 20 * Sg * ρj ≤ Sg * ρs := by
   have h : 9 / 20 * ρj ≤ ρs := by linarith
   calc 9 / 20 * Sg * ρj = Sg * (9 / 20 * ρj) := by ring
     _ ≤ Sg * ρs := mul_le_mul_of_nonneg_left h hS
 
-/-- Numeric helper (CGP07's `r_x/4 ≤ ρ`): `0 < Ξ ≤ 1/10`, `0 ≤ x` ⇒ `x/4 ≤ 3Ξ⁻¹x`. -/
 theorem quarter_le_three_inv_mul_BAS {Ξ x : ℝ} (hΞ : 0 < Ξ) (hΞ1 : Ξ ≤ 1 / 10) (hx : 0 ≤ x) :
     x / 4 ≤ 3 * Ξ⁻¹ * x := by
   have hinv : 10 ≤ Ξ⁻¹ := by
@@ -137,14 +96,11 @@ theorem quarter_le_three_inv_mul_BAS {Ξ x : ℝ} (hΞ : 0 < Ξ) (hΞ1 : Ξ ≤ 
     linarith
   nlinarith
 
-/-- Numeric helper (CGP06 ⇒ the lower bound `m = 1/(2Ω)`). -/
 theorem inv_two_mul_le_of_le_BAS {Ω x y : ℝ} (hΩ : 0 < Ω) (h : x ≤ 2 * Ω * y) :
     1 / (2 * Ω) * x ≤ y := by
   rw [div_mul_eq_mul_div, one_mul, div_le_iff₀ (by positivity)]
   linarith
 
-/-- The closed `1/100`-balls about the targets of `(-5.5Δ, 5.5Δ)` stay in `|y| < 6Δ`, `|y| ≤ 8Δ`
-and in the edge section's domain `(-17Δ/2, 17Δ/2)` (`Δ ≥ 1`). -/
 theorem edge_ball_sub_BAS {Δ : ℝ} (hΔ : 1 ≤ Δ) : ∀ a ∈ ball (0 : ℝ) (11 / 2 * Δ),
     ∀ y ∈ closedBall a (1 / 100),
       |y| < 6 * Δ ∧ |y| ≤ 8 * Δ ∧ y ∈ Ioo (-(17 / 2 * Δ)) (17 / 2 * Δ) := by
@@ -159,7 +115,6 @@ theorem edge_ball_sub_BAS {Δ : ℝ} (hΔ : 1 ≤ Δ) : ∀ a ∈ ball (0 : ℝ)
   rw [abs_le] at hy
   constructor <;> linarith
 
-/-- A continuous map on a set, extended to the whole space (`dite`), continuous on the set. -/
 theorem exists_set_extension_BAS {E Y : Type*} [TopologicalSpace E] [TopologicalSpace Y]
     {U : Set E} (y₀ : Y) (sec : U → Y) (hsec : Continuous sec) :
     ∃ secE : E → Y, ContinuousOn secE U ∧ ∀ b (hb : b ∈ U), secE b = sec ⟨b, hb⟩ := by
@@ -171,11 +126,6 @@ theorem exists_set_extension_BAS {E Y : Type*} [TopologicalSpace E] [Topological
     exact dite_eq_left b.2
   · exact dite_eq_left hb
 
-/-- **CGP07 for a CFS15 stage output** (`cgp07_one_sheet_BPRE` with `Z = O.Z` and the output's
-own local graphs at the centres `x a ∈ S`, radius `3ε⁻¹r_{x a}`): the retained-coordinate lower
-bound `1/(2Ω)` on the planes `P (x a)` (CGP06) above the native slope `ε/3`, `dim P (x a) = dim E`,
-the rough graph `Φ` (slope `≤ Ω`), (OS), the centres' value error and `r_{x a} ≥ (9/20)ΣR`,
-(MW), and the inner-section data give CGP07's conclusions on `V = markedPatch O.Z u v R ℓ`. -/
 theorem cgp07_of_cfs15_BAS {H E : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
     [FiniteDimensional ℝ H] [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
     {M : Type*} {k K : ℕ} {ε cw : ℝ} {Sc T : Set H} {r : H → ℝ} {P : H → Submodule ℝ H}
@@ -228,9 +178,6 @@ variable {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
 
-/-- **The edge inner section, extended to `ℝ`** (`edge_section_FAM` + CGP03's edge point): on
-`|b| ≤ 8Δ`: `η_j(s b) = b`, `t(s b) < Δ/100`, `s b ∈ B(c_j, 100Δρ_j)`, `ζ_j(s b) = 1`,
-`ρ(s b) ∈ [3ρ_j/4, 5ρ_j/4]`; continuous on `(-17Δ/2, 17Δ/2)`. -/
 theorem edge_section_BAS (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc
     βc Lmax τ γ δ εr e T V vs ζ Λz) (hΔ : 0 < Δ) (hΛ : 0 ≤ Λ) (hbud : Λ * (10 * Δ) ≤ 1 / 4)
     (j : P.edge.finite_centres.toFinset) :
@@ -257,12 +204,6 @@ namespace Gaf02Chain
 variable {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
     εr e T V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-/-- **CGP06 on the chain, edge stage, for ONE chosen rough graph** (review 71 D71-2: the edge
-rough graph `(sgn, cc)` and its EGP06 clause are inputs, so CGP06 and CGP07 use the same choice): at a point `x` of the edge cloud and a preimage `q`
-(`π₂𝓔⁰ q = x`) in the edge chart `j` with `|η_j(q)| ≤ 8Δ` and `t(q) ≤ 8Δ`, every vector of the
-chain's (one-dimensional) plane `L_x` has `‖v‖ ≤ 2Ω|u_j v|` (`u_j` = the ACTUAL axis coordinate of
-the edge block). Inputs: `C.test1`'s unit-vector (PP) at `q`, EGP06's rough graph (`R.edge`, the
-model's own block and slope from `egp06_model`), `R.os 1`. -/
 theorem cgp06_edge_of_graph_BAS (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)
     (R : Gaf02RoughData C) (j : P.edge.finite_centres.toFinset)
     (sgn cc : CGPTag P.toLocalChartFamily P.zero → ℝ) (hsgn : ∀ t, |sgn t| ≤ 1)
@@ -299,7 +240,6 @@ theorem cgp06_edge_of_graph_BAS (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S
   clear hx hq hPP
   have hρi := hρ i
   have hρj := hρ j.1
-  -- the unit vector rescaled from the reference `i` to the chart `j`
   have hD : (ρ j.1)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpProjMap P.toLocalChartFamily P.zero
       (cgpQ2Tags P.toLocalChartFamily P.zero)) q ((ρ j.1 / ρ i) • w₀) =
       (ρ i)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpProjMap P.toLocalChartFamily P.zero
@@ -338,9 +278,6 @@ theorem cgp06_edge_of_graph_BAS (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S
       ((hΦbd _).1.trans egpGraphConst_le_gafGraphOmega_BAS) (norm_nonneg y)))
     _ _ hw₀ (hnormal w₀ hw₀u) hr one_le_gafGraphOmega_BAS (os_small_BAS R 1)
 
-/-- **CGP06 on the chain, edge stage**: at a point `x` of the edge cloud and a preimage `q`
-(`π₂𝓔⁰ q = x`) in the edge chart `j` with `|η_j(q)| ≤ 8Δ` and `t(q) ≤ 8Δ`, every vector of the
-chain's (one-dimensional) plane `L_x` has `‖v‖ ≤ 2Ω|u_j v|` (EGP06's graph from `R.edge`). -/
 theorem cgp06_edge_BAS (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)
     (R : Gaf02RoughData C) (j : P.edge.finite_centres.toFinset)
     {x : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)}
@@ -353,15 +290,12 @@ theorem cgp06_edge_BAS (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)
   obtain ⟨sgn, cc, hsgn, hcl⟩ := R.edge j.1 ((Set.Finite.mem_toFinset _).mp j.2)
   exact C.cgp06_edge_of_graph_BAS R j sgn cc hsgn hcl hx hq hqj hη ht
 
-/-- `π_{Q₂}𝓔⁰ = π₂𝓔⁰` in the `cgpQ2Tags` form. -/
 theorem gafStageQ_one_globalMap_BAS (p : X) :
     (gafStageQ P.toLocalChartFamily P.zero 1).starProjection
         (cgpGlobalMap P.toLocalChartFamily P.zero p) =
       cgpProjMap P.toLocalChartFamily P.zero (cgpQ2Tags P.toLocalChartFamily P.zero) p :=
   gafStageQ_starProjection_globalMap _ _ 1 p
 
-/-- FC01's edge block formula in `π₂𝓔⁰` form at a point of full marker:
-`u_j(π₂𝓔⁰ p) = R_j η_j(p)` (axis coordinate) and `v_j(π₂𝓔⁰ p) = R_j`. -/
 theorem edge_block_of_cutoff_BAS (j : P.edge.finite_centres.toFinset) {p : X} (hcut : P.edge.cutoff j.1 p = 1) :
     (axisCoordCLM_BAS.comp (gafEdgeVector P.toLocalChartFamily P.zero j))
         (cgpProjMap P.toLocalChartFamily P.zero (cgpQ2Tags P.toLocalChartFamily P.zero) p) =
@@ -384,7 +318,6 @@ theorem edge_block_of_cutoff_BAS (j : P.edge.finite_centres.toFinset) {p : X} (h
       change ρ j.1 • axisCoordCLM_BAS (planeAxis (P.edge.coord j.1 p)) = _
       rw [axisCoordCLM_planeAxis_BAS]
 
-/-- `‖u_j‖ ≤ 1` for the edge axis coordinate. -/
 theorem norm_edgeAxis_le_BAS (j : P.edge.finite_centres.toFinset) :
     ‖axisCoordCLM_BAS.comp (gafEdgeVector P.toLocalChartFamily P.zero j)‖ ≤ 1 := by
   have h1 := norm_axisCoordCLM_le_BAS
@@ -397,7 +330,6 @@ theorem norm_edgeAxis_le_BAS (j : P.edge.finite_centres.toFinset) :
       (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
       (.inr (.inr (.inl j)) : CGPTag P.toLocalChartFamily P.zero))])
 
-/-- The edge section's points over `(-5.5Δ, 5.5Δ)` are edge-cloud points. -/
 theorem edge_section_cloud_BAS (hΔ : 1 ≤ Δ) (j : P.edge.finite_centres.toFinset) (secE : ℝ → X)
     (hsec : ∀ y : ℝ, |y| ≤ 8 * Δ → P.edge.coord j.1 (secE y) = y ∧
       cgpHeight P.toLocalChartFamily (secE y) < Δ / 100 ∧ secE y ∈ ball j.1 (100 * Δ * ρ j.1) ∧
@@ -414,8 +346,6 @@ theorem edge_section_cloud_BAS (hΔ : 1 ≤ Δ) (j : P.edge.finite_centres.toFin
     linarith only [h6.1, hΔ0]
   · linarith only [hh.2.1, hΔ0]
 
-/-- CGP07's section-side inputs on the edge chart `j` (continuity, block formula, cumulative
-error, scale, (PLAT)) for an active stage-two slot `O`. -/
 theorem edge_section_inputs_BAS (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)
     (j : P.edge.finite_centres.toFinset) (secE : ℝ → X)
     (hsecC : ContinuousOn secE (Ioo (-(17 / 2 * Δ)) (17 / 2 * Δ)))
@@ -463,9 +393,6 @@ theorem edge_section_inputs_BAS (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S
       linarith only [hh.2.1, hΔ0]
     exact ⟨⟨hh.2.2.1, h6, ht6⟩, (C.plat_BAS hO (p := secE y) ⟨j, hh.2.2.1, h6, ht6⟩).2.2⟩
 
-/-- CGP07's rough-graph-side inputs on the edge chart `j` for ONE chosen rough graph `(sgn, cc)`:
-the centres `x a = π₂𝓔⁰(s_j a)` with value error, radius `r_x ≥ (9/20)ΣR` and `r_x/4 ≤ ρ_a`;
-the coframe bound `m = 1/(2Ω)` (CGP06) and the dimension; (MW) with the graph's value error. -/
 theorem edge_chart_inputs_BAS (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)
     (R : Gaf02RoughData C) (j : P.edge.finite_centres.toFinset)
     (sgn cc : CGPTag P.toLocalChartFamily P.zero → ℝ) (hsgn : ∀ t, |sgn t| ≤ 1)
@@ -559,8 +486,6 @@ theorem edge_chart_inputs_BAS (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S e
     exact ⟨_, P.edge.coord j.1 q, mem_univ _, hval.le, (edge_block_of_cutoff_BAS j hr.2.2.1).1,
       hmw.le⟩
 
-/-- The edge chart's CGP07 assembly from its prepared inputs (`edge_chart_inputs_BAS`,
-`edge_section_inputs_BAS`) for one chosen rough graph. -/
 theorem edge_assemble_BAS (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)
     (R : Gaf02RoughData C) (j : P.edge.finite_centres.toFinset)
     (sgn cc : CGPTag P.toLocalChartFamily P.zero → ℝ)
@@ -671,9 +596,6 @@ theorem edge_assemble_BAS (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c 
   · intro a ha y hy
     convert herr a ha y hy using 3
 
-
-/-- **CGP07 on the chain, edge stage, for ONE chosen rough graph** (`cgp07_one_sheet_BPRE`
-instantiated): see `cgp07_edge_BAS`. -/
 theorem cgp07_edge_of_graph_BAS (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)
     (R : Gaf02RoughData C) (j : P.edge.finite_centres.toFinset)
     (sgn cc : CGPTag P.toLocalChartFamily P.zero → ℝ) (hsgn : ∀ t, |sgn t| ≤ 1)
@@ -728,11 +650,6 @@ theorem cgp07_edge_of_graph_BAS (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S
     (C.edge_chart_inputs_BAS R j sgn cc hsgn hcl secE hsec hO)
     (C.edge_section_inputs_BAS j secE hsecC hsec hO)
 
-/-- **CGP07 on the chain, edge stage** (only `(C, R)`): the ACTUAL one-dimensional retained
-coordinate `R_j⁻¹u_j` is a bijection of the edge patch `V_j⁰` onto `(-5.5Δ, 5.5Δ)`; every point of
-`V_j⁰` is `f₂(p)` for a `p` of the chart's ORIGINAL threshold-6 plateau (`|η_j| < 6Δ`, `t < 6Δ`);
-the inverse chart is smooth on the interval, inverts the coordinate and lands in `V_j⁰`; compact
-subsets have compact preimages in `V_j⁰`. -/
 theorem cgp07_edge_BAS (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)
     (R : Gaf02RoughData C) (j : P.edge.finite_centres.toFinset) :
     BijOn ((ρ j.1)⁻¹ • axisCoordCLM_BAS.comp (gafEdgeVector P.toLocalChartFamily P.zero j))

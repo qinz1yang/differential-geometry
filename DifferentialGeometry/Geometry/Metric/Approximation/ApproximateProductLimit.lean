@@ -6,7 +6,7 @@ import DifferentialGeometry.Geometry.Metric.Approximation.PointedIsometry
 open Filter
 open scoped Topology
 
-namespace GC.MetricGeometry.PointedGHConverges
+namespace DifferentialGeometry.MetricGeometry.PointedGHConverges
 
 universe u v w z
 variable {X : ℕ → Type u} {E : Type v} {Z : ℕ → Type w} {Y : Type z}
@@ -34,4 +34,4 @@ theorem exists_product_isometry_of_approximate_products
   obtain ⟨e, he⟩ := hx.exists_isometryEquiv hsource
   exact ⟨W, m, w, φ, hφ, hp, hc, hz, hx, e, he⟩
 
-end GC.MetricGeometry.PointedGHConverges
+end DifferentialGeometry.MetricGeometry.PointedGHConverges

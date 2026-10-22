@@ -1,25 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeSlimPointBG4
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeSignedFunctionBG4
 
-/-!
-# BCF02 G4, group G4b: the face function of an interval of an arc of `K₃` (lane S-BCF02-G4)
-
-For an arc `γ = Kc.arc j` and parameters `0 ≤ t_a < t_b ≤ 1`, the function of the edge base
-whose sign records where `π₃ y` lies with respect to the open sub-arc `γ((t_a, t_b))`:
-
-* `slim_interval_data_BG4`: a function `a₀` smooth on an open neighbourhood `Ω₀` of the two end
-  points `γ t_a`, `γ t_b` (inside the good neighbourhood of `B₃`) with `a₀ < 0` exactly on the
-  open sub-arc and `a₀ = 0` exactly at the two ends, whose pull back `a₀ ∘ f₃` is smooth with
-  non-zero differential at every point of `X₃` over an end (one product chart at each end:
-  `slim_point_datum_BG4`);
-* `isOpen_slimArc_preimage_BG4`: `{q | f₃ q ∈ γ((t_a, t_b))}` is open (interior arc points are
-  interior points of the arc in `B₃`);
-* `exists_slimIntervalFun_BG4`: the face function (via `exists_signed_function_BG4`) with
-  `h y < 0 ⟺ π₃ y ∈ γ((t_a, t_b))`, `h y = 0 ⟺ π₃ y ∈ {γ t_a, γ t_b}`,
-  `0 < h y ⟺ π₃ y ∉ γ([t_a, t_b])`, smooth on an open set of `H` around every zero, and
-  smooth / regular / transverse after `f₂`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -27,8 +8,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -203,8 +184,6 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
   (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-/-- **Interior arc points are interior in the slim base**: the preimage under `f₃` of an open
-sub-arc `γ((t_a, t_b))` is open in `W`. -/
 theorem isOpen_slimArc_preimage_BG4 {Bs : BoundaryGaf02BasesV2 C.toChain}
     (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) (Kc : BoundaryCompactSlimChoiceV2 Bs)
     (j : Fin Kc.arcCount) {ta tb : ℝ} (hta : 0 ≤ ta) (htb : tb ≤ 1) :
@@ -251,8 +230,6 @@ theorem isOpen_slimArc_preimage_BG4 {Bs : BoundaryGaf02BasesV2 C.toChain}
   rw [hset]
   exact (hN.preimage hf₃).inter (Bs.isOpen_source 2 (by decide))
 
-/-- **The defining function of an open sub-arc near its two end points** (see the module
-docstring). -/
 theorem slim_interval_data_BG4 {Bs : BoundaryGaf02BasesV2 C.toChain}
     (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) (Kc : BoundaryCompactSlimChoiceV2 Bs)
     (j : Fin Kc.arcCount) {ta tb : ℝ} (hta : 0 ≤ ta) (hab : ta < tb) (htb : tb ≤ 1) :
@@ -297,7 +274,6 @@ theorem slim_interval_data_BG4 {Bs : BoundaryGaf02BasesV2 C.toChain}
     have hlt : dist (Kc.arc j ta) (Kc.arc j tb) < r + r :=
       lt_of_le_of_lt (dist_triangle_left (Kc.arc j ta) (Kc.arc j tb) z) (add_lt_add h1 h2)
     exact (lt_irrefl _) (by simpa only [hrdef, add_halves] using hlt)
-  -- the function `a₀`
   let a₀ : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) → ℝ := fun z =>
     if z ∈ Va' then -(ℓa (z - Kc.arc j ta)) else if z ∈ Vb' then ℓb (z - Kc.arc j tb) else 0
   have ha₀a : ∀ z ∈ Va', a₀ z = -(ℓa (z - Kc.arc j ta)) := fun z hz => by
@@ -316,7 +292,7 @@ theorem slim_interval_data_BG4 {Bs : BoundaryGaf02BasesV2 C.toChain}
   refine ⟨a₀, Va' ∪ Vb', hVa'o.union hVb'o, Or.inl hya', Or.inr hyb', ?_, hcd, ?_, ?_⟩
   · intro q hq
     exact hGgood q (by rcases hq with h | h <;> exact h.1.2)
-  · -- the sign of `a₀` on the points of `B₃` near the two ends
+  ·
     rintro z ⟨hzB, hzΩ⟩
     rcases hzΩ with hza | hzb
     · rw [ha₀a z hza]
@@ -356,9 +332,6 @@ theorem slim_interval_data_BG4 {Bs : BoundaryGaf02BasesV2 C.toChain}
       rw [heq.mfderiv_eq]
       exact hregb p hpX hpb 1 one_ne_zero
 
-
-/-- **The face function of an interval of an arc of `K₃`** (see the module docstring), stated at
-the edge base through `π₃ = (actualSlotsV2_BAUGD S).stageProj 2`. -/
 theorem exists_slimIntervalFun_BG4 {Bs : BoundaryGaf02BasesV2 C.toChain}
     (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) (Kc : BoundaryCompactSlimChoiceV2 Bs)
     (j : Fin Kc.arcCount) {ta tb : ℝ} (hta : 0 ≤ ta) (hab : ta < tb) (htb : tb ≤ 1) :
@@ -390,7 +363,6 @@ theorem exists_slimIntervalFun_BG4 {Bs : BoundaryGaf02BasesV2 C.toChain}
     ((stageProj_one_two_V2_BAUGD S (C.toChain.E p)).1).symm
   have hIcc : ∀ t ∈ Ioo ta tb, t ∈ Icc (0 : ℝ) 1 := fun t ht =>
     ⟨by linarith [ht.1], by linarith [ht.2]⟩
-  -- the sets `R`, `P`
   let R : Set W.Carrier := {q | C.toChain.stageMap 2 q ∈ Kc.arc j '' Ioo ta tb}
   let P : Set W.Carrier := {q | C.toChain.stageMap 2 q = Kc.arc j ta ∨
     C.toChain.stageMap 2 q = Kc.arc j tb}
@@ -422,7 +394,6 @@ theorem exists_slimIntervalFun_BG4 {Bs : BoundaryGaf02BasesV2 C.toChain}
       linarith [ht.1]
     · have : t = tb := Kc.arc_injOn j (hIcc t ht) htb1 (hqt.trans h)
       linarith [ht.2]
-  -- the whole edge fibres lie in `f₃`-fibres
   have hfib : ∀ y ∈ Bs.base 1, ∀ q ∈ Bs.source 1 ∩ C.toChain.stageMap 1 ⁻¹' {y},
       C.toChain.stageMap 2 q = (actualSlotsV2_BAUGD S).stageProj 2 y := by
     intro y hy q hq

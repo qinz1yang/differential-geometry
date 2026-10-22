@@ -4,19 +4,6 @@ import DifferentialGeometry.Geometry.Curvature.Surface.PeriodicGaussBonnetBindin
 import DifferentialGeometry.Geometry.Metric.Pullback.FiniteCoefficients
 import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.Basic
 
-/-!
-# The scalar Jacobi equation of the transverse shift (S-SHIFT2, dimension two)
-
-Let `ξ` be a continuous unit normal along the unit geodesic `γ t = π φ_t(p)` of a `C^(r+1)` metric,
-`r ≥ 3`, on a surface, on an open set `J` of times, and `α(t, h) = π φ_h(γ t, ξ t)`. In linear
-coordinates `y ↦ (t, h)` the pulled-back coefficient field `α*g` is `G dt² + dh²` (Gauss lemma and
-speed conservation), it is `C²` (since `α ∈ C^r`, `r ≥ 3`), and `α` is a local `C³` diffeomorphism
-where `G > 0` (inverse function theorem). SF-B's divergence identity in the local form
-`hasDerivAt_deriv_sqrt_of_geodesicParallel`, together with SF-B2's chart curvature along a local
-diffeomorphism, gives the scalar Jacobi equation `j'' = -K j` for `j = √G(t₀, ·)` at every point where
-`G > 0` (`transverseShift_jacobi`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -33,7 +20,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 variable {r : ℕ∞}
   (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
 
-/-- The transverse shift is `C^r` on `J × ℝ` when the normal field is `C^r` along `J`. -/
 theorem contMDiffAt_transverseShift (hr : 1 ≤ r) (hdom : g.geodesicFlowDomain = univ)
     (p : TangentBundle I M) {ξ : ℝ → E} {z : ℝ × ℝ}
     (hV : ContMDiffAt 𝓘(ℝ, ℝ) I.tangent r
@@ -52,7 +38,6 @@ theorem contMDiffAt_transverseShift (hr : 1 ≤ r) (hdom : g.geodesicFlowDomain 
   exact (Bundle.contMDiff_proj (TangentSpace I)).contMDiffAt.comp z hfl
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M] [T2Space M] in
-/-- The two partial velocities of a differentiable two-parameter map. -/
 theorem mfderiv_apply_eq_slice {F : ℝ × ℝ → M} {z : ℝ × ℝ}
     (hF : MDifferentiableAt 𝓘(ℝ, ℝ × ℝ) I F z) :
     (@Eq E (mfderiv 𝓘(ℝ, ℝ × ℝ) I F z ((1 : ℝ), (0 : ℝ)))
@@ -79,7 +64,6 @@ theorem mfderiv_apply_eq_slice {F : ℝ × ℝ → M} {z : ℝ × ℝ}
     change _ = mfderiv 𝓘(ℝ, ℝ × ℝ) I F z (((1 : ℝ →L[ℝ] ℝ) 1) • ((0 : ℝ), (1 : ℝ)))
     rw [one_apply_eq_self, one_smul]
 
-/-- The `h`-velocity of the transverse shift is the flow velocity. -/
 theorem mfderiv_transverseShift_snd (hr : 1 ≤ r) (hdom : g.geodesicFlowDomain = univ)
     (p : TangentBundle I M) (ξ : ℝ → E) (z : ℝ × ℝ) :
     @Eq E (mfderiv 𝓘(ℝ, ℝ) I (fun s => transverseShift g p ξ (z.1, s)) z.2 1)
@@ -111,7 +95,6 @@ section Coordinates
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
   (bE : Module.Basis (Fin 2) ℝ F)
 
-/-- The linear coordinates `y ↦ (t, h)` of a basis indexed by `Fin 2`. -/
 def finTwoCoords : F →L[ℝ] ℝ × ℝ :=
   LinearMap.toContinuousLinearMap ((bE.coord 0).prod (bE.coord 1))
 
@@ -135,13 +118,11 @@ theorem finTwoCoords_repr (y : F) : bE.repr y 0 • bE 0 + bE.repr y 1 • bE 1 
 
 end Coordinates
 
-/-- The transverse shift read in the linear coordinates of `bE`. -/
 def shiftChart {n : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) (p : TangentBundle I M)
     (ξ : ℝ → E) (bE : Module.Basis (Fin 2) ℝ E) (y : E) : M :=
   transverseShift g p ξ (finTwoCoords bE y)
 
-/-- The coefficient field `α*g` of the transverse shift in the linear coordinates of `bE`. -/
 def shiftCoeff {n : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) (p : TangentBundle I M)
     (ξ : ℝ → E) (bE : Module.Basis (Fin 2) ℝ E) (y : E) : E →L[ℝ] E →L[ℝ] ℝ :=
@@ -177,7 +158,6 @@ theorem contDiffOn_shiftCoeff (hr : 3 ≤ r) (hdom : g.geodesicFlowDomain = univ
   exact g.contDiffOn_pullback_inner (r := 2) (s := 3) hn (by norm_num)
     ((hJ.prod isOpen_univ).preimage (finTwoCoords bE).continuous) h3
 
-/-- The differential of the coordinate chart on the basis vectors. -/
 theorem mfderiv_shiftChart (hr : 1 ≤ r) (hdom : g.geodesicFlowDomain = univ)
     (p : TangentBundle I M) {ξ : ℝ → E} {J : Set ℝ}
     (hV : ∀ t ∈ J, ContMDiffAt 𝓘(ℝ, ℝ) I.tangent r
@@ -207,7 +187,6 @@ theorem mfderiv_shiftChart (hr : 1 ≤ r) (hdom : g.geodesicFlowDomain = univ)
     exact (mfderiv_apply_eq_slice hαd).2.trans
       (mfderiv_transverseShift_snd g hr hdom p ξ (finTwoCoords bE y))
 
-/-- **The coefficient field is `G dt² + dh²`.** -/
 theorem shiftCoeff_structure (hr : 2 ≤ r) (hdom : g.geodesicFlowDomain = univ)
     (p : TangentBundle I M) {ξ : ℝ → E} {J : Set ℝ} (hJ : IsOpen J)
     (hV : ∀ t ∈ J, ContMDiffAt 𝓘(ℝ, ℝ) I.tangent r
@@ -236,7 +215,6 @@ theorem shiftCoeff_structure (hr : 2 ≤ r) (hdom : g.geodesicFlowDomain = univ)
     rw [hdh]
     exact (g.inner_geodesicFlow_eq hr1 _ _ (hmem _)).trans (hunit _ hy.1)
 
-/-- Where `G > 0` the coefficient field is positive. -/
 theorem shiftCoeff_pos (hr : 2 ≤ r) (hdom : g.geodesicFlowDomain = univ)
     (p : TangentBundle I M) {ξ : ℝ → E} {J : Set ℝ} (hJ : IsOpen J)
     (hV : ∀ t ∈ J, ContMDiffAt 𝓘(ℝ, ℝ) I.tangent r
@@ -261,9 +239,6 @@ theorem shiftCoeff_pos (hr : 2 ≤ r) (hdom : g.geodesicFlowDomain = univ)
       mul_pos (lt_of_le_of_ne (sq_nonneg a) (Ne.symm (pow_ne_zero 2 ha))) hG
     positivity
 
-/-- **Curvature in the coordinates of the transverse shift.** Where `G > 0`, the coordinate chart is a
-local `C³` diffeomorphism, and the coefficient curvature of `α*g` is the sectional curvature of `g` on
-`(∂ₜα, ∂ₕα)`. -/
 theorem coefficientSectional_shiftCoeff (hr : 3 ≤ r) (hdom : g.geodesicFlowDomain = univ)
     (p : TangentBundle I M) {ξ : ℝ → E} {J : Set ℝ} (hJ : IsOpen J)
     (hV : ∀ t ∈ J, ContMDiffAt 𝓘(ℝ, ℝ) I.tangent r
@@ -367,7 +342,6 @@ private theorem transverseShift_jacobi_of_basis (hr : 3 ≤ r) (hdim : Module.fi
     continuous_const.add (continuous_id.smul continuous_const)
   refine ⟨(hb11c.comp_continuous hlinec hline).congr fun h => (hGline h).symm, ?_⟩
   intro h₀ hG₀
-  -- the open set where `G > 0`
   have hU₁ : IsOpen ((finTwoCoords bE ⁻¹' (J ×ˢ univ)) ∩
       (fun y => shiftCoeff g p ξ bE y (bE 0) (bE 0)) ⁻¹' Ioi 0) :=
     hb11c.isOpen_inter_preimage hU₀ isOpen_Ioi
@@ -391,7 +365,6 @@ private theorem transverseShift_jacobi_of_basis (hr : 3 ≤ r) (hdim : Module.fi
     hdim hU₁ (hbc.mono inter_subset_left) (fun y _ u v => g.symm _ _ _) hpos hli
     (fun y hy => (shiftCoeff_structure g bE hr2 hdom p hJ hV hunit hperp hy.1).2.1)
     (fun y hy => (shiftCoeff_structure g bE hr2 hdom p hJ hV hunit hperp hy.1).2.2) hy₀U₁
-  -- the `v₂`-line through `y₀` is the `h`-line through `(t₀, h₀)`
   have hφeq : (fun s : ℝ => Real.sqrt (shiftCoeff g p ξ bE (t₀ • bE 0 + h₀ • bE 1 + s • bE 1)
       (bE 0) (bE 0))) = fun s => Real.sqrt (transverseSpeedSq g p ξ (t₀, h₀ + s)) := by
     funext s
@@ -413,10 +386,6 @@ private theorem transverseShift_jacobi_of_basis (hr : 3 ≤ r) (hdim : Module.fi
   rw [coefficientSectional_shiftCoeff g bE hr hdom p hJ hV hunit hperp ht₀ hG₀, ← hGline] at hj₂
   exact hj₂
 
-/-- **The scalar Jacobi equation of the transverse shift (dimension two).** At every `(t₀, h₀)`,
-`t₀ ∈ J`, where the transverse speed `G` is positive, `j = √G(t₀, ·)` satisfies
-`j''(h₀) = -K j(h₀)`, `K` the sectional curvature on the plane `(∂ₜα, ∂ₕα)`. Also `G(t₀, ·)` is
-continuous. -/
 theorem transverseShift_jacobi (hr : 3 ≤ r) (hdim : Module.finrank ℝ E = 2)
     (hdom : g.geodesicFlowDomain = univ) (p : TangentBundle I M)
     (hp : g.inner p.proj p.snd p.snd = 1) {ξ : ℝ → E} {J : Set ℝ} (hJ : IsOpen J)

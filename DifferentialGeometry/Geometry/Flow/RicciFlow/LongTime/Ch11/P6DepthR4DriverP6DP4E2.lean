@@ -2,36 +2,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6DepthR4NotTR
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6DepthDriverFullP6DP4C
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6DistortionLargeP6DL2
 
-/-!
-# 深度归纳期 4 / R4 E2b（O-CH11-DEPTH4E2，后缀 `_P6DP4E2`）：R4 帧 driver ⇒ BCDBOOT hTR 合同
-
-* `hTR_fun_of_contract_P6DP4E2`（PROVED）：合同形 `∀ T r, 0 < T → 0 < r → ∃ Kt, 0 ≤ Kt ∧ BODY(Kt)` ⇒
-  `∃ Ktr ≥ 0`，满足 P6BB / DISTLA2 的 `hTR` 槽（P6BB:600–641 与 `P6DistortionLargeP6DL2` 的 hTR 槽逐字相同，
-  生成器断言）。`Ktr := choose`。
-* **`hTR_of_driver_P6DP4E2`**（PROVISIONAL[hsepWK, hbcadC, hK(CXJD), hkappaC, hseed, hsurvive,
-  hextend, hpinch] + **GAP[htime-boundary]**）：反证。合同在 `(T, r)` 处对一切 `Kt` 失败 ⇒（E2a′ G1）对角族 + R4
-  中心 `(t, y′)` + `¬TR(k·R)`。然后在 R4 帧 `(Kh, t, y′, R)` 上跑 driver：内联 DEPTH4A anyPos 的两步
-  （`hwitC_hderivC_of_hPN_anyPos_P6DP4` 的全局 ε₀，再接
-  `exists_subseq_forall_depthExtendable_kappaC_P6KA`），
-  得 `∃ σ ↑, ∀ T, DepthExtendable`。最后由 G1 的 K₀ 收尾引理得矛盾。
-  driver 前提逐项：
-  - 已付：hgood（E1 搬运，L − 2）；hwin / hT₀ / hhalf（对角族 + `σ − t ≤ 1/R`）；hsep（塔帧 hsepWK 在 T+1，
-    ts := t）；records / hcan / 精度 / 阶 / 半径（塔 records 经 `rescale_P6M`，T₀ := 0）；hpin（HINIT
-    `hpin_rescaled_of_records_P6HI`，a₀ := 0）；`r := 1`；hRlim / hradii（前缀，ρnc := 1/200）；
-  - hanchor0 ⇐ SLICE-BCBD2 `hanchor0_driver_of_kernel_comparable_P6SB2`：C = 2 的 hle、hRc > 0 来自 R4 中心
-    `R/2 < R(t, y′) < 2R`，`(K, j, yG) := (塔族, i, pm)`；剩 **hK**（kernel 球界，CXJD 族）作 R4 帧 binder；
-  - R4 帧 binder（driver 原文逐字，代入 `(Hs, ts, ys, ρnc n) := (Kh, t, y′, 1/200)`；闭合前缀 = hTR 前缀逐字 +
-    R4 中心数据，与 G1 的 `hcont` 前缀相同；先例 KAPPA-ADAPT `hkappaC_tower_of_fresh_P6KA`）：
-    hsurvive、hextend、hseed、hkappaC、hpinch、hbcadC、hK；
-  - 塔帧 hsepWK（(SEP-ρ)，owner HNOT-LOCALDT）；
-  - **GAP[htime-boundary]** `hTn2`（对 hTR 前缀闭合：`∀ᶠ k, 2 < Tn k`）：driver 的 `htime : 2·r² < Tn`
-    在 r = 1 时要求严格 `Tn > 2`，合同前缀只给 `Tn = aSeed + 1 ≥ 2`。r 不能缩小，因为 hhalf 要
-    `Tn − r²/2 ≤ ts`，而前缀只给 `Tn − ½`。这不是登记 binder，修法见 state。
-  driver 的常数 `ε`（hgood 的 ε：`0 < ε`、`ε ≤ crossingWindowNeckAccuracy`、`ε ≤ crossingNeckAccuracy`）与
-  `Cst, r₀, w, κ, Phi` 是 driver 原 binder 的常数。
-* consumer example：本定理输出 ⇒ `hgridTr_of_tracedRegion_P6BB` 的结论（DISTLA2 hTR′ 槽同形）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -40,22 +10,20 @@ open Set Filter Function Manifold
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open ObservedHistory (DepthExtendable)
+open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (DepthExtendable)
 
 universe u
 
-/-- **合同形 ⇒ P6BB / DISTLA2 的 `hTR` 槽（`_P6DP4E2`，PROVED）**：`Ktr r T := choose`（`T, r > 0` 时），
-否则 0。 -/
 theorem hTR_fun_of_contract_P6DP4E2 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     (hC :
       ∀ (T r : ℝ), 0 < T → 0 < r → ∃ Kt : ℝ, 0 ≤ Kt ∧
         ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
@@ -65,7 +33,7 @@ theorem hTR_fun_of_contract_P6DP4E2 {P : OrientedThreeStage.{u}} {g : P.Metric}
             (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
           ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
             (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-            (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+            (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
           ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
               ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
             (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
@@ -108,7 +76,7 @@ theorem hTR_fun_of_contract_P6DP4E2 {P : OrientedThreeStage.{u}} {g : P.Metric}
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
@@ -153,11 +121,9 @@ theorem hTR_fun_of_contract_P6DP4E2 {P : OrientedThreeStage.{u}} {g : P.Metric}
     simp only [hT, hr, and_self, ↓reduceDIte]
     exact (Classical.choose_spec (hC T r hT hr)).2
 
-/-- **E2b（`_P6DP4E2`）：R4 帧 driver ⇒ BCDBOOT hTR 合同**。PROVISIONAL[hsepWK, hbcadC, hK(CXJD), hkappaC,
-hseed, hsurvive, hextend, hpinch] + GAP[htime-boundary]（见文件头）。 -/
 theorem hTR_of_driver_P6DP4E2 :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
-    ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} (F : GC.Interface.RawSurgery P g)
+    ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
       {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {pF : CutoffParameters}
       (records : ∀ n (e : Fin (F.tower.history n).eventCount),
         GeometricCutoffRecord (F.tower.history n).toHistory e pF),
@@ -165,7 +131,6 @@ theorem hTR_of_driver_P6DP4E2 :
       pF.modelAccuracy ≤ ε₀ → 2 ≤ pF.modelOrder →
       StandardCap.transitionEnd + 10 < pF.modelRadius →
       0 < ε → ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} →
-      -- hsepWK（塔帧 (SEP-ρ)，owner HNOT-LOCALDT）
       (
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
@@ -174,7 +139,7 @@ theorem hTR_of_driver_P6DP4E2 :
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
@@ -205,7 +170,6 @@ theorem hTR_of_driver_P6DP4E2 :
           ∀ (e : Fin (Kh k).eventCount) b, (σ k : ℝ) - T / R k < (Kh k).time e.succ →
             2 * max (3 / ((1 : ℝ) / 100) ^ 2) (C * R k) <
               (((records (ind k) e).rescale_P6M (c k) (hc k)).static b).neck.scale) →
-      -- hTn2 = GAP[htime-boundary]（不是登记 binder）
       (
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
@@ -214,7 +178,7 @@ theorem hTR_of_driver_P6DP4E2 :
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
@@ -244,7 +208,6 @@ theorem hTR_of_driver_P6DP4E2 :
         ∀ᶠ k in atTop, 2 < (Tn k : ℝ)) →
       ∀ {Cst : ℝ≥0} {r₀ w κ : ℝ} {Phi : ℝ → ℝ}, 0 < r₀ → 0 < w → 0 < κ →
       Perelman.AdmissiblePinchingFunction Phi →
-      -- hsurvive（R4 帧闭合；driver / SB2 原文逐字）
       (
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
@@ -253,7 +216,7 @@ theorem hTR_of_driver_P6DP4E2 :
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
@@ -311,7 +274,6 @@ theorem hTR_of_driver_P6DP4E2 :
               (A / Real.sqrt (R n)),
             metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage (t n)) (t n)) z ≤ Q * R n) →
           (Kh n).isTracedRegion (t n) (y' n) (A / Real.sqrt (R n)) (T / R n) (K * R n)) →
-      -- hK（R4 帧闭合；driver / SB2 原文逐字）
       (
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
@@ -320,7 +282,7 @@ theorem hTR_of_driver_P6DP4E2 :
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
@@ -378,7 +340,6 @@ theorem hTR_of_driver_P6DP4E2 :
             (A / Real.sqrt (((Kh n).event (i n)).incoming.flow.scalar (t n) (pm n))),
           ((Kh n).event (i n)).incoming.flow.scalar (t n) z ≤
             Q * ((Kh n).event (i n)).incoming.flow.scalar (t n) (pm n)) →
-      -- hextend（R4 帧闭合；driver / SB2 原文逐字）
       (
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
@@ -387,7 +348,7 @@ theorem hTR_of_driver_P6DP4E2 :
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
@@ -456,7 +417,6 @@ theorem hTR_of_driver_P6DP4E2 :
               ((Kh (σ i)).activeStage_mono hwt)) ≤
             M * R (σ i)) →
         DepthExtendable Kh t y' R σ (Tstar + 1 / (32 * ((Cst : ℝ) + 1) * (M + 1)))) →
-      -- hseed（R4 帧闭合；driver / SB2 原文逐字）
       (
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
@@ -465,7 +425,7 @@ theorem hTR_of_driver_P6DP4E2 :
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
@@ -523,7 +483,6 @@ theorem hTR_of_driver_P6DP4E2 :
             ((Kh n).stageMetric ((Kh n).activeStage (t n)) (t n))
             (riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage (t n)) (t n)) (y' n)
               (r₀ / Real.sqrt (R n)))) →
-      -- hkappaC（R4 帧闭合；driver / SB2 原文逐字）
       (
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
@@ -532,7 +491,7 @@ theorem hTR_of_driver_P6DP4E2 :
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
@@ -598,7 +557,6 @@ theorem hTR_of_driver_P6DP4E2 :
           ENNReal.ofReal (κ * r'' ^ 3) ≤
             Geometry.Collapse.ballVolume ((Kh n).stageMetric ((Kh n).activeStage v) v)
               (tr.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt)) r'') →
-      -- hpinch（R4 帧闭合；driver / SB2 原文逐字）
       (
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
@@ -607,7 +565,7 @@ theorem hTR_of_driver_P6DP4E2 :
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
@@ -671,7 +629,6 @@ theorem hTR_of_driver_P6DP4E2 :
               (tr.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt)))
             (Phi (metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage v) v)
               (tr.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt))))) →
-      -- hbcadC（R4 帧闭合；driver / SB2 原文逐字）
       (
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
@@ -680,7 +637,7 @@ theorem hTR_of_driver_P6DP4E2 :
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
@@ -762,7 +719,7 @@ theorem hTR_of_driver_P6DP4E2 :
             (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
           ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
             (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-            (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+            (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
           ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
               ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
             (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
@@ -839,7 +796,6 @@ theorem hTR_of_driver_P6DP4E2 :
     tendsto_atTop_mono (fun n =>
       (le_add_of_nonneg_right (show (0 : ℝ) ≤ 1 from zero_le_one)).trans (hRr n))
       tendsto_natCast_atTop_atTop
-  -- hanchor0 ⇐ SLICE-BCBD2 G5 (C = 2), kernel frame (K, i, t, pm)
   have hact : ∀ n, (Kh n).activeStage (t n) = (i n).castSucc := fun n =>
     RetainedCoreHistory.activeStage_eq_castSucc_of_mem_P6FF (H := K n) (i n) (t n) (hslab n)
   have hRc : ∀ n, 0 < ((Kh n).event (i n)).incoming.flow.scalar (t n) (pm n) := fun n => by
@@ -850,7 +806,6 @@ theorem hTR_of_driver_P6DP4E2 :
     (j := i) (yG := pm) (fun n => (hslab n).1) (fun n => (hslab n).2) hy'
     (fun n => ((Kh n).event (i n)).incoming.flow.scalar (t n) (pm n)) hRc (fun _ => rfl) R hRpos
     two_pos (Filter.Eventually.of_forall fun n => (hcmp n).le) hhK
-  -- window / half-depth / seed-clock data at the R4 center (r := 1)
   have hwin' : ∀ T' : ℝ, 0 < T' → ∀ᶠ n in atTop, (aSeed n : ℝ) ≤ t n - T' / R n := by
     intro T' hT'
     filter_upwards [haS (T' + 1) (add_pos hT' one_pos)] with n hn
@@ -893,61 +848,4 @@ theorem hTR_of_driver_P6DP4E2 :
     (qcan := fun n => 4 * R n) (fun _ => le_rfl) hdC hhbcadC
   exact false_of_depthExtendable_of_bad_P6DP4E2 hσd hr hRpos (hDE T hT) hbadTR
 
-/-- **consumer（`_P6DP4E2`）**：E2b 的合同输出经 `hTR_fun_of_contract_P6DP4E2` 喂 P6BB 转换引理 2 的塔层形
-`hgridTr_of_tracedRegion_P6BB`（DISTLA2 `hdistL_large_of_TR_P6DL2` 的 hTR′ 槽与之逐字相同）。 -/
-example {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
-    (hC :
-      ∀ (T r : ℝ), 0 < T → 0 < r → ∃ Kt : ℝ, 0 ≤ Kt ∧
-        ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
-          let Kh : ℕ → ObservedHistory.{u} := fun k =>
-            ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
-          ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
-            (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
-          ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
-            (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-            (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
-          ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
-              ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
-            (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
-            (R : ℕ → ℝ) (hsT : ∀ k, σ k ≤ Tn k) (has : ∀ k, aSeed k ≤ σ k) (L : ℕ → ℝ),
-            (∀ k, R k =
-              metricScalarAt ((Kh k).stageMetric ((Kh k).activeStage (σ k)) (σ k)) (y k)) →
-            (∀ k, 0 < R k) → (∀ k : ℕ, (k : ℝ) + 1 ≤ R k) →
-            Tendsto L atTop atTop →
-            (∀ k, ¬ (Kh k).HasSpatialCanonicalTimeControl ε C1 C2 Ctime (σ k) (y k)) →
-            (∀ k, ∀ (v : Icc (0 : ℝ) (Kh k).horizon) (hav : aSeed k ≤ v) (hvs : v ≤ σ k),
-              (σ k : ℝ) - L k ^ (2 : ℕ) / R k ≤ (v : ℝ) →
-              ∀ z : ((Kh k).stageAt v).Carrier,
-                riemannianEDistOf ((Kh k).stageMetric ((Kh k).activeStage v) v)
-                    ((seedTrace k).point ((Kh k).activeStage v) ((Kh k).activeStage_mono hav)
-                      ((Kh k).activeStage_mono (hvs.trans (hsT k)))) z ≤
-                  riemannianEDistOf ((Kh k).stageMetric ((Kh k).activeStage (σ k)) (σ k))
-                      ((seedTrace k).point ((Kh k).activeStage (σ k))
-                        ((Kh k).activeStage_mono (has k)) ((Kh k).activeStage_mono (hsT k))) (y k) +
-                    ENNReal.ofReal (L k / Real.sqrt (R k)) →
-                4 * R k ≤ metricScalarAt ((Kh k).stageMetric ((Kh k).activeStage v) v) z →
-                (Kh k).HasSpatialCanonicalTimeControl ε C1 C2 Ctime v z) →
-            (∀ T : ℝ, 0 < T → ∀ᶠ k in atTop, (aSeed k : ℝ) ≤ σ k - T / R k) →
-            (∀ T : ℝ, 0 < T → ∀ᶠ k in atTop, (Tn k : ℝ) - 1 ^ (2 : ℕ) / 2 ≤ (σ k : ℝ) - T / R k) →
-            Tendsto (fun k => R k * ((σ k : ℝ) - ((Tn k : ℝ) - 1 ^ (2 : ℕ) / 2))) atTop atTop →
-            Tendsto (fun k => 1 / 200 * Real.sqrt (R k)) atTop atTop →
-          ∀ i : ∀ k, Fin (Kh k).eventCount, (∀ k, (σ k : ℝ) = (Kh k).time (i k).succ) →
-          ∀ᶠ k in atTop, ∀ (p' : ((Kh k).stage (i k).castSucc).Carrier)
-            (q : ((Kh k).stage (i k).succ).Carrier), HEq (y k) q →
-            ((Kh k).event (i k)).RegularCrossing p' q →
-            ∀ᶠ t in 𝓝[<] (Kh k).time (i k).succ,
-              ∀ (tt : Icc (0 : ℝ) (Kh k).horizon), (tt : ℝ) = t →
-              ∀ y' : ((Kh k).stageAt tt).Carrier, HEq y' p' →
-                (Kh k).isTracedRegion tt y' (r / Real.sqrt (R k)) (T / R k) (Kt * R k))
-    (β : ℝ → ℝ → ℝ) : True := by
-  obtain ⟨Ktr, hK, hTR⟩ := hTR_fun_of_contract_P6DP4E2 hC
-  -- P6BB 转换引理 2 塔层形：hTR 槽被合同输出填满
-  have _hgrid := hgridTr_of_tracedRegion_P6BB (Ctime := Ctime) (β := β) hK hTR
-  -- DISTLA2 hdistL_large_of_TR_P6DL2：`(∀ r T, 0 ≤ Ktr r T)` 槽与 hTR′ 槽同样被填满
-  obtain ⟨ε₀, _, hD⟩ := hdistL_large_of_TR_P6DL2.{u}
-  have _hdist := fun (qp : CutoffParameters) h1 h2 (h3 : qp.modelAccuracy ≤ ε₀) h4 h5 henv =>
-    hD (F := F) (Ktr := Ktr) (qp := qp) h1 h2 h3 h4 h5 hK henv hTR
-  trivial
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

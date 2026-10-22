@@ -108,13 +108,10 @@ private theorem symmetric_complex_sum {n : ℕ} (G : Fin n → Fin n → ℝ)
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-/-- The complex derivative of the actual coordinate functions of a planar map,
-using the same chart basis as the metric's Christoffel coefficients. -/
 def chartComplexGradient (p : M) (U : ℂ → M)
     (k : Fin (Module.finrank ℝ E)) (z : ℂ) : ℂ :=
   complexGradient (fun q => chartCoordCLM E k (extChartAt 𝓘(ℝ, E) p (U q))) z
 
-/-- The canonical coefficient matrix in the first-order complex gradient equation. -/
 def chartComplexGradientCoefficient (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (p : M) (U : ℂ → M) (k j : Fin (Module.finrank ℝ E)) (z : ℂ) : ℂ :=
   -(∑ i, (chartChristoffel g p i j k (extChartAt 𝓘(ℝ, E) p (U z)) : ℂ) *
@@ -132,8 +129,6 @@ private theorem fderiv_chartCoord_comp {X : ℂ → E} {z : ℂ}
     ((chartCoordCLM E k).hasFDerivAt.comp z hX.hasFDerivAt).fderiv
   simpa only [Function.comp_def, ContinuousLinearMap.comp_apply] using hh
 
-/-- Harmonicity gives the actual complex first-order system even at a zero of the
-disk differential. No branch factorization, conformality or immersion is assumed. -/
 theorem chartComplexGradient_dbar_eq
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {U : ℂ → M} {z : ℂ}
     (hU : ContMDiffAt 𝓘(ℝ, ℂ) 𝓘(ℝ, E) 2 U z) {p : M}
@@ -197,8 +192,6 @@ theorem chartComplexGradient_dbar_eq
   rw [hrhs, hsum]
   simp only [Complex.ofReal_neg, neg_div]
 
-/-- On an actual open chart neighborhood of a smooth map, the canonical matrix
-in its complex gradient equation is smooth on that same neighborhood. -/
 theorem contDiffOn_chartComplexGradientCoefficient
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {U : ℂ → M} {s : Set ℂ}
     (hs : IsOpen s) (hU : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ U s) (p : M)

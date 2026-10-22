@@ -1,37 +1,13 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreFlowW
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreSupply
 
-/-!
-# BCG06, G6: the whole row (lane BCG6-Kb)
-
-Blueprint BCG06 (`master207B.tex:9290–9323`) clause by clause, on ONE packet `P`, for boundary
-pairs `(u, v)` with (BI), (BFM), (BD) (`ε∂ < 10⁻⁶`, `0 ≤ c₃ < 10⁻⁵`):
-
-* `BoundaryCuspCoreComponent_BCG6K P u v b` (Prop, OUTPUT only): every clause of BCG06 that holds
-  for ONE component in BOTH branches of T3's alternative — compactness, the WHOLE inner collar (the
-  relative supported flow on `W` carrying `{level_b ≤ 40}` onto `C_b`, `G ∘ Φ_t = level_b` at all
-  levels), the labelled smooth product `T² × [0, 1]` with `∂C_b = ∂_bW ⊔ H_b`, the external label
-  `C_b ∩ ∂W = ∂_bW`, the relative frontier `frontier C_b = H_b`, `H_b ⊆ Safe_b ∩
-  {39.99 < η_b < 40.01}`, `v_b = 1` on and near `H_b`, `d(u_b − 40) ≠ 0` and `d(u_b − 40 v_b) ≠ 0`
-  on `H_b`, `C_b ⊆ e_b{z < 42}`, the strict-marker equivalence;
-* new clause lemmas: `marker_eq_one_on_front_BCG6K`, `front_height_bounds_BCG6K`,
-  `mfderiv_u_sub_forty_ne_zero_BCG6K`, `cuspCore_inter_boundary_BCG6K`;
-* `boundaryCuspCoreComponent_BCG6K` (per component) and the row `bcg06_row_BCG6K`:
-  `(∀ b, component clauses) ∧ BoundaryGeometricOutput_BCG6K P u v Zb` (product branch: labelled
-  whole product, no cores; separated branch: pairwise disjoint cores, disjoint from the zero balls);
-* on the stored supply: `bcg06_row_supply_BCG6K` with the actual original zero balls
-  `S.zeroBall_BCG6K`.
-
-No named hypothesis; the new structure is inhabited in `BoundaryCuspCoreRowApplications` (double cusp).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Filter
 open scoped Manifold ContDiff Topology ENNReal
-open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold
   DifferentialGeometry.Analysis DifferentialGeometry.Geometry.Riemannian
   DifferentialGeometry.Topology.Manifold
 
@@ -48,7 +24,6 @@ namespace BoundaryCollarPacket
 
 variable {P : BoundaryCollarPacket W g K A w₀ ε} {b : Fin P.cusp.count}
 
-/-- On the front the marker is exactly `1`. -/
 theorem marker_eq_one_on_front_BCG6K {u v : Fin P.cusp.count → W.Carrier → ℝ} {εd : ℝ}
     (hεd : εd < 1 / 1000000)
     (hBI : ∀ x, |u b x - (P.block b x).1| < εd ∧ |v b x - (P.block b x).2| < εd)
@@ -56,7 +31,6 @@ theorem marker_eq_one_on_front_BCG6K {u v : Fin P.cusp.count → W.Carrier → �
     (hx : x ∈ P.cuspFront_BCG6K b u v) : v b x = 1 :=
   (P.front_localization_BCG6K hεd hBI hBFM hx).2.2.1
 
-/-- The front lies in `Safe_b ∩ {39.99 < η_b < 40.01}`. -/
 theorem front_height_bounds_BCG6K {u v : Fin P.cusp.count → W.Carrier → ℝ} {εd : ℝ}
     (hεd : εd < 1 / 1000000)
     (hBI : ∀ x, |u b x - (P.block b x).1| < εd ∧ |v b x - (P.block b x).2| < εd)
@@ -67,8 +41,6 @@ theorem front_height_bounds_BCG6K {u v : Fin P.cusp.count → W.Carrier → ℝ}
   have h := abs_lt.mp hloc
   exact ⟨hsafe, by linarith [h.1], by linarith [h.2]⟩
 
-/-- **`u_b − 40` has nonzero differential on the front** (blueprint BCG06): near a front point
-`v_b ≡ 1`, so `u_b − 40 = u_b − 40 v_b` there. -/
 theorem mfderiv_u_sub_forty_ne_zero_BCG6K (hε : ε ≤ 1 / 1000)
     {u v : Fin P.cusp.count → W.Carrier → ℝ} (hu : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ (u b))
     {εd c₃ : ℝ} (hεd : εd < 1 / 1000000) (hc₃ : 0 ≤ c₃) (hR : 80 * εd + 102 / 100 * c₃ < 1)
@@ -86,7 +58,6 @@ theorem mfderiv_u_sub_forty_ne_zero_BCG6K (hε : ε ≤ 1 / 1000)
   rw [heq.mfderiv_eq]
   exact hdd
 
-/-- **The external label is kept**: `C_b ∩ ∂W = ∂_b W`. -/
 theorem cuspCore_inter_boundary_BCG6K {u v : Fin P.cusp.count → W.Carrier → ℝ} {εd : ℝ}
     (hεd : εd < 1 / 1000000)
     (hBI : ∀ x, |u b x - (P.block b x).1| < εd ∧ |v b x - (P.block b x).2| < εd)
@@ -106,8 +77,6 @@ theorem cuspCore_inter_boundary_BCG6K {u v : Fin P.cusp.count → W.Carrier → 
         (not_isInteriorPoint_of_mem_component_BCG6K P b hy)
 
 variable (P) in
-/-- **BCG06 for one component** (OUTPUT only; every clause that holds in both branches of T3's
-alternative). -/
 structure BoundaryCuspCoreComponent_BCG6K (u v : Fin P.cusp.count → W.Carrier → ℝ)
     (b : Fin P.cusp.count) : Prop where
   compact_core : IsCompact (P.cuspCore_BCG6K b u v)
@@ -131,7 +100,7 @@ structure BoundaryCuspCoreComponent_BCG6K (u v : Fin P.cusp.count → W.Carrier 
       ContMDiff (𝓡∂ 3) W.model ∞ (fun y : P.cuspCore_BCG6K b u v => (y : W.Carrier)) ∧
       (∀ y : P.cuspCore_BCG6K b u v, (𝓡∂ 3).IsBoundaryPoint y ↔
         ((y : W.Carrier) ∈ P.cusp.component b ∨ (y : W.Carrier) ∈ P.cuspFront_BCG6K b u v)) ∧
-      ∃ D : Diffeomorph (torusModel.prod (𝓡∂ 1)) (𝓡∂ 3) (Torus × Icc (0 : ℝ) 1)
+      ∃ D : Diffeomorph (torusModel.prod (𝓡∂ 1)) (𝓡∂ 3) (Topology.Torus × Icc (0 : ℝ) 1)
           (P.cuspCore_BCG6K b u v) ∞,
         (∀ p, (D p : W.Carrier) ∈ P.cusp.component b ↔ (p.2 : ℝ) = 0) ∧
         ∀ p, (D p : W.Carrier) ∈ P.cuspFront_BCG6K b u v ↔ (p.2 : ℝ) = 1
@@ -153,7 +122,6 @@ structure BoundaryCuspCoreComponent_BCG6K (u v : Fin P.cusp.count → W.Carrier 
         P.cuspNbhd35_BCG6K b ∪ {x | (9 / 10 : ℝ) < v b x ∧ u b x ≤ 40 * v b x} ∧
       P.cuspFront_BCG6K b u v = {x | (9 / 10 : ℝ) < v b x ∧ u b x = 40 * v b x}
 
-/-- **BCG06 for one component** from the kernel premises. -/
 theorem boundaryCuspCoreComponent_BCG6K (hε : ε ≤ 1 / 1000)
     {u v : Fin P.cusp.count → W.Carrier → ℝ} (hu : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ (u b))
     {εd c₃ : ℝ} (hεd : εd < 1 / 1000000) (hc₃0 : 0 ≤ c₃) (hc₃ : c₃ < 1 / 100000)
@@ -187,9 +155,6 @@ theorem boundaryCuspCoreComponent_BCG6K (hε : ε ≤ 1 / 1000)
     linarith [P.levelBase_lt_thirtyNine_BCG6K b]
 
 variable (P) in
-/-- **The BCG06 row (kernel form)**: every component satisfies the branch-free clauses, and T3's
-alternative gives the geometric output (labelled whole product, no cores; or pairwise disjoint
-cores, disjoint from the zero balls `Zb`). -/
 theorem bcg06_row_BCG6K (hε : ε ≤ 1 / 1000) {u v : Fin P.cusp.count → W.Carrier → ℝ}
     (hu : ∀ b, ContMDiff W.model 𝓘(ℝ, ℝ) ∞ (u b))
     {εd c₃ : ℝ} (hεd : εd < 1 / 1000000) (hc₃0 : 0 ≤ c₃) (hc₃ : c₃ < 1 / 100000)
@@ -200,7 +165,7 @@ theorem bcg06_row_BCG6K (hε : ε ≤ 1 / 1000) {u v : Fin P.cusp.count → W.Ca
         c₃ * Real.sqrt (g.inner x w w))
     {ζ : Type*} (Zb : ζ → Set W.Carrier)
     (halt : (∃ (i j : Fin P.cusp.count), i ≠ j ∧
-        ∃ D : Diffeomorph (torusModel.prod (𝓡∂ 1)) W.model (Torus × Icc (0 : ℝ) 1) W.Carrier ∞,
+        ∃ D : Diffeomorph (torusModel.prod (𝓡∂ 1)) W.model (Topology.Torus × Icc (0 : ℝ) 1) W.Carrier ∞,
           (∀ p, D p ∈ P.cusp.component i ↔ (p.2 : ℝ) = 0) ∧
             ∀ p, D p ∈ P.cusp.component j ↔ (p.2 : ℝ) = 1) ∨
       ((∀ i j : Fin P.cusp.count, i ≠ j →
@@ -239,9 +204,6 @@ namespace BoundarySupplyCore
 variable (S : BoundarySupplyCore K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
   ζ Λz W g δn n B oM)
 
-/-- **The BCG06 row on the stored supply**: for boundary pairs with (BI), (BFM), (BD), every
-component satisfies the branch-free clauses, and the geometric output holds with the ACTUAL
-original selected zero balls of the stored family. -/
 theorem bcg06_row_supply_BCG6K {u v : Fin S.packet.cusp.count → W.Carrier → ℝ}
     (hu : ∀ i, ContMDiff W.model 𝓘(ℝ, ℝ) ∞ (u i))
     {εd c₃ : ℝ} (hεd : εd < 1 / 1000000) (hc₃0 : 0 ≤ c₃) (hc₃ : c₃ < 1 / 100000)

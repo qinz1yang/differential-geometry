@@ -2,23 +2,6 @@ import DifferentialGeometry.Geometry.Comparison.Soul.EmbeddedSliceManifold
 import DifferentialGeometry.Topology.Manifold.ContMDiff.OpenSubtype
 import DifferentialGeometry.Topology.Manifold.RegularLevel.Coordinates
 
-/-!
-# Embedded slices: corestriction at every order and local regular zero sets (W-SUB, K1)
-
-Foundation of the smooth replacement of a compact `C^k` hypersurface (blueprint LFR47, design risk R7,
-external review of the finite soul §8). The output hypersurface is an `IsEmbeddedSlice`
-(`Geometry/Comparison/Soul/EmbeddedSlice.lean`), the interface of the smooth soul toolkit.
-
-* `embeddedSlice_contMDiff_corestrict`: a `C^n` map into the ambient manifold with values in an
-  embedded slice is `C^n` into the slice with its charted space `embeddedSliceChartedSpace`
-  (the existing `embeddedSlice_corestrict_contMDiff` is the case `n = ∞`). Route: a smooth local
-  retraction `c.symm ∘ π_A ∘ c` onto the slice from a slice chart `(c, A)`, corestricted by the
-  `∞` lemma on an open subset.
-* `isEmbeddedSlice_of_forall_regular_zero`: a set that is, near each of its points, the zero set of
-  a smooth function with nonzero differential at that point is an embedded slice of codimension
-  one (product coordinates `exists_product_coordinates_of_contMDiffOn`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -34,8 +17,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
-/-- An affine projection of `E` onto an affine subspace: smooth, with values in the subspace and
-fixing its points. -/
 theorem exists_affine_retraction (A : AffineSubspace ℝ E) {a₀ : E} (ha₀ : a₀ ∈ A) :
     ∃ π : E → E, ContDiff ℝ ∞ π ∧ (∀ z, π z ∈ A) ∧ ∀ z ∈ A, π z = z := by
   obtain ⟨K', hK'⟩ := A.direction.exists_isCompl
@@ -48,8 +29,6 @@ theorem exists_affine_retraction (A : AffineSubspace ℝ E) {a₀ : E} (ha₀ : 
     change A.direction.projection K' hK' (z - a₀) + a₀ = z
     rw [Submodule.projection_apply_of_mem_left hK' hmem, sub_add_cancel]
 
-/-- A smooth local retraction onto an embedded slice near each of its points: an open `W ∋ p` and a
-map `r`, smooth on `W`, with values in the slice on `W` and fixing the points of the slice in `W`. -/
 theorem exists_local_retraction {Ŝ : Set M} {d : ℕ} (hS : IsEmbeddedSlice I d Ŝ) {p : M}
     (hp : p ∈ Ŝ) :
     ∃ W : Set M, IsOpen W ∧ p ∈ W ∧ ∃ r : M → M, ContMDiffOn I I ∞ r W ∧
@@ -75,7 +54,6 @@ theorem exists_local_retraction {Ŝ : Set M} {d : ℕ} (hS : IsEmbeddedSlice I d
     rw [hπfix _ ((himage.apply_mem_iff hy.1).2 hyS)]
     exact c.left_inv hy.1
 
-/-- **K1a: corestriction into an embedded slice at every finite or smooth order.** -/
 theorem embeddedSlice_contMDiff_corestrict {Ŝ : Set M} {d : ℕ} (hS : IsEmbeddedSlice I d Ŝ)
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     {G : Type*} [TopologicalSpace G] {J : ModelWithCorners ℝ F G}
@@ -109,7 +87,6 @@ theorem embeddedSlice_contMDiff_corestrict {Ŝ : Set M} {d : ℕ} (hS : IsEmbedd
   simp only [comp_apply, κ, dite_eq_left (show g x ∈ W from hx)]
   exact (hrfix (g x) hx (hmem x)).symm
 
-/-- **K1b: local regular zero sets are embedded slices of codimension one.** -/
 theorem isEmbeddedSlice_of_forall_regular_zero [I.Boundaryless] [IsManifold I ∞ M] {d : ℕ}
     (hdim : Module.finrank ℝ E = d + 1) {Ŝ : Set M}
     (h : ∀ x ∈ Ŝ, ∃ U : Set M, IsOpen U ∧ x ∈ U ∧ ∃ g : M → ℝ,

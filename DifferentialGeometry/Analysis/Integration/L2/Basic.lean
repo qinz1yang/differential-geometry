@@ -9,7 +9,6 @@ import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
 import Mathlib.MeasureTheory.Function.LocallyIntegrable
 import Mathlib.Topology.Algebra.Support
 
-
 noncomputable section
 
 open Manifold MeasureTheory Set Filter

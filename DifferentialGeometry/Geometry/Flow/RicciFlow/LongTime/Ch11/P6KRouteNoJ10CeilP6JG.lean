@@ -1,25 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6KRouteNoJ10P6JG
 
-/-!
-# J10GEN G1b（方案 c）：`hceilQ` 降到 J10WIRE 原 binder 族（O-CH11-J10GEN，后缀 `_P6JG`）
-
-G1 `kRouteHICond_noJ10_P6JG` 的 `hceilQ : ∀ Q ≥ 2, hceil(Q)` 不能由 J10WIRE G1″
-`hceil_of_firstExit_extendAt_P6JW` 逐 `Q` 直接付：后者的 `hscale` 是 `∀ n`（含 `Q_b`），对所有 `Q` 同时成立
-等于 neck scale 无界。本文件：
-* `hceil_of_firstExit_extendAt_ev_P6JG`（PROVISIONAL，CXJD / CXJF2 binder 族）：G1″ 的孪生，`hscale` 放宽为
-  `∀ᶠ n`（证明体逐字，`hscale` 并入同一个 `filter_upwards`）；
-* `hscale_ev_of_sep_P6JG`（PROVED）：scale separation
-  `hsepX : ∀ M, ∀ᶠ n, 窗口 event 的 neck scale > M·R_n` + `R → ∞` ⇒ 每个 `Q_b ≥ 0` 的
-  eventual `hscale`（取 `M := 2·(3/r²) + 4·Q_b`）；
-* `hceilQ_of_firstExit_sep_P6JG`（PROVISIONAL）：二者合成 G1 的 `hceilQ` 槽（`Cball := Q`、
-  `Q_b := max (max Q Cg) 1`）；
-* **`kRouteHICond_noJ10_firstExit_P6JG`**
-  （PROVISIONAL：J10WIRE (B) 族 + `hsepX` + `hdistC` + `hextend`）：G1 以上式付 `hceilQ`，结论逐字。
-  `hsepX` 的 producer 候选 = O-CH11-HSCALE `WindowNeckScaleBudget_P6HS`
-  （`scale ≥ c/(δ⁴ρ²)`，`δ → 0`）。
-由 build-logs/scratch/O-CH11-J10GEN/gen1b.py 从 tracked 文本生成。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -27,20 +7,18 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
 namespace ObservedHistory
 
-/-- **G1b-1（`_P6JG`，PROVISIONAL：CXJD / CXJF2 binder 族）**：`hceil_of_firstExit_extendAt_P6JW` 的孪生，
-`hscale` 只要求 `∀ᶠ n`（证明体逐字，`hscale` 并入 `filter_upwards`）。 -/
 theorem hceil_of_firstExit_extendAt_ev_P6JG {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg Cball Qb r : ℝ}
     {s t : ℕ → ℝ} {H : ℕ → RetainedCoreHistory.{u}}
     {G : ∀ n, ((H n).stage (Fin.last (H n).eventCount)).IncomingSlab
@@ -55,7 +33,7 @@ theorem hceil_of_firstExit_extendAt_ev_P6JG {eps C1' C2' : ℝ} {Ctime' : ℝ≥
     (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
     (pT : ∀ n, ((Kh n).stageAt (Tn n)).Carrier)
-    (hsmall : ∀ n, GC.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) r)
+    (hsmall : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) r)
     (hclock : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - r ^ 2)
     (seedTrace : ∀ n, BackwardPointTrace (Kh n) ((Kh n).activeStage (aSeed n))
       ((Kh n).activeStage (Tn n)) ((Kh n).activeStage_mono (haT n)) (pT n))
@@ -139,7 +117,6 @@ theorem hceil_of_firstExit_extendAt_ev_P6JG {eps C1' C2' : ℝ} {Ctime' : ℝ≥
     (hcan n) (hDm n) ((hacc n).trans hεn) (hm n)
     (fun e he b hlt => hsc e he b (lt_of_le_of_lt haS hlt)) hx (hfin n) hmarg v hwv hvσ
 
-/-- 数值核（`_P6JG`，PROVED）：`1 ≤ x`、`0 ≤ Q_b` ⇒ `2·max(3/r², 2Q_b x) ≤ (2·(3/r²) + 4Q_b)·x`。 -/
 theorem two_max_le_sep_P6JG {r Qb x : ℝ} (hr : 0 < r) (hQb : 0 ≤ Qb) (hx : 1 ≤ x) :
     2 * max (3 / r ^ 2) (2 * (Qb * x)) ≤ (2 * (3 / r ^ 2) + 4 * Qb) * x := by
   have ha : 0 < 3 / r ^ 2 := by positivity
@@ -151,8 +128,6 @@ theorem two_max_le_sep_P6JG {r Qb x : ℝ} (hr : 0 < r) (hQb : 0 ≤ Qb) (hx : 1
   · rw [max_eq_left h]
     nlinarith
 
-/-- **G1b-2（`_P6JG`，PROVED）**：scale separation `hsepX`（`∀ M, ∀ᶠ n`）+ `R → ∞` ⇒ 给定 `Q_b ≥ 0` 的
-eventual `hscale`（CXJD 形 `2·max(3/r², 2Q_b R) < scale`）。 -/
 theorem hscale_ev_of_sep_P6JG {r Qb : ℝ} (hr : 0 < r) (hQb : 0 ≤ Qb)
     (Hs : ℕ → ObservedHistory.{u}) (aSeed : ∀ n, Icc (0 : ℝ) (Hs n).horizon) (R : ℕ → ℝ)
     (hRlim : Tendsto R atTop atTop) (qX : ℕ → CutoffParameters) (T₀X : ℕ → ℝ)
@@ -168,8 +143,6 @@ theorem hscale_ev_of_sep_P6JG {r Qb : ℝ} (hr : 0 < r) (hQb : 0 ≤ Qb)
   intro e he b hlt
   exact (two_max_le_sep_P6JG hr hQb hR1).trans_lt (hn e he b hlt)
 
-/-- **G1b-3（`_P6JG`，PROVISIONAL：CXJD / CXJF2 binder 族 + `hsepX`）**：G1 的 `hceilQ` 槽
-（`Cball := Q`、`Q_b := max (max Q Cg) 1`）⇐ G1b-1 + G1b-2。 -/
 theorem hceilQ_of_firstExit_sep_P6JG {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg r : ℝ}
     {s t : ℕ → ℝ} {H : ℕ → RetainedCoreHistory.{u}}
     {G : ∀ n, ((H n).stage (Fin.last (H n).eventCount)).IncomingSlab
@@ -184,7 +157,7 @@ theorem hceilQ_of_firstExit_sep_P6JG {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg 
     (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
     (pT : ∀ n, ((Kh n).stageAt (Tn n)).Carrier)
-    (hsmall : ∀ n, GC.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) r)
+    (hsmall : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) r)
     (hclock : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - r ^ 2)
     (seedTrace : ∀ n, BackwardPointTrace (Kh n) ((Kh n).activeStage (aSeed n))
       ((Kh n).activeStage (Tn n)) ((Kh n).activeStage_mono (haT n)) (pT n))
@@ -245,10 +218,6 @@ theorem hceilQ_of_firstExit_sep_P6JG {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg 
     hT₀ records hOld hcan hDm hacc hm
     (hscale_ev_of_sep_P6JG hr hQb0 Kh aSeed R hRlim q T₀ records hsepX) hfin
 
-/-- **G1b（`_P6JG`，PROVISIONAL：J10WIRE (B) 族 + `hsepX` + `hdistC` + `hextend`）**：G1
-`kRouteHICond_noJ10_P6JG` 以 `hceilQ_of_firstExit_sep_P6JG` 付 `hceilQ`；结论逐字。binder 相对 G1：删
-`hceilQ`，加 CXJD / CXJF2 族（`hC2` `hr` `hsmall` `hclock` `a₀X` `hpinX` `hRa` records-X 族 `hfinX`）与
-scale separation `hsepX`（取代 J10WIRE 的 `∀ n` 形 `hscaleX`）。 -/
 theorem kRouteHICond_noJ10_firstExit_P6JG
     {Ctime : ℝ≥0} {phi : ℝ → ℝ}
     (hphi : Perelman.AdmissiblePinchingFunction phi)
@@ -399,7 +368,7 @@ theorem kRouteHICond_noJ10_firstExit_P6JG
                 ((Hs n).activeStage_mono (hsT n))) (ys n) +
             ENNReal.ofReal (L n / Real.sqrt (R n)))
     {r : ℝ} (hC2 : 0 ≤ C2') (hr : 0 < r)
-    (hsmall : ∀ n, GC.LongTime.hasSmallParabolicCurvature (Hs n) (Tn n) (pT n) r)
+    (hsmall : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Hs n) (Tn n) (pT n) r)
     (hclock : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - r ^ 2)
     (a₀X : ℕ → ℝ) (ha₀X : ∀ n, 0 ≤ a₀X n)
     (hpinX : ∀ n (τ : Icc (0 : ℝ) (Hs n).horizon) (x : ((Hs n).stageAt τ).Carrier),
@@ -450,4 +419,4 @@ theorem kRouteHICond_noJ10_firstExit_P6JG
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

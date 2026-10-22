@@ -16,14 +16,11 @@ noncomputable abbrev comparisonCosine (a b c : ℝ) : ℝ :=
 noncomputable def comparisonAngle (a b c : ℝ) : ℝ :=
   Real.arccos (comparisonCosine a b c)
 
-
 noncomputable def metricComparisonAngle {X : Type*} [PseudoMetricSpace X] (x o y : X) : ℝ :=
   comparisonAngle (dist o x) (dist o y) (dist x y)
 
-
 theorem comparisonAngle_mem_Icc (a b c : ℝ) : comparisonAngle a b c ∈ Icc 0 Real.pi :=
   ⟨Real.arccos_nonneg _, Real.arccos_le_pi _⟩
-
 
 theorem comparison_cosine_mem_Icc {a b c : ℝ} (ha : 0 < a) (hb : 0 < b)
     (hlower : |a - b| ≤ c) (hupper : c ≤ a + b) :
@@ -37,7 +34,6 @@ theorem comparison_cosine_mem_Icc {a b c : ℝ} (ha : 0 < a) (hb : 0 < b)
     nlinarith
   · rw [div_le_iff₀ hden]
     nlinarith [sq_abs (a - b)]
-
 
 theorem cos_comparisonAngle {a b c : ℝ} (ha : 0 < a) (hb : 0 < b)
     (hlower : |a - b| ≤ c) (hupper : c ≤ a + b) :
@@ -81,7 +77,6 @@ theorem comparison_triangle_limits {A : Type*} {l : Filter A} [l.NeBot]
   ⟨le_of_tendsto_of_tendsto (ha.sub hb).abs hc (htri.mono fun _ h => h.1),
     le_of_tendsto_of_tendsto hc (ha.add hb) (htri.mono fun _ h => h.2)⟩
 
-
 theorem comparisonAngle_abs_sub {a b : ℝ} (ha : 0 < a) (hb : 0 < b) :
     comparisonAngle a b |a - b| = 0 := by
   have hden : 2 * a * b ≠ 0 := by positivity
@@ -89,7 +84,6 @@ theorem comparisonAngle_abs_sub {a b : ℝ} (ha : 0 < a) (hb : 0 < b) :
     apply (div_eq_iff hden).2
     nlinarith [sq_abs (a - b)]
   rw [comparisonAngle, comparisonCosine, hval, Real.arccos_one]
-
 
 theorem comparisonAngle_add {a b : ℝ} (ha : 0 < a) (hb : 0 < b) :
     comparisonAngle a b (a + b) = Real.pi := by

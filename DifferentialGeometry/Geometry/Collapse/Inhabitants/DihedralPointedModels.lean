@@ -3,13 +3,10 @@ import Mathlib.Analysis.InnerProductSpace.Projection.Reflection
 import Mathlib.Topology.Instances.EReal.Lemmas
 import Mathlib.Topology.Sequences
 
-/-! Actual fixed-epsilon cylinder/end indexed models and all-moving limits on the same
-long dihedral metric family, with genuine native interior charts, cones and curvature buffers. -/
-
 set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Topology
-open DifferentialGeometry.Geometry.Collapse GC.Endpoint GC.Geometry.SphericalProduct
+open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.SphericalProduct
 open DifferentialGeometry.Geometry.Riemannian Bundle
 open Filter Set
 open scoped Topology Manifold ContDiff
@@ -68,7 +65,7 @@ theorem dihedralInteriorPartial_data (ε L : ℝ) (hε : 0 < ε) (hL : 0 < L)
         dihedralRechartedMetric ε (1 / 2) hε (by norm_num) ∧
       ∀ R : ℝ, 0 < R → R ≤ s → R ≤ L - s →
         riemannianBallOf (dihedralRechartedMetric ε (1 / 2) hε (by norm_num))
-          (sphereCylinderRechartDiffeomorph (GC.GraphManifold.Assembly.northPole, 0)) R ⊆
+          (sphereCylinderRechartDiffeomorph (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.northPole, 0)) R ⊆
             (dihedralInteriorPartial.{u} ε L hε hL s hs hsL A).source := by
   obtain ⟨hjm, _hsrc, _htgt, hfun, _hn, hmetric, hballs⟩ :=
     Classical.choose_spec (exists_dihedralCylinderPointedMetricChart.{u} ε L hε hL s hs hsL A)
@@ -99,17 +96,17 @@ theorem dihedralInterior_nativeCharts : (∀ (ε : ℝ) (hε : 0 < ε) (L s : �
     inducedMetricSpace (dihedralRechartedMetric ε (1 / 2) hε (by norm_num))
   ∃ jm : ∀ _i, PartialDiffeomorph (𝓡 3) (𝓡 3) sphereCylinderRechart
     (connectedSum projectiveThreeSpaceLift.{u} projectiveThreeSpaceLift.{u}).Carrier ∞,
-    (∀ i, jm i (sphereCylinderRechartDiffeomorph (GC.GraphManifold.Assembly.northPole, 0)) =
+    (∀ i, jm i (sphereCylinderRechartDiffeomorph (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.northPole, 0)) =
       dihedralCylinderMap (L i) (hL i) (s i) (A i)
-        (sphereCylinderRechartDiffeomorph (GC.GraphManifold.Assembly.northPole, 0))) ∧
+        (sphereCylinderRechartDiffeomorph (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.northPole, 0))) ∧
     ∀ r : ℝ, 0 < r → ∃ i0 : ℕ,
     ∃ hsub : ∀ l, ((⟨Metric.ball
-      (sphereCylinderRechartDiffeomorph (GC.GraphManifold.Assembly.northPole, 0)) r,
+      (sphereCylinderRechartDiffeomorph (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.northPole, 0)) r,
         Metric.isOpen_ball⟩ : TopologicalSpace.Opens sphereCylinderRechart) :
           Set sphereCylinderRechart)
           ⊆ (jm (l + i0)).source,
     ∀ K : Set (⟨Metric.ball
-      (sphereCylinderRechartDiffeomorph (GC.GraphManifold.Assembly.northPole, 0)) r,
+      (sphereCylinderRechartDiffeomorph (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.northPole, 0)) r,
         Metric.isOpen_ball⟩ : TopologicalSpace.Opens sphereCylinderRechart),
     IsCompact K → CheegerGromovCompactness.MetricCPConvergenceOn K 1
       (fun l => PartialDiffeomorph.pullbackMetricOn (jm (l + i0)) _ (hsub l)
@@ -120,7 +117,7 @@ theorem dihedralInterior_nativeCharts : (∀ (ε : ℝ) (hε : 0 < ε) (L s : �
   let _modelMetric : MetricSpace sphereCylinderRechart :=
     inducedMetricSpace (dihedralRechartedMetric ε (1 / 2) hε (by norm_num))
   let jm (i : ℕ) := dihedralInteriorPartial.{u} ε (L i) hε (hL i) (s i) (hs i) (hsL i) (A i)
-  let n := sphereCylinderRechartDiffeomorph (GC.GraphManifold.Assembly.northPole, 0)
+  let n := sphereCylinderRechartDiffeomorph (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.northPole, 0)
   have hanchor (i : ℕ) : jm i n = dihedralCylinderMap (L i) (hL i) (s i) (A i) n :=
     congrFun (Classical.choose_spec (dihedralInteriorPartial_data.{u} ε (L i) hε (hL i)
       (s i) (hs i) (hsL i) (A i))).1 n
@@ -282,45 +279,45 @@ theorem dihedralMovingGH :
     ∀ z : ℕ → (connectedSum projectiveThreeSpaceLift.{u}
       projectiveThreeSpaceLift.{u}).Carrier,
     ∃ k : ℕ → ℕ, StrictMono k ∧
-      (@GC.MetricGeometry.PointedGHConverges
+      (@DifferentialGeometry.MetricGeometry.PointedGHConverges
         (fun _i : ℕ => (connectedSum projectiveThreeSpaceLift.{u}
           projectiveThreeSpaceLift.{u}).Carrier)
         (fun i => inducedMetricSpace (dihedralMetric ε (L (k i)) hε (hL (k i))))
         sphereCylinderRechart
         (inducedMetricSpace (dihedralRechartedMetric ε (1 / 2) hε (by norm_num)))
         (fun i => z (k i))
-        (sphereCylinderRechartDiffeomorph (GC.GraphManifold.Assembly.northPole, 0)) ∨
-      ∃ c : ℝ, 0 ≤ c ∧ @GC.MetricGeometry.PointedGHConverges
+        (sphereCylinderRechartDiffeomorph (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.northPole, 0)) ∨
+      ∃ c : ℝ, 0 ≤ c ∧ @DifferentialGeometry.MetricGeometry.PointedGHConverges
         (fun _i : ℕ => (connectedSum projectiveThreeSpaceLift.{u}
           projectiveThreeSpaceLift.{u}).Carrier)
         (fun i => inducedMetricSpace (dihedralMetric ε (L (k i)) hε (hL (k i))))
         dihedralEndCarrier (inducedMetricSpace (dihedralEndMetric ε hε))
         (fun i => z (k i))
         (dihedralEndProjection
-          (sphereCylinderRechartDiffeomorph (GC.GraphManifold.Assembly.northPole, c)))) := by
+          (sphereCylinderRechartDiffeomorph (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.northPole, c)))) := by
   intro ε hε L hL hLt z
   obtain ⟨k, hk, hd | hf⟩ := dihedralMovingPointClassification L hL z
   · obtain ⟨A, hA, _hEnd⟩ := dihedralMovingFrames (fun i => L (k i))
-      (fun i => hL (k i)) (fun i => z (k i)) GC.GraphManifold.Assembly.northPole
+      (fun i => hL (k i)) (fun i => z (k i)) DifferentialGeometry.Topology.ThreeManifold.GraphManifold.northPole
     have hg := dihedralCylinder_pointedGH.{u} ε hε (fun i => L (k i))
       (fun i => dihedralAxis (L (k i)) (z (k i))) (fun i => hL (k i)) hd.1 hd.2 A
     have heq : (fun i => dihedralCylinderMap (L (k i)) (hL (k i))
         (dihedralAxis (L (k i)) (z (k i))) (A i)
-        (sphereCylinderRechartDiffeomorph (GC.GraphManifold.Assembly.northPole, 0))) =
+        (sphereCylinderRechartDiffeomorph (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.northPole, 0))) =
         (fun i => z (k i)) := funext hA
     dsimp only at hg
     rw [heq] at hg
     exact ⟨k, hk, Or.inl hg⟩
   · obtain ⟨b, c, hc, ht⟩ := hf
     obtain ⟨A, _hCylinder, hA⟩ := dihedralMovingFrames (fun i => L (k i))
-      (fun i => hL (k i)) (fun i => z (k i)) GC.GraphManifold.Assembly.northPole
+      (fun i => hL (k i)) (fun i => z (k i)) DifferentialGeometry.Topology.ThreeManifold.GraphManifold.northPole
     have hg := dihedralEnd_pointedGH.{u} ε hε (fun i => L (k i))
       (fun i => if b then L (k i) - dihedralAxis (L (k i)) (z (k i))
         else dihedralAxis (L (k i)) (z (k i))) (fun i => hL (k i)) b
-      GC.GraphManifold.Assembly.northPole c (hLt.comp hk.tendsto_atTop) ht A
+      DifferentialGeometry.Topology.ThreeManifold.GraphManifold.northPole c (hLt.comp hk.tendsto_atTop) ht A
     have heq : (fun i => dihedralEndMap (L (k i)) (hL (k i)) b (A i)
         (dihedralEndProjection (sphereCylinderRechartDiffeomorph
-          (GC.GraphManifold.Assembly.northPole,
+          (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.northPole,
             if b then L (k i) - dihedralAxis (L (k i)) (z (k i))
             else dihedralAxis (L (k i)) (z (k i)))))) = (fun i => z (k i)) :=
       funext (fun i => hA i b)
@@ -376,7 +373,6 @@ def dihedralNativeCharts {N : Type v} [TopologicalSpace N]
           (dihedralMetric ε (L (l + i0)) hε (hL (l + i0))))
         (gN.restrictOpen _) (gN.restrictOpen _)
 
-
 theorem dihedralMovingSmooth :
   ∀ (ε : ℝ) (hε : 0 < ε) (L : ℕ → ℝ) (hL : ∀ i, 0 < L i),
     Tendsto L atTop atTop →
@@ -385,37 +381,37 @@ theorem dihedralMovingSmooth :
     ∃ k : ℕ → ℕ, StrictMono k ∧
       (dihedralNativeCharts
         (dihedralRechartedMetric ε (1 / 2) hε (by norm_num))
-        (sphereCylinderRechartDiffeomorph (GC.GraphManifold.Assembly.northPole, 0))
+        (sphereCylinderRechartDiffeomorph (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.northPole, 0))
         ε hε (fun i => L (k i)) (fun i => hL (k i)) (fun i => z (k i)) ∧
-      @GC.MetricGeometry.PointedGHConverges
+      @DifferentialGeometry.MetricGeometry.PointedGHConverges
         (fun _i : ℕ => (connectedSum projectiveThreeSpaceLift.{u}
           projectiveThreeSpaceLift.{u}).Carrier)
         (fun i => inducedMetricSpace (dihedralMetric ε (L (k i)) hε (hL (k i))))
         sphereCylinderRechart
         (inducedMetricSpace (dihedralRechartedMetric ε (1 / 2) hε (by norm_num)))
         (fun i => z (k i))
-        (sphereCylinderRechartDiffeomorph (GC.GraphManifold.Assembly.northPole, 0)) ∨
+        (sphereCylinderRechartDiffeomorph (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.northPole, 0)) ∨
       ∃ c : ℝ, 0 ≤ c ∧ dihedralNativeCharts (dihedralEndMetric ε hε)
         (dihedralEndProjection
-          (sphereCylinderRechartDiffeomorph (GC.GraphManifold.Assembly.northPole, c)))
+          (sphereCylinderRechartDiffeomorph (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.northPole, c)))
         ε hε (fun i => L (k i)) (fun i => hL (k i)) (fun i => z (k i)) ∧
-      @GC.MetricGeometry.PointedGHConverges
+      @DifferentialGeometry.MetricGeometry.PointedGHConverges
         (fun _i : ℕ => (connectedSum projectiveThreeSpaceLift.{u}
           projectiveThreeSpaceLift.{u}).Carrier)
         (fun i => inducedMetricSpace (dihedralMetric ε (L (k i)) hε (hL (k i))))
         dihedralEndCarrier (inducedMetricSpace (dihedralEndMetric ε hε))
         (fun i => z (k i))
         (dihedralEndProjection
-          (sphereCylinderRechartDiffeomorph (GC.GraphManifold.Assembly.northPole, c)))) := by
+          (sphereCylinderRechartDiffeomorph (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.northPole, c)))) := by
   intro ε hε L hL hLt z
   obtain ⟨k, hk, hd | hf⟩ := dihedralMovingPointClassification_positive L hL z
   · obtain ⟨A, hA, _hEnd⟩ := dihedralMovingFrames (fun i => L (k i))
-      (fun i => hL (k i)) (fun i => z (k i)) GC.GraphManifold.Assembly.northPole
+      (fun i => hL (k i)) (fun i => z (k i)) DifferentialGeometry.Topology.ThreeManifold.GraphManifold.northPole
     have hg := dihedralCylinder_pointedGH.{u} ε hε (fun i => L (k i))
       (fun i => dihedralAxis (L (k i)) (z (k i))) (fun i => hL (k i)) hd.2.2.1 hd.2.2.2 A
     have heq : (fun i => dihedralCylinderMap (L (k i)) (hL (k i))
         (dihedralAxis (L (k i)) (z (k i))) (A i)
-        (sphereCylinderRechartDiffeomorph (GC.GraphManifold.Assembly.northPole, 0))) =
+        (sphereCylinderRechartDiffeomorph (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.northPole, 0))) =
         (fun i => z (k i)) := funext hA
     have hj := dihedralInterior_nativeCharts.{u} ε hε (fun i => L (k i))
       (fun i => dihedralAxis (L (k i)) (z (k i))) (fun i => hL (k i))
@@ -425,18 +421,18 @@ theorem dihedralMovingSmooth :
     exact heq ▸ hg
   · obtain ⟨b, c, hc, ht⟩ := hf
     obtain ⟨A, _hCylinder, hA⟩ := dihedralMovingFrames (fun i => L (k i))
-      (fun i => hL (k i)) (fun i => z (k i)) GC.GraphManifold.Assembly.northPole
+      (fun i => hL (k i)) (fun i => z (k i)) DifferentialGeometry.Topology.ThreeManifold.GraphManifold.northPole
     let cs (i : ℕ) := if b then L (k i) - dihedralAxis (L (k i)) (z (k i))
       else dihedralAxis (L (k i)) (z (k i))
     have hg := dihedralEnd_pointedGH.{u} ε hε (fun i => L (k i)) cs
-      (fun i => hL (k i)) b GC.GraphManifold.Assembly.northPole c
+      (fun i => hL (k i)) b DifferentialGeometry.Topology.ThreeManifold.GraphManifold.northPole c
       (hLt.comp hk.tendsto_atTop) ht A
     have heq : (fun i => dihedralEndMap (L (k i)) (hL (k i)) b (A i)
         (dihedralEndProjection (sphereCylinderRechartDiffeomorph
-          (GC.GraphManifold.Assembly.northPole, cs i)))) = (fun i => z (k i)) :=
+          (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.northPole, cs i)))) = (fun i => z (k i)) :=
       funext (fun i => hA i b)
     have hj := exists_dihedralEnd_nativeCharts.{u} ε hε (fun i => L (k i)) cs
-      (fun i => hL (k i)) b GC.GraphManifold.Assembly.northPole c
+      (fun i => hL (k i)) b DifferentialGeometry.Topology.ThreeManifold.GraphManifold.northPole c
       (hLt.comp hk.tendsto_atTop) ht A
     obtain ⟨jm, ha, hb⟩ := hj
     refine ⟨k, hk, Or.inr ⟨c, hc, ⟨jm, fun i => (ha i).trans (hA i b), hb⟩, ?_⟩⟩
@@ -472,9 +468,9 @@ def dihedralModelMetric (ε : ℝ) (hε : 0 < ε) (b : Unit ⊕ ℝ) :
   | .inr _ => dihedralEndMetric ε hε
 def dihedralModelBase (b : Unit ⊕ ℝ) : dihedralModelCarrier b :=
   match b with
-  | .inl _ => sphereCylinderRechartDiffeomorph (GC.GraphManifold.Assembly.northPole, 0)
+  | .inl _ => sphereCylinderRechartDiffeomorph (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.northPole, 0)
   | .inr c => dihedralEndProjection
-    (sphereCylinderRechartDiffeomorph (GC.GraphManifold.Assembly.northPole, c))
+    (sphereCylinderRechartDiffeomorph (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.northPole, c))
 
 @[instance_reducible] def dihedralModelMetricSpace (ε : ℝ) (hε : 0 < ε) (b : Unit ⊕ ℝ) :
     MetricSpace (dihedralModelCarrier b) := inducedMetricSpace (dihedralModelMetric ε hε b)
@@ -520,7 +516,7 @@ theorem dihedralModelSectional (ε : ℝ) (hε : 0 < ε) (b : Unit ⊕ ℝ)
   cases b with
   | inl _ => exact dihedralCylinderModelSectional ε hε x
   | inr _ => exact dihedralEndMetric_sectional_nonneg ε hε x
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 theorem dihedralModelCone :
   ∀ (ε : ℝ) (hε : 0 < ε) (b : Unit ⊕ ℝ),
@@ -538,14 +534,13 @@ theorem dihedralModelCone :
       (inducedMetricSpace_hmetric _) (dihedralModelSectional ε hε b) (dihedralModelBase b)
   exact ⟨C, mC, o, hcone, hproper, hKL⟩
 
-
 theorem dihedralIndexedMoving :
   ∀ (ε : ℝ) (hε : 0 < ε) (L : ℕ → ℝ) (hL : ∀ i, 0 < L i),
     Tendsto L atTop atTop →
     ∀ z : ℕ → (connectedSum projectiveThreeSpaceLift.{u}
       projectiveThreeSpaceLift.{u}).Carrier,
     ∃ b : Unit ⊕ ℝ, ∃ k : ℕ → ℕ, StrictMono k ∧
-      @GC.MetricGeometry.PointedGHConverges
+      @DifferentialGeometry.MetricGeometry.PointedGHConverges
         (fun _i : ℕ => (connectedSum projectiveThreeSpaceLift.{u}
           projectiveThreeSpaceLift.{u}).Carrier)
         (fun i => inducedMetricSpace (dihedralMetric ε (L (k i)) hε (hL (k i))))

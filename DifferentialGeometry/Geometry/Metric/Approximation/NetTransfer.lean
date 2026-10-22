@@ -39,7 +39,7 @@ theorem exists_internal_finset_net_of_finite_centers
 
 end Metric
 
-namespace GC.MetricGeometry.PointedBallApprox
+namespace DifferentialGeometry.MetricGeometry.PointedBallApprox
 
 variable {X Y : Type*} [MetricSpace X] [MetricSpace Y]
 variable {p : X} {q : Y} {R δ ε : ℝ}
@@ -76,4 +76,4 @@ theorem exists_internal_finset_net (f : PointedBallApprox p q (R + 2) ε)
   obtain ⟨z, hz, hyz⟩ := hcoverT y hy
   exact ⟨z, hz, by linarith⟩
 
-end GC.MetricGeometry.PointedBallApprox
+end DifferentialGeometry.MetricGeometry.PointedBallApprox

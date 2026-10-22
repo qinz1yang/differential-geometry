@@ -1,15 +1,5 @@
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SliceOfOrderManifold
 
-/-!
-# Consumers of the order-`k` subtype structure (lane CMS3-SLICE, group G1)
-
-* `wsub_input_ofOrder`: the input instances of W-SUB's kernel for a compact `C^k` slice `S` of a
-  Hausdorff carrier — a `C^n` manifold structure (`n ≤ k`) on the subtype modelled on `Fin d → ℝ`,
-  compact and Hausdorff, with `C^n` inclusion;
-* `injective_mfderiv_val_ofOrder`: the inclusion is an immersion (`k ≠ 0`);
-* `finrank_sliceTangent_singleton`: the tangent space of a point is zero.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -24,8 +14,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   {k : WithTop ℕ∞} {S : Set M} {d : ℕ}
 
-/-- **Input of the W-SUB kernel.** A compact `C^k` slice of a Hausdorff carrier is, through the slice
-charts, a compact Hausdorff `C^n` manifold (`n ≤ k`) modelled on `Fin d → ℝ` with `C^n` inclusion. -/
 theorem wsub_input_ofOrder [T2Space M] (hS : IsEmbeddedSliceOfOrder I k d S) (hSc : IsCompact S)
     {n : WithTop ℕ∞} (hn : n ≤ k) :
     let _ := embeddedSliceChartedSpaceOfOrder hS
@@ -36,7 +24,6 @@ theorem wsub_input_ofOrder [T2Space M] (hS : IsEmbeddedSliceOfOrder I k d S) (hS
   exact ⟨IsManifold.of_le hn, isCompact_iff_compactSpace.mp hSc, inferInstance,
     (contMDiff_val_ofOrder hS).of_le hn⟩
 
-/-- **The inclusion of a `C^k` slice is an immersion** (`k ≠ 0`). -/
 theorem injective_mfderiv_val_ofOrder (hk : k ≠ 0) (hS : IsEmbeddedSliceOfOrder I k d S) (p : S) :
     let _ := embeddedSliceChartedSpaceOfOrder hS
     Injective (mfderiv 𝓘(ℝ, Fin d → ℝ) I (Subtype.val : S → M) p) := by
@@ -58,7 +45,6 @@ theorem injective_mfderiv_val_ofOrder (hk : k ≠ 0) (hS : IsEmbeddedSliceOfOrde
   exact LinearMap.ker_eq_bot.1 hker
 
 omit [FiniteDimensional ℝ E] in
-/-- The tangent space of a point (a `0`-slice of every order `k ≤ ∞`) is zero. -/
 theorem finrank_sliceTangent_singleton [I.Boundaryless] [IsManifold I ∞ M] (x : M) :
     Module.finrank ℝ (sliceTangent I ({x} : Set M) x) = 0 :=
   finrank_sliceTangent_ofOrder (k := ((1 : ℕ∞) : WithTop ℕ∞)) one_ne_zero

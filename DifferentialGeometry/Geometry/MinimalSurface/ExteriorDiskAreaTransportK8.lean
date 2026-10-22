@@ -2,19 +2,6 @@ import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension
 import DifferentialGeometry.Geometry.Measure.Area.Manifold
 import DifferentialGeometry.Geometry.Measure.Area.Riemannian
 
-/-!
-# Smooth 映射下的 disk area comparison（IMS08 kernel，G2，S-A14-KERNEL）
-
-`u` 带 `SmoothDiskExtension U`，`φ` 在 open `V ⊇ range u` 上 smooth，且在 `u` 的 range 附近
-有逐点 metric 不等式 `g₂(dφ w, dφ w) ≤ c * g₁(w, w)`，则
-`riemannianDiskArea g₂ (φ ∘ u) ≤ c * riemannianDiskArea g₁ u`。
-
-不使用全局 Lipschitz（`riemannianDiskArea_comp_le` 要的是 `M₁` 上全局的 edist 比较）：
-逐点 `mfderiv_comp` + `tangentTwoJacobian_le_of_combinations`，再对 `closedBall 0 1` 积分。
-注意方向：`φ^*g₂ ≤ c * g₁` ⇒ `area g₂ (φ ∘ u) ≤ c * area g₁ u`（`c = exp ε` 对应
-`hcomparison` 里的 `Real.exp ε` 因子；metric 比值 `e^{2ε'}` 取 `c = exp (2 * ε')`）。
--/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -28,8 +15,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace M₁] [ChartedSpace E M₁] [IsManifold 𝓘(ℝ, E) ∞ M₁]
   [TopologicalSpace M₂] [ChartedSpace E M₂] [IsManifold 𝓘(ℝ, E) ∞ M₂]
 
-/-- 逐点 density comparison：在 `U z` 处 `g₂(dφ w, dφ w) ≤ c * g₁(w, w)` ⇒
-`riemannianAreaDensity g₂ (φ ∘ U) z ≤ c * riemannianAreaDensity g₁ U z`。 -/
 theorem riemannianAreaDensity_map_le_K8
     (g₁ : SmoothRiemannianMetric 𝓘(ℝ, E) M₁) (g₂ : SmoothRiemannianMetric 𝓘(ℝ, E) M₂)
     {U : ℂ → M₁} {φ : M₁ → M₂} {z : ℂ}
@@ -54,8 +39,6 @@ theorem riemannianAreaDensity_map_le_K8
   rw [Real.sq_sqrt hc.le] at h
   exact h
 
-/-- G2 主定理：`u` 带 `SmoothDiskExtension U`，`φ` 在 open `V ⊇ range u` 上 smooth，
-`range u ⊆ S` 上逐点 `φ^*g₂ ≤ c * g₁` ⇒ `area g₂ v ≤ c * area g₁ u`（`v = φ ∘ u`）。 -/
 theorem riemannianDiskArea_map_le_K8
     (g₁ : SmoothRiemannianMetric 𝓘(ℝ, E) M₁) (g₂ : SmoothRiemannianMetric 𝓘(ℝ, E) M₂)
     {u : C(closedDisk, M₁)} {U : ℂ → M₁} (hU : SmoothDiskExtension (E := E) u U)
@@ -94,7 +77,6 @@ theorem riemannianDiskArea_map_le_K8
     (hφ.mdifferentiableOn (by simp)).mdifferentiableAt (hV.mem_nhds (hrange (hUz z hz)))
   exact riemannianAreaDensity_map_le_K8 g₁ g₂ hUd hφd hc (hmetric _ (hS (hUz z hz)))
 
-/-- 因子取 `Real.exp (2 * ε)` 的形式（metric 比值 `e^{2ε}`、面积比 `e^{2ε}`）。 -/
 theorem riemannianDiskArea_map_le_exp_K8
     (g₁ : SmoothRiemannianMetric 𝓘(ℝ, E) M₁) (g₂ : SmoothRiemannianMetric 𝓘(ℝ, E) M₂)
     {u : C(closedDisk, M₁)} {U : ℂ → M₁} (hU : SmoothDiskExtension (E := E) u U)
@@ -107,17 +89,6 @@ theorem riemannianDiskArea_map_le_exp_K8
     (v : C(closedDisk, M₂)) (hv : ∀ z, v z = φ (u z)) :
     riemannianDiskArea g₂ v ≤ Real.exp (2 * ε) * riemannianDiskArea g₁ u :=
   riemannianDiskArea_map_le_K8 g₁ g₂ hU hV hrange hφ hS (Real.exp_pos _) hmetric v hv
-
-/-- Consumer / non-vacuity：`φ = id`、`g₂ = scaleMetric c g₁` 满足 G2 的 hypotheses，
-得到 `area (c • g) u ≤ c * area g u`（与 `riemannianDiskArea_scaleMetric` 一致）。 -/
-example (g : SmoothRiemannianMetric 𝓘(ℝ, E) M₁) {u : C(closedDisk, M₁)} {U : ℂ → M₁}
-    (hU : SmoothDiskExtension (E := E) u U) {c : ℝ} (hc : 0 < c) :
-    riemannianDiskArea (scaleMetric c hc g) u ≤ c * riemannianDiskArea g u := by
-  refine riemannianDiskArea_map_le_K8 g (scaleMetric c hc g) hU (φ := id) isOpen_univ
-    (subset_univ _) contMDiffOn_id (S := univ) (subset_univ _) hc ?_ u (fun z => rfl)
-  intro p _ w
-  rw [mfderiv_id]
-  exact le_of_eq (scaleMetric_inner c hc g p w w)
 
 end DifferentialGeometry.Geometry
 

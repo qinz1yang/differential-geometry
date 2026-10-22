@@ -1,19 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.F5aApplications
 import DifferentialGeometry.Geometry.Metric.Convergence.Metric.QuadraticBounds
 
-/-!
-# LC57 and LC61, compact branch: one scale, one tail, global sublevels and open balls
-
-Master207A, A:23106 (LC57) and A:23460 (LC61), the branch of a compact model `(N, g, n)`. The maps
-`j i : N → M i` are global (the LC56 exhaustion applied to `N` itself, as in the blueprint), and the
-pullbacks converge to `g` in `C⁰` on `N`. The scale `R ≥ T` is chosen after the model and before the
-index (LC43's diameter condition `2 diam/R + e < 1/5`); then for every family of selected radial
-functions with value error `e` at that scale, one tail has: every radial sublevel `{η i ≤ ρ}`,
-`ρ ≥ 1/5`, is all of `M i`; every open distance ball `B(p_i, ρ R)`, `ρ ≥ 1/5`, is all of `M i`; and
-`j i` is a diffeomorphism `N ≃ M i`. In particular the open balls of LC61 have the smooth type of
-`N` directly, without LC60.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -40,11 +27,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [∀ i, IsRiemannianManifold I (M i)]
   [∀ i, IsContinuousRiemannianBundle E (fun x : M i => TangentSpace I x)]
 
-/-- **LC57 + LC61, compact branch.** For a compact model with global maps whose pullbacks converge
-to `g` in `C⁰`, there is a scale `R > T` such that for every family of radial functions `η i` with
-value error `e < 1/5` relative to `d_{g_i}(p_i, ·)/R` on a tail, one tail has all radial sublevels
-`{η i ≤ ρ}` and all open distance balls `B(p_i, ρ R)`, `ρ ≥ 1/5`, equal to `M i`, and `j i` is a
-diffeomorphism `N ≃ M i`. -/
 theorem exists_scale_eventually_compact_joint_type [CompactSpace N] [Nonempty N]
     [∀ i, ConnectedSpace (M i)] (g : SmoothRiemannianMetric I N) (hNorm : IsMetricNorm g)
     (n : N) (hSeq : ℕ → SmoothRiemannianMetric I N)

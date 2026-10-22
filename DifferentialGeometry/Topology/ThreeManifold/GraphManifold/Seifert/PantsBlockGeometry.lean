@@ -1,43 +1,16 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsGeometry
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockGeometryFlat
 
-/-!
-# Pants blocks are `H² × ℝ`, given the pants identification
-
-Chapter 6, packet K16c. `pantsImage = {(z, u) ∈ ℂ × S¹ | planarFunction 3 z < 0}` is the open
-pants `P₃°` (the interior of `pantsSurface`, `isInteriorPoint_planarSet_iff`) times the circle, an
-open subset of `ℂ × S¹` charted like the flat block's `flatImage`. The identification of the
-quotient `PantsQuotient = (pantsGroup × ℤ)\(H² × ℝ)` of `Seifert/PantsGeometry.lean` with it is
-the named input `PantsQuotientDiffeo`, the `Nonempty` of that diffeomorphism (its proof is the
-fold map of K16d). Given it, `pantsInteriorEquiv` (the interior of the K06b carrier
-`productCarrier 3` is `pantsImage`, `isInteriorPoint_productSet_iff`) and the chosen
-diffeomorphism give `pantsCircleInteriorDiffeo`, and pulling back `pantsQuotientGeometry` gives
-`productPantsInteriorGeometry`. For a product-fibred piece over a `PlanarBase 3`,
-`ProductFibredPiece.pieceDiffeomorph` and `pieceInteriorCongr` (lane K16a,
-`Seifert/BlockGeometryFlat.lean`) transport it to `P.pantsInteriorGeometry`, and for a Seifert
-block with `d.k = 3` to `pantsBlockInteriorGeometry B`; all are of model `.hyperbolicProduct` by
-`rfl` (the `_model` lemmas) and complete by `GeometricStructure.pullback`. No goodness hypothesis
-is used.
-
-Scope: the geometry lives on the interior of the product piece of the block's own torus
-presentation, i.e. on the unfilled pants piece. When the block has fillings
-(`0 < d.fillingCount`), the piece of the ambient torus decomposition is the whole block, whose
-interior also contains the filling solid tori; that case (cone points, K16d and later) is the
-named input `FilledPantsBlockGeometry`: every good open block over `P₃` with fillings and
-`openModelOf = .hyperbolicProduct` carries a geometry of model `.hyperbolicProduct` on its whole
-interior.
--/
-
 set_option autoImplicit false
 
 universe u
 
 noncomputable section
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold GC.Geometry
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Geometry
 open scoped Manifold ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 attribute [local instance] finrank_real_complex_fact'
 
@@ -167,4 +140,4 @@ def FilledPantsBlockGeometry : Prop :=
             (M := W.pieceInterior ⊤)
           G.model = ThurstonModel.hyperbolicProduct
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

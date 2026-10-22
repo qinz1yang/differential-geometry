@@ -15,7 +15,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle Set Filter
 open DifferentialGeometry.Analysis.Convex
@@ -2028,7 +2028,6 @@ variable (hgram : ∀ t : ℝ, t ∈ Set.Icc 0 T → ∀ x : M, ∀ a b : Fin 3,
   movingFrameGramInFrame (metricCompInFrame (I := I) S (fun a x => basisAt x a)) iota t x a b =
   movingFrameGramInFrame (metricCompInFrame (I := I) S (fun a x => basisAt x a)) iota 0 x a b)
 
-
 section Helpers
 
 omit [IsManifold I 2 M] [IsManifold I 3 M] [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] in
@@ -2782,7 +2781,6 @@ private lemma fiberRegion_nabla2_of_algCurvForm
     simpa [vec4, add_assoc] using h
   simpa only [fiberRegion_fin5_cons_eq_cons] using And.intro hanti1 (And.intro hanti2 hbianchi)
 
-
 omit [SigmaCompactSpace M] [I.Boundaryless] in
 private theorem fiberRegion_roughLapRm04_mem_algebraicCurvatureTensorSubmodule
     (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closed 0 T hT.le))
@@ -3101,7 +3099,6 @@ private theorem fiberRegion_pullbackTensorAt_apply
   congr 1
   funext i
   fin_cases i <;> simp [vec4]
-
 
 omit [CompleteSpace E] [IsManifold I 1 M] [IsManifold I 2 M] [IsManifold I 3 M]
   [SigmaCompactSpace M] [T2Space M] in
@@ -4497,7 +4494,6 @@ private theorem radialTransportTensorExtension_regionProjMatrix_eq_conj
   rw [hconj, hmatrixY]
   rfl
 
-
 omit [IsManifold I 3 M] [SigmaCompactSpace M] [NeZero (Module.finrank Real E)]
   [T2Space (TangentBundle I M)] [I.Boundaryless] in
 private theorem fiberRegion_hasFlatSupportSectionsOn
@@ -4772,7 +4768,6 @@ private theorem fiberRegionPropagationOn_of_bundleMaximumPrinciple
 
 end TensorTransport
 
-
 end RadialTransportLinear
 
 omit [I.Boundaryless] in
@@ -4906,14 +4901,13 @@ private theorem curvatureOperatorRegionPropagationOn_of_initial_region_aux
       exact curvatureOperatorRegionPropagationOn_timeShift
         (I := I) (M := M) S hpropShift
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end
 
-
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Curvature.DimensionThree
@@ -5076,6 +5070,6 @@ theorem hamilton_ivey_asymptotic_pinching
   exact hamilton_ivey_asymptotic_pinching_of_curvatureOperatorRegionPropagationOn
     (I := I) (M := M) S hK hdelta hprop
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end

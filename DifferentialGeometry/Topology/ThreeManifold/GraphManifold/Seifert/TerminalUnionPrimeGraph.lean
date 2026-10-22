@@ -1,37 +1,16 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TerminalUnionPrimeRegions
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.VertexGroupInjectiveClosed
 
-/-!
-# The fundamental group of a torus presentation as a graph of groups
-
-Chapter 5 plan P4, tier T2. For a torus presentation `G` of `W` without external tori whose pieces
-have π₁-injective ports and freely indecomposable, non-cyclic fundamental groups, π₁ of `W` is
-freely indecomposable and not cyclic at every basepoint
-(`TorusPresentation.indecomposableNoncyclic_of_vertex`). This is the finite-assembly π₁
-recognition of the plan: π₁ of `W` is assembled from the piece groups one seam at a time, each
-seam an amalgam or an HNN extension over the injective torus group `ℤ × ℤ`, and lane GG's
-`freelyIndecomposable_pushout` and `freelyIndecomposable_hnnExtension` apply at every step.
-
-The induction is that of K09c and K19 over finsets `K` of seams and the open sets `cutOpen K`.
-Its invariant is `RegionFI (cutOpen K)`. For `K = ∅` the set `cutOpen ∅` is homeomorphic to the
-interior of the cut carrier (`cutOpenHomeoInterior`), in which every piece interior is clopen,
-and a piece interior is homotopy equivalent to its piece (X4), so the vertex hypothesis applies
-(`regionFI_cutOpen_empty`). Adding a seam `j` (`regionFI_insert`) glues its collar, whose group is
-`ℤ × ℤ` (`regionFI_seamCollar`), to the path components `A`, `B` of `cutOpen K` met by its two
-halves: by the HNN step when `A = B`, by two amalgam steps otherwise; every other path component
-of `cutOpen K` stays clopen in `cutOpen (insert j K)`. The seam levels are injective by K09c.
--/
-
 set_option autoImplicit false
 
 noncomputable section
-open CategoryTheory DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint
-open GC.GraphManifold DifferentialGeometry.Topology.VanKampen
+open CategoryTheory DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.VanKampen
 open scoped Topology ContinuousMap
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 theorem isClopen_preimage_pathComponentIn {M : Type u} [TopologicalSpace M]
     [LocallyPathConnectedSpace M] {O : Set M} (hO : IsOpen O) (x : M) :
@@ -310,7 +289,7 @@ theorem bijective_pieceInteriorToCutOpen (hext : G.externalCount = 0)
     ContinuousMap.ext fun z => Subtype.ext (G.cutOpenRetract_cutMap hext z.2.2
       (G.cutMap_mem_cutOpen_empty z.2.2))
   have hb := bijective_inclusion_of_isClopen hPI hcl x
-  rw [← he, GC.Topology.fundamentalGroup_map_comp, MonoidHom.coe_comp] at hb
+  rw [← he, DifferentialGeometry.Topology.fundamentalGroup_map_comp, MonoidHom.coe_comp] at hb
   exact (Function.Bijective.of_comp_iff' (bijective_map_homeomorph _ _) _).mp hb
 
 theorem regionFI_cutOpen_empty (hext : G.externalCount = 0)
@@ -347,4 +326,4 @@ theorem indecomposableNoncyclic_of_vertex (hext : G.externalCount = 0)
 
 end TorusPresentation
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

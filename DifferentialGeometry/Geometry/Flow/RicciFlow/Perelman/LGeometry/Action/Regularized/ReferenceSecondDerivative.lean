@@ -4,7 +4,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Re
 import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.AccelerationPairing
 
 noncomputable section
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 open Filter Set MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -114,4 +114,4 @@ theorem deriv_deriv_lRegularizedAction_div_le_of_reference_norm_bounds
       (Real.sqrt Λ * (L + A * B ^ 2) * V) / (2 * b) := by
     exact (le_abs_self _).trans hpair
   exact _root_.add_le_add hindexDiv hpairLe
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

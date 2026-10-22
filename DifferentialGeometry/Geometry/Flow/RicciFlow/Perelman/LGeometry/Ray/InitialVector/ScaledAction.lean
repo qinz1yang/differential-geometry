@@ -6,7 +6,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bornology Bundle Set MeasureTheory
 open scoped ContDiff Manifold Topology
@@ -220,4 +220,4 @@ theorem isBounded_range_initialVector_of_lRegularizedAction_le_mul_parameter
   obtain ⟨n, rfl⟩ := hz
   simpa only [Metric.mem_closedBall, dist_zero_right] using hnorm n
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

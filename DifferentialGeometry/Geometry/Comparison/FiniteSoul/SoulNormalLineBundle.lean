@@ -1,23 +1,5 @@
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulPlaneCylinder
 
-/-!
-# The surface is the normal bundle of its soul (dimension-two LFR21 output, no orientation)
-
-Package CM-S (finite soul), lane CMS-T, part C5. Same soul hypotheses as
-`FiniteSoul/SoulPlaneCylinder.lean` (the output shape of S-SOUL2), but WITHOUT an orientation:
-
-* `NormalLineBundle.fiberScale`: the fibrewise scaling `[t, h] ↦ [t, s h]` of the normal line
-  bundle `(ℝ × ℝ) / ((t + 1, h) ∼ (t, σ h))`, jointly continuous, with `|s h| = |s| |h|`.
-* `exists_homeomorph_normalLineBundle_of_closedGeodesic_soul`: a simple closed unit geodesic soul
-  of a surface gives `F : NormalLineBundle σ ≃ₜ M` (`σ` the holonomy of a continuous unit normal
-  `ν`), calibrated by `d_S(F q) = |q|`, equal to the normal exponential
-  `[t, h] ↦ exp_{γ(ℓ t)}(h ν(ℓ t))` on a uniform tube and sending the zero section onto `S`
-  (σ = −1 is the open Möbius band, σ = 1 the cylinder).
-* `exists_homeomorph_tangentSpace_exp_of_point_soul`: a point soul gives `F : T_x M ≃ₜ M`,
-  calibrated and equal to `exp_x` on a uniform ball.
-* `nonempty_homeomorph_plane_or_normalLineBundle_of_soul`: S6 without orientation.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -31,7 +13,6 @@ namespace NormalLineBundle
 
 variable (σ : ℤˣ)
 
-/-- **Fibrewise scaling** `[t, h] ↦ [t, s h]` (well defined: it commutes with the deck action). -/
 def fiberScale (s : ℝ) : NormalLineBundle σ → NormalLineBundle σ :=
   Quotient.lift (fun z : NormalCover σ => mk σ (NormalCover.time σ z) (s * NormalCover.fiber σ z))
     (by
@@ -73,8 +54,6 @@ theorem fiberScale_fiberScale (s t : ℝ) (q : NormalLineBundle σ) :
     mk σ (NormalCover.time σ z) (s * t * NormalCover.fiber σ z)
   rw [mul_assoc]
 
-/-- **The model half-band product of the normal line bundle**:
-`{|q| = a} × [a, ∞) ≃ₜ {|q| ≥ a}` by fibrewise scaling. -/
 theorem exists_halfBand_product {a : ℝ} (ha : 0 < a) :
     ∃ e : ({q : NormalLineBundle σ // fiberAbs σ q = a} × Ici a) ≃ₜ
         {q : NormalLineBundle σ // fiberAbs σ q ∈ Ici a},
@@ -96,9 +75,6 @@ attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddC
 
 variable {r : ℕ∞}
 
-/-- **A closed-geodesic soul, no orientation** (dimension-two LFR21 output): the surface is
-homeomorphic to the normal line bundle of its soul, by a calibrated homeomorphism that is the
-normal exponential map on a uniform tube and sends the zero section onto the soul. -/
 theorem exists_homeomorph_normalLineBundle_of_closedGeodesic_soul [SigmaCompactSpace M]
     [CompleteSpace M]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
@@ -158,8 +134,6 @@ theorem exists_homeomorph_normalLineBundle_of_closedGeodesic_soul [SigmaCompactS
   · rw [hFtube t h hh]
     exact hFexp t h
 
-/-- **A point soul, with the exponential map** (any dimension): `F : T_x M ≃ₜ M`, calibrated by
-`d_x(F v) = |v|_{g_x}` and equal to `exp_x` on a uniform `g_x`-ball. -/
 theorem exists_homeomorph_tangentSpace_exp_of_point_soul [NeZero (Module.finrank ℝ E)]
     [SigmaCompactSpace M] [CompleteSpace M]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
@@ -202,8 +176,6 @@ theorem exists_homeomorph_tangentSpace_exp_of_point_soul [NeZero (Module.finrank
   rw [hFT v hlt hv]
   exact (hΦ v (hmem v hlt)).1
 
-/-- **S6 without orientation**: a point soul gives the plane; a simple closed geodesic soul gives
-the normal line bundle of holonomy `σ` (cylinder for `σ = 1`, open Möbius band for `σ = −1`). -/
 theorem nonempty_homeomorph_plane_or_normalLineBundle_of_soul [SigmaCompactSpace M]
     [CompleteSpace M]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))

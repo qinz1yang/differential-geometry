@@ -1,21 +1,15 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.SurgeryExteriorLeft
 
-/-!
-# CP1-D8 (G4): the left side of a surgery time (Q5)
-
-Main theorem `hresLeft_CPD8`.
--/
-
 set_option autoImplicit false
 noncomputable section
-open Set Filter Topology Manifold DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint
+open Set Filter Topology Manifold DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology GC.LongTime
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {K : ℕ} {slices : ℕ → RegularSlice F.observation}
 
 theorem hresLeft_CPD8 {L : LateCutFamily F K slices}
@@ -34,7 +28,7 @@ theorem hresLeft_CPD8 {L : LateCutFamily F K slices}
     exists_smoothWindow_CPD7 L.cores hτ (fun j => range (E.truncation j).inclusion) hcomp hdom
   obtain ⟨ε0, hε0, hball⟩ := Metric.isOpen_iff.mp hJo τ.1 hτJ
   by_cases hevN : ∀ k, (F.observation.history N).time k ≠ τ.1
-  · -- no event of the `N`-th history at `τ`: the smooth window works on both sides
+  ·
     obtain ⟨δ, hδ, hconst⟩ := exists_const_activeStage_CPD7 (F.observation.history N)
       (hJh τ.1 hτJ).1 (hJh τ.1 hτJ).2 hevN
     refine ⟨min δ ε0, lt_min hδ hε0, fun s hs1 hs2 => ?_⟩
@@ -50,7 +44,7 @@ theorem hresLeft_CPD8 {L : LateCutFamily F K slices}
         (e : C(E.region s.1, E.region τ.1)).comp (portLoopRegionMap_CPD3 E i q s.1 s.2) :=
       ContinuousMap.ext fun z => (he i q z).symm
     rw [this, kernel_comp_homeomorph]
-  · -- `τ = time (j + 1)` is an event time of the `N`-th history
+  ·
     push Not at hevN
     obtain ⟨k, hk⟩ := hevN
     have hτ0 : 0 < τ.1 := L.cores.start_pos.trans hτ
@@ -97,7 +91,6 @@ theorem hresLeft_CPD8 {L : LateCutFamily F K slices}
     have hcastQ : ∀ i' y, y ∈ U i' →
         Φq ((D i').z (τ.1, y)) = cτ (L.cores.map i' τ.1 hτ' y) := fun i' y hy =>
       agrees_cast_CPD8 T (D i').toLocalDatum_CPD6 hτJ hy hact_q hq1 hq2
-    -- the region at time `s`, transported to the stage `j`
     have : Nonempty (TorusIdx_LTP1 E.truncation) := ⟨⟨i, q⟩⟩
     obtain ⟨σ, -, -, -, hAc, -⟩ := exists_bicollar_of_exterior_LTP1 E s.1 s.2
     let OP : Set (H.stage j.castSucc).Carrier := cs '' (E.region s.1)ᶜ
@@ -110,7 +103,6 @@ theorem hresLeft_CPD8 {L : LateCutFamily F K slices}
     let hA : ↥(E.region s.1) ≃ₜ ↥OPᶜ :=
       (cs.image (E.region s.1)).trans (Homeomorph.setCongr hOPc.symm)
     haveI : LocallyPathConnectedSpace ↥OPᶜ := hA.locallyPathConnectedSpace
-    -- the cusp torus in the survivor domain
     let cz : C(Torus, (L.cores.model i).Carrier) :=
       ⟨fun z => (E.truncation i).cuspMap q (z, halfZero), continuous_cuspZero_CPD8 E i q⟩
     have hczr : ∀ z, ∃ c : (E.truncation i).core.Carrier, cz z = (E.truncation i).inclusion c :=
@@ -161,7 +153,6 @@ theorem hresLeft_CPD8 {L : LateCutFamily F K slices}
     have hk1 : (FundamentalGroup.map uC x).ker =
         (FundamentalGroup.map (portLoopRegionMap_CPD3 E i q s.1 s.2) x).ker :=
       ker_comp_image_CPD8 cs (E.region s.1) OPᶜ hOPc.symm _ uC (fun z => rfl) x
-    -- the ambient isotopy in the stage `j + 1`
     obtain ⟨Θ, hΘ⟩ := exists_ambient_stage_CPD8 E N Fs Ls hFL J U D hJo hJstart hJord hUo hSU hUd
       hJh hst s.1 τ.1 hsJ hτJ hs2.le j.succ hq1 hq2
     let gh : (H.stage j.succ).Carrier ≃ₜ (postStage T τ.1).Carrier := Θ.trans cτ.symm
@@ -220,4 +211,4 @@ theorem hresLeft_CPD8 {L : LateCutFamily F K slices}
     rw [← hk1, hk2]
     exact key
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

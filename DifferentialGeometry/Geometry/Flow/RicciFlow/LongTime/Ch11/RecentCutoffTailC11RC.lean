@@ -6,36 +6,14 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryRest
 
 set_option autoImplicit false
 
-/-!
-# S-CH11-REPROVE-C (G2)：S9 的 prefix 传递与 tail induction
-
-reference：astra `SH/PreparedSpatialRecentCutoff.lean:49–95`（`nominal_bound_of_samePresentation`、
-`record_bound_of_prefix`）、`:104–128`（`tail_records_bound`、`radius_eq_on_activation_band`）与
-`SH/PreparedSpatialSurgeryDecay.lean:17–40`（`event_samePresentation_of_prefix`）。astra 的版本
-都挂在 `PreparedSpatialChain S` 上（gating 文件永久 reference-only）；这里改成**对任意 full-state
-族**的显式 binder 引理：
-
-* `Hs : ℕ → ObservedHistory`（full histories）、`ps : ℕ → CutoffParameters`、
-  `recs m i : GeometricCutoffRecord (Hs m) i (ps m)`；
-* `hpref`（相邻 full history 互为 prefix）、`hpres`（旧事件的 selected nominal-radius 函数被
-  保留，只用 `nominalRadius` 一个分量）、`hrecent`（第 `k+1` 个 state 上晚于 `Hs k` horizon 的新
-  事件有 `nominalRadius ≤ (1/(k+2))·r (k+1)`，即 astra `PreparedSpatialSuccessor.recent_records`）、
-  `r` 的单调性（`radius_le`）——都是性质，不是新结构。
-
-结论 `tail_records_bound_C11RC`：对所有 `m ≥ k+1`，`Hs m` 里晚于 `Hs k` horizon 的事件仍有同一
-上界 `(1/(k+2))·r (k+1)`。`neckRadius_band_C11RC` 是参数侧的对偶：activation band 内后继参数的
-`neckRadius` 都等于 `r (k+1)`。
--/
-
 noncomputable section
 
-open Set DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open Set DifferentialGeometry.RicciFlow.Surgery.Topology
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- presentation 先确定真正的 nonempty-tubes witness 的定义域，再用 nominal-radius 函数的 `HEq`。 -/
 theorem nominal_bound_of_samePresentation_C11RC
     {P Q P' Q' : OrientedThreeStage.{u}} {a s a' s' bound : ℝ}
     {E : MetricCutCapEvent P Q a s} {F : MetricCutCapEvent P' Q' a' s'}
@@ -56,13 +34,11 @@ theorem nominal_bound_of_samePresentation_C11RC
   cases eq_of_heq hf
   exact hbound
 
-/-- prefix 关系保持事件数。 -/
 theorem eventCount_le_of_isPrefixOf_C11RC {H J : ObservedHistory.{u}}
     (hp : H.IsPrefixOf J) : H.eventCount ≤ J.eventCount := by
   rw [← hp.presentation.count_eq]
   exact Nat.le_of_lt_succ (J.activeStage _).isLt
 
-/-- prefix 按真实 index 与 presentation 识别被保留的事件。 -/
 theorem event_samePresentation_of_prefix_C11RC
     {H J : ObservedHistory.{u}} (hp : H.IsPrefixOf J)
     (hn : H.eventCount ≤ J.eventCount) (i : Fin H.eventCount) :
@@ -81,7 +57,6 @@ theorem event_samePresentation_of_prefix_C11RC
     exact h
   exact key _ hi hE
 
-/-- 在旧 horizon 之前到达的事件就是真实的旧事件，带有同一个 selected nominal-radius 函数。 -/
 theorem record_bound_of_prefix_C11RC
     {H J : ObservedHistory.{u}} {pH pJ : CutoffParameters}
     (old : ∀ i : Fin H.eventCount, GeometricCutoffRecord H i pH)
@@ -113,9 +88,6 @@ theorem record_bound_of_prefix_C11RC
   exact nominal_bound_of_samePresentation_C11RC hE _ _ hnom
     (hbound j (by rw [← hE.eventTime_eq]; exact hafter))
 
-/-- **tail induction**：第 `k+1` 个 state 上晚于 `Hs k` horizon 的新事件带着上界
-`(1/(k+2))·r (k+1)`；之后每个 state `m ≥ k+1` 里同一批物理事件、同一个 nominal-radius 函数仍
-满足它（旧事件靠 prefix 传递，新事件靠更小的 reserve 与 `r` 的单调性）。 -/
 theorem tail_records_bound_C11RC
     {Hs : ℕ → ObservedHistory.{u}} {ps : ℕ → CutoffParameters}
     (recs : ∀ m (i : Fin (Hs m).eventCount), GeometricCutoffRecord (Hs m) i (ps m))
@@ -143,8 +115,6 @@ theorem tail_records_bound_C11RC
       exact hnew.trans (mul_le_mul (cutoffFactor_antitone_C11RC hkm')
         (hr_anti (Nat.succ_le_succ hkm')) (hr_nonneg _) (by positivity))
 
-/-- 参数侧：后继参数在 activation 之前保持旧 `neckRadius`、之后取新 radius，所以第 `k` 个 band
-`(activation k, activation (k+1)]` 内，所有 `m ≥ k+1` 的 `neckRadius` 都等于 `r (k+1)`。 -/
 theorem neckRadius_band_C11RC (ps : ℕ → CutoffParameters) (r : ℕ → ℝ)
     (hbefore : ∀ m t, t ≤ activation_C11RC m →
       (ps (m + 1)).neckRadius t = (ps m).neckRadius t)
@@ -157,8 +127,6 @@ theorem neckRadius_band_C11RC (ps : ℕ → CutoffParameters) (r : ℕ → ℝ)
   | succ m hkm ih =>
     exact (hbefore m t (hright.trans (activation_strictMono_C11RC.monotone hkm))).trans ih
 
-/-- 对角参数 `q`（在 `[0, n]` 上与 `ps (n+1)` 相容，astra tuple 的 `hpref` 条款）在 band 内取
-`r (k+1)`。 -/
 theorem neckRadius_band_of_compat_C11RC (q : CutoffParameters) (ps : ℕ → CutoffParameters)
     (r : ℕ → ℝ)
     (hbefore : ∀ m t, t ≤ activation_C11RC m →
@@ -174,4 +142,4 @@ theorem neckRadius_band_of_compat_C11RC (q : CutoffParameters) (ps : ℕ → Cut
   exact neckRadius_band_C11RC ps r hbefore hafter k (Nat.ceil t + 1)
     (Nat.succ_le_succ hkceil) hleft hright
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

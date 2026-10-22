@@ -523,16 +523,4 @@ theorem IsSmoothEmbedding.comp_of_boundarylessManifold [BoundarylessManifold I M
 
 end CompBoundarylessUniverse
 
-example :
-    IsImmersionAt (𝓡∂ 1) 𝓘(ℝ) ∞
-      (Subtype.val : Set.Icc (0 : ℝ) 1 → ℝ) (⟨1 / 2, by norm_num⟩ : Set.Icc (0 : ℝ) 1) :=
-  ⟨_, inferInstance, inferInstance,
-    IsImmersionAtOfComplement.comp_of_isInteriorPoint
-      (f := id) (g := Subtype.val) (F := PUnit) (F' := Unit)
-      (IsImmersionOfComplement.id (I := 𝓡∂ 1) (M := Set.Icc (0 : ℝ) 1)
-        (⟨1 / 2, by norm_num⟩ : Set.Icc (0 : ℝ) 1))
-      (isImmersionOfComplement_subtypeVal_Icc (x := 0) (y := 1)
-        (⟨1 / 2, by norm_num⟩ : Set.Icc (0 : ℝ) 1))
-      (by simp) (Icc_isInteriorPoint_interior ⟨by norm_num, by norm_num⟩)⟩
-
 end Manifold

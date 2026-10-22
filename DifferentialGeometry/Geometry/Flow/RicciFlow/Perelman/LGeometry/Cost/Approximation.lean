@@ -8,7 +8,7 @@ open Bundle Set
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -77,4 +77,4 @@ theorem exists_lRegularizedAction_lt_of_lCost_lt_of_preconnected
       (Manifold.riemannianEDist_lt_top (I := I) x y) (Real.sqrt_pos.2 htau)
   exact ⟨alpha, halpha, ha, hb⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

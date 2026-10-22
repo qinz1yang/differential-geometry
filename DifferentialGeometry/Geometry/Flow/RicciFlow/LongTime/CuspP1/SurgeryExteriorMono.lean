@@ -1,24 +1,16 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.ExteriorWindowMain
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.ExteriorKernel
 
-/-!
-# CP1-D8 (G5a): monotonicity of the exterior kernel from local data
-
-Real induction: right-local equality (D7), non-surgery two-sided equality (D7), left inclusion at
-surgery times (`hresLeft`), right equality at the boundary time (`hresBoundary`) give
-`ker_s ⊆ ker_t` for `E.start ≤ s ≤ t`.
--/
-
 set_option autoImplicit false
 noncomputable section
-open Set Filter Topology DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint
+open Set Filter Topology DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology GC.LongTime
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {K : ℕ} {slices : ℕ → RegularSlice F.observation}
 
 theorem hmono_of_residual_CPD8 {L : LateCutFamily F K slices}
@@ -43,14 +35,12 @@ theorem hmono_of_residual_CPD8 {L : LateCutFamily F K slices}
     (FundamentalGroup.map (portLoopRegionMap_CPD3 E i q r hr) x).ker
   let S : Set ℝ := {r | ∀ hr : E.start ≤ r, kr s hs ≤ kr r hr}
   have hcs : L.cores.start ≤ E.start := E.after_cores
-  -- extract metric balls from filter statements on the subtype
   have hball : ∀ (τ : Ici E.start) (P' : Ici E.start → Prop), (∀ᶠ r in 𝓝 τ, P' r) →
       ∃ ε : ℝ, 0 < ε ∧ ∀ r : Ici E.start, |r.1 - τ.1| < ε → P' r := by
     intro τ P' h
     rw [Metric.eventually_nhds_iff] at h
     obtain ⟨ε, hε, h⟩ := h
     exact ⟨ε, hε, fun r hr => h (by rw [Subtype.dist_eq, Real.dist_eq]; exact hr)⟩
-  -- Claim L: local inclusion into the value at `r > E.start`
   have hL : ∀ (r : Ici E.start), E.start < r.1 → ∃ ε : ℝ, 0 < ε ∧ ∀ r' : Ici E.start,
       |r'.1 - r.1| < ε → kr r'.1 r'.2 ≤ kr r.1 r.2 := by
     intro r hr
@@ -64,7 +54,6 @@ theorem hmono_of_residual_CPD8 {L : LateCutFamily F K slices}
       rcases le_or_gt r.1 r'.1 with h | h
       · exact (h₁ r' h (by linarith [hr'.2, min_le_left ε₁ ε₂])).le
       · exact h₂ r' (by linarith [hr'.1, min_le_right ε₁ ε₂]) h
-  -- Claim R: right equality at every `r ≥ E.start`
   have hR : ∀ (r : Ici E.start), ∃ ε : ℝ, 0 < ε ∧ ∀ r' : Ici E.start, r.1 ≤ r'.1 →
       r'.1 < r.1 + ε → kr r'.1 r'.2 = kr r.1 r.2 := by
     intro r
@@ -105,4 +94,4 @@ theorem hmono_of_residual_CPD8 {L : LateCutFamily F K slices}
   have := hclosed.Icc_subset_of_forall_mem_nhdsWithin hsS hstep
   exact this ⟨hst, le_rfl⟩ (hs.trans hst)
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

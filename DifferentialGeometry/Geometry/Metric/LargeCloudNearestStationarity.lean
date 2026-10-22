@@ -1,13 +1,11 @@
 import DifferentialGeometry.Geometry.Metric.LargeCloudNormalProjectorExamples
 import DifferentialGeometry.Topology.Manifold.NearestPointStationarity
 
-/-! Actual residual orthogonality for every point of the unchanged two-centre nearest map. -/
-
 set_option autoImplicit false
 noncomputable section
-open Set Metric DifferentialGeometry.Analysis GC.MetricGeometry
+open Set Metric DifferentialGeometry.Analysis DifferentialGeometry.MetricGeometry
 open scoped BigOperators ContDiff Manifold
-namespace GC.MetricGeometry.NearestJetsExamples
+namespace DifferentialGeometry.MetricGeometry.NearestJetsExamples
 
 theorem two_center_cloud_has_actual_nearest_stationarity :
     dist (center false) (center true) = 1 ∧
@@ -68,4 +66,4 @@ theorem two_center_cloud_has_actual_nearest_stationarity :
     hW, cs, hcs, hemb, q, hq, hnearest, hbounds, hjets, hnormal, ?_⟩
   exact nearestMap_residual_mem_actual_normal _ q hemb (fun z => (hnearest z).1)
 
-end GC.MetricGeometry.NearestJetsExamples
+end DifferentialGeometry.MetricGeometry.NearestJetsExamples

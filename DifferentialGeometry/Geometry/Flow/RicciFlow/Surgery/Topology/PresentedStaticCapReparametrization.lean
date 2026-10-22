@@ -8,7 +8,7 @@ noncomputable section
 open Set Function Manifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -130,7 +130,6 @@ variable (H : ObservedHistory.{u}) (i : Fin H.eventCount)
   (hretained : ∀ x, (H.event i).transition.trace.presentation (K.coreInclusion (point x)) =
     Sum.inl (inclusion (S.retained x)))
 
-
 def PresentedStaticCap.ofReparametrizedCapping : PresentedStaticCap H i fixed D m η b :=
   MetricCutCapEvent.PresentedStaticCap.ofReparametrizedCapping (H.event i) b S K B a hboundary hK A hB inclusion hinc hmetric hattach hcap point hpoint hretained
 
@@ -147,4 +146,4 @@ def PresentedStaticCap.ofReparametrizedCapping : PresentedStaticCap H i fixed D 
 @[simp] theorem PresentedStaticCap.ofReparametrizedCapping_retained_point (x : neckRetainedCollar δ) :
     ((PresentedStaticCap.ofReparametrizedCapping H i b S K B a hboundary hK A hB inclusion hinc hmetric hattach hcap point hpoint hretained).retainedPoint x).val = point x := rfl
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

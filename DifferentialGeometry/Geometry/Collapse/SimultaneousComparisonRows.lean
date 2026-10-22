@@ -2,39 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.SimultaneousAnnularStrainers
 import DifferentialGeometry.Geometry.Collapse.EdgeNearestDirections
 import DifferentialGeometry.Geometry.Collapse.SimultaneousCircleProduction
 
-/-!
-# The comparison tiers of F8 in their row forms: LCP03, LCP05, LPA03
-
-Blueprint `master207A.tex`, Section "written comparison consumers" (A:29964–30260) and
-"simultaneous local production" (A:30298–30440). The inputs of these rows now exist in the tree; the
-rows are assembled here with the blueprint's quantifier order.
-
-* `lcp03_original_radial_calibration` (**LCP03**, A:30063): LC69 with the ORIGINAL centre `p`, LC65's
-  original constants (`δσ` explicit, curvature `-(1/60)²` on `B(p, 400)`), and the chosen outward
-  point `z`: for EVERY point `x` of a minimizing segment from `q` to `z` (`t = d(q, x) ∈ (0, D]`),
-  `0 ≤ D + t - d(p, x) < 2t(1 - cos θ)`; at every scale `λ > 0` (no upper bound, no `λδ` term)
-  `λt - 2λt(1 - cos θ) < u(x) ≤ λt` with `u = λ(d(p, ·) - d(p, q))`; and on EVERY inward prefix
-  (`d(q, x) + d(x, p) = d(q, p)`) `u(x) = -λ d(q, x)` exactly. From X77's
-  `exists_simultaneous_original_annular_strainers` (whose comparison input is the eight-ball theorem
-  applied to the sectional bound, not AC02).
-* `lcp05_edge_nearest_directions` (**LCP05**, A:30177): ALL conclusions of LFR25 — (LFR25.2) on
-  `B(p, 70Δ)`, and (LFR25.3), (LFR25.4) at every `x ∈ B(p, 30Δ)` with `Δ/2 ≤ d_A(x) ≤ 12Δ`, for EVERY
-  nearest direction and EVERY minimizing direction to the outward point — under the ORIGINAL
-  coarse-border hypotheses, `0 < τ < 10⁻⁴`, and `sec ≥ -κ²` on `B(p, 1000Δ)` with `κΔ ≤ 1/100` (the
-  LFR25 hypotheses). The hinge comparison is the proved Riemannian one
-  (`coarseBorder_nearest_directions`, W4-F7d1).
-* `lpa03_circle_tolerance_precedes_noncollapse` (**LPA03**, A:30408): ONE `a₂ > 0` such that the metric
-  tested-residual bound holds for all `σ, β < a₂` (`exists_simultaneous_circle_residual_threshold`)
-  AND, for every coordinate quality `γ`, a `β₀ ≤ a₂` for which every actual `(2, β)`-splitting with
-  `β ≤ β₀` and `sec ≥ -β²` on `B(q, β⁻¹)` gives the smooth circle packet of LFR07/LC83 (X77's
-  `exists_early_simultaneous_circle_packet_parameters`). Both choices precede every manifold, hence
-  `w'`, `v_*` and `𝒜`.
-
-LCP02 is X77's `exists_simultaneous_original_annular_strainers` verbatim and LPA01 is X77's
-`eventually_simultaneous_analytic_data` / `eventually_exists_simultaneous_analytic_scale` /
-`eventually_simultaneous_common_test_range`; no new declaration is needed for them.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -45,7 +12,7 @@ open DifferentialGeometry.Topology.Ehresmann
 open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
-open GC.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
+open DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
 open DifferentialGeometry.Geometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -63,7 +30,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-/-- **LCP03.** See the module docstring. -/
 theorem lcp03_original_radial_calibration {σ : ℝ} (hσ : 0 < σ) (hσone : σ < 1) :
     ∃ θ : ℝ, 0 < θ ∧ θ ≤ 1 ∧
       let δσ := min (1 / 600 : ℝ) (min (1 / 60) ((1 - cos θ) / 600))
@@ -117,7 +83,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
-/-- **LCP05.** See the module docstring. -/
 theorem lcp05_edge_nearest_directions (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm g) {Q : M → WithLp 2 (ℝ × ℝ)} {p : M} {A : Set M} {Δ τ κ : ℝ}
     (hΔ : 0 < Δ) (hτ : 0 < τ) (hτsmall : τ < 1 / 10000) (hQp : Q p = 0)
@@ -148,7 +113,6 @@ theorem lcp05_edge_nearest_directions (g : SmoothRiemannianMetric I M)
 
 end Edge
 
-/-- **LPA03.** See the module docstring. -/
 theorem lpa03_circle_tolerance_precedes_noncollapse :
     ∃ a₂ : ℝ, 0 < a₂ ∧ a₂ < 1 / 10 ∧
       (∀ (Z : Type u) [MetricSpace Z] (z : Z)

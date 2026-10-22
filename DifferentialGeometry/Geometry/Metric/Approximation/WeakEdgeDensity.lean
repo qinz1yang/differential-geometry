@@ -3,7 +3,7 @@ import DifferentialGeometry.Geometry.Metric.Approximation.MarkedModelHeight
 
 set_option autoImplicit false
 open Set Metric
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 private theorem nearby_of_model_border_lifts {X Y : Type*} [MetricSpace X] [MetricSpace Y]
     {p z : X} {o o₀ : Y} {e Δ : ℝ} {Λ : NNReal} {ρ : X → ℝ} {P : X → Prop}
@@ -119,4 +119,4 @@ theorem exists_strong_edge_near_weak_ray_model {o : Ici (0 : ℝ)}
   refine ⟨a, ?_, hed, hclose⟩
   linarith only [hrad, ht, ho, heprec, hΔ]
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

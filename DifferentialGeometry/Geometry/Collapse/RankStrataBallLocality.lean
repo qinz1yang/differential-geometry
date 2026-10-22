@@ -1,31 +1,13 @@
 import DifferentialGeometry.Geometry.Metric.Approximation.SplittingRank
 import DifferentialGeometry.Geometry.Collapse.RankStrata
 
-/-!
-# Ball locality of Kleiner–Lott maps and splitting ranks (lane BDRY-1)
-
-A `KleinerLottApprox p q δ` constrains its map only on `B(p, δ⁻¹)`. Hence:
-
-* `KleinerLottApprox.pullback_BDRY1`: a `δ`-map at `p` pulls back along any map `φ` with
-  `φ p' = p` that preserves distances on `B(p', δ⁻¹)` and covers `B(p, δ⁻¹)`;
-* `ballIsometry_mono_BDRY1`, `ballIsometry_symm_BDRY1`: ball isometries restrict to smaller radii
-  and invert (`invFunOn`);
-* `hasEuclideanSplitting_of_ballIsometry_BDRY1`, `splittingRank_eq_of_ballIsometry_BDRY1`: the
-  splitting rank at a point depends only on the ball of radius `max_k (β k)⁻¹`;
-* `rescale_inv_ball_BDRY1`, `scaledSplittingRank_eq_of_ballIsometry_BDRY1`: the scaled rank
-  (`scaledSplittingRank`, LC16) depends only on the ball of radius `R ρ(p)`, `R ≥ (β k)⁻¹`.
-
-Used for the boundary carrier (LC88 / BCP04: ranks of the interior completion agree with the ranks
-of the carrier away from the boundary) and usable for any localisation of the strata.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Metric Function
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 universe u u' v
 
@@ -33,8 +15,6 @@ section BallLocality
 
 variable {X : Type u} {X' : Type u'} {Y : Type v} [MetricSpace X] [MetricSpace X'] [MetricSpace Y]
 
-/-- **Ball locality of Kleiner–Lott maps.** A `δ`-map at `p` pulls back along any map `φ` sending
-`p'` to `p` that preserves distances on `B(p', δ⁻¹)` and covers `B(p, δ⁻¹)`. -/
 def KleinerLottApprox.pullback_BDRY1 {p : X} {q : Y} {δ : ℝ} (f : KleinerLottApprox p q δ)
     (φ : X' → X) {p' : X'} (hp : φ p' = p)
     (hdist : ∀ x ∈ ball p' δ⁻¹, ∀ y ∈ ball p' δ⁻¹, dist (φ x) (φ y) = dist x y)
@@ -56,8 +36,6 @@ def KleinerLottApprox.pullback_BDRY1 {p : X} {q : Y} {δ : ℝ} (f : KleinerLott
     rw [image_comp]
     exact image_mono honto
 
-/-- A map preserving distances on `B(p', R)`, sending `p'` to `p` and `B(p', R)` onto `B(p, R)`,
-restricts to the same properties on every smaller concentric ball. -/
 theorem ballIsometry_mono_BDRY1 (φ : X' → X) {p' : X'} {p : X} (hp : φ p' = p) {R r : ℝ}
     (hrR : r ≤ R)
     (hdist : ∀ x ∈ ball p' R, ∀ y ∈ ball p' R, dist (φ x) (φ y) = dist x y)
@@ -72,7 +50,6 @@ theorem ballIsometry_mono_BDRY1 (φ : X' → X) {p' : X'} {p : X} (hp : φ p' = 
   rw [mem_ball, ← hdist x hx p' hpR, hp]
   exact hz
 
-/-- Euclidean splittings at `p` pull back along a ball isometry of radius `R ≥ ε⁻¹`. -/
 theorem hasEuclideanSplitting_of_ballIsometry_BDRY1 (φ : X' → X) {p' : X'} {p : X}
     (hp : φ p' = p) {R : ℝ}
     (hdist : ∀ x ∈ ball p' R, ∀ y ∈ ball p' R, dist (φ x) (φ y) = dist x y)
@@ -82,8 +59,6 @@ theorem hasEuclideanSplitting_of_ballIsometry_BDRY1 (φ : X' → X) {p' : X'} {p
   obtain ⟨hd, ho⟩ := ballIsometry_mono_BDRY1 φ hp hεR hdist honto
   exact ⟨Y, mY, q, ⟨f.pullback_BDRY1 φ hp hd ho⟩⟩
 
-/-- The inverse direction of a ball isometry: `invFunOn φ (B(p', R))` is a ball isometry from
-`B(p, R)` onto `B(p', R)`. -/
 theorem ballIsometry_symm_BDRY1 [Nonempty X'] (φ : X' → X) {p' : X'} {p : X} (hp : φ p' = p) {R : ℝ}
     (hR : 0 < R)
     (hdist : ∀ x ∈ ball p' R, ∀ y ∈ ball p' R, dist (φ x) (φ y) = dist x y)
@@ -109,9 +84,6 @@ theorem ballIsometry_symm_BDRY1 [Nonempty X'] (φ : X' → X) {p' : X'} {p : X} 
   · rw [← hdist _ (hmem x hx).1 _ (hmem y hy).1, (hmem x hx).2, (hmem y hy).2]
   · exact ⟨φ x, himage ▸ mem_image_of_mem φ hx, hleft x hx⟩
 
-/-- **Ball locality of the splitting rank.** If `φ` sends `p'` to `p`, preserves distances on
-`B(p', R)` and maps it onto `B(p, R)`, with `R ≥ (β k)⁻¹` for all `k ≤ N`, the splitting ranks
-at `p'` and `p` agree. -/
 theorem splittingRank_eq_of_ballIsometry_BDRY1 [Nonempty X'] (φ : X' → X) {p' : X'} {p : X}
     (hp : φ p' = p) {R : ℝ} (hR : 0 < R)
     (hdist : ∀ x ∈ ball p' R, ∀ y ∈ ball p' R, dist (φ x) (φ y) = dist x y)
@@ -134,7 +106,6 @@ section Scaled
 
 variable {M : Type u} {M' : Type u'}
 
-/-- Balls of the metric rescaled by `c⁻¹` are the balls of radius `R c`. -/
 theorem rescale_inv_ball_BDRY1 (m : MetricSpace M) {c : ℝ} (hc : 0 < c) (p : M) (R : ℝ) :
     @ball M (m.rescale c⁻¹ (inv_pos.mpr hc)).toPseudoMetricSpace p R =
       @ball M m.toPseudoMetricSpace p (R * c) := by
@@ -142,9 +113,6 @@ theorem rescale_inv_ball_BDRY1 (m : MetricSpace M) {c : ℝ} (hc : 0 < c) (p : M
   change c⁻¹ * @dist M m.toDist x p < R ↔ @dist M m.toDist x p < R * c
   rw [inv_mul_lt_iff₀ hc, mul_comm]
 
-/-- **Ball locality of the scaled splitting rank** (`N = 3`). If `φ` sends `p'` to `p`, the scales
-agree there, and `φ` preserves distances on `B(p', R ρ(p))` and maps it onto `B(p, R ρ(p))`, with
-`R ≥ (β k)⁻¹` for `k ≤ 3`, the scaled splitting ranks at `p'` and `p` agree. -/
 theorem scaledSplittingRank_eq_of_ballIsometry_BDRY1 (m : MetricSpace M) (m' : MetricSpace M')
     (φ : M' → M) {p' : M'} {p : M} (hp : φ p' = p) (ρ : M → ℝ) (hρ : ∀ x, 0 < ρ x)
     (ρ' : M' → ℝ) (hρ' : ∀ x, 0 < ρ' x) (hρp : ρ' p' = ρ p) (β : ℕ → ℝ) {R : ℝ} (hR : 0 < R)
@@ -173,4 +141,4 @@ theorem scaledSplittingRank_eq_of_ballIsometry_BDRY1 (m : MetricSpace M) (m' : M
 
 end Scaled
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

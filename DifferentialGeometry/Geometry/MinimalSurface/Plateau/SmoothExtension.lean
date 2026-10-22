@@ -3,12 +3,6 @@ import DifferentialGeometry.Geometry.Metric.ConvexSourceLipschitz
 import DifferentialGeometry.Geometry.Measure.Area.Reparametrization
 import DifferentialGeometry.Topology.Manifold.ClosedDiskExtension
 
-
-
-
-
-
-
 noncomputable section
 
 open Bundle Manifold DifferentialGeometry Set ContinuousMap
@@ -20,13 +14,9 @@ namespace DifferentialGeometry.Geometry
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M]
 
-
-
 def SmoothDiskExtension (u : C(closedDisk, M)) (U : ℂ → M) : Prop :=
   (∀ z : closedDisk, U z = u z) ∧ ∃ N : Set ℂ, IsOpen N ∧
     Metric.closedBall (0 : ℂ) 1 ⊆ N ∧ ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ U N
-
-
 
 theorem SmoothDiskExtension.smoothUpToBoundary {u : C(closedDisk, M)} {U : ℂ → M}
     (h : SmoothDiskExtension (E := E) u U) : DiskSmoothUpToBoundary (E := E) u := by
@@ -34,8 +24,6 @@ theorem SmoothDiskExtension.smoothUpToBoundary {u : C(closedDisk, M)} {U : ℂ �
   apply (hU.mono hDN).congr
   intro z hz
   exact (diskExtension_coe u ⟨z, hz⟩).trans (heq ⟨z, hz⟩).symm
-
-
 
 theorem SmoothDiskExtension.comp
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -82,9 +70,6 @@ theorem exists_smoothDiskExtension_of_locally_extendable
     DifferentialGeometry.Topology.exists_contMDiffOn_extension_closedBall
       (I := 𝓘(ℝ, E)) (n := ⊤) (0 : ℂ) (by norm_num : (0 : ℝ) ≤ 1) u hloc
   exact ⟨U, heq, N, hN, hKN, hUs⟩
-
-
-
 
 theorem exists_smoothDiskExtension_of_diskSmoothUpToBoundary [CompleteSpace E]
     {u : C(closedDisk, M)} (hu : DiskSmoothUpToBoundary (E := E) u) :

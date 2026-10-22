@@ -3,19 +3,13 @@ import DifferentialGeometry.Geometry.Metric.LocalIsometryCovering
 import DifferentialGeometry.Geometry.Metric.DistancePullback
 import Mathlib.Analysis.Normed.Group.AddCircle
 
-/-!
-The folded axis of the same thin projective-sum metric has two genuine distinct tips.
-The quotient projection is a covering by the actual complete cylindrical metric, allowing
-lower distance estimates to be checked through lifted paths rather than presumed isometry.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Manifold Set Function
 open DifferentialGeometry DifferentialGeometry.Topology
-open GC.Endpoint GC.Geometry.SphericalProduct GC.GraphManifold.Assembly
+open DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.SphericalProduct DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
@@ -207,7 +201,6 @@ theorem dihedralTips_distance_ge (ε L : ℝ) (hε : 0 < ε) (hL : 0 < L) :
   simpa only [dihedralAxis_leftTip, dihedralAxis_rightTip, zero_sub, abs_neg,
     abs_of_pos hL] using h
 
-
 private theorem dihedralAct_projection (γ : CylinderIsometry)
     (hγ : γ ∈ dihedralGroup 0 (1 / 2)) (p : sphereCylinder) :
     dihedralProjection.{u} (sphereCylinderRechartDiffeomorph (cylinderAct γ p)) =
@@ -279,7 +272,6 @@ theorem exists_dihedralCanonicalLift
         zero_sub, vadd_eq_add, add_zero]
     rw [ht'']
     simpa only [abs_of_neg (lt_of_not_ge hp0)] using hnorm.symm
-
 
 theorem exists_dihedralAxis_distortion :
     ∃ D : ℝ, 0 ≤ D ∧ ∀ (ε L : ℝ) (hε : 0 < ε) (hL : 0 < L),

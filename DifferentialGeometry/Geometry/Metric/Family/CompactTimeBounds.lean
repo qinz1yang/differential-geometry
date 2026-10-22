@@ -14,8 +14,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
   [T2Space M]
 
-/-- The time derivative of a smooth metric is uniformly bounded relative to the
-contact metric over a compact set of base points. -/
 theorem exists_metricFamily_quadratic_deriv_bound_on_compact
     {D : RealTimeInterval} {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
     (hG : MetricFamilySmoothOn D G) {t₀ : ℝ} (ht₀ : D.regular ∈ 𝓝 t₀)
@@ -70,8 +68,6 @@ theorem exists_metricFamily_quadratic_deriv_bound_on_compact
   rw [he', norm_mul, Real.norm_eq_abs, abs_of_pos ((G t₀).pos x v hv)]
   simpa only [mul_comm] using mul_le_mul_of_nonneg_left hu ((G t₀).pos x v hv).le
 
-/-- On a compact set of base points, a smooth metric family has uniform local
-quadratic comparison and time Lipschitz bounds, without ambient compactness. -/
 theorem exists_metricFamily_quadratic_time_bounds_on_compact
     {D : RealTimeInterval} {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
     (hG : MetricFamilySmoothOn D G) {t₀ : ℝ} (ht₀ : D.regular ∈ 𝓝 t₀)

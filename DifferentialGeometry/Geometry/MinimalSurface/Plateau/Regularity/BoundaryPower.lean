@@ -45,7 +45,6 @@ private theorem le_mul_limsup_of_le_liminf
     ((limsup_le_limsup (Eventually.of_forall hle) halow.isCoboundedUnder_le hcbb).trans_eq
       hmul.symm))
 
-
 local notation "V" => EuclideanSpace ℝ (Fin 2)
 
 private theorem boundary_power_integral_columns_le
@@ -75,7 +74,6 @@ private theorem boundary_power_integral_columns_le
       exact hpt x
   have hi := integral_mono_ae hcolumnsI (hNormI.const_mul 2) (Eventually.of_forall hpt)
   simpa only [integral_const_mul] using hi
-
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {ι : Type*} [Fintype ι]

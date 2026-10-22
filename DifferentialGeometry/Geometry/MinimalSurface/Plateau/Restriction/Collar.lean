@@ -10,10 +10,6 @@ open scoped Topology ContDiff Manifold NNReal ENNReal
 
 namespace IMS03Embeddedness
 
-/-- Boundary rank and the original boundary-avoidance statement give arbitrarily
-large proper round restrictions of the very same Morrey disk. All original
-collisions lie strictly inside each selected circle; the literal restricted
-boundary is smoothly embedded and the original metric is retained. -/
 theorem morrey_exists_concentric_restrictions_surrounding_collisions
     {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]

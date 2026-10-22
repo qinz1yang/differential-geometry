@@ -1,19 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HrestNoJ10P6JB
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6GapContractsLocP6KT2
 
-/-!
-# JB kernel 合同 Prop 的截断孪生（O-CH11-KTRUNC2 L2，后缀 `_P6KT2`；J10 阈值局部化分期 2）
-
-`{NotK,Final}Kernel{,Dec}NoJ10_P6JB`（P6HrestNoJ10P6JB :42 / :230 / :431 / :665）的孪生
-`{NotK,Final}Kernel{,Dec}T_P6KT2`：body 逐字，只改 KTRUNC1（`a73d787307165b5b3`）通报的截断形三处：
-`{Q T₀ tK : ℕ → ℝ}`；hslabK / (D1) →
-`DerivativeBoundBefore Ctime (Q n) (min ((K n).time j.succ) (tK n))`；
-(D2) → 终点 `min (K n).horizon (tK n)`；`has` 后插 `(hTnK : ∀ n, (Tn n : ℝ) ≤ tK n)`。
-每个附桥"截断 kernel ⇒ 原 kernel"（`tK := Tn`）。与 KTRUNC1 的 `NotKBodyT` / `FinalBodyT`（HPB3 body 孪生）的
-对齐 example 待其产物落地后补（state 标"待 KTRUNC1 对齐"）。
-生成器 `build-logs/scratch/O-CH11-KTRUNC2/gen/gen_l2.py`。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -22,22 +9,19 @@ open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
-open GC.LongTime.Ch11 (p6CoarseC_C11GT6 p6FineEta_C11GT6)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.LongTime (p6CoarseC_C11GT6 p6FineEta_C11GT6)
 
 namespace ObservedHistory
 
-/-- **`NotKKernelNoJ10_P6JB` 的截断孪生（`_P6KT2`，L2）**：body 逐字，只改三处（KTRUNC1 截断形逐字）：
-`{Q T₀ tK : ℕ → ℝ}`；hslabK 换 `DerivativeBoundBefore … (min (time j.succ) (tK n))`；
-`has` 后插 `(hTnK : ∀ n, (Tn n : ℝ) ≤ tK n)`。 -/
 def NotKKernelT_P6KT2 : Prop :=
     ∃ epsW : ℝ, 0 < epsW ∧ ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW →
     ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} → ε ≤ coneAccuracy →
@@ -224,8 +208,6 @@ def NotKKernelT_P6KT2 : Prop :=
       (hsel : ∀ n, ¬ (Kh n).HasSpatialCanonicalTimeControl ε C1' C2' Ctime' (σ n) (y n)) →
       False
 
-/-- **截断 kernel ⇒ 原 kernel（`_P6KT2`）**：取 `tK := Tn`（`hTnK` 由 `le_rfl` 付），原全形 Dt 槽经
-`dbb_min_P6KT2` 给截断形；截断 kernel 前提更弱，故更强。 -/
 theorem notKKernelNoJ10_of_T_P6KT2 (h : NotKKernelT_P6KT2.{u}) :
     NotKKernelNoJ10_P6JB.{u} := by
   refine h.elim fun epsW hB => ⟨epsW, hB.1, fun ε _h0 _h1 _h2 _h3 _h4 _h5 => ?_⟩
@@ -242,9 +224,6 @@ theorem notKKernelNoJ10_of_T_P6KT2 (h : NotKKernelT_P6KT2.{u}) :
     hpos R hRdef hRpos hRlt hnotKs hκd hvolK haP hpinL Tn aSeed haT hsT has (fun _ => le_rfl) hT₀ pT
     seedTrace L hL Cg hCg hgood hwin hdistC hdistW hκ r ρV hρV hroom hdistσ hκR hclosG hsel
 
-/-- **`NotKKernelDecNoJ10_P6JB` 的截断孪生（`_P6KT2`，L2）**：body 逐字，只改三处（KTRUNC1 截断形逐字）：
-`{Q T₀ tK : ℕ → ℝ}`；hslabK 换 `DerivativeBoundBefore … (min (time j.succ) (tK n))`；
-`has` 后插 `(hTnK : ∀ n, (Tn n : ℝ) ≤ tK n)`。 -/
 def NotKKernelDecT_P6KT2 : Prop :=
     ∀ {η₁ : ℝ}
     (_ : 0 < η₁ ∧ η₁ < 1 / 11)
@@ -444,8 +423,6 @@ def NotKKernelDecT_P6KT2 : Prop :=
       (hsel : ∀ n, ¬ (Kh n).HasSpatialCanonicalTimeControl η₁ C1₁ C2₁ Ctime₁ (σ n) (y n)) →
       False
 
-/-- **截断 kernel ⇒ 原 kernel（`_P6KT2`）**：取 `tK := Tn`（`hTnK` 由 `le_rfl` 付），原全形 Dt 槽经
-`dbb_min_P6KT2` 给截断形；截断 kernel 前提更弱，故更强。 -/
 theorem notKKernelDecNoJ10_of_T_P6KT2 (h : NotKKernelDecT_P6KT2.{u}) :
     NotKKernelDecNoJ10_P6JB.{u} := by
   intro η₁ _g1 ε _g3 _g4 _g5 _g6 _g7 C1₁ C2₁ Ctime₁ _g11 _g12 _g13 C1' C2' Ctime' _g17 Ctime phi
@@ -463,9 +440,6 @@ theorem notKKernelDecNoJ10_of_T_P6KT2 (h : NotKKernelDecT_P6KT2.{u}) :
     hRlt hnotKs hκd hvolK haP hpinL Tn aSeed haT hsT has (fun _ => le_rfl) hT₀ pT seedTrace L hL Cg
     hCg hgood hwin hdistC hdistW hκ r ρV hρV hroom hdistσ hκR hclosG hsel
 
-/-- **`FinalKernelNoJ10_P6JB` 的截断孪生（`_P6KT2`，L2）**：body 逐字，只改三处（KTRUNC1 截断形逐字）：
-`{Q T₀ tK : ℕ → ℝ}`；(D1) 同法、(D2) 终点 `min (K n).horizon (tK n)`；
-`has` 后插 `(hTnK : ∀ n, (Tn n : ℝ) ≤ tK n)`。 -/
 def FinalKernelT_P6KT2 : Prop :=
     ∃ epsW : ℝ, 0 < epsW ∧ ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW →
     ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} → ε ≤ coneAccuracy →
@@ -698,8 +672,6 @@ def FinalKernelT_P6KT2 : Prop :=
       (_ : ∀ n, ¬ (Kh n).HasSpatialCanonicalTimeControl ε C1' C2' Ctime' (σ n) (y n)) →
       False
 
-/-- **截断 kernel ⇒ 原 kernel（`_P6KT2`）**：取 `tK := Tn`（`hTnK` 由 `le_rfl` 付），原全形 Dt 槽经
-`dbb_min_P6KT2` 给截断形；截断 kernel 前提更弱，故更强。 -/
 theorem finalKernelNoJ10_of_T_P6KT2 (h : FinalKernelT_P6KT2.{u}) :
     FinalKernelNoJ10_P6JB.{u} := by
   refine h.elim fun epsW hB => ⟨epsW, hB.1, fun ε _h0 _h1 _h2 _h3 _h4 _h5 => ?_⟩
@@ -717,9 +689,6 @@ theorem finalKernelNoJ10_of_T_P6KT2 (h : FinalKernelT_P6KT2.{u}) :
     hpinL _h24 Tn aSeed haT hsT has (fun _ => le_rfl) pT seedTrace L _h25 Cg _h26 _h27 _h28 _h29
     _h30 r ρV _h31 _h32 _h33 _h34 _h35 hκRF hclosGF _h36
 
-/-- **`FinalKernelDecNoJ10_P6JB` 的截断孪生（`_P6KT2`，L2）**：body 逐字，只改三处（KTRUNC1 截断形逐字）：
-`{Q T₀ tK : ℕ → ℝ}`；(D1) 同法、(D2) 终点 `min (K n).horizon (tK n)`；
-`has` 后插 `(hTnK : ∀ n, (Tn n : ℝ) ≤ tK n)`。 -/
 def FinalKernelDecT_P6KT2 : Prop :=
     ∀ {η₁ : ℝ}
     (_ : 0 < η₁ ∧ η₁ < 1 / 11)
@@ -965,8 +934,6 @@ def FinalKernelDecT_P6KT2 : Prop :=
       (_ : ∀ n, ¬ (Kh n).HasSpatialCanonicalTimeControl η₁ C1₁ C2₁ Ctime₁ (σ n) (y n)) →
       False
 
-/-- **截断 kernel ⇒ 原 kernel（`_P6KT2`）**：取 `tK := Tn`（`hTnK` 由 `le_rfl` 付），原全形 Dt 槽经
-`dbb_min_P6KT2` 给截断形；截断 kernel 前提更弱，故更强。 -/
 theorem finalKernelDecNoJ10_of_T_P6KT2 (h : FinalKernelDecT_P6KT2.{u}) :
     FinalKernelDecNoJ10_P6JB.{u} := by
   intro η₁ _g1 ε _g3 _g4 _g5 _g6 _g7 C1₁ C2₁ Ctime₁ _g11 _g12 _g13 C1' C2' Ctime' _g17 Ctime phi _h0
@@ -987,4 +954,4 @@ theorem finalKernelDecNoJ10_of_T_P6KT2 (h : FinalKernelDecT_P6KT2.{u}) :
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

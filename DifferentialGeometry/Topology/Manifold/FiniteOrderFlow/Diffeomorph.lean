@@ -1,15 +1,6 @@
 import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.FiniteOrder.CompactSupportFlow
 import Mathlib.Geometry.Manifold.Diffeomorph
 
-/-!
-# The `C^r` diffeomorphisms of a compactly supported time-dependent flow
-
-The two-parameter flow `finiteOrderFlow V` of a jointly `C^r` time-dependent field with compact
-spatial support, packaged as a family of `C^r` diffeomorphisms `Φ s t` with inverse `Φ t s`,
-`Φ s s = id` and `Φ s t ≫ Φ t u = Φ s u`. This is statement (T) of lane W4-F7a
-(`build-logs/resume/sheet-W4-F7a.md`, Addendum 1), the flow input of blueprint LFR03.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -24,8 +15,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [T2Space M] [BoundarylessManifold I M]
   [IsManifold I ∞ M]
 
-/-- **The time-`s`-to-time-`t` map of a compactly supported `C^r` field, as a `C^r`
-diffeomorphism.** Its inverse is the time-`t`-to-time-`s` map. -/
 def finiteOrderFlowDiffeomorph {r : ℕ} (hr : 1 ≤ r) (V : ℝ → (x : M) → TangentSpace I x)
     (hV : ContMDiff (𝓘(ℝ, ℝ).prod I) I.tangent r
       (fun q : ℝ × M => (⟨q.2, V q.1 q.2⟩ : TangentBundle I M)))
@@ -93,11 +82,6 @@ theorem contMDiff_finiteOrderFlowDiffeomorph :
 
 end API
 
-/-- **Statement (T) of W4-F7a (the flow input of LFR03).** A time-dependent field on a smooth
-boundaryless manifold, jointly `C^r` (`1 ≤ r`) as a map `ℝ × M → TM` and vanishing off one compact
-set `K` at all times, has a flow from every time to every other time by `C^r` diffeomorphisms,
-jointly `C^r` in `(s, t, x)`, with `Φ s s = id`, inverse `Φ t s`, the cocycle law, the equation
-`∂ₜ Φ s t x = V t (Φ s t x)`, and `Φ s t = id` off `K`. -/
 theorem exists_compactSupport_diffeomorph_flow_Ck {r : ℕ} (hr : 1 ≤ r)
     (V : ℝ → (x : M) → TangentSpace I x)
     (hV : ContMDiff (𝓘(ℝ, ℝ).prod I) I.tangent r

@@ -4,7 +4,6 @@ import DifferentialGeometry.Analysis.Parabolic.Moser.Logarithmic.Tail
 import DifferentialGeometry.Analysis.Parabolic.Moser.Spacetime.Measure
 import Mathlib.MeasureTheory.Integral.Bochner.Set
 
-
 noncomputable section
 
 open MeasureTheory Set

@@ -1,23 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.RadialNormalization
 import DifferentialGeometry.Geometry.Comparison.AdaptedCoordinateTransfer
 
-/-!
-# LC67 feeding LC68: the radial specialization of the stability lemma (consumer)
-
-Blueprint `master207A.tex`, LC68 (lines 23988–24071), its last sentence: "In LC67's setting it
-suffices to supply, for this same splitting, such a `φ` with `Lip(u_q - φ) ≤ t`,
-`γ + t + ε ≤ ζ`." This consumer composes the LC67 normalization kernel
-(`centered_radial_normalization`) with the LC68 clause transfers
-(`lipschitz_clause_of_perturbation`, `image_clauses_of_perturbation`): on any set `B` inside the
-`λ d`-unit ball about `q`, a reference `φ` with `φ(q) = 0`, `(1 + γ)`-Lipschitz for `λ d`, with
-image error `γ`, and `u_q - φ` `t`-Lipschitz for `λ d`, makes the prescribed `ψ_q` satisfy the
-Lipschitz and image clauses at quality `ζ` (the Lipschitz clause is the computation of
-`lipschitz_clause_of_perturbation` for the distance `λ d`). The derivative clause is the pointwise
-`derivative_clause_of_perturbation`; its Riemannian input (the derivative of an ambient-Lipschitz
-smooth function along a unit vector) is not part of this consumer. Existence of `φ` is not
-asserted (that is LC71/LC79).
--/
-
 set_option autoImplicit false
 
 open Set Metric
@@ -26,7 +9,6 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 open DifferentialGeometry.Geometry.Comparison
 
-/-- **LC67 → LC68, radial specialization (Lipschitz and image clauses).** -/
 theorem radial_lipschitz_image_clauses {X : Type*} [PseudoMetricSpace X] {p q : X}
     {η φ : X → ℝ} {ε t γ ζ lam : ℝ} {B : Set X}
     (hlip : ∀ x y, |(η x - dist x p) - (η y - dist y p)| ≤ ε * dist x y)

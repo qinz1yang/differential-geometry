@@ -2,16 +2,6 @@ import DifferentialGeometry.Geometry.Measure.Area.ManifoldEuclidean
 import DifferentialGeometry.Geometry.Metric.InfinitesimalDistance
 import DifferentialGeometry.Bundle.FiberBundleHausdorff
 
-
-
-
-
-
-
-
-
-
-
 noncomputable section
 
 open Bundle Manifold DifferentialGeometry Filter Set MeasureTheory
@@ -60,7 +50,6 @@ theorem sqrt_metric_mfderiv_le [NeZero (Module.finrank ℝ E)]
 
 set_option backward.isDefEq.respectTransparency false in
 
-
 theorem riemannianAreaDensity_le_of_lipschitz
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {u : ℂ → M} {C : ℝ≥0}
     (hu : ∀ x y, riemannianEDistOf g (u x) (u y) ≤ (C : ℝ≥0∞) * edist x y)
@@ -107,7 +96,6 @@ theorem diskExtension_riemannian_lipschitz
 
 local instance : IsFiniteMeasure (volume.restrict (Metric.closedBall (0 : ℂ) 1)) :=
   isFiniteMeasure_restrict.mpr (isCompact_closedBall (0 : ℂ) 1).measure_lt_top.ne
-
 
 theorem integrable_riemannianDiskAreaDensity
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {u : closedDisk → M} {C : ℝ≥0}

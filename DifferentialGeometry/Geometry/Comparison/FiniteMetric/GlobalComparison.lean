@@ -4,24 +4,6 @@ import DifferentialGeometry.Topology.MetricSpace.GeodesicMidpoint
 import DifferentialGeometry.Topology.MetricSpace.SegmentConcatenation
 import DifferentialGeometry.Geometry.Comparison.CompleteHingeComparison
 
-/-!
-# Segments, global four-point comparison and the germ-angle hinge for a finite metric
-
-Lane CM-A (toward CM5.b). For a complete finite-regularity metric `g` (`2 ≤ n`) whose length
-distance is the ambient distance:
-
-* `approximate_midpoints_finite`, `exists_isometric_segment_finite`: the distance is geodesic
-  (every two points are joined by an isometric segment). Midpoints of the smooth approximants'
-  segments (`segments_of_riemannianEDistOf_eq`) are approximate midpoints, and the distance is
-  proper (`properSpace_of_bilipschitz_smooth`). No geodesic theory of `g` is used.
-* `fourPointComparison_zero_univ_finite`: with `sec_g ≥ 0` everywhere, the four-point comparison
-  at curvature `0` holds on the whole space.
-* `endpointHingeComparison_zero_finite`: with `sec_g ≥ 0` everywhere, the hinge comparison
-  against the germ (Alexandrov) angle of two segments holds at every scale
-  (`endpointHingeComparison_of_complete_local_comparison`). CM5.b follows from it once the germ
-  angle of the arms `t ↦ exp (t u)`, `t ↦ exp (t v)` is bounded by `arccos (g u v)`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -38,8 +20,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [NeZero (Module.finrank ℝ E)]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-/-- Exact midpoints for the length distance of a complete smooth metric `h` on a manifold that
-carries only its topology. -/
 theorem exists_midpoint_riemannianEDistOf {M : Type*} [TopologicalSpace M]
     [ChartedSpace H M] [IsManifold I ∞ M] [T3Space M] [SigmaCompactSpace M]
     (h : SmoothRiemannianMetric I M) (hfin : ∀ a b : M, riemannianEDistOf (I := I) h a b ≠ ⊤)
@@ -84,7 +64,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
 
-/-- **Approximate midpoints** for the length distance of a complete finite-regularity metric. -/
 theorem approximate_midpoints_finite {n : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) (hn : (2 : ℕ∞ω) ≤ n)
     (hnorm : ∀ (x : M) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w)))
@@ -117,7 +96,6 @@ theorem approximate_midpoints_finite {n : ℕ∞ω}
   · nlinarith [mul_nonneg hpos₁.le (dist_nonneg (x := a) (y := z))]
   · nlinarith [mul_nonneg hpos₁.le (dist_nonneg (x := b) (y := z))]
 
-/-- **Isometric segments** for the length distance of a complete finite-regularity metric. -/
 theorem exists_isometric_segment_finite {n : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) (hn : (2 : ℕ∞ω) ≤ n)
     (hnorm : ∀ (x : M) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w)))
@@ -134,7 +112,6 @@ theorem exists_isometric_segment_finite {n : ℕ∞ω}
     (approximate_midpoints_finite g hn hnorm) x y
   exact Metric.exists_isometric_segment_of_dist_eq_mul hf0 hf1 hfd
 
-/-- **Global four-point comparison** for a complete finite-regularity metric with `sec_g ≥ 0`. -/
 theorem fourPointComparison_zero_univ_finite {n : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) (hn : (2 : ℕ∞ω) ≤ n)
     (hnorm : ∀ (x : M) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w)))
@@ -144,8 +121,6 @@ theorem fourPointComparison_zero_univ_finite {n : ℕ∞ω}
   have h := metricComparisonAngle_sum_le_two_pi_finite g hn hnorm hsec x a b c hax hbx hcx
   simpa only [comparisonAngleNegCurvature_zero, metricComparisonAngle] using h
 
-/-- **Hinge comparison against the germ angle** for a complete finite-regularity metric with
-`sec_g ≥ 0`, at every centre and scale. -/
 theorem endpointHingeComparison_zero_finite {n : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) (hn : (2 : ℕ∞ω) ≤ n)
     (hnorm : ∀ (x : M) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w)))

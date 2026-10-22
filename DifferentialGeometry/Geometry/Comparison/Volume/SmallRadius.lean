@@ -35,7 +35,6 @@ variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 variable [PseudoEMetricSpace M] [IsRiemannianManifold I M]
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
 
-
 theorem volume_unitBall_eq_ofReal_euclideanUnitBallVolume :
     (volume : Measure E) (Metric.ball (0 : E) 1) =
       ENNReal.ofReal (euclideanUnitBallVolume (Module.finrank ℝ E)) := by

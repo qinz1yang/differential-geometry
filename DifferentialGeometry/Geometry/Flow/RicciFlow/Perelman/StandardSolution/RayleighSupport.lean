@@ -12,12 +12,12 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Analysis.Parabolic
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Analysis DifferentialGeometry.Geometry.Operator
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 variable {E H M : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -369,4 +369,4 @@ theorem exists_rayleigh_support_operator_in_ordered_frame
       (neg_nonneg.mpr hell.le)
     nlinarith only [hPb, hreaction, hm]
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

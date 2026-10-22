@@ -4,27 +4,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesV2bAssemb
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimChart
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySourceBufferedConsumer
 
-/-!
-# O-WF G8: A4 WHOLE — the v2 BASES exit with its v2b whole-fibre layer on every enhanced chain
-
-**`BoundaryGaf02ChainE.exists_boundaryGaf02BasesV2b_OWF`**: on every enhanced boundary chain
-`C : BoundaryGaf02ChainE DP …` (the production chains of `exists_boundaryGaf02ChainE_v3_BAUGD`),
-under register premises only,
-`∃ Bs : BoundaryGaf02BasesV2 C.toChain, BoundaryWholeFiberSpecV2b C.toChain Bs`.
-
-It is S-BAUG-D2's parts assembly `exists_boundaryGaf02BasesV2b_of_parts_BAUGD` (G19b) with every
-argument instantiated, on S-BASES-PORT2's core `Bc := C.basesCore_BBP …`:
-plateau `baseSource_plateau_BBP`, bases `baseSet_eq_later_native_BBP`, no merging
-`basesCore_hemb_OWF` (circle O-WF G2, edge G6, slim `later_isEmbedding_two_BBP`), the open edge
-parent `C.edgeParentSet_OWF` with `hcut / hsub / hrk` (G6), the whole-fibre charts
-`circle_chart_OWF` (G2), `slim_chart_OWF` (G3), `edge_chart_OWF` (G7) and the source buffer
-`basesCore_source_buffered_OWF` (G5a).
-
-Register premises: `β₂ ≤ 10⁻⁷`, `γ ≤ 1/2`, `γ + β₂ < 1/10`, `5 ≤ K`, `32·10⁶Δ ≤ n` (S-REG-NUM2
-G4b discharges these), and the edge (EDP03/EDP04) premises `μ, τ ≤ 10⁻⁸`, `σc ≤ 10⁻³`,
-`b ≤ 1/(1000Δ)`, `c₃ < 10⁻⁵`, N76-9, `0 ≤ ε < 1`, `0 < γc ≤ 1/100`, `βc ≤ 10⁻⁵`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -32,8 +11,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -63,7 +42,6 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
   (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
 include C in
-/-- **A4 whole (v2b)** on every enhanced boundary chain (see the module docstring). -/
 theorem exists_boundaryGaf02BasesV2b_OWF (hβ2 : β 2 ≤ 1 / 10000000) (hγ : γ ≤ 1 / 2)
     (hd : γ + β 2 < 1 / 10) (hK : 5 ≤ K) (hn : 32 * (1000000 * Δ) ≤ (n : ℝ))
     (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8) (hσc : σc ≤ 1 / 1000)

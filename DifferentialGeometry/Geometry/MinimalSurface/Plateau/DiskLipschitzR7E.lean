@@ -2,19 +2,6 @@ import DifferentialGeometry.Geometry.Metric.CompactSourceLipschitz
 import DifferentialGeometry.Geometry.Metric.SmoothMapLipschitz
 import DifferentialGeometry.Geometry.Measure.Area.ManifoldLipschitz
 
-/-!
-# O-MY-R7E G3-e：闭盘上 Lipschitz 的局部—整体、粘合、换度量
-
-`closedDisk` 是 `ℂ` 中的紧凸集；目标只要求是 pseudo-emetric（`riemannianEDistOf` 可以取 `∞`，
-所以不用 Mathlib 的 `LocallyLipschitzOn.exists_lipschitzOnWith_of_compact`，它要 metric 目标）。
-
-* `lipschitz_of_local_closedDisk_R7E`：局部 Lipschitz ⇒ 整体 Lipschitz（Lebesgue 数 + 沿线段 chaining）；
-* `lipschitzOn_glue_closedDisk_R7E`：`ψ ≤ c` 处 `w = f₁`、`ψ ≥ c` 处 `w = f₂`，两支在球上 `K`-Lipschitz ⇒
-  `w` 在球上 `K`-Lipschitz（线段上介值定理找到 `ψ = c` 的中间点）；
-* `exists_local_riemannianEDistOf_comparison_R7E`：两个光滑度量的距离局部可比（chart 两边 Lipschitz）；
-* `lipschitz_change_metric_R7E`：`g₁`-Lipschitz 盘也是 `g₂`-Lipschitz（R7-E transport 里 `Ĝ`-Lipschitz）。
--/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -28,7 +15,6 @@ section Disk
 
 variable {Y : Type*} [PseudoEMetricSpace Y]
 
-/-- 闭盘上线段点。 -/
 def diskSegmentPoint_R7E (x y : closedDisk) (t : ℝ) (ht : t ∈ Icc (0 : ℝ) 1) : closedDisk :=
   ⟨(x : ℂ) + t • ((y : ℂ) - x), by
     have h := (convex_closedBall (0 : ℂ) 1) x.2 y.2 (sub_nonneg.mpr ht.2) ht.1
@@ -46,7 +32,6 @@ theorem dist_diskSegmentPoint_R7E (x y : closedDisk) {s t : ℝ} (hs : s ∈ Icc
     dist_comm]
   rfl
 
-/-- 局部 Lipschitz ⇒ 整体 Lipschitz（闭盘，pseudo-emetric 目标）。 -/
 theorem lipschitz_of_local_closedDisk_R7E (f : closedDisk → Y)
     (hloc : ∀ z : closedDisk, ∃ s ∈ 𝓝 z, ∃ K : ℝ≥0, ∀ x ∈ s, ∀ y ∈ s,
       edist (f x) (f y) ≤ (K : ℝ≥0∞) * edist x y) :
@@ -132,8 +117,6 @@ theorem lipschitz_of_local_closedDisk_R7E (f : closedDisk → Y)
   rw [hval, ← edist_dist] at hfin
   exact hfin
 
-/-- 粘合：`ψ ≤ c` 处 `w = f₁`、`ψ ≥ c` 处 `w = f₂`，两支在 `ball z₀ r` 的对应半边上 `K`-Lipschitz ⇒
-`w` 在 `ball z₀ r` 上 `K`-Lipschitz。 -/
 theorem lipschitzOn_glue_closedDisk_R7E {w f₁ f₂ : closedDisk → Y} {ψ : closedDisk → ℝ}
     (hψ : Continuous ψ) {c : ℝ} (hw₁ : ∀ x, ψ x ≤ c → w x = f₁ x)
     (hw₂ : ∀ x, c ≤ ψ x → w x = f₂ x) (z₀ : closedDisk) (r : ℝ) {K : ℝ≥0}
@@ -219,8 +202,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-/-- 两个光滑度量的距离局部可比：`d₂ ≤ K d₁` 于 `p` 的邻域（chart 对 `g₁` 局部 Lipschitz，
-chart 逆对 `g₂` 局部 Lipschitz）。 -/
 theorem exists_local_riemannianEDistOf_comparison_R7E [T3Space Y]
     (g₁ g₂ : SmoothRiemannianMetric 𝓘(ℝ, E) Y) (p : Y) :
     ∃ s ∈ 𝓝 p, ∃ K : ℝ≥0, ∀ y ∈ s, ∀ y' ∈ s,
@@ -246,7 +227,6 @@ theorem exists_local_riemannianEDistOf_comparison_R7E [T3Space Y]
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-/-- 换度量：`g₁`-Lipschitz 盘也是 `g₂`-Lipschitz。 -/
 theorem lipschitz_change_metric_R7E [T3Space Y] (g₁ g₂ : SmoothRiemannianMetric 𝓘(ℝ, E) Y)
     {w : closedDisk → Y} {L : ℝ≥0}
     (hw : ∀ z z', riemannianEDistOf g₁ (w z) (w z') ≤ (L : ℝ≥0∞) * edist z z') :

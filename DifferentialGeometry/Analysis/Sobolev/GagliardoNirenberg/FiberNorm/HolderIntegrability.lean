@@ -14,7 +14,6 @@ open DifferentialGeometry.TensorMetric
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
 
-
 noncomputable section
 
 open MeasureTheory Set Filter Topology
@@ -42,7 +41,6 @@ private local instance : BorelSpace M := ⟨rfl⟩
 
 section SecondOrderInterpInfra
 
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless]
     [T2Space M] [SigmaCompactSpace M] in
 theorem continuous_riemannianFiberNormSq_section
@@ -53,7 +51,6 @@ theorem continuous_riemannianFiberNormSq_section
   refine hc.congr (fun x => ?_)
   rw [riemannianFiberNormSq_eq_tensorInnerPointwise (I := I) (M := M) g r s x (S.toSection x),
     ← Integral.L2.SmoothCcTensor.toFun_apply (I := I) (M := M) S x]
-
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [I.Boundaryless] in
 private theorem memLp_riemannianFiberNormSq_rpow
@@ -71,7 +68,6 @@ private theorem memLp_riemannianFiberNormSq_rpow
     (continuous_riemannianFiberNormSq_section (I := I) (M := M) g r s S).rpow_const
       (fun _ => Or.inr ha)
   exact hcont.memLp_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
-
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [I.Boundaryless] in
 theorem real_holder_three_nonneg

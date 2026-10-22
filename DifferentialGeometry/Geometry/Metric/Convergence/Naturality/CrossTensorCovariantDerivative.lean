@@ -1,11 +1,10 @@
 import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PullbackCross
 import DifferentialGeometry.Geometry.Metric.Pullback.CovariantDerivative
 
-
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle
 open DifferentialGeometry.Geometry.Curvature
@@ -59,7 +58,6 @@ private local instance tensorJetTargetC1 : IsManifold J 1 N :=
   IsManifold.of_le (n := ∞) (by decide)
 private local instance tensorJetTargetC2 : IsManifold J 2 N :=
   IsManifold.of_le (n := ∞) (by decide)
-
 
 theorem covDerivOfField_pullbackCross
     (g : SmoothRiemannianMetric J N) (Phi : M ≃ₘ⟮I, J⟯ N)
@@ -143,7 +141,6 @@ theorem covDerivOfField_pullbackCross
     simpa only [hX, hV, pushFwdSectionCross_apply_at_image, gp,
       Fin.cons_zero, Fin.cons_succ] using hsmooth
 
-
 theorem tensor02CovDerivNormWith_pullbackCross [SigmaCompactSpace M]
     (gcov gnorm : SmoothRiemannianMetric J N) (Phi : M ≃ₘ⟮I, J⟯ N)
     (A : Tensor0SField (I := I) (M := M) (n := ∞) 2)
@@ -163,4 +160,4 @@ theorem tensor02CovDerivNormWith_pullbackCross [SigmaCompactSpace M]
   exact normSq0S_pullbackCross_eval_of_orthonormal gnorm Phi x (a + 2) basis hON
     _ _ (covDerivOfField_pullbackCross gcov Phi A B hAB a x)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

@@ -1,23 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.P2AdapterA11RBHC2
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.HMYOfHNT_MYN
 
-/-!
-# S-MY-NT G3：A11 ⇐ `hNT`
-
-A11（`LongTime/CuspExteriorProducers.lean:16`，`exists_primitive_meridian_of_compressible_seam`）的
-**逐字**结论 `Nonempty (PrescribedCuspMeridian L.cores)`，前提 = A11 前提 + 冻结的 `hNT`
-（`docs/geometrization/chapter8/sheet-MY-hNT-20261006.md` §1）。A11 不给定 `M`，而是由
-`exists_primitive_meridian_top_CPA3` 产出，所以 `hNT` 对每个 Top 对象
-`M : PrescribedCuspMeridianTop_CPQ L.cores` 量化（与
-`exists_primitive_meridian_of_compressible_seam_of_hMY_HC2_RB` 里的 `hMY` 同形）。
-
-证明：逐个 `M` 用 `hMY_concl_of_hNT_MYN`（G2）把 `hNT` 变成 `hMY`，再喂
-`exists_primitive_meridian_of_compressible_seam_of_hMY_HC2_RB`（`P2AdapterA11RBHC2`）。
-`HNTConsumerMYN` 里的 `example` 用 `type_of%` 把本定理的结论与 A11 的陈述对齐。
-
-这是 conditional theorem，**不经 skeleton admission**。REGISTRATION：只 import admission-free 模块（不经 skeleton），可登记。
--/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -25,17 +8,16 @@ open Bundle Filter Manifold Set TopologicalSpace
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Geometry.MinimalSurface
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology GC.Endpoint GC.LongTime
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.RicciFlow.LongTime
 open DifferentialGeometry.Geometry.Hyperbolic
 open scoped Manifold ContDiff Topology
 
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- **A11 ⇐ `hNT`.**  结论与 A11 逐字相同；前提 = A11 前提 + `hNT`。 -/
 theorem exists_primitive_meridian_of_compressible_seam_of_hNT_MYN
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     (K : ℕ) (hK : lateDerivativeOrder ≤ K) (δ : ℝ → ℝ) (hadm : hasAnalyticAdmissibility F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
     {slices : ℕ → RegularSlice F.observation} (L : LateCutFamily F K slices)
@@ -94,4 +76,4 @@ theorem exists_primitive_meridian_of_compressible_seam_of_hNT_MYN
   exact hMY_concl_of_hNT_MYN t a ha ρ hρ hcvx γU q hsm hMor hneg hbd
     (hNT M t ht a ha ρ hρ hreg hcpt hcvx γU q hγ hsm hMor hrange hint hneg hbd hweak hloc)
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

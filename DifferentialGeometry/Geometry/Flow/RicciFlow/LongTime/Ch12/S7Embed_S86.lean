@@ -6,15 +6,6 @@ import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingFromOpen
 import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingOpenTarget
 import DifferentialGeometry.Topology.Manifold.OpenSubtype
 
-/-!
-# CH12-S86 G2b (part 1): small lemmas for the S7 v3 assembly
-
-* `isSmoothEmbedding_restrict_open_S86` : restricting a smooth embedding on `U` to an open `V ⊆ U`;
-* `injective_mfderiv_of_embedding_S86` : injective differential from the embedding hypothesis;
-* `restrictOpen_eq_pullback_val_S86` : `g|_W = (val)^* g`;
-* `pullbackOfImmersion_eq_cross_S86` : `G = F ∘ e` ⇒ `G^* g = e^*(F^* g)`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -23,11 +14,10 @@ open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.CheegerGromovCompactness TopologicalSpace Set Manifold
 open scoped Manifold ContDiff
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- Restriction of a smooth embedding on `U` to an open `V ⊆ U`. -/
 theorem isSmoothEmbedding_restrict_open_S86 {M N : Type u}
     [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [IsManifold (𝓡 3) ∞ M]
     [TopologicalSpace N] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N] [IsManifold (𝓡 3) ∞ N]
@@ -48,7 +38,6 @@ theorem isSmoothEmbedding_restrict_open_S86 {M N : Type u}
       contMDiff_subtype_val
   exact (IsSmoothEmbedding.comp (g := fun x : U => f x) (f := i) hf hiemb hn :)
 
-/-- Injective differential of `f` on `U` from the embedding hypothesis. -/
 theorem injective_mfderiv_of_embedding_S86 {M N : Type u}
     [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [IsManifold (𝓡 3) ∞ M]
     [T2Space M]
@@ -62,7 +51,6 @@ theorem injective_mfderiv_of_embedding_S86 {M N : Type u}
   exact (mfderiv_comp_val_C4 f U hF ⟨y, hy⟩ v).trans
     (hvw.trans (mfderiv_comp_val_C4 f U hF ⟨y, hy⟩ w).symm)
 
-/-- `g|_W = (val)^* g`. -/
 theorem restrictOpen_eq_pullback_val_S86 {M : Type u}
     [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [IsManifold (𝓡 3) ∞ M]
     [T2Space M] (g : SmoothRiemannianMetric (𝓡 3) M) (W : Opens M) :
@@ -74,7 +62,6 @@ theorem restrictOpen_eq_pullback_val_S86 {M : Type u}
   change g.inner (y : M) v w = localPullInner (I := 𝓡 3) (J := 𝓡 3) g (Subtype.val : W → M) y v w
   rw [localPullInner_apply, mfderiv_subtype_val_apply, mfderiv_subtype_val_apply]
 
-/-- **Pullback naturality.** If `G = F ∘ e` for a diffeomorphism `e`, then `G^* g = e^*(F^* g)`. -/
 theorem pullbackOfImmersion_eq_cross_S86 {P Q N : Type u}
     [TopologicalSpace P] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) P] [IsManifold (𝓡 3) ∞ P]
     [T2Space P]
@@ -102,4 +89,4 @@ theorem pullbackOfImmersion_eq_cross_S86 {P Q N : Type u}
       ((hF (e x)).mdifferentiableAt hinf) ((e.contMDiff x).mdifferentiableAt hinf) (v := w)]
   rfl
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

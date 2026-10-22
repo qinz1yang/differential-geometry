@@ -11,7 +11,7 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Set Filter
 open DifferentialGeometry.Geometry.Curvature
@@ -100,13 +100,13 @@ theorem mem_lMinDomain_of_mem_lInjDomain
 
 end Compact
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle Filter Manifold Set
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+open DifferentialGeometry.RicciFlow.Extinction.Families
 open scoped ENNReal Manifold ContDiff Topology Bundle
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -186,12 +186,12 @@ theorem upperRightDiniLE_normalized_riemannianEDistOf_of_two_mul_le
       eventually_slope_riemannianEDistOf_lt_of_two_mul_le
         S hS ht hcomplete hr x y hx hy hlong hRic ε hε)
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Filter Set
-open DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+open DifferentialGeometry.RicciFlow.Extinction.Families
 open scoped Topology
 
 theorem exists_reducedCost_upperRightDiniLE (n Lm LM : ℝ) (hn : 1 ≤ n)
@@ -252,4 +252,4 @@ theorem exists_reducedCost_upperRightDiniLE (n Lm LM : ℝ) (hn : 1 ≤ n)
     rw [hexpand]
     linarith
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

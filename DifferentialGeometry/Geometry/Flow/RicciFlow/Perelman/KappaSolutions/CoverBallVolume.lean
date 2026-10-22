@@ -13,7 +13,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open MeasureTheory Set Bundle _root_.Manifold
 open DifferentialGeometry.Geometry.Curvature
@@ -316,6 +316,6 @@ theorem universalCover_volume_image_le
     _ = μX (⋃ n, A n) := (measure_iUnion hA_disj hA_meas).symm
     _ = μX U := by rw [← hA_eq]
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

@@ -7,11 +7,9 @@ set_option autoImplicit false
 noncomputable section
 namespace DifferentialGeometry.Manifold.BoundaryCollar
 
-
 def halfOpenStrip {B M : Type*} {ε δ : ℝ} (c : B × Icc (0 : ℝ) ε → M)
     (hδε : δ ≤ ε) : B × Ico (0 : ℝ) δ → M :=
   fun q => c (q.1, ⟨q.2, q.2.2.1, q.2.2.2.le.trans hδε⟩)
-
 
 theorem range_halfOpenStrip {B M : Type*} {ε δ : ℝ}
     (c : B × Icc (0 : ℝ) ε → M) (hδε : δ ≤ ε) :
@@ -22,7 +20,6 @@ theorem range_halfOpenStrip {B M : Type*} {ε δ : ℝ}
     exact ⟨(b, ⟨t, t.2.1, t.2.2.le.trans hδε⟩), t.2.2, rfl⟩
   · rintro ⟨⟨b, t⟩, ht, rfl⟩
     exact ⟨(b, ⟨t, t.2.1, ht⟩), rfl⟩
-
 
 theorem isEmbedding_halfOpenStrip {B M : Type*} [TopologicalSpace B] [TopologicalSpace M]
     {ε δ : ℝ} {c : B × Icc (0 : ℝ) ε → M} (hc : IsEmbedding c) (hδε : δ ≤ ε) :

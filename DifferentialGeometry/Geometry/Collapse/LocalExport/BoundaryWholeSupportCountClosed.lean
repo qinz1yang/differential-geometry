@@ -1,20 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryWholeSupportCount
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPacketsBFRZClosed
 
-/-!
-# Consumer of the boundary whole-list counts: the closed instance of `LocalPacketsOnBFRZ`
-(lane B-COUNT, G1–G2)
-
-`eventually_whole_support_counts_BFRZ_closed_BCNT`: non-vacuous use of G1 and G2 — the statement of
-the closed instance `eventually_nonempty_localPacketsOnBFRZ_closed_BFZD` (lane BFAM-ZD; every clause
-verbatim) with the three count requests added at their construction times (`10⁶ΔΛ < 10⁻⁵` with the
-`Λ` requests, `1600·10⁶Δ ≤ T` with `T`, `4(10 + 4·10⁶Δ + Δ/3) ≤ Lmax` with `Lmax`): on one tail of
-every closed standing sequence the complete final boundary family exists and, at EVERY point, its
-TCP01 list (circle, `edgeB`, slim at `B(p, 10ρ(p))`), its EGP02 list (`edgeB`, slim at
-`B(p, 20Δρ(p))`) and its SGP01 list (slim at `B(p, .95Lρ(p))`) have at most `N_TCP` entries, with
-at most one zero support meeting `B(p, 10ρ(p))`. (`1 ≤ Δ` follows from `Δ > 100/β₂`, `β₂ < 1/100`.)
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -25,7 +11,7 @@ open DifferentialGeometry.Topology.Ehresmann
 open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
-open GC.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
+open DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Topology
@@ -47,11 +33,6 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] LocalPacketsOn.instMetricN LocalPacketsOn.instChartedN
   LocalPacketsOn.instMetricC
 
-/-- **Consumer (closed instance): the boundary whole-list counts on a tail of every closed standing
-sequence.** The statement of `eventually_nonempty_localPacketsOnBFRZ_closed_BFZD` with the count
-requests `10⁶ΔΛ < 10⁻⁵`, `1600·10⁶Δ ≤ T`, `4(10 + 4·10⁶Δ + Δ/3) ≤ Lmax`; conclusion: the family `F`
-and, at every point, G1 (`tcp01_support_count_BFRZ`) and the list halves of G2
-(`egp02_whole_count_BFRZ`, `sgp01_whole_count_BFRZ`). -/
 theorem eventually_whole_support_counts_BFRZ_closed_BCNT (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ → ℝ)
     (hA : ∀ C v, 0 < C → 0 < v → v < 4 * Real.pi / 3 → 0 < A C v) :
     ∃ a₂ : ℝ, 0 < a₂ ∧ ∀ γ : ℝ, 0 < γ → γ < 1 / 10 → ∃ β₀ : ℝ, 0 < β₀ ∧ β₀ ≤ a₂ ∧

@@ -1,25 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.ZeroModel.ZeroModelRowLFR51
 import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.LPA05SublevelTypes
 
-/-!
-# Consumer of row LFR51: the `D(Ê)` column on every actual disc core
-
-Lane LFR54-ROW, group G2. For a carrier `e : TotalSpace F V ≃ₘ N` (LFR47's normal-flow carrier) and
-its actual disc cores `D_T = {‖(e⁻¹ x).2‖ ≤ T} ⊆ N`, `T > 0`, with the transported boundary charts
-(X84 `discCoreChartedSpace`), row LFR51 gives the `D(Ê)` column of (LFR51.1) on EVERY `D_T`, each
-time through ONE diffeomorphism that also carries the boundary `{‖(e⁻¹ x).2‖ = T}` onto the model
-boundary (`lfr51_discCore_types`):
-
-* point soul: `D_T ≅ ClosedCell 3`, `T · ‖Ψ x‖ = ‖(e⁻¹ x).2‖`;
-* circle soul: `D_T ≅ solidTorusCarrier`, boundary torus `{cliffordHeight = 0}` onto the boundary;
-* surface soul: `D_T ≅ D(S² × ℝ)` or `D(T² × ℝ)` (closed unit disc bundles of the trivial line,
-  `T · ‖Ψ x‖ = ‖(e⁻¹ x).2‖`), or a smooth embedding onto `ℝP³ ∖ (open ball)` (boundary onto the
-  boundary sphere), or `D_T ≅ {Q ≤ 0} = D(o(K))` (boundary onto the torus `{Q = 0}`).
-
-The unit-radius identification `unitDiscCoreDiffeomorph` scales the fibre norm by `T`
-(`norm_discCore_eq_mul_unitDiscCore_symm`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -42,11 +23,9 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "S2" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 local notation "T2" => AddCircle (1 : ℝ) × AddCircle (1 : ℝ)
 
-/-- The boundary charts of the closed ball `ClosedCell 3` (`𝓡∂ 3`). -/
 local instance ballChartsDisc_LFR54ROW : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 2
 
-/-- The closed ball is a smooth manifold with boundary. -/
 local instance ballSmoothDisc_LFR54ROW : IsManifold (𝓡∂ 3) ∞ (ClosedCell 3) :=
   DifferentialGeometry.Topology.Handle.closedCellIsManifold 2
 
@@ -64,7 +43,6 @@ variable {EB : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB] [FiniteDimens
   {HN : Type*} [TopologicalSpace HN] {IN : ModelWithCorners ℝ EN HN}
   {N : Type*} [TopologicalSpace N] [ChartedSpace HN N]
 
-/-- The unit-radius map of a disc core scales the fibre norm by `T`. -/
 theorem norm_discCore_eq_mul_unitDiscCore_symm {m : ℕ}
     (e : Diffeomorph (IB.prod 𝓘(ℝ, F)) IN (TotalSpace F V) N ∞)
     (hd : finrank ℝ (EB × F) = m + 1) {T : ℝ} (hT : 0 < T) (x : {x : N // ‖(e.symm x).2‖ ≤ T}) :
@@ -81,14 +59,6 @@ theorem norm_discCore_eq_mul_unitDiscCore_symm {m : ℕ}
 
 end Scale
 
-/-- **Consumer of LFR51: the `D(Ê)` column on every actual disc core.** For a carrier
-`e : TotalSpace F V ≃ₘ N` of a finite soul bundle in normal form, every disc core
-`D_T = {‖(e⁻¹ x).2‖ ≤ T} ⊆ N`, `T > 0`, with its transported boundary charts, is
-1. (point soul) `≅ ClosedCell 3` with `T · ‖Ψ x‖ = ‖(e⁻¹ x).2‖`;
-2. (circle soul, oriented) `≅ solidTorusCarrier`, boundary torus onto `{‖(e⁻¹ x).2‖ = T}`;
-3. (surface soul, oriented, `K ≥ 0` base metric) `≅ D(S² × ℝ)` or `≅ D(T² × ℝ)` (trivial line,
-   `T · ‖Ψ x‖ = ‖(e⁻¹ x).2‖`), or embedded onto `ℝP³ ∖ (open ball)` with boundary onto the
-   boundary sphere, or `≅ {Q ≤ 0}` with boundary onto `{Q = 0}`. -/
 theorem lfr51_discCore_types :
     (∀ {EB : Type uEB} [NormedAddCommGroup EB] [NormedSpace ℝ EB] [FiniteDimensional ℝ EB]
       {HB : Type uHB} [TopologicalSpace HB] {IB : ModelWithCorners ℝ EB HB} [IB.Boundaryless]
@@ -118,11 +88,11 @@ theorem lfr51_discCore_types :
       (hF : finrank ℝ F = 2), SmoothOrientation (𝓘(ℝ, ℝ).prod 𝓘(ℝ, F)) (TotalSpace F V) →
       ∀ (e : Diffeomorph (𝓘(ℝ, ℝ).prod 𝓘(ℝ, F)) IN (TotalSpace F V) N ∞) (T : ℝ) (hT : 0 < T),
       letI := discCoreChartedSpace e (finrank_real_prod_eq_three hF) T hT
-      ∃ Φ : Diffeomorph GC.GraphManifold.solidTorusCarrier.{u}.model
-          (morseModelWithCornersHalfSpace 2) GC.GraphManifold.solidTorusCarrier.{u}.Carrier
+      ∃ Φ : Diffeomorph DifferentialGeometry.Topology.ThreeManifold.GraphManifold.solidTorusCarrier.{u}.model
+          (morseModelWithCornersHalfSpace 2) DifferentialGeometry.Topology.ThreeManifold.GraphManifold.solidTorusCarrier.{u}.Carrier
           {x : N // ‖(e.symm x).2‖ ≤ T} ∞,
-        ∀ x : GC.GraphManifold.solidTorusCarrier.{u}.Carrier,
-          GC.GraphManifold.cliffordHeight (x : GC.GraphManifold.solidTorusSet.{u}).val = 0 ↔
+        ∀ x : DifferentialGeometry.Topology.ThreeManifold.GraphManifold.solidTorusCarrier.{u}.Carrier,
+          DifferentialGeometry.Topology.ThreeManifold.GraphManifold.cliffordHeight (x : DifferentialGeometry.Topology.ThreeManifold.GraphManifold.solidTorusSet.{u}).val = 0 ↔
             ‖(e.symm (Φ x).val).2‖ = T) ∧
     (∀ {F : Type uF} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
       {B : Type uB} [TopologicalSpace B] [ChartedSpace E2 B] [IsManifold (𝓡 2) ∞ B]
@@ -156,8 +126,8 @@ theorem lfr51_discCore_types :
         range f = {y | y ∉ c.chart '' Metric.ball (0 : E3) 1} ∧
         ∀ x, f x ∈ c.chart '' Metric.sphere (0 : E3) 1 ↔ ‖(e.symm x.val).2‖ = T) ∨
       ∃ Φ : Diffeomorph (morseModelWithCornersHalfSpace 2) (𝓡∂ 3)
-          {x : N // ‖(e.symm x).2‖ ≤ T} GC.Seifert.mobiusBundleSet.{u} ∞,
-        ∀ x, ‖(e.symm x.val).2‖ = T ↔ GC.Seifert.mobiusBundleFunction (Φ x).val = 0) := by
+          {x : N // ‖(e.symm x).2‖ ≤ T} DifferentialGeometry.Topology.ThreeManifold.Seifert.mobiusBundleSet.{u} ∞,
+        ∀ x, ‖(e.symm x.val).2‖ = T ↔ DifferentialGeometry.Topology.ThreeManifold.Seifert.mobiusBundleFunction (Φ x).val = 0) := by
   obtain ⟨hP, hC, hS⟩ := lfr51_oriented_finite_soul_bundle_types.{u, uEB, uHB, uB, uF, uV}
   refine ⟨?_, ?_, ?_⟩
   · intro EB _ _ _ HB _ IB _ B _ _ _ F _ _ _ V _ _ _ _ _ _ _ _ _ EN _ _ HN _ IN N _ _ hd h0 e T hT

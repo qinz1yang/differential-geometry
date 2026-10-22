@@ -3,7 +3,6 @@ import Mathlib.Analysis.Calculus.MeanValue
 
 noncomputable section
 
-
 open Set
 open scoped ENNReal NNReal
 

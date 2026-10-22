@@ -13,7 +13,7 @@ open Set Bundle Manifold TopologicalSpace DifferentialGeometry DifferentialGeome
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Neck
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.StandardCap
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev EC := EuclideanSpace ℝ (Fin 2) × ℝ
 private abbrev S2 := Metric.sphere (0 : E3) 1
@@ -208,4 +208,4 @@ theorem exists_insertedMetric_outer_curvature_gain :
           (metricAlgebraicCurvatureTensorAt h (Opens.inclusion (old_subset hAB) q)) + t)
         hd).trans (add_zero _)).trans (congrArg (fun t : ℝ => 2 * t) hν.symm) |>.le⟩
 
-end DifferentialGeometry.PDE.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.StandardCap

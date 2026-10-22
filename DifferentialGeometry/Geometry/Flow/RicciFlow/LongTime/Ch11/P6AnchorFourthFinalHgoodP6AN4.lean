@@ -2,26 +2,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6AnchorFourth
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6AnchorFourthFinalP6AN4
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceDistortionTerminal
 
-/-!
-# ANCHOR 第四轮 G2b：final 合同三字段 ⇐ hgood / final `hkappa` / hseedTop（O-CH11-ANCHOR4，后缀 `_P6AN4`）
-
-G2 的 final 合同 `PickedBallShortWindow_final_P6AN4` 在 top 点（`v := t n`、`w := yG n`，
-`σ = t` 在 final slab，`activeStage σ = last`）由 selection 数据付，照 event 支（ANCHOR3 G1/G4 + 本车道 G1）：
-* witness ⇐ hgood（top 时刻；中心 seed 余量在 `v = σ`、`w ≅ y` 时平凡，`Rad ≤ L/2`）；
-* κ ⇐ final `hkappa`（P6CD / FINCOND 层 trace-local κ；窗口内 `τ` 与 `σ` 同 stage `last`，平凡 trace，
-  `kappa_sameStage_of_trace_P6AN3`）；
-* 梯度 ⇐ hgood 的 witness `gradient` 字段 + **hseedTop**（同 G1 的 binder，activeStage 形对 event / final 通用；
-  BLOCKED 同因：三条已知来源循环，repair = guarded ShortSLT）。
-stage 度量桥：`activeStage τ = last`（`activeStage_eq_last_of_time_last_le`）+ `stageMetric_last_of_lt`
-（`= finalSlab` 度量；`restrictIncoming` 的 flow = `timeRestrict`，`base` 定义等）。
-* `pickedBallShortWindow_final_of_hgood_P6AN4`（PROVED ⇐ hgood + hseedTop@n + hkappa@n + 时间域）/ 序列版
-  `pickedBallShortWindow_final_seq_of_hgood_P6AN4`；
-* 组合 `topAnchorInputs_final_of_hgood_P6AN4` 与 final 全链 `hdistW_finalSlab_of_hgood_local_P6AN4`
-  （= ANCHOR3 final 孪生，`hin` 换成 hgood + hseedTop + 同一个 `hkappa`；无 `GradientBoundBefore`、无 hpick）。
-非循环：前提中无 `hdistW` 槽 / `HU` / `hgapJ` / `hclosG` / `CanonicalLateCore` / `hspine` /
-`GradientBoundBefore`。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -30,23 +10,17 @@ open Set Function Filter
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
 section FinalHgood
 
-/-- **final 合同 ⇐ hgood + hseedTop + `hkappa`（`_P6AN4`，PROVED ⇐ 显式输入，单个 `n`）**：top 点 `v := t n`、
-`w := yG n`（`σ n = t n` 在 final slab），阈值 `Cg·R_n`，`C₂ ≤ Cgrad`，`Rad ≤ L_n/2`、`Rad ≤ D`、`β ≤ T`。
-(1) witness ⇐ hgood 在 `v = σ`（`d_σ(seed, x) ≤ d_σ(seed, y) + Rad/√R ≤ dσ + L/√R`）；
-(2) 梯度 ⇐ hseedTop 给窗口点的 seed 余量 + hgood 在 `τ = v′` 的 witness 的 `gradient` 字段；
-(3) κ ⇐ `hK`（= `hkappa D T` 在 `n` 处）+ 平凡 trace。
-三处都经 `activeStage = last` 的一般化 `k` + `subst` 与 `stageMetric_last_of_lt`。 -/
 theorem pickedBallShortWindow_final_of_hgood_P6AN4 {Cg β Rad D T κ : ℝ} {Cgrad : ℝ≥0}
     (K : ℕ → RetainedCoreHistory.{u})
     {Tn aSeed σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon}
@@ -113,7 +87,7 @@ theorem pickedBallShortWindow_final_of_hgood_P6AN4 {Cg β Rad D T κ : ℝ} {Cgr
   have hRadL' : Rad ≤ L n := by linarith
   refine ⟨fun x hx hRx => ?_, fun x hx v' hv' hwin hRx ξ => ?_,
     fun τ hτ1 hτ2 hτ3 hτ4 z hz zz hzz b hb hbρ hball => ?_⟩
-  · -- (1) witness at the top time
+  ·
     have key : ∀ (k : Fin ((K n).eventCount + 1)) (hk : (K n).toHistory.activeStage (σ n) = k)
         (yk x' : ((K n).toHistory.stage k).Carrier), HEq (y n) yk →
         x' ∈ riemannianBallOf ((K n).toHistory.stageMetric k (σ n)) yk (Rad / Real.sqrt (R n)) →
@@ -152,7 +126,7 @@ theorem pickedBallShortWindow_final_of_hgood_P6AN4 {Cg β Rad D T κ : ℝ} {Cgr
     have hres := key (Fin.last (K n).eventCount) hact (yG n) x (hyG n) hx' hR'
     rw [ObservedHistory.stageMetric_last_of_lt (h := hfin), hσ n] at hres
     exact hres
-  · -- (2) gradient on the window
+  ·
     have hτ0 : 0 ≤ v' := ((K n).toHistory.time_nonneg _).trans hv'.1.le
     have hτh : v' ≤ (K n).toHistory.horizon := (hv'.2.trans (htK n)).le
     let τ : Icc (0 : ℝ) (K n).toHistory.horizon := ⟨v', hτ0, hτh⟩
@@ -227,7 +201,7 @@ theorem pickedBallShortWindow_final_of_hgood_P6AN4 {Cg β Rad D T κ : ℝ} {Cgr
       W.Q_pos.le
     exact (W.gradient ξ).trans (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right
       (mul_le_mul_of_nonneg_right hC2 hR0) (Real.sqrt_nonneg _)) (Real.sqrt_nonneg _))
-  · -- (3) κ on the window, trivial trace
+  ·
     have hactτ : (K n).toHistory.activeStage τ = Fin.last (K n).eventCount :=
       (K n).toHistory.activeStage_eq_last_of_time_last_le τ hτ3.le
     have hτσ : τ ≤ σ n := by
@@ -261,10 +235,6 @@ theorem pickedBallShortWindow_final_of_hgood_P6AN4 {Cg β Rad D T κ : ℝ} {Cgr
     exact kappa_sameStage_of_trace_P6AN3 (K n).toHistory hτσ (hactτ.trans hact.symm) x zz
       (hzz.trans hxz.symm) hκ hb hbρ (hK x hxb τ hτσ hwin') hball
 
-/-- **final 合同序列版（`_P6AN4`，PROVED ⇐ hgood + hseedTop + `hkappa` + `hwin` + `L → ∞`）**：对每个 `Rad`，
-eventually
-`PickedBallShortWindow_final_P6AN4 β Rad (Cg·R_n) (ρnc n) κ eps C1 C2 Cgrad (K n) _ (t n) (yG n)`
-（`D := max Rad 1`、`T := max β 1`；`L ≥ max (2 Rad) (max β 1)` 给 `Rad ≤ L/2`、`0 ≤ L`、`β ≤ L²`）。 -/
 theorem pickedBallShortWindow_final_seq_of_hgood_P6AN4 {Cg β κ : ℝ} {Cgrad : ℝ≥0}
     (K : ℕ → RetainedCoreHistory.{u})
     {Tn aSeed σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon}
@@ -338,11 +308,6 @@ end FinalHgood
 
 section FinalHgoodChain
 
-/-- **`topAnchorInputs_final_of_hgood_P6AN4`（G2b 组合，PROVISIONAL：binder = hseedTop（BLOCKED，见 G1）+
-FINCOND 层 supplies（含 final `hkappa`）+ hgood；导数 `hslab / hderG` = J10GEN）**：= G2
-`topAnchorInputs_final_of_pickedBall_P6AN4`，`hpb` 由
-`pickedBallShortWindow_final_seq_of_hgood_P6AN4` 供
-（`qthr := Cg·R_n`、`Cq := Cg`、`ε := eps` of hgood）。无 hpick、无 `GradientBoundBefore`。 -/
 theorem topAnchorInputs_final_of_hgood_P6AN4 {β : ℝ} (hβ0 : 0 < β) (hβ : β ≤ 1 / 2)
     {K : ℕ → RetainedCoreHistory.{u}} {t : ℕ → ℝ}
     (htl : ∀ n, (K n).time (Fin.last (K n).eventCount) < t n) (htK : ∀ n, t n < (K n).horizon)
@@ -454,14 +419,6 @@ theorem topAnchorInputs_final_of_hgood_P6AN4 {β : ℝ} (hβ0 : 0 < β) (hβ : �
   refine hradii.congr fun n => ?_
   rw [hRn n]
 
-/-- **`hdistW_finalSlab_of_hgood_local_P6AN4`（G2b final 全链，PROVISIONAL：
-binder = hseedTop（BLOCKED，见 G1）+ `hbcadC`
-+ FINCOND 层 supplies（含 `hkappa / hseed / hwitC`）+ hgood + K0 / HI；
-导数 `hslab / hderG` = J10GEN）**：
-= ANCHOR3 `hscalW_finalSlab_to_hdistW_P6AN3`，`hin` 换成 `β ≤ 1/2` + hgood 块（`HgoodCg_C11SH Cg Kh …`、
-`εg ≤ coneAccuracy`、`C2g ≤ Cgrad`、hseedTop，与 G1 event 全链逐字同形），`hin` 由
-`topAnchorInputs_final_of_hgood_P6AN4` 供（κ 用链上**同一个** `hkappa`；`subst hKh`）。结论 = `hdistW` 槽逐字
-（final 支）。无 hpick、无 `GradientBoundBefore`、无 final 合同 binder。 -/
 theorem hdistW_finalSlab_of_hgood_local_P6AN4 :
       ∀ {Ctime : ℝ≥0} {phi : ℝ → ℝ},
       {ε : ℝ} → (hε : 0 < ε) → (hεX : ε ≤ crossingWindowNeckAccuracy.{u}) →
@@ -618,7 +575,7 @@ theorem hdistW_finalSlab_of_hgood_local_P6AN4 :
                   ((Kh n).activeStage_mono (hsT n))) (y n) +
               ENNReal.ofReal (L n / Real.sqrt (R n))) →
       Tendsto L atTop atTop →
-      (∀ n, GC.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) (r n)) →
+      (∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) (r n)) →
       (∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - r n ^ 2) →
       Tendsto (fun n => R n * r n ^ 2) atTop atTop →
       (∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, (aSeed n : ℝ) ≤ σ n - T / R n) →
@@ -655,10 +612,6 @@ theorem hdistW_finalSlab_of_hgood_local_P6AN4 :
     rfl σ y R hσ hyG hRn hr₀ hw hseed hκ ρnc hradii hkappa hqs hwitC hbcadC Tn aSeed haT hsT has pT
     seedTrace L r hL hsmall hclock hRr hwin ha₁ hpin
 
-/-- consumer（G2b，`_P6AN4`）：final 合同序列版即 G2 `topAnchorInputs_final_of_pickedBall_P6AN4` 的 `hpb` 槽
-（`qthr := Cg·R_n`）；hseedTop 与 G1 event 支同一 binder 形（activeStage 形对 event / final 通用）。 -/
-example := @pickedBallShortWindow_final_seq_of_hgood_P6AN4.{u}
-
 end FinalHgoodChain
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

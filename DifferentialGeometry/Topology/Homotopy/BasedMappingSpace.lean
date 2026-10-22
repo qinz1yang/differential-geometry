@@ -1,7 +1,5 @@
 import DifferentialGeometry.Topology.Homotopy.LoopTopology
 
-
-
 noncomputable section
 
 open Set Function ContinuousMap
@@ -11,9 +9,7 @@ namespace DifferentialGeometry.Topology
 
 variable {D E X : Type*} [TopologicalSpace D] [TopologicalSpace E] [TopologicalSpace X]
 
-
 abbrev basedMappingSpace (d : D) (x : X) := {f : C(D, X) // f d = x}
-
 
 def basedMappingSpaceDomainHomeomorph (e : D ≃ₜ E) (d : D) (b : E) (he : e d = b) (x : X) :
     basedMappingSpace b x ≃ₜ basedMappingSpace d x := by
@@ -40,14 +36,11 @@ def basedMappingSpaceDomainHomeomorph (e : D ≃ₜ E) (d : D) (b : E) (he : e d
   · exact ((continuous_precomp (⟨e.symm, e.symm.continuous⟩ : C(E, D))).comp
       continuous_subtype_val).subtype_mk _
 
-
 theorem basedMappingSpaceDomainHomeomorph_apply (e : D ≃ₜ E) (d : D) (b : E)
     (he : e d = b) (x : X) (f : basedMappingSpace b x) (t : D) :
     (basedMappingSpaceDomainHomeomorph e d b he x f).val t = f.val (e t) := by
   subst b
   rfl
-
-
 
 theorem basedMappingSpace_joined_iff [LocallyCompactSpace D] (d : D) (x : X)
     (f g : basedMappingSpace d x) : Joined f g ↔ f.val.HomotopicRel g.val {d} := by

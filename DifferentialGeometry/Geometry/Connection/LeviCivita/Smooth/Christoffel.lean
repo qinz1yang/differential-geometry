@@ -1,10 +1,10 @@
 import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.Model
+
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
 noncomputable section
-
 
 namespace DifferentialGeometry.Geometry.Connection
 
@@ -67,7 +67,6 @@ private theorem metricFlatModelInChart_component_eq_coord_component_comp_eventua
   unfold metricFlatModelInChartComponent
   rw [metricFlatModelInChart_apply_of_target (I := I) g x₀ hy,
     ← hframe i, ← hframe j]
-
 
 omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 theorem metricFlatModelInChart_component_contDiffWithinAt
@@ -166,7 +165,6 @@ theorem metricFlatModelInChart_component_deriv_contDiffWithinAt
   exact hf.fderivWithin_right_apply hconst I.uniqueDiffOn (by simp)
     (extChartAt_target_subset_range x₀ (mem_extChartAt_target (I := I) x₀))
 
-
 noncomputable def leviCivitaChristoffelModelRHS
     (g : SmoothRiemannianMetric I M) (x₀ : M)
     (i j k : CoordinateIdx (𝕜 := Real) E) (y : E) : Real :=
@@ -264,7 +262,6 @@ theorem leviCivitaChristoffelModelRHS_center_eq_christoffel
           metricFlatModelInChart_component_deriv_center (I := I) g x₀ l i j
     rw [h₁, h₂, h₃]
 
-
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 theorem metricFlatModelInChart_apply_of_mem
     (g : SmoothRiemannianMetric I M) (x₀ : M) {x : M}
@@ -274,7 +271,6 @@ theorem metricFlatModelInChart_apply_of_mem
         ((trivializationAt E (TangentSpace I : M -> Type _) x₀).symmL Real x v)
         ((trivializationAt E (TangentSpace I : M -> Type _) x₀).symmL Real x w) := by
   exact Tensor.Coordinates.flatChart_apply (I := I) g x₀ hx v w
-
 
 omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 theorem metricFlatModelInChart_component_of_mem
@@ -498,7 +494,6 @@ private theorem fderivWithin_writtenInExtChartAt_eq_directionalDeriv_of_mem
     rfl
   · rw [ModelWithCorners.Boundaryless.range_eq_univ (I := I)]
     exact Filter.univ_mem
-
 
 omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 theorem metricFlatModelInChart_component_deriv_of_mem

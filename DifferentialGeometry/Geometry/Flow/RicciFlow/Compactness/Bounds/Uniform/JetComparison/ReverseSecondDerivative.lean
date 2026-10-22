@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Uniform.Algebra.CovariantSumCross
-
 import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Arity
 import DifferentialGeometry.Geometry.Connection.Convergence.DifferenceDerivativeBound
 import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Algebra
@@ -23,7 +22,6 @@ open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.CheegerGromovCompactness
 
 namespace DifferentialGeometry
-namespace PDE
 namespace RicciFlow
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -237,5 +235,4 @@ theorem reverseJetPack
     exact (hrev1 x hx).trans (le_max_left _ _)
 
 end RicciFlow
-end PDE
 end DifferentialGeometry

@@ -51,7 +51,6 @@ theorem IsForwardInvariantForODEOn.mem_posTangentConeAt_of_contDiffAt
   simpa only [hγt] using
     IsIntegralCurveOn.mem_posTangentConeAt_of_mapsTo_Icc hγIcc (by linarith) hmap
 
-
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 
 theorem IsIntegralCurveOn.inner_nonpos_of_mapsTo_Icc
@@ -82,6 +81,5 @@ theorem IsForwardInvariantForODEOn.inner_nonpos_of_contDiffAt
   exact hmax.isLocalMaxOn.hasFDerivWithinAt_nonpos
     (innerSL ℝ ν).hasFDerivAt.hasFDerivWithinAt
     (hC.mem_posTangentConeAt_of_contDiffAt hJ hν.1 hf)
-
 
 end DifferentialGeometry.Analysis.ODE

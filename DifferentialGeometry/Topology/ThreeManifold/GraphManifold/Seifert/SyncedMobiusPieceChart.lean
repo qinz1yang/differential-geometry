@@ -1,27 +1,15 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarBundleMobius
 
-/-!
-# Twisted charts with smooth local left inverses
-
-Lane MD5b, input of step (2) of `exists_syncedMobiusPiece`. The twisted chart of MD5's tier T4
-(`MobiusCover.chartMap`) has, near every point, a smooth left inverse defined on an open subset
-of the ambient carrier: the sheet inverse of the covering `pullProj`, followed by the base
-projection and the angle of the glued fibre coordinate (as in the proof of
-`MobiusCover.injective_mfderiv_pullSndU_assembled`), followed by the inverse of `unwrapA`,
-`w ↦ (w / ‖w‖, (2 ‖w‖ - 1) / 5)`. This strengthens `circleBundlesOverPlanarBases_mobius`
-(`circleBundlesOverPlanarBases_mobius_localInv`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 open Set
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace MobiusCover
 
@@ -196,4 +184,4 @@ theorem circleBundlesOverPlanarBases_mobius_localInv (C : CompactCarrier.{u})
   MobiusCover.exists_isTwistedChart_localInv (CircleFibration.relabelBase F M.surface e)
     M.isSmoothEmbedding M.range_embedding
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

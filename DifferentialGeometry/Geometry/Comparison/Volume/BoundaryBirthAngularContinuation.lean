@@ -2,11 +2,6 @@ import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryBirthIntervalFlow
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPhaseJacobiLinearFrame
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryJointJacobiFrame
 
-/-!
-A compact time tube extends the actual common birth seeds and their angular derivatives.
-The maximal flow agrees on a velocity neighborhood, so its literal angular differential agrees.
--/
-
 set_option autoImplicit false
 
 noncomputable section

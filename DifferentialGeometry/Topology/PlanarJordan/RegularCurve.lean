@@ -156,7 +156,6 @@ theorem exists_circle_embedding_of_isCompact_isConnected_regular_level
     refine ⟨e.symm x, ?_, e.apply_symm_apply x⟩
     simpa using And.intro hxU hxf
 
-
 private theorem exists_neighborhood_inside_iff_pos_or_neg_of_regular_defining_function
     {C U : Set Plane} {a : Plane} {f : Plane → ℝ}
     (hC : IsSeparating C) (hU : IsOpen U) (haC : a ∈ C) (haU : a ∈ U)
@@ -274,7 +273,6 @@ theorem exists_signed_regular_defining_function
     · intro x hx
       simpa only [Pi.neg_apply, neg_pos] using hn x hx
 
-
 theorem exists_neighborhood_inside_iff_pos_of_regular_defining_function
     {C U : Set Plane} {a : Plane} {f : Plane → ℝ}
     (hC : IsSeparating C) (hU : IsOpen U) (haC : a ∈ C) (haU : a ∈ U)
@@ -300,7 +298,6 @@ theorem exists_neighborhood_inside_iff_pos_of_regular_defining_function
     hzero x (hsub hx)]
   exact ⟨fun h => h.elim le_of_lt (fun h => h.ge), fun h => h.eq_or_lt.elim
     (fun h => Or.inr h.symm) Or.inl⟩
-
 
 private theorem exists_regular_defining_function_of_signed_finite_cover
     {ι : Type*} [Finite ι] {C : Set Plane} (hC : IsClosed C)
@@ -409,7 +406,6 @@ private theorem exists_regular_defining_function_of_signed_finite_cover
     intro hz
     simp only [hz, zero_apply, lt_self_iff_false] at hpos
 
-
 theorem exists_circle_embedding_of_local_regular_defining_functions
     {C : Set Plane} (hC : IsJordanCurve C)
     (hreg : ∀ a ∈ C, ∃ U : Set Plane, ∃ f : Plane → ℝ,
@@ -448,6 +444,5 @@ theorem exists_circle_embedding_of_local_regular_defining_functions
     (by simp [Plane]) hW hG.contDiffOn (hlevel.symm ▸ hC.isCompact)
       (hlevel.symm ▸ hC.isConnected) (fun x hx hxG => hGreg x ((hzeroW x hx).mpr hxG))
   exact ⟨γ, hγ, hγrange.trans hlevel⟩
-
 
 end DifferentialGeometry.Topology.PlanarJordan

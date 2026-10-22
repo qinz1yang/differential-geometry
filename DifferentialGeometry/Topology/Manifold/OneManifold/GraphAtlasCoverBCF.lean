@@ -4,34 +4,6 @@ import Mathlib.Order.Interval.Set.Infinite
 import Mathlib.Topology.Instances.Real.Lemmas
 import DifferentialGeometry.Topology.Maps.RelativeInteriorRemoval
 
-/-!
-# The shared `K₃` kernel, part (K-a): one-dimensional bases in graph-chart form and a finite
-chart-interval cover with coverage and regularity (lane B-BCF134; ZSP04 / BCF01-G1)
-
-Blueprint `master207B.tex`, ZSP04 (B:6531–6595) and BCF01 (B:9642–9716): "Use finitely many
-relatively compact coordinate intervals, enlarge them slightly with endpoints avoiding `∂D₃`, and
-take their union". Lead decision 14:4x: one generic kernel for the closed (C14-ZSP35c) and the
-boundary (B-BCF134) bindings; the base is given in GRAPH-CHART form (closed `slimBase_chart_BAS`).
-
-* `GraphAtlas1_BCF ι Bs`: charts `j : ι` with a continuous LINEAR coordinate `coord j : H →L[ℝ] ℝ`,
-  a smooth parametrization `param j : ℝ → H` on an open `dom j ⊆ ℝ`, `coord j ∘ param j = id` on
-  `dom j`, every piece `param j '' dom j` relatively open in `Bs`, and the pieces covering `Bs`.
-* `GraphAtlas1_BCF.image_relOpen_BCF`: `param j '' O` is relatively open in `Bs` for open
-  `O ⊆ dom j`.
-* `GraphAtlas1_BCF.exists_interval_cover_BCF`: a compact `Kset ⊆ Bs` is covered by the images of
-  finitely many open chart intervals `(a r, b r)` with `[a r, b r] ⊆ dom (c r)` and endpoints
-  outside a prescribed finite set `Fset` (the face points `∂D₃`).
-* `GraphAtlas1_BCF.cover_union_spec_BCF` (K-a): for such a cover,
-  `K' = ⋃_r param (c r) '' [a r, b r]` is compact, lies in `Bs`, contains `Kset` in its relative
-  interior, and `K' ∩ Dset` is regular in `Bs` (every point is a limit of relative interior points)
-  whenever `Dset ⊆ cl(int_{Bs} Dset)` and the relative frontier `Dset \ int_{Bs} Dset` lies in
-  `Kset`.
-
-Part (K-b) (merging `K'` into finitely many disjoint smooth arcs and loops) is the next package.
-Relative interiors are written `Subtype.val '' interior (Subtype.val ⁻¹' Z : Set Y)` (the same term
-as the boundary route's `relInterior_BIF Y Z`).
--/
-
 set_option autoImplicit false
 
 open Set Function Filter Topology
@@ -39,16 +11,10 @@ open scoped ContDiff
 
 namespace DifferentialGeometry.Topology
 
-/-- **A one-dimensional base in graph-chart form**: charts indexed by `ι`, each a smooth
-parametrization `param j` of a relatively open piece of `Bs` on an open `dom j ⊆ ℝ` with a
-continuous linear left inverse `coord j`; the pieces cover `Bs`. -/
 structure GraphAtlas1_BCF {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H] (ι : Type*)
     (Bs : Set H) where
-  /-- The linear chart coordinate `κ_j`. -/
   coord : ι → H →L[ℝ] ℝ
-  /-- The smooth parametrization `ψ_j`. -/
   param : ι → ℝ → H
-  /-- The open parameter domain. -/
   dom : ι → Set ℝ
   isOpen_dom : ∀ j, IsOpen (dom j)
   param_smooth : ∀ j, ContDiffOn ℝ ∞ (param j) (dom j)
@@ -61,15 +27,12 @@ namespace GraphAtlas1_BCF
 variable {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H] {ι : Type*} {Bs : Set H}
   (At : GraphAtlas1_BCF ι Bs)
 
-/-- A chart point lies in `Bs`. -/
 theorem param_mem_BCF {j : ι} {b : ℝ} (hb : b ∈ At.dom j) : At.param j b ∈ Bs :=
   (Set.ext_iff.mp At.cover _).mpr (mem_iUnion.mpr ⟨j, b, hb, rfl⟩)
 
-/-- `param j` is continuous on its domain. -/
 theorem continuousOn_param_BCF (j : ι) : ContinuousOn (At.param j) (At.dom j) :=
   (At.param_smooth j).continuousOn
 
-/-- **Open chart sets are relatively open**: `param j '' O = V ∩ Bs` for an open `V`. -/
 theorem image_relOpen_BCF {j : ι} {O : Set ℝ} (hO : IsOpen O) (hOD : O ⊆ At.dom j) :
     ∃ V : Set H, IsOpen V ∧ V ∩ Bs = At.param j '' O := by
   obtain ⟨V, hV, hVB⟩ := At.piece_relOpen j
@@ -87,7 +50,6 @@ theorem image_relOpen_BCF {j : ι} {O : Set ℝ} (hO : IsOpen O) (hOD : O ⊆ At
     rw [At.coord_param j b (hOD hbO)]
     exact hbO
 
-/-- An open chart interval lies in the relative interior of the closed one. -/
 theorem image_Ioo_subset_relInterior_BCF {j : ι} {a b : ℝ} (hab : Icc a b ⊆ At.dom j)
     {Z : Set H} (hZ : At.param j '' Icc a b ⊆ Z) :
     At.param j '' Ioo a b ⊆ Subtype.val '' interior (Subtype.val ⁻¹' Z : Set Bs) := by
@@ -98,12 +60,10 @@ theorem image_Ioo_subset_relInterior_BCF {j : ι} {a b : ℝ} (hab : Icc a b ⊆
   obtain ⟨t, ht, rfl⟩ : z ∈ At.param j '' Ioo a b := hVB ▸ hz
   exact hZ ⟨t, Ioo_subset_Icc_self ht, rfl⟩
 
-/-- A closed chart interval has compact image. -/
 theorem isCompact_image_Icc_BCF {j : ι} {a b : ℝ} (hab : Icc a b ⊆ At.dom j) :
     IsCompact (At.param j '' Icc a b) :=
   isCompact_Icc.image_of_continuousOn ((At.continuousOn_param_BCF j).mono hab)
 
-/-- The endpoints of a chart interval are limits of its interior points. -/
 theorem endpoints_mem_closure_BCF {j : ι} {a b : ℝ} (hlt : a < b) (hab : Icc a b ⊆ At.dom j) :
     At.param j a ∈ closure (At.param j '' Ioo a b) ∧
       At.param j b ∈ closure (At.param j '' Ioo a b) := by
@@ -114,9 +74,6 @@ theorem endpoints_mem_closure_BCF {j : ι} {a b : ℝ} (hlt : a < b) (hab : Icc 
   rw [hcl] at himg
   exact ⟨himg ⟨a, left_mem_Icc.mpr hlt.le, rfl⟩, himg ⟨b, right_mem_Icc.mpr hlt.le, rfl⟩⟩
 
-/-- **Finite chart-interval cover** (ZSP04's base step on the atlas): a compact `Kset ⊆ Bs` is
-covered by the images of finitely many open chart intervals with closures in the domains and
-endpoints outside a finite set `Fset`. -/
 theorem exists_interval_cover_BCF {Kset Fset : Set H} (hK : IsCompact Kset) (hKB : Kset ⊆ Bs)
     (hF : Fset.Finite) :
     ∃ (n : ℕ) (c : Fin n → ι) (a b : Fin n → ℝ),
@@ -160,10 +117,6 @@ theorem exists_interval_cover_BCF {Kset Fset : Set H} (hK : IsCompact Kset) (hKB
   simp only [Equiv.symm_apply_apply]
   exact hVB z ▸ ⟨hyz, hKB hy⟩
 
-/-- **(K-a) Coverage and regularity of the union of closed chart intervals**: for a finite family
-of chart intervals whose open images cover `Kset`, the union `K'` of the closed images is compact,
-lies in `Bs`, contains `Kset` in its relative interior, and `K' ∩ Dset` is regular in `Bs` when
-`Dset` is regular with relative frontier inside `Kset`. -/
 theorem cover_union_spec_BCF {n : ℕ} {c : Fin n → ι} {a b : Fin n → ℝ}
     (hab : ∀ r, a r < b r ∧ Icc (a r) (b r) ⊆ At.dom (c r))
     {Kset Dset : Set H} (hKcov : Kset ⊆ ⋃ r, At.param (c r) '' Ioo (a r) (b r))
@@ -183,7 +136,6 @@ theorem cover_union_spec_BCF {n : ℕ} {c : Fin n → ι} {a b : Fin n → ℝ}
     rw [hVB r] at hz
     obtain ⟨t, ht, rfl⟩ := hz
     exact mem_iUnion.mpr ⟨r, t, Ioo_subset_Icc_self ht, rfl⟩
-  -- a point of `V r ∩ Bs` with a relative neighbourhood inside `Dset` is in `int_{Bs}(K' ∩ Dset)`
   have hkey : ∀ r z, z ∈ V r → z ∈ Subtype.val '' interior (Subtype.val ⁻¹' Dset : Set Bs) →
       z ∈ Subtype.val '' interior (Subtype.val ⁻¹' (K' ∩ Dset) : Set Bs) := by
     intro r z hzV hzD
@@ -202,13 +154,13 @@ theorem cover_union_spec_BCF {n : ℕ} {c : Fin n → ι} {a b : Fin n → ℝ}
     rw [_root_.mem_closure_iff]
     intro N hN hyN
     by_cases hyU : ∃ r, y ∈ At.param (c r) '' Ioo (a r) (b r)
-    · -- interior case: `y ∈ V r`, and `y` is a limit of relative interior points of `Dset`
+    ·
       obtain ⟨r, hr⟩ := hyU
       have hyV : y ∈ V r := ((hVB r).symm ▸ hr : y ∈ V r ∩ Bs).1
       obtain ⟨z, ⟨hzN, hzV⟩, hzD⟩ :=
         _root_.mem_closure_iff.mp (hDreg hyD) (N ∩ V r) (hN.inter (hV r)) ⟨hyN, hyV⟩
       exact ⟨z, hzN, hkey r z hzV hzD⟩
-    · -- endpoint case: `y ∉ Kset`, hence `y ∈ int_{Bs} Dset`, and `y` is a limit of chart points
+    ·
       have hyKs : y ∉ Kset := fun h => hyU (mem_iUnion.mp (hKcov h))
       have hyD' : y ∈ Subtype.val '' interior (Subtype.val ⁻¹' Dset : Set Bs) := by
         by_contra h
@@ -230,10 +182,6 @@ theorem cover_union_spec_BCF {n : ℕ} {c : Fin n → ι} {a b : Fin n → ℝ}
       exact ⟨z, hzN, hkey r z hzVB.1
         (mem_image_interior_preimage_val_iff.mpr ⟨hzVB.2, O, hO, hzO, hOD⟩)⟩
 
-/-- **(K-a), the kernel's first half in one statement**: a compact `Kset ⊆ Bs`, a finite face set
-`Fset` and a regular `Dset ⊆ Bs` with relative frontier in `Kset` admit finitely many closed
-chart intervals with endpoints outside `Fset` whose union `K'` is compact, lies in `Bs`, contains
-`Kset` in its relative interior, and meets `Dset` in a regular set. -/
 theorem exists_cover_union_BCF {Kset Fset Dset : Set H} (hK : IsCompact Kset) (hKB : Kset ⊆ Bs)
     (hF : Fset.Finite)
     (hDreg : Dset ⊆ closure (Subtype.val '' interior (Subtype.val ⁻¹' Dset : Set Bs)))
@@ -253,7 +201,6 @@ theorem exists_cover_union_BCF {Kset Fset Dset : Set H} (hK : IsCompact Kset) (h
 
 end GraphAtlas1_BCF
 
-/-- **Inhabitant**: the real line as a one-chart graph atlas of itself. -/
 def lineGraphAtlas_BCF : GraphAtlas1_BCF Unit (univ : Set ℝ) where
   coord := fun _ => ContinuousLinearMap.id ℝ ℝ
   param := fun _ => id

@@ -4,30 +4,6 @@ import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
 import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 
-/-!
-# The Euler field and the smooth radial lift of the soul flow field (lane CMS3-CARRIER2, G4b)
-
-LFR47 (blueprint master207A, `lem:collapse-soul-flow-smooth-carrier`): "the retained ray formula
-identifies `V` with unit radial differentiation in `Ê`. Inside, it identifies `V` with
-`a(|w|) ∂_{|w|}`, zero near zero ... This is a global smooth field on the smooth bundle."
-
-For a smooth vector bundle `V → B` with a smooth fibre metric:
-
-* `carrierFiberScale (t, z) = ⟨z.proj, t • z.snd⟩` (smooth, `contMDiff_totalSpace_smul`);
-* `carrierEulerVector z = d/dt|_{t=1} ⟨z.proj, t • z.snd⟩`, the Euler (position) field; the section
-  `z ↦ ⟨z, carrierEulerVector z⟩` is smooth (tangent map of the scaling, evaluated on the smooth
-  section `z ↦ ((1, 1), (z, 0))` of `T(ℝ × TotalSpace)`);
-* `carrierRadialCoeff prof q = prof (√q) / √q`: smooth when `prof` is smooth and vanishes on
-  `(-∞, δ]`, `δ > 0`;
-* `carrierRadialField prof z = carrierRadialCoeff prof ⟪z.2, z.2⟫ • carrierEulerVector z`
-  `= prof(|w|) ∂_{|w|}`: a smooth section;
-* `mfderiv_carrierRadialField`: if a differentiable `e : TotalSpace F V → M` and a field `X` on `M`
-  satisfy LFR46's ray identification (`X (e ⟨s, τ w⟩) = prof τ • ∂_τ e ⟨s, τ w⟩` for unit `w`,
-  `τ > 0`) and `X = 0` on `e` of the zero section, then `de (carrierRadialField prof z) = X (e z)`
-  for every `z`;
-* `exists_smooth_carrierLift`: the first conclusion of the frozen LFR47 statement.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -48,7 +24,6 @@ variable {EB : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB]
   [ContMDiffVectorBundle ∞ F V IB]
 
 variable (F V) in
-/-- Fibrewise scaling `(t, z) ↦ t • z` on the total space. -/
 def carrierFiberScale (p : ℝ × TotalSpace F V) : TotalSpace F V :=
   ⟨p.2.proj, p.1 • p.2.snd⟩
 
@@ -65,12 +40,10 @@ theorem carrierFiberScale_one (z : TotalSpace F V) : carrierFiberScale F V (1, z
   rw [one_smul]
 
 variable (IB) in
-/-- The Euler (position) vector at `z`: the velocity at `t = 1` of `t ↦ t • z`. -/
 def carrierEulerVector (z : TotalSpace F V) : TangentSpace (IB.prod 𝓘(ℝ, F)) z :=
   mfderiv (𝓘(ℝ, ℝ).prod (IB.prod 𝓘(ℝ, F))) (IB.prod 𝓘(ℝ, F)) (carrierFiberScale F V) (1, z)
     ((1 : ℝ), (0 : EB × F))
 
-/-- **The Euler field is a smooth section of the tangent bundle of the total space.** -/
 theorem contMDiff_carrierEulerVector :
     ContMDiff (IB.prod 𝓘(ℝ, F)) (IB.prod 𝓘(ℝ, F)).tangent ∞
       (fun z => (⟨z, carrierEulerVector IB z⟩ : TangentBundle (IB.prod 𝓘(ℝ, F)) (TotalSpace F V))) := by
@@ -94,7 +67,6 @@ theorem contMDiff_carrierEulerVector :
     TangentBundle (IB.prod 𝓘(ℝ, F)) (TotalSpace F V))) (carrierFiberScale_one z).symm
 
 omit [IsManifold IB ∞ B] [ContMDiffVectorBundle ∞ F V IB] in
-/-- The Euler vector is the velocity of the scaling curve `t ↦ t • z` at `t = 1`. -/
 theorem hasMFDerivAt_carrierScaleCurve (z : TotalSpace F V) :
     HasMFDerivAt 𝓘(ℝ, ℝ) (IB.prod 𝓘(ℝ, F))
       (fun t : ℝ => (⟨z.proj, t • z.snd⟩ : TotalSpace F V)) 1
@@ -119,11 +91,9 @@ end Euler
 
 section Coefficient
 
-/-- The radial coefficient `q ↦ prof (√q) / √q` (so that `coeff (|w|²) • w = prof (|w|) • w/|w|`). -/
 def carrierRadialCoeff (prof : ℝ → ℝ) (q : ℝ) : ℝ :=
   prof (Real.sqrt q) / Real.sqrt q
 
-/-- The radial coefficient is smooth when `prof` is smooth and vanishes on `(-∞, δ]`, `δ > 0`. -/
 theorem contDiff_carrierRadialCoeff {δ : ℝ} (hδ : 0 < δ) {prof : ℝ → ℝ}
     (hprof : ContDiff ℝ ∞ prof) (hprof0 : ∀ τ ≤ δ, prof τ = 0) :
     ContDiff ℝ ∞ (carrierRadialCoeff prof) := by
@@ -158,11 +128,9 @@ variable {EB : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB]
   [ContMDiffVectorBundle ∞ F V IB]
 
 variable (IB) in
-/-- The radial field `prof (|w|) ∂_{|w|} = (prof (|w|) / |w|) • (Euler field)` on the total space. -/
 def carrierRadialField (prof : ℝ → ℝ) (z : TotalSpace F V) : TangentSpace (IB.prod 𝓘(ℝ, F)) z :=
   carrierRadialCoeff prof (inner ℝ z.snd z.snd) • carrierEulerVector IB z
 
-/-- **The radial field is a smooth section** (`prof` smooth, vanishing on `(-∞, δ]`, `δ > 0`). -/
 theorem contMDiff_carrierRadialField [IsContMDiffRiemannianBundle IB ∞ F V] {δ : ℝ} (hδ : 0 < δ)
     {prof : ℝ → ℝ} (hprof : ContDiff ℝ ∞ prof) (hprof0 : ∀ τ ≤ δ, prof τ = 0) :
     ContMDiff (IB.prod 𝓘(ℝ, F)) (IB.prod 𝓘(ℝ, F)).tangent ∞
@@ -181,7 +149,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
 omit [IsManifold IB ∞ B] [ContMDiffVectorBundle ∞ F V IB] in
-/-- The differential of `e` on the Euler vector at `τ • w` is `τ` times the ray velocity. -/
 theorem mfderiv_carrierEulerVector_of_ray {e : TotalSpace F V → M} (s : B) (w : V s) (τ : ℝ)
     (he : MDifferentiableAt (IB.prod 𝓘(ℝ, F)) I e ⟨s, τ • w⟩)
     {Y : TangentSpace I (e ⟨s, τ • w⟩)}
@@ -216,7 +183,6 @@ theorem mfderiv_carrierEulerVector_of_ray {e : TotalSpace F V → M} (s : B) (w 
   rwa [one_apply_eq_self, one_smul, one_apply_eq_self, smul_eq_mul, one_mul] at hL
 
 omit [IsManifold IB ∞ B] [ContMDiffVectorBundle ∞ F V IB] in
-/-- **The radial field lifts `X`** along any differentiable `e` with LFR46's ray identification. -/
 theorem mfderiv_carrierRadialField {e : TotalSpace F V → M}
     (he : ∀ z, MDifferentiableAt (IB.prod 𝓘(ℝ, F)) I e z)
     (X : (x : M) → TangentSpace I x) (prof : ℝ → ℝ) (hXS : ∀ s : B, X (e ⟨s, 0⟩) = 0)
@@ -250,7 +216,6 @@ theorem mfderiv_carrierRadialField {e : TotalSpace F V → M}
     have h := key s (‖v‖⁻¹ • v) (norm_smul_inv_norm hv) ‖v‖ (norm_pos_iff.mpr hv)
     rwa [smul_inv_smul₀ hn] at h
 
-/-- **LFR47, first conclusion (the smooth lift of the soul-flow field).** -/
 theorem exists_smooth_carrierLift [IsContMDiffRiemannianBundle IB ∞ F V]
     {e : TotalSpace F V → M} (he : ∀ z, MDifferentiableAt (IB.prod 𝓘(ℝ, F)) I e z)
     (X : (x : M) → TangentSpace I x) {δ : ℝ} (hδ : 0 < δ) (prof : ℝ → ℝ)

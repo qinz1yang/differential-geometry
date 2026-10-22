@@ -1,21 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HP6bSwitchCoarseP6HPB3
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6DbbMinRescaleP6KT
 
-/-!
-# kernel body 截断形孪生（O-CH11-KTRUNC1 G1，`_P6KT`）
-
-lead 10-08 裁定：kernel body 的 `hslabK`（NotKBody，HPB3:70）与 final (D1)(D2)（FinalBody，HPB3:263–264）改为
-**截断形**——终点 `time j.succ` / `horizon` 换成 `min (time j.succ) (tK n)` / `min horizon (tK n)`，
-`tK` 与 `Q T₀` 同层隐式引入，并在 `has` 后加连接行 `hTnK : ∀ n, (Tn n : ℝ) ≤ tK n`（下游取 `tK := Tn`）。
-无新 Prop / 新具名合同：截断形 = 既有 `DerivativeBoundBefore` 的终点参数化。冻结件（HPB3 Body / Exp）不动。
-* `NotKBodyT_P6KT` / `FinalBodyT_P6KT`：HPB3 Body 逐字 + 上述 3（final 4）处编辑（生成器断言计数）；
-* `NotKKernelExpT_P6KT` / `FinalKernelExpT_P6KT`：exp 形（`C = p6CoarseC ε`），同 HPB3 Exp 逐字换 Body；
-* 桥（PROVED）：T ⇒ 原（取 `tK := Tn`，`min_le_left` 单调，`hTnK := le_rfl`）；反向不成立（T 更强：前提更弱）。
-kernel 证明里 `hslabK` / (D1)(D2) 的使用点全部在 `≤ t n = σ n ≤ Tn n` 的 slab 上（G0 核查，见
-`state-O-CH11-KTRUNC1.md`），故 T 形由 G2（`P6KernelTrunc*P6KT`）以与 JK2 相同的槽付出。
-生成：`build-logs/scratch/O-CH11-KTRUNC1/gen/gen_g1.py`。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -24,23 +9,20 @@ open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
-
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
 namespace ObservedHistory
 
-open GC.LongTime.Ch11 (epsW_CXOU2 epsW_CXOU2_pos p6CoarseC_C11GT6)
+open DifferentialGeometry.RicciFlow.LongTime (epsW_CXOU2 epsW_CXOU2_pos p6CoarseC_C11GT6)
 
-/-- **event notK kernel Body 的截断形（`_P6KT`）**：`NotKBodyNoJ10_P6HPB3` 逐字，`hslabK` 换截断形
-（终点 `min ((K n).time j.succ) (tK n)`）、`{Q T₀ tK}`、`has` 后加 `hTnK`。 -/
 def NotKBodyT_P6KT (ε C : ℝ) : Prop :=
     ∀ {C1' C2' : ℝ} {Ctime' : ℝ≥0}, C ≤ C1' → C ≤ C2' → C.toNNReal ≤ Ctime' →
       ∀ {Ctime : ℝ≥0} {phi : ℝ → ℝ}, (hphi : Perelman.AdmissiblePinchingFunction phi) →
@@ -225,9 +207,6 @@ def NotKBodyT_P6KT (ε C : ℝ) : Prop :=
       (hsel : ∀ n, ¬ (Kh n).HasSpatialCanonicalTimeControl ε C1' C2' Ctime' (σ n) (y n)) →
       False
 
-/-- **final kernel Body 的截断形（`_P6KT`）**：`FinalBodyNoJ10_P6HPB3` 逐字，(D1) 换截断形
-（终点 `min ((K n).time j.succ) (tK n)`）、(D2) 终点换 `min (K n).horizon (tK n)`、`{Q T₀ tK}`、
-`has` 后加 `hTnK`。 -/
 def FinalBodyT_P6KT (ε C : ℝ) : Prop :=
     ∀ {C1' C2' : ℝ} {Ctime' : ℝ≥0}, C ≤ C1' → C ≤ C2' → C.toNNReal ≤ Ctime' →
       ∀ {Ctime : ℝ≥0} {phi : ℝ → ℝ}, (_ : Perelman.AdmissiblePinchingFunction phi) →
@@ -458,20 +437,16 @@ def FinalBodyT_P6KT (ε C : ℝ) : Prop :=
       (_ : ∀ n, ¬ (Kh n).HasSpatialCanonicalTimeControl ε C1' C2' Ctime' (σ n) (y n)) →
       False
 
-/-- **exp 形截断 event kernel（`_P6KT`）**：`NotKKernelExpNoJ10_P6HPB3` 逐字，Body 换 `NotKBodyT_P6KT`。 -/
 def NotKKernelExpT_P6KT : Prop :=
     ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW_CXOU2.{u} →
     ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} → ε ≤ coneAccuracy →
     NotKBodyT_P6KT.{u} ε (p6CoarseC_C11GT6.{u} ε)
 
-/-- **exp 形截断 final kernel（`_P6KT`）**：`FinalKernelExpNoJ10_P6HPB3` 逐字，Body 换 `FinalBodyT_P6KT`。 -/
 def FinalKernelExpT_P6KT : Prop :=
     ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW_CXOU2.{u} →
     ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} → ε ≤ coneAccuracy →
     FinalBodyT_P6KT.{u} ε (p6CoarseC_C11GT6.{u} ε)
 
-/-- **桥 T ⇒ 原（PROVED，`_P6KT`）**：截断形 Body 推出 HPB3 原 Body（`tK := Tn`；全形 `hslabK` 经
-`eventSlabsDerivT_of_full_P6KT` 截断；`hTnK := le_rfl`）。 -/
 theorem notKBodyNoJ10_of_T_P6KT {ε C : ℝ} (h : NotKBodyT_P6KT.{u} ε C) :
     NotKBodyNoJ10_P6HPB3.{u} ε C := by
   unfold NotKBodyT_P6KT at h
@@ -483,7 +458,6 @@ theorem notKBodyNoJ10_of_T_P6KT {ε C : ℝ} (h : NotKBodyT_P6KT.{u} ε C) :
     hbirthA hpinchK0 (fun n => (K n).eventSlabsDerivT_of_full_P6KT (hslabK n) (Tn n)) Kh hKh σ y
     hpos R hRdef hRpos hRlt hnotKs hκd hvolK haP hpinL Tn aSeed haT hsT has (fun _ => le_rfl)
 
-/-- **桥 T ⇒ 原（PROVED，`_P6KT`）**：截断形 final Body 推出 HPB3 原 final Body（`tK := Tn`）。 -/
 theorem finalBodyNoJ10_of_T_P6KT {ε C : ℝ} (h : FinalBodyT_P6KT.{u} ε C) :
     FinalBodyNoJ10_P6HPB3.{u} ε C := by
   unfold FinalBodyT_P6KT at h
@@ -499,22 +473,18 @@ theorem finalBodyNoJ10_of_T_P6KT {ε C : ℝ} (h : FinalBodyT_P6KT.{u} ε C) :
       (min_le_left ((K n).horizon) (Tn n : ℝ)) (hD2 n)) hqR hnotK Kh hKh σ y R
     hσ hyG hRn hRpos κd hκd hvolK aP haP hpinL hT₀ Tn aSeed haT hsT has (fun _ => le_rfl)
 
-/-- **桥 T ⇒ 原（exp 形，PROVED，`_P6KT`）**。 -/
 theorem notKKernelExp_of_T_P6KT (h : NotKKernelExpT_P6KT.{u}) : NotKKernelExpNoJ10_P6HPB3.{u} :=
   fun ε hε h11 hW hX hN hc => notKBodyNoJ10_of_T_P6KT (h ε hε h11 hW hX hN hc)
 
-/-- **桥 T ⇒ 原（exp 形，PROVED，`_P6KT`）**。 -/
 theorem finalKernelExp_of_T_P6KT (h : FinalKernelExpT_P6KT.{u}) : FinalKernelExpNoJ10_P6HPB3.{u} :=
   fun ε hε h11 hW hX hN hc => finalBodyNoJ10_of_T_P6KT (h ε hε h11 hW hX hN hc)
 
-/-- **桥 T-exp ⇒ J10GEN2B ∃ 形（PROVED，`_P6KT`）**：经 HPB3 `notKKernelNoJ10_of_exp_P6HPB3`。 -/
 theorem notKKernelNoJ10_of_T_P6KT (h : NotKKernelExpT_P6KT.{u}) : NotKKernelNoJ10_P6JB.{u} :=
   notKKernelNoJ10_of_exp_P6HPB3 (notKKernelExp_of_T_P6KT h)
 
-/-- **桥 T-exp ⇒ J10GEN2B ∃ 形（PROVED，`_P6KT`）**：经 HPB3 `finalKernelNoJ10_of_exp_P6HPB3`。 -/
 theorem finalKernelNoJ10_of_T_P6KT (h : FinalKernelExpT_P6KT.{u}) : FinalKernelNoJ10_P6JB.{u} :=
   finalKernelNoJ10_of_exp_P6HPB3 (finalKernelExp_of_T_P6KT h)
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

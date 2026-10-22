@@ -1,16 +1,6 @@
 import DifferentialGeometry.Analysis.Calculus.Cutoff.UniformAxisCutoff
 import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 
-/-!
-# Consumers of CFS22
-
-* `smoothTransition_cfs_profile`: Mathlib's `Real.smoothTransition` satisfies the four profile
-  hypotheses of `cfs22_row` (smooth, `0` on `(−∞, 0]`, `1` on `[1, ∞)`, values in `[0, 1]`).
-* `cfs22_cutoff_eq_zero_off_seven`: under the hypotheses of `cfs22_row`, the cutoff vanishes at
-  `f(p)` whenever no `|η_i(p)| < 7ℓ` on `U_i` (closed-support localization, value form).
-* `cfs22_endpoint_derivative`: the derivative bound at the perturbed point `f(p)` itself.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -18,9 +8,8 @@ noncomputable section
 open Set Filter Topology
 open scoped ContDiff BigOperators
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
-/-- `Real.smoothTransition` is an admissible CFS22 profile. -/
 theorem smoothTransition_cfs_profile :
     ContDiff ℝ ∞ Real.smoothTransition ∧ (∀ t ≤ 0, Real.smoothTransition t = 0) ∧
       (∀ t, 1 ≤ t → Real.smoothTransition t = 1) ∧
@@ -33,7 +22,6 @@ variable {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
   {I : Type*} [Fintype I] {E : I → Type*} [∀ i, NormedAddCommGroup (E i)]
   [∀ i, InnerProductSpace ℝ (E i)]
 
-/-- Value form of the closed-support localization. -/
 theorem cfs22_cutoff_eq_zero_off_seven {χ : ℝ → ℝ} (hχ : ContDiff ℝ ∞ χ)
     (hχ0 : ∀ t ≤ 0, χ t = 0) (hχ1 : ∀ t, 1 ≤ t → χ t = 1) (hχI : ∀ t, χ t ∈ Icc (0 : ℝ) 1)
     {P : ℝ} (hP1 : 1 ≤ P) (hP : ∀ t, |deriv χ t| ≤ P) (N : ℕ)
@@ -56,7 +44,6 @@ theorem cfs22_cutoff_eq_zero_off_seven {χ : ℝ → ℝ} (hχ : ContDiff ℝ �
   obtain ⟨i, hiU, hη⟩ := h (subset_tsupport _ hne)
   exact absurd (hp i hiU) (not_le.mpr hη)
 
-/-- The derivative bound at the perturbed point `f(p)` (segment parameter `t = 1`). -/
 theorem cfs22_endpoint_derivative {χ : ℝ → ℝ} (hχ : ContDiff ℝ ∞ χ)
     (hχ0 : ∀ t ≤ 0, χ t = 0) (hχ1 : ∀ t, 1 ≤ t → χ t = 1) (hχI : ∀ t, χ t ∈ Icc (0 : ℝ) 1)
     {P : ℝ} (hP1 : 1 ≤ P) (hP : ∀ t, |deriv χ t| ≤ P) (N : ℕ)
@@ -77,4 +64,4 @@ theorem cfs22_endpoint_derivative {χ : ℝ → ℝ} (hχ : ContDiff ℝ ∞ χ)
     hcount hcomp hplateau hpert hZM).2.2.2.2 p 1 ⟨zero_le_one, le_rfl⟩
   simpa using h
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

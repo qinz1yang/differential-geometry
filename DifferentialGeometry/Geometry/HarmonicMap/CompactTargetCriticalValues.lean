@@ -14,15 +14,10 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]
   [IsManifold 𝓘(ℝ, E) ∞ M] [T2Space M]
 
-/-- Values of the actual disk at its interior noninjective differentials. -/
 def diskInteriorCriticalValues (q : C(closedDisk, M)) : Set M :=
   q '' {z : closedDisk | ‖(z : ℂ)‖ < 1 ∧ ¬ Function.Injective
     (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (diskExtension q) z)}
 
-/-- A compact target set avoiding the prescribed trace has its FULL inverse
-image in a compact interior source set. The actual Morrey critical points and
-values over that target set are finite. No boundary rank or boundary singleton
-law, global finiteness, or changed metric is required. -/
 theorem IsMorreyDisk.compact_preimage_and_finite_critical_values_away_trace
     {g : SmoothRiemannianMetric 𝓘(ℝ, E) M} {γ : freeLoop M}
     {q : C(closedDisk, M)} (hq : IsMorreyDisk g γ q)
@@ -62,8 +57,6 @@ theorem IsMorreyDisk.compact_preimage_and_finite_critical_values_away_trace
   rintro y ⟨⟨z, hz, rfl⟩, hy⟩
   exact ⟨z, ⟨hy, hz.2⟩, rfl⟩
 
-/-- The actual interior critical values are locally finite off the prescribed
-trace image, even when critical points could accumulate at the source boundary. -/
 theorem IsMorreyDisk.locally_finite_critical_values_away_trace
     {g : SmoothRiemannianMetric 𝓘(ℝ, E) M} {γ : freeLoop M}
     {q : C(closedDisk, M)} (hq : IsMorreyDisk g γ q)

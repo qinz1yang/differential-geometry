@@ -3,7 +3,7 @@ import DifferentialGeometry.Geometry.Metric.Approximation.RealBallExamples
 import DifferentialGeometry.Geometry.Metric.Approximation.OpenBallApproximation
 import Mathlib.Order.Filter.AtTopBot.Basic
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 open Filter
 
@@ -99,4 +99,4 @@ theorem iff_eventually_open_approx [CompleteSpace Y] :
 
 end PointedGHConverges
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

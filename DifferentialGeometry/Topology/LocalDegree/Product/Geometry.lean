@@ -9,10 +9,8 @@ namespace DifferentialGeometry.LocalDegree
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   (K : Submodule ℝ E) [K.HasOrthogonalProjection]
 
-
 def orthogonalProductField (F : K → K) (x : E) : E :=
   (F (K.orthogonalProjectionOnto x) : E) + Kᗮ.starProjection x
-
 
 @[simp]
 theorem orthogonalProductField_projection (F : K → K) (x : E) :
@@ -20,7 +18,6 @@ theorem orthogonalProductField_projection (F : K → K) (x : E) :
   change K.orthogonalProjectionOnto (_ + _) = _
   rw [map_add, Submodule.orthogonalProjectionOnto_mem_subspace_eq_self,
     Submodule.orthogonalProjectionOnto_apply_of_mem_orthogonal (Kᗮ.starProjection_apply_mem x), add_zero]
-
 
 theorem orthogonalProductField_orthogonalProjection (F : K → K) (x : E) :
     Kᗮ.starProjection (orthogonalProductField K F x) = Kᗮ.starProjection x := by
@@ -34,7 +31,6 @@ private theorem projection_closedBall {R : ℝ} :
   intro x hx
   rw [mem_closedBall, dist_zero_right] at hx ⊢
   exact (K.norm_orthogonalProjectionOnto_apply_le x).trans hx
-
 
 theorem IsolatingRadius.orthogonalProduct {F : K → K} {R : ℝ} (h : IsolatingRadius F 0 R) :
     IsolatingRadius (orthogonalProductField K F) 0 R where
@@ -64,7 +60,6 @@ private theorem sphere_scaled_mem {R : ℝ} (r : Ioc (0 : ℝ) R) (v : sphere (0
     norm_eq_of_mem_sphere v, mul_one]
   exact r.property.2
 
-
 def orthogonalProductInterpolation {F : K → K} {R : ℝ} (h : IsolatingRadius F 0 R)
     (r : Ioc (0 : ℝ) R) : C(I × sphere (0 : E) 1, E) where
   toFun p := (1 - (p.1 : ℝ)) • orthogonalProductField K F ((r : ℝ) • (p.2 : E)) +
@@ -82,7 +77,6 @@ def orthogonalProductInterpolation {F : K → K} {R : ℝ} (h : IsolatingRadius 
           ((orthogonalSphereSuspension K (sphereMap F 0 R h.continuousOn h.nonzero r)).continuous.comp
             continuous_snd))))
 
-
 theorem orthogonalProductInterpolation_orthogonalProjection {F : K → K} {R : ℝ}
     (h : IsolatingRadius F 0 R) (r : Ioc (0 : ℝ) R) (t : I) (x : sphere (0 : E) 1) :
     Kᗮ.starProjection (orthogonalProductInterpolation K h r (t, x)) =
@@ -93,7 +87,6 @@ theorem orthogonalProductInterpolation_orthogonalProjection {F : K → K} {R : �
   rw [map_add, map_smul, map_smul, map_smul, orthogonalProductField_orthogonalProjection,
     map_smul, orthogonalRadialExtension_orthogonalProjection, ← add_smul,
     sub_add_cancel, one_smul]
-
 
 theorem orthogonalProductInterpolation_equator {F : K → K} {R : ℝ}
     (h : IsolatingRadius F 0 R) (r : Ioc (0 : ℝ) R) (t : I)
@@ -110,7 +103,6 @@ theorem orthogonalProductInterpolation_equator {F : K → K} {R : ℝ}
     Submodule.starProjection_orthogonal_apply_eq_zero u.val.property,
     smul_zero, add_zero, sphereMap_apply, zero_add, Submodule.coe_smul_of_tower,
     smul_smul, add_smul, mul_assoc]
-
 
 theorem orthogonalProductInterpolation_ne_zero {F : K → K} {R : ℝ}
     (h : IsolatingRadius F 0 R) (r : Ioc (0 : ℝ) R) (p : I × sphere (0 : E) 1) :
@@ -136,7 +128,6 @@ theorem orthogonalProductInterpolation_ne_zero {F : K → K} {R : ℝ}
   rw [orthogonalProductInterpolation_equator K h r p.1 u p.2 rfl] at hz
   have he : (F ((r : ℝ) • u.val) : E) = 0 := (smul_eq_zero.mp hz).resolve_left ha.ne'
   exact hF (Subtype.ext he)
-
 
 def orthogonalProductSphereHomotopy {F : K → K} {R : ℝ}
     (h : IsolatingRadius F 0 R) (r : Ioc (0 : ℝ) R) :
@@ -168,7 +159,6 @@ def orthogonalProductSphereHomotopy {F : K → K} {R : ℝ}
     simp only [sub_self, zero_smul, zero_add, smul_smul, one_mul, norm_smul,
       Real.norm_of_nonneg r.property.1.le, norm_eq_of_mem_sphere, mul_one,
       inv_mul_cancel₀ r.property.1.ne', one_smul]
-
 
 @[simp]
 theorem orthogonalProductSphereHomotopy_apply {F : K → K} {R : ℝ}

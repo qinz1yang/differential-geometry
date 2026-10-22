@@ -88,7 +88,6 @@ theorem level_set_eq_interval_of_monotoneOn_left_constant
       have htu : f t ≤ f u := hmono htab hu.1 ht.2
       exact ⟨htab, le_antisymm (htu.trans_eq hu.2) (hw.2.symm.trans_le hwt')⟩
 
-
 theorem exists_finite_level_set_partition_of_monotoneOn_left_constant
     {f : ℝ → α} {a b : ℝ}
     (hfinite : (f '' Icc a b).Finite)

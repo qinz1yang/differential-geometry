@@ -1,18 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryGeometricExportsProducerOBD
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryFaceCountsBCF
 
-/-!
-# Consumers of the BD1 exports (lane O-BD1)
-
-* `BoundaryGeometricExports74b.faceCounts_OBD`: the exports' G7 partition with G7' (FC40's disk
-  counts): on every component of `∂M₂` an embedded face partition whose disks are whole edge
-  fibres, with two disks on a sphere face and none on a torus face;
-* `BoundaryGeometricExports74b.cuspCollar_closure_subset_OBD`: the collar shrink and the E4c
-  product give a closed collar `cl U ⊆ C_b \ H_b` around the boundary component;
-* `BoundaryGaf02ChainE.exists_dec_faceCounts_OBD`: the producer composed with the counts (the
-  decomposition `dec` and its exports chosen together, then consumed).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -20,10 +8,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Analysis DifferentialGeometry.Topology GC.GraphManifold
-  GC.GraphManifold.Assembly
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -50,8 +38,6 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
   {Kj : ℕ} {Ξ Sg eg c cw : Fin 3 → ℝ} {bcut bder κ : ℝ}
   {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ} {dec : BoundaryActualDecompositionV2b C}
 
-/-- **G7 + G7' from the exports**: on every component of `∂M₂` an embedded face partition with the
-disks = whole edge fibres over `f₂(H_e)`, two disks on a sphere face, none on a torus face. -/
 theorem BoundaryGeometricExports74b.faceCounts_OBD (geom : BoundaryGeometricExports74b C dec) :
     ∀ x ∈ frontier dec.slim.M₂, ∃ P : Surface.EmbeddedFacePartition_BCF
         (connectedComponentIn (frontier dec.slim.M₂) x),
@@ -66,9 +52,6 @@ theorem BoundaryGeometricExports74b.faceCounts_OBD (geom : BoundaryGeometricExpo
   obtain ⟨P, hdisk, -⟩ := geom.partition x hx
   exact ⟨P, hdisk, dec.slim.bcf03_counts_BCF03 x hx P⟩
 
-/-- **The closed collar of a boundary component** from the exports: the collar shrink `U` (open,
-around the component, inside the core) has closure inside `C_b \ H_b` (`C_b` closed: the E4c
-product is a compact image). -/
 theorem BoundaryGeometricExports74b.cuspCollar_closure_subset_OBD
     (geom : BoundaryGeometricExports74b C dec) (i : Fin S.packet.cusp.count) :
     ∃ U : Set W.Carrier, IsOpen U ∧ S.packet.cusp.component i ⊆ U ∧
@@ -92,9 +75,6 @@ namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-/-- **The BD1 producer, consumed**: a decomposition of the chain on the A4 bases `Bs`, chosen with
-its exports, whose `∂M₂` face partitions have the FC40 counts. Hypotheses: those of
-`exists_boundaryGeometricExports74b_OBD`, passed through unchanged. -/
 theorem exists_dec_faceCounts_OBD (Bs : BoundaryGaf02BasesV2 C.toChain)
     (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) (hεr : εr < 1 / 2) (he : e ≤ 1 / 1000)
     {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)

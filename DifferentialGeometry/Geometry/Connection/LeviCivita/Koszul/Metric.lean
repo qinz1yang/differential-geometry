@@ -3,12 +3,12 @@ import DifferentialGeometry.Geometry.Connection.LeviCivita.Christoffel.Correctio
 import DifferentialGeometry.Geometry.Geodesic.Equation.Koszul
 import DifferentialGeometry.Geometry.Coordinates.Calculus.FixedBaseDerivative
 import Mathlib.Analysis.Calculus.FDeriv.CompCLM
+
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
 noncomputable section
-
 
 namespace DifferentialGeometry
 namespace Geometry

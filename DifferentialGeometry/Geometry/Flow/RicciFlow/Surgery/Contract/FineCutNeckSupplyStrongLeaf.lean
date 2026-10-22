@@ -11,7 +11,7 @@ open Set Filter
 open DifferentialGeometry.Geometry.Curvature
 open scoped NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -97,6 +97,6 @@ theorem fineCutNeckSupplyStrong_holds (P₀ : OrientedThreeStage.{u}) (g₀ : P�
     hgradG hcanG hpinchG hncG x heps heps11 hRl1 τ Q S V W hτmem hQ1 hno hcl hgap hV hW hVW hS
     hpts hup hwit
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end

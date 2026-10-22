@@ -1,17 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.EdgeCoreGlobalSmoothing
 import DifferentialGeometry.Geometry.Collapse.EdgeModelFibreDisk
 
-/-!
-# Consumer: the exported LFR24 smoothing in LFR28's physical profile form
-
-`finiteSurface_edge_model_core_global` composed with the I6 assembly
-`edgeModelCylinder_fibre_closedCell`: for every `Δ > 0` the physical model smoothing `G = ΔF` has
-GLOBAL value error `|G - Δr| < μΔ` (Codex X100's `hG` shape), the model height is
-`H_N = Δψ(G/Δ) = Δh` (the SAME fixed profile as the source), and the model fibre
-`{t = 0, H_N ≤ 4Δ}` of the cylinder `(-6Δ, 6Δ) × B(z₀, 9)` is homeomorphic to `ClosedCell 2`
-(`finiteSurface_edge_model_global_profile`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -34,9 +23,6 @@ variable {Z : Type*} [MetricSpace Z] [ChartedSpace E2 Z] [IsManifold (𝓡 2) �
   [RiemannianBundle (fun x : Z => TangentSpace (𝓡 2) x)] [IsRiemannianManifold (𝓡 2) Z]
   [CompleteSpace Z] [ConnectedSpace Z]
 
-/-- **Concrete consumer.** LFR24 with its exported smoothing gives, at every physical scale `Δ`, a
-model smoothing `G = ΔF` with global error `μΔ`, the profile identity `Δh = Δψ(G/Δ)`, and a model
-fibre homeomorphic to the closed disk. -/
 theorem finiteSurface_edge_model_global_profile (o : ManifoldOrientation (𝓡 2) Z 2) {r : ℕ∞}
     (k : ContMDiffRiemannianMetric (𝓡 2) ((r : ℕ∞ω) + 1) E2 (TangentSpace (𝓡 2) : Z → Type _))
     (hr : 3 ≤ r)

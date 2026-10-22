@@ -10,10 +10,10 @@ noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -53,7 +53,6 @@ theorem eventually_spatialNeck_inverse_transport_on_compact
     (lt_of_lt_of_le (by norm_num : (0 : ℝ) < 2) hscalar)
     (Phi.partialDiffeomorph k).symm cmp ha hsmall
     (neckSourceTolerance_pos ha).le le_rfl le_rfl hbase houter htarget
-
 
 private theorem spatialNeck_cast_map
     {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
@@ -126,7 +125,7 @@ theorem eventually_spatialNeck_inverse_transport_of_window_subset_ball
   have hnk : nk'.map = nk.map := spatialNeck_cast_map hright.symm nk
   exact ⟨hxcap.1, out, by simpa only [hnk] using hout⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 end
 
@@ -135,10 +134,10 @@ noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -226,4 +225,4 @@ theorem eventually_spatialNeck_inverse_transport_of_mem_closedBall
   exact ⟨(Phi.partialDiffeomorph k).symm (nk.map y), hinverse,
     (Phi.partialDiffeomorph k).right_inv htarget⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

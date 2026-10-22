@@ -14,7 +14,7 @@ open DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -300,4 +300,4 @@ theorem NormalizedNeck.abs_sqrt_scale_ratio_sub_one_le
     linarith
   nlinarith [abs_nonneg (Real.sqrt (N₁.scale / N₂.scale) - 1), hratio, hge]
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

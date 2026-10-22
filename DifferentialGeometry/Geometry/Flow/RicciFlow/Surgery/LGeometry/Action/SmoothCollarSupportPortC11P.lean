@@ -2,29 +2,16 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.Smo
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.JointRegularity
 import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.FiniteParameterGraph
 
-/-!
-# S-CH11-FIX4 port of `Surgery.LGeometry.Action.SmoothCollarSupport` (`PortC11P`)
-
-Source: donor file of the same relative path in the chapter-11 branch (ch11 HEAD a73e4bdbfd).
-Verbatim it does not elaborate against this tree (1 error at donor line 135, in the proof of the
-local-inverse support lemma).  One elaboration-level repair:
-* `hpsi` (donor line 135): the implicit target set `s` of `contMDiff_fst.contMDiffOn` is given
-  explicitly, `(contMDiff_fst.contMDiffOn (s := univ)).comp hInv (fun _ _ => mem_univ _)`, so the
-  `mem_univ _` argument is checked against `x ∈ f ⁻¹' univ` instead of an unassigned `?s`.
-No statement, definition or proof idea is altered.  The module
-`Surgery.LGeometry.Action.SmoothCollarSupport` is a shim re-exporting this file.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 open Set Filter _root_.MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman
 open scoped _root_.Manifold ContDiff _root_.Topology BigOperators Interval
 
 universe u uP uX
@@ -170,11 +157,6 @@ private theorem exists_joint_action_endpoint_branch
     · change A (hloc.localInverse x) = _
       rw [hpair]
 
-/-- A single C2 upper support for the actual history cost, formed from the same
-joint collar family and its genuine physical terminal exponential germ. The
-original prefix remains AC and unchanged. This theorem covers a positive pole
-stage and a strictly interior regular past endpoint; event-boundary continuation
-is a separate receiving step. -/
 theorem exists_smooth_collar_cost_support
     {P : Type uP} [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
     (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
@@ -370,4 +352,4 @@ theorem exists_smooth_collar_cost_support
   have hh := hbound (psi x) hz x.2 hw
   rwa [hend, ← hvalue] at hh
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

@@ -15,7 +15,6 @@ namespace DifferentialGeometry.Analysis
 
 local notation "E" => EuclideanSpace ℝ (Fin 2)
 
-
 theorem exists_campanato_bound_of_mean_square_decay
     {Ω : Set E} {u : E → ℝ} (hu : MemLp u 2 (volume.restrict Ω))
     {x₀ : E} {R α C : ℝ} (hball : Metric.ball x₀ R ⊆ Ω) (hC : 0 ≤ C)

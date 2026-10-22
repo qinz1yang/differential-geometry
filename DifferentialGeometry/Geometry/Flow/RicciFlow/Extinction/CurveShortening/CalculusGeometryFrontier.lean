@@ -59,7 +59,7 @@ theorem IsRiemannianIsometricImmersion.metricRm04StandardAt_eq_of_hasGaussEquati
 
 end DifferentialGeometry.Geometry
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -152,4 +152,4 @@ theorem local_immersion_gauss_of_hasGaussEquation
     secondFundamentalFormAt_coe_eq_ambient himmersion x' Y' W'] at h1
   exact h1
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening

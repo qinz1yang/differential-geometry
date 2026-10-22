@@ -2,32 +2,13 @@ import DifferentialGeometry.Geometry.Fibration.ActualReplacementIndex
 import DifferentialGeometry.Geometry.Fibration.ActualBorderWitness
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14DensityApplications
 
-/-!
-# FDC01's replacement edge index on `LocalChartPacketsC14D` (the part free of the final map)
-
-Blueprint `master207B.tex`, FDC01 (`lem:fibration-actual-replacement-edge-chart`, B:7157–7243),
-on the family with LFR44 item 2 (`LocalChartPacketsC14D`, lane C14-FAM3):
-
-* `fdc01_replacement_index_C14D`: for an edge index `i` whose centre is a nonslim one-stratum
-  point, and `q ∈ U_i` with `|η_i(q)| ≤ 4.01Δ`, `t(q) ≤ 4.01Δ`, there is a selected edge index
-  `j ∈ J_e(i)` with `d(q, j) < 7Δρ(j)`, `|η_j(q)| < 2Δ` and `ζ_j(q) = 1` — FDC01's (Repl) clauses
-  `|η_j(q)| < 2Δ`, `ζ_j(q) = 1` and "the distance estimate just obtained also puts `q` in its
-  original smooth `j` domain" (B:7236–7238). Composition of (WB) `fdc01_border_witness_FDC1`,
-  LFR44 item 2 `LocalChartPacketsC14D.fdc01_replacement_centre_FAM3` (`d(q', j) < (Δ + 2)ρ(j)`) and
-  EGP04 `fdc01_replacement_row_FDC1` (`θ = 1/100`, `Δ ≥ 100`).
-
-NOT here (they concern the final map `E` or its domains): that `p_i` IS nonslim one-stratum for
-`q ∈ M₂` (the zero exclusion needs ZSP02's `int Z`, the slim exclusion GAF07 + (SK)); the clauses
-`v_j(π₂E(q)) = R_j`, `|u_j(π₂E(q))|/R_j < 3Δ` and `π₂E(q) ∈ B₂` (GAF02, GAF05, (AE)).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -38,10 +19,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-- **FDC01's replacement edge index** (`LocalChartPacketsC14D`): with the EGP04 thresholds
-`b, β 1 ≤ η₀`, `Lc ≤ Lmax` and the original bounds, for an edge index `i` whose centre is a
-nonslim one-stratum point and `q ∈ U_i` with `|η_i(q)| ≤ 4.01Δ`, `t(q) ≤ 4.01Δ`: some selected
-edge index `j ∈ J_e(i)` has `d(q, j) < 7Δρ(j)`, `|η_j(q)| < 2Δ` and `ζ_j(q) = 1`. -/
 theorem fdc01_replacement_index_C14D {Δ β₂ : ℝ} (hΔ : 100 ≤ Δ) (hβ₂ : 0 < β₂)
     (hβ₂1 : β₂ < 1 / 1000000) :
     ∃ Lc η₀ : ℝ, 0 < Lc ∧ 0 < η₀ ∧

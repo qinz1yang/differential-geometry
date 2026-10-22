@@ -31,7 +31,6 @@ private theorem contDiffAt_fixed_space
     (u := univ) ?_ (mem_univ x)
   simpa only [univ_prod_univ] using hf.contMDiffWithinAt (s := univ)
 
-
 section ODE
 
 variable [FiniteDimensional ℝ E] [I.Boundaryless]

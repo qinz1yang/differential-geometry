@@ -4,7 +4,7 @@ noncomputable section
 open Set
 open scoped Manifold
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -119,7 +119,6 @@ structure SamePresentation (H K : ObservedHistory.{u}) : Prop where
   event_eq i := MetricCutCapEvent.SamePresentation.refl (H.event i)
   metric_heq _ _ _ := HEq.rfl
 
-
 theorem SamePresentation.stageDomain_eq {H K : ObservedHistory.{u}}
     (R : H.SamePresentation K) (j : Fin (H.eventCount + 1)) :
     H.stageDomain j = K.stageDomain (Fin.cast (congrArg (· + 1) R.count_eq) j) := by
@@ -206,4 +205,4 @@ theorem SamePresentation.stageDomain_eq {H K : ObservedHistory.{u}}
     exact (hj j) ▸ (R.metric_heq j t ht).trans
       (S.metric_heq (Fin.cast (congrArg (· + 1) R.count_eq) j) t ht')
 end ObservedHistory
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -5,10 +5,10 @@ import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
 set_option autoImplicit false
 noncomputable section
 open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff BigOperators
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 private def spatialBound (n N : ℕ) (T K : ℝ) (A : ℕ → ℝ) : ℝ :=
   completeCurvatureEndpointBound n N T (max 0 K) A +
@@ -129,4 +129,4 @@ theorem curvature_endpoint_mixed_bound (T : ℝ) (hT : 0 ≤ T) (N : ℕ) (K : �
     exact ((congrArg (fun U : Tensor0SSpace (4 + a) I x =>
       Real.sqrt (normSq0S (S.base.metric t) x (4 + a) U)) he).trans_le hn).trans
         (program_bound_le _ N T K A a b hab)
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

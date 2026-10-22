@@ -1,13 +1,6 @@
 import DifferentialGeometry.Geometry.Exponential.Flat.OrthogonalTraceEnds
 import DifferentialGeometry.Geometry.Exponential.Flat.CrystallographicTrace
 
-/-!
-Every actual rotation of a free oriented affine lattice group has order one, two, three,
-four or six. The integral trace is produced from the same lattice, and the orthogonal
-cubic and endpoint trace kernels produce actual powers. A faithful orthonormal matrix
-representation transports these powers back to the original linear isometry.
--/
-
 set_option autoImplicit false
 
 noncomputable section

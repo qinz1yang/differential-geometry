@@ -6,41 +6,20 @@ import DifferentialGeometry.Geometry.Metric.Distance.LocalBall
 
 set_option autoImplicit false
 
-/-!
-# newborn reset Shi（O-CH11-SPINE-B G3 = SL2-a，后缀 `_C11SP`）
-
-native 路线 B（局部 Shi + newborn jets reset）的基本情形：一个 stage 的实际 slab flow `G`
-（`IncomingSlab` 的 `flow / equation / smoothUpTo`，或 final slab），窗口 `[u, t]` 从该 stage 的
-birth `u` 开始。**闭窗 Gram 光滑**由 slab 自带的 `MetricSmoothUpTo`（含 birth 端点）付，
-不再是外部 binder；时间平移后调用 `Estimates/Shi/InitialLocalEndpointHorizon:13`。
-输入只剩两项局部量（都在 birth 时刻的度量球 `B_{g(u)}(p, R)` 上）：
-* 零阶 `curvDerivNormSq 0 ≤ K` 于整个 `[u, t]`——native 链里由 first-exit + pinching 付
-  （SL1 的 Rm 行）；
-* 初始 jets `curvDerivNormSq k (g u) ≤ A k`（`1 ≤ k ≤ N`）——由 G63 born-cap jets 经 G1b
-  `bornCap_jets_normalized_le_C11SP` 付（patch 在 `u` 时整块落在 G63 window 内）。
-结论：`B_{g(u)}(p, R/2)` 上 `[u, t]` 全时段所有阶 `≤ N` 的 jets `≤ B(N, T, R, K, A)`，**不需要深度下界**
-（`t − u` 可任意小，这正是 guard 式 Shi 不能处理 newborn 点的地方）。
-
-**不覆盖（SL2-b，见 native-route §N1）**：窗口内另有 event（别处手术）使 patch 跨 stage 的情形——
-需把 trace 公共 flow（`exists_common_flow_with_compact_neighborhood_of_isTracedRegion`）的闭窗 Gram
-在两端由 birth / terminal slab 的 `smoothUpTo` 拼出（`closed a t` 的 regular 只有 `Ioo a t`）。
--/
-
 noncomputable section
 
 open Set Bundle
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
 private local instance : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp⟩
 
-/-- **G3 = SL2-a（PROVED 目标）**：从 birth `u` 起的单 stage 窗口上的 reset Shi。 -/
 theorem exists_newborn_reset_shi_C11SP (N : ℕ) (T R K : ℝ) (hR : 0 < R) (A : ℕ → ℝ)
     (hA : ∀ k, 1 ≤ k → k ≤ N → 0 ≤ A k) :
     ∃ B : ℝ, 1 ≤ B ∧ ∀ {P : OrientedThreeStage.{u}} {D : RealTimeInterval}
@@ -94,7 +73,6 @@ theorem exists_newborn_reset_shi_C11SP (N : ℕ) (T R K : ℝ) (hR : 0 < R) (A :
   rwa [nablaKRm04NormSqIntrinsic_eq_curvDerivNormSq, SolutionOn.timeShift_base_metric,
     sub_add_cancel] at key
 
-/-- 实例化检查：`IncomingSlab` 的实际 flow 满足 SL2-a 的结构前提（`J = Ico a s`）。 -/
 theorem incomingSlab_newborn_reset_shi_C11SP (N : ℕ) (T R K : ℝ) (hR : 0 < R) (A : ℕ → ℝ)
     (hA : ∀ k, 1 ≤ k → k ≤ N → 0 ≤ A k) :
     ∃ B : ℝ, 1 ≤ B ∧ ∀ {P : OrientedThreeStage.{u}} {a b : ℝ} (G : P.IncomingSlab a b)
@@ -115,4 +93,4 @@ theorem incomingSlab_newborn_reset_shi_C11SP (N : ℕ) (T R K : ℝ) (hR : 0 < R
     (fun r hr => ⟨hr.1, hr.2.trans_lt htb⟩) (fun r hr => ⟨hr.1, hr.2.trans htb⟩)
     (fun r hr => ⟨hr.1, hr.2.trans_lt htb⟩) p hK hinit
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

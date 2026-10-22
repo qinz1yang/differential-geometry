@@ -1,39 +1,18 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialQualityTransport
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialStepDerivative
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialSurgeryDistance
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialLargerBallAccuracy
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialLargerBallAccuracyPortC11P
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HamiltonIveyPinching
-
-/-!
-# S-CH11-FIX11 port of astra `PreparedSpatialQualitySurgery`（`PortC11P`）
-
-来源：donor `PreparedSpatialQualitySurgery.lean`（Jui-Hui `chapter11-astra` @ `a73e4bdbfd`）。
-donor 文本在本树 elaboration 失败。本 port 只有 elaboration 层面修补
-（no statement / definition / proof idea altered；不加 `set_option`）：
-* 5 处 `S.quality_native_birth_block …` / `S.quality_radius_lower_on_next_band …` /
-  `S.quality_observation_record_of_state …` / `S.quality_state_prefix …`（×2）点记号：这四个是
-  `PreparedSpatialQualityTransport` 里 `namespace PreparedSpatialChain` 的 private 定理，
-  `open private … from` 只开放全名，点记号报 "Invalid field … does not contain"（级联一个
-  `rcases` 失败）→ 全名 `PreparedSpatialChain.quality_… S …`（S 是首个显式参数；同 FIX9 G5）；
-* `hbridge` 之后 `simpa only [jF, hTower] using hh`：`F.tower.history n` 与
-  `(S.observation n).history` 只差命题等式 `hTower : F.tower = S.tower`，`Fin.cast hcount.symm`
-  的 index 类型依赖它，simp 进不了 → 一般引理 `hgen : ∀ T, T = S.tower → ∀ hc j, (T.history n).time
-  (Fin.cast hc.symm j).succ = (S.observation n).history.time j.succ`（`subst` 后 `rfl`），
-  `exact (hgen F.tower hTower hcount j).trans hh`；
-* 3 处因全名变长的行重新折行（≤ 100 列）。
-
-原路径 `PreparedSpatialQualitySurgery` 是只 import 本文件的 re-export shim。
--/
 
 set_option autoImplicit false
 noncomputable section
-open Set Filter DifferentialGeometry DifferentialGeometry.PDE.RicciFlow
+open Set Filter DifferentialGeometry DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff NNReal ENNReal Topology
 
-namespace GC.GeneralFlow
+namespace DifferentialGeometry.RicciFlow.Surgery
 universe u
 
 open private quality_common_prefix_open_stage
@@ -48,8 +27,6 @@ open private overlapCastPoint overlapCastPoint_heq overlap_scalar_eq from
 open private PreparedSpatialChain.activation from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialRecentCutoff
 
-/-- Attach the actual fine-record and derivative receivers to the one surgery
-already constructed from this same marked prepared chain. -/
 theorem PreparedSpatialChain.exists_surgery_with_retained_quality
     {pBase : CutoffParameters} {C : ClosedBirthConstants}
     {P : OrientedThreeStage.{u}} {g : P.Metric} {Cdist : ℝ≥0}
@@ -67,7 +44,7 @@ theorem PreparedSpatialChain.exists_surgery_with_retained_quality
     (initialControl : ∀ (H : ObservedHistory.{u}) (_ : InitialIdentification P g H),
       (∀ x, InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ x) ∧
         ∀ x, -3 / a₀ ≤ metricScalarAt (H.initialMetric 0) x) :
-    ∃ (F : GC.Interface.RawSurgery P g) (q : CutoffParameters) (κ : ℝ → ℝ)
+    ∃ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters) (κ : ℝ → ℝ)
       (records : ∀ n, ∀ i : Fin (F.tower.history n).eventCount,
         GeometricCutoffRecord (F.tower.history n).toHistory i q),
       (
@@ -276,4 +253,4 @@ theorem PreparedSpatialChain.exists_surgery_with_retained_quality
     rw [hGerm.derivWithin_eq_of_nhds, hGerm.eq_of_nhds]
     exact hbound
 
-end GC.GeneralFlow
+end DifferentialGeometry.RicciFlow.Surgery

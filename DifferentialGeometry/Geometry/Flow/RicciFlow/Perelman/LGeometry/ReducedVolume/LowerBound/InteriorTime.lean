@@ -8,7 +8,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle Manifold MeasureTheory Set
 open scoped ContDiff ENNReal Manifold _root_.Topology
@@ -158,6 +158,6 @@ theorem redVolume_late_low [ConnectedSpace M]
   exact hlate.trans
     (redVolume_anti (I := I) S hS T x htau htau_le hslab₀)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end

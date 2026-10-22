@@ -8,7 +8,6 @@ set_option autoImplicit false
 noncomputable section
 namespace DifferentialGeometry.Manifold.BoundaryCollar
 
-
 theorem exists_boundary_flow_collar_diffeomorph_height
     {n : ℕ} {M : Type*} [TopologicalSpace M]
     [ChartedSpace (EuclideanHalfSpace (n + 1)) M] [IsManifold (𝓡∂ (n + 1)) ∞ M]
@@ -62,7 +61,6 @@ theorem exists_boundary_flow_collar_diffeomorph_height
   change r (F ((p : M),t)) = t
   change r (F ((p : M),t)) = r (F ((p : M),0)) + 1*(t-0) at hh
   simpa only [hzero (p : M) (hKU p.property),hrzero p,one_mul,sub_zero,zero_add] using hh
-
 
 theorem exists_unit_height_boundary_collar
     {n : ℕ} {M : Type*} [TopologicalSpace M]

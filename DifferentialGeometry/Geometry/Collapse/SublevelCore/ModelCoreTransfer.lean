@@ -3,16 +3,6 @@ import DifferentialGeometry.Geometry.Collapse.SublevelCore.TransverseCore
 import DifferentialGeometry.Topology.VectorField.Pushforward
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorphTrans
 
-/-!
-# Model fields and defining functions under a partial diffeomorphism
-
-The actual model field is transported using the inverse partial diffeomorphism. Its
-smoothness and strict outward derivative are retained on the image of the model collar.
-Buffered metric comparison then supplies the whole core isotopy. Postcomposition at time
-one repairs the pointed embedding on exactly its original source, keeping the selected radial
-function and original comparison embedding available.
--/
-
 set_option autoImplicit false
 
 noncomputable section

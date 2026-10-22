@@ -27,7 +27,6 @@ private local instance : BorelSpace M := ⟨rfl⟩
 private local instance : MeasurableSpace EuStd :=
   WithLp.measurableSpace 2 ((i : Fin (Module.finrank ℝ EuN)) → ℝ)
 
-
 open DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction
 
 theorem exists_integral_cutoff_sq_diffQuot_chartInverse_le
@@ -77,7 +76,6 @@ theorem exists_integral_cutoff_sq_diffQuot_chartInverse_le
     _ = _ := by ring
 
 end DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
-
 
 namespace DifferentialGeometry.Analysis.Sobolev
 

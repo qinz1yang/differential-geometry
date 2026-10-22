@@ -11,9 +11,9 @@ open Set
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 universe u
 
 private theorem high_curvature_model_threshold_of_connected
@@ -175,4 +175,4 @@ theorem exists_uniform_incoming_high_curvature_model_threshold
     (fun s hs => ⟨hs.1,hs.2.trans ht.2⟩)
     (fun s hs => hpin s ⟨hs.1,hs.2.trans_lt ht.2⟩) hnc x t ⟨ht.1,le_rfl⟩ hhigh
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

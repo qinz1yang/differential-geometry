@@ -8,7 +8,7 @@ open Set Metric Filter
 open scoped Topology
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 open scoped Manifold ContDiff ENNReal
 open DifferentialGeometry
@@ -69,11 +69,11 @@ theorem exists_uniform_lifted_packet_of_growing_sectional_lower_bound
   intro η hη
   exact (hρ.eventually (eventually_gt_atTop (256 * R))).and (hpacket' η hη)
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.CheegerGromovCompactness
 
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 open scoped Manifold ContDiff ENNReal
 open DifferentialGeometry.Geometry.Riemannian
 

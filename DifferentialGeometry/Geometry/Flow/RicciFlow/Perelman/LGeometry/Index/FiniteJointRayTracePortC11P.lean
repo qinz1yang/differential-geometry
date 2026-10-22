@@ -1,29 +1,11 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Index.FiniteTraceEnergy
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Index.Algebra
 
-/-!
-# S-CH11-PORT-B1 port of `Perelman.LGeometry.Index.FiniteJointRayTrace` (`PortC11P`)
-
-Source: donor
-`DifferentialGeometry/Geometry/Flow/RicciFlow/Perelman/LGeometry/Index/FiniteJointRayTrace.lean`
-of the chapter-11 branch (ch11 HEAD a73e4bdbfd).  The donor file does not elaborate against this
-tree (same lakefile, Lean v4.35.0-rc3, same Mathlib).  Three elaboration-level repairs, all in the
-proof of `lVelocity_parameter_ray_eq_mfderiv`:
-* line 46: `simpa only [one_smul, id_eq]` (the term carries `fun y => id y • ξ`).
-* lines 50-51: `simpa only [zero_smul] using ...` becomes `rw [zero_smul]; exact ...` (the point
-  `0 • ξ` occurs in the type of the derivative argument, so `simp` cannot rewrite it).
-* lines 52-53: `hcomp` is given the explicit type `HasMFDerivAt ... (fun u => f (u • ξ)) 0 _`
-  so that `rw [hcomp.mfderiv]` finds the syntactic `mfderiv (fun u => f (u • ξ)) 0` (the
-  composite `f ∘ fun u => u • ξ` is defeq but not syntactically equal).
-No statement, definition or proof idea is altered.  The module
-`Perelman.LGeometry.Index.FiniteJointRayTrace` is a shim re-exporting this file.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Set Bundle Filter MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
@@ -32,8 +14,6 @@ open scoped _root_.Manifold ContDiff _root_.Topology BigOperators
 
 universe uM uE uH uP
 
-/-- The actual velocity of a parameter ray is the full parameter derivative
-applied to its direction. The equality has an explicit model-space codomain. -/
 theorem lVelocity_parameter_ray_eq_mfderiv
     {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -56,9 +36,6 @@ theorem lVelocity_parameter_ray_eq_mfderiv
     ((ContinuousLinearMap.smulRight (1 : ℝ →L[ℝ] ℝ) ξ) 1) = _
   simp
 
-/-- The existing adapted-frame trace energy received by the rays of one given
-joint family. A list of directions suffices; a parameter basis is a direct
-specialization. No replacement family or vanishing endpoint velocity is used. -/
 theorem sum_lRegularizedIndex_parameter_rays_eq_energy
     {n : ℕ} {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -176,4 +153,4 @@ theorem sum_lRegularizedIndex_parameter_rays_eq_energy
   rw [heq]
   exact htrace
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

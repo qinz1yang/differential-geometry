@@ -1,6 +1,5 @@
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Positivity.PositiveDefinitePerturbation
 
-
 noncomputable section
 
 open Bundle Set IsManifold ContinuousLinearMap
@@ -10,7 +9,6 @@ namespace DifferentialGeometry
 namespace Analysis
 namespace Spectral
 namespace MetricRealization
-
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]

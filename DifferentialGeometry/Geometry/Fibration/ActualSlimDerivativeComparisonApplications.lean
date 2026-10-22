@@ -1,21 +1,12 @@
 import DifferentialGeometry.Geometry.Fibration.ActualSlimDerivativeComparison
 
-/-!
-# Consumer of SGP03: (SC) wherever the actual OR the model `j` cutoff is positive
-
-Blueprint `master207B.tex`, SGP03 (B:4500): "Thus (SC) applies whenever the actual OR model `j`
-cutoff is positive." On the thresholds of `sgp03_row`: at `x ∈ D_i` where the actual slim cutoff
-`P.slim.cutoff j` or the model cutoff `f(λ_j(η_i)/(s_jℓ))` is nonzero, `x ∈ B(j, Lρ(j))`, so the
-derivative and value bounds of (SC) hold at `x` (`sgp03_sc_of_cutoff_ne_zero`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Metric
 open scoped Manifold ContDiff
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -26,8 +17,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-- **(SC) where either `j` cutoff is positive** (SGP03, last sentence of the statement), on the
-thresholds of `sgp03_row`. -/
 theorem sgp03_sc_of_cutoff_ne_zero {Δ β₂ θ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1)
     (hθ : 0 < θ) (hθ1 : θ < 1) (hE : 0 < E) (hEθ : E < θ ^ 2 / 10 ^ 6) :
     ∃ Lc η₀ : ℝ, 0 < Lc ∧ 0 < η₀ ∧

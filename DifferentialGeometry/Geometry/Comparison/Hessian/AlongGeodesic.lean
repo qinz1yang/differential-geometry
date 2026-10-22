@@ -5,7 +5,6 @@ import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Hessian
 import DifferentialGeometry.Geometry.Connection.Hessian.Scalar
 import Mathlib.Analysis.Convex.Deriv
 
-
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 
@@ -17,7 +16,6 @@ open scoped ContDiff Manifold Topology
 namespace DifferentialGeometry
 namespace Geometry
 namespace Riemannian
-
 
 open DifferentialGeometry.Integral.DivergenceTheorem
 open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
@@ -85,7 +83,6 @@ theorem deriv2_comp_geo_at
     (hf.contMDiffAt.of_le (ENat.natCast_le_of_coe_top_le_withTop le_rfl 2))
     (hγ.contMDiffAt.of_le (ENat.natCast_le_of_coe_top_le_withTop le_rfl 2))
     (BoundarylessManifold.isInteriorPoint (I := I)) hgeo).symm
-
 
 omit [InnerProductSpace ℝ E] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in

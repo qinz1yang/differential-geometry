@@ -1,12 +1,6 @@
 import DifferentialGeometry.Geometry.Exponential.Flat.RotationNormalizerAxis
 import Mathlib.GroupTheory.PGroup
 
-/-!
-An actual eight-element point subgroup of a free positive lattice affine group preserves an
-unoriented line. Its nontrivial two-group center supplies an actual motion lift and nonzero
-screw vector; central conjugation and the actual rotation orders preserve that line.
--/
-
 set_option autoImplicit false
 
 noncomputable section

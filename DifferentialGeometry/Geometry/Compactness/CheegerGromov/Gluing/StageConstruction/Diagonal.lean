@@ -1,7 +1,6 @@
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.ChartFamily
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.StageConstruction.Seed
 
-
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false

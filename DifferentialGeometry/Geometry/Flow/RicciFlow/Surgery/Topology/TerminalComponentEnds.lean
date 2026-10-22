@@ -5,11 +5,11 @@ import DifferentialGeometry.Geometry.Neck.SmoothSavedEnd
 noncomputable section
 open Set Manifold
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Topology (SmoothTwoSidedCollar symmetricOpenInterval)
 open scoped Manifold ContDiff Topology NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OneStepIncoming
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OneStepIncoming
 universe u v
 
 theorem exists_smooth_saved_end_decomposition_on_noncompact_component :
@@ -148,4 +148,4 @@ theorem exists_smooth_saved_end_decomposition_on_noncompact_component :
     obtain ⟨hr, hside, hnegative, hpositive, _, _⟩ := hcollar i
     exact ⟨hr, hside, hnegative, hpositive⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OneStepIncoming
+end DifferentialGeometry.RicciFlow.Surgery.Topology.OneStepIncoming

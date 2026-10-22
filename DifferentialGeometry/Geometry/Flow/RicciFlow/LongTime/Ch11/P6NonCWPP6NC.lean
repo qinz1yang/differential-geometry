@@ -5,54 +5,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6CwsUniformP6
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6GapWireKP6WR
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6J10WireStayProdP6JW
 
-/-!
-# `hrecords` 槽的 late non-CWP：(CWS) + (SEP′) 本族孪生，直接 PROVED（O-CH11-NONCWP G1，后缀 `_P6NC`）
-
-**G1 `hrecords_slot_P6NC`（PROVED，0 binder）**：结论 = HP6B2 v2 `hP6bTwoLevelTime_of_slots_v2_P6HPB2` 的
-`hrecords` 槽**逐字**（生成器 `build-logs/scratch/O-CH11-NONCWP/gen_g1.py` 从 `P6HP6bAssemblyV2P6HPB2.lean`
-l.1141–1208 切出，sha256 `af630e70…1fd2`；断言 = FOOT5 G3b `hrecords_slot_of_nCWP_P6F5` 的结论 = v6
-`P6HP6bAssemblyCollarV3P6HPC.lean` 两处 `hrecords` 槽）。**本定理绕过了 FOOT5 G3b**
-（不经其 binder `hnCWPslot`）：records 改取 SCRS⁺ 末字段（NOMID S14，带与 base records 的 nominal identity），
-参数 `(max Rrad R, min ζ₀ ζ₀′, max 2 m₀)` 在 `Dcap` 已知后选（槽的 `∃ pp T₀ records` 允许）。
-
-**FOOT5 冻结形 `hnCWPslot` 为何证不出（外审材料，O1–O3）**：该 binder 对**任意** linked late records 量化，
-只给 `2 ≤ order`、`Rrad ≤ radius`（`Rrad` 自由）、`accuracy ≤ ζ₀ ≤ ζ*`（`ζ*` 在 `Dcap` 之前选），且 records
-与 SCRS⁺ base records 之间**无** nominal identity。
-* (O1) (CWS) 的唯一树内机制 = 标准解比较
-  `exists_scalar_lower_bound_of_cap_window_trace_late_P6LL`
-  （经 `exists_standard_comparison_of_cap_window_trace_late_P6LL`），它要 `R(Θ, D) ≤ modelRadius`
-  （`R > D + 1`，`D ≥ Dcap`）、
-  `m₀(Θ, D) ≤ modelOrder`（`m₀ ≥ 4`）、`modelAccuracy ≤ ζ₀(Θ, D)`——三者都依赖 `Dcap`，
-  而 binder 的 records 只保证 `order ≥ 2`、自由 `Rrad`、`Dcap` 之前的 `ζ*`。
-* (O2) (SEP′) 与 `hbirth`（`qcan ≤ Cbirth·scale`）对任意 record 只能走 record 自身的 `nominal_small`
-  （`nom < δ(tᵢ)² ρ(tᵢ)`），要把 `ρ(tᵢ)` 换成 `ρ(σ)` 需参数级 `RecentScaleSupply_C11S q`
-  （⇐ `RadiusDoublingSupply_C11S`，块间半径比）——树内无 producer（= HSCALESEP 的 `hstep` 缺口）；
-  SCRS⁺ 的 `RecentCutoffSupply_C11S` 只管 base records 的 nominal 半径。
-* (O3) 同一 event 的两个 record（任意 binder record 与 S14 精确 record）的 cap window 比较引理树内没有，
-  故不能把任意 record 的 window 点换成精确 record 的 window 点。
-
-**证明（数学一页）**：坏点 `y_k`、`p′ ↦ q′ ≍ y_k` crossing，`t ↑ σ_k`；假设 `p′` 回溯到 late record `i′`
-（`i′⁺ ≤ (i k)⁻`）的 cap window 点 `w`（`‖w‖ < Dcap + 1`）、年龄 `t − tᵢ′ ≤ ½·scale⁻¹`。
-* 连续性：`TerminalLimitMetric.tendsto_metricScalarAt` + `RegularCrossing.scalar_eq` +
-  `transport_at_stage_P6JW` + `stageMetric_succ_time_C11G`
-  ⇒ `R(t, p′) → R_k`，故 eventually `R(t, p′) < 2 R_k`。
-* ceiling：`ceiling_of_not_good_P6SS` + `outerSupply_twoLevel_C11G2` 的 `hcan` / TDS
-  （**正好**在 `hsel` 的元组
-  `(Γ.ε, C1P6 std, C2P6 std, p6Ctime)`）⇒ `R_k ≤ c_k·Q`，`Q := ρ(c_k σ_k)⁻²`。
-* 尺度：`static_scale_ge_of_recenter_P6CD`（late δ 小）⇒ `scale_o ≥ (2 nom²)⁻¹`；
-  a priori `nom < ρ(0)` ⇒ 年龄
-  `≤ ρ(0)²` ⇒ `tᵢ′ ∈ [σ_o/2, σ_o]`（`σ_o = c_k σ_k ≥ 4ρ(0)²`）；
-  SCRS⁺ `RecentCutoffSupply_C11S` + NOMID nominal identity ⇒ `nom ≤ ε ρ(σ_o)`
-  ⇒ `scale_o ≥ Q / (2ε²)`。
-* (CWS)：`exists_scalar_lower_bound_of_cap_window_trace_late_P6LL` @ `Θ = ½`、`C = p6Ctime Γ`、
-  `D = |Dcap| + 1`，于重标度 history：`hderiv` / `hcur` ⇐ TDS（阈值 `ρ(t)⁻² ≤ Q`，`ρ` antitone）+
-  `eventSlabsDerivative_rescale_P6X3`；HI ⇐ `exists_initialHI_P6WR` + `hHI_rescale_P6X3`；
-  `pF` = base records
-  重标度，`δbound` ⇐ `δ → 0`；`hbirth` / `hbirthA` ⇐ `2ε² ≤ Cbirth`、`2ε²ρ(0)² ≤ a₀`；
-  `scalar_ge_of_age_factor_P6SN` ⇒ `cc·scale ≤ R(t, p′)`。
-* (SEP′)：`4ε² ≤ cc` ⇒ `2 R_k ≤ 2 c_k Q ≤ cc·scale ≤ R(t, p′) < 2 R_k`，矛盾。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -62,24 +14,23 @@ open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 open Perelman.CanonicalNeighborhood.FiniteHorn
-open GC.GeneralFlow (ClosedBirthConstants)
-open GC.LongTime.Ch11 (p6CoarseC_C11GT6 p6FineEta_C11GT6 p6FineEta_pos_C11GT6 epsW_CXOU2)
-open GC.LongTime.Ch11 (BlockTower_C11W capWindowRadius_C11E FineOf_C11G2 BudgetCertificate_C11GT2
+open DifferentialGeometry.RicciFlow.Surgery (ClosedBirthConstants)
+open DifferentialGeometry.RicciFlow.LongTime (p6CoarseC_C11GT6 p6FineEta_C11GT6 p6FineEta_pos_C11GT6 epsW_CXOU2)
+open DifferentialGeometry.RicciFlow.LongTime (BlockTower_C11W capWindowRadius_C11E FineOf_C11G2 BudgetCertificate_C11GT2
   SameConstructionRetentionSupplyPlus_C11GT6 chainDiagonal_C11A C1P6_C11GT6 C2P6_C11GT6
   p6X1std_C11GT6 p6X2std_C11GT6 p6Ctime_C11G7B p6BadC_C11G2 htransMBad_C11G7B)
 
 namespace ObservedHistory
 
-/-- 常数选取（`_P6NC`）：`ε > 0` 使 `2ε² ≤ A`、`4ε² ≤ B`、`2ε²ρ² ≤ a`。 -/
 theorem exists_eps_P6NC {A B a ρ : ℝ} (hA : 0 < A) (hB : 0 < B) (ha : 0 < a) (hρ : 0 < ρ) :
     ∃ x : ℝ, 0 < x ∧ 2 * x ^ 2 ≤ A ∧ 4 * x ^ 2 ≤ B ∧ 2 * x ^ 2 * ρ ^ 2 ≤ a := by
   set e := min (A / 2) (min (B / 4) (a / (2 * ρ ^ 2))) with he
@@ -96,7 +47,6 @@ theorem exists_eps_P6NC {A B a ρ : ℝ} (hA : 0 < A) (hB : 0 < B) (ha : 0 < a) 
   rw [le_div_iff₀ (by positivity)] at h4
   linarith
 
-/-- 晚期（`_P6NC`）：clock `aSeed = Tn − 1`、`1 ≤ aSeed ≤ σ`、`k + 1 ≤ c Tn` ⇒ `c σ → ∞`（FOOT5 G3b 同款）。 -/
 theorem tendsto_late_P6NC {c Tn aS σ : ℕ → ℝ} (hc : ∀ k, 0 < c k)
     (hTc : ∀ k : ℕ, (k : ℝ) + 1 ≤ c k * Tn k) (hclock : ∀ k, aS k = Tn k - 1 ^ (2 : ℕ))
     (h1 : ∀ k, 1 ≤ aS k) (has : ∀ k, aS k ≤ σ k) :
@@ -112,13 +62,11 @@ theorem tendsto_late_P6NC {c Tn aS σ : ℕ → ℝ} (hc : ∀ k, 0 < c k)
   nlinarith [mul_le_mul_of_nonneg_left has' hck.le,
     mul_nonneg hck.le (by nlinarith : (0 : ℝ) ≤ Tn k - 2)]
 
-/-- `T₀` 门槛（`_P6NC`）：`2T₁ ≤ cσ`、`1 ≤ σ`、`B/R ≤ 1/2` ⇒ `T₁/c ≤ σ − B/R`。 -/
 theorem thr_le_P6NC {c σ T₁ BR : ℝ} (hc : 0 < c) (hσ1 : 1 ≤ σ) (hk2 : 2 * T₁ ≤ c * σ)
     (hkB : BR ≤ 1 / 2) : T₁ / c ≤ σ - BR := by
   rw [div_le_iff₀ hc]
   nlinarith [mul_nonneg (show (0 : ℝ) ≤ σ / 2 - BR by linarith) hc.le]
 
-/-- 尺度算术（`_P6NC`）：`1 ≤ 2 nom² S`、`nom ≤ ε ρ`、`ρ > 0` ⇒ `ρ⁻² ≤ 2ε² S`。 -/
 theorem inv_sq_le_P6NC {nom S ε ρ : ℝ} (hn : 0 < nom) (hS : 0 < S) (hρ : 0 < ρ)
     (hB1 : 1 ≤ 2 * nom ^ 2 * S) (hnε : nom ≤ ε * ρ) : (ρ ^ 2)⁻¹ ≤ 2 * ε ^ 2 * S := by
   have h2 : nom ^ 2 ≤ (ε * ρ) ^ 2 := pow_le_pow_left₀ hn.le hnε 2
@@ -127,7 +75,6 @@ theorem inv_sq_le_P6NC {nom S ε ρ : ℝ} (hn : 0 < nom) (hS : 0 < S) (hρ : 0 
   rw [inv_le_iff_one_le_mul₀' (by positivity)]
   linarith
 
-/-- 年龄算术（`_P6NC`）：`t − τ/c ≤ ½(cS)⁻¹`、`(2 nom²)⁻¹ ≤ S` ⇒ `c t − τ ≤ nom²`。 -/
 theorem age_le_P6NC {c S nom t τ : ℝ} (hc : 0 < c) (hS : 0 < S) (hn : 0 < nom)
     (hw : t - τ / c ≤ 1 / 2 * (c * S)⁻¹) (hSlo : (2 * nom ^ 2)⁻¹ ≤ S) : c * t - τ ≤ nom ^ 2 := by
   have hB1 : 1 ≤ 2 * nom ^ 2 * S := by
@@ -141,14 +88,12 @@ theorem age_le_P6NC {c S nom t τ : ℝ} (hc : 0 < c) (hS : 0 < S) (hn : 0 < nom
   refine le_of_mul_le_mul_right ?_ (by positivity : (0 : ℝ) < 2 * S)
   nlinarith
 
-/-- a priori 尺度（`_P6NC`）：`nom < d² r`、`0 < d < 1`、`0 < r ≤ r₀` ⇒ `nom < r₀`。 -/
 theorem nom_lt_P6NC {nom d r r₀ : ℝ} (hs : nom < d ^ 2 * r) (hd0 : 0 < d) (hd1 : d < 1)
     (hr : 0 < r) (hra : r ≤ r₀) : nom < r₀ := by
   have hdd : d ^ 2 < 1 := by nlinarith
   have : d ^ 2 * r ≤ r := by nlinarith
   linarith
 
-/-- 时间窗（`_P6NC`）：`c t − τ ≤ nom² ≤ ρ₀²`、`4ρ₀² ≤ cσ`、`¾σ < t`、`τ/c ≤ σ` ⇒ `τ ∈ [cσ/2, cσ]`。 -/
 theorem window_P6NC {c σ t τ nom ρ₀ : ℝ} (hc : 0 < c) (hage : c * t - τ ≤ nom ^ 2)
     (hnn : nom ^ 2 ≤ ρ₀ ^ 2) (hk4 : 4 * ρ₀ ^ 2 ≤ c * σ) (ht : 3 / 4 * σ < t) (hτ : τ / c ≤ σ) :
     c * σ / 2 ≤ τ ∧ τ ≤ c * σ := by
@@ -158,7 +103,6 @@ theorem window_P6NC {c σ t τ nom ρ₀ : ℝ} (hc : 0 < c) (hage : c * t - τ 
   · linarith only [h1, hage, hnn, hk4]
   · linarith only [hτ]
 
-/-- 收尾算术（`_P6NC`）：`cc·(cS) ≤ X < 2R ≤ 2cQ`、`Q ≤ 2ε²S`、`4ε² ≤ cc` ⇒ 矛盾。 -/
 theorem final_P6NC {cc c S X R Q ε : ℝ} (hc : 0 < c) (hS : 0 < S) (hcws : cc * (c * S) ≤ X)
     (hX : X < 2 * R) (hR : R ≤ c * Q) (hQS : Q ≤ 2 * ε ^ 2 * S) (hεcc : 4 * ε ^ 2 ≤ cc) :
     False := by
@@ -167,7 +111,6 @@ theorem final_P6NC {cc c S X R Q ε : ℝ} (hc : 0 < c) (hS : 0 < S) (hcws : cc 
   have h3 := mul_le_mul_of_nonneg_left h2 hc.le
   linarith only [h3, hcws, hX, hR]
 
-/-- `hbirthA` 算术（`_P6NC`）：`Q ρ² = 1`、`ρ ≤ ρ₀`、`Q ≤ 2ε²S`、`2ε²ρ₀² ≤ a` ⇒ `1 ≤ a S`。 -/
 theorem birthA_P6NC {Q ρ ρ₀ ε S a : ℝ} (hQ : 0 < Q) (hρ : 0 < ρ) (hS : 0 < S)
     (hQρ : Q * ρ ^ 2 = 1) (hρρ : ρ ≤ ρ₀) (hQS : Q ≤ 2 * ε ^ 2 * S) (hεa : 2 * ε ^ 2 * ρ₀ ^ 2 ≤ a) :
     1 ≤ a * S := by
@@ -177,11 +120,6 @@ theorem birthA_P6NC {Q ρ ρ₀ ε S a : ℝ} (hQ : 0 < Q) (hρ : 0 < ρ) (hS : 
   have h6 := mul_le_mul_of_nonneg_right hQS (sq_nonneg ρ₀)
   linarith only [h3, h5, h6, hQρ]
 
-/-- **单点矛盾（`_P6NC`）**：一个原尺度 history `H₀`、重标度 `c`、坏 event `j₀`
-（`σ = time j₀⁺ / c`）、crossing 点 `p′`、`t ∈ (max(t_{j₀⁻}, ¾σ), σ)` 且 `R(t, p′) < 2R`；
-若 `p′` 回溯到 late record `i′` 的 cap window（`‖w‖ < D + 1`、年龄 `≤ ½ scale⁻¹`）则矛盾。
-(CWS) = P6LL 尾部 `hLL3`（常数已取定）；(SEP′) = ceiling `hR2` + RecentCutoff `hrc` +
-nominal identity `hnomid` + `static_scale_ge_of_recenter_P6CD`。 -/
 theorem nonCWP_point_P6NC {H₀ : RetainedCoreHistory.{u}} {c : ℝ} (hc : 0 < c)
     {C : ℝ≥0} {cc Cbirth Dd Rw ζw δw a₀ εr : ℝ} {m₀ : ℕ}
     (hLL3 : ∀ (H : RetainedCoreHistory.{u}) {p : CutoffParameters} {T₀ : ℝ}
@@ -219,7 +157,7 @@ theorem nonCWP_point_P6NC {H₀ : RetainedCoreHistory.{u}} {c : ℝ} (hc : 0 < c
     (records₀ : ∀ i : Fin H₀.eventCount, GeometricCutoffRecord H₀.toHistory i q₀)
     (hpδ : p.delta = q₀.delta) (hpρ : p.neckRadius = q₀.neckRadius)
     (hprc : p.recenterConstant = q₀.recenterConstant)
-    (hlink : ∀ i hi b, GC.LongTime.Ch11.linkedCanonicalWindow_C11E ((records i hi).static b))
+    (hlink : ∀ i hi b, DifferentialGeometry.RicciFlow.LongTime.linkedCanonicalWindow_C11E ((records i hi).static b))
     (hnomid : ∀ i hi, (records i hi).nominalRadius = (records₀ i).nominalRadius)
     (hRw : Rw ≤ p.modelRadius) (hm₀ : m₀ ≤ p.modelOrder) (hζw : p.modelAccuracy ≤ ζw)
     (hT₁a : Tthr ≤ T₁)
@@ -257,7 +195,6 @@ theorem nonCWP_point_P6NC {H₀ : RetainedCoreHistory.{u}} {c : ℝ} (hc : 0 < c
     False := by
   have hT1 : T₁ ≤ H₀.time i'.succ := (div_le_div_iff_of_pos_right hc).mp hT
   have hTt : Tthr ≤ H₀.time i'.succ := hT₁a.trans hT1
-  -- 原尺度时刻 / 尺度 / nominal（不透明化）
   obtain ⟨tio, htio⟩ : ∃ x, H₀.time i'.succ = x := ⟨_, rfl⟩
   have htio0 : 0 ≤ tio := by
     rw [← htio]
@@ -276,7 +213,6 @@ theorem nonCWP_point_P6NC {H₀ : RetainedCoreHistory.{u}} {c : ℝ} (hc : 0 < c
   have hnpos : 0 < nom := by
     rw [← hnomdef]
     exact (records i' hTt).nominal_pos _
-  -- δ 条件 ⇒ static scale ≥ (2 nom²)⁻¹
   have hΛpos : 0 < q₀.recenterConstant := by linarith [q₀.recenterConstant_ge_four]
   have hδq : q₀.delta tio ≤ min δw (1 / (2 * q₀.recenterConstant)) := hTδ tio (htio ▸ hT1)
   have hδc : p.recenterConstant * p.delta (H₀.time i'.succ) ≤ 1 / 2 := by
@@ -292,7 +228,6 @@ theorem nonCWP_point_P6NC {H₀ : RetainedCoreHistory.{u}} {c : ℝ} (hc : 0 < c
   have hB1 : 1 ≤ 2 * nom ^ 2 * So := by
     have h := mul_le_mul_of_nonneg_left hSlo (by positivity : (0 : ℝ) ≤ 2 * nom ^ 2)
     rwa [mul_inv_cancel₀ (by positivity)] at h
-  -- a priori：nom < ρ(0)
   have hρ0 : 0 < q₀.neckRadius 0 := q₀.neckRadius_pos 0 le_rfl
   have hnρ0 : nom < q₀.neckRadius 0 := by
     have hs : nom < q₀.delta tio ^ 2 * q₀.neckRadius tio := by
@@ -300,7 +235,6 @@ theorem nonCWP_point_P6NC {H₀ : RetainedCoreHistory.{u}} {c : ℝ} (hc : 0 < c
       exact (records i' hTt).nominal_small ⟨b.1.1⟩
     exact nom_lt_P6NC hs (q₀.delta_pos tio htio0) (q₀.delta_lt_one tio htio0)
       (q₀.neckRadius_pos tio htio0) (hρanti (mem_Ici.mpr le_rfl) (mem_Ici.mpr htio0) htio0)
-  -- 年龄 ⇒ c t − tio ≤ nom²；时间窗 [cσ/2, cσ]
   have hage_o : c * t - tio ≤ nom ^ 2 := age_le_P6NC hc hSo hnpos hw3' hSlo
   have ht34 : 3 / 4 * σ < t := (le_max_right _ _).trans_lt htI.1
   have hnn : nom ^ 2 ≤ q₀.neckRadius 0 ^ 2 := pow_le_pow_left₀ hnpos.le hnρ0.le 2
@@ -313,7 +247,6 @@ theorem nonCWP_point_P6NC {H₀ : RetainedCoreHistory.{u}} {c : ℝ} (hc : 0 < c
     rw [← htio]
     exact hcast.trans hcs.le
   obtain ⟨hlo', hhi'⟩ := window_P6NC hc hage_o hnn hk4 ht34 hτσ
-  -- RecentCutoff + nominal identity ⇒ nom ≤ εr·ρ(cσ)
   have hσo0 : 0 ≤ c * σ := by linarith only [hk4, sq_nonneg (q₀.neckRadius 0)]
   obtain ⟨ρo, hρodef⟩ : ∃ r, q₀.neckRadius (c * σ) = r := ⟨_, rfl⟩
   have hρo : 0 < ρo := by
@@ -336,7 +269,6 @@ theorem nonCWP_point_P6NC {H₀ : RetainedCoreHistory.{u}} {c : ℝ} (hc : 0 < c
   have hR2' : R ≤ c * Q := by
     rw [← hQdef, ← hρodef]
     exact hR2
-  -- (CWS)：P6LL 于重标度 history
   have hsucc : H₀.time j₀.succ = c * σ := by
     rw [hσ]
     exact (mul_div_cancel₀ _ hc.ne').symm
@@ -374,7 +306,7 @@ theorem nonCWP_point_P6NC {H₀ : RetainedCoreHistory.{u}} {c : ℝ} (hc : 0 < c
     (fun i'' hT'' b'' =>
       ((records i'' (hT₁a.trans ((div_le_div_iff_of_pos_right hc).mp hT''))).static
         b'').hasCanonicalWindow_rescale_P6M
-        (GC.LongTime.Ch11.linkedCanonicalWindow_hasCanonicalWindow_C11E _
+        (DifferentialGeometry.RicciFlow.LongTime.linkedCanonicalWindow_hasCanonicalWindow_C11E _
           (hlink i'' _ b'')) c hc)
     hRw hm₀ hζw (fun j => (records₀ j).rescale_P6M c hc) δw
     (fun j hj => by
@@ -406,8 +338,6 @@ theorem nonCWP_point_P6NC {H₀ : RetainedCoreHistory.{u}} {c : ℝ} (hc : 0 < c
     scalar_ge_of_age_factor_P6SN hcc hS0 hage0 hage1 (by rw [← hSS]; exact hmain)
   exact final_P6NC hc hSo hcws ht2 hR2' hQS hεcc
 
-/-- **G1 `hrecords_slot_P6NC`**（PROVED，0 binder）：结论 = HP6B2 v2 `hrecords` 槽逐字（sha `af630e70…`）；
-records = SCRS⁺ NOMID S14（Dcap 之后选参数），late non-CWP 由 (CWS) + (SEP′) 本族孪生证出；绕过 FOOT5 G3b。 -/
 theorem hrecords_slot_P6NC (P : OrientedThreeStage.{u}) (g : P.Metric)
     (εP6 : ClosedBirthConstants → ClosedBirthConstants → ℝ) :
       ∀ {pB : CutoffParameters} {Γ Γf : ClosedBirthConstants}, FineOf_C11G2.{u} Γf Γ →
@@ -417,7 +347,7 @@ theorem hrecords_slot_P6NC (P : OrientedThreeStage.{u}) (g : P.Metric)
       (∀ j, BudgetCertificate_C11GT2 pB.recenterConstant Γf.Ctime j
         (T.block j) (T.lookahead j) (T.request j)) →
       SameConstructionRetentionSupplyPlus_C11GT6 T →
-      ∀ (F : GC.Interface.RawSurgery P g) (q : CutoffParameters), F.tower = T.toChain.tower →
+      ∀ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters), F.tower = T.toChain.tower →
       (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A T.toChain).delta t ∧
         q.neckRadius t = (chainDiagonal_C11A T.toChain).neckRadius t) →
       pB.modelAccuracy ≤ εP6 Γ Γf → capWindowRadius_C11E + 1 ≤ pB.modelRadius →
@@ -434,7 +364,7 @@ theorem hrecords_slot_P6NC (P : OrientedThreeStage.{u}) (g : P.Metric)
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
@@ -484,24 +414,22 @@ theorem hrecords_slot_P6NC (P : OrientedThreeStage.{u}) (g : P.Metric)
   subst hε hC1 hC2 hCt
   obtain ⟨F₀, q₀, -, records₀, ⟨hF₀, hq₀, -⟩, -, -, ⟨-, hρanti, hδlim⟩, ⟨-, hrecent, -, -⟩,
     -, -, -, -, hNOM⟩ := id hS
-  have hFF : F = F₀ := GC.LongTime.Ch11.rawSurgery_eq_of_tower_eq_C11KW (hF.trans hF₀.symm)
+  have hFF : F = F₀ := DifferentialGeometry.RicciFlow.LongTime.rawSurgery_eq_of_tower_eq_C11KW (hF.trans hF₀.symm)
   subst F₀
-  obtain ⟨-, hcanS, -, hTD⟩ := GC.LongTime.Ch11.outerSupply_twoLevel_C11G2 hS hfine F q₀ hF hq₀
-    (GC.LongTime.Ch11.C1ceil_le_C1P6_C11GT6 p6X1std_C11GT6.{u} Γ)
-    (GC.LongTime.Ch11.C2ceil_le_C2P6_C11GT6 p6X2std_C11GT6.{u} Γ)
-    (GC.LongTime.Ch11.Ctime_le_p6Ctime_C11G7B.{u} Γ)
-  -- (SEP′) 的 ceiling 侧：σ 处 `R_k ≤ c_k · ρ(c_k σ_k)⁻²`（hsel 元组 = outerSupply 元组）
+  obtain ⟨-, hcanS, -, hTD⟩ := DifferentialGeometry.RicciFlow.LongTime.outerSupply_twoLevel_C11G2 hS hfine F q₀ hF hq₀
+    (DifferentialGeometry.RicciFlow.LongTime.C1ceil_le_C1P6_C11GT6 p6X1std_C11GT6.{u} Γ)
+    (DifferentialGeometry.RicciFlow.LongTime.C2ceil_le_C2P6_C11GT6 p6X2std_C11GT6.{u} Γ)
+    (DifferentialGeometry.RicciFlow.LongTime.Ctime_le_p6Ctime_C11G7B.{u} Γ)
   have hceil : ∀ k, R k ≤ c k * (q₀.neckRadius (c k * σ k) ^ 2)⁻¹ := fun k => by
     have h := (Kh k).ceiling_of_not_good_P6SS (nr := (q₀.rescale_P6N (c k) (hc k)).neckRadius)
       ((F.tower.history (ind k)).canonical_rescale_P6X (hc k) (hcanS (ind k)))
       ((F.tower.history (ind k)).derivative_rescale_P6X (hc k)
         (fun v z hlo hhi hR =>
-          GC.LongTime.Ch11.stageDerivative_of_timeDerivativeSupply_P6X hTD (ind k) v z hlo hhi hR))
+          DifferentialGeometry.RicciFlow.LongTime.stageDerivative_of_timeDerivativeSupply_P6X hTD (ind k) v z hlo hhi hR))
       (hsel k)
     rw [RetainedCoreHistory.neckRadius_rescale_inv_sq_P6X (hc k) q₀] at h
     rw [hRdef k]
     exact h
-  -- (CWS) 常数：P6LL @ Θ = 1/2、C = p6Ctime Γ、D = |Dcap| + 1
   obtain ⟨cc, hcc, hLL⟩ :=
     RetainedCoreHistory.exists_scalar_lower_bound_of_cap_window_trace_late_P6LL.{u}
   obtain ⟨Cbirth, hCb, hLL2⟩ := hLL (1 / 2) (by norm_num) (by norm_num) (p6Ctime_C11G7B.{u} Γ)
@@ -513,7 +441,6 @@ theorem hrecords_slot_P6NC (P : OrientedThreeStage.{u}) (g : P.Metric)
     (lt_min hδw (div_pos one_pos (by linarith [q₀.recenterConstant_ge_four] :
       (0 : ℝ) < 2 * q₀.recenterConstant)))))
   obtain ⟨Trc, -, hrc⟩ := hrecent εr hεr
-  -- records：SCRS⁺ NOMID S14 @ (max Rrad Rw, min ζ₀ ζw, max 2 m₀)，带 nominal identity
   obtain ⟨Tthr, hTthr⟩ := hNOM (max Rrad Rw) (min ζ₀ ζw) (max 2 m₀) (lt_min hζ₀ hζw)
   choose p hpδ hpρ _hpf hprc hD hacc' hord' hrec using hTthr
   choose records hlink hid using hrec
@@ -543,10 +470,9 @@ theorem hrecords_slot_P6NC (P : OrientedThreeStage.{u}) (g : P.Metric)
     (le_max_left _ _).trans (hord' (ind k)), (hacc' (ind k)).trans (min_le_left _ _),
     thr_le_P6NC hck hσ1 hk2 hkB, ?_⟩
   · exact ((records (ind k) i' (conv i' hT)).static b).hasCanonicalWindow_rescale_P6M
-      (GC.LongTime.Ch11.linkedCanonicalWindow_hasCanonicalWindow_C11E _
+      (DifferentialGeometry.RicciFlow.LongTime.linkedCanonicalWindow_hasCanonicalWindow_C11E _
         (hlink (ind k) i' (conv i' hT) b)) (c k) (hc k)
   intro p' q' hq' hcr
-  -- R(t, p′) → R_k（terminal 极限 + crossing 等距）
   have hσi : (σ k : ℝ) = (Kh k).time (i k).succ := hi k
   have hσact : (Kh k).activeStage (σ k) = (i k).succ := by
     refine le_antisymm ?_ ((Kh k).le_activeStage (σ k) (i k).succ (le_of_eq hσi.symm))
@@ -587,16 +513,6 @@ theorem hrecords_slot_P6NC (P : OrientedThreeStage.{u}) (g : P.Metric)
     (fun i'' hi'' h => hrc (c k * σ k) hkrc (ind k) i'' hi'' h) (hceil k) ht2 htI i' hT hl Btr b
     w hw1 (by linarith only [le_abs_self Dcap, hw2]) hw3
 
-/-- consumer（G1 → HP6B2 v2）：`hrecords` 槽由 G1 付（0 binder，不经 FOOT5 G3b 的 `hnCWPslot`），
-其余槽保持 binder，喂 `hP6bTwoLevelTime_of_slots_v2_P6HPB2`。 -/
-example (P : OrientedThreeStage.{u}) (g : P.Metric) : True := by
-  have _h := fun εP6 hεP6 Csel T₀sel Qtsel hmono Cgsel hgapJ hgapJ8 hgapJF hgapJF8 hmargin
-      hpinch hderivL hgradL hdistLA hscaleSep hcollar =>
-    hP6bTwoLevelTime_of_slots_v2_P6HPB2 P g εP6 hεP6 Csel T₀sel Qtsel hmono Cgsel hgapJ hgapJ8
-      hgapJF hgapJF8 hmargin (hrecords_slot_P6NC P g εP6) hpinch hderivL hgradL hdistLA hscaleSep
-      hcollar
-  trivial
-
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

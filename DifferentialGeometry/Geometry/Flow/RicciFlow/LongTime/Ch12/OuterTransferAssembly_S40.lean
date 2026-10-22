@@ -7,23 +7,20 @@ open DifferentialGeometry DifferentialGeometry.Geometry.Curvature DifferentialGe
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology Set
-open Manifold GC.LongTime DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry.RicciFlow.Surgery.Topology Set
+open Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff ENNReal
 universe u
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-/-- Eventual `δ < 1/4` for the buffer accuracy. -/
 theorem accuracy_lt_quarter_S40 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {K : ℕ} (B : BufferedPersistentCores F K) :
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ} (B : BufferedPersistentCores F K) :
     ∃ T : ℝ, ∀ t (_ : B.start ≤ t), T ≤ t → B.accuracy t < 1 / 4 := by
   obtain ⟨T, hT⟩ := B.accuracy_decay (1 / 4) (by norm_num)
   exact ⟨T, fun t _ ht => hT t ht⟩
 
-/-- The `hC0` input of `hLow_S41` (frozen in `[FROZEN] CH12-S41`) from the S2 C⁰ comparison:
-`h ≤ 2² · ḡ(dφ ·, dφ ·)` on the closed `h`-ball of radius `4` about `y ∈ B(x_i, n)`, for late `t`. -/
 theorem hC0_S40 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {K : ℕ} (B : BufferedPersistentCores F K) :
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ} (B : BufferedPersistentCores F K) :
     ∃ T₀ : ℝ, ∀ t (ht : B.start ≤ t), T₀ ≤ t → ∀ i : Fin B.count,
       ∀ y ∈ riemannianBallOf (B.model i).metric (B.model i).basepoint (B.accuracy t)⁻¹,
       ∀ x ∈ riemannianClosedBallOf (B.model i).metric y 4, ∀ v : TangentSpace (𝓡 3) x,
@@ -45,11 +42,8 @@ theorem hC0_S40 {P : OrientedThreeStage.{u}} {g : P.Metric}
   have hnn := metric_inner_self_nonneg (B.model i).metric x v
   nlinarith
 
-/-- **(G3)** The decomposed transfer hypothesis `hTrans` of `outerThin_ambient_v2_S35` (verbatim),
-from S41's curvature conjuncts (`hUp_S41`, `hLow_S41` conclusions, `[FROZEN] CH12-S41`) and the
-S40 volume comparison. -/
 theorem hTrans_of_curv_S40 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {K : ℕ} (B : BufferedPersistentCores F K)
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ} (B : BufferedPersistentCores F K)
     (hUp : ∃ T₁ : ℝ, ∀ t (ht : B.start ≤ t), T₁ ≤ t → ∀ i : Fin B.count,
       ∀ y ∈ riemannianBallOf (B.model i).metric (B.model i).basepoint (B.accuracy t)⁻¹,
         ¬ SectionalBoundedBelowAt (scaleMetric t⁻¹ (inv_pos.mpr (B.start_pos.trans_le ht))
@@ -83,9 +77,8 @@ theorem hTrans_of_curv_S40 {P : OrientedThreeStage.{u}} {g : P.Metric}
     exact bufferedMap_ballVolume_le_S40 B i t ht y hy (hTv t ht ((le_max_right _ _).trans hT)).le
       hr hr8
 
-/-- **(G3, consumer)** `outerThin_ambient_v2_S35` fed by `hTrans_of_curv_S40`. -/
 theorem outerThin_ambient_of_curv_S40 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {K : ℕ} (B : BufferedPersistentCores F K)
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ} (B : BufferedPersistentCores F K)
     (base : ∀ i : Fin B.count, HyperbolicTruncation (B.model i))
     (hUp : ∃ T₁ : ℝ, ∀ t (ht : B.start ≤ t), T₁ ≤ t → ∀ i : Fin B.count,
       ∀ y ∈ riemannianBallOf (B.model i).metric (B.model i).basepoint (B.accuracy t)⁻¹,
@@ -108,4 +101,4 @@ theorem outerThin_ambient_of_curv_S40 {P : OrientedThreeStage.{u}} {g : P.Metric
               (postMetric F.observation t)) w x :=
   outerThin_ambient_v2_S35 B base (hTrans_of_curv_S40 B hUp hLow)
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

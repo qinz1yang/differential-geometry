@@ -1,36 +1,22 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.External.ClosedBirthConstantsStrongC12X
 
-/-!
-# CX-CONST：在首次选取 closed-birth constants 时同时满足 P6 accuracy
-
-交接 I / ConstantsTable E5：给定正数 `εP6`，把它加入首次选择 `ε` 的 minimum，
-然后在该 `ε` 上重新调用 uniform analytic packet。常数仍在 `P g B κ` 之前选择；
-保留 strong selection 的 collar、distance、analytic 和 initial-state 全部结论。
-此定理不给 `hwin`、`Q < R` 或 stage witness transfer，也不改变已有 prepared state。
-
-来源复用：`ClosedBirthConstantsStrongC12X.lean:38–185`（C12X S16 D2）及
-`UniformClosedBirthObservationEstimatesPortC11P.lean:34–74` 的 `∀ ε` uniform packet。
-只改变 ε 的选择和增加 `C.epsilon ≤ εP6` 合取；其余 construction 逐项复用。
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-open Set DifferentialGeometry DifferentialGeometry.PDE.RicciFlow
+open Set DifferentialGeometry DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff NNReal
 
-namespace GC.GeneralFlow
+namespace DifferentialGeometry.RicciFlow.Surgery
 
 universe u
 
 open private reserve_quality_of_same_prepared_class from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialReserveQualityData
 
-/-- CX-CONST：正 accuracy 上界先于所有 geometric data 给出，完整 strong packet 保留。 -/
 theorem exists_closedBirthConstants_strong_accuracy_CXCA
     (Dstar εReserve εP6 : ℝ) (hDstar : 0 < Dstar) (hεReserve : 0 < εReserve)
     (hεP6 : 0 < εP6) :
@@ -82,7 +68,6 @@ theorem exists_closedBirthConstants_strong_accuracy_CXCA
   obtain ⟨Cdist, hCdist, fixed, recenter, hrecenter, prepareClass⟩ :=
     exists_common_prepared_geometric_observation_extension_before_quality_with_distance_scalars.{u}
   obtain ⟨εbar, hεbar, uniform⟩ := exists_uniform_closed_birth_observation_estimate_packet.{u}
-  -- P6 accuracy 在选取 analytic constants 之前加入 minimum。
   let ε : ℝ :=
     min (min (min (εbar / 2) (1 / 200)) coneAccuracy) (min εStrong_C12X.{u} εP6)
   have hε : 0 < ε :=
@@ -190,16 +175,6 @@ theorem exists_closedBirthConstants_strong_accuracy_CXCA
   exact ⟨pBase, prepared, S, hquality, hSquality,
     hfixed, hrc, rfl, hprepared, hDistance, hS⟩
 
-/-- Consumer：给任意正 `εP6`，丢弃新增上界后得到完整旧 strong selection 类型。 -/
-example (Dstar εReserve εP6 : ℝ) (hDstar : 0 < Dstar) (hεReserve : 0 < εReserve)
-    (hεP6 : 0 < εP6) :
-    type_of% (exists_closedBirthConstants_strong_C12X.{u}
-      Dstar εReserve hDstar hεReserve) := by
-  obtain ⟨Cdist, hCdist, fixed, recenter, C, -, h⟩ :=
-    exists_closedBirthConstants_strong_accuracy_CXCA.{u}
-      Dstar εReserve εP6 hDstar hεReserve hεP6
-  exact ⟨Cdist, hCdist, fixed, recenter, C, h⟩
-
-end GC.GeneralFlow
+end DifferentialGeometry.RicciFlow.Surgery
 
 end

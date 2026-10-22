@@ -5,7 +5,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.ScalarLowerBoun
 
 open DifferentialGeometry.Analysis.Parabolic (scalar_subsolution_affine_bound)
 
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
@@ -14,7 +14,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle Set
 open scoped Manifold ContDiff
@@ -315,4 +315,4 @@ theorem bernstein_first_derivative_estimate
   calc u t x * t = t * u t x := by ring
     _ <= bernsteinConstant cReact alpha * K ^ 2 := htu_le'
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

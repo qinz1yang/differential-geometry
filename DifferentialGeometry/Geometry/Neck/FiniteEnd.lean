@@ -20,15 +20,16 @@ import DifferentialGeometry.Topology.Homeomorph.CylinderChain
 import DifferentialGeometry.Topology.Homeomorph.Interior
 import DifferentialGeometry.Topology.LocallyFinite.Frontier
 import Mathlib.Topology.Compactness.LocallyFinite
+
 noncomputable section
 
 open Filter Set
 open scoped Topology Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Riemannian.Geodesic
 
 universe u
@@ -620,7 +621,6 @@ private theorem exists_restricted_completion_endpoint
     obtain ⟨K, hK, htb, _⟩ := hdir len ray hlen hlenr hzero hmin
     exact ⟨K, hK, htb⟩
 
-
 theorem exists_spatialNeck_sequence_with_punctured_completion
     {M : Type u} [MetricSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
     (metric : SmoothRiemannianMetric I3 M)
@@ -1187,4 +1187,4 @@ theorem exists_punctured_cone_end_of_spatial_necks
   exact ⟨W, hW, qW, delta, hdelta, hmissing, hmap, hcompact, hcover, x, times,
     hux, htimes, hx, hxdist, hQ, hlower, hupper', happrox⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

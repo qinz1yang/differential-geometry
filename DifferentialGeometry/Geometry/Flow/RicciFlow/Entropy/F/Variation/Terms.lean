@@ -1,9 +1,10 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.F.Variation.WeightedCalculus
+
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.PDE.RicciFlow.Entropy
+namespace DifferentialGeometry.RicciFlow.Entropy
 
 noncomputable section
 
@@ -453,4 +454,4 @@ theorem fFunctionalFirstVariationFormula_of_integration_by_parts [MeasurableSpac
 
 end
 
-end DifferentialGeometry.PDE.RicciFlow.Entropy
+end DifferentialGeometry.RicciFlow.Entropy

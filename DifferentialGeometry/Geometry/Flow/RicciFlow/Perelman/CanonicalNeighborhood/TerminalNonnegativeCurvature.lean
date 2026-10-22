@@ -5,11 +5,11 @@ import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergen
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open Set Filter
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 universe u
@@ -99,7 +99,6 @@ theorem secLower_zero_of_normalized_pullback_metric_convergence
     fin_cases i <;> simp [vec4]
   simpa only [SecLower, zero_mul, metricRm04StandardAt_apply, hvec] using hmain x v w
 
-
 theorem exists_compatible_nonnegative_local_backward_flows_on_exhaustion_of_terminal_metric_convergence
     {kappa : ℝ} (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} I3 kappa) :
     ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
@@ -175,4 +174,4 @@ theorem exists_compatible_nonnegative_local_backward_flows_on_exhaustion_of_term
     (P.limit.metric.restrictOpen (U n)) (fun j => hsource n j)
     (fun j x v w => hmetric n j t x v w) hconv_t
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

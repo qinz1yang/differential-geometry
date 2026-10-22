@@ -13,7 +13,7 @@ open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff
-namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.StandardCap
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev IC := (𝓡 2).prod 𝓘(ℝ)
 private local instance {B : ℝ} {hB : 0 < B} : ChartedSpace E3 (InsertionQuotient hB) :=
@@ -236,4 +236,4 @@ theorem finiteFullPreparedMetric_curvature_jets_le_of_neck_scale_bound {C : ℕ 
       (Real.rpow_le_rpow (d b).scalar_pos.le hoffset (by positivity : (0 : ℝ) ≤ 1 + (j : ℝ) / 2))
       (hC j hj)
 
-end DifferentialGeometry.PDE.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.StandardCap

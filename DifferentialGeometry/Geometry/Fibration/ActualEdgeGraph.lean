@@ -1,29 +1,12 @@
 import DifferentialGeometry.Geometry.Fibration.ActualEdgeGraphPoint
 
-/-!
-# EGP06 (EG): the actual edge graph comparison on `LocalChartPacketsRVZ`
-
-Blueprint `master207B.tex`, EGP06 (`thm:fibration-actual-edge-graph`, B:5088–5139): "Fix
-`C† = 1000(N† + 2)(P† + 1)` before `Δ`. For `0 < e < 1/100` choose EGP04 with `θ < e/(10C†)`.
-Then on `{|η_i| ≤ 8Δ, t ≤ 8Δ}`: `‖R_i⁻¹π₂F − Φ_iη_i‖_{C¹} < e`."
-
-* `egp02ListBound_pos_KC4`, `egpGraphConst_pos_KC4`: `N† > 0`, `C† > 0` (early constants).
-* `egp06_row` (frozen statement of sheet-C14-KC3.md, EGP06 G4): for `Δ ≥ 1`,
-  `β₂ ∈ (0, 10⁻⁶)` and `0 < eg < 1/100` there are `Lc, η₀ > 0` such that on every actual
-  `LocalChartPacketsRVZ` with the hypotheses of `egp04_row_RVZ` at `θ = eg/(20C†)`, at every edge
-  centre `i` there are signs `|sgn_t| ≤ 1` and translations `c_t` with: on
-  `B(i, 100Δρ_i) ∩ {|η_i| ≤ 8Δ, t ≤ 8Δ}`, `‖ρ_i⁻¹π₂𝓔⁰ − Φ_i(η_i)‖ < eg` and, on `ρ_i⁻²g`-unit
-  vectors, `‖ρ_i⁻¹d(π₂𝓔⁰)(w) − DΦ_i(η_i)(dη_i(w))‖ < eg` (`Φ_i = egpModelGraph`).
-  Strengthening: the blueprint's `θ < e/(10C†)` is met with `θ = e/(20C†)`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -37,7 +20,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-- EGP02's list bound `N†` is positive (both multiplicity constants are volume ratios). -/
 theorem egp02ListBound_pos_KC4 : 0 < egp02ListBound := by
   have hV : ∀ K r : ℝ, K < 0 → 0 < r → 0 < modelVolume K 3 r := fun K r hK hr =>
     modelVolume_pos (by norm_num) hr ⟨hr.le, fun h => absurd h (not_lt.mpr hK.le)⟩
@@ -45,7 +27,6 @@ theorem egp02ListBound_pos_KC4 : 0 < egp02ListBound := by
   exact add_pos (div_pos (hV _ _ (by norm_num) (by norm_num)) (hV _ _ (by norm_num) (by norm_num)))
     (div_pos (hV _ _ (by norm_num) (by norm_num)) (hV _ _ (by norm_num) (by norm_num)))
 
-/-- EGP06's early constant `C†` is positive. -/
 theorem egpGraphConst_pos_KC4 : 0 < egpGraphConst := by
   have h1 := egp02ListBound_pos_KC4
   have h2 := one_le_egpProfileConst
@@ -54,7 +35,6 @@ theorem egpGraphConst_pos_KC4 : 0 < egpGraphConst := by
   have h4 : 0 < egpProfileConst + 1 := by linarith
   positivity
 
-/-- The model metrics of `LocalChartPacketsRVZ`, as a named local instance. -/
 local instance instMetricNRVZ_KC4 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -64,7 +44,6 @@ local instance instMetricNRVZ_KC4 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
       V vs ζ Λz) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPacketsRVZ`, as a named local instance. -/
 local instance instChartedNRVZ_KC4 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -74,7 +53,6 @@ local instance instChartedNRVZ_KC4 {X : Type} [MetricSpace X] [ChartedSpace E3 X
       V vs ζ Λz) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPacketsRVZ`, as a named local instance. -/
 local instance instMetricCRVZ_KC4 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -84,13 +62,6 @@ local instance instMetricCRVZ_KC4 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
       V vs ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- **EGP06 (EG) on the actual family.** For `Δ ≥ 1`, `β₂ ∈ (0, 10⁻⁶)` and `0 < eg < 1/100`
-there are ONE curvature radius `Lc` and ONE raw quality `η₀` such that on every actual
-`LocalChartPacketsRVZ` with the hypotheses of `egp04_row_RVZ` at `θ = eg/(20C†)`, at every edge
-centre `i` there are signs `|sgn_t| ≤ 1` and translations `c_t` such that the model
-`Φ_i = egpModelGraph L Z i sgn c` satisfies, at every `x ∈ B(i, 100Δρ_i)` with `|η_i(x)| ≤ 8Δ`
-and `t(x) ≤ 8Δ`: `‖ρ_i⁻¹π₂𝓔⁰(x) − Φ_i(η_i(x))‖ < eg` and
-`‖ρ_i⁻¹d(π₂𝓔⁰)_x(w) − DΦ_i(η_i(x))(dη_i(w))‖ < eg` for every `ρ_i⁻²g`-unit vector `w`. -/
 theorem egp06_row {Δ β₂ eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1 / 1000000)
     (heg : 0 < eg) (heg1 : eg < 1 / 100) :
     ∃ Lc η₀ : ℝ, 0 < Lc ∧ 0 < η₀ ∧

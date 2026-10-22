@@ -1,18 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRimCoreOBD
 
-/-!
-# The circle stage map is `E` (lane S-BD2c)
-
-Lane O-BD1 (by S-BD2c, suffix `_OBD`), group G11c (hlift, junction primitives): the actual stage
-tags are nested (`Q₃ ⊆ Q₂ ⊆ Q₁ = all`, `stageTagsV2_BAUGD`), so on the enhanced chain the circle
-stage map is `f₀ = π_all ∘ E = E`, and every function of `E` (in particular `T = A/s`) is constant
-on the fibres of `f₀`:
-
-* `stageMap_zero_eq_E_OBD`: `C.stageMap 0 = C.E`;
-* `heightRatio_fibreConst_OBD`: `f₀ p = f₀ q → T p = T q` (the fibre constancy of `T` needed by the
-  corner descent and the vertical points of `local_faces`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -20,10 +7,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Analysis DifferentialGeometry.Topology GC.GraphManifold
-  GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -46,7 +33,6 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {δn : ℝ} {n : ℕ} {B : NearlyCuspidalBoundary W g K δn}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
 
-
 section Stage0
 
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
@@ -58,7 +44,6 @@ namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-/-- **The circle stage map is `E`** (the stage-`0` tags are all tags). -/
 theorem stageMap_zero_eq_E_OBD (p : W.Carrier) : C.toChain.stageMap 0 p = C.toChain.E p := by
   have e0 : S.stageTagsV2_BAUGD 0 = Finset.univ := rfl
   have h0 : (actualSlotsV2_BAUGD S).stageTagsAug 0 = Finset.univ := by
@@ -71,7 +56,6 @@ theorem stageMap_zero_eq_E_OBD (p : W.Carrier) : C.toChain.stageMap 0 p = C.toCh
   rw [blockRestrict_apply, h0]
   simp
 
-/-- **`T = A/s` is constant on the fibres of the circle stage map.** -/
 theorem heightRatio_fibreConst_OBD {p q : W.Carrier}
     (h : C.toChain.stageMap 0 p = C.toChain.stageMap 0 q) :
     C.toChain.heightRatio p = C.toChain.heightRatio q := by

@@ -4,16 +4,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.DuhamelWindow_
 
 set_option autoImplicit false
 
-/-!
-# CH12-S57 / G2: `ckErr_S45` as `metricDerivNorm` of the rescaled pull-back family on `↥U`
-
-For `f` smooth and an immersion on an open `U ⊆ H.Carrier` and a metric family `g : ℝ → Met N`,
-`ckErr_S45 H (g s) s⁻¹ f j x` equals `metricDerivNorm j (rescaledMetric_S57 P t _ s) h_U h_U x`
-where `P r = (g r).pullbackOfImmersion (f|_U)` is a metric family on the manifold `↥U` and
-`h_U = H.metric.restrictOpen U`.  This is the consumer shape of `rescaled_metricDerivNorm_window_S57`
-(W-B1) on the fixed manifold `↥U` (W-B3, bridge half).
--/
-
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
@@ -21,7 +11,7 @@ open DifferentialGeometry.CheegerGromovCompactness
 open Set TopologicalSpace
 open scoped Manifold ContDiff Topology
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -30,7 +20,6 @@ section Bridge
 variable (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u} [TopologicalSpace N]
   [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N] [IsManifold (𝓡 3) ∞ N]
 
-/-- injectivity of the differential of the restricted map `f|_U : ↥U → N`. -/
 theorem immersion_restrict_inj_S57 (f : H.Carrier → N) (U : Opens H.Carrier)
     (hF : ContMDiffOn (𝓡 3) (𝓡 3) ∞ f U)
     (hinj : ∀ y ∈ U, Function.Injective (mfderiv (𝓡 3) (𝓡 3) f y)) (z : U) :
@@ -39,7 +28,6 @@ theorem immersion_restrict_inj_S57 (f : H.Carrier → N) (U : Opens H.Carrier)
   exact hinj z z.property
     ((mfderiv_comp_val_C4 f U hF z v).symm.trans (hvw.trans (mfderiv_comp_val_C4 f U hF z w)))
 
-/-- the pull-back metric `(f|_U)^* g` on the open subtype `↥U`. -/
 def pullbackRestrict_S57 (g : SmoothRiemannianMetric (𝓡 3) N) (f : H.Carrier → N)
     (U : Opens H.Carrier) (hF : ContMDiffOn (𝓡 3) (𝓡 3) ∞ f U)
     (hinj : ∀ y ∈ U, Function.Injective (mfderiv (𝓡 3) (𝓡 3) f y)) :
@@ -47,7 +35,6 @@ def pullbackRestrict_S57 (g : SmoothRiemannianMetric (𝓡 3) N) (f : H.Carrier 
   g.pullbackOfImmersion (I := 𝓡 3) (fun z : U => f z) (contMDiff_restrict_C4 f U hF)
     (immersion_restrict_inj_S57 H f U hF hinj)
 
-/-- pull-back commutes with scaling. -/
 theorem pullbackRestrict_scale_S57 (g : SmoothRiemannianMetric (𝓡 3) N) (c : ℝ) (hc : 0 < c)
     (f : H.Carrier → N) (U : Opens H.Carrier) (hF : ContMDiffOn (𝓡 3) (𝓡 3) ∞ f U)
     (hinj : ∀ y ∈ U, Function.Injective (mfderiv (𝓡 3) (𝓡 3) f y)) :
@@ -57,7 +44,6 @@ theorem pullbackRestrict_scale_S57 (g : SmoothRiemannianMetric (𝓡 3) N) (c : 
   simp only [pullbackRestrict_S57, SmoothRiemannianMetric.pullbackOfImmersion_inner,
     scaleMetric_inner]
 
-/-- `ckErr_S45` as a `metricDerivNorm` on the open subtype (via `rawNorm_eq_metricDerivNorm_C4`). -/
 theorem ckErr_S45_eq_metricDerivNorm_S57 (g : SmoothRiemannianMetric (𝓡 3) N) (c : ℝ)
     (hc : 0 < c) (f : H.Carrier → N) (U : Opens H.Carrier)
     (hF : ContMDiffOn (𝓡 3) (𝓡 3) ∞ f U)
@@ -69,8 +55,6 @@ theorem ckErr_S45_eq_metricDerivNorm_S57 (g : SmoothRiemannianMetric (𝓡 3) N)
   rw [e1, ckErr_eq_scale_O19 H g c hc, ckErr_one_eq_raw_O19]
   exact rawNorm_eq_metricDerivNorm_C4 (scaleMetric c hc g) H.metric f U hF hinj j x
 
-/-- `ckErr_S45` at time `s ≥ t` against `g s` and constant `s⁻¹` is the order-`j` `metricDerivNorm` of
-the rescaled pull-back family `rescaledMetric_S57 P t _ s`. -/
 theorem ckErr_S45_eq_rescaled_S57 (g : ℝ → SmoothRiemannianMetric (𝓡 3) N) {t : ℝ} (ht : 0 < t)
     (f : H.Carrier → N) (U : Opens H.Carrier) (hF : ContMDiffOn (𝓡 3) (𝓡 3) ∞ f U)
     (hinj : ∀ y ∈ U, Function.Injective (mfderiv (𝓡 3) (𝓡 3) f y)) {s : ℝ} (hs : t ≤ s)
@@ -90,11 +74,7 @@ theorem ckErr_S45_eq_rescaled_S57 (g : ℝ → SmoothRiemannianMetric (𝓡 3) N
   unfold rescaledMetric_S57
   rw [key (max s t)⁻¹ s⁻¹ _ (inv_pos.2 hs0) _ (by rw [max_eq_left hs])]
 
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.Geometry.Curvature in
-/-- **W-B1 + W-B3 (bridge half), assembled.**  On a Ricci flow `S` on `↥U` whose metrics are the
-pull-backs `(f|_U)^* g r` on `[t, u] ⊆ [t, 2t]`, a bound `η r` on the order-`N'` defect jet
-`∇_h^{N'} (g_r + 2 r Ric g_r)` (`h = H.metric|_U`) gives
-`ckErr_S45 H (g s) s⁻¹ f N' x ≤ ckErr_S45 H (g t) t⁻¹ f N' x + η` for `s ∈ [t, u]`, `x ∈ K`. -/
+open DifferentialGeometry.RicciFlow DifferentialGeometry.Geometry.Curvature in
 theorem ckErr_window_S57 (g : ℝ → SmoothRiemannianMetric (𝓡 3) N)
     (f : H.Carrier → N) (U : Opens H.Carrier) (hF : ContMDiffOn (𝓡 3) (𝓡 3) ∞ f U)
     (hinj : ∀ y ∈ U, Function.Injective (mfderiv (𝓡 3) (𝓡 3) f y))
@@ -125,10 +105,7 @@ theorem ckErr_window_S57 (g : ℝ → SmoothRiemannianMetric (𝓡 3) N)
     ckErr_S45_eq_rescaled_S57 H g ht f U hF hinj le_rfl N' x]
   exact h1
 
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.Geometry.Curvature in
-/-- **All orders `j ≤ k` at once (the shape of the `hLTF04` ckErr clause).**  If the order-`j` pull-back
-error at time `t` is `< δ` and all defect jets of order `≤ k` are bounded by `η r`, with `δ + η ≤ ε`,
-then the pull-back error at every `s ∈ [t, u] ⊆ [t, 2t]` is `< ε` in all orders `≤ k` on `K`. -/
+open DifferentialGeometry.RicciFlow DifferentialGeometry.Geometry.Curvature in
 theorem ckErr_window_lt_S57 (g : ℝ → SmoothRiemannianMetric (𝓡 3) N)
     (f : H.Carrier → N) (U : Opens H.Carrier) (hF : ContMDiffOn (𝓡 3) (𝓡 3) ∞ f U)
     (hinj : ∀ y ∈ U, Function.Injective (mfderiv (𝓡 3) (𝓡 3) f y))
@@ -153,4 +130,4 @@ theorem ckErr_window_lt_S57 (g : ℝ → SmoothRiemannianMetric (𝓡 3) N)
 
 end Bridge
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

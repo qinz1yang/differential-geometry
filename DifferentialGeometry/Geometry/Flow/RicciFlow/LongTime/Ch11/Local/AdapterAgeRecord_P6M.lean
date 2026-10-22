@@ -2,27 +2,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.AdapterA
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HamiltonIveyPinching
 import DifferentialGeometry.Geometry.Curvature.OperatorScaling
 
-/-!
-# G3c（AD-age 收尾，part 2）：`GeometricCutoffRecord` 的抛物重标度（`_P6M`）
-
-在 G3a（`HistoryRescale_P6N` / `AdapterAgeObject_P6N`）、G3b（`AdapterAgeCaps_P6N`）与 part 1
-（`AdapterAgeStatic_P6M`：`PresentedStaticCap.rescale_P6M`）之上装配
-**`GeometricCutoffRecord.rescale_P6M : GeometricCutoffRecord H i p →
-GeometricCutoffRecord (H.rescale μ hμ) i (p.rescale_P6N μ hμ)`**（`ObservedHistory` 层；
-`RetainedCoreHistory` 经 G3a `toHistory_rescale_P6N`（`rfl`）直接适用）。逐字段：
-* `singular`：`rescale_singularEndpoint_P6M`（`riemannNorm' = μ · riemannNorm(μ ·)`）；
-* `nominalRadius ↦ r/√μ`，`nominal_*` 由 `CutoffParameters.rescale_P6N_eval`；`delta`/`order` 原样；
-* `neck` = G3a `rescaleNeck_P6N`，`scale_eq` 同 G3a consumer，`backward` = G3a
-  `IncomingBackwardNeck.rescale_P6N`；`buffer_disjoint`/`tube_eq`/`recenter_chart` 走 chart 值；
-* `retained_terminal`（`rescale_terminalRegularRegion`）、`protected_interior` /
-  `retained_meets_protected`（terminal open cast：`R' = μ R`，`(ρ/√μ)⁻² = μ ρ⁻²`）；
-* `curvature_preserving`：**`inFixedHamiltonIveyRegion_scaleMetric_inv_iff_P6M`**
-  `InFixedHamiltonIveyRegion (μ⁻¹ g) a x ↔ InFixedHamiltonIveyRegion g (μ a) x`（树内
-  `inFixedHamiltonIveyRegion_iff_mem_fixedHamiltonIveyRegion` + 最小曲率算子特征值
-  `leastCurvatureOperatorEigenvalueAt_scaleMetric` + `mem_fixedHamiltonIveyRegion_scale_iff`）；
-* `scalar_preserving`：`L ↦ L/μ`；`static` = part 1；`recenter_*` 由 part 1 几何引理。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -31,7 +10,7 @@ open Set Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -40,8 +19,6 @@ section HamiltonIvey
 variable {X : Type*} [TopologicalSpace X] [ChartedSpace ThreeSpace X]
   [IsManifold ThreeModel ∞ X] [T2Space X]
 
-/-- **Hamilton–Ivey 区域的缩放**：`μ⁻¹ g` 在年龄 `a` 的区域 ⇔ `g` 在年龄 `μ a` 的区域
-（`R ↦ μ R`、最小曲率算子特征值 `ν ↦ μ ν`）。 -/
 theorem inFixedHamiltonIveyRegion_scaleMetric_inv_iff_P6M
     {g : SmoothRiemannianMetric ThreeModel X} {μ : ℝ} (hμ : 0 < μ) {a : ℝ} {x : X} :
     InFixedHamiltonIveyRegion (scaleMetric μ⁻¹ (inv_pos.mpr hμ) g) a x ↔
@@ -79,7 +56,6 @@ private local instance opensLocallyCompact_P6M (U : TopologicalSpace.Opens P.Car
     LocallyCompactSpace U :=
   ChartedSpace.locallyCompactSpace ThreeSpace U
 
-/-- 重标度保持 singular endpoint（`riemannNorm' t = μ · riemannNorm (μ t)`）。 -/
 theorem rescale_singularEndpoint_P6M (G : P.IncomingSlab a s) (μ : ℝ) (hμ : 0 < μ)
     (hG : G.SingularEndpoint) : (G.rescale μ hμ).SingularEndpoint := by
   intro L hL d hd
@@ -125,14 +101,12 @@ private theorem castNeck_sphereMark_P6M {U V : TopologicalSpace.Opens P.Carrier}
 
 variable {G : P.IncomingSlab a s}
 
-/-- 重标度终端度量的标量：`R'(x) = μ · R(x)`（terminal open 相等下的同一点）。 -/
 theorem TerminalLimitMetric.rescale_metricScalarAt_P6M (L : G.TerminalLimitMetric) (μ : ℝ)
     (hμ : 0 < μ) (x : (G.rescale μ hμ).terminalRegularOpen) (hx : x.1 ∈ G.terminalRegularOpen) :
     metricScalarAt (L.rescale μ hμ).metric x = μ * metricScalarAt L.metric ⟨x.1, hx⟩ := by
   rw [metricScalarAt_cast_P6M (G.rescale_terminalRegularOpen μ hμ).symm
     (L.rescale_metric_heq_P6N μ hμ).symm x hx, metricScalarAt_scaleMetric, inv_inv]
 
-/-- 重标度终端度量的 Hamilton–Ivey 区域：年龄 `a` ⇔ 原终端度量年龄 `μ a`。 -/
 theorem TerminalLimitMetric.rescale_inFixedHamiltonIveyRegion_iff_P6M
     {L : G.TerminalLimitMetric} {μ : ℝ} {hμ : 0 < μ} {c : ℝ}
     {x : (G.rescale μ hμ).terminalRegularOpen} (hx : x.1 ∈ G.terminalRegularOpen) :
@@ -194,7 +168,6 @@ private theorem le_scaleMetric_P6M {X : Type*} [TopologicalSpace X] [ChartedSpac
   rw [metricScalarAt_scaleMetric, inv_inv]
   exact (div_le_iff_mul_P6M hμ).mp h
 
-/-- **`_P6M`（AD-age 收尾）**：geometric cutoff record 的抛物重标度（见文件头）。 -/
 def rescale_P6M (R : GeometricCutoffRecord H i p) (μ : ℝ) (hμ : 0 < μ) :
     GeometricCutoffRecord (H.rescale μ hμ) i (p.rescale_P6N μ hμ) where
   singular := (H.event i).incoming.rescale_singularEndpoint_P6M μ hμ R.singular
@@ -285,15 +258,4 @@ def rescale_P6M (R : GeometricCutoffRecord H i p) (μ : ℝ) (hμ : 0 < μ) :
 
 end GeometricCutoffRecord
 
-/-- consumer：重标度 record 的 static cap 保持 canonical window、名义半径 `r/√μ`，且
-`curvature_preserving` 在年龄 `a` 可用（原 record 在年龄 `μ a` 的版本）。 -/
-example {H : ObservedHistory.{u}} {i : Fin H.eventCount} {p : CutoffParameters}
-    (R : GeometricCutoffRecord H i p) (hcan : ∀ b, (R.static b).hasCanonicalWindow)
-    (μ : ℝ) (hμ : 0 < μ) :
-    (∀ b, ((R.rescale_P6M μ hμ).static b).hasCanonicalWindow) ∧
-      (∀ h, (R.rescale_P6M μ hμ).nominalRadius h = R.nominalRadius h / Real.sqrt μ) ∧
-      ∀ b, ((R.rescale_P6M μ hμ).static b).neck.scale = μ * (R.static b).neck.scale :=
-  ⟨fun b => (R.static b).hasCanonicalWindow_rescale_P6M (hcan b) μ hμ, fun _ => rfl,
-    fun b => (R.static b).rescale_P6M_scale μ hμ⟩
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

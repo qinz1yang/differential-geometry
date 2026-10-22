@@ -3,19 +3,14 @@ import DifferentialGeometry.Geometry.Metric.CurveSpeed
 
 set_option autoImplicit false
 
-/-! # CH12-S101 G2: length of the image of a slow curve under a near-isometric chart
-
-`edist_image_curve_S101`: if `f` is smooth on an open `A` with `ckErr_S45 H g' c f 0 < δ ≤ 1` there (so
-`c · f^*g' ≤ 2 h`), and `γ : [0,1] → A` is `C¹` with `h`-speed `≤ σ`, then `d_{c g'}(f (γ 0), f (γ 1)) ≤ 2 σ`.
-Used for both tracks of `HDdist` (the new patch with the isotopy tube of `E_j`, the old patch with its chart). -/
 noncomputable section
 open Set Filter Topology DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Tensor.RSTensor
-open Manifold GC.LongTime
+open Manifold DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff ENNReal
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 theorem edist_image_curve_S101 (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
@@ -50,4 +45,4 @@ theorem edist_image_curve_S101 (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u
     metric_inner_self_nonneg _ _ _
   nlinarith [sq_nonneg σ]
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

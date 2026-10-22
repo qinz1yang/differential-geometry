@@ -2,34 +2,17 @@ import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Alge
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Connection.Intrinsic
 import DifferentialGeometry.Bundle.PartialMfderiv.Interior
 
-/-!
-# The time commutator of the Levi-Civita derivative along a Ricci flow
-
-Chapter 7, surface lemma U1, route (a), step a5.2 (iii), first commutator of the Bernstein
-tower (lane U1C; design D18,
-`docs/geometrization/handoffs/20261004-design-u1-a5-potential-gauge.md`, review 18 §2).
-
-* `flow_covStep_hasDerivAt`: for a jointly smooth family `A(t)` of covariant `r`-tensor fields
-  with slot-wise time derivative `Ȧ(t)` along a Ricci flow `g(t)`, the plain time derivative of
-  `∇_{g(t)} A(t)` at fixed tangent vectors is `∇_{g(t)} Ȧ(t) - Σᵢ A(t)(…, Γ̇(vᵢ, w), …)`, where
-  `Γ̇ = leviCivitaVariation` is the time derivative of the Levi-Civita connection
-  (`leviCivita_hasDerivAt_of_solution`; it is linear in `∇Ric`). The proof evaluates `covStep` on
-  smooth extensions of the slots (`covStep_eval_smooth_slots`), exchanges the time derivative with
-  the spatial derivative (`hasDerivAt_mvfderiv_of_contMDiffAt`) and differentiates the slot
-  `∇_w Vᵢ` through a basis expansion of the multilinear form.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.RicciFlow DifferentialGeometry.CheegerGromovCompactness
 open Set
 open scoped Manifold ContDiff
 
-namespace GC.Geometry
+namespace DifferentialGeometry.Geometry
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -74,7 +57,6 @@ private theorem hasDerivAt_apply_update {r : ℕ} {x : M}
   · rw [hexp Bd, hexp (B t), ← Finset.sum_add_distrib]
     refine Finset.sum_congr rfl fun k _ => ?_
     ring
-
 
 theorem flow_covStep_hasDerivAt {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
     (hS : IsSolutionOn S) {r : ℕ}
@@ -130,4 +112,4 @@ theorem flow_covStep_hasDerivAt {D : RealTimeInterval} (S : SolutionOn (I := I) 
   · rw [Finset.sum_add_distrib]
     ring
 
-end GC.Geometry
+end DifferentialGeometry.Geometry

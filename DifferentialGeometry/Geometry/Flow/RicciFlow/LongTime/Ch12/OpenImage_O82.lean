@@ -3,29 +3,17 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.ExteriorWind
 
 set_option autoImplicit false
 
-/-! # CH12-O82 G1: same-stage open image of a persistent model patch
-
-`openImage_O82`: if `Θ : ℝ × M → D` is smooth on an open `U` and `x ↦ Θ (σ₁, x)` has injective
-differential at `x₁`, then every point `Θ q` with `q` near `(σ₁, x₁)` is hit by `Θ (σ₁, ·)` from
-any prescribed neighbourhood `V` of `x₁` (inverse function theorem on the slice).
-
-`patch_rr_O82`: for a `PersistentModelPatch` at `(t, z₀)` with injective spatial differential of
-`p.map (t, ·)` at `z₀`, for `(s, z)` near `(t, z₀)` with `t ≤ s` the point `mold s z` is
-(`HEq`) a point `mold t z''` with `z'' ∈ V` (right constancy of the active stage + `p.agrees`).
--/
-
 noncomputable section
 open Set Filter Topology DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Collapse
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.Topology.Manifold
-open Manifold GC.LongTime GC.LongTime.CuspP1
+open Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.RicciFlow.LongTime
 open TopologicalSpace
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-/-- Slice inverse function theorem in neighbourhood form. -/
 theorem openImage_O82 {M D : Type u} [TopologicalSpace M]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [IsManifold (𝓡 3) ∞ M] [T2Space M]
     [TopologicalSpace D] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) D] [IsManifold (𝓡 3) ∞ D]
@@ -69,7 +57,6 @@ theorem openImage_O82 {M D : Type u} [TopologicalSpace M]
   exact ⟨((hloc.localInverse (Θ q) : N) : M), hqV, (hloc.localInverse (Θ q)).2,
     hloc.localInverse_right_inv hqs⟩
 
-/-- Backward survivor maps at equal stage indices agree (`HEq`). -/
 theorem bsm_heq_O82 (K : ObservedHistory.{u}) (first last : Fin (K.eventCount + 1))
     (hle : first ≤ last) {k₁ k₂ : Fin (K.eventCount + 1)} (hk : k₁ = k₂)
     (hf₁ : first ≤ k₁) (hl₁ : k₁ ≤ last) (hf₂ : first ≤ k₂) (hl₂ : k₂ ≤ last)
@@ -81,12 +68,11 @@ theorem bsm_heq_O82 (K : ObservedHistory.{u}) (first last : Fin (K.eventCount + 
 
 section Patch
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {Hold : FiniteVolumeHyperbolicModel.{u}} {start : ℝ} {α : ℝ → ℝ}
   {Ω : TopologicalSpace.Opens (ℝ × Hold.Carrier)}
   {mold : ∀ t : ℝ, start ≤ t → Hold.Carrier → (postStage F.observation t).Carrier}
 
-/-- Same-stage right regularisation near one patch point. -/
 theorem patch_rr_O82 {t : ℝ} {z₀ : Hold.Carrier}
     (p : PersistentModelPatch F Hold start α (sourceSlice_CX5 Ω) mold t z₀) (hi : start ≤ t)
     (hinj : Function.Injective (mfderiv (𝓡 3) (𝓡 3) (fun x' => p.map (t, x')) z₀))
@@ -130,4 +116,4 @@ theorem patch_rr_O82 {t : ℝ} {z₀ : Hold.Carrier}
 
 end Patch
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

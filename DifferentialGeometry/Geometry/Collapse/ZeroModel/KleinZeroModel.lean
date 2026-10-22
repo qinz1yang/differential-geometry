@@ -1,24 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.ZeroModel.KleinLens
 
-/-!
-# Q2: the Klein row of LFR52/LFR54 — `D(V) ≅ mobiusBundleCarrier`
-
-Lane LFR54-QUOT, frozen statement Q2 of `build-logs/scratch/F7-LFR51/QuotInputs.lean`
-(blueprint master207A, LFR52 (LFR52.2) and LFR54 (LFR54.1), the type `D(o(K))`).
-
-Let `V → B` be a smooth Riemannian line bundle over a surface and `ν : T² → TotalSpace F V` a smooth
-injective map onto the unit sphere bundle with `ν (x + ½, -y) = -ν (x, y)` and `proj ∘ ν` a local
-diffeomorphism. Then the closed unit disc bundle `D(V)` (native boundary charts) is diffeomorphic to
-the fixed twisted `I`-bundle model `GC.Seifert.mobiusBundleCarrier`
-(`nonempty_mobiusBundleCarrier_diffeomorph_of_klein_unit_map`).
-
-Route: `D(V) = (T² × [-1, 1]) / ((x, y, t) ∼ (x + ½, -y, -t))` through `(p, t) ↦ t • ν p`
-(`RankOneQuotient`), and the same quotient is `{Q ≤ 0} ⊆ L(4, -1)` through the explicit
-parametrisation `kleinTheta` (`KleinLens`); the inverse is `kleinLensMap`. Both maps are smooth on
-the ambient manifolds, so they restrict to a diffeomorphism of the two regular sublevels with
-their boundary charts.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -28,7 +9,7 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.Collapse.ZeroModel.Klein
 
-open GC.Seifert DifferentialGeometry.Topology
+open DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology
 open DifferentialGeometry.Topology.VectorBundle.RankOneQuotient
 
 universe u
@@ -44,7 +25,6 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
 omit [NormedAddCommGroup F] [NormedSpace ℝ F] [TopologicalSpace B]
   [TopologicalSpace (TotalSpace F V)] [FiberBundle F V] [VectorBundle ℝ F V] in
-/-- `kleinLensMap ∘ kleinTheta = Φ`. -/
 theorem kleinLensMap_kleinTheta (ν : T2 → TotalSpace F V)
     (hνneg : ∀ p, ν (kleinDeck p) = ⟨(ν p).proj, -(ν p).2⟩) (q : T2 × ℝ) :
     kleinLensMap.{u} ν hνneg (kleinTheta.{u} q) = rankOneParam ν q := by
@@ -56,7 +36,6 @@ theorem kleinLensMap_kleinTheta (ν : T2 → TotalSpace F V)
   rw [circleArg_toCircle, kleinU, circleArg_ofReal_mul hρ, circleArg_toCircle, ← kleinU,
     kleinT_kleinU (Circle.norm_coe _)]
 
-/-- Points of the model region are images of `S³` points with `Q ≤ 0`. -/
 theorem exists_sphere_rep_lensUp (y : mobiusBundleSet.{u}) :
     ∃ x : S3, y.val = lensUp (mobiusLensGroup.projection x) ∧
       (lensPair x).1 ^ 2 - (lensPair x).2 ^ 2 ≠ 0 ∧ bundleQuartic (lensPair x) ≤ 0 := by
@@ -65,7 +44,6 @@ theorem exists_sphere_rep_lensUp (y : mobiusBundleSet.{u}) :
   rw [← hx]
   rfl
 
-/-- `kleinTheta` inverts `kleinLensMap` off `{w₁² = w₂²}`. -/
 theorem kleinTheta_coords_eq {x : S3}
     (hx : (lensPair x).1 ^ 2 - (lensPair x).2 ^ 2 ≠ 0) :
     kleinTheta.{u} ((circleArg (modelPoint (lensPair x)).1, circleArg (modelPoint (lensPair x)).2),
@@ -94,7 +72,6 @@ theorem kleinLensMap_lensUp_of_ne (ν : T2 → TotalSpace F V)
   rw [kleinLensMap_lensUp, kleinSphereMap_of_ne ν hx]
   rfl
 
-/-- On the model region the radial coordinate has absolute value at most one. -/
 theorem abs_kleinT_le_one {x : S3} (hq : bundleQuartic (lensPair x) ≤ 0) :
     |kleinT (modelPoint (lensPair x)).2| ≤ 1 := by
   have hab := sq_sub_sq_ne_zero_of_bundleQuartic_nonpos (lensPair_ne_zero x) hq
@@ -107,7 +84,7 @@ end DifferentialGeometry.Geometry.Collapse.ZeroModel.Klein
 
 namespace DifferentialGeometry.Topology.VectorBundle
 
-open GC.Seifert DifferentialGeometry.Topology DifferentialGeometry.Topology.Morse
+open DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology DifferentialGeometry.Topology.Morse
 open DifferentialGeometry.Geometry.Collapse.ZeroModel.Klein
 open DifferentialGeometry.Topology.VectorBundle.RankOneQuotient
 
@@ -123,14 +100,11 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimension
   [FiberBundle F V] [VectorBundle ℝ F V] [ContMDiffVectorBundle ∞ F V (𝓡 2)]
   [IsContMDiffRiemannianBundle (𝓡 2) ∞ F V]
 
-/-- A bundle over a surface with total dimension `2 + 1` has rank one. -/
 theorem finrank_eq_one_of_finrank_surface_prod (hd : Module.finrank ℝ (E2 × F) = 2 + 1) :
     Module.finrank ℝ F = 1 := by
   rw [Module.finrank_prod, finrank_euclideanSpace_fin] at hd
   omega
 
-/-- **Q2 (Klein row).** A Klein-equivariant unit map `ν : T² → S(V)` identifies the closed unit
-disc bundle `D(V)` (native boundary charts) with the fixed model `mobiusBundleCarrier`. -/
 theorem nonempty_mobiusBundleCarrier_diffeomorph_of_klein_unit_map
     (hd : Module.finrank ℝ (E2 × F) = 2 + 1)
     (ν : T2 → TotalSpace F V) (hν : ContMDiff (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) ((𝓡 2).prod 𝓘(ℝ, F)) ∞ ν)
@@ -140,8 +114,8 @@ theorem nonempty_mobiusBundleCarrier_diffeomorph_of_klein_unit_map
       ν (x + ((1 / 2 : ℝ) : AddCircle (1 : ℝ)), -y) = ⟨(ν (x, y)).proj, -(ν (x, y)).2⟩)
     (hνloc : IsLocalDiffeomorph (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) (𝓡 2) ∞ (fun p => (ν p).proj)) :
     letI := normClosedDiscBundleChartedSpace (IB := 𝓡 2) (V := V) hd 1 one_pos
-    Nonempty (Diffeomorph GC.Seifert.mobiusBundleCarrier.{u}.model (morseModelWithCornersHalfSpace 2)
-      GC.Seifert.mobiusBundleCarrier.{u}.Carrier {z : TotalSpace F V // ‖z.2‖ ≤ 1} ∞) := by
+    Nonempty (Diffeomorph DifferentialGeometry.Topology.ThreeManifold.Seifert.mobiusBundleCarrier.{u}.model (morseModelWithCornersHalfSpace 2)
+      DifferentialGeometry.Topology.ThreeManifold.Seifert.mobiusBundleCarrier.{u}.Carrier {z : TotalSpace F V // ‖z.2‖ ≤ 1} ∞) := by
   let := normClosedDiscBundleChartedSpace (IB := 𝓡 2) (V := V) hd 1 one_pos
   have hF := finrank_eq_one_of_finrank_surface_prod hd
   have hneg : ∀ p, ν (kleinDeck p) = ⟨(ν p).proj, -(ν p).2⟩ := fun p => hνneg p.1 p.2

@@ -4,17 +4,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SurvivorBlo
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryStrongNeckPrefix
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryStrongNeckExtendHorizon
 
-/-!
-# Full history strong necks: survivor producer and history transports (C12X, S16 G2b)
-
-Untruncated versions of
-* `historyStrongNeck_of_survivor_strongNeck` (`Surgery/Topology/SurvivorBlockStrongNeck`),
-* `historyStrongNeck_extendHorizon_iff` (`Surgery/Topology/HistoryStrongNeckExtendHorizon`),
-* `historyStrongNeck_of_prefixAt` (`Surgery/Topology/HistoryStrongNeckPrefix`),
-for `HistoryStrongNeckFull_C12X`.  The survivor producer keeps the accuracy `ε` of the blow-up
-neck (no `ε₁`; use `HistoryStrongNeckFull_C12X.mono_eps`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -22,10 +11,10 @@ noncomputable section
 open Set TopologicalSpace
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness (metricScalarAt_restrictOpen)
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open private RetainedCoreHistory.backwardPointTraceToPrefix from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryStrongNeckPrefix
@@ -47,8 +36,6 @@ private local instance s16b_sigmaSurvivor (first : Fin (H.eventCount + 1))
 private local instance s16b_sigmaOpens (W : Opens (H.stageAt t).Carrier) : SigmaCompactSpace W :=
   isSigmaCompact_iff_sigmaCompactSpace.mp (Geometry.isSigmaCompact_of_isOpen ThreeModel W.isOpen)
 
-/-- Survivor producer: the blow-up neck at the slice transports to a full (depth-one) history
-neck of the same accuracy; untruncated `historyStrongNeck_of_survivor_strongNeck`. -/
 theorem historyStrongNeckFull_of_survivor_strongNeck_C12X (y : (H.stageAt t).Carrier) {R : ℝ}
     (hR : 0 < R) (hscal : metricScalarAt (H.stageMetric (H.activeStage t) t) y = R) {s : ℝ}
     (G : (H.stage (H.activeStage t)).IncomingSlab (H.time (H.activeStage t)) s) (hts : (t : ℝ) < s)
@@ -136,8 +123,6 @@ theorem historyStrongNeckFull_of_survivor_strongNeck_C12X (y : (H.stageAt t).Car
 
 end Survivor
 
-/-- Body of `HistoryStrongNeckFull_C12X` with the survivor domain and the terminal maps
-abstracted (untruncated `strongNeckBody` / `neckBody`). -/
 private def s16b_fullBody (K : ObservedHistory.{u}) (k : Fin (K.eventCount + 1)) {s : ℝ}
     (G : (K.stage k).IncomingSlab (K.time k) s) (eps : ℝ) (y : (K.stage k).Carrier) (t : ℝ)
     (first : Fin (K.eventCount + 1)) (O : Opens (K.stage k).Carrier)
@@ -197,7 +182,6 @@ variable {H : RetainedCoreHistory.{u}} (T : ℝ) (hT : H.horizon ≤ T)
   (hS : S.flow.base.metric (H.time (Fin.last H.eventCount)) =
     H.initialMetric (Fin.last H.eventCount))
 
-/-- Untruncated `historyStrongNeck_extendHorizon_iff` (`H`, `k`, `G`, `eps`, `y`, `t` implicit). -/
 theorem historyStrongNeckFull_extendHorizon_iff_C12X {k : Fin (H.eventCount + 1)} {s : ℝ}
     {G : (H.stage k).IncomingSlab (H.time k) s} {eps : ℝ} {y : (H.stage k).Carrier} {t : ℝ} :
     (H.extendHorizon T hT S hS).toHistory.HistoryStrongNeckFull_C12X k G eps y t ↔
@@ -256,7 +240,6 @@ private theorem s16b_fullBody_prefix_transfer {s : ℝ}
     rfl
   exact key _ _ hfe
 
-/-- Untruncated `historyStrongNeck_of_prefixAt`. -/
 theorem historyStrongNeckFull_of_prefixAt_C12X {s : ℝ}
     (G : (H.stage k).IncomingSlab (H.time k) s) {eps t : ℝ} {y : (H.stage k).Carrier}
     (h : (H.prefixAt k).toHistory.HistoryStrongNeckFull_C12X
@@ -286,6 +269,6 @@ end Prefix
 
 end RetainedCoreHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end

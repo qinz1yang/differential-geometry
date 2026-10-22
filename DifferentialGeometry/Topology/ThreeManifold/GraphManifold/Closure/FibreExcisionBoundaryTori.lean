@@ -1,20 +1,16 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FibreCollarAvoidance
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FibreExcisionWithBoundary
 
-/-!
-# Actual old and new boundary tori after excising a circle fibre
--/
-
 set_option autoImplicit false
 
 noncomputable section
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.CircleFibration
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CircleFibration
 
 variable (C : CompactCarrier.{u})
 variable (φ : PartialDiffeomorph (𝓘(ℝ, ℂ).prod (𝓡 1)) C.model
@@ -251,4 +247,4 @@ theorem exists_fibreExcisionBoundaryTori {n : ℕ}
   exact ⟨K, ι, Γ, O, δ, hδ, hδ1, E', hk, hι, hr, hbij, hor, hΓs, hΓb,
     hΓ, hb, hd, hOs, hO, hOt, hE', hcast, hlast, hold, hnew⟩
 
-end GC.GraphManifold.CircleFibration
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CircleFibration

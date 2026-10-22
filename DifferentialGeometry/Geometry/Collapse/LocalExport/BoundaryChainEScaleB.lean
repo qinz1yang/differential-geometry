@@ -2,38 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainBasesSpli
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainMarkersChain
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPacketsBF
 
-/-!
-# BCG03: A3f' — the EDP01-type early scale exit of the enhanced boundary chain (BAUG-De; G14b)
-
-G14b (S-BAUG-D): the SAME file as G14 (`LE/BoundaryChainEScale.lean`, held by the integrator
-because it imported the undelivered B-PORT-A module
-`LE/BoundaryPortPacketsResidualApplications`), with that import replaced by the delivered
-`LE/BoundaryPacketsBF` and the one lemma used from the undelivered module copied as
-`LocalPacketsOnBF.dist_lt_of_norm_coord_le_BAUGD` (dedupe later against `…_BAUGP`). All other
-declarations and statements are unchanged; G14b supersedes G14 (the G14 file must not be
-registered).
-
-Target A3f' `scale_edp01_BAUGD` of `TargetsBoundary-A-v3.1.lean.txt` (review 69 §1.7, D69-5 (4);
-closed twin `Gaf02Chain.edp01_GAF8`): for `C : BoundaryGaf02ChainE DP …`, with
-`C_ρ = 100(b_der + 1)(1 + b_cut + c_w(0)/Σ₀) ≥ 100`, the scale `s = ℓ_ρ(E)` is differentiable on
-`W`, `|s − ρ| ≤ C_ρΛρ`, `|ds(v)| ≤ C_ρΛ|v|_g` (original metric) and `s > 0`.
-
-Route (BAUG-Dd handover): `s = φ ∘ F_∂` with the blend `φ(z) = ℓ_ρ z + ψ₀ z (ℓ_ρ(a₀ z) − ℓ_ρ z)`
-(`π₀ = id`, the later stages keep the scale slot; `ℓ_ρ ∘ F_∂ = ρ`):
-
-* `scaleBlend_hasFDerivAt_BAUGD`, `scaleBlend_deriv_le_BAUGD` (abstract calculus of the blend),
-  `scaleMarker_adjust_zero_V2_BAUGD`, `BoundaryGaf02Chain.scale_eq_blend_V2_BAUGD`;
-* (SC) the contributor scale at stage `0`, `circle_contributor_scale_BAUGD`: a window contributor
-  `i = F_∂(qᵢ)` of a `ψ₀`-localized point `q` (circle chart `j`, `‖η_j(q)‖ ≤ 13/2`) has
-  `ζ_j(qᵢ) = 1` (V3 `full_marker`), `‖η_j(qᵢ)‖ ≤ 8` (circle block identity + window size), so both
-  points lie in `B(j, 10ρ_j)` (TCP01) and `|ρ(qᵢ) − ρ(q)| ≤ 20Λρ_j ≤ 80/3 Λρ(q)`;
-* (SMV) `scale_smv_zero_BAUGD`: CFS15's slow-marker clause `Cfs15StageOutput.smv_of_cloud_C15`
-  with `ℓ = ℓ_ρ` (planes in `ker ℓ_ρ`: V3 `scale_zero`), `R₀ = ρ(q)`, `β = 80/3 Λρ(q)`;
-* `BoundaryGaf02ChainE.scale_edp01_support_BAUGD` (on `tsupport ψ₀`),
-  `BoundaryGaf02ChainE.scale_edp01_off_BAUGD` (off it `s = ρ` nearby; `|dρ| ≤ Λ|v|_g`),
-  **`BoundaryGaf02ChainE.scale_edp01_BAUGD`** (A3f').
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -41,8 +9,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -60,10 +28,6 @@ attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
 
 namespace LocalPacketsOnBF
 
-/-- **TCP01, circle clause** (verbatim copy of `dist_lt_of_norm_coord_le_BAUGP` of the undelivered
-B-PORT-A module `LE/BoundaryPortPacketsResidualApplications.lean`; dedupe later). At every circle
-centre `j`, every point `x` of the chart domain `B(j, 200ρ(j))` with `|η_j(x)| ≤ 8` lies in
-`D_j = B(j, 10ρ(j))`. -/
 theorem dist_lt_of_norm_coord_le_BAUGD {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompleteSpace X] [SigmaCompactSpace X]
     {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -91,7 +55,6 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {δn : ℝ} {n : ℕ} {B : NearlyCuspidalBoundary W g K δn}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
 
-/-- The blend `φ(z) = ℓ z + ψ z (ℓ(a z) − ℓ z)`: differentiable, with its derivative. -/
 theorem scaleBlend_hasFDerivAt_BAUGD {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
     (ℓ : H →L[ℝ] ℝ) (a : H → H) (ψ : H → ℝ) {y : H} (ha : DifferentiableAt ℝ a y)
     (hψ : DifferentiableAt ℝ ψ y) :
@@ -111,7 +74,6 @@ theorem scaleBlend_hasFDerivAt_BAUGD {H : Type*} [NormedAddCommGroup H] [InnerPr
     smul_eq_mul]
   ring
 
-/-- The bound of the blend's derivative. -/
 theorem scaleBlend_deriv_le_BAUGD {ψy Lw La Dψ dℓ Aw M N bψ β₀ : ℝ}
     (hψ : ψy ∈ Icc (0 : ℝ) 1) (hLw : |Lw| ≤ Aw) (hLa : |La| ≤ M * N)
     (hDψ : |Dψ| ≤ bψ * N) (hdℓ : |dℓ| ≤ β₀) :
@@ -132,7 +94,6 @@ theorem scaleBlend_deriv_le_BAUGD {ψy Lw La Dψ dℓ Aw M N bψ β₀ : ℝ}
     _ ≤ |(1 - ψy) * Lw| + |ψy * La| + |Dψ * dℓ| := by gcongr; exact abs_add_le _ _
     _ ≤ _ := by linarith
 
-/-- On the v2 slot, `ℓ_ρ(Ψ₀ z) = ℓ_ρ z + ψ₀ z (ℓ_ρ(a z) − ℓ_ρ z)` (`π₀ = id`). -/
 theorem scaleMarker_adjust_zero_V2_BAUGD {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε
     γc βc Lmax τ γ δ εr e T V vs ζ Λz θ W g δn n B oM}
     (a : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) →
@@ -152,8 +113,6 @@ namespace BoundarySupplyCore
 variable (S : BoundarySupplyCore K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
   ζ Λz W g δn n B oM)
 
-/-- **`ρ` is `Λ`-Lipschitz in `d_ĝ` on a circle chart ball** (T3B's consumer-ball transport
-identifies `d_g` with `d_ĝ` on `B(j, K₀ρ_j)`). -/
 theorem rho_sub_le_circle_BAUGD (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ) (hV : 0 ≤ V) (hβ1 : 0 < β 1)
     (hb : 0 < b) (j : S.CircleIdx_BAUGD) (q : W.pieceInterior ⊤)
     (hq : letI := inducedMetricSpace S.completion.metric; dist q j.1 < 200 * S.rho j.1) :
@@ -178,8 +137,6 @@ theorem rho_sub_le_circle_BAUGD (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ) (hV : 0 ≤ V) (
     rw [hdist, ENNReal.ofReal_mul hΛ, edist_dist]
   exact (ENNReal.ofReal_le_ofReal_iff (mul_nonneg hΛ dist_nonneg)).mp h1
 
-/-- **TCP01's circle enclosure on `W`**: a point of the chart ball `B(j, 200ρ_j)` with
-`‖η_j‖ ≤ 8` lies in `B(j, 10ρ_j)`. -/
 theorem circle_dist_lt_ten_BAUGD (j : S.CircleIdx_BAUGD) (q : W.pieceInterior ⊤)
     (hq : letI := inducedMetricSpace S.completion.metric; dist q j.1 < 200 * S.rho j.1)
     (h8 : ‖S.circleCoordW_BAUGD j q.val‖ ≤ 8) :
@@ -191,7 +148,6 @@ theorem circle_dist_lt_ten_BAUGD (j : S.CircleIdx_BAUGD) (q : W.pieceInterior �
   simp only [CircleFamilyOn.coord_BAUGA, hj, ↓reduceDIte] at h8
   exact S.family.toLocalPacketsOnBFR.toLocalPacketsOnBF.dist_lt_of_norm_coord_le_BAUGD hj hq h8
 
-/-- The circle vector block is norm-nonincreasing. -/
 theorem norm_circleVector_le_BAUGD (j : S.CircleIdx_BAUGD)
     (z : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)) :
     ‖S.circleVector_BAUGD j z‖ ≤ ‖z‖ := by
@@ -200,8 +156,6 @@ theorem norm_circleVector_le_BAUGD (j : S.CircleIdx_BAUGD)
 
 end BoundarySupplyCore
 
-/-- The contributor window bounds the distance: a point of `B̄(i, 80Ξ⁻¹rᵢ) ∩ B(x, 8Ξ⁻¹rₓ)` gives
-`d(i, x) ≤ 80Ξ⁻¹rᵢ + 8Ξ⁻¹rₓ`. -/
 theorem dist_le_of_window_BAUGD {H : Type*} [MetricSpace H] {i x : H} {ri rx Ξ₀ : ℝ}
     (hwin : (closedBall i (80 * Ξ₀⁻¹ * ri) ∩ ball x (8 * Ξ₀⁻¹ * rx)).Nonempty) :
     dist i x ≤ 80 * Ξ₀⁻¹ * ri + 8 * Ξ₀⁻¹ * rx := by
@@ -212,8 +166,6 @@ theorem dist_le_of_window_BAUGD {H : Type*} [MetricSpace H] {i x : H} {ri rx Ξ�
   rw [dist_comm i z] at h3
   linarith
 
-/-- The window arithmetic: `rᵢ ≤ 5/3 Σρ(qᵢ)`, `rₓ ≤ 5/3 Σρ(q)`, `ρ(qᵢ), ρ(q) ≤ 5/4 R`, `Σ ≤ Ξ/10⁴`
-give `80Ξ⁻¹rᵢ + 8Ξ⁻¹rₓ ≤ R/50`. -/
 theorem window_arith_BAUGD {Ξ₀ sg ri rx ρi ρq R : ℝ} (hΞ : 0 < Ξ₀) (hsg : 0 ≤ sg)
     (hsgΞ : sg ≤ Ξ₀ / 10000) (hri : ri ≤ 5 / 3 * (sg * ρi)) (hrx : rx ≤ 5 / 3 * (sg * ρq))
     (hρi : ρi ≤ 5 / 4 * R) (hρq : ρq ≤ 5 / 4 * R) (hρi0 : 0 ≤ ρi) (hρq0 : 0 ≤ ρq) :
@@ -240,8 +192,6 @@ namespace BoundarySupplyCore
 variable (S : BoundarySupplyCore K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
   ζ Λz W g δn n B oM)
 
-/-- **Two plateau points of one circle chart**: `ζ_j(q') = ζ_j(q) = 1 ⟹
-ρ_j ‖η_j(q') − η_j(q)‖ ≤ ‖F_∂ q' − F_∂ q‖` (the circle vector block of `F_∂` is `ρ_j ζ_j η_j`). -/
 theorem circle_coord_close_BAUGD (j : S.CircleIdx_BAUGD) {q' q : W.Carrier}
     (h' : S.circleCutoffW_BAUGD j q' = 1) (h : S.circleCutoffW_BAUGD j q = 1) :
     S.rho j.1 * ‖S.circleCoordW_BAUGD j q' - S.circleCoordW_BAUGD j q‖ ≤
@@ -257,7 +207,6 @@ theorem circle_coord_close_BAUGD (j : S.CircleIdx_BAUGD) {q' q : W.Carrier}
   rw [hsub, norm_smul, Real.norm_eq_abs, abs_of_pos (S.rho_pos j.1.val)] at hn
   exact hn
 
-/-- A positive circle cutoff puts the point in the chart ball `B(j, 200ρ_j)`. -/
 theorem circle_dist_lt_of_cutoff_pos_BAUGD (j : S.CircleIdx_BAUGD) (q : W.pieceInterior ⊤)
     (hpos : 0 < S.circleCutoffW_BAUGD j q.val) :
     letI := inducedMetricSpace S.completion.metric; dist q j.1 < 200 * S.rho j.1 := by
@@ -274,8 +223,6 @@ section Contributor
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ
   Λz θ W g δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
 
-/-- **(FM*) at stage `0`**: a window contributor `i = F_∂(qᵢ)` of the threshold-`7` point `q` of
-the circle chart `j` lies in the plateau of `j`: `ζ_j(qᵢ) = 1`. -/
 theorem circle_cutoff_one_of_window_BAUGD
     (DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg) {Ξ₀ : ℝ} (hΞ : 0 < Ξ₀)
     (hsg : 0 ≤ Sg 0) (hsgΞ : Sg 0 ≤ Ξ₀ / 10000) (j : S.CircleIdx_BAUGD) (q : W.pieceInterior ⊤)
@@ -354,9 +301,6 @@ private theorem contributor_rho_pair_bound_BAUGD (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ)
     rw [hdist, ENNReal.ofReal_mul hΛ, edist_dist]
   exact (ENNReal.ofReal_le_ofReal_iff (mul_nonneg hΛ dist_nonneg)).mp h1
 
-/-- **(SC) the contributor scale at stage `0`**: for a point `q` of the circle chart `j` with
-`‖η_j(q)‖ ≤ 13/2` (the `ψ₀` localization) and a window contributor `i ∈ S₀` of `x = π₀F_∂(q)`,
-`|ℓ_ρ(i) − ρ(q)| ≤ 80/3 Λρ(q)` (both points in `B(j, 10ρ_j)` by TCP01; `ρ` is `Λ`-Lipschitz). -/
 theorem circle_contributor_scale_BAUGD
     (DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg) (hΛ : 0 ≤ Λ)
     (hΔ1 : 1 ≤ Δ) (hΛΔ : 1000000 * Δ * Λ < 1 / 100000) (hV : 0 ≤ V) (hβ1 : 0 < β 1)
@@ -417,7 +361,6 @@ theorem circle_contributor_scale_BAUGD
   rw [hℓ]
   exact contributor_scale_bound_BAUGD _ _ _ _ _ _ _ hΛ hcq.1 hρdiff htri hdi.le hdq.le
 
-/-- `2c_wβ/r ≤ 800/9 (c_w/Σ)Λ` for `β = 80/3 Λρ`, `r ≥ 3/5 Σρ`. -/
 theorem smv_const_le_BAUGD {cw₀ sg Λ' ρq r : ℝ} (hcw : 0 ≤ cw₀) (hsg : 0 < sg) (hΛ : 0 ≤ Λ')
     (hρ : 0 < ρq) (hr : 3 / 5 * (sg * ρq) ≤ r) :
     2 * cw₀ * (80 / 3 * Λ' * ρq) / r ≤ 800 / 9 * (cw₀ / sg) * Λ' := by
@@ -430,11 +373,6 @@ theorem smv_const_le_BAUGD {cw₀ sg Λ' ρq r : ℝ} (hcw : 0 ≤ cw₀) (hsg :
     ring
   linarith
 
-/-- **CFS15's (SMV) at stage `0` on the boundary chain** (the scale marker is slow on the first
-stage output): at a point `q` of the circle chart `j` with `‖η_j(q)‖ ≤ 13/2`, the stage-`0` map `a`
-of ANY slot is differentiable at `F_∂ q`, `|ℓ_ρ(a(F_∂ q)) − ρ(q)| ≤ 80/3 Λρ(q)` and
-`‖ℓ_ρ ∘ Da(F_∂ q)‖ ≤ 800/9 (c_w/Σ₀) Λ` (planes in `ker ℓ_ρ`: V3 `scale_zero`; contributors:
-(SC)). -/
 theorem scale_smv_zero_BAUGD
     (DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg) (hΛ : 0 ≤ Λ)
     (hΔ1 : 1 ≤ Δ) (hΛΔ : 1000000 * Δ * Λ < 1 / 100000) (hV : 0 ≤ V) (hβ1 : 0 < β 1)
@@ -485,13 +423,10 @@ theorem scale_smv_zero_BAUGD
 
 end Contributor
 
-/-- The constant of A3f': `100 ≤ C_ρ = 100(b_der + 1)(1 + b_cut + X)` for nonnegative inputs. -/
 theorem scaleEdp01Const_ge_BAUGD {bder bcut X : ℝ} (hd : 0 ≤ bder) (hc : 0 ≤ bcut) (hX : 0 ≤ X) :
     100 ≤ 100 * (bder + 1) * (1 + bcut + X) := by
   nlinarith [mul_nonneg hd hc, mul_nonneg hd hX]
 
-/-- The arithmetic of A3f''s derivative bound:
-`ΛG + (800/9 XΛ)(b_der G) + (b_cut/ρ)(b_der G)(80/3 Λρ) ≤ C_ρ ΛG`. -/
 theorem scaleEdp01_arith_BAUGD {Λ' G bder bcut X ρq : ℝ} (hΛ : 0 ≤ Λ') (hG : 0 ≤ G)
     (hd : 0 ≤ bder) (hc : 0 ≤ bcut) (hX : 0 ≤ X) (hρ : 0 < ρq) :
     Λ' * G + 800 / 9 * X * Λ' * (bder * G) + bcut / ρq * (bder * G) * (80 / 3 * Λ' * ρq) ≤
@@ -514,8 +449,6 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ : ℝ}
   (C : BoundaryGaf02Chain DP.toBoundaryAugmentedData Kj Ξ Sg eg c cw bcut bder κ)
 
-/-- **The scale is the first blend of `ρ`** (EDP01, `π₀ = id`): `s = φ ∘ F_∂` with
-`φ(z) = ℓ_ρ z + ψ₀ z (ℓ_ρ(a₀ z) − ℓ_ρ z)`. -/
 theorem scale_eq_blend_V2_BAUGD :
     C.scale = (fun z => S.scaleMarker_BIF z + (actualSlotsV2_BAUGD S).cutoff 0 z *
       (S.scaleMarker_BIF ((C.slot 0).map z) - S.scaleMarker_BIF z)) ∘ S.boundaryOriginalMap := by
@@ -523,7 +456,6 @@ theorem scale_eq_blend_V2_BAUGD :
   rw [Function.comp_apply, C.scale_eq_g₁_V2_BAUGD, C.g₁_apply_V2_BAUGD,
     scaleMarker_adjust_zero_V2_BAUGD]
 
-/-- Off `tsupport ψ₀` the blend is `ℓ_ρ` near the point. -/
 theorem scaleBlend_eq_of_notMem_BAUGD
     {y : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)}
     (hy : y ∉ tsupport ((actualSlotsV2_BAUGD S).cutoff 0)) :
@@ -535,7 +467,6 @@ theorem scaleBlend_eq_of_notMem_BAUGD
 
 end BoundaryGaf02Chain
 
-/-- `ℓ_ρ ∘ DF_∂ = dρ`, hence `|ℓ_ρ(DF_∂ v)| ≤ Λ|v|_g` (`ρ` is `Λ`-Lipschitz for `g`). -/
 theorem abs_scaleMarker_mvfderiv_le_BAUGD {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε
     γc βc Lmax τ γ δ εr e T V vs ζ Λz θ W g δn n B oM} (hΛ : 0 ≤ Λ) (p : W.Carrier)
     (hF : MDifferentiableAt W.model
@@ -562,14 +493,11 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
   (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
 include C in
-/-- `F_∂` is differentiable at every point (A3a at `k = 0`). -/
 theorem mdifferentiableAt_boundaryOriginalMap_BAUGD (p : W.Carrier) :
     MDifferentiableAt W.model 𝓘(ℝ, BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count))
       S.boundaryOriginalMap p :=
   ((C.stage_smooth_BAUGD 0) p).mdifferentiableAt (by simp)
 
-/-- **A3f' on `tsupport ψ₀`** (the SMV branch): the blend is differentiable at `F_∂ p`, the value
-error is `≤ 80/3 Λρ` and the derivative is `≤ C_ρΛ|v|_g`. -/
 theorem scale_edp01_support_BAUGD {p : W.Carrier}
     (hy : S.boundaryOriginalMap p ∈ tsupport ((actualSlotsV2_BAUGD S).cutoff 0)) :
     DifferentiableAt ℝ (fun z => S.scaleMarker_BIF z + (actualSlotsV2_BAUGD S).cutoff 0 z *
@@ -632,7 +560,6 @@ theorem scale_edp01_support_BAUGD {p : W.Carrier}
       hLa hDψ hval'
     exact hb.trans (scaleEdp01_arith_BAUGD hΛ hG hbder hbcut (div_nonneg hcw hsg.le) hρ)
 
-/-- **A3f' off `tsupport ψ₀`**: `s = ρ` near the point. -/
 theorem scale_edp01_off_BAUGD {p : W.Carrier}
     (hy : S.boundaryOriginalMap p ∉ tsupport ((actualSlotsV2_BAUGD S).cutoff 0)) :
     DifferentiableAt ℝ (fun z => S.scaleMarker_BIF z + (actualSlotsV2_BAUGD S).cutoff 0 z *
@@ -652,10 +579,6 @@ theorem scale_edp01_off_BAUGD {p : W.Carrier}
       ContinuousLinearMap.fderiv]
     exact abs_scaleMarker_mvfderiv_le_BAUGD hΛ p hF v
 
-/-- **A3f' the EDP01-type EARLY scale exit** (review 69 §1.7, D69-5 (4); closed
-`Gaf02Chain.edp01_GAF8`), target `scale_edp01_BAUGD` of `TargetsBoundary-A-v3.1`:
-`C_ρ = 100(b_der + 1)(1 + b_cut + c_w(0)/Σ₀) ≥ 100`, and at every point `s` is differentiable,
-`|s − ρ| ≤ C_ρΛρ`, `|ds(v)| ≤ C_ρΛ|v|_g`, `s > 0`. -/
 theorem scale_edp01_BAUGD :
     100 ≤ 100 * (bder + 1) * (1 + bcut + cw 0 / Sg 0) ∧
     ∀ p : W.Carrier, MDifferentiableAt W.model 𝓘(ℝ, ℝ) C.toChain.scale p ∧
@@ -710,17 +633,6 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
   {DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
 
-/-- Consumer: the A-v3.1 frozen statement of A3f' VERBATIM (section form of the text). -/
-example (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj) :
-    100 ≤ 100 * (bder + 1) * (1 + bcut + cw 0 / Sg 0) ∧
-    ∀ p : W.Carrier, MDifferentiableAt W.model 𝓘(ℝ, ℝ) C.toChain.scale p ∧
-      |C.toChain.scale p - S.rho p| ≤ 100 * (bder + 1) * (1 + bcut + cw 0 / Sg 0) * Λ * S.rho p ∧
-      (∀ v : TangentSpace W.model p, |mvfderiv W.model C.toChain.scale p v| ≤
-        100 * (bder + 1) * (1 + bcut + cw 0 / Sg 0) * Λ * Real.sqrt (g.inner p v v)) ∧
-      0 < C.toChain.scale p :=
-  C.scale_edp01_BAUGD
-
-/-- Consumer: the slow scale gives the relative error `|s/ρ − 1| ≤ C_ρΛ` at every point. -/
 theorem BoundaryGaf02ChainE.abs_scale_div_rho_sub_one_le_BAUGD
     (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj) (p : W.Carrier) :
     |C.toChain.scale p / S.rho p - 1| ≤ 100 * (bder + 1) * (1 + bcut + cw 0 / Sg 0) * Λ := by

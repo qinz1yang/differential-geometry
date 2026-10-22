@@ -3,18 +3,21 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.LinkedCanon
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.External.RecordHypFarC12X
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffRecordModelRestriction.Basic
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryNoncollapse.Basic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.IncomingSlabDerivativeBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.IncomingSlabCanonicalBounds
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventData
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ModelWitness
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalNeighborhoodInduction
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CanonicalCapCollar
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryExtension
 import DifferentialGeometry.Topology.SigmaCompactOpen
 
 set_option autoImplicit false
 noncomputable section
-open Set DifferentialGeometry DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open Set DifferentialGeometry DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff NNReal ENNReal
-namespace GC.GeneralFlow
+namespace DifferentialGeometry.RicciFlow.Surgery
 universe u
 
 private local instance {P : OrientedThreeStage.{u}} {a s : ℝ}
@@ -23,9 +26,6 @@ private local instance {P : OrientedThreeStage.{u}} {a s : ℝ}
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel
       G.terminalRegularOpen.isOpen)
 
-/-- The existing prepared-class extension rule, retaining its one actual
-native history, physical records, joined prefix and final metric. This is a
-predicate naming the callback, not an additional producer assumption. -/
 def PreparedGeometricObservationExtension
     (P : OrientedThreeStage.{u}) (g : P.Metric) (B ε κ : ℝ)
     (p₀ : CutoffParameters) (δb ρb : ℝ) : Prop :=
@@ -117,4 +117,4 @@ abbrev NativeEstimates (K : RetainedCoreHistory.{u})
     G.CanonicalBefore ε C1 C2 qcan τmin K.horizon ∧
     G.SpatiallyCanonicalBefore ε C1s C2s qs K.horizon
 
-end GC.GeneralFlow
+end DifferentialGeometry.RicciFlow.Surgery

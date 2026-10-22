@@ -1,26 +1,16 @@
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 
-/-!
-# CH12-O8, package P3: almost orthonormal triples in a three-dimensional inner product space
-
-For unit vectors `u 0, u 1, u 2` with `|⟪u j, u k⟫| ≤ η` (`j ≠ k`) the coordinate map
-`v ↦ (⟪u j, v⟫)_j` is an almost isometry onto `ℝ³`:
-`(1 - 2η) ‖v‖² ≤ ∑ ⟪u j, v⟫² ≤ (1 + 2η) ‖v‖²` (the lower bound and surjectivity use
-`finrank = 3`).  This is the linear algebra behind the `(1 + τ)` strainer charts of KL 83.1.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open scoped InnerProductSpace
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
 
-/-- Norm square of a combination of an almost orthonormal triple. -/
 theorem norm_sq_combo_bounds_O8 (u : Fin 3 → F) (hu : ∀ j, ‖u j‖ = 1) {η : ℝ}
     (hoff : ∀ j k, j ≠ k → |(⟪u j, u k⟫_ℝ)| ≤ η) (β : Fin 3 → ℝ) :
     (1 - 2 * η) * ∑ j, β j ^ 2 ≤ ‖∑ j, β j • u j‖ ^ 2 ∧
@@ -42,7 +32,6 @@ theorem norm_sq_combo_bounds_O8 (u : Fin 3 → F) (hu : ∀ j, ‖u j‖ = 1) {�
     ring
   rw [hexp]
   simp only [Fin.sum_univ_three]
-  -- `|2 b c x| ≤ η (b² + c²)` for `|x| ≤ η`
   have key : ∀ b c x : ℝ, -η ≤ x → x ≤ η →
       -(η * (b ^ 2 + c ^ 2)) ≤ 2 * b * c * x ∧ 2 * b * c * x ≤ η * (b ^ 2 + c ^ 2) := by
     intro b c x hx1 hx2
@@ -59,7 +48,6 @@ theorem norm_sq_combo_bounds_O8 (u : Fin 3 → F) (hu : ∀ j, ‖u j‖ = 1) {�
   obtain ⟨c1, c2⟩ := key (β 1) (β 2) _ h12.1 h12.2
   constructor <;> nlinarith
 
-/-- Upper Bessel-type bound for an almost orthonormal triple. -/
 theorem sum_inner_sq_le_O8 (u : Fin 3 → F) (hu : ∀ j, ‖u j‖ = 1) {η : ℝ}
     (hoff : ∀ j k, j ≠ k → |(⟪u j, u k⟫_ℝ)| ≤ η) (v : F) :
     ∑ j, ⟪u j, v⟫_ℝ ^ 2 ≤ (1 + 2 * η) * ‖v‖ ^ 2 := by
@@ -86,7 +74,6 @@ theorem sum_inner_sq_le_O8 (u : Fin 3 → F) (hu : ∀ j, ‖u j‖ = 1) {η : �
 
 variable [FiniteDimensional ℝ F]
 
-/-- The combination map `β ↦ ∑ β j • u j` is onto when `finrank F = 3`. -/
 theorem exists_combo_eq_O8 (u : Fin 3 → F) (hu : ∀ j, ‖u j‖ = 1) {η : ℝ}
     (hη : η < 1 / 2) (hoff : ∀ j k, j ≠ k → |(⟪u j, u k⟫_ℝ)| ≤ η)
     (hdim : Module.finrank ℝ F = 3) (v : F) : ∃ β : Fin 3 → ℝ, ∑ j, β j • u j = v := by
@@ -112,7 +99,6 @@ theorem exists_combo_eq_O8 (u : Fin 3 → F) (hu : ∀ j, ‖u j‖ = 1) {η : �
   obtain ⟨β, hβ⟩ := hsurj v
   exact ⟨β, (hB β).symm.trans hβ⟩
 
-/-- Lower bound: `(1 - 2η) ‖v‖² ≤ ∑ ⟪u j, v⟫²` in dimension three. -/
 theorem le_sum_inner_sq_O8 (u : Fin 3 → F) (hu : ∀ j, ‖u j‖ = 1) {η : ℝ}
     (hη : η < 1 / 2) (hoff : ∀ j k, j ≠ k → |(⟪u j, u k⟫_ℝ)| ≤ η)
     (hdim : Module.finrank ℝ F = 3) (v : F) :
@@ -137,7 +123,6 @@ theorem le_sum_inner_sq_O8 (u : Fin 3 → F) (hu : ∀ j, ‖u j‖ = 1) {η : �
   have hC0 : 0 ≤ C := Finset.sum_nonneg (fun j _ => sq_nonneg _)
   have hN0 : 0 ≤ N := sq_nonneg _
   rw [← hNeq] at hcs
-  -- `N² ≤ Bs C ≤ N C / (1 - 2η)`
   have h1 : (1 - 2 * η) * N ^ 2 ≤ N * C := by
     have : (1 - 2 * η) * (Bs * C) ≤ N * C := mul_le_mul_of_nonneg_right hlow hC0 |>.trans_eq' (by ring)
     nlinarith
@@ -146,8 +131,6 @@ theorem le_sum_inner_sq_O8 (u : Fin 3 → F) (hu : ∀ j, ‖u j‖ = 1) {η : �
   · have : N * ((1 - 2 * η) * N) ≤ N * C := by nlinarith
     exact le_of_mul_le_mul_left this hNpos
 
-/-- The coordinate map `v ↦ (⟪u j, v⟫)_j` is onto `ℝ³`, with a preimage of norm
-`‖v‖² ≤ (1 - 2η)⁻¹ ∑ R j²`. -/
 theorem exists_inner_eq_O8 (u : Fin 3 → F) (hu : ∀ j, ‖u j‖ = 1) {η : ℝ}
     (hη : η < 1 / 2) (hoff : ∀ j k, j ≠ k → |(⟪u j, u k⟫_ℝ)| ≤ η)
     (hdim : Module.finrank ℝ F = 3) (R : Fin 3 → ℝ) :
@@ -175,4 +158,4 @@ theorem exists_inner_eq_O8 (u : Fin 3 → F) (hu : ∀ j, ‖u j‖ = 1) {η : �
   have h := le_sum_inner_sq_O8 u hu hη hoff hdim v
   simpa only [hvj] using h
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

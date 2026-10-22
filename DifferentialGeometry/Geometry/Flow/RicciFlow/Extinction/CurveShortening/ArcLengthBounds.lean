@@ -7,7 +7,7 @@ open scoped Manifold ContDiff
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.CurveMap
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] {H : Type*} [TopologicalSpace H]
@@ -69,7 +69,6 @@ theorem exists_iterated_ds_inner_bounds
   exact (mul_le_mul_of_nonneg_left (hinner.trans hprod) (Nat.cast_nonneg _)).trans_eq
     (mul_assoc _ _ _).symm
 
-
 theorem exists_iterated_ds_curvatureSq_bounds
     (g : ℝ → SmoothRiemannianMetric I M) (c : CurveMap M) {J : Set ℝ}
     (hc : c.SmoothOn (I := I) J) (hi : c.ImmersedOn (I := I) J)
@@ -114,4 +113,4 @@ theorem exists_iterated_ds_curvatureSq_bounds_on_Ico_of_curvature_le
     (fun x t ht => hc.immersed x t (hsub ht)) (fun m =>
       ⟨Real.sqrt (A m), fun x t ht => Real.sqrt_le_sqrt (hbound m x t ht)⟩)
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.CurveMap
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap

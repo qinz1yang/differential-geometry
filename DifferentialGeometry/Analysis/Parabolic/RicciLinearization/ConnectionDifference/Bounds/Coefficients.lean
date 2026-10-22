@@ -34,11 +34,11 @@ open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.L2
 
 open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.Analysis.Parabolic
+open DifferentialGeometry.RicciFlow DifferentialGeometry.Analysis.Parabolic
     DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
 open DifferentialGeometry.Analysis.Spectral.DeTurck
-open DifferentialGeometry.PDE.DeTurck.RicciLinearization
+open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
 open DifferentialGeometry.Analysis.Sobolev.Chart
 open DifferentialGeometry.Analysis.Laplacian
 open DifferentialGeometry.Analysis.Laplacian.TensorRegularity
@@ -204,8 +204,8 @@ private theorem exists_uniformBound_riemannianFiberNormSq_linearizedRicciConnect
     exact le_trans (Finset.single_le_sum hterms
       (show (1 : ℕ) ∈ Finset.range 3 from Finset.mem_range.mpr (by norm_num))) henv
   have hpwA : ∀ v w' : TangentSpace I x,
-      Real.sqrt (g₀.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x v w')
-          (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x v w')) ≤
+      Real.sqrt (g₀.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x v w')
+          (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x v w')) ≤
         C₀ * G * Real.sqrt (g₀.inner x v v) * Real.sqrt (g₀.inner x w' w') := by
     intro v w'
     refine le_trans (hpw g₁ P htie (le_refl δm) hδm_nn hboundm x v w') ?_
@@ -219,8 +219,8 @@ private theorem exists_uniformBound_riemannianFiberNormSq_linearizedRicciConnect
     refine connectionDifference_flat_factor_bound (I := I) g₀ g₁ x e horth ?_
     intro v w'
     have h := hpwA v w'
-    calc Real.sqrt (g₀.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x v w')
-          (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x v w'))
+    calc Real.sqrt (g₀.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x v w')
+          (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x v w'))
         ≤ C₀ * G * Real.sqrt (g₀.inner x v v) * Real.sqrt (g₀.inner x w' w') := h
       _ = (C₀ * G) * Real.sqrt (g₀.inner x v v) * Real.sqrt (g₀.inner x w' w') := by ring
   have hqb : ∀ b : Fin (Module.finrank ℝ E),

@@ -3,13 +3,11 @@ import DifferentialGeometry.Topology.Manifold.NearestNormalProjector
 import DifferentialGeometry.Topology.Manifold.SmoothMapDifferentialCoordinates
 import Mathlib.Analysis.Normed.Lp.PiLp
 
-/-! The actual orthogonal normal projector varies smoothly in the unchanged embedding atlas. -/
-
 set_option autoImplicit false
 noncomputable section
 open Set Filter Manifold
 open scoped ContDiff Topology
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
   [FiniteDimensional ℝ H] {k : ℕ} {Z : Set H} [ChartedSpace (Fin k → ℝ) Z]
@@ -46,7 +44,6 @@ theorem actualEmbeddingTangentCoordinate_eq (p x : Z)
   exact hv.trans (congrArg (mfderiv 𝓘(ℝ, Fin k → ℝ) 𝓘(ℝ, H) (Subtype.val : Z → H) x)
     (DifferentialGeometry.Topology.Manifold.preferredChartTangentEquiv_symm_apply
       𝓘(ℝ, Fin k → ℝ) p x hx v).symm)
-
 
 def actualEmbeddingTangentCoordinates (k : ℕ) (Z : Set H)
     [ChartedSpace (Fin k → ℝ) Z] [IsManifold 𝓘(ℝ, Fin k → ℝ) ∞ Z]
@@ -125,4 +122,4 @@ theorem contMDiff_actualZeroSetNormalProjector
     (mem_chart_source (Fin k → ℝ) p)] with x hx
   exact actualNormalProjector_eq_normalGram hemb p x hx
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

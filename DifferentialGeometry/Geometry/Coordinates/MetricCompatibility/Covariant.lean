@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.Inverse
+
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
@@ -22,7 +23,6 @@ section Components
 variable {Idx : Type*} [Fintype Idx]
 variable {u : Set M}
 
-
 def InverseMetricComponentsForMetricInFrameOn [DecidableEq Idx]
     (g : SmoothRiemannianMetric I M)
     (gInv : M -> Idx -> Idx -> Real)
@@ -32,7 +32,6 @@ def InverseMetricComponentsForMetricInFrameOn [DecidableEq Idx]
         (if i = j then 1 else 0) ∧
       (∑ k : Idx, metricCompForMetricInFrame (I := I) g frame x i k * gInv x k j) =
         (if i = j then 1 else 0)
-
 
 omit [FiniteDimensional ℝ E] in
 theorem gInvForMetric_symm [DecidableEq Idx]
@@ -48,7 +47,6 @@ theorem gInvForMetric_symm [DecidableEq Idx]
       intro y a b
       simpa [metricCompForMetricInFrame] using hinv y a b)
     x i j
-
 
 def inverseMetricCovDerivForMetricCompInFrame
     (gInv : M -> Idx -> Idx -> Real)
@@ -307,7 +305,6 @@ theorem metricCompForMetricInFrame_mvfderiv_eq_christoffelAlong
   rw [hcov_a, hcov_b]
   simp [metricCompForMetricInFrame, map_sum]
 
-
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 theorem mdiffAt_finset_sum_real
     {ι : Type*} (t : Finset ι) (f : ι -> M -> Real) {x : M}
@@ -330,7 +327,6 @@ theorem mdiffAt_finset_sum_real
       have hsum : MDifferentiableAt I 𝓘(Real, Real) (t.sum f) x := ih hft
       have hadd : MDifferentiableAt I 𝓘(Real, Real) (f i + t.sum f) x := hfi.add hsum
       simpa [Finset.sum_insert, hit] using hadd
-
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 theorem mvfderiv_finset_sum_real
@@ -363,7 +359,6 @@ theorem mvfderiv_finset_sum_real
         _ = (insert i t).sum (fun j => mvfderiv (I := I) (f j) x v) := by
               rw [ih hft]
               simp [Finset.sum_insert, hit]
-
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 theorem mvfderiv_mul_real
@@ -1073,7 +1068,6 @@ theorem inverseMetricCovDerivForMetricCompAlongInFrame_eq_zero
       (∑ a : Idx, Γ a l * U k a) = 0
   rw [hDU]
   ring
-
 
 end Components
 

@@ -60,7 +60,6 @@ theorem isClosed_graph_relation_on_sigma
 
 end Topology
 
-
 end
 
 section

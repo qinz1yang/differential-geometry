@@ -1,27 +1,13 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageNearest
 import DifferentialGeometry.Geometry.Fibration.ActualStageSlimTestApplications
 
-/-!
-# GAF02's slim stage projection on the actual slim cloud (consumer of the stage nearest maps)
-
-* Generic: `norm_sub_self_le_of_affine_GAF3` (`‖P z − z‖ ≤ B + ‖z − x‖` from the affine value bound
-  `‖P z − (x + Π(z − x))‖ ≤ B`), `norm_id_sub_starProjection_le_GAF3` (`‖id − Π‖ ≤ 1`, the
-  comparison hypothesis of `adjustmentMap_step_deriv_GAF3`).
-* `gaf02_slim_stage_projection_GAF3`: with GAF01's moduli (`gaf01_row_nearest_GAF3`) and FC27's
-  slim test (`fc27_slim_test_C14_GAF3`): for every quality and (CS) budget, on the final family,
-  for every selection there are planes and a stage projection `P₃ = π_{Q₃} ∘ a` with values in
-  `Q₃`, smooth on `Ω`, with CFS14 (3)'s value and derivative bounds on every `B(x, r_x)` and the
-  value step of the slim adjustment: `‖Ψ₃(y) − y‖ ≤ Ξr_x + ‖π_{Q₃}y − x‖` whenever
-  `π_{Q₃}y ∈ B(x, r_x)` (`adjustmentMap_step_value_GAF3`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -34,7 +20,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-- The model metrics of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instMetricNC14_GAF3m {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -44,7 +29,6 @@ local instance instMetricNC14_GAF3m {X : Type} [MetricSpace X] [ChartedSpace E3 
       V vs ζ Λz) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instChartedNC14_GAF3m {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -54,7 +38,6 @@ local instance instChartedNC14_GAF3m {X : Type} [MetricSpace X] [ChartedSpace E3
       V vs ζ Λz) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instMetricCC14_GAF3m {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -68,7 +51,6 @@ section Generic
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
 
-/-- The affine value bound gives the displacement bound `‖P z − z‖ ≤ B + ‖z − x‖`. -/
 theorem norm_sub_self_le_of_affine_GAF3 (W : Submodule ℝ H) {Pz x z : H} {B : ℝ}
     (h : ‖Pz - (x + W.starProjection (z - x))‖ ≤ B) : ‖Pz - z‖ ≤ B + ‖z - x‖ := by
   have hperp : ‖(x + W.starProjection (z - x)) - z‖ ≤ ‖z - x‖ := by
@@ -83,16 +65,11 @@ theorem norm_sub_self_le_of_affine_GAF3 (W : Submodule ℝ H) {Pz x z : H} {B : 
         norm_add_le _ _
     _ ≤ B + ‖z - x‖ := add_le_add h hperp
 
-/-- `‖id − Π_W‖ ≤ 1` (it is the orthogonal projection onto `Wᗮ`). -/
 theorem norm_id_sub_starProjection_le_GAF3 (W : Submodule ℝ H) :
     ‖ContinuousLinearMap.id ℝ H - W.starProjection‖ ≤ 1 := by
   rw [← Submodule.starProjection_orthogonal]
   exact Wᗮ.starProjection_norm_le
 
-/-- **A stage projection from a nearest map** (abstract): for `Pst = π_Q ∘ a` with the cloud and its
-planes inside `Q`, CFS14 (3)'s value and derivative bounds for `a` give the same bounds for `Pst`,
-values in `Q`, smoothness on `Ω = ⋃_{x ∈ S} B(x, r_x)` and the adjustment's value step
-`‖Ψ(y) − y‖ ≤ Ξr_x + ‖π_Q y − x‖`. -/
 theorem stage_projection_of_nearest_GAF3 (Q : Submodule ℝ H) (S : Set H) (r : H → ℝ)
     (plane : H → Submodule ℝ H) (a : H → H) {Ξ : ℝ} (hSQ : ∀ x ∈ S, x ∈ Q)
     (hplane : ∀ x ∈ S, plane x ≤ Q) (hsm : ContDiffOn ℝ ∞ a (⋃ x ∈ S, ball x (r x)))
@@ -131,13 +108,6 @@ private theorem le_one_eighth_of_lt_one_fortieth_GAF3 {e : ℝ} (he : e < 1 / 40
     e ≤ 1 / 8 :=
   he.le.trans (by norm_num)
 
-/-- **Consumer: GAF02's slim stage projection.** With GAF01's moduli `θ, Ξ` (with nearest maps): for
-every `0 < Γ < min(1, θ₂)` and (CP) with `Σ ≤ Ξ₂(Γ)/640`, on the final family with the slim test's
-hypotheses and `μ, τ ≤ 1/100`, for every selection of preimages over `S̃₃` there are planes (FC27's
-slim test, inside `Q₃`) and a stage projection `P₃` with values in `Q₃`, smooth on
-`Ω = ⋃_{x ∈ S₃} B(x, r_x)`, with `‖P₃ z − (x + Π_x(z − x))‖ ≤ Ξr_x`, `‖DP₃(z) − Π_x‖ ≤ Ξ` on every
-`B(x, r_x)`, and the slim adjustment's value step `‖Ψ₃(y) − y‖ ≤ Ξr_x + ‖z − x‖` for every cutoff
-value in `[0, 1]` at every `y` with `π_{Q₃}y = z ∈ B(x, r_x)`. -/
 theorem gaf02_slim_stage_projection_GAF3 (Kj : ℕ) {Δ β₂ : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂)
     (hβ₂1 : β₂ < 1) :
     ∃ (θ : Fin 3 → ℝ) (Ξ : Fin 3 → ℝ → ℝ), 0 < θ 2 ∧

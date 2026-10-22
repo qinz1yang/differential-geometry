@@ -1,24 +1,12 @@
 import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarSplittingBCP02
 import DifferentialGeometry.Geometry.Collapse.RankStrata
 
-/-!
-# Consumers of row BCP02
-
-* `NearlyCuspidalBoundary.bcp02_at_scale`: in the `i`-th collar, with ONE BCP01 height `η`, for
-  any positive scale function `ρ` that is `≤ β³/(2000(1 + L))` on the collar band (the BSA05
-  scale on its late tail, `H_bsa05`), every band point with `5 ≤ η ≤ 95` splits off a line at
-  scale `β` in `(W, ρ(p)⁻¹ d_g)`, with the coordinate `(η − η(p))/ρ(p)` (BCP02.a).
-* `NearlyCuspidalBoundary.one_le_scaledSplittingRank_bcp02`: hence the `ρ`-scaled splitting rank
-  of LC16 is at least one there: the zero stratum is excluded on the band `5 ≤ η ≤ 95`
-  (last sentence of BCP02, with `β = β₁`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set
-open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic GC.Endpoint GC.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -27,7 +15,6 @@ universe u
 
 variable {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {δ : ℝ}
 
-/-- BCP02.a at the scale `ρ(p)` of a scale function that is small on the collar band. -/
 theorem NearlyCuspidalBoundary.bcp02_at_scale [ConnectedSpace W.Carrier]
     (B : NearlyCuspidalBoundary W g K δ) (i : Fin B.count) (hK : 1 ≤ K) (hδ0 : 0 ≤ δ)
     (hδ : δ ≤ 1 / 1000) {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1 / 1000) :
@@ -48,8 +35,6 @@ theorem NearlyCuspidalBoundary.bcp02_at_scale [ConnectedSpace W.Carrier]
   exact (hrow β γ L (ρ ((B.collar i).toFun q₀)) q₀ (hρ _) hβ hβγ hγ1 hL hδβ hεβ
     (hsmall q₀ hq₀ hz98) hz2 hz98 h5 h95).1
 
-/-- The zero stratum is excluded on the collar band `5 ≤ η ≤ 95`: the `ρ`-scaled splitting rank
-(LC16, cap `3`) is at least one, for parameters with `β₁ = βs 1`. -/
 theorem NearlyCuspidalBoundary.one_le_scaledSplittingRank_bcp02 [ConnectedSpace W.Carrier]
     (B : NearlyCuspidalBoundary W g K δ) (i : Fin B.count) (hK : 1 ≤ K) (hδ0 : 0 ≤ δ)
     (hδ : δ ≤ 1 / 1000) {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1 / 1000) :

@@ -4,19 +4,12 @@ import DifferentialGeometry.Analysis.Integration.Measure.PullbackCross
 import DifferentialGeometry.Geometry.Metric.CompletenessPullback
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.DiffeomorphismTransport
 
-/-!
-# CH12-S13 / IF2 (3): `FiniteVolumeHyperbolicModel.{0} → FiniteVolumeHyperbolicModel.{u}`
-
-`ULift` transport of carrier, manifold structure, metric (pullback along the inverse of the
-standard `ULift` diffeomorphism), orientation, completeness, constant curvature and volume.
--/
-
 set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Hyperbolic Set Manifold
 open scoped Manifold ContDiff ENNReal
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 open DifferentialGeometry.Topology in
@@ -39,7 +32,7 @@ def uliftModel_S13 (M : FiniteVolumeHyperbolicModel.{0}) :
     basepoint := ULift.up M.basepoint
     curvature := by
       intro x v w hvw
-      rw [DifferentialGeometry.PDE.RicciFlow.Extinction.Width.sectionalCurvature_pullbackMetricCross]
+      rw [DifferentialGeometry.RicciFlow.Extinction.Width.sectionalCurvature_pullbackMetricCross]
       refine M.curvature _ _ _ ?_
       let f := Φ.mfderivToContinuousLinearEquiv (by simp) x
       have h := hvw.map' (f.toLinearEquiv.toLinearMap)
@@ -58,4 +51,4 @@ def uliftModel_S13 (M : FiniteVolumeHyperbolicModel.{0}) :
         MeasureTheory.Measure.map_apply Φ.symm.continuous.measurable MeasurableSet.univ]
       exact M.finite_volume }
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

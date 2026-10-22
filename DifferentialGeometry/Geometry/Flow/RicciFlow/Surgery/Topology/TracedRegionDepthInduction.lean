@@ -10,7 +10,7 @@ open Set
 open DifferentialGeometry.Geometry.Curvature (metricScalarAt)
 open scoped NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.RetainedCoreHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory
 
 universe u
 
@@ -147,4 +147,4 @@ theorem exists_scalar_le_along_backward_traces_of_final_slab_window
     rw [htt]
     exact hfinal
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.RetainedCoreHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory

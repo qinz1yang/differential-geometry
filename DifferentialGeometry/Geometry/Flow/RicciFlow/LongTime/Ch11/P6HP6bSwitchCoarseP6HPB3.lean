@@ -5,19 +5,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6FinalNoJ10P6
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HrestNoJ10P6JB
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6JointNoJ10P6JB
 
-/-!
-# HP6B 真切换 G1：exp 形 no-J10 kernel 合同 + coarse 三层孪生（O-CH11-HP6B3，`_P6HPB3`）
-
-HP6B 冻结装配 `hP6bTwoLevelTime_of_slots_P6HPB` 走 coarse 链：L1
-    `canonicalLateTimeCore_of_jointD_coarse_C11G7B`、
-L2 `outerTwoLevelTime_C11G7B`、L4 `false_of_jointPrefix_final_coarse_P6FK` 的结论把 `epsW := epsW_CXOU2`、
-`C := p6CoarseC_C11GT6 ε` 钉死，J10GEN2B 的 ∃ 形 kernel（`∃ epsW ∃ C`）不能直接付 ⇒ 本文件登记两个 exp 形
-合同 `NotKKernelExpNoJ10_P6HPB3` / `FinalKernelExpNoJ10_P6HPB3`（Body = J10GEN2B C 暴露孪生的 inline kernel
-前提逐字，gen.py H3），PROVED 桥：exp ⇒ ∃（`*_of_exp_P6HPB3`）、Body 对 `C` 反单调 + 落下
-（`*_mono_P6HPB3`、`*Exp_of_le_P6HPB3`）。三层孪生：陈述只删 J10 行，结论逐字。
-生成：`build-logs/scratch/O-CH11-HP6B3/gen.py G1`（断言 H1–H3）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -26,24 +13,20 @@ open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
-
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
 namespace ObservedHistory
 
-open GC.LongTime.Ch11 (epsW_CXOU2 epsW_CXOU2_pos p6CoarseC_C11GT6)
+open DifferentialGeometry.RicciFlow.LongTime (epsW_CXOU2 epsW_CXOU2_pos p6CoarseC_C11GT6)
 
-/-- **event notK kernel 的 Body（无 J10，`_P6HPB3`）**：在 `(ε, C)` 处 =
-`canonicalLateTimeCore_of_jointWN_exp_noJ10_P6JB`（J10GEN2B，C 暴露链）陈述里 inline kernel 前提逐字
-（= J10GEN2B `NotKKernelNoJ10_P6JB` 的 `∃ C, 1 ≤ C ∧ ·` 内层逐字；gen.py H3 断言）。 -/
 def NotKBodyNoJ10_P6HPB3 (ε C : ℝ) : Prop :=
     ∀ {C1' C2' : ℝ} {Ctime' : ℝ≥0}, C ≤ C1' → C ≤ C2' → C.toNNReal ≤ Ctime' →
       ∀ {Ctime : ℝ≥0} {phi : ℝ → ℝ}, (hphi : Perelman.AdmissiblePinchingFunction phi) →
@@ -225,9 +208,6 @@ def NotKBodyNoJ10_P6HPB3 (ε C : ℝ) : Prop :=
       (hsel : ∀ n, ¬ (Kh n).HasSpatialCanonicalTimeControl ε C1' C2' Ctime' (σ n) (y n)) →
       False
 
-/-- **final kernel 的 Body（无 J10，`_P6HPB3`）**：在 `(ε, C)` 处 =
-`false_of_jointPrefix_final_exp_noJ10_P6JB`（J10GEN2B）陈述里 inline kernel 前提逐字
-（= `FinalKernelNoJ10_P6JB` 的 `∃ C, 1 ≤ C ∧ ·` 内层逐字；gen.py H3 断言）。 -/
 def FinalBodyNoJ10_P6HPB3 (ε C : ℝ) : Prop :=
     ∀ {C1' C2' : ℝ} {Ctime' : ℝ≥0}, C ≤ C1' → C ≤ C2' → C.toNNReal ≤ Ctime' →
       ∀ {Ctime : ℝ≥0} {phi : ℝ → ℝ}, (_ : Perelman.AdmissiblePinchingFunction phi) →
@@ -455,64 +435,40 @@ def FinalBodyNoJ10_P6HPB3 (ε C : ℝ) : Prop :=
       (_ : ∀ n, ¬ (Kh n).HasSpatialCanonicalTimeControl ε C1' C2' Ctime' (σ n) (y n)) →
       False
 
-/-- **exp 形 no-J10 event selected notK kernel（repair-target 合同，BLOCKED，`_P6HPB3`）**：
-coarse 链（`epsW := epsW_CXOU2`、`C := p6CoarseC_C11GT6 ε` 钉死）里
-    `false_of_selected_eventInterior_lateHI_cond_kappaOnly_notK_exp_CXOU2` 链（原 `_exp` 三环）的
-无 J10 出口：每个合格 `ε` 在 **`C = p6CoarseC ε`** 处给 Body。
-**严格强于** J10GEN2B 的 ∃ 形 `NotKKernelNoJ10_P6JB`（`∃ epsW ∃ C`）：桥 exp ⇒ ∃ PROVED（本文件）；
-反向只在常数相容时成立——kernel 车道的目标 = 本 exp 形，或给出 `C ≤ p6CoarseC ε` 的 ∃ 形
-后经单调桥（Body 对 `C` 反单调，本文件）落下。 -/
 def NotKKernelExpNoJ10_P6HPB3 : Prop :=
     ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW_CXOU2.{u} →
     ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} → ε ≤ coneAccuracy →
     NotKBodyNoJ10_P6HPB3.{u} ε (p6CoarseC_C11GT6.{u} ε)
 
-/-- **exp 形 no-J10 final kernel（repair-target 合同，BLOCKED，`_P6HPB3`）**：
-coarse 链（`epsW := epsW_CXOU2`、`C := p6CoarseC_C11GT6 ε` 钉死）里 `hcloseF_plus_kappaOnly_exp_P6FK` 链（原
-    `_exp` 三环）的
-无 J10 出口：每个合格 `ε` 在 **`C = p6CoarseC ε`** 处给 Body。
-**严格强于** J10GEN2B 的 ∃ 形 `FinalKernelNoJ10_P6JB`（`∃ epsW ∃ C`）：桥 exp ⇒ ∃ PROVED（本文件）；
-反向只在常数相容时成立——kernel 车道的目标 = 本 exp 形，或给出 `C ≤ p6CoarseC ε` 的 ∃ 形
-后经单调桥（Body 对 `C` 反单调，本文件）落下。 -/
 def FinalKernelExpNoJ10_P6HPB3 : Prop :=
     ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW_CXOU2.{u} →
     ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} → ε ≤ coneAccuracy →
     FinalBodyNoJ10_P6HPB3.{u} ε (p6CoarseC_C11GT6.{u} ε)
 
-/-- **桥 exp ⇒ ∃（PROVED，`_P6HPB3`）**：`NotKKernelExpNoJ10_P6HPB3` ⇒ J10GEN2B `NotKKernelNoJ10_P6JB`
-（`epsW := epsW_CXOU2`、`C := p6CoarseC ε`）。一份 exp 证明同时付 J10GEN3 G3 的 ∃ 形 kernel 前提。 -/
 theorem notKKernelNoJ10_of_exp_P6HPB3 (h : NotKKernelExpNoJ10_P6HPB3.{u}) :
     NotKKernelNoJ10_P6JB.{u} :=
   ⟨epsW_CXOU2.{u}, epsW_CXOU2_pos.{u}, fun ε hε hs hW hX hN hc =>
-    ⟨p6CoarseC_C11GT6.{u} ε, GC.LongTime.Ch11.one_le_p6CoarseC_C11GT6.{u} ε,
+    ⟨p6CoarseC_C11GT6.{u} ε, DifferentialGeometry.RicciFlow.LongTime.one_le_p6CoarseC_C11GT6.{u} ε,
       h ε hε hs hW hX hN hc⟩⟩
 
-/-- **桥 exp ⇒ ∃（PROVED，`_P6HPB3`）**：`FinalKernelExpNoJ10_P6HPB3` ⇒ J10GEN2B `FinalKernelNoJ10_P6JB`
-（`epsW := epsW_CXOU2`、`C := p6CoarseC ε`）。一份 exp 证明同时付 J10GEN3 G3 的 ∃ 形 kernel 前提。 -/
 theorem finalKernelNoJ10_of_exp_P6HPB3 (h : FinalKernelExpNoJ10_P6HPB3.{u}) :
     FinalKernelNoJ10_P6JB.{u} :=
   ⟨epsW_CXOU2.{u}, epsW_CXOU2_pos.{u}, fun ε hε hs hW hX hN hc =>
-    ⟨p6CoarseC_C11GT6.{u} ε, GC.LongTime.Ch11.one_le_p6CoarseC_C11GT6.{u} ε,
+    ⟨p6CoarseC_C11GT6.{u} ε, DifferentialGeometry.RicciFlow.LongTime.one_le_p6CoarseC_C11GT6.{u} ε,
       h ε hε hs hW hX hN hc⟩⟩
 
-/-- **Body 对 `C` 反单调（PROVED，`_P6HPB3`）**：`C' ≤ C` 时 `Body ε C' ⇒ Body ε C`（门槛
-`C ≤ C1'` 等只变弱）。 -/
 theorem notKBodyNoJ10_mono_P6HPB3 {ε C C' : ℝ} (hCC : C' ≤ C)
     (h : NotKBodyNoJ10_P6HPB3.{u} ε C') : NotKBodyNoJ10_P6HPB3.{u} ε C := by
   unfold NotKBodyNoJ10_P6HPB3 at h ⊢
   intro C1' C2' Ctime' h1 h2 h3
   exact h (hCC.trans h1) (hCC.trans h2) ((Real.toNNReal_le_toNNReal hCC).trans h3)
 
-/-- **Body 对 `C` 反单调（PROVED，`_P6HPB3`）**：`C' ≤ C` 时 `Body ε C' ⇒ Body ε C`（门槛
-`C ≤ C1'` 等只变弱）。 -/
 theorem finalBodyNoJ10_mono_P6HPB3 {ε C C' : ℝ} (hCC : C' ≤ C)
     (h : FinalBodyNoJ10_P6HPB3.{u} ε C') : FinalBodyNoJ10_P6HPB3.{u} ε C := by
   unfold FinalBodyNoJ10_P6HPB3 at h ⊢
   intro C1' C2' Ctime' h1 h2 h3
   exact h (hCC.trans h1) (hCC.trans h2) ((Real.toNNReal_le_toNNReal hCC).trans h3)
 
-/-- **单调落下（PROVED，`_P6HPB3`）**：每个合格 `ε` 给出某 `C ≤ p6CoarseC ε` 处的 Body ⇒ exp 形。
-kernel 车道若证的是常数 `C(ε)` 显式的 ∃ 形，只需再证 `C(ε) ≤ p6CoarseC ε`。 -/
 theorem notKKernelExp_of_le_P6HPB3
     (h : ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW_CXOU2.{u} →
       ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} → ε ≤ coneAccuracy →
@@ -522,8 +478,6 @@ theorem notKKernelExp_of_le_P6HPB3
   obtain ⟨C, hC, hB⟩ := h ε hε hs hW hX hN hc
   exact notKBodyNoJ10_mono_P6HPB3 hC hB
 
-/-- **单调落下（PROVED，`_P6HPB3`）**：每个合格 `ε` 给出某 `C ≤ p6CoarseC ε` 处的 Body ⇒ exp 形。
-kernel 车道若证的是常数 `C(ε)` 显式的 ∃ 形，只需再证 `C(ε) ≤ p6CoarseC ε`。 -/
 theorem finalKernelExp_of_le_P6HPB3
     (h : ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW_CXOU2.{u} →
       ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} → ε ≤ coneAccuracy →
@@ -533,13 +487,6 @@ theorem finalKernelExp_of_le_P6HPB3
   obtain ⟨C, hC, hB⟩ := h ε hε hs hW hX hN hc
   exact finalBodyNoJ10_mono_P6HPB3 hC hB
 
-/-- **L1 `canonicalLateTimeCore_of_jointD_coarse_C11G7B` 的无 J10 孪生（`_P6HPB3`，PROVISIONAL[hkerJx]）**：
-`P6CoarseJointTimeC11G7B.lean` 陈述照抄，`hgapJ` 删 J10 行（1 处，= `hgapJ_noJ10_P6JK`
-    体）；结论逐字（`epsW_CXOU2`、`p6CoarseC ε` 钉死）。
-证明：E1 映射换 `canonicalLateCore_of_jointD_gap_noJ10_P6JB`，链 D 换
-`canonicalLateTimeCore_of_jointWN_exp_noJ10_P6JB`；原 `_exp_CXOU2` 三环 kernel 链（prefix → closed → notK，
-内含 `hQR`）整体换成 exp 前提 `hkerJx ε …`（`C := p6CoarseC ε`）；`1 ≤ C` 改由 `one_le_p6CoarseC_C11GT6`（不再
-    `rw`）。 -/
 theorem canonicalLateTimeCore_of_jointD_coarse_noJ10_P6HPB3 :
     NotKKernelExpNoJ10_P6HPB3.{u} →
     ∃ c₀ : ℝ, 0 < c₀ ∧ ∃ (Cb Rn ζ δ₀ : ℝ≥0 → ℕ → ℝ) (m₀ : ℝ≥0 → ℕ → ℕ),
@@ -552,11 +499,11 @@ theorem canonicalLateTimeCore_of_jointD_coarse_noJ10_P6HPB3 :
     1 ≤ p6CoarseC_C11GT6.{u} ε ∧ ∀ {C1 C2 : ℝ} {Ctime : ℝ≥0},
       p6CoarseC_C11GT6.{u} ε ≤ C1 → p6CoarseC_C11GT6.{u} ε ≤ C2 →
       (p6CoarseC_C11GT6.{u} ε).toNNReal ≤ Ctime →
-      ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+      ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
         {q : CutoffParameters},
       AntitoneOn q.neckRadius (Ici 0) →
-      GC.LongTime.Ch11.HistoryCanonicalSupply_C11S F q.neckRadius ε C1 C2 →
-      GC.LongTime.Ch11.TimeDerivativeSupply_C11E F q.neckRadius Ctime →
+      DifferentialGeometry.RicciFlow.LongTime.HistoryCanonicalSupply_C11S F q.neckRadius ε C1 C2 →
+      DifferentialGeometry.RicciFlow.LongTime.TimeDerivativeSupply_C11E F q.neckRadius Ctime →
       ∀ (Ctime₀ : ℝ≥0) (T₀ Qt : ℕ → ℝ), Monotone T₀ → Monotone Qt →
       (hgapJ : ∀ A : ℝ, 1 < A → ∀ (ind : ℕ → ℕ),
         let Ho : ℕ → RetainedCoreHistory.{u} := fun k => F.tower.history (ind k)
@@ -564,7 +511,7 @@ theorem canonicalLateTimeCore_of_jointD_coarse_noJ10_P6HPB3 :
           (pTo : ∀ k, ((Ho k).toHistory.stageAt (Tno k)).Carrier) (r : ℕ → ℝ)
           (hr : ∀ k, 0 < r k), (∀ k : ℕ, (k : ℝ) + 1 ≤ (Tno k : ℝ)) →
           (∀ k, 2 * r k ^ 2 < (Tno k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
           (∀ k, ENNReal.ofReal (A⁻¹ * r k ^ 3) ≤ ballVolume ((Ho k).toHistory.stageMetric
             ((Ho k).toHistory.activeStage (Tno k)) (Tno k)) (pTo k) (r k)) →
         let c : ℕ → ℝ := fun k => r k ^ 2
@@ -576,7 +523,7 @@ theorem canonicalLateTimeCore_of_jointD_coarse_noJ10_P6HPB3 :
           (Ho k).castRescale_P6X (hc k) (Tno k) (pTo k)
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
           (∀ k, T₀ k ≤ c k * (aSeed k : ℝ)) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
@@ -746,7 +693,7 @@ theorem canonicalLateTimeCore_of_jointD_coarse_noJ10_P6HPB3 :
           (pTo : ∀ k, ((Ho k).toHistory.stageAt (Tno k)).Carrier) (r : ℕ → ℝ)
           (hr : ∀ k, 0 < r k), (∀ k : ℕ, (k : ℝ) + 1 ≤ (Tno k : ℝ)) →
           (∀ k, 2 * r k ^ 2 < (Tno k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
           (∀ k, ENNReal.ofReal (A⁻¹ * r k ^ 3) ≤ ballVolume ((Ho k).toHistory.stageMetric
             ((Ho k).toHistory.activeStage (Tno k)) (Tno k)) (pTo k) (r k)) →
         let c : ℕ → ℝ := fun k => r k ^ 2
@@ -758,7 +705,7 @@ theorem canonicalLateTimeCore_of_jointD_coarse_noJ10_P6HPB3 :
           (Ho k).castRescale_P6X (hc k) (Tno k) (pTo k)
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
           (∀ k, T₀ k ≤ c k * (aSeed k : ℝ)) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
@@ -799,20 +746,18 @@ theorem canonicalLateTimeCore_of_jointD_coarse_noJ10_P6HPB3 :
           (∀ k, ¬ ∃ W : SpatialCanonicalWitness
             ((Kh k).stageMetric ((Kh k).activeStage (σ k)) (σ k))
             ε C1 C2 (y k), W.capTubeHasNeckChart ε)) → False) →
-      GC.LongTime.Ch11.CanonicalLateTimeCore_P6X F ε C1 C2 Ctime := by
+      DifferentialGeometry.RicciFlow.LongTime.CanonicalLateTimeCore_P6X F ε C1 C2 Ctime := by
   intro hkerJx
   obtain ⟨c₀, hc₀, Cb, Rn, ζ, δ₀, m₀, hCb, hζ, hδ₀, hRn, hm₀, hmap⟩ :=
     canonicalLateCore_of_jointD_gap_noJ10_P6JB.{u}
   refine ⟨c₀, hc₀, Cb, Rn, ζ, δ₀, m₀, hCb, hζ, hδ₀, hRn, hm₀, epsW_CXOU2_pos.{u},
     fun ε hε hsmall hεW hεX hεN hεcone => ?_⟩
-  have hC := GC.LongTime.Ch11.one_le_p6CoarseC_C11GT6.{u} ε
+  have hC := DifferentialGeometry.RicciFlow.LongTime.one_le_p6CoarseC_C11GT6.{u} ε
   refine ⟨hC, fun {C1 C2 Ctime} hC1 hC2 hCt => ?_⟩
   intro P g F q hanti hcan hder Ctime₀ T₀ Qt hT₀m hQm hgap hrest
   exact canonicalLateTimeCore_of_jointWN_exp_noJ10_P6JB.{u} epsW_CXOU2.{u} ε hε hsmall hεW hεX
     hεN hεcone _ hC (hkerJx ε hε hsmall hεW hεX hεN hεcone)
     hC1 hC2 hCt hanti hcan hder Ctime₀ T₀ Qt hT₀m hQm (hmap ε Ctime₀ T₀ Qt hgap) hrest
-/-- **L2 `outerTwoLevelTime_C11G7B` 的无 J10 孪生（`_P6HPB3`，PROVISIONAL[hkerJx]）**：
-`P6OuterTwoLevelTimeC11G7B.lean` 照抄（透传层），`hgapJ` 删 J10 行（1 处）；底层换 L1 孪生。 -/
 theorem outerTwoLevelTime_noJ10_P6HPB3 :
     NotKKernelExpNoJ10_P6HPB3.{u} →
     ∃ c₀ : ℝ, 0 < c₀ ∧ ∃ (Cb Rn ζ δ₀ : ℝ≥0 → ℕ → ℝ) (m₀ : ℝ≥0 → ℕ → ℕ),
@@ -822,19 +767,19 @@ theorem outerTwoLevelTime_noJ10_P6HPB3 :
     (∀ (C : ℝ≥0) (n : ℕ), (n : ℝ) + 1 ≤ Rn C n) ∧ (∀ (C : ℝ≥0) (n : ℕ), n + 2 ≤ m₀ C n) ∧
     ∀ (ε : ℝ)
       {P : OrientedThreeStage.{u}} {g : P.Metric} {pB : CutoffParameters}
-      {Γ Γf : GC.GeneralFlow.ClosedBirthConstants} {Cdist : ℝ≥0} {cMax Dstar εReserve : ℝ}
-      (Tw : GC.LongTime.Ch11.BlockTower_C11W pB Γf P g Cdist cMax Dstar εReserve),
-      GC.LongTime.Ch11.SameConstructionRetentionSupplyPlus_C11GT6 Tw →
-      GC.LongTime.Ch11.FineOf_C11G2.{u} Γf Γ → Γ.epsilon = ε →
-      Γ.epsilon ≤ εStrong_C12X.{u} → Γ.epsilon ≤ GC.LongTime.Ch11.epsW_CXOU2.{u} →
-      ∀ {F : GC.Interface.RawSurgery P g} {q : CutoffParameters},
+      {Γ Γf : DifferentialGeometry.RicciFlow.Surgery.ClosedBirthConstants} {Cdist : ℝ≥0} {cMax Dstar εReserve : ℝ}
+      (Tw : DifferentialGeometry.RicciFlow.LongTime.BlockTower_C11W pB Γf P g Cdist cMax Dstar εReserve),
+      DifferentialGeometry.RicciFlow.LongTime.SameConstructionRetentionSupplyPlus_C11GT6 Tw →
+      DifferentialGeometry.RicciFlow.LongTime.FineOf_C11G2.{u} Γf Γ → Γ.epsilon = ε →
+      Γ.epsilon ≤ εStrong_C12X.{u} → Γ.epsilon ≤ DifferentialGeometry.RicciFlow.LongTime.epsW_CXOU2.{u} →
+      ∀ {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters},
       F.tower = Tw.toChain.tower →
-      (∀ t : ℝ, 0 ≤ t → q.delta t = (GC.LongTime.Ch11.chainDiagonal_C11A Tw.toChain).delta t ∧
-        q.neckRadius t = (GC.LongTime.Ch11.chainDiagonal_C11A Tw.toChain).neckRadius t) →
+      (∀ t : ℝ, 0 ≤ t → q.delta t = (DifferentialGeometry.RicciFlow.LongTime.chainDiagonal_C11A Tw.toChain).delta t ∧
+        q.neckRadius t = (DifferentialGeometry.RicciFlow.LongTime.chainDiagonal_C11A Tw.toChain).neckRadius t) →
       ∀ {C1 C2 : ℝ} {Ctime : ℝ≥0},
-      C1 = GC.LongTime.Ch11.C1P6_C11GT6.{u} GC.LongTime.Ch11.p6X1std_C11GT6.{u} Γ →
-      C2 = GC.LongTime.Ch11.C2P6_C11GT6.{u} GC.LongTime.Ch11.p6X2std_C11GT6.{u} Γ →
-      Γ.Ctime ≤ Ctime → (GC.LongTime.Ch11.p6CoarseC_C11GT6.{u} ε).toNNReal ≤ Ctime →
+      C1 = DifferentialGeometry.RicciFlow.LongTime.C1P6_C11GT6.{u} DifferentialGeometry.RicciFlow.LongTime.p6X1std_C11GT6.{u} Γ →
+      C2 = DifferentialGeometry.RicciFlow.LongTime.C2P6_C11GT6.{u} DifferentialGeometry.RicciFlow.LongTime.p6X2std_C11GT6.{u} Γ →
+      Γ.Ctime ≤ Ctime → (DifferentialGeometry.RicciFlow.LongTime.p6CoarseC_C11GT6.{u} ε).toNNReal ≤ Ctime →
       ∀ (Ctime₀ : ℝ≥0) (T₀ Qt : ℕ → ℝ), Monotone T₀ → Monotone Qt →
       (hgapJ : ∀ A : ℝ, 1 < A → ∀ (ind : ℕ → ℕ),
         let Ho : ℕ → RetainedCoreHistory.{u} := fun k => F.tower.history (ind k)
@@ -842,7 +787,7 @@ theorem outerTwoLevelTime_noJ10_P6HPB3 :
           (pTo : ∀ k, ((Ho k).toHistory.stageAt (Tno k)).Carrier) (r : ℕ → ℝ)
           (hr : ∀ k, 0 < r k), (∀ k : ℕ, (k : ℝ) + 1 ≤ (Tno k : ℝ)) →
           (∀ k, 2 * r k ^ 2 < (Tno k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
           (∀ k, ENNReal.ofReal (A⁻¹ * r k ^ 3) ≤ ballVolume ((Ho k).toHistory.stageMetric
             ((Ho k).toHistory.activeStage (Tno k)) (Tno k)) (pTo k) (r k)) →
         let c : ℕ → ℝ := fun k => r k ^ 2
@@ -854,7 +799,7 @@ theorem outerTwoLevelTime_noJ10_P6HPB3 :
           (Ho k).castRescale_P6X (hc k) (Tno k) (pTo k)
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
           (∀ k, T₀ k ≤ c k * (aSeed k : ℝ)) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
@@ -1024,7 +969,7 @@ theorem outerTwoLevelTime_noJ10_P6HPB3 :
           (pTo : ∀ k, ((Ho k).toHistory.stageAt (Tno k)).Carrier) (r : ℕ → ℝ)
           (hr : ∀ k, 0 < r k), (∀ k : ℕ, (k : ℝ) + 1 ≤ (Tno k : ℝ)) →
           (∀ k, 2 * r k ^ 2 < (Tno k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
           (∀ k, ENNReal.ofReal (A⁻¹ * r k ^ 3) ≤ ballVolume ((Ho k).toHistory.stageMetric
             ((Ho k).toHistory.activeStage (Tno k)) (Tno k)) (pTo k) (r k)) →
         let c : ℕ → ℝ := fun k => r k ^ 2
@@ -1036,7 +981,7 @@ theorem outerTwoLevelTime_noJ10_P6HPB3 :
           (Ho k).castRescale_P6X (hc k) (Tno k) (pTo k)
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
           (∀ k, T₀ k ≤ c k * (aSeed k : ℝ)) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
@@ -1077,7 +1022,7 @@ theorem outerTwoLevelTime_noJ10_P6HPB3 :
           (∀ k, ¬ ∃ W : SpatialCanonicalWitness
             ((Kh k).stageMetric ((Kh k).activeStage (σ k)) (σ k))
             ε C1 C2 (y k), W.capTubeHasNeckChart ε)) → False) →
-      GC.LongTime.Ch11.CanonicalLateTimeCore_P6X F ε C1 C2 Ctime := by
+      DifferentialGeometry.RicciFlow.LongTime.CanonicalLateTimeCore_P6X F ε C1 C2 Ctime := by
   intro hkerJx
   obtain ⟨c₀, hc₀, Cb, Rn, ζ, δ₀, m₀, hCb, hζ, hδ₀, hRn, hm₀, -, hB⟩ :=
     canonicalLateTimeCore_of_jointD_coarse_noJ10_P6HPB3.{u} hkerJx
@@ -1085,19 +1030,14 @@ theorem outerTwoLevelTime_noJ10_P6HPB3 :
   intro ε P g pB Γ Γf Cdist cMax Dstar εReserve Tw hS hfine hΓ hs hW F q hF hq C1 C2 Ctime hC1e
     hC2e hCt hCco Ctime₀ T₀ Qt hT₀m hQm hgap hrest
   subst hΓ hC1e hC2e
-  obtain ⟨-, hε1, hεW, hw, hn, hc⟩ := GC.LongTime.Ch11.joint_gates_of_closedBirth_CXOU2.{u} hs hW
+  obtain ⟨-, hε1, hεW, hw, hn, hc⟩ := DifferentialGeometry.RicciFlow.LongTime.joint_gates_of_closedBirth_CXOU2.{u} hs hW
   obtain ⟨-, hB'⟩ := hB Γ.epsilon Γ.epsilon_pos hε1 hεW hw hn hc
-  obtain ⟨hanti, hcan, -, hder⟩ := GC.LongTime.Ch11.outerSupply_twoLevel_C11G2 hS hfine F q hF hq
-    (GC.LongTime.Ch11.C1ceil_le_C1P6_C11GT6 GC.LongTime.Ch11.p6X1std_C11GT6.{u} Γ)
-    (GC.LongTime.Ch11.C2ceil_le_C2P6_C11GT6 GC.LongTime.Ch11.p6X2std_C11GT6.{u} Γ) hCt
-  exact hB' (GC.LongTime.Ch11.coarse_le_C1P6std_C11GT6.{u} Γ)
-    (GC.LongTime.Ch11.coarse_le_C2P6std_C11GT6.{u} Γ) hCco hanti hcan hder Ctime₀ T₀ Qt hT₀m hQm
+  obtain ⟨hanti, hcan, -, hder⟩ := DifferentialGeometry.RicciFlow.LongTime.outerSupply_twoLevel_C11G2 hS hfine F q hF hq
+    (DifferentialGeometry.RicciFlow.LongTime.C1ceil_le_C1P6_C11GT6 DifferentialGeometry.RicciFlow.LongTime.p6X1std_C11GT6.{u} Γ)
+    (DifferentialGeometry.RicciFlow.LongTime.C2ceil_le_C2P6_C11GT6 DifferentialGeometry.RicciFlow.LongTime.p6X2std_C11GT6.{u} Γ) hCt
+  exact hB' (DifferentialGeometry.RicciFlow.LongTime.coarse_le_C1P6std_C11GT6.{u} Γ)
+    (DifferentialGeometry.RicciFlow.LongTime.coarse_le_C2P6std_C11GT6.{u} Γ) hCco hanti hcan hder Ctime₀ T₀ Qt hT₀m hQm
     hgap hrest
-/-- **L4 `false_of_jointPrefix_final_coarse_P6FK` 的无 J10 孪生（`_P6HPB3`，PROVISIONAL[hkerFx]）**：
-`P6FinalCoarseP6FK.lean` 陈述照抄，`hgapJF` 删 J10 行（1 处，= `hgapJF_noJ10_P6JK` 体）；结论逐字。
-证明：`false_of_jointPrefix_final_exp_P6FK` → `false_of_jointPrefix_final_exp_noJ10_P6JB`；原 final
-    `_exp` 链
-（prefix → `hcloseF_plus_kappaOnly_exp_P6FK`，内含 `max (n+1) Q <`）换成 exp 前提 `hkerFx ε …`。 -/
 theorem false_of_jointPrefix_final_coarse_noJ10_P6HPB3 :
     FinalKernelExpNoJ10_P6HPB3.{u} →
     0 < epsW_CXOU2.{u} ∧ ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW_CXOU2.{u} →
@@ -1105,7 +1045,7 @@ theorem false_of_jointPrefix_final_coarse_noJ10_P6HPB3 :
     1 ≤ p6CoarseC_C11GT6.{u} ε ∧ ∀ {C1 C2 : ℝ} {Ctime : ℝ≥0},
       p6CoarseC_C11GT6.{u} ε ≤ C1 → p6CoarseC_C11GT6.{u} ε ≤ C2 →
       (p6CoarseC_C11GT6.{u} ε).toNNReal ≤ Ctime →
-      ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+      ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
         {q : CutoffParameters} (T₀ Qt : ℕ → ℝ),
       (hgapJF : ∀ A : ℝ, 1 < A → ∀ (ind : ℕ → ℕ),
         let Ho : ℕ → RetainedCoreHistory.{u} := fun k => F.tower.history (ind k)
@@ -1113,7 +1053,7 @@ theorem false_of_jointPrefix_final_coarse_noJ10_P6HPB3 :
           (pTo : ∀ k, ((Ho k).toHistory.stageAt (Tno k)).Carrier) (r : ℕ → ℝ)
           (hr : ∀ k, 0 < r k), (∀ k : ℕ, (k : ℝ) + 1 ≤ (Tno k : ℝ)) →
           (∀ k, 2 * r k ^ 2 < (Tno k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
           (∀ k, ENNReal.ofReal (A⁻¹ * r k ^ 3) ≤ ballVolume ((Ho k).toHistory.stageMetric
             ((Ho k).toHistory.activeStage (Tno k)) (Tno k)) (pTo k) (r k)) →
         let c : ℕ → ℝ := fun k => r k ^ 2
@@ -1125,7 +1065,7 @@ theorem false_of_jointPrefix_final_coarse_noJ10_P6HPB3 :
           (Ho k).castRescale_P6X (hc k) (Tno k) (pTo k)
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
           (∀ k, T₀ k ≤ c k * (aSeed k : ℝ)) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
@@ -1355,7 +1295,7 @@ theorem false_of_jointPrefix_final_coarse_noJ10_P6HPB3 :
             (pTo : ∀ k, ((Ho k).toHistory.stageAt (Tno k)).Carrier) (r : ℕ → ℝ)
             (hr : ∀ k, 0 < r k), (∀ k : ℕ, (k : ℝ) + 1 ≤ (Tno k : ℝ)) →
             (∀ k, 2 * r k ^ 2 < (Tno k : ℝ)) →
-            (∀ k, GC.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
+            (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
             (∀ k, ENNReal.ofReal (A⁻¹ * r k ^ 3) ≤ ballVolume ((Ho k).toHistory.stageMetric
               ((Ho k).toHistory.activeStage (Tno k)) (Tno k)) (pTo k) (r k)) →
           let c : ℕ → ℝ := fun k => r k ^ 2
@@ -1367,7 +1307,7 @@ theorem false_of_jointPrefix_final_coarse_noJ10_P6HPB3 :
             (Ho k).castRescale_P6X (hc k) (Tno k) (pTo k)
           ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
             (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-            (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+            (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
             (∀ k, T₀ k ≤ c k * (aSeed k : ℝ)) →
           ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
               ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
@@ -1410,29 +1350,10 @@ theorem false_of_jointPrefix_final_coarse_noJ10_P6HPB3 :
           False := by
   intro hkerFx
   refine ⟨epsW_CXOU2_pos.{u}, fun ε hε hsmall hεW hεX hεN hεcone => ?_⟩
-  have hC := GC.LongTime.Ch11.one_le_p6CoarseC_C11GT6.{u} ε
+  have hC := DifferentialGeometry.RicciFlow.LongTime.one_le_p6CoarseC_C11GT6.{u} ε
   exact ⟨hC, false_of_jointPrefix_final_exp_noJ10_P6JB.{u} epsW_CXOU2.{u} ε hε hsmall hεW hεX
     hεN hεcone _ hC (hkerFx ε hε hsmall hεW hεX hεN hεcone)⟩
-/-- consumer (i)：L1 孪生（粗常数形）⇒ J10GEN2B 时间版 ∃ 形孪生
-`canonicalLateTimeCore_of_jointD_noJ10_P6JB` 在 `hkerJ0 := notKKernelNoJ10_of_exp_P6HPB3 hkerJx` 处的结论
-（`∃ epsW`、`∃ C` 取 `epsW_CXOU2`、`p6CoarseC ε`；hgapJ inline ↔ 合同 def 应用 defeq）。 -/
-example (hkerJx : NotKKernelExpNoJ10_P6HPB3.{u}) :
-    type_of% (canonicalLateTimeCore_of_jointD_noJ10_P6JB.{u}
-      (notKKernelNoJ10_of_exp_P6HPB3 hkerJx)) := by
-  obtain ⟨c₀, hc₀, Cb, Rn, ζ, δ₀, m₀, hCb, hζ, hδ₀, hRn, hm₀, hpos, hB⟩ :=
-    canonicalLateTimeCore_of_jointD_coarse_noJ10_P6HPB3.{u} hkerJx
-  exact ⟨c₀, hc₀, Cb, Rn, ζ, δ₀, m₀, hCb, hζ, hδ₀, hRn, hm₀, epsW_CXOU2.{u}, hpos,
-    fun ε hε hs hW hX hN hc => ⟨p6CoarseC_C11GT6.{u} ε, hB ε hε hs hW hX hN hc⟩⟩
-
-/-- consumer (ii)：L4 孪生 ⇒ J10GEN2B ∃ 形 final 孪生 `false_of_jointPrefix_final_noJ10_P6JB` 在
-`hkerF := finalKernelNoJ10_of_exp_P6HPB3 hkerFx` 处的结论。 -/
-example (hkerFx : FinalKernelExpNoJ10_P6HPB3.{u}) :
-    type_of% (false_of_jointPrefix_final_noJ10_P6JB.{u}
-      (finalKernelNoJ10_of_exp_P6HPB3 hkerFx)) := by
-  obtain ⟨hpos, hB⟩ := false_of_jointPrefix_final_coarse_noJ10_P6HPB3.{u} hkerFx
-  exact ⟨epsW_CXOU2.{u}, hpos,
-    fun ε hε hs hW hX hN hc => ⟨p6CoarseC_C11GT6.{u} ε, hB ε hε hs hW hX hN hc⟩⟩
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

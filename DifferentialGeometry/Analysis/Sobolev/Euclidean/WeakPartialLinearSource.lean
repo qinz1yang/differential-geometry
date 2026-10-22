@@ -148,5 +148,4 @@ theorem ae_eq_weak_partial_linear_source
     rw [hFiEq i]
   · rw [hF0Eq]
 
-
 end DifferentialGeometry.Analysis.Sobolev.Euclidean

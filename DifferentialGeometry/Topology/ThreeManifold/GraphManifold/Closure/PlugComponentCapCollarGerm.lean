@@ -1,21 +1,17 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.PlugSideCapping
 
-/-!
-The same component cap charts recover the actual spherical half collars near radius one.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold GC.Seifert
-open DifferentialGeometry.Topology.Manifold GC.GraphManifold.MixedBoundaryCertificate
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.MixedBoundaryCertificate
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.MixedBoundaryCertificate
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.MixedBoundaryCertificate
 
 private theorem capExtension_smul {C : CompactCarrier.{u}} (B : MixedBoundaryCertificate C)
     (i : Fin B.sphereCount) (r : ℝ) (x : EuclideanSpace ℝ (Fin 3)) :
@@ -48,9 +44,9 @@ private theorem capExtension_polar {C : CompactCarrier.{u}} (B : MixedBoundaryCe
       mem_sphere_zero_iff_norm.mp (B.sphereCapOrientationData.attaching i z).down.property
     rw [hz, mul_one]
 
-end GC.GraphManifold.MixedBoundaryCertificate
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.MixedBoundaryCertificate
 
-namespace GC.Seifert.ElementaryPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
 
 variable {W : CompactCarrier.{u}} (E : ElementaryPresentation W)
   {j : Fin E.toTorus.pairing.count} {b : Bool} (h : E.IsSplitSeam j b)
@@ -73,7 +69,7 @@ theorem exists_plugComponentCapCollarGerm :
       ∀ (i : Fin 2) (z : ClosureSphere.{u}) (r : ℝ) (hr : 1 ≤ r), r < 1 + η →
         (Pᵢ i).chart (r • z.down.val) =
           (Kᵢ i).core ((Bᵢ i).sphere 0
-            ((Kᵢ i).attaching 0 z, halfPoint (2 * r - 2) (by linarith))) := by
+            ((Kᵢ i).attaching 0 z, halfSpacePoint (2 * r - 2) (by linarith))) := by
   obtain ⟨η, hη, hη1, hg⟩ := exists_boundedPlugSideBallMap_normal_germ d hs hI
     (E.toTorus.external.shrink hρ hρ1)
     (E.toTorus.external_exhausted.trans (E.toTorus.external.shrink_image hρ hρ1).symm)
@@ -92,7 +88,7 @@ theorem exists_plugComponentCapCollarGerm :
   have hnear : |‖(B₀).capBallAmbientExtension i (r • z.down.val)‖ - 1| < η := by
     erw [(B₀).capBallAmbientExtension_norm, hnorm, abs_of_nonneg (by linarith)]
     linarith
-  have hhalf : ((Kᵢ i).attaching 0 z, halfPoint (2 * r - 2) (by linarith)) ∈
+  have hhalf : ((Kᵢ i).attaching 0 z, halfSpacePoint (2 * r - 2) (by linarith)) ∈
       sphereHalfCollarSource := by
     change 2 * r - 2 < 1
     linarith
@@ -114,4 +110,4 @@ theorem plugComponentCapCollarGerm_zero (i : Fin 2) (z : ClosureSphere.{u}) :
     (Kᵢ i).core ((Bᵢ i).sphere 0 ((Kᵢ i).attaching 0 z, halfZero))
   simpa only [one_smul, mul_one, sub_self, halfZero] using hz
 
-end GC.Seifert.ElementaryPresentation
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation

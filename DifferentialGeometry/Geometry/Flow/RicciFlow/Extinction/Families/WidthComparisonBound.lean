@@ -9,7 +9,7 @@ noncomputable section
 open Set Filter
 open scoped Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+namespace DifferentialGeometry.RicciFlow.Extinction.Families
 
 def widthComparisonBound (T W : ℝ) (t : ℝ) : ℝ :=
   W * ((4 * t + 1) / (4 * T + 1)) ^ (3 / 4 : ℝ) +
@@ -351,7 +351,6 @@ theorem le_widthComparisonBound_of_nonincreasing_normalization {T t : ℝ} {W : 
           (4 * t + 1) ^ (-(3 / 4) : ℝ) := (le_div_iff₀ hdt).mpr hkey
     _ = widthComparisonBound T (W T) t := hident
 
-
 private theorem widthNormalizationFactor_inv_mul {x : ℝ} (hx : 0 < 4 * x + 1) :
     3 / (1 + 4 * x) * (4 * x + 1) ^ (-(3 / 4) : ℝ) =
       3 * (4 * x + 1) ^ (-(7 / 4) : ℝ) := by
@@ -619,4 +618,4 @@ theorem le_extinctionThreshold_of_forwardDifference {T t : ℝ} {W : ℝ → ℝ
   le_of_le_widthComparisonBound hT (h0 T ⟨le_rfl, hTt⟩) hTt (h0 t ⟨hTt, le_rfl⟩)
     (le_widthComparisonBound_of_forwardDifference hT hTt hcont h0 h)
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+end DifferentialGeometry.RicciFlow.Extinction.Families

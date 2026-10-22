@@ -1,19 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRigidityChainV3BGR
 
-/-!
-# BCG05, the whole row on the actual chain (lane B-BCG-ROWS)
-
-Blueprint `master207B.tex`, BCG05 (B:9202–9216): with `r_∂ < 10⁻⁴` and `Σ_j ≤ ε_j/10000` (the
-chain's `numbers`), at every source point with `32 ≤ η_b ≤ 78` the boundary scalar marker of EVERY
-intermediate map is exactly `1`; in particular each of them is locally constant `1` on the open
-band `32 < η_b < 78`.
-
-* **`BoundaryGaf02Chain.bcg05_row_BGR`**: both clauses on every chain over the ACTUAL slot v2 with
-  BAUG-C's V3 specs (the type of `BoundaryGaf02ChainE.toChain`, text A-v3), from
-  `bcg05_actualSlotsV2_BGR` and the openness of the collar band (`isOpen_collarBand_BAUGA`) and the
-  continuity of `η_b`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -21,8 +7,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -44,11 +30,6 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {δn : ℝ} {n : ℕ} {B : NearlyCuspidalBoundary W g K δn}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
 
-/-- **BCG05, the whole row** (blueprint B:9202–9216) on every chain over the ACTUAL slot v2 with
-the V3 specs: on `32 ≤ η_b ≤ 78` the boundary marker of every intermediate map `g_j` (`j = 0..3`,
-`g₀ = F_∂`, `g₃ = E`) is exactly `1`, and every `v_b ∘ g_j` is locally constant `1` on the open band
-`32 < η_b < 78`. Premises: the register clause `0 ≤ Λ`, `1 ≤ Δ`, `10⁶ΔΛ < 10⁻⁵` and `θ < 1/100`
-(`BoundaryGaf02ChainE.std`, `E.theta_BSTD2`), `r_∂ < 10⁻⁴` with its member premise. -/
 theorem BoundaryGaf02Chain.bcg05_row_BGR
     {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ
       W g δn n B oM} {Γ Sg eg : Fin 3 → ℝ}

@@ -1,7 +1,6 @@
 import DifferentialGeometry.Analysis.Integration.Lp.BoundedConvergence
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 
-
 noncomputable section
 
 namespace MeasureTheory.MemLp

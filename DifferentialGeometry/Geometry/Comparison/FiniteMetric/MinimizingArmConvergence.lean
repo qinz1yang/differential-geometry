@@ -4,14 +4,6 @@ import DifferentialGeometry.Geometry.Exponential.FiniteMetric.InteriorMinimizerU
 import DifferentialGeometry.Geometry.Geodesic.Convergence.FiniteBundleReadings
 import DifferentialGeometry.Geometry.Geodesic.Convergence.FiniteMetricMovingTime
 
-/-!
-# Initial directions of actual smooth minimizing arms
-
-Uniform quadratic-form bounds give a compact vector subsequence. Actual distance and
-moving-time finite geodesic convergence identify its endpoint, and interior uniqueness on
-the longer minimizing ray identifies its initial direction without any angle-limit input.
--/
-
 set_option autoImplicit false
 
 noncomputable section

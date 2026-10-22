@@ -1,27 +1,16 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceDistortionTerminal
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BackwardTraceScalarControl_P6L
 
-/-!
-# L6-A spine 1(b)：`BackwardTraceDistortionTerminal:58` 的 footprint 局部化（`_P6L`）
-
-原 private `RetainedCoreHistory.normSq_stageMetric_le_of_backwardPointTrace_of_final`
-（`ST/BackwardTraceDistortionTerminal.lean:58`）的导数界前提 `hslabs : EventSlabsDerivative`、
-`hcurrent`/`hfinal : DerivativeBoundBefore`（carrier 全局）只经 `BTSC:168` 用 [V]；改调 P6A2 G6 的
-`scalar_le_two_mul_of_backwardPointTrace_of_derivative_bounds_P6L`，前提照它写成 footprint 形：
-`hslabs` 在 trace `A` 的点 `A.point i.castSucc …` 上、`hcurrent`/`hfinal` 在端点 `p` 上（`HEq y p`）。
-pinching 全局不变。复制为 private `_P6L`（BTCC_P6L 以 `open private` 调用）；证明体照抄；结论逐字。
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set TopologicalSpace Manifold
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -101,4 +90,4 @@ private theorem normSq_stageMetric_le_of_backwardPointTrace_of_final_P6L
 
 end RetainedCoreHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

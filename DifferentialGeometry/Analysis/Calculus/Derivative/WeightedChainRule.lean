@@ -36,7 +36,6 @@ theorem weighted_second_deriv_comp {a : ℝ → ℝ} {f : ℝ → F} {φ : F →
   simp only [map_smul, smul_apply, smul_eq_mul]
   ring
 
-
 theorem norm_weighted_second_deriv_comp_le {a : ℝ → ℝ} {f : ℝ → F} {φ : F → ℝ} {x : ℝ}
     (ha : DifferentiableAt ℝ a x) (hf : ContDiffAt ℝ 2 f x) (hφ : ContDiffAt ℝ 2 φ (f x)) :
     ‖a x * deriv (fun y => a y * deriv (fun z => φ (f z)) y) x‖ ≤

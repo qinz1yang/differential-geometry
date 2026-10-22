@@ -1,21 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.CapWindowAgeBoundLate_P6LL
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6ClosureAnchorP6M
 
-/-!
-# B5（traced region 或 cap window point）的 late-records + hybrid 形（O-CH11-P6LATE G1，`_P6LL`）
-
-`TracedRegionOrCapWindow` 的 `:286`（cap capture）、`:546`（B5）、`:665`（B5 at scale）的局部化副本：
-* records / `hcan` / `hscale` / birth 比较改 late 形（`∀ i hi …`），加 `hT₀u : T₀ ≤ u`（窗口起点）；
-  cap capture 找到的 event `j` 满足 `u ≤ time j.succ`，故 `hj : T₀ ≤ time j.succ`；单 record 的窗口点
-  引理用 `exists_window_point_of_edist_le_record_P6N`；
-* `p₀` 去掉；底座 age bound 换成 `exists_capWindow_age_bound_of_scalar_le_along_trace_late_P6LL`
-  （hybrid：WindowPersistence 吃 full family `recordsF` 的 late delta 界）；
-* 结论第二支 = `CapWindowPoint` 的 late 展开形（`∃ j (hj : T₀ ≤ time j.succ) hl A b x, …`，与
-  `_P6N` / SLT 窗口版同形），不新建 def。
-private 小引理照抄（后缀 `_P6LL`）。证明其余逐字。`P6ClosureAnchorP6M` 只为传递引入
-`Local/BackwardTraceChainCaptureLateRecords_P6N`（其模块名过长，不直接 import）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -25,7 +10,7 @@ open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Metric
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open private ObservedHistory.activeStage_eq_of_time_mem
   ObservedHistory.time_lt_succ_of_activeStage_eq_castSucc
@@ -56,8 +41,6 @@ private theorem initialMetric_inner_le_exp_of_normSq_le_at_P6LL (K : ObservedHis
     ⟨le_rfl, hta⟩ ⟨hta, le_rfl⟩ w
   rwa [K.stageMetric_initial, abs_sub_comm, abs_of_nonneg (sub_nonneg.mpr hta)] at h
 
-/-- **`_P6LL`**：`TracedRegionOrCapWindow:286`（cap capture）的 late-records 副本：records / `hcan` /
-`hscale` late 形，加 `hT₀u : T₀ ≤ u`；找到的 event `j` 满足 `u ≤ time j.succ` ⇒ late。 -/
 theorem exists_cap_capture_of_ball_point_without_trace_of_scalar_le_late_P6LL
     {p : CutoffParameters} {T₀ : ℝ}
     (records : ∀ i : Fin H.eventCount, T₀ ≤ H.time i.succ → GeometricCutoffRecord H.toHistory i p)
@@ -321,8 +304,6 @@ theorem exists_cap_capture_of_ball_point_without_trace_of_scalar_le_late_P6LL
   exact ⟨j, hj, hlj, Classical.choice (htr y hyB), b, zs, As, x, xz, hzs, hnos, hzxc, hxzn,
     hxeq.symm, hxn', hnear.trans (ENNReal.ofReal_le_ofReal hdd'), hsM, hu'u⟩
 
-/-- **`_P6LL`（B5，late records + hybrid）**：`TracedRegionOrCapWindow:546` 的副本；结论第二支是
-`CapWindowPoint` 的 late 展开形。 -/
 theorem exists_isTracedRegion_or_capWindowPoint_of_scalar_le_along_traces_late_P6LL :
     ∃ c : ℝ, 0 < c ∧ ∀ Θ : ℝ, 0 < Θ → Θ < 1 → ∀ C : ℝ≥0, ∃ Cbirth : ℝ, 0 < Cbirth ∧
     ∀ Dstar : ℝ, StandardCap.transitionEnd < Dstar →
@@ -447,7 +428,6 @@ private theorem two_mul_mul_one_sub_le_of_le_P6LL {c T Q R θcap : ℝ} (hc : 0 
     _ = c / 4 := h3
     _ ≤ c * θcap := by nlinarith
 
-/-- **`_P6LL`（B5 at scale，late records + hybrid）**：`TracedRegionOrCapWindow:665` 的副本。 -/
 theorem exists_isTracedRegion_or_capWindowPoint_at_scale_late_P6LL :
     ∃ c : ℝ, 0 < c ∧ ∀ Θ : ℝ, 0 < Θ → Θ < 1 → ∀ C : ℝ≥0, ∃ Cbirth : ℝ, 0 < Cbirth ∧
     ∀ Dstar : ℝ, StandardCap.transitionEnd < Dstar →
@@ -530,4 +510,4 @@ theorem exists_isTracedRegion_or_capWindowPoint_at_scale_late_P6LL :
 
 end RetainedCoreHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

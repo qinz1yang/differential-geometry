@@ -3,15 +3,6 @@ import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDiskExtension
 import DifferentialGeometry.Geometry.Metric.BilinearTrace
 import DifferentialGeometry.Geometry.MinimalSurface.MorreyLeastAreaSmoothAT
 
-/-!
-# S-W-STAB G2 consumer：`IsMorreyDisk` 版 stability inequality on the regular part
-
-`hmin` 来自 `IsMorreyDisk.area_eq_morreyLeastAreaS`，`hmean` 来自 harmonic + conformal：
-`DiskTensionTrace` 给坐标迹 `II(1,1)+II(i,i) = 0`，共形度量 `gN = λ|dz|²` 下任何 `gN`-标准正交基
-`b` 满足 `λ Σ_i II(b_i,b_i) = II(1,1) + II(i,i)`（二维标准正交基的双线性迹不变，
-`OrthonormalBasis.sum_bilinear_diag_eq`）。
--/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -34,7 +25,6 @@ private local instance (N : TopologicalSpace.Opens ℂ) : SigmaCompactSpace N :=
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-/-- 共形 + 调和 ⇒ 任何 `gN`-标准正交基下平均曲率迹为 0。 -/
 theorem sum_secondFundamentalForm_orthonormal_eq_zero_WS (N : TopologicalSpace.Opens ℂ)
     (gN : SmoothRiemannianMetric 𝓘(ℝ, ℂ) N)
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (U : ℂ → M)
@@ -117,10 +107,6 @@ theorem sum_secondFundamentalForm_orthonormal_eq_zero_WS (N : TopologicalSpace.O
   change (∑ i : Fin 2, II (bC i) (bC i)) = 0
   exact (smul_eq_zero.mp hsum).resolve_left (ne_of_gt hcoeff)
 
-/-- **G2 `IsMorreyDisk` 版.**  Morrey disk `u` 的 regular part `N ⊆` 开单位盘（`U` 在 `N` 上 immersion）上，
-对一切 `φ ∈ C_c^∞(N)`：`∫_N (|∇φ|² − φ²(Ric(ν,ν) + |II|²)) dμ_{gN} ≥ 0`。`hmin` 由
-`IsMorreyDisk.area_eq_morreyLeastAreaS` 给出，`hmean` 由 harmonic + conformal 给出（不再是参数）；
-`ν`（单位法向）、`hint`（`U z ∈ interior W`）是显式参数。 -/
 theorem IsMorreyDisk.stability_inequality_regular_WS [T3Space M] (hdim : Module.finrank ℝ E = 3)
     {g : SmoothRiemannianMetric 𝓘(ℝ, E) M} {γ : freeLoop M}
     (hγ : IsSmoothEmbeddedLoop (E := E) γ) {u : C(closedDisk, M)} (hu : IsMorreyDisk g γ u)
@@ -173,7 +159,6 @@ theorem IsMorreyDisk.stability_inequality_regular_WS [T3Space M] (hdim : Module.
     hmin N hNball hUN hiN hint ν hν hunit hnormal hmean φ hφ hφc b hb
 
 omit [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] in
-/-- 光滑延拓 `U` 限制到开单位盘上光滑。 -/
 theorem SmoothDiskExtension.contMDiff_unitBall_WS {u : C(closedDisk, M)} {U : ℂ → M}
     (hExt : SmoothDiskExtension (E := E) u U) :
     ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞
@@ -183,7 +168,6 @@ theorem SmoothDiskExtension.contMDiff_unitBall_WS {u : C(closedDisk, M)} {U : �
     (fun q => hDs (Metric.ball_subset_closedBall q.property))
 
 omit [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] in
-/-- `U` 在开单位盘各点的微分单射 ⇒ 限制到子流形 `D` 上的微分单射。 -/
 theorem injective_mfderiv_unitBall_WS {U : ℂ → M}
     (hinj : ∀ z ∈ Metric.ball (0 : ℂ) 1, Function.Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U z)) :
     ∀ q : (TopologicalSpace.Opens.mk (Metric.ball (0 : ℂ) 1) Metric.isOpen_ball),

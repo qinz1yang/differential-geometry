@@ -7,7 +7,6 @@ noncomputable section
 
 namespace DifferentialGeometry.Manifold.BoundaryCollar
 
-
 def normalSplit (n : ℕ) : EuclideanSpace ℝ (Fin (n + 1)) ≃L[ℝ]
     (ℝ × EuclideanSpace ℝ (Fin n)) :=
   LinearEquiv.toContinuousLinearEquiv
@@ -21,14 +20,11 @@ def normalSplit (n : ℕ) : EuclideanSpace ℝ (Fin (n + 1)) ≃L[ℝ]
       map_add' := by intro v w; rfl
       map_smul' := by intro c v; rfl }
 
-
 @[simp] theorem normalSplit_fst (n : ℕ) (v : EuclideanSpace ℝ (Fin (n + 1))) :
     (normalSplit n v).1 = v 0 := rfl
 
-
 @[simp] theorem normalSplit_symm_zero (n : ℕ) (p : ℝ × EuclideanSpace ℝ (Fin n)) :
     (normalSplit n).symm p 0 = p.1 := rfl
-
 
 theorem normalSplit_symm_mem_range_iff (n : ℕ) (q : ℝ × EuclideanSpace ℝ (Fin n)) :
     (normalSplit n).symm q ∈ range (𝓡∂ (n + 1)) ↔ 0 ≤ q.1 := by
@@ -38,11 +34,9 @@ theorem normalSplit_symm_mem_range_iff (n : ℕ) (q : ℝ × EuclideanSpace ℝ 
 variable {n : ℕ} {M : Type*} [TopologicalSpace M]
   [ChartedSpace (EuclideanHalfSpace (n + 1)) M]
 
-
 def normalChartField (p : M) (V : (y : M) → TangentSpace (𝓡∂ (n + 1)) y) :
     (ℝ × EuclideanSpace ℝ (Fin n)) → ℝ × EuclideanSpace ℝ (Fin n) :=
   fun q => normalSplit n (chartField (𝓡∂ (n + 1)) p V ((normalSplit n).symm q))
-
 
 theorem normalSplit_extChartAt_boundary [IsManifold (𝓡∂ (n + 1)) 1 M]
     {p : M} (hp : (𝓡∂ (n + 1)).IsBoundaryPoint p) :

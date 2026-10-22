@@ -5,24 +5,6 @@ import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.SpeedBound
 import DifferentialGeometry.Geometry.Geodesic.Equation.MetricSprayFiniteRegularity
 import Mathlib.Analysis.Convex.Deriv
 
-/-!
-# Strictly convex balls of a complete finite metric (S-CVX, finite CG 2.3)
-
-For a complete metric `g` of class `C^{r+1}` (`2 ≤ r`) whose length distance is the ambient
-distance (`hnorm`):
-
-* `exists_ball_deriv2_sq_dist_pos`: around every `x₀` there is `δ > 0` such that for `x` and a
-  point `γ t` of a unit-speed geodesic both in `ball x₀ δ`, the second derivative of
-  `s ↦ d(x, γ s)²` at `t` is positive. Route: in the chart at `x₀` the squared distance is `C²`
-  near the diagonal (`exists_contDiffOn_sq_dist_chart`); along the chart geodesic equation the
-  second derivative is `Θ((a, β), β') = D²_b Q(β', β') + D_b Q(spray₂(β, β'))`, continuous and
-  quadratic in `β'`; on the diagonal it equals `2 g(ξ, ξ)` (radial geodesic, where
-  `d(x₀, exp(sξ))² = s² g(ξ, ξ)`), so it is positive nearby (compactness of the unit sphere).
-* `exists_strictConvex_radius` (frozen interface): on a compact set there is a uniform radius `ρ`
-  below which `t ↦ d(x, σ t)²` is strictly convex along every unit geodesic arc of length `≤ 2ρ`
-  with endpoints in `closedBall x ρ`, and the arc stays in that ball.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -45,7 +27,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 local instance : DifferentialGeometry.ContinuousDualEquiv E :=
   IsCoercive.continuousDualEquivOfFiniteDimensional
 
-/-- Unit-speed geodesics of a complete finite metric are `1`-Lipschitz. -/
 theorem dist_proj_geodesicFlow_le_of_unit
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -69,7 +50,6 @@ theorem continuous_proj_geodesicFlow_of_unit
   rw [abs_sub_comm, ← Real.dist_eq]
   exact hab
 
-/-- **Local positivity of the second derivative of the squared distance along geodesics.** -/
 theorem exists_ball_deriv2_sq_dist_pos
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -92,7 +72,6 @@ theorem exists_ball_deriv2_sq_dist_pos
   set V : E × E → E × E := DifferentialGeometry.MetricKoszul.metricSpray G with hVdef
   set Θ : (E × E) × E → ℝ := fun w =>
     secondSlotDeriv2 Q w.1 w.2 w.2 + secondSlotDeriv Q w.1 (V (w.1.2, w.2)).2 with hΘ
-  -- the chart equation of the geodesic flow
   have hZ : ∀ (P : TangentBundle I M) (τ : ℝ), (g.geodesicFlow P τ).proj ∈ (chartAt H x₀).source →
       HasDerivAt (fun s => T (g.geodesicFlow P s)) (V (T (g.geodesicFlow P τ))) τ :=
     fun P τ h => g.hasDerivAt_geodesicFlow_chart hr1 (hmem P τ) (⟨x₀, 0⟩ : TangentBundle I M) h
@@ -106,7 +85,6 @@ theorem exists_ball_deriv2_sq_dist_pos
         mfderiv I 𝓘(ℝ, E) κ (g.geodesicFlow P τ).proj (g.geodesicFlow P τ).snd :=
     fun P τ h => congrArg Prod.snd
       (Bundle.ContMDiffRiemannianMetric.extChartAt_tangent_mk x₀ h (g.geodesicFlow P τ).snd)
-  -- continuity of `Θ` at the diagonal point
   have hU₀' : ((a₀, a₀) : E × E) ∈ U := hU₀
   have hQ₀ : ContDiffAt ℝ 2 Q (a₀, a₀) := hQ.contDiffAt (hUo.mem_nhds hU₀')
   have hr01 : (0 : WithTop ℕ∞) + 1 ≤ r := by
@@ -142,7 +120,6 @@ theorem exists_ball_deriv2_sq_dist_pos
       (ContinuousAt.comp (g := secondSlotDeriv Q) (f := fun w : (E × E) × E => w.1)
         (x := (((a₀, a₀) : E × E), ξ)) hD1 hfst).clm_apply hVξ
     exact h1.add h2
-  -- the value on the diagonal (radial geodesics from `x₀`)
   obtain ⟨ρ, hρ, hch⟩ := g.exists_uniform_normal_charts hr hnorm (isCompact_singleton (x := x₀))
   obtain ⟨e, hesrc, -, hexp, -, -, hdist⟩ := hch x₀ rfl
   have hbase : ∀ ξ : E, Θ (((a₀, a₀) : E × E), ξ) = 2 * g.inner x₀ ξ ξ := by
@@ -164,7 +141,6 @@ theorem exists_ball_deriv2_sq_dist_pos
         Bundle.ContMDiffRiemannianMetric.extChartAt_tangent_mk x₀ (mem_chart_source H x₀) ξ,
         mfderiv_extChartAt_self]
       rfl
-    -- near `0` the curve is in the chart and in the normal ball
     have hev1 : ∀ᶠ s in 𝓝 (0 : ℝ), (g.geodesicFlow P s).proj ∈ κ.source := by
       refine hγc.continuousAt.preimage_mem_nhds ?_
       rw [hγ0]
@@ -186,7 +162,6 @@ theorem exists_ball_deriv2_sq_dist_pos
       have hcont : ContinuousAt (fun s : ℝ => c * s ^ 2) 0 := by fun_prop
       exact hcont.eventually (gt_mem_nhds (by simp only [ne_eq, OfNat.ofNat_ne_zero,
         not_false_eq_true, zero_pow, mul_zero]; positivity))
-    -- the squared distance is `c s²` near `0`
     have hfeq : ∀ᶠ s in 𝓝 (0 : ℝ), Q (a₀, (Z s).1) = c * s ^ 2 := by
       filter_upwards [hev1, hev3] with s hs1 hs3
       change dist (κ.symm a₀) (κ.symm (T (g.geodesicFlow P s)).1) ^ 2 = c * s ^ 2
@@ -202,7 +177,6 @@ theorem exists_ball_deriv2_sq_dist_pos
       rw [(hexp _ hse).2] at hd
       rw [hd]
       exact (Real.sq_sqrt (g.inner_self_nonneg' x₀ _)).trans hin
-    -- first derivatives near `0`
     set h : ℝ → ℝ := fun s => secondSlotDeriv Q (a₀, (Z s).1) (Z s).2 with hh
     have hheq : ∀ᶠ s in 𝓝 (0 : ℝ), h s = 2 * c * s := by
       filter_upwards [hev1, hev2, hfeq.eventually_nhds] with s hs1 hs2 hs3
@@ -231,7 +205,6 @@ theorem exists_ball_deriv2_sq_dist_pos
     have hval : Θ (((a₀, (Z 0).1) : E × E), (Z 0).2) = 2 * c := huniq
     rw [hZ0] at hval
     exact hval
-  -- homogeneity in the direction
   have hhom : ∀ (z : E × E) (ξ : E) (s : ℝ), Θ (z, s • ξ) = s ^ 2 * Θ (z, ξ) := by
     intro z ξ s
     have hVs : V (z.2, s • ξ) = (s • (V (z.2, ξ)).1, (s * s) • (V (z.2, ξ)).2) :=
@@ -241,7 +214,6 @@ theorem exists_ball_deriv2_sq_dist_pos
     rw [hVs]
     simp only [map_smul, FunLike.coe_smul, Pi.smul_apply, smul_eq_mul]
     ring
-  -- positivity on a neighbourhood of the diagonal point
   have htube : ∀ᶠ z in 𝓝 ((a₀, a₀) : E × E), ∀ ξ ∈ sphere (0 : E) 1, 0 < Θ (z, ξ) := by
     refine (isCompact_sphere (0 : E) 1).eventually_forall_of_forall_eventually fun ξ hξ => ?_
     have hξ0 : ξ ≠ 0 := by
@@ -263,7 +235,6 @@ theorem exists_ball_deriv2_sq_dist_pos
       rw [smul_smul, mul_inv_cancel₀ hn.ne', one_smul]
     rw [hsplit, hhom]
     exact mul_pos (pow_pos hn 2) (hz _ hunit)
-  -- the radius
   obtain ⟨ε, hε, hεW⟩ := Metric.mem_nhds_iff.mp (inter_mem htube (hUo.mem_nhds hU₀'))
   obtain ⟨δ, hδ, hδsub⟩ := Metric.mem_nhds_iff.mp (inter_mem (extChartAt_source_mem_nhds
     (I := I) x₀) ((continuousAt_extChartAt (I := I) x₀).preimage_mem_nhds (ball_mem_nhds a₀ hε)))
@@ -334,12 +305,6 @@ theorem exists_ball_deriv2_sq_dist_pos
   rw [← hv] at hsnd
   exact zero_ne_one ((ContinuousLinearMap.map_zero₂ _ _).symm.trans hsnd)
 
-/-- **S-CVX (frozen interface): strictly convex balls.** On a compact set there is a uniform
-radius `ρ` such that along every unit geodesic arc of length `≤ 2ρ` with endpoints in
-`closedBall x ρ` (`x ∈ K`), `t ↦ d(x, σ t)²` is strictly convex and the arc stays in the ball.
-The arc is first confined to `ball x (3ρ)` by unit speed, where the second derivative of `d_x²` is
-positive (`exists_ball_deriv2_sq_dist_pos`); convexity and the endpoint bounds then keep it in the
-closed `ρ`-ball. -/
 theorem exists_strictConvex_radius
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -363,7 +328,6 @@ theorem exists_strictConvex_radius
     rw [g.geodesicFlow_zero hr1]
   have hcont : Continuous γ := continuous_proj_geodesicFlow_of_unit g hr hnorm hp
   have h0' : dist x (γ 0) ≤ ε / 3 := by rw [hγ0]; exact h0
-  -- the arc stays in `ball x ε`
   have hin : ∀ t ∈ Icc 0 ℓ, γ t ∈ ball x ε := by
     intro t ht
     have h1 : dist x (γ t) ≤ dist x (γ 0) + t := by

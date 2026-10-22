@@ -231,7 +231,7 @@ end DifferentialGeometry.Geometry.Curvature.DimensionThree
 namespace DifferentialGeometry.Geometry.Curvature.DimensionThree
 
 open DifferentialGeometry.Dim3Reaction
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open scoped BigOperators
 
 theorem curvatureOperatorReaction3_apply_eq_negative_b_comp

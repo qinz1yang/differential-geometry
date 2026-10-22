@@ -1,36 +1,13 @@
 import DifferentialGeometry.Geometry.Fibration.ActualSlimZeroComparison
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14ZeroTypes
 
-/-!
-# SGP03 with the strict error wording, slim and zero blocks on one final family
-
-External review 60 (§三 SGP03, §四.3, §七.2) and dispositions-task60 ("SGP03: unify strict vs
-non-strict error wording by an inner tolerance `θ' < θ`, `E' < min(E, θ'²/10⁶)`"). Blueprint
-`master207B.tex`, SGP03 (B:4483–4512): `|U_j − λ_j(η_i)| < θ`, `‖DU_j − a_jDη_i‖ < θ` (SC) on
-`D_i ∩ B(p_j, LR_j)` (norms of `R_i⁻²g`), the model-support enclosure, and the analogous two bounds
-on ALL of `D_i` for a meeting zero support. The registered parts (`sgp03_row`, `sgp03_zero_row`)
-give the derivative bound in the NON-strict form `≤ θ|w|` and need `E < θ²/10⁶`.
-
-* `sgp03_strict_row_PKG`: the inner tolerances are fixed as `θ' = θ/2` and
-  `E' = min(E/2, θ'²/(2·10⁶))`, so `θ' < θ`, `0 < E' < min(E, θ'²/10⁶)` (the raw tolerance is
-  decreased TOGETHER with `θ`, review 60 §4.3); both parts are called at `(θ', E')` on the SAME
-  `P : LocalChartPacketsC14Z` (ONE `Lc` = max, ONE `η₀` = min). Output at every slim reference `i`:
-  for every `j ∈ J_i` ONE sign `a` with (RA) `< E` on `B(i, 30Lρ(i))`, derivative `≤ (θ/2)|w|`
-  (so `‖DU_j − aDη_i‖ ≤ θ/2 < θ`) and `< θ|w|` for every `w ≠ 0`, the model-support enclosure, and
-  value `< θ/2 < θ`, on `D_i ∩ B(j, Lρ(j))`; for every zero support meeting `D_i` ONE sign `a₀` with
-  (R0) `< E` and the same derivative / value bounds on ALL of `D_i`. The (SB) budgets are those of
-  the parts at `θ' = θ/2`.
-* consumer `sgp03_strict_value_PKG`: the public strict form `|U_j − λ_j(η_i)| < θ` and
-  `|DU_j(w) − a Dη_i(w)| < θ|w|` (`w ≠ 0`) for the slim block.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -45,7 +22,6 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] LocalChartPackets.instMetricN LocalChartPackets.instChartedN
   LocalChartPackets.instMetricC
 
-/-- The inner tolerances of the strict wrapper: `θ' = θ/2`, `E' = min(E/2, θ'²/(2·10⁶))`. -/
 theorem sgp03_inner_tolerances_PKG {θ E : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hE : 0 < E) :
     0 < θ / 2 ∧ θ / 2 < 1 ∧ θ / 2 < θ ∧ 0 < min (E / 2) ((θ / 2) ^ 2 / (2 * 10 ^ 6)) ∧
       min (E / 2) ((θ / 2) ^ 2 / (2 * 10 ^ 6)) < E ∧
@@ -55,14 +31,11 @@ theorem sgp03_inner_tolerances_PKG {θ E : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (
     (min_le_left _ _).trans_lt (by linarith), (min_le_right _ _).trans_lt ?_⟩
   apply div_lt_div_of_pos_left h2 (by positivity) (by norm_num)
 
-/-- A non-strict bound `≤ (θ/2)√q` is strict `< θ√q` when `q > 0`. -/
 theorem lt_of_le_half_mul_sqrt_PKG {d θ q : ℝ} (hθ : 0 < θ) (hq : 0 < q)
     (h : d ≤ θ / 2 * Real.sqrt q) : d < θ * Real.sqrt q := by
   have hs := Real.sqrt_pos.mpr hq
   nlinarith
 
-/-- **SGP03 with the strict error wording, slim and zero blocks on the final closed family**
-(see the module docstring). -/
 theorem sgp03_strict_row_PKG {Δ β₂ θ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1)
     (hθ : 0 < θ) (hθ1 : θ < 1) (hE : 0 < E) :
     ∃ Lc η₀ : ℝ, 0 < Lc ∧ 0 < η₀ ∧
@@ -141,10 +114,6 @@ theorem sgp03_strict_row_PKG {Δ β₂ θ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 
     refine ⟨a₀, ha₀, fun x hx => (hR0 x hx).trans hE'E, fun x hx w =>
       ⟨hD x hx w, fun hw => lt_of_le_half_mul_sqrt_PKG hθ (hq x w hw) (hD x hx w)⟩, hV⟩
 
-/-- **Consumer: the public strict (SC) for the slim block.** Under the thresholds of
-`sgp03_strict_row_PKG`, at every slim reference `i` and listed `j ∈ J_i`, ONE sign `a` has, on
-`D_i ∩ B(j, Lρ(j))`, `|U_j − λ_j(η_i)| < θ` and `|DU_j(w) − a Dη_i(w)| < θ|w|` for every `w ≠ 0`
-(`U_j = s_jη_j`, `λ_j(t) = at + s_ju_j(i)`, `|w|` of `ρ(i)⁻²g`). -/
 theorem sgp03_strict_value_PKG {Δ β₂ θ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1)
     (hθ : 0 < θ) (hθ1 : θ < 1) (hE : 0 < E) :
     ∃ Lc η₀ : ℝ, 0 < Lc ∧ 0 < η₀ ∧

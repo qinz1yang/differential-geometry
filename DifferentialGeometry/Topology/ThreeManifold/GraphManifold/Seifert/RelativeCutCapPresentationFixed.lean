@@ -1,22 +1,12 @@
-import
-DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeSeifertNormalizationStage
-import
-DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeCutCapPresentationData
-
-/-!
-# The prescribed mixed-stage presentation for a controlled cap
-
-The torus parameters and width are supplied before the cap transition. Protected seams, surgery
-support and frozen profiles remain distinct data. This file makes no choice of another frame or
-width and does not convert a mixed stage to a global elementary presentation.
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeSeifertNormalizationStage
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeCutCapPresentationData
 
 set_option autoImplicit false
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 universe u
-namespace GC.Seifert.RelativeNormalization.MixedStage
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization.MixedStage
 
 variable {Q : ConnectedClosedOrientedManifold.{u} 3} (σ : MixedStage Q)
 
@@ -33,4 +23,4 @@ def FixedCapData (ψ : σ.toTorus.Side →
   ControlledCapPresentation (σ.fixedCapPresentation ψ hδ hδ1) X j σ.prot
     {σ.seamPiece j b, σ.hostPiece j b} σ.frozen σ.kind
 
-end GC.Seifert.RelativeNormalization.MixedStage
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization.MixedStage

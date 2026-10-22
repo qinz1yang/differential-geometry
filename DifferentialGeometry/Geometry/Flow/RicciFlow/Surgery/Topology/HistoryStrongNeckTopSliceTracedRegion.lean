@@ -6,9 +6,9 @@ noncomputable section
 
 open Set Filter
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.RetainedCoreHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory
 
 universe u
 
@@ -107,6 +107,6 @@ theorem exists_eventually_isTracedRegion_of_forall_neckAlternative_at_top
         mul_le_mul_of_nonneg_left hmax (by positivity)
     _ = 8 * Real.sqrt 3 * (1 + phi 1 + phi 0) * max Qup 1 * R n := by ring
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.RetainedCoreHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory
 
 end

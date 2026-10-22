@@ -4,25 +4,16 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.TimeSmoothingP
 
 set_option autoImplicit false
 
-/-! # CH12-S90 G3: `hD_S90` — membership half of the slow-patch drift `HDd`
-
-For ONE old model `Hold` with the S4 block of `singleModelExplicit_S72` (accuracy `α ↓ 0`, `mold`
-smooth embedding on `sourceSlice_CX5 Ω t`, `B(2/α t) ⊆` source, `ckErr_S45 … k < α t` there):
-for every `Rold` and `L > 0` there is `T0` such that for all `r ≥ T0`, every point `y` of the stage
-at time `r` that is `L/2`-close (in the rescaled metric `r⁻¹ g_r`) to `mold r q` for some
-`q ∈ B(Rold - L)` lies in `mold r '' B(Rold)`.
-Only the order-0 clause (`k = 0`) of the `ckErr` block is used. -/
-
 noncomputable section
 open Set Filter Topology DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open Manifold GC.LongTime
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open Manifold DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-theorem hD_S90 {P : OrientedThreeStage.{u}} {g : P.Metric} (F : GC.Interface.RawSurgery P g)
+theorem hD_S90 {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (Hold : FiniteVolumeHyperbolicModel.{u}) (K : ℕ) (start : ℝ) (hstart : 0 < start)
     (mold : (t : ℝ) → start ≤ t → Hold.Carrier → (postStage F.observation t).Carrier)
     (α : ℝ → ℝ) (Ω : TopologicalSpace.Opens (ℝ × Hold.Carrier))
@@ -92,4 +83,4 @@ theorem hD_S90 {P : OrientedThreeStage.{u}} {g : P.Metric} (F : GC.Interface.Raw
     (A := L / 2) ?_ ⟨q, hq, hd⟩
   nlinarith
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

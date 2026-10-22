@@ -1,21 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldPolar
 
-/-!
-# Angles of a bridge about one of its centres
-
-Lane A4, tier 2 (design `docs/geometrization/handoffs/20261004-design-a4-cone-fold.md`, §5).
-Along a curve on which the radius `A₀` of the first circle of a `twoCircle` bridge is constant,
-the bridge point turns about the first centre `a`; its angle, written with `halfArg` (bridge
-point near the positive side, `a + A₀`) or `negHalfArg` (near the negative side, `a - A₀`), has
-an explicit derivative (`hasDerivAt_halfArg_twoCircle`, `hasDerivAt_negHalfArg_twoCircle`): off the
-wall (`w ≠ 0`) it is `2|b - a| B B' / ((b - a) w √P)`, where `B'` is the derivative of the other
-radius, so its sign is the sign of `B'/w` — the second-order defect makes `B'` vanish with `w`
-and the quotient is the explicit derivative of the other virtual height divided by the wall
-function; on the wall it is `± w' √P / (2|b - a| A₀)`. Both are nonzero, which is the exact
-monotonicity of design §5 at every point, including the wall. `twoCircle_swap` exchanges the two
-centres, so the angle about the second centre is the same lemma.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -23,7 +7,7 @@ noncomputable section
 open Complex Filter
 open scoped ComplexConjugate ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 theorem twoCircle_swap (a b A B w P : ℝ) : twoCircle a b A B w P = twoCircle b a B A w P := by
   by_cases hab : a = b
@@ -250,4 +234,4 @@ theorem hasDerivAt_negHalfArg_twoCircle' {a b A₀ : ℝ} {B w P : ℝ → ℝ} 
     have hs : Real.sqrt (P t₀) ≠ 0 := (Real.sqrt_pos.2 hP0.self_of_nhds).ne'
     field_simp
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

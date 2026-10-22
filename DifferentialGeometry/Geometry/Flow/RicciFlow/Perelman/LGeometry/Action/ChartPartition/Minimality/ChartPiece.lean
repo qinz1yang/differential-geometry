@@ -4,7 +4,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle Filter Function Set
 open scoped ContDiff Manifold Topology
@@ -216,4 +216,4 @@ theorem lChartAction_isLocalMinOn_of_pair_minimality
     rw [hw0eq, hw1eq] at hc'
     linarith
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

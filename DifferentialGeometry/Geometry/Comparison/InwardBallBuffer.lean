@@ -24,9 +24,6 @@ variable {E E' H H' M N : Type*}
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-/-- A minimizing source segment produces an inward point with a closed source-ball buffer.
-The original differential bound controls its image displacement; no target completeness,
-source-ball convexity or map injectivity is required. -/
 theorem exists_inward_point_with_ball_buffer
     (h : SmoothRiemannianMetric I M) (hh : RiemannianMetricComplete h)
     (g : SmoothRiemannianMetric J N) (F : M → N) (o x : M)

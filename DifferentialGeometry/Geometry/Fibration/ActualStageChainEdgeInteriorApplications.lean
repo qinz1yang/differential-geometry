@@ -2,35 +2,13 @@ import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeInterior
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeMarkerConvention
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainZeroExclusionM1Applications
 
-/-!
-# Consumers: EDP02 / FDC03 on the final closed family (interior of `X₂`, relative removal)
-
-Blueprint `master207B.tex`, EDP02 (B:6748–6775) and FDC03 (B:7285–7365, "For a point of `M^edge`
-the relative interior in (Last) is characterized by `T < 4Δ`", B:7341–7344), on
-`P : LocalChartPacketsC14Z` with an enhanced chain
-`Ĉ : Gaf02ChainE P.toLocalChartPacketsC14D.toLocalChartPacketsC14 …` (D71: the consumer keeps the
-final family and forgets to `C14` for the chain).
-
-* `interior_edgeBase_eq_C14Z_EFC`: `int X₂ = {T < 4Δ} ∩ {∃ k, v_k(E) = R_k, |u_k(E)| < 4ΔR_k}`;
-* `edgeBase_ge_eq_C14Z_EFC`: the marker conventions `> .9R` / `≥ .9R` give the same `X₂`;
-* `smaller_set_interior_X2_C14Z_EFC`: EDP02's interior clause for the actual `X₂`;
-* `fdc03_relative_removal_C14Z_EFC`: for the ACTUAL `M₂ = M₁ \ int_{M₁} Sl`, `M₁ = M \ int Z`
-  (`Z = ⋃_k Z_k`, ZSP02's domains; any slim set `Sl`), at every point `x` of the ambient interior of
-  `M₂`: `x ∈ int_{M₂}(M₂ ∩ X₂)` iff `T(x) < 4Δ` and `x` is witnessed, and `x ∈ M₃` iff it is not.
-  At points of `∂M₂` (horizontal faces) the relative interior needs EDP05's face charts (R0/R1,
-  review D74-14): not claimed here.
-
-Numeric premises (parameters only, as `edge_vertical_rank_C14Z_EDPE`): `Δ ≥ 2`, `c₃ < 10⁻⁵`,
-`C_ρΛΔ < 10⁻⁶`, `0 ≤ ε < 1`, `0 < γc ≤ 1/100`, `βc ≤ 10⁻⁵`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -50,7 +28,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
   {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ} {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3}
 
-/-- **The ambient interior of the actual `X₂` on the final closed family** (EDP02 / FDC03). -/
 theorem interior_edgeBase_eq_C14Z_EFC
     {P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM}
@@ -88,7 +65,6 @@ theorem interior_edgeBase_eq_C14Z_EFC
           4 * Δ * ρ k.1} :=
   Ĉ.interior_edgeBase_eq_EFC hΔ hc hϑ hε0 hε hγc hγc1 hβc1
 
-/-- **EDP02's marker-convention equality on the final closed family** (`Δ ≥ 2`). -/
 theorem edgeBase_ge_eq_C14Z_EFC
     {P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM}
@@ -134,8 +110,6 @@ theorem edgeBase_ge_eq_C14Z_EFC
           P.toLocalChartPackets.zero (Ĉ.toChain.E p)) / Ĉ.toChain.scale p ≤ 4 * Δ}) :=
   Ĉ.edgeBase_ge_eq_EFC hΔ
 
-/-- **EDP02's interior clause on the final closed family**: `{|η_k| ≤ 3.5Δ, t ≤ 3.5Δ} ∩ U_k`
-lies in the ambient interior of the actual `X₂`. -/
 theorem smaller_set_interior_X2_C14Z_EFC
     {P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM}
@@ -170,11 +144,6 @@ private theorem mem_relInterior_iff_of_interior_eq_fdc03
   exact (mem_relInterior_iff_of_mem_interior_EFC hx).trans
     (Iff.of_eq (congrArg (fun U : Set X => x ∈ U) hBC))
 
-/-- **FDC03's relative removal at ambient interior points of the actual `M₂`** (final closed
-family): with `Z = ⋃_k Z_k` (ZSP02), `M₁ = M \ int Z`, `M₂ = M₁ \ int_{M₁} Sl` for a slim set `Sl`,
-`M^edge = M₂ ∩ X₂` and `M₃ = M₂ \ int_{M₂} M^edge`: at every `x ∈ int M₂`,
-`x ∈ int_{M₂} M^edge ↔ x ∈ X₂°` and `x ∈ M₃ ↔ x ∉ X₂°`, where
-`X₂° = {T < 4Δ} ∩ {∃ k, v_k(E) = R_k, |u_k(E)| < 4ΔR_k}`. -/
 theorem fdc03_relative_removal_C14Z_EFC
     {P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM}

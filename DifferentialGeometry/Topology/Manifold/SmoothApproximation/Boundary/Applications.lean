@@ -1,17 +1,6 @@
 import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.Relative
 import Mathlib.Geometry.Manifold.Instances.Real
 
-/-!
-# Consumers of W3
-
-* `exists_diffeomorph_eqOn_of_smooth_near_boundary`: a `C^k` diffeomorphism (`1 ≤ k`) of compact
-  manifolds with boundary that is smooth near the boundary is replaced by a smooth diffeomorphism
-  of manifolds with boundary agreeing with it near the boundary;
-* `nonempty_diffeomorph_of_diffeomorph_smooth_near_boundary`: the resulting smooth type statement
-  (the boundary step of LFR04 once the collar straightening has produced such an `h`);
-* `exists_smooth_diffeomorph_Icc_eqOn_near_endpoints`: the concrete case of the unit interval.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -27,9 +16,6 @@ variable {n : ℕ}
   {B : Type*} [TopologicalSpace B] [ChartedSpace (EuclideanHalfSpace (n + 1)) B]
   [IsManifold (𝓡∂ (n + 1)) ∞ B]
 
-/-- A `C^k` diffeomorphism (`1 ≤ k`) of compact manifolds with boundary that is smooth on an open
-`O ⊇ ∂A` agrees, on a smaller open `O' ⊇ ∂A`, with a smooth diffeomorphism of manifolds with
-boundary. -/
 theorem exists_diffeomorph_eqOn_of_smooth_near_boundary {k : ℕ} (hk : 1 ≤ k)
     (h : A ≃ₘ^k⟮𝓡∂ (n + 1), 𝓡∂ (n + 1)⟯ B) {O : Set A} (hO : IsOpen O)
     (hbO : (𝓡∂ (n + 1)).boundary A ⊆ O)
@@ -40,7 +26,6 @@ theorem exists_diffeomorph_eqOn_of_smooth_near_boundary {k : ℕ} (hk : 1 ≤ k)
     exists_smooth_diffeomorph_seq_rel_boundary hk h hO hbO hsmooth
   exact ⟨O', Φ 0, hO', hbO', hO'O, heq 0⟩
 
-/-- Smooth type from a `C^k` diffeomorphism (`1 ≤ k`) that is smooth near the boundary. -/
 theorem nonempty_diffeomorph_of_diffeomorph_smooth_near_boundary {k : ℕ} (hk : 1 ≤ k)
     (h : A ≃ₘ^k⟮𝓡∂ (n + 1), 𝓡∂ (n + 1)⟯ B) {O : Set A} (hO : IsOpen O)
     (hbO : (𝓡∂ (n + 1)).boundary A ⊆ O)
@@ -49,8 +34,6 @@ theorem nonempty_diffeomorph_of_diffeomorph_smooth_near_boundary {k : ℕ} (hk :
   obtain ⟨-, Φ, -⟩ := exists_diffeomorph_eqOn_of_smooth_near_boundary hk h hO hbO hsmooth
   exact ⟨Φ⟩
 
-/-- Concrete consumer: a `C^k` self-diffeomorphism (`1 ≤ k`) of the unit interval that is smooth
-near the endpoints agrees near the endpoints with a smooth self-diffeomorphism. -/
 theorem exists_smooth_diffeomorph_Icc_eqOn_near_endpoints {k : ℕ} (hk : 1 ≤ k)
     (h : Icc (0 : ℝ) 1 ≃ₘ^k⟮𝓡∂ 1, 𝓡∂ 1⟯ Icc (0 : ℝ) 1) {O : Set (Icc (0 : ℝ) 1)}
     (hO : IsOpen O) (hbO : (𝓡∂ 1).boundary (Icc (0 : ℝ) 1) ⊆ O)

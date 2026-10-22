@@ -1,14 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.EndpointLevelCircle
 
-/-!
-# Consumer of LFR23's level lemmas
-
-`endpoint_sphere_jordan`: under LFR23's endpoint hypotheses (`δ ≤ 1/24000000`), for every
-`a ∈ [1, 9]` the sphere `{r = a}` is the frontier of the closed ball `B̄(z₀, a)`, is path connected,
-and is a Jordan circle — exactly the input of the Jordan-domain recognition used for LFR23's disk
-clause.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -29,8 +20,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [CompleteSpace M]
   {r : ℕ∞}
 
-/-- **Consumer.** The spheres `{r = a}`, `a ∈ [1, 9]`, are frontiers of the balls, path connected,
-and Jordan circles. -/
 theorem endpoint_sphere_jordan
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)

@@ -21,7 +21,7 @@ open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Geometry.Riemannian.Geodesic
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+namespace DifferentialGeometry.RicciFlow.Extinction.Families
 
 open Surgery.Topology Width CurveShortening
 
@@ -35,7 +35,6 @@ structure FlatteningProfile where
   flat_one : ∀ m : ℕ, iteratedDeriv m psi 1 = 0
   symmetric : ∀ x ∈ Icc (0 : ℝ) 1, psi (1 - x) = psi x
   monotone_first_half : MonotoneOn psi (Icc (0 : ℝ) (1 / 2))
-
 
 def FlatteningProfile.beta (P : FlatteningProfile) (x : ℝ) : ℝ :=
   ∫ w in (0 : ℝ)..x, P.psi w
@@ -55,7 +54,6 @@ private theorem zero_jets_right {f : ℝ → ℝ} {x : ℝ} (hf : ContDiff ℝ �
     simpa only [iteratedDeriv_fun_const_zero] using (hz.iteratedDeriv_of_isOpen isOpen_Ioi m) hy
   exact heq.closure (ContDiff.continuous_iteratedDeriv' m (contDiff_infty.mp hf m)) continuous_const
     (by simp only [closure_Ioi, mem_Ici, le_refl])
-
 
 theorem flatteningProfile_exists : Nonempty FlatteningProfile := by
   let raw : ℝ → ℝ := fun x => expNegInvGlue (x * (1 - x))
@@ -128,7 +126,6 @@ def IsShortSegment (g : SmoothRiemannianMetric I Q) (p q : Q) (c : ℝ → Q) : 
 def shortSegment (g : SmoothRiemannianMetric I Q) (p q : Q) : ℝ → Q := by
   classical
   exact if h : ∃ c : ℝ → Q, IsShortSegment g p q c then Classical.choose h else fun _ => p
-
 
 def polygonVertex (γ : Surgery.Topology.Circle → Q) (N : ℕ) (i : ℤ) : Q :=
   γ (((i : ℝ) / N : ℝ) : Surgery.Topology.Circle)
@@ -696,7 +693,6 @@ theorem flatPolygon_add_int (g : SmoothRiemannianMetric I Q) (P : FlatteningProf
   have hx : (x + (k : ℝ) : ℝ) = x + k • (1 : ℝ) := by simp
   rw [hx, AddCircle.coe_add, AddCircle.coe_zsmul, AddCircle.coe_period, zsmul_zero, add_zero]
 
-
 omit [CompleteSpace E] hT2 hCompact hConnected hBoundary in
 theorem flatPolygon_coe_apply (g : SmoothRiemannianMetric I Q) (P : FlatteningProfile) (N : ℕ)
     (γ : Surgery.Topology.Circle → Q) {x : ℝ} (hx : x ∈ Ico (0 : ℝ) 1) :
@@ -1216,7 +1212,6 @@ private theorem flatPolygon_eventuallyEq_left_zero (g : SmoothRiemannianMetric I
       push_cast; ring
     rw [hpvL, hpvR, harg]
 
-
 omit [CompleteSpace E] hT2 hCompact hConnected hBoundary in
 theorem contDiffAt_map_flatPolygon_and_iteratedDeriv_eq_zero (g : SmoothRiemannianMetric I Q)
     (P : FlatteningProfile) {d : ℕ} (e : SmoothLoopEmbedding (I := I) (Q := Q) d) {N : ℕ}
@@ -1440,4 +1435,4 @@ theorem iteratedDeriv_map_flatPolygon_eq_zero (g : SmoothRiemannianMetric I Q)
       ((i : ℝ) / N) = 0 :=
   (contDiffAt_map_flatPolygon_and_iteratedDeriv_eq_zero g P e hN γ hseg hi hiN).2 m hm
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+end DifferentialGeometry.RicciFlow.Extinction.Families

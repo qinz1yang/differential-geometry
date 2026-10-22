@@ -7,7 +7,7 @@ import Mathlib.Tactic
 set_option autoImplicit false
 noncomputable section
 open Set Metric
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
 
@@ -100,4 +100,4 @@ theorem large_support_packing_of_local_scale_control
   rw [hconstant,Set.fintypeCard_eq_ncard] at hpack
   exact hpack
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

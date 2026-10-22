@@ -37,7 +37,6 @@ variable
       (fun k => ((c a.1.1 k).toNormalBallChart (g k) (hEnorm k) (x a.1.1 k) hρ).transition
         ((c a.1.2 k).toNormalBallChart (g k) (hEnorm k) (x a.1.2 k) hρ)) (J a))
 
-
 theorem IntrinsicBallChart.bufferedTransitionGlueData_ι_eq_iff_graph
     (i j : ι) (z w : Metric.ball (0 : E) (ρ / 8)) :
     (IntrinsicBallChart.bufferedTransitionGlueData g hEnorm x hρ c near hclass J hcont hconv).toGlueData.ι i z =
@@ -45,7 +44,6 @@ theorem IntrinsicBallChart.bufferedTransitionGlueData_ι_eq_iff_graph
       ∃ h : near i j = true, J ⟨(i, j), h⟩ z = w := by
   unfold IntrinsicBallChart.bufferedTransitionGlueData
   exact TopCat.GlueData.ofTransitionMaps_ι_eq_iff_graph _ _ _ _ _ _ _ _ _ _ i j z w
-
 
 theorem IntrinsicBallChart.bufferedTransitionGlueData_near_of_nonempty_inter_range (i j : ι)
     (h : (range ((IntrinsicBallChart.bufferedTransitionGlueData g hEnorm x hρ c near hclass J hcont hconv).toGlueData.ι i) ∩
@@ -64,7 +62,6 @@ theorem IntrinsicBallChart.bufferedTransitionGlueData_mapsTo_of_subset_image (i 
       (Subtype.val '' ((IntrinsicBallChart.bufferedTransitionGlueData g hEnorm x hρ c near hclass J hcont hconv).toGlueData.ι i ⁻¹' L)) W := by
   unfold IntrinsicBallChart.bufferedTransitionGlueData at L hL ⊢
   exact TopCat.GlueData.ofTransitionMaps_mapsTo_of_subset_image _ _ _ _ _ _ _ _ _ _ i j h hL
-
 
 theorem IntrinsicBallChart.bufferedTransitionGlueData_compact_overlap (i j : ι)
     {L : Set (IntrinsicBallChart.bufferedTransitionGlueData g hEnorm x hρ c near hclass J hcont hconv).toGlueData.glued}
@@ -122,7 +119,6 @@ variable
     (hconv : ∀ a, CheegerGromovCompactness.MapCInfConvergenceOnCompacts (Metric.ball (0 : E) (ρ / 2))
       (fun k => ((c a.1.1 k).toNormalBallChart (g k) (hEnorm k) (x a.1.1 k) hρ).transition
         ((c a.1.2 k).toNormalBallChart (g k) (hEnorm k) (x a.1.2 k) hρ)) (J a))
-
 
 theorem IntrinsicBallChart.eventually_eqOn_extend_of_transition_eqOn_compact
     {S : Type*} {Y : S → Type*} (l : Filter S) :

@@ -10,8 +10,8 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Geometry
 
 open Curvature Operator
-open DifferentialGeometry.PDE.RicciFlow (IsSolutionOn curvatureOperator_nonnegative_of_complete_ancient)
-open DifferentialGeometry.PDE.RicciFlow.Soliton
+open DifferentialGeometry.RicciFlow (IsSolutionOn curvatureOperator_nonnegative_of_complete_ancient)
+open DifferentialGeometry.RicciFlow.Soliton
   (canonicalTimeDomain canonicalSolutionOn canonicalSolutionOn_metric_zero
     canonicalSolutionOn_isSolutionOn canonicalSolutionOn_complete)
 

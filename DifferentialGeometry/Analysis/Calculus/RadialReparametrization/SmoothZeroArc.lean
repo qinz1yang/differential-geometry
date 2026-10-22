@@ -61,9 +61,6 @@ private theorem bijective_prod_of_regular_kernel_vector
     (f := (A.prod B).toLinearMap) ?_).mp hinj
   norm_num [hdimC, Module.finrank_prod]
 
-/-- A continuous parametrization of a regular planar zero arc by its literal
-ambient radius is smooth wherever a differentiable parametrization of the same
-arc has nonzero radial derivative. No regularity at the arc's center is asserted. -/
 theorem contDiffAt_radius_parametrization_of_regular_zero
     {f : ℂ → ℝ} {β α : ℝ → ℂ} {t r : ℝ}
     (hf : ContDiffAt ℝ ∞ f (β t))
@@ -127,9 +124,6 @@ theorem contDiffAt_radius_parametrization_of_regular_zero
     exact hleft.symm
   exact hsmooth.congr_of_eventuallyEq heq
 
-/-- A regular C¹ planar zero arc has a Lipschitz parametrization by its original
-radius which is smooth at positive radius. The parametrization is the original
-arc composed with the inverse of its original norm, without replacing the arc. -/
 theorem exists_smooth_punctured_radial_reparametrization_of_zero_arc
     {f : ℂ → ℝ} {β : ℝ → ℂ} {v : ℂ} {tmax : ℝ}
     (htmax : 0 < tmax)

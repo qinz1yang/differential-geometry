@@ -1,28 +1,13 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPantsGeometryPieces
 
-/-!
-# The reflections of the two-cone fold and the local relation of same-image pairs
-
-Lane A5 (design `docs/geometrization/handoffs/20261004-design-a5-filled-pants-assembly.md`, §2,
-§3.3, with review 21 §4.3, §4.7). The wall lifts `ρ₀ = (σ₀ z, c₀ - s)`, `ρ₁ = (σ₁ z, -s)`,
-`ρ₂ = (σ₂ z, k₁ - s)` and the fibre translations `(z, s + t)` are isometries of the model metric
-`.hyperbolicProduct` (a flip followed by a Möbius map in the log chart, `pullbackMetric_rho*`);
-their products are the side pairings `γᵢ = ρ₀ρᵢ`, the screws `S₁ = ρ₁ρ₂`, `S₂ = ρ₂ρ₀` and the
-deck translations. `FoldRel g N F y y'` says that `y` and `y'` are related by an ambient isometry
-preserving `F` on an open neighbourhood of `y` inside `N` that it maps into `N` — exactly the
-conclusion required by `metricFiberCompatible_of_foldPairs`. Following review 21 §4.7 it is an
-equivalence relation on `N` (`FoldRel.refl`, `FoldRel.symm`, `FoldRel.trans`), so the same-image
-analysis only needs generator moves, not an exhaustive list of words.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 open Set Complex Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold GC.Geometry
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Geometry
 open scoped Topology ComplexConjugate ContDiff Manifold UpperHalfPlane
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace TwoConeFold
 
@@ -224,4 +209,4 @@ end Moves
 
 end TwoConeFold
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

@@ -238,7 +238,6 @@ theorem exists_sphere_arc {N : ℕ} (hN : 3 ≤ N) (S : Finset (EuclideanSpace �
     simp only [mem_iUnion]
     exact ⟨γ θ t, ht, t, rfl⟩
 
-
 theorem exists_disc_of_simplyConnected {Y : Set M} (hY : SimplyConnectedSpace ↥Y) (γ : ℝ → M)
     (hγ : Continuous γ) (hγY : ∀ θ, γ θ ∈ Y) (hper : ∀ θ, γ (θ + 1) = γ θ) :
     ∃ F : EuclideanSpace ℝ (Fin 2) → M, ContinuousOn F (Metric.closedBall 0 1) ∧
@@ -418,7 +417,6 @@ theorem exists_disc_of_simplyConnected {Y : Set M} (hY : SimplyConnectedSpace �
     have e : θ = Int.fract θ + (⌊θ⌋ : ℤ) * 1 := by rw [Int.fract]; ring
     conv_rhs => rw [e]
     exact ((show Function.Periodic γ 1 from hper).int_mul _ _).symm
-
 
 end DifferentialGeometry.Topology
 end

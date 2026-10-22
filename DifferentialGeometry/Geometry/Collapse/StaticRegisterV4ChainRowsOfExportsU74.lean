@@ -3,31 +3,15 @@ import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainExitsOfRows74
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageRows74
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GFinalClosed
 
-/-!
-# D74-4 heads on the closed source, revised (open ambient parent, given cut choice)
-
-Lane S-LANDING (`_LND74`), G2d. Named revision of the closed landing heads (review by O-CL0):
-
-* the exits are `ClosedGeometricExportsU74` (edge stage on `U₂`) and the link is
-  `ClosedRowsLinkAtU74` / `ClosedRowsLinkU74` (edge source `U₂ ∩ q₁⁻¹(V)`):
-  **`closed_rows_of_geometric_exports_atU74`**, **`closed_rows_of_chain_outputsU74`** (assembler
-  `J1 = rows_of_smooth_stage_geometry74` plugged in; `…_of_assembler` take it as `hJ1`);
-* the development-stage record `Hrows` is stated at a GIVEN cut choice `D`
-  (`RemainingActualRowExitsU74 S B D`): quantifying over all `D` was unsatisfiable (a legal `D`
-  with `edgeBaseOpen = W₂` breaks `EdgeCutFacts74.fibre_disk` off `B₂`); the head
-  **`closed_geometric_exports_of_rowsU74 S B D Htail Hrows`** works at the explicit `D`, as does
-  **`closed_rows_of_rowsU74`**.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry GC.Endpoint GC.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Analysis
-open GC.GraphManifold GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -36,8 +20,6 @@ universe u
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-/-- **Revised D74-4 head, assembler as an explicit argument**: from the exits `G` of the SAME
-`(S, B)`, rows linked (revised edge row) to the actual objects of the chain at `G.choice`. -/
 theorem closed_rows_of_geometric_exports_atU74_of_assembler {K : ℕ}
     {T : ClosedThresholdsV4 (earlyDataSharedV4 K)}
     {R : ClosedRegisterV4 (earlyDataSharedV4 K) T} {W : CompactCarrier.{u}}
@@ -83,7 +65,6 @@ theorem closed_rows_of_geometric_exports_atU74_of_assembler {K : ℕ}
     circleLink_of_stage_LND74 L.circle G.stages.circle_ident G.stages.cut_circleOpen
       G.stages.cut_C₁ hM3, hreg⟩⟩
 
-/-- **Revised head, `∃ D` version**, assembler as an explicit argument. -/
 theorem closed_rows_of_chain_outputsU74_of_assembler {K : ℕ}
     {T : ClosedThresholdsV4 (earlyDataSharedV4 K)}
     {R : ClosedRegisterV4 (earlyDataSharedV4 K) T} {W : CompactCarrier.{u}}
@@ -97,8 +78,6 @@ theorem closed_rows_of_chain_outputsU74_of_assembler {K : ℕ}
   obtain ⟨Rw, L⟩ := closed_rows_of_geometric_exports_atU74_of_assembler hJ1 S B G
   exact ⟨Rw, G.choice, L⟩
 
-/-- **Revised head with `J1` plugged in** (`closed_rows_of_geometric_exports_at74`, edge on
-`U₂`). -/
 theorem closed_rows_of_geometric_exports_atU74 {K : ℕ}
     {T : ClosedThresholdsV4 (earlyDataSharedV4 K)}
     {R : ClosedRegisterV4 (earlyDataSharedV4 K) T} {W : CompactCarrier.{u}}
@@ -109,7 +88,6 @@ theorem closed_rows_of_geometric_exports_atU74 {K : ℕ}
   closed_rows_of_geometric_exports_atU74_of_assembler
     (fun A D H => rows_of_smooth_stage_geometry74 A D H) S B G
 
-/-- **Revised head with `J1` plugged in**, `∃ D` version (`closed_rows_of_chain_outputs74`). -/
 theorem closed_rows_of_chain_outputsU74 {K : ℕ} {T : ClosedThresholdsV4 (earlyDataSharedV4 K)}
     {R : ClosedRegisterV4 (earlyDataSharedV4 K) T} {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
@@ -119,7 +97,6 @@ theorem closed_rows_of_chain_outputsU74 {K : ℕ} {T : ClosedThresholdsV4 (early
   closed_rows_of_chain_outputsU74_of_assembler
     (fun A D H => rows_of_smooth_stage_geometry74 A D H) S B G
 
-/-- **Consumer: the revised exits feed GROUP G** (`exists_strongCertificate_of_rows_GFIN`). -/
 theorem closed_strongCertificate_of_exportsU74 {K : ℕ}
     {T : ClosedThresholdsV4 (earlyDataSharedV4 K)}
     {R : ClosedRegisterV4 (earlyDataSharedV4 K) T} {W : CompactCarrier.{u}}
@@ -130,7 +107,6 @@ theorem closed_strongCertificate_of_exportsU74 {K : ℕ}
   obtain ⟨Rw, -⟩ := closed_rows_of_geometric_exports_atU74 S B G
   exact exists_strongCertificate_of_rows_GFIN Rw
 
-/-- The revised exits over a given cut choice. -/
 structure ClosedExitsOverU74 {K : ℕ} {T : ClosedThresholdsV4 (earlyDataSharedV4 K)}
     {R : ClosedRegisterV4 (earlyDataSharedV4 K) T} {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
@@ -144,7 +120,6 @@ structure ClosedExitsOverU74 {K : ℕ} {T : ClosedThresholdsV4 (earlyDataSharedV
   faces : EDP05HorizontalExitU74 stages slim edge final
   rims : EDP06CircleAgreementU74 stages slim edge final faces
 
-/-- The revised exits over a choice, bundled with the choice. -/
 def ClosedExitsOverU74.toExports {K : ℕ} {T : ClosedThresholdsV4 (earlyDataSharedV4 K)}
     {R : ClosedRegisterV4 (earlyDataSharedV4 K) T} {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
@@ -153,8 +128,6 @@ def ClosedExitsOverU74.toExports {K : ℕ} {T : ClosedThresholdsV4 (earlyDataSha
     ClosedGeometricExportsU74 S B :=
   ⟨choice, O.zero, O.stages, O.slim, O.edge, O.final, O.faces, O.rims⟩
 
-/-- **`Hrows` at a GIVEN cut choice `D`** (D74-18 revised): given the FDC04 facts at `D`, the
-revised exits over `D` exist. Removed item by item as the producers land. -/
 structure RemainingActualRowExitsU74 {K : ℕ} {T : ClosedThresholdsV4 (earlyDataSharedV4 K)}
     {R : ClosedRegisterV4 (earlyDataSharedV4 K) T} {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
@@ -162,7 +135,6 @@ structure RemainingActualRowExitsU74 {K : ℕ} {T : ClosedThresholdsV4 (earlyDat
     (D : ClosedCutChoice74 S B) : Prop where
   exits : ClosedFdcFacts74 D → Nonempty (ClosedExitsOverU74 D)
 
-/-- **Revised `closed_geometric_exports_of_rows74` at the explicit cut choice `D`**. -/
 theorem closed_geometric_exports_of_rowsU74 {K : ℕ}
     {T : ClosedThresholdsV4 (earlyDataSharedV4 K)}
     {R : ClosedRegisterV4 (earlyDataSharedV4 K) T} {W : CompactCarrier.{u}}
@@ -174,8 +146,6 @@ theorem closed_geometric_exports_of_rowsU74 {K : ℕ}
   obtain ⟨O⟩ := Hrows.exits Htail
   exact ⟨O.toExports, rfl⟩
 
-/-- **The closed route at the explicit choice `D`** from the revised development-stage records,
-with `J1` plugged in. -/
 theorem closed_rows_of_rowsU74 {K : ℕ} {T : ClosedThresholdsV4 (earlyDataSharedV4 K)}
     {R : ClosedRegisterV4 (earlyDataSharedV4 K) T} {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}

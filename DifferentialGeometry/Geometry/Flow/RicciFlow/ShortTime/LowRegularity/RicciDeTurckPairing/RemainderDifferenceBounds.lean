@@ -6,7 +6,7 @@ noncomputable section
 open Manifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 open DifferentialGeometry.Analysis (sq_add_sq_le_sq_add_of_nonneg)
 open DifferentialGeometry.Analysis.Spectral (ccTensorToHs deTurckLieTopOrderPairingFamily lieCorrectionZeroMixedConnection lieCorrectionZeroInsertion lieCorrectionZeroRiemann
@@ -15,7 +15,7 @@ open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 open DifferentialGeometry.Analysis.Sobolev (covariantJetNormSq
   covariantJetNormSq_add_le covariantJetNormSq_smul)
-open DifferentialGeometry.PDE.DeTurck.RicciLinearization
+open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
 
 variable
@@ -776,6 +776,6 @@ theorem exists_ricciDeTurckLowOrderDifference_covariantJetNormSq_bound
       simpa only [covariantJetNormSq, Nat.reduceAdd] using hpoint t ht)
   simpa only [covariantJetNormSq, ricciDeTurckLowOrderDifference, Φ, S, Btot, Nat.reduceAdd] using hpath
 
-end DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 end

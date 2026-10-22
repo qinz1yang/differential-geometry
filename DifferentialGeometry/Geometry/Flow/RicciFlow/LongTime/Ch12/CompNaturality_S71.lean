@@ -3,24 +3,15 @@ import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
 
 set_option autoImplicit false
 
-/-!
-# CH12-S71 / G2: naturality of `metricDerivNorm` under the restriction of a partial diffeomorphism
-
-`fixedDomainPullbackMetric` / `metricDerivNorm_fixedDomainPullback` (FixedDomain.lean) are stated for a
-global diffeomorphism `e : M ≃ₘ N`.  Here the same statements for a `PartialDiffeomorph Φ` and an open
-`U ⊆ Φ.source`, via `toOpensDiffeo Φ hU : U ≃ₘ Φ '' U` (same proof, the diffeomorphism being replaced).
-Then the two pull-back identities (E1, E2) of `CompGeometry_S60` for `Φ`.
--/
-
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open Set TopologicalSpace
 open scoped Manifold ContDiff
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -37,12 +28,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {N : Type*} [TopologicalSpace N] [ChartedSpace G N] [IsManifold J ∞ N]
   [T2Space N] [SigmaCompactSpace N]
 
-/-- the image `Φ '' U` as an `Opens`. -/
 abbrev partialImage_S71 (Φ : PartialDiffeomorph I J M N (∞ : WithTop ℕ∞)) (U : Opens M)
     (hU : (U : Set M) ⊆ Φ.source) : Opens N :=
   ⟨(Φ : M → N) '' (U : Set M), DifferentialGeometry.image_opens_isOpen Φ hU⟩
 
-/-- the pull-back, under `Φ|_U`, of a metric on an open `W ⊇ Φ '' U`: a metric on `↥U`. -/
 def localPullbackMetric_S71 (Φ : PartialDiffeomorph I J M N (∞ : WithTop ℕ∞)) (U : Opens M)
     (hU : (U : Set M) ⊆ Φ.source) (W : Opens N) (hW : (Φ : M → N) '' (U : Set M) ⊆ W)
     (g : SmoothRiemannianMetric J W) : SmoothRiemannianMetric I U :=
@@ -72,8 +61,6 @@ theorem localPullbackMetric_inner_S71
   exact (hpull.trans hrestrict).trans (congrArg₂
     (fun V Z : F => g.inner ⟨Φ x, hW ⟨x, x.2, rfl⟩⟩ V Z) (hd v) (hd w))
 
-/-- **Naturality of `metricDerivNorm` under `Φ|_U : U ≃ₘ Φ '' U`** (local version of
-`metricDerivNorm_fixedDomainPullback`). -/
 theorem metricDerivNorm_localPullback_S71
     (Φ : PartialDiffeomorph I J M N (∞ : WithTop ℕ∞)) (U : Opens M)
     (hU : (U : Set M) ⊆ Φ.source) (W : Opens N) (hW : (Φ : M → N) '' (U : Set M) ⊆ W)
@@ -108,4 +95,4 @@ theorem metricDerivNorm_localPullback_S71
 
 end Local
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

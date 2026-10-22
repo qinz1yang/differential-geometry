@@ -24,7 +24,6 @@ theorem fderiv_saddle_band_apply_vertical (c s : ℝ) (z : ℝ × ℝ) :
     neg_apply, ContinuousLinearMap.coe_fst', ContinuousLinearMap.coe_snd', smul_eq_mul]
   ring
 
-
 noncomputable def saddleBandChart {s : ℝ} (hs : 0 < s) :
     (ℝ × ℝ) ≃ₘ[ℝ] EuclideanSpace ℝ (Fin 2) :=
   (Diffeomorph.fiberwiseSmul (E := ℝ)
@@ -217,7 +216,6 @@ theorem exists_saddleBandLevelCurve_subset_open (s : ℝ) {U : Set (ℝ × ℝ)}
   · have hneg := hm.2
     simpa only [V, f, saddleBandLevelCurve, mem_preimage, one_mul, neg_mul, neg_one_mul] using hneg
   · exact hm.1
-
 
 theorem exists_isCompact_saddleBandLevelCurve_subset_open {s : ℝ} (hs : 0 ≤ s)
     {U : Set (ℝ × ℝ)} (hU : IsOpen U) (hzero : (0, 0) ∈ U) :
@@ -534,7 +532,6 @@ theorem mem_rectangle_of_saddle_band_height_le {s τ h ρ : ℝ} {z : ℝ × ℝ
   have htop : Real.sqrt (2 * (τ + s * z.1 ^ 2) / (1 - z.1 ^ 2)) ≤ ρ := by
     simpa only [saddleBandLevelCurve, one_mul] using hupper.2.2
   exact ⟨hupper.1, abs_le.mp ((Real.abs_le_sqrt hsq).trans htop)⟩
-
 
 theorem isCompact_saddle_band_graph_strip {s h a b : ℝ}
     (hh1 : h < 1) :

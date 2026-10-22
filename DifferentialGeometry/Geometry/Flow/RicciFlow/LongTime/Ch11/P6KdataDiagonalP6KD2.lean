@@ -1,35 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6GapWireKP6WR
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6CwsUniformP6SN
 
-/-!
-# K 数据供给端的 diagonal 阈值：P5L late supply ⇒ SEPTN (CWS) diagonal 包（S-CH11-KDIAG G1，后缀 `_P6KD2`）
-
-SEPTN G3 `cws_uniform_of_diagonal_P6SN` / `hnotK_of_diagonal_cws_P6SN` 的 diagonal 序列
-`Cb Rn ζ δ₀ : ℕ → ℝ`、`m₀ : ℕ → ℕ`（**只依赖 `(Ctime, n)`，先于任何 K 数据**）要求 K 数据满足
-`accuracy ≤ ζ n`、`Rn n ≤ modelRadius`、`m₀ n ≤ modelOrder`、`late delta ≤ δ₀ n`、
-`max (Q n) 1 ≤ Cb n·scale`（出生尺度）、`1 ≤ a₀·scale`。现有 K 层 producer
-（`exists_lateKdata_of_P5L_antitone_P6M3` / `exists_lateThr_free_P6WR`）只给 `1/(n+1)`、`n+1`、`n+2`
-的**固定**档。
-本文件把它参数化（**INTEGRATION-ONLY**：证明体 = `exists_lateThr_free_P6WR` 的逐项改参，无新数学）：
-* **`exists_lateThr_free_diag_P6KD2`**：P5L 形供给 `hP5L`（对 `D ζ' m` 一致，
-  `∀ D ζ' m, ∃ T, ∀ k, …`，history 族 `H`）+ `hδq` + `hρa`（antitone）+ 任意标度目标序列 `S n ≥ 1`、
-  任意正序列 `ζ δ₀`、任意 `Rn m₀`
-  ⇒ **与 history 子列 `ind` 无关**的阈值 `Tmin`：`T₀ ≥ Tmin` 且任一 `ind`，`K n := H (ind n)` 上有 late
-  records，`hcanK`、`accuracy ≤ ζ n`、`Rn n ≤ modelRadius`、`m₀ n ≤ modelOrder`、`S n ≤ scale`、
-  `q.delta ≤ δ₀ n`（`T₀` 以后）。`1/(n+1)` 档是特例（见文件末 `example`）。
-* **`diagonalPack_of_lateKdata_P6KD2`**（adapter）：`S n := max (max (Q n) 1 / Cb n) a₀⁻¹`（`Cb n ≤ 1`
-  ⇒ `S n ≥ 1`）⇒ diagonal 出生尺度 `max (Q n) 1 ≤ Cb n·scale` 与 `1 ≤ a₀·scale`（**∀ n**，不是 eventually；
-  `a₀ > 0` 给定）。conjunct 顺序 = `hnotK_of_diagonal_cws_P6SN` 的 K 层 binder
-  `hcanK hδF hacc hrad hord hbirth hbirthA`。
-* **`hnotK_of_P5L_diagonal_P6KD2`**（consumer）：`c` 取自 `hnotK_of_diagonal_cws_P6SN`；对每个 `Ctime = C`，
-  P5L 供给 + `hδq` + antitone + 全 records + 序列 `ind`、`Q` + `hslabK`（`Q n` 为 `Ctime` 的事件导数阈值）
-  ⇒ `∃ Tmin, ∀ T₀ ≥ Tmin, ∃ p recordsK`，对任意 `j t yG R`，(SEP′) `hsep`（`η := c`）⇒
-  cap-window 迹不存在（`hnotK`）。`a₀`、`hHI` 由 `exists_initialHI_P6WR` 供给。
-**显式假设（PROVISIONAL 面）**：`hP5L`（S14 P5L late records 供给）、`hδq`、`hanti`、全 records
-`CutoffRecords_C11S`、`hslabK`（`Q` 的事件导数阈值，chain 侧 `eventSlabsDerivative_qcanSup_P6WR`）、
-(SEP′) `hsep`（selection 侧）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -38,11 +9,10 @@ open Set Filter
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold NNReal Topology ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- **K 层 late 数据的 diagonal 参数化，ind 无关阈值（`_P6KD2`）**：见文件头。 -/
 theorem exists_lateThr_free_diag_P6KD2 {H : ℕ → RetainedCoreHistory.{u}} {q : CutoffParameters}
     (S Rn ζ δ₀ : ℕ → ℝ) (m₀ : ℕ → ℕ) (hS1 : ∀ n, 1 ≤ S n) (hζ : ∀ n, 0 < ζ n)
     (hδ₀ : ∀ n, 0 < δ₀ n)
@@ -51,7 +21,7 @@ theorem exists_lateThr_free_diag_P6KD2 {H : ℕ → RetainedCoreHistory.{u}} {q 
       p.recenterConstant = q.recenterConstant ∧ D ≤ p.modelRadius ∧ p.modelAccuracy ≤ ε ∧
       m ≤ p.modelOrder ∧ ∃ records : ∀ i : Fin (H k).eventCount, T ≤ (H k).time i.succ →
         GeometricCutoffRecord (H k).toHistory i p,
-      ∀ i hi b, GC.LongTime.Ch11.linkedCanonicalWindow_C11E ((records i hi).static b))
+      ∀ i hi b, DifferentialGeometry.RicciFlow.LongTime.linkedCanonicalWindow_C11E ((records i hi).static b))
     (hδq : Tendsto q.delta atTop (𝓝 0)) (hρa : AntitoneOn q.neckRadius (Ici 0)) :
     ∃ Tmin : ℕ → ℝ, ∀ T₀ : ℕ → ℝ, (∀ n, Tmin n ≤ T₀ n) → ∀ ind : ℕ → ℕ,
       ∃ (p : ℕ → CutoffParameters)
@@ -89,7 +59,7 @@ theorem exists_lateThr_free_diag_P6KD2 {H : ℕ → RetainedCoreHistory.{u}} {q 
   have hle3 : ∀ n s, T₀ n ≤ s → Tρ n ≤ s := fun n s h =>
     (((le_max_right _ _).trans (le_max_right _ _)).trans (hT n)).trans h
   refine ⟨p, fun n i hi => records n i (hle1 n _ hi),
-    fun n i hi b => GC.LongTime.Ch11.linkedCanonicalWindow_hasCanonicalWindow_C11E _
+    fun n i hi b => DifferentialGeometry.RicciFlow.LongTime.linkedCanonicalWindow_hasCanonicalWindow_C11E _
       (hlink n i (hle1 n _ hi) b), hpacc, hprad, hpord, ?_, ?_⟩
   · intro n i hi b
     have hδs := hTδ n _ (hle2 n _ hi)
@@ -130,10 +100,6 @@ theorem exists_lateThr_free_diag_P6KD2 {H : ℕ → RetainedCoreHistory.{u}} {q 
   · intro n i hi
     exact (hTδ n _ (hle2 n _ hi)).trans (min_le_left _ _)
 
-/-- **adapter：P5L late supply ⇒ SEPTN diagonal 包的 K 层 binder（`_P6KD2`）**。给定 diagonal 序列
-`Cb Rn ζ δ₀ m₀`（`0 < Cb n ≤ 1/(n+1)²`、`ζ δ₀ > 0`）、`a₀ > 0`、阈值序列 `Q`：与 `ind` 无关的 `Tmin`，
-`T₀ ≥ Tmin` 后任一 `ind` 有 late records 满足 `hcanK hδF hacc hrad hord`（diagonal 档）、
-`hbirth : max (Q n) 1 ≤ Cb n·scale`、`hbirthA : 1 ≤ a₀·scale`（∀ n）。 -/
 theorem diagonalPack_of_lateKdata_P6KD2 {H : ℕ → RetainedCoreHistory.{u}} {q : CutoffParameters}
     (Cb Rn ζ δ₀ : ℕ → ℝ) (m₀ : ℕ → ℕ) (hCb : ∀ n : ℕ, 0 < Cb n ∧ Cb n ≤ 1 / ((n : ℝ) + 1) ^ 2)
     (hζ : ∀ n, 0 < ζ n) (hδ₀ : ∀ n, 0 < δ₀ n) {a₀ : ℝ} (ha₀ : 0 < a₀) (Q : ℕ → ℝ)
@@ -142,7 +108,7 @@ theorem diagonalPack_of_lateKdata_P6KD2 {H : ℕ → RetainedCoreHistory.{u}} {q
       p.recenterConstant = q.recenterConstant ∧ D ≤ p.modelRadius ∧ p.modelAccuracy ≤ ε ∧
       m ≤ p.modelOrder ∧ ∃ records : ∀ i : Fin (H k).eventCount, T ≤ (H k).time i.succ →
         GeometricCutoffRecord (H k).toHistory i p,
-      ∀ i hi b, GC.LongTime.Ch11.linkedCanonicalWindow_C11E ((records i hi).static b))
+      ∀ i hi b, DifferentialGeometry.RicciFlow.LongTime.linkedCanonicalWindow_C11E ((records i hi).static b))
     (hδq : Tendsto q.delta atTop (𝓝 0)) (hρa : AntitoneOn q.neckRadius (Ici 0)) :
     ∃ Tmin : ℕ → ℝ, ∀ T₀ : ℕ → ℝ, (∀ n, Tmin n ≤ T₀ n) → ∀ ind : ℕ → ℕ,
       ∃ (p : ℕ → CutoffParameters)
@@ -177,16 +143,12 @@ theorem diagonalPack_of_lateKdata_P6KD2 {H : ℕ → RetainedCoreHistory.{u}} {q
     calc (1 : ℝ) = a₀ * a₀⁻¹ := (mul_inv_cancel₀ ha₀.ne').symm
       _ ≤ a₀ * ((recordsK n i hi).static b).neck.scale := mul_le_mul_of_nonneg_left h2 ha₀.le
 
-/-- **consumer：P5L supply + (SEP′) ⇒ `hnotK`（`_P6KD2`）**。`c` 与 diagonal 序列取自
-`hnotK_of_diagonal_cws_P6SN`；K 层 `hcanK hδF hacc hrad hord hbirth hbirthA` 全由
-`diagonalPack_of_lateKdata_P6KD2`（`H := F.tower.history`，`pF := q`）供给，`a₀ hHI` 由
-`exists_initialHI_P6WR`。残余显式义务：`hP5L hδq hanti records`、`hslabK`、(SEP′) `hsep`。 -/
 theorem hnotK_of_P5L_diagonal_P6KD2 :
     ∃ c : ℝ, 0 < c ∧ ∀ C : ℝ≥0, ∀ {P : OrientedThreeStage.{u}} {g : P.Metric}
-      {F : GC.Interface.RawSurgery P g} {q : CutoffParameters},
+      {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters},
       AntitoneOn q.neckRadius (Ici 0) →
-      GC.LongTime.Ch11.LateLinkedRecordsSupply_C11E F q → Tendsto q.delta atTop (𝓝 0) →
-      GC.LongTime.Ch11.CutoffRecords_C11S F q →
+      DifferentialGeometry.RicciFlow.LongTime.LateLinkedRecordsSupply_C11E F q → Tendsto q.delta atTop (𝓝 0) →
+      DifferentialGeometry.RicciFlow.LongTime.CutoffRecords_C11S F q →
       ∀ (ind : ℕ → ℕ) (Q : ℕ → ℝ),
       (∀ n, (F.tower.history (ind n)).EventSlabsDerivative C (Q n)
         (Fin.last (F.tower.history (ind n)).eventCount)) →
@@ -232,27 +194,4 @@ theorem hnotK_of_P5L_diagonal_P6KD2 :
     (fun n i => records (ind n) i) (a₀ := a₀) (fun n x => hHI (ind n) x) hcan hδF hacc hrad hord
     hslab hbirth hbirthA hRn' hsep
 
-/-- consumer（`exists_lateThr_free_diag_P6KD2`）：固定档（`Rn n = n+1`、`ζ n = δ₀ n = 1/(n+1)`、
-`m₀ n = n+2`）恰是 `exists_lateThr_free_P6WR`（`H := F.tower.history`，`hP5L` 展开）。 -/
-example {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
-    {q : CutoffParameters} (S : ℕ → ℝ) (hS1 : ∀ n, 1 ≤ S n)
-    (hP5L : GC.LongTime.Ch11.LateLinkedRecordsSupply_C11E F q)
-    (hδq : Tendsto q.delta atTop (𝓝 0)) (hρa : AntitoneOn q.neckRadius (Ici 0)) :
-    ∃ Tmin : ℕ → ℝ, ∀ T₀ : ℕ → ℝ, (∀ n, Tmin n ≤ T₀ n) → ∀ ind : ℕ → ℕ,
-      ∃ (p : ℕ → CutoffParameters)
-        (recordsK : ∀ n (i : Fin (F.tower.history (ind n)).eventCount),
-          T₀ n ≤ (F.tower.history (ind n)).time i.succ →
-          GeometricCutoffRecord (F.tower.history (ind n)).toHistory i (p n)),
-        (∀ n i hi b, ((recordsK n i hi).static b).hasCanonicalWindow) ∧
-        (∀ n : ℕ, (p n).modelAccuracy ≤ 1 / ((n : ℝ) + 1)) ∧
-        (∀ n : ℕ, (n : ℝ) + 1 ≤ (p n).modelRadius) ∧
-        (∀ n : ℕ, n + 2 ≤ (p n).modelOrder) ∧
-        (∀ (n : ℕ) i hi b, S n ≤ ((recordsK n i hi).static b).neck.scale) ∧
-        (∀ n (i : Fin (F.tower.history (ind n)).eventCount),
-          T₀ n ≤ (F.tower.history (ind n)).time i.succ →
-          q.delta ((F.tower.history (ind n)).time i.succ) ≤ 1 / ((n : ℝ) + 1)) :=
-  exists_lateThr_free_diag_P6KD2 (H := F.tower.history) S (fun n => (n : ℝ) + 1)
-    (fun n => 1 / ((n : ℝ) + 1)) (fun n => 1 / ((n : ℝ) + 1)) (fun n => n + 2) hS1
-    (fun n => by positivity) (fun n => by positivity) hP5L hδq hρa
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

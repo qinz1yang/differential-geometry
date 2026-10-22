@@ -11,8 +11,6 @@ open scoped Topology ContDiff Convolution NNReal RealInnerProductSpace
 
 namespace DifferentialGeometry.Analysis
 
-
-/-- The literal annular error in the Laplacian of the cutoff logarithm. -/
 def cutoffLogError (χ : ℂ → ℝ) (z : ℂ) : ℝ :=
   -(2 * Real.pi)⁻¹ * (Real.log ‖z‖ * Laplacian.laplacian χ z +
     2 * (‖z‖ ^ 2)⁻¹ * fderiv ℝ χ z z)
@@ -130,8 +128,6 @@ private theorem cutoffLogError_as_partials {χ : ℂ → ℝ}
   simp [real_inner_eq_re_inner]
   ring
 
-/-- The actual cutoff logarithm has a delta source and its explicitly computed
-smooth cutoff error. Both displayed scalar integrands are proved integrable. -/
 theorem integrable_and_integral_truncatedLogKernel_laplacian_test
     {χ φ : ℂ → ℝ} (hχ : ContDiff ℝ ∞ χ) (hcχ : HasCompactSupport χ)
     (hχone : χ =ᶠ[𝓝 (0 : ℂ)] fun _ => (1 : ℝ))
@@ -214,8 +210,6 @@ section Banach
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- The potential is the literal Bochner convolution of the already constructed
-cutoff kernel and the actual density. -/
 def cutoffLogPotential (χ : ℂ → ℝ) (f : ℂ → F) : ℂ → F :=
   truncatedLogKernel χ ⋆[ContinuousLinearMap.lsmul ℝ ℝ, volume] f
 
@@ -265,8 +259,6 @@ private theorem laplacian_translate (φ : ℂ → ℝ) (w y : ℂ) :
     Laplacian.laplacian (fun z => φ (z + w)) y = Laplacian.laplacian φ (y + w) := by
   simp only [laplacian_eq_iteratedFDeriv_stdOrthonormalBasis, iteratedFDeriv_comp_add_right]
 
-/-- Actual translation and Bochner Fubini transfer the proved scalar kernel
-identity to this same potential. No weak Poisson equation is supplied as data. -/
 theorem weak_laplacian_cutoffLogPotential
     {χ : ℂ → ℝ} (hχ : ContDiff ℝ ∞ χ) (hcχ : HasCompactSupport χ)
     (hχone : χ =ᶠ[𝓝 (0 : ℂ)] fun _ => (1 : ℝ))
@@ -322,8 +314,6 @@ theorem weak_laplacian_cutoffLogPotential
       simp only [smul_add, smul_neg]
       rw [integral_add hneg he.1, integral_neg]
 
-/-- The compact literal logarithmic convolution gains two derivatives from
-its proved weak equation and the existing Banach-valued Poisson engine. -/
 theorem contDiff_two_cutoffLogPotential
     {χ : ℂ → ℝ} (hχ : ContDiff ℝ ∞ χ) (hcχ : HasCompactSupport χ)
     (hχone : χ =ᶠ[𝓝 (0 : ℂ)] fun _ => (1 : ℝ))
@@ -356,8 +346,6 @@ theorem contDiff_two_cutoffLogPotential
     (fun φ hφ hcφ => weak_laplacian_cutoffLogPotential hχ hcχ hχone hfc hcf φ hφ hcφ)
     hα hHolder
 
-/-- A concrete smooth bump produces the cutoff, including the prescribed
-region where the original logarithmic kernel is unchanged. -/
 theorem exists_cutoff_contDiff_two_potential
     {f : ℂ → F} (hcf : HasCompactSupport f) {α K : ℝ≥0}
     (hf : HolderWith K α f) (hα : 0 < α) (hα1 : α ≤ 1) {L : ℝ} (hL : 0 < L) :

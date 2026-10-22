@@ -4,7 +4,6 @@ import Mathlib.Tactic.Linarith
 
 set_option autoImplicit false
 
-
 open Set Filter Metric Topology
 
 namespace Metric

@@ -1,4 +1,12 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.CostDefs
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryRestriction
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.Defs
+import DifferentialGeometry.Analysis.Calculus.Manifold.AbsolutelyContinuous
+import DifferentialGeometry.Analysis.Integration.Integral.LowerBounded
+import Mathlib.Analysis.SpecialFunctions.Sqrt
+import Mathlib.Algebra.BigOperators.WithTop
+import DifferentialGeometry.Topology.Order.InfimumAddition
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.AbsoluteContinuity
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.Basic
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.FiniteJointAction
 import Mathlib.Algebra.BigOperators.Fin
 
@@ -6,11 +14,11 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 open Set Filter _root_.MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman
 open scoped _root_.Manifold ContDiff _root_.Topology BigOperators Interval
 
 universe u uP
@@ -80,9 +88,6 @@ instance actualPieceT2 (k) : T2Space (ActualPieceCarrier H first last j e W k) :
 
 end Carrier
 
-/-- Reindex one joint family through the actual ordinary, survivor, and tail
-flows. Only the actual tail upper clock varies; its action split holds for every
-parameter and every terminal clock. -/
 theorem interleaved_actual_flow_joint_families
     {P : Type uP} [NormedAddCommGroup P] [NormedSpace ℝ P]
     (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) {N : ℕ}
@@ -250,4 +255,4 @@ theorem interleaved_actual_flow_joint_families
     simpa only [Fintype.sum_sum_type, Fin.sum_univ_one, hAO, hAS, hAT,
       ← add_assoc] using hsplit
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

@@ -1,20 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.EdgeSourceSlabDiskBundle
 import DifferentialGeometry.Topology.Ehresmann.SideBoundaryIntervalPreserving
 
-/-!
-# LFR28: the actual source slab bundle with an `H`-preserving trivialization (one index)
-
-`edgeSourceSlab_disk_bundle_of_model_Hpreserving`: Row-A (`edgeSourceSlab_disk_bundle_of_model`,
-same hypotheses) whose trivialization `Θ'` moreover preserves `H` near the side boundary
-(`H (Θ' (z, t)) = H z` when `4Δ - H z < r'`) and is the restriction of a smooth flow `D` of an open
-`U ⊆ O` that translates `f` on `{f = 0, H ≤ 4Δ + r'}` (also beyond the side boundary) and
-preserves `H` on `{|H - 4Δ| < r'}` (`exists_sideBoundary_interval_trivialization_preserving`,
-applied to `P = f`, `B = 4Δ - H` on `O` with the regularity of the whole slab from B3 and the
-vector conditions). This is the trivialization side (R2) of the rim-product clause of lane
-ASM-L1b: the end disks are the slices `t = a, b`, and near the rim the handle is a product in
-`(z, t)`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -33,7 +19,6 @@ local notation "E2" => EuclideanSpace ℝ (Fin 2)
 
 attribute [local instance] Handle.closedCellChartedSpaceSucc Handle.closedCellIsManifold
 
-/-- **LFR28.1 on the actual source slab (one index), `H`-preserving trivialization.** -/
 theorem edgeSourceSlab_disk_bundle_of_model_Hpreserving
     {S : Type} [MetricSpace S] [ChartedSpace E2 S] [IsManifold (𝓡 2) ∞ S]
     [LocallyCompactSpace S] [SecondCountableTopology S]

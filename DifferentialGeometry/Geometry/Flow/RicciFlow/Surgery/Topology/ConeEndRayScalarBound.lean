@@ -8,10 +8,10 @@ noncomputable section
 open Filter Set
 open scoped Topology Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -159,7 +159,6 @@ private theorem eventually_ray_scalar_le_of_product_bounds
       exact le_of_mul_le_mul_right this hpos
     exact hC.trans (mul_le_mul_of_nonneg_right (le_max_right _ _) hRpos)
 
-
 theorem exists_punctured_cone_end_of_spatial_necks_with_ray_scalar_bound
     {M : Type u} [MetricSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
     (metric : SmoothRiemannianMetric I3 M)
@@ -281,4 +280,4 @@ theorem exists_punctured_cone_end_of_spatial_necks_with_ray_scalar_bound
       simpa only [metricScalarAt_restrictOpen, hux, hxdist] using hlower n)
     hcone
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

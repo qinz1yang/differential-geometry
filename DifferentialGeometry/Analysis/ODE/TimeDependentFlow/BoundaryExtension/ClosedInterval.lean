@@ -1,6 +1,5 @@
 import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothDependence.GlobalClosedManifold
 
-
 namespace DifferentialGeometry.Analysis.ODE
 
 open Set Function Bundle

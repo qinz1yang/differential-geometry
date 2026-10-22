@@ -295,11 +295,6 @@ private theorem arc_chart_boundary_eq (d u : C(closedDisk, M))
   exact (congrArg (diskExtension d) (e.toPartialEquiv.left_inv (hsrc hw))).trans
     (hboundary w (by simpa only [Metric.mem_sphere, dist_zero_right] using hwnorm))
 
-/-- Recenter the same regular replacement fold at every real point in a
-smaller fixed interval. No new filling, phase, disk diffeomorphism, or minimizing
-disk is chosen. Positive source dilation leaves the actual unit conormal
-unchanged, so the center-only shortening obstruction gives cancellation along
-this entire arc in the original chart. -/
 theorem IsMorreyDisk.sourceChart_replacement_conormal_sum_eq_zero_on_arc
     {g : SmoothRiemannianMetric 𝓘(ℝ, E) M} {γ : freeLoop M} {u : C(closedDisk, M)}
     (hu : IsMorreyDisk g γ u) (d qAlt : C(closedDisk, M)) {L C : ℝ≥0}

@@ -4,24 +4,15 @@ import DifferentialGeometry.Geometry.Metric.Comparison.IntrinsicBallImage
 
 set_option autoImplicit false
 
-/-! # CH12-S90 G1: order-0 metric closeness ⇒ ball covering
-
-* `pullback_inner_ge_of_ckErr_S90`: `ckErr_S45 H g' c f 0 p < δ` gives the lower half
-  `(1 - δ) h ≤ c f^*g'` (the upper half is `pullback_inner_le_of_ckErr_S49`);
-* `exists_partialDiffeomorph_of_lower_S90`: smooth + injective on open `U` with `(1-δ) h ≤ f^*G`
-  (`δ < 1`) is the underlying map of a `PartialDiffeomorph` with source `U`;
-* `ball_cover_of_lower_S90`: if moreover the closed `h`-ball `B̄(base, R)` lies in `U`, then
-  `B_G(f q, A) ⊆ f '' B̄(base, R)` whenever `q ∈ B(base, r)` and `A/√(1-δ) + r < R`. -/
-
 noncomputable section
 open Set DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Tensor.RSTensor DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open Manifold GC.LongTime
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open Manifold DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 theorem pullback_inner_ge_of_ckErr_S90 (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
@@ -76,7 +67,6 @@ theorem exists_partialDiffeomorph_of_lower_S90 (H : FiniteVolumeHyperbolicModel.
     DifferentialGeometry.Topology.Manifold.exists_partialDiffeomorph_of_injOn U.isOpen hloc hinj
   exact ⟨Φ, hs, hΦ⟩
 
-/-- Ball covering for a near-isometric (lower bound only) injective smooth map. -/
 theorem ball_cover_of_lower_S90 (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
     [TopologicalSpace N] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N] [IsManifold (𝓡 3) ∞ N]
     [T3Space N] (G : SmoothRiemannianMetric (𝓡 3) N) (f : H.Carrier → N)
@@ -115,4 +105,4 @@ theorem ball_cover_of_lower_S90 (H : FiniteVolumeHyperbolicModel.{u}) {N : Type 
   rw [hΦ] at key
   exact key
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

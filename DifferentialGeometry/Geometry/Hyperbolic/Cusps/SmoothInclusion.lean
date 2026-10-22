@@ -26,7 +26,6 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E₃ H} [I.B
     Curvature.metricRm04StandardAt g x X Y Y X =
       κ * (g.inner x X X * g.inner x Y Y - g.inner x X Y * g.inner x X Y))
 
-
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem exists_normalizedUniversalCoverCuspPartialDiffeomorph :

@@ -1,20 +1,6 @@
 import DifferentialGeometry.Topology.Collar.VerticalChart
 import DifferentialGeometry.Topology.Morse.LevelSetInclusion
 
-/-!
-# Regular levels crossed once by a vertical chart (F-e, E4 for the Morse level structure)
-
-`nonempty_diffeomorph_levelSet_of_vertical_chart`: for a smooth function `f` on a boundaryless
-manifold modelled on `MorseModel (m + 1)`, the regular level `f⁻¹(c)` with the regular-level
-structure of the Morse library is smoothly diffeomorphic to the compact base `S` (dimension `m`)
-of any `C^k` vertical chart `j : S × (a, b) → M` along which `f` strictly increases, whose vertical
-lines all meet the level and whose image contains the level.
-
-`mfderiv_ne_zero_of_deriv_vertical_pos`: positivity of the vertical derivative already makes
-`f` regular at the points of the chart, so the regularity hypothesis of the Morse library is
-available from the chart data (`not_isCriticalPointAt_of_vertical_chart`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -31,7 +17,6 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   {S : Type*} [TopologicalSpace S] [ChartedSpace G S]
 
-/-- A positive vertical derivative forces a nonzero differential. -/
 theorem mfderiv_ne_zero_of_deriv_vertical_pos {f : M → ℝ} {j : S × ℝ → M} {p : S × ℝ}
     (hf : MDifferentiableAt I 𝓘(ℝ, ℝ) f (j p))
     (hj : MDifferentiableAt (J.prod 𝓘(ℝ, ℝ)) I j p)
@@ -56,8 +41,6 @@ variable {m : ℕ} {H : Type} [TopologicalSpace H] {I : ModelWithCorners ℝ (Mo
 
 omit [I.Boundaryless] [IsManifold I ∞ M] [FiniteDimensional ℝ F] [J.Boundaryless]
   [IsManifold J ∞ S] in
-/-- Along a `C^k` vertical chart with positive vertical derivative whose image contains the level,
-the level is regular. -/
 theorem not_isCriticalPointAt_of_vertical_chart {f : M → ℝ} {c : ℝ}
     (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {k : ℕ} (hk : 1 ≤ k) {a b : ℝ} {j : S × ℝ → M}
     (hj : ContMDiffOn (J.prod 𝓘(ℝ, ℝ)) I k j (univ ×ˢ Ioo a b))
@@ -72,11 +55,6 @@ theorem not_isCriticalPointAt_of_vertical_chart {f : M → ℝ} {c : ℝ}
   exact mfderiv_ne_zero_of_deriv_vertical_pos ((hf (j p)).mdifferentiableAt (by simp)) hjd
     (hvert p.1 p.2 hp.2) hcrit
 
-/-- **E4 for the regular-level structure.** The regular level `f⁻¹(c)` of a smooth function on a
-boundaryless manifold modelled on `MorseModel (m + 1)`, with the structure of the Morse library, is
-smoothly diffeomorphic to the compact base `S` (`dim S = m`) of a `C^k` vertical chart `j` along
-which `f` strictly increases, provided every vertical line meets the level and the level lies in
-the image of `S × (a, b)`. -/
 theorem nonempty_diffeomorph_levelSet_of_vertical_chart [Nonempty S] [CompactSpace S]
     [T2Space S] (hdim : Module.finrank ℝ F = m) {f : M → ℝ} {c : ℝ}
     (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (hreg : ∀ x : M, f x = c → ¬ IsCriticalPointAt I f x)

@@ -7,26 +7,16 @@ open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology Set
-open Manifold GC.LongTime
+open DifferentialGeometry.RicciFlow.Surgery.Topology Set
+open Manifold DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff ENNReal
 
 universe u
 
-namespace GC.LongTime.Ch12
-
-/-! CH12-O20 G1: the dyadic assembly of HPI03 (blueprint HPI03, sheet-H3H5 S8 v2).
-
-From a one-step contract `hstep` (frozen in `[FROZEN v2] CH12-O20`; it packages
-hLTF04 + β_w + S7 + S1 + CX3 for one dyadic window, see the HANDOVER) we build the
-discrete H3 data `f_j, E_j, η_j, ρ_j, ν_j` consumed by CX5.  The request list
-`n ↦ (ε, R, k) = (1/(n+1), n+1, n)` is fixed before the base time `T`; at window `j`
-we use the strongest request `ν j = Nat.findGreatest (Th · ≤ 2^j T) j` whose
-threshold has been passed.  The maps are produced by recursion along the dyadic
-times, the state being a map at time `2^j T` satisfying the inline `Good` invariant. -/
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 theorem hpi03_discrete_of_step_O20 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) (wstar a : ℝ)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) (wstar a : ℝ)
     (hstep : ∃ β : ℝ → ℝ, (∀ t, 0 < β t) ∧
       (∃ T₀ : ℝ, 0 < T₀ ∧ ∀ t : ℝ, T₀ ≤ t →
         ∃ g₀ : H.Carrier → (postStage F.observation t).Carrier,
@@ -209,4 +199,4 @@ theorem hpi03_discrete_of_step_O20 {P : OrientedThreeStage.{u}} {g : P.Metric}
   rw [← hst j]
   exact e2.symm
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

@@ -15,12 +15,12 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature (RealTimeInterval)
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology (ThreeSpace)
+open DifferentialGeometry.RicciFlow.Surgery.Topology (ThreeSpace)
 open DifferentialGeometry.Topology.SphereSeparation (AxialInterval axialZero sliceImage)
-open KappaSolutions (SpatialNeckSphere SpatialNeckWitness SpatialNeckSideData)
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions (SpatialNeckSphere SpatialNeckWitness SpatialNeckSideData)
 
 private local instance neckSphereDimension :
     Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
@@ -59,7 +59,7 @@ theorem bicollar_zero_sides_eq_of_centralSphere_eq (nk : StrongNeck S eps v t)
 
 end StrongNeck
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 end
 
@@ -71,15 +71,15 @@ open scoped Manifold ContDiff Topology NNReal
 open private side_data_of_oriented
   from DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SpatialNeckOrderedSides
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
-open Geometry.Curvature (RealTimeInterval)
-open Surgery.Topology (ThreeSpace)
+open DifferentialGeometry.Geometry.Curvature (RealTimeInterval)
+open DifferentialGeometry.RicciFlow.Surgery.Topology (ThreeSpace)
 open DifferentialGeometry.Topology.SphereSeparation (axialZero IsAxiallyOriented)
 open KappaSolutions (SpatialNeckWitness SpatialNeckSideData spatialNeckControlEpsilon
   spatialNeckControlEpsilon_pos spatialNeckScale spatialNeckScale_pos spatialNeckBuffer
   spatialNeckCentralPoint cylinderAxialScale cylinderAxialScale_central spatialNeckReflection_val)
-open Geometry.Topology (busemann)
+open DifferentialGeometry.Geometry.Topology (busemann)
 
 universe u
 
@@ -285,6 +285,6 @@ theorem exists_localCapOfCompactSide_outer_radius :
     exact (htri.trans (add_le_add (le_refl (dist p v)) (hd.trans hCdle))).trans
       (le_add_of_nonneg_right (Metric.diam_nonneg (s := {z : M | busemann c z ≤ 0})))
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 end

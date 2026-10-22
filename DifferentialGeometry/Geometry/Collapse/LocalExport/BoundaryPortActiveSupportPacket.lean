@@ -13,17 +13,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryReplacementStr
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortBlockBudgets
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortRawAlignment
 
-/-!
-# Boundary port (lane B-PORT-A): ActualActiveSupportPacket (circle-stage closure)
-
-GENERATED from `DifferentialGeometry/Geometry/Fibration/ActualActiveSupportPacket.lean` by
-`build-logs/scratch/B-PORT-A/gen_circle.py` (engine `portlib2.py`); do
-not edit by hand, re-run the script. Closed family → boundary family (`LocalPacketsOnB` /
-`LocalPacketsOnBF`, complete σ-compact carrier, regional `…On` families, ACTIVE edge `edgeB`); every
-ported declaration `x` ↦ `x_BAUGP` (namespaced `T.m` ↦ `TOn.m_BAUGP`). Substitution table and
-failure points: `build-logs/resume/state-B-PORT-A.md`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -31,7 +20,7 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Analysis
 
@@ -51,13 +40,11 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {N C : X → Type} [∀ a, MetricSpace (N a)] [∀ a, ChartedSpace E3 (N a)]
   [∀ a, MetricSpace (C a)] {o : ∀ a, C a} {δ εr e T V : ℝ} {U₁ U₂ : Set X}
 
-/-- The zero centres whose LC31 cutoff support meets `B(p, ℓρ(p))`. -/
 def zeroMeetingList_BAUGP (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (p : X)
     (ℓ : ℝ) : Set X :=
   {k | ∃ hk : k ∈ Z.centres, (tsupport (fun y => Calculus.annularCutoff Calculus.cutoffProfile
     ((Z.zero k hk).radial y)) ∩ ball p (ℓ * ρ p)).Nonempty}
 
-/-- At most one zero support meets `B(p, ℓρ(p))` (FC09 from slow variation). -/
 theorem ncard_zeroMeetingList_le_one_BAUGP
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) {Λ : NNReal}
     (hρL : LipschitzWith Λ ρ) (he : e < 1 / 40) (hT : 0 < T) (p : X) {ℓ : ℝ} (hℓ : 0 < ℓ)
@@ -81,35 +68,24 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
   {vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
 
-/-- The model metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricNA_C14KA_BAUGP
     (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPackets`, as a named local instance. -/
 local instance instChartedNA_C14KA_BAUGP
     (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricCA_C14KA_BAUGP
     (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- **FC07's LC87 input packet** on `LocalChartPackets`, at the comparison ball `B(p, 10ρ(p))`:
-1. the number of ALL active supports (circle, slim, edge, zero) meeting it is at most the numerical
-   `fc07ActiveBound` (independent of `Δ`, noncollapse and the number of charts);
-2. FC12 for every meeting circle support (smooth domain `B(j, 200ρ(j))`);
-3. FC12 for every meeting slim support, with its original coordinate smooth on its domain;
-4. FC12 for every meeting edge support (packet (iv));
-5. FC09/FC13 for the zero supports of `P.zero`: at most one meets, and then the ball lies in its
-   buffered shell with the original radial function smooth on an open neighbourhood. -/
 theorem fc07_input_packet_BAUGP
     (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
@@ -192,6 +168,5 @@ theorem fc07_input_packet_BAUGP
     exact hzero.1 k₁ hk₁ k₂ hk₂ h₁ h₂
 
 end Packet
-
 
 end DifferentialGeometry.Geometry.Collapse

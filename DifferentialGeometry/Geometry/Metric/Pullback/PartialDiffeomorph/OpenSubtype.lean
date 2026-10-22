@@ -8,7 +8,6 @@ noncomputable section
 
 namespace DifferentialGeometry
 
-
 open Bundle
 open scoped Manifold ContDiff
 
@@ -46,7 +45,6 @@ theorem SmoothRiemannianMetric.restrictOpenInner_isVonNBounded
       {v : TangentSpace I x | g.restrictOpenInner (I := I) U x v v < 1} := by
   intro x
   exact g.isVonNBounded (x : M)
-
 
 variable [FiniteDimensional Real E]
 
@@ -126,7 +124,6 @@ theorem SmoothRiemannianMetric.restrictOpenInner_contMDiff
   filter_upwards with y
   rfl
 
-
 noncomputable def SmoothRiemannianMetric.restrictOpen
     (g : SmoothRiemannianMetric I M) (U : TopologicalSpace.Opens M)
     [T2Space U] :
@@ -153,7 +150,6 @@ theorem SmoothRiemannianMetric.restrictOpen_inner
     letI : IsManifold I ∞ U :=
       { U.instHasGroupoid (contDiffGroupoid ∞ I) with }
     (g.restrictOpen (I := I) U).inner x v w = g.inner (x : M) v w := rfl
-
 
 noncomputable def SmoothRiemannianMetric.restrictOpenOfSubset
     {U V : TopologicalSpace.Opens M} (g : SmoothRiemannianMetric I U) (hVU : V ≤ U)
@@ -227,7 +223,6 @@ noncomputable def SmoothRiemannianMetric.restrictOpenOfSubset
     refine hscalar.contMDiffAt.congr_of_eventuallyEq ?_
     filter_upwards with y
     rfl
-
 
 @[simp] theorem SmoothRiemannianMetric.restrictSubset_inner
     {U V : TopologicalSpace.Opens M} (g : SmoothRiemannianMetric I U) (hVU : V ≤ U)

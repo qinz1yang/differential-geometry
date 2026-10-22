@@ -20,8 +20,6 @@ open scoped Topology
 
 namespace DifferentialGeometry.LocalDegree
 
-/-- The normalized complex power in the same standard real coordinates on
-the source and target. -/
 def normalizedComplexPower (a : ℂ) (n : ℕ) :
     C(EuclideanSpace ℝ (Fin 2), EuclideanSpace ℝ (Fin 2)) :=
   let e := Complex.orthonormalBasisOneI.repr
@@ -140,9 +138,6 @@ private theorem shiftedComplexPower_hasFDerivAt (a : ℂ) (n : ℕ)
     ((hd.hasFDerivAt.restrictScalars ℝ).comp x
       planeCoordinates.symm.toContinuousLinearEquiv.hasFDerivAt)
 
-/-- The normalized power has degree `n` on every positive-radius ball about
-its center. Boundary nonvanishing and the orientation of each regular root
-are derived using the same real coordinates on both sides. -/
 theorem euclideanBallDegree_normalizedComplexPower
     (a : ℂ) (n : ℕ) (hn : 0 < n) (r : ℝ) (hr : 0 < r) :
     let e := Complex.orthonormalBasisOneI.repr

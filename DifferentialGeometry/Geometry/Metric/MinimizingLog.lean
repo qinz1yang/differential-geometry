@@ -1,8 +1,6 @@
 import DifferentialGeometry.Geometry.Metric.UniformExponential
 import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
 
-
-
 noncomputable section
 
 open Bundle Manifold Set Filter DifferentialGeometry
@@ -24,20 +22,16 @@ variable [RiemannianBundle (TangentSpace I : M → Type _)]
   [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (TangentSpace I : M → Type _)]
 
-
-
 def minimizingLog (g : SmoothRiemannianMetric I M) (hg : IsMetricNorm (I := I) (M := M) g)
     (x y : M) : TangentSpace I x :=
   if h : Manifold.riemannianEDist I x y ≠ ⊤ then
     (minExp_of_ne_top (I := I) g hg x y h).choose else 0
-
 
 theorem minimizingLog_exp (g : SmoothRiemannianMetric I M) (hg : IsMetricNorm (I := I) (M := M) g)
     {x y : M} (h : Manifold.riemannianEDist I x y ≠ ⊤) :
     expMapIntrinsic (I := I) g hg x (minimizingLog g hg x y) = y := by
   rw [minimizingLog, dite_eq_left h]
   exact (minExp_of_ne_top (I := I) g hg x y h).choose_spec.1
-
 
 theorem minimizingLog_norm (g : SmoothRiemannianMetric I M) (hg : IsMetricNorm (I := I) (M := M) g)
     {x y : M} (h : Manifold.riemannianEDist I x y ≠ ⊤) :
@@ -46,12 +40,8 @@ theorem minimizingLog_norm (g : SmoothRiemannianMetric I M) (hg : IsMetricNorm (
   rw [minimizingLog, dite_eq_left h]
   exact (minExp_of_ne_top (I := I) g hg x y h).choose_spec.2
 
-
 def minimizingDiagLog (g : SmoothRiemannianMetric I M) (hg : IsMetricNorm (I := I) (M := M) g)
     (p : M × M) : TangentBundle I M := TotalSpace.mk' E p.1 (minimizingLog g hg p.1 p.2)
-
-
-
 
 theorem minimizingDiagLog_eventually_eq_branch (g : SmoothRiemannianMetric I M)
     (hg : IsMetricNorm (I := I) (M := M) g) (p : M) :

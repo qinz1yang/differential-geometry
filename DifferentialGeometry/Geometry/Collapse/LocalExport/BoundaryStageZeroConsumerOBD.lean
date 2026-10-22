@@ -1,12 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageZeroOBD
 
-/-!
-# Consumer of the circle stage map being `E` (lane S-BD2c, suffix `_OBD`), group G11c
-
-`T = A/s` is constant on every circle fibre of the restricted circle bundle of the produced stages
-(`heightRatio_fibreConst_OBD` and `circleFibre_set_OBD`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -14,10 +7,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Analysis DifferentialGeometry.Topology GC.GraphManifold
-  GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -40,7 +33,6 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {δn : ℝ} {n : ℕ} {B : NearlyCuspidalBoundary W g K δn}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
 
-
 section Stage0Consumer
 
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
@@ -54,7 +46,6 @@ variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
   {dec : BoundaryActualDecompositionV2b C.toChain} {zc : BoundaryZeroCuspExit74b C.toChain dec}
   (P : BoundaryStageGeometry74b zc)
 
-/-- **`T` is constant on the circle fibres of the restricted circle bundle.** -/
 theorem heightRatio_eq_of_mem_fibre_OBD (G : CircleCutFacts74 P.stageGeometry P.cut)
     (b' : P.cut.circleBaseOpen) {x y : W.Carrier}
     (hx : x ∈ (circleBundle74 P.stageGeometry P.cut G).fibre b')

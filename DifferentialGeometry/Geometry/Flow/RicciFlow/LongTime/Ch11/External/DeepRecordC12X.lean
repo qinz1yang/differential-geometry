@@ -1,41 +1,19 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.External.DeepTransportHistoryC12X
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffRecordHorizonExtension
 
-/-!
-# Deep cut necks of one cutoff record (C12X, S16 round 3 G2c, O-C12X-S16L G1a)
-
-Statement vocabulary and record-level transports for threading the deep backward-neck certificate
-(`IncomingBackwardNeckDeep_C12X`, depth factor `θ`) through the record construction.  Tracked
-files that state the certificate import only this file (light: record definitions plus the
-history transports of S16K G1c).
-
-* `GeometricCutoffRecord.DeepNecks_C12X θ G`: every cut neck of the single record `G` carries a
-  deep backward neck at the record's nominal radius; the family form is the first conjunct of
-  `RecordHypFar_C12X` (`recordHypFar_iff_deepNecks_C12X`, `Iff.rfl`).
-* `GeometricCutoffRecord.deepNecks_of_neck_heq_C12X`: the record produced by the Horn construction
-  (`G.delta`, `G.order` constant, `HEq G.neck Nrecord`, neck scale `Q`) is deep once the necks
-  `Nrecord` carry deep backward necks at radius `√Q⁻¹` (the nominal radius is `√Q⁻¹`).
-* `RecordHypFar_C12X.appendEvent_family_C12X`: the family obtained by appending one event (old
-  records identified by `HEq` at `castSucc`, the new record at `Fin.last`) keeps the hypothesis.
-* `RecordHypFar_C12X.extendHorizon_C12X`: extending the horizon by a closed slab keeps it.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- Every cut neck of one cutoff record carries a deep backward neck of depth factor `θ` at the
-record's nominal radius. -/
 def GeometricCutoffRecord.DeepNecks_C12X {H : ObservedHistory.{u}} {i : Fin H.eventCount}
     {p : CutoffParameters} (θ : ℝ) (G : GeometricCutoffRecord H i p) : Prop :=
   ∀ α : (H.event i).transition.trace.tubes.Index,
     Nonempty (IncomingBackwardNeckDeep_C12X H i (G.neck α) (G.nominalRadius ⟨α⟩) θ)
 
-/-- The route β′ record hypothesis is per-record deep necks together with radial windows. -/
 theorem recordHypFar_iff_deepNecks_C12X {θ : ℝ} {H : RetainedCoreHistory.{u}}
     {p : CutoffParameters}
     {records : ∀ i : Fin H.eventCount, GeometricCutoffRecord H.toHistory i p} :
@@ -43,7 +21,6 @@ theorem recordHypFar_iff_deepNecks_C12X {θ : ℝ} {H : RetainedCoreHistory.{u}}
       (∀ i, (records i).DeepNecks_C12X θ) ∧ RadialWindows_C12X H records :=
   Iff.rfl
 
-/-- The nominal radius of a record whose cut neck has scale `Q` is `√Q⁻¹`. -/
 theorem GeometricCutoffRecord.nominalRadius_eq_of_scale_C12X {H : ObservedHistory.{u}}
     {i : Fin H.eventCount} {p : CutoffParameters} (G : GeometricCutoffRecord H i p) {Q : ℝ}
     (α : (H.event i).transition.trace.tubes.Index) (hscale : (G.neck α).scale = Q) :
@@ -66,8 +43,6 @@ private theorem deep_of_neck_heq_aux_C12X {H : ObservedHistory.{u}} {i : Fin H.e
   cases eq_of_heq hF
   exact hD
 
-/-- A record of the Horn construction (constant precision and order, cut necks `HEq` to `Nrecord`,
-neck scale `Q`) is deep once every `Nrecord α` has a deep backward neck at radius `√Q⁻¹`. -/
 theorem GeometricCutoffRecord.deepNecks_of_neck_heq_C12X {H : ObservedHistory.{u}}
     {i : Fin H.eventCount} {p : CutoffParameters} {θ δ Q : ℝ} {k : ℕ}
     (G : GeometricCutoffRecord H i p)
@@ -108,8 +83,6 @@ private theorem deep_of_family_heq_aux_C12X
   cases eq_of_heq hnom
   exact fun α => T (F α) (F α) _ HEq.rfl (h α)
 
-/-- Deep necks pass between two records of the same event identified by `HEq` (different cutoff
-parameters allowed). -/
 theorem GeometricCutoffRecord.deepNecks_of_heq_C12X {H : ObservedHistory.{u}}
     {i : Fin H.eventCount} {θ : ℝ} {p p' : CutoffParameters}
     (G : GeometricCutoffRecord H i p) (R : GeometricCutoffRecord H i p')
@@ -121,8 +94,6 @@ theorem GeometricCutoffRecord.deepNecks_of_heq_C12X {H : ObservedHistory.{u}}
     (fun N r => Nonempty (IncomingBackwardNeckDeep_C12X H i N r θ))
     (fun N N' _ hN' hD => by cases eq_of_heq hN'; exact hD) h
 
-/-- An old record of `H` and the record of the same event after appending an event (identified by
-`HEq` at `i.castSucc`): deep necks pass from the old record to the new one. -/
 theorem GeometricCutoffRecord.deepNecks_appendEvent_castSucc_C12X
     {Q : OrientedThreeStage.{u}} (H : RetainedCoreHistory.{u}) {s : ℝ}
     (hs : H.time (Fin.last H.eventCount) < s)
@@ -154,8 +125,6 @@ theorem GeometricCutoffRecord.deepNecks_appendEvent_castSucc_C12X
     (fun _ _ _ hN' hD => hD.map (IncomingBackwardNeckDeep_C12X.appendEvent_C12X H hs E hinit hN'))
     h
 
-/-- Appending one event: old records (identified at `castSucc`) and the new record (at
-`Fin.last`) keep deep necks, so the appended family satisfies the route β′ hypothesis. -/
 theorem RecordHypFar_C12X.appendEvent_family_C12X
     {Q : OrientedThreeStage.{u}} (H : RetainedCoreHistory.{u}) {s : ℝ}
     (hs : H.time (Fin.last H.eventCount) < s)
@@ -189,7 +158,6 @@ theorem RecordHypFar_C12X.appendEvent_family_C12X
     exact GeometricCutoffRecord.deepNecks_appendEvent_castSucc_C12X H hs E hinit i (old i) _
       (hOld i).1 (hOld i).2.1 (hOld i).2.2.1 (hOld i).2.2.2.1 (hold i)
 
-/-- Extending the horizon by a closed slab keeps deep necks of a record. -/
 theorem GeometricCutoffRecord.deepNecks_extendHorizon_C12X {H : RetainedCoreHistory.{u}}
     (T : ℝ) (hT : H.horizon ≤ T)
     (S : (H.stage (Fin.last H.eventCount)).ClosedSlab (H.time (Fin.last H.eventCount)) T)
@@ -205,7 +173,6 @@ theorem GeometricCutoffRecord.deepNecks_extendHorizon_C12X {H : RetainedCoreHist
     (fun _ => rfl)
     (fun _ => HEq.rfl) HEq.rfl D⟩
 
-/-- Extending the horizon by a closed slab keeps the route β′ record hypothesis. -/
 theorem RecordHypFar_C12X.extendHorizon_C12X {H : RetainedCoreHistory.{u}}
     (T : ℝ) (hT : H.horizon ≤ T)
     (S : (H.stage (Fin.last H.eventCount)).ClosedSlab (H.time (Fin.last H.eventCount)) T)
@@ -218,6 +185,6 @@ theorem RecordHypFar_C12X.extendHorizon_C12X {H : RetainedCoreHistory.{u}}
       (fun i => GeometricCutoffRecord.extendHorizon T hT S hS (records i)) :=
   ⟨fun i => (records i).deepNecks_extendHorizon_C12X T hT S hS (h.1 i), h.2⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end

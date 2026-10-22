@@ -3,11 +3,11 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.ShortGeodesi
 
 set_option autoImplicit false
 noncomputable section
-open Set Function Filter Manifold GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open Set Function Filter Manifold DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
   DifferentialGeometry.Topology DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology
 universe u
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 variable {H : FiniteVolumeHyperbolicModel.{u}} (T : HyperbolicTruncation H)
 
@@ -22,7 +22,6 @@ theorem halfZero_of_height_zero_CPA2 {u : EuclideanHalfSpace 1} (h : u.val 0 = 0
   rw [Subsingleton.elim j 0]
   exact h
 
-/-- Points of the cusp at height `> b` are in the image of the deepened parametrization. -/
 theorem exists_deepCuspMap_of_tail_CPA2 {b : ℝ} (hb : 0 ≤ b) (i : Fin T.count)
     {q : CuspHalfSpace} (hq : b ≤ q.2.val 0) :
     ∃ q' : CuspHalfSpace, deepCuspMap_CPA2 T b i q' = T.cuspMap i q := by
@@ -150,9 +149,6 @@ theorem deep_interior_image_CPA2 :
     have hp' : deepHeight_CPA2 T b p ≤ 0 := le_of_lt hp
     exact ⟨⟨p, hp'⟩, (deepCarrier_isInteriorPoint_iff_CPA2 T hclosed hb ⟨p, hp'⟩).mpr hp, rfl⟩
 
-/-- **Deeper truncation.** Given a hyperbolic truncation `T` whose cusp ranges are closed and a
-depth `b ≥ 2`, the core is enlarged by the cusp collars of height `≤ b`; the cusps are shifted by
-`b` and their torus metrics rescaled by `e^{-b}` (`deepCusp_CPA`). -/
 def deepenTruncation_CPA2 : HyperbolicTruncation H where
   core := deepCarrier_CPA2 T hclosed hb
   connected := isConnected_iff_connectedSpace.mp (isConnected_deepSet_CPA2 T (by linarith))
@@ -180,4 +176,4 @@ def deepenTruncation_CPA2 : HyperbolicTruncation H where
 
 end Assembly
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

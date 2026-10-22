@@ -1,21 +1,14 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ThinBoundaryCollar
 
-/-!
-# CH12-S34 G1': injectivity / embedding / immersion of a lift through a smooth map
-
-If `c ∘ L = φ` on `cuspDomain` with `c`, `L` smooth, then `L` inherits injectivity, the embedding
-property and the immersion property of `φ`.  (Used with `c = rmapK_S12 F` and `c = cutPieceMap D j`.)
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set TopologicalSpace DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
-  GC.Endpoint
+  DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -65,4 +58,4 @@ theorem immersion_lift_S34 (hc : ContMDiff P.model W₀.model ∞ c)
 
 end Props
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

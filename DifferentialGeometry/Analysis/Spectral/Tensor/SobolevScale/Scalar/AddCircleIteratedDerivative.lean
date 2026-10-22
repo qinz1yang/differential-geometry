@@ -159,7 +159,6 @@ theorem scalarH1ToContinuous_iteratedParameterDerivativeHs
       rw [hder]
       exact hrec
 
-
 end AddCircle
 
 end

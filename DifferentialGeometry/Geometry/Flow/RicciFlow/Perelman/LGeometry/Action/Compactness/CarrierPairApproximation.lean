@@ -5,7 +5,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle Filter Function Set
 open scoped ContDiff Manifold Topology
@@ -195,6 +195,6 @@ theorem exists_contMDiff_one_lRegularizedAction_approximation_of_compatible_char
   exact ⟨gamma, hgamma, hsrc, hrep, hgamma_left, hgamma_right, alpha, w,
     halpha, halpha0, halphaL, hsrcA, hrepA, hw, huniform, hact⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end

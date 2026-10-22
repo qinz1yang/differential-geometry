@@ -1,24 +1,6 @@
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShaveFootPoint
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftNormalConsumers
 
-/-!
-# S-SHAVE: the orthogonal boundary shift on a surface (finite metric)
-
-Lane CMS-B. For a complete metric `g` of class `C^{r+1}` (`3 ≤ r`, `hnorm`) with `sec ≥ 0` on a
-surface (`finrank ℝ E = 2`), a closed totally convex set `C` and `x ∈ int C`, there is `ρ > 0` such
-that for `y` near `x`, a unit direction `u` at `y` reaching `∂C` at time `d(y, ∂C)` and a unit
-`w ⊥ u`, the shifted point `exp_y (h w)`, `0 ≤ h < ρ`, is not farther from `∂C` than `y`
-(`exists_orthogonal_boundary_shift_dim_two`; the finite form of the smooth
-`hasOrthogonalBoundaryShift_relBoundary`, `Nonnegative/BoundaryShift.lean:439`, WITHOUT its
-`HasSupportingHalfSpaces` hypothesis — that fact is `expMap_notMem_interior_of_foot`, proved in
-`ShaveFootPoint.lean`).
-
-Route: S-SHIFT2 with its normal field (lane CMS-J, `exists_transverse_shift_lipschitz_dim_two`)
-gives a unit normal `ξ` along `τ t = exp_y (t u)` with `ξ 0 = w` and a `1`-Lipschitz shifted curve
-`c t = exp_{τ t}(h ξ t)`; `c 0 ∈ int C`, `c (d(y, ∂C)) ∉ int C` (supporting half space at the foot
-point), and the first exit time `t₀ ≤ d(y, ∂C)` gives a point of `∂C` within `t₀` of `c 0`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -41,7 +23,6 @@ variable {r : ℕ∞}
 
 omit [I.Boundaryless] [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M] in
-/-- Changing the base point of `exp` along an equality of points. -/
 theorem expMap_mk_congr {n : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) {a b : M} (hab : a = b)
     (v : E) : g.expMap (⟨a, v⟩ : TangentBundle I M) = g.expMap (⟨b, v⟩ : TangentBundle I M) := by
@@ -49,8 +30,6 @@ theorem expMap_mk_congr {n : ℕ∞ω}
   rfl
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M] [CompleteSpace M] in
-/-- **First exit to the frontier.** A curve that is `1`-Lipschitz on `[0, l]`, starts in `int C` and
-ends outside `int C` (`C` closed) meets `∂C` at some time `t₀ ∈ (0, l]`. -/
 theorem exists_mem_frontier_of_lipschitz {C : Set M} (hCcl : IsClosed C) {c : ℝ → M} {l : ℝ}
     (hl : 0 ≤ l) (hlip : ∀ s ∈ Icc 0 l, ∀ t ∈ Icc 0 l, dist (c s) (c t) ≤ |s - t|)
     (h0 : c 0 ∈ interior C) (hl' : c l ∉ interior C) :
@@ -90,8 +69,6 @@ theorem exists_mem_frontier_of_lipschitz {C : Set M} (hCcl : IsClosed C) {c : �
     rwa [hCcl.closure_eq] at h
   exact ⟨t₀, ht₀S.1, subset_closure hC, ht₀S.2⟩
 
-/-- **The orthogonal boundary shift on a surface** (finite form of the smooth
-`hasOrthogonalBoundaryShift_relBoundary`, without its supporting-half-space hypothesis). -/
 theorem exists_orthogonal_boundary_shift_dim_two
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 3 ≤ r)

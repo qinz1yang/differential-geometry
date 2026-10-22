@@ -1,35 +1,5 @@
 import DifferentialGeometry.Topology.Manifold.FiniteOrderFlow.BufferedFibreStability
 
-/-!
-# LFR28 step 4: the interpolation is transverse, and LFR03 isotopes the model fibre to the source
-
-Blueprint 207A, LFR28 (`thm:collapse-finite-source-edge-packet`, A:27223), proof step 4
-(A:27399–27420). On the model domain `U` the interpolation between the model map `u₀ = (t, H_N)` and
-the pulled-back source map `w = (f_i ∘ j_i, H_i ∘ j_i)` is
-`F_s = (1 - s) u₀ + s w`, `0 ≤ s ≤ 1`. For a target level `c` and the sublevel value `e` (`= 4Δ`)
-put `X_c = {y | y.1 = c, y.2 ≤ e}` with side boundary `∂X_c = {y.1 = c, y.2 = e}`.
-
-* `hasMFDerivAt_edgeInterp`: `dF_s = (1 - s) du₀ + s dw`.
-* `edgeInterp_surjective_fst` (interior): if some `X` has `du₀(X).1 = 1` and `|dw(X).1 - 1| ≤ 10⁻³`,
-  the first covector of every `F_s` is onto.
-* `edgeInterp_surjective_pair` (boundary, the blueprint's two-by-two determinant): if `X₁, X₂` give
-  the model matrix `[[1, 0], [0, m]]`, `m ≥ 1/2`, and `dw` is entrywise `10⁻³`-close to it, the pair
-  `(F_s.1 - c, e - F_s.2)` is a submersion at every time.
-* `edgeInterp_mem_window`, `edgeInterp_mem_boundary_window`: if `|w - u₀| ≤ δ` componentwise, every
-  preimage of `X_c` (resp. `∂X_c`) lies in the model window `|u₀.1 - c| ≤ δ`, `u₀.2 ≤ e + δ`
-  (resp. `|u₀.2 - e| ≤ δ`).
-* `exists_edgeInterp_fibre_isotopy`: with one compact `Q` containing the window, LFR03
-  (`lfr03_exists_isotopy_fibre`) gives a compactly supported jointly `C^{r-1}` isotopy carrying
-  the model fibre `{u₀.1 = c, u₀.2 ≤ e}` onto the pulled-back source fibre `{w.1 = c, w.2 ≤ e}` and
-  boundary onto boundary.
-
-The blueprint's inputs are (LFR28.3) (first covector within `10⁻³` of `dt`), (LFR28.4) (second
-within `10⁻³` of `dH_N`, with `dH_N(∂_t) = 0`, `‖dH_N‖ > 1 - 10⁻⁸`) and (LFR28.5) (values within
-`Δ/100`); here they enter as the vector hypotheses `hrow`, `hpair` and the value hypothesis
-`hval`, evaluated on `∂_t` and the unit model gradient direction (`X₁ = ∂_t`, `X₂` = that
-direction, `m = dH_N(X₂)`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -51,15 +21,12 @@ private theorem edgeInterp_abs_scaled_le {s a δ : ℝ}
     _ = δ := one_mul δ
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M] in
-/-- The differential of the interpolation `F_s = (1 - s) u₀ + s w`. -/
 theorem hasMFDerivAt_edgeInterp {u₀ w : M → ℝ × ℝ} {x : M} {A₀ A₁ : TangentSpace I x →L[ℝ] ℝ × ℝ}
     (hu₀ : HasMFDerivAt I 𝓘(ℝ, ℝ × ℝ) u₀ x A₀) (hw : HasMFDerivAt I 𝓘(ℝ, ℝ × ℝ) w x A₁) (s : ℝ) :
     HasMFDerivAt I 𝓘(ℝ, ℝ × ℝ) (fun y => (1 - s) • u₀ y + s • w y) x ((1 - s) • A₀ + s • A₁) :=
   (hu₀.const_smul (1 - s)).add (hw.const_smul s)
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M] in
-/-- **Interior transversality.** If a vector `X` has model first covector value one and source
-first covector value within `10⁻³` of one, the first covector of every interpolation is onto. -/
 theorem edgeInterp_surjective_fst {u₀ w : M → ℝ × ℝ} {x : M} {A₀ A₁ : TangentSpace I x →L[ℝ] ℝ × ℝ}
     (hu₀ : HasMFDerivAt I 𝓘(ℝ, ℝ × ℝ) u₀ x A₀) (hw : HasMFDerivAt I 𝓘(ℝ, ℝ × ℝ) w x A₁)
     {s c : ℝ} (hs : s ∈ Icc (0 : ℝ) 1) (X : TangentSpace I x)
@@ -90,9 +57,6 @@ theorem edgeInterp_surjective_fst {u₀ w : M → ℝ × ℝ} {x : M} {A₀ A₁
   field_simp
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M] in
-/-- **Boundary transversality (the two-by-two determinant).** If `X₁, X₂` give the model matrix
-`[[1, 0], [0, m]]` with `m ≥ 1/2` and the source matrix is entrywise within `10⁻³` of it, then
-`(F_s.1 - c, e - F_s.2)` is a submersion at every time `s ∈ [0, 1]`. -/
 theorem edgeInterp_surjective_pair {u₀ w : M → ℝ × ℝ} {x : M}
     {A₀ A₁ : TangentSpace I x →L[ℝ] ℝ × ℝ}
     (hu₀ : HasMFDerivAt I 𝓘(ℝ, ℝ × ℝ) u₀ x A₀) (hw : HasMFDerivAt I 𝓘(ℝ, ℝ × ℝ) w x A₁)
@@ -162,8 +126,6 @@ theorem edgeInterp_surjective_pair {u₀ w : M → ℝ × ℝ} {x : M}
     ring
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [TopologicalSpace M] [IsManifold I ∞ M] in
-/-- **The model window.** If `|w - u₀| ≤ δ` componentwise at `x` and the interpolation at a time
-`s ∈ [0, 1]` lies in `X_c = {y.1 = c, y.2 ≤ e}`, then `|u₀.1 - c| ≤ δ` and `u₀.2 ≤ e + δ`. -/
 theorem edgeInterp_mem_window {u₀ w : M → ℝ × ℝ} {x : M} {s c e δ : ℝ}
     (hs : s ∈ Icc (0 : ℝ) 1) (hv1 : |(w x).1 - (u₀ x).1| ≤ δ) (hv2 : |(w x).2 - (u₀ x).2| ≤ δ)
     (h1 : ((1 - s) • u₀ x + s • w x).1 = c) (h2 : ((1 - s) • u₀ x + s • w x).2 ≤ e) :
@@ -177,7 +139,6 @@ theorem edgeInterp_mem_window {u₀ w : M → ℝ × ℝ} {x : M} {s c e δ : �
   · nlinarith only [h2, hv2'.1]
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [TopologicalSpace M] [IsManifold I ∞ M] in
-/-- **The boundary window.** As `edgeInterp_mem_window`, on `∂X_c`: `|u₀.2 - e| ≤ δ`. -/
 theorem edgeInterp_mem_boundary_window {u₀ w : M → ℝ × ℝ} {x : M} {s e δ : ℝ}
     (hs : s ∈ Icc (0 : ℝ) 1) (hv2 : |(w x).2 - (u₀ x).2| ≤ δ)
     (h2 : ((1 - s) • u₀ x + s • w x).2 = e) :
@@ -189,14 +150,6 @@ theorem edgeInterp_mem_boundary_window {u₀ w : M → ℝ × ℝ} {x : M} {s e 
 
 variable [T2Space M] [SigmaCompactSpace M]
 
-/-- **LFR28 step 4: the LFR03 isotopy from the model fibre to the pulled-back source fibre.**
-Let `u₀, w : M → ℝ × ℝ` be `C^r` (`2 ≤ r`), `|w - u₀| ≤ δ` componentwise, and on the model window
-`|u₀.1 - c| ≤ δ`, `u₀.2 ≤ e + δ` (contained in one compact `Q`) let some vector have model first
-covector value one and source value within `10⁻³` of one; on the boundary window
-`|u₀.1 - c| ≤ δ`, `|u₀.2 - e| ≤ δ` let `X₁, X₂` give the model matrix `[[1, 0], [0, m]]`, `m ≥ 1/2`,
-with the source matrix entrywise `10⁻³`-close. Then a compactly supported, jointly `C^{r-1}`
-isotopy `Φ` with `Φ 0 = id` carries `{u₀.1 = c, u₀.2 ≤ e}` onto `{w.1 = c, w.2 ≤ e}` and
-`{u₀.1 = c, u₀.2 = e}` onto `{w.1 = c, w.2 = e}`. -/
 theorem exists_edgeInterp_fibre_isotopy {r : ℕ} (hr : 2 ≤ r) {u₀ w : M → ℝ × ℝ}
     (hu₀ : ContMDiff I 𝓘(ℝ, ℝ × ℝ) r u₀) (hw : ContMDiff I 𝓘(ℝ, ℝ × ℝ) r w) {c e δ : ℝ}
     (hval : ∀ x, |(w x).1 - (u₀ x).1| ≤ δ ∧ |(w x).2 - (u₀ x).2| ≤ δ)

@@ -2,29 +2,25 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.InteriorScaleR
 import DifferentialGeometry.Geometry.Collapse.CurvatureScaleRestriction
 import DifferentialGeometry.Geometry.Collapse.CurvatureRadiusBounds
 
-/-!
-# CH12 T2 (TCF02), group 4: transfer from the piece to the normalized slice (clauses ii-iv of hT2)
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Topology
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian
-open GC.Endpoint GC.Topology Set
+open DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology Set
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime.Ch12.LateCutFamily
+namespace DifferentialGeometry.RicciFlow.LongTime.LateCutFamily
 
 universe u
 
 variable {P : OrientedThreeStage.{u}} {g : P.Metric}
-  {F : GC.Interface.RawSurgery P g} {K : ℕ} {slices : ℕ → RegularSlice F.observation}
+  {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ} {slices : ℕ → RegularSlice F.observation}
 
-theorem cutPiece_normalized_transfer_T2 (L : GC.LongTime.LateCutFamily F K slices) (j : ℕ)
+theorem cutPiece_normalized_transfer_T2 (L : DifferentialGeometry.RicciFlow.LongTime.LateCutFamily F K slices) (j : ℕ)
     (C : ConnectedComponents (slices j).stage.Carrier)
     (i : Fin (L.decomposition j C).components.count)
     (p : ((L.decomposition j C).component i).Carrier)
@@ -50,7 +46,7 @@ theorem cutPiece_normalized_transfer_T2 (L : GC.LongTime.LateCutFamily F K slice
       distanceToBoundary ((L.decomposition j C).component i) (L.metric j C i) p :=
     lt_of_le_of_lt (ENNReal.ofReal_le_ofReal (hr9.trans (by norm_num))) hD
   obtain ⟨hball, hscale, hvol, hnorm⟩ :=
-    GC.LongTime.LateCutFamily.cutPiece_ball_tests L j C i p hd
+    DifferentialGeometry.RicciFlow.LongTime.LateCutFamily.cutPiece_ball_tests L j C i p hd
   have hRc : curvatureRadius ((slices j).componentMetric C) x =
       curvatureRadius (slices j).normalizedMetric x.val :=
     curvatureRadius_restrictOpen_of_isClosed (slices j).normalizedMetric U hU x
@@ -75,4 +71,4 @@ theorem cutPiece_normalized_transfer_T2 (L : GC.LongTime.LateCutFamily F K slice
     · rw [hnorm k q hq]
       exact curvatureDerivativeNorm_restrictOpen (slices j).normalizedMetric U k _
 
-end GC.LongTime.Ch12.LateCutFamily
+end DifferentialGeometry.RicciFlow.LongTime.LateCutFamily

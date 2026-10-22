@@ -2,13 +2,11 @@ import DifferentialGeometry.Topology.Manifold.NearestNormalGraphStationarity
 import DifferentialGeometry.Analysis.InnerProductSpace.NearestNormalEquationAllJets
 import DifferentialGeometry.Analysis.InnerProductSpace.BufferedNormalGraph
 
-/-! A normal candidate and the original nearest point agree in the same graph uniqueness window. -/
-
 set_option autoImplicit false
 noncomputable section
 open Set Metric DifferentialGeometry.Analysis
 open scoped ContDiff Manifold Topology
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 universe u
 
 theorem exists_uniform_actual_normal_graph_nearest_converse
@@ -127,4 +125,4 @@ theorem exists_uniform_actual_normal_graph_nearest_converse
   change (w : H) = (y : H)
   rw [hsw, hty, hts]
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

@@ -6,7 +6,7 @@ noncomputable section
 open Bundle Manifold
 open scoped Manifold Topology ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
@@ -39,7 +39,6 @@ theorem lowerScaleFirstOrderAction_core_pairing_bound
   refine ⟨ρ₀, hρ₀, ?_⟩
   intro ρ δ hρ hρ_le hδ0 hδ_le hreal
   exact hpair hρ hρ_le hδ0 hδ_le hreal
-
 
 theorem lowerScaleFirstOrderActionSecondToFirstOrder_ball_bound
     (g : SmoothRiemannianMetric I M) {ρ δ : ℝ}
@@ -136,6 +135,6 @@ theorem lowerScaleFirstOrderActionSecondToFirstOrder_ball_bound
     simpa only [C] using
       add_le_add (mul_le_mul_of_nonneg_left hv hK₀) (le_refl ‖F 0‖)
 
-end DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 end

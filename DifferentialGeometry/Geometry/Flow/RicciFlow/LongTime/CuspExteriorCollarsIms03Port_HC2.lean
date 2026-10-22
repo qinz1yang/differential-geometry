@@ -11,7 +11,6 @@ import DifferentialGeometry.Topology.Manifold.PartialDiffeomorphTrans
 import DifferentialGeometry.Topology.OpenPartialHomeomorph.FiniteCollarFrontier
 import DifferentialGeometry.Topology.LocallyFinite.Frontier
 import DifferentialGeometry.Topology.Compactness.ProductChartThickening
-
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PersistentHyperbolicCores
 import DifferentialGeometry.Geometry.Metric.Distance.Topology
 import Mathlib.Topology.MetricSpace.Bounded
@@ -19,44 +18,21 @@ import DifferentialGeometry.Topology.Manifold.FiniteCollarDefiningFunction
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 
-/-!
-# S-MIRRORS port of IMS03 `CuspExteriorCollars` (`_HC2`)
-
-This is `DifferentialGeometry/Geometry/Flow/RicciFlow/LongTime/CuspExteriorCollars.lean` of branch
-`gc/juihuichung/ims03-astra-20261005` (tip `f49e541fb`).  That source does not compile against
-this tree's toolchain and Mathlib (the lakefile, `lean-toolchain` and the Mathlib revision are
-identical on both branches), so this port carries ten local repairs, each a one-line change of
-elaboration details; no statement, no definition and no proof idea is altered:
-* `include ht in` for `core_domain` (a section variable only used in the proof body);
-* `change _ = interior (⋃ i, A i)` before `rw [hinner]`, `simp only [image_image]` plus `exact`
-  instead of `simpa only [coreMap, ...]`, and `simp only [coreUnion, ← Set.range_comp']; rfl`
-  (partial applications of the private `coreMap` are not unfolded by `simp`);
-* `(image_subset_range _ _).trans` (two sites; the Mathlib lemma has explicit arguments);
-* explicit `(q := (z, h))` and `(a := (s, h))` for two anonymous-constructor membership proofs;
-* `dite_eq_left` / `dite_eq_right` for the deprecated `dif_pos` / `dif_neg`;
-* a local `RegularSpace (C.model i).Carrier` instance from
-  `DifferentialGeometry.Topology.Manifold.regularSpace_of_chartedSpace`.
-The module `CuspExteriorCollars` (the IMS03 path) is a shim re-exporting this file.
--/
-
 set_option autoImplicit false
 noncomputable section
 
 open Set Manifold Filter Topology DifferentialGeometry DifferentialGeometry.Topology
 open DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open GC.Endpoint GC.GraphManifold GC.LongTime
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff Topology
 
-namespace GC.LongTime
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u v
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 
-/- The closed carrier model has no smooth-boundary instance. Handle it by
-its genuine open embedding, and use the boundary theorem only for the
-half-space carrier model. -/
 private theorem compact_fullRank_image_geometry
     (kind : CarrierModel) {S : Type u} [TopologicalSpace S]
     [ChartedSpace kind.Space S] [IsManifold kind.model ∞ S] [CompactSpace S]
@@ -110,8 +86,6 @@ private theorem truncation_core_image_geometry
   change (fun x => κ (D.inclusion x)) '' (⋃ p, range (D.boundary.torusMap p)) = _
   simp only [image_iUnion, ← Set.range_comp', D.cusp_zero]
 
-/-- The original compact truncation has the actual cusp zero slices as its
-frontier, with its literal intrinsic interior and regular-closed image. -/
 private theorem actual_truncation_core_frontier
     (H : FiniteVolumeHyperbolicModel.{u}) (D : HyperbolicTruncation H) :
     IsCompact (range D.inclusion) ∧ _root_.Topology.IsClosedEmbedding D.inclusion ∧
@@ -122,8 +96,6 @@ private theorem actual_truncation_core_frontier
   exact truncation_core_image_geometry H D id D.embedding.contMDiff D.embedding.isEmbedding
     (fun x => D.embedding.isImmersion.mfderiv_injective (by simp) x)
 
-/- Only the restriction to the actual open domain is used. The total map κ
-outside that domain is not assumed continuous, injective, or immersive. -/
 private theorem transported_core_image_geometry
     (H : FiniteVolumeHyperbolicModel.{u}) (D : HyperbolicTruncation H)
     {M : Type v} [TopologicalSpace M] [ChartedSpace E3 M]
@@ -167,9 +139,9 @@ private theorem transported_core_image_geometry
   rw [hc]
   exact hfi.comp (hein x)
 
-end GC.LongTime
+end DifferentialGeometry.RicciFlow.LongTime
 
-namespace GC.LongTime.PersistentCuspExterior
+namespace DifferentialGeometry.RicciFlow.LongTime.PersistentCuspExterior
 
 universe u
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
@@ -178,7 +150,7 @@ private abbrev CI := torusModel.prod 𝓘(ℝ, ℝ)
 private abbrev TorusE := EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)
 
 private theorem halfSpaceOneLift_eq_halfPoint {r : ℝ} (hr : 0 ≤ r) :
-    halfSpaceOneLift r = halfPoint r hr := by
+    halfSpaceOneLift r = halfSpacePoint r hr := by
   apply Subtype.ext
   apply (PiLp.equivOfUnique 2 ℝ (fun _ : Fin 1 => ℝ)).injective
   change max r 0 = r
@@ -190,10 +162,10 @@ private theorem exists_model_signed_collar
     ∃ d : SmoothTwoSidedCollar torusModel (𝓡 3) (fun s => T.cuspMap i (s, halfZero)),
       d.radius ≤ w ∧
       ∀ (p : Torus × symmetricOpenInterval d.radius) (hp : 0 ≤ p.2.val),
-        d.toFun p = T.cuspMap i (p.1, halfPoint p.2.val hp) := by
+        d.toFun p = T.cuspMap i (p.1, halfSpacePoint p.2.val hp) := by
   let := halfClosedIntervalChartedSpace hw
   have := halfClosedInterval_isManifold hw
-  let e : Ico (0 : ℝ) w → EuclideanHalfSpace 1 := fun r => halfPoint r.val r.property.1
+  let e : Ico (0 : ℝ) w → EuclideanHalfSpace 1 := fun r => halfSpacePoint r.val r.property.1
   let j : Torus × Ico (0 : ℝ) w → CuspHalfSpace := Prod.map id e
   let c : Torus × Ico (0 : ℝ) w → H.Carrier := T.cuspMap i ∘ j
   have hval := isSmoothEmbedding_halfClosedInterval_inclusion hw
@@ -245,7 +217,6 @@ private theorem exists_model_signed_collar
     exact A.toLinearMap.linearEquivOfInjective hA (by simp [TorusE, Module.finrank_prod]) |>.bijective
   obtain ⟨d, hdwidth, hd⟩ := exists_smoothTwoSidedCollar_of_halfClosedInterval hw c hc hcinj hcderiv
   exact ⟨d, hdwidth, hd⟩
-
 
 private theorem common_positive_radius {ι : Type*} [Finite ι]
     {R : ℝ} (hR : 0 < R) (f : ι → ℝ) (hf : ∀ i, 0 < f i) :
@@ -347,14 +318,12 @@ private theorem finite_outward_band
 
 end FiniteCollars
 
-/- Each compact cover is made from the OLD closed half-radius band. The
-new open collar is therefore entirely covered, including its negative side. -/
 private theorem exists_precompact_model_collar
     (H : FiniteVolumeHyperbolicModel.{u}) (D : HyperbolicTruncation H) (j : Fin D.count) :
     ∃ d : SmoothTwoSidedCollar torusModel (𝓡 3) (fun s => D.cuspMap j (s, halfZero)),
       ∃ B : Set H.Carrier,
         (∀ (p : Torus × symmetricOpenInterval d.radius) (hp : 0 ≤ p.2.val),
-          d.toFun p = D.cuspMap j (p.1, halfPoint p.2.val hp)) ∧
+          d.toFun p = D.cuspMap j (p.1, halfSpacePoint p.2.val hp)) ∧
         IsCompact B ∧ (d.neighborhood : Set H.Carrier) ⊆ B := by
   obtain ⟨c, _, hc⟩ := exists_model_signed_collar H D j 1 zero_lt_one
   let q := c.radius / 2
@@ -397,9 +366,9 @@ private theorem model_collar_mem_neighborhood
 private theorem positive_model_cusp_not_in_core
     (H : FiniteVolumeHyperbolicModel.{u}) (D : HyperbolicTruncation H)
     (j : Fin D.count) (s : Torus) {r : ℝ} (hr : 0 < r) :
-    D.cuspMap j (s, halfPoint r hr.le) ∉ range D.inclusion := by
+    D.cuspMap j (s, halfSpacePoint r hr.le) ∉ range D.inclusion := by
   intro hx
-  have hm : D.cuspMap j (s, halfPoint r hr.le) ∈
+  have hm : D.cuspMap j (s, halfSpacePoint r hr.le) ∈
       range (fun v : Torus => D.cuspMap j (v, halfZero)) := by
     rw [← D.intersection]
     exact ⟨hx, mem_range_self _⟩
@@ -416,7 +385,7 @@ private theorem prepare_model_collars
       ∃ B : Set H.Carrier, ∃ s : ℝ, 0 < s ∧
         (∀ j, s < (d j).radius) ∧
         (∀ j (p : Torus × symmetricOpenInterval (d j).radius) (hp : 0 ≤ p.2.val),
-          (d j).toFun p = D.cuspMap j (p.1, halfPoint p.2.val hp)) ∧
+          (d j).toFun p = D.cuspMap j (p.1, halfSpacePoint p.2.val hp)) ∧
         IsCompact B ∧ range D.inclusion ⊆ B ∧
         (∀ j, ((d j).neighborhood : Set H.Carrier) ⊆ B) ∧
         Pairwise (fun j k => Disjoint
@@ -428,7 +397,7 @@ private theorem prepare_model_collars
   classical
   choose d A hd hA hn using fun j => exists_precompact_model_collar H D j
   let B : Set H.Carrier := range D.inclusion ∪ ⋃ j, A j
-  have hcore := GC.LongTime.actual_truncation_core_frontier H D
+  have hcore := DifferentialGeometry.RicciFlow.LongTime.actual_truncation_core_frontier H D
   have hB : IsCompact B := hcore.1.union (isCompact_iUnion hA)
   obtain ⟨R, hR, _, hRall⟩ := common_positive_radius zero_lt_one
     (fun j => (d j).radius) (fun j => (d j).radius_pos)
@@ -464,7 +433,6 @@ private theorem prepare_model_collars
   intro j x hx
   exact Or.inr (mem_iUnion.mpr ⟨j, hn j hx⟩)
 
-/- The derivative is inverted only on the genuine open persistent domain. -/
 private theorem partialDiffeomorph_of_open_embedding
     {M N : Type*} [TopologicalSpace M] [ChartedSpace E3 M]
     [IsManifold (𝓡 3) ∞ M] [TopologicalSpace N] [ChartedSpace E3 N]
@@ -497,7 +465,7 @@ private theorem partialDiffeomorph_of_open_embedding
     (hemb.isEmbedding.injective (a₁ := ⟨x, hx⟩) (a₂ := ⟨y, hy⟩) hxy)
 
 section ActualCores
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {K : ℕ} (C : PersistentHyperbolicCores F K) (ext : PersistentCuspExterior C)
   (t : ℝ) (ht : ext.start ≤ t)
 
@@ -523,7 +491,7 @@ private theorem actual_finite_core_geometry :
   classical
   let A (i : Fin C.count) := range (coreMap C ext t ht i)
   have hA (i : Fin C.count) :=
-    GC.LongTime.transported_core_image_geometry
+    DifferentialGeometry.RicciFlow.LongTime.transported_core_image_geometry
       (C.model i) (ext.truncation i) (C.domain i t)
       (C.map i t (ext.after_cores.trans ht))
       (C.embedding i t (ext.after_cores.trans ht)) (core_domain C ext t ht i)
@@ -572,7 +540,6 @@ private theorem actual_finite_core_geometry :
     simp only [image_image]
     exact (hA i).2.2.1
 
-
 private theorem stage_core_union_eq :
     coreUnion C ext t ht = ⋃ i, C.map i t (ext.after_cores.trans ht) ''
       range (ext.truncation i).inclusion := by
@@ -610,18 +577,14 @@ private theorem mem_stage_union_images_iff
 end ActualCores
 
 section EventualTransport
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {K : ℕ} (C : PersistentHyperbolicCores F K) (ext : PersistentCuspExterior C)
 
-/-- Original signed collars, their common radius, and their whole-neighborhood
-compact covers are chosen before one exhaustion threshold. Every later
-transport is the literal persistent map on the whole signed collar. This
-statement makes no joint time regularity or metric estimate claim. -/
 theorem exists_eventual_signed_collar_transport (tmin : ℝ) :
     ∃ d : (p : (i : Fin C.count) × Fin (ext.truncation i).count) → SmoothTwoSidedCollar torusModel (𝓡 3)
         (fun s => (ext.truncation p.1).cuspMap p.2 (s, halfZero)),
       (∀ p (q : Torus × symmetricOpenInterval (d p).radius) (hq : 0 ≤ q.2.val),
-        (d p).toFun q = (ext.truncation p.1).cuspMap p.2 (q.1, halfPoint q.2.val hq)) ∧
+        (d p).toFun q = (ext.truncation p.1).cuspMap p.2 (q.1, halfSpacePoint q.2.val hq)) ∧
       ∃ r : ℝ, 0 < r ∧ (∀ p, 2 * r < (d p).radius) ∧
       ∃ B : (i : Fin C.count) → Set (C.model i).Carrier,
         (∀ i, IsCompact (B i)) ∧
@@ -754,7 +717,7 @@ theorem exists_eventual_signed_collar_transport (tmin : ℝ) :
       rw [mem_stage_union_images_iff C ext t hEt
         (fun i => (ext.truncation i).inclusion '' ((ext.truncation i).core.interior : Set _))
         (fun i => (image_subset_range _ _).trans ((hcore i).trans (hdom i))) p.1 _ hx]
-      rw [(GC.LongTime.actual_truncation_core_frontier
+      rw [(DifferentialGeometry.RicciFlow.LongTime.actual_truncation_core_frontier
         (C.model p.1) (ext.truncation p.1)).2.2.1]
       exact hside'.2
   · rw [← stage_core_union_eq C ext t hEt,
@@ -769,16 +732,15 @@ theorem exists_eventual_signed_collar_transport (tmin : ℝ) :
     exact (actual_finite_core_geometry C ext t hEt).2.2.2
 
 end EventualTransport
-end GC.LongTime.PersistentCuspExterior
+end DifferentialGeometry.RicciFlow.LongTime.PersistentCuspExterior
 
-namespace GC.LongTime
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
 variable {P : OrientedThreeStage.{u}} {g : P.Metric}
-  {F : GC.Interface.RawSurgery P g} {K : ℕ}
+  {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
 
-/-- The persistent map is an open embedding on its genuine open domain. -/
 theorem PersistentHyperbolicCores.isOpenEmbedding_domainMap
     (C : PersistentHyperbolicCores F K) (i : Fin C.count)
     (t : ℝ) (ht : C.start ≤ t) :
@@ -790,15 +752,11 @@ theorem PersistentHyperbolicCores.isOpenEmbedding_domainMap
 
 variable {C : PersistentHyperbolicCores F K}
 
-/-- Every original compact core lies in the genuine persistent domain from the
-exterior's already fixed start time. -/
 theorem PersistentCuspExterior.truncation_range_subset_domain
     (E : PersistentCuspExterior C) (i : Fin C.count) (t : ℝ) (ht : E.start ≤ t) :
     range (E.truncation i).inclusion ⊆ C.domain i t :=
   (E.in_ball i t ht).trans (C.advertised_ball i t (E.after_cores.trans ht))
 
-/-- The original core-interior image remains open in the full post-surgery stage,
-including when that stage has several connected components. -/
 theorem PersistentCuspExterior.isOpen_coreInteriorImage
     (E : PersistentCuspExterior C) (i : Fin C.count) (t : ℝ) (ht : E.start ≤ t) :
     IsOpen (C.map i t (E.after_cores.trans ht) ''
@@ -819,7 +777,6 @@ theorem PersistentCuspExterior.isOpen_coreInteriorImage
   rw [heq] at hopen
   exact hopen
 
-/-- The literal prescribed exterior is closed at every time. -/
 theorem PersistentCuspExterior.isClosed_region (E : PersistentCuspExterior C) (t : ℝ) :
     IsClosed (E.region t) := by
   by_cases ht : E.start ≤ t
@@ -828,17 +785,15 @@ theorem PersistentCuspExterior.isClosed_region (E : PersistentCuspExterior C) (t
   · rw [PersistentCuspExterior.region, dite_eq_right ht]
     exact isClosed_univ
 
-/-- Compactness of the literal prescribed exterior requires no connectedness
-assumption on the post-surgery stage. -/
 theorem PersistentCuspExterior.isCompact_region (E : PersistentCuspExterior C) (t : ℝ) :
     IsCompact (E.region t) :=
   (E.isClosed_region t).isCompact
 
-end GC.LongTime
+end DifferentialGeometry.RicciFlow.LongTime
 
 open DifferentialGeometry.Analysis
 
-namespace GC.LongTime
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -857,11 +812,8 @@ private theorem compact_subset_model_ball
   rw [edist_lt_ofReal, dist_comm]
   exact hBR hy
 
-/-- A fixed finite family of compact model buffers eventually lies in the
-advertised metric-error balls. The same threshold makes any prescribed finite
-number of derivative orders available, regardless of the initial order `K`. -/
 theorem PersistentHyperbolicCores.eventually_compact_subset_advertised_ball
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     {K : ℕ} (C : PersistentHyperbolicCores F K)
     (B : (i : Fin C.count) → Set (C.model i).Carrier)
     (hB : ∀ i, IsCompact (B i)) (tmin : ℝ) (n : ℕ) {ε : ℝ} (hε : 0 < ε) :
@@ -905,9 +857,9 @@ theorem PersistentHyperbolicCores.eventually_compact_subset_advertised_ball
   intro i
   exact (hball i).trans (C.advertised_ball i t hCt)
 
-end GC.LongTime
+end DifferentialGeometry.RicciFlow.LongTime
 
-namespace GC.LongTime
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 private theorem mfderiv_exp_neg_collar_height_ne_zero
     {E F H G N M : Type*}
@@ -944,8 +896,6 @@ private theorem mfderiv_exp_neg_collar_height_ne_zero
   exact (neg_ne_zero.mpr (Real.exp_ne_zero _)) heq.symm
 
 open scoped Classical in
-/-- The finite-collar construction at a previously fixed radius, with the
-whole positive strip contained in the central bands and regular there. -/
 private theorem exists_profile_at_radius
     {E F H G N M ι : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -996,12 +946,10 @@ private theorem exists_profile_at_radius
   rw [← hformula i s h hh.2]
   exact ⟨hx0, hxa⟩
 
-end GC.LongTime
+end DifferentialGeometry.RicciFlow.LongTime
 
-namespace GC.LongTime
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-/-- Equality on an open model collar band gives the model germ directly.
-The ambient transport is an arbitrary function; its continuity is not needed. -/
 private theorem pullback_profile_eventuallyEq_of_collar_formula
     {S M X : Type*} [TopologicalSpace S] [TopologicalSpace M]
     (d : OpenPartialHomeomorph (S × ℝ) M) (κ : M → X) (ρ : X → ℝ)
@@ -1019,8 +967,6 @@ private theorem pullback_profile_eventuallyEq_of_collar_formula
   rw [d.left_inv (hsource hh)]
   exact hformula s h hh.2
 
-/-- Lift a point in the transported central band to the very same model collar,
-retaining both the transport equation and the model pullback germ. -/
 private theorem exists_model_profile_germ_of_mem_transported_collar
     {E H F G S M X : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
@@ -1054,24 +1000,21 @@ private theorem exists_model_profile_germ_of_mem_transported_collar
   exact pullback_profile_eventuallyEq_of_collar_formula
     d.toPartialDiffeomorph.toOpenPartialHomeomorph κ ρ hsource hformula hz
 
-end GC.LongTime
+end DifferentialGeometry.RicciFlow.LongTime
 
-namespace GC.LongTime
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
 open scoped Classical in
-/-- The original finite cusp exterior has actual smooth defining profiles at
-every sufficiently small fixed model radius. Model collars and compact buffers
-are chosen before the accuracy tolerance and the common late-time threshold. -/
 theorem PersistentCuspExterior.exists_eventual_collar_profiles
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     {K : ℕ} (C : PersistentHyperbolicCores F K) (ext : PersistentCuspExterior C) :
     ∃ d : (p : (i : Fin C.count) × Fin (ext.truncation i).count) →
         SmoothTwoSidedCollar torusModel (𝓡 3)
           (fun s => (ext.truncation p.1).cuspMap p.2 (s, halfZero)),
       (∀ p (q : Torus × symmetricOpenInterval (d p).radius) (hq : 0 ≤ q.2.val),
-        (d p).toFun q = (ext.truncation p.1).cuspMap p.2 (q.1, halfPoint q.2.val hq)) ∧
+        (d p).toFun q = (ext.truncation p.1).cuspMap p.2 (q.1, halfSpacePoint q.2.val hq)) ∧
       ∃ R : ℝ, 0 < R ∧ (∀ p, 2 * R < (d p).radius) ∧
       ∃ B : (i : Fin C.count) → Set (C.model i).Carrier,
         (∀ i, IsCompact (B i)) ∧
@@ -1179,4 +1122,4 @@ theorem PersistentCuspExterior.exists_eventual_collar_profiles
         (happly p) (hcentralFormula p) hxp
     exact ⟨hne, p, hxp, hstage, z, hz, hmap, hmodel⟩
 
-end GC.LongTime
+end DifferentialGeometry.RicciFlow.LongTime

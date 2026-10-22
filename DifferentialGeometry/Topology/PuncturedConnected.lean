@@ -54,7 +54,6 @@ theorem isPathConnected_compl_singleton_of_punctured_neighborhood
   obtain ⟨z, hz⟩ := hc.nonempty
   exact ⟨⟨z, hz.2⟩, isPreconnected_compl_singleton_of_punctured_neighborhood p hU hc⟩
 
-
 theorem Metric.isPathConnected_ball_sdiff_singleton
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (h : 1 < Module.rank ℝ E) (x : E) {r : ℝ} (hr : 0 < r) :
@@ -73,7 +72,6 @@ theorem Metric.isPathConnected_ball_sdiff_singleton
   rw [← heimage]
   exact (isPathConnected_compl_singleton_of_one_lt_rank h 0).image
     (OpenPartialHomeomorph.continuous_univBall x r)
-
 
 noncomputable section
 
@@ -297,6 +295,5 @@ theorem isPathConnected_compl_image_ball (e : OpenPartialHomeomorph E M)
   exact ⟨Path.mk ⟨_, hcont⟩ hsrc htgt, hmem⟩
 
 end Generic
-
 
 end DifferentialGeometry.Topology

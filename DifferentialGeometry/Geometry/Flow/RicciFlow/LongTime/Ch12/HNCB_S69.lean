@@ -4,32 +4,21 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.LateCutFamilyO
 
 set_option autoImplicit false
 
-/-!
-# CH12-S69 G1: `hNCB_S69` -- the `hNCB` leaf of `exists_late_cut_family_of_cores_v4_S59`
-
-Statement = the `hNCB` binder of `exists_late_cut_family_of_cores_v4_S59`, verbatim.  Proof: the stage
-theorem `ncb_stage_S69` (S39 + S51/S62 producer facts), transported to the slice by `ncb_slice_S69`
-along `realDec_eq_S31`; size `max δ (√(1+δ) e^{-level/2} D_m) ≤ w` by `small_size_S62` for late `j`
-(`B.accuracy_decay` and `htimes`), then `NearlyCuspidalBoundary.weaken`.
--/
-
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Topology
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry
-open GC.Endpoint GC.GraphManifold DifferentialGeometry.Geometry.Hyperbolic Set
-open GC.Topology GC.LongTime
+open DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Geometry.Hyperbolic Set
+open DifferentialGeometry.Topology DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff ENNReal
 
 universe u
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-/-- **`hNCB` of the late-cut family (CH12-S69 G1).**  Statement verbatim the `hNCB` binder of
-`exists_late_cut_family_of_cores_v4_S59`. -/
-theorem hNCB_S69 {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+theorem hNCB_S69 {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     {K : ℕ} (slices : ℕ → RegularSlice F.observation)
     (htimes : ∀ j : ℕ, (j : ℝ) < (slices j).time)
     (B : BufferedPersistentCores F (K + 4))
@@ -91,4 +80,4 @@ theorem hNCB_S69 {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.R
     (postMetric_regularSlice F.observation (slices j)) C _ hdecEq i hdisj hne
   exact ⟨N.weaken hsm⟩
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

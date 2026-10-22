@@ -11,7 +11,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry.TensorMetric
   (metricDiffAt metricDiffSq metricDiffSq_def traceNormSq_le reLowerPair reLowerPairSq_le)
@@ -920,6 +920,6 @@ theorem energyEdgeCont (g₁ g₂ : Real → SmoothRiemannianMetric I M) {a b : 
 
 end EdgeContinuity
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end

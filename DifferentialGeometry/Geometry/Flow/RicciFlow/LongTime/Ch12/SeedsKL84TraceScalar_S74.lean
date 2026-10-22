@@ -1,24 +1,14 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SeedsKL84EventStep_S74
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SeedsKL84TopStage_S74
 
-/-!
-# CH12-S74 G2 (b1'), assembly: the backward trace of `x0` with the scalar barrier on the window
-
-`exists_trace_scalar_bound_S74`: on a history `H`, for a regular time `u` and `a ≤ u`, if the scalar at
-`x0` (time `u`, active stage) is `< β⁻¹` and `(β - 2C(u - a))⁻¹ < C₁²/(4 r0²)`, every event of the
-window has the cap exclusion data (`hscale`, `hrc`, `hnom`) and `θ ≤ M`, `β M < 1`, `P2` on the slabs,
-then the backward trace `X` of `x0` over `[a, u]` exists and along it, at every `w ∈ [a, u]`,
-`R(stageMetric (activeStage w) w)(X(w)) ≤ (β - 2C(u - w))⁻¹`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-open Set Filter DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
+open Set Filter DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
 open scoped Topology
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -96,4 +86,4 @@ theorem exists_trace_scalar_bound_S74 (H : ObservedHistory.{u}) {p : CutoffParam
     (H.activeStage_mem w) haw hwu
   exact this
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

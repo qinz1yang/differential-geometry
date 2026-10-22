@@ -1,18 +1,6 @@
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.NoncompactMinimizer
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.AreaMinimality
 
-
-
-
-
-
-
-
-
-
-
-
-
 noncomputable section
 
 open Bundle Manifold DifferentialGeometry Set ContinuousMap
@@ -23,11 +11,6 @@ namespace DifferentialGeometry.Geometry
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M] [T3Space M]
-
-
-
-
-
 
 theorem exists_morrey_disk (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (hcomplete : RiemannianMetricComplete g)
@@ -40,17 +23,12 @@ theorem exists_morrey_disk (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
   exact ⟨u, isMorreyDisk_of_energy_attainment g hγ.smooth hγ.immersed
     hsmooth hconf hharm henergy ⟨σ, hσ, htrace⟩ heq⟩
 
-
-
-
 def selectedMorreyDisk (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (hcomplete : RiemannianMetricComplete g)
     (hregular : HomogeneouslyRegularMetric g)
     (γ : freeLoop M) (hγ : IsSmoothEmbeddedLoop (E := E) γ)
     (hfinite : (spanningDiskCompetitors g γ).Nonempty) : C(closedDisk, M) :=
   Classical.choose (exists_morrey_disk g hcomplete hregular γ hγ hfinite)
-
-
 
 theorem selectedMorreyDisk_isMorrey (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (hcomplete : RiemannianMetricComplete g)

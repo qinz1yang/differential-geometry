@@ -29,10 +29,6 @@ private theorem normalized_projection_power_hasFDerivAt (c w : ℂ) (m : ℕ) :
   change w ^ m * v = v * w ^ m
   exact mul_comm _ _
 
-/-- The derivative of an actual original-chart inverse-germ graph equals the
-normalized derivative of the same height in its supplied root coordinate.
-The literal power relation determines the normalization, with no equation or
-regularity assumption at the branch center. -/
 theorem chartLeadingPlaneProjection_graph_fderiv_eq_normalized_gradient
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] {M : Type*} [TopologicalSpace M]

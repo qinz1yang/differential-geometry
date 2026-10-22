@@ -1,24 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6TerminalBCDLocalKernelP6F3
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6KSWGuardedCone3C11KX
 
-/-!
-# FOOT3 slice kernel 的 guarded 孪生（HSTAY-A4 G1，后缀 `_P6HS`；R-C11-21 D-21-8 第三路线）
-
-FOOT3 kernel `RetainedCoreHistory.slice_scalar_bound_localDeriv_P6F3` 走 P6WB
-（`…_terminal_window_P6WB`，反证取 `Bw n = n + 1 + θ`，∃ 窗口深度 `Bw`），U 侧导数 / 梯度要在整窗
-`v − Bw/R(v, w) ≤ v′` 上给。本文件把 SLT 核换成 KSWEXIT G8 的 guarded ShortSLT
-`shortSLT_guarded_C11KX : 0 < θ → ShortSLTGuarded_C11KX θ`（PROVED，无 binder），`θ := 1/2`：
-* **`RetainedCoreHistory.slice_scalar_bound_localDeriv_guarded_P6HS`**（PROVED）：P6F3 kernel 证明体逐字
-  （prefix 化同 P6F3），差别只有三处：
-  1. 常数 `∃ Q Λ Dcap Rrad ζ₀ Rad`（不再 ∃ `Bw`）；窗口深度固定为 `θ = 1/2`：`v − 1/2/R(v, w) ≤ v′`；
-  2. `hslabL`（前 slab 沿 U 出发 trace，guard 按 trace 的终端点 `z` 计）、`hderL`、`hgrad` 的每个求值点多一个
-     逐点 guard `GuardKX_C11KX (R(v, ·)) q Ctime v v′ z`（`2·Ctime·max(R(v, z), q)·(v − v′) ≤ 1`）——
-     **只要求自适应短窗**；
-  3. κ（`hnc`）、pinching、`hW`、records、`hnot`（`1/2·scale⁻¹`）与 P6F3 逐字（κ 不加 guard，严格更强的前提）。
-  结论与 P6F3 逐字。
-生成：build-logs/scratch/HSTAY-A4/gen/gen1.py（P6F3 l.47–142 切文本 + 断言替换）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -26,17 +8,15 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
-/-- **guarded slice kernel（`_P6HS`，PROVED ⇐ `shortSLT_guarded_C11KX`）**：P6F3
-`slice_scalar_bound_localDeriv_P6F3` 的孪生；窗口 `θ = 1/2`、U 侧导数 / 梯度只在 KX guard 上要求。 -/
 theorem RetainedCoreHistory.slice_scalar_bound_localDeriv_guarded_P6HS
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) (κ C1 C2 : ℝ) (hκ : 0 < κ) (Ctime Cgrad : ℝ≥0)
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) (A : ℝ) (hA : 0 < A)
@@ -138,13 +118,4 @@ theorem RetainedCoreHistory.slice_scalar_bound_localDeriv_guarded_P6HS
         Fin.le_def.mpr (Fin.le_def.mp hl), K.backwardPointTraceOfPrefix j.castSucc Btr, b, x, h1,
         h2, h3⟩)
 
-/-- consumer（G1）：guarded kernel ⇒ P6F3 kernel 形的同一结论（guard 丢掉即得旧前提的特例）。 -/
-example {ε : ℝ} (hεle : ε ≤ coneAccuracy) (κ C1 C2 : ℝ) (hκ : 0 < κ) (Ctime Cgrad : ℝ≥0)
-    {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) (A : ℝ) (hA : 0 < A)
-    (Cq : ℝ) : ∃ Q : ℝ, 1 ≤ Q := by
-  obtain ⟨Q, -, -, -, -, -, hQ, -⟩ :=
-    RetainedCoreHistory.slice_scalar_bound_localDeriv_guarded_P6HS.{u} hεle κ C1 C2 hκ Ctime Cgrad
-      hphi A hA Cq
-  exact ⟨Q, hQ⟩
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

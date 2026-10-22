@@ -1,23 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.CurvatureScaleMaximalSelection
 import DifferentialGeometry.Geometry.Comparison.Volume.RicciScalePacketFamily
 
-/-!
-# LC87 producer piece P1 at the curvature scale (consumer)
-
-`exists_fin_packet_family_of_ricci_bound` (`Geometry/Comparison/Volume/RicciScalePacketFamily.lean`)
-bound to the actual curvature scale `ρ p = c R_p` of a smooth metric on a compact connected
-manifold, every ball a `g`-ball.  For an ARBITRARY packet type: if every point of a stratum `S`
-carries a packet centred there whose plateau contains `B(p, 4 a ρ(p))` and whose domain lies in
-`B(p, C ρ(p))`, a finite `Fin`-indexed family of such packets has distinct centres in `S`,
-disjoint selection balls, plateaus covering `S` and bounded domain multiplicity — the cover and
-overlap fields of LC87 for one family.
-
-* `exists_fin_packet_family_curvatureScale`: general `c, a, C` with `c a ≤ 1/100`, `c C ≤ 1/4`.
-* `closedThreeManifold_fin_packet_family`: on an actual connected closed oriented 3-manifold with
-  somewhere negative sectional curvature, plateaus `⊇ B(p, R_p/75)`, domains `⊆ B(p, R_p/100)`,
-  multiplicity at most `V_{-q²}(11/3) / V_{-q²}(1/3)`, `q = 3/11`.
--/
-
 set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Riemannian
@@ -40,7 +23,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [IsManifold I ∞ M] [T2Space (TangentBundle I M)]
   [T3Space M] [ConnectedSpace M] [CompactSpace M]
 
-/-- LC87 P1 at the curvature scale `ρ p = c R_p`, every ball a `g`-ball. -/
 theorem exists_fin_packet_family_curvatureScale
     (g : SmoothRiemannianMetric I M) (hfin : ∀ p : M, curvatureRadius g p ≠ ⊤) (S : Set M)
     {c a C : ℝ} (hc : 0 < c) (ha : 0 < a) (hC : 0 ≤ C)
@@ -85,10 +67,6 @@ theorem exists_fin_packet_family_curvatureScale
 
 end Inner
 
-/-- LC87 P1 on an actual connected closed oriented 3-manifold with somewhere negative sectional
-curvature: plateaus containing `B(p, R_p/75)` and domains inside `B(p, R_p/100)` at every point of
-`S` give a finite family with disjoint `R/300`-balls, plateaus covering `S` and domain multiplicity
-at most `V_{-q²}(11/3) / V_{-q²}(1/3)`, `q = 3/11`. -/
 theorem closedThreeManifold_fin_packet_family
     (M : ConnectedClosedOrientedManifold.{u} 3)
     (g : SmoothRiemannianMetric 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) M.Carrier)

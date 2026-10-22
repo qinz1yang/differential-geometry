@@ -2,22 +2,6 @@ import DifferentialGeometry.Geometry.Comparison.Soul.NormalFlowGluing
 import DifferentialGeometry.Geometry.Comparison.Soul.NormalBundleCompactness
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 
-/-!
-# The open unit disk bundle is diffeomorphic to the whole bundle (kernel of LC61)
-
-Frozen blueprint master207A, corollary `cor:collapse-joint-open-ball-type` (LC61, lines
-23460–23495). Its proof identifies the interior of the closed unit normal disk bundle with the
-entire normal bundle by the mutually inverse fibrewise maps
-`v ↦ v / √(1 - ‖v‖²)` and `z ↦ z / √(1 + ‖z‖²)`, smooth also at the zero section because the
-squared norm is smooth and the denominators are positive.
-
-We prove this for ANY smooth vector bundle `V → B` and any smooth function `Q ≥ 0` on its total
-space that is fibrewise homogeneous of degree two (`Q (c • v) = c² Q v`), e.g. the squared length of
-a smooth fibre metric. The output is a `PartialDiffeomorph` of the total space with source
-`{Q < 1}` and target everything, given by the displayed formula. The instance for the PC soul normal
-bundle (squared `g`-length) is `exists_soul_normal_openDisk_partialDiffeomorph`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -37,7 +21,6 @@ variable {EB F : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB]
   [∀ x, TopologicalSpace (V x)] [TopologicalSpace (TotalSpace F V)]
   [FiberBundle F V] [VectorBundle ℝ F V]
 
-/-- Fibrewise scalar multiplication `(c, z) ↦ c • z` is smooth on the total space. -/
 theorem contMDiff_totalSpace_smul :
     ContMDiff (𝓘(ℝ, ℝ).prod (IB.prod 𝓘(ℝ, F))) (IB.prod 𝓘(ℝ, F)) ∞
       (fun z : ℝ × TotalSpace F V => (⟨z.2.proj, z.1 • z.2.snd⟩ : TotalSpace F V)) := by
@@ -53,7 +36,6 @@ theorem contMDiff_totalSpace_smul :
   filter_upwards [he] with y hy
   exact (e.linear ℝ hy).map_smul y.1 y.2.snd
 
-/-- Scaling by a scalar function that is smooth on an open set is smooth there. -/
 theorem contMDiffOn_totalSpace_smul_of_contMDiffOn {f : TotalSpace F V → ℝ}
     {s : Set (TotalSpace F V)} (hf : ContMDiffOn (IB.prod 𝓘(ℝ, F)) 𝓘(ℝ, ℝ) ∞ f s) :
     ContMDiffOn (IB.prod 𝓘(ℝ, F)) (IB.prod 𝓘(ℝ, F)) ∞
@@ -61,9 +43,6 @@ theorem contMDiffOn_totalSpace_smul_of_contMDiffOn {f : TotalSpace F V → ℝ}
   (contMDiff_totalSpace_smul (IB := IB) (F := F) (V := V)).comp_contMDiffOn
     (hf.prodMk contMDiffOn_id)
 
-/-- **Kernel of LC61.** For a smooth fibrewise-quadratic `Q ≥ 0`, the open "unit disk bundle"
-`{Q < 1}` is diffeomorphic to the whole total space by `z ↦ (√(1 - Q z))⁻¹ • z`, with inverse
-`w ↦ (√(1 + Q w))⁻¹ • w`; both preserve fibres. -/
 theorem exists_openDisk_partialDiffeomorph (Q : TotalSpace F V → ℝ)
     (hQ : ContMDiff (IB.prod 𝓘(ℝ, F)) 𝓘(ℝ, ℝ) ∞ Q) (hQ0 : ∀ z, 0 ≤ Q z)
     (hQsmul : ∀ (c : ℝ) (z : TotalSpace F V), Q ⟨z.proj, c • z.snd⟩ = c ^ 2 * Q z) :
@@ -76,7 +55,6 @@ theorem exists_openDisk_partialDiffeomorph (Q : TotalSpace F V → ℝ)
   let fwd : TotalSpace F V → TotalSpace F V := fun z => ⟨z.proj, (Real.sqrt (1 - Q z))⁻¹ • z.snd⟩
   let bwd : TotalSpace F V → TotalSpace F V := fun w => ⟨w.proj, (Real.sqrt (1 + Q w))⁻¹ • w.snd⟩
   have hsource : IsOpen {z : TotalSpace F V | Q z < 1} := isOpen_lt hQ.continuous continuous_const
-  -- The two scalar coefficients are smooth where they are used.
   have hcoef₁ : ContMDiffOn (IB.prod 𝓘(ℝ, F)) 𝓘(ℝ, ℝ) ∞
       (fun z => (Real.sqrt (1 - Q z))⁻¹) {z | Q z < 1} := by
     intro z hz
@@ -91,7 +69,6 @@ theorem exists_openDisk_partialDiffeomorph (Q : TotalSpace F V → ℝ)
     have hsq : ContDiffAt ℝ ∞ (fun x : ℝ => (Real.sqrt x)⁻¹) (1 + Q w) :=
       (Real.contDiffAt_sqrt hpos.ne').inv (Real.sqrt_pos.mpr hpos).ne'
     exact (hsq.contMDiffAt.comp w ((contMDiffAt_const.add (hQ w)))).contMDiffWithinAt
-  -- Algebra of the coefficients.
   have hQfwd : ∀ z, Q z < 1 → Q (fwd z) = Q z / (1 - Q z) := by
     intro z hz
     have hpos : 0 < 1 - Q z := by linarith
@@ -166,9 +143,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
   [T2Space (TangentBundle I M)]
 
-/-- **LC61 kernel for the PC soul normal bundle.** The open unit normal disk bundle (squared
-`g`-length `< 1`) of a totally convex boundaryless `S` is diffeomorphic to the whole normal bundle
-by `v ↦ v / √(1 - |v|²)`, preserving fibres and the zero section. -/
 theorem exists_soul_normal_openDisk_partialDiffeomorph
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
     {S : Set M} (hconv : IsTotallyConvex g S) (hB : relBoundary I S = ∅) :

@@ -1,16 +1,11 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopArcSublevel
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopArcSublevel
 
-/-!
-The actual original ball and deep solid core give two native vertices with their WHOLE faces.
-The original nonempty handle and SAME circle region retain genuine ambient cover and interiors.
--/
 set_option autoImplicit false
 noncomputable section
 open Set Function Metric Manifold DifferentialGeometry DifferentialGeometry.Topology
-open GC.GraphManifold GC.Endpoint
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff Topology
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 private def loopVertexIndex : Fin standardLoopBallHandleCycle.len :=
   ⟨0,standardLoopBallHandleCycle.len_pos⟩
@@ -122,4 +117,4 @@ theorem loopCertificateVertex_cover :
         (Set.range (standardLoopBallHandleCycle.handle loopVertexIndex).map)] at hc
   exact hc
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

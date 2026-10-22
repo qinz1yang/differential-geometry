@@ -13,7 +13,7 @@ open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Topology.Handle
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.StaticCapWitness
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.StaticCapWitness
 
 universe u
 
@@ -145,7 +145,7 @@ theorem reparametrizeCap_cap_metric (x : ThreeBall) :
     (B.contMDiff.mdifferentiableAt (by simp))]
   rfl
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.StaticCapWitness
+end DifferentialGeometry.RicciFlow.Surgery.Topology.StaticCapWitness
 
 end
 
@@ -160,7 +160,7 @@ open Set Function Manifold
 open DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.StaticCapWitness
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.StaticCapWitness
 
 universe u
 
@@ -215,7 +215,7 @@ theorem range_cap_reparametrizeCapOfLinearIsometry :
   S.range_cap_reparametrizeCap (S.capLinearIsometryDiffeomorph A) a
     (S.capLinearIsometryDiffeomorph_boundary A a ha)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.StaticCapWitness
+end DifferentialGeometry.RicciFlow.Surgery.Topology.StaticCapWitness
 
 end
 

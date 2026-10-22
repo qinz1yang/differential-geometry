@@ -1,43 +1,16 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Gluing
 import Mathlib.GroupTheory.HNNExtension
 
-/-!
-# Gluing along a non-separating seam
-
-Chapter 6, K09, second tier. `TwoComponentCover U V` records an open cover of a space by
-path-connected `U` and `V` whose intersection has exactly two path components, through `base` and
-`far`, such that π₁ of the `base` component maps bijectively to π₁(V), both components are
-π₁-injective into `U`, and the `far` component is π₁-injective into `V`. From the groupoid van
-Kampen theorem (`seifertVanKampen`) and anchor paths chosen in each piece, `equivExtension`
-identifies π₁ of the space at `base` with the HNN extension of π₁(U) whose stable letter conjugates
-the image of the `far` component through `V` (`rightEdge`) to its image through `U` (`leftEdge`):
-the anchored functors on the fundamental groupoids of `U` and `V` descend through the pushout, and
-the inverse is `HNNExtension.lift` with the loop `connectorLoop`. The base group embeds
-(`injective_fundamentalGroup_map_left`, from `HNNExtension.of_injective`).
-
-For a torus presentation and a seam `j` that does not separate (`¬ IsSeparating`), the complement of
-the seam torus and the open collar form such a cover (`nonSeparatingCover`): the complement is the
-common side, and the two halves of the collar off the torus are the components, told apart by the
-collar coordinate `gapTime`. The torus pushed to level `∓1/2` is a π₁-isomorphism onto each half
-(`bijective_gapLevel_neg`, `bijective_gapLevel_pos`, by a clopen retraction onto a slab and
-`slabHomotopyEquiv`). `nonSeparatingVanKampen` is the resulting HNN description of π₁(W) when the
-two ends `leftEnd`, `rightEnd` (the pushed-off tori in the complement) are π₁-injective at one
-basepoint, and then the seam torus is π₁-injective at every basepoint
-(`injective_seamTorus_of_not_isSeparating`). `SeamInjective` combines this with the separating case
-of `Gluing`, and `incompressible_toTorusDecomposition_of_seamInjective` gives the incompressibility
-of the K04 torus decomposition from these per-seam hypotheses.
--/
-
 set_option autoImplicit false
 
 noncomputable section
-open CategoryTheory DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint
-open GC.GraphManifold DifferentialGeometry.Topology.VanKampen
+open CategoryTheory DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.VanKampen
 open scoped ContDiff Topology ContinuousMap
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 attribute [local instance] uliftGroupoid
 
@@ -584,7 +557,6 @@ theorem toExtension_comp_ofExtension : K.toExtension.comp K.ofExtension = Monoid
   · rw [MonoidHom.comp_apply, MonoidHom.id_apply, ofExtension, HNNExtension.lift_t]
     exact K.toExtension_connectorLoop
 
-
 open Classical in
 def ambientAnchor (x : X) :
     FundamentalGroupoid.mk ((subsetToAmbient U) (interToLeft U V K.base)) ⟶
@@ -800,7 +772,7 @@ theorem bijective_fundamentalGroup_map_of_comp (f : C(T, Y)) (g : C(Y, Z)) (t : 
     (hf : Function.Bijective (FundamentalGroup.map f t))
     (hgf : Function.Bijective (FundamentalGroup.map (g.comp f) t)) :
     Function.Bijective (FundamentalGroup.map g (f t)) := by
-  rw [GC.Topology.fundamentalGroup_map_comp, MonoidHom.coe_comp] at hgf
+  rw [DifferentialGeometry.Topology.fundamentalGroup_map_comp, MonoidHom.coe_comp] at hgf
   refine ⟨fun a b hab => ?_, fun c => ?_⟩
   · obtain ⟨a', rfl⟩ := hf.2 a
     obtain ⟨b', rfl⟩ := hf.2 b
@@ -812,7 +784,7 @@ theorem injective_fundamentalGroup_map_of_comp (f : C(T, Y)) (g : C(Y, Z)) (t : 
     (hf : Function.Surjective (FundamentalGroup.map f t))
     (hgf : Function.Injective (FundamentalGroup.map (g.comp f) t)) :
     Function.Injective (FundamentalGroup.map g (f t)) := by
-  rw [GC.Topology.fundamentalGroup_map_comp, MonoidHom.coe_comp] at hgf
+  rw [DifferentialGeometry.Topology.fundamentalGroup_map_comp, MonoidHom.coe_comp] at hgf
   intro a b hab
   obtain ⟨a', rfl⟩ := hf a
   obtain ⟨b', rfl⟩ := hf b
@@ -1060,7 +1032,7 @@ theorem bijective_gapLevel_neg (t : Torus) :
       (by norm_num)) t) := by
   have hc : G.gapLevel j (-2⁻¹) ⟨by norm_num, by norm_num⟩ (by norm_num) =
       (G.negativeInclusion j).comp (slabCore (-1) 0 (-2⁻¹) ⟨by norm_num, by norm_num⟩) := rfl
-  rw [hc, GC.Topology.fundamentalGroup_map_comp, MonoidHom.coe_comp]
+  rw [hc, DifferentialGeometry.Topology.fundamentalGroup_map_comp, MonoidHom.coe_comp]
   refine (bijective_fundamentalGroup_map_of_clopen _ _ (G.negativeRetraction_leftInverse j) _
     (G.isClopen_gapTime_neg j) (G.negativeInclusion_retraction j) _ ?_).comp
     (bijective_slabCore _ _ _ _ t)
@@ -1073,7 +1045,7 @@ theorem bijective_gapLevel_pos (t : Torus) :
       (by norm_num)) t) := by
   have hc : G.gapLevel j 2⁻¹ ⟨by norm_num, by norm_num⟩ (by norm_num) =
       (G.positiveInclusion j).comp (slabCore 0 1 2⁻¹ ⟨by norm_num, by norm_num⟩) := rfl
-  rw [hc, GC.Topology.fundamentalGroup_map_comp, MonoidHom.coe_comp]
+  rw [hc, DifferentialGeometry.Topology.fundamentalGroup_map_comp, MonoidHom.coe_comp]
   refine (bijective_fundamentalGroup_map_of_clopen _ _ (G.positiveRetraction_leftInverse j) _
     (G.isClopen_gapTime_pos j) (G.positiveInclusion_retraction j) _ ?_).comp
     (bijective_slabCore _ _ _ _ t)
@@ -1171,7 +1143,7 @@ theorem injective_seamTorus_of_not_isSeparating [ConnectedSpace W.Carrier]
     isPathConnected_iff_pathConnectedSpace.mp (G.isPathConnected_seamCollar j)
   have h1 : Function.Injective (FundamentalGroup.map
       ((subsetToAmbient (G.seamSurface j)ᶜ).comp (G.leftEnd j)) t₀) := by
-    rw [GC.Topology.fundamentalGroup_map_comp, MonoidHom.coe_comp]
+    rw [DifferentialGeometry.Topology.fundamentalGroup_map_comp, MonoidHom.coe_comp]
     exact (G.nonSeparatingCover j h t₀ hl hr).injective_fundamentalGroup_map_left.comp hl
   have h2 : (subsetToAmbient (G.seamSurface j)ᶜ).comp (G.leftEnd j) =
       (subsetToAmbient (G.seamCollar j)).comp
@@ -1180,13 +1152,13 @@ theorem injective_seamTorus_of_not_isSeparating [ConnectedSpace W.Carrier]
   rw [h2] at h1
   have h3 := injective_fundamentalGroup_map_of_comp _ _ t₀
     (G.bijective_collar_gapLevel j _ _ _ t₀).2 h1
-  have h4 := (GC.Topology.injective_fundamentalGroup_map_iff (subsetToAmbient (G.seamCollar j)) _
+  have h4 := (DifferentialGeometry.Topology.injective_fundamentalGroup_map_iff (subsetToAmbient (G.seamCollar j)) _
     (G.seamTorusIn j (G.seamCollar j) le_rfl t₀)).mp h3
   have h5 : Function.Injective (FundamentalGroup.map ((subsetToAmbient (G.seamCollar j)).comp
       (G.seamTorusIn j (G.seamCollar j) le_rfl)) t₀) := by
-    rw [GC.Topology.fundamentalGroup_map_comp, MonoidHom.coe_comp]
+    rw [DifferentialGeometry.Topology.fundamentalGroup_map_comp, MonoidHom.coe_comp]
     exact h4.comp (G.bijective_seamTorusIn j (G.seamCollar j) rfl t₀).1
-  rw [GC.Topology.injective_fundamentalGroup_map_iff (G.seamTorus j) t t₀]
+  rw [DifferentialGeometry.Topology.injective_fundamentalGroup_map_iff (G.seamTorus j) t t₀]
   exact h5
 
 def SeamInjective (t₀ : Torus) : Prop :=
@@ -1227,4 +1199,4 @@ end Closed
 
 end TorusPresentation
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

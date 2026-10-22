@@ -6,34 +6,19 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SeedVolumeBa
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Scalar
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Subsequence
 
-/-!
-# CX-SPINE：原 stage carrier 上的实际 first-level scalar escape
-
-TimeCore 从同一个 small seed 生产 canonical base；canonical unit ball 直接启动纯
-radius-escape，不需要 gradient 假设。每个严格内球上的纯 scalar bound 转为辅助种子尺度，
-实际 bounded-ball traced-region producer 支付全部 jets，再由 stage compactness 生产
-volume 与完整 pointed limit 数据。
-
-辅助尺度和主尺度分别为 Qaux 与 Qbase = chi * Qaux；输入球半径为 Rwide/sqrt(chi)，
-主尺度时间深度为 chi*beta0/(m+1)，Rm 系数为 Km/chi。每个固定 m 之后再选 late time。
-不假设 Good、derivative、trace、volume 或 canonical-witness supply。
-唯一 surgery-scale guard 是 neckRadius(t) <= r，没有 ratio 上界。
-本定理生产实际 escape limit；最终 hspine 反证仍须消费该极限。
--/
-
 set_option autoImplicit false
 noncomputable section
 
 open Set Filter DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
-open GC.GeneralFlow
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery
 open scoped Manifold ContDiff ENNReal Topology NNReal
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -70,14 +55,12 @@ private theorem escape_primary_traced_region_CXSP
   rw [ht, hk, ← hr]
   exact h
 
-/-- TimeCore 与实际 prepared chain 在原 stage carrier 生产 scalar-escape pointed limit
-的完整数据；辅助常数先于 sequence 及其 primary-scale multiplier 选取。 -/
 theorem exists_prepared_time_scalar_escape_CXSP
     (P : OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
         {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
-        (S : PreparedSpatialChain pBase Γf P g) (F : GC.Interface.RawSurgery P g)
+        (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
         (q : CutoffParameters), F.tower = S.tower →
         (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
           q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
@@ -305,4 +288,4 @@ theorem exists_prepared_time_scalar_escape_CXSP
     hradial, hcompact, hcapture, hmetric, fun n => hfinite (f n),
     hdist.comp hf.tendsto_atTop, hescape.comp hf.tendsto_atTop⟩
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

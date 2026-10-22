@@ -4,30 +4,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CrossingSca
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalScalarBall
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalScalarCurvature
 
-/-!
-# incoming-slab terminal localized BCD 的 K 层 kernel（O-CH11-BCDT G1a，后缀 `_P6BT`）
-
-HFOOT 遗留 F2 `hlocBCD` 的两块 K 层零件（不含 tower / selected family）：
-* **`RetainedCoreHistory.terminal_scalar_bound_P6BT`（terminal kernel）**：P6LS3
-  `slice_scalar_bound_of_not_capWindowPoint_window_pinch_P6LS3`（P6WB 局部化 SLT 窗口 kernel 的 K 层单切片包装，
-  常数 `∃ Q Λ Dcap Rrad ζ₀ Rad Bw` 在 history 之前）取 `A' = 2A`、`Cq' = 2Cq`，在 event `j` 的 incoming slab 上
-  对 `t → s⁻`（`s = time j.succ`）的每个切片、基点 `w = x.1` 实例化，再取 terminal 极限：
-  `TerminalLimitMetric.eventually_riemannianEDistOf_lt`（`B_ḡ(x, A/√R_k) ⊆ B_t(x, A/√R_k)`
-  eventually）+
-  `TerminalLimitMetric.tendsto_metricScalarAt`（`R(t, ·) → R_ḡ`）；`R_ḡ(x) = R_k` ⇒
-  eventually `R_k/2 < R(t, x) < 2R_k`，故 `QA = 2Q`。U 侧 CN 只要求在 `B_t(x, 2·Rad/√R_k)` 上
-  （eventually in `t`）。
-  slab 导数 / 梯度用全局阈值 `qd ≤ q` 形（derivative supply），κ 用 slab 内 tested 形（κ supply），
-  pinching 逐 event 全 slab（HI supply），records 为 late 形，`¬CWP` 为 late 展开形（eventually in `t`）。
-* **`RetainedCoreHistory.eventually_witness_of_hwin_P6BT`（CN 局部化）**：selection 的 `hwin`
-  （seed-trace 距离区域、阈值 `4R`）+ pre-surgery 种子距离余量 `hmargin`
-  （`d_t(O⁻, p′) ≤ d_σ(O(σ), y) + L/(2√R)`，t → s⁻；来源 DIST `surgery_no_shortcut_C11D`）⇒
-  eventually in `t`，`B_t(p′, r)`（`r ≤ L/(2√R)`）上阈值 `q ≥ 4R` 以上的 incoming-slab spatial witness。
-  证明 = 三角不等式 + slab HEq 管线（照 `hcenE_history_P6HE` / `hW_of_selection_P6M`）。
-* 小引理：`scalar_eq_of_heq_P6BT`（`σ = time i.succ` 处 `R(σ, y) = R⁺(q)`，HFOOT `_P6PF` 副本）、
-  `witness_heq_P6BT`（witness 沿 stage / metric / 点 HEq 搬运）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -35,16 +11,15 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 open Perelman.CanonicalNeighborhood.FiniteHorn
 
-/-- witness 沿 stage / metric / 点的 HEq 搬运。 -/
 theorem witness_heq_P6BT {A B : OrientedThreeStage.{u}} (hAB : A = B) {gA : A.Metric}
     {gB : B.Metric} (hg : HEq gA gB) {a : A.Carrier} {b : B.Carrier} (hab : HEq a b)
     {ε C1 C2 : ℝ}
@@ -57,7 +32,6 @@ theorem witness_heq_P6BT {A B : OrientedThreeStage.{u}} (hAB : A = B) {gA : A.Me
 
 namespace ObservedHistory
 
-/-- `σ = time i.succ` 处 `R(σ, y) = R⁺(q)`（`HEq y q`；HFOOT `scalar_eq_of_heq_P6PF` 副本）。 -/
 theorem scalar_eq_of_heq_P6BT (H : ObservedHistory.{u}) (i : Fin H.eventCount)
     {σ : Icc (0 : ℝ) H.horizon} (hσ : (σ : ℝ) = H.time i.succ) {y : (H.stageAt σ).Carrier}
     {q : (H.stage i.succ).Carrier} (hq : HEq y q) :
@@ -76,9 +50,6 @@ end ObservedHistory
 
 namespace RetainedCoreHistory
 
-/-- **CN 局部化（`_P6BT`）**：`hwin`（seed-trace 区域 CN，阈值 `4R`）+ pre-surgery 种子距离余量
-`hmargin`（t → s⁻）⇒ eventually in `t`，incoming slab `B_t(p′, r)`（`r ≤ L/(2√R)`）上阈值 `q ≥ 4R`
-以上的 spatial witness。 -/
 theorem eventually_witness_of_hwin_P6BT (K : RetainedCoreHistory.{u}) (j : Fin K.eventCount)
     {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     {Tn aSeed σ : Icc (0 : ℝ) K.toHistory.horizon} (haT : aSeed ≤ Tn)
@@ -185,7 +156,6 @@ theorem eventually_witness_of_hwin_P6BT (K : RetainedCoreHistory.{u}) (j : Fin K
   exact witness_heq_P6BT (congrArg K.toHistory.stage hact)
     (ObservedHistory.stageMetric_slab_heq_P6ST2 j (t := t') ht1.1.le ht1.2) hxx hgood.1
 
-/-- `√Rk ≤ 2√Rt`（`Rk ≤ 4Rt`）。 -/
 private theorem sqrt_le_two_mul_sqrt_P6BT {a b : ℝ} (h : a ≤ 4 * b) :
     Real.sqrt a ≤ 2 * Real.sqrt b := by
   have h4 : Real.sqrt (4 * b) = 2 * Real.sqrt b := by
@@ -194,9 +164,6 @@ private theorem sqrt_le_two_mul_sqrt_P6BT {a b : ℝ} (h : a ≤ 4 * b) :
   rw [← h4]
   exact Real.sqrt_le_sqrt h
 
-/-- **terminal kernel（`_P6BT`）**：P6LS3 单切片 kernel（`A' = 2A`、`Cq' = 2Cq`）在 event `j` 的 incoming slab
-上对 `t → s⁻` 实例化 + terminal 极限。常数 `∃ Q Λ Dcap Rrad ζ₀ Rad Bw` 在 history 之前；结论
-`B_ḡ(x, A/√R_k)` 上 `R_ḡ ≤ 2Q·R_k`（`R_ḡ(x) = R_k`）。 -/
 theorem terminal_scalar_bound_P6BT {ε : ℝ} (hεle : ε ≤ coneAccuracy) (κ C1 C2 : ℝ)
     (hκ : 0 < κ) (Cder Cgrad : ℝ≥0) {phi : ℝ → ℝ}
     (hphi : Perelman.AdmissiblePinchingFunction phi) (A : ℝ) (hA : 0 < A) (Cq : ℝ) :
@@ -331,4 +298,4 @@ theorem terminal_scalar_bound_P6BT {ε : ℝ} (hεle : ε ≤ coneAccuracy) (κ 
 
 end RetainedCoreHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

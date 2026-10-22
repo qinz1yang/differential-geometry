@@ -6,9 +6,9 @@ noncomputable section
 open Filter Manifold Set
 open scoped Topology Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
@@ -108,7 +108,6 @@ theorem exists_finiteHorn_approximate_pair_depth :
   have h := hclose k z
   rw [ite_eq_right hz] at h
   simpa only [C, z, mul_div_cancel₀ _ (hr k).ne', UniformSpace.Completion.dist_eq, dist_comm] using h
-
 
 omit [SigmaCompactSpace W] in
 theorem finiteHorn_approximate_pair_of_endRay_dist_lt_sum
@@ -213,5 +212,4 @@ theorem finiteHorn_approximate_pair_of_endRay_dist_lt_sum
   rw [ite_eq_right hz] at h
   simpa only [C, z, mul_div_cancel₀ _ (hr k).ne', UniformSpace.Completion.dist_eq, dist_comm] using h
 
-
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

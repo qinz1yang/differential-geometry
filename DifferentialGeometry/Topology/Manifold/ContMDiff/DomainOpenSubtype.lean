@@ -6,7 +6,6 @@ open Set Function Manifold TopologicalSpace
 open scoped ContDiff Topology
 namespace DifferentialGeometry.Manifold
 
-
 theorem contMDiffOn_of_contMDiff_open_restrict
     {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace H M]

@@ -1,6 +1,8 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.GeneralCanonicalProduction
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.MarkedContinuation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryNoncollapsingPresentation
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalNeighborhoodInduction
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryPresentation
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryNoncollapsingPresentation.Basic
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreHistoryPrefixTransport
 
 set_option autoImplicit false
@@ -9,17 +11,15 @@ noncomputable section
 
 open Set Manifold
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff NNReal
 
-namespace GC.GeneralFlow
+namespace DifferentialGeometry.RicciFlow.Surgery
 
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/- The actual finite induction does not require its terminal incoming slab to
-end at a singular time. Model and cutoff budgets still follow B and κ. -/
 private theorem regularCanonical_of_leaves
     (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric)
     (hpinch : PinchingThroughSurgery P₀ g₀) (hnon : NoncollapsingThroughSurgery P₀ g₀)
@@ -172,9 +172,6 @@ private theorem regularCanonical_of_leaves
     (G.gradientBoundBefore_mono ht₀.2.le hcl.2.2.1)
     (G.spatiallyCanonicalBefore_mono ht₀.2.le hcl.2.2.2)
 
-/-- A genuine finite-B canonical cutoff family controls noncollapse on its entire
-actual observation, including a final regular closed slab. The family is the
-caller's selected family, and the positive budget packet precedes the history. -/
 theorem exists_regular_observation_noncollapsed
     (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) :
     ∃ εbar : ℝ, 0 < εbar ∧
@@ -242,6 +239,6 @@ theorem exists_regular_observation_noncollapsed
       hcl p₀ δbound ρbound hacc hD hm hδb hρb hΛp H A hlast hhor hclass
     simpa only [hlast] using hnc
 
-end GC.GeneralFlow
+end DifferentialGeometry.RicciFlow.Surgery
 
 end

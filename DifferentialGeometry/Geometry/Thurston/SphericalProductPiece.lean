@@ -2,10 +2,11 @@ import DifferentialGeometry.Geometry.Thurston.ElementaryModels
 import DifferentialGeometry.Geometry.Metric.AddCircle
 import DifferentialGeometry.Topology.ThreeManifold.SphereMappingTorusTrivialization
 import DifferentialGeometry.Topology.Diffeomorph.Product
-namespace GC.Geometry
+
+namespace DifferentialGeometry.Geometry
 open DifferentialGeometry DifferentialGeometry.Geometry
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
-open scoped Manifold ContDiff Topology
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+open scoped _root_.Manifold ContDiff _root_.Topology
 set_option autoImplicit false
 noncomputable section
 local instance : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
@@ -83,4 +84,4 @@ theorem sphereTwoTimesCircle_factor_geometry
     sphereTwoTimesCircle_complete_model_atlas.pullback f⟩
 
 end
-end GC.Geometry
+end DifferentialGeometry.Geometry

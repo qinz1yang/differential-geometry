@@ -1,22 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPacketsBFRZ
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14ZeroTypesProducer
 
-/-!
-# Closed instance of the complete final boundary family (lane BFAM-ZD)
-
-`eventually_nonempty_localPacketsOnBFRZ_closed_BFZD`: non-vacuous use of `LocalPacketsOnBFRZ` —
-on one tail of every closed standing sequence (the statement of the complete closed producer
-`eventually_nonempty_localChartPacketsC14Z_FAMZ`, lane C14-FAM-Z, every parameter clause verbatim)
-the complete final boundary family with all four regions `univ` exists on the same scale `ρ`, with
-the orientation `hor i` of the closed producer. Assembly: `LocalPacketsOnBF.ofClosedC14` of the
-complete closed family, the two-stratum bound from the closed rank exclusion
-(`exists_eventual_scaled_strata_without_three`, as in
-`eventually_nonempty_localPacketsOnBFR_closed_BCG5`; its volume threshold folded into `w₀`), the
-zero sublevel types of the SAME zero family (`zero_sublevel_types` of the closed family; the
-closed specialization keeps the centres, models and radial functions) and (BD) from the closed
-LFR44 item 2 (`weak_edge_density` of `LocalChartPacketsC14D`; `U₁ = univ`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -27,7 +11,7 @@ open DifferentialGeometry.Topology.Ehresmann
 open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
-open GC.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
+open DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Topology
@@ -46,10 +30,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-- **Closed instance of the complete final boundary family.** The statement of
-`eventually_nonempty_localChartPacketsC14Z_FAMZ` (every parameter clause verbatim, the same tail,
-orientation hypothesis `hor`) concluding `LocalPacketsOnBFRZ … univ univ univ univ (hor i)` on the
-same scale `ρ` with LC02's bounds. -/
 theorem eventually_nonempty_localPacketsOnBFRZ_closed_BFZD (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ → ℝ)
     (hA : ∀ C v, 0 < C → 0 < v → v < 4 * Real.pi / 3 → 0 < A C v) :
     ∃ a₂ : ℝ, 0 < a₂ ∧ ∀ γ : ℝ, 0 < γ → γ < 1 / 10 → ∃ β₀ : ℝ, 0 < β₀ ∧ β₀ ≤ a₂ ∧
@@ -109,7 +89,6 @@ theorem eventually_nonempty_localPacketsOnBFRZ_closed_BFZD (K : ℕ) (hK : 10 �
     s' hs hssmall hsb' hss' hb'd hs'd hb'e hs'e
   refine ⟨a₀, b₁, ha₀, hb₁, fun σ hσ hσa hση hσa₀ Λ hΛ hΛΔ hΛ44 hlam hbudget hend hΛ8 => ?_⟩
   obtain ⟨w₀, hw₀, h⟩ := h σ hσ hσa hση hσa₀ Λ hΛ hΛΔ hΛ44 hlam hbudget hend hΛ8
-  -- the closed rank exclusion at the same `Λ` (as in `eventually_nonempty_localPacketsOnBFR_closed_BCG5`)
   obtain ⟨w₁, hw₁, hR⟩ := exists_eventual_scaled_strata_without_three.{0, 0, 0, 0}
     (E := E3) (H := E3) (I := 𝓘(ℝ, E3)) hdim hΛ
   refine ⟨min w₀ w₁, lt_min hw₀ hw₁, fun w hw hww hwc => ?_⟩

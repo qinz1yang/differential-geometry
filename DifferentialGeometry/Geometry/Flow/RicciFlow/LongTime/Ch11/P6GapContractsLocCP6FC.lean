@@ -1,15 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6GapContractsLocP6KT2
 
-/-!
-# 槽合同 `hgapJF{,8}_loc_P6KT2` 的条件形孪生（O-CH11-FCOND R2，后缀 `_P6FC`）
-
-R21（FULL-TAKEOVER §0.2/§0.3）：final `hdistQ`（无条件）BLOCKED，改条件形 `hdistC`。本文件给 L1 合同 def 的孪生
-`hgapJF_locC_P6FC` / `hgapJF8_locC_P6FC`（体逐字，唯一差异 `hdistQ` 合取项 → `hdistC`；生成器断言恰换一处）与桥 loc ⇒
-locC（PROVED）。三项证据：旧债 ⇒ 新前提（旧 `hdistQ` ⇒ `hdistC`，桥内给出）；原调用全覆盖（所有 loc 合同 产出者可经桥喂 locC
-消费者）；无依赖回路（只依赖 `P6GapContractsLocP6KT2`）。 W9-SEL Θ 形槽的条件形见 `P6A12SlotsV10S14SelCTP6FC`（同一替换，内联）。
-生成器 `build-logs/scratch/FCOND/gen/g_r2.py`。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -18,22 +8,19 @@ open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
-open GC.LongTime.Ch11 (p6CoarseC_C11GT6 p6FineEta_C11GT6)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.LongTime (p6CoarseC_C11GT6 p6FineEta_C11GT6)
 
-/-- **`hgapJF_loc_P6KT2` 的条件形孪生（`_P6FC`，O-CH11-FCOND R2）**：体逐字，唯一差异：槽内无条件 `hdistQ` 合取项（余量
-`L/4`）换 P6CD 条件形 `hdistC`（traced region 沿子列 `φ`，同一余量 `L/4`，`Kh` 帧；生成器断言恰换一处）。`Q` 仍为 ∃；`hdistC`
-由 `hdistC_final_of_scaleK_P6FQ` 付（producer 孪生，`P6GapProducersFinalLocCP6FC`）。 -/
 def hgapJF_locC_P6FC
-    {P : OrientedThreeStage.{u}} {g : P.Metric} (F : GC.Interface.RawSurgery P g)
+    {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (q : CutoffParameters) (ε C1 C2 : ℝ) (Ctime : ℝ≥0)
     (T₀ Qt : ℕ → ℝ) : Prop :=
   ∀ A : ℝ, 1 < A → ∀ (ind : ℕ → ℕ),
@@ -42,7 +29,7 @@ def hgapJF_locC_P6FC
       (pTo : ∀ k, ((Ho k).toHistory.stageAt (Tno k)).Carrier) (r : ℕ → ℝ)
       (hr : ∀ k, 0 < r k), (∀ k : ℕ, (k : ℝ) + 1 ≤ (Tno k : ℝ)) →
       (∀ k, 2 * r k ^ 2 < (Tno k : ℝ)) →
-      (∀ k, GC.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
+      (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
       (∀ k, ENNReal.ofReal (A⁻¹ * r k ^ 3) ≤ ballVolume ((Ho k).toHistory.stageMetric
         ((Ho k).toHistory.activeStage (Tno k)) (Tno k)) (pTo k) (r k)) →
     let c : ℕ → ℝ := fun k => r k ^ 2
@@ -54,7 +41,7 @@ def hgapJF_locC_P6FC
       (Ho k).castRescale_P6X (hc k) (Tno k) (pTo k)
     ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
       (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-      (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+      (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
       (∀ k, T₀ k ≤ c k * (aSeed k : ℝ)) →
     ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
         ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
@@ -283,11 +270,8 @@ def hgapJF_locC_P6FC
                 ((Kh n).activeStage_mono (hsT n))) (y n) +
             ENNReal.ofReal (L n / Real.sqrt (R n)))
 
-/-- **`hgapJF8_loc_P6KT2` 的条件形孪生（`_P6FC`，O-CH11-FCOND R2）**：体逐字，唯一差异：槽内无条件 `hdistQ` 合取项（余量
-`L/4`）换 P6CD 条件形 `hdistC`（traced region 沿子列 `φ`，同一余量 `L/4`，`Kh` 帧；生成器断言恰换一处）。`Q` 仍为 ∃；`hdistC`
-由 `hdistC_final_of_scaleK_P6FQ` 付（producer 孪生，`P6GapProducersFinalLocCP6FC`）。 -/
 def hgapJF8_locC_P6FC
-    {P : OrientedThreeStage.{u}} {g : P.Metric} (F : GC.Interface.RawSurgery P g)
+    {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (q : CutoffParameters) (η₁ C1₁ C2₁ : ℝ) (Ctime₁ : ℝ≥0)
     (ε C1 C2 : ℝ) (Ctime : ℝ≥0) (T₀ Qt : ℕ → ℝ) : Prop :=
   ∀ A : ℝ, 1 < A → ∀ (ind : ℕ → ℕ),
@@ -296,7 +280,7 @@ def hgapJF8_locC_P6FC
         (pTo : ∀ k, ((Ho k).toHistory.stageAt (Tno k)).Carrier) (r : ℕ → ℝ)
         (hr : ∀ k, 0 < r k), (∀ k : ℕ, (k : ℝ) + 1 ≤ (Tno k : ℝ)) →
         (∀ k, 2 * r k ^ 2 < (Tno k : ℝ)) →
-        (∀ k, GC.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
+        (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
         (∀ k, ENNReal.ofReal (A⁻¹ * r k ^ 3) ≤ ballVolume ((Ho k).toHistory.stageMetric
           ((Ho k).toHistory.activeStage (Tno k)) (Tno k)) (pTo k) (r k)) →
       let c : ℕ → ℝ := fun k => r k ^ 2
@@ -308,7 +292,7 @@ def hgapJF8_locC_P6FC
         (Ho k).castRescale_P6X (hc k) (Tno k) (pTo k)
       ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
         (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-        (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+        (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         (∀ k, T₀ k ≤ c k * (aSeed k : ℝ)) →
       ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
           ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
@@ -537,10 +521,8 @@ def hgapJF8_locC_P6FC
                   ((Kh n).activeStage_mono (hsT n))) (y n) +
               ENNReal.ofReal (L n / Real.sqrt (R n)))
 
-/-- **旧 ⇒ 新（`_P6FC`）**：`hgapJF_loc_P6KT2` 蕴含 `hgapJF_locC_P6FC`（`hdistQ` ⇒
-`hdistC`，`Filter.Eventually.filter_mono`）。 -/
 theorem hgapJF_locC_of_loc_P6FC
-    {P : OrientedThreeStage.{u}} {g : P.Metric} (F : GC.Interface.RawSurgery P g)
+    {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (q : CutoffParameters) (ε C1 C2 : ℝ) (Ctime : ℝ≥0)
     (T₀ Qt : ℕ → ℝ)
     (h : hgapJF_loc_P6KT2 F q ε C1 C2 Ctime T₀ Qt) :
@@ -559,10 +541,8 @@ theorem hgapJF_locC_of_loc_P6FC
   intro c18 φ hφ D T Kc hD hT _ _
   exact Filter.Eventually.filter_mono hφ.tendsto_atTop (c18 D T hD hT)
 
-/-- **旧 ⇒ 新（`_P6FC`）**：`hgapJF8_loc_P6KT2` 蕴含 `hgapJF8_locC_P6FC`（`hdistQ` ⇒
-`hdistC`，`Filter.Eventually.filter_mono`）。 -/
 theorem hgapJF8_locC_of_loc_P6FC
-    {P : OrientedThreeStage.{u}} {g : P.Metric} (F : GC.Interface.RawSurgery P g)
+    {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (q : CutoffParameters) (η₁ C1₁ C2₁ : ℝ) (Ctime₁ : ℝ≥0)
     (ε C1 C2 : ℝ) (Ctime : ℝ≥0) (T₀ Qt : ℕ → ℝ)
     (h : hgapJF8_loc_P6KT2 F q η₁ C1₁ C2₁ Ctime₁ ε C1 C2 Ctime T₀ Qt) :
@@ -581,11 +561,4 @@ theorem hgapJF8_locC_of_loc_P6FC
   intro c18 φ hφ D T Kc hD hT _ _
   exact Filter.Eventually.filter_mono hφ.tendsto_atTop (c18 D T hD hT)
 
-
-/-- consumer：旧 loc 合同经桥喂 locC。 -/
-example {P : OrientedThreeStage.{u}} {g : P.Metric} (F : GC.Interface.RawSurgery P g)
-    (q : CutoffParameters) (ε C1 C2 : ℝ) (Ctime : ℝ≥0) (T₀ Qt : ℕ → ℝ)
-    (h : hgapJF_loc_P6KT2 F q ε C1 C2 Ctime T₀ Qt) :
-    hgapJF_locC_P6FC F q ε C1 C2 Ctime T₀ Qt := hgapJF_locC_of_loc_P6FC F q ε C1 C2 Ctime T₀ Qt h
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

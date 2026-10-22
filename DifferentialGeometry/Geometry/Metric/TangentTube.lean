@@ -1,8 +1,6 @@
 import DifferentialGeometry.Geometry.Metric.CompactTangentBall
 import DifferentialGeometry.Geometry.Metric.InfinitesimalDistance
 
-
-
 noncomputable section
 
 open Bundle Manifold Set Filter DifferentialGeometry Metric
@@ -16,8 +14,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [CompactSpace M] [T2Space M]
 
 set_option backward.isDefEq.respectTransparency false in
-
-
 
 theorem exists_metric_tangent_pair_radius (g : SmoothRiemannianMetric I M)
     {W : Set (TangentBundle I M × TangentBundle I M)} (hW : IsOpen W)

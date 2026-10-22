@@ -67,7 +67,6 @@ theorem exists_thinRegion_of_short_infinite_order
   exact hinfinite ((closedSmallSubgroup hn Γ r x).subtype.isOfFinOrder
     (isOfFinOrder_of_finite (⟨γ, hmem⟩ : closedSmallSubgroup hn Γ r x)))
 
-
 theorem exists_thinRegion_of_isConnected
     (hn : 1 ≤ n) (Γ : Subgroup (PO n 1)) (hΓ : IsDiscrete (SetLike.coe Γ))
     (r : ℝ)

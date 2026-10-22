@@ -7,6 +7,7 @@ import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.Product
 import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Calculus.CovariantDerivative
 import Mathlib.Analysis.InnerProductSpace.Spectrum
 import Mathlib.Tactic
+
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
@@ -25,7 +26,6 @@ variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable {x : M}
 
-
 def ricciDiag3 (l1 l2 l3 : Real) (i j : Fin 3) : Real :=
   if i = j then
     if i = 0 then l1 else if i = 1 then l2 else l3
@@ -39,7 +39,6 @@ def standardRmDiag3 (l1 l2 l3 : Real)
     + delta3 j l * ricciDiag3 l1 l2 l3 i k
     - (1 / 2 : Real) * ricciEigenScalar3 l1 l2 l3 *
         (delta3 i k * delta3 j l - delta3 i l * delta3 j k)
-
 
 def standardRmNormSq3
     (R : Fin 3 -> Fin 3 -> Fin 3 -> Fin 3 -> Real) : Real :=
@@ -616,7 +615,6 @@ private theorem scalar_eq_of_trace_diag
       simp [standardScalar3, h00, h11, h22, ricciEigenScalar3]
     _ = scalar0 := hscalar0.symm
 
-
 omit [FiniteDimensional ℝ E] in
 theorem orthonormal_invBasis3
     (g : SmoothRiemannianMetric I M)
@@ -646,14 +644,11 @@ theorem orthonormal_invBasis3
     fin_cases i <;> fin_cases j <;>
       simp [delta3, h00, h01, h02, h10, h11, h12, h20, h21, h22]
 
-
 def sec12Ric3 (l1 l2 l3 : Real) : Real :=
   (l1 + l2 - l3) / 2
 
-
 def sec13Ric3 (l1 l2 l3 : Real) : Real :=
   (l1 + l3 - l2) / 2
-
 
 def sec23Ric3 (l1 l2 l3 : Real) : Real :=
   (l2 + l3 - l1) / 2
@@ -852,7 +847,6 @@ theorem normSqLeOfRicNonneg
     rcases hdiag0 with ⟨_hscalar0, hric⟩
     exact ⟨hscalar, hric⟩
   exact normSq0S_four_at_le (I := I) htrace_basis hdiag h1 h2 h3
-
 
 omit [FiniteDimensional ℝ E] in
 private theorem ricciDiagAt_neg

@@ -7,7 +7,7 @@ set_option autoImplicit false
 open Set Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open DifferentialGeometry.CheegerGromovCompactness CanonicalNeighborhood
 
@@ -89,4 +89,4 @@ theorem tendstoLocallyUniformlyOn_redLength_terminal_base_time
   dsimp only [err]
   constructor <;> nlinarith only [hb.1, hb.2, hu, hl, hupperpos, hlowerpos]
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

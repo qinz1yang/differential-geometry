@@ -5,17 +5,10 @@ import DifferentialGeometry.Geometry.Metric.RestrictionDistance
 import DifferentialGeometry.Geometry.Metric.Comparison.IsometricBalls
 import DifferentialGeometry.Geometry.Collapse.CompleteRiemannianSegments
 
-/-!
-The actual physical cylinder charts cover the middle of the same dihedral carrier. Their
-buffered model balls preserve ambient distances and map onto the actual target balls. At a
-fixed positive sphere scale, all sequences with both physical margins diverging converge
-pointedly to the complete spherical cylinder, for arbitrary moving sphere isometries.
--/
-
 set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Topology
-open DifferentialGeometry.Geometry.Collapse GC.Endpoint GC.Geometry.SphericalProduct
+open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.SphericalProduct
 open Set
 open scoped Manifold ContDiff NNReal ENNReal
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
@@ -77,9 +70,9 @@ theorem dihedralCylinderTargetBall_image (ε L s R : ℝ) (hε : 0 < ε) (hL : 0
     (A : EuclideanSpace ℝ (Fin 3) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 3)) :
     riemannianBallOf (dihedralMetric.{u} ε L hε hL)
       (dihedralCylinderMap L hL s A
-        (sphereCylinderRechartDiffeomorph (GC.GraphManifold.Assembly.northPole, 0))) R ⊆
+        (sphereCylinderRechartDiffeomorph (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.northPole, 0))) R ⊆
       dihedralCylinderMap L hL s A '' dihedralCylinderDomain L s := by
-  let n := sphereCylinderRechartDiffeomorph (GC.GraphManifold.Assembly.northPole, 0)
+  let n := sphereCylinderRechartDiffeomorph (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.northPole, 0)
   have hn : n ∈ dihedralCylinderDomain L s := by
     change -s < (0 : ℝ) ∧ (0 : ℝ) < L - s
     constructor <;> linarith
@@ -155,16 +148,16 @@ theorem dihedralCylinder_ball_edist_eq (ε L s : ℝ) (hε : 0 < ε) (hL : 0 < L
     (A : EuclideanSpace ℝ (Fin 3) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 3))
     (x y : sphereCylinderRechart)
     (hx : x ∈ riemannianBallOf (dihedralRechartedMetric ε (1 / 2) hε (by norm_num))
-      (sphereCylinderRechartDiffeomorph (GC.GraphManifold.Assembly.northPole, 0)) r)
+      (sphereCylinderRechartDiffeomorph (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.northPole, 0)) r)
     (hy : y ∈ riemannianBallOf (dihedralRechartedMetric ε (1 / 2) hε (by norm_num))
-      (sphereCylinderRechartDiffeomorph (GC.GraphManifold.Assembly.northPole, 0)) r) :
+      (sphereCylinderRechartDiffeomorph (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.northPole, 0)) r) :
     riemannianEDistOf (dihedralRechartedMetric ε (1 / 2) hε (by norm_num)) x y =
       riemannianEDistOf (dihedralMetric.{u} ε L hε hL)
         (dihedralCylinderMap L hL s A x) (dihedralCylinderMap L hL s A y) := by
   have hrR : 0 < (r : ℝ) := hr
   have hs : 0 < s := lt_of_lt_of_le (by positivity) hrs
   have hsL : s < L := by linarith
-  let n := sphereCylinderRechartDiffeomorph (GC.GraphManifold.Assembly.northPole, 0)
+  let n := sphereCylinderRechartDiffeomorph (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.northPole, 0)
   let gM := dihedralRechartedMetric ε (1 / 2) hε (by norm_num)
   let gQ := dihedralMetric.{u} ε L hε hL
   obtain ⟨jm, hjm, hsrc, htgt, hfun, hn, hmetric, hballs⟩ :=
@@ -202,13 +195,13 @@ theorem dihedralCylinder_ball_image (ε L s r : ℝ) (hε : 0 < ε) (hL : 0 < L)
     (A : EuclideanSpace ℝ (Fin 3) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 3)) :
     dihedralCylinderMap.{u} L hL s A ''
       riemannianBallOf (dihedralRechartedMetric ε (1 / 2) hε (by norm_num))
-        (sphereCylinderRechartDiffeomorph (GC.GraphManifold.Assembly.northPole, 0)) r =
+        (sphereCylinderRechartDiffeomorph (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.northPole, 0)) r =
       riemannianBallOf (dihedralMetric ε L hε hL)
         (dihedralCylinderMap L hL s A
-          (sphereCylinderRechartDiffeomorph (GC.GraphManifold.Assembly.northPole, 0))) r := by
+          (sphereCylinderRechartDiffeomorph (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.northPole, 0))) r := by
   have hs : 0 < s := by linarith
   have hsL : s < L := by linarith
-  let n := sphereCylinderRechartDiffeomorph (GC.GraphManifold.Assembly.northPole, 0)
+  let n := sphereCylinderRechartDiffeomorph (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.northPole, 0)
   let gM := dihedralRechartedMetric ε (1 / 2) hε (by norm_num)
   let gQ := dihedralMetric.{u} ε L hε hL
   obtain ⟨jm, hjm, hsrc, htgt, hfun, hn, hmetric, hballs⟩ :=
@@ -265,17 +258,17 @@ theorem exists_dihedralCylinderPointedApprox (ε L s R δ : ℝ) (hε : 0 < ε) 
     let _targetMetric : MetricSpace
         (connectedSum projectiveThreeSpaceLift.{u} projectiveThreeSpaceLift.{u}).Carrier :=
       inducedMetricSpace (dihedralMetric ε L hε hL)
-    Nonempty (GC.MetricGeometry.PointedBallApprox
+    Nonempty (DifferentialGeometry.MetricGeometry.PointedBallApprox
       (dihedralCylinderMap L hL s A
-        (sphereCylinderRechartDiffeomorph (GC.GraphManifold.Assembly.northPole, 0)))
-      (sphereCylinderRechartDiffeomorph (GC.GraphManifold.Assembly.northPole, 0)) R δ) := by
+        (sphereCylinderRechartDiffeomorph (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.northPole, 0)))
+      (sphereCylinderRechartDiffeomorph (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.northPole, 0)) R δ) := by
   let gM := dihedralRechartedMetric ε (1 / 2) hε (by norm_num)
   let gQ := dihedralMetric.{u} ε L hε hL
   let _modelMetric : MetricSpace sphereCylinderRechart := inducedMetricSpace gM
   let _targetMetric : MetricSpace
       (connectedSum projectiveThreeSpaceLift.{u} projectiveThreeSpaceLift.{u}).Carrier :=
     inducedMetricSpace gQ
-  let n := sphereCylinderRechartDiffeomorph (GC.GraphManifold.Assembly.northPole, 0)
+  let n := sphereCylinderRechartDiffeomorph (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.northPole, 0)
   let F := dihedralCylinderMap.{u} L hL s A
   have hR : 0 < R := hδ.trans hδR
   have hdist (x y : sphereCylinderRechart)
@@ -295,7 +288,7 @@ theorem exists_dihedralCylinderPointedApprox (ε L s R δ : ℝ) (hε : 0 < ε) 
     rw [inducedMetricSpace_ball gM n, inducedMetricSpace_ball gQ (F n)]
     exact dihedralCylinder_ball_image ε L s (2 * R) hε hL (by positivity)
       (by linarith) (by linarith) A
-  let f : GC.MetricGeometry.PointedBallApprox n (F n) (2 * R) (δ / 4) := {
+  let f : DifferentialGeometry.MetricGeometry.PointedBallApprox n (F n) (2 * R) (δ / 4) := {
     error_pos := by positivity
     error_lt_radius := by linarith
     toFun := fun x => F x
@@ -326,13 +319,13 @@ theorem dihedralCylinder_pointedGH (ε : ℝ) (hε : 0 < ε) (L s : ℕ → ℝ)
     let targetMetrics : ∀ _i : ℕ, MetricSpace
         (connectedSum projectiveThreeSpaceLift.{u} projectiveThreeSpaceLift.{u}).Carrier :=
       fun i => inducedMetricSpace (dihedralMetric ε (L i) hε (hL i))
-    @GC.MetricGeometry.PointedGHConverges
+    @DifferentialGeometry.MetricGeometry.PointedGHConverges
       (fun _ : ℕ =>
         (connectedSum projectiveThreeSpaceLift.{u} projectiveThreeSpaceLift.{u}).Carrier)
       targetMetrics sphereCylinderRechart _modelMetric
       (fun i => dihedralCylinderMap (L i) (hL i) (s i) (A i)
-        (sphereCylinderRechartDiffeomorph (GC.GraphManifold.Assembly.northPole, 0)))
-      (sphereCylinderRechartDiffeomorph (GC.GraphManifold.Assembly.northPole, 0)) := by
+        (sphereCylinderRechartDiffeomorph (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.northPole, 0)))
+      (sphereCylinderRechartDiffeomorph (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.northPole, 0)) := by
   let _modelMetric : MetricSpace sphereCylinderRechart :=
     inducedMetricSpace (dihedralRechartedMetric ε (1 / 2) hε (by norm_num))
   let targetMetrics : ∀ _i : ℕ, MetricSpace

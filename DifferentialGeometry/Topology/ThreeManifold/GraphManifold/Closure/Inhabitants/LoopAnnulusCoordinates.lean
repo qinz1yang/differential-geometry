@@ -1,19 +1,12 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopArcOrbit
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopBallOrbit
-
-/-!
-The entire actual ball annulus retains its original latitude inverse in the genuine ball chart.
-The actual first-circle section puts its base arc on the true global ball defining zero set.
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopArcOrbit
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopBallOrbit
 
 set_option autoImplicit false
 noncomputable section
 open Set Function Metric Manifold DifferentialGeometry DifferentialGeometry.Topology
-open GC.GraphManifold
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 theorem loopBallAnnulus_ballInverse (θ : Circle) (t : Set.Icc (0 : ℝ) 1) :
     loopActualBallChart.symm (loopBallAnnulus (θ,t)) = (loopBallLatitudePoint θ t).val := by
@@ -52,4 +45,4 @@ theorem loopBallArcBase_ballZero (t : Set.Icc (0 : ℝ) 1) :
   rw [he,loopBallAnnulus_projection] at hz
   exact hz
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

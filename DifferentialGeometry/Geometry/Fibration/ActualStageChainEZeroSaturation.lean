@@ -2,40 +2,13 @@ import DifferentialGeometry.Geometry.Fibration.ActualStageChainEZeroDomains
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainZeroFaces
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEGaf07Circle
 
-/-!
-# ZSP03 / ZSP05 on `Gaf02ChainE`: saturated zero faces, circle-stage descent, closed zero pieces
-
-Lane C14-ZSP35b. Blueprint `master207B.tex`, ZSP03 (`prop:fibration-zero-faces-saturated`,
-B:6481–6529) and ZSP05 (`prop:fibration-zero-slim-complement-faces`, B:6597–6642), with ZSP02's
-domains `Z_k` (`zspDomain_ZSP35`, faces `∂Z_k =` (ZF)).
-
-* `frontier_disjoint_iUnion_ZSP35`: for finitely many pairwise disjoint closed sets the frontier of
-  each lies outside the interior of the union and `∂(⋃ Z_k) = ⋃ ∂Z_k`.
-* ZSP03 clause 1, every stage `j = 1, 2, 3`: `Gaf02ChainE.zsp03_face_saturated_ZSP35`
-  (`π_jE p = π_jE q ⇒ (p ∈ ∂Z_k ↔ q ∈ ∂Z_k)`), `Gaf02ChainE.zsp03_whole_fibre_ZSP35` (a WHOLE fibre
-  meeting `∂Z_k` lies in `∂Z_k`).
-* ZSP03 on the CIRCLE stage (`j = 1`, with C14-GAF-C's connected whole fibres over `B₁ = W₁ ∩ R₁`,
-  on `Gaf02ChainEJA` with TCP01's `β₂ ≤ 10⁻⁷`, `γ + β₂ < 1/10`):
-  `Gaf02ChainEJA.zsp03_circle_fibre_ZSP35` (each whole fibre over `B₁` lies in `int Z` or in
-  `M₁ = M ∖ int Z`, and inside `∂Z_k` once it meets it),
-      `Gaf02ChainEJA.zsp03_circle_saturated_ZSP35`
-  (`M₁ ∩ X₁` saturated, `= X₁ ∩ (π₁E)⁻¹(C₁)` with `C₁ = π₁E(M₁ ∩ X₁)` closed in `B₁`).
-* ZSP05, zero part of "a closed connected zero component is the whole carrier":
-  `Gaf02ChainE.zsp05_closed_zero_component_ZSP35` (`∂Z_k = ∅ ↔ Z_k = M`, final family).
-
-NOT here: `C_j` as a smooth domain of `B_j` with the descended boundary equation of nonzero
-differential (needs `W_j`'s manifold structure and the submersion onto it), the slim stage
-`j = 3` (whole connected slim fibres) and the edge stage `j = 2`, ZSP04's `K₃`, `D₃`, `M^slim`,
-ZSP05's `(RC)` / `(RF)`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -50,8 +23,6 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] LocalChartPackets.instMetricN LocalChartPackets.instChartedN
   LocalChartPackets.instMetricC
 
-/-- For a finite family of pairwise disjoint closed sets, the frontier of each lies outside the
-interior of the union, and the frontier of the union is the union of the frontiers. -/
 theorem frontier_disjoint_iUnion_ZSP35 {Y ι : Type*} [TopologicalSpace Y] [Finite ι]
     (Zs : ι → Set Y) (hcl : ∀ i, IsClosed (Zs i))
     (hdisj : ∀ i j, i ≠ j → Disjoint (Zs i) (Zs j)) :
@@ -93,9 +64,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
   {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-/-- **ZSP03, zero faces are saturated** (B:6484–6485, 6499–6501): for every stage `j = 1, 2, 3`,
-`π_jE p = π_jE q` gives `p ∈ ∂Z_k ↔ q ∈ ∂Z_k` (`∂Z_k` is ZSP02's (ZF) set and every `Q_j` retains
-the zero block). -/
 theorem Gaf02ChainE.zsp03_face_saturated_ZSP35
     {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz} {Ĉ : Gaf02ChainE P Kj Ξ Γ S eg c cw} (hεr : εr < 1 / 2) (st : Fin 3)
@@ -107,8 +75,6 @@ theorem Gaf02ChainE.zsp03_face_saturated_ZSP35
   rw [(Ĉ.zsp02_domain_ZSP35 hεr k).2.2.1]
   exact (Ĉ.toChain.zero_face_saturated_ZSP35 st k hpq).2.1
 
-/-- **ZSP03, whole fibres meeting a zero face** (B:6484–6485): every WHOLE fibre of `π_jE`
-(`j = 1, 2, 3`) meeting `∂Z_k` lies in `∂Z_k`. -/
 theorem Gaf02ChainE.zsp03_whole_fibre_ZSP35
     {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz} (Ĉ : Gaf02ChainE P Kj Ξ Γ S eg c cw) (hεr : εr < 1 / 2) (st : Fin 3)
@@ -120,11 +86,6 @@ theorem Gaf02ChainE.zsp03_whole_fibre_ZSP35
   (Gaf02ChainE.zsp03_face_saturated_ZSP35 (Ĉ := Ĉ) (k := k) hεr st
     (show _ = _ from hq.symm)).mp hp
 
-/-- **ZSP03 on the circle stage: whole fibres do not cross the zero region** (B:6503–6507), on a
-chain with GAF01's (JA) and TCP01's range (`β₂ ≤ 10⁻⁷`, `γ + β₂ < 1/10`, the numeric inputs of
-GAF07's circle stage): for `w ∈ B₁ = W₁ ∩ R₁` the WHOLE fibre `F = (π₁E)⁻¹(w)` (connected,
-C14-GAF-C) lies in `int Z` or in `M₁ = M ∖ int Z` (`Z = ⋃_k Z_k`), and if it meets `∂Z_k` it lies
-in `∂Z_k`. -/
 theorem Gaf02ChainEJA.zsp03_circle_fibre_ZSP35 {cadj : ℝ}
     {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz} (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj) (hβ : β 2 ≤ 1 / 10000000)
@@ -194,11 +155,6 @@ theorem Gaf02ChainEJA.zsp03_circle_fibre_ZSP35 {cadj : ℝ}
     · exact Or.inl h
     · exact Or.inr (h.trans (compl_subset_compl.mpr interior_subset_closure))
 
-/-- **ZSP03 on the circle stage: `M₁ ∩ X₁` is saturated and descends to a relatively closed
-`C₁ ⊆ B₁`** (B:6486–6489, 6503–6509; consumer of `zsp03_circle_fibre_ZSP35`): with
-`M₁ = M ∖ int Z`, `X₁ = (π₁E)⁻¹(B₁)` and `C₁ = π₁E(M₁ ∩ X₁)`: points of `X₁` in one fibre are
-together in or out of `M₁`; `M₁ ∩ X₁ = X₁ ∩ (π₁E)⁻¹(C₁)`; `C₁` is closed in `B₁` (properness of
-the whole restriction). (The smooth-domain structure of `C₁` needs `W₁`'s manifold structure.) -/
 theorem Gaf02ChainEJA.zsp03_circle_saturated_ZSP35 {cadj : ℝ}
     {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz} (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj) (hβ : β 2 ≤ 1 / 10000000)
@@ -270,8 +226,6 @@ theorem Gaf02ChainEJA.zsp03_circle_saturated_ZSP35 {cadj : ℝ}
     · rintro ⟨⟨p, hpX⟩, hp, hpw⟩
       exact ⟨p, ⟨hp, hpX⟩, congrArg Subtype.val hpw⟩
 
-/-- **ZSP05, a closed zero component is the whole carrier** (B:6616–6617, zero part): on the final
-family, an adjusted zero domain has empty boundary exactly when it is all of `M`. -/
 theorem Gaf02ChainE.zsp05_closed_zero_component_ZSP35 {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3}
     {P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM}

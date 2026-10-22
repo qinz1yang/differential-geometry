@@ -1,10 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.CircleChart
 import DifferentialGeometry.Geometry.Metric.Scaling.Rescale
 
-/-!
-A real three-dimensional plane-circle product with a small circle has a normalized circle chart.
--/
-
 set_option autoImplicit false
 
 noncomputable section

@@ -9,7 +9,6 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [d : DecidableEq 
   (K : Geometry.SimplicialComplex ℝ E) [Finite K.faces] (p : E) (hp : {p} ∈ K.faces)
   {M : Type} [TopologicalSpace M] [T1Space M] (e : K.space ≃ₜ M)
 
-
 theorem faceEulerChar_vertexLink_of_interior {n : ℕ} {H : Type} [TopologicalSpace H]
     [ChartedSpace H M] (I : ModelWithCorners ℝ (EuclideanSpace ℝ (Fin n)) H)
     (hx : I.IsInteriorPoint (e ⟨p, Geometry.SimplicialComplex.vertices_subset_space hp⟩)) :
@@ -29,7 +28,6 @@ theorem faceEulerChar_vertexLink_of_interior {n : ℕ} {H : Type} [TopologicalSp
   exact (congrArg (fun d' : DecidableEq E =>
     faceEulerChar (@link E d' K.toPreAbstractSimplicialComplex {p})) hd).symm.trans hlink
 
-
 theorem faceEulerChar_vertexLink_of_boundary {n : ℕ} [NeZero n]
     [ChartedSpace (EuclideanHalfSpace n) M]
     (hx : (𝓡∂ n).IsBoundaryPoint (e ⟨p, Geometry.SimplicialComplex.vertices_subset_space hp⟩)) :
@@ -48,7 +46,6 @@ theorem faceEulerChar_vertexLink_of_boundary {n : ℕ} [NeZero n]
   have hd : (fun a b : E => LinearOrder.toDecidableEq a b) = d := Subsingleton.elim _ _
   exact (congrArg (fun d' : DecidableEq E =>
     faceEulerChar (@link E d' K.toPreAbstractSimplicialComplex {p})) hd).symm.trans hlink
-
 
 theorem faceEulerChar_vertexLink_three_interior
     [ChartedSpace (EuclideanHalfSpace 3) M]

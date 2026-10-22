@@ -3,7 +3,6 @@ import DifferentialGeometry.Geometry.Operator.OrthonormalTrace
 import DifferentialGeometry.Geometry.Operator.Gradient.Regularity
 import DifferentialGeometry.Bundle.SmoothScalarGerm
 
-
 noncomputable section
 
 open Bundle

@@ -3,27 +3,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimCutoffOn
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRegionalSlimValue
 import DifferentialGeometry.Geometry.Metric.Distance.LocalBall
 
-/-!
-# Kernels of the interior layer of the augmented map on `W` (lane BAUG-A, G3)
-
-Draft 61 §2.2–§2.3, disposition D61-4 ("factor `cgpGlobalMap` into a finite-active-family formula
-layer plus a local proof layer; no `CompactSpace`, no closed-family parameter"). The local proof
-layer:
-
-* `contMDiff_blockSlot_BAUGA`, `tsupport_blockSlot_subset_BAUGA`: one block
-  `p ↦ ((R ζ) η, R ζ)` of FC01's block map is smooth when the cutoff's CLOSED support lies in an
-  open set where the coordinate is smooth, and its closed support lies in that of the cutoff;
-* `CircleFamilyOn.coord_BAUGA`, `CircleFamilyOn.contMDiffOn_coord_BAUGA`: the circle chart
-  coordinate (normalized at `j`) on a complete carrier, smooth on `B(j, 200ρ(j))`;
-* `SlimCentreOn.contMDiffOn_coord_BAUGA`: the slim coordinate `coord_BCG2` is smooth on
-  `B(j, 10⁶Δρ(j))` (complete carrier);
-* `contMDiff_extend_zero_of_tsupport_subset_transportBall_BAUGA`: a smooth function on `W°` whose
-  closed support lies in a `ĝ`-ball `B(j, r)` that is transported to `W` (`ι B_ĝ(j, R) = B_g(j, R)`
-  with `r < R`, `d_g = d_ĝ` on `B_ĝ(j, R')`, `r ≤ R'`; T3B's consumer-ball and zero-ball clauses)
-  extends by zero to a smooth function on `W` (its closed support lies in the closed `g`-ball
-  `B̄_g(j, r)`, compact in `W` and contained in `W°`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -31,7 +10,7 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry GC.Endpoint
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Analysis DifferentialGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -50,8 +29,6 @@ variable {EM : Type*} [NormedAddCommGroup EM] [NormedSpace ℝ EM] {HM : Type*}
   [TopologicalSpace HM] {I : ModelWithCorners ℝ EM HM} {M : Type*} [TopologicalSpace M]
   [ChartedSpace HM M] {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 
-/-- **One block of FC01's map is smooth** when the cutoff is smooth, the radius is smooth, and the
-coordinate is smooth on an open set containing the cutoff's closed support. -/
 theorem contMDiff_blockSlot_BAUGA {R ζ : M → ℝ} {η : M → V} {U : Set M} (hU : IsOpen U)
     (hη : ContMDiffOn I 𝓘(ℝ, V) ∞ η U) (hζ : ContMDiff I 𝓘(ℝ) ∞ ζ)
     (hR : ContMDiff I 𝓘(ℝ) ∞ R) (hsupp : tsupport ζ ⊆ U) :
@@ -69,7 +46,6 @@ theorem contMDiff_blockSlot_BAUGA {R ζ : M → ℝ} {η : M → V} {U : Set M} 
   exact ((WithLp.prodContinuousLinearEquiv 2 ℝ V ℝ).symm :
     (V × ℝ) →L[ℝ] WithLp 2 (V × ℝ)).contMDiff.comp (hvec.prodMk_space hmark)
 
-/-- The closed support of one block lies in the closed support of its cutoff. -/
 theorem tsupport_blockSlot_subset_BAUGA (R ζ : M → ℝ) (η : M → V) :
     tsupport (fun p => WithLp.toLp 2 ((R p * ζ p) • η p, R p * ζ p)) ⊆ tsupport ζ := by
   refine closure_mono fun p hp => ?_
@@ -90,7 +66,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
 
 omit [CompleteSpace X] [SigmaCompactSpace X] in
 open Classical in
-/-- The circle chart coordinate `η_j` (normalized at `j`; `0` off the centres). -/
 def CircleFamilyOn.coord_BAUGA {β : ℕ → ℝ} {U₁ U₂ : Set X}
     (C : CircleFamilyOn 𝓘(ℝ, E3) X ρ hρ β U₁ U₂) (j : X) : X → ℝ² :=
   if hj : j ∈ C.centres then
@@ -100,7 +75,6 @@ def CircleFamilyOn.coord_BAUGA {β : ℕ → ℝ} {U₁ U₂ : Set X}
   else 0
 
 omit [CompleteSpace X] [SigmaCompactSpace X] in
-/-- The circle chart coordinate is smooth on the physical chart ball `B(j, 200ρ(j))`. -/
 theorem CircleFamilyOn.contMDiffOn_coord_BAUGA {β : ℕ → ℝ} {U₁ U₂ : Set X}
     (C : CircleFamilyOn 𝓘(ℝ, E3) X ρ hρ β U₁ U₂) {j : X} (hj : j ∈ C.centres) :
     ContMDiffOn 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) ∞ (C.coord_BAUGA j) (ball j (200 * ρ j)) := by
@@ -118,7 +92,6 @@ theorem CircleFamilyOn.contMDiffOn_coord_BAUGA {β : ℕ → ℝ} {U₁ U₂ : S
   rw [hc']
   exact hd
 
-/-- The slim coordinate `coord_BCG2` is smooth on the physical ball `B(j, 10⁶Δρ(j))`. -/
 theorem SlimCentreOn.contMDiffOn_coord_BAUGA {β₁ Δ σs : ℝ} {K : ℕ} {j : X}
     (c : SlimCentreOn X g hmetric ρ hρ β₁ Δ σs K j) :
     ContMDiffOn 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ c.coord_BCG2 (ball j (10 ^ 6 * Δ * ρ j)) := by
@@ -149,9 +122,6 @@ attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
 variable {W : CompactCarrier.{0}} [ConnectedSpace W.Carrier]
   {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
-/-- **Zero extension through a transported ball.** For a smooth function on `(W°, d_ĝ)` whose
-closed support lies in `B_ĝ(j, r)`, where `ι B_ĝ(j, R) = B_g(j, R)` (`r < R`) and `d_g = d_ĝ` on
-`B_ĝ(j, R')` (`r ≤ R'`), the zero extension is smooth on `W`. -/
 theorem contMDiff_extend_zero_of_tsupport_subset_transportBall_BAUGA
     (g : SmoothRiemannianMetric W.model W.Carrier)
     (ĝ : SmoothRiemannianMetric 𝓘(ℝ, E3) (W.pieceInterior ⊤)) {f : W.pieceInterior ⊤ → V}

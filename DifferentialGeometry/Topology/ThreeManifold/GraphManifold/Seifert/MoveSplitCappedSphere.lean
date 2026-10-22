@@ -1,33 +1,16 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedTube
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedStandard
 
-/-!
-# The split sphere of a linear split seam
-
-Lane N2c, tier 1. For a split seam `j` on side `b` of an elementary presentation `E` of a closed
-`Q` whose matching is linear, the standard product structures of tier 0 give the charts of the
-split tube: `solid (z, w) = cutMap (ΘV (z, w))` on the disc of radius `3`, `hostMap (z, ν) =
-cutMap (ΘH (z, ν))` on the round pants, and the seam chart of `j` read from the solid side
-(`ElementaryPresentation.splitCharts`). The resulting one-tube system is `splitSeamTube`, with
-middle sphere `splitSeamSphere`, a smooth embedding of the round sphere
-(`splitSeamSphere_isSmoothEmbedding`).
-
-Generic pieces: the clamp of the plane into a regular sublevel set is a local diffeomorphism at
-interior points (`isLocalDiffeomorphAt_clampLift`), and a product chart of a piece followed by
-the reconstruction map is a local diffeomorphism and injective at interior points
-(`isLocalDiffeomorphAt_pieceChart`, `pieceChart_injOn`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 open Set Filter Function Metric
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 section Clamp
 
@@ -240,9 +223,9 @@ theorem seamRadius_one (r : ℝ) : seamRadius 1 r = 3 + 3 * r / 2 := by
   ring
 
 theorem discCollar_eq {θ : Circle} {s : ℝ} (hs : 0 ≤ s) (hs1 : s < 1) :
-    (discPlanarBase.{u} 1).collar 0 (θ, halfPoint s hs) =
+    (discPlanarBase.{u} 1).collar 0 (θ, halfSpacePoint s hs) =
       clampDisc ((3 - 3 * s / 2 : ℝ) • (θ : ℂ)) := by
-  have hq : (θ, halfPoint s hs) ∈ circleCollarSource := hs1
+  have hq : (θ, halfSpacePoint s hs) ∈ circleCollarSource := hs1
   apply Subtype.ext
   apply ULift.ext
   have h1 := discCollar_apply_val.{u} 1 hq
@@ -250,16 +233,16 @@ theorem discCollar_eq {θ : Circle} {s : ℝ} (hs : 0 ≤ s) (hs1 : s < 1) :
     rw [norm_smul, Circle.norm_coe, mul_one, Real.norm_of_nonneg (by linarith)]
     linarith
   rw [clampDisc_val hn]
-  change ((discCollar.{u} 1 (θ, halfPoint s hs)).val).down = _
+  change ((discCollar.{u} 1 (θ, halfSpacePoint s hs)).val).down = _
   rw [h1, seamRadius_one]
   change ((3 + 3 * -s / 2 : ℝ) • (θ : ℂ)) = (3 - 3 * s / 2 : ℝ) • (θ : ℂ)
   congr 1
   ring
 
 theorem pantsCollar_eq (l : Fin 3) {θ : Circle} {s : ℝ} (hs : 0 ≤ s) (hs1 : s < 1) :
-    pantsPlanarBase.{u}.collar l (θ, halfPoint s hs) =
+    pantsPlanarBase.{u}.collar l (θ, halfSpacePoint s hs) =
       clampPants (planarCollarFormula 3 l (θ, s)) := by
-  have hq : (θ, halfPoint s hs) ∈ circleCollarSource := hs1
+  have hq : (θ, halfSpacePoint s hs) ∈ circleCollarSource := hs1
   apply Subtype.ext
   rw [clampPants_val (planarCollarFormula_mem (Or.inr rfl) l θ hs hs1.le)]
   apply ULift.ext
@@ -334,16 +317,16 @@ theorem seamMap_neg (h : E.IsSplitSeam j b) (t : Torus) {r : ℝ}
   have hs0 : 0 ≤ -r := by linarith
   have hs1 : -r < 1 := by linarith
   rw [seamMap, seamCoord_apply, ← E.cutMap_sideCollar_eq_seam j b t (-r) hs0 hs1]
-  have hp : (t, halfPoint (-r) hs0) ∈ halfCollarSource := hs1
+  have hp : (t, halfSpacePoint (-r) hs0) ∈ halfCollarSource := hs1
   have e1 := TorusPresentation.pieceCollar_apply E.toTorus (E.seamPiece j b)
     ⟨E.seamSide j b, E.sidePiece_seamSide j b⟩ hp
-  have e2 := (E.splitData h).hV 0 (t, halfPoint (-r) hs0) hp (by
+  have e2 := (E.splitData h).hV 0 (t, halfSpacePoint (-r) hs0) hp (by
     change -r < (E.splitData h).δ
     linarith)
   rw [E.standardPort_seamPiece h] at e2
   rw [← e1, e2]
   change E.toTorus.cutMap ((E.splitData h).ΘV ((discPlanarBase.{u} 1).collar 0
-    (t.1, halfPoint (-r) hs0), t.2) : E.toTorus.cutCarrier.Carrier) =
+    (t.1, halfSpacePoint (-r) hs0), t.2) : E.toTorus.cutCarrier.Carrier) =
     E.toTorus.cutMap ((E.splitData h).ΘV (clampDisc ((3 + 3 * r / 2 : ℝ) • (t.1 : ℂ)), t.2) :
       E.toTorus.cutCarrier.Carrier)
   rw [discCollar_eq hs0 hs1]
@@ -368,16 +351,16 @@ theorem seamMap_pos (h : E.IsSplitSeam j b) (hlin : E.IsLinearSeam j) (t : Torus
   have e0 := E.cutMap_sideCollar_eq_seam j (!b) (E.crossMap j b t) r hr0.le hs1
   rw [leftOfSide_not_crossMap, sideHeight_not] at e0
   rw [seamMap, seamCoord_apply, sideHeight_neg, ← e0]
-  have hp : (E.crossMap j b t, halfPoint r hr0.le) ∈ halfCollarSource := hs1
+  have hp : (E.crossMap j b t, halfSpacePoint r hr0.le) ∈ halfCollarSource := hs1
   have e1 := TorusPresentation.pieceCollar_apply E.toTorus (E.hostPiece j b)
     ⟨E.seamSide j !b, E.sidePiece_seamSide j !b⟩ hp
-  have e2 := (E.splitData h).hH (E.hostSide h) (E.crossMap j b t, halfPoint r hr0.le) hp (by
+  have e2 := (E.splitData h).hH (E.hostSide h) (E.crossMap j b t, halfSpacePoint r hr0.le) hp (by
     change r < (E.splitData h).δ
     linarith)
   rw [E.standardPort_hostSide h] at e2
   rw [← e1, e2]
   change E.toTorus.cutMap ((E.splitData h).ΘH (pantsPlanarBase.{u}.collar (E.hostSide h)
-    ((E.crossMap j b t).1, halfPoint r hr0.le), (E.crossMap j b t).2) :
+    ((E.crossMap j b t).1, halfSpacePoint r hr0.le), (E.crossMap j b t).2) :
       E.toTorus.cutCarrier.Carrier) = _
   rw [pantsCollar_eq _ hr0.le hs1, hcross]
   rfl
@@ -472,4 +455,4 @@ theorem tubeMiddleSphere_splitSeamTube (E : ElementaryPresentation (NoCuts.carri
 
 end ElementaryPresentation
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

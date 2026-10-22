@@ -2,24 +2,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NeckDiskDistPropsNK
 import DifferentialGeometry.Analysis.ODE.StabilityRadiusIF
 import DifferentialGeometry.Geometry.Curvature.Metric.Defs
 
-/-!
-# Route W, IMS06′ 的组装（S-W-NECK G4，后缀 `_NK`，第 2 部分：中间球面排除）
-
-design §B.4：`N` 开、`Z : M → ℝ` 在 `N` 上光滑，band `B = {p ∈ N | |Z p| < 20}` 的闭包 `⊆ N`，
-band 上 `R ≥ 1/2`、`|dZ|² ≤ 4 g`；`q` 是开盘内光滑的盘，`q(∂D) ∩ closure B = ∅`；
-IMS05′（`σ = 1/2`）作显式参数（O-IFACE G3 的形状：`r ≤ 2π√(2/(3σ))`，或其 `L` 形式：
-`∃ L ≥ r, σL² ≤ 8π²/3`）。结论 `∀ ζ, ¬ (q ζ ∈ N ∧ Z (q ζ) = 0)`。
-
-证明（G3 + IFACE 数值）：`q ζ` 在中间球面上 ⇒ `ζ` 在开盘内（`q(∂D)` 在 `closure B` 外）；
-G3 给 `d_q(ζ, w) ≥ 10`（对 `q(w) ∉ B`）；所以 `8`-闭内蕴球
-* 在 band 的原像里（`R ≥ 1/2` 在球内各点邻域上，`eventually_scalar_of_diskEDist_NK`），
-* 紧（`isCompact_diskEBall_NK`：球不趋近 `∂D`——`q` 连续、`q(∂D) ∉ closure B`——加局部
-  Lipschitz 界与三角不等式得闭），
-* 球面非空（`exists_diskEDist_eq_NK`：到 `∂D` 附近的线段上 `d_q(ζ, ·)` 连续，从 `0` 到 `≥ 10`，IVT）；
-IMS05′ 给 `8 ≤ 2π√(2/(3·½)) = 4π/√3`，与 `4π/√3 < 8`
-（`DifferentialGeometry.Analysis.two_pi_sqrt_two_div_three_half_lt_eight_IF`）矛盾。
--/
-
 set_option autoImplicit false
 noncomputable section
 open Set MeasureTheory Filter Manifold
@@ -27,9 +9,8 @@ open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Top
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff ENNReal NNReal Topology
 
-namespace GC.LongTime
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-/-- 单位圆周上的点是某个 `diskBoundary θ`。 -/
 theorem exists_diskBoundary_eq_NK (ζ : closedDisk) (h : ‖(ζ : ℂ)‖ = 1) :
     ∃ θ : ℝ, diskBoundary (θ : loopCircle) = ζ := by
   refine ⟨Complex.arg ζ / (2 * Real.pi), Subtype.ext ?_⟩
@@ -57,9 +38,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (show ℝ from mfderiv 𝓘(ℝ, E) 𝓘(ℝ, ℝ) Z p w) ^ 2 ≤ 4 * g.inner p w w)
 
 include hq hN hZ hcl hdz in
-/-- `z₀` 在中间球面上、`8 < 10` 的半径：闭内蕴球 `{z ∈ 开圆盘 | d_q(z₀, z) ≤ r}`（`r < 10`）
-是 `ℂ` 的紧集：`q` 在 `∂D` 上的值在 `closure B` 之外 + 球内的点的像在 band 内 ⇒ 球不趋近 `∂D`，
-再用 `d_q` 的局部 Lipschitz 界和三角不等式得闭。 -/
 theorem isCompact_diskEBall_NK
     (htrace : ∀ ζ : closedDisk, ‖(ζ : ℂ)‖ = 1 →
       q ζ ∉ closure {p : M | p ∈ Nset ∧ |Z p| < 20})
@@ -127,8 +105,6 @@ theorem isCompact_diskEBall_NK
   exact IsCompact.of_isClosed_subset (isCompact_closedBall (0 : ℂ) 1) hclosed hKsub
 
 include hq hN hZ hcl hdz in
-/-- 内蕴球面非空：`z₀` 到 `∂D` 附近（`q(w) ∉ closure B` 的点，`d_q ≥ 10`）的线段上，
-`s ↦ d_q(z₀, z_s)` 连续（局部 Lipschitz + 三角不等式），从 `0` 变到 `≥ 10`，IVT 取到 `r ≤ 10`。 -/
 theorem exists_diskEDist_eq_NK
     (htrace : ∀ ζ : closedDisk, ‖(ζ : ℂ)‖ = 1 →
       q ζ ∉ closure {p : M | p ∈ Nset ∧ |Z p| < 20})
@@ -224,8 +200,6 @@ theorem exists_diskEDist_eq_NK
   exact congrArg ENNReal.ofReal hφs
 
 include hq hN hZ hcl hdz in
-/-- 球内每个点的邻域上 `R ≥ 1/2`：`d_q(z₀, z) ≤ r < 10` ⇒ `q(z)` 在 band 内，band 是开集，
-`q` 连续，band 上 `R ≥ 1/2`。 -/
 theorem eventually_scalar_of_diskEDist_NK
     [FiniteDimensional ℝ E] [CompleteSpace E]
     (hR : ∀ p ∈ Nset, |Z p| < 20 → 1 / 2 ≤ metricScalarAt g p)
@@ -243,15 +217,6 @@ theorem eventually_scalar_of_diskEDist_NK
   exact hev.mono fun w hw => hR _ hw.1 hw.2
 
 include hq hN hZ hcl hdz in
-/-- **IMS06′（G4 主定理，IMS05′ 作显式参数）**。
-
-设 `Z` 在开集 `N` 上光滑，band `B = {p ∈ N | |Z p| < 20}` 的闭包 `⊆ N`，band 上 `R ≥ 1/2`、
-`|dZ|² ≤ 4 g`（G2 对 `NormalizedNeck` 给出这些）；`q` 是开盘内光滑的盘，`q(∂D)` 与 `closure B`
-不交（`htrace`，design §B.4 的 `range (diskTrace q) ∩ closure B = ∅`）。`hIMS05` 是 IMS05′ 在
-`σ = 1/2` 时的结论（O-IFACE G3 的 `r ≤ 2π√(2/(3σ))`）：以 `z₀` 为心的闭内蕴球
-`{z ∈ 开盘 | d_q(z₀, z) ≤ r}` 紧、`r`-球面非空、球内每点邻域上 `R ≥ 1/2` ⇒ `r ≤ 2π√(2/(3·½))`。
-则 `q` 不碰中间球面 `{x ∈ N | Z x = 0}`：碰到则 G3 给 `d_q ≥ 10`，所以半径 `8` 的闭球 紧
-（`isCompact_diskEBall_NK`）、球面非空（IVT）、球上 `R ≥ 1/2`，IMS05′ 给 `8 ≤ 4π/√3 < 8`。 -/
 theorem not_mem_middle_sphere_of_stability_bound_NK
     [FiniteDimensional ℝ E] [CompleteSpace E]
     (hR : ∀ p ∈ Nset, |Z p| < 20 → 1 / 2 ≤ metricScalarAt g p)
@@ -289,8 +254,6 @@ theorem not_mem_middle_sphere_of_stability_bound_NK
     (not_le.mpr DifferentialGeometry.Analysis.two_pi_sqrt_two_div_three_half_lt_eight_IF)
 
 include hq hN hZ hcl hdz in
-/-- G4 的 `L` 形式（对齐 O-IFACE G3 的 `le_two_pi_sqrt_of_mul_sq_le_IF`）：IMS05′ 的消费形式是
-"存在长度 `L ≥ r` 的 `g_Σ`-极小路径，满足加权稳定性 `σ L² ≤ 8π²/3`（`σ = 1/2`）"。 -/
 theorem not_mem_middle_sphere_of_weighted_stability_NK
     [FiniteDimensional ℝ E] [CompleteSpace E]
     (hR : ∀ p ∈ Nset, |Z p| < 20 → 1 / 2 ≤ metricScalarAt g p)
@@ -311,4 +274,4 @@ theorem not_mem_middle_sphere_of_weighted_stability_NK
 
 end Main
 
-end GC.LongTime
+end DifferentialGeometry.RicciFlow.LongTime

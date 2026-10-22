@@ -2,6 +2,7 @@ import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.Incl
 import DifferentialGeometry.Analysis.Spectral.Tensor.Spectrum.WeylSummability
 import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.Spectral.Synthesis
 import Mathlib.Analysis.Normed.Group.FunctionSeries
+
 open DifferentialGeometry.Geometry.Curvature
 
 namespace DifferentialGeometry
@@ -176,7 +177,6 @@ theorem mass_le_of_compact
     _ = B i := by
       simp only [B]
       ring
-
 
 end TensorHeatEquation
 end Parabolic

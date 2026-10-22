@@ -3,15 +3,6 @@ import DifferentialGeometry.Topology.LoopSpace.AttachAnnulus
 import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.ContinuousFilling
 import DifferentialGeometry.Geometry.Metric.ManifoldApproximation
 
-
-
-
-
-
-
-
-
-
 noncomputable section
 
 open Bundle Manifold Set DifferentialGeometry MeasureTheory
@@ -23,8 +14,6 @@ namespace DifferentialGeometry.Geometry
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
   [CompactSpace M] [T3Space M]
-
-
 
 def spanningDiskCompetitors (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (γ : freeLoop M) :
     Set C(closedDisk, M) :=

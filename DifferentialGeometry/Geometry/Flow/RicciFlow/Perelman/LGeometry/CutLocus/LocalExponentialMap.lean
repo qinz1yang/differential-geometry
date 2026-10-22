@@ -4,7 +4,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Set
 open scoped Manifold ContDiff Topology
@@ -217,6 +217,6 @@ theorem lExpTime_local
   exact ⟨Phi, by simpa only [z] using hZPhi,
     by simpa only [F, f, z] using hEqPhi⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end

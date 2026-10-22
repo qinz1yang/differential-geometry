@@ -1,12 +1,13 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.RmTrace
-open DifferentialGeometry.PDE.RicciFlow
+
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff
@@ -75,7 +76,6 @@ theorem scalarTraceInFrame_hasDerivWithinAt
                   have hInv := h_inv t x (by simp) i j
                   have hRic := h_ricci t x i j
                   exact hInv.mul hRic))))
-
 
 omit [SigmaCompactSpace M] in
 theorem scalarEvolutionEquationOn_of_ricciEvolution
@@ -232,7 +232,6 @@ theorem scalarEvolutionEquationOn_of_ricciEvolution_lc
     (I := I) S Rm04 gInv frame roughLapRic hframe hcover hTrace hOutput
     h_inv h_ricci hinv hRicSym
 
-
 end TraceRoute
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

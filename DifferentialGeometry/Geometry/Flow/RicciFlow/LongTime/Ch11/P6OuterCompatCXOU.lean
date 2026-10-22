@@ -3,23 +3,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6CeilingC11GT
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6JointFinalP6CK
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.External.StrongUniformSuppliesC12X
 
-/-!
-# OuterCompat：由 SCRS⁺ 与 P6 ceiling 支付 `canonicalLateCore_of_jointD_P6CK` 的外层前提
-（CX-OUTER，后缀 `_CXOU`；处置 R-C11-10 D-1）
-
-`canonicalLateCore_of_jointD_P6CK`（`P6JointFinalP6CK.lean:743–1000`）在 `hgapJ` 之外的前提：
-ε 门槛、`C ≤ C1 / C ≤ C2 / C.toNNReal ≤ Ctime`、`AntitoneOn q.neckRadius`、`HistoryCanonicalSupply`、
-`TimeDerivativeSupply`、`Monotone T₀ / Qt`（`Ctime₀ T₀ Qt` 为 ∀，位于 `hgapJ` 之前，即 selection 之前）。
-
-* G1（PROVED）`outerSupply_of_scrsPlus_CXOU`：SCRS⁺ ⇒ Antitone ∧ HCS ∧ TDS，常数可任意放大
-  （HCS：`C1 ≥ max C1s Cbirth`、`C2 ≥ …`；TDS：`Ctime ≥ Γ.Ctime`）；`q` 与 SCRS⁺ 的 `q₀` 只在 `t ≥ 0`
-  上一致，故先证 `neckRadius` 的 congruence。`outerSupply_ceiling_CXOU`：放大到 `C1P6 X1 Γ / C2P6 X2 Γ`
-  与 `max Γ.Ctime C.toNNReal`（`C` 为 joint 的 `∃ C`）。
-* G2（PROVISIONAL）`canonicalLateCore_of_jointD_scrsPlus_CXOU`：joint 定理的外层前提被 SCRS⁺ + ceiling 支付，
-  剩余 binder 只有两类（BLOCKED 项，见 DELIVERIES）：(a) ε 门槛 `ε ≤ epsW`（joint 自己的 `∃ epsW`，
-  `Γ.epsilon = ε`）；(b) `C ≤ C1P6 X1 Γ`、`C ≤ C2P6 X2 Γ`（joint 的 `∃ C` 不是 `p6CoarseC`）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -28,28 +11,26 @@ open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
-/-- `HistoryCanonicalSupply` 只读 `ρ` 在 `t ≥ 0` 的值。 -/
 theorem historyCanonicalSupply_congr_CXOU {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {ρ ρ' : ℝ → ℝ} {ε C1 C2 : ℝ}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ρ ρ' : ℝ → ℝ} {ε C1 C2 : ℝ}
     (h : HistoryCanonicalSupply_C11S F ρ ε C1 C2) (hρ : ∀ t : ℝ, 0 ≤ t → ρ t = ρ' t) :
     HistoryCanonicalSupply_C11S F ρ' ε C1 C2 := by
   intro n t x hx
   rw [← hρ (t : ℝ) t.2.1] at hx
   exact h n t x hx
 
-/-- `TimeDerivativeSupply`：`ρ` 只读 `t ≥ 0`（event 时刻非负）；`Ctime` 可放大。 -/
 theorem timeDerivativeSupply_congr_mono_CXOU {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {ρ ρ' : ℝ → ℝ} {C C' : ℝ≥0}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ρ ρ' : ℝ → ℝ} {C C' : ℝ≥0}
     (h : TimeDerivativeSupply_C11E F ρ C) (hρ : ∀ t : ℝ, 0 ≤ t → ρ t = ρ' t) (hC : C ≤ C') :
     TimeDerivativeSupply_C11E F ρ' C' := by
   obtain ⟨h1, h2⟩ := h
@@ -64,13 +45,12 @@ theorem timeDerivativeSupply_congr_mono_CXOU {P : OrientedThreeStage.{u}} {g : P
     rw [← hρ t ht0] at hy
     exact (h2 n hh y t ht hy).trans (mul_le_mul_of_nonneg_right hc (sq_nonneg _))
 
-/-- **G1**：SCRS⁺ ⇒ joint 定理的三个外层前提（`Antitone` / `HCS` / `TDS`），常数任意放大。 -/
 theorem outerSupply_of_scrsPlus_CXOU {pB : CutoffParameters}
-    {Γ : GC.GeneralFlow.ClosedBirthConstants} {P : OrientedThreeStage.{u}} {g : P.Metric}
+    {Γ : DifferentialGeometry.RicciFlow.Surgery.ClosedBirthConstants} {P : OrientedThreeStage.{u}} {g : P.Metric}
     {Cdist : ℝ≥0} {cMax Dstar εReserve : ℝ}
     {T : BlockTower_C11W pB Γ P g Cdist cMax Dstar εReserve}
     (hS : SameConstructionRetentionSupplyPlus_C11GT6 T)
-    (F : GC.Interface.RawSurgery P g) (q : CutoffParameters) (hF : F.tower = T.toChain.tower)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters) (hF : F.tower = T.toChain.tower)
     (hq : ∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A T.toChain).delta t ∧
       q.neckRadius t = (chainDiagonal_C11A T.toChain).neckRadius t)
     {C1 C2 : ℝ} {Ctime : ℝ≥0} (hC1 : max Γ.C1s Γ.Cbirth ≤ C1)
@@ -89,14 +69,12 @@ theorem outerSupply_of_scrsPlus_CXOU {pB : CutoffParameters}
   · exact historyCanonicalSupply_congr_CXOU (historyCanonicalSupply_mono_C12X h6 hC1 hC2) hnr
   · exact timeDerivativeSupply_congr_mono_CXOU h7 hnr hCt
 
-/-- **G1（ceiling 版）**：放大到 `C1P6 X1 Γ / C2P6 X2 Γ` 与 `max Γ.Ctime C.toNNReal`
-（`C` = joint 的 `∃ C`，故 `C.toNNReal ≤ Ctime` 由构造给出）。 -/
-theorem outerSupply_ceiling_CXOU {pB : CutoffParameters} {Γ : GC.GeneralFlow.ClosedBirthConstants}
+theorem outerSupply_ceiling_CXOU {pB : CutoffParameters} {Γ : DifferentialGeometry.RicciFlow.Surgery.ClosedBirthConstants}
     {P : OrientedThreeStage.{u}} {g : P.Metric} {Cdist : ℝ≥0} {cMax Dstar εReserve : ℝ}
-    (X1 X2 : GC.GeneralFlow.ClosedBirthConstants → ℝ) (C : ℝ)
+    (X1 X2 : DifferentialGeometry.RicciFlow.Surgery.ClosedBirthConstants → ℝ) (C : ℝ)
     {T : BlockTower_C11W pB Γ P g Cdist cMax Dstar εReserve}
     (hS : SameConstructionRetentionSupplyPlus_C11GT6 T)
-    (F : GC.Interface.RawSurgery P g) (q : CutoffParameters) (hF : F.tower = T.toChain.tower)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters) (hF : F.tower = T.toChain.tower)
     (hq : ∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A T.toChain).delta t ∧
       q.neckRadius t = (chainDiagonal_C11A T.toChain).neckRadius t) :
     AntitoneOn q.neckRadius (Ici 0) ∧
@@ -106,43 +84,16 @@ theorem outerSupply_ceiling_CXOU {pB : CutoffParameters} {Γ : GC.GeneralFlow.Cl
   outerSupply_of_scrsPlus_CXOU hS F q hF hq (oldC1_le_C1P6_C11GT6.{u} X1 Γ)
     (oldC2_le_C2P6_C11GT6.{u} X2 Γ) (le_max_left _ _)
 
-/-- consumer（G1 端到端，producer-closed）：W0 证书 + ModelSmallness ⇒ SCRS⁺ ⇒ 标准 ceiling
-`p6X1std / p6X2std` 处的 `Antitone / HCS / TDS`（`C` 任意，如 joint 的 `∃ C`）。 -/
-example (P : OrientedThreeStage.{u}) (g : P.Metric) :
-    ∃ εS : GC.GeneralFlow.ClosedBirthConstants → ℝ, (∀ Γ, 0 < εS Γ) ∧
-    ∀ {pB : CutoffParameters} {Γ : GC.GeneralFlow.ClosedBirthConstants} (Cdist : ℝ≥0)
-      (εReserve : ℝ) (T : BlockTower_C11W pB Γ P g Cdist 1 (capWindowRadius_C11E + 1) εReserve),
-      (∀ j, BudgetCertificate_C11GT2 pB.recenterConstant Γ.Ctime j (T.block j) (T.lookahead j)
-        (T.request j) ∧ RequestCofinal_C11W4 j (T.request j)) →
-      pB.modelAccuracy ≤ εS Γ → capWindowRadius_C11E + 1 ≤ pB.modelRadius → 2 ≤ pB.modelOrder →
-      ∀ (C : ℝ) (F : GC.Interface.RawSurgery P g) (q : CutoffParameters),
-      F.tower = T.toChain.tower →
-      (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A T.toChain).delta t ∧
-        q.neckRadius t = (chainDiagonal_C11A T.toChain).neckRadius t) →
-      AntitoneOn q.neckRadius (Ici 0) ∧
-        HistoryCanonicalSupply_C11S F q.neckRadius Γ.epsilon
-          (C1P6_C11GT6.{u} p6X1std_C11GT6.{u} Γ) (C2P6_C11GT6.{u} p6X2std_C11GT6.{u} Γ) ∧
-        TimeDerivativeSupply_C11E F q.neckRadius (max Γ.Ctime C.toNNReal) := by
-  obtain ⟨εS, hεS, h⟩ := sameConstructionRetentionSupplyPlus_of_tower_C11GT6 P g
-  exact ⟨εS, hεS, fun Cdist εReserve T hQ ha hr ho C F q hF hq =>
-    outerSupply_ceiling_CXOU p6X1std_C11GT6.{u} p6X2std_C11GT6.{u} C
-      (h Cdist εReserve T hQ ha hr ho) F q hF hq⟩
+end DifferentialGeometry.RicciFlow.LongTime
 
-end GC.LongTime.Ch11
-
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
 namespace ObservedHistory
 
-/-- **G2（PROVISIONAL）**：`canonicalLateCore_of_jointD_P6CK` 的外层前提由 SCRS⁺ + P6 ceiling 支付。
-与 joint 定理相比：`Antitone / HCS / TDS` 不再是前提（由 `Tw` 的 SCRS⁺ 给出），`C1 C2 Ctime`
-固定为 `C1P6 X1 Γ`、`C2P6 X2 Γ`、`max Γ.Ctime C.toNNReal`；`Ctime₀ T₀ Qt` 仍在 `hgapJ` 之前量化
-（selection 之前选定）。剩余 binder：`Γ.epsilon = ε`（连同 `ε ≤ epsW` 门槛）与
-`C ≤ C1P6 X1 Γ`、`C ≤ C2P6 X2 Γ`。 -/
 theorem canonicalLateCore_of_jointD_scrsPlus_CXOU :
     ∃ c₀ : ℝ, 0 < c₀ ∧ ∃ (Cb Rn ζ δ₀ : ℝ≥0 → ℕ → ℝ) (m₀ : ℝ≥0 → ℕ → ℕ),
     (∀ (C : ℝ≥0) (n : ℕ), 0 < Cb C n ∧ Cb C n ≤ 1 / ((n : ℝ) + 1) ^ 2) ∧
@@ -151,18 +102,18 @@ theorem canonicalLateCore_of_jointD_scrsPlus_CXOU :
     (∀ (C : ℝ≥0) (n : ℕ), (n : ℝ) + 1 ≤ Rn C n) ∧ (∀ (C : ℝ≥0) (n : ℕ), n + 2 ≤ m₀ C n) ∧
     ∃ epsW : ℝ, 0 < epsW ∧ ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW →
     ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} → ε ≤ coneAccuracy →
-    ∃ C : ℝ, 1 ≤ C ∧ ∀ (X1 X2 : GC.GeneralFlow.ClosedBirthConstants → ℝ)
+    ∃ C : ℝ, 1 ≤ C ∧ ∀ (X1 X2 : DifferentialGeometry.RicciFlow.Surgery.ClosedBirthConstants → ℝ)
       {P : OrientedThreeStage.{u}} {g : P.Metric} {pB : CutoffParameters}
-      {Γ : GC.GeneralFlow.ClosedBirthConstants} {Cdist : ℝ≥0} {cMax Dstar εReserve : ℝ}
-      (Tw : GC.LongTime.Ch11.BlockTower_C11W pB Γ P g Cdist cMax Dstar εReserve),
-      GC.LongTime.Ch11.SameConstructionRetentionSupplyPlus_C11GT6 Tw → Γ.epsilon = ε →
-      C ≤ GC.LongTime.Ch11.C1P6_C11GT6.{u} X1 Γ → C ≤ GC.LongTime.Ch11.C2P6_C11GT6.{u} X2 Γ →
-      ∀ {F : GC.Interface.RawSurgery P g} {q : CutoffParameters},
+      {Γ : DifferentialGeometry.RicciFlow.Surgery.ClosedBirthConstants} {Cdist : ℝ≥0} {cMax Dstar εReserve : ℝ}
+      (Tw : DifferentialGeometry.RicciFlow.LongTime.BlockTower_C11W pB Γ P g Cdist cMax Dstar εReserve),
+      DifferentialGeometry.RicciFlow.LongTime.SameConstructionRetentionSupplyPlus_C11GT6 Tw → Γ.epsilon = ε →
+      C ≤ DifferentialGeometry.RicciFlow.LongTime.C1P6_C11GT6.{u} X1 Γ → C ≤ DifferentialGeometry.RicciFlow.LongTime.C2P6_C11GT6.{u} X2 Γ →
+      ∀ {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters},
       F.tower = Tw.toChain.tower →
-      (∀ t : ℝ, 0 ≤ t → q.delta t = (GC.LongTime.Ch11.chainDiagonal_C11A Tw.toChain).delta t ∧
-        q.neckRadius t = (GC.LongTime.Ch11.chainDiagonal_C11A Tw.toChain).neckRadius t) →
-      ∀ {C1 C2 : ℝ} {Ctime : ℝ≥0}, C1 = GC.LongTime.Ch11.C1P6_C11GT6.{u} X1 Γ →
-      C2 = GC.LongTime.Ch11.C2P6_C11GT6.{u} X2 Γ → Ctime = max Γ.Ctime C.toNNReal →
+      (∀ t : ℝ, 0 ≤ t → q.delta t = (DifferentialGeometry.RicciFlow.LongTime.chainDiagonal_C11A Tw.toChain).delta t ∧
+        q.neckRadius t = (DifferentialGeometry.RicciFlow.LongTime.chainDiagonal_C11A Tw.toChain).neckRadius t) →
+      ∀ {C1 C2 : ℝ} {Ctime : ℝ≥0}, C1 = DifferentialGeometry.RicciFlow.LongTime.C1P6_C11GT6.{u} X1 Γ →
+      C2 = DifferentialGeometry.RicciFlow.LongTime.C2P6_C11GT6.{u} X2 Γ → Ctime = max Γ.Ctime C.toNNReal →
       ∀ (Ctime₀ : ℝ≥0) (T₀ Qt : ℕ → ℝ), Monotone T₀ → Monotone Qt →
       (hgapJ : ∀ A : ℝ, 1 < A → ∀ (ind : ℕ → ℕ),
         let Ho : ℕ → RetainedCoreHistory.{u} := fun k => F.tower.history (ind k)
@@ -170,7 +121,7 @@ theorem canonicalLateCore_of_jointD_scrsPlus_CXOU :
           (pTo : ∀ k, ((Ho k).toHistory.stageAt (Tno k)).Carrier) (r : ℕ → ℝ)
           (hr : ∀ k, 0 < r k), (∀ k : ℕ, (k : ℝ) + 1 ≤ (Tno k : ℝ)) →
           (∀ k, 2 * r k ^ 2 < (Tno k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
           (∀ k, ENNReal.ofReal (A⁻¹ * r k ^ 3) ≤ ballVolume ((Ho k).toHistory.stageMetric
             ((Ho k).toHistory.activeStage (Tno k)) (Tno k)) (pTo k) (r k)) →
         let c : ℕ → ℝ := fun k => r k ^ 2
@@ -182,7 +133,7 @@ theorem canonicalLateCore_of_jointD_scrsPlus_CXOU :
           (Ho k).castRescale_P6X (hc k) (Tno k) (pTo k)
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
           (∀ k, T₀ k ≤ c k * (aSeed k : ℝ)) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
@@ -353,7 +304,7 @@ theorem canonicalLateCore_of_jointD_scrsPlus_CXOU :
           (pTo : ∀ k, ((Ho k).toHistory.stageAt (Tno k)).Carrier) (r : ℕ → ℝ)
           (hr : ∀ k, 0 < r k), (∀ k : ℕ, (k : ℝ) + 1 ≤ (Tno k : ℝ)) →
           (∀ k, 2 * r k ^ 2 < (Tno k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
           (∀ k, ENNReal.ofReal (A⁻¹ * r k ^ 3) ≤ ballVolume ((Ho k).toHistory.stageMetric
             ((Ho k).toHistory.activeStage (Tno k)) (Tno k)) (pTo k) (r k)) →
         let c : ℕ → ℝ := fun k => r k ^ 2
@@ -365,7 +316,7 @@ theorem canonicalLateCore_of_jointD_scrsPlus_CXOU :
           (Ho k).castRescale_P6X (hc k) (Tno k) (pTo k)
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
           (∀ k, T₀ k ≤ c k * (aSeed k : ℝ)) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
@@ -406,7 +357,7 @@ theorem canonicalLateCore_of_jointD_scrsPlus_CXOU :
           (∀ k, ¬ ∃ W : SpatialCanonicalWitness
             ((Kh k).stageMetric ((Kh k).activeStage (σ k)) (σ k))
             ε C1 C2 (y k), W.capTubeHasNeckChart ε)) → False) →
-      GC.LongTime.Ch11.CanonicalLateCore_P6X F ε C1 C2 := by
+      DifferentialGeometry.RicciFlow.LongTime.CanonicalLateCore_P6X F ε C1 C2 := by
   obtain ⟨c₀, hc₀, Cb, Rn, ζ, δ₀, m₀, hCb, hζ, hδ₀, hRn, hm₀, epsW, hepsW, hB⟩ :=
     canonicalLateCore_of_jointD_P6CK.{u}
   refine ⟨c₀, hc₀, Cb, Rn, ζ, δ₀, m₀, hCb, hζ, hδ₀, hRn, hm₀, epsW, hepsW,
@@ -414,17 +365,17 @@ theorem canonicalLateCore_of_jointD_scrsPlus_CXOU :
   obtain ⟨C, hC, hB'⟩ := hB ε hε hsmall hεW hεX hεN hεcone
   refine ⟨C, hC, fun X1 X2 {P g pB Γ Cdist cMax Dstar εReserve} Tw hS hΓ hC1 hC2 {F q} hF hq
     {C1 C2 Ctime} hC1e hC2e hCte => ?_⟩
-  obtain ⟨hanti, hcan, hder⟩ := GC.LongTime.Ch11.outerSupply_ceiling_CXOU X1 X2 C hS F q hF hq
+  obtain ⟨hanti, hcan, hder⟩ := DifferentialGeometry.RicciFlow.LongTime.outerSupply_ceiling_CXOU X1 X2 C hS F q hF hq
   have hC1' : C ≤ C1 := hC1e.symm ▸ hC1
   have hC2' : C ≤ C2 := hC2e.symm ▸ hC2
   have hCt : C.toNNReal ≤ Ctime := hCte.symm ▸ le_max_right Γ.Ctime C.toNNReal
-  have hcan' : GC.LongTime.Ch11.HistoryCanonicalSupply_C11S F q.neckRadius ε C1 C2 := by
+  have hcan' : DifferentialGeometry.RicciFlow.LongTime.HistoryCanonicalSupply_C11S F q.neckRadius ε C1 C2 := by
     rw [hC1e, hC2e, ← hΓ]
     exact hcan
-  have hder' : GC.LongTime.Ch11.TimeDerivativeSupply_C11E F q.neckRadius Ctime :=
+  have hder' : DifferentialGeometry.RicciFlow.LongTime.TimeDerivativeSupply_C11E F q.neckRadius Ctime :=
     hCte.symm ▸ hder
   exact hB' hC1' hC2' hCt hanti hcan' hder'
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

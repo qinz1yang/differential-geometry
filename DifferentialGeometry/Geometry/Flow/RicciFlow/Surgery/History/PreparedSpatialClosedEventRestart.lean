@@ -1,60 +1,28 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialPhysicalPolicyReserveQuality
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialPhysicalRequests
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.ClosedEventWeightedMinimum
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialPhysicalRequestsPortC11P
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.ClosedEventWeightedMinimumPortC11P
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.EventWindowEndpointPair
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.C1Attainment
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.IncomingStageWeightedRestart
 
-/-!
-# S-CH11-FIX12 patched-at-path `PreparedSpatialClosedEventRestart`
-
-来源：donor `PreparedSpatialClosedEventRestart.lean`（Jui-Hui `chapter11-astra` @ `a73e4bdbfd`）。
-donor 文本在本树 elaboration 失败；本文件只有 elaboration 层面修补（no statement / definition /
-proof idea altered）。
-patched-at-path：下游 `PreparedSpatialPositivePoleWeightedPropagation` /
-`PreparedSpatialPhysicalVolumeEvent` 对它做
-`open private closed_event_weighted_restart_of_fixed_saved_data … from` 原路径，故不做 PortC11P + shim
-（原路径文本 = 本文件）：
-* **heartbeat exception 800000, lead 04:3x（statement size）**：主定理
-  `exists_prepared_spatial_physical_surgery_with_closed_event_weighted_restart` 的陈述单独 110000–160000
-  heartbeats（证明换 `sorry` 后 `160000` 过、`110000` 不过），整条（陈述 + ~620 行证明）实测
-  `400000` 不过、`600000` 不过、`800000` 过 → 该声明前加 `set_option maxHeartbeats 800000 in`
-  （逐声明、不整文件；超出 400000 的一般上限，lead 04:3x 单独批准）；
-* **statement 级 "unknown free variable `_fvar.N`"（3 个 private 定理，各报在定理名处）**：根因在各陈述
-  最后一个合取 `∀ w ∈ Icc k b, m w ≤ Real.exp (Cweight * (w ^ 2 - k ^ 2) / r ^ 2 + 32 * (w - k) / r)
-  * (w / k) * m k ∧ m w ≤ 2 * r * w * Real.exp (Cweight * w ^ 2 / r ^ 2 + 32 * w / r)`：在
-  `let Cweight := …` 之下，未标注的幂次 `k ^ 2` / `r ^ 2` 触发 elaborator 的 fvar 泄漏（二分到该合取；`w ^ 2` 单独、
-  `Cweight * (w - k)` 单独都没事，`k ^ 2` 带 `Cweight` 才报）→ 把这两处表达式的指数写成
-  `(2 : ℕ)`（同一项，`Monoid.npow` 的默认实例就是 ℕ）；全文同形 13 处一并改；
-* 裸名 `normalizedDatum` / `SpatialCanonicalWitness` 在本树 unknown identifier（`open` 不传递）→ 补
-  `open DifferentialGeometry.Geometry.Neck` 与 `open …Perelman.CanonicalNeighborhood.FiniteHorn`；
-* 2 处 `open private … ObservedHistory.exists_old_seed_and_endpoint_outside_retained_cap_windows` /
-  `…traced_weighted_minimum_restarts_on_fixed_incoming_stage` 之后，调用处 `ObservedHistory.xxx`（经
-  `open …Topology`）在本树 "Unknown constant" → 写 opened private 全名（FIX3 共性）；
-* `hmAt` 的 `dsimp only [m]` 之后目标里是 let 变量 `M`，`rw [hMk]` 找不到 → `dsimp only [m, M]`；
-* 3 处相邻 `intro` 合并（introMerge 风格 linter）、`convert … using 1 <;> ring` → 换行 `ring`
-  （unnecessarySeqFocus）、24 个 unused binder（`hf` / `hl` / `hle` / `hstart`）加 `_`；
-* 遗留（info 级，非 warning）：`ring` 失败后回落 `ring_nf` 的 "Try this: ring_nf" 提示 1 条（donor 原样）。
--/
-
 set_option autoImplicit false
 noncomputable section
-open Set Filter Manifold MeasureTheory DifferentialGeometry DifferentialGeometry.PDE.RicciFlow
+open Set Filter Manifold MeasureTheory DifferentialGeometry DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.RicciFlow.Perelman
 open DifferentialGeometry.Geometry.Neck
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff NNReal ENNReal Topology BigOperators
 
-open private DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory.exists_old_seed_and_endpoint_outside_retained_cap_windows from
+open private DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.exists_old_seed_and_endpoint_outside_retained_cap_windows from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.EventWindowEndpointPair
 
-open private DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory.traced_weighted_minimum_restarts_on_fixed_incoming_stage from
+open private DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.traced_weighted_minimum_restarts_on_fixed_incoming_stage from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.IncomingStageWeightedRestart
 
-namespace GC.GeneralFlow
+namespace DifferentialGeometry.RicciFlow.Surgery
 universe u
 
 private local instance : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
@@ -133,8 +101,6 @@ private theorem closed_event_restart_quality_request_eq
         (Real.sqrt ((3 : ℝ) ^ n)) (r / 100) ((r ^ 2)⁻¹) 1 := by
   simp only [preparedSpatialPhysicalQualityRequest, ite_eq_left hr]
 
-/-- The same saved callbacks and the same selected raw family pass one
-positive-clock event. This bridge makes no new class, request, history or flow choice. -/
 private theorem closed_event_weighted_restart_of_query_support
     (P : OrientedThreeStage.{u}) (g : P.Metric)
     (constants : ClosedBirthConstants) (pBase : CutoffParameters)
@@ -197,7 +163,7 @@ private theorem closed_event_weighted_restart_of_query_support
     ∀ W : ∀ n : ℕ, PreparedSpatialStepRetention
       (S.state n) (S.state (n + 1)) (S.accuracy n) (1 / ((n : ℝ) + 2))
       (εcut n) (Dcut n) (mcut n),
-    ∀ (F : GC.Interface.RawSurgery P g) (q : CutoffParameters)
+    ∀ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters)
       (records : ∀ n, ∀ i : Fin (F.tower.history n).eventCount,
         GeometricCutoffRecord (F.tower.history n).toHistory i q)
       (block : ∀ n : ℕ, Fin (F.tower.history n).eventCount → ℕ),
@@ -705,7 +671,7 @@ private theorem closed_event_weighted_restart_of_query_support
     exact hLbound.trans
       ((mul_le_mul_of_nonneg_right (sub_le_self Dweight (by norm_num)) hr.le).trans hFitNode)
   obtain ⟨hfSeed, O, z, hOin, hOout, hzout, hOoutside, hzoutside⟩ :=
-    DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory.exists_old_seed_and_endpoint_outside_retained_cap_windows
+    DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.exists_old_seed_and_endpoint_outside_retained_cap_windows
       H q (records n)
       t p x r k (nodeA i) (nodeR i) hr hk hkhalf.le hseed hR hSeedTest hPoleBall
       hSeedBudget aSeed hSeedTime hSeedClock seedTrace htrace i hl hevent caps hCanonical
@@ -749,7 +715,7 @@ private theorem closed_event_weighted_restart_of_query_support
     exact closed_event_restart_normalized_bound Cweight k r (m k) hk
       (hmAt.symm ▸ hmUpper)
   have hRestart :=
-    DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory.traced_weighted_minimum_restarts_on_fixed_incoming_stage
+    DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.traced_weighted_minimum_restarts_on_fixed_incoming_stage
     a₀ constants.Ctime ha₀ request H q (records n)
     hfixed hscalarInitial t p x r A hr hA hT aSeed hSeedTime
     hSeedClock seedTrace hSupportAt k b hk hkb hbhalf i hfSeed hl hevent caps hCanonical
@@ -954,7 +920,7 @@ private theorem closed_event_weighted_restart_of_fixed_saved_data
     ∀ W : ∀ n : ℕ, PreparedSpatialStepRetention
       (S.state n) (S.state (n + 1)) (S.accuracy n) (1 / ((n : ℝ) + 2))
       (εcut n) (Dcut n) (mcut n),
-    ∀ (F : GC.Interface.RawSurgery P g) (q : CutoffParameters)
+    ∀ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters)
       (records : ∀ n, ∀ i : Fin (F.tower.history n).eventCount,
         GeometricCutoffRecord (F.tower.history n).toHistory i q)
       (block : ∀ n : ℕ, Fin (F.tower.history n).eventCount → ℕ),
@@ -1377,7 +1343,7 @@ private theorem closed_event_weighted_restart_at_closed_poles_of_fixed_saved_dat
     ∀ W : ∀ n : ℕ, PreparedSpatialStepRetention
       (S.state n) (S.state (n + 1)) (S.accuracy n) (1 / ((n : ℝ) + 2))
       (εcut n) (Dcut n) (mcut n),
-    ∀ (F : GC.Interface.RawSurgery P g) (q : CutoffParameters)
+    ∀ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters)
       (records : ∀ n, ∀ i : Fin (F.tower.history n).eventCount,
         GeometricCutoffRecord (F.tower.history n).toHistory i q)
       (block : ∀ n : ℕ, Fin (F.tower.history n).eventCount → ℕ),
@@ -1612,9 +1578,6 @@ private theorem closed_event_weighted_restart_at_closed_poles_of_fixed_saved_dat
     a has hat v hv hhalf hclock hpast
 
 set_option maxHeartbeats 800000 in
--- heartbeat exception 800000, lead 04:3x (statement 110k-160k alone; whole 600k-800k)
-/-- One saved request and one selected surgery pass a genuine weighted minimum
-across a closed positive-clock event and restart on the incoming open stage. -/
 theorem exists_prepared_spatial_physical_surgery_with_closed_event_weighted_restart
     (Dstar εReserve : ℝ) (hDstar : 0 < Dstar) (hεReserve : 0 < εReserve) :
     ∃ Cdist : ℝ≥0, 1 ≤ Cdist ∧ ∃ constants : ClosedBirthConstants,
@@ -1846,7 +1809,7 @@ theorem exists_prepared_spatial_physical_surgery_with_closed_event_weighted_rest
         (S.state n) (S.state (n + 1)) (S.accuracy n) (1 / ((n : ℝ) + 2))
         (εcut n) (Dcut n) (mcut n),
       let rNext := r
-    ∃ (F : GC.Interface.RawSurgery P g) (q : CutoffParameters) (κ : ℝ → ℝ)
+    ∃ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters) (κ : ℝ → ℝ)
       (records : ∀ n, ∀ i : Fin (F.tower.history n).eventCount,
         GeometricCutoffRecord (F.tower.history n).toHistory i q),
       (
@@ -2263,4 +2226,4 @@ theorem exists_prepared_spatial_physical_surgery_with_closed_event_weighted_rest
     (fun m i => (hQualityRaw.1.2.2.2.2.1 m i).2.2.2.1)
     hRaw hPhysical
 
-end GC.GeneralFlow
+end DifferentialGeometry.RicciFlow.Surgery

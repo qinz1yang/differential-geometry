@@ -1,62 +1,31 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6J10WireStayP6JW
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6J10CrossSlabProtCXJD
 
-/-!
-# J10WIRE G2b：`hstopE` 的单 k 体 ⇐ CXJD first-exit + crossing 参考点平移（O-CH11-J10WIRE，`_P6JW`）
-
-G2 `hstayΩ_of_hstop_P6JW` 的 binder `hstopE` 在每个 `k` 上的体（`∀ᶠ t ∈ 𝓝[<] time i⁺, …`）由 CXJD 直接产出：
-* `ObservedHistory.exists_heq_stageAt_P6JW` / `exists_heq_stage_P6JW` /
-  `transport_at_stage_P6JW`（PROVED）：
-  `activeStage τ = k`、`τ = s`、`w ≍ w′` ⇒ seed 距离、标量、球成员关系在两种索引下相同（`subst` 型）。
-* `ObservedHistory.hstopE_body_of_firstExit_P6JW`（PROVISIONAL，CXJD binder 族 + `hball`）：
-  (a) **参考点跨 crossing**：`surgery_no_shortcut_C11D`（event `i`，`seedTrace.crossing i` 与
-  `p′ ↦ q′ ≍ y`）给
-  `∀ᶠ t ↑ σ`，`d_{i⁻,t}(seed, p′) ≤ d_{i⁺,σ}(seed, q′) + L/(2√R)`；两点保护：seed 点标量 `≤ 3/r²`
-  （`seed_scalar_le_of_smallParabolic_C11G`）、`q′` 标量 `= R`（`hRy`），由 `hscale` 小于 `scale/2`，再经树内
-  `exists_not_ageZeroCapPoint_of_scalar_lt_C11G`（`ε₀`）排除 cap window 内区；
-  (b) **hgood 迁移**：`(σ, y, L)` ⇒ `(tt, y′ ≍ p′, L/2)`（`t > σ − ¾L²/R`，区域包含）；
-  (c) **CXJD** `hstop_of_firstExit_CXJD` 在 `σ′ := tt`（`activeStage tt = i⁻ < last`）、`a`、`z′`、`A`、
-  `L/2`
-  处，`hprotC` 由 `hprotC_of_ceiling_CXJD` 付；预算 `d_tt(seed, y′) + L/(2√R) ≤ d_σ(seed, y) + L/√R`。
-  binder：CXJD 族（K0 `hsmall`/`hclock`、HI `hpin`、`hgood`、records / `hOld` / `hcan` / `hDm` / `ε₀` /
-  `hm`、
-  `hscale`、数值 `ℓ, K`（`L/2` 处）、`hfin`）+ `hRy`（`R = R(σ, y)`，即 `hstayΩ` 前缀的 `hRdef`）+
-  **端点球控制** `hball`（`B_t(p′, ρ_b/√R)` 上 `R ≤ Cball·R`，`t ↑ σ`；`hstayΩ` 前缀不含，PROVISIONAL）。
-**R-C11-17 对账**：(1) 端点球 Ric：CXJD 内 `hRicC_of_hgood_ceiling_CXJD` 整球；本文件新增的 crossing 平移不用
-Ric（terminal 极限）。(2) `E_cross`：窗口 `[a, tt]` 内的 crossing 由 CXJD 链吸收（零跳跃），`tt → σ` 的唯一一次
-平移误差 `L/(2√R)` 显式记账，总预算 `L/√R`。(3) 量词：结论与 `hstopE` 体逐字同层（∀ tt a z′ A v）。
-**未做（HANDOVER）**：塔层打包——把本定理的 binder 族提升到 `hstayΩ` 前缀（∀ T r ind c … i hi，逐 k），
-数值由 `crossSlab_numerics_P6JW`（`L/2`）、`ε₀` 由 records 精度序列付。
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 
-/-- `activeStage τ = k` ⇒ `stage k` 的点在 `stageAt τ` 中有 HEq 代表（`_P6JW`）。 -/
 theorem exists_heq_stageAt_P6JW (H : ObservedHistory.{u}) {τ : Icc (0 : ℝ) H.horizon}
     {k : Fin (H.eventCount + 1)} (hk : H.activeStage τ = k) (w : (H.stage k).Carrier) :
     ∃ w' : (H.stageAt τ).Carrier, HEq w' w := by
   subst hk
   exact ⟨w, HEq.rfl⟩
 
-/-- `activeStage τ = k` ⇒ `stageAt τ` 的点在 `stage k` 中有 HEq 代表（`_P6JW`）。 -/
 theorem exists_heq_stage_P6JW (H : ObservedHistory.{u}) {τ : Icc (0 : ℝ) H.horizon}
     {k : Fin (H.eventCount + 1)} (hk : H.activeStage τ = k) (w : (H.stageAt τ).Carrier) :
     ∃ w' : (H.stage k).Carrier, HEq w w' := by
   subst hk
   exact ⟨w, HEq.rfl⟩
 
-/-- 索引迁移（`_P6JW`，PROVED）：`activeStage τ = k`、`τ = s`、`w ≍ w′` ⇒ seed 距离、标量、球成员关系相同。 -/
 theorem transport_at_stage_P6JW (H : ObservedHistory.{u}) {Tn aSeed : Icc (0 : ℝ) H.horizon}
     (haT : aSeed ≤ Tn) {pT : (H.stageAt Tn).Carrier}
     (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage Tn)
@@ -80,13 +49,12 @@ theorem transport_at_stage_P6JW (H : ObservedHistory.{u}) {Tn aSeed : Icc (0 : �
   obtain rfl := eq_of_heq hc
   exact Iff.rfl
 
-/-- **G2b（`_P6JW`，PROVISIONAL：CXJD binder 族 + `hRy` + `hball`）**：`hstopE` 在单个 `k` 上的体。 -/
 theorem hstopE_body_of_firstExit_P6JW :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
     ∀ {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg Cball Qb T K ℓ ρb : ℝ} (_ : 0 ≤ C2')
     (H : ObservedHistory.{u}) {Tn aSeed σ : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ Tn)
     {pT : (H.stageAt Tn).Carrier} {r : ℝ}
-    (_ : GC.LongTime.hasSmallParabolicCurvature H Tn pT r)
+    (_ : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature H Tn pT r)
     (_ : (aSeed : ℝ) = (Tn : ℝ) - r ^ 2)
     (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage Tn)
       (H.activeStage_mono haT) pT)
@@ -171,7 +139,6 @@ theorem hstopE_body_of_firstExit_P6JW :
     obtain ⟨x, hx, hzx⟩ := hmem
     have hx' : ‖x.val‖ ≤ StandardCap.transitionEnd + 10 := hx
     exact hnc e he w hw ⟨b, x, hzx.symm, hx'.trans_lt hDm⟩
-  -- σ = time i⁺
   have hσact : H.activeStage σ = i.succ := by
     exact le_antisymm
       (H.time_strictMono.le_iff_le.mp ((H.activeStage_time_le σ).trans_eq hσi))
@@ -189,7 +156,6 @@ theorem hstopE_body_of_firstExit_P6JW :
   have hiT₀ : T₀ ≤ H.time i.succ := hT₀.trans (haσ.le.trans (le_of_eq hσi))
   have hQ1 : 1 ≤ Qb := (le_max_right _ _).trans hQb
   have hscI := fun b => hscale i hiT₀ b (haσ.trans_eq hσi)
-  -- 两点保护
   have hseedS := H.seed_scalar_le_of_smallParabolic_C11G haT hsmall hclock seedTrace σ has hsT
     i.succ hσact h1s h2i
   have hseedO : metricScalarAt (H.event i).outputMetric (seedTrace.point i.succ h1s h2i) ≤
@@ -310,4 +276,4 @@ theorem hstopE_body_of_firstExit_P6JW :
     v hav hvt
   exact hres.trans ((add_le_add hdy le_rfl).trans (le_of_eq (hsum _)))
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

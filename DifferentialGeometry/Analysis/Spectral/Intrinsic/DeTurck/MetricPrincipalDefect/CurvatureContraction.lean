@@ -58,7 +58,6 @@ open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
-
 noncomputable section
 
 open MeasureTheory Set Filter Topology Bundle Manifold DifferentialGeometry.Tensor0SBundle
@@ -67,7 +66,7 @@ open scoped ENNReal NNReal BigOperators Manifold ContDiff
 
 namespace DifferentialGeometry.Analysis.Spectral
 
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.Analysis.Sobolev
+open DifferentialGeometry.RicciFlow DifferentialGeometry.Analysis.Sobolev
     DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
 open DifferentialGeometry.Integral.L2
@@ -90,8 +89,8 @@ open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
   unitModel_basis_expand_two unitModel_eq_ccTensorBilin_local operatorFieldApplication_zero_left_local ccTensor02Symm
   ccTensor02Symm_sub smoothCcTensorBilinForm_ccTensor02Symm iteratedCovGrad_ccTensor02Symm_eq domDomCongrSection
   riemannianFiberNormSq_iteratedCovGrad_domDomCongrSection)
-open DifferentialGeometry.PDE.DeTurck (deTurckVF)
-open DifferentialGeometry.PDE.DeTurck.RicciLinearization
+open DifferentialGeometry.RicciFlow.DeTurck (deTurckVF)
+open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
   (metricPerturbationPathDomain metricPerturbationPathDomain_isOpen Icc_subset_metricPerturbationPathDomain linearizedRicciAt
   ricciTensor_realized_sub_eq_integral_linearizedRicci linearizedRicciAt_eq_deriv_chartSum_on_Ioo
   realizedRicciChartSum
@@ -287,7 +286,7 @@ def deTurckPhiTotPathIntegral (g₀ : SmoothRiemannianMetric I M)
       rw [linearizedRicciCovariantJetJointSmoothness] at h
       exact h)
 
-open DifferentialGeometry.PDE.DeTurck.RicciLinearization
+open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
   (lieDeTurckChartSlope deriv_metricPerturbationPath_chartLieDeTurckComp_eq_chartSlope)
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
   (deTurckLieSecondOrderPrincipalCoeff deTurckLieFirstOrderCoeff deTurckLieCoeffField
@@ -473,7 +472,7 @@ theorem deTurckRHSCovariantTermDifference_covariantJet_canonicalTop_coeffC0_jetL
       hδ_lt hδ hδ'_lt hδ' x (vt 0) (vt 1)]
     rw [smul_eq_mul, ← intervalIntegral.integral_const_mul]
     rw [← intervalIntegral.integral_add
-      ((DifferentialGeometry.PDE.DeTurck.RicciLinearization.linearizedRicciAt_intervalIntegrable
+      ((DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization.linearizedRicciAt_intervalIntegrable
         (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x (vt 0) (vt 1)).const_mul (-2 : ℝ))
       (linearizedDeTurckLieAt_intervalIntegrable (I := I) g₀ g_bg T T'
         hδ_lt hδ hδ'_lt hδ' x (vt 0) (vt 1))]

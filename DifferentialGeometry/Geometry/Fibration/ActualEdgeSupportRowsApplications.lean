@@ -1,12 +1,5 @@
 import DifferentialGeometry.Geometry.Fibration.ActualEdgeSupportRows
 
-/-!
-# Consumers of the FC18 (ii) / FC12 edge bindings
-
-* `edgeCutoff_eq_zero_of_far_of_link`: under the coordinate link of LC87 packet (iv), an actual
-  edge cutoff vanishes outside `B(j, 20Δρ(j))`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -31,8 +24,6 @@ variable {X : Type u} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p}
   {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ} {σc μ b s b' s' ε γc βc : ℝ}
 
-/-- Under the coordinate link (LC87 packet (iv)), an actual edge cutoff vanishes outside
-`B(j, 20Δρ(j))`. -/
 theorem edgeCutoff_eq_zero_of_far_of_link
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (hΛ : 0 ≤ Λ) {j : X} (hj : j ∈ L.edge.centres) {τ : ℝ} (hΔ : 1 ≤ Δ) (hτ : 0 < τ)

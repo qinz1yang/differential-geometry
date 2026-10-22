@@ -1,28 +1,14 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.InverseJets_S126
 
-/-!
-# CH12-S126 G3: the `Function.invFunOn` forms of `inverse_jets_S126`
-
-For `Ψ̃ = id + u` with `ApproximatesLinearOn Ψ̃ id V (1/2)` on an open `V`:
-
-* `isOpen_image_id_add_S126`: `Ψ̃ '' V` is open;
-* `invFunOn_smooth_S126`: `Function.invFunOn Ψ̃ V` is `C^∞` on `Ψ̃ '' V`;
-* `invFunOn_ckClose_S126`: `C^k`-closeness of `invFunOn Ψ̃ V` to `id` on `Ψ̃ '' V`, with the
-  threshold `η` depending only on `(k, ε, E)`.
-
-These are the `W := Ψ̃ '' V`, `Φ := invFunOn Ψ̃ V` instances of the frozen R-E statement.
--/
-
 set_option autoImplicit false
 
 open Set Filter Topology
 open scoped ContDiff NNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
 
-/-- The image of an open set under `id + u` (with `‖Du‖ ≤ 1/2`) is open. -/
 theorem isOpen_image_id_add_S126 {u : E → E} {V : Set E} (hV : IsOpen V)
     (hu : ContDiffOn ℝ ∞ u V)
     (hA : ApproximatesLinearOn (fun y => y + u y)
@@ -41,7 +27,6 @@ theorem isOpen_image_id_add_S126 {u : E → E} {V : Set E} (hV : IsOpen V)
   rw [← hs.map_nhds_eq_of_equiv]
   exact Filter.image_mem_map (hV.mem_nhds hy)
 
-/-- `Function.invFunOn (id + u) V` is `C^∞` on the (open) image `(id + u) '' V`. -/
 theorem invFunOn_smooth_S126 {u : E → E} {V : Set E} (hV : IsOpen V)
     (hu : ContDiffOn ℝ ∞ u V)
     (hA : ApproximatesLinearOn (fun y => y + u y)
@@ -55,7 +40,6 @@ theorem invFunOn_smooth_S126 {u : E → E} {V : Set E} (hV : IsOpen V)
     exact ⟨a, ha, rfl⟩
   exact ⟨Function.invFunOn_mem hx', Function.invFunOn_eq hx'⟩
 
-/-- `C^k`-closeness of `Function.invFunOn (id + u) V` to `id`, uniformly in `(u, V)`. -/
 theorem invFunOn_ckClose_S126 (k : ℕ) (ε : ℝ) (hε : 0 < ε) :
     ∃ η : ℝ, 0 < η ∧ ∀ (u : E → E) (V : Set E), IsOpen V → ContDiffOn ℝ ∞ u V →
       ApproximatesLinearOn (fun y => y + u y) ((ContinuousLinearEquiv.refl ℝ E : E ≃L[ℝ] E) :
@@ -72,4 +56,4 @@ theorem invFunOn_ckClose_S126 (k : ℕ) (ε : ℝ) (hε : 0 < ε) :
       exact ⟨a, ha, rfl⟩
     exact ⟨Function.invFunOn_mem hx', Function.invFunOn_eq hx'⟩).2
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

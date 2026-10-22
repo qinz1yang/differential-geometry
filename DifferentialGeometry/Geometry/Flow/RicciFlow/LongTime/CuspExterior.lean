@@ -7,13 +7,13 @@ set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.MinimalSurface
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology GC.Endpoint Set
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Topology.ThreeManifold Set
 open scoped Manifold ContDiff
-namespace GC.LongTime
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 structure PersistentCuspExterior {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {K : ℕ} (cores : PersistentHyperbolicCores F K) where
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ} (cores : PersistentHyperbolicCores F K) where
   truncation : (i : Fin cores.count) → HyperbolicTruncation (cores.model i)
   start : ℝ
   after_cores : cores.start ≤ start
@@ -22,7 +22,7 @@ structure PersistentCuspExterior {P : OrientedThreeStage.{u}} {g : P.Metric}
       (cores.model i).basepoint (cores.accuracy t)⁻¹
 
 def PersistentCuspExterior.region {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {K : ℕ} {cores : PersistentHyperbolicCores F K}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ} {cores : PersistentHyperbolicCores F K}
     (E : PersistentCuspExterior cores) (t : ℝ) : Set (postStage F.observation t).Carrier :=
   if ht : E.start ≤ t then
     (⋃ i, cores.map i t (E.after_cores.trans ht) ''
@@ -30,7 +30,7 @@ def PersistentCuspExterior.region {P : OrientedThreeStage.{u}} {g : P.Metric}
   else univ
 
 structure PrescribedCuspMeridian {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {K : ℕ} (cores : PersistentHyperbolicCores F K) where
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ} (cores : PersistentHyperbolicCores F K) where
   exterior : PersistentCuspExterior cores
   model : Fin cores.count
   port : Fin (exterior.truncation model).count
@@ -52,9 +52,9 @@ structure PrescribedCuspMeridian {P : OrientedThreeStage.{u}} {g : P.Metric}
     isExteriorSpanningDisk (exterior.region t) (transported t ht) u
 
 def PrescribedCuspMeridian.loopAfter {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {K : ℕ} {cores : PersistentHyperbolicCores F K}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ} {cores : PersistentHyperbolicCores F K}
     (M : PrescribedCuspMeridian cores) (T : ℝ) (hT : M.exterior.start ≤ T)
     (t : ℝ) (ht : T ≤ t) : freeLoop (postStage F.observation t).Carrier :=
   M.transported t (hT.trans ht)
 
-end GC.LongTime
+end DifferentialGeometry.RicciFlow.LongTime

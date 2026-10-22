@@ -6,7 +6,7 @@ open Set Function Manifold
 open DifferentialGeometry DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Metric
 open scoped Manifold ContDiff
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.NormalizedNeck
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.NormalizedNeck
 universe u
 private instance : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp [ThreeSpace]⟩
 private instance : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp [ThreeSpace]⟩
@@ -43,4 +43,4 @@ theorem exists_side_of_axial_sign (γ : ℝ) (hγ : γ ^ 2 = 1) :
   · exact ⟨true, h.symm⟩
   · exact ⟨false, h.symm⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.NormalizedNeck
+end DifferentialGeometry.RicciFlow.Surgery.Topology.NormalizedNeck

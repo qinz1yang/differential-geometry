@@ -1,36 +1,17 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.EdgeCircleBinderECM
 
-/-!
-# E4c: the fibre-preserving product `D² × S¹` of a circle component of the edge bundle
-
-Draft 74, package E4c (`edge_circle_product74`, disposition D74-12). For `P : EdgeBundle W` and a
-circle component `C` of its base with smooth parametrization `g` (`range g = C`),
-`edge_circle_product_ECM` is the six clauses `circleTriv_smooth / mfderiv / injective / range /
-proj / disk / rim` of `EdgeComponentModels` for ONE circle component: a smooth injective map
-`T : D² × S¹ → W` with bijective differential whose image is the whole component, which projects to
-`g z` on the slice over `z`, whose slices are the whole disks and whose slice rims are the whole
-rims. Nothing beyond the fields of `EdgeBundle` is assumed: the disk bundle is oriented because `W`
-is (`W.orientation` pulled back to the sublevel manifold), the flow, the return map and its
-isotopy are the tree's D2S1 kernels (`EdgeCircleProductKernelECM.lean`), the sublevel manifold and
-the boundary curves come from `EdgeCircleSublevelECM.lean` / `EdgeCircleBinderECM.lean`.
-
-`EdgeComponentModels.ofCircleProducts_ECM` is the consumer: all other fields of the registry
-(interval components, labels, endpoints) are arguments, and the circle fields `circleTriv_*` are
-produced by `edge_circle_product_ECM` (a structure instance on an abstract `P`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 local instance diskChartsProduct_ECM : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
@@ -38,7 +19,6 @@ local instance diskChartsProduct_ECM : ChartedSpace (EuclideanHalfSpace 2) (Clos
 local instance diskSmoothProduct_ECM : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellIsManifold 1
 
-/-- **E4c: the fibre-preserving product of an edge circle component.** -/
 theorem edge_circle_product_ECM {W : CompactCarrier.{u}} (P : EdgeBundle W)
     (C : P.EdgeBaseComponent) (g : Circle → P.Base)
     (hg : IsSmoothEmbedding (𝓡 1) (𝓡 1) ∞ g) (hgC : range g = C.1) :
@@ -138,10 +118,6 @@ theorem edge_circle_product_ECM {W : CompactCarrier.{u}} (P : EdgeBundle W)
       · rw [hqz] at hq
         exact congrArg Subtype.val hq
 
-/-- **Consumer: the edge component registry with the circle products produced by E4c.** All fields
-of `EdgeComponentModels` other than the `circleTriv_*` clauses (counts, labels, base
-parametrizations, endpoints, interval handles) are arguments; the circle clauses are
-`edge_circle_product_ECM` at each circle component. -/
 def EdgeComponentModels.ofCircleProducts_ECM {W : CompactCarrier.{u}} (P : EdgeBundle W)
     (intervalCount circleCount : ℕ)
     (componentEquiv : (Fin intervalCount ⊕ Fin circleCount) ≃ P.EdgeBaseComponent)
@@ -200,4 +176,4 @@ def EdgeComponentModels.ofCircleProducts_ECM {W : CompactCarrier.{u}} (P : EdgeB
     (componentEquiv (.inr j)) (circleBase j) (circleBase_embedding j)
     (circleBase_range j))).2.2.2.2.2.2
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

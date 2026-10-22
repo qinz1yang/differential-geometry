@@ -4,7 +4,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open scoped Manifold ContDiff
 
@@ -197,4 +197,4 @@ theorem lRegularizedIndex_le_of_isLRegularizedJacobi
     halpha hA hjac hV hJJ hJV hVV hVa hVb]
   linarith
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

@@ -10,7 +10,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle Filter DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Analysis.Calculus
@@ -851,4 +851,4 @@ theorem connBack_vec_sq
       (R := Real) hrbase (G r)
   simpa only [C, q] using hG.congr_of_eventuallyEq hGrep
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

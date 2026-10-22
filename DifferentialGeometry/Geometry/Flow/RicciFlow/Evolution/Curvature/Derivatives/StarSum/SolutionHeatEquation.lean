@@ -14,7 +14,7 @@ open DifferentialGeometry.Geometry.Operator
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff BigOperators
@@ -230,4 +230,4 @@ theorem towerHeatSolution
   linarith [le_abs_self (nablaKReactionAt (I := I) S' k (t : Real) x basis
     (gInv (t : Real)) ric Tdot), hreact]
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

@@ -59,7 +59,6 @@ def busemannSharafutdinovMap (d a : ℝ) : M → M :=
 local notation "B" => busemannSharafutdinovMap g hEnorm hsec hc hproper hbelow
 local notation "bmin" => (⨅ z : M, busemann c z)
 
-
 theorem busemannSharafutdinovMap_of_le (d a : ℝ) (x : M) (hx : busemann c x ≤ a) :
     B d a x = x := by
   exact sharafutdinovLevelMap_of_le g hEnorm (fun z => d - busemann c z) 1
@@ -86,7 +85,6 @@ theorem busemannSharafutdinovMap_level {d a : ℝ} (ha : bmin ≤ a) (had : a �
   change d - busemann c (B d a x) = d - a at hlev
   rw [min_eq_right hax.le]
   linarith
-
 
 theorem busemannSharafutdinovMap_lipschitzOnWith
     {d a : ℝ} (ha : bmin ≤ a) (had : a ≤ d) :
@@ -167,11 +165,9 @@ def busemannLevelMap {a d : ℝ} (ha : bmin ≤ a) (had : a ≤ d) :
     have hlev := busemannSharafutdinovMap_level g hEnorm hsec hc hproper hbelow ha had x.2.le
     simpa only [x.2, min_eq_right had] using hlev⟩
 
-
 @[simp] theorem busemannLevelMap_coe {a d : ℝ} (ha : bmin ≤ a) (had : a ≤ d)
     (x : {x : M // busemann c x = d}) :
     (busemannLevelMap g hEnorm hsec hc hproper hbelow ha had x).1 = B d a x.1 := rfl
-
 
 theorem lipschitzWith_busemannLevelMap {a d : ℝ} (ha : bmin ≤ a) (had : a ≤ d) :
     LipschitzWith 1 (busemannLevelMap g hEnorm hsec hc hproper hbelow ha had) := by
@@ -179,7 +175,6 @@ theorem lipschitzWith_busemannLevelMap {a d : ℝ} (ha : bmin ≤ a) (had : a �
   intro x y
   exact (busemannSharafutdinovMap_lipschitzOnWith
     g hEnorm hsec hc hproper hbelow ha had).dist_le_mul x.1 x.2.le y.1 y.2.le
-
 
 theorem surjective_busemannLevelMap {a d : ℝ} (ha : bmin ≤ a) (had : a ≤ d) :
     Function.Surjective (busemannLevelMap g hEnorm hsec hc hproper hbelow ha had) := by
@@ -190,13 +185,11 @@ theorem surjective_busemannLevelMap {a d : ℝ} (ha : bmin ≤ a) (had : a ≤ d
   obtain ⟨x, hx, hxy⟩ := hy
   exact ⟨⟨x, hx⟩, Subtype.ext hxy⟩
 
-
 @[simp] theorem busemannLevelMap_self {a : ℝ} (ha : bmin ≤ a) :
     busemannLevelMap g hEnorm hsec hc hproper hbelow ha le_rfl = id := by
   funext x
   apply Subtype.ext
   exact busemannSharafutdinovMap_of_le g hEnorm hsec hc hproper hbelow a a x.1 x.2.le
-
 
 theorem busemannLevelMap_comp {a b d : ℝ}
     (ha : bmin ≤ a) (hab : a ≤ b) (hbd : b ≤ d) :

@@ -6,7 +6,6 @@ import DifferentialGeometry.Geometry.Connection.ParallelTransport.AlongCurve
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Pointwise
 import DifferentialGeometry.Geometry.Comparison.Variation.PerpendicularFrame.Basic
 
-
 noncomputable section
 
 set_option autoImplicit false

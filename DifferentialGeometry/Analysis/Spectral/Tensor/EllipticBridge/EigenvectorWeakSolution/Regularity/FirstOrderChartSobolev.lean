@@ -160,7 +160,6 @@ private lemma eigenvectorTensorChartBilinear_uniform_diffQuot_bound
   refine ⟨MBound, hM_nn, fun j k h hh_pos hh_le => ?_⟩
   exact h_bd j k h hh_pos (by rw [hε_def] at *; linarith)
 
-
 omit [CompleteSpace E] in
 theorem eigenvector_chartComponent_memWkp
     (g : SmoothRiemannianMetric I M) (r s : ℕ)

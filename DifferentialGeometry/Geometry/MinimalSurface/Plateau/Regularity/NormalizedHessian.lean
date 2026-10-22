@@ -12,10 +12,6 @@ open DifferentialGeometry.Geometry DifferentialGeometry.Topology
 open DifferentialGeometry.Tensor.Coordinates
 open scoped Topology ContDiff Manifold
 
-/-- The supplied coordinate of the same original Morrey disk carries its normal
-height to a `C²` height at the branch center. This intermediate receiving
-interface names the inverse-Hessian bound explicitly; the inverse adaptation
-must supply it from the bound on the same forward coordinate. -/
 theorem DiskRegularity.ConsumerAudit.morrey_normalized_height_hessian_bound
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] {M : Type*} [TopologicalSpace M]

@@ -4,34 +4,12 @@ import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainStagesCutOCL
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainZeroExit74
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainSmoothBases
 
-/-!
-# The torus source `S : ClosedChainEZRowsSource_RGC` with no empty input, and its stages
-# (S-LPA02-TOR, G_last; closes D78-5 (3))
-
-Lane S-LPA02-TOR (suffix `_FXT`). Over the CORRECTED register torus `torRegModelF_FXR R`
-(periods `(N, N, min β₂ (w/4))`) at a register `R` of the threshold record
-`T.withTorusV_FXT` (`lpa02V` enlarged, `TorusLpa02RegisterFXT`):
-
-* `S.F = torRegClosedFamilyInstanceF_FXR …` with `witness := R.torRegLpa02Witness_FXT K`
-  (LPA02's joint witness, proved) and the family / window / selection of S-FIX-REG2 G5b;
-* `S.chain`: register V4's enhanced chain with (JA) on the corrected torus packet
-  `torRegPacketsF_RHB` (the proof of `exists_torus_register_chainEJA_OFC`, whose chain producer
-  `exists_chainEStrategy_RGC` quantifies over every packet at the register's values), at
-  `ε_r = torErr_FXT ε₀`, `δ = torCone_FXT ε₀`, `Λ_z = T₀Low/20`.
-
-* `exists_torus_source_FXT K`: strategy `T`, register `R`, `δ, ε_r, Λ_z` and the source `S`.
-* **`torSource_closedStages_FXT K`** (consumer; the original goal of S-FIX-REG G3): the source
-  `S` gives `S.bases74`, `S.smoothBases74`, `S.zsp02SmoothExit74 hεr` as TERMS, hence
-  `closedStagesAt_OCL` (the revised stage-geometry record `ClosedStageGeometryU74` at `D_R`) and
-  `cutAt_OCL` (the cut choice carried from `D_R`) on the flat torus chain.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-open Set Function Metric Bundle GC.MetricGeometry GC.Endpoint
-open DifferentialGeometry.Geometry.Riemannian GC.GraphManifold.Assembly.FC39P0
+open Set Function Metric Bundle DifferentialGeometry.MetricGeometry DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -48,9 +26,6 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] LocalChartPackets.instMetricN LocalChartPackets.instChartedN
   LocalChartPackets.instMetricC
 
-/-- **The torus source with no empty input**: a threshold record (below the combined strategy,
-with `lpa02V` enlarged), a register at it, `δ, ε_r, Λ_z`, and the rows' source over the corrected
-register torus. -/
 theorem exists_torus_source_FXT (K : ℕ) :
     ∃ T : ClosedThresholdsV4 (earlyDataSharedV4 K),
       ClosedStrategyBelowV4 T (closedStrategyCompleteV4C (earlyDataSharedV4 K)) ∧
@@ -85,9 +60,6 @@ theorem exists_torus_source_FXT (K : ℕ) :
   exact ⟨⟨torRegClosedFamilyInstanceF_FXR R hT' hlc' K (torCone_FXT R.later.err.co.ε₀)
     (torErr_FXT R.later.err.co.ε₀) _ (R.torRegLpa02Witness_FXT K), C⟩⟩
 
-/-- **Consumer (the original goal of S-FIX-REG G3)**: on the flat torus chain,
-`S.bases74`, `S.smoothBases74` and `S.zsp02SmoothExit74 hεr` are terms, so `closedStagesAt_OCL`
-(the stage-geometry record at `D_R`) exists and its cut choice is `cutAt_OCL`. -/
 theorem torSource_closedStages_FXT (K : ℕ) :
     ∃ T : ClosedThresholdsV4 (earlyDataSharedV4 K),
       ClosedStrategyBelowV4 T (closedStrategyCompleteV4C (earlyDataSharedV4 K)) ∧

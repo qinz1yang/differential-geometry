@@ -3,7 +3,6 @@ import DifferentialGeometry.Geometry.Geodesic.ChartInitialVelocity
 import DifferentialGeometry.Geometry.Geodesic.AffineUpperSupport
 import DifferentialGeometry.Analysis.Calculus.UpperSupport.UnitDirections
 
-
 noncomputable section
 
 open Bundle Filter Manifold Set

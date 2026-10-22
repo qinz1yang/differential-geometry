@@ -31,7 +31,6 @@ theorem apply_eq_iff_transition_eq
 
 end OpenPartialHomeomorph
 
-
 end
 
 section

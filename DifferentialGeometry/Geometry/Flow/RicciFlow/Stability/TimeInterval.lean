@@ -27,10 +27,10 @@ open DifferentialGeometry (SmoothRiemannianMetric)
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem localStabilityCauchyConclusion_of_limitFlowConclusion
     {L : ℕ → ℝ} {v : ℕ → ℝ} {hv : ∀ i, 0 < v i}
@@ -342,10 +342,10 @@ private theorem counterBall_curvature_le (i : ℕ) (x : ↥(ModelBall (counterBa
     counterPunctureSolution, solutionOnRestrictOpen, solutionOnPullback,
     SolutionOn.timeRestrict_base, counterTime_eq]
   rw [DifferentialGeometry.Tensor0SBundle.normSq0S_restrictOpen_apply,
-    DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.metricRm04At_restrictOpen]
+    DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.metricRm04At_restrictOpen]
   rw [← Diffeomorph.pullbackMetricCross_eq_pullbackMetric, riemannNormSq_cross]
   rw [DifferentialGeometry.Tensor0SBundle.normSq0S_restrictOpen_apply,
-    DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.metricRm04At_restrictOpen]
+    DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.metricRm04At_restrictOpen]
   exact (Classical.choose_spec exists_roundSphereShrink_curvatureBound).2 (1 / 8)
     ⟨by norm_num, le_rfl⟩ _
 
@@ -426,7 +426,6 @@ private theorem counterCurvatureConstant_pos : 0 < counterCurvatureConstant := b
     (Classical.choose_spec exists_roundSphereShrink_curvatureBound).1
   simp only [counterCurvatureConstant]
   linarith
-
 
 private noncomputable def counterLimitMetric (u : ℝ) :
     SmoothRiemannianMetric (𝓘(ℝ, EuclideanSpace ℝ (Fin 3))) (EuclideanSpace ℝ (Fin 3)) :=
@@ -692,4 +691,4 @@ theorem not_isLocalStabilityVanishingInput_of_roundSphereShrink :
     _hcauchy, _hlimit, hnot⟩ := exists_localStabilityRepair_witness
   exact hnot (h θ hθ hθ1 K hK L hLpos hLtop v hv hvθ γ ℓ hsol hcurv hjet)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

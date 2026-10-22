@@ -1,25 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroDomainBindingBGR
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreFlowW
 
-/-!
-# BCG07 F3, step Z3: the supported ZSP02 isotopy on the boundary carrier `W` (lane B-BCG-ROWS)
-
-Blueprint `master207B.tex`, BCG07 (B:9518–9524): "Apply its ambient isotopy there and extend by
-identity near `∂M`. Thus these are the actual `Z_i`, not separately chosen replacement cores."
-The ported supported kernel `zsp02_supported_isotopy_kernel_ZSP35_BGR` gives a compactly supported
-diffeomorphism of `(W°, ĝ)`; BCG6-Kb's `extendDiffeomorph_BCG6K` extends it by the identity to a
-diffeomorphism of `W` (identity near `∂W`).
-
-* **`BoundarySupply.zsp02_transport_W_BGR`** (kernel form, the analytic inputs of the closed
-  ZSP02 kernel for an arbitrary smooth `f` on `W°`: (ZE) `δ₀ < 1/1000`, `‖df − d𝓔⁰‖ ≤ H|·|_ĝ`,
-  `H < 1/100`): a diffeomorphism `Ψ` of `W`, the identity off `val '' K'` with `K'` compact in the
-  thin annulus `{.39 < η_k < .41}`, carrying `val '' {η_k ≤ .4}` onto `val '' zspDomain(f)` and
-  `val '' {η_k = .4}` onto `val '' zspFace(f)`.
-* **`BoundaryGaf02Chain.zsp02_transport_chain_BGR`**: for `f = pr_int ∘ C.E ∘ val`, the same `Ψ`
-  carries the ORIGINAL model sublevel / level of `η_k` onto BIFACEc's actual zero domain / face of
-  `C.E` (G12's identities) — BIFACEc's `transport` field, given the derivative input of A3c.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -27,8 +8,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -50,12 +31,6 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {δn : ℝ} {n : ℕ} {B : NearlyCuspidalBoundary W g K δn}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
 
-/-- **ZSP02's supported isotopy on the boundary carrier** (kernel form): for every smooth `f` on
-`W°` with ZSP01's (ZE) at the zero index `k` (`δ₀ < 1/1000`) and the derivative input
-`‖df − d𝓔⁰‖ ≤ H|·|_ĝ` (`H < 1/100`), a diffeomorphism `Ψ` of `W`, the identity off `val '' K'`
-(`K'` compact in `{.39 < η_k < .41}`), carries `val '' {η_k ≤ .4}` onto `val '' zspDomain(f)` and
-`val '' {η_k = .4}` onto `val '' zspFace(f)`. Register: `0 ≤ Λ`, `0 < Δ`, `μ, τ ≤ 1/100`,
-`100ΔΛ ≤ 1/100` (smoothness of `𝓔⁰`), `εr < 1/2`, `e < 1/40`. -/
 theorem BoundarySupply.zsp02_transport_W_BGR
     (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ
       W g δn n B oM) (k : S.ZeroIdx_BAUGC) (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ) (hμ : μ ≤ 1 / 100)
@@ -128,11 +103,6 @@ theorem BoundarySupply.zsp02_transport_W_BGR
     rw [himg]
     exact congrArg (Subtype.val '' ·) hface
 
-/-- **ZSP02's transport onto the ACTUAL zero domain of the boundary chain** (BIFACEc's `transport`
-field; the chain binding of `zsp02_transport_W_BGR` with `f = pr_int ∘ C.E ∘ val`: smoothness
-from A3a, (ZE) from ZSP01 on the chain (G9) with `δ₀ = 200c₃/T < 1/1000`, the face / domain
-identities of G12). The one remaining analytic input is the derivative estimate `hder` of A3c
-(`‖d(pr_int C.E ∘ val) − d𝓔⁰‖ ≤ H|·|_ĝ`, `H < 1/100`). -/
 theorem BoundaryGaf02Chain.zsp02_transport_chain_BGR
     {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ
       W g δn n B oM} {Γ Sg eg : Fin 3 → ℝ}

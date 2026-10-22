@@ -7,13 +7,12 @@ import Mathlib.Topology.Algebra.Module.LinearPMap
 import Mathlib.LinearAlgebra.LinearPMap
 import Mathlib.LinearAlgebra.Basis.VectorSpace
 import Mathlib.Algebra.Module.Projective
+
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
-
 noncomputable section
-
 
 open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal BigOperators Matrix
@@ -26,7 +25,6 @@ namespace ConnectionLaplacian
 
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.L2
-
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -41,12 +39,10 @@ private local instance : BorelSpace M := ⟨rfl⟩
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-
 def smoothCcToL2Submodule (g : SmoothRiemannianMetric I M) (r s : ℕ) :
     Submodule ℝ (TensorL2 r s g) :=
   LinearMap.range
     ((SmoothCcTensor.toL2 (g := g) (r := r) (s := s)).toLinearMap)
-
 
 def connLaplacianL2Action (g : SmoothRiemannianMetric I M) (r s : ℕ) :
     SmoothCcTensor g r s →ₗ[ℝ] TensorL2 r s g where
@@ -136,12 +132,10 @@ omit [CompactSpace M] in
       SmoothCcTensor.toL2 (g := g) (r := r) (s := s)
         (rawTensorConnLapSmooth (I := I) g r s T) := rfl
 
-
 def toL2RangeRestrict (g : SmoothRiemannianMetric I M) (r s : ℕ) :
     SmoothCcTensor g r s →ₗ[ℝ] smoothCcToL2Submodule (I := I) g r s :=
   LinearMap.rangeRestrict
     ((SmoothCcTensor.toL2 (g := g) (r := r) (s := s)).toLinearMap)
-
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 lemma toL2RangeRestrict_surjective
@@ -153,14 +147,12 @@ lemma toL2RangeRestrict_surjective
   apply Subtype.ext
   exact hT
 
-
 def smoothCcSection (g : SmoothRiemannianMetric I M) (r s : ℕ) :
     smoothCcToL2Submodule (I := I) g r s →ₗ[ℝ] SmoothCcTensor g r s :=
   Classical.choose
     ((toL2RangeRestrict (I := I) g r s).exists_rightInverse_of_surjective
       (LinearMap.range_eq_top.mpr
         (toL2RangeRestrict_surjective (I := I) g r s)))
-
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 lemma toL2RangeRestrict_smoothCcSection
@@ -172,7 +164,6 @@ lemma toL2RangeRestrict_smoothCcSection
       (LinearMap.range_eq_top.mpr
         (toL2RangeRestrict_surjective (I := I) g r s)))
 
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 lemma toL2RangeRestrict_smoothCcSection_apply
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
@@ -181,7 +172,6 @@ lemma toL2RangeRestrict_smoothCcSection_apply
       u := by
   have h := toL2RangeRestrict_smoothCcSection (I := I) g r s
   exact congrArg (fun (f : _ →ₗ[ℝ] _) => f u) h
-
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 lemma toL2_smoothCcSection
@@ -202,7 +192,6 @@ lemma toL2_smoothCcSection
   rw [hrr] at hval
   exact hval
 
-
 def connLaplacianL2OnDomain (g : SmoothRiemannianMetric I M) (r s : ℕ) :
     smoothCcToL2Submodule (I := I) g r s →ₗ[ℝ] TensorL2 r s g :=
   (connLaplacianL2Action (I := I) g r s).comp
@@ -216,19 +205,16 @@ omit [CompactSpace M] in
       connLaplacianL2Action (I := I) g r s
         (smoothCcSection (I := I) g r s u) := rfl
 
-
 def connLaplacianL2 (g : SmoothRiemannianMetric I M) (r s : ℕ) :
     TensorL2 r s g →ₗ.[ℝ] TensorL2 r s g where
   domain := smoothCcToL2Submodule (I := I) g r s
   toFun := connLaplacianL2OnDomain (I := I) g r s
-
 
 omit [CompactSpace M] in
 @[simp] theorem connLaplacianL2_domain_eq
     (g : SmoothRiemannianMetric I M) (r s : ℕ) :
     (connLaplacianL2 (I := I) g r s).domain =
       smoothCcToL2Submodule (I := I) g r s := rfl
-
 
 omit [CompactSpace M] in
 theorem connLaplacianL2_apply_toL2
@@ -240,7 +226,6 @@ theorem connLaplacianL2_apply_toL2
       connLaplacianL2Action (I := I) g r s
         (smoothCcSection (I := I) g r s
           ⟨SmoothCcTensor.toL2 (g := g) (r := r) (s := s) T, hT⟩) := rfl
-
 
 omit [CompactSpace M] in
 theorem toL2_mem_connLaplacianL2_domain

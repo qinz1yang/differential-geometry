@@ -2,15 +2,11 @@ import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.LocalInvers
 import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.FiberComparison
 import DifferentialGeometry.Geometry.Metric.UnitTangentPair
 
-/-!
-# CH12-S15, H1 group C: the transfer vector field `v_Φ = exp⁻¹ Φ`
--/
-
 set_option autoImplicit false
 open scoped Manifold ContDiff Topology
 open Set Function Bundle Filter
 noncomputable section
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 open DifferentialGeometry DifferentialGeometry.Geometry.Riemannian
   DifferentialGeometry.Geometry.Riemannian.Exponential
@@ -22,7 +18,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-/-- the `g`-length of a tangent vector, as a function on `TM`. -/
 def tanLen_S15 (g : SmoothRiemannianMetric I M) (u : TangentBundle I M) : ℝ :=
   Real.sqrt (g.inner u.proj u.snd u.snd)
 
@@ -35,7 +30,6 @@ theorem continuous_tanLen_S15 (g : SmoothRiemannianMetric I M) :
   have h2 := (continuous_snd.comp (Bundle.Trivial.homeomorphProd M ℝ).continuous).comp h
   exact Real.continuous_sqrt.comp h2
 
-
 theorem tanLen_smul_S15 (g : SmoothRiemannianMetric I M) (y : M) (c : ℝ) (v : TangentSpace I y) :
     tanLen_S15 g (⟨y, c • v⟩ : TangentBundle I M) = |c| * tanLen_S15 g (⟨y, v⟩ : TangentBundle I M) := by
   unfold tanLen_S15
@@ -47,8 +41,6 @@ theorem tanLen_pos_S15 (g : SmoothRiemannianMetric I M) (y : M) (v : TangentSpac
     (hv : v ≠ 0) : 0 < tanLen_S15 g (⟨y, v⟩ : TangentBundle I M) :=
   Real.sqrt_pos.mpr (g.pos y v hv)
 
-/-- **Tube lemma.** An open subset of `TM` containing `0_{p₀}` contains all short vectors over a
-neighbourhood of `p₀`. -/
 theorem exists_short_vectors_subset_S15 [LocallyCompactSpace M] (g : SmoothRiemannianMetric I M)
     {S : Set (TangentBundle I M)} (hS : IsOpen S) {p₀ : M}
     (h0 : (⟨p₀, (0 : TangentSpace I p₀)⟩ : TangentBundle I M) ∈ S) :
@@ -126,7 +118,6 @@ theorem exists_short_vectors_subset_S15 [LocallyCompactSpace M] (g : SmoothRiema
     rw [mem_preimage, hfy y hy, hv] at this
     exact this
 
-
 theorem exists_pos_le_finset_S15 {α : Type*} (t : Finset α) (r : α → ℝ) (hr : ∀ x, 0 < r x) :
     ∃ ρ : ℝ, 0 < ρ ∧ ∀ x ∈ t, ρ ≤ r x := by
   classical
@@ -146,9 +137,6 @@ variable [NeZero (Module.finrank ℝ E)] [T2Space M] [SigmaCompactSpace M]
   [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)] [LocallyCompactSpace M]
 
-/-- **H1-C.**  Over a neighbourhood `O` of a compact `K`, every smooth map `Φ` that moves points
-by less than `ρ` is `exp ∘ v` for a smooth section `v` of `TM`, namely the minimizing inverse;
-`ρ` and `O` depend only on `(g, K)`. -/
 theorem exists_transfer_section_S15 (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm g)
     {K : Set M} (hK : IsCompact K) :
     ∃ O : Set M, IsOpen O ∧ K ⊆ O ∧ ∃ ρ : ℝ, 0 < ρ ∧
@@ -216,4 +204,4 @@ theorem exists_transfer_section_S15 (g : SmoothRiemannianMetric I M) (hEnorm : I
     exact ⟨rfl, hw2, hw3⟩
 
 end Complete
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

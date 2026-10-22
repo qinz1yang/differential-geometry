@@ -6,7 +6,7 @@ noncomputable section
 open Set Manifold DifferentialGeometry
 open DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.StandardCap
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev E4 := EuclideanSpace ℝ (Fin 4)
 private abbrev S3 := Metric.sphere (0 : E4) 1
@@ -183,4 +183,4 @@ theorem compactDoubleTruncationMetric_inner_exterior (north : S3) (R : ℝ)
       (compactDoubleMetric north R hR).inner p v w :=
   compactDoublePatchedMetric_inner_exterior north R hR _ _ p hp v w
 
-end DifferentialGeometry.PDE.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.StandardCap

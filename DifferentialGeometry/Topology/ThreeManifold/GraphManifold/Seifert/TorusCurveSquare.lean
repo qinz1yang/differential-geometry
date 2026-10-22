@@ -2,20 +2,14 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusCu
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SquareArc
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
 
-/-!
-# Torus curves: square charts and the transported square-arc isotopy
-
-Chapter 6, packet K08, lane MC4 of the `TorusMappingClassLinear` programme.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 open Set
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 open AnnulusStraightening
 
@@ -97,4 +91,4 @@ theorem exists_square_transport {M : ℂ → ℝ × ℝ} {N : ℝ × ℝ → ℂ
     rw [hPapp, hPapp, hH1 t (Ioo_subset_Icc_self ht)] at h
     exact h
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

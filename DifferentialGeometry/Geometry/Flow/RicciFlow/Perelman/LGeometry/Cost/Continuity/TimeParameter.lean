@@ -5,7 +5,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle Filter Function MeasureTheory Set
 open scoped ContDiff Manifold Topology Interval
@@ -232,6 +232,6 @@ theorem lCost_lt_T_event
     (Tn n) (Tn n - tau) (Tn n) 0 (Real.sqrt tau) hb0.le
     htime hback x y alpha halpha halpha0 halphab hnRegularity).trans_lt hnAct
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end

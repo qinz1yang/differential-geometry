@@ -2,13 +2,6 @@ import DifferentialGeometry.Geometry.Exponential.Flat.OrthogonalFiniteTrace
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.LinearAlgebra.Trace
 
-/-!
-The fixed space of an actual nontrivial positive three-dimensional orthogonal involution
-is the line spanned by any nonzero fixed vector. Its averaging projector has trace and
-rank one. A commuting isometry preserves that actual line and sends its vector to itself
-or its negative, without a supplied common direction or axis-uniqueness premise.
--/
-
 set_option autoImplicit false
 
 noncomputable section

@@ -1,45 +1,18 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryHypLifts
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryHypData
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryHypGaugeWall
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatFold
-
-/-!
-# The fold of a hyperbolic closed triangle block
-
-Lane B3c (design `docs/geometrization/handoffs/20261004-design-b3c-hyperbolic-rows.md`, §3–4, with
-review 33 §6.2: one layer for both rows). Let `C` be charts of a closed triangle block with
-`orbChi < 0` and `D` a fold datum on the hyperbolic triangle `C.closedHypShape` (cone `j` at hole
-`j`, the outer cone third). The model is `closedConnectionModel` (`H² × ℝ` if `e = 0`, `SL₂~`
-otherwise), the signed fibre step is `ℓ = 1` if `e = 0` and `ℓ = A/e` otherwise
-(`A = hypArea σ = 2(π - θ₁ - θ₂ - θ₃)`), and the local gauges are `0`, resp. the recentring gauges
-`G_{vⱼ} = 2 arg (1 - v̄ⱼ w)` of the gauge lane, so the datum contract holds: the screw fibre
-formulas (`screwAt_hyperbolicProduct_two`, `screwAt_universalSL2_two`), the wall-0 and wall-1
-oddness and the real wall-2 period `(G₁ - G₂) + (G₁ - G₂) ∘ r₂ = A = ℓ e` (`hypGauge_wallTwo`)
-(`hypDatum`).
-
-The fold `hypMap` is the tube chart of hole `1` composed with `tubeOne` on the disc about `v₁`,
-with `tubeOne ∘ S₃⁻¹` on its mirror, the tube charts of holes `2`, `0` composed with `tubeTwo`,
-`tubeThree` on the discs about `v₂`, `0`, and `P ∘ liftP`, `P ∘ liftM` on the main set and its
-mirror, all read in the base coordinate `hb`. In the good sectors the tube formulas equal the
-punctured formulas (`tubeOne_eq_liftP`, …), so the fold equals `P ∘ liftP` on the main set and
-`P ∘ liftM` on its mirror (`hypMap_of_main`, `hypMap_of_conjMain`); it is a local
-diffeomorphism on the open domain `hypDomain` (`isLocalDiffeomorphAt_hypMap`).
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryHypLifts
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryHypData
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryHypGaugeWall
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatFold
 
 set_option autoImplicit false
 
 noncomputable section
 open Set Complex
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold GC.Geometry
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Geometry
 open scoped Topology ComplexConjugate ContDiff Manifold
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace ClosedTriangle
 
@@ -581,4 +554,4 @@ end Hyp
 
 end ClosedTriangle
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

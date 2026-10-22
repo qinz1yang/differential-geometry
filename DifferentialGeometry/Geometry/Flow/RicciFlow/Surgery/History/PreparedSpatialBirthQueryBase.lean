@@ -1,42 +1,22 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialPhysicalRequests
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.DistinctPoleBirthStagePropagation
-
-/-!
-# S-CH11-FIX12 patched-at-path `PreparedSpatialBirthQueryBase`
-
-来源：donor `PreparedSpatialBirthQueryBase.lean`（Jui-Hui `chapter11-astra` @ `a73e4bdbfd`）。
-donor 文本在本树 elaboration 失败；本文件只有 elaboration 层面修补（no statement / definition /
-proof idea altered；不加 `set_option`）。patched-at-path：下游
-`PreparedSpatialPositivePoleWeightedPropagation` 对它做
-`open private birth_first_stage_of_fixed_saved_data … from` 原路径（原路径文本 = 本文件）：
-* 裸名 `normalizedDatum`（`DifferentialGeometry.Geometry.Neck`）与 `SpatialCanonicalWitness`
-  （`…Perelman.CanonicalNeighborhood.FiniteHorn`）在本树 unknown identifier（`open` 不传递）→ 补两行
-  `open`；
-* `hReserve` 里 `rw [← hbirth]`：目标里的时间是 `(F.tower.history n).time poleEvent.succ`，`hbirth`
-  讲 let 变量 `H.time poleEvent.succ`，`rw` 句法上找不到 → 先在 `H.time` 形上证 `hmem` 再
-  `exact hmem`（defeq；同 `PreparedSpatialBirthPhysicalRequests`）；
-* 陈述里只出现、证明不引用的 binder 加 `_`（unusedVariables）。
-
--/
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialPhysicalRequestsPortC11P
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.DistinctPoleBirthStagePropagationPortC11P
 
 set_option autoImplicit false
 noncomputable section
-open Set Filter MeasureTheory Manifold DifferentialGeometry DifferentialGeometry.PDE.RicciFlow
+open Set Filter MeasureTheory Manifold DifferentialGeometry DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.RicciFlow.Perelman
 open DifferentialGeometry.Geometry.Neck
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff NNReal ENNReal Topology BigOperators
 
-namespace GC.GeneralFlow
+namespace DifferentialGeometry.RicciFlow.Surgery
 universe u
 
 private local instance : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
 
-/-- The actual selected raw cap family pays the first incoming stage using the two
-weak reserve inequalities of the fixed-flow propagation query. -/
 private theorem birth_first_stage_of_fixed_saved_data
     (P : OrientedThreeStage.{u}) (g : P.Metric)
     (constants : ClosedBirthConstants) (pBase : CutoffParameters)
@@ -225,7 +205,7 @@ private theorem birth_first_stage_of_fixed_saved_data
     ∀ W : ∀ n : ℕ, PreparedSpatialStepRetention
       (S.state n) (S.state (n + 1)) (S.accuracy n) (1 / ((n : ℝ) + 2))
       (εcut n) (Dcut n) (mcut n),
-    ∀ (F : GC.Interface.RawSurgery P g) (q : CutoffParameters)
+    ∀ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters)
       (records : ∀ n, ∀ i : Fin (F.tower.history n).eventCount,
         GeometricCutoffRecord (F.tower.history n).toHistory i q)
       (block : ∀ n : ℕ, Fin (F.tower.history n).eventCount → ℕ),
@@ -460,4 +440,4 @@ private theorem birth_first_stage_of_fixed_saved_data
       (hRawAccuracy.trans hReq.1.le) hcanonical hscale
   exact ⟨hStage.1, hStage.2.1, hStage.2.2.1, hStage.2.2.2.1, hStage.2.2.2.2.1⟩
 
-end GC.GeneralFlow
+end DifferentialGeometry.RicciFlow.Surgery

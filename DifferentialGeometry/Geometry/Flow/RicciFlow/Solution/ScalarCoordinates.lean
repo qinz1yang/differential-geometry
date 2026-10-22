@@ -8,7 +8,7 @@ open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff BigOperators
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -34,4 +34,4 @@ theorem SolutionOn.scalar_chartTrace_eq
   simpa only [(extChartAt I p).right_inv hy] using
     ricciTensor_chartBasisVec_alpha_eq (S.base.metric t) p i j hx
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

@@ -6,7 +6,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedLe
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Filter Set CanonicalNeighborhood
 open DifferentialGeometry.CheegerGromovCompactness
@@ -119,7 +119,6 @@ theorem exists_ancientKappa_redLength_baseTime_le
   convert h using 1
   first | rfl | field_simp [ha.ne', hcpos.ne']
 
-
 theorem exists_ancientKappa_redLength_shift_le
     {kappa : ℝ}
     (hF : IsAncientKappaSolution kappa F) :
@@ -173,7 +172,6 @@ theorem exists_ancientKappa_redLength_shift_bound
         (mul_le_mul_of_nonneg_left hratio2 (Real.exp_pos _).le) hA
     _ = (2 * Real.exp (K * (-b))) * A := by ring
 
-
 theorem exists_ancientKappa_eventually_redLength_shift_le
     {kappa : ℝ}
     (hF : IsAncientKappaSolution kappa F) {b : ℝ} (hb : b < 0)
@@ -187,4 +185,4 @@ theorem exists_ancientKappa_eventually_redLength_shift_le
   filter_upwards [htau.eventually_ge_atTop (-2 * b), hlength] with i htime hi
   exact ⟨by linarith, hbound (tau i) htime p (q i) A hA hi⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

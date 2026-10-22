@@ -1,19 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySupply
 
-/-!
-# The producers of `BoundarySupplyCore` and `BoundarySupply` (lane BAUG-A, G4)
-
-* `lc88_boundarySupplyCore_BAUGA`: the statement of `lc88_boundary_packets_BFRZ_BFZD` (same prefix,
-  same tail) whose per-member conclusion is packaged as ONE `BoundarySupplyCore` for every
-  orientation `oM` of `W°`;
-* `lc88_boundarySupply_BAUGA`: the statement of `lc88_boundary_packets_BFRZ_BA_BIND` (same prefix
-  with BCG8's requests, same tail) packaged as ONE `BoundarySupply` (core + BCG02's joint (BA)
-  certificates on the projection of the SAME family, D64-6).
-The export packet, the scale, the completion and the family are those of the producer, and every
-field is the producer's clause about them (D61-2). The member ratio is
-`δ_{n+1} = boundaryCounterexampleRatio δ₀ (n + 1)` and the BCP04.a index is `n`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -21,10 +7,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Analysis.Calculus
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Riemannian.Geodesic
@@ -41,8 +27,6 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
   connectedSpace_interior_BDRY2
 
-/-- **The `BoundarySupplyCore` producer** (D61-1, D61-2): T3B on the complete final family, its
-per-member joint conclusion stored as ONE `BoundarySupplyCore` (for every orientation `oM`). -/
 theorem lc88_boundarySupplyCore_BAUGA
     (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) :
@@ -135,10 +119,6 @@ theorem lc88_boundarySupplyCore_BAUGA
     transport_spec := ⟨r1, r2, r3, r5, r6⟩
     geometric_cases := r7 }⟩
 
-/-- **The `BoundarySupply` producer with BCG02's joint (BA) certificates** (D61-2, D64-6): the
-joint producer `lc88_boundary_packets_BFRZ_BA_BIND` (T3B on BFRZ with BCG8's requests and the (BA)
-block on the projection of the SAME family), its per-member conclusion stored as ONE
-`BoundarySupply` (for every orientation `oM` of `W°`). -/
 theorem lc88_boundarySupply_BAUGA
     (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) {θ ν : ℝ} (hθ : 0 < θ)

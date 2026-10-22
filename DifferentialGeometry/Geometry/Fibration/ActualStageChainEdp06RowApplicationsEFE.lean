@@ -1,23 +1,12 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeRimEFE
 
-/-!
-# Consumer of the EDP06 row (G10): the final closed family
-
-Lane S-EDP-FDC4, group G10. `edp06_row_C14Z_EFE`: for the final closed family
-`PZ : LocalChartPacketsC14Z`, a chain `C : Gaf02ChainEJA …` and the adapter `A` of the chain's own
-bases object (`bases_BAS.toSmoothStageBases74`, D74-2), ZSP04's `K₃, D₃`, and the register premises
-(`hβ`, `hd` of GAF07, the numerics of EDP04, FDC02's compactness `hcpt` as in G7 / G9), the row
-`edp06_row_EFE`. The first clause of EDP06 (`∂X₂ ⊆ X₁`) is the hypothesis `hX₁` of the corner part
-of the row, supplied for the final family by `eventually_edp06_rim_mem_X₁_C14Z_EFC`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -40,7 +29,6 @@ variable {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3
 
 namespace Gaf02ChainEJA
 
-/-- **The EDP06 row on the final closed family** (see the module docstring). -/
 theorem edp06_row_C14Z_EFE {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3}
     (PZ : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM) {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ} {cadj : ℝ}

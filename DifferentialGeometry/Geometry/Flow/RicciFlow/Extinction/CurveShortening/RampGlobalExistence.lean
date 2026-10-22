@@ -6,7 +6,7 @@ open Set Filter
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -84,7 +84,6 @@ private theorem map_eq_of_isSolutionOn
     exact d.isSolutionOn_map A B.family.metric lambda hlambda (uniqueDiffOn_Icc has) hd
   exact curveShorteningLocalUniqueness_of_compact Bhat.toSmoothMetricWindow
     a r s le_rfl har has hrb hsb c.map d.map hcm hdm hinit
-
 
 theorem exists_ramp_solution_on_Icc
     (B : RicciBackground (I := I) (M := M) D a b)
@@ -184,4 +183,4 @@ theorem exists_ramp_solution_on_Icc
   exact ⟨closed, hclosed, hrclosed, htrace⟩
 
 end ProductCurve
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening

@@ -8,7 +8,6 @@ import DifferentialGeometry.Analysis.Sobolev.Chart.SmoothDensity.LocalizedMultip
 open DifferentialGeometry.Analysis.Spectral
 noncomputable section
 
-
 open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal NNReal BigOperators
   RealInnerProductSpace InnerProductSpace
@@ -44,7 +43,6 @@ private local instance : BorelSpace M := ⟨rfl⟩
 local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
 section MainResults
-
 
 def eigenvectorResolventChartWkpRegularity
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
@@ -182,13 +180,11 @@ variable (g : SmoothRiemannianMetric I M) (r s : ℕ)
   (i : TensorEigenIdx (I := I) (M := M) g r s)
   (α : M) (P₀ : TensorCompIdx (E := E) r s) (K : ℕ)
 
-
 omit [CompleteSpace E] in
 lemma eigenvectorChartComponentWkpNorm_le_rhsWkpControl :
     eigenvectorChartComponentWkpNorm (I := I) (M := M) g r s i α P₀ K
       ≤ eigenvectorChartRHSWkpControl (I := I) (M := M) g r s i α P₀ K := by
   rw [eigenvectorChartRHSWkpControl]; exact (le_sevenSum _ _ _ _ _ _ _).1
-
 
 omit [CompleteSpace E] in
 lemma eigenvectorCrossLeftWkpControl_le_rhsWkpControl :
@@ -196,20 +192,17 @@ lemma eigenvectorCrossLeftWkpControl_le_rhsWkpControl :
       ≤ eigenvectorChartRHSWkpControl (I := I) (M := M) g r s i α P₀ K := by
   rw [eigenvectorChartRHSWkpControl]; exact (le_sevenSum _ _ _ _ _ _ _).2.1
 
-
 omit [CompleteSpace E] in
 lemma eigenvectorCrossRightWkpControl_le_rhsWkpControl :
     eigenvectorCrossRightWkpControl (I := I) (M := M) g r s i α K
       ≤ eigenvectorChartRHSWkpControl (I := I) (M := M) g r s i α P₀ K := by
   rw [eigenvectorChartRHSWkpControl]; exact (le_sevenSum _ _ _ _ _ _ _).2.2.1
 
-
 omit [CompleteSpace E] in
 lemma eigenvectorPartialLimitWkpNormSum_le_rhsWkpControl :
     eigenvectorPartialLimitWkpNormSum (I := I) (M := M) g r s i α K
       ≤ eigenvectorChartRHSWkpControl (I := I) (M := M) g r s i α P₀ K := by
   rw [eigenvectorChartRHSWkpControl]; exact (le_sevenSum _ _ _ _ _ _ _).2.2.2.1
-
 
 omit [CompleteSpace E] in
 lemma eigenvectorComponentLimitWkpNormSum_le_rhsWkpControl :
@@ -218,14 +211,12 @@ lemma eigenvectorComponentLimitWkpNormSum_le_rhsWkpControl :
   rw [eigenvectorChartRHSWkpControl]
   exact (le_sevenSum _ _ _ _ _ _ _).2.2.2.2.1
 
-
 omit [CompleteSpace E] in
 lemma eigenvectorCrossRightLimitWkpNormSum_le_rhsWkpControl :
     eigenvectorCrossRightLimitWkpNormSum (I := I) (M := M) g r s i α K
       ≤ eigenvectorChartRHSWkpControl (I := I) (M := M) g r s i α P₀ K := by
   rw [eigenvectorChartRHSWkpControl]
   exact (le_sevenSum _ _ _ _ _ _ _).2.2.2.2.2.1
-
 
 omit [CompleteSpace E] in
 lemma eigenvectorCutoffPartialLimitWkpNormSum_le_rhsWkpControl :

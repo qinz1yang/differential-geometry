@@ -2,42 +2,18 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Assembl
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyInverseSmooth
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyHalfCollar
 
-/-!
-# FC42 sphere recursion, packet S2 (first half): the transport map and the side lifts
-
-Lane ASM-SPH (review 40 §2.4 "first layer", dispositions packet S2). For the cut-and-capped data
-`X : SphereCutCapped W S E` of a sphere seam `S`:
-
-* `SphereSeam.zeroSphere`: the seam sphere `Σ = S.collar (·, 0)` (compact, inside the collar target).
-* `SphereCutCapped.fold_preimage_zeroSphere`: the fold sends exactly the two cut spheres onto `Σ`;
-  `mfderiv_fold_bijective` (from the pointwise orientation field `oriented`).
-* `cutInverse` (a section of the surjective fold) is the inverse of the fold off the cut spheres;
-  it is continuous on `Σᶜ` (the fold is a closed map) and smooth there
-  (`contMDiffOn_of_leftInverse_of_bijective_mfderiv`, boundary points of the cut carrier allowed).
-* `coreInverse`: the inverse of the core embedding on the complement of the caps, smooth there.
-* **`transport`**: THE transport map, the partial diffeomorphism `W \ Σ ≅ Q \ caps`,
-  `x ↦ core (fold⁻¹ x)`; it carries the external ports of `W` onto the retained ports of `Q` on the
-  whole collar (`transport_externalCollar`) and interior points to interior points.
-* `sideLift j`: the lift across the seam on side `j` (copy `j` of the cut sphere on `Σ`, `cutInverse`
-  elsewhere), with `fold ∘ sideLift j = id` and the collar formula `sideLift_collar`;
-  `contMDiff_sideLift_comp`: a smooth map into `W` that stays on side `j` of the seam (in the
-  collar, signed height `≥ 0`) lifts smoothly into the cut carrier — smoothness at the cut boundary
-  comes from the whole-collar equalities `spheres` and `contMDiffOn_halfPoint_max`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-/-- A one-sided inverse of a closed map is continuous on the set where it is a two-sided inverse. -/
 theorem continuousOn_of_isClosedMap_of_leftInverse {α β : Type*} [TopologicalSpace α]
     [TopologicalSpace β] {f : α → β} {g : β → α} {s : Set β} (hf : IsClosedMap f)
     (hfg : ∀ x ∈ s, f (g x) = x) (hgf : ∀ y, f y ∈ s → g (f y) = y) : ContinuousOn g s := by
@@ -54,8 +30,6 @@ theorem continuousOn_of_isClosedMap_of_leftInverse {α β : Type*} [TopologicalS
     rw [hgf y hxs]
     exact hy
 
-/-! ## The seam sphere -/
-
 namespace SphereSeam
 
 variable {W : CompactCarrier.{u}} (S : SphereSeam W)
@@ -68,7 +42,6 @@ theorem mem_source_iff {p : ClosureSphere.{u} × ℝ} :
 theorem zero_mem_source (z : ClosureSphere.{u}) : (z, (0 : ℝ)) ∈ S.collar.source :=
   S.mem_source_iff.mpr ⟨by norm_num, zero_lt_one⟩
 
-/-- The seam sphere `Σ = S.collar (·, 0)`. -/
 def zeroSphere : Set W.Carrier :=
   range fun z => S.collar (z, 0)
 
@@ -94,7 +67,6 @@ theorem collar_collar_symm {x : W.Carrier} (hx : x ∈ S.collar.target) :
     S.collar (S.collar.symm x) = x :=
   S.collar.toPartialEquiv.right_inv hx
 
-/-- A collar point lies on the seam sphere exactly at height zero. -/
 theorem collar_mem_zeroSphere_iff {p : ClosureSphere.{u} × ℝ} (hp : p ∈ S.collar.source) :
     S.collar p ∈ S.zeroSphere ↔ p.2 = 0 := by
   constructor
@@ -108,8 +80,6 @@ theorem collar_mem_zeroSphere_iff {p : ClosureSphere.{u} × ℝ} (hp : p ∈ S.c
 
 end SphereSeam
 
-/-- The sign of side `j`: copy `0` of the cut sphere is the side `s ≥ 0` of the collar, copy `1`
-the side `s ≤ 0`. -/
 def cutSideSign (j : Fin 2) : ℝ :=
   if j.val = 0 then 1 else -1
 
@@ -126,24 +96,20 @@ theorem abs_cutSideSign_mul (j : Fin 2) (s : ℝ) : |cutSideSign j * s| = |s| :=
   unfold cutSideSign
   split_ifs <;> simp
 
-/-! ## The fold, its inverse off the cut spheres, the core inverse, the transport -/
-
 namespace SphereCutCapped
 
 variable {W : CompactCarrier.{u}} {S : SphereSeam W} {n : ℕ} {E : BoundaryTori W n}
   (X : SphereCutCapped W S E)
 
-/-- The point `z` of copy `j` of the cut sphere. -/
 def cutSphere (j : Fin 2) (z : ClosureSphere.{u}) : X.C.Carrier :=
   X.B.sphere (Fin.cast X.h2.symm j) (z, halfZero)
 
 theorem fold_cutSphere (j : Fin 2) (z : ClosureSphere.{u}) :
     X.fold (X.cutSphere j z) = S.collar (z, 0) := by
   unfold cutSphere
-  rw [show halfZero = halfPoint 0 le_rfl from rfl, X.spheres j z 0 le_rfl zero_lt_one]
+  rw [show halfZero = halfSpacePoint 0 le_rfl from rfl, X.spheres j z 0 le_rfl zero_lt_one]
   split_ifs <;> simp
 
-/-- The two cut spheres of the cut carrier. -/
 def cutSpheres : Set X.C.Carrier :=
   ⋃ j, range (X.B.sphereMap j)
 
@@ -161,7 +127,6 @@ theorem cutSphere_mem_cutSpheres (j : Fin 2) (z : ClosureSphere.{u}) :
     X.cutSphere j z ∈ X.cutSpheres :=
   X.mem_cutSpheres_iff.mpr ⟨j, z, rfl⟩
 
-/-- The fold sends exactly the two cut spheres onto the seam sphere. -/
 theorem fold_preimage_zeroSphere : X.fold ⁻¹' S.zeroSphere = X.cutSpheres := by
   ext y
   constructor
@@ -186,7 +151,6 @@ theorem fold_mem_zeroSphere_iff {y : X.C.Carrier} : X.fold y ∈ S.zeroSphere �
   rw [← X.fold_preimage_zeroSphere]
   rfl
 
-/-- The differential of the fold is bijective everywhere (field `oriented`). -/
 theorem mfderiv_fold_bijective (x : X.C.Carrier) :
     Bijective (mfderiv X.C.model W.model X.fold x) := by
   obtain ⟨L, hL, -⟩ := X.oriented x
@@ -196,7 +160,6 @@ theorem mfderiv_fold_bijective (x : X.C.Carrier) :
   rw [hfun]
   exact L.bijective
 
-/-- A section of the fold: the inverse of the fold off the cut spheres. -/
 def cutInverse : W.Carrier → X.C.Carrier :=
   Function.surjInv X.surjective
 
@@ -220,7 +183,6 @@ theorem continuousOn_cutInverse : ContinuousOn X.cutInverse S.zeroSphereᶜ :=
     (fun x _ => X.fold_cutInverse x)
     (fun _ hy => X.cutInverse_fold fun h => hy (X.fold_mem_zeroSphere_iff.mpr h))
 
-/-- **The inverse of the fold is smooth off the seam sphere.** -/
 theorem contMDiffOn_cutInverse :
     ContMDiffOn W.model X.C.model ∞ X.cutInverse S.zeroSphereᶜ :=
   contMDiffOn_of_leftInverse_of_bijective_mfderiv (A := X.cutSpheresᶜ)
@@ -230,11 +192,9 @@ theorem contMDiffOn_cutInverse :
     (fun _ hy => X.cutInverse_fold hy) X.continuousOn_cutInverse
     (fun x _ => X.mfderiv_fold_bijective x)
 
-/-- The cut carrier has a point (a point of a cut sphere). -/
 theorem nonempty_C : Nonempty X.C.Carrier :=
   ⟨X.cutSphere 0 (@Nonempty.some _ (@ConnectedSpace.toNonempty _ _ closureSphere_connectedSpace))⟩
 
-/-- The caps of the capped carrier. -/
 def capSet : Set X.Q.Carrier :=
   ⋃ j, range (X.capping.cap j)
 
@@ -252,8 +212,6 @@ theorem core_cutSphere (j : Fin 2) (z : ClosureSphere.{u}) :
   rfl
 
 variable {X} in
-/-- The core is a bijection from the complement of the cut spheres onto the complement of the
-caps. -/
 theorem core_mem_capSet_iff {y : X.C.Carrier} : X.capping.core y ∈ X.capSet ↔ y ∈ X.cutSpheres := by
   constructor
   · intro hy
@@ -274,7 +232,6 @@ theorem compl_capSet_subset_range : X.capSetᶜ ⊆ range X.capping.core := by
   · exact ⟨y, rfl⟩
   · exact (hx (mem_iUnion.mpr ⟨j, y, rfl⟩)).elim
 
-/-- The inverse of the core embedding (on its range). -/
 def coreInverse : X.Q.Carrier → X.C.Carrier :=
   @Function.invFun _ _ X.nonempty_C X.capping.core
 
@@ -313,8 +270,6 @@ theorem contMDiffOn_coreInverse :
       (fun y _ => X.coreInverse_core y))
     (fun y _ => X.mfderiv_core_bijective y)
 
-/-- **S2, THE transport map**: the partial diffeomorphism `W \ Σ ≅ Q \ caps`,
-`x ↦ core (fold⁻¹ x)`, inverse `y ↦ fold (core⁻¹ y)`. -/
 def transport : PartialDiffeomorph W.model X.Q.model W.Carrier X.Q.Carrier ∞ where
   toFun x := X.capping.core (X.cutInverse x)
   invFun y := X.fold (X.coreInverse y)
@@ -344,7 +299,6 @@ theorem transport_apply (x : W.Carrier) : X.transport x = X.capping.core (X.cutI
 theorem transport_symm_apply (y : X.Q.Carrier) : X.transport.symm y = X.fold (X.coreInverse y) :=
   rfl
 
-/-- The transport of a fold image off the cut spheres. -/
 theorem transport_fold {y : X.C.Carrier} (hy : y ∉ X.cutSpheres) :
     X.transport (X.fold y) = X.capping.core y := by
   rw [transport_apply, X.cutInverse_fold hy]
@@ -354,7 +308,6 @@ theorem mfderiv_transport_bijective {x : W.Carrier} (hx : x ∉ S.zeroSphere) :
   ((PartialDiffeomorph.isLocalDiffeomorphAt _ _ _ X.transport hx).mfderivToContinuousLinearEquiv
     (by simp)).bijective
 
-/-- A tori-collar point of the cut carrier is not on the cut spheres. -/
 theorem toriCollar_notMem_cutSpheres (i : Fin X.B.torusCount) {p : Torus × EuclideanHalfSpace 1}
     (hp : p ∈ halfCollarSource) : X.B.tori.collar i p ∉ X.cutSpheres := by
   intro h
@@ -369,20 +322,17 @@ theorem toriCollar_notMem_cutSpheres (i : Fin X.B.torusCount) {p : Torus × Eucl
   exact Set.disjoint_left.mp (X.B.cross_disjoint i j) h1 (hz ▸ h2)
 
 include X in
-/-- The external collars of `W` avoid the seam sphere. -/
 theorem externalCollar_notMem_zeroSphere (i : Fin n) {p : Torus × EuclideanHalfSpace 1}
     (hp : p ∈ halfCollarSource) : E.collar i p ∉ S.zeroSphere := by
   rw [← X.tori i p hp, X.fold_mem_zeroSphere_iff]
   exact X.toriCollar_notMem_cutSpheres _ hp
 
-/-- **The external ports are carried to the retained ports, on the whole collar.** -/
 theorem transport_externalCollar (i : Fin n) {p : Torus × EuclideanHalfSpace 1}
     (hp : p ∈ halfCollarSource) :
     X.transport (E.collar i p) = X.capping.retained.collar (Fin.cast X.hn.symm i) p := by
   rw [← X.tori i p hp, X.transport_fold (X.toriCollar_notMem_cutSpheres _ hp),
     X.capping.retained_collar _ p hp]
 
-/-- Interior points off the seam sphere go to interior points. -/
 theorem transport_mem_interior {x : W.Carrier} (hxi : x ∈ W.interior) :
     X.transport x ∈ X.Q.interior := by
   change X.Q.model.IsInteriorPoint (X.transport x)
@@ -403,10 +353,6 @@ theorem transport_mem_interior {x : W.Carrier} (hxi : x ∈ W.interior) :
     exact E.boundary_zero _ t
   exact (W.model.isInteriorPoint_iff_not_isBoundaryPoint x).mp hxi hbW
 
-/-! ## The side lifts across the seam -/
-
-/-- **S2.** The lift across the seam on side `j`: copy `j` of the cut sphere on `Σ`, the inverse
-of the fold elsewhere. -/
 def sideLift (j : Fin 2) (x : W.Carrier) : X.C.Carrier :=
   @ite _ (x ∈ S.zeroSphere) (Classical.propDecidable _)
     (X.cutSphere j (S.collar.symm x).1) (X.cutInverse x)
@@ -430,10 +376,9 @@ theorem fold_sideLift (j : Fin 2) (x : W.Carrier) : X.fold (X.sideLift j x) = x 
 theorem sideLift_injective (j : Fin 2) : Injective (X.sideLift j) :=
   fun x y h => by rw [← X.fold_sideLift j x, ← X.fold_sideLift j y, h]
 
-/-- **The collar formula of the side lift**, on the whole closed side `0 ≤ s < 1`. -/
 theorem sideLift_collar (j : Fin 2) (z : ClosureSphere.{u}) {s : ℝ} (hs0 : 0 ≤ s) (hs1 : s < 1) :
     X.sideLift j (S.collar (z, cutSideSign j * s)) =
-      X.B.sphere (Fin.cast X.h2.symm j) (z, halfPoint s hs0) := by
+      X.B.sphere (Fin.cast X.h2.symm j) (z, halfSpacePoint s hs0) := by
   rcases hs0.eq_or_lt with h0 | hpos
   · subst h0
     rw [mul_zero, X.sideLift_of_mem]
@@ -447,7 +392,7 @@ theorem sideLift_collar (j : Fin 2) (z : ClosureSphere.{u}) {s : ℝ} (hs0 : 0 �
       intro h
       unfold cutSideSign at h
       split_ifs at h <;> linarith
-    have hfold : X.fold (X.B.sphere (Fin.cast X.h2.symm j) (z, halfPoint s hs0)) =
+    have hfold : X.fold (X.B.sphere (Fin.cast X.h2.symm j) (z, halfSpacePoint s hs0)) =
         S.collar (z, cutSideSign j * s) := by
       rw [X.spheres j z s hs0 hs1, cutSideSign_mul]
     rw [X.sideLift_of_notMem j hnot, ← hfold, X.cutInverse_fold]
@@ -459,9 +404,6 @@ section SideSmooth
 variable {EM HM : Type*} [NormedAddCommGroup EM] [NormedSpace ℝ EM] [TopologicalSpace HM]
   {IM : ModelWithCorners ℝ EM HM} {M : Type*} [TopologicalSpace M] [ChartedSpace HM M]
 
-/-- **S2, smoothness at the cut boundary.** A smooth map into `W` that stays on side `j` of the
-seam (signed collar height `≥ 0` wherever it meets the collar) lifts smoothly into the cut
-carrier. -/
 theorem contMDiff_sideLift_comp (j : Fin 2) {m : M → W.Carrier} (hm : ContMDiff IM W.model ∞ m)
     (hside : ∀ q p, p ∈ S.collar.source → m q = S.collar p → 0 ≤ cutSideSign j * p.2) :
     ContMDiff IM X.C.model ∞ (X.sideLift j ∘ m) := by
@@ -487,7 +429,7 @@ theorem contMDiff_sideLift_comp (j : Fin 2) {m : M → W.Carrier} (hm : ContMDif
         exact abs_lt.mpr h1
       exact (abs_lt.mp habs).2
     let F : M → ClosureSphere.{u} × EuclideanHalfSpace 1 := fun q' =>
-      ((h q').1, halfPoint (max (σ q') 0) (le_max_right _ _))
+      ((h q').1, halfSpacePoint (max (σ q') 0) (le_max_right _ _))
     have hF : ContMDiffOn IM ((𝓡 2).prod (𝓡∂ 1)) ∞ F U :=
       (contMDiff_fst.comp_contMDiffOn hh).prodMk (contMDiffOn_halfPoint_max hσ hσpos)
     have hFsrc : ∀ q' ∈ U, F q' ∈ (X.B.sphere (Fin.cast X.h2.symm j)).source := by
@@ -519,4 +461,4 @@ end SideSmooth
 
 end SphereCutCapped
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

@@ -3,24 +3,16 @@ import DifferentialGeometry.Topology.ThreeManifold.TorusCut.Taming
 
 set_option autoImplicit false
 
-/-!
-# Polyhedral bicollar model for finitely many tori (LT-P2)
-
-Finitely many translated, shrunk copies of the polyhedral donut bicollar, glued into one open
-partial homeomorphism `(ι × Torus) × ℝ → ℝ³` with source `-1 < s < 1` and polyhedral zero level.
--/
-
 noncomputable section
 open Set Topology
 open DifferentialGeometry DifferentialGeometry.Topology
 open DifferentialGeometry.Topology.PiecewiseLinear
 
-namespace GC.LongTime.CuspP1
-open GC.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime
+open DifferentialGeometry.Topology
 
 local notation "ℝ³" => EuclideanSpace ℝ (Fin 3)
 
-/-- A polyhedral donut bicollar whose image on the whole source is bounded. -/
 theorem exists_bounded_polyhedral_bicollar_LTP2 :
     ∃ Φ : OpenPartialHomeomorph (Torus × ℝ) ℝ³,
       Φ.source = {p | -1 < p.2 ∧ p.2 < 1} ∧ IsPolyhedron (range fun t => Φ (t, 0)) ∧
@@ -172,4 +164,4 @@ theorem exists_polyhedral_bicollar_model_family_LTP2 :
     have := hQ.image_affineEquiv (AffineEquiv.constVAdd ℝ ℝ³ (o j))
     convert this using 1; rfl
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

@@ -8,7 +8,7 @@ set_option autoImplicit false
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Topology
-open GC.Endpoint GC.Topology Set
+open DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology Set
 open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -90,7 +90,7 @@ theorem image_riemannianBallOf_cutPieceMap
     · rintro y ⟨x, hx, rfl⟩
       have hxR : riemannianEDistOf h p x < ENNReal.ofReal (R : ℝ) :=
         hx.trans ((ENNReal.ofReal_lt_ofReal_iff hRpos).mpr hrRreal)
-      have hle := PDE.RicciFlow.Perelman.KappaSolutions.edistOf_map_le_of_metric_upper_on_ball
+      have hle := DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.edistOf_map_le_of_metric_upper_on_ball
         h g Φ p x hRpos (show (0 : ℝ) < 1 by norm_num) hsource hupper hxR
       have hle' : riemannianEDistOf g (cutPieceMap D i p) (cutPieceMap D i x) ≤
           riemannianEDistOf h p x := by

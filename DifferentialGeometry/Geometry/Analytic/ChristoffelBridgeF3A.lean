@@ -1,17 +1,6 @@
 import DifferentialGeometry.Geometry.Analytic.ChristoffelF3A
 import DifferentialGeometry.Geometry.Connection.ChartBridge.Connection.Christoffel
 
-/-!
-# F3-a：`christoffel_F3A` 与树里 `chartChristoffel` 的对齐（O-MY-F3A G2c，后缀 `_F3A`）
-
-树里 harmonic map 的 chart 方程（`diskMapTension_eq_zero_of_chart_laplacian`，
-`Geometry/HarmonicMap/ChartTension.lean`）用的是 `Operator.chartChristoffel g p`（`extChartAt` 版、
-basis `chartModelBasis E`）。本文件证明在 `(chartAt E p).target` 上它与 `christoffel_F3A g (chartAt E p)
-(chartModelBasis E)` 逐点相等，于是 R8-AR 可以直接拿到**树里那个** `Γ` 的 analytic 性：
-- `chartAt E p ∈ 𝒜`（compatible atlas）且 `G` 对 `𝒜` 解析 ⇒ `chartChristoffel G p i j k` analytic；
-- ω-流形：`G` 对 maximal ω-atlas 解析 ⇒ 对每个 `p` 都成立（`chartAt E p` 在 maximal ω-atlas 里）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -26,8 +15,6 @@ open DifferentialGeometry.Tensor.Coordinates DifferentialGeometry.Geometry.Opera
 variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-/-- 树里的 chart frame `chartBasisVecFiber p i` 在 `(chartAt E p).symm y` 处
-= `D((chartAt E p).symm)_y (b i)`。 -/
 theorem chartBasisVecFiber_eq_mfderiv_F3A (p : M) {y : E} (hy : y ∈ (chartAt E p).target)
     (i : Fin (Module.finrank ℝ E)) :
     chartBasisVecFiber (I := 𝓘(ℝ, E)) p i ((chartAt E p).symm y) =
@@ -38,8 +25,6 @@ theorem chartBasisVecFiber_eq_mfderiv_F3A (p : M) {y : E} (hy : y ∈ (chartAt E
   rw [show extChartAt 𝓘(ℝ, E) p ((chartAt E p).symm y) = y from (chartAt E p).right_inv hy]
   rfl
 
-/-- 树里的 `chartGramOnE g p i j` 在 `(chartAt E p).target` 上
-= `metricCoeff_F3A g (chartAt E p) (b i) (b j)`。 -/
 theorem chartGramOnE_eq_metricCoeff_F3A (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (p : M) {y : E}
     (hy : y ∈ (chartAt E p).target) (i j : Fin (Module.finrank ℝ E)) :
     chartGramOnE (I := 𝓘(ℝ, E)) g p i j y =
@@ -51,8 +36,6 @@ theorem chartGramOnE_eq_metricCoeff_F3A (g : SmoothRiemannianMetric 𝓘(ℝ, E)
   rw [chartBasisVecFiber_eq_mfderiv_F3A p hy, chartBasisVecFiber_eq_mfderiv_F3A p hy]
   rfl
 
-/-- 对齐：在 `(chartAt E p).target` 上
-`chartChristoffel g p = christoffel_F3A g (chartAt E p) (chartModelBasis E)`。 -/
 theorem chartChristoffel_eq_christoffel_F3A
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (p : M) {y : E} (hy : y ∈ (chartAt E p).target)
     (i j k : Fin (Module.finrank ℝ E)) :
@@ -77,8 +60,6 @@ theorem chartChristoffel_eq_christoffel_F3A
   rw [chartChristoffel_def, christoffel_F3A, hgram]
   simp only [hpd]
 
-/-- R8-AR 的 analytic `Γ`（树里那个）：`G` 对 compatible atlas 解析、`chartAt E p ∈ 𝒜` ⇒
-`chartChristoffel G p i j k` 在 `(chartAt E p) '' (P ∩ source)` 上 `AnalyticOnNhd`。 -/
 theorem IsAnalyticMetricOn_F3A.analyticOnNhd_chartChristoffel
     {𝒜 : Set (OpenPartialHomeomorph M E)} {P : Set M} {G : SmoothRiemannianMetric 𝓘(ℝ, E) M}
     (hG : IsAnalyticMetricOn_F3A 𝒜 P G) (hP : IsOpen P)
@@ -93,8 +74,6 @@ theorem IsAnalyticMetricOn_F3A.analyticOnNhd_chartChristoffel
   rintro _ ⟨x, ⟨-, hx⟩, rfl⟩
   exact (chartChristoffel_eq_christoffel_F3A G p ((chartAt E p).map_source hx) i j k).symm
 
-/-- ω-流形版：`G` 对 maximal ω-atlas 在 `P` 上解析 ⇒ 对**每个** `p`，树里的 `chartChristoffel G p`
-在 `(chartAt E p) '' (P ∩ source)` 上解析。 -/
 theorem analyticOnNhd_chartChristoffel_of_omega_F3A [IsManifold 𝓘(ℝ, E) ω M]
     {P : Set M} (hP : IsOpen P)
     {G : SmoothRiemannianMetric 𝓘(ℝ, E) M}

@@ -3,22 +3,18 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.SphereC
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryTopology
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FillingProductCharts
 
-/-!
-Two physical one-port quotients retain the actual spherical factor maps into the same target.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Topology
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert
-open GC.Endpoint.CompactCarrier GC.GraphManifold.TorusPairing
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry.Topology.ThreeManifold.CompactCarrier DifferentialGeometry.Topology.ThreeManifold.GraphManifold.TorusPairing
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 private theorem doublePort_relation {C D : CompactCarrier.{u}}
     {hC : C.kind = .withBoundary} {hD : D.kind = .withBoundary}
@@ -34,7 +30,7 @@ private theorem doublePort_relation {C D : CompactCarrier.{u}}
       x = y ∨ ∃ t : Torus,
         (x = Sum.inl (E.torusMap 0 t) ∧ y = Sum.inr (F.torusMap 0 (f t))) ∨
         (y = Sum.inl (E.torusMap 0 t) ∧ x = Sum.inr (F.torusMap 0 (f t))) := by
-  erw [TorusPairing.surgery_quotientMap_eq_iff, GC.Seifert.TorusPairing.rel_iff_params]
+  erw [TorusPairing.surgery_quotientMap_eq_iff, DifferentialGeometry.Topology.ThreeManifold.Seifert.TorusPairing.rel_iff_params]
   constructor
   · rintro (he | ⟨j, t, he⟩)
     · exact Or.inl he
@@ -151,11 +147,11 @@ def doubleBoundaryRightCutMap : C(C1.Carrier ⊕ X1.Carrier, Q.Carrier) where
           (continuous_inr.comp u1.continuous))))))
 
 local notation "leftCut" =>
-  GC.GraphManifold.doubleBoundaryLeftCutMap C0 C1 W X0 N hC0 hC1 hW hN Γ0 Γ1 EW u0 f0 hrFirst
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.doubleBoundaryLeftCutMap C0 C1 W X0 N hC0 hC1 hW hN Γ0 Γ1 EW u0 f0 hrFirst
     eFirst EN g hrSecond
     Q eSecond
 local notation "rightCut" =>
-  GC.GraphManifold.doubleBoundaryRightCutMap C0 C1 W X1 N hC0 hC1 hW hN Γ0 Γ1 EW u1 f0 hrFirst
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.doubleBoundaryRightCutMap C0 C1 W X1 N hC0 hC1 hW hN Γ0 Γ1 EW u1 f0 hrFirst
     eFirst EN g hrSecond
     Q eSecond
 
@@ -596,4 +592,4 @@ theorem exists_doubleBoundaryFactors :
       (hu0 := hu0) (hu1 := hu1) (hp0 := hp0) (hp1 := hp1)
       (hcover := hcover)
 
-end GC.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

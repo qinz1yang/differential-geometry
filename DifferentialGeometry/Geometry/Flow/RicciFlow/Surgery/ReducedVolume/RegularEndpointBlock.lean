@@ -9,7 +9,7 @@ open Set MeasureTheory
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
 open scoped Manifold ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -150,4 +150,4 @@ theorem exists_test_volume_lower_of_regular_endpoint_block
         ← ENNReal.ofReal_mul (div_pos hC₀ hθρ3).le, hone, ENNReal.ofReal_one, mul_one]
     _ ≤ _ := measure_mono (riemannianBallOf_mono _ _ (by linarith : ρ / 2 ≤ ρ))
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

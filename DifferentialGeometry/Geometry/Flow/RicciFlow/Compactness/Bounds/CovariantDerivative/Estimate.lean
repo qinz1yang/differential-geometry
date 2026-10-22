@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.CovariantDerivative.Tail
-
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Shi.Estimate
+
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
@@ -8,7 +8,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle Set Filter
 open scoped Manifold ContDiff Topology
@@ -151,4 +151,4 @@ theorem covTailBoundSolution
       ((hCaCpos a haOrder).trans
         ((le_max_right C0 Cpos).trans (le_max_right 1 (max C0 Cpos))))
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

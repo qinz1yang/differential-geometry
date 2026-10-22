@@ -3,23 +3,13 @@ import DifferentialGeometry.Geometry.Fibration.ActualStageSlimTestPP
 import DifferentialGeometry.Geometry.Fibration.ActualStageEdgeTestPP
 import DifferentialGeometry.Geometry.Fibration.ActualStageNearestApplications
 
-/-!
-# CFS31's `hnear` on the actual slim stage (consumer of the (PP) tests)
-
-* `fc27_slim_test_pp_C14_GAF4`: the slim test with (PP) on `LocalChartPacketsC14`.
-* `gaf02_slim_stage_hnear_GAF4`: GAF01's stage nearest maps (`gaf01_row_nearest_GAF3`) with the slim
-  planes of `fc27_slim_test_pp_C14_GAF4` give the slim stage projection `P₃ = π_{Q₃} ∘ a` with all
-  of `gaf02_slim_stage_projection_GAF3`'s properties AND CFS31's `hnear` at stage three
-  (`gafStage_hnear_GAF4`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -32,7 +22,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-- The model metrics of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instMetricNC14_GAF4h {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -42,7 +31,6 @@ local instance instMetricNC14_GAF4h {X : Type} [MetricSpace X] [ChartedSpace E3 
       V vs ζ Λz) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instChartedNC14_GAF4h {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -52,7 +40,6 @@ local instance instChartedNC14_GAF4h {X : Type} [MetricSpace X] [ChartedSpace E3
       V vs ζ Λz) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instMetricCC14_GAF4h {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -62,8 +49,6 @@ local instance instMetricCC14_GAF4h {X : Type} [MetricSpace X] [ChartedSpace E3 
       V vs ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- **FC27's slim test with (PP) on `LocalChartPacketsC14`** (`fc27_slim_test_pp_GAF4` at the
-underlying RVZ family). -/
 theorem fc27_slim_test_pp_C14_GAF4 {Δ β₂ Γ sg eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1)
     (hΓ : 0 < Γ) (hΓ1 : Γ < 1) (hsg : 0 < sg) (hsgΓ : sg < Γ / 200)
     (hsgC : sg < Γ ^ 3 / (100 * sgpGraphBound)) (heg : 0 < eg) (heg1 : eg < 1 / 100)
@@ -126,17 +111,6 @@ theorem fc27_slim_test_pp_C14_GAF4 {Δ β₂ Γ sg eg : ℝ} (hΔ : 1 ≤ Δ) (h
   exact h X g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
     P.toLocalChartPacketsRVZ
 
-/-- **Consumer: GAF02's slim stage projection with CFS31's `hnear`.** As
-`gaf02_slim_stage_projection_GAF3`, with the planes of the slim test with (PP)
-(`fc27_slim_test_pp_C14_GAF4`), and in addition: for every `x ∈ S₃`, `z ∈ B(x, r_x)`, preimage
-`q` of `x` and retained marker with `ρ(c_a) < ρ(q)/16`, the marker `v_a(P₃ z)` vanishes (CFS31's
-`hnear` at stage three). With GAF01's moduli `θ, Ξ` (with nearest maps): for
-every `0 < Γ < min(1, θ₂)` and (CP) with `Σ ≤ Ξ₂(Γ)/640`, on the final family with the slim test's
-hypotheses and `μ, τ ≤ 1/100`, for every selection of preimages over `S̃₃` there are planes (FC27's
-slim test, inside `Q₃`) and a stage projection `P₃` with values in `Q₃`, smooth on
-`Ω = ⋃_{x ∈ S₃} B(x, r_x)`, with `‖P₃ z − (x + Π_x(z − x))‖ ≤ Ξr_x`, `‖DP₃(z) − Π_x‖ ≤ Ξ` on every
-`B(x, r_x)`, and the slim adjustment's value step `‖Ψ₃(y) − y‖ ≤ Ξr_x + ‖z − x‖` for every cutoff
-value in `[0, 1]` at every `y` with `π_{Q₃}y = z ∈ B(x, r_x)`. -/
 theorem gaf02_slim_stage_hnear_GAF4 (Kj : ℕ) {Δ β₂ : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂)
     (hβ₂1 : β₂ < 1) :
     ∃ (θ : Fin 3 → ℝ) (Ξ : Fin 3 → ℝ → ℝ), 0 < θ 2 ∧

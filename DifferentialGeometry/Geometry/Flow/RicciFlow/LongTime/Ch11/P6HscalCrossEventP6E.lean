@@ -2,24 +2,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6TracedBallSu
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HscalSameSlabP6M2
 import DifferentialGeometry.Geometry.Curvature.Bounds.ScalarNorm
 
-/-!
-# hscal 第二分量（跨 event）⇐ traced region（O-CH11-P6CE G2，后缀 `_P6E`）
-
-(α) 球包含路线的跨 event 部分（G0 设计段见 `build-logs/resume/state-O-CH11-P6CE.md`）。
-* `scalar_le_crossEvent_of_isTracedRegion_P6E`（单 history）：traced region `(ρ, θ, K)` 于 `(s, y)`、
-  `x ∈ B_s(y, r)`、`r + e^{9Kθ} ℓ ≤ ρ`；`tr` = `x` 在 `[activeStage v, activeStage s]` 的 trace
-  （`s − θ ≤ v`），event `e`（`activeStage v ≤ e⁻`、`e⁺ ≤ activeStage s`），
-  `t' ∈ (max(v, time e⁻), time e⁺)`：
-  `g_{e⁻}(t')`-球 `B(tr.point e⁻, ℓ)` 上 `R ≤ 9K`。= G1 `survives_of_traced_ball_P6E`（`j = e⁻`，
-  `tr.restrictFirst`）+ `scalar_abs_le_rm`。
-* **`hscal_crossEvent_of_traced_P6E`**（序列层，任意 filter `l`）：`ρ = 2D/√R`、`θ = T/R`、`K ↦ K R`、
-  `r = D/√R`、`ℓ = ℓ₀/√R`，条件 `ℓ₀ e^{9KT} ≤ D`（与 P6ANCH2 G2b 同一个）⇒ P6PFX
-  `EndpointPointwiseC11G2` / `EndpointRadiusC11G2` 的 `hscal` 第二分量逐字（`C = 9K`）。
-* consumer **`exists_hscal_of_isTracedRegion_P6E`**：P6ANCH2 G2b 的
-  `exists_hscal_of_isTracedRegion_of_crossEvent_P6M2`（第一分量 + 显式 `hcross`）的 `hcross` 由本文件给出
-  ⇒ 完整 `hscal(D, T, ℓ₀)`（`C = max (9K) (9K)`），只剩 traced region `(2D, T, K)` 一个前提。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -28,13 +10,12 @@ open Set Filter
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 namespace ObservedHistory
 
-/-- `|Rm|² ≤ C²` ⇒ `R ≤ 9|C|`（三维，`scalar_abs_le_rm`；`_P6E`）。 -/
 theorem scalar_le_of_normSq_le_P6E {M : Type*} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] [T2Space M]
     (g : SmoothRiemannianMetric ThreeModel M) (x : M) {C : ℝ}
@@ -51,9 +32,6 @@ theorem scalar_le_of_normSq_le_P6E {M : Type*} [TopologicalSpace M]
   push_cast at h1
   nlinarith
 
-/-- **hscal 第二分量，单 history（`_P6E`）**：traced region `(ρ, θ, K)` 于 `(s, y)`、`x ∈ B_s(y, r)`、
-`r + e^{9Kθ} ℓ ≤ ρ`、`s − θ ≤ v`、`tr` = `x` 在 `[activeStage v, activeStage s]` 的 trace、event `e`
-夹在其间、`t' ∈ (max(v, time e⁻), time e⁺)` ⇒ `B_{g_{e⁻}(t')}(tr.point e⁻, ℓ)` 上 `R ≤ 9K`。 -/
 theorem scalar_le_crossEvent_of_isTracedRegion_P6E (H : ObservedHistory.{u})
     (s : Icc (0 : ℝ) H.horizon) (y : (H.stageAt s).Carrier) {ρ θ K r ℓ : ℝ}
     (htr : H.isTracedRegion s y ρ θ K) (hK : 0 ≤ K) (hℓ : 0 < ℓ)
@@ -82,8 +60,6 @@ theorem scalar_le_crossEvent_of_isTracedRegion_P6E (H : ObservedHistory.{u})
   have h := scalar_le_of_normSq_le_P6E (H.stageMetric e.castSucc t') z hRm
   rwa [abs_of_nonneg hK] at h
 
-/-- **hscal 第二分量 ⇐ traced region `(2D, T, K)`**（序列层，任意 filter `l`；`ℓ₀ e^{9KT} ≤ D`；
-`C = 9K`）：P6PFX `EndpointPointwiseC11G2` / `EndpointRadiusC11G2` 的 `hscal` 第二分量逐字。 -/
 theorem hscal_crossEvent_of_traced_P6E {Hs : ℕ → ObservedHistory.{u}}
     {s : ∀ n, Icc (0 : ℝ) (Hs n).horizon} {y : ∀ n, ((Hs n).stageAt (s n)).Carrier}
     {aSeed : ∀ n, Icc (0 : ℝ) (Hs n).horizon} {R : ℕ → ℝ}
@@ -121,9 +97,6 @@ theorem hscal_crossEvent_of_traced_P6E {Hs : ℕ → ObservedHistory.{u}}
     (mul_nonneg hK hRn.le) (div_pos hℓ₀ hsq) hrad x hx v hvs hvT tr e h3 h4 t' b1 b2 b3 z hz
   linarith
 
-/-- **consumer：完整 `hscal(D, T, ℓ₀)` ⇐ traced region `(2D, T, K)`**：P6ANCH2 G2b
-`exists_hscal_of_isTracedRegion_of_crossEvent_P6M2` 的 `hcross` 由 `hscal_crossEvent_of_traced_P6E`
-给出；结论 = P6PFX G4b `exists_hgeom_pointwise_radius_C11G2` 的 `hscal` 前提整块（逐字）。 -/
 theorem exists_hscal_of_isTracedRegion_P6E {Hs : ℕ → ObservedHistory.{u}}
     {s : ∀ n, Icc (0 : ℝ) (Hs n).horizon} {y : ∀ n, ((Hs n).stageAt (s n)).Carrier}
     {aSeed : ∀ n, Icc (0 : ℝ) (Hs n).horizon} {R : ℕ → ℝ} (hR : ∀ᶠ n in atTop, 0 < R n)
@@ -158,4 +131,4 @@ theorem exists_hscal_of_isTracedRegion_P6E {Hs : ℕ → ObservedHistory.{u}}
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

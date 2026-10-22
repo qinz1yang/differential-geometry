@@ -3,20 +3,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6KdataRescale
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6GapWireKP6WR
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6LateSupplyAntiP6M3
 
-/-!
-# HNRSUP：`DrvResE_*_HNR` 新义务的引擎供给（后缀 `_HNS`）
-
-HNR 孪生给 DrvResE producer 的三项新义务：(i) records 输出档 `ζ n / Rn n / m₀ n / δ₀ n`；
-(ii) birth 因子 `max (n+1) (Nf n)`；(iii) `1 ≤ a₀K·scale` 对 `∀ n`。本文件在 K 帧给出供给：
-
-* (i) 逐档 `n`：`hfine`（SCRS⁺ (9) 投影，`hfine_of_scrsPlus_RU`）在档 `(Rn n, ζ n, m₀ n)` 的阈值
-  `Tf n`（与 `ind` 无关）并入 hresJ 槽的 `Θ`，故对给定 `ind` 的每个 `n` 成立，不取子列；
-* (ii) `j6_of_recent_seq_P6HGW` 同法（recent 阈值并入 `T₀`），因子 `N := max (n+1) (Nf n)`，
-  `η = 1/(2N)`；fine records 的 `neck.scale` 等于粗 records 的，粗 records 上用 `RecentCutoffSupply`；
-* (iii) 粗 records 晚期 `δ → 0` ⇒ `scale ≥ S := max 1 (1/a₀)`（与 `c` 无关），K 帧 `a₀K := a₀/c`。
-元组 `(Nf ζ Rn δ₀ m₀)` 为参数（R53：引擎实际元组传入）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -25,23 +11,20 @@ open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold NNReal Topology ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- recent 阈值（因子 `N` 版）：`η_n = 1/(2·max (n+1) (Nf n))` 处 `RecentCutoffSupply_C11S` 的 `T`。 -/
 def recentThrN_HNS {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {q : CutoffParameters}
-    {records : GC.LongTime.Ch11.CutoffRecords_C11S F q}
-    (hrcs : GC.LongTime.Ch11.RecentCutoffSupply_C11S records) (Nf : ℕ → ℝ) (n : ℕ) : ℝ :=
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
+    {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords_C11S F q}
+    (hrcs : DifferentialGeometry.RicciFlow.LongTime.RecentCutoffSupply_C11S records) (Nf : ℕ → ℝ) (n : ℕ) : ℝ :=
   Classical.choose (hrcs (1 / (2 * max ((n : ℝ) + 1) (Nf n))) (by positivity))
 
-/-- **(ii) Ho 帧（`_HNS`，PROVED）**：`max (n+1) (Nf n) · (ρ(Tno)²)⁻¹ ≤ 粗 records 的 static scale`，
-无子列：recent 阈值与 `lateLambda` 阈值并入 `T₀`。 -/
 theorem birthN_of_recent_HNS {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {q : CutoffParameters}
-    (records : GC.LongTime.Ch11.CutoffRecords_C11S F q)
-    (hrcs : GC.LongTime.Ch11.RecentCutoffSupply_C11S records)
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
+    (records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords_C11S F q)
+    (hrcs : DifferentialGeometry.RicciFlow.LongTime.RecentCutoffSupply_C11S records)
     (hanti : AntitoneOn q.neckRadius (Ici 0)) (hδq : Tendsto q.delta atTop (𝓝 0))
     (ind : ℕ → ℕ) (Nf : ℕ → ℝ) {T₀ c σ L R Tn Tno : ℕ → ℝ}
     (hTr : ∀ n, recentThrN_HNS hrcs Nf n ≤ T₀ n)
@@ -80,11 +63,9 @@ theorem birthN_of_recent_HNS {P : OrientedThreeStage.{u}} {g : P.Metric}
     hηpos.le hηN (hTno0 n) ((hTr n).trans (hseed n)) hlate
     (fun t ht hm h => hrec t ht (ind n) i hm h)
 
-/-- **(iii) 晚期 scale 下界（`_HNS`，PROVED）**：粗 records 上，`δ → 0` 与 `ρ` antitone ⇒
-晚于 `Ts` 的 event 有 `S ≤ static scale`（`S ≥ 1`，与 `c`、`ind` 无关）。 -/
 theorem lateScale_of_delta_HNS {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {q : CutoffParameters}
-    (records : GC.LongTime.Ch11.CutoffRecords_C11S F q)
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
+    (records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords_C11S F q)
     (hanti : AntitoneOn q.neckRadius (Ici 0)) (hδq : Tendsto q.delta atTop (𝓝 0))
     {S : ℝ} (hS1 : 1 ≤ S) :
     ∃ Ts : ℝ, ∀ (m : ℕ) (i : Fin (F.tower.history m).eventCount),
@@ -127,19 +108,10 @@ theorem lateScale_of_delta_HNS {P : OrientedThreeStage.{u}} {g : P.Metric}
   rw [heq] at hlt
   nlinarith [hS1]
 
-
-/-- **HNR 新义务的引擎供给（`_HNS`，PROVED 相对 `hrcs`、`hfine`、`hanti`、`hδq` 与 HI 常数）**。
-`∃ Θ`（档阈值 / recent 阈值 / `δ₀` 阈值 / lateLambda / 晚期 scale 阈值的 max，与 `ind`、`c`、`Tno` 无关），
-对一切 `T₀ ≥ Θ`、`ind`、`c σ L R Tn Tno`（数值前提为 DrvResE 合同的原样推论，见
-`drvResE_records_of_engine_contract_HNS`），存在原帧参数列 `p` 与 late records `recKHo`
-（阈值 `max T₀ (c (σ − L/R))`），其 K 帧搬运（`recordsKRescale_P6X3`，阈值 `max 1 (T̃₀/c)`，
-`qK := p.rescale_P6N`）满足：(i) 档 `ζ / Rn / m₀`、canonical window、late `δ ≤ δ₀ n`；
-(ii) `max (n+1) (Nf n) · max (n+1) (ρ̃(Tn)²)⁻¹ ≤ scale`（对 `∀ n`）；(iii) `1 ≤ (a₀/c)·scale`（对 `∀ n`）
-与 `ã₀ = a₀/c` 的 HI。 -/
 theorem drvResE_records_of_engine_HNS {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {q : CutoffParameters}
-    (records : GC.LongTime.Ch11.CutoffRecords_C11S F q)
-    (hrcs : GC.LongTime.Ch11.RecentCutoffSupply_C11S records)
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
+    (records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords_C11S F q)
+    (hrcs : DifferentialGeometry.RicciFlow.LongTime.RecentCutoffSupply_C11S records)
     (hanti : AntitoneOn q.neckRadius (Ici 0)) (hδq : Tendsto q.delta atTop (𝓝 0))
     (hfine : ∀ (D ζ : ℝ) (m : ℕ), 0 < ζ → ∃ T₀ : ℝ, ∀ n, ∃ p : CutoffParameters,
       D ≤ p.modelRadius ∧ p.modelAccuracy ≤ ζ ∧ m ≤ p.modelOrder ∧
@@ -261,9 +233,6 @@ theorem drvResE_records_of_engine_HNS {P : OrientedThreeStage.{u}} {g : P.Metric
   · intro n x
     exact (F.tower.history (ind n)).hHI_rescale_P6X3 (hc n) (fun x' => hHI (ind n) x') x
 
-/-- **`T₀K` 的尾部条件（`_HNS`，PROVED）**：HNR 的 `∀ T, ∀ᶠ n, T₀K n ≤ σ n − T/R n`，
-`T₀K n := max 1 (max (T₀ n) (c n (σ n − L n/R n)) / c n)`（主定理的 K 帧阈值），
-由合同的 `T₀ k ≤ c k·aSeed k`、`1 ≤ aSeed k`、`hwin`、`L → ∞` 给出。 -/
 theorem t0K_tail_HNS {T₀ c σ L R a : ℕ → ℝ} (hc : ∀ n, 0 < c n) (hR : ∀ n, 0 < R n)
     (hT₀a : ∀ n, T₀ n ≤ c n * a n) (h1 : ∀ n, 1 ≤ a n)
     (hwin : ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, a n ≤ σ n - T / R n)
@@ -283,9 +252,4 @@ theorem t0K_tail_HNS {T₀ c σ L R a : ℕ → ℝ} (hc : ∀ n, 0 < c n) (hR :
   · have := mul_le_mul_of_nonneg_left (show σ n - L n / R n ≤ σ n - T / R n by linarith) hcn.le
     nlinarith
 
-/-- consumer（`_HNS`）：标准元组 `Nf n = n + 1` 时 birth 因子退回原 `n + 1`。 -/
-example (n : ℕ) (x : ℝ) :
-    max ((n : ℝ) + 1) ((fun m : ℕ => (m : ℝ) + 1) n) * x = ((n : ℝ) + 1) * x := by
-  simp only [max_self]
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -2,35 +2,22 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HTSBarrierEven
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.PrefixTrace_S106
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.MicroWholeBallShi_O13
 
-/-!
-# CH12-S113, group 2b: `hTS_S113` (the `hTS v2` binder of `hZT_of_kl82_S113`) from S95 / S105 / S106 pieces
-
-* `hbarP_S113`: the located barrier on the slice PREFIX `(sliceHistoryR_O3 F s).toHistory` with the prefix trace `B`
-  as centre, from `barrier_event_S113` (one event; `hFront`, `hscale`, relevant-window `hshift`, `¬ CAP`), young events
-  (`T₀ ≤ s.time`, `τ r² ≤ θ`).  Feeds `hbar_tower_of_prefix_S106`.
-* `hTS_S113`: constants `K₁ = K₀ + K₀/(c₀ θ)` (so `exp (9 K₁ τ) < 2` gives `9 K₀ τ ≤ c₀ θ`), `θ₂` (so `τ (θ'ρ)² ≤ θ`
-  from `ρ ≤ neckRadius 0` of `micro_scale_le_neckRadius_O13` + `radius_antitone`), `traced_of_seeds_ball_S95` for the
-  seeds, `isTracedRegion.mono_bound` `K₀ → K₁`.  Inline binders (frozen in `[FROZEN v2] CH12-S113 G2`):
-  `hFront` (S95 text on records, `Dc := Dcap - 1`; discharged by `hFront_of_collar_S95`), `hshift` (relevant-window
-  birth shift, F-S106-3).  `hscale` is internal (`hscale_of_record_S105`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-  DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+  DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
+  DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
   DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Curvature
   DifferentialGeometry.Geometry.Riemannian
 open scoped Manifold ContDiff ENNReal NNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem hbarP_S113 {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+theorem hbarP_S113 {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     (s : RegularSlice F.observation) {T₀ θ Dc r τ K c₀ : ℝ} {pp : CutoffParameters}
     (records : ∀ i : Fin (sliceHistoryR_O3 F s).eventCount,
       T₀ - θ ≤ (sliceHistoryR_O3 F s).time i.succ →
@@ -103,8 +90,8 @@ theorem hbarP_S113 {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface
 
 variable {δ : ℝ → ℝ}
 
-theorem hTS_S113 {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
-    (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
+theorem hTS_S113 {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+    (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (hFront : ∀ (θ Dcap : ℝ), StandardCap.transitionEnd + 3 < Dcap → ∃ (Tf εFr : ℝ), 0 < εFr ∧
       ∀ s : RegularSlice F.observation, Tf ≤ s.time → ∀ T₀ : ℝ, Tf ≤ T₀ → T₀ ≤ s.time →
       ∀ (pp : CutoffParameters)
@@ -255,7 +242,6 @@ theorem hTS_S113 {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.R
   have hacc₃ : pp.modelAccuracy ≤ εFr := hacc.trans ((min_le_right _ _).trans (min_le_left _ _))
   have hacc₄ : pp.modelAccuracy ≤ εH := hacc.trans ((min_le_right _ _).trans (min_le_right _ _))
   have hr : 0 < θ' * ρ := mul_pos hθ' hρ
-  -- the scale ρ is bounded by the (antitone) canonical radius at time 0
   have hρR : ρ ≤ R := by
     have h0 := hmic s hsT₁ ρ hev
     rw [one_mul] at h0
@@ -263,7 +249,6 @@ theorem hTS_S113 {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.R
       Hp.radius_antitone (Set.mem_Ici.mpr le_rfl) (Set.mem_Ici.mpr s.positive.le) s.positive.le
     have h3 : Hp.parameters.neckRadius 0 ≤ R := le_max_left _ _
     exact (h0.trans h2).trans h3
-  -- constants: τ small, so every window event is young; 9 K₀ τ ≤ c₀ θ
   have hτ1 : 9 * K₁ * τ < 1 := by
     have := Real.add_one_le_exp (9 * K₁ * τ)
     linarith only [this, hexp]
@@ -299,11 +284,9 @@ theorem hTS_S113 {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.R
       _ = (9 * K₁ * τ) * θ := by ring
       _ ≤ 1 * θ := mul_le_mul_of_nonneg_right hτ1.le hθ.le
       _ = θ := one_mul θ
-  -- endpoint identification: the tower-restricted endpoint is `q`
   have hqe : restrictPoint_CX2 (sliceTowerHistory_CX2 s) (sliceTowerTime_CX2 s) (sliceTop_S8 s) q' = q :=
     eq_of_heq ((restrictPoint_heq_CX2 _ _ _ q').trans hq')
   subst hqe
-  -- the start time `l = s.time - τ r²` lies in the time interval
   have hhor : (0 : ℝ) ≤ s.history.horizon :=
     (sliceTop_S8 s).property.1.trans (sliceTop_S8 s).property.2
   have hl0 : 0 ≤ s.time - τ * (θ' * ρ) ^ 2 := by
@@ -350,4 +333,4 @@ theorem hTS_S113 {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.R
     (fun A _ => hbar_tower_of_prefix_S106 s hlt A hbarP)
   exact htr.mono_bound (by positivity) (by gcongr)
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

@@ -14,19 +14,15 @@ universe u
 variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] [LinearOrder E]
   (K : Geometry.SimplicialComplex ℝ E) (p : E)
 
-
 def vertexOpenStar : Set E := K.space \ (geometricFaceCostar K {p}).space
 
-
 def puncturedVertexOpenStar : Set E := vertexOpenStar K p \ {p}
-
 
 theorem geometricLink_disjoint_vertexOpenStar :
     Disjoint (geometricLink K {p}).space (vertexOpenStar K p) := by
   rw [Set.disjoint_left]
   intro x hx hstar
   exact hstar.2 (geometricLink_singleton_space_subset_costar K p hx)
-
 
 def vertexHeight [Finite K.faces] : C(K.space, ℝ) :=
   vertexFunction K (fun q ↦ if q = p then 1 else 0)
@@ -46,7 +42,6 @@ theorem vertexHeight_face_of_mem [Finite K.faces] {s : Finset E}
     have hne : i.val ≠ p := fun h ↦ hi (Subtype.ext h)
     simp only [hne, ite_false, smul_zero]
   · simp
-
 
 theorem vertexHeight_face_of_not_mem [Finite K.faces] {s : Finset E}
     (hs : s ∈ K.faces) (hp : p ∉ s) (x : coordinateSet ℝ s) :
@@ -76,7 +71,6 @@ private theorem geometricFace_induction_on (x : K.space) (P : K.space → Prop)
       ((geometricFaceHomeomorphism K hs).apply_symm_apply ⟨x.val, hx⟩))
   exact he ▸ h s hs a
 
-
 theorem vertexHeight_mem_Icc [Finite K.faces] (x : K.space) :
     vertexHeight K p x ∈ Icc (0 : ℝ) 1 := by
   apply geometricFace_induction_on K x
@@ -89,7 +83,6 @@ theorem vertexHeight_mem_Icc [Finite K.faces] (x : K.space) :
     exact Finset.single_le_sum (fun i _ => a.prop.1 i) (Finset.mem_univ _)
   · rw [vertexHeight_face_of_not_mem K p hs hp]
     exact ⟨le_rfl, zero_le_one⟩
-
 
 theorem vertexHeight_eq_zero_iff [Finite K.faces] (x : K.space) :
     vertexHeight K p x = 0 ↔ x.val ∈ (geometricFaceCostar K {p}).space := by
@@ -133,7 +126,6 @@ theorem vertexHeight_eq_zero_iff [Finite K.faces] (x : K.space) :
     rw [← he]
     exact vertexHeight_face_of_not_mem K p hs.1 hp a
 
-
 theorem vertexHeight_pos_iff [Finite K.faces] (x : K.space) :
     0 < vertexHeight K p x ↔ x.val ∈ vertexOpenStar K p := by
   change 0 < vertexHeight K p x ↔ x.val ∈ K.space ∧
@@ -141,7 +133,6 @@ theorem vertexHeight_pos_iff [Finite K.faces] (x : K.space) :
   rw [and_iff_right x.prop, ← vertexHeight_eq_zero_iff K p x]
   exact lt_iff_le_and_ne.trans
     ((and_iff_right (vertexHeight_mem_Icc K p x).1).trans (ne_comm))
-
 
 theorem eq_vertex_of_vertexHeight_eq_one [Finite K.faces] (x : K.space)
     (hx : vertexHeight K p x = 1) : x.val = p := by
@@ -170,7 +161,6 @@ theorem eq_vertex_of_vertexHeight_eq_one [Finite K.faces] (x : K.space)
     · simp
   · rw [vertexHeight_face_of_not_mem K p hs hp] at ha
     exact (zero_ne_one ha).elim
-
 
 theorem vertexHeight_eq_one_iff [Finite K.faces] (hp : {p} ∈ K.faces) (x : K.space) :
     vertexHeight K p x = 1 ↔ x.val = p := by
@@ -261,7 +251,6 @@ theorem vertex_cone_mem_space (y : (geometricLink K {p}).space) (t : Ioo (0 : �
     ((convex_convexHull ℝ _) hp hy' t.prop.1.le (sub_nonneg.mpr t.prop.2.le)
       (add_sub_cancel _ _))
 
-
 theorem vertexHeight_cone [Finite K.faces] (hp : {p} ∈ K.faces)
     (y : (geometricLink K {p}).space) (t : Ioo (0 : ℝ) 1) :
     vertexHeight K p ⟨t.val • p + (1 - t.val) • y.val, vertex_cone_mem_space K p y t⟩ = t.val := by
@@ -282,7 +271,6 @@ theorem vertexHeight_cone [Finite K.faces] (hp : {p} ∈ K.faces)
     t.val * vertexHeight K p xp + (1 - t.val) * vertexHeight K p yp at h
   simpa only [hxp, hyp, mul_one, mul_zero, add_zero] using h
 
-
 theorem vertex_cone_mem_puncturedStar [Finite K.faces] (hp : {p} ∈ K.faces)
     (y : (geometricLink K {p}).space) (t : Ioo (0 : ℝ) 1) :
     t.val • p + (1 - t.val) • y.val ∈ puncturedVertexOpenStar K p := by
@@ -290,7 +278,6 @@ theorem vertex_cone_mem_puncturedStar [Finite K.faces] (hp : {p} ∈ K.faces)
     ⟨_, vertex_cone_mem_space K p y t⟩).mp
   rw [vertexHeight_cone K p hp]
   exact t.prop
-
 
 def vertexStarCoordinates [Finite K.faces] (hp : {p} ∈ K.faces) :
     C(puncturedVertexOpenStar K p, (geometricLink K {p}).space × Ioo (0 : ℝ) 1) where
@@ -320,7 +307,6 @@ def vertexStarCone [Finite K.faces] (hp : {p} ∈ K.faces) :
       ((continuous_const.sub (continuous_subtype_val.comp continuous_snd)).smul
         (continuous_subtype_val.comp continuous_fst))).subtype_mk _
 
-
 @[simp]
 theorem vertexStarCoordinates_fst_val [Finite K.faces] (hp : {p} ∈ K.faces)
     (x : puncturedVertexOpenStar K p) :
@@ -328,18 +314,15 @@ theorem vertexStarCoordinates_fst_val [Finite K.faces] (hp : {p} ∈ K.faces)
       (1 - vertexHeight K p ⟨x.val, x.prop.1.1⟩)⁻¹ •
         (x.val - vertexHeight K p ⟨x.val, x.prop.1.1⟩ • p) := rfl
 
-
 @[simp]
 theorem vertexStarCoordinates_snd_val [Finite K.faces] (hp : {p} ∈ K.faces)
     (x : puncturedVertexOpenStar K p) :
     (vertexStarCoordinates K p hp x).2.val = vertexHeight K p ⟨x.val, x.prop.1.1⟩ := rfl
 
-
 @[simp]
 theorem vertexStarCone_val [Finite K.faces] (hp : {p} ∈ K.faces)
     (z : (geometricLink K {p}).space × Ioo (0 : ℝ) 1) :
     (vertexStarCone K p hp z).val = z.2.val • p + (1 - z.2.val) • z.1.val := rfl
-
 
 @[simp]
 theorem vertexStarCone_coordinates [Finite K.faces] (hp : {p} ∈ K.faces)
@@ -351,7 +334,6 @@ theorem vertexStarCone_coordinates [Finite K.faces] (hp : {p} ∈ K.faces)
     (sub_pos.mpr ((vertexHeight_mem_Ioo_iff K p hp _).mpr x.prop).2).ne'
   change h • p + (1 - h) • ((1 - h)⁻¹ • (x.val - h • p)) = x.val
   rw [smul_smul, mul_inv_cancel₀ hh, one_smul, add_sub_cancel]
-
 
 @[simp]
 theorem vertexStarCoordinates_cone [Finite K.faces] (hp : {p} ∈ K.faces)
@@ -376,18 +358,15 @@ def puncturedVertexStarHomeomorphism [Finite K.faces] (hp : {p} ∈ K.faces) :
   continuous_toFun := (vertexStarCoordinates K p hp).continuous
   continuous_invFun := (vertexStarCone K p hp).continuous
 
-
 @[simp]
 theorem puncturedVertexStarHomeomorphism_apply [Finite K.faces] (hp : {p} ∈ K.faces)
     (x : puncturedVertexOpenStar K p) :
     puncturedVertexStarHomeomorphism K p hp x = vertexStarCoordinates K p hp x := rfl
 
-
 @[simp]
 theorem puncturedVertexStarHomeomorphism_symm_apply [Finite K.faces] (hp : {p} ∈ K.faces)
     (z : (geometricLink K {p}).space × Ioo (0 : ℝ) 1) :
     (puncturedVertexStarHomeomorphism K p hp).symm z = vertexStarCone K p hp z := rfl
-
 
 theorem isOpen_vertexOpenStar [Finite K.faces] :
     IsOpen ((Subtype.val : K.space → E) ⁻¹' vertexOpenStar K p) := by
@@ -397,7 +376,6 @@ theorem isOpen_vertexOpenStar [Finite K.faces] :
     exact (vertexHeight_pos_iff K p x).symm
   rw [he]
   exact isOpen_Ioi.preimage (vertexHeight K p).continuous
-
 
 theorem isOpen_puncturedVertexOpenStar [Finite K.faces] :
     IsOpen ((Subtype.val : K.space → E) ⁻¹' puncturedVertexOpenStar K p) :=

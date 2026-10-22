@@ -12,9 +12,9 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.PDE.RicciFlow.Perelman
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff BigOperators _root_.Topology
 
 universe u uE uH
@@ -70,7 +70,7 @@ theorem eventually_integral_poleEndpoint_redLength_chart_laplacian_eq_gradient
         (ContinuousLinearMap.inl ℝ E ℝ)
     let r := fun k (p : ℝ × E) =>
       -(1 / 2 : ℝ) *
-        DifferentialGeometry.PDE.RicciFlow.SolutionOn.scalar
+        DifferentialGeometry.RicciFlow.SolutionOn.scalar
           ((U).term (phi (co.φ (rho k)))).S (-p.1)
           (Phi.map (co.φ (rho k)) ((extChartAt I x).symm p.2)) +
         ((Module.finrank ℝ E : ℝ) - l k ((extChartAt I x).symm p.2) p.1) / (2 * p.1)
@@ -107,7 +107,7 @@ theorem eventually_integral_poleEndpoint_redLength_chart_laplacian_eq_gradient
       (Phi.map (co.φ (rho k)) y) s)
     test (1 / 2)
     (fun p : ℝ × E => -(1 / 2 : ℝ) *
-      DifferentialGeometry.PDE.RicciFlow.SolutionOn.scalar
+      DifferentialGeometry.RicciFlow.SolutionOn.scalar
         ((U).term (phi (co.φ (rho k)))).S (-p.1)
         (Phi.map (co.φ (rho k)) ((extChartAt I x).symm p.2)) +
       ((Module.finrank ℝ E : ℝ) - redLength ((U).term (phi (co.φ (rho k)))).S 0 p0

@@ -1,13 +1,6 @@
 import Mathlib.Geometry.Manifold.VectorBundle.Basic
 import Mathlib.Geometry.Manifold.MFDeriv.Atlas
 
-/-!
-# Tangent splitting along the actual zero section
-
-The derivatives of fibre inclusions and the zero section give the vertical and base tangent
-summands. Native bundle charts verify their bijectivity and continuity along continuous vectors.
--/
-
 set_option autoImplicit false
 
 noncomputable section

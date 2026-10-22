@@ -7,7 +7,7 @@ noncomputable section
 open Set Bundle
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open Surgery.Topology
 
 theorem exists_global_product_chart_of_neck_slabs
@@ -43,7 +43,7 @@ theorem exists_global_product_chart_of_neck_slabs
   intro p s hs
   exact heq (show (p, s) ∈ univ ×ˢ Ioi (0 : ℝ) from ⟨mem_univ _, hs⟩)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 end
 
@@ -52,7 +52,7 @@ noncomputable section
 open Set Bundle Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open Surgery.Topology
 
 theorem global_product_chart_tendsto_endpoint
@@ -86,6 +86,6 @@ theorem global_product_chart_tendsto_endpoint
   have hnN := hN (n + 1) (hNn.trans (Nat.le_succ n))
   exact hupper.trans hnN
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 end

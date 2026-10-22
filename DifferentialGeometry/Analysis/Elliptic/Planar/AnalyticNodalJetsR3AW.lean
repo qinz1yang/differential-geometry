@@ -6,14 +6,6 @@ import Mathlib.Analysis.Calculus.Deriv.Prod
 import Mathlib.Analysis.Calculus.Deriv.Comp
 import Mathlib.Analysis.Complex.Basic
 
-/-!
-# R3a-ω（`_R3AW`）F1：jets 层引理
-
-实解析 `w : ℂ → ℝ` 的有限阶（G1）、1-D Leibniz（低阶 jets 为零时）、`fderiv` 的 iterated jets 与
-`Fin.cons` 的对应、对称多线性型的 polarization 与对角导数。所有引理与平面 elliptic 方程无关，
-供 `AnalyticNodalPrincipalR3AW`（G2）使用。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -33,7 +25,6 @@ theorem contDiffAt_deriv_R3AW {f : ℝ → ℝ} {m : ℕ} {x : ℝ}
   have h2 := h.clm_apply (contDiffAt_const (c := (1 : ℝ)))
   exact h2
 
-/-- 1-D Leibniz：`g` 的 `0` 点前 `m` 阶导数为零时，`(f g)^{(m)}(0) = f(0) g^{(m)}(0)`。 -/
 theorem iteratedDeriv_mul_of_vanishing_R3AW :
     ∀ (m : ℕ) {f g : ℝ → ℝ}, ContDiffAt ℝ (m : WithTop ℕ∞) f 0 →
       ContDiffAt ℝ (m : WithTop ℕ∞) g 0 → (∀ l < m, iteratedDeriv l g 0 = 0) →
@@ -67,7 +58,6 @@ theorem iteratedDeriv_mul_of_vanishing_R3AW :
       ← iteratedDeriv_succ', hz m (by omega)]
     simp
 
-
 theorem iteratedFDeriv_fderiv_apply_R3AW {f : E → F} {x : E} (hf : ContDiffAt ℝ ∞ f x)
     (j : ℕ) (u : E) (m : Fin j → E) :
     iteratedFDeriv ℝ j (fun y => fderiv ℝ f y u) x m =
@@ -90,7 +80,6 @@ theorem iteratedFDeriv_fderiv_fderiv_apply_R3AW {f : E → F} {x : E} (hf : Cont
   rw [← h3]
   exact iteratedFDeriv_fderiv_apply_R3AW hf (j + 1) η (Fin.cons ξ m)
 
-/-- G1：实解析且零点处不恒为零 ⇒ 有限阶：最低阶 jet 非零，更低阶 jet 全零。 -/
 theorem analytic_finite_order_R3AW {w : ℂ → ℝ} {p : ℂ} (hw : AnalyticAt ℝ w p) (hz : w p = 0)
     (hnz : ¬ (w =ᶠ[𝓝 p] 0)) :
     ∃ k : ℕ, 1 ≤ k ∧ (∀ j < k, iteratedFDeriv ℝ j w p = 0) ∧ iteratedFDeriv ℝ k w p ≠ 0 := by
@@ -130,7 +119,6 @@ theorem analytic_finite_order_R3AW {w : ℂ → ℝ} {p : ℂ} (hw : AnalyticAt 
     push Not at this
     exact this
 
-/-- 多线性型对角为零且对称 ⇒ 为零（polarization，借 `iteratedFDeriv_comp_diagonal`）。 -/
 theorem multilinear_eq_zero_of_diag_zero_R3AW {n : ℕ}
     (S : ContinuousMultilinearMap ℝ (fun _ : Fin n => ℂ) ℝ)
     (hS : ∀ (σ : Equiv.Perm (Fin n)) (v : Fin n → ℂ), S (v ∘ σ) = S v)
@@ -149,7 +137,6 @@ theorem multilinear_eq_zero_of_diag_zero_R3AW {n : ℕ}
   have hne : (n.factorial : ℝ) ≠ 0 := by exact_mod_cast Nat.factorial_ne_zero n
   simpa [hne] using key.symm
 
-/-- 对称多线性型：把一个位置换成 `b`，其余全是 `a`，值与位置无关。 -/
 theorem multilinear_update_const_R3AW {n : ℕ}
     (S : ContinuousMultilinearMap ℝ (fun _ : Fin (n + 1) => ℂ) ℝ)
     (hS : ∀ (σ : Equiv.Perm (Fin (n + 1))) (v : Fin (n + 1) → ℂ), S (v ∘ σ) = S v)
@@ -171,7 +158,6 @@ theorem multilinear_update_const_R3AW {n : ℕ}
         simp [Function.update_of_ne hj, hsw]
   rw [hfun, hS]
 
-/-- 对角多线性型沿曲线的导数：`d/ds S(g s, …, g s) = (n+1) S(g', g, …, g)`。 -/
 theorem hasDerivAt_diag_R3AW {n : ℕ}
     (S : ContinuousMultilinearMap ℝ (fun _ : Fin (n + 1) => ℂ) ℝ)
     (hS : ∀ (σ : Equiv.Perm (Fin (n + 1))) (v : Fin (n + 1) → ℂ), S (v ∘ σ) = S v)
@@ -220,7 +206,6 @@ theorem update_cons_succ_eq_comp_swap_R3AW {n : ℕ} (c a b : ℂ) (j : Fin (n +
         obtain ⟨y', rfl⟩ := Fin.exists_succ_eq.mpr hy
         simp
 
-/-- 带一个「速度槽」的对角多线性型的导数（第二次求导用）。 -/
 theorem hasDerivAt_diag_cons_R3AW {n : ℕ}
     (S : ContinuousMultilinearMap ℝ (fun _ : Fin (n + 2) => ℂ) ℝ)
     (hS : ∀ (σ : Equiv.Perm (Fin (n + 2))) (v : Fin (n + 2) → ℂ), S (v ∘ σ) = S v)

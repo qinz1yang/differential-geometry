@@ -7,21 +7,16 @@ open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology Set
-open Manifold GC.LongTime DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.RicciFlow.Surgery.Topology Set
+open Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff ENNReal
 
 universe u
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-/-! CH12-O32 G4 (R4 D-R4-8): window-lift form of hLTF04.  One lift datum per dyadic window
-(`a < t`, `2 * t < b`, agreement for every `r ∈ [t, 2t]`); the per-time lift datum of the hLTF04
-binder of `hpi03_discrete_of_end_v5_O24` is obtained by restriction (one way only). -/
-
-/-- `[FROZEN] CH12-O32 G4`: window lift ⇒ per-time lift (restriction to each `s ∈ [t, 2t]`). -/
 theorem hLTF04_of_window_O32 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (hW : ∀ (H' : FiniteVolumeHyperbolicModel.{u}) (R' ε' : ℝ) (k' : ℕ), 0 < R' → 0 < ε' →
       ∃ δ' T : ℝ, 0 < δ' ∧ 0 < T ∧ ∀ (t : ℝ) (_ht0 : 0 < t) (_htT : T ≤ t)
         (U : TopologicalSpace.Opens H'.Carrier)
@@ -92,10 +87,8 @@ theorem hLTF04_of_window_O32 {P : OrientedThreeStage.{u}} {g : P.Metric}
   exact ⟨fs, hfs0, fun s hs => ⟨(hfs s hs).1, (hfs s hs).2.1, (hfs s hs).2.2, n, first, last,
     ord, a, b, by linarith [hs.1], by linarith [hs.2], hb, stages, φ, hφ, hlift⟩⟩
 
-/-- `[FROZEN] CH12-O32 G4` (Ico form, hLTF04 v3 = S45 v2 with `a ≤ s`, `Ico a b`; lead 19:1x): window lift
-(`a ≤ t`, `2 * t < b`) ⇒ per-time lift.  Independent of the O24 files. -/
 theorem hLTF04Ico_of_window_O32 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (hW : ∀ (H' : FiniteVolumeHyperbolicModel.{u}) (R' ε' : ℝ) (k' : ℕ), 0 < R' → 0 < ε' →
       ∃ δ' T : ℝ, 0 < δ' ∧ 0 < T ∧ ∀ (t : ℝ) (_ht0 : 0 < t) (_htT : T ≤ t)
         (U : TopologicalSpace.Opens H'.Carrier)
@@ -166,4 +159,4 @@ theorem hLTF04Ico_of_window_O32 {P : OrientedThreeStage.{u}} {g : P.Metric}
   exact ⟨fs, hfs0, fun s hs => ⟨(hfs s hs).1, (hfs s hs).2.1, (hfs s hs).2.2, n, first, last,
     ord, a, b, hat, by linarith [hs.1], by linarith [hs.2], hb, stages, φ, hφ, hlift⟩⟩
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

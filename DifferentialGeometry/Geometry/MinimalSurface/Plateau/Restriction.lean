@@ -14,9 +14,6 @@ open scoped Topology ContDiff Manifold NNReal ENNReal
 
 namespace DifferentialGeometry.Geometry
 
-/-- The literal affine restriction, using the existing disk extension.
-The proper-subdisk hypotheses in the theorems below ensure that no value is
-taken outside the original open disk. -/
 def affineSubdisk {M : Type*} [TopologicalSpace M]
     (u : C(closedDisk, M)) (a : ℂ) (r : ℝ) : C(closedDisk, M) :=
   ⟨fun z => diskExtension u (a + r • (z : ℂ)),
@@ -57,9 +54,6 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]
   [IsManifold 𝓘(ℝ, E) ∞ M] [T3Space M]
 
-/-- Every Lipschitz weak-phase filling of the induced regular boundary loop
-has at least the area of the literal source-chart restriction. The comparison
-uses the original metric and the original disk's minimality. -/
 theorem IsMorreyDisk.minimizesLipschitz_diskThroughSourceChart
     {g : SmoothRiemannianMetric 𝓘(ℝ, E) M} {γ : freeLoop M}
     {u : C(closedDisk, M)} (hu : IsMorreyDisk g γ u) {L : ℝ≥0}
@@ -91,8 +85,6 @@ theorem IsMorreyDisk.minimizesLipschitz_diskThroughSourceChart
   exact (not_lt_of_ge (hu.minimizesLipschitz w hw ⟨K, hwLip⟩)) hwarea
 
 omit [T3Space M] in
-/-- An interior affine restriction has the literal smooth extension obtained
-by composing the original disk extension with that same affine map. -/
 theorem IsMorreyDisk.smoothDiskExtension_affineSubdisk
     {g : SmoothRiemannianMetric 𝓘(ℝ, E) M} {γ : freeLoop M}
     {u : C(closedDisk, M)} (hu : IsMorreyDisk g γ u)
@@ -105,9 +97,6 @@ theorem IsMorreyDisk.smoothDiskExtension_affineSubdisk
     Metric.isOpen_ball.preimage hφ.continuous, affineSubdisk_mapsTo hr hinside, ?_⟩
   exact hu.smoothInterior.comp hφ.contMDiffOn (fun _ hz => hz)
 
-/-- The same disk restricted to a proper interior round subdisk remains a
-Morrey disk for its literal induced trace and the original metric. Regularity
-of that boundary parametrization is explicit; no rank is inferred from smoothness. -/
 theorem IsMorreyDisk.affineSubdisk
     {g : SmoothRiemannianMetric 𝓘(ℝ, E) M} {γ : freeLoop M}
     {u : C(closedDisk, M)} (hu : IsMorreyDisk g γ u) {L : ℝ≥0}

@@ -47,8 +47,6 @@ private theorem radial_balls_exhaust
     obtain ⟨n, hn⟩ := hK.elim_directed_cover _ hopen hcover hmono.directed_le
     exact ⟨n, fun m hm => hn.trans (hmono hm)⟩
 
-
-
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private theorem canonicalSourceData_derivNormSupOn_eq_of_same_map
     {X : PointedRiemannianSeq.{u, uE, uH} I}

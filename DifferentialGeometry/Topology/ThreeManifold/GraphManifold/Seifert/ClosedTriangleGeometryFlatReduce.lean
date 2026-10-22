@@ -1,31 +1,15 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatMoves
-
-/-!
-# Reduction of a flat closed triangle fold to the doubled triangle
-
-Lane B3 (design `docs/geometrization/handoffs/20261004-design-b3-closed-triangle-assembly.md`,
-§3 step 2, with review 27). Every point `y` of the fold domain is related by the local composite
-relation to a point over a vertex `v₁`, `v₂`, `0`, or over the triangle minus its vertices, or over
-the mirrored triangle minus its vertices (`exists_foldRel_reduced`):
-* in a vertex disc a power of the screw of the vertex turns the disc coordinate into the window
-  `[a, a + 2θ)` (`exists_rot_window`), which is the triangle sector and the adjacent mirrored
-  sector (for `v₁` the adjacent sector `r₁ T` is moved to the mirror by `S₃`);
-* on the mirrored disc about `v̄₁` the inverse of `S₃` moves to the disc about `v₁`;
-* a wall patch point outside the triangle reflects into the open triangle, and the matching side
-  pairing (`S₃` for wall 1, `S₂⁻¹` for wall 2) moves it into the mirrored open triangle.
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatMoves
 
 set_option autoImplicit false
 
 noncomputable section
 open Set Complex
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold GC.Geometry
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Geometry
 open scoped Topology ComplexConjugate ContDiff Manifold
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace ClosedTriangle
 
@@ -513,4 +497,4 @@ end Reduce
 
 end ClosedTriangle
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

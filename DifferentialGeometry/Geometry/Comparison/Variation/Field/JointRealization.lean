@@ -21,9 +21,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
   [FiniteDimensional ℝ P]
 
-/-- Realize all vectors in a finite-dimensional parameter space by one joint
-variation. Near the compact central curve this is the actual exponential, so
-its endpoint germs preserve the second jets as well as the variation fields. -/
 theorem exists_joint_variation_of_linear_fields
     (g : SmoothRiemannianMetric I M) (gamma : ℝ → M)
     (A : (t : ℝ) → P →L[ℝ] TangentSpace I (gamma t)) (a b : ℝ)

@@ -5,9 +5,9 @@ set_option autoImplicit false
 noncomputable section
 open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.Geometry.Connection DifferentialGeometry.RicciFlow
 open scoped Manifold ContDiff BigOperators
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
@@ -108,4 +108,4 @@ theorem covariantTimeDerivWithin_curvature_canonical_residual {D : RealTimeInter
     (uniqueDiffWithinAt_of_mem_nhds (D.regular_mem_nhds t.2))
   exact congrArg (fun V : Tensor0SSpace (4 + k) I x =>
     V + ricciTimeCorrection (S.base.metric (t : ℝ)) (nablaKRm04Field S (t : ℝ) k x)) hd
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

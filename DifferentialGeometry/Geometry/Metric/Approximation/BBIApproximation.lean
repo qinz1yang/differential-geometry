@@ -30,7 +30,7 @@ theorem dist_error_lt_of_mapEDistortion_lt (f : X → Y) {ε : ℝ}
 
 end Metric
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 variable {X : Type u} {Y : Type v} [MetricSpace X] [MetricSpace Y]
 
@@ -141,4 +141,4 @@ theorem bbiPointedGHConverges_iff_strict_threshold {p : ∀ n, Z n} {q : Y} :
     obtain ⟨N, hN⟩ := h R ε hR hε
     exact eventually_atTop.mpr ⟨N + 1, fun n hn => hN n (by omega)⟩
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

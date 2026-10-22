@@ -1,7 +1,5 @@
 import DifferentialGeometry.Topology.Homotopy.ExtensionUniqueness
 
-
-
 noncomputable section
 
 open Set Function ContinuousMap
@@ -11,21 +9,16 @@ namespace DifferentialGeometry.Topology
 
 variable {X : Type*} [TopologicalSpace X] {x y z : X}
 
-
-
 def cubePathHomotopy (n : ℕ) (p : Path x y) (Γ : GenLoop (Fin (n + 1)) X x) :
     Γ.val.Homotopy (genLoopTransport n p Γ).val where
   toContinuousMap := ⟨cubePathExtension n p Γ, continuous_cubePathExtension n p Γ⟩
   map_zero_left := cubePathExtension_zero n p Γ
   map_one_left _ := rfl
 
-
 theorem cubePathHomotopy_boundary (n : ℕ) (p : Path x y)
     (Γ : GenLoop (Fin (n + 1)) X x) (t : unitInterval)
     (v : Fin (n + 1) → unitInterval) (hv : v ∈ Cube.boundary (Fin (n + 1))) :
     cubePathHomotopy n p Γ (t, v) = p t := cubePathExtension_boundary n p Γ t v hv
-
-
 
 theorem genLoopTransport_trans_homotopic (n : ℕ) (p : Path x y) (q : Path y z)
     (Γ : GenLoop (Fin (n + 1)) X x) :

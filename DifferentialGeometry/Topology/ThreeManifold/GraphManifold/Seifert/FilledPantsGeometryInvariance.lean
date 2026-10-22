@@ -1,28 +1,16 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPantsGeometryFold
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPantsGeometryMoves
 
-/-!
-# Invariance of the two-cone fold under the generator moves
-
-Lane A5 (design `docs/geometrization/handoffs/20261004-design-a5-filled-pants-assembly.md`, §3.3,
-with review 21 §4.3, §4.5). The fold `foldMap` is invariant under the deck translations
-`(z, s + n)` everywhere (`foldMap_moveTrans_int`), and the model maps satisfy the reflection
-rules of the walls: `liftT ∘ ρ₁ = conjPair ∘ liftT` on `patchOne` (wall 1, shift `0`),
-`liftT ∘ ρ₂ = conjPair ∘ liftT` on `patchTwo` (wall 2, shift `k₁`),
-`tubeOne ∘ ρ₁ = conjPair ∘ tubeOne` on `discOne`; the screws `S₁`, `S₂` act on the tube
-coordinates by rotations (`tubeOne_screw`, `tubeTwo_screw`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 open Set Complex Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold GC.Geometry
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Geometry
 open scoped Topology ComplexConjugate ContDiff Manifold
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace TwoConeFold
 
@@ -246,4 +234,4 @@ end Fold
 
 end TwoConeFold
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

@@ -5,7 +5,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Function Manifold Set
 open scoped ContDiff Manifold _root_.Topology
@@ -99,6 +99,6 @@ theorem diffeomorph_isSmoothEmbedding (f : M ≃ₘ⟮I, J⟯ N) :
     IsSmoothEmbedding I J ∞ f :=
   localDiffeomorph_isSmoothEmbedding_of_injective f.isLocalDiffeomorph f.injective
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

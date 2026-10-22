@@ -1,23 +1,6 @@
 import DifferentialGeometry.Topology.Manifold.InverseFunction
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0Base
 
-/-!
-# Draft 74, the small input `hC` of the corner rank lemma: components near an endpoint
-
-Lane S-JUNCTIONS (by S-JUNCTIONS3), G10 part 1 (suffix `_JN74`). The field
-`cbase_domain` of an edge bundle gives, at every endpoint `e` of `C₂ = cbase`, a smooth function
-`b` near `e` with `b e = 0`, `db(e) ≠ 0` and `cbase ∩ U = {b ≥ 0}`. The corner rank lemma
-(`exists_cornerRank_descended_of_local_JN74`) needs in addition that, near `e`, a base point lies in
-the actual component of `e` iff `b ≥ 0` (its input `hC`):
-
-* `exists_nhds_component_iff_JN74` (generic, a one-dimensional manifold `Y`): `b` is a coordinate
-  near `e` (inverse function theorem on the line), so `{b ≥ 0}` near `e` is a half interval, hence
-  preconnected and contained in the component of `e`; the converse is the inclusion
-  `component ⊆ C ∩ U = {b ≥ 0}`;
-* `EdgeBundle.exists_endpoint_chart_JN74`: the same for the edge bundle's `cbase_domain` and the
-  component `e.component` of an endpoint.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -29,9 +12,6 @@ universe u
 
 namespace DifferentialGeometry.Topology.Manifold
 
-/-- **Near an endpoint, a smooth coordinate `b ≥ 0` cuts out the component** (generic, on a
-one-dimensional manifold): if `C ∩ U = {b ≥ 0}` with `b e = 0`, `db(e) ≠ 0`, then on a neighbourhood
-`U' ⊆ U` of `e`, `c ∈ connectedComponentIn C e ↔ 0 ≤ b c`. -/
 theorem exists_nhds_component_iff_JN74 {Y : Type*} [TopologicalSpace Y]
     [ChartedSpace (EuclideanSpace ℝ (Fin 1)) Y] [IsManifold (𝓡 1) ∞ Y] {C : Set Y} {e : Y}
     {U : TopologicalSpace.Opens Y} (heU : e ∈ U) {b : Y → ℝ}
@@ -131,15 +111,12 @@ theorem exists_nhds_component_iff_JN74 {Y : Type*} [TopologicalSpace Y]
 
 end DifferentialGeometry.Topology.Manifold
 
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 open DifferentialGeometry.Topology.Manifold
 
-/-- **The endpoint chart of an edge bundle with the component clause `hC`**: at an endpoint `e`
-of `C₂` there are `U ∋ e` and `b` smooth on `U` with `b e = 0`, `db(e) ≠ 0`, `C₂ ∩ U = {b ≥ 0}` and
-(`hC`, shrinking `U`) `c ∈ e.component ↔ 0 ≤ b c` on `U`. -/
 theorem EdgeBundle.exists_endpoint_chart_JN74 {W : CompactCarrier.{u}} (P : EdgeBundle W)
     (e : P.EdgeEnd) :
     ∃ (b : P.Base → ℝ) (U : TopologicalSpace.Opens P.Base), e.1 ∈ U ∧
@@ -158,5 +135,4 @@ theorem EdgeBundle.exists_endpoint_chart_JN74 {W : CompactCarrier.{u}} (P : Edge
   · rintro ⟨hcU', hc0⟩
     exact ⟨((Set.ext_iff.1 hcU c).2 ⟨hU'U hcU', hc0⟩).1, hcU'⟩
 
-end GC.GraphManifold.Assembly.FC39P0
-
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

@@ -93,7 +93,6 @@ theorem hessFun_sub_diagonal_on
     (support_comp_intrinsic_contDiffAt_two (I := I) g hEnorm hU hf hp v)
     (support_comp_intrinsic_contDiffAt_two (I := I) g hEnorm hU hh hp v)
 
-
 theorem hessFun_neg_diagonal_on
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
     {f : M → ℝ} {U : Set M} (hU : IsOpen U)

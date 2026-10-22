@@ -2,25 +2,6 @@ import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalFlowGradient
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.OutwardFieldApplications
 import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 
-/-!
-# The LFR46 field: radial near the soul, soul-outward, point-outward far away (lane CMS3-FLOW2, G2)
-
-Blueprint LFR46 (A:28913–28946), restated per disposition D1 (same tube, `ℓ + δ < ε`, `δ < ℓ/3`,
-profile positive on the outward zone and `1` on the seam). Data: LFR45.1 for a compact `S`, and the
-SAME normal tube `(ε, ψ)` of S3-TUBE. Constants: `ℓ = ε/2`, `δ = ε/8`.
-
-* `inner_add_smul_le_tube`: `g(αa + βb, αa + βb) ≤ α g(a,a) + β g(b,b)` for `α, β ≥ 0`, `α + β ≤ 1`.
-* `exists_normalFlowField`: ONE field
-  `X = θ(d_S) prof(d_S) ∇d_S + (1 − θ(d_S)) ((1 − χ) Y + χ Xf)` with
-  - `prof(τ) = smoothTransition ((τ − ε/8)/(ε/4))`: `0` on `τ ≤ δ`, `1` on `τ ≥ ℓ − δ`, `> 0` on `τ > δ`;
-  - `θ(τ) = smoothTransition ((3ε/4 − τ)/(ε/8))`: `1` on `τ ≤ ℓ + δ`, `0` on `τ ≥ 3ε/4 < ε`;
-  - `Y` = S-PATCH of the LFR45.1 vectors on `{d_S ≥ ℓ + δ}`; `Xf` = POINT; `χ` a smooth cutoff, `0`
-    on `B̄(p, A₁)`, `1` on `{d(p, ·) ≥ A₁ + 1}`.
-  `X` is `C^(r−1)` (the gradient is read off the geodesic flow), `g(X, X) ≤ 4`, `X = prof(d_S)∇d_S` on
-  `{0 < d_S ≤ ℓ + δ}` (so `X = ∇d_S` on the seam `(ℓ − δ, ℓ + δ)`), `X = 0` on `{d_S ≤ δ} ⊇ S`, strictly
-  soul-outward on `{d_S ≥ ℓ/3}`, and the point margin `−1/4` for `d(p, q) ≥ A₂` (LFR46.2).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -42,8 +23,6 @@ variable {r : ℕ∞}
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless]
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M] [CompleteSpace M] in
-/-- **Jensen for the squared length** with a zero weight: `g(αa + βb) ≤ α g(a) + β g(b)` when
-`α, β ≥ 0` and `α + β ≤ 1`. -/
 theorem inner_add_smul_le_tube {n : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) (x : M)
     (a b : TangentSpace I x) {α β : ℝ} (hα : 0 ≤ α) (hβ : 0 ≤ β) (hαβ : α + β ≤ 1) :
@@ -73,7 +52,6 @@ theorem inner_add_smul_le_tube {n : ℕ∞ω}
     mul_nonneg (mul_nonneg hα (sub_nonneg.mpr (show β ≤ 1 - α by linarith))) ha,
     mul_nonneg (mul_nonneg hβ (sub_nonneg.mpr (show α ≤ 1 - β by linarith))) hb]
 
-/-- The inner profile `prof(τ) = smoothTransition ((τ − ε/8)/(ε/4))`. -/
 theorem normalFlowProfile_spec {ε : ℝ} (hε : 0 < ε) :
     ContDiff ℝ ∞ (fun τ : ℝ => Real.smoothTransition ((τ - ε / 8) / (ε / 4))) ∧
       (∀ τ, τ ≤ ε / 8 → Real.smoothTransition ((τ - ε / 8) / (ε / 4)) = 0) ∧
@@ -90,7 +68,6 @@ theorem normalFlowProfile_spec {ε : ℝ} (hε : 0 < ε) :
   rw [le_div_iff₀ hε4]
   linarith
 
-/-- The seam cutoff `θ(τ) = smoothTransition ((3ε/4 − τ)/(ε/8))`. -/
 theorem normalFlowCutoff_spec {ε : ℝ} (hε : 0 < ε) :
     ContDiff ℝ ∞ (fun τ : ℝ => Real.smoothTransition ((3 * ε / 4 - τ) / (ε / 8))) ∧
       (∀ τ, τ ≤ 5 * ε / 8 → Real.smoothTransition ((3 * ε / 4 - τ) / (ε / 8)) = 1) ∧
@@ -106,7 +83,6 @@ theorem normalFlowCutoff_spec {ε : ℝ} (hε : 0 < ε) :
   rw [le_div_iff₀ hε8]
   linarith
 
-/-- **The LFR46 field** on the SAME tube (`ℓ = ε/2`, `δ = ε/8`). -/
 theorem exists_normalFlowField [NeZero (Module.finrank ℝ E)]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -156,7 +132,6 @@ theorem exists_normalFlowField [NeZero (Module.finrank ℝ E)]
   have hθI : ∀ τ, 0 ≤ θ τ ∧ θ τ ≤ 1 := hCS.2.2.2
   clear hPS hCS
   have hdc : Continuous (fun x => infDist x S) := continuous_infDist_pt S
-  -- the soul-outward patch `Y` on `{d_S ≥ ℓ + δ}`
   set A : Set M := {x | 5 * ε / 8 ≤ infDist x S} with hAdef
   have hAc : IsClosed A := isClosed_le continuous_const hdc
   have hAS : ∀ x ∈ A, x ∉ S := fun x hx hxS => by
@@ -174,7 +149,6 @@ theorem exists_normalFlowField [NeZero (Module.finrank ℝ E)]
     exists_contMDiff_outward_field_minimizingDirections g hr hnorm hSc.isClosed hAc (R := 2)
       (c := 0) two_pos v (fun x hx => by rw [(hvspec x (hAS x hx)).1]; norm_num)
       (fun x hx u hu => by rw [neg_zero]; exact (hvspec x (hAS x hx)).2 u hu)
-  -- the point field and the far cutoff
   obtain ⟨A₀, A₁, hA₀, hA₀₁, hSball, Xf, hXfs, hXf4, -, hXfout⟩ :=
     exists_outward_field_two_targets_finite g hr hnorm hsec p hSc
   have hfarc : IsClosed {q : M | A₁ + 1 ≤ dist p q} :=
@@ -220,7 +194,6 @@ theorem exists_normalFlowField [NeZero (Module.finrank ℝ E)]
         linarith
       have hX : g.inner x (Xf x) u ≤ -(1 / 4) := hXfout x hfar u (Or.inr hu)
       exact convex_combination_lt (sub_nonneg.mpr h1) h0 (by ring) hY (by linarith)
-  -- the field
   set G : (x : M) → TangentSpace I x := tubeGradField g S ψ with hGdef
   set X : (x : M) → TangentSpace I x := fun x =>
     (θ (infDist x S) * prof (infDist x S)) • G x + (1 - θ (infDist x S)) • Yo x with hXdef
@@ -238,7 +211,7 @@ theorem exists_normalFlowField [NeZero (Module.finrank ℝ E)]
   have hGs := contMDiffOn_tubeGradField g hr hnorm hψs hψ hdS
   refine ⟨X, max (A₁ + 1) (A₀ + ε), prof, lt_max_of_lt_left (by linarith), ?_, ?_, ?_, ?_,
     fun q hq0 hq => hXin q hq, hXzero, hprofC, hprof0, hprof1, hprofpos, hprofI⟩
-  · -- smoothness, by three overlapping regions
+  ·
     intro x
     by_cases hx1 : infDist x S < ε / 8
     · have hz : ContMDiff I I.tangent m
@@ -264,7 +237,7 @@ theorem exists_normalFlowField [NeZero (Module.finrank ℝ E)]
         (hGs x hxU).contMDiffAt (hopen.mem_nhds hxU)
       exact ((hθx.mul hprofx).smul_section hGx).add_section
         ((contMDiffAt_const.sub hθx).smul_section ((hYos.of_le hm_top) x))
-  · -- the bound
+  ·
     intro x
     obtain ⟨hθ0', hθ1'⟩ := hθI (infDist x S)
     obtain ⟨hp0, hp1⟩ := hprofI (infDist x S)
@@ -292,7 +265,7 @@ theorem exists_normalFlowField [NeZero (Module.finrank ℝ E)]
         rw [inner_tubeGradField_self g hr hnorm hψ hx0 hxε, mul_one]
     have hY := hYo4 x
     nlinarith [mul_le_mul_of_nonneg_left hY.le (sub_nonneg.mpr hθ1'), mul_nonneg hθ0' hp0]
-  · -- the point margin (LFR46.2)
+  ·
     intro q hq u hu
     have hq1 : A₁ + 1 ≤ dist p q := le_trans (le_max_left _ _) hq
     have hq2 : A₀ + ε ≤ dist p q := le_trans (le_max_right _ _) hq
@@ -309,7 +282,7 @@ theorem exists_normalFlowField [NeZero (Module.finrank ℝ E)]
       simp only [hYodef, hχq, sub_self, zero_smul, zero_add, one_smul]
     rw [hYoq]
     exact hXfout q (by linarith) u (Or.inl hu)
-  · -- soul-outward on `{d_S ≥ ℓ/3}`
+  ·
     intro q hq u hu
     by_cases hq3 : 3 * ε / 4 ≤ infDist q S
     · rw [hXout q hq3]

@@ -4,22 +4,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6DrvResFThSFS
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6DrvResE4ThMJ
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6DrvResDiagDTRXHND
 
-/-!
-# FSUP W3：F 线引擎供给——`DrvResF_DT_ThS_FS` 与 `DrvResF_DT` 由 SCRS⁺ 实际 records 上的引擎数据直接生产
-
-`drvResF_ThS_of_engine_FS` / `drvResF_DT_Cg_ThS_of_engine_FS`：不带任何核假设，在**实际 records**
-（`hrcs` 随带）上证出 `DrvResF_DT_ThS_FS`（records 族、`∃ Cst, hsurv ∧ hext`、`hscaleK hbirthA`、θ₀ 尾）：
-* records 族 / `hscaleK hbirthA` ⇐ T0K 供给 `drvResE_records_of_engine_T0K`（`T₀K := aSeed`，j 无关），元组由
-  `(ε, Ctime)` 定出（`hnotPackExF_FS`，final hnot 的 `Cb Rn ζ δ₀ m₀`）；
-* `Cst hsurv hext` ⇐ `finalSurvExt_of_engine_FS`（final 帧 J10 供给 + `hnotK_final_cww`）；
-* θ₀ 尾 ⇐ `birthN_aSeed_T0K`（`θ₀ := 1`，同 `drvResE4_DT_Th_of_engine_MJ`；析取前提不用）。
-`hsep / hscale / θ₀ 尾` 比 Perelman 字面 `h ≤ δ²r` 强（要和后来时刻 `Tn` 的 ρ 比），但由 haccuracy 合同
-（C12-7′c builder cap `δ(u)²ρ(u) < ρ(2u)/(u+1)`）经 recent birth（`RecentCutoffSupply_C11S`）导出，不是独立假设。
-合成 `drvResF_DT_of_engine_FS` / `drvResF_DT_Cg_of_engine_FS` 与消费结论 `hDextJF_of_engine_FS` /
-`hDextJF8_of_engine_FS` 在 `P6HgwResJFEngFS`。无新 binder / Prop。
-生成器 `build-logs/scratch/O-CH11-FSUP/gen/g3_eng.py`。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -29,28 +13,28 @@ open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open ObservedHistory (DepthExtendable)
+open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (DepthExtendable)
 
 theorem drvResF_ThS_of_engine_FS {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {q : CutoffParameters}
-    {records : GC.LongTime.Ch11.CutoffRecords_C11S F q}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
+    {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords_C11S F q}
     {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     {T₀ Qt : ℕ → ℝ} {a₀ : ℝ}
     (hε : 0 < ε) (hε' : ε < 1 / 11)
-    (hC1 : GC.LongTime.Ch11.csHN_CH2.{u} ε ≤ C1) (hC2' : GC.LongTime.Ch11.csHN_CH2.{u} ε ≤ C2)
-    (hCt : GC.LongTime.Ch11.ctHN_CH2.{u} ε ≤ Ctime) (hC2 : 0 ≤ C2)
+    (hC1 : DifferentialGeometry.RicciFlow.LongTime.csHN_CH2.{u} ε ≤ C1) (hC2' : DifferentialGeometry.RicciFlow.LongTime.csHN_CH2.{u} ε ≤ C2)
+    (hCt : DifferentialGeometry.RicciFlow.LongTime.ctHN_CH2.{u} ε ≤ Ctime) (hC2 : 0 ≤ C2)
     (hanti : AntitoneOn q.neckRadius (Ici 0))
-    (hder : GC.LongTime.Ch11.TimeDerivativeSupply_C11E F q.neckRadius Ctime)
-    (hrcs : GC.LongTime.Ch11.RecentCutoffSupply_C11S records)
+    (hder : DifferentialGeometry.RicciFlow.LongTime.TimeDerivativeSupply_C11E F q.neckRadius Ctime)
+    (hrcs : DifferentialGeometry.RicciFlow.LongTime.RecentCutoffSupply_C11S records)
     (hδq : Tendsto q.delta atTop (𝓝 0))
     (hfine : ∀ (D ζ : ℝ) (m : ℕ), 0 < ζ → ∃ T₀ : ℝ, ∀ n, ∃ p : CutoffParameters,
       D ≤ p.modelRadius ∧ p.modelAccuracy ≤ ζ ∧ m ≤ p.modelOrder ∧
@@ -72,7 +56,6 @@ theorem drvResF_ThS_of_engine_FS {P : OrientedThreeStage.{u}} {g : P.Metric}
     hball hdistσ hevF hlt
   have hfin : ∀ n, (K n).time (Fin.last (K n).eventCount) < (K n).horizon := fun n =>
     (hevF n).1.trans (hevF n).2
-  -- Icc → 数值
   have hTno : ∀ k, (Tno k : ℝ) = c k * (Tn k : ℝ) := fun k => by
     have : (Tn k : ℝ) = (Tno k : ℝ) / c k := rfl
     rw [this]; field_simp [(hc k).ne']
@@ -83,7 +66,6 @@ theorem drvResF_ThS_of_engine_FS {P : OrientedThreeStage.{u}} {g : P.Metric}
     rw [hTno k]; exact RetainedCoreHistory.neckRadius_rescale_inv_sq_P6X (hc k) q (Tn k : ℝ)
   have hRρ' : ∀ k, R k ≤ c k * (q.neckRadius (Tno k : ℝ) ^ 2)⁻¹ := fun k => by
     rw [← hρK k]; exact hRρ k
-  -- 单一元组与供给
   have hspec := hnotPackF_spec_FS.{u} hε hε' Ctime
   have hspec5 := Classical.choose_spec (Classical.choose_spec (Classical.choose_spec
     (Classical.choose_spec (Classical.choose_spec (hnotPackExF_FS.{u} hε hε' Ctime)))))
@@ -106,7 +88,7 @@ theorem drvResF_ThS_of_engine_FS {P : OrientedThreeStage.{u}} {g : P.Metric}
       i hi b
   have ha₀K : ∀ n, 0 < a₀ / c n := fun n => div_pos ha₀ (hc n)
   have hslabK := hslabK_of_tds_HND hanti hder ind c hc (fun n => (Tn n : ℝ))
-  obtain ⟨-, hderF0⟩ := GC.LongTime.Ch11.hkernelDtT_of_supply_P6KT hder le_rfl hanti
+  obtain ⟨-, hderF0⟩ := DifferentialGeometry.RicciFlow.LongTime.hkernelDtT_of_supply_P6KT hder le_rfl hanti
     q.neckRadius_pos ind c hc (fun n => (q.neckRadius (c n * (Tn n : ℝ)) ^ 2)⁻¹)
     (fun n => c n * (Tn n : ℝ)) (fun _ => le_rfl)
   have hTc : ∀ n, c n * (Tn n : ℝ) / c n = (Tn n : ℝ) := fun n =>
@@ -227,17 +209,17 @@ theorem drvResF_ThS_of_engine_FS {P : OrientedThreeStage.{u}} {g : P.Metric}
   exact key
 
 theorem drvResF_DT_Cg_ThS_of_engine_FS {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {q : CutoffParameters}
-    {records : GC.LongTime.Ch11.CutoffRecords_C11S F q}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
+    {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords_C11S F q}
     {Cg ε C1 C2 : ℝ} {εb C1b C2b : ℝ} {Ctimeb : ℝ≥0}
     {Ctime : ℝ≥0}
     {T₀ Qt : ℕ → ℝ} {a₀ : ℝ}
     (hεb : 0 < εb) (hεb' : εb < 1 / 11)
-    (hC1 : GC.LongTime.Ch11.csHN_CH2.{u} εb ≤ C1b) (hC2' : GC.LongTime.Ch11.csHN_CH2.{u} εb ≤ C2b)
-    (hCt : GC.LongTime.Ch11.ctHN_CH2.{u} εb ≤ Ctimeb) (hC2 : 0 ≤ C2)
+    (hC1 : DifferentialGeometry.RicciFlow.LongTime.csHN_CH2.{u} εb ≤ C1b) (hC2' : DifferentialGeometry.RicciFlow.LongTime.csHN_CH2.{u} εb ≤ C2b)
+    (hCt : DifferentialGeometry.RicciFlow.LongTime.ctHN_CH2.{u} εb ≤ Ctimeb) (hC2 : 0 ≤ C2)
     (hanti : AntitoneOn q.neckRadius (Ici 0))
-    (hder : GC.LongTime.Ch11.TimeDerivativeSupply_C11E F q.neckRadius Ctime)
-    (hrcs : GC.LongTime.Ch11.RecentCutoffSupply_C11S records)
+    (hder : DifferentialGeometry.RicciFlow.LongTime.TimeDerivativeSupply_C11E F q.neckRadius Ctime)
+    (hrcs : DifferentialGeometry.RicciFlow.LongTime.RecentCutoffSupply_C11S records)
     (hδq : Tendsto q.delta atTop (𝓝 0))
     (hfine : ∀ (D ζ : ℝ) (m : ℕ), 0 < ζ → ∃ T₀ : ℝ, ∀ n, ∃ p : CutoffParameters,
       D ≤ p.modelRadius ∧ p.modelAccuracy ≤ ζ ∧ m ≤ p.modelOrder ∧
@@ -259,7 +241,6 @@ theorem drvResF_DT_Cg_ThS_of_engine_FS {P : OrientedThreeStage.{u}} {g : P.Metri
     hball hdistσ hevF hlt
   have hfin : ∀ n, (K n).time (Fin.last (K n).eventCount) < (K n).horizon := fun n =>
     (hevF n).1.trans (hevF n).2
-  -- Icc → 数值
   have hTno : ∀ k, (Tno k : ℝ) = c k * (Tn k : ℝ) := fun k => by
     have : (Tn k : ℝ) = (Tno k : ℝ) / c k := rfl
     rw [this]; field_simp [(hc k).ne']
@@ -270,7 +251,6 @@ theorem drvResF_DT_Cg_ThS_of_engine_FS {P : OrientedThreeStage.{u}} {g : P.Metri
     rw [hTno k]; exact RetainedCoreHistory.neckRadius_rescale_inv_sq_P6X (hc k) q (Tn k : ℝ)
   have hRρ' : ∀ k, R k ≤ c k * (q.neckRadius (Tno k : ℝ) ^ 2)⁻¹ := fun k => by
     rw [← hρK k]; exact hRρ k
-  -- 单一元组与供给
   have hspec := hnotPackF_spec_FS.{u} hεb hεb' Ctime
   have hspec5 := Classical.choose_spec (Classical.choose_spec (Classical.choose_spec
     (Classical.choose_spec (Classical.choose_spec (hnotPackExF_FS.{u} hεb hεb' Ctime)))))
@@ -293,7 +273,7 @@ theorem drvResF_DT_Cg_ThS_of_engine_FS {P : OrientedThreeStage.{u}} {g : P.Metri
       i hi b
   have ha₀K : ∀ n, 0 < a₀ / c n := fun n => div_pos ha₀ (hc n)
   have hslabK := hslabK_of_tds_HND hanti hder ind c hc (fun n => (Tn n : ℝ))
-  obtain ⟨-, hderF0⟩ := GC.LongTime.Ch11.hkernelDtT_of_supply_P6KT hder le_rfl hanti
+  obtain ⟨-, hderF0⟩ := DifferentialGeometry.RicciFlow.LongTime.hkernelDtT_of_supply_P6KT hder le_rfl hanti
     q.neckRadius_pos ind c hc (fun n => (q.neckRadius (c n * (Tn n : ℝ)) ^ 2)⁻¹)
     (fun n => c n * (Tn n : ℝ)) (fun _ => le_rfl)
   have hTc : ∀ n, c n * (Tn n : ℝ) / c n = (Tn n : ℝ) := fun n =>
@@ -413,4 +393,4 @@ theorem drvResF_DT_Cg_ThS_of_engine_FS {P : OrientedThreeStage.{u}} {g : P.Metri
   rw [hρK n]
   exact key
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

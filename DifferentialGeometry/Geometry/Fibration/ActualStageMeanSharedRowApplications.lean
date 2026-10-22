@@ -1,26 +1,13 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageMeanSharedRow
 import DifferentialGeometry.Geometry.Fibration.ActualStageCloudBudgetInterior
 
-/-!
-# GAF01's stage nearest maps on the shared modulus, on the actual stage clouds, with `N_b`, `c_w`
-
-Consumers of `gaf01_row_nearest_shared_abstract_GAFS4`, bound like `gaf01_row_nearest_mean_GAFS4`:
-
-* `gaf01_row_nearest_shared_GAFS4 K`: `gaf01_row_nearest_mean_GAFS4` with the moduli of the shared
-  modulus (`cfs15_shared_modulus_GAFS4` at `(k_st, K)`) and the extra stage conjunct
-  `Cfs15ModulusAtV2 (gafStageDim st) K (5 / 3) (Ξ st) Γ`; every other conjunct verbatim. GAF02 and
-  FC39's register (fields `Ξ_cfs15`, `Ξ_range`) can take `θ, Ξ` from THIS theorem.
-* `gaf01_row_nearest_shared_budget_GAFS4 K`: the same together with `c_w^b` of
-  `nb_cw_stage_selection_GAFS3` at `b = Ξ_st(Γ)⁻¹` (no further hypothesis): `N_b`, (LM), `c_w`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -33,7 +20,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-- The model metrics of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instMetricNC14SMS_GAFS4 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -43,7 +29,6 @@ local instance instMetricNC14SMS_GAFS4 {X : Type} [MetricSpace X] [ChartedSpace 
       V vs ζ Λz) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instChartedNC14SMS_GAFS4 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -53,7 +38,6 @@ local instance instChartedNC14SMS_GAFS4 {X : Type} [MetricSpace X] [ChartedSpace
       V vs ζ Λz) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instMetricCC14SMS_GAFS4 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -73,13 +57,6 @@ private theorem shared_budget_radius_bound_GAFS4 {ξ sg : ℝ} (hξ : 0 < ξ)
       rw [← mul_div_assoc, mul_assoc, inv_mul_cancel₀ (ne_of_gt hξ), mul_one]
       norm_num
 
-/-- **GAF01 on the shared modulus, actual stage clouds.** For the jet order `K`, the moduli `θ, Ξ`
-such that for every stage `st` and quality `0 < Γ < θ_st` (`0 < Ξ_st(Γ) ≤ 1`,
-`Cfs15ModulusAtV2 k_st K (5/3) Ξ_st Γ` and `Γ((80B + 31)Ξ_st(Γ)⁻¹ + 2) < 1`) there is `c_w ≥ 0`
-with: for packets of the final family in FC07's range, a selection `sel` of preimages over `S̃_st`,
-`0 < Σ ≤ Ξ_st(Γ)/640` and planes of the stage dimension with the (CS) tests at quality `Γ`, a map
-`a` smooth on `Ω = ⋃_{x ∈ S_st} B(x, r_x)` (`r = Σρ ∘ sel`) with, on every `B(x, r_x)`, the value
-and derivative bounds, GAF03's locality and (SMV); and GAF01's choice clause verbatim. -/
 theorem gaf01_row_nearest_shared_GAFS4 (K : ℕ) :
     ∃ (θ : Fin 3 → ℝ) (Ξ : Fin 3 → ℝ → ℝ),
       (∀ st : Fin 3, 0 < θ st ∧ Tendsto (Ξ st) (𝓝[>] 0) (𝓝 0) ∧
@@ -197,12 +174,6 @@ theorem gaf01_row_nearest_shared_GAFS4 (K : ℕ) :
   · exact hin.2.2.2
   · exact hcloud
 
-/-- **The shared stage modulus with `N_b` and `c_w` at GAF01's buffer.** The moduli `θ, Ξ` of
-`gaf01_row_nearest_shared_GAFS4 K` and `c_w^b` of `nb_cw_stage_selection_GAFS3` (chosen before the
-family) such that for every stage `st` and `0 < Γ < θ_st`: everything of
-`gaf01_row_nearest_shared_GAFS4 K` and, on the same data, for every finite selection `I ⊆ S_st` with
-disjoint balls `B(i, r_i)`: `|J| ≤ N_b = ⌈(1 + 2·(5/3)·165·b)^{k_st}⌉` and (LM) at `b = Ξ_st(Γ)⁻¹`,
-and under the tube inclusion `Σ_i ‖Dw_i‖ ≤ c_w^b(st, b) / r_x`; GAF01's choice clause verbatim. -/
 theorem gaf01_row_nearest_shared_budget_GAFS4 (K : ℕ) :
     ∃ (θ : Fin 3 → ℝ) (Ξ : Fin 3 → ℝ → ℝ) (cwb : Fin 3 → ℝ → ℝ),
       (∀ st : Fin 3, 0 < θ st ∧ Tendsto (Ξ st) (𝓝[>] 0) (𝓝 0) ∧

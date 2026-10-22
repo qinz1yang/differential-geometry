@@ -1,40 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.SimultaneousEdgeAnalyticData
 import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimChartApplications
 
-/-!
-# The slim half of LPA04/LPA06: an LC85 slim chart at every slim centre on the edge tail
-
-Blueprint `master207A.tex`, LPA04 (A:30447–30546: "LC85/LFR20 hold at every slim one-stratum
-point"; step 5: "choose `β₁` smaller than … LFR20's slim threshold for these same data. An actual
-slim factor has diameter `< 1000Δ`, so LFR20 applies with its fixed weak inequality") and LPA06
-(A:30586–30616: "on a slim covering ball LFR20's value estimate gives `|η| < 2Δ < 8·10⁵Δ`. Hence
-the cutoffs equal one there, and both balls lie inside the respective proper bundle domain"; slim
-cutoffs are supported in `B(p_i, 2·10⁶ r_i)`).
-
-* `exists_slimChart_at_centre`: LFR19 + LFR20 (`exists_slimChart`, F7-LFR20b) in the standing
-  convention: in the normalization `(ρ⁻¹ d, ρ⁻² g)` of a closed manifold with an aligned metric, a
-  normalized `(1, β)`-splitting with slim factor of diameter `≤ 10³Δ` and `sec ≥ -(β/ρ)²` on
-  `B(p, β⁻¹ρ)` carries an LC85 `SlimChart`; its proper slab domain and cutoff plateau contain the
-  covering ball `B(p, 2Δρ)` (where `|η| < 3Δ`), and the cutoff is supported in the slab and in
-  `B(p, 2·10⁶Δρ)`.
-* `eventually_simultaneous_local_cover_with_slim_and_edge_packets`: the parameter chain of
-  `eventually_edge_coordinates_with_analytic_data` (G5's chain + (LPA.1)) with one slim quality
-  `0 < σs ≤ 1/100` fixed first and LFR20's threshold folded into `b₀`. On ONE tail and ONE
-  scale `ρ`: LPA01's analytic data at every point; the finite slim family `Js` (slim one-stratum
-  centres, `Δρ/3`-disjoint, covering every slim point, multiplicity bound) with a slim chart at
-  EVERY `j ∈ Js` for the SAME `ρ`; and the edge family `Je` with ONE smoothing `F` and an actual
-  coordinate `f` at every edge centre, as in `eventually_edge_coordinates_with_analytic_data`.
-
-NOT supplied (LFR20 item 2's "connected fiber, smoothly `S²` or `T²`" and item 3's finite product
-`ℝ × Z` with its embedding): they are left out, not assumed. The fibre type exists only in SEQUENCE
-form (`eventually_nonempty_slimPacket`, `LocalExport/SlimPacketApplications`): it needs, for one
-fixed sequence of pointed slim charts, LFR14's limit data `(N, G, oN, j, Φ)` with the splitting
-coordinates converging (`hU`), and it is stated for manifolds modelled on `𝓘(ℝ, ℝ³)`. On this tail
-the slim centres are many per index and vary with the index, so the uniform THRESHOLD form is needed
-(for `β < β₀` every slim chart of a noncollapsed, derivative-bounded, oriented manifold is a
-`SlimPacket`); it waits for the LFR16 row and LFR14's compactness at slim points.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -45,7 +11,7 @@ open DifferentialGeometry.Topology.Ehresmann
 open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
-open GC.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
+open DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Topology
@@ -64,8 +30,6 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-/-- **An LC85 slim chart at a slim centre, in the standing convention.** See the module
-docstring. -/
 theorem exists_slimChart_at_centre {Δ σs : ℝ} (hΔ : 1 ≤ Δ) (hσs : 0 < σs) (hσs1 : σs ≤ 1 / 100) :
     ∃ β₀ : ℝ, 0 < β₀ ∧ ∀ β : ℝ, 0 < β → β < β₀ →
     ∀ (M : Type u) [m : MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [CompactSpace M]
@@ -112,7 +76,6 @@ theorem exists_slimChart_at_centre {Δ σs : ℝ} (hΔ : 1 ≤ Δ) (hσs : 0 < �
   have hRi : 0 < R⁻¹ := inv_pos.mpr hR
   have hK : ((Real.toNNReal (1 + σs) : NNReal) : ℝ) = 1 + σs :=
     Real.coe_toNNReal _ (add_pos zero_lt_one hσs).le
-  -- an original-metric ball of radius `kΔR` is the normalized ball of radius `kΔ`
   have hball : ∀ k : ℝ, ∀ x ∈ @ball M m.toPseudoMetricSpace p (k * (Δ * R)),
       R⁻¹ * @dist M m.toDist x p < k * Δ := by
     intro k x hx
@@ -146,7 +109,6 @@ theorem exists_slimChart_at_centre {Δ σs : ℝ} (hΔ : 1 ≤ Δ) (hσs : 0 < �
     rw [inv_mul_le_iff₀ hR] at hxd'
     nlinarith only [hxd', mul_pos hΔ0 hR]
 
-/-- **The slim and edge halves of LPA04/LPA06 on ONE tail.** See the module docstring. -/
 theorem eventually_simultaneous_local_cover_with_slim_and_edge_packets
     (hdim : Module.finrank ℝ E = 3) {σs : ℝ} (hσs : 0 < σs) (hσs1 : σs ≤ 1 / 100) :
     ∃ a₂ : ℝ, 0 < a₂ ∧ ∀ γ : ℝ, 0 < γ → γ < 1 / 10 → ∃ β₀ : ℝ, 0 < β₀ ∧ β₀ ≤ a₂ ∧

@@ -15,48 +15,17 @@ import DifferentialGeometry.Topology.Manifold.OneManifold.CircleClassification
 import DifferentialGeometry.Topology.Manifold.MFDeriv.Interior
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabUniquenessProof
 
-/-!
-# Decomposition of the core of a Morse base
-
-Lane MD3 of the P1 Morse-decomposition plan. The interior of a compact surface `B` is a
-boundaryless manifold `Ambient B` modelled on `ℝ²`. A compact component `K` of a regular slab
-`f⁻¹ [a, b]` with `0 < a` is the whole slab of the restriction of `f` to an open set
-`N' ⊆ Ambient B` (`componentOpens`), so the slab lemmas of `SaddleSlabUniqueness.lean` apply to
-it; with its slab charts translated so that no chart sends its centre to `0` (`shiftAtlas`), its
-inclusion into the core `D.core` of Morse data `D` is a smooth embedding
-(`isSmoothEmbedding_pieceToCore`). Nondegeneracy and index of critical points pass from `B` to
-`N'` (`isNondegenerateCriticalPointAt_piece_iff`, `chartHessianAt_piece_eq`).
-
-Pieces (`SlabPiece`: a model planar base, a diffeomorphism onto `K`, and the level of each
-boundary circle): a component without critical points is an annulus
-(`nonempty_slabPiece_of_regular`, by the classification of compact connected one-manifolds), a
-component containing an extremum is the disc of `D.thin` (`nonempty_slabPiece_of_extremum`), and
-a component containing a saddle whose lower or upper level is disconnected is the pants
-(`nonempty_slabPiece_of_saddle`, by lane MD2's slab uniqueness). Every boundary circle of a piece
-is a whole component of its level set (`range_pieceGamma`).
-
-Assembly: cuts are MD1's level bicollars at the levels `1, …, m - 1`, shrunk by a common factor
-and viewed in the core (`coreCut`); same-level bicollars meet only along common flow lines by ODE
-uniqueness (`eq_of_bicollar_eq`). The collars of every piece are replaced by halves of these
-bicollars (`halfCollar`, `matchDiffeo`, `exists_recollared_of_data`); the bottom circles use the
-unshrunk level-`0` bicollars. `exists_planarDecomposition_of_pieces` builds the planar
-decomposition of `D.core` with the frozen collar clause, given `D.κ < D.level 1 - D.level 0` and
-a piece for every slab component, and `exists_planarDecomposition_core_of_gap` discharges the
-pieces when every saddle component has a disconnected lower or upper level. Shrinking `κ`
-(`withKappa`) gives the gap for free: `exists_planarDecomposition_core_of_shrink`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 open Set Function TopologicalSpace Topology Metric
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open DifferentialGeometry.Topology.Morse
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert.CoreDecomposition
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.CoreDecomposition
 
 abbrev E2 := EuclideanSpace ℝ (Fin 2)
 
@@ -2610,7 +2579,7 @@ theorem exists_recollared_piece (i : Fin D.m) {x₀ : Ambient B}
       Manifold.IsSmoothEmbedding (SurfaceModel.model Q.surface.kind)
         (SurfaceModel.model D.core.kind) ∞ ι ∧
       (∀ l, ∃ σ : Circle ≃ₘ⟮𝓡 1, 𝓡 1⟯ Circle, ∀ t s (hs : 0 ≤ s), s < 1 →
-        (ι (Q.collar l (t, halfPoint s hs))).val = c l (σ t, ε l * s)) ∧
+        (ι (Q.collar l (t, halfSpacePoint s hs))).val = c l (σ t, ε l * s)) ∧
       (∀ x, (ι x).val ∈ connectedComponentIn
         (D.f ⁻¹' Icc (D.level i.castSucc) (D.level i.succ)) (ambientVal x₀)) ∧
       (∀ y ∈ connectedComponentIn (D.f ⁻¹' Icc (D.level i.castSucc) (D.level i.succ))
@@ -2656,10 +2625,10 @@ theorem exists_recollared_piece (i : Fin D.m) {x₀ : Ambient B}
   let ι := pieceToCore D hab hreg x₀ ha
   refine ⟨Q, ι, isSmoothEmbedding_pieceToCore D hab hreg x₀ ha, fun l => ⟨σ l, ?_⟩, ?_, ?_, ?_, ?_⟩
   · intro t s hs hs1
-    change opensVal _ (col l (t, halfPoint s hs)).val = c l (σ l t, ε l * s)
+    change opensVal _ (col l (t, halfSpacePoint s hs)).val = c l (σ l t, ε l * s)
     rw [hcolval l]
-    have hc : collarClamp (t, halfPoint s hs) = s := by
-      rw [collarClamp_of_mem (show (t, halfPoint s hs) ∈ circleCollarSource from hs1)]
+    have hc : collarClamp (t, halfSpacePoint s hs) = s := by
+      rw [collarClamp_of_mem (show (t, halfSpacePoint s hs) ∈ circleCollarSource from hs1)]
       rfl
     rw [hc]
   · intro x
@@ -3102,7 +3071,7 @@ theorem exists_recollared_of_data (i : Fin D.m) {x₀ : Ambient B}
       Manifold.IsSmoothEmbedding (SurfaceModel.model Q.surface.kind)
         (SurfaceModel.model D.core.kind) ∞ ι ∧
       (∀ l, ∃ σ : Circle ≃ₘ⟮𝓡 1, 𝓡 1⟯ Circle, ∀ t s (hs : 0 ≤ s), s < 1 →
-        (ι (Q.collar l (t, halfPoint s hs))).val =
+        (ι (Q.collar l (t, halfSpacePoint s hs))).val =
           U l (σ t, lam' l * ((if sp'.lev l then -1 else 1) * s))) ∧
       (∀ x, (ι x).val ∈ connectedComponentIn
         (D.f ⁻¹' Icc (D.level i.castSucc) (D.level i.succ)) (ambientVal x₀)) ∧
@@ -3278,7 +3247,7 @@ theorem exists_planarDecomposition_of_pieces (hgap : D.κ < D.level 1 - D.level 
     ∃ P : PlanarDecomposition D.core,
       ∀ j l, (∀ c b, P.cutSide c b ≠ ⟨j, l⟩) → ∃ (x₀ : B.Carrier) (hx₀ : D.f x₀ = D.level 0)
         (σ : Circle ≃ₘ⟮𝓡 1, 𝓡 1⟯ Circle), ∀ t s (hs : 0 ≤ s), s < 1 →
-          (P.inclusion j ((P.piece j).collar l (t, halfPoint s hs))).val =
+          (P.inclusion j ((P.piece j).collar l (t, halfSpacePoint s hs))).val =
             Classical.choose (D.exists_levelBicollar 0 hx₀) (σ t, s) := by
   classical
   obtain ⟨lam, hlam0, hlam1, hlamb, hlamg⟩ := exists_shrink_factor D hgap
@@ -3566,7 +3535,7 @@ theorem exists_planarDecomposition_of_pieces (hgap : D.κ < D.level 1 - D.level 
           simp only [hl, ↓reduceIte, neg_one_mul] at h
           apply Subtype.ext
           change (ι (below (eC k)).1 ((Q (below (eC k)).1).collar (below (eC k)).2
-            (t, halfPoint s hs))).val = (cut k (σ t, -s)).val
+            (t, halfSpacePoint s hs))).val = (cut k (σ t, -s)).val
           rw [h, hcutval (σ t) (-s) (by linarith only [hs1])
             (by linarith only [hs])]
         · obtain ⟨σ, hσ⟩ := hιc (eC k).1.1 (eC k).1.2
@@ -3585,7 +3554,7 @@ theorem exists_planarDecomposition_of_pieces (hgap : D.κ < D.level 1 - D.level 
           simp only [hl, Bool.false_eq_true, ↓reduceIte, one_mul] at h
           apply Subtype.ext
           change (ι (eC k).1.1 ((Q (eC k).1.1).collar (eC k).1.2
-            (t, halfPoint s hs))).val = (cut k (σ t, s)).val
+            (t, halfSpacePoint s hs))).val = (cut k (σ t, s)).val
           rw [h, hcutval (σ t) s (by linarith only [hs]) hs1]
       boundary_side := by
         intro j l hns t
@@ -3734,7 +3703,7 @@ theorem exists_planarDecomposition_core_of_gap (hgap : D.κ < D.level 1 - D.leve
     ∃ P : PlanarDecomposition D.core,
       ∀ j l, (∀ c b, P.cutSide c b ≠ ⟨j, l⟩) → ∃ (x₀ : B.Carrier) (hx₀ : D.f x₀ = D.level 0)
         (σ : Circle ≃ₘ⟮𝓡 1, 𝓡 1⟯ Circle), ∀ t s (hs : 0 ≤ s), s < 1 →
-          (P.inclusion j ((P.piece j).collar l (t, halfPoint s hs))).val =
+          (P.inclusion j ((P.piece j).collar l (t, halfSpacePoint s hs))).val =
             Classical.choose (D.exists_levelBicollar 0 hx₀) (σ t, s) :=
   exists_planarDecomposition_of_pieces D
     (fun i x₀ hx₀ => Classical.choice (nonempty_slabPiece D h11 i x₀ hx₀)) hgap
@@ -3767,7 +3736,7 @@ theorem exists_planarDecomposition_core_of_shrink (D : BaseMorseData B)
         ∀ j l, (∀ c b, P.cutSide c b ≠ ⟨j, l⟩) →
           ∃ (x₀ : B.Carrier) (hx₀ : D'.f x₀ = D'.level 0)
             (σ : Circle ≃ₘ⟮𝓡 1, 𝓡 1⟯ Circle), ∀ t s (hs : 0 ≤ s), s < 1 →
-              (P.inclusion j ((P.piece j).collar l (t, halfPoint s hs))).val =
+              (P.inclusion j ((P.piece j).collar l (t, halfSpacePoint s hs))).val =
                 Classical.choose (D'.exists_levelBicollar 0 hx₀) (σ t, s) := by
   have hm : 0 < D.m := by
     obtain ⟨x, hx⟩ := D.exists_level_zero_lt
@@ -3793,4 +3762,4 @@ theorem exists_planarDecomposition_core_of_shrink (D : BaseMorseData B)
 
 end Kappa
 
-end GC.Seifert.CoreDecomposition
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.CoreDecomposition

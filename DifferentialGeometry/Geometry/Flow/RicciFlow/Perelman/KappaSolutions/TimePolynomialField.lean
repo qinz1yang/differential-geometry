@@ -2,11 +2,10 @@ import DifferentialGeometry.Tensor.RSTensor.Coordinates.Derivative
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CurvatureTimePolynomialEvolution
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.PolynomialField
 
-
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open DifferentialGeometry.Tensor.Coordinates
 open Bundle Manifold Filter Set
@@ -21,7 +20,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 private local instance timeFieldC1 : IsManifold I 1 M :=
   IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide)
-
 
 private def timePolynomialChartValues
     (g : ℝ → SmoothRiemannianMetric I M)
@@ -68,7 +66,6 @@ private theorem timePolynomialValues_eq_chartValues
     simp only [curvatureTimePolynomialValues, timePolynomialChartValues,
       component0S_apply, chartBasisFamily_apply]
 
-
 theorem exists_time_polynomial_field
     (g : ℝ → SmoothRiemannianMetric I M)
     (A : ℕ → ℝ → Tensor0SField (I := I) (M := M) (n := ∞) 4) (t : ℝ) (r : ℕ)
@@ -99,4 +96,4 @@ theorem exists_time_polynomial_field
   rw [timePolynomialValues_eq_chartValues g A t x₀ hx] at h
   simpa only [component0S_apply, chartBasisFamily_apply, chartBasisVecFiber, b, e] using h
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

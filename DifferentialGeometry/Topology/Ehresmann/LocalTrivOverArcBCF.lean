@@ -2,22 +2,6 @@ import DifferentialGeometry.Topology.Ehresmann.BundleOverArcBCF
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 
-/-!
-# Circle charts over an arc glue to an annulus parametrization (lane S-BCF03b)
-
-Assembly kernel of `annulus_param` of `EmbeddedFacePartition_BCF` (BCF03 G7, P6), on top of the
-arc kernel of G21 (`exists_bundle_trivialization_over_arc_BCF`):
-
-* `circleSphereHomeomorph_BCF`: `Circle ≃ₜ Metric.sphere (0 : ℝ²) 1`;
-* `exists_localTriv_over_arc_BCF`: over a continuous injective arc `a : [0, 1] → Bs`, a family of
-  local product charts `φ : E × Q → Wt` over topological embeddings `σ : E → H` (with
-  `range σ = Bs ∩ O`) gives the local trivializations `τ (z, s) = φ (σ⁻¹ (a s), z)` demanded by
-  `hloc` of the arc kernel;
-* `exists_annulus_param_BCF`: the resulting parametrization `e : S¹ × [0, 1] → Wt`: continuous,
-  injective, `range e = X ∩ f⁻¹(a [0, 1])`, `f (e (z, s)) = a s`, and the end circles
-  `e '' {s = 0} = X ∩ f⁻¹{a 0}`, `e '' {s = 1} = X ∩ f⁻¹{a 1}` are the WHOLE fibres over the ends.
--/
-
 set_option autoImplicit false
 
 open Set Function Topology
@@ -26,8 +10,6 @@ noncomputable section
 
 namespace DifferentialGeometry.Topology
 
-/-- The standard homeomorphism between the unit circle of `ℂ` (`Circle`) and the unit sphere of
-the Euclidean plane. -/
 def circleSphereHomeomorph_BCF : Circle ≃ₜ Metric.sphere (0 : EuclideanSpace ℝ (Fin 2)) 1 :=
   Complex.orthonormalBasisOneI.repr.toHomeomorph.subtype fun z => by
     change z ∈ Metric.sphere (0 : ℂ) 1 ↔ Complex.orthonormalBasisOneI.repr z ∈ Metric.sphere 0 1
@@ -39,7 +21,6 @@ section Arc
 variable {E Q Wt H : Type*} [TopologicalSpace E] [TopologicalSpace Q] [TopologicalSpace Wt]
   [TopologicalSpace H] {X : Set Wt} {f : Wt → H} {Bs : Set H} {a : ℝ → H}
 
-/-- **Local trivializations of a family of product charts over an injective arc.** -/
 theorem exists_localTriv_over_arc_BCF (ha : ContinuousOn a (Icc 0 1)) (hai : InjOn a (Icc 0 1))
     (haB : a '' Icc 0 1 ⊆ Bs)
     (hchart : ∀ y ∈ a '' Icc 0 1, ∃ (σ : E → H) (φ : E × Q → Wt) (O : Set H) (x₀ : E),
@@ -108,7 +89,6 @@ theorem exists_localTriv_over_arc_BCF (ha : ContinuousOn a (Icc 0 1)) (hai : Inj
 
 variable [CompactSpace Q] [Nonempty Q] [T2Space Wt]
 
-/-- **The annulus parametrization over an arc of the base** (kernel of `annulus_param`). -/
 theorem exists_annulus_param_BCF (ha : ContinuousOn a (Icc 0 1)) (hai : InjOn a (Icc 0 1))
     (haB : a '' Icc 0 1 ⊆ Bs)
     (hchart : ∀ y ∈ a '' Icc 0 1, ∃ (σ : E → H) (φ : E × Q → Wt) (O : Set H) (x₀ : E),

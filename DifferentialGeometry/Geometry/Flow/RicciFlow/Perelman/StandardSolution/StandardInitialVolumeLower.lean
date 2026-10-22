@@ -16,12 +16,12 @@ open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
-open DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Perelman
 open DifferentialGeometry.Geometry.Riemannian
 open scoped ContDiff Manifold Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 
@@ -37,7 +37,7 @@ theorem standard_initial_ball_volume_lower :
           riemannianVolumeMeasure (I := 𝓡 3) (M := E3) (S.metric 0)
             {y | riemannianEDistOf (S.metric 0) p y < ENNReal.ofReal r} := by
   let : NeZero (Module.finrank ℝ E3) := ⟨by simp⟩
-  let g := DifferentialGeometry.PDE.RicciFlow.StandardCap.metric
+  let g := DifferentialGeometry.RicciFlow.StandardCap.metric
   let : RiemannianBundle (fun x : E3 ↦ TangentSpace (𝓡 3) x) :=
     ⟨g.toRiemannianMetric⟩
   let : IsContinuousRiemannianBundle E3 (fun x : E3 ↦ TangentSpace (𝓡 3) x) :=
@@ -45,16 +45,16 @@ theorem standard_initial_ball_volume_lower :
   let metricSpace : EMetricSpace E3 := EMetricSpace.ofRiemannianMetric (𝓡 3) E3
   let : PseudoEMetricSpace E3 := metricSpace.toPseudoEMetricSpace
   let : @CompleteSpace E3 metricSpace.toUniformSpace :=
-    DifferentialGeometry.PDE.RicciFlow.StandardCap.metric_complete.complete
+    DifferentialGeometry.RicciFlow.StandardCap.metric_complete.complete
   have hnorm : ∀ (p : E3) (v : TangentSpace (𝓡 3) p),
       ‖v‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner p v v)) := by
     intro p v
     rw [← ofReal_norm, norm_eq_sqrt_real_inner]
     rfl
   obtain ⟨K, hK, hcurv⟩ :=
-    DifferentialGeometry.PDE.RicciFlow.StandardCap.exists_pos_bound_iterCov_metricRm04 0
+    DifferentialGeometry.RicciFlow.StandardCap.exists_pos_bound_iterCov_metricRm04 0
   obtain ⟨c, hc, hinj⟩ :=
-    DifferentialGeometry.PDE.RicciFlow.StandardCap.exists_pos_le_intrinsicInjectivityRadius
+    DifferentialGeometry.RicciFlow.StandardCap.exists_pos_le_intrinsicInjectivityRadius
   have hRm : ∀ p : E3, Real.sqrt (normSq0S g p 4 (metricRm04At g p)) ≤ K :=
     fun p ↦ hcurv p
   have hInj : ∀ p : E3, ENNReal.ofReal c ≤ intrinsicInjRadius g hnorm p := hinj
@@ -74,12 +74,12 @@ theorem standard_uniform_initial_reducedVolume_lower (H : ℝ) (hH : 0 < H) :
     Nonempty StandardSolution ∧ ∃ v : ℝ, 0 < v ∧
       ∀ S : StandardSolution, ∀ T : ℝ, T ∈ S.val.domain → 0 < T → T ≤ H →
         ∀ x : E3, ENNReal.ofReal v ≤
-          DifferentialGeometry.PDE.RicciFlow.redVolume S.val.toSolutionOn T x T := by
+          DifferentialGeometry.RicciFlow.redVolume S.val.toSolutionOn T x T := by
   let : NeZero (Module.finrank ℝ E3) := ⟨by simp⟩
   obtain ⟨K, hK, hinit⟩ :=
-    DifferentialGeometry.PDE.RicciFlow.StandardCap.exists_pos_bound_iterCov_metricRm04 0
+    DifferentialGeometry.RicciFlow.StandardCap.exists_pos_bound_iterCov_metricRm04 0
   obtain ⟨c, hc, hinj⟩ :=
-    DifferentialGeometry.PDE.RicciFlow.StandardCap.exists_pos_le_intrinsicInjectivityRadius
+    DifferentialGeometry.RicciFlow.StandardCap.exists_pos_le_intrinsicInjectivityRadius
   refine ⟨standard_solution_nonempty, initialReducedVolumeLowerCoeff 3 H K c,
     initialReducedVolumeLowerCoeff_pos 3 H K c hH hK hc, ?_⟩
   intro S T hTmem hT hTH x
@@ -111,6 +111,6 @@ theorem standard_uniform_initial_reducedVolume_lower (H : ℝ) (hH : 0 < H) :
     S.val.isSolutionOn T hT hTH hcomplete hslab hreg hb hi hInj x
   simpa only [finrank_euclideanSpace, Fintype.card_fin] using h
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end

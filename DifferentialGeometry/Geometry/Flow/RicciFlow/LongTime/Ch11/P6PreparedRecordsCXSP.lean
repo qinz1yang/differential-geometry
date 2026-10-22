@@ -3,30 +3,21 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.A12OfNarrowTup
 
 set_option autoImplicit false
 
-/-!
-# CX-SPINE G21：任意 prepared chain 的同源实际 records
-
-保留生产者选择的 params；它的 model 字段来自 pBase。用户 q 仅用于在非负时间
-识别 delta/neckRadius，不把 q 的其余字段假定等于实际记录参数。
-同 tower 的 RawSurgery 因 proof irrelevance 相等，故是原 F 上的同一批 records。
--/
-
 noncomputable section
 
 open Set Filter DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open GC.GeneralFlow
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery
 open scoped Manifold ContDiff Topology
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- 同一 F 上的 actual records、model 识别、canonical windows 与 recent decay。 -/
 theorem exists_records_of_prepared_chain_CXSP
     {P : OrientedThreeStage.{u}} {g : P.Metric}
     {pBase : CutoffParameters} {Γ : ClosedBirthConstants}
-    (S : PreparedSpatialChain pBase Γ P g) (F : GC.Interface.RawSurgery P g)
+    (S : PreparedSpatialChain pBase Γ P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (hTower : F.tower = S.tower) (q : CutoffParameters)
     (hdiag : ∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
       q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) :
@@ -62,4 +53,4 @@ theorem exists_records_of_prepared_chain_CXSP
   have hnr : params.neckRadius t = (chainDiagonal_C11A S).neckRadius t := hp.2.1
   exact ⟨hδ.trans (hdiag t ht).1.symm, hnr.trans (hdiag t ht).2.symm⟩
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

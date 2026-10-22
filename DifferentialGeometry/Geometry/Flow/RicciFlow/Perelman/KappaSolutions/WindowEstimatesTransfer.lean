@@ -6,7 +6,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Filter
 open DifferentialGeometry.CheegerGromovCompactness
@@ -140,4 +140,4 @@ theorem exists_strictMono_forall_shift_windowConverges_of_finiteArcEstimates
     (finiteArcWindowCompactnessInput_of_finiteArcEstimates X hT hfrontier hes hinj)
     (fun _ _ ψ _ hψ hconv => ⟨(Classical.choice hconv).compSubseq ψ hψ⟩)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

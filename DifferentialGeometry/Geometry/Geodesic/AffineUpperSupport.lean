@@ -1,7 +1,6 @@
 import DifferentialGeometry.Geometry.Geodesic.ChartAcceleration
 import DifferentialGeometry.Analysis.Calculus.UpperSupport.AffineComparison
 
-
 noncomputable section
 
 open Filter Manifold Set

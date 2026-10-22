@@ -3,28 +3,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightEd
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalPacketsProducer
 import DifferentialGeometry.Geometry.Fibration.ActualGlobalBlockMap
 
-/-!
-# The actual edge cutoffs of the revised edge family `edgeB` on a complete carrier (BAUG-A, G2)
-
-Draft 61 §2.2 (P0-A: every boundary construction consumes `edgeB`): the weak-edge block (WB) reads
-`Σ_{i ∈ I_e^B} ζ_i^B`, the actual LC87 edge cutoffs of the REVISED edge charts. The closed cutoff
-`EdgeFamily.cutoff` is defined on a compact carrier; here the same formula
-`ζ_j = Φ(η_j/Δ) ψ(F/(Δρ))` (extended by zero off the normalized chart ball `B(j, 100Δ)`) on an
-`EdgeFamilyOn` over a complete carrier, with the closed proofs re-run (only `complete_of_compact`
-is replaced by the carrier's completeness):
-
-* `EdgeFamilyOn.coord_BAUGA` (`= coord_BCG1` at centres, `0` elsewhere),
-  `EdgeFamilyOn.cutoff_BAUGA`;
-* `contMDiffOn_coord_BAUGA`, `cutoff_eq_formula_BAUGA`, `contMDiffAt_height_of_collar_BAUGA`
-  (`F/ρ` smooth near collar points, LFR38), `contMDiff_cutoff_of_margin_BAUGA`,
-  `mem_of_cutoff_ne_zero_BAUGA`, `cutoff_mem_Icc_BAUGA`;
-* on `LocalPacketsOnB` (the composite `edgeB_coarse`): `LocalPacketsOnB.exists_edgeB_link_BAUGA`
-  (LC87 packet (iv) for `edgeB`) and `LocalPacketsOnB.tsupport_edgeB_cutoff_subset_BAUGA`
-  (FC18 (ii):
-  `tsupport ζ_j^B ⊆ B̄(j, 14Δρ(j)) ⊆ B(j, 100Δρ(j))` — the zero-extension margin, unconditional);
-* consumer `LocalPacketsOnB.contMDiff_edgeB_cutoff_BAUGA`: every actual `edgeB` cutoff is smooth.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -32,7 +10,7 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Analysis
 
@@ -56,8 +34,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
 namespace EdgeFamilyOn
 
 open Classical in
-/-- The tangential coordinate `η_j` of the edge chart at `j` (`coord_BCG1` at a centre, zero off
-the centres). -/
 def coord_BAUGA (F : EdgeFamilyOn X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc U₁ U₂) (j : X) :
     X → ℝ :=
   if hj : j ∈ F.centres then F.coord_BCG1 j hj else 0
@@ -68,8 +44,6 @@ theorem coord_BAUGA_of_mem (F : EdgeFamilyOn X g hmetric ρ hρ β Δ σc μ b s
   rw [dite_eq_left hj]
 
 open Classical in
-/-- The actual edge cutoff `Φ(η_j/Δ) ψ(F/(Δρ))` of the chart at `j` (normalized at `j`, extended
-by zero off the normalized chart ball `B(j, 100Δ)`; zero off the centres). -/
 def cutoff_BAUGA (F : EdgeFamilyOn X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc U₁ U₂) (j : X) :
     X → ℝ :=
   if hj : j ∈ F.centres then
@@ -91,7 +65,6 @@ def cutoff_BAUGA (F : EdgeFamilyOn X g hmetric ρ hρ β Δ σc μ b s b' s' ε 
 
 variable (F : EdgeFamilyOn X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc U₁ U₂)
 
-/-- The actual edge coordinate is smooth on the physical chart ball `B(j, 100Δρ(j))`. -/
 theorem contMDiffOn_coord_BAUGA {j : X} (hj : j ∈ F.centres) :
     ContMDiffOn 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ (F.coord_BAUGA j) (ball j (100 * Δ * ρ j)) := by
   have hc := F.chart_center j hj
@@ -115,7 +88,6 @@ theorem contMDiffOn_coord_BAUGA {j : X} (hj : j ∈ F.centres) :
   rw [hc']
   exact hsub x hx
 
-/-- On the physical chart ball the actual edge cutoff is its formula `f(η_j/Δ) · g(F/(ρΔ))`. -/
 theorem cutoff_eq_formula_BAUGA {j : X} (hj : j ∈ F.centres) {x : X}
     (hx : x ∈ ball j (100 * Δ * ρ j)) :
     F.cutoff_BAUGA j x = edgeCoordinateProfile (F.coord_BAUGA j x / Δ) *
@@ -152,8 +124,6 @@ theorem cutoff_eq_formula_BAUGA {j : X} (hj : j ∈ F.centres) {x : X}
   rw [Subtype.val_injective.extend_apply]
   simp only [hq]
 
-/-- The actual normalized height `F/ρ` is smooth near every collar point of a revised edge chart
-(LFR38's collar recorded in `EdgeChart.collar`). -/
 theorem contMDiffAt_height_of_collar_BAUGA {j : X} (hj : j ∈ F.centres) {x : X}
     (hx : x ∈ ball j (100 * Δ * ρ j)) (hcoord : |F.coord_BAUGA j x| ≤ 10 * Δ)
     (h1 : Δ / 10 ≤ F.smoothing x / ρ x) (h2 : F.smoothing x / ρ x ≤ 10 * Δ) :
@@ -195,8 +165,6 @@ theorem contMDiffAt_height_of_collar_BAUGA {j : X} (hj : j ∈ F.centres) {x : X
   change Fs y / ρ y = Fs y / ρ j / (ρ y / ρ j)
   exact (hq y).symm
 
-/-- Where an actual `edgeB` cutoff is nonzero: `x` lies in the normalized chart ball `B(j, 100Δ)`,
-`|η_j(x)| < 9Δ` and `F(x)/ρ(x) < 9Δ`. -/
 theorem mem_of_cutoff_ne_zero_BAUGA (hΔ : 0 < Δ) {j x : X} (h : F.cutoff_BAUGA j x ≠ 0) :
     j ∈ F.centres ∧ (ρ j)⁻¹ * dist x j < 100 * Δ ∧ |F.coord_BAUGA j x| < 9 * Δ ∧
       F.smoothing x / ρ x < 9 * Δ := by
@@ -268,7 +236,6 @@ theorem mem_of_cutoff_ne_zero_BAUGA (hΔ : 0 < Δ) {j x : X} (h : F.cutoff_BAUGA
     rw [le_div_iff₀ hΔ]
     linarith
 
-/-- An actual `edgeB` cutoff vanishes outside the physical chart ball `B(j, 100Δρ(j))`. -/
 theorem cutoff_eq_zero_of_notMem_ball_BAUGA (hΔ : 0 < Δ) {j x : X}
     (hx : x ∉ ball j (100 * Δ * ρ j)) : F.cutoff_BAUGA j x = 0 := by
   by_contra h
@@ -278,7 +245,6 @@ theorem cutoff_eq_zero_of_notMem_ball_BAUGA (hΔ : 0 < Δ) {j x : X}
   rw [mem_ball]
   linarith
 
-/-- The actual `edgeB` cutoffs take values in `[0, 1]`. -/
 theorem cutoff_mem_Icc_BAUGA (hΔ : 0 < Δ) (j x : X) : F.cutoff_BAUGA j x ∈ Icc (0 : ℝ) 1 := by
   by_cases h : F.cutoff_BAUGA j x = 0
   · rw [h]
@@ -295,8 +261,6 @@ theorem cutoff_mem_Icc_BAUGA (hΔ : 0 < Δ) (j x : X) : F.cutoff_BAUGA j x ∈ I
     descendingIntervalProfile 8 9 (F.smoothing x / ρ x / Δ) ∈ Icc (0 : ℝ) 1
   constructor <;> nlinarith [h1.1, h1.2, h2.1, h2.2]
 
-/-- **The actual `edgeB` cutoff is smooth** once its closed support lies in the OPEN chart ball
-`B(j, 100Δρ(j))`; the height factor is smooth through the collar charts where it varies. -/
 theorem contMDiff_cutoff_of_margin_BAUGA (hΔ : 0 < Δ) (hρc : Continuous ρ) {j : X}
     (hm : tsupport (F.cutoff_BAUGA j) ⊆ ball j (100 * Δ * ρ j)) :
     ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ (F.cutoff_BAUGA j) := by
@@ -387,8 +351,6 @@ namespace LocalPacketsOnB
 variable (F : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
   V vs U₁ U₂ Ue₁ Ue₂)
 
-/-- **The `edgeB` link in the physical form of FC17/FC18** (LC87 packet (iv) for the revised edge
-charts, from the composite `edgeB_coarse` and the chart's value clause). -/
 theorem exists_edgeB_link_BAUGA (hΔ : 0 < Δ) (hμ : μ ≤ 1 / 100) (hτ : τ < 1 / 10) {j : X}
     (hj : j ∈ F.edgeB.centres) :
     ∃ Q : X → WithLp 2 (ℝ × ℝ), Q j = 0 ∧ (∀ x, 0 ≤ (Q x).snd) ∧
@@ -444,8 +406,6 @@ theorem exists_edgeB_link_BAUGA (hΔ : 0 < Δ) (hμ : μ ≤ 1 / 100) (hτ : τ 
     change |C.coord x - (Qn x).fst| ≤ Δ / 100
     linarith only [hv, hμΔ]
 
-/-- **FC18 (ii) for `edgeB`** (the zero-extension margin, unconditional on the family): the closed
-support of every actual `edgeB` cutoff lies in `B̄(j, 14Δρ(j)) ⊆ B(j, 20Δρ(j)) ⊆ B(j, 100Δρ(j))`. -/
 theorem tsupport_edgeB_cutoff_subset_BAUGA (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ) (hμ : μ ≤ 1 / 100)
     (hτ : τ ≤ 1 / 100) (hΔΛ : 100 * Δ * Λ ≤ 1 / 100) {j : X} (hj : j ∈ F.edgeB.centres) :
     tsupport (F.edgeB.cutoff_BAUGA j) ⊆ closedBall j (14 * Δ * ρ j) ∧
@@ -499,7 +459,6 @@ theorem tsupport_edgeB_cutoff_subset_BAUGA (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ) (hμ 
     closedBall_subset_ball (by nlinarith only [hpos])
   exact ⟨hS, hB, hS.trans (hB.trans (ball_subset_ball (by nlinarith only [hpos])))⟩
 
-/-- **Consumer**: every actual `edgeB` cutoff is smooth on the carrier. -/
 theorem contMDiff_edgeB_cutoff_BAUGA (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ) (hμ : μ ≤ 1 / 100)
     (hτ : τ ≤ 1 / 100) (hΔΛ : 100 * Δ * Λ ≤ 1 / 100) (j : X) :
     ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ (F.edgeB.cutoff_BAUGA j) := by

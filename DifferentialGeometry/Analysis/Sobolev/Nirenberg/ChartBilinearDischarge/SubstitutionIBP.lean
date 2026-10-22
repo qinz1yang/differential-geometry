@@ -1,6 +1,5 @@
 import DifferentialGeometry.Analysis.Sobolev.Nirenberg.ChartBilinearDischarge.SubstitutionIBPExpand
 
-
 noncomputable section
 
 open Bundle Manifold Set MeasureTheory Filter Topology Function
@@ -1061,7 +1060,6 @@ theorem chartBilinear_diffQuot_ibp_per_ij
     rw [Set.indicator_of_mem hy_thick]
   rw [← h_rhs_eq, ← h_lhs_eq]
   linarith
-
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem variational_identity_after_ibp_of_compact_support

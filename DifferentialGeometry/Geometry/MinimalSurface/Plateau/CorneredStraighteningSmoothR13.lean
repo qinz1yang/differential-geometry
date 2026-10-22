@@ -3,24 +3,6 @@ import DifferentialGeometry.Topology.PlanarJordan.SmoothSchoenflies
 import DifferentialGeometry.Topology.PlanarJordan.InnermostDisk
 import DifferentialGeometry.Topology.Manifold.AddCircle.SmoothEmbedding
 
-/-!
-# O-MY-R13 G3（无 corner 情形）：smooth Jordan 子盘的 bi-Lipschitz straightening，与无 corner 的 R13
-
-lead 裁决（方案 A 第一步）：`Cr = ∅` 的 G3 经 tree 的 `PlanarJordan.smooth_schoenflies`（光滑嵌入圆周
-⇒ 全平面 diffeomorphism `Φ`，`Φ(D̄) = closure (inside (range f))`）。
-
-* **`cornered_disk_straightening_smooth_R13`**：`IsCorneredJordanDisk_R13 Ω c ∅` ⇒ ∃ `Fs`（全平面
-  `C^∞`、`fderiv` 处处单射），`Fs` 在 `D̄` 上 bi-Lipschitz、`BijOn Fs D̄ Ω`、`BijOn Fs S¹ ∂Ω`。
-  证明：`γ = e ∘ c`（`e : ℂ ≃ₗᵢ ℝ²`）经 `AddCircle.isSmoothEmbedding_periodic_lift` 是光滑嵌入；
-  smooth Schoenflies 给 `Φ`；`Ω` 的拓扑 Schoenflies 同胚 `Ψ`（定义里给的）与 `Φ` 在 `S¹` 上的像相同 ⇒
-  `Φ(D̄) = e(Ω)`（`image_closedBall_eq_of_image_sphere_eq`）；`Fs = e⁻¹ ∘ Φ ∘ e`，`D̄` 紧凸 ⇒ Lipschitz，
-  `Fs⁻¹` 光滑 ⇒ 在紧集 `Ω` 上 Lipschitz。
-* `cornered_disk_straightening_noCorner_R13`：MYD3 `cornered_disk_straightening_MYD3` 在 `Cr = ∅` 时的
-  逐字形（单侧光滑 + `fderivWithin` 单射）。
-* **`IsMorreyDisk.not_transverse_smooth_R13`**（consumer）：`Ω₁ Ω₂` 都无 corner 时 R13 **无条件**成立
-  （G3-smooth ×2 → G5 → G6b）。
--/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -30,7 +12,6 @@ open scoped Topology ContDiff Manifold NNReal ENNReal ComplexConjugate
 
 namespace DifferentialGeometry.Geometry
 
-/-- `ℂ ≅ ℝ²`（`Schoenflies.Plane`）的标准 isometry。 -/
 abbrev planeEquiv_R13 : ℂ ≃ₗᵢ[ℝ] Schoenflies.Plane := Complex.orthonormalBasisOneI.repr
 
 theorem planeEquiv_image_closedBall_R13 :
@@ -41,12 +22,10 @@ theorem planeEquiv_image_sphere_R13 :
     planeEquiv_R13 '' Metric.sphere (0 : ℂ) 1 = Metric.sphere 0 1 := by
   rw [LinearIsometryEquiv.image_sphere, LinearIsometryEquiv.map_zero]
 
-/-- `C¹` 映射在紧集上 Lipschitz。 -/
 theorem exists_lipschitzOnWith_of_contDiff_R13 {f : ℂ → ℂ} (hf : ContDiff ℝ ∞ f) {K : Set ℂ}
     (hK : IsCompact K) : ∃ L : ℝ≥0, LipschitzOnWith L f K :=
   (hf.of_le (by simp)).locallyLipschitz.locallyLipschitzOn.exists_lipschitzOnWith_of_compact hK
 
-/-- **G3（无 corner）**：smooth Jordan 子盘有全平面光滑、导数处处单射的 bi-Lipschitz straightening。 -/
 theorem cornered_disk_straightening_smooth_R13 {Ω : Set ℂ} {c : ℝ → ℂ}
     (hΩ : IsCorneredJordanDisk_R13 Ω c ∅) :
     ∃ Fs : ℂ → ℂ, BilipschitzOn_R13 Fs (Metric.closedBall 0 1) ∧
@@ -57,7 +36,6 @@ theorem cornered_disk_straightening_smooth_R13 {Ω : Set ℂ} {c : ℝ → ℂ}
   have hreg' : ∀ t, ContDiffAt ℝ ∞ c t ∧ deriv c t ≠ 0 := fun t => hreg t (by simp)
   have hc : ContDiff ℝ ∞ c := contDiff_iff_contDiffAt.mpr fun t => (hreg' t).1
   haveI : ContinuousSMul ℝ Schoenflies.Plane := PolynormableSpace.continuousSMul ℝ Schoenflies.Plane
-  -- 光滑嵌入的圆周
   let γ : ℝ → Schoenflies.Plane := fun t => e (c t)
   have hγ : ContDiff ℝ ∞ γ := e.contDiff.comp hc
   have hγp : Function.Periodic γ 1 := fun t => by
@@ -82,7 +60,6 @@ theorem cornered_disk_straightening_smooth_R13 {Ω : Set ℂ} {c : ℝ → ℂ}
       | H t => exact ⟨c t, mem_range_self t, rfl⟩
     · rintro ⟨_, ⟨t, rfl⟩, rfl⟩
       exact ⟨(t : AddCircle (1 : ℝ)), rfl⟩
-  -- 拓扑 Schoenflies 同胚搬到 `ℝ²`
   let G : Schoenflies.Plane ≃ₜ Schoenflies.Plane :=
     (e.symm.toHomeomorph.trans Ψ).trans e.toHomeomorph
   have hGimg : ∀ S : Set ℂ, G '' (e '' S) = e '' (Ψ '' S) := by
@@ -106,7 +83,6 @@ theorem cornered_disk_straightening_smooth_R13 {Ω : Set ℂ} {c : ℝ → ℂ}
     rw [Diffeomorph.coe_toHomeomorph, ← planeEquiv_image_closedBall_R13, hGimg, hΨ] at h
     rw [← planeEquiv_image_closedBall_R13]
     exact h
-  -- `Fs = e⁻¹ ∘ Φ ∘ e`
   let Fs : ℂ → ℂ := fun z => e.symm (Φ (e z))
   let Gs : ℂ → ℂ := fun z => e.symm (Φ.symm (e z))
   have hGF : ∀ z, Gs (Fs z) = z := fun z => by simp [Fs, Gs]
@@ -142,7 +118,6 @@ theorem cornered_disk_straightening_smooth_R13 {Ω : Set ℂ} {c : ℝ → ℂ}
     have h := congrArg (fderiv ℝ Gs (Fs z)) hvw
     simpa [← ContinuousLinearMap.comp_apply, hcomp] using h
 
-/-- MYD3 `cornered_disk_straightening_MYD3` 在 `Cr = ∅` 时的逐字形（单侧光滑 + `fderivWithin` 单射）。 -/
 theorem cornered_disk_straightening_noCorner_R13 {Ω : Set ℂ} {c : ℝ → ℂ}
     (hΩ : IsCorneredJordanDisk_R13 Ω c ∅) (t₀ : ℝ) :
     ∃ Fs : ℂ → ℂ, BilipschitzOn_R13 Fs (Metric.closedBall 0 1) ∧
@@ -165,9 +140,6 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]
   [IsManifold 𝓘(ℝ, E) ∞ M] [T3Space M]
 
-/-- **R13，无 corner 情形（无条件）**：`Ω₁ Ω₂` 都是无 corner 的 Jordan 子盘时，MYD2 R13 的几何前提
-（`b` bi-Lipschitz 边界配对、`U ∘ b = U`、`b ∘ c₂` 分段光滑且在 `t₀` 光滑）⇒ `(dU_{b w}, −dU_w)` 不满射。
-G3-smooth（两次）→ G5 → G6b。 -/
 theorem IsMorreyDisk.not_transverse_smooth_R13
     {g : SmoothRiemannianMetric 𝓘(ℝ, E) M} {γ : freeLoop M} {u : C(closedDisk, M)}
     (hu : IsMorreyDisk g γ u) {Uext : ℂ → M} (hUext : SmoothDiskExtension (E := E) u Uext)

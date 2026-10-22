@@ -2,11 +2,10 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Cyli
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.BackwardForwardNeck
 import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Scaling
 
-
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle _root_.Manifold Set
 open DifferentialGeometry.CheegerGromovCompactness
@@ -25,14 +24,12 @@ private theorem bufferedJetNorm_add_le (epsilon : ℝ)
     ContMDiffSection.coe_add, Pi.add_apply]
   exact DifferentialGeometry.Tensor0SBundle.sqrt_normSq0S_add_le gNorm x (a + 2) _ _
 
-
 def backwardForwardErrorJet (epsilon c : ℝ)
     (J : ℕ → ℝ → Tensor0SField (I := SpatialNeckCylinderModel)
       (M := spatialNeckBuffer epsilon) (n := ∞) 2) (q : ℕ) (s : ℝ) :
     Tensor0SField (I := SpatialNeckCylinderModel)
       (M := spatialNeckBuffer epsilon) (n := ∞) 2 :=
   (c * (-c⁻¹) ^ q) • J q (1 - s / c) + cylinderTimeErrorJet epsilon c q s
-
 
 theorem backwardForwardErrorJet_zero (epsilon c : ℝ) (hc : (1 : ℝ) / 2 ≤ c)
     (G : ℝ → SmoothRiemannianMetric SpatialNeckCylinderModel (spatialNeckBuffer epsilon))
@@ -56,7 +53,6 @@ theorem backwardForwardErrorJet_zero (epsilon c : ℝ) (hc : (1 : ℝ) / 2 ≤ c
     scaleMetric_inner, scaleMetric_inner]
   ring
 
-
 theorem backwardForwardErrorJet_hasDerivWithinAt
     (epsilon c : ℝ) (hc : (1 : ℝ) / 2 ≤ c)
     (J : ℕ → ℝ → Tensor0SField (I := SpatialNeckCylinderModel)
@@ -75,7 +71,6 @@ theorem backwardForwardErrorJet_hasDerivWithinAt
     add_apply, ContMDiffSection.coe_smul, Pi.smul_apply,
     smul_apply, smul_eq_mul, Pi.add_def] using hmain.add herr
 
-
 private theorem bufferedJetNorm_smul_add_bound (epsilon : ℝ)
     (gCov gNorm : SmoothRiemannianMetric SpatialNeckCylinderModel (spatialNeckBuffer epsilon))
     (A B : Tensor0SField (I := SpatialNeckCylinderModel)
@@ -93,7 +88,6 @@ private theorem bufferedJetNorm_smul_add_bound (epsilon : ℝ)
       rw [tensor02CovDerivNormWith_smul]
     _ ≤ |k| * C + D :=
       add_le_add (mul_le_mul_of_nonneg_left hA (abs_nonneg k)) hB
-
 
 theorem backwardForwardErrorJet_covNorm_le
     (epsilon c : ℝ) (hc : (1 : ℝ) / 2 ≤ c)
@@ -117,4 +111,4 @@ theorem backwardForwardErrorJet_covNorm_le
     (congrArg (fun r : ℝ => r + |c - 1| * (3 * Real.sqrt 3))
       (mul_assoc _ _ _).symm)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

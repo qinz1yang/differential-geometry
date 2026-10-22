@@ -7,11 +7,11 @@ noncomputable section
 
 open Set Filter
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -105,4 +105,4 @@ theorem RetainedCoreHistory.eventually_scalar_bound_at_distance_of_not_capWindow
     (j n) (ht n) (hts n) (y n) (q n) (ρ n) (hq n) (hqy n) hn3 hn4 (hW n) (hslabs n) (hder n)
     (hgrad n) (hpinch n) (hnc n) hn5 (fun hcw => hnot n (hcw.mono hn6 (hθ n)))
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

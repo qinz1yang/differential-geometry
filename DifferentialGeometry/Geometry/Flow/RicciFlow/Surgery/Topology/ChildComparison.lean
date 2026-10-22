@@ -6,7 +6,7 @@ noncomputable section
 open Set Bundle Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -35,7 +35,6 @@ theorem rfs_collapse_degree :
     K.rfs_whole_parent_map_childCore, K.rfs_whole_parent_map_fundamentalClass,
     K.rfs_whole_parent_map_surjective_of_cover K.rfs_collapse_cover⟩
 
-
 end ComparisonSupport
 
 theorem rfs_child_comparison
@@ -62,7 +61,6 @@ theorem rfs_child_comparison
     (fun c => (Kc c).rfs_whole_parent_map_fundamentalClass)
     (G.local_length_comparison Kc)
 
-
 end GeometricCutoffRecord
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

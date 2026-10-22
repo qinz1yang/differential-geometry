@@ -1,37 +1,13 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeCompactDomainEFE
 import DifferentialGeometry.Topology.Manifold.LinearChartMaps74
 
-/-!
-# EDP04's rank two on the abstract edge base (`EdgeBundle.rank_two`), group G9
-
-Lane S-EDP-FDC4, group G9 (first part). Blueprint `master207B.tex`, EDP04 (B:6949–7013), EDP05
-(B:7080–7084: "EDP04 gives independence of `dg_i` and `dT` at the vertical boundary") and EDP06
-(B:7125–7129). On a chain `Ĉ : Gaf02ChainE L …` with the smooth stage bases `A` (D74-2) and the
-abstract edge base `B₂ ⊆ W₂` (`edgeBaseOpens_EFE`, model `𝓡 1`):
-
-* `surjective_pair_of_comp_EFE` (kernel): if `u : B → ℝ` is a linear functional on a line `B`, and
-  every pair `(r, s)` of reals is `(u (L₁ v), L₂ v)` for some `v`, then `v ↦ (L₁ v, L₂ v)` is onto
-  `B × ℝ` (the descended differential of a coordinate is invertible, hence the pair on the
-  abstract base is onto);
-* `mvfderiv_comp_subtype_val_EFE`: the vector-valued differential on an open subtype is the
-  ambient one;
-* `edge_rank_two_EFE` (**`EdgeBundle.rank_two` of the actual chain**): at every point `x` of the
-  edge source with `T x = 4Δ` the pair `(d f₂, dT)` is onto `T_{f₂ x} B₂ × ℝ`. Proof: the marker
-  is exact (`edgeBase_marker_exact_EDP23`), so `|g_k x| < 4Δ` for the witnessing index, the
-  localization gives the ball and `|η_k|`, `t` bounds, and `edge_vertical_rank_EDPE` makes
-  `(g_k, T)` onto `ℝ²`; `g_k = ℓ_k ∘ ι ∘ f₂` with `ι : B₂ → block space` smooth and `ℓ_k` linear,
-  so the descended functional `u = ℓ_k ∘ dι` is onto `ℝ` and the kernel applies;
-* `edge_corner_independence_EFE` (EDP05 / EDP06's independence): for a function `φ` on `B₂` with
-  `dφ ≠ 0` at `f₂ x`, the pair `(d(φ ∘ f₂), dT)` is onto `ℝ²` at `x` (`T x = 4Δ`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Topology
 
@@ -45,8 +21,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-- **Kernel (descended invertibility, pair form).** `B` a line, `u : B → ℝ` linear, and every pair
-`(r, s)` realized as `(u (L₁ v), L₂ v)`: then `v ↦ (L₁ v, L₂ v)` is onto `B × ℝ`. -/
 theorem surjective_pair_of_comp_EFE {V B : Type*} [AddCommGroup V] [Module ℝ V] [AddCommGroup B]
     [Module ℝ B] (hB : Module.finrank ℝ B = 1) (L₁ : V →ₗ[ℝ] B) (L₂ : V →ₗ[ℝ] ℝ)
     (u : B →ₗ[ℝ] ℝ) (h : ∀ r s : ℝ, ∃ v, u (L₁ v) = r ∧ L₂ v = s) :
@@ -66,8 +40,6 @@ theorem surjective_pair_of_comp_EFE {V B : Type*} [AddCommGroup V] [Module ℝ V
   change L₁ v = b
   rw [← ha, ← ha', this]
 
-/-- **Kernel (a functional that is onto `ℝ` along a map into a line).** If `B` is a line and
-`u (L v)` takes every real value, then `L` is onto `B`. -/
 theorem surjective_of_comp_functional_EFE {V B : Type*} [AddCommGroup V] [Module ℝ V]
     [AddCommGroup B] [Module ℝ B] (hB : Module.finrank ℝ B = 1) (L : V →ₗ[ℝ] B)
     (u : B →ₗ[ℝ] ℝ) (h : ∀ r : ℝ, ∃ v, u (L v) = r) : Function.Surjective L := by
@@ -81,9 +53,6 @@ theorem surjective_of_comp_functional_EFE {V B : Type*} [AddCommGroup V] [Module
   rw [map_smul]
   exact ha
 
-/-- **Kernel (face independence on a line).** If `(L₁, L₂)` is onto `B × ℝ` and `u : B → ℝ` is a
-nonzero functional, then `(u ∘ L₁, L₂)` is onto `ℝ × ℝ` (EDP05's independence of `d(b ∘ f₂)` and
-`dT` from the rank two and `db ≠ 0`). -/
 theorem surjective_pair_comp_functional_EFE {V B : Type*} [AddCommGroup V] [Module ℝ V]
     [AddCommGroup B] [Module ℝ B] (L₁ : V →ₗ[ℝ] B) (L₂ : V →ₗ[ℝ] ℝ)
     (hL : Function.Surjective (fun v => (L₁ v, L₂ v))) (u : B →ₗ[ℝ] ℝ) (hu : u ≠ 0) :
@@ -106,7 +75,6 @@ variable {EX HX : Type*} [NormedAddCommGroup EX] [NormedSpace ℝ EX] [Topologic
   {I : ModelWithCorners ℝ EX HX} {Mf : Type*} [TopologicalSpace Mf] [ChartedSpace HX Mf]
   {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
-/-- The vector-valued differential on an open subtype is the ambient one. -/
 theorem mvfderiv_comp_subtype_val_EFE (U : TopologicalSpace.Opens Mf) {f : Mf → V}
     {g : U → V} (hg : ∀ z : U, g z = f z) (x : U)
     (hf : MDifferentiableAt I 𝓘(ℝ, V) f (x : Mf)) :
@@ -129,27 +97,20 @@ namespace Gaf02ChainE
 variable {L : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
     εr e T V vs ζ Λz}
 
-/-- The edge coordinate `g_k = u_k(E)/ρ_k` of the chain (EDP03's `g_i`). -/
 def edgeCoordG_EFE (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw)
     (k : L.edge.finite_centres.toFinset) : X → ℝ := fun z =>
   EuclideanSpace.proj (0 : Fin 2) (gafEdgeVector L.toLocalChartFamily L.zero k (Ĉ.toChain.E z)) /
     ρ k.1
 
-/-- `g_k` is smooth on `X`. -/
 theorem contMDiff_edgeCoordG_EFE (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw)
     (k : L.edge.finite_centres.toFinset) :
     ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ (Ĉ.edgeCoordG_EFE k) :=
   (Ĉ.toChain.final_smooth_EDPE).2.2.2.2 k
 
-/-- The global height `T` is smooth on `X`. -/
 theorem contMDiff_edgeHeightGlobal_EFE (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw) :
     ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ Ĉ.edgeHeightGlobal_EFE :=
   (Ĉ.toChain.final_smooth_EDPE).2.2.2.1
 
-/-- **(g_k, T) is onto `ℝ²` at a point of the vertical face** (E3 level): at `x` in the edge source
-with `T x = 4Δ` there is a witnessing edge index `k` such that every pair of reals is
-`(d g_k(v), dT(v))` for some tangent vector `v` (EDP04's final-time rank
-`edge_vertical_rank_EDPE`, with `|g_k x| < 4Δ` from the exact marker). -/
 theorem edge_coord_height_surj_EFE (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw) (hΔ2 : 2 ≤ Δ)
     (hc : c 2 < 1 / 100000)
     (hϑ : 100 * (gafDerivativeBound + 1) * (1 + gafCutoffConstant + 1 * cw 0 / S 0) * Λ * Δ <
@@ -199,9 +160,6 @@ theorem edge_coord_height_surj_EFE (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw) (hΔ2
     rw [hv'] at h0
     simpa using h0.symm
 
-/-- **The coordinate `g_k` descends to a linear functional on the tangent line of `B₂`**: `g_k =
-ℓ_k ∘ ι ∘ f₂` with `ι : B₂ → block space` smooth and `ℓ_k` linear, so `d g_k = u ∘ d f₂` with
-`u = ℓ_k ∘ dι`. -/
 theorem exists_descended_functional_EFE (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw)
     (A : SmoothStageBasesOn74 Ĉ.toChain) (k : L.edge.finite_centres.toFinset)
     (x : Ĉ.edgeSource_EFE) :
@@ -261,8 +219,6 @@ theorem exists_descended_functional_EFE (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw)
         rw [h1]
         rfl
 
-/-- **The descended functional is invertible on the line `T_{f₂ x} B₂`**: if the coordinate `g_k`
-and the height `T` realize every pair of reals, then `(d f₂, dT)` is onto `T_{f₂ x} B₂ × ℝ`. -/
 theorem edge_pair_surjective_of_coord_EFE (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw)
     (A : SmoothStageBasesOn74 Ĉ.toChain) (k : L.edge.finite_centres.toFinset)
     (x : Ĉ.edgeSource_EFE)
@@ -293,10 +249,6 @@ theorem edge_pair_surjective_of_coord_EFE (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw
   obtain ⟨v, hv1, hv2⟩ := hsurj2 r s
   exact ⟨v, (hu_eq v).trans hv1, (hT_eq v).trans hv2⟩
 
-/-- **`EdgeBundle.proj_submersion` of the actual chain**: `f₂ = π₂E : X₂ → B₂` is a submersion at
-every point of the edge source (the threshold-5 chart-form submersion of D74-2 gives a surjective
-differential of `g_k = ℓ_k ∘ f₂`; the descended functional on the line `T_{f₂ x} B₂` is nonzero,
-hence injective, hence `d f₂` is onto). -/
 theorem edge_proj_submersion_EFE (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw)
     (A : SmoothStageBasesOn74 Ĉ.toChain) (x : Ĉ.edgeSource_EFE) :
     let _ := A.edgeChartedSpace1
@@ -326,9 +278,6 @@ theorem edge_proj_submersion_EFE (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw)
   obtain ⟨v, hv⟩ := hsub' r
   exact ⟨v, (hu_eq v).trans hv⟩
 
-/-- **`EdgeBundle.rank_two` of the actual chain** (EDP04's final-time rank, B:6995–7013 and
-B:7080–7084): at a point `x` of the edge source with `T x = 4Δ`, the pair
-`(d f₂, dT) : T_x X → T_{f₂ x} B₂ × ℝ` is onto. -/
 theorem edge_rank_two_EFE (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw)
     (A : SmoothStageBasesOn74 Ĉ.toChain) (hΔ2 : 2 ≤ Δ) (hc : c 2 < 1 / 100000)
     (hϑ : 100 * (gafDerivativeBound + 1) * (1 + gafCutoffConstant + 1 * cw 0 / S 0) * Λ * Δ <
@@ -341,9 +290,6 @@ theorem edge_rank_two_EFE (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw)
   obtain ⟨k, hk⟩ := Ĉ.edge_coord_height_surj_EFE hΔ2 hc hϑ hε0 hε hγc hγc1 hβc1 x hx
   exact Ĉ.edge_pair_surjective_of_coord_EFE A k x hk
 
-/-- **EDP05's face independence at the vertical boundary** (B:7080–7084; also EDP06, B:7125–7129):
-for a function `φ` on `B₂` with `dφ ≠ 0` at `f₂ x`, the differentials of `φ ∘ f₂` and of `T` are
-independent at every `x` of the edge source with `T x = 4Δ`. -/
 theorem edge_corner_independence_EFE (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw)
     (A : SmoothStageBasesOn74 Ĉ.toChain) (hΔ2 : 2 ≤ Δ) (hc : c 2 < 1 / 100000)
     (hϑ : 100 * (gafDerivativeBound + 1) * (1 + gafCutoffConstant + 1 * cw 0 / S 0) * Λ * Δ <

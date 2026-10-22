@@ -9,7 +9,7 @@ noncomputable section
 open Set Topology Manifold Function Filter
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -127,7 +127,6 @@ theorem continuousLinearMap_eq_zero_of_eqOn_of_mem_nhds {E F : Type*}
     exact (smul_eq_zero.mp h2).resolve_left (ne_of_gt hpos)
   rw [← hz, hw z]
 
-
 theorem not_exists_eqOn_canonicalProductChart (y : Sphere 2)
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     (equiv : (EuclideanSpace ℝ (Fin 2) × F) ≃L[ℝ]
@@ -189,4 +188,4 @@ theorem componentwisePuncturedCoreOfParent_of_middleSphereCuttingSeparation
 
 end SmoothCutCapTransition
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

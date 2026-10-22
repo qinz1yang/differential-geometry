@@ -2,22 +2,18 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FibrePl
 import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Interior
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FibreCoordinate
 
-/-!
-The complete bounded side solid map is a genuine diffeomorphism onto its actual capped component.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert.ElementaryPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
 
 open SplitTube
 
@@ -105,7 +101,7 @@ private theorem boundedPlugSideBoundaryCoordinates_apply (t : Bool)
     E.boundedPlugSideBoundaryCoordinates h hlin hρ t p =
       (germHol ((E.boundedSplitCharts h hlin).e₀ * (E.boundedSplitCharts h hlin).d)
         (E.boundedSplitCharts h hlin).e₁ (E.boundedSplitCharts h hlin).he₁ p.1,
-        halfPoint (ρ⁻¹ * p.2.val 0) (mul_nonneg (inv_nonneg.mpr hρ.le) p.2.property)) := by
+        halfSpacePoint (ρ⁻¹ * p.2.val 0) (mul_nonneg (inv_nonneg.mpr hρ.le) p.2.property)) := by
   refine Prod.ext rfl ?_
   exact (halfPoint_eq_self _ _ (halfSpaceScale_coord (inv_pos.mpr hρ) p.2).symm).symm
 
@@ -226,16 +222,16 @@ theorem boundedPlugSideDiffeomorph_retained_collar (t : Bool) (p : Torus) {s : �
     (hsδ : ρ * s < (E.splitData h).δ) :
     (E.boundedPlugSideDiffeomorph h hlin d hs hI heq hc hn hρ hρ1 havρ t
       ((discPlanarBase.{u} 1).collar 0
-        (p.1, halfPoint (ρ * s) (mul_nonneg hρ.le hs0)), p.2)).val =
+        (p.1, halfSpacePoint (ρ * s) (mul_nonneg hρ.le hs0)), p.2)).val =
           (E.fibrePlugCutBoundary d hs hρ hρ1 hI havρ).sphereCapRetained.collar
             (E.fibrePlugSideExternalEquiv h hc hn t)
               (germHol ((E.boundedSplitCharts h hlin).e₀ * (E.boundedSplitCharts h hlin).d)
                 (E.boundedSplitCharts h hlin).e₁ (E.boundedSplitCharts h hlin).he₁ p,
-                  halfPoint s hs0) := by
+                  halfSpacePoint s hs0) := by
   have hρs1 : ρ * s < 1 := lt_of_lt_of_le hs3 (by norm_num)
   rw [E.boundedPlugSideDiffeomorph_apply]
   change E.boundedPlugSideCanonicalMap h hlin d hs hI hρ hρ1 havρ t
-    ((discCollar.{u} 1 (p.1, halfPoint (ρ * s) (mul_nonneg hρ.le hs0))).val.down, p.2) = _
+    ((discCollar.{u} 1 (p.1, halfSpacePoint (ρ * s) (mul_nonneg hρ.le hs0))).val.down, p.2) = _
   rw [discCollar_apply_val 1 hρs1, seamRadius_one]
   have hh := E.boundedPlugSideCappedMap_retained_collar h hlin d hs hI hc hn
     hρ hρ1 havρ t p hs0 hs1 hs3 hsδ
@@ -252,7 +248,7 @@ theorem boundedPlugSideSolidDiffeomorph_orientation_dichotomy (t : Bool) :
     let f := E.boundedPlugSideSolidDiffeomorph h hlin d hs hI heq hc hn hρ hρ1 havρ t
     f.preservesOrientation (solidAtlas.orientation planeCircleOrientation) O ∨
       f.preservesOrientation (solidAtlas.orientation planeCircleOrientation).opposite O := by
-  exact GC.Seifert.preservesOrientation_or_opposite
+  exact DifferentialGeometry.Topology.ThreeManifold.Seifert.preservesOrientation_or_opposite
     (E.boundedPlugSideSolidDiffeomorph h hlin d hs hI heq hc hn hρ hρ1 havρ t) _ _
 def boundedPlugSolidReflection : solidSet.{u} ≃ₘ⟮𝓡∂ 3, 𝓡∂ 3⟯ solidSet.{u} :=
   (solidDiffeomorph.symm.trans
@@ -283,11 +279,11 @@ theorem boundedPlugSolidReflection_negative :
       (Diffeomorph.refl (𝓡∂ 2) discSet.{u} ∞) circleInvDiffeo
       (Diffeomorph.preservesOrientation_refl
         (discAtlas.orientation (uliftOrientation 𝓘(ℝ, ℂ) ℂ planeOrientation)))
-      GC.Seifert.circleInvDiffeo_preservesOrientation
-    rw [← GC.Seifert.productOrientation_opposite_right] at hh
+      DifferentialGeometry.Topology.ThreeManifold.Seifert.circleInvDiffeo_preservesOrientation
+    rw [← DifferentialGeometry.Topology.ThreeManifold.Seifert.productOrientation_opposite_right] at hh
     exact hh
   have : ConnectedSpace discSet.{u} := discSurface.{u}.connected
-  rcases GC.Seifert.preservesOrientation_or_opposite solidDiffeomorph.{u} P O with hS | hS
+  rcases DifferentialGeometry.Topology.ThreeManifold.Seifert.preservesOrientation_or_opposite solidDiffeomorph.{u} P O with hS | hS
   · exact Diffeomorph.preservesOrientation_trans
       (Diffeomorph.preservesOrientation_trans (Diffeomorph.preservesOrientation_symm hS) hR)
         (Diffeomorph.preservesOrientation_opposite hS)
@@ -313,12 +309,12 @@ theorem exists_boundedPlugSidePositiveDiffeomorph (t : Bool) :
           (x.val.1.down, if ε then x.val.2⁻¹ else x.val.2)) ∧
       ∀ p : Torus, ∀ s : ℝ, ∀ hs0 : 0 ≤ s, s < 1 → ρ * s < 1 / 3 →
         ρ * s < (E.splitData h).δ →
-        (f (solidCollar 1 (p, halfPoint (ρ * s) (mul_nonneg hρ.le hs0)))).val =
+        (f (solidCollar 1 (p, halfSpacePoint (ρ * s) (mul_nonneg hρ.le hs0)))).val =
           (E.fibrePlugCutBoundary d hs hρ hρ1 hI havρ).sphereCapRetained.collar
             (E.fibrePlugSideExternalEquiv h hc hn t)
               (germHol ((E.boundedSplitCharts h hlin).e₀ * (E.boundedSplitCharts h hlin).d)
                 (E.boundedSplitCharts h hlin).e₁ (E.boundedSplitCharts h hlin).he₁
-                  (p.1, if ε then p.2⁻¹ else p.2), halfPoint s hs0) := by
+                  (p.1, if ε then p.2⁻¹ else p.2), halfSpacePoint s hs0) := by
   let f := E.boundedPlugSideSolidDiffeomorph h hlin d hs hI heq hc hn hρ hρ1 havρ t
   rcases E.boundedPlugSideSolidDiffeomorph_orientation_dichotomy h hlin d hs hI heq
     hc hn hρ hρ1 havρ t with hf | hf
@@ -331,9 +327,9 @@ theorem exists_boundedPlugSidePositiveDiffeomorph (t : Bool) :
       fun x => rfl, ?_⟩
     intro p s hs0 hs1 hs3 hsδ
     change (f (boundedPlugSolidReflection
-      (solidCollar 1 (p, halfPoint (ρ * s) (mul_nonneg hρ.le hs0))))).val = _
+      (solidCollar 1 (p, halfSpacePoint (ρ * s) (mul_nonneg hρ.le hs0))))).val = _
     rw [boundedPlugSolidReflection_collar]
     exact E.boundedPlugSideDiffeomorph_retained_collar h hlin d hs hI heq hc hn
       hρ hρ1 havρ t (p.1, p.2⁻¹) hs0 hs1 hs3 hsδ
 
-end GC.Seifert.ElementaryPresentation
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation

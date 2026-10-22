@@ -6,7 +6,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Integral.Measure
@@ -48,4 +48,4 @@ theorem redVolume_transContinuousLinearEquiv [SigmaCompactSpace M]
       (M := M) ((S.base.metric (T - tau)).transContinuousLinearEquiv e)) = _
   rw [riemannianVolumeMeasure_transContinuousLinearEquiv]
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

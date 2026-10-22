@@ -1,38 +1,5 @@
 import DifferentialGeometry.Geometry.Hyperbolic.HG06AdapterBasicHGA
 
-/-!
-# HG-A1：HG06 adapter 的协变导数比较常数链（S-HG-A1，后缀 `_HGA1`）
-
-D-R-HG1-5(3) 的担心：pullback 误差张量 `c • f^*g' - h` 的 a 阶协变导数范数，donor
-`metricDerivNorm`（`metricCkErrorOn` 里加权和 `Σ_{a ≤ N} (a!)⁻¹ sup |∇^a err|` 的第 a 项）
-与 ch12 `ckErr`（`tensor0SFiberNorm H.metric p (2 + a) (iteratedMetricCovariantDerivative …)`）
-之间的比较常数 `C_a`、restriction、derivative naturality 是否全部已证。
-
-**核对结论：全部已证，且 `C_a = 1`（逐点等式，不是不等式）**，对**所有** `a`（不止 `a ≤ N`）。
-S-HG-ADAPT 的 `metricDerivNorm_pullbackMetricOn_eq_ckErr_HGA` 是 `private`；本文件把它公开，并写出
-完整的 chain（每一步都落到树里已有的无条件引理，见各定理 docstring 的步骤表）：
-
-1. 导数可加：`iterCov_sub` / `covDerivOfField_sub`（`∇^a (g_k - g_∞) = ∇^a g_k - ∇^a g_∞`）。
-2. frame 无关：`metricDerivNorm_eq_iterCov`（正交基下 `normSq0S` 与 `domDomCongr` 可换）。
-3. restriction / naturality：`raw_iterated_covariant_derivative_restrict`（开集 `U` 上
-   `h.restrictOpen U` 的 `iterCov` = 全空间 `iteratedMetricCovariantDerivative` 的限制）
-   + `normSq0S_restrictOpen_apply`（范数不变）。
-4. `metricDerivNorm_eq_raw_on_open`：把 1–3 合起来（任意 raw 张量场 `A`，任意阶 `k`）。
-5. pullback 恒等：`pullbackMetricOn_inner` + `restrictOpen_inner` + `Φ = f`（与 `a` 无关）。
-
-于是（本文件）：
-
-* `covariantDerivative_comparison_pointwise_HGA1`：`metricDerivNorm a … x = ckErr_HGA … a x`
-  （`C_a = 1`）。
-* `covariantDerivative_comparison_chain_HGA1`：逐阶容差 `ε a`（`ckErr_HGA ≤ ε a` on `K`，`a ≤ N`）
-  ⇒ `metricCkErrorOn Φ K N ≤ Σ_{a ≤ N} ofReal ((a!)⁻¹ * ε a)`；均匀容差 `ε a = c` 时权重和即
-  `S_N * c`，`S_N = Σ 1/a! < 3`（`sum_inv_factorial_lt_three_HGA`）。
-* `isMetricApproximationOn_of_ckErr_chain_HGA1` / `isMetricApproximationOnBall_of_ckErr_chain_HGA1`：
-  chain ⇒ donor 的 `isMetricApproximationOn(Ball)`（后者含 open-embedding → `PartialDiffeomorph`）。
-* `ckErr_le_of_isMetricApproximationOn_HGA1`：反向，`isMetricApproximationOn Φ K N ξ` ⇒
-  `ckErr_HGA … a p ≤ a! * ξ`（`C_a = a!`，权重 `(a!)⁻¹` 的逆）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -46,11 +13,6 @@ namespace DifferentialGeometry.Geometry.Hyperbolic
 
 universe u v
 
-/-- **chain 逐点等式（`C_a = 1`，所有 `a`）。** pullback 误差张量
-`f^*h' - h`（在 `Φ.source` 上，`Φ = f`）的 donor `metricDerivNorm a`（参考度量
-`H.metric.restrictOpen Φ.source`）等于 ch12 `ckErr_HGA H H'.metric 1 f a`。步骤：
-`metricDerivNorm_eq_raw_on_open`（可加性 + frame 无关 + 开集 restriction，任意阶）
-+ pullback 度量的逐点内积恒等。 -/
 theorem covariantDerivative_comparison_pointwise_HGA1
     (H : FiniteVolumeHyperbolicModel.{u}) (H' : FiniteVolumeHyperbolicModel.{v})
     (Φ : PartialDiffeomorph (𝓡 3) (𝓡 3) H.Carrier H'.Carrier ∞)
@@ -84,9 +46,6 @@ theorem covariantDerivative_comparison_pointwise_HGA1
   exact CheegerGromovCompactness.metricDerivNorm_eq_raw_on_open H.metric
     ⟨Φ.source, Φ.open_source⟩ _ A hA a x
 
-/-- **chain：逐阶容差 ⇒ 加权和上界。** 对每个 `a ≤ N` 给 `K` 上的逐点估计
-`ckErr_HGA H H'.metric 1 f a p ≤ ε a`（`ε` 随 `a` 变，即 `C_a`-形容差），则 donor 的
-`metricCkErrorOn Φ K N`（加权和 `Σ (a!)⁻¹ sup |∇^a err|`）`≤ Σ_{a ≤ N} ofReal ((a!)⁻¹ * ε a)`。 -/
 theorem covariantDerivative_comparison_chain_HGA1
     (H : FiniteVolumeHyperbolicModel.{u}) (H' : FiniteVolumeHyperbolicModel.{v})
     (Φ : PartialDiffeomorph (𝓡 3) (𝓡 3) H.Carrier H'.Carrier ∞)
@@ -110,8 +69,6 @@ theorem covariantDerivative_comparison_chain_HGA1
   exact ENNReal.ofReal_le_ofReal
     (herr a (Nat.lt_succ_iff.mp (Finset.mem_range.mp ha)) (x : H.Carrier) hx)
 
-/-- chain ⇒ donor 的 `isMetricApproximationOn`：逐阶容差 `ε a ≥ 0`，`Σ (a!)⁻¹ * ε a < ξ`，
-`K ⊆ Φ.source`。 -/
 theorem isMetricApproximationOn_of_ckErr_chain_HGA1
     (H : FiniteVolumeHyperbolicModel.{u}) (H' : FiniteVolumeHyperbolicModel.{v})
     (Φ : PartialDiffeomorph (𝓡 3) (𝓡 3) H.Carrier H'.Carrier ∞)
@@ -130,9 +87,6 @@ theorem isMetricApproximationOn_of_ckErr_chain_HGA1
   · exact (ENNReal.ofReal_lt_ofReal_iff hξ).2 hsum
   · exact absurd (lt_of_le_of_lt (Finset.sum_nonneg hnn) hsum) hξ
 
-/-- chain ⇒ donor 的 `isMetricApproximationOnBall`（含 open smooth embedding →
-`PartialDiffeomorph`，`partialDiffeomorph_of_open_smooth_embedding_HGA`）。S-HG-ADAPT 的
-`isMetricApproximationOnBall_of_ckErr_HGA` 是 `ε a = c` 的特例。 -/
 theorem isMetricApproximationOnBall_of_ckErr_chain_HGA1
     (H : FiniteVolumeHyperbolicModel.{u}) (H' : FiniteVolumeHyperbolicModel.{v}) (o : H.Carrier)
     {r ξ : ℝ} (hr : 0 < r) (N : ℕ) (ε : ℕ → ℝ)
@@ -154,8 +108,6 @@ theorem isMetricApproximationOnBall_of_ckErr_chain_HGA1
   exact ⟨hr, hball, Φ, isMetricApproximationOn_of_ckErr_chain_HGA1 H H' Φ f hΦf _ hKsrc N ε hε0
     hsum herr, fun y _ => congrFun hΦf y⟩
 
-/-- **反向（`C_a = a!`）。** donor 的 `isMetricApproximationOn Φ K N ξ` ⇒ 每个 `a ≤ N`、
-`p ∈ K` 有 `ckErr_HGA H H'.metric 1 f a p ≤ a! * ξ`（加权和 `< ξ` 里第 `a` 项带权 `(a!)⁻¹`）。 -/
 theorem ckErr_le_of_isMetricApproximationOn_HGA1
     (H : FiniteVolumeHyperbolicModel.{u}) (H' : FiniteVolumeHyperbolicModel.{v})
     (Φ : PartialDiffeomorph (𝓡 3) (𝓡 3) H.Carrier H'.Carrier ∞)

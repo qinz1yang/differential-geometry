@@ -1,31 +1,17 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SeedsKL82DistBootTerminal_S68
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SeedsKL82HistoryDistance_CX11
 
-/-!
-# CH12-O78, G1a: the regional distance bootstrap
-
-Regional input layer of KL 82.1 (review CH12-R6 Q1.4, dispositions D-R6-1): the first-exit
-trace-distance estimate `dist_trace_boot_S68` with its unscathed-family hypothesis ("every point of
-`B_v(X v, ρ)` has a trace from `a`") replaced by the regional event clause (Reg-ev ρ).  The proof
-is S68's backward Fin-induction verbatim; the only change is the survivor-ball step at the events.
--/
-
 set_option autoImplicit false
-
 
 noncomputable section
 open Set Manifold TopologicalSpace DifferentialGeometry
   DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
-  DifferentialGeometry.Geometry.Metric DifferentialGeometry.PDE.RicciFlow
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+  DifferentialGeometry.Geometry.Metric DifferentialGeometry.RicciFlow
+  DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-/-- **G1 (regional boot).**  `dist_trace_boot_S68` with the unscathed-family input `hSF`
-replaced by the regional event clause (Reg-ev ρ): at every event inside `(a, t]` the outgoing
-`ρ`-ball around the centre trace lies in the backward survivor domain.  (S68 used `hSF` only
-there.) -/
 theorem dist_trace_boot_R_O78 (H : ObservedHistory.{u})
     {a t : Icc (0 : ℝ) H.horizon} (hat : a ≤ t) {p q : (H.stageAt t).Carrier}
     (X : BackwardPointTrace H (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat) p)
@@ -205,4 +191,4 @@ theorem dist_trace_boot_R_O78 (H : ObservedHistory.{u})
   intro v hav hvt
   exact hstage (H.activeStage v) v hav hvt rfl
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

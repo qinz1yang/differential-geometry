@@ -1,26 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgePieceCompactBCF
 
-/-!
-# BCF02 pieces, part 1: the interface-level halves of `bcf02_pieces_BCF02` (lane S-BCF02, G2a)
-
-On the v2 objects `(Bs : BoundaryGaf02BasesV2 C, Kc : BoundaryCompactSlimChoiceV2 Bs,
-er : BoundaryRelativeEdgeRestrictionV2 Kc)`, with NO numerical premise, the parts of the last
-conjuncts of the frozen `bcf02_pieces_BCF02` that follow from the interface alone:
-
-* `BoundaryCompactSlimChoiceV2.edgePiece_inter_remainder_subset_BC2`:
-  `P_e ∩ R_c ⊆ V_e` (a point of `P_e` below the rim `T < 4Δ` lies in the open set
-  `U₂^amb ∩ {T < 4Δ} ⊆ X₂`, hence in `int_{M₂} P_e`);
-* `BoundaryCompactSlimChoiceV2.frontier_sdiff_subset_remainder_BC2`:
-  `∂M₂ ∖ int_{∂M₂} H_e ⊆ R_c ∩ ∂M₂` (the easy half of `R_c ∩ ∂M₂ = ∂M₂ ∖ int H_e`: a
-  `M₂`-neighbourhood of `p` inside `P_e` restricts to a `∂M₂`-neighbourhood inside `H_e`);
-* `BoundaryRelativeEdgeRestrictionV2.corner_unique_BC2` (**quadrants, corner depth ≤ 2**): at a
-  point of `V_e ∩ H_e` exactly one label is active (`face_complete` + `local_single`).
-
-The reverse halves (`V_e ⊆ R_c`, `R_c ∩ ∂M₂ ⊆ ∂M₂ ∖ int H_e`) and `R_c ⊆ X₁` and the circle
-saturation of `R_c` need information about `M₂` near the rim outside `X₂` and the nesting of the
-circle chart (see `build-logs/resume/state-S-BCF02.md`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -28,8 +7,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -56,8 +35,6 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
 
 namespace BoundaryCompactSlimChoiceV2
 
-/-- **`P_e ∩ R_c ⊆ V_e`**: a point of the edge piece strictly below the rim `T = 4Δ` is in the
-relative interior of `P_e` in `M₂`, so the relative boundary of `P_e` lies on the vertical face. -/
 theorem edgePiece_inter_remainder_subset_BC2 (Kc : BoundaryCompactSlimChoiceV2 Bs) :
     Kc.edgePiece ∩ Kc.remainder ⊆ Kc.verticalFace := by
   rintro p ⟨hpP, hpM, hpR⟩
@@ -81,7 +58,6 @@ theorem edgePiece_inter_remainder_subset_BC2 (Kc : BoundaryCompactSlimChoiceV2 B
   intro z hz
   exact ⟨z.2, hUsub hz⟩
 
-/-- **`∂M₂ ∖ int_{∂M₂} H_e ⊆ R_c`** (the easy half of `R_c ∩ ∂M₂ = ∂M₂ ∖ int H_e`). -/
 theorem frontier_sdiff_subset_remainder_BC2 (Kc : BoundaryCompactSlimChoiceV2 Bs) :
     frontier Kc.M₂ \ relInterior_BIF (frontier Kc.M₂) Kc.horizontalFace ⊆
       Kc.remainder ∩ frontier Kc.M₂ := by
@@ -103,9 +79,6 @@ namespace BoundaryRelativeEdgeRestrictionV2
 
 variable {Kc : BoundaryCompactSlimChoiceV2 Bs}
 
-/-- **Quadrants, corner depth ≤ 2** (frozen `bcf02_pieces_BCF02`, last conjunct): at a point of
-`V_e ∩ H_e` exactly one labelled face function vanishes (existence: `face_complete`; uniqueness:
-`local_single` at the point itself). -/
 theorem corner_unique_BC2 (er : BoundaryRelativeEdgeRestrictionV2 Kc) {p : W.Carrier}
     (hp : p ∈ Kc.verticalFace ∩ Kc.horizontalFace) :
     ∃! ℓ, er.faceFun ℓ (C.stageMap 1 p) = 0 := by

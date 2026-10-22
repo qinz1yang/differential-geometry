@@ -1,13 +1,5 @@
 import DifferentialGeometry.Geometry.Comparison.FiniteMetric.SquaredDistanceBall
 
-/-!
-# Consumer of the ball forms of CM5.d
-
-For a complete `C³` metric (`r = 2`) with `sec ≥ 0` on `ball o (32 R)`: along a minimizing radial
-geodesic `t ↦ exp_o (t u)` of length `a < R`, `t ↦ t² - d(q, exp_o (t u))²` is convex on `[0, a]`
-for every `q ∈ ball o R`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -27,7 +19,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
 
-/-- Ball-local LFR55 on a minimizing radial geodesic of a complete `C³` metric. -/
 theorem convexOn_sq_sub_sq_dist_expMap_ball_C3
     (g : ContMDiffRiemannianMetric I 3 E (TangentSpace I : M → Type _))
     (hnorm : ∀ (x : M) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w)))

@@ -1,14 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.JointWitnessCompact
 import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Arity
 
-/-!
-# Consumer of the compact branch of LC57/LC61
-
-For a compact connected Riemannian manifold `(N, g, n)` and the constant sequence `M i = N` with the
-identity maps, the compact branch gives one scale `R > T` at which the exact normalized distance
-`d(n, ·)/R` has all its sublevels `{· ≤ ρ}`, `ρ ≥ 1/5`, and all open balls `B(n, ρ R)` equal to `N`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -30,9 +22,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [RiemannianBundle (fun x : N => TangentSpace I x)] [IsRiemannianManifold I N]
   [IsContinuousRiemannianBundle E (fun x : N => TangentSpace I x)]
 
-/-- **Consumer of `exists_scale_eventually_compact_joint_type`.** On a compact connected model with
-the identity maps, one scale `R > T` makes every open ball `B(n, ρ R)`, `ρ ≥ 1/5`, all of `N`, and
-every sublevel of `d(n, ·)/R` at level `ρ ≥ 1/5` all of `N`. -/
 theorem compact_model_identity_joint_type [CompactSpace N] [Nonempty N] [ConnectedSpace N]
     (g : SmoothRiemannianMetric I N) (hNorm : IsMetricNorm g) (n : N) (T : ℝ) :
     ∃ R : ℝ, T < R ∧ 0 < R ∧ (∀ ρ : ℝ, 1 / 5 ≤ ρ → {y | dist n y / R ≤ ρ} = univ) ∧

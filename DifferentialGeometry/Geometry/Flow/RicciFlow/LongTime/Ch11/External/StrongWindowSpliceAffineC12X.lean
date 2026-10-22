@@ -2,19 +2,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.External.Stron
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.OpenCodRestrict
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorphImmersion
 
-/-!
-# Splice: the recentring map and frame identities (C12X, O-C12X-S16H G4e2)
-
-The target neck embedding of the far-early branch is `Ψ ∘ A`, where `Ψ : W → M` is the survivor
-pull-in of a tube (`W` open in the neck buffer) and `A z = (z.1, u + λ z.2)` recentres at the
-point and stretches axially.  This file provides
-
-* `s16hAffine_C12X u λ` (a diffeomorphism of the cylinder) and its derivative;
-* `affineInto_C12X`: its restriction from the target buffer into the tube, a local
-  diffeomorphism with derivative `(a.1, λ a.2)`;
-* `localPull_affine_cylFam_C12X`: `A^*(κ · cylFam v) = cyl2 (1 - κ (1 - v)) (κ λ²)` (exact).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -22,17 +9,16 @@ noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 private local instance s16h_sphereDim5 : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) :=
   ⟨by simp [ThreeSpace]⟩
 
-/-- The axial recentring/stretch `(ω, z) ↦ (ω, u + λ z)` of the cylinder. -/
 def s16hAffine_C12X (u lam : ℝ) (hlam : lam ≠ 0) :
     SpatialNeckCylinder ≃ₘ⟮SpatialNeckCylinderModel, SpatialNeckCylinderModel⟯
       SpatialNeckCylinder where
@@ -58,7 +44,6 @@ def s16hAffine_C12X (u lam : ℝ) (hlam : lam ≠ 0) :
 @[simp] theorem s16hAffine_C12X_apply (u lam : ℝ) (hlam : lam ≠ 0) (x : SpatialNeckCylinder) :
     s16hAffine_C12X u lam hlam x = (x.1, u + lam * x.2) := rfl
 
-/-- Derivative of the affine map. -/
 theorem s16hAffine_C12X_mfderiv (u lam : ℝ) (hlam : lam ≠ 0) (x : SpatialNeckCylinder)
     (V : TangentSpace SpatialNeckCylinderModel x) :
     mfderiv SpatialNeckCylinderModel SpatialNeckCylinderModel (s16hAffine_C12X u lam hlam) x V =
@@ -74,7 +59,6 @@ theorem s16hAffine_C12X_mfderiv (u lam : ℝ) (hlam : lam ≠ 0) (x : SpatialNec
   rw [mfderiv_eq_fderiv, hd.fderiv]
   rfl
 
-/-- The affine map from the target buffer into a tube `W` of a neck buffer. -/
 def affineInto_C12X (ε δ u lam : ℝ) (hlam : lam ≠ 0) (W : TopologicalSpace.Opens (neckBuffer δ))
     (hW : ∀ z : spatialNeckBuffer ε, ∃ h : s16hAffine_C12X u lam hlam z.val ∈ neckBuffer δ,
       (⟨s16hAffine_C12X u lam hlam z.val, h⟩ : neckBuffer δ) ∈ W) :
@@ -91,7 +75,6 @@ theorem affineInto_C12X_val_val (z : spatialNeckBuffer ε) :
     ((affineInto_C12X ε δ u lam hlam W hW z : neckBuffer δ) : NeckCylinder) =
       s16hAffine_C12X u lam hlam z.val := rfl
 
-/-- The affine map into the tube is a local diffeomorphism. -/
 theorem affineInto_C12X_isLocalDiffeomorph :
     IsLocalDiffeomorph SpatialNeckCylinderModel NeckCylinderModel ∞
       (affineInto_C12X ε δ u lam hlam W hW) := by
@@ -106,7 +89,6 @@ theorem affineInto_C12X_isLocalDiffeomorph :
     DifferentialGeometry.isLocalDiffeomorphAt_subtypeCodRestrict (fun x => (hW x).1) (h0 z)
   exact DifferentialGeometry.isLocalDiffeomorphAt_subtypeCodRestrict (fun x => (hW x).2) h1
 
-/-- Derivative of the affine map into the tube. -/
 theorem affineInto_C12X_mfderiv (z : spatialNeckBuffer ε)
     (a : TangentSpace SpatialNeckCylinderModel z) :
     mfderiv SpatialNeckCylinderModel NeckCylinderModel (affineInto_C12X ε δ u lam hlam W hW) z a =
@@ -156,8 +138,6 @@ theorem affineInto_C12X_mfderiv (z : spatialNeckBuffer ε)
     exact h3.trans (s16hAffine_C12X_mfderiv u lam hlam z.val a)
   rw [← hL, hR]
 
-/-- **Exact frame identity for the cylinder.**
-`A^*(κ · cylFam v) = cyl2 (1 - κ (1 - v)) (κ λ²)`. -/
 theorem localPull_affine_cylFam_C12X {κ v : ℝ} (hκ : 0 < κ) (hv : v < 1)
     (hσ : 1 - κ * (1 - v) < 1) (hc : 0 < κ * lam ^ 2) :
     localPullMetric (scaleMetric κ hκ
@@ -180,4 +160,4 @@ theorem localPull_affine_cylFam_C12X {κ v : ℝ} (hκ : 0 < κ) (hv : v < 1)
 
 end AffineInto
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

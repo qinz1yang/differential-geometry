@@ -1,20 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.EdgeCylinderVectors
 import DifferentialGeometry.Geometry.Collapse.EdgeCylinderVerticalDirection
 
-/-!
-# Consumers of LFR28 B4 / B4b: the vector conditions from the product chart and the vertical field
-
-* `mfderiv_edgeCylinder_eq_verticalField` (B4b + LFR18's uniqueness form): if the minimizing
-  directions from `y` to its vertical shift are exactly `{V y}` (the `hVdir` clause of LFR18's
-  `exists_vertical_field_eventually_inverse_directions_close`), then the product chart of
-  `exists_edgeCylinderProductChart_vertical` carries `∂_t` to the vertical field: `dΘ_p(1, 0) = V (Θ p)`.
-* `edgeCylinder_vectors_of_productChart` (B4 with the product pull-back): with `Θ^*G = dt² + κ`
-  and `dΘ(1, 0) = V ∘ Θ`, the `(LFR28.3)` bound in its F7-DOWN form (against `G(V, ·)`), the
-  `(LFR28.4)` bound, the model derivative identity and a `κ`-unit-ball model direction `Y` with
-  `Δ dh(Y) ≥ 1/2` give the eight `hpair` clauses of `edgeSourceSlab_disk_bundle_of_model` at `x`;
-  `edgeCylinder_row_of_productChart` gives the two `hrow` clauses.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -32,9 +18,6 @@ local notation "E2" => EuclideanSpace ℝ (Fin 2)
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
 
-/-- **B4b + LFR18.** If the minimizing directions to the vertical shift by `ℓ > 0` are the
-singletons `{V y}`, a chart `Θ` whose time derivative is such a minimizing direction carries `∂_t`
-to `V`. -/
 theorem mfderiv_edgeCylinder_eq_verticalField {N W S : Type} [MetricSpace N]
     [ChartedSpace E3 N] [IsManifold 𝓘(ℝ, E3) ∞ N] [MetricSpace W] [TopologicalSpace S]
     [ChartedSpace E2 S] {n : ℕ∞ω}
@@ -54,7 +37,6 @@ theorem mfderiv_edgeCylinder_eq_verticalField {N W S : Type} [MetricSpace N]
   rw [hVdir (Θ p)] at h
   exact h
 
-/-- **LFR28 B4 with the product chart (pair).** -/
 theorem edgeCylinder_vectors_of_productChart {S : Type*} [MetricSpace S] [ChartedSpace E2 S] [IsManifold (𝓡 2) ∞ S]
     {N : Type*} [TopologicalSpace N] [ChartedSpace E3 N] [IsManifold 𝓘(ℝ, E3) ∞ N] {X : Type*}
     {z₀ : S} {h : S → ℝ} {Δ : ℝ} {r : WithTop ℕ∞}
@@ -142,7 +124,6 @@ theorem edgeCylinder_vectors_of_productChart {S : Type*} [MetricSpace S] [Charte
   exact edgeCylinder_vectors_of_covector_bounds hr Θ j G x hhx hfj hHj hVV hVY h3' hc0 hc h4 hGN
     hY1' hY2
 
-/-- **LFR28 B4 with the product chart (row).** -/
 theorem edgeCylinder_row_of_productChart {S : Type*} [MetricSpace S] [ChartedSpace E2 S] [IsManifold (𝓡 2) ∞ S]
     {N : Type*} [TopologicalSpace N] [ChartedSpace E3 N] [IsManifold 𝓘(ℝ, E3) ∞ N] {X : Type*}
     {z₀ : S} {h : S → ℝ} {Δ : ℝ} {r : WithTop ℕ∞}

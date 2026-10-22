@@ -11,7 +11,7 @@ open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
 open DifferentialGeometry.Geometry.Riemannian.AlongCurve
 open DifferentialGeometry.Tensor0SBundle
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.CurveMap
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -66,7 +66,6 @@ theorem contDiffAt_tensor_eval (c : CurveMap M) {r : ℕ}
   apply contMDiffWithinAt_univ.mp
   exact hh
 
-
 theorem ds_tensor_eval_update (c : CurveMap M) (g : ℝ → SmoothRiemannianMetric I M) {r : ℕ}
     (A : ℝ → Tensor0SField (I := I) (M := M) (n := ∞) r) (V : Fin r → c.Field (I := I))
     (W : c.Field (I := I)) (p : Fin r) (x t : ℝ)
@@ -113,4 +112,4 @@ theorem ds_tensor_eval_update (c : CurveMap M) (g : ℝ → SmoothRiemannianMetr
   rw [← hsum] at hd
   linarith only [hd]
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.CurveMap
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap

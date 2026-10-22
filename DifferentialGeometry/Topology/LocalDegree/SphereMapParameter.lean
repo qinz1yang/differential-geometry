@@ -11,12 +11,10 @@ variable {E F K : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   (hf : ContinuousOn f (closedBall x R))
   (hz : ∀ y ∈ closedBall x R, y ≠ x → f y ≠ 0)
 
-
 def sphereMapParameter (r : C(K, Ioc (0 : ℝ) R)) (v : C(K, sphere (0 : E) 1)) :
     C(K, sphere (0 : F) 1) :=
   (sphereMapFamily f x R hf hz).comp
     ⟨fun z => (r z, v z), r.continuous.prodMk v.continuous⟩
-
 
 @[simp]
 theorem sphereMapParameter_apply (r : C(K, Ioc (0 : ℝ) R))
@@ -24,7 +22,6 @@ theorem sphereMapParameter_apply (r : C(K, Ioc (0 : ℝ) R))
     (sphereMapParameter f x R hf hz r v z : F) =
       ‖f (x + (r z : ℝ) • (v z : E))‖⁻¹ • f (x + (r z : ℝ) • (v z : E)) :=
   sphereMapFamily_apply f x R hf hz (r z) (v z)
-
 
 @[simp]
 theorem sphereMapParameter_const (r : Ioc (0 : ℝ) R) (v : C(K, sphere (0 : E) 1)) :
@@ -66,7 +63,6 @@ def sphereMapParameterHomotopy (r₀ r₁ : C(K, Ioc (0 : ℝ) R))
     · apply Subtype.ext
       simp [interpolatedRadius]
     · rfl
-
 
 @[simp]
 theorem sphereMapParameterHomotopy_apply (r₀ r₁ : C(K, Ioc (0 : ℝ) R))

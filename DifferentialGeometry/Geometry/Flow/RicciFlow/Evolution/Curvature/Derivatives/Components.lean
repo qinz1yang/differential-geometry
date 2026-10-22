@@ -12,7 +12,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry.Tensor0SBundle
 open scoped BigOperators
@@ -216,4 +216,4 @@ theorem iteratedRmTower_heatBound
 
 end TowerHeatInequality
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

@@ -1,26 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeTransport
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimClausesB
 
-/-!
-# Facts on EGP06's model on a boundary supply (lane S-PORT-EDGE)
-
-Block facts of `edgeModelOf_BPE S a sgn c` (EGP06's model graph `egpModelGraph_BAUGP` of the `edgeB`
-reference `a` in the interior tag space) and the plateau step of (FM\*) for an edge marker, for the
-clauses (SB-int), (PP-int), (FM\*-int), (ZB\*-int) of `port_edge_interior_table_BAUGP`:
-
-* `marker_fderiv_of_close_edge_BPE` (generic over the tag type and the model, closed
-  `EdgeStagePlanes_PLN.full_marker`, last step): a model block `blockLift (graphPacketModelBlock …)`
-  whose argument is `8Δ`-plateau-close to a full block has a locally constant marker, hence the
-  marker of the derivative vanishes;
-* `edgeModelOf_slim_eq_zero_of_small_BPE`, `edgeModelOf_edge_eq_zero_of_small_BPE` — the whole block
-  of a slim / edge marker with `ρ(j) ≤ .99ρ(a)` is zero (listed charts have `ρ(j) > .99ρ(a)`);
-* `edgeModelOf_edge_listed_BPE`, `edgeModelOf_edge_unlisted_BPE` — the blocks of the other edge
-  charts;
-* `edgeModelOf_zero_eq_zero_BPE` — the zero block of a zero support missing `D_a`.
-Twin of `BoundaryPortSlimModelFacts` (model-graph facts) and the generic part of
-`BoundaryPortSlimClausesB`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -28,8 +8,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Analysis.Calculus
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -49,12 +29,6 @@ section GenericModel
 
 variable {τ : Type*} [Fintype τ]
 
-/-- **The plateau step of (FM\*) for an edge marker**, for ANY finite tag type and ANY model `Φ`
-(closed `EdgeStagePlanes_PLN.full_marker`, last step): if `‖r_a⁻¹y − Φ(u)‖ < e` (`e < 1/100`), the
-`t`-block of `y` is the full block `(r_i·1 η, r_i·1)` with `|η| ≤ (351/49)ℓ`, `r_i/r_a ≥ 99/100`,
-and the `t`-block of `Φ` is EGP06's listed block
-`blockLift (graphPacketModelBlock ℓ (r_i/r_a) (σw+c))`, then the marker of `t` annihilates
-`DΦ(u)`. -/
 theorem marker_fderiv_of_close_edge_BPE {Φ : ℝ → BlockSpace (fun _ : τ => ℝ²)}
     (hΦ : Differentiable ℝ Φ) (t : τ) {y : BlockSpace (fun _ : τ => ℝ²)}
     {u η eg ra ri ℓ sg cc : ℝ} (hra : 0 < ra) (hri : 0 < ri) (heg0 : 0 ≤ eg) (heg : eg < 1 / 100)
@@ -98,8 +72,6 @@ namespace BoundarySupply
 variable (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
   θ W g δn n B oM) (a : S.EdgeIdx_BAUGD) (sgn c : S.IntTag_BAUGA → ℝ)
 
-/-- The slim blocks of EGP06's model of a small slim chart (`ρ(j) ≤ .99ρ(a)`) are zero: the chart
-is neither listed (listed charts have `ρ(j) > .99ρ(a)`) nor the own tag. -/
 theorem edgeModelOf_slim_eq_zero_of_small_BPE (hΔ : 0 < Δ) (hΛ : 0 ≤ Λ)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (j : S.SlimIdx_BAUGD)
     (hj : S.rho j.1 ≤ 99 / 100 * S.rho a.1) (u : ℝ) :
@@ -118,7 +90,6 @@ theorem edgeModelOf_slim_eq_zero_of_small_BPE (hΔ : 0 < Δ) (hΛ : 0 ≤ Λ)
   simp only [egpModelComponent_BAUGP, hS, ite_false]
   rfl
 
-/-- The edge blocks of EGP06's model of a small edge chart (`ρ(j) ≤ .99ρ(a)`) are zero. -/
 theorem edgeModelOf_edge_eq_zero_of_small_BPE (hΔ : 0 < Δ) (hΛ : 0 ≤ Λ)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (j : S.EdgeIdx_BAUGD)
     (hj : S.rho j.1 ≤ 99 / 100 * S.rho a.1) (u : ℝ) :
@@ -141,7 +112,6 @@ theorem edgeModelOf_edge_eq_zero_of_small_BPE (hΔ : 0 < Δ) (hΛ : 0 ≤ Λ)
   simp only [egpModelComponent_BAUGP, hji, hE, ite_false]
   rfl
 
-/-- The block of a LISTED edge chart `j ≠ a` of EGP06's model. -/
 theorem edgeModelOf_edge_listed_BPE (j : S.EdgeIdx_BAUGD) (hne : j.1 ≠ a.1)
     (hl : letI := inducedMetricSpace S.completion.metric
       letI := S.completion.complete
@@ -159,7 +129,6 @@ theorem edgeModelOf_edge_listed_BPE (j : S.EdgeIdx_BAUGD) (hne : j.1 ≠ a.1)
     (.inr (.inr (.inl j))) u = _
   simp only [egpModelComponent_BAUGP, hne, hl, ite_true, ite_false]
 
-/-- The block of an UNLISTED edge chart `j ≠ a` of EGP06's model is zero. -/
 theorem edgeModelOf_edge_unlisted_BPE (j : S.EdgeIdx_BAUGD) (hne : j.1 ≠ a.1)
     (hl : letI := inducedMetricSpace S.completion.metric
       letI := S.completion.complete
@@ -176,7 +145,6 @@ theorem edgeModelOf_edge_unlisted_BPE (j : S.EdgeIdx_BAUGD) (hne : j.1 ≠ a.1)
   simp only [egpModelComponent_BAUGP, hne, hl, ite_false]
   rfl
 
-/-- The zero block of EGP06's model of a zero support missing `D_a = B(a, 20Δρ(a))` is zero. -/
 theorem edgeModelOf_zero_eq_zero_BPE (k : S.ZeroIdx_BAUGC)
     (hk : letI := inducedMetricSpace S.completion.metric
       letI := S.completion.complete

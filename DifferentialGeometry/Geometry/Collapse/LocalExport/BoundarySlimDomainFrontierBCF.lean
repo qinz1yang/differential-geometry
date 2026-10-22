@@ -1,22 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimCutFacesBCF
 import Mathlib.Topology.Maps.Proper.CompactlyGenerated
 
-/-!
-# BCF01 G1a input: the relative frontier of `D₃` lies in the image of the old faces (lane B-BCF134)
-
-Text v3 G1a needs `∂_{B₃} D₃ ⊆ Kset` for `Kset ⊇ f₃(∂M₁ ∩ X₃)` (the shared kernel's regularity clause).
-This file proves the inclusion `∂_{B₃} D₃ ⊆ f₃(∂M₁ ∩ X₃)` from properness and saturation only:
-
-* `relFrontier_image_subset_BCF` (generic): `f` continuous on an open `U` onto `B` (a metric space),
-  proper over `B`, `M` closed and `f`-saturated in `U`; then every relative frontier point of `f(M ∩ U)`
-  in `B` is the image of a point of `∂M ∩ U` (`f|U : U → B` is a closed map, `IsProperMap`);
-* `BoundaryActualZeroDomains_BIFc.relFrontier_slimBaseDomain_subset_BCF` (binding): for the actual zero
-  domains, `D₃ \ int_{B₃} D₃ ⊆ f₃(∂M₁ ∩ X₃)`.
-
-The other G1a inputs (finiteness of `f₃(∂M₁ ∩ X₃)` by F4c + F5 + F5z, regularity of `D₃`, compactness of
-the slab image) remain open (lane F).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -24,15 +8,12 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-/-- **Relative frontier of a saturated image** (generic): for `f` continuous on an open `U`, proper over
-`B = f(U)` (a metric space), and a closed `f`-saturated `M`, the relative frontier of `f(M ∩ U)` in `B`
-lies in `f(∂M ∩ U)`. -/
 theorem relFrontier_image_subset_BCF {X Y : Type*} [TopologicalSpace X] [MetricSpace Y] {f : X → Y}
     {U : Set X} {Bs : Set Y} (hcont : ContinuousOn f U) (himg : f '' U = Bs)
     (hproper : ∀ Kc ⊆ Bs, IsCompact Kc → IsCompact (U ∩ f ⁻¹' Kc)) {M : Set X} (hM : IsClosed M)
@@ -107,8 +88,6 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {Ξ Sg eg c cw : Fin 3 → ℝ} {bcut bder κ : ℝ}
   {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ}
 
-/-- **The relative frontier of `D₃` lies in the image of the old faces**: for the actual zero domains,
-`D₃ \ int_{B₃} D₃ ⊆ f₃(∂M₁ ∩ X₃)`. -/
 theorem BoundaryActualZeroDomains_BIFc.relFrontier_slimBaseDomain_subset_BCF
     {Bs : BoundaryGaf02BasesV2 C} (Z : BoundaryActualZeroDomains_BIFc C Bs) :
     Bs.slimBaseDomain_BIFc \ relInterior_BIF (Bs.base 2) Bs.slimBaseDomain_BIFc ⊆
@@ -116,7 +95,6 @@ theorem BoundaryActualZeroDomains_BIFc.relFrontier_slimBaseDomain_subset_BCF
   relFrontier_image_subset_BCF (Bs.continuousOn_stageMap_BCF 2) (Bs.image_eq 2) (Bs.proper 2)
     C.isClosed_M₁_BCF fun p hp q hq hpq hpM => Z.face_saturated 2 (by decide) p hp q hq hpq hpM
 
-/-- **Consumer**: on every v2 decomposition. -/
 theorem BoundaryActualDecompositionV2.relFrontier_slimBaseDomain_dec_BCF
     (dec : BoundaryActualDecompositionV2 C) :
     dec.bases.slimBaseDomain_BIFc \ relInterior_BIF (dec.bases.base 2) dec.bases.slimBaseDomain_BIFc ⊆

@@ -5,10 +5,10 @@ noncomputable section
 open Set Filter Manifold MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman
 open scoped Manifold ContDiff Topology NNReal BigOperators
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 universe u
 
 private local instance : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
@@ -16,8 +16,6 @@ private local instance : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp�
 open private exceptional_mem_inner_window from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventCapNoShortcut
 
-/-- The actual endpoint-pair construction also permits the zero-clock event.
-The selected seed trace, supplied curve and common cap family stay fixed. -/
 theorem exists_old_seed_and_endpoint_outside_retained_cap_windows_of_nonneg_clock
     (H : ObservedHistory.{u}) (parameters : CutoffParameters)
     (records : ∀ j : Fin H.eventCount, GeometricCutoffRecord H j parameters)
@@ -147,4 +145,4 @@ theorem exists_old_seed_and_endpoint_outside_retained_cap_windows_of_nonneg_cloc
   rw [hz]
   exact hqoutside c
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

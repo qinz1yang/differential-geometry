@@ -3,14 +3,6 @@ import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.LinearAlgebra.Dual.Lemmas
 import DifferentialGeometry.Geometry.Thurston.PlaneDeck
 
-/-!
-# Constructed lattices in integer coordinate hyperplanes
-
-The kernel of an onto real coordinate that is integer on a full lattice contains a full
-lattice of its own. Integer combinations of the original basis explicitly span that kernel;
-its discreteness comes from the actual inclusion into the original lattice.
--/
-
 set_option autoImplicit false
 
 noncomputable section

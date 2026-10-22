@@ -1,9 +1,10 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.FiniteConcatenation
+
 set_option autoImplicit false
 noncomputable section
 open Set
-namespace GC.GeneralFlow
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 def transport_closed_slab {P P' : OrientedThreeStage.{u}} {a b a' b' : ℝ}
@@ -67,9 +68,9 @@ theorem marked_finite_history_concatenation {P : OrientedThreeStage.{u}} {g : P.
     ∃ (J : RetainedCoreHistory.{u}) (A' : InitialIdentification P g J.toHistory),
       A.IsPrefixOf A' ∧ J.horizon = K.horizon + H.time (Fin.last H.eventCount) ∧
       J.eventCount = H.eventCount + K.eventCount ∧ HistoryEventControl J ∧
-      ∀ i, GC.Surgery.ActualMetricEventGeometry (J.coreEvent i).toMetricCutCapEvent := by
+      ∀ i, DifferentialGeometry.RicciFlow.Surgery.ActualMetricEventGeometry (J.coreEvent i).toMetricCutCapEvent := by
   obtain ⟨J,hp,hj,hn,hc,-,-⟩ := finite_history_concatenation H K hH hK hs hm hB
   obtain ⟨A',ha⟩ := marking_of_actual_prefix A hp
   exact ⟨J,A',ha,hj,hn,hc,fun i => controlled_event_geometry (J.coreEvent i) (hc i)⟩
 
-end GC.GeneralFlow
+end DifferentialGeometry.RicciFlow.Surgery

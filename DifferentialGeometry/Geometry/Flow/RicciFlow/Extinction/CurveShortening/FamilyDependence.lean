@@ -31,7 +31,7 @@ open Bundle Manifold Set Filter
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -86,7 +86,7 @@ theorem curveShorteningUniformLocalDependence_of_isEmpty [IsEmpty M]
     CurveShorteningUniformLocalDependence (I := I) (M := M) B d :=
   fun c₀ _ _ => (inferInstance : IsEmpty M).elim (c₀.map 0)
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 noncomputable section
 
@@ -94,7 +94,7 @@ open Set Filter
 open DifferentialGeometry.Geometry.Curvature
 open scoped ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 private theorem exists_left_time_mem_of_continuous
     {a T τ : ℝ} (haT : a < T) (hτ : 0 < τ)
@@ -333,10 +333,9 @@ theorem isOpen_setOf_exists_continuous_solution_family
   · intro p
     exact (hextsol p).mono_Icc le_rfl hS.2.le hS.1
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 end
-
 
 noncomputable section
 
@@ -344,8 +343,7 @@ open Set Filter
 open DifferentialGeometry.Geometry.Curvature
 open scoped ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
-
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -566,7 +564,7 @@ theorem exists_continuous_solution_family_of_reference_solution
     exact (not_lt_of_ge hle) hSend
   exact hmono had hdend hFend
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 end
 
@@ -576,7 +574,7 @@ open Set
 open DifferentialGeometry.Geometry.Curvature
 open scoped ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -615,7 +613,7 @@ theorem rfs_csf_family_dependence_of_localUniformDependence
   rw [← hfamily]
   exact hsol p
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 end
 
@@ -628,7 +626,7 @@ noncomputable section
 open Set
 open scoped _root_.Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 private theorem exists_uniform_initial_time_neighborhood
     {C : Type*} [TopologicalSpace C] {a b : ℝ}
@@ -684,7 +682,7 @@ private theorem exists_uniform_initial_time_neighborhood
     change -ρ ≤ p.val.1.val - t₀.val ∧ p.val.1.val - t₀.val + T ≤ ρ
     constructor <;> linarith
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 end
 
@@ -721,7 +719,7 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.SmoothImmersion
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
 
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Parabolic
@@ -833,7 +831,7 @@ private theorem ambient_reference_solutions_on_initial_time_neighborhood
   · intro p
     simpa only [f, Function.comp_def, htime p] using hfacts₀ (pull p)
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.SmoothImmersion
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
 
 end
 
@@ -892,7 +890,7 @@ noncomputable section
 open MeasureTheory Set Filter
 open scoped Manifold ContDiff _root_.Topology ENNReal NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.SmoothImmersion
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
 
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Parabolic
@@ -1172,7 +1170,7 @@ private theorem reference_exists_joint_sobolev_representatives_timeShift
   exact reference_joint_total_sobolev_representatives
     e g initial hinitial u W hW hWlim hWpin
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.SmoothImmersion
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
 
 end
 
@@ -1190,7 +1188,7 @@ open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.SmoothImmersion
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
 
 open private
   CircleHsPi
@@ -1318,7 +1316,7 @@ private theorem reference_selected_retraction_and_ambient_jets
     (hσlo p hp) (hσhi p hp) (u p) (gforce p) hcoeff (hfacts p hp) (hlift p hp)
   simpa only [hf p hp, d] using ((heq.1 t ht x).1)
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.SmoothImmersion
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
 
 end
 
@@ -1333,7 +1331,7 @@ open scoped ContDiff Manifold _root_.Topology
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.CurveMap
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
 
 variable {E F H M : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -1414,7 +1412,7 @@ private theorem contDiffOn_and_continuousOn_mixed_gaugeCoefficient_of_retraction
   simpa only [Nat.zero_add, iteratedDeriv_zero, iteratedDeriv_one,
     ξ, A, G, Φ, gambient, Function.uncurry_def] using h
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.CurveMap
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
 
 end
 
@@ -1479,7 +1477,7 @@ private theorem continuousOn_iteratedDeriv_fst_of_tendstoUniformlyOn
 
 end DifferentialGeometry.Analysis
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 private theorem exists_fixed_normalizing_flows
     {E H M P : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -1581,7 +1579,7 @@ private theorem exists_fixed_normalizing_flows
   · exact congrArg (fun f : ℝ → ℝ => iteratedFDeriv ℝ k f v.1) (heta q v.2 hv.2)
   · exact congrArg (fun f : ℝ → ℝ => iteratedFDeriv ℝ k f v.1) (heqInf v.2 hv.2)
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 namespace DifferentialGeometry.Analysis
 
@@ -1603,7 +1601,7 @@ private theorem tendstoUniformlyOn_of_continuousOn_prod
 
 end DifferentialGeometry.Analysis
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 private theorem exists_fixed_normalizing_flows_continuousOn_iteratedFDerivWithin
     {E H M P : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -1691,7 +1689,7 @@ private theorem exists_fixed_normalizing_flows_continuousOn_iteratedFDerivWithin
   · intro p _ t ht x _
     exact hγode p x t ht
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 end
 
@@ -1733,7 +1731,7 @@ private theorem continuousOn_iteratedFDerivWithin_comp_swap
 
 end DifferentialGeometry.Analysis
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 private theorem continuous_smoothCylinderTopology_reparametrize_of_ambient_jets
     {E H M P : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -1793,7 +1791,7 @@ private theorem continuous_smoothCylinderTopology_reparametrize_of_ambient_jets
   rw [hγcoe q.1 z.1 z.2 hz.2]
   exact hcd q.1 _ z.2 hz.2
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 end
 
@@ -1807,7 +1805,7 @@ open Set
 open DifferentialGeometry.Geometry.Curvature (RealTimeInterval MetricFamilySmoothOn)
 open scoped Manifold ContDiff _root_.Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 private theorem exists_continuous_solution_family_of_retraction_jets
     {E H M P : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -1878,7 +1876,7 @@ private theorem exists_continuous_solution_family_of_retraction_jets
     rw [hF0 p z]
     exact hinit p z
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 end
 
@@ -1906,7 +1904,7 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff _root_.Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Parabolic
@@ -1990,7 +1988,7 @@ theorem curveShorteningLocalUniformDependence_of_compact
     ring
   rw [← hg]
   exact (hsol p).1
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 end
 

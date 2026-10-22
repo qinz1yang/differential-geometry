@@ -1,30 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.SelectedSmoothCoreViaOBD
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryDecompositionV2bOBD
 
-/-!
-# The boundary zero rows `ZeroDomains W` from the actual zero domains (lane O-BD2b)
-
-Lane O-BD1 (by O-BD2b, suffix `_OBD`), group G3 (Z2 on the boundary, draft 74 §3.1 / D74-7 /
-D74-8, review 76 D76-5 bridge Z1). The closed route (`zeroDomainsOfExits74`,
-`Gaf02ChainE.zeroDomains_of_actual_zero_exit74`) needs `φ : X ≃ W` and `∂W = ∅`. On the boundary
-the rows live directly on `W.Carrier` (D76-5) and no carrier identification is used:
-
-* the PIECE of the zero index `k` is the selected solid core `Q k` of the original model sublevel
-  `{radial_k ≤ 2/5} ⊆ W°` (Z1 data, exactly as on the closed route) carried by the inclusion
-  `W° → W` and ZSP02's ONE ambient diffeomorphism `Ψ_k` of `W` (`transport`, (ZH)):
-  map `Ψ_k ∘ val ∘ param`, range `Ψ_k(val {radial_k ≤ 2/5}) = Z_k`;
-* the RATIO is the decomposition's global defining function `defFn k` EXACTLY (smooth, regular on
-  its zeros, `{defFn ≤ 0} = Z_k`, `{defFn = 0} = face = ∂Z_k`);
-* the BUFFER is ZSP02's open face neighbourhood (`ratio_near`) cut down to `W°`; the face lies in
-  `W°` because `Ψ_k` preserves interior points;
-* the MODEL is the selected core's branch (closed branch: `ClosedZeroPiece` with its metric).
-
-Main statement: **`BoundaryActualZeroDomains_BIFc.exists_zeroDomains_OBD Z Q`** — `ZeroDomains W`
-with `σ : Fin count ≃ ZeroIdx`, `range (piece j) = Z_{σ j}`, `ratio j = defFn (σ j)` (the
-`zero_link` of the boundary landing), `pieceBoundary (piece j) = face_{σ j}`, closed branch iff
-the selected core is closed.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -32,10 +8,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Analysis DifferentialGeometry.Topology GC.GraphManifold
-  GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -50,12 +26,10 @@ section Inclusion
 
 variable (W : CompactCarrier.{0})
 
-/-- The inclusion `W° → W` (interior atlas) is smooth. -/
 theorem contMDiff_pieceInteriorVal_OBD :
     ContMDiff (𝓡 3) W.model ∞ (Subtype.val : W.pieceInterior ⊤ → W.Carrier) :=
   (isLocalDiffeomorph_pieceInterior_val W ⊤).contMDiff
 
-/-- The inclusion `W° → W` has bijective differential. -/
 theorem bijective_mfderiv_pieceInteriorVal_OBD (x : W.pieceInterior ⊤) :
     Bijective (mfderiv (𝓡 3) W.model (Subtype.val : W.pieceInterior ⊤ → W.Carrier) x) := by
   have h := ((isLocalDiffeomorph_pieceInterior_val W ⊤).mfderivToContinuousLinearEquiv
@@ -63,14 +37,12 @@ theorem bijective_mfderiv_pieceInteriorVal_OBD (x : W.pieceInterior ⊤) :
   rwa [← ContinuousLinearEquiv.coe_coe,
     IsLocalDiffeomorph.mfderivToContinuousLinearEquiv_coe] at h
 
-/-- The inclusion `W° → W` is an open embedding. -/
 theorem isOpenEmbedding_pieceInteriorVal_OBD :
     Topology.IsOpenEmbedding (Subtype.val : W.pieceInterior ⊤ → W.Carrier) :=
   (W.pieceInterior ⊤).isOpen.isOpenEmbedding_subtypeVal
 
 variable {W}
 
-/-- An ambient diffeomorphism of `W` keeps the points of `W°` in the interior of `W`. -/
 theorem diffeo_val_mem_interior_OBD (Ψ : W.Carrier ≃ₘ⟮W.model, W.model⟯ W.Carrier)
     (q : W.pieceInterior ⊤) : Ψ q.val ∈ W.interior := by
   have hq : q.val ∈ W.model.interior W.Carrier := by
@@ -94,11 +66,6 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
 
 namespace BoundaryActualZeroDomains_BIFc
 
-/-- **Z2 on the boundary** (draft 74 §3.1, D74-7 / D74-8; D76-5: rows directly on `W.Carrier`):
-the actual zero domains of the decomposition and the selected solid cores `Q k` of the original
-model sublevels `{radial_k ≤ 2/5} ⊆ W°` (Z1 data, as on the closed route) give `ZeroDomains W`
-whose pieces are `Ψ_k ∘ val ∘ param` (range `Z_k`, model boundary the face), whose ratios are the
-global defining functions EXACTLY, and whose models are the selected cores' branches. -/
 theorem exists_zeroDomains_OBD {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ}
     {Bs : BoundaryGaf02BasesV2 C} (Z : BoundaryActualZeroDomains_BIFc C Bs)
     (Q : ∀ k : S.ZeroIdx_BAUGC,

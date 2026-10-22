@@ -1,22 +1,5 @@
 import DifferentialGeometry.Geometry.Geodesic.Convergence.FiniteMinimizingLimit
 
-/-!
-# Convergence in the tangent bundle read in one chart, for a finite-order limit metric
-
-Tools for sequence arguments around LC50′ (lane F7-DOWN). Fix `x₀ : N` and its extended chart
-`ψ = extChartAt I x₀`. A sequence `⟨x k, a k⟩` of the tangent bundle converges to `⟨x₀, α⟩` exactly
-when `x k → x₀` and the chart readings `dψ (a k)` converge to `α` (the reading at the centre is the
-identity). Consequences:
-
-* `tendsto_inner_of_tendsto_tangentBundle`: the `C^{r+1}` metric `G` (`1 ≤ r`) is continuous along
-  such pairs of sequences over the same base points;
-* `tendsto_pullback_inner_of_tendsto`: for LFR14-shaped data (exhaustion and `C⁰` convergence of
-  the pulled-back chart coefficients) and indices `σ k → ∞`,
-  `g_{σ k}(d j (a k), d j (b k)) → G(α, β)`;
-* `exists_subseq_tendsto_tangentBundle_of_inner_le`: `G`-bounded vectors over a convergent sequence of base
-  points have a convergent subsequence in `TN`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -61,15 +44,12 @@ private theorem tendsto_bilin_apply₂ {X : Type*} {l : Filter X}
     (B₀ u₀, v₀)).comp (h1.prodMk_nhds hv)
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] in
-/-- The reading of a tangent vector at the centre of its chart is the vector itself. -/
 theorem mfderiv_extChartAt_self_apply (x₀ : N) (α : TangentSpace I x₀) :
     mfderiv I 𝓘(ℝ, E) (extChartAt I x₀) x₀ α = α := by
   rw [mfderiv_extChartAt_self]
   rfl
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] in
-/-- **Readings of a convergent sequence.** If `⟨x k, a k⟩ → ⟨x₀, α⟩` in `TN`, then `x k → x₀` and the
-readings `d(extChartAt I x₀) (a k)` converge to `α`. -/
 theorem tendsto_mfderiv_extChartAt_of_tendsto {X : Type*} {l : Filter X} {x : X → N} {x₀ : N}
     {a : ∀ k, TangentSpace I (x k)} {α : TangentSpace I x₀}
     (ha : Tendsto (fun k => (⟨x k, a k⟩ : TangentBundle I N)) l (𝓝 ⟨x₀, α⟩)) :
@@ -94,8 +74,6 @@ theorem tendsto_mfderiv_extChartAt_of_tendsto {X : Type*} {l : Filter X} {x : X 
   rw [extChartAt_tangent_apply_eq_mfderiv v₀ (⟨x k, a k⟩ : TangentBundle I N) hk]
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] in
-/-- **Convergence from the readings.** If `x k → x₀` and the readings
-`d(extChartAt I x₀) (a k)` converge to `α`, then `⟨x k, a k⟩ → ⟨x₀, α⟩` in `TN`. -/
 theorem tendsto_tangentBundle_of_tendsto_mfderiv_extChartAt {X : Type*} {l : Filter X}
     {x : X → N} {x₀ : N} {a : ∀ k, TangentSpace I (x k)} {α : TangentSpace I x₀}
     (hx : Tendsto x l (𝓝 x₀))
@@ -131,7 +109,6 @@ theorem tendsto_tangentBundle_of_tendsto_mfderiv_extChartAt {X : Type*} {l : Fil
   exact e.left_inv hk'
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] in
-/-- Scaling along a convergent sequence: `⟨x k, c • a k⟩ → ⟨x₀, c • α⟩`. -/
 theorem tendsto_tangentBundle_const_smul {X : Type*} {l : Filter X} {x : X → N} {x₀ : N}
     {a : ∀ k, TangentSpace I (x k)} {α : TangentSpace I x₀} (c : ℝ)
     (ha : Tendsto (fun k => (⟨x k, a k⟩ : TangentBundle I N)) l (𝓝 ⟨x₀, α⟩)) :
@@ -142,8 +119,6 @@ theorem tendsto_tangentBundle_const_smul {X : Type*} {l : Filter X} {x : X → N
   exact (map_smul (mfderiv I 𝓘(ℝ, E) (extChartAt I x₀) (x k)) c (a k)).symm
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] in
-/-- Fibrewise difference along convergent sequences over the same base points:
-`⟨x k, a k - b k⟩ → ⟨x₀, α - β⟩`. -/
 theorem tendsto_tangentBundle_sub {X : Type*} {l : Filter X} {x : X → N} {x₀ : N}
     {a b : ∀ k, TangentSpace I (x k)} {α β : TangentSpace I x₀}
     (ha : Tendsto (fun k => (⟨x k, a k⟩ : TangentBundle I N)) l (𝓝 ⟨x₀, α⟩))
@@ -156,7 +131,6 @@ theorem tendsto_tangentBundle_sub {X : Type*} {l : Filter X} {x : X → N} {x₀
   exact (map_sub (mfderiv I 𝓘(ℝ, E) (extChartAt I x₀) (x k)) (a k) (b k)).symm
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] in
-/-- Fibrewise sum along convergent sequences over the same base points. -/
 theorem tendsto_tangentBundle_add {X : Type*} {l : Filter X} {x : X → N} {x₀ : N}
     {a b : ∀ k, TangentSpace I (x k)} {α β : TangentSpace I x₀}
     (ha : Tendsto (fun k => (⟨x k, a k⟩ : TangentBundle I N)) l (𝓝 ⟨x₀, α⟩))
@@ -169,8 +143,6 @@ theorem tendsto_tangentBundle_add {X : Type*} {l : Filter X} {x : X → N} {x₀
   exact (map_add (mfderiv I 𝓘(ℝ, E) (extChartAt I x₀) (x k)) (a k) (b k)).symm
 
 omit [FiniteDimensional ℝ E] in
-/-- **Continuity of a finite-order metric along the tangent bundle.** If `⟨x k, a k⟩ → ⟨x₀, α⟩`
-and `⟨x k, b k⟩ → ⟨x₀, β⟩`, then `G(a k, b k) → G(α, β)`. -/
 theorem tendsto_inner_of_tendsto_tangentBundle {r : ℕ∞} (hr : 1 ≤ r)
     (G : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : N → Type _))
     {X : Type*} {l : Filter X} {x : X → N} {x₀ : N} {a b : ∀ k, TangentSpace I (x k)}
@@ -202,7 +174,6 @@ section Approximants
 variable {M' : Type*} [TopologicalSpace M'] [ChartedSpace H M'] [IsManifold I ∞ M']
 
 omit [FiniteDimensional ℝ E] in
-/-- Pulled-back chart coefficients of `j ∘ ψ⁻¹` read `g(d j a, d j b)`. -/
 theorem pullbackMetricCoefficients_extChartAt_apply (g : SmoothRiemannianMetric I M')
     {K : ℕ} (hK : 1 ≤ K) (j : PartialDiffeomorph I I N M' K) (x₀ : N) {y : N}
     (hy : y ∈ (extChartAt I x₀).source) (hyj : y ∈ j.source) (a b : TangentSpace I y) :
@@ -235,10 +206,6 @@ section Pullback
 variable {M : ℕ → Type*} [∀ i, TopologicalSpace (M i)] [∀ i, ChartedSpace H (M i)]
   [∀ i, IsManifold I ∞ (M i)]
 
-/-- **Transfer of the approximating metrics along `TN`.** For LFR14-shaped data (exhaustion and
-`C⁰` convergence of the pulled-back chart coefficients) and indices `σ k → ∞`: if
-`⟨x k, a k⟩ → ⟨x₀, α⟩` and `⟨x k, b k⟩ → ⟨x₀, β⟩`, then
-`g_{σ k}(d j_{σ k} (a k), d j_{σ k} (b k)) → G(α, β)`. -/
 theorem tendsto_pullback_inner_of_tendsto {r : ℕ∞} (hr : 1 ≤ r)
     (G : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : N → Type _))
     (g : ∀ i, SmoothRiemannianMetric I (M i)) {K : ℕ} (hK : 1 ≤ K)
@@ -298,9 +265,6 @@ theorem tendsto_pullback_inner_of_tendsto {r : ℕ∞} (hr : 1 ≤ r)
 
 end Pullback
 
-/-- **`G`-bounded vectors have convergent subsequences.** Over a convergent sequence of base points
-`x k → x₀`, vectors with `G(a k, a k) ≤ B` have a subsequence converging in `TN` to a vector over
-`x₀`. -/
 theorem exists_subseq_tendsto_tangentBundle_of_inner_le {r : ℕ∞} (hr : 1 ≤ r)
     (G : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : N → Type _))
     {x : ℕ → N} {x₀ : N} (hx : Tendsto x atTop (𝓝 x₀)) (a : ∀ k, TangentSpace I (x k)) {B : ℝ}

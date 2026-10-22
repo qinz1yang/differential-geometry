@@ -1,31 +1,19 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedSideDataGermData
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedCollarAdapter
-
-/-!
-# From a collar germ to mixed side data
-
-Lane N2f, tier 2. The text of the elementary collar adapter
-(`Seifert/MoveSplitCappedCollarAdapter.lean`, lane X41) for a mixed stage: precomposing the germ
-side maps by the radius-three disc compression `exists_discCollarCompression` gives
-`MixedStage.SideData` for every collar height `0 < δ₂ ≤ bound` (`sideData_of_collarGerm`,
-`exists_sideData_of_collarGerm`); ports, holonomies and images are retained.
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedSideDataGermData
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedCollarAdapter
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff
 
 universe u
 
-namespace GC.Seifert.RelativeNormalization.MixedStage
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization.MixedStage
 
-open GC.Seifert.ElementaryPresentation (OnSolidBoundary)
+open DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation (OnSolidBoundary)
 
 private local instance : ChartedSpace (EuclideanHalfSpace 2)
     (discPlanarBase.{u} 1).surface.Carrier :=
@@ -84,7 +72,7 @@ def sideData_of_collarGerm (G : σ.SideDataGerm SD K a) {δ₂ : ℝ}
       (P.contMDiff.mdifferentiableAt (by simp))]
     exact (G.mfderiv_bijective t (P q)).comp hbP
   · intro t p s hs hs1
-    change G.solid t (R ((discPlanarBase.{u} 1).collar 0 (p.1, halfPoint s hs)), p.2) = _
+    change G.solid t (R ((discPlanarBase.{u} 1).collar 0 (p.1, halfSpacePoint s hs)), p.2) = _
     rw [hcollar p.1 s hs hs1, G.collar t p (k * s) (mul_nonneg hk.le hs)
       (G.ratio_mul_lt hδ₂ hbound hs1 t)]
     have he : G.δ_star * (k * s) = δ₂ * s := by
@@ -115,4 +103,4 @@ theorem exists_sideData_of_collarGerm (G : σ.SideDataGerm SD K a) :
     ∃ δ₀ > (0 : ℝ), ∀ δ₂, 0 < δ₂ → δ₂ ≤ δ₀ → Nonempty (σ.SideData SD K a δ₂) :=
   ⟨G.bound, G.bound_pos, fun δ₂ hδ₂ hbound => ⟨sideData_of_collarGerm G (δ₂ := δ₂) hδ₂ hbound⟩⟩
 
-end GC.Seifert.RelativeNormalization.MixedStage
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization.MixedStage

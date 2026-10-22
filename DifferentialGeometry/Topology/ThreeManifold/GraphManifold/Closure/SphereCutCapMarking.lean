@@ -2,22 +2,18 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.SphereC
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.SphereCapGlobalOrientation
 import DifferentialGeometry.Topology.Manifold.OrientationDiffeomorphTransport
 
-/-!
-Actual opposite cap markings for the two sides of one positively folded spherical cut.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Filter Manifold TopologicalSpace
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
 open DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 attribute [local instance] Handle.closedCellChartedSpaceSucc Handle.closedCellIsManifold
 
@@ -66,7 +62,6 @@ private theorem sphereCutMarkingNormalReflection_negative
   exact (Orientation.map_eq_neg_iff_det_neg (O.orientation p) L (by
     change 3 = Module.finrank ℝ (EuclideanSpace ℝ (Fin 2) × ℝ)
     simp)).mpr hd
-
 
 section NativeCut
 
@@ -347,4 +342,4 @@ theorem sphereCutCapMarking_antipodal :
 
 end NativeCut
 
-end GC.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

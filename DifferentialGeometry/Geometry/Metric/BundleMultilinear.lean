@@ -129,7 +129,6 @@ theorem multilinearRiemannianMetric_inner_tensorOfInnerSL (k : ℕ) (x : B)
 
 end Bundle
 
-
 namespace Bundle
 
 variable {EB : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB]

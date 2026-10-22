@@ -3,6 +3,7 @@ import DifferentialGeometry.Analysis.Sobolev.Manifold.Measure.UniformChartCompar
 import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Equivalence.IntrinsicToChart.GradientProduct
 import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Equivalence.IntrinsicToChart.UnitFiber
 import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Equivalence.IntrinsicToChart.WeakDerivative
+
 open DifferentialGeometry.Geometry.Operator
 
 noncomputable section

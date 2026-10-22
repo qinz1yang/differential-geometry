@@ -3,7 +3,7 @@ import Mathlib.Topology.Instances.Real.Lemmas
 
 set_option autoImplicit false
 noncomputable section
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle Manifold Filter Set
 open DifferentialGeometry.Geometry.Curvature
@@ -14,7 +14,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M]
-
 
 theorem solution_metric_eq_of_eqOn_Ioo
     {D₁ D₂ : RealTimeInterval}
@@ -68,4 +67,4 @@ theorem solution_metric_eqOn_Icc_of_eqOn_Ico
       (fun t ht => heq ⟨ht.1.le, ht.2⟩)
   · exact heq ⟨ht.1, htb⟩
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

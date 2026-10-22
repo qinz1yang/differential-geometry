@@ -3,32 +3,22 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HFEGlue_S133
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HAbs_S105
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.MicroWholeBallShi_O13
 
-/-!
-# CH12-S138, group 2b: `hTrace_S138` -- the centre trace of `[FROZEN] CH12-S133 hTrace` from `hCapWin` and `hBall`
-
-`hTrace_S138 Hp hP2 hCapWin hBall : <hTrace of hFEcore_of_trace_S133, verbatim>`.  Group 1 (`centreTrace_S138`) gives the trace
-`X` of `q'` down to `a₀ = s.time - (τ₁+τ₂)(θ'ρ)²` with scalar `≤ 4 max(C0,1)/ρ²` on it; the |Rm| bound on the 20r-balls
-is the inline binder `hBall` (`[FROZEN] CH12-S138 hBall`, group 2 of the S133 plan, producer open).
-Constants: `τ₀ := min τ₀_B (min (1/(16 Cb C0')) (c₀θ/(8C0')))` (`Cb = Ctime+1`, `C0' = max C0 1`), `bF := bF_B`,
-`θ₁ := min θ_B (min 1 (θ/((τ₁+τ₂)R²)))` (`R = max (neckRadius 0) 1`), `TF := max Tc T₁ θ TF_B 1`, `εF := min εF_B εc ε₀'`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-  DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+  DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
+  DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
   DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
   DifferentialGeometry.Geometry.Riemannian
 open scoped Manifold ContDiff ENNReal NNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ}
 
 private theorem hTrace_S138_window_bounds
     (Cb C0' c₀ θ τG τ₁ τ₂ R θ' ρ : ℝ)
@@ -84,7 +74,7 @@ private theorem hTrace_S138_window_bounds
   exact ⟨hL0, hLθ, hLb, hLc⟩
 
 theorem hTrace_S138
-    (Hp : GC.LongTime.AnalyticSurgeryProfile F δ) {Ctime : ℝ≥0} (hP2 : P2_O2 Hp Ctime)
+    (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ) {Ctime : ℝ≥0} (hP2 : P2_O2 Hp Ctime)
     (hCapWin : ∀ (θ Dcap : ℝ), StandardCap.transitionEnd + 3 < Dcap → ∃ (Tc εc : ℝ), 0 < εc ∧
       ∀ s : RegularSlice F.observation, Tc ≤ s.time → ∀ T₀ : ℝ, Tc ≤ T₀ → T₀ ≤ s.time →
       ∀ (pp : CutoffParameters)
@@ -252,7 +242,6 @@ theorem hTrace_S138
       Hp.radius_antitone (Set.mem_Ici.mpr le_rfl) (Set.mem_Ici.mpr s.positive.le) s.positive.le
     have h3 : Hp.parameters.neckRadius 0 ≤ R := le_max_left _ _
     exact hρN.trans (h2.trans h3)
-  -- the window length `L = (τ₁+τ₂)(θ'ρ)²`
   set L : ℝ := (τ₁ + τ₂) * (θ' * ρ) ^ 2 with hL
   obtain ⟨hL0, hLθ, hLb, hLc⟩ := hTrace_S138_window_bounds Cb C0' c₀ θ τG τ₁ τ₂ R θ' ρ
     hCbp hC0'p hτGp hτ₁ hτ₂ hτ₁G hτ₂G hτG1 hτG2 hRpos hθ' hθ'1 hρ hρR hθ'R
@@ -317,4 +306,4 @@ theorem hTrace_S138
   exact (toRestriction_scalar_S138 (sliceTowerHistory_CX2 s) (sliceTowerTime_CX2 s) (hat := hat')
     XT v hav hvt).trans_le (hXT _ hav hvt)
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

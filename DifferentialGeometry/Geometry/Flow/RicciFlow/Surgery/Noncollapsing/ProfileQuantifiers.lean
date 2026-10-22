@@ -1,6 +1,6 @@
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
-namespace GC.Surgery
+namespace DifferentialGeometry.RicciFlow.Surgery
 set_option autoImplicit false
 
 theorem separate_horizon_profiles :
@@ -31,4 +31,4 @@ theorem finite_horizon_choice_does_not_supply_one_profile :
       0 < δ t ∧ δ t ≤ 1 / B) :=
   ⟨separate_horizon_profiles, no_single_profile⟩
 
-end GC.Surgery
+end DifferentialGeometry.RicciFlow.Surgery

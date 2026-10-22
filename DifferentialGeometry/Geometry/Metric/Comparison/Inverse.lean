@@ -9,7 +9,7 @@ open Bundle Filter Manifold Set
 open scoped _root_.Topology ContDiff Manifold ENNReal
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open CanonicalNeighborhood
 
@@ -156,6 +156,6 @@ theorem edistOf_symm_pair_le_of_metric_lower_on_compact_ball
 
 end Capture
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

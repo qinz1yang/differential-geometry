@@ -1,28 +1,6 @@
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.TowerEngineR12
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.FoldCompetitorSeamR4C
 
-/-!
-# S-MY-R12 G4：R4r `reparametrized_fold_competitor_R12`（由 S-MY-R4C 同胚缩放 chart 证明）
-
-scratch `MYD3/R10R14.lean` 的 R4r 合同 `reparametrized_fold_competitor_MYD3`（`reparametrized fold ⇒
-严格更小、同 trace 的 Lipschitz competitor`）在源码树里不是新合同，而是 S-MY-R4C
-`exists_better_competitor_of_fold_seam_R4C` 的特例
-（`[T2Space M]` + charted ⇒ locally compact ⇒ `T3Space`）：`HasReparametrizedFold_R12 g a U₀` 的 seam
-`[p - R, p + R]` 与 sheet `a`、`a ∘ conj`（`ψᵢ` reparametrize 到 `U₀`）在半盘 `closedHalfDisk p R` 上，
-而 R4C 要的是 `sourceChart` `χ`（`χ '' D̄ ⊆ D°`）下的 chart sheet。取**同胚缩放**
-`χ z = c z`（`‖p‖ + R < c < 1`）：
-
-* `homPD_R12 c`：`PartialDiffeomorph`（`source = univ`），`χ '' D̄ ⊆ D°`；
-* 新 seam 点 `p / c`、半径 `R / c`；`χ` 把 `closedHalfDisk (p / c) (R / c)` 映入 `closedHalfDisk p R`；
-* sheet `a ∘ χ`、`a ∘ χ ∘ conj = (a ∘ conj) ∘ χ`：`C¹`、differential 单射（`D(F ∘ χ) = c • D F`）；
-* `ψᵢ' = ψᵢ ∘ χ`：`C^∞`、differential 双射、`EqOn` 逐点；
-* fold 条件：Gram 公式的 inward conormal 对 tangent 向量同时数乘 `c > 0` 不变（齐次度 0），
-  所以 `η₊ + η₋ ≠ 0` 原样传递。
-
-于是 `HasReparametrizedFold_R12` 的 R4r 是**已证定理**（`[T2Space M]`；`W = univ`），G2
-`prepared_least_area_embedded_R12` 的 `hR4r` 前提可由它 discharge。
--/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -34,7 +12,6 @@ open scoped Topology Manifold ContDiff NNReal ENNReal ComplexConjugate
 
 namespace DifferentialGeometry.Geometry
 
-/-- 实数缩放 `z ↦ c • z` 作为 `ℂ` 上的连续线性同构（`c ≠ 0`）。 -/
 def homCLE_R12 (c : ℝ) (hc : c ≠ 0) : ℂ ≃L[ℝ] ℂ :=
   ContinuousLinearEquiv.equivOfInverse (c • ContinuousLinearMap.id ℝ ℂ)
     (c⁻¹ • ContinuousLinearMap.id ℝ ℂ)
@@ -43,7 +20,6 @@ def homCLE_R12 (c : ℝ) (hc : c ≠ 0) : ℂ ≃L[ℝ] ℂ :=
 theorem homCLE_R12_apply (c : ℝ) (hc : c ≠ 0) (z : ℂ) : homCLE_R12 c hc z = (c : ℂ) * z := by
   simp [homCLE_R12, Complex.real_smul]
 
-/-- 同胚缩放作为 `PartialDiffeomorph`（`source = univ`）。 -/
 def homPD_R12 (c : ℝ) (hc : c ≠ 0) : PartialDiffeomorph 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ℂ ℂ ∞ :=
   (homCLE_R12 c hc).toDiffeomorph.toPartialDiffeomorph
 
@@ -51,7 +27,6 @@ theorem homPD_R12_apply (c : ℝ) (hc : c ≠ 0) (z : ℂ) : (homPD_R12 c hc : �
   homCLE_R12_apply c hc z
 
 theorem homPD_R12_source (c : ℝ) (hc : c ≠ 0) : (homPD_R12 c hc).source = univ := rfl
-
 
 section Deriv
 
@@ -87,8 +62,6 @@ theorem partialWithin_comp_homPD_R12 {F : ℂ → M} {H H' : Set ℂ} (c : ℝ) 
   rw [hv, hv']
   exact map_smul (show ℂ →L[ℝ] E from mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) F H (homPD_R12 c hc z)) c v
 
-
-/-- Gram 公式的 conormal 对 tangent 向量同时数乘 `c > 0` 不变（齐次度 `0`）。 -/
 theorem conormal_formula_smul_R12
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (x : M) (T N : TangentSpace 𝓘(ℝ, E) x) {c : ℝ}
     (hc : 0 < c) :
@@ -266,7 +239,6 @@ universe u
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace E M]
 
-/-- 缩放换元保持 sheet 的 differential 单射。 -/
 theorem injective_mfderivWithin_comp_homPD_R12 {F : ℂ → M} {c : ℝ} (hc : 0 < c) {p R : ℝ}
     (hR : 0 < R) (hF : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) 1 F (closedHalfDisk p R))
     (hiF : ∀ z ∈ closedHalfDisk p R, Function.Injective
@@ -292,7 +264,6 @@ theorem injective_mfderivWithin_comp_homPD_R12 {F : ℂ → M} {c : ℝ} (hc : 0
   exact hiF _ (hmapsC hz) (smul_right_injective E hc.ne' hvw')
 
 omit [ChartedSpace E M] in
-/-- 缩放换元保持 `ψ` 的 differential 双射。 -/
 theorem bijective_mfderiv_comp_homPD_R12 {c : ℝ} (hc : 0 < c) {p R : ℝ} {ψ : ℂ → ℂ}
     (hψ : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ ψ (openHalfDisk p R))
     (hbψ : ∀ z ∈ (openHalfDisk p R : Set ℂ),
@@ -313,7 +284,6 @@ theorem bijective_mfderiv_comp_homPD_R12 {c : ℝ} (hc : 0 < c) {p R : ℝ} {ψ 
 variable [IsManifold 𝓘(ℝ, E) ∞ M]
 
 omit [IsManifold 𝓘(ℝ, E) ∞ M] in
-/-- fold 和 `η₊ + cast η₋ ≠ 0` 只依赖两个向量在 `E` 里的值。 -/
 theorem fold_sum_ne_zero_of_eq_R12 {x y x' y' : M} (u : TangentSpace 𝓘(ℝ, E) x)
     (v : TangentSpace 𝓘(ℝ, E) y) (u' : TangentSpace 𝓘(ℝ, E) x') (v' : TangentSpace 𝓘(ℝ, E) y')
     (hu : (u' : E) = (u : E)) (hv : (v' : E) = (v : E))
@@ -327,7 +297,6 @@ theorem fold_sum_ne_zero_of_eq_R12 {x y x' y' : M} (u : TangentSpace 𝓘(ℝ, E
     exact h1
   exact h2
 
-/-- 缩放换元下 sheet 的 conormal 不变（seam 点 `p ↦ p / c`）。 -/
 theorem conormal_comp_homPD_one_R12 (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {F : ℂ → M} {c : ℝ}
     (hc : 0 < c) {p R : ℝ}
     (hR : 0 < R) (hF : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) 1 F (closedHalfDisk p R)) :
@@ -352,7 +321,6 @@ theorem conormal_comp_homPD_one_R12 (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) 
   exact (inwardConormalWithin_comp_homPD_of_mdiff_R12 g hc hFd hmapsC hU).trans
     (inwardConormalWithin_congr_pt_R12 g F (closedHalfDisk p R) hχp')
 
-/-- 缩放换元把 seam 点处的 fold 条件原样搬到新坐标（`p ↦ p / c`）。 -/
 theorem fold_ne_zero_comp_homPD_R12 (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {a : C(closedDisk, M)}
     {c : ℝ} (hc : 0 < c) {p R : ℝ} (hR : 0 < R)
     (hs1 : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) 1 (diskExtension a) (closedHalfDisk p R))
@@ -377,11 +345,6 @@ theorem fold_ne_zero_comp_homPD_R12 (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) 
   have h3 := conormal_comp_homPD_one_R12 g hc hR hs2
   exact fold_sum_ne_zero_of_eq_R12 _ _ _ _ h1 (h2.trans h3) hfd
 
-/-- **R4r（reparametrized fold ⇒ 严格更小 competitor）。** `HasReparametrizedFold_R12 g a U₀` 的 seam
-`[p - R, p + R]` 经同胚缩放 `χ = c •`（`‖p‖ + R < c < 1`，使 `χ '' D̄ ⊆ D°`）搬成 S-MY-R4C
-`exists_better_competitor_of_fold_seam_R4C` 的 `sourceChart` 前提表：sheet `a ∘ χ`、`a ∘ conj ∘ χ`，
-`ψᵢ' = ψᵢ ∘ χ`，seam 点 `p / c`，fold 条件在缩放下不变。`W = univ`。结论与 scratch
-`reparametrized_fold_competitor_MYD3` 逐字相同。 -/
 theorem reparametrized_fold_competitor_R12 [FiniteDimensional ℝ E] [T2Space M]
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {U₀ : ℂ → M} (hU₀ : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ U₀ (Metric.ball (0 : ℂ) 1))

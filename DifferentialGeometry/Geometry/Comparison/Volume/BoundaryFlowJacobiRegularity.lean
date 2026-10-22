@@ -1,10 +1,5 @@
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryFlowJacobi
 
-/-!
-Actual incomplete-flow seed variation fields are smooth in the native tangent bundle.
-The field is the slice derivative of the actual joint flow map on its open phase domain.
--/
-
 set_option autoImplicit false
 
 noncomputable section

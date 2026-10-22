@@ -3,19 +3,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SeedVolumeP6
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SelectionGoodP6M
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BoundedCurvatureAtDistanceAnchor_P6L
 
-/-!
-# P6 收口（final-slab 情形）：`Pre841` / selection / 切片二分 三步（O-CH11-P6ANCH G3g，后缀 `_P6M`）
-
-`false_of_selection_finalSlab_P6M`（G3f）的三个 consumer，逐字照 event 版
-（`P6ClosureKRouteP6M` 的 `_pre841` / `_full` 与 `P6ClosureSliceP6M` 的 `_slice`），只把数据前提块
-（`{K} … hanchor0`）换成 final-slab 形（`htl` / `htK` / `G` / `hG`）：
-1. `_pre841`：κ 四项（`hseed`、`ρnc`、`hradii`、`hkappa`）⇐ 一个 `Pre841Data_C11K` + 基点受控球 `hctrl`
-   （G0b `exists_tracedKappa_of_kseq_P6D2` + G4a `hseed_of_pre841_P6M`）；
-2. `_full`：K 层 `hwit` / `hderivK` ⇐ selection Good 区 + 相对 `hdist`（`hwit_hderiv_of_selection_P6M`，
-   对任意 `Kh` 成立，与 slab 无关）；
-3. `_slice`：`hbcad` ⇐ G2 `hbcad_of_slice_dichotomy_P6L` 的切片二分前提 `hslice`。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -24,17 +11,14 @@ open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold NNReal Topology ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
 namespace ObservedHistory
 
-/-- **final-slab 收口 + `Pre841`**：κ 侧四项（`hseed`、`ρnc`、`hradii`、`hkappa`）由**一个**
-`Pre841Data_C11K` 包 + 基点受控球 `hctrl` 给出（`κ = w = d.kappa`），其余前提同
-`false_of_selection_finalSlab_P6M`。 -/
 theorem false_of_selection_finalSlab_pre841_P6M :
     ∃ epsW : ℝ, 0 < epsW ∧ ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW →
     ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} →
@@ -81,7 +65,7 @@ theorem false_of_selection_finalSlab_pre841_P6M :
       (R : ℕ → ℝ) → (hσ : ∀ n, (σ n : ℝ) = t n) → (hyG : ∀ n, HEq (y n) (yG n)) →
       (hRn : ∀ n, R n = (G n).flow.scalar (t n) (yG n)) →
       {r₀ : ℝ} → (hr₀ : 0 < r₀) → (hRpos : ∀ n, 0 < R n) →
-      (d : GC.LongTime.Ch11.Pre841Data_C11K Kh σ y R hRpos) →
+      (d : DifferentialGeometry.RicciFlow.LongTime.Pre841Data_C11K Kh σ y R hRpos) →
       (hctrl : ∀ᶠ n in atTop,
         (Kh n).isParabolicallyRmControlledBall (σ n) (y n) (r₀ / Real.sqrt (R n))) →
       {Phi : ℝ → ℝ} → (hPhi : Perelman.AdmissiblePinchingFunction Phi) →
@@ -158,8 +142,6 @@ theorem false_of_selection_finalSlab_pre841_P6M :
     hnot hRt hanchor0 Kh hKh σ y R hσ hyG hRn hr₀ d.kappa_pos (hseed_of_pre841_P6M d hr₀ hctrl)
     d.kappa_pos ρnc hradii hkappa hPhi hpinchK hqs hqd hwit hderivK hbcad hsel
 
-/-- **final-slab 收口 + `Pre841` + selection Good 区 + 相对 `hdist`**：K 层 `hwit` / `hderiv`
-由 `hwit_hderiv_of_selection_P6M` 给出（阈值 `4 R n`、witness 常数 `C1' C2'`、时间常数 `Ctime'`）。 -/
 theorem false_of_selection_finalSlab_full_P6M :
     ∃ epsW : ℝ, 0 < epsW ∧ ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW →
     ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} →
@@ -206,7 +188,7 @@ theorem false_of_selection_finalSlab_full_P6M :
       (R : ℕ → ℝ) → (hσ : ∀ n, (σ n : ℝ) = t n) → (hyG : ∀ n, HEq (y n) (yG n)) →
       (hRn : ∀ n, R n = (G n).flow.scalar (t n) (yG n)) →
       {r₀ : ℝ} → (hr₀ : 0 < r₀) → (hRpos : ∀ n, 0 < R n) →
-      (d : GC.LongTime.Ch11.Pre841Data_C11K Kh σ y R hRpos) →
+      (d : DifferentialGeometry.RicciFlow.LongTime.Pre841Data_C11K Kh σ y R hRpos) →
       (hctrl : ∀ᶠ n in atTop,
         (Kh n).isParabolicallyRmControlledBall (σ n) (y n) (r₀ / Real.sqrt (R n))) →
       {Phi : ℝ → ℝ} → (hPhi : Perelman.AdmissiblePinchingFunction Phi) →
@@ -291,7 +273,6 @@ theorem false_of_selection_finalSlab_full_P6M :
     (qs := fun n => 4 * R n) (qd := fun n => 4 * R n) (fun _ => le_rfl) (fun _ => le_rfl) hwit
     hderivK hbcad hsel
 
-/-- **final-slab 收口 + G2**：`hbcad` 换成 G2 的切片二分前提 `hslice`（常数 `η₃ Cup Lc` 提到最前）。 -/
 theorem false_of_selection_finalSlab_slice_P6M :
     ∃ η₃ Cup Lc : ℝ, 0 < η₃ ∧ 0 < Cup ∧ 0 < Lc ∧
     ∃ epsW : ℝ, 0 < epsW ∧ ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW →
@@ -339,7 +320,7 @@ theorem false_of_selection_finalSlab_slice_P6M :
       (R : ℕ → ℝ) → (hσ : ∀ n, (σ n : ℝ) = t n) → (hyG : ∀ n, HEq (y n) (yG n)) →
       (hRn : ∀ n, R n = (G n).flow.scalar (t n) (yG n)) →
       {r₀ : ℝ} → (hr₀ : 0 < r₀) → (hRpos : ∀ n, 0 < R n) →
-      (d : GC.LongTime.Ch11.Pre841Data_C11K Kh σ y R hRpos) →
+      (d : DifferentialGeometry.RicciFlow.LongTime.Pre841Data_C11K Kh σ y R hRpos) →
       (hctrl : ∀ᶠ n in atTop,
         (Kh n).isParabolicallyRmControlledBall (σ n) (y n) (r₀ / Real.sqrt (R n))) →
       {Phi : ℝ → ℝ} → (hPhi : Perelman.AdmissiblePinchingFunction Phi) →
@@ -438,4 +419,4 @@ theorem false_of_selection_finalSlab_slice_P6M :
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

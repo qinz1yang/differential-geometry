@@ -5,26 +5,6 @@ import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Bounds.InjectivityRadius
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.MetricSeq
 
-/-!
-# A uniform injectivity radius from curvature, diameter and volume bounds
-
-On a fixed closed connected manifold `M`, consider metrics `gSeq n` with a common curvature bound
-`|Rm| ≤ B`, a common diameter bound `d` and a common lower bound `v > 0` for the total volume. Then
-there is ONE radius `ι > 0`, depending only on `dim M`, `B`, `d`, `v`, below the injectivity radius
-of every `gSeq n` at every point (`exists_uniform_hasInjRadiusAt_pointedMetricSeq`). The chain is
-
-* Ricci lower bound `Ric ≥ -(dim M - 1) q² g` with the explicit `q = (dim M)² B + 1`
-  (`ricciBoundedBelow_of_sqrt_normSq_rm04_le`, from `ricciLower_of_rm`);
-* local Bishop–Gromov (`modelVolume_cross_of_ricciBoundedBelowOn`) between the small ball and the
-  ball of radius `max d 0 + 1`, which is the whole manifold: a common lower bound for the volume of
-  every small ball;
-* the Cheeger–Gromov–Taylor estimate at the scale `R` chosen BEFORE the metrics
-  (`exists_local_volume_inj_radius_scale`), with the explicit real `cgtVolumeInjRadius`.
-
-The metric-space instances of each `gSeq n` are the induced ones of `InducedMetricSpace.lean`;
-completeness comes from compactness, never from the curvature hypothesis.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -52,8 +32,6 @@ private local instance uniformInjMeasurableE : MeasurableSpace E := borel E
 private local instance uniformInjBorelE : BorelSpace E := ⟨rfl⟩
 
 omit [SigmaCompactSpace M] in
-/-- A global bound `|Rm| ≤ B` gives the Ricci lower bound `Ric ≥ -(n - 1) q² g` with the explicit
-`q = n² B + 1`, `n = dim M`, in every dimension (for `n = 1` the Ricci tensor vanishes). -/
 theorem ricciBoundedBelow_of_sqrt_normSq_rm04_le (g : SmoothRiemannianMetric I M) {B : ℝ}
     (hB : 0 ≤ B)
     (hRm : ∀ x : M, Real.sqrt (Tensor0SBundle.normSq0S (I := I) g x 4
@@ -87,9 +65,6 @@ theorem ricciBoundedBelow_of_sqrt_normSq_rm04_le (g : SmoothRiemannianMetric I M
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-/-- **Uniform injectivity radius.** On a closed connected manifold, curvature `|Rm| ≤ B`, diameter
-`≤ d` and total volume `≥ v > 0` give one injectivity-radius lower bound `ι > 0` for every metric
-of a sequence with these bounds, at every basepoint. -/
 theorem exists_uniform_hasInjRadiusAt_pointedMetricSeq [CompactSpace M] [ConnectedSpace M]
     {B d v : ℝ} (hB : 0 < B) (hv : 0 < v) :
     ∃ ι : ℝ, 0 < ι ∧ ∀ (p : M) (gSeq : ℕ → SmoothRiemannianMetric I M),

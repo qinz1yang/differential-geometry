@@ -6,7 +6,7 @@ import DifferentialGeometry.Geometry.Operator.Product
 set_option autoImplicit false
 noncomputable section
 open scoped Manifold ContDiff
-namespace DifferentialGeometry.PDE.RicciFlow.Soliton
+namespace DifferentialGeometry.RicciFlow.Soliton
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Analysis.ODE (curveAt_integralCurve integralCurve_eq_of_agree_zero)
@@ -122,4 +122,4 @@ theorem canonicalMetric_prod
     Diffeomorph.pullbackMetric_prodCongr]
   rfl
 
-end DifferentialGeometry.PDE.RicciFlow.Soliton
+end DifferentialGeometry.RicciFlow.Soliton

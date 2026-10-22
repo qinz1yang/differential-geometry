@@ -4,19 +4,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.MicroWholeBall
 import DifferentialGeometry.Geometry.Comparison.BonnetMyers.RicciPointwise
 import DifferentialGeometry.Geometry.Curvature.LocalPullbackRicci
 
-/-!
-# CH12-O23, group 2: K-core S1 bottom — the `hvol` interface from the centre volume
-
-`ricci_lower_of_buffer_O23`: inside the escape radius, the normalized terminal metrics have
-compact closed balls and `Ric ≥ -2 q₀²` (normalized), from the scalar buffer bound, the backward
-traces and the pinching, via the parabolically Rm-controlled terminal balls
-(`exists_uniform_parabolically_controlled_incoming_terminal_ball_radius`) at every point.
-
-`hvol_of_buffer_centre_O23`: with a volume lower bound at the CENTRE only (normalized scales
-`≤ a₀`), this gives exactly the `hvol` interface of the local KL70.2 chain (O14's leaf
-`normalized_ball_volume_of_centre_O14`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -25,11 +12,11 @@ open Set Filter
 open DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -44,7 +31,6 @@ private local instance opensSigmaCompact_O23 {X : Type*} [TopologicalSpace X]
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel U.isOpen)
 
-/-- Ricci lower bound transported along a local diffeomorphism (pull-back metric). -/
 private theorem ricci_lower_of_localPull_O23 {M N : Type*} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
     [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold ThreeModel ∞ N] [T2Space N]
@@ -63,7 +49,6 @@ private theorem ricci_lower_of_localPull_O23 {M N : Type*} [TopologicalSpace M]
   rw [ricciTensor_localPullMetric, localPullMetric_inner, hw] at this
   exact this
 
-/-- **Ricci lower bound and compactness inside the escape radius** (normalized terminal metrics). -/
 theorem ricci_lower_of_buffer_O23
     (Phi : ℝ → ℝ) (hPhi : Perelman.AdmissiblePinchingFunction Phi) {C : ℝ≥0}
     (H : ℕ → RetainedCoreHistory.{u})
@@ -220,8 +205,6 @@ theorem ricci_lower_of_buffer_O23
         rw [hq₀sq]; ring
     _ ≤ _ := hw
 
-/-- **The `hvol` interface of the local KL70.2 chain from the centre volume** (K-can leaf
-`normalized_ball_volume_of_centre_O14` + `ricci_lower_of_buffer_O23`). -/
 theorem hvol_of_buffer_centre_O23
     (Phi : ℝ → ℝ) (hPhi : Perelman.AdmissiblePinchingFunction Phi) {C : ℝ≥0}
     (H : ℕ → RetainedCoreHistory.{u})
@@ -291,8 +274,6 @@ private local instance pointedLimitRegular_O23 (L : PointedRiemannianManifold.{u
   let _ : LocallyCompactSpace L.M := ChartedSpace.locallyCompactSpace ThreeSpace L.M
   infer_instance
 
-/-- **KL70.2 normalized terminal pointed convergence, K-can form**: the Cone theorem of the O3 chain
-with the local volume test `(σ, hσ, hloc)` replaced by the centre volume `hvx`. -/
 theorem exists_normalized_terminal_pointed_convergence_kcan_O23
     (Phi : ℝ → ℝ) (hPhi : Perelman.AdmissiblePinchingFunction Phi) {C : ℝ≥0}
     (H : ℕ → RetainedCoreHistory.{u})
@@ -401,4 +382,4 @@ theorem exists_normalized_terminal_pointed_convergence_kcan_O23
       exact ne_of_gt (zero_lt_one.trans_le (hQ (f n))))
   exact ⟨f, hf, r, hr, hrlim, P, F, M, hbase, hM, hradial, hcompactP, hcapture, hbounds⟩
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

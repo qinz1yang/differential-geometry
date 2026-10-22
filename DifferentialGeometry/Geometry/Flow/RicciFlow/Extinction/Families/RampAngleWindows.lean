@@ -10,7 +10,7 @@ open Manifold Set MeasureTheory
 open scoped ContDiff
 open DifferentialGeometry.Geometry.Curvature (RealTimeInterval)
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+namespace DifferentialGeometry.RicciFlow.Extinction.Families
 
 open CurveShortening
 
@@ -218,4 +218,4 @@ theorem exists_ramp_angle_windows
 
 end
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+end DifferentialGeometry.RicciFlow.Extinction.Families

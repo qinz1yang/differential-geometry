@@ -5,11 +5,11 @@ noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {N M : Type*} [TopologicalSpace N] [ChartedSpace ThreeSpace N]
   [IsManifold I3 ∞ N] [T2Space N] [SigmaCompactSpace N]
@@ -57,7 +57,6 @@ theorem nonempty_metricComparisonOn_congr_reference
     rw [hj b s hs, heq hs]
     exact C.close a b hab s hs y hy
 
-
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 end

@@ -3,13 +3,6 @@ import DifferentialGeometry.Topology.Manifold.SmoothApproximation.EuclideanValue
 import DifferentialGeometry.Topology.UniformConvergence
 import DifferentialGeometry.Analysis.Calculus.MapConvergence.FiniteComposition
 
-/-!
-# Smooth approximation into an arbitrary target
-
-Compactness is needed only for the source and its image. The target is Hausdorff and
-boundaryless, but need not be compact. The local retraction is used only near that image.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -55,7 +48,6 @@ theorem exists_compact_image_retraction {K : Set B}
   · intro z hz
     exact hz.2
 
-/-- Compact-source `C^k` approximation in arbitrary Hausdorff boundaryless targets. -/
 theorem exists_smooth_seq_chart_tendsto_noncompact
     (k : ℕ) {h : A → B} (hh : ContMDiff I J k h) :
     ∃ hs : ℕ → A → B, (∀ j, ContMDiff I J ∞ (hs j)) ∧
@@ -149,7 +141,6 @@ theorem exists_smooth_seq_chart_tendsto_noncompact
     exact (hj hy).2
   · simpa only [outer, inner, approx, g, Function.comp_apply, hfix] using hcompose
 
-/-- One smooth map simultaneously approximates a finite collection of chart pieces. -/
 theorem exists_smooth_chart_close_noncompact (k : ℕ) {h : A → B}
     (hh : ContMDiff I J k h) {ι : Type*} (s : Finset ι)
     (p : ι → A) (q : ι → B) (K : ι → Set E)

@@ -1,26 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryReplacementClosedBCF2K
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedInterior
 
-/-!
-# Consumer: closedness of the edge piece for `E = F_∂` (`boundaryOriginalMap`)
-
-The closedness kernel `LocalPacketsOnBFRZ.bcf02_isClosed_edgePiece_BCF2K` applied to the ACTUAL
-augmented map of a stored boundary supply `S : BoundarySupplyCore` (BAUG-A's D61-4 public name
-`boundaryOriginalMap`, family `S.family`, scale `S.rho`, completion `S.completion`, BCP04.a from
-`S.scale_spec`), with `π₂ = id`:
-* the `edgeB` block entries of `F_∂` (`edgeBlockU_BCF2K`, `edgeBlockV_BCF2K`) are exactly
-  `(ρ_j η_jζ_j, ρ_jζ_j)` (`edgeBlock_boundaryOriginalMap_BCF2K`), so (ERR) holds with any `c₃ > 0`,
-  (FM) holds by FC27's plateau, (AM0) because the marker vanishes with the cutoff;
-* the height of the SAME map: `s = ℓ_ρ(F_∂)` (scale slot) and `A = u_{E'}(F_∂)` (`E'` slot),
-  `T = A/s` (`heightT_BCF2K`); (EZ) at the marker points of `V = {T ≤ 4Δ}` is proved through the
-  scalar `bcf02_height_EZ_BCF2K` with `κ = z_{E'} = 1` there (the `edgeB` cutoff `ζ_i = 1` forces
-  the height profile and the cutoff-sum ramp to be one) — `s` is the map's own scale slot;
-* `BoundarySupplyCore.bcf02_isClosed_edgePiece_original_BCF2K`: for every closed `M₂` with the
-  original-coordinate consequences of `M₂`, the edge piece
-  `P_e = M₂ ∩ V ∩ ⋃_i {v_i(F_∂) = ρ_i, |u_i(F_∂)| < 4Δρ_i}` (strict, an OPEN base condition) is
-  closed, and compact when `M₂` is.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -28,7 +8,7 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal NNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry GC.Endpoint
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Analysis DifferentialGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -44,7 +24,6 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
   connectedSpace_interior_BDRY2
 
-/-- `1 − χ_{8,9} = edgeHeightProfile` (the same transition profile). -/
 theorem one_sub_cfsRamp_eq_edgeHeightProfile_BCF2K (u : ℝ) :
     1 - cfsRamp lc87EdgeTransition 8 9 u = edgeHeightProfile u := by
   unfold cfsRamp lc87EdgeTransition edgeHeightProfile descendingIntervalProfile
@@ -61,8 +40,6 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
     W g δn n B oM)
 
 open Classical in
-/-- The tangential entry `u_j` of the `edgeB` block of `j` in the target of `F_∂` (zero off the
-revised edge centres). -/
 def edgeBlockU_BCF2K (j : W.pieceInterior ⊤)
     (y : BlockSpace (fun _ : S.IntTag_BAUGA ⊕ Fin S.packet.cusp.count => ℝ²)) : ℝ :=
   letI := inducedMetricSpace S.completion.metric
@@ -72,8 +49,6 @@ def edgeBlockU_BCF2K (j : W.pieceInterior ⊤)
   else 0
 
 open Classical in
-/-- The marker entry `v_j` of the `edgeB` block of `j` in the target of `F_∂` (zero off the revised
-edge centres). -/
 def edgeBlockV_BCF2K (j : W.pieceInterior ⊤)
     (y : BlockSpace (fun _ : S.IntTag_BAUGA ⊕ Fin S.packet.cusp.count => ℝ²)) : ℝ :=
   letI := inducedMetricSpace S.completion.metric
@@ -82,17 +57,13 @@ def edgeBlockV_BCF2K (j : W.pieceInterior ⊤)
     (y (Sum.inl (Sum.inr (Sum.inr (Sum.inl ⟨j, (Set.Finite.mem_toFinset _).mpr hj⟩))))).snd
   else 0
 
-/-- The height of `F_∂` itself: `T = u_{E'}(F_∂)/ℓ_ρ(F_∂)` (the `E'` slot's tangential entry over
-the scale slot's marker). -/
 def heightT_BCF2K (x : W.pieceInterior ⊤) : ℝ :=
   (S.boundaryOriginalMap x.val (Sum.inl S.edgeTag_BAUGA)).fst 0 /
     (S.boundaryOriginalMap x.val (Sum.inl S.scaleTag_BAUGA)).snd
 
-/-- The vertical cut `V = {T ≤ 4Δ}` of `F_∂`. -/
 def heightSet_BCF2K : Set (W.pieceInterior ⊤) :=
   {x | S.heightT_BCF2K x ≤ 4 * Δ}
 
-/-- The edge piece of `F_∂` inside `M₂`: `M₂ ∩ V ∩ ⋃_i {v_i(F_∂) = ρ_i, |u_i(F_∂)| < 4Δρ_i}`. -/
 def edgePieceOriginal_BCF2K (M₂ : Set (W.pieceInterior ⊤)) : Set (W.pieceInterior ⊤) :=
   letI := inducedMetricSpace S.completion.metric
   letI := S.completion.complete
@@ -100,8 +71,6 @@ def edgePieceOriginal_BCF2K (M₂ : Set (W.pieceInterior ⊤)) : Set (W.pieceInt
     S.edgeBlockV_BCF2K i (S.boundaryOriginalMap x.val) = S.rho i ∧
       |S.edgeBlockU_BCF2K i (S.boundaryOriginalMap x.val)| < 4 * Δ * S.rho i}
 
-/-- **The `edgeB` block of `F_∂`**: at an interior point `x` and a revised edge centre `j`, the
-block entries of the augmented map are `u_j = ρ_j η_j ζ_j` and `v_j = ρ_j ζ_j`. -/
 theorem edgeBlock_boundaryOriginalMap_BCF2K (x : W.pieceInterior ⊤) (j : W.pieceInterior ⊤) :
     letI := inducedMetricSpace S.completion.metric
     letI := S.completion.complete
@@ -129,8 +98,6 @@ theorem edgeBlock_boundaryOriginalMap_BCF2K (x : W.pieceInterior ⊤) (j : W.pie
     rw [dite_eq_left hj, hslot]
     rfl
 
-/-- **The height of `F_∂`**: `ℓ_ρ(F_∂) = ρ` (the scale slot `(0, ρ)`) and
-`u_{E'}(F_∂) = ρ t_B z_{E'}`, so `T = t_B z_{E'}`. -/
 theorem heightT_eq_BCF2K (x : W.pieceInterior ⊤) :
     letI := inducedMetricSpace S.completion.metric
     letI := S.completion.complete
@@ -149,10 +116,6 @@ theorem heightT_eq_BCF2K (x : W.pieceInterior ⊤) :
       planeAxis (S.family.edgeBHeight_BAUGA x)) 0 = _
     simp [planeAxis_apply]
 
-/-- **(EZ) for `F_∂` at the marker points of `V = {T ≤ 4Δ}`**: if the `edgeB` block of a revised
-centre `i` has marker `v_i(F_∂ x) = ρ_i` at `x ∈ V`, then `t_B(x) < 4.01Δ`. (`ζ_i(x) = 1`, so the
-height profile and the cutoff-sum ramp are one; for `t_B ≥ .3Δ` the `E'` marker is `z_{E'} = 1`
-and `T = t_B` with the map's own scale slot `s = ρ`; the scalar `bcf02_height_EZ_BCF2K` closes.) -/
 theorem heightEZ_original_BCF2K (hΔ : 1 ≤ Δ) (x i : W.pieceInterior ⊤) :
     letI := inducedMetricSpace S.completion.metric
     letI := S.completion.complete
@@ -237,8 +200,6 @@ theorem heightEZ_original_BCF2K (hΔ : 1 ≤ Δ) (x i : W.pieceInterior ⊤) :
   · push Not at ht
     linarith only [ht, hΔ0]
 
-/-- **The block functions and the height of `F_∂` are continuous** on `W°` (BAUG-A's
-`boundaryOriginalMap_smooth`, then the coordinate projections). -/
 theorem continuous_edgeBlock_BCF2K (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
     (hΔΛ : 100 * Δ * Λ ≤ 1 / 100) (hV : 0 ≤ V) (hβ1 : 0 < β 1) (hb : 0 < b) (he : e ≤ 1 / 10) :
     letI := inducedMetricSpace S.completion.metric
@@ -287,14 +248,6 @@ theorem continuous_edgeBlock_BCF2K (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ) (hμ : μ ≤
 
 end BoundarySupplyCore
 
-/-- **BCF02, step five, for `E = F_∂`** (consumer of
-`LocalPacketsOnBFRZ.bcf02_isClosed_edgePiece_BCF2K`): for `Δ ≥ 2`, EGP04's early constants `σ, η`
-exist such that for every stored boundary supply `S` with the step-one–three bounds, BAUG-A's
-smoothness bounds and EGP04's tail requests, and every closed `M₂ ⊆ W°` with `M₂`'s
-original-coordinate consequences (`D ≥ 35`, outside the `.38`-zero balls and the slim regions),
-the edge piece of the augmented map `F_∂ = boundaryOriginalMap`,
-`M₂ ∩ {T ≤ 4Δ} ∩ ⋃_i {v_i(F_∂) = ρ_i, |u_i(F_∂)| < 4Δρ_i}` (strict, open base condition), is
-closed in `(W°, d_ĝ)`, and compact when `M₂` is. -/
 theorem BoundarySupplyCore.bcf02_isClosed_edgePiece_original_BCF2K {Δ : ℝ} (hΔ : 2 ≤ Δ) :
     ∃ σ : ℝ, 0 < σ ∧ σ < 1 ∧ ∃ η : ℝ, 0 < η ∧
     ∀ {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}

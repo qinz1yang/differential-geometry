@@ -2,37 +2,18 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GRi
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.EdgeIntervalSublevelEIM
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.EdgeIntervalLiftEIM
 
-/-!
-# E3: the boundary-preserving product over an interval component of the edge base (lane
-# S-EDGE-INT2)
-
-Draft 74, package E3 (`edge_interval_product74`). For an edge bundle `P` over a closed edge
-base, a smooth embedding `β : [0, 1] → P.Base` whose range is an actual component `C` of the
-edge base, there is a whole `D² × [0, 1]` (an `EdgeHandle`) onto the whole inverse image of `C`
-below the level, projecting to `β t` over the slice `t`, whose slices are the whole disks and whose
-slice rims are the whole rims (the four interval fields of `EdgeComponentModels`).
-
-Route: the axial coordinate of `β` and the edge slab of RIMBOX (`FC39GRimEdgeSlab`), the end disk
-`D` over `β 0` taken from `P.fibre_disk` and lifted into the slab (`EdgeIntervalLiftEIM`), the
-plain flow handle `exists_flowHandle_GRIM`, and the rim of the end disk read off the regular
-sublevel `{axial = 0, 0 ≤ level - height}` (`EdgeIntervalSublevelEIM`: the boundary of an
-embedded copy of the sublevel is `{level - height = 0}`). No old end disk of an
-`EdgeComponentModels` is used (the earlier flow edge handle took the polar end disk of the old
-product as input).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 local instance diskChartsEIM : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
@@ -45,7 +26,6 @@ local instance diskChartsAddEIM : ChartedSpace (EuclideanHalfSpace (1 + 1)) (Clo
 
 variable {W : CompactCarrier.{u}}
 
-/-- **E3, interval component product.** -/
 theorem EdgeBundle.edge_interval_product_EIM (P : EdgeBundle W) (β : Icc (0 : ℝ) 1 → P.Base)
     (hβ : IsSmoothEmbedding (𝓡∂ 1) (𝓡 1) ∞ β) (C : P.EdgeBaseComponent)
     (hC : range β = C.1) :
@@ -69,7 +49,6 @@ theorem EdgeBundle.edge_interval_product_EIM (P : EdgeBundle W) (β : Icc (0 : �
   have hβ0 : φ (β (iccEnd false)) = 0 := by
     rw [hφβ]
     simp [iccEnd]
-  -- the end disk over `β 0`, lifted into the slab
   obtain ⟨φ₀, hφ₀, hφ₀r⟩ := P.fibre_disk (β (iccEnd false))
   have hφ₀Y : ∀ w, φ₀ w ∈ W.pieceInterior (edgeSlab_GRIM P V hV) := by
     intro w
@@ -105,12 +84,10 @@ theorem EdgeBundle.edge_interval_product_EIM (P : EdgeBundle W) (β : Icc (0 : �
         exact ⟨edgeSlabIncl_GRIM P V hV y, ⟨hpy, by linarith⟩, rfl⟩
       obtain ⟨w, hw⟩ := hmem
       exact ⟨w, Subtype.ext ((hDφ w).trans hw)⟩
-  -- the rim of the end disk
   have hrimiff : ∀ w : ClosedCell 2,
       w ∈ diskRim ↔ P.level - P.height (edgeSlabIncl_GRIM P V hV (D w)) = 0 := fun _ =>
     isBoundaryPoint_iff_of_range_eq_regularSublevel_EIM (d := 1) hdim hP hB
       (fun y _ _ => hreg y) (fun y _ hy => hregb y hy) hDemb hDr
-  -- the flow handle
   obtain ⟨Hm, hHm, hinj, himm, hPB, hrangeHm, -, r', hr', hBHm, U, Fl, hFl, hFl0, hgrp, hDU,
     hHmFl, hFlP, hFlB⟩ :=
     exists_flowHandle_GRIM hdim hP hB (a := -ε) (b := 1 + ε) (fun y _ _ => hreg y)
@@ -167,7 +144,7 @@ theorem EdgeBundle.edge_interval_product_EIM (P : EdgeBundle W) (β : Icc (0 : �
       change H.map (w, t') = x
       rw [hHmap, hwt, hyx]
   refine ⟨H, ?_, hproj, hdisk, ?_⟩
-  · -- the whole component
+  ·
     ext x
     constructor
     · rintro ⟨⟨w, t⟩, rfl⟩
@@ -186,7 +163,7 @@ theorem EdgeBundle.edge_interval_product_EIM (P : EdgeBundle W) (β : Icc (0 : �
       rw [← hdisk t] at hx
       obtain ⟨w, hw⟩ := hx
       exact ⟨(w, t), hw⟩
-  · -- the rim clause
+  ·
     intro t
     ext x
     constructor
@@ -234,4 +211,4 @@ theorem EdgeBundle.edge_interval_product_EIM (P : EdgeBundle W) (β : Icc (0 : �
         exact h
       exact (hrimiff w).mpr hBD
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

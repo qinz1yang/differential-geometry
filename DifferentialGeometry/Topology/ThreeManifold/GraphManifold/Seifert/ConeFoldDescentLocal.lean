@@ -4,33 +4,15 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFol
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BundleOverAnnulus
 import DifferentialGeometry.Topology.Manifold.InverseFunction
 
-/-!
-# The cone-fold descent map is a local diffeomorphism
-
-In log coordinates `p = (x, log y, s)` a map `p ↦ (f(z), s - θ(z))`, `z = x + iy`, with `f`, `θ`
-smooth and `det Df ≠ 0` has triangular derivative and is a local diffeomorphism into `ℂ × ℝ`
-(`isLocalDiffeomorphAt_logLift`, inverse function theorem). The fibre phase has the real lift
-`foldLift` (`cexp ∘ foldLift = foldPhase`, smooth where `ω_v` lies in the slit plane), so
-`baseMap = (up, cexp) ∘ (f, s - foldLift)` and `liftMap = coneLift ∘ baseMap` are local
-diffeomorphisms off the apex (`isLocalDiffeomorphAt_liftMap`); the tube map is one everywhere
-(`isLocalDiffeomorphAt_tubeMap`), and on the apex disc `totalMap = tubeMap`. `coneLift`
-commutes with the conjugation `conjMap` (`coneLift_conjMap`), which gives the mirror identity
-`totalMap = conjMap ∘ totalMap ∘ flipMap` on the band about wall 0 (`totalMap_eq_mirror`). Hence
-`mirrorMap` is a local diffeomorphism on `descentDomain` (`isLocalDiffeomorphOn_mirrorMap`), its
-values lie over the filled base (`conePoint_mirrorMap_mem`), and the fold
-`foldMap : descentDomain → pieceInterior ⊤` is a local diffeomorphism
-(`isLocalDiffeomorph_foldMap`).
--/
-
 set_option autoImplicit false
 noncomputable section
 open Complex Set Filter Topology
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold GC.Geometry
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Geometry
 open scoped ContDiff ComplexConjugate Manifold
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 private abbrev coord (i : Fin 3) : ModelCoordinates →L[ℝ] ℝ :=
   PiLp.proj 2 (fun _ : Fin 3 => ℝ) i
@@ -432,4 +414,4 @@ theorem isLocalDiffeomorph_foldMap (hσ : σ.θ₂ = 0) :
 
 end ConeShape.FoldData
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

@@ -2,18 +2,6 @@ import DifferentialGeometry.Geometry.Comparison.Volume.ScaledBallComparison
 import DifferentialGeometry.Geometry.Metric.LipschitzScaleMultiplicity
 import DifferentialGeometry.Geometry.Metric.LipschitzScaleSelectionFinite
 
-/-!
-# Multiplicity of scale balls for arbitrary disjoint families (LC86, Riemannian part)
-
-Blueprint row LC86 (`lem:collapse-local-selection-packet`, master207A): on a compact Riemannian
-manifold with a positive `Λ`-Lipschitz scale `ρ`, `Λ C ≤ 1 / 4` and a common normalized lower Ricci
-bound on the enlarged comparison balls `B(i, (3 C + 2 a) ρ(i))`, the multiplicity of the `C ρ`-balls of
-ANY pairwise disjoint family of `a ρ`-balls is bounded by a model-volume ratio depending only on
-`a`, `C`, the dimension and the curvature constant.  Combined with the metric part
-(`LipschitzScaleSelectionFinite`), every maximal family with centres in a stratum is finite, its
-`4 a ρ`-balls cover the stratum and its multiplicity obeys the same bound.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -39,8 +27,6 @@ variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 
 open _root_.Metric DifferentialGeometry.Integral.Measure
 
-/-- LC86: the multiplicity bound for an arbitrary finite pairwise disjoint family of `a ρ`-balls
-whose enlarged comparison balls carry a common normalized lower Ricci bound. -/
 theorem card_le_of_ricci_bound_of_disjoint_finset
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
     (J : Finset M) {ρ : M → ℝ} {Λ : NNReal} {a C q : ℝ}
@@ -68,7 +54,7 @@ theorem card_le_of_ricci_bound_of_disjoint_finset
     ext y
     rw [mem_ofPred_eq, ← IsRiemannianManifold.out (I := I), edist_lt_ofReal]
     exact dist_comm p y ▸ Iff.rfl
-  apply GC.MetricGeometry.card_le_of_lipschitz_scale_ball_overlap μ J hρ hρpos ha.le hC
+  apply DifferentialGeometry.MetricGeometry.card_le_of_lipschitz_scale_ball_overlap μ J hρ hρpos ha.le hC
     (div_nonneg (hm D (ha.trans_le haD)).le (hm _ ha).le) hoverlap hdisj
   · intro i hi
     exact ENNReal.toReal_pos (measure_ball_pos μ i (mul_pos ha (hρpos i hi))).ne'
@@ -89,9 +75,6 @@ theorem card_le_of_ricci_bound_of_disjoint_finset
     simpa only [D, Measure.real] using hc'
   · exact hx
 
-/-- LC86: for ANY pairwise disjoint family of `a ρ`-balls on a compact manifold (finite by
-compactness), the number of members whose `C ρ`-ball contains a given point is bounded by the
-model-volume ratio. -/
 theorem ncard_le_of_ricci_bound_of_pairwiseDisjoint
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
     (J : Set M) {ρ : M → ℝ} {Λ : NNReal} {a C q : ℝ}
@@ -106,7 +89,7 @@ theorem ncard_le_of_ricci_bound_of_pairwiseDisjoint
       modelVolume (-(q ^ 2)) (Module.finrank ℝ E) (3 * C + 2 * a) /
         modelVolume (-(q ^ 2)) (Module.finrank ℝ E) a := by
   classical
-  obtain ⟨N, hN⟩ := GC.MetricGeometry.exists_ncard_bound_of_pairwiseDisjoint_scale_balls
+  obtain ⟨N, hN⟩ := DifferentialGeometry.MetricGeometry.exists_ncard_bound_of_pairwiseDisjoint_scale_balls
     hρ.continuous hρpos ha
   have hJ : J.Finite := (hN J hdisj).1
   let T := J ∩ {i | x ∈ ball i (C * ρ i)}
@@ -121,11 +104,6 @@ theorem ncard_le_of_ricci_bound_of_pairwiseDisjoint
   rw [Set.ncard_eq_toFinset_card T hT]
   exact hh
 
-/-- LC86 (whole row, Riemannian form): on a compact Riemannian manifold with a positive
-`Λ`-Lipschitz scale, `Λ a ≤ 1 / 2`, `Λ C ≤ 1 / 4` and a common normalized lower Ricci bound on the
-enlarged comparison balls about the points of a stratum `S`, maximal pairwise disjoint families
-of `a ρ`-balls with centres in `S` exist, and every such family is finite, its `4 a ρ`-balls cover
-`S`, and the multiplicity of its `C ρ`-balls is bounded by the model-volume ratio. -/
 theorem maximal_scale_selection_of_ricci_bound
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
     (S : Set M) {ρ : M → ℝ} {Λ : NNReal} {a C q : ℝ}
@@ -143,7 +121,7 @@ theorem maximal_scale_selection_of_ricci_bound
       ∀ x : M, ((J ∩ {i | x ∈ ball i (C * ρ i)}).ncard : ℝ) ≤
         modelVolume (-(q ^ 2)) (Module.finrank ℝ E) (3 * C + 2 * a) /
           modelVolume (-(q ^ 2)) (Module.finrank ℝ E) a := by
-  obtain ⟨_, hex, hall⟩ := GC.MetricGeometry.lipschitz_scale_maximal_selection S hρ hρpos ha hsmall
+  obtain ⟨_, hex, hall⟩ := DifferentialGeometry.MetricGeometry.lipschitz_scale_maximal_selection S hρ hρpos ha hsmall
   refine ⟨hex, fun J hJ => ⟨(hall J hJ).1, (hall J hJ).2, fun x => ?_⟩⟩
   exact ncard_le_of_ricci_bound_of_pairwiseDisjoint g hEnorm J hρ hρpos ha hC hq hoverlap hJ.1.2
     (fun i hi => hRic i (hJ.1.1 hi)) x

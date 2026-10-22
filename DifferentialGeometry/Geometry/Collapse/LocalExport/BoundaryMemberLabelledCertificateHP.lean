@@ -1,22 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStrongCertificateHeadHP
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryMemberLabelledCertificateZQ
 
-/-!
-# The labelled certificate from the member's chain alone, rows plugged in (lane S-HEADPLUG, `_HP`)
-
-`member_separated_to_labelled_certificate_ZQ` (S-ZQ) takes the member output's decomposition
-`dec` and exports `geom` as given. Here only the chain `C` of the separated branch is given, and
-the decomposition with its V32 exports is PRODUCED by
-`exists_boundaryGeometricExports74V32_A4_rim3_BG4` (module BoundaryStrongCertificateHeadHP):
-`member_separated_to_labelled_certificate_HP` has, besides the records, ONLY the two inputs
-`hrim` (`hV ∧ hF ∧ hsat` over every v2b decomposition of `C`) and the stage lift `hlift`.
-
-The numerical premises of the head are read off the records as far as the tree has them
-(`EarlyRowReady_RNUM`, `MemberRowReady_RNUM`, `RegisterRowReady_RNUM`, the early choice's own
-fields); the seven that no record carries remain explicit register-level hypotheses (`hT`, `hσL`,
-`hbη`, `h3b`, `hbH`, `hLΛ`, `hμΔ`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -24,10 +8,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Analysis DifferentialGeometry.Topology GC.GraphManifold
-  GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -43,9 +27,6 @@ attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
 
 attribute [local instance] BoundaryStandingSequence_BSTD1.conn
 
-/-- **The separated branch of the member output gives the labelled certificate, from the chain
-`C` alone** (`member_separated_to_labelled_certificate_ZQ` with `dec` and `geom` produced): the
-non-register inputs are `hrim` and the stage lift `hlift`. -/
 theorem member_separated_to_labelled_certificate_HP {K : ℕ} {hK : 10 ≤ K} {A : ℝ → ℝ}
     {hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w} {Ch : Type}
     {egOf : Ch → Fin 3 → ℝ} (EW : BoundaryEarlyWithChoice_BSTD2 K hK A hA egOf)

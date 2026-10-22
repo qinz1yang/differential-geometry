@@ -3,12 +3,10 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StaticCapCo
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- Transport the radial identities of the supplied cap family through the same
-identified event and static parameters. No new cap presentation is selected. -/
 theorem MetricCutCapEvent.PresentedStaticCap.hasRadialCoordinates_of_family_heq
     {P Q P' Q' : OrientedThreeStage.{u}} {a s a' s' : ℝ}
     {E : MetricCutCapEvent P Q a s} {E' : MetricCutCapEvent P' Q' a' s'}
@@ -31,4 +29,4 @@ theorem MetricCutCapEvent.PresentedStaticCap.hasRadialCoordinates_of_family_heq
   cases eq_of_heq hS
   exact hcoordinates
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

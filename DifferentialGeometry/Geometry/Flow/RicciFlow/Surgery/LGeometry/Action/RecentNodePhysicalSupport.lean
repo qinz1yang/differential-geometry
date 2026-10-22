@@ -1,33 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.AttainedPhysicalSupport
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.ClosedPolePhysicalSupport
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.AttainedPhysicalSupportPortC11P
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.ClosedPolePhysicalSupportPortC11P
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.C1Attainment
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapWindowActionRecentNode
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapWindowActionRecentNodePortC11P
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HamiltonIveyPinching
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryPartition
-
-/-!
-# S-CH11-FIX11 patched-at-path `RecentNodePhysicalSupport`
-
-来源：donor `RecentNodePhysicalSupport.lean`（Jui-Hui `chapter11-astra` @ `a73e4bdbfd`）。
-donor 文本在本树 elaboration 失败；下游模块对本路径 `open private … from`，
-所以修补文本就放在原路径（patched-at-path）。只有 elaboration 层面修补
-（no statement / definition / proof idea altered；不加 `set_option`）：
-* 首个定理 `/-- docstring -/ attribute [-instance] … in theorem` 的顺序对调（docstring 不能放在
-  `attribute … in` 前面，l.25 "unexpected token 'attribute'; expected 'lemma'"）；
-* 陈述里的 `ℝ≥0`（`Cderiv`）需要 `open scoped NNReal`（donor 漏开，`LE Type / OfNat Type 0`）→
-  在已有的 `open scoped` 行补上 `NNReal`（4 个陈述的 synth 失败 + 级联 "Unknown identifier …
-  exists_physical_cost_support_…" / `generalize` 失败都由此而来）；
-* `hwindowScale`（`choose` 出来、带 `∀ {P Q a s}` 隐式 binder）的 `simpa only [request,
-  dite_eq_left h] using hwindowScale …`：simpa 单独 elaborate `using` 项，隐式 binder 被 mvar 吃掉，
-  与目标的 `∀ {P Q a s}` 对不上 → `simp only [request, dite_eq_left h]` 之后
-  `exact @hwindowScale Aact Ebound rTerm qDeriv ρ h`；
-* `obtain ⟨_, …, hcapWindow⟩ := hcanonical`：本树 rcases 会 clear 被解构的 fvar，随后 `exact
-  hwindowBarrier … hcanonical …` 报 "Unknown identifier `hcanonical`" → 先 `have hcanonicalCopy :=
-  hcanonical` 再解构 copy；
-* 4 个陈述里 `(hf : …) (hl : …)` 在 `∀ i, hf → hl → …` 前缀里不被引用 → `_hf` / `_hl`
-  （unusedVariables，共 8 处）。
-* 1 处命令内空行（`linter.style.emptyLine`：`exact hwindowBarrier …` 与 `refine ⟨gamma, …⟩` 之间）→ 删掉空行。
--/
 
 set_option autoImplicit false
 noncomputable section
@@ -37,18 +13,15 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman
 open scoped _root_.Manifold ContDiff _root_.Topology BigOperators NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-/-- Choose the requests before the histories, then keep the one original-cost
-minimizer through all node exclusions and physical support constructions.
-The initial scalar clock is supplied once and is never reselected. -/
 theorem exists_physical_cost_support_with_event_local_cap_exclusion_requests_at_closed_poles_with_window_scale_bound
     (a₀ c Rbirth : ℝ) (Cderiv : ℝ≥0)
     (ha₀ : 0 < a₀) (hc : 0 < c)
@@ -797,4 +770,4 @@ theorem exists_physical_cost_support_with_event_local_cap_requests
     hmargin Aact E rTerm qDeriv ρ hE hrTerm hqDeriv hρ
   exact ⟨hε, hR, hδ⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

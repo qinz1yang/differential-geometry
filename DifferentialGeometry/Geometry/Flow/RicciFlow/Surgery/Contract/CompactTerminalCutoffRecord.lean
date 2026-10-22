@@ -5,7 +5,7 @@ noncomputable section
 open Set
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
 open scoped ENNReal
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 private local instance {P : OrientedThreeStage.{u}} {a s : ℝ}
@@ -13,7 +13,6 @@ private local instance {P : OrientedThreeStage.{u}} {a s : ℝ}
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel
       G.terminalRegularOpen.isOpen)
-
 
 def CutoffParameters.withCoreProtectedRadius (p : CutoffParameters) : CutoffParameters :=
   { p with protectedRadius := fun t => p.delta t * p.neckRadius t
@@ -169,4 +168,4 @@ theorem exists_extension_geometricCutoffRecord_of_compact_low_components
 
 end RetainedCoreHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

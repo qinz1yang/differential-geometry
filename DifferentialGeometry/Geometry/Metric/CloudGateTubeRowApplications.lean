@@ -1,13 +1,5 @@
 import DifferentialGeometry.Geometry.Metric.CloudGateTubeRow
 
-/-!
-# Consumer of CFS19
-
-* `cfs19_row_univ`: CFS19 with the ambient domain `O = H` (the slim case of CFS22, whose cutoff
-  is smooth on all of `H`): the closed support of `ψ` along `f` lies over the original core `A`
-  and inside the projection tube of the original centres.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -15,9 +7,8 @@ noncomputable section
 open Set Metric Function
 open scoped ContDiff
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
-/-- CFS19 with `O = H`. -/
 theorem cfs19_row_univ {M H Hq I : Type*} [TopologicalSpace M] [CompactSpace M]
     [NormedAddCommGroup H] [NormedSpace ℝ H] [NormedAddCommGroup Hq] [NormedSpace ℝ Hq]
     (F : M → H) (hF : Continuous F) (ρ : M → ℝ) (hρ : Continuous ρ) (hρpos : ∀ p, 0 < ρ p)
@@ -45,4 +36,4 @@ theorem cfs19_row_univ {M H Hq I : Type*} [TopologicalSpace M] [CompactSpace M]
   rw [mem_ball, dist_eq_norm]
   linarith
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

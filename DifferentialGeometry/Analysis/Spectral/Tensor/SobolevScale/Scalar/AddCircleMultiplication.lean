@@ -134,7 +134,6 @@ theorem parameterDerivativeHs_scalarHsMul_of_one_le
   simp only [ccToHsLin_apply, M, m, scalarHsMul_apply_ccTensorToHs, hD, hJ,
     parameterDerivativeCcTensor_ccOperatorFieldComp, ccTensorToHs_add]
 
-
 theorem norm_parameterDerivativeHs_scalarHsMul_of_one_le
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     {n : ℕ} (hn : 1 ≤ n)
@@ -154,7 +153,6 @@ theorem norm_parameterDerivativeHs_scalarHsMul_of_one_le
     _ ≤ ‖m‖ * ‖J u‖ * ‖D v‖ + ‖m‖ * ‖J v‖ * ‖D u‖ :=
       add_le_add (m.le_opNorm₂ _ _) (m.le_opNorm₂ _ _)
     _ = ‖m‖ * (‖J u‖ * ‖D v‖ + ‖J v‖ * ‖D u‖) := by ring
-
 
 theorem parameterSecondDerivativeHs_scalarHsMul
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))

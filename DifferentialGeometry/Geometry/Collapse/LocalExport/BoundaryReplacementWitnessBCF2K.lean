@@ -3,48 +3,13 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPacketsBFRZEli
 import DifferentialGeometry.Geometry.Fibration.ActualEdgeBuffer
 import DifferentialGeometry.Geometry.Fibration.ActualBorderWitness
 
-/-!
-# BCF02, strict replacement, steps two and three: border witness, strong witness, eligibility
-
-External draft 61 §6.2, steps two and three of (Repl_∂), dispositions D61-10 and D64-4; blueprint
-`master207B.tex`, BCF02 (B:9781–9799) and FDC01 (B:7201–7230). Step two takes the weak-border
-witness `q' ∈ E'` of LFR32's ACTUAL border coverage on the revised edge chart at `i`, with the SAME
-`edgeB.smoothing` for the height (two smoothings of the same distance function need not agree), and
-then the strong witness `p` of `weak_edge_density` (BD). Step three proves the replacement
-eligibility `d(p, ∂W) > 70/3 > 20` from the boundary margin of the CURRENT consumer point:
-`d(q, p) < 5ΔR_i`, `R_i < 2ρ(q)`, the tail request `10Δρ(q) < d(q, ∂W)/3` and `d(q, ∂W) ≥ 35`;
-only AFTER that is `edgeB.covers_strong` applied. `weak_edge_eligible_BFZD` (D64-4) is the
-family-level half; here the witness is BCF02's actual replacement witness (displacement from `q`,
-not from `q'`).
-
-Generic carrier (`LocalPacketsOnB` / `LocalPacketsOnBFRZ` over any complete `X`):
-* `LocalPacketsOnB.exists_edgeB_border_chart_BCF2K`: LFR32's clauses of a revised edge chart in
-  physical form, INCLUDING the border coverage by the closed weak edge set (the composite
-  `edgeB_coarse`; `exists_edgeB_link_BAUGA` drops the coverage);
-* `LocalPacketsOnB.edgeB_enclosure_BCF2K`: EDP03's enclosure on `edgeB` (`|η_i| ≤ aΔ`, `t ≤ aΔ` on
-  `U_i` give `d(q, i) < 8Δρ_i`, and `< 6Δρ_i` for `a ≤ 4.2`);
-* `LocalPacketsOnB.bcf02_border_witness_BCF2K` (WB): an actual weak edge `q'` with
-  `d(q', i) < 4.1Δρ_i`, `d(q, q') < 4.2Δρ_i`, `|η_i(q') − η_i(q)| < Δ/100`, `t(q') < Δ/100`;
-* `LocalPacketsOnBFRZ.bcf02_strong_candidate_BCF2K`: at a nonslim one-stratum revised centre `i`,
-  (BD) gives a strong edge `a` with `d(q', a) < ρ(a)`, and slow variation gives `ρ(a) ≤ 1.01ρ_i`,
-  `d(q, a) < 5Δρ_i`, `ρ_i < 2ρ(q)` (no membership of `q` in the open edge base is assumed).
-Boundary carrier `(W°, d_ĝ)`, `D = d(·, ∂W)`:
-* `bcf02_tail_request_BCF2K`: BCP04.a at `q` with `1140Δ ≤ 35n` gives `10Δρ(q) < D(q)/3` on
-  `{D ≥ 35}`;
-* `bcf02_eligibility_BCF2K`: `d(q, a) < 5Δρ_i`, `ρ_i < 2ρ(q)`, `10Δρ(q) < D(q)/3`, `D(q) ≥ 35` give
-  `D(a) > (2/3)D(q)` and `D(a) > 70/3`;
-* `LocalPacketsOnBFRZ.bcf02_strong_witness_BCF2K` (steps two–three on the final family over
-  `{D > 10}, {D ≥ 20}, {D > 20}, {D ≥ 35}`): the weak witness `q'`, the strong witness `a` with
-  `D(a) > 70/3`, and THEN a centre `j` of the SAME `edgeB` with `d(a, j) < Δρ_j`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal NNReal
-open DifferentialGeometry GC.Endpoint GC.MetricGeometry DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -65,11 +30,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3}
 
-/-- **LFR32's clauses of a revised edge chart in physical form** (the composite `edgeB_coarse`): a
-plane map `Q` with `Q(j) = 0`, `Q₂ ≥ 0`, distortion `≤ τΔ` against `ρ(j)⁻¹d` on `B(j, 200Δρ(j))`,
-the closed weak edge set at height `≤ τΔ` on `B(j, 190Δρ(j))`, every `(t, 0)` with `|t| ≤ 100Δ`
-within `τΔ` of the image of a point of that set in `B(j, 190Δρ(j))`, and `|η_j − Q₁| < μΔ` on
-`B(j, 100Δρ(j))`. -/
 theorem LocalPacketsOnB.exists_edgeB_border_chart_BCF2K
     (F : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
       U₁ U₂ Ue₁ Ue₂)
@@ -129,8 +89,6 @@ theorem LocalPacketsOnB.exists_edgeB_border_chart_BCF2K
     unfold EdgeFamilyOn.coord_BCG1
     exact hv
 
-/-- **EDP03's enclosure on a revised edge chart**: on `U_j = B(j, 100Δρ(j))`, `|η_j| ≤ aΔ` and
-`t ≤ aΔ` (`a ≤ 5`) give `d(x, j) < 8Δρ(j)`, and `< 6Δρ(j)` when `a ≤ 4.2`. -/
 theorem LocalPacketsOnB.edgeB_enclosure_BCF2K
     (F : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
       U₁ U₂ Ue₁ Ue₂)
@@ -156,7 +114,6 @@ theorem LocalPacketsOnB.edgeB_enclosure_BCF2K
       exact hlam
     · rw [hlamdef, Real.toNNReal_of_nonpos h]
       norm_num
-  -- the scale on `U_j`, normalized at `j`
   have hρx : ρ x / ρ j ≤ 1 + lam := by
     have h1 := hlip.dist_le_mul x j
     rw [Real.dist_eq] at h1
@@ -232,11 +189,6 @@ theorem LocalPacketsOnB.edgeB_enclosure_BCF2K
     change @dist X mX.toDist x j < 6 * Δ * ρ j
     nlinarith
 
-/-- **(Repl_∂), step two: the weak-border witness (WB) on the revised edge chart** (the SAME
-`edgeB.smoothing`): for `q ∈ U_i = B(i, 100Δρ(i))` with `|η_i(q)| ≤ 4.01Δ` and `t(q) ≤ 4.01Δ`,
-there is an ACTUAL weak edge point `q'` (own scale, qualities `b', s'`) with `d(q', i) < 4.1Δρ(i)`,
-`d(q, q') < 4.2Δρ(i)`, `|η_i(q') − η_i(q)| < Δ/100` and `t(q') < Δ/100` (`μ, τ ≤ 10⁻⁸`,
-`100ΔΛ ≤ 10⁻⁸`). -/
 theorem LocalPacketsOnB.bcf02_border_witness_BCF2K
     (F : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
       U₁ U₂ Ue₁ Ue₂)
@@ -264,11 +216,9 @@ theorem LocalPacketsOnB.bcf02_border_witness_BCF2K
     mul_le_mul_of_nonneg_right hμ hD.le
   have hΛD : 100 * Δ * Λ * ρ i ≤ 1 / 10 ^ 8 * ρ i :=
     mul_le_mul_of_nonneg_right hlam hr.le
-  -- normalized distances, with the chart domains supplied explicitly
   have hqd : (ρ i)⁻¹ * dist q i < 100 * Δ := inv_mul_dist_lt_of_mem_ball_LC87 hr hq
   have hq200 : (ρ i)⁻¹ * dist q i < 200 * Δ := by linarith only [hqd, hΔ]
   have hii : (ρ i)⁻¹ * dist i i < 200 * Δ := by rw [dist_self, mul_zero]; positivity
-  -- the first coordinate `t = Q₁(q) = u_i⁰(q)`
   set t := (Q q).fst with htdef
   have hqv : |F.edgeB.coord_BAUGA i q - t| < μ * Δ := hQval q hqd
   have htb : |t| < 401 / 100 * Δ + μ * Δ := by
@@ -277,14 +227,12 @@ theorem LocalPacketsOnB.bcf02_border_witness_BCF2K
     linarith only [h1, hqv, hηq]
   obtain ⟨a, haA, haB, hat⟩ := hQcov t (by linarith only [htb, hμΔ, hΔ])
   have ha200 : (ρ i)⁻¹ * dist a i < 200 * Δ := by linarith only [haB, hΔ]
-  -- the witness `a` is close to the centre
   have hai : (ρ i)⁻¹ * dist a i ≤ |t| + 2 * (τ * Δ) := by
     have h1 := (abs_le.mp (hQd a i ha200 hii)).1
     rw [hQ0] at h1
     have h2 := dist_triangle (Q a) (WithLp.toLp 2 (t, (0 : ℝ))) 0
     rw [dist_toLp_zero_FDC1] at h2
     linarith only [h1, h2, hat]
-  -- an actual weak edge point `q'` near `a`
   obtain ⟨q', hq'E, hq'a⟩ := Metric.mem_closure_iff.mp haA (Δ * ρ i / 1000) (by positivity)
   have hq'a' : (ρ i)⁻¹ * dist q' a < Δ / 1000 := by
     rw [dist_comm, inv_mul_lt_iff₀ hr]
@@ -298,7 +246,6 @@ theorem LocalPacketsOnB.bcf02_border_witness_BCF2K
     simpa only [mul_comm] using (inv_mul_lt_iff₀ hr).mp hq'i
   have hq'100 : (ρ i)⁻¹ * dist q' i < 100 * Δ := by linarith only [hq'i, hΔ]
   have hq'200 : (ρ i)⁻¹ * dist q' i < 200 * Δ := by linarith only [hq'i, hΔ]
-  -- the tangential coordinate at `q'`
   have hcoord : |F.edgeB.coord_BAUGA i q' - F.edgeB.coord_BAUGA i q| < Δ / 100 := by
     have h1 := hQval q' hq'100
     have h2 : |(Q q').fst - (Q a).fst| ≤ (ρ i)⁻¹ * dist q' a + τ * Δ := by
@@ -314,7 +261,6 @@ theorem LocalPacketsOnB.bcf02_border_witness_BCF2K
     have h6 := abs_sub_le (F.edgeB.coord_BAUGA i q') t (F.edgeB.coord_BAUGA i q)
     rw [abs_sub_comm t] at h6
     linarith only [h1, h2, h3, h4, h5, h6, hqv, hq'a', hμΔ, hτΔ, hΔ]
-  -- the height of `q` bounds `Q₂(q)`
   have hρq : ρ q ≤ ρ i * (1 + 1 / 10 ^ 8) := by
     have h1 := hlip.dist_le_mul q i
     rw [Real.coe_toNNReal _ hΛ, Real.dist_eq] at h1
@@ -348,7 +294,6 @@ theorem LocalPacketsOnB.bcf02_border_witness_BCF2K
       rw [Real.dist_eq] at h
       exact (le_abs_self _).trans h
     linarith only [h1, h2, hQlow z hzA hzi, hzq]
-  -- the distance from `q` to `q'`
   have hqq' : dist q q' < 42 / 10 * Δ * ρ i := by
     have h1 := (abs_le.mp (hQd q q' hq200 hq'200)).1
     have h2 := dist_triangle (Q q) (WithLp.toLp 2 (t, (0 : ℝ))) (Q q')
@@ -361,7 +306,6 @@ theorem LocalPacketsOnB.bcf02_border_witness_BCF2K
     have h6 : (ρ i)⁻¹ * dist q q' < 42 / 10 * Δ := by
       linarith only [h1, h2, h3, h4, h5, hat, hq'a', hsnd, hτΔ, hΔ]
     simpa only [mul_comm] using (inv_mul_lt_iff₀ hr).mp h6
-  -- the height of `q'`
   have htq' : F.edgeB.smoothing q' / ρ q' < Δ / 100 := by
     have hq'A : q' ∈ A := subset_closure hq'E
     have h1 := (abs_lt.mp (hval q')).2
@@ -378,11 +322,6 @@ theorem LocalPacketsOnB.bcf02_border_witness_BCF2K
     linarith only [h1, hμD, h6, hD]
   exact ⟨q', hq'E, hq'i', hqq', hcoord, htq'⟩
 
-/-- **(Repl_∂), step two, the strong witness before eligibility.** At a revised edge centre `i` that
-is a nonslim one-stratum point, for `q ∈ U_i` with `|η_i(q)| ≤ 4.01Δ`, `t(q) ≤ 4.01Δ`: the weak
-witness `q'` of (WB) and the strong edge `a` of (BD) at `(i, q')` (own scale, qualities `b, s`),
-with `d(q', a) < ρ(a)`, `ρ(a) ≤ 1.01ρ_i`, `d(q, a) < 5Δρ_i` and `ρ_i < 2ρ(q)` (slow variation;
-`Δ ≥ 2`, `μ, τ ≤ 10⁻⁸`, `100ΔΛ ≤ 10⁻⁸`). Nothing about `a`'s region is claimed. -/
 theorem LocalPacketsOnBFRZ.bcf02_strong_candidate_BCF2K
     (F : LocalPacketsOnBFRZ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz U₁ U₂ Ue₁ Ue₂ oM) (hΔ : 2 ≤ Δ) (hΛ : 0 ≤ Λ) (hμ : μ ≤ 1 / 10 ^ 8)
@@ -412,7 +351,6 @@ theorem LocalPacketsOnBFRZ.bcf02_strong_candidate_BCF2K
   have hΛ1 : Λ ≤ 1 / 10 ^ 10 := by nlinarith
   have hΔΛ : Δ * Λ ≤ 1 / 10 ^ 10 := by nlinarith
   have hlip := F.lipschitz_scale
-  -- `ρ(a) ≤ 1.01ρ_i`
   have hai : dist a i < ρ a + 41 / 10 * Δ * ρ i := by
     have h := dist_triangle a q' i
     rw [dist_comm a q'] at h
@@ -425,12 +363,10 @@ theorem LocalPacketsOnBFRZ.bcf02_strong_candidate_BCF2K
     have h4 : Δ * Λ * ρ i ≤ 1 / 10 ^ 10 * ρ i := mul_le_mul_of_nonneg_right hΔΛ hri.le
     have h5 : Λ * (ρ a + 41 / 10 * Δ * ρ i) = Λ * ρ a + 41 / 10 * (Δ * Λ * ρ i) := by ring
     linarith [(abs_le.mp h1).2]
-  -- `d(q, a) < (4.2Δ + 1.01)ρ_i < 5Δρ_i`
   have hqa : dist q a < 5 * Δ * ρ i := by
     have h := dist_triangle q q' a
     have h2 : 101 / 100 * ρ i < 8 / 10 * Δ * ρ i := by nlinarith
     linarith
-  -- `ρ_i < 2ρ(q)`
   have hρq : ρ i < 2 * ρ q := by
     have h1 := hlip.dist_le_mul q i
     rw [Real.coe_toNNReal _ hΛ, Real.dist_eq] at h1
@@ -444,15 +380,11 @@ theorem LocalPacketsOnBFRZ.bcf02_strong_candidate_BCF2K
 
 end Generic
 
-/-! ## The boundary carrier `(W°, d_ĝ)`: tail request, eligibility, the strong witness -/
-
 section Carrier
 
 attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
   connectedSpace_interior_BDRY2
 
-/-- **The tail request of BCF02** (BCP04.a supplies the fixed-buffer bound): at a point with
-`D ≥ 35`, BCP04.a `nD/(D + 3) < D/ρ` with `1140Δ ≤ 35n` gives `10Δρ < D/3`. -/
 theorem bcf02_tail_request_BCF2K {D ρq n Δ : ℝ} (hn : 1140 * Δ ≤ 35 * n) (hρq : 0 < ρq)
     (hD : 35 ≤ D) (hbcp : n * D / (D + 3) < D / ρq) : 10 * Δ * ρq < D / 3 := by
   have hD0 : 0 < D := by linarith
@@ -462,9 +394,6 @@ theorem bcf02_tail_request_BCF2K {D ρq n Δ : ℝ} (hn : 1140 * Δ ≤ 35 * n) 
   have h1 : 1140 * Δ * ρq ≤ 35 * n * ρq := mul_le_mul_of_nonneg_right hn hρq.le
   linarith
 
-/-- **BCF02's replacement eligibility** (step three): for points `q, a` of `W°` with
-`d_ĝ(q, a) < 5Δρ_i`, `ρ_i < 2ρ(q)`, the tail request `10Δρ(q) < D(q)/3` and `D(q) ≥ 35`, the
-distance of `a` to `∂W` exceeds `(2/3)D(q)`, hence `70/3 > 20` (`g° ≤ ĝ`, so `d_g ≤ d_ĝ`). -/
 theorem bcf02_eligibility_BCF2K (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier]
     (g : SmoothRiemannianMetric W.model W.Carrier)
     (ĝ : SmoothRiemannianMetric (𝓡 3) (W.pieceInterior ⊤))
@@ -507,12 +436,6 @@ theorem bcf02_eligibility_BCF2K (W : CompactCarrier.{0}) [ConnectedSpace W.Carri
   refine ⟨(ENNReal.ofReal_lt_ofReal_iff_of_nonneg (by positivity)).mpr hlt,
     (ENNReal.ofReal_lt_ofReal_iff_of_nonneg (by positivity)).mpr (by linarith)⟩
 
-/-- **(Repl_∂), steps two and three, on the final boundary family** over the completion
-`(W°, d_ĝ)` (regions `{D > 10}`, `{D ≥ 20}`, `{D > 20}`, `{D ≥ 35}`), with BCP04.a at the index `n`
-(`1140Δ ≤ 35n`): at a revised edge centre `i` that is a nonslim one-stratum point, for `q ∈ U_i`
-with `|η_i(q)| ≤ 4.01Δ`, `t(q) ≤ 4.01Δ` and `D(q) ≥ 35`, there are the weak witness `q'` of (WB),
-the strong witness `a` of (BD) with `d(q', a) < ρ(a)` and the eligibility `D(a) > 70/3`, and THEN,
-by `edgeB.covers_strong` of the SAME revised edge family, a centre `j` with `d(a, j) < Δρ(j)`. -/
 theorem LocalPacketsOnBFRZ.bcf02_strong_witness_BCF2K (W : CompactCarrier.{0})
     [ConnectedSpace W.Carrier] (g : SmoothRiemannianMetric W.model W.Carrier)
     (ĝ : SmoothRiemannianMetric (𝓡 3) (W.pieceInterior ⊤))

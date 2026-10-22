@@ -64,7 +64,6 @@ theorem smoothGradField_exponentialBallBarrier (R k : ℝ) (x : V) (j : Fin d) :
   simp [PiLp.inner_apply]
   ring
 
-
 theorem fderiv_smoothGradField_exponentialBallBarrier
     (R k : ℝ) (x : V) (i j : Fin d) :
     fderiv ℝ (fun y => DeGiorgi.smoothGradField (exponentialBallBarrier R k) y j)

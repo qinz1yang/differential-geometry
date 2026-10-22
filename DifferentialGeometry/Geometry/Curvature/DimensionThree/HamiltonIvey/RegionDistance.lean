@@ -1,7 +1,6 @@
 import DifferentialGeometry.Analysis.Convex.MovingSetDistance
 import DifferentialGeometry.Geometry.Curvature.DimensionThree.HamiltonIvey.Reaction
 
-
 set_option autoImplicit false
 
 noncomputable section

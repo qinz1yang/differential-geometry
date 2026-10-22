@@ -4,7 +4,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -30,6 +30,6 @@ theorem hasInitialSphericalFrontier_iff_exists_terminalCorePresentationInput :
     exact ⟨τ, hτ, ε, P.lambda, hε, hεone, P.one_le_lambda,
       fun D hD => P.presentation D hD⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end

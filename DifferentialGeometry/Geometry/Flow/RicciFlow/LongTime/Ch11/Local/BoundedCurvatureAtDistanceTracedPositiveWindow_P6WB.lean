@@ -5,22 +5,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BoundedC
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BoundedCurvatureAtDistanceNecksWindow_P6WA
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BoundedCurvatureAtDistanceTracedConeWindow_P6WA
 
-/-!
-# P6WIN-B G4：`TracedPositive:55`（= `TP:97`，L6 装配）的时间窗形（`_P6WB`）
-
-P6CON G2b 窗口 spine（A 段 → 02:5x RELEASE 给 B）：`TP:97_P6L` 的 `hderiv` / `hfinal` / `hgradient` /
-`hpinch` / `hpinchFinal` / `htested` 只经窗口 `[a i, time i]` 内的叶子求值 ⇒ 窗口形（接口约定 §2–§3，
-与 A 的 `TC:493` 窗口版、B 的 `TL2:73` / `BT:98` / `TSL:231` 窗口版同形）：
-* `U` 后 `(a : ℕ → ℝ) (ha : ∀ i, a i < time i)`（F6）；`hqQ` 后
-  `hQa : Q i * (time i - a i) → ∞`（F5：`hbuf` 的 `θ` 是存在量）；
-* `hderiv` / `hfinal` / `hgradient`：`∀ t ∈ Ioo …,` 后 guard `a i ≤ t →`；`hpinch` / `hpinchFinal` 取
-  `Ico … ∩ Ici (a i)`；`htested`：`hts` 后 `a i ≤ t →`；
-* 证明体照抄，叶子换：`TL2:73` / `BT:98` / `TSL:231`（`_window_P6WB`）、`Necks:413`（`_window_P6WA`）与
-  `TC:493` `…_of_radius_window_P6WA`；`TP:33`（`traced_buffer_of_chain_traces_P6L`）与 `TC:844` 桥无窗口前提
-  （原名）。结论逐字（`∀ R, 0 < R → R + 2 ≤ Rad → ∃ B, …`）。
-consumer：`TP:97_P6L`（全 slab 形）⇐ 窗口形（`a i = time i - (i + 1) / Q i`，`exists_window_start_P6WA`）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -30,9 +14,9 @@ open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 universe u
 
@@ -50,12 +34,6 @@ private local instance pointedLimitRegular (L : PointedRiemannianManifold.{u, 0,
   let _ : LocallyCompactSpace L.M := ChartedSpace.locallyCompactSpace ThreeSpace L.M
   infer_instance
 
-/-- **`_window_P6WB`（`TP:55` = `TP:97` 窗口形，L6 装配）**：`_P6L` 之上（接口约定 §2、§3）：
-`U` 后 `(a : ℕ → ℝ) (ha : ∀ i, a i < time i)`（F6）；`hqQ` 后 `hQa : Q i * (time i - a i) → ∞`（F5）；
-`hderiv` / `hfinal` / `hgradient` 的 `∀ t ∈ Ioo …,` 后 guard `a i ≤ t →`；`hpinch` / `hpinchFinal` 取
-`… ∩ Ici (a i)`；`htested` 的 `hts` 后加 `a i ≤ t →`；`htrace`、`hW`、`hU`、结论（`R + 2 ≤ Rad`）逐字。
-叶子换窗口版：`TL2:73`（`_P6WB`）、`BT:98`（`_P6WB`，`c := a ∘ ind`）、`Necks:413`（`_P6WA`）、`TSL:231`
-（`_P6WB`）、`TC:493` 的 `…_of_radius_window_P6WA`；`TP:33`（`traced_buffer_of_chain_traces_P6L`）无窗口前提。 -/
 theorem RetainedCoreHistory.exists_normalized_scalar_bound_of_chain_traces_window_P6WB
     (H : ℕ → RetainedCoreHistory.{u}) (time : ℕ → ℝ)
     (A : ∀ i, ((H i).stage (Fin.last (H i).eventCount)).ClosedSlab
@@ -299,19 +277,4 @@ theorem RetainedCoreHistory.exists_normalized_scalar_bound_of_chain_traces_windo
     hcover hcone (fun n => xW (n + m₀)) (hxW.comp (tendsto_add_atTop_nat m₀))
     (hQW'.comp (tendsto_add_atTop_nat m₀)) θ₂ hθ₂ htr₂ _ (by norm_num) hlower' hupper'
 
-/-- consumer：`TP:97_P6L`（全 slab 形）⇐ 窗口形（`a i = time i - (i + 1) / Q i`）。 -/
-example : type_of% @RetainedCoreHistory.exists_normalized_scalar_bound_of_chain_traces_P6L.{u} := by
-  intro H time A hinit hs Ctime Cgrad q hq U hderiv hfinal hgradient x hQ hqQ Rad hU hQlim Phi hPhi
-    hpinch hpinchFinal κ σ₀ σ hκ hσ₀ hσQ htested eps C1 C2 heps hW htime Kc lam θ hlam hθ D hD
-    htrace
-  obtain ⟨a, ha, hQa⟩ := exists_window_start_P6WA time
-    (fun i => (A i).flow.scalar (time i) (x i).val) (fun i => zero_lt_one.trans_le (hQ i))
-  exact RetainedCoreHistory.exists_normalized_scalar_bound_of_chain_traces_window_P6WB H time A
-    hinit hs Ctime Cgrad q hq U a ha
-    (fun i j first hf z hz B t ht _ => hderiv i j first hf z hz B t ht)
-    (fun i y hy t ht _ => hfinal i y hy t ht) (fun i y hy t ht _ => hgradient i y hy t ht) x hQ hqQ
-    hQa Rad hU hQlim hPhi (fun i j t ht w => hpinch i j t ht.1 w)
-    (fun i t ht w => hpinchFinal i t ht.1 w) σ hκ hσ₀ hσQ
-    (fun i t ht hts _ => htested i t ht hts) heps hW htime hlam hθ D hD htrace
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

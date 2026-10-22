@@ -7,7 +7,7 @@ noncomputable section
 open Set MeasureTheory
 open scoped Manifold ContDiff Topology NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open DifferentialGeometry.CheegerGromovCompactness CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Tensor.Coordinates DifferentialGeometry.Integral.Measure Entropy
@@ -95,4 +95,4 @@ theorem ancient_perelmanDensity_tensor_weak_le
   have hgram := (F.isSolution.smoothMetric.chartGramMatrix_continuousOn_carrier alpha i j).comp hmap hmaps
   exact hgram
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

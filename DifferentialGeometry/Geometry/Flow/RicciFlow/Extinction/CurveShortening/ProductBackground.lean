@@ -10,7 +10,7 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -44,7 +44,7 @@ theorem exists_quotientProduct_ricciBackground_on_regular [I.Boundaryless]
           (fun x => TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ)))
       (D'.carrier ×ˢ univ) := fun p hp =>
     (B.smooth.metricCLMSmoothAt (D.regular_isOpen.mem_nhds hp.1)).contMDiffWithinAt
-  have hS : DifferentialGeometry.PDE.RicciFlow.IsSolutionOn S := by
+  have hS : DifferentialGeometry.RicciFlow.IsSolutionOn S := by
     apply isSolutionOn_of_joint_metric D' hD B.family.metric hgj
     intro t ht x v w
     simpa only [SolutionOn.ricciAt, SolutionFamily.ricciAt, metricRicciAt_apply_eq_ricciTensor,
@@ -57,7 +57,7 @@ theorem exists_quotientProduct_ricciBackground_on_regular [I.Boundaryless]
   let _ := A.smoothManifold
   let P := S.prod (SolutionOn.const (DifferentialGeometry.scaleMetric (I := 𝓘(ℝ, ℝ))
     (lambda ^ 2) (pow_pos hlambda 2) (DifferentialGeometry.euclideanMetric (E := ℝ))) D')
-  have hP : DifferentialGeometry.PDE.RicciFlow.IsSolutionOn P :=
+  have hP : DifferentialGeometry.RicciFlow.IsSolutionOn P :=
     isSolutionOn_prod_scaleMetric_euclideanMetric S hS (lambda ^ 2) (pow_pos hlambda 2)
   have hpj : ContMDiffOn (𝓘(ℝ, ℝ).prod (I.prod 𝓘(ℝ, ℝ)))
       ((I.prod 𝓘(ℝ, ℝ)).prod 𝓘(ℝ, (E × ℝ) →L[ℝ] (E × ℝ) →L[ℝ] ℝ)) ∞
@@ -197,5 +197,4 @@ theorem RicciBackground.exists_uniform_product_iterCov_bounds
   have hnorm := quotientProduct_iterCov_normSq A (B.family.metric t) lambda hlambda m q
   exact ⟨hnorm.1.trans_le (hbase t ht q.1).1, hnorm.2.trans_le (hbase t ht q.1).2⟩
 
-
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening

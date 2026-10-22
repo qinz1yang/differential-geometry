@@ -2,25 +2,6 @@ import DifferentialGeometry.Geometry.Metric.Family.CovariantDerivativeBounds
 import DifferentialGeometry.Geometry.Thurston.EquivariantRoundMetricA5EvolutionRegularity
 import DifferentialGeometry.Geometry.Thurston.EquivariantRoundMetricA5CommutatorIdentity
 
-/-!
-# Joint smoothness of the iterated covariant derivatives of the traceless Hessian
-
-Chapter 7, surface lemma U1, route (a), step a5.2 (iii), item C2 (lane U1C2; design D18,
-`docs/geometrization/handoffs/20261004-design-u1-a5-potential-gauge.md`).
-
-For a smooth metric family `g t` and a family `A t` of covariant tensor fields whose components
-in every coordinate frame are jointly smooth, every `∇^k_{g(t)} A(t)` has jointly smooth
-coordinate components (`iterCov_family_components_contMDiffOn`, the time-dependent version of
-the tree's private `tensor_iterCov_components_contMDiffOn`), hence a jointly smooth squared norm
-(`iterCov_family_normSq_contMDiffOn`) and jointly smooth values on smooth vector fields
-(`family_apply_sections_contMDiffOn`, by expanding the fields in the coordinate frame).
-
-The traceless Hessian `M(t) = ∇²f(t) - ½ Δf(t) g(t)` of a jointly smooth `f` has jointly smooth
-coordinate components (`tracelessHess_frameComp_contMDiffOn`): `∇²f = ∇(∇ f)` is an iterated
-covariant derivative of the scalar field `f(t)`, `Δf` is jointly smooth by P8b's
-`laplacian_family_contMDiffOn`, and the metric components are the flat chart model components.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -28,12 +9,12 @@ noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Tensor.Coordinates
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Operator DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.Geometry.Operator DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Tensor.RSTensor
 open Bundle Set Filter Topology
 open scoped Manifold ContDiff
 
-namespace GC.Geometry
+namespace DifferentialGeometry.Geometry
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -301,4 +282,4 @@ theorem tracelessHess_iterCov_apply_contMDiffOn [NeZero (Module.finrank ℝ E)] 
 
 end Flow
 
-end GC.Geometry
+end DifferentialGeometry.Geometry

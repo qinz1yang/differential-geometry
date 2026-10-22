@@ -7,8 +7,8 @@ open Set Filter
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold I3 ∞ M] [T2Space M] {g : SmoothRiemannianMetric I3 M} {eps : ℝ} {x y : M}
@@ -76,7 +76,6 @@ theorem endpoint_distance_lower_bound_of_spatial_necks_of_scalar_tendsto_atTop
   have hd : 0 < d := ENNReal.ofReal_pos.mp ((ENNReal.ofReal_pos.mpr hnum).trans_le hlim)
   exact (ENNReal.ofReal_le_ofReal_iff hd.le).mp hlim
 
-
 private theorem window_radius_lt_half_neck_depth
     {eps alpha : ℝ} (heps : 0 < eps)
     (halpha : 0 < alpha) (halpha1 : alpha ≤ 1) (hsmall : 64 * eps ≤ alpha) :
@@ -103,7 +102,6 @@ private theorem window_radius_lt_half_neck_depth
     _ < eps⁻¹ * Real.sqrt (1 - eps) := by
       have h := mul_lt_mul_of_pos_left hminus (inv_pos.mpr heps)
       linarith
-
 
 theorem eventually_spatial_neck_window_subset_inner_ball_of_endpoint_blowup
     (M : ℕ → Type u) [∀ n, TopologicalSpace (M n)] [∀ n, ChartedSpace ThreeSpace (M n)]
@@ -203,4 +201,4 @@ theorem SpatialNeck.scalar_mul_completion_dist_sq_lower_bound_of_scalar_tendsto_
 
 end
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

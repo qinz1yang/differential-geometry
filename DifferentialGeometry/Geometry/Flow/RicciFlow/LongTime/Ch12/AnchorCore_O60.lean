@@ -3,30 +3,20 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.RiemannianEDis
 
 set_option autoImplicit false
 
-/-! # CH12-O60 G1: anchor core pieces and the OLD-CORE case (lead ruling B')
-
-`[FROZEN] CH12-O60` (scratch/FrozenO60.lean).  `good_transport_O60`: GOOD transport along an
-isometry `H ≃ H'` (two-model version of O40 (b), arbitrary centre).  `core_anchor_O60`: an anchor
-at accuracy `β` from a GOOD core map of a model isometric to `H`.  `anchor_of_levels_O60`: the
-accuracy function `βw` from per-level thresholds (`anchor_shape_O46` body).
-`old_case_levels_O60`: per-level anchors when `q(bp)` lies in an old core
-`mold i t₂ '' B((α i t₂)⁻¹/2)` (old GOOD data + old-core rigidity). -/
-
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology Set
-open Manifold GC.LongTime DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.RicciFlow.Surgery.Topology Set
+open Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.CheegerGromovCompactness
 open TopologicalSpace Filter
 open scoped Manifold ContDiff ENNReal Topology
 
 universe u
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-/-- G1: GOOD transport along an isometry `e : H ≃ H'`, recentred at `e.symm z`. -/
 theorem good_transport_O60 (H H' : FiniteVolumeHyperbolicModel.{u})
     (e : H.Carrier ≃ H'.Carrier) (he : ContMDiff (𝓡 3) (𝓡 3) ∞ e)
     (he' : ContMDiff (𝓡 3) (𝓡 3) ∞ e.symm)
@@ -76,7 +66,6 @@ theorem good_transport_O60 (H H' : FiniteVolumeHyperbolicModel.{u})
     rw [ckErr_comp_isometry_source_O19 H H' e he he' hiso gN U ψ hψ hinj c hc k p hep]
     exact herr k hk (e p) (hball p hp)
 
-/-- G1: an anchor at accuracy `β` from a GOOD core map `m` (accuracy `α`) of a model `H₀ ≅ H`. -/
 theorem core_anchor_O60 (H H₀ : FiniteVolumeHyperbolicModel.{u})
     (e : H.Carrier ≃ H₀.Carrier) (he : ContMDiff (𝓡 3) (𝓡 3) ∞ e)
     (he' : ContMDiff (𝓡 3) (𝓡 3) ∞ e.symm)
@@ -117,10 +106,8 @@ theorem core_anchor_O60 (H H₀ : FiniteVolumeHyperbolicModel.{u})
     (fun k hk p hp => (herr k (hk.trans hK) p (hsub hp)).trans_le hαβ)
   exact ⟨fun x => m (e x), U', e.symm z, hU', hφ, hemb', herr', by simp⟩
 
-/-- G1: `βw` from per-level thresholds (level `n` = accuracy `1/(n+1)`). Output = `anchor_shape_O46`
-body verbatim. -/
 theorem anchor_of_levels_O60 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u})
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u})
     (ε₁ R₁ : ℝ) (k₁ : ℕ) (hε₁ : 0 < ε₁) (hR₁ : 0 < R₁)
     (hlev : ∀ n : ℕ, ∃ T : ℝ, ∀ t₂ : ℝ, T ≤ t₂ →
       ∀ (q : H.Carrier → (postStage F.observation t₂).Carrier) (R'' : ℝ), R₁ ≤ R'' →
@@ -171,11 +158,8 @@ theorem anchor_of_levels_O60 {P : OrientedThreeStage.{u}} {g : P.Metric}
     fun t₂ ht₂ q R'' hR hq hinj herr => ?_⟩
   exact hT (N t₂) t₂ ((hTm _).trans (hNspec t₂ ht₂)) q R'' hR hq hinj herr
 
-/-- G1 main: the OLD-CORE case (B'): per-level anchors for every admissible `q` whose basepoint
-image lies in an old core `mold i t₂ '' B((α i t₂)⁻¹/2)`. Inputs: old GOOD data `hgood` and the
-old-core rigidity `hrig` (`q(bp)` in old core `i` ⇒ `H ≅ Hold i`). -/
 theorem old_case_levels_O60 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u})
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u})
     (old : ℕ) (Hold : Fin old → FiniteVolumeHyperbolicModel.{u}) (sold : Fin old → ℝ)
     (mold : ∀ i (t : ℝ), sold i ≤ t → (Hold i).Carrier → (postStage F.observation t).Carrier)
     (α : Fin old → ℝ → ℝ) (hαpos : ∀ i t, 0 < α i t)
@@ -245,4 +229,4 @@ theorem old_case_levels_O60 {P : OrientedThreeStage.{u}} {g : P.Metric}
     (hgood i t₂ hi) z hz
   exact ⟨φ, U', y₀, h1, h2, h3, h4, h5.trans hzq⟩
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

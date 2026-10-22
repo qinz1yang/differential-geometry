@@ -4,7 +4,7 @@ import DifferentialGeometry.Analysis.ODE.Regularity.FirstOrderSmoothness
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle Filter Set
 open scoped ContDiff Manifold _root_.Topology
@@ -175,6 +175,6 @@ theorem exists_global_lRegularizedGeodesic_smooth_extension_on_Icc
     rw [hlocalb.mfderiv_eq]
     exact hvel
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end

@@ -5,11 +5,10 @@ import DifferentialGeometry.Tensor.RSTensor.Coordinates.CoordinateBasis
 import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornGeometry
 
-
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open CanonicalNeighborhood.FiniteHorn
 open Bundle _root_.Manifold Filter Set
@@ -17,9 +16,8 @@ open DifferentialGeometry.Tensor.Coordinates
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Integral.Measure DifferentialGeometry.Geometry.Operator
 open CanonicalNeighborhood
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped _root_.Manifold ContDiff _root_.Topology BigOperators
-
 
 theorem derivWithin_tower_eq_of_genuine {times : Set ℝ} (htimes : UniqueDiffOn ℝ times)
     (f g : ℕ → ℝ → ℝ)
@@ -29,7 +27,6 @@ theorem derivWithin_tower_eq_of_genuine {times : Set ℝ} (htimes : UniqueDiffOn
     ∀ q t, t ∈ times → f q t = g q t := by
   exact DifferentialGeometry.Analysis.derivWithin_tower_eq f g hf
     (fun q t ht => ((hg q t ht).derivWithin (htimes t ht)).symm) hzero
-
 
 universe u v uE uH
 
@@ -85,7 +82,6 @@ private theorem comparisonMetric_time_contDiff
     ContDiffOn.sum fun slots _ => (hc slots).smul_const _
   simpa only [← tensor0SBasis_repr, Module.Basis.sum_repr] using hsum
 
-
 theorem metricComparison_hasDerivWithinAt
     {D : RealTimeInterval}
     (S : SolutionOn (I := I3) (M := M) D) (hS : IsSolutionOn S)
@@ -132,4 +128,4 @@ theorem metricComparison_hasDerivWithinAt
   exact hd.congr_of_eventuallyEq
     (Filter.eventuallyEq_of_mem self_mem_nhdsWithin (fun s hs => heq q s hs)) (heq q t ht)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

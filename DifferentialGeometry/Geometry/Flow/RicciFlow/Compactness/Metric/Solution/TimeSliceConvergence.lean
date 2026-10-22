@@ -8,7 +8,7 @@ noncomputable section
 open Set Filter Bundle Manifold
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -71,4 +71,4 @@ theorem exists_eventually_metric_uniform_equivalence_of_time_slice_convergence
       (mul_nonneg (by norm_num) hA)
   exact hini.trans (metricUniformEquivalentOn_of_le (htime 0 t ht) hfactor)
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

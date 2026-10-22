@@ -1,17 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.External.RecordHypFarC12X
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.CutoffRecordConcatenation
 
-/-!
-# Deep backward necks under affine event prefixes (C12X, S16 round 3, O-C12X-S16K G2a)
-
-Joined native histories `J` carry the events of a new native history `K` translated by the join
-time `c ≥ 0` (`AffineEventPrefix K J c offset last`, SH/CutoffRecordConcatenation); their
-records' backward necks are `AffineEventPrefix.translateBackwardNeck`.  This file gives the deep
-analogue `AffineEventPrefix.translateBackwardNeckDeep_C12X` (depth factor `θ`; its depth-one part
-is `translateBackwardNeck`).  The deep window stays in the translated tail because
-`0 ≤ time i.succ - θ r²` (`deep_left_nonneg`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -20,13 +9,12 @@ open Set Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff
 
-namespace GC.GeneralFlow
+namespace DifferentialGeometry.RicciFlow.Surgery
 
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- As in SH/CutoffRecordConcatenation: unfold `Fin.last` / `Fin.succ` values before `omega`. -/
 local macro "omega_fin" : tactic =>
   `(tactic| ((try simp only [Fin.val_last, Fin.val_succ, Fin.val_castSucc] at *) <;> omega))
 
@@ -36,7 +24,6 @@ open private castStageMap castStageMap_smooth from
 open private translated_crossing_transport translated_metric_transport from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.CutoffRecordConcatenation
 
-/-- Deep analogue of `AffineEventPrefix.translateBackwardNeck`. -/
 def AffineEventPrefix.translateBackwardNeckDeep_C12X
     {K J : RetainedCoreHistory.{u}} {c : ℝ} {offset : ℕ}
     (A : AffineEventPrefix K J c offset (Fin.last K.eventCount)) (hc : 0 ≤ c)
@@ -224,6 +211,6 @@ def AffineEventPrefix.translateBackwardNeckDeep_C12X
     exact (D.deep_metric_on_slab j₀ (old_le j hj ha) (old_left j hj ha)
       v hv hlo₀ hhi₀ x V W).trans (congrArg ((r ^ 2)⁻¹ * ·) hmetric.symm)
 
-end GC.GeneralFlow
+end DifferentialGeometry.RicciFlow.Surgery
 
 end

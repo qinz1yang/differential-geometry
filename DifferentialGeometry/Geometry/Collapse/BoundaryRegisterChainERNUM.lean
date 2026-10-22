@@ -2,31 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterA4NumericsRNUM
 import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterStdBSTD2
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainEProducer
 
-/-!
-# A2 v3 at the register: the enhanced boundary chain exists on every tail member (S-REG-NUM2, G7)
-
-The A2-v3 production theorem `exists_boundaryGaf02ChainE_v3_BAUGD` takes a curried block of 78
-numerical premises about the supply's parameters. The register of lane BSTD2 supplies the same
-facts as `BoundaryRegisterOverX_BSTD2.std_block_BSTD2` (A2-mk's uniform block, 18) and
-`BoundaryRegisterOverX_BSTD2.chi_block_BSTD2` (the closed CHI block, 51), at a CHI record `χ`.
-
-**`exists_boundaryChainE_register_RNUM`** (boundary twin of the closed
-`exists_chainThresholds_chainE_BSTD2`): for every jet order `K_j` and `c_adj > 0` there are the
-CHOICE `(Ξ, Γ, Σ, eg, c, c_w)` with its validity record and a CHI record `χ` — built from A2's own
-thresholds (`ν = thr/3`; `σ η₂ γ₀ η_c θ_t` constants; `η₁ θ_s L_c η₀` as functions of `(β₂, Δ)`,
-`L_{c,1} = L_{c,2}`, `η_{0,1} = η_{0,2}`), with `χ.eg = eg/2` (N76-1) and `ϑ₀ ≤ min_j eg j/(16 P_*)`
-(N76-2) — such that for EVERY extended early choice `E` over `χ`, every extended register `R` over
-`(E, V)` and EVERY supply `S` at exactly the register's numbers with `0 ≤ θ ≤ ϑ₀` and the
-separated branch, there are augmented data and an enhanced chain with all three stage slots active.
-No numerical premise: the 78 premises of A2 are register facts (the premise table is in the proof:
-`std_block` -> r1..r18; `chi_block` f1..f31, d1..d11, m1..m9 and `std_block` r2, r5..r9 -> the
-circle / edge / slim blocks; `r1_of_theta_le_RNUM` -> (R1); `E.Δ_gt_BSTD2` -> `1200 ≤ Δ`).
-
-Consumer `exists_boundaryChainE_register_stored_RNUM`: the CHOICE and `χ` stored in a
-stored-choice early choice `EW` (halved `egOf`), with `e < 1/1000` and `C_ρ Λ Δ < 10⁻⁶` (G4); on
-every tail member of every standing sequence, every supply carries the chain.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -34,8 +9,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -52,7 +27,6 @@ attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
 
 attribute [local instance] BoundaryStandingSequence_BSTD1.conn
 
-/-- **A2 v3 at the register** (see the module docstring). -/
 theorem exists_boundaryChainE_register_RNUM (Kj : ℕ) {cadj : ℝ} (hcadj : 0 < cadj) :
     ∃ (Ξ Γ Sg eg c cw : Fin 3 → ℝ) (χ : BoundaryChainThresholds_BSTD2),
       BoundaryChainChoiceValidity_BAUGD Ξ Γ Sg eg c cw cadj ∧ (∀ j, χ.eg j = eg j / 2) ∧
@@ -118,9 +92,6 @@ theorem exists_boundaryChainE_register_RNUM (Kj : ℕ) {cadj : ℝ} (hcadj : 0 <
   have e2 : χ.Lc₁ E.β₂ E.Δ = Lc E.β₂ E.Δ hC := dite_eq_left hC
   have e3 : χ.η₀₁ E.β₂ E.Δ = η₀ E.β₂ E.Δ hC := dite_eq_left hC
   have e4 : χ.θs E.β₂ E.Δ = θs E.β₂ E.Δ hC := dite_eq_left hC
-  -- The closed register blocks, read straight off the register as projections (the
-  -- register facts are the A2 premise table verbatim and in order; the block order below
-  -- is the order of `std_block_BSTD2` / `chi_block_BSTD2`).
   have hstd := R.std_block_BSTD2
   have hchi := R.chi_block_BSTD2
   have s1 := hstd.1
@@ -199,9 +170,6 @@ theorem exists_boundaryChainE_register_RNUM (Kj : ℕ) {cadj : ℝ} (hcadj : 0 <
     f26 f27 f28 f29 f30 f31 s2 s5 s6 s7 s8 s9 d1 d2 d3 d4 d5 d6 f23 d7 d8 f26 d9 d10 d11 m1
     m4 m5 m6 m7 m8 m9 hθ0 (r1_of_theta_le_RNUM le_rfl hθ) hsep
 
-/-- **The stored-choice early choice at a given CHI record with halved `eg`**, whose parameters are
-those of a staged prefix `P` meeting `bdryRowRequests_RNUM C_ρ` (the early step of
-`exists_boundaryChainE_register_stored_RNUM`). -/
 theorem exists_earlyWithChoice_halved_RNUM (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) (eg : Fin 3 → ℝ)
     (χ : BoundaryChainThresholds_BSTD2) (hχeg : ∀ j, χ.eg j = eg j / 2) (Cρ : ℝ) :
@@ -222,8 +190,6 @@ theorem exists_earlyWithChoice_halved_RNUM (K : ℕ) (hK : 10 ≤ K) (A : ℝ �
     (bdryRowRequests_RNUM Cρ)
   exact ⟨EW, hc, hχ, P, hEP, hM⟩
 
-/-- **The register meeting the late request on `r_∂`, with the member outputs** (the register step
-of `exists_boundaryChainE_register_stored_RNUM`). -/
 theorem exists_register_rdRequest_RNUM {K : ℕ} {hK : 10 ≤ K} {A : ℝ → ℝ}
     {hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w} {Ch : Type}
     {egOf : Ch → Fin 3 → ℝ} (EW : BoundaryEarlyWithChoice_BSTD2 K hK A hA egOf)
@@ -236,16 +202,6 @@ theorem exists_register_rdRequest_RNUM {K : ℕ} {hK : 10 ≤ K} {A : ℝ → �
     exists_boundarySequenceAssignmentWC_req_BSTD2 EW Sq (bdryRdRequest_RNUM c2)
   exact ⟨V, R, hrd, n₀, hR⟩
 
-/-- **The whole chain of the boundary route at the register** (stored CHOICE, halved `egOf`): for
-every jet order `K_j` and `c_adj > 0` there are the CHOICE with its validity record and a
-stored-choice early choice `EW` of it, whose parameters are those of a staged prefix `P` meeting
-`bdryRowRequests_RNUM C_ρ` (`C_ρ` of N76-9: `e < 1/1000` and `C_ρ Λ Δ < 10⁻⁶`), such that for every
-standing sequence there are `V`, a register `R` meeting the late request `bdryRdRequest_RNUM (c 2)`
-and `n₀` such that on every member `m ≥ n₀` the member output holds and EVERY supply at the
-register's numbers with the separated branch carries an enhanced chain with all slots active. The
-rows (BCG04-07, F1, edge parent, ZSP02, FC43) follow from the chain by the consumers of
-`BoundaryRegisterRowNumericsApplicationsRNUM` / `BoundaryRegisterA4NumericsRNUM`, whose hypotheses
-`hval`, `(P, hEP, hM)`, `hrd`, `hmem` are exactly the data returned here. -/
 theorem exists_boundaryChainE_register_stored_RNUM (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) (Kj : ℕ) {cadj : ℝ}
     (hcadj : 0 < cadj) :

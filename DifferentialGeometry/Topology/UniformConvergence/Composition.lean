@@ -1,7 +1,6 @@
 import Mathlib.Topology.UniformSpace.HeineCantor
 import Mathlib.Topology.UniformSpace.UniformConvergence
 
-
 open Filter Set
 
 theorem TendstoUniformlyOn.comp_continuousAt_of_isCompact_image

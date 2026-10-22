@@ -11,7 +11,7 @@ import DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
 import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.MetricComparison
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.InitialDistanceCutoff
 
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
@@ -22,7 +22,7 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle Filter Set DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Riemannian
@@ -35,8 +35,6 @@ variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [IsManifold I 1 M]
   [SigmaCompactSpace M] [T2Space M]
-
-
 
 def InitialConnectionDifferenceBound
     {D : RealTimeInterval}
@@ -68,8 +66,6 @@ theorem nablaRmTimeIntegral_nonneg
     0 ≤ nablaRmTimeIntegral (I := I) S t x :=
   intervalIntegral.integral_nonneg_of_forall ht
     (fun _ => Real.sqrt_nonneg _)
-
-
 
 omit [NeZero (Module.finrank Real E)] [IsManifold I 1 M] [SigmaCompactSpace M] in
 private theorem laplacian_le_of_hessian_and_connectionDifference_bound
@@ -349,4 +345,4 @@ theorem initialDistanceFlowLaplacianBoundOn_of_solution_of_sectional_nonneg
     ring
   rwa [hconst] at h
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

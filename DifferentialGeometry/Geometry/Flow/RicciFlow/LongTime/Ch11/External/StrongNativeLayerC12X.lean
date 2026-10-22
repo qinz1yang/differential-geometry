@@ -1,28 +1,10 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.External.StrongNeckFullClassC12X
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.External.StrongNeckFullTransportC12X
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreHistoryPrefixInvariants
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FinalSlabNoncollapse
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FinalSlabNoncollapsePortC11P
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HamiltonIveyPinching
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SpatialCanonicalContinuation
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.PreparedObservationData
-
-/-!
-# Native layer of the full strong-neck supply (C12X, S16 G6, part a)
-
-`native_strongFull_of_classFull_C12X` applies the S16B class theorem
-`strong_necks_full_of_cutoff_class_C12X` to a *native* history `K` (astra `NativeEstimates` form,
-no `time last = horizon` requirement): every event slab and the final slab of `K` is strongly
-canonical with full history necks, accuracy `ε` on the diagonal.
-
-* Each slab is treated as the continuation slab of a prefix: event slab `j` on
-  `K.prefixAt j.castSucc`, the final slab on `K.prefixAt (Fin.last _)`; the result is moved back to
-  `K` by `historyStrongNeckFull_of_prefixAt_C12X` (S16B).
-* Pinching is not a hypothesis: `phi` is the Hamilton–Ivey function of the initial data
-  (`Perelman.exists_admissiblePinchingFunction_for_identified_incomingSlabs`, depends on `P₀ g₀`).
-* Threshold alignment (R-S16 D-4): `NativeEstimates` carries the derivative / gradient / canonical
-  bounds above `qcan` and the spatial bound above `qs`; the class theorem is fed the common
-  threshold `qs` (`qcan ≤ qs` raises the first three), and its output threshold has `qs ≤ qh`.
--/
 
 set_option autoImplicit false
 
@@ -31,9 +13,9 @@ noncomputable section
 open Set
 open scoped NNReal
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -42,7 +24,6 @@ namespace RetainedCoreHistory
 variable {H : RetainedCoreHistory.{u}} {k : Fin (H.eventCount + 1)} {s : ℝ}
   {G : (H.stage k).IncomingSlab (H.time k) s}
 
-/-- `StronglyCanonicalBeforeFull_C12X` is monotone in the constants `C1 C2` and the threshold. -/
 theorem stronglyCanonicalBeforeFull_mono_C12X {ε ε₁ C1 C2 C1' C2' q q' t₀ : ℝ}
     (hC1 : C1 ≤ C1') (hC2 : C2 ≤ C2') (hq : q ≤ q')
     (h : H.StronglyCanonicalBeforeFull_C12X k G ε ε₁ C1 C2 q t₀) :
@@ -64,7 +45,6 @@ theorem stronglyCanonicalBeforeFull_mono_C12X {ε ε₁ C1 C2 C1' C2' q q' t₀ 
     rw [halt] at hn'
     cases hn'
 
-/-- A slab statement on the prefix `H.prefixAt k` (its last stage) is one on `H` at stage `k`. -/
 theorem stronglyCanonicalBeforeFull_of_prefixAt_C12X {ε ε₁ C1 C2 q t₀ : ℝ}
     (h : (H.prefixAt k).StronglyCanonicalBeforeFull_C12X (Fin.last (H.prefixAt k).eventCount) G
       ε ε₁ C1 C2 q t₀) :
@@ -74,11 +54,6 @@ theorem stronglyCanonicalBeforeFull_of_prefixAt_C12X {ε ε₁ C1 C2 q t₀ : �
 
 end RetainedCoreHistory
 
-/-- **S16 G6 (native layer)**: the class Full theorem on a native history.  For the class inputs
-`(P₀, g₀, B, ε, C1, C2, C1s, C2s, qcan ≤ qs, τmin, Ctime, Cgrad, κ)` there are constants
-`C1h C2h qh` (with `qs ≤ qh`) and smallness thresholds such that every native history `K` of the
-class (initial identification, canonical cutoff records, `K.horizon ≤ B`, noncollapsing, astra
-`NativeEstimates`) has full strong necks on every event slab and on its final slab. -/
 theorem native_strongFull_of_classFull_C12X (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric)
     (B ε : ℝ) (hB : 0 < B) (hε : 0 < ε) (hεs : ε ≤ εStrong_C12X.{u})
     (C1 C2 C1s C2s qcan qs τmin : ℝ) (Ctime Cgrad : ℝ≥0) (κ : ℝ)
@@ -94,7 +69,7 @@ theorem native_strongFull_of_classFull_C12X (P₀ : OrientedThreeStage.{u}) (g�
         (records : ∀ i : Fin K.eventCount, GeometricCutoffRecord K.toHistory i pK),
         K.horizon ≤ B → K.IsCanonicalCutoffRecordFamily p₀ δbound ρbound records →
         K.NoncollapsedBefore κ ε K.horizon →
-        GC.GeneralFlow.NativeEstimates K ε C1 C2 C1s C2s qcan qs τmin Ctime Cgrad →
+        DifferentialGeometry.RicciFlow.Surgery.NativeEstimates K ε C1 C2 C1s C2s qcan qs τmin Ctime Cgrad →
         K.EventSlabsStronglyCanonicalFull_C12X ε ε C1h C2h qh (Fin.last K.eventCount) ∧
         ∀ hfinal : K.time (Fin.last K.eventCount) < K.horizon,
           K.StronglyCanonicalBeforeFull_C12X (Fin.last K.eventCount)
@@ -118,7 +93,6 @@ theorem native_strongFull_of_classFull_C12X (P₀ : OrientedThreeStage.{u}) (g�
   have hpinK : K.EventSlabsPinched phi := fun j =>
     hpin K.toHistory IK pK records j.castSucc (K.time j.succ) (K.toHistory.event j).incoming
       (K.event_initial j)
-  -- every slab of `K` is the continuation slab of the prefix ending at its initial stage
   have key : ∀ (k : Fin (K.eventCount + 1)) (s : ℝ) (G : (K.stage k).IncomingSlab (K.time k) s)
       (hG0 : G.flow.base.metric (K.time k) = K.initialMetric k), K.time k < s → s ≤ K.horizon →
       G.CanonicalBefore ε C1 C2 qs τmin s → G.DerivativeBoundBefore Ctime qs s →
@@ -157,6 +131,6 @@ theorem native_strongFull_of_classFull_C12X (P₀ : OrientedThreeStage.{u}) (g�
       (OrientedThreeStage.IncomingSlab.gradientBoundBefore_of_threshold_le _ hqs hgradF) hspatF
       fun t₀ ht₀ T hT hTs hTt => hfin T hT hTs (hTt.trans ht₀.2.le)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end

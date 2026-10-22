@@ -5,19 +5,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SeedVolumeP6
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HpinRescaledP6HI
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Kappa.KappaRegionalCenterC11Q4
 
-/-!
-# DRVHI G1：K 帧辅助引理（`_DH`）
-
-`DrvResE2_DW`（G2）所需的四个 K 帧 producer 辅助引理，均 PROVED、无新 binder：
-* `curvatureOperatorLowerBoundAt_stage_of_pinched_DH`：K 帧 `stageMetric (activeStage v) v` 的曲率算子下界
-  ⇐ event slab 窗口 Φ-pinching + final slab（`restrictIncoming`）窗口 Φ-pinching（照
-  `curvatureOperatorLowerBoundAt_extendAt_of_pinched_window_P6LT` 的 `Fin.lastCases`，无 extendAt）；
-* `hκR_K_DH` / `hκRF_K_DH`：`hκR` / `hκRF` 槽（K 帧，event / final slab）⇐ 逐 `n` 的 FRESH 窗口
-  `KappaSeedWindowFwd_C11PK (nr n) Aw κ (Tf n) (Kh n)`；`CXSK` / `P6M6` 证明的 `n` 依赖 `nr`、阈值版；
-* `hseed_of_tracedKappa_smallT_DH`：`hseed_of_tracedKappa_P6M` 的小深度版（只用 `D = 1`、`v = ts`、
-  深度 `T/R`，`T` 任意正）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -27,17 +14,16 @@ open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 namespace ObservedHistory
 
-/-- **K 帧 stage 曲率下界 ⇐ 窗口 Φ-pinching（`_DH`，PROVED）**。 -/
 theorem curvatureOperatorLowerBoundAt_stage_of_pinched_DH (K : RetainedCoreHistory.{u})
     {phi : ℝ → ℝ} {w : ℝ}
     (hev : ∀ i : Fin K.eventCount, Perelman.PhiAlmostNonnegative
@@ -71,7 +57,6 @@ theorem curvatureOperatorLowerBoundAt_stage_of_pinched_DH (K : RetainedCoreHisto
     simp only [ObservedHistory.stageDomain, Fin.lastCases_castSucc] at hmem
     exact hev j v ⟨hmem, hvw⟩ x
 
-/-- **`hκR`（K 帧 event slab）⇐ 逐 `n` FRESH 窗口（`_DH`，PROVED）**：`CXSK` 的 `n` 依赖 `nr`、阈值版。 -/
 theorem hκR_K_DH (Kh : ℕ → ObservedHistory.{u}) {nr : ℕ → ℝ → ℝ} {Aκ Aw κ : ℝ} (hκ : 0 ≤ κ)
     (hAw : Aκ ≤ Aw) {Tf : ℕ → ℝ}
     (hW : ∀ n, KappaSeedWindowFwd_C11PK (nr n) Aw κ (Tf n) (Kh n))
@@ -82,7 +67,7 @@ theorem hκR_K_DH (Kh : ℕ → ObservedHistory.{u}) {nr : ℕ → ℝ → ℝ} 
     (r ρV : ℕ → ℝ)
     (hTf : ∀ᶠ n in atTop, Tf n ≤ (Tn n : ℝ))
     (htime : ∀ n, 2 * r n ^ 2 < (Tn n : ℝ))
-    (hsmall : ∀ n, GC.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) (r n))
+    (hsmall : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) (r n))
     (hvol : ∀ n, ENNReal.ofReal (Aw⁻¹ * r n ^ 3) ≤
       ballVolume ((Kh n).stageMetric ((Kh n).activeStage (Tn n)) (Tn n)) (pT n) (r n))
     (hclock : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - r n ^ 2)
@@ -122,7 +107,7 @@ theorem hκR_K_DH (Kh : ℕ → ObservedHistory.{u}) {nr : ℕ → ℝ → ℝ} 
     change (τ : ℝ) ≤ (Tn n : ℝ)
     linarith
   have hcc : HEq (cast (type_eq_of_heq hzz).symm c) c := cast_heq _ _
-  have hx := GC.LongTime.Ch11.edist_lt_of_center_C11Q4
+  have hx := DifferentialGeometry.RicciFlow.LongTime.edist_lt_of_center_C11Q4
     ((Kh n).stageMetric ((Kh n).activeStage τ) τ)
     (hUc τ haτ hτt hs1 hs2 z hz zz _ hzz hcc)
     (hdistV τ haτ hτt hs1 hs2 hav hvt _ hcc)
@@ -136,7 +121,6 @@ theorem hκR_K_DH (Kh : ℕ → ObservedHistory.{u}) {nr : ℕ → ℝ → ℝ} 
   rw [ENNReal.ofReal_mul hκ, ENNReal.ofReal_pow hb.le] at h
   exact h
 
-/-- **`hκRF`（K 帧 final slab）⇐ 逐 `n` FRESH 窗口（`_DH`，PROVED）**：`P6M6` 的 `n` 依赖 `nr`、阈值版。 -/
 theorem hκRF_K_DH (Kh : ℕ → ObservedHistory.{u}) {nr : ℕ → ℝ → ℝ} {Aκ Aw κ : ℝ} (hκ : 0 ≤ κ)
     (hAw : Aκ ≤ Aw) {Tf : ℕ → ℝ}
     (hW : ∀ n, KappaSeedWindowFwd_C11PK (nr n) Aw κ (Tf n) (Kh n))
@@ -147,7 +131,7 @@ theorem hκRF_K_DH (Kh : ℕ → ObservedHistory.{u}) {nr : ℕ → ℝ → ℝ}
     (r ρV : ℕ → ℝ)
     (hTf : ∀ᶠ n in atTop, Tf n ≤ (Tn n : ℝ))
     (htime : ∀ n, 2 * r n ^ 2 < (Tn n : ℝ))
-    (hsmall : ∀ n, GC.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) (r n))
+    (hsmall : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) (r n))
     (hvol : ∀ n, ENNReal.ofReal (Aw⁻¹ * r n ^ 3) ≤
       ballVolume ((Kh n).stageMetric ((Kh n).activeStage (Tn n)) (Tn n)) (pT n) (r n))
     (hclock : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - r n ^ 2)
@@ -187,7 +171,7 @@ theorem hκRF_K_DH (Kh : ℕ → ObservedHistory.{u}) {nr : ℕ → ℝ → ℝ}
     change (τ : ℝ) ≤ (Tn n : ℝ)
     linarith
   have hcc : HEq (cast (type_eq_of_heq hzz).symm c) c := cast_heq _ _
-  have hx := GC.LongTime.Ch11.edist_lt_of_center_C11Q4
+  have hx := DifferentialGeometry.RicciFlow.LongTime.edist_lt_of_center_C11Q4
     ((Kh n).stageMetric ((Kh n).activeStage τ) τ)
     (hUc τ haτ hτt hs1 hs2 z hz zz _ hzz hcc)
     (hdistV τ haτ hτt hs1 hs2 hav hvt _ hcc)
@@ -201,9 +185,6 @@ theorem hκRF_K_DH (Kh : ℕ → ObservedHistory.{u}) {nr : ℕ → ℝ → ℝ}
   rw [ENNReal.ofReal_mul hκ, ENNReal.ofReal_pow hb.le] at h
   exact h
 
-/-- **trace-local κ ⇒ `hseed`，小深度版（`_DH`，PROVED）**：`hseed_of_tracedKappa_P6M` 只在
-`D = 1`、`v = ts` 处取值；这里把深度 `1/R` 换成任意正 `T/R`，使 `hkappaC` 只需在 `T` 小时的 traced
-region（`hsurvive` 的 `4·Cst·Q·T ≤ 1` 区）上成立。 -/
 theorem hseed_of_tracedKappa_smallT_DH {Hs : ℕ → ObservedHistory.{u}}
     {ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon} {ys : ∀ n, ((Hs n).stageAt (ts n)).Carrier}
     {R : ℕ → ℝ} (hR : ∀ n, 0 < R n) {κ : ℝ} (ρnc : ℕ → ℝ)
@@ -243,8 +224,6 @@ theorem hseed_of_tracedKappa_smallT_DH {Hs : ℕ → ObservedHistory.{u}}
     (BackwardPointTrace.singleton (Hs n) ((Hs n).activeStage (ts n)) (ys n))
     (r₀ / Real.sqrt (R n)) (div_pos hr₀ hsR) hρ' hc
 
-/-- **受控球 ⇐ traced region（`_DH`，PROVED）**：`isTracedRegion σ y (2/√R) (T0/R) (K1·R)` 缩半径到
-`r₀/√R`（`r₀ ≤ 1`、`r₀ ≤ T0`、`r₀(K1+1) ≤ 1`）即基点受控球。 -/
 theorem controlled_of_traced_DH (H : ObservedHistory.{u}) (t : Icc (0 : ℝ) H.horizon)
     (p : (H.stageAt t).Carrier) {R K1 T0 r₀ : ℝ} (hR : 0 < R) (hK1 : 0 ≤ K1) (hr₀ : 0 < r₀)
     (hr₁ : r₀ ≤ 1) (hrT : r₀ ≤ T0) (hrK : r₀ * (K1 + 1) ≤ 1)
@@ -266,4 +245,4 @@ theorem controlled_of_traced_DH (H : ObservedHistory.{u}) (t : Icc (0 : ℝ) H.h
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -18,7 +18,7 @@ open Set Filter
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff NNReal Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 
@@ -305,7 +305,7 @@ theorem exists_trace_subsequence_or_presented_cap_sequence_of_scalar_tendsto_atT
     exact mul_nonneg (hQpos (φ i)).le
       (sub_nonneg.mpr (((H (ψ (φ i))).time_strictMono.monotone (hlast i)).trans (G (ψ (φ i))).lt.le))
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 end
 end
 
@@ -315,7 +315,7 @@ open Set Filter Manifold
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 universe u
 
 private theorem exists_canonical_cap_scalar_first_failure_exclusion
@@ -393,7 +393,7 @@ private theorem exists_canonical_cap_scalar_first_failure_exclusion
   · have hlt := mul_lt_mul_of_pos_right hc (sq_pos_of_pos (hpositive i))
     exact (not_lt_of_ge ht) (hi.2.trans_lt hlt)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 end
 end
@@ -404,7 +404,7 @@ open Set Filter
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 universe u
 
 private theorem cap_scale_tendsto_atTop_of_terminal_scalar_tendsto
@@ -460,7 +460,7 @@ private theorem cap_scale_tendsto_atTop_of_terminal_scalar_tendsto
   apply tendsto_atTop_mono' atTop hlow
   exact hQlim.atTop_div_const (by positivity : 0 < 2 * Cbirth)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 end
 end
@@ -471,9 +471,8 @@ open Set Filter Manifold
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 universe u
-
 
 private theorem exists_canonical_cap_scalar_contact_exclusion_of_high_curvature
     (N : ℕ) (hN : 2 ≤ N) (D r eps : ℝ)
@@ -581,7 +580,7 @@ private theorem exists_canonical_cap_scalar_contact_exclusion_of_high_curvature
     (hagelim.comp hf) (fun i => z (f i)) (fun i => x (f i)) (fun i => trace (f i))
     (fun i => hbirth (f i)) (fun i => (hgood i).2.2.2.2) (fun i => hfail (f i))
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 end
 end
@@ -592,9 +591,8 @@ open Set Filter Manifold
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 universe u
-
 
 theorem exists_fixed_backward_window_at_scalar_derivative_contact
     (N : ℕ) (hN : 2 ≤ N) (D r eps : ℝ)
@@ -676,7 +674,7 @@ theorem exists_fixed_backward_window_at_scalar_derivative_contact
       (fun i => hfinal (f i)) hagelim z (fun i => x (f i)) trace hbirth
       (hhigh.comp hf.tendsto_atTop) htimelim' (fun i => hfail (f i))
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 end
 end
@@ -688,9 +686,8 @@ open Set Filter Manifold
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 universe u
-
 
 private theorem exists_scalar_derivative_contact_exclusion_near_high_curvature_caps
     (N : ℕ) (hN : 2 ≤ N) (D r eps : ℝ)
@@ -806,7 +803,7 @@ private theorem exists_scalar_derivative_contact_exclusion_near_high_curvature_c
     (fun i => hbirth (f i)) (fun i => Qsel (f i)) (fun i => hQsel (f i))
     (fun i => hscale (f i)) (fun i => y (f i)) (fun i => hnear (f i)) (fun i => hfail (f i))
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 end
 end
@@ -819,7 +816,7 @@ open Set Filter
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff NNReal Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 
@@ -1093,7 +1090,7 @@ theorem exists_traces_on_sets_subsequence_or_presented_cap_sequence_of_scale_ten
   · exact Or.inr ⟨ψ ∘ φ, hψ.comp hφ, x, hx, event, hlast, A, boundary, z,
       hpres, hbirth, hscalar', hscale, hagepos, htimelim, hagelim, haccuracylim⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 end
 end
@@ -1105,9 +1102,8 @@ open Set Filter Manifold
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 universe u
-
 
 theorem exists_fixed_backward_window_on_ball_at_scalar_derivative_contact
     (N : ℕ) (hN : 2 ≤ N) (D r eps : ℝ)
@@ -1251,7 +1247,7 @@ theorem exists_fixed_backward_window_on_ball_at_scalar_derivative_contact
           (div_le_div_of_nonneg_right hρ1 (Real.sqrt_nonneg _))))
       (fun i => hfail (ψ (φ i)))
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 end
 end
@@ -1263,9 +1259,8 @@ open Set Filter Manifold
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 universe u
-
 
 private theorem exists_uniform_scalar_derivative_contact_exclusion_near_high_curvature_caps :
     ∃ C : ℝ≥0, 0 < C ∧ ∀ (N : ℕ), 4 ≤ N → ∀ (D r eps : ℝ),
@@ -1381,7 +1376,7 @@ private theorem exists_uniform_scalar_derivative_contact_exclusion_near_high_cur
     (fun i => hbirth (f i)) (fun i => Qsel (f i)) (fun i => hQsel (f i))
     (fun i => hscale (f i)) (fun i => y (f i)) (fun i => hnear (f i)) (fun i => hfail (f i))
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 end
 end
@@ -1393,9 +1388,8 @@ open Set Filter Manifold
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 universe u
-
 
 private theorem exists_fixed_backward_window_on_bounded_scalar_ball_at_scalar_derivative_contact :
     ∃ C : ℝ≥0, 0 < C ∧ ∀ (R Amax : ℝ), 0 < R → 1 ≤ Amax →
@@ -1544,7 +1538,7 @@ private theorem exists_fixed_backward_window_on_bounded_scalar_ball_at_scalar_de
         exact hh)
       (fun i => hfail (ψ (φ i)))
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 end
 end
@@ -1556,9 +1550,8 @@ open Set Filter Manifold
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 universe u
-
 
 private theorem exists_eventually_backward_window_on_bounded_scalar_ball_of_contact :
     ∃ C : ℝ≥0, 0 < C ∧ ∀ (R Amax : ℝ), 0 < R → 1 ≤ Amax →
@@ -1653,7 +1646,7 @@ private theorem exists_eventually_backward_window_on_bounded_scalar_ball_of_cont
   obtain ⟨θ, hθ, hevent⟩ := Filter.exists_pos_eventually_of_antitone_of_subsequence P' hmono hseq'
   exact ⟨θ, hθ, (hevent.and hQevent).mono (fun i hi => hi.1 hi.2)⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 end
 end
@@ -1665,9 +1658,8 @@ open Set Filter Manifold
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 universe u
-
 
 theorem exists_eventually_backward_window_on_bounded_scalar_ball_at_scalar_derivative_contact :
     ∃ C : ℝ≥0, 0 < C ∧ ∀ (R Amax : ℝ), 0 < R → 1 ≤ Amax →
@@ -1744,7 +1736,7 @@ theorem exists_eventually_backward_window_on_bounded_scalar_ball_at_scalar_deriv
   obtain ⟨first, hle, hstart, htraces⟩ := hi
   exact ⟨first, hle, hstart.trans (sub_le_sub_left (div_le_div_of_nonneg_right hsmall hQ.le) (time i)), htraces⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 end
 end

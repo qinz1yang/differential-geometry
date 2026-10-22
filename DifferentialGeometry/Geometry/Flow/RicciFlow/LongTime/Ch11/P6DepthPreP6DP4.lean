@@ -1,27 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6DepthStep1P6DP
 
-/-!
-# 深度归纳期 4 前半 G1：driver 合成的三项预处理（O-CH11-DEPTH4A，后缀 `_P6DP4`）
-
-设计依据：`docs/geometrization/chapter8/out/P6-CORE-INDUCTION-DESIGN-20261008.md` §6 / §8 期 4；
-DEPTH1 state 的三个待处理点。全部 PROVED，不新增 binder：
-* **(a) event / 末 slab 子列统一**：`exists_subseq_of_forall_or_P6DP4`（∀ n, P n ∨ Q n ⇒ 子列全 P 或全 Q）；
-  `exists_eventSlab_pos_of_lt_last_P6DP4`（`0 ≤ σ < time last` ⇒ `∃ j t`，
-  `time j.castSucc < t < time j.succ`、`σ ≤ t`：event 时刻自动落到下一个 slab，即 DEPTH1 event 支要的位置）；
-  `condForm_comp_P6DP4` / `eventually_comp_P6DP4`：eventually 前提与
-  「∀ φ ↑, (∀ᶠ in map φ, A) → (∀ᶠ in map φ, B)」
-  条件形前提沿子列 ψ 搬运（φ ↦ ψ ∘ φ）。
-* **(b) σ = horizon**：HDISTC2 的 `hdistC_final_P6DC2`（P6DistCFinalP6DC2:125）中
-  `t` / `_htl` / `_htK` / `σ ≤ t`
-  是未用参数（:175 的 `intro K _t _htl _htK … _hσt`；G0 孪生 `hdistC_of_traced_final_P6DC2`（:48）本就无位置）。
-  `hdistC_anyPos_P6DP4` = 该定理逐字删去这四个未用前提（生成器断言其余逐字）；
-  `hwitC_hderivC_of_hPN_anyPos_P6DP4` = DEPTH1 final 支删去位置前提的同构版。两者对任意 σ（含 σ = horizon）成立，
-  代价是 (SEP) 对全部 event；在 `time last ≤ σ` 情形，全部 event 都在 σ 之前，与 DC2 合同同义。
-* **(c) 阈值衔接**：`hgood_of_four_le_P6DP4`：selection 的 `4R` 版 hgood ⇒ kernel body 的 `Cg·R` 版
-  （`4 ≤ Cg`，Q5.4）。
-陈述由 `build-logs/scratch/O-CH11-DEPTH4A/gen/gen_g1.py` 生成（DC2 / P6M2 / DEPTH1 文本 sha256 断言）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -29,16 +7,13 @@ noncomputable section
 open Set Filter Manifold
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-! ### (a) 子列统一与重索引 -/
-
-/-- **(a1)**：逐 `n` 二分 ⇒ 子列上一致（全 `P` 或全 `Q`）。 -/
 theorem exists_subseq_of_forall_or_P6DP4 {P Q : ℕ → Prop} (h : ∀ n, P n ∨ Q n) :
     ∃ ψ : ℕ → ℕ, StrictMono ψ ∧ ((∀ m, P (ψ m)) ∨ (∀ m, Q (ψ m))) := by
   by_cases hP : ∃ᶠ n in atTop, P n
@@ -50,8 +25,6 @@ theorem exists_subseq_of_forall_or_P6DP4 {P Q : ℕ → Prop} (h : ∀ n, P n �
     obtain ⟨ψ, hψ, hψQ⟩ := Filter.extraction_of_frequently_atTop hQ
     exact ⟨ψ, hψ, Or.inr hψQ⟩
 
-/-- **(a2)**：`0 ≤ σ < time last` ⇒ σ 之后、同一 event slab 内的位置 `t`（DEPTH1 event 支的 `j, t`）。
-σ 恰为 event 时刻时落到下一个 slab（`time j.castSucc = σ < t`）。 -/
 theorem exists_eventSlab_pos_of_lt_last_P6DP4 (K : RetainedCoreHistory.{u}) {σ : ℝ}
     (h0 : 0 ≤ σ) (hσ : σ < K.time (Fin.last K.eventCount)) :
     ∃ (j : Fin K.eventCount) (t : ℝ), K.time j.castSucc < t ∧ t < K.time j.succ ∧ σ ≤ t := by
@@ -75,13 +48,10 @@ theorem exists_eventSlab_pos_of_lt_last_P6DP4 (K : RetainedCoreHistory.{u}) {σ 
   rw [hj] at hk
   refine ⟨j, (σ + K.time j.succ) / 2, ?_, ?_, ?_⟩ <;> linarith
 
-/-- **(a3)**：eventually 前提沿子列 ψ 搬运。 -/
 theorem eventually_comp_P6DP4 {ψ : ℕ → ℕ} (hψ : StrictMono ψ) {P : ℕ → Prop}
     (h : ∀ᶠ n in atTop, P n) : ∀ᶠ m in atTop, P (ψ m) :=
   hψ.tendsto_atTop.eventually h
 
-/-- **(a3)**：条件形前提（`hwitC` / `hderivC` / `hkappaC` / `hdistC` 型：沿任一子列 φ 的 eventually 蕴含）
-沿子列 ψ 搬运：对 φ 用 `ψ ∘ φ`。 -/
 theorem condForm_comp_P6DP4 {ψ : ℕ → ℕ} (hψ : StrictMono ψ) {A B : ℕ → Prop}
     (h : ∀ φ : ℕ → ℕ, StrictMono φ → (∀ᶠ n in map φ atTop, A n) → ∀ᶠ n in map φ atTop, B n) :
     ∀ φ : ℕ → ℕ, StrictMono φ → (∀ᶠ m in map φ atTop, A (ψ m)) →
@@ -94,11 +64,6 @@ theorem condForm_comp_P6DP4 {ψ : ℕ → ℕ} (hψ : StrictMono ψ) {A B : ℕ 
   rw [← Filter.map_map] at h2
   exact Filter.eventually_map.1 h2
 
-/-! ### (b) σ = horizon：位置无关版 -/
-
-/-- **(b1) 位置无关 hdistC（`_P6DP4`）**：`hdistC_final_P6DC2`（P6DistCFinalP6DC2:125）逐字，删去其未用的
-final 位置参数 `t` / `_htl` / `_htK` / `σ ≤ t`（DC2 证明 `intro K _t _htl _htK … _hσt` 不消费它们；G0 孪生
-`hdistC_of_traced_final_P6DC2` 本即无位置）。(SEP) 对全部 event。证明逐字。 -/
 theorem hdistC_anyPos_P6DP4 :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
     ∀ (K : ℕ → RetainedCoreHistory.{u}),
@@ -111,7 +76,7 @@ theorem hdistC_anyPos_P6DP4 :
         ((Kh n).activeStage (Tn n)) ((Kh n).activeStage_mono (haT n)) (pT n)),
       (∀ n, (Tn n : ℝ) - r n ^ 2 / 2 ≤ (σ n : ℝ)) → (∀ n, 2 * r n ^ 2 < (Tn n : ℝ)) →
       (∀ᶠ n in atTop, 0 < R n) → Tendsto L atTop atTop →
-      (∀ n, GC.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) (r n)) →
+      (∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) (r n)) →
       (∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - r n ^ 2) →
       Tendsto (fun n => R n * r n ^ 2) atTop atTop →
       ∀ {a₀ : ℝ}, 0 ≤ a₀ →
@@ -152,7 +117,7 @@ theorem hdistC_anyPos_P6DP4 :
     hsmallK hclockK hRr a₀ ha₀ hpinK q T₀ recordsK hcanK hacc0 hm hDm hsepWK hT₀ φ hφ D T Kc hD hT
     hKc htr
   have hφt : Tendsto φ atTop atTop := hφ.tendsto_atTop
-  have hshift := fun n => GC.LongTime.Ch11.earlier_seed_small_on_half_depth_C11G3 (haT n) (pT n)
+  have hshift := fun n => DifferentialGeometry.RicciFlow.LongTime.earlier_seed_small_on_half_depth_C11G3 (haT n) (pT n)
     (r n) (htime n) (hclockK n) (hsmallK n) (seedTrace n) (σ n) (has n) (hsT n) (hhalf n)
   choose a' haa' hav' tr' hclk' hsm' hR2' hpt' using hshift
   have hRr' : Tendsto (fun n => R n * (r n / 100) ^ 2) atTop atTop := by
@@ -188,9 +153,6 @@ theorem hdistC_anyPos_P6DP4 :
   rw [hpt' n v hav'' hvs, hpt' n (σ n) (hav' n) le_rfl] at h
   exact h
 
-/-- **(b2) 位置无关的条件形 hwitC / hderivC（`_P6DP4`，PROVISIONAL[hsepWK（全部 event）, hpin]）**：
-DEPTH1 final 支（`hwitC_hderivC_of_hPN_final_C11G3`）删去位置前提的同构版，内部改调 (b1)；对任意 σ
-（含 σ = horizon）成立。用于 `time last ≤ σ` 的子列（此时全部 event 都在 σ 之前）。 -/
 theorem hwitC_hderivC_of_hPN_anyPos_P6DP4 :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
     ∀ {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
@@ -208,7 +170,7 @@ theorem hwitC_hderivC_of_hPN_anyPos_P6DP4 :
       (∀ᶠ n in atTop, 2 * r n ^ 2 < (Tn n : ℝ)) →
       (∀ n, 0 < R n) → Tendsto L atTop atTop →
       (∀ᶠ n in atTop,
-        GC.LongTime.hasSmallParabolicCurvature (K n).toHistory (Tn n) (pT n) (r n)) →
+        DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (K n).toHistory (Tn n) (pT n) (r n)) →
       (∀ᶠ n in atTop, (aSeed n : ℝ) = (Tn n : ℝ) - r n ^ 2) →
       Tendsto (fun n => R n * r n ^ 2) atTop atTop →
       ∀ {a₀ : ℝ}, 0 ≤ a₀ →
@@ -296,10 +258,6 @@ theorem hwitC_hderivC_of_hPN_anyPos_P6DP4 :
     (fun T hT => hsh.eventually (hT₀ T hT)) (fun m => φ (m + N) - N)
     (strictMono_shiftSub_P6HQ hφ N) D T Kc hD hT hKc h
 
-/-! ### (c) 阈值衔接 -/
-
-/-- **(c) 阈值衔接（`_P6DP4`）**：selection 的 `4R` 版 hgood（P6M2:38 binder 逐字）⇒ 阈值 `Cg·R` 版
-（`4 ≤ Cg`，Q5.4 共享选择子约束；kernel body 的 hgood 槽形）。`L` 只出现在 hgood 内。 -/
 theorem hgood_of_four_le_P6DP4 {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
     (Kh : ℕ → ObservedHistory.{u}) (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
@@ -335,15 +293,4 @@ theorem hgood_of_four_le_P6DP4 {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
   intro n v hav hvs hw z hd hz
   exact hgood n v hav hvs hw z hd (le_trans (mul_le_mul_of_nonneg_right hCg (hR n).le) hz)
 
-/-- **consumer（G1）**：event / 末 slab 子列统一——任意坏点时刻序列 `σ n ≥ 0`，存在子列使得要么全部有
-DEPTH1 event 支位置 `(j, t)`，要么全部 `time last ≤ σ`（走 (b) 的位置无关版）。 -/
-example (K : ℕ → RetainedCoreHistory.{u}) (σ : ℕ → ℝ) (h0 : ∀ n, 0 ≤ σ n) :
-    ∃ ψ : ℕ → ℕ, StrictMono ψ ∧
-      ((∀ m, ∃ (j : Fin (K (ψ m)).eventCount) (t : ℝ), (K (ψ m)).time j.castSucc < t ∧
-          t < (K (ψ m)).time j.succ ∧ σ (ψ m) ≤ t) ∨
-        (∀ m, (K (ψ m)).time (Fin.last (K (ψ m)).eventCount) ≤ σ (ψ m))) :=
-  exists_subseq_of_forall_or_P6DP4 fun n =>
-    (lt_or_ge (σ n) ((K n).time (Fin.last (K n).eventCount))).imp
-      (fun h => exists_eventSlab_pos_of_lt_last_P6DP4 (K n) (h0 n) h) id
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -6,7 +6,7 @@ open Bundle Manifold Set Filter
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -284,10 +284,7 @@ theorem continuousAt_slice_smoothImmersion {N : ℕ}
         (iteratedDeriv m (fun y : ℝ => e.map (c₁.map (y : AddCircle (1 : ℝ)))) x)
     linarith
 
-
-
 namespace CurveMap
-
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I ∞ M] in
 theorem X_congr {c d : CurveMap M} {t : ℝ} (h : ∀ z : ℝ, c.lift z t = d.lift z t) (x : ℝ) :
@@ -633,7 +630,6 @@ theorem smoothCylinderTopology_continuousAt_congr {N : ℕ}
   rw [hpre]
   exact hf _ ⟨c₀, m, ε, hε, rfl⟩ hfp
 
-
 def curveShorteningLocalWindow (B : SmoothMetricWindow (I := I) (M := M) D a b) : Prop :=
   ∀ (t₀ : {t : ℝ // t ∈ Ico a b}) (c₀ : SmoothImmersion (I := I) (M := M))
     (N : ℕ) (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N),
@@ -646,7 +642,6 @@ def curveShorteningLocalWindow (B : SmoothMetricWindow (I := I) (M := M) D a b) 
           CurveMap.IsSolutionOn (I := I) (solutions p) B.family.metric
             (Icc (p.1.1 : ℝ) ((p.1.1 : ℝ) + τ)) ∧
           ∀ z, solutions p z (p.1.1 : ℝ) = p.1.2.map z
-
 
 omit [CompleteSpace E] [SigmaCompactSpace M] t2M compactM nonemptyM hBoundary in
 theorem exists_extension_of_localWindow
@@ -769,7 +764,6 @@ def curveShorteningTerminalClosure (B : RicciBackground (I := I) (M := M) D a b)
       CurveMap.IsSolutionOn (I := I) closed B.family.metric (Icc a T) ∧
       ∀ z t, t ∈ Ico a T → closed z t = c z t
 
-
 omit compactM nonemptyM hBoundary in
 def curveShorteningContinuation (B : RicciBackground (I := I) (M := M) D a b) : Prop :=
   ∀ (T : ℝ), a < T → T ≤ b → ∀ (c : CurveMap M)
@@ -812,14 +806,14 @@ def curveShorteningUniformLocalWindow
             (Icc (p.1.1 : ℝ) (min b ((p.1.1 : ℝ) + τ))) ∧
           ∀ z, solutions p z (p.1.1 : ℝ) = p.1.2.map z
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 noncomputable section
 
 open Set Filter
 open scoped ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -980,13 +974,13 @@ theorem continuous_solution_family_glue
   rw [hcover] at hcont
   exact ⟨hcont, hsol, hleft, fun p z => hleft p z a ⟨le_rfl, has.trans hst.le⟩⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 end
 open Set
 open scoped Pointwise
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -1068,4 +1062,4 @@ theorem smoothCylinderTopology_continuous_time_translate {N : ℕ}
     exact hbound (q.1, q.2 + s)
       ⟨hq.1, by constructor <;> linarith [hq.2.1, hq.2.2]⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening

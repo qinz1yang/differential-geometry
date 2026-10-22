@@ -7,7 +7,6 @@ import DifferentialGeometry.Analysis.Sobolev.Manifold.Algebra.SmoothExtension
 import DifferentialGeometry.Analysis.Sobolev.Manifold.Algebra.SmoothMultiplierWkpBound
 import DifferentialGeometry.Analysis.Sobolev.Manifold.Algebra.ChartSmoothFactors
 
-
 noncomputable section
 
 open MeasureTheory Set Filter Topology Bundle Manifold Function

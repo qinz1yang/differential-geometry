@@ -5,41 +5,11 @@ import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.OpenCodRestrict
 import DifferentialGeometry.Topology.Manifold.OpenEmbedding
 import DifferentialGeometry.Topology.Manifold.OpenSubtypeDiffeomorph
 
-/-!
-# Cut pieces: the boundary distance and the cut-piece map on the interior (A7 CPI, T1–T2)
-
-Let `D : TorusDecomposition M` cut a connected closed oriented 3-manifold `M` into pieces and let
-`W = D.component i` be a piece, with its cut-piece map
-`cutPieceMap D i : W.Carrier → M.Carrier` (`Geometry/Collapse/LatePieceGeometry.lean:12`).
-
-* T1 (any compact carrier `W` and metric `g`): the distance to the boundary
-  (`distanceToBoundary`, `Geometry/Collapse/CuspBoundary.lean:57`) is `1`-Lipschitz in `ℝ≥0∞`,
-  `distanceToBoundary_le_add`, and a Riemannian ball whose radius is at most the distance of its
-  centre to the boundary misses the boundary, `riemannianBallOf_disjoint_boundary`, i.e. it lies
-  in the manifold interior, `riemannianBallOf_subset_interior`.
-* T2: on the interior `W°` of the piece the cut-piece map is an injective `C^∞` local
-  diffeomorphism (`isLocalDiffeomorph_cutPieceInteriorMap`, `injective_cutPieceInteriorMap`,
-  `isLocalDiffeomorphAt_cutPieceMap`, `injOn_cutPieceMap_interior`). It is packaged as a partial
-  diffeomorphism `cutPiecePartialDiffeomorph D i` whose underlying function is `cutPieceMap D i`
-  itself and whose source is `W°`.
-
-Proof of T2. An interior point of the piece is an interior point of the cut carrier
-(`ModelWithCorners.isInteriorPoint_iff_isInteriorPoint_val`, the piece being open), and on the
-interior of the cut carrier the quotient map is the interior diffeomorphism of the smooth
-assembly (`SmoothAssembly.interior_map`,
-`Topology/ThreeManifold/Geometrization/SmoothTorusReconstruction.lean:37–40`). Hence on `W°` the
-cut-piece map is the composite of four local diffeomorphisms: the open inclusion of `W°` into the
-interior of the cut carrier, `interiorDiffeomorph`, the open inclusion of `interiorImage`, and the
-reconstruction diffeomorphism; each is injective. (The same factorisation for a closed piece is
-lane A6's `isLocalDiffeomorph_cutPieceMap_of_closed`, `Geometry/Collapse/ClosedCutComponent.lean`.)
-No assumption on the seams is made: the boundary points of the piece are simply excluded.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Topology
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology
 open Set
 open scoped Manifold ContDiff ENNReal Topology
 
@@ -47,20 +17,15 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 universe u
 
-/-! ## T1: the distance to the boundary -/
-
 section Boundary
 
 variable (W : CompactCarrier.{u}) (g : SmoothRiemannianMetric W.model W.Carrier)
 
-/-- The distance to the boundary is at most the distance to a given boundary point. -/
 theorem distanceToBoundary_le_riemannianEDistOf {p q : W.Carrier}
     (hq : q ∈ W.model.boundary W.Carrier) :
     distanceToBoundary W g p ≤ riemannianEDistOf g p q :=
   iInf_le (fun b : W.model.boundary W.Carrier => riemannianEDistOf g p b) ⟨q, hq⟩
 
-/-- T1. The distance to the boundary is `1`-Lipschitz for the Riemannian distance (in `ℝ≥0∞`;
-both sides are `⊤` when the boundary is empty). -/
 theorem distanceToBoundary_le_add (p q : W.Carrier) :
     distanceToBoundary W g p ≤ distanceToBoundary W g q + riemannianEDistOf g p q := by
   unfold distanceToBoundary
@@ -70,8 +35,6 @@ theorem distanceToBoundary_le_add (p q : W.Carrier) :
         riemannianEDistOf_triangle g p q b
     _ = riemannianEDistOf g q b + riemannianEDistOf g p q := add_comm _ _
 
-/-- T1. A Riemannian ball whose radius is at most the distance of its centre to the boundary
-misses the boundary. -/
 theorem riemannianBallOf_disjoint_boundary {p : W.Carrier} {r : ℝ}
     (hr : ENNReal.ofReal r ≤ distanceToBoundary W g p) :
     Disjoint (riemannianBallOf g p r) (W.model.boundary W.Carrier) := by
@@ -81,7 +44,6 @@ theorem riemannianBallOf_disjoint_boundary {p : W.Carrier} {r : ℝ}
   exact (lt_irrefl _) ((distanceToBoundary_le_riemannianEDistOf W g hxb).trans_lt
     (hlt.trans_le hr))
 
-/-- T1, interior form: such a ball lies in the manifold interior of `W`. -/
 theorem riemannianBallOf_subset_interior {p : W.Carrier} {r : ℝ}
     (hr : ENNReal.ofReal r ≤ distanceToBoundary W g p) :
     riemannianBallOf g p r ⊆ W.model.interior W.Carrier := by
@@ -89,8 +51,6 @@ theorem riemannianBallOf_subset_interior {p : W.Carrier} {r : ℝ}
   rw [← W.model.compl_boundary]
   exact Set.disjoint_left.mp (riemannianBallOf_disjoint_boundary W g hr) hx
 
-/-- T1, closed balls of smaller radius: for `0 ≤ L < r` the closed ball of radius `L` lies in
-the manifold interior. -/
 theorem riemannianClosedBallOf_subset_interior {p : W.Carrier} {r L : ℝ} (hL : 0 ≤ L)
     (hLr : L < r) (hr : ENNReal.ofReal r ≤ distanceToBoundary W g p) :
     riemannianClosedBallOf g p L ⊆ W.model.interior W.Carrier := by
@@ -101,8 +61,6 @@ theorem riemannianClosedBallOf_subset_interior {p : W.Carrier} {r L : ℝ} (hL :
 
 end Boundary
 
-/-! ## An injective local diffeomorphism on an open set is a partial diffeomorphism -/
-
 section OfInjOn
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -112,9 +70,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {X : Type*} [TopologicalSpace X] [ChartedSpace H X]
   {Y : Type*} [TopologicalSpace Y] [ChartedSpace G Y]
 
-/-- A map that is smooth on an open set `s`, injective on `s`, and whose restriction to `s` is a
-local diffeomorphism, is a partial diffeomorphism with source `s`, target `f '' s`, and underlying
-function `f` itself (the inverse is `Function.invFunOn f s`). -/
 def partialDiffeomorphOfInjOn [Nonempty X] (f : X → Y) (s : TopologicalSpace.Opens X)
     (hf : ContMDiffOn I J ∞ f s) (hF : IsLocalDiffeomorph I J ∞ (fun x : s => f x))
     (hinj : InjOn f s) : PartialDiffeomorph I J X Y ∞ where
@@ -170,13 +125,10 @@ theorem partialDiffeomorphOfInjOn_target [Nonempty X] (f : X → Y)
 
 end OfInjOn
 
-/-! ## T2: the cut-piece map on the interior of the piece -/
-
 section CutPiece
 
 variable {M : ConnectedClosedOrientedManifold.{u} 3}
 
-/-- An interior point of a cut piece is an interior point of the cut carrier. -/
 theorem val_mem_carrier_interior (D : TorusDecomposition M) (i : Fin D.components.count)
     {x : D.components.piece i}
     (hx : x ∈ (D.component i).model.interior (D.component i).Carrier) :
@@ -184,13 +136,10 @@ theorem val_mem_carrier_interior (D : TorusDecomposition M) (i : Fin D.component
   have hxi : D.carrier.model.IsInteriorPoint x := hx
   exact D.carrier.model.isInteriorPoint_iff_isInteriorPoint_val.mp hxi
 
-/-- The cut-piece map restricted to the interior `W°` of the piece. -/
 def cutPieceInteriorMap (D : TorusDecomposition M) (i : Fin D.components.count) :
     (D.component i).interior → M.Carrier :=
   fun x => cutPieceMap D i x.val
 
-/-- On the interior of the piece the cut-piece map factors through the interior diffeomorphism
-of the smooth assembly. -/
 theorem cutPieceInteriorMap_eq (D : TorusDecomposition M) (i : Fin D.components.count)
     (x : (D.component i).interior) :
     cutPieceInteriorMap D i x =
@@ -200,7 +149,6 @@ theorem cutPieceInteriorMap_eq (D : TorusDecomposition M) (i : Fin D.components.
   rw [D.reconstructionAtlas.interior_map]
   rfl
 
-/-- T2. On the interior of the piece the cut-piece map is a `C^∞` local diffeomorphism. -/
 theorem isLocalDiffeomorph_cutPieceInteriorMap (D : TorusDecomposition M)
     (i : Fin D.components.count) :
     IsLocalDiffeomorph (D.component i).model (𝓡 3) ∞ (cutPieceInteriorMap D i) := by
@@ -237,7 +185,6 @@ theorem isLocalDiffeomorph_cutPieceInteriorMap (D : TorusDecomposition M)
   rw [← heq]
   exact hcomp
 
-/-- T2. On the interior of the piece the cut-piece map is injective. -/
 theorem injective_cutPieceInteriorMap (D : TorusDecomposition M) (i : Fin D.components.count) :
     Function.Injective (cutPieceInteriorMap D i) := by
   intro x y hxy
@@ -248,7 +195,6 @@ theorem injective_cutPieceInteriorMap (D : TorusDecomposition M) (i : Fin D.comp
     congrArg (fun z : D.carrier.interior => z.val) h2
   exact Subtype.ext (Subtype.ext h3)
 
-/-- T2. At every interior point of the piece the cut-piece map is a local diffeomorphism. -/
 theorem isLocalDiffeomorphAt_cutPieceMap (D : TorusDecomposition M)
     (i : Fin D.components.count) {x : (D.component i).Carrier}
     (hx : x ∈ (D.component i).interior) :
@@ -261,8 +207,6 @@ instance (D : TorusDecomposition M) (i : Fin D.components.count) :
     Nonempty (D.component i).Carrier :=
   (D.components.connected i).toNonempty
 
-/-- T2, packaged. The cut-piece map as a partial diffeomorphism with source the interior of the
-piece; its underlying function is `cutPieceMap D i` (`coe_cutPiecePartialDiffeomorph`). -/
 def cutPiecePartialDiffeomorph (D : TorusDecomposition M) (i : Fin D.components.count) :
     PartialDiffeomorph (D.component i).model (𝓡 3) (D.component i).Carrier M.Carrier ∞ :=
   partialDiffeomorphOfInjOn (cutPieceMap D i) (D.component i).interior

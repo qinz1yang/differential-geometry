@@ -1,31 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRegionalCircle
 import DifferentialGeometry.Geometry.Collapse.LocalExport.CircleResidualEnclosure
 
-/-!
-# Review 51, A2: the regional circle family keeping LFR07's residual certificate (lane BE-1)
-
-Blueprint 207A, LFR07 (`cor:collapse-rank-two-circle-packet`, A:25322: the actual residual
-coordinate has distance `< 1` from `y₀`) and 207B, TCP01 (`lem:fibration-first-comparison-list`,
-B:5250: every point `|η_j| ≤ 8` lies in `D_j = B(j, 10ρ(j))`). External review 51 (P0-B, A2): the
-boundary base family must carry the closed route's `circle_residual`
-(`LocalChartPacketsR.circle_residual`, LocalChartPacketsResidual.lean) for the SAME circle chart,
-on the complete carrier, without the closed wrapper's `[CompactSpace X]`.
-
-* `exists_circleChart_with_tests_residual_at_scale_complete_BE1`: the at-scale circle kernel on a
-  COMPLETE σ-compact carrier (`exists_circleChart_with_tests_at_scale_complete_BDRY4`) with the
-  residual enclosure `|η| ≤ 8 ⇒ B(j, 10)` of the produced chart on its normalized domain
-  `B(j, 200)` (thresholds folded with `exists_simultaneous_circle_residual_threshold` of the SAME
-  two-dimensional model data, and `β ≤ 1/200`; mirror of
-  `exists_circleChart_with_tests_residual_at_scale_LC87`).
-* `exists_regional_circleFamily_residual_BE1`: the statement of `exists_regional_circleFamily_BDRY4`
-  (same binders, same order) whose family carries, in addition, the residual enclosure of EVERY
-  circle chart of that family (the chart, the formula cutoff and the adapted packet are the same
-  objects as before).
-* consumer `exists_regional_circleFamily_residual_dist_BE1`: on the family returned by the
-  producer, every point of the physical chart domain `B(j, 200ρ(j))` with `|η_j| ≤ 8` lies in
-  `D_j = B(j, 10ρ(j))` (TCP01's circle clause, regional form).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -36,7 +11,7 @@ open DifferentialGeometry.Topology.Ehresmann
 open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
-open GC.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
+open DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Analysis.Calculus
@@ -52,9 +27,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-- **The at-scale circle kernel on a complete carrier with LFR07's residual enclosure.** The
-statement of `exists_circleChart_with_tests_at_scale_complete_BDRY4` with, in addition, the residual
-enclosure of the produced chart at normalized scale: `|η| ≤ 8` on `B(j, 200)` forces `B(j, 10)`. -/
 theorem exists_circleChart_with_tests_residual_at_scale_complete_BE1 :
     ∃ a₂ : ℝ, 0 < a₂ ∧ ∀ γ : ℝ, 0 < γ → γ < 1 / 10 → ∃ β₀ : ℝ, 0 < β₀ ∧ β₀ ≤ a₂ ∧
       ∀ (X : Type u) [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
@@ -123,10 +95,6 @@ theorem exists_circleChart_with_tests_residual_at_scale_complete_BE1 :
     (hβ.trans ((min_le_right _ _).trans (min_le_right _ _))) hres'
     (fun x hx => (hadapt x hx).trans hγ1)
 
-/-- **The regional circle family keeping LFR07's residual certificate.** The statement of
-`exists_regional_circleFamily_BDRY4` whose family carries, in addition, at every circle centre `j`
-the residual enclosure of ITS chart on the normalized domain: `|η_j| ≤ 8` on `B(j, 200)` (at scale
-`ρ(j)`) forces `B(j, 10)`. -/
 theorem exists_regional_circleFamily_residual_BE1 :
     ∃ a₂ : ℝ, 0 < a₂ ∧ ∀ γ : ℝ, 0 < γ → γ < 1 / 10 → ∃ β₀ : ℝ, 0 < β₀ ∧ β₀ ≤ a₂ ∧
       ∀ (X : Type) [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
@@ -166,7 +134,6 @@ theorem exists_regional_circleFamily_residual_BE1 :
   obtain ⟨β₀, hβ₀, hβ₀a, hK2⟩ := hK2 γ hγ hγ1
   refine ⟨β₀, hβ₀, hβ₀a, fun X mX _ _ _ _ _ _ g hmetric ρ hρpos Λ hΛ hρlip hΛs β σ hσ hβ U₁ U₂
     Kc hKc hU₁ hmodel hsec1 hsec2 => ?_⟩
-  -- the Riemannian instances of the aligned metric
   let instRB : RiemannianBundle (fun x : X => TangentSpace 𝓘(ℝ, E3) x) := ⟨g.toRiemannianMetric⟩
   have instCRB : IsContinuousRiemannianBundle E3 (fun x : X => TangentSpace 𝓘(ℝ, E3) x) :=
     isContinuousRiemannianBundle_of_smoothRiemannianMetric g
@@ -178,7 +145,6 @@ theorem exists_regional_circleFamily_residual_BE1 :
   have hEnorm : IsMetricNorm (I := 𝓘(ℝ, E3)) g := isMetricNorm_of_riemannianBundle g
   have instM1 : IsManifold 𝓘(ℝ, E3) 1 X := IsManifold.of_le (by decide : (1 : WithTop ℕ∞) ≤ ∞)
   have instT2 : T2Space (TangentBundle 𝓘(ℝ, E3) X) := inferInstance
-  -- the eligible selection among the candidates `U₁ ∩ Z₂`
   have hΛ' : ((Real.toNNReal Λ : NNReal) : ℝ) * 2000000 ≤ 1 / 100 := by
     rw [Real.coe_toNNReal _ hΛ]
     exact hΛs
@@ -186,7 +152,6 @@ theorem exists_regional_circleFamily_residual_BE1 :
     exists_simultaneous_support_cover_proper_BDRY3 g hEnorm finrank_euclideanSpace_fin hKc
       (U₁ ∩ scaledSplittingStratum.{0, 0} ρ hρpos β 2)
       (fun x hx => hU₁ hx.1) hρlip hρpos hΛ' (fun p hp => hsec2 p hp.1)
-  -- the chart, formula cutoff, residual enclosure and adapted packet at every centre
   have hcdata : ∀ j ∈ J, ∃ c : (letI := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρpos j));
       CircleChart 𝓘(ℝ, E3) X), ∃ ζc : X → ℝ,
       (letI := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρpos j));
@@ -270,9 +235,6 @@ theorem exists_regional_circleFamily_residual_BE1 :
   rw [dite_eq_left hj]
   exact (hcc j hj).1.2.2.2.2.1
 
-/-- **Consumer: TCP01's circle clause on the regional family.** On the family returned by
-`exists_regional_circleFamily_residual_BE1`, at every circle centre `j`, every point `x` of the
-physical chart domain `B(j, 200ρ(j))` with `|η_j(x)| ≤ 8` lies in `D_j = B(j, 10ρ(j))`. -/
 theorem exists_regional_circleFamily_residual_dist_BE1 :
     ∃ a₂ : ℝ, 0 < a₂ ∧ ∀ γ : ℝ, 0 < γ → γ < 1 / 10 → ∃ β₀ : ℝ, 0 < β₀ ∧ β₀ ≤ a₂ ∧
       ∀ (X : Type) [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]

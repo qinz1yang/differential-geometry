@@ -2,31 +2,18 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39Sta
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageTubes74
 import DifferentialGeometry.Geometry.Collapse.EdgeDisk.CornerTube
 
-/-!
-# Draft 74, the whole-fibre patch of a corner
-
-Lane S-JUNCTIONS (by S-JUNCTIONS3), G19 part 1 (suffix `_JN74`). For an actual endpoint `e` there
-is an open patch `N ∋ rimBase e` of the circle base whose whole preimage lies in the edge source and
-in the face neighbourhood of `horizontal e` (whole-tube shrinking, `exists_open_tube_subset_EFC`
-along the closed circle projection; the rim fibre `rim e = fibre (rimBase e)` lies in the edge source
-and in the face `horizontal_disk`):
-
-* `SlimPiecesV2.residualSet_subset_residualNear_JN74`;
-* **`exists_cornerPatch_JN74`**: the `hsrc` input of `cornerDescent_ofFibreConst_JN74`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
 
@@ -34,7 +21,6 @@ namespace SlimPiecesV2
 
 variable {Z : ZeroDomains W} {C : CuspCores W E} (S : SlimPiecesV2 W Z C)
 
-/-- **A face lies in its neighbourhood.** -/
 theorem residualSet_subset_residualNear_JN74 (F : S.ResidualFace) :
     S.residualSet F ⊆ (S.residualNear F : Set W.Carrier) := by
   rcases F with ⟨F | F, hF⟩ | e
@@ -66,8 +52,6 @@ section Patch
 
 variable {A : SmoothStageGeometry74 W E} {D : StageCutChoice74 A} {R : StageCutRows74 A D}
 
-/-- **The whole-fibre patch of a corner**: over an open patch `N ∋ rimBase e`, the whole preimage lies
-in the edge source and in the face neighbourhood of `horizontal e`. -/
 theorem exists_cornerPatch_JN74 (F : JunctionFaceFacts74 A D R) (G : JunctionRimFacts74 A D R)
     (e : R.edge.EdgeEnd) :
     ∃ N : TopologicalSpace.Opens R.circle.Base, G.rimBase e.1 ∈ N ∧
@@ -93,4 +77,4 @@ theorem exists_cornerPatch_JN74 (F : JunctionFaceFacts74 A D R) (G : JunctionRim
 
 end Patch
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

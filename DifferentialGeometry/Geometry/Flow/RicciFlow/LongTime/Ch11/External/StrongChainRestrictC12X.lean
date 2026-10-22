@@ -2,39 +2,21 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.External.Stron
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryPresentation
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySlices
 
-/-!
-# Full history strong necks: restriction and same-presentation transports (C12X, S16 G4 / G1)
-
-Two generic transports of `HistoryStrongNeckFull_C12X` (O-C12X-S16B), used by the chain layer
-(`docs/geometrization/chapter8/out/CH12X-S16-chain-design.md` §3 (e), (f)):
-
-* `historyStrongNeckFull_restrict_C12X` (TB): a full neck of `H` at the stage `castLE k` is a
-  full neck of `H.restrict b` at `k` (stages, times and events of the restriction are those of
-  `H`; the survivor domains coincide and so do the actual survivor maps);
-* `HistoryStrongNeckFull_C12X.of_samePresentation_C12X` (TA): a full neck transports along
-  `ObservedHistory.SamePresentation` (survivor domains equal through the `RegularCrossing` iff,
-  event slab metrics equal on the closed slab through `extendedMetric`);
-* the incoming-slab agreement clause of S16C's `hfull` transports along both
-  (`incomingAgree_restrict_last_C12X`, `incomingAgree_of_samePresentation_last_C12X`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set TopologicalSpace
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 namespace ObservedHistory
 
-/-- Body of `HistoryStrongNeckFull_C12X` over raw history data, with the survivor domain and the
-terminal maps abstracted. -/
 private def s16d_rawBody {n : ℕ} (times : Fin (n + 1) → ℝ)
     (stages : Fin (n + 1) → OrientedThreeStage.{u})
     (events : (i : Fin n) → MetricCutCapEvent (stages i.castSucc) (stages i.succ)
@@ -111,8 +93,6 @@ private theorem s16d_regularCrossing_iff {P Q : OrientedThreeStage.{u}} {a s : �
   cases eq_of_heq R.oldOutput_heq
   rfl
 
-/-- Raw-body transfer: change the survivor domain along an equality and the events along
-`SamePresentation`, given that the terminal maps agree pointwise. -/
 private theorem s16d_rawBody_transfer {n : ℕ} {times : Fin (n + 1) → ℝ}
     {stages : Fin (n + 1) → OrientedThreeStage.{u}}
     {evH evK : (i : Fin n) → MetricCutCapEvent (stages i.castSucc) (stages i.succ)
@@ -137,13 +117,10 @@ private theorem s16d_rawBody_transfer {n : ℕ} {times : Fin (n + 1) → ℝ}
   exact s16d_localPull_congr (eq_of_heq (hev j).terminalRegion_heq)
     (s16d_extendedMetric_heq (hev j) hτ) _ _ (hfv j hj hl) _ _
 
-/-! ## TB: restriction -/
-
 theorem s16d_restrict_count_le (H : ObservedHistory.{u}) (b : Icc (0 : ℝ) H.horizon) :
     (H.restrict b).eventCount ≤ H.eventCount :=
   Nat.le_of_lt_succ (H.activeStage b).isLt
 
-/-- A trace of the restriction is a trace of `H`. -/
 private def s16d_traceOfRestrict (H : ObservedHistory.{u}) (b : Icc (0 : ℝ) H.horizon)
     {first last : Fin ((H.restrict b).eventCount + 1)} {hle : first ≤ last}
     {x : ((H.restrict b).stage last).Carrier}
@@ -162,7 +139,6 @@ private def s16d_traceOfRestrict (H : ObservedHistory.{u}) (b : Icc (0 : ℝ) H.
       have h2 := last.isLt
       omega⟩ hf hl
 
-/-- A trace of `H` between restricted stages is a trace of the restriction. -/
 private def s16d_traceToRestrict (H : ObservedHistory.{u}) (b : Icc (0 : ℝ) H.horizon)
     {first last : Fin ((H.restrict b).eventCount + 1)} {hle : first ≤ last}
     {x : ((H.restrict b).stage last).Carrier}
@@ -176,7 +152,6 @@ private def s16d_traceToRestrict (H : ObservedHistory.{u}) (b : Icc (0 : ℝ) H.
   endpoint_eq := A.endpoint_eq
   crossing i hf hl := A.crossing (Fin.castLE (H.s16d_restrict_count_le b) i) hf hl
 
-/-- The survivor domains of the restriction are those of `H`. -/
 theorem backwardSurvivorDomain_restrict_C12X (H : ObservedHistory.{u})
     (b : Icc (0 : ℝ) H.horizon) (first k : Fin ((H.restrict b).eventCount + 1))
     (hle : first ≤ k) :
@@ -187,7 +162,6 @@ theorem backwardSurvivorDomain_restrict_C12X (H : ObservedHistory.{u})
   ext q
   exact ⟨fun ⟨A⟩ => ⟨s16d_traceToRestrict H b A⟩, fun ⟨A⟩ => ⟨s16d_traceOfRestrict H b A⟩⟩
 
-/-- **TB**：a full neck of `H` at `castLE k` is a full neck of `H.restrict b` at `k`. -/
 theorem historyStrongNeckFull_restrict_C12X (H : ObservedHistory.{u})
     (b : Icc (0 : ℝ) H.horizon) (k : Fin ((H.restrict b).eventCount + 1)) {s : ℝ}
     (G : ((H.restrict b).stage k).IncomingSlab ((H.restrict b).time k) s) {eps : ℝ}
@@ -221,7 +195,6 @@ theorem historyStrongNeckFull_restrict_C12X (H : ObservedHistory.{u})
       (j.castSucc_lt_succ.le.trans hl) ⟨x.val, hO ▸ x.property⟩
       (s16d_traceToRestrict H b A)).symm
 
-/-- Incoming-slab agreement clause, restricted to the last stage of `H.restrict b`. -/
 theorem incomingAgree_restrict_last_C12X (H : ObservedHistory.{u})
     (b : Icc (0 : ℝ) H.horizon) {s : ℝ}
     (G : ((H.restrict b).stage (Fin.last (H.restrict b).eventCount)).IncomingSlab
@@ -241,10 +214,6 @@ theorem incomingAgree_restrict_last_C12X (H : ObservedHistory.{u})
   rw [hG τ hτ]
   exact (eq_of_heq (H.restrict_stageMetric b _ τ hdom)).symm
 
-/-! ## TA: same presentation -/
-
-/-- **TA**：a full neck transports along `SamePresentation` (matched stage index, `HEq` slab and
-point). -/
 theorem HistoryStrongNeckFull_C12X.of_samePresentation_C12X {H K : ObservedHistory.{u}}
     (R : H.SamePresentation K) {k : Fin (H.eventCount + 1)} {k' : Fin (K.eventCount + 1)}
     (hk : k.val = k'.val) {s : ℝ} {G : (H.stage k).IncomingSlab (H.time k) s}
@@ -283,7 +252,6 @@ theorem HistoryStrongNeckFull_C12X.of_samePresentation_C12X {H K : ObservedHisto
     A).trans (KH.backwardSurvivorMap_eq_point first k hle j.castSucc hj
       (j.castSucc_lt_succ.le.trans hl) ⟨x.val, hO ▸ x.property⟩ (toK A)).symm
 
-/-- Incoming-slab agreement clause at the last stage along `SamePresentation`. -/
 theorem incomingAgree_of_samePresentation_last_C12X {H K : ObservedHistory.{u}}
     (R : H.SamePresentation K) {s t : ℝ}
     {G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s}
@@ -309,6 +277,6 @@ theorem incomingAgree_of_samePresentation_last_C12X {H K : ObservedHistory.{u}}
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end

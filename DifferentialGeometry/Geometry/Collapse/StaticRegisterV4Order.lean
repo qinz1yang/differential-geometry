@@ -1,54 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4
 
-/-!
-# Register V4: the fixed total order and the `β₂` merge check (lane FC39-V4C; review 57)
-
-**The total order of the closed register** (external review 57, §3.1, adopted by the dispositions
-of task 57, item 3; it extends the order written in `StaticRegisterV4.lean`'s header, which is not
-edited):
-
-`K`, profiles, `N, P, C_j, L₀, Ξ_j`
-→ `(c₃, Γ₃, Σ₃, e₃)` → `(c₂, Γ₂, Σ₂, e₂)` → `(c₁, Γ₁, Σ₁, e₁)`
-→ `N_b, c_w, C_ρ`
-→ `β₃`
-→ `θ_s, θ_e, θ₂`
-→ `γ, E, δ_raw, γ_c`
-→ `β₂`
-→ `β_c`
-→ the producer values reading these (`σ₀, Δ₀`) → `Δ`, `L = 10⁶Δ`
-→ `q_e, q_s, v_e, v_s, ε, ζ, e₀, ε₀`
-→ `τ, μ` → `b', s'` → `s` → `σ_col` → `Λ` → `w, w', v_*, 𝒜`
-→ `b` → `β₁` → `ε_r, δ'_cone, Λ_z` (producer prefix OUTPUTS) → `T₀`
-→ `(V, δ_cone)` (producer OUTPUTS of ONE LPA02 call) → `L_max` → common tail
-→ one actual family, smoothing, graphs and adjustment chain
-→ compact restrictions, endpoint choices and exact face assembly on those objects.
-
-In register V4 the slots are: `circleUp` (PR11, reads `β₃, θ_s, θ_e, θ₂`), the circle prefix
-`ClosedCirclePrefixV4` (`θ_s, θ_e, θ₂, γ, E, δ = δ_raw, γ_c`), `β₂Up` (reads the prefix and
-`β₃` only), then `β_c < min (min (γ_c/1000) circleUp) (β₂/3)`, then `ΔLow` and the later slots.
-`ε_r, δ'_cone, Λ_z` are the prefix witness functions of the validity record (`ClosedFamilyAtV4`),
-`δ_cone < δ'_cone` and `V = lpa02V …` come from the same LPA02 call (realization).
-
-**The `β₂` merge check** (review 57, §2.3: "all `β₂` upper bounds are merged before `β₂` is
-reserved and `β_c` is chosen"). In register V4 the only display with `β₂` on the SMALL side is
-`β₂_lt : β₂ < min (β₂Up st prefix β₃) 10⁻⁶`; every other display containing `β₂` has it on the
-large side (`βc_lt`: `β_c < β₂/3`; `Δ_gt`: `100/β₂ < Δ`; `τ_Δ`: `4τΔ < β₂`; `β₁_lt`: `β₁ < β₂`).
-This file proves it as a statement about EVERY threshold record `T` (hence about every strategy,
-cap, finite meet or refinement, whatever its later slots read):
-
-* `ClosedLaterV4.exists_rechoose_β₂_V4C`: for every later choice `la₀` and every `β₂'` with
-  `0 < β₂' < min (β₂Up st la₀.prefix la₀.β₃) 10⁻⁶` there is a later choice with the same `β₃`,
-  the same circle prefix and `β₂ = β₂'` (all later values, `β_c` included, re-chosen);
-* `ClosedLaterV4.β₂_realized_iff_V4C`: the `β₂` values realized over a fixed `(st, β₃, prefix)`
-  are EXACTLY the pre-`β_c` interval `(0, min (β₂Up st prefix β₃) 10⁻⁶)`;
-* `ClosedLaterV4.β₂_bound_eq_of_prefix_V4C`: two later choices with the same `β₃` and prefix have
-  the same `β₂` bound (it does not read `β_c`).
-
-So no slot chosen after `β₂` — in particular no request a strategy places on `β_c` or later —
-can lower the admissible `β₂`; a `β₂` request must sit in `β₂Up`, which reads only
-`ClosedCirclePrefixV4` and `β₃` by its type.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -65,9 +16,6 @@ namespace ClosedLaterV4
 
 variable {D : ClosedEarlyData} {T : ClosedThresholdsV4 D} {st : ClosedStage D}
 
-/-- **`β₂` re-choice (review 57, §2.3)**: over a fixed stage, `β₃` and circle prefix, every `β₂'`
-below the pre-`β_c` bound `min (β₂Up st prefix β₃) 10⁻⁶` extends to a complete later choice (the
-collar tolerance `β_c` and every later value re-chosen). For EVERY threshold record `T`. -/
 theorem exists_rechoose_β₂_V4C (la₀ : ClosedLaterV4 D T st) {β₂ : ℝ} (hβ₂ : 0 < β₂)
     (hβ₂l : β₂ < min (T.β₂Up st la₀.circle.toPrefixV4 la₀.excl.β₃) (1 / 10 ^ 6)) :
     ∃ la : ClosedLaterV4 D T st, la.excl.β₃ = la₀.excl.β₃ ∧
@@ -213,18 +161,12 @@ theorem exists_rechoose_β₂_V4C (la₀ : ClosedLaterV4 D T st) {β₂ : ℝ} (
   · intro α hα
     exact lt_of_lt_of_le (lt_add_one _) (hα₀ α ((le_max_right _ _).trans hα))
 
-/-- **The `β₂` bound reads no value after the prefix**: two later choices with the same `β₃` and
-the same circle prefix have the same `β₂` bound (in particular it does not read `β_c`). -/
 theorem β₂_bound_eq_of_prefix_V4C (la₀ la : ClosedLaterV4 D T st) (h₃ : la.excl.β₃ = la₀.excl.β₃)
     (hp : la.circle.toPrefixV4 = la₀.circle.toPrefixV4) :
     min (T.β₂Up st la.circle.toPrefixV4 la.excl.β₃) (1 / 10 ^ 6) =
       min (T.β₂Up st la₀.circle.toPrefixV4 la₀.excl.β₃) (1 / 10 ^ 6) := by
   rw [h₃, hp]
 
-/-- **All `β₂` upper bounds are merged before `β_c` (review 57, §2.3)**: over a fixed stage, `β₃`
-and circle prefix, the `β₂` values of complete later choices are exactly the pre-`β_c` interval
-`(0, min (β₂Up st prefix β₃) 10⁻⁶)`. For EVERY threshold record `T`: no slot after `β₂` lowers
-it. -/
 theorem β₂_realized_iff_V4C {la₀ : ClosedLaterV4 D T st} {β₂ : ℝ} :
     (∃ la : ClosedLaterV4 D T st, la.excl.β₃ = la₀.excl.β₃ ∧
       la.circle.toPrefixV4 = la₀.circle.toPrefixV4 ∧ la.excl.β₂ = β₂) ↔
@@ -237,9 +179,6 @@ theorem β₂_realized_iff_V4C {la₀ : ClosedLaterV4 D T st} {β₂ : ℝ} :
 
 end ClosedLaterV4
 
-/-- **Consumer (the merge check at a register)**: for every register `R` of every threshold record
-and every `β₂'` in `R`'s pre-`β_c` interval there is a register with the same stage, `β₃`, circle
-prefix and `β₂ = β₂'`; at it `3β_c < β₂'` (EDP06's collar request holds for the re-chosen `β_c`). -/
 theorem ClosedRegisterV4.exists_rechoose_β₂_V4C {D : ClosedEarlyData} {T : ClosedThresholdsV4 D}
     (R : ClosedRegisterV4 D T) {β₂ : ℝ} (hβ₂ : 0 < β₂)
     (hβ₂l : β₂ < min (T.β₂Up R.stage R.later.circle.toPrefixV4 R.later.excl.β₃) (1 / 10 ^ 6)) :

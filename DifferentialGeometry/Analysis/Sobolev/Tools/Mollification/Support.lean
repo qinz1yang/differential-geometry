@@ -1,7 +1,6 @@
 import DifferentialGeometry.Analysis.Sobolev.Tools.Mollification.Basic
 import Mathlib.Topology.MetricSpace.Thickening
 
-
 noncomputable section
 
 namespace DifferentialGeometry.Analysis.Sobolev

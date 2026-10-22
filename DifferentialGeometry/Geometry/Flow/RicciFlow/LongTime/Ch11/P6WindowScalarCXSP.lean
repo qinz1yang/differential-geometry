@@ -3,22 +3,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventData
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Positivity
 
-/-!
-# CX-SPINE G6: scalar control on one closed time window at a fixed point
-
-This localizes the proof of the private
-`scalar_le_two_mul_of_derivativeBoundBefore_at` in
-`Surgery/Topology/SlabGradientScalarControl.lean`, lines 174–204.
-Source SHA-256:
-`980833eac1fe618e5dcec4e0c4104cc4fffe261e67f5819638e569e1b7bf9119`.
-
-The only derivative input is at the given point on `Ioo v t`, above `qcan`.
-Continuity and actual differentiability come from `G.equation.scalarTime`.
-The public clipped-reciprocal Lipschitz lemma is applied on `Icc v t` itself.
-No global `DerivativeBoundBefore`, spatial Good supply, or footprint is assumed
-or produced. Both window endpoints are included in the conclusion.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -26,12 +10,10 @@ noncomputable section
 open Set DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 
 universe u
 
-/-- A local quadratic time-derivative bound and a short enough window propagate
-the terminal scalar upper bound to every point of the closed time interval. -/
 theorem scalar_le_two_mul_on_window_CXSP
     {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s)
     {Ctime : ℝ≥0} {qcan K v t : ℝ} (y : P.Carrier)
@@ -74,4 +56,4 @@ theorem scalar_le_two_mul_on_window_CXSP
     ((inv_le_inv₀ (by positivity : 0 < 2 * K)
       (hK.trans_le (le_max_left K _))).mp hinv)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab

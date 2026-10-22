@@ -1,13 +1,5 @@
 import DifferentialGeometry.Geometry.Exponential.Flat.AxisSeparation
 
-/-!
-# Small-rotation displacements based at an actual point
-
-Translation conjugation recentres the given affine group. Its orbit remains cocompact, its
-rotational norms are unchanged, and the resulting spanning set is exactly the actual movements
-of the original group at the specified point. This supplies the axis-point spanning step.
--/
-
 set_option autoImplicit false
 
 noncomputable section

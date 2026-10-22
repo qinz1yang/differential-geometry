@@ -2,22 +2,18 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FibrePl
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FibrePlugSphere
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.SphereCutCarrier
 
-/-!
-The actual bounded cap shell lifted through the native zero-sphere cut.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold GC.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
 open DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 variable {W : CompactCarrier.{u}}
 
@@ -224,11 +220,11 @@ theorem boundedPlugCapShell_eq_normal (i : Fin 2) (z : ClosureSphere.{u})
   let B := boundedPlugCutBoundary d hs hI A hA hav
   have hb := boundedPlugCapShell_profile_bounds hr (by linarith)
   have hs0 : 0 ≤ 2 * r - 2 := by linarith
-  have hp : (z, halfPoint (2 * r - 2) hs0) ∈ sphereHalfCollarSource := by
+  have hp : (z, halfSpacePoint (2 * r - 2) hs0) ∈ sphereHalfCollarSource := by
     change 2 * r - 2 < 1
     linarith
   have hf : sphereCutFold (boundedPlugCutCollars d)
-      (B.sphere i (z, halfPoint (2 * r - 2) hs0)) =
+      (B.sphere i (z, halfSpacePoint (2 * r - 2) hs0)) =
       boundedPlugCapShellPoint E h hlin i (z, r) := by
     change sphereCutFold (boundedPlugCutCollars d)
       (sphereCutFullCollar (boundedPlugCutCollars d) (boundedPlugCutCollars_source d hs)
@@ -240,7 +236,7 @@ theorem boundedPlugCapShell_eq_normal (i : Fin 2) (z : ClosureSphere.{u})
     rw [boundedPlugCapProfile_inner hr1]
     fin_cases i <;> simp [boundedPlugCapShellSign, sphereCutBoundarySide]
   have hzero := boundedPlugCapShellPoint_offZero d E h hlin heq i (z, r) hr (by linarith)
-  have hxo : B.sphere i (z, halfPoint (2 * r - 2) hs0) ∈
+  have hxo : B.sphere i (z, halfSpacePoint (2 * r - 2) hs0) ∈
       sphereCutOffZero (boundedPlugCutCollars d) := by
     change sphereCutFold _ _ ∉ sphereCutAmbientZero _
     rw [hf]
@@ -250,7 +246,7 @@ theorem boundedPlugCapShell_eq_normal (i : Fin 2) (z : ClosureSphere.{u})
     change sphereCutFold _ _ ∉ sphereCutAmbientZero _
     rw [boundedPlugCapShellLift_fold d hs E h hlin heq i (z, r) hr (by linarith)]
     exact hzero
-  have he : B.sphere i (z, halfPoint (2 * r - 2) hs0) =
+  have he : B.sphere i (z, halfSpacePoint (2 * r - 2) hs0) =
       boundedPlugCapShellLift d hs E h hlin i (z, r) :=
     sphereCutFold_injOn_offZero _ (boundedPlugCutCollars_source d hs)
       (boundedPlugCutCollars_disjoint d) hxo hyo
@@ -302,4 +298,4 @@ theorem boundedPlugCapShell_disjoint_ball (i k : Fin 2) :
     i p hp.2.1 hp.2.2
   exact hx (mem_iUnion.mpr ⟨k, z, he⟩)
 
-end GC.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

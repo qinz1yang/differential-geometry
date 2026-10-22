@@ -1,22 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Dist.PrefixTransportC11G2
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Dist.EndpointPointwiseC11G2
 
-/-!
-# P6 prefix transport G3：eventPrefix 层 `hgeom` / 相对 `hdist` ⇒ K 层 `hdist`（`_C11G2`）
-
-`PrefixTransportC11G2`（G1/G2）把 K0 / pinching / late records 从 K 搬到 `E := K.eventPrefix j T`；
-`EndpointRadiusC11G2` / `EndpointPointwiseC11G2`（G4/G4b）在任意 `Hs` 上给 `hgeom` / 相对 `hdist`。
-本文件：
-
-* **E → K 的距离 / 球 / 点搬运**（`edist_eventPrefix_C11G2`、`mem_ball_eventPrefix_C11G2`）：stage 指标
-  `m' = eIdx mE` 下 `riemannianEDistOf (E.stageMetric mE v) a b
-  = riemannianEDistOf (K.stageMetric m' v) a' b'`
-  （`HEq` 点）。
-* **逐 `n` 核心** `hdist_of_eventPrefix_C11G2`：E 层相对 `hdist`（`(D,T)`，`L`）⇒ K 层同形（P6M
-  `false_of_selection_eventSlab_Kdata_P6M` l.91 `hdist` 的逐 `n` 内层；K 的 trace 经
-  `exists_eventPrefixTrace_C11G2` 限制成 E 的 trace，种子 trace 由 `point` 逐点相等的关系 `hseed` 对齐）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -24,10 +8,10 @@ noncomputable section
 open Set Filter Manifold
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -35,7 +19,6 @@ namespace RetainedCoreHistory
 
 variable (K : RetainedCoreHistory.{u})
 
-/-- **E → K 的距离搬运（`_C11G2`）**：E 的 stage `mE`、K 的 stage `m'`（`m' = eIdx mE`），`HEq` 点。 -/
 theorem edist_eventPrefix_C11G2 (j : Fin K.eventCount) {T : ℝ} (hjT : K.time j.castSucc < T)
     (hTj : T < K.time j.succ)
     {mE : Fin ((K.eventPrefix j T hjT hTj).toHistory.eventCount + 1)}
@@ -48,7 +31,6 @@ theorem edist_eventPrefix_C11G2 (j : Fin K.eventCount) {T : ℝ} (hjT : K.time j
   rw [eq_of_heq ha, eq_of_heq hb, K.eventPrefix_stageMetric j hjT hTj]
   rfl
 
-/-- **K → E 的球成员搬运（`_C11G2`）**：K 的球成员（stage `m'`）⇒ E 的球成员（stage `mE`）。 -/
 theorem mem_ball_eventPrefix_C11G2 (j : Fin K.eventCount) {T : ℝ} (hjT : K.time j.castSucc < T)
     (hTj : T < K.time j.succ)
     {mE : Fin ((K.eventPrefix j T hjT hTj).toHistory.eventCount + 1)}
@@ -62,7 +44,6 @@ theorem mem_ball_eventPrefix_C11G2 (j : Fin K.eventCount) {T : ℝ} (hjT : K.tim
     ENNReal.ofReal b
   rwa [K.edist_eventPrefix_C11G2 j hjT hTj hm v hy hx]
 
-/-- trace 点在 stage 指标相等时 `HEq`。 -/
 private theorem point_heq_idx_C11G2 {H : ObservedHistory.{u}} {first last : Fin (H.eventCount + 1)}
     {hle : first ≤ last} {x : (H.stage last).Carrier} (A : BackwardPointTrace H first last hle x)
     {m m' : Fin (H.eventCount + 1)} (hm : m = m') (h1 : first ≤ m) (h2 : m ≤ last)
@@ -70,11 +51,6 @@ private theorem point_heq_idx_C11G2 {H : ObservedHistory.{u}} {first last : Fin 
   subst hm
   exact HEq.rfl
 
-/-- **逐 `n` 核心（`_C11G2`）**：E 层相对 `hdist`（`(Dd, Tw)`，`Lq`，`Rr`）⇒ K 层同形（P6M
-`false_of_selection_eventSlab_Kdata_P6M` l.91 `hdist` 的逐 `n` 内层；`Kh n = K.toHistory`，`σ`、`y`、
-`aSeed`、`Tn`、`seedTrace` 为 K 层数据）。E 层数据（`sE aE Te pe yE seedE`）与 K 层数据的关系：实时刻相等
-（`hs`、`ha`）、中心 `HEq`（`hy`）、种子 trace 逐点相等（`hseed`，stage 指标 `eIdx`）。K 的 trace 经
-`exists_eventPrefixTrace_C11G2` 限制成 E 的 trace。 -/
 theorem hdist_of_eventPrefix_C11G2 (j : Fin K.eventCount) {T : ℝ} (hjT : K.time j.castSucc < T)
     (hTj : T < K.time j.succ) :
     let E : ObservedHistory.{u} := (K.eventPrefix j T hjT hTj).toHistory
@@ -187,13 +163,6 @@ theorem hdist_of_eventPrefix_C11G2 (j : Fin K.eventCount) {T : ℝ} (hjT : K.tim
 
 end RetainedCoreHistory
 
-/-- **G3：K 层相对 `hdist`（逐点 `(D,T)`，`_C11G2`）**：`hdist_rel_pointwise_radius_C11G2` 在
-`Hs := K.eventPrefix` 上（K0 / pinching / late records / scale 分离取 K 层）⇒ P6M
-`false_of_selection_eventSlab_Kdata_P6M` l.91 `hdist` 的**逐字内层**（`Kh n = (K n).toHistory`，K 层
-`σ y R L aSeed Tn seedTrace`；`(D,T)` 给定）。E 层数据（`Te aE sE pe yE seedE`）是自由变量，经实时刻相等 /
-`HEq` / 种子 trace 逐点相等（`hseed`，stage 指标 `eIdx`）与 K 层数据对应；`hscal`（E 层 trace，半径 `ℓ₀/√R`）
-逐字。**需要 `Tn n ≤ t n`（隐含在 `Te n : Icc 0 (Hs n).horizon`、`(Te n : ℝ) = Tn n`）**，即 K0 种子时刻
-在 prefix 的 horizon `t n` 之内（K-route：`Tn = σ = t`）。 -/
 theorem hdist_Kdata_pointwise_eventPrefix_C11G2 (ℓ₀ : ℝ) (hℓ₀ : 0 < ℓ₀ ∧ ℓ₀ ≤ 1) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
     ∀ (K : ℕ → RetainedCoreHistory.{u}) (j : ∀ n, Fin (K n).eventCount) (t : ℕ → ℝ)
@@ -221,7 +190,7 @@ theorem hdist_Kdata_pointwise_eventPrefix_C11G2 (ℓ₀ : ℝ) (hℓ₀ : 0 < �
         (seedE n).point m h1 h2 =
           (seedTrace n).point ((K n).eIdx_C11G2 (j n) (hjt n) (htj n) m) h1' h2') →
       (∀ᶠ n in atTop, 0 < R n) → Tendsto L atTop atTop →
-      (∀ n, GC.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) (r n)) →
+      (∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) (r n)) →
       (∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - r n ^ 2) →
       Tendsto (fun n => R n * r n ^ 2) atTop atTop →
       ∀ {a₀ : ℝ}, 0 ≤ a₀ →
@@ -303,9 +272,6 @@ theorem hdist_Kdata_pointwise_eventPrefix_C11G2 (ℓ₀ : ℝ) (hℓ₀ : 0 < �
   exact (K n).hdist_of_eventPrefix_C11G2 (j n) (hjt n) (htj n) (haT n) (hsT n) (has n)
     (seedTrace n) (haTe n) (hsTe n) (hasE n) (seedE n) (hsE n) (haE n) (hyE n) (hseed n) hn
 
-/-- **G3：K 层相对 `hdist`（全 `(D,T)` 形，`_C11G2`）**：`hdist_Kdata_pointwise_eventPrefix_C11G2` 逐 `(D,T)`
-展开；结论 `∀ D T, 0<D → 0<T → ∀ᶠ n, …` 是 P6M `false_of_selection_eventSlab_Kdata_P6M` l.91 `hdist`
-的逐字形（`Kh n = (K n).toHistory`，`let`）。 -/
 theorem hdist_Kdata_eventPrefix_C11G2 (ℓ₀ : ℝ) (hℓ₀ : 0 < ℓ₀ ∧ ℓ₀ ≤ 1) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
     ∀ (K : ℕ → RetainedCoreHistory.{u}) (j : ∀ n, Fin (K n).eventCount) (t : ℕ → ℝ)
@@ -333,7 +299,7 @@ theorem hdist_Kdata_eventPrefix_C11G2 (ℓ₀ : ℝ) (hℓ₀ : 0 < ℓ₀ ∧ �
         (seedE n).point m h1 h2 =
           (seedTrace n).point ((K n).eIdx_C11G2 (j n) (hjt n) (htj n) m) h1' h2') →
       (∀ᶠ n in atTop, 0 < R n) → Tendsto L atTop atTop →
-      (∀ n, GC.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) (r n)) →
+      (∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) (r n)) →
       (∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - r n ^ 2) →
       Tendsto (fun n => R n * r n ^ 2) atTop atTop →
       ∀ {a₀ : ℝ}, 0 ≤ a₀ →
@@ -402,4 +368,4 @@ theorem hdist_Kdata_eventPrefix_C11G2 (ℓ₀ : ℝ) (hℓ₀ : 0 < ℓ₀ ∧ �
     hDm D T hD hT (hwin T hT) (hlate T hT) (hscal D T hD hT) (fun C hC => hsepWK C hC T hT)
     (hT₀ T hT)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -1,38 +1,17 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.RowsLinkOfStageU74
 
-/-!
-# Restricting a smooth stage to an open base; components along an embedding (O-CL0, G2 kernel)
-
-Lane O-CL0 (`_OCL`), G2 kernel. Draft 74 §1.3 / D74-11 / D74-13: the rows' stage bases are the
-GOOD open bases, and the whole-fibre identification `StageIdent_LND74` (with its `parent_pre`
-clause: every point over the base lies in the parent) holds after restricting a stage whose parent
-is `ψ(U)` to an open base `V` all of whose fibres lie in `U`.
-
-* `StageProj74.restrictStage_OCL Q V`: the stage `Q` restricted to the open base `V` — base `↥V`,
-  parent `Q.restrictParent V` (the whole `Q`-preimage of `V`), projection `Q.restrictProj V`
-  (smooth, submersion: lane S-JUNCTIONS's `restrictProj_smooth / _submersion`);
-* **`stageIdent_restrict_OCL`**: from `StageIdentU_LND74 ψ Q q ι U` (parent `= ψ(U)`) and the
-  localization `q p ∈ ι(V) → p ∈ U`, the restricted stage is identified with `q` through
-  `ι ∘ val` in the strong sense `StageIdent_LND74` (whole fibres);
-* `image_connectedComponentIn_OCL`: an embedding carries `connectedComponentIn S x` onto
-  `connectedComponentIn (ι '' S) (ι x)`;
-* **`actualComponentEquiv_OCL ι hι S`**: `ActualComponent S ≃ ActualComponent (ι '' S)` with
-  `ι '' c = e c` (the slim components of the cut choice on the stage base and on the block space);
-  `actualComponentEquivOfEq_OCL` for equal sets.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
 universe u v w
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 variable {W : CompactCarrier.{u}}
 
@@ -40,8 +19,6 @@ namespace StageProj74
 
 variable {k : ℕ}
 
-/-- **The stage restricted to an open base** `V`: base `↥V`, the whole `Q`-preimage of `V` as
-parent, the restricted projection. -/
 def restrictStage_OCL (Q : StageProj74 W k) (V : TopologicalSpace.Opens Q.Base) :
     StageProj74 W k where
   Base := V
@@ -61,9 +38,6 @@ section Ident
 
 variable {X : Type v} {Bs : Type w} [TopologicalSpace Bs] {k : ℕ}
 
-/-- **Whole-fibre identification of a restricted stage**: if the parent of `Q` is `ψ(U)`
-(`StageIdentU_LND74`) and every point of `X` over `ι(V)` lies in `U`, then the stage restricted to
-`V` is identified with `q` through `ι ∘ val` with the whole-fibre clause. -/
 theorem stageIdent_restrict_OCL {ψ : X ≃ W.Carrier} {Q : StageProj74 W k} {q : X → Bs}
     {ι : Q.Base → Bs} {U : Set X} (h : StageIdentU_LND74 ψ Q q ι U)
     (V : TopologicalSpace.Opens Q.Base) (hU : ∀ p, q p ∈ ι '' (V : Set Q.Base) → p ∈ U) :
@@ -91,8 +65,6 @@ section Components
 
 variable {Y : Type v} {Z : Type w} [TopologicalSpace Y] [TopologicalSpace Z]
 
-/-- An embedding carries the component of `S` through `x` onto the component of `ι '' S` through
-`ι x`. -/
 theorem image_connectedComponentIn_OCL {ι : Y → Z} (hι : Topology.IsEmbedding ι) {S : Set Y}
     {x : Y} (hx : x ∈ S) :
     ι '' connectedComponentIn S x = connectedComponentIn (ι '' S) (ι x) := by
@@ -114,8 +86,6 @@ theorem image_connectedComponentIn_OCL {ι : Y → Z} (hι : Topology.IsEmbeddin
   obtain ⟨y, -, rfl⟩ := hC'r hz
   exact mem_image_of_mem ι (h hz)
 
-/-- **Actual components along an embedding**: `ActualComponent S ≃ ActualComponent (ι '' S)`,
-the image of a component being the corresponding component. -/
 def actualComponentEquiv_OCL (ι : Y → Z) (hι : Topology.IsEmbedding ι) (S : Set Y) :
     ActualComponent S ≃ ActualComponent (ι '' S) where
   toFun c := ⟨ι '' c.1, by
@@ -138,7 +108,6 @@ def actualComponentEquiv_OCL (ι : Y → Z) (hι : Topology.IsEmbedding ι) (S :
     (S : Set Y) (c : ActualComponent S) : (actualComponentEquiv_OCL ι hι S c).1 = ι '' c.1 :=
   rfl
 
-/-- Actual components of equal sets. -/
 def actualComponentEquivOfEq_OCL {S S' : Set Y} (h : S = S') :
     ActualComponent S ≃ ActualComponent S' :=
   h ▸ Equiv.refl _
@@ -150,4 +119,4 @@ def actualComponentEquivOfEq_OCL {S S' : Set Y} (h : S = S') :
 
 end Components
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

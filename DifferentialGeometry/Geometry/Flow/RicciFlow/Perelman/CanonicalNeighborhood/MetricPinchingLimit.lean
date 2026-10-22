@@ -8,7 +8,7 @@ import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.CurvatureOper
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open Bundle Filter Set
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
@@ -61,9 +61,9 @@ private theorem curvatureOperator_nonnegative_of_metricCInf_admissible_pinching_
   exact curvatureOperator_nonnegative_of_pointed_admissible_pinching_eventually
     C hC hPhi Q hQpos hQ hpinching x
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open Bundle Filter Set
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
@@ -125,4 +125,4 @@ theorem curvatureOperator_nonnegative_of_metricCInf_admissible_pinching
   simpa only [curvatureOperatorLowerBoundAt, zero_mul, add_zero,
     mem_algebraicCurvatureOperatorNonnegativeCone] using hzero
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

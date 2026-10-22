@@ -4,28 +4,17 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.TimeSmoothingT
 
 set_option autoImplicit false
 
-/-! # CH12-S49 G1: survivor-range restriction, junction identification, dyadic window bookkeeping
-
-Pure pieces of the history bookkeeping behind `PersistentModelPatch` (CX5):
-* `survivorRestrict_S49`: a survivor point of the range `[f₁, l₁]` is a survivor point of every
-  sub-range `[f, l]` (used to bring two lifts to one common stage range of one history);
-* `survivor_join_S49`: `hjoin` from the exact endpoint identity, by injectivity of the survivor map;
-* `exists_windows_S49`: for `t₀ > T`, a time interval `(a, b)` around `t₀` meeting at most the dyadic
-  windows `j`, `j+1`, with a junction only when `t₀ = t_{j+1}`. -/
-
 noncomputable section
 open Set Filter DifferentialGeometry
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 section Survivor
 variable (K : ObservedHistory.{u}) {f₁ l₁ f l : Fin (K.eventCount + 1)}
 
-/-- A survivor point of the range `[f₁, l₁]`, seen as a survivor point of `[f, l] ⊆ [f₁, l₁]`
-(its image at stage `l`). -/
 def survivorRestrict_S49 (h₁ : f₁ ≤ l₁) (h : f ≤ l) (hf : f₁ ≤ f) (hl : l ≤ l₁)
     (x : K.backwardSurvivorDomain f₁ l₁ h₁) : K.backwardSurvivorDomain f l h :=
   ⟨K.backwardSurvivorMap f₁ l₁ h₁ l (hf.trans h) hl x,
@@ -44,8 +33,6 @@ theorem contMDiff_survivorRestrict_S49 (h₁ : f₁ ≤ l₁) (h : f ≤ l) (hf 
   (ContMDiff.subtypeVal_comp_iff (K.backwardSurvivorDomain f l h) (survivorRestrict_S49 K h₁ h hf hl)).mp
     (K.backwardSurvivorMap_isLocalDiffeomorph f₁ l₁ h₁ l (hf.trans h) hl).contMDiff
 
-/-- `hjoin` from the exact endpoint identification: two survivor points whose images at one stage
-are heterogeneously equal to the same actual-flow point coincide. -/
 theorem survivor_join_S49 (h : f ≤ l) (j : Fin (K.eventCount + 1)) (hj : f ≤ j) (hjl : j ≤ l)
     {Q : Type u} (x y : K.backwardSurvivorDomain f l h) (u v : Q)
     (hx : HEq (K.backwardSurvivorMap f l h j hj hjl x) u)
@@ -57,9 +44,6 @@ end Survivor
 
 section Windows
 
-/-- Dyadic window bookkeeping: around `t₀ > T` there is a time interval `(a, b)` (inside any given
-`(a₀, b₀)`, with `T < a`) meeting only the windows `j`, `j + 1`; the junction `t_{j+1}` lies inside
-`(a, b)` only when `t₀ = t_{j+1}`. -/
 theorem exists_windows_S49 {T t₀ : ℝ} (hT : 0 < T) (ht₀ : T < t₀) {a₀ b₀ : ℝ}
     (ha₀ : a₀ < t₀) (hb₀ : t₀ < b₀) :
     ∃ (j : ℕ) (a b : ℝ), T < a ∧ a₀ ≤ a ∧ a < t₀ ∧ t₀ < b ∧ b ≤ b₀ ∧
@@ -139,4 +123,4 @@ theorem exists_windows_S49 {T t₀ : ℝ} (hT : 0 < T) (ht₀ : T < t₀) {a₀ 
 
 end Windows
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

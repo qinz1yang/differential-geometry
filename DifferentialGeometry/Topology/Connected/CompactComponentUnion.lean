@@ -108,5 +108,4 @@ theorem eq_univ_of_isOpen_of_isCompact_connectedComponent
   obtain ⟨z, _, hzy⟩ := Set.eq_univ_iff_forall.mp heq y
   exact hzy ▸ z.property
 
-
 end DifferentialGeometry.Topology

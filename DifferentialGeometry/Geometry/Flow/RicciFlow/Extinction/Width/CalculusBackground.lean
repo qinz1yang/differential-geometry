@@ -14,7 +14,7 @@ noncomputable section
 open Set Filter MeasureTheory Topology
 open scoped Topology Convolution NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+namespace DifferentialGeometry.RicciFlow.Extinction.Width
 
 section BanachConvolution
 
@@ -420,4 +420,4 @@ theorem biLipschitz_integral_image
       integral_image_eq_integral_abs_det_fderiv_smul volume ht hd hinj h
     _ = ∫ x in s, |(fderivWithin ℝ f s x).det| • h (f x) := setIntegral_congr_set hteq
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+end DifferentialGeometry.RicciFlow.Extinction.Width

@@ -8,18 +8,6 @@ import DifferentialGeometry.Topology.Manifold.OpenSubtype
 import DifferentialGeometry.Topology.Maps.CoincidentGerms
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.BoundaryTraceInjectivity
 
-/-!
-# Conditional embedding of the original regular Morrey disk
-
-The local image-germ theorem needs rank only at the two interior collision
-points. The conditional embedding theorem additionally retains full closed-disk
-rank. Both use the actual target metric, prescribed loop, disk and explicit
-exclusion of transverse regular collisions. Private graph-contact and
-neighborhood-transport mechanics combine existing geometric suppliers;
-boundary singleton fibers use the boundary-rank supplier. This file does not
-construct the no-transverse input.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -33,10 +21,6 @@ open scoped Topology ContDiff Manifold Interval
 namespace DifferentialGeometry.Geometry
 
 set_option maxHeartbeats 800000 in
--- The full graph-jet and scalar-PDE tuple exceeds the default elaboration budget.
-/-- The unchanged Morrey disk supplies a smooth elliptic height-difference
-equation at any distinct regular nontransverse collision, with no assumption
-that the two source points share a small branch neighborhood. -/
 private theorem morrey_regular_collision_elliptic_height_difference
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] {M : Type*} [TopologicalSpace M]
@@ -326,10 +310,6 @@ private theorem transverse_regular_pair_of_graph_height_derivatives_ne
   rw [hD₁, hD₂] at hz
   simpa only [map_add, map_neg, ContinuousLinearMap.comp_apply] using hz
 
-/-- Once transverse regular self-intersections have been excluded for the
-original disk, every regular collision has coincident actual graph germs.
-The exclusion hypothesis is retained; the scalar PDE is supplied by the exact
-original Morrey disk through the accepted two-graph difference theorem. -/
 private theorem morrey_regular_collision_graph_germs_of_no_transverse
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] {M : Type*} [TopologicalSpace M]
@@ -430,9 +410,6 @@ private theorem morrey_regular_collision_graph_germs_of_no_transverse
   exact hNoTransverse _ (he₁s (e₁.map_target (hOsub hqO).1)).1
     _ (he₂s (e₂.map_target (hOsub hqO).2)).1 hne hUeq hmi₁ hmi₂ hsurj
 
-/-- Closed-disk rank of the same smooth extension gives local source sheets
-also at boundary points. The target can be the actual open manifold in which
-the minimizing disk was constructed. -/
 private theorem isLocallyInjective_disk_of_injective_mfderiv
     {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]
@@ -482,11 +459,6 @@ private theorem isLocallyInjective_disk_of_injective_mfderiv
       (hinj hz hw ((hFq z).trans (hzw.trans (hFq w).symm))))
   exact hloc
 
-/-- Equality of the scalar heights of the supplied actual graph germs gives
-equality of the original disk's pushed neighborhood filters. The extension,
-metric projection, normal splitting, inverse germs, and disk restriction are
-all retained. This does not produce height equality or handle boundary germs.
--/
 private theorem actual_disk_image_germs_of_height_germ_eq
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] {M : Type*} [TopologicalSpace M]
@@ -567,10 +539,6 @@ private theorem actual_disk_image_germs_of_height_germ_eq
       (Filter.mem_of_superset (Metric.isOpen_ball.mem_nhds hz) Metric.ball_subset_closedBall)]
   exact (hdisk a ha).trans (hUmap.trans (hdisk b hb).symm)
 
-/-- Under the supplied exclusion of transverse regular collisions, two distinct
-regular interior points of the same Morrey disk have the same actual image
-germ. Only the derivatives at these two points are assumed injective; no
-closed-disk rank or regularity at other source points is used. -/
 theorem IsMorreyDisk.image_germs_eq_of_regular_interior_collision_of_no_transverse
     {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]
@@ -616,13 +584,6 @@ theorem IsMorreyDisk.image_germs_eq_of_regular_interior_collision_of_no_transver
       (s := ball (0 : ℂ) 1 ∩ (diskExtension q) ⁻¹' (chartAt E (diskExtension q a)).source)
       hchart N e₁ e₂ hsplit hae₁ hbe₂ he₁s he₂s he₁ he₂ hheight
 
-/-- Conditional embedding of the supplied Morrey disk in its actual target.
-Full closed-disk rank is used only at this final global stage. The exclusion
-of transverse regular collisions remains an explicit hypothesis, and boundary
-singleton fibers are supplied by the existing boundary-rank/phase theorem.
-Instantiate the target with the actual open manifold and its complete metric;
-no ambient-global minimality for another metric is asserted.
--/
 theorem IsMorreyDisk.isEmbedding_of_no_transverse
     {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]

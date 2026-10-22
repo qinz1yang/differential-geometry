@@ -3,7 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Curvature.Flatness
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 noncomputable section
 
@@ -47,9 +47,9 @@ theorem complete_forward_flatness
       (F.S.base.metric a) :=
     ⟨MetricComplete.complete (I := I) (F.atTime (I := I) a)
       (hcomplete a ⟨le_rfl, hab.le⟩)⟩
-  exact DifferentialGeometry.PDE.RicciFlow.curvature_normSq_eq_zero_on_Icc_of_eq_zero_at_left
+  exact DifferentialGeometry.RicciFlow.curvature_normSq_eq_zero_on_Icc_of_eq_zero_at_left
     (I := I) F.S F.isSolution hab hcarrier hregular hcomplete' hbound hflat'
 
 end
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

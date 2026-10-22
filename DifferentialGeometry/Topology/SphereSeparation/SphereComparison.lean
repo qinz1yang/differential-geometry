@@ -10,8 +10,6 @@ open ZeroObject
 
 namespace DifferentialGeometry.Topology.SphereSeparation
 
-
-
 private noncomputable def dualHomotopyComponent
     {C D : ChainComplex (ModuleCat ℤ) ℕ} {f g : C ⟶ D}
     (h : _root_.Homotopy f g) (i j : ℕ) :
@@ -127,8 +125,6 @@ noncomputable def dualCochainHomotopyEquiv
     exact (dualCochainHomotopy e.homotopyHomInvId).trans
       (_root_.Homotopy.ofEq (dualCochainMap_id _))
 
-
-
 private noncomputable abbrev comparisonSingularChainComplex (X : TopCat) :
     ChainComplex (ModuleCat ℤ) ℕ :=
   ((AlgebraicTopology.singularChainComplexFunctor (ModuleCat ℤ)).obj
@@ -191,7 +187,6 @@ noncomputable def singularCohomologyIsoOfChainComparison
     singularCohomology X n ≅ (dualCochainComplex C).homology n :=
   (dualCochainHomotopyEquiv comparison).symm.toHomologyIso n
 
-
 noncomputable def singularCohomologyUnitTwoIsoZero :
     singularCohomology (TopCat.of Unit) 2 ≅ 0 :=
   (singularCohomologyIsoOfHomeomorph
@@ -206,8 +201,6 @@ theorem isZero_singularCohomology_two_of_contractible
     ((singularCohomologyIsoOfHomotopyEquiv e 2).symm ≪≫
       singularCohomologyUnitTwoIsoZero)
 
-
-
 noncomputable def sphereTwoPunctureHomeomorph (p : SphereTwo) :
     ({p}ᶜ : Set SphereTwo) ≃ₜ EuclideanSpace ℝ (Fin 2) := by
   letI : Fact (Module.finrank ℝ EuclideanThree = 2 + 1) := ⟨by
@@ -218,7 +211,6 @@ noncomputable def sphereTwoPunctureHomeomorph (p : SphereTwo) :
         ((Homeomorph.setCongr (stereographic'_target (n := 2) p)).trans
           (Homeomorph.Set.univ _)))
 
-
 theorem sphereTwoPuncture_contractible (p : SphereTwo) :
     ContractibleSpace ({p}ᶜ : Set SphereTwo) :=
   (sphereTwoPunctureHomeomorph p).contractibleSpace
@@ -227,8 +219,6 @@ theorem isZero_singularCohomology_sphereTwoPuncture_two (p : SphereTwo) :
     IsZero (singularCohomology (TopCat.of ({p}ᶜ : Set SphereTwo)) 2) := by
   let _ := sphereTwoPuncture_contractible p
   exact isZero_singularCohomology_two_of_contractible _
-
-
 
 noncomputable def singularChainsPUnitHomotopyEquivSingleZero :
     HomotopyEquiv (integerSingularChains (TopCat.of PUnit))
@@ -260,8 +250,6 @@ noncomputable def singularChainsSphereTwoPunctureHomotopyEquivSingleZero
         (ModuleCat.of ℤ ℤ)) := by
   let _ := sphereTwoPuncture_contractible p
   exact singularChainsHomotopyEquivSingleZeroOfContractible _
-
-
 
 def integerDualIntLinearEquiv :
     integerDual (ModuleCat.of ℤ ℤ) ≃ₗ[ℤ] ℤ where

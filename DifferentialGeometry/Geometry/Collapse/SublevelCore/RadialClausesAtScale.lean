@@ -1,15 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.JointWitnessConeRadial
 import DifferentialGeometry.Geometry.Metric.Scaling.RescaleGeometry
 
-/-!
-# Adapters at a fixed scale: LC30's clauses as the core theorems' radial-function inputs
-
-The LC30 output at scale `R` (`exists_scale_eventually_cone_radial_witnesses`) is stated with
-`Metric.infDist x {p}`, a pointwise Lipschitz-difference bound and the gradient bound
-`1 - ε ≤ ‖∇F‖`; the LC51/LC60 core theorems take `|F x - d(p, x)| < e`,
-`LipschitzWith ε (F - d_p)` and `(1 - ε)² ≤ g(∇F, ∇F)` on the shell.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -25,7 +16,6 @@ open DifferentialGeometry.Geometry.Operator
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 
-/-- **LC30's clauses at scale `R` give the core theorems' radial-function inputs.** -/
 theorem core_clauses_of_radial_clauses_at_scale {X : Type*} [m : MetricSpace X]
     [ChartedSpace H X] [IsManifold I ∞ X] (g : SmoothRiemannianMetric I X) {R : ℝ} (hR : 0 < R)
     (p : X) {ε : ℝ≥0} (hε1 : (ε : ℝ) < 1) {e : ℝ} (he1 : e < 1 / 40) {F : X → ℝ}

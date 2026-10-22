@@ -5,26 +5,10 @@ import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 
 set_option autoImplicit false
 
-/-!
-# Pieces of a raw graph presentation
-
-Every piece of a raw graph presentation `G` of a compact carrier is itself a raw graph
-presentation with one component, no torus pairing, and external boundary tori.
-
-The circle fibration of the piece is transported to the component carrier along the
-diffeomorphism from the top open set. The boundary sides of the cut carrier (the left and right
-half-collars of each pairing and the cut external collars) are collected in `G.Side`; each collar
-target is contained in the piece owning its side, because a half-collar source is connected and
-pieces are clopen. Collar targets of distinct sides are disjoint: for different seams or external
-tori this follows from the disjointness of their images in the reconstructed carrier, and for the
-two sides of one seam from the injectivity of the seam. Restricting the collars owned by a piece
-gives its boundary tori, which exhaust the boundary of the component carrier.
--/
-
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Topology
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology
 open scoped Manifold ContDiff Topology
-namespace GC.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 universe u
 
 section OpenRestriction
@@ -113,14 +97,14 @@ def CircleFibration.toComponent {C : CompactCarrier.{u}} (D : C.Components) (i :
   F.ofDiffeomorph (topOpensDiffeomorph (I := C.model) (D.piece i))
 
 theorem halfPoint_eq_self (h : EuclideanHalfSpace 1) {s : ℝ} (hs : 0 ≤ s) (e : s = h.val 0) :
-    halfPoint s hs = h := by
+    halfSpacePoint s hs = h := by
   subst e
   refine Subtype.ext (PiLp.ext fun j => ?_)
   rw [Subsingleton.elim j 0]
   rfl
 
 theorem isPreconnected_halfCollarSource : IsPreconnected halfCollarSource := by
-  let f : ℝ → EuclideanHalfSpace 1 := fun s => halfPoint (max s 0) (le_max_right s 0)
+  let f : ℝ → EuclideanHalfSpace 1 := fun s => halfSpacePoint (max s 0) (le_max_right s 0)
   have hf : Continuous f := Continuous.subtype_mk
     ((PiLp.continuous_toLp 2 _).comp
       (continuous_pi fun _ => continuous_id.max continuous_const)) _
@@ -561,4 +545,4 @@ theorem ofPiece_external (G : RawGraphPresentation W) (i : Fin G.components.coun
     (G.ofPiece i).external = G.pieceBoundaryTori i := rfl
 
 end RawGraphPresentation
-end GC.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

@@ -158,7 +158,6 @@ private theorem chartDensity_prod_eq
     Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq_eq_abs, Real.sqrt_mul hHpos.le]
   ring
 
-
 end
 
 section

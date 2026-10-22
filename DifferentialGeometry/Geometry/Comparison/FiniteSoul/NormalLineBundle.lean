@@ -1,22 +1,5 @@
 import DifferentialGeometry.Topology.Manifold.Quotient
 
-/-!
-# The normal line bundle of a closed curve as a quotient manifold (S-TUBE, D3)
-
-Package CM-S (finite soul), lane CMS-T. Disposition D3 of the finite-soul review: the normal tube
-of a closed geodesic is modelled on the quotient line bundle
-`(ℝ × ℝ) / ((t + 1, h) ∼ (t, σ h))`, `σ ∈ {±1} = ℤˣ` (the period is normalised to `1`).
-
-* `NormalCover σ`: the plane `ℝ × ℝ` with the deck action of `Multiplicative ℤ`,
-  `n • (t, h) = (t + n, σ^n h)`; the action is free, properly discontinuous and smooth.
-* `NormalLineBundle σ`: the orbit space. Its charted space is Mathlib's
-  `MulAction.instChartedSpaceQuotient`, its manifold structure the tree's
-  `MulAction.isManifold_quotient_of_contMDiffConstSMul`, and the projection is a local
-  diffeomorphism (`isLocalDiffeomorph_mk`).
-* `NormalLineBundle.fiberAbs`: the fibre norm `|h|` (well defined since `|σ^n| = 1`); the open
-  `ε`-tube is `{q | fiberAbs q < ε}`; the zero section `t ↦ mk σ t 0`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -26,7 +9,6 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.FiniteSoul
 
-/-- The real number `σ^k` for `σ ∈ ℤˣ`. -/
 def holonomyPow (σ : ℤˣ) (k : ℤ) : ℝ := (((σ ^ k : ℤˣ) : ℤ) : ℝ)
 
 theorem holonomyPow_zero (σ : ℤˣ) : holonomyPow σ 0 = 1 := by
@@ -47,8 +29,6 @@ theorem holonomyPow_mul_self (σ : ℤˣ) (k : ℤ) : holonomyPow σ k * holonom
   have h := abs_holonomyPow σ k
   rcases abs_eq (zero_le_one) |>.mp h with h' | h' <;> rw [h'] <;> norm_num
 
-/-- The cover of the normal line bundle with holonomy `σ`: the plane `ℝ × ℝ` (coordinates
-`(t, h)`) carrying the deck action `n • (t, h) = (t + n, σ^n h)`. -/
 def NormalCover : ℤˣ → Type := fun _ => ℝ × ℝ
 
 namespace NormalCover
@@ -66,13 +46,10 @@ instance : ChartedSpace (ℝ × ℝ) (NormalCover σ) := inferInstanceAs (Charte
 instance (n : WithTop ℕ∞) : IsManifold 𝓘(ℝ, ℝ × ℝ) n (NormalCover σ) :=
   inferInstanceAs (IsManifold 𝓘(ℝ, ℝ × ℝ) n (ℝ × ℝ))
 
-/-- A point of the cover from its coordinates. -/
 def mk (t h : ℝ) : NormalCover σ := (t, h)
 
-/-- The time coordinate. -/
 def time (z : NormalCover σ) : ℝ := (show ℝ × ℝ from z).1
 
-/-- The fibre coordinate. -/
 def fiber (z : NormalCover σ) : ℝ := (show ℝ × ℝ from z).2
 
 instance : SMul (Multiplicative ℤ) (NormalCover σ) where
@@ -154,8 +131,6 @@ instance (n : WithTop ℕ∞) : ContMDiffConstSMul 𝓘(ℝ, ℝ × ℝ) n (Mult
 
 end NormalCover
 
-/-- **The normal line bundle** `(ℝ × ℝ) / ((t + 1, h) ∼ (t, σ h))` of a closed curve with holonomy
-`σ ∈ ℤˣ`, as the orbit space of the deck action on `NormalCover σ`. -/
 abbrev NormalLineBundle (σ : ℤˣ) : Type :=
   MulAction.orbitRel.Quotient (Multiplicative ℤ) (NormalCover σ)
 
@@ -163,10 +138,8 @@ namespace NormalLineBundle
 
 variable (σ : ℤˣ)
 
-/-- The projection of the cover. -/
 def proj : NormalCover σ → NormalLineBundle σ := Quotient.mk _
 
-/-- The class of `(t, h)`. -/
 def mk (t h : ℝ) : NormalLineBundle σ := proj σ (NormalCover.mk σ t h)
 
 theorem proj_smul (n : Multiplicative ℤ) (z : NormalCover σ) : proj σ (n • z) = proj σ z :=
@@ -204,7 +177,6 @@ theorem continuous_proj : Continuous (proj σ) := continuous_quotient_mk'
 theorem continuous_mk : Continuous (fun p : ℝ × ℝ => mk σ p.1 p.2) :=
   (continuous_proj σ).comp (NormalCover.continuous_mk σ)
 
-/-- The projection is a local diffeomorphism of every order. -/
 theorem isLocalDiffeomorph_proj (n : WithTop ℕ∞) :
     IsLocalDiffeomorph 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, ℝ × ℝ) n (proj σ) :=
   MulAction.isLocalDiffeomorph_quotientMk_of_properlyDiscontinuousSMul (n := n) 𝓘(ℝ, ℝ × ℝ)
@@ -212,7 +184,6 @@ theorem isLocalDiffeomorph_proj (n : WithTop ℕ∞) :
 theorem isOpenMap_proj : IsOpenMap (proj σ) :=
   (isLocalDiffeomorph_proj σ 1).isOpenMap
 
-/-- Every class has a representative with time in `[0, 1)`. -/
 theorem exists_mk_eq (q : NormalLineBundle σ) : ∃ t ∈ Ico (0 : ℝ) 1, ∃ h : ℝ, mk σ t h = q := by
   obtain ⟨z, rfl⟩ := proj_surjective σ q
   refine ⟨Int.fract (NormalCover.time σ z), ⟨Int.fract_nonneg _, Int.fract_lt_one _⟩,
@@ -225,7 +196,6 @@ theorem exists_mk_eq (q : NormalLineBundle σ) : ∃ t ∈ Ico (0 : ℝ) 1, ∃ 
   · rw [NormalCover.fiber_mk, NormalCover.time_mk, ← mul_assoc, ← holonomyPow_add, add_neg_cancel,
       holonomyPow_zero, one_mul]
 
-/-- **The fibre norm** `|h|` of the class of `(t, h)`. -/
 def fiberAbs : NormalLineBundle σ → ℝ :=
   Quotient.lift (fun z : NormalCover σ => |NormalCover.fiber σ z|) (by
     intro a b hab
@@ -240,11 +210,9 @@ theorem fiberAbs_proj (z : NormalCover σ) : fiberAbs σ (proj σ z) = |NormalCo
 theorem continuous_fiberAbs : Continuous (fiberAbs σ) :=
   (continuous_abs.comp (NormalCover.continuous_fiber σ)).quotient_lift _
 
-/-- The open `ε`-tube around the zero section. -/
 theorem isOpen_tube (ε : ℝ) : IsOpen {q : NormalLineBundle σ | fiberAbs σ q < ε} :=
   isOpen_lt (continuous_fiberAbs σ) continuous_const
 
-/-- The zero section is compact. -/
 theorem isCompact_zeroSection : IsCompact (range fun t : ℝ => mk σ t 0) := by
   have h : range (fun t : ℝ => mk σ t 0) = (fun t : ℝ => mk σ t 0) '' Icc 0 1 := by
     refine Subset.antisymm ?_ (image_subset_range _ _)
@@ -255,7 +223,6 @@ theorem isCompact_zeroSection : IsCompact (range fun t : ℝ => mk σ t 0) := by
   rw [h]
   exact isCompact_Icc.image ((continuous_mk σ).comp (continuous_id.prodMk continuous_const))
 
-/-- The tube is the image of the strip. -/
 theorem tube_eq_image (ε : ℝ) : {q : NormalLineBundle σ | fiberAbs σ q < ε} =
     (fun p : ℝ × ℝ => mk σ p.1 p.2) '' (Ico 0 1 ×ˢ Ioo (-ε) ε) := by
   ext q
@@ -270,7 +237,6 @@ theorem tube_eq_image (ε : ℝ) : {q : NormalLineBundle σ | fiberAbs σ q < ε
     rw [fiberAbs_mk]
     exact abs_lt.mpr hh
 
-/-- Every neighbourhood of the zero section contains an open tube. -/
 theorem exists_tube_subset {N : Set (NormalLineBundle σ)}
     (hN : N ∈ 𝓝ˢ (range fun t : ℝ => mk σ t 0)) :
     ∃ ε > 0, {q : NormalLineBundle σ | fiberAbs σ q < ε} ⊆ N := by
@@ -291,7 +257,6 @@ theorem exists_tube_subset {N : Set (NormalLineBundle σ)}
   have hhv : h ∈ v := hball (by rwa [Metric.mem_ball, Real.dist_eq, sub_zero])
   exact hUN (huv (show (t, h) ∈ u ×ˢ v from ⟨hu ⟨ht.1, ht.2.le⟩, hhv⟩))
 
-/-- Two points of the strip `[0, 1) × ℝ` with the same class are equal. -/
 theorem eq_of_mk_eq_of_mem_Ico {t h t' h' : ℝ} (ht : t ∈ Ico (0 : ℝ) 1) (ht' : t' ∈ Ico (0 : ℝ) 1)
     (heq : mk σ t h = mk σ t' h') : t = t' ∧ h = h' := by
   obtain ⟨n, h1, h2⟩ := mk_eq_mk_iff.mp heq

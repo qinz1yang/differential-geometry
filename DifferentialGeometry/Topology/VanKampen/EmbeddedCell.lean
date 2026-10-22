@@ -18,7 +18,6 @@ namespace DifferentialGeometry.Topology.ThreeManifold
 
 open DifferentialGeometry.Topology
 
-
 instance cellInteriorNonempty (n : ℕ) : Nonempty (CellInterior n) :=
   ⟨⟨0, by simp⟩⟩
 
@@ -28,16 +27,13 @@ noncomputable instance cellInteriorChartedSpace (n : ℕ) :
     (EuclideanSpace ℝ (Fin n)) _ (CellInterior n) _ (cellInteriorNonempty n)
     Subtype.val (isOpen_lt continuous_norm continuous_const).isOpenEmbedding_subtypeVal
 
-
 def embeddedCellInteriorImage {M : Type u}
     (c : ClosedCell 3 → M) : Set M :=
   c '' Set.range (cellInteriorInclusion 3)
 
-
 def embeddedCellInteriorMap {M : Type u}
     (c : ClosedCell 3 → M) : CellInterior 3 → M :=
   c ∘ cellInteriorInclusion 3
-
 
 theorem range_embeddedCellInteriorMap {M : Type u}
     (c : ClosedCell 3 → M) :
@@ -77,11 +73,9 @@ theorem isOpen_embeddedCellInteriorImage_of_isSmoothEmbedding
     IsOpen (embeddedCellInteriorImage c) :=
   isOpen_embeddedCellInteriorImage_of_isImmersion c hsmooth.isImmersion
 
-
 def embeddedCellComplement {M : Type u}
     (c : ClosedCell 3 → M) : Set M :=
   (embeddedCellInteriorImage c)ᶜ
-
 
 def embeddedCellBoundaryMap {M : Type u}
     (c : ClosedCell 3 → M) (hc : Function.Injective c) :
@@ -97,13 +91,11 @@ def embeddedCellBoundaryMap {M : Type u}
     rw [hval, b.2] at this
     exact (lt_irrefl (1 : ℝ)) this⟩
 
-
 theorem continuous_embeddedCellBoundaryMap {M : Type u} [TopologicalSpace M]
     (c : ClosedCell 3 → M) (hc : Function.Injective c) (hcont : Continuous c) :
     Continuous (embeddedCellBoundaryMap c hc) := by
   apply Continuous.subtype_mk
   exact hcont.comp (continuous_cellBoundaryInclusion 3)
-
 
 theorem embeddedCellComplement_union_range {M : Type u}
     (c : ClosedCell 3 → M) :
@@ -114,7 +106,6 @@ theorem embeddedCellComplement_union_range {M : Type u}
   · rcases hy with ⟨d, hd, rfl⟩
     exact Or.inr ⟨d, rfl⟩
   · exact Or.inl hy
-
 
 theorem cellBoundary_of_image_mem_embeddedCellComplement {M : Type u}
     (c : ClosedCell 3 → M) (d : ClosedCell 3)
@@ -128,7 +119,6 @@ theorem cellBoundary_of_image_mem_embeddedCellComplement {M : Type u}
     le_antisymm d.2 (le_of_not_gt hnot)
   exact ⟨⟨d, hEq⟩, by ext; rfl⟩
 
-
 noncomputable def cellAdjunctionHomeomorphOfEmbeddedCell
     {M : Type u} [TopologicalSpace M] [T2Space M]
     (c : ClosedCell 3 → M) (hc : Function.Injective c) (hcont : Continuous c)
@@ -139,7 +129,6 @@ noncomputable def cellAdjunctionHomeomorphOfEmbeddedCell
       (cellBoundary_of_image_mem_embeddedCellComplement c) hopen.isClosed_compl).trans
     ((Homeomorph.setCongr (embeddedCellComplement_union_range c)).trans
       (Homeomorph.Set.univ M))
-
 
 theorem cellAdjunctionHomeomorphOfEmbeddedCell_lower
     {M : Type u} [TopologicalSpace M] [T2Space M]
@@ -238,12 +227,10 @@ theorem pathConnectedSpace_embeddedCellComplement
     connectedSpace_embeddedCellComplement c hc hcont hopen
   exact PathConnectedSpace.of_locallyPathConnectedSpace
 
-
 noncomputable def embeddedCellComplementInclusion
     {M : Type u} [TopologicalSpace M] (c : ClosedCell 3 → M) :
     C(embeddedCellComplement c, M) :=
   ⟨Subtype.val, continuous_subtype_val⟩
-
 
 theorem fundamentalGroup_embeddedCellComplementInclusion_bijective
     {M : Type u} [TopologicalSpace M] [T2Space M]
@@ -331,7 +318,6 @@ noncomputable def fundamentalGroupEmbeddedCellComplementEquivOfImmersion
   fundamentalGroupEmbeddedCellComplementEquivOfConnected c hc hcont
     (isOpen_embeddedCellInteriorImage_of_isImmersion c himm) x
 
-
 noncomputable def fundamentalGroupEmbeddedCellComplementEquivOfSmoothEmbedding
     {M : Type u} [TopologicalSpace M] [T2Space M] [ConnectedSpace M]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
@@ -343,7 +329,6 @@ noncomputable def fundamentalGroupEmbeddedCellComplementEquivOfSmoothEmbedding
     FundamentalGroup (embeddedCellComplement c) x ≃* FundamentalGroup M (x : M) :=
   fundamentalGroupEmbeddedCellComplementEquivOfImmersion c hc hcont hsmooth.isImmersion x
 
-
 theorem fundamentalGroupEmbeddedCellComplementEquivOfConnected_toMonoidHom
     {M : Type u} [TopologicalSpace M] [T2Space M] [ConnectedSpace M]
     (c : ClosedCell 3 → M) (hc : Function.Injective c) (hcont : Continuous c)
@@ -353,7 +338,6 @@ theorem fundamentalGroupEmbeddedCellComplementEquivOfConnected_toMonoidHom
       FundamentalGroup (embeddedCellComplement c) x →* FundamentalGroup M (x : M)) =
       FundamentalGroup.map (embeddedCellComplementInclusion c) x := by
   rfl
-
 
 theorem fundamentalGroupEmbeddedCellComplementEquivOfLocalHomeomorph_toMonoidHom
     {M : Type u} [TopologicalSpace M] [T2Space M] [ConnectedSpace M]
@@ -365,7 +349,6 @@ theorem fundamentalGroupEmbeddedCellComplementEquivOfLocalHomeomorph_toMonoidHom
       FundamentalGroup (embeddedCellComplement c) x →* FundamentalGroup M (x : M)) =
       FundamentalGroup.map (embeddedCellComplementInclusion c) x := by
   rfl
-
 
 theorem fundamentalGroupEmbeddedCellComplementEquivOfImmersion_toMonoidHom
     {M : Type u} [TopologicalSpace M] [T2Space M] [ConnectedSpace M]
@@ -380,7 +363,6 @@ theorem fundamentalGroupEmbeddedCellComplementEquivOfImmersion_toMonoidHom
       FundamentalGroup (embeddedCellComplement c) x →* FundamentalGroup M (x : M)) =
       FundamentalGroup.map (embeddedCellComplementInclusion c) x := by
   rfl
-
 
 theorem fundamentalGroupEmbeddedCellComplementEquivOfSmoothEmbedding_toMonoidHom
     {M : Type u} [TopologicalSpace M] [T2Space M] [ConnectedSpace M]

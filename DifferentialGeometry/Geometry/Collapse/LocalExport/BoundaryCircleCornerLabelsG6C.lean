@@ -2,26 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryGeometricExpor
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleBaseFacesBCF
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryDiskRimFibreOF1
 
-/-!
-# G6c labels: the label set of a circle-base point, uniqueness, count and independence
-
-Lane O-G6C, group G1 (review 77 R9 / D77-2; draft 80 D80-8: ONE local witness carries the corner
-data and the completeness clause). The label set at `y` is `circleLabelsAt_G6C Kc y`, ALL labels
-whose actual face contains the whole circle fibre of `y`; label completeness (R9) is then true by
-construction. On it:
-
-* (i) `circleFibre_nonempty_G6C`, `circleFibre_subset_remainder_G6C`: at a point of the ACTUAL
-  circle-base image `f₁(R_c)` the whole fibre is non-empty and lies in `R_c`;
-* (ii) `horizontalLabel_unique_G6C`: at most one horizontal label (zero face / cusp front / new
-  slim end) contains a non-empty fibre inside `M₂` (`edgeFaceSet_disjoint_inter_M₂_BCF`);
-* (iii) `horizontal_card_le_one_G6C`, `vertical_card_le_one_G6C`, `card_circleLabelsAt_le_two_G6C`;
-  independence `circleFaceFuns_surjective_G6C`: the descended face functions
-  `circleFaceFun_G6C er` (`h_ℓ ∘ π₁`, `τ − 4Δ`, functions on the ambient base space; on the actual
-  v2 slot `f₁ = E`, so `φ ∘ f₁ = h_ℓ ∘ f₂`, `T − 4Δ`) have jointly surjective differentials
-  through `f₁` at every corner point (`er.transverse`);
-* wrappers on the actual image (`…_of_mem_image_G6C`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -29,8 +9,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -58,15 +38,12 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
   {Kj : ℕ} {Ξ Sg eg c cw : Fin 3 → ℝ} {bcut bder κ : ℝ}
   {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ} {Bs : BoundaryGaf02BasesV2 C}
 
-/-- **The labels at a circle-base point** (R9, D80-8): every label whose ACTUAL face contains the
-whole circle fibre of `y`. -/
 def circleLabelsAt_G6C (Kc : BoundaryCompactSlimChoiceV2 Bs)
     (y : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)) :
     Finset (CircleFaceLabel74 Kc) := by
   classical
   exact Finset.univ.filter fun f => Bs.fibre 0 y ⊆ circleFaceSet74 Kc f
 
-/-- Label completeness by construction. -/
 theorem mem_circleLabelsAt_G6C {Kc : BoundaryCompactSlimChoiceV2 Bs}
     {y : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)}
     {f : CircleFaceLabel74 Kc} :
@@ -76,7 +53,6 @@ theorem mem_circleLabelsAt_G6C {Kc : BoundaryCompactSlimChoiceV2 Bs}
   rw [Finset.mem_filter]
   exact ⟨fun h => h.2, fun h => ⟨Finset.mem_univ f, h⟩⟩
 
-/-- **(i) The whole fibre at a point of the actual circle-base image is non-empty.** -/
 theorem circleFibre_nonempty_G6C {Kc : BoundaryCompactSlimChoiceV2 Bs}
     (hrem : Kc.remainder ⊆ Bs.source 0)
     {y : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)}
@@ -84,8 +60,6 @@ theorem circleFibre_nonempty_G6C {Kc : BoundaryCompactSlimChoiceV2 Bs}
   obtain ⟨p, hp, rfl⟩ := hy
   exact ⟨p, hrem hp, rfl⟩
 
-/-- **(i') The whole fibre at a point of the actual circle-base image lies in `R_c`** (saturation of
-`R_c`, G6). -/
 theorem circleFibre_subset_remainder_G6C {Kc : BoundaryCompactSlimChoiceV2 Bs}
     (hsat : Kc.remainder = Bs.source 0 ∩ C.stageMap 0 ⁻¹' (C.stageMap 0 '' Kc.remainder))
     {y : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)}
@@ -98,14 +72,12 @@ theorem circleFibre_subset_remainder_G6C {Kc : BoundaryCompactSlimChoiceV2 Bs}
   rw [hqy]
   exact hy
 
-/-- The whole fibre at a point of the actual circle-base image lies in `M₂`. -/
 theorem circleFibre_subset_M₂_G6C {Kc : BoundaryCompactSlimChoiceV2 Bs}
     (hsat : Kc.remainder = Bs.source 0 ∩ C.stageMap 0 ⁻¹' (C.stageMap 0 '' Kc.remainder))
     {y : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)}
     (hy : y ∈ C.stageMap 0 '' Kc.remainder) : Bs.fibre 0 y ⊆ Kc.M₂ :=
   (circleFibre_subset_remainder_G6C hsat hy).trans sdiff_subset
 
-/-- **(iii) At most one vertical label** (the vertical label type is `Unit`). -/
 theorem vertical_card_le_one_G6C (Kc : BoundaryCompactSlimChoiceV2 Bs)
     (y : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)) :
     ((circleLabelsAt_G6C Kc y).filter fun f => f.isRight).card ≤ 1 := by
@@ -116,8 +88,6 @@ theorem vertical_card_le_one_G6C (Kc : BoundaryCompactSlimChoiceV2 Bs)
   · simp at hb
   · rfl
 
-/-- **(iii) Count from uniqueness**: if at most one horizontal label is present, there are at most
-two labels. -/
 theorem card_le_two_of_horizontal_unique_G6C (Kc : BoundaryCompactSlimChoiceV2 Bs)
     {y : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)}
     (huniq : ∀ ℓ₁ ℓ₂ : Kc.EdgeFaceLabel_BIFc, Bs.fibre 0 y ⊆ Kc.edgeFaceSet_BIFc ℓ₁ →
@@ -157,8 +127,6 @@ namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-/-- **(ii) At most one horizontal label**: two horizontal labels whose faces contain the same
-non-empty whole fibre inside `M₂` are equal. -/
 theorem horizontalLabel_unique_G6C {Bs : BoundaryGaf02BasesV2 C.toChain}
     (Z : BoundaryActualZeroDomains_BIFc C.toChain Bs) {rd : ℝ} (hrd : 0 < rd)
     (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
@@ -173,7 +141,6 @@ theorem horizontalLabel_unique_G6C {Bs : BoundaryGaf02BasesV2 C.toChain}
   exact Set.disjoint_left.mp (C.edgeFaceSet_disjoint_inter_M₂_BCF Z hrd hrd4 hrdc hprem hθ Kc ℓ₁ ℓ₂
     hne') ⟨h₁ hp, hM hp⟩ ⟨h₂ hp, hM hp⟩
 
-/-- **(ii) on the actual image**: at a point of `f₁(R_c)` at most one horizontal label. -/
 theorem horizontalLabel_unique_of_mem_image_G6C {Bs : BoundaryGaf02BasesV2 C.toChain}
     (Z : BoundaryActualZeroDomains_BIFc C.toChain Bs) {rd : ℝ} (hrd : 0 < rd)
     (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
@@ -188,8 +155,6 @@ theorem horizontalLabel_unique_of_mem_image_G6C {Bs : BoundaryGaf02BasesV2 C.toC
   C.horizontalLabel_unique_G6C Z hrd hrd4 hrdc hprem hθ Kc (circleFibre_nonempty_G6C hrem hy)
     (circleFibre_subset_M₂_G6C hsat hy) h₁ h₂
 
-/-- **(iii) on the actual image**: at a point of `f₁(R_c)`, at most one horizontal label, at most
-one vertical label, at most two labels. -/
 theorem card_circleLabelsAt_le_two_G6C {Bs : BoundaryGaf02BasesV2 C.toChain}
     (Z : BoundaryActualZeroDomains_BIFc C.toChain Bs) {rd : ℝ} (hrd : 0 < rd)
     (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
@@ -206,16 +171,12 @@ theorem card_circleLabelsAt_le_two_G6C {Bs : BoundaryGaf02BasesV2 C.toChain}
     C.horizontalLabel_unique_of_mem_image_G6C Z hrd hrd4 hrdc hprem hθ Kc hrem hsat hy h₁ h₂
   exact ⟨hH, vertical_card_le_one_G6C Kc y, h2⟩
 
-/-- **The descended face functions of the circle base** (on the ambient base space): a horizontal
-label `ℓ` gives `h_ℓ ∘ π₁` (`π₁` = the stage-`1` projection of the actual v2 slot), the vertical
-label gives `τ − 4Δ` with `τ = heightCoord / scaleMarker`. -/
 def circleFaceFun_G6C {Bs : BoundaryGaf02BasesV2 C.toChain} {Kc : BoundaryCompactSlimChoiceV2 Bs}
     (er : BoundaryRelativeEdgeRestrictionV2 Kc) :
     CircleFaceLabel74 Kc → BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) → ℝ
   | .inl ℓ => fun x => er.faceFun ℓ ((actualSlotsV2_BAUGD S).stageProj 1 x)
   | .inr _ => fun x => S.heightCoord_BIF x / S.scaleMarker_BIF x - 4 * Δ
 
-/-- Through `f₁ = E` a horizontal face function is `h_ℓ ∘ f₂`. -/
 theorem circleFaceFun_inl_comp_G6C {Bs : BoundaryGaf02BasesV2 C.toChain}
     {Kc : BoundaryCompactSlimChoiceV2 Bs} (er : BoundaryRelativeEdgeRestrictionV2 Kc)
     (ℓ : Kc.EdgeFaceLabel_BIFc) :
@@ -225,7 +186,6 @@ theorem circleFaceFun_inl_comp_G6C {Bs : BoundaryGaf02BasesV2 C.toChain}
   rw [C.toChain.stageMap_zero_eq_E_OF1]
   rfl
 
-/-- Through `f₁ = E` the vertical face function is `T − 4Δ`. -/
 theorem circleFaceFun_inr_comp_G6C {Bs : BoundaryGaf02BasesV2 C.toChain}
     {Kc : BoundaryCompactSlimChoiceV2 Bs} (er : BoundaryRelativeEdgeRestrictionV2 Kc) (u : Unit) :
     (fun q => C.circleFaceFun_G6C er (Sum.inr u) (C.toChain.stageMap 0 q)) =
@@ -234,9 +194,6 @@ theorem circleFaceFun_inr_comp_G6C {Bs : BoundaryGaf02BasesV2 C.toChain}
   rw [C.toChain.stageMap_zero_eq_E_OF1]
   rfl
 
-/-- **(iii) Independence at a corner**: at a point of `X₂` on the vertical level `T = 4Δ` where the
-horizontal label `ℓ` is active, the descended face functions of any label set `L ⊆ {ℓ, vertical}`
-have jointly surjective differentials through `f₁` (`er.transverse`). -/
 theorem circleFaceFuns_surjective_G6C {Bs : BoundaryGaf02BasesV2 C.toChain}
     {Kc : BoundaryCompactSlimChoiceV2 Bs} (er : BoundaryRelativeEdgeRestrictionV2 Kc)
     {ℓ : Kc.EdgeFaceLabel_BIFc} {L : Finset (CircleFaceLabel74 Kc)}

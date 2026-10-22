@@ -1,16 +1,6 @@
 import DifferentialGeometry.Topology.Manifold.OpenEmbedding
 import DifferentialGeometry.Topology.Manifold.OpenSubtype
 
-/-!
-# FC39 GROUP G, RIMBOX (sheet §3 K7): a partial diffeomorphism from an injective immersion
-
-Lane FC39-G-RIMBOX. Between manifolds over boundaryless models of the same finite dimension, a map
-that is smooth, injective and immersive on an open set `Ω` is a partial diffeomorphism with source
-`Ω` and target `f '' Ω` (`exists_partialDiffeomorph_of_injOn_immersion_GRIM`; the inverse function
-theorem on `Ω` through `exists_diffeomorph_onto_range_of_injective_immersion`). This turns the rim
-parametrization (`rimParam_props_GRIM`) into the rim chart.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -18,7 +8,7 @@ noncomputable section
 open Set Function
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 variable {E F H H' M N : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -29,7 +19,6 @@ variable {E F H H' M N : Type*}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [TopologicalSpace N] [ChartedSpace H' N] [IsManifold J ∞ N]
 
-/-- **A partial diffeomorphism from an injective immersion on an open set.** -/
 theorem exists_partialDiffeomorph_of_injOn_immersion_GRIM [Nonempty M] (f : M → N) {Ω : Set M}
     (hΩ : IsOpen Ω) (hf : ContMDiffOn I J ∞ f Ω) (hinj : InjOn f Ω)
     (himm : ∀ x ∈ Ω, Injective (mfderiv I J f x))
@@ -89,4 +78,4 @@ theorem exists_partialDiffeomorph_of_injOn_immersion_GRIM [Nonempty M] (f : M �
                 exact hg z z.2
               exact (contMDiffAt_subtype_iff.mp hsub).contMDiffWithinAt }, rfl, hVeq, fun _ => rfl⟩
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

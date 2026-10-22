@@ -3,17 +3,15 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Shri
 import DifferentialGeometry.Geometry.Metric.Pullback.CovariantDerivative
 import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Self
 
-
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle _root_.Manifold Set
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Tensor0SBundle
 open scoped _root_.Manifold ContDiff
-
 
 theorem strongNeckBackground_tensor02CovDeriv_eq
     (epsilon s t : ℝ)
@@ -24,7 +22,6 @@ theorem strongNeckBackground_tensor02CovDeriv_eq
   exact shrinkingCylinder_open_tensor02CovDeriv_eq (min s 0) (min t 0)
     ((min_le_right s 0).trans_lt zero_lt_one)
     ((min_le_right t 0).trans_lt zero_lt_one) (spatialNeckBuffer epsilon) A a
-
 
 theorem strongNeckBackground_backward_forward_covNorm_le
     (epsilon theta s : ℝ) (htheta : theta ∈ Icc (1 : ℝ) 3)
@@ -57,7 +54,6 @@ theorem strongNeckBackground_backward_forward_covNorm_le
     (show (1 : ℝ) ≤ 3 by norm_num) hpoint'
     (tensor02CovDeriv A (strongNeckBackgroundMetric epsilon (1 - theta)) a x)
 
-
 theorem strongNeckBackground_metric_tensor_parallel
     (epsilon s : ℝ) (a : ℕ) :
     tensor02CovDeriv (metricTensorField (strongNeckBackgroundMetric epsilon 0))
@@ -66,4 +62,4 @@ theorem strongNeckBackground_metric_tensor_parallel
     ← metricCovDeriv_eq_covDerivOfField]
   exact covDeriv_self_succ _ a
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

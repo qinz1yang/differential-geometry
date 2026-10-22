@@ -8,7 +8,7 @@ noncomputable section
 open Set Filter Manifold MeasureTheory
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -117,4 +117,4 @@ theorem OrientedThreeStage.IncomingSlab.TerminalLimitMetric.eventually_ambient_e
     _ = riemannianEDistOf L.metric x y + ENNReal.ofReal η := by
       rw [ENNReal.ofReal_add hD hη.le, hDeq]
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

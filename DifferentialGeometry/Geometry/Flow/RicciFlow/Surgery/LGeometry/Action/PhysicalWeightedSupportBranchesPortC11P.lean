@@ -1,40 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.PhysicalWeightedLocalizedBarrier
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.PhysicalWeightedLocalizedBarrierPortC11P
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.StageSolution
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.AbsoluteContinuity
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Distance.Laplacian
 import DifferentialGeometry.Geometry.Comparison.DistanceFamily
 import DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier
-
-/-!
-# S-CH11-FIX9 port of astra `PhysicalWeightedSupportBranches`（`PortC11P`）
-
-来源：donor `PhysicalWeightedSupportBranches.lean`（Jui-Hui `chapter11-astra` @ `a73e4bdbfd`）。
-donor 文本在本树 elaboration 失败。本 port 只有 elaboration 层面修补
-（no statement / definition / proof idea altered；不加 `set_option`）：
-* 4 个定理陈述里 `let actualWeighted … := fun s y => phi (…) * (… + 2 * r * √(T - s))` 的值
-  与下一行 `riemannianEDistOf g O q < …`（缩进 6 > `let` 的列）相连：本树 parser 把后者当成
-  括号项的 application 实参，`let` 吞掉整个后续陈述，随后在 `:= by` 处报
-  `expected ';' or line break`。每处在值末尾补 `;` 断开（项完全相同）；
-* `hdistCont`：`(ENNReal.continuousAt_toReal hfinG).comp hmetricCont` 的 `f` 被一阶近似统一成
-  `riemannianEDistOf (…) O`（只含 `q`），而 `hmetricCont` 是 `(t0, q)` 处的联合连续性 →
-  显式 `ContinuousAt.comp (g := ENNReal.toReal) (f := fun z => riemannianEDistOf (…) O z.2)
-  (x := (t0, q))`，先 `have hcomp : ContinuousAt (fun z => (…).toReal) (t0, q)`（`∘` 与 lambda
-  defeq）再 `simpa only [hGmetric] using hcomp`；
-* `hZslice`：`(hAslice y hy).add contMDiffAt_const` 的常数是 `2 * r * √(T - (y, t0).2)`（含 `y`
-  的项，高阶模式统一不了）→ 显式 `(c := 2 * r * Real.sqrt (T - t0))`；
-* `hZgrad` 的 `MDiffAt (T% …)`：本树 `T%` elaborator 找不到 `(H.stage first).Carrier` 的 model with
-  corners → 写成展开式 `MDifferentiableAt ThreeModel ThreeModel.tangent (fun y => ⟨y, …⟩) q`
-  （同 FIX8 `PhysicalWeightedLocalizedBarrier`）；
-* `add_le_add_right hcostle c` 在本树把加项放左边（左右约定相反）→ `add_le_add hcostle le_rfl`；
-* `hsqrt`：`simpa only [hroot] using hs.sqrt …` 里的 `id` 不被 simp 处理 →
-  `simp only [id_eq] at h; rw [hroot] at h; exact h`；
-* `hcoefficient`：`field_simp` 在本树已关掉目标，随后的 `ring` 报 `No goals` → 删去；
-* 末尾 `rw [hWcontact, hdcontact] at hWheat`：`change` 后 `hWheat` 里的 `W (q, t0)` 是 let 变量
-  `W` 的应用，而 `hWcontact` 的 LHS 是展开后的 lambda → 先 `have hWc : W (q, t0) = … := hWcontact`
-  （defeq）再 `rw [hWc, hdcontact]`。
-
-原路径 `PhysicalWeightedSupportBranches` 是只 import 本文件的 re-export shim。
--/
 
 set_option autoImplicit false
 noncomputable section
@@ -44,14 +13,12 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman
 open scoped Manifold ContDiff Topology BigOperators
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 universe u
 
-/-- One geometric branch proof for a positive core fraction whose open core
-lies in the cutoff plateau. The original curve, cost and physical jets are fixed. -/
 private theorem exists_weighted_physical_history_support_at_core_fraction
     (A Lambda theta : ℝ) (hA : 1 ≤ A) (hLambda : 0 ≤ Lambda)
     (htheta : 0 < theta)
@@ -322,9 +289,6 @@ private theorem exists_weighted_physical_history_support_at_core_fraction
     rw [hWc, hdcontact] at hWheat
     exact hWheat
 
-/-- Positive shifted action pays the weighted-support positivity gate on the same
-actual compact history stage. Both geometric branches keep the original curve,
-physical metric and cost support. -/
 theorem exists_weighted_physical_history_support_of_seed_ricci_of_shifted_pos
     (A Lambda : ℝ) (hA : 1 ≤ A) (hLambda : 0 ≤ Lambda)
     (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
@@ -421,9 +385,6 @@ theorem exists_weighted_physical_history_support_of_seed_ricci_of_shifted_pos
       16 * DifferentialGeometry.Analysis.CutoffProfile.derivBound ^ 2 + Lambda / 4 by ring,
     show (1 / 4 : ℝ) * r = r / 4 by ring] using hcore
 
-/-- The actual compact history stage pays the distance-support prerequisites.
-The near-core case uses a genuine constant-cutoff neighborhood, and the other
-case uses the produced distance support on the same physical slice. -/
 theorem exists_weighted_physical_history_support_of_seed_ricci
     (A Lambda : ℝ) (hA : 1 ≤ A) (hLambda : 0 ≤ Lambda)
     (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
@@ -510,8 +471,6 @@ theorem exists_weighted_physical_history_support_of_seed_ricci
     U F hU hqU hF hcontact hcost hupper hgradient hclock epsilon htrace
     r hr htime hLr O hRic hinside hmin
 
-/-- The same physical weighted support through the half seed clock, using the
-actual r/40 Ricci core and the original positive shifted action. -/
 theorem exists_weighted_physical_history_support_on_half_seed_clock
     (A Lambda : ℝ) (hA : 1 ≤ A) (hLambda : 0 ≤ Lambda)
     (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
@@ -604,4 +563,4 @@ theorem exists_weighted_physical_history_support_on_half_seed_clock
       160 * DifferentialGeometry.Analysis.CutoffProfile.derivBound ^ 2 + Lambda / 40 by ring,
     show (1 / 40 : ℝ) * r = r / 40 by ring] using hcore
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

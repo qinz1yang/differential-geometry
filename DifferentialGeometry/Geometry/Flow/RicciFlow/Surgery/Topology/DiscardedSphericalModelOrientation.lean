@@ -7,7 +7,7 @@ open Set Manifold
 open DifferentialGeometry.Topology
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.SmoothCutCapTransition
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.SmoothCutCapTransition
 
 universe u
 variable {P Q D N : OrientedThreeStage.{u}} (E : SmoothCutCapTransition P Q D N)
@@ -74,4 +74,4 @@ theorem exists_oriented_discardedCap_model_collar_of_spherical_diffeomorph
   · intro q hq
     exact congrArg τ (hpc q hq)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.SmoothCutCapTransition
+end DifferentialGeometry.RicciFlow.Surgery.Topology.SmoothCutCapTransition

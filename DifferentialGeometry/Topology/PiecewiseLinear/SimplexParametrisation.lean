@@ -1,21 +1,5 @@
 import DifferentialGeometry.Topology.PiecewiseLinear.Orientation
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Background
-/-!
-# Affine parametrisations of 3-simplices and flattened bipyramids
-
-Steps A3 and A4 of route A' in
-`docs/geometrization/handoffs/20261003-survey-r05-orientation-bridge.md`.
-
-`simplexParam r hS : ThreeSpace →ᵃ[ℝ] E` sends `0, e₀, e₁, e₂` to the vertices of a 3-simplex `S`
-listed in the order `r`. It is injective when `S` is a face of a complex and maps the open standard
-simplex `openStdSimplex3` into `openSimplex S`.
-
-`exists_bipyramid` handles two 3-simplices `S ≠ S'` on a common 2-face `T`. On a convex open box
-`W` it builds an injective continuous map `Φ : ThreeSpace → E` into `K.space`, folding the plane
-`y 2 = 0` onto `T`, equal to `simplexParam ∘ A` above that plane and to `simplexParam ∘ A'` below
-it, for affine automorphisms `A`, `A'` whose determinant signs `detSign` cancel the boundary
-coefficients of `S` and `S'` along `T`, as in `affineSimplexOrientationSign_pair_cancel`.
--/
 
 set_option autoImplicit false
 
@@ -23,7 +7,7 @@ open Set Filter Topology
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology (ThreeSpace)
+open DifferentialGeometry.RicciFlow.Surgery.Topology (ThreeSpace)
 
 variable {E : Type*}
 

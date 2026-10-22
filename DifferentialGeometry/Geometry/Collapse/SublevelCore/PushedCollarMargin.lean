@@ -1,23 +1,6 @@
 import DifferentialGeometry.Geometry.Geodesic.Convergence.BufferedMinimizingLimit
 import DifferentialGeometry.Geometry.Metric.Convergence.Metric.MovingPairingLimit
 
-/-!
-# LC51, first half: the pushed collar field keeps its margin on one source tail
-
-Setting of LC50 (master207A, A:22511): a complete limit `(N, g)`, an open `U ⊇ closedBall(n, 10)`,
-actual embeddings `j i : U → M i` with source `U`, pullbacks `hSeq i = (j i)^* (gSeq i)` converging
-to `g|U` in `C¹` on every compact subset of `U`. For a compact collar `C ⊆ B(n, 3) \ {n}` carrying
-a continuous field `V` with `|V| ≤ B` and `g(V, v) ≤ -2α` for every inward unit minimizing direction
-`v` (the output of LC49), LC51 (A:22607) asserts that on one tail the pushed fields
-`Z_i = d(j i) V` satisfy `|Z_i| ≤ 2B` and `g_i(Z_i, w) ≤ -α` for EVERY inward unit minimizing
-direction `w` at `j i q` towards `j i n`, uniformly in `q ∈ C`.
-
-The proof is the blueprint's: the norm bound is uniform `C⁰` convergence; the margin is proved by
-contradiction, extracting bad indices, applying LC50 (`exists_subseq_inward_direction_limit`) to
-the bad subsequence, and passing to the limit in the moving pairing
-`g_i(Z_i, w_i) = h_i(V, (d j_i)⁻¹ w_i)`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -48,7 +31,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [∀ i, IsContinuousRiemannianBundle E (fun x : M i => TangentSpace I x)]
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-/-- The differential of a partial diffeomorphism undoes the differential of its inverse. -/
 theorem mfderiv_apply_mfderiv_symm_of_mem_target {X Y : Type*} [TopologicalSpace X]
     [ChartedSpace H X] [TopologicalSpace Y] [ChartedSpace H Y]
     (j : PartialDiffeomorph I I X Y ∞) {y : Y} (hy : y ∈ j.target)
@@ -65,7 +47,6 @@ theorem mfderiv_apply_mfderiv_symm_of_mem_target {X Y : Type*} [TopologicalSpace
   exact hc.symm.trans hh
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-/-- `C¹` convergence on every compact set gives `C⁰` convergence on every compact set. -/
 theorem metricCPConvergenceOn_zero_of_one {X : Type*} [TopologicalSpace X] [ChartedSpace H X]
     [IsManifold I ∞ X] [T2Space X] {hSeq : ℕ → SmoothRiemannianMetric I X}
     {hInf : SmoothRiemannianMetric I X} {D : Set X} (hD : IsCompact D)
@@ -79,11 +60,6 @@ theorem metricCPConvergenceOn_zero_of_one {X : Type*} [TopologicalSpace X] [Char
   intro a ha x hx
   exact (derivNorm_le_sup hD (by omega : a ≤ 1) (hSeq i) hInf hInf hx).trans (hi0 i hi).le
 
-/-- **LC51, first half** (master207A, A:22607), on the actual LC50 data. For a compact collar
-`C ⊆ B(n, 3) \ {n}` with a continuous field `V`, `|V|_g ≤ B` and `g(V, v) ≤ -2α` against every
-inward unit minimizing direction (LC49's output), the pushed fields `d(j i) V` satisfy, on ONE
-tail and uniformly in `q ∈ C`, `|d(j i) V|_{g_i} ≤ 2B` and `g_i(d(j i) V, w) ≤ -α` for EVERY
-inward unit minimizing direction `w` from `j i q` to `j i n`. -/
 theorem eventually_pushed_field_collar_margin
     (g : SmoothRiemannianMetric I N) (hNorm : IsMetricNorm g)
     (U : TopologicalSpace.Opens N) (n : U)

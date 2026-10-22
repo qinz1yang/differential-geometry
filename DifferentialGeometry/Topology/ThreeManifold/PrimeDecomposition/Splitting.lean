@@ -7,16 +7,6 @@ import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.OppositeSumOrien
 import DifferentialGeometry.Topology.Manifold.DiffeomorphOrientationDichotomy
 import DifferentialGeometry.Compat.Ch567.Topology.ThreeManifold.ConnectedSum.OppositeSumOrientation
 
-/-!
-# Nontrivial splittings of non-prime closed oriented 3-manifolds
-
-A diffeomorphism between connected closed oriented 3-manifolds is oriented either for the given
-orientation of the target or for its opposite.  A non-prime connected closed oriented 3-manifold is
-an oriented connected sum of two factors, each with nontrivial fundamental group; nontriviality
-comes from the smooth Poincaré conjecture, and orientations are fixed by passing to opposite
-factors when necessary.
--/
-
 set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology
@@ -50,13 +40,13 @@ private theorem nontrivial_fundamentalGroup_of_not_diffeomorph_sphere
   exact h ⟨f.trans standardThreeSphereLiftDiffeomorph⟩
 
 theorem exists_nontrivial_splitting_of_not_isPrime
-    (M : ConnectedClosedOrientedManifold.{u} 3) (h : ¬ GC.Endpoint.IsPrime M) :
+    (M : ConnectedClosedOrientedManifold.{u} 3) (h : ¬ DifferentialGeometry.Topology.ThreeManifold.IsPrime M) :
     ∃ A B : ConnectedClosedOrientedManifold.{u} 3,
       Nonempty (ClosedOrientedManifold.OrientedDiffeomorph
         (connectedSum A B).toClosedOrientedManifold M.toClosedOrientedManifold) ∧
       Nontrivial (FundamentalGroup A.Carrier (chosenPoint A)) ∧
       Nontrivial (FundamentalGroup B.Carrier (chosenPoint B)) := by
-  unfold GC.Endpoint.IsPrime at h
+  unfold DifferentialGeometry.Topology.ThreeManifold.IsPrime at h
   push Not at h
   obtain ⟨A, B, ⟨d⟩, hA, hB⟩ := h
   have hA' := nontrivial_fundamentalGroup_of_not_diffeomorph_sphere A (not_nonempty_iff.mpr hA)

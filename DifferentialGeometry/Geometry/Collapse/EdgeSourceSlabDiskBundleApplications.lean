@@ -1,15 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.EdgeSourceSlabDiskBundle
 import DifferentialGeometry.Geometry.Collapse.EdgeSourceSlabEnclosure
 
-/-!
-# Consumer: the single-index assembly with properness from a compact slab
-
-`edgeSourceSlab_disk_bundle_of_model` with its properness hypothesis produced by B5's
-`isCompact_slab_preimage_of_subset_compact`: it suffices that the whole slab `{|f| < β, H ≤ 4Δ}` of
-`O` lies in a compact `C ⊆ O` (in LFR28: `B̄(p, 6Δ) ∩ {d_A ≤ 5Δ}`, by (LFR28.6))
-(`edgeSourceSlab_disk_bundle_of_compact_slab`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -27,7 +18,6 @@ local notation "E2" => EuclideanSpace ℝ (Fin 2)
 
 attribute [local instance] Handle.closedCellChartedSpaceSucc Handle.closedCellIsManifold
 
-/-- **Concrete consumer.** LFR28.1 on the actual source slab, with properness from a compact slab. -/
 theorem edgeSourceSlab_disk_bundle_of_compact_slab
     {S : Type} [MetricSpace S] [ChartedSpace E2 S] [IsManifold (𝓡 2) ∞ S]
     [LocallyCompactSpace S] [SecondCountableTopology S]

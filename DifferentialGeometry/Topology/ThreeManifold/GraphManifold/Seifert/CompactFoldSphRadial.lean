@@ -1,25 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphPolar
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidCorners
 
-/-!
-# Radial profiles and the polar Jacobian in the spherical chart
-
-Lane CF-S, tier 2, curvature `+4` (design `docs/geometrization/handoffs/
-20261004-design-cf-compact-triangle-fold.md`, §4). The corners of the spherical fold are polar maps
-`c + S(ϖ) e^{iΘ}` about the image of a vertex `a`, with `ϖ = ‖sphMoeb a ·‖` the chordal distance to
-`a`. The radial profiles blend the apex modulus with the bridge modulus:
-`sphInnerRadial p a b τ ϖ = (1 - step) ϖ^p/2 + step (3/2 + κ sphCanonF τ ϖ)`, strictly increasing
-for `0 < ϖ` when `b ≤ 1` (`exists_hasDerivAt_sphInnerRadial`), and
-`sphOuterRadial p a b τ ϖ = (1 - step)(7/2 - ϖ^p/2) + step (3 - κ sphCanonF τ ϖ)`, strictly
-decreasing when `b ≤ 1/5` (`exists_hasDerivAt_sphOuterRadial`).
-
-For A4's polar Jacobian formula the curve is the circle `sphCirc a z` with velocity `N · I`, and the
-transversal direction is `N = (1 + ā a)/(1 - ā ω)² ω`, `ω = sphMoeb a z`, along which the chordal
-distance has derivative `‖ω‖ > 0` (`hasDerivAt_norm_sphMoeb_ray`): the Jacobian of a polar map whose
-profile and angle are strictly monotone along the circle and the ray is positive
-(`det_fderiv_polar_sph_pos`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -27,7 +8,7 @@ noncomputable section
 open Complex Set Filter
 open scoped ComplexConjugate ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 def sphInnerRadial (p : ℕ) (a b τ x : ℝ) : ℝ :=
   (1 - coneStep a b x) * x ^ p / 2 + coneStep a b x * (3 / 2 + compactProfileSlope * sphCanonF τ x)
@@ -220,4 +201,4 @@ theorem sphCirc_deriv_eq {a z : ℂ} :
   rw [sphRayDir]
   ring
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

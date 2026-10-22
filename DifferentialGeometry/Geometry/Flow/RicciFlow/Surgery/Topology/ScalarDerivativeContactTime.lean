@@ -6,7 +6,7 @@ open Set
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -27,7 +27,6 @@ private theorem exists_pos_le_positive_stage_time_of_initialIdentification
       (H.event j).incoming (H.event_initial j) (hsing j)
     exact hfirst.trans (H.time_strictMono.monotone
       (show j.succ ≤ i.succ from Nat.succ_le_succ (Nat.zero_le _)))
-
 
 private theorem metric_cast_start
     {P : OrientedThreeStage.{u}} {a b finish : ℝ} (h : a = b)
@@ -81,8 +80,6 @@ theorem exists_pos_lt_scalar_derivative_failure_time_of_initialIdentification
     rw [hFmetric, hFscalar, max_eq_right hqx] at hb
     exact hfail.elim (fun h => (not_le_of_gt hb.1) h) (fun h => (not_le_of_gt hb.2) h)
   · exact (min_le_left aSing τ).trans_lt ((hstage H A hsing last hlast).trans_lt ht.1)
-
-
 
 private theorem gradient_norm_sq_ge_of_direction_eq
     {P : OrientedThreeStage.{u}} (g : P.Metric) (f : P.Carrier → ℝ) (x : P.Carrier)
@@ -138,4 +135,4 @@ theorem exists_pos_lt_scalar_derivative_contact_time_of_initialIdentification
     exact hb
   · exact Or.inr heq.ge
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

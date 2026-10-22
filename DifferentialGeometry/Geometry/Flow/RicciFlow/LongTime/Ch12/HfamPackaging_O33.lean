@@ -3,26 +3,17 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.EmptyThickCore
 
 set_option autoImplicit false
 
-/-! CH12-O33 G3 (R5) — `hfam_O33`: the frozen `hfam` input of `exists_bufferedCores_v2_O21`
-(cover form) from the R3 family (`[FROZEN] CH12-O33` G1 conclusion), the regular-time cover
-`cover_regular_O27` and the event-time cover R4e (`[FROZEN] CH12-O33` G2 statement).
-Truncations `Tr` are chosen from `hHG03`; a time `t > 0` is either an event time (R4e) or the time
-of a regular slice (`regularSlice_exists_of_not_eventTime_S37`), and `w0` is the minimum. -/
-
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology Set
-open Manifold GC.LongTime
+open DifferentialGeometry.RicciFlow.Surgery.Topology Set
+open Manifold DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff ENNReal
 universe u
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-/-- **R5 packaging.**  `hR3` = `[FROZEN] CH12-O33` G1 conclusion (under the negative branch),
-`hR4e` = `[FROZEN] CH12-O33` G2 statement (`cover_event_O33`).  Output: the `hfam` binder of
-`exists_bufferedCores_v2_O21`, verbatim. -/
 theorem hfam_O33 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (K : ℕ)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ)
     (hHG03 : ∀ H : FiniteVolumeHyperbolicModel.{u}, Nonempty (HyperbolicTruncation H))
     (hR3 : EventuallyNegativeScalar_S13 F → ∃ (count : ℕ) (model : Fin count → FiniteVolumeHyperbolicModel.{u})
       (start : Fin count → ℝ) (α : Fin count → ℝ → ℝ)
@@ -131,4 +122,4 @@ theorem hfam_O33 {P : OrientedThreeStage.{u}} {g : P.Metric}
   · obtain ⟨s, rfl⟩ := regularSlice_exists_of_not_eventTime_S37 F.observation t ht0 hevt
     exact hT1 s ((le_max_left _ _).trans hT) w' hww' (hw'0.trans (min_le_left _ _)) p r hr hcr hth
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

@@ -123,7 +123,6 @@ theorem exists_deformation_retraction_cylindricalCore
   · intro t x hx
     exact hfixed t R (fun _ ↦ le_rfl) hx
 
-
 theorem exists_homotopyEquiv_cylindricalCore
     {ι X : Type*} [Finite ι] [TopologicalSpace X]
     {C : ι → Type*} [∀ i, TopologicalSpace (C i)]

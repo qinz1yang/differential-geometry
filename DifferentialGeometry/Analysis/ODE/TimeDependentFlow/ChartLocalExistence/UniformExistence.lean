@@ -1,7 +1,6 @@
 import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.ChartLocalExistence.ChartLocalPicard
 import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
 
-
 namespace DifferentialGeometry.Analysis.ODE
 
 open Bundle

@@ -2,37 +2,19 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Assembl
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CliffordCoordinates
 import DifferentialGeometry.Topology.Manifold.OpenTarget
 
-/-!
-# FC39 GROUP G, RIMBOX route B (sheet §3 K5): the unscaled rim parametrization
-
-Lane FC39-G-RIMBOX, dispositions D62-3 (b), (c), (i). From the transport flow `Fl` (on an open `U`,
-`P (Fl_t z) = t` from the `P = 0` slice, `B` kept on `{|B| < r'}`) and a two-sided collar `C` of the
-end rim in that slice (`P ∘ C = 0`, `B ∘ C = κ (1 − ‖z‖)`, smooth, injective, immersive on
-`{|‖z‖ − 1| < δ}`, inside `U`), the map
-
-  `F (θ, X, s) = Fl_s (C ((1 + X/κ) θ̂))`   (`rimParam_GRIM`, `θ̂ = planeOfCircle θ`)
-
-is, on `{|X| < κ δ, s ∈ (a₀, b₀)}`, smooth, injective, an immersion (three directions: `dP` recovers
-`ds`; the slice is `dFl_s ∘ dC ∘ d(polar)` with the polar left inverse `rimPolarInv_GRIM`), with
-`P ∘ F = s` and `B ∘ F = −X` (`rimParam_props_GRIM`). Both ends of a handle use the SAME flow; the
-rim chart of an end is `F` precomposed with the scaled profile (sheet §3 K7).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
-/-- The polar map `(θ, X) ↦ (1 + X/κ) • θ̂` of the rim collar. -/
 def rimPolar_GRIM (κ : ℝ) (p : Circle × ℝ) : EuclideanSpace ℝ (Fin 2) :=
   (1 + p.2 / κ) • planeOfCircle p.1
 
-/-- Its inverse `z ↦ (z/‖z‖, κ (‖z‖ − 1))`. -/
 def rimPolarInv_GRIM (κ : ℝ) (z : EuclideanSpace ℝ (Fin 2)) : Circle × ℝ :=
   (unitOf (Complex.orthonormalBasisOneI.repr.symm z), κ * (‖z‖ - 1))
 
@@ -96,7 +78,6 @@ variable {E H Y : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   {I : ModelWithCorners ℝ E H} [TopologicalSpace Y] [ChartedSpace H Y]
 
 open Classical in
-/-- The flow extended to `ℝ × Y` (the identity off `U`). -/
 def flowExt_GRIM {U : TopologicalSpace.Opens Y} (Fl : ℝ → U ≃ₘ⟮I, I⟯ U) (q : ℝ × Y) : Y :=
   if h : q.2 ∈ U then (Fl q.1 ⟨q.2, h⟩ : Y) else q.2
 
@@ -121,13 +102,10 @@ theorem contMDiffOn_flowExt_GRIM {U : TopologicalSpace.Opens Y} (Fl : ℝ → U 
     exact flowExt_of_mem_GRIM Fl x.2.2
   exact (contMDiffAt_subtype_iff.mp hsub).contMDiffWithinAt
 
-/-- **The unscaled rim parametrization** `F (θ, X, s) = Fl_s (C ((1 + X/κ) θ̂))`. -/
 def rimParam_GRIM {U : TopologicalSpace.Opens Y} (Fl : ℝ → U ≃ₘ⟮I, I⟯ U)
     (C : EuclideanSpace ℝ (Fin 2) → Y) (κ : ℝ) (p : Circle × (ℝ × ℝ)) : Y :=
   flowExt_GRIM Fl (p.2.2, C (rimPolar_GRIM κ (p.1, p.2.1)))
 
-/-- **The rim parametrization kernel (sheet §3 K5)**: smooth, injective, immersive, `P ∘ F = s`,
-`B ∘ F = −X` on `{|X| < κ δ, s ∈ (a₀, b₀)}`. -/
 theorem rimParam_props_GRIM {P B : Y → ℝ} (hP : ContMDiff I 𝓘(ℝ, ℝ) ∞ P)
     {U : TopologicalSpace.Opens Y} (Fl : ℝ → U ≃ₘ⟮I, I⟯ U)
     (hFl : ContMDiff (𝓘(ℝ, ℝ).prod I) I ∞ (fun q : ℝ × U => Fl q.1 q.2)) {a₀ b₀ r' : ℝ}
@@ -145,7 +123,6 @@ theorem rimParam_props_GRIM {P B : Y → ℝ} (hP : ContMDiff I 𝓘(ℝ, ℝ) �
         Injective (mfderiv ((𝓡 1).prod 𝓘(ℝ, ℝ × ℝ)) I (rimParam_GRIM Fl C κ) p)) ∧
       (∀ p : Circle × (ℝ × ℝ), |p.2.1| < κ * δ → p.2.2 ∈ Ioo a₀ b₀ →
         P (rimParam_GRIM Fl C κ p) = p.2.2 ∧ B (rimParam_GRIM Fl C κ p) = -p.2.1) := by
-  -- the polar point lies in the collar annulus
   have hann : ∀ p : Circle × ℝ, |p.2| < κ * δ → |‖rimPolar_GRIM κ p‖ - 1| < δ := by
     intro p hp
     have hX : -κ < p.2 := by
@@ -202,7 +179,7 @@ theorem rimParam_props_GRIM {P B : Y → ℝ} (hP : ContMDiff I 𝓘(ℝ, ℝ) �
     exact (contMDiffOn_flowExt_GRIM Fl hFl).comp hK
       (fun p hp => ⟨mem_univ _, hCU _ (hann (p.1, p.2.1) hp.1)⟩)
   refine ⟨hsmooth, ?_, ?_, hval⟩
-  · -- injectivity
+  ·
     intro p hp p' hp' h
     have hs : p.2.2 = p'.2.2 := by
       rw [← (hval p hp.1 hp.2).1, ← (hval p' hp'.1 hp'.2).1, h]
@@ -223,14 +200,13 @@ theorem rimParam_props_GRIM {P B : Y → ℝ} (hP : ContMDiff I 𝓘(ℝ, ℝ) �
     have e1 : p.1 = p'.1 := (Prod.mk.inj h3).1
     have e2 : p.2.1 = p'.2.1 := (Prod.mk.inj h3).2
     exact Prod.ext e1 (Prod.ext e2 hs)
-  · -- injective differential (three directions)
+  ·
     intro p hp hs
     rw [injective_iff_map_eq_zero]
     intro v hv
     have hpΩ : p ∈ {p : Circle × (ℝ × ℝ) | |p.2.1| < κ * δ ∧ p.2.2 ∈ Ioo a₀ b₀} := ⟨hp, hs⟩
     have hFd : MDifferentiableAt ((𝓡 1).prod 𝓘(ℝ, ℝ × ℝ)) I (rimParam_GRIM Fl C κ) p :=
       (hsmooth.contMDiffAt (hΩopen.mem_nhds hpΩ)).mdifferentiableAt hn
-    -- (a) the axial component vanishes
     have hPd : MDifferentiableAt I 𝓘(ℝ, ℝ) P (rimParam_GRIM Fl C κ p) := (hP _).mdifferentiableAt hn
     have hev : P ∘ rimParam_GRIM Fl C κ =ᶠ[𝓝 p] fun q : Circle × (ℝ × ℝ) => q.2.2 := by
       filter_upwards [hΩopen.mem_nhds hpΩ] with q hq
@@ -248,7 +224,6 @@ theorem rimParam_props_GRIM {P B : Y → ℝ} (hP : ContMDiff I 𝓘(ℝ, ℝ) �
       have hc : (fun q : Circle × (ℝ × ℝ) => q.2.2) = Prod.snd ∘ Prod.snd := rfl
       rw [hc, mfderiv_comp p hsnd2 hsnd1, mfderiv_snd, mfderiv_eq_fderiv, fderiv_snd] at h1
       exact h1
-    -- (b) the slice through `p`
     let ι : Circle × ℝ → Circle × (ℝ × ℝ) := fun q => (q.1, (q.2, p.2.2))
     have hιD : HasMFDerivAt ((𝓡 1).prod 𝓘(ℝ, ℝ)) ((𝓡 1).prod 𝓘(ℝ, ℝ × ℝ)) ι (p.1, p.2.1)
         ((ContinuousLinearMap.fst ℝ (TangentSpace (𝓡 1) p.1) ℝ).prod
@@ -265,7 +240,6 @@ theorem rimParam_props_GRIM {P B : Y → ℝ} (hP : ContMDiff I 𝓘(ℝ, ℝ) �
         (v.1, v.2.1) = v := by
       rw [hιD.mfderiv]
       exact Prod.ext rfl (Prod.ext rfl hs2.symm)
-    -- (c) the slice map is an immersion
     have hq₀X : -κ < p.2.1 := by
       have := (abs_lt.mp hp).1
       nlinarith
@@ -344,4 +318,4 @@ theorem rimParam_props_GRIM {P B : Y → ℝ} (hP : ContMDiff I 𝓘(ℝ, ℝ) �
 
 end Flow
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

@@ -1,24 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortGlobalBlockMap
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedInterior
 
-/-!
-# The `…On` global block map is BAUG-A's interior formula (lane B-PORT-A, G1)
-
-Hand-written companion of the generated `BoundaryPortGlobalBlockMap.lean`:
-
-* on the enriched boundary base family `L : LocalPacketsOnB` the ported names are BAUG-A's
-  weak-edge names (`cgpHeight_eq_edgeBHeight_BAUGP`, `cgpEdgeSum_eq_edgeBSum_BAUGP`,
-  `cgpEdgeMarker_eq_edgeBMarker_BAUGP`, `cgpEdgeDomain_eq_edgeBDomain_BAUGP`), and the
-  CGP01 smoothness / row hold WITHOUT the margin input: the edge zero-extension margin is BAUG-A's
-  FC18 (ii) for `edgeB` (`contMDiff_cgpGlobalMap_family_BAUGP`, `cgp01_row_family_BAUGP`);
-* on a stored supply `S : BoundarySupplyCore`: the interior tags ARE the ported tags
-  (`intTag_eq_cgpTag_BAUGP`, with the scale / `E'` tags), and **BAUG-A's interior map is the
-  ported global block map of the SAME active family** (`interiorMapOn_eq_cgpGlobalMap_BAUGP`):
-  `S.interiorMapOn_BAUGA = cgpGlobalMap_BAUGP S.family.toLocalPacketsOnB S.family.zero`;
-* consumers: `contMDiff_interiorMapOn_BAUGP` (the interior formula is smooth on `W°`) and
-  `interiorMapOn_scale_BAUGP` (its scale block is `ρ`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -26,7 +8,7 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry GC.Endpoint
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Analysis DifferentialGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -51,24 +33,18 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
     U₁ U₂ Ue₁ Ue₂)
 
-/-- The ported `E'` height is BAUG-A's `t_B = edgeB.smoothing / ρ`. -/
 theorem cgpHeight_eq_edgeBHeight_BAUGP : cgpHeight_BAUGP L = L.edgeBHeight_BAUGA :=
   rfl
 
-/-- The ported edge sum is BAUG-A's `Σ_{I_e^B} ζ_i^B`. -/
 theorem cgpEdgeSum_eq_edgeBSum_BAUGP : cgpEdgeSum_BAUGP L = L.edgeBSum_BAUGA :=
   rfl
 
-/-- The ported `E'` marker is BAUG-A's `z_{E'}`. -/
 theorem cgpEdgeMarker_eq_edgeBMarker_BAUGP : cgpEdgeMarker_BAUGP L = L.edgeBMarker_BAUGA :=
   rfl
 
-/-- The ported collar domain is BAUG-A's `edgeB` collar domain. -/
 theorem cgpEdgeDomain_eq_edgeBDomain_BAUGP : cgpEdgeDomain_BAUGP L = L.edgeBDomain_BAUGA :=
   rfl
 
-/-- **CGP01 smoothness on the boundary family, margin-free**: the edge zero-extension margin is
-FC18 (ii) for `edgeB` (`LocalPacketsOnB.tsupport_edgeB_cutoff_subset_BAUGA`). -/
 theorem contMDiff_cgpGlobalMap_family_BAUGP
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ)
     (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100) (hΔΛ : 100 * Δ * Λ ≤ 1 / 100) (he : e ≤ 1 / 8) :
@@ -77,8 +53,6 @@ theorem contMDiff_cgpGlobalMap_family_BAUGP
   contMDiff_cgpGlobalMap_BAUGP L Z hΔ he fun _ hj =>
     (L.tsupport_edgeB_cutoff_subset_BAUGA hΛ hΔ hμ hτ hΔΛ hj).2.2
 
-/-- **CGP01 on the boundary family, margin-free** (`cgp01_row_BAUGP` with FC18 (ii) for
-`edgeB`). -/
 theorem cgp01_row_family_BAUGP
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ)
     (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100) (hΔΛ : 100 * Δ * Λ ≤ 1 / 100) (he : e ≤ 1 / 8) :
@@ -121,7 +95,6 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   (S : BoundarySupplyCore K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
     W g δn n B oM)
 
-/-- **The interior tags are the ported tags** of the stored active family. -/
 theorem intTag_eq_cgpTag_BAUGP :
     S.IntTag_BAUGA =
       (letI := inducedMetricSpace S.completion.metric
@@ -132,7 +105,6 @@ theorem intTag_eq_cgpTag_BAUGP :
        CGPTag_BAUGP S.family.toLocalPacketsOnB S.family.zero) :=
   rfl
 
-/-- The scale tag of the interior map is the ported scale tag. -/
 theorem scaleTag_eq_cgpScaleTag_BAUGP :
     letI := inducedMetricSpace S.completion.metric
     letI := S.completion.complete
@@ -142,7 +114,6 @@ theorem scaleTag_eq_cgpScaleTag_BAUGP :
     S.scaleTag_BAUGA = cgpScaleTag_BAUGP S.family.toLocalPacketsOnB S.family.zero :=
   rfl
 
-/-- The `E'` tag of the interior map is the ported `E'` tag. -/
 theorem edgeTag_eq_cgpEdgeTag_BAUGP :
     letI := inducedMetricSpace S.completion.metric
     letI := S.completion.complete
@@ -152,9 +123,6 @@ theorem edgeTag_eq_cgpEdgeTag_BAUGP :
     S.edgeTag_BAUGA = cgpEdgeTag_BAUGP S.family.toLocalPacketsOnB S.family.zero :=
   rfl
 
-/-- **BAUG-A's interior formula is the ported CGP01 global block map of the SAME active family**:
-`F_int = cgpGlobalMap_BAUGP S.family.toLocalPacketsOnB S.family.zero` on `W°` (same tags, radii,
-cutoffs; the circle coordinate of BAUG-A is the chart coordinate at every centre). -/
 theorem interiorMapOn_eq_cgpGlobalMap_BAUGP :
     letI := inducedMetricSpace S.completion.metric
     letI := S.completion.complete
@@ -203,8 +171,6 @@ theorem interiorMapOn_eq_cgpGlobalMap_BAUGP :
       (cgpCoord_BAUGP S.family.toLocalPacketsOnB S.family.zero) x
   rw [hrad, hcut, hcoord]
 
-/-- **Consumer: the interior formula is smooth on `W°`** (the ported CGP01 smoothness through the
-bridge; the edge margin is FC18 (ii) for `edgeB`). -/
 theorem contMDiff_interiorMapOn_BAUGP (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ) (hμ : μ ≤ 1 / 100)
     (hτ : τ ≤ 1 / 100) (hΔΛ : 100 * Δ * Λ ≤ 1 / 100) (he : e ≤ 1 / 8) :
     ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : S.IntTag_BAUGA => ℝ²)) ∞
@@ -218,8 +184,6 @@ theorem contMDiff_interiorMapOn_BAUGP (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ) (hμ : μ 
   exact contMDiff_cgpGlobalMap_family_BAUGP S.family.toLocalPacketsOnB S.family.zero hΛ hΔ hμ hτ
     hΔΛ he
 
-/-- **Consumer: the scale block of the interior formula is `ρ`** (`cgpGlobalMap_scale_BAUGP`
-through the bridge). -/
 theorem interiorMapOn_scale_BAUGP (x : W.pieceInterior ⊤) :
     (S.interiorMapOn_BAUGA x S.scaleTag_BAUGA).snd = S.rho x := by
   let _ := inducedMetricSpace S.completion.metric

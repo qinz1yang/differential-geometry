@@ -8,7 +8,7 @@ noncomputable section
 open Set Manifold DifferentialGeometry DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology ENNReal
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 
 structure PartialStandardSolution where
@@ -22,7 +22,7 @@ structure PartialStandardSolution where
     ∀ (x : E3) (v w : TangentSpace (𝓡 3) x),
       HasDerivWithinAt (fun s => (metric s).inner x v w)
         (-2 * ricciTensor (metric t) x v w) (Ici 0) t
-  initial : metric 0 = DifferentialGeometry.PDE.RicciFlow.StandardCap.metric
+  initial : metric 0 = DifferentialGeometry.RicciFlow.StandardCap.metric
   complete : ∀ t ∈ (lifetimeInterval lifetime lifetime_pos).carrier,
     RiemannianMetricComplete (metric t)
   curvature_bound : ∀ θ : ℝ, 0 ≤ θ → ENNReal.ofReal θ < lifetime →
@@ -98,11 +98,11 @@ theorem not_isMaximal_restrict (S : PartialStandardSolution) (T : ℝ≥0∞) (h
 theorem initial_equation (S : PartialStandardSolution) (x : E3)
     (v w : TangentSpace (𝓡 3) x) :
     HasDerivWithinAt (fun t => (S.metric t).inner x v w)
-      (-2 * ricciTensor DifferentialGeometry.PDE.RicciFlow.StandardCap.metric x v w) (Ici 0) 0 := by
+      (-2 * ricciTensor DifferentialGeometry.RicciFlow.StandardCap.metric x v w) (Ici 0) 0 := by
   have h := S.equation 0 ((mem_lifetimeInterval_carrier S.lifetime S.lifetime_pos 0).mpr
     ⟨le_rfl, by simpa using S.lifetime_pos⟩) x v w
   simpa only [S.initial] using h
 end PartialStandardSolution
 
 def StandardSolution := {S : PartialStandardSolution // S.IsMaximal}
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

@@ -2,34 +2,16 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0S
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0Regression
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySphereRecCertFields2
 
-/-!
-# FC39 producer, packet P0 (gate 1), §7.3: the S³ edge kind, components and link
-
-Task-47 draft §7.3 / §7.9 row "edge base / component / end registry" for the S³ inhabitant
-(disposition D10), on the edge bundle `sphereEdgeBundle` of `FC39P0SphereEdgeBase.lean`:
-
-* the two actual components of `C₂ = [0, 1] ∪ [3, 4]` (`connectedComponentIn_edgeCbase`), their
-  parametrizations `edgeInterval b t = t + shift b` (smooth embeddings of `[0, 1]`), the four
-  endpoints `0, 1, 3, 4` in bijection with `Fin 2 × Bool`, no circle component;
-* the whole products: the polar disk handles `cycleS3Handle false` (south cap) and
-  `cycleS3Handle true` (north cap), each image the WHOLE inverse image of its component, every
-  slice the whole disk and its rim the whole rim (`sphereEdgeModels`);
-* the new edge link of the layer of these two handles (`sphereEdgeLink`), and the concrete
-  regression test A of the draft (§6.1, the north handle registered twice): the old dry
-  `EdgeLink` holds, the old S4 / S9 conclusions fail, and the new contract rejects the layer
-  (`sphereRegressionA`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open DifferentialGeometry.Topology.Manifold Manifold
 open scoped Manifold ContDiff Topology InnerProductSpace
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 local notation "E1" => EuclideanSpace ℝ (Fin 1)
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
@@ -37,12 +19,9 @@ local notation "E2" => EuclideanSpace ℝ (Fin 2)
 local instance diskChartsEdge_FC39P0b : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
 
-/-! ## The interval components of `C₂` -/
-
 theorem mem_Ioo_of_Icc_FC39P0b (t : Icc (0 : ℝ) 1) : t.val ∈ Ioo (-1 / 2 : ℝ) (3 / 2) :=
   ⟨by linarith [t.2.1], by linarith [t.2.2]⟩
 
-/-- The parametrization `t ↦ t + shift b` of the component of the side `b`. -/
 def edgeInterval (b : Bool) (t : Icc (0 : ℝ) 1) : edgeBaseOpens :=
   edgeBasePoint b t.val (mem_Ioo_of_Icc_FC39P0b t)
 
@@ -82,7 +61,6 @@ theorem range_edgeInterval_subset (b : Bool) : range (edgeInterval b) ⊆ edgeCb
   cases b
   exacts [subset_union_left, subset_union_right]
 
-/-- The translation `t ↦ t + shift b` as a diffeomorphism `ℝ ≃ ℝ¹`. -/
 def edgeLineDiffeo (b : Bool) : Diffeomorph 𝓘(ℝ, ℝ) (𝓡 1) ℝ E1 ∞ where
   toFun t := edgeLineEquiv (t + edgeShift b)
   invFun v := edgeLineEquiv.symm v - edgeShift b
@@ -103,7 +81,6 @@ theorem isSmoothEmbedding_edgeLine (b : Bool) :
   have h' := edgeLineEquiv.injective h
   exact Subtype.ext (add_right_cancel h')
 
-/-- **The component parametrizations are smooth embeddings of `[0, 1]`.** -/
 theorem isSmoothEmbedding_edgeInterval (b : Bool) :
     IsSmoothEmbedding (𝓡∂ 1) (𝓡 1) ∞ (edgeInterval b) :=
   isSmoothEmbedding_codRestrict_opens (isSmoothEmbedding_edgeLine b) edgeBaseOpens
@@ -132,7 +109,6 @@ theorem mem_range_edgeInterval_of_gt {c : edgeBaseOpens} (hc : c ∈ edgeCbase)
     norm_num
     exact hc
 
-/-- **The actual components of `C₂`** are the two intervals. -/
 theorem connectedComponentIn_edgeCbase {b : Bool} {c : edgeBaseOpens}
     (hc : c ∈ range (edgeInterval b)) :
     connectedComponentIn edgeCbase c = range (edgeInterval b) := by
@@ -169,12 +145,10 @@ theorem connectedComponentIn_edgeCbase {b : Bool} {c : edgeBaseOpens}
     · intro x hx
       exact mem_range_edgeInterval_of_gt (connectedComponentIn_subset _ _ hx) (h hx)
 
-/-- The actual component of the interval `i` (`0` south, `1` north). -/
 def edgeComponent (i : Fin 2) : ActualComponent edgeCbase :=
   ⟨range (edgeInterval (finTwoEquiv i)), edgeInterval (finTwoEquiv i) (iccEnd false),
     range_edgeInterval_subset _ ⟨_, rfl⟩, (connectedComponentIn_edgeCbase ⟨_, rfl⟩).symm⟩
 
-/-- The component registry (two intervals, no circle). -/
 def edgeComponentFun : Fin 2 ⊕ Fin 0 → ActualComponent edgeCbase
   | .inl i => edgeComponent i
   | .inr j => j.elim0
@@ -200,14 +174,11 @@ theorem edgeComponentFun_bijective : Bijective edgeComponentFun := by
     · exact ⟨.inl 0, Subtype.ext (connectedComponentIn_edgeCbase hx).symm⟩
     · exact ⟨.inl 1, Subtype.ext (connectedComponentIn_edgeCbase hx).symm⟩
 
-/-! ## The four endpoints -/
-
 theorem edgeInterval_end_mem_frontier (i : Fin 2) (e : Bool) :
     edgeInterval (finTwoEquiv i) (iccEnd e) ∈ frontier edgeCbase := by
   rw [mem_frontier_edgeCbase, edgeBaseCoord_interval]
   fin_cases i <;> cases e <;> norm_num [finTwoEquiv, edgeShift, iccEnd]
 
-/-- The endpoint registry. -/
 def edgeEndFun (a : Fin 2 × Bool) : {c : edgeBaseOpens // c ∈ frontier edgeCbase} :=
   ⟨edgeInterval (finTwoEquiv a.1) (iccEnd a.2), edgeInterval_end_mem_frontier a.1 a.2⟩
 
@@ -234,8 +205,6 @@ theorem edgeEndFun_bijective : Bijective edgeEndFun := by
     · refine key 1 true ?_
       simp [h, finTwoEquiv, edgeShift, iccEnd]
       norm_num
-
-/-! ## The whole products: the two polar disk handles -/
 
 theorem diskRim_iff_FC39P0b {x : ClosedCell 2} : x ∈ diskRim ↔ ‖x.val‖ = 1 := by
   have h := congrArg (x ∈ ·)
@@ -265,7 +234,6 @@ theorem edgeShift_mem_Icc_iff {b b' : Bool} {t : ℝ} (ht : t ∈ Ioo (-1 / 2 : 
   · rintro ⟨rfl, h⟩
     exact ⟨by linarith [h.1], by linarith [h.2]⟩
 
-/-- **The image of the handle `b` is the WHOLE inverse image of its component.** -/
 theorem range_cycleS3Handle_eq (b : Bool) :
     range (cycleS3Handle b).map =
       Subtype.val '' {x : edgeSource | edgeProj x ∈ range (edgeInterval b) ∧ edgeHeight x ≤ 1} := by
@@ -315,10 +283,6 @@ theorem cycleS3Handle_rim (b : Bool) (t : Icc (0 : ℝ) 1) :
       (pow_left_inj₀ (norm_nonneg w) zero_le_one two_ne_zero).1 (by rw [hw]; norm_num)
     exact ⟨⟨w, h1.le⟩, diskRim_iff_FC39P0b.2 h1, rfl⟩
 
-/-! ## The component export and the new edge link -/
-
-/-- **The component export of the S³ edge bundle** (§1.1): two interval components, four
-endpoints, the polar disk handles as whole products, no circle component. -/
 def sphereEdgeModels : EdgeComponentModels sphereEdgeBundle where
   intervalCount := 2
   circleCount := 0
@@ -345,14 +309,12 @@ def sphereEdgeModels : EdgeComponentModels sphereEdgeBundle where
   circleTriv_disk j := j.elim0
   circleTriv_rim j := j.elim0
 
-/-- The edge layer of the S³ inhabitant: the south and the north polar disk handle. -/
 def sphereEdgeLayer : EdgeLayer sphereW where
   handleCount := 2
   handle i := cycleS3Handle (finTwoEquiv i)
   edgeCircleCount := 0
   edgeCircle j := j.elim0
 
-/-- **The new edge link of the S³ inhabitant** (§1.2). -/
 def sphereEdgeLink : EdgeComponentsLink sphereEdgeBundle sphereEdgeModels sphereEdgeLayer where
   handleEquiv := Equiv.refl _
   circleEquiv := Equiv.refl _
@@ -365,18 +327,12 @@ def sphereEdgeLink : EdgeComponentsLink sphereEdgeBundle sphereEdgeModels sphere
   circle_disk j := j.elim0
   circle_rim j := j.elim0
 
-/-! ## Regression test A on S³ (draft §6.1) -/
-
-/-- The north polar disk handle of the S³ edge layer. -/
 def sphereNorthHandle : Fin sphereEdgeLayer.handleCount :=
   (1 : Fin 2)
 
 theorem sphereEdgeLayer_north : sphereEdgeLayer.handle sphereNorthHandle = cycleS3Handle true :=
   rfl
 
-/-- **Regression test A, concrete (S³, the north handle registered twice).** The old dry
-`EdgeLink` holds for the duplicated layer, the old S4 (cover) and S9 (handle ends) conclusions
-fail, and the new contract has no registration of the duplicated layer. -/
 theorem sphereRegressionA :
     DryEdgeLink sphereEdgeBundle (sphereEdgeLayer.duplicate sphereNorthHandle) ∧
       (∀ (V : VertexLayer sphereW) (circ : CircleRegion sphereW),
@@ -389,8 +345,6 @@ theorem sphereRegressionA :
         (sphereEdgeLayer.duplicate sphereNorthHandle)) :=
   regressionA sphereEdgeLink sphereNorthHandle
 
-/-- The two handles of the S³ edge layer have disjoint images and four pairwise disjoint end
-disks (derived from the component registration, `FC39P0Edges.lean`). -/
 theorem sphereEdgeLayer_disjoint :
     (Pairwise fun h h' : Fin sphereEdgeLayer.handleCount =>
         Disjoint (range (sphereEdgeLayer.handle h).map) (range (sphereEdgeLayer.handle h').map)) ∧
@@ -400,4 +354,4 @@ theorem sphereEdgeLayer_disjoint :
   ⟨sphereEdgeLink.handle_ranges_disjoint_of_components,
     sphereEdgeLink.endDisks_disjoint_of_components⟩
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

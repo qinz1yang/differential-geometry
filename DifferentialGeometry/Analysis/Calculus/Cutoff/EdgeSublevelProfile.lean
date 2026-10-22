@@ -1,17 +1,6 @@
 import DifferentialGeometry.Analysis.Calculus.Cutoff.SmoothTransition
 import Mathlib.Analysis.Calculus.MeanValue
 
-/-!
-# The fixed sublevel profile of the edge packets (LFR24, LFR27, LFR28, LFR34)
-
-Blueprint 207A, LFR27 (`lem:collapse-edge-scaled-core-smoothing`, A:27151): "Fix a smooth nondecreasing
-profile `ψ`, constant zero on `(-∞, 1]`, equal to the identity on `[2, ∞)`, with `0 ≤ ψ ≤ 2` on `[1, 2]`
-and `Lip ψ ≤ 4`." LFR24 (A:26862) uses such a profile without the Lipschitz bound, and LFR28/LFR33/LFR34
-use "the SAME profile". This module fixes one: `edgeSublevelProfile` is the primitive (from `1`) of
-`φ = (7/2) s((t-1)/(1/2)) - (5/2) s((t-3/2)/(1/2))`, `s` the smooth transition. Then `0 ≤ φ ≤ 7/2`,
-`φ = 0` on `(-∞, 1]`, `φ = 1` on `[2, ∞)` and `∫₁² φ = 2`, so `Lip ψ ≤ 7/2 ≤ 4`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -21,12 +10,10 @@ open scoped ContDiff NNReal
 
 namespace DifferentialGeometry.Analysis
 
-/-- The derivative of the edge sublevel profile. -/
 def edgeSublevelProfileDeriv (t : ℝ) : ℝ :=
   7 / 2 * smoothTransition ((t - 1) / (3 / 2 - 1)) -
     5 / 2 * smoothTransition ((t - 3 / 2) / (2 - 3 / 2))
 
-/-- The fixed profile `ψ` of LFR27: smooth, zero on `(-∞, 1]`, the identity on `[2, ∞)`. -/
 def edgeSublevelProfile (q : ℝ) : ℝ := ∫ t in (1 : ℝ)..q, edgeSublevelProfileDeriv t
 
 theorem contDiff_edgeSublevelProfileDeriv : ContDiff ℝ ∞ edgeSublevelProfileDeriv :=
@@ -80,7 +67,6 @@ theorem monotone_edgeSublevelProfile : Monotone edgeSublevelProfile :=
     rw [deriv_edgeSublevelProfile]
     exact (edgeSublevelProfileDeriv_mem_Icc q).1
 
-/-- `Lip ψ ≤ 4` (in fact `7/2`). -/
 theorem lipschitzWith_edgeSublevelProfile : LipschitzWith 4 edgeSublevelProfile := by
   apply lipschitzWith_of_nnnorm_deriv_le differentiable_edgeSublevelProfile
   intro q
@@ -157,24 +143,19 @@ theorem edgeSublevelProfile_nonneg (q : ℝ) : 0 ≤ edgeSublevelProfile q := by
 theorem edgeSublevelProfile_le_two {q : ℝ} (hq : q ≤ 2) : edgeSublevelProfile q ≤ 2 :=
   (monotone_edgeSublevelProfile hq).trans edgeSublevelProfile_two.le
 
-/-- The profile fixes every sublevel of level at least two: `ψ q ≤ s ↔ q ≤ s` for `s ≥ 2`. -/
 theorem edgeSublevelProfile_le_iff {q s : ℝ} (hs : 2 ≤ s) : edgeSublevelProfile q ≤ s ↔ q ≤ s := by
   rcases le_total 2 q with hq | hq
   · rw [edgeSublevelProfile_eq_self hq]
   · exact ⟨fun _ => hq.trans hs, fun _ => (edgeSublevelProfile_le_two hq).trans hs⟩
 
-/-- Near a point above two the profile is the identity. -/
 theorem edgeSublevelProfile_eventuallyEq_self {q : ℝ} (hq : 2 < q) :
     edgeSublevelProfile =ᶠ[nhds q] id := by
   filter_upwards [Ioi_mem_nhds hq] with t ht using edgeSublevelProfile_eq_self (le_of_lt ht)
 
-/-- Near a point below one the profile vanishes. -/
 theorem edgeSublevelProfile_eventuallyEq_zero {q : ℝ} (hq : q < 1) :
     edgeSublevelProfile =ᶠ[nhds q] fun _ => 0 := by
   filter_upwards [Iio_mem_nhds hq] with t ht using edgeSublevelProfile_eq_zero (le_of_lt ht)
 
-/-- LFR27's profile contract, verbatim: there is a smooth nondecreasing profile, zero on `(-∞, 1]`,
-the identity on `[2, ∞)`, with values in `[0, 2]` on `[1, 2]` and Lipschitz constant at most `4`. -/
 theorem exists_edgeSublevelProfile :
     ∃ ψ : ℝ → ℝ, ContDiff ℝ ∞ ψ ∧ Monotone ψ ∧ (∀ q ≤ 1, ψ q = 0) ∧ (∀ q, 2 ≤ q → ψ q = q) ∧
       (∀ q ∈ Icc (1 : ℝ) 2, ψ q ∈ Icc 0 2) ∧ LipschitzWith 4 ψ :=

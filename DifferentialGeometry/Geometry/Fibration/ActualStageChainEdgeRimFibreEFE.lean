@@ -2,35 +2,13 @@ import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeFibreDiskEFE
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainCircleBundleBaseEFE
 import DifferentialGeometry.Geometry.Collapse.EdgeDisk.FibreSaturation
 
-/-!
-# EDP06: the boundary circle of the whole edge disk is a whole circle fibre of `E`
-
-Lane S-EDP-FDC2, group G5 (EDP06, second clause; draft 74 D74-14 layers 1–2; binding of the
-kernel `EdgeDisk.range_eq_of_range_subset_of_isEmbedding`). Blueprint `master207B.tex`, EDP06
-(B:7092–7133): "A whole circle fiber through this point has the same value of the GLOBAL `E`. It
-therefore has the same edge base point and the same `T = 4Δ` ... This inclusion of a compact
-connected smooth circle into the disk's connected smooth boundary circle is open ... and closed by
-compactness. It is the entire boundary circle."
-
-* `Gaf02Chain.edgeRim_data_eq_of_E_eq_EFE`: `E x = E y` gives the same `π₂E` and the same height
-  `T = A/s` (`s = ℓ_ρ ∘ E`);
-* `cellBoundaryInclusion_isEmbedding_EFE`, `circle_range_eq_boundary_EFE`: the kernel bound to
-  `Circle` and `CellBoundary 2` (a topological embedding of the circle inside the boundary circle
-  of an embedded disk fills it);
-* `Gaf02ChainEJA.circleFibre_circle_EFE`: over `w ∈ B₁ = circleBase_BAS` the whole fibre
-  `(π₁E)⁻¹(w)` is the range of a smooth embedding of the circle (G6);
-* **`Gaf02ChainEJA.edp06_rim_eq_whole_fibre_EFE`**: for `q₀ ∈ X₂` with `T q₀ = 4Δ` in `X₁`, the
-  rim `{π₂E = π₂E q₀, T = 4Δ}` (the boundary circle of the whole disk of EDP04,
-  `edp04_fibre_disk_of_mem_EFE`) is EXACTLY the whole circle fibre `(π₁E)⁻¹(π₁E q₀)`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -53,7 +31,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
   {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ} {cadj : ℝ}
 
-/-- The inclusion of the boundary sphere into the closed cell is an embedding. -/
 theorem cellBoundaryInclusion_isEmbedding_EFE (n : ℕ) :
     Topology.IsEmbedding (cellBoundaryInclusion n) := by
   refine Topology.IsEmbedding.of_comp ?_ continuous_subtype_val
@@ -61,9 +38,6 @@ theorem cellBoundaryInclusion_isEmbedding_EFE (n : ℕ) :
   · exact continuous_induced_rng.2 continuous_subtype_val
   · exact Topology.IsEmbedding.subtypeVal
 
-/-- **EDP06's kernel, bound to `Circle` and the boundary circle of the cell**: a topological
-embedding of the circle whose range lies in the boundary circle `d(∂ClosedCell 2)` of an embedded
-disk fills it. -/
 theorem circle_range_eq_boundary_EFE {Y : Type*} [TopologicalSpace Y] {f : Circle → Y}
     {d : CellBoundary 2 → Y} (hf : Topology.IsEmbedding f) (hd : Topology.IsEmbedding d)
     (hsub : range f ⊆ range d) : range f = range d := by
@@ -85,7 +59,6 @@ theorem circle_range_eq_boundary_EFE {Y : Type*} [TopologicalSpace Y] {f : Circl
 
 namespace Gaf02Chain
 
-/-- `E` determines the second-stage projection and the height `T`. -/
 theorem edgeRim_data_eq_of_E_eq_EFE {P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b'
     s' ε γc βc Lmax τ γ δ εr e T V} (C : Gaf02Chain P Kj Ξ Γ S eg c cw) {x y : X}
     (h : C.E x = C.E y) :
@@ -109,7 +82,6 @@ namespace Gaf02ChainEJA
 variable {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
     εr e T V vs ζ Λz}
 
-/-- **The whole circle fibre over a point of `B₁`** (G6): a smooth embedded circle. -/
 theorem circleFibre_circle_EFE (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj)
     (hβ : β 2 ≤ 1 / 10000000) (hd : γ + β 2 < 1 / 10)
     {w : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)}
@@ -123,10 +95,6 @@ theorem circleFibre_circle_EFE (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj)
   obtain ⟨f, hf, hrf⟩ := C.circleProj_circle_EFE hβ hd ⟨⟨w, hW⟩, hmem⟩
   exact ⟨f, hf, hrf.trans (C.circleProj_fibre_EFE _)⟩
 
-/-- **EDP06, the circles agree** (B:7092–7133): for a point `q₀` of the actual `X₂` with `T q₀ = 4Δ`
-which lies in `X₁` (the first clause of EDP06, `eventually_edp06_rim_mem_X₁_C14Z_EFC`), the boundary
-circle of the whole edge disk `{π₂E = π₂E q₀, T ≤ 4Δ}` is EXACTLY the whole circle fibre of
-`π₁E = E : X₁ → B₁` through `q₀`. -/
 theorem edp06_rim_eq_whole_fibre_EFE (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj)
     (hβ : β 2 ≤ 1 / 10000000) (hd : γ + β 2 < 1 / 10) (hΔ2 : 2 ≤ Δ) (hc : c 2 < 1 / 100000)
     (hϑ : 100 * (gafDerivativeBound + 1) * (1 + gafCutoffConstant + 1 * cw 0 / S 0) * Λ * Δ <

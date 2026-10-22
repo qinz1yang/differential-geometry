@@ -10,9 +10,9 @@ open Set
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Curvature.DimensionThree
 open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman
 open scoped Manifold ContDiff BigOperators
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 private theorem abs_ricciTensor_le_nine_mul_sqrt_normSq
@@ -45,7 +45,6 @@ private theorem abs_ricciTensor_le_nine_mul_sqrt_normSq
     simp
   simpa only [hdim, Nat.cast_ofNat, show (3 : ℝ) ^ 2 = 9 by norm_num] using hray
 
-/-- A uniform bound from normalized Hamilton–Ivey pinching on the same metric. -/
 theorem exists_uniform_curvature_bound_of_scaled_fixedHamiltonIveyRegion
     (K : ℝ) (hK : 4 ≤ K) :
     ∃ C : ℝ, 1 ≤ C ∧
@@ -132,7 +131,6 @@ theorem exists_uniform_curvature_bound_of_scaled_fixedHamiltonIveyRegion
       mul_le_mul_of_nonneg_right
         (mul_le_mul_of_nonneg_right (le_max_right _ _) hQ.le) hinner
 
-/-- Actual stage and incoming terminal metrics, including closed birth and horizon slices. -/
 theorem exists_uniform_curvature_bound_on_history_slices
     (K : ℝ) (hK : 4 ≤ K) :
     ∃ C : ℝ, 1 ≤ C ∧
@@ -172,4 +170,4 @@ theorem exists_uniform_curvature_bound_on_history_slices
     exact hpoint _ (H.event i).terminal.metric x (a₀ + H.time i.succ) Q hQ htime
       (hhistory.2 i x).1 hR
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -2,8 +2,6 @@ import DifferentialGeometry.Analysis.Calculus.Rademacher
 import DifferentialGeometry.Analysis.Integration.Measure.Jacobian.ImageIntegralBound
 import DifferentialGeometry.Analysis.Integration.Measure.LipschitzChangeOfVariables
 
-/-! A weighted image-volume bound for maps which are locally Lipschitz on an open set. -/
-
 open Filter Set
 open scoped ENNReal
 
@@ -12,8 +10,6 @@ namespace MeasureTheory
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
 
-/-- The Jacobian bounds the weighted measure of an image without an injectivity assumption.
-Local Lipschitz regularity is needed only on the given open neighborhood of the source set. -/
 theorem image_lintegral_le_of_locallyLipschitzOn
     (μ : Measure E) [μ.IsAddHaarMeasure] {f : E → E} {U S : Set E}
     (hU : IsOpen U) (hS : MeasurableSet S) (hSU : S ⊆ U)

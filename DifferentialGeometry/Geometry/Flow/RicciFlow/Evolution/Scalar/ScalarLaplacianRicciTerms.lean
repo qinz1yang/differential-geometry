@@ -221,7 +221,6 @@ theorem normSq_ricci_eq_of_local_isometry (g : SmoothRiemannianMetric I M)
     exact ricciTensor_localPull h f hf x (b i) (b j)
   simp only [hric]
 
-
 omit [I.Boundaryless] [T2Space M] in
 theorem scalarEvolutionRate_def (g : SmoothRiemannianMetric I M) (x : M) :
     scalarEvolutionRate g x =

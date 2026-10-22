@@ -1,8 +1,6 @@
 import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.BasedCircle
 import Mathlib.AlgebraicTopology.FundamentalGroupoid.Basic
 
-
-
 noncomputable section
 
 open Set Function ContinuousMap
@@ -12,11 +10,9 @@ namespace DifferentialGeometry.Topology
 
 variable {X : Type*} [TopologicalSpace X] {x y : X}
 
-
 theorem pathToCircle_coe_eq_extend (p : Path x x) {t : ℝ} (ht : t ∈ Icc 0 1) :
     pathToCircle p (t : loopCircle) = p.extend t :=
   (pathToCircle_coe p ⟨t, ht⟩).trans (p.extend_extends' ⟨t, ht⟩).symm
-
 
 theorem pathToCircle_homotopic {p q : Path x x} (h : p.Homotopic q) :
     (pathToCircle p).Homotopic (pathToCircle q) := by
@@ -25,8 +21,6 @@ theorem pathToCircle_homotopic {p q : Path x x} (h : p.Homotopic q) :
     ⟨⟨H.eval, Path.continuous_uncurry_iff.mp H.continuous⟩, H.eval_zero, H.eval_one⟩
   have hj : Joined p q := ⟨P⟩
   exact (FreeLoop.homotopic_iff_joined _ _).mpr (hj.map continuous_pathToCircle)
-
-
 
 theorem pathToCircle_trans_rotate (p : Path x y) (q : Path y x) (θ : loopCircle) :
     pathToCircle (p.trans q) (θ + ((1 / 2 : ℝ) : loopCircle)) =
@@ -50,7 +44,6 @@ theorem pathToCircle_trans_rotate (p : Path x y) (q : Path y x) (θ : loopCircle
       Path.extend_trans_of_half_le q p (le_of_not_ge hs)]
     congr 1
     ring
-
 
 theorem pathToCircle_trans_homotopic_comm (p : Path x y) (q : Path y x) :
     (pathToCircle (p.trans q)).Homotopic (pathToCircle (q.trans p)) := by

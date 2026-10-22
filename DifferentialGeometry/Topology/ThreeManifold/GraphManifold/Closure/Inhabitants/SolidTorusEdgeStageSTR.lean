@@ -1,30 +1,19 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.SolidTorusEdgeChartSTR
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.SolidTorusBallSTI
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.SolidTorusEdgeChartSTR
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.SolidTorusBallSTI
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageGeometryA74
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySphereCutRelPlugMap
-
-/-!
-# S-SOLIDTORUS2 (suffix `_STR`), G2 part 2: the edge chart in the solid torus, the edge stage
-
-The edge chart lifted to the carrier `Wc = X135Radial.carrier` (`edgeChartW_STR`, a partial
-diffeomorphism `ℝ³ ⇀ Wc` of models `𝓡 3` and `𝓡∂ 3`), the open parent
-`{‖z₁‖² < 1/4, Re z₂ < ‖z₂‖}`, the edge projection `t ∘ (chart)⁻¹ : parent → ℝ¹`, the height
-`‖z₁‖²` and the level `1/16`, packaged as `edgeStage_STR : EdgeStage74 Wc`.
--/
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold.Assembly.FC39P0.SolidTorusSTR
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.SolidTorusSTR
 
-open GC.GraphManifold.Assembly.FC39P0.SolidTorusSTI GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.SolidTorusSTI DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 local instance carrierCharts_EdgeSTR : ChartedSpace (EuclideanHalfSpace 3) Wc.Carrier := by
   change ChartedSpace (EuclideanHalfSpace 3) solidTorusSet.{0}
@@ -50,17 +39,14 @@ theorem edgeMap_mem_solidTorus_STR (x : EuclideanSpace ℝ (Fin 3)) :
     · exact absurd h hx
     · exact graphDefault_mem_STR
 
-/-- The edge chart map as a map into the carrier. -/
 def edgeToW_STR (x : EuclideanSpace ℝ (Fin 3)) : Wc.Carrier :=
   ⟨edgeMap_STR x, edgeMap_mem_solidTorus_STR x⟩
 
-/-- The target of the lifted edge chart. -/
 def edgeTargetW_STR : Set Wc.Carrier := {w | w.val ∈ edgeTarget_STR}
 
 theorem isOpen_edgeTargetW_STR : IsOpen edgeTargetW_STR :=
   isOpen_edgeTarget_STR.preimage continuous_subtype_val
 
-/-- **The edge chart in the carrier**: a partial diffeomorphism `ℝ³ ⇀ Wc`. -/
 def edgeChartW_STR :
     PartialDiffeomorph (𝓡 3) (𝓡∂ 3) (EuclideanSpace ℝ (Fin 3)) Wc.Carrier ∞ where
   toFun := edgeToW_STR
@@ -77,11 +63,6 @@ def edgeChartW_STR :
   contMDiffOn_invFun :=
     contMDiffOn_edgeInv_STR.comp contMDiff_solidTorus_val.contMDiffOn (fun _ hw => hw)
 
-
-/-! ## Differentials in the chart coordinates -/
-
-/-- A smooth function of the chart coordinates has the differential `d G ∘ d (chart⁻¹)`; if
-`d G` is onto, so is the differential of `G ∘ chart⁻¹`. -/
 theorem surjective_mfderiv_comp_symm_STR {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     (G : EuclideanSpace ℝ (Fin 3) → F) {w : Wc.Carrier} (hw : w ∈ edgeChartW_STR.target)
     (hG : ContDiffAt ℝ ∞ G (edgeChartW_STR.symm w))
@@ -100,10 +81,6 @@ theorem surjective_mfderiv_comp_symm_STR {F : Type*} [NormedAddCommGroup F] [Nor
   rw [hG']
   exact hs.comp hb.2
 
-
-/-! ## The edge stage -/
-
-/-- The coordinate `x ↦ x₂` as a map `ℝ³ → ℝ¹`. -/
 def projLin_STR : EuclideanSpace ℝ (Fin 3) →L[ℝ] EuclideanSpace ℝ (Fin 1) :=
   (EuclideanSpace.proj (2 : Fin 3)).smulRight (EuclideanSpace.single (0 : Fin 1) (1 : ℝ))
 
@@ -124,7 +101,6 @@ theorem projLin_surjective_STR : Surjective projLin_STR := by
   fin_cases i
   simp [projLin_zero_STR]
 
-/-- The open parent of the edge stage: `{‖z₁‖² < 1/4, Re z₂ < ‖z₂‖}`. -/
 def edgeParent_STR : TopologicalSpace.Opens Wc.Carrier :=
   ⟨edgeTargetW_STR, isOpen_edgeTargetW_STR⟩
 
@@ -139,7 +115,6 @@ theorem edgeParent_interior_STR : (edgeParent_STR : Set Wc.Carrier) ⊆ Wc.inter
   have h2 := (mem_edgeParent_STR.1 hw).1
   exact (solidTorus_isInteriorPoint_iff w).mpr (by linarith)
 
-/-- The edge projection `t ∘ (chart)⁻¹` as a plain function. -/
 def edgeProjFun_STR (w : edgeParent_STR) : EuclideanSpace ℝ (Fin 1) :=
   projLin_STR (edgeInv_STR w.val.val)
 
@@ -149,7 +124,6 @@ theorem contMDiff_edgeProj_STR : ContMDiff (𝓡∂ 3) (𝓡 1) ∞ edgeProjFun_
   exact projLin_STR.contDiff.contMDiff.comp
     (contMDiffOn_edgeInv_STR.comp_contMDiff hval (fun w => w.2))
 
-/-- The edge projection of the stage. -/
 def edgeProj_STR : C(edgeParent_STR, EuclideanSpace ℝ (Fin 1)) :=
   ⟨edgeProjFun_STR, contMDiff_edgeProj_STR.continuous⟩
 
@@ -163,17 +137,14 @@ theorem edgeProj_submersion_STR (x : edgeParent_STR) :
   rw [ContinuousLinearMap.fderiv]
   exact projLin_surjective_STR
 
-/-- The height `‖z₁‖²` of the edge stage. -/
 def edgeHeight_STR (w : edgeParent_STR) : ℝ := ‖sphereFirst w.val.val‖ ^ 2
 
 theorem contMDiff_edgeHeight_STR : ContMDiff (𝓡∂ 3) 𝓘(ℝ, ℝ) ∞ edgeHeight_STR :=
   ((contDiff_norm_sq ℝ).contMDiff.comp contMDiff_sphereFirst).comp
     (contMDiff_solidTorus_val.comp contMDiff_subtype_val)
 
-/-- The level of the edge stage: `‖z₁‖² = 1/16` (`|ζ| = 1`). -/
 def edgeLevel_STR : ℝ := 1 / 16
 
-/-- **The edge stage of the solid torus instance** (`q₁ = t`, `T = ‖z₁‖²`, level `1/16`). -/
 def edgeStage_STR : EdgeStage74 Wc where
   Base := EuclideanSpace ℝ (Fin 1)
   parent := edgeParent_STR
@@ -184,9 +155,6 @@ def edgeStage_STR : EdgeStage74 Wc where
   height := edgeHeight_STR
   height_smooth := contMDiff_edgeHeight_STR
   level := edgeLevel_STR
-
-
-/-! ## Chart coordinates of the edge stage -/
 
 theorem edgeInvW_apply_STR (w : Wc.Carrier) : edgeChartW_STR.symm w = edgeInv_STR w.val := rfl
 
@@ -262,7 +230,6 @@ theorem fderiv_rho2_apply_STR (x e : EuclideanSpace ℝ (Fin 3)) :
   change x 0 * e 0 + x 0 * e 0 + (x 1 * e 1 + x 1 * e 1) = 2 * x 0 * e 0 + 2 * x 1 * e 1
   ring
 
-
 theorem contDiff_rho2_div_STR :
     ContDiff ℝ ∞ (fun z : EuclideanSpace ℝ (Fin 3) => (1 / 16 : ℝ) * rho2_STR z) :=
   contDiff_const.mul contDiff_rho2_STR
@@ -303,7 +270,6 @@ theorem fderiv_rho2_div_apply_STR (x e : EuclideanSpace ℝ (Fin 3)) :
   change (1 / 16 : ℝ) * (x 0 * e 0 + x 0 * e 0 + (x 1 * e 1 + x 1 * e 1)) = _
   ring
 
-/-- **EDP04 rank two on the level**: at the level `‖z₁‖² = 1/16` the pair `(dt, dT)` is onto. -/
 theorem edgeRank_two_STR (x : edgeParent_STR) (hx : edgeHeight_STR x = edgeLevel_STR) :
     Surjective fun v : TangentSpace (𝓡∂ 3) (x : Wc.Carrier) =>
       (mfderiv (𝓡∂ 3) (𝓡 1) edgeProj_STR x v,
@@ -336,4 +302,4 @@ theorem edgeRank_two_STR (x : edgeParent_STR) (hx : edgeHeight_STR x = edgeLevel
       _ = b * (x₀ 0 ^ 2 + x₀ 1 ^ 2) := by ring
       _ = b := by rw [hρ, mul_one]
 
-end GC.GraphManifold.Assembly.FC39P0.SolidTorusSTR
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.SolidTorusSTR

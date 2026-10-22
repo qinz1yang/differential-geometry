@@ -37,13 +37,11 @@ def augmentedTwoCoverMap :
         (augmentedSubspaceSmallSquare R Y s' t').w, ← Category.assoc,
         ← augmentedIntersection_right R f hs ht, Category.assoc])
 
-
 @[reassoc (attr := simp)]
 theorem augmentedFirstSubspaceToSmall_twoCoverMap :
     augmentedFirstSubspaceToSmall R X s t ≫ augmentedTwoCoverMap R f hs ht =
       augmentedSingularChainMap R (relativeSubspaceMap f hs) ≫ augmentedFirstSubspaceToSmall R Y s' t' :=
   (augmentedSubspaceSmallSquare R X s t).inl_desc _ _ _
-
 
 @[reassoc (attr := simp)]
 theorem augmentedSecondSubspaceToSmall_twoCoverMap :
@@ -80,7 +78,6 @@ private theorem secondSmall_inclusion (X : TopCat.{u}) (s t : Set X) :
       SSet.chainComplexMap (smallSingularSimplices X (twoSetFamily X s t)).ι R).f n = _
     rw [← Functor.map_comp, secondSubspaceToSmall_ι]
     rfl
-
 
 @[reassoc (attr := simp)]
 theorem augmentedTwoCoverMap_inclusion :
@@ -127,14 +124,12 @@ theorem augmentedSmallConnectingMap_naturality (n : ℕ) :
     (augmentedSubspaceSmallShortExact R X s t) (augmentedSubspaceSmallShortExact R Y s' t')
     (n + 2) (n + 1) rfl
 
-
 @[simp]
 theorem augmentedTwoCoverMap_f_zero : (augmentedTwoCoverMap R f hs ht).f 0 = 𝟙 R := by
   have h := congrArg (fun z ↦ z.f 0) (augmentedFirstSubspaceToSmall_twoCoverMap R f hs ht)
   change 𝟙 R ≫ (augmentedTwoCoverMap R f hs ht).f 0 = 𝟙 R ≫ 𝟙 R at h
   exact (Category.id_comp (show R ⟶ R from (augmentedTwoCoverMap R f hs ht).f 0)).symm.trans
     (h.trans (Category.id_comp (𝟙 R)))
-
 
 @[reassoc]
 theorem augmentedTwoCoverMap_homology_inclusion (n : ℕ) :
@@ -166,7 +161,6 @@ def reducedMayerVietorisConnectingMap (X : TopCat.{u}) (s t : Set X)
   (augmentedSmallChainHomologyIso R X (twoSetFamily X s t)
     (twoCover_open X s t hs ht) (twoCover_covers X s t hcover) (n + 1)).inv ≫
       augmentedSmallConnectingMap R X s t n
-
 
 @[reassoc (attr := simp)]
 theorem small_inclusion_reducedMayerVietorisConnectingMap (X : TopCat.{u}) (s t : Set X)
@@ -206,7 +200,6 @@ theorem reducedMayerVietorisConnectingMap_naturality
     small_inclusion_reducedMayerVietorisConnectingMap]
   exact (augmentedSmallConnectingMap_naturality R f hs ht n).symm
 
-
 def twoCoverIntersectionSwap (X : TopCat.{u}) (s t : Set X) :
     TopCat.of ↥(s ∩ t) ⟶ TopCat.of ↥(t ∩ s) :=
   subspaceInclusion X (fun _ h ↦ h.symm)
@@ -225,7 +218,6 @@ private theorem intersectionSwap_right (X : TopCat.{u}) (s t : Set X) :
   rw [← augmentedSingularChainMap_comp]
   rfl
 
-
 def augmentedTwoCoverSwap (X : TopCat.{u}) (s t : Set X) :
     augmentedSmallChainComplex R X (twoSetFamily X s t) ⟶
       augmentedSmallChainComplex R X (twoSetFamily X t s) :=
@@ -236,20 +228,17 @@ def augmentedTwoCoverSwap (X : TopCat.{u}) (s t : Set X) :
         ← (augmentedSubspaceSmallSquare R X t s).w,
         ← Category.assoc, intersectionSwap_left])
 
-
 @[reassoc (attr := simp)]
 theorem augmentedFirstSubspaceToSmall_swap (X : TopCat.{u}) (s t : Set X) :
     augmentedFirstSubspaceToSmall R X s t ≫ augmentedTwoCoverSwap R X s t =
       augmentedSecondSubspaceToSmall R X t s :=
   (augmentedSubspaceSmallSquare R X s t).inl_desc _ _ _
 
-
 @[reassoc (attr := simp)]
 theorem augmentedSecondSubspaceToSmall_swap (X : TopCat.{u}) (s t : Set X) :
     augmentedSecondSubspaceToSmall R X s t ≫ augmentedTwoCoverSwap R X s t =
       augmentedFirstSubspaceToSmall R X t s :=
   (augmentedSubspaceSmallSquare R X s t).inr_desc _ _ _
-
 
 @[reassoc (attr := simp)]
 theorem augmentedTwoCoverSwap_inclusion (X : TopCat.{u}) (s t : Set X) :
@@ -297,11 +286,9 @@ theorem augmentedSmallConnectingMap_swap (X : TopCat.{u}) (s t : Set X) (n : ℕ
   rw [HomologicalComplex.homologyMap_neg, Preadditive.comp_neg] at h
   exact h.symm
 
-
 @[simp]
 theorem twoCoverIntersectionSwap_comp (X : TopCat.{u}) (s t : Set X) :
     twoCoverIntersectionSwap X s t ≫ twoCoverIntersectionSwap X t s = 𝟙 _ := rfl
-
 
 @[simp]
 theorem augmentedTwoCoverSwap_comp (X : TopCat.{u}) (s t : Set X) :
@@ -309,7 +296,6 @@ theorem augmentedTwoCoverSwap_comp (X : TopCat.{u}) (s t : Set X) :
   apply (augmentedSubspaceSmallSquare R X s t).hom_ext
   · simp
   · simp
-
 
 def augmentedTwoCoverSwapIso (X : TopCat.{u}) (s t : Set X) :
     augmentedSmallChainComplex R X (twoSetFamily X s t) ≅

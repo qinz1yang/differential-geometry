@@ -1,24 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceDecomposition
 import DifferentialGeometry.Geometry.Collapse.LocalExport.OriginalSlabCompactness
 
-/-!
-# BCF01 input (c): the original closed slim slabs of the boundary supply are compact
-(lane S-BCF134c, suffix `_BCF`; blueprint BCF01 proof: "The original closed slim slabs are compact
-by their original proper bundle")
-
-`BoundarySupplyCore.slimSlabs_BIF` is the union over the (finitely many) slim centres `j` of
-`{q | dist q j < 10⁶Δρ(j), |η_j q| ≤ 3.5·10⁵Δ}`. Each piece is the whole closed slab of the slim
-chart of the regional slim centre (`SlimChart.isCompact_closedSlab_FPRE`: LFR20's proper
-restriction, at the normalized scale `(ρ(j)⁻¹ d, ρ(j)⁻² g)` whose topology is that of `d`), so the
-union is compact in `W°`.
-
-* `ball_rescale_iff_BCF`: the physical ball `B(j, kρ(j))` is the normalized ball `B(j, k)`;
-* `SlimCentreOn.isCompact_closedSlab_BCF`: the whole closed slab of ONE regional slim centre;
-* `BoundarySupplyCore.isCompact_slimSlabs_BCF`: the union of the original closed slabs
-  `{|η_j| ≤ 3.5·10⁵Δ}` is compact, and its image in `W` (`Subtype.val`) too
-  (`isCompact_val_slimSlabs_BCF`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -26,8 +8,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -42,7 +24,6 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
   connectedSpace_interior_BDRY2
 
-/-- The physical ball `B(j, kρ(j))` is the ball of radius `k` of the normalized metric at `j`. -/
 theorem ball_rescale_iff_BCF {Z : Type*} {m : MetricSpace Z} {r : Z → ℝ} {j x : Z}
     (hj : 0 < r j) {k : ℝ} :
     x ∈ @ball Z (m.rescale (r j)⁻¹ (inv_pos.mpr hj)).toPseudoMetricSpace j k ↔
@@ -58,8 +39,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {β₁ Δ σs : ℝ} {K : ℕ} {j : X}
 
-/-- **The whole closed slab of a regional slim centre is compact** (`a < 905·10³Δ`): the slab
-`{x ∈ B(j, 10⁶Δρ(j)) | |η_j x| ≤ a}` of the slim coordinate `coord_BCG2`. -/
 theorem SlimCentreOn.isCompact_closedSlab_BCF (c : SlimCentreOn X g hmetric ρ hρ β₁ Δ σs K j)
     {a : ℝ} (ha : a < 905 * 10 ^ 3 * Δ) :
     IsCompact {x | x ∈ ball j (10 ^ 6 * Δ * ρ j) ∧ |c.coord_BCG2 x| ≤ a} := by
@@ -90,9 +69,6 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {δn : ℝ} {n : ℕ} {B : NearlyCuspidalBoundary W g K δn}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
 
-/-- **The union of the original closed slim slabs is compact** (`0 < Δ`): the finite union over the
-slim centres of the whole closed slabs `{|η_j| ≤ 3.5·10⁵Δ}` (BCF01's input (c); the blueprint's
-"compact by their original proper bundle"). -/
 theorem BoundarySupplyCore.isCompact_slimSlabs_BCF (S : BoundarySupplyCore K A β βd εN Λ w Δ σs σc μ
     b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz W g δn n B oM) (hΔ : 0 < Δ) :
     IsCompact S.slimSlabs_BIF := by
@@ -125,7 +101,6 @@ theorem BoundarySupplyCore.isCompact_slimSlabs_BCF (S : BoundarySupplyCore K A �
   rw [hset]
   exact (S.family.slim.centre j hj).isCompact_closedSlab_BCF (by nlinarith)
 
-/-- The image of the original closed slim slabs in `W` is compact. -/
 theorem BoundarySupplyCore.isCompact_val_slimSlabs_BCF (S : BoundarySupplyCore K A β βd εN Λ w Δ
     σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz W g δn n B oM) (hΔ : 0 < Δ) :
     IsCompact (Subtype.val '' S.slimSlabs_BIF) :=

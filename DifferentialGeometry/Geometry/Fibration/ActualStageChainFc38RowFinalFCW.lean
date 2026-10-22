@@ -1,33 +1,16 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainFc38SaturationFinalFCW
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainFc38RowHalfFCW
 
-/-!
-# FC38 (the remaining circle bundle): the FINAL row on the actual objects
-
-Lane S-FC-WRAP4, group G13 (suffix `_FCW`). `Gaf02ChainEJA.fc38_row_final_FCW` is the conjunction,
-for ONE given `K₃, D₃` with the five ZSP04 properties (`zsp04_D3_ZSP35`) and FDC02's compactness
-`hcpt`, of: GAF07's circle row (`gaf07_circle_row_GAFD`), AOX's circle bundle, the strong circle
-part (D1, D2), `E`-fibre constancy of `X₂°` (`fdc03_remainder_C14Z_FDC`), FDC03's saturation
-`M₃ = (π₁E)⁻¹(C₁) ∩ X₁` with (hint') and (hsat) PROVED (`fdc03_saturation_final_FCW`),
-compactness of `M₂`, `M₃` and (Last) at set level (`fdc03_remainder_compact_given_FCW`), the rim
-as whole circle fibre (`edp06_rim_eq_whole_fibre_EFE`), and EDP06's whole row `edp06_row_EFE`
-(saturation, rim point, corner data: face data, rank two, descent to the circle base). Not a
-conjunct: the corner CHART as a set-level quadrant model of `C₁` (`edp06_base_chart_EFE` gives the
-coordinates `(Tb, hb)`; the quadrant identification of `C₁` is not delivered), and the circle
-bundle's `CircleBundle` structure assembly (the assembler's). READING (review 77, R13 / D77-3):
-the EDP02 clauses are the full-norm theorems; no claim for the axis-coordinate reading.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 open DifferentialGeometry.Topology
-open GC.Endpoint
+open DifferentialGeometry.Topology.ThreeManifold
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -54,7 +37,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
 
 namespace Gaf02ChainEJA
 
-/-- **FC38, the final row on the actual objects** (see the module docstring). -/
 theorem fc38_row_final_FCW {cadj : ℝ}
     (P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM)

@@ -1,13 +1,12 @@
 import DifferentialGeometry.Geometry.Connection.TensorNabla.TensorRS.Basic
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Defs
+
 open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
-
 open Bundle Manifold Set IsManifold DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff BigOperators
-
 
 namespace DifferentialGeometry.Geometry.Connection
 

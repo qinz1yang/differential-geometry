@@ -5,7 +5,7 @@ noncomputable section
 open Set Bundle
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff ENNReal
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -43,4 +43,4 @@ theorem exists_uniform_initial_curvature_derivative_bound_on_compact_ball
   intro X _ _ _ _ _ D S hS hslab hreg
   exact hbound X D S T hT le_rfl hS hslab (fun t ht => hreg ⟨ht.1, ht.2.le⟩)
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

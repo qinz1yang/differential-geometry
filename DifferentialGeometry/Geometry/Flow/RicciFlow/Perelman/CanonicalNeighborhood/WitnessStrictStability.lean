@@ -3,18 +3,17 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborho
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WitnessRecenterConstruction
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WitnessStrictNorm
 
-
 set_option autoImplicit false
 noncomputable section
 open Bundle Manifold Filter Set
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -28,7 +27,6 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
 
 private local instance strictStabilityC1 : IsManifold I3 1 M :=
   IsManifold.of_le (n := ∞) (by decide)
-
 
 theorem WindowedModelWitness.eventually_strict_of_regular_window
     (hS : IsSolutionOn S) {eps kappa : ℝ} {x : M} {t : ℝ}
@@ -198,7 +196,6 @@ theorem WindowedModelWitness.eventually_strict_of_regular_window
   rw [hright] at hnew
   exact hnew
 
-
 theorem isOpen_setOf_regular_strict_model_witness (hS : IsSolutionOn S) (eps kappa : ℝ) :
     IsOpen {q : M × ℝ |
       Icc (q.2 - (eps * S.scalar q.2 q.1)⁻¹) q.2 ⊆ D.regular ∧
@@ -212,6 +209,6 @@ theorem isOpen_setOf_regular_strict_model_witness (hS : IsSolutionOn S) (eps kap
   obtain ⟨hwindow, W, hstrict⟩ := hq
   exact W.eventually_strict_of_regular_window hS hwindow hstrict
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 end

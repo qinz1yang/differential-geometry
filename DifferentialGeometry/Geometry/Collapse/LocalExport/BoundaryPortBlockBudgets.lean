@@ -3,16 +3,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortQuantitati
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortGlobalBlockMapBridge
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeight
 
-/-!
-# Boundary port (lane B-PORT-A): circle / slim / edge coordinate Lipschitz and cutoff germs (CGP02 (b) inputs)
-
-GENERATED from `DifferentialGeometry/Geometry/Fibration/ActualBlockBudgets.lean` by `build-logs/scratch/B-PORT-A/gen_shared.py` (engine `portlib2.py`); do
-not edit by hand, re-run the script. Closed family → boundary family (`LocalPacketsOnB` /
-`LocalPacketsOnBF`, complete σ-compact carrier, regional `…On` families, ACTIVE edge `edgeB`); every
-ported declaration `x` ↦ `x_BAUGP` (namespaced `T.m` ↦ `TOn.m_BAUGP`). Substitution table and
-failure points: `build-logs/resume/state-B-PORT-A.md`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -20,7 +10,7 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -55,15 +45,12 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax : ℝ}
   {τ γ δ εr e T V vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
 
-/-- The circle chart coordinate `η_j : X → ℝ²` of the family (normalized at `j`); the coordinate
-of the circle block of `𝓔⁰`. -/
 def cgpCircleCoord_BAUGP (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (j : X) (hj : j ∈ L.circle.centres) : X → ℝ² :=
   let c := L.circle.chart j hj
   letI := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))
   c.coord
 
-/-- The circle coordinate `η_j` is `2/ρ(j)`-Lipschitz on the physical ball `B(j, 200ρ(j))`. -/
 theorem cgpCircleCoord_lipschitz_BAUGP
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂) {j : X}
     (hj : j ∈ L.circle.centres) :
@@ -95,7 +82,6 @@ theorem cgpCircleCoord_lipschitz_BAUGP
   rw [← dist_eq_norm]
   linarith
 
-/-- The circle coordinate is smooth on the physical ball `B(j, 200ρ(j))`. -/
 theorem cgpCircleCoord_contMDiffOn_BAUGP
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂) {j : X}
     (hj : j ∈ L.circle.centres) :
@@ -111,8 +97,6 @@ theorem cgpCircleCoord_contMDiffOn_BAUGP
   rw [hc']
   exact hd
 
-/-- Near a point of the physical ball `B(j, 200ρ(j))` the circle cutoff is `ψ ∘ η_j`
-(LC87 packet (ii)). -/
 theorem circle_cutoff_eventuallyEq_KA2_BAUGP
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂) {j : X}
     (hj : j ∈ L.circle.centres) {x : X} (hx : x ∈ ball j (200 * ρ j)) :
@@ -124,7 +108,6 @@ theorem circle_cutoff_eventuallyEq_KA2_BAUGP
     L.circle_cutoff_apply_BAUGP hj y
   simp only [h, mem_ball.mp hy, ↓reduceIte]
 
-/-- The slim coordinate is `(1 + σ)/ρ(j)`-Lipschitz for the physical distance. -/
 theorem slimCentre_coord_lipschitz_KA2_BAUGP {β₁ : ℝ} {j : X}
     (c : SlimCentreOn X g hmetric ρ hρ β₁ Δ σs K j) (hσs : 0 ≤ 1 + σs) (y z : X) :
     |c.coord_BCG2 y - c.coord_BCG2 z| ≤ (1 + σs) / ρ j * dist y z := by
@@ -149,7 +132,6 @@ theorem slimCentre_coord_lipschitz_KA2_BAUGP {β₁ : ℝ} {j : X}
   change |P.coord y - P.coord z| ≤ (1 + σs) / ρ j * @dist X mX.toDist y z
   linarith
 
-/-- Where the slim cutoff is nonzero, `|η_j| < 89·10⁴Δ`. -/
 theorem slimCentre_abs_coord_lt_of_cutoff_ne_zero_KA2_BAUGP {β₁ : ℝ} {j : X}
     (c : SlimCentreOn X g hmetric ρ hρ β₁ Δ σs K j) {y : X} (hy : c.cutoff_BCNT y ≠ 0) :
     |c.coord_BCG2 y| < 89 * 10 ^ 4 * Δ := by
@@ -171,8 +153,6 @@ theorem slimFamily_cutoff_eq_KA2_BAUGP
   unfold SlimFamilyOn.cutoff_BCNT
   rw [dite_eq_left hj]
 
-/-- Near a point of the physical ball `B(j, 10⁶Δρ(j))` the slim cutoff is `φ(η_j/(10⁵Δ))`
-(LC87 packet (ii)). -/
 theorem slim_cutoff_eventuallyEq_KA2_BAUGP
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂) {j : X}
     (hj : j ∈ L.slim.centres) {x : X} (hx : x ∈ ball j (10 ^ 6 * Δ * ρ j)) :
@@ -182,7 +162,6 @@ theorem slim_cutoff_eventuallyEq_KA2_BAUGP
   rw [slimFamily_cutoff_eq_KA2_BAUGP L hj, L.slim_cutoff_apply_BAUGP hj y]
   simp only [mem_ball.mp hy, ↓reduceIte]
 
-/-- The edge coordinate `η_j` is `(1 + σ)/ρ(j)`-Lipschitz for the physical distance. -/
 theorem EdgeFamilyOn.coord_lipschitz_KA2_BAUGP {β : ℕ → ℝ}
     (F : EdgeFamilyOn X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc U₁ U₂) (hσc : 0 ≤ 1 + σc) {j : X}
     (hj : j ∈ F.centres) (y z : X) :
@@ -209,9 +188,6 @@ theorem EdgeFamilyOn.coord_lipschitz_KA2_BAUGP {β : ℕ → ℝ}
   change |C.coord y - C.coord z| ≤ (1 + σc) / ρ j * @dist X mX.toDist y z
   linarith
 
-/-- **The edge height near a collar point** (LFR38's collar, LC84 item 3): at a collar point `x` of
-the chart at `j`, `ρ(x)/ρ(j) ≥ 99/100` and `t = F/ρ` is `(1 + γ)/ρ(x)`-Lipschitz on the physical
-ball `B(x, 100ρ(x))`. -/
 theorem EdgeFamilyOn.height_lipschitz_of_collar_KA2_BAUGP {β : ℕ → ℝ}
     (F : EdgeFamilyOn X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc U₁ U₂) {j : X} (hj : j ∈ F.centres)
     {x : X} (hx : x ∈ ball j (100 * Δ * ρ j)) (hcoord : |F.coord_BAUGA j x| ≤ 10 * Δ)
@@ -264,6 +240,5 @@ theorem EdgeFamilyOn.height_lipschitz_of_collar_KA2_BAUGP {β : ℕ → ℝ}
   exact h
 
 end Families
-
 
 end DifferentialGeometry.Geometry.Collapse

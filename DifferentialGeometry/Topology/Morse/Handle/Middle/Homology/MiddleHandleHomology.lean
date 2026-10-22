@@ -1022,7 +1022,6 @@ theorem tubeCoord_spec (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : GradientLike
     have h2 : 0 ≤ δ * D.rm x hx := by positivity
     nlinarith only [h1, h2, hε]
 
-
   set c := f x + ε with hc
   have hcab : c ∈ Icc a b := ⟨by linarith only [ht, htτ, hc, hε], by linarith only [hτt', ht', hc]⟩
   have hcU : ∀ y, f y = c → dfV I f D.V y = -1 := fun y hy =>

@@ -11,7 +11,7 @@ import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 set_option autoImplicit false
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Topology.Manifold
 open scoped Manifold
 

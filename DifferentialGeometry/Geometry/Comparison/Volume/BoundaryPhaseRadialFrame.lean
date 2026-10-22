@@ -4,11 +4,6 @@ import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPhaseWronskian
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryBirthWronskianFrame
 import DifferentialGeometry.Geometry.Connection.ParallelTransport.AffineReparam
 
-/-!
-Actual native phase angular radial pairings are affine and covariant pairings are conserved.
-Real flow energy gives the native phase velocity norm without a unit-speed premise.
--/
-
 set_option autoImplicit false
 
 noncomputable section

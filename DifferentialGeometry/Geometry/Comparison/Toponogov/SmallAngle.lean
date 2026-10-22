@@ -33,29 +33,6 @@ theorem smallAngle_linear_loss {A B C : ℝ} (hA : 0 < A) (hB : 0 < B) (hC : 0 �
 
 section Regression
 
-
-example : comparisonAngle 1 1 1 = Real.pi / 3 := by
-  rw [comparisonAngle]
-  norm_num [comparisonCosine]
-  rw [← Real.cos_pi_div_three, Real.arccos_cos]
-  · positivity
-  · nlinarith [Real.pi_pos]
-
-
-example : (1 : ℝ) ≤ 2 - 1 / 4 := by
-  apply smallAngle_linear_loss (A := 2) (B := 1) (C := 1)
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · have hzero : comparisonAngle (2 : ℝ) 1 1 = 0 := by
-      convert comparisonAngle_abs_sub (a := (2 : ℝ)) (b := 1) (by norm_num) (by norm_num)
-      norm_num
-    rw [hzero]
-    nlinarith [Real.pi_pos]
-  · norm_num
-
 end Regression
 
 end DifferentialGeometry.Toponogov

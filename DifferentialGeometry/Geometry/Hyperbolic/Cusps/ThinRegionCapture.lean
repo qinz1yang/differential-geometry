@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Hyperbolic.Cusps.ApproximationThinness
 import DifferentialGeometry.Geometry.Hyperbolic.ThinRegionMembership
-import DifferentialGeometry.Geometry.Metric.Approximation.Inverse
+import DifferentialGeometry.Geometry.Metric.Approximation.InversePortHGI
 
 noncomputable section
 

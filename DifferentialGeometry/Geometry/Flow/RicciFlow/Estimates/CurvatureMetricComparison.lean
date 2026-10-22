@@ -3,7 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivati
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Set
 open DifferentialGeometry.Geometry.Curvature
@@ -79,4 +79,4 @@ theorem metric_inner_le_reference_of_curvature_bound
           (A * g.inner x v v) := mul_le_mul_of_nonneg_left (hinit v) (Real.exp_pos _).le
     _ = _ := by ring
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

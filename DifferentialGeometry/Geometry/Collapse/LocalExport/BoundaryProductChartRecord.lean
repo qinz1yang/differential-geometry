@@ -1,21 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceFibresV2
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryProductChartKernel
 
-/-!
-# G17 kernel (c): `SmoothProductChartAt_BIFc` from the record of one marked chart (S-BAUG-D2)
-
-`smoothProductChartAt_of_record_BAUGD` (generic, chain-free): given the interior manifold `N` with a
-smooth embedding `ι : N → M` into the carrier (landing in the manifold interior), a stage map
-`f : M → H` with source `X = f⁻¹(B) ⊆ ι(N)`, the record `(κ, σ₀, Wb, Mk)` of one marked chart on the
-big base `Wb` (`B = Wb ∩ O'`), a smooth coordinate `g = κ ∘ f ∘ ι` that is a submersion where the
-chart is active, properness of `f|X` over compact subsets of `B`, and the whole fibre over
-`y ∈ B ∩ Mk` as a smooth embedded standard fibre `ψ : F → N`, the whole-fibre product chart
-`SmoothProductChartAt_BIFc IM IF k f X B y` exists. Pieces: `baseChart_of_record_BAUGD` (the base
-parametrization `σ₀ ∘ univBall`), `exists_productChart_of_proper_submersion_BAUGD` (Ehresmann over a
-ball), and the composition with `ι` (a smooth embedding of a boundaryless manifold into the interior
-of a manifold with corners).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -38,9 +23,6 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensiona
   {M : Type} [TopologicalSpace M] [ChartedSpace HM M] [IsManifold IM ∞ M]
   {H : Type} [NormedAddCommGroup H] [NormedSpace ℝ H]
 
-/-- **A smooth product chart over a marked base piece from the record of one chart** (see the
-module docstring). `Pi` is the open piece of the stage in which the active region lives (the ratio
-piece of the chart): the submersion hypothesis `hreg` is asked only over `Mk ∩ Pi`. -/
 theorem smoothProductChartAt_of_record_BAUGD {k : ℕ} (hk : 0 < k)
     (hdim : k < Module.finrank ℝ E)
     {EF : Type} [NormedAddCommGroup EF] [NormedSpace ℝ EF] [FiniteDimensional ℝ EF]
@@ -74,13 +56,11 @@ theorem smoothProductChartAt_of_record_BAUGD {k : ℕ} (hk : 0 < k)
   let R : Set N := {x | ι x ∈ X ∧ f (ι x) ∈ Mk ∩ Pi ∧ g x ∈ ball (κ y) ε}
   have hR : IsOpen R :=
     hXopen.inter (((hMk.inter hPi).preimage hfι).inter (isOpen_ball.preimage hg.continuous))
-  -- on `R` the stage map is recovered from the coordinate
   have hpoint : ∀ x ∈ R, f (ι x) = σ₀ (g x) := by
     intro x hx
     have hfB : f (ι x) ∈ B := himg ▸ mem_image_of_mem f hx.1
     rw [hB] at hfB
     exact (hc _ ⟨hfB.1, hx.2.1.1⟩).2.symm
-  -- the points over the ball `ball (κ y) ε` in the base
   have hσB : ∀ b ∈ ball (κ y) ε, σ₀ b ∈ B ∧ σ₀ b ∈ Mk ∩ Pi := by
     intro b hb'
     have h := hb b (hsub hb')
@@ -138,7 +118,6 @@ theorem smoothProductChartAt_of_record_BAUGD {k : ℕ} (hk : 0 < k)
   obtain ⟨h0, hσsm, hσemb, hσinj, hκσ, hσrange⟩ := baseChart_of_record_BAUGD κ σ₀ Wb Mk
     (O' ∩ Pi) ha hb hc hy' hε' (hball.trans hsub) (fun b hb' => hO b (hball hb'))
   set c := OpenPartialHomeomorph.univBall (κ y) ε' with hcdef
-  -- the composite `ι ∘ Φ` is a smooth embedding into `M`
   have hnt : Nontrivial (EuclideanSpace ℝ (Fin k) × EF) := by
     have : Nontrivial (EuclideanSpace ℝ (Fin k)) :=
       Module.nontrivial_of_finrank_pos (R := ℝ) (by rw [finrank_euclideanSpace_fin]; exact hk)
@@ -164,7 +143,7 @@ theorem smoothProductChartAt_of_record_BAUGD {k : ℕ} (hk : 0 < k)
     ext w
     simp only [mem_inter_iff, mem_preimage]
     tauto
-  · -- the whole preimage of the base piece is the image of the chart
+  ·
     have hrange : range (ι ∘ Φ) = ι '' (R ∩ g ⁻¹' ball (κ y) ε') := by
       rw [← hΦrange, range_comp]
     rw [hrange, hσrange]

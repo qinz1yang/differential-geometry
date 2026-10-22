@@ -2,33 +2,13 @@ import DifferentialGeometry.Geometry.Fibration.ActualFullMarkerContributors
 import DifferentialGeometry.Geometry.Fibration.ActualSlimDerivativeComparison
 import DifferentialGeometry.Analysis.Calculus.GraphCoverageAdapters
 
-/-!
-# SGP05 and SGP06: the tiers that do not use the model graph (actual LC87 packets)
-
-Blueprint `master207B.tex`, SGP05 (`lem:fibration-slim-all-preimage-rank`, B:4667–4709) and SGP06
-(`thm:fibration-actual-third-cloud`, B:4711–4786), bound to CGP01's actual map
-`𝓔⁰ = cgpGlobalMap L Z` and its `Q₃` projection `π₃𝓔⁰ = cgpProjMap L Z (cgpQ3Tags L Z)`.
-Units: `L = 10⁶Δ`, `ℓ = 10⁵Δ`, `D_i = B(i, .95Lρ(i))`, `η_i` the ORIGINAL slim coordinate.
-
-* `sgp05_full_marker`: every preimage `q` of `x = π₃𝓔⁰(p)` (with `p ∈ B(i, Lρ(i))`,
-  `|η_i(p)| ≤ 8ℓ`) has slim cutoff `ζ_i(q) = 1` and `η_i(q) = η_i(p)` ("the full marker of `i` at
-  `x` forces `ζ_i(q) = 1` … its vector block then gives `η_i(q) = η_i(p)`").
-* `sgp05_reference_bounds`: on `D_i`, the original reference-axis test with positive sign gives
-  a `ρ(i)⁻²g`-unit `w` with `dη_i(w) > 9/10`, and `|dη_i(w)| ≤ 2√(ρ(i)⁻²g(w, w))` for all `w`
-  (`9/10 < ‖ρ(i) dη_i(q)‖ ≤ 2` in the original metric).
-* `sgp06_coordinate_coverage`: every `|u| ≤ 8ℓ` is `η_i(q_u)` for a point `q_u` of the original
-  enlargement `Ã₃` with full marker (LFR20's surjectivity: exact coordinate coverage).
-* `sgp06_localization`: FC03 on `π₃𝓔⁰`: if `|π₃𝓔⁰(q) − π₃𝓔⁰(p)| ≤ Rρ(i)`, `R < 1/100`, and `p` has
-  `|η_i(p)| ≤ 7ℓ`, then `q` has full `i` marker and `|η_i(q) − η_i(p)| < ℓ/10`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Analysis
 
@@ -55,15 +35,12 @@ section Marker
 variable (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
   (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V)
 
-/-- `planeAxis` is injective. -/
 theorem planeAxis_injective_SGP3 : Function.Injective planeAxis := by
   intro a b h
   have h' : ‖planeAxis (a - b)‖ = 0 := by rw [map_sub, h, sub_self, norm_zero]
   rw [norm_planeAxis, abs_eq_zero, sub_eq_zero] at h'
   exact h'
 
-/-- **SGP05, the full marker at every preimage.** If `p ∈ B(i, Lρ(i))` has `|η_i(p)| ≤ 8ℓ`, every
-`q` with `π₃𝓔⁰(q) = π₃𝓔⁰(p)` has slim cutoff `ζ_i(q) = 1` and `η_i(q) = η_i(p)`. -/
 theorem sgp05_full_marker (i : L.slim.finite_centres.toFinset) {p q : X}
     (hp : p ∈ ball i.1 (10 ^ 6 * Δ * ρ i.1))
     (hη : |(L.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord p| ≤ 8 * 10 ^ 5 * Δ)
@@ -93,19 +70,6 @@ theorem sgp05_full_marker (i : L.slim.finite_centres.toFinset) {p q : X}
   rw [hcutq, hcutp, mul_one] at hfst
   exact ⟨hcutq, planeAxis_injective_SGP3 (smul_right_injective _ hri.ne' hfst)⟩
 
-/-- SGP05's full marker with the blueprint's core threshold `|η_i(p)| ≤ 7ℓ` verbatim. -/
-example (i : L.slim.finite_centres.toFinset) {p q : X} (hΔ : 0 ≤ Δ)
-    (hp : p ∈ ball i.1 (10 ^ 6 * Δ * ρ i.1))
-    (hη : |(L.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord p| ≤
-      7 * (10 ^ 5 * Δ))
-    (hpq : cgpProjMap L Z (cgpQ3Tags L Z) q = cgpProjMap L Z (cgpQ3Tags L Z) p) :
-    L.slim.cutoff i.1 q = 1 ∧
-      (L.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord q =
-        (L.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord p :=
-  sgp05_full_marker L Z i hp (by nlinarith) hpq
-
-/-- **SGP06, exact coordinate coverage.** Every `|u| ≤ 8ℓ` is `η_i(q)` for a point `q` of the
-original enlargement `Ã₃ = fc27SlimSet L 8` in `B(i, Lρ(i))` with full marker `ζ_i(q) = 1`. -/
 theorem sgp06_coordinate_coverage (hΔ : 0 ≤ Δ) (i : L.slim.finite_centres.toFinset) {u : ℝ}
     (hu : |u| ≤ 8 * 10 ^ 5 * Δ) :
     ∃ q ∈ fc27SlimSet L 8, q ∈ ball i.1 (10 ^ 6 * Δ * ρ i.1) ∧
@@ -121,9 +85,6 @@ theorem sgp06_coordinate_coverage (hΔ : 0 ≤ Δ) (i : L.slim.finite_centres.to
   rw [slimFamily_cutoff_eq_KA2 L hi]
   exact SlimCentre.cutoff_eq_one_of_abs_coord_le _ hq hqη
 
-/-- **SGP06, localization (FC03 on `π₃𝓔⁰`).** If `p ∈ B(i, Lρ(i))` has `|η_i(p)| ≤ 7ℓ` and
-`|π₃𝓔⁰(q) − π₃𝓔⁰(p)| ≤ Rρ(i)` with `0 ≤ R < 1/100`, then `q ∈ B(i, Lρ(i))`, `ζ_i(q) = 1` (full
-marker), `|η_i(q) − η_i(p)| < ℓ/10` and `|η_i(q)| < 8ℓ`. -/
 theorem sgp06_localization (hΔ : 1 ≤ Δ) (i : L.slim.finite_centres.toFinset) {p q : X}
     (hp : p ∈ ball i.1 (10 ^ 6 * Δ * ρ i.1))
     (hη : |(L.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord p| ≤
@@ -192,8 +153,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
 
-/-- SGP05's reference budget: `1 − (σ + 3δ/(10L − 2δ)) > 9/10` for `σ < 1/100`, `δ = 1/2`,
-`L ≥ 10⁶`. -/
 theorem sgp05_reference_budget_SGP3 {σ L : ℝ} (hσ : σ < 1 / 100) (hL : 1000000 ≤ L) :
     9 / 10 < 1 - (σ + (3 * (1 / 2) + 2 * 0) / (10 * L - 2 * (1 / 2))) := by
   have hden : 1 ≤ 10 * L - 2 * (1 / 2) := by linarith
@@ -204,10 +163,6 @@ theorem sgp05_reference_budget_SGP3 {σ L : ℝ} (hσ : σ < 1 / 100) (hL : 1000
   have : (3 : ℝ) / 2 / 9999999 < 1 / 100 := by norm_num
   linarith
 
-/-- **SGP05, the reference bounds.** On `D_i`: the original reference-axis test with POSITIVE sign
-gives a `ρ(i)⁻²g`-unit vector `w` with `dη_i(w) > 9/10` (the SGP03 lift toward
-`(u_i(q) + 10L, v_i(q))`), and `|dη_i(w)| ≤ 2√(ρ(i)⁻² g(w, w))` for every `w` (the
-`(1 + σs)`-Lipschitz bound): `9/10 < ‖ρ(i) dη_i(q)‖ ≤ 2` in the original metric. -/
 theorem sgp05_reference_bounds (S : SlimFamily X g hmetric ρ hρ β Δ σs K) (hΔ : 1 ≤ Δ)
     (hσs : 0 < σs) (hσs1 : σs < 1 / 100)
     (hβ : β 1 ≤ min (1 / (1000 * (1000000 * Δ))) (1 / 2 / 100)) {i : X} (hi : i ∈ S.centres)

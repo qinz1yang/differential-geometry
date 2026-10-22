@@ -1,11 +1,12 @@
 import DifferentialGeometry.Geometry.Connection.Smoothness
 import DifferentialGeometry.Geometry.Connection.LeviCivita.Basic
 import Mathlib.Analysis.Calculus.Deriv.Basic
+
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle
 open scoped Manifold ContDiff
@@ -96,4 +97,4 @@ theorem metric_derivWithin_eq_neg_two_drivingTensor_of_isMetricEvolutionOn
 
 end Interval
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

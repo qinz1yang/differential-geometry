@@ -1,18 +1,4 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatWalls
-
-/-!
-# Angle domains in the vertex discs of a flat closed triangle fold
-
-Lane B3 (design `docs/geometrization/handoffs/20261004-design-b3-closed-triangle-assembly.md`,
-§2.4, with review 27: the angle domains of the certificate and the single-valuedness of the phase).
-The main set meets each vertex disc only in the good sector of that vertex, where the apex angle
-`pⱼ arg ω̂ⱼ` lies in `(-π/2, 3π/2)` and the phase formula of the vertex holds: in the disc about
-`v₁`, `-θ₁/2 < arg rotOne < 3θ₁/2` (`sector_one`); about `v₂`, `-θ₂/2 < arg rotTwo < 3θ₂/2`
-(`sector_two`); about `0`, `-θ₃/2 < arg z < 3θ₃/2` (`sector_three`). The open triangle gives the
-sector `(0, θⱼ)` from the signs of the two walls through the vertex; the patches give the wedges
-of their definitions or are excluded by their image conditions.
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatWalls
 
 set_option autoImplicit false
 
@@ -20,7 +6,7 @@ noncomputable section
 open Set Complex Filter
 open scoped ComplexConjugate ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace ClosedTriangle
 
@@ -188,4 +174,4 @@ theorem sector_three {z : ℂ} (hm : z ∈ mainSet D) (hd : z ∈ discThree D) :
 
 end ClosedTriangle
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

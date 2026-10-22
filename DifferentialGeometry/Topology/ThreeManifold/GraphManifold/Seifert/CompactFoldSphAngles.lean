@@ -1,22 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphCircle
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldAngles
 
-/-!
-# Angles of the spherical bridges along circles about the vertices
-
-Lane CF-S, tier 2, curvature `+4` (design `docs/geometrization/handoffs/
-20261004-design-cf-compact-triangle-fold.md`, §4). The profile functions are
-`sphCanon j = sphCanonF τⱼ ϖⱼ` with `sphCanonF τ x = (x - τ)/(1 + x τ)`, increasing in `x`
-(`hasDerivAt_sphCanonF`). Along the circle `sphCirc a z` about a vertex `a` the profile of another
-vertex `b` changes at the rate `Im (b̄' ω) · K` with `K > 0`, `ω`, `b'` the disc coordinates of
-`z`, `b` at `a` (`exists_hasDerivAt_sphCanon_sphCirc`).
-
-The angle of a `twoCircle` bridge about one of its centres, written with A4's `halfArg` or
-`negHalfArg`, has an explicit derivative along any curve on which the radius about that centre is
-constant (`hasDerivAt_halfArg_curve_sph`, `hasDerivAt_negHalfArg_curve_sph`, the curve form of
-`hasDerivAt_halfArg_twoCircle'`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -24,7 +8,7 @@ noncomputable section
 open Complex Set Filter
 open scoped ComplexConjugate ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 def sphCanonF (τ x : ℝ) : ℝ := (x - τ) / (1 + x * τ)
 
@@ -126,7 +110,6 @@ theorem exists_hasDerivAt_canonF_sphCirc {a b z : ℂ} {τ : ℝ} (hτ : 0 ≤ �
     (1 + ‖sphMoeb a b‖ ^ 2) / (‖1 + conj (sphMoeb a b) * sphMoeb a z‖ ^ 4 * ‖sphMoeb b z‖)),
     by positivity, h.congr_deriv (by ring)⟩
 
-
 theorem re_pos_of_im_eq_zero_sph {w : ℂ} (h : 0 < ‖w‖ + w.re) (hi : w.im = 0) : 0 < w.re := by
   have hn : ‖w‖ = |w.re| := by
     rw [← Complex.re_add_im w, hi]
@@ -173,7 +156,6 @@ theorem hasDerivAt_re_curve_sph {γ : ℝ → ℂ} {V : ℂ} (hγ : HasDerivAt �
   refine (reCLM.hasFDerivAt.comp_hasDerivAt (0 : ℝ) hγ).congr_deriv ?_
   simp
 
-
 theorem re_lt_of_pairDom_im_zero {t : ℝ} {ζ : ℂ} (hζ : ζ ∈ sphPairDom t) (hY : ζ.im = 0) :
     ζ.re < t := by
   obtain ⟨-, h2, h3, -, -, -⟩ := hζ
@@ -186,7 +168,6 @@ theorem re_lt_of_pairDom_im_zero {t : ℝ} {ζ : ℂ} (hζ : ζ ∈ sphPairDom t
   unfold sphPairNum at h3
   rw [hm, mul_div_cancel₀ _ h2.ne'] at h3
   linarith
-
 
 theorem hasDerivAt_normSq_curve_sph {δ : ℝ → ℂ} {D : ℂ} (hδ : HasDerivAt δ D 0) :
     HasDerivAt (fun t => Complex.normSq (δ t))
@@ -449,7 +430,6 @@ theorem exists_hasDerivAt_sphAngleZeroAtThree {z : ℂ} (hz : z ∈ σ.sphDomZer
       (div_neg_of_pos_of_neg (mul_pos (mul_pos (by unfold compactProfileSlope; norm_num)
         (tTwoThree_pos_sph hs)) hK) (by norm_num))
 
-
 omit hs in
 theorem one_add_vertexTwo_ne_of_domTwo {z : ℂ} (hz : z ∈ σ.sphDomTwo) :
     1 + conj σ.vertexTwo * z ≠ 0 := by
@@ -664,7 +644,6 @@ theorem exists_hasDerivAt_sphAngleZeroAtTwo {z : ℂ} (hz : z ∈ σ.sphDomZero)
       (div_pos (div_pos (mul_pos (mul_pos (by unfold compactProfileSlope; norm_num) hK)
         (mul_pos (tTwoThree_pos_sph hs) (by positivity))) hN) (by norm_num))
 
-
 theorem sphMoeb_vertexOne_eq_rotOne (z : ℂ) :
     sphMoeb σ.vertexOne z = -(exp ((σ.θ₃ : ℂ) * I) * σ.rotOne z) := by
   rw [rotOne_eq_mul_sph hs]
@@ -792,7 +771,6 @@ theorem exists_hasDerivAt_sphAngleOneAtOne {z : ℂ} (hz : z ∈ σ.sphDomOne)
       (div_pos_of_neg_of_neg (neg_neg_of_pos (div_pos (mul_pos (mul_pos
         (by unfold compactProfileSlope; norm_num) hK) (mul_pos (tOneThree_pos_sph hs)
         (by positivity))) hN)) (by norm_num))
-
 
 theorem sphMoeb_vertexTwo_ne_of_domTwo {z : ℂ} (hz : z ∈ σ.sphDomTwo) :
     sphMoeb σ.vertexTwo z ≠ 0 := by
@@ -940,4 +918,4 @@ end Spherical
 
 end CompactShape
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

@@ -10,7 +10,7 @@ open Bundle Set
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage
 
 universe u
 variable {P : OrientedThreeStage.{u}}
@@ -153,4 +153,4 @@ theorem IncomingSlab.timeTranslate_singularEndpoint_iff {s e : ℝ}
     · linarith [ht.2]
     · simpa only [timeTranslate_riemannNorm, add_sub_cancel_right] using hx
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage
+end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage

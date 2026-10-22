@@ -1,39 +1,13 @@
 import DifferentialGeometry.Geometry.Fibration.ActualRetainedMarkerCloud
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyBindings
 
-/-!
-# The three actual clouds of FC07 / FC27: sets, radii and the scale comparison (MC)
-
-Blueprint `master207B.tex`: FC04 (`lem:fibration-image-scale`, B:211), FC07
-(`found:fibration-two-cloud`, B:352), FC26 (`lem:fibration-projected-radii`, B:1625), FC27
-(`found:fibration-projected-clouds`, B:1658) and CFS07
-(`lem:fibration-cloud-marker-scale-comparison`, B:2188), bound to CGP01's actual map
-`𝓔⁰ = cgpGlobalMap L Z`. This is the cloud DATA of the three original clouds (the (CS) plane
-tests themselves are produced by TCP06 / SGP06 / EGP07).
-
-* `cgpQ2Tags`, `cgpQ3Tags`: the tags of `Q₂ = H₀ ⊕ H_s ⊕ H_e` and `Q₃ = H₀ ⊕ H_s` (FC01, B:109);
-  `cgpProjMap L Z t = π_t ∘ 𝓔⁰` (`π_t = blockRestrict t`); `cgpMarker_projMap`: a projection
-  retaining a whole block keeps its marker.
-* `fc04Set L Z θ` (`Ã₁`: `θ = 8`, `A₁`: `θ = 7`), `fc27EdgeSet L θ` (`|η_j| ≤ θΔ`, `t ≤ θΔ`,
-  `j ∈ I_e`), `fc27SlimSet L θ` (`|η_j| ≤ θ·10⁵Δ`, `j ∈ I_s`), each inside the chart's smooth
-  domain.
-* `scale_ratio_of_any_preimages_KA3`: CFS07's argument for ARBITRARY preimages ("independently of
-  the choices", B:1639).
-* `projected_cloud_scale_KA3`, `fc27_edge_cloud_scale`, `fc27_slim_cloud_scale`: (AS), full markers
-  on `S̃_j = π_j𝓔⁰(Ã_j)`, FC26's radius inequality and CFS07's (MC) (`3/5 … 5/3`, `L'Σ ≤ 1/5`) for
-  ANY preimages of points of `S̃_j`.
-* `fc04_first_cloud_scale`: FC04's exact radius `r₁ = Σ x_ρ` on the image of `𝓔⁰`: value `Σρ`,
-  `Σ`-Lipschitz, and (MC) with `B = 5/3`.
-Parameter ranges: `Δ ≥ 1`, `Λ ≥ 0`, `Λ·10⁶Δ ≤ 1/4`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -50,9 +24,6 @@ section Generic
 
 variable {M H I : Type*} [PseudoMetricSpace H]
 
-/-- CFS07 for ANY preimages (B:2188, "does not require continuity or descent of the chosen
-radius"): (AS) at every preimage with a positive marker and full markers at both image points give
-`3/5 ≤ ρ(q)/ρ(p) ≤ 5/3` whenever `|f q − f p| ≤ L'·max(Σρ(q), Σρ(p))` and `L'Σ ≤ 1/5`. -/
 theorem scale_ratio_of_any_preimages_KA3 (f : M → H) (ρ : M → ℝ) (marker : I → H → ℝ)
     (R : I → ℝ) (hR : ∀ i, 0 < R i) (hLip : ∀ i, LipschitzWith 1 (marker i))
     (hAS : ∀ i p, 0 < marker i (f p) → 3 * R i / 4 ≤ ρ p ∧ ρ p ≤ 5 * R i / 4)
@@ -107,7 +78,6 @@ section Defs
 variable (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
   (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V)
 
-/-- Membership of a tag of `𝓔⁰` in `Q₂ = H₀ ⊕ H_s ⊕ H_e` (FC01, B:109). -/
 def cgpInQ2 : CGPTag L Z → Bool
   | .inl _ => false
   | .inr (.inl _) => true
@@ -115,7 +85,6 @@ def cgpInQ2 : CGPTag L Z → Bool
   | .inr (.inr (.inr (.inl _))) => true
   | .inr (.inr (.inr (.inr _))) => false
 
-/-- Membership of a tag of `𝓔⁰` in `Q₃ = H₀ ⊕ H_s` (FC01, B:110). -/
 def cgpInQ3 : CGPTag L Z → Bool
   | .inl _ => false
   | .inr (.inl _) => true
@@ -123,34 +92,24 @@ def cgpInQ3 : CGPTag L Z → Bool
   | .inr (.inr (.inr (.inl _))) => true
   | .inr (.inr (.inr (.inr _))) => false
 
-/-- The tags of `Q₂`: slim, edge and zero blocks. -/
 def cgpQ2Tags : Finset (CGPTag L Z) :=
   Finset.univ.filter fun t => cgpInQ2 L Z t = true
 
-/-- The tags of `Q₃`: slim and zero blocks. -/
 def cgpQ3Tags : Finset (CGPTag L Z) :=
   Finset.univ.filter fun t => cgpInQ3 L Z t = true
 
 open Classical in
-/-- `π_s 𝓔⁰`: the actual map followed by the orthogonal projection onto the blocks with tags in
-`s` (`Q₂`, `Q₃` for `s = cgpQ2Tags`, `cgpQ3Tags`). -/
 def cgpProjMap (t : Finset (CGPTag L Z)) (p : X) : BlockSpace (fun _ : CGPTag L Z => ℝ²) :=
   blockRestrict t (cgpGlobalMap L Z p)
 
-/-- FC04's first-image sets `Ã₁` (`θ = 8`) and `A₁` (`θ = 7`): points of a circle chart's smooth
-domain `B(j, 200ρ(j))` with `‖η_j‖ ≤ θ` (B:213). -/
 def fc04Set (θ : ℝ) : Set X :=
   {p | ∃ j : L.circle.finite_centres.toFinset, p ∈ ball j.1 (200 * ρ j.1) ∧
     ‖cgpCoord L Z (.inl j) p‖ ≤ θ}
 
-/-- FC27's edge sets (B:1660): points of an edge chart's smooth domain `B(j, 100Δρ(j))` with
-`|η_j| ≤ θΔ` and `η_{E'} = t = F/ρ ≤ θΔ` (`θ = 8`: enlargement, `θ = 7`: core). -/
 def fc27EdgeSet (θ : ℝ) : Set X :=
   {p | ∃ j : L.edge.finite_centres.toFinset, p ∈ ball j.1 (100 * Δ * ρ j.1) ∧
     |L.edge.coord j.1 p| ≤ θ * Δ ∧ cgpHeight L p ≤ θ * Δ}
 
-/-- FC27's slim sets (B:1662): points of a slim chart's smooth domain `B(j, 10⁶Δρ(j))` with
-`|η_j| ≤ θ·10⁵Δ` (`θ = 8`: enlargement, `θ = 7`: core). -/
 def fc27SlimSet (θ : ℝ) : Set X :=
   {p | ∃ j : L.slim.finite_centres.toFinset, p ∈ ball j.1 (10 ^ 6 * Δ * ρ j.1) ∧
     |(L.slim.centre j.1 ((Set.Finite.mem_toFinset _).mp j.2)).coord p| ≤ θ * 10 ^ 5 * Δ}
@@ -187,10 +146,6 @@ section Clouds
 variable (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
   (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V)
 
-/-- FC26 + CFS07 for a projected image `π_t 𝓔⁰` that retains the WHOLE blocks of the retained
-markers `ι i`, on a cloud covered by plateau sets of those markers: (AS) at every preimage with a
-positive marker, a full marker at every image point of the cloud, FC26's radius inequality and
-CFS07's (MC) for ANY preimages of image points of the cloud. -/
 theorem projected_cloud_scale_KA3 (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
     (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4) {I : Type*} (ι : I → CGPMarkerIndex L)
     (t : Finset (CGPTag L Z)) (ht : ∀ i, cgpMarkerTag L Z (ι i) ∈ t) (core : I → Set X)
@@ -249,10 +204,6 @@ theorem projected_cloud_scale_KA3 (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
       (fun i => ρ (cgpMarkerCentre L (ι i))) (fun i => hρ _)
       (fun i => lipschitzWith_cgpMarker L Z (ι i)) hs hsg hL' hLsg hi hj hd
 
-/-- **FC27, edge cloud data** (B:1658–1665) on the actual `𝓔⁰`: `S̃₂ = π₂𝓔⁰(Ã₂)`,
-`Ã₂ = {|η_j| ≤ 8Δ, t ≤ 8Δ}` (`j ∈ I_e`) retains the whole edge blocks. (AS) for every preimage
-with a positive edge marker; a full edge marker at every point of `S̃₂`; FC26's selected-radius
-inequality and CFS07's (MC) for ANY preimages of points of `S̃₂`. -/
 theorem fc27_edge_cloud_scale (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4) :
     (∀ (j : L.edge.finite_centres.toFinset) p,
       0 < cgpMarker L Z (.inr (.inr j)) (cgpProjMap L Z (cgpQ2Tags L Z) p) →
@@ -281,9 +232,6 @@ theorem fc27_edge_cloud_scale (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hsmall : Λ * (
       hp.2.1 hp.2.2)
     (fc27EdgeSet L 8) (fun p hp => hp)
 
-/-- **FC27, slim cloud data** (B:1662–1665) on the actual `𝓔⁰`: `S̃₃ = π₃𝓔⁰(Ã₃)`,
-`Ã₃ = {|η_j| ≤ 8·10⁵Δ}` (`j ∈ I_s`) retains the whole slim blocks. (AS), full slim markers on `S̃₃`,
-FC26's selected-radius inequality and CFS07's (MC) for ANY preimages of points of `S̃₃`. -/
 theorem fc27_slim_cloud_scale (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4) :
     (∀ (j : L.slim.finite_centres.toFinset) p,
       0 < cgpMarker L Z (.inr (.inl j)) (cgpProjMap L Z (cgpQ3Tags L Z) p) →
@@ -318,9 +266,6 @@ theorem fc27_slim_cloud_scale (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hsmall : Λ * (
       exact SlimCentre.cutoff_eq_one_of_abs_coord_le _ hp.1 hp.2)
     (fc27SlimSet L 8) (fun p hp => hp)
 
-/-- **FC04 on the actual first image** (B:211): the radius `r₁ = Σ x_ρ` read from the scale block of
-`𝓔⁰` is `Σρ(p)` at `𝓔⁰ p`, `Σ`-Lipschitz on `H`, and satisfies (MC) with `B = 5/3` on the whole
-image (in fact `4/5 … 5/4`) whenever `L'Σ ≤ 1/5` (no sign condition on `L'` is needed). -/
 theorem fc04_first_cloud_scale {L' sg : ℝ} (hsg : 0 ≤ sg) (hLsg : L' * sg ≤ 1 / 5) :
     (∀ p, scaleRadius (cgpScaleTag L Z) sg (cgpGlobalMap L Z p) = sg * ρ p) ∧
     (∀ x y : BlockSpace (fun _ : CGPTag L Z => ℝ²),

@@ -4,12 +4,6 @@ import DifferentialGeometry.Geometry.Comparison.ModelAngle
 import DifferentialGeometry.Geometry.Comparison.SectionalLowerBound
 import DifferentialGeometry.Geometry.Exponential.FiniteMetric.SmoothAgreement
 
-/-!
-The smooth hinge comparison only needs nonnegative sectional curvature in the prescribed ball.
-The minimizing-lens radius estimate supplies that local hypothesis, and negative-curvature
-comparison passes to zero without altering either exponential arm or its initial direction.
--/
-
 set_option autoImplicit false
 
 noncomputable section

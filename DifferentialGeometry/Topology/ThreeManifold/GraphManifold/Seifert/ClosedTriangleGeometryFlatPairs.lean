@@ -1,33 +1,15 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatReduce
-
-/-!
-# Same-image pairs of a flat closed triangle fold
-
-Lane B3 (design `docs/geometrization/handoffs/20261004-design-b3-closed-triangle-assembly.md`,
-§3 steps 1, 3, 4, with review 27). Two points of the fold domain with the same image are related by
-the local composite relation (`foldRel_of_flatMap_eq`). By the reduction both are related to
-reduced points (over a vertex, over the triangle minus its vertices, or over its mirror), and two
-reduced points with the same image are related:
-* over a vertex: the image is a core circle, the tube coordinates agree, and with the Bézout
-  column a power of the screw of the vertex followed by a deck translation moves one to the other
-  (`foldRel_vertex_fibre`);
-* over the triangle or its mirror: `P` is injective, so the base lifts agree; `f` is injective on
-  the triangle and real exactly on the walls, so the base points agree, or they are a wall-1 pair
-  (`S₃`), a wall-2 pair (`S₂⁻¹`, or `S₃ S₁` near `v₁`), or the same point of wall 0; then the fibre
-  coordinates differ by a deck translation.
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatReduce
 
 set_option autoImplicit false
 
 noncomputable section
 open Set Complex
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold GC.Geometry
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Geometry
 open scoped Topology ComplexConjugate ContDiff Manifold
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace ClosedTriangle
 
@@ -567,4 +549,4 @@ end Final
 
 end ClosedTriangle
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

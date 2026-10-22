@@ -115,7 +115,6 @@ theorem exists_exp_projection_quadratic_cylinder
   · intro t ht y
     exact cap_inverse_on_cylinder D T G H hD hT (ψ t) (hψb t ht) y
 
-
 private theorem quadraticLevelScaling_image_sphere_eq_height_level
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {b m r t : ℝ} (hbm : b < m) (hr : 0 ≤ r) (hrsq : r ^ 2 = 2 * (m - b))
@@ -192,7 +191,6 @@ theorem image_reference_cylinder_union_cap
     · exact Or.inl ⟨hpj, hpb, hplevel⟩
     · exact Or.inr ⟨hbp, hplevel⟩
 
-
 theorem injOn_fst_of_exponential_formula
     {E X : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (G : E ≃ₘ[ℝ] E) (Q : (E × ℝ) ≃ₘ[ℝ] (E × ℝ)) (ψ : ℝ ≃ₘ[ℝ] ℝ)
@@ -213,7 +211,6 @@ theorem injOn_fst_of_exponential_formula
   change (Q (f p.1, ℓ + p.2)).1 = (Q (f q.1, ℓ + q.2)).1 at heq
   rw [hformula p hp, hformula q hq] at heq
   exact smul_right_injective E (mul_ne_zero hα (Real.exp_ne_zero _)) heq
-
 
 theorem exists_isOpen_graph_image_of_exponential_formula
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -269,7 +266,6 @@ theorem exists_isOpen_graph_image_of_exponential_formula
       simp only [inv_smul_smul₀ hk] at heq
       have he := ψ.injective heq
       linarith
-
 
 private theorem quadraticLevelScaling_height_le_of_le_norm
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

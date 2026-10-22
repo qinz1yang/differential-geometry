@@ -595,7 +595,6 @@ theorem integral_tensor_test_le_of_chart_weak_le
 
 end DifferentialGeometry.Analysis.Parabolic
 
-
 namespace DifferentialGeometry.Analysis.Parabolic
 open Integral.DivergenceTheorem
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]

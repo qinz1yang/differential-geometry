@@ -3,8 +3,8 @@ import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.WithinSmoothne
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.ChartPartition.Construction.Sobolev
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.ChartPartition.Regularity.CarrierC1
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.ChartPartition.Construction.StrictRefinement
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Minimizer.CarrierC1RegularityAbsolutelyContinuous
 import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.WithinSmoothnessScalar
+
 set_option autoImplicit false
 
 noncomputable section
@@ -15,7 +15,7 @@ open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Tensor.Coordinates
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 variable {E H M : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H]
@@ -53,6 +53,6 @@ theorem lMinCurve_c1_of_absolutelyContinuousOnInterval_of_jointContMDiffOn_metri
   · intro p
     exact chartScalar_spatial_fderiv_continuousOn_of_contMDiffOn S.base.metric hmetric p
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end

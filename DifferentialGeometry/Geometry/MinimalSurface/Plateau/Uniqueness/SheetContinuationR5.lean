@@ -4,25 +4,6 @@ import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.ConformalHarmonic
 import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.HarmonicConformalOrientation
 import DifferentialGeometry.Analysis.Complex.StrictRadius
 
-/-!
-# O-MY-R5 G3：R5-B(i) proper-sheet continuation（`proper_sheet_continuation_R5`）
-
-`U := diskExtension u`（`u` 是 trace `Γ` 的 Morrey 盘，可有孤立 branch points），`V := diskExtension q`
-（`q` Morrey、开盘 rank 2、`coincidentGermPairs q = ∅`（R3b）、`q⁻¹(Γ) ⊆ rS¹`、fiber 有限），
-面积 `A(U, D°) ≤ A(V, D_r)`（R2 等面积），以及一个 seed：`U z₀ = V W₀`、`‖W₀‖ < r`、germ `≤`。
-结论：存在 `φ`，全纯 ∨ 反全纯于 `D°`，`φ(D°) ⊆ D_r`，`U = V ∘ φ` on `D°`。
-
-D-3 四个缺口的处理（design-R5-uniqueness §2）：
-1. germ continuation：`exists_morrey_local_factor_R5`（局部一步）+ `exists_partner_of_mem_closure_R5`（闭性）；
-2. monodromy：partner 全局唯一（R3b），`sheetPartner_R5` 单值——不做路径延拓；
-3. no escape：partner 限在 `closedBall 0 r ⊆ D°`；crossing `rS¹` 由**面积**排除：
-   `A(V, D_r) ≤ A(V, φ(Ω_in)) ≤ A(U, Ω_in)`（`riemannianArea_image_le_R5`）⇒
-   `A(U, D° \ Ω_in) ≤ 0`，而 crossing
-   点外侧给出 `D° \ Ω_in` 中正面积的闭球；
-4. single-valued removability：`exists_differentiableOn_extension_R5`（此时 `φ` 已单值有界）。
-副产品：`u(D°) ∩ Γ = ∅`（`φ(D°) ⊆ D_r` 且 `q⁻¹(Γ) ⊆ rS¹`），即 D-3 要求"在调用处生产"的前提。
--/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -36,7 +17,6 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]
   [IsManifold 𝓘(ℝ, E) ∞ M] [T3Space M]
 
-/-- 全局 Lipschitz ⇒ 面积密度在有界集上可积。 -/
 theorem integrableOn_density_of_bounded_R5 (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {U : ℂ → M} {C : ℝ≥0}
     (hU : ∀ x y, riemannianEDistOf g (U x) (U y) ≤ (C : ℝ≥0∞) * edist x y)
@@ -45,7 +25,6 @@ theorem integrableOn_density_of_bounded_R5 (g : SmoothRiemannianMetric 𝓘(ℝ,
     isFiniteMeasure_restrict.mpr hs.measure_lt_top.ne
   exact integrableOn_riemannianAreaDensity_of_lipschitz g hU s
 
-/-- **G3（R5-B(i) proper-sheet continuation）**。 -/
 theorem proper_sheet_continuation_R5 {g : SmoothRiemannianMetric 𝓘(ℝ, E) M}
     (hd3 : Module.finrank ℝ E = 3) {γ : freeLoop M} {q : C(closedDisk, M)}
     (hq : IsMorreyDisk g γ q)
@@ -102,7 +81,6 @@ theorem proper_sheet_continuation_R5 {g : SmoothRiemannianMetric 𝓘(ℝ, E) M}
     intro z hz
     obtain ⟨N, hN, hNΩ, -⟩ := hprops z hz
     exact Filter.mem_of_superset hN hNΩ
-  -- 正则 seed
   have hW₀B : W₀ ∈ ball (0 : ℂ) 1 := mem_ball_zero_iff.mpr (lt_of_lt_of_le hW₀ hr1')
   have hΩne : Ω.Nonempty := by
     obtain ⟨N, Φ, hNo, hz₀N, hNB, -, -, hΦmaps, hfac, hreg⟩ :=
@@ -111,7 +89,6 @@ theorem proper_sheet_continuation_R5 {g : SmoothRiemannianMetric 𝓘(ℝ, E) M}
     obtain ⟨z₁, hz₁N, hz₁R⟩ := nonempty_inter_morrey_regular_R5 hu hΓ hNo ⟨z₀, hz₀N⟩ hNB
     obtain ⟨-, hg, -, -⟩ := hreg z₁ hz₁N hz₁R.2
     exact ⟨z₁, hz₁R.1, hz₁R.2, Φ z₁, mem_ball_zero_iff.mp (hΦmaps hz₁N).1, hfac z₁ hz₁N, hg⟩
-  -- 例外集 `C` 可数
   set C : Set ℂ := closedBall (0 : ℂ) 1 ∩ V ⁻¹' (U '' (ball (0 : ℂ) 1 \ R)) with hC
   have hCc : C.Countable := by
     have h1 : (U '' (ball (0 : ℂ) 1 \ R)).Countable := hBc.image U
@@ -124,7 +101,6 @@ theorem proper_sheet_continuation_R5 {g : SmoothRiemannianMetric 𝓘(ℝ, E) M}
     exact (h1.biUnion fun p _ => ((hfin p).image _).countable).mono h2
   have hcover : ball (0 : ℂ) r \ C ⊆ φ '' Ω :=
     sheetPartner_image_cover_R5 hu hq hd3 hVrank hcoin hr1 hfiber hRo hCc hΩne
-  -- 面积
   have hUint : ∀ s : Set ℂ, Bornology.IsBounded s → IntegrableOn (riemannianAreaDensity g U) s :=
     fun s hs => integrableOn_density_of_bounded_R5 g hULip hs
   have hVint : ∀ s : Set ℂ, Bornology.IsBounded s → IntegrableOn (riemannianAreaDensity g V) s :=
@@ -177,7 +153,6 @@ theorem proper_sheet_continuation_R5 {g : SmoothRiemannianMetric 𝓘(ℝ, E) M}
     change riemannianArea g U (ball 0 1 \ Ω) =
       riemannianArea g U (ball 0 1) - riemannianArea g U Ω at h
     linarith
-  -- 无 crossing：`closure Ω ∩ R ⊆ Ω`
   have hcl : closure Ω ∩ R ⊆ Ω := by
     rintro z ⟨hzcl, hzR⟩
     obtain ⟨W, hWK, hval, hgerm⟩ :=
@@ -243,7 +218,6 @@ theorem proper_sheet_continuation_R5 {g : SmoothRiemannianMetric 𝓘(ℝ, E) M}
   have hRΩ : R ⊆ Ω := by
     obtain ⟨z, hz⟩ := hΩne
     exact hRc.subset_of_closure_inter_subset hΩo ⟨z, hΩR hz, hz⟩ hcl
-  -- `φ` 在 `R` 上光滑、共形、有界
   have hφloc : ∀ z ∈ R, ContDiffAt ℝ ∞ φ z ∧ ConformalAt φ z := by
     intro z hz
     obtain ⟨N, hN, -, Φ, hΦ, hΦc, -, hφΦ, -, -⟩ := hprops z (hRΩ hz)
@@ -264,7 +238,6 @@ theorem proper_sheet_continuation_R5 {g : SmoothRiemannianMetric 𝓘(ℝ, E) M}
   have hdisc : ∀ b ∈ ball (0 : ℂ) 1, ∃ ε > 0, ball b ε ⊆ ball (0 : ℂ) 1 ∧
       ∀ z ∈ ball b ε, z ≠ b → z ∈ R := fun b hb =>
     punctured_subset_morrey_regular_R5 hu hΓ hb
-  -- 去掉 branch points（可去）
   obtain ⟨φ', hφ'an, hφ'R⟩ : ∃ φ' : ℂ → ℂ, (AnalyticOnNhd ℂ φ' (ball 0 1) ∨
       AnalyticOnNhd ℂ (fun z => Complex.conjCLE (φ' z)) (ball 0 1)) ∧ ∀ z ∈ R, φ' z = φ z := by
     rcases hor with han | han
@@ -326,8 +299,6 @@ theorem proper_sheet_continuation_R5 {g : SmoothRiemannianMetric 𝓘(ℝ, E) M}
       exact (hφΩ w (hRΩ hw)).2.1
     exact tendsto_nhds_unique (h1.congr' h3) h2
 
-/-- **consumer（D-3 要求在调用处生产的前提）**：G3 的输出给出 `u(D°) ∩ Γ = ∅`——`U z = V (φ z)`、
-`‖φ z‖ < r`，而 `q⁻¹(Γ) ⊆ rS¹`。 -/
 theorem morrey_interior_avoids_trace_R5 {g : SmoothRiemannianMetric 𝓘(ℝ, E) M}
     (hd3 : Module.finrank ℝ E = 3) {γ : freeLoop M} {q : C(closedDisk, M)}
     (hq : IsMorreyDisk g γ q)

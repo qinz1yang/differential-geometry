@@ -39,10 +39,6 @@ private theorem smooth_chart_gradient
   apply Complex.ext <;> simp [Function.comp_def,
     Complex.equivRealProdCLM_symm_apply, div_eq_mul_inv]
 
-/-- At a regular point of the original conformal map, its original-metric
-leading projection normalizes the actual chart derivative to the identity.
-The same coefficient supplies a unit normal and a full graph splitting.
-This theorem is applied before any seam reparametrization. -/
 theorem chartLeadingPlaneProjection_regular_normalization_and_split
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (hd3 : Module.finrank ℝ E = 3)

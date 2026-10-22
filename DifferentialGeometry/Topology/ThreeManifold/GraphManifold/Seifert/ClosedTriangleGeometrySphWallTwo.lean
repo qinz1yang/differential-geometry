@@ -1,20 +1,4 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySphPhase
-
-/-!
-# The closing identity of the spherical gauges along wall 2
-
-Lane B3d (design `docs/geometrization/handoffs/20261004-design-b3d-spherical-row.md`, §4, with
-review 32 §5.2–5.5). Let `a > 0` be real (the vertex `v₂`), `b` complex (the vertex `v₁`),
-`w = (z - a)/(1 + a z)` the disc coordinate at `a` and `w₁` that of `b`. Then
-`(1 + b̄ z)/(1 + a z) = conj (1 + a b)/(1 + a²) · (1 + w̄₁ w)` (`one_add_conj_mul_div`). If the
-reflection in the geodesic through `a`, `b` is `w ↦ κ w̄` in the disc coordinate (`‖κ‖ = 1`,
-`κ w̄₁ = w₁`), the gauge defect of a point and its mirror image is `2 arg (1 + a b)` modulo `2π`
-(`psiS_wallTwo_angle`). On the wall itself (`1 + w̄₁ w > 0`) the defect is exact
-(`psiS_sub_psiS_of_wall`), and a real number which is `2 arg (1 + a b)` modulo `2π` and within
-`2π` of it is equal to it (`eq_of_coe_angle_eq`): this fixes the branch of the real closing
-identity on every neighbourhood of the wall on which the defect stays within `π`.
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySphPhase
 
 set_option autoImplicit false
 
@@ -22,7 +6,7 @@ noncomputable section
 open Set Complex
 open scoped ComplexConjugate
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace ClosedTriangle
 
@@ -179,4 +163,4 @@ end Sph
 
 end ClosedTriangle
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

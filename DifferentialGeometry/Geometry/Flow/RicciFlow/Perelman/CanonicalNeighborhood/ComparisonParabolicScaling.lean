@@ -6,11 +6,11 @@ noncomputable section
 open Bundle Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
   {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -96,4 +96,4 @@ def MetricComparisonOn.parabolicRescale
         mul_le_mul_of_nonneg_left (C.close a b (hab.trans hp) _ (hmap hs) y hy) (by positivity)
       _ ≤ _ := mul_le_mul_of_nonneg_right hweight heps
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

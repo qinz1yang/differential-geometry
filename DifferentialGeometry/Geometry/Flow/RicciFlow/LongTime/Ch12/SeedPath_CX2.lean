@@ -6,17 +6,15 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+  DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
   DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
   DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Collapse
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- The final seed and every point of the doubled test ball are joined by a
-smooth path shorter than 3r, as in D-WBD §4.4. -/
 theorem exists_seed_to_ball_path_CX2 (P : OrientedThreeStage.{u}) (g : P.Metric)
     {p y x : P.Carrier} {r : ℝ} (hr : 0 < r)
     (hy : y ∈ riemannianBallOf g p r) (hx : x ∈ riemannianBallOf g p (2 * r)) :
@@ -35,8 +33,6 @@ theorem exists_seed_to_ball_path_CX2 (P : OrientedThreeStage.{u}) (g : P.Metric)
     exact hsum.trans_eq heq
   exact exists_lt_of_edistOf_lt g hd
 
-/-- Pointwise seeds chosen independently at different times have the same
-centre as the restriction of a single seed trace. -/
 theorem seed_trace_point_unique_CX2 (H : ObservedHistory.{u})
     {a v t : Icc (0 : ℝ) H.horizon} {hat : a ≤ t} (hav : a ≤ v) (hvt : v ≤ t)
     {y : (H.stageAt t).Carrier}
@@ -48,11 +44,8 @@ theorem seed_trace_point_unique_CX2 (H : ObservedHistory.{u})
     Subsingleton.elim _ _
   exact congrArg (fun C => C.point (H.activeStage v) le_rfl (H.activeStage_mono hvt)) heq
 
-/-- The frozen G2 centres and seeds feed G3a along a single actual trace.
-The hypothesis below spells out G2's backward-trace clause; it does not
-assume a traced region for the doubled test ball. -/
 theorem enlarged_rm_bound_along_seed_trace_CX2
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     {a c₁ : ℝ} (ha : 0 < a) (hc₁ : 0 < c₁) :
     ∃ T₀ ρ₀ K₀ : ℝ, 0 < T₀ ∧ 0 < ρ₀ ∧ 0 < K₀ ∧
@@ -92,8 +85,6 @@ theorem enlarged_rm_bound_along_seed_trace_CX2
     rwa [hpoint] at hq
   exact henlarge s v yv r hr (hsize v hlv).1 (hsize v hlv).2 hseedv hvolv q hq'
 
-/-- The precise 20r smooth-stage buffer used in G3b, with the original
-parabolic time and curvature normalizations. -/
 theorem smooth_path_first_exit_scaled_CX2 (P : OrientedThreeStage.{u}) {D : RealTimeInterval}
     (S : SolutionOn (I := ThreeModel) (M := P.Carrier) D) (hS : IsSolutionOn S)
     {a b K τ r : ℝ} (hab : a ≤ b) (hK : 0 ≤ K) (hr : 0 < r)
@@ -119,4 +110,4 @@ theorem smooth_path_first_exit_scaled_CX2 (P : OrientedThreeStage.{u}) {D : Real
   intro t ht s hs
   exact ⟨hstay t ht s hs, hRm t ht (γ s) (hstay t ht s hs)⟩
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

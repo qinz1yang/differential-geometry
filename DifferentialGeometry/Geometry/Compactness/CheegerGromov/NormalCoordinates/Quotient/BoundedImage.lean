@@ -34,8 +34,6 @@ variable
       (fun k => ((c a.1.1 k).toNormalBallChart (g k) (hEnorm k) (x a.1.1 k) hρ).transition
         ((c a.1.2 k).toNormalBallChart (g k) (hEnorm k) (x a.1.2 k) hρ)) (J a))
 
-
-
 theorem IntrinsicBallChart.eventually_mapsTo_eball_on_compact
     (b : ∀ k, M k) {r : ℝ} (hr : 0 ≤ r)
     (hcenter : ∀ i, ∀ᶠ k in atTop, edist (b k) (x i k) ≤ ENNReal.ofReal r) :

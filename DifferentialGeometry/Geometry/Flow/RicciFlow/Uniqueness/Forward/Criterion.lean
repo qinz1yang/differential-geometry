@@ -5,7 +5,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry.TensorMetric
   (metricDiffAt)
@@ -244,7 +244,6 @@ end Inputs
 
 section
 
-
 theorem forward_unique_of_assumptions
     (g₁ g₂ : Real → SmoothRiemannianMetric I M) {a b : Real}
     (Avec : Real → (y : M) →
@@ -333,6 +332,6 @@ theorem forward_unique_of_assumptions
 
 end
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end

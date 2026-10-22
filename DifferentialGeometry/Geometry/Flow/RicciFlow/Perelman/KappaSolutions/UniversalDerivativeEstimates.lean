@@ -2,17 +2,16 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Univ
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.BufferedMixedCurvature
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.MixedCurvatureScaling
 
-
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Set
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
 open CanonicalNeighborhood CanonicalNeighborhood.FiniteHorn
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped _root_.DifferentialGeometry.Manifold ContDiff
 
 universe u
@@ -27,22 +26,18 @@ private theorem threeSpace_finrank : Module.finrank ℝ ThreeSpace = 3 := by
 private local instance threeSpace_finrank_neZero : NeZero (Module.finrank ℝ ThreeSpace) :=
   ⟨by rw [threeSpace_finrank]; norm_num⟩
 
-
 def mixedCurvatureWeight (a b : ℕ) : ℝ := 1 + (a : ℝ) / 2 + b
-
 
 def UniversalMixedJetBound (a b : ℕ) (C : ℝ) : Prop :=
   ∀ (kappa : ℝ) (F : PointedFlowData.{u, 0, 0} (I := I3) ancientTimeInterval),
     IsAncientKappaSolution (I := I3) kappa F → ∀ t ≤ 0, ∀ x : F.M,
       mixedCurvatureNorm F.S a b t x ≤ C * F.S.scalar t x ^ mixedCurvatureWeight a b
 
-
 def RoundMixedJetBound (a b : ℕ) (C : ℝ) : Prop :=
   ∀ (kappa : ℝ) (F : PointedFlowData.{u, 0, 0} (I := I3) ancientTimeInterval),
     IsAncientKappaSolution (I := I3) kappa F →
     IsShrinkingSphericalSpaceFormFlow (I := I3) F → ∀ t ≤ 0, ∀ x : F.M,
       mixedCurvatureNorm F.S a b t x ≤ C * F.S.scalar t x ^ mixedCurvatureWeight a b
-
 
 theorem exists_universal_mixed_jet_bound_of_not_round (a b : ℕ) :
     ∃ C : ℝ, 0 < C ∧
@@ -80,7 +75,6 @@ theorem exists_universal_mixed_jet_bound_of_not_round (a b : ℕ) :
   have hfinal := (inv_mul_le_iff₀ hw).1 hnorm'
   linarith [hfinal]
 
-
 theorem exists_universal_mixed_jet_bound (a b : ℕ) {C₁ : ℝ}
     (hround : RoundMixedJetBound.{u} a b C₁) :
     ∃ C : ℝ, 0 < C ∧ UniversalMixedJetBound.{u} a b C := by
@@ -95,4 +89,4 @@ theorem exists_universal_mixed_jet_bound (a b : ℕ) {C₁ : ℝ}
   · exact (hmain kappa F hF hsph t ht x).trans
       (mul_le_mul_of_nonneg_right (le_max_left _ _) hR)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

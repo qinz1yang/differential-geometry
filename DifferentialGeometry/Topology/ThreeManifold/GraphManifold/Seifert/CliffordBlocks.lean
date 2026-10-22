@@ -3,40 +3,16 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Sphere
 import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Inclusion
 import DifferentialGeometry.Topology.Embedding.Diffeomorph
 
-/-!
-# The Clifford solid tori as K06 blocks
-
-`unitDiscPlanarBase : PlanarBase 1` is the closed unit disc `unitDiscSurface` with the embedding
-`w ↦ 3 w` onto the K06 model `planarModel 1 = closedBall 0 3` (the inclusion of the regular
-sublevel set composed with the scaling diffeomorphism `scaleThree`). Its collar
-`cliffordDiscCollar` is read off the solid-torus collar through `solidTorusDiscCircle`:
-`cliffordDiscCollarMap (t, s)` is the disc coordinate of `solidTorusCollar ((t, 1), s)`, which is
-`√2 seamFirst (-s) t` (`cliffordDiscCollarMap_val`), equal to `t` at height `0`; the disc
-coordinate does not depend on the second circle and the circle coordinate is the second circle
-(`solidTorusDiscCircle_solidTorusCollar`), so `solidTorusCollar` is `cliffordDiscCollar × id` under
-`solidTorusDiscCircle` (`solidTorusCollar_eq_symm`). The boundary of the disc is its unit circle
-(`unitDisc_isBoundaryPoint_iff`).
-
-Both pieces of the Clifford presentation `cliffordTorusPresentation` of the three-sphere are copies
-of `solidTorusSet` in the cut carrier, with collars `Sum.inl ∘ solidTorusCollar` and
-`Sum.inr ∘ solidTorusCollar` (the exchange of the circle factors only enters the gluing), so the
-trivialisations `cliffordPieceTrivialization` make both solid-torus pieces
-(`cliffordLeftSolidTorus`, `cliffordRightSolidTorus`) with the collar equality as above. By
-`isPrime_of_twoSolidTori` the standard three-sphere is prime and has cyclic π₁ at every point
-(`isPrime_standardThreeSphereLift_of_twoSolidTori`,
-`isCyclic_fundamentalGroup_standardThreeSphereLift_of_twoSolidTori`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 open Set Metric
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 theorem solidTorusDiscCircle_apply (p : solidTorusSet.{u}) :
     solidTorusDiscCircle p = (discOfSolidTorus p, unitOf (sphereSecond p.val)) := rfl
@@ -294,4 +270,4 @@ theorem isCyclic_fundamentalGroup_standardThreeSphereLift_of_twoSolidTori
   isCyclic_of_surjective (FundamentalGroup.fundamentalGroupMulEquivOfPathConnected
     (cliffordTorusPresentation.seamTorus ⟨0, Nat.zero_lt_one⟩ torusBase) p) (MulEquiv.surjective _)
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

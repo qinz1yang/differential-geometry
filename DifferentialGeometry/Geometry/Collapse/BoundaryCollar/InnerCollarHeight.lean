@@ -2,27 +2,13 @@ import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarHeightTransve
 import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.InnerCollarProduct
 import DifferentialGeometry.Topology.Manifold.Boundary.DefiningFunction
 
-/-!
-# Analytic data for the inner collar (F-e, row E6(i): inputs)
-
-* `mfderiv_cutoffBlend_pos`: the blend `h + φ(ρ) (ρ - c - h)` increases along `v` when `h` and `ρ`
-  do, `φ` is a nonincreasing cutoff with values in `[0, 1]` and `ρ - c - h ≤ 0`.
-* `CompactCarrier.exists_boundary_definingFunction`: a carrier with a boundary point carries a
-  smooth `ρ ≥ 0` vanishing exactly on `∂W` and a smooth field `V`, inward at `∂W`, with `dρ(V) = 1`
-  on an open neighbourhood of `∂W` (`exists_global_boundary_definingFunction` on the half-space
-  model).
-* `CuspEmbedding.exists_collar_subset`: an open set containing `X` contains a uniform collar
-  `e (z ≤ s₀)`.
-* `exists_sqrt_inner_le_of_contMDiff`: a smooth field on a compact manifold has bounded length.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Filter Bundle
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold
   DifferentialGeometry.Topology.Manifold
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -34,8 +20,6 @@ section Blend
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
 
-/-- The blend `h + φ(ρ) (ρ - c - h)` increases along `v` when `h` and `ρ` do, `φ` is a
-nonincreasing cutoff with values in `[0, 1]` and `ρ - c - h ≤ 0`. -/
 theorem mfderiv_cutoffBlend_pos {h ρ : M → ℝ} {φ : ℝ → ℝ} {c : ℝ} {y : M}
     {v : TangentSpace I y}
     (hh : MDifferentiableAt I 𝓘(ℝ, ℝ) h y) (hρ : MDifferentiableAt I 𝓘(ℝ, ℝ) ρ y)
@@ -86,8 +70,6 @@ theorem mfderiv_cutoffBlend_pos {h ρ : M → ℝ} {φ : ℝ → ℝ} {c : ℝ} 
 
 end Blend
 
-/-- A carrier with a boundary point carries a smooth boundary defining function `ρ` and a smooth
-field `V`, inward at `∂W`, with `dρ(V) = 1` on an open neighbourhood `O` of `∂W`. -/
 theorem CompactCarrier.exists_boundary_definingFunction (W : CompactCarrier.{u})
     (hb : ∃ y : W.Carrier, W.model.IsBoundaryPoint y) :
     ∃ (ρ : W.Carrier → ℝ) (O : Set W.Carrier), IsOpen O ∧ ContMDiff W.model 𝓘(ℝ, ℝ) ∞ ρ ∧
@@ -119,12 +101,11 @@ theorem CompactCarrier.exists_boundary_definingFunction (W : CompactCarrier.{u})
 variable {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {δ : ℝ}
   {X : Set W.Carrier}
 
-/-- **A uniform collar inside an open neighbourhood of `X`.** -/
 theorem CuspEmbedding.exists_collar_subset (e : CuspEmbedding W g K δ X) {O : Set W.Carrier}
     (hO : IsOpen O) (hXO : X ⊆ O) :
     ∃ s₀ : ℝ, 0 < s₀ ∧ s₀ ≤ 1 ∧ ∀ p : CuspHalfSpace, p.2.val 0 ≤ s₀ → e.toFun p ∈ O := by
-  set φ : Torus × ℝ → W.Carrier := fun q => e.toFun (q.1, halfSpaceOneLift q.2) with hφdef
-  set D₀ : Set (Torus × ℝ) := univ ×ˢ Icc (0 : ℝ) 1 with hD₀
+  set φ : Topology.Torus × ℝ → W.Carrier := fun q => e.toFun (q.1, halfSpaceOneLift q.2) with hφdef
+  set D₀ : Set (Topology.Torus × ℝ) := univ ×ˢ Icc (0 : ℝ) 1 with hD₀
   have hD₀c : IsCompact D₀ := isCompact_univ.prod isCompact_Icc
   have hmem : ∀ q ∈ D₀, ((q.1, halfSpaceOneLift q.2) : CuspHalfSpace) ∈ cuspDomain := by
     intro q hq
@@ -139,13 +120,13 @@ theorem CuspEmbedding.exists_collar_subset (e : CuspEmbedding W g K δ X) {O : S
     apply Subtype.ext
     ext i
     fin_cases i
-    simp [halfSpaceOneLift_val_zero, halfZero, halfPoint]
-  have hφ0 : ∀ x : Torus, φ (x, 0) ∈ O := by
+    simp [halfSpaceOneLift_val_zero, halfZero, halfSpacePoint]
+  have hφ0 : ∀ x : Topology.Torus, φ (x, 0) ∈ O := by
     intro x
     change e.toFun (x, halfSpaceOneLift 0) ∈ O
     rw [hlift0]
     exact hXO ((Set.ext_iff.mp e.boundary_image _).mp ⟨x, rfl⟩)
-  set Kbad : Set (Torus × ℝ) := D₀ ∩ φ ⁻¹' Oᶜ with hKbad
+  set Kbad : Set (Topology.Torus × ℝ) := D₀ ∩ φ ⁻¹' Oᶜ with hKbad
   have hKc : IsCompact Kbad := hD₀c.of_isClosed_subset
     (hφc.preimage_isClosed_of_isClosed hD₀c.isClosed hO.isClosed_compl) inter_subset_left
   have hfinal : ∀ s₀ : ℝ, s₀ ≤ 1 → (∀ q ∈ Kbad, s₀ < q.2) →
@@ -177,7 +158,6 @@ theorem CuspEmbedding.exists_collar_subset (e : CuspEmbedding W g K δ X) {O : S
     have h2 : min (q₀.2 / 2) 1 ≤ q₀.2 / 2 := min_le_left _ _
     linarith
 
-/-- A smooth vector field on a compact manifold has bounded length. -/
 theorem exists_sqrt_inner_le_of_contMDiff {E H M : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace M]
     [ChartedSpace H M] [IsManifold I ∞ M] [CompactSpace M] (g : SmoothRiemannianMetric I M)

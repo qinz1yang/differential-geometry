@@ -1,7 +1,6 @@
 import DifferentialGeometry.Geometry.Curvature.Coordinates.ScalarTrace
 import DifferentialGeometry.Analysis.Integration.Measure.VolumeDensityFamily
 
-
 noncomputable section
 
 namespace DifferentialGeometry
@@ -15,7 +14,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-namespace PDE.RicciFlow
+namespace RicciFlow
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M]
@@ -54,6 +53,6 @@ theorem traceTimeDerivMetric_eq_neg_two_scalar_of_ricciFlow
   intro j _
   ring
 
-end PDE.RicciFlow
+end RicciFlow
 
 end DifferentialGeometry

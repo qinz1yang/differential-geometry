@@ -5,7 +5,7 @@ set_option autoImplicit false
 noncomputable section
 open Set Metric Filter DifferentialGeometry.Analysis
 open scoped BigOperators NNReal ContDiff Manifold
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 universe u
 
 theorem exists_uniform_large_cloud_nearest_blueprint_budget
@@ -217,4 +217,4 @@ theorem exists_uniform_retained_marker_cloud_nearest_finite_budget
   exact hproduce H S T hST hS r P hdim rmin R δ hrmin hlower hupper hδ hδsmall
     hinterior hscale hcloud
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

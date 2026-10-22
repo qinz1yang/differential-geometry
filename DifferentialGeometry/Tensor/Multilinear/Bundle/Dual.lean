@@ -305,7 +305,6 @@ theorem dualMultilinearLinearEquivAt_apply (r : ℕ) (x : B)
 
 end Bundle.continuousMultilinearMap
 
-
 open Set ContinuousLinearMap
 
 open scoped Manifold Topology Bundle ContDiff BigOperators
@@ -451,9 +450,6 @@ theorem dualBundle_triv_symmL_eq_comp (x₀ x : B)
   exact h_fwd.symm
 
 end Bundle.continuousMultilinearMap
-
-
-
 
 namespace Bundle.continuousMultilinearMap
 
@@ -699,7 +695,6 @@ theorem dualLiftFiber_triv_eq {r : ℕ} (x₀ x : B)
       ((ContinuousMultilinearMap.dualMultilinearEquivMultilinearOfDual 𝕜 F r).symm_apply_apply φ).symm
     _ = (ContinuousMultilinearMap.dualMultilinearEquivMultilinearOfDual 𝕜 F r).symm b :=
       congrArg (ContinuousMultilinearMap.dualMultilinearEquivMultilinearOfDual 𝕜 F r).symm hφ
-
 
 noncomputable def Bundle.continuousMultilinearMap.modelDualUnliftCLM (𝕜 : Type*)
     [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
@@ -1058,7 +1053,6 @@ private theorem contMDiff_mkPiAlgebra_bundle (k : ℕ) (n : WithTop ℕ∞) :
     rw [heq]
     exact contMDiffAt_const
   exact hT
-
 
 theorem ContMDiffWithinAt.tensorOfDualLinearForms_bundle (k : ℕ)
     (α : Fin k → ∀ x, V x →L[𝕜] 𝕜) {n : WithTop ℕ∞} {s : Set M} {x : M}

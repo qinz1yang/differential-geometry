@@ -11,9 +11,9 @@ open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open DifferentialGeometry.PDE.RicciFlow.StandardCap DifferentialGeometry.Manifold
+open DifferentialGeometry.RicciFlow.StandardCap DifferentialGeometry.Manifold
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev IC := (𝓡 2).prod 𝓘(ℝ)
 private local instance {B : ℝ} {hB : 0 < B} : ChartedSpace E3 (InsertionQuotient hB) :=
@@ -96,11 +96,11 @@ theorem MetricCutCapEvent.curvature_jets_le_of_finiteFullPreparedMetric
   exact finiteFullPreparedMetric_curvature_jets_le_of_neck_scale_bound I hδ f hf hdisj hs U g R hRet
     c hc x₀ order d₀ hOriginal hrec d hmap hside w hw hC hratio K Qmax hQmax hin hscale q j hj
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open DifferentialGeometry.PDE.RicciFlow.StandardCap
+open DifferentialGeometry.RicciFlow.StandardCap
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 attribute [local instance] threeBallChartedSpace threeBall_isManifold
@@ -211,4 +211,4 @@ theorem exists_uniform_metricCutCapEvent_curvature_jet_bounds :
   exact ⟨hrec, d, hmap, hside, w, hratio, hw, oRet,
     event, hG, hL, hout, hOld, hBoundary, hpin, hscalar, hjetBound⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

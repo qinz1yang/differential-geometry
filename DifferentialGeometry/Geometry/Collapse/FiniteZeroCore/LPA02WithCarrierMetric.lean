@@ -1,15 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.LPA02WithCarrier
 import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.JointZeroPacketWithCarrierMetric
 
-/-!
-# LPA02 with the carrier and, on a compact model, the model metric
-
-`lpa02_uniform_joint_zero_witnesses_withCarrier` on
-`lfr49_finite_model_ball_type_all_scales_withCarrierMetric`: the same witnesses, and in the compact
-branch (`u = 0`) the smooth model `Ns` also carries a `C^{K-1}` metric of `sec ≥ 0` (the limit metric;
-LFR53's input).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -26,7 +17,7 @@ open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Analysis.Calculus
 open DifferentialGeometry.Geometry.Comparison.Toponogov
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
@@ -35,16 +26,6 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "I3" => 𝓘(ℝ, EuclideanSpace ℝ (Fin 3))
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 
-/-- **LPA02 with the carrier, the matching closed cores and the compact metric.** As
-`lpa02_uniform_joint_zero_witnesses_withCarrier`, and on a compact model the smooth model `Ns`
-carries the `C^{K-1}` limit metric of `sec ≥ 0`. For LPA01's standing data
-(`10 ≤ K`) and LC57's ranges (`0 < ε ≤ 1/64`, `δ' > 0`, `0 < e < 1/40`, `T`) fixed first: `V ≥ T`,
-one cone error `0 < δ < δ'` and one tail on which every point `p` and every radius
-`0 < r ≤ 2 r_p(w')` have a scale `s ∈ [T, V]` with LPA02's witnesses (model, cone, smooth `Ns`,
-buffer, Kleiner–Lott map, LC67 radial function `F` with LC31's cutoff, open-ball types) AND a core
-coordinate `u` of `Ns` such that every actual sublevel `{F ≤ ρ}`, `ρ ∈ [1/5, 2]`, of the SAME `F` is
-carried by an ambient partial diffeomorphism onto a core `{u ≤ T}`, `u` being `0` on a compact model
-or the fibre radius of the soul bundle (point, circle or `𝓡 2`-surface base with `sec ≥ 0`). -/
 theorem lpa02_uniform_joint_zero_witnesses_withCarrierMetric
     {X : ℕ → Type} [mX : ∀ i, MetricSpace (X i)] [∀ i, ChartedSpace E3 (X i)]
     [∀ i, IsManifold I3 ∞ (X i)] [∀ i, CompactSpace (X i)]
@@ -158,7 +139,6 @@ theorem lpa02_uniform_joint_zero_witnesses_withCarrierMetric
     ⟨by rw [finrank_euclideanSpace_fin]; norm_num⟩
   obtain ⟨δ, hδ0, hδ1, hδδ', hδr⟩ := exists_coneError_below_thresholds hε hδ'
   have hε1 : ε < 1 := by linarith only [hε64]
-  -- the LC58 kernel on the pairs `(p, r)` with `0 < r ≤ 2 r_p(w')`
   obtain ⟨V, hTV, α₀, hGC⟩ := exists_uniform_scale_interval_of_eventual_witnesses
     (X := fun i => {pr : X i × ℝ //
       0 < pr.2 ∧ pr.2 ≤ 2 * firstVolumeScale (g i) pr.1 (w / (2 * (1 + 2 * Λ⁻¹) ^ 3))})
@@ -231,12 +211,10 @@ theorem lpa02_uniform_joint_zero_witnesses_withCarrierMetric
                   ∀ (x : B) (u₁ u₂ : TangentSpace (𝓡 2) x), 0 ≤ kB.sectionalCurvature x u₁ u₂)) T
     (by
       intro a ha z
-      -- LPA02, first paragraph: LFR14's hypotheses for the normalized sequence
       obtain ⟨hmetric', hv0, hvol', hcurv', hη, hL, hsec'⟩ :=
         lpa02_normalized_sequence_hypotheses (finrank_euclideanSpace_fin) g hmetric hα hstand K A
           hA hder hΛ hw hwc a ha (fun j => (z j).1.1) (fun j => (z j).1.2) (fun j => (z j).2.1)
           (fun j => (z j).2.2)
-      -- LFR49 (T0′ with its carrier) on the rescaled sources
       obtain ⟨k, hk, N, mN, cN, hMN, G, q, hprop, hconn, hRiem, hsecG, hGH, C, mC, o, ⟨Hc⟩, hCp,
           hcone, Ns, tNs, cNs, hNs, hhom, R₃, hR₃, h3, hcar⟩ :=
         @lfr49_finite_model_ball_type_all_scales_withCarrierMetric K hK 1 _ one_pos hv0
@@ -250,7 +228,6 @@ theorem lpa02_uniform_joint_zero_witnesses_withCarrierMetric
           (fun j => connectedSpace_of_aligned_metric (g (a j)) (hmetric (a j)) (z j).1.1)
           (fun j => normalizedCenterMetric (g (a j)) ((z j).1.2) (z j).2.1) hmetric'
           (fun j => (z j).1.1) hvol' hcurv' _ _ hη hL hsec'
-      -- the model clauses: four-point comparison and segments
       let instRB_LPA02 : RiemannianBundle (fun x : N => TangentSpace I3 x) :=
         ⟨G.toRiemannianMetric⟩
       have instRM_LPA02 : IsRiemannianManifold I3 N := hRiem
@@ -268,7 +245,6 @@ theorem lpa02_uniform_joint_zero_witnesses_withCarrierMetric
         fun x y => Metric.exists_metric_segment_of_approximate_midpoints
           (DifferentialGeometry.Geometry.FiniteComparison.approximate_midpoints_finite G hn hGnorm)
           x y
-      -- LFR49 step 1 along `k`, in the `scaleMetric` form of LC57
       obtain ⟨Hb, hHb, hsecM⟩ := @exists_curvature_scale_along_of_eventual (fun j => X (a j))
         (fun j => (mX (a j)).rescale ((z j).1.2)⁻¹ (inv_pos.mpr (z j).2.1))
         (fun j => (inferInstance : ChartedSpace E3 (X (a j))))
@@ -283,12 +259,10 @@ theorem lpa02_uniform_joint_zero_witnesses_withCarrierMetric
         intro j y hy
         rw [← normalizedCenterMetric_eq_scaleMetric]
         exact hsecM j y hy
-      -- LC57 (1): Kleiner–Lott maps at every large scale
       obtain ⟨R₀, hR₀, hall⟩ := exists_scale_eventually_normalized_cone_radial_witnesses
         (M := fun j => X (a (k j))) (fun j => g (a (k j))) (fun j => hmetric (a (k j)))
         (fun j => (z (k j)).1.2) (fun j => (z (k j)).2.1) hGH Hc hcone Hb hHb hsecS
         hδ0 hδ1 hε hε1 he he1
-      -- the core coordinate and the closed cores at every large scale, in the `(R r)⁻¹` form
       have key : ∃ u : Ns → ℝ, ∃ R₄ : ℝ, 0 < R₄ ∧
           (∀ R : ℝ, ∀ hR : 0 < R, R₄ ≤ R → ∀ᶠ j in atTop,
             ∀ (ηs : X (a (k j)) → ℝ) (eη : ℝ), eη < 1 / 40 →
@@ -400,7 +374,6 @@ theorem lpa02_uniform_joint_zero_witnesses_withCarrierMetric
   obtain ⟨C, mC, o, ⟨Hc⟩, hCp, hcone, hcarrier⟩ := hconeModel
   refine ⟨C, mC, o, ⟨Hc⟩, hCp, hcone, ?_⟩
   obtain ⟨Ns, tNs, cNs, hNs, hhom, u, ⟨φ⟩, hcore, h3, hcases⟩ := hcarrier
-  -- the original buffer from LPA01's normalized curvature clause (`α > 1600 V`)
   have hbuf : ∀ y ∈ Metric.ball p (400 * (s * r)),
       SectionalBoundedBelowAt (g i) y (-((1 / 60) ^ 2 * (s * r)⁻¹ ^ 2)) := by
     intro y hy
@@ -429,7 +402,6 @@ theorem lpa02_uniform_joint_zero_witnesses_withCarrierMetric
     rw [hid, neg_mul, neg_le_neg_iff]
     exact mul_le_mul_of_nonneg_right hsq (sq_nonneg _)
   refine ⟨Ns, tNs, cNs, hNs, hhom, u, hbuf, ⟨φ⟩, ?_, h3, hcases⟩
-  -- LC67 + LC31 at the scale `s r`: the selected radial function
   obtain ⟨F, hF⟩ :=
     exists_buffered_radial_cutoff_at_scale (g i) (hmetric i) (mul_pos hs hr) φ Hc hbuf hε hε1 hδr
       he he1

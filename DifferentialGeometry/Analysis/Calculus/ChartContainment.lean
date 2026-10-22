@@ -139,7 +139,6 @@ theorem mapsTo_image_closedBall_of_integral_bound_of_mem_Icc (e : OpenPartialHom
   · exact hfwd ⟨hxt, ht.2⟩
   · simpa only [neg_neg] using hbwd ⟨neg_le_neg htx, neg_le_neg ht.1⟩
 
-
 theorem mapsTo_image_closedBall_of_integral_bound (e : OpenPartialHomeomorph X E)
     {γ : ℝ → X} {a b R : ℝ} {v : ℝ → ℝ} (hab : a ≤ b) (hR : 0 < R)
     (hγ : ContinuousOn γ (Icc a b)) (hstart : γ a ∈ e.source)

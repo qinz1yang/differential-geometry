@@ -17,7 +17,7 @@ open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -480,4 +480,4 @@ theorem exists_distance_upper_support_of_ricci_le_on_ball
   have hKpart : K * (R / 4 + R / 2) ≤ K * R := mul_le_mul_of_nonneg_left (by linarith) hK
   linarith
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

@@ -1,37 +1,13 @@
 import DifferentialGeometry.Geometry.Fibration.ActualEdgeCloud
 import DifferentialGeometry.Geometry.Fibration.ActualEdgeGraphApplications
 
-/-!
-# EGP07: the all-preimage rank on the final family (Tier 3)
-
-Blueprint `master207B.tex`, EGP07 (`thm:fibration-actual-second-cloud`, B:5141–5225): "At EVERY
-`q ∈ M` with `π₂F(q) = x`, projection of `D(π₂F)_q` to `A_x⁰` is onto, its nonzero singular value
-lies in `[1/2, 3C†]`, and its normal error is less than `e`." Here `T_x = DΦ_i(a)`, `a = η_i(p)`
-for the core witness `i, p`, `A_x⁰ = range T_x`, and `P` is the orthogonal projection onto it.
-
-* `egp07_rank_point_KC5`: at one core witness `p` of `i` and EVERY `q` with `π₂F(q) = π₂F(p)`,
-  from EGP06's (EG) for any model `Φ` with `‖DΦ‖ ≤ C`, `|v| ≤ ‖DΦ(a)v‖`: `η_i(q) = η_i(p)`, the
-  normal error `‖D w − P D w‖ < e`, the upper bound `‖P D w‖ ≤ 3C` for every `ρ(i)⁻²g`-unit `w`,
-  a unit `w₀` with `‖P D w₀‖ ≥ 1/2`, and ontoness of `P D` onto `range T_x`
-  (`D w = ρ(i)⁻¹ dπ₂F_q(w)`).
-* `egp07_rank` (frozen): the row on every actual `LocalChartPacketsC14`, with EGP06's thresholds
-  (`η₀` shrunk to `≤ 1/(1000·10⁶Δ)` for the reference test) and ONE choice of signs and
-  translations carrying the model clauses, (EG) and the rank clauses together.
-* `egp07_units_KC5`: physical units — for a `g`-unit `v`, `w = ρ(i)v` is `ρ(i)⁻²g`-unit and
-  `D w = dπ₂F_q(v)` (the normalization cancels between source and target, as in SGP05).
-
-Deviation (D-KC4-3): FC06's abstract `projected_rank_of_one_dimensional_reference` is replaced by
-its rank-one content (`rank_one_projection_KC5`, `rank_one_onto_KC5`); the singular-value interval
-is stated as `‖P D w‖ ≤ 3C†` on unit vectors together with a unit `w₀` with `‖P D w₀‖ ≥ 1/2`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -46,14 +22,12 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-- EGP06's early constant is large: `1 ≤ C†`. -/
 theorem one_le_egpGraphConst_KC5 : 1 ≤ egpGraphConst := by
   have h1 := egp02ListBound_pos_KC4
   have h2 := one_le_egpProfileConst
   unfold egpGraphConst
   nlinarith
 
-/-- EGP07's coordinate quality: `σ ≤ (e/(20C†))²/10⁸` with `0 < e < 1/100` gives `σ < 1/20`. -/
 theorem egp07_sigma_small_KC5 {eg σ : ℝ} (heg : 0 < eg) (heg1 : eg < 1 / 100)
     (hσ : σ ≤ (eg / (20 * egpGraphConst)) ^ 2 / 10 ^ 8) : σ < 1 / 20 := by
   have hC := one_le_egpGraphConst_KC5
@@ -74,11 +48,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {N C : X → Type} [∀ a, MetricSpace (N a)] [∀ a, ChartedSpace E3 (N a)]
   [∀ a, MetricSpace (C a)] {o : ∀ a, C a} {δ εr e T V : ℝ}
 
-/-- **EGP07's rank at every preimage of a core point** (any model `Φ` with EGP06's (EG), derivative
-bound `C ≥ 1` and identity component). With `T = DΦ(η_i(p))`, `P` the orthogonal projection onto
-`range T` and `D w = ρ(i)⁻¹ dπ₂F_q(w)`: `η_i(q) = η_i(p)`; for every `ρ(i)⁻²g`-unit `w` the normal
-error `‖D w − P D w‖ < e` and `‖P D w‖ ≤ 3C`; some unit `w₀` has `‖P D w₀‖ ≥ 1/2`; and `P ∘ D` is
-onto `range T`. -/
 theorem egp07_rank_point_KC5
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V)
@@ -165,9 +134,6 @@ theorem egp07_rank_point_KC5
       rw [h0, norm_zero] at h3
       linarith
 
-/-- **Physical units.** For a `g`-unit `v`, `w = ρ(i)v` is a `ρ(i)⁻²g`-unit vector and
-`ρ(i)⁻¹ dπ₂F_q(w) = dπ₂F_q(v)`: the rank clauses for `ρ(i)⁻²g`-unit vectors and `D = ρ(i)⁻¹dπ₂F`
-are the clauses for `g`-unit vectors and `D(π₂F)_q` itself. -/
 theorem egp07_units_KC5
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (i : X) {q : X}
@@ -182,7 +148,6 @@ theorem egp07_units_KC5
 
 end Point
 
-/-- The model metrics of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instMetricNC14_KC5 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -192,7 +157,6 @@ local instance instMetricNC14_KC5 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
       V vs ζ Λz) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instChartedNC14_KC5 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -202,7 +166,6 @@ local instance instChartedNC14_KC5 {X : Type} [MetricSpace X] [ChartedSpace E3 X
       V vs ζ Λz) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instMetricCC14_KC5 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -213,14 +176,6 @@ local instance instMetricCC14_KC5 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
   P.instMetricC a
 
 open Classical in
-/-- **EGP07, the all-preimage rank, on the final family.** For `Δ ≥ 1`, `β₂ ∈ (0, 10⁻⁶)`,
-`0 < eg < 1/100` there are `Lc, η₀ > 0` such that on every actual `LocalChartPacketsC14` with
-EGP06's hypotheses, at every edge centre `i` there is ONE choice of signs and translations for which
-`Φ_i` carries EGP06's model clauses and (EG), and at every core point `p` of `i`
-(`p ∈ B(i, 100Δρ(i))`, `|η_i(p)| ≤ 8Δ`, `t(p) ≤ 8Δ`) and EVERY `q` with `π₂F(q) = π₂F(p)`:
-`η_i(q) = η_i(p)`, and with `T = DΦ_i(η_i(p))`, `P` the orthogonal projection onto `range T`,
-`D w = ρ(i)⁻¹dπ₂F_q(w)`: the normal error `‖D w − P D w‖ < eg` and `‖P D w‖ ≤ 3C†` for every
-`ρ(i)⁻²g`-unit `w`, some unit `w₀` has `‖P D w₀‖ ≥ 1/2`, and `P ∘ D` is onto `range T`. -/
 theorem egp07_rank {Δ β₂ eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1 / 1000000)
     (heg : 0 < eg) (heg1 : eg < 1 / 100) :
     ∃ Lc η₀ : ℝ, 0 < Lc ∧ 0 < η₀ ∧

@@ -1,15 +1,6 @@
 import DifferentialGeometry.Topology.Manifold.RegularLevel.SublevelAtlasBridge
 import DifferentialGeometry.Topology.VectorBundle.NormPreservingDisc
 
-/-!
-# Consumer of the model change: closed disc bundles with `𝓡∂ (m + 1)` charts
-
-The native closed `R`-disc bundle of a smooth Riemannian vector bundle (`closedDiscBundleChartedSpace`,
-model `morseModelWithCornersHalfSpace m`) is diffeomorphic, by the identity, to the same set with the
-smooth boundary atlas of chapter 14 (`SmoothBoundaryAtlas.regularSublevel`, model `𝓡∂ (m + 1)`)
-(`exists_closedDisc_regularSublevelAtlas_diffeomorph`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -30,8 +21,6 @@ variable {EB F : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB]
   [FiberBundle F V] [VectorBundle ℝ F V] [ContMDiffVectorBundle ∞ F V IB]
   [IsContMDiffRiemannianBundle IB ∞ F V]
 
-/-- **Closed disc bundles in the chapter-14 model.** The identity of the closed `R`-disc bundle is a
-diffeomorphism from its native regular-sublevel charts to the smooth boundary atlas charts. -/
 theorem exists_closedDisc_regularSublevelAtlas_diffeomorph {m : ℕ}
     (hd : Module.finrank ℝ (EB × F) = m + 1) (R : ℝ) (hR : 0 < R) :
     letI := closedDiscBundleChartedSpace (IB := IB) (V := V) hd R hR

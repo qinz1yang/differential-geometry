@@ -9,7 +9,7 @@ import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetric
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle Filter Set Manifold
 open DifferentialGeometry
@@ -279,4 +279,4 @@ theorem curvature_normSq_eq_zero_on_Icc_of_eq_zero_at_left
       (by rw [hclosure]; exact ht)
   exact le_antisymm hle (normSq0S_nonneg (I := I) (S.base.metric t) x 4 (S.base.rm04 t x))
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

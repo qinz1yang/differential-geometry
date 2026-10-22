@@ -4,20 +4,6 @@ import DifferentialGeometry.Geometry.Exponential.FiniteMetric.SmoothAgreement
 import DifferentialGeometry.Geometry.Comparison.Toponogov.CompleteShortening
 import DifferentialGeometry.Geometry.Curvature.Metric.SectionalCone
 
-/-!
-# CM5.b at `n = ∞`: the smooth hinge comparison as a special case
-
-Smooth regression of the finite-metric hinge comparison CM5.b
-(`comparisonAngle_le_arccos_inner_finite`). A smooth metric is the case `r = ⊤` of a
-`C^{r+1}` metric; the nonnegative sectional cone condition of the smooth API gives `sec ≥ 0` in the
-finite-order sense (`sectionalCurvature_nonneg_of_mem_cone`, through B7's
-`sectionalCurvature_eq_smooth`), and CM-H's bridge `expMap_smul_eq_intrinsicGeodesic` identifies the
-ported rays with the smooth API's complete geodesics. Hence the statement of the tree's smooth
-`complete_triangle_angle` (Toponogov/CompleteShortening.lean) follows from CM5.b
-(`complete_triangle_angle_of_finite`), without the hypothesis `[ConnectedSpace M]` of the smooth
-proof. Lane CM-A2, 2026-10-04.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -38,8 +24,6 @@ attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddC
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
-/-- The nonnegative sectional cone condition of the smooth API gives `sec ≥ 0` in the
-finite-order sense. -/
 theorem sectionalCurvature_nonneg_of_mem_cone
     (g : DifferentialGeometry.SmoothRiemannianMetric I M)
     (hsec : ∀ y : M, DifferentialGeometry.Geometry.Curvature.metricRm04At g y ∈
@@ -56,8 +40,6 @@ theorem sectionalCurvature_nonneg_of_mem_cone
 variable [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
   [CompleteSpace M] [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
-/-- **Smooth regression of CM5.b.** The conclusion of the smooth `complete_triangle_angle`, derived
-from the finite-metric hinge comparison at `r = ⊤` (no `ConnectedSpace` needed). -/
 theorem complete_triangle_angle_of_finite
     (g : DifferentialGeometry.SmoothRiemannianMetric I M)
     (hEnorm : DifferentialGeometry.Geometry.Riemannian.IsMetricNorm g)

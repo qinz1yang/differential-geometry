@@ -1,8 +1,6 @@
 import DifferentialGeometry.Geometry.MinimalSurface.Width.Composition
 import DifferentialGeometry.Geometry.Measure.Area.LeastAreaMetric
 
-
-
 noncomputable section
 
 open Set Function ContinuousMap Manifold DifferentialGeometry
@@ -14,8 +12,6 @@ namespace DifferentialGeometry.Geometry
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
   [CompactSpace M] [T3Space M] [Nonempty M] [PreconnectedSpace M] {n : ℕ}
-
-
 
 theorem classWidth_metric_upper
     (g h : SmoothRiemannianMetric 𝓘(ℝ, E) M) {c : ℝ} (hc : 0 < c)
@@ -32,8 +28,6 @@ theorem classWidth_metric_upper
   change classWidth h e _ hemb (LoopFamily.postcompose (.id M) ξ) ≤
     (Real.sqrt c) ^ 2 * classWidth g e _ hemb ξ at hw
   simpa only [LoopFamily.postcompose_id, Real.sq_sqrt hc.le] using hw
-
-
 
 theorem classWidth_metric_bounds
     (g h : SmoothRiemannianMetric 𝓘(ℝ, E) M) {a b : ℝ} (ha : 0 < a) (hb : 0 < b)
@@ -53,8 +47,6 @@ theorem classWidth_metric_bounds
     (metric_lower_inverse_upper g h (sq_pos_of_pos ha) hlo) e he hemb hi ξ
   rw [← div_eq_inv_mul] at hl
   simpa only [mul_comm] using (le_div_iff₀ (sq_pos_of_pos ha)).mp hl
-
-
 
 theorem classWidth_scale (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (c : ℝ) (hc : 0 < c)

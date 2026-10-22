@@ -9,7 +9,6 @@ import Mathlib.MeasureTheory.Integral.Bochner.Set
 import Mathlib.MeasureTheory.Function.LocallyIntegrable
 import Mathlib.Topology.Algebra.Support
 
-
 noncomputable section
 
 open Bundle Manifold Set MeasureTheory

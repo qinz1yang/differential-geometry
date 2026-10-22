@@ -2,31 +2,18 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.TrackedLift_S7
 
 set_option autoImplicit false
 
-/-!
-# CH12-S70 / G1b: tracked points across stages and the closed step at an event
-
-`TrackedAt_S70 K hle J p z` : `z ∈ stage j` is the forward image of `J p ∈ stage j0` along the
-events between `j0` and `j` (a survivor point `x` of `[j0, j]` with `x.val = z` and
-`backwardSurvivorMap j0 j hle j0 x = J p`).  The position is unique (`tracked_unique_S70`), and
-extends across an event by a `RegularCrossing` (`tracked_succ_S70`).  `tracked_survives_event_S70` is the
-closed step of the first-failure induction at an event time: flow Riemann norm `≤ Kc / r²` on the
-tracked set up to the event plus one tracked point with eventually nonpositive scalar gives a survivor
-chart `E` sending every tracked point to its tracked position at the next stage.
--/
-
 noncomputable section
 
 open Set Filter Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
+  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
-  DifferentialGeometry.Geometry.Riemannian GC.LongTime
+  DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff Topology
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u v
 
-/-- A time clamped into the horizon interval (so that `activeStage` can be applied to any real). -/
 def clampT_S70 (K : ObservedHistory.{u}) (r : ℝ) : Icc (0 : ℝ) K.horizon :=
   ⟨max 0 (min r K.horizon), le_max_left _ _, max_le K.horizon_nonneg (min_le_right _ _)⟩
 
@@ -35,11 +22,9 @@ theorem clampT_val_S70 (K : ObservedHistory.{u}) {r : ℝ} (hr : r ∈ Icc (0 : 
   change max 0 (min r K.horizon) = r
   rw [min_eq_left hr.2, max_eq_right hr.1]
 
-/-- The active stage at a real time (clamped). -/
 def actS_S70 (K : ObservedHistory.{u}) (r : ℝ) : Fin (K.eventCount + 1) :=
   K.activeStage (clampT_S70 K r)
 
-/-- `z ∈ stage j` is the forward image of `J p ∈ stage j0` (forward survivor trace). -/
 def TrackedAt_S70 (K : ObservedHistory.{u}) {j0 j : Fin (K.eventCount + 1)} (hle : j0 ≤ j)
     {X : Type v} (J : X → (K.stage j0).Carrier) (p : X) (z : (K.stage j).Carrier) : Prop :=
   ∃ x : K.backwardSurvivorDomain j0 j hle, x.val = z ∧
@@ -53,7 +38,6 @@ theorem tracked_unique_S70 (K : ObservedHistory.{u}) {j0 j : Fin (K.eventCount +
   obtain ⟨x', rfl, hx'⟩ := h'
   rw [K.backwardSurvivorMap_injective j0 j hle j0 le_rfl hle (hx.trans hx'.symm)]
 
-/-- A tracked point crossing an event stays tracked at the next stage. -/
 theorem tracked_succ_S70 (K : ObservedHistory.{u}) {j0 : Fin (K.eventCount + 1)}
     {i : Fin K.eventCount} (hle : j0 ≤ i.castSucc) {X : Type v}
     (J : X → (K.stage j0).Carrier) (p : X) {z : (K.stage i.castSucc).Carrier}
@@ -68,10 +52,6 @@ theorem tracked_succ_S70 (K : ObservedHistory.{u}) {j0 : Fin (K.eventCount + 1)}
     (hA.append q hcross), BackwardPointTrace.append_point_before hA q hcross j0 le_rfl hle,
     ← hx, K.backwardSurvivorMap_eq_point j0 i.castSucc hle j0 le_rfl hle x hA]
 
-/-- Closed step at an event time: a connected open set `Y` of tracked points with flow
-`riemannNorm ≤ Kc / r²` up to the event, one tracked point with eventually nonpositive flow scalar,
-survives the event; the survivor chart `E` sends every tracked point to its tracked position at the
-next stage, and is an isometry from the terminal metric to the output metric. -/
 theorem tracked_survives_event_S70 (K : ObservedHistory.{u}) {i : Fin K.eventCount}
     {pr : CutoffParameters} (R : GeometricCutoffRecord K i pr) {r Λ Kc : ℝ}
     (hr : 0 < r) (hΛ : 1 ≤ Λ) (hKΛ : 2 * (9 * Kc) < Λ ^ 2)
@@ -103,4 +83,4 @@ theorem tracked_survives_event_S70 (K : ObservedHistory.{u}) {i : Fin K.eventCou
   obtain ⟨h, hsrc⟩ := hEY z ⟨x, hx, hz⟩
   exact ⟨h, hsrc, tracked_succ_S70 K hle J x hz (hcross _ hsrc)⟩
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

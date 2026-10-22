@@ -1,24 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.SplittingCompatibility.CoisometryAlignment
 import DifferentialGeometry.Geometry.Collapse.SplittingCompatibility.RiemannianUniformCompatibility
 
-/-!
-# Two charts with different centres, aligned by one coisometry (AC79 → AC76 → FC21)
-
-Blueprint `master207B.tex`: KL 12.12 compares nearby normalized coordinates by an affine isometry
-followed by an orthogonal projection (B:242–247, used by FC07 B:395–398); FC19's binding paragraph
-(B:1363–1367) and FC21 (B:1445–1446): "AC79 supplies the original recentering, AC76 supplies
-approximate compatibility", then ONE coisometry as in KL 4.31.
-
-`exists_overlap_coisometry_parameter_riemannian`: given `j ≤ k ≤ n`, `τ, ν`, and a radius `a` with
-`20 j τ ≤ a`, `2a ≤ τ⁻¹`, there is `σ` such that on a complete Riemannian `n`-manifold with
-sectional curvature `≥ −σ` on `B(p, σ⁻¹)` and no `(k+1, ν)`-splitting at `p`: for a rank-`j`
-splitting `φ` centred at ANY `p'` with `d(p',p) ≤ C` and error `ε₁ ≤ ϑ(σ, C)` (AC78's tolerance)
-and a rank-`k` splitting `ψ` centred at `p` with error `3ε₂ ≤ σ`, one constant coisometry
-`Λ : ℝᵏ → ℝʲ` and one translation `c` give `‖φ₁ − Λ ψ₁ − c‖ ≤ (1 + 24 j) τ` on
-`{x ∈ B(p, τ⁻¹) | ‖ψ₁ x‖ ≤ a}`. The ORIGINAL coordinates `φ₁, ψ₁` appear in the conclusion; AC79's
-recentring only shifts `φ₁` by the constant `φ₁(p)`, absorbed into `c`.
--/
-
 set_option autoImplicit false
 
 open Set Metric Bundle Manifold
@@ -28,7 +10,7 @@ open scoped Manifold ContDiff ENNReal
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
@@ -38,8 +20,6 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-/-- **AC79 → AC76 → FC21 on actual manifolds**: two original charts with different centres are
-compared by one constant coisometry and one translation (KL 12.12's comparison form). -/
 theorem exists_overlap_coisometry_parameter_riemannian {j k : ℕ}
     (hj : 1 ≤ j) (hjk : j ≤ k) (hkn : k ≤ Module.finrank ℝ E)
     {τ ν a : ℝ} (hτ : 0 < τ) (hτone : τ < 1) (hν : 0 < ν) (hνone : ν < 1)
@@ -76,4 +56,4 @@ theorem exists_overlap_coisometry_parameter_riemannian {j k : ℕ}
   convert h using 2
   abel
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

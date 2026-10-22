@@ -6,7 +6,7 @@ noncomputable section
 open Bundle Manifold Set Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+namespace DifferentialGeometry.RicciFlow.Extinction.Width
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -113,4 +113,4 @@ def HomogeneousCoordinates.postcomposeDiffeomorph
     rw [(Filter.EventuallyEq.iteratedFDeriv (𝕜 := ℝ) heq k).eq_of_nhds]
     exact hbound (Φ.symm p) y hy i j
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+end DifferentialGeometry.RicciFlow.Extinction.Width

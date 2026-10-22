@@ -7,18 +7,16 @@ import DifferentialGeometry.Topology.Manifold.SmoothOrientationCompatible
 
 set_option autoImplicit false
 
-/-! # CH12-CX6: pointed compactness on actual base components and limit orientation -/
-
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.CheegerGromovCompactness
-open GC.LongTime Set Filter TopologicalSpace
+open DifferentialGeometry.RicciFlow.LongTime Set Filter TopologicalSpace
 open scoped Manifold ContDiff ENNReal Topology
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
 
 attribute [local instance] PointedRiemannianManifold.topology
   PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
@@ -32,8 +30,6 @@ theorem late_sequence_complete_CX6 (S : LatePointSequence_S13 F) : SeqMetricComp
   unfold MetricComplete
   infer_instance
 
-/-- The permitted compactness inputs are explicit fixed-ball curvature jets and
-injectivity radii.  No limit, hyperbolic metric, or convergence witness is input. -/
 theorem exists_actual_canonical_limit_CX6 (S : LatePointSequence_S13 F)
     (hjets : ∀ R : ℝ, 0 < R → ∀ p : ℕ, ∃ C : ℝ, 0 ≤ C ∧
       ∀ᶠ n in atTop, HasLocalCurvDerivBound
@@ -66,8 +62,6 @@ theorem exists_actual_canonical_limit_CX6 (S : LatePointSequence_S13 F)
       convergence := ⟨C⟩ }
   exact ⟨R, hC, hconn, hcpt, hsrcconn, hnest⟩
 
-/-- Orientation descends from the actual oriented slices on a nested connected
-exhaustion.  The global orientation is obtained by aligning signs at the basepoint. -/
 theorem actual_limit_oriented_CX6 (S : LatePointSequence_S13 F) (σ : ℕ → ℕ)
     (L : PointedRiemannianManifold.{u, 0, 0} ThreeModel)
     (Φ : PointedRiemannianConvergenceMaps S.pointedSeq L σ)
@@ -92,4 +86,4 @@ theorem actual_limit_oriented_CX6 (S : LatePointSequence_S13 F) (σ : ℕ → �
   obtain ⟨O', _⟩ := Manifold.exists_manifoldOrientation_eq_of_smoothOrientation ThreeModel O
   exact ⟨by simpa only [ThreeSpace, finrank_euclideanSpace_fin] using O'⟩
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

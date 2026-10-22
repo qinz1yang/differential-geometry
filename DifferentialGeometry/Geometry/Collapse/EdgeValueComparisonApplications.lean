@@ -1,14 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.EdgeValueComparison
 import DifferentialGeometry.Geometry.Collapse.EdgeInterpolationDiskBundleApplications
 
-/-!
-# A quotient-controlled shifted parabola consumes the LFR28 value kernel
-
-Primitive small smoothing error and a small scale perturbation determine the actual second
-shift a / (1 + l). The new quotient bound supplies the global interpolation value hypothesis;
-the accepted G1 theorem then yields a compactly supported isotopy, including its boundary.
--/
-
 set_option autoImplicit false
 
 noncomputable section

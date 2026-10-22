@@ -9,7 +9,7 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -193,7 +193,7 @@ theorem nonempty_connectedComponents_sphereStage :
     Nonempty (ConnectedComponents sphereStage.toClosedOrientedManifold.Carrier) :=
   ⟨ConnectedComponents.mk (⟨EuclideanSpace.single 0 1, by simp⟩ : Sphere 3)⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 namespace DifferentialGeometry.Topology
 

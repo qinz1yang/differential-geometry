@@ -18,8 +18,6 @@ namespace DifferentialGeometry.Geometry
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-/-- The area of a fixed immersion on a compact parameter set varies smoothly with the metric.
-Only the parameter set is compact; the target manifold may be noncompact. -/
 theorem contDiffOn_riemannianArea_metric_of_immersion
     {D : RealTimeInterval} {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
     (hG : MetricFamilySmoothOn D G) {U : ℂ → M} {s K : Set ℂ}
@@ -58,7 +56,6 @@ theorem contDiffOn_riemannianArea_metric_of_immersion
   intro t _
   exact (integral_subtype hK.measurableSet (riemannianAreaDensity (G t) U)).symm
 
-/-- A smooth immersed disk has smooth area in a smooth family of ambient metrics. -/
 theorem SmoothDiskExtension.contDiffOn_area_metric_of_immersion
     {u : C(closedDisk, M)} {U : ℂ → M} (hu : SmoothDiskExtension (E := E) u U)
     {D : RealTimeInterval} {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
@@ -72,7 +69,6 @@ theorem SmoothDiskExtension.contDiffOn_area_metric_of_immersion
   intro t _
   exact riemannianDiskArea_eq_of_extension (G t) u U heq
 
-/-- Ambient isotopy preserves smoothness in time of the area of an immersed disk. -/
 theorem SmoothDiskExtension.contDiffOn_area_isotopy_of_immersion [T2Space M]
     {u : C(closedDisk, M)} {U : ℂ → M} (hu : SmoothDiskExtension (E := E) u U)
     {D : RealTimeInterval} {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M}

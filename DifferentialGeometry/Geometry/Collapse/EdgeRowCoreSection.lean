@@ -1,27 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.EdgeRowSequence
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimFibreGraphApplications
 
-/-!
-# The core-line section of the edge coordinate (EGP05 / CGP03), sequence form
-
-Blueprint 207B, EGP05 (`lem:fibration-edge-cloud-section`, B:5042–5085) and the edge case of CGP03
-(B:4029–4053): along a sequence converging to a nonnegatively curved product limit
-`e : N ≃ᵢ ℓ²(ℝ × W)` (LFR14 data), the actual LFR19 coordinates `f_i` have, on a late index, a
-continuous section `s_i : (-8.5Δ, 8.5Δ) → M_i` of `f_i` along the image of the core line
-`t ↦ e⁻¹(t, w₀)` with `F_i/ρ_i < Δ/100` and `d(s_i(a), p_i) < 10Δ`.
-
-* `exists_continuous_inverse_of_strictMonoOn`: a continuous strictly monotone function on
-  `[-L, L]` with `g(-L) < -c`, `c < g(L)` has a continuous inverse on `(-c, c)` with values in
-  `(-L, L)` (through the order isomorphism of the two order-connected sets).
-* `eventually_edgeSourceSlab_core_section`: the section. Proof (B:5057–5085): LFR18's vertical
-  field and the (LFR19.1) tests against `(t + 200Δ, w₀)` give `d(f_i ∘ j_i)(V) > 3/4` on the core
-  segment `[-9Δ, 9Δ] × {w₀}` (`eventually_three_quarters_lt_mvfderiv_vertical`), so
-  `t ↦ f_i(j_i(e⁻¹(t, w₀)))` is strictly increasing there (`strictMonoOn_comp_splitting_line`);
-  its values are within `μΔ + Δ/1000` of `t`; the inverse on `(-8.5Δ, 8.5Δ)` composed with the
-  line is the section. On the core line the axis distance is `0`, so (LFR28.2), (LFR25.2) and the
-  value error of `F` give `F_i < Δ/200` there, and `ρ_i ≥ 1/2`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -36,7 +15,7 @@ open DifferentialGeometry.Geometry.MetricSmoothing
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Geodesic
 open DifferentialGeometry.Geometry.Riemannian.Exponential
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
@@ -46,8 +25,6 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local instance nezero_finrank_euclidean_three_section_LFR28ROW2 : NeZero (Module.finrank ℝ E3) :=
   ⟨by rw [finrank_euclideanSpace_fin]; decide⟩
 
-/-- A continuous strictly monotone `g` on `[-L, L]` with `g (-L) < -c` and `c < g L` has a
-continuous inverse on `(-c, c)` with values in `(-L, L)`. -/
 theorem exists_continuous_inverse_of_strictMonoOn {g : ℝ → ℝ} {L c : ℝ} (hL : 0 ≤ L)
     (hg : ContinuousOn g (Icc (-L) L)) (hmono : StrictMonoOn g (Icc (-L) L))
     (hlo : g (-L) < -c) (hhi : c < g L) :
@@ -90,7 +67,6 @@ theorem exists_continuous_inverse_of_strictMonoOn {g : ℝ → ℝ} {L c : ℝ} 
       linarith [a.2.2]
     · exact h
 
-/-- **The core-line section, sequence form.** See the module docstring. -/
 theorem eventually_edgeSourceSlab_core_section
     {N : Type} [MetricSpace N] [ChartedSpace E3 N] [IsManifold 𝓘(ℝ, E3) ∞ N] [ProperSpace N]
     [RiemannianBundle (fun x : N => TangentSpace 𝓘(ℝ, E3) x)] [IsRiemannianManifold 𝓘(ℝ, E3) N]
@@ -151,7 +127,6 @@ theorem eventually_edgeSourceSlab_core_section
   have hr2 : (2 : ℕ∞) ≤ (k : ℕ∞) := by exact_mod_cast hk
   have hK2 : 2 ≤ k + 2 := by omega
   have _ : CompleteSpace N := complete_of_proper
-  -- the core line and the core segment
   let γ : ℝ → N := fun s => e.symm (toLp 2 (s, w₀))
   have hγc : Continuous γ := e.symm.continuous.comp ((WithLp.prod_continuous_toLp 2 ℝ W).comp
     (continuous_id.prodMk continuous_const))
@@ -169,7 +144,6 @@ theorem eventually_edgeSourceSlab_core_section
     rintro _ ⟨s, hs, rfl⟩
     rw [hγq]
     exact abs_le.mpr ⟨hs.1, hs.2⟩
-  ------------------------------------------------------------------ the vertical field
   set ℓ : ℝ := 200 * Δ with hℓdef
   have hℓ : 0 < ℓ := by positivity
   obtain ⟨V, hVdir, hVcont, -⟩ := exists_vertical_field_eventually_inverse_directions_close hr2 G
@@ -214,7 +188,6 @@ theorem eventually_edgeSourceSlab_core_section
     exact hftest i (j i x) hxb _ hshb hlt w hw1 hwend
   have hpos := eventually_three_quarters_lt_mvfderiv_vertical hr2 G hGnorm g hmetric hK2 q j hexh
     hconv hdist hcover e hℓ hσ hC V hVdir hVcont f U hflip hfsm h19 hU hσ1
-  ------------------------------------------------------------------ values on the segment
   have hcoord : TendstoUniformlyOn (fun i x => (Q i (j i x)).fst) (fun x => (e x).fst) atTop
       (closedBall q (100 * Δ)) := by
     have h := hU _ (isCompact_closedBall q (100 * Δ))
@@ -231,7 +204,6 @@ theorem eventually_edgeSourceSlab_core_section
   filter_upwards [hexh C hC, hball3, hfsm, hpos, hhgt, hdist (100 * Δ) (Δ / 1000) (by positivity),
     Metric.tendstoUniformlyOn_iff.mp (hU C hC) (Δ / 1000) (by positivity)] with i hsrc hb3 hsm hp
     hh hdi hUi
-  -- the function along the core line
   let φ : ℝ → ℝ := fun s => f i (j i (γ s))
   have hγC : ∀ s ∈ Icc (-(10 * Δ)) (10 * Δ), γ s ∈ C := fun s hs => ⟨s, hs, rfl⟩
   have hφc : ContinuousOn φ (Icc (-(9 * Δ)) (9 * Δ)) := by
@@ -280,7 +252,7 @@ theorem eventually_edgeSourceSlab_core_section
   refine ⟨fun a => j i (γ (hinv a)), ?_, fun a => ⟨(hinvp a).2, ?_, ?_⟩⟩
   · refine (j i).contMDiffOn_toFun.continuousOn.comp_continuous (hγc.comp hinvc) ?_
     exact fun a => hsrc (hγC _ (hseg a))
-  · -- the edge quotient on the core line
+  ·
     set y := j i (γ (hinv a)) with hydef
     have hx := hγC _ (hseg a)
     have hxq : γ (hinv a) ∈ ball q (100 * Δ) :=

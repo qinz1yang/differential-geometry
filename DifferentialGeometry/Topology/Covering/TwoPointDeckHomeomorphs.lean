@@ -5,7 +5,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
   [PreconnectedSpace X] [Nonempty X]
@@ -36,6 +36,6 @@ theorem covering_deck_iff_self_or_fibre_swap
     · rfl
     · exact htau
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

@@ -8,14 +8,6 @@ import DifferentialGeometry.Geometry.Collapse.CurvatureScale
 import Mathlib.MeasureTheory.Measure.Continuity
 import Mathlib.Topology.Order.AtTopBotIxx
 
-/-!
-# First volume scales on closed Riemannian three-manifolds
-
-Open sublevel measures are left-continuous by continuity from below. Applied to the
-metric-specific Riemannian volume, compactness and the sharp Euclidean small-ball
-estimate give a positive attained first cubic volume scale. No sphere-null premise is used.
--/
-
 set_option autoImplicit false
 
 noncomputable section

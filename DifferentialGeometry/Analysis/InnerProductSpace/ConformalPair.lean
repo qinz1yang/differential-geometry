@@ -56,5 +56,4 @@ theorem IsPosSemidef.eq_neg_div_of_conformal_smul
   apply (eq_div_iff ht).mpr
   linarith
 
-
 end LinearMap

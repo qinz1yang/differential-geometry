@@ -6,7 +6,7 @@ set_option autoImplicit false
 noncomputable section
 open Set Metric
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
 
 theorem normal_projection_coherence_of_cloud_support_meeting
@@ -104,4 +104,4 @@ theorem normal_projection_coherence_of_cloud_support_meeting
   rw [heq]
   exact ht
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

@@ -2,26 +2,17 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.EmptyCoresPost
 
 set_option autoImplicit false
 
-/-!
-# CH12-S38 / G2 glue: a smooth right family at an event time
-
-At an event time `te` of an observation tower, the post-surgery stage and metric are the value
-at `te` of a single smooth family `G` on a fixed stage `Q` (the last stage of a slightly later
-observed history), and every regular slice just after `te` has stage `Q` and metric `G (time)`.
--/
-
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open GC.LongTime Set Filter
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.LongTime Set Filter
 open scoped Manifold ContDiff ENNReal Topology
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 section Observe
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} (O : ObservationTower P g)
 
-/-- `postStage`/`postMetric` at a nonnegative time are the last stage/metric of `observe`. -/
 theorem postStage_eq_observe_S38 (t : ℝ) (ht : 0 ≤ t) :
     postStage O t = (O.observe t ht).stage (Fin.last (O.observe t ht).eventCount) ∧
       HEq (postMetric O t) ((O.observe t ht).stageMetric (Fin.last (O.observe t ht).eventCount) t) := by
@@ -40,9 +31,6 @@ theorem postStage_eq_observe_S38 (t : ℝ) (ht : 0 ≤ t) :
       (Fin.last (O.observe (max t 0) (le_max_right t 0)).eventCount) τ)
     htime)).trans (hmetric hobs t)
 
-
-/-- Comparison of the last stage and metric of `observe a` with those of `observe b` (`a ≤ b`),
-when the last stage of `observe b` is already active at time `a` and has begun before `b`. -/
 theorem observe_last_eq_S38 (a b : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) (hab : a ≤ b)
     (hk : (O.observe b hb).activeStage ⟨a, ha, hab⟩ = Fin.last (O.observe b hb).eventCount)
     (hlt : (O.observe b hb).time (Fin.last (O.observe b hb).eventCount) < b) :
@@ -103,8 +91,6 @@ theorem observe_last_eq_S38 (a b : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) (hab : a �
       rw [hfs, hτa]
       exact (HB.final_initial hlt).symm
 
-
-/-- There is a gap after an event time with no further event. -/
 theorem exists_eventFree_gap_S38 {te : ℝ} :
     ∃ ε0 : ℝ, 0 < ε0 ∧ ε0 ≤ 1 ∧ ∀ s ∈ O.eventTimes, te < s → s ≤ te + ε0 → False := by
   have hfin := O.eventTimes_finite_Icc te (te + 1)
@@ -123,9 +109,6 @@ theorem exists_eventFree_gap_S38 {te : ℝ} :
     intro s hs h1 h2
     exact hne ⟨s, hs, h1, h2⟩
 
-/-- **GLUE.**  At an event time `te`, the post-surgery stage and metric are the value at `te` of one
-smooth family `G` on a fixed stage `Q`, and every regular slice in `(te, te + ε0]` has stage `Q` and
-metric `G (time)`. -/
 theorem exists_smooth_right_family_S38 {te : ℝ} (hte : te ∈ O.eventTimes) :
     ∃ (Q : OrientedThreeStage.{u}) (G : ℝ → Q.Metric) (ε0 : ℝ), 0 < ε0 ∧
       Q.MetricSmoothUpTo G (Icc te (te + ε0)) ∧ postStage O te = Q ∧
@@ -136,7 +119,6 @@ theorem exists_smooth_right_family_S38 {te : ℝ} (hte : te ∈ O.eventTimes) :
   have hb : 0 ≤ te + ε0 := by linarith
   set HB := O.observe (te + ε0) hb with hHB
   have hEv : HB.eventTimes = O.eventTimes ∩ Ioc 0 (te + ε0) := (O.eventTimes_inter _ hb).symm
-  -- the last stage of `HB` starts exactly at `te`
   have htl : HB.time (Fin.last HB.eventCount) = te := by
     have hte' : te ∈ HB.eventTimes := by
       rw [hEv]; exact ⟨hte, hte0, by linarith⟩
@@ -181,4 +163,4 @@ theorem exists_smooth_right_family_S38 {te : ℝ} (hte : te ∈ O.eventTimes) :
 
 end Observe
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

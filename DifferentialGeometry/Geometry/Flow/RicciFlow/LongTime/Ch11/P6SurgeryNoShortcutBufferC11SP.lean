@@ -1,25 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Dist.SurgeryNoShortcutC11D
 import DifferentialGeometry.Geometry.Comparison.Toponogov.RiemannianDistance
 
-/-!
-# O-CH11-SPINE-A2 G5：(D4′) buffer no-shortcut 的乘性形（SPINE-B G4b repair (1)，`_C11SP`）
-
-SPINE-B G4b 的 repair (1)：`surgery_no_shortcut_C11D`（`Dist/SurgeryNoShortcutC11D.lean:80`）去掉端点
-保护，允许端点落在某 cap `b₀` 的 **buffer**（window 坐标 `transitionEnd < ‖x‖ ≤ transitionEnd + 10`，
-retained collar），结论改成**乘性**（SPINE-B 23:3x 要求：huge cap 时加性 `scale^{-1/2}` 误差会大过
-footprint）：`d_term(pm, qm) ≤ C_buf · d_out(pp, qp)`，`C_buf = max (1 + 4·Cp/c) Cs ≥ 1` 普适。
-
-证明 = 两情形（SPINE-B 的分法）：
-* `d_out ≥ c·scale^{-1/2}`（对每个 buffer 端点）：buffer 端点径向推到受保护点（`hpush`，输出侧
-  interior 曲线长 `≤ Cp·scale^{-1/2}`），中段用树内 :846
-  `MetricCutCapEvent.oldTerminal_edist_le_of_outside_canonical_cap_windows`，推出段经
-  `terminal_distance_le_of_interior_curve`（:773，`open private`）拉回 terminal；加性项 `≤ (4Cp/c)·d_out`。
-* `d_out < c·scale^{-1/2}`（某个 buffer 端点）：`hshort` 给 retained 区内（interior (range oldOutput)）
-  长 `≤ Cs·d_out` 的光滑曲线，直接拉回 terminal。
-两个 binder 都是**单 event、输出侧静态几何**（cap window 的 collar 几何 + 不同 cap window 不相交），
-不含时间、terminal 度量、TimeCore、history；是 PROVISIONAL 的 repair target（StandardCap / EventCap 线）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -29,7 +10,7 @@ open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geo
 open DifferentialGeometry.Geometry.Metric
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open private terminal_distance_le_of_interior_curve edist_le_elength from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventCapNoShortcut
@@ -40,8 +21,6 @@ namespace MetricCutCapEvent
 
 variable {P Q : OrientedThreeStage.{u}} {a s : ℝ}
 
-/-- 推出：受保护端点取自身（`L = 0`）；buffer 端点由 `hpush` 推到受保护点（`L = Cp/√scale`）。
-两段距离（terminal / output）都 `≤ L`。 -/
 theorem exists_protected_push_C11SP (E : MetricCutCapEvent P Q a s)
     {fixed : StaticCapScaffold} {D ε : ℝ} {m : ℕ}
     (S : ∀ b : E.RetainedBoundaryIndex, E.PresentedStaticCap fixed D m ε b) {Cp : ℝ}
@@ -87,7 +66,6 @@ theorem exists_protected_push_C11SP (E : MetricCutCapEvent P Q a s)
       rw [hγ0, hγ1] at h
       exact h.trans hlen
 
-/-- 推出长度在 "`d_out ≥ c/√scale`" 情形下被 `d_out` 线性控制：`L ≤ (Cp/c)·D`。 -/
 theorem push_length_le_C11SP {Cp c L D sc : ℝ} (hc : 0 < c) (hCp : 0 ≤ Cp)
     (hL : L = 0 ∨ L = Cp / Real.sqrt sc) (hD : 0 ≤ D)
     (hfar : L = Cp / Real.sqrt sc → c / Real.sqrt sc ≤ D) :
@@ -100,9 +78,6 @@ theorem push_length_le_C11SP {Cp c L D sc : ℝ} (hc : 0 < c) (hCp : 0 ≤ Cp)
     rw [hL, hid]
     exact mul_le_mul_of_nonneg_left (hfar hL) (div_nonneg hCp hc.le)
 
-/-- **(D4′) event 层（PROVISIONAL[hpush, hshort]）**：端点各自受保护或在 buffer ⇒
-`d_term(oldTerminal u, oldTerminal w) ≤ C_buf · d_out(oldOutput u, oldOutput w)`，
-`C_buf = max (1 + 4·Cp/c) Cs`。 -/
 theorem oldTerminal_edist_le_mul_of_buffer_C11SP (E : MetricCutCapEvent P Q a s)
     {fixed : StaticCapScaffold} {D ε : ℝ} {m : ℕ}
     (S : ∀ b : E.RetainedBoundaryIndex, E.PresentedStaticCap fixed D m ε b)
@@ -153,7 +128,6 @@ theorem oldTerminal_edist_le_mul_of_buffer_C11SP (E : MetricCutCapEvent P Q a s)
   by_cases htop : dout = ⊤
   · rw [htop, ENNReal.mul_top (ENNReal.ofReal_pos.mpr (zero_lt_one.trans_le hCb1)).ne']
     exact le_top
-  -- 短曲线情形
   by_cases hnear : (∃ (b₀ : E.RetainedBoundaryIndex) (x : standardCapWindow D),
       StandardCap.transitionEnd < ‖x.val‖ ∧ ‖x.val‖ ≤ StandardCap.transitionEnd + 10 ∧
       (S b₀).window x = E.oldOutput u ∧
@@ -177,7 +151,6 @@ theorem oldTerminal_edist_le_mul_of_buffer_C11SP (E : MetricCutCapEvent P Q a s)
       rw [DifferentialGeometry.Toponogov.riemannianEDistOf_comm E.terminal.metric,
         DifferentialGeometry.Toponogov.riemannianEDistOf_comm E.outputMetric] at h
       exact h.trans (mul_le_mul' hCsCb le_rfl)
-  -- 远情形：推出 + :846
   simp only [not_or, not_exists, not_and, not_lt] at hnear
   obtain ⟨hfarU, hfarW⟩ := hnear
   set Dr : ℝ := dout.toReal with hDr
@@ -252,9 +225,6 @@ end MetricCutCapEvent
 
 namespace ObservedHistory
 
-/-- **(D4′) history 层（PROVISIONAL[hpush, hshort]；`surgery_no_shortcut_C11D` 的乘性孪生）**：
-event `e` 的 regular crossing `pm ↦ pp`、`qm ↦ qp`，端点各自受保护或在某 cap 的 buffer ⇒
-`∀ δ > 0, ∀ᶠ t ↑ τ, d_{e⁻,t}(pm, qm) ≤ C_buf · d_{e⁺,τ}(pp, qp) + δ`。 -/
 theorem surgery_no_shortcut_buffer_C11SP (H : ObservedHistory.{u}) (e : Fin H.eventCount)
     {fixed : StaticCapScaffold} {Dc εc : ℝ} {mc : ℕ}
     (S : ∀ b : (H.event e).RetainedBoundaryIndex,
@@ -320,4 +290,4 @@ theorem surgery_no_shortcut_buffer_C11SP (H : ObservedHistory.{u}) (e : Fin H.ev
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

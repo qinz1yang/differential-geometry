@@ -12,11 +12,11 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff Topology ENNReal Bundle
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -94,7 +94,6 @@ private theorem neck_outer_transverse_edist_le {D : RealTimeInterval}
   exact hdist.trans (hupper.trans ((mul_le_mul' le_rfl hb).trans_eq (by
     rw [← ENNReal.ofReal_mul (Real.sqrt_nonneg _), mul_comm])))
 
-
 private theorem spatial_neck_transverse_edist_le
     {g : SmoothRiemannianMetric I3 M} {eps : ℝ} {x : M}
     (nk : SpatialNeck g eps x) (p q : Sphere 2) :
@@ -129,7 +128,6 @@ private theorem spatial_neck_transverse_edist_le
   exact hdist.trans (hupper.trans ((mul_le_mul' le_rfl hb).trans_eq (by
     rw [← ENNReal.ofReal_mul (Real.sqrt_nonneg _), mul_comm])))
 
-
 theorem SpatialNeck.edist_same_fiber_le
     {g : SmoothRiemannianMetric I3 M} {eps a b : ℝ} {x : M}
     (nk : SpatialNeck g eps x) (p : Sphere 2)
@@ -151,7 +149,6 @@ theorem SpatialNeck.edist_same_fiber_le
       (Real.sqrt (1 + eps) * |a - b| / Real.sqrt (metricScalarAt g x)) =
       Real.sqrt (1 + eps) * |a - b| := by field_simp
   rwa [heq]
-
 
 theorem SpatialNeck.image_slab_subset_closedBall
     {g : SmoothRiemannianMetric I3 M} {eps r : ℝ} {x : M}
@@ -345,4 +342,4 @@ theorem StrongNeck.closedBall_subset_region {eps r : ℝ} {x : M} {t : ℝ}
     exact div_pos (mul_pos (by norm_num) (Real.sqrt_pos.mpr hminus))
       (Real.sqrt_pos.mpr nk.Q_pos))).mpr hr)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

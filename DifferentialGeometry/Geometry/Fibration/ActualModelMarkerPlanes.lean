@@ -3,31 +3,6 @@ import DifferentialGeometry.Geometry.Fibration.ActualFirstGraphModel
 import DifferentialGeometry.Geometry.Fibration.ActualSlimGraphModel
 import DifferentialGeometry.Geometry.Fibration.ActualEdgeGraphModel
 
-/-!
-# GAF04's plane half at the level of the three producers' model graphs
-
-Blueprint `master207B.tex`, GAF04 (`lem:fibration-actual-full-marker-contributors`, B:5942–5968),
-second half of (FM): "If `i = a`, the model marker is identically one. Otherwise … the model `i`
-marker is thus the CONSTANT `s_i` on a neighborhood of `a_y` … Therefore its derivative at `a_y`
-vanishes. … The physical tangent plane, obtained from this actual model, lies in the scalar marker
-kernel." The planes of the stage tests are ranges `im DΦ(a)` of the model graphs of TCP05
-(`tcpModelGraph`), EGP06 (`egpModelGraph`) and SGP04 (`sgpFullGraph`); this module proves, for
-each of them, that the marker component `v_t = (·)_t.snd` (`blockMarkerCLM t`) of the stage's own
-tags annihilates `im DΦ(a)` as soon as the listed block's cutoff argument is in the open plateau
-(`< 8` in the block's own units), i.e. `im DΦ(a) ≤ ker v_t`. EDP01's "every first-cloud plane has
-zero scale component" is `tcpModelGraph_scale_fderiv_GAFS`.
-
-* Generic: `blockMarkerCLM_fderiv_eq_zero_GAFS` (a locally constant marker component has zero
-  derivative), `range_fderiv_le_ker_blockMarkerCLM_GAFS` (the range form),
-  `scaledCutoffBlock_snd_eventually_GAFS` (the marker `s φ(s⁻¹u)` of a scaled cutoff block is the
-  constant `s` near a point whose argument is in the open plateau of `φ`).
-* `tcpModelGraph_marker_fderiv_GAFS` (circle tags), `tcpModelGraph_scale_fderiv_GAFS` (the whole
-  scale block), `sgpFullGraph_marker_fderiv_GAFS` (slim tags), `egpModelGraph_marker_fderiv_GAFS`
-  (edge tags).
-The binding (which model and argument `a_y` the stage test uses at each contributor, and the
-plateau inequality from (FV) and the producers' affine comparisons) is the stage tests' part.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -37,7 +12,7 @@ open scoped ContDiff Manifold Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-open DifferentialGeometry.Analysis DifferentialGeometry.Analysis.Calculus GC.MetricGeometry
+open DifferentialGeometry.Analysis DifferentialGeometry.Analysis.Calculus DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
@@ -52,8 +27,6 @@ variable {κ : Type*} [Fintype κ] {V : κ → Type*} [∀ i, NormedAddCommGroup
   [∀ i, InnerProductSpace ℝ (V i)] {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 omit [Fintype κ] in
-/-- A marker component that is locally constant near `a` has zero derivative at `a`:
-`v_t(DΦ(a)h) = 0`. -/
 theorem blockMarkerCLM_fderiv_eq_zero_GAFS [Finite κ] {Φ : E → BlockSpace V} {a : E} (t : κ) {c : ℝ}
     (hΦ : DifferentiableAt ℝ Φ a) (hloc : (fun y => (Φ y t).snd) =ᶠ[𝓝 a] fun _ => c) (h : E) :
     blockMarkerCLM t (fderiv ℝ Φ a h) = 0 := by
@@ -68,7 +41,6 @@ theorem blockMarkerCLM_fderiv_eq_zero_GAFS [Finite κ] {Φ : E → BlockSpace V}
   simpa using h4
 
 omit [Fintype κ] in
-/-- The range form: `im DΦ(a) ≤ ker v_t` for a locally constant marker component. -/
 theorem range_fderiv_le_ker_blockMarkerCLM_GAFS [Finite κ] {Φ : E → BlockSpace V} {a : E} (t : κ)
     {c : ℝ} (hΦ : DifferentiableAt ℝ Φ a) (hloc : (fun y => (Φ y t).snd) =ᶠ[𝓝 a] fun _ => c) :
     LinearMap.range (fderiv ℝ Φ a : E →ₗ[ℝ] BlockSpace V) ≤
@@ -78,8 +50,6 @@ theorem range_fderiv_le_ker_blockMarkerCLM_GAFS [Finite κ] {Φ : E → BlockSpa
   exact blockMarkerCLM_fderiv_eq_zero_GAFS t hΦ hloc h
 
 omit [Fintype κ] [∀ i, InnerProductSpace ℝ (V i)] [NormedSpace ℝ E] in
-/-- The marker `s φ(s⁻¹u)` of a scaled cutoff block along a map `u` continuous at `a` is the
-constant `s` near `a` when `‖s⁻¹u(a)‖ < r` and `φ = 1` on the closed `r`-ball. -/
 theorem scaledCutoffBlock_snd_eventually_GAFS {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] {φ : F → ℝ} {r s : ℝ} (hφ : ∀ z, ‖z‖ ≤ r → φ z = 1) {u : E → F} {a : E}
     (hu : ContinuousAt u a) (ha : ‖s⁻¹ • u a‖ < r) :
@@ -104,9 +74,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {N C : X → Type} [∀ a, MetricSpace (N a)] [∀ a, ChartedSpace E3 (N a)]
   [∀ a, MetricSpace (C a)] {o : ∀ a, C a} {δ εr e T V : ℝ}
 
-/-- **GAF04's plane half for TCP05's model** (circle tags): at `a`, the marker of the circle block
-`j` of `Φ_i = tcpModelGraph` annihilates `DΦ_i(a)` when `j` is the own tag, unlisted, or listed with
-its cutoff argument in the open plateau `‖s_j⁻¹(A_j a + c_j)‖ < 8` (`s_j = ρ(j)/ρ(i)`). -/
 theorem tcpModelGraph_marker_fderiv_GAFS
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (i : X)
@@ -147,8 +114,6 @@ theorem tcpModelGraph_marker_fderiv_GAFS
       simp only [tcpModelComponent, hji, hS, ite_false]
       rfl
 
-/-- **EDP01's first-cloud planes have zero scale component**: the scale block of TCP05's model is
-the constant `(0, 1)`, so `DΦ_i(a)h` has zero scale block. -/
 theorem tcpModelGraph_scale_fderiv_GAFS
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (i : X)
@@ -163,9 +128,6 @@ theorem tcpModelGraph_scale_fderiv_GAFS
   rw [fderiv_const_apply]
   rfl
 
-/-- **GAF04's plane half for SGP04's model** (slim tags): at `a`, the marker of the slim block `j`
-of `Φ_i = sgpFullGraph` annihilates `DΦ_i(a)` when `j = i`, `j` is unlisted, or listed with
-`|s_j⁻¹(sgn_j a + c_j)| < 8·10⁵Δ` (`s_j = ρ(j)/ρ(i)`). -/
 theorem sgpFullGraph_marker_fderiv_GAFS
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (hΔ : 0 < Δ)
@@ -205,9 +167,6 @@ theorem sgpFullGraph_marker_fderiv_GAFS
       simp only [sgpSlimModelBlock, hji, hS, ite_false]
       rfl
 
-/-- **GAF04's plane half for EGP06's model** (edge tags): at `a`, the marker of the edge block `j`
-of `Φ_i = egpModelGraph` annihilates `DΦ_i(a)` when `j` is the own tag, unlisted, or listed with
-`|s_j⁻¹(sgn_j a + c_j)| < 8Δ` (`s_j = ρ(j)/ρ(i)`). -/
 theorem egpModelGraph_marker_fderiv_GAFS
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (hΔ : 0 < Δ) (i : X)

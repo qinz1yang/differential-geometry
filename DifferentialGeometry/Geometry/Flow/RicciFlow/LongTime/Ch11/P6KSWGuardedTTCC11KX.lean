@@ -1,21 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6KSWGuardedTL2C11KX
 
-/-!
-# KSW-EXIT G5：叶 S2（TTC）证书（O-CH11-KSWEXIT，后缀 `_C11KX`）
-
-G4 剩余 binder S2 = `GuardedTTCLeaf_C11KX`
-（TTC:249 `…_buffered_backward_traces_age_C11KS2` 的 guarded 形）。
-TTC:249 的 U 侧数据只经 TTC:159 → 私有 Shi 引理（TTC:61，本文件逐字复制改名 `_C11KX`）。在 TTC:159 的
-Shi 调用点（buffer 球 `B(x, R + r)` 上 `R(L) ≤ 2·A·Q`、窗口 `[s − θ/Q, s)`、`6·C·(A·θ) ≤ 1`）把 `U` 缩成
-`U′ := U ∩ {Rtop ≤ 2·A·Q}`：buffer 球 ⊆ `U′`（一致性 `hRtop`）、`U′` 上 guard 由
-`guardKX_of_ceiling_C11KX`（`M := 2·A·Q`、`τ := θ/Q`、`C·M·τ = 2·C·A·θ ≤ 1/3`）付，event slab 上
-`t < time j⁺ ≤ time last < s`。
-* `exists_terminal_normalized_inner_ball_curvature_derivative_bounds_guarded_C11KX`
-  （TTC:159 guarded 副本，PROVED）；
-* `guardedTTCLeaf_C11KX : GuardedTTCLeaf_C11KX`（**S2 PROVED**）；
-* consumer `shortSLT_guarded_of_cone_tc_C11KX`（PROVISIONAL[S1 Cone, T4 TC]）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -26,7 +10,7 @@ open Set Filter
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 
@@ -39,9 +23,6 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact
 
-/-- **Age 副本的私有 Shi 引理（`_C11KX`）**：`TTC:36` 私有
-`exists_normalized_curvature_derivative_bounds_of_buffered_backward_traces_window_P6WA` 逐字复制
-（私有不可跨文件调用）。 -/
 private theorem
     exists_normalized_curvature_derivative_bounds_of_buffered_backward_traces_C11KX
     (Phi : ℝ → ℝ) (hPhi : Perelman.AdmissiblePinchingFunction Phi)
@@ -129,8 +110,6 @@ private theorem
   rw [hmetric, curvDerivNorm_scaleMetric] at hbound
   exact (div_le_iff₀ (by positivity : 0 < A * Real.sqrt A ^ m)).mp hbound
 
-/-- **`TTC:136` 的 Age_β 形（`_age_C11KS2`）**：`…_window_P6WA` 副本，`hQa` 换 Age_β；证明里 buffer 截短
-`θ := min θ₁ β`，`a n ≤ s n − θ / Q n` 由 Age_β 给。其余（guard、pinching 降级、结论）逐字。 -/
 theorem
     exists_terminal_normalized_inner_ball_curvature_derivative_bounds_guarded_C11KX
     (Phi : ℝ → ℝ) (hPhi : Perelman.AdmissiblePinchingFunction Phi) {C : ℝ≥0}
@@ -244,7 +223,6 @@ theorem
       (inter_subset_inter_right _ hsub)) hn.2.1
     htrace hstart p y hy
 
-/-- **叶 S2 证书（`_C11KX`，PROVED）**：guarded TTC ⇐ TTC:249 证明逐字，`hjets` 换 guarded TTC:159。 -/
 theorem guardedTTCLeaf_C11KX : GuardedTTCLeaf_C11KX.{u} := by
   intro Phi hPhi C H last s G L hinit x q Q Rtop hRtop hq hqQ hQ U a hQa hderiv hfinal hpinch
     hpinchFinal rho hrho hU hbuffer hvol
@@ -277,15 +255,14 @@ theorem guardedTTCLeaf_C11KX : GuardedTTCLeaf_C11KX.{u} := by
   exact exists_pointed_convergence_with_uniform_metric_bounds_on_base_components
     X hrho hcompact hjets hvolX
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- **consumer（G5，PROVISIONAL[S1 Cone, T4 TC]）**：S2 由本文件证书付清。 -/
 theorem shortSLT_guarded_of_cone_tc_C11KX (hS1 : GuardedConeLeaf_C11KX.{u})
     (hT4 : GuardedTCLeaf_C11KX.{u}) {θ : ℝ} (hθ : 0 < θ) : ShortSLTGuarded_C11KX.{u} θ :=
   shortSLT_guarded_of_cone_ttc_tc_C11KX hS1 ObservedHistory.guardedTTCLeaf_C11KX hT4 hθ
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

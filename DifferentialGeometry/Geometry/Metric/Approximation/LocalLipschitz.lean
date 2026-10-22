@@ -27,7 +27,6 @@ private theorem norm_mvfderiv_model_le
     _ ≤ (C : ℝ) * ‖(v : F)‖ :=
       mul_le_mul_of_nonneg_right (norm_fderiv_le_of_lipschitz ℝ hq) (norm_nonneg _)
 
-
 theorem exists_contMDiffOn_approx_of_riemannian_lipschitz [RegularSpace M]
     (g : SmoothRiemannianMetric I M) {f : M → ℝ}
     (hf : ∀ x y, edist (f x) (f y) ≤ riemannianEDistOf g x y) (p : M) :

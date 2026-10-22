@@ -790,7 +790,6 @@ theorem IsWeakEvolutionSolution.ae_memWkp_two_chartInverse
     exact DeGiorgi.HasWeakPartialDeriv.restrict hΩ₀ hsub
       (hasWeakPartialDeriv_dirichletLocalWeakPartialLp q α hΩ hΩc hΩs i (u t))
 
-
 theorem IsWeakEvolutionSolution.exists_lp_divergence_localWeakPartial
     {q : SmoothRiemannianMetric I_hs M}
     {D : RealTimeInterval}
@@ -843,7 +842,6 @@ theorem IsWeakEvolutionSolution.exists_lp_divergence_localWeakPartial
   let F := hDiv.choose
   have hF := hDiv.choose_spec.2
   exact ⟨F, hF⟩
-
 
 theorem IsWeakEvolutionSolution.exists_lp_symmetric_weak_second_deriv
     {q : SmoothRiemannianMetric I_hs M}
@@ -905,6 +903,5 @@ theorem IsWeakEvolutionSolution.exists_lp_symmetric_weak_second_deriv
     (ae_restrict_mem hΩ₀.measurableSet) (EuclideanSpace.single i 1) (EuclideanSpace.single k 1)
     hi hk hik hki (hikLp.locallyIntegrable (by norm_num))
       (hkiLp.locallyIntegrable (by norm_num))
-
 
 end DifferentialGeometry.Analysis.Parabolic.Dirichlet

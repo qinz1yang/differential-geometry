@@ -1,8 +1,6 @@
 import DifferentialGeometry.Geometry.MinimalSurface.Variation.DiskIsotopyDensity
 import DifferentialGeometry.Geometry.MinimalSurface.Variation.DiskIsotopyIntegral
 
-
-
 noncomputable section
 
 open Set Function Bundle Manifold DifferentialGeometry Filter MeasureTheory
@@ -15,10 +13,6 @@ namespace DifferentialGeometry.Geometry
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
   [CompactSpace M] [T2Space M]
-
-
-
-
 
 theorem SmoothDiskExtension.hasDerivAt_area_isotopy_flux
     {u : C(closedDisk, M)} {U : ℂ → M} (hu : SmoothDiskExtension (E := E) u U)

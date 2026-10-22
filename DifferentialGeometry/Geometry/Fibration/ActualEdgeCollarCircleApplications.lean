@@ -1,22 +1,6 @@
 import DifferentialGeometry.Geometry.Fibration.ActualEdgeCollarCircle
 import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeCollarConorm
 
-/-!
-# EDP06, E-free step on the final family, and its binding on LC20's tail
-
-Lane C14-EDP6. Blueprint 207B, EDP06 (B:7103–7108).
-
-* `edp06_collar_circle_C14` (kernel on `LocalChartPacketsC14`): a point of EDP06's band at an edge
-  centre `j` (`d(x, j) < 100Δρ(j)`, `|η_j(x)| < 4.01Δ`, `|F(x)/ρ(x) − 4Δ| < h ≤ 1/1000`, `Δ ≥ 1`)
-  with the row's no-three input is two-stratum and lies at distance `< 2ρ(a)` from a circle
-  centre `a` with `‖η_a(x)‖ < 2(1 + γ)`, as soon as `3βc ≤ β 2 < 1`, `0 ≤ γ`.
-* `eventually_edp06_collar_circle_EDP6` (binding): on LC20's eventual tail (the hypotheses of
-  `eventually_mem_scaledSplittingStratum_two_of_plane_approx`), for every scale `ρ` in LC02's window
-  (which the C14 producer outputs next to the family), every LC16 threshold with `β 3` below LC18's
-  threshold and every family `LocalChartPacketsC14` on that scale, the same conclusion holds with no
-  no-three hypothesis.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -24,7 +8,7 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology NNReal
 open DifferentialGeometry.Geometry.Riemannian
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -43,9 +27,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {β : ℕ → ℝ} {Λ : ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
 
-/-- **EDP06's collar → circle chart step on the final family** (B:7103–7108, E-free): a point of
-EDP06's band at an edge centre, with the row's no-three input, is two-stratum and lies in a circle
-chart with `‖η_a(x)‖ < 2(1 + γ)`. -/
 theorem edp06_collar_circle_C14
     (L : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz) (h3βc : 3 * βc ≤ β 2) (hβ2 : β 2 < 1) (hγ : 0 ≤ γ) (hΔ : 1 ≤ Δ) {h : ℝ}
@@ -75,11 +56,6 @@ theorem edp06_collar_circle_C14
 
 end Kernel
 
-/-- **EDP06's collar → circle chart step on LC20's tail** (binding, no no-three hypothesis): for the
-standing closed sequence, on one tail, every family `LocalChartPacketsC14` on a scale in LC02's
-window (with `β 3` below LC18's threshold, `3βc ≤ β 2 < 1`, `0 ≤ γ`, `Δ ≥ 1`) has: every point of
-EDP06's band at an edge centre is two-stratum and lies in a circle chart with
-`‖η_a(x)‖ < 2(1 + γ)`. -/
 theorem eventually_edp06_collar_circle_EDP6 {Λ₀ : ℝ} (hΛ₀ : 0 < Λ₀) :
     ∃ w₀ : ℝ, 0 < w₀ ∧ ∀ w : ℝ, 0 < w → w < w₀ → w < 4 * Real.pi / 3 →
       ∀ (Y : ℕ → Type) [mY : ∀ i, MetricSpace (Y i)] [∀ i, ChartedSpace E3 (Y i)]

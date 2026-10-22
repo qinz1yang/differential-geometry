@@ -4,22 +4,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceFibre
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceZeroDomainsV2
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPiecesRestBC2
 
-/-!
-# BCF02 rim clauses, G4: the circle remainder is saturated by whole `f₁`-fibres (lane S-RIM81)
-
-External review 81 (d), D81-9, the full derivation of `hsat`:
-
-* `relInterior_saturated_of_openMap_RM1` (generic topology): if `f` is continuous and relatively
-  open on an open `U` (a map `U → f(U)`) and `A`, `D` are `f`-saturated inside `U`, then `int_A D`
-  is `f`-saturated inside `U`;
-* `BoundaryCompactSlimChoiceV2.remainder_saturated_actual_RM1`: on the actual slot,
-  `X₁ ∩ f₁⁻¹(f₁(R_c)) ⊆ R_c` (given `R_c ⊆ X₁`). `M₁ ∩ X₁` is saturated by `Z.face_saturated`; the
-  slim piece `S` and `X₂` are saturated because `f₃`, `f₂`, `T` factor through `f₁ = E`
-  (`final_data_eq_of_circle_eq_RM1`); `f₁|X₁` is open by the whole circle charts
-  (`SmoothProductChartAt_BIFc.exists_relOpen_subset_image_BCF`); two applications of the generic
-  lemma (`M₂ = M₁ ∖ int_{M₁} S`, `R_c = M₂ ∖ int_{M₂} P_e`) and the final use of `hX1`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -27,8 +11,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -43,9 +27,6 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
   connectedSpace_interior_BDRY2
 
-/-- **Relative interiors of saturated sets are saturated** (generic): `f` continuous on the open `U`
-and relatively open as a map `U → f(U)`; `A`, `D` saturated inside `U`; then a point of `U` in
-`int_A D` has its whole `f`-fibre inside `U` in `int_A D`. -/
 theorem relInterior_saturated_of_openMap_RM1 {X Y : Type*} [TopologicalSpace X]
     [TopologicalSpace Y] {f : X → Y} {U : Set X} (hU : IsOpen U) (hf : ContinuousOn f U)
     (hopen : ∀ V : Set X, IsOpen V → V ⊆ U → ∀ p ∈ V, ∃ O : Set Y, IsOpen O ∧ f p ∈ O ∧
@@ -80,14 +61,12 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
 
 namespace BoundaryCompactSlimChoiceV2
 
-/-- **`hsat` on the actual slot (review 81 (d), D81-9)**: `X₁ ∩ f₁⁻¹(f₁(R_c)) ⊆ R_c`. -/
 theorem remainder_saturated_actual_RM1 (WF : BoundaryWholeFiberSpecV2b C Bs)
     (Z : BoundaryActualZeroDomains_BIFc C Bs) (Kc : BoundaryCompactSlimChoiceV2 Bs)
     (hX1 : Kc.remainder ⊆ Bs.source 0) :
     Bs.source 0 ∩ C.stageMap 0 ⁻¹' (C.stageMap 0 '' Kc.remainder) ⊆ Kc.remainder := by
   have hU : IsOpen (Bs.source 0) := Bs.isOpen_source 0 (by decide)
   have hf : ContinuousOn (C.stageMap 0) (Bs.source 0) := Bs.continuousOn_stageMap_BCF 0
-  -- `f₁ : X₁ → B₁` is open (whole circle charts)
   have hopen : ∀ V : Set W.Carrier, IsOpen V → V ⊆ Bs.source 0 → ∀ p ∈ V, ∃ O : Set _,
       IsOpen O ∧ C.stageMap 0 p ∈ O ∧ O ∩ C.stageMap 0 '' Bs.source 0 ⊆ C.stageMap 0 '' V := by
     intro V hV hVU p hp
@@ -95,15 +74,12 @@ theorem remainder_saturated_actual_RM1 (WF : BoundaryWholeFiberSpecV2b C Bs)
     obtain ⟨O, hOo, hpO, hOsub⟩ :=
       (WF.circle_chart _ hb).exists_relOpen_subset_image_BCF hVU hV hp rfl
     exact ⟨O, hOo, hpO, by rw [Bs.image_eq 0]; exact hOsub⟩
-  -- the nesting: `f₃`, `f₂`, `T` are functions of `f₁`
   have hnest : ∀ {x y : W.Carrier}, C.stageMap 0 y = C.stageMap 0 x →
       (∀ st : Fin 3, C.stageMap st y = C.stageMap st x) ∧ C.heightRatio y = C.heightRatio x :=
     fun h => C.final_data_eq_of_circle_eq_RM1 h
-  -- `M₁ ∩ X₁` is saturated
   have hM₁ : ∀ x ∈ C.M₁_BIFc ∩ Bs.source 0, ∀ y ∈ Bs.source 0,
       C.stageMap 0 y = C.stageMap 0 x → y ∈ C.M₁_BIFc :=
     fun x hx y hy hxy => Z.face_saturated 0 (by decide) x hx.2 y hy hxy hx.1
-  -- `S ∩ X₁` is saturated
   have hS : ∀ x ∈ Kc.piece ∩ Bs.source 0, ∀ y ∈ Bs.source 0,
       C.stageMap 0 y = C.stageMap 0 x → y ∈ Kc.piece := by
     intro x hx y hy hxy
@@ -121,13 +97,11 @@ theorem remainder_saturated_actual_RM1 (WF : BoundaryWholeFiberSpecV2b C Bs)
       ∀ y ∈ Bs.source 0, C.stageMap 0 y = C.stageMap 0 x →
         y ∈ relInterior_BIF C.M₁_BIFc Kc.piece :=
     fun x hx hxr y hy hxy => relInterior_saturated_of_openMap_RM1 hU hf hopen hM₁ hS hx hxr hy hxy
-  -- `M₂ ∩ X₁` is saturated
   have hM₂ : ∀ x ∈ Kc.M₂ ∩ Bs.source 0, ∀ y ∈ Bs.source 0,
       C.stageMap 0 y = C.stageMap 0 x → y ∈ Kc.M₂ := by
     intro x hx y hy hxy
     refine ⟨hM₁ x ⟨hx.1.1, hx.2⟩ y hy hxy, fun hyr => hx.1.2 ?_⟩
     exact hrM₁ y hy hyr x hx.2 hxy.symm
-  -- `P_e ∩ X₁` is saturated
   have hP : ∀ x ∈ Kc.edgePiece ∩ Bs.source 0, ∀ y ∈ Bs.source 0,
       C.stageMap 0 y = C.stageMap 0 x → y ∈ Kc.edgePiece := by
     intro x hx y hy hxy
@@ -146,7 +120,6 @@ theorem remainder_saturated_actual_RM1 (WF : BoundaryWholeFiberSpecV2b C Bs)
       ∀ y ∈ Bs.source 0, C.stageMap 0 y = C.stageMap 0 x →
         y ∈ relInterior_BIF Kc.M₂ Kc.edgePiece :=
     fun x hx hxr y hy hxy => relInterior_saturated_of_openMap_RM1 hU hf hopen hM₂ hP hx hxr hy hxy
-  -- conclusion, using `R_c ⊆ X₁`
   rintro x ⟨hx0, r, hr, hrx⟩
   have hr0 : r ∈ Bs.source 0 := hX1 hr
   have hxr : C.stageMap 0 x = C.stageMap 0 r := hrx.symm

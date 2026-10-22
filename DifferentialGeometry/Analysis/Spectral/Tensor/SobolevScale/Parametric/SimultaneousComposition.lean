@@ -66,7 +66,6 @@ theorem exists_scalar_vectorH1_time_composition_on_symmetric_time_interval
       ⟨(neg_le_neg (min_le_right r s)).trans ht.1, ht.2.trans (min_le_right r s)⟩
       (inclB u) x j
 
-
 theorem exists_scalar_vectorH1_time_composition_on_closedBall
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) M) (n : ℕ)
     (F : (Option ι → ℝ) → ℝ) (G : (Option ι → ℝ) → (Fin n → ℝ))

@@ -9,7 +9,7 @@ open Set Manifold
 open DifferentialGeometry.Topology.ThreeManifold.Surgery
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.GeometricCutoffRecord
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord
 
 universe u
 
@@ -63,4 +63,4 @@ theorem discardedCoreCollar_mfderiv_bijective
     ((G.discardedCoreCollar_contMDiff b hb).mdifferentiable (by simp) q), mfderiv_sumInr] at hB
   exact hB
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.GeometricCutoffRecord
+end DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord

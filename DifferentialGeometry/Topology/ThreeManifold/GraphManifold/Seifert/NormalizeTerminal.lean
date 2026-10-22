@@ -1,41 +1,16 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTerminalPrimeThreeCone
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTerminalPrimeThreeCone
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveMergeProof
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveAbsorbProof
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveTerminalProof
 
-/-!
-# The normalization with terminal raw witnesses
-
-Chapter 5 plan P0 (survey X31 §4, review 19 §6–7). The skeleton of `Normalize.lean` keeps only
-`SeifertFactor` at a terminal leaf (`ElementaryBelow`, `IsTerminalElementary`), which forgets the
-raw presentation. Here every terminal leaf carries a `TerminalPresentation`: a raw presentation
-and a factor proof of the same manifold. `TerminalBelow n A` strengthens `ElementaryBelow n A`:
-`A` has a terminal presentation, or an elementary presentation of count `< n`.
-
-`MoveSplitTerminalRaw` is the strengthened split move M2 of review 19 §6.2, without its `hT`
-since `TorusMappingClassLinear` is proved: at a split seam `Q` is orientedly `A # B`, and each
-summand has a terminal presentation or an elementary presentation of smaller count. It enters
-only as a hypothesis; it implies `MoveSplit` (`moveSplit_of_moveSplitTerminalRaw`).
-
-A move-free presentation `E` is terminal, with raw witness `E.toRaw` and factor proof from M4
-`moveTerminal'` (`TerminalPresentation.ofMoveFree`). Otherwise M1 (`moveMerge'` applied to
-`torusMappingClassLinear_holds`, the term of `moveMerge_unconditional`) or M3 `moveAbsorb`
-lowers the count, or `MoveSplitTerminalRaw` splits; immediate terminal summands need no descent.
-Strong induction on the count (`exists_terminals_of_elementary`) and concatenation of the lists
-(`finiteConnectedSum_append`) give `normalize_of_moves`: a closed `M` with a raw presentation is
-orientedly the connected sum of a list of manifolds with terminal presentations. Only the closed
-form `ElementarizeClosed` of `hE` is used (`normalize_of_moves_of_elementarizeClosed`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 open ElementaryPresentation
 
@@ -155,4 +130,4 @@ theorem normalize_of_moves (hM2 : MoveSplitTerminalRaw.{u}) (hE : ElementarizeOn
   normalize_of_moves_of_elementarizeClosed hM2
     (elementarizeClosed_of_elementarizeOnSubCollar hE) M G
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

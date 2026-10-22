@@ -2,16 +2,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.AdapterA
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildComparisonMetric
 import DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
 
-/-!
-# G3b（AD-age）：static cap witness 的抛物重标度（`_P6N`，records 的 `static` 字段前半）
-
-`StaticCapWitness.rescale_P6N`：neck 换成 `neck.rescale_P6N μ`（`h ↦ μ⁻¹ h`）时，witness 的
-`metric`、`retainedMetric` 同乘 `μ⁻¹`；`windowMetric`（已按 `neck.scale` 归一化）不变；
-`collapse_locallyLipschitz` 两侧 edist 同乘 `√μ⁻¹`（树内 `edistOf_scale`）、`collapse_length` 两侧长度同乘
-`√μ⁻¹`（`riemannianCurveLength_scaleMetric`）；其余（拓扑 / chart / 标准帽窗口 / 径向函数）照搬。
-`castWitness_P6N`：沿 terminal open 相等搬到 `castNeck_P6N` 上（供 `PresentedStaticCap` 重标度）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -20,7 +10,7 @@ open Bundle Set
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -29,7 +19,6 @@ section Witness
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
 
-/-- **`_P6N`**：static cap witness 的抛物重标度（见文件头）。 -/
 def StaticCapWitness.rescale_P6N {h : SmoothRiemannianMetric ThreeModel M} {δ : ℝ} {k : ℕ}
     {neck : NormalizedNeck h δ k} {fixed : StaticCapScaffold} {D : ℝ} {m : ℕ} {ε : ℝ}
     (W : StaticCapWitness neck fixed D m ε) (μ : ℝ) (hμ : 0 < μ) :
@@ -83,16 +72,6 @@ def StaticCapWitness.rescale_P6N {h : SmoothRiemannianMetric ThreeModel M} {δ :
         exact ENNReal.mul_top (ENNReal.ofReal_pos.mpr (Real.sqrt_pos.mpr (inv_pos.mpr hμ))).ne'
       exact mul_le_mul' le_rfl (W.collapse_length γ a b hab hγ hne) }
 
-/-- consumer：重标度 witness 的标准帽窗口度量（`neck.scale` 归一化）不变、输出度量乘 `μ⁻¹`——即
-`hasCanonicalWindow` 的 `windowMetric` 条款与 `PresentedStaticCap.inclusion_metric` 的 `μ⁻¹` 两侧相消所需的形。 -/
-example {h : SmoothRiemannianMetric ThreeModel M} {δ : ℝ} {k : ℕ} {neck : NormalizedNeck h δ k}
-    {fixed : StaticCapScaffold} {D : ℝ} {m : ℕ} {ε : ℝ} (W : StaticCapWitness neck fixed D m ε)
-    (μ : ℝ) (hμ : 0 < μ) :
-    (W.rescale_P6N μ hμ).windowMetric = W.windowMetric ∧
-      (W.rescale_P6N μ hμ).metric = scaleMetric μ⁻¹ (inv_pos.mpr hμ) W.metric ∧
-      (neck.rescale_P6N μ hμ).scale = μ * neck.scale :=
-  ⟨rfl, rfl, rfl⟩
-
 end Witness
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

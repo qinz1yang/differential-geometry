@@ -3,35 +3,20 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.TracedBarrier_
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceConcat
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceLocalChart
 
-/-!
-# CH12-O78, G1b: local trace start from the regional input
-
-* `trace_start_R_O78` (local trace start / first exit, KL 82.1 regional input layer): under the
-  regional event clause (Reg-ev ρ), the Ricci bound `Ric ≤ C/(v−a)` on the `R0`-balls around the
-  centre trace and the S68 margins, every point `q` with `d_t(X t, q)` inside the margin has a
-  backward trace from `a`.  Backward Fin-induction over the events: given the trace of `q` from the
-  stage `i.succ`, the regional boot on the sub-window `[time(i.succ), t]` keeps its point at the
-  event inside the outgoing `ρ`-ball, which (Reg-ev ρ) puts in the backward survivor domain; the
-  survivor trace is concatenated.
-* `regEv_of_oldOutput_O78`: the O70/O79 outgoing form `B_out(X(i.succ), ρ) ⊆ interior (range
-  oldOutput)` implies (Reg-ev ρ) (`outgoing_survivor_chart_of_barrier_S88`, `event_output`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Manifold TopologicalSpace DifferentialGeometry
   DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
-  DifferentialGeometry.Geometry.Metric DifferentialGeometry.PDE.RicciFlow
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+  DifferentialGeometry.Geometry.Metric DifferentialGeometry.RicciFlow
+  DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- **G1b.** Local trace start from the regional input (first-exit form). -/
 theorem trace_start_R_O78 (H : ObservedHistory.{u}) {a t : Icc (0 : ℝ) H.horizon} (hat : a ≤ t)
     {p q : (H.stageAt t).Carrier}
     (X : BackwardPointTrace H (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat) p)
@@ -62,7 +47,6 @@ theorem trace_start_R_O78 (H : ObservedHistory.{u}) {a t : Icc (0 : ℝ) H.horiz
     intro j hj hjt
     subst hj
     exact ⟨BackwardPointTrace.singleton H _ q⟩
-  -- the boot on a sub-window `[e, t]` keeps the trace inside the `ρ`-ball at `e`
   have hsub : ∀ (e : Icc (0 : ℝ) H.horizon) (hae : a ≤ e) (het : e ≤ t)
       (k : Fin (H.eventCount + 1)) (hk : H.activeStage e = k) (hkt : k ≤ H.activeStage t)
       (B : BackwardPointTrace H k (H.activeStage t) hkt q) (hak : H.activeStage a ≤ k),
@@ -124,7 +108,6 @@ theorem trace_start_R_O78 (H : ObservedHistory.{u}) {a t : Icc (0 : ℝ) H.horiz
       exact ⟨A'.concat Z⟩
   exact key (H.activeStage a) le_rfl (H.activeStage_mono hat)
 
-/-- The O70/O79 outgoing retention form implies the regional event clause (Reg-ev ρ). -/
 theorem regEv_of_oldOutput_O78 (H : ObservedHistory.{u}) {a t : Icc (0 : ℝ) H.horizon}
     (hat : a ≤ t) {p : (H.stageAt t).Carrier}
     (X : BackwardPointTrace H (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat) p)
@@ -149,4 +132,4 @@ theorem regEv_of_oldOutput_O78 (H : ObservedHistory.{u}) {a t : Icc (0 : ℝ) H.
   exact ⟨BackwardPointTrace.prepend (BackwardPointTrace.singleton H i.succ z) (E.symm z).val
     (hcr z hz)⟩
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

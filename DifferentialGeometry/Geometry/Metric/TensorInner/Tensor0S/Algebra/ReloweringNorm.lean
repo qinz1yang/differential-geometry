@@ -59,5 +59,4 @@ theorem reLowerPairSq_le (g : SmoothRiemannianMetric I M) {s : ℕ}
   rw [hcongr, hprod] at htr
   exact htr
 
-
 end DifferentialGeometry.TensorMetric

@@ -12,7 +12,6 @@ variable {X : Type*} [TopologicalSpace X] [CompactSpace X] [T2Space X]
   (c : C(B × Icc (0 : ℝ) ε, X))
   (hheight : ∀ q, r (c q) = q.2.val)
 
-
 def doubleSeam : C(B × Icc (-ε) ε, Double B) := by
   classical
   let a : B × Icc (-ε) ε → B × Icc (0 : ℝ) ε := fun q =>
@@ -42,7 +41,6 @@ def doubleSeam : C(B × Icc (-ε) ε, Double B) := by
   exact ((c.continuous.comp ha).prodMk (continuous_subtype_val.comp continuous_snd)).congr
     (fun q => (he q).symm)
 
-
 theorem doubleRealization_doubleSeam (q : B × Icc (-ε) ε) :
     doubleRealization B r hr (doubleSeam B r hr hz c hheight q) =
       (c (q.1, ⟨|q.2.val|, abs_nonneg _, abs_le.mpr q.2.property⟩), q.2.val) := by
@@ -65,7 +63,6 @@ theorem doubleRealization_doubleSeam (q : B × Icc (-ε) ε) :
       rw [hheight]
       change -|q.2.val| = q.2.val
       rw [abs_of_neg (lt_of_not_ge ht), neg_neg]
-
 
 theorem isEmbedding_doubleSeam (hc : IsEmbedding c) :
     IsEmbedding (doubleSeam B r hr hz c hheight) := by

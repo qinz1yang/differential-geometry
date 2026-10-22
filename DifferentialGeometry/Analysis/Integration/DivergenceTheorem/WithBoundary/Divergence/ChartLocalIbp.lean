@@ -12,7 +12,6 @@ import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
 import Mathlib.Geometry.Manifold.PartitionOfUnity
 import Mathlib.Topology.Algebra.Support
 
-
 noncomputable section
 
 open Bundle Manifold Set MeasureTheory

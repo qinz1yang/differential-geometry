@@ -3,21 +3,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimModelF
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortGlobalBlockMapBridge
 import DifferentialGeometry.Geometry.Fibration.ActualStagePlaneFullMarker
 
-/-!
-# Pointwise clauses of the slim stage table on a boundary supply (lane B-PORT-SLIMb)
-
-The clauses (PRE), (LOC), (COV) of `port_slim_interior_table_BAUGP` at ONE core witness, on the
-actual slot `actualSlotsV2_BAUGD S` (`f(q) = π₂F_∂(q)`, `q ∈ W°`, distances `d_ĝ`). Closed twins:
-`sgp05_full_marker` (PRE), `sgp06_localization` (LOC), `sgp06_coordinate_coverage` (COV), all in
-`Fibration/ActualSlimRankTiers.lean`; the reference domain `D_a = B(a, 950000Δρ(a))` comes from the
-slim support `≤ .91·10⁶Δρ` (`tsupport_cutoff_subset_BCNT`) and LFR20.2
-(`SlimCentreOn.dist_lt_of_abs_coord_le_ZERO_BAUGP`).
-
-* `SlimCentreOn.Icc_subset_image_coord_BPS` (twin `SlimCentre.Icc_subset_image_coord`);
-* `slimBlock_stageTwo_BPS`, `stageDomain_two_BPS`;
-* `slim_preimage_core_BPS` (PRE), `slim_localization_BPS` (LOC), `slim_coverage_BPS` (COV).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -25,8 +10,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -46,7 +31,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p}
 
-/-- FC27 (slim coverage) on a regional slim centre: `[-905·10³Δ, 905·10³Δ] ⊆ η_j(B(j, 10⁶Δρ(j)))`. -/
 theorem SlimCentreOn.Icc_subset_image_coord_BPS {β₁ Δ σs : ℝ} {K : ℕ} {j : X}
     (c : SlimCentreOn X g hmetric ρ hρ β₁ Δ σs K j) :
     Icc (-(905 * 10 ^ 3 * Δ)) (905 * 10 ^ 3 * Δ) ⊆ c.coord_BCG2 '' ball j (10 ^ 6 * Δ * ρ j) := by
@@ -74,7 +58,6 @@ end SlimOn
 attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
   connectedSpace_interior_BDRY2
 
-/-- The slim reference domain constant: `C_2 = 950000Δ`. -/
 theorem stageDomain_two_BPS (Δ : ℝ) : stageDomain_BIF Δ 2 = 950000 * Δ :=
   rfl
 
@@ -89,7 +72,6 @@ namespace BoundarySupply
 variable (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
   θ W g δn n B oM)
 
-/-- The whole slim block `j` of `f(q) = π₂F_∂(q)`: `(ρ_jζ_j(q) η_j(q), ρ_jζ_j(q))`. -/
 theorem slimBlock_stageTwo_BPS (j : S.SlimIdx_BAUGD) (q : W.pieceInterior ⊤) :
     (actualSlotsV2_BAUGD S).stageProj 2 (S.boundaryOriginalMap q.val) (Sum.inl (.inr (.inl j))) =
       WithLp.toLp 2 ((S.rho j.1 * (letI := inducedMetricSpace S.completion.metric
@@ -101,7 +83,6 @@ theorem slimBlock_stageTwo_BPS (j : S.SlimIdx_BAUGD) (q : W.pieceInterior ⊤) :
   rw [← S.slimVector_stageTwo_BPS j q, ← S.slimMarker_stageTwo_BPS j q]
   rfl
 
-/-- The slim reference coordinate of a centre is its chart coordinate (`j` given as an index). -/
 theorem slimEta_abs_le_ZERO_BPS (j : S.SlimIdx_BAUGD) {q : W.pieceInterior ⊤}
     (hd : letI := inducedMetricSpace S.completion.metric; dist q j.1 < 1000000 * Δ * S.rho j.1)
     (hη : |S.slimEta_BIF j.1 q| ≤ 905 * 10 ^ 3 * Δ) :
@@ -121,9 +102,6 @@ theorem slimEta_abs_le_ZERO_BPS (j : S.SlimIdx_BAUGD) {q : W.pieceInterior ⊤}
   rw [he] at h
   exact h
 
-/-- **(PRE) at one core witness** (closed `sgp05_full_marker`): a preimage `q` of `f(p)`, `p` in the
-threshold-`8` core of the slim chart `j`, has full marker `ζ_j(q) = 1`, the same coordinate
-`η_j(q) = η_j(p)`, lies in `B(j, .91·10⁶Δρ_j)`, hence in the threshold-`8` core and in `D_j`. -/
 theorem slim_preimage_core_BPS (hΔ : 0 < Δ) (j : S.SlimIdx_BAUGD) {p q : W.pieceInterior ⊤}
     (hd : letI := inducedMetricSpace S.completion.metric; dist p j.1 < 1000000 * Δ * S.rho j.1)
     (hη : |S.slimEta_BIF j.1 p| ≤ 8 * (100000 * Δ))
@@ -155,9 +133,6 @@ theorem slim_preimage_core_BPS (hΔ : 0 < Δ) (j : S.SlimIdx_BAUGD) {p q : W.pie
   rw [stageDomain_two_BPS]
   linarith only [hdq, h1]
 
-/-- **(LOC) at one core witness** (closed `sgp06_localization`): if `p` is in the threshold-`7` core of
-the slim chart `j` and `‖pr_int(f(q) − f(p))‖ ≤ Rρ_j` with `0 ≤ R < 1/100`, then `q` is in the
-threshold-`8` core of `j` and in `D_j`. -/
 theorem slim_localization_BPS (hΔ1 : 1 ≤ Δ) (j : S.SlimIdx_BAUGD) {p q : W.pieceInterior ⊤}
     (hd : letI := inducedMetricSpace S.completion.metric; dist p j.1 < 1000000 * Δ * S.rho j.1)
     (hη : |S.slimEta_BIF j.1 p| ≤ 7 * (100000 * Δ)) {R : ℝ} (hR : R < 1 / 100)
@@ -208,9 +183,6 @@ theorem slim_localization_BPS (hΔ1 : 1 ≤ Δ) (j : S.SlimIdx_BAUGD) {p q : W.p
   rw [stageDomain_two_BPS]
   linarith only [hdq, h1]
 
-/-- **(COV) at one core witness** (closed `sgp06_coordinate_coverage`): for `p` in the threshold-`7`
-core of the slim chart `j` and `|u − η_j(p)| ≤ 1/100` there is `q` in the threshold-`8` core of `j`
-and in `D_j` with `η_j(q) = u` and `f(q) ∈ S̃₂`. -/
 theorem slim_coverage_BPS (hΔ1 : 1 ≤ Δ) (j : S.SlimIdx_BAUGD) {p : W.pieceInterior ⊤}
     (hη : |S.slimEta_BIF j.1 p| ≤ 7 * (100000 * Δ)) {u : ℝ}
     (hu : |u - S.slimEta_BIF j.1 p| ≤ 1 / 100) :

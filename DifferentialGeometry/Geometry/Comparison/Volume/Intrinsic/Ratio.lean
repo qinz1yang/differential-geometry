@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.Intrinsic
 import DifferentialGeometry.Geometry.Metric.OrthogonalComplement
 import DifferentialGeometry.Geometry.Comparison.Variation.NoConjugatePoints.MinimizingSegment
+
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
@@ -119,7 +120,6 @@ theorem densUB_of_pole
     le_trans (hanti hsb ht hs.2.le) hsN
   have hpt : 0 < hyperbolicDensity q' d t := hyperbolicDensity_pos hq' ht.1
   rwa [div_le_iff₀ hpt] at hRt
-
 
 private lemma hyperbolicSn_ge_id {q : Real} (hq : 0 ≤ q) {t : Real} (ht : 0 ≤ t) :
     t ≤ hyperbolicSn q t := by

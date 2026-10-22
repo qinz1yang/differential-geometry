@@ -83,7 +83,6 @@ theorem parameterDerivativeParabolicForcing_eq_principal_add_drift
   simp only [map_sub, sub_apply]
   abel
 
-
 section
 open DifferentialGeometry.Integral.L2
 

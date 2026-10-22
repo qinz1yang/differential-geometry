@@ -1,33 +1,14 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldDescentPairs
 
-/-!
-# Normal form of the cone-fold descent: reduction and classification
-
-Every point `y` of the descent domain is `FoldRel`-related to a point over the closed triangle
-with fibre coordinate in `[0, 1)` (`exists_foldRel_triangle`): points with `x < 0` by the flip,
-points of the wall bands outside the triangle by `wallOneLift`, `wallTwoLift (q/p)`, points of
-the apex disc by a screw `ω ↦ e^{-2πik/p} ω` bringing `arg ω` into `[0, 2π/p)`, followed if needed
-by the reflection `ω ↦ ω̄` and the screw by `2π/p`, so that `arg ω ∈ [0, θ₁]`, which is the
-triangle near the apex (`mem_triangle_of_disc_sector`), and finally an integer fibre
-translation. Over the triangle, `conePoint ∘ mirrorMap = f` (`conePoint_mirrorMap_of_mem_triangle`);
-`f` is injective there and real only on the walls (`exists_wallSide_eq_zero`, open mapping at
-interior points), so two points over the triangle whose images differ by a twist are related
-(`foldRel_of_mirrorMap_eq`): equal images give an integer fibre translation or, over the apex, a
-screw (`tubeOf_eq_tubeOf_iff`); conjugate images lie over a wall point and a wall lift reduces to
-equal images. Consequently two points of the domain with the same image are related with trivial
-twist (`foldRel_of_mirrorMap_eq_of_mem`), which is the pairing hypothesis of
-`metricFiberCompatible_of_foldPairs` for `foldMap` (`foldMap_pairs`).
--/
-
 set_option autoImplicit false
 noncomputable section
 open Complex Set Filter Topology
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold GC.Geometry
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Geometry
 open scoped ContDiff ComplexConjugate Manifold
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 private theorem conj_ofReal_mul_exp (r ψ : ℝ) :
     conj ((r : ℂ) * exp (ψ * I)) = r * exp (((-ψ : ℝ) : ℂ) * I) := by
@@ -427,4 +408,4 @@ theorem foldMap_pairs (hσ : σ.θ₂ = 0) (y y' : D.descentDomain c hθ)
 
 end ConeShape.FoldData
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

@@ -16,7 +16,7 @@ open DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
 open DifferentialGeometry.Geometry.Riemannian.Variation
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 theorem smooth_critical_values_null {m n : ℕ}
     (F : EuclideanSpace ℝ (Fin m) → EuclideanSpace ℝ (Fin n))
@@ -145,7 +145,6 @@ theorem local_immersion_gauss [I.Boundaryless] [T2Space M]
   have hII := immersionSecondFundamental_eq_secondFundamentalFormAmbientAt_of_contMDiffOn U F hF g h
   rw [hII x X W, hII x Y Z, hII x X Z, hII x Y W]
   exact hg
-
 
 private theorem surjective_mfderiv_congr_point
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -618,7 +617,6 @@ theorem Dx_add_period (g : ℝ → SmoothRiemannianMetric I M)
   rw [hd, one_smul] at hcomp
   exact hcomp.symm
 
-
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I ∞ M] in
 private theorem slice_mdifferentiableAt (c : CurveMap M) (J : Set ℝ) (hc : c.SmoothOn (I := I) J)
     (t : ℝ) (ht : t ∈ J) (y : ℝ) :
@@ -661,8 +659,7 @@ theorem curvatureSq_speed_periodic (g : ℝ → SmoothRiemannianMetric I M)
 
 end CurveMap
 
-
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 noncomputable section
 
@@ -670,7 +667,7 @@ open Set Filter
 open DifferentialGeometry.Geometry.Curvature
 open scoped ContDiff Manifold Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.CurveMap
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] {H : Type*} [TopologicalSpace H]
@@ -711,6 +708,6 @@ theorem iteratedDeriv_neg_deriv_speed_div_sq_div_speed
     funext (neg_deriv_speed_div_sq_div_speed_eq hc hi ht)
   rw [heq, iteratedDeriv_const_mul_field, iteratedDeriv_succ']
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.CurveMap
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
 
 end

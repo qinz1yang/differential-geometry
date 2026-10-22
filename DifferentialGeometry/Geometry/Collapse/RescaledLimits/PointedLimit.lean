@@ -5,30 +5,6 @@ import DifferentialGeometry.Geometry.Collapse.RiemannianConeScale
 import DifferentialGeometry.Geometry.Comparison.RiemannianFourPoint
 import DifferentialGeometry.Geometry.Metric.RiemannianShortCurves
 
-/-!
-# LC05: pointed limits of actual rescaled Riemannian sequences (the central producer)
-
-Blueprint 207A, LC05 (`lem:collapse-rescaled-exhaustion`, A:20137). Complete Riemannian
-manifolds `(X i, g i, p i)` with scales `ρ i > 0` and buffers `L i → ∞` such that
-`sec_{g i} ≥ -(L i ρ i)⁻²` on `B_{g i}(p i, L i ρ i)` are rescaled to `ĝ i = ρ i⁻² g i`; a
-subsequence of `(X i, ĝ i, p i)` converges in the pointed Gromov–Hausdorff sense to a complete
-proper geodesic space with nonnegative four-point comparison and Hausdorff dimension at most
-`dim X i`.
-
-The sources carry a metric-space structure whose distance realizes the `g i`-length distance
-(`hmetric`, the aligned convention of `RiemannianExtraction.lean`). The rescaled sources are the
-same carriers with the metric `ρ i⁻¹ d` (`MetricSpace.rescale`), whose distance realizes the
-length distance of `ρ i⁻² g i` (`riemannianEDistOf_scaleMetric_inv_sq_eq_rescale`, lane W3-F4,
-`Geometry/Collapse/RiemannianConeScale.lean`).
-
-* `sectionalBoundedBelowAt_rescaled_ball`: the buffered bound becomes `sec ≥ -L⁻²` on the
-  rescaled ball of radius `L`.
-* `exists_rescaled_pointed_limit_of_sectional_buffer`: LC05 (the central producer).
-* `eventually_fourPointComparison_rescaled_ball`, `exists_arbitrarily_short_rescaled_curve`:
-  the source-side comparison and short curves of the rescaled sequence, as consumed by the
-  LC06/LC07/LC11–LC15 kernels.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -37,7 +13,7 @@ open Set Metric Filter
 open scoped Manifold ContDiff ENNReal Topology
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Comparison.Toponogov
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -49,8 +25,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [m : MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-/-- The buffered curvature bound `sec_g ≥ -(L ρ)⁻²` on `B_g(p, L ρ)` is the bound
-`sec_{ρ⁻² g} ≥ -L⁻²` on the rescaled metric ball of radius `L`. -/
 theorem sectionalBoundedBelowAt_rescaled_ball (g : SmoothRiemannianMetric I M)
     (hmetric : ∀ a b, riemannianEDistOf g a b = ENNReal.ofReal (dist a b))
     (p : M) {ρ L : ℝ} (hρ : 0 < ρ)
@@ -84,12 +58,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [∀ i, IsManifold I ∞ (X i)] [∀ i, T2Space (TangentBundle I (X i))]
   [∀ i, SigmaCompactSpace (X i)] [∀ i, CompleteSpace (X i)]
 
-/-- **LC05, the central producer.** Complete Riemannian manifolds with `sec ≥ -(L i ρ i)⁻²` on
-`B(p i, L i ρ i)`, `ρ i > 0` and `L i → ∞`, rescaled by `ρ i⁻¹` (the tensor `ρ i⁻² g i`, see
-`riemannianEDistOf_scaleMetric_inv_sq_eq_rescale`): a subsequence converges in the pointed
-Gromov–Hausdorff sense to a complete proper geodesic space with nonnegative four-point
-comparison, Hausdorff dimension at most `dim E`, the quadratic side comparison, and finite nets
-with the displayed cardinality bound. -/
 theorem exists_rescaled_pointed_limit_of_sectional_buffer
     (g : ∀ i, SmoothRiemannianMetric I (X i))
     (hmetric : ∀ i a b, riemannianEDistOf (g i) a b = ENNReal.ofReal (dist a b))
@@ -132,8 +100,6 @@ theorem exists_rescaled_pointed_limit_of_sectional_buffer
       (hsec i))
 
 omit [∀ i, T2Space (TangentBundle I (X i))] in
-/-- LC05, source side: on every fixed rescaled ball the rescaled sources eventually satisfy the
-four-point comparison with the curvature constant `L i⁻²`. -/
 theorem eventually_fourPointComparison_rescaled_ball_buffer
     (g : ∀ i, SmoothRiemannianMetric I (X i))
     (hmetric : ∀ i a b, riemannianEDistOf (g i) a b = ENNReal.ofReal (dist a b))
@@ -156,8 +122,6 @@ theorem eventually_fourPointComparison_rescaled_ball_buffer
         y (ball_subset_ball hi hy)
 
 omit [∀ i, T2Space (TangentBundle I (X i))] in
-/-- LC05, source side, in the form consumed by the LC06/LC11–LC15 kernels: eventually the
-four-point comparison with constant `1` on every fixed rescaled ball. -/
 theorem eventually_fourPointComparison_rescaled_ball
     (g : ∀ i, SmoothRiemannianMetric I (X i))
     (hmetric : ∀ i a b, riemannianEDistOf (g i) a b = ENNReal.ofReal (dist a b))
@@ -181,8 +145,6 @@ theorem eventually_fourPointComparison_rescaled_ball
       (sectionalBoundedBelowAt_rescaled_ball (m := mX i) (g i) (hmetric i) (p i) (hρ i) (hsec i)
         y (ball_subset_ball ((le_max_right _ _).trans hi) hy)).mono hκ
 
-/-- LC05, source side: the rescaled sources have arbitrarily short curves (they are length
-spaces), in the form consumed by the LC06/LC11–LC15 kernels. -/
 theorem exists_arbitrarily_short_rescaled_curve
     (g : ∀ i, SmoothRiemannianMetric I (X i))
     (hmetric : ∀ i a b, riemannianEDistOf (g i) a b = ENNReal.ofReal (dist a b))
@@ -199,9 +161,6 @@ theorem exists_arbitrarily_short_rescaled_curve
     (riemannianEDistOf_scaleMetric_inv_sq_eq_rescale (m := mX i) (g i) (hmetric i) (hρ i))
     a b hη
 
-/-- LC05, source side: eventual finite nets of the rescaled balls with the ceiling cardinality
-bound of the growing-ball comparison, in the form consumed by
-`PointedGHConverges.dimH_le_of_ceil_covering`. -/
 theorem eventually_rescaled_ceil_nets
     (g : ∀ i, SmoothRiemannianMetric I (X i))
     (hmetric : ∀ i a b, riemannianEDistOf (g i) a b = ENNReal.ofReal (dist a b))

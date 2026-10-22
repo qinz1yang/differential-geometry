@@ -4,7 +4,6 @@ import DifferentialGeometry.Geometry.Curvature.Metric.LeviCivita
 import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.HessianNorm
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.F.Variation.WeightedCalculus
 
-
 open DifferentialGeometry.Tensor.RSTensor
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
@@ -12,7 +11,7 @@ open DifferentialGeometry.Geometry.Operator
 set_option autoImplicit false
 
 open DifferentialGeometry.Geometry.Connection
-namespace DifferentialGeometry.PDE.RicciFlow.Entropy
+namespace DifferentialGeometry.RicciFlow.Entropy
 
 noncomputable section
 
@@ -969,4 +968,4 @@ theorem weighted_w_square [I.Boundaryless] [CompactSpace M]
 
 end
 
-end DifferentialGeometry.PDE.RicciFlow.Entropy
+end DifferentialGeometry.RicciFlow.Entropy

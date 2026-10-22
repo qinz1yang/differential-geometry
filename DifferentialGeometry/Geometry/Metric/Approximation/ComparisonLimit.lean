@@ -8,7 +8,7 @@ open Filter Set
 open scoped Topology
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 universe u v
 variable {X : ℕ → Type u} {Y : Type v}
@@ -146,4 +146,4 @@ theorem exists_geodesic_pointedGHConverges_of_covering_and_comparison
   exact quadratic_side_comparison_of_fourPointComparison hcomp
     (mem_univ a) (mem_univ b) (mem_univ z) (mem_univ v) ht haz hzb
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

@@ -5,30 +5,19 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySlic
 
 set_option autoImplicit false
 
-/-!
-# CH12-S65 / G1: lift data and the `HEq` bridge between tower histories and `postStage`
-
-For `n : ℕ` and a time `r ∈ [0, n]`, the stage `postStage F.observation r` equals the active stage
-`(F.tower.history n).stage (activeStage r)` (`postStage_eq_stage_active_CPD2`), and the metrics
-agree up to `HEq` (`postMetric_heq_stageMetric_S65`, the `postMetric_regularSlice` analogue at
-arbitrary, event or non-event, times).  `liftMap_S65` is the survivor map composed with the cast
-`activeStage r ⟶ postStage r`; `ckErr` is invariant under this cast.
--/
-
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology Set
-open Manifold GC.LongTime GC.LongTime.Ch12 GC.LongTime.CuspP1
+open DifferentialGeometry.RicciFlow.Surgery.Topology Set
+open Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff ENNReal
 universe u
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 section Generic
 
-/-- `ckErr_S45` is invariant under transporting the target along an equality of stages. -/
 theorem ckErr_cast_S65 (H : FiniteVolumeHyperbolicModel.{u}) {A B : OrientedThreeStage.{u}}
     (h : A = B) (gA : A.Metric) (gB : B.Metric) (hg : HEq gA gB) (c : ℝ)
     (f : H.Carrier → A.Carrier) (k : ℕ) (p : H.Carrier) :
@@ -62,8 +51,6 @@ private theorem stageMetric_index_heq_S65 (H : ObservedHistory.{u}) {j j' : Fin 
   subst hj
   rfl
 
-/-- The metric of `postStage r` is, up to `HEq`, the metric of the active stage of the history
-`n` at time `r` (any `r ∈ [0, n]`, in particular event times). -/
 theorem postMetric_heq_stageMetric_S65 (T : ObservationTower P g) (n : ℕ)
     (t : Icc (0 : ℝ) (T.history n).horizon) :
     HEq (postMetric T (t : ℝ)) ((T.history n).stageMetric ((T.history n).activeStage t) (t : ℝ)) := by
@@ -95,9 +82,8 @@ end Bridge
 
 section Lift
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
 
-/-- The survivor map of the active stage at `r`, transported to `postStage r`. -/
 def liftMap_S65 (n : ℕ) (first last : Fin ((F.tower.history n).eventCount + 1))
     (ordered : first ≤ last) (r : Icc (0 : ℝ) (F.tower.history n).horizon)
     (hf : first ≤ (F.tower.history n).toHistory.activeStage r)
@@ -119,7 +105,6 @@ theorem liftMap_heq_S65 (n : ℕ) (first last : Fin ((F.tower.history n).eventCo
       (liftMap_S65 (F := F) n first last ordered r hf hl x) :=
   (cast_heq _ _).symm
 
-/-- `ckErr` of the transported lift equals `ckErr` of the survivor lift in the history stage. -/
 theorem ckErr_liftMap_S65 (H : FiniteVolumeHyperbolicModel.{u}) (n : ℕ)
     (first last : Fin ((F.tower.history n).eventCount + 1))
     (ordered : first ≤ last) (r : Icc (0 : ℝ) (F.tower.history n).horizon)
@@ -143,4 +128,4 @@ theorem ckErr_liftMap_S65 (H : FiniteVolumeHyperbolicModel.{u}) (n : ℕ)
 
 end Lift
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

@@ -1,27 +1,6 @@
 import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
 import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 
-/-!
-# Centered radial normalization of a buffered smooth radial function (LC67, tier 2)
-
-Blueprint `master207A.tex`, LC67 (`lem:collapse-buffered-radial-normalization`,
-lines 23899–23986). The existence half of LC67 is the LC28 smoothing (lane W3-LC28) applied with
-`Y = {p}`, `U = {1/20 < d(p,·) < 20}` and the compact set `C⁺ = {3/40 ≤ d(p,·) ≤ 11}`. This module
-proves the rest of the row for ANY function `η` carrying those output clauses, stated explicitly
-(smooth on an open `W ⊇ C⁺`, and `η - d(p,·)` globally `ε`-Lipschitz); no named hypothesis is
-introduced.
-
-* `centered_radial_normalization` (metric kernel): for every `λ > 0` and every `q`, with
-  `ψ_q = λ (η - η(q))` and `u_q = λ d(p,·) - λ d(p,q)`: `ψ_q(q) = u_q(q) = 0`, the difference
-  `ψ_q - u_q` is `ε`-Lipschitz for the distance `λ d`, `|ψ_q - u_q| ≤ ε λ d(q,·)`, and `ψ_q` is
-  `(1 + ε)`-Lipschitz for `λ d`. Centering avoids the factor `λ ‖η - d_p‖_∞`; no upper bound on
-  `λ` is used.
-* `ball_subset_buffer_of_shell`: for `1/10 ≤ d(p,q) ≤ 10` and `λ ≥ 80`, the `λ d`-unit ball about
-  `q` lies in `{7/80 < d(p,·) < 10 + 1/80} ⊆ C⁺`.
-* `contMDiffOn_centered_radial`: on a compact connected manifold with the distance of `g`, the
-  function `ψ_q` is smooth on the unit ball of `λ² g` about `q`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -31,7 +10,6 @@ open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-/-- **LC67, normalization (metric kernel).** -/
 theorem centered_radial_normalization {X : Type*} [PseudoMetricSpace X] {p : X} {η : X → ℝ}
     {ε : ℝ} (hlip : ∀ x y, |(η x - dist x p) - (η y - dist y p)| ≤ ε * dist x y)
     (q : X) {lam : ℝ} (hlam : 0 < lam) :
@@ -73,8 +51,6 @@ theorem centered_radial_normalization {X : Type*} [PseudoMetricSpace X] {p : X} 
       _ ≤ ε * (lam * dist x y) + lam * dist x y := add_le_add h hu
       _ = (1 + ε) * (lam * dist x y) := by ring
 
-/-- **LC67, domain check.** For a point of the closed shell and `λ ≥ 80`, the `λ d`-unit ball
-lies in the buffered region where the smoothing is smooth. -/
 theorem ball_subset_buffer_of_shell {X : Type*} [PseudoMetricSpace X] {p q : X}
     (hq1 : 1 / 10 ≤ dist p q) (hq2 : dist p q ≤ 10) {lam : ℝ} (hlam : 80 ≤ lam) :
     ball q lam⁻¹ ⊆ {x | 3 / 40 ≤ dist x p ∧ dist x p ≤ 11} := by
@@ -92,9 +68,6 @@ theorem ball_subset_buffer_of_shell {X : Type*} [PseudoMetricSpace X] {p q : X}
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-/-- **LC67, smoothness.** On a compact connected manifold with the distance of `g`, a function
-smooth on an open `W ⊇ C⁺` gives a centered radial function `ψ_q = λ (η - η(q))` smooth on the
-unit ball of `λ² g` about every point `q` of the closed shell, for `λ ≥ 80`. -/
 theorem contMDiffOn_centered_radial {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T3Space M]

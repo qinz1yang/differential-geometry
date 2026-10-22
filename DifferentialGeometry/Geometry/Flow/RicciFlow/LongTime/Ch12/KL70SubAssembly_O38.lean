@@ -1,36 +1,26 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.KL70SubBinders_O38
 
-/-!
-# CH12-O38, group 1b: hKL v2 consumers (`[FROZEN v2] CH12-O31 G2`)
-
-* `hKL_v1_of_v2_O38`: hKL v2 (= `hNoEscPos`, no re-centred-witness premise) gives the v1 form
-  consumed by `hNoEscPos_O31` / `hcore_O31` / S78's `hKL70` (the extra premise is dropped).
-* `hcore_of_hKL2_O38`: the K-core binder `hcore` of `hKcan_v2_of_branchesA_O23` (verbatim) from
-  hStrong v2 and hKL v2; with `hNoEscPos_of_ABC_O38` this is `hcore` from the seven sub-binders.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Topology
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian Set Filter Topology
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Perelman
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff ENNReal NNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {δ : ℝ → ℝ}
 
-/-- **hKL v2 ⇒ hKL v1** (`[FROZEN v2] CH12-O31 G2`). -/
-theorem hKL_v1_of_v2_O38 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
+theorem hKL_v1_of_v2_O38 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (capPt : ℝ → ∀ s : RegularSlice F.observation, s.stage.Carrier → Prop)
     (hKL2 : ∀ A : ℝ, 0 < A → ∀ (s : ℕ → RegularSlice F.observation)
       (y z : ∀ n, (s n).stage.Carrier) (ρ : ℝ),
@@ -98,8 +88,7 @@ theorem hKL_v1_of_v2_O38 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
   fun A hA s y z ρ h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 _ =>
     hKL2 A hA s y z ρ h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11
 
-/-- **The K-core from hStrong v2 and hKL v2.** -/
-theorem hcore_of_hKL2_O38 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
+theorem hcore_of_hKL2_O38 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (capPt : ℝ → ∀ s : RegularSlice F.observation, s.stage.Carrier → Prop)
     (hStrong2 : ∃ T : ℝ, ∀ s : RegularSlice F.observation, T ≤ s.time →
       ∀ x : s.stage.Carrier,
@@ -152,4 +141,4 @@ theorem hcore_of_hKL2_O38 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
           metricScalarAt s.metric z ≤ Q * metricScalarAt s.metric y :=
   hcore_O31 Hp capPt (hStrong_v1_of_v2_O31 Hp hStrong2) (hKL_v1_of_v2_O38 Hp capPt hKL2)
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

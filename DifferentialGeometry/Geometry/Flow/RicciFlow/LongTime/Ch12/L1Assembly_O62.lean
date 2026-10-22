@@ -1,16 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ChartStepL1_O62
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HPS01Reduction_O26
 
-/-!
-# CH12-O62 G2: `L1_O62` (single-model near-isometry rigidity) and `hps01_O62 : hHPS01 v3`
-
-`[FROZEN v2] CH12-O62`.  `L1_O62` is `[FROZEN] CH12-O26` L1 verbatim (the `hSM` binder of
-`hps01_of_single_O26`), proved by `chart_step_O62` in each chart of the atlas with
-`Kc_i = closedBall_i ∩ symm_i ⁻¹' D2`, `W = ball(o, 2R)`, `W' = ball(o, R)` (`D2 ⊆ ball(o, R)`),
-`δ, θ` = minima over the finitely many charts, `m = k + 2`, and
-`O = ball(o, R) ∩ ⋃ i, (source_i ∩ ext_i ⁻¹' N_i)`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -19,15 +9,14 @@ open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology Set
-open Manifold GC.LongTime GC.LongTime.Ch12
+open DifferentialGeometry.RicciFlow.Surgery.Topology Set
+open Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff ENNReal Topology
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- A positive lower bound of a finite positive family. -/
 theorem exists_pos_le_fin_O62 {n : ℕ} (f : Fin n → ℝ) (hf : ∀ i, 0 < f i) :
     ∃ a : ℝ, 0 < a ∧ ∀ i, a ≤ f i := by
   obtain ⟨a, ha, hle⟩ := exists_pos_le_forall_le_O58 n
@@ -39,7 +28,6 @@ theorem exists_pos_le_fin_O62 {n : ℕ} (f : Fin n → ℝ) (hf : ∀ i, 0 < f i
   refine ⟨a, ha, fun i => ?_⟩
   simpa [i.2] using hle i.1 i.2.le
 
-/-- **L1** (`[FROZEN] CH12-O26` L1 verbatim; `[FROZEN v2] CH12-O62`, no binder). -/
 theorem L1_O62 :
     ∀ (H : FiniteVolumeHyperbolicModel.{u}) (o : H.Carrier)
       (A : CkAtlas_S15 (𝓡 3) H.Carrier) (D2 : Set H.Carrier), IsCompact D2 → D2 ⊆ A.cover →
@@ -70,7 +58,6 @@ theorem L1_O62 :
     change riemannianEDistOf H.metric o y < ENNReal.ofReal r ↔ dist y o < r
     rw [dist_comm, ← edist_lt_ofReal]
     rfl
-  -- Step 1: `R` with `D2 ⊆ ball(o, R)`; `W = ball(o, 2R)`, `W' = ball(o, R)`.
   have hD2' : IsCompact D2 := by exact hD2
   obtain ⟨r, hr⟩ := hD2'.isBounded.subset_ball o
   set R : ℝ := max r 1 with hRdef
@@ -83,7 +70,6 @@ theorem L1_O62 :
     rw [hball]; exact Metric.isOpen_ball
   have hWW : riemannianBallOf H.metric o R ⊆ riemannianBallOf H.metric o (2 * R) := by
     rw [hball, hball]; exact Metric.ball_subset_ball (by linarith)
-  -- Step 2: the compact chart pieces `Kc_i = closedBall_i ∩ symm_i ⁻¹' D2`.
   have hKc : ∀ i : Fin A.n, IsCompact (Metric.closedBall (extChartAt (𝓡 3) (A.ctr i) (A.ctr i))
       (A.rad i) ∩ (extChartAt (𝓡 3) (A.ctr i)).symm ⁻¹' D2) := fun i =>
     (isCompact_closedBall _ _).of_isClosed_subset
@@ -98,7 +84,6 @@ theorem L1_O62 :
     fun i x hx => hD2R hx.2
   choose δi hδi θi hθi Ni hNo hKN hNt hstep using fun i : Fin A.n =>
     chart_step_O62 H (A.ctr i) hW hW' hWW (hKc i) (hKct i) (hKW i) k hε
-  -- Step 3: global constants and the open set `O`.
   obtain ⟨δ, hδ, hδle⟩ := exists_pos_le_fin_O62 δi hδi
   obtain ⟨θ₀, hθ₀, hθle⟩ := exists_pos_le_fin_O62 θi hθi
   refine ⟨R, min ρ θ₀, δ, hR, lt_min hρ hθ₀, hδ, k + 2,
@@ -115,7 +100,6 @@ theorem L1_O62 :
     change (extChartAt (𝓡 3) (A.ctr i)).symm (extChartAt (𝓡 3) (A.ctr i) p) ∈ D2
     rw [(extChartAt (𝓡 3) (A.ctr i)).left_inv hi'.1]
     exact hp
-  -- Step 4: the conclusions.
   intro U Ψ hWU hΨ hinj herr hdist
   have hS := fun i : Fin A.n => hstep i U Ψ hWU hΨ hinj
     (fun j hj p hp => (herr j hj p hp).trans_le (hδle i))
@@ -140,7 +124,6 @@ theorem L1_O62 :
     rw [h2, riemannianEDistOf_comm] at h
     exact h.trans_le (ENNReal.ofReal_le_ofReal (min_le_left _ _))
 
-/-- **hHPS01 v3** with no binder: `hps01_of_single_O26 L1_O62` (`[FROZEN v2] CH12-O62`). -/
 theorem hps01_O62 :
     ∀ (H : FiniteVolumeHyperbolicModel.{u}) (o : H.Carrier)
     (A : CkAtlas_S15 (𝓡 3) H.Carrier) (D2 : Set H.Carrier), IsCompact D2 → D2 ⊆ A.cover →
@@ -166,4 +149,4 @@ theorem hps01_O62 :
         CkCloseInAtlas_CX3 A D2 k ε (fun p => Function.invFunOn f U (e p)) :=
   hps01_of_single_O26 L1_O62
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

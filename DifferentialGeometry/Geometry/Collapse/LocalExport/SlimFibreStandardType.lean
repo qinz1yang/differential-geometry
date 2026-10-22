@@ -6,35 +6,6 @@ import DifferentialGeometry.Topology.Manifold.AddCircle.Circle
 import DifferentialGeometry.Topology.Manifold.ULift
 import DifferentialGeometry.Topology.Manifold.ImmersionCriterionInteriorTarget
 
-/-!
-# The original slim zero fibre is the STANDARD smooth `S²` or `T²` (review 70, D70-2)
-
-Lane C14-SLIM-STD, group 1 (external review 70 §3.2, disposition D70-2). The deterministic adapter
-between LFR20-CMP's smooth classification of the zero fibre
-(`slimSurfaceFactor_zeroFibre_diffeomorph`, round sphere or `AddCircle 1 × AddCircle 1`) and the
-standard models of the FC39 certificate (`ClosureSphere = ULift SphereTwo` with model `𝓡 2`;
-`Torus = Circle × Circle` with `torusModel = (𝓡 1).prod (𝓡 1)`).
-
-* `sphereClosureSphereDiffeomorph_SSTD`: the round sphere `sphere (0 : ℝ³) 1` and `ClosureSphere`
-  (`uliftDiffeomorph`).
-* `addTorusDiffeomorph_SSTD`: `AddCircle 1 × AddCircle 1` (model `𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)`) and
-  `Torus` (model `torusModel`), the product of two `AddCircle.diffeomorphCircle` (written out:
-  Mathlib's `Diffeomorph.prodCongr` asks both second factors to share one model vector space).
-* `SlimChart.zero_fibre_standard_type_SSTD` (D70-2): for a slim chart `c`, `K ≥ 5`, `Δ ≥ 1`, ANY
-  product model `P : SlimProductModel c K` and ANY surface factor `Q : SlimSurfaceFactor P`, the
-  zero fibre `F₀` of C14-FIBRE-PRE (`slabMap_FPRE` over `zeroPoint_FPRE`, with
-  `fibreChartedSpace_FPRE`, i.e. the SAME regular-fibre structure of `realSlabMap` that LFR20-CMP
-  uses) is smoothly diffeomorphic to `ClosureSphere` or to `Torus`.
-
-The hypothesis is `1 ≤ Δ` (LFR20-CMP's), not `0 < Δ`.
-
-Consumer: `SlimChart.exists_standard_level_embedding_SSTD` — EVERY whole level set
-`{x ∈ B(p, L) | η x = a}`, `|a| < 905·10³Δ`, is the exact image of a smooth embedding
-(`IsSmoothEmbedding`) of the standard `ClosureSphere`, or every one of the standard `Torus`
-(FPRE's `exists_embedding_fibre_FPRE` composed with the inverse standard identification,
-`isSmoothEmbedding_comp_diffeomorph_symm_SSTD`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -45,8 +16,8 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Geometry.Collapse
 
 open DifferentialGeometry.Topology DifferentialGeometry.Topology.Ehresmann
-open DifferentialGeometry.Topology.Manifold GC.MetricGeometry
-open GC.GraphManifold GC.Endpoint
+open DifferentialGeometry.Topology.Manifold DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold
 
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
@@ -61,7 +32,6 @@ attribute [local instance] SlimSurfaceFactor.instMetricS SlimSurfaceFactor.instC
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-/-- The model of the slim fibres (`dim M - 1`). -/
 local notation "𝓘S" => 𝓘(ℝ, Fin (Module.finrank ℝ E3 - Module.finrank ℝ ℝ) → ℝ)
 
 local instance nezero_finrank_euclideanThree_SSTD : NeZero (Module.finrank ℝ E3) :=
@@ -69,14 +39,10 @@ local instance nezero_finrank_euclideanThree_SSTD : NeZero (Module.finrank ℝ E
 
 universe u
 
-/-- **Model adapter, sphere**: the round sphere `sphere (0 : ℝ³) 1` and the standard
-`ClosureSphere = ULift SphereTwo` of the FC39 certificate. -/
 def sphereClosureSphereDiffeomorph_SSTD :
     Metric.sphere (0 : E3) 1 ≃ₘ⟮𝓡 2, 𝓡 2⟯ ClosureSphere.{u} :=
   uliftDiffeomorph (𝓡 2) SphereTwo
 
-/-- **Model adapter, torus**: `AddCircle 1 × AddCircle 1` (model `𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)`) and the
-standard `Torus = Circle × Circle` (model `torusModel`). -/
 def addTorusDiffeomorph_SSTD :
     (AddCircle (1 : ℝ) × AddCircle (1 : ℝ)) ≃ₘ⟮𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ), torusModel⟯ Torus :=
   { toEquiv := AddCircle.diffeomorphCircle.toEquiv.prodCongr AddCircle.diffeomorphCircle.toEquiv
@@ -85,9 +51,6 @@ def addTorusDiffeomorph_SSTD :
     contMDiff_invFun := (AddCircle.diffeomorphCircle.symm.contMDiff.comp contMDiff_fst).prodMk
       (AddCircle.diffeomorphCircle.symm.contMDiff.comp contMDiff_snd) }
 
-/-- An embedding of a standard model through a diffeomorphism: if `ι : F → M` is smooth, a
-topological embedding with injective differential, and `d : F ≃ₘ S`, then `ι ∘ d⁻¹ : S → M` is a
-smooth embedding (into a boundaryless `N`) with the same image. -/
 theorem isSmoothEmbedding_comp_diffeomorph_symm_SSTD {EF HF ES HS EN HN : Type*}
     [NormedAddCommGroup EF] [NormedSpace ℝ EF] [NormedAddCommGroup ES]
     [NormedSpace ℝ ES] [FiniteDimensional ℝ ES] [Nontrivial ES] [NormedAddCommGroup EN]
@@ -114,12 +77,6 @@ variable {M : Type*} [MetricSpace M] [ChartedSpace E3 M] [IsManifold 𝓘(ℝ, E
   [IsRiemannianManifold 𝓘(ℝ, E3) M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E3 (fun x : M => TangentSpace 𝓘(ℝ, E3) x)]
 
-/-- **D70-2: the zero fibre of C14-FIBRE-PRE is the standard smooth `S²` or `T²`.** For a slim
-chart `c`, `K ≥ 5`, `Δ ≥ 1`, a product model `P : SlimProductModel c K` and a surface factor
-`Q : SlimSurfaceFactor P`, the zero fibre `F₀ = {x // c.slabMap_FPRE (905·10³Δ) x = 0}` with its
-regular-fibre smooth structure `c.fibreChartedSpace_FPRE` is diffeomorphic to `ClosureSphere` or to
-`Torus` (LFR20-CMP's `slimSurfaceFactor_zeroFibre_diffeomorph` on the same fibre, composed with the
-two model adapters). -/
 theorem SlimChart.zero_fibre_standard_type_SSTD {g : SmoothRiemannianMetric 𝓘(ℝ, E3) M}
     {hEnorm : DifferentialGeometry.Geometry.Riemannian.IsMetricNorm g} {Δ σ : ℝ}
     {Y : Type*} [MetricSpace Y] {p : M} {y₀ : Y} {β : ℝ}
@@ -140,11 +97,6 @@ theorem SlimChart.zero_fibre_standard_type_SSTD {g : SmoothRiemannianMetric 𝓘
   · exact Or.inl ⟨d.trans sphereClosureSphereDiffeomorph_SSTD⟩
   · exact Or.inr ⟨d.trans addTorusDiffeomorph_SSTD⟩
 
-/-- **Consumer: the standard parametrization of every whole level set.** Under the hypotheses of
-`SlimChart.zero_fibre_standard_type_SSTD`, EITHER every whole level set
-`{x ∈ B(p, L) | η x = a}`, `|a| < 905·10³Δ`, is the image of a smooth embedding of the standard
-`ClosureSphere`, OR every one is the image of a smooth embedding of the standard `Torus` (one type
-for all levels; the shape of FC39's `SlimFibre` constructors). -/
 theorem SlimChart.exists_standard_level_embedding_SSTD {g : SmoothRiemannianMetric 𝓘(ℝ, E3) M}
     {hEnorm : DifferentialGeometry.Geometry.Riemannian.IsMetricNorm g} {Δ σ : ℝ}
     {Y : Type*} [MetricSpace Y] {p : M} {y₀ : Y} {β : ℝ}

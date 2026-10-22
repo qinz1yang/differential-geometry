@@ -5,7 +5,7 @@ noncomputable section
 
 universe u
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.Topology (cubeSphereFundamentalClass HurewiczLowDegreeHypothesis
   hurewiczLowDegreeHypothesis_iff_frontier homotopyTwo_subsingleton_of_sphereHurewiczTwoCanonical
@@ -79,4 +79,4 @@ theorem rfs_homotopy_groups_of_forall_hurewiczLowDegree
   ⟨subsingleton_homotopyGroup_two_of_forall_hurewiczLowDegree hHLD hH₂ q,
     bijective_hurewiczThree_of_forall_hurewiczLowDegree hHLD hH₂ hgen q⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

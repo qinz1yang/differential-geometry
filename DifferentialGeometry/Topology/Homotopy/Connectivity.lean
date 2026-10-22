@@ -2,12 +2,6 @@ import DifferentialGeometry.Topology.Homotopy.Adjunction
 import DifferentialGeometry.Topology.Homotopy.Reindex
 import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 
-
-
-
-
-
-
 noncomputable section
 
 open Set Function ContinuousMap
@@ -17,16 +11,12 @@ namespace DifferentialGeometry.Topology
 
 variable {N X : Type*} [TopologicalSpace X]
 
-
-
 theorem genLoop_pathConnected_of_subsingleton (x : X)
     [Subsingleton (HomotopyGroup N X x)] : PathConnectedSpace (GenLoop N X x) where
   nonempty := ⟨GenLoop.const⟩
   joined p q := by
     have heq := @Subsingleton.elim (HomotopyGroup N X x) inferInstance ⟦p⟧ ⟦q⟧
     exact (genLoop_homotopic_iff_joined p q).mp (Quotient.exact heq)
-
-
 
 theorem simplyConnected_of_subsingleton_piOne [PathConnectedSpace X] (x : X)
     [Subsingleton (HomotopyGroup (Fin 1) X x)] : SimplyConnectedSpace X := by
@@ -40,8 +30,6 @@ theorem simplyConnected_of_subsingleton_piOne [PathConnectedSpace X] (x : X)
   have heq := @Subsingleton.elim (FundamentalGroup X y) inferInstance
     (Path.Homotopic.Quotient.mk p) (Path.Homotopic.Quotient.mk (Path.refl y))
   exact Path.Homotopic.Quotient.eq.mp heq
-
-
 
 theorem genLoop_simplyConnected_of_subsingleton (x : X)
     [Subsingleton (HomotopyGroup N X x)]

@@ -1,28 +1,16 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreMove
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreApplications
 
-/-!
-# BCG06, G4b: the spec with the relative move, and its consumers (lane BCG6-K)
-
-* `BoundaryCuspCoreSpecM_BCG6K` extends `BoundaryCuspCoreSpec_BCG6K` by the relative supported
-  move of every core (review 65 M3): an ambient diffeomorphism of `W°` (interior atlas), the
-  identity off a compact set inside `band ∩ {38 < η_b < 42}`, carrying `{level_b ≤ 40}` onto `C_b`
-  and `{level_b = 40}` onto `H_b`; `boundaryCuspCoreSpecM_BCG6K` proves it under the kernel premises.
-* Consumers: `original_cuspCore_relative_move_BCG6K` (every collar packet with `ε ≤ 1/1000`, the
-  original map `E = F_∂` with positive tolerances) and `doubleCusp_cuspCore_relative_move_BCG6K`
-  (both ends of the double cusp `T² × [0, 240]`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Filter
 open scoped Manifold ContDiff Topology ENNReal
-open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold
   DifferentialGeometry.Analysis DifferentialGeometry.Geometry.Riemannian
   DifferentialGeometry.Topology.Manifold
-open GC.Seifert
+open DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -33,7 +21,6 @@ variable {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier}
 
 namespace BoundaryCollarPacket
 
-/-- **BCG06 output with the relative supported move** (separated branch, review 65 M3). -/
 structure BoundaryCuspCoreSpecM_BCG6K (P : BoundaryCollarPacket W g K A w₀ ε)
     (u v : Fin P.cusp.count → W.Carrier → ℝ) {ζ : Type*} (Zb : ζ → Set W.Carrier) : Prop
     extends BoundaryCuspCoreSpec_BCG6K P u v Zb where
@@ -51,7 +38,6 @@ structure BoundaryCuspCoreSpecM_BCG6K (P : BoundaryCollarPacket W g K A w₀ ε)
       (fun x => (Φ x : W.Carrier)) '' {x : W.pieceInterior ⊤ | P.level b x = 40} =
         P.cuspFront_BCG6K b u v
 
-/-- **BCG06 (kernel, separated branch) with the relative move.** -/
 theorem boundaryCuspCoreSpecM_BCG6K (P : BoundaryCollarPacket W g K A w₀ ε) (hε : ε ≤ 1 / 1000)
     {u v : Fin P.cusp.count → W.Carrier → ℝ} (hu : ∀ b, ContMDiff W.model 𝓘(ℝ, ℝ) ∞ (u b))
     {εd c₃ : ℝ} (hεd : εd < 1 / 1000000) (hc₃0 : 0 ≤ c₃) (hc₃ : c₃ < 1 / 100000)
@@ -73,8 +59,6 @@ theorem boundaryCuspCoreSpecM_BCG6K (P : BoundaryCollarPacket W g K A w₀ ε) (
       cuspCore_relative_move_BCG6K hε (hu b) hεd hc₃0 (register_R_BCG6K hεd hc₃) (hBI b)
         (hBFM b) (hBD b) }
 
-/-- **Consumer: the relative move of the original core** for every collar packet with
-`ε ≤ 1/1000` and every component (`E = F_∂`, `ε∂ = 10⁻⁷`, `c₃ = 10⁻⁶`). -/
 theorem original_cuspCore_relative_move_BCG6K (P : BoundaryCollarPacket W g K A w₀ ε)
     (hε : ε ≤ 1 / 1000) (b : Fin P.cusp.count) :
     letI := interiorCharted_BDRY1 W
@@ -96,13 +80,10 @@ theorem original_cuspCore_relative_move_BCG6K (P : BoundaryCollarPacket W g K A 
 
 end BoundaryCollarPacket
 
-/-- The double cusp carrier is connected (as in `SmallBoundaryPackets`). -/
 local instance connectedSpace_annulusCircleCarrier_move_BCG6K :
     ConnectedSpace annulusCircleCarrier.{u}.Carrier :=
   connectedSpace_productSet (Or.inl rfl)
 
-/-- **Consumer on the double cusp `T² × [0, 240]`**: both ends of the two-ended double cusp carry
-the relative supported move of the original core. -/
 theorem doubleCusp_cuspCore_relative_move_BCG6K (K : ℕ) (hK : 2 ≤ K) :
     ∃ a : ℝ, ∃ ha : 0 < a, ∃ A : ℝ → ℝ, (∀ w, 0 < A w) ∧
       ∃ P : BoundaryExportPacket annulusCircleCarrier.{u} (doubleCuspMetric.{u} a ha) K A

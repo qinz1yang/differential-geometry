@@ -1,18 +1,11 @@
 import DifferentialGeometry.Topology.Manifold.SmoothOpenCover
 
-/-!+# Installing a quotient atlas from actual smooth open patches
-
-Actual local coordinates into an arbitrary target model install a smooth atlas on the covered
-space. The original patch parametrizations and their inverses are smooth in that atlas. The
-target model may have boundary, so this applies to both half-space and closed quotient atlases.
--/
-
 set_option autoImplicit false
 noncomputable section
 open Set Filter Topology Manifold
 open scoped ContDiff
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 variable {ι E H Q : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] [TopologicalSpace Q]
@@ -109,4 +102,4 @@ theorem exists_carrierSurgeryAtlas_of_openCover (J : ModelWithCorners ℝ E H)
     change (e i).symm y = (p v).symm (p v ((e i).symm y))
     exact ((p v).left_inv hy.2).symm
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

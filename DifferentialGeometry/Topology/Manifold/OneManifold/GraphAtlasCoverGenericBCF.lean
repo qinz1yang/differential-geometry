@@ -1,20 +1,5 @@
 import DifferentialGeometry.Topology.Manifold.OneManifold.GraphAtlasCoverBCF
 
-/-!
-# The shared `K₃` kernel, part (K-a'): generic endpoints (lane B-BCF134)
-
-Blueprint `master207B.tex`, ZSP04 / BCF01: the chart intervals of `K₃` are "enlarged slightly with
-endpoints avoiding" a finite set. For the one-manifold structure of
-`K₃ = ⋃_r param (c r) '' [a r, b r]` the `2n` endpoints must moreover be pairwise distinct (no two
-intervals end at the same point).
-
-* `GraphAtlas1_BCF.exists_enlarge_BCF`: one closed chart interval is enlarged inside its domain to
-  new endpoints outside a finite set, with distinct endpoints;
-* `GraphAtlas1_BCF.exists_enlarge_family_BCF`: a finite family is enlarged simultaneously so that
-  the `2n` endpoints are pairwise distinct and outside a finite set;
-* `GraphAtlas1_BCF.exists_cover_union_generic_BCF`: part (K-a) with generic endpoints.
--/
-
 set_option autoImplicit false
 
 open Set Function Filter Topology
@@ -27,7 +12,6 @@ namespace GraphAtlas1_BCF
 variable {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H] {ι : Type*} {Bs : Set H}
   (At : GraphAtlas1_BCF ι Bs)
 
-/-- **Enlarging one chart interval** to endpoints outside a finite set `G`, inside the domain. -/
 theorem exists_enlarge_BCF {j : ι} {a b : ℝ} (hab : a < b) (hsub : Icc a b ⊆ At.dom j)
     {G : Set H} (hG : G.Finite) :
     ∃ a' b', a' < a ∧ b < b' ∧ Icc a' b' ⊆ At.dom j ∧ At.param j a' ∉ G ∧ At.param j b' ∉ G ∧
@@ -56,14 +40,11 @@ theorem exists_enlarge_BCF {j : ι} {a b : ℝ} (hab : a < b) (hsub : Icc a b �
   have : a' = b' := by rw [← hca, ← hcb, he]
   linarith
 
-/-- **Generic endpoints**: each interval has two distinct endpoint points, and two different
-intervals share no endpoint point. -/
 def GenericEndpoints_BCF {n : ℕ} (c : Fin n → ι) (a b : Fin n → ℝ) : Prop :=
   (∀ r, At.param (c r) (a r) ≠ At.param (c r) (b r)) ∧
     ∀ r s, r ≠ s → ∀ p ∈ ({At.param (c r) (a r), At.param (c r) (b r)} : Set H),
       p ∉ ({At.param (c s) (a s), At.param (c s) (b s)} : Set H)
 
-/-- **Enlarging a finite family** so that the endpoints are generic and outside a finite set `G`. -/
 theorem exists_enlarge_family_BCF {G : Set H} (hG : G.Finite) :
     ∀ (n : ℕ) (c : Fin n → ι) (a b : Fin n → ℝ),
       (∀ r, a r < b r ∧ Icc (a r) (b r) ⊆ At.dom (c r)) →
@@ -124,8 +105,6 @@ theorem exists_enlarge_family_BCF {G : Set H} (hG : G.Finite) :
           simp only [Fin.cons_succ]
           exact hdis₁ r s fun h => hrs (h ▸ rfl)
 
-/-- **(K-a) with generic endpoints**: the cover of `exists_cover_union_BCF` with the `2n` endpoints
-pairwise distinct and outside the finite set `Fset`. -/
 theorem exists_cover_union_generic_BCF {Kset Fset Dset : Set H} (hK : IsCompact Kset)
     (hKB : Kset ⊆ Bs) (hF : Fset.Finite)
     (hDreg : Dset ⊆ closure (Subtype.val '' interior (Subtype.val ⁻¹' Dset : Set Bs)))

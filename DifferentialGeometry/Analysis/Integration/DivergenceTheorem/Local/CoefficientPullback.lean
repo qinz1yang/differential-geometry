@@ -1,6 +1,5 @@
 import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Local.Formula
 
-
 noncomputable section
 
 open Bundle Manifold Set MeasureTheory

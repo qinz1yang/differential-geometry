@@ -41,10 +41,10 @@ open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.L2
 
 open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
 open DifferentialGeometry.Analysis.Spectral.DeTurck
-open DifferentialGeometry.PDE.DeTurck.RicciLinearization
+open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -962,8 +962,8 @@ private lemma connectionDifferenceQuadraticMonomial_chartBasis_eq (g₀ g₁ : S
     (α : M) {x : M} (hx : x ∈ chartLeviCivitaGoodSet (I := I) α)
     (j k u v : Fin (Module.finrank ℝ E)) :
     g₁.inner x
-        (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
-          (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
+        (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
+          (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
             (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j x) (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k x))
           (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α u x))
         (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α v x) =
@@ -977,7 +977,7 @@ private lemma connectionDifferenceQuadraticMonomial_chartBasis_eq (g₀ g₁ : S
   classical
   have houter : ∀ c : Fin (Module.finrank ℝ E),
       g₁.inner x
-          (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
+          (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
             (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α c x) (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α u x))
           (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α v x) =
         ∑ d : Fin (Module.finrank ℝ E),
@@ -985,12 +985,12 @@ private lemma connectionDifferenceQuadraticMonomial_chartBasis_eq (g₀ g₁ : S
               chartChristoffel (I := I) g₀ α u c d (extChartAt I α x)) *
             DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g₁ α x d v := by
     intro c
-    rw [PDE.DeTurck.connectionDifference_chartBasis_pair_eq_sum (I := I) g₁ g₀ α hx c u,
+    rw [RicciFlow.DeTurck.connectionDifference_chartBasis_pair_eq_sum (I := I) g₁ g₀ α hx c u,
       map_sum, sum_apply]
     refine Finset.sum_congr rfl (fun d _ => ?_)
     rw [map_smul, smul_apply, smul_eq_mul,
       g_inner_eq_chartGramMatrix_basis (I := I) g₁ α x d v]
-  rw [PDE.DeTurck.connectionDifference_chartBasis_pair_eq_sum (I := I) g₁ g₀ α hx j k,
+  rw [RicciFlow.DeTurck.connectionDifference_chartBasis_pair_eq_sum (I := I) g₁ g₀ α hx j k,
     map_sum, sum_apply, map_sum, sum_apply]
   refine Finset.sum_congr rfl (fun c _ => ?_)
   rw [map_smul, smul_apply, map_smul, smul_apply,

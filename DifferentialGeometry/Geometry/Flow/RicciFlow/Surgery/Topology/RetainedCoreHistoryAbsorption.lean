@@ -4,7 +4,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.TowerExt
 set_option autoImplicit false
 noncomputable section
 open Set
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 namespace RetainedCoreHistory
@@ -149,4 +149,4 @@ theorem towerExtinct_of_absorbingTower {g : P.Metric} (H : RetainedCoreHistory.{
   exact inferInstance
 
 end RetainedCoreHistory
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

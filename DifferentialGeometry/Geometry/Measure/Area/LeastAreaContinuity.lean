@@ -2,13 +2,6 @@ import DifferentialGeometry.Geometry.Measure.Area.RegularLeastArea
 import DifferentialGeometry.Geometry.Measure.Area.LeastAreaComponent
 import DifferentialGeometry.Geometry.Metric.LoopDistanceContinuity
 
-
-
-
-
-
-
-
 noncomputable section
 
 open Set Function ContinuousMap Manifold DifferentialGeometry Filter
@@ -21,8 +14,6 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
   [CompactSpace M] [T3Space M] [Nonempty M]
-
-
 
 theorem continuous_regularLeastArea (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (e : M → F) (he : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, F) ∞ e)
@@ -115,6 +106,5 @@ theorem continuous_regularLeastArea (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
   refine ha.trans ?_
   exact mul_le_mul_of_nonneg_left (add_le_add (hlength γ) (hlength γ₀))
     (mul_nonneg C.coe_nonneg NNReal.zero_le_coe)
-
 
 end DifferentialGeometry.Geometry

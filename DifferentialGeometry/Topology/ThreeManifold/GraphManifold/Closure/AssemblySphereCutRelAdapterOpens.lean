@@ -3,19 +3,6 @@ import DifferentialGeometry.Topology.Manifold.OpenTarget
 import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingFromOpen
 import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
 
-/-!
-# Chapter-14 assembly, relative COMPARE side adapters (b): reading an open subset in the manifold
-
-Lane ASM-L2f, group G1. The side adapters work in a component of the capped carrier (an open
-subset `U` of `M`) and read every output in `M` through the inclusion.
-
-* `pushOpens`: a partial diffeomorphism into `U`, read in `M` (`_apply`, `_source`, `_target`,
-  `_image`, `_target_subset`, `_target_subset_interior`).
-* `mem_interior_val_iff`, `image_val_boundary`: interior and boundary of an open subset.
-* `isSmoothEmbedding_val_comp`, `bijective_mfderiv_val_comp`, `range_val_comp`,
-  `image_val_comp_boundary`: an embedding into `U`, read in `M`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -23,7 +10,7 @@ noncomputable section
 open Set Function Manifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 section Push
 
@@ -33,7 +20,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   {J : ModelWithCorners ℝ E' H'} [TopologicalSpace X] [ChartedSpace H' X]
   (U : TopologicalSpace.Opens M) (hU : Nonempty U)
 
-/-- A partial diffeomorphism into an open subset `U`, read in the manifold. -/
 def pushOpens (φ : PartialDiffeomorph J I X U ∞) : PartialDiffeomorph J I X M ∞ :=
   φ.trans (DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph I U hU)
 
@@ -72,7 +58,6 @@ theorem pushOpens_target_subset : (pushOpens U hU φ).target ⊆ U := by
   rintro _ ⟨x, -, rfl⟩
   exact x.property
 
-/-- A point of an open subset is interior in the subset iff it is interior in the manifold. -/
 theorem mem_interior_val_iff {V : TopologicalSpace.Opens M} {x : V} :
     x.val ∈ I.interior M ↔ x ∈ I.interior V :=
   I.isInteriorPoint_iff_isInteriorPoint_val.symm
@@ -83,7 +68,6 @@ theorem pushOpens_target_subset_interior (hφ : φ.target ⊆ I.interior U) :
   rintro _ ⟨x, hx, rfl⟩
   exact (mem_interior_val_iff (x := x)).mpr (hφ hx)
 
-/-- The boundary of an open subset, read in the manifold. -/
 theorem image_val_boundary : Subtype.val '' I.boundary U = I.boundary M ∩ (U : Set M) := by
   ext y
   constructor
@@ -131,4 +115,4 @@ theorem image_val_comp_boundary {T : Set U}
 
 end Embedding
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

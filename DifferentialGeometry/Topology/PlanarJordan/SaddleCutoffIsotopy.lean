@@ -54,7 +54,6 @@ theorem image_circle_eq_of_closing_arc_and_saddle_band_time_change
   rw [← hforward]
   exact P.image_symm_image C
 
-
 private theorem exists_ambient_isotopy_closing_arc_homotopy_eqOn_integralCurve
     {Γ : ℝ × unitInterval → Plane}
     (hΓ : ContMDiff (𝓘(ℝ).prod (𝓡∂ 1)) 𝓘(ℝ, Plane) ∞ Γ)

@@ -1,21 +1,17 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Presentation
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarModels
 
-/-!
-Intrinsic boundary of an actual circle fibration, including open total-space domains.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.CircleFibration
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CircleFibration
 
 variable {C : CompactCarrier.{u}} {U : TopologicalSpace.Opens C.Carrier}
     (F : CircleFibration C U)
@@ -59,4 +55,4 @@ theorem boundary_preimage :
   · rintro ⟨y, hy, rfl⟩
     exact ⟨(F.boundaryPoint_iff_projection y).mpr hy, y.property⟩
 
-end GC.GraphManifold.CircleFibration
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CircleFibration

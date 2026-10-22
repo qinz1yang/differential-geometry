@@ -1,11 +1,10 @@
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.Regularity.SmoothRepresentativeUniformSobolevBound
 import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Defs
+
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Curvature
 
-
 noncomputable section
-
 
 open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal NNReal BigOperators
@@ -95,7 +94,6 @@ theorem tensorHs_eq_finset_sum_of_finite_support
       · subst h; simp [hzero]
       · simp [h]
     rw [hzero, h_rhs_zero]
-
 
 namespace TensorHsSmoothRepresentative
 

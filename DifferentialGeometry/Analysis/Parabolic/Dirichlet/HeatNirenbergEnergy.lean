@@ -459,7 +459,6 @@ private theorem exists_heat_nirenberg_energy_bound
   apply hb.trans
   exact heat_nirenberg_energy_max_bound (show 0 ≤ 4 / lam by positivity) hA hUn hPn
 
-
 theorem exists_integral_cutoff_diffQuot_weakPartial_le_of_heat_timeH1
     {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I_hs M}
     (hG : MetricFamilySmoothOn (I := I_hs) (M := M) D g)

@@ -1,35 +1,14 @@
 import DifferentialGeometry.Geometry.Metric.WholeFiberLevelType
 import DifferentialGeometry.Topology.Manifold.OpenSubtype
 
-/-!
-# GAF07's fibre type with the source measured by a pointwise norm (`R_i⁻²g`)
-
-Blueprint `master207B.tex`, GAF07 (B:6111–6137): the original coordinate `η_i` has a right inverse
-of bounded norm and `‖Dg_i − Dη_i‖ < c₃`, both "with source norm in `R_i⁻²g`" — a Riemannian norm on
-each tangent space, not the model-space norm of the charts. `WholeFiberLevelType.lean` states the
-straight-line argument with the model-space operator norm; this module states it for an arbitrary
-pointwise gauge `ν y : E → ℝ` (for instance `ν y v = √(R⁻²g_y(v, v))`), with a right inverse
-`ν(R w) ≤ K‖w‖` and `‖Dg v − Dη v‖ ≤ c ν(v)`, `cK < 1`. Only these two inequalities enter the
-perturbation argument, so nothing about `ν` (not even a norm property) is needed.
-
-* `surjective_of_right_inverse_perturbation_nu_GAFC`: the linear algebra.
-* `straightLine_slice_regular_nu_GAFC`: every slice of `h_τ = (1 − τ)η + τg` is a submersion.
-* `nonempty_homeomorph_level_of_straightLine_nu_GAFC`: FC34a — the whole level `{g = a}` is
-  homeomorphic to `{η = a}` (`‖a‖ < 4ℓ`, `‖g − η‖ < 1/800`, `{‖η‖ ≤ 4.01ℓ}` compact).
-* `nonempty_homeomorph_level_on_open_GAFC`: the same on an open subset `U` of a manifold `M`
-  (`η, g` smooth on `U`, the hypotheses on `U`), stated with subsets of `M`.
--/
-
 set_option autoImplicit false
 
 open Set Function
 open scoped ContDiff Manifold Topology
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
-/-- A perturbation of an operator with a right inverse stays surjective, measured by a pointwise
-gauge `ν` on the source: `ν(R w) ≤ K‖w‖`, `‖T' v − T v‖ ≤ c ν(v)`, `cK < 1`. -/
 theorem surjective_of_right_inverse_perturbation_nu_GAFC {E F : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
     (T T' : E →L[ℝ] F) (R : F →L[ℝ] E) (hTR : T.comp R = ContinuousLinearMap.id ℝ F)
@@ -63,7 +42,6 @@ variable {E F H Y : Type*}
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace Y] [ChartedSpace H Y]
 
-/-- Every slice of the straight-line family is a submersion, with the source gauge `ν`. -/
 theorem straightLine_slice_regular_nu_GAFC [FiniteDimensional ℝ F] {η g : Y → F}
     (hη : ContMDiff I 𝓘(ℝ, F) ∞ η) (hg : ContMDiff I 𝓘(ℝ, F) ∞ g) (ν : Y → E → ℝ) {c K : ℝ}
     (hc : 0 ≤ c) (hcK : c * K < 1)
@@ -99,10 +77,6 @@ theorem straightLine_slice_regular_nu_GAFC [FiniteDimensional ℝ F] {η g : Y �
 variable [IsManifold I ∞ Y] [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] [I.Boundaryless]
   [T2Space Y] [SigmaCompactSpace Y]
 
-/-- **GAF07 fibre type, gauge form**: with `‖g − η‖ < 1/800`, a right inverse of `Dη` with
-`ν(R w) ≤ K‖w‖`, `‖Dg v − Dη v‖ ≤ cν(v)`, `cK < 1`, `‖a‖ < 4ℓ` and `{‖η‖ ≤ 4.01ℓ}` compact, the
-WHOLE adjusted level `{g = a}` is homeomorphic (FC34a: diffeomorphic) to the original level
-`{η = a}`. -/
 theorem nonempty_homeomorph_level_of_straightLine_nu_GAFC {η g : Y → F}
     (hη : ContMDiff I 𝓘(ℝ, F) ∞ η) (hg : ContMDiff I 𝓘(ℝ, F) ∞ g) {a : F} {ℓ : ℝ}
     (hℓ : 1 ≤ ℓ) (ha : ‖a‖ < 4 * ℓ) (hgη : ∀ y, ‖g y - η y‖ < 1 / 800) (ν : Y → E → ℝ)
@@ -143,8 +117,6 @@ variable {E F H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M]
 
-/-- A level set inside an open set `U`, as a subset of `M` and as a level set of the restriction to
-the open subtype `U`. -/
 def levelOpenHomeomorph_GAFC (U : TopologicalSpace.Opens M) (f : M → F) (a : F) :
     {y | y ∈ U ∧ f y = a} ≃ₜ {y : U | f y = a} where
   toFun x := ⟨⟨x.1, x.2.1⟩, x.2.2⟩
@@ -157,10 +129,6 @@ def levelOpenHomeomorph_GAFC (U : TopologicalSpace.Opens M) (f : M → F) (a : F
 variable [FiniteDimensional ℝ F] [I.Boundaryless] [IsManifold I ∞ M] [T2Space M]
   [LocallyCompactSpace M] [SecondCountableTopology M]
 
-/-- **GAF07 fibre type on an open set, gauge form**: for `η, g` smooth on an open `U ⊆ M` with the
-hypotheses of `nonempty_homeomorph_level_of_straightLine_nu_GAFC` on `U` and the slab
-`{y ∈ U | ‖η y‖ ≤ 4.01ℓ}` compact, the whole adjusted level `{y ∈ U | g y = a}` is homeomorphic to
-the original level `{y ∈ U | η y = a}`. -/
 theorem nonempty_homeomorph_level_on_open_GAFC {U : Set M} (hU : IsOpen U) {η g : M → F}
     (hη : ContMDiffOn I 𝓘(ℝ, F) ∞ η U) (hg : ContMDiffOn I 𝓘(ℝ, F) ∞ g U) {a : F} {ℓ : ℝ}
     (hℓ : 1 ≤ ℓ) (ha : ‖a‖ < 4 * ℓ) (hgη : ∀ y ∈ U, ‖g y - η y‖ < 1 / 800) (ν : M → E → ℝ)
@@ -205,4 +173,4 @@ theorem nonempty_homeomorph_level_on_open_GAFC {U : Set M} (hU : IsOpen U) {η g
 
 end Open
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

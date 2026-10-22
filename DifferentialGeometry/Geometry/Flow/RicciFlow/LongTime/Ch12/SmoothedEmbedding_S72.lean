@@ -5,24 +5,15 @@ import DifferentialGeometry.Topology.Manifold.OpenSubtype
 
 set_option autoImplicit false
 
-/-! # CH12-S72 G1a: the smoothed map `f ∘ e` is a smooth embedding on an open subset of `B(ρ)`
-
-`e = E_j(μ, ·)` is a smooth bijection that is the identity off `B(ρ)`; `f` is a smooth injective map
-on `B(4ρ)`; both have order-0 `ckErr_S45` error `< 1` (hence injective differential, S60).  Then
-`f ∘ e` restricted to any open `U ⊆ B(ρ)` is smooth and a smooth embedding (injective local
-diffeomorphism; `isSmoothEmbedding_of_injective_mfderiv`).  Also: `PersistentModelPatch` is monotone
-in the start time and in the accuracy `α` (only the speed clause involves `α`). -/
-
 noncomputable section
 open Set Filter Topology DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Topology.Manifold
-open Manifold GC.LongTime
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Topology.Manifold
+open Manifold DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-/-- a bijection that is the identity off `B(ρ)` preserves `B(ρ)`. -/
 theorem ball_mapsTo_of_supp_S72 (H : FiniteVolumeHyperbolicModel.{u}) (ρ : ℝ)
     (e : H.Carrier → H.Carrier) (hinj : Function.Injective e)
     (hsupp : ∀ p, p ∉ riemannianBallOf H.metric H.basepoint ρ → e p = p) :
@@ -85,10 +76,6 @@ theorem smoothedMap_embedding_S72 (H : FiniteVolumeHyperbolicModel.{u}) {N : Typ
   simp only [ContinuousLinearMap.comp_apply, mfderiv_subtype_val_apply] at huv
   exact hI2 (hI1 huv)
 
-/-- `smoothedMap_embedding_S72` v2 (S8 v6 support radius, [FROZEN v2] CH12-O40): the isotopy is the
-identity off `B(4ρ)` and has `ckErr` order 0 `< 1` on `B(4ρ)`; `f` is controlled on `B(4ρ)` only
-(`e` preserves `B(4ρ)` by bijectivity + support, so `f ∘ e` only sees `f` on `B(4ρ)`); the open
-`U ⊆ B(ρ)` is unchanged.  Same conclusion as the v1. -/
 theorem smoothedMap_embedding_v2_S72 (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
     [TopologicalSpace N] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N] [IsManifold (𝓡 3) ∞ N]
     (g' : SmoothRiemannianMetric (𝓡 3) N) (c : ℝ) (f : H.Carrier → N) (e : H.Carrier → H.Carrier)
@@ -142,9 +129,8 @@ theorem smoothedMap_embedding_v2_S72 (H : FiniteVolumeHyperbolicModel.{u}) {N : 
   simp only [ContinuousLinearMap.comp_apply, mfderiv_subtype_val_apply] at huv
   exact hI2 (hI1 huv)
 
-/-- `PersistentModelPatch` is monotone in the start time and in `α` (only the speed clause involves `α`). -/
 theorem patch_mono_S72 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {H : FiniteVolumeHyperbolicModel.{u}} {T T' : ℝ} {α α' : ℝ → ℝ}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {H : FiniteVolumeHyperbolicModel.{u}} {T T' : ℝ} {α α' : ℝ → ℝ}
     (hTT' : T ≤ T') (hα0 : ∀ t, T' ≤ t → 0 ≤ α t) (hαα' : ∀ t, T' ≤ t → α t ≤ α' t)
     {domain : ℝ → TopologicalSpace.Opens H.Carrier}
     {m : (t : ℝ) → T ≤ t → H.Carrier → (postStage F.observation t).Carrier} {t₀ : ℝ} {x₀ : H.Carrier}
@@ -161,4 +147,4 @@ theorem patch_mono_S72 {P : OrientedThreeStage.{u}} {g : P.Metric}
   have ht0 : (0 : ℝ) ≤ (t : ℝ) := t.2.1
   exact div_le_div_of_nonneg_right (by nlinarith) ht0
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

@@ -1,7 +1,6 @@
 import DifferentialGeometry.Analysis.Parabolic.WeakEquation.PartitionOfUnity
 import DifferentialGeometry.Analysis.Integration.Measure.Chart.Integrability
 
-
 noncomputable section
 
 open Filter MeasureTheory Set

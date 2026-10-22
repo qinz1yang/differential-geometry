@@ -68,7 +68,6 @@ private theorem contDiff_scalarFlowJetTimeLift (n : ℕ) :
     exact (hEval k.succ (Fin.castLE (Nat.le_succ (n + 1)) j)).add
       ((hEval (Fin.castLE (Nat.le_succ (n + 1)) k) j.succ).mul (hEval 0 0))
 
-
 private def scalarFlowJet (J : Set ℝ) (γ ξ : ℝ → ℝ → ℝ) (n : ℕ)
     (x t : ℝ) : ScalarFlowJetState n :=
   (fun i => iteratedDeriv i.val (γ t) x,

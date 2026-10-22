@@ -2,40 +2,12 @@ import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarSplittingBCP0
 import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.SupportListsCollar
 import DifferentialGeometry.Geometry.Metric.CurveSpeed
 
-/-!
-# B4: cusp norm error, Hessian `≤ 2R` and Taylor error `R·ℓ` on the physical height (lane BCUSP-1, G3)
-
-Review 51, item B4; blueprint BCG02's differential check (`B:8922–8935`): "Choose `r∂` smaller, after
-these fixed radii, so the larger physical balls and all intervening segments stay in `5 < η_b < 95`.
-In reference units `‖∇²U_b‖ ≤ 2R_a`. Writing `ℓ = d(x, y)` in those units, Taylor integration yields
-`|DU_b(v) − (U_b(y) − U_b(x))/ℓ| ≤ R_a ℓ` (BCG02.b)"; and the cusp norm error ("their norms are at most
-one plus their prescribed small errors").
-
-Units: `U = (η − a)/R`, reference metric `R⁻²g`. Then `dU = R⁻¹dη`, `∇²U = R⁻¹∇²η` (the Levi-Civita
-connection of `R⁻²g` is that of `g`), `|u|_{R⁻²g} = R⁻¹|u|_g`; a geodesic of `g` with `g`-speed `≤ R`
-has `R⁻²g`-speed `≤ 1`, and its parameter length `ℓ` is its reference length.
-
-* `CuspEmbedding.abs_deriv_sub_chord_le_BCUSP1`: Taylor for ANY parameter length `ℓ > 0` (the delivered
-  `CuspEmbedding.bcp02_chord` needs `ℓ ≤ 1 + γ⁻¹`): `|(U ∘ c)'(x₀) − chord| ≤ (3/4) R ℓ`;
-* `CuspEmbedding.exists_height_of_geodesic_BCUSP1`: a curve of `g`-speed `≤ R` on `[x₀, x₀ + ℓ]`
-  from `e p` stays at heights `|z − z(p)| < s` when `R ℓ < √(1 − δ) s` (first exit);
-* `BoundaryCollarPacket.cusp_norm_hessian_BCUSP1`: at a band point of the packet's own height
-  `η_i`: `|d(η_i − z)| ≤ 2ε`, `|dη_i| ≤ 1 + 2(ε + w₀)` and, for every `R > 0`,
-  `R⁻¹|∇²η_i(u, w)| ≤ 2R · (R⁻¹|u|_g)(R⁻¹|w|_g)` — i.e. `|∇²U| ≤ 2R` in `R⁻²g`;
-* `BoundaryCollarPacket.cusp_taylor_BCUSP1` (BCG02.b): a geodesic segment of `g`-speed `≤ R` and
-  parameter length `ℓ` starting at a collar point of height in `[2 + 2Rℓ, 98 − 2Rℓ]` stays in the band
-  `2 ≤ z ≤ 98` (where the Z contract holds), and the Taylor error of `U = (η_i − a)/R` is `≤ R ℓ`.
-
-Deviation (as in `CuspEmbedding.bcp02_chord`): the Taylor clause is stated for every geodesic segment of
-`g` with the speed bound; the blueprint's minimizing segments are among them.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Bundle Manifold
-open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic GC.Endpoint GC.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
   DifferentialGeometry.Topology.Manifold DifferentialGeometry.Geometry.Connection
   DifferentialGeometry.Geometry.Riemannian.Geodesic
 open scoped Manifold ENNReal ContDiff
@@ -50,9 +22,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 variable {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {δ : ℝ}
   {X : Set W.Carrier}
 
-/-- **Taylor along a geodesic, any length.** For a smooth `η` with the Hessian bound `3/2` on the
-band, a geodesic segment `c` of `g` in the band with `|c'|_g ≤ R` and parameter length `ℓ > 0`:
-`|(Φ ∘ c)'(x₀) − (Φ(c(x₀+ℓ)) − Φ(c x₀))/ℓ| ≤ (3/4) R ℓ` for `Φ = (η − a)/R`. -/
 theorem CuspEmbedding.abs_deriv_sub_chord_le_BCUSP1 (e : CuspEmbedding W g K δ X)
     {η : W.Carrier → ℝ} (hη : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ η)
     (hH : ∀ p ∈ cuspDomain, 2 ≤ p.2.val 0 → p.2.val 0 ≤ 98 →
@@ -90,9 +59,6 @@ theorem CuspEmbedding.abs_deriv_sub_chord_le_BCUSP1 (e : CuspEmbedding W g K δ 
   calc |deriv (η ∘ c) x₀ - ((η ∘ c) (x₀ + ℓ) - (η ∘ c) x₀) / ℓ| ≤ 3 / 2 * R ^ 2 / 2 * ℓ := h
     _ = 3 / 4 * R * ℓ * R := by ring
 
-/-- **Segments stay in the band (first exit).** A curve `c`, `C²` at the points of `[x₀, x₀ + ℓ]`
-with `g`-speed `≤ R`, starting at the collar point `e p`, stays at collar heights `|z − z(p)| < s`
-when `R ℓ < √(1 − δ) s` and `z(p) + s < 100`. -/
 theorem CuspEmbedding.exists_height_of_geodesic_BCUSP1 (e : CuspEmbedding W g K δ X) {R : ℝ}
     (hR : 0 ≤ R) (c : ℝ → W.Carrier) (x₀ ℓ : ℝ)
     (hc : ∀ t ∈ Icc x₀ (x₀ + ℓ), ContMDiffAt 𝓘(ℝ, ℝ) W.model 2 c t)
@@ -122,10 +88,6 @@ namespace BoundaryCollarPacket
 
 variable {A : ℝ → ℝ} {w₀ ε : ℝ}
 
-/-- **B4, norm error and Hessian at a band point of the packet's own height** (`1 ≤ K`, tolerance
-`ε ≤ 1/1000`, `2 ≤ z(p) ≤ 98`): `|d(η_i − z)(u)| ≤ 2ε|u|_g`, `|dη_i(u)| ≤ (1 + 2(ε + w₀))|u|_g`, and for
-every `R > 0`, `R⁻¹|∇²η_i(u, w)| ≤ 2R (R⁻¹|u|_g)(R⁻¹|w|_g)`: with `U = (η_i − a)/R` this is
-`|∇²U| ≤ 2R` in the normalization `R⁻²g` (`dU = R⁻¹dη_i`, `∇²U = R⁻¹∇²η_i`). -/
 theorem cusp_norm_hessian_BCUSP1 (P : BoundaryCollarPacket W g K A w₀ ε) (hK : 1 ≤ K)
     (hε : ε ≤ 1 / 1000) (i : Fin P.cusp.count) {p : CuspHalfSpace} (hp : p ∈ cuspDomain)
     (h2 : 2 ≤ p.2.val 0) (h98 : p.2.val 0 ≤ 98) :
@@ -216,10 +178,6 @@ theorem cusp_norm_hessian_BCUSP1 (P : BoundaryCollarPacket W g K A w₀ ε) (hK 
     exact mul_le_mul_of_nonneg_right
       (mul_le_mul_of_nonneg_right (by norm_num : (3 / 2 : ℝ) ≤ 2) hu) hw'
 
-/-- **B4, BCG02.b on the packet's own height.** For a geodesic segment `c` of `g` with `g`-speed
-`≤ R` and parameter length `ℓ > 0`, starting at the collar point `e_i p` of height in
-`[2 + 2Rℓ, 98 − 2Rℓ]` (`1 ≤ K`, tolerance `ε ≤ 1/1000`): the whole segment stays in the band
-`2 ≤ z ≤ 98`, and `U = (η_i − a)/R` has Taylor error `|(U ∘ c)'(x₀) − chord| ≤ R ℓ`. -/
 theorem cusp_taylor_BCUSP1 (P : BoundaryCollarPacket W g K A w₀ ε) (hK : 1 ≤ K)
     (hε : ε ≤ 1 / 1000) (i : Fin P.cusp.count) {R a : ℝ} (hR : 0 < R) (c : ℝ → W.Carrier)
     (x₀ ℓ : ℝ) (hℓ : 0 < ℓ)

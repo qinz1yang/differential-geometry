@@ -7,7 +7,7 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle Filter
 open DifferentialGeometry.Geometry
@@ -89,4 +89,4 @@ theorem exists_gaussian_or_roundThreeSphere_solitonModelCovering_of_compact_para
     exists_gaussian_or_roundThreeSphere_solitonModelCovering_of_compact_of_finrank_eq_three_of_nonnegative
       (I := I) (M := L.M) hshrinker hdim (hcone t.1 t.2)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

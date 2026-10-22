@@ -1,10 +1,5 @@
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryDefiningHessian
 
-/-!
-The defining-function Hessian is expressed through an actual covariant normal derivative,
-by differentiating its cooriented metric-dual covector using native metric compatibility.
--/
-
 set_option autoImplicit false
 
 noncomputable section

@@ -1,28 +1,13 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeRankTwoEFE
 import DifferentialGeometry.Topology.Ehresmann.ArcEndDefiningFunctionZSP35
 
-/-!
-# FDC02 / EDP05: the whole edge row on the actual chain (faces, properness), group G9
-
-Lane S-EDP-FDC4, group G9 (second part). Blueprint `master207B.tex`, EDP05 (B:7040–7090) and
-FDC02 (B:7246–7283). Generic in `M₂ : Set X` (chain-level statements about the descended defining
-function of `M₂`; the final-family assembly is in `ActualStageChainEdgeRowApplicationsEFE`).
-
-* `edgeBlockProj_EFE`, `edgeValB_EFE`: `π₂E : X → block space` and the inclusion `B₂ → block space`;
-* `edge_proper_EFE` (`EdgeBundle.proper`): the preimage of a compact subset of `B₂` below `4Δ` is
-  compact;
-* `eq_zero_of_mem_frontier_of_descended_EFE`: on `∂M₂` the descended defining function vanishes;
-* `edge_regular_face_EFE`: along a regular descended defining function `F = hh ∘ π₂E` the base
-  point is a limit of points of `B₂ ∖ C₂` and the whole fibre lies in the closure of `X ∖ M₂`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Topology DifferentialGeometry.Topology.Ehresmann
 
@@ -36,7 +21,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-- **Generic: the descended defining function vanishes on the frontier.** -/
 theorem eq_zero_of_mem_frontier_of_descended_EFE {Y B : Type*} [TopologicalSpace Y]
     [TopologicalSpace B] {pr : Y → B} (hpr : Continuous pr) {M₂ : Set Y} {N : Set B}
     (hN : IsOpen N) {hh : B → ℝ} (hhc : ContinuousOn hh N)
@@ -62,18 +46,15 @@ namespace Gaf02ChainE
 variable {L : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
     εr e T V vs ζ Λz}
 
-/-- `π₂E : X → block space`. -/
 def edgeBlockProj_EFE (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw) :
     X → BlockSpace (fun _ : CGPTag L.toLocalChartFamily L.zero => ℝ²) := fun y =>
   (gafStageQ L.toLocalChartFamily L.zero 1).starProjection (Ĉ.toChain.E y)
 
-/-- The inclusion `B₂ → block space`. -/
 def edgeValB_EFE (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw) :
     Ĉ.edgeBaseOpens_EFE → BlockSpace (fun _ : CGPTag L.toLocalChartFamily L.zero => ℝ²) :=
   fun cc => ((cc : Ĉ.toChain.finalBase_BAS 1) :
     BlockSpace (fun _ : CGPTag L.toLocalChartFamily L.zero => ℝ²))
 
-/-- `ι ∘ f₂ = π₂E` on the edge source. -/
 theorem edgeValB_edgeProj_EFE (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw) (z : Ĉ.edgeSource_EFE) :
     Ĉ.edgeValB_EFE (Ĉ.edgeProj_EFE z) = Ĉ.edgeBlockProj_EFE z.1 := rfl
 
@@ -95,8 +76,6 @@ theorem contMDiff_edgeValB_EFE (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw)
   intro _
   exact (A.edge_isManifold1.2.1).comp (contMDiff_subtype_val (I := 𝓡 1))
 
-/-- **`EdgeBundle.proper` of the actual chain**: the part below `4Δ` of the preimage of a compact
-subset of `B₂` is compact. -/
 theorem edge_proper_EFE (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw) (hΔ2 : 2 ≤ Δ)
     (A : SmoothStageBasesOn74 Ĉ.toChain) (Kc : Set Ĉ.edgeBaseOpens_EFE) (hKc : IsCompact Kc) :
     let _ := A.edgeChartedSpace1
@@ -125,8 +104,6 @@ theorem edge_proper_EFE (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw) (hΔ2 : 2 ≤ Δ
     rw [this]
     exact hcc
 
-/-- **The descended defining function on the base**: `bb = hh ∘ ι` is smooth over `{ι ∈ N}`, and
-`F = bb ∘ f₂` on the edge source, so `dF = dbb ∘ df₂` there. -/
 theorem edge_descended_mfderiv_EFE (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw)
     (A : SmoothStageBasesOn74 Ĉ.toChain)
     {N : Set (BlockSpace (fun _ : CGPTag L.toLocalChartFamily L.zero => ℝ²))} (hN : IsOpen N)
@@ -161,7 +138,6 @@ theorem edge_descended_mfderiv_EFE (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw)
   rw [← h1, h2]
   exact mfderiv_comp z (hbsm.mdifferentiableAt (by simp)) ((hproj z).mdifferentiableAt (by simp))
 
-/-- **Regular zeros are limits of negative values** (generic, boundaryless model). -/
 theorem mem_closure_neg_of_mfderiv_ne_zero_EFE {EX HX : Type*} [NormedAddCommGroup EX]
     [NormedSpace ℝ EX] [TopologicalSpace HX] {I : ModelWithCorners ℝ EX HX} [I.Boundaryless]
     {M : Type*} [TopologicalSpace M] [ChartedSpace HX M] {f : M → ℝ} {x : M}
@@ -175,10 +151,6 @@ theorem mem_closure_neg_of_mfderiv_ne_zero_EFE {EX HX : Type*} [NormedAddCommGro
   change f y < 0
   simpa only [Pi.neg_apply, h0, neg_zero, neg_pos] using hy
 
-/-- **A regular descended defining function, base part** (EDP05, B:7061–7084): `F = hh ∘ π₂E`,
-`z ∈ M₂ ↔ hh(π₂E z) ≥ 0` over `{π₂E ∈ N}`, `F` regular at `x₁` with `hh(π₂E x₁) = 0`. Then the
-descended differential at `f₂ x₁` is nonzero and `f₂ x₁` is a limit of points of `B₂` outside
-`C₂ = f₂(M₂ ∩ {T ≤ 4Δ})`. -/
 theorem edge_regular_face_base_EFE (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw)
     (A : SmoothStageBasesOn74 Ĉ.toChain) (M₂ : Set X)
     {N : Set (BlockSpace (fun _ : CGPTag L.toLocalChartFamily L.zero => ℝ²))} (hN : IsOpen N)
@@ -216,9 +188,6 @@ theorem edge_regular_face_base_EFE (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw)
   rw [← hw, Ĉ.edgeValB_edgeProj_EFE w] at h2
   exact (not_le_of_gt h2) h1
 
-/-- **A regular descended defining function, fibre part**: with the data of the base part (and the
-nonzero descended differential), every point of the edge source over `f₂ x₁` is a limit of points
-outside `M₂`. -/
 theorem edge_regular_face_fibre_EFE (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw)
     (A : SmoothStageBasesOn74 Ĉ.toChain) (M₂ : Set X)
     {N : Set (BlockSpace (fun _ : CGPTag L.toLocalChartFamily L.zero => ℝ²))} (hN : IsOpen N)

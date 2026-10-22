@@ -2,7 +2,6 @@ import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.Differentiate
 import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.ResidualRegularity.BilinearH1ComplFromDomainPow
 import DifferentialGeometry.Analysis.Sobolev.Approximation.Density.Smooth
 
-
 noncomputable section
 
 open Bundle Manifold Set MeasureTheory Filter Topology Function

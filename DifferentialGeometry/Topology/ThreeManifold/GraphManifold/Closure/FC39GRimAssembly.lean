@@ -3,45 +3,21 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GRi
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GRimRoundApplications
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GRimEdgeCircleApplications
 
-/-!
-# FC39 GROUP G, RIMBOX (G8): the joint adapted edge–rim data V2
-
-Lane FC39-G-RIMBOXc; frozen target D58-1 / D58-4 (`Closure/FC39P0AdaptedV2.lean`):
-`exists_adaptedEdgeRimDataV2_GRIM (Pr) (safe) : Nonempty (AdaptedEdgeRimDataV2 Pr safe)`.
-
-One-shot assembly (sheet §1 G8, D62-1):
-* handles, corner charts and rim charts of every interval end: G6
-  (`FC39PreparedV2.exists_handleRimChartFamily_GRIM`, the new flow handles with ONE flow per
-  component, the scale frozen last);
-* edge layer and its component link: the new handles + the edge-circle pieces of lane
-  FC39-RIMBOX-ROUND (`EdgeComponentModels.edgeComponentsLink_GRND`, index bijections = id);
-* circle region, restriction link, global face link, corner ↔ endpoint equivalence, rounding: G8a
-  of lane FC39-RIMBOX-ROUND (`FC39PreparedV2.exists_circleRegion_of_cornerCharts_GRND`) applied to
-  the per-endpoint corner charts of G6;
-* rim chart layer: `handleCorner h b = endOfCorner⁻¹ (endpointEquiv (h, b))`, rims = the G6 rim
-  charts (`rim_proj` / `target_full` via `rim_proj_of_rowProj_GRND` / `target_full_of_tube_GRND`;
-  disjoint targets via `rimTargets_disjoint_GRIM`);
-* labelled compatibility: labels from G8a, heights / horizontal equations from G6;
-* `components_eq`, `circle_eq` by `rfl`; `product`, `rim_closure_in_safe` from G6;
-  `rounding_in_safe` by `LabelledCornerCompatibilityV2.rounding_in_safe_GRND`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
 
-/-- The base component of the endpoint `(i, b)` is the interval component `i`. -/
 theorem FC39RowsV2.endpoint_component_GRIM (Rw : FC39RowsV2 W E)
     (i : Fin Rw.edgeModels.intervalCount) (b : Bool) :
     (Rw.edgeModels.endpointEquiv (i, b)).component = Rw.edgeModels.componentEquiv (.inl i) := by
@@ -51,13 +27,10 @@ theorem FC39RowsV2.endpoint_component_GRIM (Rw : FC39RowsV2 W E)
   rw [← Rw.edgeModels.intervalBase_range i, Rw.edgeModels.endpointEquiv_apply]
   exact mem_range_self _
 
-/-- **G8: the joint adapted edge–rim data over the prepared rows V2 exist** (the frozen RIMBOX
-target, D58-1 / D58-4; the remaining explicit argument of `strongCertificate_of_adapted_GFIN`). -/
 theorem exists_adaptedEdgeRimDataV2_GRIM (Pr : FC39PreparedV2 W E)
     (safe : ProducerSafeNeighbourhoods Pr.rows) : Nonempty (AdaptedEdgeRimDataV2 Pr safe) := by
   classical
   obtain ⟨H, lam, κ, χ, hH, hc⟩ := Pr.exists_handleRimChartFamily_GRIM safe
-  -- per endpoint
   let ib : Pr.rows.edge.EdgeEnd → Fin Pr.rows.edgeModels.intervalCount × Bool := fun e => Pr.rows.edgeModels.endpointEquiv.symm e
   let lamE : Pr.rows.edge.EdgeEnd → ℝ := fun e => lam (ib e).1 (ib e).2
   let κE : Pr.rows.edge.EdgeEnd →
@@ -92,12 +65,10 @@ theorem exists_adaptedEdgeRimDataV2_GRIM (Pr : FC39PreparedV2 W E)
       (fun e => (hcE e).2.1) (fun e => (hcE e).2.2.1) (fun e => (hcE e).2.2.2.1)
       (fun e v hv => ((hcE e).2.2.2.2.1 v hv).1) (fun e v hv => ((hcE e).2.2.2.2.1 v hv).2)
       (fun e => (hcE e).2.2.2.2.2)
-  -- the edge layer and its component link
   let edges : EdgeLayer W := Pr.rows.edgeModels.edgeLayer_GRND H
   let comps : EdgeComponentsLink Pr.rows.edge Pr.rows.edgeModels edges :=
     Pr.rows.edgeModels.edgeComponentsLink_GRND H (fun i => (hH i).1) (fun i => (hH i).2.1)
       (fun i => (hH i).2.2.1) (fun i => (hH i).2.2.2)
-  -- the corner of an end
   let hcorner : Fin Pr.rows.edgeModels.intervalCount → Bool → Fin circ.cornerCount :=
     fun h b => eoc.symm (Pr.rows.edgeModels.endpointEquiv (h, b))
   have heoc : ∀ (h : Fin Pr.rows.edgeModels.intervalCount) (b : Bool),
@@ -125,7 +96,6 @@ theorem exists_adaptedEdgeRimDataV2_GRIM (Pr : FC39PreparedV2 W E)
         .horizontal (Pr.rows.junctions.horizontal (Pr.rows.edgeModels.endpointEquiv (h, b))) := by
     intro h b
     rw [hsecond, heoc]
-  -- the rim chart layer
   let rims : RimChartLayer W edges circ :=
     { handleCorner := hcorner
       handleCorner_bijective := by
@@ -146,7 +116,6 @@ theorem exists_adaptedEdgeRimDataV2_GRIM (Pr : FC39PreparedV2 W E)
         exact hne (Prod.ext_iff.mpr (by
           have := Pr.rows.edgeModels.endpointEquiv.injective heq
           exact ⟨congrArg Prod.fst this, congrArg Prod.snd this⟩)) }
-  -- the labelled compatibility
   let lab : LabelledCornerCompatibilityV2 Pr edges circ rims :=
     { edgeLink := comps
       circleLink := L
@@ -180,4 +149,4 @@ theorem exists_adaptedEdgeRimDataV2_GRIM (Pr : FC39PreparedV2 W E)
            rim_closure_in_safe := hsafe
            rounding_in_safe := lab.rounding_in_safe_GRND hsafe }⟩
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

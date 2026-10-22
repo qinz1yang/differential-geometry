@@ -12,7 +12,7 @@ set_option autoImplicit false
 open Bundle Manifold Set Filter DifferentialGeometry
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.RicciFlow DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff BigOperators Topology
 
 noncomputable section
@@ -45,7 +45,7 @@ private theorem lowered_component_contraction
   have hmd := ((hframe.contMDiffOn (idx 1)).contMDiffAt (hu.mem_nhds hx)).mdifferentiableAt
     (show (1 : WithTop ℕ∞) ≠ 0 by simp)
   rw [frameComp0S_apply]
-  change G.inner x (PDE.DeTurck.connectionDifference g G x
+  change G.inner x (RicciFlow.DeTurck.connectionDifference g G x
     (frame (idx (Equiv.swap (0 : Fin 3) 1 0)) x)
     (frame (idx (Equiv.swap (0 : Fin 3) 1 1)) x))
     (frame (idx (Equiv.swap (0 : Fin 3) 1 2)) x) = _

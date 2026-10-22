@@ -2,18 +2,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.CapCollarPushC
 import DifferentialGeometry.Geometry.Neck.SpatialFixedRecentering
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness
 
-/-!
-# CX-CAPCORE G1：cap tube 的 neck level 结构与 level 间距离（后缀 `_CXCC`）
-
-`SpatialLocalCap L` 的 tube chart 是一个 `η`-neck `nk`（`capTubeHasNeckChart`）时：
-* level 描述：`tube = nk(S² × [0,1])`、`∂core = nk(S² × {0})`、`∂U = nk(S² × {1})`；
-  `nk(θ, t) ∈ core ↔ t = 0`（`t ∈ [0,1]`）；**level `(1, 3)` 在 `U` 之外**
-  （`neck_not_mem_of_one_lt_CXCC`：连通性 + `∂U` 处的开映像论证）。
-* 距离：level gap `≥ 1` 的两点 `d ≥ (4/5)/√R(v)`（`ofReal_le_edist_of_level_gap_CXCC`，
-  在 `(θ₀, a)` 处平移 neck 后用 `ball_subset_image_slab`）；同一 fiber 上
-  `d ≤ (101/100)|a − b|/√R(v)`（`edist_axial_le_CXCC`）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -21,10 +9,10 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Metric
 
 universe u
@@ -78,7 +66,6 @@ theorem SpatialLocalCap.neck_mem_tube_CXCC {θ : Sphere 2} {t : ℝ} (ht : t ∈
   exact ⟨(θ, t), ⟨mem_univ _, ht⟩, rfl⟩
 
 omit [T2Space M] in
-/-- `t ∈ [0,1]`：`nk(θ, t) ∈ core ↔ t = 0`。 -/
 theorem SpatialLocalCap.neck_mem_core_iff_CXCC (hwin : (4 : ℝ) < eta⁻¹) {θ : Sphere 2} {t : ℝ}
     (ht : t ∈ Icc (0 : ℝ) 1) : nk.map (θ, t) ∈ L.core.carrier ↔ t = 0 := by
   have hsrc : ∀ (θ' : Sphere 2) {s : ℝ}, s ∈ Icc (0 : ℝ) 1 →
@@ -101,8 +88,6 @@ theorem SpatialLocalCap.neck_mem_core_iff_CXCC (hwin : (4 : ℝ) < eta⁻¹) {θ
     exact hb.1
 
 omit [T2Space M] in
-/-- **level `(1, 3)` 在 `U` 之外**：`S² × (1,3)` 的像连通、不碰 `∂U = nk(S² × {1})`；若落在 `int U`
-则 `nk(S² × (0,3))` 是含 `∂U` 点的开集且 `⊆ U`，矛盾。 -/
 theorem SpatialLocalCap.neck_not_mem_of_one_lt_CXCC (hwin : (4 : ℝ) < eta⁻¹) {θ : Sphere 2}
     {t : ℝ} (ht : t ∈ Ioo (1 : ℝ) 3) : nk.map (θ, t) ∉ U := by
   have hsrc : ∀ (θ' : Sphere 2) {s : ℝ}, s ∈ Ioo (-1 : ℝ) 4 →
@@ -158,8 +143,6 @@ theorem SpatialLocalCap.neck_not_mem_of_one_lt_CXCC (hwin : (4 : ℝ) < eta⁻¹
 
 end CapLevels
 
-/-- **level gap 下界**：`|a| ≤ 1`、`a + 1 ≤ b ≤ 3`、`13000 η < 1/11` ⇒
-`(4/5)/√R(v) ≤ d(nk(θ₀, a), nk(θ₁, b))`。 -/
 theorem SpatialNeck.ofReal_le_edist_of_level_gap_CXCC (nk : SpatialNeck g eta v)
     (heta : 13000 * eta < 1 / 11) (θ0 θ1 : Sphere 2) {a b : ℝ} (ha : |a| ≤ 1)
     (hab : a + 1 ≤ b) (hb : b ≤ 3) :
@@ -182,7 +165,6 @@ theorem SpatialNeck.ofReal_le_edist_of_level_gap_CXCC (nk : SpatialNeck g eta v)
   have hQv := nk.Q_pos
   have hQz := out.Q_pos
   have hratio := (nk.scalar_bounds_on_image_window ⟨(θ0, a), hwa, rfl⟩).2
-  -- numeric comparison
   have hsα : (19 / 20 : ℝ) ≤ Real.sqrt (1 - 13000 * eta) :=
     Real.le_sqrt_of_sq_le (by nlinarith)
   have hsz : Real.sqrt (metricScalarAt g (nk.map (θ0, a))) ≤
@@ -222,7 +204,6 @@ theorem SpatialNeck.ofReal_le_edist_of_level_gap_CXCC (nk : SpatialNeck g eta v)
   linarith [hs.2.2]
 
 omit [T2Space M] in
-/-- 同一 fiber 上的轴向上界：`d(nk(θ, a), nk(θ, b)) ≤ (101/100)|a − b|/√R(v)`（`η ≤ 1/50`）。 -/
 theorem SpatialNeck.edist_axial_le_CXCC (nk : SpatialNeck g eta v) (heta : eta ≤ 1 / 50)
     (θ : Sphere 2) {a b : ℝ} (ha : |a| < eta⁻¹) (hb : |b| < eta⁻¹) :
     riemannianEDistOf g (nk.map (θ, a)) (nk.map (θ, b)) ≤
@@ -235,4 +216,4 @@ theorem SpatialNeck.edist_axial_le_CXCC (nk : SpatialNeck g eta v) (heta : eta �
   apply div_le_div_of_nonneg_right _ (Real.sqrt_nonneg _)
   exact mul_le_mul_of_nonneg_right hs (abs_nonneg _)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

@@ -6,7 +6,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open MeasureTheory Set
 open DifferentialGeometry.Geometry.Curvature
@@ -112,6 +112,6 @@ theorem universalCover_solution_slice_noncollapsed
       (riemannianBallOf (I := I) (S.base.metric (time : ℝ)) p rho) at hvolume
   exact hvolume
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

@@ -6,10 +6,9 @@ import Mathlib.Topology.Instances.ENNReal.Lemmas
 import DifferentialGeometry.Geometry.Metric.Convergence.ScalingLimit
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.HalfLine
 
-
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Filter Set
 open DifferentialGeometry.CheegerGromovCompactness
@@ -115,13 +114,13 @@ theorem backwardSliceSequence_metricDerivENormSupOn_poleEndpoint_tendsto_zero
         ((hescape.const_div_atTop b).abs.mul_const (Real.sqrt (Module.finrank ℝ E : ℝ)))
     simpa only [ENNReal.ofReal_zero] using ENNReal.tendsto_ofReal herror
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Filter Set
 open DifferentialGeometry.CheegerGromovCompactness
@@ -293,6 +292,6 @@ theorem exists_backwardSlice_canonical_metric_convergence_of_poleEndpoint
   exact exists_canonicalMetricConvergenceData_of_metric_extension
     (I := I) (X := X₀) (P := Q) (phi := phi ∘ co.φ) Psi G hG hlocal
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

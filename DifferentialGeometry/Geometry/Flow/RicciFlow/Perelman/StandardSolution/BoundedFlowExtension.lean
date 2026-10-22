@@ -8,7 +8,7 @@ noncomputable section
 open Set Filter Bundle Manifold
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff Topology ENNReal
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 
@@ -59,4 +59,4 @@ theorem exists_standard_solution_extending_bounded_flow
   change t ∈ (lifetimeInterval (ENNReal.ofReal T) (ENNReal.ofReal_pos.mpr hT)).carrier
   rwa [hdomain]
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

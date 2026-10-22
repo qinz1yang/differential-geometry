@@ -1,12 +1,6 @@
 import DifferentialGeometry.Geometry.Exponential.Flat.CentralDeckAxis
 import Mathlib.Analysis.InnerProductSpace.Dual
 
-/-!
-A common invariant direction of the actual finite lattice point group yields a nonzero
-central translation in the same affine group. Averaging actual lattice basis vectors preserves
-the lattice and is nonzero by inner-product separation, with no supplied rational axis.
--/
-
 set_option autoImplicit false
 
 noncomputable section

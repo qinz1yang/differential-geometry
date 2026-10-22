@@ -1,18 +1,11 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopHandleSupport
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopHandleProfile
-
-/-!
-The same original nonempty handle defines a globally smooth function on the entire true circle base.
-The radial and time cutoff extends constantly outside the actual chart with the full rim value.
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopHandleSupport
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopHandleProfile
 
 set_option autoImplicit false
 noncomputable section
-open Set Metric Manifold DifferentialGeometry DifferentialGeometry.Topology GC.GraphManifold
+open Set Metric Manifold DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 private theorem handleDefining_chart (y : ModelSpace) :
     loopActualHandleChart y = modelSphere.{0} 1 (zoneChartMap (1 / 16) 0 y) := by
@@ -112,4 +105,4 @@ theorem loopHandleDefining_zero_bounds {z : loopCircleBase} (hz : loopHandleDefi
     (loopActualHandleChart.symm (loopCircleSection z)).2 < 19 / 16 :=
   loopHandleProfile_zero_bounds (loopHandleDefining_zero.mp hz).2
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

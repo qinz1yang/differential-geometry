@@ -11,7 +11,7 @@ noncomputable section
 open Bundle Manifold Set Filter Function
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 open Surgery.Topology
 
@@ -304,4 +304,4 @@ theorem exists_contDiff_loopFamilyVelocity (a b : ℝ) (γ : ℝ → ContinuousF
   obtain ⟨p, hps, hyp⟩ := mem_iUnion₂.mp (hs ⟨y, hyA, rfl⟩)
   exact (hGeq p hps (graphLift γ y) ⟨⟨y, hyA, rfl⟩, hyp⟩).trans (hgval p y hyA hyp)
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening

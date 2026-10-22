@@ -1,28 +1,15 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPantsGeometryStable
 
-/-!
-# The generator moves of the two-cone fold preserve the fold locally
-
-Lane A5 (design `docs/geometrization/handoffs/20261004-design-a5-filled-pants-assembly.md`, §3.3,
-with review 21 §4.7). For the fold `F = foldMap` on its domain `N = foldDomain` and the model
-metric,
-the relation `FoldRel` holds between a point and its image under each generator move, on an open
-piece where the move preserves `F`: the deck translations everywhere (`foldRel_moveTrans`), the side
-pairing `γ₁ = ρ₀ρ₁` on `patchOne` and on the cone disc about `v₁` (`foldRel_gammaOne_patch`,
-`foldRel_gammaOne_disc`), `γ₂ = ρ₀ρ₂` on `patchTwo` (`foldRel_gammaTwo`), and the screws
-`S₁ = ρ₁ρ₂`, `S₂ = ρ₂ρ₀` on the cone discs (`foldRel_screwOne`, `foldRel_screwTwo`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 open Set Complex Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold GC.Geometry
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Geometry
 open scoped Topology ComplexConjugate ContDiff Manifold
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace TwoConeFold
 
@@ -204,4 +191,4 @@ end Fold
 
 end TwoConeFold
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

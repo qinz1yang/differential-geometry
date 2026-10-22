@@ -5,6 +5,7 @@ import DifferentialGeometry.Geometry.Connection.OpenTarget
 import DifferentialGeometry.Geometry.Metric.Pullback.Local
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
 import DifferentialGeometry.Topology.Manifold.OpenTarget
+
 set_option autoImplicit false
 
 noncomputable section

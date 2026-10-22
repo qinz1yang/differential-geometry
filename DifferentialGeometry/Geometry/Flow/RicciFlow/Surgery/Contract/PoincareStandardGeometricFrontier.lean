@@ -9,12 +9,12 @@ set_option autoImplicit false
 noncomputable section
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (RoundComponent)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (RoundComponent)
 
 universe u v
 
@@ -260,4 +260,4 @@ theorem componentwiseStandardFactorOrProjectiveThreeSpaceSum_projectiveThreeSpac
         projectiveThreeSpaceLift.{u}).toClosedOrientedManifold C)
     isProjectiveThreeSpaceConnectedSum_self)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

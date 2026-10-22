@@ -1,59 +1,17 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FibreCoordinate
 import Mathlib.Topology.Homotopy.Contractible
 
-/-!
-# Circle bundles over planar bases
-
-Chapter 6, lane MD5 of the P1 Morse-decomposition plan
-(`docs/geometrization/handoffs/20261003-survey-p1-morse-decomposition.md`, §3, with the errata
-after review 8: the row sweep is given as an explicit finite relative open cover that handles the
-tangency heights `Im z = ±1/2`, with proved simple connectivity of every overlap piece).
-
-(1) Contractibility criteria. A set `S ⊆ ℂ` whose vertical segments to a continuous spine
-`x ↦ x + s(x) i` lie in `S`, and whose spine over the segment from `re z` to `x₀` lies in `S`, is
-contractible (`contractibleSpace_of_verticalSlices`); the same with `re` and `im` exchanged
-(`contractibleSpace_of_horizontalSlices`, through `swapReIm z = i z̄`). An open box
-`planarBox x₁ x₂ y₁ y₂` minus the open disc of radius `1/2` about `a + b i` (`holeOut a b`) is
-contractible when nonempty if the box lies above the centre line and either clears the disc or is
-narrower than the chord at its top height (`contractibleSpace_planarBox_inter_holeOut`, spine
-`(max y₁ (holeHeight a b x) + y₂) / 2`), and likewise below, right or left of the centre
-(`_below`, `_right`, `_left`, by `conj`, `swapReIm` and the reflection `reflectAt`).
-
-(2) The grid. For `h = gridH n = 1/(8n)` the grid points are `gridPt n i = (i + 3/4) h`; the
-centres `0`, `±3/2` of the holes of `planarModel k` and the tangency heights `0`, `±1/2` lie in
-`hℤ`, so they keep the margin `h/4` from every grid edge. Every `gridBox n i j` (abscissae
-`(s - h/2, s)`, ordinates `(t - h/2, t + h)`, `s = gridPt n i`, `t = gridPt n j`) meets
-`planarModel k` in the empty set or a contractible set
-(`contractibleSpace_gridBox_inter_planarModel`: a box meeting a hole lies within distance `1` of its
-centre, hence inside the disc and away from the other hole, and the four position cases are
-decided by `i, j` against the integer centre index). A horizontal overlap strip
-`(t - h/2, t)` either lies in `|Im z| > 1/2`, where the model is the disc, or in
-`|Im z| < 1/2`, where it splits at the hole centres into `k` pieces, each contractible by
-horizontal slices to the spines `∓2` (`k = 2`) or `-5/2, 0, 5/2` (`k = 3`)
-(`HSliceGood`, `gridStrip_decomp`).
-
-(3) The sweep. `planarSweep` is an induction principle: for a smooth embedding `ε : B → ℂ` of a
-compact manifold onto `planarModel k`, `k ∈ {1, 2, 3}`, and a property `Good` of open sets that
-is inherited by open subsets, holds near every point, and passes to `V₁ ∪ V₂` given a smooth
-cutoff `0 ≤ ρ ≤ 1` that is `0` near `V₁ \ V₂` and `1` near `V₂ \ V₁` and a decomposition of
-`V₁ ∩ V₂` into finitely many disjoint open pieces each empty or simply connected, `Good` holds on
-all of `B`. The proof sweeps each row `t - h/2 < Im z < t + h` from left to right by grid boxes
-(pieces of diameter `3h` below a Lebesgue number of the cover, overlaps `gridBox`), then sweeps
-the rows from bottom to top (overlaps the strips of (2)); every step is `planarSweep_step` with the
-cutoff `discSweepCutoff c (h/2)` of the coordinate.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 open Set
 open Complex (I)
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 def spinePoint (s : ℝ → ℝ) (x : ℝ) : ℂ := (x : ℂ) + (s x : ℂ) * I
 
@@ -1544,4 +1502,4 @@ theorem circleBundlesOverPlanarBases_planar (C : CompactCarrier.{u})
       (P.isSmoothEmbedding.contMDiff.comp e.contMDiff) (bijective_mfderiv_planarEmbedding F P e)
       hrange) P e
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

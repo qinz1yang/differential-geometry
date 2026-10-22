@@ -2,20 +2,13 @@ import DifferentialGeometry.Geometry.Metric.Approximation.LowDimensionalModels
 import DifferentialGeometry.Geometry.Collapse.RankStrata
 import DifferentialGeometry.Topology.MetricSpace.SegmentCurves
 
-/-!
-# Geodesic low-dimensional models and the uniform three-rank obstruction
-
-LC17 and LC18 retain arbitrary metric sources and arbitrary transverse factors.
-The rank application consumes actual approximation maps, without a curvature-volume producer.
--/
-
 set_option autoImplicit false
 
 open Set Metric Filter
 open scoped Topology
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 universe u v w
 
@@ -109,4 +102,4 @@ theorem exists_point_model_rank_consumer :
   · intro x hx a ha b hb c hc hax hbx hcx
     exact (hax (Subsingleton.elim a x)).elim
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

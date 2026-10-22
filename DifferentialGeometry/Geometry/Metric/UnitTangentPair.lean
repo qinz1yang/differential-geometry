@@ -11,7 +11,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-
 abbrev SameBaseUnitTangentPair (g : SmoothRiemannianMetric I M) :=
   {p : MetricUnitTangent g × MetricUnitTangent g //
     MetricUnitTangent.base p.1 = MetricUnitTangent.base p.2}
@@ -20,13 +19,10 @@ namespace SameBaseUnitTangentPair
 
 variable (g : SmoothRiemannianMetric I M)
 
-
 def base (p : SameBaseUnitTangentPair g) : M := MetricUnitTangent.base p.val.1
-
 
 def first (p : SameBaseUnitTangentPair g) : TangentSpace I (base g p) :=
   MetricUnitTangent.vec p.val.1
-
 
 def second (p : SameBaseUnitTangentPair g) : TangentSpace I (base g p) :=
   (MetricUnitTangent.vec p.val.2 : E)
@@ -85,7 +81,6 @@ abbrev OrthonormalTangentPair (g : SmoothRiemannianMetric I M) :=
   {p : SameBaseUnitTangentPair g //
     g.inner (SameBaseUnitTangentPair.base g p)
       (SameBaseUnitTangentPair.first g p) (SameBaseUnitTangentPair.second g p) = 0}
-
 
 theorem orthonormalTangentPair_compactSpace [T2Space M] [CompactSpace M]
     (g : SmoothRiemannianMetric I M) : CompactSpace (OrthonormalTangentPair g) := by

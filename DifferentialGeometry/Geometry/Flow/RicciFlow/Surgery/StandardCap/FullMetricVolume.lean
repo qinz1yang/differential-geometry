@@ -11,7 +11,7 @@ open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Integral.Measure MeasureTheory
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.StandardCap
 private theorem retained_interior_inclusion_range
     {ι M : Type*} [Finite ι] [TopologicalSpace M] [T2Space M]
     [LocallyPathConnectedSpace M] {precision : ι → ℝ} {L : ℝ}
@@ -287,4 +287,4 @@ theorem finiteFullPreparedMetric_volume_le [CompactSpace M] :
         exact (finiteFullPreparedMetric_cap_volume I hδ f hf hdisj hs U g R hRet c hc
           x₀ order d₀ hOriginal hrec d hmap hside w b).le
 
-end DifferentialGeometry.PDE.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.StandardCap

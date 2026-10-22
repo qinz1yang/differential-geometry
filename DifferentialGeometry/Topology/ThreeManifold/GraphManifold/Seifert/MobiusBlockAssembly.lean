@@ -1,52 +1,15 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MobiusBlock
 
-/-!
-# The Möbius circle bundle as a Seifert block over `D²(2, 2)`
-
-Packet RG02, part 3, item (c), continuing `Seifert/MobiusBlock.lean` on
-`mobiusBundleCarrier ⊆ L(4, -1)`; `J` is the base map `mobiusBundleBase`, `c_j = ±3/2`.
-
-Solid-torus charts. For `(w₁, w₂)` with `w₂ ≠ 0` the pair
-`holeChartPoint = (w₁ / conj w₂ · √‖S‖, w₂⁴ / S)`, `S = holeSum = 27 + 18 J`, is invariant
-under the deck group and descends to `holeChart`; `solidChart = (z, unitOf w)` is a smooth left
-inverse of `solidFoldPlus` (`solidChart_solidSection`). Since `w₁ / conj w₂` and `unitOf (w₂⁴)`
-determine a deck orbit off `w₂ = 0` (`exists_lensUnit_of_ratio`), it is also a right inverse on
-`‖J - 3/2‖ ≤ 1/2` (`solidFoldPlus_chart`); the swap of `w₁, w₂` gives the same for
-`solidFoldMinus` on `‖J + 3/2‖ ≤ 1/2`. So both folds are injective with bijective differential
-(`mfderiv_solidFoldPlus_bijective`, `mfderiv_solidFoldMinus_bijective`) and their images are
-the closed discs of radius `1/2` about `±3/2` in the base. The signed seam map is a partial
-diffeomorphism `mobiusSeam j` from `signedCollarSource` onto `1/4 < ‖J - c_j‖ < 3/4`, with
-inverse `(unitOf μ, unitOf μ ^ 2 / unitOf (J - c_j), 4 ‖J - c_j‖ - 2)`, `μ` the fibre.
-
-Cut carrier. `MobiusCut = productSet 3 ⊕ (solidSet ⊕ solidSet)` folds onto the bundle by
-`mobiusFold`, smooth with bijective differential, and is oriented by pullback. Seam `i : Fin 2`
-glues solid torus `i` (left, `solidCollar 2`) to hole `i + 1` of the pants (right) by
-`seamMatching`. The fold identifies exactly the glued points (`mobiusGluing_rel_of_fold_eq`) and
-is onto, so it descends to `mobiusReconstruction`; both seams reverse the boundary orientation
-(`mobiusReversing`); the interior of the cut carrier is identified with
-`‖J‖ < 3, ‖J ∓ 3/2‖ ≠ 1/2` (`mobiusInteriorDiffeomorph`); the outer collar of the pants, carried
-by `mobiusOuterLift`, is the free torus. This is `mobiusPresentation`, and `mobiusBlock` is a
-`SeifertBlock` for `mobiusData` (cones `(2, -1), (2, -1)`, both meridians `-(2, -1)`).
-
-Signed normalisation. `holeShear ζ = unitOf (ζ - 3/2) · exp (i χ (π - arg (3/2 - ζ)))`, with `χ`
-a smooth cutoff equal to `1` on `‖ζ + 3/2‖ ≤ 3/4` and `0` on `‖ζ + 3/2‖ ≥ 1`, is
-`unitOf (ζ - 3/2)` on the collar of the hole about `3/2` and `1` on the collar of the hole about
-`-3/2`. Shearing the pants fibre by it (`pantsShear`) turns the right collar of seam `0` by
-`(τ₁, τ₂) ↦ (τ₁, τ₂ τ₁⁻¹)` and fixes that of seam `1`; with matching `!![-2, 1; -1, 1]`
-(meridian `-(2, 1)`) at seam `0` and a sheared free port, `twistPresentation` gives
-`mobiusTwistedIBundle : TwistedIBundle mobiusBundleCarrier` for `twistedIBundleData` itself.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 open Set Metric Function Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology ComplexConjugate
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 attribute [local instance] fact_finrank_euclideanSpace_four finrank_real_complex_fact'
 
@@ -1072,7 +1035,7 @@ theorem solidFoldAt_injective (i : Fin 2) : Injective (solidFoldAt.{u} i) := by
   exacts [solidFoldPlus_injective, solidFoldMinus_injective]
 
 theorem solidFoldAt_collar (i : Fin 2) (t : Torus) {σ : ℝ} (hσ : 0 ≤ σ) (hσ1 : σ < 1) :
-    (solidFoldAt i (solidCollar.{u} 2 (t, halfPoint σ hσ))).val =
+    (solidFoldAt i (solidCollar.{u} 2 (t, halfSpacePoint σ hσ))).val =
       mobiusSeamPoint (holeOf i) t (-σ) := by
   fin_cases i
   exacts [solidFoldPlus_collar_eq_seam t hσ hσ1, solidFoldMinus_collar_eq_seam t hσ hσ1]
@@ -2406,7 +2369,7 @@ abbrev mobiusPresentation : TorusPresentation mobiusBundleCarrier.{u} where
     apply Subtype.ext
     rw [mobiusSeam_apply_val _ _ ⟨hs1, by linarith⟩]
     change _ = (mobiusFold (solidInto i
-      (solidCollar 2 (t, halfPoint (-s) (neg_nonneg.mpr hs))))).val
+      (solidCollar 2 (t, halfSpacePoint (-s) (neg_nonneg.mpr hs))))).val
     rw [mobiusFold_solidInto, solidFoldAt_collar i t _ (by linarith), neg_neg]
   seam_interior i := by
     intro y hy
@@ -2923,8 +2886,8 @@ abbrev twistPresentation : TorusPresentation mobiusBundleCarrier.{u} where
   seam_zero := mobiusPresentation.seam_zero
   seam_positive i t s hs hs1 := by
     rw [mobiusPresentation.seam_positive i t s hs hs1]
-    change mobiusFold (mobiusRightCollar i (seamMatching t, halfPoint s hs)) =
-      mobiusFold (twistRightCollar i (holeMatching i t, halfPoint s hs))
+    change mobiusFold (mobiusRightCollar i (seamMatching t, halfSpacePoint s hs)) =
+      mobiusFold (twistRightCollar i (holeMatching i t, halfSpacePoint s hs))
     rw [twistRightCollar_apply, holeTwist_holeMatching]
   seam_negative := mobiusPresentation.seam_negative
   seam_interior := mobiusPresentation.seam_interior
@@ -3044,4 +3007,4 @@ def twistBlock : SeifertBlock mobiusBundleCarrier.{u} twistData where
 
 def mobiusTwistedIBundle : TwistedIBundle mobiusBundleCarrier.{u} := twistBlock
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

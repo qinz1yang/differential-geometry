@@ -2,15 +2,6 @@ import DifferentialGeometry.Geometry.Metric.CompleteMetricExists
 import DifferentialGeometry.Geometry.Connection.ConformalEuclidean
 import DifferentialGeometry.Geometry.Measure.Area.ManifoldEuclidean
 
-/-!
-# 共形因子有正下界 ⇒ `(ℂ, ρ̃²|dz|²)` complete（O-W-GEO-MIN G1，后缀 `_GM`）
-
-`riemannianMetricComplete_conformal_GM`：`ρ̃ ≥ δ > 0` 处处 ⇒ `conformalEuclideanMetric (log ρ̃)` 是
-`RiemannianMetricComplete`。证明：`d_{ĝ}(x, y) ≥ δ ‖x − y‖`（`le_edistOf_of_quad` 与 Euclidean 度量比较，
-`riemannianEDistOf_standardEuclideanMetric`），再用 `RiemannianMetricComplete.of_properFun`，
-proper 函数取 `δ ‖·‖`。于是 Hopf–Rinow 的极小测地线对**整个** `ρ̃`-加权长度极小（不只在一个开集里）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -22,7 +13,6 @@ namespace DifferentialGeometry.Geometry
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-/-- 下界 `ρ̃ ≥ δ > 0` 的共形度量 `ρ̃² |dz|²` 是 complete 的。 -/
 theorem riemannianMetricComplete_conformal_GM {ρt : ℂ → ℝ} (hρt : ∀ z, 0 < ρt z)
     (hf : ContDiff ℝ ∞ (fun z => Real.log (ρt z))) {δ : ℝ} (hδ : 0 < δ)
     (hδρ : ∀ z, δ ≤ ρt z) :

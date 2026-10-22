@@ -1,11 +1,10 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.TensorNormChartConvergence
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.UniformTimeJetConvergence
 
-
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Filter Set
 open scoped _root_.Manifold ContDiff _root_.Topology
@@ -48,7 +47,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 private local instance uniformCovTensorC1 : IsManifold I 1 M :=
   IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide)
-
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [BoundarylessManifold I M] in
 private theorem uniform_tensor02_covariant_norm_of_time_convergence
@@ -148,4 +146,4 @@ theorem uniform_tensor02_covariant_norm_on_compact_time_of_closed_interval {D : 
   exact solution_chartGram_mapCInf_of_closed_time_sequence L hL hdc hcb hslab hregular
     (hJb ht) z τ (fun n => hJb (hτ n)) hτt i j
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

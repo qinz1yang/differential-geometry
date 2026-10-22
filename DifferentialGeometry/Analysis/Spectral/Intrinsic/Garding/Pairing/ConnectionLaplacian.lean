@@ -74,7 +74,6 @@ private theorem l2_sub_right_cc (g : SmoothRiemannianMetric I M) (r s : ℕ)
   exact map_sub (pointInnerRight (I := I) (M := M) g r s x (S.toFun x))
     (T₁.toFun x) (T₂.toFun x)
 
-
 omit [CompactSpace M] in
 theorem oneMinusConnLapSmooth_l2Inner_selfAdjoint
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (T v : SmoothCcTensor g r s) :
@@ -118,7 +117,6 @@ theorem oneMinusConnLapSmooth_l2Inner_eq_add_covGrad
     hgreen]
   ring
 
-
 omit [CompactSpace M] [I.Boundaryless] [SigmaCompactSpace M] in
 theorem oneMinusConnLapSmoothIter_oneMinusConnLapSmooth_comm
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (k : ℕ) (v : SmoothCcTensor g r s) :
@@ -130,7 +128,6 @@ theorem oneMinusConnLapSmoothIter_oneMinusConnLapSmooth_comm
   | zero => simp only [oneMinusConnLapSmoothIter_zero]
   | succ p ih =>
     rw [oneMinusConnLapSmoothIter_succ, ih, oneMinusConnLapSmoothIter_succ]
-
 
 omit [CompactSpace M] in
 theorem oneMinusConnLapSmoothIter_l2Inner_selfAdjoint
@@ -149,7 +146,6 @@ theorem oneMinusConnLapSmoothIter_l2Inner_selfAdjoint
     rw [ih (oneMinusConnLapSmooth (I := I) g r s v),
       oneMinusConnLapSmoothIter_oneMinusConnLapSmooth_comm]
 
-
 omit [CompactSpace M] [I.Boundaryless] [SigmaCompactSpace M] in
 theorem oneMinusConnLapSmoothIter_add
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (a b : ℕ)
@@ -162,7 +158,6 @@ theorem oneMinusConnLapSmoothIter_add
   | succ k ih =>
     rw [show k + 1 + b = (k + b) + 1 from by omega, oneMinusConnLapSmoothIter_succ,
       oneMinusConnLapSmoothIter_succ, ih]
-
 
 omit [CompactSpace M] in
 theorem oneMinusConnLapSmoothIter_l2Inner_sym_split
@@ -199,7 +194,6 @@ theorem oneMinusConnLapSmoothIter_l2Inner_eq_add_sum_covGrad
       ih, Finset.sum_range_succ]
     ring
 
-
 omit [SigmaCompactSpace M] in
 omit [CompactSpace M] [I.Boundaryless] in
 theorem rawConnLap_add (g : SmoothRiemannianMetric I M) (r s : ℕ)
@@ -216,7 +210,6 @@ theorem rawConnLap_add (g : SmoothRiemannianMetric I M) (r s : ℕ)
     rawTensorConnLapSmooth_sub (I := I) (M := M) g r s 0 B, h0]
   abel
 
-
 omit [SigmaCompactSpace M] in
 omit [CompactSpace M] [I.Boundaryless] in
 theorem oneMinusConn_add (g : SmoothRiemannianMetric I M) (r s : ℕ)
@@ -227,7 +220,6 @@ theorem oneMinusConn_add (g : SmoothRiemannianMetric I M) (r s : ℕ)
   unfold oneMinusConnLapSmooth
   rw [rawConnLap_add (I := I) (M := M) g r s A B]
   abel
-
 
 omit [SigmaCompactSpace M] in
 omit [CompactSpace M] [I.Boundaryless] in
@@ -256,7 +248,6 @@ theorem covGrad_oneMinus (g : SmoothRiemannianMetric I M) (s : ℕ)
     (rawTensorConnLapSmooth (I := I) g 0 s S)]
   rw [hcomm]
   abel
-
 
 omit [CompactSpace M] [I.Boundaryless] [SigmaCompactSpace M] in
 theorem connLapIter_one (g : SmoothRiemannianMetric I M) (r s : ℕ)

@@ -2,37 +2,17 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspCurvatureCV.Cur
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspCurvatureCV.FluxIntegral
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspBoundaryBD.VelocityPostTopWA
 
-/-!
-# IMS04 / G4（O-W-CURV, suffix `_CV`）：Top 对象上 `∫k − f < π`（`hbdry` 的合成）
-
-S-A10-DERIV G6″ / O-W-ASSEMBLY `hbarW` 的边界前提：对 Morrey 盘的光滑共形延拓 `Q`（迹
-`(val ∘ Q) ∘ c = γU ∘ φ`，`φ` degree one）
-
-`∫ diskMapTraceBoundaryDensity − ∫ (Gw t₀)(W θ, ν_in)·√coef < π`，`W θ = ∂_r Φ_r(Q(e^{iθ}))|_{t₀}`。
-
-* `∫k`：G3 的 `curvature_bound_of_metric_error_CV`（`↥ball` 上曲率 `≤ 1`）喂 BOUNDARY Top 版
-  `boundary_integral_le_of_ball_curvature_TBD` ⇒ `|∫k| ≤ √(1+acc)·L₁`；
-* `f`：`abs_integral_flux_le_CV`（G4a）+ BOUNDARY 的 speed 界 `speed_transported_le_TBD`
-  （`|γ'| ≤ √(t(1+acc))·L₂`）+ **显式前提 `hvel`**（`Φ` 在 `γ_{t₀}` 上的 `t₀`-速度 `·√t₀ < acc t₀`，形状见
-  state-O-W-CURV §接口；由 S-A14-STATIC-2 的 `window_data_flux_of_no_event_ST` 提供）⇒
-  `|f| ≤ acc·√(1+acc)·L₂`；
-* `acc t₀ < 1/12`（`accuracy_decay`）⇒ `√(1+acc)(L₁ + acc L₂) < 1.05·(1 + 1/12) < π`。
--/
-
 set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Topology
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology GC.Endpoint Set
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Topology.ThreeManifold Set
 open scoped Manifold ContDiff Real
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g} {K : ℕ}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
   {cores : PersistentHyperbolicCores F K}
 
-/-- **G4 主定理（Top，`hvel` 显式）**：`t₀` 够大时，对任意 window `(Gw, Φ)`（`Gw t₀ = g(t₀)`）满足
-`hvel`，以及任意开集 `Uo` 中迹为 `γ_{t₀}` 的光滑共形盘 `Q`、degree-one 单调 `φ`：
-`∫k − f < π`（`f` 的形状与 DERIV G6″ / ASSEMBLY `hbarW` 逐字一致）。 -/
 theorem PrescribedCuspMeridianTop_CPQ.boundary_sub_flux_lt_pi_CV
     (M : PrescribedCuspMeridianTop_CPQ cores) :
     ∃ T₁ : ℝ, M.exterior.start ≤ T₁ ∧
@@ -86,10 +66,8 @@ theorem PrescribedCuspMeridianTop_CPQ.boundary_sub_flux_lt_pi_CV
   have hdeg : φ π = φ (-π) + 1 := by
     have h := hper (-π)
     rwa [show -π + 2 * π = π by ring] at h
-  -- 边界曲率项
   have hk := hfin t₀ ht₀ hacc (Subtype.val ∘ Q) hN hQ hDN hconf hφ hmono hdeg htrace (κ₁ := 1)
     (fun x => M.curvature_bound_of_metric_error_CV t₀ ht₀ hacc h12.le x)
-  -- flux 项
   rw [hG₀]
   have hcirc : ∀ θ : ℝ, circleMap 0 1 θ ∈ Metric.closedBall (0 : ℂ) 1 := fun θ => by
     simp [Metric.mem_closedBall, dist_zero_right]
@@ -117,7 +95,6 @@ theorem PrescribedCuspMeridianTop_CPQ.boundary_sub_flux_lt_pi_CV
     (fun θ => hconf _ (hcirc θ)) hγd (hφ.of_le (by simp)) hmono hdeg htrace
     (fun θ => mfderiv 𝓘(ℝ, ℝ) (𝓡 3) (fun r => Φ r ((Subtype.val ∘ Q) (circleMap 0 1 θ))) t₀ 1)
     hB
-  -- 数值
   have hsq : Real.sqrt (1 + cores.accuracy t₀) < 1.05 := by
     rw [Real.sqrt_lt' (by norm_num)]
     nlinarith
@@ -143,4 +120,4 @@ theorem PrescribedCuspMeridianTop_CPQ.boundary_sub_flux_lt_pi_CV
     nlinarith
   linarith
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

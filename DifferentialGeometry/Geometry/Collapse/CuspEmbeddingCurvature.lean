@@ -15,21 +15,21 @@ noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Tensor0SBundle GC.Endpoint Bundle Manifold Set Filter
+open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Topology.ThreeManifold Bundle Manifold Set Filter
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local instance cuspPickCircleHausdorff : T2Space Circle := inferInstance
 
-local instance cuspPickTorusHausdorff : T2Space Torus :=
+local instance cuspPickTorusHausdorff : T2Space Topology.Torus :=
   inferInstanceAs (T2Space (Circle × Circle))
 
 local instance cuspPickHalfSpaceHausdorff : T2Space (EuclideanHalfSpace 1) :=
   inferInstanceAs (T2Space {x : EuclideanSpace ℝ (Fin 1) | 0 ≤ x 0})
 
 local instance cuspPickHalfSpaceProdHausdorff : T2Space CuspHalfSpace :=
-  inferInstanceAs (T2Space (Torus × EuclideanHalfSpace 1))
+  inferInstanceAs (T2Space (Topology.Torus × EuclideanHalfSpace 1))
 
 universe u
 
@@ -83,8 +83,6 @@ private theorem exists_same_carrier_pullback_metric
   exact (congrArg (fun y : CuspHalfSpace => q.inner y a b)
     (Φ.left_inv' hzsource)).symm.trans hg.symm
 
-/-- Small order-two raw errors against the exact cusp metric keep a reference-orthonormal
-plane below `-1/8`; this is the interior-restriction half of the positive-height estimate. -/
 private theorem cusp_metricRm04_lt_neg_one_eighth_of_small_errors
     (H : HyperbolicCusp) (q : SmoothRiemannianMetric halfCollarModel CuspHalfSpace)
     {δ : ℝ} (hδ : δ ≤ 1 / 10000) (p : CuspHalfSpace)
@@ -142,9 +140,6 @@ private theorem cusp_metricRm04_lt_neg_one_eighth_of_small_errors
     exact hnegative
   exact hnegative'
 
-/-- The original finite cusp embedding transports every reference-orthonormal
-plane at positive height to a plane with sectional curvature below `-1/8`.
-Only its actual raw metric errors through order two are used. -/
 theorem CuspEmbedding.metricRm04_lt_neg_one_eighth_of_positive_height
     {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier}
     {K : ℕ} {δ : ℝ} {X : Set W.Carrier}
@@ -161,7 +156,7 @@ theorem CuspEmbedding.metricRm04_lt_neg_one_eighth_of_positive_height
         (g.inner (e.toFun p) a a * g.inner (e.toFun p) b b -
           g.inner (e.toFun p) a b ^ 2) := by
   have hpint : halfCollarModel.IsInteriorPoint p := by
-    change p ∈ (torusModel.prod (𝓡∂ 1)).interior (Torus × EuclideanHalfSpace 1)
+    change p ∈ (torusModel.prod (𝓡∂ 1)).interior (Topology.Torus × EuclideanHalfSpace 1)
     rw [ModelWithCorners.interior_prod]
     refine ⟨BoundarylessManifold.isInteriorPoint, ?_⟩
     change (𝓡∂ 1).IsInteriorPoint p.2

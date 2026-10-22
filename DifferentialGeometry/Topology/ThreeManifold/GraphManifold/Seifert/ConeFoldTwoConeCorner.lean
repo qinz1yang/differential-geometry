@@ -1,27 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldTwoConeAngles
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldOneConeAssembly
 
-/-!
-# The corner at the first cone vertex of the two-cone fold
-
-Lane A4b3 (design `docs/geometrization/handoffs/20261004-design-a4-cone-fold.md`, §5, for the
-shapes `(p₁, p₂, ⊤)`). The corner `cornerConeC` at `v₁` is `cornerCone` of `SF/ConeFoldConeCorner`
-with the wall-2 bridge `bridgeTwo` of the cusp replaced by the two-cone bridge `bridgeTwoC`:
-`-3/2 + S e^{iΘ}` with the same radial profile `S = coneRadial` and angle
-`Θ = (1 - τ)(π - pφ) + τ((1 - λ) Θ₁' + λ Θ₂'')`, `Θ₂'' = angleTwoConeC`. It is the apex model
-for `η₁ ≤ a`, the wall-1 bridge for `η₁ ≥ b, φ ≤ φa` and `bridgeTwoC` for `η₁ ≥ b, φ ≥ φb`
-(`cornerConeC_eq_apex`, `cornerConeC_eq_bridgeOne`, `cornerConeC_eq_bridgeTwoC`); its Jacobian is
-nonzero off `v₁` on the triangle (`det_fderiv_cornerConeC_ne_zero`, from the angular monotonicity
-of `SF/ConeFoldTwoConeAngles` and `angleTwoConeC_le_angleOneCone`), and it is equivariant for the
-reflections in walls 1 and 2 (`cornerConeC_refl_one`, `cornerConeC_refl_two`).
-
-The disc coordinates at the two cones are related by the Möbius identity
-`e^{iθ₂} ω₂ (1 - t ω') = t - ω'` (`discTwo_moebius`), which shows that the triangle minus both
-vertices lies in the domain `domTwoC` of the two-cone bridge (`mem_domTwoC_of_mem_triangle`): on
-the circle wall `ω'` is real and `e^{iθ₂} ω₂ = (t - ω')/(1 - t ω')` is positive away from `v₂`
-because `Im ω₂ < 0` there.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -29,13 +8,11 @@ noncomputable section
 open Complex Filter
 open scoped ComplexConjugate ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace ConeShape
 
 variable (σ : ConeShape)
-
-/-! ### The Möbius identity and the domain of the two-cone bridge -/
 
 theorem conj_exp_mul_I (θ : ℝ) : conj (exp ((θ : ℂ) * I)) = (exp ((θ : ℂ) * I))⁻¹ := by
   rw [← Complex.exp_conj, ← Complex.exp_neg]
@@ -165,8 +142,6 @@ theorem mem_domTwoC_of_mem_triangle (hθ : 0 < σ.θ₂) {z : ℂ} (hz : z ∈ �
     rw [← hs]
     linarith
   · exact σ.mu_add_pos_of_im_ne hθ hz.1 hw
-
-/-! ### The corner map -/
 
 def angleConeBlendC (φa φb : ℝ) (z : ℂ) : ℝ :=
   (1 - σ.coneLambda φa φb z) * σ.angleOneCone z + σ.coneLambda φa φb z * σ.angleTwoConeC z
@@ -445,8 +420,6 @@ theorem angleTwoConeC_le_angleOneCone (hθ : 0 < σ.θ₂) {z : ℂ} (hz1 : z �
     rwa [div_le_div_iff_of_pos_right hG] at this
   linarith
 
-/-! ### Wall equivariance -/
-
 theorem angleTwoConeC_refl_two {z : ℂ} (hz : 0 < z.im) :
     σ.angleTwoConeC (σ.refl 2 z) = -σ.angleTwoConeC z := by
   rw [angleTwoConeC, angleTwoConeC, σ.bridgeTwoC_refl_two hz, σ.etaOne_refl_two hz, conj_re,
@@ -496,4 +469,4 @@ theorem cornerConeC_refl_two {p : ℕ} (hp : σ.θ₁ * p = Real.pi) {a b φa φ
 
 end ConeShape
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

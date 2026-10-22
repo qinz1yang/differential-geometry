@@ -1,17 +1,5 @@
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftNormalLocal
 
-/-!
-# Existence of a continuous unit normal along a geodesic of a surface (S-SHIFT2, J7)
-
-The finite replacement for the smooth `exists_isParallelPerpUnitField`: in dimension two, for a unit
-geodesic `γ t = π φ_t(p)` of a `C^(r+1)` metric and a unit vector `w ⊥ γ'(0)`, there is a unit vector
-field `ξ` along `γ` on any interval `[a, b] ∋ 0`, continuous as a curve in the tangent bundle,
-orthogonal to `γ'`, with `ξ 0 = w` (`exists_unitNormal_dim_two`).
-
-Route: local unit normals (`exists_local_unitNormal_dim_two`), the sign is fixed by the two-dimensional
-lemma `eq_smul_of_orthonormal_dim_two`, and a `sSup` continuation along `[a, b]`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -47,8 +35,6 @@ private theorem coeff_sq_of_orthonormal_dim_two (hdim : Module.finrank ℝ E = 2
 variable {r : ℕ∞}
   (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
 
-/-- **Sign matching.** A local unit normal can be replaced by `±` itself so as to take a prescribed unit
-normal value at one time. -/
 theorem exists_signed_unitNormal (hr : 1 ≤ r) (hdim : Module.finrank ℝ E = 2)
     (p : TangentBundle I M) (hdom : ∀ t, (p, t) ∈ g.geodesicFlowDomain)
     (hp : g.inner p.proj p.snd p.snd = 1) {S : Set ℝ} {N : ℝ → E}
@@ -79,8 +65,6 @@ theorem exists_signed_unitNormal (hr : 1 ≤ r) (hdim : Module.finrank ℝ E = 2
       (hN t ht).2
 
 omit [I.Boundaryless] [T2Space M] in
-/-- **Extension step.** A unit normal on `[a, T']` and a matching local unit normal on an open interval
-`S ∋ T'` glue to a unit normal on `[a, T'']` for `[T', T''] ⊆ S`. -/
 theorem unitNormal_extend (p : TangentBundle I M) {ξ Ñ : ℝ → E} {a T' T'' : ℝ} {S : Set ℝ}
     (haT : a ≤ T') (hTT : T' ≤ T'') (hsub : Icc T' T'' ⊆ S)
     (hξc : ContinuousOn (fun t => (⟨(g.geodesicFlow p t).proj, ξ t⟩ : TangentBundle I M))
@@ -121,8 +105,6 @@ theorem unitNormal_extend (p : TangentBundle I M) {ξ Ñ : ℝ → E} {a T' T'' 
     · simp only [htT, ↓reduceIte]
       exact hÑ t (hsub ⟨le_of_lt (not_le.mp htT), ht.2⟩)
 
-/-- **Forward continuation.** A unit normal at time `a` extends to a continuous unit normal on
-`[a, b]`. -/
 theorem exists_unitNormal_Icc (hr : 1 ≤ r) (hdim : Module.finrank ℝ E = 2)
     (p : TangentBundle I M) (hdom : ∀ t, (p, t) ∈ g.geodesicFlowDomain)
     (hp : g.inner p.proj p.snd p.snd = 1) {a b : ℝ} (hab : a ≤ b) {w₀ : E}
@@ -172,8 +154,6 @@ theorem exists_unitNormal_Icc (hr : 1 ≤ r) (hdim : Module.finrank ℝ E = 2)
   rw [hT''b] at hT''A
   exact hT''A.2
 
-/-- **J7: a continuous unit normal with prescribed value at time `0`** (dimension two), on any interval
-`[a, b] ∋ 0`. The finite replacement for the smooth `exists_isParallelPerpUnitField`. -/
 theorem exists_unitNormal_dim_two (hr : 1 ≤ r) (hdim : Module.finrank ℝ E = 2)
     (p : TangentBundle I M) (hdom : ∀ t, (p, t) ∈ g.geodesicFlowDomain)
     (hp : g.inner p.proj p.snd p.snd = 1) {w : E} (hw : g.inner p.proj w w = 1)

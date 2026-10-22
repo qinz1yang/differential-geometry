@@ -11,12 +11,12 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter Bundle Manifold DifferentialGeometry
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 
@@ -52,7 +52,6 @@ theorem uniformStandardLifetime_ricci_lipschitz_closed
     (S.val.metric 0) x hΛ0 hC hslab hregular hm hjet hs ht v w
   rw [finrank_euclideanSpace_fin] at hh
   exact hh
-
 
 section Maps
 
@@ -163,6 +162,6 @@ theorem standard_closed_source_ricci_lipschitz
   let : SigmaCompactSpace (SourceDomain Φ j) := sourceDomSigmaOf Φ j (hsrc j)
   exact source_ricci_lipschitz_of_original Φ hsrc htgt hinit L hactual j
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end

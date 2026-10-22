@@ -10,7 +10,6 @@ universe u
 
 namespace DifferentialGeometry.Homology
 
-
 def BarycentricFlag (n : ℕ) : Type :=
   match n with
   | 0 => Unit
@@ -21,14 +20,12 @@ instance (n : ℕ) : Fintype (BarycentricFlag n) := by
   | zero => exact inferInstanceAs (Fintype Unit)
   | succ n hn => exact inferInstanceAs (Fintype (Fin (n + 2) × BarycentricFlag n))
 
-
 theorem card_barycentricFlag (n : ℕ) : Fintype.card (BarycentricFlag n) = (n + 1).factorial := by
   induction n with
   | zero => rfl
   | succ n hn =>
     change Fintype.card (Fin (n + 2) × BarycentricFlag n) = (n + 1 + 1).factorial
     rw [Fintype.card_prod, Fintype.card_fin, hn, Nat.factorial_succ (n + 1)]
-
 
 def barycentricFlagSign (n : ℕ) : BarycentricFlag n → ℤ :=
   match n with
@@ -37,14 +34,12 @@ def barycentricFlagSign (n : ℕ) : BarycentricFlag n → ℤ :=
 
 variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-
 def barycentricPieceVertices (n : ℕ) :
     (Fin (n + 1) → E) → BarycentricFlag n → Fin (n + 1) → E :=
   match n with
   | 0 => fun v _ ↦ v
   | n + 1 => fun v p ↦ Fin.cons (Finset.univ.centerMass (fun _ ↦ (1 : ℝ)) v)
       (barycentricPieceVertices n (v ∘ p.1.succAbove) p.2)
-
 
 theorem barycentricPieceVertices_mem (n : ℕ) (v : Fin (n + 1) → E)
     (p : BarycentricFlag n) {s : Set E} (hs : Convex ℝ s) (hv : ∀ i, v i ∈ s)
@@ -59,7 +54,6 @@ theorem barycentricPieceVertices_mem (n : ℕ) (v : Fin (n + 1) → E)
     · exact hn (v ∘ p.1.succAbove) p.2 (fun j ↦ hv (p.1.succAbove j)) j
 
 variable {k : Type u} [Ring k] (R : ModuleCat.{u} k)
-
 
 theorem affineSubdivisionMap_pieces (n : ℕ) (v : Fin (n + 1) → E) :
     (TopCat.toSSet.obj (TopCat.of E)).ιChainComplex (affineSingularSimplex v) ≫

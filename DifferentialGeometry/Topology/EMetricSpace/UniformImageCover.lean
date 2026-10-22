@@ -45,5 +45,4 @@ theorem TotallyBounded.exists_uniform_finite_image_cover
 
 end EMetric
 
-
 end

@@ -2,18 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspTorusClaus
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimArcsInlineBCF
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimAtlasBCF
 
-/-!
-# Consumer of G17: BCF01's conclusion for ONE compact slim choice (lane S-BCF134c)
-
-`exists_boundaryCompactSlimChoiceV2_clauses_BCF01`: on the enhanced chain with whole-fibre layer and
-actual zero domains (numerical premises of F4c / F5 / F5z), ONE compact slim choice `Kc` — produced
-by G1a (`exists_slimChartIntervals_BCF01`) at `B₃`'s own graph atlas and G1b WITHOUT the named
-`Prop` (`exists_compactSlimChoiceV2_of_intervals_inline_BCF01`) — with
-* the three face identities of (BCF01.b) for `Kc.piece` and `Kc.M₂`,
-* the cusp-torus clause for every cusp front meeting `X₃`,
-* the distance clause `Kc.M₂ ⊆ {D ≥ 35}`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -21,8 +9,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -51,8 +39,6 @@ namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-/-- **BCF01 for one compact slim choice**: face identities (BCF01.b), the cusp-torus clause and the
-distance clause. -/
 theorem exists_boundaryCompactSlimChoiceV2_clauses_BCF01 {Bs : BoundaryGaf02BasesV2 C.toChain}
     (WF : BoundaryWholeFiberSpecV2 C.toChain Bs) (Z : BoundaryActualZeroDomains_BIFc C.toChain Bs)
     {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)

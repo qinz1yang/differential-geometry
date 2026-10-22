@@ -741,7 +741,6 @@ private theorem normalized_corner_sign_eq_of_local_region_eq
       linarith
     · rfl
 
-
 end Schoenflies
 
 end
@@ -1320,7 +1319,6 @@ private theorem mem_indexed_replacement_iff_of_local_agreement
         ⟨i, hNK i hNi, (heq i (hNK i hNi)).mpr hpD⟩)
     · exact Or.inl ⟨hpD, hpN⟩
 
-
 private theorem affine_corner_replacement_eq_outside_small_balls
     {ι : Type*} (e : ι → Plane ≃ᵃ[ℝ] Plane) (ε R d σ : ι → ℝ) {D : Set Plane}
     (hε : ∀ i, 0 < ε i) (hd : ∀ i, d i = 0 ∨ d i = 1)
@@ -1340,7 +1338,6 @@ private theorem affine_corner_replacement_eq_outside_small_balls
     exact hp (mem_iUnion.mpr ⟨i, mem_closedBall_zero_iff.mpr h⟩)
   exact (smooth_corner_signs_eq_outside_ball (σ := σ i) (hε i) (hd i) hnorm).1.trans
     (hside i p hpK).symm
-
 
 end Schoenflies
 

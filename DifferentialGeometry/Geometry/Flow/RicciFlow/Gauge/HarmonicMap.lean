@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Metric.DeTurck.Naturality
 import DifferentialGeometry.Geometry.Metric.DeTurck.HarmonicMapTension
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Gauge.InverseFamily
+
 open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
@@ -8,11 +9,10 @@ noncomputable section
 open Bundle Manifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Pullback
-
+namespace DifferentialGeometry.RicciFlow.Pullback
 
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.DeTurck
+open DifferentialGeometry.RicciFlow.DeTurck
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -68,6 +68,6 @@ theorem harmonic_map_flow_inverse_metric_has_deTurck_derivative
   simpa only [W] using
     harmonic_map_flow_has_negative_deTurck_velocity (I := I) g_RF g_bg T Ψ_fam hHMF y t ht
 
-end DifferentialGeometry.PDE.RicciFlow.Pullback
+end DifferentialGeometry.RicciFlow.Pullback
 
 end

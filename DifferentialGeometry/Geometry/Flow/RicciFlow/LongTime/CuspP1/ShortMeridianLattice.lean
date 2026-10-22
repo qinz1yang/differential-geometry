@@ -6,12 +6,11 @@ open Bundle Manifold Set Function
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Riemannian
   DifferentialGeometry.Geometry.Riemannian.Exponential
-  DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection GC.Endpoint
-namespace GC.LongTime.CuspP1
+  DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection DifferentialGeometry.Topology.ThreeManifold
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-/-- **Flat torus, exponential lattice** (on the instance-clean copy `TorusT`). -/
 theorem exists_exp_lattice_torusT_rays_CPA3 (g : SmoothRiemannianMetric torusModel TorusT)
     (hflat : ∀ (x : TorusT) (v w : TangentSpace torusModel x),
       metricRm04StandardAt g x v w w v = 0) (p : TorusT) :
@@ -81,11 +80,10 @@ theorem exists_exp_lattice_torusT_rays_CPA3 (g : SmoothRiemannianMetric torusMod
     rw [hfun v]
     exact intrinsicGeodesic_isGeodesic (I := torusModel) g hEg p _
 
-/-- Same as `exists_exp_lattice_torusT_rays_CPA3` on `Circle × Circle`. -/
-theorem exists_exp_lattice_torus_rays_CPA3 (g : SmoothRiemannianMetric torusModel Torus)
-    (hflat : ∀ (x : Torus) (v w : TangentSpace torusModel x),
-      metricRm04StandardAt g x v w w v = 0) (p : Torus) :
-    ∃ (F : TorusPlane → Torus) (v₁ v₂ : TorusPlane),
+theorem exists_exp_lattice_torus_rays_CPA3 (g : SmoothRiemannianMetric torusModel Topology.Torus)
+    (hflat : ∀ (x : Topology.Torus) (v w : TangentSpace torusModel x),
+      metricRm04StandardAt g x v w w v = 0) (p : Topology.Torus) :
+    ∃ (F : TorusPlane → Topology.Torus) (v₁ v₂ : TorusPlane),
       Continuous F ∧ Surjective F ∧ LinearIndependent ℝ ![v₁, v₂] ∧
       (∀ y z : TorusPlane, F y = F z ↔ ∃ m n : ℤ, z - y = m • v₁ + n • v₂) ∧
       F 0 = p ∧
@@ -93,4 +91,4 @@ theorem exists_exp_lattice_torus_rays_CPA3 (g : SmoothRiemannianMetric torusMode
         Geodesic.IsGeodesic (I := torusModel) g (fun s : ℝ => F (s • v)) :=
   exists_exp_lattice_torusT_rays_CPA3 (g : SmoothRiemannianMetric torusModel TorusT) hflat (p : TorusT)
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

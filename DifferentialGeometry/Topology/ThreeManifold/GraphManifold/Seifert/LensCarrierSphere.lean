@@ -2,23 +2,16 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.LensCar
 import DifferentialGeometry.Topology.ThreeManifold.SphericalSpaceFormTrivial
 import DifferentialGeometry.Topology.Manifold.SphereLinearIsometry
 
-/-!
-# The actual order-one lens carrier is the standard sphere
-
-The quotient by the trivial lens action is identified with the oriented standard sphere.
-A linear two-solid-torus presentation with this lens matching inherits that full identification.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 theorem exists_orientedDiffeomorph_lens_one_sphere (q : ℤ) (hpq : IsCoprime (1 : ℤ) q) :
     Nonempty (ClosedOrientedManifold.OrientedDiffeomorph
@@ -47,4 +40,4 @@ theorem exists_orientedDiffeomorph_sphere_of_lens_one_matching
         standardThreeSphereLift.{u}.opposite.toClosedOrientedManifold := ⟨f.trans g.1, h⟩
     exact ⟨e.trans r⟩
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

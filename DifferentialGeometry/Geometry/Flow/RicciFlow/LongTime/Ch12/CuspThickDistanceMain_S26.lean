@@ -10,11 +10,10 @@ open Set Function Manifold DifferentialGeometry DifferentialGeometry.Geometry
 open DifferentialGeometry.Integral.Measure MeasureTheory
 open scoped Manifold ContDiff ENNReal
 universe u
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 variable {H : FiniteVolumeHyperbolicModel.{u}}
 
-/-- Deep cusp points: the window bound turns thickness into a depth bound. -/
 theorem height_le_of_thick_S26 (T : HyperbolicTruncation H) (i : Fin T.count) {A : ℝ} (hA : 0 ≤ A)
     (hvol : ∀ a b : ℝ, 0 ≤ a → a ≤ b → riemannianVolumeMeasure (𝓡 3) H.Carrier H.metric
       (T.cuspMap i '' {q : CuspHalfSpace | a < q.2.val 0 ∧ q.2.val 0 < b}) ≤
@@ -50,7 +49,6 @@ theorem height_le_of_thick_S26 (T : HyperbolicTruncation H) (i : Fin T.count) {A
     Real.log_le_log (by positivity) (by linarith)
   linarith
 
-/-- **HPI07, logarithmic form.** -/
 theorem hpi07_log_bound_S26 (T : HyperbolicTruncation H) (x : H.Carrier) :
     ∃ C₀ C₁ : ℝ, 0 ≤ C₀ ∧ 0 ≤ C₁ ∧ ∀ w : ℝ, 0 < w → w ≤ 1 → ∀ y : H.Carrier,
       ENNReal.ofReal w ≤ ballVolume H.metric y 2 →
@@ -97,7 +95,6 @@ theorem hpi07_log_bound_S26 (T : HyperbolicTruncation H) (x : H.Carrier) :
       have := le_max_right D0 0
       linarith
 
-/-- **HPI07, matching radius.** `Θ_H(y) ≥ w/2` (i.e. `vol B(y,2) ≥ 4w`) forces `d(x,y) < 1/(2w)`. -/
 theorem hpi07_matching_radius_S26 (T : HyperbolicTruncation H) (x : H.Carrier) :
     ∃ w₀ : ℝ, 0 < w₀ ∧ ∀ w : ℝ, 0 < w → w ≤ w₀ → ∀ y : H.Carrier,
       ENNReal.ofReal (4 * w) ≤ ballVolume H.metric y 2 →
@@ -143,7 +140,6 @@ theorem hpi07_matching_radius_S26 (T : HyperbolicTruncation H) (x : H.Carrier) :
   change riemannianEDistOf H.metric x y < ENNReal.ofReal (1 / (2 * w))
   exact lt_of_le_of_lt hd ((ENNReal.ofReal_lt_ofReal_iff (by positivity)).mpr hkey)
 
-/-- **HPI07, thick form.** For `w`-thick points (`curvatureRadius = r`, `vol B(y,r) ≥ w r³`). -/
 theorem hpi07_thick_S26 (T : HyperbolicTruncation H) (x : H.Carrier) :
     ∃ w₀ : ℝ, 0 < w₀ ∧ ∀ w : ℝ, 0 < w → w ≤ w₀ → ∀ (y : H.Carrier) (r : ℝ), 0 < r →
       curvatureRadius H.metric y = ENNReal.ofReal r →
@@ -157,4 +153,4 @@ theorem hpi07_thick_S26 (T : HyperbolicTruncation H) (x : H.Carrier) :
   refine le_trans (ENNReal.ofReal_le_ofReal ?_) hth
   nlinarith
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

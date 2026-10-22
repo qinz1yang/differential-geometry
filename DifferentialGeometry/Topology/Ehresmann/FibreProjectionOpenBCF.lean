@@ -1,19 +1,6 @@
 import Mathlib.Topology.Constructions
 import Mathlib.Topology.Maps.Basic
 
-/-!
-# The restriction of a product-chart map to the preimage of a base subset is open (lane S-BCF03)
-
-Kernel of `circle_base` of `EmbeddedFacePartition_BCF` (a circle bundle over a circle projects
-openly): if `f : Wt → H` has, over every point `y` of `C ⊆ Bs`, a local product chart
-`φ : E × Q → Wt` (continuous, `range φ = X ∩ f⁻¹(range σ)`, `f (φ (x, z)) = σ x`) over a topological
-embedding `σ : E → H` with `range σ = Bs ∩ O` (`O` open), then `f` restricted to
-`Σ = X ∩ f⁻¹ C` sends relatively open sets of `Σ` to relatively open sets of `C`.
-
-* `exists_open_image_fibreProj_BCF`: for an open `U' ⊆ Wt`, `f '' (Σ ∩ U') = V ∩ C` with `V` open;
-* `isOpenMap_restrict_fibreProj_BCF`: the restriction `Σ → C` is an open map.
--/
-
 set_option autoImplicit false
 
 open Set Function Topology
@@ -23,7 +10,6 @@ namespace DifferentialGeometry.Topology
 variable {E Q Wt H : Type*} [TopologicalSpace E] [TopologicalSpace Q] [TopologicalSpace Wt]
   [TopologicalSpace H]
 
-/-- **Local step**: a point `q ∈ Σ ∩ U'` has an open `V ∋ f q` with `V ∩ C ⊆ f '' (Σ ∩ U')`. -/
 theorem exists_open_nbhd_image_fibreProj_BCF {X : Set Wt} {f : Wt → H} {Bs C : Set H}
     (hCB : C ⊆ Bs)
     (hchart : ∀ y ∈ C, ∃ (σ : E → H) (φ : E × Q → Wt) (O : Set H) (x₀ : E), σ x₀ = y ∧
@@ -39,7 +25,6 @@ theorem exists_open_nbhd_image_fibreProj_BCF {X : Set Wt} {f : Wt → H} {Bs C :
   obtain ⟨⟨x₁, z₁⟩, rfl⟩ := hqr
   have hopen : IsOpen (φ ⁻¹' U') := hU'.preimage hφc
   obtain ⟨N, M, hN, hM, hx₁N, hz₁M, hsub⟩ := isOpen_prod_iff.mp hopen x₁ z₁ hqU
-  -- `σ '' N` is relatively open in `range σ`
   obtain ⟨V₀, hV₀, hV₀N⟩ := hσ.isInducing.isOpen_iff.mp hN
   have hV₀' : V₀ ∩ range σ = σ '' N := by
     ext y
@@ -75,7 +60,6 @@ theorem exists_open_nbhd_image_fibreProj_BCF {X : Set Wt} {f : Wt → H} {Bs C :
       exact hyC
     · exact hsub ⟨hxN, hz₁M⟩
 
-/-- **The image of a relatively open set of `Σ = X ∩ f⁻¹ C` is relatively open in `C`.** -/
 theorem exists_open_image_fibreProj_BCF {X : Set Wt} {f : Wt → H} {Bs C : Set H}
     (hCB : C ⊆ Bs)
     (hchart : ∀ y ∈ C, ∃ (σ : E → H) (φ : E × Q → Wt) (O : Set H) (x₀ : E), σ x₀ = y ∧
@@ -94,7 +78,6 @@ theorem exists_open_image_fibreProj_BCF {X : Set Wt} {f : Wt → H} {Bs C : Set 
   · rintro ⟨q, hq, rfl⟩
     exact ⟨mem_biUnion hq (hqV q hq), hq.1.2⟩
 
-/-- **The restriction `Σ → C` is an open map** (the form of `circle_base`). -/
 theorem isOpenMap_restrict_fibreProj_BCF {X : Set Wt} {f : Wt → H} {Bs C : Set H}
     (hCB : C ⊆ Bs)
     (hchart : ∀ y ∈ C, ∃ (σ : E → H) (φ : E × Q → Wt) (O : Set H) (x₀ : E), σ x₀ = y ∧

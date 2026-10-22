@@ -13,7 +13,7 @@ open Set Manifold Filter
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 
@@ -134,11 +134,11 @@ theorem exists_historical_pullback_solution_from_incoming_slab
   · intro t
     rfl
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 open scoped NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 
@@ -202,4 +202,4 @@ theorem exists_historical_pullback_solution_from_incoming_slab_with_scalar_bound
       first last hle G L K gflow hslabs hlast hphi hpinch hpinchFinal N.scale_pos hstart
       F hF S (fun t _ => hmetric t)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

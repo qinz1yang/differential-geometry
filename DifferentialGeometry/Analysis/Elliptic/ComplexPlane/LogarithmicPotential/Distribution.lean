@@ -4,19 +4,12 @@ import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LogarithmicPotential.
 import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LogarithmicPotential.Basic
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
 
-
-
-
-
-
-
 noncomputable section
 
 open Set Filter MeasureTheory InnerProductSpace
 open scoped Topology ContDiff
 
 namespace DifferentialGeometry.Analysis
-
 
 theorem continuous_laplacian_complex {f : ℂ → ℝ} (hf : ContDiff ℝ 2 f) :
     Continuous (Laplacian.laplacian f) := by
@@ -27,7 +20,6 @@ theorem continuous_laplacian_complex {f : ℂ → ℝ} (hf : ContDiff ℝ 2 f) :
   have h := (hf.fderiv_right (m := 1) (by norm_num)).continuous_fderiv (by norm_num)
   exact ((h.clm_apply continuous_const).clm_apply continuous_const).add
     ((h.clm_apply continuous_const).clm_apply continuous_const)
-
 
 theorem integrable_log_norm_mul_laplacian {f : ℂ → ℝ}
     (hc : HasCompactSupport f) (hf : ContDiff ℝ 2 f) :
@@ -49,7 +41,6 @@ private theorem continuous_angular_integral {E : Type*} [NormedAddCommGroup E]
   simp_rw [he]
   exact h
 
-
 theorem tendsto_polar_circle_integral_zero {f : ℂ → ℝ} (hf : Continuous f) :
     Tendsto (fun r : ℝ => ∫ θ in -Real.pi..Real.pi, f (Complex.polarCoord.symm (r, θ)))
       (𝓝 0) (𝓝 ((2 * Real.pi) * f 0)) := by
@@ -58,8 +49,6 @@ theorem tendsto_polar_circle_integral_zero {f : ℂ → ℝ} (hf : Continuous f)
     exact Complex.equivRealProdCLM.symm.continuous.comp continuous_polarCoord_symm
   have h := (continuous_angular_integral hcont).tendsto 0
   simpa [two_mul] using h
-
-
 
 theorem tendsto_log_polar_test_derivative_zero {f : ℂ → ℝ} (hf : ContDiff ℝ 2 f) :
     Tendsto (fun r : ℝ => r * Real.log r *
@@ -75,8 +64,6 @@ theorem tendsto_log_polar_test_derivative_zero {f : ℂ → ℝ} (hf : ContDiff 
   have hjoint := (hdf.comp hp).clm_apply hunit
   have hlim := (continuous_angular_integral hjoint).tendsto 0
   simpa only [zero_mul, Function.comp_apply] using! tendsto_self_mul_log_nhds_zero.mul hlim
-
-
 
 theorem tendsto_integral_annulus_zero {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] {f : ℂ → E} {R : ℝ}
@@ -107,12 +94,9 @@ theorem tendsto_integral_annulus_zero {E : Type*} [NormedAddCommGroup E]
     rw [hs]
   simpa only [he] using h
 
-
 theorem polar_point_eq_smul_unit (r θ : ℝ) :
     Complex.polarCoord.symm (r, θ) = r • Complex.polarCoord.symm (1, θ) := by
   simp [Complex.polarCoord_symm_apply, Complex.real_smul, mul_add]
-
-
 
 theorem fderiv_log_norm_polar_unit {r : ℝ} (hr : 0 < r) (θ : ℝ) :
     fderiv ℝ (fun z : ℂ => Real.log ‖z‖) (Complex.polarCoord.symm (r, θ))
@@ -130,7 +114,6 @@ theorem fderiv_log_norm_polar_unit {r : ℝ} (hr : 0 < r) (θ : ℝ) :
     Real.norm_eq_abs, abs_of_pos hr]
   field_simp [hr.ne']
 
-
 theorem greenRadialFlux_log (f : ℂ → ℝ) {r : ℝ} (hr : 0 < r) (θ : ℝ) :
     greenRadialFlux (fun z : ℂ => Real.log ‖z‖) f r θ =
       r * Real.log r * fderiv ℝ f (Complex.polarCoord.symm (r, θ))
@@ -138,7 +121,6 @@ theorem greenRadialFlux_log (f : ℂ → ℝ) {r : ℝ} (hr : 0 < r) (θ : ℝ) 
   simp only [greenRadialFlux, Complex.norm_polarCoord_symm, abs_of_pos hr,
     fderiv_log_norm_polar_unit hr]
   field_simp
-
 
 theorem integral_log_laplacian_annulus {f : ℂ → ℝ} {r R : ℝ}
     (hr : 0 < r) (hrR : r ≤ R)
@@ -154,8 +136,6 @@ theorem integral_log_laplacian_annulus {f : ℂ → ℝ} {r R : ℝ}
   apply setIntegral_congr_fun (measurableSet_Icc.preimage continuous_norm.measurable)
   intro z h
   simp only [laplacian_log_norm_complex (hz z h), mul_zero, sub_zero]
-
-
 
 theorem tendsto_integral_greenRadialFlux_log_zero {f : ℂ → ℝ} (hf : ContDiff ℝ 2 f) :
     Tendsto (fun r : ℝ => ∫ θ in -Real.pi..Real.pi,
@@ -178,9 +158,6 @@ theorem tendsto_integral_greenRadialFlux_log_zero {f : ℂ → ℝ} (hf : ContDi
     ((continuous_const.mul hd).intervalIntegrable _ _)
     ((hf.continuous.comp hp).intervalIntegrable _ _), intervalIntegral.integral_const_mul]
   rfl
-
-
-
 
 theorem integral_log_norm_mul_laplacian {f : ℂ → ℝ}
     (hc : HasCompactSupport f) (hf : ContDiff ℝ 2 f) :

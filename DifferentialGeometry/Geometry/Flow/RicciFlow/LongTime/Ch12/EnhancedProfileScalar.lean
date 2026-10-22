@@ -1,22 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.EnhancedProfileHypotheses
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurvatureAtDistanceBoundedThreshold
 
-/-!
-# CH12-O2, group 2 (W4 / M02): KL70.2 at a fixed scale, constants independent of the history
-
-`exists_scalar_bound_at_distance_explicit_O2` is the kernel
-`RetainedCoreHistory.exists_scalar_bound_at_distance_of_bounded_threshold`
-(`Surgery/Topology/BoundedCurvatureAtDistanceBoundedThreshold.lean:900`) with its cone tolerance
-made explicit (`εKL70_O2`); the proof is the kernel's, verbatim.  This is what allows P4 to be a
-plain numerical inequality on the profile's `epsilon`.
-
-`W4_scalar_bound_O2`: from the profile plus P4, for every fixed `κ > 0`, `Ctime` (the P2 constant),
-`Cgrad` and admissible `phi`, and for every `A > 0`, `Cq`, the constants `Q, Λ ≥ 1` are chosen
-**before** the history `H`; they depend only on `(κ, Hp.C1, Hp.C2, Ctime, Cgrad, phi, A, Cq)`.
-The remaining premises (canonical witnesses above `q`, slab derivative/gradient/pinching bounds,
-terminal `κ`-noncollapsing at scale `ρ`) are per-instance and stay in the statement.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -25,12 +9,12 @@ open Set Filter
 open DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -68,8 +52,6 @@ private theorem exists_riemannianEDistOf_lt_of_mem_Icc_scalar_O2 {M : Type*} [To
   have hx' : riemannianEDistOf g z x < ENNReal.ofReal r := hx
   rwa [riemannianEDistOf_comm]
 
-/-- The KL70.2 kernel (`BoundedCurvatureAtDistanceBoundedThreshold.lean:900`) with the explicit
-cone tolerance `εKL70_O2`.  Proof copied verbatim from the kernel. -/
 theorem exists_scalar_bound_at_distance_explicit_O2
     (κ C1 C2 : ℝ) (hκ : 0 < κ) (Ctime Cgrad : ℝ≥0) {phi : ℝ → ℝ}
     (hphi : Perelman.AdmissiblePinchingFunction phi) :
@@ -229,10 +211,8 @@ theorem exists_scalar_bound_at_distance_explicit_O2
       mul_nonpos_of_nonpos_of_nonneg hB0.le (zero_le_one.trans (hQ n))
     nlinarith
 
-/-- **W4 output** (statement shape, used as an argument of the micro-regime glue): KL70.2 at a
-fixed scale with the profile's `epsilon, C1, C2`, constants `Q, Λ` chosen before the history. -/
-def W4Output_O2 {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
-    {δ : ℝ → ℝ} (Hp : GC.LongTime.AnalyticSurgeryProfile F δ) (κ : ℝ) (Ctime Cgrad : ℝ≥0)
+def W4Output_O2 {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+    {δ : ℝ → ℝ} (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ) (κ : ℝ) (Ctime Cgrad : ℝ≥0)
     (phi : ℝ → ℝ) : Prop :=
   ∀ A : ℝ, 0 < A → ∀ Cq : ℝ,
       ∃ Q Λ : ℝ, 1 ≤ Q ∧ 1 ≤ Λ ∧
@@ -258,14 +238,12 @@ def W4Output_O2 {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.Ra
         ∀ z ∈ riemannianBallOf (S.flow.base.metric t) y (A / Real.sqrt (S.flow.scalar t y)),
           S.flow.scalar t z ≤ Q * S.flow.scalar t y
 
-/-- **W4 / M02.**  Under P4, the fixed-scale KL70.2 bound holds with constants independent of the
-history (for every fixed `κ > 0`, the P2 constant `Ctime`, any `Cgrad` and admissible `phi`). -/
 theorem W4_scalar_bound_O2 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ} (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (hP4 : P4_O2 Hp) (κ : ℝ) (hκ : 0 < κ) (Ctime Cgrad : ℝ≥0) {phi : ℝ → ℝ}
     (hphi : Perelman.AdmissiblePinchingFunction phi) :
     W4Output_O2 Hp κ Ctime Cgrad phi :=
   exists_scalar_bound_at_distance_explicit_O2.{u} κ Hp.C1 Hp.C2 hκ Ctime Cgrad hphi
     Hp.epsilon hP4
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

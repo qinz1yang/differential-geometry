@@ -2,7 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Ch
 import DifferentialGeometry.Topology.Manifold.CurveChart.Subdivision
 
 noncomputable section
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 open MeasureTheory Set
 open scoped ContDiff
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
@@ -142,5 +142,4 @@ theorem intervalIntegrable_lRegularizedLagrangian_of_contMDiffOn_one_of_carrier
       simpa only [uIcc_of_le hab] using halpha.continuousOn)
   with_unfolding_all exact hkin.add hpot
 
-
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

@@ -32,10 +32,8 @@ private theorem isOpen_surjective_clm
   exact Surjective.of_comp (show Surjective (T ∘ R) from
     (ContinuousLinearMap.isUnit_iff_bijective.mp hT).2)
 
-
 def perturbationDifferential (f : E → ℝ) (φ : Fin n → E → ℝ)
     (q : (Fin n → ℝ) × E) : E →L[ℝ] ℝ := fderiv ℝ (finitePerturbation f φ q.1) q.2
-
 
 theorem perturbationDifferential_eq {f : E → ℝ} {φ : Fin n → E → ℝ} {q : (Fin n → ℝ) × E}
     (hf : DifferentiableAt ℝ f q.2) (hφ : ∀ i, DifferentiableAt ℝ (φ i) q.2) :
@@ -43,7 +41,6 @@ theorem perturbationDifferential_eq {f : E → ℝ} {φ : Fin n → E → ℝ} {
   have hd := hf.hasFDerivAt.add (HasFDerivAt.fun_sum (u := Finset.univ)
     (fun i _ => (hφ i).hasFDerivAt.const_mul (q.1 i)))
   exact hd.fderiv
-
 
 theorem contDiff_perturbationDifferential {f : E → ℝ} {φ : Fin n → E → ℝ}
     (hf : ContDiff ℝ ∞ f) (hφ : ∀ i, ContDiff ℝ ∞ (φ i)) :
@@ -59,7 +56,6 @@ theorem contDiff_perturbationDifferential {f : E → ℝ} {φ : Fin n → E → 
   intro i _
   exact ((contDiff_apply ℝ ℝ i).comp contDiff_fst).smul
     ((contDiff_infty_iff_fderiv.mp (hφ i)).2.comp contDiff_snd)
-
 
 theorem hasFDerivAt_perturbationDifferential_parameter {f : E → ℝ} {φ : Fin n → E → ℝ} {x : E}
     (hf : DifferentiableAt ℝ f x) (hφ : ∀ i, DifferentiableAt ℝ (φ i) x) (a : Fin n → ℝ) :
@@ -83,7 +79,6 @@ theorem hasFDerivAt_perturbationDifferential_parameter {f : E → ℝ} {φ : Fin
     rw [perturbationDifferential_eq hf hφ]
     exact congrArg (fun L => fderiv ℝ f x + L p) hA
 
-
 theorem surjective_fderiv_perturbationDifferential {f : E → ℝ} {φ : Fin n → E → ℝ}
     (hf : ContDiff ℝ ∞ f) (hφ : ∀ i, ContDiff ℝ ∞ (φ i)) (q : (Fin n → ℝ) × E)
     (hreg : Surjective (parameterDifferential (I := 𝓘(ℝ, E)) φ q.2)) :
@@ -96,7 +91,6 @@ theorem surjective_fderiv_perturbationDifferential {f : E → ℝ} {φ : Fin n �
   exact Surjective.of_comp (show Surjective ((fderiv ℝ (perturbationDifferential f φ) q) ∘
     (ContinuousLinearMap.inl ℝ (Fin n → ℝ) E)) from hreg)
 
-
 theorem continuous_parameterDifferential {φ : Fin n → E → ℝ}
     (hφ : ∀ i, ContDiff ℝ ∞ (φ i)) :
     Continuous (parameterDifferential (I := 𝓘(ℝ, E)) φ) := by
@@ -104,7 +98,6 @@ theorem continuous_parameterDifferential {φ : Fin n → E → ℝ}
   intro a
   simp only [parameterDifferential_apply, mfderiv_eq_fderiv]
   exact continuous_finsetSum _ fun i _ => ((hφ i).continuous_fderiv (by simp)).const_smul (a i)
-
 
 theorem isOpen_regularPerturbationBase [FiniteDimensional ℝ E] {φ : Fin n → E → ℝ}
     (hφ : ∀ i, ContDiff ℝ ∞ (φ i)) :
@@ -114,21 +107,17 @@ theorem isOpen_regularPerturbationBase [FiniteDimensional ℝ E] {φ : Fin n →
 section FiniteDimension
 variable [FiniteDimensional ℝ E]
 
-
 theorem perturbationZero_finrank :
     Module.finrank ℝ ((Fin n → ℝ) × E) - Module.finrank ℝ (E →L[ℝ] ℝ) = n := by
   rw [← (LinearMap.toContinuousLinearMap : (E →ₗ[ℝ] ℝ) ≃ₗ[ℝ] (E →L[ℝ] ℝ)).finrank_eq]
   simp [Module.finrank_prod, Subspace.dual_finrank_eq]
 
-
 def regularPerturbationDomain (φ : Fin n → E → ℝ) : Set ((Fin n → ℝ) × E) :=
   univ ×ˢ {x : E | Surjective (parameterDifferential (I := 𝓘(ℝ, E)) φ x)}
-
 
 theorem isOpen_regularPerturbationDomain {φ : Fin n → E → ℝ}
     (hφ : ∀ i, ContDiff ℝ ∞ (φ i)) : IsOpen (regularPerturbationDomain φ) :=
   isOpen_univ.prod (isOpen_regularPerturbationBase hφ)
-
 
 theorem exists_supported_regularPerturbationDomain {K U : Set E}
     (hK : IsCompact K) (hU : IsOpen U) (hKU : K ⊆ U) :

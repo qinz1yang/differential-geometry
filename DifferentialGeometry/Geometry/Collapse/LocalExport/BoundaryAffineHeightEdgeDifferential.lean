@@ -1,42 +1,13 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightEdgeOn
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightNormalized
 
-/-!
-# BCG02 at an edge reference (explicit edge family): value AND differential clause, ONE sign (BCG-7, G7)
-
-Blueprint 207B, BCG02 (`B:8822–8958`) at an edge reference, for an EXPLICIT `EdgeFamilyOn` (review
-51 P0-A, ACTIVE EDGE rule: the binding instantiates `F.edgeB`, never the inherited `F.edge`), on the
-regionalised packets `LocalPacketsOn` (the curvature buffer is the base family's, `E.centres ⊆ U₁`):
-"For edge references EGP01 supplies absence of a `(2, β₂)`-splitting … obtaining a sign and the same
-raw comparison on the required … ball"; the differential check uses the axis length `400Δ`, the edge
-test on `B(100Δ) × B(1000Δ)` with separation `> 100Δ` (LFR19.1) and the chart's `(1 + σ)`-Lipschitz
-coordinate.
-
-* `sign_row_comp_adjoint_BCG7`, `norm_single_BCG7`, `single_sub_smul_BCG7`: a sign `a = ±1` as a unit
-  row of `ℝ¹`, and `ℝ¹` bookkeeping;
-* `bcg02_differential_normalized_sign_BCG7`: the normalized-scale check (BCG-7 G4) for a rank-one
-  reference splitting into `ℝ ×₂ Y`, a sign and a real reference coordinate (via
-  `exists_finOne_split_KA3` and `a • id`);
-* `EdgeFamilyOn.exists_split_test_BCG7`: the edge chart's normalized splitting at its centre with the
-  coordinate's value error, global Lipschitz bound, differentiability on `B(j, 100Δρ(j))` and the edge
-  test, all on the SAME splitting;
-* `bcg02_edge_differential_of_split_on_BCG7`: for `θ < 1`, `ν < 10⁻⁶`, `Δ ≥ 1`: an early `σ` and a
-  rank-one quality bound `η`; at every centre `j` of `E`, every rank-one approximation `φ` with real
-  coordinate `U` (`‖DU‖ ≤ 1 + δ_N` in `R⁻²g`, BCG02.b along the normalized test geodesics up to length
-  `400Δ + 1` on `B(j, 20Δρ(j))`) gives ONE sign `a` with the value clause `|U − a(η_j − η_j(j))| < θ`
-  and the differential clause `‖DU − aDη_j‖ < θ` on `B(j, 20Δρ(j))`. Requests: `3b ≤ σ`,
-  `b(2(421Δ + 1)) ≤ 1`, `b, s < 10⁻⁶`, `μΔ ≤ θ/4`, `0 ≤ σ_c ≤ θ²/10⁷`, `b, δ_N ≤ θ²/10⁷`,
-  `ρ(j)(400Δ + 1) ≤ θ²/10⁷` (edge qualities may depend on `Δ`);
-* consumer `bcg02_edge_differential_inherited_BCG7` (the statement at `E = F.edge`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -48,7 +19,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-- The sign row `a • id : ℝ¹ → ℝ¹` (`a = ±1`) is a unit row. -/
 theorem sign_row_comp_adjoint_BCG7 {a : ℝ} (ha : a = 1 ∨ a = -1) :
     (a • ContinuousLinearMap.id ℝ (EuclideanSpace ℝ (Fin 1))).comp
         (ContinuousLinearMap.adjoint (a • ContinuousLinearMap.id ℝ (EuclideanSpace ℝ (Fin 1)))) =
@@ -57,11 +27,9 @@ theorem sign_row_comp_adjoint_BCG7 {a : ℝ} (ha : a = 1 ∨ a = -1) :
   ext v i
   rcases ha with rfl | rfl <;> simp
 
-/-- In `ℝ¹`: `‖e₀ c‖ = |c|`. -/
 theorem norm_single_BCG7 (c : ℝ) : ‖EuclideanSpace.single (0 : Fin 1) c‖ = |c| := by
   simp
 
-/-- In `ℝ¹`: `e₀t − ℓ⁻¹(e₀u − e₀v) = e₀(t − (u − v)/ℓ)`. -/
 theorem single_sub_smul_BCG7 (t u v ℓ : ℝ) :
     EuclideanSpace.single (0 : Fin 1) t -
         ℓ⁻¹ • (EuclideanSpace.single (0 : Fin 1) u - EuclideanSpace.single (0 : Fin 1) v) =
@@ -80,9 +48,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
-/-- **The normalized-scale check with a sign** (rank-one reference splitting into `ℝ ×₂ Y`, real
-reference coordinate `φ_c`, sign `a`); hypotheses as in `bcg02_differential_normalized_BCG7`, with
-`φ_c` differentiable on `B(p, r_x)`. -/
 theorem bcg02_differential_normalized_sign_BCG7 (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm g) {Y : Type*} [MetricSpace Y] {p : M} {a₀ : Y} {β : ℝ}
     (ψ : KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), a₀)) β) {a : ℝ} (ha : a = 1 ∨ a = -1)
@@ -147,7 +112,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {β : ℕ → ℝ} {Δ σc μ b s b' s' ε γc βc : ℝ} {U₁ U₂ : Set X}
 
-/-- **The edge chart at its centre, with its test on the same splitting** (normalized scale). -/
 theorem EdgeFamilyOn.exists_split_test_BCG7
     (E : EdgeFamilyOn X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc U₁ U₂) {j : X}
     (hj : j ∈ E.centres) (hσc : 0 ≤ σc) :
@@ -230,8 +194,6 @@ theorem EdgeFamilyOn.exists_split_test_BCG7
 
 end EdgeTest
 
-/-- **BCG02 at an edge reference, explicit edge family, value and differential clause with one sign**
-(abstract step; see the module docstring). -/
 theorem bcg02_edge_differential_of_split_on_BCG7 {θ ν Δ : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1)
     (hν : 0 < ν) (hν1 : ν < 1 / 1000000) (hΔ : 1 ≤ Δ) :
     ∃ σ : ℝ, 0 < σ ∧ σ < 1 ∧ ∃ η : ℝ, 0 < η ∧
@@ -346,7 +308,7 @@ theorem bcg02_edge_differential_of_split_on_BCG7 {θ ν Δ : ℝ} (hθ : 0 < θ)
     exact hmain
   have ha1 : |a| = 1 := by rcases ha with rfl | rfl <;> norm_num
   refine ⟨a, ha, fun y hy => ?_, fun x hx => ?_⟩
-  · -- the value clause with the same sign
+  ·
     have hv := hval y (lt_of_lt_of_le hy
       (mul_le_mul_of_nonneg_right h20_100 hρj.le))
     rw [hc0, sub_zero]
@@ -364,7 +326,7 @@ theorem bcg02_edge_differential_of_split_on_BCG7 {θ ν Δ : ℝ} (hθ : 0 < θ)
       _ ≤ |U y - a * fy| + |a * (fy - cy)| := abs_add_le _ _
       _ < 50 * τ' + μ * Δ := add_lt_add_of_le_of_lt hr h2
       _ ≤ θ := hvalue μ hμ
-  · -- the differential clause, at the normalized metric
+  ·
     have hbpos : 0 < b :=
       @KleinerLottApprox.error_pos X _ (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hρj)) _ _ _ _ f
     have hxR : x ∈ @ball X (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hρj)).toPseudoMetricSpace j
@@ -429,9 +391,6 @@ theorem bcg02_edge_differential_of_split_on_BCG7 {θ ν Δ : ℝ} (hθ : 0 < θ)
       (hbudget σc δN (ρ j) b hδN hσcθ hρθ hbθ) hraw' hdiff' htestc hnc' hnU'
       htay x hxR
 
-/-- **Consumer: the inherited edge family.** The abstract step at `E = F.edge` (the inherited family
-of `LocalPacketsOn`, centres in `U₁`). The active boundary edge family is `F.edgeB` (review 51
-P0-A); this instance only checks the explicit-family statement against the old one. -/
 theorem bcg02_edge_differential_inherited_BCG7 {θ ν Δ : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1)
     (hν : 0 < ν) (hν1 : ν < 1 / 1000000) (hΔ : 1 ≤ Δ) :
     ∃ σ : ℝ, 0 < σ ∧ σ < 1 ∧ ∃ η : ℝ, 0 < η ∧

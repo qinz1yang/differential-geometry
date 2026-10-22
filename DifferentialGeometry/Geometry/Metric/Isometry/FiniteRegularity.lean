@@ -2,13 +2,6 @@ import DifferentialGeometry.Analysis.FiniteDimensional.Coercivity
 import DifferentialGeometry.Analysis.Calculus.ContDiff.ConnectionBootstrap
 import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.CoefficientTransition
 
-/-!
-# Finite regularity of a metric pullback map
-
-The coefficient transformation identity supplies the second-order equation used by the
-connection bootstrap. A twice differentiable local metric isometry gains the extra order.
--/
-
 set_option autoImplicit false
 
 noncomputable section

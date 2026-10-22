@@ -3,7 +3,6 @@ import DifferentialGeometry.Analysis.Sobolev.Nirenberg.MasterInequality.CrossBou
 import DifferentialGeometry.Analysis.Sobolev.Nirenberg.MasterInequality.CrossBoundsSummandContinuityIntegrability
 import DifferentialGeometry.Analysis.Sobolev.Nirenberg.MasterInequality.CrossBoundsPointwiseProductBounds
 
-
 noncomputable section
 
 open MeasureTheory Metric Filter Topology Set Function
@@ -43,7 +42,6 @@ private lemma integral_const_indicator_eq
     · rw [Set.indicator_of_mem hx, Set.indicator_of_mem hx]; ring
     · rw [Set.indicator_of_notMem hx, Set.indicator_of_notMem hx]; ring]
   rw [MeasureTheory.integral_indicator (isClosed_tsupport η).measurableSet]
-
 
 theorem translated_coeff_cutoff_deriv_diffQuot_cross_bound
     {Ω : Set E} (B : SmoothEllipticBilinearForm d Ω)
@@ -322,7 +320,6 @@ theorem translated_coeff_cutoff_deriv_diffQuot_cross_bound
     rw [h_C_eq]; exact mul_nonneg h_d_real_sq_nn h_factor_nn
   linarith
 
-
 private lemma sum_integral_add_separated
     {X : Type*} [MeasurableSpace X] {μ : Measure X}
     {ι : Type*} [Fintype ι] (F G : ι → X → ℝ)
@@ -349,7 +346,6 @@ private lemma sum_integral_weighted
   congr 1
   exact integral_congr_ae (Filter.Eventually.of_forall
     (fun x => (Finset.mul_sum _ _ _).symm))
-
 
 theorem coeff_diffQuot_cutoff_sq_gradient_cross_bound
     {Ω : Set E} (B : SmoothEllipticBilinearForm d Ω)
@@ -651,7 +647,6 @@ theorem coeff_diffQuot_cutoff_sq_gradient_cross_bound
           ∂(volume : Measure E) from (mul_assoc _ _ _).symm]
     rw [← h_C_eq]
   exact add_le_add le_rfl h_combine
-
 
 theorem coeff_diffQuot_cutoff_deriv_cross_bound
     {Ω : Set E} (B : SmoothEllipticBilinearForm d Ω)
@@ -1039,7 +1034,6 @@ theorem coeff_diffQuot_cutoff_deriv_cross_bound
     rw [← h_C_eq]
   exact h_total_bound
 
-
 omit [NeZero d] in
 private theorem nirenbergTestFunction_sq_integral_le
     {u : E → ℝ} (hu : ContDiff ℝ (⊤ : ℕ∞) u)
@@ -1190,7 +1184,6 @@ private theorem nirenbergTestFunction_sq_integral_le
         funext x; ring]
     rw [integral_const_mul]
   rw [h_t2_eq]
-
 
 theorem c_term_bound
     {Ω : Set E} (B : SmoothEllipticBilinearForm d Ω)
@@ -1492,7 +1485,6 @@ theorem c_term_bound
         C * ∫ x in Ω', (u x)^2 ∂(volume : Measure E) := by ring
     linarith
   linarith
-
 
 omit [NeZero d] in
 theorem f_term_bound

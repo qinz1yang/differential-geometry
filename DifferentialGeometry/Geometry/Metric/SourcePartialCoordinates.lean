@@ -1,8 +1,6 @@
 import DifferentialGeometry.Geometry.Metric.SourceTangentSmooth
 import Mathlib.Geometry.Manifold.MFDeriv.Atlas
 
-
-
 noncomputable section
 
 open Set Function Bundle Manifold
@@ -15,8 +13,6 @@ variable {E V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
 set_option backward.isDefEq.respectTransparency false in
-
-
 
 theorem chartCoord_source_mfderiv {U : V → M} {z : V}
     (hU : MDifferentiableAt 𝓘(ℝ, V) 𝓘(ℝ, E) U z) (p : M)

@@ -8,9 +8,9 @@ set_option autoImplicit false
 noncomputable section
 open Set
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology (standardCapWindow)
+open DifferentialGeometry.RicciFlow.Surgery.Topology (standardCapWindow)
 open scoped Manifold
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 theorem StandardSolution.exists_subseq_tendsto_on_compact {Θ : ℝ} (hΘ : Θ < 1)
     (Q : ℕ → StandardSolution) :
@@ -71,4 +71,4 @@ theorem StandardSolution.exists_subseq_tendsto {Θ : ℝ} (hΘ : Θ < 1)
   obtain ⟨ρ, hρ, Q', hconv⟩ := StandardSolution.exists_subseq_tendsto_restrictOpen hΘ Q
   exact ⟨ρ, hρ, Q', fun D => hconv (standardCapWindow D)⟩
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

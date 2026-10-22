@@ -14,8 +14,6 @@ namespace DifferentialGeometry.Analysis
 
 local notation "V" => EuclideanSpace ℝ (Fin 2)
 
-/-- A fixed uniform half-Hölder bound turns a sufficiently small squared error
-from a unit vector into nonvanishing at the center. -/
 theorem exists_l2_threshold_for_nonzero_at_center_of_uniform_holder
     (R : ℝ) (hR : 0 < R) (H : ℝ≥0) (e : V) (he : ‖e‖ = 1) :
     ∃ ε : ℝ, 0 < ε ∧ ∀ G : V → V,

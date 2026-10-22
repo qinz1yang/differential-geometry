@@ -1,7 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.InitialDistanceSupWeight
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.InitialDistanceCutoff
 
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
@@ -10,7 +10,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle Filter Set
 open DifferentialGeometry.Analysis.Parabolic
@@ -25,8 +25,6 @@ variable [IsManifold I ∞ M]
 variable [I.Boundaryless]
 variable [VectorBundle Real E (TangentSpace I : M → Type _)]
 
-
-
 section Solution
 
 variable [NeZero (Module.finrank Real E)] [IsManifold I 1 M]
@@ -36,7 +34,6 @@ def shiFixedCutoffError (d : ℕ) (T r₁ r₂ Clap Cconn Hb : Real) : Real :=
   max (shiInitialCutoffA d T 1 r₁ r₂)
     (shiInitialCutoffB d T 1 r₁ r₂ Clap +
       shiInitialCutoffD r₁ r₂ Cconn * (2 * Real.sqrt T * Hb))
-
 
 theorem shiFixedCutoffError_nonneg (d : ℕ) (T r₁ r₂ Clap Cconn Hb : Real) :
     0 ≤ shiFixedCutoffError d T r₁ r₂ Clap Cconn Hb :=
@@ -273,23 +270,18 @@ theorem exists_shiFixedCutoff_ball_of_solution
       hTomega hball hKsec hsec hu hr₁ hr₁₂ hr₂R hClap hCconn hlap hHb0 hHb
   exact ⟨_, fc, shiFixedCutoffError_nonneg _ _ _ _ _ _ _, hone, hsupp⟩
 
-
-
 def shiLocalRadius (R : Real) (j : ℕ) : Real := R / 2 + R / 2 ^ (j + 2)
-
 
 theorem shiLocalRadius_zero (R : Real) : shiLocalRadius R 0 = 3 * R / 4 := by
   rw [shiLocalRadius]
   norm_num
   ring
 
-
 theorem half_lt_shiLocalRadius {R : Real} (hR : 0 < R) (j : ℕ) :
     R / 2 < shiLocalRadius R j := by
   have hpos : 0 < R / 2 ^ (j + 2) := by positivity
   rw [shiLocalRadius]
   linarith
-
 
 theorem shiLocalRadius_le {R : Real} (hR : 0 < R) (j : ℕ) : shiLocalRadius R j ≤ R := by
   have h2 : (2 : Real) ≤ 2 ^ (j + 2) := by
@@ -300,10 +292,8 @@ theorem shiLocalRadius_le {R : Real} (hR : 0 < R) (j : ℕ) : shiLocalRadius R j
   rw [shiLocalRadius]
   linarith
 
-
 theorem shiLocalRadius_pos {R : Real} (hR : 0 < R) (j : ℕ) : 0 < shiLocalRadius R j :=
   lt_trans (by linarith) (half_lt_shiLocalRadius hR j)
-
 
 theorem shiLocalRadius_antitone {R : Real} (hR : 0 < R) : Antitone (shiLocalRadius R) := by
   intro i j hij
@@ -313,7 +303,6 @@ theorem shiLocalRadius_antitone {R : Real} (hR : 0 < R) : Antitone (shiLocalRadi
     div_le_div_of_nonneg_left hR.le (by positivity) hpow
   rw [shiLocalRadius, shiLocalRadius]
   linarith
-
 
 theorem shiLocalRadius_succ_lt {R : Real} (hR : 0 < R) (j : ℕ) :
     shiLocalRadius R (j + 1) < shiLocalRadius R j := by
@@ -389,6 +378,6 @@ theorem shi_local_all_orders_unnormalized_of_normalized
 
 end Solution
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end

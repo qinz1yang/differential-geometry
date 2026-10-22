@@ -1,6 +1,5 @@
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.LipschitzW1
 
-
 namespace DifferentialGeometry.Analysis.Sobolev.Euclidean
 
 open scoped NNReal

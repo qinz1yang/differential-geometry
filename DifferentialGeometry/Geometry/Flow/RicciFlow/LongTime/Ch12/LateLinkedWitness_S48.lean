@@ -1,39 +1,27 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.EnhancedProfileCapJets
 
-/-!
-# CH12-S48, group 1: the late linked witness at a FIXED radius `Dbig` (step (a) of `hZC` v2)
-
-For every cap `(R.static b)` of any cutoff record on any `RetainedCoreHistory` whose parameters have
-the profile's `delta`, `recenterConstant`, `fixed`, whose model radius is `≥ Dbig` and whose static
-cap is `linkedCanonicalWindow_O2`, and which is late (`T < H.time i.succ`, with `T` depending only on
-`(Hp, Dbig, m, ζ)`), there is a canonical static insertion witness of order `m`, accuracy `ζ` at
-radius `Dbig` (NOT at the record's radius), whose window metric is the scaled pull-back of the initial
-metric along `(R.static b).window ∘ inclusion`.  This is the input `w`, `hmetric` of the cap-window
-kernel `PreparedCapWindowGeometry.lean:943` with `Dbig := Dbig` and `Jbig := window ∘ inclusion`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Topology
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.CheegerGromovCompactness
 open Set
 open scoped Manifold ContDiff ENNReal NNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
 private local instance : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {δ : ℝ → ℝ}
 
-theorem late_linked_witness_S48 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
+theorem late_linked_witness_S48 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
     (hP3 : P3_O2 Hp) (Dbig : ℝ) (hDbig : 0 < Dbig) (m : ℕ) (ζ : ℝ) (hζ : 0 < ζ) :
     ∃ T : ℝ, ∀ (H : RetainedCoreHistory.{u}) (i : Fin H.eventCount) (p : CutoffParameters)
@@ -44,7 +32,7 @@ theorem late_linked_witness_S48 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
       linkedCanonicalWindow_O2 (R.static b) → T < H.time i.succ →
       ∃ (x₀ : (H.toHistory.event i).incoming.terminalRegularOpen) (δ' : ℝ)
         (d : normalizedDatum (H.toHistory.event i).terminal.metric x₀ δ' (m + 4))
-        (w : DifferentialGeometry.PDE.RicciFlow.StandardCap.CanonicalStaticInsertionWitness d
+        (w : DifferentialGeometry.RicciFlow.StandardCap.CanonicalStaticInsertionWitness d
           p.fixed.collarLength p.fixed.collar_pos Dbig m ζ),
         metricScalarAt (H.toHistory.event i).terminal.metric x₀ = (R.static b).neck.scale ∧
         let Jbig : standardCapWindow Dbig → (H.toHistory.stage i.succ).Carrier :=
@@ -89,7 +77,7 @@ theorem late_linked_witness_S48 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
   have hk' : m + 4 ≤ k := by omega
   have hδ'le : δ' ≤ δ₀ := (hδ'η.trans_le (min_le_left _ _)).le
   obtain ⟨w'⟩ := hwit δ' hpos hδ'le _ x₀ (d.lowerOrder hk')
-  have hw'' : Nonempty (DifferentialGeometry.PDE.RicciFlow.StandardCap.CanonicalStaticInsertionWitness
+  have hw'' : Nonempty (DifferentialGeometry.RicciFlow.StandardCap.CanonicalStaticInsertionWitness
       (d.lowerOrder hk') p.fixed.collarLength p.fixed.collar_pos Dbig m ζ) := by
     rw [hf]; exact ⟨w'⟩
   obtain ⟨w''⟩ := hw''
@@ -114,7 +102,7 @@ theorem late_linked_witness_S48 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
     mfderiv_comp x hwin hinc
   have hid := mfderiv_opens_incl (I := ThreeModel) hsub x
   have hw2 := windowMetric_inner_eq_of_lowerOrder_O2 d hk' w'' (w₁.restrictWindow hDbig hD) x v z
-  rw [hw2, DifferentialGeometry.PDE.RicciFlow.StandardCap.CanonicalStaticInsertionWitness.restrictWindow_windowMetric]
+  rw [hw2, DifferentialGeometry.RicciFlow.StandardCap.CanonicalStaticInsertionWitness.restrictWindow_windowMetric]
   have h2x := h2 (TopologicalSpace.Opens.inclusion hsub x) v z
   have hout := H.event_output i
   change ((w₁.windowMetric.restrictOpenOfSubset hsub).inner x) v z = _
@@ -122,4 +110,4 @@ theorem late_linked_witness_S48 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
   rw [h2x, hcomp, hid, hout]
   rfl
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

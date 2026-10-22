@@ -7,7 +7,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry.TensorMetric (raiseAt raiseAt_eq raiseAt_lower sharpFlat)
 
@@ -388,6 +388,6 @@ theorem lapComm_self (g : SmoothRiemannianMetric I M)
 
 end Commutator
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end

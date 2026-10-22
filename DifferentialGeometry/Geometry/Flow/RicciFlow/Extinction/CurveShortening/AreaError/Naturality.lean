@@ -7,7 +7,7 @@ open scoped Manifold ContDiff
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Curve
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.CurveMap
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
 variable {E F H K M N : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
@@ -45,6 +45,6 @@ theorem areaError_comp_of_vanishingSecondFundamentalForm
   exact normalVelocityErrorDensity_comp _ _ (mfderiv I I' e (c.lift x t)).toLinearMap
     (hg t (c.lift x t)) _ _ _
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.CurveMap
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
 
 end

@@ -1,27 +1,16 @@
-import
-DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeSeifertNormalizationStep
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeSeifertNormalizationStep
 import DifferentialGeometry.Topology.ThreeManifold.Geometrization.HyperbolicPieceGroupFI
-
-/-!
-# Frozen vertices in a relative terminal stage
-
-The protected branch of BR's existing stage invariant makes every port of a frozen piece
-incompressible. With a positive seam count, its actual interior hyperbolic geometry gives a
-freely indecomposable, noncyclic vertex group at every basepoint. If protected seams are empty
-and frozen pieces are present, the seam count is zero and the positive-port argument does not
-apply.
--/
 
 set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert.RelativeNormalization.MixedStage
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization.MixedStage
 
 variable {Q : ConnectedClosedOrientedManifold.{u} 3} (σ : MixedStage Q)
 
@@ -38,7 +27,7 @@ theorem pieceBoundaryTori_incompressible_of_incident_protected
     (hr : ∀ j, σ.toTorus.rightPiece j = i → j ∈ σ.prot) :
     (σ.toTorus.pieceBoundaryTori i).incompressible := by
   intro m x
-  apply GC.Topology.injective_inner_of_composite _ (σ.toTorus.pieceToCarrier i) x
+  apply DifferentialGeometry.Topology.injective_inner_of_composite _ (σ.toTorus.pieceToCarrier i) x
   have key : ∀ s : σ.toTorus.OwnedSide i,
       ∃ f : C(Torus, (NoCuts.carrier Q).Carrier),
         (∀ t, Function.Injective (FundamentalGroup.map f t)) ∧ ∀ t,
@@ -91,4 +80,4 @@ theorem frozen_indecomposableNoncyclic
   exact σ.toTorus.indecomposableNoncyclic_of_hyperbolic i
     (σ.frozen_ports_incompressible hInc i hi) (σ.toTorus.card_ownedSide_pos hn i) g hg x
 
-end GC.Seifert.RelativeNormalization.MixedStage
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization.MixedStage

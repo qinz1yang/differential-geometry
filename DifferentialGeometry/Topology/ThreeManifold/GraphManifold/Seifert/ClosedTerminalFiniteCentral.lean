@@ -1,24 +1,13 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTerminalFiniteAlgebra
-import
-DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTerminalFiniteAbelianization
-import
-DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTerminalFiniteTriangleGroup
-
-/-!
-# Finite central extensions with spherical triangle filling relations
-
-The fibre quotient is an actual image of the spherical triangle group. The original relations
-also make the abelianization finite. Schur's theorem then proves finiteness of the group.
-This is an algebraic consumer; actual manifold generator and relation identifications are separate.
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTerminalFiniteAlgebra
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTerminalFiniteAbelianization
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTerminalFiniteTriangleGroup
 
 set_option autoImplicit false
 noncomputable section
 
 universe u v
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 private theorem closedTriangleGenerators_map
     {G : Type u} {H : Type v} [Group G] [Group H]
@@ -99,4 +88,4 @@ theorem finite_closedTriangleCentralExtension
     hab haf heuler
   exact finite_of_finite_fibreQuotient_abelianization z hz
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

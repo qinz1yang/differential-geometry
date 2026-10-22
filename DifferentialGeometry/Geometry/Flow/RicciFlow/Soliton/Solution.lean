@@ -9,7 +9,7 @@ noncomputable section
 open Bundle Manifold Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Soliton
+namespace DifferentialGeometry.RicciFlow.Soliton
 
 open DifferentialGeometry.Tensor.Coordinates
 
@@ -295,4 +295,4 @@ theorem canonicalSolutionOn_isSolutionOn
   · exact (ricciCont_of_joint (I := I) G (canonicalTimeDomain sigma) hU hgram).mono hD
   · exact (rm04Cont_of_joint (I := I) G (canonicalTimeDomain sigma) hU hgram).mono hD
 
-end DifferentialGeometry.PDE.RicciFlow.Soliton
+end DifferentialGeometry.RicciFlow.Soliton

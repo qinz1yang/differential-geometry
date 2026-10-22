@@ -1,19 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsValueZero
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsValueProducer
 
-/-!
-# Producer of the merged final family (`LocalChartPacketsRVZ`)
-
-`eventually_nonempty_localChartPacketsRVZ`: the statement of C14-SGP2's
-`eventually_nonempty_localChartPacketsRV` (same binders, same order: `σs` and `vs` bound after `Δ`
-and `b`, immediately before `b₀`) with `LocalChartPacketsRVZ … vs ζ Λ'` (`ζ` LC73's adapted quality,
-the bound variable `β₁ < ζ < 1`; `Λ'` the zero ratio threshold chosen with `εr, δ'`). The proof is
-the last step of the RV producer, run on the SAME EADRV family
-(`eventually_nonempty_localChartFamilyEADRV`, which adds the slim value clause), keeping LPA05's X82
-and LC73 clauses (`lpa05_selected_zero_packets_with_local_comparison`, fourth and fifth clauses) on
-the SAME zero family.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -24,7 +11,7 @@ open DifferentialGeometry.Topology.Ehresmann
 open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
-open GC.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
+open DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Topology
@@ -43,11 +30,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-- **Producer of the merged final family** (the family chapter 14 consumes). The statement of
-`eventually_nonempty_localChartPacketsRV` with `LocalChartPacketsRVZ … vs ζ Λ'`: on ONE tail ONE
-family carries LFR19's separate slim value tolerance `vs` and, on the same zero family, X82's
-exact-coordinate splittings and LC73's adapted coordinates of quality `ζ` (ratios `λ ≥ Λ'`) at every
-point of every closed zero shell. -/
 theorem eventually_nonempty_localChartPacketsRVZ (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ → ℝ)
     (hA : ∀ C v, 0 < C → 0 < v → v < 4 * Real.pi / 3 → 0 < A C v) :
     ∃ a₂ : ℝ, 0 < a₂ ∧ ∀ γ : ℝ, 0 < γ → γ < 1 / 10 → ∃ β₀ : ℝ, 0 < β₀ ∧ β₀ ≤ a₂ ∧

@@ -1,23 +1,13 @@
 import DifferentialGeometry.Geometry.Fibration.ActualAdjustedScaleBlend
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14
 
-/-!
-# Consumer: EDP01's (SD) with the blueprint constant `C_ρ`, on `LocalChartPacketsC14`
-
-* `edp01_scale_C14`: with the actual cutoff `χ = ψ₁ ∘ 𝓔⁰` and any `z` satisfying on `tsupport χ`
-  EDP01's two estimates for `z_ρ` (`|z − ρ| ≤ (80/3)Λρ`, `|dz(v)| ≤ (80N_b c_w L₀/(3Σ₁))Λ|v|_g`),
-  the blend `s = (1 − χ)ρ + χz` satisfies (SD) with the blueprint's
-  `C_ρ = 100(L₀ + 1)(1 + b_cut + N_b c_w/Σ₁)` (B:6737), and `s > 0` once `C_ρΛ < 1` (B:6744).
-  Consumes `edp01_blend_GAFS`, `EdgeDisk.adjustedScale_constant_le`, `EdgeDisk.adjustedScale_pos`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -36,27 +26,21 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
 
-/-- The model metrics of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instMetricNC14ASB_GAFS
     (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instChartedNC14ASB_GAFS
     (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instMetricCC14ASB_GAFS
     (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- **EDP01 (SD) with `C_ρ = 100(L₀ + 1)(1 + b_cut + N_b c_w/Σ₁)`** (`LocalChartPacketsC14`, actual
-`χ = ψ₁ ∘ 𝓔⁰`): for any `z` with EDP01's two estimates on `tsupport χ`, the blend
-`s = (1 − χ)ρ + χz` has `|s − ρ| ≤ C_ρΛρ`, `|ds(v)| ≤ C_ρΛ|v|_g`, and `s > 0` if `C_ρΛ < 1`. -/
 theorem edp01_scale_C14
     (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz)

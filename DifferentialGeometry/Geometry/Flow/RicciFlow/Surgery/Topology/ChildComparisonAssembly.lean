@@ -15,7 +15,7 @@ theorem exists_eq_zsmul_pos_generator_eq :
 
 end DifferentialGeometry.Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -120,4 +120,4 @@ theorem nonempty_comparisonSupport_of_simplyConnected
 
 end GeometricCutoffRecord
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

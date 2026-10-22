@@ -4,57 +4,31 @@ import DifferentialGeometry.Geometry.Boundary.Manifold.Basic
 import DifferentialGeometry.Geometry.Boundary.Model.EuclideanHalfSpace
 import DifferentialGeometry.Topology.Manifold.ClosedBall
 
-/-!
-# FC39 GROUP G, lane FC39-G-TRACE: finite labels, compact traces, the set-level trace atlas
-
-External draft task 58 §二 F1–F2 (disposition D58-3; sheet `build-logs/resume/sheet-FC39-G-TRACE.md`).
-Everything is read from ONE `Rw : FC39RowsV2 W E` (no extra hypothesis). Notation:
-`B f = Rw.baseTrace f`, `C₁ = Rw.circle.cbase`, `C₂ = Rw.edge.cbase`.
-
-* circle-bundle topology: `CircleBundle.isOpenMap_proj_GTR` (local trivializations),
-  `CircleBundle.isClosed_setOf_fibre_subset_GTR` ("some point of the fibre leaves a closed set" is an
-  open condition on the base), `isCompact_fibre_GTR`, `isOpen_tube_GTR`, `fibre_disjoint_GTR`;
-* **F1** `FC39RowsV2.isCompact_circleFaceSet_GTR`, `FC39RowsV2.isCompact_baseTrace_GTR`,
-  `FC39RowsV2.finite_circleFace_GTR` (the boundary of a compact `𝓡∂ 3` piece has finitely many
-  components: `finite_actualComponent_boundary_GTR`, through the charted space of
-  `BoundaryManifold`);
-* **F2 (set level)** `baseTrace_vertical_eq_GTR` (`B (.vertical C) = rimBase '' C`),
-  `baseTrace_vertical_inter_horizontal_GTR` (vertical ∩ horizontal = the registered rim base points),
-  `baseTrace_vertical_disjoint_GTR` (VV impossible), `frontier_cbase_eq_iUnion_baseTrace_GTR`
-  (`∂C₁ = ⋃ f, B f`; the vertical traces lie in the frontier because a whole edge disk is not its rim:
-  `EdgeComponentModels.exists_mem_disk_not_mem_rim_GTR`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
 open Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 local instance diskChartsTraceTop_GTR : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
 
-/-! ## Actual components -/
-
-/-- An actual component of a closed set is closed. -/
 theorem ActualComponent.isClosed_GTR {X : Type*} [TopologicalSpace X] {S : Set X} (hS : IsClosed S)
     (C : ActualComponent S) : IsClosed C.1 := by
   obtain ⟨x, hx, hC⟩ := C.2
   rw [hC, connectedComponentIn_eq_image hx]
   exact hS.isClosedEmbedding_subtypeVal.isClosedMap _ isClosed_connectedComponent
 
-/-- **The boundary of a compact `𝓡∂ 3` manifold has finitely many actual components** (it is
-compact and locally connected, through the charted space of `BoundaryManifold`). -/
 theorem finite_actualComponent_boundary_GTR {M : Type*} [TopologicalSpace M]
     [ChartedSpace (EuclideanHalfSpace 3) M] [IsManifold (𝓡∂ 3) ∞ M] [CompactSpace M] :
     Finite (ActualComponent ((𝓡∂ 3).boundary M)) := by
@@ -78,23 +52,18 @@ theorem finite_actualComponent_boundary_GTR {M : Type*} [TopologicalSpace M]
   have h' := ConnectedComponents.coe_eq_coe.1 h
   rw [h']
 
-/-- The model boundary faces of a piece are finitely many. -/
 theorem finite_modelBoundaryFace_GTR (P : PieceEmbedding W) : Finite (ModelBoundaryFace P) :=
   finite_actualComponent_boundary_GTR
 
-/-- A model boundary face of a piece is compact. -/
 theorem isCompact_modelBoundaryFace_GTR {P : PieceEmbedding W} (F : ModelBoundaryFace P) :
     IsCompact F.1 :=
   (ActualComponent.isClosed_GTR (ModelWithCorners.isClosed_boundary (I := 𝓡∂ 3) (M := P.Piece)
     (n := ∞) (by simp)) F).isCompact
 
-/-! ## Circle-bundle topology -/
-
 namespace CircleBundle
 
 variable (R : CircleBundle W)
 
-/-- **The projection of the circle bundle is an open map** (local trivializations). -/
 theorem isOpenMap_proj_GTR : IsOpenMap R.proj := by
   intro U hU
   rw [isOpen_iff_forall_mem_open]
@@ -113,8 +82,6 @@ theorem isOpenMap_proj_GTR : IsOpenMap R.proj := by
     exact ⟨y.1, hyV, (R.projection_trivialization (R.proj x) y).symm⟩
   · exact ⟨_, ⟨_, ⟨⟨x, hxN⟩, hxU, rfl⟩, rfl⟩, R.projection_trivialization (R.proj x) ⟨x, hxN⟩⟩
 
-/-- **F1 (closedness).** For a closed set `S` of `W`, the base points whose whole fibre lies in `S`
-form a closed set (its complement is the projection of the open set `Sᶜ`). -/
 theorem isClosed_setOf_fibre_subset_GTR {S : Set W.Carrier} (hS : IsClosed S) :
     IsClosed {c : R.Base | R.fibre c ⊆ S} := by
   have heq : {c : R.Base | R.fibre c ⊆ S}ᶜ =
@@ -129,15 +96,12 @@ theorem isClosed_setOf_fibre_subset_GTR {S : Set W.Carrier} (hS : IsClosed S) :
   rw [← isOpen_compl_iff, heq]
   exact R.isOpenMap_proj_GTR _ (hS.isOpen_compl.preimage continuous_subtype_val)
 
-/-- A whole fibre is compact. -/
 theorem isCompact_fibre_GTR (c : R.Base) : IsCompact (R.fibre c) :=
   R.isCompact_tube_GSAFE isCompact_singleton
 
-/-- The tube over an open base set is open in `W`. -/
 theorem isOpen_tube_GTR {V : Set R.Base} (hV : IsOpen V) : IsOpen (R.tube V) :=
   R.domain.isOpen.isOpenMap_subtype_val _ (hV.preimage R.proj.continuous)
 
-/-- Fibres over distinct base points are disjoint. -/
 theorem fibre_disjoint_GTR {c c' : R.Base} (h : c ≠ c') : Disjoint (R.fibre c) (R.fibre c') :=
   R.tube_disjoint_GSAFE (disjoint_singleton.2 h)
 
@@ -145,7 +109,6 @@ theorem fibre_subset_tube_GTR {c : R.Base} {V : Set R.Base} (hc : c ∈ V) :
     R.fibre c ⊆ R.tube V :=
   R.tube_mono_GSAFE (singleton_subset_iff.2 hc)
 
-/-- A fibre meeting the circle region lies over `C₁`. -/
 theorem mem_cbase_of_mem_fibre_region_GTR {c : R.Base} {x : W.Carrier} (hx : x ∈ R.fibre c)
     (hxr : x ∈ R.region) : c ∈ R.cbase := by
   obtain ⟨y, hy, rfl⟩ := hx
@@ -155,15 +118,11 @@ theorem mem_cbase_of_mem_fibre_region_GTR {c : R.Base} {x : W.Carrier} (hx : x �
   rw [mem_preimage, mem_singleton_iff] at hy
   exact hy ▸ hy'
 
-/-- The fibre over a point of `C₁` lies in the circle region. -/
 theorem fibre_subset_region_GTR {c : R.Base} (hc : c ∈ R.cbase) : R.fibre c ⊆ R.region :=
   R.tube_mono_GSAFE (singleton_subset_iff.2 hc)
 
 end CircleBundle
 
-/-! ## A whole edge disk is not its rim -/
-
-/-- The centre of the closed disk is not on its rim. -/
 theorem zero_notMem_diskRim_GTR : (⟨0, by simp⟩ : ClosedCell 2) ∉ diskRim := by
   intro h
   have h' : (⟨0, by simp⟩ : ClosedCell 2) ∈ (𝓡∂ 2).boundary (ClosedCell 2) := h
@@ -171,8 +130,6 @@ theorem zero_notMem_diskRim_GTR : (⟨0, by simp⟩ : ClosedCell 2) ∉ diskRim 
     DifferentialGeometry.Topology.Manifold.closedCell_boundary_eq_sphere 1] at h'
   simp at h'
 
-/-- **The whole edge disk over a point of `C₂` is not its rim** (the component models: the centre
-slice of the product parametrization is off the rim, by injectivity). -/
 theorem EdgeComponentModels.exists_mem_disk_not_mem_rim_GTR {P : EdgeBundle W}
     (M : EdgeComponentModels P) {c : P.Base} (hc : c ∈ P.cbase) :
     ∃ x ∈ P.disk c, x ∉ P.rim c := by
@@ -203,9 +160,6 @@ theorem EdgeComponentModels.exists_mem_disk_not_mem_rim_GTR {P : EdgeBundle W}
       rw [Prod.mk.injEq] at h
       exact zero_notMem_diskRim_GTR (h.1 ▸ hw)
 
-/-! ## Labels -/
-
-/-- The labels of the circle-base faces as a sum. -/
 def CircleFaceLabel.equivSum_GTR (Hor Ver : Type*) : CircleFaceLabel Hor Ver ≃ Hor ⊕ Ver where
   toFun
     | .horizontal F => .inl F
@@ -220,9 +174,6 @@ namespace FC39RowsV2
 
 variable (Rw : FC39RowsV2 W E)
 
-/-! ## F1: finite labels, compact faces and traces -/
-
-/-- The residual faces are finitely many. -/
 theorem finite_residualFace_GTR : Finite Rw.slim.ResidualFace := by
   have := Rw.finite_slimEnd_GSAFE
   have : ∀ i, Finite (ModelBoundaryFace (Rw.zero.piece i)) := fun i =>
@@ -233,29 +184,23 @@ theorem finite_residualFace_GTR : Finite Rw.slim.ResidualFace := by
   unfold SlimPiecesV2.ResidualFace
   infer_instance
 
-/-- **F1** The labelled faces of the circle base are finitely many. -/
 theorem finite_circleFace_GTR : Finite Rw.CircleFace := by
   have := Rw.finite_residualFace_GTR
   have : Finite Rw.edge.EdgeBaseComponent := Finite.of_equiv _ Rw.edgeModels.componentEquiv
   exact Finite.of_equiv _ (CircleFaceLabel.equivSum_GTR _ _).symm
 
-/-- A neighbour face has a compact ambient image. -/
 theorem isCompact_neighbourSet_GTR : ∀ F : NeighbourFace Rw.zero Rw.cusp, IsCompact (neighbourSet F)
   | .inl F => (isCompact_modelBoundaryFace_GTR F.2).image (Rw.zero.piece F.1).continuous_map
   | .inr F => (isCompact_modelBoundaryFace_GTR F.2.1).image (Rw.cusp.piece F.1).continuous_map
 
-/-- A residual face is compact. -/
 theorem isCompact_residualSet_GTR : ∀ F : Rw.slim.ResidualFace, IsCompact (Rw.slim.residualSet F)
   | .inl F => Rw.isCompact_neighbourSet_GTR F.1
   | .inr e => Rw.slim.isCompact_endSet_GSAFE e.1
 
-/-- An actual base component of `C₂` is compact. -/
 theorem isCompact_edgeBaseComponent_GTR (C : Rw.edge.EdgeBaseComponent) : IsCompact C.1 :=
   Rw.edge.cbase_compact.of_isClosed_subset
     (ActualComponent.isClosed_GTR Rw.edge.cbase_compact.isClosed C) C.subset
 
-/-- The whole vertical face of a component is the whole component inside the circle region
-(`edge_region`). -/
 theorem wholeVertical_eq_GTR (C : Rw.edge.EdgeBaseComponent) :
     Rw.edge.wholeVertical C = Rw.edge.wholeComponent C ∩ Rw.circle.region := by
   ext x
@@ -274,7 +219,6 @@ theorem wholeVertical_eq_GTR (C : Rw.edge.EdgeBaseComponent) :
     subst this
     exact ⟨y', ⟨hyC, hyl'⟩, rfl⟩
 
-/-- **F1** Every labelled face of the circle base is compact. -/
 theorem isCompact_circleFaceSet_GTR :
     ∀ f : Rw.CircleFace, IsCompact (circleFaceSet Rw.slim Rw.edge f)
   | .horizontal F => Rw.isCompact_residualSet_GTR F
@@ -284,18 +228,14 @@ theorem isCompact_circleFaceSet_GTR :
     exact (Rw.edge.proper _ (Rw.isCompact_edgeBaseComponent_GTR C)).inter_right
       Rw.isClosed_region_GSAFE
 
-/-- **F1** Every base trace is compact. -/
 theorem isCompact_baseTrace_GTR (f : Rw.CircleFace) : IsCompact (Rw.baseTrace f) :=
   Rw.circle.cbase_compact.inter_right
     (Rw.circle.isClosed_setOf_fibre_subset_GTR (Rw.isCompact_circleFaceSet_GTR f).isClosed)
-
-/-! ## F2 at the set level -/
 
 theorem mem_cbase_of_mem_baseTrace_GTR {f : Rw.CircleFace} {c : Rw.circle.Base}
     (hc : c ∈ Rw.baseTrace f) : c ∈ Rw.circle.cbase :=
   hc.1
 
-/-- **F2** The vertical trace of a component is the rim base image of the component. -/
 theorem baseTrace_vertical_eq_GTR (C : Rw.edge.EdgeBaseComponent) :
     Rw.baseTrace (.vertical C) = Rw.junctions.rimBase '' C.1 := by
   ext c
@@ -319,25 +259,20 @@ theorem baseTrace_vertical_eq_GTR (C : Rw.edge.EdgeBaseComponent) :
       rintro _ ⟨y, ⟨hy, hyl⟩, rfl⟩
       exact ⟨y, ⟨hy ▸ hc₂, hyl⟩, rfl⟩
 
-/-- An endpoint lies in its own component. -/
 theorem mem_component_GTR (e : Rw.edge.EdgeEnd) : e.1 ∈ e.component.1 :=
   mem_connectedComponentIn (Rw.edge.frontier_cbase_subset e.2)
 
-/-- The rim base point of an endpoint lies on the vertical trace of its component. -/
 theorem rimBase_mem_baseTrace_vertical_GTR (e : Rw.edge.EdgeEnd) :
     Rw.junctions.rimBase e.1 ∈ Rw.baseTrace (.vertical e.component) := by
   rw [Rw.baseTrace_vertical_eq_GTR]
   exact ⟨e.1, Rw.mem_component_GTR e, rfl⟩
 
-/-- The rim base point of an endpoint lies on the trace of its registered horizontal face. -/
 theorem rimBase_mem_baseTrace_horizontal_GTR (e : Rw.edge.EdgeEnd) :
     Rw.junctions.rimBase e.1 ∈ Rw.baseTrace (.horizontal (Rw.junctions.horizontal e)) := by
   refine ⟨(Rw.rimBase_mem_baseTrace_vertical_GTR e).1, ?_⟩
   rw [← Rw.junctions.rim_fibre _ (Rw.edge.frontier_cbase_subset e.2)]
   exact (Rw.edge.rim_subset_disk_GSAFE _).trans (Rw.junctions.horizontal_disk e)
 
-/-- **F2 (HV registered)** A vertical and a horizontal trace meet exactly in the registered rim base
-points. -/
 theorem baseTrace_vertical_inter_horizontal_GTR (C : Rw.edge.EdgeBaseComponent)
     (F : Rw.slim.ResidualFace) :
     Rw.baseTrace (.vertical C) ∩ Rw.baseTrace (.horizontal F) =
@@ -367,7 +302,6 @@ theorem baseTrace_vertical_inter_horizontal_GTR (C : Rw.edge.EdgeBaseComponent)
   · rintro ⟨e, ⟨rfl, rfl⟩, rfl⟩
     exact ⟨Rw.rimBase_mem_baseTrace_vertical_GTR e, Rw.rimBase_mem_baseTrace_horizontal_GTR e⟩
 
-/-- **F2 (VV impossible)** Distinct components have disjoint vertical traces. -/
 theorem baseTrace_vertical_disjoint_GTR {C C' : Rw.edge.EdgeBaseComponent} (h : C ≠ C') :
     Disjoint (Rw.baseTrace (.vertical C)) (Rw.baseTrace (.vertical C')) := by
   refine Set.disjoint_left.2 fun c hc hc' => h ?_
@@ -378,10 +312,6 @@ theorem baseTrace_vertical_disjoint_GTR {C C' : Rw.edge.EdgeBaseComponent} (h : 
   subst this
   exact ActualComponent.eq_of_mem hyC hyC'
 
-/-! ## F2: `∂C₁ = ⋃ f, B f` -/
-
-/-- A base point of `C₁` whose fibre meets `∂M₂` is not an interior point of `C₁` (the tube over
-`int C₁` is open and lies in `M₂`). -/
 theorem notMem_interior_cbase_GTR {c : Rw.circle.Base} {x : W.Carrier}
     (hx : x ∈ Rw.circle.fibre c) (hxb : x ∈ Rw.slim.boundaryM2) :
     c ∉ interior Rw.circle.cbase := by
@@ -394,21 +324,17 @@ theorem notMem_interior_cbase_GTR {c : Rw.circle.Base} {x : W.Carrier}
   rw [← Rw.junctions.frontier_M2] at hxb
   exact hxb.2 hxi
 
-/-- A base point of `C₁` whose fibre meets `∂M₂` lies in `∂C₁`. -/
 theorem mem_frontier_cbase_of_fibre_GTR {c : Rw.circle.Base} (hc : c ∈ Rw.circle.cbase)
     {x : W.Carrier} (hx : x ∈ Rw.circle.fibre c) (hxb : x ∈ Rw.slim.boundaryM2) :
     c ∈ frontier Rw.circle.cbase :=
   ⟨subset_closure hc, Rw.notMem_interior_cbase_GTR hx hxb⟩
 
-/-- **F2** A horizontal trace lies in `∂C₁`. -/
 theorem baseTrace_horizontal_subset_frontier_GTR (F : Rw.slim.ResidualFace) :
     Rw.baseTrace (.horizontal F) ⊆ frontier Rw.circle.cbase := by
   rintro c ⟨hc, hsub⟩
   obtain ⟨x, hx⟩ := Rw.circle.fibre_nonempty_GSAFE c
   exact Rw.mem_frontier_cbase_of_fibre_GTR hc hx (mem_iUnion.2 ⟨F, hsub hx⟩)
 
-/-- **F2** A vertical trace lies in `∂C₁`: over an interior point the whole edge disk would be
-open-closed in its rim, but a whole disk is not its rim. -/
 theorem baseTrace_vertical_subset_frontier_GTR (C : Rw.edge.EdgeBaseComponent) :
     Rw.baseTrace (.vertical C) ⊆ frontier Rw.circle.cbase := by
   intro c hc
@@ -454,13 +380,11 @@ theorem baseTrace_vertical_subset_frontier_GTR (C : Rw.edge.EdgeBaseComponent) :
     exact hxr (hdiskV ⟨hxd, h hxd⟩)
   · exact h (Rw.edge.rim_subset_disk_GSAFE _ hr) hr
 
-/-- **F2** Every base trace lies in `∂C₁`. -/
 theorem baseTrace_subset_frontier_GTR :
     ∀ f : Rw.CircleFace, Rw.baseTrace f ⊆ frontier Rw.circle.cbase
   | .horizontal F => Rw.baseTrace_horizontal_subset_frontier_GTR F
   | .vertical C => Rw.baseTrace_vertical_subset_frontier_GTR C
 
-/-- A label of a `local_faces` triple at `c` has `c` on its trace. -/
 theorem mem_baseTrace_of_localFace_GTR {c : Rw.circle.Base} (hc : c ∈ frontier Rw.circle.cbase)
     {U : Set Rw.circle.Base} (hcU : c ∈ U) {f : Rw.CircleFace} {φ : Rw.circle.Base → ℝ}
     (hφ0 : φ c = 0)
@@ -472,7 +396,6 @@ theorem mem_baseTrace_of_localFace_GTR {c : Rw.circle.Base} (hc : c ∈ frontier
   rw [hφeq] at h
   exact ⟨h.2.1, h.2.2⟩
 
-/-- **F2** Every point of `∂C₁` lies on some base trace (`local_faces`). -/
 theorem exists_mem_baseTrace_GTR {c : Rw.circle.Base} (hc : c ∈ frontier Rw.circle.cbase) :
     ∃ f, c ∈ Rw.baseTrace f := by
   obtain ⟨U, hcU, L, φ, hL1, -, hφ, -, -⟩ := Rw.junctions.local_faces c hc
@@ -480,7 +403,6 @@ theorem exists_mem_baseTrace_GTR {c : Rw.circle.Base} (hc : c ∈ frontier Rw.ci
   obtain ⟨-, hf0, hfeq⟩ := hφ f hf
   exact ⟨f, Rw.mem_baseTrace_of_localFace_GTR hc hcU hf0 hfeq⟩
 
-/-- **F2** `∂C₁ = ⋃ f, B f`. -/
 theorem frontier_cbase_eq_iUnion_baseTrace_GTR :
     frontier Rw.circle.cbase = ⋃ f, Rw.baseTrace f := by
   apply Subset.antisymm
@@ -491,4 +413,4 @@ theorem frontier_cbase_eq_iUnion_baseTrace_GTR :
 
 end FC39RowsV2
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

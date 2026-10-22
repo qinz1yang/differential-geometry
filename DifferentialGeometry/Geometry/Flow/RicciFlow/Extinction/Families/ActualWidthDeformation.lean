@@ -7,7 +7,7 @@ open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+namespace DifferentialGeometry.RicciFlow.Extinction.Families
 
 open Surgery.Topology Width CurveShortening
 
@@ -267,5 +267,4 @@ theorem closed_component_incrementBound_of_rampFamilyDeformation (G : P.ClosedSl
   have hsmall : h < b - t := hh.2.trans_le (min_le_right _ _)
   exact hbound h ⟨hh.1, hh.2.trans_le (min_le_left _ _)⟩ (by linarith)
 
-
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+end DifferentialGeometry.RicciFlow.Extinction.Families

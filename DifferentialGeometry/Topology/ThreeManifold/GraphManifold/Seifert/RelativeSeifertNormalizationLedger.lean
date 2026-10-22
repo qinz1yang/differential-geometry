@@ -1,37 +1,16 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CutCapPortInjective
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TerminalUnionPrimeRegions
 
-/-!
-# The protected seam ledger of the relative normalisation
-
-Lane BR, tier R3 (design `handoffs/20261004-design-br-relative-normalisation.md` §1–3; review 20
-§2.2–2.4, §3.3). A protected seam is followed through the steps by exact equations, never by an
-isotopy. `CollarLedger κ σ σ'` says that the signed collar `σ'` of the new stage is related by
-`κ` to the old collar `σ` precomposed with a torus diffeomorphism `ψ` and a rescaling `s ↦ δ s`,
-`0 < δ ≤ 1`, at every point of `signedCollarSource`: `κ (σ (ψ t, δ s)) (σ' (t, s))`. For a surgery
-step `κ` is `coreTrack X c` (a core point with the old value whose core inclusion is the new value,
-the form of `CappedMixedRefinement.marked_collar`); for a move on the same manifold `κ` is `Eq`.
-Ledgers compose (`CollarLedger.trans`): relations compose, the diffeomorphisms compose and the
-scales multiply, so a finite sequence of per-step choices gives one exact composite equation (no
-minimum over future widths is ever taken).
-
-The invariant (Inc) of the design, π₁-injectivity of the protected seam tori at every basepoint,
-is transported along both kinds of steps: under a reparametrisation of the torus by a homeomorphism
-(`forall_injective_comp_homeomorph_iff`) and through a spherical cut-cap transition whose
-surgery region avoids the old torus, via X27's `cutCapPortInjective_iff`, when the new seam torus
-is the core image of the old one (`forall_injective_seamTorus_iff_of_coreTrack`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u v w
 
-namespace GC.Seifert.RelativeNormalization
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization
 
 structure CollarLedger {A : Type v} {B : Type w} (κ : A → B → Prop) (σ : Torus × ℝ → A)
     (σ' : Torus × ℝ → B) where
@@ -110,13 +89,13 @@ theorem forall_injective_comp_homeomorph_iff {Y : Type*} [TopologicalSpace Y] (f
   · intro h t₁
     obtain ⟨t₀, rfl⟩ := ψ.surjective t₁
     have h0 := h t₀
-    rw [GC.Topology.fundamentalGroup_map_comp, MonoidHom.coe_comp] at h0
+    rw [DifferentialGeometry.Topology.fundamentalGroup_map_comp, MonoidHom.coe_comp] at h0
     intro a b hab
     obtain ⟨a', rfl⟩ := (bijective_map_homeomorph ψ t₀).2 a
     obtain ⟨b', rfl⟩ := (bijective_map_homeomorph ψ t₀).2 b
     exact congrArg _ (h0 hab)
   · intro h t₀
-    rw [GC.Topology.fundamentalGroup_map_comp, MonoidHom.coe_comp]
+    rw [DifferentialGeometry.Topology.fundamentalGroup_map_comp, MonoidHom.coe_comp]
     exact (h (ψ t₀)).comp (bijective_map_homeomorph ψ t₀).1
 
 theorem forall_injective_seamTorus_iff_of_coreTrack {Q : ConnectedClosedOrientedManifold.{u} 3}
@@ -148,4 +127,4 @@ theorem forall_injective_seamTorus_iff_of_coreTrack {Q : ConnectedClosedOriented
     exact h.trans (hlift τ)
   rw [cutCapPortInjective_iff X G j havoid t₀, heq]
 
-end GC.Seifert.RelativeNormalization
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization

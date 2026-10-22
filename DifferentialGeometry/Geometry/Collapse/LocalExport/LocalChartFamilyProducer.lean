@@ -1,32 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamily
 import DifferentialGeometry.Geometry.Collapse.SimultaneousSlimFibreTypeReordered
 
-/-!
-# LC87 items 2–3: the producer of the local chart family on the reordered LPA04 tail
-
-`eventually_nonempty_localChartFamily`: with the standing data `σs, K ≥ 5, A` fixed first and then
-EXACTLY the parameter order of `eventually_simultaneous_slim_packets_with_models_reordered`
-(LPA04's order, master207A:30447–30547; order table in `build-logs/resume/state-F8-LPA3.md`), on ONE
-late tail of a sequence of closed oriented Riemannian three-manifolds there is ONE scale `ρ` with
-LC02's bounds and
-
-* a `LocalChartFamily` for `ρ` and this single assignment: the circle family (LPA03/LPA06), the slim
-  family with the LC85 packet and the LC81 product model at every slim centre (LFR20 at
-  `r = 1`, `v = v_*`, `𝒜`), the strong-edge family with ONE shared smoothing and an LC84 `EdgeChart`
-  (items 1–3) at every edge centre, and the stratum exhaustion; and
-* on the SAME tail and the SAME `ρ`, the tail's zero conjunct in its LPA05-input form (for every
-  radius function `r ∈ [Tρ, Vρ]` and every choice of zero witnesses there is a finite `r`-disjoint
-  selection whose tenth balls cover the zero stratum and whose LC31 cutoffs are as in LC80 as soon as
-  the witnesses satisfy their clauses at the selected centres).
-
-The proof re-chains `eventually_simultaneous_local_cover_with_edge_coordinates_reordered` (the last
-reordered tail that still carries the circle family and the zero conjunct) with LPA01's analytic data
-(`eventually_simultaneous_analytic_data`) and the per-centre producers `exists_slimChart_at_centre`,
-`exists_slimPacket_threshold`, `slimChart_model_embedding_threshold` (as in
-`eventually_simultaneous_slim_packets_with_models_reordered`) and, at the edge centres, the tail's
-collar block with `exists_physical_coarse_border_chart` (as in `exists_edgeCharts_of_strong_edge_family`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -37,7 +11,7 @@ open DifferentialGeometry.Topology.Ehresmann
 open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
-open GC.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
+open DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Topology
@@ -58,7 +32,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-- `140 √τ < ε²/20` with `ε < 1/100` forces `τ < 1/10⁴` (the coarse-border threshold). -/
 theorem lt_of_sqrt_budget_LC87 {ε τ : ℝ} (hε : 0 < ε) (hε1 : ε < 1 / 100) (hτ : 0 ≤ τ)
     (hθ : 140 * Real.sqrt τ < ε ^ 2 / 20) : τ < 1 / 10000 := by
   have hs0 : 0 ≤ Real.sqrt τ := Real.sqrt_nonneg τ
@@ -67,7 +40,6 @@ theorem lt_of_sqrt_budget_LC87 {ε τ : ℝ} (hε : 0 < ε) (hε1 : ε < 1 / 100
   have hsq : Real.sqrt τ ^ 2 = τ := Real.sq_sqrt hτ
   nlinarith
 
-/-- **Producer of the LC87 local chart family on the reordered tail.** See the module docstring. -/
 theorem eventually_nonempty_localChartFamily
     {σs : ℝ} (hσs : 0 < σs) (hσs1 : σs ≤ 1 / 100) (K : ℕ) (hK : 5 ≤ K) (A : ℝ → ℝ → ℝ)
     (hA : ∀ C v, 0 < C → 0 < v → v < 4 * Real.pi / 3 → 0 < A C v) :
@@ -183,7 +155,6 @@ theorem eventually_nonempty_localChartFamily
   refine ⟨a₀, b₁, ha₀, hb₁, fun σ hσ hσa hση hσa₀ Λ hΛ hΛΔ hΛ44 hlam hbudget hend => ?_⟩
   obtain ⟨w₀, hw₀, h⟩ := h σ hσ hσa hση hσa₀ Λ hΛ hΛΔ hΛ44 hlam hbudget hend
   refine ⟨w₀, hw₀, fun w hw hww hwc b hb hbs hbc hbb₁ hsource => ?_⟩
-  -- LPA01's `v_*` and `𝒜` for this `w`, fixed BEFORE `b₀`
   have hden : 1 < 2 * (1 + 2 * Λ⁻¹) ^ 3 := by
     have h := one_le_pow₀
       (show 1 ≤ 1 + 2 * Λ⁻¹ by linarith only [inv_pos.mpr hΛ]) (n := 3)
@@ -226,7 +197,6 @@ theorem eventually_nonempty_localChartFamily
   obtain ⟨_, _, _, hdata⟩ := han
   refine ⟨ρ, hρpos, hρb, ?_, hzero⟩
   have hβinv : 0 < (β 1)⁻¹ := inv_pos.mpr hβ1
-  -- the circle family (as in `eventually_nonempty_circleFamily`)
   have hcdata : ∀ j ∈ J, ∃ c : (letI := (mX i).rescale (ρ j)⁻¹ (inv_pos.mpr (hρpos j));
       CircleChart 𝓘(ℝ, E3) (X i)), ∃ ζc : X i → ℝ,
       (letI := (mX i).rescale (ρ j)⁻¹ (inv_pos.mpr (hρpos j));
@@ -280,7 +250,6 @@ theorem eventually_nonempty_localChartFamily
           refine ⟨hj, ball_subset_ball ?_ ((hcc j hj).2.2.2.2 hx)⟩
           linarith only [hρpos j]
         exact_mod_cast Set.ncard_le_ncard hsub (hJfin.subset inter_subset_left) }
-  -- the slim centres (as in `eventually_simultaneous_slim_packets_with_models_reordered`)
   have hscent : ∀ j ∈ Js,
       Nonempty (SlimCentre (X i) (g i) (hmetric i) ρ hρpos (β 1) Δ σs K j) := by
     intro j hj
@@ -356,7 +325,6 @@ theorem eventually_nonempty_localChartFamily
     obtain ⟨Mod⟩ := hM
     exact ⟨@SlimCentre.mk (X i) (mX i) _ _ _ (g i) (hmetric i) ρ hρpos (β 1) Δ σs K j Z mZ z hD αs
       P Mod⟩
-  -- the edge charts (as in `exists_edgeCharts_of_strong_edge_family`)
   obtain ⟨F, hF0, hFL, hF⟩ := hcollar
   have hecent : ∀ j ∈ Je,
       let A : Set (X i) := closure

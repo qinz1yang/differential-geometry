@@ -13,10 +13,6 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]
   [IsManifold 𝓘(ℝ, E) ∞ M] [T3Space M]
 
-/-- The original and alternative actual Morrey disks yield equal patch area
-by their two minimizations. A separate synchronized filling retains that area
-and its literal local reparameterization to the alternative disk. Its actual
-pasted seam has zero conormal sum in the same metric and exterior. -/
 theorem IMS03Embeddedness.ConsumerAudit.actual_distinct_morrey_filling_has_no_regular_fold
     (U : TopologicalSpace.Opens M)
     {g : SmoothRiemannianMetric 𝓘(ℝ, E) U} {γ : freeLoop U} {u : C(closedDisk, U)}

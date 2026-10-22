@@ -2,23 +2,6 @@ import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
 import Mathlib.Topology.Algebra.Support
 
-/-!
-# EDP01 kernel on a manifold: the blend `s = (1 − χ)ρ + χz` varies slowly
-
-Frozen blueprint master207B, EDP01 (`lem:fibration-actual-adjusted-scale-derivative`, B:6666–6746):
-"The actual blend is `s = (1−χ)ρ + χz_ρ`. … The product rule bounds its derivative by
-`(1 + K₂ + K₁K₃)Λ`. Outside the closed support `s = ρ`." The normed-space form is
-`EdgeDisk.adjustedScale_slow` (AdjustedScale.lean); here the same statement on a manifold `M`, with
-the derivative `mvfderiv` applied to tangent vectors and an arbitrary pointwise size `n_x(v)` of
-tangent vectors (for a Riemannian metric `n_x(v) = √g_x(v, v)`):
-
-* `mvfderiv_blend_apply_GAFS`: `ds(v) = (1 − χ)dρ(v) + χ dz(v) + (z − ρ) dχ(v)`;
-* `adjustedScale_slow_mfd_GAFS`: if `|dρ(v)| ≤ Λn(v)`, `0 ≤ χ ≤ 1`, and on the closed support of `χ`
-  the functions `z, χ` are differentiable with `|z − ρ| ≤ K₁Λρ`, `|dz(v)| ≤ K₂Λn(v)` and
-  `|dχ(v)| ≤ (K₃/ρ)n(v)`, then `s` is differentiable everywhere, `|s − ρ| ≤ K₁Λρ` and
-  `|ds(v)| ≤ (1 + K₂ + K₁K₃)Λn(v)`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -31,8 +14,6 @@ namespace DifferentialGeometry.Geometry.Collapse.EdgeDisk
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {Hm : Type*} [TopologicalSpace Hm]
   {I : ModelWithCorners ℝ E Hm} {M : Type*} [TopologicalSpace M] [ChartedSpace Hm M]
 
-/-- The derivative of the blend `s = (1 − χ)ρ + χz` at a point where `ρ, z, χ` are differentiable:
-`ds(v) = (1 − χ)dρ(v) + χ dz(v) + (z − ρ) dχ(v)`. -/
 theorem mvfderiv_blend_apply_GAFS {ρ z χ : M → ℝ} {x : M}
     (hρ : MDifferentiableAt I 𝓘(ℝ, ℝ) ρ x) (hz : MDifferentiableAt I 𝓘(ℝ, ℝ) z x)
     (hχ : MDifferentiableAt I 𝓘(ℝ, ℝ) χ x) (v : TangentSpace I x) :
@@ -50,11 +31,6 @@ theorem mvfderiv_blend_apply_GAFS {ρ z χ : M → ℝ} {x : M}
   simp only [add_apply, smul_apply, sub_apply, zero_apply, smul_eq_mul]
   ring
 
-/-- **EDP01 kernel (SD) on a manifold.** Let `ρ > 0` be differentiable with `|dρ(v)| ≤ Λn(v)`
-(`0 ≤ Λ`) and `0 ≤ χ ≤ 1`. If at every point of the closed support of `χ` the functions `z, χ`
-are differentiable with `|z − ρ| ≤ K₁Λρ`, `|dz(v)| ≤ K₂Λn(v)` and `|dχ(v)| ≤ (K₃/ρ)n(v)`, then
-`s = (1 − χ)ρ + χz` is differentiable everywhere with `|s − ρ| ≤ K₁Λρ` and
-`|ds(v)| ≤ (1 + K₂ + K₁K₃)Λn(v)`. -/
 theorem adjustedScale_slow_mfd_GAFS (n : ∀ x : M, TangentSpace I x → ℝ) {ρ z χ : M → ℝ}
     {Λ K₁ K₂ K₃ : ℝ} (hΛ : 0 ≤ Λ) (hK₁ : 0 ≤ K₁) (hK : 0 ≤ K₂ + K₁ * K₃)
     (hρ : ∀ x, MDifferentiableAt I 𝓘(ℝ, ℝ) ρ x) (hρpos : ∀ x, 0 < ρ x)

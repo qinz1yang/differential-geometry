@@ -29,7 +29,6 @@ def frameExtends {k N : ℕ} (F : EuclideanSpace ℝ (Fin 2) → Fin k → Eucli
     (∀ z ∈ Metric.closedBall (0 : EuclideanSpace ℝ (Fin 2)) 1, LinearIndependent ℝ (G z)) ∧
     ∀ z ∈ Metric.sphere (0 : EuclideanSpace ℝ (Fin 2)) 1, G z = F z
 
-
 theorem frameExtends_of_homotopy {k N : ℕ}
     (H : ℝ → EuclideanSpace ℝ (Fin 2) → Fin k → EuclideanSpace ℝ (Fin N))
     (hH : ContinuousOn (fun p : ℝ × EuclideanSpace ℝ (Fin 2) => H p.1 p.2)
@@ -123,7 +122,6 @@ theorem frameExtends_of_homotopy {k N : ℕ}
     norm_num
     exact h1 z hz
 
-
 theorem exists_smooth_frame_near {k N : ℕ}
     (F : EuclideanSpace ℝ (Fin 2) → Fin k → EuclideanSpace ℝ (Fin N))
     (hF : ContinuousOn F (Metric.sphere 0 1))
@@ -160,7 +158,6 @@ theorem exists_smooth_frame_near {k N : ℕ}
     convex_ball (F z) δ (hg z hz) (Metric.mem_ball_self hδ) (by linarith [ht.2]) ht.1
       (by ring)
   exact hδO (Metric.mem_thickening_iff.mpr ⟨F z, ⟨z, hz, rfl⟩, hmem⟩)
-
 
 theorem exists_vector_notMem_span {k N : ℕ} (hkN : k + 2 ≤ N)
     (F : EuclideanSpace ℝ (Fin 2) → Fin k → EuclideanSpace ℝ (Fin N)) (hF : ContDiff ℝ 1 F) :
@@ -217,7 +214,6 @@ theorem exists_vector_notMem_span {k N : ℕ} (hkN : k + 2 ≤ N)
   simp only [hgdef]
   rw [← hzθ]
   exact hc
-
 
 theorem frameExtends_cons {k N : ℕ}
     (hind : ∀ G : EuclideanSpace ℝ (Fin 2) → Fin k → EuclideanSpace ℝ (Fin N),
@@ -387,7 +383,6 @@ theorem frameExtends_cons {k N : ℕ}
   · simp [H, he0 z hz]
   · simp [H]
 
-
 theorem exists_frame_extension {k N : ℕ} (hkN : k + 2 ≤ N)
     (F : EuclideanSpace ℝ (Fin 2) → Fin k → EuclideanSpace ℝ (Fin N))
     (hF : ContinuousOn F (Metric.sphere 0 1))
@@ -474,7 +469,6 @@ theorem exists_frame_extension {k N : ℕ} (hkN : k + 2 ≤ N)
       · intro z _
         simp
     exact hextF
-
 
 end DifferentialGeometry.Topology
 end

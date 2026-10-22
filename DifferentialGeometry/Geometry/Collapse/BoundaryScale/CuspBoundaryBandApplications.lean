@@ -1,27 +1,16 @@
 import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspBoundaryBandUpperDistance
 
-/-!
-# Consumer of the boundary-band upper distance: small flat ellipsoids lie in metric balls
-
-`CuspEmbedding.image_subset_ball_flat` (upper inclusion of statement V.2, `e(E_{r/λ₊}) ⊆ B_g(q, r)`
-with `λ₊ = √(1 + δ)`): the image of the flat ellipsoid
-`{(t', z') : (z - z')² + d_q(t, t')² < (r / √(1 + δ))²}` of the cusp domain around `p = (t, z)`
-lies in the open `g`-ball of radius `r > 0` around `e p`, for every height `z ≥ 0` (boundary
-centres included).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-open Set DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic GC.Endpoint
+open Set DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ENNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 universe u
 
-/-- The image of a small flat ellipsoid of the cusp domain lies in the `g`-ball of radius `r`. -/
 theorem CuspEmbedding.image_subset_ball_flat {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {δ : ℝ} {X : Set W.Carrier}
     (e : CuspEmbedding W g K δ X) (hδ : -1 < δ) {p : CuspHalfSpace} (hp : p ∈ cuspDomain)

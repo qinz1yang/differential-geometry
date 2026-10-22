@@ -16,7 +16,6 @@ open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
-
 noncomputable section
 
 open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle MeasureTheory
@@ -30,11 +29,11 @@ namespace TensorSpectral
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.L2
 
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.Analysis.Sobolev
+open DifferentialGeometry.RicciFlow DifferentialGeometry.Analysis.Sobolev
     DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
 open DifferentialGeometry.Analysis.Spectral.DeTurck
-open DifferentialGeometry.PDE.DeTurck.RicciLinearization
+open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -80,7 +79,6 @@ private lemma riemannianFiberNormSq_smul_value (g : SmoothRiemannianMetric I M) 
   ring
 
 end NormedScalarHelpers
-
 
 theorem riemannianFiberNormSq_iteratedCovGrad_ricciOrderZeroBackgroundRCommCoeffDiff_gridWindow_le
     (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
@@ -269,7 +267,6 @@ theorem riemannianFiberNormSq_iteratedCovGrad_ricciOrderZeroBackgroundRCommCoeff
         rw [Finset.sum_congr rfl fun u _ => hstep u, ← Finset.sum_mul]
         ring
 
-
 private lemma sharpGradKoszul_double_pair_bound
     {a1 a2 a3 a4 b1 b2 b3 b4 z12 z34 : ℝ}
     (h1 : a1 ≤ b1) (h2 : a2 ≤ b2) (h3 : a3 ≤ b3) (h4 : a4 ≤ b4)
@@ -284,7 +281,6 @@ private lemma sharpGradKoszul_double_pair_bound
     (mul_le_mul_of_nonneg_left
       (le_trans h34 (add_le_add
         (mul_le_mul_of_nonneg_left h3 htwo) (mul_le_mul_of_nonneg_left h4 htwo))) htwo)
-
 
 private lemma sharpGradKoszul_grid_convolution_bound
     (i : ℕ) (b c1 c2 p q : ℕ → ℝ)
@@ -338,7 +334,6 @@ private lemma sharpGradKoszul_grid_convolution_bound
         exact Combinatorics.boundedFactorGridWindow_mono b hb (le_refl _) (by omega)
     _ = c1 u * (c2 w * Combinatorics.windowPairCellCount (u + 1) (w + 3)) *
           Combinatorics.boundedFactorGridWindow b (i + 1) (i + 3) := by ring
-
 
 private lemma sharpGradKoszul_four_weight_norm_bound
     (g₀ : SmoothRiemannianMetric I M) (w : ℕ) (x : M)
@@ -438,7 +433,6 @@ private lemma sharpGradKoszul_four_weight_norm_bound
           exact riemannianFiberNormSq_add_le (I := I) (M := M) g₀ 0 (4 + w) x _ _
         exact sharpGradKoszul_double_pair_bound hA1 hA2 hA3 hA4 hx12 hx34
     _ = fr ^ 2 * (4 * c1 + 4 * c2 + 4 * c3 + 4 * c4) * W := by ring
-
 
 theorem ricciCovariantTermSharpGradKoszulResidualField_metric_difference_jet_norm_sq_le_gridWindow
     (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
@@ -576,8 +570,6 @@ theorem ricciCovariantTermSharpGradKoszulResidualField_metric_difference_jet_nor
             ∑ w ∈ Finset.range (i + 1 - u),
               CX w * Combinatorics.windowPairCellCount (u + 1) (w + 3))) *
           Combinatorics.boundedFactorGridWindow b (i + 1) (i + 3) := by ring
-
-
 
 theorem
     ricciContractionRemainderField_metric_difference_jet_norm_sq_le_gridWindow
@@ -860,7 +852,6 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M]
     funext i
     exact congrArg m (Equiv.swap_apply_self (0 : Fin 2) 1 i)]
   exact Tensor0SSpace.ofModel_toModel D
-
 
 theorem backgroundRicciCommutatorDiffDecompositionRemainderField_input_symm_jet_norm_sq_le_gridWindow
     (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
@@ -1198,7 +1189,7 @@ private lemma qCommContractionWeights_unitModel_eq_kernel (P : SmoothCcTensor g�
       (koszulConnectionDifferenceContractionWeight (I := I) (M := M) g₀ g₁ sigmaQ1 P) x
       ![(v0 : E), (v1 : E), (p : E), (q : E)] =
       ∑ e : Fin (Module.finrank ℝ E),
-        g₀.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x q p)
+        g₀.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x q p)
             (smoothOrthoFrame (I := I) g₀ x e x) *
           unitModel (I := I) (M := M) g₀ 3 (koszulCovecCc (I := I) g₀ P) x
             ![(v1 : E),
@@ -1257,7 +1248,7 @@ private lemma qCommContractionWeights_unitModel_eq_kernel (P : SmoothCcTensor g�
       (koszulConnectionDifferenceContractionWeight (I := I) (M := M) g₀ g₁ sigmaQ2 P) x
       ![(v0 : E), (v1 : E), (p : E), (q : E)] =
       ∑ e : Fin (Module.finrank ℝ E),
-        g₀.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x q v0)
+        g₀.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x q v0)
             (smoothOrthoFrame (I := I) g₀ x e x) *
           unitModel (I := I) (M := M) g₀ 3 (koszulCovecCc (I := I) g₀ P) x
             ![(v1 : E),
@@ -1313,57 +1304,57 @@ private lemma qCommContractionWeights_unitModel_eq_kernel (P : SmoothCcTensor g�
       Matrix.cons_val_two, Matrix.tail_cons] at h12
     exact h12
   have hexp : ∀ r s : TangentSpace I x,
-      ((PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x r s : TangentSpace I x) : E) =
+      ((RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x r s : TangentSpace I x) : E) =
         ∑ e : Fin (Module.finrank ℝ E),
-          g₀.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x r s)
+          g₀.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x r s)
             (smoothOrthoFrame (I := I) g₀ x e x) •
           ((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E) := by
     intro r s
     rw [show (∑ e : Fin (Module.finrank ℝ E),
-        g₀.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x r s)
+        g₀.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x r s)
           (smoothOrthoFrame (I := I) g₀ x e x) •
         ((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E)) =
         ((∑ e : Fin (Module.finrank ℝ E),
-          g₀.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x r s)
+          g₀.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x r s)
             (smoothOrthoFrame (I := I) g₀ x e x) •
           smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E) from rfl]
     conv_lhs => rw [orthoFrame_expansion_at_center (I := I) (M := M) g₀ x
-      (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x r s)]
-  have hT1 : g₁.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
-        (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x q p) v0) v1 =
+      (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x r s)]
+  have hT1 : g₁.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
+        (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x q p) v0) v1 =
       ∑ e : Fin (Module.finrank ℝ E),
-        g₀.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x q p)
+        g₀.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x q p)
             (smoothOrthoFrame (I := I) g₀ x e x) *
           unitModel (I := I) (M := M) g₀ 3 (koszulCovecCc (I := I) g₀ P) x
             ![(v1 : E),
               ((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E),
               (v0 : E)] := by
     rw [← koszulCovecCc_unitModel_eq_connectionDifference_g1_inner (I := I) (M := M) g₀ g₁ P htie x
-      (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x q p) v0 v1]
+      (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x q p) v0 v1]
     conv_lhs => rw [hexp q p]
     exact toModel_vec3_slot1_sum_smul (E := E) x
       (unitModel (I := I) (M := M) g₀ 3 (koszulCovecCc (I := I) g₀ P) x)
       (Module.finrank ℝ E)
-      (fun e => g₀.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x q p)
+      (fun e => g₀.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x q p)
         (smoothOrthoFrame (I := I) g₀ x e x))
       (fun e => ((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E))
       ((v1 : TangentSpace I x) : E) ((v0 : TangentSpace I x) : E)
-  have hT2 : g₁.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
-        (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x q v0) p) v1 =
+  have hT2 : g₁.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
+        (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x q v0) p) v1 =
       ∑ e : Fin (Module.finrank ℝ E),
-        g₀.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x q v0)
+        g₀.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x q v0)
             (smoothOrthoFrame (I := I) g₀ x e x) *
           unitModel (I := I) (M := M) g₀ 3 (koszulCovecCc (I := I) g₀ P) x
             ![(v1 : E),
               ((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E),
               (p : E)] := by
     rw [← koszulCovecCc_unitModel_eq_connectionDifference_g1_inner (I := I) (M := M) g₀ g₁ P htie x
-      (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x q v0) p v1]
+      (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x q v0) p v1]
     conv_lhs => rw [hexp q v0]
     exact toModel_vec3_slot1_sum_smul (E := E) x
       (unitModel (I := I) (M := M) g₀ 3 (koszulCovecCc (I := I) g₀ P) x)
       (Module.finrank ℝ E)
-      (fun e => g₀.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x q v0)
+      (fun e => g₀.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x q v0)
         (smoothOrthoFrame (I := I) g₀ x e x))
       (fun e => ((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E))
       ((v1 : TangentSpace I x) : E) ((p : TangentSpace I x) : E)
@@ -1640,7 +1631,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-
 theorem ricciOrderZeroAACommCoeffField_input_symm_jet_norm_sq_le_gridWindow
     (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ C : ℕ → ℝ, (∀ i, 0 ≤ C i) ∧
@@ -1799,7 +1789,6 @@ theorem ricciOrderZeroAACommCoeffField_input_symm_jet_norm_sq_le_gridWindow
               (∑ l ∈ Finset.range (i + 1), SW l))) * W := by ring
 
 end NormedAACommInputSymmetrization
-
 
 open DifferentialGeometry.Integral.DivergenceTheorem
 
@@ -2130,7 +2119,6 @@ private theorem exists_riemannianFiberNormSq_iteratedCovGrad_decompositionKernel
   have hgrid_nn : 0 ≤ Combinatorics.boundedFactorGridWindow b (i + 2) (i + 3) :=
     Combinatorics.boundedFactorGridWindow_nonneg b hb_nn _ _
   exact quarter_four_term_bound h1 h2 h3 h4 hs1 hs2 hs3 hgrid_nn (hC4_nn i)
-
 
 theorem decompositionKernelContractionField_input_symm_jet_norm_sq_le_gridWindow
     (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :

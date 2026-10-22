@@ -8,7 +8,6 @@ open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
-
 open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
@@ -84,7 +83,6 @@ def fixedCoeffDiffOp (g : SmoothRiemannianMetric I M)
     riemannianFiberNormSq_op_le := fun p r W x =>
       (Classical.choose_spec
         (exists_jet_bound_of_normalForm (I := I) (M := M) g op p r (hNF p r))).2 W x }
-
 
 omit [NeZero (Module.finrank ℝ E)] [CompleteSpace E] in
 theorem fixedCoeffDiffOp_iteratedCovGrad_singleSum_le (g : SmoothRiemannianMetric I M)

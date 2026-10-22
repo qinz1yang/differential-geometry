@@ -1,28 +1,6 @@
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.BandProduct
 import DifferentialGeometry.Geometry.Exponential.FiniteMetric.RadialLength
 
-/-!
-# Quantitative S-PATCH and the SAME outward field for LFR23 → LFR24 (disposition D4)
-
-Package CM-S (finite soul), lane CMS-T; thin corollaries of lane CMS-H's accepted modules
-`FiniteSoul/{OutwardPatch, HittingTime, BandProduct}.lean`. Blueprint master207A LFR23
-(A:26745–26806: "the negative of any inward direction has pairing less than `−7/8` with all the
-others … a smooth outward field on a neighborhood of this closed band, with norm less than two and
-pairing less than `−3/4` with EVERY inward direction") and LFR24 (A:26900–26905:
-`dF(V) > 3/4 − 2ε > 1/2` for LFR23's SAME field).
-
-* `exists_outward_field_seven_eighths`: unit vectors with pairing `< −7/8` against every minimizing
-  direction on a closed set `A` ⇒ ONE smooth field, `|V| < 2` everywhere, pairing `< −3/4`
-  against every minimizing direction on an open `O ⊇ A`.
-* `exists_outward_field_margin_of_isCompact`: the general compact-band version, strict pairing
-  `< 0` ⇒ a uniform positive margin on an open neighbourhood.
-* `exists_endpoint_band_field`: the LFR23 package for the SAME field: `V`, its complete flow,
-  the rate `3/4` of `d_S` along it, the continuous and UNIQUE hitting time, the projection to a
-  level, the band product `{d_S = c} × [a, b] ≃ₜ {a ≤ d_S ≤ b}` and its coordinate identities.
-* `lt_inner_of_outward_field`, `one_half_lt_inner_of_outward_field`: LFR24's
-  `dh(V) > 3/4 − 2ε > 1/2` from `|V| < 2`, `g(V, u) < −3/4`, `|∇h + u| < ε`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -42,8 +20,6 @@ attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddC
 variable {r : ℕ∞}
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] in
-/-- **LFR24's derivative bound** at one point: if `|V| < 2`, `g(V, u) < −3/4` and
-`|w + u| < ε`, then `g(w, V) > 3/4 − 2ε` (`w = ∇h`, `u` a minimizing direction). -/
 theorem lt_inner_of_outward_field {n : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) (x : M) {V u w : E}
     {ε : ℝ} (hε : 0 ≤ ε) (hV : g.inner x V V < 2 ^ 2) (hVu : g.inner x V u < -(3 / 4))
@@ -83,7 +59,6 @@ theorem lt_inner_of_outward_field {n : ℕ∞ω}
   nlinarith
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] in
-/-- **LFR24, `dh(V) > 1/2`**: for `ε ≤ 1/8`. -/
 theorem one_half_lt_inner_of_outward_field {n : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) (x : M) {V u w : E}
     {ε : ℝ} (hε : 0 ≤ ε) (hε8 : ε ≤ 1 / 8) (hV : g.inner x V V < 2 ^ 2)
@@ -96,9 +71,6 @@ section Binding
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
 
-/-- **Quantitative S-PATCH (D4)**: unit vectors with pairing `< −7/8` against every minimizing
-direction to `S` on a closed set `A` give ONE smooth field with `|V| < 2` everywhere and pairing
-`< −3/4` against EVERY minimizing direction on an open neighbourhood of `A`. -/
 theorem exists_outward_field_seven_eighths [SigmaCompactSpace M] [CompleteSpace M]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -115,9 +87,6 @@ theorem exists_outward_field_seven_eighths [SigmaCompactSpace M] [CompleteSpace 
     (fun x hx => by rw [hwunit x hx]; norm_num)
     (fun x hx u hu => (hwout x hx u hu).trans (by norm_num))
 
-/-- **S-PATCH with a uniform margin on a compact band**: unit vectors with strict pairing `< 0`
-against every minimizing direction on a compact `K` give one smooth field with `|V| < 2` and a
-uniform pairing `< −c`, `c > 0`, on an open neighbourhood of `K`. -/
 theorem exists_outward_field_margin_of_isCompact [SigmaCompactSpace M] [CompleteSpace M]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -150,13 +119,6 @@ theorem exists_outward_field_margin_of_isCompact [SigmaCompactSpace M] [Complete
       have := hc'K x hx u hu
       linarith)
 
-/-- **The SAME outward field for LFR23 → LFR24 (D4).** From unit vectors with pairing `< −7/8`
-against every minimizing direction to `S` on a closed `A ⊇ {a ≤ d_S ≤ b}`, `a > 0`: one smooth
-field `V`, `|V| < 2`, pairing `< −3/4` on an open `O ⊇ A`; its complete flow `Φ`; the rate `3/4`
-of `d_S` along orbit segments in `O ∖ S`; the continuous hitting time of every level of the band,
-UNIQUE among crossing times whose orbit segment stays in `O ∖ S`; the projection
-`y ↦ Φ_{τ(y, c)} y` to the level `c`; and `{d_S = c} × [a, b] ≃ₜ {a ≤ d_S ≤ b}` with both maps and
-the coordinate identities. -/
 theorem exists_endpoint_band_field [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M]
     [CompleteSpace M]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
@@ -214,9 +176,6 @@ theorem exists_endpoint_band_field [NeZero (Module.finrank ℝ E)] [SigmaCompact
         (continuous_infDist_pt S) hUo hκ hbandU hrate hx hs htU hts⟩,
     e, he1, he2, he3, he4, he5⟩
 
-/-- **Consumer (LFR23 → LFR24).** The field of `exists_endpoint_band_field` satisfies LFR24's
-`dh(V) > 1/2` on `O` for every vector `w` (a gradient) within `ε ≤ 1/8` of minus a minimizing
-direction. -/
 theorem exists_endpoint_band_field_dh [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M]
     [CompleteSpace M]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))

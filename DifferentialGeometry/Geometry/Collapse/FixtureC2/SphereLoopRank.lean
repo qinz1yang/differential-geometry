@@ -3,22 +3,12 @@ import DifferentialGeometry.Geometry.Collapse.MetricRank.ThinOnlyRank
 import DifferentialGeometry.Geometry.Collapse.MetricRank.RankAdapters
 import DifferentialGeometry.Geometry.Collapse.FixtureC2.SphereLoopNoEdge
 
-/-!
-# Splitting rank exactly one on the long sphere loop (S-FIXTURE-C2b, K2, G2 file 5)
-
-At the constant scale `R` (`R ≥ 200 (D₀ + 1)`, `D₀` the diameter of the unit sphere) every point of
-the sphere loop of length `ℓ ≥ 8 R / β₁` has `scaledSplittingRank = 1`: the thin product
-approximation of `SphereLoopKL` (at `δ = β₁ / 2`, factor of diameter `D₀ / R`) and
-`scaledSplittingRank_eq_one_of_thin_line_only_SMR`. Hence the one-stratum is everything and the
-other three strata are empty.
--/
-
 set_option autoImplicit false
 noncomputable section
 open Bundle Manifold Set Metric
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Collapse
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 open scoped Manifold ContDiff
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
@@ -36,7 +26,6 @@ section Rank
 
 variable (ℓ : LoopLen_FXC2) {R : ℝ} (hR : 0 < R) {β : ℕ → ℝ} {D0 : ℝ}
 
-/-- **Rank exactly one at every point** of the long sphere loop at the constant scale `R`. -/
 theorem loopRank_eq_one_FXC2 (hD0 : ∀ s s' : S2, sphereDist_FXC2 s s' ≤ D0) (hβ1 : 0 < β 1)
     (hβ1' : β 1 < 1) (hβ2 : β 2 ≤ 3 / 20) (hβ3 : β 3 ≤ 3 / 20)
     (hthin : β 1 / 2 + D0 / R ≤ 1 / 100) (hℓ : 8 * R / β 1 ≤ ℓ.1) (p : LoopC_FXC2 ℓ) :
@@ -65,8 +54,6 @@ theorem loopStratum_ne_one_empty_FXC2 (hD0 : ∀ s s' : S2, sphereDist_FXC2 s s'
   rw [loopRank_eq_one_FXC2 ℓ hR hD0 hβ1 hβ1' hβ2 hβ3 hthin hℓ p] at hp
   exact hp.symm
 
-/-- **The long sphere loop has no strong edge point** at the constant scale `R`
-(`b + s ≤ 1/100`, `1 ≤ Δ`). -/
 theorem loopNotEdge_FXC2 (hD0 : ∀ s s' : S2, sphereDist_FXC2 s s' ≤ D0) (hβ1 : 0 < β 1)
     (hβ1' : β 1 < 1) (hthin : β 1 / 2 + D0 / R ≤ 1 / 100) (hℓ : 8 * R / β 1 ≤ ℓ.1)
     {Δ b s : ℝ} (hΔ : 1 ≤ Δ) (hbs : b + s ≤ 1 / 100) (p : LoopC_FXC2 ℓ) :
@@ -81,8 +68,6 @@ theorem loopNotEdge_FXC2 (hD0 : ∀ s s' : S2, sphereDist_FXC2 s s' ≤ D0) (hβ
     ((loopMS3_FXC2 ℓ).rescale R⁻¹ (inv_pos.mpr hR)) p Δ b s (β 1 / 2) (D0 / R) hΔ hbs hthin
     (loopKL_exists_FXC2 ℓ hR hδ hδ1 hℓ' hD0 p)
 
-/-- The thin approximation at the register tolerance `β 1` itself (the shape of
-`SlimFamily.covers` and `EdgeFamily.covers_nonslim`): a factor of diameter `< 1000 Δ`. -/
 theorem loopSlimFactor_FXC2 (hD0 : ∀ s s' : S2, sphereDist_FXC2 s s' ≤ D0) (hβ1 : 0 < β 1)
     (hβ1' : β 1 < 1) (hthin : β 1 / 2 + D0 / R ≤ 1 / 100) (hℓ : 8 * R / β 1 ≤ ℓ.1) {Δ : ℝ}
     (hΔ : 1 ≤ Δ) (p : LoopC_FXC2 ℓ) :

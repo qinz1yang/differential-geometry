@@ -1,24 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.RescaledLimits.LowDimensionalLimit
 import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottConvergence
 
-/-!
-# LC08: the uniform metric model contract
-
-Blueprint 207A, LC08 (`thm:collapse-uniform-model`, A:20217). For every `0 < σ < 1` there are
-`0 < w₀ < c₃ = 4π/3` and `L₀ ≥ 4` such that every complete Riemannian three-manifold `(M, g, p)`
-and every `ρ > 0` with a volume level `0 < w < w₀` attained at a radius `r ≤ 2ρ` and with
-`sec_g ≥ -(L₀ ρ)⁻²` on `B(p, L₀ ρ)` admit an actual pointed Kleiner–Lott `σ`-approximation from
-`(M, ρ⁻² g, p)` to a complete proper geodesic space with nonnegative four-point comparison and
-Hausdorff dimension at most two. The constants do not depend on `M, g, p, ρ, w, r`.
-
-The proof is the blueprint's: a failure for some `σ` gives counterexamples with `L₀ = n + 4` and
-`w₀ ≤ 1/(n+1)`; LC07 (`exists_rescaled_pointed_limit_dimH_le_two`) gives a subsequential pointed
-limit of dimension at most two, and MC11 (`PointedGHConverges.eventually_kleinerLott_approx`)
-gives actual `σ`-approximations to it at late indices, contradicting the choice.
-
-The blueprint asks for the FIRST volume scale `r_p(w)`; any attained radius suffices.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -27,7 +9,7 @@ open Set Metric Filter
 open scoped Manifold ContDiff ENNReal Topology
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Comparison.Toponogov
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -36,7 +18,6 @@ universe u
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-/-- **LC08**, the uniform metric model contract. -/
 theorem exists_uniform_metric_model (hdim : Module.finrank ℝ E = 3) {σ : ℝ} (hσ : 0 < σ)
     (hσ1 : σ < 1) :
     ∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < 4 * Real.pi / 3 ∧ ∃ L₀ : ℝ, 4 ≤ L₀ ∧

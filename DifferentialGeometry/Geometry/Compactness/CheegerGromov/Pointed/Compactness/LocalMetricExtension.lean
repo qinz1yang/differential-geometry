@@ -1,10 +1,10 @@
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Quotient.MetricConvergence
 import DifferentialGeometry.Geometry.Metric.Convergence.Restriction
-
 import DifferentialGeometry.Geometry.Metric.Distance.LocalCompletion
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.MetricLocality
 import DifferentialGeometry.Geometry.Measure.BallMetricLocality
 import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.InjectivityRadius.Local
+
 set_option autoImplicit false
 noncomputable section
 
@@ -113,7 +113,6 @@ theorem exists_finite_pointed_metric_convergence_of_local_metric_agreement
     rw [he] at hc
     exact hc
 
-
 open _root_.Manifold
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Integral.Measure
@@ -137,7 +136,7 @@ private theorem exists_uniform_injectivity_of_complete_metric_extension
           ∀ x ∈ riemannianClosedBallOf P.metric P.basepoint r,
             HasInjRadiusAt { P with metric := g' } x (iota * a) := by
   obtain ⟨iota, hiota, hinj⟩ :=
-    PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.local_metric_injectivity
+    DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.local_metric_injectivity
       (I := I) hκ
   refine ⟨iota, hiota, ?_⟩
   intro P g' U hcomplete hU r a R C hr ha hra hac hRU hsame hmono hcurv hvol x hx
@@ -172,7 +171,6 @@ private theorem exists_uniform_injectivity_of_complete_metric_extension
     exact (mul_le_mul_of_nonneg_left hsq (pow_nonneg ha.le 4)).trans hac
   exact hasInjRadiusAt_of_expMap_injOn { P with metric := g' } x (mul_pos hiota ha)
     (hinj P.M g' hcomplete x a ha hcontrol hvol')
-
 
 private theorem exists_finite_pointed_metric_convergence_of_all_compact_balls
     (X : PointedRiemannianSeq.{u, uE, uH} (I := I))
@@ -270,7 +268,6 @@ private theorem exists_finite_pointed_metric_convergence_of_all_compact_balls
     simpa only [Y, hclosed (phi k) r hr (hrR.trans hRR₀)] using hcapture k
   · intro k
     simpa only [Y, hopen (phi k) R hRR₀.le] using hupper k
-
 
 theorem exists_finite_pointed_metric_convergence_of_compact_balls
     (X : PointedRiemannianSeq.{u, uE, uH} (I := I))

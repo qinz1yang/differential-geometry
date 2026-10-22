@@ -2,23 +2,13 @@ import DifferentialGeometry.Geometry.Fibration.ActualCfs28RowCFSB
 import DifferentialGeometry.Geometry.Fibration.ActualCfs29RowCFSB
 import DifferentialGeometry.Geometry.Fibration.ActualCfs24RowCFSB
 
-/-!
-# Consumers of CFS28 and CFS29: CFS28 feeds CFS24's (ZL) for whole blocks
-
-* `blockRestrict_singleton_eq_zero_CFSB`: `π_{t} w = 0 ↔ w_t = 0`.
-* `Gaf02ChainE.cfs28_to_cfs24_CFSB`: on the enhanced chain, CFS28 verifies EVERY centre and plane
-  hypothesis (ZL) of CFS24 for the whole-block projection `π_{t}` of a small block
-  (`R_i < ρ(p)/16`) at `x = π_st𝓔⁰(p)`, so the stage projection `π_st ∘ a_st` has zero `i` block on
-  `B(x, r_x)` — the mechanism of CFS29.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -32,7 +22,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 attribute [local instance] LocalChartPackets.instMetricN LocalChartPackets.instChartedN
   LocalChartPackets.instMetricC
 
-/-- The coordinate projection onto one block vanishes if that block does. -/
 theorem blockRestrict_singleton_eq_zero_CFSB {κ : Type*} [Finite κ] [DecidableEq κ] (t : κ)
     (w : BlockSpace (fun _ : κ => ℝ²)) (hw : w t = 0) :
     blockRestrict {t} w = 0 := by
@@ -55,10 +44,6 @@ variable {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
 open Classical in
-/-- **CFS28 → CFS24** on the enhanced chain: for an active stage output `O`, a core point
-`x = π_st𝓔⁰(p) ∈ S_st` and a retained block `i` with `R_i < ρ(p)/16`, (ZL) holds for the whole
-block projection `π_{t}` (`t` the tag of `i`) on the whole contributor window of `x`, hence the
-stage projection has zero `i` block on `B(x, r_x)`. -/
 theorem cfs28_to_cfs24_CFSB (C : Gaf02ChainE P Kj Ξ Γ S eg c cw) (st : Fin 3)
     (O : Cfs15StageOutput (gafStageDim st) Kj (Ξ st) (cw st)
       (gafCloud P.toLocalChartFamily P.zero st) (gafCloudEnlarged P.toLocalChartFamily P.zero st)

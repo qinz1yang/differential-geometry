@@ -3,7 +3,6 @@ import Mathlib.MeasureTheory.Integral.Bochner.Set
 import Mathlib.Topology.UniformSpace.UniformConvergence
 import Mathlib.Analysis.Normed.Group.Bounded
 
-
 noncomputable section
 
 namespace MeasureTheory

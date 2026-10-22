@@ -1,31 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.LPA05LocalComparisonCappedWitness
 import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.LPA05SublevelTypeKernel
 
-/-!
-# LPA05 (capped) keeping the sublevel types of the SAME zero family (lane C14-FAM-Z, layer 1)
-
-External review 53, §4.1 (A-Z) and dispositions-task53: the final closed family must carry, for
-every zero centre `i` of ITS zero family and every `a ∈ [1/5, 2]`, the type of the actual radial
-sublevel `{η_i ≤ a}` (`CompactModelSublevel ∨ PointSoulCoreSublevel ∨ CircleSoulCoreSublevel ∨
-ProjectiveSoulCoreSublevel ∨ KleinSoulCoreSublevel`), KEPT at the joint zero selection — never taken
-from a second `∃ Z`. Only three layers carry the zero family (lane FC39-WIT): this capped LPA05, the
-C14 producer and the C14D producer.
-
-`lpa05_selected_zero_packets_capped_FAMZ`: the statement of `lpa05_selected_zero_packets_capped_WIT`
-(every clause verbatim, the same tail) with one more clause on the returned zero family. The proof
-is the accepted one (generated from `LPA05LocalComparisonCappedWitness.lean` by
-`build-logs/scratch/C14-FAM-Z/gen_l1.py`) with two changes:
-* the ONE LPA02 call is `lpa02_uniform_joint_zero_witnesses_withCarrierMetric` (the same witnesses
-  together with the core coordinate `u`, the carrier of every actual sublevel of the SAME radial
-  function, and the classification of the model; it needs `ε ≤ 1/64`, so `ε` gets one more
-  `min … (1/64)` — the statement only asks `ε < 1/4`, `ε < cap`);
-* the exported joint witness `Lpa02WitnessV2` and the selection `Lpa02WitnessAtV2` are projections
-  of these witnesses (drop `u`, the carrier and the classification), and the types of the selected
-  family follow from the same choice by `zero_sublevel_types_of_carrier_FAMZ`.
-
-Consumer: `lpa05_selected_zero_packets_capped_WIT_of_FAMZ` (the `_WIT` statement follows).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -44,7 +19,7 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Analysis.Calculus
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 open DifferentialGeometry.Geometry.Topology
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
@@ -52,14 +27,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "I3" => 𝓘(ℝ, EuclideanSpace ℝ (Fin 3))
 
-/-- **LPA05 (capped) exporting the joint witness, the selection AND the sublevel types of the
-same zero family.** The statement of `lpa05_selected_zero_packets_capped_WIT` (every clause
-verbatim, the same tail) with one more clause on the returned zero family `Z`: for every orientation
-`oX` of the member, every selected centre `c` and every `a ∈ [1/5, 2]`, the actual sublevel
-`{η_c ≤ a}` of the SAME radial function is `CompactModelSublevel oX ∨ PointSoulCoreSublevel ∨
-CircleSoulCoreSublevel ∨ ProjectiveSoulCoreSublevel ∨ KleinSoulCoreSublevel` of its model. The ONE
-LPA02 call is `lpa02_uniform_joint_zero_witnesses_withCarrierMetric`; the joint witness and the
-selection are projections of its witnesses, the types come from the same choice. -/
 theorem lpa05_selected_zero_packets_capped_FAMZ
     {β : ℕ → ℝ} (hβ : 0 < β 1) (hβone : β 1 < 1) {ζ : ℝ} (hβζ : β 1 < ζ) (hζone : ζ < 1)
     {cap : ℝ} (hcap : 0 < cap) :
@@ -264,7 +231,6 @@ theorem lpa05_selected_zero_packets_capped_FAMZ
   have hball := fun p => (hradialData p).2.2.2.1
   have hcases := fun p => (hradialData p).2.2.2.2
   clear hW hi hmodelData hconeData hradialData
-  -- the radial functions and their smooth open sets, fixed once at every point
   let r : X i → ℝ := fun p => s p * ρ p
   have hr : ∀ p, 0 < r p := fun p => mul_pos (hs p) (hρ p)
   have hlower : ∀ p, T * ρ p ≤ r p := fun p => mul_le_mul_of_nonneg_right (hsI p).1 (hρ p).le
@@ -285,12 +251,10 @@ theorem lpa05_selected_zero_packets_capped_FAMZ
       rfl
     rw [heq]
     exact h
-  -- the models: the smooth `Ns` with the pulled-back limit metric
   let mNs : ∀ p, MetricSpace (Ns p) := fun p => @homeomorphComapMetric _ _ (tNs p) (mN p) (hhom p)
   have hmod := fun p => @homeomorphComapMetric_model_clauses (Ns p) (N p) (C p) (tNs p) (mN p)
     (hprop p) (mC p) (hhom p) (q p) (o p) (hfour p) (hseg p) (hcone p)
   have instNsP_LPA02 : ∀ p, @ProperSpace (Ns p) (mNs p).toPseudoMetricSpace := fun p => (hmod p).2.1
-  -- LCP04 (aligned) on ONE selection
   obtain ⟨J, hfin, hdisj, hmeet, hloc, himp⟩ := hAl (X i) (g i) (mX i) (hmetric i) Ns C (mN := mNs)
     (mC := mC) (fun p => (hhom p).symm (q p)) o (fun p => (hRCD p).some) (fun _ => δ) η r ρ hρc
     hρ hT ((mul_le_mul_of_nonneg_left (le_max_left _ _) (by norm_num)).trans hTΛ) hTV hlower
@@ -299,7 +263,6 @@ theorem lpa05_selected_zero_packets_capped_FAMZ
     (hmod j).2.2.2.1, (hmod j).2.2.2.2, hδδ'.trans_le (min_le_left _ _), hKL j, (hrad j).1,
     fun x y => ((hrad j).2 x y).trans (mul_le_mul_of_nonneg_right hεa'
       (mul_nonneg (inv_nonneg.mpr (hr j).le) dist_nonneg))⟩
-  -- LPA06's zero cutoffs on the same selection
   obtain ⟨L, hL0, hcut, hcutdisj⟩ := selected_zero_cutoffs (I := I3) (g i) J r hr hdisj η O
     hεpos.le he1 (fun j _ => @LipschitzWith.continuous (X i) ℝ
       ((mX i).rescale (r j)⁻¹ (inv_pos.mpr (hr j))).toPseudoEMetricSpace _ _ _ (hηs j).1)
@@ -345,9 +308,6 @@ theorem lpa05_selected_zero_packets_capped_FAMZ
       (mul_nonneg (inv_nonneg.mpr (hr c).le) dist_nonneg)))
     q' hq1 hq2 lam hlam ((le_max_right _ _).trans hΛ')
 
-
-/-- **Consumer: the `_WIT` statement follows.** `lpa05_selected_zero_packets_capped_FAMZ` implies
-the statement of `lpa05_selected_zero_packets_capped_WIT` (drop the type clause). -/
 theorem lpa05_selected_zero_packets_capped_WIT_of_FAMZ
     {β : ℕ → ℝ} (hβ : 0 < β 1) (hβone : β 1 < 1) {ζ : ℝ} (hβζ : β 1 < ζ) (hζone : ζ < 1)
     {cap : ℝ} (hcap : 0 < cap) :

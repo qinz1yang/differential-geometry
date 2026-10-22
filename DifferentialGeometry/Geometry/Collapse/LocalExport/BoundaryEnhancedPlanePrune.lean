@@ -1,23 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEnhancedPlaneSpec
 
-/-!
-# The pruning of the augmented tables is block-diagonal (lane BAUG-C, review 69 D69-6 (1))
-
-Review 69 §6.2: BIFACE's field `prune_boundary` ("`K_a = id` on `H_∂`") alone does not exclude a
-mixing `K(x, y) = (x, y + Lx)` from interior into boundary coordinates. The enhanced spec carries
-`prune_slot` (`K_a` never writes into `H_∂`); together they make `K_a` BLOCK-DIAGONAL and equal to
-G1's actual block operator `augmentedPrune_BAUGC (pr_int K_a ι_int)`
-(`BoundaryEnhancedPlaneSpec.prune_eq_augmented_BAUGC`, G2'). Here, for every table with the spec:
-
-* `prune_blockDiagonal_BAUGC`: `pr_int ∘ K_a = K_int ∘ pr_int` and `(K_a v)_b = v_b` for every
-  boundary component `b` (projection commutation in both blocks);
-* `pruned_model_unlisted_BAUGC`: an UNLISTED boundary model block stays zero after pruning,
-  `(K_a Φ_a(z))_b = 0` for `b ∉ J_∂(a)` (the reviewer's required consequence);
-* `pruned_model_listed_BAUGC`: a listed block is the (BM) block after pruning;
-* consumer `pruned_model_boundary_BAUGC`: both, at every centre, on the three stored tables of a
-  `BoundaryAugmentedData` with plane specs.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -25,8 +7,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -48,8 +30,6 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {δn : ℝ} {n : ℕ} {B : NearlyCuspidalBoundary W g K δn}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
 
-/-- **Block-diagonality, generically**: `K^∂(K_int)` commutes with `pr_int` and keeps every boundary
-slot. -/
 theorem augmentedPrune_blockDiagonal_BAUGC {ι κ : Type*} [Fintype ι] [Fintype κ]
     (Kint : BlockSpace (fun _ : ι => ℝ²) →L[ℝ] BlockSpace (fun _ : ι => ℝ²))
     (v : BlockSpace (fun _ : ι ⊕ κ => ℝ²)) :
@@ -65,8 +45,6 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
   {row : W.pieceInterior ⊤ → Fin S.packet.cusp.count → E →L[ℝ] ℝ}
   {R : BoundaryStageReferences_BIF Φ st E eta row} {Γ sg eg : ℝ}
 
-/-- **The stored pruning is block-diagonal** (D69-6 (1)): `pr_int ∘ K_a = K_int ∘ pr_int` with
-`K_int = pr_int K_a ι_int`, and `(K_a v)_b = v_b` for every boundary component. -/
 theorem prune_blockDiagonal_BAUGC (hR : BoundaryEnhancedPlaneSpec R Γ sg eg)
     (a : W.pieceInterior ⊤) (v : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)) :
     augIntProjCLM_BAUGC (R.planes.prune a v) =
@@ -81,15 +59,12 @@ theorem prune_blockDiagonal_BAUGC (hR : BoundaryEnhancedPlaneSpec R Γ sg eg)
     BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) =>
       augIntProjCLM_BAUGC (L v)) hK).trans h
 
-/-- **An unlisted boundary model block stays zero after pruning** (review 69 §6.2): at a centre `a`
-and `b ∉ J_∂(a)`, `(K_a Φ_a(z))_b = 0`. -/
 theorem pruned_model_unlisted_BAUGC (hR : BoundaryEnhancedPlaneSpec R Γ sg eg)
     {a : W.pieceInterior ⊤} (ha : a ∈ S.stageCentres_BIF st) {i : Fin S.packet.cusp.count}
     (hi : i ∉ S.boundaryList_BIF st a) (z : E) :
     (R.planes.prune a ∘ R.planes.model a) z (Sum.inr i) = 0 :=
   (hR.prune_slot a (R.planes.model a z) i).trans (R.model_unlisted a ha i hi z)
 
-/-- A listed boundary block is the (BM) block after pruning. -/
 theorem pruned_model_listed_BAUGC (hR : BoundaryEnhancedPlaneSpec R Γ sg eg)
     {a : W.pieceInterior ⊤} (ha : a ∈ S.stageCentres_BIF st) {i : Fin S.packet.cusp.count}
     (hi : i ∈ S.boundaryList_BIF st a) (z : E) :
@@ -99,9 +74,6 @@ theorem pruned_model_listed_BAUGC (hR : BoundaryEnhancedPlaneSpec R Γ sg eg)
 
 end BoundaryEnhancedPlaneSpec
 
-/-- **Consumer** (D69-6 (1) on the stored tables): for `D : BoundaryAugmentedData S Φ` whose three
-tables carry plane specs, at every centre of every stage the unlisted boundary blocks of the pruned
-models vanish. -/
 theorem pruned_model_boundary_BAUGC {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc
     βc Lmax τ γ δ εr e T V vs ζ Λz θ W g δn n B oM} {Φ : BoundaryInteriorSlots_BIF S}
     (D : BoundaryAugmentedData S Φ) {Γ sg eg : Fin 3 → ℝ}

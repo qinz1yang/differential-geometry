@@ -2,7 +2,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.LocalP
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.PartialDiffeomorph
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Solution.TerminalConvergence
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.FixedDomain
-
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Restriction
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Congruence
 import DifferentialGeometry.Geometry.Metric.ModelChange
@@ -12,7 +11,7 @@ import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Pul
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Set Filter
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
@@ -125,15 +124,14 @@ theorem exists_solution_subsequence_on_closed_interval_of_terminal_convergence
     rw [hpull]
     exact hN i hi t ht
 
-end DifferentialGeometry.PDE.RicciFlow
-
+end DifferentialGeometry.RicciFlow
 
 noncomputable section
 
 open Set Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Geometry.Curvature CheegerGromovCompactness
 
@@ -213,4 +211,4 @@ theorem exists_local_flow_subsequence_of_terminal_metric_convergence
       L hL R hab hslab hregular hterminalL hcurvL
   exact ⟨L, hL, hmetric, hT, hterminalL, hjets, rho, hrho, g, hgb, hsol, hg⟩
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

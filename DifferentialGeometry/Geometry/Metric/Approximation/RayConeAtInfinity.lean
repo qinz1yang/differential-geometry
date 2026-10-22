@@ -2,28 +2,6 @@ import DifferentialGeometry.Geometry.Metric.RayCone
 import DifferentialGeometry.Geometry.Metric.Approximation.CompactParameterMaps
 import DifferentialGeometry.Geometry.Metric.Approximation.ConeAtInfinity
 
-/-!
-# The cone at infinity of a space with nonnegative four-point comparison
-
-Tier T3 ("RayCone") of the Tits-cone producer of chapter 13, part (ii): the Kleiner–Lott maps to
-the ray cone at every large scale and the frozen producer statement (F) of the design
-`docs/geometrization/chapter13/design-tits-cone-20261004.md` (§1.1, §2 "KL maps"), the metric form
-of the blueprint's LFR58 (`docs/geometrization/blueprint/master207A.tex:29719–29926`) and the
-producer of the LC21 cone-at-infinity package that LC24 consumes (A:20776–20951).
-
-* `exists_kleinerLottApprox_rayCone`: for a proper space `Y` with segments and
-  `fourPointComparison 0 univ`, and every ray `γ₀` from `q`, the ray cone `(RayCone hcomp q, apex)`
-  receives, for every `0 < δ < 1`, an actual pointed Kleiner–Lott `δ`-map from `(R⁻¹ Y, q)` for
-  EVERY real `R ≥ R₀(δ)`. It is the existing `exists_kleinerLott_approx_of_compact_parameters`
-  applied to the compact parameters `Z_R = rayUnion q ∩ B̄(q, R/δ)` with the radial projection
-  `rayConeProj hcomp R⁻¹`; the distortion comes from tier T2's error budget
-  `exists_uniform_dist_le_of_ray` and the coverage from T2's density of rays `exists_ray_near`.
-* `exists_cone_at_infinity_of_fourPointComparison_zero` (F): one cone `(C, o)`, fixed before `ε`,
-  with AC82 radial data, proper, and Kleiner–Lott `ε`-maps `(R⁻¹ Y, q) → (C, o)` for all large
-  real `R`. Bounded `Y` has the one-point cone (`exists_kleinerLottApprox_rescale_point_of_isBounded`);
-  otherwise a ray exists (T2's density at any far point) and `C` is the ray cone.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -31,7 +9,7 @@ noncomputable section
 open Set Filter Metric
 open scoped NNReal Topology
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 
@@ -39,7 +17,6 @@ universe u
 
 variable {Y : Type u} [mY : MetricSpace Y]
 
-/-- LFR58 (metric): Kleiner–Lott maps from every large blow-down to the ray cone. -/
 theorem exists_kleinerLottApprox_rayCone (hcomp : fourPointComparison 0 (univ : Set Y))
     [ProperSpace Y]
     (hsegments : ∀ a b : Y, ∃ f : Icc (0 : ℝ) 1 → Y, Continuous f ∧
@@ -161,9 +138,6 @@ theorem exists_kleinerLottApprox_rayCone (hcomp : fourPointComparison 0 (univ : 
   rw [hΦz₀] at f
   exact ⟨f⟩
 
-/-- (F), the LC21 producer: a proper space with segments and nonnegative four-point comparison has
-a proper AC82 cone at infinity, fixed before `ε`, with Kleiner–Lott `ε`-maps from every blow-down
-`(R⁻¹ Y, q)`, `R ≥ R₀(ε)`. -/
 theorem exists_cone_at_infinity_of_fourPointComparison_zero
     {Y : Type u} [mY : MetricSpace Y] [ProperSpace Y]
     (hcomp : fourPointComparison 0 (univ : Set Y))
@@ -190,4 +164,4 @@ theorem exists_cone_at_infinity_of_fourPointComparison_zero
       properSpace_rayCone hcomp q,
       fun ε hε hε1 => exists_kleinerLottApprox_rayCone hcomp hsegments hγ₀ hε hε1⟩
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

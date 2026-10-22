@@ -2,21 +2,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HnotPrefixPr
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6CeilHnRCH2
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6DrvResJ10JP
 
-/-!
-# MJ G2：hnot producer 的单一元组（`(ε, Ctd)` 定出，后缀 `_MJ`）
-
-`hnotK_seq_a0_HNF` 的 `hall Ctd θ`（`θ n = 1 − 1/(n+2)`）给出元组 `(Cb Rn ζ δ₀ m₀)`，该元组只依赖
-`(ε, Ctd)`（经 `Cs`/`Ctime₀`）。本文件把它**标准化**成消费点直接可用的单一元组
-`(Nf ζ Rn δ₀ m₀)`：`Nf = Cb⁻¹`，`ζ ≤ 1/(n+1)`，`Rn ≥ max (n+1) (transitionEnd + 11)`，`δ₀ ≤ 1/(n+1)`，
-`m₀ ≥ n+2`；并把 hnotK 结论在标准化元组处重述（birth 写成 `Nf n * Q n ≤ scale`）。
-
-* `hnotPackEx_MJ`（PROVED）：存在性 + 标准化规格 + hnotK 在标准化元组处的结论；
-* `hnotNf_MJ / hnotζ_MJ / hnotRn_MJ / hnotδ_MJ / hnotm_MJ`：元组分量 = 存在性定理的 `Classical.choose`
-  （`hε`、`hε'` 为显式参数，无 `dite`）；`hnotPack_spec_MJ`：数值规格（PROVED）。消费点
-  取 `Classical.choose_spec` 链的最后一个合取得到 hnotK 在该元组处的结论。
-元组固定后再取 Θ（T0K 供给对该元组），不是 `∀` 元组形；无新 binder / Prop。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -26,24 +11,22 @@ open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- **单一元组的存在性与标准化规格（`_MJ`，PROVED）**：`(Nf ζ Rn δ₀ m₀)` 只依赖 `(ε, Ctd)`；
-最后一个合取是 `hnotK_seq_a0_HNF` 的 `hall` 结论在标准化元组处的重述。 -/
 theorem hnotPackEx_MJ {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) (Ctd : ℝ≥0) :
     ∃ (Nf ζ Rn δ₀ : ℕ → ℝ) (m₀ : ℕ → ℕ),
       (∀ n, 0 < Nf n) ∧ (∀ n, 0 < ζ n) ∧ (∀ n : ℕ, ζ n ≤ 1 / ((n : ℝ) + 1)) ∧
       (∀ n : ℕ, (n : ℝ) + 1 ≤ Rn n) ∧ (∀ n : ℕ, StandardCap.transitionEnd + 11 ≤ Rn n) ∧
       (∀ n, 0 < δ₀ n) ∧ (∀ n : ℕ, δ₀ n ≤ 1 / ((n : ℝ) + 1)) ∧ (∀ n : ℕ, n + 2 ≤ m₀ n) ∧
-    ∀ {C1' C2' : ℝ} {Ctime' : ℝ≥0}, GC.LongTime.Ch11.csSeq_CH2.{u} ε ≤ C1' →
-      GC.LongTime.Ch11.csSeq_CH2.{u} ε ≤ C2' → GC.LongTime.Ch11.ctSeq_CH2.{u} ε ≤ Ctime' →
+    ∀ {C1' C2' : ℝ} {Ctime' : ℝ≥0}, DifferentialGeometry.RicciFlow.LongTime.csSeq_CH2.{u} ε ≤ C1' →
+      DifferentialGeometry.RicciFlow.LongTime.csSeq_CH2.{u} ε ≤ C2' → DifferentialGeometry.RicciFlow.LongTime.ctSeq_CH2.{u} ε ≤ Ctime' →
     ∀ {K : ℕ → RetainedCoreHistory.{u}} {j : ∀ n, Fin (K n).eventCount}
       (σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon),
       (∀ n, (K n).time (j n).castSucc < (σ n : ℝ)) → (∀ n, (σ n : ℝ) < (K n).time (j n).succ) →
@@ -81,11 +64,11 @@ theorem hnotPackEx_MJ {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) (Ctd : ℝ�
           (σ n : ℝ) - (K n).time i.succ ≤
             (1 - 1 / ((n : ℝ) + 2)) * (((recordsK n i hi).static b).neck.scale)⁻¹ := by
   have hX := RetainedCoreHistory.hnotK_seq_a0_HNF.{u} hε hε'
-  have e1 : GC.LongTime.Ch11.csSeq_CH2.{u} ε =
+  have e1 : DifferentialGeometry.RicciFlow.LongTime.csSeq_CH2.{u} ε =
       Classical.choose (Classical.choose_spec hX) := by
-    unfold GC.LongTime.Ch11.csSeq_CH2; rw [dite_eq_left ⟨hε, hε'⟩]
-  have e2 : GC.LongTime.Ch11.ctSeq_CH2.{u} ε = Classical.choose hX := by
-    unfold GC.LongTime.Ch11.ctSeq_CH2; rw [dite_eq_left ⟨hε, hε'⟩]
+    unfold DifferentialGeometry.RicciFlow.LongTime.csSeq_CH2; rw [dite_eq_left ⟨hε, hε'⟩]
+  have e2 : DifferentialGeometry.RicciFlow.LongTime.ctSeq_CH2.{u} ε = Classical.choose hX := by
+    unfold DifferentialGeometry.RicciFlow.LongTime.ctSeq_CH2; rw [dite_eq_left ⟨hε, hε'⟩]
   obtain ⟨-, -, hall⟩ := Classical.choose_spec (Classical.choose_spec hX)
   obtain ⟨Cb, Rn0, ζ0, δ0, m0, hCb, hRn0, hζ0, hδ0, hprod⟩ :=
     hall Ctd (θ := fun n => 1 - 1 / ((n : ℝ) + 2)) RetainedCoreHistory.thetaCap_lt_one_HNF
@@ -113,29 +96,23 @@ theorem hnotPackEx_MJ {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) (Ctd : ℝ�
     (fun n i hi b hl hage => (inv_mul_le_iff₀ (hCb n)).mp (hbirth n i hi b hl hage))
     hbirthA y hyG hsel
 
-/-- 元组的 `Nf` 分量（`hnotPackEx_MJ` 的 `Classical.choose`；以 `hε`、`hε'` 为显式参数，无 `dite`）。 -/
 def hnotNf_MJ {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) (Ctd : ℝ≥0) : ℕ → ℝ :=
   Classical.choose (hnotPackEx_MJ.{u} hε hε' Ctd)
 
-/-- 元组的 `ζ` 分量。 -/
 def hnotζ_MJ {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) (Ctd : ℝ≥0) : ℕ → ℝ :=
   Classical.choose (Classical.choose_spec (hnotPackEx_MJ.{u} hε hε' Ctd))
 
-/-- 元组的 `Rn` 分量。 -/
 def hnotRn_MJ {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) (Ctd : ℝ≥0) : ℕ → ℝ :=
   Classical.choose (Classical.choose_spec (Classical.choose_spec (hnotPackEx_MJ.{u} hε hε' Ctd)))
 
-/-- 元组的 `δ₀` 分量。 -/
 def hnotδ_MJ {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) (Ctd : ℝ≥0) : ℕ → ℝ :=
   Classical.choose (Classical.choose_spec (Classical.choose_spec (Classical.choose_spec
     (hnotPackEx_MJ.{u} hε hε' Ctd))))
 
-/-- 元组的 `m₀` 分量。 -/
 def hnotm_MJ {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) (Ctd : ℝ≥0) : ℕ → ℕ :=
   Classical.choose (Classical.choose_spec (Classical.choose_spec (Classical.choose_spec
     (Classical.choose_spec (hnotPackEx_MJ.{u} hε hε' Ctd)))))
 
-/-- **标准化规格（`_MJ`，PROVED）**：元组分量满足存在性定理的数值规格（`Classical.choose_spec` 逐层）。 -/
 theorem hnotPack_spec_MJ {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) (Ctd : ℝ≥0) :
     (∀ n, 0 < hnotNf_MJ.{u} hε hε' Ctd n) ∧ (∀ n, 0 < hnotζ_MJ.{u} hε hε' Ctd n) ∧
       (∀ n : ℕ, hnotζ_MJ.{u} hε hε' Ctd n ≤ 1 / ((n : ℝ) + 1)) ∧
@@ -149,4 +126,4 @@ theorem hnotPack_spec_MJ {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) (Ctd : �
   exact ⟨hs.1, hs.2.1, hs.2.2.1, hs.2.2.2.1, hs.2.2.2.2.1, hs.2.2.2.2.2.1, hs.2.2.2.2.2.2.1,
     hs.2.2.2.2.2.2.2.1⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

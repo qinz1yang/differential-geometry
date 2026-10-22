@@ -8,7 +8,7 @@ open Set
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.BackwardPointTrace
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.BackwardPointTrace
 
 universe u
 variable {H : ObservedHistory.{u}}
@@ -129,4 +129,4 @@ theorem max_scalar_le_at_times_of_deriv_nonneg
   dsimp only [B, restrictLast, restrictFirst] at hstep
   exact hstep.trans htail
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.BackwardPointTrace
+end DifferentialGeometry.RicciFlow.Surgery.Topology.BackwardPointTrace

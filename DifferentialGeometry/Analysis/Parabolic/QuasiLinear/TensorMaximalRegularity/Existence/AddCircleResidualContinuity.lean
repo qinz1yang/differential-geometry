@@ -325,7 +325,6 @@ theorem tendsto_heatVectorForcingResidualL_parameterOperators :
 
 end ParameterOperators
 
-
 end DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 
 end

@@ -67,7 +67,6 @@ theorem RealizesGerm.exp (X : E →L[ℝ] E) (r : ℝ) (hr : 0 < r) :
     exists_compact_isotopy_realizing_exp_germ X r hr
   exact ⟨by simp, isCompact_closedBall _ _, D, hD, hDi, hD0, hDg, hfix⟩
 
-
 variable {n : ℕ}
 
 def matEnd (M : Matrix (Fin n) (Fin n) ℝ) :
@@ -327,7 +326,6 @@ theorem realizesGerm_matEnd_planeFlip {i j : Fin n} (hij : i ≠ j) :
   simp only [mul_one, Real.cos_pi, Real.sin_pi]
   module
 
-
 omit [FiniteDimensional ℝ E] in
 theorem RealizesGerm.congr {f g : E → E} {K : Set E} (hfg : f = g) (h : RealizesGerm f K) :
     RealizesGerm g K := by
@@ -352,7 +350,6 @@ theorem realizesGerm_matEnd_prod (l : List (Matrix (Fin n) (Fin n) ℝ))
       funext x
       simp only [Function.comp_apply]
       rw [List.prod_cons, matEnd_mul, mul_apply_eq_comp]
-
 
 theorem coordProjM_mul_self' (i : Fin n) : coordProjM i * coordProjM i = coordProjM i := by
   rw [coordProjM, Matrix.diagonal_mul_diagonal]

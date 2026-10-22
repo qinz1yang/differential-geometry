@@ -1,16 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusCircleCentres
 import DifferentialGeometry.Geometry.Collapse.FixtureC1.LatticeTorusEll
 
-/-!
-# The support count of the centre net of the flat torus (S-FIXTURE-C1b, F1, G3 file 1)
-
-At most `401²` circle centres of the `R`-spaced net lie within `200 R` of a point. Every such centre
-is the image of a node `(R a, R b, 0)` with integer `(a, b)` in a box of side `401` around the
-integer part of the planar coordinates of a fixed lift of the point (the lift of the centre within
-`200 R` of the lift of the point, then the period shifts of the nodes), so the centre set is
-contained in the image of a finite box.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -33,7 +23,6 @@ variable (Λ : TorusPeriods_FXC1) {R : ℝ} (N : ℕ)
   (hL0 : Λ.L 0 = N * R) (hL1 : Λ.L 1 = N * R)
 
 include hL0 hL1 in
-/-- **The centres within `200 R` of a point lie in the image of a box of side `401`.** -/
 theorem torCentres_near_subset_image_FXC1 (hR : 0 < R) (x : Tor_FXC1 Λ) :
     ∃ B : Finset (ℤ × ℤ), B.card = 401 * 401 ∧
       torCentres_FXC1 Λ R N ∩ {j | dist x j < 200 * R} ⊆
@@ -84,7 +73,6 @@ theorem torCentres_near_subset_image_FXC1 (hR : 0 < R) (x : Tor_FXC1 Λ) :
     · exact torPi_node_shift_FXC1 Λ N hL0 hL1 a b _ _
 
 include hL0 hL1 in
-/-- **At most `401²` centres within `200 R` of a point.** -/
 theorem torCentres_ncard_le_FXC1 (hR : 0 < R) (x : Tor_FXC1 Λ) :
     (torCentres_FXC1 Λ R N ∩ {j | dist x j < 200 * R}).ncard ≤ 401 * 401 := by
   obtain ⟨B, hB, hsub⟩ := torCentres_near_subset_image_FXC1 Λ N hL0 hL1 hR x

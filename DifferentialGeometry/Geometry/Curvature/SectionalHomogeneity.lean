@@ -1,7 +1,5 @@
 import DifferentialGeometry.Geometry.Curvature.PositiveSectional
 
-
-
 noncomputable section
 open Bundle Manifold
 open scoped Manifold ContDiff
@@ -12,7 +10,6 @@ namespace DifferentialGeometry.Geometry
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-
 
 theorem sectional_contraction_smul_pair (g : SmoothRiemannianMetric I M) (x : M)
     (v w : TangentSpace I x) (a b : ℝ) :

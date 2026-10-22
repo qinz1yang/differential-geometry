@@ -1,32 +1,20 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.SolidTorusRatioSTR
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.SolidTorusEdgeBaseSTR
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.SolidTorusRatioSTR
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.SolidTorusEdgeBaseSTR
 import DifferentialGeometry.Topology.Manifold.BoundaryExtrema
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0Junctions
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.RadialTorusCores
-
-/-!
-# S-SOLIDTORUS2 (suffix `_STR`), G3 part 3: the regions `M₁`, `M^edge`, `M₃` of the instance
-
-With `u = Re z₂` and the height `h = 2‖z₁‖² - 1`: the ball is `{u ≥ κ}`, the cusp `{h ≥ -1/4}`;
-`M₁ = {u ≤ κ, h ≤ -1/4}`, the edge piece `M^edge = {u ≤ κ, h ≤ -7/8}`, and
-`M₃ = {u ≤ κ, -7/8 ≤ h ≤ -1/4}`. The frontier points are handled by the regularity of the zero
-functions (`isBoundaryPoint_of_isLocalMin_of_mfderiv_ne_zero`): a function with nonzero
-differential at an interior point takes both smaller and larger values in every neighbourhood.
--/
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold.Assembly.FC39P0.SolidTorusSTR
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.SolidTorusSTR
 
-open GC.GraphManifold.Assembly.FC39P0.SolidTorusSTI GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.SolidTorusSTI DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 local instance carrierCharts_RegionsSTR : ChartedSpace (EuclideanHalfSpace 3) Wc.Carrier := by
   change ChartedSpace (EuclideanHalfSpace 3) solidTorusSet.{0}
@@ -36,7 +24,6 @@ local instance carrierSmooth_RegionsSTR : IsManifold (𝓡∂ 3) ∞ Wc.Carrier 
   change IsManifold (𝓡∂ 3) ∞ solidTorusSet.{0}
   exact inferInstance
 
-/-- `u = Re z₂` on the carrier. -/
 def uW_STR (p : Wc.Carrier) : ℝ := (sphereSecond p.val).re
 
 theorem continuous_uW_STR : Continuous uW_STR :=
@@ -53,7 +40,6 @@ theorem norm_second_sq_STR (p : Wc.Carrier) :
 theorem uW_le_norm_STR (p : Wc.Carrier) : uW_STR p ≤ ‖sphereSecond p.val‖ :=
   Complex.re_le_norm _
 
-/-- A function with nonzero differential at an interior point takes smaller values near it. -/
 theorem frequently_lt_of_mfderiv_STR {f : Wc.Carrier → ℝ} {p : Wc.Carrier}
     (hp : (𝓡∂ 3).IsInteriorPoint p) (hreg : mfderiv (𝓡∂ 3) 𝓘(ℝ, ℝ) f p ≠ 0) :
     ∃ᶠ y in nhds p, f y < f p := by
@@ -63,7 +49,6 @@ theorem frequently_lt_of_mfderiv_STR {f : Wc.Carrier → ℝ} {p : Wc.Carrier}
     hmin hreg
   exact ((𝓡∂ 3).isBoundaryPoint_iff_not_isInteriorPoint p).mp hb hp
 
-/-- … and larger values. -/
 theorem frequently_gt_of_mfderiv_STR {f : Wc.Carrier → ℝ} {p : Wc.Carrier}
     (hp : (𝓡∂ 3).IsInteriorPoint p) (hreg : mfderiv (𝓡∂ 3) 𝓘(ℝ, ℝ) f p ≠ 0) :
     ∃ᶠ y in nhds p, f p < f y := by
@@ -72,9 +57,6 @@ theorem frequently_gt_of_mfderiv_STR {f : Wc.Carrier → ℝ} {p : Wc.Carrier}
   have hb := DifferentialGeometry.Topology.Manifold.isBoundaryPoint_of_isLocalMax_of_mfderiv_ne_zero
     hmax hreg
   exact ((𝓡∂ 3).isBoundaryPoint_iff_not_isInteriorPoint p).mp hb hp
-
-
-/-! ## `M₁` -/
 
 theorem unionZC_STR :
     ((⋃ i, range (ballZeroDomainsL_STR.piece i).map) ∪
@@ -224,9 +206,6 @@ theorem regionM1_eq_STR :
       · have h14 : (-(1 / 4 : ℝ)) ≤ X135Radial.height y := hy
         exact absurd h14 (not_le.mpr hy1')
 
-
-/-! ## The edge piece as an explicit set -/
-
 theorem lam1_pos_of_STR {q : ℂ} (hre : q.re < ‖q‖) (hk : kap_STR < ‖q‖) : 0 < lam1_STR q := by
   have hk0 : 0 < kap_STR := by norm_num [kap_STR]
   have hq0 : 0 < ‖q‖ := lt_trans hk0 hk
@@ -237,7 +216,6 @@ theorem kap_lt_norm_of_edgeParent_STR {w : Wc.Carrier} (hw : w ∈ edgeParent_ST
     kap_STR < ‖sphereSecond w.val‖ :=
   kap_lt_norm_second_STR hw
 
-/-- On the parent, `t ∈ [0, 1]` iff `u ≤ κ` (the identity `4t(1-t) = λ₁(κ - u)`). -/
 theorem t_mem_iff_STR {w : Wc.Carrier} (hw : w ∈ edgeParent_STR) :
     tOf_STR (sphereSecond w.val) ∈ Icc (0 : ℝ) 1 ↔ uW_STR w ≤ kap_STR := by
   have hk := kap_lt_norm_of_edgeParent_STR hw
@@ -351,14 +329,9 @@ theorem edgeSet_eq_STR :
     rw [edgeProj_eq_single_STR hy]
     simpa [edgeC2_STR] using h1
 
-
-/-! ## The relative interior of the edge piece in `M₁` -/
-
-/-- The region `M₁ = {u ≤ κ, h ≤ -1/4}`. -/
 def M1set_STR : Set Wc.Carrier :=
   {p | uW_STR p ≤ 4 / 5 ∧ X135Radial.height p ≤ -(1 / 4 : ℝ)}
 
-/-- The radial dilation `(1 + ε) ζ` of the disk coordinate of a chart point. -/
 def radPath_STR (x₀ : EuclideanSpace ℝ (Fin 3)) (ε : ℝ) : EuclideanSpace ℝ (Fin 3) :=
   ofCoords_STI ((1 + ε) * x₀ 0) ((1 + ε) * x₀ 1) (x₀ 2)
 
@@ -386,8 +359,6 @@ theorem continuous_radPath_STR (x₀ : EuclideanSpace ℝ (Fin 3)) :
     (fun ε : ℝ => ofCoords_STI ((1 + ε) * x₀ 0) ((1 + ε) * x₀ 1) (x₀ 2)) from rfl]
   exact hcomp
 
-/-- Near a point of the level `h = -7/8` of `M₁ ∩ M^edge`, there are points of `M₁` above the
-level (the radial dilation of the disk coordinate in the edge chart). -/
 theorem frequently_above_level_STR {p : Wc.Carrier} (hpu : uW_STR p ≤ 4 / 5)
     (hh : X135Radial.height p = -(7 / 8 : ℝ)) :
     ∃ᶠ y in nhds p, y ∈ M1set_STR ∧ -(7 / 8 : ℝ) < X135Radial.height y := by
@@ -470,7 +441,6 @@ theorem frequently_above_level_STR {p : Wc.Carrier} (hpu : uW_STR p ≤ 4 / 5)
   · rw [hheight]
     nlinarith only [hε.1, hε.2]
 
-
 theorem relInt_edge_STR :
     relInt M1set_STR {p | uW_STR p ≤ 4 / 5 ∧ X135Radial.height p ≤ -(7 / 8 : ℝ)} =
       {p | p ∈ M1set_STR ∧ X135Radial.height p < -(7 / 8 : ℝ)} := by
@@ -527,4 +497,4 @@ theorem M3_eq_STR : (cutChoice_STR ballZeroDomainsL_STR).M₃ =
   · rintro ⟨hu, h1, h2⟩
     exact ⟨⟨hu, h2⟩, fun hn => absurd hn.2 (not_lt.mpr h1)⟩
 
-end GC.GraphManifold.Assembly.FC39P0.SolidTorusSTR
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.SolidTorusSTR

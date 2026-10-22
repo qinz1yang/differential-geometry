@@ -2,21 +2,6 @@ import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalTubeDefs
 import DifferentialGeometry.Geometry.Comparison.FiniteMetric.FirstVariation
 import DifferentialGeometry.Geometry.Comparison.FiniteMetric.MinimizingDirections
 
-/-!
-# Foot points of a finite-order slice are normal (lane CMS3-FLOW, S3-TUBE, G1)
-
-Design `docs/geometrization/chapter13/design-finite-soul-three-20261004.md` §3 "S3-TUBE" (image and
-calibration by a nearest point and the first variation, both directions; the CMS-T pattern
-`inner_minimizingDirection_geodesicFlow_eq_zero`, `ClosedGeodesicTube.lean`, in any codimension).
-
-* `exists_sliceCurve_ofOrder`: every vector of `sliceTangent I S s` (slice of order `k ≠ 0`) is the
-  velocity at `0` of a curve that stays in `S` near `0`.
-* `inner_minimizingDirection_sliceTangent_eq_zero`: at a nearest point `s ∈ S` to `y ≠ s`, every
-  minimizing direction from `s` to `y` is `g`-orthogonal to `sliceTangent I S s`.
-* `exists_normal_expMap_eq_infDist` (**main**): every point `x` is `exp v` for a normal vector `v` of
-  `S` (compact, nonempty) of `g`-length `d_S x`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -32,8 +17,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] {k : WithTop ℕ∞}
 
-/-- **Slice curves.** A tangent vector of a slice of order `k ≠ 0` is the velocity of a curve that
-stays in the slice near `0` (both time directions). -/
 theorem exists_sliceCurve_ofOrder (hk : k ≠ 0) {S : Set M} {d : ℕ}
     (hS : IsEmbeddedSliceOfOrder I k d S) {s : M} (hs : s ∈ S) {w : TangentSpace I s}
     (hw : w ∈ sliceTangent I S s) :
@@ -88,7 +71,6 @@ attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddC
 
 variable {r : ℕ∞}
 
-/-- **Orthogonality at a nearest point of a slice** (first variation, both directions). -/
 theorem inner_minimizingDirection_sliceTangent_eq_zero
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -120,8 +102,6 @@ theorem inner_minimizingDirection_sliceTangent_eq_zero
   rw [hneg] at h2
   linarith
 
-/-- **Every point is the exponential of a normal vector of length `d_S`** (nearest point and first
-variation). -/
 theorem exists_normal_expMap_eq_infDist [NeZero (Module.finrank ℝ E)]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)

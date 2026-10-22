@@ -7,9 +7,9 @@ noncomputable section
 
 namespace DifferentialGeometry.CheegerGromovCompactness.PointedFlowData
 
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open Bundle
 open scoped _root_.Manifold ContDiff
 

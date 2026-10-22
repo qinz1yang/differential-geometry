@@ -9,25 +9,6 @@ import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
 import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 import Mathlib.Geometry.Manifold.ContMDiff.Constructions
 
-/-!
-# Corner rounding by a regularized minimum
-
-A piece `P = {φ ≥ 0} ∩ {ψ ≥ 0}` of a manifold, cut out by two smooth functions, has corners along
-`{φ = ψ = 0}`.  It is replaced by `{F ≥ 0}`, `F = roundedMin ε (φ, ψ)`, and its complementary side
-`{φ ≤ 0} ∪ {ψ ≤ 0}` by `{F ≤ 0}`: one common smooth boundary `{F = 0}`.
-
-* `hasMFDerivAt_roundedMin`, `mfderiv_roundedMin_eq`: the differential of `F` at `x` is that of
-  the convex combination `(1 - t) φ + t ψ` with the frozen weight `t ∈ [0, 1]`.
-* `mfderiv_roundedMin_ne_zero`: `0` is a regular value of `F` once the two faces are regular and
-  no convex combination of `dφ, dψ` vanishes on the corner band `{φ, ψ ≥ 0, φ + ψ < δ}`,
-  `3 ε ≤ δ`.
-* set identities: the modification is confined to the band `{φ + ψ < 3 ε}` on both sides, and
-  `F = min φ ψ` wherever `ε ≤ |φ - ψ|`.
-* `exists_band_subset_of_isCompact`: independence on an open neighbourhood of a compact corner
-  set gives such a band.
-* fibre compatibility: `F` of functions pulled back along `π` is the pull back of `F`.
--/
-
 set_option autoImplicit false
 
 open Set
@@ -61,25 +42,20 @@ theorem roundedComplement_diff_subset (hε : 0 < ε) :
   have hb : 0 < ψ x := not_le.mp fun h => hx (Or.inr h)
   exact ⟨ha, hb, (band_of_roundedMin_nonpos hε ha hb hF).2⟩
 
-/-- Off the diagonal band both faces are untouched: there the rounded function is the minimum. -/
 theorem roundedMin_eq_min_off_band (hε : 0 < ε) {x : X} (hx : ε ≤ |φ x - ψ x|) :
     roundedMin ε (φ x) (ψ x) = min (φ x) (ψ x) :=
   roundedMin_eq_min hε hx
 
-/-- Fibre compatibility: the rounded piece of pulled-back functions is the full preimage of the
-rounded piece downstairs (so it is a union of whole fibres). -/
 theorem roundedPiece_comp {Y : Type*} (φ₀ ψ₀ : Y → ℝ) (π : X → Y) (ε' : ℝ) :
     {x | 0 ≤ roundedMin ε' (φ₀ (π x)) (ψ₀ (π x))} =
       π ⁻¹' {y | 0 ≤ roundedMin ε' (φ₀ y) (ψ₀ y)} :=
   rfl
 
-/-- Fibre compatibility of the common boundary. -/
 theorem roundedBoundary_comp {Y : Type*} (φ₀ ψ₀ : Y → ℝ) (π : X → Y) (ε' : ℝ) :
     {x | roundedMin ε' (φ₀ (π x)) (ψ₀ (π x)) = 0} =
       π ⁻¹' {y | roundedMin ε' (φ₀ y) (ψ₀ y) = 0} :=
   rfl
 
-/-- A compact corner set inside an open set `V` has a whole corner band inside `V`. -/
 theorem exists_band_subset_of_isCompact [TopologicalSpace X] {K V : Set X}
     (hK : IsCompact K) (hV : IsOpen V) (hφ : Continuous φ) (hψ : Continuous ψ)
     (hcorner : ∀ x ∈ K, φ x = 0 → ψ x = 0 → x ∈ V) :
@@ -153,7 +129,6 @@ theorem mfderiv_roundedMin_eq {φ ψ : M → ℝ} {x : M} (hφ : MDifferentiable
     simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
   rw [hfun, h1.mfderiv, h2.mfderiv]
 
-/-- Pointwise regularity of the rounded function at its zeros. -/
 theorem mfderiv_roundedMin_ne_zero {φ ψ : M → ℝ} {x : M}
     (hφ : MDifferentiableAt I 𝓘(ℝ, ℝ) φ x) (hψ : MDifferentiableAt I 𝓘(ℝ, ℝ) ψ x)
     {ε δ : ℝ} (hε : 0 < ε) (hεδ : 3 * ε ≤ δ)
@@ -194,11 +169,6 @@ theorem contMDiff_roundedMin {φ ψ : M → ℝ} (hφ : ContMDiff I 𝓘(ℝ, �
     ContMDiff I 𝓘(ℝ, ℝ) ∞ (fun x => roundedMin ε (φ x) (ψ x)) :=
   (contDiff_roundedMin ε).comp_contMDiff (hφ.prodMk_space hψ)
 
-/-- **Corner rounding by a regularized minimum.**  Regular faces and positive independence of the
-two differentials on the corner band make `0` a regular value of `F = roundedMin ε (φ, ψ)` for
-every `0 < ε ≤ δ / 3`; the rounded piece `{F ≥ 0}` and the rounded complementary side `{F ≤ 0}`
-differ from `{φ ≥ 0, ψ ≥ 0}` and `{φ ≤ 0} ∪ {ψ ≤ 0}` only inside the band `{φ + ψ < 3 ε}`, and
-`F = min φ ψ` wherever `ε ≤ |φ - ψ|`. -/
 theorem roundedMin_corner_rounding
     {φ ψ : M → ℝ} (hφ : ContMDiff I 𝓘(ℝ, ℝ) ∞ φ) (hψ : ContMDiff I 𝓘(ℝ, ℝ) ∞ ψ) {δ : ℝ}
     (hφreg : ∀ x, φ x = 0 → 0 ≤ ψ x → mfderiv I 𝓘(ℝ, ℝ) φ x ≠ 0)
@@ -223,8 +193,6 @@ theorem roundedMin_corner_rounding
     complement_subset_roundedComplement hε, roundedComplement_diff_subset hε,
     fun _ hx => roundedMin_eq_min_off_band hε hx⟩
 
-/-- Qualitative form on a compact manifold: positive independence on an open neighbourhood of the
-corner set gives a threshold `ε₀` below which `0` is a regular value of the rounded function. -/
 theorem exists_roundedMin_regular_of_compactSpace [CompactSpace M]
     {φ ψ : M → ℝ} (hφ : ContMDiff I 𝓘(ℝ, ℝ) ∞ φ) (hψ : ContMDiff I 𝓘(ℝ, ℝ) ∞ ψ)
     (hφreg : ∀ x, φ x = 0 → 0 ≤ ψ x → mfderiv I 𝓘(ℝ, ℝ) φ x ≠ 0)

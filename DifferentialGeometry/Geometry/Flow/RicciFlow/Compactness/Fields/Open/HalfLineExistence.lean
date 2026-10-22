@@ -7,7 +7,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Filter Bundle Manifold
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold Topology ContDiff BigOperators
@@ -411,7 +411,7 @@ theorem ricNorm_convergence
           (X.term ((subseq ∘ co.φ) k)).sigmaCompact
         letI : T2Space (X.term ((subseq ∘ co.φ) k)).M :=
           (X.term ((subseq ∘ co.φ) k)).t2
-        DifferentialGeometry.PDE.RicciFlow.ricciNorm (I := I)
+        DifferentialGeometry.RicciFlow.ricciNorm (I := I)
           (X.term ((subseq ∘ co.φ) k)).S t x)
       (fun t x ↦
         letI : TopologicalSpace P.M := P.topology

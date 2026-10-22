@@ -9,17 +9,13 @@ noncomputable section
 open Set Manifold MeasureTheory DifferentialGeometry
   DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
   DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Integral.Measure
-  DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+  DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- The exact v2 quarter-ball volume conclusion from the additive distance
-estimate. `hshift` is the still separate G4 input, in extended distance so that
-infinite distances cannot be hidden by `ENNReal.toReal`. No volume persistence
-or measure-preservation conclusion is assumed. -/
 theorem volume_transfer_of_distance_CX11 (C : ℝ) :
     ∃ τ₁ : ℝ, 0 < τ₁ ∧ τ₁ ≤ 1 ∧
     ∀ (H : ObservedHistory.{u}) (a t : Icc (0 : ℝ) H.horizon) (hat : a ≤ t)
@@ -131,4 +127,4 @@ theorem volume_transfer_of_distance_CX11 (C : ℝ) :
   rintro z ⟨q, hq, A, rfl⟩
   exact hcapture q hq A a le_rfl hat
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

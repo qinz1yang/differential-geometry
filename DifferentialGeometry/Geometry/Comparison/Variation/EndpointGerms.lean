@@ -1,7 +1,6 @@
 import DifferentialGeometry.Geometry.Comparison.Variation.SecondVariation
 import DifferentialGeometry.Geometry.Geodesic.Flow.CrossVectorFieldReduction
 
-
 noncomputable section
 
 namespace DifferentialGeometry.Geometry.Riemannian.Variation

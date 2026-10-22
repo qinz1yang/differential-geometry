@@ -1,46 +1,20 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialQualitySurgery
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialBirthBlockLookup
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventCanonicalWindowData
-
-/-!
-# S-CH11-FIX12 port of astra `PreparedSpatialRawCaps`（`PortC11P`）
-
-来源：donor `PreparedSpatialRawCaps.lean`（Jui-Hui `chapter11-astra` @ `a73e4bdbfd`）。
-donor 文本在本树 elaboration 失败。本 port 只有 elaboration 层面修补（no statement / definition /
-proof idea altered；不加 `set_option`）：
-* `TerminalStaticPresentation` 是 `CutoffRecordConcatenation` 里的 `private structure`。donor 的
-  `open private TerminalStaticPresentation … Canonical from …CutoffRecordConcatenation` 只打开了
-  结构名与 3 个 def，**字段投影**（`delta` / `order` / `neck` / `witness` / `inclusion`）是 private，
-  点记号 `T.delta`、`(S b).witness` 报 "Field `delta` from structure … is private"（约 40 处），
-  `T.Canonical` 报 "Invalid field `Canonical`"（2 处，点记号只查非 private 名）→ 把五个投影加进
-  `open private … from` 清单，点记号处一律改成全名应用 `TerminalStaticPresentation.delta T`
-  （机械替换，`T.witness.Output` ↦ `(TerminalStaticPresentation.witness T).Output`）；
-* 两处 hypothesis 里行尾点号 `….toMetricCutCapEvent).` 换行后接 `SamePresentation` 在本树
-  parser 报 "Invalid field notation: Identifier or numeral expected"（l.187 / 222）→
-  `.SamePresentation` 接回同一行（语义同）；
-* private 引理 `terminal_parent_centers_and_scales` 的 `{ι ι' : Type u}` 与调用处不符：调用处的
-  `ι := (…event i).transition.trace.tubes.Index : Type`（`HEq.{1}` vs 期望 `HEq.{u + 1}`），
-  `u` 是固定的 universe 参数 ⇒ 改成 `{ι ι' : Type}`（该引理只有这一处调用，且只在本文件内可见）；
-* 点记号替换后的陈述行超过 100 列 → 重排换行（项不变）；
-* 两处 `simpa only [H.toHistory.event_output j] using …`（`raw.inclusion_metric x v z` 与
-  `hwactual x v z`）里 simp 先把 `(H.toHistory.event j).outputMetric` 投影化简成
-  `(H.coreEvent j).toMetricCutCapEvent.outputMetric`，`event_output` 再也匹配不上：前者先 `have`
-  取 `raw.inclusion_metric x v z`，`rw [H.toHistory.event_output j] at` 它再 `exact`；后者的目标含依赖
-  类型（`T` 的类型挂着 `outputMetric`），`rw` 报 motive 不 type correct → 改
-  `(hwactual x v z).trans (congrArg (fun G => … G.inner …) (H.toHistory.event_output j))`
-  （FIX7 heartbeat 坑 (2) 的 congrArg 写法）；
-
-原路径 `PreparedSpatialRawCaps` 是只 import 本文件的 re-export shim。
--/
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialQualitySurgeryPortC11P
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialBirthBlockLookupPortC11P
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoff
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.CanonicalStaticWindow
+import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingComposition
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalCapWindows
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventCapCapture
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.PresentedStaticCapHistory
 
 set_option autoImplicit false
 noncomputable section
-open Set Filter Manifold DifferentialGeometry DifferentialGeometry.PDE.RicciFlow
+open Set Filter Manifold DifferentialGeometry DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff NNReal ENNReal Topology
-namespace GC.GeneralFlow
+namespace DifferentialGeometry.RicciFlow.Surgery
 universe u
 
 private local instance : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
@@ -65,7 +39,6 @@ private theorem translated_terminal_metric_heq
     HEq (translate_retained_event E c).terminal.metric E.terminal.metric :=
   metric_cast_open_heq (translated_terminal_open E.incoming c).symm E.terminal.metric
 
-/-- Transport only the terminal tuple. The incoming slabs are not identified. -/
 private theorem terminal_cap_family_transport
     {P Q D₀ N₀ P' Q' D₁ N₁ : OrientedThreeStage.{u}}
     {X : SmoothCutCapTransition P Q D₀ N₀}
@@ -154,8 +127,6 @@ private theorem terminal_cap_family_transport
     rfl, HEq.rfl, HEq.rfl, HEq.rfl, HEq.rfl, HEq.rfl, rfl,
     fun _ => HEq.rfl, rfl, x₀, δ, k, d, w, hscale, hmetric, hmetric, hcap⟩
 
-/-- Once terminal metrics and record-neck data agree, the signed parent chart
-point is the same. This lemma never projects an event-indexed static family. -/
 private theorem terminal_parent_centers_and_scales
     {P P' : OrientedThreeStage.{u}}
     {U : TopologicalSpace.Opens P.Carrier} {U' : TopologicalSpace.Opens P'.Carrier}
@@ -190,7 +161,6 @@ private theorem terminal_parent_centers_and_scales
   have hxx : x = x' := hx.trans hx'.symm
   exact ⟨heq_of_eq hxx, hq.trans ((congrArg (metricScalarAt g) hxx).trans hq'.symm)⟩
 
-/-- The transition itself, rather than the whole event, identifies its labels. -/
 private theorem index_data_of_same_transition
     {P Q D₀ N₀ P' Q' D₁ N₁ : OrientedThreeStage.{u}}
     {X : SmoothCutCapTransition P Q D₀ N₀}
@@ -374,7 +344,6 @@ private theorem exists_raw_cap_of_translated_record_necks
       (mfderiv ThreeModel ThreeModel raw.window x v)
       (mfderiv ThreeModel ThreeModel raw.window x z)) (H.toHistory.event_output j)
 
-/-- Preserve the same surgery and attach the original fine cap at every actual event. -/
 theorem PreparedSpatialChain.exists_surgery_with_retained_raw_caps
     {pBase : CutoffParameters} {C : ClosedBirthConstants}
     {P : OrientedThreeStage.{u}} {g : P.Metric} {Cdist : ℝ≥0}
@@ -392,7 +361,7 @@ theorem PreparedSpatialChain.exists_surgery_with_retained_raw_caps
     (initialControl : ∀ (H : ObservedHistory.{u}) (_ : InitialIdentification P g H),
       (∀ x, InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ x) ∧
         ∀ x, -3 / a₀ ≤ metricScalarAt (H.initialMetric 0) x) :
-    ∃ (F : GC.Interface.RawSurgery P g) (q : CutoffParameters) (κ : ℝ → ℝ)
+    ∃ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters) (κ : ℝ → ℝ)
       (records : ∀ n, ∀ i : Fin (F.tower.history n).eventCount,
         GeometricCutoffRecord (F.tower.history n).toHistory i q),
       (
@@ -607,4 +576,4 @@ private theorem raw_cap_request_premise_of_selected_family
   exact ⟨pFine.modelRadius, pFine.modelAccuracy, pFine.modelOrder, raw b,
     hR, hm, hε, hCanonical b, hScale b⟩
 
-end GC.GeneralFlow
+end DifferentialGeometry.RicciFlow.Surgery

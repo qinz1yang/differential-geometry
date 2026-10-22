@@ -2,8 +2,6 @@ import DifferentialGeometry.Geometry.Measure.Area.Manifold
 import Mathlib.Geometry.Manifold.Riemannian.Basic
 import DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
 
-
-
 noncomputable section
 
 open Bundle Manifold DifferentialGeometry MeasureTheory
@@ -13,8 +11,6 @@ open scoped Bundle Manifold ContDiff
 namespace DifferentialGeometry.Geometry
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
-
-
 
 def standardEuclideanMetric (F : Type*) [NormedAddCommGroup F] [InnerProductSpace ℝ F] :
     SmoothRiemannianMetric 𝓘(ℝ, F) F where

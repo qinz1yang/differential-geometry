@@ -3,7 +3,6 @@ import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 import Mathlib.Analysis.Calculus.Deriv.Basic
 import Mathlib.Analysis.InnerProductSpace.Calculus
 
-
 open scoped Topology BigOperators ContDiff
 
 namespace DifferentialGeometry.Topology.Morse.CellAttachment
@@ -1398,7 +1397,6 @@ theorem continuousOn_modifiedCollarRetraction_sublevel {n k : ℕ} (hk : k ≤ n
       rw [ite_eq_right hb]
       exact hr3.symm
   · exact continuous_id.continuousOn.mono (by intro y hy; exact hy.1)
-
 
 private theorem continuousAt_collarRatioHomotopy {n k : ℕ} (hk : k ≤ n) (ε : ℝ)
     (p : Set.Icc (0 : ℝ) 1 × MorseModel n) (hP : ‖posPart hk p.2‖ ≠ 0) :

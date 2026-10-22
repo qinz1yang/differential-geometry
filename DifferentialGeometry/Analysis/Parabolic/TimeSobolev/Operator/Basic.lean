@@ -76,5 +76,4 @@ theorem timeOp_sub_norm_le
   rw [timeOp_sub A B hA hB CA CB C hCA hCB hC]
   exact timeOp_norm_le _ _ C hC
 
-
 end DifferentialGeometry.Analysis.Parabolic.TimeSobolev

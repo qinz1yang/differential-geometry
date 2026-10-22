@@ -2,22 +2,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Kappa.KappaSee
 import DifferentialGeometry.Analysis.Calculus.Derivative.Right
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.SmallVol.WindowGlueC11V
 
-/-!
-# K4 / K5 骨架（O-CH11-KAPPA G4，后缀 `_C11Q`）
-
-* **K5 体积解释**（`redVolume_ge_of_lowActionPatch_C11Q`）：时钟 `w` 切片上开集 `U`，
-  `vol U ≥ κ₀ w³`，且 `U` 每点是非 barely admissible 极小端点、`l ≤ C` ⇒
-  `Ṽ_{(t,x)}(w) ≥ κ₀ e^{−C} (4π)^{−3/2}`（照树内 `exists_test_volume_lower_of_regular_endpoint_block`
-  的 `hRV` 段；树内 adapter 缺口，digest §1 K5 / §4.5）。
-* **K5 装配**（`seedReducedVolumeLower_of_patch_C11Q`）：K0 patch（深度 `3r²/4`、`B(O⋆, r/20)`、
-  体积 `(A⁻¹e⁻⁵⁷/512)(r/20)³`）+ K4 点 + K5a（拼接，仍为前提）⇒ `SeedReducedVolumeLower_C11Q`，
-  `v_A = κ₀(A) e^{−C₅(A)} (4π)^{−3/2}`。
-* **K4 ⇐ K2 + K3（极大值原理骨架）**（`boundedReducedLength_of_maxPrinciple_C11Q`）：带状
-  右上支撑比较 `le_of_upper_support_band_C11Q`（树内 `le_of_upper_support` 的带状版）作用于
-  `N(v) − η v`；K3 的屏障让 K2 的支撑条件在带内成立；半时钟终点 `v₁ = r/√2` 处 `M(v₁)` 被达到
-  （K3 空间逃逸），极小点在 `B(O, r/10)`（`shift = 0`）且是非 barely admissible 极小（K3）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -26,10 +10,10 @@ open Set Filter DifferentialGeometry MeasureTheory
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal Topology
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -37,8 +21,6 @@ private local instance (P : OrientedThreeStage.{u}) : MeasurableSpace P.Carrier 
   borel P.Carrier
 
 private local instance (P : OrientedThreeStage.{u}) : BorelSpace P.Carrier := ⟨rfl⟩
-
-/-! ## K5 体积解释 -/
 
 private theorem exp_density_mul_clock_volume_eq_C11Q {v C κ₀ : ℝ} (hv : 0 < v) :
     Real.exp (-C - (3 / 2 : ℝ) * Real.log (v ^ 2) -
@@ -63,8 +45,6 @@ private theorem exp_density_mul_clock_volume_eq_C11Q {v C κ₀ : ℝ} (hv : 0 <
   have he2 := (Real.exp_pos ((3 / 2 : ℝ) * Real.log (4 * Real.pi))).ne'
   field_simp
 
-/-- **K5 体积解释**：时钟 `w` 切片上的开集 `U`（`vol U ≥ κ₀ w³`），每点是非 barely admissible 极小
-端点且 `𝓛 ≤ 2Cw`（`l ≤ C`）⇒ `Ṽ_{(t,x)}(w) ≥ κ₀ e^{−C} (4π)^{−3/2}`。 -/
 theorem redVolume_ge_of_lowActionPatch_C11Q (R : RetainedCoreHistory.{u}) {Bf : ℝ}
     (hBf : ScalarFloor_C11Q R Bf) (t : Icc (0 : ℝ) R.toHistory.horizon)
     (x : (R.toHistory.stageAt t).Carrier) {w κ₀ C : ℝ} (hw : 0 < w)
@@ -131,18 +111,14 @@ theorem redVolume_ge_of_lowActionPatch_C11Q (R : RetainedCoreHistory.{u}) {Bf : 
       lintegral_mono_ae ((ae_restrict_mem hU.measurableSet).mono fun q hq => hdens q hq)
     _ ≤ _ := lintegral_mono_set hsub
 
-/-- K0 patch 的体积系数换到时钟 `w = √(3/4) r`：`κ₀(A) = (A⁻¹e⁻⁵⁷/512)(1/20)³/(√(3/4))³`。 -/
 def seedPatchKappa₀_C11Q (A : ℝ) : ℝ :=
   A⁻¹ * Real.exp (-57) / 512 * (1 / 20) ^ 3 / Real.sqrt (3 / 4) ^ 3
 
-/-- K5 的 `v_A = κ₀(A) e^{−C₅(A)} (4π)^{−3/2}`。 -/
 def seedVolumeLowerConst_C11Q (C₅ : ℝ → ℝ) (A : ℝ) : ℝ :=
   seedPatchKappa₀_C11Q A * Real.exp (-C₅ A) * (4 * Real.pi) ^ (-(3 / 2 : ℝ))
 
-/-- **K5 装配**：K0（patch）+ K4（低作用量点）+ K5a（拼接：patch 上处处 `l ≤ C₅`）+ 体积解释
-⇒ `SeedReducedVolumeLower_C11Q`（`v_A = κ₀(A) e^{−C₅(A)} (4π)^{−3/2}`，深度 `3r²/4`）。 -/
 theorem seedReducedVolumeLower_of_patch_C11Q {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {nr C₄ C₅ : ℝ → ℝ}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {nr C₄ C₅ : ℝ → ℝ}
     (hK0 : SeedPatchTransport_C11Q.{u})
     (hK4 : BoundedReducedLengthNearSeed_C11Q F δ α nr C₄)
     (hK5a : SeedPatchLowAction_C11Q F δ α nr C₄ C₅) :
@@ -238,11 +214,6 @@ theorem seedReducedVolumeLower_of_patch_C11Q {P : OrientedThreeStage.{u}} {g : P
   rw [show 3 / 4 * r ^ 2 = w ^ 2 from hw2.symm, Real.sqrt_sq hw.le]
   exact hfinal
 
-/-! ## K4 ⇐ K2 + K3：极大值原理骨架 -/
-
-/-- **带状右上支撑比较**（树内 `le_of_upper_support` 的带状版，右导数）：`f` 在 `[a, b]` 连续、
-`f a ≤ c`，且只在 `c < f t < c + 1` 处有右上支撑、导数 `< 0` ⇒ `f ≤ c`。（证明只在 `f = c + δ`，
-`δ < 1` 的首次越界点用支撑。） -/
 theorem le_of_upper_support_band_C11Q {f : ℝ → ℝ} {a b c : ℝ}
     (hf : ContinuousOn f (Icc a b)) (ha : f a ≤ c)
     (hsupport : ∀ t ∈ Ico a b, c < f t → f t < c + 1 →
@@ -296,7 +267,6 @@ theorem le_of_upper_support_band_C11Q {f : ℝ → ℝ} {a b c : ℝ}
       exact ⟨z, ⟨show z ∈ S from hz_lt.le, hz_mem⟩⟩
   exact hs_all ht
 
-/-- 时钟切片的取值：`0 ≤ t − v²` ⇒ `clockSlice t v = t − v²`。 -/
 theorem clockSlice_val_C11Q (R : RetainedCoreHistory.{u}) (t : Icc (0 : ℝ) R.toHistory.horizon)
     {v : ℝ} (h : 0 ≤ (t : ℝ) - v ^ 2) : (clockSlice_C11Q R t v : ℝ) = (t : ℝ) - v ^ 2 := by
   have htH : (t : ℝ) - v ^ 2 ≤ R.horizon := by
@@ -305,7 +275,6 @@ theorem clockSlice_val_C11Q (R : RetainedCoreHistory.{u}) (t : Icc (0 : ℝ) R.t
     nlinarith only [this, sq_nonneg v]
   rw [clockSlice_C11Q, Set.projIcc_of_mem _ ⟨h, htH⟩]
 
-/-- cutoff 值有限时的拆解：`q` 在截断区内，且 `𝓛(q) = L` 满足 `2vL + 2rv ≤ max m 0`（`φ ≥ 1`）。 -/
 theorem cutoffValue_spec_C11Q (R : RetainedCoreHistory.{u}) {Bf r A : ℝ}
     {t b : Icc (0 : ℝ) R.toHistory.horizon} (hbt : b ≤ t) {p : (R.toHistory.stageAt t).Carrier}
     (seedTrace : BackwardPointTrace R.toHistory (R.toHistory.activeStage b)
@@ -354,7 +323,6 @@ theorem cutoffValue_spec_C11Q (R : RetainedCoreHistory.{u}) {Bf r A : ℝ}
       · exact hX.le.trans (le_max_right _ _)
   · exact absurd hq WithTop.top_ne_coe
 
-/-- `M(v) = ↑m` ⇒ `m = N(v) · 2rv · e^{Cv²/r² + 32v/r}`。 -/
 theorem cutoffMin_eq_normalized_C11Q (R : RetainedCoreHistory.{u}) {Bf r A C : ℝ}
     {t b : Icc (0 : ℝ) R.toHistory.horizon} (hbt : b ≤ t) {p : (R.toHistory.stageAt t).Carrier}
     (seedTrace : BackwardPointTrace R.toHistory (R.toHistory.activeStage b)
@@ -369,7 +337,6 @@ theorem cutoffMin_eq_normalized_C11Q (R : RetainedCoreHistory.{u}) {Bf r A C : �
   rw [Real.exp_neg]
   field_simp
 
-/-- K4 常数：`C₄(A) = (4 e^{C₂(A)/2 + 32/√2} − 1)/√2`。 -/
 def boundedLengthConst_C11Q (C₂ : ℝ → ℝ) (A : ℝ) : ℝ :=
   (4 * Real.exp (C₂ A / 2 + 32 / Real.sqrt 2) - 1) / Real.sqrt 2
 
@@ -414,13 +381,8 @@ private theorem normalizedEndpoint_of_upperSupport_C11Q {N : ℝ → ℝ} {v₀ 
     exact mul_le_mul_of_nonneg_left (sub_le_self _ hv₀pos.le) hηpos.le
   linarith only [h, h1, hNv₀]
 
-/-- **K4 ⇐ K2 + K3（极大值原理）**：屏障 `Λ_A ≥ 4 e^{C₂/2 + 32/√2}`（K3 的参数小性要压过 K2 的增长；
-`C₂ ≥ 0`）。对 `f(v) = N(v) − η(v − v₀)`（`η = 1/(2v₁)`，`v₁ = r/√2`，`N(v₀) ≤ 2` 由 K2 初值）用
-带状右上支撑比较：带内 `N < 4` ⇒ `M(v) < Λ·2rv` ⇒ K3 给可达极小且 regular ⇒ K2 的支撑导数
-`≤ η/2` ⇒ `f` 的支撑导数 `< 0`。故 `N(v₁) ≤ 3`，`M(v₁) < (7/2)e^{…}·2rv₁`，再由 K3 取极小点：
-截断区（`shift = 0`）⇒ `q ∈ B(O₁, r/10)`；`φ ≥ 1` ⇒ `𝓛(q) ≤ (4e^{…} − 1) r`，即 `l ≤ C₄(A)`。 -/
 theorem boundedReducedLength_of_maxPrinciple_C11Q {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {nr C₂ Λ : ℝ → ℝ}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {nr C₂ Λ : ℝ → ℝ}
     (hC₂ : ∀ A, 0 < A → 0 ≤ C₂ A)
     (hΛ : ∀ A, 0 < A → 4 * Real.exp (C₂ A / 2 + 32 / Real.sqrt 2) ≤ Λ A)
     (hK2 : LocalizedLCutoffInequality_C11Q F nr C₂)
@@ -442,7 +404,6 @@ theorem boundedReducedLength_of_maxPrinciple_C11Q {P : OrientedThreeStage.{u}} {
   have hΛA := hΛ A hA
   have hΛpos : 0 < Λ A := lt_of_lt_of_le (by positivity) hΛA
   set N := cutoffMinNormalized_C11Q R Bf r A (C₂ A) hbt seedTrace x with hN
-  -- 时钟事实
   have hclock : ∀ v, 0 < v → v ≤ v₁ →
       (clockSlice_C11Q R t v : ℝ) = (t : ℝ) - v ^ 2 ∧
       b ≤ clockSlice_C11Q R t v ∧ clockSlice_C11Q R t v ≤ t := by
@@ -482,7 +443,6 @@ theorem boundedReducedLength_of_maxPrinciple_C11Q {P : OrientedThreeStage.{u}} {
       linarith only [hvr]
     rw [hE₁]
     linarith only [h1, h2]
-  -- `N < K` ⇒ `M = ↑m`，`m < K e^{E₁} · 2rv`
   have hbelow : ∀ v, 0 < v → v ≤ v₁ → ∀ K : ℝ, 0 < K → N v < K →
       ∃ m : ℝ, cutoffMin_C11Q R Bf r A hbt seedTrace x v = (m : WithTop ℝ) ∧
         m < K * Real.exp E₁ * (2 * r * v) := by
@@ -501,7 +461,6 @@ theorem boundedReducedLength_of_maxPrinciple_C11Q {P : OrientedThreeStage.{u}} {
         mul_lt_mul_of_pos_right hNv hpos
       _ ≤ K * (2 * r * v * Real.exp E₁) := by gcongr
       _ = K * Real.exp E₁ * (2 * r * v) := by ring
-  -- 屏障下：可达极小、regular、截断区、作用量界
   have hattain : ∀ v, 0 < v → v ≤ v₁ → ∀ m : ℝ,
       cutoffMin_C11Q R Bf r A hbt seedTrace x v = (m : WithTop ℝ) →
       m < Λ A * (2 * r * v) →
@@ -533,7 +492,6 @@ theorem boundedReducedLength_of_maxPrinciple_C11Q {P : OrientedThreeStage.{u}} {
     have hregq : IsRegularMinimizerEndpoint_C11Q R Bf t (clockSlice_C11Q R t v) x q :=
       (hK3' v ⟨hv, hvle⟩).1 q (by rw [hcostL]; exact WithTop.coe_le_coe.mpr hLbound)
     exact ⟨⟨hmem1, hmem2⟩, q, hq, hregq, hreg, L, hcostL, hX⟩
-  -- 初值
   obtain ⟨v₀, ⟨hv₀pos, hv₀lt⟩, hNv₀⟩ := hinit 1 one_pos
   have hv₀lt' : v₀ < v₁ := hv₀lt
   have hNv₀' : N v₀ ≤ 2 := by linarith only [hNv₀]
@@ -555,7 +513,6 @@ theorem boundedReducedLength_of_maxPrinciple_C11Q {P : OrientedThreeStage.{u}} {
     have := Real.exp_pos E₁
     linarith only [this, hΛA]
   obtain ⟨hmem, q, -, hqreg, hreg, L, hL, hX⟩ := hattain v₁ hv₁pos le_rfl m₁ hM₁ hm₁Λ
-  -- 搬到 `s₁`
   have hval₁ := (hclock v₁ hv₁pos le_rfl).1
   have hs₁eq : clockSlice_C11Q R t v₁ = s₁ := Subtype.ext (by rw [hval₁, hs₁, hv₁sq])
   subst hs₁eq
@@ -585,13 +542,8 @@ theorem boundedReducedLength_of_maxPrinciple_C11Q {P : OrientedThreeStage.{u}} {
     rw [hconst]
     exact hL'
 
-/-! ## 强链：K0、K4、K5（体积解释）、K6 都已证 -/
-
-/-- **强链**：K0（G2）、K6（G3）、K4 ⇐ K2 + K3（极大值原理，本组）、K5 ⇐ K0 + K4 + K5a + 体积解释
-（本组）都已证。剩余前提 = K1、K1 → K2、K3、K1 → K5a（拼接）与常数相容
-（`C₂ ≥ 0`，`Λ_A ≥ 4 e^{C₂/2 + 32/√2}`）；全部在同一 `nr`。 -/
 theorem localKappa_of_K1_K2_K3_K5a_C11Q {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {nr C₂ Λ C₅ : ℝ → ℝ}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {nr C₂ Λ C₅ : ℝ → ℝ}
     (hK1 : ∀ n, AdmissibleLCalculus_C11Q (F.tower.history n))
     (hK2 : (∀ n, AdmissibleLCalculus_C11Q (F.tower.history n)) →
       LocalizedLCutoffInequality_C11Q F nr C₂)
@@ -605,114 +557,4 @@ theorem localKappa_of_K1_K2_K3_K5a_C11Q {P : OrientedThreeStage.{u}} {g : P.Metr
     (seedReducedVolumeLower_of_patch_C11Q seedPatchTransport_C11Q
       (boundedReducedLength_of_maxPrinciple_C11Q hC₂ hΛ (hK2 hK1) hK3) (hK5a hK1))
 
-/-- 型对齐：G1 链 `localKappa_of_K0_to_K6_C11Q` 的 K0 / K4 / K5 / K6 前提全部由已证定理填入。 -/
-example {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {nr C₂ Λ C₅ : ℝ → ℝ}
-    (hK1 : ∀ n, AdmissibleLCalculus_C11Q (F.tower.history n))
-    (hK2 : (∀ n, AdmissibleLCalculus_C11Q (F.tower.history n)) →
-      LocalizedLCutoffInequality_C11Q F nr C₂)
-    (hK3 : SurgeryActionBarrier_C11Q F δ α nr Λ)
-    (hC₂ : ∀ A, 0 < A → 0 ≤ C₂ A)
-    (hΛ : ∀ A, 0 < A → 4 * Real.exp (C₂ A / 2 + 32 / Real.sqrt 2) ≤ Λ A)
-    (hK5a : (∀ n, AdmissibleLCalculus_C11Q (F.tower.history n)) →
-      SeedPatchLowAction_C11Q F δ α nr (boundedLengthConst_C11Q C₂) C₅) :
-    LocalKappaSupply_P6B F δ α nr :=
-  (localKappa_of_K0_to_K6_C11Q seedPatchTransport_C11Q hK1 hK2 hK3
-    (fun h2 h3 => boundedReducedLength_of_maxPrinciple_C11Q hC₂ hΛ h2 h3)
-    (fun h0 _ h4 => seedReducedVolumeLower_of_patch_C11Q h0 h4 (hK5a hK1))
-    controlledBallVolumeFromReducedVolume_holds_C11Q).toP6B
-
-/-- **consumer（G4，简报要求）**：K 链（同一 `nr`）+ S7 ⇒ P6B window（真实 `nr`）；再加 Q3 的小尺度
-`hsmall`（SMALLVOL 的显式形）⇒ `nr := 0` window（`localKappaWindow_zero_of_window_and_small_C11V`）
-⇒ `Pre841Data_C11K`（`pre841Data_of_window_C11K`）⇒ 其 `volume_ge` 的基点块。 -/
-example {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {nr C₂ Λ C₅ : ℝ → ℝ}
-    (hK1 : ∀ n, AdmissibleLCalculus_C11Q (F.tower.history n))
-    (hK2 : (∀ n, AdmissibleLCalculus_C11Q (F.tower.history n)) →
-      LocalizedLCutoffInequality_C11Q F nr C₂)
-    (hK3 : SurgeryActionBarrier_C11Q F δ α nr Λ)
-    (hC₂ : ∀ A, 0 < A → 0 ≤ C₂ A)
-    (hΛ : ∀ A, 0 < A → 4 * Real.exp (C₂ A / 2 + 32 / Real.sqrt 2) ≤ Λ A)
-    (hK5a : (∀ n, AdmissibleLCalculus_C11Q (F.tower.history n)) →
-      SeedPatchLowAction_C11Q F δ α nr (boundedLengthConst_C11Q C₂) C₅)
-    (hacc : LargerBallAccuracySupply_C11S δ α) {A κ' : ℝ} (hA : 0 < A) (hκ' : 0 < κ')
-    (hsmallScale : ∃ T : ℝ, 0 < T ∧
-      ∀ n, let H := (F.tower.history n).toHistory;
-      ∀ (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier) (r : ℝ),
-        T ≤ (t : ℝ) →
-        2 * r ^ 2 < (t : ℝ) →
-        hasSmallParabolicCurvature H t p r →
-        ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ ballVolume (H.stageMetric (H.activeStage t) t) p r →
-        ∀ (aSeed : Icc (0 : ℝ) H.horizon) (haT : aSeed ≤ t),
-          (aSeed : ℝ) = (t : ℝ) - r ^ 2 →
-        ∀ seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage t)
-          (H.activeStage_mono haT) p,
-        ∀ (v : Icc (0 : ℝ) H.horizon) (hav : aSeed ≤ v) (hvt : v ≤ t),
-          (t : ℝ) - r ^ 2 / 2 ≤ (v : ℝ) →
-        ∀ x ∈ riemannianBallOf (H.stageMetric (H.activeStage v) v)
-          (seedTrace.point (H.activeStage v) (H.activeStage_mono hav) (H.activeStage_mono hvt))
-          (A * r),
-        ∀ ρ' : ℝ, 0 < ρ' → ρ' < nr v / 100 → ρ' < r / 100 →
-          H.isParabolicallyRmControlledBall v x ρ' →
-          ENNReal.ofReal (κ' * ρ' ^ 3) ≤ ballVolume (H.stageMetric (H.activeStage v) v) x ρ')
-    (ind : ℕ → ℕ)
-    (N : Pre841NativeData_C11K (fun n => (F.tower.history (ind n)).toHistory))
-    (t : ∀ n, Icc (0 : ℝ) (F.tower.history (ind n)).toHistory.horizon)
-    (p : ∀ n, ((F.tower.history (ind n)).toHistory.stageAt (t n)).Carrier) (r : ℕ → ℝ)
-    (hlate : Tendsto (fun n => (t n : ℝ)) atTop atTop)
-    (htime : ∀ n, 2 * r n ^ 2 < (t n : ℝ))
-    (hsmall : ∀ n, hasSmallParabolicCurvature (F.tower.history (ind n)).toHistory (t n) (p n)
-      (r n))
-    (hvol : ∀ n, ENNReal.ofReal (A⁻¹ * r n ^ 3) ≤
-      ballVolume ((F.tower.history (ind n)).toHistory.stageMetric
-        ((F.tower.history (ind n)).toHistory.activeStage (t n)) (t n)) (p n) (r n))
-    (aSeed : ∀ n, Icc (0 : ℝ) (F.tower.history (ind n)).toHistory.horizon)
-    (haT : ∀ n, aSeed n ≤ t n) (hclock : ∀ n, (aSeed n : ℝ) = (t n : ℝ) - r n ^ 2)
-    (seedTrace : ∀ n, BackwardPointTrace (F.tower.history (ind n)).toHistory
-      ((F.tower.history (ind n)).toHistory.activeStage (aSeed n))
-      ((F.tower.history (ind n)).toHistory.activeStage (t n))
-      ((F.tower.history (ind n)).toHistory.activeStage_mono (haT n)) (p n))
-    (s : ∀ n, Icc (0 : ℝ) (F.tower.history (ind n)).toHistory.horizon)
-    (hst : ∀ n, s n ≤ t n)
-    (y : ∀ n, ((F.tower.history (ind n)).toHistory.stageAt (s n)).Carrier) (R : ℕ → ℝ)
-    (hR : ∀ n, 0 < R n)
-    (hradii : Tendsto (fun n => r n / 200 * Real.sqrt (R n)) atTop atTop)
-    (hwin : ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, (t n : ℝ) - r n ^ 2 / 2 ≤ (s n : ℝ) - T / R n)
-    (hdist : ∀ D T : ℝ, 0 < D → 0 < T → ∀ᶠ n in atTop,
-      ∀ x ∈ riemannianBallOf ((F.tower.history (ind n)).toHistory.stageMetric
-          ((F.tower.history (ind n)).toHistory.activeStage (s n)) (s n)) (y n)
-          (D / Real.sqrt (R n)),
-      ∀ (w : Icc (0 : ℝ) (F.tower.history (ind n)).toHistory.horizon) (hws : w ≤ s n),
-        (s n : ℝ) - T / R n ≤ w →
-      ∀ tr : BackwardPointTrace (F.tower.history (ind n)).toHistory
-        ((F.tower.history (ind n)).toHistory.activeStage w)
-        ((F.tower.history (ind n)).toHistory.activeStage (s n))
-        ((F.tower.history (ind n)).toHistory.activeStage_mono hws) x,
-      ∀ haw : aSeed n ≤ w,
-        riemannianEDistOf ((F.tower.history (ind n)).toHistory.stageMetric
-            ((F.tower.history (ind n)).toHistory.activeStage w) w)
-          ((seedTrace n).point ((F.tower.history (ind n)).toHistory.activeStage w)
-            ((F.tower.history (ind n)).toHistory.activeStage_mono haw)
-            ((F.tower.history (ind n)).toHistory.activeStage_mono (hws.trans (hst n))))
-          (tr.point ((F.tower.history (ind n)).toHistory.activeStage w) le_rfl
-            ((F.tower.history (ind n)).toHistory.activeStage_mono hws)) <
-          ENNReal.ofReal (A * r n)) :
-    ∃ κ : ℝ, 0 < κ ∧ ∀ᶠ n in atTop,
-      ∀ x ∈ riemannianBallOf ((F.tower.history (ind n)).toHistory.stageMetric
-          ((F.tower.history (ind n)).toHistory.activeStage (s n)) (s n)) (y n)
-          (A / Real.sqrt (R n)),
-      ∀ ρ' : ℝ, 0 < ρ' → ρ' ≤ 1 / Real.sqrt (R n) →
-        (F.tower.history (ind n)).toHistory.isParabolicallyRmControlledBall (s n) x ρ' →
-        ENNReal.ofReal (κ * ρ' ^ 3) ≤
-          ballVolume ((F.tower.history (ind n)).toHistory.stageMetric
-            ((F.tower.history (ind n)).toHistory.activeStage (s n)) (s n)) x ρ' := by
-  have hloc : LocalKappaSupply_P6B F δ α nr :=
-    (localKappa_of_K1_K2_K3_K5a_C11Q hK1 hK2 hK3 hC₂ hΛ hK5a).toP6B
-  obtain ⟨κ, hκ, hW⟩ :=
-    localKappaWindow_of_late_P6B (localKappaLateSupply_of_envelope_P6B hacc hloc) A hA
-  have hW0 := localKappaWindow_zero_of_window_and_small_C11V hW hsmallScale
-  let d := pre841Data_of_window_C11K (lt_min hκ hκ') hW0 ind N t p r hlate htime hsmall hvol
-    aSeed haT hclock seedTrace s hst y R hR hradii hwin hdist
-  exact ⟨d.kappa, d.kappa_pos, d.eventually_localKappa_base A⟩
-
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

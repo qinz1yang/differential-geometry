@@ -3,12 +3,6 @@ import DifferentialGeometry.Geometry.Exponential.Flat.KleinAutomorphismCycle
 import DifferentialGeometry.Geometry.Exponential.Flat.OrderThreeLineHolonomy
 import DifferentialGeometry.Geometry.Exponential.Flat.TetrahedralTorsion
 
-/-!
-An actual normal four-element half-turn point subgroup and a nontrivial order-three motion
-cannot occur in a free positive lattice affine group. Conjugation has an actual three-cycle;
-its internally derived zero average supplies the genuine tetrahedral torsion obstruction.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -66,7 +60,6 @@ private theorem four_cycle_average_trace (K : Type*) [instG : Group K]
   calc
     _ = v + (rho a v + (L (rho a v) + L (L (rho a v)))) := by abel
     _ = 0 := he
-
 
 theorem affineFree_normalKlein_three_obstruction (G : Subgroup (E3 ≃ᵃⁱ[ℝ] E3))
     [instH : Finite (affineLinearHom.comp G.subtype).range] (b : Basis (Fin 3) ℝ E3)

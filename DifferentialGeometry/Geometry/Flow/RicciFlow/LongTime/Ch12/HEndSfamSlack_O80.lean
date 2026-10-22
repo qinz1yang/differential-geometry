@@ -2,26 +2,19 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HEndSfamWired_
 
 set_option autoImplicit false
 
-/-! # CH12-O80 G1: `hEndSfam_wired_v2_O80` = the `hEndSfam` binder of `hone_v2_O80` (slack premise
-`IsWThickSequence_S13 S (Kth * wstar)`), from `hEnd_wired_O74` (text = `hEndSfam_wired_O74`, `scratch/o80/gen_g1.py`).
-
-Edits ([FROZEN] CH12-O80 slack): `(Kth : ℝ)`; `hthickW'F` premise `IsWThickSequence_S13 S (Kth * wstar)`; `hNewLimF` takes the
-same premises `S, Φ, C, hcan, IsWThickSequence_S13 S (Kth * wstar)` (supplied by the hEndSfam lambda; C / hcan: FIX O81-F1); hW of the conclusion at
-`Kth * wstar`.  hMIN / hanchor / hthickW' output stay at `wstar`. -/
-
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology Set
-open Manifold GC.LongTime DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.RicciFlow.Surgery.Topology Set
+open Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.CheegerGromovCompactness
 open TopologicalSpace Bundle
 open scoped Manifold ContDiff ENNReal
 
 universe u
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 section CX3
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Riemannian
@@ -30,7 +23,7 @@ attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddC
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
 
 theorem hEndSfam_wired_v2_O80 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (Kth : ℝ)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (Kth : ℝ)
     (hHG03 : ∀ H : FiniteVolumeHyperbolicModel.{u}, Nonempty (HyperbolicTruncation H))
     (hHG06 : ∀ (H : FiniteVolumeHyperbolicModel.{u}) (o : H.Carrier) (η : ℝ), 0 < η →
       ∃ ξ : ℝ, 0 < ξ ∧ ∃ n : ℕ, ξ = 1 / ((n : ℝ) + 1) ∧ η⁻¹ < ξ⁻¹ ∧
@@ -195,4 +188,4 @@ theorem hEndSfam_wired_v2_O80 {P : OrientedThreeStage.{u}} {g : P.Metric}
 
 end CX3
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Metric.DeTurck.Coordinates.Components
-open DifferentialGeometry.Geometry.Operator
 
+open DifferentialGeometry.Geometry.Operator
 
 noncomputable section
 
@@ -8,8 +8,7 @@ open Set Function
 open scoped Topology ContDiff Matrix Manifold
 
 namespace DifferentialGeometry
-namespace PDE
-namespace DeTurck
+namespace RicciFlow.DeTurck
 
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.DivergenceTheorem
@@ -233,6 +232,5 @@ theorem chartDeTurckVFComp_continuous_in_metric_at
     · exact chartChristoffel_continuous_in_metric_at (I := I) g_DT α y s h_entry h_partial hx a b k
     · exact continuousOn_const
 
-end DeTurck
-end PDE
+end RicciFlow.DeTurck
 end DifferentialGeometry

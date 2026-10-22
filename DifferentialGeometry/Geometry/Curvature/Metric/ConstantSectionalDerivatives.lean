@@ -81,8 +81,6 @@ private theorem covStep_metricRm04_eval_eq_zero_of_constant_sectional
   simp [Fin.sum_univ_four, Function.update, b, d]
   ring
 
-/-- A metric with one constant sectional numerator coefficient has parallel
-curvature. The statement remains valid for manifolds with boundary. -/
 theorem covStep_metricRm04_eq_zero_of_constant_sectional :
     covStep g 4 (metricRm04 g) = 0 := by
   classical
@@ -102,8 +100,6 @@ theorem covStep_metricRm04_eq_zero_of_constant_sectional :
   rw [hslots] at hz
   exact hz
 
-/-- Every positive-order actual covariant curvature tensor vanishes for a
-metric with constant sectional curvature. -/
 theorem curvCovDeriv_succ_eq_zero_of_constant_sectional (k : ℕ) :
     curvCovDeriv g (k + 1) = 0 := by
   induction k with

@@ -7,7 +7,7 @@ noncomputable section
 open Bundle Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor0SBundle
@@ -68,4 +68,4 @@ theorem ricciPair_terminal_nonpos_of_nonnegative_of_rhsContinuous
   exact div_nonpos_of_nonneg_of_nonpos (hnonneg s ⟨hs.1.le, hs.2.le⟩)
     (sub_nonpos.mpr hs.2.le)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

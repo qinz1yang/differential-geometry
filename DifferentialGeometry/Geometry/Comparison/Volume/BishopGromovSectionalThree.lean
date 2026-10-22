@@ -3,14 +3,6 @@ import DifferentialGeometry.Geometry.Collapse.CurvatureScale
 import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Properties
 import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Scaling
 
-/-!
-# Three-dimensional local volume comparison from sectional curvature
-
-The metric, distance, complete-space and boundaryless instances are retained explicitly.
-The sectional and Ricci conventions are those of the inherited comparison library.
-The two Riemannian ball-volume definitions are identified through metric compatibility.
--/
-
 set_option autoImplicit false
 
 noncomputable section

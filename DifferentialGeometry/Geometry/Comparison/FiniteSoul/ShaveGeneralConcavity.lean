@@ -1,21 +1,6 @@
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShaveGeneralSteps
 import DifferentialGeometry.Geometry.Comparison.Nonnegative.BoundaryConcavity
 
-/-!
-# General-dimension S-SHAVE, A2: concavity of the boundary distance from the orthogonal shift
-
-Lane CMS3-SHAVE (frozen interface A2 of `build-logs/scratch/D-CMS3/FiniteSoulThreeInterfaces.lean`).
-For a complete metric `g` of class `C^{r+1}` (`2 ≤ r`, `hnorm`) with `sec ≥ 0` in ANY dimension and a
-totally convex set `C` with the orthogonal boundary shift `hshiftC` (the conclusion of A1 at every
-interior point), the function `t ↦ d(γ_p t, ∂C)` is concave on every interval `[0, ℓ]` mapped into `C`
-by `γ_p = π ∘ φ_·(p)` (`concaveOn_infDist_frontier_of_orthogonalShift`).
-
-The proof is CMS-B's `ShaveConcavity.lean` with the steps `infDist_frontier_step_of_shift`
-(`ShaveGeneralSteps.lean`): `concaveOn_of_linear_upper_support`; at an interior parameter either the
-open arc lies on `∂C` (open core `IsTotallyConvexFinite.proj_geodesicFlow_mem_interior`), or the two
-one-sided steps give the linear upper support.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -36,8 +21,6 @@ attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddC
 
 variable {r : ℕ∞}
 
-/-- **Linear upper support of `d(γ_p ·, ∂C)` at an interior point of `C`** (any dimension, from the
-orthogonal boundary shift). -/
 theorem exists_upper_support_infDist_frontier_geodesicFlow_of_shift [NeZero (Module.finrank ℝ E)]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -88,7 +71,6 @@ theorem exists_upper_support_infDist_frontier_geodesicFlow_of_shift [NeZero (Mod
   have hue' : g.inner (g.geodesicFlow p s).proj u e' = -g.inner (g.geodesicFlow p s).proj u e := by
     rw [he'def, shaveInner_smul_right]
     ring
-  -- the geodesic read from `s`
   have hflow : ∀ y : ℝ, (g.geodesicFlow p y).proj =
       g.expMap (⟨(g.geodesicFlow p s).proj, (y - s) • v⟩ : TangentBundle I M) := by
     intro y
@@ -153,9 +135,6 @@ theorem exists_upper_support_infDist_frontier_geodesicFlow_of_shift [NeZero (Mod
     refine hres.trans (le_of_eq ?_)
     ring
 
-/-- **A2. Concavity from the orthogonal boundary shift** (dimension-free; `2 ≤ r`, `sec ≥ 0` for the
-hinge; finite CG 1.10). The frozen D-CMS3 statement, with `IsClosed C` dropped (closedness is used
-only by A1, which produces `hshiftC`). -/
 theorem concaveOn_infDist_frontier_of_orthogonalShift [NeZero (Module.finrank ℝ E)]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)

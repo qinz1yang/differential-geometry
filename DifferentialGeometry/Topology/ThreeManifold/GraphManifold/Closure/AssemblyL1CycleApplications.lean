@@ -1,36 +1,22 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyL1Cycle
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyRoundedRegionAssemblyTorusApplications
 
-/-!
-# Consumers of L1: the unconditional torus assembly (FC42 packet T4b)
-
-Lane ASM-L1b3 (the corollary lane ASM-TOR left for this moment). With L1
-(`exists_solidTorus_of_ballHandleCycle_of_rimProduct`) the plain L1 hypothesis of ASM-TOR's torus
-assembly is discharged:
-* `DecompositionCertificate.nonempty_rawGraphPresentation_of_badVertexCount_eq_zero`
-  (verbatim from `build-logs/scratch/ASM-TOR/T4Targets.lean`);
-* `DecompositionCertificate.nonempty_rawGraphPresentation_of_sphereMeasure_eq_zero` (the same in
-  the induction measure `μ(D) = 0` of N4).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 namespace DecompositionCertificate
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} (D : DecompositionCertificate W E)
 
-/-- **T4b (torus assembly; the corrected `dry_torusAssembly`)**, unconditional (verbatim from
-`build-logs/scratch/ASM-TOR/T4Targets.lean`). -/
 theorem nonempty_rawGraphPresentation_of_badVertexCount_eq_zero [Nonempty W.Carrier]
     (hsph : D.sphereSeamCount = 0) (hbad : D.badVertexCount = 0)
     (hnz : ∀ k C, D.vertex k ≠ .closedZero C)
@@ -43,7 +29,6 @@ theorem nonempty_rawGraphPresentation_of_badVertexCount_eq_zero [Nonempty W.Carr
   D.nonempty_rawGraphPresentation_of_badVertexCount_eq_zero_of_L1 hsph hbad hnz hslim hprodD
     exists_solidTorus_of_ballHandleCycle_of_rimProduct
 
-/-- **The torus assembly in the induction measure** `μ(D) = 0`, unconditional. -/
 theorem nonempty_rawGraphPresentation_of_sphereMeasure_eq_zero [Nonempty W.Carrier]
     (hμ : D.sphereMeasure = 0)
     (hnz : ∀ k C, D.vertex k ≠ .closedZero C)
@@ -58,4 +43,4 @@ theorem nonempty_rawGraphPresentation_of_sphereMeasure_eq_zero [Nonempty W.Carri
 
 end DecompositionCertificate
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

@@ -21,9 +21,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
   [FiniteDimensional ℝ P]
 
-/-- A common time clamp extends the whole linear family, preserving its joint
-germ near the interval. Thus locally defined adapted fields need no additional
-global extension hypothesis. -/
 theorem exists_joint_variation_of_linear_fields_on
     (g : SmoothRiemannianMetric I M) (gamma : ℝ → M)
     (A : (t : ℝ) → P →L[ℝ] TangentSpace I (gamma t))

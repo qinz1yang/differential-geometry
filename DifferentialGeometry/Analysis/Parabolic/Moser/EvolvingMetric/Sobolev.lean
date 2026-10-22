@@ -3,7 +3,6 @@ import DifferentialGeometry.Analysis.Parabolic.Moser.Core.Sobolev
 
 noncomputable section
 
-
 open Bundle Manifold MeasureTheory Set
 open scoped Manifold Topology ContDiff
 

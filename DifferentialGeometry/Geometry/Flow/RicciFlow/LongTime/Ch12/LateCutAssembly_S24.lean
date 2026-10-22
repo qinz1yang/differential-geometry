@@ -6,44 +6,21 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.TruncationLeve
 
 set_option autoImplicit false
 
-/-!
-# C5 skeleton: `exists_late_cut_family_assembly_S24` (CH12-S24)
-
-Conclusion identical to A09 `GC.LongTime.exists_late_cut_family`; hypotheses = the A09 ones plus the
-explicit inputs below.  Everything already proved is CALLED, not assumed:
-`sliceTorusDecomposition_S19` (decomposition + port + seam equation, late j),
-`seamImageFamily_of_pointwise_CX4` (`seam_image`), `hyperbolicAlternative_of_truncation_CX1`
-(hyperbolic blocks), `cutAlongTori_C2a_S12` (early-j decompositions, empty seam family).
-
-## Remaining inputs (input -> package -> status)
-| input | package | status |
-|---|---|---|
-| `B : BufferedPersistentCores F (K+4)` | H2-H5 production (R1 5.1) | open |
-| `base`, `level`, `two_le`, `hball` (collars of level-`level j` truncations lie in B(x,2/acc)) | H-package: truncation levels vs buffer | open |
-| `hcore` (`core_in_ball`, truncation inside B(x,1/acc)) | H-package / TruncationLevelDiam | open |
-| `hmetric` (every decomposition of a slice component has induced cut metrics) | C2b (metric/induced) | open |
-| `hthin`: `thin` predicate, `finite_scales` | C4 (NearlyCuspidalBoundary collar, negative plane, closed-block alternative) | open |
-| `hthin` dichotomy per block: thin volume geometry / diffeo of the block interior to a truncation core / closed nonnegative | C4 + HG (block = truncated core identification) + `boundaryVolumeCollapsed` | open |
-| `hadm hdec hK` (A09 hypotheses) | not used by the skeleton | kept for A09 signature |
-| early `j < first` | decomposition by empty collar family (proved); `thin := False` (proved) | done |
--/
-
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Curvature
-open GC.Endpoint GC.GraphManifold DifferentialGeometry.Geometry.Hyperbolic Set
-open GC.Topology GC.LongTime
+open DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Geometry.Hyperbolic Set
+open DifferentialGeometry.Topology DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
 section Pieces
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
 
-/-- Slice-level adaptation of `sliceTorusDecomposition_S19` along `postStage = Q`. -/
 theorem sliceDecomp_S24 {K : ℕ} {cores : PersistentHyperbolicCores F K} {t : ℝ}
     (D : TruncatedCutData_IF4 cores t) (ht : cores.start ≤ t) (Q : OrientedThreeStage.{u})
     (h : postStage F.observation t = Q) :
@@ -59,7 +36,6 @@ theorem sliceDecomp_S24 {K : ℕ} {cores : PersistentHyperbolicCores F K} {t : �
   obtain ⟨G, port, hG⟩ := sliceTorusDecomposition_S19 D ht
   exact ⟨G, port, fun C b x => (cast_eq _ _).trans (hG C b x).symm⟩
 
-/-- The empty seam family on a component. -/
 def emptyFamily_S24 (N : Type*) [TopologicalSpace N]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N] : CollaredTorusFamily_C2a N where
   count := 0
@@ -67,7 +43,6 @@ def emptyFamily_S24 (N : Type*) [TopologicalSpace N]
   source_eq := fun i => i.elim0
   disjoint := fun i => i.elim0
 
-/-- The truncation of the `j`-th slice (all `j`, early ones included). -/
 def trunc_S24 {K : ℕ} (B : BufferedPersistentCores F K)
     (base : ∀ i : Fin B.count, HyperbolicTruncation (B.model i)) (level : ℕ → ℝ)
     (two_le : ∀ j, 2 ≤ level j) (j : ℕ) (i : Fin B.count) : HyperbolicTruncation (B.model i) :=
@@ -75,9 +50,8 @@ def trunc_S24 {K : ℕ} (B : BufferedPersistentCores F K)
 
 end Pieces
 
-/-- Decomposition, port and seam equation for ALL `j` (early `j` get the empty-family cut). -/
 theorem exists_decomposition_S24 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {K : ℕ}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
     (B : BufferedPersistentCores F (K + 4))
     (base : ∀ i : Fin B.count, HyperbolicTruncation (B.model i)) (level : ℕ → ℝ)
     (two_le : ∀ j, 2 ≤ level j)
@@ -124,16 +98,13 @@ theorem exists_decomposition_S24 {P : OrientedThreeStage.{u}} {g : P.Metric}
   choose dec hdec using key
   exact ⟨dec, fun j hj => (hdec j hj).choose, fun j hj => (hdec j hj).choose_spec⟩
 
-/-- **C5 skeleton.** Conclusion verbatim `exists_late_cut_family`; extra inputs tabulated in the
-file header. -/
 theorem exists_late_cut_family_assembly_S24 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (K : ℕ) (hK : lateDerivativeOrder ≤ K) (δ : ℝ → ℝ)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ) (hK : lateDerivativeOrder ≤ K) (δ : ℝ → ℝ)
     (hadm : hasAnalyticAdmissibility F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
     (slices : ℕ → RegularSlice F.observation)
     (htimes : ∀ j : ℕ, (j : ℝ) < (slices j).time)
     (hnonempty : ∀ j : ℕ, Nonempty (slices j).stage.Carrier)
-    -- (i) buffered cores and truncation levels (H2-H5 production, H-package)
     (B : BufferedPersistentCores F (K + 4))
     (base : ∀ i : Fin B.count, HyperbolicTruncation (B.model i)) (level : ℕ → ℝ)
     (two_le : ∀ j, 2 ≤ level j)
@@ -145,13 +116,11 @@ theorem exists_late_cut_family_assembly_S24 {P : OrientedThreeStage.{u}} {g : P.
       Set.range (trunc_S24 B base level two_le j i).inclusion ⊆
         riemannianBallOf (B.model i).metric (B.model i).basepoint
           (B.accuracy (slices j).time)⁻¹)
-    -- (ii) C2b: induced cut metrics for every torus decomposition of a slice component
     (hmetric : ∀ j (C : ConnectedComponents (slices j).stage.Carrier)
       (D : TorusDecomposition ((slices j).stage.toClosedOrientedManifold.component C)),
       ∃ met : ∀ i : Fin D.components.count,
           SmoothRiemannianMetric (D.component i).model (D.component i).Carrier,
         ∀ i, isInducedCutMetric ((slices j).componentMetric C) D i (met i))
-    -- (iii) C4: thin predicate, finite scales and the block dichotomy, for the actual cut
     (hthin : ∀ (dec : ∀ j (C : ConnectedComponents (slices j).stage.Carrier),
           TorusDecomposition ((slices j).stage.toClosedOrientedManifold.component C))
       (met : ∀ j C (i : Fin (dec j C).components.count),
@@ -213,8 +182,4 @@ theorem exists_late_cut_family_assembly_S24 {P : OrientedThreeStage.{u}} {g : P.
       · exact ⟨.nonnegative (fun h => hnot h.2) hclosed hcurv⟩
     exact ⟨fun i => Classical.choice (hi i)⟩
 
-end GC.LongTime.Ch12
-
-#check @GC.LongTime.Ch12.exists_late_cut_family_assembly_S24
-#print axioms GC.LongTime.Ch12.exists_late_cut_family_assembly_S24
-#print axioms GC.LongTime.Ch12.exists_decomposition_S24
+end DifferentialGeometry.RicciFlow.LongTime

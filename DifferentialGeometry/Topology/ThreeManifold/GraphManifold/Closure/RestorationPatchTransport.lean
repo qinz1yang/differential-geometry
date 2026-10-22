@@ -2,23 +2,18 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Regular
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
 import DifferentialGeometry.Topology.Manifold.InverseFunction
 
-/-!
-The same Euclidean patch transports through the actual regular-fibre filling map, preserving
-its full source, its exact image and its literal pointwise composite.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
 open DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 variable (M : ConnectedClosedOrientedManifold.{u} 3)
   (φ : PartialDiffeomorph (𝓘(ℝ, ℂ).prod (𝓡 1)) (𝓡 3)
@@ -83,4 +78,4 @@ theorem exists_restorationTransportedPatch (x : EuclideanSpace ℝ (Fin 3))
       p.open_source ⟨x, hx⟩ hi
   exact ⟨q, hs, ht, fun y => congrFun he y⟩
 
-end GC.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

@@ -1,35 +1,19 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialProviders
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialRecursion
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialProvidersPortC11P
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialRecursionPortC11P
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.External.ClosedBirthConstantsStrongC12X
-
-/-!
-# S-CH11-FIX11 port of astra `PreparedSpatialExistence`（`PortC11P`）
-
-来源：donor `PreparedSpatialExistence.lean`（Jui-Hui `chapter11-astra` @ `a73e4bdbfd`）。
-donor 文本在本树 elaboration 失败。本 port 只有 elaboration 层面修补
-（no statement / definition / proof idea altered；不加 `set_option`）：
-* 主证明里 `have distanceProjectionh8 := @(distanceProjectionh6.2) budget distanceProjectionx7`
-  （`@( … )` 本树 parser 报 "unexpected syntax"，其后的 "No goals" 是级联）→ 去掉 `@( )`，直接
-  `distanceProjectionh6.2 budget distanceProjectionx7`（该处无隐式实参需显式化）。
-
-原路径 `PreparedSpatialExistence` 是只 import 本文件的 re-export shim。
--/
 
 set_option autoImplicit false
 noncomputable section
-open Set DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open Set DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open scoped NNReal
 
-namespace GC.GeneralFlow
+namespace DifferentialGeometry.RicciFlow.Surgery
 universe u
 
-/-- Genuine prepared spatial chains from arbitrary original initial data. The
-uniform constants precede all data. One original prepared base is retained for
-any positive online accuracy budget evaluated on the chosen future class/radius. -/
 theorem exists_prepared_spatial_chains_from_initial_with_distance_scalars :
     ∃ Cdist : ℝ≥0, 1 ≤ Cdist ∧ ∃ C : ClosedBirthConstants,
-    C.epsilon ≤ DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.εStrong_C12X.{u} ∧
+    C.epsilon ≤ DifferentialGeometry.RicciFlow.Surgery.Topology.εStrong_C12X.{u} ∧
     ∀ (P : OrientedThreeStage.{u}) (g : P.Metric),
     ∃ (pBase : CutoffParameters) (base : PreparedSpatialState pBase C P g 0 1),
       base.history = RetainedCoreHistory.atZero P g ∧ base.radius ≤ 1 ∧
@@ -62,7 +46,6 @@ theorem exists_prepared_spatial_chains_from_initial_with_distance_scalars :
     (by simpa only [hfixed, hrc] using prepareClass)
     analytic base hbase hDistance hrbase budget hbudget
 
-/-- Forget only certificates from this same genuine chain construction. -/
 theorem exists_prepared_spatial_chains_from_initial :
     ∃ C : ClosedBirthConstants,
     ∀ (P : OrientedThreeStage.{u}) (g : P.Metric),
@@ -103,4 +86,4 @@ theorem exists_prepared_spatial_chains_from_initial :
   refine ⟨distanceProjectionfield10, ?_⟩
   exact (distanceProjectionh11.2)
 
-end GC.GeneralFlow
+end DifferentialGeometry.RicciFlow.Surgery

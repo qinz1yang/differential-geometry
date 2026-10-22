@@ -1,17 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6J10DepthHstopCXJP
 
-/-!
-# hextend 深度步 G2：`hscalC` 的生产（CX-J10DEPTH，后缀 `_CXJP`）
-
-hextend 单步的 trace 点标量源（条件形，供 G1 `hstop_scalC_CXJP`）：trace `A`（窗口底 `a` → `σ`），
-* `[a₁, σ]`（`a₁` = 上一步 traced region 的底）：traced region 数据 `A₁.isRmBoundedBy (K₁·R)` ⇒
-  `R ≤ 9·K₁·R`（`point_unique` 把 `A` 与 `A₁` 对齐）；
-* `[v, a₁)`：anchor `R(a₁, A(a₁)) ≤ M·R` + `[v, σ]` 上 trace 在 Ω′ 内（Good 前提）⇒ CXJT0
-  `scalar_le_two_mul_stopped_ceiling_CXJT0`（hgood 时间分量，阈值 `Cg·R`，`C_ball := M`）⇒
-  `R ≤ 2·max{M, Cg, 1}·R`。**每步独立 anchor**：只用本步 anchor 值作初值，不读上一步 ODE 输出。
-无 `qcan` / `qcap`；traced region 只用上一步已证数据。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -21,12 +9,10 @@ open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 
-/-- **traced region 段的标量界（`_CXJP`）**：`a₁ ≤ v`，`A` 与 traced-region 的 `A₁` 在 `v` 处同点
-（`point_unique`），`|R| ≤ 3²·|Rm| ≤ 9·K₁·R ≤ 2·Q_b·R`。 -/
 theorem scalar_le_of_isRmBounded_CXJP {K₁ Qb : ℝ} (H : ObservedHistory.{u})
     {a a₁ σ : Icc (0 : ℝ) H.horizon} (haσ : a ≤ σ) (ha₁σ : a₁ ≤ σ) {R : ℝ} (hR : 0 < R)
     (hK₁ : 9 * K₁ ≤ 2 * Qb) (hK₁0 : 0 ≤ K₁) {z : (H.stageAt σ).Carrier}
@@ -63,7 +49,6 @@ theorem scalar_le_of_isRmBounded_CXJP {K₁ Qb : ℝ} (H : ObservedHistory.{u})
   have e3 := mul_le_mul_of_nonneg_left hsq (by norm_num : (0 : ℝ) ≤ 3 ^ 2)
   linarith
 
-/-- **`hscalC` 的生产（`_CXJP`）**：traced region（`[a₁, σ]`）+ anchor ceiling ODE（`[·, a₁)`）。 -/
 theorem hscalC_of_traced_anchor_CXJP {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg M K₁ Qb Tx : ℝ}
     (H : ObservedHistory.{u}) {Tn aSeed a a₁ σ : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ Tn)
     {pT : (H.stageAt Tn).Carrier}
@@ -113,7 +98,7 @@ theorem hscalC_of_traced_anchor_CXJP {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg 
   have hQ1 : 1 ≤ max (max M Cg) 1 := le_max_right _ _
   by_cases hva : a₁ ≤ v
   · exact scalar_le_of_isRmBounded_CXJP H (haa₁.trans ha₁σ) ha₁σ hR hK₁ hK₁0 A A₁ hA₁ v hav hva hvσ
-  · -- anchor 出发的 ceiling ODE 段
+  ·
     have hva' : v ≤ a₁ := (lt_of_not_ge hva).le
     have hsR : 0 < Real.sqrt R := Real.sqrt_pos.2 hR
     let A'' := (A.restrictFirst (H.activeStage_mono hav) (H.activeStage_mono hvσ)).restrictLast
@@ -128,4 +113,4 @@ theorem hscalC_of_traced_anchor_CXJP {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg 
       refine hg.le.trans (add_le_add le_rfl (ENNReal.ofReal_le_ofReal ?_))
       exact div_le_div_of_nonneg_right (by linarith) hsR.le
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

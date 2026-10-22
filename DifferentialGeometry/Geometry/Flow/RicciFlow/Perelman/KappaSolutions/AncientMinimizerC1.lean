@@ -8,7 +8,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Mi
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Filter MeasureTheory Set
 open DifferentialGeometry.CheegerGromovCompactness CanonicalNeighborhood
@@ -80,6 +80,6 @@ theorem exists_lRegularizedMin_contMDiffOn_one_of_ancient
   exact ⟨gamma, m, t, p, u, hc1, hgamma, hga, hgb, ht, ht0, htl,
     hsrc, hrep, hint, heq, hmin⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

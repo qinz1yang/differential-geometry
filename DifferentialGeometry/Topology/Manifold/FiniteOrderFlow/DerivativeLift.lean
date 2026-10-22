@@ -1,21 +1,6 @@
 import DifferentialGeometry.Bundle.RightInverse
 import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 
-/-!
-# Finite-order local lifts through a submersion point
-
-If `f : M → N` is `C^m` and its derivative at `x₀` is surjective, then near `x₀` every `C^n`
-vector field `Z` on `N` (`n + 1 ≤ m`) has a `C^n` local lift `X` with `df (X x) = Z (f x)`.
-This is the order-`n` version of the tree's `C^∞` lemma
-`Ehresmann.exists_local_smoothDerivativeLift_of_surjective`
-(`Topology/Ehresmann/SmoothLift.lean`), with the same proof: a local frame of `TM` and of `TN`,
-the derivative in these frames is a `C^n` family of surjective linear maps, and a `C^n` local
-right inverse (`exists_contMDiffOn_rightInverse`) solves the lifting equation.
-
-Statement S1 of `build-logs/resume/sheet-W5-FLOW.md` is the case of a vector-space target and a
-constant field `Z = z` (`exists_local_derivativeLift_Cn`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -36,8 +21,6 @@ variable {H H' : Type*} [TopologicalSpace H] [TopologicalSpace H']
   [IsManifold I ∞ M] [IsManifold J ∞ N]
 
 omit [FiniteDimensional ℝ E] in
-/-- A section of `TM` written in a tangent-bundle trivialization by a `C^n` coordinate function is
-`C^n` on any subset of the base of the trivialization. -/
 theorem contMDiffOn_trivialization_symmL_section {n : ℕ∞}
     (e : Trivialization E (Bundle.TotalSpace.proj : TangentBundle I M → M))
     [MemTrivializationAtlas e] {U : Set M} (hU : U ⊆ e.baseSet)
@@ -49,9 +32,6 @@ theorem contMDiffOn_trivialization_symmL_section {n : ℕ∞}
   intro x hx
   rw [e.symmL_apply (hU hx), e.apply_mk_symm (hU hx)]
 
-/-- **Finite-order local derivative lift.** If `f : M → N` is `C^m`, `Z` is a `C^n` vector field
-on `N` with `n + 1 ≤ m`, and `mfderiv f x₀` is surjective, then on a neighbourhood of `x₀` there
-is a `C^n` vector field `X` with `df (X x) = Z (f x)`, vanishing where `Z ∘ f` vanishes. -/
 theorem exists_local_derivativeLift_of_surjective_Cn {n : ℕ∞} {m : WithTop ℕ∞}
     (hmn : (n : WithTop ℕ∞) + 1 ≤ m)
     (f : M → N) (hf : ContMDiff I J m f)
@@ -112,9 +92,6 @@ theorem exists_local_derivativeLift_of_surjective_Cn {n : ℕ∞} {m : WithTop �
   · intro x hx hzero
     simp [z, hzero]
 
-/-- **Statement S1 of W5-FLOW: finite-order local lift of a constant vector.** If `f : M → G'` is
-`C^m` into a finite-dimensional vector space and `mfderiv f x₀` is surjective, then for every
-`z : G'` there is, near `x₀`, a `C^n` vector field `X` (`n + 1 ≤ m`) with `df (X x) = z`. -/
 theorem exists_local_derivativeLift_Cn
     {G' : Type*} [NormedAddCommGroup G'] [NormedSpace ℝ G'] [FiniteDimensional ℝ G']
     {n : ℕ∞} {m : WithTop ℕ∞} (hmn : (n : WithTop ℕ∞) + 1 ≤ m)

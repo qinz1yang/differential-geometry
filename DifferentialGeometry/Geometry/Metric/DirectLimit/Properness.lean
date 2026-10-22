@@ -144,6 +144,5 @@ theorem isCompact_limit_closedBall_of_cover (S : SmoothSeqSystem I A)
     change Manifold.riemannianEDist I z w ≤ r at hw
     exact hsub w hw
 
-
 end SmoothSeqSystem
 end DifferentialGeometry

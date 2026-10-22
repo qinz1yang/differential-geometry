@@ -2,16 +2,6 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Basic.Real.Basic
 
-/-!
-# The one-sheet proximity budget (CGP07, arithmetic kernel)
-
-Blueprint 207B, CGP07 (`thm:fibration-marked-base-one-sheet`, B:4176–4247). Under (OS)
-`Ω ≥ 1`, `e ≤ Σ/1000`, `ε ≤ 1/(1000(Ω+1))`, every candidate `w` with `u_i(w)/R_i = a` satisfies
-(SN) `|w - x| ≤ (2e + (25/12)(1+Ω) ε Σ) R_i < Σ R_i/100 < r_x/4` (with `r_x ≥ (9/20) Σ R_i`), so CFS13
-puts it on the single graph `G_x`; moreover `ε < 1/(2Ω)` (the CGP06 margin) and the existence map
-moves points by `(5/4)/1000 < 1/100`.
--/
-
 set_option autoImplicit false
 
 namespace DifferentialGeometry.Geometry.Collapse

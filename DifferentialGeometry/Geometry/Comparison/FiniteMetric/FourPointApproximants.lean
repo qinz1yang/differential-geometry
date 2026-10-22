@@ -2,25 +2,6 @@ import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Distance
 import DifferentialGeometry.Geometry.Comparison.RiemannianFourPoint
 import DifferentialGeometry.Geometry.Curvature.Riemann.FiniteMetric
 
-/-!
-# Four-point comparison for a finite-regularity metric from smooth approximants
-
-Lane CM-A, package CM5.c of the D-FOUND design (§C1): a pure distance statement, proved without
-any geodesic theory of the finite metric.
-
-* `fourPoint_le_two_pi_of_riemannianEDistOf`: the smooth eight-ball four-point bridge
-  (`fourPointComparison_of_sectional_lower_bound_on_eight_ball`) stated for the length distance
-  `riemannianEDistOf h` of a complete smooth metric `h` on a manifold that carries only its
-  topology. The metric space structure is `inducedEMetricSpace h` (topology definitionally the
-  given one), installed inside the proof.
-* `tendsto_toReal_riemannianEDistOf_of_bilipschitz`: distances of `(1 ± 1/(k+2))`-bilipschitz
-  smooth approximants converge to the finite-metric distance.
-* `fourPointComparison_zero_ball_of_approximants` (kernel): if the finite metric `g` is the limit
-  of such approximants whose sectional curvature is eventually `≥ κ - ε` on every compact set
-  where `sec_g ≥ κ` (the output shape of CM5.a), and `sec_g ≥ 0` on `ball o (32 R)`, then the
-  distance satisfies the four-point comparison at curvature `0` on `ball o R`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -34,8 +15,6 @@ namespace DifferentialGeometry.Geometry.FiniteComparison
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 
-/-- The smooth eight-ball four-point comparison for the length distance of a complete smooth
-metric `h` on a manifold carrying only its topology. -/
 theorem fourPoint_le_two_pi_of_riemannianEDistOf [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
     {M : Type*} [TopologicalSpace M]
     [ChartedSpace H M] [IsManifold I ∞ M] [T3Space M] [SigmaCompactSpace M]
@@ -74,14 +53,12 @@ variable {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
 
-/-- The approximation parameter `1/(k+2)` lies in `(0, 1/2]`. -/
 theorem one_div_nat_add_two_mem (k : ℕ) :
     0 < 1 / ((k : ℝ) + 2) ∧ 1 / ((k : ℝ) + 2) ≤ 1 / 2 := by
   refine ⟨by positivity, ?_⟩
   exact one_div_le_one_div_of_le (by norm_num) (by linarith [(Nat.cast_nonneg k : (0 : ℝ) ≤ k)])
 
 omit [FiniteDimensional ℝ E] in
-/-- Two-sided real distance comparison for a `(1 ± δ)`-bilipschitz smooth approximant. -/
 theorem toReal_riemannianEDistOf_mem_Icc {n : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _))
     (hnorm : ∀ (x : M) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w)))
@@ -100,7 +77,6 @@ theorem toReal_riemannianEDistOf_mem_Icc {n : ℕ∞ω}
     ENNReal.toReal_le_of_le_ofReal (by positivity) hup⟩
 
 omit [FiniteDimensional ℝ E] in
-/-- Distances of `(1 ± 1/(k+2))`-bilipschitz smooth approximants converge to the distance. -/
 theorem tendsto_toReal_riemannianEDistOf_of_bilipschitz {n : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _))
     (hnorm : ∀ (x : M) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w)))
@@ -123,11 +99,6 @@ theorem tendsto_toReal_riemannianEDistOf_of_bilipschitz {n : ℕ∞ω}
     (one_div_nat_add_two_mem k).1 (by linarith [(one_div_nat_add_two_mem k).2]) (hbil k) u v
   exact tendsto_of_tendsto_of_tendsto_of_le_of_le hlo hhi (fun k => (hb k).1) (fun k => (hb k).2)
 
-/-- **Kernel of CM5.c (local four-point comparison).** Let `g` be a finite-regularity metric
-whose length distance is the ambient complete distance, and let `gSeq` be smooth metrics,
-`(1 ± 1/(k+2))`-bilipschitz to `g`, whose sectional curvature is eventually `≥ κ - ε` on every
-compact set on which `sec_g ≥ κ` (the output of CM5.a). If `sec_g ≥ 0` on `ball o (32 R)`, the
-distance satisfies the four-point comparison at curvature `0` on `ball o R`. -/
 theorem fourPointComparison_zero_ball_of_approximants [NeZero (Module.finrank ℝ E)]
     [I.Boundaryless] [SigmaCompactSpace M] [CompleteSpace M] {n : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _))
@@ -168,7 +139,6 @@ theorem fourPointComparison_zero_ball_of_approximants [NeZero (Module.finrank �
         (0 - 1 / ((j : ℝ) + 1)) := fun j =>
     (eventually_ge_atTop 1).and (hcurv C hC 0 (1 / ((j : ℝ) + 1)) (by positivity) hsecC)
   obtain ⟨φ, hφ, hφP⟩ := extraction_forall_of_eventually hev
-  -- the comparison inequality for the `φ j`-th approximant at curvature `-1/(j+1)`
   have hstep : ∀ j : ℕ, ∀ x ∈ Metric.ball o R, ∀ a ∈ Metric.ball o R, ∀ b ∈ Metric.ball o R,
       ∀ c ∈ Metric.ball o R, a ≠ x → b ≠ x → c ≠ x →
       comparisonAngleNegCurvature (1 / ((j : ℝ) + 1))

@@ -1,10 +1,11 @@
 import DifferentialGeometry.Topology.FundamentalGroup.FiniteGeneration.FiniteCoverGroups
+
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open Set CategoryTheory
 open DifferentialGeometry.Topology.VanKampen
-namespace GC.Topology
+namespace DifferentialGeometry.Topology
 universe u v
 variable {X : Type u} [TopologicalSpace X]
 
@@ -107,4 +108,4 @@ theorem groupFG_of_finite_pairwise_cover [Finite ι]
   (actualCoverConnectors V x₀ hpair).groupFG hopen hcover
 
 end Construction
-end GC.Topology
+end DifferentialGeometry.Topology

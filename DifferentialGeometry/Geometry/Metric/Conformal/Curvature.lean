@@ -41,7 +41,7 @@ theorem covDerivDiff_conformalMetric
       a • (Z : (y : M) → TangentSpace I y) +
       b • (Y : (y : M) → TangentSpace I y) + c • G := by
     funext y
-    change PDE.DeTurck.connectionDifference (conformalMetric g u) g y (Z y) (Y y) = _
+    change RicciFlow.DeTurck.connectionDifference (conformalMetric g u) g y (Z y) (Y y) = _
     rw [connectionDifference_conformalMetric]
     change _ = g.inner y (gradientFun g u y) (Y y) • Z y +
       g.inner y (gradientFun g u y) (Z y) • Y y +
@@ -77,9 +77,9 @@ theorem covDerivDiff_conformalMetric
     exact congrArg Neg.neg hdc
   unfold covDerivDiff
   rw [hderiv]
-  change _ - PDE.DeTurck.connectionDifference (conformalMetric g u) g x
+  change _ - RicciFlow.DeTurck.connectionDifference (conformalMetric g u) g x
       (Z x) (covApply (LeviCivita g) X Y x) -
-      PDE.DeTurck.connectionDifference (conformalMetric g u) g x
+      RicciFlow.DeTurck.connectionDifference (conformalMetric g u) g x
       (covApply (LeviCivita g) X Z x) (Y x) = _
   rw [connectionDifference_conformalMetric, connectionDifference_conformalMetric]
   simp only [add_apply, smul_apply, ContinuousLinearMap.smulRight_apply]
@@ -91,10 +91,10 @@ theorem covDerivDiff_conformalMetric
 private theorem connectionDifference_quadratic_conformalMetric
     (g : SmoothRiemannianMetric I M) (u : C^∞⟮I, M; Real⟯)
     (x : M) (v w z : TangentSpace I x) :
-    PDE.DeTurck.connectionDifference (conformalMetric g u) g x
-        (PDE.DeTurck.connectionDifference (conformalMetric g u) g x z w) v -
-      PDE.DeTurck.connectionDifference (conformalMetric g u) g x
-        (PDE.DeTurck.connectionDifference (conformalMetric g u) g x z v) w =
+    RicciFlow.DeTurck.connectionDifference (conformalMetric g u) g x
+        (RicciFlow.DeTurck.connectionDifference (conformalMetric g u) g x z w) v -
+      RicciFlow.DeTurck.connectionDifference (conformalMetric g u) g x
+        (RicciFlow.DeTurck.connectionDifference (conformalMetric g u) g x z v) w =
       (mvfderiv I (u : M → Real) x w * mvfderiv I (u : M → Real) x z -
         normGradSqFun g u x * g.inner x w z) • v -
       (mvfderiv I (u : M → Real) x v * mvfderiv I (u : M → Real) x z -
@@ -166,10 +166,10 @@ theorem riemannOp_conformalMetric
   rw [covDerivDiff_conformalMetric, covDerivDiff_conformalMetric] at h
   change riemannSec (LeviCivita (conformalMetric g u)) X Y Z x =
     riemannSec (LeviCivita g) X Y Z x + _ +
-      (PDE.DeTurck.connectionDifference (conformalMetric g u) g x
-        (PDE.DeTurck.connectionDifference (conformalMetric g u) g x (Z x) (Y x)) (X x) -
-      PDE.DeTurck.connectionDifference (conformalMetric g u) g x
-        (PDE.DeTurck.connectionDifference (conformalMetric g u) g x (Z x) (X x)) (Y x)) at h
+      (RicciFlow.DeTurck.connectionDifference (conformalMetric g u) g x
+        (RicciFlow.DeTurck.connectionDifference (conformalMetric g u) g x (Z x) (Y x)) (X x) -
+      RicciFlow.DeTurck.connectionDifference (conformalMetric g u) g x
+        (RicciFlow.DeTurck.connectionDifference (conformalMetric g u) g x (Z x) (X x)) (Y x)) at h
   rw [connectionDifference_quadratic_conformalMetric] at h
   rw [← riemannOp_apply_smooth (cov := LeviCivita (conformalMetric g u))
     X.contMDiff Y.contMDiff Z.contMDiff,

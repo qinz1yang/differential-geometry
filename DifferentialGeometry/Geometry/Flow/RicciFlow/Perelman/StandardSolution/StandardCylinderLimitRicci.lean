@@ -12,7 +12,7 @@ open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovC
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff BigOperators Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry.Geometry.Curvature
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
@@ -86,6 +86,6 @@ theorem standard_closed_limit_ricci_nonnegative
       ⟨q, bf.grow_subset (co.φ k) hq⟩ v
 
 end Maps
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end

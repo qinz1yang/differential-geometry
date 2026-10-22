@@ -5,11 +5,10 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Scaling.DerivativeNorm
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci.Trace
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
-
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Filter Set DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature
@@ -26,7 +25,6 @@ private local instance mixedScalingC1 : IsManifold I 1 M :=
   IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide)
 private local instance mixedScalingC2 : IsManifold I 2 M :=
   IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide)
-
 
 theorem mixedCurvatureTensor_curvatureNormalizedSolution
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
@@ -78,7 +76,6 @@ theorem mixedCurvatureTensor_curvatureNormalizedSolution
       simp only [mixedCurvatureTensor, iteratedMetricTimeDerivWithin_succ,
         metricTimeDerivWithin, hcarrier, parabolicTime]
 
-
 theorem mixedCurvatureNormSq_curvatureNormalizedSolution
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
     {b : ℝ} (hcarrier : D.carrier = Iic b) (hregular : D.regular = Iio b)
@@ -105,7 +102,6 @@ theorem mixedCurvatureNormSq_curvatureNormalizedSolution
       congr 1
       omega
 
-
 theorem mixedCurvatureNorm_curvatureNormalizedSolution
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
     {b : ℝ} (hcarrier : D.carrier = Iic b) (hregular : D.regular = Iio b)
@@ -124,4 +120,4 @@ theorem mixedCurvatureNorm_curvatureNormalizedSolution
   push_cast
   ring
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

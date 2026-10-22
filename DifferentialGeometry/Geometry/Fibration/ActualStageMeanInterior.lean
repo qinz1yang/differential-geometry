@@ -2,38 +2,16 @@ import DifferentialGeometry.Geometry.Fibration.ActualStageNearest
 import DifferentialGeometry.Geometry.Metric.LargeCloudStageMean
 import DifferentialGeometry.Geometry.Metric.LargeCloudNearestBindings
 
-/-!
-# CFS15's mean modulus with CFS12's interior condition exported (one shared modulus)
-
-`cfs15_mean_modulus_GAFS2` proves, inside its proof, that its quality `Γ` and accuracy `Ξ(Γ)`
-satisfy CFS12's interior condition `Γ((80B + 31)Ξ(Γ)⁻¹ + 2) < 1` (`B = 5/3`, threshold
-`min δ₀ (1/(2A))`), but does not state it. This file re-states the modulus and GAF01's abstract
-row with this conjunct exported (same proofs; every other conjunct verbatim), so that GAF02 (which
-smooths at the buffer `b = Ξ(Γ)⁻¹`) and FC39's register use ONE modulus, and
-`nb_cw_stage_selection_GAFS3` applies at `b = Ξ(Γ)⁻¹` with no further hypothesis.
-
-* `cfs15_mean_modulus_GAFS4`: `cfs15_mean_modulus_GAFS2` + the conjunct
-  `Γ * ((80 * (5 / 3) + 31) * (Ξ Γ)⁻¹ + 2) < 1` for `0 < Γ < θ₁`.
-* `gaf01_row_nearest_mean_abstract_GAFS4`: `gaf01_row_nearest_mean_abstract_GAFS2` + the conjunct
-  `Γ * ((80 * (5 / 3) + 31) * (Ξ st Γ)⁻¹ + 2) < 1` at every stage `st` and `0 < Γ < θ_st`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Filter
 open scoped ContDiff Manifold Topology
-open GC.MetricGeometry DifferentialGeometry.Analysis
+open DifferentialGeometry.MetricGeometry DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-/-- **CFS15's modulus with EDP01's weighted mean and CFS12's interior condition.** For the stage
-dimension `k` (ratio `B = 5/3`) there are `θ₁ > 0` and `Ξ(Γ) = (1/2)^(m+4) → 0` such that for
-`0 < Γ < θ₁`: CFS12's interior condition `Γ((80B + 31)Ξ(Γ)⁻¹ + 2) < 1` holds, and there is
-`c_w ≥ 0` with: every cloud `S ⊆ T` of quality `Γ` with CFS15's hypotheses at the buffer
-`128Ξ⁻¹` has a map `a`, smooth on `⋃_{x ∈ S} B(x, r_x)`, with CFS14 (3)'s value and derivative
-bounds at accuracy `Ξ`, GAF03's locality, and (SMV) with this `c_w` on every `B(x, r_x)`. -/
 theorem cfs15_mean_modulus_GAFS4 (k : ℕ) :
     ∃ θ₁ : ℝ, 0 < θ₁ ∧ ∃ Ξ : ℝ → ℝ, Tendsto Ξ (𝓝[>] 0) (𝓝 0) ∧
       ∀ Γ, 0 < Γ → Γ < θ₁ → (∃ m : ℕ, Ξ Γ = (1 / 2 : ℝ) ^ (m + 4)) ∧
@@ -145,12 +123,6 @@ theorem cfs15_mean_modulus_GAFS4 (k : ℕ) :
   obtain ⟨x, hx, hyx⟩ := mem_iUnion₂.mp hy
   exact (hcd y (hΩ x hx y hyx)).contDiffWithinAt
 
-/-- **GAF01 with stage nearest maps carrying EDP01's weighted mean, interior condition exported.**
-Moduli `θ, Ξ` such that for every stage `st` and quality `0 < Γ < θ_st` (`0 < Ξ_st(Γ) ≤ 1` and
-CFS12's interior condition `Γ((80B + 31)Ξ_st(Γ)⁻¹ + 2) < 1`) there is `c_w ≥ 0` with: every
-cloud `S ⊆ T` with CFS15's hypotheses at quality `Γ` (buffer `128Ξ⁻¹`, ratio `5/3`, planes of
-dimension `k_st`) has a map `a` with every conclusion of `gaf01_row_nearest_abstract_GAF3` and
-(SMV); and GAF01's choice clause verbatim (`b_cut`, `κ`, `L₀` of `gaf01_row`). -/
 theorem gaf01_row_nearest_mean_abstract_GAFS4 :
     ∃ (θ : Fin 3 → ℝ) (Ξ : Fin 3 → ℝ → ℝ),
       (∀ st : Fin 3, 0 < θ st ∧ Tendsto (Ξ st) (𝓝[>] 0) (𝓝 0) ∧

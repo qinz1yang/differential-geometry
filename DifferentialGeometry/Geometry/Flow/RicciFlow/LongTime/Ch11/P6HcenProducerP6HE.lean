@@ -5,35 +5,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6CeilingC11GT
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Dist.SurgeryNoShortcutC11D
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Dist.EndpointProtectionC11G
 
-/-!
-# `hcenE` 的 producer：`surgery_no_shortcut_C11D` + collar 扩展 hcapW（O-CH11-HCENP G2/G3，后缀 `_P6HE`）
-
-`P6HbdLateP6HB2.hbd_stage_late_P6HB2` 的窄 binder `hcenE`（build-logs/scratch/O-CH11-SFPFIX/
-hcenE.txt）不经种子 terminal footprint / hBCD：DIST G3 `surgery_no_shortcut_C11D` 只要两个端点
-（种子 `o′` 与坏点 `q`）在 `e⁺` 处不在 cap window 内区 `‖x‖ ≤ transitionEnd + 10`。
-
-* **坏点保护** `bad_not_mem_innerWindow_P6HE`：`hsel`（`¬ HasSpatialCanonicalTimeControl`）+ collar
-  扩展 hcapW（`capCollar_of_record_P6HE`，`P6HcenCollarP6HE`）⇒ `q` 不在内区。
-* **种子保护** `exists_seed_not_mem_innerWindow_P6HE`：种子标量 `≤ 3`
-  （`seed_scalar_le_of_smallParabolic_C11G`，`r = 1`）+ 窗口内区标量 `≥ scale/2`
-  （`exists_capWindow_scalar_lower_C11G`）+ `6 < scale`。
-* **单 history kernel** `hcenE_history_P6HE`：种子 crossing（`BackwardPointTrace.crossing`，
-  `aSeed < σ ≤ Tn`）+ `surgery_no_shortcut_C11D`（`δ` 任意 `> 0`）+ slab HEq 管线
-  （照 `hcen_history_P6ST4`）。
-* **`hcenE_of_noShortcut_P6HE`（G2 主定理）**：结论 = `hcenE` binder 逐字（`^ (2 : ℕ)` 拼写同
-  SFPFIX）。显式 binder：`hCs1 hCs2 : capCollarCs_P6HE ε ≤ C1, C2`（collar 常数与 `p6CapCs` 是
-  不同 `Classical.choose`，不可由 CL2 付掉；G3 给 ceiling v2 项）；`hrec`（late-records binder =
-  `hcapWL_of_records_P6HB` 的 `hrec` 加第 5 合取项 `∀ b, 6 < scale`；lead 17:2x 裁定不改 P6HB 的
-  `hrec`，此处自带）。
-* `six_lt_of_nominal_scale_P6HE` / `six_lt_rescaled_scale_P6HE` / `eventually_six_lt_scale_P6HE`：
-  KNOM/KDIAG 的 `(n+1)·max(n+1)(Q n) ≤ scale`（`exists_lateKdata_nominal_diag_CXKN` 的
-  `S n ≤ scale` 合取项）与 P6WR hOpen 第三合取项（Ho 单位，`scale_K = c · scale_Ho`，
-  `rescale_P6M_scale`）蕴含 `6 < scale`（`n ≥ 2`），故第 5 合取对 KNOM witness 免费。
-* G3：`p6X1col_P6HE / p6X2col_P6HE`（`p6X1std` 与 collar 常数取 max）与支配引理（ceiling v2 项，
-  归 CHAIN/GAPTOP 后继；不改 `p6X1std`）。
-* consumer（文件末 `example`）：喂 `hbd_stage_late_P6HB2` 的 `hcenE` 槽。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -41,20 +12,17 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 open Perelman.CanonicalNeighborhood.FiniteHorn
 
-/-! ## 0. 小引理 -/
-
-/-- seed trace 点：stage 指标相等 ⇒ `HEq`。 -/
 theorem BackwardPointTrace.point_heq_P6HE {H : ObservedHistory.{u}}
     {first last : Fin (H.eventCount + 1)} {hle : first ≤ last} {endpoint : (H.stage last).Carrier}
     (tr : BackwardPointTrace H first last hle endpoint) {j k : Fin (H.eventCount + 1)} (h : j = k)
@@ -63,7 +31,6 @@ theorem BackwardPointTrace.point_heq_P6HE {H : ObservedHistory.{u}}
   subst h
   rfl
 
-/-- NOMID/KDIAG 的 scale 子句 `(n+1)·max(n+1)(Q) ≤ scale`（`n ≥ 2`）⇒ `6 < scale`。 -/
 theorem six_lt_of_nominal_scale_P6HE {n : ℕ} (hn : 2 ≤ n) {Q s : ℝ}
     (h : ((n : ℝ) + 1) * max ((n : ℝ) + 1) Q ≤ s) : 6 < s := by
   have hn' : (3 : ℝ) ≤ (n : ℝ) + 1 := by
@@ -72,8 +39,6 @@ theorem six_lt_of_nominal_scale_P6HE {n : ℕ} (hn : 2 ≤ n) {Q s : ℝ}
   have hmax : (3 : ℝ) ≤ max ((n : ℝ) + 1) Q := hn'.trans (le_max_left _ _)
   nlinarith
 
-/-- P6WR `hOpen` 第三合取项（Ho 单位）`(n+1)·max((n+1)/c)(Q) ≤ scale_Ho` ⇒ 重标度后 `6 < c · scale_Ho`
-（`rescale_P6M_scale`：`scale_K = c · scale_Ho`）。 -/
 theorem six_lt_rescaled_scale_P6HE {n : ℕ} (hn : 2 ≤ n) {c Q s : ℝ} (hc : 0 < c)
     (h : ((n : ℝ) + 1) * max (((n : ℝ) + 1) / c) Q ≤ s) : 6 < c * s := by
   have hn' : (3 : ℝ) ≤ (n : ℝ) + 1 := by
@@ -88,8 +53,6 @@ theorem six_lt_rescaled_scale_P6HE {n : ℕ} (hn : 2 ≤ n) {c Q s : ℝ} (hc : 
       _ ≤ c * s := this
   nlinarith
 
-/-- KNOM/KDIAG 形（逐 `n` 的 scale 下界 `S n ≤ scale`，`S n = (n+1)·max(n+1)(Q n)`）⇒ eventually
-`6 < scale`。 -/
 theorem eventually_six_lt_scale_P6HE {ι : ℕ → Type*} {sc : ∀ n, ι n → ℝ} {Q : ℕ → ℝ}
     (h : ∀ n (j : ι n), ((n : ℝ) + 1) * max ((n : ℝ) + 1) (Q n) ≤ sc n j) :
     ∀ᶠ n in atTop, ∀ j : ι n, 6 < sc n j := by
@@ -98,7 +61,6 @@ theorem eventually_six_lt_scale_P6HE {ι : ℕ → Type*} {sc : ∀ n, ι n → 
 
 namespace ObservedHistory
 
-/-- `t < time i.succ` ⇒ `activeStage t ≤ i.castSucc`。 -/
 theorem activeStage_le_castSucc_P6HE (H : ObservedHistory.{u}) (i : Fin H.eventCount)
     (t : Icc (0 : ℝ) H.horizon) (ht : (t : ℝ) < H.time i.succ) :
     H.activeStage t ≤ i.castSucc := by
@@ -107,11 +69,9 @@ theorem activeStage_le_castSucc_P6HE (H : ObservedHistory.{u}) (i : Fin H.eventC
   exact absurd (lt_of_lt_of_le ht ((H.time_strictMono.monotone hsk).trans
     (H.activeStage_time_le t))) (lt_irrefl _)
 
-/-- 种子 trace 在 `e⁺` 的 output 标量 `≤ 3`（K0：`hasSmallParabolicCurvature … 1`，`aSeed = T − 1²`，
-`aSeed ≤ σ ≤ T`，`σ = time i.succ`）。 -/
 theorem seed_scalar_succ_le_P6HE (H : ObservedHistory.{u}) (i : Fin H.eventCount)
     {Tn aSeed σ : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ Tn) {pT : (H.stageAt Tn).Carrier}
-    (hsmall : GC.LongTime.hasSmallParabolicCurvature H Tn pT 1)
+    (hsmall : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature H Tn pT 1)
     (hclock : (aSeed : ℝ) = (Tn : ℝ) - 1 ^ (2 : ℕ))
     (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage Tn)
       (H.activeStage_mono haT) pT)
@@ -126,11 +86,6 @@ theorem seed_scalar_succ_le_P6HE (H : ObservedHistory.{u}) (i : Fin H.eventCount
 
 end ObservedHistory
 
-/-! ## 1. 端点保护 -/
-
-/-- **种子保护（`_P6HE`）**：存在绝对常数 `ε₀ > 0`；record 精度 `≤ ε₀`、阶 `≥ 2`、
-`transitionEnd + 10 < modelRadius`、canonical windows、`6 < scale_b`；`e⁺` 处输出标量 `≤ 3` 的点
-不在任何 `S_b.window '' {‖x‖ ≤ transitionEnd + 10}`（窗口内区标量 `≥ scale/2 > 3`）。 -/
 theorem exists_seed_not_mem_innerWindow_P6HE :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
       ∀ {H : ObservedHistory.{u}} {i : Fin H.eventCount} {pp : CutoffParameters}
@@ -150,9 +105,6 @@ theorem exists_seed_not_mem_innerWindow_P6HE :
 
 namespace ObservedHistory
 
-/-- **坏点保护（`_P6HE`）**：collar 扩展 hcapW（窗口内区点 `‖x‖ ≤ transitionEnd + 10` 处
-`SpatialCanonicalWitness ε C1 C2` ∧ `capTubeHasNeckChart ε`）+ `hsel`（`σ = time i.succ` 处
-`¬ HasSpatialCanonicalTimeControl`）⇒ 坏点 `q ≍ y` 不在任何内区。 -/
 theorem bad_not_mem_innerWindow_P6HE (H : ObservedHistory.{u}) (i : Fin H.eventCount)
     {pp : CutoffParameters} (Rc : GeometricCutoffRecord H i pp) {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     (hcol : ∀ (b : (H.event i).RetainedBoundaryIndex) (x : standardCapWindow pp.modelRadius),
@@ -176,15 +128,8 @@ theorem bad_not_mem_innerWindow_P6HE (H : ObservedHistory.{u}) (i : Fin H.eventC
 
 end ObservedHistory
 
-/-! ## 2. 单 history kernel -/
-
 namespace ObservedHistory
 
-/-- **`hcenE` 的单 history kernel（`_P6HE`）**：crossing `p' ↦ q`（`HEq y q`）、种子 trace 跨过 event `i`
-（`aSeed < σ = time i.succ ≤ Tn`）、record `Rc`（canonical windows、`modelAccuracy ≤ 1/2`、
-`transitionEnd + 10 < modelRadius`）、collar witness（`hcol`）、`hsel`、种子保护（`hseed`）⇒
-对任意 `δ > 0` 与 footprint 数据 `D`，eventually 在 `n`：`d_{g(D.v n)}(seed_t, z) ≤ d_{g(σ)}(seed_σ, y) + δ`。
-证明 = `surgery_no_shortcut_C11D`（无 footprint、无紧性）+ slab HEq 管线（照 `hcen_history_P6ST4`）。 -/
 theorem hcenE_history_P6HE (H : ObservedHistory.{u}) (i : Fin H.eventCount)
     {pp : CutoffParameters} (Rc : GeometricCutoffRecord H i pp)
     {ε C1 C2 C1f C2f m : ℝ} {kk : ℕ} {Ctime : ℝ≥0}
@@ -257,19 +202,11 @@ theorem hcenE_history_P6HE (H : ObservedHistory.{u}) (i : Fin H.eventCount)
 
 end ObservedHistory
 
-/-! ## 3. 槽：`hcenE` 逐字 -/
-
-/-- **`hcenE` producer（G2 主定理，`_P6HE`）**：结论 = `hbd_stage_late_P6HB2` 的窄 binder `hcenE` **逐字**
-（build-logs/scratch/O-CH11-SFPFIX/hcenE.txt，`^ (2 : ℕ)` 拼写同 SFPFIX）。显式 binder：
-* `hCs1 hCs2`：`capCollarCs_P6HE ε ≤ C1, C2`（collar 常数 ≠ `p6CapCs`，不可由 CL2 付掉；ceiling v2 项见 G3）；
-* `hrec`：late-records binder（`hcapWL_of_records_P6HB` 的 `hrec` 加第 5 合取项 `∀ b, 6 < scale`，
-  由 KNOM/KDIAG scale 子句 + `six_lt_of_nominal_scale_P6HE` 免费供给）。
-**PROVISIONAL**（binder：`hCs1 hCs2 hrec`）。 -/
 theorem hcenE_of_noShortcut_P6HE {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {C1f C2f m : ℝ} {kk : ℕ}
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {C1f C2f m : ℝ} {kk : ℕ}
     (hε : 0 < ε) (hε' : ε < 1 / 11)
-    (hCs1 : GC.LongTime.Ch11.capCollarCs_P6HE.{u} ε ≤ C1)
-    (hCs2 : GC.LongTime.Ch11.capCollarCs_P6HE.{u} ε ≤ C2)
+    (hCs1 : DifferentialGeometry.RicciFlow.LongTime.capCollarCs_P6HE.{u} ε ≤ C1)
+    (hCs2 : DifferentialGeometry.RicciFlow.LongTime.capCollarCs_P6HE.{u} ε ≤ C2)
     (hrec : ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
       let Kh : ℕ → ObservedHistory.{u} := fun k =>
         ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
@@ -286,7 +223,7 @@ theorem hcenE_of_noShortcut_P6HE {P : OrientedThreeStage.{u}} {g : P.Metric}
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
@@ -342,7 +279,7 @@ theorem hcenE_of_noShortcut_P6HE {P : OrientedThreeStage.{u}} {g : P.Metric}
       mul_nonneg hck.le (by nlinarith : (0 : ℝ) ≤ (Tn k : ℝ) - 2)]
   obtain ⟨ε₀, hε₀, hseedprot⟩ := exists_seed_not_mem_innerWindow_P6HE.{u}
   obtain ⟨Rcap, mcap, εcap, -, hεcap, hRcap, hcolev⟩ :=
-    GC.LongTime.Ch11.capCollar_of_record_P6HE.{u} hε hε'
+    DifferentialGeometry.RicciFlow.LongTime.capCollar_of_record_P6HE.{u} hε hε'
   have hrecEv := hrec ind c hc i hlate (min (min (1 / 2) ε₀) εcap) Rcap (max mcap 2)
     (lt_min (lt_min (by norm_num) hε₀) hεcap)
   have haσ : ∀ᶠ k in atTop, aSeed k < σ k := by
@@ -375,10 +312,8 @@ theorem hcenE_of_noShortcut_P6HE {P : OrientedThreeStage.{u}} {g : P.Metric}
   exact (Kh k).hcenE_history_P6HE (i k) Rc hcan hacc1 hD hcol (haT k) (seedTrace k) (hsT k)
     (has k) (hi k) haσk hseedk (y k) (hsel k) hδ
 
-/-- `hrec`（含 `6 < scale` 第 5 合取项）⇒ `hcapWL_of_records_P6HB` 的 `hrec`（4 合取项）：同一份
-late-records 供给同时喂 `hcapWL` 与 `hcenE`。 -/
 theorem hrec_of_hrec6_P6HE {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (hrec6 : ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
       let Kh : ℕ → ObservedHistory.{u} := fun k =>
         ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
@@ -402,53 +337,24 @@ theorem hrec_of_hrec6_P6HE {P : OrientedThreeStage.{u}} {g : P.Metric}
   obtain ⟨pp, Rc, h1, h2, h3, h4, -⟩ := hk
   exact ⟨pp, Rc, h1, h2, h3, h4⟩
 
-/-- **consumer**：`hcenE_of_noShortcut_P6HE` 喂 `hbd_stage_late_P6HB2` 的 `hcenE` 槽；剩余 binder =
-`hcapWL hfoot htrans hrerunE8`（逐字不变）+ `hCs1 hCs2 hrec`（本 producer 的三个显式 binder）。 -/
-example {P : OrientedThreeStage.{u}} {g : P.Metric} (F : GC.Interface.RawSurgery P g)
-    {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {C1f C2f m η₁ C1₁ C2₁ : ℝ} {kk : ℕ} {Ctime₁ : ℝ≥0}
-    (hε : 0 < ε) (hε' : ε < 1 / 11)
-    (hCs1 : GC.LongTime.Ch11.capCollarCs_P6HE.{u} ε ≤ C1)
-    (hCs2 : GC.LongTime.Ch11.capCollarCs_P6HE.{u} ε ≤ C2)
-    (hrec : ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
-      let Kh : ℕ → ObservedHistory.{u} := fun k =>
-        ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
-      ∀ i : ∀ k, Fin (Kh k).eventCount,
-        Tendsto (fun k => c k * (Kh k).time (i k).succ) atTop atTop →
-        ∀ (εcap Rcap : ℝ) (mcap : ℕ), 0 < εcap →
-        ∀ᶠ k in atTop, ∃ (pp : CutoffParameters) (Rc : GeometricCutoffRecord (Kh k) (i k) pp),
-          (∀ b, (Rc.static b).hasCanonicalWindow) ∧ pp.modelAccuracy ≤ εcap ∧
-            Rcap ≤ pp.modelRadius ∧ mcap ≤ pp.modelOrder ∧ ∀ b, 6 < (Rc.static b).neck.scale) :=
-  fun hcapWL hfoot htrans hrerunE8 =>
-    ObservedHistory.hbd_stage_late_P6HB2 (F := F) (ε := ε) (C1 := C1) (C2 := C2) (Ctime := Ctime)
-      (C1f := C1f) (C2f := C2f) (m := m) (kk := kk) (η₁ := η₁) (C1₁ := C1₁) (C2₁ := C2₁)
-      (Ctime₁ := Ctime₁) hcapWL hfoot htrans
-      (hcenE_of_noShortcut_P6HE F hε hε' hCs1 hCs2 hrec) hrerunE8
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-
-/-! ## 4. G3：ceiling v2 项（占位支配引理，不改 `p6X1std`） -/
-
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-open GC.GeneralFlow
+open DifferentialGeometry.RicciFlow.Surgery
 
-/-- **ceiling v2 附加项（`C1` 侧，`_P6HE`）**：`p6X1std_C11GT6` 与 collar 常数取 max。**占位**：
-冻结 ceiling 仍是 `p6X1std_C11GT6`；本项归 CHAIN/GAPTOP 后继（并入 `hP6b` ceiling v2 时才被消费）。 -/
 def p6X1col_P6HE (Γ : ClosedBirthConstants) : ℝ :=
   max (p6X1std_C11GT6.{u} Γ) (capCollarCs_P6HE.{u} Γ.epsilon)
 
-/-- **ceiling v2 附加项（`C2` 侧）**。 -/
 def p6X2col_P6HE (Γ : ClosedBirthConstants) : ℝ :=
   max (p6X2std_C11GT6.{u} Γ) (capCollarCs_P6HE.{u} Γ.epsilon)
 
-/-- collar 常数 `≤ max (p6CapCs ε) (capCollarCs ε)`（占位形：因两常数无大小关系，只能经 max 支配）。 -/
 theorem capCollarCs_le_max_P6HE (ε : ℝ) :
     capCollarCs_P6HE.{u} ε ≤ max (p6CapCs_C11GT6.{u} ε) (capCollarCs_P6HE.{u} ε) :=
   le_max_right _ _
 
-/-- 旧标准项被 v2 项支配（既有 `capCs_le_C1P6_C11CL2` 等在 v2 下继续成立）。 -/
 theorem p6X1std_le_col_P6HE (Γ : ClosedBirthConstants) :
     p6X1std_C11GT6.{u} Γ ≤ p6X1col_P6HE.{u} Γ :=
   le_max_left _ _
@@ -457,17 +363,14 @@ theorem p6X2std_le_col_P6HE (Γ : ClosedBirthConstants) :
     p6X2std_C11GT6.{u} Γ ≤ p6X2col_P6HE.{u} Γ :=
   le_max_left _ _
 
-/-- **`hCs1` 在 ceiling v2 处**：`capCollarCs ε ≤ C1P6 p6X1col Γ`（`ε := Γ.epsilon`）。 -/
 theorem capCollarCs_le_C1P6col_P6HE (Γ : ClosedBirthConstants) :
     capCollarCs_P6HE.{u} Γ.epsilon ≤ C1P6_C11GT6.{u} p6X1col_P6HE.{u} Γ :=
   (le_max_right _ _).trans (le_max_right _ _)
 
-/-- **`hCs2` 在 ceiling v2 处**：`capCollarCs ε ≤ C2P6 p6X2col Γ`。 -/
 theorem capCollarCs_le_C2P6col_P6HE (Γ : ClosedBirthConstants) :
     capCollarCs_P6HE.{u} Γ.epsilon ≤ C2P6_C11GT6.{u} p6X2col_P6HE.{u} Γ :=
   (le_max_right _ _).trans (le_max_right _ _)
 
-/-- v2 ceiling 支配 v1 ceiling（旧消费者不受影响）。 -/
 theorem C1P6_std_le_col_P6HE (Γ : ClosedBirthConstants) :
     C1P6_C11GT6.{u} p6X1std_C11GT6.{u} Γ ≤ C1P6_C11GT6.{u} p6X1col_P6HE.{u} Γ :=
   max_le_max le_rfl (p6X1std_le_col_P6HE Γ)
@@ -476,4 +379,4 @@ theorem C2P6_std_le_col_P6HE (Γ : ClosedBirthConstants) :
     C2P6_C11GT6.{u} p6X2std_C11GT6.{u} Γ ≤ C2P6_C11GT6.{u} p6X2col_P6HE.{u} Γ :=
   max_le_max le_rfl (p6X2std_le_col_P6HE Γ)
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

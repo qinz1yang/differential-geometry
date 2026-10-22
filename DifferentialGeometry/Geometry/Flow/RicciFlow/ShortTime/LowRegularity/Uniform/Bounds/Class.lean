@@ -5,7 +5,7 @@ noncomputable section
 open Bundle Manifold MeasureTheory Set
 open scoped Manifold Topology ContDiff ENNReal NNReal InnerProductSpace
 
-namespace DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Integral.Measure
@@ -814,6 +814,6 @@ theorem exists_background_lowRegularity_solution (g₀ g_bg : SmoothRiemannianMe
       hK.metric_realization hK.remainder_continuous hK.remainder_lipschitz hK.remainder_zero_bound hT hTτ
   exact ⟨u, gforce, hmap, hmem, hforce, htrace, hpde, hbound⟩
 
-end DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 end

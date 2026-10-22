@@ -1,6 +1,6 @@
 import Mathlib.Geometry.Manifold.PartitionOfUnity
-
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Covering.GoodCovering.Sequence
+
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
@@ -207,7 +207,6 @@ noncomputable def innerBall (hd : InjectivityRadiusDecay (I := I) X) (D : Real)
   | some c => Metric.ball c (3 * L.lamInf (γ : Nat))
   | none => ∅
 
-
 @[simp] theorem innerBall_subseq (hd : InjectivityRadiusDecay (I := I) X) (D : Real)
     (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k)) (L : NetLimitData hd D P)
     (pb : hd.PackingBound D) (r : Real) (k : Nat) (γ : Fin (pb.A r))
@@ -221,7 +220,6 @@ noncomputable def innerBall (hd : InjectivityRadiusDecay (I := I) X) (D : Real)
       simp [innerBall, NetLimitData.subseq, NetLimitData.lamInf, Function.comp_apply,
         hcenter] ; rfl
 
-
 theorem innerBall_open (hd : InjectivityRadiusDecay (I := I) X) (D : Real)
     (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k)) (L : NetLimitData hd D P)
     (pb : hd.PackingBound D) (r : Real) (k : Nat) (γ : Fin (pb.A r)) :
@@ -232,7 +230,6 @@ theorem innerBall_open (hd : InjectivityRadiusDecay (I := I) X) (D : Real)
   split
   · exact Metric.isOpen_ball
   · exact isOpen_empty
-
 
 theorem innerBall_subset_hat (hd : InjectivityRadiusDecay (I := I) X) {D : Real}
     (hD : 0 < D) (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
@@ -249,7 +246,6 @@ theorem innerBall_subset_hat (hd : InjectivityRadiusDecay (I := I) X) {D : Real}
       have hpos : 0 < L.lamInf (γ : Nat) := hd.lambda_pos hD (L.rInf (γ : Nat))
       nlinarith
 
-
 @[simp] theorem hatBall_subseq (hd : InjectivityRadiusDecay (I := I) X) (D : Real)
     (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k)) (L : NetLimitData hd D P)
     (pb : hd.PackingBound D) (r : Real) (k : Nat) (γ : Fin (pb.A r))
@@ -262,7 +258,6 @@ theorem innerBall_subset_hat (hd : InjectivityRadiusDecay (I := I) X) {D : Real}
   | some c =>
       simp [hatBall, NetLimitData.subseq, NetLimitData.lamInf, Function.comp_apply,
         hcenter] ; rfl
-
 
 theorem hatBall_open (hd : InjectivityRadiusDecay (I := I) X) (D : Real)
     (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k)) (L : NetLimitData hd D P)
@@ -387,7 +382,6 @@ theorem hatPOU_eventually (hd : InjectivityRadiusDecay (I := I) X) {D : Real}
   filter_upwards [hatBall_cover (I := I) hd hD P L hre pb r] with k hcover
   exact hatPOU_of_cover (I := I) hd P L pb r k hcover
 
-
 theorem hatPOU_nonneg (hd : InjectivityRadiusDecay (I := I) X) {D : Real}
     (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
     (L : NetLimitData hd D P) (pb : hd.PackingBound D) (r : Real) (k : Nat)
@@ -415,7 +409,6 @@ theorem hatPOU_nonneg (hd : InjectivityRadiusDecay (I := I) X) {D : Real}
   let : T2Space (X.obj (L.φ k)).M := (X.obj (L.φ k)).t2
   let : MetricSpace (X.obj (L.φ k)).M := (P (L.φ k)).ms
   exact ρ.nonneg γ x
-
 
 theorem hatPOU_sum_one (hd : InjectivityRadiusDecay (I := I) X) {D : Real}
     (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
@@ -482,7 +475,6 @@ theorem hatPOU_pos (hd : InjectivityRadiusDecay (I := I) X) {D : Real}
   let : T2Space (X.obj (L.φ k)).M := (X.obj (L.φ k)).t2
   let : MetricSpace (X.obj (L.φ k)).M := (P (L.φ k)).ms
   exact ρ.exists_pos_of_mem hx
-
 
 theorem hatPOU_active_mem (hd : InjectivityRadiusDecay (I := I) X) {D : Real}
     (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))

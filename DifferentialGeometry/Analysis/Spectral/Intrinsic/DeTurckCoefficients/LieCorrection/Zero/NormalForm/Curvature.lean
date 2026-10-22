@@ -4,25 +4,21 @@ import Mathlib.Tactic.Ring
 
 noncomputable section
 
-
 open scoped BigOperators
 
 namespace DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients.LieCorrectionZeroNormalForm
 
 variable {n : ℕ}
 
-
 def curvatureConnectionActionBlock (ga0 : Fin n → Fin n → Fin n → ℝ)
     (dga0 : Fin n → Fin n → Fin n → Fin n → ℝ) (l i j ρ : Fin n) : ℝ :=
   dga0 i l j ρ - dga0 j l i ρ +
     ∑ c, (ga0 i c ρ * ga0 l j c - ga0 j c ρ * ga0 l i c)
 
-
 def curvatureContractionBlock (ig : Fin n → Fin n → ℝ) (ga0 : Fin n → Fin n → Fin n → ℝ)
     (dga0 : Fin n → Fin n → Fin n → Fin n → ℝ)
     (f : Fin n → Fin n → ℝ) (i j : Fin n) : ℝ :=
   -(∑ m, ∑ ml, ig m ml * ∑ ρ, curvatureConnectionActionBlock ga0 dga0 ml i j ρ * f ρ m)
-
 
 theorem curvature_contraction_block_normal_form (ig : Fin n → Fin n → ℝ) (ga0 : Fin n → Fin n → Fin n → ℝ)
     (dga0 : Fin n → Fin n → Fin n → Fin n → ℝ)
@@ -91,7 +87,6 @@ theorem curvature_contraction_block_normal_form (ig : Fin n → Fin n → ℝ) (
   rw [h1, h2, h3, h4]
   ring
 
-
 def r4F (ga0 : Fin n → Fin n → Fin n → ℝ)
     (dga0 : Fin n → Fin n → Fin n → Fin n → ℝ)
     (f : Fin n → Fin n → ℝ) (f3 : Fin n → Fin n → Fin n → ℝ)
@@ -105,12 +100,10 @@ def r4F (ga0 : Fin n → Fin n → Fin n → ℝ)
         (- ∑ r, ga0 a d r * (f3 b c r +
           ((- ∑ t, ga0 b c t * f t r) + (- ∑ t, ga0 b r t * f c t))))))
 
-
 def r4pfB (ga0 : Fin n → Fin n → Fin n → ℝ)
     (f3 : Fin n → Fin n → Fin n → ℝ) (d a b c : Fin n) : ℝ :=
   - ∑ r, (ga0 a b r * f3 d r c + ga0 a c r * f3 d b r + ga0 d a r * f3 r b c +
       ga0 d b r * f3 a r c + ga0 d c r * f3 a b r)
-
 
 def r4hB (ga0 : Fin n → Fin n → Fin n → ℝ)
     (dga0 : Fin n → Fin n → Fin n → Fin n → ℝ)
@@ -123,14 +116,12 @@ def r4hB (ga0 : Fin n → Fin n → Fin n → ℝ)
       (∑ r, ∑ t, ga0 a d r * (ga0 b c t * f t r)) +
       (∑ r, ∑ t, ga0 a d r * (ga0 b r t * f c t)))
 
-
 def t2F (ig : Fin n → Fin n → ℝ) (ga0 : Fin n → Fin n → Fin n → ℝ)
     (dga0 : Fin n → Fin n → Fin n → Fin n → ℝ)
     (f : Fin n → Fin n → ℝ) (f3 : Fin n → Fin n → Fin n → ℝ)
     (i j : Fin n) : ℝ :=
   ∑ k1, ∑ l, ig k1 l * (r4F ga0 dga0 f f3 i l j k1 + r4F ga0 dga0 f f3 j l i k1 -
     r4F ga0 dga0 f f3 i j l k1)
-
 
 def tpfF (ig : Fin n → Fin n → ℝ) (ga0 : Fin n → Fin n → Fin n → ℝ)
     (f3 : Fin n → Fin n → Fin n → ℝ) (i j : Fin n) : ℝ :=
@@ -201,7 +192,6 @@ private lemma t2_block (ig : Fin n → Fin n → ℝ) (ga0 : Fin n → Fin n →
       (r4F ga0 dga0 f f3 i j l k1 - r4pfB ga0 f3 i j l k1) from by ring]
   rw [r4_split ga0 dga0 f f3 hga0s i l j k1, r4_split ga0 dga0 f f3 hga0s j l i k1,
     r4_split ga0 dga0 f f3 hga0s i j l k1]
-
 
 theorem nf_t2h (ig : Fin n → Fin n → ℝ) (ga0 : Fin n → Fin n → Fin n → ℝ)
     (dga0 : Fin n → Fin n → Fin n → Fin n → ℝ)

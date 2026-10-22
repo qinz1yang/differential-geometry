@@ -2,37 +2,20 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6NativeResetT
 
 set_option autoImplicit false
 
-/-!
-# Q 一致的 reset Shi（O-CH11-NATIVE-BORN G3a，后缀 `_C11SP`）
-
-hBorn 的 jets 常数 `J` 要先于 `Q` 选，而 SPINE-B G7 `exists_reset_shi_commonFlow_C11SP` 的常数 `B` 依赖
-`(N, T, R, K, A)`。native 下零阶界是 `K·Q²`（`normSq0S` 形）、初始 jets 是 `A k·Q^{2+k}`、深度是 `θ/Q`、
-初始球半径是 `R/√Q`，都随 `Q` 变，所以 G7 不能直接给 Q 一致的界。本页先做抛物 rescale：
-* `exists_initial_shi_scaled_C11SP`：对一般 `SolutionOn`，用树内 `parabolicSolution S 0 Q`
-  （`Scaling/Parabolic`，`parabolicSolution_isSolutionOn`、`parabolicNablaKRmNormSq`）
-  把 `[0, θ]` 拉到 `[0, Qθ]`，再调 `InitialLocalEndpointHorizon` 的
-  `exists_uniform_initial_curvature_derivative_bound_on_compact_ball_of_open_regular_interval`；
-  逐行照 `InitialLocalCutoffHorizon` 里 `c := max 1 K` 的 rescale 段（Gram、球、零阶、初始 jets 四处）。
-  结论 `nablaKRm04NormSqIntrinsic S k t x ≤ B·Q^{2+k}`，`B` 只依赖 `(N, T, R, K, A)`。
-* `exists_reset_shi_commonFlow_scaled_C11SP`：G7 的 Q 一致孪生（同 G7 证明，换成上面的 scaled 核），
-  结论直接写成归一化形 `curvDerivNorm k (scaleMetric Q g(t)) pU ≤ √B`。仍要正 stage age（O2）。
--/
-
 noncomputable section
 
 open Set Bundle
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
 private local instance : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp⟩
 
-/-- **G3a（PROVED）**：带初始数据的 Shi 的 Q 一致形。常数 `B` 先于空间 / 解 / `Q` 选。 -/
 theorem exists_initial_shi_scaled_C11SP (N : ℕ) (T R K : ℝ) (hR : 0 < R) (A : ℕ → ℝ)
     (hA : ∀ k, 1 ≤ k → k ≤ N → 0 ≤ A k) :
     ∃ B : ℝ, 1 ≤ B ∧ ∀ (X : Type u) [TopologicalSpace X] [ChartedSpace ThreeSpace X]
@@ -168,8 +151,6 @@ theorem exists_initial_shi_scaled_C11SP (N : ℕ) (T R K : ℝ) (hR : 0 < R) (A 
   rw [heq] at hmul
   linarith [hmul, mul_comm (Q ^ (2 + k)) B]
 
-/-- **G3b（PROVED）**：SPINE-B G7 `exists_reset_shi_commonFlow_C11SP` 的 Q 一致孪生。零阶 `K·Q²`、
-初始 jets `A k·Q^{2+k}`、深度 `Q(t − a) ≤ T`、初始球 `R/√Q`；结论归一化 `≤ √B`，`B` 先于 history 与 `Q`。 -/
 theorem exists_reset_shi_commonFlow_scaled_C11SP (N : ℕ) (T R K : ℝ) (hR : 0 < R)
     (A : ℕ → ℝ) (hA : ∀ k, 1 ≤ k → k ≤ N → 0 ≤ A k) :
     ∃ B : ℝ, 1 ≤ B ∧ ∀ (H : ObservedHistory.{u}) {a t : Icc (0 : ℝ) H.horizon} (hat : a ≤ t)
@@ -269,4 +250,4 @@ theorem exists_reset_shi_commonFlow_scaled_C11SP (N : ℕ) (T R K : ℝ) (hR : 0
   rw [curvDerivNorm_scaleMetric]
   exact (div_le_iff₀ hden).mpr hnorm
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

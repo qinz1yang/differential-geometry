@@ -1,17 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ims05StabilityIM6
 
-/-!
-# 共形稳定性的两种积分形状互换（O-W-IMS06 G7，c3 换写 (a)，后缀 `_IM6`）
-
-S-W-STAB-2 `IsMorreyDisk.planar_stability_WS2` 输出 `0 ≤ ∫_Ω (‖fderiv ℝ ψ x‖² + Wt x ψ x²)`；
-S-W-EIG / G6 `ims05_radius_bound_of_planarStability_IM6` 吃 `0 ≤ ∫_Ω ((∂₁ψ)² + (∂_Iψ)²) + ∫_Ω W ψ²`。
-* `norm_sq_clm_complex_IM6`：`L : ℂ →L[ℝ] ℝ` ⇒ `‖L‖² = (L 1)² + (L I)²`
-  （Riesz：`InnerProductSpace.toDual`）。
-* **`stab_components_of_norm_IM6`**：`W` 在开 `Ω` 上连续、`ψ ∈ C_c^∞`、`tsupport ψ ⊆ Ω` ⇒ 单积分形 ⇒ 两积分形
-  （两项各自可积：`‖dψ‖²` 连续紧支撑；`W ψ²` 在紧集 `tsupport ψ` 上连续、其外为 0）。
-* **`ims05_radius_bound_of_normStability_IM6`**：G6 主定理的 STAB-2 形接口（`hstab` 用 `‖fderiv‖²` 单积分）。
--/
-
 set_option autoImplicit false
 noncomputable section
 open Set MeasureTheory Filter Manifold
@@ -19,9 +7,8 @@ open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Top
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff ENNReal NNReal Topology
 
-namespace GC.LongTime
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-/-- 实值线性泛函 `L : ℂ →L[ℝ] ℝ` 的范数平方 `= (L 1)² + (L I)²`。 -/
 theorem norm_sq_clm_complex_IM6 (L : ℂ →L[ℝ] ℝ) :
     ‖L‖ ^ 2 = L 1 ^ 2 + L Complex.I ^ 2 := by
   set w : ℂ := (InnerProductSpace.toDual ℝ ℂ).symm L with hw
@@ -35,7 +22,6 @@ theorem norm_sq_clm_complex_IM6 (L : ℂ →L[ℝ] ℝ) :
   rw [hn, h1, hI, Complex.sq_norm, Complex.normSq_apply]
   ring
 
-/-- 单积分形（`‖fderiv‖²`）⇒ 两积分形（分量），`W` 在开 `Ω` 上连续。 -/
 theorem stab_components_of_norm_IM6 {Ω : Set ℂ} (hΩ : IsOpen Ω) {W : ℂ → ℝ}
     (hW : ContinuousOn W Ω) {ψ : ℂ → ℝ} (hψ : ContDiff ℝ (⊤ : ℕ∞) ψ)
     (hψc : HasCompactSupport ψ) (hψΩ : tsupport ψ ⊆ Ω)
@@ -73,8 +59,6 @@ theorem stab_components_of_norm_IM6 {Ω : Set ℂ} (hΩ : IsOpen Ω) {W : ℂ �
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-/-- **c3（STAB-2 形接口）**：G6 主定理，`hstab` 换成 S-W-STAB-2 `planar_stability_WS2` 的单积分形
-（`‖fderiv ℝ ψ x‖² + lam·VJ·ψ²`）。 -/
 theorem ims05_radius_bound_of_normStability_IM6 [FiniteDimensional ℝ E]
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {q : C(closedDisk, M)}
     (hq : DiskSmoothInterior (E := E) q)
@@ -102,4 +86,4 @@ theorem ims05_radius_bound_of_normStability_IM6 [FiniteDimensional ℝ E]
       ((((contDiffOn_diskConformalFactor_IM6 g hq).mul hVJ).continuousOn).mono hΩb) hψ hψc hψΩ
       (hstab Ω hΩb ψ hψ hψc hψΩ)
 
-end GC.LongTime
+end DifferentialGeometry.RicciFlow.LongTime

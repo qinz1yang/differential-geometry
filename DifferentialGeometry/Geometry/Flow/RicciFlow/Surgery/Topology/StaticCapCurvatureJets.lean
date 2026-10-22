@@ -14,7 +14,7 @@ open Set
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -143,4 +143,4 @@ theorem exists_presentedStaticCap_window_curvature_bounds :
   · rw [S.curvDerivNormSq_output_window i x, mul_comm B]
     exact mul_le_mul_of_nonneg_left (hjS i hi) (pow_nonneg hq.le _)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

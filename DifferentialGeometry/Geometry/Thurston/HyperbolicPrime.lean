@@ -10,35 +10,6 @@ import DifferentialGeometry.Topology.ThreeManifold.TorusCut.Decomposition
 import DifferentialGeometry.Topology.ThreeManifold.Geometrization.NoCuts
 import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.Transport
 
-/-!
-# Closed hyperbolic `3`-manifolds are prime
-
-Chapter 6, packet K18 (`docs/geometrization/handoffs/20261003-chapter6-design-v2.md`, §1 (b)).
-
-* Cartan–Hadamard, `GC.Geometry.framedExpMap_isCoveringMap_of_nonpos`: on a complete connected
-  Riemannian manifold with `⟪R(v, Y) Y, v⟫ ≤ 0` the framed exponential map at any point is a
-  covering map. It is a local diffeomorphism because radial Jacobi fields vanishing at both
-  ends vanish (`injective_mfderiv_expMap_of_curvature_upper_bound` with `κ = 0`) and it is
-  onto by Hopf–Rinow. Smooth paths lift through it from every point: the Gauss lemma bounds
-  the radial growth of a lift by the length of the path
-  (`norm_sub_le_pathELength_framedExpMap`), which fences partial lifts in a compact ball
-  (`isLiftOn.exists_of_compact`). The covering criterion
-  `isCoveringMap_of_forall_smooth_path_lift` concludes.
-* `exists_isCoveringMap_of_nonpos`, `isIrreducible_of_nonpos`: a closed connected oriented
-  `3`-manifold with a complete metric of nonpositive curvature is covered by `ℝ³` and is
-  irreducible (`isIrreducible_of_isCoveringMap`).
-* `isPrime_of_hyperbolicStructure`: a hyperbolic structure has curvature `-1`
-  (`hasConstantSectionalCurvature_of_hasThurstonAtlas_hyperbolic`), so `⟪R(v, Y) Y, v⟫ =
-  ⟪v, Y⟫² - |v|²|Y|² ≤ 0`, and the manifold is prime (`isPrime_of_isIrreducible`).
-  `hyperbolicStructurePrime` discharges the named statement `HyperbolicStructurePrime`.
-* `geometricDecomposition_of_hyperbolicStructure`, `geometrizes_of_hyperbolicStructure`: the
-  one-factor prime decomposition `PrimeDecomposition.ofIsPrime` with the no-cut geometric
-  decomposition `NoCuts.geometricDecomposition`;
-  `exists_prime_geometric_decomposition_of_hyperbolic_torusDecomposition` is the same
-  certificate from a given torus decomposition (`TorusDecomposition.toGeometricDecomposition`),
-  the conclusion shape of the hyperbolic branch of `GM/Refinement.lean`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -46,7 +17,7 @@ noncomputable section
 open Set Function Bundle
 open scoped Manifold ContDiff Topology
 
-namespace GC.Geometry
+namespace DifferentialGeometry.Geometry
 
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Riemannian
   DifferentialGeometry.Geometry.Riemannian.Exponential
@@ -143,9 +114,9 @@ theorem framedExpMap_isCoveringMap_of_nonpos [ConnectedSpace M]
     (isCompact_closedBall _ _) (subset_univ _) hfence
   exact ⟨η, hη.1, hη.2.1, fun t ht => (hη.2.2 t ht).2⟩
 
-end GC.Geometry
+end DifferentialGeometry.Geometry
 
-namespace GC.Endpoint
+namespace DifferentialGeometry.Topology.ThreeManifold
 
 open DifferentialGeometry DifferentialGeometry.Topology
 
@@ -177,9 +148,9 @@ theorem exists_isCoveringMap_of_nonpos (P : ConnectedClosedOrientedManifold.{u} 
   have hEg : IsMetricNorm (I := 𝓡 3) (M := P.Carrier) g := fun z v =>
     tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := 𝓡 3) g z v
   obtain ⟨x₀⟩ := (inferInstance : Nonempty P.Carrier)
-  exact ⟨_, GC.Geometry.framedExpMap_isCoveringMap_of_nonpos g hEg x₀ hR,
-    GC.Geometry.framedExpMap_surjective g hEg x₀,
-    GC.Geometry.framedExpMap_isLocalDiffeomorph_of_nonpos g hEg x₀ hR⟩
+  exact ⟨_, DifferentialGeometry.Geometry.framedExpMap_isCoveringMap_of_nonpos g hEg x₀ hR,
+    DifferentialGeometry.Geometry.framedExpMap_surjective g hEg x₀,
+    DifferentialGeometry.Geometry.framedExpMap_isLocalDiffeomorph_of_nonpos g hEg x₀ hR⟩
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection in
 theorem isIrreducible_of_nonpos (P : ConnectedClosedOrientedManifold.{u} 3)
@@ -193,45 +164,45 @@ theorem isIrreducible_of_nonpos (P : ConnectedClosedOrientedManifold.{u} 3)
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection in
 theorem inner_riemannOp_le_zero_of_hyperbolic {P : ConnectedClosedOrientedManifold.{u} 3}
-    (g : GC.Geometry.GeometricStructure (𝓡 3) P.Carrier) (hg : g.model = .hyperbolic)
+    (g : DifferentialGeometry.Geometry.GeometricStructure (𝓡 3) P.Carrier) (hg : g.model = .hyperbolic)
     (x : P.Carrier) (v Y : TangentSpace (𝓡 3) x) :
     g.metric.inner x (riemannOp (LeviCivita (I := 𝓡 3) g.metric) x v Y Y) v ≤ 0 := by
-  have hA : GC.Geometry.HasThurstonAtlas g.metric .hyperbolic := hg ▸ g.atlas
-  have hsec := GC.Geometry.hasConstantSectionalCurvature_of_hasThurstonAtlas_hyperbolic hA
-  rw [GC.Geometry.riemannOp_eq_smul_of_hasConstantSectionalCurvature hsec x v Y Y]
+  have hA : DifferentialGeometry.Geometry.HasThurstonAtlas g.metric .hyperbolic := hg ▸ g.atlas
+  have hsec := DifferentialGeometry.Geometry.hasConstantSectionalCurvature_of_hasThurstonAtlas_hyperbolic hA
+  rw [DifferentialGeometry.Geometry.riemannOp_eq_smul_of_hasConstantSectionalCurvature hsec x v Y Y]
   simp only [map_smul, map_sub, smul_apply, sub_apply, smul_eq_mul]
   have hcs := SmoothRiemannianMetric.metric_inner_cauchy_schwarz_sq g.metric x v Y
   rw [g.metric.symm x Y v]
   nlinarith
 
 theorem exists_isCoveringMap_of_hyperbolic (P : ConnectedClosedOrientedManifold.{u} 3)
-    (g : GC.Geometry.GeometricStructure (𝓡 3) P.Carrier) (hg : g.model = .hyperbolic) :
+    (g : DifferentialGeometry.Geometry.GeometricStructure (𝓡 3) P.Carrier) (hg : g.model = .hyperbolic) :
     ∃ p : E3 → P.Carrier, IsCoveringMap p ∧ Function.Surjective p ∧
       IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ p :=
   exists_isCoveringMap_of_nonpos P g.metric g.complete
     (inner_riemannOp_le_zero_of_hyperbolic g hg)
 
 theorem isIrreducible_of_hyperbolicStructure (P : ConnectedClosedOrientedManifold.{u} 3)
-    (g : GC.Geometry.GeometricStructure (𝓡 3) P.Carrier) (hg : g.model = .hyperbolic) :
+    (g : DifferentialGeometry.Geometry.GeometricStructure (𝓡 3) P.Carrier) (hg : g.model = .hyperbolic) :
     IsIrreducible P := by
   obtain ⟨p, hp, hsurj, hlocal⟩ := exists_isCoveringMap_of_hyperbolic P g hg
   exact isIrreducible_of_isCoveringMap P hp hsurj hlocal
 
 theorem isPrime_of_hyperbolicStructure (P : ConnectedClosedOrientedManifold.{u} 3)
-    (g : GC.Geometry.GeometricStructure (𝓡 3) P.Carrier) (hg : g.model = .hyperbolic) :
+    (g : DifferentialGeometry.Geometry.GeometricStructure (𝓡 3) P.Carrier) (hg : g.model = .hyperbolic) :
     IsPrime P :=
   isPrime_of_isIrreducible P (isIrreducible_of_hyperbolicStructure P g hg)
 
 def HyperbolicStructurePrime : Prop :=
   ∀ P : ConnectedClosedOrientedManifold.{u} 3,
-    ∀ g : GC.Geometry.GeometricStructure (𝓡 3) P.Carrier, g.model = .hyperbolic → IsPrime P
+    ∀ g : DifferentialGeometry.Geometry.GeometricStructure (𝓡 3) P.Carrier, g.model = .hyperbolic → IsPrime P
 
 theorem hyperbolicStructurePrime : HyperbolicStructurePrime.{u} :=
   fun P g hg => isPrime_of_hyperbolicStructure P g hg
 
 theorem geometricDecomposition_of_hyperbolicStructure
     (P : ConnectedClosedOrientedManifold.{u} 3)
-    (g : GC.Geometry.GeometricStructure (𝓡 3) P.Carrier) (hg : g.model = .hyperbolic) :
+    (g : DifferentialGeometry.Geometry.GeometricStructure (𝓡 3) P.Carrier) (hg : g.model = .hyperbolic) :
     ∃ D : PrimeDecomposition P,
       ∀ i : Fin D.factors.length, Nonempty (GeometricDecomposition (D.factors.get i)) := by
   refine ⟨PrimeDecomposition.ofIsPrime P (isPrime_of_hyperbolicStructure P g hg), ?_⟩
@@ -240,15 +211,15 @@ theorem geometricDecomposition_of_hyperbolicStructure
   · exact absurd hn (by simp [PrimeDecomposition.ofIsPrime_factors])
 
 theorem geometrizes_of_hyperbolicStructure (P : ConnectedClosedOrientedManifold.{u} 3)
-    (g : GC.Geometry.GeometricStructure (𝓡 3) P.Carrier) (hg : g.model = .hyperbolic) :
+    (g : DifferentialGeometry.Geometry.GeometricStructure (𝓡 3) P.Carrier) (hg : g.model = .hyperbolic) :
     Geometrizes P := by
   obtain ⟨D, hD⟩ := geometricDecomposition_of_hyperbolicStructure P g hg
   exact ⟨{ primeData := D, geometricFactors := fun i => Classical.choice (hD i) }⟩
 
 theorem exists_prime_geometric_decomposition_of_hyperbolic_torusDecomposition
     (M : ConnectedClosedOrientedManifold.{u} 3)
-    (g : GC.Geometry.GeometricStructure (𝓡 3) M.Carrier) (hg : g.model = .hyperbolic)
-    (D : GC.Topology.TorusDecomposition M)
+    (g : DifferentialGeometry.Geometry.GeometricStructure (𝓡 3) M.Carrier) (hg : g.model = .hyperbolic)
+    (D : DifferentialGeometry.Topology.TorusDecomposition M)
     (incompressible : D.reconstructionAtlas.Incompressible D.reconstruction)
     (geometry : D.components.Geometry) :
     ∃ P : PrimeDecomposition M,
@@ -258,4 +229,4 @@ theorem exists_prime_geometric_decomposition_of_hyperbolic_torusDecomposition
   · exact ⟨D.toGeometricDecomposition incompressible geometry⟩
   · exact absurd hn (by simp [PrimeDecomposition.ofIsPrime_factors])
 
-end GC.Endpoint
+end DifferentialGeometry.Topology.ThreeManifold

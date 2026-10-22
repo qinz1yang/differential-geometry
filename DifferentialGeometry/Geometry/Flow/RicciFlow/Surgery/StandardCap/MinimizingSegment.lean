@@ -12,10 +12,10 @@ noncomputable section
 open Set Bundle Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff Topology ENNReal
-namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.StandardCap
 
 universe u
 
@@ -322,7 +322,6 @@ theorem exists_uniform_scalar_normalized_minimizing_segment_arm_bound :
   · exact Or.inl (hbound (t - a) (sub_nonneg.mpr ht.1) (by rwa [mul_sub]))
   · exact Or.inr (hbound (b - t) (sub_nonneg.mpr ht.2) (by rwa [mul_sub]))
 
-
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace in
 theorem exists_uniform_scalar_normalized_left_arm_bound_of_endpoint_scalar_gt :
@@ -441,7 +440,6 @@ theorem exists_uniform_scalar_normalized_left_arm_bound_of_endpoint_scalar_gt :
     _ < Real.sqrt C * (4 * r) := mul_lt_mul_of_pos_left hscaled (Real.sqrt_pos.mpr hC)
     _ = 4 * r * Real.sqrt C := mul_comm _ _
 
-
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace in
 open Filter in
@@ -513,7 +511,6 @@ theorem exists_uniform_scalar_normalized_left_arm_bound_of_endpoint_scalar_tends
     ((lt_div_iff₀ (hq n)).mp hhigh)
   rw [← hpn, sub_zero] at hh
   exact hh.le
-
 
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace in
@@ -763,7 +760,6 @@ private theorem scaled_edist_lt_four_of_mem_half_ball
     _ < ENNReal.ofReal 4 :=
       (ENNReal.ofReal_lt_ofReal_iff (by norm_num : (0 : ℝ) < 4)).mpr hroot
 
-
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace in
 theorem exists_scalar_normalized_left_arm_bound_of_cap_scale_radius_bound
@@ -906,4 +902,4 @@ theorem eventually_minimizing_segment_near_cap_core_exclusion_of_scalar_blowup
   exact ht.not_ge (hbound eps heps hsmall hr hfit hdepth N hN g hconv P h q hq Φ hΦ hinj
     hmetric u hu x hnear γ ell rho t (R t) hell t.property hmin hpoint hmark hend)
 
-end DifferentialGeometry.PDE.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.StandardCap

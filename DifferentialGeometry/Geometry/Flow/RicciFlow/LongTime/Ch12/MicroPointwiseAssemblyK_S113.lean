@@ -2,38 +2,26 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.MicroWholeBall
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.MicroSliceKernelTheta_O13
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.MicroP5Linked_O13
 
-/-!
-# CH12-S113 (copy of `hptK_of_Z0_ZT_ZC_S64` whose `hZT` binder is `[FROZEN v2] CH12-S113`: three extra premises, constants `ε₀`; the call to `hP5` is at accuracy `ε₀`, order `4`, and `Dcap := 4 + |transitionEnd|`).  Previous header: CH12-S64 (copy of `hptK_of_Z0_ZT_ZC_S43` whose `hZC` binder carries the `transitionEnd < Dcap` premise of `hZC_S48_shape`; body otherwise verbatim, the call is at `Dcap := 1 + |transitionEnd|`), from CH12-S43 group 1: assembly of the K-indexed pointwise input `hptK` (S44's `hpt` with `∀ K` first)
-
-`hptK_of_Z0_ZT_ZC_S113`: for every `q` in a micro test ball, either `q` is a recent-cap point
-(`CAP` of `[FROZEN] CH12-S43 cap-predicate`, verbatim from `micro_slice_scalar_bound_theta_O13`)
-and the cap-window jets (input `hZC`, lane S44, `[FROZEN v2] CH12-S44` with the records threshold
-`T₀ ∈ [T, s.time]`) apply, or it is not and the traced region (input `hZT`, ZT) applies.  Zero order
-`hZ0` is O13's `micro_zero_order_of_kernel_O13` conclusion on the DOUBLED ball.  The common data
-`(pp, records)` are the `P5Linked_O13` data, built once per slice as in the proof of
-`micro_slice_scalar_bound_theta_O13`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Topology
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian Set
 open scoped Manifold ContDiff ENNReal NNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {δ : ℝ → ℝ}
 
-theorem hptK_of_Z0_ZT_ZC_S113 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ) (hP5 : P5Linked_O13 Hp)
+theorem hptK_of_Z0_ZT_ZC_S113 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ) (hP5 : P5Linked_O13 Hp)
     (Ctime : ℝ≥0) (hP2 : P2_O2 Hp Ctime)
     (hZ0 : ∀ w : ℝ, 0 < w → ∀ Λ : ℝ, 1 ≤ Λ → ∃ C₀ T : ℝ, 0 < C₀ ∧
       ∀ s : RegularSlice F.observation, T ≤ s.time →
@@ -173,4 +161,4 @@ theorem hptK_of_Z0_ZT_ZC_S113 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ) (hP
   · exact Or.inl (hT s hT₁ T₀ hT₀₁ hT₀s pp records hδp hnp hfp hrc hDp hacc hord hlin' p ρ hρ hρb
       hmic hneg hsec hvol hz0 q hq hcap)
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

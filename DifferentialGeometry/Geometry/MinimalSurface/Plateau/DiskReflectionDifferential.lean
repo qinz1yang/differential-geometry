@@ -1,7 +1,5 @@
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskDifferential
 
-
-
 noncomputable section
 
 open Bundle Manifold DifferentialGeometry Function
@@ -13,8 +11,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M]
 
 set_option backward.isDefEq.respectTransparency false in
-
-
 
 theorem mfderiv_comp_planeLinearEquiv (U : ℂ → M) (L : ℂ ≃L[ℝ] ℂ) (z : ℂ) :
     mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (U ∘ L) z =
@@ -36,18 +32,14 @@ theorem mfderiv_comp_planeLinearEquiv (U : ℂ → M) (L : ℂ ≃L[ℝ] ℂ) (z
     rw [mfderiv_zero_of_not_mdifferentiableAt hc, mfderiv_zero_of_not_mdifferentiableAt hU]
     rfl
 
-
-
 theorem diskMapPartial_comp_conj (U : ℂ → M) (z v : ℂ) :
     diskMapPartial (E := E) (U ∘ conj) z v = diskMapPartial (E := E) U (conj z) (conj v) :=
   congrArg (fun L : ℂ →L[ℝ] E => L v)
     (mfderiv_comp_planeLinearEquiv (E := E) U Complex.conjCLE z)
 
-
 theorem diskMapPartial_comp_conj_one (U : ℂ → M) (z : ℂ) :
     diskMapPartial (E := E) (U ∘ conj) z 1 = diskMapPartial (E := E) U (conj z) 1 := by
   rw [diskMapPartial_comp_conj, map_one]
-
 
 theorem diskMapPartial_comp_conj_I (U : ℂ → M) (z : ℂ) :
     diskMapPartial (E := E) (U ∘ conj) z Complex.I = -diskMapPartial (E := E) U (conj z) Complex.I := by

@@ -1,25 +1,6 @@
 import DifferentialGeometry.Topology.Manifold.SmoothOrientationPullback
 import DifferentialGeometry.Topology.Manifold.SmoothOrientationCompatible
 
-/-!
-# Pulling an orientation back along a `C¹` map with invertible differential
-
-Lane C14-SLIM-STD (review 70, disposition D70-3, route β). `pullbackSmoothOrientation`
-(`SmoothOrientationPullback.lean`) asks the map to be `C^∞`, but the construction only uses the
-continuity of the map and of its differential in coordinates. Here the same construction for a
-`C¹` map `f : M → N` between smooth manifolds whose differential is bijective everywhere (a
-finite-order local diffeomorphism), and the `ManifoldOrientation` form.
-
-* `continuousAt_coordinateDifferentialEquiv_one_SSTD`: the differential in preferred coordinates
-  is continuous for a `C¹` map.
-* `pullbackTangentOrientation_localRepresentations_one_SSTD`: the pulled-back tangent orientation
-  is locally constant in charts.
-* `pullbackSmoothOrientationOne_SSTD`: the pulled-back `SmoothOrientation` (value: the pull-back
-  of the given orientation by the differential, `pullbackSmoothOrientationOne_SSTD_apply`).
-* `nonempty_manifoldOrientation_pullback_one_SSTD`: an orientation of `N` gives an orientation of
-  `M` (`ManifoldOrientation`, same dimension).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -37,8 +18,6 @@ variable [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
 variable [TopologicalSpace K] (J : ModelWithCorners ℝ F K)
 variable [TopologicalSpace N] [ChartedSpace K N] [IsManifold J ∞ N]
 
-/-- The differential of a `C¹` map in preferred coordinates is continuous (the `C¹` form of
-`continuousAt_coordinateDifferentialEquiv`). -/
 theorem continuousAt_coordinateDifferentialEquiv_one_SSTD (f : M → N)
     (hf : ContMDiff I J 1 f) (hbij : ∀ x : M, Bijective (mfderiv I J f x)) (p : M) :
     ContinuousAt (fun x : ↥((chartAt H p).source ∩ f ⁻¹' (chartAt K (f p)).source) =>
@@ -57,8 +36,6 @@ theorem continuousAt_coordinateDifferentialEquiv_one_SSTD (f : M → N)
   rw [he]
   exact h'
 
-/-- The pull-back of a smooth orientation of `N` by a `C¹` map with bijective differential is
-locally constant in the charts of `M`. -/
 theorem pullbackTangentOrientation_localRepresentations_one_SSTD (f : M → N)
     (hf : ContMDiff I J 1 f) (hbij : ∀ x : M, Bijective (mfderiv I J f x))
     (o : SmoothOrientation J N) (p : M) :
@@ -90,7 +67,6 @@ theorem pullbackTangentOrientation_localRepresentations_one_SSTD (f : M → N)
   obtain ⟨U, hU, hpU, hg⟩ := locallyConstant_neighborhood_of_eventually_eq S pS g h
   exact ⟨U, fun y hy => (hU hy).1, hpU, hg⟩
 
-/-- **The pull-back of a smooth orientation by a `C¹` map with bijective differential.** -/
 def pullbackSmoothOrientationOne_SSTD (f : M → N) (hf : ContMDiff I J 1 f)
     (hbij : ∀ x : M, Bijective (mfderiv I J f x)) (o : SmoothOrientation J N) :
     SmoothOrientation I M :=
@@ -103,9 +79,6 @@ theorem pullbackSmoothOrientationOne_SSTD_apply (f : M → N) (hf : ContMDiff I 
       tangentOrientationEquiv (differentialEquivOfBijective I J f hbij x).symm.toLinearEquiv
         (o.val (f x)) := rfl
 
-/-- **Orientations pull back along `C¹` local diffeomorphisms**: if `f : M → N` is `C¹` with
-bijective differential everywhere and `N` carries a `ManifoldOrientation` of dimension `n`
-(`dim M = n`), then so does `M`. -/
 theorem nonempty_manifoldOrientation_pullback_one_SSTD {n : ℕ} (f : M → N)
     (hf : ContMDiff I J 1 f) (hbij : ∀ x : M, Bijective (mfderiv I J f x))
     (oN : DifferentialGeometry.ManifoldOrientation J N n) (hE : Module.finrank ℝ E = n) :

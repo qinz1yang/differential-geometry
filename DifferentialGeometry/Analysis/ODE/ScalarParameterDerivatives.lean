@@ -30,7 +30,6 @@ private theorem iteratedDeriv_neg_mul (v q : ℝ → ℝ) (j : ℕ) (x : ℝ)
 
 end DifferentialGeometry.Analysis
 
-
 namespace DifferentialGeometry.Analysis
 
 theorem hasDerivWithinAt_iteratedDeriv_of_derivWithin_eq_neg_mul
@@ -56,7 +55,6 @@ theorem hasDerivWithinAt_iteratedDeriv_of_derivWithin_eq_neg_mul
   exact hjet
 
 end DifferentialGeometry.Analysis
-
 
 namespace DifferentialGeometry.Analysis
 
@@ -138,7 +136,6 @@ theorem norm_iteratedDeriv_le_gronwallBound_of_deriv_eq_neg_mul
       apply add_le_add _ hsum
       simpa only [norm_mul, norm_neg] using mul_le_mul_of_nonneg_right hq0 (norm_nonneg (w r))
 
-
 theorem norm_iteratedDeriv_le_of_deriv_eq_neg_mul
     {v q : ℝ → ℝ → ℝ} {U V : Set ℝ}
     (hU : IsOpen U) (hV : IsOpen V)
@@ -172,7 +169,6 @@ theorem norm_iteratedDeriv_le_of_deriv_eq_neg_mul
       (sub_le_sub_right ht.2.le s))
 
 end DifferentialGeometry.Analysis
-
 
 namespace DifferentialGeometry.Analysis
 

@@ -4,19 +4,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryHorizontalFace
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeFibreSatBG4
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageHorizontalOBDe
 
-/-!
-# The horizontal label of an endpoint: fields g1 `horizontal` and g2 `horizontal_disk`
-
-Lane O-BD1 (by S-BD2e, suffix `_OBDe`), group G11i. For rows `R` over the produced stages:
-
-* `isPreconnected_disk_OBDe`: the disks of the restricted edge bundle are preconnected;
-* `disk_subset_frontier_M₂_OBDe`: for an endpoint `e` of `C₂` the whole disk over `e` lies in
-  `∂M₂` (a point of the disk is in `closure M₂ᶜ`, and `H_e = ∂M₂ ∩ X₂` is a union of whole edge
-  fibres, `horizontalFace_saturated_BG4`);
-* `exists_horizontal_OBDe`: given `∂M₂ = ⋃ residual faces` (g4) and the disjointness of the residual
-  faces, a label `horizontal : EdgeEnd → ResidualFace` with `disk e ⊆ residualSet (horizontal e)`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -24,10 +11,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Analysis DifferentialGeometry.Topology GC.GraphManifold
-  GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -51,7 +38,6 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
 
 omit [ConnectedSpace W.Carrier] in
-/-- **Every disk of an edge bundle is preconnected.** -/
 theorem isPreconnected_disk_OBDe (P : EdgeBundle W) (c : P.Base) : IsPreconnected (P.disk c) := by
   obtain ⟨φ, hφ, hr⟩ := P.fibre_disk c
   have := closedCell_preconnectedSpace_BCF 2
@@ -73,7 +59,6 @@ variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
   (P : BoundaryStageGeometry74b zc) (R : StageCutRows74 P.stageGeometry P.cut)
 
 include C in
-/-- **A point of the edge source below the level lies in `X₂` of the decomposition.** -/
 theorem mem_source_one_of_edge_OBDe (x : R.edge.source) (hx2 : R.edge.height x ≤ R.edge.level) :
     (x : W.Carrier) ∈ dec.bases.source 1 := by
   have hxe : (x : W.Carrier) ∈ P.edge.parent := P.edge.restrictParent_le _ x.2
@@ -88,7 +73,6 @@ theorem mem_source_one_of_edge_OBDe (x : R.edge.source) (hx2 : R.edge.height x �
   exact P.edge_range ⟨_, rfl⟩
 
 include C in
-/-- **The whole disk over an endpoint lies in `∂M₂`.** -/
 theorem disk_subset_frontier_M₂_OBDe {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
     (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
@@ -130,8 +114,6 @@ theorem disk_subset_frontier_M₂_OBDe {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 
   exact hHz.1
 
 include C in
-/-- **Fields g1 / g2: a label with `disk e ⊆ residualSet (horizontal e)`**, from g4 and the
-disjointness of the residual faces. -/
 theorem exists_horizontal_OBDe {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
     (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)

@@ -3,39 +3,13 @@ import DifferentialGeometry.Topology.Morse.Attachment.ModelCell
 import DifferentialGeometry.Topology.Manifold.ChartDisk.Construction
 import DifferentialGeometry.Topology.Ehresmann.SideBoundaryInterval
 
-/-!
-# BCG06, G3: the whole inner subgraph and the global frontier (lane BCG6-K)
-
-Draft 61 §4.2–§4.3, disposition D61-9. KERNEL form (premises (BI), (BD), (BFM) of the design
-note `docs/geometrization/chapter14/design-bcg06-whole-core-20261005.md` §0).
-
-Route (recorded deviation from the draft's flow-line wording): no flow lines and no implicit
-function graph. The height-graph move is a modification of the KEPT level function of the
-retained inner collar inside the strip `38.5 < η_b < 41.5` of the original band,
-`G := level_b + band.indicator (κ(η_b) (u - η_b))` (`coreLevel_BCG6K`), `κ = 1` on
-`[39.5, 40.5]`, `κ = 0` off `(38.5, 41.5)`, `|κ'| ≤ 80`; `G = level_b` near `∂_b W`.
-
-* `coreLevel_cases_BCG6K`: at EVERY point of `W` either `G < 40` and the point is in the core and
-  not in the front, or `G > 40` and it is in neither, or it is a strip point with
-  `39.9 < η_b < 40.1`, `v = 1`, `G = u` (the GLOBAL marker division (Loc) excludes remote sheets,
-  `N₃₅` covers height `≤ 33`, the plateau `32 ≤ η_b ≤ 39.9` is filled by the marked branch);
-* `cuspCore_eq_BCG6K`: `C_b = {G ≤ 40}` — the whole inner subgraph; `cuspFront_eq_BCG6K`:
-  `H_b = {G = 40}`;
-* `contMDiff_coreLevel_BCG6K`, `mfderiv_coreLevel_ne_zero_BCG6K` (no critical point on
-  `{G ≤ 40}`: the kept certificate off the strip, the height-unit vector on it),
-  `coreLevel_eq_levelBase_BCG6K` (`G = a` on `∂_b W`), `mem_component_of_isBoundaryPoint_BCG6K`,
-  `exists_coreLevel_eq_forty_BCG6K`;
-* `frontier_cuspCore_BCG6K`: the RELATIVE frontier of `C_b` in `W` is `H_b` (Fermat at the
-  interior front points).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Filter
 open scoped Manifold ContDiff Topology ENNReal
-open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold
   DifferentialGeometry.Analysis DifferentialGeometry.Geometry.Riemannian
   DifferentialGeometry.Topology.Manifold
 
@@ -76,7 +50,6 @@ theorem mvfderiv_ne_zero_iff_BCG6K {f : M → ℝ} {x : M} :
     ext v
     exact congrArg (fun L => L v) h0
 
-/-- Zero extension of a real function vanishing on `O \ T` (`T ⊆ O` closed, `O` open). -/
 theorem contMDiff_indicator_of_eq_zero_BCG6K {O T : Set M} {f : M → ℝ} (hO : IsOpen O)
     (hT : IsClosed T) (hTO : T ⊆ O) (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     (hzero : ∀ x ∈ O, x ∉ T → f x = 0) : ContMDiff I 𝓘(ℝ, ℝ) ∞ (O.indicator f) := by
@@ -98,7 +71,6 @@ end Helpers
 
 section Cutoff
 
-/-- The strip cutoff `κ(t) = s(t - 38.5) s(41.5 - t)`, `s = Real.smoothTransition`. -/
 def coreCutoff_BCG6K (t : ℝ) : ℝ :=
   Real.smoothTransition (t - 77 / 2) * Real.smoothTransition (83 / 2 - t)
 
@@ -150,7 +122,6 @@ theorem hasDerivAt_smoothTransition_BCG6K (x : ℝ) :
     HasDerivAt Real.smoothTransition (deriv Real.smoothTransition x) x :=
   ((Real.smoothTransition.contDiff (n := 1)).differentiable one_ne_zero).differentiableAt.hasDerivAt
 
-/-- `|κ'| ≤ 80`. -/
 theorem abs_deriv_coreCutoff_le_BCG6K (t : ℝ) : |deriv coreCutoff_BCG6K t| ≤ 80 := by
   have h1 : HasDerivAt (fun t => Real.smoothTransition (t - 77 / 2))
       (deriv Real.smoothTransition (t - 77 / 2)) t :=
@@ -184,16 +155,13 @@ namespace BoundaryCollarPacket
 
 variable (P : BoundaryCollarPacket W g K A w₀ ε) (b : Fin P.cusp.count)
 
-/-- The strip correction `band.indicator (κ(η_b) (u - η_b))` of the height-graph move. -/
 def coreCorrection_BCG6K (u : W.Carrier → ℝ) : W.Carrier → ℝ :=
   (P.collarBand_BAUGA b).indicator
     (fun x => coreCutoff_BCG6K (P.height b x) * (u x - P.height b x))
 
-/-- **The modified level** `G = level_b + band.indicator (κ(η_b) (u - η_b))`. -/
 def coreLevel_BCG6K (u : W.Carrier → ℝ) (x : W.Carrier) : ℝ :=
   P.level b x + P.coreCorrection_BCG6K b u x
 
-/-- The open strip `e(2 < z < 95)` of the band, where `level_b = η_b`. -/
 def coreStrip_BCG6K : Set W.Carrier :=
   (P.cusp.collar b).toFun '' {p : CuspHalfSpace | 2 < p.2.val 0 ∧ p.2.val 0 < 95}
 
@@ -206,7 +174,6 @@ theorem coreStrip_subset_band_BCG6K : P.coreStrip_BCG6K b ⊆ P.collarBand_BAUGA
   rintro _ ⟨p, hp, rfl⟩
   exact ⟨p, ⟨hp.1, by linarith [hp.2]⟩, rfl⟩
 
-/-- On the strip, `G = η_b + κ(η_b) (u - η_b)`. -/
 theorem coreLevel_eq_on_strip_BCG6K (u : W.Carrier → ℝ) {x : W.Carrier}
     (hx : x ∈ P.coreStrip_BCG6K b) :
     P.coreLevel_BCG6K b u x =
@@ -216,7 +183,6 @@ theorem coreLevel_eq_on_strip_BCG6K (u : W.Carrier → ℝ) {x : W.Carrier}
   rw [coreLevel_BCG6K, coreCorrection_BCG6K, indicator_of_mem hband,
     P.level_eq_height b p hp.1.le hp.2.le]
 
-/-- The support of the correction lies in `K = e(37.5 ≤ z ≤ 42.5) ∩ {38.5 ≤ η_b ≤ 41.5}`. -/
 theorem tsupport_coreCorrection_subset_BCG6K (u : W.Carrier → ℝ) :
     tsupport (P.coreCorrection_BCG6K b u) ⊆
       (P.cusp.collar b).toFun '' {p : CuspHalfSpace | 75 / 2 ≤ p.2.val 0 ∧ p.2.val 0 ≤ 85 / 2} ∩
@@ -245,7 +211,6 @@ theorem closedStrip_subset_coreStrip_BCG6K :
   rintro _ ⟨p, hp, rfl⟩
   exact ⟨p, ⟨by linarith [hp.1], by linarith [hp.2]⟩, rfl⟩
 
-/-- `G` is smooth on `W`. -/
 theorem contMDiff_coreLevel_BCG6K {u : W.Carrier → ℝ} (hu : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ u) :
     ContMDiff W.model 𝓘(ℝ, ℝ) ∞ (P.coreLevel_BCG6K b u) := by
   have hf : ContMDiff W.model 𝓘(ℝ, ℝ) ∞
@@ -274,8 +239,6 @@ theorem contMDiff_coreLevel_BCG6K {u : W.Carrier → ℝ} (hu : ContMDiff W.mode
       rw [coreCutoff_eq_zero_of_ge_BCG6K (by linarith), zero_mul]
   exact (P.contMDiff_level b).add hcorr
 
-
-/-- A collar point of height `≥ 35.01` is not in `N₃₅(∂_b W)`. -/
 theorem notMem_cuspNbhd35_BCG6K {p : CuspHalfSpace} (hp : p ∈ cuspDomain)
     (hz : 3501 / 100 ≤ p.2.val 0) : (P.cusp.collar b).toFun p ∉ P.cuspNbhd35_BCG6K b := by
   intro hN
@@ -284,7 +247,6 @@ theorem notMem_cuspNbhd35_BCG6K {p : CuspHalfSpace} (hp : p ∈ cuspDomain)
   rw [h] at hqz
   linarith
 
-/-- Off the band and off `e(z ≤ 2)` the level function is `> 90`. -/
 theorem level_gt_ninety_of_notMem_BCG6K {x : W.Carrier} (hband : x ∉ P.collarBand_BAUGA b)
     (hlow : ¬ ∃ p ∈ cuspDomain, p.2.val 0 ≤ 2 ∧ (P.cusp.collar b).toFun p = x) :
     90 < P.level b x := by
@@ -303,7 +265,6 @@ theorem level_gt_ninety_of_notMem_BCG6K {x : W.Carrier} (hband : x ∉ P.collarB
     rw [h98'] at hc
     linarith
 
-/-- A band point of height `z > 95` has level `> 90`. -/
 theorem level_gt_ninety_of_height_gt_BCG6K {p : CuspHalfSpace} (hp : p ∈ cuspDomain)
     (h95 : 95 < p.2.val 0) (h98 : p.2.val 0 < 98) :
     90 < P.level b ((P.cusp.collar b).toFun p) := by
@@ -321,10 +282,6 @@ theorem level_gt_ninety_of_height_gt_BCG6K {p : CuspHalfSpace} (hp : p ∈ cuspD
 
 variable {b}
 
-/-- **The five-region partition** (draft 61 §4.3, review 65 M2). At EVERY point of `W`, with the
-BCG04 errors (BI) and the BCG05 marker (BFM): either `G < 40` and the point is in the core, not in
-the front, and lies in the band or in `e(z ≤ 2)`; or `G > 40` and it is in neither; or it is a
-strip point with `39.9 < η_b < 40.1`, `v = 1`, `G = u`. -/
 theorem coreLevel_cases_BCG6K {u v : Fin P.cusp.count → W.Carrier → ℝ} {εd : ℝ}
     (hεd : εd < 1 / 1000000)
     (hBI : ∀ x, |u b x - (P.block b x).1| < εd ∧ |v b x - (P.block b x).2| < εd)
@@ -460,7 +417,6 @@ theorem coreLevel_cases_BCG6K {u v : Fin P.cusp.count → W.Carrier → ℝ} {ε
         · exact hband ⟨q, ⟨h2, by linarith⟩, hqx⟩
       · exact hband (hmarked _ h9 hle).1
 
-/-- **The whole inner subgraph (BCG06.a)**: `C_b = {G ≤ 40}` globally on `W`. -/
 theorem cuspCore_eq_BCG6K {u v : Fin P.cusp.count → W.Carrier → ℝ} {εd : ℝ}
     (hεd : εd < 1 / 1000000)
     (hBI : ∀ x, |u b x - (P.block b x).1| < εd ∧ |v b x - (P.block b x).2| < εd)
@@ -475,7 +431,6 @@ theorem cuspCore_eq_BCG6K {u v : Fin P.cusp.count → W.Carrier → ℝ} {εd : 
     change _ ↔ P.coreLevel_BCG6K b (u b) x ≤ 40
     rw [hG]
 
-/-- **The global front (BCG06.b)**: `H_b = {G = 40}` globally on `W`. -/
 theorem cuspFront_eq_BCG6K {u v : Fin P.cusp.count → W.Carrier → ℝ} {εd : ℝ}
     (hεd : εd < 1 / 1000000)
     (hBI : ∀ x, |u b x - (P.block b x).1| < εd ∧ |v b x - (P.block b x).2| < εd)
@@ -490,7 +445,6 @@ theorem cuspFront_eq_BCG6K {u v : Fin P.cusp.count → W.Carrier → ℝ} {εd :
     change _ ↔ P.coreLevel_BCG6K b (u b) x = 40
     rw [hG]
 
-/-- The front lies in the open strip of the band, at interior points of `W`. -/
 theorem mem_strip_of_mem_front_BCG6K {u v : Fin P.cusp.count → W.Carrier → ℝ} {εd : ℝ}
     (hεd : εd < 1 / 1000000)
     (hBI : ∀ x, |u b x - (P.block b x).1| < εd ∧ |v b x - (P.block b x).2| < εd)
@@ -507,7 +461,6 @@ theorem mem_strip_of_mem_front_BCG6K {u v : Fin P.cusp.count → W.Carrier → �
     isInteriorPoint_of_height_pos_BCG6K (P.cusp.collar b) hpd (by linarith [hp.1])⟩
 
 variable (b) in
-/-- `G = a` on `∂_b W` (the correction vanishes off the band). -/
 theorem coreLevel_eq_levelBase_BCG6K (u : W.Carrier → ℝ) {x : W.Carrier}
     (hx : x ∈ P.cusp.component b) : P.coreLevel_BCG6K b u x = P.levelBase b := by
   have hnot : x ∉ P.collarBand_BAUGA b := by
@@ -521,7 +474,6 @@ theorem coreLevel_eq_levelBase_BCG6K (u : W.Carrier → ℝ) {x : W.Carrier}
   rw [coreLevel_BCG6K, coreCorrection_BCG6K, indicator_of_notMem hnot, add_zero,
     P.level_eq_levelBase_of_mem_component_BCG6K b hx]
 
-/-- The boundary points of `W` in `{G ≤ 40}` lie in `∂_b W`. -/
 theorem mem_component_of_isBoundaryPoint_BCG6K {u v : Fin P.cusp.count → W.Carrier → ℝ}
     {εd : ℝ} (hεd : εd < 1 / 1000000)
     (hBI : ∀ x, |u b x - (P.block b x).1| < εd ∧ |v b x - (P.block b x).2| < εd)
@@ -545,16 +497,14 @@ theorem mem_component_of_isBoundaryPoint_BCG6K {u v : Fin P.cusp.count → W.Car
   · exact (hband_int hband).elim
 
 variable (b) in
-/-- `G` attains the value `40` (intermediate values along `e(t₀, z)`, `30 ≤ z ≤ 50`). -/
 theorem exists_coreLevel_eq_forty_BCG6K {u : W.Carrier → ℝ}
     (hu : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ u) : ∃ x, P.coreLevel_BCG6K b u x = 40 := by
-  obtain ⟨θ₀⟩ := (inferInstance : Nonempty Torus)
+  obtain ⟨θ₀⟩ := (inferInstance : Nonempty Topology.Torus)
   have hε1 := P.tolerance_le_one
   have hz : ∀ s : ℝ, 0 ≤ s → ((θ₀, halfSpaceOneLift s) : CuspHalfSpace).2.val 0 = s := by
     intro s hs
     change (halfSpaceOneLift s).1 0 = s
     rw [halfSpaceOneLift_val_zero, max_eq_left hs]
-  -- the value of `G` at a strip point of height `s` away from the cutoff strip
   have hval : ∀ s : ℝ, 3 ≤ s → s ≤ 90 →
       |P.height b ((P.cusp.collar b).toFun (θ₀, halfSpaceOneLift s)) - s| < 1 ∧
       ((P.height b ((P.cusp.collar b).toFun (θ₀, halfSpaceOneLift s)) ≤ 77 / 2 ∨
@@ -601,10 +551,6 @@ theorem exists_coreLevel_eq_forty_BCG6K {u : W.Carrier → ℝ}
   exact ⟨_, hs⟩
 
 variable (b) in
-/-- **No critical point on `{G ≤ 40}`** (E6's `hreg`, review 65 M1): on the support of the
-correction (the strip `K`) the height-unit vector gives `dG(w) ≥ 1 - 80 ε∂ - 1.01 c₃ > 0` under the
-registered condition (R) `80 ε∂ + 1.02 c₃ < 1`; elsewhere `G = level_b` near the point and the kept
-certificate (R3) applies. -/
 theorem mfderiv_coreLevel_ne_zero_BCG6K (hε : ε ≤ 1 / 1000) {u : W.Carrier → ℝ}
     (hu : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ u) {εd c₃ : ℝ} (hc₃ : 0 ≤ c₃)
     (hR : 80 * εd + 102 / 100 * c₃ < 1)
@@ -669,7 +615,6 @@ theorem mfderiv_coreLevel_ne_zero_BCG6K (hε : ε ≤ 1 / 1000) {u : W.Carrier �
     rw [← mvfderiv_ne_zero_iff_BCG6K, mvfderiv_congr_BCG6K heq, mvfderiv_ne_zero_iff_BCG6K]
     exact P.mfderiv_level_ne_zero_BCG6K b hlev
 
-/-- **The relative frontier (BCG06.b, review 65 M4)**: `frontier_W C_b = H_b`. -/
 theorem frontier_cuspCore_BCG6K (hε : ε ≤ 1 / 1000) {u v : Fin P.cusp.count → W.Carrier → ℝ}
     (hu : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ (u b)) {εd c₃ : ℝ} (hεd : εd < 1 / 1000000)
     (hc₃ : 0 ≤ c₃) (hR : 80 * εd + 102 / 100 * c₃ < 1)

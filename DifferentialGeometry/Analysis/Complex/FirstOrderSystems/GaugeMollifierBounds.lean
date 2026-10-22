@@ -10,8 +10,6 @@ open scoped Topology ContDiff Convolution
 namespace DifferentialGeometry.Analysis
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [CompleteSpace V]
 
-/-- The actual operator norm near the identity controls the inverse, without
-assuming a differentiable gauge. This includes a trivial target space. -/
 theorem isUnit_and_norm_inverse_le_of_norm_sub_one_le
     (T : V →L[ℂ] V) {δ : ℝ} (hδ : δ < 1) (hnear : ‖T - 1‖ ≤ δ) :
     IsUnit T ∧ ‖Ring.inverse T‖ ≤ 1 / (1 - δ) := by
@@ -32,8 +30,6 @@ theorem isUnit_and_norm_inverse_le_of_norm_sub_one_le
   refine ⟨hu, (le_div_iff₀ (by linarith : 0 < 1 - δ)).mpr ?_⟩
   nlinarith
 
-/-- A positive normalized bump preserves the same near-identity bound on a
-buffered disk. The convolution uses the original ambient representative. -/
 theorem normed_bump_gauge_near_identity
     {P : ℂ → V →L[ℂ] V} (hP : AEStronglyMeasurable P volume)
     {a : ℂ} {R r δ : ℝ} (hδ : 0 ≤ δ)

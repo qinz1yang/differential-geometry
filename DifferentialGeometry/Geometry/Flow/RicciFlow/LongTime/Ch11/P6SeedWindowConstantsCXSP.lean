@@ -2,25 +2,12 @@ import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Analysis.SpecialFunctions.Exp
 import Mathlib.Tactic
 
-/-!
-# CX-SPINE G7: dimensionless constants for the seed first-exit window
-
-This is an elementary numerical construction, not a new external geometric result.
-Choose `k = max 1 (max J H⁻¹)`, then choose `lambda` below the four positive
-radius bounds. Finally choose `delta` below the seed depth, the quadratic time
-budget, and half the distance-drift budget. Every variable denominator has a positive
-`+ 1` buffer. The constants are selected before any history, curvature scale,
-or physical seed radius is introduced.
--/
-
 set_option autoImplicit false
 
 open scoped NNReal
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-/-- Positive dimensionless constants pay the seed radius, spatial derivative,
-curvature, time derivative, and strict first-exit distance budgets simultaneously. -/
 theorem exists_seed_window_constants_CXSP
     {H M Δ γ : ℝ} (hH : 4 ≤ H) (hM : 0 < M)
     (Ctime Cgrad : ℝ≥0) (hΔ : 0 < Δ) (hγ : 0 < γ) :
@@ -107,4 +94,4 @@ theorem exists_seed_window_constants_CXSP
     have hpos : 0 < lam * Δ * Real.sqrt H := mul_pos (mul_pos hlam hΔ) hsH
     nlinarith only [hdeltaDrift, hpos]
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

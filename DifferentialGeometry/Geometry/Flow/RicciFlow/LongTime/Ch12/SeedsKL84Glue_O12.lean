@@ -2,40 +2,17 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SeedsKL84GlueT
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.W2Assembly_CX2
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.KL83Core_CX7
 
-/-!
-# CH12-O12: KL84.2 ⇒ `hG2` (G2d glue)
-
-`hG2_of_kl82_O12 Hp hdec hKL82 hG2c` produces the hypothesis `hG2` of `W2_of_G2_CX2`
-(W2Assembly_CX2.lean l.24–49) verbatim from
-* `hKL82`: the Lean rendering of the frozen `kl82_1_O9` (KL Lemma 82.1), see
-  `[FROZEN] CH12-O12` in DELIVERIES;
-* `hG2c`: the frozen G2c (KL Lemma 86.2 + Prop 86.1 in traced-family form);
-* G1 = KL83.1 (`almost_euclidean_subball_CX7`, proved) and the Bishop–Gromov
-  scale-down `seed_scale_down_S21` (proved).
-
-Construction: `y` = centre of a (1-ε)-Euclidean subball `B(y, θ r) ⊆ B(p, r)` (G1);
-`r0 = θ r`; G2c gives a traced family `X` on `[t - τ₁ r0², t]`; `yv := X(v)`;
-small parabolic curvature at radius `σκθ r` from the traced region at `v`; volume at
-`v < t` from KL82.1(2) applied with top `t`, initial time `v`, radius `r1 = κ r0`
-(hypotheses from the restricted traced family), followed by Bishop–Gromov scale-down;
-at `v = t` directly from G1; the backward trace is `X.restrictFirst`.
-
-Source: Kleiner–Lott, G&T 12 (2008), Lemma 82.1, Lemma 83.1, Prop 84.2/86.1,
-Lemma 86.2 (as recorded in DELIVERIES [RESULT] CH12-O6; the book itself is not on this
-machine).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
+  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
   DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Riemannian
   DifferentialGeometry.Geometry.Riemannian.VolumeComparison DifferentialGeometry.Geometry.Collapse
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -52,10 +29,8 @@ theorem mem_ball_self_O12 {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSp
   rw [riemannianEDistOf_self]
   exact ENNReal.ofReal_pos.mpr hr
 
-/-- KL84.2 in the exact `hG2` shape of `W2_of_G2_CX2`, from KL82.1 (`hKL82`, frozen
-O9/O12 shape) and KL Lemma 86.2 in traced-family form (`hG2c`, frozen O9/O12 shape). -/
 theorem hG2_of_kl82_O12 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     (_hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
     (hKL82 : ∀ w : ℝ, 0 < w → ∃ τ₀ K₀ : ℝ, 0 < τ₀ ∧ 0 < K₀ ∧
       ∀ (H : ObservedHistory.{u}) (top : Icc (0 : ℝ) H.horizon) (x0 : (H.stageAt top).Carrier)
@@ -342,4 +317,4 @@ theorem hG2_of_kl82_O12 {P : OrientedThreeStage.{u}} {g : P.Metric}
       have h3 : 0 ≤ (σ * κ * θ * r) ^ 3 := by positivity
       linarith only [mul_le_mul_of_nonneg_right hc₁sd h3]
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

@@ -8,7 +8,7 @@ open Set MeasureTheory
 open DifferentialGeometry.Integral.Measure DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -153,4 +153,4 @@ theorem reducedVolume_lt_top (k : Fin (H.eventCount + 1)) (p : (H.stage k).Carri
 
 end RetainedCoreHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

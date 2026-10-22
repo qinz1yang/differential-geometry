@@ -1,10 +1,11 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.SlabCompatibility
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TowerBookkeeping
+
 set_option autoImplicit false
 noncomputable section
 open Set
-namespace GC.GeneralFlow
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 theorem marking_of_actual_prefix {P : OrientedThreeStage.{u}} {g : P.Metric}
@@ -40,4 +41,4 @@ theorem marked_closed_extension {P : OrientedThreeStage.{u}} {g : P.Metric}
       A.IsPrefixOf A' :=
   marking_of_actual_prefix A (actual_closed_extension_preserves_prefix H hT S hi)
 
-end GC.GeneralFlow
+end DifferentialGeometry.RicciFlow.Surgery

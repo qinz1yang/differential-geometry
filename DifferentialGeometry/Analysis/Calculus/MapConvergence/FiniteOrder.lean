@@ -1,24 +1,5 @@
 import DifferentialGeometry.Analysis.Calculus.MapConvergence.Composition
 
-/-!
-# Finite-order `C^p` convergence of maps
-
-The closure lemmas in `MapConvergence/Composition.lean` assume that every map involved is
-`C^∞`.  This file proves the same closure properties for `MapCPConvergenceOn K p` when the
-approximating maps and their limits are only `C^p` on an open neighbourhood of the compact set.
-
-The smoothness hypotheses are written `ContDiffOn ℝ (p : ℕ∞) f U`, matching
-`mapCPConvergenceOn_of_tendstoUniformlyOn` and
-`MapCPConvergenceOn.tendstoUniformlyOn_iteratedFDeriv`.
-
-The composition argument follows `MapCPConvergenceOn.comp_cInf`: Faà di Bruno
-(`iteratedFDeriv_comp`) writes the `r`-th derivative of a composition as a Taylor-series
-composition, and `FormalMultilinearSeries.taylorComp_sub_taylorComp_isLittleO` reduces the
-convergence to that of the individual derivatives of order `≤ r ≤ p`.  The outer derivatives are
-evaluated at moving points; this is controlled by the uniform continuity of
-`iteratedFDeriv ℝ i Ainf` (`i ≤ p`) on a compact set `K'`.
--/
-
 set_option autoImplicit false
 
 namespace DifferentialGeometry
@@ -33,14 +14,11 @@ variable {E F G P Q : Type*}
   [NormedAddCommGroup P] [NormedSpace ℝ P]
   [NormedAddCommGroup Q] [NormedSpace ℝ Q]
 
-/-- A constant sequence converges in every `C^p` sense to its value. -/
 theorem MapCPConvergenceOn.const_seq {K : Set E} {p : ℕ} (Φ : E → F) :
     MapCPConvergenceOn K p (fun _ => Φ) Φ := by
   intro ε hε
   exact ⟨0, fun _ _ _ _ _ _ => by simpa [mapDerivNorm, sub_self] using hε.le⟩
 
-/-- If every term of the sequence agrees with the limit near each point of `K`, the sequence
-converges in `C^p` on `K`. -/
 theorem MapCPConvergenceOn.of_eventuallyEq {K : Set E} {p : ℕ}
     {Φ : ℕ → E → F} {Φinf : E → F} (h : ∀ x ∈ K, ∀ k, Φ k =ᶠ[𝓝 x] Φinf) :
     MapCPConvergenceOn K p Φ Φinf := by
@@ -55,7 +33,6 @@ theorem MapCPConvergenceOn.of_eventuallyEq {K : Set E} {p : ℕ}
   rw [hval]
   simpa [mapDerivNorm, sub_self] using hε.le
 
-/-- Finite-order version of `MapCPConvergenceOn.prodMk`. -/
 theorem MapCPConvergenceOn.prodMk_of_contDiffOn {U K : Set E} {p : ℕ}
     (hU : IsOpen U) (hKU : K ⊆ U)
     {u : ℕ → E → P} {uinf : E → P} {v : ℕ → E → Q} {vinf : E → Q}
@@ -83,7 +60,6 @@ theorem MapCPConvergenceOn.prodMk_of_contDiffOn {U K : Set E} {p : ℕ}
   exact max_le (hk1 k (le_trans (le_max_left k1 k2) hk) r hr x hx)
     (hk2 k (le_trans (le_max_right k1 k2) hk) r hr x hx)
 
-/-- Sums of `C^p`-convergent sequences of `C^p` maps converge in `C^p`. -/
 theorem MapCPConvergenceOn.add_of_contDiffOn {U K : Set E} {p : ℕ}
     (hU : IsOpen U) (hKU : K ⊆ U)
     {u : ℕ → E → F} {uinf : E → F} {v : ℕ → E → F} {vinf : E → F}
@@ -117,7 +93,6 @@ theorem MapCPConvergenceOn.add_of_contDiffOn {U K : Set E} {p : ℕ}
           (hk2 k (le_trans (le_max_right k1 k2) hk) r hr x hx)
     _ = ε := by ring
 
-/-- Finite sums of `C^p`-convergent sequences of `C^p` maps converge in `C^p`. -/
 theorem MapCPConvergenceOn.sum_of_contDiffOn {ι : Type*} (s : Finset ι) {U K : Set E} {p : ℕ}
     (hU : IsOpen U) (hKU : K ⊆ U) {Φ : ι → ℕ → E → F} {Φinf : ι → E → F}
     (h : ∀ i ∈ s, MapCPConvergenceOn K p (Φ i) (Φinf i))
@@ -140,9 +115,6 @@ theorem MapCPConvergenceOn.sum_of_contDiffOn {ι : Type*} (s : Finset ι) {U K :
         (ContDiffOn.sum fun i hi => hic i (hsub i hi))
 
 omit [NormedAddCommGroup E] [NormedSpace ℝ E] in
-/-- Finite-order version of
-`MapCInfConvergenceOnCompacts.tendstoUniformlyOn_iteratedFDeriv_comp_moving`: the derivatives of
-order `r ≤ p` of `A k`, evaluated at the moving points `B k x`, converge uniformly on `K`. -/
 theorem MapCPConvergenceOn.tendstoUniformlyOn_iteratedFDeriv_comp_moving_of_contDiffOn
     {K : Set E} {V K' : Set F} {p : ℕ}
     {A : ℕ → F → G} {Ainf : F → G} {B : ℕ → E → F} {Binf : E → F}
@@ -192,10 +164,6 @@ theorem MapCPConvergenceOn.tendstoUniformlyOn_iteratedFDeriv_comp_moving_of_cont
     _ < ε / 2 + ε / 2 := add_lt_add (hNB k hkB x hx) (hNA k hkA (B k x) hBxK')
     _ = ε := by ring
 
-/-- Finite-order composition: if `B k → Binf` in `C^p` on the compact set `K`, `A k → Ainf` in
-`C^p` on the compact set `K'`, all maps are `C^p` on open neighbourhoods `U ⊇ K`, `V ⊇ K'`, and
-`B k` (eventually) and `Binf` send `K` into `K'`, then `A k ∘ B k → Ainf ∘ Binf` in `C^p`
-on `K`. -/
 theorem MapCPConvergenceOn.comp_of_contDiffOn
     {U K : Set E} {V K' : Set F} {p : ℕ} (hU : IsOpen U) (hV : IsOpen V)
     (hK : IsCompact K) (hKU : K ⊆ U) (hK' : IsCompact K') (hK'V : K' ⊆ V)
@@ -314,7 +282,6 @@ theorem MapCPConvergenceOn.comp_of_contDiffOn
   exact htail.mono fun k hk x hx => by
     simpa [dist_eq_norm, norm_sub_rev] using hk x hx
 
-/-- Finite-order composition with a fixed globally `C^p` outer map. -/
 theorem MapCPConvergenceOn.comp_contDiff_left [ProperSpace F]
     {U K : Set E} {p : ℕ} (hU : IsOpen U) (hK : IsCompact K) (hKU : K ⊆ U)
     {B : ℕ → E → F} {Binf : E → F} (hB : MapCPConvergenceOn K p B Binf)
@@ -338,7 +305,6 @@ theorem MapCPConvergenceOn.comp_contDiff_left [ProperSpace F]
     (fun _ => hΨ.contDiffOn) hΨ.contDiffOn (Set.mapsTo_univ _ _)
     (fun _ => Set.mapsTo_univ _ _) hBK' hBinfK'
 
-/-- Finite-order composition with a fixed `C^p` inner map. -/
 theorem MapCPConvergenceOn.comp_contDiffOn_right
     {U K : Set E} {V : Set F} {p : ℕ} (hU : IsOpen U) (hV : IsOpen V)
     (hK : IsCompact K) (hKU : K ⊆ U) {T : E → F} (hT : ContDiffOn ℝ (p : ℕ∞) T U)

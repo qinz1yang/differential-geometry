@@ -1,16 +1,10 @@
 import DifferentialGeometry.Geometry.Collapse.CompactBounds
 
-/-!
-A fixed compact smooth metric has curvature derivative control at every positive volume threshold.
-Both the global derivative bound and the radius bound for the actual volume tests are constructed
-from the same metric; the resulting control function is not asserted uniform in varying metrics.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Curvature
 
 namespace DifferentialGeometry.Geometry.Collapse
 

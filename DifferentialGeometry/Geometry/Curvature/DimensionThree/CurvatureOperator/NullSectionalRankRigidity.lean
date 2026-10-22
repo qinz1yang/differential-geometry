@@ -99,7 +99,6 @@ theorem finrank_range_lt_of_metric_inner_map_self_eq_zero
   have hsum := A.finrank_range_add_finrank_ker
   omega
 
-
 section NullSectionalRank
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -142,7 +141,7 @@ end NullSectionalRank
 
 end DifferentialGeometry.Geometry.Curvature.DimensionThree
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Connection
@@ -264,6 +263,6 @@ theorem terminalConstantRankParallelKernel_of_kernelParallel
   · rcases hq01 with h | h <;> simp [h]
   · simpa only [A] using hq
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

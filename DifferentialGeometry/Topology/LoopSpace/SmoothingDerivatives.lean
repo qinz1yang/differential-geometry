@@ -1,14 +1,6 @@
 import DifferentialGeometry.Topology.LoopSpace.Regular
 import Mathlib.Analysis.Calculus.ParametricIntegral
 
-
-
-
-
-
-
-
-
 noncomputable section
 
 open Set Filter Function ContinuousMap MeasureTheory ContinuousLinearMap

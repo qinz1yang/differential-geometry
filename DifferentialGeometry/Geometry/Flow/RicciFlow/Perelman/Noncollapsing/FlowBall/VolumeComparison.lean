@@ -3,7 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.FlowB
 import DifferentialGeometry.Geometry.Metric.Completeness
 
 noncomputable section
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.FlowMetricBall
+namespace DifferentialGeometry.RicciFlow.Perelman.FlowMetricBall
 
 open Bundle MeasureTheory Set
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
@@ -152,4 +152,4 @@ theorem exists_pos_volume_le_on_terminal_ball {Q : Real} (hQ : 1 < Q) :
     _ = ENNReal.ofReal
           (Real.sqrt (Q ^ Module.finrank Real E)) * B.volume := rfl
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.FlowMetricBall
+end DifferentialGeometry.RicciFlow.Perelman.FlowMetricBall

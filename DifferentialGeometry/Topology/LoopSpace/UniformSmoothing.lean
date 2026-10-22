@@ -3,14 +3,6 @@ import DifferentialGeometry.Analysis.Calculus.Periodic.SmoothingFamilies
 import Mathlib.Topology.ContinuousMap.Compact
 import Mathlib.Topology.UniformSpace.HeineCantor
 
-
-
-
-
-
-
-
-
 noncomputable section
 
 open ContinuousMap Function Metric Set
@@ -36,8 +28,6 @@ theorem loopFamily_uniform_parameter_modulus {f : K × loopCircle → F}
   exact (ContinuousMap.dist_apply_le_dist k).trans_lt (hδA hxy)
 
 variable [CompleteSpace F]
-
-
 
 theorem smoothPeriodic_uniform_approximation {f : K × loopCircle → F}
     (hf : Continuous f) {ε : ℝ} (hε : 0 < ε) :

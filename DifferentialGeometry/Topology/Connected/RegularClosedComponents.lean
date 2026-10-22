@@ -84,7 +84,6 @@ theorem frontier_inter_closure_interior_component_nonempty
   exact (frontier_inter_closure_connectedComponentIn_nonempty hU ha).mono
     (inter_subset_inter_left _ frontier_interior_subset)
 
-
 theorem frontier_connectedComponentIn_eq_iUnion [LocallyConnectedSpace X]
     (hK : IsClosed K) {ι : Type*} (F : ι → Set X)
     (hF : ∀ i, IsPreconnected (F i)) (hfront : frontier K = ⋃ i, F i)
@@ -129,7 +128,6 @@ theorem interior_connectedComponentIn_eq_inter [DiscreteTopology (ConnectedCompo
   · rw [connectedComponentIn_eq_empty hx, interior_empty, inter_empty]
 
 end DifferentialGeometry.Topology
-
 
 namespace DifferentialGeometry.Topology
 
@@ -264,7 +262,6 @@ theorem component_union_meeting_regular_closed
     rw [heq]
     exact hWclosed.sdiff hO
   exact ⟨hRW, hlow, hregular, hfront, hremoved⟩
-
 
 theorem component_union_meeting_compact_regular_closed
     [DiscreteTopology (ConnectedComponents W)] (hWcompact : IsCompact W)

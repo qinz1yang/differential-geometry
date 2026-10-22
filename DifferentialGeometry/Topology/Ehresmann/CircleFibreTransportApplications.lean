@@ -1,17 +1,5 @@
 import DifferentialGeometry.Topology.Ehresmann.CircleFibreTransport
 
-/-!
-# Fibre bundles over the circle: two opposite slabs
-
-Consumer of `CircleFibreTransport.lean` (lane ASM-L3). The cut map of a fibre bundle over the
-circle gives two slabs `A, P : F × ℝ ⇀ M`, each a partial diffeomorphism on `F × (-1/2, 3/2)`:
-`P (z, s) = Ψ (z, -1/4 + s/2)` covers the arc `[-1/4, 1/4]` and `A (z, s) = Ψ (z, 1/4 + s/2)` the
-arc `[1/4, 3/4]`. They meet exactly along the two end fibres, `A (z, 0) = P (z, 1)` and
-`A (z, 1) = P (φ z, 0)` with the monodromy `φ`, and cover `M`. This is the input shape of the
-double-slab recognition `DoubleCylinder.nonempty_diffeomorph_sphereTwoTimesCircle_of_oriented_opposite_slabs`
-used for `S²`-bundles (L3-S²).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -28,7 +16,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [TopologicalSpace HF] {IF : ModelWithCorners ℝ EF HF}
   [TopologicalSpace F] [ChartedSpace HF F] [Nonempty F]
 
-/-- **Two opposite slabs** of a fibre bundle over the circle, meeting along two whole fibres. -/
 theorem exists_circleSlabs (p : M → Circle) (hp : ContMDiff I (𝓡 1) ∞ p)
     (hsub : ∀ x, Surjective (mfderiv I (𝓡 1) p x)) (f : F → M)
     (hf : IsSmoothEmbedding IF I ∞ f) (hr : range f = p ⁻¹' {1}) :

@@ -6,7 +6,7 @@ set_option autoImplicit false
 open Set Metric Real Filter
 open scoped Topology
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 
@@ -107,4 +107,4 @@ theorem exists_pointed_limit_of_growing_intrinsic_local_geometry
   exact (exists_local_fourPointComparison_intrinsicBall_iff (hcurves i) (p i)
     (hρpos i) ⟨z, hz⟩).mp (hlocal i ⟨z, hz⟩)
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

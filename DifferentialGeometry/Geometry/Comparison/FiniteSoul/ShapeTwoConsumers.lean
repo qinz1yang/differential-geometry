@@ -1,16 +1,5 @@
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShapeTwo
 
-/-!
-# Consumers of S-SHAPE2
-
-* `range_eq_image_Icc_of_geodesicFlow_eq`: the trace of a periodic geodesic is the image of one
-  period.
-* `exists_eq_image_geodesicFlow_Icc_dim_two`: every compact, nonempty, totally convex set with
-  empty interior in a complete surface is the trace of the geodesic flow on a compact interval
-  (a point is the trace of the zero vector). This is the form in which S-SOUL2 sees a shaved
-  soul: a compact geodesic trace.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -33,7 +22,6 @@ attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddC
 variable {r : ℕ∞}
 
 omit [NeZero (Module.finrank ℝ E)] in
-/-- The trace of a periodic geodesic of a complete finite metric is the image of one period. -/
 theorem range_eq_image_Icc_of_geodesicFlow_eq
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -74,8 +62,6 @@ theorem range_eq_image_Icc_of_geodesicFlow_eq
   change (g.geodesicFlow p (s - k * ℓ)).proj = (g.geodesicFlow p s).proj
   rw [← hperZ k (s - k * ℓ), sub_add_cancel]
 
-/-- **Consumer of S-SHAPE2.** A compact, nonempty, totally convex set with empty interior in a
-complete surface is the trace of the geodesic flow on a compact interval. -/
 theorem exists_eq_image_geodesicFlow_Icc_dim_two
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)

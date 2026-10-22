@@ -3,24 +3,6 @@ import DifferentialGeometry.Geometry.Curvature.GaussBonnetMorrey_GB
 
 set_option autoImplicit false
 
-/-!
-# IMS09：极小盘上 `∫(−tr_Σ Ric) dA ≤ 3A/(4(t+c)) − 2π + ∫_∂Σ k_g dℓ`（车道 S-A10-GAUSS，G3，后缀 `_GB`）
-
-合成 G1（`diskMap_neg_ricci_trace_eq_GB`：`−tr_Σ Ric·a = −(sec·a + R·a/2)`）、
-G2（Gauss–Bonnet 不等式 `2π ≤ ∫ sec·a + ∫ k_g dℓ`）与 scalar lower bound `ρ ≤ R`：
-
-* `integral_neg_trace_ricci_le_GB`：Ric 形式，`∫_D −(Ric(U_x,U_x)+Ric(U_y,U_y)) dz ≤
-  −(ρ/2)·Area − 2π + ∫ diskMapTraceBoundaryDensity`。
-* `integral_metricVariationDensity_le_GB` / `…_le_scalarShift_GB`：把积分的被积函数换成
-  S-A10-DERIV 的 metricTerm 的密度 `diskMapMetricVariationDensity G t U z`（`∂_t g = −2 Ric`，
-  `hderiv` 作显式参数，与 Ch.9 `TransportedAreaVariation` 同形），`ρ = −3/(2(t+c))` 时右端
-  `= 3·Area/(4(t+c)) − 2π + ∫ k_g dℓ`。
-* `IsMorreyDisk.…` 版本：共形 / 调和由 `IsMorreyDisk` 提供。
-
-没有新增假设：`hdim`（`finrank E = 3`）、`curvature_inequality` 原有的 `hnon`/`htrace`/`γ`/`φ`，以及
-`hρ`（scalar lower bound，来自 `AnalyticSurgeryProfile.scalar_lower`）、`hderiv`（Ricci flow 方程）。
--/
-
 noncomputable section
 
 open Set Function Bundle Manifold DifferentialGeometry MeasureTheory Filter
@@ -34,9 +16,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
   [CompactSpace M] [T2Space M]
 
-/-- **IMS09 的积分不等式（Ric 形式）**：dim 3，`u` 带光滑延拓 `U`（共形、调和、非常值、精确 trace
-`U ∘ circleMap 0 1 = γ ∘ φ`），`ρ ≤ R(U z)` 在闭盘上 ⇒
-`∫_D −(Ric(U_x,U_x)+Ric(U_y,U_y)) dz ≤ −(ρ/2)·Area − 2π + ∫_{−π}^{π} k_g·√a dθ`。 -/
 theorem integral_neg_trace_ricci_le_GB
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (hdim : Module.finrank ℝ E = 3)
     {u : C(closedDisk, M)} {U : ℂ → M} (hu : SmoothDiskExtension (E := E) u U)
@@ -95,8 +74,6 @@ theorem integral_neg_trace_ricci_le_GB
   rw [hT]
   linarith
 
-/-- Ric 形式的最终版：`ρ = −3/(2(t+c))`，
-`∫_D −tr_Σ Ric ≤ 3·Area/(4(t+c)) − 2π + ∫ k_g dℓ`（静态度量 `g`）。 -/
 theorem integral_neg_trace_ricci_le_scalarShift_GB
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {t c : ℝ} (hdim : Module.finrank ℝ E = 3)
     {u : C(closedDisk, M)} {U : ℂ → M} (hu : SmoothDiskExtension (E := E) u U)
@@ -125,9 +102,6 @@ theorem integral_neg_trace_ricci_le_scalarShift_GB
   rw [hcalc] at h
   exact h
 
-/-- **S-A10-DERIV 的 metricTerm 形式**：度量族 `G`（`∂_t G = −2 Ric(G t)` 在盘像点，`hderiv`），
-被积函数是 `diskMapMetricVariationDensity G t U z`（`= ½(∂_t|U_x|² + ∂_t|U_y|²)`）：
-`∫_D (metric variation density) ≤ −(ρ/2)·Area_{G t} − 2π + ∫ k_g dℓ`。 -/
 theorem integral_metricVariationDensity_le_GB
     (G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M) {t : ℝ} (hdim : Module.finrank ℝ E = 3)
     {u : C(closedDisk, M)} {U : ℂ → M} (hu : SmoothDiskExtension (E := E) u U)
@@ -152,8 +126,6 @@ theorem integral_metricVariationDensity_le_GB
       (Ric := fun y X Y => ricciTensor (I := 𝓘(ℝ, E)) (G t) y X Y) (hderiv z hz))]
   exact h
 
-/-- **IMS09 的最终形式**：`ρ = −3/(2(t+c))`（`AnalyticSurgeryProfile.scalar_lower` 的 `c = scalarShift`），
-`∫_D (metric variation density) ≤ 3·Area/(4(t+c)) − 2π + ∫ k_g dℓ`。 -/
 theorem integral_metricVariationDensity_le_scalarShift_GB
     (G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M) {t c : ℝ} (hdim : Module.finrank ℝ E = 3)
     {u : C(closedDisk, M)} {U : ℂ → M} (hu : SmoothDiskExtension (E := E) u U)
@@ -183,7 +155,6 @@ theorem integral_metricVariationDensity_le_scalarShift_GB
   rw [hcalc] at h
   exact h
 
-/-- Morrey 盘版：共形 / 调和来自 `IsMorreyDisk`，`hnon` 换成 `0 < Area`。 -/
 theorem IsMorreyDisk.integral_metricVariationDensity_le_scalarShift_GB
     (G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M) {t c : ℝ} (hdim : Module.finrank ℝ E = 3)
     {γ₀ : freeLoop M} {u : C(closedDisk, M)} (hM : IsMorreyDisk (G t) γ₀ u)

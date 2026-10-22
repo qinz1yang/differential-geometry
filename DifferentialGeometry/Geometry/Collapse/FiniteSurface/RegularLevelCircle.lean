@@ -1,15 +1,5 @@
 import DifferentialGeometry.Topology.Surface.Recognition.SublevelSmoothDisk
 
-/-!
-# A compact connected regular level of a surface function is a Jordan circle
-
-`exists_circle_of_regular_level`: on a boundaryless surface, a function smooth on an open set `W`
-containing a compact connected level `{f = s}` at which its differential does not vanish has that
-level as the image of a continuous injective map of the circle (lane N1's regular-fibre circle,
-applied on the open submanifold `W`, as in SF-C's `exists_smooth_disk_of_sublevel`, step 3).
-Consumer: LFR23's distance levels (through a smooth cross-section) and LFR24's core levels.
--/
-
 set_option autoImplicit false
 
 open Set Function
@@ -21,7 +11,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {Z : Type*} [TopologicalSpace Z] [ChartedSpace H Z] [IsManifold I ∞ Z]
 
-/-- **A regular compact connected level is a Jordan circle.** -/
 theorem exists_circle_of_regular_level [T2Space Z] (hE : Module.finrank ℝ E = 2) {f : Z → ℝ}
     {W : TopologicalSpace.Opens Z} (hfW : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ f W) {s : ℝ}
     (hsub : ∀ y, f y = s → y ∈ W)

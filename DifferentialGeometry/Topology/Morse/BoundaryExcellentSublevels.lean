@@ -13,7 +13,6 @@ variable {n : ℕ} [NeZero n] {M : Type} [TopologicalSpace M]
   [ChartedSpace (EuclideanHalfSpace n) M] [IsManifold (𝓡∂ n) ∞ M]
   [T2Space M] [CompactSpace M]
 
-
 theorem exists_relative_excellent_morse_sublevel_thresholds (b : ℝ) :
     ∃ (f : M → ℝ) (a c₀ : ℝ) (W : TopologicalSpace.Opens M),
       ContMDiff (𝓡∂ n) 𝓘(ℝ, ℝ) ∞ f ∧ a < c₀ ∧ c₀ < b ∧

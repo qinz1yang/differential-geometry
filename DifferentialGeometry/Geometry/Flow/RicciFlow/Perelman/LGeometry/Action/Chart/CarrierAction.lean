@@ -1,7 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Chart.CarrierKineticEnergy
 
 noncomputable section
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 open Bundle Filter Function MeasureTheory Set
 open scoped ContDiff Manifold Topology Interval
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
@@ -131,5 +131,4 @@ theorem lRegularizedAction_chart_of_carrier
   intro i _
   rw [hsplit i, hkinChart i]
 
-
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

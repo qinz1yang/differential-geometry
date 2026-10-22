@@ -12,7 +12,6 @@ universe u
 variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] [LinearOrder E]
   (K : Geometry.SimplicialComplex ℝ E) (s : Finset E) (hs : s ∈ K.faces)
 
-
 def geometricFaceBarycenter : K.space :=
   ⟨s.centroid ℝ id, Geometry.SimplicialComplex.convexHull_subset_space hs
     (s.centroid_mem_convexHull (K.nonempty_of_mem_faces hs))⟩

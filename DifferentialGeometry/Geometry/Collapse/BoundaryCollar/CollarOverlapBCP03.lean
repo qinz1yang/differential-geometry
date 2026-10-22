@@ -3,31 +3,12 @@ import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarGlobalHeight
 import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.TwoCollarGlue
 import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarOverlapApplications
 
-/-!
-# Row BCP03: actual collar overlap is the whole torus product
-
-Blueprint 207B, BCP03 (`B:8323–8441`), with the enlarged collars `B_i⁺ = e_i{z < 92}` taken in
-the original heights. Route R-V (replacing the blueprint's intrinsic-geodesic argument on the
-level torus `T_i`): for overlapping collars the `i`-verticals cross the `j`-levels downward
-(`NearlyCuspidalBoundary.vertical_transversal`), the two collars cover `W`
-(`NearlyCuspidalBoundary.overlap_cover`), and the global heights `G_i`, `G_j` of
-`CuspEmbedding.exists_global_height` satisfy every hypothesis of E7
-(`CuspEmbedding.exists_diffeomorph_torus_Icc_of_two_collars`) with the band `92 ≤ G_i ≤ 93`.
-
-* `NearlyCuspidalBoundary.bcp03_product` (product alternative): if `e_i{z < 92}` and
-  `e_j{z < 92}` meet (`i ≠ j`, `W` connected, `K ≥ 1`, `0 ≤ δ ≤ 1/1000`), then `W ≅ T² × [a, b]`
-  through a regular smooth height `u`, with `T² × {a}` onto `∂_i W` and `T² × {b}` onto `∂_j W`.
-* `NearlyCuspidalBoundary.bcp03` (row BCP03): either some two components give the product
-  above, or all enlarged collars are pairwise disjoint and then the BCP01.c inner collars
-  `B̄_i = {F_i ≤ 90}` are pairwise disjoint at distance `≥ 1` (BCP03.b).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Filter
-open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold
   DifferentialGeometry.Topology.Manifold DifferentialGeometry.Geometry.Connection
 open scoped Manifold ContDiff Topology ENNReal
 
@@ -37,8 +18,6 @@ universe u
 
 variable {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {δ : ℝ}
 
-/-- If `G = η` near `e p`, the derivative of `G` along `De c` is the chart derivative of
-`η ∘ e` along `c`. -/
 theorem CuspEmbedding.mfderiv_apply_of_eventuallyEq {X : Set W.Carrier}
     (e : CuspEmbedding W g K δ X) {G η : W.Carrier → ℝ} (hη : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ η)
     {p : CuspHalfSpace} (hp : p ∈ cuspDomain) (heq : G =ᶠ[𝓝 (e.toFun p)] η)
@@ -52,7 +31,6 @@ theorem CuspEmbedding.mfderiv_apply_of_eventuallyEq {X : Set W.Carrier}
   rw [mfderiv_comp p hηd hed, heq.mfderiv_eq]
   rfl
 
-/-- **BCP03, product alternative.** -/
 theorem NearlyCuspidalBoundary.bcp03_product [ConnectedSpace W.Carrier]
     (B : NearlyCuspidalBoundary W g K δ) (hK : 1 ≤ K) (hδ0 : 0 ≤ δ) (hδ : δ ≤ 1 / 1000)
     {i j : Fin B.count} (hij : i ≠ j)
@@ -61,7 +39,7 @@ theorem NearlyCuspidalBoundary.bcp03_product [ConnectedSpace W.Carrier]
     ∃ (u : W.Carrier → ℝ) (a b : ℝ) (hab : a < b), ContMDiff W.model 𝓘(ℝ, ℝ) ∞ u ∧
       (∀ x, mfderiv W.model 𝓘(ℝ, ℝ) u x ≠ 0) ∧
       haveI : Fact (a < b) := ⟨hab⟩
-      ∃ D : Diffeomorph (torusModel.prod (𝓡∂ 1)) W.model (Torus × Icc a b) W.Carrier ∞,
+      ∃ D : Diffeomorph (torusModel.prod (𝓡∂ 1)) W.model (Topology.Torus × Icc a b) W.Carrier ∞,
         (∀ p, u (D p) = p.2.1) ∧ (∀ p, D p ∈ B.component i ↔ p.2.1 = a) ∧
           ∀ p, D p ∈ B.component j ↔ p.2.1 = b := by
   set ei := B.collar i with hei
@@ -82,7 +60,6 @@ theorem NearlyCuspidalBoundary.bcp03_product [ConnectedSpace W.Carrier]
   have hlev_ji := B.overlap_levels hij.symm hK hδ hηi le_rfl hηiz hηiv hdηi hHηi hpid hpj' hpi'
     hp.symm
   obtain ⟨hs1, hs2⟩ := sqrt_one_sub_add_bounds hδ
-  -- the hypotheses of E7
   have hXjc : ∀ x ∈ B.component j, 93 ≤ Gi x := by
     intro x hx
     by_contra hlt
@@ -144,7 +121,6 @@ theorem NearlyCuspidalBoundary.bcp03_product [ConnectedSpace W.Carrier]
       exact lt_of_lt_of_eq (lt_trans (by norm_num) h2) h.symm
     · obtain ⟨q, hqd, hqx, hqz⟩ := hlev_ij p.1 (H := p.2.val 0) (by linarith) (by linarith)
       rw [← cusp_eq_lift] at hqx
-      -- the `j`-height of `q` is at least `3`
       have hq3 : 3 ≤ q.2.val 0 := by
         have hx' : ei.toFun (p.1, halfSpaceOneLift (p.2.val 0)) =
             ej.toFun (q.1, halfSpaceOneLift (q.2.val 0)) := by
@@ -183,17 +159,12 @@ theorem NearlyCuspidalBoundary.bcp03_product [ConnectedSpace W.Carrier]
       (fun x hx => hGireg x (by linarith)) hregj htr
   exact ⟨u, a, b, hab, hu, hureg, D, hDu, hDi, hDj⟩
 
-/-- **Row BCP03.** For a nearly cuspidal boundary on a connected carrier (`K ≥ 1`,
-`0 ≤ δ ≤ 1/1000`): either two distinct components `i ≠ j` have overlapping enlarged collars and
-`W ≅ T² × [a, b]` with `T² × {a}` onto `∂_i W` and `T² × {b}` onto `∂_j W`, or all enlarged
-collars `e_i{z < 92}` are pairwise disjoint and the BCP01.c inner collars `{F_i ≤ 90}`, each
-containing its boundary component, are pairwise disjoint at distance `≥ 1` (BCP03.b). -/
 theorem NearlyCuspidalBoundary.bcp03 [ConnectedSpace W.Carrier]
     (B : NearlyCuspidalBoundary W g K δ) (hK : 1 ≤ K) (hδ0 : 0 ≤ δ) (hδ : δ ≤ 1 / 1000) :
     (∃ (i j : Fin B.count), i ≠ j ∧ ∃ (u : W.Carrier → ℝ) (a b : ℝ) (hab : a < b),
       ContMDiff W.model 𝓘(ℝ, ℝ) ∞ u ∧ (∀ x, mfderiv W.model 𝓘(ℝ, ℝ) u x ≠ 0) ∧
       haveI : Fact (a < b) := ⟨hab⟩
-      ∃ D : Diffeomorph (torusModel.prod (𝓡∂ 1)) W.model (Torus × Icc a b) W.Carrier ∞,
+      ∃ D : Diffeomorph (torusModel.prod (𝓡∂ 1)) W.model (Topology.Torus × Icc a b) W.Carrier ∞,
         (∀ p, u (D p) = p.2.1) ∧ (∀ p, D p ∈ B.component i ↔ p.2.1 = a) ∧
           ∀ p, D p ∈ B.component j ↔ p.2.1 = b) ∨
     ∀ i j : Fin B.count, i ≠ j →

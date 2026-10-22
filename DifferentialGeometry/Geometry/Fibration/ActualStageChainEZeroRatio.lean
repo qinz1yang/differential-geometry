@@ -1,35 +1,13 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEZeroFacesRegular
 import DifferentialGeometry.Topology.Manifold.RatioCompatibleDefiner
 
-/-!
-# ZSP02's GLOBAL ratio: a defining function equal to `u_k/v_k − .4` near the whole face
-
-Lane C14-ZSP35d. Review 74 D74-7 (package Z0, closed instance `a = v/R`); blueprint ZSP02
-(B:6390–6393: "on a neighborhood of this entire boundary `v_i > .99R_i` and `u_i/v_i − .4` is a
-smooth defining function with nonzero differential"), made GLOBAL for the rows producer's
-`ZeroDomains.ratio` / `ratio_smooth` / `ratio_regular` / `range_eq` / `boundary_eq` fields.
-
-The linearized global function `H_k = ψ(η_k) + χ(η_k)(q − η_k)` (`q = ℓ_k ∘ E + .4`,
-`zsp02_defining_global_ZSP35`) satisfies `H_k − .4 = (v_k/R_k)(u_k/v_k − .4)` on the thin annulus
-`{.39 < η_k < .41}` — NOT `u_k/v_k − .4` itself unless `v_k = R_k`. The generic kernel
-`exists_ratioCompatible_global_definer_ZSP35` (factor `a = v_k/R_k`, positive on the annulus by
-ZSP01's (ZE)) divides the factor out near the face only.
-
-* `zspDefiner_ZSP35` (the name of `H_k`), `zspDefiner_sub_eq_ZSP35` (the factorization).
-* `Gaf02ChainE.zsp02_global_ratio_ZSP35` (Ĉ : Gaf02ChainE, `εr < 1/2`): a smooth `F` on `M` and an
-  open `N ⊇ ∂Z_k` with `closure N ⊆ {.39 < η_k < .41}`, `v_k > .99R_k` on `closure N`,
-  `F = u_k/v_k − .4` on `N`, `Z_k = {F ≤ 0}`, `(ZF) = {F = 0}`, `dF ≠ 0` on `{F = 0}`.
-
-Consumer: `zsp02_global_ratio_C14Z_ZSP35` (final family; `∂Z_k = {F = 0}` with `frontier`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Analysis
 
@@ -46,8 +24,6 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] LocalChartPackets.instMetricN LocalChartPackets.instChartedN
   LocalChartPackets.instMetricC
 
-/-- The scalar identity behind `zspDefiner_sub_eq_ZSP35`: on the thin annulus the cutoff factor is
-one, so the adjusted definer differs from `2 / 5` by the marker-scaled ratio `u / v - 2 / 5`. -/
 private theorem zspRatio_value_ZSP35 (A B C D : ℝ) (hC : C ≠ 0) (hD : D ≠ 0) :
     A + 1 * (C⁻¹ * (B - 2 / 5 * D) + 2 / 5 - A) - 2 / 5 = C⁻¹ * D * (B / D - 2 / 5) := by
   field_simp [hC, hD]
@@ -63,8 +39,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {N C : X → Type} [∀ a, MetricSpace (N a)] [∀ a, ChartedSpace E3 (N a)]
   [∀ a, MetricSpace (C a)] {o : ∀ a, C a} {δ εr e T V : ℝ}
 
-/-- ZSP02's global linearized defining function `H_k = ψ(η_k) + χ(η_k)(ℓ_k ∘ f + .4 − η_k)` (the
-function of (ZH) at `τ = 1`). -/
 def zspDefiner_ZSP35 (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (k : Z.finite_centres.toFinset)
     (f : X → BlockSpace (fun _ : CGPTag L Z => ℝ²)) : X → ℝ :=
@@ -73,8 +47,6 @@ def zspDefiner_ZSP35 (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc
       (zspQCLM_ZSP35 L Z k (f z) + 2 / 5 -
         (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z)
 
-/-- **The factorization on the thin annulus**: where `.39 < η_k < .41` and `v_k ≠ 0`,
-`H_k − .4 = (v_k/R_k)(u_k/v_k − .4)`. -/
 theorem zspDefiner_sub_eq_ZSP35
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (k : Z.finite_centres.toFinset)
@@ -171,10 +143,6 @@ private theorem zspRatio_of_definer_ZSP35 (H η v r : X → ℝ) (R : ℝ) (D B 
     ext z
     exact hGeq z
 
-/-- **ZSP02's global ratio on `Gaf02ChainE`** (D74-7, package Z0, closed instance `a = v/R`): for
-every zero index `k` there are a smooth `F : M → ℝ` and an open `N ⊇ ∂Z_k` (ZF) with
-`closure N ⊆ {.39 < η_k < .41}` and `v_k(E) > .99R_k` on `closure N`, such that
-`F = u_k(E)/v_k(E) − .4` on `N`, `Z_k = {F ≤ 0}`, `(ZF) = {F = 0}`, and `dF ≠ 0` at every zero. -/
 theorem Gaf02ChainE.zsp02_global_ratio_ZSP35
     {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz} (Ĉ : Gaf02ChainE P Kj Ξ Γ S eg c cw) (hεr : εr < 1 / 2)
@@ -222,10 +190,6 @@ section Final
 
 variable {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3}
 
-/-- **Consumer: the global ratio on the final family** (chain on the `C14` projection of
-`LocalChartPacketsC14Z`): a smooth `F` on `M`, equal to `u_k/v_k − .4` on an open neighbourhood
-of the whole frontier of `Z_k`, with `Z_k = {F ≤ 0}`, `frontier Z_k = {F = 0}` and `dF ≠ 0`
-there. -/
 theorem zsp02_global_ratio_C14Z_ZSP35
     {P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM}

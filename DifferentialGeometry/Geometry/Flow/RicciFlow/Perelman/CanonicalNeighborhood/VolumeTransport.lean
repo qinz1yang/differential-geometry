@@ -5,17 +5,16 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Cros
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
 import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Scaling
 
-
 set_option autoImplicit false
 noncomputable section
 open Set MeasureTheory TopologicalSpace
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u v
 
@@ -69,7 +68,6 @@ private theorem exists_opensDiffeo_of_subset_source
   ⟨⟨U, hU⟩, ⟨(F : P → M) '' U, image_opens_isOpen F (U := ⟨U, hU⟩) hsrc⟩,
     PartialDiffeomorph.toOpensDiffeo F (U := ⟨U, hU⟩) hsrc, rfl, rfl, fun _ => rfl,
     fun p v => PartialDiffeomorph.mfderiv_toOpensDiffeo F hsrc p v⟩
-
 
 omit [CompleteSpace E'] in
 theorem riemannianVolumeMeasure_image_sandwich
@@ -215,7 +213,6 @@ private theorem comparison_volume_bounds
   · intro y hy v
     exact (C.inner_image_bounds hs (hVU hy) v).2
 
-
 theorem MetricComparisonOn.volume_image_ge
     {h : ℝ → SmoothRiemannianMetric J P} {g : ℝ → SmoothRiemannianMetric I3 M}
     (F : PartialDiffeomorph J I3 P M ∞)
@@ -243,7 +240,6 @@ theorem MetricComparisonOn.volume_image_ge
     _ = riemannianVolumeMeasure I3 M (g s) ((F : P → M) '' K) := by
         rw [← mul_assoc, hinv, one_mul]
 
-
 theorem MetricComparisonOn.volume_image_le
     {h : ℝ → SmoothRiemannianMetric J P} {g : ℝ → SmoothRiemannianMetric I3 M}
     (F : PartialDiffeomorph J I3 P M ∞)
@@ -257,7 +253,6 @@ theorem MetricComparisonOn.volume_image_le
         riemannianVolumeMeasure J P (h s) K :=
   (comparison_volume_bounds F C hs heps heps1 hV hVU hVsrc hK hKV).2
 
-
 end CrossModel
 
 variable {P : Type v} [TopologicalSpace P] [ChartedSpace ThreeSpace P]
@@ -269,7 +264,6 @@ theorem volume_reserve_constant_pos {R Cm eps : ℝ} (hR : 0 < R) (hCm : 0 < Cm)
   have h1e : (0 : ℝ) < 1 - eps := by linarith
   exact div_pos (mul_pos hCm (mul_pos hR (Real.sqrt_pos.mpr hR)))
     (Real.sqrt_pos.mpr (pow_pos h1e 3))
-
 
 theorem volume_reserve_image_of_scaled_comparison
     {k : SmoothRiemannianMetric I3 P} {gt : SmoothRiemannianMetric I3 M}
@@ -321,7 +315,6 @@ theorem volume_reserve_image_of_scaled_comparison
     ENNReal.div_le_iff hne ENNReal.ofReal_ne_top]
   exact hchain
 
-
 theorem CompactDomain.map_volume_reserve
     (Dom : CompactDomain P) {k : SmoothRiemannianMetric I3 P}
     {gt : SmoothRiemannianMetric I3 M} (F : PartialDiffeomorph I3 I3 P M ∞)
@@ -341,6 +334,6 @@ theorem CompactDomain.map_volume_reserve
   exact volume_reserve_image_of_scaled_comparison F hQ C hs heps heps1 hV hVU hVsrc
     Dom.compact hDV hmodel
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 end

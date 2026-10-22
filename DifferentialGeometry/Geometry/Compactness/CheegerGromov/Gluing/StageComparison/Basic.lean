@@ -11,6 +11,7 @@ import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.CenterMap.
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.Extension
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.Construction.ChartSolution
 import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.Basic
+
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
@@ -941,7 +942,6 @@ theorem HasSupportedCenterMapConvergence.actual_cm_tail
 
 namespace BoundedGeometryNormalChartData
 
-
 theorem forty_eight_mul_lt_ratio
     {hd : InjectivityRadiusDecay (I := I) X}
     (d : BoundedGeometryNormalChartData (I := I) X hd) {aMin R : Real} {q : NNReal}
@@ -951,7 +951,6 @@ theorem forty_eight_mul_lt_ratio
   have hmu : 0 < hd.mu R := hd.mu_pos R
   dsimp only [phaseRadius] at hqRadius
   nlinarith
-
 
 theorem pair_lam_lt_three
     (inp : MetricCompactSeedWithDivisor (I := I) X)
@@ -1059,7 +1058,6 @@ theorem pair_lam_lt_three
     (mul_lt_mul_of_pos_right hexp
       (inp.decay.lambda_pos inp.divisor_pos (L.rInf alpha)))
 
-
 theorem stage_radius_gt
     (inp : MetricCompactSeedWithDivisor (I := I) X)
     (d : BoundedGeometryNormalChartData (I := I) X inp.decay)
@@ -1119,7 +1117,6 @@ theorem stage_radius_gt
         mul_le_mul_of_nonneg_left hmu d.ratio_pos.le
   rw [d.radius_eq]
   nlinarith [lamInf_lt_halfMin inp.decay inp.divisor_pos hphys P L gamma]
-
 
 theorem stage_rho_le
     (inp : MetricCompactSeedWithDivisor (I := I) X)
@@ -3159,7 +3156,6 @@ def HasStageMetricOn
     ∀ z ∈ V alpha, ∀ v : E,
       (1 / 2 : Real) * ‖v‖ ^ 2 ≤ gInf alpha z v v ∧
         gInf alpha z v v ≤ 2 * ‖v‖ ^ 2
-
 
 theorem HasStageMetricOn.subseq
     (inp : MetricCompactSeedWithDivisor (I := I) X)

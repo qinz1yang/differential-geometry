@@ -2,26 +2,6 @@ import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TotallyConvexSegments
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.PlanarCone
 import DifferentialGeometry.Geometry.Exponential.FiniteMetric.UniformNormalCharts
 
-/-!
-# Local collinearity of totally convex sets with empty interior in a surface (S-SHAPE2, local part)
-
-Setting: a complete metric `g` of class `C^{r+1}`, `r ≥ 2`, with the length distance (`hnorm`),
-and a normal chart `e = exp_z` at `z` from the `g_z`-ball of radius `ρ` onto `ball z ρ` with
-`dist z (e v) = |v|_{g_z}` (CM1.d).
-
-* `not_linearIndependent_of_segment_through_center` (any dimension): a unit segment from
-  `exp_z v` to `exp_z w` that passes through `z` forces `v, w` to be linearly dependent. This is
-  the equality case of the triangle inequality: both halves of the segment are radial (the chart
-  is injective), the backward half by reversal of the geodesic flow (`geodesicFlow_smul_eq`,
-  `s = -1`), so `v = -s₀ ξ` and `w = (d - s₀) ξ`.
-* `not_linearIndependent_of_expMap_mem_dim_two`: in dimension two, two chart vectors at a point
-  `z` of a totally convex `C` with empty interior whose images lie in `C` are linearly dependent.
-  Route (review of the finite soul design, §5): the connecting segment avoids `z`, so its chart
-  curve avoids `0`; radial arcs from `z` stay in `C`; the planar cone lemma gives an open set.
-* `exists_radius_not_linearIndependent_dim_two`: the same with one radius on a compact `C`,
-  packaged with the normal charts.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -45,16 +25,12 @@ variable {r : ℕ∞}
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M] [CompleteSpace M] in
-/-- `g_z(s ξ, s ξ) = s² g_z(ξ, ξ)`. -/
 theorem inner_smul_smul_self_finite
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _)) (z : M) (s : ℝ) (ξ : E) :
     g.inner z (s • ξ) (s • ξ) = s ^ 2 * g.inner z ξ ξ := by
   exact g.inner_smul_self_smul z s ξ
 
 omit [NeZero (Module.finrank ℝ E)] in
-/-- **Equality case of the triangle inequality at the centre of a normal chart.** If a unit
-segment from `exp_z v` to `exp_z w` (`v, w` in the chart domain) passes through `z`, then `v` and
-`w` are linearly dependent. -/
 theorem not_linearIndependent_of_segment_through_center
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -93,7 +69,6 @@ theorem not_linearIndependent_of_segment_through_center
     exact h.trans hu
   have hx0 : g.expMap (⟨x, (0 : ℝ) • u⟩ : TangentBundle I M) = x := by
     rw [zero_smul]; exact g.expMap_zero hr1 x
-  -- the two distances along the segment
   have hd1 : dist z x = s₀ := by
     have h := hseg s₀ hs₀ 0 (left_mem_Icc.2 (hs₀.1.trans hs₀.2))
     rw [hz, hx0, sub_zero, abs_of_nonneg hs₀.1] at h
@@ -113,7 +88,6 @@ theorem not_linearIndependent_of_segment_through_center
     have := hv; rw [hsrc] at this; exact this
   have hwsrc : g.inner z w w < ρ ^ 2 := by
     have := hw; rw [hsrc] at this; exact this
-  -- forward half: `w = (d - s₀) ξ`
   have hw' : (d - s₀) • ξ = w := by
     have hsrc1 : (d - s₀) • ξ ∈ e.source := hsrcξ _ (by rw [← hd2, hsq w hw]; exact hwsrc)
     apply e.injOn hsrc1 hw
@@ -121,7 +95,6 @@ theorem not_linearIndependent_of_segment_through_center
       ← g.geodesicFlow_add hr1 (hmem p s₀) (hmem p (s₀ + (d - s₀))), ← hflow,
       show s₀ + (d - s₀) = d by ring]
     exact hend
-  -- backward half (reversal): `v = s₀ (-ξ)`
   have hv' : s₀ • ((-1 : ℝ) • ξ) = v := by
     have hsrc1 : s₀ • ((-1 : ℝ) • ξ) ∈ e.source := by
       rw [smul_smul]
@@ -146,8 +119,6 @@ theorem not_linearIndependent_of_segment_through_center
     rw [← hv', h2, zero_smul]
   exact hind.ne_zero 0 (by simpa using hv0)
 
-/-- **Local collinearity in a surface.** At a point `z` of a totally convex set `C` with empty
-interior, two vectors of a normal chart at `z` whose images lie in `C` are linearly dependent. -/
 theorem not_linearIndependent_of_expMap_mem_dim_two
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -166,7 +137,6 @@ theorem not_linearIndependent_of_expMap_mem_dim_two
     have h := e.map_source hv
     rw [htgt, mem_ball] at h
     exact dist_nonneg.trans_lt h
-  -- shrink both vectors by `1/3`
   have hsmall : ∀ y ∈ e.source, e y ∈ C →
       (3 : ℝ)⁻¹ • y ∈ e.source ∧ e ((3 : ℝ)⁻¹ • y) ∈ C ∧
         Real.sqrt (g.inner z ((3 : ℝ)⁻¹ • y) ((3 : ℝ)⁻¹ • y)) < ρ / 3 := by
@@ -196,7 +166,6 @@ theorem not_linearIndependent_of_expMap_mem_dim_two
     have h := LinearIndependent.pair_iff.1 hind (s * 3⁻¹) (t * 3⁻¹)
       (by rw [← smul_smul, ← smul_smul]; exact hst)
     exact ⟨by linarith [h.1], by linarith [h.2]⟩
-  -- the connecting segment
   set x : M := e v' with hxdef
   set y : M := e w' with hydef
   obtain ⟨u, hu, hseg, hend, hmemC⟩ := hconv.exists_unit_segment_mem hr hnorm hv3C hw3C
@@ -221,7 +190,6 @@ theorem not_linearIndependent_of_expMap_mem_dim_two
       rw [hddef, dist_comm z x]; exact dist_triangle x z y
     have h3 := dist_triangle z x (σ s)
     linarith [hs.2]
-  -- the chart curve avoids the origin
   set c : ℝ → E := fun s => e.symm (σ s) with hcdef
   have hccont : ContinuousOn c (Icc 0 d) :=
     e.continuousOn_symm.comp hσcont (fun s hs => hσball s hs)
@@ -237,7 +205,6 @@ theorem not_linearIndependent_of_expMap_mem_dim_two
       hseg hend hs hz' hind'
   have hc0 : c 0 = v' := by simp only [c]; rw [hσ0]; exact e.left_inv hv3
   have hcd : c d = w' := by simp only [c, σ]; rw [hend]; exact e.left_inv hw3
-  -- the cone over the chart curve lies in `e⁻¹ C`
   obtain ⟨U, hUo, hUne, hUsub⟩ := exists_isOpen_subset_cone_of_finrank_two hdim dist_nonneg
     hccont hcne (by rw [hc0, hcd]; exact hind')
   have hcone : ∀ q ∈ U, q ∈ e.source ∧ e q ∈ C := by
@@ -268,7 +235,6 @@ theorem not_linearIndependent_of_expMap_mem_dim_two
   obtain ⟨q, hq⟩ := hUne
   exact hint' (mem_image_of_mem e hq)
 
-/-- **Local collinearity with one radius on a compact set.** -/
 theorem exists_radius_not_linearIndependent_dim_two
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)

@@ -7,18 +7,16 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
+  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
   DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Riemannian
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- G3b on the exact slice in W2. The proof uses the source tower's actual
-records and transports the resulting traced region back to the slice. -/
 theorem slice_seed_tracedRegion_CX2
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ) (s : RegularSlice F.observation)
     {a : Icc (0 : ℝ) s.history.horizon} {τ r K Λ : ℝ}
     (hτ : 0 < τ) (hr : 0 < r) (hK : 0 < K) (hΛ : 1 ≤ Λ)
@@ -61,4 +59,4 @@ theorem slice_seed_tracedRegion_CX2
     (fun i hf hl => hnom (sliceTowerIndex_CX2 s) i (hevent i hf hl))
   exact (slice_isTracedRegion_iff_CX2 s (sliceTop_S8 s) p (2 * r) (τ * r ^ 2) (K / r ^ 2)).mpr htr
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

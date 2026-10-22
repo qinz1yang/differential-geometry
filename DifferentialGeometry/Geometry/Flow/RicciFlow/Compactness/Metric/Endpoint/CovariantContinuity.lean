@@ -4,7 +4,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Endpoint.
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle Filter Set DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
@@ -43,7 +43,6 @@ theorem solution_metricCovDerivNorm_continuousAt_regular
     (solutionTowerSwap_regularity R S hS q (fun {_s} hs => D.regular_isOpen.mem_nhds hs))
     q le_rfl t ht x (fun i => basis (slots i))
   exact h.continuousAt.pow 2
-
 
 end Regular
 
@@ -156,7 +155,6 @@ theorem solution_metricCovDerivNorm_continuousWithinAt_terminal
   exact (solution_metricCovDeriv_component_continuousWithinAt_terminal S hS hab hslab
     hregular R q x basis slots).pow 2
 
-
 theorem solution_metricCovDerivNorm_continuousOn_closed_interval
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
     {a b : ℝ} (hab : a < b) (hslab : Icc a b ⊆ D.carrier)
@@ -171,4 +169,4 @@ theorem solution_metricCovDerivNorm_continuousOn_closed_interval
     exact (solution_metricCovDerivNorm_continuousWithinAt_terminal S hS hab hslab
       (Ioo_subset_Ico_self.trans hregular) R q x).mono Icc_subset_Iic_self
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

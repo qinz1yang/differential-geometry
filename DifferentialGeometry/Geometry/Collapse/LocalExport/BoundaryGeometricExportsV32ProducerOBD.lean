@@ -2,24 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryGeometricExpor
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryGeometricExportsProducerOBD
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRowsA4V2bOBD
 
-/-!
-# The V32 exports producer and the V2b / V32 landing (lane O-BD2b)
-
-Lane O-BD1 (by O-BD2b, suffix `_OBD`), group G4 (review 77 D77-2, D77-7, D77-10: "add the V32
-exports producer to the frozen targets"; "BCF04 needs its own V2b landing").
-
-* **`exists_boundaryGeometricExports74V32_OBD Bs WF …`**: `∃ dec, dec.bases = Bs ∧
-  BoundaryGeometricExports74V32 C.toChain dec` — `dec` and `geom` chosen together (D74-16), the
-  corner input `hG6c` now the V32 corner model (G6c's conclusion in text v3.2, R9); the other
-  rows still missing in the tree stay explicit as in O-BD1 G1 (`hG4`, `hG6`, `hG7`, `hdisk`);
-* `exists_boundaryGeometricExports74V32_A4_OBD`: the same with A4 produced (O-WF2);
-* **`boundary_rows_of_actual_decomposition74_V32_OBD C dec geom Q (E4b) hlift`**: the frozen v3.2
-  head (`geom : BoundaryGeometricExports74V32`, `dec` on V2b, link `BoundaryRowsLink74b`), the
-  stage lift with the cut geometry over the produced zero / cusp exit as the input `hlift`;
-* `boundary_graphPresentation_of_actual_decomposition_V32_BCF04_OBD` (G8 composed, BCF04 on its
-  OWN V2b landing) and `boundary_strongCertificate_V32_A4_OBD` (§R final shape, A4 produced).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -27,10 +9,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Analysis DifferentialGeometry.Topology GC.GraphManifold
-  GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -58,8 +40,6 @@ namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-/-- **The V32 exports producer** (D77-2 / D77-10; `dec` and `geom` chosen together): the v2b
-decomposition on the given A4 output with the V32 exports; corner input = the V32 corner model. -/
 theorem exists_boundaryGeometricExports74V32_OBD (Bs : BoundaryGaf02BasesV2 C.toChain)
     (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) (hεr : εr < 1 / 2) (he : e ≤ 1 / 1000)
     {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
@@ -107,7 +87,6 @@ theorem exists_boundaryGeometricExports74V32_OBD (Bs : BoundaryGaf02BasesV2 C.to
     (hG6c Z Kc er).toCorners74 (hG7 Z Kc er) (hdisk Z Kc)
   exact ⟨dec, rfl, BoundaryGeometricExports74V32.ofExports74b_OBD geom (hG6c Z Kc er)⟩
 
-/-- **The V32 exports producer with A4 produced** (O-WF2's `exists_boundaryGaf02BasesV2b_OWF`). -/
 theorem exists_boundaryGeometricExports74V32_A4_OBD
     (hβ2 : β 2 ≤ 1 / 10000000) (hγ : γ ≤ 1 / 2) (hd : γ + β 2 < 1 / 10) (hK : 5 ≤ K)
     (hn : 32 * (1000000 * Δ) ≤ (n : ℝ)) (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8)
@@ -164,9 +143,6 @@ theorem exists_boundaryGeometricExports74V32_A4_OBD
     (hG4 Bs WF) (hG6 Bs WF) (hG6c Bs WF) (hG7 Bs WF) (hdisk Bs WF)
   exact ⟨dec, geom⟩
 
-/-- **The frozen v3.2 head on its OWN V2b landing** (`dec` on V2b, `geom` V32, link
-`BoundaryRowsLink74b`; D77-1 R2, D77-7): the zero / cusp exit produced (G3), the stage lift with the
-cut geometry over it the input `hlift`. -/
 theorem boundary_rows_of_actual_decomposition74_V32_OBD
     (dec : BoundaryActualDecompositionV2b C.toChain)
     (geom : BoundaryGeometricExports74V32 C.toChain dec)
@@ -184,8 +160,6 @@ theorem boundary_rows_of_actual_decomposition74_V32_OBD
   C.boundary_rows_of_actual_decomposition74b_OBD dec geom.toExports74b Q hrd hrd4 hrdc hprem hθ
     hlift
 
-/-- **G8 (separated branch) composed on the V2b / V32 landing** (BCF04's own V2b landing, D77-7):
-the certificate with the rim-product clause on tori with the packet's labels. -/
 theorem boundary_graphPresentation_of_actual_decomposition_V32_BCF04_OBD
     (dec : BoundaryActualDecompositionV2b C.toChain)
     (geom : BoundaryGeometricExports74V32 C.toChain dec)
@@ -204,8 +178,6 @@ theorem boundary_graphPresentation_of_actual_decomposition_V32_BCF04_OBD
     C.boundary_rows_of_actual_decomposition74_V32_OBD dec geom Q hrd hrd4 hrdc hprem hθ hlift
   exact boundary_graphPresentation_of_rows_BCF04 S Rw hEt
 
-/-- **§R final shape on V2b / V32 with A4 produced**: the decomposition with its V32 exports, the
-packet-labelled tori, the linked rows and the strong certificate on the SAME rows. -/
 theorem boundary_strongCertificate_V32_A4_OBD
     (hβ2 : β 2 ≤ 1 / 10000000) (hγ : γ ≤ 1 / 2) (hd : γ + β 2 < 1 / 10) (hK : 5 ≤ K)
     (hn : 32 * (1000000 * Δ) ≤ (n : ℝ)) (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8)

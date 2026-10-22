@@ -1,36 +1,23 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageRimBaseJN74
-
-/-!
-# Draft 74, the horizontal disks of the restricted edge bundle
-
-Lane S-JUNCTIONS (by S-JUNCTIONS3), G17 (suffix `_JN74`). Plain-data identification
-(same hypotheses as `edgeBundle74_rim_eq_JN74`):
-
-* `edgeBundle74_disk_eq_JN74`: the disk over `c` is `ψ({q₁ = ι c, H ≤ level})`;
-* `edgeBundle74_horizontalDisks_eq_JN74`: the horizontal disks `⋃_{e ∈ ∂C₂} disk e` are
-  `ψ({q₁ ∈ ι(∂C₂), H ≤ level})`, `∂C₂` the frontier of `cbase` in the good open edge base.
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageRimBaseJN74
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
   {A : SmoothStageGeometry74 W E} (D : StageCutChoice74 A)
   {X Bs : Type*} (ψ : X ≃ W.Carrier) (q1 q0 : X → Bs) (ιe : A.edge.Base → Bs)
   (ιc : A.circle.Base → Bs) (H : X → ℝ)
 
-/-- **The disk of the restricted edge bundle over `c` is `ψ({q₁ = ι c, H ≤ level})`.** -/
 theorem edgeBundle74_disk_eq_JN74 (F : EdgeCutFacts74 A D)
     (hproj : ∀ x : A.edge.parent, ιe (A.edge.proj x) = q1 (ψ.symm x))
     (hinj : Function.Injective ιe)
@@ -57,7 +44,6 @@ theorem edgeBundle74_disk_eq_JN74 (F : EdgeCutFacts74 A D)
     exact Eq.mp (congrArg (fun t : ℝ => t ≤ A.edge.level)
       ((hH ⟨ψ y, hpy⟩).trans (congrArg H (ψ.symm_apply_apply y))).symm) h2
 
-/-- **The horizontal disks are `ψ({q₁ ∈ ι(∂C₂), H ≤ level})`.** -/
 theorem edgeBundle74_horizontalDisks_eq_JN74 (F : EdgeCutFacts74 A D)
     (hproj : ∀ x : A.edge.parent, ιe (A.edge.proj x) = q1 (ψ.symm x))
     (hinj : Function.Injective ιe)
@@ -77,4 +63,4 @@ theorem edgeBundle74_horizontalDisks_eq_JN74 (F : EdgeCutFacts74 A D)
       (edgeBundle74_disk_eq_JN74 D ψ q1 ιe H F hproj hinj hpar hH c) _).2
         ⟨y, ⟨h1, h2⟩, rfl⟩⟩
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

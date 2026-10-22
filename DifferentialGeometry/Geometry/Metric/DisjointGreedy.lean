@@ -2,21 +2,13 @@ import Mathlib.Data.List.Pairwise
 import Mathlib.Data.Finset.Card
 import Mathlib.Topology.MetricSpace.Pseudo.Defs
 
-/-!
-# Exhaustive finite greedy selection of disjoint sets
-
-The literal pick/delete recursion and the actual library greedy filter retain every ordering
-of a pairwise disjoint finite family. An exhaustive intersecting-ball selection must contain
-every member.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 open Classical in
 def disjointGreedyDelete {X Y : Type*} (A : X → Set Y) : ℕ → List X → List X
@@ -92,4 +84,4 @@ theorem exhaustive_disjoint_selection_eq {X Y : Type*} {S I : Set X} (A : X → 
   · simpa only [hxi] using hi
   · exact False.elim (Set.disjoint_left.mp (hd hx (hIS hi) hxi) hyx hyi)
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

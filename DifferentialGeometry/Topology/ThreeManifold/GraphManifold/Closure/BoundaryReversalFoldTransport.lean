@@ -3,22 +3,17 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Boundar
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FibrePairingOrientation
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveTerminal
 
-/-!
-Actual oriented folds transport the opposite boundary orientations of smooth collar maps.
-The physical first quotient is retained when forming the subsequent boundary gluing.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold GC.Seifert
-open GC.Endpoint.CompactCarrier
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry.Topology.ThreeManifold.CompactCarrier
 open scoped Manifold ContDiff Topology
 
 universe u
-namespace GC.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 theorem reversesBoundaryOrientation_of_orientedFold {C N : CompactCarrier.{u}}
     {F : C.Carrier → N.Carrier} (hF : IsOrientedFold F)
@@ -367,4 +362,4 @@ theorem firstQuotientSecondFold_reversal :
       exact congrArg Sum.inl (hport (f p.1, p.2) hp).symm
   exact reversesBoundaryOrientation_swap L1 R1 hL1 hR1 f hshape
 
-end GC.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

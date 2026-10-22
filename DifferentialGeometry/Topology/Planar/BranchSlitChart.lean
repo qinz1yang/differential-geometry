@@ -10,8 +10,6 @@ open scoped ContDiff Topology
 
 namespace DifferentialGeometry.Topology.Planar
 
-/-- The punctured chart for the already selected radial straightening of an
-original branch coordinate. Both total maps and both domains remain literal. -/
 theorem exists_branch_slit_chart
     (e S : OpenPartialHomeomorph ℂ ℂ) {a : ℂ} {R : ℝ}
     (hea : e a = 0)

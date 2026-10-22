@@ -9,10 +9,10 @@ noncomputable section
 open Set Manifold
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 universe u
 
@@ -138,8 +138,6 @@ theorem WindowedModelWitness.ofRestrictOpen_target
     _ = Subtype.val '' W.embedding.target :=
       congrArg (Set.image Subtype.val) W.embedding.toPartialEquiv.image_source_eq_target
 
-
-
 theorem OrientedWitness.ofRestrictOpen
     (hU : IsClosed (U : Set M)) (o : TangentOrientationSection M)
     (h : OrientedWitness (solutionOnRestrictOpen S U) (o.restrictOpen U) eps kappa x t) :
@@ -164,4 +162,4 @@ theorem OrientedWitness.ofRestrictOpen
     TangentOrientationSection.restrictOpen_orientation, TangentSpace] at hpres ⊢
   convert! hpres using 1
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

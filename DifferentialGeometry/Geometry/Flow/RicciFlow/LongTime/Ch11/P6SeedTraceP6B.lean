@@ -8,21 +8,6 @@ import DifferentialGeometry.Geometry.Metric.Distance.LocalPullCompactness
 import DifferentialGeometry.Geometry.Measure.LocalIsometry
 import DifferentialGeometry.Geometry.Metric.RestrictionDistance
 
-/-!
-# P6 / L5 的 seed shift 底座（O-CH11-P6B G1，后缀 `_P6B`）
-
-KL 84.1(a)（局部 κ(A)）在种子时刻 `t` 成立；P6 的反证（point selection 选出坏点 `(s, y)`，
-`s ∈ [t − r²/2, t]`）需要它在**更早的时刻** `v ≤ s` 成立。这里给出把种子从 `t` 搬到 `v` 的两个
-history 级引理（只用树内引理重证；证明思路参照 astra B1 FAIL 的 `ST/HistoryParabolicSeedRicci`
-与 `ST/TracedRegionVolume`，它们在 W8 编不过，只当 reference）：
-
-* `exists_past_seed_core_traces_P6B`：controlled 球 `P(p, t, r, −r²)` 的 common flow 在时刻
-  `t − v²` 的像覆盖种子 trace 点 `O` 周围半径 `core < (3r/4)/L` 的整个物理球（ball capture +
-  Ricci 下的度量畸变 `exp(2·(3/r²)·v²) ≤ L²`），且球内每点都有 Rm-controlled backward trace。
-* `volume_ball_ge_along_trace_of_isTracedRegion_P6B`：traced region 内，终端时刻的体积比沿同一条
-  trace 传到更早时刻，损失 `exp(−54 K τ)`。
--/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -32,11 +17,10 @@ open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection
 open scoped Manifold ContDiff Topology BigOperators ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 
-/-- 在正交基里直接缩并 Riemann 张量：`|Ric(w,w)| ≤ n·|Rm|·g(w,w)`（只有一个维数因子）。 -/
 private theorem ricciTensor_abs_le_dim_mul_sqrt_rmNormSq_P6B
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -94,9 +78,6 @@ private theorem sqrt_le_inv_sq_of_scale_bound_P6B {r X : ℝ}
   apply (le_div_iff₀ (sq_pos_of_pos hr)).mpr
   simpa only [mul_comm] using hp
 
-/-- **seed 覆盖引理**：`P(p, t, r, −r²)` controlled 时，在时刻 `a = t − v²`（`0 ≤ v ≤ r`），
-种子 trace 点 `O` 周围半径 `core` 的物理球（`core < (3r/4)/L`，`L²` 控制 Ricci 畸变）里每点都有
-从 `b = t − r²` 起、Rm-controlled（半径 `r`）的 backward trace。common flow 的像用 ball capture 覆盖。 -/
 theorem exists_past_seed_core_traces_P6B
     (H : ObservedHistory.{u}) (t a : Icc (0 : ℝ) H.horizon) (hat : a ≤ t)
     (p : (H.stageAt t).Carrier) (r v : ℝ)
@@ -272,8 +253,6 @@ private theorem volume_ball_restrictOpen_eq_of_subset_P6B
     (isOpen_lt (Geometry.Riemannian.continuous_riemannianEDist g p.val)
       continuous_const).measurableSet hball
 
-/-- **沿 trace 的体积下界**：traced region（半径 `ρ`、深度 `τ`、`|Rm| ≤ K`）里，终端时刻 `t` 在
-`p` 处尺度 `≤ R` 的体积比 `κ` 传到更早时刻 `v ≥ t − τ` 的同一条 trace 点上，系数损失 `exp(−54 K τ)`。 -/
 theorem volume_ball_ge_along_trace_of_isTracedRegion_P6B
     (H : ObservedHistory.{u}) (t v : Icc (0 : ℝ) H.horizon) (hvt : v ≤ t)
     (p : (H.stageAt t).Carrier) {ρ τ K κ R r : ℝ} (hK : 0 ≤ K)
@@ -414,4 +393,4 @@ theorem volume_ball_ge_along_trace_of_isTracedRegion_P6B
           hexp, ← ENNReal.ofReal_mul (Real.exp_pos _).le]
   rwa [hcoef] at hlower
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

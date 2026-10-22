@@ -38,7 +38,6 @@ section ExplicitNormBound
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M]
   [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 
-
 theorem eLpNorm_weighted_contDiffOn_mul_le
     (g : SmoothRiemannianMetric I M) (α : M)
     {c : EuclN → ℝ}

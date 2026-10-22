@@ -5,7 +5,7 @@ noncomputable section
 open Metric Set Bundle Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -271,7 +271,6 @@ theorem standardNeckTubeSystem_index_nonempty :
 theorem standardNeckTubeSystem_boundary_nonempty :
     Nonempty standardNeckTubeSystem.Boundary := ⟨(PUnit.unit, false)⟩
 
-
 theorem standardNeckTubeSystem_removedBand_nonempty :
     (standardNeckTubeSystem.removedBand PUnit.unit).Nonempty := by
   let x₀ : Sphere 2 := ⟨EuclideanSpace.single 0 1, by
@@ -280,4 +279,4 @@ theorem standardNeckTubeSystem_removedBand_nonempty :
   let z₀ : TubeDomain := (x₀, ⟨0, by norm_num, by norm_num⟩)
   exact ⟨standardNeckTube z₀, z₀, ⟨by norm_num, by norm_num⟩, rfl⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

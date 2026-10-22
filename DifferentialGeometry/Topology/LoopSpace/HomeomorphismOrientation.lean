@@ -2,20 +2,11 @@ import DifferentialGeometry.Topology.LoopSpace.HomeomorphismLift
 import DifferentialGeometry.Topology.LoopSpace.AffineLift
 import Mathlib.Topology.Order.IntermediateValue
 
-
-
-
-
-
-
-
 noncomputable section
 
 open Function Set
 
 namespace DifferentialGeometry.Topology
-
-
 
 theorem real_add_one_le_of_circle_eq {x y : ℝ} (hxy : x < y)
     (heq : (x : loopCircle) = (y : loopCircle)) : x + 1 ≤ y := by
@@ -23,8 +14,6 @@ theorem real_add_one_le_of_circle_eq {x y : ℝ} (hxy : x < y)
   have hx : x ∈ Ico x (x + 1) := ⟨le_rfl, by linarith⟩
   have hy : y ∈ Ico x (x + 1) := ⟨hxy.le, lt_of_not_ge h⟩
   exact hxy.ne ((AddCircle.coe_eq_coe_iff_of_mem_Ico hx hy).mp heq)
-
-
 
 theorem increasing_homeomorphism_lift_affinePeriodic
     (ψ : loopCircle ≃ₜ loopCircle) (F : ℝ ≃ₜ ℝ)
@@ -49,8 +38,6 @@ theorem increasing_homeomorphism_lift_affinePeriodic
   rw [F.symm_apply_apply] at h
   have hh := hm.monotone h
   simpa only [F.apply_symm_apply] using hh
-
-
 
 theorem circleHomeomorph_affineLift_or_neg (ψ : loopCircle ≃ₜ loopCircle) :
     (∃ (F : ℝ ≃ₜ ℝ) (hp : ∀ t, F (t + 1) = F t + 1),

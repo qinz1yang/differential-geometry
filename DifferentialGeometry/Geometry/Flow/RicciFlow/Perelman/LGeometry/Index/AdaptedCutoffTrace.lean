@@ -1,9 +1,8 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Hamilton.Basic
 
-
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open MeasureTheory Set
 open DifferentialGeometry.Geometry.Curvature
@@ -167,4 +166,4 @@ theorem lRegularizedIndex_trace_smul_function
     intervalIntegral.integral_const_mul, hsum] at hFTC
   linarith
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

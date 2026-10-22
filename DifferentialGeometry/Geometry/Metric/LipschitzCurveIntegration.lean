@@ -1,8 +1,6 @@
 import DifferentialGeometry.Geometry.Metric.LipschitzCurves
 import DifferentialGeometry.Geometry.Metric.NeighborhoodRetraction
 
-
-
 noncomputable section
 
 open Bundle Manifold Set MeasureTheory DifferentialGeometry Filter
@@ -15,7 +13,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [CompactSpace M] [T3Space M]
 
 set_option backward.isDefEq.respectTransparency false in
-
 
 theorem aestronglyMeasurable_riemannianCurveSpeed
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {γ : ℝ → M} {C : ℝ≥0}
@@ -49,7 +46,6 @@ theorem aestronglyMeasurable_riemannianCurveSpeed
     rw [hγeq] at h
     exact h
   exact (hN.measurable.comp hA).aestronglyMeasurable.congr heq.symm
-
 
 theorem integrableOn_riemannianCurveSpeed
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {γ : ℝ → M} {C : ℝ≥0}

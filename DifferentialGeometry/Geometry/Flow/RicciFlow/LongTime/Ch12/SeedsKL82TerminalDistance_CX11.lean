@@ -7,19 +7,16 @@ noncomputable section
 
 open Set Filter Manifold Bundle TopologicalSpace DifferentialGeometry
   DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
-  DifferentialGeometry.Geometry.Metric DifferentialGeometry.PDE.RicciFlow
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+  DifferentialGeometry.Geometry.Metric DifferentialGeometry.RicciFlow
+  DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal Topology
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-/-- The inverse-time distance estimate with a singular incoming terminal time.
-Only the regular open set carries the terminal metric. CX2's smooth-path length
-continuity supplies the limit; no metric is extended over the singular set. -/
 theorem incoming_dist_le_terminal_of_ricci_CX11
     {P : OrientedThreeStage.{u}} {b e a c C ℓ : ℝ}
     (G : P.IncomingSlab b e) (L : G.TerminalLimitMetric)
@@ -109,4 +106,4 @@ theorem incoming_dist_le_terminal_of_ricci_CX11
   rw [← ENNReal.ofReal_toReal hfin]
   exact ENNReal.ofReal_le_ofReal hreal
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

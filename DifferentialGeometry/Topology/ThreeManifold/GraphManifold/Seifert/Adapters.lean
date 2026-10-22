@@ -6,50 +6,14 @@ import DifferentialGeometry.Topology.ThreeManifold.Geometrization.SolidTorusBoun
 import DifferentialGeometry.Topology.ThreeManifold.Geometrization.SolidTorusMeridian
 import DifferentialGeometry.Topology.Manifold.ClosedBall
 
-/-!
-# Adapters between the Seifert slope vocabulary and the torus-matrix modules
-
-Chapter 6. Dictionary between `GC.Seifert` (`Slope`, `PantsDegrees`, `ClassicalInputs`) and the
-torus modules `Circle.slopeMap`, `Circle.matrixDiffeomorph`, `GC.Topology.torusHomeomorphMatrix`,
-`Int.PrimitiveSlope` and `circlePowerMap`.
-
-Both sides use `torusFundamentalGroup` at `(1, 1)` and column vectors: the slope `(p, q)` is
-`p` times the first-factor loop plus `q` times the second-factor loop, carried by
-`z ↦ (z ^ p, z ^ q)` (`toAdd_torusCoordinates_slope`), and a matrix acts by `mulVec`. Hence no
-transpose or inverse appears: `torusMatrix φ` is the value of `torusHomeomorphMatrix` at the
-underlying homeomorphism (`torusMatrix_eq_torusHomeomorphMatrix`), `torusUnit φ` equals it
-(`torusUnit_eq_torusHomeomorphMatrix`), and `linearTorusDiffeomorph A` is `matrixDiffeomorph A`.
-This proves the named input `TorusMatrixLinear` (`torusMatrixLinear`), so `torusUnit` is onto
-(`surjective_torusUnit`); `torusMapMatrix (matrixContinuousMap A) = A` for every integer matrix.
-
-`circleDegree (circlePowerMap k) = k`, `circleDegree (u ^ k) = k * circleDegree u`, and for a
-based map `u` the degree is the factor by which `u` multiplies `π₁(S¹, 1) ≅ ℤ`
-(`fundamentalGroupCircleEquivInt_mapOfEq`, the form of `fundamentalGroupCircleEquivInt_map_power`).
-
-`primitiveSlopeEquiv : PrimitiveSlope ≃ Int.PrimitiveSlope` sends `(p, q)` to `![p, q]`
-(`gcd = 1` against `IsCoprime`). Both determinants are `v₀ w₁ - v₁ w₀`, with the same sign; our
-`delta` is its `natAbs` in `ℕ`, theirs its `abs` in `ℤ` (`natCast_delta`, `delta_eq_toNat`). The
-equivalence intertwines `A • s` with `Int.PrimitiveSlope.map A` (`primitiveSlopeEquiv_smul`), and
-two distinct slope circles of the torus meet in exactly `delta` points (`card_slopeSet_inter`).
-
-Solid tori. `unitDiscClosedCell : UnitDisc ≃ₘ ClosedCell 2` is `Complex.orthonormalBasisOneI.repr`
-(`1 ↦ e₀`, `I ↦ e₁`, the identification used by `closedDiskBoundary`), and
-`solidTorusClosedSolidTorus` is the diffeomorphism from the Clifford solid torus
-`solidTorusCarrier` to `closedSolidTorusCarrier` through `solidTorusDiscCircle`. It carries the
-boundary torus of `solidTorusBoundary` onto that of `closedSolidTorusBoundaryTori` on the nose
-(`solidTorusClosedSolidTorus_torusMap`): on both sides the first torus coordinate is the meridian
-`meridianSlope = (1, 0)` and the second the core direction `fiberSlope = (0, 1)`, and the meridian
-disks `closedSolidTorusMeridianDisk w` bound the curves `z ↦ (z, w)` of our boundary torus.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 open Multiplicative
-open DifferentialGeometry.Topology GC.Endpoint
+open DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff Matrix
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 section CircleDegree
 
@@ -74,24 +38,24 @@ section TorusMatrix
 
 theorem toAdd_torusCoordinates_eq (g : FundamentalGroup Torus torusBase) :
     toAdd (torusCoordinates g) =
-      ![toAdd (GC.Topology.torusFundamentalGroup g).1,
-        toAdd (GC.Topology.torusFundamentalGroup g).2] :=
+      ![toAdd (DifferentialGeometry.Topology.torusFundamentalGroup g).1,
+        toAdd (DifferentialGeometry.Topology.torusFundamentalGroup g).2] :=
   rfl
 
 theorem torusMapMatrix_eq_torusHomeomorphMatrix (e : Torus ≃ₜ Torus) :
-    torusMapMatrix (e : C(Torus, Torus)) = (GC.Topology.torusHomeomorphMatrix e).val := by
+    torusMapMatrix (e : C(Torus, Torus)) = (DifferentialGeometry.Topology.torusHomeomorphMatrix e).val := by
   refine Matrix.ext_iff_mulVec.2 fun v => ?_
   obtain ⟨g, rfl⟩ := exists_toAdd_torusCoordinates v
   rw [torusMapMatrix_mulVec, torusAut_eq _ (PathConnectedSpace.somePath torusBase (e torusBase)),
     toAdd_torusCoordinates_eq, toAdd_torusCoordinates_eq,
-    GC.Topology.torusHomeomorphMatrix_mulVec]
+    DifferentialGeometry.Topology.torusHomeomorphMatrix_mulVec]
 
 theorem torusMatrix_eq_torusHomeomorphMatrix (φ : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus) :
-    torusMatrix φ = (GC.Topology.torusHomeomorphMatrix φ.toHomeomorph).val :=
+    torusMatrix φ = (DifferentialGeometry.Topology.torusHomeomorphMatrix φ.toHomeomorph).val :=
   torusMapMatrix_eq_torusHomeomorphMatrix φ.toHomeomorph
 
 theorem torusUnit_eq_torusHomeomorphMatrix (φ : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus) :
-    torusUnit φ = GC.Topology.torusHomeomorphMatrix φ.toHomeomorph :=
+    torusUnit φ = DifferentialGeometry.Topology.torusHomeomorphMatrix φ.toHomeomorph :=
   Units.ext (torusMatrix_eq_torusHomeomorphMatrix φ)
 
 theorem linearTorusDiffeomorph_eq_matrixDiffeomorph (A : GL (Fin 2) ℤ) :
@@ -101,7 +65,7 @@ theorem linearTorusDiffeomorph_eq_matrixDiffeomorph (A : GL (Fin 2) ℤ) :
 theorem torusMatrix_linearTorusDiffeomorph (A : GL (Fin 2) ℤ) :
     torusMatrix (linearTorusDiffeomorph A) = A := by
   rw [torusMatrix_eq_torusHomeomorphMatrix, linearTorusDiffeomorph_eq_matrixDiffeomorph,
-    GC.Topology.torusHomeomorphMatrix_matrixDiffeomorph]
+    DifferentialGeometry.Topology.torusHomeomorphMatrix_matrixDiffeomorph]
 
 theorem torusUnit_linearTorusDiffeomorph (A : GL (Fin 2) ℤ) :
     torusUnit (linearTorusDiffeomorph A) = A :=
@@ -119,7 +83,7 @@ section MarkedMaps
 
 private theorem markedMap_cast_refl {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
     (f : C(X, Y)) (x : X) {y : Y} (h : f x = y) :
-    GC.Topology.markedMap f x ((Path.refl y).cast rfl h) = FundamentalGroup.mapOfEq f h := by
+    DifferentialGeometry.Topology.markedMap f x ((Path.refl y).cast rfl h) = FundamentalGroup.mapOfEq f h := by
   subst h
   ext a
   change fundamentalGroupChangeBasepoint (Path.refl (f x)) (FundamentalGroup.map f x a) =
@@ -137,7 +101,7 @@ theorem torusMapMatrix_matrixContinuousMap (A : Matrix (Fin 2) (Fin 2) ℤ) :
   obtain ⟨g, rfl⟩ := exists_toAdd_torusCoordinates v
   rw [torusMapMatrix_mulVec, torusAut_eq_mapOfEq _ (Circle.matrixContinuousMap_one A),
     toAdd_torusCoordinates_eq, toAdd_torusCoordinates_eq,
-    GC.Topology.torusFundamentalGroup_map_matrix]
+    DifferentialGeometry.Topology.torusFundamentalGroup_map_matrix]
   ext i
   fin_cases i <;> rfl
 
@@ -237,7 +201,7 @@ theorem primitiveSlopeEquiv_smul (A : GL (Fin 2) ℤ) (s : PrimitiveSlope) :
 theorem primitiveSlopeEquiv_torusUnit_smul (φ : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus)
     (s : PrimitiveSlope) :
     primitiveSlopeEquiv (torusUnit φ • s) =
-      Int.PrimitiveSlope.map (GC.Topology.torusHomeomorphMatrix φ.toHomeomorph)
+      Int.PrimitiveSlope.map (DifferentialGeometry.Topology.torusHomeomorphMatrix φ.toHomeomorph)
         (primitiveSlopeEquiv s) := by
   rw [primitiveSlopeEquiv_smul, torusUnit_eq_torusHomeomorphMatrix]
 
@@ -260,7 +224,7 @@ theorem linearTorusDiffeomorph_image_slopeSet (A : GL (Fin 2) ℤ) (s : Primitiv
 theorem toAdd_torusCoordinates_slope (v : Fin 2 → ℤ) (a : FundamentalGroup Circle 1) :
     toAdd (torusCoordinates (FundamentalGroup.mapOfEq (Circle.slopeContinuousMap v)
       (Circle.slopeContinuousMap_one v) a)) = toAdd (fundamentalGroupCircleEquivInt a) • v := by
-  rw [toAdd_torusCoordinates_eq, GC.Topology.torusFundamentalGroup_map_slope]
+  rw [toAdd_torusCoordinates_eq, DifferentialGeometry.Topology.torusFundamentalGroup_map_slope]
   ext i
   fin_cases i <;> simp [mul_comm]
 
@@ -272,7 +236,7 @@ universe u
 
 attribute [local instance] Handle.closedCellChartedSpaceSucc Handle.closedCellIsManifold
 
-open GC.GraphManifold DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.Manifold
 
 def unitDiscClosedCell : UnitDisc.{u} ≃ₘ⟮𝓡∂ 2, 𝓡∂ 2⟯ ClosedCell 2 where
   toFun w := ⟨Complex.orthonormalBasisOneI.repr w.down.val, by
@@ -350,4 +314,4 @@ theorem solidTorusClosedSolidTorus_symm_meridianDisk (w z : Circle) :
 
 end SolidTorus
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

@@ -53,7 +53,6 @@ theorem exists_lp_product_weakPartial
     rw [hx]
   exact he.trans (congrArg Neg.neg hright.symm)
 
-
 theorem exists_lp_divergence_of_weakPartials
     {Z : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z]
     [MeasurableSpace Z] [OpensMeasurableSpace Z] {μ : Measure Z} [IsLocallyFiniteMeasure μ] {Ω : Set E} {p : ℝ≥0∞}

@@ -2,38 +2,12 @@ import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarSplittingBCP0
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollarAlternative
 import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottProductCoordinates
 
-/-!
-# B3: the actual cusp splitting with BOTH coordinates on the one physical height (lane BCUSP-1, G2)
-
-Review 51, item B3 (`docs/geometrization/chapter14/out/dispositions-task51-boundary-family-enrichment.md`);
-blueprint BCP02 (`B:8212–8320`) and BCG02's use of it (`B:8847–8852`): at every band point the actual
-pointed `(1, β∂)`-splitting of `(M, r⁻²g, p)` has Euclidean coordinate EXACTLY
-`U = (η_i − η_i(p))/r` on all its tested balls, its complete residual factor is the frozen flat torus
-`(T², r⁻¹ e^{−z(p)/2} d_{g_T})` (not a point), and the same height is an adapted coordinate of quality
-`γ∂` with the additional buffer `L`.
-
-Exists (BCG-1): `BoundaryCollarPacket.exists_kleinerLott_height_BCG1` (Kleiner–Lott map with first
-coordinate `U` everywhere; the second coordinate was not recorded) and `BoundaryExportPacket.adapted`
-(BCP02.a/b with buffer `L`, adapted clauses of quality `γ`). New here:
-
-* `CuspEmbedding.exists_kleinerLott_product_of_contract_BCUSP1`: the Kleiner–Lott map with first
-  coordinate `U` EVERYWHERE and second coordinate the ACTUAL torus coordinate
-  `(e⁻¹ x).1` on the whole closed test ball of radius `β⁻¹ + β`; model point `(0, t₀)` with `t₀` the
-  torus coordinate of the basepoint;
-* `BoundaryCollarPacket.exists_kleinerLott_product_BCUSP1`: the same for the packet's own height;
-* `BoundaryExportPacket.cusp_splitting_BCUSP1` (B3): at quality `β = β∂`, adapted quality `γ = γ∂`,
-  buffer `L` and scale `r ≤ β∂³/(2000(1+L))`: the product Kleiner–Lott map AND the full BCP02
-  conclusion (`adapted`) for the SAME `U`;
-* consumer `lc88_cusp_splitting_req_BCUSP1`: B3 on the packet returned by the requested T3
-  (`lc88_boundary_collapse_packet_req_BCUSP1`), `r = ρ(e_i q₀)`, every late `L`, `γ∂`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Bundle Manifold Filter
-open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic GC.Endpoint GC.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
   DifferentialGeometry.Topology.Manifold DifferentialGeometry.Geometry.Connection
   DifferentialGeometry.Geometry.Riemannian.Geodesic
 open scoped Manifold ENNReal ContDiff
@@ -45,11 +19,6 @@ universe u
 variable {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {δ : ℝ}
   {X : Set W.Carrier}
 
-/-- **BCP02.a with both coordinates.** For a height `η` with the Z contract, at a band point `q₀`
-and a scale `0 < r ≤ β³/2000` (`δ, ε ≤ β²/1000`): a Kleiner–Lott `β`-approximation of
-`(W, r⁻¹ d_g, e q₀)` to `ℝ ×₂ (T², r⁻¹ e^{−z₀/2} d_{g_T})` with model point `(0, t₀)`, `t₀ = q₀.1`,
-whose real coordinate is `(η − η(e q₀))/r` everywhere and whose torus coordinate is the actual
-torus coordinate `(e⁻¹ x).1` on the closed test ball of radius `β⁻¹ + β`. -/
 theorem CuspEmbedding.exists_kleinerLott_product_of_contract_BCUSP1 [ConnectedSpace W.Carrier]
     (e : CuspEmbedding W g K δ X)
     (hK : 1 ≤ K) (hδ0 : 0 ≤ δ) (hδ : δ ≤ 1 / 1000) {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1 / 1000)
@@ -73,7 +42,7 @@ theorem CuspEmbedding.exists_kleinerLott_product_of_contract_BCUSP1 [ConnectedSp
     letI := (inducedMetricSpace g).rescale r⁻¹ (inv_pos.mpr hr)
     letI := (inducedMetricSpace e.cusp.torusMetric).rescale (r⁻¹ * Real.exp (-(q₀.2.val 0) / 2))
       (mul_pos (inv_pos.mpr hr) (Real.exp_pos _))
-    ∃ t₀ : Torus, t₀ = q₀.1 ∧ ∃ f : KleinerLottApprox (e.toFun q₀) (WithLp.toLp 2 ((0 : ℝ), t₀)) β,
+    ∃ t₀ : Topology.Torus, t₀ = q₀.1 ∧ ∃ f : KleinerLottApprox (e.toFun q₀) (WithLp.toLp 2 ((0 : ℝ), t₀)) β,
       (∀ x, (f.toFun x).fst = (η x - η (e.toFun q₀)) / r) ∧
       ∀ x, r⁻¹ * (riemannianEDistOf g x (e.toFun q₀)).toReal ≤ β⁻¹ + β →
         (f.toFun x).snd = (invFunOn e.toFun cuspDomain x).1 := by
@@ -149,7 +118,7 @@ theorem CuspEmbedding.exists_kleinerLott_product_of_contract_BCUSP1 [ConnectedSp
   exact @PointedBallApprox.exists_kleinerLott_with_product_coordinates_BCUSP1 W.Carrier
     ((inducedMetricSpace g).rescale r⁻¹ (inv_pos.mpr hr)) p₀ β (β ^ 2 / 20)
     (r⁻¹ * Real.exp (-z₀ / 2)) hβ hβ1 (div_nonneg (sq_nonneg β) (by norm_num))
-    (by linarith only [hb1]) herr Torus
+    (by linarith only [hb1]) herr Topology.Torus
     (fun x => (η x - η p₀) / r) (fun x => (invFunOn e.toFun cuspDomain x).1)
     (fun t t' => (riemannianEDistOf e.cusp.torusMetric t t').toReal) (by simp only [sub_self, zero_div])
     (fun x x' hx hx' => by
@@ -162,16 +131,13 @@ theorem CuspEmbedding.exists_kleinerLott_product_of_contract_BCUSP1 [ConnectedSp
       rw [hinv₀] at hst
       exact e.bcp02_coverage hq₀ hβ hβ1 hr hδ0 hδβ hρ0 hρ
         (mul_le_mul_of_nonneg_left hRle hr.le) hRle hz4 hz96 hε'0.le hε'b hΔlip s t hst)
-    Torus ((inducedMetricSpace e.cusp.torusMetric).rescale _ hc) id surjective_id
+    Topology.Torus ((inducedMetricSpace e.cusp.torusMetric).rescale _ hc) id surjective_id
     (fun _ _ => rfl)
 
 namespace BoundaryCollarPacket
 
 variable {A : ℝ → ℝ} {w₀ ε : ℝ}
 
-/-- **The packet's own height and the actual torus coordinate as the two coordinates of a BCP02
-splitting** (`1 ≤ K`, tolerance `ε ≤ 1/1000`, band point `q₀`, `0 < r ≤ β³/2000`,
-`w₀, ε ≤ β²/1000`). -/
 theorem exists_kleinerLott_product_BCUSP1 [ConnectedSpace W.Carrier]
     (P : BoundaryCollarPacket W g K A w₀ ε) (hK : 1 ≤ K) (hε : ε ≤ 1 / 1000)
     (i : Fin P.cusp.count) {β r : ℝ} (q₀ : CuspHalfSpace) (hr : 0 < r) (hβ : 0 < β)
@@ -182,7 +148,7 @@ theorem exists_kleinerLott_product_BCUSP1 [ConnectedSpace W.Carrier]
     letI := (inducedMetricSpace g).rescale r⁻¹ (inv_pos.mpr hr)
     letI := (inducedMetricSpace (P.cusp.collar i).cusp.torusMetric).rescale
       (r⁻¹ * Real.exp (-(q₀.2.val 0) / 2)) (mul_pos (inv_pos.mpr hr) (Real.exp_pos _))
-    ∃ t₀ : Torus, t₀ = q₀.1 ∧ ∃ f : KleinerLottApprox ((P.cusp.collar i).toFun q₀)
+    ∃ t₀ : Topology.Torus, t₀ = q₀.1 ∧ ∃ f : KleinerLottApprox ((P.cusp.collar i).toFun q₀)
         (WithLp.toLp 2 ((0 : ℝ), t₀)) β,
       (∀ x, (f.toFun x).fst = (P.height i x - P.height i ((P.cusp.collar i).toFun q₀)) / r) ∧
       ∀ x, r⁻¹ * (riemannianEDistOf g x ((P.cusp.collar i).toFun q₀)).toReal ≤ β⁻¹ + β →
@@ -197,15 +163,6 @@ namespace BoundaryExportPacket
 
 variable {A : ℝ → ℝ} {w₀ ε : ℝ}
 
-/-- **B3: the actual cusp splitting on the one physical height.** For the export packet
-(`1 ≤ K`, tolerance `ε ≤ 1/1000`) at a band point `e_i q₀` (`2 ≤ z ≤ 98`, `5 ≤ η_i ≤ 95`), cusp
-splitting quality `β = β∂`, adapted quality `γ = γ∂` (`β < γ < 1`), buffer `L ≥ 0`, scale
-`0 < r ≤ β³/(2000(1+L))` and `w₀, ε ≤ β²/1000`, with `U = (η_i − η_i(e_i q₀))/r`:
-(1) a Kleiner–Lott `β`-approximation of `(W, r⁻¹ d_g, e_i q₀)` to `ℝ ×₂` the frozen flat torus
-`(T², r⁻¹ e^{−z₀/2} d_{g_T})`, model point `(0, q₀.1)`, real coordinate `U` everywhere, torus
-coordinate the actual one on the closed test ball of radius `β⁻¹ + β`, with its coverage;
-(2) the full BCP02 conclusion (`adapted`) for the SAME `U`: the splitting, the bi-Lipschitz product
-comparison on the buffer ball of radius `β⁻¹ + β + L`, and the adapted clauses of quality `γ`. -/
 theorem cusp_splitting_BCUSP1 [ConnectedSpace W.Carrier]
     (P : BoundaryExportPacket W g K A w₀ ε) (hK : 1 ≤ K) (hε : ε ≤ 1 / 1000)
     (i : Fin P.cusp.count) (β γ L r : ℝ) (q₀ : CuspHalfSpace) (hr : 0 < r) (hβ : 0 < β)
@@ -217,7 +174,7 @@ theorem cusp_splitting_BCUSP1 [ConnectedSpace W.Carrier]
     (letI := (inducedMetricSpace g).rescale r⁻¹ (inv_pos.mpr hr);
     letI := (inducedMetricSpace (P.cusp.collar i).cusp.torusMetric).rescale
       (r⁻¹ * Real.exp (-(q₀.2.val 0) / 2)) (mul_pos (inv_pos.mpr hr) (Real.exp_pos _));
-    ∃ t₀ : Torus, t₀ = q₀.1 ∧ ∃ f : KleinerLottApprox ((P.cusp.collar i).toFun q₀)
+    ∃ t₀ : Topology.Torus, t₀ = q₀.1 ∧ ∃ f : KleinerLottApprox ((P.cusp.collar i).toFun q₀)
         (WithLp.toLp 2 ((0 : ℝ), t₀)) β,
       (∀ x, (f.toFun x).fst = (P.height i x - P.height i ((P.cusp.collar i).toFun q₀)) / r) ∧
       ∀ x, r⁻¹ * (riemannianEDistOf g x ((P.cusp.collar i).toFun q₀)).toReal ≤ β⁻¹ + β →

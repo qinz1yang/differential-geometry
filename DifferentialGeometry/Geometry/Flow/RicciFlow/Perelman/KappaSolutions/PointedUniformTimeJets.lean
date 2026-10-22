@@ -2,11 +2,10 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Loca
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PointedUniformSpatialJets
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.LocalPullback
 
-
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open DifferentialGeometry.Tensor.Coordinates
 open Bundle Filter Set
@@ -31,7 +30,6 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 private local instance pointedUniformTimeC1 {D : RealTimeInterval}
     (L : PointedFlowData.{u, uE, uH} (I := I) D) : IsManifold I 1 L.M :=
   IsManifold.of_le (I := I) (M := L.M) (n := ∞) (by decide)
-
 
 theorem pointed_time_jets_uniform_on_closed_time
     {X : PointedFlowSeq.{u, uE, uH} (I := I)}
@@ -118,13 +116,13 @@ theorem pointed_time_jets_uniform_on_closed_time
   have hh := hN (n - N₀) (by omega) t ht y hy
   simpa only [Nat.sub_add_cancel (by omega : N₀ ≤ n)] using hh
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Filter Set
 open DifferentialGeometry.Tensor.Coordinates DifferentialGeometry.Tensor0SBundle
@@ -224,6 +222,6 @@ theorem pointed_time_jets_uniform_on_compact_closedWindow
   have hh := hN (n - N₀) (by omega) t ht y hy
   simpa only [Nat.sub_add_cancel (by omega : N₀ ≤ n)] using hh
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

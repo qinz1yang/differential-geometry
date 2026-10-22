@@ -1,9 +1,7 @@
 import DifferentialGeometry.Analysis.Sobolev.Tensor.Chart.Components
 import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
 
-
 noncomputable section
-
 
 open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal BigOperators

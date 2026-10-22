@@ -1,23 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.RescaledLimits.LimitVolume
 import DifferentialGeometry.Geometry.Collapse.InducedVolumeComparison
 
-/-!
-# LC07: vanishing normalized volume gives a low-dimensional limit
-
-Blueprint 207A, LC07 (`prop:collapse-low-dimensional-limit`, A:20198). Under the LC05
-hypotheses, if moreover `w i > 0`, `w i → 0` and the volume level `w i` is attained at a radius
-`r i ≤ 2 ρ i` (`Vol B(p i, r i) = w i r i³`), then a subsequence of `(X i, ρ i⁻² g i, p i)`
-converges to a complete proper geodesic space with nonnegative four-point comparison and
-Hausdorff dimension at most two.
-
-The blueprint asks for the FIRST volume scale `r_{p_i}(w_i)`; any attained radius suffices (LC03
-uses nothing else), so the statement below is stronger.
-
-* `connectedSpace_of_aligned_metric`: a nonempty manifold whose metric realizes `g` is connected.
-* `ballVolume_rescaled_two_le_of_buffer`: LC03 in the aligned convention, from the LC05 buffer.
-* `exists_rescaled_pointed_limit_dimH_le_two`: LC07.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -26,13 +9,12 @@ open Set Metric Filter MeasureTheory
 open scoped Manifold ContDiff ENNReal Topology
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Comparison.Toponogov
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 universe u
 
-/-- `∫₀¹ sinh² ≥ 0`, the sign of the constant `C_H = 3 ∫₀¹ sinh²` of LC03. -/
 theorem integral_sinh_sq_nonneg : 0 ≤ ∫ t in (0 : ℝ)..1, Real.sinh t ^ 2 :=
   intervalIntegral.integral_nonneg zero_le_one fun t _ => sq_nonneg (Real.sinh t)
 
@@ -43,8 +25,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   {M : Type*} [m : MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [SigmaCompactSpace M]
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [SigmaCompactSpace M] in
-/-- A nonempty manifold whose metric realizes the length distance of `g` is path connected, hence
-connected: finite distances force the existence of paths. -/
 theorem connectedSpace_of_aligned_metric (g : SmoothRiemannianMetric I M)
     (hmetric : ∀ a b, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)) (p : M) :
     ConnectedSpace M := by
@@ -59,9 +39,6 @@ theorem connectedSpace_of_aligned_metric (g : SmoothRiemannianMetric I M)
     exact ENNReal.ofReal_ne_top hinf
   infer_instance
 
-/-- LC03 in the aligned convention: if the level `w` is attained at a radius `r ≤ 2ρ` and the
-LC05 buffer `sec ≥ -(Lρ)⁻²` on `B(p, Lρ)` holds with `L ≥ 2`, then the radius-`2` ball of
-`ρ⁻² g` has volume at most `8 C_H w`, `C_H = 3 ∫₀¹ sinh²`. -/
 theorem ballVolume_rescaled_two_le_of_buffer [CompleteSpace M] (hdim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M)
     (hmetric : ∀ a b, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)) (p : M)
@@ -105,8 +82,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   {X : ℕ → Type u} [mX : ∀ i, MetricSpace (X i)] [∀ i, ChartedSpace H (X i)]
   [∀ i, IsManifold I ∞ (X i)] [∀ i, SigmaCompactSpace (X i)] [∀ i, CompleteSpace (X i)]
 
-/-- **LC07** for actual sequences: vanishing normalized volume at an attained level below twice
-the scale gives a subsequential pointed limit of Hausdorff dimension at most two. -/
 theorem exists_rescaled_pointed_limit_dimH_le_two (hdim : Module.finrank ℝ E = 3)
     (g : ∀ i, SmoothRiemannianMetric I (X i))
     (hmetric : ∀ i a b, riemannianEDistOf (g i) a b = ENNReal.ofReal (dist a b))

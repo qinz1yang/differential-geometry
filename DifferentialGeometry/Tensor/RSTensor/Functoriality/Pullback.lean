@@ -144,5 +144,4 @@ theorem tensor02PullbackCLE_symm_apply {x y : M}
   intro m
   rfl
 
-
 end DifferentialGeometry

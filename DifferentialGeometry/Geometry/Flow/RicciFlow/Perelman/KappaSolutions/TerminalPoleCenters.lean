@@ -8,10 +8,9 @@ import DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
 import DifferentialGeometry.Geometry.Metric.Distance.Finiteness
 import Mathlib.Topology.Order.Compact
 
-
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Set
 open CanonicalNeighborhood
@@ -191,4 +190,4 @@ theorem exists_redLength_le_half_finrank_of_ancient
     (f q - (Module.finrank ℝ E : ℝ) / 2) / 2 at hx
   linarith
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

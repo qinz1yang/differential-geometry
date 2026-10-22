@@ -2,7 +2,6 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
 import Mathlib.MeasureTheory.Integral.Prod
 import Mathlib.Topology.Algebra.MetricSpace.Lipschitz
 
-
 noncomputable section
 
 open Filter MeasureTheory Set

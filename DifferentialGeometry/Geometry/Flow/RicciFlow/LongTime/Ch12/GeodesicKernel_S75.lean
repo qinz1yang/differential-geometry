@@ -4,30 +4,19 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.Interpolation_
 
 set_option autoImplicit false
 
-/-!
-# CH12-S75 / G1b: Landau along a geodesic in a parallel frame (kernel of `hstep`)
-
-For a smooth covariant tensor field `A` of rank `s`, a geodesic `γ` and parallel fields `V a` along
-`γ`, the function `f r = A (γ r) (V · r)` has `f' = (∇A)(γ', V)` and `f'' = (∇²A)(γ', γ', V)`
-(`tensor_eval_deriv` twice, parallel slots contribute nothing).  `landau_1d_S66` then bounds
-`|(∇A)(γ' 0, V 0)|` by `4 (√(α β) + α / ℓ)`, where `α` bounds `|f|` and `β` bounds `|f''|` on
-`[0, ℓ]`.  No chart expansion, no Christoffel lower-order term.
--/
-
 noncomputable section
 open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
 open DifferentialGeometry.Geometry.Riemannian.AlongCurve DifferentialGeometry.Geometry.Riemannian.Geodesic
 open DifferentialGeometry.Geometry.Connection
 open scoped Manifold ContDiff Topology
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [NeZero (Module.finrank ℝ E)] [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
-/-- first derivative of a tensor evaluated on parallel slots along a curve. -/
 theorem hasDerivAt_eval_parallel_S75 {s : ℕ} (g : SmoothRiemannianMetric I M)
     (A : Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) s)
     (γ : ℝ → M) (t : ℝ) (hγ : MDifferentiableAt 𝓘(ℝ, ℝ) I γ t)
@@ -47,10 +36,6 @@ theorem hasDerivAt_eval_parallel_S75 {s : ℕ} (g : SmoothRiemannianMetric I M)
   exact h
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
-/-- **Landau along a geodesic in a parallel frame.**  `A` a smooth rank-`s` covariant tensor field,
-`B = ∇A` (as a field), `γ` a geodesic on `[0, ℓ]`, `V a` parallel along `γ`.  If
-`|A(V)| ≤ α` and `|(∇²A)(γ', γ', V)| ≤ β` along `[0, ℓ]` then
-`|(∇A)(γ' 0, V 0)| ≤ 4 (√(α β) + α / ℓ)`. -/
 theorem landau_geodesic_S75 {s : ℕ} (g : SmoothRiemannianMetric I M)
     (A : Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) s)
     (B : Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) (s + 1))
@@ -122,4 +107,4 @@ theorem landau_geodesic_S75 {s : ℕ} (g : SmoothRiemannianMetric I M)
     (fun t ht => by simpa [Real.norm_eq_abs] using h2 t ht) 0 ⟨le_rfl, hℓ.le⟩
   simpa [Real.norm_eq_abs] using key
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

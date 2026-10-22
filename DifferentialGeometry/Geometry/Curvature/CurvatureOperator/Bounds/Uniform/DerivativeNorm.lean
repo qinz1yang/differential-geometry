@@ -2,13 +2,12 @@ import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Ric
 import DifferentialGeometry.Geometry.Connection.ChartFrame.RicciIdentitySmoothFrame
 import DifferentialGeometry.Geometry.Connection.ChartBridge.Curvature.DifferentiatedBasisIdentityOffCenter
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Bounds.Uniform.OperatorNorm
+
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
-
 noncomputable section
-
 
 open Bundle Manifold Set FiberBundle NormedSpace Filter CovariantDerivative
 open scoped Manifold Topology ContDiff BigOperators
@@ -30,7 +29,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [T2Space M] [SigmaCompactSpace M]
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
-
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
     [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
@@ -395,7 +393,6 @@ private lemma nablaBaseSlotCurv_chartCoord_expand
     (fun p q r s l => nablaChartRiemannCoeff (I := I) g α p q r s l (extChartAt I α x))
     (fun l => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α l x)
 
-
 private def nablaChartRiemannEuclid (g : SmoothRiemannianMetric I M) (α : M)
     (p q r s l : Fin (Module.finrank ℝ E)) :
     EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) → ℝ :=
@@ -440,7 +437,7 @@ private lemma exists_nablaChartRiemannData_uniform_bound_pouTsupport
   let K_set : Set (EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) :=
     (fun b : M => (toEuclidean (E := E)) ((extChartAt I α) b)) ''
       tsupport (fun x : M => ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x)
-   
+
   have hK_compact : IsCompact K_set :=
     pouTsupport_image_isCompact (I := I) (M := M) α
   have hK_sub : K_set ⊆ chartTargetEuclid (I := I) (M := M) α :=
@@ -479,7 +476,6 @@ private lemma exists_nablaChartRiemannData_uniform_bound_pouTsupport
     _ ≤ C_fn (((p, q), (r, s)), l) := hbd_idx
     _ ≤ C := hidx_le
 
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] in
 private lemma pouTsupport_subset_goodSet (α : M) :
     tsupport (fun x : M =>
@@ -492,7 +488,6 @@ private lemma pouTsupport_subset_goodSet (α : M) :
     exact extChartAt_source_eq_chartAt_source (I := I) α
   rw [heq]
   exact chartAtlasPOU_isSubordinate I M α hb
-
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
@@ -549,7 +544,6 @@ private lemma chartCoord_sq_sum_le
     rw [gInner_self_eq_chartGram_quadForm (I := I) g α hx v]; exact hcgbound ξ
   rw [inv_mul_eq_div, le_div_iff₀' hcg]; exact hlow
 
-
 private lemma sum4_prod_factor {ι : Type*} [Fintype ι] (F G H K : ι → ℝ) :
     (∑ p : ι, ∑ q : ι, ∑ r : ι, ∑ s : ι, F p * G q * H r * K s) =
       (∑ p : ι, F p) * (∑ q : ι, G q) * (∑ r : ι, H r) * (∑ s : ι, K s) := by
@@ -596,7 +590,6 @@ private lemma W_chartFrame_expand
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl (fun l _ => ?_)
   rw [Finset.sum_smul]
-
 
 private lemma diffCurv_arith_core
     {CR Sa Su T N G U : ℝ}
@@ -743,11 +736,11 @@ private lemma nablaBaseSlotCurv_frameSum_normSq_le_chartConstants_mul_normSq_u
   classical
   let bi : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → ℝ := fun i p
     => (DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I) α hx_base).repr (B i x) p
-   
+
   let ca : Fin (Module.finrank ℝ E) → ℝ := fun r => (DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I) α hx_base).repr
                                                       (Ba x) r
   let du : Fin (Module.finrank ℝ E) → ℝ := fun s => (DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I) α hx_base).repr u s
-                                                     
+
   let R : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → Fin
     (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → ℝ :=
     fun p q r s l => nablaChartRiemannCoeff (I := I) g α p q r s l (extChartAt I α x)

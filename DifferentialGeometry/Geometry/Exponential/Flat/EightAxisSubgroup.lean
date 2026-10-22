@@ -1,12 +1,6 @@
 import DifferentialGeometry.Geometry.Exponential.Flat.EightHolonomyAxis
 import DifferentialGeometry.Geometry.Exponential.Flat.LineHolonomySubgroup
 
-/-!
-The actual eight-element point subgroup has a cyclic normal four-element axis stabilizer
-of index two. The internally constructed unoriented line bounds the index, and actual
-crystallographic generator orders exclude a cyclic eight-element stabilizer.
--/
-
 set_option autoImplicit false
 
 noncomputable section

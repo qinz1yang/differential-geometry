@@ -11,12 +11,10 @@ open scoped Topology ContDiff NNReal
 
 namespace DifferentialGeometry.Analysis
 
-
 section Density
 
 variable {F : Type*} [NormedAddCommGroup F]
 
-/-- Used only to express residual integrals on the ambient plane. -/
 private def rawDensity {a : ℂ} {R : ℝ} (f : C(closedBall a R, F)) (z : ℂ) : F := by
   classical
   exact if hz : z ∈ closedBall a R then f ⟨z, hz⟩ else 0
@@ -78,8 +76,6 @@ private theorem integral_subtype_realTest {a : ℂ} {R : ℝ}
 variable [CompleteSpace F]
 
 omit [CompleteSpace F] in
-/-- Compact test support supplies every L1 product in the two genuine
-integration-by-parts identities. No global regularity of g is used. -/
 private theorem integrable_and_integral_realTest_dbar
     {g : ℂ → F} {φ : ℂ → ℝ} (hφ : ContDiff ℝ 1 φ)
     (hc : HasCompactSupport φ) (hg : ∀ z ∈ tsupport φ, ContDiffAt ℝ 1 g z) :
@@ -137,9 +133,6 @@ private theorem integrable_and_integral_realTest_dbar
       hparts 1, hparts Complex.I]
     simp only [smul_add, smul_neg, neg_add]
 
-/-- Local Hölder data derives C1 of the SAME ambient Cauchy integral, and
-its proved weak equation then yields the pointwise dbar equation on the
-actual open set. The original disk, density and comap measure are retained. -/
 theorem contDiffOn_and_dbar_ambientCauchyIntegral_of_locally_holder
     {a : ℂ} {R : ℝ} {U : Set ℂ} (f : C(closedBall a R, F))
     (hU : IsOpen U) (hUD : U ⊆ ball a R)
@@ -200,8 +193,6 @@ theorem contDiffOn_and_dbar_ambientCauchyIntegral_of_locally_holder
   rw [he', show rawDensity f q = f ⟨q, ball_subset_closedBall (hUD hq)⟩ from
     rawDensity_coe f ⟨q, ball_subset_closedBall (hUD hq)⟩]
 
-/-- One genuine local Hölder ball gives the classical equation at its center.
-The proof first derives C1 and the equation on an inner open neighborhood. -/
 theorem contDiffAt_and_dbar_ambientCauchyIntegral_of_holderOn
     {a q : ℂ} {R ε : ℝ} (f : C(closedBall a R, F)) (hε : 0 < ε)
     (hinside : closedBall q ε ⊆ ball a R) {α H : ℝ≥0}

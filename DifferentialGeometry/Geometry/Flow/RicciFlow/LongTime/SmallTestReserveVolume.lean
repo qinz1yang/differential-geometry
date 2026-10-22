@@ -1,51 +1,29 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ParabolicCurvature
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialUniformReserveBall
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryRestriction
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceLocalChart
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryParabolicBall
+import DifferentialGeometry.Geometry.Metric.Distance.Ball
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AnalyticAdmissibility
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialUniformReserveBallPortC11P
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialReserveTransport
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.WholeCanonicalComponentSeedVolume
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.WholeCanonicalComponentSeedVolumePortC11P
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StageBallVolumeRatio
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitnessBallVolume
 
-/-!
-# S-CH11-FIX9 patched-at-path of astra `SmallTestReserveVolume`
-
-来源：donor `SmallTestReserveVolume.lean`（Jui-Hui `chapter11-astra` @ `a73e4bdbfd`）。
-donor 文本在本树 elaboration 失败（6 error）。本文件只有 elaboration 层面修补（no statement /
-definition / proof idea altered；不加 `set_option`）：
-* `hzero`：`simpa only [hz] using L.prepared.zero_bound …`（`hz : activeStage t = 0` 要改写依赖类型的
-  index `(K.stage (activeStage t)).Carrier`，simp 进不了）→ 对 index 做一般引理
-  `∀ j, j = 0 → …`，`subst` 后 `exact`；
-* `hsource`：`simpa only [hmetric t] using hSpatial …` 同类（metric 出现在 `SpatialCanonicalWitness` 的
-  类型里）→ 先 `rw [← hmetric t]`（motive 型良）再 `exact`；
-* 2 处 `X.terminal_curvature_bound z hz`：本树 `isParabolicallyRmControlledBall.
-  terminal_curvature_bound` 的 `H` 是显式参数（树内其它调用都写 `h.terminal_curvature_bound H x hx`）
-  → 补 `H`；
-* `round` 情形：`cases hAlt : V.alternative` 已经把目标里的 `V.alternative` 换掉，
-  `rw [hAlt]` 找不到模式 → 直接 `trivial`；
-* 主定理陈述里 16 个只在 `intro` 里引用的 binder 名（`hTower hshift hoffset hshift_nonneg
-  hmodelRadius hmodelAccuracy hmodelOrder hclassScale hfit hclock htop hback hseed hseedVolume hx
-  hreserve`）→ 加 `_` 前缀（unusedVariables；binder 名不改变陈述）。
-
-下游 `SmallTestLargeReserveVolume` 有 `open private seed_scalar_le_three_div_sq from` 本路径，
-故直接在原路径修补（不另建 PortC11P / shim）。
--/
-
 set_option autoImplicit false
 noncomputable section
-open Set DifferentialGeometry DifferentialGeometry.PDE.RicciFlow
+open Set DifferentialGeometry DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff NNReal ENNReal
-namespace GC.GeneralFlow
+namespace DifferentialGeometry.RicciFlow.Surgery
 universe u
 
 open private overlapCastPoint overlapCastPoint_heq overlap_scalar_eq
   overlap_spatialWitness_transport from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.SpatialWitnessTransport
 
-/-- Extract the spatial witness from the same prepared class at its own threshold,
-including the actual birth metric and its original marked time-zero exclusion. -/
 private theorem PreparedSpatialStepRetention.exists_spatialWitness_at_own_threshold
     {pBase : CutoffParameters} {C : ClosedBirthConstants}
     {P : OrientedThreeStage.{u}} {g : P.Metric}
@@ -115,12 +93,10 @@ private theorem PreparedSpatialStepRetention.exists_spatialWitness_at_own_thresh
     exact ⟨V.enlargeConstants (le_max_left _ _) (le_max_left _ _),
       hV.enlarge_constants (le_max_left _ _) (le_max_left _ _)⟩
 
-/-- The stronger normalization in the actual analytic seed gives the coefficient
-three at its original endpoint and original metric. -/
 private theorem seed_scalar_le_three_div_sq
     (H : ObservedHistory.{u}) (t : Icc (0 : ℝ) H.horizon)
     (p : (H.stageAt t).Carrier) {r : ℝ}
-    (hseed : GC.LongTime.hasSmallParabolicCurvature H t p r) :
+    (hseed : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature H t p r) :
     metricScalarAt (H.stageMetric (H.activeStage t) t) p ≤ 3 / r ^ 2 := by
   obtain ⟨hr, a, hat, _ha, htrace⟩ := hseed
   have hp : p ∈ riemannianBallOf (H.stageMetric (H.activeStage t) t) p r := by
@@ -161,8 +137,6 @@ private theorem seed_scalar_le_three_div_sq
   have hmul := mul_le_mul_of_nonneg_right hscalar (sq_nonneg r)
   nlinarith only [hmul, hnorm]
 
-/-- An existing small test in the original observation either has uniform volume
-or enlarges to the pre-fine reserve on that same flow and at that same point. -/
 theorem exists_test_volume_or_reserve_in_same_observation_of_retained_class_quality
     (Dstar : ℝ) (hDstar : StandardCap.transitionEnd < Dstar) :
     ∃ εcap cBG : ℝ, 0 < εcap ∧ 0 < cBG ∧
@@ -172,7 +146,7 @@ theorem exists_test_volume_or_reserve_in_same_observation_of_retained_class_qual
     ∃ κ : ℝ, 0 < κ ∧
     ∀ {pBase : CutoffParameters}
       (S : PreparedSpatialChain pBase C P g)
-      (F : GC.Interface.RawSurgery P g) (_hTower : F.tower = S.tower)
+      (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (_hTower : F.tower = S.tower)
       (j : ℕ) {εcut Dcut : ℝ} {mcut : ℕ}
       (W : PreparedSpatialStepRetention (S.state j) (S.state (j + 1))
         (S.accuracy j) (1 / ((j : ℝ) + 2)) εcut Dcut mcut)
@@ -194,7 +168,7 @@ theorem exists_test_volume_or_reserve_in_same_observation_of_retained_class_qual
       (_hback : ((S.state j).radius / 100) ^ 2 ≤ (τ : ℝ))
       (p x : ((F.observation.observe U hU).stageAt T).Carrier)
       (r : ℝ)
-      (_hseed : GC.LongTime.hasSmallParabolicCurvature (F.observation.observe U hU) T p r)
+      (_hseed : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (F.observation.observe U hU) T p r)
       (_hseedVolume : ENNReal.ofReal (A⁻¹ * r ^ 3) ≤
         riemannianVolumeMeasure ThreeModel ((F.observation.observe U hU).stageAt T).Carrier
           ((F.observation.observe U hU).stageMetric
@@ -304,4 +278,4 @@ theorem exists_test_volume_or_reserve_in_same_observation_of_retained_class_qual
       exact hwholeVolume gT p x r ρ hr hρ hρr.le hx
         (seed_scalar_le_three_div_sq H T p hseed) hseedVolume V hwhole
 
-end GC.GeneralFlow
+end DifferentialGeometry.RicciFlow.Surgery

@@ -1,6 +1,5 @@
 import DifferentialGeometry.Analysis.Integration.Measure.Family.Continuity
 
-
 noncomputable section
 
 open Bundle Manifold MeasureTheory Set Filter

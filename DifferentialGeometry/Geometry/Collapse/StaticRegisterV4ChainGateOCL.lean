@@ -3,34 +3,15 @@ import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainRowsAtOCL
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainCornersU74
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.EdgeComponentModelsEIMExits
 
-/-!
-# Draft 74, FC39 gate 1A at `D_R`: the certificate on the actual chain outputs, residual inputs
-
-Lane O-CL1 (`_OCL`), group G5b. FC39 gate 1A (`exists_strongCertificate_of_rows_GFIN` on the rows of
-the ACTUAL chain at the produced cut choice `D_R`), with everything produced so far plugged in:
-the cut choice `D_R` (O-CL0 G1), the stage geometry `P` (G3a), FDC04's cover (G4a), the edge facts'
-`proper / fibre_disk / cbase_compact` (G5a, through `edgeCutFactsAt_OCL`), the EDP06 corner exit
-from S-JUNCTIONS2 G6 (`EDP06CircleAgreementU74.ofCornerData`), the slim exit from S-JUNCTIONS G4.
-
-* `edgeExitAt_OCL`: the edge exit from the edge facts and FDC02's set equality (the component
-  models are S-EDGE-INT2's `edgeBundle74_models_EIM`: E2 + E3 + E4c, no input);
-* **`closed_rows_gate_OCL`**: rows linked at `D_R` and GROUP G's certificate from the RESIDUAL
-  inputs: zero exit; `SlimExit74` on `P`; edge facts (= `rank_two` + `cbase_domain` by G5a);
-  FDC02's set equality; `CircleCutFacts74`; the junction face
-  facts; the rim facts with the corner descent and rank data;
-* **`register_yields_closed_rows_gate_OCL`**: the same on the register's sources (every member of
-  the tail, every base point, every bases object).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry GC.Endpoint GC.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Analysis
-open GC.GraphManifold GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -49,8 +30,6 @@ variable (S : ClosedChainEZRowsSource_RGC K R M δ εr Λz) (B : ClosedBases74 S
   (hT : ClosedStrategyBelowV4 T (closedStrategyCompleteV4C (earlyDataSharedV4 K)))
   (hεr : εr < 1 / 2) (A : SmoothStageBases74 S) (zero : ZSP02SmoothExit74 S)
 
-/-- The edge exit at `D_R` from the edge facts and FDC02's set equality (component models:
-`edgeBundle74_models_EIM`). -/
 def edgeExitAt_OCL
     (facts : EdgeCutFacts74 (S.closedStagesAt_OCL B hT hεr A zero).A
       (S.closedStagesAt_OCL B hT hεr A zero).cut)
@@ -61,8 +40,6 @@ def edgeExitAt_OCL
     EDP04WholeDiskExitU74 (S.closedStagesAt_OCL B hT hεr A zero) :=
   ⟨facts, (edgeBundle74_models_EIM _ _ facts).some, hE⟩
 
-/-- **FC39 gate 1A at `D_R` from the residual inputs**: rows `Rw : FC39RowsV2 W ∅` linked to the
-actual chain at `D_R` and GROUP G's strong certificate. -/
 theorem closed_rows_gate_OCL
     (X : SlimExit74 (S.closedStagesAt_OCL B hT hεr A zero).A
       (S.closedStagesAt_OCL B hT hεr A zero).cut)
@@ -97,10 +74,6 @@ end At
 
 end ClosedChainEZRowsSource_RGC
 
-/-- **FC39 gate 1A on the register's sources** (S-REG-NUM's numerics record `N` and member facts,
-S-LANDING2 G5's plumbing): on every member of the tail, at every base point, for every bases object
-`B` and every `Ab`, the residual inputs on the produced stage geometry at `D_R` give rows linked at
-`D_R` and GROUP G's certificate. -/
 theorem register_yields_closed_rows_gate_OCL (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ x, 0 < x → 0 < A x) (Wseq : ℕ → CompactCarrier.{0})
     (gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier)

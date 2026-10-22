@@ -7,19 +7,19 @@ import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.Symbol.SecondO
 import DifferentialGeometry.Analysis.Parabolic.DeTurckLinearization.PrincipalSymbol.Remainder
 import DifferentialGeometry.Analysis.Parabolic.DeTurckLinearization.PrincipalSymbol.Basic
 import DifferentialGeometry.Analysis.Parabolic.DeTurckLinearization.MetricFamily.ChartLinearization
-open DifferentialGeometry.PDE.RicciFlow
+
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-
 
 namespace DifferentialGeometry.Analysis.Parabolic
 
 open Bundle
 open scoped Manifold ContDiff
-open DifferentialGeometry.PDE
-open DifferentialGeometry.PDE.DeTurck
-open DifferentialGeometry.PDE.DeTurck.RicciLinearization
-open DifferentialGeometry.PDE.DeTurck.DeTurckLinearization
+open DifferentialGeometry
+open DifferentialGeometry.RicciFlow.DeTurck
+open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
+open DifferentialGeometry.RicciFlow.DeTurck.DeTurckLinearization
 open DifferentialGeometry.Integral.Measure
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -237,10 +237,10 @@ private theorem deTurckRicciRHS_test_perturbation_readoff
     (i j : Fin (Module.finrank ℝ E)) :
     deTurckRicciRHSChartSecondOrderPart (I := I) g₀
         (symbolTestPerturbation (I := I) x x ξ t ht) x i j (extChartAt I x x) =
-      - (DifferentialGeometry.PDE.DeTurck.isotropicSymbol
+      - (DifferentialGeometry.RicciFlow.DeTurck.isotropicSymbol
             (E := E)
             (fun x : M => TangentSpace I x →ₗ[ℝ] TangentSpace I x →ₗ[ℝ] ℝ)
-            (DifferentialGeometry.PDE.DeTurck.deTurckSymbolCoeff (I := I) g₀) x ξ t)
+            (DifferentialGeometry.RicciFlow.DeTurck.deTurckSymbolCoeff (I := I) g₀) x ξ t)
           (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i)
           (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x j) := by
   classical
@@ -333,15 +333,15 @@ private theorem deTurckRicciRHS_test_perturbation_readoff
   rw [deTurckRicciRHSChartSecondOrderPart, hRicci, hCorrection]
   have hLHS : (-2 : ℝ) * ricciSymbolComp (I := I) g₀ x ξ t i j +
         deTurckCorrectionSymbolComp (I := I) g₀ x ξ t i j =
-      DifferentialGeometry.PDE.DeTurck.metricCovectorNormSq (I := I) g₀ x ξ *
+      DifferentialGeometry.RicciFlow.DeTurck.metricCovectorNormSq (I := I) g₀ x ξ *
         formComp (I := I) x t i j := by
     rw [← ricciSymbol_apply_apply (I := I) g₀ x ξ t i j,
       ← deTurckCorrectionSymbol_apply_apply (I := I) g₀ x ξ t i j,
-      ← DifferentialGeometry.PDE.DeTurck.deTurckSymbol_apply_apply (I := I) g₀ x ξ t]
-    exact DifferentialGeometry.PDE.DeTurck.deTurckSymbol_apply_apply_eq_isotropic_of_symm
+      ← DifferentialGeometry.RicciFlow.DeTurck.deTurckSymbol_apply_apply (I := I) g₀ x ξ t]
+    exact DifferentialGeometry.RicciFlow.DeTurck.deTurckSymbol_apply_apply_eq_isotropic_of_symm
       (I := I) g₀ x ξ t ht i j
-  rw [hLHS, DifferentialGeometry.PDE.DeTurck.isotropicSymbol_apply_apply,
-    DifferentialGeometry.PDE.DeTurck.deTurckSymbolCoeff_apply, formComp_def]
+  rw [hLHS, DifferentialGeometry.RicciFlow.DeTurck.isotropicSymbol_apply_apply,
+    DifferentialGeometry.RicciFlow.DeTurck.deTurckSymbolCoeff_apply, formComp_def]
   simp only [LinearMap.smul_apply, smul_eq_mul]
   ring
 
@@ -357,10 +357,10 @@ theorem deTurckRicciRHS_chartLinearization_and_readoff
           (∀ ht : ∀ v w, t v w = t w v, ∀ i j : Fin (Module.finrank ℝ E),
             deTurckRicciRHSChartSecondOrderPart (I := I) g₀
                 (symbolTestPerturbation (I := I) x x ξ t ht) x i j (extChartAt I x x) =
-              - (DifferentialGeometry.PDE.DeTurck.isotropicSymbol
+              - (DifferentialGeometry.RicciFlow.DeTurck.isotropicSymbol
                     (E := E)
                     (fun x : M => TangentSpace I x →ₗ[ℝ] TangentSpace I x →ₗ[ℝ] ℝ)
-                    (DifferentialGeometry.PDE.DeTurck.deTurckSymbolCoeff (I := I) g₀) x ξ t)
+                    (DifferentialGeometry.RicciFlow.DeTurck.deTurckSymbolCoeff (I := I) g₀) x ξ t)
                   (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i)
                   (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x j)) := by
   refine ⟨?_, ?_⟩
@@ -386,31 +386,31 @@ theorem deTurckRicciRHS_chartSecondOrderPart_spec [I.Boundaryless]
         (deTurckRicciRHSChartSecondOrderPart (I := I) g₀) ∧
       IsPrincipalSymbolOfSecondOrderPart (I := I) g₀
         (deTurckRicciRHSChartSecondOrderPart (I := I) g₀)
-        (DifferentialGeometry.PDE.DeTurck.isotropicSymbol
+        (DifferentialGeometry.RicciFlow.DeTurck.isotropicSymbol
           (E := E)
           (fun x : M => TangentSpace I x →ₗ[ℝ] TangentSpace I x →ₗ[ℝ] ℝ)
-          (DifferentialGeometry.PDE.DeTurck.deTurckSymbolCoeff (I := I) g₀)) := by
+          (DifferentialGeometry.RicciFlow.DeTurck.deTurckSymbolCoeff (I := I) g₀)) := by
   obtain ⟨hlin, hreadoff⟩ := deTurckRicciRHS_chartLinearization_and_readoff (I := I) g₀ g_bg
   refine ⟨hlin, ?_⟩
   intro x ξ hξ t ht
   refine ⟨hreadoff x ξ hξ t, ?_, metricCovectorNormSq_pos (I := I) g₀ x hξ⟩
-  rw [DifferentialGeometry.PDE.DeTurck.isotropicSymbol_apply_apply,
-    DifferentialGeometry.PDE.DeTurck.deTurckSymbolCoeff_apply]
+  rw [DifferentialGeometry.RicciFlow.DeTurck.isotropicSymbol_apply_apply,
+    DifferentialGeometry.RicciFlow.DeTurck.deTurckSymbolCoeff_apply]
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
 theorem deTurckRicciRHS_principal_symbol_equals_deTurckSymbol
     (g₀ : SmoothRiemannianMetric I M) (x : M) (ξ : E)
     (t : TangentSpace I x →ₗ[ℝ] TangentSpace I x →ₗ[ℝ] ℝ)
     (ht : ∀ v w, t v w = t w v) :
-    DifferentialGeometry.PDE.DeTurck.isotropicSymbol
+    DifferentialGeometry.RicciFlow.DeTurck.isotropicSymbol
         (E := E)
         (fun x : M => TangentSpace I x →ₗ[ℝ] TangentSpace I x →ₗ[ℝ] ℝ)
-        (DifferentialGeometry.PDE.DeTurck.deTurckSymbolCoeff (I := I) g₀) x ξ t
-      = - DifferentialGeometry.PDE.DeTurck.deTurckSymbol (I := I) g₀ x ξ t := by
+        (DifferentialGeometry.RicciFlow.DeTurck.deTurckSymbolCoeff (I := I) g₀) x ξ t
+      = - DifferentialGeometry.RicciFlow.DeTurck.deTurckSymbol (I := I) g₀ x ξ t := by
   classical
-  rw [DifferentialGeometry.PDE.DeTurck.isotropicSymbol_apply_apply,
-    DifferentialGeometry.PDE.DeTurck.deTurckSymbolCoeff_apply]
-  rw [DifferentialGeometry.PDE.DeTurck.deTurckSymbol_apply_eq_smul_of_symm
+  rw [DifferentialGeometry.RicciFlow.DeTurck.isotropicSymbol_apply_apply,
+    DifferentialGeometry.RicciFlow.DeTurck.deTurckSymbolCoeff_apply]
+  rw [DifferentialGeometry.RicciFlow.DeTurck.deTurckSymbol_apply_eq_smul_of_symm
     (I := I) g₀ x ξ t ht]
   rw [neg_smul]
 
@@ -420,10 +420,10 @@ theorem deTurckRicciRHS_hasPrincipalSymbol_at_self [I.Boundaryless]
     (g₀ g_bg : SmoothRiemannianMetric I M) :
     HasPrincipalSymbol (I := I)
       (deTurckRicciRHS (I := I) g_bg) g₀
-      (DifferentialGeometry.PDE.DeTurck.isotropicSymbol
+      (DifferentialGeometry.RicciFlow.DeTurck.isotropicSymbol
         (E := E)
         (fun x : M => TangentSpace I x →ₗ[ℝ] TangentSpace I x →ₗ[ℝ] ℝ)
-        (DifferentialGeometry.PDE.DeTurck.deTurckSymbolCoeff (I := I) g₀)) :=
+        (DifferentialGeometry.RicciFlow.DeTurck.deTurckSymbolCoeff (I := I) g₀)) :=
   ⟨deTurckRicciRHSChartSecondOrderPart (I := I) g₀,
     (deTurckRicciRHS_chartSecondOrderPart_spec (I := I) g₀ g_bg).1,
     (deTurckRicciRHS_chartSecondOrderPart_spec (I := I) g₀ g_bg).2⟩
@@ -432,12 +432,12 @@ omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
 theorem deTurckRicciRHS_isStrictlyParabolic_at_self [I.Boundaryless]
     (g₀ g_bg : SmoothRiemannianMetric I M) :
-    IsStrictlyParabolicMetricRHS (I := I)
+    QuasiLinear.IsStrictlyParabolicMetricRHS (I := I)
       (deTurckRicciRHS (I := I) g_bg) g₀ :=
-  ⟨DifferentialGeometry.PDE.DeTurck.isotropicSymbol
+  ⟨DifferentialGeometry.RicciFlow.DeTurck.isotropicSymbol
       (E := E)
       (fun x : M => TangentSpace I x →ₗ[ℝ] TangentSpace I x →ₗ[ℝ] ℝ)
-      (DifferentialGeometry.PDE.DeTurck.deTurckSymbolCoeff (I := I) g₀),
+      (DifferentialGeometry.RicciFlow.DeTurck.deTurckSymbolCoeff (I := I) g₀),
     deTurckRicciRHS_hasPrincipalSymbol_at_self g₀ g_bg⟩
 
 end DifferentialGeometry.Analysis.Parabolic

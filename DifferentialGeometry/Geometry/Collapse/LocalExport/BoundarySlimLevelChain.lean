@@ -2,25 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimLevelInput
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleLevelChain
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesStageSubmersionSlim
 
-/-!
-# O-WF G3b: the whole adjusted slim level of the boundary chain is a standard `S²` or `T²`
-
-Closed twins: `Gaf02Chain.gaf07_slim_gauge_GAFC`, `gaf07_slim_level_standard_GAFC`
-(`Fibration/ActualStageChainGaf07FibreTypes.lean`). On the boundary chain `C`, slim chart `j`,
-`ℓ = 10⁵Δ`, `Y_j = {q ∈ B(j, 10⁶Δρ_j) | |η_j q| < 5ℓ}` (`slimY_OWF`), `g_j = κ_j ∘ f₂ ∘ val`:
-
-* the value clause `|g_j − η_j| < 1/800` (`slim_final_value_close_OWF`; `κ_j(F_∂) = η_j` on the
-  plateau, `‖E − F_∂‖ < c₂ρ`, `ρ ≤ 5ρ_j/4`), the derivative clause `|Dg_j − Dη_j| ≤ Hν`
-  (`slim_final_deriv_close_OWF`, `ν q u = ρ_j⁻¹√ĝ(u, u)`), LFR20.1's right inverse of gauge
-  `≤ 4/3` (`slim_right_inverse_OWF`), the compact slab;
-* **`slim_level_standard_OWF`**: for `K ≥ 5` and `|a| < 4ℓ`, EITHER every whole adjusted level
-  `{q ∈ Y_j | g_j q = a}` is the image of a smooth embedding of the standard `ClosureSphere`, OR
-  every one of the standard `Torus` (FC34a `exists_embedding_adjusted_level_BAUGD` from the
-  standard original levels `SlimCentreOn.standard_level_embedding_OWF`).
-
-Register premises: `c₂ < 1/1000`, `K ≥ 5` (`Δ ≥ 1` is in `C.std`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -28,9 +9,9 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped ENNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -56,12 +37,10 @@ namespace BoundarySupplyCore
 variable (S : BoundarySupplyCore K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
   ζ Λz W g δn n B oM)
 
-/-- GAF07's original slim domain on `W°`: `Y_j = {q ∈ B(j, 10⁶Δρ_j) | |η_j q| < 5·10⁵Δ}`. -/
 def slimY_OWF (j : S.SlimIdx_BAUGD) : Set (W.pieceInterior ⊤) :=
   letI := inducedMetricSpace S.completion.metric
   {q | dist q j.1 < 1000000 * Δ * S.rho j.1 ∧ |S.slimEta_BIF j.1 q| < 5 * (10 ^ 5 * Δ)}
 
-/-- `Y_j` is open. -/
 theorem isOpen_slimY_OWF (j : S.SlimIdx_BAUGD) : IsOpen (S.slimY_OWF j) := by
   let _ := inducedMetricSpace S.completion.metric
   let _ := S.completion.complete
@@ -84,21 +63,17 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
   (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-/-- The adjusted slim coordinate `g_j = κ_j ∘ f₂ ∘ val` is smooth on `W°`. -/
 theorem slim_adjusted_contMDiff_OWF (j : S.SlimIdx_BAUGD) :
     ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞
       (fun q : W.pieceInterior ⊤ => S.slimKappa_BBP j (C.toChain.stageMap 2 q.val)) :=
   ((S.slimKappa_BBP j).comp ((actualSlotsV2_BAUGD S).stageProj 2)).contDiff.comp_contMDiff
     ((C.stage_smooth_BAUGD 3).comp (isLocalDiffeomorph_pieceInterior_val W ⊤).contMDiff)
 
-/-- `κ_j ∘ f₂ = κ_j ∘ E` (`κ_j ∘ π₂ = κ_j`). -/
 theorem slimKappa_stageMap_two_OWF (j : S.SlimIdx_BAUGD) (p : W.Carrier) :
     S.slimKappa_BBP j (C.toChain.stageMap 2 p) =
       S.slimKappa_BBP j (C.toChain.stage (2 : Fin 3).succ p) :=
   slimKappa_stageProj_BBP j _
 
-/-- **The slim value clause** (closed `gaf07_slim_coordinate_G47`): on the plateau,
-`|κ_j(f₂ q) − η_j q| < 1/800`. -/
 theorem slim_final_value_close_OWF (hc : c 2 < 1 / 1000) (j : S.SlimIdx_BAUGD)
     {q : W.pieceInterior ⊤}
     (hq : letI := inducedMetricSpace S.completion.metric; dist q j.1 < 1000000 * Δ * S.rho j.1)
@@ -137,8 +112,6 @@ theorem slim_final_value_close_OWF (hc : c 2 < 1 / 1000) (j : S.SlimIdx_BAUGD)
   rw [h55] at h54
   linarith
 
-/-- **The slim derivative clause** (closed `gaf07_slim_derivative_GAFC`): ONE `0 ≤ H < 1/1000` with
-`|Dg_j(u) − Dη_j(u)| ≤ H ρ_j⁻¹ |u|_ĝ` on every slim plateau. -/
 theorem slim_final_deriv_close_OWF (hc : c 2 < 1 / 1000) :
     ∃ H : ℝ, 0 ≤ H ∧ H < 1 / 1000 ∧ ∀ (j : S.SlimIdx_BAUGD) {q : W.pieceInterior ⊤},
       (letI := inducedMetricSpace S.completion.metric; dist q j.1 < 1000000 * Δ * S.rho j.1) →

@@ -3,48 +3,20 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusMa
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.NormalizeTerminalSplit
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPantsGeometryFinal
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveMergeLedger
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeSeifertNormalizationOrientedLoop
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeTerminalBlocksEndpoint
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeSeifertNormalizationInitial
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeSeifertNormalizationOrientedLoop
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeTerminalBlocksEndpoint
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeSeifertNormalizationInitial
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTerminalCoverEuler
-import
-  DifferentialGeometry.Topology.ThreeManifold.Geometrization.PrimeGeometricDecompositionWithTori
-
-/-!
-# Endgame of chapter 6: the two geometric admissions modulo their open inputs
-
-Lane W6. The two chapter-6 admissions of `GraphManifold/Refinement.lean`, with every input that is
-a theorem discharged and the open ones taken with their interface types.
-
-* (S⁺) holds unconditionally (`seifertRefinement_unconditional`): K07's refinement from P1
-  (`Wiring.elementarizeOnSubCollar`), the split move from the capped surgery with the proved ledger
-  item N4 (`exists_sideData_proved`) and the terminal move `moveTerminal'`.
-* (a) `exists_geometric_decomposition_of_prime_rawGraphPresentation_of_closedTriangle hC` has the
-  statement of `exists_geometric_decomposition_of_prime_rawGraphPresentation` after `hC`: K07 with
-  (S⁺), `hC` and X30's union geometry `goodBlockUnionGeometry_unconditional` on A5's
-  `filledPantsBlockGeometry`.
-* (b) `exists_prime_geometric_decomposition_of_pieceProfile_of_inputs hC hMS` is BE's mixed
-  endpoint with `mx_moves`, `orientedSingleSphere`, X57's `relativeTerminal_to_blockPresentation`,
-  `initialMixedStage`, `closedTriangle_fibre_nontrivial` and `filledPantsBlockGeometry`. Its pieces
-  are given by `PieceProfile`, the constructor-by-constructor mirror of the frozen
-  `HyperbolicOrGraph`, so that this module does not import `GraphManifold/Refinement`; the frozen
-  statement itself follows by converting the pieces constructor by constructor.
-
-The open inputs are `hC : ClosedTriangleBlockGeometry` (closed three-cone blocks) and
-`hMS : MixedSplit` (the mixed split move).
--/
+import DifferentialGeometry.Topology.ThreeManifold.Geometrization.PrimeGeometricDecompositionWithTori
 
 set_option autoImplicit false
 
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Topology GC.Seifert
-open GC.Seifert.RelativeNormalization
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 theorem seifertRefinement_unconditional : SeifertRefinement.{u} :=
   seifertRefinement_of_elementarizeClosed_of_split_of_terminal
@@ -53,9 +25,9 @@ theorem seifertRefinement_unconditional : SeifertRefinement.{u} :=
       fun _ E _ _ h hlin _ hT _ K a => E.exists_sideData_proved h hlin hT K a))
     moveTerminal'
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert
 
-namespace GC.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 theorem exists_geometric_decomposition_of_prime_rawGraphPresentation_of_closedTriangle
     (hC : ClosedTriangleBlockGeometry.{u})
@@ -77,4 +49,4 @@ theorem exists_prime_geometric_decomposition_of_pieceProfile_of_inputs
     relativeTerminal_to_blockPresentation initialMixedStage closedTriangle_fibre_nontrivial hC
     filledPantsBlockGeometry M D incompressible pieces
 
-end GC.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

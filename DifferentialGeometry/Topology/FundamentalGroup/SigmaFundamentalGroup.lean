@@ -1,8 +1,9 @@
 import DifferentialGeometry.Topology.FundamentalGroup.Sigma
+
 set_option autoImplicit false
 noncomputable section
 open Set
-namespace GC.Topology
+namespace DifferentialGeometry.Topology
 universe u v
 
 theorem surjective_fundamentalGroup_sigmaMk {ι : Type u} (X : ι → Type v)
@@ -51,4 +52,4 @@ def fundamentalGroupSigmaEquiv {ι : Type u} (X : ι → Type v)
     ⟨DifferentialGeometry.Topology.injective_fundamentalGroup_sigmaMk X i x₀,
       surjective_fundamentalGroup_sigmaMk X i x₀⟩
 
-end GC.Topology
+end DifferentialGeometry.Topology

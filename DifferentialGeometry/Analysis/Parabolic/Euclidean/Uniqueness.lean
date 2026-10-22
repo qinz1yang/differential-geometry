@@ -33,7 +33,6 @@ theorem norm_sq_parabolic_le_of_residual_bound
   have ha' := mul_le_mul_of_nonneg_right ha (sq_nonneg ‖deriv (fun y => u y t) x‖)
   nlinarith [sq_nonneg ‖deriv (fun y => u y t) x‖]
 
-
 theorem periodic_eq_zero_of_parabolic_residual_bound
     {u : ℝ → ℝ → E} {a : ℝ → ℝ → ℝ} {δ L s v : ℝ}
     (hsv : s < v) (hδ : 0 < δ)
@@ -251,6 +250,5 @@ theorem affine_periodic_eq_id_of_homogeneous_parabolic_equation
       (fun x => by simpa only [smul_eq_mul, mul_one, add_zero] using hinit x) hx ht ha
 
 end Normed
-
 
 end DifferentialGeometry.Analysis.Parabolic

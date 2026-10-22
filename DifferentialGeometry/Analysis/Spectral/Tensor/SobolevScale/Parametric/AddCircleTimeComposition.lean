@@ -165,7 +165,6 @@ theorem exists_scalarHs_time_composition_on_closedBall
         rw [Set.projIcc_of_mem hR.le ht]
     | some i => rfl
 
-
 theorem exists_vectorHs_time_composition_on_closedBall
     {κ : Type*} [Fintype κ]
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (k : ℕ)
@@ -231,7 +230,6 @@ theorem exists_vectorHs_time_composition_on_closedBall
       ((Metric.closedBall_subset_closedBall (hRle none)) hu)
   · intro t ht u x j
     exact hEval (some j) t ⟨ht.1, ht.2.trans (hRle (some j))⟩ (incl (some j) u) x
-
 
 private theorem timeClosedBallRestriction_lipschitz
     {E Z : Type*} [PseudoMetricSpace E] [PseudoMetricSpace Z]
@@ -303,7 +301,6 @@ theorem exists_scalar_vectorHs_time_composition_on_closedBall
   · intro t ht u x j
     exact hBeval t ⟨ht.1, ht.2.trans (min_le_right r s)⟩ (inclB u) x j
 
-
 def scalarHsTimeCoordinate
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (σ : ℝ) :
     ℝ × PiLp 2 (fun _ : ι => TensorHs g 0 0 σ) →L[ℝ]
@@ -347,6 +344,5 @@ theorem tensorHsInclusion_scalarHsTimeCoordinate_eq
     rw [map_smul, tensorHsInclusion_ccTensorToHs]
     rfl
   | some i => rfl
-
 
 end AddCircle

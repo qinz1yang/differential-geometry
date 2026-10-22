@@ -3,23 +3,13 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.A12SuppliesNon
 
 set_option autoImplicit false
 
-/-!
-# O-CH11-ASM (G4 consumer)：观察层参数前提的非空真
-
-常值链 `p n := sampleParameters_C11S`（δ = 1/(2(t+1))，ρ = 1/(t+1)）同时满足 G4 主定理
-`exists_surgery_with_decaying_accuracy_of_P6_obs_C11A` 的六个参数级前提
-`hstatic / hcompat / hδanti / hρanti / hδsmall / hscale`——这些前提彼此相容、不空真。
-flow 级前提（`hwin / hobs / hlev`、S8）没有平凡 flow 可实例化（同 SKEL G3 的说明）。
--/
-
 noncomputable section
 
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open Set
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-/-- 常值样本链满足 G4 的六个参数级前提。 -/
 theorem sampleChain_obs_params_C11A :
     let p : ℕ → CutoffParameters := fun _ => sampleParameters_C11S
     (∀ n, (p n).fixed = (p 0).fixed ∧ (p n).modelRadius = (p 0).modelRadius ∧
@@ -53,4 +43,4 @@ theorem sampleChain_obs_params_C11A :
     apply one_div_lt_one_div_of_lt (by positivity)
     nlinarith only [hu, hu1, sq_nonneg u, mul_pos hu1 hu1]
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

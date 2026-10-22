@@ -3,42 +3,27 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6R4SlotEngTH
 
 set_option autoImplicit false
 
-/-!
-# TRSHNOT G3a：R4 driver gate 的 TH 孪生——hnot 于 R4 中心内付（后缀 `_TH`）
-
-`hTR_of_driver_gate_TJ`（P6TRsJ10SupplyTJ，TRSJ10 G1）逐字复制，只动三处：
-(1) 陈述里去掉前提 `R4HnotC_TJ F ε C1 C2 Ctime →`（及其两行注释）；
-(2) intro 去掉 `hnotC`；
-(3) 槽 producer `r4Slot_of_engine_TJ … hnotC` 换成 G2 `r4Slot_of_engine_TH …`（hnot 在其内由 G1 核
-    `r4HnotC_core_TH` 供给）。
-其余约 330 行证明体逐字（hK / hpinch / hseed / hbcadC / hkappaC / 收尾、`Θe` 并入 hG1 阈值序列）。
-残余相对 TJ：只剩 `hsepWK`（带 hceil，同 MTR / TJ 驱动，由桥 `conj1_of_recent_ceil_HTP` 付）。
-无新顶层 binder。生成器 build-logs/scratch/O-CH11-TRSHNOT/gen/g3.py。
--/
-
 noncomputable section
 
 open Set Filter Function Manifold
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open ObservedHistory (DepthExtendable)
+open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (DepthExtendable)
 
-/-- **R4 driver gate，TH 孪生（`_TH`，PROVISIONAL[hsepWK（带 hceil）]）**：
-`hTR_of_driver_gate_TJ` 去掉 `R4HnotC_TJ` 前提（hnot 于 R4 中心由 G1 核在 `r4Slot_of_engine_TH` 内付）。 -/
 theorem hTR_of_driver_gate_TH :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
-    ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} (F : GC.Interface.RawSurgery P g)
+    ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
       {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {pF : CutoffParameters}
       (records : ∀ n (e : Fin (F.tower.history n).eventCount),
         GeometricCutoffRecord (F.tower.history n).toHistory e pF),
@@ -46,7 +31,6 @@ theorem hTR_of_driver_gate_TH :
       pF.modelAccuracy ≤ ε₀ → 2 ≤ pF.modelOrder →
       StandardCap.transitionEnd + 10 < pF.modelRadius →
       0 < ε → ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} →
-      -- HCEILT 环境（R4 中心 kernel 内付 hK）：SCRS⁺ 投影 / FRESH / 数值
       ε ≤ coneAccuracy → 0 ≤ C2 →
       ∀ (q : CutoffParameters), AntitoneOn q.neckRadius (Ici 0) → Tendsto q.delta atTop (𝓝 0) →
       ∀ (recQ : ∀ n (e : Fin (F.tower.history n).eventCount),
@@ -62,13 +46,12 @@ theorem hTR_of_driver_gate_TH :
             GeometricCutoffRecord (F.tower.history n).toHistory i p,
           (∀ i hi b, ((records' i hi).static b).hasCanonicalWindow) ∧
           ∀ i hi b, ((records' i hi).static b).neck.scale = ((recQ n i).static b).neck.scale) →
-      GC.LongTime.Ch11.TimeDerivativeSupply_C11E F q.neckRadius Ctime →
+      DifferentialGeometry.RicciFlow.LongTime.TimeDerivativeSupply_C11E F q.neckRadius Ctime →
       (∀ Aseed : ℝ, 1 < Aseed → ∃ κ : ℝ, 0 < κ ∧ ∃ Tf : ℝ,
         ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k) (k : ℕ),
           KappaSeedWindowFwd_C11PK
             (fun w => q.neckRadius (4 * (c k * w) / 3) / Real.sqrt (c k)) (Aseed + 7) κ
             (Tf / c k) ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory) →
-      -- hsepWK（塔帧 (SEP-ρ)，owner HNOT-LOCALDT）
       (
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
@@ -77,7 +60,7 @@ theorem hTR_of_driver_gate_TH :
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
@@ -118,7 +101,7 @@ theorem hTR_of_driver_gate_TH :
             (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
           ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
             (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-            (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+            (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
             (∀ k, ENNReal.ofReal (Aseed⁻¹ * 1 ^ 3) ≤
               riemannianVolumeMeasure ThreeModel ((Kh k).stageAt (Tn k)).Carrier
                 ((Kh k).stageMetric ((Kh k).activeStage (Tn k)) (Tn k))
@@ -172,7 +155,6 @@ theorem hTR_of_driver_gate_TH :
   refine ⟨min (min ε₁ ε₂) ε₃, lt_min (lt_min hε₁ hε₂) hε₃, ?_⟩
   intro P g F ε C1 C2 Ctime pF records hcanF hacc hord hrad hε hεX hεN hεcone hC20 q hanti hδq
     recQ hrecent hfine hTD hsupA hsepWK Aseed hA T r hT hr
-  -- recent 阈值（η_k = 1/(2(k+1))）、late recenter、HI、FRESH（HTP 逐字）
   choose Trec hTrec0 hTrec using fun k : ℕ =>
     hrecent (1 / (2 * ((k : ℝ) + 1)))
       (one_div_pos.mpr (mul_pos two_pos (Nat.cast_add_one_pos k)))
@@ -184,7 +166,6 @@ theorem hTR_of_driver_gate_TH :
     (fun n => ⟨pF, ⟨records n⟩⟩)
   obtain ⟨Θe, hslotE⟩ := r4Slot_of_engine_TH F hC20 q hanti hδq recQ hrecent hfine hTD hphi hpinK
   obtain ⟨κA, hκA, Tf, hsupK⟩ := hsupA Aseed hA
-  -- hbcadC producer（R4BCAD G1，R_c 泛型版）：Θb 并入 E2a′ 阈值序列
   obtain ⟨Θb, hΘb⟩ := hbcadC_R4center_Rc_R4B F hεcone hC20 q hanti hδq recQ hrecent hfine hTD hsupA
   by_contra hcon
   refine hG1 (ε := ε) (C1 := C1) (C2 := C2) (Ctime := Ctime) F records hcanF
@@ -202,7 +183,6 @@ theorem hTR_of_driver_gate_TH :
     hRdef hRpos hRr hL hsel hgood haS hTnS hroom hradii hceil i hi
   let K : ℕ → RetainedCoreHistory.{u} := fun n =>
     (F.tower.history (ind n)).rescale_P6N (c n) (hc n)
-  -- R4 中心标量 R_c（归一化序列），R/2 < R_c < 2R
   let Rc : ℕ → ℝ := centerScalar_R4J K t y'
   have hRc2 : ∀ n, Rc n < 2 * R n := hcmp
   have hRcl : ∀ n, R n / 2 < Rc n := hcmpL
@@ -226,18 +206,15 @@ theorem hTR_of_driver_gate_TH :
       rw [add_mul, one_mul, mul_comm (n : ℝ) 2]
       exact h2R n
     exact le_trans ((le_div_iff₀ two_pos).mpr h2) (hRcl n).le
-  -- hkappaC（R_c 归一化）⇐ R4KAP `hkappaC_R4frame_Rc_of_fresh_MTR`（FRESH κA，同一元组）
   have hhkappaC := hKap F records hcanF (hacc.trans (min_le_right _ _)) hord hrad hC20 q
     (lt_trans one_pos hA) ind c hc (fun k => hsupK ind c hc k) Tn pT hTc aSeed haT hclock hone hsm hvol
     hTn2 hnrS seedTrace σ y R hsT has L hRpos hRr hL hgood haS hTnS hgateP i hi hsepWK' pm t y' hat
     hts hy' hslab hclose hcompR Rc hRcl hRc2 hRcr
-  -- hbcadC（R_c 归一化）⇐ R4BCAD G1：Cc := 1（hclose σ − t ≤ 1/R），B := 1（hcompR +1/√R）
   have hhbcadC := hΘb Aseed hA ind c hc Tn pT hTc aSeed haT hclock hone hsm hvol hTn2 hnrS
     (fun k => ((le_max_right _ _).trans (le_max_left _ _)).trans (hΘ k)) seedTrace σ y R hsT has L
     hRpos hRr hL haS hroom
     hgateP hceil t y' hat hts Rc 1 1 zero_le_one zero_le_one hRcl hRc2 hRcr hradiic hclose hcompR
     hgood'
-  -- hanchor0 ⇐ SLICE-BCBD2 G5（comparable 常数 C := 1，相对 R_c），kernel 帧 (K, i, t, pm)
   have hact : ∀ n, (Kh n).activeStage (t n) = (i n).castSucc := fun n =>
     RetainedCoreHistory.activeStage_eq_castSucc_of_mem_P6FF (H := K n) (i n) (t n) (hslab n)
   have hRcK : ∀ n, 0 < ((Kh n).event (i n)).incoming.flow.scalar (t n) (pm n) := fun n => by
@@ -253,7 +230,6 @@ theorem hTR_of_driver_gate_TH :
     (j := i) (yG := pm) (fun n => (hslab n).1) (fun n => (hslab n).2) hy'
     (fun n => ((Kh n).event (i n)).incoming.flow.scalar (t n) (pm n)) hRcK (fun _ => rfl) Rc
     hRcpos one_pos (Filter.Eventually.of_forall fun n => (one_mul (Rc n)).symm.le) hhK
-  -- 窗（R 形 / R_c 形 / X := 2R_c 形）
   have hwin' : ∀ T' : ℝ, 0 < T' → ∀ᶠ n in atTop, (aSeed n : ℝ) ≤ t n - T' / R n := by
     intro T' hT'
     filter_upwards [haS (T' + 1) (add_pos_of_pos_of_nonneg hT' zero_le_one)] with n hn
@@ -294,7 +270,6 @@ theorem hTR_of_driver_gate_TH :
         (Real.sqrt_le_sqrt (hRcle n)))
     · rw [ENNReal.ofReal_of_nonpos (div_nonpos_of_nonpos_of_nonneg h (Real.sqrt_nonneg _))]
       exact bot_le
-  -- hwitC / hderivC：在 X := 2R_c 上调用（阈值 4X > 4R），再精确重标到 R_c（阈值 8R_c）
   obtain ⟨hwCX, hdCX⟩ := hW (eps := ε) (C1' := C1) (C2' := C2) (Ctime' := Ctime) K t y'
     (fun n => 2 * Rc n) (fun _ => 1) (fun n => L n - 2) Tn aSeed haT
     (fun n => (hts n).trans (hsT n)) hat pT seedTrace hhalf htime
@@ -342,7 +317,6 @@ theorem hTR_of_driver_gate_TH :
     hwinX
   have hwC := hwitC_half_MTR (Hs := Kh) (ts := t) (ys := y') hwCX
   have hdC := hderivC_half_MTR (Hs := Kh) (ts := t) (ys := y') hdCX
-  -- hseed ⇐ hsurvive（A = 2·1，小 T）+ hanchor0 + hkappaC（DRV-HI 法，R_c 归一化）
   obtain ⟨Qa, hQa2, hQaev⟩ := hanchor0 (2 * 1) (by norm_num)
   have hCst0 : (0 : ℝ) ≤ (Cst : ℝ) := NNReal.coe_nonneg Cst
   have hden : 0 < 4 * (Cst : ℝ) * Qa + 1 := by
@@ -377,7 +351,6 @@ theorem hTR_of_driver_gate_TH :
     (hRcpos n) hK1 hr₀pos hr₀1 hr₀T hr₀K hn
   have hhseed := ObservedHistory.hseed_of_tracedKappa_smallT_DH hRcpos
     (fun _ : ℕ => (1 : ℝ) / 200) hradiic hT0pos hkap1 hr₀pos hctrl
-  -- hpinch ⇐ HI（同一 phi；v ∈ [t − T/R_c, t] ⊂ event slab ∩ Ici ½）
   have hhpinch : ∀ D T' : ℝ, 0 < D → 0 < T' → ∀ᶠ n in atTop,
       ∀ x ∈ riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage (t n)) (t n)) (y' n)
           (D / Real.sqrt (Rc n)),
@@ -404,9 +377,4 @@ theorem hTR_of_driver_gate_TH :
   exact false_of_depthExtendable_Rc_MTR hσd hr hT hRpos hRcpos hRc2 (hDE (2 * T) (mul_pos two_pos hT))
     hbadTR
 
-/-- consumer：TH 驱动与 MTR 同一驱动常数 `ε₀ > 0` 形（桥 `hTRs_of_res_gate_TH` 的调用点）。 -/
-example : ∃ ε₀ : ℝ, 0 < ε₀ := by
-  obtain ⟨ε₀, hε₀, -⟩ := hTR_of_driver_gate_TH.{0}
-  exact ⟨ε₀, hε₀⟩
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

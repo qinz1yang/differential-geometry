@@ -6,14 +6,12 @@ import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 import Mathlib.MeasureTheory.Measure.Typeclasses.NullSingletonClass
 
-
-
 noncomputable section
 open Bundle Manifold Set MeasureTheory Filter intervalIntegral
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+namespace DifferentialGeometry.RicciFlow.Extinction.Families
 open CurveShortening
 
 variable {g' g phi : ℝ → ℝ} {a b : ℝ}
@@ -203,7 +201,6 @@ private theorem upperDini_of_increments {f : ℝ → ℝ} {x b L : ℝ} (hxb : x
   rw [heq]
   linarith
 
-
 private theorem upperDini_of_increment_bound {f : ℝ → ℝ} {a b x Cup : ℝ}
     (hx : x ∈ Ico a b)
     (hup : ∀ s ∈ Icc a b, ∀ t ∈ Icc s b, f t - f s ≤ Cup * (t - s)) :
@@ -390,4 +387,4 @@ theorem rfs_width_gap_comparison (B : RicciBackground (I := I) (M := Q) D a b)
   rw [hleft, ← mul_assoc] at hscaled
   simpa only [add_comm] using (sub_le_iff_le_add.mp (hscaled.trans hcost))
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+end DifferentialGeometry.RicciFlow.Extinction.Families

@@ -4,9 +4,9 @@ set_option autoImplicit false
 noncomputable section
 open Set Function
 open scoped Manifold ContDiff Topology
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-open GC.Endpoint GC.GraphManifold DifferentialGeometry DifferentialGeometry.Topology
+open DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry DifferentialGeometry.Topology
   DifferentialGeometry.Geometry.Hyperbolic
 
 universe u v
@@ -16,16 +16,13 @@ section Family
 variable {M : Type u} [TopologicalSpace M] {I : Type v}
   {H : I → FiniteVolumeHyperbolicModel.{u}}
 
-/-- Index of all boundary tori of a finite family of truncations. -/
 abbrev TorusIdx_LTP1 (T : ∀ i, HyperbolicTruncation (H i)) : Type v := Σ i : I, Fin (T i).count
 
-/-- The part of `M` outside the images of the truncation cores. -/
 def familyRegion_LTP1 (T : ∀ i, HyperbolicTruncation (H i)) (f : ∀ i, (H i).Carrier → M) : Set M :=
   (⋃ i, f i '' ((T i).inclusion '' ((T i).core.interior : Set (T i).core.Carrier)))ᶜ
 
 variable (T : ∀ i, HyperbolicTruncation (H i)) (D : ∀ i, Set (H i).Carrier)
 
-/-- Uniform scale: the bicollars restricted to `|s| < c` stay in the domains `D i`. -/
 theorem exists_uniform_scale_LTP1 [Finite I] (hDo : ∀ i, IsOpen (D i))
     (hr : ∀ i, range (T i).inclusion ⊆ D i) :
     ∃ c : ℝ, 0 < c ∧ c ≤ 1 ∧ ∀ (j : TorusIdx_LTP1 T) (z : Torus) (s : ℝ), |s| < c →
@@ -57,4 +54,4 @@ theorem exists_uniform_scale_LTP1 [Finite I] (hDo : ∀ i, IsOpen (D i))
 
 end Family
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

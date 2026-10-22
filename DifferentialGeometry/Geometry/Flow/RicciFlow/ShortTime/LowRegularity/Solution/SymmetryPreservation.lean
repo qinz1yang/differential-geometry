@@ -6,7 +6,7 @@ open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundl
 open scoped Manifold Topology ContDiff ENNReal NNReal BigOperators
   RealInnerProductSpace InnerProductSpace
 
-namespace DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Analysis.Parabolic
@@ -480,6 +480,6 @@ theorem duhamel_solution_symmetric_ae {a T : ℝ} (ha : (0 : ℝ) ≤ a) (h2 : (
           (0 : TensorHs (I := I) (M := M) g 0 2 (a + 2)) f t :=
   duhamel_symm_ae (I := I) (M := M) g ha h2 hT 0 f (map_zero _) hf
 
-end DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 end

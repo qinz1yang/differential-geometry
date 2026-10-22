@@ -1,7 +1,6 @@
 import DifferentialGeometry.Analysis.Integration.Lp.Bilinear
 import Mathlib.Analysis.Normed.Operator.Mul
 
-
 noncomputable section
 
 namespace MeasureTheory

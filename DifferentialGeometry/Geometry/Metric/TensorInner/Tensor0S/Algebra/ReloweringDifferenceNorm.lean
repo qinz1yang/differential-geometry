@@ -156,7 +156,6 @@ theorem reLowerDefSq_le (g₁ g₂ : SmoothRiemannianMetric I M) {s : ℕ}
   rw [hcongr, hprod, hH] at htr
   simpa [Nat.add_assoc, Nat.add_comm, Nat.add_left_comm] using htr
 
-
 end DifferentialGeometry.TensorMetric
 
 end

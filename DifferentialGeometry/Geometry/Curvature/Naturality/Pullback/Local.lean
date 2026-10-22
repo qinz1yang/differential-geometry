@@ -1,7 +1,7 @@
 import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.Basic
 import DifferentialGeometry.Geometry.Curvature.Naturality.OpenRestriction
-open DifferentialGeometry.Geometry.Curvature
 
+open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 

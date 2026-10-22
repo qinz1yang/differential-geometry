@@ -3,10 +3,9 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Hamilton.
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Index.Regularized
 import DifferentialGeometry.Bundle.Section
 
-
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle MeasureTheory Set
 open DifferentialGeometry.Geometry.Curvature
@@ -128,4 +127,4 @@ theorem lRegularizedIndex_trace_linear_cutoff_eq_hamilton
     mul_zero]
   linear_combination -hHamEq
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

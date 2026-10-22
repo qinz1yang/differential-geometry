@@ -1,26 +1,6 @@
 import DifferentialGeometry.Geometry.Operator.Hessian.Positivity
 import DifferentialGeometry.Topology.Ehresmann.SideBoundaryInterval
 
-/-!
-# S-MY-R6A：外审 Lemma R6 的光滑半边 R6a（`strictly_convex_container`；无 analytic）
-
-一般 smooth manifold `M`（model `𝓘(ℝ, E)`，`E` 有限维，`M` T2）、光滑 `ρ : M → ℝ`、`a > 0`、
-`IsCompact (closure {ρ < a})`、`hcvx`（`_HC2` 形：`{0 ≤ ρ < a}` 上 `dρ ≠ 0` 且**全** Hessian 正定）。
-
-* `isOpen_convexGood_R6A`：「`dρ ≠ 0 ∧ Hess ρ > 0`」是开条件（`x ↦ mfderiv ρ x` 的满射性开 +
-  `isOpen_hessFun_gt_mul_inner`）。**不**搬 ims03 `StrictLevelBarrier`：全 Hessian 正定直接是开条件。
-* `exists_convex_collar_R6A`：`{ρ = 0}` 紧（⊆ `closure {ρ < a}`）+ 开条件 ⇒ `∃ ε₀ > 0`，
-  「good」延伸到 `{−ε₀ < ρ < a}`。
-* `exists_convex_container_R6A`（G1 一般版）：紧 `S ⊆ {ρ < 0}` ⇒ `∃ b δ > 0`，`S ⊆ {ρ < −b−δ}`，
-  good 在 `{−b−δ ≤ ρ < a}` 上，`K := {ρ ≤ −b}` 紧、`K ⊆ {ρ < a}`、`frontier K ⊆ {ρ = −b}`。
-* `strictly_convex_container_R6A`：design 合同 `strictly_convex_container_MYD2`
-  （scratch `build-logs/scratch/O-MY-DESIGN/contracts/MYD2/R06to08.lean:59`）的**逐字**形：
-  `S` 再取预连通，`K` 取 `{ρ ≤ −b}` 含 `S` 的连通分量，`S ⊆ interior K`、`IsCompact K`、
-  `frontier K ⊆ {ρ = −b}`，整段水平层 `[−b−δ, −b]` 严格凸。
-
-不要求 `ρ`、`∂K` analytic（D-R-MY1-9）。
--/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -30,11 +10,8 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry
 
-/-! ## Part A：拓扑零件 -/
-
 section Topological
 
-/-- 紧集上取负值的连续函数有统一负上界。 -/
 theorem exists_neg_bound_of_isCompact_R6A {X : Type*} [TopologicalSpace X] {f : X → ℝ}
     (hf : Continuous f) {S : Set X} (hS : IsCompact S) (hneg : ∀ x ∈ S, f x < 0) :
     ∃ c : ℝ, c < 0 ∧ ∀ x ∈ S, f x ≤ c := by
@@ -45,8 +22,6 @@ theorem exists_neg_bound_of_isCompact_R6A {X : Type*} [TopologicalSpace X] {f : 
 
 variable {X : Type*} [TopologicalSpace X]
 
-/-- 闭集 `F` 里 `x₀` 的连通分量 `connectedComponentIn F x₀` 仍是闭集
-（闭包预连通且仍在 `F` 里）。 -/
 theorem isClosed_connectedComponentIn_R6A {F : Set X} (hF : IsClosed F) (x₀ : X) :
     IsClosed (connectedComponentIn F x₀) := by
   by_cases hx : x₀ ∈ F
@@ -59,8 +34,6 @@ theorem isClosed_connectedComponentIn_R6A {F : Set X} (hF : IsClosed F) (x₀ : 
   · rw [connectedComponentIn_eq_empty hx]
     exact isClosed_empty
 
-/-- 局部连通空间：`F ⊇ W`（`W` 开）里 `x₀` 的连通分量 `D` 与 `W` 的交落在 `interior D` 里
-（`y ∈ D ∩ W` 的 `W`-连通分量是开集，且含于 `y` 的 `F`-连通分量 `= D`）。 -/
 theorem inter_subset_interior_connectedComponentIn_R6A [LocallyConnectedSpace X] {F W : Set X}
     (hW : IsOpen W) (hWF : W ⊆ F) (x₀ : X) :
     connectedComponentIn F x₀ ∩ W ⊆ interior (connectedComponentIn F x₀) := by
@@ -71,7 +44,6 @@ theorem inter_subset_interior_connectedComponentIn_R6A [LocallyConnectedSpace X]
     exact connectedComponentIn_mono y hWF
   exact interior_maximal hsub hopen (mem_connectedComponentIn hyW)
 
-/-- 到 `ℝ` 的连续线性泛函满射 ⇔ 非零。 -/
 theorem surjective_iff_ne_zero_clm_R6A {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
     {L : V →L[ℝ] ℝ} : Function.Surjective L ↔ L ≠ 0 := by
   constructor
@@ -91,16 +63,11 @@ theorem surjective_iff_ne_zero_clm_R6A {V : Type*} [NormedAddCommGroup V] [Norme
 
 end Topological
 
-/-! ## Part B：「good」是开条件 + 向内延伸 -/
-
 section Convex
 
 variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M] [T2Space M]
 
-/-- 「`dρ ≠ 0` 且全 Hessian 正定」是开条件。`dρ ≠ 0` 即 `mfderiv ρ x` 满射
-（`DifferentialGeometry.Topology.Ehresmann.isOpen_setOf_surjective_mfderiv`）；Hessian 部分是
-`isOpen_hessFun_gt_mul_inner`（`c = 0`）。 -/
 theorem isOpen_convexGood_R6A (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {ρ : M → ℝ}
     (hρ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ ρ) :
     IsOpen {x : M | mfderiv 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ρ x ≠ 0 ∧
@@ -117,9 +84,6 @@ theorem isOpen_convexGood_R6A (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {ρ : 
   ext x
   simp only [Set.mem_ofPred_eq, mem_inter_iff, zero_mul, hsurj x]
 
-/-- 「good」向负侧延伸一小段：`N := {ρ ≤ 0} ∖ good` 闭且 `⊆ {ρ < a} ⊆ closure {ρ < a}`，故紧；
-`hcvx` 给 `N ⊆ {ρ < 0}`（`{ρ = 0}` 上 good），紧集上 `ρ ≤ c < 0`，取 `ε₀ := −c`：
-`∃ ε₀ > 0`，`{−ε₀ < ρ < a}` 上 `dρ ≠ 0` 且全 Hessian 正定。 -/
 theorem exists_convex_collar_R6A (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {ρ : M → ℝ}
     (hρ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ ρ) {a : ℝ} (ha : 0 < a)
     (hcpt : IsCompact (closure {x | ρ x < a}))
@@ -151,9 +115,6 @@ theorem exists_convex_collar_R6A (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {ρ
     have := hcN x hxN
     linarith
 
-/-- **G1（R6a 一般版）**：紧 `S ⊆ {ρ < 0}` ⇒ `∃ b δ > 0`：`S ⊆ {ρ < −b−δ}`；「good」
-（`dρ ≠ 0` 且全 Hessian 正定）在 `{−b−δ ≤ ρ < a}` 上；`K := {ρ ≤ −b}` 紧、`K ⊆ {ρ < a}`、
-`frontier K ⊆ {ρ = −b}`（且 `{ρ = −b}` 是正则水平集，由 good 给出）。 -/
 theorem exists_convex_container_R6A (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {ρ : M → ℝ}
     (hρ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ ρ) {a : ℝ} (ha : 0 < a)
     (hcpt : IsCompact (closure {x | ρ x < a}))
@@ -187,9 +148,6 @@ theorem exists_convex_container_R6A (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) 
     exact interior_maximal (fun y hy => le_of_lt hy)
       (isOpen_lt hρ.continuous continuous_const) hlt
 
-/-- **R6a（design 合同形）**：与 `strictly_convex_container_MYD2`（`R06to08.lean:59`）的结论
-逐字相同；`S` 取预连通紧集，`K` 取 `{ρ ≤ −b}` 里含 `S` 的连通分量
-`connectedComponentIn {ρ ≤ −b} x₀`（`x₀ ∈ S`）。 -/
 theorem strictly_convex_container_R6A (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {ρ : M → ℝ}
     (hρ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ ρ) {a : ℝ} (ha : 0 < a)
     (hcpt : IsCompact (closure {x | ρ x < a}))

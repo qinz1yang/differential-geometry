@@ -609,5 +609,4 @@ theorem exists_lp_mixed_weak_partial_trees_of_finite_sum
         exact hDtime φ hφ hφc hφs
       | succ k => exact hTtime k (by omega) φ hφ hφc hφs
 
-
 end DifferentialGeometry.Analysis.Sobolev.Euclidean

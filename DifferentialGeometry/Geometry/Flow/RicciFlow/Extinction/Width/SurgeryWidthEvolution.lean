@@ -15,7 +15,7 @@ universe u v
 open Bundle Manifold Set Filter MeasureTheory CategoryTheory
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+namespace DifferentialGeometry.RicciFlow.Extinction.Width
 
 open Surgery.Topology
 
@@ -152,7 +152,6 @@ def componentDiffeomorph (P : OrientedThreeStage.{u}) [ConnectedSpace P.Carrier]
     exact codRestr_contMDiffAt (V := P.componentOpen c)
       (f := id) (fun _ => Subsingleton.elim _ _) contMDiffAt_id
 
-
 theorem componentDiffeomorph_metric (P : OrientedThreeStage.{u}) [ConnectedSpace P.Carrier]
     (g : P.Metric) (c : ConnectedComponents P.Carrier)
     (x : (P.component c).Carrier) (v w : TangentSpace ThreeModel x) :
@@ -164,7 +163,6 @@ theorem componentDiffeomorph_metric (P : OrientedThreeStage.{u}) [ConnectedSpace
   have hw := mfderiv_subtype_val_apply (I := ThreeModel) (P.componentOpen c) x w
   exact congrArg₂ (fun a b : ThreeSpace =>
     (g.inner x.1 : ThreeSpace →L[ℝ] ThreeSpace →L[ℝ] ℝ) a b) hv hw
-
 
 theorem componentDiffeomorph_positive (P : OrientedThreeStage.{u}) [ConnectedSpace P.Carrier]
     (c : ConnectedComponents P.Carrier) :
@@ -355,7 +353,6 @@ def historyStageAt (H : ObservedHistory.{u}) (t : Icc (0 : ℝ) H.horizon) :
   (Finset.univ.filter (fun j => H.time j ≤ t.1)).max' (by
     refine ⟨0, Finset.mem_filter.mpr ⟨Finset.mem_univ _, ?_⟩⟩
     simpa only [H.time_zero] using t.2.1)
-
 
 def historyStageTime (H : ObservedHistory.{u}) (j : Fin (H.eventCount + 1)) :
     Icc (0 : ℝ) H.horizon :=
@@ -889,4 +886,4 @@ theorem rfs_initial_width_data (P : OrientedThreeStage.{u})
       d.map.toHomeomorph (initialIdentification_riemannianEDist_eq P g₀ H d)
       (initialIdentification_fundamentalClass P g₀ H d) parameters cutoff terminal
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+end DifferentialGeometry.RicciFlow.Extinction.Width

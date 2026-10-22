@@ -2,10 +2,9 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Regu
 import DifferentialGeometry.Geometry.Operator.Laplacian.LocalOrthonormalTrace
 import DifferentialGeometry.Geometry.Operator.GradientTouchingSupport
 
-
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Filter Set
 open DifferentialGeometry.Geometry.Curvature
@@ -74,4 +73,4 @@ theorem exists_curvatureNormalizedSolution_redLength_upper_support_laplacian_lt
   rw [← hgradEq] at htrace
   exact htrace
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

@@ -1,34 +1,23 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SeedsKL84Sub86RmBoundSlice_O22
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceDistortionThreshold
 
-/-!
-# CH12-S141, group 1: pointwise-in-time scalar bound on a ball of the slice history from the gradient estimate
-
-`ball_scalar_le_four_S141`: at every time `v` of the slice history, if `scalar(y) ≤ N`, `(neckRadius v ^ 2)⁻¹ ≤ N` and
-`C2 · r · √N ≤ 1/4` then `scalar ≤ 4 N` on the `r`-ball about `y` (spatial gradient bound `Hp.canonical … W.gradient`,
-bridged to `s.history.stageMetric` as in `slice_history_region_O16`; then the flow-level
-`scalar_le_four_mul_of_gradient_bound` on the active slab).  No events, no barrier, no first exit (finding F-S141-1).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+  DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
   DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
   DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.PDE.RicciFlow.Perelman DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff ENNReal NNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ}
 
-/-- The bridge `postStage/postMetric ↔ s.history` at an arbitrary stage index `j` with `activeStage v = j`
-(the proof of `slice_history_region_O16`). -/
 theorem slice_post_bridge_S141 (s : RegularSlice F.observation) (v : Icc (0 : ℝ) s.history.horizon)
     (j : Fin (s.history.eventCount + 1)) (hj : s.history.activeStage v = j) :
     postStage F.observation v = s.history.stage j ∧
@@ -57,7 +46,6 @@ theorem slice_post_bridge_S141 (s : RegularSlice F.observation) (v : Icc (0 : �
   subst hj
   exact ⟨hst', hm'⟩
 
-/-- **G1 (`ball_scalar_le_four_S141`).** -/
 theorem ball_scalar_le_four_S141 (Hp : AnalyticSurgeryProfile F δ) (s : RegularSlice F.observation)
     (v : Icc (0 : ℝ) s.history.horizon) {N r : ℝ} (hN : 0 < N)
     (hq : (Hp.parameters.neckRadius v ^ 2)⁻¹ ≤ N) (hr : Hp.C2 * r * Real.sqrt N ≤ 1 / 4)
@@ -123,4 +111,4 @@ theorem ball_scalar_le_four_S141 (Hp : AnalyticSurgeryProfile F δ) (s : Regular
         (fun w hw u => hk w hw u) hN hy hq hr hx'
   exact main _ y (key _ rfl) hy
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

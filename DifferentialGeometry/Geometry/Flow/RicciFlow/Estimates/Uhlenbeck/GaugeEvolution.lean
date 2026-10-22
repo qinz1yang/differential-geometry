@@ -13,7 +13,7 @@ open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
 open scoped Bundle Manifold ContDiff RealInnerProductSpace
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 section
 
@@ -329,4 +329,4 @@ theorem exists_uhlenbeck_isometries_gauge_covariance
                       (exteriorPower.mapLinearIsometryEquiv 2 (φ x)).toContinuousLinearEquiv.toContinuousLinearMap))) := by
   exact exists_uhlenbeck_isometries_gauge hJ ht₀ g hg hflow h k ι₀ κ₀ hι₀ hκ₀ h₀ k₀
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

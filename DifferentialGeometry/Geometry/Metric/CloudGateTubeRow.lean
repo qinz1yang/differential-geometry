@@ -1,24 +1,6 @@
 import DifferentialGeometry.Geometry.Metric.CloudGateApplications
 import DifferentialGeometry.Geometry.Metric.UniformCutoffConsumer
 
-/-!
-# CFS19: threshold gates, fixed-data support stability and the projection tube
-
-Blueprint `master207B.tex`, CFS19 (`prop:fibration-cutoff-gate-stability`, lines 3053–3116).
-The first clause (a fixed-data tolerance `κ > 0`: `|f − F| ≤ κρ` keeps `f(M)` in `O` and
-`f(p) ∈ supp_O ψ ⇒ p ∈ A`) is X80's `exists_fixedData_gate_support_tolerance`, stated there for
-functions on the subtype `O`. This module states the row for `ψ, G : H → ℝ` with the RELATIVE
-closed support `closure (support ψ ∩ O) ∩ O`, and proves the second clause: if the original cloud
-over `A` satisfies CFS16 (full marker at every point of `A`, scale comparability at every
-preimage with a positive marker, a selected preimage of every centre) and `κ ≤ 3σ/10`, then
-`f(M) ∩ supp_O ψ ⊆ π⁻¹ N_r(S)` with `S = π F(A)`, `r = σ ρ(sel ·)`
-(`cfsProjectedTube`), and CFS18 supplies the smooth adjustment on an open neighbourhood of `f(M)`.
-
-* `mem_tsupport_comp_val_iff`: the relative closed support is the closed support of the
-  restriction to the subtype `O`.
-* `cfs19_row`: both clauses and the CFS18 neighbourhood.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -26,21 +8,14 @@ noncomputable section
 open Set Metric Function
 open scoped ContDiff
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
-/-- The relative closed support `closure (support ψ ∩ O)` at a point of `O` is the closed support of
-`ψ` restricted to the subtype `O`. -/
 theorem mem_tsupport_comp_val_iff {H : Type*} [TopologicalSpace H] {O : Set H} {ψ : H → ℝ}
     {z : H} (hz : z ∈ O) :
     (⟨z, hz⟩ : O) ∈ tsupport (ψ ∘ Subtype.val) ↔ z ∈ closure (support ψ ∩ O) := by
   rw [tsupport, closure_subtype, support_comp_eq_preimage, Subtype.image_preimage_coe,
     inter_comm]
 
-/-- CFS19 (`prop:fibration-cutoff-gate-stability`): a fixed-data tolerance `κ ≤ 3σ/10` such that
-every `f` with `|f − F| ≤ κρ` maps into `O`, has its relative closed support of `ψ` only over the
-original core `A`, there in the CFS16 half-tube of the original centre, so
-`f(M) ∩ supp_O ψ ⊆ π⁻¹ N_r(S)`; and CFS18 gives the smooth adjustment by any field `k` smooth on
-`O ∩ π⁻¹ N_r(S)` on an open neighbourhood of `f(M)`. -/
 theorem cfs19_row {M H Hq I : Type*} [TopologicalSpace M] [CompactSpace M]
     [NormedAddCommGroup H] [NormedSpace ℝ H] [NormedAddCommGroup Hq] [NormedSpace ℝ Hq]
     (O : Set H) (hO : IsOpen O) (F : M → H) (hFO : ∀ p, F p ∈ O) (hF : Continuous F)
@@ -103,4 +78,4 @@ theorem cfs19_row {M H Hq I : Type*} [TopologicalSpace M] [CompactSpace M]
       (isOpen_cfsProjectedTube π F A _) hKO hψ hk htube
   exact ⟨V, hV, hKV, hVO, hVsupp, hsmooth, hzero⟩
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

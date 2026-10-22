@@ -2,21 +2,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegio
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryPartition
 import DifferentialGeometry.Geometry.Curvature.Bounds.ScalarNorm
 
-/-!
-# 窗口中心曲率 ⇐ traced region（O-CH11-P6ANCH G2c，后缀 `_P6M`）
-
-G2w（窗口 BCAD）前提 `hW` 的 (i) 分量 = 窗口中心本身 `R ≤ A·R_n`。本文件：若 `(s, y)` 处有深度 `δ`、
-半径 `ρ`、曲率界 `C` 的 traced region（树内 `isTracedRegion`：`B_s(y, ρ)` 中每点有到时刻 `s − δ` 的
-backward trace，沿途 `|Rm| ≤ C`），则
-* 分量 2：`B_s(y, ρ)` 中点 `x` 的**任一** backward trace（起点 `v ≥ s − δ`）在 event slab `e` 内时刻
-  `t' > v` 的 trace 点处 `R ≤ 9·|C|`（trace 唯一性：`BackwardPointTrace` 是 `Subsingleton`，限制后与
-  traced region 的 trace 相同）；
-* 分量 1：`x` 自身在末 stage 窗口时刻 `τ ≥ s − δ` 处 `R ≤ 9·|C|`；
-`9 = dim²`（树内 `scalar_abs_le_rm`）。序列层取 `C = K·R_n`（P6D2 G3 htraced 的形）⇒ `A = 9K`。
-**注意（循环）**：htraced 是 P6D2 G3 的输出；若用它喂 P6GEO `hscal` ⇒ `hdist` ⇒ `hwit`（G3 的输入），
-需在深度归纳内部交替使用（见 state HANDOVER 设计发现 2）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -25,13 +10,12 @@ open Set
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 namespace ObservedHistory
 
-/-- `|Rm|² ≤ C²` ⇒ `R ≤ 9|C|`（三维，`scalar_abs_le_rm`）。 -/
 private theorem scalar_le_of_normSq_le_P6M {M : Type*} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] [T2Space M]
     (g : SmoothRiemannianMetric ThreeModel M) (x : M) {C : ℝ}
@@ -48,7 +32,6 @@ private theorem scalar_le_of_normSq_le_P6M {M : Type*} [TopologicalSpace M]
   push_cast at h1
   nlinarith [Real.sqrt_nonneg (normSq0S g x 4 (metricRm04At g x))]
 
-/-- stage 指标推广：`m = m'`、点 `HEq` 时搬运 `|Rm|²` 界。 -/
 private theorem normSq_congr_P6M (H : ObservedHistory.{u}) {m m' : Fin (H.eventCount + 1)}
     (hm : m = m') (v C : ℝ) (p : (H.stage m).Carrier) (p' : (H.stage m').Carrier)
     (hp : HEq p p')
@@ -58,8 +41,6 @@ private theorem normSq_congr_P6M (H : ObservedHistory.{u}) {m m' : Fin (H.eventC
   obtain rfl := eq_of_heq hp
   exact h
 
-/-- **`_P6M`（分量 2）**：traced region ⇒ 窗口内任一 backward trace 在 event slab 时刻 `t'` 的点处
-`R ≤ 9|C|`。 -/
 theorem scalar_le_of_isTracedRegion_trace_P6M (H : ObservedHistory.{u})
     (s : Icc (0 : ℝ) H.horizon) (y : (H.stageAt s).Carrier) {ρ δ C : ℝ}
     (hreg : H.isTracedRegion s y ρ δ C)
@@ -100,8 +81,6 @@ theorem scalar_le_of_isTracedRegion_trace_P6M (H : ObservedHistory.{u})
   exact scalar_le_of_normSq_le_P6M _ _
     (normSq_congr_P6M H hact t' C _ _ hpt hb)
 
-/-- **`_P6M`（分量 1）**：traced region ⇒ `B_s(y, ρ)` 中点 `x` 在末 stage 窗口时刻 `τ ≥ s − δ`
-（`time (activeStage s) < τ < s`）处 `R ≤ 9|C|`。 -/
 theorem scalar_le_of_isTracedRegion_window_P6M (H : ObservedHistory.{u})
     (s : Icc (0 : ℝ) H.horizon) (y : (H.stageAt s).Carrier) {ρ δ C : ℝ}
     (hreg : H.isTracedRegion s y ρ δ C)
@@ -130,33 +109,6 @@ theorem scalar_le_of_isTracedRegion_window_P6M (H : ObservedHistory.{u})
   exact scalar_le_of_normSq_le_P6M _ _
     (normSq_congr_P6M H hact τ C _ _ hpt hb)
 
-/-- consumer（序列层，G2w `hW` (i) 分量 2 的形）：traced region 曲率界 `K·R_n`（P6D2 G3 htraced 形）
-⇒ 窗口 trace 点 `R ≤ 9K·R_n`。 -/
-example (Hs : ℕ → ObservedHistory.{u}) (s aSeed : ∀ n, Icc (0 : ℝ) (Hs n).horizon)
-    (y : ∀ n, ((Hs n).stageAt (s n)).Carrier) (R : ℕ → ℝ) (hR : ∀ n, 0 < R n)
-    (hreg : ∀ D T : ℝ, 0 < D → 0 < T → ∃ K : ℝ, 0 ≤ K ∧ ∀ᶠ n in Filter.atTop,
-      (Hs n).isTracedRegion (s n) (y n) (D / Real.sqrt (R n)) (T / R n) (K * R n)) :
-    ∀ D T : ℝ, 0 < D → 0 < T → ∃ A : ℝ, ∀ᶠ n in Filter.atTop,
-      ∀ x ∈ riemannianBallOf ((Hs n).stageMetric ((Hs n).activeStage (s n)) (s n)) (y n)
-          (D / Real.sqrt (R n)),
-        ∀ (v : Icc (0 : ℝ) (Hs n).horizon) (_hav : aSeed n ≤ v) (hvs : v ≤ s n),
-          (s n : ℝ) - T / R n ≤ v →
-        ∀ tr : BackwardPointTrace (Hs n) ((Hs n).activeStage v) ((Hs n).activeStage (s n))
-          ((Hs n).activeStage_mono hvs) x,
-        ∀ (e : Fin (Hs n).eventCount) (h3 : (Hs n).activeStage v ≤ e.castSucc)
-          (h4 : e.succ ≤ (Hs n).activeStage (s n)) (t' : ℝ),
-          (v : ℝ) < t' → (Hs n).time e.castSucc < t' → t' < (Hs n).time e.succ →
-        metricScalarAt ((Hs n).stageMetric e.castSucc t')
-          (tr.point e.castSucc h3 (e.castSucc_lt_succ.le.trans h4)) ≤ A * R n := by
-  intro D T hD hT
-  obtain ⟨K, hK, hev⟩ := hreg D T hD hT
-  refine ⟨9 * K, ?_⟩
-  filter_upwards [hev] with n hn
-  intro x hx v _ hvs hTv tr e h3 h4 t' h5 h6 h7
-  have h := scalar_le_of_isTracedRegion_trace_P6M _ _ _ hn x hx v hvs hTv tr e h3 h4 t' h5 h6 h7
-  rw [abs_of_nonneg (mul_nonneg hK (hR n).le)] at h
-  linarith
-
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

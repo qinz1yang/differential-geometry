@@ -1,17 +1,12 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopArcSublevel
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopArcSublevel
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GArcAnnulus
 
-/-!
-The SAME actual original ball annulus has the native plane-sphere interval parameter domain.
-Only its circle parameter is retargeted by the existing homeomorphism; all points remain original.
--/
 set_option autoImplicit false
 noncomputable section
 open Set Function Metric Manifold DifferentialGeometry DifferentialGeometry.Topology
-open GC.GraphManifold
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 def loopBallAnnulusNative (q : Metric.sphere (0 : EuclideanSpace ℝ (Fin 2)) 1 ×
     Set.Icc (0 : ℝ) 1) : SphereCarrier.{0} :=
@@ -82,4 +77,4 @@ theorem loopBallAnnulusNative_region (q : Metric.sphere
     ∈ loopCircleCornerBase
   exact (loopBallAnnulus_projection θ q.2).symm ▸ loopBallArcBase_cornerBase q.2
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

@@ -1,16 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroProducerV2Idx
 
-/-!
-# Consumer of the index-shifted boundary zero producer v2 (lane BDRY-IDX4)
-
-The accepted `eventually_zero_shell_rank_scale_boundary_BZ1` (lane BZ-1, G2) takes the boundary
-sequence at `δ_n` for ALL `n`, an EMPTY hypothesis (`δ_0 = 0`; lane FC39-BQ).
-`eventually_zero_shell_rank_scale_boundary_BZ1_IDX4` is the same statement on sequences at
-`δ_{n+1}` (BBR03's sequence), proof re-run on lane BDRY-IDX2's
-`eventually_zeroModelFamilyOn_certified_boundary_BZ1_IDX2`: nonzero splitting rank at every point
-of every closed zero shell and LC62's scale bound `ρ(q) ≤ 20 r_c / T` on `B̄(c, 10 r_c)`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -20,10 +9,10 @@ open scoped Manifold ContDiff ENNReal Topology NNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-open DifferentialGeometry GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Hyperbolic
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
@@ -34,11 +23,6 @@ attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "I3" => 𝓘(ℝ, EuclideanSpace ℝ (Fin 3))
 
-/-- **Consumer of the producer v2, index-shifted (lane BDRY-IDX4).** Sequence at `δ_{n+1}`
-(BBR03's sequence; the accepted statement at `δ_n` is vacuous at `n = 0`). On the tail of
-`eventually_zeroModelFamilyOn_certified_boundary_BZ1_IDX2`, the returned regional zero family has
-nonzero splitting rank on every closed zero shell and the scale bound `ρ(q) ≤ 20 r_c / T` on
-`B̄(c, 10 r_c)`; the radial constant is below the requested cap. -/
 theorem eventually_zero_shell_rank_scale_boundary_BZ1_IDX4 :
     ∃ δStar > 0, ∀ (K : ℕ), 10 ≤ K → ∀ (A : ℝ → ℝ),
       (∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) →

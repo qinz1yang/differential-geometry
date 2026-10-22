@@ -3,8 +3,6 @@ import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Analysis.Calculus.ContDiff.Deriv
 
-
-
 noncomputable section
 
 open Set Filter InnerProductSpace
@@ -43,8 +41,6 @@ private theorem scalar_comp_second_partial {f : ℂ → ℝ} {φ : ℝ → ℝ} 
   dsimp only [Function.comp_apply]
   ring
 
-
-
 theorem laplacian_comp_scalar {f : ℂ → ℝ} {φ : ℝ → ℝ} {z : ℂ}
     (hf : ContDiffAt ℝ 2 f z) (hφ : ContDiffAt ℝ 2 φ (f z)) :
     Laplacian.laplacian (φ ∘ f) z =
@@ -57,8 +53,6 @@ theorem laplacian_comp_scalar {f : ℂ → ℝ} {φ : ℝ → ℝ} {z : ℂ}
   unfold complexDivergence at hΔ
   rw [← hΔ]
   ring
-
-
 
 theorem laplacian_log {f : ℂ → ℝ} {z : ℂ}
     (hf : ContDiffAt ℝ 2 f z) (hz : f z ≠ 0) :
@@ -75,7 +69,6 @@ theorem laplacian_log {f : ℂ → ℝ} {z : ℂ}
   rw [h]
   simp only [div_eq_mul_inv]
   ring
-
 
 theorem laplacian_exp {f : ℂ → ℝ} {z : ℂ} (hf : ContDiffAt ℝ 2 f z) :
     Laplacian.laplacian (fun q => Real.exp (f q)) z =

@@ -1,16 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.TerminalCurvatureEscape_P6L
 
-/-!
-# P6WIN-B G1：`TerminalCurvatureEscape:193` 的时间窗形（`_P6WB`）
-
-P6CON G2b 窗口 spine 的 B 段（hgradient 链）：`TCE:193_P6L` 的 `hgradient` 在证明里只经
-`TerminalScalarBall:27_P6L`（`…_on_time_window`，已是窗口形）于 `t ∈ 𝓝[<] s n`、`c n ≤ t` 求值 ⇒
-把 `hgradient` 收窄为窗口形（序列层窗口数据 `c : ℕ → ℝ`、`hc : ∀ n, c n < s n` 紧跟 `U` 之后，
-F6）：`∀ t ∈ Ioo (a n) (s n), c n ≤ t → …`。`hU`（移动球）、`hx`、`hfail`、结论逐字。
-私有引理（`TCE:12,44,63`）复制为 `_P6WB`。consumer：`TCE:193_P6L`（全 slab 形）⇐ 窗口形取
-`c n = a n`（`a n < s n` 由 `(G n).lt` 给）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -18,7 +7,7 @@ noncomputable section
 open Set Filter
 open scoped Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private theorem exists_radius_of_not_eventually_bounded_P6WB
     {M : ℕ → Type*} (d : ∀ n, M n → ℝ≥0∞) (f : ∀ n, M n → ℝ)
@@ -140,16 +129,12 @@ private theorem exists_subsequence_radius_escape_P6WB
     exact tendsto_natCast_atTop_atTop (R := ℝ)
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (CanonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (CanonicalWitness)
 open scoped _root_.Manifold ContDiff NNReal
 
 universe u
 
-/-- **`_P6WB`（`TCE:193` 窗口形）**：`TCE:193_P6L` 的 `hgradient` 只在窗口 `[c n, s n)` 内要
-（guard `c n ≤ t`，窗口起点 `c n < s n` 在 `U` 之后给出）；叶子换
-`scalar_le_on_small_ball_of_gradient_bound_on_time_window_P6L`（`TSB:27`，已是窗口形）。
-`hU`、`hx`、`hfail`、结论与证明体其余逐字。 -/
 theorem exists_terminal_scalar_escape_radius_of_derivative_bounds_window_P6WB
     (P : ℕ → OrientedThreeStage.{u}) (a s : ℕ → ℝ)
     (G : ∀ n, (P n).IncomingSlab (a n) (s n))
@@ -227,43 +212,4 @@ theorem exists_terminal_scalar_escape_radius_of_derivative_bounds_window_P6WB
   · intro y hy
     exact (div_le_iff₀ (hQ n)).mp (hbound y hy)
 
-/-- consumer：`TCE:193_P6L`（全 slab `hgradient`）由窗口形（`c n = a n`）推出。 -/
-example (P : ℕ → OrientedThreeStage.{u}) (a s : ℕ → ℝ)
-    (G : ∀ n, (P n).IncomingSlab (a n) (s n))
-    (L : ∀ n, (G n).TerminalLimitMetric)
-    (x : ∀ n, (G n).terminalRegularOpen)
-    (Q : ℕ → ℝ) (hQ : ∀ n, 0 < Q n)
-    (C : ℝ≥0) (q : ℕ → ℝ) (hqQ : ∀ n, q n ≤ Q n)
-    (U : ∀ n, Set (P n).Carrier)
-    (hgradient : ∀ n, ∀ y ∈ U n, ∀ t ∈ Ioo (a n) (s n),
-      q n < (G n).flow.scalar t y → ∀ v : TangentSpace ThreeModel y,
-        |scalarDifferential (G n).flow t y v| ≤ C * (G n).flow.scalar t y *
-          Real.sqrt ((G n).flow.scalar t y) *
-            Real.sqrt (((G n).flow.base.metric t).inner y v v))
-    (hU : ∀ n, ∀ᶠ t in 𝓝[<] s n, riemannianBallOf ((G n).flow.base.metric t) (x n).val
-      (2 * (localPropagationRadius C / Real.sqrt (2 * Q n))) ⊆ U n)
-    (hx : ∀ n, metricScalarAt (L n).metric (x n) ≤ Q n)
-    (hfail : ∃ r : ℝ, 0 < r ∧ ¬ ∃ A : ℝ,
-      ∀ᶠ n in atTop, ∀ y : (G n).terminalRegularOpen,
-        riemannianEDistOf (scaleMetric (Q n) (hQ n) (L n).metric) (x n) y < ENNReal.ofReal r →
-          metricScalarAt (L n).metric y / Q n ≤ A) :
-    ∃ (R : ℝ) (ind : ℕ → ℕ), 0 < R ∧ StrictMono ind ∧
-      (∀ r : ℝ, 0 < r → r < R → ∃ A : ℝ,
-        ∀ᶠ n in atTop,
-          IsCompact (riemannianClosedBallOf
-            (scaleMetric (Q n) (hQ n) (L n).metric) (x n) r) ∧
-          ∀ y : (G n).terminalRegularOpen,
-            y ∈ riemannianClosedBallOf
-              (scaleMetric (Q n) (hQ n) (L n).metric) (x n) r →
-              metricScalarAt (L n).metric y / Q n ≤ A) ∧
-      ∃ y : ∀ n, (G (ind n)).terminalRegularOpen,
-        (∀ n, riemannianEDistOf
-          (scaleMetric (Q (ind n)) (hQ (ind n)) (L (ind n)).metric) (x (ind n)) (y n) ≠ ⊤) ∧
-        Tendsto (fun n => (riemannianEDistOf
-          (scaleMetric (Q (ind n)) (hQ (ind n)) (L (ind n)).metric) (x (ind n)) (y n)).toReal)
-          atTop (𝓝 R) ∧
-        Tendsto (fun n => metricScalarAt (L (ind n)).metric (y n) / Q (ind n)) atTop atTop :=
-  exists_terminal_scalar_escape_radius_of_derivative_bounds_window_P6WB P a s G L x Q hQ C q hqQ U
-    a (fun n => (G n).lt) (fun n y hy t ht _ => hgradient n y hy t ht) hU hx hfail
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

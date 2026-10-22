@@ -1,12 +1,6 @@
 import DifferentialGeometry.Geometry.Exponential.Flat.UnitPoleAction
 import DifferentialGeometry.Geometry.Exponential.Flat.FixedAxisCyclic
 
-/-!
-Every actual finite positive point-group pole stabilizer is cyclic, by its faithful fixed-axis
-SO3 image. Actual nonidentity stabilizers and actual lattice rotation orders make its cardinal
-exactly two, three, four or six, without an assumed stabilizer classification.
--/
-
 set_option autoImplicit false
 
 noncomputable section

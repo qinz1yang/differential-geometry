@@ -2,25 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroDomainPlac
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroDomainRatioKernelBGR
 import DifferentialGeometry.Topology.Manifold.InteriorZeroExtension
 
-/-!
-# BCG07 F3, step Z4 (part): the linearized defining function of the actual zero domain on `W`
-(lane B-BCG-ROWS)
-
-Blueprint `master207B.tex`, ZSP02 (B:6390–6393) in the boundary setting: the global linearized
-definer `H_k = ψ(η_k) + χ(η_k)(q − η_k)` of (ZH) at `τ = 1` (ported `zspDefiner_ZSP35_BGR`, with
-`f = pr_int ∘ C.E ∘ val`) lives on `W°`; it equals `1/2` wherever `η_k ≥ 1/2`, hence off a
-compact subset of `W°`, and `H_k − .4` is extended by the constant `1/10` to `W` (its smoothness on
-`W` is the next step: `Manifold.contMDiff_extend_zero_pieceInterior_BAUGA` with the compact
-`val '' B̄_ĝ(c_k, (.5 + e)R_k)`).
-
-* `BoundaryGaf02Chain.zeroDefinerW_BGR C k : W.Carrier → ℝ` (the extension), `…_val_BGR`,
-  `…_of_notMem_BGR`;
-* **`zeroDefinerW_le_iff_BGR`**, **`zeroDefinerW_eq_zero_iff_BGR`**: `{F ≤ 0} = Z_k(C.E)`,
-  `{F = 0} = (ZF)(C.E)` — BIFACEc's `domain_eq` / `face_eq` for this linearized `F` (no derivative
-  input). The regularity at the face, `frontier_eq` and the ratio normal form (`ratio_near`, via
-  `exists_ratioCompatible_global_definer_ZSP35` with `a = v_k/R_k`) need A3c's derivative bound.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -28,8 +9,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -59,8 +40,6 @@ namespace BoundaryGaf02Chain
 
 variable (C : BoundaryGaf02Chain DP.toBoundaryAugmentedData Kj Ξ Sg eg c cw bcut bder κ)
 
-/-- **The linearized defining function of the actual zero domain on `W`**: `H_k − .4` on `W°`
-(with `f = pr_int ∘ C.E ∘ val`), the constant `1/10` at the points of `∂W`. -/
 def zeroDefinerW_BGR (k : S.ZeroIdx_BAUGC) : W.Carrier → ℝ :=
   letI := inducedMetricSpace S.completion.metric
   letI := S.completion.complete
@@ -95,8 +74,6 @@ theorem zeroDefinerW_of_notMem_BGR (k : S.ZeroIdx_BAUGC) {p : W.Carrier}
   rw [Function.extend_apply' _ _ _ (fun ⟨x, hx⟩ => hp ⟨x, hx⟩)]
   simp
 
-/-- **`domain_eq` for the linearized definer**: `{F ≤ 0} = Z_k(C.E)` on `W` (ZSP02's sublevel
-identity on `W°`, G12's identification, and `F = 1/10` on `∂W`). -/
 theorem zeroDefinerW_le_iff_BGR (hΔ : 1 ≤ Δ) (hT : 1600 * (1000000 * Δ) ≤ T) (he : e < 1 / 40)
     (k : S.ZeroIdx_BAUGC) :
     {p | C.zeroDefinerW_BGR k p ≤ 0} = C.actualZeroDomain_BIFc k := by
@@ -135,7 +112,6 @@ theorem zeroDefinerW_le_iff_BGR (hΔ : 1 ≤ Δ) (hT : 1600 * (1000000 * Δ) ≤
     rw [C.zeroDefinerW_val_BGR k x]
     linarith
 
-/-- **`face_eq` for the linearized definer**: `{F = 0} = (ZF)(C.E)` on `W`. -/
 theorem zeroDefinerW_eq_zero_iff_BGR (hΔ : 1 ≤ Δ) (hT : 1600 * (1000000 * Δ) ≤ T)
     (he : e < 1 / 40) (k : S.ZeroIdx_BAUGC) :
     {p | C.zeroDefinerW_BGR k p = 0} = C.actualZeroFace_BIFc k := by
@@ -175,7 +151,6 @@ theorem zeroDefinerW_eq_zero_iff_BGR (hΔ : 1 ≤ Δ) (hT : 1600 * (1000000 * Δ
     change C.zeroDefinerW_BGR k x.val = 0
     rw [C.zeroDefinerW_val_BGR k x]
     linarith
-
 
 end BoundaryGaf02Chain
 

@@ -121,7 +121,6 @@ theorem chart_covDerivAlong_mfderiv_line [I.Boundaryless]
   rw [← hcov, (trivializationAt E (TangentSpace I) a).continuousLinearMapAt_symmL (R := ℝ) hb,
     chartCovDerivAlong_def, hderrep, hdercurve, hrep0, hcurve0]
 
-
 def planarCovDeriv (g : SmoothRiemannianMetric I M) (U : ℂ → M)
     (z v w : ℂ) : TangentSpace I (U z) := by
   simpa only [zero_smul, add_zero] using covDerivAlong g (fun t : ℝ => U (z + t • v))
@@ -170,7 +169,6 @@ private theorem laplacian_chart_eq_of_tension_general [I.Boundaryless]
   apply eq_neg_iff_add_eq_zero.mpr
   rw [add_add_add_comm] at hzero
   exact hzero
-
 
 private def harmonicCoordinateForcing (g : SmoothRiemannianMetric I M) (a : M)
     (e : PartialDiffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) E E ∞) (p : E × (ℂ →L[ℝ] E)) : E :=
@@ -236,7 +234,6 @@ private theorem laplacian_coordinates_of_tension_eq_zero [I.Boundaryless]
   rw [(laplacian_congr_nhds hneari).eq_of_nhds, hcomp, hΔZ, hDZ]
   simp only [harmonicCoordinateForcing, ContinuousLinearMap.comp_apply, map_neg, hXZ z hz]
   rfl
-
 
 private theorem harmonicCoordinateForcing_smul (g : SmoothRiemannianMetric I M) (a : M)
     (e : PartialDiffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) E E ∞)
@@ -309,7 +306,6 @@ private theorem exists_bound_harmonicCoordinateForcing
   rw [hrestore] at hh
   rw [hh, norm_smul, Real.norm_of_nonneg (mul_self_nonneg _)]
   exact (mul_le_mul_of_nonneg_left hb (mul_self_nonneg _)).trans_eq (by ring)
-
 
 theorem exists_quadratic_laplacian_coordinates [I.Boundaryless] (g : SmoothRiemannianMetric I M)
     (Φ : PartialDiffeomorph 𝓘(ℝ, E) I E M ∞) (a : M) :

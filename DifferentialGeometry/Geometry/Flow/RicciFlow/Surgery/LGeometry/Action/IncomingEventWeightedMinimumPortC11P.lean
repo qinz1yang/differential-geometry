@@ -1,40 +1,14 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.EventWeightedContinuation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.DistinctPoleWeightedMinimum
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.EventWeightedContinuationPortC11P
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.DistinctPoleWeightedMinimumPortC11P
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryPartition
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-
-/-!
-# S-CH11-FIX8 port of astra `IncomingEventWeightedMinimum`（`PortC11P`）
-
-来源：donor `IncomingEventWeightedMinimum.lean`（Jui-Hui `chapter11-astra` @ `a73e4bdbfd`）。
-donor 文本在本树 elaboration 失败（8 个 error，其中 1 个是 parse error，其余多为它的级联）。
-本 port 只有 elaboration 层面修补（no statement / definition / proof idea altered；不加 `set_option`）：
-* 两处 `hmargin`：`linarith only [hL, hcube, …]` 把 `-2 * v ^ 3 / r ^ 2` 与 `2 * v ^ 3 / r ^ 2`
-  当作两个不同原子 → 补 `hneg : -2 * v ^ 3 / r ^ 2 = -(2 * v ^ 3 / r ^ 2) := by ring` 给 linarith；
-* `hMle` / `hMv0`：`rw [hMstage]` 的 `hMstage` 讲 `tracedPhysicalWeightedMinimum … v`，目标里是 let 变量
-  `M v`，`rw` 不 zeta-delta → 先 `have hMs : M v = sInf (Set.range W) := hMstage`
-  （defeq 转型）再 `rw [hMs]`；
-* `hmnonneg`：`simpa only [← hvalue] using hMv0` 里 `(0 : WithTop ℝ)` 与 `↑(0 : ℝ)`（及 `LE` 实例）
-  形不同 → `have h := hMv0; rw [← hvalue] at h; exact h`（`exact` 做 defeq）；
-* `hgcont`：`exact ((((…` 比括号配对多开了一个 `(`（donor parse error，下一行的 `have` 被吞）；
-  且 `.exp` 在本树解析成 `Tendsto.exp`（`NormedSpace.exp`）而非 `Real.exp` → 改成
-  `Real.continuous_exp.continuousAt.comp harg`（`harg` 用 `fun_prop`）再 `.div continuousAt_id hk.ne'`；
-* `rw [hrewrite k] at hupper`：`hupper` 是未 beta 归约的 `(fun v ↦ …) k < upper` → 先
-  `replace hupper : Real.exp (…) * m k / k < upper := hupper`。
-* 末尾 `rcases eq_or_lt_of_le hvk`：`hvk : v ∈ Ici k`（`self_mem_nhdsWithin` 给的成员关系），本树不再自动
-  展开成 `k ≤ v` → `Set.mem_Ici.mp hvk`。
-* `heq` 里 `field_simp [hgk.ne'] <;> ring`：本树 `field_simp` 已把目标关掉，`ring` never executed
-  警告 → 去掉 `<;> ring`。
-
-原路径 `IncomingEventWeightedMinimum` 是只 import 本文件的 re-export shim。
--/
 
 set_option autoImplicit false
 noncomputable section
 open Set Filter
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 universe u
 
 private theorem physicalWeightedCost_nonnegative_of_recent_half_clock
@@ -393,4 +367,4 @@ theorem traced_physical_weighted_minimum_right_control_of_event_window_data
   · have hm := (hrightη v ⟨hltv, hvd⟩).2.2.2.2.2.2
     exact (mul_lt_mul_of_pos_left hm (div_pos (Real.exp_pos _) hvpos)).trans hnearv
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

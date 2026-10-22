@@ -2,43 +2,14 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedT
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.UnionGeometryDispatch
 import DifferentialGeometry.Topology.ThreeManifold.Geometrization.CentrePrime
 
-/-!
-# Closed terminal blocks are prime, given the two three-cone certificates
-
-Chapter 5 plan P5, the prime assembly for closed blocks (route of review 19). The three
-remaining P5 certificates enter as explicit hypotheses of the `_of` theorems, with exactly the
-types of the frozen statements, quantified over the closed block:
-
-* `hfin`: a closed block with three cones and `0 < orbChi` has finite `π₁` (frozen
-  `closedTriangle_finite_fundamentalGroup`);
-* `hnon`: a closed block with three cones and `orbChi ≤ 0` has a nontrivial fibre class
-  (frozen `closedTriangle_fibre_nontrivial`);
-* `hsmall`: a closed block with at most two cones gives a prime carrier (the weaker form, fed
-  by a future `closedSmall_isPrime`), or a standard factor in the `_standard` variants (frozen
-  `closedSmall_isStandardFactor`).
-
-A closed block has at most three cones. With three cones and `0 < orbChi` the carrier has finite
-`π₁` and is prime (`isPrime_of_finite_fundamentalGroup`). With `orbChi ≤ 0` the fibre class is
-nontrivial at some point and central at some point (`exists_closedFibreClass_commute`); after
-moving both to one point (`fibreClass_commute_transfer`) the carrier is prime
-(`closedBlock_prime_of_fibreClass_ne_one`, through `isPrime_of_center_nontrivial`). This gives
-`closedTerminal_prime_of`.
-
-Zero outer seams. A blocked presentation of a closed carrier without seams has no owned sides,
-so every block has no free port (`ports_eq_zero_of_pairing_count_eq_zero`, the converse direction
-of `unique_block_of_ports_eq_zero`). The block of any piece is then transported to a closed block
-on the whole carrier (`zeroPortBlock`), and `zeroSeamBlocked_prime_of` follows. Goodness is not
-used for zero seams; positive seams are `terminalUnion_prime`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Topology GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace BlockedPresentation
 
@@ -134,4 +105,4 @@ theorem zeroSeamBlocked_prime_of_standard
   zeroSeamBlocked_prime_of hfin hnon
     (fun Q d B hp hc => isPrime_of_isStandardFactor Q (hsmall Q d B hp hc)) B hB hzero
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

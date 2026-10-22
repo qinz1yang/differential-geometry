@@ -9,7 +9,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Filter Bundle Manifold
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -280,7 +280,6 @@ theorem FlowMetricConvergenceData.ricciCont_window
   exact chartRicciLim_contOn (I := I) R x₀ hKcc hKchart
     (fun k t => gSeqExt (I := I) Φ R bf hsrc htgt (co.φ (k + kgrow)) t) (co.gInf)
     β ψ lam B0 hlam hlowSeq hlowInf hbddSeq hbddInf hconv i j hkcontK
-
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem FlowMetricConvergenceData.rm04Cont_window

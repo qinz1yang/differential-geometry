@@ -5,25 +5,6 @@ import DifferentialGeometry.Topology.Manifold.OneManifold.ArcRegularDomainOBDd
 import DifferentialGeometry.Topology.Ehresmann.ArcEndNotInteriorOBDd
 import DifferentialGeometry.Topology.Ehresmann.SubArcOBDd
 
-/-!
-# The components of `D₃ = K₃ ∩ C₃` as sub-arcs of the arcs of `dec.slim` (S-BD2d, `_OBDd`), G10c
-
-Lane O-BD1 (by S-BD2d). `dec.slim.K₃ = ⋃ arcs` (disjoint compact arcs in `B₃`),
-`C₃ = slimBaseDomain_BIFc`. Along each arc the regular domain `C₃` (closed, finite frontier
-`⊆ f₃(∂M₁ ∩ X₃)`, `∂K₃ ∩ ∂C₃ = ∅`) cuts out finitely many disjoint nondegenerate sub-arcs
-(`exists_arc_pieces_OBDd`):
-
-* `BoundaryGaf02ChainE.arc_end_not_relInterior_OBDd`: an arc end of `dec.slim` is not a relative
-  interior point of `K₃` (`arc_end_not_mem_relInterior_OBDd`, the other arcs being disjoint
-  compact sets);
-* `BoundaryGaf02ChainE.exists_slimD3Arcs_OBDd`: finitely many smooth embedded base arcs `γ i`
-  (sub-arcs) with pairwise disjoint images, `⋃ γ i [0,1] = K₃ ∩ C₃`, whose end values are face
-  points `f₃(∂M₁ ∩ X₃)` or arc ends of `dec.slim`, and an arc end of `dec.slim` is never a face
-  point of `C₃`.
--/
-
-
-
 set_option autoImplicit false
 
 noncomputable section
@@ -31,10 +12,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Analysis DifferentialGeometry.Topology GC.GraphManifold
-  GC.GraphManifold.Assembly
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -65,7 +46,6 @@ namespace BoundaryGaf02ChainE
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
 include C in
-/-- An arc end of `dec.slim` is not a relative interior point of `K₃`. -/
 theorem arc_end_not_relInterior_OBDd (dec : BoundaryActualDecompositionV2b C.toChain)
     (k : Fin dec.slim.arcCount) (b : Bool) :
     dec.slim.arc k (iccEnd b) ∉ relInterior_BIF (dec.bases.base 2) dec.slim.K₃ := by
@@ -109,7 +89,6 @@ theorem arc_end_not_relInterior_OBDd (dec : BoundaryActualDecompositionV2b C.toC
       ⟨_, hcl.isOpen_compl, (hiso 1 h1).1, (hiso 1 h1).2⟩
 
 include C in
-/-- **The components of `D₃ = K₃ ∩ C₃` as sub-arcs of the arcs of `dec.slim`.** -/
 theorem exists_slimD3Arcs_OBDd (dec : BoundaryActualDecompositionV2b C.toChain)
     (hεr : εr < 1 / 2) {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
     (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)

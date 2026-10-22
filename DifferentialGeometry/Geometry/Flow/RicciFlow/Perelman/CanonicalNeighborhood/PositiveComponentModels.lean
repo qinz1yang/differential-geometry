@@ -82,11 +82,11 @@ noncomputable def sphereDiffeomorphOfSubsingletonDeckGroup
 
 end DifferentialGeometry.Geometry.RoundSphereQuotient
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry (RealProjectiveThreeSpace)
 
 universe u
@@ -206,7 +206,7 @@ theorem nonempty_canonicalAlternative_positive_of_diffeomorph_sphereThree
   canonicalAlternative_positive_of_scaleInvariant_lower_bound S hwhole
     (positiveComponentOfDiffeomorphSphereThree e) hQ hc h
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 end
 
@@ -217,9 +217,9 @@ noncomputable section
 
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {Z M : Type*} [TopologicalSpace Z] [ChartedSpace ThreeSpace Z]
   [TopologicalSpace M] [ChartedSpace ThreeSpace M]
@@ -240,7 +240,7 @@ def ProjectivePresentation.map (pr : ProjectivePresentation Z) (e : Z ≃ₘ⟮I
     (e : Z ≃ₘ⟮I3, I3⟯ M) (a : Sphere 3) :
     (pr.map e).quotient a = e (pr.quotient a) := rfl
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 end
 

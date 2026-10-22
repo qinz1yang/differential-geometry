@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality.PullbackCross
 
-
 set_option autoImplicit false
 
 noncomputable section

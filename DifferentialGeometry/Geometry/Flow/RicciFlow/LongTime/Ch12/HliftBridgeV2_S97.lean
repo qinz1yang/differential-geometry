@@ -8,19 +8,15 @@ noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology Set
-open Manifold GC.LongTime GC.LongTime.Ch12
+open DifferentialGeometry.RicciFlow.Surgery.Topology Set
+open Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff ENNReal
 universe u
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-/-- CH12-S97: `hlift0_of_Ico_S84` v2 = the S84 adapter with the S89 bridge `hlift_Ioo_of_Ico_S89` plugged in
-and the left-coverage clause discharged from hLTF04 v4 (`a ≤ t_j`, `t_j = dyadicTime T j ≤ r` on the window).
-`hSne` (ball nonempty: basepoint, `ρ j > 0`) and `hs0` (`s ≥ 2^j T ≥ 0`) are derived; `hscale` (cap scalar
-lower bound, inline as in S74/O3L) and `hrc` (late-time smallness at events of time `≥ T`) stay inline. -/
 theorem hlift0_of_Ico_v2_S97 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     (H : FiniteVolumeHyperbolicModel.{u}) {T : ℝ} (hT : 0 < T) (ρ : ℕ → ℝ) (hρpos : ∀ j, 0 < ρ j)
     (f : (j : ℕ) → (t : ℝ) → t ∈ Icc (dyadicTime_CX5 T j) (dyadicTime_CX5 T (j + 1)) →
       H.Carrier → (postStage F.observation t).Carrier)
@@ -80,4 +76,4 @@ theorem hlift0_of_Ico_v2_S97 {P : OrientedThreeStage.{u}} {g : P.Metric}
     (fun n i htime => hrc n i (htime ▸ hTs)) (hneg j s hs)
     ⟨n, first, last, ordered, a, b, hat, fun r hr _ => hat0.trans hr.1, htb, hb, stages, φ, hφ, hheq⟩
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

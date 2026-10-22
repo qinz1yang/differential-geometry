@@ -3,23 +3,6 @@ import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.CrossSpaceT
 import DifferentialGeometry.Geometry.Metric.Pullback.TransportedCarrier
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Chart
 
-/-!
-# Curvature transfer across different model spaces (lane CMS3-CARRIER, group G4a)
-
-LFR47 adaptation (review §13, disposition D9): the tree's `TransportedCarrier.metric` already allows
-the carrier `X` to have a model `EX` different from the model `E` of `N`, but its curvature theorem
-(`TransportedCarrier.metric_sectionalCurvature`) is stated for the same model only. For the soul
-carrier `X = TotalSpace F V` the model is `EB × F`. Here, as a SEPARATE lemma:
-
-* `sectionalCurvature_eq_of_diffeomorph_cross`: for a `C³` diffeomorphism `f : X → N` between
-  manifolds with possibly different (finite-dimensional, boundaryless) models and metrics with
-  `h = f^* g`, `sec_h (p; v, w) = sec_g (f p; df v, df w)`. Proof: read both sectional curvatures in
-  extended charts (`sectionalCurvature_eq_coefficientSectional`) and apply F7-LFR11b's
-  `coefficientSectional_transition_cross` to the chart transition `φ ∘ f ∘ φ_X⁻¹ : EX → E`;
-* `TransportedCarrier.metric_sectionalCurvature_cross` and `..._nonneg_cross`: the carrier version,
-  so `sec ≥ 0` survives the carrier change whatever the model of the carrier.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -38,7 +21,6 @@ variable {EX : Type*} [NormedAddCommGroup EX] [NormedSpace ℝ EX] [FiniteDimens
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
 
-/-- **Sectional curvature is natural under `C³` diffeomorphisms between different models.** -/
 theorem sectionalCurvature_eq_of_diffeomorph_cross {mX n : ℕ∞ω}
     (h : ContMDiffRiemannianMetric IX mX EX (TangentSpace IX : X → Type _))
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : N → Type _))
@@ -129,9 +111,6 @@ theorem sectionalCurvature_eq_of_diffeomorph_cross {mX n : ℕ∞ω}
 
 variable {r : ℕ∞}
 
-/-- **LFR47 curvature across models**: the sectional curvature of the transported metric is the
-sectional curvature of `g` on the corresponding plane, whatever the model of the carrier
-(`3 ≤ r`, both metrics of order at least two). -/
 theorem TransportedCarrier.metric_sectionalCurvature_cross (F : X ≃ₘ^r⟮IX, I⟯ N)
     {m n : WithTop ℕ∞} (g : ContMDiffRiemannianMetric I n E (TangentSpace I : N → Type _))
     (hmn : m ≤ n) (hmr : m + 1 ≤ r) (hr : 3 ≤ r) (hm : 2 ≤ m) (hn : 2 ≤ n)
@@ -148,7 +127,6 @@ theorem TransportedCarrier.metric_sectionalCurvature_cross (F : X ≃ₘ^r⟮IX,
   exact sectionalCurvature_eq_of_diffeomorph_cross (TransportedCarrier.metric F g hmn hmr) g hm hn
     f3 (fun _ _ _ => rfl) y v w
 
-/-- **`sec ≥ 0` survives the carrier change across models.** -/
 theorem TransportedCarrier.metric_sectionalCurvature_nonneg_cross (F : X ≃ₘ^r⟮IX, I⟯ N)
     {m n : WithTop ℕ∞} (g : ContMDiffRiemannianMetric I n E (TangentSpace I : N → Type _))
     (hmn : m ≤ n) (hmr : m + 1 ≤ r) (hr : 3 ≤ r) (hm : 2 ≤ m) (hn : 2 ≤ n)

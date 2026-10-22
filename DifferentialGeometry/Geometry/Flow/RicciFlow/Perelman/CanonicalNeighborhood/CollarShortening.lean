@@ -5,7 +5,7 @@ noncomputable section
 open Set
 open scoped ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 variable {X : Type*} [PseudoMetricSpace X]
 
@@ -123,4 +123,4 @@ theorem no_collar_return_of_near_minimal {x y : X} (p : Path x y)
     (ENNReal.ofReal_lt_ofReal_iff (lt_of_le_of_lt (add_nonneg hD hdelta) hgap)).2 hgap
   exact (not_lt_of_ge (hcost.trans hbudget)) hlt
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

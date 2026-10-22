@@ -1,17 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesV2bProductionOWF
 
-/-!
-# Consumer of A4 whole (O-WF G7 + G8)
-
-* `edge_chart_fibre_OWF`: the edge chart of G7 gives, at every point of the edge base, the whole
-  fibre `≃ₜ ClosedCell 2` with the unit circle onto the rim `{T = 4Δ}`;
-* `a4_fibre_exits_OWF`: on every enhanced boundary chain, A4 whole provides a v2 BASES exit whose
-  whole fibres are circles, disks with rim, and spheres or tori (the derived exits of
-  `BoundaryWholeFiberSpecV2b`);
-* `exists_a4_of_nonempty_OWF`: A4 on a nonempty type of enhanced chains (e.g. the production
-  chains of `exists_boundaryGaf02ChainE_v3_BAUGD`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -19,8 +7,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -52,7 +40,6 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
   (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
 include C in
-/-- **The whole edge fibre over every edge base point is a disk with rim `{T = 4Δ}`.** -/
 theorem edge_chart_fibre_OWF (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8)
     (hσc : σc ≤ 1 / 1000) (hb : b ≤ 1 / (1000 * Δ)) (hc : c 2 < 1 / 100000)
     (hC : 100 * (bder + 1) * (1 + bcut + cw 0 / Sg 0) * Λ * Δ < 1 / 1000000)
@@ -66,7 +53,6 @@ theorem edge_chart_fibre_OWF (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8)
   (C.edge_chart_OWF hμ hτ hσc hb hc hC hε0 hε hγc hγc1 hβc1 hy).fibre_disk_rim
 
 include C in
-/-- **The fibre exits of A4 whole** on every enhanced boundary chain. -/
 theorem a4_fibre_exits_OWF (hβ2 : β 2 ≤ 1 / 10000000) (hγ : γ ≤ 1 / 2)
     (hd : γ + β 2 < 1 / 10) (hK : 5 ≤ K) (hn : 32 * (1000000 * Δ) ≤ (n : ℝ))
     (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8) (hσc : σc ≤ 1 / 1000)
@@ -86,7 +72,6 @@ theorem a4_fibre_exits_OWF (hβ2 : β 2 ≤ 1 / 10000000) (hγ : γ ≤ 1 / 2)
 
 end BoundaryGaf02ChainE
 
-/-- **A4 on a nonempty type of enhanced chains.** -/
 theorem exists_a4_of_nonempty_OWF {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc
     Lmax τ γ δ εr e T V vs ζ Λz θ W g δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
     {DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg} {Kj : ℕ}

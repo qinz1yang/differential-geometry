@@ -11,7 +11,7 @@ open DifferentialGeometry.Analysis DifferentialGeometry.Geometry.Metric Differen
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian
 open scoped Manifold ContDiff
-namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.StandardCap
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev S2 := Metric.sphere (0 : E3) 1
 private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
@@ -77,4 +77,4 @@ theorem exists_curvature_rounding_collar {η : ℝ} (hη : 0 < η) (hηsmall : �
       (by simpa only [show (2 : ℕ) = 1 + 1 from rfl, iteratedDeriv_succ,
         iteratedDeriv_one, iteratedDeriv_zero, abs_of_neg hd] using hsmall 2 (by norm_num))
 
-end DifferentialGeometry.PDE.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.StandardCap

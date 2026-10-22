@@ -14,21 +14,21 @@ set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Geometry GC.GraphManifold
-open GC.Geometry.QuaternionPrismX127R3
-open GC.Geometry.QuaternionPrismAxisSignX127
-open GC.Geometry.QuaternionPrismHopfRotateX127
-open GC.Geometry.QuaternionPrismHopfInvarianceX127
-open GC.Geometry.QuaternionPrismQuotientActionX127
-open GC.Geometry.QuaternionProjectiveX127
-open GC.Geometry.QuaternionAmbientHopfX127
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry.Geometry.QuaternionPrismX127R3
+open DifferentialGeometry.Geometry.QuaternionPrismAxisSignX127
+open DifferentialGeometry.Geometry.QuaternionPrismHopfRotateX127
+open DifferentialGeometry.Geometry.QuaternionPrismHopfInvarianceX127
+open DifferentialGeometry.Geometry.QuaternionPrismQuotientActionX127
+open DifferentialGeometry.Geometry.QuaternionProjectiveX127
+open DifferentialGeometry.Geometry.QuaternionAmbientHopfX127
 open scoped Manifold ContDiff Topology
 
 attribute [local instance] uliftChartedSpace isManifold_ulift finrank_real_complex_fact'
 
 attribute [local instance] projectivePlaneFinrank_X127 sphereFourFinrank_X127
 
-namespace GC.Geometry.QuaternionPrismCircleBundleRawX127
+namespace DifferentialGeometry.Geometry.QuaternionPrismCircleBundleRawX127
 
 local notation "E4" => EuclideanSpace ℝ (Fin 4)
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
@@ -153,8 +153,6 @@ theorem prismProjectedHopf_isProper_X127 (n : ℕ) [NeZero n] :
   intro K hK
   exact isCompact_univ.of_isClosed_subset (hK.isClosed.preimage hcont)
     (by intro x hx; exact Set.mem_univ x)
-
-
 
 theorem prismHopfMap_flip_X127 (n : ℕ) [NeZero n]
     (x : Metric.sphere (0 : E4) 1) :
@@ -456,9 +454,6 @@ theorem prismProjectedHopf_fiber_connected_X127 (n : ℕ) [NeZero n]
     rw [← hrange]
     exact hconn
 
-
-
-
 attribute [local instance] projectivePlaneSurfaceChartedSpace_X127
   projectivePlaneSurfaceManifold_X127 projectivePlaneSurfaceBoundaryless_X127
   projectivePlaneProductChartedSpace_X127
@@ -560,8 +555,6 @@ noncomputable def prismHopfRawPresentation_X127 (n : ℕ) [NeZero n] :
   RawGraphPresentation.ofClosedCircleFibration (spaceForm_X127 n).manifold
     (prismHopfCircleFibration_X127 n)
 
-
-
 universe u
 
 theorem prismHopfRawPresentation_ulift_X127 (n : ℕ) [NeZero n] :
@@ -570,4 +563,4 @@ theorem prismHopfRawPresentation_ulift_X127 (n : ℕ) [NeZero n] :
   RawUniverseLift.nonempty_rawGraphPresentation_ulift
     (spaceForm_X127 n).manifold (prismHopfRawPresentation_X127 n)
 
-end GC.Geometry.QuaternionPrismCircleBundleRawX127
+end DifferentialGeometry.Geometry.QuaternionPrismCircleBundleRawX127

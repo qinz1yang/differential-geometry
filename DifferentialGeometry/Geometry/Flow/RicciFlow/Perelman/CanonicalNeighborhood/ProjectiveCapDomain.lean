@@ -13,9 +13,9 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open KappaSolutions.CylinderDiagonalQuotient
 
 universe u
@@ -45,7 +45,7 @@ private theorem exists_projective_compactDomain_diagonalSlab
   rw [hr]
   exact capCore_diagonalSlab d hL
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 end
 
@@ -59,9 +59,9 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private theorem exists_projective_compactDomain_around_diagonalPoint
     {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
@@ -76,7 +76,7 @@ private theorem exists_projective_compactDomain_around_diagonalPoint
   rw [hK]
   exact (diagonalSlab_mem_interior_iff d L p).2 hp
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 end
 
@@ -91,9 +91,9 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open KappaSolutions.CylinderDiagonalQuotient
 
 private theorem exists_projective_diagonal_slab_with_collar
@@ -127,7 +127,7 @@ private theorem exists_projective_diagonal_slab_with_collar
   exact ⟨diagonalSlab_subset_interior d hLR, htube, hdom, himage, hin, hout,
     hunion, hover, hfront, hdisj⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 end
 

@@ -61,7 +61,6 @@ local instance : ChartedSpace (EuclideanSpace ℝ (Fin (m + 1))) O :=
     (inferInstanceAs (ChartedSpace (EuclideanSpace ℝ (Fin (m + 1))) Q)) O
 local instance : ChartedSpace (Fin m → ℝ) S := axisSectionChartedSpace m P ξ η hne hpair
 
-
 private def axisProductMap (z : S × ℝ) : Q :=
   ((axisProductDiffeomorph m P ξ η hne hpair).toEquiv.symm z).val
 

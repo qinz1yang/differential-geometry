@@ -1,24 +1,13 @@
 import DifferentialGeometry.Geometry.Collapse.ZeroPacketCutoffFamily
 import DifferentialGeometry.Geometry.Collapse.SharedInteriorAssignment
 
-/-!
-# Consumer: the selected zero family with its cutoffs on LPA04's tail
-
-LPA05 (A:30548) uses "LPA04's single assignment and tail". On the tail of
-`eventually_shared_interior_assignment` (S2), with its ONE LC02 scale `ρ`, every radius function
-`r` with `T ρ ≤ r ≤ V ρ` (`V` fixed before the tail) receives the original buffer from LPA01's
-zero-scale clause, so `exists_selected_zero_packets_with_cutoffs` applies with NO curvature
-hypothesis: the zero stratum is covered by the tenth balls of one finite disjoint family, whose
-LC31 cutoffs have pairwise disjoint closed supports inside the selected balls.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Bundle Manifold Set Metric Filter
 open scoped Topology ContDiff Manifold ENNReal
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 open DifferentialGeometry
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Operator
@@ -36,10 +25,6 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-/-- **The zero family on LPA04's tail.** S2's constants, then LCP04's (from `β 1 < ζ < 1`), then
-`T ≥ 20 Λ'` and `V ≥ T`; on ONE tail with ONE LC02 scale `ρ`, for every `r ∈ [Tρ, Vρ]` and all
-witness families, one finite disjoint selection covers the zero stratum by tenth balls and its
-LC31 cutoffs have disjoint closed supports inside the selected balls. -/
 theorem eventually_zero_cutoff_family_of_assignment (hdim : Module.finrank ℝ E = 3) :
     ∃ a₂ : ℝ, 0 < a₂ ∧ ∀ γ : ℝ, 0 < γ → γ < 1 / 10 → ∃ β₀ : ℝ, 0 < β₀ ∧ β₀ ≤ a₂ ∧
       ∀ β : ℕ → ℝ, 0 < β 2 → β 2 ≤ β₀ → β 3 ≤ threeSplittingExclusionThreshold.{u, 0} →

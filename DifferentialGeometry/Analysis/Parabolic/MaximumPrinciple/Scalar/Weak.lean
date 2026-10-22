@@ -595,7 +595,6 @@ theorem nonempty_parabolicUpperSupportAt_const_mul
     Nonempty (ParabolicUpperSupportAt G T X (fun s y => c * w s y) t x) := by
   exact h.map fun hs => hs.constMul c hc
 
-
 private theorem spacetimeSlab_isCompact
     [CompactSpace M] (T : Real) :
     IsCompact (spacetimeSlab (M := M) T) := by

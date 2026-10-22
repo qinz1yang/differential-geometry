@@ -4,7 +4,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 variable {M : Type*}
 
@@ -15,4 +15,4 @@ def traceFreeRicciNormSqOf
     (scalar ricciNormSq : Real -> M -> Real) (t : Real) (x : M) : Real :=
   traceFreeRicciNormSqAtOf (scalar t x) (ricciNormSq t x)
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

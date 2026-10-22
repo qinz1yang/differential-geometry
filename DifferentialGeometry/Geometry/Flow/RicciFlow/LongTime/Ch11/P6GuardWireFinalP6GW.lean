@@ -1,44 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6GuardWireP6GW
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6AnchorFifthFinalP6AN5
 
-/-!
-# GUARDWIRE G2b：hdistW final 全链 guarded 副本（O-CH11-GUARDWIRE，后缀 `_P6GW`）
-
-ANCHOR5 final 全链 `hdistW_finalSlab_of_hgood_local_noJ10_P6AN5` 的 guarded 孪生
-`hdistW_finalSlab_guarded_P6GW`：
-ShortSLT 侧改 `ShortSLTGuarded_C11KX`（KSWEXIT `shortSLT_guarded_C11KX`，无 binder），U 侧数据只在 KSWEXIT
-guard 点要求；
-top 窗口 seed localization 的 binder 从 hseedTop 换成 **`hseedG`（guarded hseed）**：同一结论
-（`d_s(seed(σ), x) ≤ d_σ(seed(σ), y) + L/√R_n`）只在 guard 点 `GuardKX_C11KX (R(σ, ·)) (Cg·R_n) Ct σ s
-x` 上要求。
-**`hseedG` 严格弱于 hseedTop、不循环**：guard 是逐点 worldline 预算（`2·Ct·max(R(σ, x), Cg·R_n)·(σ − s) ≤ 1`），不需要
-top 球 ceiling（`hanchor0`）、hpick 或 `hdistW` 槽；event 支里同形的量已由 WSBASE point-anchor PROVED
-（`hseedTopGuarded_seq_P6GW`）。final 支差的只是 point-anchor 核的 final-slab 孪生。
-
-**`hseedG` 的 repair target（三项，后继车道 brief；均为 event-slab 核的 final-slab 孪生，数学无新内容）**：
-1. P6M4 `ObservedHistory.edist_le_add_of_slab_ricci_P6M4`（I.8.3(b) 单 slab 距离畸变）→ final 孪生：slab 前提
-   `e : Fin H.eventCount`、`H.time e.castSucc < s`、`t < H.time e.succ`、度量 `(H.event
-e).incoming.flow.base.metric` 换成
-   final slab `(K.finalSlab h).restrictIncoming le_rfl h le_rfl`（`K.time last < s ≤ t <
-K.horizon`），点在 `K.stage last`；
-   估 ≈ 60–90 行（证明体逐字，只换 flow 与时间区间端点）。
-2. SEEDCL2 `ObservedHistory.seed_closure_firstExit_stopped_C11SC2`（及其内核
-`firstExit_distance_stopped_C11SC2`）→ final 孪生：
-   `j : Fin H.eventCount` / `h1 h2 : activeStage aSeed ≤ j.castSucc ≤ activeStage Tn` / `hv2 : v <
-H.time j.succ` / 所有
-   `(H.event j).incoming.flow` 换成 final slab flow 与 `Fin.last`（`h1 := Fin.le_last _`，`hv2 := v <
-K.horizon`），seed 点
-   `seedTrace.point (Fin.last _)`；`edist_lt_near_left_P6L4` 对 flow 通用可直接用；估 ≈ 170 行（stopped 核 35 +
-closure 135）。
-3. SEEDCL2 `windowScal_of_pickedTop_local_C11SC2`（+
-`deriv_of_hgood_slab_Cg_C11SC2`、`scalar_le_two_mul_of_localDeriv_C11SC2`）
-   → final 孪生：hgood 的 stage 桥由 `stageMetric_castSucc_apply` + `activeStage_eq_castSucc_C11PB` 换成
-   `stageMetric_last_of_lt` + `activeStage_eq_last_of_time_last_le`（ANCHOR5 final 文件已用的两条）；估 ≈ 200
-行。
-三项交付后，WSBASE `windowSeed_pointAnchor_C11WB` 的 final 版（≈ 80 行，证明逐字）+ 本文件 `hseedG` 的 producer
-（照 `hseedTopGuarded_seq_P6GW`，≈ 150 行）即消去 final 支 `hseedG`，`hdistW_finalSlab_guarded_P6GW` 结论不变。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -47,20 +9,17 @@ open Set Function Filter
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
 section FinalGuarded
 
-/-- **final 合同 guarded 形（`_P6GW`）**：ANCHOR4 `PickedBallShortWindow_final_P6AN4` 逐字，字段 (2) 梯度加
-KSWEXIT
-guard `GuardKX_C11KX (R(v, ·)) qthr Ct v v′ x`（witness / κ 字段不变）。 -/
 def PickedBallShortWindowGuarded_final_P6GW (β Rad qthr ρ κ ε C1 C2 : ℝ) (Ct Cgrad : ℝ≥0)
     (K : RetainedCoreHistory.{u}) (h : K.time (Fin.last K.eventCount) < K.horizon) (v : ℝ)
     (w : (K.stage (Fin.last K.eventCount)).Carrier) : Prop :=
@@ -96,7 +55,6 @@ def PickedBallShortWindowGuarded_final_P6GW (β Rad qthr ρ κ ε C1 C2 : ℝ) (
           (K.toHistory.stageMetric (K.toHistory.activeStage τ) τ)
           (riemannianBallOf (K.toHistory.stageMetric (K.toHistory.activeStage τ) τ) zz b))
 
-/-- **弱化 / inhabitant（`_P6GW`，PROVED）**：未 guard 的 final 合同 ⇒ guarded（丢 guard）。 -/
 theorem PickedBallShortWindow_final_P6AN4.guarded_P6GW {β Rad qthr ρ κ ε C1 C2 : ℝ} (Ct : ℝ≥0)
     {Cgrad : ℝ≥0} {K : RetainedCoreHistory.{u}} {h : K.time (Fin.last K.eventCount) < K.horizon}
     {v : ℝ} {w : (K.stage (Fin.last K.eventCount)).Carrier}
@@ -104,9 +62,6 @@ theorem PickedBallShortWindow_final_P6AN4.guarded_P6GW {β Rad qthr ρ κ ε C1 
     PickedBallShortWindowGuarded_final_P6GW β Rad qthr ρ κ ε C1 C2 Ct Cgrad K h v w :=
   ⟨hw.1, fun x hx v' hv' hwin hq _ ξ => hw.2.1 x hx v' hv' hwin hq ξ, hw.2.2⟩
 
-/-- **final 合同（guarded）⇐ hgood + guarded hseed + `hkappa`（`_P6GW`，PROVED ⇐ 显式输入，单个 `n`）**：AN4
-`pickedBallShortWindow_final_of_hgood_P6AN4` 的孪生；`hW`（窗口 seed localization）只在 guard 点
-`GuardKX_C11KX (R(σ, ·)) (Cg·R_n) Ct σ s x` 上要求，梯度字段只在 guard 点产出。证明体逐字（guard 透传）。 -/
 theorem pickedBallShortWindowGuarded_final_of_hgood_P6GW {Cg β Rad D T κ : ℝ} {Ct Cgrad : ℝ≥0}
     (K : ℕ → RetainedCoreHistory.{u})
     {Tn aSeed σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon}
@@ -177,7 +132,7 @@ theorem pickedBallShortWindowGuarded_final_of_hgood_P6GW {Cg β Rad D T κ : ℝ
     have hRadL' : Rad ≤ L n :=
       hRadL.trans (div_le_self hL0 (by norm_num))
     refine ⟨?_, ?_, ?_⟩
-    · -- (1) witness at the top time
+    ·
       intro x hx hRx
       have key : ∀ (k : Fin ((K n).eventCount + 1)) (hk : (K n).toHistory.activeStage (σ n) = k)
           (yk x' : ((K n).toHistory.stage k).Carrier), HEq (y n) yk →
@@ -216,7 +171,7 @@ theorem pickedBallShortWindowGuarded_final_of_hgood_P6GW {Cg β Rad D T κ : ℝ
       have hres := key (Fin.last (K n).eventCount) hact (yG n) x (hyG n) hx' hR'
       rw [hsm, hσ n] at hres
       exact hres
-    · -- (2) gradient on the window
+    ·
       intro x hx v' hv' hwin hRx hg ξ
       have hτ0 : 0 ≤ v' := ((K n).toHistory.time_nonneg _).trans hv'.1.le
       have hτh : v' ≤ (K n).toHistory.horizon := (hv'.2.trans (htK n)).le
@@ -297,7 +252,7 @@ theorem pickedBallShortWindowGuarded_final_of_hgood_P6GW {Cg β Rad D T κ : ℝ
         W.Q_pos.le
       exact (W.gradient ξ).trans (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right
         (mul_le_mul_of_nonneg_right hC2 hR0) (Real.sqrt_nonneg _)) (Real.sqrt_nonneg _))
-    · -- (3) κ on the window, trivial trace
+    ·
       intro τ hτ1 hτ2 hτ3 hτ4 z hz zz hzz b hb hbρ hball
       have hactτ : (K n).toHistory.activeStage τ = Fin.last (K n).eventCount :=
         (K n).toHistory.activeStage_eq_last_of_time_last_le τ hτ3.le
@@ -331,9 +286,6 @@ theorem pickedBallShortWindowGuarded_final_of_hgood_P6GW {Cg β Rad D T κ : ℝ
       exact kappa_sameStage_of_trace_P6AN3 (K n).toHistory hτσ (hactτ.trans hact.symm) x zz
         (hzz.trans hxz.symm) hκ hb hbρ (hK x hxb τ hτσ hwin') hball
 
-/-- **序列版（`_P6GW`，PROVISIONAL：binder = guarded hseed `hseedG`）**：AN4
-`pickedBallShortWindow_final_seq_of_hgood_P6AN4` 的孪生，`hseedTop` 换成**严格更弱**的 `hseedG`（同一结论只在 guard
-点要求）。 -/
 theorem pickedBallShortWindowGuarded_final_seq_P6GW {Cg β κ : ℝ} {Ct Cgrad : ℝ≥0}
     (K : ℕ → RetainedCoreHistory.{u})
     {Tn aSeed σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon}
@@ -407,8 +359,6 @@ theorem pickedBallShortWindowGuarded_final_seq_P6GW {Cg β κ : ℝ} {Ct Cgrad :
   exact pickedBallShortWindowGuarded_final_of_hgood_P6GW K hgood hC2 htl htK hσ hyG hRn n (hRpos n)
     (by linarith) hRadL (le_max_left Rad 1) (le_max_left β 1) hκ ha (by linarith) hW hK
 
-/-- **`hlocalGuarded_final_P6GW`（`_P6GW`，PROVED ⇐ 显式输入，构形通用）**：ANCHOR5 `hlocal_final_noJ10_P6AN5`
-的 guarded 孪生（输入梯度 / top 导数加 guard；prefix 导数、κ、pinching 不 guard，输出侧 guard 丢弃）。 -/
 theorem hlocalGuarded_final_P6GW {β : ℝ} {s t : ℕ → ℝ}
     {H : ℕ → RetainedCoreHistory.{u}}
     {G : ∀ n, ((H n).stage (Fin.last (H n).eventCount)).IncomingSlab
@@ -558,8 +508,6 @@ theorem hlocalGuarded_final_P6GW {β : ℝ} {s t : ℕ → ℝ}
   intro T hT hTs hTt hTa _ _ z hz _
   exact hkn T hT hTs hTt hTa z hz
 
-/-- **final top 时间导数（guarded，`_P6GW`，PROVED ⇐ hgood + guarded hseed 在 `n` 处）**：ANCHOR5
-`hderT_final_of_hgood_witness_P6AN5` 的孪生；证明体逐字（guard 透传）。 -/
 theorem hderTG_final_of_hgood_witness_P6GW {Cg β Rad : ℝ} {Ct : ℝ≥0}
     (K : ℕ → RetainedCoreHistory.{u})
     {Tn aSeed σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon}
@@ -701,7 +649,6 @@ theorem hderTG_final_of_hgood_witness_P6GW {Cg β Rad : ℝ} {Ct : ℝ≥0}
   simp only [hsm] at hres
   exact hres
 
-/-- **序列版（`_P6GW`，PROVISIONAL：binder = `hseedG`）**：`hderT_final_seq_of_hgood_P6AN5` 的孪生。 -/
 theorem hderTG_final_seq_P6GW {Cg β : ℝ} {Ct : ℝ≥0} (K : ℕ → RetainedCoreHistory.{u})
     {Tn aSeed σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon}
     {haT : ∀ n, aSeed n ≤ Tn n} {hsT : ∀ n, σ n ≤ Tn n} {has : ∀ n, aSeed n ≤ σ n}
@@ -764,8 +711,6 @@ theorem hderTG_final_seq_P6GW {Cg β : ℝ} {Ct : ℝ≥0} (K : ℕ → Retained
   have hdiv : β / R n ≤ L n ^ 2 / R n := div_le_div_of_nonneg_right hβL (hRpos n).le
   exact hderTG_final_of_hgood_witness_P6GW K hgood htl htK hσ hyG hRn n ha (by linarith) hW
 
-/-- **`topAnchorInputsGuarded_final_of_pickedBall_P6GW`（`_P6GW`，PROVED ⇐ 显式输入）**：ANCHOR5
-`topAnchorInputs_final_of_pickedBall_noJ10_P6AN5` 的 guarded 孪生；证明体逐字。 -/
 theorem topAnchorInputsGuarded_final_of_pickedBall_P6GW {β : ℝ} (hβ : β ≤ 1 / 2)
     {K : ℕ → RetainedCoreHistory.{u}} {t : ℕ → ℝ}
     (htl : ∀ n, (K n).time (Fin.last (K n).eventCount) < t n) (htK : ∀ n, t n < (K n).horizon)
@@ -884,11 +829,6 @@ theorem topAnchorInputsGuarded_final_of_pickedBall_P6GW {β : ℝ} (hβ : β ≤
       ((htl n).trans (htK n)) le_rfl).flow.scalar (t n) (yG n)) (t := t n) _ h.2.2
     ((K n).prefixAt_time_last _)
 
-/-- **`topAnchorInputsGuarded_final_of_hgood_P6GW`（`_P6GW`，PROVISIONAL：binder = `hseedG`（guarded
-hseed，
-严格弱于 hseedTop、不循环）+ `hslabSel`（J10 残余）+ final `hkappa` + hgood + FINCOND 层 supplies + `hR /
-hRlim`）**：
-ANCHOR5 `topAnchorInputs_final_of_hgood_noJ10_P6AN5` 的孪生；guard 常数 `Ctime + Ctg + 1`。 -/
 theorem topAnchorInputsGuarded_final_of_hgood_P6GW {β : ℝ} (hβ0 : 0 < β) (hβ : β ≤ 1 / 2)
     {K : ℕ → RetainedCoreHistory.{u}} {t : ℕ → ℝ}
     (htl : ∀ n, (K n).time (Fin.last (K n).eventCount) < t n) (htK : ∀ n, t n < (K n).horizon)
@@ -1016,13 +956,6 @@ end FinalGuarded
 
 section FinalChain
 
-/-- **G2b `hdistW_finalSlab_guarded_P6GW`（`_P6GW`，PROVISIONAL：binder = `hseedG`（guarded hseed，**严格弱于
-hseedTop、不循环**；repair = point-anchor 三核的 final-slab 孪生，见文件头）+ `hdepthAF`（⇐ J10GEN2A final）+
-`hslabSel`（J10 残余，阈值形不变，owner SLTLOCAL）+ final `hkappa` + hgood + FINCOND 层 supplies + K0 / HI +
-`hR / hRlim`；**无 hseedTop**、无 `hqR`）**：ANCHOR5 `hdistW_finalSlab_of_hgood_local_noJ10_P6AN5`
-的孪生，陈述只在
-hseedTop 位加 guard（→ `hseedG`）；ShortSLT 侧由 KSWEXIT `shortSLT_guarded_C11KX` 付。结论 = `hdistW`
-槽逐字（final 支）。 -/
 theorem hdistW_finalSlab_guarded_P6GW :
       ∀ {Ctime : ℝ≥0} {phi : ℝ → ℝ},
       (hphi : Perelman.AdmissiblePinchingFunction phi) →
@@ -1127,7 +1060,7 @@ theorem hdistW_finalSlab_guarded_P6GW :
                   ((Kh n).activeStage_mono (hsT n))) (y n) +
               ENNReal.ofReal (L n / Real.sqrt (R n))) →
       Tendsto L atTop atTop →
-      (∀ n, GC.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) (r n)) →
+      (∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) (r n)) →
       (∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - r n ^ 2) →
       Tendsto (fun n => R n * r n ^ 2) atTop atTop →
       (∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, (aSeed n : ℝ) ≤ σ n - T / R n) →
@@ -1171,10 +1104,4 @@ theorem hdistW_finalSlab_guarded_P6GW :
 
 end FinalChain
 
-/-- consumer（G2b，`_P6GW`）：旧 final 合同经弱化喂 guarded final top 输入（guarded 合同严格更弱）。 -/
-example := @PickedBallShortWindow_final_P6AN4.guarded_P6GW.{u}
-
-/-- consumer（G2b，`_P6GW`）：final 全链即 guarded final top-anchor 半的消费者。 -/
-example := @hdistW_finalSlab_guarded_P6GW.{u}
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

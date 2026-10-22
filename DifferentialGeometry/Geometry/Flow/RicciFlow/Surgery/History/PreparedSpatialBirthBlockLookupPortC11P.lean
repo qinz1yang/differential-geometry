@@ -1,31 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialQualitySurgery
-
-/-!
-# S-CH11-FIX11 port of astra `PreparedSpatialBirthBlockLookup`（`PortC11P`）
-
-来源：donor `PreparedSpatialBirthBlockLookup.lean`（Jui-Hui `chapter11-astra` @ `a73e4bdbfd`）。
-donor 文本在本树 elaboration 失败。本 port 只有 elaboration 层面修补
-（no statement / definition / proof idea altered；不加 `set_option`）：
-* `hzero` 里 `rw [S.initial_history]` 之后的 `rfl`：本树 `rw` 已用 `rfl` 关掉目标，多余的收尾
-  tactic 报 "No goals to be solved"（FIX6 坑 xiii）→ 删掉；
-* `S.quality_state_count …` / `S.quality_state_prefix …` / `S.quality_native_birth_block …`
-  点记号：这三个是 `PreparedSpatialQualityTransport` 里 `namespace PreparedSpatialChain` 的
-  private 定理，`open private … from` 只开放全名 → `PreparedSpatialChain.quality_… S …`
-  （同 `PreparedSpatialQualitySurgery`、FIX9 G5）；
-* `hObserved` 里 `simpa only [hindexH] using hLater`：`H.toHistory.event iH` 的类型依赖 `iH`
-  （`stage iH.castSucc` 等），simp 进不了 → 一般引理 `hgen : ∀ a b, a = b → (H.toHistory.event a).
-  SamePresentation X → (H.toHistory.event b).SamePresentation X`（`subst` 后 `exact id`）；
-* 1 处因全名变长的行折行（≤ 100 列）。
-
-原路径 `PreparedSpatialBirthBlockLookup` 是只 import 本文件的 re-export shim。
--/
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialQualitySurgeryPortC11P
 
 set_option autoImplicit false
 noncomputable section
-open Set DifferentialGeometry DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open Set DifferentialGeometry DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
-namespace GC.GeneralFlow
+namespace DifferentialGeometry.RicciFlow.Surgery
 universe u
 
 open private PreparedSpatialChain.quality_state_prefix
@@ -47,15 +27,12 @@ private theorem retained_event_samePresentation_of_heq
   cases eq_of_heq hE
   exact MetricCutCapEvent.SamePresentation.refl _
 
-/-- Locate an arbitrary event of the actual observation in its original native
-birth block. Later prefixes preserve the event presentation; only the affine
-construction supplies equality with the translated native event. -/
 theorem PreparedSpatialChain.exists_native_birth_block_of_observation_event
     {pBase : CutoffParameters} {C : ClosedBirthConstants}
     {P : OrientedThreeStage.{u}} {g : P.Metric}
     (S : PreparedSpatialChain pBase C P g)
     (hoffset : ∀ k : ℕ, (S.state (k + 1)).offset = (S.state k).history.eventCount)
-    {F : GC.Interface.RawSurgery P g} (hTower : F.tower = S.tower)
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} (hTower : F.tower = S.tower)
     (n : ℕ) (j : Fin (F.tower.history n).eventCount) :
     ∃ m : ℕ, m ≤ n ∧
       ∃ i : Fin (S.state (m + 1)).native.eventCount,
@@ -154,4 +131,4 @@ theorem PreparedSpatialChain.exists_native_birth_block_of_observation_event
     · exact ((S.tower.history n).toHistory.time_le_horizon_at j.succ).trans_eq
         (S.tower.horizon_eq n)
 
-end GC.GeneralFlow
+end DifferentialGeometry.RicciFlow.Surgery

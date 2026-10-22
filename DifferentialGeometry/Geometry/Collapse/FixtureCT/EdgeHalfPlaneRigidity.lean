@@ -1,37 +1,13 @@
 import DifferentialGeometry.Geometry.Collapse.FixtureC1.NoEdgeOfSplitting
 
-/-!
-# Pointed half-plane rigidity of edge points (lane O-FIXTURE-CT, kernel K-PR)
-
-`isEdgePoint p Δ b s` gives (review 75 section C.5, as in `NoEdgeOfSplitting`) a map
-`π : X → ℝ²` into the closed upper half plane with `π p = 0` and additive distortion `≤ b + s` on
-`B(p, 6)`. Dually to C.5 (which excludes a rank-two splitting at an edge point), the SOURCE side is
-used here: three points of `B(p, r)` with mutual distance `D` cannot exist when
-`2 (r + b + s)² < (D - (b + s))²`, because two of their images have first coordinates of the same
-sign, hence a non-negative inner product, hence distance at most `√2 (r + b + s)`.
-
-This is the kernel that locates the actual strong / weak edge sets of an explicit fixture: a point
-at height `h` above a reflection line of a flat collapsed region carries three such points at
-distance `2h` (angles 90°, 210°, 330°), so it is not an edge point once `h > 5 (b + s)`.
-
-* `exists_halfPlane_map_of_isEdgePoint_OFT`: the map `π` (factored out of
-  `not_isEdgePoint_of_hasEuclideanSplitting_two_FXC1`);
-* `normSq_sub_le_of_halfPlane_OFT`: two half-plane vectors with first coordinates of equal sign;
-* `not_isEdgePoint_of_three_points_OFT`: the three-point obstruction;
-* `not_isEdgePoint_sup_plane_OFT`: consumer — the origin of `(ℝ × ℝ, sup metric)` is not an edge
-  point for `b, s ≤ 1/200` (non-vacuity of the hypotheses).
--/
-
 set_option autoImplicit false
 
 open Set Metric
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 universe u v
 
-/-- **The half-plane map of an edge point** (review 75 C.5): `π = (F.fst, G ∘ F.snd)` with
-`π p = 0`, values in the closed upper half plane and distortion `≤ b + s` on `B(p, 6)`. -/
 theorem exists_halfPlane_map_of_isEdgePoint_OFT {X : Type u} [MetricSpace X] {p : X}
     {Δ b s : ℝ} (hb : b ≤ 1 / 6) (hs : s ≤ 1 / 7) (he : isEdgePoint.{u, v} p Δ b s) :
     0 < b ∧ 0 < s ∧ ∃ π : X → EuclideanSpace ℝ (Fin 2), π p = 0 ∧ (∀ x, 0 ≤ π x 1) ∧
@@ -101,15 +77,12 @@ theorem exists_halfPlane_map_of_isEdgePoint_OFT {X : Type u} [MetricSpace X] {p 
   rw [abs_sub_comm (dist x y) (dist (F.toFun x) (F.toFun y))] at h6
   linarith
 
-/-- Two vectors of the closed upper half plane whose first coordinates have the same sign are at
-most as far apart as the root of the sum of their squared norms. -/
 theorem normSq_sub_le_of_halfPlane_OFT (z w : EuclideanSpace ℝ (Fin 2)) (h0 : 0 ≤ z 0 * w 0)
     (hz : 0 ≤ z 1) (hw : 0 ≤ w 1) : ‖z - w‖ ^ 2 ≤ ‖z‖ ^ 2 + ‖w‖ ^ 2 := by
   rw [norm_sq_fin_two_SMR, norm_sq_fin_two_SMR, norm_sq_fin_two_SMR]
   simp only [PiLp.sub_apply]
   nlinarith [mul_nonneg hz hw]
 
-/-- Among three reals, two have a non-negative product. -/
 theorem exists_pair_mul_nonneg_OFT (a₁ a₂ a₃ : ℝ) :
     0 ≤ a₁ * a₂ ∨ 0 ≤ a₁ * a₃ ∨ 0 ≤ a₂ * a₃ := by
   by_contra h
@@ -118,9 +91,6 @@ theorem exists_pair_mul_nonneg_OFT (a₁ a₂ a₃ : ℝ) :
   nlinarith [mul_pos_of_neg_of_neg h13 h23, sq_nonneg a₃, mul_nonneg (sq_nonneg a₃)
     (le_of_lt (neg_pos.mpr h12))]
 
-/-- **Pointed half-plane rigidity (K-PR).** If `B(p, r)` (`r < 6`) contains three points at
-mutual distance at least `D` with `b + s ≤ D` and `2 (r + b + s)² < (D - (b + s))²`, then `p` is
-not a `(Δ, b, s)` edge point (`b ≤ 1/6`, `s ≤ 1/7`). -/
 theorem not_isEdgePoint_of_three_points_OFT {X : Type u} [MetricSpace X] {p x₁ x₂ x₃ : X}
     {Δ b s r D : ℝ} (hb : b ≤ 1 / 6) (hs : s ≤ 1 / 7) (hr : r < 6)
     (h₁ : dist x₁ p ≤ r) (h₂ : dist x₂ p ≤ r) (h₃ : dist x₃ p ≤ r)
@@ -133,7 +103,6 @@ theorem not_isEdgePoint_of_three_points_OFT {X : Type u} [MetricSpace X] {p x₁
   have hmem : ∀ x : X, dist x p ≤ r → x ∈ ball p 6 := fun x hx => by
     rw [mem_ball]
     linarith
-  -- norms of the images
   have hnorm : ∀ x : X, dist x p ≤ r → ‖π x‖ ^ 2 ≤ (r + (b + s)) ^ 2 := by
     intro x hx
     have h := hπ x (hmem x hx) p hpb
@@ -141,7 +110,6 @@ theorem not_isEdgePoint_of_three_points_OFT {X : Type u} [MetricSpace X] {p x₁
     have h0 := norm_nonneg (π x)
     have h1 : ‖π x‖ ≤ r + (b + s) := by linarith [h.1]
     exact pow_le_pow_left₀ h0 h1 2
-  -- distances of the images
   have hdist : ∀ x y : X, dist x p ≤ r → dist y p ≤ r → D ≤ dist x y →
       (D - (b + s)) ^ 2 ≤ ‖π x - π y‖ ^ 2 := by
     intro x y hx hy hxy
@@ -162,9 +130,6 @@ theorem not_isEdgePoint_of_three_points_OFT {X : Type u} [MetricSpace X] {p x₁
   · exact key x₁ x₃ h₁ h₃ h₁₃ h
   · exact key x₂ x₃ h₂ h₃ h₂₃ h
 
-/-- **Consumer (non-vacuity).** The origin of `ℝ × ℝ` with the sup metric is not a `(Δ, b, s)`
-edge point for `b, s ≤ 1/200`: the points `(1, 0)`, `(-1, 1)`, `(-1, -1)` are at distance `1` from
-the origin and at mutual distance `2`. -/
 theorem not_isEdgePoint_sup_plane_OFT {Δ b s : ℝ} (hb : b ≤ 1 / 200) (hs : s ≤ 1 / 200) :
     ¬ isEdgePoint.{0, v} ((0, 0) : ℝ × ℝ) Δ b s := by
   intro he
@@ -182,4 +147,4 @@ theorem not_isEdgePoint_sup_plane_OFT {Δ b s : ℝ} (hb : b ≤ 1 / 200) (hs : 
   · norm_num [Prod.dist_eq, Real.dist_eq]
   · nlinarith [hb0, hs0]
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

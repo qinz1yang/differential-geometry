@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Uniform.JetComparison.Tower
-
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Uniform.JetComparison.ReverseSecondDerivative
 
 open DifferentialGeometry.TensorMetric
@@ -11,7 +10,6 @@ open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundl
 open scoped Manifold Topology ContDiff ENNReal NNReal BigOperators
 
 namespace DifferentialGeometry
-namespace PDE
 namespace RicciFlow
 
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
@@ -79,5 +77,4 @@ theorem morreyTwoC_spec
   simpa only [morreyTwoC] using hmorrey
 
 end RicciFlow
-end PDE
 end DifferentialGeometry

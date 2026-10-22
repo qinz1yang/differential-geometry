@@ -1,38 +1,19 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatPairs
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatPairs
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidFoldData
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusMappingClassConsumers
 import DifferentialGeometry.Topology.ThreeManifold.Geometrization.NoCuts
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Interfaces
 
-/-!
-# The geometry of a flat closed triangle block
-
-Lane B3 (design `docs/geometrization/handoffs/20261004-design-b3-closed-triangle-assembly.md`,
-§0, §4, §5, with review 27: the flat family first). For charts `C` of a closed triangle block with
-`orbChi = 0` and a fold datum `D` on the flat triangle `C.closedEuclidShape`, the fold `flatMap`
-restricted to its open domain (`flatRestrict`) is a surjective local diffeomorphism onto the
-interior of the block whose same-image pairs are related by local isometries of the model
-(`foldRel_of_flatMap_eq`); the restricted model metric of `closedConnectionModel` (`E³` or `Nil`)
-therefore descends (`GeometricStructure.ofFold`), with the Thurston atlas of the cone profile and
-completeness from compactness of the closed block (`closedTriangleFlatGeometry`, model
-`closedTable ⟨d, hc⟩` by `closedTriangleFlatGeometry_model`). On a closed manifold `Q` this gives
-the one-piece geometric decomposition (`closedTriangleFlatDecomposition`), and with CF's flat fold
-(`CompactShape.exists_foldData_flat`) every closed triangle block with `orbChi = 0` has one
-(`closedTriangleBlockGeometry_of_flat`). The frozen `ClosedTriangleBlockGeometry` follows from the
-two curved families by the sign of `orbChi` (`closedTriangleBlockGeometry_of_curved`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 open Set Complex
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold GC.Geometry
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Geometry
 open scoped Topology ComplexConjugate ContDiff Manifold
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace ClosedTriangle
 
@@ -142,4 +123,4 @@ theorem closedTriangleBlockGeometry_of_curved
 
 end ClosedTriangle
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

@@ -4,24 +4,6 @@ import DifferentialGeometry.Topology.Manifold.ClosedBall
 import DifferentialGeometry.Topology.Manifold.ImmersionDifferential
 import Mathlib.Geometry.Manifold.Instances.Icc
 
-/-!
-# Chapter-14 assembly, item L1, step T2′ (handles in product form): the reparametrization map
-
-Lane ASM-L1b2. For an end isometry `A₀`, an angle `α`, two radial profiles `P₀`, `P₁`, a step `β`
-(values in `[0, 1]`) and a height profile `φ`, the ambient map
-`handleProductMap A₀ α P₀ P₁ β φ (z, t) = (A₀ R_{β t α} (P_{β t} (‖z‖²) • z), φ t)` of `ℝ² × ℝ`
-(`R_s = handlePlaneRot s`, `P_b = (1 - b) P₀ + b P₁ = handleProfileMix P₀ P₁ b`):
-* the mixed profiles keep `P_b 1 = 1`, `P_b > 0` and `(r P_b (r²))' > 0` on `[0, 1]` (convex
-  combinations; the condition is on `r ↦ r P (r²)`, not on `P` alone);
-* the map is smooth, its differential is bijective over the closed disk where `φ' ≠ 0` (block
-  triangular: the height part is `φ'`, the disk part is the slice `handleDiskMap`);
-* every slice `handleDiskMap A P` maps the closed unit disk ONTO itself (`handleDiskMap_surjOn`);
-  with `φ` increasing from `0` to `1` the map is a bijection of `closedBall 0 1 ×ˢ [0, 1]`.
-The lift to `ClosedCell 2 × Icc 0 1` (`handleLift`) of a smooth ambient map preserving that set is
-smooth, and of bijective differential where the ambient differential is bijective (chain rule
-through the inclusion, which is a smooth embedding of equal dimension).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -30,7 +12,7 @@ open Set Function Metric
 open DifferentialGeometry DifferentialGeometry.Topology Manifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 local instance diskCharts_ASML1b3M : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
@@ -38,9 +20,6 @@ local instance diskCharts_ASML1b3M : ChartedSpace (EuclideanHalfSpace 2) (Closed
 local instance diskSmooth_ASML1b3M : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellIsManifold 1
 
-/-! ## Mixed radial profiles -/
-
-/-- The radial profile at the step value `b`: `(1 - b) P₀ + b P₁`. -/
 def handleProfileMix (P₀ P₁ : ℝ → ℝ) (b s : ℝ) : ℝ := (1 - b) * P₀ s + b * P₁ s
 
 section Mix
@@ -94,9 +73,6 @@ theorem handleProfileMix_mono (hP₀ : ContDiff ℝ ∞ P₀) (hP₁ : ContDiff 
 
 end Mix
 
-/-! ## The slices map the closed disk onto itself -/
-
-/-- **Surjectivity of a slice.** -/
 theorem handleDiskMap_surjOn (A : EuclideanSpace ℝ (Fin 2) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 2))
     {P : ℝ → ℝ} (hP : ContDiff ℝ ∞ P) (hP1 : P 1 = 1) :
     SurjOn (handleDiskMap A P) (closedBall 0 1) (closedBall 0 1) := by
@@ -131,10 +107,6 @@ theorem handleDiskMap_surjOn (A : EuclideanSpace ℝ (Fin 2) ≃ₗᵢ[ℝ] Eucl
         rw [mul_div_assoc', mul_comm, hr', div_self hnu.ne']
       rw [hc, one_smul, hu, LinearIsometryEquiv.apply_symm_apply]
 
-/-! ## The ambient map -/
-
-/-- The ambient handle reparametrization
-`(z, t) ↦ (A₀ R_{β t α} (P_{β t} (‖z‖²) • z), φ t)`. -/
 def handleProductMap (A₀ : EuclideanSpace ℝ (Fin 2) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 2)) (α : ℝ)
     (P₀ P₁ β φ : ℝ → ℝ) (p : EuclideanSpace ℝ (Fin 2) × ℝ) : EuclideanSpace ℝ (Fin 2) × ℝ :=
   (handleDiskMap ((handlePlaneRot (β p.2 * α)).trans A₀) (handleProfileMix P₀ P₁ (β p.2)) p.1,
@@ -167,8 +139,6 @@ theorem contDiff_handleProductMap (hP₀ : ContDiff ℝ ∞ P₀) (hP₁ : ContD
     ((hb.mul (contDiff_const (c := α))).prodMk (hmix.smul contDiff_fst))
   exact (A₀.toContinuousLinearEquiv.contDiff.comp hrot).prodMk (hφ.comp contDiff_snd)
 
-/-- **The differential of the ambient map is bijective** over the closed disk, where `β ∈ [0, 1]`
-and `φ' ≠ 0`. -/
 theorem bijective_fderiv_handleProductMap (hP₀ : ContDiff ℝ ∞ P₀) (hP₁ : ContDiff ℝ ∞ P₁)
     (hP₀pos : ∀ s, 0 ≤ s → s ≤ 1 → 0 < P₀ s) (hP₁pos : ∀ s, 0 ≤ s → s ≤ 1 → 0 < P₁ s)
     (hP₀mono : ∀ r, 0 ≤ r → r ≤ 1 → 0 < deriv (fun r : ℝ => r * P₀ (r ^ 2)) r)
@@ -180,7 +150,6 @@ theorem bijective_fderiv_handleProductMap (hP₀ : ContDiff ℝ ∞ P₀) (hP₁
   have hFd : HasFDerivAt F (fderiv ℝ F p) p :=
     ((contDiff_handleProductMap A₀ α hP₀ hP₁ hβ hφ).differentiable (by simp) p).hasFDerivAt
   set D := fderiv ℝ F p with hD
-  -- the height part
   have h2 : HasFDerivAt (fun q => (F q).2)
       ((ContinuousLinearMap.snd ℝ (EuclideanSpace ℝ (Fin 2)) ℝ).comp D) p :=
     hasFDerivAt_snd.comp p hFd
@@ -188,7 +157,6 @@ theorem bijective_fderiv_handleProductMap (hP₀ : ContDiff ℝ ∞ P₀) (hP₁
       (deriv φ p.2 • ContinuousLinearMap.snd ℝ (EuclideanSpace ℝ (Fin 2)) ℝ) p :=
     ((hφ.differentiable (by simp) p.2).hasDerivAt).comp_hasFDerivAt p hasFDerivAt_snd
   have e2 := h2.unique h2'
-  -- the disk part of the slice
   set A := (handlePlaneRot (β p.2 * α)).trans A₀
   set P := handleProfileMix P₀ P₁ (β p.2)
   have hP : ContDiff ℝ ∞ P := contDiff_handleProfileMix hP₀ hP₁ _
@@ -221,7 +189,6 @@ theorem bijective_fderiv_handleProductMap (hP₀ : ContDiff ℝ ∞ P₀) (hP₁
     rw [hv0, Prod.mk_zero_zero]
   exact ⟨hinj, (LinearMap.injective_iff_surjective (f := D.toLinearMap)).mp hinj⟩
 
-/-- The ambient map preserves the closed solid cylinder. -/
 theorem handleProductMap_mapsTo (hP₀ : ContDiff ℝ ∞ P₀) (hP₁ : ContDiff ℝ ∞ P₁)
     (hP₀1 : P₀ 1 = 1) (hP₁1 : P₁ 1 = 1)
     (hP₀pos : ∀ s, 0 ≤ s → s ≤ 1 → 0 < P₀ s) (hP₁pos : ∀ s, 0 ≤ s → s ≤ 1 → 0 < P₁ s)
@@ -237,7 +204,6 @@ theorem handleProductMap_mapsTo (hP₀ : ContDiff ℝ ∞ P₀) (hP₁ : ContDif
     (handleProfileMix_one hP₀1 hP₁1 _) (handleProfileMix_pos (hβ0 t) (hβ1 t) hP₀pos hP₁pos)
     (handleProfileMix_mono hP₀ hP₁ (hβ0 t) (hβ1 t) hP₀mono hP₁mono) hz
 
-/-- The ambient map is injective on the closed solid cylinder. -/
 theorem handleProductMap_injOn (hP₀ : ContDiff ℝ ∞ P₀) (hP₁ : ContDiff ℝ ∞ P₁)
     (hP₀pos : ∀ s, 0 ≤ s → s ≤ 1 → 0 < P₀ s) (hP₁pos : ∀ s, 0 ≤ s → s ≤ 1 → 0 < P₁ s)
     (hP₀mono : ∀ r, 0 ≤ r → r ≤ 1 → 0 < deriv (fun r : ℝ => r * P₀ (r ^ 2)) r)
@@ -252,7 +218,6 @@ theorem handleProductMap_injOn (hP₀ : ContDiff ℝ ∞ P₀) (hP₁ : ContDiff
     (handleProfileMix_mono hP₀ hP₁ (hβ0 t) (hβ1 t) hP₀mono hP₁mono) hz hz' (congrArg Prod.fst h)
   rw [hzz]
 
-/-- The ambient map sends the closed solid cylinder ONTO itself. -/
 theorem handleProductMap_surjOn (hP₀ : ContDiff ℝ ∞ P₀) (hP₁ : ContDiff ℝ ∞ P₁)
     (hP₀1 : P₀ 1 = 1) (hP₁1 : P₁ 1 = 1) (hφ : ContinuousOn φ (Icc 0 1)) (hφ0 : φ 0 = 0)
     (hφ1 : φ 1 = 1) :
@@ -267,9 +232,6 @@ theorem handleProductMap_surjOn (hP₀ : ContDiff ℝ ∞ P₀) (hP₁ : ContDif
 
 end Ambient
 
-/-! ## Lifting ambient maps to the handle model `ClosedCell 2 × Icc 0 1` -/
-
-/-- The inclusion of the handle model into `ℝ² × ℝ`. -/
 def handleVal (q : ClosedCell 2 × Icc (0 : ℝ) 1) : EuclideanSpace ℝ (Fin 2) × ℝ :=
   ((q.1 : EuclideanSpace ℝ (Fin 2)), (q.2 : ℝ))
 
@@ -300,7 +262,6 @@ theorem injective_handleVal : Injective handleVal := by
   simp only [handleVal, Prod.mk.injEq] at h
   rw [Subtype.ext h.1, Subtype.ext h.2]
 
-/-- The lift of an ambient map preserving the closed solid cylinder. -/
 def handleLift (F : EuclideanSpace ℝ (Fin 2) × ℝ → EuclideanSpace ℝ (Fin 2) × ℝ)
     (hF : MapsTo F (closedBall 0 1 ×ˢ Icc 0 1) (closedBall 0 1 ×ˢ Icc 0 1))
     (q : ClosedCell 2 × Icc (0 : ℝ) 1) : ClosedCell 2 × Icc (0 : ℝ) 1 :=
@@ -367,4 +328,4 @@ theorem surjective_handleLift (hsurj : SurjOn F (closedBall 0 1 ×ˢ Icc 0 1)
 
 end Lift
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

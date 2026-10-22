@@ -7,7 +7,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Energy.Cu
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry.TensorMetric
   (metricDiffSq)
@@ -444,4 +444,4 @@ theorem forward_uniqueness_corrected_cutoff_energy_deriv_le
       (hBP x hx) (hBRic21 x hx) (hB5 x hx) (hB6 x hx)
       (hBR2g2 x hx) (hBRic2g2 x hx) (hB6g2 x hx)
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

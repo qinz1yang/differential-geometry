@@ -7,7 +7,6 @@ noncomputable section
 namespace DifferentialGeometry.LocalDegree
 open DifferentialGeometry.Homology
 
-
 abbrev EuclideanSphere (d : ℕ) := Metric.sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1
 
 def euclideanZeroSphereHomeomorphReal : EuclideanSphere 0 ≃ₜ ZeroSphere :=
@@ -15,7 +14,6 @@ def euclideanZeroSphereHomeomorphReal : EuclideanSphere 0 ≃ₜ ZeroSphere :=
     (fun x ↦ by
       simp only [Metric.mem_sphere, dist_zero_right]
       exact ((OrthonormalBasis.singleton (Fin 1) ℝ).repr.symm.norm_map x).symm ▸ Iff.rfl)
-
 
 @[simp]
 theorem euclideanZeroSphereHomeomorphReal_north :
@@ -48,7 +46,6 @@ def realZeroSphereReducedHomologyEquiv :
   map_add' c d := (reducedSingularHomologyZeroIso (ModuleCat.of ℤ ℤ)
     (TopCat.of ZeroSphere)).hom.hom.map_add' c d
 
-
 theorem realZeroSphereReducedHomologyEquiv_map (f : C(ZeroSphere, ZeroSphere))
     (c : reducedSingularHomology (ModuleCat.of ℤ ℤ) (TopCat.of ZeroSphere) 0) :
     realZeroSphereReducedHomologyEquiv
@@ -62,7 +59,6 @@ def euclideanZeroSphereReducedHomologyEquiv :
   (moduleIsoAddEquiv (reducedSingularHomologyIso (ModuleCat.of ℤ ℤ)
     euclideanZeroSphereHomeomorphReal.toHomotopyEquiv 0)).trans
       (realZeroSphereReducedHomologyEquiv.trans zeroSphereReducedEquiv)
-
 
 theorem euclideanZeroSphereReducedHomologyEquiv_apply
     (c : reducedSingularHomology (ModuleCat.of ℤ ℤ) (TopCat.of (EuclideanSphere 0)) 0) :
@@ -78,7 +74,6 @@ def euclideanSphereTopReducedHomologyEquiv : (d : ℕ) →
       (euclideanSphereReducedHomologySuccIso (ModuleCat.of ℤ ℤ) (d + 1) d)).trans
         (euclideanSphereTopReducedHomologyEquiv d)
 
-
 @[simp]
 theorem euclideanSphereTopReducedHomologyEquiv_zero :
     euclideanSphereTopReducedHomologyEquiv 0 = euclideanZeroSphereReducedHomologyEquiv := rfl
@@ -89,30 +84,25 @@ theorem euclideanSphereTopReducedHomologyEquiv_succ (d : ℕ)
       euclideanSphereTopReducedHomologyEquiv d
         ((euclideanSphereReducedHomologySuccIso (ModuleCat.of ℤ ℤ) (d + 1) d).hom c) := rfl
 
-
 def euclideanSphereTopGenerator (d : ℕ) :
     reducedSingularHomology (ModuleCat.of ℤ ℤ) (TopCat.of (EuclideanSphere d)) d :=
   (euclideanSphereTopReducedHomologyEquiv d).symm 1
-
 
 @[simp]
 theorem euclideanSphereTopReducedHomologyEquiv_generator (d : ℕ) :
     euclideanSphereTopReducedHomologyEquiv d (euclideanSphereTopGenerator d) = 1 :=
   (euclideanSphereTopReducedHomologyEquiv d).apply_symm_apply 1
 
-
 theorem euclideanSphereTopGenerator_ne_zero (d : ℕ) : euclideanSphereTopGenerator d ≠ 0 := by
   intro h
   have hh := congrArg (euclideanSphereTopReducedHomologyEquiv d) h
   simp at hh
-
 
 theorem euclideanSphereTopReducedHomologyEquiv_smul_generator (d : ℕ)
     (c : reducedSingularHomology (ModuleCat.of ℤ ℤ) (TopCat.of (EuclideanSphere d)) d) :
     euclideanSphereTopReducedHomologyEquiv d c • euclideanSphereTopGenerator d = c := by
   apply (euclideanSphereTopReducedHomologyEquiv d).injective
   simp
-
 
 theorem euclideanSphereTopGenerator_unique_coefficient (d : ℕ)
     (c : reducedSingularHomology (ModuleCat.of ℤ ℤ) (TopCat.of (EuclideanSphere d)) d) :
@@ -131,7 +121,6 @@ theorem euclideanSphereTopGenerator_zero_comparison :
   apply zeroSphereReducedEquiv.injective
   change euclideanSphereTopReducedHomologyEquiv 0 (euclideanSphereTopGenerator 0) = _
   rw [euclideanSphereTopReducedHomologyEquiv_generator, zeroSphereReducedEquiv_generator]
-
 
 theorem euclideanSphereTopGenerator_connecting (d : ℕ) :
     (euclideanSphereReducedHomologySuccIso (ModuleCat.of ℤ ℤ) (d + 1) d).hom

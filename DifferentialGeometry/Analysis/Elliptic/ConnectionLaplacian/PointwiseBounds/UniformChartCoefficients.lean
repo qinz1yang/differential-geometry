@@ -1,13 +1,12 @@
 import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.ChartCoordinateExpansion.LocalSecondDerivativeFormula
 import DifferentialGeometry.Geometry.Connection.LeviCivita.Chart.Smoothness
 import DifferentialGeometry.Analysis.Sobolev.Chart.SmoothDensity.Defs
+
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
-
 noncomputable section
-
 
 open Bundle Manifold Set IsManifold ContinuousLinearMap Filter
 open scoped Manifold Topology Bundle ContDiff BigOperators
@@ -127,7 +126,6 @@ theorem rawTensorConnLap_chartα_coeffs_uniform_bound_on_pouTsupport
                           (I := I) (M := M) g r s T₀ α idx jdx)))
                     ((toEuclidean (E := E)) ((extChartAt I α) b))) ^ 2 + 1) := by
   classical
-  -- The constant may depend on the fixed tensor, so bound its Laplacian component directly.
   let K_set : Set (EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) :=
     (fun b : M => (toEuclidean (E := E)) ((extChartAt I α) b)) ''
       tsupport (fun x : M => ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x)

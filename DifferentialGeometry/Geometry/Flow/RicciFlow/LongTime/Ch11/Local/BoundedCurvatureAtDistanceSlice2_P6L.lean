@@ -1,38 +1,21 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurvatureAtDistanceSlice
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BackwardTraceChainCapture_P6L
 
-/-!
-# L6-A spine 1(d)：`BoundedCurvatureAtDistanceSlice:23/73` 的 footprint 局部化（`_P6L`）
-
-原 `ST/BoundedCurvatureAtDistanceSlice.lean` 的 private `:23`
-`nonempty_backwardPointTrace_of_chain_of_not_capWindowPoint_aux` 与 `:73`
-`chain_traces_of_not_capWindowPoint_of_incomingSlab`（L6 `htrace` 的供给方）。导数界只经 `BTCC:409`
-在链球点及其 backward trace 上用 [V] ⇒ 改调 O-CH11-P6A3 G1 `BTCC:409_P6L`：
-* `:23_P6L`：区域 `U`（stage `k`）、链球成员 `hchainU`；`hslabs`/`hfinal` 照 `BTCC:409_P6L` 形。
-* `:73_P6L`：`U`（last stage）放 `hslabs` 前；`hslabs` 为 RetainedCoreHistory footprint 形（P6C 约定的
-  单 history 版，同 TL:47_P6L 的 `hderiv`）、`hderG` 限于 `U`；rebase 链 `pc` 的成员 `hchainUc`；
-  结论（= L6 `htrace` 形）在 `0 < δ k` 后加链球成员前提（与 P6C2 `_P6Lm` 的 `htrace` 同位）。
-  拼接链 `P` 的成员 `hchainUP` 照 `hspaceP` 的分支写；`extendHorizon` 后的 trace 照原文以
-  `⟨A.point, A.endpoint_eq, A.crossing⟩` 转回 `H`。
-私有 `:64` `sum_range_ite_add` 复制为 `_P6L`。证明体照抄；结论其余逐字。
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 namespace RetainedCoreHistory
-
 
 private theorem nonempty_backwardPointTrace_of_chain_of_not_capWindowPoint_aux_P6L
     (H : RetainedCoreHistory.{u}) {p : CutoffParameters}
@@ -100,11 +83,6 @@ private theorem sum_range_ite_add_P6L {Nc N : ℕ} (a b : ℕ → ℝ) :
   · refine Finset.sum_congr rfl fun j _ => ?_
     rw [ite_eq_right (by omega), Nat.add_sub_cancel_left]
 
-/-- **`_P6L`**：原 `RetainedCoreHistory.chain_traces_of_not_capWindowPoint_of_incomingSlab`（`SL:73`）。
-改动：区域 `U`（last stage）放 `hslabs` 前；`hslabs` footprint 形（RC 序列约定的单 history 版，trace 名
-`B`）、`hderG` 限于 `U`；rebase 链成员前提 `hchainUc`；结论的 `∀ N pp δ …` 在 `0 < δ k` 后加
-链球成员前提 `∀ k ≤ N, ∀ z ∈ B_t(pp k, δ k), z ∈ U`（rev1a C2.2；与 P6C2 `_P6Lm` 的 `htrace` 同位）。
-证明体照抄；结论其余逐字。 -/
 theorem chain_traces_of_not_capWindowPoint_of_incomingSlab_P6L
     (H : RetainedCoreHistory.{u}) (hend : H.time (Fin.last H.eventCount) = H.horizon) {s : ℝ}
     (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
@@ -293,18 +271,6 @@ theorem chain_traces_of_not_capWindowPoint_of_incomingSlab_P6L
   refine ⟨H'.toHistory.activeStage u', ?_, ⟨⟨A.point, A.endpoint_eq, A.crossing⟩⟩⟩
   exact H'.toHistory.activeStage_time_le u'
 
-/-- consumer：原 `SL:73`（carrier 全局 `EventSlabsDerivative` / `DerivativeBoundBefore`）由 `_P6L` 版取
-`U = univ` 推出（成员前提平凡）。 -/
-example : type_of% @chain_traces_of_not_capWindowPoint_of_incomingSlab.{u} := by
-  intro H hend s G hG t ht hts p records hcan hscale hacc Ctime qcan Dcap Dstar θ phi hphi hpinch
-    hpinchG hslabs hderG hDstar hDmodel y hnot Nc pc δc hpc0 hδc hchainc Mc lamc hMc hlamc N pp δ
-    M τ h0 hδ
-  exact chain_traces_of_not_capWindowPoint_of_incomingSlab_P6L H hend G hG ht hts records hcan
-    hscale hacc hphi hpinch hpinchG univ
-    (fun j _ hf _ _ _ v hv hR => hslabs j (j.castSucc_lt_succ.trans_le (Fin.le_last _)) _ v hv hR)
-    (fun y _ v hv hR => hderG y v hv hR) hDstar hDmodel y hnot pc δc hpc0 hδc hchainc
-    (fun _ _ _ _ => trivial) hMc hlamc N pp δ M τ h0 hδ (fun _ _ _ _ => trivial)
-
 end RetainedCoreHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

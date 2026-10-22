@@ -168,7 +168,6 @@ theorem traceNormalizedCurvatureEndomorphism_pullback_isPositive_iff_mem_nonnega
     exact traceNormalizedCurvatureEndomorphism_pullback_isPositive_of_mem_nonnegativeCone
       A h ι.toContinuousLinearMap
 
-
 theorem traceNormalizedCurvatureEndomorphism_metric_pullback_isPositive
     [T2Space M] (g : SmoothRiemannianMetric I M) (x : M)
     (hR : (⟨metricRm04At g x,

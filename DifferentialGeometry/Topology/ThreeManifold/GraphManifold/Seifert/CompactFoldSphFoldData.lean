@@ -2,26 +2,6 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Compact
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphBijective
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphInjective
 
-/-!
-# The fold data of the spherical compact triangles
-
-Lane CF-S3, tier 3, curvature `+4` (design `docs/geometrization/handoffs/
-20261004-design-cf-compact-triangle-fold.md`, §7, the interface `CompactShape.FoldData` of
-`SF/CompactFoldSpec.lean`). For a spherical `CompactShape` (`(2,2,n)`, `(2,3,3)`, `(2,3,4)`,
-`(2,3,5)` in any order) the fold is the core-replaced map `F` of `exists_sphFoldCore_bijOn` for
-`sphPreFold`, with the good set and cover of `CompactFoldSphGood`, `CompactFoldSphCover` and the
-injectivity `injOn_sphPreFold` (`exists_foldData_spherical`); `nonempty_foldData_of_sphCore`
-assembles the fields from the conclusions of the core replacement:
-* `U` is the open set of the core replacement (the core disc, a neighbourhood of the core circle
-  and the part of the good set outside the core, minus `0`);
-* the wall neighbourhoods are `sphWallNbhd G' sphPreFoldParams i` of `CompactFoldSphWalls` for
-  the open set `G'` of points of the good set outside the closed core disc, where `F = sphPreFold`
-  and the reflection identities `sphPreFold_refl` hold; the walls lie outside the core with its
-  margin (`sphCore_add_le_of_wall`), hence in `G'`;
-* the apex radii come from continuity: near each vertex the points lie outside the closed core
-  disc and in the germ piece of that vertex (`exists_sphApexRadius`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -29,7 +9,7 @@ noncomputable section
 open Complex Set Filter Metric
 open scoped ComplexConjugate ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace CompactShape
 
@@ -230,4 +210,4 @@ theorem exists_foldData_spherical (σ : CompactShape) (hs : σ.curv = .spherical
 
 end CompactShape
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

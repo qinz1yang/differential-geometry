@@ -1,52 +1,23 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyRoundedBaseBundleApplications
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyInteriorSublevel
 
-/-!
-# FC42 packet T2a: the pieces of the rounded circle region
-
-Review 40 §3.1 step 3–4 and §3.2. The rounded circle region `R' = proj⁻¹{rounding ≤ 0}` is the
-sublevel `{f ≤ 0}` of `f = rounding ∘ proj` on the open set `domain ⊆ int W`
-(`roundedFunction`); its level is regular (the projection is a submersion and `rounding` is regular
-on its zero level) and it is compact (`isCompact_rounded`, T1b). The B1-interior cutoff
-(`exists_regular_extension_of_interior_sublevel`, `Closure/AssemblyInteriorSublevel.lean`) gives a
-global regular function `F = roundedExtension` with the same sublevel, whose B1 slice structure
-(`carrierSublevelChartedSpace`, `Closure/AssemblySublevelPieces.lean`) makes
-`RoundedTotal = {x // F x ≤ 0}` a compact `𝓡∂ 3` manifold.
-
-The pieces are indexed by the components `j` of the rounded base (T1a), NOT by the components of
-the total space: `roundedRegionPiece j` is the open and closed part of `RoundedTotal` over the base
-component `j`. It is connected because the projection is an open surjection with connected fibres
-(T1b). So the pieces are exactly the components of the rounded circle region.
-
-* `roundedFunction`, `contMDiffOn_roundedFunction`, `roundedFunction_regular`,
-  `rounded_eq_sublevel`; `roundedExtension` and its spec lemmas;
-* `RoundedTotal` with the named instances `roundedTotal_{chartedSpace,isManifold,compactSpace}_ASMTOR`,
-  the projection `roundedTotalProj : RoundedTotal → roundedBase`;
-* `roundedRegionPiece j : PieceEmbedding W` with `range_roundedRegionPiece` (= `val '' proj⁻¹(B_j)`),
-  `iUnion_range_roundedRegionPiece` (= `R.rounded`), `pairwise_disjoint_range_roundedRegionPiece`,
-  `range_roundedRegionPiece_subset_interior`, `roundedRegionPiece_isBoundaryPoint_iff`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 namespace CircleRegion
 
 variable {W : CompactCarrier.{u}} (R : CircleRegion W)
 
-/-! ## The defining function on `W` -/
-
 open Classical in
-/-- The defining function of the rounded region on `W`: `rounding ∘ proj` on `domain`, `1` off it. -/
 def roundedFunction : W.Carrier → ℝ := fun x =>
   if hx : x ∈ R.domain then R.rounding (R.proj ⟨x, hx⟩) else 1
 
@@ -91,7 +62,6 @@ theorem mfderiv_roundedFunction_apply (x : R.domain) (w : TangentSpace W.model x
     R.roundedFunction_comp_val
   exact h1.symm.trans (h3.trans h2)
 
-/-- The level `{rounding ∘ proj = 0}` is regular. -/
 theorem roundedFunction_regular (x : W.Carrier) (hx : x ∈ R.domain)
     (h0 : R.roundedFunction x = 0) : mfderiv W.model 𝓘(ℝ, ℝ) R.roundedFunction x ≠ 0 := by
   let y : R.domain := ⟨x, hx⟩
@@ -130,8 +100,6 @@ theorem isCompact_roundedFunction_sublevel :
     IsCompact {x | x ∈ R.domain ∧ R.roundedFunction x ≤ 0} :=
   R.rounded_eq_sublevel ▸ R.isCompact_rounded
 
-/-! ## The global extension -/
-
 theorem exists_roundedExtension :
     ∃ F : W.Carrier → ℝ, ContMDiff W.model 𝓘(ℝ, ℝ) ∞ F ∧
       (∀ x, F x = 0 → mfderiv W.model 𝓘(ℝ, ℝ) F x ≠ 0) ∧
@@ -142,8 +110,6 @@ theorem exists_roundedExtension :
   exists_regular_extension_of_interior_sublevel W R.domain R.domain_interior R.roundedFunction 0
     R.contMDiffOn_roundedFunction R.roundedFunction_regular R.isCompact_roundedFunction_sublevel
 
-/-- A global smooth function on `W`, regular on its zero level, whose sublevel `{≤ 0}` is the
-rounded circle region (chosen by the B1-interior cutoff). -/
 def roundedExtension : W.Carrier → ℝ :=
   Classical.choose R.exists_roundedExtension
 
@@ -168,9 +134,6 @@ theorem roundedExtension_eq_zero_iff {x : W.Carrier} :
     R.roundedExtension x = 0 ↔ (x ∈ R.domain ∧ R.roundedFunction x = 0) :=
   (Classical.choose_spec R.exists_roundedExtension).2.2.2.2.2 x
 
-/-! ## The rounded total space -/
-
-/-- The rounded circle region as a subtype of `W` (the sublevel of `roundedExtension`). -/
 abbrev RoundedTotal : Type u :=
   {x : W.Carrier // R.roundedExtension x ≤ 0}
 
@@ -221,7 +184,6 @@ theorem roundedTotal_isBoundaryPoint_iff {x : R.RoundedTotal} :
 theorem roundedTotal_mem_domain (x : R.RoundedTotal) : x.1 ∈ R.domain :=
   (roundedExtension_le_zero_iff.mp x.2).1
 
-/-- A point of the rounded total space as a point of the domain. -/
 def roundedTotalDomain (x : R.RoundedTotal) : R.domain :=
   ⟨x.1, R.roundedTotal_mem_domain x⟩
 
@@ -237,7 +199,6 @@ theorem rounding_proj_roundedTotalDomain_le (x : R.RoundedTotal) :
   rw [← R.roundedFunction_apply]
   exact (roundedExtension_le_zero_iff.mp x.2).2
 
-/-- The projection of the rounded total space to the rounded base. -/
 def roundedTotalProj (x : R.RoundedTotal) : R.roundedBase :=
   ⟨R.proj (R.roundedTotalDomain x), R.rounding_proj_roundedTotalDomain_le x⟩
 
@@ -251,13 +212,9 @@ theorem continuous_roundedTotalProj : Continuous R.roundedTotalProj :=
 theorem contMDiff_roundedTotalProj : ContMDiff (𝓡∂ 3) (𝓡∂ 2) ∞ R.roundedTotalProj :=
   contMDiff_roundedBase_iff.mpr (R.proj_smooth.comp R.contMDiff_roundedTotalDomain)
 
-/-- A point of the domain over the rounded base, as a point of the rounded total space. -/
 def roundedTotalOfDomain (y : R.domain) (hy : R.rounding (R.proj y) ≤ 0) : R.RoundedTotal :=
   ⟨y.1, roundedExtension_le_zero_iff.mpr ⟨y.2, by rw [R.roundedFunction_apply y]; exact hy⟩⟩
 
-/-! ## The pieces -/
-
-/-- The part of the rounded total space over the rounded base component `j`. -/
 def roundedPieceOpens (j : ConnectedComponents R.roundedBase) :
     TopologicalSpace.Opens R.RoundedTotal :=
   ⟨R.roundedTotalProj ⁻¹' (R.roundedBaseComponent j : Set R.roundedBase),
@@ -275,7 +232,6 @@ theorem roundedTotalProj_mem_component_iff {j : ConnectedComponents R.roundedBas
   rw [mem_range_roundedBaseIncl_iff]
   exact ⟨fun h => ⟨_, h⟩, fun ⟨_, h⟩ => h⟩
 
-/-- The piece over `B_j`, read in `W`, is the preimage of `B_j`. -/
 theorem image_val_roundedPieceOpens (j : ConnectedComponents R.roundedBase) :
     (fun q : R.roundedPieceOpens j => (q.1 : W.Carrier)) '' univ =
       Subtype.val '' (R.proj ⁻¹' range (R.roundedBaseIncl j)) := by
@@ -302,7 +258,6 @@ theorem connectedSpace_roundedPieceOpens (j : ConnectedComponents R.roundedBase)
   obtain ⟨_, ⟨q, -, -⟩⟩ := hconn.nonempty
   exact @ConnectedSpace.mk _ _ ⟨hind.isPreconnected_image.mp hconn.isPreconnected⟩ ⟨q⟩
 
-/-- **The rounded region piece over the base component `j`.** -/
 def roundedRegionPiece (j : ConnectedComponents R.roundedBase) : PieceEmbedding W :=
   haveI : CompactSpace (R.roundedPieceOpens j) :=
     isCompact_iff_compactSpace.mp (R.isClosed_roundedPieceOpens j).isCompact
@@ -333,7 +288,6 @@ theorem roundedRegionPiece_map_apply (j : ConnectedComponents R.roundedBase)
     (R.roundedRegionPiece j).map q = ((show R.roundedPieceOpens j from q).1 : W.Carrier) :=
   rfl
 
-/-- Its range: the actual part `proj⁻¹(B_j)` of the rounded circle region. -/
 theorem range_roundedRegionPiece (j : ConnectedComponents R.roundedBase) :
     range (R.roundedRegionPiece j).map =
       Subtype.val '' (R.proj ⁻¹' range (R.roundedBaseIncl j)) := by
@@ -378,7 +332,6 @@ theorem range_roundedRegionPiece_subset_interior (j : ConnectedComponents R.roun
   (R.range_roundedRegionPiece_subset_rounded j).trans R.rounded_subset_interior
 
 variable {R} in
-/-- `∂P_j = P_j ∩ {rounding ∘ proj = 0}`. -/
 theorem roundedRegionPiece_isBoundaryPoint_iff {j : ConnectedComponents R.roundedBase}
     {q : (R.roundedRegionPiece j).Piece} :
     (𝓡∂ 3).IsBoundaryPoint q ↔ R.roundedFunction ((R.roundedRegionPiece j).map q) = 0 := by
@@ -388,4 +341,4 @@ theorem roundedRegionPiece_isBoundaryPoint_iff {j : ConnectedComponents R.rounde
 
 end CircleRegion
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

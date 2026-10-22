@@ -1,20 +1,13 @@
-import
-DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopAnnulusIncidence
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopProjectionSigns
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopSublevelExact
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopAnnulusIncidence
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopProjectionSigns
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopSublevelExact
 
-/-!
-Every time of the original ball annulus projects into the SAME genuine compact cornered base.
-Actual padded cap exclusion and original whole-enddisk incidence force the global sublevels.
--/
 set_option autoImplicit false
 noncomputable section
 open Set Function Metric Manifold DifferentialGeometry DifferentialGeometry.Topology
-open GC.GraphManifold
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 theorem loopBallArcBase_section (t : Set.Icc (0 : ℝ) 1) :
     loopCircleSection (loopBallArcBase t) = loopBallAnnulus (1,t) := by
@@ -135,4 +128,4 @@ theorem loopBallArcBase_cornerBase (t : Set.Icc (0 : ℝ) 1) :
   · exact (loopBallArcBase_ballZero t).le
   · exact loopBallArcBase_coreNonpos t
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

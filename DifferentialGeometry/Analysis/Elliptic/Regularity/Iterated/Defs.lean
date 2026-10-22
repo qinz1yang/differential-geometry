@@ -1,7 +1,6 @@
 import DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.Chart.LocalRegularity
 import DifferentialGeometry.Analysis.Spectral.Scalar.Resolvent
 
-
 noncomputable section
 
 open Bundle Manifold MeasureTheory Set Filter

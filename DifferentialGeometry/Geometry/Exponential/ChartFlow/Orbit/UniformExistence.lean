@@ -6,6 +6,7 @@ import DifferentialGeometry.Geometry.Exponential.ChartFlow.Orbit.UniformUniquene
 import DifferentialGeometry.Geometry.Geodesic.Equation.FromIntegralCurve
 import DifferentialGeometry.Geometry.Geodesic.Maximal.Interval
 import DifferentialGeometry.Geometry.Geodesic.Flow.ChartPhase
+
 open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
@@ -33,7 +34,6 @@ open DifferentialGeometry.Geometry.Riemannian.Geodesic
 section UniformConfinement
 
 variable [I.Boundaryless] [CompleteSpace E]
-
 
 omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [I.Boundaryless]
     [CompleteSpace E] in
@@ -184,7 +184,6 @@ end UniformChartCoordExistence
 section UniformChartPhaseODE
 
 variable [I.Boundaryless] [CompleteSpace E]
-
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [CompleteSpace E] in
 lemma orbit_hasDerivAt_chartPhaseVF_uniform

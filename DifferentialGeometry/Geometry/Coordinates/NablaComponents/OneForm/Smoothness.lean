@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Coordinates.NablaComponents.OneForm.Moving
+
 open DifferentialGeometry.Tensor.Multilinear
 
 set_option autoImplicit false
@@ -17,7 +18,6 @@ variable {H : Type*} [TopologicalSpace H]
 variable {I : ModelWithCorners 𝕜 E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 variable [IsManifold I 1 M] [IsManifold I 2 M] [IsManifold I ∞ M]
-
 
 private theorem coordinateFrame_coeff_contMDiffAt
     (Z : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M -> Type _))
@@ -115,7 +115,6 @@ theorem oneForm_eval_coordinateFrame_contMDiffAt
   exact congrArg
     (fun A : Tensor0SModel 1 𝕜 E => A (fun _ : Fin 1 => coordinateFrameAt (I := I) x₀ j y))
     (tensor0SSpace_continuousLinearEquiv_apply 1 y (α y)).symm
-
 
 theorem nabla0SFun_one_eval_smooth_slots
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))

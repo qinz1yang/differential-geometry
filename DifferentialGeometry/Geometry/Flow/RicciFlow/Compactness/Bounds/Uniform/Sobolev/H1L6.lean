@@ -1,5 +1,4 @@
 import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.OperatorField.H1H2Composition
-
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Metric.LoweringJetTower
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Uniform.JetComparison.Tower
 
@@ -11,12 +10,10 @@ set_option autoImplicit false
 
 noncomputable section
 
-
 open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal NNReal BigOperators
 
 namespace DifferentialGeometry
-namespace PDE
 namespace RicciFlow
 
 open DifferentialGeometry.CheegerGromovCompactness
@@ -244,7 +241,6 @@ theorem h1Lp6RS_uniform
     _ = C * ‖S‖ := by simp only [C]; ring
 
 end RicciFlow
-end PDE
 end DifferentialGeometry
 
 end

@@ -5,7 +5,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle _root_.Manifold Set _root_.MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
@@ -187,6 +187,6 @@ theorem exists_anchored_scalar_bound
   rw [hepsilon_value] at hbadReal
   linarith only [hbadReal, hv]
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

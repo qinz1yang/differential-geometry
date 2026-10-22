@@ -4,23 +4,15 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.MasterFlowC
 
 set_option autoImplicit false
 
-/-!
-# CH12-S85 / G1a: continuity in time of `inner` and `ricciTensor` of the stage metrics at fixed `(z, V)`
-
-On the time domain `stageDomain j` of a stage `j` of an observed history, `r ↦ g_r(V,V)` and
-`r ↦ Ric_{g_r}(V,V)` are continuous (`stage_inner_ricci_continuousOn_S85`); `actS_mem_stageDomain_S85`
-puts every `r ∈ [0, horizon]` in the domain of its active stage.
--/
-
 noncomputable section
 
 open Set Filter Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
+  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
-  DifferentialGeometry.Geometry.Riemannian GC.LongTime
+  DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff Topology
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -94,14 +86,11 @@ theorem actS_mem_stageDomain_S85 (K : ObservedHistory.{u}) {r : ℝ} (hr : r ∈
     rw [hj] at h2
     exact absurd h2 (not_le.mpr (Fin.castSucc_lt_succ (i := i)))
 
-/-- The LTF03 vector defect `|2 r Ric(V,V) + g(V,V)| ≤ η g(V,V)` of the stage metric `g = stageMetric j r`
-at one point and one vector. -/
 def DefectAt_S85 (K : ObservedHistory.{u}) (j : Fin (K.eventCount + 1)) (z : (K.stage j).Carrier)
     (V : TangentSpace ThreeModel z) (η r : ℝ) : Prop :=
   |2 * r * ricciTensor (K.stageMetric j r) z V V + (K.stageMetric j r).inner z V V| ≤
     η * (K.stageMetric j r).inner z V V
 
-/-- Closedness of the vector defect in time on a stage: left-closedness at the right end. -/
 theorem defectAt_closed_S85 (K : ObservedHistory.{u}) (j : Fin (K.eventCount + 1))
     (z : (K.stage j).Carrier) (V : TangentSpace ThreeModel z) (η : ℝ) {a s : ℝ} (has : a < s)
     (hdom : Icc a s ⊆ K.stageDomain j) (h : ∀ r ∈ Ico a s, DefectAt_S85 K j z V η r) :
@@ -119,4 +108,4 @@ theorem defectAt_closed_S85 (K : ObservedHistory.{u}) (j : Fin (K.eventCount + 1
     ((hF s ⟨has.le, le_rfl⟩).mono Ico_subset_Icc_self)
     ((hG' s ⟨has.le, le_rfl⟩).mono Ico_subset_Icc_self) h
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

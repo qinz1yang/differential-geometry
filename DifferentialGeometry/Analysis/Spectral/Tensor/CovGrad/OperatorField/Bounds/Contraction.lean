@@ -17,9 +17,7 @@ open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
-
 noncomputable section
-
 
 open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal BigOperators
@@ -40,7 +38,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 variable [CompleteSpace E]
-
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [CompleteSpace E] in
@@ -165,7 +162,6 @@ lemma riemannianFiberNormSq_repr_of_orthoFrame_cb
   · intro K _ hK; exact absurd (Subsingleton.elim K (fun k : Fin 0 => k.elim0)) hK
   · intro h; exact absurd (Finset.mem_univ (fun k : Fin 0 => k.elim0)) h
 
-
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
     [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] [CompleteSpace E] in
 private lemma fiberNormSqComponent_comp_eq
@@ -215,7 +211,6 @@ private lemma fiberNormSqComponent_comp_eq
   have hwcomp : wval (fun k : Fin r => e (P k)) =
       fiberNormSqComponent (I := I) (M := M) g x 0 r Wx n e K₀ P := rfl
   rw [hwcomp, smul_eq_mul]
-
 
 omit [CompactSpace M] [I.Boundaryless] [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [T2Space M]
@@ -272,7 +267,6 @@ theorem riemannianFiberNormSq_comp_le_mul
       ∑ P : Fin r → Fin n, ∑ J : Fin s → Fin n,
         (fiberNormSqComponent (I := I) (M := M) g x r s Φx n e P J) ^ 2 from Finset.sum_comm,
     hΦrepr]
-
 
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] in

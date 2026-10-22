@@ -1,21 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldCornerInf
 
-/-!
-# The corner map at the cusp `∞` of the `(p, ⊤, ⊤)` fold
-
-Lane A4, tier 2 (design `docs/geometrization/handoffs/20261004-design-a4-cone-fold.md`, §5).
-`angleInf x₁ x₂` blends `angleZeroInf` (near wall 0) and `angleOneInf` (near wall 1) with the step
-`coneStep x₁ x₂` in `x`; `cornerInf x₁ x₂ Y₁ Y₂ z = R∞(y) e^{i angleInf}` with the bent outer
-profile `R∞ = outerProfile K Y₁ Y₂`. Since both angles increase along horizontal lines and
-`angleOneInf > π/2 > angleZeroInf`, the blend is strictly increasing for every choice of the step
-(`exists_hasDerivAt_angleInf`), so `cornerInf` has nonzero Jacobian `-R∞ R∞' ∂ₓ angleInf` on the
-whole domain `domOne` of `bridgeOne` (`det_fderiv_cornerInf_ne_zero`). It equals `bridgeZero` for
-`x ≤ x₁, y ≤ Y₁` and `bridgeOne` for `x ≥ x₂, y ≤ Y₁` (`cornerInf_eq_bridgeZero`,
-`cornerInf_eq_bridgeOne`), is equivariant for the wall reflections near the walls
-(`cornerInf_refl_zero`, `cornerInf_refl_one`), takes values in the closed upper half-plane on the
-strip `0 ≤ x ≤ W` (`angleInf_mem_Icc`), and is injective there (`cornerInf_injOn`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -23,7 +7,7 @@ noncomputable section
 open Complex Filter
 open scoped ComplexConjugate ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace ConeShape
 
@@ -236,4 +220,4 @@ theorem norm_cornerInf (P : InfParams) (hY₂ : P.Y₂ < Real.sqrt σ.constK)
 
 end ConeShape
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

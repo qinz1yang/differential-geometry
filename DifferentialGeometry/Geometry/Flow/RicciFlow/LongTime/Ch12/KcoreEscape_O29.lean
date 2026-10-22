@@ -1,37 +1,22 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.MicroZeroOrderDoubled_O23
 
-/-!
-# CH12-O29, group 1: the escape-radius reduction of the K-core (KL70.2, first step)
-
-The K-core binder `hcore` of `hKcan_v2_of_branchesA_O23` (`[FROZEN] CH12-O23` (1)) is reduced to
-the statement `hNoEsc` (`[FROZEN] CH12-O29`): no sequence of late slices with base points
-`y n` of curvature `→ ∞`, outside `capPt A`, has normalized curvature bounded on every normalized
-ball `B(y n, r / √R(y n))`, `r < ρ`, while points `z n` of normalized curvature `→ ∞` escape
-exactly at normalized distance `ρ ≤ A`.
-
-* `hcore_of_noEscape_O29`: the reduction (contradiction sequence at `Q = Λ = T = n + 1`,
-  `ρ := sInf` of the upward closed escape set, re-indexing with radii `min A (ρ + 1 / (k + 1))`).
-* `hKcan_of_noEscape_O29`: `hKcan_v2` from `hNoEsc` and the K-cap binder `hcap`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Topology
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian Set Filter
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {δ : ℝ → ℝ}
 
-/-- A ball of nonpositive radius is empty. -/
 theorem not_mem_riemannianBallOf_of_nonpos_O29 {M : Type*} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
     (g' : SmoothRiemannianMetric ThreeModel M) (x w : M) {r : ℝ}
@@ -41,8 +26,7 @@ theorem not_mem_riemannianBallOf_of_nonpos_O29 {M : Type*} [TopologicalSpace M]
   rw [ENNReal.ofReal_of_nonpos hr] at hw'
   exact ENNReal.not_lt_zero hw'
 
-/-- **Escape-radius reduction of the K-core** (`[FROZEN] CH12-O29`, G1). -/
-theorem hcore_of_noEscape_O29 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
+theorem hcore_of_noEscape_O29 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (capPt : ℝ → ∀ s : RegularSlice F.observation, s.stage.Carrier → Prop)
     (hNoEsc : ∀ A : ℝ, 0 < A → ∀ (s : ℕ → RegularSlice F.observation)
       (y z : ∀ n, (s n).stage.Carrier) (ρ : ℝ),
@@ -71,7 +55,6 @@ theorem hcore_of_noEscape_O29 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
           metricScalarAt s.metric z ≤ Q * metricScalarAt s.metric y := by
   intro A hA
   by_contra hfail
-  -- the contradiction sequence at `Q = Λ = T = n + 1`
   have key : ∀ n : ℕ, ∃ s : RegularSlice F.observation, (n : ℝ) + 1 ≤ s.time ∧
       ∃ y : s.stage.Carrier,
         (Hp.parameters.neckRadius s.time ^ 2)⁻¹ ≤ metricScalarAt s.metric y ∧
@@ -89,7 +72,6 @@ theorem hcore_of_noEscape_O29 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
   set Rn : ℕ → ℝ := fun n => metricScalarAt (s n).metric (y n) with hRn
   have hRpos : ∀ n, 0 < Rn n := fun n =>
     lt_of_lt_of_le (by linarith [(Nat.cast_nonneg n : (0 : ℝ) ≤ n)]) (hΛ n)
-  -- the escape set
   set E : Set ℝ := {r | 0 ≤ r ∧ ∀ C : ℝ, ∃ᶠ n in atTop,
     ∃ w ∈ riemannianBallOf (s n).metric (y n) (r / Real.sqrt (Rn n)),
       C * Rn n < metricScalarAt (s n).metric w} with hE
@@ -114,7 +96,6 @@ theorem hcore_of_noEscape_O29 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
     intro r hr
     obtain ⟨r₀, hr₀, hlt⟩ := exists_lt_of_csInf_lt ⟨A, hAE⟩ hr
     exact hup r₀ r hr₀ hlt.le
-  -- the escape radii
   set rk : ℕ → ℝ := fun k => min A (ρ + 1 / ((k : ℝ) + 1)) with hrk
   have hεpos : ∀ k : ℕ, 0 < 1 / ((k : ℝ) + 1) := fun k => by positivity
   have hrkE : ∀ k, rk k ∈ E := by
@@ -175,8 +156,7 @@ theorem hcore_of_noEscape_O29 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
     exact riemannianBallOf_mono _ _
       (div_le_div_of_nonneg_right hrkr (Real.sqrt_nonneg _)) (hw k)
 
-/-- `hKcan_v2` from the escape statement `hNoEsc` and the K-cap binder (`[FROZEN] CH12-O29`). -/
-theorem hKcan_of_noEscape_O29 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
+theorem hKcan_of_noEscape_O29 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (capPt : ℝ → ∀ s : RegularSlice F.observation, s.stage.Carrier → Prop)
     (hNoEsc : ∀ A : ℝ, 0 < A → ∀ (s : ℕ → RegularSlice F.observation)
       (y z : ∀ n, (s n).stage.Carrier) (ρ : ℝ),
@@ -211,4 +191,4 @@ theorem hKcan_of_noEscape_O29 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
           metricScalarAt s.metric z ≤ Q * metricScalarAt s.metric y :=
   hKcan_v2_of_branchesA_O23 Hp capPt (hcore_of_noEscape_O29 Hp capPt hNoEsc) hcap
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

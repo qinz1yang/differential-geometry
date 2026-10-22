@@ -7,10 +7,10 @@ noncomputable section
 open Set Filter Manifold
 open scoped Manifold ContDiff Topology NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem exists_proper_neck_product_of_fresh_slabs_eq_on_first_slab
     {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
@@ -102,7 +102,6 @@ theorem exists_proper_neck_product_of_fresh_slabs_eq_on_first_slab
     fun B => DifferentialGeometry.Topology.uniform_scalar_divergence_of_isProperMap
       (metricScalarAt g) hcompact _ hproper B⟩
 
-
 theorem exists_proper_neck_product_of_fresh_slabs
     {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
     [T2Space M] [CompactlyCoherentSpace M]
@@ -141,7 +140,6 @@ theorem exists_proper_neck_product_of_fresh_slabs
   exact ⟨Theta, hsmooth, hinj, hproper, hembed, hrange,
     fun z => hfirst z 0 ⟨le_rfl, zero_le_one⟩, hstrip, hscalar⟩
 
-
 theorem scalar_le_on_first_slab_of_neck_product
     {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
     [T2Space M] {g : SmoothRiemannianMetric I3 M} {eps : ℝ} {p : M}
@@ -154,7 +152,6 @@ theorem scalar_le_on_first_slab_of_neck_product
   intro z t ht
   rw [hfirst z t ht]
   exact (nk.scalar_bounds_on_image_window (hcontrolled ⟨(z, t), ⟨mem_univ _, ht⟩, rfl⟩)).2
-
 
 theorem scalar_le_on_first_slab_of_original_base_bound
     {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
@@ -171,4 +168,4 @@ theorem scalar_le_on_first_slab_of_original_base_bound
   exact (scalar_le_on_first_slab_of_neck_product nk P Theta hfirst hcontrolled z t ht).trans
     (mul_le_mul_of_nonneg_left (hB p hp) (by have := nk.eps_pos; positivity))
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

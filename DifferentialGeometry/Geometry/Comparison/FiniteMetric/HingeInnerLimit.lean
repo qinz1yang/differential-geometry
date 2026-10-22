@@ -3,11 +3,6 @@ import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
 
-/-!
-Two-sided quadratic bounds for the same bilinear forms imply mixed inner-product convergence
-along two genuinely varying vectors. Scalar squeezing and polarization need no chart choices.
--/
-
 set_option autoImplicit false
 
 open Filter

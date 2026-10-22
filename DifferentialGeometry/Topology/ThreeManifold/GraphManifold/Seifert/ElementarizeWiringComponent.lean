@@ -2,45 +2,16 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Element
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementarizeWiringSystem
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementarizeWiring
 
-/-!
-# The piece system of one old piece with an orientable base
-
-Lane P1W (P1 wiring), tier T2.
-
-Let `T` be a torus presentation, `i` a component carrying a circle fibration `F` whose base has
-Morse data `D` with a planar core `P` (for an orientable base, `exists_planarCore_of_orientable`).
-The pieces of the component are
-
-* the synchronised planar pieces `Φ_j` over the pieces of `P` (`exists_planarPieceMap`), with
-  base `(P.base j).shrink δ`;
-* one collar piece for every owned side `s`: MD5's `exists_oldPortCollarPiece` gives
-  `K_s : T² × [0, ℓ] → U` onto the component of `{u ≤ ℓ}` through the side torus, equal to the old
-  collar for small `s` and following the lifted flow of the level bicollar near `T² × ℓ`; the
-  level bicollar is the one of the bottom side `β s` over the level circle of a point of height `ℓ`
-  of that component. The collar piece is `collarPieceMap ℓ K_s` with base
-  `(planarBase 2).shrink (10 δ / ℓ)`, so that both its ports read `K_s` at depth `δ s`.
-
-The seams are the cuts of `P` and, for every owned side, the torus `K_s (T² × ℓ)` where the collar
-piece meets the planar piece of `β s`; all of them are synchronised at rate `δ`. The external
-sides are the ports `0` of the collar pieces, and they agree with the old side collars of
-`(T.reparam id).shrink δ` on the whole collar. Topology (`ElementarizeWiringTopology`): every
-point of height `≤ ℓ` lies in the component of a side torus, distinct sides have distinct
-components, and the points of height `ℓ` of a component are its top torus, which is the preimage
-of one level circle; so `β` is a bijection from the owned sides onto the bottom sides.
-`exists_componentRefinement` assembles the `SyncedData` and returns, for every small `δ`, a
-`ComponentRefinement` of `(T.reparam id).shrink δ` at `i`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 open Set Function Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert.Wiring
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.Wiring
 
 theorem exists_pos_le_of_finite {ι : Type*} [Finite ι] (f : ι → ℝ) (hf : ∀ x, 0 < f x) :
     ∃ m > 0, ∀ x, m ≤ f x := by
@@ -130,7 +101,7 @@ variable (L : ℝ) [Fact (0 < L)] {X : Type*}
 theorem collarPieceMap_shrink_zero (Kp : Torus × Icc (0 : ℝ) L → X) {η : ℝ} (hη : 0 < η)
     (hη1 : η ≤ 1) (t v : Circle) {s : ℝ} (hs : 0 ≤ s) (hs1 : s < 1) :
     collarPieceMap L Kp (((planarBase.{u} 2 (Or.inl rfl)).shrink hη hη1).collar 0
-      (t, halfPoint s hs), v) =
+      (t, halfSpacePoint s hs), v) =
       Kp ((t, v), Set.projIcc 0 L (Fact.out : (0 : ℝ) < L).le (L * (η * s) / 10)) := by
   rw [shrink_collar_halfPoint]
   exact collarPieceMap_collar_zero L Kp t v _ (by nlinarith)
@@ -138,7 +109,7 @@ theorem collarPieceMap_shrink_zero (Kp : Torus × Icc (0 : ℝ) L → X) {η : �
 theorem collarPieceMap_shrink_one (Kp : Torus × Icc (0 : ℝ) L → X) {η : ℝ} (hη : 0 < η)
     (hη1 : η ≤ 1) (t v : Circle) {s : ℝ} (hs : 0 ≤ s) (hs1 : s < 1) :
     collarPieceMap L Kp (((planarBase.{u} 2 (Or.inl rfl)).shrink hη hη1).collar 1
-      (t, halfPoint s hs), v) =
+      (t, halfSpacePoint s hs), v) =
       Kp ((t⁻¹, v), Set.projIcc 0 L (Fact.out : (0 : ℝ) < L).le (L - L * (η * s) / 10)) := by
   rw [shrink_collar_halfPoint]
   exact collarPieceMap_collar_one L Kp t v _ (by nlinarith)
@@ -149,7 +120,7 @@ theorem sideTorus_collarPiece (Kp : Torus × Icc (0 : ℝ) L → X) {η : ℝ} (
       Kp ((t.1⁻¹, t.2), ⟨L, (Fact.out : (0 : ℝ) < L).le, le_rfl⟩) := by
   rw [sideTorus_shrink]
   change collarPieceMap L Kp ((planarBase.{u} 2 (Or.inl rfl)).collar 1
-    (t.1, halfPoint 0 le_rfl), t.2) = _
+    (t.1, halfSpacePoint 0 le_rfl), t.2) = _
   rw [collarPieceMap_collar_one L Kp t.1 t.2 le_rfl one_pos]
   congr 2
   rw [Set.projIcc_of_mem _ ⟨by linarith [(Fact.out : (0 : ℝ) < L)], by linarith⟩]
@@ -168,14 +139,14 @@ theorem collarPiece_sync_one (Kp : Torus × Icc (0 : ℝ) L → X) (φ : ℝ →
     (hη : 0 < 10 * δ / L) (hη1 : 10 * δ / L ≤ 1) (t v : Circle) {r : ℝ} (hr : 0 ≤ r)
     (hr1 : r < 1) :
     collarPieceMap L Kp (((planarBase.{u} 2 (Or.inl rfl)).shrink hη hη1).collar 1
-      (t, halfPoint r hr), v) =
+      (t, halfSpacePoint r hr), v) =
       φ (-(δ * r)) (collarPieceMap L Kp (((planarBase.{u} 2 (Or.inl rfl)).shrink hη hη1).collar 1
         (t, halfZero), v)) := by
   have hL : 0 < L := Fact.out
   have e : L * (10 * δ / L * r) / 10 = δ * r := by
     field_simp
   rw [collarPieceMap_shrink_one L Kp hη hη1 t v hr hr1, e,
-    show halfZero = halfPoint 0 le_rfl from rfl,
+    show halfZero = halfSpacePoint 0 le_rfl from rfl,
     collarPieceMap_shrink_one L Kp hη hη1 t v le_rfl one_pos, mul_zero, mul_zero, zero_div,
     sub_zero]
   have hm : L - δ * r ∈ Icc (0 : ℝ) L := ⟨by nlinarith, by nlinarith⟩
@@ -189,7 +160,7 @@ theorem collarPiece_port_zero (Kp : Torus × Icc (0 : ℝ) L → X) {δ : ℝ} (
     (hδL : δ ≤ L / 10) (hη : 0 < 10 * δ / L) (hη1 : 10 * δ / L ≤ 1) (t v : Circle) {r : ℝ}
     (hr : 0 ≤ r) (hr1 : r < 1) :
     collarPieceMap L Kp (((planarBase.{u} 2 (Or.inl rfl)).shrink hη hη1).collar 0
-      (t, halfPoint r hr), v) =
+      (t, halfSpacePoint r hr), v) =
       Kp ((t, v), ⟨δ * r, mul_nonneg hδ.le hr, by nlinarith [(Fact.out : (0 : ℝ) < L)]⟩) := by
   have hL : 0 < L := Fact.out
   have e : L * (10 * δ / L * r) / 10 = δ * r := by
@@ -333,11 +304,11 @@ structure WiringData [Fact (0 < D.level 0)] where
   δ₀_le_width : δ₀ ≤ 1 / 16
   δ₀_le_level : δ₀ ≤ D.level 0 / 10
   cutSync : ∀ j l c b, P.cutSide c b = ⟨j, l⟩ → ∀ t v s (hs : 0 ≤ s), s < δ₀ →
-    Φ j ((P.base j).collar l (t, halfPoint s hs), v) =
+    Φ j ((P.base j).collar l (t, halfSpacePoint s hs), v) =
       (PlanarCore.cutLift F P c).flow (if b then s else -s)
         (Φ j ((P.base j).collar l (t, halfZero), v))
   bottomSync : ∀ j l (h : P.IsBottom j l) t v s (hs : 0 ≤ s), s < δ₀ →
-    Φ j ((P.base j).collar l (t, halfPoint s hs), v) =
+    Φ j ((P.base j).collar l (t, halfSpacePoint s hs), v) =
       (PlanarCore.bottomLift F P j l h).flow s (Φ j ((P.base j).collar l (t, halfZero), v))
   βj : T.OwnedSide i → Fin P.pieceCount
   βl : ∀ s, Fin (P.kind (βj s))
@@ -349,7 +320,7 @@ structure WiringData [Fact (0 < D.level 0)] where
   bijK : ∀ s q, Bijective (mfderiv (torusModel.prod (𝓡∂ 1)) T.cutCarrier.model (K s) q)
   injK : ∀ s, Injective (K s)
   lowK : ∀ s p (r : Icc (0 : ℝ) (D.level 0)), r.1 < δ₀ →
-    (K s (p, r)).val = T.sideCollar s.val (p, halfPoint r.1 r.2.1)
+    (K s (p, r)).val = T.sideCollar s.val (p, halfSpacePoint r.1 r.2.1)
   topK : ∀ s p (r : Icc (0 : ℝ) (D.level 0)), D.level 0 - δ₀ < r.1 →
     K s (p, r) = (PlanarCore.bottomLift F P (βj s) (βl s) (βh s)).flow (r.1 - D.level 0)
       (K s (p, topPoint D))
@@ -403,7 +374,7 @@ theorem nonempty_wiringData [Fact (0 < D.level 0)] : Nonempty (WiringData T i F 
       portHeight F D (K s (p, r)) ≠ D.level 0 := by
     intro s p r hr hu
     have h1 := hKlow s p r (by rw [hr]; exact hδK s)
-    have e : halfPoint r.1 r.2.1 = halfZero := by
+    have e : halfSpacePoint r.1 r.2.1 = halfZero := by
       unfold halfZero
       congr 1
     rw [e] at h1
@@ -600,4 +571,4 @@ theorem nonempty_wiringData [Fact (0 < D.level 0)] : Nonempty (WiringData T i F 
 
 end Main
 
-end GC.Seifert.Wiring
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.Wiring

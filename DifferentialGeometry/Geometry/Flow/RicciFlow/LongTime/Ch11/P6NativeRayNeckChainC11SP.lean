@@ -3,28 +3,18 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6NativeRayNec
 
 set_option autoImplicit false
 
-/-!
-# G5：hspine‴ 链去掉 `hneckRay`（O-CH11-NATIVE-RAYNECK，后缀 `_C11SP`）
-
-NATIVE-NJ `P6NativeFlowProduceC11SP`（HANDOVER v3 第 3 项）三条定理的孪生，`hneckRay` binder 删除：
-唯一调用处（A2 `guard_flowAtConePoints_C11SP` 孪生体末的 `filter_upwards`）改喂 G4
-`hneckRaySeg_C11SP`（PROVED）：slice 用 hnzero 前提的 `s` 沿 `idx ∘ φ ∘ ind` 带过来，段数据用同处
-G56 `exists_stage_escape_scalar_ray_CXSP` 的 obtain（ray 收敛在 `ψ` 子列上 ⇒ G3 kernel 与 ray neck
-都改用 `maps1 = maps0.compSubseq ψ`、`f ∘ ψ`）。其余证明逐字。NJ 原文件未动。
--/
-
 noncomputable section
 
 open Set Filter DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
-open GC.GeneralFlow
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -32,15 +22,12 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
-/-- **G5a（PROVISIONAL[hNJ]）**：NATIVE-NJ G2d `hflowNRay_of_NJ_C11SP` 的孪生，**无 `hneckRay`**：
-ray neck 子句由 `hneckRaySeg_C11SP` 付（段数据 = 同处 G56 obtain，沿 `ψ` 子列；
-Phi = `maps0.compSubseq ψ`）。 -/
 theorem hflowNRay_of_NJseg_C11SP (P : OrientedThreeStage.{u}) (g : P.Metric)
     (hNJ :
       ∃ ε₀ : ℝ, 0 < ε₀ ∧
         ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
           {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
-          (S : PreparedSpatialChain pBase Γf P g) (F : GC.Interface.RawSurgery P g)
+          (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
           (q : CutoffParameters), F.tower = S.tower →
           (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
             q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
@@ -86,7 +73,7 @@ theorem hflowNRay_of_NJseg_C11SP (P : OrientedThreeStage.{u}) (g : P.Metric)
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
         {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
-        (S : PreparedSpatialChain pBase Γf P g) (F : GC.Interface.RawSurgery P g)
+        (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
         (q : CutoffParameters), F.tower = S.tower →
         (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
           q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
@@ -288,14 +275,12 @@ theorem hflowNRay_of_NJseg_C11SP (P : OrientedThreeStage.{u}) (g : P.Metric)
   rw [hxt m]
   exact hm
 
-/-- **G5b（PROVISIONAL[hSL1, hBorn]）**：`hnzero` ⇐ hSL1 ∧ hBorn（NJ G4′ 去掉 `hneckRay`）
-（G2b ⇒ hNJ，G2d ⇒ hflowN′，G3b ⇒ hnzero）。 -/
 theorem native_hnzero_of_SL1seg_C11SP (P : OrientedThreeStage.{u}) (g : P.Metric)
     (hSL1 :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧ ∃ n₀ : ℕ,
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
         {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
-        (S : PreparedSpatialChain pBase Γf P g) (F : GC.Interface.RawSurgery P g)
+        (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
         (q : CutoffParameters), F.tower = S.tower →
         (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
           q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
@@ -368,7 +353,7 @@ theorem native_hnzero_of_SL1seg_C11SP (P : OrientedThreeStage.{u}) (g : P.Metric
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
         {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
-        (S : PreparedSpatialChain pBase Γf P g) (F : GC.Interface.RawSurgery P g)
+        (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
         (q : CutoffParameters), F.tower = S.tower →
         (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
           q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
@@ -419,7 +404,7 @@ theorem native_hnzero_of_SL1seg_C11SP (P : OrientedThreeStage.{u}) (g : P.Metric
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
         {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
-        (S : PreparedSpatialChain pBase Γf P g) (F : GC.Interface.RawSurgery P g)
+        (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
         (q : CutoffParameters), F.tower = S.tower →
         (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
           q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
@@ -450,13 +435,12 @@ theorem native_hnzero_of_SL1seg_C11SP (P : OrientedThreeStage.{u}) (g : P.Metric
   apply hflowNRay_of_NJseg_C11SP P g
   exact native_NJslot_of_SL1_C11SP P g hSL1 hBorn
 
-/-- **G5c（PROVISIONAL[hSL1, hBorn]）**：hspine 合同经 SPINE-B G8 + SPINE-C（无 `hneckRay`）。 -/
 theorem hspineTwoLevelTime_of_SL1seg_C11SP (P : OrientedThreeStage.{u}) (g : P.Metric)
     (hSL1 :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧ ∃ n₀ : ℕ,
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
         {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
-        (S : PreparedSpatialChain pBase Γf P g) (F : GC.Interface.RawSurgery P g)
+        (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
         (q : CutoffParameters), F.tower = S.tower →
         (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
           q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
@@ -529,7 +513,7 @@ theorem hspineTwoLevelTime_of_SL1seg_C11SP (P : OrientedThreeStage.{u}) (g : P.M
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
         {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
-        (S : PreparedSpatialChain pBase Γf P g) (F : GC.Interface.RawSurgery P g)
+        (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
         (q : CutoffParameters), F.tower = S.tower →
         (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
           q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
@@ -582,7 +566,6 @@ theorem hspineTwoLevelTime_of_SL1seg_C11SP (P : OrientedThreeStage.{u}) (g : P.M
   apply native_hnreg_of_hnzero_C11SP P g
   exact native_hnzero_of_SL1seg_C11SP P g hSL1 hBorn
 
-
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime
 
 end

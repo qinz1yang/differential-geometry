@@ -1,25 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.Finite.Assembly
 
-/-!
-# LFR02: localized distance smoothing in the finite category
-
-Blueprint 207A, LFR02 (`thm:collapse-finite-distance-smoothing`, A:24862–24955): LC28 on a smooth
-carrier with a complete metric of finite order, with the threshold `θ(ε) = min{1, ε}/100`, the
-difference `F - d_Y` compactly supported in `U`, and the gradient estimate `‖∇_g F(x) + v‖_g < ε`
-for every `v ∈ V_x(Y)` on the smooth neighbourhood of `C`.
-
-* `exists_localized_distance_smoothing_finite`: LC28 (θ = ε/4) for a complete metric
-  `g ∈ C^{r+1}`, `2 ≤ r` (re-run of LC28's proof; the chart/assembly tiers are in
-  `Finite/LocalApproximation`, `Finite/Assembly`).
-* `abs_mfderiv_add_inner_le_of_lipschitz_finite`: at a point where `F` is differentiable and
-  `F - d_Y` is `L`-Lipschitz, `|dF_x(w) + g_x(v, w)| ≤ L |w|_g` for EVERY `v ∈ V_x(Y)` (only the
-  upper first variation is used, in the directions `w` and `-w`).
-* `exists_localized_distance_smoothing_lfr02`: LFR02 with the row's threshold.
-
-Deviation (recorded in sheet-CM-D.md, D4): the metric is `C^{r+1}` with `2 ≤ r` (C³), not C²; every
-consumer of LFR02 has order ≥ 4.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -40,8 +20,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
 
-/-- **LC28 for a complete metric of finite order** (localized distance smoothing), with
-`θ(ε) = ε / 4`. -/
 theorem exists_localized_distance_smoothing_finite [CompleteSpace M] {r : ℕ∞}
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -92,9 +70,7 @@ theorem exists_localized_distance_smoothing_finite [CompleteSpace M] {r : ℕ∞
     calc _ ≤ (3 * ε / 4 + 1 + ε / 4) * dist x y := this
       _ = (1 + ε) * dist x y := by ring
 
-
 omit [NeZero (Module.finrank ℝ E)] in
-/-- One-sided form of the gradient estimate: `dF_x(w) ≤ -g_x(v, w) + L N_x(w)`. -/
 theorem mfderiv_le_neg_inner_add_finite [CompleteSpace M] {r : ℕ∞}
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -172,9 +148,6 @@ theorem mfderiv_le_neg_inner_add_finite [CompleteSpace M] {r : ℕ∞}
   linarith
 
 omit [NeZero (Module.finrank ℝ E)] in
-/-- **Gradient estimate at smooth points**: if `F` is differentiable at `x ∉ Y` and `F - d_Y` is
-`L`-Lipschitz at `x`, then `|dF_x(w) + g_x(v, w)| ≤ L |w|_g` for EVERY minimizing direction `v`,
-i.e. `‖∇_g F(x) + v‖_g ≤ L`. Only the upper first variation (CM3.c, upper half) is used. -/
 theorem abs_mfderiv_add_inner_le_of_lipschitz_finite [CompleteSpace M] {r : ℕ∞}
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -195,13 +168,6 @@ theorem abs_mfderiv_add_inner_le_of_lipschitz_finite [CompleteSpace M] {r : ℕ�
   rw [← e4]
   constructor <;> linarith
 
-/-- **LFR02** (localized distance smoothing in the finite category), with the row's threshold
-`θ(ε) = min{1, ε}/100`: for a complete metric `g ∈ C^{r+1}` (`2 ≤ r`) whose distance is the distance
-of `M`, every closed nonempty `Y`, open `U ⊆ Yᶜ` on which the minimizing directions `V_q(Y)` have
-chordal diameter `< min{1, ε}/100`, compact `C ⊆ U` and `e > 0`, there are `F` and an open `O ⊇ C`
-with: `F` smooth on `O`; `|F - d_Y| < e`; `F = d_Y` off `U`; `F - d_Y` `ε`-Lipschitz; `F`
-`(1 + ε)`-Lipschitz; `F - d_Y` compactly supported in `U`; and on `O`, for every `v ∈ V_x(Y)`,
-`|dF_x(w) + g_x(v, w)| ≤ (ε/25) |w|_g` (`dF = mvfderiv F`), i.e. `‖∇_g F(x) + v‖_g ≤ ε/25 < ε`. -/
 theorem exists_localized_distance_smoothing_lfr02 [CompleteSpace M] {r : ℕ∞}
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)

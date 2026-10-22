@@ -127,7 +127,6 @@ theorem exists_scalarHs_composition_bound_of_lower_order_bound
   let uD : D := ⟨u, Metric.mem_ball_self hd⟩
   exact ⟨N (incl uD), hbound uD, fun x => hEval (incl uD) x⟩
 
-
 theorem exists_scalarH2_composition_bound_of_h1_bound
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     (F : (ι → ℝ) → ℝ) {U K : Set (ι → ℝ)}
@@ -277,7 +276,6 @@ theorem exists_lp_scalarH2_composition_bound_of_h1_bound
     tensorHsInclusion_injective (by norm_num : (1 : ℝ) ≤ 2) (hvt.trans hzj.symm)
   rw [heq]
   exact hz
-
 
 theorem exists_lp_scalarHs_composition_of_lower_order_bound
     {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsFiniteMeasure μ]

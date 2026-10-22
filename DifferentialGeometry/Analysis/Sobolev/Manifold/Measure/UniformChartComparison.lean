@@ -1,6 +1,5 @@
 import DifferentialGeometry.Analysis.Integration.Measure.Chart.MeasureComparison
 
-
 noncomputable section
 
 open MeasureTheory Set Filter Topology Bundle Manifold Function

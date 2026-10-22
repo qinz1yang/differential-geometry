@@ -4,7 +4,7 @@ import DifferentialGeometry.Geometry.Metric.Basic
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open DifferentialGeometry.Geometry.Curvature
 open scoped _root_.Manifold ContDiff
@@ -72,4 +72,4 @@ theorem intrinsicReducedVolume_curvatureNormalizedSolution
     (inv_pos.mpr htau) hzero (mul_pos htau htheta) p
   simpa only [parabolicBackward, sub_self, mul_zero, inv_mul_cancel_left₀ htau.ne'] using h
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

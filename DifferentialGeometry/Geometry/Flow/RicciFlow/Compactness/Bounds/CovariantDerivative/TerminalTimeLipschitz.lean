@@ -15,7 +15,7 @@ section
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle Filter Set
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
@@ -109,7 +109,7 @@ theorem exists_metric_time_lipschitz_constant_of_local_solution
     · subst t
       rw [metricDerivNorm_self, sub_self, abs_zero, mul_zero]
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end
 
@@ -119,13 +119,13 @@ section
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open Set Filter
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open scoped _root_.Manifold ContDiff ENNReal _root_.Topology
 
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -239,7 +239,7 @@ theorem StaticTerminalLimit.eventually_metric_time_lipschitz_of_local_pullbacks
   have hfinal := hh.trans (mul_le_mul_of_nonneg_right hle (abs_nonneg _))
   simpa only [gSeq, Nat.sub_add_cancel hi] using hfinal
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 end
 

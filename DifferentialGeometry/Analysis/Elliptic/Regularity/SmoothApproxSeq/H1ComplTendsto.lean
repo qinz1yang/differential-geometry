@@ -3,10 +3,8 @@ import DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.Chart.H
 import DifferentialGeometry.Analysis.Elliptic.Operator.SmoothBridge
 import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Equivalence.NormEquivalence
 
-
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-
 
 noncomputable section
 
@@ -537,7 +535,6 @@ private theorem eLpNorm_diff_smoothApproxSeq_tendsto_zero
   rw [h_ε_eq]
   exact ENNReal.ofReal_le_ofReal h_final_real
 
-
 private theorem smoothToLp_smoothApproxSeq_tendsto
     (g : SmoothRiemannianMetric I M)
     {u_h : H1Compl (I := I) (M := M) g}
@@ -644,7 +641,6 @@ lemma inner_h1Compl_smoothToH1Compl_eq_lpInner
   rw [h_LHS, h_bilin]
   rw [lpFunctionalCLM_apply]
   exact real_inner_comm _ _
-
 
 private lemma inner_smoothToH1Compl_limit_eq_u_h
     (g : SmoothRiemannianMetric I M)

@@ -3,10 +3,6 @@ import DifferentialGeometry.Geometry.Collapse.CurvatureScale
 
 set_option autoImplicit false
 
-/-!
-# CH12-S50 / P4 support: curvature radius vs. the sectional-bound property, ball measure, curvature bound
--/
-
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
@@ -14,7 +10,7 @@ open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Connec
 open DifferentialGeometry.Tensor0SBundle
 open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold ContDiff ENNReal Topology
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [CompleteSpace E]
@@ -130,4 +126,4 @@ theorem exists_riemann_bound_S50 [CompactSpace M] (g : SmoothRiemannianMetric I 
     Real.sqrt_le_sqrt (hx1 (mem_univ x))
   gcongr
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

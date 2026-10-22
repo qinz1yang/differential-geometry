@@ -6,35 +6,22 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HPRrev_O76
 
 set_option autoImplicit false
 
-/-!
-# CH12-O75 G3a: `[FROZEN v5] CH12-O75 hEndSfam` producer, `hRRlate_of_hRRF_O75`
-
-`hEndSfam_v5_O75`: the hone_S129-form hEndSfam binder with the OLD-GOOD and late old
-right-regularisation premises (v5), produced from the top-level leaves `hHG03`, `hHG06`, `hthickWF`
-and the compactness supply `hcptF` (= `hextract hneg` in the terminal): `hEnd_O54` + `hanchor_O60`
-with `hold := hold_O66 … (hPRrev_O76 hHG03 hHG06) hgo` and
-`hNewLim := hNewLim_of_parts_O73 … (hEvtLate_O75 … hRR)`.  `hRRlate_of_hRRF_O75`: the family
-`hRRlate` from the single-model binder `hRRF` (`[FROZEN] CH12-O75 hRRF`, producer lane O82).
--/
-
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology Set
-open Manifold GC.LongTime DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.RicciFlow.Surgery.Topology Set
+open Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.CheegerGromovCompactness
 open TopologicalSpace Filter
 open scoped Manifold ContDiff ENNReal Topology
 
 universe u
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-/-- `[FROZEN] CH12-O75 hRRF` (binder text) and its family use: `hRRlate` of a family from the
-single-model `hRRF` and the per-model Single 8-tuple (hdrift `hb` shape). -/
 theorem hRRlate_of_hRRF_O75 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (hRRF : ∀ (H₀ : FiniteVolumeHyperbolicModel.{u}) (s₀ : ℝ) (_hs₀ : 0 < s₀) (K : ℕ) (α : ℝ → ℝ)
       (Ω : TopologicalSpace.Opens (ℝ × H₀.Carrier))
       (m₀ : ∀ t : ℝ, s₀ ≤ t → H₀.Carrier → (postStage F.observation t).Carrier),
@@ -82,10 +69,8 @@ theorem hRRlate_of_hRRF_O75 {P : OrientedThreeStage.{u}} {g : P.Metric}
             x ∈ mold i t hi '' riemannianBallOf (Hold i).metric (Hold i).basepoint (ρ + 1)) :=
   fun i ρ => hRRF (Hold i) (sold i) (hpos i) K (α i) (Ω i) (mold i) (hb i) ρ
 
-/-- `[FROZEN v5] CH12-O75 hEndSfam` producer (hone_S129 form, a := 1): v5 = hone_S129's hEndSfam
-binder with `OLDGOOD → hRRlate →` right after `hcan`. -/
 theorem hEndSfam_v5_O75 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (hHG03 : ∀ H : FiniteVolumeHyperbolicModel.{u}, Nonempty (HyperbolicTruncation H))
     (hHG06 : ∀ (H : FiniteVolumeHyperbolicModel.{u}) (o : H.Carrier) (η : ℝ), 0 < η →
       ∃ ξ : ℝ, 0 < ξ ∧ ∃ n : ℕ, ξ = 1 / ((n : ℝ) + 1) ∧ η⁻¹ < ξ⁻¹ ∧
@@ -207,4 +192,4 @@ theorem hEndSfam_v5_O75 {P : OrientedThreeStage.{u}} {g : P.Metric}
       (hNewLim_of_parts_O73 F H wstar old Hold sold mold hw (hcptF wstar) (hthickWF wstar hw H)
         (hEvtLate_O75 F H wstar old Hold sold mold hRR)))
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

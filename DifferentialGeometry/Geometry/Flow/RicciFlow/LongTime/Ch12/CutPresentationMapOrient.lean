@@ -2,11 +2,11 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.CutPresentatio
 
 set_option autoImplicit false
 noncomputable section
-open Set Function Manifold GC.Endpoint DifferentialGeometry DifferentialGeometry.Topology
+open Set Function Manifold DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry DifferentialGeometry.Topology
   DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff
 universe u
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 variable {M : ConnectedClosedOrientedManifold.{u} 3} {F : CollaredTorusFamily_C2a M.Carrier}
 
@@ -86,7 +86,6 @@ theorem gMinus_eventuallyEq_id_S12 (i : Fin F.count) {q : Torus × ℝ} (h1 : -1
   rw [gMinus_apply_S12 i hq', rho_of_ge_S12 (by linarith : (7:ℝ)/8 ≤ -q'.2)]
   simp
 
-/-- **`σ_i(t,s) ↦ σ_i(t,ρ s)` preserves the orientation of `M`** on its source. -/
 theorem gPlus_orientation_S12 (i : Fin F.count) {y : M.Carrier}
     (hy : y ∈ (gPlus_S12 F i).source) :
     Orientation.map (Fin 3)
@@ -126,8 +125,6 @@ section Local
 
 variable (F)
 
-/-- Local description of the stretch `R` on the cut carrier: near each point it is either the
-inclusion, or an orientation-preserving local stretch `G` of `M` composed with the inclusion. -/
 theorem rmapK_local_S12 (x : (cutCarrier_C2a F).Carrier) :
     ∃ u : Set (cutCarrier_C2a F).Carrier, IsOpen u ∧ x ∈ u ∧
       ((∀ y ∈ u, rmapK_S12 F y = cutIncl_C2a F y) ∨
@@ -188,8 +185,6 @@ theorem rmapK_mfderiv_bijective_S12 (x : (cutCarrier_C2a F).Carrier) :
       (cutIncl_mfderiv_bijective_C2a F x)
 
 set_option backward.isDefEq.respectTransparency false in
-/-- **`R` preserves orientation**: the differential of `R : K → M` carries the orientation of the
-cut carrier (pulled back from `M`) to that of `M`. -/
 theorem rmapK_oriented_S12 (x : (cutCarrier_C2a F).Carrier) :
     Orientation.map (Fin 3)
       (Manifold.differentialEquivOfBijective (cutCarrier_C2a F).model (𝓡 3) (rmapK_S12 F)
@@ -243,4 +238,4 @@ theorem rmapK_oriented_S12 (x : (cutCarrier_C2a F).Carrier) :
 
 end Local
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

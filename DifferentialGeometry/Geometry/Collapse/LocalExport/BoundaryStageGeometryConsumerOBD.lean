@@ -1,16 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageGeometryOBD
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRowsHeadV2bOBD
 
-/-!
-# Consumer of the stage geometry (lane S-BD2, suffix `_OBD`), group G7b
-
-**`BoundaryGaf02ChainE.exists_zeroCuspExit_stageGeometry74b_OBD`**: the zero / cusp exit produced
-by `exists_zeroCuspExit74b_OBD` (BD2 head, zero and cusp halves) together with the stage geometry
-`BoundaryStageGeometry74b` over it (G7b): the whole of `BoundaryLandingExits74b` except the eight
-cut-fact structures `H` (`slim`, `edgeFacts`, `edgeModels`, `circleFacts`, `cover`, `faces`,
-`rims`, `corners`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -18,10 +8,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Analysis DifferentialGeometry.Topology GC.GraphManifold
-  GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -45,7 +35,6 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
     θ W g δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
   {DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
-
 
 namespace BoundaryGaf02ChainE
 

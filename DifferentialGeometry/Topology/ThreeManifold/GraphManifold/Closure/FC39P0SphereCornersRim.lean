@@ -2,43 +2,24 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0S
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0SphereCircleFaces
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0SphereEdge
 
-/-!
-# FC39 producer, packet P0 (gate 1): the S³ circle kind, the adapted rim charts
-
-Part B of the circle kind of the S³ inhabitant: the rim charts ADAPTED to the actual rows (lead
-decision 02:45; review 49 B.5: the final rim parametrisation need not be a pre-compiled one), over
-the adapted corner charts of `sphereCircleRegion`:
-
-  `circRim b e (θ, v) = J(k_{b,e}(v), θ)`  (`J = sphereCircleChart`),
-
-and the rim chart layer `sphereRimLayer : RimChartLayer sphereW sphereEdgeLayer sphereCircleRegion`
-for the ACCEPTED handles of `sphereEdgeLayer` (handle `h` = `cycleS3Handle (finTwoEquiv h)`), with
-`handleCorner h e = (finTwoEquiv h, e)`: source `rimBox 2` in the rim coordinates, the projection
-is the corner chart (`rim_proj` by construction), the rim at `(0, 0)` is the end rim of the
-handle, pairwise disjoint targets. The compiled `cycleRimChart` is NOT used (its base trace is not
-adapted to the edge height `‖w‖²`, see `state-FC39-CIRC-B.md`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 
 attribute [local instance] Handle.closedCellChartedSpaceSucc
 
-/-- The plane corner chart followed by `(ψ, r) ↦ ℝ²`. -/
 def circPlaneE2 (σ σ' : Bool) : PartialDiffeomorph 𝓘(ℝ, ℝ × ℝ) (𝓡 2) (ℝ × ℝ) E2 ∞ :=
   (circPlaneChart σ σ').trans circEquivPD
 
-/-- **The adapted rim chart** of the corner `(b, e)`: `(θ, v) ↦ J(k_{b,e}(v), θ)`. -/
 def circRim (b e : Bool) : PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ × ℝ)) (𝓡 3)
     (Circle × (ℝ × ℝ)) sphereW.Carrier ∞ :=
   ((Diffeomorph.prodComm (𝓡 1) 𝓘(ℝ, ℝ × ℝ) Circle (ℝ × ℝ) ∞).toPartialDiffeomorph.trans
@@ -78,7 +59,6 @@ theorem mem_circRim_target {b e : Bool} {x : sphereW.Carrier} :
   · intro hx
     exact ⟨hx.1, ⟨⟨mem_univ _, hx.2⟩, mem_univ _⟩, mem_univ _⟩
 
-/-- **The projection of the rim chart is the corner chart.** -/
 theorem circRim_proj (b e : Bool) {p : Circle × (ℝ × ℝ)} (hp : p.2 ∈ rimBox 2) :
     ∃ hx : circRim b e p ∈ sphereCircleDomain,
       sphereCircleProj ⟨circRim b e p, hx⟩ = circCornerChart b e p.2 := by
@@ -86,7 +66,6 @@ theorem circRim_proj (b e : Bool) {p : Circle × (ℝ × ℝ)} (hp : p.2 ∈ rim
   rw [circCornerChart_val b e hp]
   exact sphereCircleProj_chart (circRim_chart_source b e hp)
 
-/-- The rim targets of two different corners are disjoint. -/
 theorem circRim_disjoint {b e b' e' : Bool} (h : (b, e) ≠ (b', e')) :
     Disjoint (circRim b e).target (circRim b' e').target := by
   refine Set.disjoint_left.2 fun x hx hx' => ?_
@@ -99,8 +78,6 @@ theorem circRim_disjoint {b e b' e' : Bool} (h : (b, e) ≠ (b', e')) :
     have aux : ∀ c f f' : Bool, (c ^^ f) = (c ^^ f') → f = f' := by decide
     exact Prod.ext h1 (aux _ _ _ h2)
   exact Set.disjoint_left.1 (circPlaneTarget_disjoint hne) hx.2 hx'.2
-
-/-! ## The rim at the corner centre is the handle end rim -/
 
 theorem cycleHandleRadius_iccEnd_CIRCB (e : Bool) :
     cycleHandleRadius (iccEnd e : ℝ) = circEndVal e := by
@@ -128,14 +105,12 @@ theorem unitOf_planeOfCircle_CIRCB (θ : Circle) :
   apply Circle.ext
   rw [coe_unitOf (Circle.coe_ne_zero θ), Circle.norm_coe, inv_one, one_smul]
 
-/-- The rim chart at the centre. -/
 theorem circRim_center (b e : Bool) (θ : Circle) :
     circRim b e (θ, (0, 0)) =
       sphereCircleChart (sphereCircleEquiv.symm (circEndVal b, circEndVal (b ^^ e)), θ) := by
   rw [circRim_apply]
   simp only [circPlaneMap, circCornerInv_zero]
 
-/-- **The rim of the rim chart at `(0, 0)` is the end rim of the handle.** -/
 theorem circRim_label (b e : Bool) :
     circRim b e '' {p | p.2 = (0, 0)} =
       (fun x : ClosedCell 2 => (cycleS3Handle b).map (x, iccEnd e)) '' diskRim := by
@@ -182,9 +157,6 @@ theorem circRim_label (b e : Bool) :
       rw [circRim_center]
       norm_num [circEndVal]
 
-/-! ## The rim chart layer -/
-
-/-- The corner of the end `e` of the handle `h`: `(finTwoEquiv h, e)`. -/
 def sphereHandleCorner (h : Fin 2) (e : Bool) : Fin 4 :=
   circCornerEquiv (finTwoEquiv h, e)
 
@@ -196,8 +168,6 @@ theorem circCorner_sphereHandleCorner (h : Fin 2) (e : Bool) :
     circCorner (sphereHandleCorner h e) = circCornerChart (finTwoEquiv h) e := by
   rw [circCorner, sphereHandleCorner, Equiv.symm_apply_apply]
 
-/-- **The rim chart layer of the S³ configuration**: the adapted rim charts over the adapted corner
-charts, for the accepted handles of `sphereEdgeLayer`. -/
 def sphereRimLayer : RimChartLayer sphereW sphereEdgeLayer sphereCircleRegion where
   handleCorner := sphereHandleCorner
   handleCorner_bijective := sphereHandleCorner_bijective
@@ -219,4 +189,4 @@ theorem sphereRimLayer_rimChart (h : Fin 2) (e : Bool) :
     sphereRimLayer.rimChart h e = circRim (finTwoEquiv h) e :=
   rfl
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

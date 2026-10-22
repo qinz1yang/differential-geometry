@@ -1,17 +1,5 @@
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.RelativeShaveConcavityApplications
 
-/-!
-# DROP: one shaving step of the flag (CMS3-REL, G3)
-
-Lane CMS3-REL, frozen interface DROP of `build-logs/scratch/D-CMS3/FiniteSoulThreeInterfaces.lean`
-(`maxSliceDimOfOrder_argmax_lt`; templates CMS-B B5.1/B5.3/B5.4, `ShaveMaximalSet.lean`). For a compact
-totally convex `C` with nonempty relative boundary `B`, the argmax set `C₁` of `d(·, B)` on `C` is
-nonempty, compact, totally convex (superlevel set of the concave `d(·, B)`, REL binding), contained in
-the relative interior `Z` (its value is `> 0`), and of strictly smaller relative dimension: a slice of
-`C₁` of the relative dimension of `C` would agree with `C` near one of its points
-(`maxSlice_eq_near_finite`), while the segment to a nearest point of `B` decreases `d(·, B)` at rate one.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -32,8 +20,6 @@ attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddC
 
 variable {r : ℕ∞}
 
-/-- **DROP** (`3 ≤ r`, `sec ≥ 0`): one shaving step of the flag. The frozen D-CMS3 statement,
-verbatim. -/
 theorem maxSliceDimOfOrder_argmax_lt [NeZero (Module.finrank ℝ E)]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 3 ≤ r)

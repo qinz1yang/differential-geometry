@@ -1,46 +1,15 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Elementary
 
-/-!
-# Circle bundles over a disc
-
-Chapter 6, lane RG01a: the disc case of RG01′ (`CircleBundlesOverPlanarBasesStandard`,
-`Seifert/Elementary.lean`), in the form the Morse decomposition outputs, plus two reductions.
-
-(1) Disc pieces. A chart domain `neighborhood b` of a `CircleFibration` is a neighbourhood of `b`
-(`neighborhood_mem_nhds`), so a small disc piece around an extremum `b` lies in it. For such a
-piece `ι : P → base`, `P : PlanarBase 1` smoothly embedded with `range ι ⊆ neighborhood b`,
-`discPieceChart` `(z, t) ↦ τ_b⁻¹(ι z, t)` is a smooth closed embedding `P × S¹ → U` over `ι` onto
-`π⁻¹(range ι)` (`exists_discPieceTrivialization`), and `restrictTrivialization` restricts `τ_b` to
-any open set of the base inside its domain. If the domain is the whole base,
-`productOfGlobalTrivialization` is a product `U ≃ base × S¹` over the projection.
-
-(2) The global disc statement. `CircleBundlesOverDiscStandard` is the `k = 1` clause of RG01′
-(`circleBundlesOverDiscStandard_of_planarBases`); by `circleBundlesOverDiscStandard_iff` it says
-that every circle fibration over a base diffeomorphic to a `PlanarBase 1` `IsGloballyTrivial`.
-A `PrincipalAtlas` is a finite atlas whose transitions are rotations `τᵢ = gᵢⱼ · τⱼ`; the `gᵢⱼ`
-are smooth cocycles (`transition_smooth`, `transition_cocycle`). A smooth coboundary
-`gᵢⱼ = hᵢ hⱼ⁻¹` glues the charts `τᵢ · hᵢ⁻¹` to `productOfCoboundary`, and a smooth section `s`
-gives `hᵢ = τᵢ ∘ s` (`isGloballyTrivial_iff_exists_section`). `DiscCircleCocycleTrivial` (finite
-smooth circle-valued Čech cocycles on a disc are smooth coboundaries) is a classical input not
-proved here; under it the disc statement is equivalent to the existence of principal atlases
-(`circleBundlesOverDiscStandard_iff_principalAtlas`, with `PrincipalAtlas.ofProduct`).
-
-(3) `SolidTorusPiece T i` is `ProductFibredPiece T i 1` by definition (`solidTorusPiece_eq`), the
-fibration of every product piece is globally trivial, and a product over a `PlanarBase 1` whose
-port collar is matched is a solid torus piece (`solidTorusPieceOfProduct`) whose fibration is the
-given one through the base diffeomorphism (`solidTorusPieceOfProduct_globalChart_projection`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 open Set
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 variable {C : CompactCarrier.{u}} {U : TopologicalSpace.Opens C.Carrier}
 
@@ -632,4 +601,4 @@ theorem solidTorusPieceOfProduct_globalChart_projection
 
 end Pieces
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

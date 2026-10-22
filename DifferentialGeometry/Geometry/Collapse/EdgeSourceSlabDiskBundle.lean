@@ -1,21 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.EdgeCylinderSourceChart
 
-/-!
-# LFR28: the actual source slab is a trivial bundle with closed-disk fibre (single index)
-
-Blueprint 207A, LFR28 (A:27223), proof step 4, at ONE index of the sequence: the assembly of B3
-(`exists_edgeCylinder_source_partialDiffeomorph`: the model cylinder mapped into the source by
-`j ∘ Θ`, the source re-charted along `E3 ≃ ℝ × E2`) and the I6 disk bundle
-(`edgeModelCylinder_disk_bundle`). The hypotheses are the per-index estimates the sequence form
-produces on its tail: the values (I5, Codex X100), the vector conditions (B4, from (28.3)/(28.4)), the
-compact model window (LFR24's enclosure), the enclosure of the whole source slab in the image (B5) and
-its properness (B5).
-
-`edgeSourceSlab_disk_bundle_of_model`: the source fibre `{f = 0, H ≤ 4Δ}` in the open set `O` of the
-source (with the re-charted structure, a regular sublevel) is diffeomorphic to `ClosedCell 2`, compact
-and connected; `f` is trivial over `(a₀, b₀)` with that fibre; its boundary is exactly `H = 4Δ`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -33,7 +17,6 @@ local notation "E2" => EuclideanSpace ℝ (Fin 2)
 
 attribute [local instance] Handle.closedCellChartedSpaceSucc Handle.closedCellIsManifold
 
-/-- **LFR28.1 on the actual source slab (one index).** -/
 theorem edgeSourceSlab_disk_bundle_of_model
     {S : Type} [MetricSpace S] [ChartedSpace E2 S] [IsManifold (𝓡 2) ∞ S]
     [LocallyCompactSpace S] [SecondCountableTopology S]

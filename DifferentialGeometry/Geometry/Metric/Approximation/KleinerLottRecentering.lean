@@ -2,8 +2,7 @@ import DifferentialGeometry.Geometry.Metric.Approximation.TargetBasepointRepair
 
 set_option autoImplicit false
 
-
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 noncomputable def recenterTolerance (δ C : ℝ) : ℝ :=
   min (δ / 100) (1 / (100 * (C + δ⁻¹ + 2)))
@@ -13,9 +12,9 @@ theorem recenterTolerance_pos {δ C : ℝ} (hδ : 0 < δ) (hC : 0 ≤ C) :
   unfold recenterTolerance
   positivity
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry
 
-namespace GC.MetricGeometry.KleinerLottApprox
+namespace DifferentialGeometry.MetricGeometry.KleinerLottApprox
 
 variable {X Y : Type*} [MetricSpace X] [MetricSpace Y]
 variable {p : X} {q : Y} {ε δ C : ℝ}
@@ -94,4 +93,4 @@ theorem recenterWithTarget_self_apply (f : KleinerLottApprox p q ε) (a : X)
       (by simpa only [dist_self] using f.error_pos.le)).basepoint
   · exact f.recenterWithTarget_apply_of_ne a (f.toFun a) hδ hδone hC hε ha _ x hx
 
-end GC.MetricGeometry.KleinerLottApprox
+end DifferentialGeometry.MetricGeometry.KleinerLottApprox

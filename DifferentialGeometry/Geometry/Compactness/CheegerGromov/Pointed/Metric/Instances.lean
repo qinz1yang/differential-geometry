@@ -1,7 +1,5 @@
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Defs
 
-
-
 set_option autoImplicit false
 
 noncomputable section

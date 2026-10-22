@@ -1,6 +1,7 @@
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.RaisedKoszul.CometricRaise
 import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.InverseMetric
 import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.CotangentCovariantDerivative
+
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
@@ -17,7 +18,7 @@ namespace TensorSpectral
 
 open DifferentialGeometry.Integral.L2
 
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Analysis.Spectral.DeTurck
 open DifferentialGeometry.Tensor0SNabla
 

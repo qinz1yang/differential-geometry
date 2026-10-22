@@ -1,12 +1,13 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Curvature.ScalarBound
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Scale.Collapse
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Scale.Transfer
-open DifferentialGeometry.PDE.RicciFlow
+
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 noncomputable section
 
@@ -62,7 +63,6 @@ def SpatialNoLocalCollapsing
     (S : SolutionOn (I := I) (M := M) D) (rho : Real) : Prop :=
   ∃ kappa : Real, 0 < kappa ∧ SpatiallyKappaNoncollapsedBelowScale S kappa rho
 
-
 def StronglyScalarKappaNoncollapsedBelowScale
     (S : SolutionOn (I := I) (M := M) D) (kappa rho : Real) : Prop :=
   0 < rho ∧ ∀ (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.FlowTime D)
@@ -89,7 +89,6 @@ theorem noLocalCollapsing_of_spatial
 def scalarFromRmConst (n : Nat) : Real := max 1 ((n : Real) ^ 2)
 
 theorem one_le_scalarFromRmConst (n : Nat) : 1 ≤ scalarFromRmConst n := le_max_left _ _
-
 
 def scalarFromRmRadius (n : Nat) : Real := Real.sqrt (scalarFromRmConst n)
 
@@ -338,7 +337,6 @@ theorem parabolic_spatial_noncollapse
   rw [parabolicBall_back (I := I) S tau R hR htau s B] at hk
   exact hk
 
-
 theorem parabolic_spatial_no_local
     (S : SolutionOn (I := I) (M := M) D)
     (tau R : Real) (hR : 0 < R) (htau : tau ∈ D.carrier)
@@ -427,7 +425,6 @@ theorem parabolic_strong_scalar_noncollapse
   rw [parabolicBall_back (I := I) S tau R hR htau s B'] at hk
   exact hk
 
-
 theorem parabolic_strong_scalar_no_local
     (S : SolutionOn (I := I) (M := M) D)
     (tau R : Real) (hR : 0 < R) (htau : tau ∈ D.carrier)
@@ -442,4 +439,4 @@ end Scaling
 
 end
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

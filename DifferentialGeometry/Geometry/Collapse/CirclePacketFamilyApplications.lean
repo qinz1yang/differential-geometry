@@ -1,14 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.CirclePacketFamily
 
-/-!
-# Consumer of the circle packet family: the circle cutoffs cover the stratum
-
-`exists_circle_packet_family` applied once: every point of `S` has a selected center `i` whose
-packet cutoff `ζ` is smooth, `[0,1]`-valued, compactly supported inside the physical ball
-`B(i, 200 ρ_i)` and equal to one at that point; the selection is finite with the numerical
-multiplicity bound on the support balls.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -16,7 +7,7 @@ noncomputable section
 open Set Function Metric Bundle Manifold
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Geometry.Riemannian
-open GC.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
+open DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -28,7 +19,6 @@ universe uE uH u v w
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-/-- **The circle cutoffs cover the stratum (consumer of CF2).** -/
 theorem exists_circle_cutoff_cover :
     ∃ a₂ : ℝ, 0 < a₂ ∧ ∀ (γ : ℝ), 0 < γ → γ < 1 / 10 →
       ∃ β₀ : ℝ, 0 < β₀ ∧ β₀ ≤ a₂ ∧

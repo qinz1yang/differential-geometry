@@ -15,7 +15,6 @@ import Mathlib.MeasureTheory.Function.LpSpace.Complete
 import Mathlib.MeasureTheory.Function.LpSeminorm.TriangleInequality
 import Mathlib.Topology.UniformSpace.UniformEmbedding
 
-
 noncomputable section
 
 open MeasureTheory Set Filter Topology Bundle Manifold Function

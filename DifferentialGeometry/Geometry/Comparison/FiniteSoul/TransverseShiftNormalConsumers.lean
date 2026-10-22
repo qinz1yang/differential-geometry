@@ -1,17 +1,6 @@
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftNormalExists
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftBound
 
-/-!
-# S-SHIFT2 with its normal field (the form consumed by S-SHAVE)
-
-`exists_transverse_shift_lipschitz_dim_two`: for a complete `C^(r+1)` metric, `r ≥ 3`, `sec ≥ 0`, on a
-surface, a point `x` and `L`, there is `ρ > 0` such that for every unit `p` with `d(x, π p) < ρ` and every
-unit `w ⊥ p` there is a unit normal field `ξ` along `γ t = π φ_t(p)` with `ξ 0 = w`, and every shifted
-curve `t ↦ exp_{γ t}(h ξ t)`, `0 ≤ h < ρ`, is `1`-Lipschitz on `[0, L]`. This is the finite replacement
-of the pair (`exists_isParallelPerpUnitField`, `HasParallelShiftBound`) used by the smooth
-`hasOrthogonalBoundaryShift_relBoundary`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -31,7 +20,6 @@ attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddC
 
 variable {r : ℕ∞}
 
-/-- **S-SHIFT2 with the normal field.** -/
 theorem exists_transverse_shift_lipschitz_dim_two
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 3 ≤ r)

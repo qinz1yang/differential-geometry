@@ -29,7 +29,6 @@ theorem exists_mapClusterPt_of_continuous_pairwise_limits
   have hc := hF.continuousAt_comp heval.continuousAt
   exact eq_of_nhds_neBot (hc.clusterPt.mono (hD x y))
 
-
 end Topology
 
 end
@@ -100,7 +99,6 @@ end Topology
 end
 
 section
-
 
 open Filter Set
 open scoped Topology

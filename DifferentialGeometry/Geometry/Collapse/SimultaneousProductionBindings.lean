@@ -3,13 +3,6 @@ import DifferentialGeometry.Geometry.Collapse.RankOneAdaptedCoordinates
 import DifferentialGeometry.Geometry.Collapse.SimultaneousProductionApplications
 import DifferentialGeometry.Geometry.Collapse.RescaledLimits.ModifiedScaleSmooth
 
-/-!
-# F8 actual comparison and common analytic data
-
-LCP01 keeps the original ball20b and every minimizing direction. LPA01 constructs the
-actual LC02 scales and derives the same normalized metric bounds at all centers on one tail.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -20,7 +13,7 @@ open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Topology
 open DifferentialGeometry.Geometry.Comparison.Toponogov
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 open scoped Manifold ContDiff ENNReal Topology NNReal
 
 namespace DifferentialGeometry.Geometry.Collapse

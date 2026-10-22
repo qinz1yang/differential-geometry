@@ -320,7 +320,6 @@ theorem chartGramOnE_pullback_joint_contDiffOn [T2Space N] {n : ℕ∞}
 
 end NormedParameterPullback
 
-
 omit [FiniteDimensional ℝ E] in
 theorem chartGramMatrix_joint_contMDiffOn_of_pullback
     (g : ℝ → SmoothRiemannianMetric I M) (A : Set ℝ)
@@ -383,6 +382,5 @@ theorem metricTensorField_contDiffOn_time {n : ℕ∞ω}
           Tensor0SBundle.tensor0SBasis b 2 slots) A :=
     ContDiffOn.sum fun slots _ => (hc slots).smul_const _
   simpa only [← Tensor0SBundle.tensor0SBasis_repr, Module.Basis.sum_repr] using hsum
-
 
 end DifferentialGeometry.Geometry.Curvature

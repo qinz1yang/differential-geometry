@@ -271,7 +271,6 @@ theorem exists_levelField_chartDir (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {c : 
     · rw [image_eq_zero_of_notMem_tsupport h, zero_smul, zero_smul]
   rw [Finset.sum_congr rfl hterm, ← Finset.sum_smul, hS1 hzS, one_smul]
 
-
 theorem LevelField.flow_eq_of_chartDir (X : LevelField I f) {m : ℕ} {φ : (Fin m → ℝ) → M}
     {V : Set (Fin m → ℝ)} (hV : IsOpen V) (hφ : ContMDiffOn 𝓘(ℝ, Fin m → ℝ) I ∞ φ V)
     {e : Fin m → ℝ} (hX : ∀ z ∈ V, X.Y (φ z) = mfderiv 𝓘(ℝ, Fin m → ℝ) I φ z e)
@@ -332,7 +331,6 @@ theorem LevelField.flow_eq_of_chartDir (X : LevelField I f) {m : ℕ} {φ : (Fin
       exact DifferentialGeometry.Analysis.ODE.curveAt_zero X.Y _ (φ z))
   exact hEq hs
 
-
 theorem LevelField.comp_flow (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (X : LevelField I f) (t : ℝ)
     (x : M) : f (X.flow t x) = f x := by
   obtain ⟨-, hlev, -⟩ := flowChart_spec (d := 0) (r := 1) (m := 1) hf rfl ![X]
@@ -342,7 +340,6 @@ theorem LevelField.comp_flow (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (X : LevelF
     simp [flowChart, coordN, List.finRange_succ]
   rw [heq] at h
   exact h
-
 
 theorem LevelField.eventually_flow_eq_of_chartDir (X : LevelField I f) {m : ℕ}
     {φ : (Fin m → ℝ) → M} {V : Set (Fin m → ℝ)} (hV : IsOpen V)
@@ -384,7 +381,6 @@ theorem LevelField.eventually_flow_eq_of_chartDir (X : LevelField I f) {m : ℕ}
   refine ⟨hseg p.2 right_mem_uIcc, ?_⟩
   exact X.flow_eq_of_chartDir hV hφ hX hseg
 
-
 theorem LevelField.exists_flow_mem (X : LevelField I f) {γ : ℝ → M} (hγ : Continuous γ)
     {J : Set ℝ} (hJ : IsCompact J) {O : Set M} (hO : IsOpen O) (hJO : ∀ t ∈ J, γ t ∈ O) :
     ∃ η > 0, ∀ t t' : ℝ, t' ∈ J → |t - t'| < η → ∀ s : ℝ, |s| < η → X.flow s (γ t) ∈ O := by
@@ -410,7 +406,6 @@ theorem LevelField.exists_flow_mem (X : LevelField I f) {γ : ℝ → M} (hγ : 
     rw [Prod.dist_eq, Real.dist_eq, Real.dist_eq, sub_zero]
     exact max_lt htt' hs
   exact hδP hmem
-
 
 end DifferentialGeometry.Topology
 end

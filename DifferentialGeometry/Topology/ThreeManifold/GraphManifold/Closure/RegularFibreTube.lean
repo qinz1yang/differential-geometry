@@ -3,21 +3,14 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarM
 import DifferentialGeometry.Topology.Manifold.FiniteInteriorCharts
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
 
-/-!
-# A compact regular-fibre tube from an actual circle fibration
-
-An interior base chart is scaled inside a genuine trivializing neighborhood. Its
-product with the circle transports through the original fibration trivialization.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-open Set Metric DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert
+open Set Metric DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold.CircleFibration
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CircleFibration
 
 universe u
 
@@ -149,4 +142,4 @@ theorem exists_regularFibreTube (F : CircleFibration C U) :
     rw [Diffeomorph.apply_symm_apply, hαval] at hproj
     exact hproj.symm
 
-end GC.GraphManifold.CircleFibration
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CircleFibration

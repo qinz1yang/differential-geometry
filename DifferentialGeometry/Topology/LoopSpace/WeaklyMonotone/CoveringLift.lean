@@ -37,8 +37,6 @@ private theorem existsUnique_covering_lift_of_connected_fibers
     obtain ⟨t, rfl⟩ := hσ θ
     exact (DFunLike.congr_fun hη.2 t).symm.trans (DFunLike.congr_fun hcomp t).symm
 
-/-- A covering lift of a weakly monotone parametrized loop descends uniquely
-to a lift of the loop, preserving the original phase map. -/
 theorem IsWeaklyMonotoneOnce.existsUnique_covering_lift_of_comp
     {B E : Type*} [TopologicalSpace B] [TopologicalSpace E]
     {σ : C(loopCircle, loopCircle)} (hσ : IsWeaklyMonotoneOnce σ)

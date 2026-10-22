@@ -2,43 +2,22 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Assembl
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyFC42ModelsApplications
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySphereRecPorts
 
-/-!
-# FC42 normalization, packet N4 (a): the model classification of bad vertices
-
-Lane ASM-NRM (frozen text `build-logs/scratch/ASM-NRM/Targets.lean`, section N4 (a)).
-
-* `Vertex.boundaryImage_eq_iUnion_of_raw`: if the piece of a vertex is diffeomorphic to a carrier
-  with a raw presentation, its model-boundary image is the union of the finitely many embedded tori
-  `piece.map ∘ ψ ∘ torusMap i` (pairwise disjoint, from the disjoint port collars).
-* `face_homeomorph_torus_of_raw`: then every face of that vertex IS one of these tori (it is a
-  connected component of the boundary image, G3), so it is homeomorphic to `Circle × Circle`.
-* `vertex_cases_of_face_homeomorph_sphere`: the owner of a face homeomorphic to the two-sphere is a
-  ball, a punctured `RP³` or an `S² × I` — the torus-faced models (solid torus, twisted `I`-bundle,
-  `T² × I`, cusp core) have raw presentations (`Vertex.rawPiece_of_torusFaced`, built), and a two-sphere
-  is not a torus; closed zero pieces and slim circle bundles have empty boundary (no face).
-* `vertex_cases_of_mem_badVertexSet`: the frozen N4 (a) classification of bad vertices.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
-
-/-! ## The boundary image of a vertex with a raw model -/
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 section RawBoundary
 
 variable {W : CompactCarrier.{u}} {X : CompactCarrier.{u}}
 
-/-- The embedded boundary tori of a vertex whose piece is diffeomorphic to a raw-presented
-carrier. -/
 def Vertex.rawTorus (v : Vertex W) (R : RawGraphPresentation X)
     (ψ : X.Carrier ≃ₘ⟮X.model, 𝓡∂ 3⟯ v.piece.Piece) (i : Fin R.externalCount) : Torus → W.Carrier :=
   fun t => v.piece.map (ψ (R.external.torusMap i t))
@@ -95,7 +74,6 @@ namespace DecompositionCertificate
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} (D : DecompositionCertificate W E)
 
-/-- **A face of a vertex with a raw model is one of its boundary tori.** -/
 theorem face_homeomorph_torus_of_raw (f : Fin D.faceCount) {X : CompactCarrier.{u}}
     (R : RawGraphPresentation X)
     (ψ : X.Carrier ≃ₘ⟮X.model, 𝓡∂ 3⟯ (D.vertex (D.faceOwner f)).piece.Piece) :
@@ -111,7 +89,6 @@ theorem face_homeomorph_torus_of_raw (f : Fin D.faceCount) {X : CompactCarrier.{
   have hsub : range (v.rawTorus R ψ i₀) ⊆ D.face f :=
     D.subset_face_of_isPreconnected f hconn
       (fun x hx => hB ▸ mem_iUnion.mpr ⟨i₀, hx⟩) hzi hz
-  -- the face lies in the torus `i₀`: the other tori form a closed set disjoint from it
   let B : Set W.Carrier := ⋃ (j : Fin R.externalCount) (_ : j ≠ i₀), range (v.rawTorus R ψ j)
   have hBc : IsClosed B := isClosed_iUnion_of_finite fun j => isClosed_iUnion_of_finite fun _ =>
     (isCompact_range (v.continuous_rawTorus R ψ j)).isClosed
@@ -139,14 +116,11 @@ theorem face_homeomorph_torus_of_raw (f : Fin D.faceCount) {X : CompactCarrier.{
   exact ⟨(Homeomorph.setCongr heq).trans
     (homeomorphRangeOfTorus hcont (v.injective_rawTorus R ψ i₀))⟩
 
-/-- A face is nonempty, so its owner has a nonempty model boundary. -/
 theorem boundaryImage_nonempty_of_face (f : Fin D.faceCount) :
     (D.vertex (D.faceOwner f)).boundaryImage.Nonempty := by
   obtain ⟨z, hz⟩ := D.face_nonempty f
   exact ⟨z, D.face_subset_boundaryImage f hz⟩
 
-/-- **Classification.** The owner of a face homeomorphic to the two-sphere is a ball, a punctured
-`RP³` or an `S² × I`. -/
 theorem vertex_cases_of_face_homeomorph_sphere (f : Fin D.faceCount)
     (φ : D.face f ≃ₜ Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :
     (D.vertex (D.faceOwner f)).IsBall ∨
@@ -189,7 +163,6 @@ theorem vertex_cases_of_face_homeomorph_sphere (f : Fin D.faceCount)
       exact hq.elim
   · exact (htorus (Or.inr (Or.inr (Or.inr ⟨P, e, hk⟩)))).elim
 
-/-- **N4, model classification.** A bad vertex is a punctured `RP³` or an `S² × I`. -/
 theorem vertex_cases_of_mem_badVertexSet {k : Fin D.vertexCount} (hk : k ∈ D.badVertexSet) :
     (∃ (P : PieceEmbedding W)
       (c : OrientedBallChart projectiveThreeSpaceLift.{u}.toClosedOrientedManifold)
@@ -208,4 +181,4 @@ theorem vertex_cases_of_mem_badVertexSet {k : Fin D.vertexCount} (hk : k ∈ D.b
 
 end DecompositionCertificate
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

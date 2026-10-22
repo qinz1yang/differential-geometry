@@ -9,20 +9,16 @@ import DifferentialGeometry.Topology.Manifold.ImmersionInterior
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Product
 import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Interior
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
-/-!
-# Marked Seifert block charts and solid-torus basis normalization
-Charts record the product region, shrunk radial transition annuli, uniform tube width,
-coverage and disjointness. Basis changes extend smoothly across the solid-torus core.
--/
+
 set_option autoImplicit false
 noncomputable section
 open Set Metric
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology ComplexConjugate
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 def chartSign (s : Bool) : ℤ := if s then -1 else 1
 
@@ -102,9 +98,9 @@ theorem solidBasisExtension_boundary (s t : Bool) (n : ℤ) (x : Torus) :
   · cases t <;> simp [chartPlaneFlip, chartCircleFlip, chartSign, linearTorusMap]
   · cases t <;> simp [chartPlaneFlip, chartCircleFlip, chartSign, linearTorusMap, hc]
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 def planarOpen (k : ℕ) : TopologicalSpace.Opens ℂ :=
   ⟨interior (planarModel k), isOpen_interior⟩
@@ -1178,7 +1174,6 @@ theorem SolidTorusPiece.exists_basis_germ {W : CompactCarrier.{u}}
     (Function.const (Fin 1) (linearTorusDiffeomorph C)) Θ h0
   exact ⟨δ, hδ, Θ', fun j t s hs hlt => hΘ' j (t, s) hs hlt⟩
 
-
 def SeifertBlock.linearized {W : CompactCarrier.{u}} {d : SeifertData}
     (hT : TorusMappingClassLinear) (B : SeifertBlock W d) : SeifertBlock W d where
   presentation := linearPresentation hT B.presentation
@@ -1285,7 +1280,6 @@ theorem SeifertBlock.exists_normalized_solid_germ {W : CompactCarrier.{u}}
     (d.fillingSlope m).1.natAbs C Φ hΦ
   exact ⟨a, b, C, δ, hδ, hab, hC, Θ, hΘ⟩
 
-
 def chartDiscScale : ℂ ≃ₘ⟮𝓘(ℝ, ℂ), 𝓘(ℝ, ℂ)⟯ PlaneLift.{u} where
   toFun z := ULift.up (3 * z)
   invFun w := w.down / 3
@@ -1349,7 +1343,6 @@ theorem chartCoreMap_local {W : CompactCarrier.{u}} (T : TorusPresentation W)
   have hi := (hc.isInteriorPoint_iff (by simp)).mp BoundarylessManifold.isInteriorPoint
   exact hc.comp (K := W.model) (P := W.Carrier) (T.isLocalDiffeomorphAt_cutMap hi)
 
-
 theorem chartCoreMap_eq_seam {W : CompactCarrier.{u}} {d : SeifertData}
     (B : SeifertBlock W d) (m : Fin d.fillingCount) (C : GL (Fin 2) ℤ)
     (δ : ℝ) (Θ : (discSet.{u} × Circle) ≃ₘ⟮(𝓡∂ 2).prod (𝓡 1),
@@ -1371,7 +1364,7 @@ theorem chartCoreMap_eq_seam {W : CompactCarrier.{u}} {d : SeifertData}
     apply seamDepth_nonpos p (norm_nonneg _)
     simp only [norm_mul, Complex.norm_ofNat]
     linarith
-  let s : EuclideanHalfSpace 1 := halfPoint σ hs0
+  let s : EuclideanHalfSpace 1 := halfSpacePoint σ hs0
   let t : Torus := (unitOf y.1, y.2)
   have hs : (t, s) ∈ halfCollarSource := h1
   have hb : (discPlanarBase p).collar 0 (t.1, s) = chartDiscClip.{u} y.1 := by
@@ -1400,7 +1393,6 @@ theorem chartCoreMap_eq_seam {W : CompactCarrier.{u}} {d : SeifertData}
   change B.presentation.seam (B.seam m) (linearTorusMap C t, -σ) = _
   dsimp [σ, t]
   rw [neg_neg]
-
 
 namespace SeifertBlock
 variable {W : CompactCarrier.{u}} {d : SeifertData} (B : SeifertBlock W d)
@@ -1467,7 +1459,6 @@ theorem chartTubeMap_seamLocal {y : ℂ × Circle}
     (isOpen_lt hd.neg continuous_const)).mem_nhds ⟨hδ, h1⟩] with z hz
   exact B.chartTubeMap_eq_seam m C Θ δ hg z hz.1 hz.2
 
-
 include hg in
 theorem chartTubeMap_local {y : ℂ × Circle} (hδ : 0 < δ)
     (hy : seamDepth (d.fillingSlope m).1.natAbs ‖3 * y.1‖ < 1) :
@@ -1481,7 +1472,6 @@ theorem chartTubeMap_local {y : ℂ × Circle} (hδ : 0 < δ)
       have hp : 1 ≤ ‖y.1‖ ^ (d.fillingSlope m).1.natAbs := one_le_pow₀ (not_lt.mp hc)
       linarith
     exact B.chartTubeMap_seamLocal m C Θ δ hg (by linarith) (by linarith) hy
-
 
 theorem rightPiece_eq : B.presentation.rightPiece (B.seam m) = B.piece none := by
   have h := (B.product.port (B.port (.inr m))).property
@@ -1527,7 +1517,6 @@ theorem chartCoreMap_injective {x y : ℂ × Circle}
     exact mul_left_cancel₀ (by norm_num : (3 : ℂ) ≠ 0) hz
   · exact congrArg (fun q : discSet.{u} × Circle => q.2) hΘ
 
-
 theorem chartCoreMap_not_mem_productRegion (y : ℂ × Circle) :
     chartCoreMap B.presentation (B.piece (some m)) Θ y ∉ B.product.chartProductRegion := by
   intro hp
@@ -1551,7 +1540,7 @@ theorem chartTubeMap_positive_region (y : ℂ × Circle) (hy : 1 < ‖y.1‖)
     linarith
   let t : Torus := linearTorusMap C (unitOf y.1, y.2)
   let q : Torus × EuclideanHalfSpace 1 :=
-    (B.presentation.pairing.matching (B.seam m) t, halfPoint σ hs0.le)
+    (B.presentation.pairing.matching (B.seam m) t, halfSpacePoint σ hs0.le)
   have hq : q ∈ halfCollarSource := hu
   let z := B.presentation.pieceCollar (B.piece none)
     (B.product.port (B.port (.inr m))) q
@@ -1572,7 +1561,6 @@ theorem chartTubeMap_positive_region (y : ℂ × Circle) (hy : 1 < ‖y.1‖)
     ((B.presentation.pairing.matching (B.seam m)).symm
       (B.presentation.pairing.matching (B.seam m) t), σ) = _
   rw [Diffeomorph.symm_apply_apply, chartTubeMap, ite_eq_right (not_le.mpr hy)]
-
 
 theorem chartTubeMap_outer_injective {x y : ℂ × Circle}
     (hx : 1 < ‖x.1‖) (hy : 1 < ‖y.1‖)
@@ -1667,7 +1655,6 @@ theorem chartRadialPlanarBase_formula (k : ℕ) (hk : k = 1 ∨ k = 2 ∨ k = 3)
     exact planarCollarMap_val.{u} (Or.inl rfl) j hs
   · subst k
     exact planarCollarMap_val.{u} (Or.inr rfl) j hs
-
 
 theorem PlanarBase.chartInteriorDiffeomorph_apply {k : ℕ} (P : PlanarBase.{u} k)
     (x : chartBaseInterior P) : (P.chartInteriorDiffeomorph x).val = P.embedding x.val := by
@@ -1810,7 +1797,7 @@ theorem SeifertBlock.chartGermProduct_transition {W : CompactCarrier.{u}} {d : S
     linarith
   have hs1 : σ < 1 := lt_of_lt_of_le hyδ hδ1
   let t := linearTorusMap A (unitOf y.1, y.2)
-  let v := halfPoint σ hs0.le
+  let v := halfSpacePoint σ hs0.le
   let x : chartBaseInterior R.base :=
     ⟨Q.collar (B.port (.inr m)) (t.1, v),
       Q.collar_isInteriorPoint (B.port (.inr m)) t.1 v hs0 hs1⟩
@@ -2026,11 +2013,11 @@ theorem SeifertBlock.chartCoreCover {W : CompactCarrier.{u}} {d : SeifertData}
         have hl' : B.presentation.cutMap v.val =
             B.presentation.seam (B.seam m)
               ((B.presentation.pairing.matching (B.seam m)).symm t, 0) := by
-          simpa [halfZero, GC.Endpoint.halfPoint, v] using hl
+          simpa [halfZero, DifferentialGeometry.Topology.ThreeManifold.halfSpacePoint, v] using hl
         have hr' : B.presentation.cutMap (B.presentation.pairing.rightCollar (B.seam m)
             (t, halfZero)) = B.presentation.seam (B.seam m)
               ((B.presentation.pairing.matching (B.seam m)).symm t, 0) := by
-          simpa [halfZero, GC.Endpoint.halfPoint] using hr
+          simpa [halfZero, DifferentialGeometry.Topology.ThreeManifold.halfSpacePoint] using hr
         exact hl'.trans hr'.symm
       · have he : B.presentation.cutMap z = B.presentation.external.collar e (t, halfZero) := by
           rw [← ht]
@@ -2235,4 +2222,4 @@ def mobiusCharts : SeifertBlockCharts mobiusBundleCarrier.{u} mobiusData :=
     change seamMatching = linearTorusDiffeomorph (torusUnit seamMatching)
     rw [seamMatching, torusUnit_linearTorusDiffeomorph]))
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

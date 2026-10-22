@@ -9,11 +9,10 @@ noncomputable section
 
 open Set
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- A bounded number of possible events forces continuation of the actual observation. -/
 theorem RetainedCoreHistory.exists_closedSlab_extension_of_eventCount_bounded
     (H : RetainedCoreHistory.{u}) (S : Set (RetainedCoreHistory.{u}))
     (hH : H ∈ S) {B : ℝ} {N : ℕ}
@@ -56,12 +55,12 @@ theorem RetainedCoreHistory.exists_closedSlab_extension_of_eventCount_bounded
       (K.initialMetric (Fin.last K.eventCount)) (K.time_le_horizon.trans_lt hlt)
   · refine ⟨K, hK, Or.inr ⟨hlt.le, G, hinit, ?_⟩⟩
     exact (hprefix K hK).trans
-      (GC.GeneralFlow.actual_closed_extension_preserves_prefix K hlt.le G hinit)
+      (DifferentialGeometry.RicciFlow.Surgery.actual_closed_extension_preserves_prefix K hlt.le G hinit)
   · obtain ⟨Q, E, hE, -, hmem⟩ := hproduce K hK hlt s G hs hinit hsing
     have hbad := hmaxK (K.appendEvent E.incoming.lt E hE) hmem
     change K.eventCount + 1 ≤ K.eventCount at hbad
     omega
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end

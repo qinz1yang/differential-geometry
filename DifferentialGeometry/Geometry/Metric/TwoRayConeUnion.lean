@@ -2,7 +2,7 @@ import DifferentialGeometry.Geometry.Metric.TwoRayConeData
 
 set_option autoImplicit false
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 open Set
 open scoped NNReal InnerProductSpace
@@ -98,6 +98,5 @@ noncomputable def ofPairUnionIsometries (p : X) (rays : Set (ℝ≥0 → X))
     rw [heγ, heη] at hh
     exact hh.symm
 
-
 end TwoRayConeData
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

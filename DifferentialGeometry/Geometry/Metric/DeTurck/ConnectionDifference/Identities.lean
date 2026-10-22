@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Metric.DeTurck.VectorField
 import DifferentialGeometry.Geometry.Connection.ChartFrame.RicciIdentitySmoothFrame
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ConnectionDifference.RicciPalatini
+
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
@@ -11,9 +12,7 @@ open Bundle Manifold Set
 open scoped Manifold Topology ContDiff Matrix
 
 namespace DifferentialGeometry
-namespace PDE
-namespace DeTurck
-
+namespace RicciFlow.DeTurck
 
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.DivergenceTheorem
@@ -279,6 +278,5 @@ theorem connectionDifference_outerCovDeriv_eq (g g_bg : SmoothRiemannianMetric I
   rw [hcA1, hcA2, hT1', ← hAeq, map_add, map_add, add_apply]
   abel
 
-end DeTurck
-end PDE
+end RicciFlow.DeTurck
 end DifferentialGeometry

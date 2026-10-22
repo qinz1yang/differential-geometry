@@ -1,21 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Kappa.KappaEventStepC11Q4
 
-/-!
-# κ 线跨 event 归纳（O-CH11-KAPPA3 G1，后缀 `_C11Q4`；R-C11-4 D-3）
-
-对 stage 递减归纳 `Q(j) := ∀ c ∈ (0, r/√2], time j < t − c² → Inv(c)`
-（`Inv(c) := ∀ w ∈ Ioc 0 c, M w ≤ ↑(2rw·e^{C(A)w²/r² + 32w/r})`）：
-* `Q(activeStage t)` = base 步（DPWSP:859）；
-* `Q(i.succ) → Q(i.castSucc)`：`time i.succ < t − c²` 直接继承；否则 event `i` 落在 `[t − c², t]`：
-  `time i.succ = t` ⇒ birth 步（t 恰为 event 时刻，树内 `DistinctPoleBirthStagePropagation`）；
-  `time i.succ < t` ⇒ `k = √(t − time i.succ) ∈ (0, c]`，`(0, k)` 由 `Q(i.succ)`，`[k, c]` 由 event 步
-  （闭侧 + `EventLowSublevelContact_C11Q4` + restart）；
-* 终止于 `activeStage aSeed`（`time ≤ t − r² < t − r²/2`）。
-不重置时钟、不逐 event 损失乘法因子（D-3）。G1 主定理：
-`tracedMin_le_of_eventContact_C11Q4`（逐种子）与 `weightedMinBoundEnd_of_event_C11Q4`
-（`WeightedMinBoundEnd_C11Q3` 的全称形：无 event 种子走 KAPPA2 Q3-G1，有 event 种子走本归纳）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -24,16 +8,13 @@ open Set Filter DifferentialGeometry MeasureTheory
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal NNReal Topology
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- **跨 event 归纳（逐种子）**：`1 ≤ A`、种子 `(p, t, r)`、trace、极点 `x ∈ B(p, Ar)`（任一受控球
-`ϱ₀`）、窗口 event 的 node 数据与 `EventLowSublevelContact_C11Q4` ⇒ `0 < w ≤ r/√2` 上
-`M w ≤ 2rw·e^{C(A)w²/r² + 32w/r}`（有无 event、t 是否为 event 时刻都覆盖）。 -/
 theorem tracedMin_le_of_eventContact_C11Q4 {P : OrientedThreeStage.{u}} {g : P.Metric}
     (Cderiv : ℝ≥0) (H : ObservedHistory.{u}) (identification : InitialIdentification P g H)
     (parameters : CutoffParameters) (records : ∀ j, GeometricCutoffRecord H j parameters)
@@ -126,12 +107,8 @@ theorem tracedMin_le_of_eventContact_C11Q4 {P : OrientedThreeStage.{u}} {g : P.M
   exact hmain ((H.activeStage t).val - (H.activeStage aSeed).val) (H.activeStage aSeed)
     (by omega) (r / Real.sqrt 2) (div_pos hr hs2) le_rfl (by rw [hb2]; linarith)
 
-/-- **`WeightedMinBoundEnd_C11Q3` 的全称形（G1）**：records（同一 `params`）下，无 event 半窗口的
-种子由 KAPPA2 Q3-G1（`weightedMinBoundEnd_of_noEvent_C11Q3`）给出；半窗口内有 event 的种子（`hEvent`）
-由本归纳给出，显式输入 = 每个这样的种子（`A' = max A 1`）的 `EventNodeData_C11Q4` 与
-`EventLowSublevelContact_C11Q4`。 -/
 theorem weightedMinBoundEnd_of_event_C11Q4 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {nr : ℝ → ℝ}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {nr : ℝ → ℝ}
     (params : CutoffParameters)
     (records : ∀ n i, GeometricCutoffRecord (F.tower.history n).toHistory i params)
     (Cderiv : ℝ≥0)
@@ -181,43 +158,4 @@ theorem weightedMinBoundEnd_of_event_C11Q4 {P : OrientedThreeStage.{u}} {g : P.M
   rw [cutoffMin_halfClock_eq_C11Q3 R hr0 A (max A 1) hbt seedTrace x]
   exact h
 
-/-- **consumer（G1）**：node 数据 + contact + K3（`Λ ≥ E + 1`）⇒ K4
-（`BoundedReducedLengthNearSeed_C11Q`，经 Q3-G1 的端点形 K4）。 -/
-example {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {nr Λ : ℝ → ℝ}
-    (params : CutoffParameters)
-    (records : ∀ n i, GeometricCutoffRecord (F.tower.history n).toHistory i params)
-    (Cderiv : ℝ≥0)
-    (hnode : ∀ A, 0 < A → ∀ n, let R := F.tower.history n; let H := R.toHistory;
-      ∀ (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier) (r : ℝ),
-        2 * r ^ 2 < (t : ℝ) → (∀ s ∈ Icc ((t : ℝ) / 2) t, δ s < α A s) →
-        hasSmallParabolicCurvature H t p r →
-        ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ ballVolume (H.stageMetric (H.activeStage t) t) p r →
-        ∀ x ∈ riemannianBallOf (H.stageMetric (H.activeStage t) t) p (A * r),
-        ∀ ϱ₀ : ℝ, nr t / 100 ≤ ϱ₀ → H.isParabolicallyRmControlledBall t x ϱ₀ →
-        (t : ℝ) - r ^ 2 / 2 ≤ H.time (H.activeStage t) →
-        ∃ nodeA nodeE nodeR nodeQ nodeRho : Fin H.eventCount → ℝ,
-          EventNodeData_C11Q4 P g Cderiv H params (records n) t x r (max A 1)
-            nodeA nodeE nodeR nodeQ nodeRho)
-    (hcontact : ∀ A, 0 < A → ∀ n, let R := F.tower.history n; let H := R.toHistory;
-      ∀ (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier) (r : ℝ),
-        2 * r ^ 2 < (t : ℝ) → (∀ s ∈ Icc ((t : ℝ) / 2) t, δ s < α A s) →
-        hasSmallParabolicCurvature H t p r →
-        ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ ballVolume (H.stageMetric (H.activeStage t) t) p r →
-        ∀ (b : Icc (0 : ℝ) H.horizon) (hbt : b ≤ t), (b : ℝ) = (t : ℝ) - r ^ 2 →
-        ∀ seedTrace : BackwardPointTrace H (H.activeStage b) (H.activeStage t)
-          (H.activeStage_mono hbt) p,
-        ∀ x ∈ riemannianBallOf (H.stageMetric (H.activeStage t) t) p (A * r),
-        ∀ ϱ₀ : ℝ, nr t / 100 ≤ ϱ₀ → H.isParabolicallyRmControlledBall t x ϱ₀ →
-        (t : ℝ) - r ^ 2 / 2 ≤ H.time (H.activeStage t) →
-        EventLowSublevelContact_C11Q4 H params (windowBarrierA₀_C11Q2 P g) t p x r (max A 1) b
-          hbt seedTrace)
-    (hK3 : SurgeryActionBarrier_C11Q F δ α nr Λ)
-    (hΛ : ∀ A, 0 < A →
-      weightedMinLevel_C11Q2 (fun A => cutoffBarrierConst_C11Q3 (max A 1)) A ≤ Λ A) :
-    BoundedReducedLengthNearSeed_C11Q F δ α nr
-      (weightedMinLengthConst_C11Q2 (fun A => cutoffBarrierConst_C11Q3 (max A 1))) :=
-  boundedReducedLength_of_weightedMinBoundEnd_C11Q3
-    (weightedMinBoundEnd_of_event_C11Q4 params records Cderiv hnode hcontact) hK3 hΛ
-
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

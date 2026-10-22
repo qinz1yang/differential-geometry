@@ -1,24 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimIsolationBGR
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryFrontierM1ApplicationsBGR
 
-/-!
-# BCG07 F5 / F5z (equalities) on the enhanced chain (lane S-BCG-ROWS)
-
-Given the v2 bases `Bs`, the whole-fibre layer `WF`, the actual zero domains `Z` of the same chain
-(G19's premises: E4's `r_∂` block and `θ < 1/100`, as in `frontier_M₁_BGR`):
-
-* `slim_isolation_BGR`: the base value `f₃ p` of a saturated regular level of a smooth function is
-  isolated in the image of the level (both slim chart types `S²`, `T²`; generic
-  `exists_isOpen_inter_image_zero_eq_singleton_BGR`);
-* **`zeroFace_eq_slimFibre_BGR`** (F5z): a zero face meeting `X₃` is ONE whole slim fibre;
-* `cuspFront_level_data_BGR`, `isPreconnected_cuspFront_BGR`;
-* **`cuspFront_eq_slimFibre_BGR`** (F5): a cusp front meeting `X₃` is ONE whole slim fibre.
-
-Route: the closed chapter's `eq_fiber_of_isPreconnected_of_isolated` with `S` = the face / front
-(preconnected: `Z.face_param`, the labelled product of the strong component), `D = f₃(S ∩ X₃)`,
-`hSX` = G19's saturation identities, isolation from the slim product chart.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -26,8 +8,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -57,7 +39,6 @@ namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-/-- slim isolation, chart cases combined. -/
 theorem slim_isolation_BGR {Bs : BoundaryGaf02BasesV2 C.toChain}
     (WF : BoundaryWholeFiberSpecV2 C.toChain Bs) {Fd : W.Carrier → ℝ}
     (hFd : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ Fd) {cc : ℝ} {p : W.Carrier} (hpX : p ∈ Bs.source 2)
@@ -76,7 +57,6 @@ theorem slim_isolation_BGR {Bs : BoundaryGaf02BasesV2 C.toChain}
       (by rw [finrank_euclideanSpace_fin, Module.finrank_prod, finrank_euclideanSpace_fin]) hFd hfib
       hsat hpX rfl hreg
 
-/-- The actual zero face is preconnected (its standard parametrization by `S²` or `T²`). -/
 theorem isPreconnected_actualZeroFace_BGR {Bs : BoundaryGaf02BasesV2 C.toChain}
     (Z : BoundaryActualZeroDomains_BIFc C.toChain Bs) (k : S.ZeroIdx_BAUGC) :
     IsPreconnected (C.toChain.actualZeroFace_BIFc k) := by
@@ -86,8 +66,6 @@ theorem isPreconnected_actualZeroFace_BGR {Bs : BoundaryGaf02BasesV2 C.toChain}
   · rw [← hr]
     exact isPreconnected_range he.isEmbedding.continuous
 
-/-- **F5z: a zero face meeting `X₃` is ONE whole slim fibre** (frozen v3.1 F5z, with E4's premises
-as in G19's F4c). -/
 theorem zeroFace_eq_slimFibre_BGR {Bs : BoundaryGaf02BasesV2 C.toChain}
     (WF : BoundaryWholeFiberSpecV2 C.toChain Bs) (Z : BoundaryActualZeroDomains_BIFc C.toChain Bs)
     {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
@@ -128,7 +106,6 @@ theorem zeroFace_eq_slimFibre_BGR {Bs : BoundaryGaf02BasesV2 C.toChain}
       (singleton_subset_iff.mpr (Bs.image_eq 2 ▸ mem_image_of_mem _ hpX)) isCompact_singleton)
     ⟨p, hpX, rfl⟩
 
-/-- **The cusp front as a regular level of BCG6-K's core level function** (premises of E4). -/
 theorem cuspFront_level_data_BGR {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
     (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
@@ -159,8 +136,6 @@ theorem cuspFront_level_data_BGR {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 1000
     (cuspTolerance_le_thousandth_BCUSP1 _ _ _) hu C.toChain.c_two_pos_BCG6K.le hR
     (fun y _ => (hBI y).1) (C.bcg04_derivative_on_boundary_chain_BGR i) (le_of_eq hx40)
 
-/-- **A cusp front is preconnected** (the labelled product `T² × [0, 1]` of BCG6-K's strong
-component: the front is the image of the end `T² × {1}`; premises of E4). -/
 theorem isPreconnected_cuspFront_BGR {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
     (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
@@ -174,7 +149,7 @@ theorem isPreconnected_cuspFront_BGR {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 
     hcomp.compact_core.isClosed
   have hsub := hcl.frontier_subset
   rw [hfr] at hsub
-  have hrange : C.toChain.cuspFront_BIF i = range (fun t : Torus =>
+  have hrange : C.toChain.cuspFront_BIF i = range (fun t : Topology.Torus =>
       ((D (t, (⟨1, by norm_num, le_rfl⟩ : Icc (0 : ℝ) 1)) :
         S.packet.toBoundaryCollarPacket.cuspCore_BCG6K i (chainBoundaryU_BCG6K C.toChain.E)
           (chainBoundaryV_BCG6K C.toChain.E)) : W.Carrier)) := by
@@ -195,8 +170,6 @@ theorem isPreconnected_cuspFront_BGR {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 
   exact isPreconnected_range (continuous_subtype_val.comp
     (D.continuous.comp (Continuous.prodMk continuous_id continuous_const)))
 
-/-- **F5: a cusp front meeting `X₃` is ONE whole slim fibre** (frozen v3.1 F5, with E4's premises
-and the zero domains `Z` as in G19's point-set half). -/
 theorem cuspFront_eq_slimFibre_BGR {Bs : BoundaryGaf02BasesV2 C.toChain}
     (WF : BoundaryWholeFiberSpecV2 C.toChain Bs) (Z : BoundaryActualZeroDomains_BIFc C.toChain Bs)
     {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)

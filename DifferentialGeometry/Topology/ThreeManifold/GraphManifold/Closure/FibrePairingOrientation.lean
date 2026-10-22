@@ -1,20 +1,16 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CollarGermAdapter
 
-/-!
-Actual positive inclusions preserve the opposite boundary orientations of retained half collars.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 private theorem fibreOrientation_map_trans {E F H : Type*}
     [AddCommGroup E] [Module ℝ E] [AddCommGroup F] [Module ℝ F]
@@ -78,7 +74,6 @@ theorem reversesBoundaryOrientation_of_positiveInclusion
       ((Orientation.map (Fin 3) (D (r p))).symm_apply_apply _)
   exact ⟨L, R, fun v => rfl, fun v => rfl, hLo.symm.trans (hLR.trans (congrArg Neg.neg hRo))⟩
 
-
 set_option backward.isDefEq.respectTransparency false in
 theorem reversesBoundaryOrientation_congrOn {C : CompactCarrier.{u}}
     {l r l' r' : Torus × EuclideanHalfSpace 1 → C.Carrier}
@@ -105,4 +100,4 @@ theorem reversesBoundaryOrientation_congrOn {C : CompactCarrier.{u}}
   · rw [← hl hp, ← hr hp]
     exact ho
 
-end GC.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

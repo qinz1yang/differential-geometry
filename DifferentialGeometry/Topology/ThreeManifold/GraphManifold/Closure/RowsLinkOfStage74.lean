@@ -2,43 +2,23 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39Sta
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.RowsLinkKernel74
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39CarrierTransport74
 
-/-!
-# From the abstract stage link to the plain-data link tables (draft 74, D74-5)
-
-Lane S-LANDING (`_LND74`), G2 kernel. `StageRowsLink74 A D Rw` (lane S-JUNCTIONS) is the link of
-the rows with the stage geometry `A` and cut choice `D` stated on `W`. The closed route states its
-link `ClosedRowsLinkAt74` on the ACTUAL chain objects (sets of the model `X`, maps into the block
-space) carried to `W` by the ONE identification `ψ`. This module is the plain-data bridge:
-
-* `StageIdent_LND74 ψ Q q ι`: the stage `Q : StageProj74 W k` of `A` IS the chain's final map `q`
-  through `ψ` (`ι : Q.Base → Bs` an embedding of the stage base into the block space,
-  `ι ∘ Q.proj = q ∘ ψ⁻¹`, and `q⁻¹(range ι)` lies in the parent: the (RF) whole-fibre fact);
-* `stageSet_LND74`: the whole `Q`-preimage of `S` is `ψ(q⁻¹(ι S))`;
-* the five tables of `RowsLinkKernel74` from the four tables of `StageRowsLink74` and the
-  identification: `edgeLink_of_stage_LND74`, `circleLink_of_stage_LND74`,
-  `slimLink_of_stage_LND74`, `regionsLink_of_stage_LND74`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
-open GC.GraphManifold.Assembly
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
 universe u v w
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 variable {X : Type v} [TopologicalSpace X] {Bs : Type w} [TopologicalSpace Bs]
   {W : CompactCarrier.{u}}
 
-/-- **Identification of a stage with the chain's final map** (D74-5): `ι` embeds the base of the
-stage `Q` into the block space, `ι ∘ Q.proj = q ∘ ψ⁻¹` on the parent, and the points over the
-range of `ι` all lie in the parent (whole fibres, (RF)). -/
 structure StageIdent_LND74 {k : ℕ} (ψ : X ≃ W.Carrier) (Q : StageProj74 W k) (q : X → Bs)
     (ι : Q.Base → Bs) : Prop where
   emb : Topology.IsEmbedding ι
@@ -46,8 +26,6 @@ structure StageIdent_LND74 {k : ℕ} (ψ : X ≃ W.Carrier) (Q : StageProj74 W k
   parent_pre : ∀ p, q p ∈ range ι → ψ p ∈ Q.parent
 
 omit [TopologicalSpace X] in
-/-- **Inhabitant (empty stage family)**: a stage over an EMPTY base is identified with every map
-`q` through the empty embedding (the parent is empty, `range ι = ∅`). -/
 theorem stageIdent_of_isEmpty_LND74 {k : ℕ} (ψ : X ≃ W.Carrier) (Q : StageProj74 W k)
     [IsEmpty Q.Base] (q : X → Bs) (ι : Q.Base → Bs) : StageIdent_LND74 ψ Q q ι where
   emb := Topology.IsEmbedding.of_subsingleton ι
@@ -57,7 +35,6 @@ theorem stageIdent_of_isEmpty_LND74 {k : ℕ} (ψ : X ≃ W.Carrier) (Q : StageP
     exact isEmptyElim c
 
 omit [TopologicalSpace X] in
-/-- The whole `Q`-preimage of `S` is `ψ(q⁻¹(ι S))`. -/
 theorem stageSet_LND74 {k : ℕ} {ψ : X ≃ W.Carrier} {Q : StageProj74 W k} {q : X → Bs}
     {ι : Q.Base → Bs} (h : StageIdent_LND74 ψ Q q ι) (S : Set Q.Base) :
     {x | ∃ hx : x ∈ Q.parent, Q.proj ⟨x, hx⟩ ∈ S} = ψ '' (q ⁻¹' (ι '' S)) := by
@@ -76,8 +53,6 @@ theorem stageSet_LND74 {k : ℕ} {ψ : X ≃ W.Carrier} {Q : StageProj74 W k} {q
     rw [h2]
     exact hy
 
-/-! ## The edge table -/
-
 section Edge
 
 variable {ψ : X ≃ W.Carrier} {n : ℕ} {E : BoundaryTori W n} {A : SmoothStageGeometry74 W E}
@@ -85,8 +60,6 @@ variable {ψ : X ≃ W.Carrier} {n : ℕ} {E : BoundaryTori W n} {A : SmoothStag
   {Hs : X → ℝ} {Vc Cc : Set Bs} {lvl : ℝ}
 
 omit [TopologicalSpace X] in
-/-- The edge row's disks / rims / piece as `ψ`-images of level sets of `q` and `Hs`, from the
-smooth equivalence `e` of the abstract link: a common lemma for the three. -/
 theorem edgeLevelSet_LND74 (L : EdgeLink74 A D Rw)
     (hid : StageIdent_LND74 ψ A.edge.toStageProj74 q ι)
     (hH : ∀ x : A.edge.parent, A.edge.height x = Hs (ψ.symm x))
@@ -146,9 +119,6 @@ theorem edgeLevelSet_LND74 (L : EdgeLink74 A D Rw)
     exact ⟨⟨ψ p, hmem⟩, ⟨by rw [hx5.1]; exact hP, by rw [hx5.2]; exact hφ⟩, rfl⟩
 
 omit [TopologicalSpace X] in
-/-- **The edge table from the abstract link**: `EdgeLink74` + the identification of the edge stage
-with the chain's final map `q₁`, the height `A/s` and the level, give `EdgeLink_LND74` on the actual
-sets (`edgeSetc` is the chain's `M^edge`, which is `q₁⁻¹(C₂) ∩ {A/s ≤ 4Δ}`: FDC02). -/
 theorem edgeLink_of_stage_LND74 (L : EdgeLink74 A D Rw)
     (hid : StageIdent_LND74 ψ A.edge.toStageProj74 q ι)
     (hH : ∀ x : A.edge.parent, A.edge.height x = Hs (ψ.symm x))
@@ -181,10 +151,7 @@ theorem edgeLink_of_stage_LND74 (L : EdgeLink74 A D Rw)
     ext x
     simp only [mem_ofPred_eq, ← hcbC, hemb.injective.mem_set_image, hlv]
 
-
 end Edge
-
-/-! ## The circle table -/
 
 section Circle
 
@@ -193,9 +160,6 @@ variable {ψ : X ≃ W.Carrier} {n : ℕ} {E : BoundaryTori W n} {A : SmoothStag
   {Vc Cc : Set Bs}
 
 omit [TopologicalSpace X] in
-/-- **The circle table from the abstract link**: `CircleLink74` + the identification of the circle
-stage with the chain's final map `q₀` give `CircleLink_LND74` on the actual sets (`regc` is the
-chain's `M₃`, saturated: `M₃ = q₀⁻¹(C₁)`, FDC03). -/
 theorem circleLink_of_stage_LND74 (L : CircleLink74 A D Rw)
     (hid : StageIdent_LND74 ψ A.circle q ι)
     (hV : ι '' (D.circleBaseOpen : Set A.circle.Base) = Vc) (hC : ι '' D.C₁ = Cc)
@@ -249,16 +213,12 @@ theorem circleLink_of_stage_LND74 (L : CircleLink74 A D Rw)
 
 end Circle
 
-/-! ## The slim table -/
-
 section Slim
 
 variable {ψ : X ≃ W.Carrier} {n : ℕ} {E : BoundaryTori W n} {A : SmoothStageGeometry74 W E}
   {D : StageCutChoice74 A} {Rw : FC39RowsV2 W E} {q : X → Bs} {ι : A.slim.Base → Bs}
 
 omit [TopologicalSpace X] in
-/-- **The slim table from the abstract link**: the pieces are the whole `f₃`-preimages of the
-components of `D₃` (`ι` carries the components of `D.D₃` to those of the chain's `D₃`). -/
 theorem slimLink_of_stage_LND74 (L : ZeroSlimLink74 A D Rw)
     (hid : StageIdent_LND74 ψ A.slim.toStageProj74 q ι) {D₃c : Set Bs}
     (hD : ι '' D.D₃ = D₃c) (compEquiv : ActualComponent D.D₃ ≃ ActualComponent D₃c)
@@ -273,8 +233,6 @@ theorem slimLink_of_stage_LND74 (L : ZeroSlimLink74 A D Rw)
 
 end Slim
 
-/-! ## The regions table -/
-
 section Regions
 
 variable {EN HN EN' HN' : Type*} [NormedAddCommGroup EN] [NormedSpace ℝ EN] [TopologicalSpace HN]
@@ -282,9 +240,6 @@ variable {EN HN EN' HN' : Type*} [NormedAddCommGroup EN] [NormedSpace ℝ EN] [T
   {I : ModelWithCorners ℝ EN HN} {I' : ModelWithCorners ℝ EN' HN'} {N : Type*}
   [TopologicalSpace N] [ChartedSpace HN N] {W' : CompactCarrier.{u}}
 
-/-- **The regions table from the abstract link** (closed route: no cusp cores): `M₁` is the
-complement of the interior of the union of the actual zero domains, `M₂ = M₁ ∖ int_{M₁} slimSet`,
-`M₃ = M₂ ∖ int_{M₂} edgeSet` (relative interiors, §5.7), all carried by the diffeomorphism. -/
 theorem regionsLink_of_stage_LND74 {ι : Type*} (ψ : N ≃ₘ⟮I, W'.model⟯ W'.Carrier)
     {A : SmoothStageGeometry74 W' (BoundaryTori.empty W')} {D : StageCutChoice74 A}
     {Rw : FC39RowsV2 W' (BoundaryTori.empty W')} (L : RegionsLink74 A D Rw)
@@ -312,15 +267,12 @@ theorem regionsLink_of_stage_LND74 {ι : Type*} (ψ : N ≃ₘ⟮I, W'.model⟯ 
 
 end Regions
 
-/-! ## The cut sets on `W` -/
-
 section CutSets
 
 variable {ψ : X ≃ W.Carrier} {n : ℕ} {E : BoundaryTori W n} {A : SmoothStageGeometry74 W E}
   {D : StageCutChoice74 A} {Bs' : Type w} [TopologicalSpace Bs']
 
 omit [TopologicalSpace X] in
-/-- `slimSet = f₃⁻¹(D₃)` on `W` is the `ψ`-image of the chain's `f₃⁻¹(D₃)`. -/
 theorem slimSetW_of_stage_LND74 {q : X → Bs'} {ι : A.slim.Base → Bs'}
     (hid : StageIdent_LND74 ψ A.slim.toStageProj74 q ι) {D₃c : Set Bs'} (hD : ι '' D.D₃ = D₃c) :
     D.slimSet = ψ '' (q ⁻¹' D₃c) := by
@@ -328,7 +280,6 @@ theorem slimSetW_of_stage_LND74 {q : X → Bs'} {ι : A.slim.Base → Bs'}
   rfl
 
 omit [TopologicalSpace X] in
-/-- `M^edge = q₁⁻¹(C₂) ∩ {T ≤ level}` on `W` is the `ψ`-image of the chain's level set. -/
 theorem edgeSetW_of_stage_LND74 {q : X → Bs'} {ι : A.edge.Base → Bs'} {Hs : X → ℝ} {lvl : ℝ}
     {Cc : Set Bs'} (hid : StageIdent_LND74 ψ A.edge.toStageProj74 q ι)
     (hH : ∀ x : A.edge.parent, A.edge.height x = Hs (ψ.symm x)) (hlvl : A.edge.level = lvl)
@@ -360,4 +311,4 @@ theorem edgeSetW_of_stage_LND74 {q : X → Bs'} {ι : A.edge.Base → Bs'} {Hs :
 
 end CutSets
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

@@ -1,13 +1,5 @@
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34Terminal
 
-/-!
-Ch5 port (P0-PORT): the ch5 workbench (baseline b0f2c40,
-`Approximation/CellDecomposition/Existence.lean`) states the controlled cell decomposition as
-the theorem `exists_controlled_cell_decomposition`; dg-ch15 packages the same statement as the
-`Prop` `Section34CellDiagram` with producer `section34CellDiagram`. This file exposes the ch5
-name, proved from the dg-ch15 producer.
--/
-
 open Set Topology
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear

@@ -5,7 +5,7 @@ import Mathlib.Topology.MetricSpace.Lipschitz
 
 set_option autoImplicit false
 open Set Metric DifferentialGeometry.Analysis
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 variable {X Y : Type*} [MetricSpace X] [MetricSpace Y]
 
@@ -86,4 +86,4 @@ theorem ball_subset_edgeDiskDomain_and_cutoff_one {p : X} {q : Y} {Δ b μ : ℝ
       show edgeHeightProfile (P x / (Δ * ρ x)) = 1 from
         descendingIntervalProfile_one (by norm_num) hheight, mul_one]
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

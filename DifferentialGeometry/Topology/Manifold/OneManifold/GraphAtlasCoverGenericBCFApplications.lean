@@ -1,20 +1,11 @@
 import DifferentialGeometry.Topology.Manifold.OneManifold.GraphAtlasCoverGenericBCF
 
-/-!
-# Consumer of the `K₃` kernel's generic cover (lane B-BCF134)
-
-`lineGraphAtlas_cover_generic_BCF`: on the one-chart atlas of the real line, `[0, 1]` gets a
-nonempty finite family of closed chart intervals with generic endpoints (pairwise distinct, avoiding
-`{0, 1}`) whose union contains `[0, 1]` in its interior.
--/
-
 set_option autoImplicit false
 
 open Set Function Filter Topology
 
 namespace DifferentialGeometry.Topology
 
-/-- **Consumer**: generic kernel cover of `[0, 1]` on the line atlas, endpoints off `{0, 1}`. -/
 theorem lineGraphAtlas_cover_generic_BCF :
     ∃ (n : ℕ) (c : Fin n → Unit) (a b : Fin n → ℝ), 0 < n ∧
       lineGraphAtlas_BCF.GenericEndpoints_BCF c a b ∧

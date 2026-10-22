@@ -1,12 +1,5 @@
 import DifferentialGeometry.Geometry.Geodesic.Convergence.BufferedLiftFlow
 
-/-!
-# Reference-buffer geometry for the same actual pullback flow
-
-The reference metric controls the buffered balls while the original pullback metric controls the
-source flow. Their separation is essential when the source pullback metric is not complete.
--/
-
 set_option autoImplicit false
 
 noncomputable section

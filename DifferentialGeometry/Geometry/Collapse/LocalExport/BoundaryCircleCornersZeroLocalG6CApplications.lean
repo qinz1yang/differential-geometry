@@ -1,14 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleCornersZeroLocalG6C
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryFrontierM1BGR
 
-/-!
-# Consumer of the zero-face local description (lane O-G6C, G2b)
-
-`BoundaryGaf02ChainE.exists_open_M₁_zeroFace_G6C`: around the whole actual zero face `Z_k` there is
-an open set `U` on which `M₁ = {defFn_k ≥ 0}` (other zero domains: pairwise disjoint compact; cusp
-cores: compact, disjoint from the zero domains by E4b).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -16,8 +8,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -46,7 +38,6 @@ namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-/-- **`M₁` near a whole zero face.** -/
 theorem exists_open_M₁_zeroFace_G6C {Bs : BoundaryGaf02BasesV2 C.toChain}
     (Z : BoundaryActualZeroDomains_BIFc C.toChain Bs) {rd : ℝ} (hrd : 0 < rd)
     (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)

@@ -2,11 +2,10 @@ import DifferentialGeometry.Analysis.Integration.Gaussian.VolumeTail
 import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
 import Mathlib.Topology.Instances.ENNReal.Lemmas
 
-
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open MeasureTheory Set
 
@@ -36,7 +35,6 @@ private theorem radial_inner_annuli_cover {X : Type*} (d : X → ℝ)
             (div_lt_iff₀ hr).mp (Nat.lt_floor_add_one (d x / r))
           _ = r * ((j : ℝ) + 2) := by rw [← hj]; ring
       exact Or.inr (mem_iUnion.mpr ⟨j, hlower, hupper⟩)
-
 
 theorem radial_lintegral_le_inner_add_annuli
     {X : Type*} [MeasurableSpace X] (mu : Measure X) (d : X → ℝ)
@@ -85,7 +83,6 @@ private theorem gaussian_cost_annular_bound {X : Type*}
   apply Real.exp_le_exp.mpr
   simp only [neg_mul, neg_div]
   linarith
-
 
 theorem gaussian_lintegral_le_inner_add_cubic_tail
     {X : Type*} [MeasurableSpace X] (mu : Measure X) (d ell : X → ℝ)
@@ -136,4 +133,4 @@ theorem gaussian_lintegral_le_inner_add_cubic_tail
       ← ENNReal.ofReal_mul (by positivity)] at h
     exact h
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

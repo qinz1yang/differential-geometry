@@ -13,9 +13,6 @@ namespace DifferentialGeometry.Analysis.Sobolev.Euclidean
 
 local notation "E" => EuclideanSpace ℝ (Fin 2)
 
-/-- Quantitative form of the existing mean-square-to-Campanato estimate. Its body
-is the unchanged scalar proof from `CampanatoGradient`, exposing the constant that
-is hidden by that theorem's existential conclusion. -/
 private theorem campanato_bound_of_mean_square_decay
     {Ω : Set E} {u : E → ℝ} (hu : MemLp u 2 (volume.restrict Ω))
     {x₀ : E} {R α C : ℝ} (hball : Metric.ball x₀ R ⊆ Ω) (hC : 0 ≤ C)
@@ -97,10 +94,6 @@ private theorem campanato_bound_of_mean_square_decay
       dsimp only [t]
       field_simp [hr.ne', Real.pi_pos.ne', (Real.rpow_pos_of_pos hr α).ne']
 
-/-- A common cubic excess bound gives a common half-Hölder constant for any family
-of continuous representatives. The constant is chosen before the index type and
-both families, and the given representatives agree with the original data on the
-full ball. No finiteness assumption on the family is needed. -/
 theorem exists_uniform_holder_bound_of_continuous_gradient_excess
     {a : E} {R K : ℝ} (hR : 0 < R) (hK : 0 ≤ K) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (ι : Type u) (F G : ι → E → E),

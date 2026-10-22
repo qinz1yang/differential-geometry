@@ -1,27 +1,13 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainFdc04RowFD4
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeRowApplicationsEFE
 
-/-!
-# Consumer of the FDC04 row candidate (G3): the final closed family, eventual form
-
-Lane S-FDC04 (`_FD4`), group G3. `eventually_fdc04_row_C14Z_FD4`: on the final closed family
-`LocalChartPacketsC14Z`, with the tail of `eventually_fdc02_M1_C14Z_EFC` (LC20, FDC02's limit
-argument; the tail of `eventually_fdc02_edgeRow_C14Z_EFE`) and a chain `C : Gaf02ChainEJA ...`, for
-EVERY `K₃, D₃` with ZSP04's properties (and `5 ≤ K`, the register's) the edge piece `M^edge` is
-compact (`hcpt`, discharged as in `eventually_fdc02_edgeRow_C14Z_EFE`) and the whole row
-`fdc04_row_FD4` holds with that `hcpt`: zero pieces, slim pieces, four-piece cover with disjoint
-interiors, edge pieces, the FDC02 / EDP05 row and the horizontal disks. The numeric premises of
-EDP04 (`hc ... hβc1`, the register layer) and the stage bases `A` are explicit. Empty edge family:
-the statement holds vacuously.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -40,8 +26,6 @@ attribute [local instance] LocalChartPackets.instMetricN LocalChartPackets.instC
 open DifferentialGeometry.Topology.Handle in
 attribute [local instance] closedCellChartedSpaceSucc closedCellIsManifold
 
-/-- **FDC04, the row candidate on the final closed family, eventual form** (see the module
-docstring). -/
 theorem eventually_fdc04_row_C14Z_FD4 {Δ β₂ Λ₀ : ℝ} (hΔ : 100 ≤ Δ)
     (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1 / 1000000) (hΛ₀ : 0 < Λ₀) :
     ∃ Lc η₀ : ℝ, 0 < Lc ∧ 0 < η₀ ∧ ∃ w₀ : ℝ, 0 < w₀ ∧

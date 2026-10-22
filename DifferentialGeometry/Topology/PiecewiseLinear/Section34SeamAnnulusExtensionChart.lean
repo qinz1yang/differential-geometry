@@ -90,7 +90,6 @@ theorem IsPLHomeomorphOn.exists_annulus_complement_of_rim_collar
   · rw [← himage, ← hback, ← hφ.bijOn.injOn.image_inter hCV hW₀V, hmeet, hlevel]
   · rw [← himage, ← hback, ← image_union, hcover, hφ.image_eq]
 
-
 theorem IsPLHomeomorphOn.exists_short_rim_collar_annulus_complement
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     {A W : Set E} {φ : (Fin 3 → ℝ) × ℝ → E}

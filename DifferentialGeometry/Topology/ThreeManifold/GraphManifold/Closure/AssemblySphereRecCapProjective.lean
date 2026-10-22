@@ -5,50 +5,24 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Assembl
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.BallComplement
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorphTrans
 
-/-!
-# FC42 sphere recursion, packet S3b: a punctured `ℝP³` side and its cap make `ℝP³`
-
-Lane ASM-SPH3b (successor of ASM-SPH3). For the cut-and-capped data `X : SphereCutCapped W S E`
-and a piece `P` of `W` on side `j` of the seam, whose half collar of side `j` lies in it, whose model
-boundary is exactly the seam sphere, and which is embedded by `f` into a closed three-manifold `Y`
-with image the complement of the open unit ball of a chart `c` (the data of a punctured-`ℝP³`
-zero vertex):
-
-* `liftPiece_mem_range_cap_iff`: a lifted point lies in the cap of its copy exactly when it is a
-  model-boundary point;
-* `nonempty_capUnion_closedDiffeomorph`: the union `lift ∪ cap` is diffeomorphic to `Y` — for the
-  ACTUAL attaching map of the capping. The ball complement of `Y` outside `c (B(3/2))` goes into
-  the union by `g ∘ f⁻¹` (`exists_partialDiffeomorph_comp_inv`); the shell `c (B̄(3/2) ∖ B(1))`
-  lifted by `g ∘ f⁻¹ ∘ c` and the cap make one ball chart (`exists_ballChart_of_shell_cap`), whose
-  open ball is the complement; `exists_diffeomorph_of_ball_complement_and_ball` (no Smale) glues.
-
-Certificate level (`DecompositionCertificate`): the model boundary of a punctured-`ℝP³` side is the
-seam sphere (its boundary image is a two-sphere, hence preconnected, hence the seam face,
-`face_eq_boundaryImage_of_isPreconnected`); the capped side is the component of the capped carrier
-containing its cap, and that component is the fixed `ℝP³`
-(`componentCarrier_projective_of_puncturedRP3`, packet S3b, frozen statement).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold Metric
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.Manifold
-  GC.Endpoint GC.GraphManifold
+  DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 local instance ballChartsCapProj_ASMSPH3b : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 2
 
 local instance ballSmoothCapProj_ASMSPH3b : IsManifold (𝓡∂ 3) ∞ (ClosedCell 3) :=
   DifferentialGeometry.Topology.Handle.closedCellIsManifold 2
-
-/-! ## The radial shell at its ends; the homothety by `3 / 2` -/
 
 theorem shellRadial_iccZero (z : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :
     shellRadial (z, iccZero) = z := by
@@ -60,7 +34,6 @@ theorem shellRadial_iccOne (z : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
   change (1 + (1 : ℝ) / 2) • (z : EuclideanSpace ℝ (Fin 3)) = _
   norm_num
 
-/-- Every point of the shell `1 ≤ ‖w‖ < 3 / 2` is a radial shell point off the outer end. -/
 theorem exists_shellRadial_eq {w : EuclideanSpace ℝ (Fin 3)} (h1 : 1 ≤ ‖w‖) (h2 : ‖w‖ < 3 / 2) :
     ∃ p, shellRadial p = w ∧ (p.2 : ℝ) < 1 := by
   have hw0 : ‖w‖ ≠ 0 := by linarith
@@ -72,7 +45,6 @@ theorem exists_shellRadial_eq {w : EuclideanSpace ℝ (Fin 3)} (h1 : 1 ≤ ‖w�
   · change 2 * (‖w‖ - 1) < 1
     linarith
 
-/-- The homothety by `3 / 2` of `ℝ³`. -/
 def homothetyThreeHalves : PartialDiffeomorph (𝓡 3) (𝓡 3) (EuclideanSpace ℝ (Fin 3))
     (EuclideanSpace ℝ (Fin 3)) ∞ :=
   Diffeomorph.toPartialDiffeomorph
@@ -98,7 +70,6 @@ namespace SphereCutCapped
 variable {W : CompactCarrier.{u}} {S : SphereSeam W} {n : ℕ} {E : BoundaryTori W n}
   (X : SphereCutCapped W S E)
 
-/-- A cap point lies in the core only on the boundary sphere of the cell. -/
 theorem norm_eq_one_of_cap_mem_range_core (j : Fin 2) {x : ClosedCell 3}
     (hx : X.capping.cap (Fin.cast X.h2.symm j) x ∈ range X.capping.core) : ‖x.val‖ = 1 := by
   have hmem : X.capping.cap (Fin.cast X.h2.symm j) x ∈
@@ -121,8 +92,6 @@ variable (P : PieceEmbedding W) (j : Fin 2)
   (hside : ∀ q p, p ∈ S.collar.source → P.map q = S.collar p → 0 ≤ cutSideSign j * p.2)
 
 variable {P} in
-/-- For a piece whose model boundary is the seam sphere, a lifted point lies in the cap of its copy
-exactly when it is a model-boundary point. -/
 theorem liftPiece_mem_range_cap_iff (hbd : P.map '' (𝓡∂ 3).boundary P.Piece = S.zeroSphere)
     {q : P.Piece} :
     (X.liftPiece P j hside).map q ∈ range (X.capping.cap (Fin.cast X.h2.symm j)) ↔
@@ -151,7 +120,6 @@ theorem liftPiece_mem_range_cap_iff (hbd : P.map '' (𝓡∂ 3).boundary P.Piece
     rw [X.liftPiece_map_of_mem P j hside hz.symm]
     exact X.core_cutSphere_mem_range_cap j z
 
-/-- **Punctured `Y` ∪ cap = `Y`** (actual attaching map), on any open set equal to the union. -/
 theorem nonempty_closedDiffeomorph_of_capUnion {Y : ConnectedClosedOrientedManifold.{u} 3}
     (c : PartialDiffeomorph 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) (𝓡 3) (EuclideanSpace ℝ (Fin 3))
       Y.Carrier ∞)
@@ -201,7 +169,6 @@ theorem nonempty_closedDiffeomorph_of_capUnion {Y : ConnectedClosedOrientedManif
     rw [← DifferentialGeometry.Topology.mfderiv_subtypeVal_comp U capU x]
     exact X.mfderiv_cap_bijective J x
   have hUb : BoundarylessManifold X.Q.model U := boundarylessManifold_of_forall_isInteriorPoint U hU
-  -- the interior atlas
   let := DifferentialGeometry.Manifold.interiorChartedSpace X.Q.model ∞ (M := U)
   have := DifferentialGeometry.Manifold.interiorIsManifold X.Q.model ∞ (M := U)
   let Dd := DifferentialGeometry.Manifold.interiorAtlasDiffeomorph X.Q.model ∞ (M := U)
@@ -223,7 +190,6 @@ theorem nonempty_closedDiffeomorph_of_capUnion {Y : ConnectedClosedOrientedManif
       (hcapUs.mdifferentiableAt (by simp))]
     exact (hDb _).comp (hcapUb x)
   have hcapval : ∀ x, (cap' x : X.Q.Carrier) = X.capping.cap J x := fun _ => rfl
-  -- boundary bookkeeping
   have hbdf : ∀ q, (𝓡∂ 3).IsBoundaryPoint q ↔ f q ∈ c '' Metric.sphere 0 1 := fun _ =>
     isBoundaryPoint_iff_mem_image_sphere c hf hc1 hrange
   have hLcap : ∀ q, L.map q ∈ range (X.capping.cap J) ↔ (𝓡∂ 3).IsBoundaryPoint q := fun _ =>
@@ -248,7 +214,6 @@ theorem nonempty_closedDiffeomorph_of_capUnion {Y : ConnectedClosedOrientedManif
     have hfq : f q ∈ range f := ⟨q, rfl⟩
     rw [hrange] at hfq
     exact hfq ⟨w, mem_ball_zero_iff.mpr (lt_of_not_ge hlt), hqw.symm⟩
-  -- the partial diffeomorphism off the closed unit ball and the shell
   obtain ⟨Φ, hΦs, hΦ⟩ := exists_partialDiffeomorph_comp_inv c hf hc1 hrange g hg hgi hgb
   obtain ⟨F₀, hF₀, hF₀i, hF₀b, hF₀q⟩ := exists_shellLift c hf hc hrange g hg hgi hgb
   obtain ⟨G₀, hG₀s, hG₀eq⟩ := exists_ballChart_of_closedCell_bijective cap' hcap' hcap'i hcap'b
@@ -305,7 +270,6 @@ theorem nonempty_closedDiffeomorph_of_capUnion {Y : ConnectedClosedOrientedManif
       refine ⟨x, mem_ball_zero_iff.mpr (lt_of_le_of_ne (mem_closedBall_zero_iff.mp hx) ?_), rfl⟩
       intro hxn
       exact hns ⟨x, mem_sphere_zero_iff_norm.mpr hxn, rfl⟩
-  -- the ball chart of `Y` of radius `3 / 2`
   let b := homothetyThreeHalves.trans c
   have hbapp : ∀ x, b x = c ((3 / 2 : ℝ) • x) := fun _ => rfl
   have hb1 : Metric.closedBall (0 : EuclideanSpace ℝ (Fin 3)) 1 ⊆ b.source := by
@@ -418,8 +382,6 @@ theorem nonempty_closedDiffeomorph_of_capUnion {Y : ConnectedClosedOrientedManif
   obtain ⟨e, -⟩ := exists_diffeomorph_of_ball_complement_and_ball b Φ A hb1 hP hAsrc rfl hGo
   exact ⟨Dd.trans e.symm⟩
 
-/-- **Punctured `Y` ∪ cap = `Y`** (actual attaching map): the lifted piece and the cap of its copy
-form an open set of the capped carrier diffeomorphic to `Y`. -/
 theorem nonempty_capUnion_closedDiffeomorph {Y : ConnectedClosedOrientedManifold.{u} 3}
     (c : PartialDiffeomorph 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) (𝓡 3) (EuclideanSpace ℝ (Fin 3))
       Y.Carrier ∞)
@@ -436,8 +398,6 @@ end Projective
 
 end SphereCutCapped
 
-/-! ## Certificate level -/
-
 namespace DecompositionCertificate
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} (D : DecompositionCertificate W E)
@@ -446,7 +406,6 @@ section Side
 
 variable (c : Fin D.sphereSeamCount)
 
-/-- The punctured-`ℝP³` data of a side vertex, read on the vertex piece. -/
 theorem exists_puncturedRP3_data_of_side (b : Bool) {P : PieceEmbedding W}
     {c' : OrientedBallChart projectiveThreeSpaceLift.{u}.toClosedOrientedManifold}
     {f : P.Piece → projectiveThreeSpaceLift.{u}.Carrier}
@@ -459,8 +418,6 @@ theorem exists_puncturedRP3_data_of_side (b : Bool) {P : PieceEmbedding W}
   rw [hv]
   exact ⟨f, hf, hrange⟩
 
-/-- **The model boundary of a punctured-`ℝP³` side is the seam sphere**: its boundary image is a
-two-sphere, hence preconnected, hence the seam face. -/
 theorem boundaryImage_eq_zeroSphere_of_puncturedRP3 (b : Bool) {P : PieceEmbedding W}
     {c' : OrientedBallChart projectiveThreeSpaceLift.{u}.toClosedOrientedManifold}
     {f : P.Piece → projectiveThreeSpaceLift.{u}.Carrier}
@@ -484,8 +441,6 @@ theorem boundaryImage_eq_zeroSphere_of_puncturedRP3 (b : Bool) {P : PieceEmbeddi
 
 variable (X : SphereCutCapped W (D.sphereSeam c) E)
 
-/-- The lifted side `b` and the cap of its copy form an open set, when the model boundary of the
-side is the seam sphere. -/
 theorem isOpen_capUnion_of_boundaryImage (b : Bool)
     (hbd : (D.vertex (D.sphereSide c b)).boundaryImage = (D.sphereSeam c).zeroSphere) :
     IsOpen (range (D.liftVertex c X (D.sphereSide c b)).map ∪
@@ -504,8 +459,6 @@ theorem isOpen_capUnion_of_boundaryImage (b : Bool)
     (sideCopy (D.vertexSide c (D.sphereSide c b)))
     (fun _ _ hp h => D.vertex_side_condition c (D.sphereSide c b) hp h) hbd hhalf
 
-/-- The capped side `b` is a whole component of the capped carrier, the one containing its cap,
-when the model boundary of the side is the seam sphere. -/
 theorem capUnion_eq_componentPiece_of_boundaryImage (b : Bool)
     (hbd : (D.vertex (D.sphereSide c b)).boundaryImage = (D.sphereSeam c).zeroSphere)
     (DQ : X.Q.Components) :
@@ -547,8 +500,6 @@ theorem capUnion_eq_componentPiece_of_boundaryImage (b : Bool)
   exact Subset.antisymm (hUconn.subset_isClopen hpi ⟨_, hx₀U, hx₀i⟩)
     (hpconn.subset_isClopen hclopen ⟨_, hx₀i, hx₀U⟩)
 
-/-- **S3b, open-set form** (actual attaching map): the lifted punctured-`ℝP³` side and the cap of
-its copy form an open set of the capped carrier diffeomorphic to the fixed `ℝP³`. -/
 theorem capUnion_projective_of_puncturedRP3 (b : Bool) {P : PieceEmbedding W}
     {c' : OrientedBallChart projectiveThreeSpaceLift.{u}.toClosedOrientedManifold}
     {f : P.Piece → projectiveThreeSpaceLift.{u}.Carrier}
@@ -573,10 +524,6 @@ theorem capUnion_projective_of_puncturedRP3 (b : Bool) {P : PieceEmbedding W}
 
 end Side
 
-/-! ## S3b: punctured RP³ ∪ cap = RP³ -/
-
-/-- **S3b.** The component of the capped carrier containing the cap of a punctured-`RP³` side is
-diffeomorphic to the fixed `RP³` (actual attaching map). -/
 theorem componentCarrier_projective_of_puncturedRP3 (c : Fin D.sphereSeamCount)
     (X : SphereCutCapped W (D.sphereSeam c) E) (b : Bool) {P : PieceEmbedding W}
     {c' : OrientedBallChart projectiveThreeSpaceLift.{u}.toClosedOrientedManifold}
@@ -584,9 +531,9 @@ theorem componentCarrier_projective_of_puncturedRP3 (c : Fin D.sphereSeamCount)
     {hrange : range f = {x | x ∉ c'.chart '' Metric.ball (0 : EuclideanSpace ℝ (Fin 3)) 1}}
     (hv : D.vertex (D.sphereSide c b) = .zero P (.puncturedRP3 c' f hf hrange))
     (DQ : X.Q.Components) :
-    Nonempty ((GC.Topology.componentCarrier X.Q DQ
+    Nonempty ((DifferentialGeometry.Topology.componentCarrier X.Q DQ
         (X.spherePiece DQ (Fin.cast X.h2.symm (sideCopy b)))).Carrier ≃ₘ⟮
-      (GC.Topology.componentCarrier X.Q DQ
+      (DifferentialGeometry.Topology.componentCarrier X.Q DQ
         (X.spherePiece DQ (Fin.cast X.h2.symm (sideCopy b)))).model, 𝓡 3⟯
       projectiveThreeSpaceLift.{u}.Carrier) := by
   obtain ⟨hU, ⟨φ⟩⟩ := D.capUnion_projective_of_puncturedRP3 c X b hv
@@ -600,4 +547,4 @@ theorem componentCarrier_projective_of_puncturedRP3 (c : Fin D.sphereSeamCount)
 
 end DecompositionCertificate
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

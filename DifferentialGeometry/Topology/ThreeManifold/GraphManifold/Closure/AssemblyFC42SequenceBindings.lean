@@ -1,56 +1,19 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyFC42FinalTheorem
 
-/-!
-# The static threshold from PER-SEQUENCE bindings (lane FC39-BQ; review 52 R-c, route 2)
-
-User decision 2026-10-05 (dispositions task 52, R-c): the boundary supply takes the blueprint's own
-per-sequence form. BBR01 (B:10356–10367) fixes ONE assignment independent of the member, point and
-boundary component; BR20–BR23 (B:10452–10455) let the joint producer output `V` and the tail on the
-sequence; BBR02 (B:10567–10574) gives certificates on every sufficiently late member of BSA04's
-counterexample sequence; BBR03 (B:10620–10644) turns this into the static threshold by
-contradiction. The closed side has the same shape (PBR02–PBR03,
-`closed_graph_threshold_of_sequence_binding_of_consumer`).
-
-The consumers of the uniform boundary binding
-(`exists_boundary_graph_threshold_of_boundary_binding`,
-`exists_graph_threshold_disj_of_rimProduct_bindings`, FC42's
-`exists_graph_threshold_disj_of_rimProduct_bindings_fc42`) only extract ONE threshold `∃ w₀`; here
-the threshold comes from the sequence binding instead:
-
-* `boundary_graph_threshold_of_sequence_binding_of_consumer_BQ` — BBR03 (A2 conclusion) from a
-  boundary binding on the tail of every boundary standing sequence at the ratios `δ_{n+1}`
-  (`exists_boundary_counterexample_sequence_of_no_threshold`, B:10624–10625) and the FC42 consumer;
-* `boundary_graph_threshold_of_sequence_binding_rimProduct_BQ`,
-  `closed_graph_threshold_of_sequence_binding_rimProduct_BQ` — the same in form (b) (certificates
-  with the rim-product clause, lead decision M1);
-* `exists_graph_threshold_disj_of_rimProduct_sequence_bindings_BQ` and the unconditional-consumer
-  form `exists_graph_threshold_disj_of_rimProduct_sequence_bindings_fc42_BQ` — the common static
-  threshold (V3 form) from the two sequence bindings;
-* consumers `boundary_sequence_binding_of_boundary_binding_BQ`,
-  `closed_sequence_binding_of_closed_binding_BQ` — the old uniform bindings imply the sequence
-  bindings, so the new final theorem is no stronger in its hypotheses than the old one.
-
-The boundary sequence binding fixes `δ*` BEFORE the sequence (BBR03, B:10621: thresholds are
-restricted below BSA01's `δ*` first). No carrier is constructed here.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Collapse.Assembly
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-/-- **BBR03 from a per-sequence boundary binding** (B:10620–10644; A2 conclusion): if every
-boundary standing sequence at the ratios `δ_{n+1}` carries labelled certificates on a tail, then
-the nonempty-boundary static threshold exists. -/
 theorem boundary_graph_threshold_of_sequence_binding_of_consumer_BQ (K : ℕ) (A : ℝ → ℝ)
     {δStar : ℝ} (hδ : 0 < δStar)
     (hseq : ∀ (W : ℕ → CompactCarrier.{u}) [∀ n, ConnectedSpace (W n).Carrier]
@@ -84,8 +47,6 @@ theorem boundary_graph_threshold_of_sequence_binding_of_consumer_BQ (K : ℕ) (A
   exact (hdata N).2.2
     (exists_boundary_presentation_of_certificate_of_consumer consumer (W N) (B N) Dc)
 
-/-- **BBR03 from a per-sequence boundary binding, form (b)**: the certificates carry the
-rim-product clause and the consumer is FC42's form (b). -/
 theorem boundary_graph_threshold_of_sequence_binding_rimProduct_BQ (K : ℕ) (A : ℝ → ℝ)
     {δStar : ℝ} (hδ : 0 < δStar)
     (hseq : ∀ (W : ℕ → CompactCarrier.{u}) [∀ n, ConnectedSpace (W n).Carrier]
@@ -119,8 +80,6 @@ theorem boundary_graph_threshold_of_sequence_binding_rimProduct_BQ (K : ℕ) (A 
   exact (hdata N).2.2
     (exists_boundary_presentation_of_rimProduct_of_consumer consumer (W N) (B N) Dc hDc)
 
-/-- **PBR03 from a per-sequence closed binding, form (b)** (the closed twin; member `m` at the
-ratio `closedCounterexampleRatio (m + 2)`, as in the frozen closed wrapper (2)). -/
 theorem closed_graph_threshold_of_sequence_binding_rimProduct_BQ (K : ℕ) (A : ℝ → ℝ)
     (hseq : ∀ (W : ℕ → CompactCarrier.{u}) [∀ m, ConnectedSpace (W m).Carrier]
       (g : ∀ m, SmoothRiemannianMetric (W m).model (W m).Carrier),
@@ -149,9 +108,6 @@ theorem closed_graph_threshold_of_sequence_binding_rimProduct_BQ (K : ℕ) (A : 
   have := hW N
   exact (hdata N).2.2.1 (consumer (W N) Dc.cert hDc)
 
-/-- **The common static threshold (V3 form) from the two PER-SEQUENCE bindings**, form (b), with
-the FC42 consumer as input. Same conclusion as
-`exists_graph_threshold_disj_of_rimProduct_bindings`. -/
 theorem exists_graph_threshold_disj_of_rimProduct_sequence_bindings_BQ (K : ℕ) (A : ℝ → ℝ)
     (closedSeq : ∀ (W : ℕ → CompactCarrier.{u}) [∀ m, ConnectedSpace (W m).Carrier]
       (g : ∀ m, SmoothRiemannianMetric (W m).model (W m).Carrier),
@@ -178,7 +134,7 @@ theorem exists_graph_threshold_disj_of_rimProduct_sequence_bindings_BQ (K : ℕ)
         staticCollapseHypotheses W g K A w₀ →
           Nonempty (RawGraphPresentation W) ∨
             (W.model.boundary W.Carrier = ∅ ∧
-              ∃ G : GC.Geometry.GeometricStructure W.model W.Carrier,
+              ∃ G : DifferentialGeometry.Geometry.GeometricStructure W.model W.Carrier,
                 G.model = .spherical ∨ G.model = .sphericalProduct ∨ G.model = .euclidean) := by
   obtain ⟨δStar, hδ, hbs⟩ := boundarySeq
   obtain ⟨wc, hwc, hwcl, hDI⟩ := closed_graph_threshold_of_sequence_binding_rimProduct_BQ K A
@@ -188,9 +144,6 @@ theorem exists_graph_threshold_disj_of_rimProduct_sequence_bindings_BQ (K : ℕ)
       ⟨wc, hwc, hwcl, finite_scales_disj_of_raw_or_aux_nonneg hDI⟩)
     (boundary_graph_threshold_of_sequence_binding_rimProduct_BQ K A hδ hbs consumer)
 
-/-- **FC42's final theorem from the two PER-SEQUENCE bindings** (route 2): the twin of
-`exists_graph_threshold_disj_of_rimProduct_bindings_fc42` with the closed and boundary bindings in
-the blueprint's per-sequence form (PBR02 / BBR02) and FC42 form (b) discharged unconditionally. -/
 theorem exists_graph_threshold_disj_of_rimProduct_sequence_bindings_fc42_BQ (K : ℕ) (A : ℝ → ℝ)
     (closedSeq : ∀ (W : ℕ → CompactCarrier.{u}) [∀ m, ConnectedSpace (W m).Carrier]
       (g : ∀ m, SmoothRiemannianMetric (W m).model (W m).Carrier),
@@ -212,15 +165,12 @@ theorem exists_graph_threshold_disj_of_rimProduct_sequence_bindings_fc42_BQ (K :
         staticCollapseHypotheses W g K A w₀ →
           Nonempty (RawGraphPresentation W) ∨
             (W.model.boundary W.Carrier = ∅ ∧
-              ∃ G : GC.Geometry.GeometricStructure W.model W.Carrier,
+              ∃ G : DifferentialGeometry.Geometry.GeometricStructure W.model W.Carrier,
                 G.model = .spherical ∨ G.model = .sphericalProduct ∨ G.model = .euclidean) :=
   exists_graph_threshold_disj_of_rimProduct_sequence_bindings_BQ K A closedSeq boundarySeq
     fun W _ _ _ D hp =>
       exists_rawGraphPresentation_or_aux_nonneg_of_certificate_of_rimProduct W D hp
 
-/-- **Consumer (the old uniform boundary binding implies the sequence binding)**: one register at
-the uniform strategy and the tail `max 2 R.tail` work for every boundary standing sequence (member
-`n` at `δ_{n+1}`), so the sequence form asks no more than the old binding. -/
 theorem boundary_sequence_binding_of_boundary_binding_BQ (K : ℕ) (A : ℝ → ℝ)
     (boundaryBinding : ∃ D : BoundaryEarlyData, ∃ T : BoundaryThresholds D,
       ∀ (R : BoundaryRegister D T) (n : ℕ), max 2 R.tail ≤ n →
@@ -246,7 +196,6 @@ theorem boundary_sequence_binding_of_boundary_binding_BQ (K : ℕ) (A : ℝ → 
   refine ⟨D.δStar, D.δStar_pos, fun W _ g B hdata => ⟨max 2 R.tail, fun n hn => ?_⟩⟩
   exact hbb R (n + 1) (by omega) (W n) (g n) (B n) (hdata n).1 (hdata n).2
 
-/-- **Consumer (the old uniform closed binding implies the closed sequence binding)**. -/
 theorem closed_sequence_binding_of_closed_binding_BQ (K : ℕ) (A : ℝ → ℝ)
     (closedBinding : ∃ D : ClosedEarlyData, ∃ T : ClosedThresholds D,
       ∀ (R : ClosedRegister D T) (n : ℕ), max 2 R.later.tail ≤ n →
@@ -267,4 +216,4 @@ theorem closed_sequence_binding_of_closed_binding_BQ (K : ℕ) (A : ℝ → ℝ)
   exact ⟨max 2 R.later.tail, fun m hm =>
     hcb R (m + 2) (by omega) (W m) (g m) (hdata m).1 (hdata m).2⟩
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

@@ -1,35 +1,16 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainRow
 import DifferentialGeometry.Analysis.ParameterSelection.ThreeStageAdjustmentChoiceBelow
 
-/-!
-# BCG03: GAF01's CHOICE for the boundary chain, with explicit early constants (lane BAUG-D)
-
-Part of target A2-mk (`TargetsBoundary-A-v2.lean.txt`; review 69 D69-5 (2)): the numbers of the
-boundary chain are chosen ONCE, from the jet order `Kj` and the explicit early constants only — the
-cutoff constant `b_cut`, the derivative constant `L₀` (BCG01's `‖DF_∂‖` bound) and `κ` — with
-`c₂ < c_adj` for an adjustment cap `c_adj` fixed at a legal early node (the closed full-CHOICE
-pattern; E4 / BASES read `c₂ < c_adj`, never a later shrinking). Nothing here depends on a carrier,
-a member or a supply.
-
-* `boundaryChain_choice_BAUGD`: CFS15's shared moduli `Ξ_j(·)` (`cfs15_shared_modulus_GAFS4`), the
-  qualities `Γ_j`, radius factors `Σ_j`, normal errors `e_j` and budgets `c_j`
-  (`exists_three_stage_adjustment_choice_below` at `(b_cut, κ, L₀)`), with every native-output
-  precondition, the planes' size conditions (`Σ_j < Γ_j/200`, `Σ_j < Γ_j³/(100 C_j)`,
-  `e_j < Γ_jΣ_j/100`) and, for every choice of weight constants `c_w ≥ 0`, the `numbers` clause of
-  `BoundaryGaf02Chain` verbatim.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Filter
 open scoped ContDiff Topology
-open GC.MetricGeometry DifferentialGeometry.Analysis
+open DifferentialGeometry.MetricGeometry DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-/-- **GAF01's CHOICE for the boundary chain** with explicit `(b_cut, κ, L₀)` and cap `c_adj`. -/
 theorem boundaryChain_choice_BAUGD (Kj : ℕ) {cadj bcut κ L₀ : ℝ} (hcadj : 0 < cadj)
     (hb : 0 ≤ bcut) (hκ : 0 < κ) (hL : 0 ≤ L₀) :
     ∃ (Ξf : Fin 3 → ℝ → ℝ) (Ξ c Γ Sg eg : Fin 3 → ℝ),

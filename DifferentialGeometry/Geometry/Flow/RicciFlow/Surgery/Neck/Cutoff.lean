@@ -7,7 +7,7 @@ noncomputable section
 
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -16,6 +16,6 @@ theorem strong_necks_of_cutoff_class (P₀ : OrientedThreeStage.{u}) (g₀ : P�
   strongNecksOfCutoffClass_of_strongSpatialCrossing P₀ g₀
     (strongSpatialCrossingContinuation_holds P₀ g₀)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end

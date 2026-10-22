@@ -1,16 +1,8 @@
 import Mathlib
 
-/-!
-# CH12-S87: the numeric identities of the per-`w` step of `hsub86N_S87`
-
-With `r := κ₀ r0 / 2`, `Mb := 16 A' / r0²`, `Q = 32 C2 A'`, `κ₀ = 1/(10(Q+1))`, `K = C Q κ₀²/4`,
-`τ₂ = τs κ₀²/4`: radius (`20 r ≤ (√(2 C2 Mb))⁻¹`), Rm bound (`C · 2 C2 Mb = K / r²`), depth
-(`τs r² = τ₂ r0²`), `1 ≤ Mb`, and the output shape `K / r² = (C Q) (r0²)⁻¹`.
--/
-
 set_option autoImplicit false
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 theorem arith_ball_S87 {Q C2 A' κ₀ r0 : ℝ} (hQdef : Q = 32 * C2 * A')
     (hκdef : κ₀ = 1 / (10 * (Q + 1))) (hQ : 0 < Q) (hr0 : 0 < r0) :
@@ -44,4 +36,4 @@ theorem arith_depth_S87 {τs τ₂ κ₀ r0 : ℝ} (hτ₂def : τ₂ = τs * κ
 theorem arith_Mb_S87 {A' r0 : ℝ} (hr0 : 0 < r0) (hr0A : r0 ^ 2 ≤ A') : 1 ≤ 16 * A' / r0 ^ 2 := by
   rw [le_div_iff₀ (by positivity)]; nlinarith
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

@@ -1,34 +1,14 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimFibreStandardTypeApplications
 
-/-!
-# GAF07's `j = 3` clause in the standard smooth form (review 70, D70-4)
-
-Lane C14-SLIM-STD, group 4 (external review 70 §3.4, last paragraphs; disposition D70-4). The strong
-GAF07 consumer: C14-FIBRE-PRE's `SlimPacket.gaf07_slim_fibre_type_FPRE` gives, for a smooth family
-`h` on a slab starting at the ORIGINAL coordinate, regular along the level `a` for `τ ∈ [0, 1]`
-with compact trace (FC34's transport), a diffeomorphism `d₀₁ : F₀ ≃ₘ F₁` from the original zero
-fibre onto the WHOLE end level `F₁ = {h(·, 1) = a}`. Composing `d₀₁⁻¹` with D70-2's standard
-identification of `F₀` gives `F₁ ≃ₘ ClosureSphere` or `F₁ ≃ₘ Torus`. The weak theorem stays; the
-smooth homotopy, the regularity along the whole path and the compact trace are kept as hypotheses
-(the inputs of FC34, as in the weak form).
-
-* `SlimPacket.gaf07_slim_fibre_standard_type_SSTD`: for a slim packet `P` (`K ≥ 5`, `Δ ≥ 1`), a
-  product model `PM : SlimProductModel P.toSlimChart K` and an orientation `oM` of the manifold:
-  `F₀ ≃ₘ F₁`, `F₁` compact and connected, and `F₁ ≃ₘ ClosureSphere ∨ F₁ ≃ₘ Torus`.
-* consumer `SlimCentre.gaf07_slim_fibre_standard_type_SSTD`: the same at a slim centre of the final
-  family (`SlimCentre`, the stored packet and the stored model, the normalized instances), for the
-  family's orientation parameter.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open GC.GraphManifold GC.Endpoint
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -39,7 +19,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-- The model of the slim fibres (`dim M - 1`). -/
 local notation "𝓘S" => 𝓘(ℝ, Fin (Module.finrank ℝ E3 - Module.finrank ℝ ℝ) → ℝ)
 
 universe u
@@ -54,13 +33,6 @@ variable {M : Type*} [MetricSpace M] [ChartedSpace E3 M] [IsManifold 𝓘(ℝ, E
   {Y : Type*} [MetricSpace Y] {p : M} {y₀ : Y} {β : ℝ}
   {α : KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), y₀)) β}
 
-/-- **GAF07's `j = 3` clause, standard smooth form.** Let `P` be a slim packet (`K ≥ 5`, `Δ ≥ 1`)
-with an LC81 product model `PM` over a manifold with an orientation `oM`, and let
-`h : Y × ℝ → ℝ` be a smooth family on the slab `Y = {x ∈ B(p, L) | |η x| < r}` (`r ≤ 905·10³Δ`)
-with `h(·, 0) = η`, regular along the level `a` (`|a| < r`) for `τ ∈ [0, 1]`, with its whole trace
-in one compact set. Then the WHOLE end level `F₁ = {h(·, 1) = a}` (regular-fibre structure) is
-diffeomorphic to the original zero fibre `F₀`, compact, connected, and diffeomorphic to the standard
-`ClosureSphere` or `Torus`. -/
 theorem SlimPacket.gaf07_slim_fibre_standard_type_SSTD (P : SlimPacket g hEnorm Δ σ α) {K : ℕ}
     (hK : 5 ≤ K) (hΔ : 1 ≤ Δ) (PM : SlimProductModel P.toSlimChart K)
     (oM : ManifoldOrientation 𝓘(ℝ, E3) M 3) {r : ℝ} (hr : r ≤ 905 * 10 ^ 3 * Δ)
@@ -82,7 +54,7 @@ theorem SlimPacket.gaf07_slim_fibre_standard_type_SSTD (P : SlimPacket g hEnorm 
           {y // h (y, 1) = a.1}) ∧
       CompactSpace {y // h (y, 1) = a.1} ∧ ConnectedSpace {y // h (y, 1) = a.1} ∧
       (Nonempty ({y // h (y, 1) = a.1} ≃ₘ⟮𝓘S, 𝓡 2⟯ ClosureSphere.{u}) ∨
-        Nonempty ({y // h (y, 1) = a.1} ≃ₘ⟮𝓘S, torusModel⟯ Torus)) := by
+        Nonempty ({y // h (y, 1) = a.1} ≃ₘ⟮𝓘S, torusModel⟯ Topology.Torus)) := by
   have hΔ0 : 0 < Δ := lt_of_lt_of_le zero_lt_one hΔ
   let _ := P.fibreChartedSpace_FPRE le_rfl (SlimChart.zeroPoint_FPRE hΔ0)
   let _ := regularFiberChartedSpace (fun y => h (y, 1)) a.1 (contMDiff_familySlice hh 1)
@@ -103,11 +75,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {β₁ Δ σs : ℝ} {K : ℕ} {j : X}
 
-/-- **Consumer: GAF07's standard fibre type at a slim centre of the final family.** At a slim
-centre `j` (`K ≥ 5`, `Δ ≥ 1`) of a manifold with orientation `oM`, for the STORED packet and model
-of the centre (normalized instances `(ρ(j)⁻¹ d, ρ(j)⁻² g)`): every FC34 end level `{h(·, 1) = a}`
-of a regular family on a slab of the packet starting at the original coordinate, with compact
-trace, is diffeomorphic to the standard `ClosureSphere` or `Torus`. -/
 theorem SlimCentre.gaf07_slim_fibre_standard_type_SSTD
     (c : SlimCentre X g hmetric ρ hρ β₁ Δ σs K j) (hK : 5 ≤ K) (hΔ : 1 ≤ Δ)
     (oM : ManifoldOrientation 𝓘(ℝ, E3) X 3) :
@@ -134,7 +101,7 @@ theorem SlimCentre.gaf07_slim_fibre_standard_type_SSTD
       letI := regularFiberChartedSpace (fun y => h (y, 1)) a.1 (contMDiff_familySlice hh 1)
         (hreg 1 (right_mem_Icc.mpr zero_le_one))
       Nonempty ({y // h (y, 1) = a.1} ≃ₘ⟮𝓘S, 𝓡 2⟯ ClosureSphere.{0}) ∨
-        Nonempty ({y // h (y, 1) = a.1} ≃ₘ⟮𝓘S, torusModel⟯ Torus) := by
+        Nonempty ({y // h (y, 1) = a.1} ≃ₘ⟮𝓘S, torusModel⟯ Topology.Torus) := by
   have PM := c.model
   intro P hMc r hr a h hh h0 hreg Q hQ hloc
   let iZ := c.instZ

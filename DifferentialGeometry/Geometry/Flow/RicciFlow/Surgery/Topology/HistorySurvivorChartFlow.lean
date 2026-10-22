@@ -11,7 +11,7 @@ noncomputable section
 open Set Bundle DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor.Coordinates
 open scoped Manifold ContDiff
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 variable {X Y : Type*} [TopologicalSpace X] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) X]
   [IsManifold (𝓡 3) ∞ X] [T2Space X]
@@ -79,9 +79,9 @@ private theorem exists_normalized_closed_localPullback
   · exact P.localPullback_chartGramMatrix_joint_contMDiffOn Φ hΦ
       (Icc 0 (q * (b - a))) hpgram
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 variable (H : ObservedHistory.{u}) (first : Fin (H.eventCount + 1))
@@ -181,10 +181,9 @@ theorem exists_normalized_backwardSurvivor_chart_solution
   rw [hzero x v w, hder]
   rfl
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
-
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 variable (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
@@ -285,7 +284,7 @@ theorem exists_normalized_backwardSurvivorIncoming_chart_solution
   rw [hbirth x, hder]
   rfl
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 end
 
 set_option autoImplicit false
@@ -295,7 +294,7 @@ open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor.Coordinates
 open scoped Manifold ContDiff NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 variable (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
@@ -328,7 +327,6 @@ theorem exists_backwardSurvivorIncoming_chart_of_scalar_bound_at_time
     exact hsub (mem_range_self x)
   refine ⟨fun x => ⟨Ψ x, hregular x⟩, ?_, fun _ => rfl⟩
   exact fun x => isLocalDiffeomorphAt_subtypeCodRestrict hregular (hΨ x)
-
 
 theorem exists_normalized_backwardSurvivorIncoming_chart_solution_of_scalar_bound_at_time
     (L : G.TerminalLimitMetric)
@@ -381,15 +379,15 @@ theorem exists_normalized_backwardSurvivorIncoming_chart_solution_of_scalar_boun
     H.exists_normalized_backwardSurvivorIncoming_chart_solution first last hle G L
       hinit Ξ hΞ J hbirth' q hq g₀ hzero⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 end
 
 noncomputable section
 open Set
-open DifferentialGeometry.PDE.RicciFlow.Perelman
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff NNReal
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 universe u
 
 theorem exists_backwardSurvivorIncoming_chart_of_earlier_scalar_bound_at_time
@@ -465,5 +463,5 @@ theorem exists_backwardSurvivorIncoming_chart_of_earlier_scalar_bound_at_time
   refine ⟨fun x => ⟨Ψ x, hregular x⟩, ?_, fun _ => rfl⟩
   exact fun x => isLocalDiffeomorphAt_subtypeCodRestrict hregular (hΨ x)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 end

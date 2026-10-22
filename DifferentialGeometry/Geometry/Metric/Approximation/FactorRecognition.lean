@@ -6,7 +6,7 @@ set_option autoImplicit false
 open Set Filter Metric
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 universe u v w
 variable {X : ℕ → Type u} {Y : Type v} {Z : Type w}
@@ -36,4 +36,4 @@ theorem PointedGHConverges.singleton_or_pointed_interval_charts_factor
   exact e.singleton_or_pointed_interval_charts_l2_product_factor 0 hsegments hcomp
     (hd'.trans (by exact_mod_cast hcodim))
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

@@ -514,7 +514,6 @@ theorem dirichletWeakFormCompl_apply_eq_integral_chart
   rw [dirichletWeakFormCompl_apply_eq_integral_adjoint]
   exact integral_adjoint_chartPullback_eq_neg_sum_integral h α hΩ hΩc hΩs X a u hψ hψc hψs
 
-
 private theorem dirichletLocalWeakPartialLp_smooth_chartPullback_coeFn
     (q : SmoothRiemannianMetric I_hs M) (α : M) {Ω : Set EuStd}
     (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))
@@ -547,7 +546,6 @@ private theorem chartRestrictionLp_smooth_chartPullback_coeFn
     (hΩs.trans (image_mono interior_subset)) 2 _).trans
       (chartInverse_h1ComplDirichletChartPullback_coeFn q α hΩ hΩc hΩs _ hψs)
 
-
 omit [T2Space M] [CompactSpace M] in
 private theorem chart_coefficients_continuousOn
     (h : SmoothRiemannianMetric I_hs M) (α : M) {Ω : Set EuStd}
@@ -576,7 +574,6 @@ private theorem chart_coefficients_continuousOn
     exact (((chartCoeffOnE_contDiffOn (I := I_hs) α X i).comp
       e.symm.contDiff.contDiffOn (fun _ hz => hy hz)).continuousOn).mul hρ
 
-
 private def dirichletChartWeakForm
     (q h : SmoothRiemannianMetric I_hs M) (α : M) {Ω : Set EuStd}
     (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))
@@ -594,7 +591,6 @@ private def dirichletChartWeakForm
     -(∑ i, ∑ j, ∫ z in Ω, D i u z * (ρ z * A i j z) * D j v z) +
     (∑ i, ∫ z in Ω, D i u z * (B i z * ρ z) * R v z) -
       (∫ z in Ω, R u z * (ρ z * a) * R v z)
-
 
 private theorem continuous_dirichletChartWeakForm
     (q h : SmoothRiemannianMetric I_hs M) (α : M) {Ω : Set EuStd}
@@ -622,7 +618,6 @@ private theorem continuous_dirichletChartWeakForm
         R.continuous
   · exact (continuous_setIntegral_weight_mul_lp hΩ.measurableSet hΩc (hρ.mul continuousOn_const)
       (R u)).comp R.continuous
-
 
 private theorem dirichletChartWeakForm_smooth_chartPullback
     (q h : SmoothRiemannianMetric I_hs M) (α : M) {Ω : Set EuStd}
@@ -662,7 +657,6 @@ private theorem dirichletChartWeakForm_smooth_chartPullback
     (fun i j => integrableOn_weight_mul_lp hΩ.measurableSet hΩc (hA i j) _ _)
     (fun i => integrableOn_weight_mul_lp hΩ.measurableSet hΩc (hB i) _ _)
 
-
 private theorem dirichletWeakFormCompl_chartPullback_eq_dirichletChartWeakForm
     {q : SmoothRiemannianMetric I_hs M}
     (h : SmoothRiemannianMetric I_hs M) (α : M) {Ω : Set EuStd}
@@ -699,7 +693,6 @@ private theorem dirichletWeakFormCompl_chartPullback_eq_dirichletChartWeakForm
     (((dirichletWeakFormCompl h X a Bx hX hCg hequiv Cv hCv0 hCvtop hvol u).continuous.tendsto _).comp ht)
   exact (((continuous_dirichletChartWeakForm q h α hΩ hΩc hΩs X a u).tendsto _).comp ht).congr'
     (Eventually.of_forall fun j => (hseq j).symm)
-
 
 theorem dirichletWeakFormCompl_apply_h1ComplDirichletChartPullback_eq_integral_chart
     {q : SmoothRiemannianMetric I_hs M}

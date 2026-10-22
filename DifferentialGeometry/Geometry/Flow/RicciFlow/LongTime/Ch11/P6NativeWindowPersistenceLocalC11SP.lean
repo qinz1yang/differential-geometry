@@ -1,26 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6NativeWindowTubeC11SP
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.WindowPersistence
 
-/-!
-# WindowPersistence:1029 的局部 Dt 孪生（O-CH11-NATIVE-NR G2，后缀 `_C11SP`）
-
-主定理 `exists_uniform_prepared_incoming_cap_window_flow_of_backward_trace_tube_C11SP` = 原
-`exists_uniform_prepared_incoming_cap_window_flow_of_backward_trace`（`WindowPersistence:1029`）的孪生，
-两处改动：
-
-1. **Dt 局部化（合同 X，binder 形）**：原 `hderiv` / `hfinal` 的 `∀ x : stage` 改成 `∀ x ∈ W j`，
-   另加 tube 数据 `W`、`hW : ∀ j, IsOpen (W j)`、覆盖 `htube`（起点在 `range Jbig` 的 backward trace
-   的端点落在 `W j`，`first ≤ j ≤ last`）。要开集（不只 trace 点）是因为 terminal-regularity 那一步
-   （`IncomingReciprocal:40` 的 Lipschitz(`1/max(q,R)`) 论证）要在 trace 点的一个开邻域上控制 `R`
-   直到 slab 末端；这是数学上必要的，不是技术偷懒。trace 点的 `c/√max(q,R)` 球并集是开集，是 `W`
-   的一个合法实例。
-2. **量词序加强**：`∃ P Creset Cbirth, ∀ C`（原为 `∀ C, ∃ P Creset Cbirth`）。原证明里 `P, Creset`
-   只依赖 `Θ`（`StandardCap.exists_uniform_standard_cap_restriction_of_curvature_bound`），`Cbirth` 是
-   绝对常数；`C` 只进时间步长与 `R, m₀, ζ₀, δ₀`。所以局部 Dt 的常数 `C` 可以依赖 `P, Creset`。
-
-证明逐字照原文件（private 引理用 `open private`），只在 Dt 叶子处补 tube 成员证明。不改原文件。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -31,7 +11,7 @@ open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry
 open DifferentialGeometry.Tensor.Coordinates
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 open private exists_event_prefix_terminal_anchor exists_incoming_prefix_terminal_anchor
   incomingWindowControl scalar_le_of_normalized_terminal_scalar_bound
@@ -44,7 +24,6 @@ private local instance (D : ℝ) : SigmaCompactSpace (standardCapWindow D) :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel (standardCapWindow D).isOpen)
 
-/-- tube 覆盖对 `J ∘ f` 仍成立（`range (J ∘ f) ⊆ range J`）。 -/
 theorem tube_comp_C11SP {H : ObservedHistory.{u}} {first last : Fin (H.eventCount + 1)}
     {α β : Type*} {J : α → (H.stage first).Carrier} (f : β → α)
     {W : ∀ j : Fin (H.eventCount + 1), Set (H.stage j).Carrier}
@@ -56,7 +35,6 @@ theorem tube_comp_C11SP {H : ObservedHistory.{u}} {first last : Fin (H.eventCoun
         A.point first le_rfl hf ∈ range (J ∘ f) → x ∈ W j :=
   fun j hf hl x A hx => htube j hf hl x A (range_comp_subset_range f J hx)
 
-/-- tube 覆盖（窗 `‖z‖ < R + 1` 形）⇒ 对 `Jbig ∘ inclusion`（半径 `R' ≤ R`）的 range 形。 -/
 theorem tube_window_C11SP {H : ObservedHistory.{u}} {first last : Fin (H.eventCount + 1)}
     {Dbig R' R : ℝ} {Jbig : standardCapWindow Dbig → (H.stage first).Carrier}
     (hRR : R' ≤ R) (hsub : standardCapWindow R' ≤ standardCapWindow Dbig)
@@ -75,7 +53,6 @@ theorem tube_window_C11SP {H : ObservedHistory.{u}} {first last : Fin (H.eventCo
   change ‖y.val‖ < R + 1
   linarith only [hy', hRR]
 
-/-- tube 覆盖（窗形）对半径单调。 -/
 theorem tube_window_mono_C11SP {H : ObservedHistory.{u}} {first last : Fin (H.eventCount + 1)}
     {Dbig R' R : ℝ} {Jbig : standardCapWindow Dbig → (H.stage first).Carrier}
     (hRR : R' ≤ R) {W : ∀ j : Fin (H.eventCount + 1), Set (H.stage j).Carrier}
@@ -353,8 +330,6 @@ theorem exists_incoming_window_control_step_of_earlier_prefix_tube_C11SP
     refine ⟨?_,hh.2.trans hCreset⟩
     simpa only [nablaKRm04NormSqIntrinsic,nablaKRm04Field_zero,Nat.add_zero] using hh.1
 
-/-- 树内长标识符（107 字符）的局部别名，只为行宽 ≤ 100；展开即
-`HistorySurvivorInitialCurvature:1447` 的原名（`…_embedding_…_of_final_scalar_bound_at_time`）。 -/
 local macro "finalScalarEmbed%" : term =>
   `($(Lean.mkIdent (Lean.Name.mkSimple
     ("exists_normalized_backwardSurvivorIncoming_embedding_solution_curvature_bound_" ++
@@ -1118,8 +1093,6 @@ theorem exists_uniform_prepared_incoming_cap_window_flow_of_backward_trace_tube_
   exact hwindow w hR hm hζ H first last hle s G L hinit Jbig hJbig q q₀ a₀ hq hq₀ hq₀Q haq hzero
     parameters records hfixed hlower hdelta W hW htube hderiv hfinal (by simpa only [min_self] using htime) z ⟨x,hx⟩ Atrace hanchor
 
-/-- consumer（G2）：孪生 ⇒ 原 `WindowPersistence:1029`（取 `W j := univ`）。陈述与原定理逐字相同，
-说明 tube 形合同 X 是原全局 Dt 前提的推广；量词序 `∃ P Creset Cbirth, ∀ C` 也推出原 `∀ C, ∃`。 -/
 theorem exists_uniform_prepared_incoming_cap_window_flow_of_backward_trace_global_C11SP
     (Θ : ℝ) (C : ℝ≥0) (hΘ : 0 < Θ) (hΘ1 : Θ < 1) :
     ∃ P Creset Cbirth : ℝ, 0 < P ∧ 0 < Creset ∧ 0 < Cbirth ∧
@@ -1217,4 +1190,4 @@ theorem exists_uniform_prepared_incoming_cap_window_flow_of_backward_trace_globa
     (fun _ _ _ _ _ _ => mem_univ _) (fun j hf hl x _ => hderiv j hf hl x) (fun x _ => hfinal x)
     htime z x Atrace hanchor
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

@@ -1,17 +1,12 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreHistoryRestriction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedRecordPrefix
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreTower
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoff
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreHistoryPrefix
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreHistoryPrefixTransport
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryNoncollapse.Basic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalCutoffRecordFamily
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalCapWindows
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalNeighborhoodContinuationLeaves
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.SurgeryEventControl
-
-/-!
-S-CH11-FIX6 port（astra `Topology/CutoffRecordHistoryRestriction/Basic` 的 elaboration 修补，
-接 O-CH11-FIX3B 的 WIP；陈述 / 定义 / 证明思路逐字不变）：
-(a) `volume_lower_bound_of_stage_index`、`rm_bound_of_stage_eq` 是 `open private` 进来的 helper，
-    dot-notation 不解析 → 写 opened-private 全名 `RetainedCoreHistory.…`；
-(b) `noncollapsedBefore_restrict` 末尾 `exact hA2 ⟨i.val, by omega⟩ …` 先 `have h := …` 再
-    `exact h`，并在 `omega` 之前补一条 `rfl` 的 eventCount 等式。
--/
 
 set_option autoImplicit false
 noncomputable section
@@ -19,7 +14,7 @@ open Set DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Integral.Measure
 open scoped Manifold ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 open private RetainedCoreHistory.volume_lower_bound_of_stage_index
@@ -38,8 +33,6 @@ private def incomingBackwardNeck_restrict
   cases N
   constructor <;> assumption
 
-/-- Restriction uses the given event records. Only their backward-history
-index changes; the nominal radius, accuracy, finite order, neck and cap stay. -/
 def restrictRecords (a : Icc (0 : ℝ) H.horizon) {p : CutoffParameters}
     (records : ∀ i : Fin H.eventCount, GeometricCutoffRecord H.toHistory i p) :
     ∀ i : Fin (H.restrict a).eventCount, GeometricCutoffRecord (H.restrict a).toHistory i p :=
@@ -75,8 +68,6 @@ theorem isCanonicalCutoffRecordFamily_restrict (a : Icc (0 : ℝ) H.horizon)
     fun i => h7 (Fin.castLE (Nat.le_of_lt_succ (H.toHistory.activeStage a).isLt) i),
     fun i => h8 (Fin.castLE (Nat.le_of_lt_succ (H.toHistory.activeStage a).isLt) i)⟩
 
-/-- Noncollapse pulls back to the actual restriction with the same coefficient
-and radius. Both regular-slice and crossed-terminal controls are preserved. -/
 theorem noncollapsedBefore_restrict (a : Icc (0 : ℝ) H.horizon) {κ ρ t₀ : ℝ}
     (hH : H.NoncollapsedBefore κ ρ t₀) (ha : (a : ℝ) ≤ t₀) :
     (H.restrict a).NoncollapsedBefore κ ρ a := by
@@ -151,8 +142,6 @@ theorem InitialIdentification.IsPrefixOf.restrict_right
     IH.IsPrefixOf (IJ.restrict a) :=
   ⟨h.1.restrict_right a ha, h.2⟩
 
-/-- Restricting a genuine extension after the old horizon retains every
-originally selected event record, with its actual index determined by the prefix. -/
 theorem RetainedCoreHistory.restrictRecords_preserves_old
     {H J : RetainedCoreHistory.{u}} {pH pJ : CutoffParameters}
     (old : ∀ i : Fin H.eventCount, GeometricCutoffRecord H.toHistory i pH)
@@ -187,10 +176,10 @@ theorem RetainedCoreHistory.restrictRecords_preserves_old
   exact ⟨hr.1.trans ho.1, hr.2.1.trans ho.2.1, hr.2.2.1.trans ho.2.2.1,
     hr.2.2.2.1.trans ho.2.2.2.1, hr.2.2.2.2.trans ho.2.2.2.2⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
-namespace GC.GeneralFlow
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 theorem history_control_restrict {H : RetainedCoreHistory.{u}}
@@ -205,4 +194,4 @@ theorem history_control_restrict {H : RetainedCoreHistory.{u}}
     (H.coreEvent (Fin.castLE (Nat.le_of_lt_succ (H.toHistory.activeStage a).isLt) i))
     (hH (Fin.castLE (Nat.le_of_lt_succ (H.toHistory.activeStage a).isLt) i))
 
-end GC.GeneralFlow
+end DifferentialGeometry.RicciFlow.Surgery

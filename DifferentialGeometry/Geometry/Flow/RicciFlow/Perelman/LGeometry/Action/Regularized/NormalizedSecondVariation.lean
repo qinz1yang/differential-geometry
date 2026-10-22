@@ -4,7 +4,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Re
 open Filter Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open DifferentialGeometry.Geometry.Curvature (RealTimeInterval)
 open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
@@ -57,4 +57,4 @@ theorem hasDerivAt_deriv_lRegularizedAction_div_of_initial_germ
   apply hscaled.congr_deriv
   rw [add_div, mul_div_mul_left _ _ (by norm_num : (2 : ℝ) ≠ 0)]
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

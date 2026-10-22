@@ -11,7 +11,7 @@ open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology ENNReal
-namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.StandardCap
 private abbrev BoundaryGE3 := EuclideanSpace ℝ (Fin 3)
 private abbrev BoundaryGIC := (𝓡 2).prod 𝓘(ℝ)
 private local instance {B : ℝ} {hB : 0 < B} : ChartedSpace BoundaryGE3 (InsertionQuotient hB) :=
@@ -154,4 +154,4 @@ theorem finiteFullPreparedMetric_closed_collar (b : BoundaryGB) :
     (finiteFullPreparedMetric_witness_inner I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w b)
     (w b).data.retainedInclusion (w b).properties.retained_embedding.contMDiff q v z).trans
       ((w b).properties.retained_metric q v z)
-end DifferentialGeometry.PDE.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.StandardCap

@@ -1,10 +1,9 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.UpperSupport.EndpointGradient
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.UpperSupport.Hessian
 
-
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle Set
 open scoped ContDiff Manifold Topology
@@ -405,4 +404,4 @@ theorem exists_contMDiffOn_lCost_upper_support_hess_le_index
       S hS K T x hmin hreg hRm hs00 hs0b
   exact ⟨U, hUopen, hyU, F, hFsm, hcontact, hupper, hindex⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

@@ -7,7 +7,7 @@ noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff
 
-namespace GC.Endpoint
+namespace DifferentialGeometry.Topology.ThreeManifold
 
 attribute [local instance] Handle.closedCellChartedSpaceSucc Handle.closedCellIsManifold
 
@@ -59,4 +59,4 @@ theorem range_closedSolidTorusMeridianDisk (w : Circle) :
   · intro hx
     exact ⟨x.1, Prod.ext rfl hx.symm⟩
 
-end GC.Endpoint
+end DifferentialGeometry.Topology.ThreeManifold

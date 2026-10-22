@@ -1,34 +1,13 @@
 import DifferentialGeometry.Geometry.Fibration.ActualCfs28RowCFSB
 import DifferentialGeometry.Geometry.Fibration.ActualStageFirstPruning
 
-/-!
-# CFS27 on the actual data: pruning the small blocks before choosing the stage planes
-
-Blueprint `master207B.tex`, CFS27 (`lem:fibration-pruned-model-planes`, B:3618–3684). For a
-reference chart `a ∈ I₊` (any retained marker: circle, edge or slim centre, `R_a = ρ(c_a)`),
-`K_a = π_{keep(R_a)}` is the orthogonal coordinate projection deleting every retained block `i` with
-`R_i ≤ R_a/2` and keeping every other block — the reference block, the scale, `E'` and zero blocks
-(`firstKeepTags_GAF5`). On the actual data (`F = 𝓔⁰`, `π_st = cgpProjMap (gafStageTags st)`):
-
-* (PR) `K_a π_st F = π_st F` on the WHOLE domain `U_a = B(c_a, D_aR_a)`, with equality of
-  derivatives there; every deleted block of `π_st F` vanishes on `U_a`;
-* `K_a` keeps the reference block (the graph identity over the same reference coordinate) and has
-  norm `≤ 1`, so value / `C¹` comparison errors and upper derivative bounds do not increase;
-* (PP) on the enhanced chain (`Gaf02ChainE`): the plane at `x ∈ S_st` is
-  `L_x = im D(K_{a(x)} ∘ Φ_{a(x)})(η_{a(x)}(q(x)))` with the LITERAL `K_{a(x)}` — stage `0` is
-  pruned by it (TCP05's model), and at stages `1, 2` the EGP06 / SGP04 models already have zero
-  small blocks, so `K_{a}Φ_a = Φ_a`; every deleted block is zero at `x` and on `L_x`.
-
-Main theorem: `Gaf02ChainE.cfs27_row_CFSB`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -56,7 +35,6 @@ variable (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s
   (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V)
 
 open Classical in
-/-- A tag outside the kept set at radius `r` is a retained marker with `ρ(c_i) ≤ r/2`. -/
 theorem not_mem_keep_CFSB {r : ℝ} {t : CGPTag L Z} (ht : t ∉ firstKeepTags_GAF5 L Z r) :
     ∃ i : CGPMarkerIndex L, cgpMarkerTag L Z i = t ∧ ρ (cgpMarkerCentre L i) ≤ r / 2 := by
   rw [firstKeepTags_GAF5, Finset.mem_filter] at ht
@@ -64,7 +42,6 @@ theorem not_mem_keep_CFSB {r : ℝ} {t : CGPTag L Z} (ht : t ∉ firstKeepTags_G
   exact ht (Finset.mem_univ _)
 
 open Classical in
-/-- The reference block is kept: `tag a ∈ keep(R_a)`. -/
 theorem keep_own_CFSB (a : CGPMarkerIndex L) :
     cgpMarkerTag L Z a ∈ firstKeepTags_GAF5 L Z (ρ (cgpMarkerCentre L a)) := by
   rw [firstKeepTags_GAF5, Finset.mem_filter]
@@ -77,14 +54,12 @@ theorem keep_own_CFSB (a : CGPMarkerIndex L) :
   linarith
 
 open Classical in
-/-- `K_a` kills every deleted block. -/
 theorem keep_deleted_CFSB {r : ℝ} (i : CGPMarkerIndex L) (hi : ρ (cgpMarkerCentre L i) ≤ r / 2)
     (y : BlockSpace (fun _ : CGPTag L Z => ℝ²)) :
     blockRestrict (firstKeepTags_GAF5 L Z r) y (cgpMarkerTag L Z i) = 0 := by
   rw [blockRestrict_apply, ite_eq_right (firstKeep_marker_GAF5 L Z i hi)]
 
 open Classical in
-/-- **(PR)** on the whole reference domain: `K_a π_st 𝓔⁰ = π_st 𝓔⁰` on `B(c_a, D_aR_a)`. -/
 theorem keep_projMap_CFSB (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4)
     (a : CGPMarkerIndex L) (st : Fin 3) {x : X}
     (hx : x ∈ ball (cgpMarkerCentre L a) (cgpMarkerDomain L a * ρ (cgpMarkerCentre L a))) :
@@ -104,7 +79,6 @@ theorem keep_projMap_CFSB (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hsmall : Λ * (1000
     exact (projMap_block_eq_zero_CFSB L Z st i x hcut).symm
 
 open Classical in
-/-- **(PR) for the derivative** on the open reference domain. -/
 theorem keep_projMap_mvfderiv_CFSB (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
     (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4) (a : CGPMarkerIndex L) (st : Fin 3) {x : X}
     (hx : x ∈ ball (cgpMarkerCentre L a) (cgpMarkerDomain L a * ρ (cgpMarkerCentre L a)))
@@ -117,7 +91,6 @@ theorem keep_projMap_mvfderiv_CFSB (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
       keep_projMap_CFSB L Z hΔ hΛ hsmall a st hy) w
 
 open Classical in
-/-- `K_a` does not move an EGP06 model of reference `a` (its small blocks are zero). -/
 theorem keep_egpModel_CFSB (hΔ : 0 < Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000)
     (a : X) (sgn c : CGPTag L Z → ℝ) (u : ℝ) :
     blockRestrict (firstKeepTags_GAF5 L Z (ρ a)) (egpModelGraph L Z a sgn c u) =
@@ -131,7 +104,6 @@ theorem keep_egpModel_CFSB (hΔ : 0 < Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1000000 * Δ 
     exact (egpModel_smallBlock_CFSB L Z hΔ hΛ hLΛ a sgn c i (by linarith) u).symm
 
 open Classical in
-/-- `K_a` does not move an SGP04 full model of reference `a` (its small blocks are zero). -/
 theorem keep_sgpFull_CFSB (hΔ : 0 < Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000)
     (a : L.slim.finite_centres.toFinset) (sgn c zsgn zc : X → ℝ) (u : ℝ) :
     blockRestrict (firstKeepTags_GAF5 L Z (ρ a.1)) (sgpFullGraph L Z a sgn c zsgn zc u) =
@@ -145,8 +117,6 @@ theorem keep_sgpFull_CFSB (hΔ : 0 < Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1000000 * Δ *
     exact (sgpFull_smallBlock_CFSB L Z hΔ hΛ hLΛ a sgn c zsgn zc i (by linarith) u).symm
 
 open Classical in
-/-- Pruning does not increase value errors at a point it fixes, nor `C¹` errors / upper bounds:
-`‖y − K_a y'‖ ≤ ‖y − y'‖` if `K_a y = y`, and `‖K_a ∘ T‖ ≤ ‖T‖`. -/
 theorem keep_contract_CFSB (r : ℝ) (y y' : BlockSpace (fun _ : CGPTag L Z => ℝ²))
     (hy : blockRestrict (firstKeepTags_GAF5 L Z r) y = y) {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] (Tl : E →L[ℝ] BlockSpace (fun _ : CGPTag L Z => ℝ²)) :
@@ -173,8 +143,6 @@ variable {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
 open Classical in
-/-- **(PP) at stage `0`**: `L_x = im D(K_a ∘ Φ_a)(η_a q(x))` with the literal `K_a`, `a = a(x)`;
-every deleted block is zero at `x` and on `L_x`. -/
 theorem cfs27_stage0_CFSB (C : Gaf02ChainE P Kj Ξ Γ S eg c cw)
     {x : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)}
     (hx : x ∈ gafCloud P.toLocalChartFamily P.zero 0) :
@@ -207,8 +175,6 @@ theorem cfs27_stage0_CFSB (C : Gaf02ChainE P Kj Ξ Γ S eg c cw)
       (fun v => keep_deleted_CFSB P.toLocalChartFamily P.zero i hi _) _ h
 
 open Classical in
-/-- **(PP) at stage `1`**: `K_aΦ_a = Φ_a` for EGP06's model, so `L_x = im D(K_a ∘ Φ_a)(η_a q(x))`
-with the literal `K_a`; every deleted block is zero at `x` and on `L_x`. -/
 theorem cfs27_stage1_CFSB (C : Gaf02ChainE P Kj Ξ Γ S eg c cw)
     {x : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)}
     (hx : x ∈ gafCloud P.toLocalChartFamily P.zero 1) :
@@ -250,9 +216,6 @@ theorem cfs27_stage1_CFSB (C : Gaf02ChainE P Kj Ξ Γ S eg c cw)
       (fun v => keep_deleted_CFSB P.toLocalChartFamily P.zero i hi _) _ h
 
 open Classical in
-/-- **(PP) at stage `2`**: `K_aΦ_a = Φ_a` for SGP04's full model, so
-`L_x = im D(K_a ∘ Φ_a)(η_a q(x))` with the literal `K_a`; every deleted block is zero at `x` and
-on `L_x`. -/
 theorem cfs27_stage2_CFSB (C : Gaf02ChainE P Kj Ξ Γ S eg c cw)
     {x : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)}
     (hx : x ∈ gafCloud P.toLocalChartFamily P.zero 2) :
@@ -300,13 +263,6 @@ theorem cfs27_stage2_CFSB (C : Gaf02ChainE P Kj Ξ Γ S eg c cw)
       (fun v => keep_deleted_CFSB P.toLocalChartFamily P.zero i hi _) _ h
 
 open Classical in
-/-- **CFS27** (`lem:fibration-pruned-model-planes`) on the enhanced chain. For every reference
-`a ∈ I₊` and `K_a = π_{keep(R_a)}` (delete the retained blocks with `R_i ≤ R_a/2`): (PR)
-`K_a π_st 𝓔⁰ = π_st 𝓔⁰` with equal derivatives on the whole domain `U_a = B(c_a, D_aR_a)`, every
-stage; the reference block is kept (the graph identity over the same reference coordinate) and
-`‖K_a‖ ≤ 1` (comparison errors and upper derivative bounds do not increase, `keep_contract_CFSB`);
-(PP) at every stage: `L_x = im D(K_{a(x)} ∘ Φ_{a(x)})(η_{a(x)}(q(x)))` with the literal pruning,
-and every deleted block is zero at `x` and on `L_x`. -/
 theorem cfs27_row_CFSB (C : Gaf02ChainE P Kj Ξ Γ S eg c cw) :
     (∀ (a : CGPMarkerIndex P.toLocalChartFamily) (st : Fin 3) (x : X),
       x ∈ ball (cgpMarkerCentre P.toLocalChartFamily a)

@@ -1,13 +1,6 @@
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension
 import DifferentialGeometry.Topology.Manifold.OpenTarget
 
-
-
-
-
-
-
-
 noncomputable section
 
 open Bundle Manifold DifferentialGeometry Set Filter ContinuousMap
@@ -18,9 +11,6 @@ namespace DifferentialGeometry.Geometry
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M]
-
-
-
 
 theorem SmoothDiskExtension.exists_open_corestriction
     (N : TopologicalSpace.Opens M) {u : C(closedDisk, N)} {U : ℂ → M}

@@ -25,8 +25,6 @@ open Exponential
 open Variation
 open CovariantDerivativeAlong
 
-
-
 def modelRadial (K t : Real) : Real :=
   if K = 0 then t else Real.sinh (Real.sqrt (-K) * t) / Real.sqrt (-K)
 
@@ -36,18 +34,15 @@ def modelRadialDeriv (K t : Real) : Real :=
 def modelRadialLogDeriv (K L : Real) : Real :=
   modelRadialDeriv K L / modelRadial K L
 
-
 theorem modelRadial_eq_of_eq_zero {K : Real} (hK : K = 0) :
     modelRadial K = fun t : Real => t := by
   funext t
   simp [modelRadial, hK]
 
-
 theorem modelRadialDeriv_eq_of_eq_zero {K : Real} (hK : K = 0) :
     modelRadialDeriv K = fun _ : Real => (1 : Real) := by
   funext t
   simp [modelRadialDeriv, hK]
-
 
 theorem modelRadial_eq_of_ne_zero {K : Real} (hK : K ≠ 0) :
     modelRadial K =
@@ -55,39 +50,32 @@ theorem modelRadial_eq_of_ne_zero {K : Real} (hK : K ≠ 0) :
   funext t
   simp only [modelRadial, ite_eq_right hK]
 
-
 theorem modelRadialDeriv_eq_of_ne_zero {K : Real} (hK : K ≠ 0) :
     modelRadialDeriv K = fun t : Real => Real.cosh (Real.sqrt (-K) * t) := by
   funext t
   simp only [modelRadialDeriv, ite_eq_right hK]
 
-
 theorem modelRadial_apply_of_eq_zero {K : Real} (hK : K = 0) (t : Real) :
     modelRadial K t = t :=
   congrFun (modelRadial_eq_of_eq_zero hK) t
-
 
 theorem modelRadialDeriv_apply_of_eq_zero {K : Real} (hK : K = 0) (t : Real) :
     modelRadialDeriv K t = 1 :=
   congrFun (modelRadialDeriv_eq_of_eq_zero hK) t
 
-
 theorem modelRadial_apply_of_ne_zero {K : Real} (hK : K ≠ 0) (t : Real) :
     modelRadial K t = Real.sinh (Real.sqrt (-K) * t) / Real.sqrt (-K) :=
   congrFun (modelRadial_eq_of_ne_zero hK) t
 
-
 theorem modelRadialDeriv_apply_of_ne_zero {K : Real} (hK : K ≠ 0) (t : Real) :
     modelRadialDeriv K t = Real.cosh (Real.sqrt (-K) * t) :=
   congrFun (modelRadialDeriv_eq_of_ne_zero hK) t
-
 
 @[simp]
 theorem modelRadial_zero (K : Real) : modelRadial K 0 = 0 := by
   by_cases hK : K = 0
   · rw [modelRadial_apply_of_eq_zero hK]
   · rw [modelRadial_apply_of_ne_zero hK, mul_zero, Real.sinh_zero, zero_div]
-
 
 @[simp]
 theorem modelRadialDeriv_zero (K : Real) : modelRadialDeriv K 0 = 1 := by
@@ -148,7 +136,6 @@ theorem hasDerivAt_modelRadialDeriv {K : Real} (hK : K ≤ 0) (t : Real) :
     rw [hval]
     exact h2
 
-
 theorem modelRadial_pos {K : Real} (hK : K ≤ 0) {t : Real} (ht : 0 < t) :
     0 < modelRadial K t := by
   rcases eq_or_lt_of_le hK with hzero | hneg
@@ -157,7 +144,6 @@ theorem modelRadial_pos {K : Real} (hK : K ≤ 0) {t : Real} (ht : 0 < t) :
     have hkpos : (0 : Real) < Real.sqrt (-K) := Real.sqrt_pos.mpr (by linarith)
     rw [modelRadial_apply_of_ne_zero hKne]
     exact div_pos (Real.sinh_pos_iff.mpr (mul_pos hkpos ht)) hkpos
-
 
 theorem modelRadialDeriv_pos {K : Real} (hK : K ≤ 0) (t : Real) :
     0 < modelRadialDeriv K t := by
@@ -184,10 +170,8 @@ theorem contDiff_modelRadialDeriv (K : Real) :
   · rw [modelRadialDeriv_eq_of_ne_zero hK]
     exact Real.contDiff_cosh.comp (contDiff_const.mul contDiff_id)
 
-
 theorem continuous_modelRadial (K : Real) : Continuous (modelRadial K) :=
   (contDiff_modelRadial K).continuous
-
 
 theorem continuous_modelRadialDeriv (K : Real) : Continuous (modelRadialDeriv K) :=
   (contDiff_modelRadialDeriv K).continuous
@@ -228,12 +212,10 @@ private theorem mul_cosh_le_one_add_mul_sinh (x : Real) :
   rw [Real.cosh_eq, Real.sinh_eq, Real.exp_neg]
   nlinarith [hstep]
 
-
 theorem modelRadialLogDeriv_zero_curvature (L : Real) :
     modelRadialLogDeriv 0 L = 1 / L := by
   rw [modelRadialLogDeriv, modelRadialDeriv_apply_of_eq_zero rfl,
     modelRadial_apply_of_eq_zero rfl]
-
 
 theorem modelRadialLogDeriv_of_ne_zero {K : Real} (hK : K ≠ 0) (L : Real) :
     modelRadialLogDeriv K L =
@@ -241,7 +223,6 @@ theorem modelRadialLogDeriv_of_ne_zero {K : Real} (hK : K ≠ 0) (L : Real) :
         Real.sinh (Real.sqrt (-K) * L) := by
   rw [modelRadialLogDeriv, modelRadialDeriv_apply_of_ne_zero hK,
     modelRadial_apply_of_ne_zero hK, div_div_eq_mul_div]
-
 
 theorem modelRadialLogDeriv_pos {K : Real} (hK : K ≤ 0) {L : Real} (hL : 0 < L) :
     0 < modelRadialLogDeriv K L :=
@@ -264,8 +245,6 @@ theorem modelRadialLogDeriv_le {K : Real} (hK : K ≤ 0) {L : Real} (hL : 0 < L)
     rw [hrw, div_mul_eq_mul_div, le_div_iff₀ hL]
     nlinarith [hhelp]
 
-
-
 def SectionalBoundedBelowAt {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
     [FiniteDimensional Real E] {H : Type*} [TopologicalSpace H]
     {I : ModelWithCorners Real E H} {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
@@ -273,7 +252,6 @@ def SectionalBoundedBelowAt {E : Type*} [NormedAddCommGroup E] [NormedSpace Real
   ∀ v w : TangentSpace I x,
     K * (g.inner x v v * g.inner x w w - g.inner x v w ^ 2) ≤
       metricRm04StandardAt (I := I) (M := M) g x v w w v
-
 
 def SectionalBoundedBelow {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
     [FiniteDimensional Real E] {H : Type*} [TopologicalSpace H]
@@ -346,8 +324,6 @@ theorem ricciLower_of_sectionalBoundedBelow {E : Type*} [NormedAddCommGroup E]
     BonnetMyers.RicciBoundedBelow (I := I) g
       (((Module.finrank Real E - 1 : Nat) : Real) * K) :=
   fun x v => ricci_lower_of_sectionalBoundedBelowAt (I := I) g x (hsec x) v
-
-
 
 section Radial
 

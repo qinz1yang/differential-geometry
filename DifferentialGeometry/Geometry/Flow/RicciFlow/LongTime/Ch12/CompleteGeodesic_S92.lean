@@ -3,13 +3,6 @@ import DifferentialGeometry.Geometry.Comparison.HopfRinow.GeodesicSpeedBound
 
 set_option autoImplicit false
 
-/-!
-# CH12-S92 / G1: complete unit-speed geodesics with the distance bound `d(p, Γ s) ≤ s`
-
-For a complete smooth Riemannian metric `g`, every unit vector at `p` is the initial velocity of a
-global `C^∞` geodesic `Γ` with unit speed, and `riemannianEDistOf g p (Γ s) ≤ s` for `s ≥ 0`.
--/
-
 noncomputable section
 open Bundle Filter Manifold Set
 open scoped ContDiff ENNReal NNReal Manifold Topology
@@ -19,7 +12,7 @@ open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Geometry.Riemannian.Geodesic
 open DifferentialGeometry.Geometry.Riemannian.HopfRinow
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 variable {E H M : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -77,4 +70,4 @@ theorem exists_complete_unit_geodesic_S92
       rw [h1]; simp)
   simpa using h
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

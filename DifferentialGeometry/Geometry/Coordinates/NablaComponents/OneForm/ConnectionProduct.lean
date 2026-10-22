@@ -17,7 +17,6 @@ variable {I : ModelWithCorners 𝕜 E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 variable [IsManifold I 1 M] [IsManifold I 2 M] [IsManifold I ∞ M]
 
-
 omit [IsManifold I 2 M] in
 omit [CompleteSpace 𝕜] in
 theorem oneForm_covariantDerivative_coordFrame_product_rule

@@ -3,13 +3,6 @@ import DifferentialGeometry.Geometry.Connection.TensorNabla.Naturality.MetricRes
 import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Restriction
 import DifferentialGeometry.Geometry.Connection.TensorNabla.Connection.Tangent
 
-/-!
-# Open restriction of the metric covariant derivative of an arbitrary section
-
-For every section (no regularity), the metric covariant derivatives of all orders commute with
-restriction to an open subset, and so do their fibre norms.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -41,14 +34,12 @@ private theorem finiteJetR_cov_tangentConst (G : SmoothRiemannianMetric I M) (U 
     (V := TangentSpace I) (n := (⊤ : ℕ∞)) hsec e.open_baseSet hx
   have hYM : ∀ᶠ p in 𝓝 (x : M), Y () p =
       tangentConstInChart (𝕜 := ℝ) (I := I) (x : M) v p := hY.mono fun p hp => hp ()
-  -- on `M`
   have hM : leviCivitaConnectionOfMetric G (tangentConstInChart (𝕜 := ℝ) (I := I) (x : M) v)
       (x : M) = leviCivitaConnectionOfMetric G (fun p : M => Y () p) (x : M) := by
     refine (leviCivitaConnectionOfMetric G).isCovariantDerivativeOnUniv.congr_of_eventuallyEq
       ?_ ?_ Filter.univ_mem (hYM.mono fun p hp => hp.symm)
     · exact ((hsec ()).contMDiffAt (e.open_baseSet.mem_nhds hx)).mdifferentiableAt (by simp)
     · exact ((Y ()).contMDiff (x : M)).mdifferentiableAt (by simp)
-  -- on `U`
   have hUeq : ∀ᶠ p in 𝓝 x, tangentConstInChart (𝕜 := ℝ) (I := I) x v p =
       restrictOpenTangentField (I := I) U (fun y : M => Y () y) p := by
     have hnb : {p : U | (p : M) ∈ (chartAt H (x : M)).source ∧ Y () (p : M) =
@@ -100,7 +91,6 @@ private theorem finiteJetR_connEnd (G : SmoothRiemannianMetric I M) (U : Opens M
   rfl
 
 omit [CompleteSpace E] [T2Space M] in
-/-- The restriction of an arbitrary section to an open subset, read in the subset's fibres. -/
 private theorem finiteJetR_model_eq {s : ℕ} (U : Opens M) (A : (x : M) → Tensor0SSpace s I x)
     (x : U) {y : E} (hy : y ∈ (extChartAt I x).target) :
     tensor0SModelInChart (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := U) s x
@@ -133,8 +123,6 @@ private theorem finiteJetR_model_center {r : ℕ} (x : M) (B : Tensor0SSpace r I
   exact (tangentBundleCore I M).coordChange_self (achart H x) x
     (by simp) (c a)
 
-/-- **Open restriction (G1.d).** For an arbitrary section, the metric covariant derivative
-commutes with restriction to an open subset. -/
 theorem metricCovariantDerivative_restrictOpen (G : SmoothRiemannianMetric I M) (U : Opens M)
     [T2Space U] {s : ℕ} (A : (x : M) → Tensor0SSpace s I x) (x : U) :
     metricCovariantDerivative (G.restrictOpen U) s
@@ -152,7 +140,6 @@ theorem metricCovariantDerivative_restrictOpen (G : SmoothRiemannianMetric I M) 
       (extChartAt_target_subset_range x (mem_extChartAt_target (I := I) x))
     filter_upwards [extChartAt_target_mem_nhdsWithin (I := I) x] with y hy
     exact finiteJetR_model_eq U A x hy
-  -- compare through the model at the centre of the subset
   apply tensor0SSpace_ext (I := I) (s + 1) x
   intro slots
   rw [← finiteJetR_model_center (M := U) x (metricCovariantDerivative (G.restrictOpen U) s
@@ -168,7 +155,6 @@ theorem metricCovariantDerivative_restrictOpen (G : SmoothRiemannianMetric I M) 
   congr 1
   exact tensor0SModelAt_opens s x x hxs (A x)
 
-/-- The iterated version of the open restriction, for every order. -/
 theorem iteratedMetricCovariantDerivative_restrictOpen (G : SmoothRiemannianMetric I M)
     (U : Opens M) [T2Space U] {s : ℕ} (A : (x : M) → Tensor0SSpace s I x) (k : ℕ) (x : U) :
     iteratedMetricCovariantDerivative (G.restrictOpen U) s
@@ -190,7 +176,6 @@ theorem iteratedMetricCovariantDerivative_restrictOpen (G : SmoothRiemannianMetr
       rw [hfun, metricCovariantDerivative_restrictOpen]
       rfl
 
-/-- Fibre norms of the iterated covariant derivatives agree on an open subset. -/
 theorem tensor0SFiberNorm_iteratedMetricCovariantDerivative_restrictOpen
     (G : SmoothRiemannianMetric I M) (U : Opens M) [T2Space U] {s : ℕ}
     (A : (x : M) → Tensor0SSpace s I x) (k : ℕ) (x : U) :

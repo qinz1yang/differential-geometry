@@ -1,8 +1,6 @@
 import DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature
 import DifferentialGeometry.Geometry.Connection.ChartBridge.Curvature.BasisIdentity
 
-
-
 noncomputable section
 
 open Set Bundle Manifold DifferentialGeometry
@@ -20,8 +18,6 @@ open DifferentialGeometry.Integral.DivergenceTheorem
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-
-
 
 theorem sectionalCurvatureNumerator_eq_inner_chartRiemann
     (g : SmoothRiemannianMetric I M) (p : M) (v w : TangentSpace I p) :
@@ -61,9 +57,6 @@ theorem sectionalCurvatureNumerator_eq_inner_chartRiemann
   intro m _
   rw [hgram]
   ring
-
-
-
 
 theorem sectionalCurvature_eq_riemann [I.Boundaryless] [T2Space M]
     (g : SmoothRiemannianMetric I M) (p : M) (v w : TangentSpace I p) :

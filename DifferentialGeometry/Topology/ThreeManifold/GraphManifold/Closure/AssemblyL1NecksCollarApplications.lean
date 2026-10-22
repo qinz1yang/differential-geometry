@@ -1,32 +1,17 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyL1NecksCollar
 
-/-!
-# Chapter-14 assembly, item L1, G3b / T1′: consumers of the ball-side collar
-
-Lane ASM-L1e3, group C1 (consumer of `AssemblyL1NecksCharts` and `AssemblyL1NecksCollar`).
-
-* `ballSideCollar_isLocalDiffeomorphOn`: a collar with bijective differential, read through the
-  ball chart, is a local diffeomorphism into the carrier (the Euclidean inverse function theorem
-  `isLocalDiffeomorphAt_of_contDiffOn_of_bijective` of `AssemblyL1NecksCharts`).
-* `exists_ballSideCollar_isLocalDiffeomorphOn`: E2a, read in the carrier: a local diffeomorphism
-  of the slab `collarDomain η` into `W`, sending the ball side `s < 0` into the open ball and equal
-  to the rim chart near the rim.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-/-- A collar with bijective differential, read through the ball chart, is a local
-diffeomorphism into the carrier. -/
 theorem ballSideCollar_isLocalDiffeomorphOn {W : CompactCarrier.{u}}
     (Bh : PartialDiffeomorph (𝓡 3) W.model (EuclideanSpace ℝ (Fin 3)) W.Carrier ∞)
     {η : ℝ} {G : EuclideanSpace ℝ (Fin 2) × ℝ → EuclideanSpace ℝ (Fin 3)}
@@ -38,7 +23,6 @@ theorem ballSideCollar_isLocalDiffeomorphOn {W : CompactCarrier.{u}}
   exact (isLocalDiffeomorphAt_of_contDiffOn_of_bijective (isOpen_collarDomain η) q.2 hG
     (hGd q q.2)).comp W.model W.Carrier (Bh.isLocalDiffeomorphAt (𝓡 3) W.model ∞ (hGsrc q q.2))
 
-/-- **E2a read in the carrier.** -/
 theorem exists_ballSideCollar_isLocalDiffeomorphOn {W : CompactCarrier.{u}} (H : EdgeHandle W)
     (b : Bool)
     (χ : PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ × ℝ)) W.model (Circle × (ℝ × ℝ)) W.Carrier ∞)
@@ -70,4 +54,4 @@ theorem exists_ballSideCollar_isLocalDiffeomorphOn {W : CompactCarrier.{u}} (H :
   exact ⟨η, hη, G, ballSideCollar_isLocalDiffeomorphOn Bh hG hGsrc hGd,
     fun q hq hs => ⟨G q, mem_ball_zero_iff.mpr (hGball q hq hs), rfl⟩, hGχ⟩
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

@@ -107,7 +107,6 @@ theorem campanato_bound_of_weak_gradient_energy
       dsimp only [t]
       field_simp [hr.ne', Real.pi_pos.ne', (Real.rpow_pos_of_pos hr α).ne']
 
-
 end DifferentialGeometry.Analysis.Sobolev.Euclidean
 
 end

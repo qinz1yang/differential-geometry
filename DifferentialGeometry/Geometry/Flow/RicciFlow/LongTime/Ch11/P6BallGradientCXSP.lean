@@ -1,27 +1,17 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabGradientScalarControlC11X
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabGradientScalarControlC11XPortC11P
 import DifferentialGeometry.Geometry.Comparison.DistanceHessianLocal
 
 set_option autoImplicit false
 
-/-!
-# CX-SPINE G6：只在两倍球上需要梯度界的标量传播
-
-将 SlabGradientScalarControlC11XPortC11P:55–161 的全域梯度证明局部化。
-在半径 r 的闭球中测试，近最短路径误差取 min(r,η₀)，用真实 path length
-证明路径始终在半径 2r 的开球内。阈值以上的梯度供给只需在该开球。
-这给首次接触论证的局部端点球输入，不声称已经得到跨手术 footprint。
-源文件 SHA-256: ec793979b371bb1c50bdf6848a98d6400bcbfc3fe2862f1863c08a47e56ba517
--/
-
 noncomputable section
 
 open Set DifferentialGeometry
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Analysis.Calculus
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff ENNReal NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 universe u uE uH
 
@@ -31,7 +21,6 @@ variable {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [IsManifold I 1 M] [T2Space M] {D : RealTimeInterval}
 
-/-- 两倍开球上的阈值梯度控制足以约束内层闭球的标量曲率。 -/
 theorem scalar_le_four_mul_max_of_ball_gradient_CXSP (S : SolutionOn (I := I) (M := M) D)
     {Cgrad : ℝ≥0} {qcan t r : ℝ} {x y : M}
     (hgrad : ∀ w ∈ riemannianBallOf (S.base.metric t) x (2 * r),
@@ -145,4 +134,4 @@ theorem scalar_le_four_mul_max_of_ball_gradient_CXSP (S : SolutionOn (I := I) (M
   simp only [hgam1] at h1
   exact h1
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

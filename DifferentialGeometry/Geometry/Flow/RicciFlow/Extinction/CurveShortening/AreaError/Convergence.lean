@@ -10,7 +10,7 @@ noncomputable section
 open Filter MeasureTheory Set
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.CurveMap
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -38,7 +38,7 @@ theorem tendstoUniformlyOn_areaError_of_integrand
   rw [← uIcc_of_le (zero_le_one : (0 : ℝ) ≤ 1)] at hconv
   exact hconv.intervalIntegral hc hInf
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.CurveMap
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
 
 end
 
@@ -57,7 +57,7 @@ private theorem uniform_prod_same {α β γ ι : Type*} [UniformSpace β] [Unifo
   intro V hV
   exact (tendsto_id.prodMk tendsto_id).eventually ((hf.prodMk hg) V hV)
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.CurveMap
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     [FiniteDimensional ℝ F] {U : TopologicalSpace.Opens F}
 
@@ -164,7 +164,7 @@ theorem tendstoUniformlyOn_areaError_opens_of_iteratedFDerivWithin
   exact tendstoUniformlyOn_areaError_of_integrand g c cInf
     (Eventually.of_forall fun i => hint (c i) (hc i) (hi i)) (hint cInf hcInf hiInf) hactual
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.CurveMap
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
 
 end
 
@@ -173,7 +173,7 @@ open Set Filter Manifold
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.CurveMap
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
 variable {E F H M : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
@@ -243,6 +243,6 @@ theorem tendstoUniformlyOn_areaError_of_embedding_iteratedFDerivWithin
   exact (hconv.congr (Eventually.of_forall fun i t ht => heq (c i) (hc i) t ht)).congr_right
     (fun t ht => heq cInf hcInf t ht)
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.CurveMap
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
 
 end

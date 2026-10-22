@@ -3,13 +3,10 @@ import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Sections
 
 open DifferentialGeometry.Geometry.Curvature
 
-
 noncomputable section
-
 
 open scoped Manifold ContDiff Topology
 open Bundle CovariantDerivative
-
 
 namespace DifferentialGeometry
 namespace HomConnection

@@ -1,21 +1,13 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PrimitiveFillingPieceMaps
 
-/-!
-# Common widths and actual cut collar formulas
-
-A positive common width controls finitely many filling germs, including the empty filling case.
-The labelled cut diffeomorphism inherits the actual host and solid collar formulas directly from
-their piece maps. These are the exact inputs to the quotient comparison construction.
--/
-
 set_option autoImplicit false
 noncomputable section
 open Set
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 theorem exists_primitiveFilling_common_width {n : ℕ} (δ₀ : ℝ) (δ : Fin n → ℝ)
     (hδ₀ : 0 < δ₀) (hδ : ∀ m, 0 < δ m) :
@@ -87,4 +79,4 @@ theorem cutDiffeomorph_solid_germ
 
 end PrimitiveFillingPresentation
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

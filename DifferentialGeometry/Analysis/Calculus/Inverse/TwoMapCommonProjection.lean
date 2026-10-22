@@ -12,8 +12,6 @@ namespace DifferentialGeometry.Analysis
 variable {E V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
 
--- Same range/projection argument as CommonProjection; the two source maps
--- below remain distinct throughout the construction.
 private theorem invertible_comp_of_range_le
     (P : E →L[ℝ] V) (L₁ L₂ : V →L[ℝ] E)
     (h₁ : (P.comp L₁).IsInvertible) (h₂ : Function.Injective L₂)
@@ -39,9 +37,6 @@ private theorem invertible_comp_of_range_le
   ext z
   rfl
 
-/-- Two distinct maps with the same tangent plane admit inverse graph germs
-for the same prescribed projection. Each inverse is tied to its own original
-map and open source domain. The two marked parameters may coincide. -/
 theorem exists_two_map_common_projection_inverse_germs
     {X₁ X₂ : V → E} {s₁ s₂ : Set V}
     (hs₁ : IsOpen s₁) (hs₂ : IsOpen s₂)

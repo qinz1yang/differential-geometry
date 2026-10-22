@@ -12,14 +12,12 @@ import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingComposition
 import DifferentialGeometry.Topology.SphereSeparation.SideClosureDisjoint
 import DifferentialGeometry.Topology.SphereSeparation.HalfSpaceClosure
 
-
-
 noncomputable section
 
 open Set Bundle Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -282,7 +280,6 @@ theorem rfs_comparison_support
 namespace ComparisonSupport
 
 variable {G c} (K : G.ComparisonSupport c)
-
 
 def IsWholeParentMap (f : C((G.Parent c).Carrier, (G.Child c).Carrier)) : Prop :=
   (∀ x : G.transition.ChildCore c,
@@ -995,7 +992,6 @@ theorem rfs_collapse_cover :
         ((G.static (⟨b.1, hbRet⟩ : (H.event i).RetainedBoundaryIndex)).cap_eq z))
     exact hw.trans (hz1.symm.trans (congrArg Subtype.val hz))
 
-
 theorem childCore_subset_old (x : G.transition.ChildCore c) : x.1 ∈ (H.event i).old := by
   have hcoreCompact : CompactSpace G.transition.trace.tubes.core := G.transition.core_compact
   have hcoreConnected : LocallyConnectedSpace G.transition.trace.tubes.core :=
@@ -1121,7 +1117,6 @@ theorem rfs_child_comparison_of_local_length_comparison
       ((Kc c).canonicalWholeParentMap) (NNReal.mk (ell s) hL) hlocCoe hfin
     rwa [ENNReal.ofReal_eq_coe_nnreal hL]
 
-
 theorem rfs_child_comparison_maps_of_inputs
     (Kc : (c : ConnectedComponents (H.stage i.succ).Carrier) → G.ComparisonSupport c) :
     ∃ f : (c : ConnectedComponents (H.stage i.succ).Carrier) →
@@ -1158,4 +1153,4 @@ theorem rfs_child_comparison_length_of_inputs
 
 end GeometricCutoffRecord
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

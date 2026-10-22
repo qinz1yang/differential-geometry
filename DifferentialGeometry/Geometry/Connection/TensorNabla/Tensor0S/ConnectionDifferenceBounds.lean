@@ -6,7 +6,7 @@ import DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.Riemannian
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Integral.Connection
@@ -220,5 +220,4 @@ theorem fluxNormSq_le (g₁ g₂ : SmoothRiemannianMetric I M)
 
 end Flux
 
-
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

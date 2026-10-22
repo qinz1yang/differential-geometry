@@ -6,7 +6,7 @@ noncomputable section
 open Set Manifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.StaticCapWitness
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.StaticCapWitness
 
 universe u
 
@@ -15,8 +15,6 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   {g : SmoothRiemannianMetric ThreeModel M} {δ : ℝ} {k : ℕ}
   {neck : NormalizedNeck g δ k} {fixed : StaticCapScaffold} {D : ℝ} {m : ℕ} {ε : ℝ}
 
-/-- Coordinate identities produced by the canonical insertion. They refer to the
-same witness's entire closed cap and to its labelled retained radial collar. -/
 def HasRadialCoordinates (S : StaticCapWitness neck fixed D m ε) : Prop :=
   (∀ (x : ThreeSpace) (hx : x ∈ standardCapWindow D) (hc : x ∈ standardCapClosedCore),
     S.window ⟨x, hx⟩ = S.capChart ⟨x, hc⟩) ∧
@@ -32,4 +30,4 @@ theorem HasRadialCoordinates.reparametrizeCapOfLinearIsometry
     (S.reparametrizeCapOfLinearIsometry A a ha).HasRadialCoordinates := by
   exact hS
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.StaticCapWitness
+end DifferentialGeometry.RicciFlow.Surgery.Topology.StaticCapWitness

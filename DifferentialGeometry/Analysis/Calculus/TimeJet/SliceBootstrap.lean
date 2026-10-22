@@ -74,10 +74,6 @@ theorem hasFDerivAt_of_slice {G : ℝ → E → F} {R : ℝ × E → F} {W : E �
   refine h₃.congr_of_eventuallyEq ?_
   exact Filter.Eventually.of_forall fun p => (sub_add_cancel _ _).symm
 
-
-
-
-
 private theorem jointDerivWithin
     {G : ℝ → E → F} {R : ℝ × E → F} {W : E →L[ℝ] F}
     {a b : ℝ} {V : Set E} {p₀ : ℝ × E}
@@ -191,10 +187,6 @@ theorem contDiffOn_one_of_pde
   have h := contDiffOn_succ_of_pde (q := 0) hU hpde hslice
     (contDiffOn_zero.2 hR) (contDiffOn_zero.2 hW)
   simpa using h
-
-
-
-
 
 theorem contDiffIcc_succ {q : ℕ}
     {G : ℝ → E → F} {R : ℝ × E → F} {W : ℝ × E → E →L[ℝ] F}

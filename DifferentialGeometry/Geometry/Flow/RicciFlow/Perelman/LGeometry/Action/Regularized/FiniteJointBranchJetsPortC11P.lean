@@ -1,46 +1,12 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.FiniteJointFirstVariation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.FiniteJointSecondVariation
-import DifferentialGeometry.Geometry.Connection.Hessian.FiniteScalarTrace
-
-/-!
-# S-CH11-FIX4 `PortC11P` port
-
-Module `Perelman.LGeometry.Action.Regularized.FiniteJointBranchJets`.
-
-Source: donor file of the same relative path in the chapter-11 branch (ch11 HEAD a73e4bdbfd).
-Verbatim it does not elaborate against this tree (about 25 errors; the first is that
-`open scoped Topology` inside the namespace is read as `_root_.DifferentialGeometry.Topology`).
-Elaboration-level repairs, in the order of the file:
-* `open scoped _root_.Topology`.  Both theorems: the docstring is moved below
-  `attribute [-instance] .. in` (a docstring cannot precede `attribute .. in theorem`).
-* `hA0`: `simp only [A, v, last, hpsi0]` (`v`/`last` are let-bound and `hpsi0` is stated with
-  `b (Fin.last n)`).  `hgraphAction`: `rw [show A (G z) = z from hleftz]`.
-* `hray`: `hcont : Continuous (fun u : ℝ => u • ξ)` then `hcont.tendsto 0`; the closing
-  `simpa only [hexpu, map_smul] using hactu` becomes `h2 : f last (u • ξ, v) = expMap g q (u • ..)`
-  (from `hexpu` by `simp only [Function.comp_apply, map_smul] at h3; exact h3`), `rw [h2] at hactu`.
-* `hActD`: `simpa only [hcenter] using hh` becomes `hc' : f (Fin.last n) (0, b (Fin.last n)) = q
-  := hcenter`, `rw [hc'] at hh`, `exact hh`.  `hcomposed`: `simpa only [zero_add] using hh` becomes
-  `exact hh.congr_mfderiv (zero_add _)`.
-* `hGD`: closing `rfl` after the `rw`.  `htime`: `simpa only [..] using map_smul ..` becomes
-  `have h := map_smul ..; simp only [smul_eq_mul, mul_one] at h; exact h`.
-* `hsum`: first summand ascribed `show TangentSpace I q from ..` (no `HAdd` between the tangent
-  spaces at `f last (0, v)` and `q`).  `hinnerVal`: `simpa only [map_add, ..] using hinner`
-  becomes `rw [map_add, map_smul, smul_eq_mul] at h; exact h`.
-* `hspaceD`: `simp [dBranch, ..]` becomes `change g.inner q velocity X + clock • (0 : ℝ) = ..;
-  rw [smul_zero, add_zero]`.
-* `hclock`: `hh` gets its type `HasMFDerivAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (fun w : ℝ => F (q, w)) v _` with
-  `hasMFDerivAt_const (I := 𝓘(ℝ, ℝ)) (I' := I)`, and `hh.hasFDerivAt` becomes
-  `hhF0 : HasFDerivAt .. (_ : ℝ →L[ℝ] ℝ) v := hasMFDerivAt_iff_hasFDerivAt.mp hh` (the instance
-  problem `ContinuousSMul ℝ (TangentSpace 𝓘(ℝ, ℝ) v)` was stuck).
-No statement, definition or proof idea is altered.  The module
-`Perelman.LGeometry.Action.Regularized.FiniteJointBranchJets` is a shim re-exporting this file.
--/
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.FiniteJointFirstVariationPortC11P
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.FiniteJointSecondVariationPortC11P
+import DifferentialGeometry.Geometry.Connection.Hessian.FiniteScalarTracePortC11P
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle Filter Set
 open DifferentialGeometry.Geometry.Curvature
@@ -62,9 +28,6 @@ variable {n : ℕ} {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-/-- All jets of one existing endpoint/action branch. The hypotheses are exactly
-its local C2, inverse and action data; all first and second variations are derived
-from the same finite family, genuine vector seams, and physical terminal exp. -/
 theorem finiteJointAction_endpoint_branch_jets
     (S : (i : Fin (n + 1)) → SolutionOn (I := I) (M := M i) (D i))
     (hS : ∀ i, IsSolutionOn (S i)) (T : ℝ)
@@ -341,8 +304,6 @@ theorem finiteJointAction_endpoint_branch_jets
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-/-- Construct one finite endpoint/action branch and retain its full original
-identities together with all its derived jets. -/
 theorem exists_finiteJointAction_endpoint_branch_with_jets
     (S : (i : Fin (n + 1)) → SolutionOn (I := I) (M := M i) (D i))
     (hS : ∀ i, IsSolutionOn (S i)) (T : ℝ)
@@ -424,4 +385,4 @@ theorem exists_finiteJointAction_endpoint_branch_with_jets
       hvelocity p hfirst C K hK hKconn ha hb hreg q B hexp basis hON
       hU hqU hpsi hF hpsi0 hdata⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

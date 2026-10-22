@@ -5,7 +5,7 @@ import DifferentialGeometry.Geometry.Curvature.DimensionOne.Flat
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle Set
 open DifferentialGeometry.Geometry.Curvature
@@ -60,4 +60,4 @@ theorem isSolutionOn_const_euclidean_real (D : RealTimeInterval) :
       (by simp) x z v w
   rw [hz, map_zero]
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

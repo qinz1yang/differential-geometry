@@ -2,20 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimChartInter
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRemovedRegionBufferBGR
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimCutFacesBCF
 
-/-!
-# BCF01's cusp-torus clause (F5) and distance clause (F4b) on a slim cut (lane S-BCF134c)
-
-Blueprint BCF01: "Every cusp torus meeting `X₃` is an ENTIRE torus boundary fiber of `S`; its full
-inward collar in `M₁` belongs to `S`, and it does not remain in `M₂`. All points of `M₂` have
-distance at least `35` from `∂M`." On ANY slim cut `K` (`BoundarySlimCut_BIFc Bs K`, so on both the
-chart-interval and the arc form):
-
-* `BoundaryGaf02ChainE.cuspTorus_clause_BCF01`: a cusp front `H_b` meeting `X₃` is the whole slim
-  fibre over a point `y ∈ K ∩ D₃` (F5), lies in `S`, in the relative interior of `S` in `M₁` (the
-  collar), in the frontier of `S`, and is disjoint from `M₂`;
-* `BoundaryGaf02Chain.M₂Of_subset_buffer_BCF01`: `M₂ ⊆ M₁ ⊆ {D ≥ 35}` (F4b, any `K`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -23,8 +9,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -53,8 +39,6 @@ variable {Φ : BoundaryInteriorSlots_BIF S} {D : BoundaryAugmentedData S Φ} {Kj
   {Ξ Sg eg c cw : Fin 3 → ℝ} {bcut bder κ : ℝ}
   {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ} {Bs : BoundaryGaf02BasesV2 C}
 
-/-- **F4b for `M₂`** (the distance clause of BCF01): for EVERY set `K` of the slim base,
-`M₂ = M₁ \ int_{M₁} S_K` lies in `{D ≥ 35}`. -/
 theorem M₂Of_subset_buffer_BCF01
     (Kset : Set (BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count))) :
     Bs.M₂Of_BIFc Kset ⊆ {p | ENNReal.ofReal 35 ≤ distanceToBoundary W g p} :=
@@ -70,9 +54,6 @@ namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-/-- **BCF01's cusp-torus clause on a slim cut** (F5 + the collar of a cut): a cusp front `H_b`
-meeting `X₃` is ONE whole slim fibre over some `y ∈ K ∩ D₃`; it lies in `S`, in the relative
-interior of `S` in `M₁` (its full inward collar belongs to `S`), in `∂S`, and does not meet `M₂`. -/
 theorem cuspTorus_clause_BCF01 {Bs : BoundaryGaf02BasesV2 C.toChain}
     (WF : BoundaryWholeFiberSpecV2 C.toChain Bs) (Z : BoundaryActualZeroDomains_BIFc C.toChain Bs)
     {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)

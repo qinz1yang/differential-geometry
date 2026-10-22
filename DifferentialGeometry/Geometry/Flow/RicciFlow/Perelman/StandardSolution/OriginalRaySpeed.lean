@@ -12,12 +12,12 @@ noncomputable section
 open Set Bundle DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Perelman
 open DifferentialGeometry.CheegerGromovCompactness
 open scoped ContDiff Manifold Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 def originalRaySpeedEpsilon (n : ℕ) : ℝ :=
   min (1 / 100 : ℝ)
@@ -154,6 +154,6 @@ theorem lRegCurve_speedSq_le_of_local_bounds
   have hcancel : r * (s / r) = s := by field_simp [hr.ne']
   simpa only [F, U, alpha, hcancel] using hspeed (s / r) hq
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end

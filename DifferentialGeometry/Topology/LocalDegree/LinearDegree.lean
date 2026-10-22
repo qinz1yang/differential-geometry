@@ -38,7 +38,6 @@ def linearSphereOrthogonalHomotopy
     apply Subtype.ext
     simp [homeomorphUnitSphereProd_apply_fst_coe]
 
-
 theorem linearSphereOrthogonalHomotopy_apply
     (A : EuclideanSpace ℝ (Fin n) ≃L[ℝ] EuclideanSpace ℝ (Fin n))
     (t : unitInterval) (v : sphere (0 : EuclideanSpace ℝ (Fin n)) 1) :

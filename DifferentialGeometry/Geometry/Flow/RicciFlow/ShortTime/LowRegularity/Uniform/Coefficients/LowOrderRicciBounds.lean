@@ -10,7 +10,7 @@ noncomputable section
 open Bundle Manifold MeasureTheory Set DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
-namespace DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.L2
@@ -19,7 +19,7 @@ open DifferentialGeometry.Integral.Connection
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.PDE.DeTurck.RicciLinearization
+open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
 
 variable
@@ -52,7 +52,6 @@ private theorem pure_eq
     cometricDoubleTraceCoefficient (I := I) (M := M) g₀ g₁ =
       pureTrace (I := I) (M := M) g₀ g₁ 2 := by
   rfl
-
 
 theorem linearizedRicciConnectionDifferenceOrder0CoeffField_h1_uniform_bound
     (hDim : Module.finrank ℝ E = 3)
@@ -239,6 +238,6 @@ theorem linearizedRicciConnectionDifferenceOrder0CoeffField_h1_uniform_bound
   rw [← hfactor]
   exact houtJet
 
-end DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 end

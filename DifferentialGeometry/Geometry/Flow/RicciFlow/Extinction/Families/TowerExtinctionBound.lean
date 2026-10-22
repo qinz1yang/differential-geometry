@@ -8,9 +8,9 @@ noncomputable section
 
 open scoped Manifold
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+open DifferentialGeometry.RicciFlow.Extinction.Families
 
 universe u
 
@@ -147,6 +147,6 @@ theorem exists_poincare_controlled_extinction_of_retainedCoreTower_extinctAbove
   exists_poincare_controlled_extinction_of_retainedCoreTower_extinctBy M g T hbfr hctrl
     (T.toObservationTower.extinctBy_of_extinctAbove hB)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end

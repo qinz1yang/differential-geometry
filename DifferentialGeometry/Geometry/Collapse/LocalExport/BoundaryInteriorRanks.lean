@@ -1,25 +1,13 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorCompletion
 import DifferentialGeometry.Geometry.Collapse.RankStrataBallLocality
 
-/-!
-# LC88 / BCP04: ranks of the interior completion (lane BDRY-1, G3)
-
-BCP04 (master207B) defines the ranks of a carrier with boundary on `{d(·, ∂W) > 5}`; the interior
-families live on the interior completion `(W°, ĝ)` of `BoundaryInteriorCompletion.lean`. With the
-ball locality of the scaled rank (`RankStrataBallLocality.lean`) and the ball/distance transfer of
-G2, `scaledSplittingRank_completion_eq_BDRY1` shows that the two rank functions (of
-`(W°, d_ĝ, ρ ∘ val)` and of `(W, d_g, ρ)`) agree at every `q` with `4 R ρ(q) + 5 ≤ d(q, ∂W)`,
-`R ≥ (β k)⁻¹` — the rank conjunct of the frozen LC88 row (`build-logs/scratch/BDRY-1/Targets.lean`),
-needed to feed X121's BCP05 statements (stated with the ranks of `W`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Metric Manifold
 open scoped ContDiff Manifold Topology ENNReal
-open DifferentialGeometry GC.Endpoint GC.MetricGeometry DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Riemannian
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -33,9 +21,6 @@ attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
 variable (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
   (g : SmoothRiemannianMetric W.model W.Carrier)
 
-/-- **Ranks of the interior completion.** For any `ĝ` on `W°` equal to `g°` on `{d ≥ 5}`, a scale
-`ρ` on `W` and `R ≥ (β k)⁻¹` (`k ≤ 3`): at every `q ∈ W°` with `4 R ρ(q) + 5 ≤ d(q, ∂W)` the scaled
-splitting rank of `(W°, d_ĝ, ρ ∘ val)` equals that of `(W, d_g, ρ)`. -/
 theorem scaledSplittingRank_completion_eq_BDRY1
     (ĝ : SmoothRiemannianMetric (𝓡 3) (W.pieceInterior ⊤))
     (heq : ∀ x : W.pieceInterior ⊤, ENNReal.ofReal 5 ≤ distanceToBoundary W g x →

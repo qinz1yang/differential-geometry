@@ -1,22 +1,14 @@
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainGate4OCL
 
-/-!
-# Consumer of O-CL1 G9: the zero, edge and remainder exits at `D_R`, produced
-
-Lane O-CL1 (`_OCL`), G9 consumer. On the produced stage geometry at `D_R` over the produced zero
-exit (S-REG-CHAIN3), the edge exit exists from FDC04's member facts alone and the remainder exit
-from FDC03's saturation alone; the zero exit's domains are the `M.ψ`-images of the actual `Z_k`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry GC.Endpoint GC.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Analysis
-open GC.GraphManifold GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -29,8 +21,6 @@ variable {K : ℕ} {T : ClosedThresholdsV4 (earlyDataSharedV4 K)}
   {R : ClosedRegisterV4 (earlyDataSharedV4 K) T} {W : CompactCarrier.{0}}
   {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
 
-/-- **The produced exits at `D_R`**: the carried regions cover `W` with the zero exit's domains,
-the edge exit exists, and the remainder exit exists once FDC03's saturation holds. -/
 theorem exitsAtZ_OCL (S : ClosedChainEZRowsSource_RGC K R M δ εr Λz) (B : ClosedBases74 S)
     (hT : ClosedStrategyBelowV4 T (closedStrategyCompleteV4C (earlyDataSharedV4 K)))
     (hNb : T.Nb = maxNb_V4C) (hcw : T.cw = maxCw_V4C) (hεr : εr < 1 / 2)

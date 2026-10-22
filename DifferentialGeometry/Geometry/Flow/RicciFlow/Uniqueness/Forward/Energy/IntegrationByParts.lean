@@ -22,7 +22,7 @@ open DifferentialGeometry.Tensor.RSTensor
 open DifferentialGeometry.Geometry.Operator
 open scoped Manifold ContDiff BigOperators
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace Real E]
 variable [FiniteDimensional Real E]
@@ -342,4 +342,4 @@ theorem l2Inner_nabla_self_eq_neg_lap (g : SmoothRiemannianMetric I M)
 
 end Payoff
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

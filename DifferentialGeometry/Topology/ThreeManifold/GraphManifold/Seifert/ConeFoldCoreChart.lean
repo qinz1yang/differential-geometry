@@ -1,25 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldOneConeInjective
 
-/-!
-# The disc chart of the Jordan core of the cone fold
-
-Lane A4b2 (design `docs/geometrization/handoffs/20261004-design-a4-cone-fold.md`, §7 and erratum
-7). The Jordan core of the layout is handled in the disc chart
-`coreMap z = coneDisc ζ_h (fermiChart z)`, `ζ_h = coreHyp = -201/1000 + 49/50 i`, a Möbius
-isometry of the upper half-plane onto the unit disc (`coreInv` is its inverse,
-`coreMap_coreInv`, `coreInv_coreMap`, both with nonvanishing complex derivative). Concentric
-circles of the chart are hyperbolic circles about `chartInv ζ_h`:
-* the disc `‖w‖ < 17/200` contains the inner Euclidean core of `SF/ConeFoldLayout.lean`
-  (`le_norm_of_inner_core`), so outside it the local forms of the assembled fold apply;
-* the disc `‖w‖ ≤ 89/1000` lies in the outer Euclidean core (`outer_core_of_norm_le`), hence in the
-  open triangle.
-The triangle is star-shaped about `0` in the chart (`coreInv_smul_mem_triangle`): each wall is a
-half-plane `A|ζ|² + B Re ζ + C ≥ 0` positive at `ζ_h`, and along a chart ray such a function
-times `|1 - w|²` is a convex quadratic in the radius with positive value at `0`
-(`wall_discInv`, `star_quadratic`). Consequently the triangle minus the closed chart disc of
-radius `87/1000` is preconnected (`isPreconnected_coreOut`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -27,9 +7,7 @@ noncomputable section
 open Complex Filter Set Metric
 open scoped ComplexConjugate ContDiff Topology
 
-namespace GC.Seifert
-
-/-! ### Möbius inverses -/
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 def discInv (a w : ℂ) : ℂ := (a - conj a * w) / (1 - w)
 
@@ -139,8 +117,6 @@ namespace ConeShape
 
 variable (σ : ConeShape)
 
-/-! ### The inverse of the Fermi chart -/
-
 def chartInv (ζ : ℂ) : ℂ :=
   ((σ.rightFoot : ℂ) * ζ + σ.chartScale * σ.leftFoot) / (ζ + σ.chartScale)
 
@@ -228,8 +204,6 @@ theorem hasDerivAt_chartInv {ζ : ℂ} (hζ : 0 < ζ.im) :
   ring
 
 end ConeShape
-
-/-! ### The core chart -/
 
 namespace ConeLayout
 
@@ -338,8 +312,6 @@ theorem coreMap_injOn {z z' : ℂ} (hz : 0 < z.im) (hz' : 0 < z'.im)
 
 end ConeShape
 
-/-! ### Comparison with the Euclidean core discs -/
-
 namespace ConeLayout
 
 theorem normSq_coneDisc_coreHyp (ζ : ℂ) :
@@ -413,4 +385,4 @@ theorem mem_triangle_of_coreMap_le (h₁ : Real.cos σ.θ₁ = 0 ∨ 1 / 2 ≤ R
 
 end ConeShape
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

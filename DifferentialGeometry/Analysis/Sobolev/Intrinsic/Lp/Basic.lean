@@ -18,7 +18,6 @@ import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import Mathlib.MeasureTheory.Integral.Bochner.Set
 import Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff
 
-
 noncomputable section
 
 open Bundle Manifold Set MeasureTheory Filter Function

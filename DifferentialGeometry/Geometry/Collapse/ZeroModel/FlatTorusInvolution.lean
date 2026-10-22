@@ -5,32 +5,6 @@ import DifferentialGeometry.Topology.Manifold.SmoothOrientationCompatible
 import DifferentialGeometry.Geometry.Collapse.ZeroModel.FlatTorusInvolutionLattice
 import DifferentialGeometry.Geometry.Collapse.ZeroModel.FlatTorusDescent
 
-/-!
-# Free orientation-reversing isometric involutions of a flat torus
-
-Lane LFR54-Q0, group G3 (the torus case of Q0, route of external review 41, §5). Let `S` be a
-compact connected oriented surface with a smooth flat metric `g` and `τ` a smooth free involution
-of `S` which is an isometry of `g` and reverses the orientation. Then there is a diffeomorphism
-`Φ : ℝ/ℤ × ℝ/ℤ → S` with `Φ (x + ½, -y) = τ (Φ (x, y))`
-(`exists_klein_diffeomorph_of_flat_involution`).
-
-* `exists_isometric_periodic_cover_of_flat` (§5.1): ONE map `c = exp_p ∘ e⁻¹ : ℝ² → S` (`e` a
-  linear isometry from `(T_p S, g_p)` to the Euclidean plane) is an onto covering local
-  diffeomorphism, a local isometry from the Euclidean inner product, with fibres the cosets of a
-  discrete full-rank lattice `Λ`;
-* `contMDiff_of_comp_isLocalDiffeomorph`: a continuous map whose composite with a local
-  diffeomorphism is smooth is smooth;
-* `det_fderiv_neg_of_comp_eq_of_reverses`: a self-map of the plane covering an
-  orientation-reversing map has negative Jacobian;
-* the lift `σ` of `τ` through `c` (`IsCoveringMap.existsUnique_continuousMap_lifts`) is an affine
-  isometry `σ z = A z + b` (Mazur–Ulam, `exists_affineIsometryEquiv_of_fderiv_norm_le`) with
-  `A Λ ⊆ Λ`, `A² = 1`, `det A < 0`, `A b + b ∈ Λ` (`σ²` is a LATTICE TRANSLATION) and
-  `A z + b - z ∉ Λ` (no fixed point on the quotient); the glide–lattice normal form
-  (`exists_glide_lattice_normal_form`) and the periodic descent with its formula
-  (`exists_diffeomorph_addCircle_prod_apply_of_periodic_cover`) give `Φ ([s], [t]) =
-  c (q + s u + t v)`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -49,7 +23,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
 omit [FiniteDimensional ℝ E] in
-/-- A continuous map whose composite with a local diffeomorphism is smooth is smooth. -/
 theorem contMDiff_of_comp_isLocalDiffeomorph {EA : Type*} [NormedAddCommGroup EA]
     [NormedSpace ℝ EA] {HA : Type*} [TopologicalSpace HA] {IA : ModelWithCorners ℝ EA HA}
     {A : Type*} [TopologicalSpace A] [ChartedSpace HA A]
@@ -73,9 +46,6 @@ private theorem tangentOrientationEquiv_apply_symm_LFR54Q0 (e : E ≃ₗ[ℝ] E)
   have h := tangentOrientationEquiv_symm e.symm o
   rwa [LinearEquiv.symm_symm] at h
 
-/-- **Orientation reversal lifts to a negative Jacobian.** A self-map `γ` of the model space with
-`F ∘ γ = τ ∘ F`, for `F` smooth with bijective differentials into an oriented manifold and `τ`
-orientation reversing, has negative Jacobian determinant everywhere. -/
 theorem det_fderiv_neg_of_comp_eq_of_reverses {F : E → M} (hF : ContMDiff 𝓘(ℝ, E) I ∞ F)
     (hbij : ∀ z, Bijective (mfderiv 𝓘(ℝ, E) I F z)) (oM : SmoothOrientation I M)
     {τ : M → M} (hτ : ContMDiff I I ∞ τ) (hτbij : ∀ x, Bijective (mfderiv I I τ x))
@@ -115,7 +85,6 @@ theorem det_fderiv_neg_of_comp_eq_of_reverses {F : E → M} (hF : ContMDiff 𝓘
     have h := hτrev x
     rw [pullbackSmoothOrientation_apply, ContinuousLinearEquiv.toLinearEquiv_symm] at h
     rw [← h, tangentOrientationEquiv_apply_symm_LFR54Q0]
-  -- `(dF (γ z))⁻¹ ∘ dT (F z) ∘ dF z = G`
   have hdiff : ((dF z).toLinearEquiv.trans (dT (F z)).toLinearEquiv).trans
       (dF (γ z)).toLinearEquiv.symm = G := by
     apply LinearEquiv.ext
@@ -155,10 +124,6 @@ private instance finrankTwoNeZero_LFR54Q0 : NeZero (Module.finrank ℝ E2) := �
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-/-- **The isometric periodic cover of a closed oriented flat surface** (review 41, §5.1). ONE map
-`c = exp_p ∘ e⁻¹ : ℝ² → S`, `e : (T_p S, g_p) ≃ₗᵢ ℝ²`, is an onto covering local diffeomorphism,
-a local isometry from the Euclidean inner product, whose fibres are the cosets of a discrete
-full-rank lattice `Λ`. -/
 theorem exists_isometric_periodic_cover_of_flat (o : SmoothOrientation (𝓡 2) S)
     (g : SmoothRiemannianMetric (𝓡 2) S)
     (hflat : ∀ x (v w z u : TangentSpace (𝓡 2) x), metricRm04StandardAt g x v w z u = 0) :
@@ -189,7 +154,6 @@ theorem exists_isometric_periodic_cover_of_flat (o : SmoothOrientation (𝓡 2) 
     Riemannian.Exponential.flat_expMapIntrinsic_isLocalIsometry_isCoveringMap (I := 𝓡 2) g hEg hR p
   obtain ⟨ΛF, hdiscF, hfibF⟩ :=
     Riemannian.Exponential.flat_exists_translationLattice (I := 𝓡 2) (by simp) O2 g hEg hR p
-  -- Euclidean coordinates for `g_p`
   have hfr : finrank ℝ (TangentSpace (𝓡 2) p) = 2 := finrank_euclideanSpace_fin
   let eI : TangentSpace (𝓡 2) p ≃ₗᵢ[ℝ] E2 :=
     ((stdOrthonormalBasis ℝ (TangentSpace (𝓡 2) p)).reindex (finCongr hfr)).repr
@@ -201,7 +165,6 @@ theorem exists_isometric_periodic_cover_of_flat (o : SmoothOrientation (𝓡 2) 
       (hloc _)
   have hccov : IsCoveringMap c := hcovF.comp_homeomorph eE.symm.toHomeomorph
   have hcsurj : Surjective c := hsurjF.comp eE.symm.surjective
-  -- the lattice
   let Λ : Submodule ℤ E2 :=
     (ΛF.comap (eE.symm : E2 →L[ℝ] E2).toLinearMap.toAddMonoidHom).toIntSubmodule
   have hmem : ∀ x, x ∈ Λ ↔ eE.symm x ∈ ΛF := fun x => Iff.rfl
@@ -212,7 +175,6 @@ theorem exists_isometric_periodic_cover_of_flat (o : SmoothOrientation (𝓡 2) 
   have hdisc : DiscreteTopology Λ := DiscreteTopology.of_continuous_injective (f := f)
     ((eE.symm.continuous.comp continuous_subtype_val).subtype_mk _)
     (fun x x' h => Subtype.ext (eE.symm.injective (congrArg Subtype.val h)))
-  -- cocompactness
   have hopen : ∀ n : ℕ, IsOpen (c '' Metric.ball (0 : E2) n) := fun n =>
     hcloc.isLocalHomeomorph.isOpenMap _ Metric.isOpen_ball
   have hcover : (univ : Set S) ⊆ ⋃ n : ℕ, c '' Metric.ball (0 : E2) n := by
@@ -231,7 +193,6 @@ theorem exists_isometric_periodic_cover_of_flat (o : SmoothOrientation (𝓡 2) 
     exact (mem_ball_zero_iff.mp hz).le
   have hZ : IsZLattice ℝ Λ := FlatSurface.isZLattice_of_cocompact Λ hcocpt
   refine ⟨c, Λ, hdisc, hZ, hcloc, hccov, hcsurj, fun y v w => ?_, hfib⟩
-  -- the isometry certificate
   have hlin : ∀ u : E2, mfderiv (𝓡 2) (𝓡 2) (fun x : E2 => eE.symm x) y u = eE.symm u := by
     intro u
     rw [mfderiv_eq_fderiv, ContinuousLinearEquiv.fderiv]
@@ -294,9 +255,6 @@ private theorem klein_glide_difference_LFR54Q0
   push_cast
   module
 
-/-- **G3 (T6).** A free orientation-reversing isometric involution of a compact connected oriented
-surface with a smooth flat metric is conjugate to the Klein deck map `(x, y) ↦ (x + ½, -y)` of
-`ℝ²/ℤ²`. -/
 theorem exists_klein_diffeomorph_of_flat_involution (o : SmoothOrientation (𝓡 2) S)
     (g : SmoothRiemannianMetric (𝓡 2) S)
     (hflat : ∀ x (v w z u : TangentSpace (𝓡 2) x), metricRm04StandardAt g x v w z u = 0)
@@ -311,7 +269,6 @@ theorem exists_klein_diffeomorph_of_flat_involution (o : SmoothOrientation (𝓡
         Φ (x + ((1 / 2 : ℝ) : AddCircle (1 : ℝ)), -y) = τ (Φ (x, y)) := by
   obtain ⟨c, Λ, hdisc, hZ, hcloc, hccov, hcsurj, hciso, hfib⟩ :=
     exists_isometric_periodic_cover_of_flat o g hflat
-  -- the lift `σ` of `τ` through `c`
   obtain ⟨e₀, he₀⟩ := hcsurj (τ (c 0))
   obtain ⟨σc, ⟨-, hσc⟩, -⟩ := hccov.existsUnique_continuousMap_lifts
     ⟨τ ∘ c, hτ.continuous.comp hcloc.contMDiff.continuous⟩ 0 e₀ he₀
@@ -322,7 +279,6 @@ theorem exists_klein_diffeomorph_of_flat_involution (o : SmoothOrientation (𝓡
     have h : c ∘ σ = τ ∘ c := funext hσ
     rw [h]
     exact hτ.comp hcloc.contMDiff
-  -- `σ²` is a lattice translation
   have hσσ : ∀ y, σ (σ y) - y ∈ Λ := fun y =>
     (hfib y (σ (σ y))).mp (by rw [hσ, hσ, hτinv])
   let kσ : E2 → Λ := fun y => ⟨σ (σ y) - y, hσσ y⟩
@@ -338,7 +294,6 @@ theorem exists_klein_diffeomorph_of_flat_involution (o : SmoothOrientation (𝓡
   have hl₀Λ : l₀ ∈ Λ := by
     have h := hσσ 0
     rwa [sub_zero, ← hl₀] at h
-  -- `σ` is an affine isometry
   have hσinj : Injective σ := fun a a' h => by
     have h' := congrArg σ h
     rw [hσσ', hσσ'] at h'
@@ -368,7 +323,6 @@ theorem exists_klein_diffeomorph_of_flat_involution (o : SmoothOrientation (𝓡
     have hz : Aff z = σ z := congrFun hAff z
     have h0 : Aff 0 = σ 0 := congrFun hAff 0
     rw [← hz, ← h0, h1]
-  -- the glide data
   have hAΛ : ∀ l ∈ Λ, A l ∈ Λ := by
     intro l hl
     have hc0 : c 0 = c l := (hfib 0 l).mpr (by rwa [sub_zero])
@@ -402,7 +356,6 @@ theorem exists_klein_diffeomorph_of_flat_involution (o : SmoothOrientation (𝓡
   have hdet : LinearMap.det (A.toLinearEquiv : E2 →ₗ[ℝ] E2) < 0 := by
     rw [hfdA] at hdetσ
     exact hdetσ
-  -- the normal form and the descent
   obtain ⟨u, v, q, j, hli, -, hmem, hAu, hAv, hq⟩ :=
     exists_glide_lattice_normal_form finrank_euclideanSpace_fin Λ A (σ 0) hAΛ hA2 hdet
       (by rw [hb]; exact hl₀Λ) hfree

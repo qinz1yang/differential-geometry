@@ -1,22 +1,15 @@
 import DifferentialGeometry.Topology.ThreeManifold.TorusCut.Compression
 import DifferentialGeometry.Topology.Handle.Manifold
 import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnBoundarySphere
+
 set_option autoImplicit false
-
-/-!
-# Transporting PL piece atlases
-
-A PL atlas on `X` in which the image of a torus `G ∘ τ` is a PL piece pulls back along the
-homeomorphism `G` to a PL atlas in which the image of `τ` is a PL piece. The image of a polyhedron
-under a PL homeomorphism from a subset of Euclidean three-space into `X` is a PL piece.
--/
 
 noncomputable section
 open Set Topology
 open DifferentialGeometry DifferentialGeometry.Topology
 open DifferentialGeometry.Topology.PiecewiseLinear
 
-namespace GC.Topology
+namespace DifferentialGeometry.Topology
 universe u
 
 private theorem hasGroupoid_chartedSpaceOfHomeomorph {n : ℕ} {X X' : Type*} [TopologicalSpace X]
@@ -89,7 +82,7 @@ private theorem nonempty_plPieceIn_chartedSpaceOfHomeomorph {n : ℕ} {E : Type*
     rw [h1, hinj.leftInvOn_invFunOn ha, ← haw, S.bijOn.injOn.leftInvOn_invFunOn ha]
 
 theorem hasPLPieceAtlas_of_homeomorph {X : Type u} [TopologicalSpace X] (G : X ≃ₜ X)
-    {τ : C(GC.Topology.Torus, X)} (h : HasPLPieceAtlas ((G : C(X, X)).comp τ)) :
+    {τ : C(DifferentialGeometry.Topology.Torus, X)} (h : HasPLPieceAtlas ((G : C(X, X)).comp τ)) :
     HasPLPieceAtlas τ := by
   obtain ⟨A, hG, N, ⟨S⟩⟩ := h
   let := A
@@ -186,7 +179,7 @@ theorem hasPLPieceAtlas_of_isPLHomeomorphInto {X : Type u} [TopologicalSpace X]
     (A : ChartedSpace (EuclideanSpace ℝ (Fin 3)) X) (hA : letI := A; HasGroupoid X (plGroupoid 3))
     {W : Set (EuclideanSpace ℝ (Fin 3))} {f : EuclideanSpace ℝ (Fin 3) → X}
     (hf : letI := A; IsPLHomeomorphInto 3 f W) {Q : Set (EuclideanSpace ℝ (Fin 3))}
-    (hQ : IsPolyhedron Q) (hQW : Q ⊆ W) (τ : C(GC.Topology.Torus, X)) (hτ : range τ = f '' Q) :
+    (hQ : IsPolyhedron Q) (hQW : Q ⊆ W) (τ : C(DifferentialGeometry.Topology.Torus, X)) (hτ : range τ = f '' Q) :
     HasPLPieceAtlas τ := by
   let := A
   have : HasGroupoid X (plGroupoid 3) := hA
@@ -195,4 +188,4 @@ theorem hasPLPieceAtlas_of_isPLHomeomorphInto {X : Type u} [TopologicalSpace X]
   rw [← hτ] at T
   exact ⟨A, hA, 3, ⟨T⟩⟩
 
-end GC.Topology
+end DifferentialGeometry.Topology

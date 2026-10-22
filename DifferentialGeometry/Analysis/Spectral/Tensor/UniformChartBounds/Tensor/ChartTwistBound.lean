@@ -2,9 +2,7 @@ import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Inner.InnerBrid
 import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.InnerBounds.InnerLowerBound
 import Mathlib.Analysis.Normed.Module.Multilinear.Basic
 
-
 noncomputable section
-
 
 open Bundle Set IsManifold ContinuousLinearMap ContinuousMultilinearMap
 open scoped Manifold Topology Bundle ContDiff BigOperators
@@ -23,7 +21,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M]
-
 
 omit [T2Space M] in
 lemma chartRSTwist_opNorm_le
@@ -86,7 +83,6 @@ lemma chartRSTwist_opNorm_le
           ‖chartTrivializationLinearMapSymm (I := I) (M := M) α b‖ ^ r * ‖T‖ * ‖α'‖ := by ring
   rw [h_final] at h_combined
   exact h_combined
-
 
 omit [T2Space M] in
 lemma chartRSTwistInv_opNorm_le

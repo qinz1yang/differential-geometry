@@ -5,7 +5,7 @@ noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open Geometry.Curvature Surgery.Topology
 
@@ -73,4 +73,4 @@ theorem eventually_spatial_neck_collar_subset_of_tendsto_endpoint
     nlinarith only [htri, hxbound]
   exact hbnd.trans_lt hn
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

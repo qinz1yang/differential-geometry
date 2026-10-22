@@ -6,7 +6,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle _root_.Manifold Filter DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature
@@ -104,6 +104,6 @@ omit [SigmaCompactSpace M] in theorem solution_metricTimeCorrection_continuousWi
     (fun i j => solution_metricPair_continuousWithinAt_terminal S hS hab hslab x (basis i) (basis j))
     (fun i j => solution_ricciTensorPair_continuousWithinAt_terminal S hS hab hslab x (basis i) (basis j))
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

@@ -1,26 +1,12 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainSmoothBases
 
-/-!
-# The one-dimensional stage bases in the model `EuclideanSpace ℝ (Fin 1)` (rows' `𝓡 1`)
-
-Lane C14-REG-CHAIN (by C14-REG-CHAINc), G15. The rows' `EdgeBundle.Base` is a smooth manifold
-with model `EuclideanSpace ℝ (Fin 1)` (`𝓡 1`); G11's edge and slim charts are `ℝ`-valued. Here the
-chart-form data are re-modelled through a LINEAR ISOMETRY `ℝ ≃ₗᵢ EuclideanSpace ℝ (Fin 1)`
-(`oneDimIso_R74`, the singleton orthonormal basis), so balls of the same radius correspond:
-
-* `linearChart_iso_R74` (generic): chart-form data transported through a linear isometry of the
-  model space;
-* `SmoothStageBasesOn74.edgeChartedSpace1`, `slimChartedSpace1` with
-  `edge_isManifold1`, `slim_isManifold1` (`IsManifold (𝓡 1) ∞`, smooth immersed inclusion).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology.Manifold
 
 namespace DifferentialGeometry.Topology.Manifold
@@ -28,8 +14,6 @@ namespace DifferentialGeometry.Topology.Manifold
 variable {H E E' : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H] [NormedAddCommGroup E]
   [NormedSpace ℝ E] [NormedAddCommGroup E'] [NormedSpace ℝ E'] {ι : Type*}
 
-/-- **Chart-form data through a linear isometry of the model**: `κ' = e ∘ κ`, `φ' = φ ∘ e⁻¹`
-satisfy the chart-form hypotheses on the ball of the same radius. -/
 theorem linearChart_iso_R74 (W : Set H) (κ : ι → H →L[ℝ] E) (φ : ι → E → H) (O : ι → Set H)
     (r : ℝ) (e : E ≃ₗᵢ[ℝ] E') (hφs : ∀ i, ContDiffOn ℝ ∞ (φ i) (ball 0 r))
     (hφ : ∀ i, ∀ b ∈ ball (0 : E) r, φ i b ∈ W ∩ O i ∧ κ i (φ i b) = b)
@@ -67,7 +51,6 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-/-- The linear isometry `ℝ ≃ₗᵢ EuclideanSpace ℝ (Fin 1)` (singleton orthonormal basis). -/
 def oneDimIso_R74 : ℝ ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 1) :=
   (OrthonormalBasis.singleton (Fin 1) ℝ).repr
 
@@ -83,7 +66,6 @@ variable {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s 
     εr e T V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
   {C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw}
 
-/-- **`W₂` with the rows' model `EuclideanSpace ℝ (Fin 1)`.** -/
 @[reducible]
 def edgeChartedSpace1 (A : SmoothStageBasesOn74 C) :
     ChartedSpace (EuclideanSpace ℝ (Fin 1)) (C.finalBase_BAS 1) :=
@@ -112,7 +94,6 @@ def edgeChartedSpace1 (A : SmoothStageBasesOn74 C) :
       A.charts.edge_smooth A.charts.edge_param A.charts.edge_coord).2.2
     A.charts.edge_cover
 
-/-- **`W₃` with the rows' model `EuclideanSpace ℝ (Fin 1)`.** -/
 @[reducible]
 def slimChartedSpace1 (A : SmoothStageBasesOn74 C) :
     ChartedSpace (EuclideanSpace ℝ (Fin 1)) (C.finalBase_BAS 2) :=
@@ -144,7 +125,6 @@ def slimChartedSpace1 (A : SmoothStageBasesOn74 C) :
       A.charts.slim_smooth A.charts.slim_param A.charts.slim_coord).2.2
     A.charts.slim_cover
 
-/-- `W₂` is a smooth `𝓡 1`-manifold and its inclusion is a smooth immersion. -/
 theorem edge_isManifold1 (A : SmoothStageBasesOn74 C) :
     let _ := A.edgeChartedSpace1
     IsManifold (𝓡 1) ∞ (C.finalBase_BAS 1) ∧
@@ -171,7 +151,6 @@ theorem edge_isManifold1 (A : SmoothStageBasesOn74 C) :
       mfderiv_linearInclusion_injective_R74 (C.finalBase_BAS 1) κ' φ' O (11 / 2 * Δ)
         (fun _ => isOpen_markedCondition_BPRE _ _ _ _) ht.1 ht.2.1 ht.2.2 A.charts.edge_cover⟩
 
-/-- `W₃` is a smooth `𝓡 1`-manifold and its inclusion is a smooth immersion. -/
 theorem slim_isManifold1 (A : SmoothStageBasesOn74 C) :
     let _ := A.slimChartedSpace1
     IsManifold (𝓡 1) ∞ (C.finalBase_BAS 2) ∧

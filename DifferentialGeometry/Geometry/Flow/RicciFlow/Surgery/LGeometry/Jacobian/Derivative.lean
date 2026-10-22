@@ -7,10 +7,10 @@ noncomputable section
 open Set Filter Bundle Matrix
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman
 open DifferentialGeometry.Tensor.Coordinates (chartModelBasis)
 
 open private bounds_of_action_eq_cost absolutelyContinuous_truncate from
@@ -235,4 +235,4 @@ theorem exists_hasDerivAt_historyReducedJacobianAlong
   · rw [hsum']
     exact hbound
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

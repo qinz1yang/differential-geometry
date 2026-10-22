@@ -99,9 +99,7 @@ private theorem LipschitzOnWith.eLpNorm_comp_sub_le
   simpa only [ENNReal.ofReal_coe_nnreal] using
     eLpNorm_le_mul_eLpNorm_of_ae_le_mul hfg hbound p
 
-
 end
-
 
 section
 

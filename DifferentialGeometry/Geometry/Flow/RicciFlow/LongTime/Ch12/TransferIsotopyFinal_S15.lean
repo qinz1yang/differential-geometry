@@ -1,15 +1,11 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.TransferIsotopyAmbient_S15
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.TransferIsotopyChart_S15
 
-/-!
-# CH12-S15, H1: the transfer isotopy (assembly)
--/
-
 set_option autoImplicit false
 open scoped Manifold ContDiff Topology ENNReal
 open Set Function Bundle Filter Metric
 noncomputable section
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 open DifferentialGeometry DifferentialGeometry.Geometry.Riemannian
   DifferentialGeometry.Geometry.Riemannian.Exponential
@@ -33,11 +29,6 @@ theorem scaledExp_eq_geodesic_S15 (X : ∀ y : M, TangentSpace I y) (μ : ℝ) (
     scaledExp_S15 g hEnorm X μ y = intrinsicGeodesic g hEnorm y (X y) μ := by
   simp only [scaledExp_S15, expMapIntrinsic_def, intrinsicGeodesic_smul]
 
-/-- **H1 for a given transfer field.**  For a fixed atlas `A` and compact `D ⊆ A.cover` there is
-`ε > 0` such that for every smooth vector field `X` which is `C¹`-`ε`-small w.r.t. `A`, the
-isotopy `E_t(p) = exp_p(t X p)`, `0 ≤ t ≤ 1`, extends over `D` to a compactly supported smooth
-ambient isotopy `Ψ` of `M` through global diffeomorphisms (`Ψ 0 t`), with `Ψ 0 0 = id`,
-`Ψ 0 t = E_t` on `D`, `E_t(D)` within distance `|X|` of `D`, and `|∂_t E_t| ≤ |X|`. -/
 theorem transfer_isotopy_of_field_S15 (A : CkAtlas_S15 I M) {D : Set M} (hD : IsCompact D)
     (hDA : D ⊆ A.cover) :
     ∃ ε : ℝ, 0 < ε ∧ ∀ X : (∀ y : M, TangentSpace I y),
@@ -87,8 +78,6 @@ theorem transfer_isotopy_of_field_S15 (A : CkAtlas_S15 I M) {D : Set M} (hD : Is
     exact intrinsicGeodesic_riemannianEDist_le g hEnorm x (X x) hst |>.trans
       (le_of_eq rfl)
 
-
-/-- the vector part of a tangent-bundle map, as a vector field. -/
 def secOf_S15 (v : M → TangentBundle I M) : ∀ y : M, TangentSpace I y :=
   fun y => show TangentSpace I y from (v y).snd
 
@@ -101,10 +90,6 @@ theorem secBundle_secOf_S15 (v : M → TangentBundle I M) {y : M} (h : (v y).pro
     rfl
   exact key (v y) h
 
-/-- **Cutoff extension.**  Given compact `D1 ⊆ int D2`, there are `O ⊇ D2`, `ρ > 0` and a cutoff
-`χ` (all independent of `Φ`) such that every smooth `Φ` on `O` moving points by `< ρ` is `exp ∘ X`
-on `D1` for a *globally defined* smooth vector field `X = χ · v_Φ` supported in `O`,
-with `|X| ≤ d(p, Φ p)`. -/
 theorem exists_transfer_field_S15 {D1 D2 : Set M} (hD1 : IsCompact D1) (hD2 : IsCompact D2)
     (hD12 : D1 ⊆ interior D2) :
     ∃ O : Set M, IsOpen O ∧ D2 ⊆ O ∧ ∃ ρ : ℝ, 0 < ρ ∧ ∃ χ : M → ℝ,
@@ -165,15 +150,6 @@ theorem exists_transfer_field_S15 {D1 D2 : Set M} (hD1 : IsCompact D1) (hD2 : Is
     have : 0 ≤ tanLen_S15 g (v p) := Real.sqrt_nonneg _
     nlinarith [hχ0.2]
 
-
-/-- **H1 (transfer map and small isotopy), static part.**  Fix a metric `g` (complete, with its
-metric norm), a finite compact atlas `A`, and compact `D ⊆ D1 ⊆ int D2 ⊆ D2 ⊆ A.cover`
-(quantifier order: `A, D, D1, D2` first, then `ε, O, ρ`, then `Φ`).  Then for every smooth `Φ`
-on `O ⊇ D2` moving points by `< ρ` there is a global smooth vector field `X`, vanishing off `O`,
-with `exp ∘ X = Φ` on `D1` and `|X| ≤ d(p, Φ p)`; and if `X` is `C¹`-`ε`-small w.r.t. `A`, the
-isotopy `E_t = exp(t X)` extends over `D` to a compactly supported ambient isotopy `Ψ` of global
-diffeomorphisms `Ψ 0 t`, with `Ψ 0 0 = id`, `Ψ 0 1 = Φ` on `D`, `E_t(D)` within `d(x, Φ x)` of
-`x`, and `|∂_t E_t| ≤ d(x, Φ x)`. -/
 theorem transfer_isotopy_S15 (A : CkAtlas_S15 I M) {D D1 D2 : Set M} (hD : IsCompact D)
     (hD1 : IsCompact D1) (hD2 : IsCompact D2) (hDD1 : D ⊆ D1) (hD12 : D1 ⊆ interior D2)
     (hD2A : D2 ⊆ A.cover) :
@@ -216,4 +192,4 @@ theorem transfer_isotopy_S15 (A : CkAtlas_S15 I M) {D D1 D2 : Set M} (hD : IsCom
     exact mul_le_mul_of_nonneg_right (hlen x hx) (by linarith)
 
 end Complete
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

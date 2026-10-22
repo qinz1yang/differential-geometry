@@ -161,7 +161,6 @@ theorem intrinsicCore_min_regular
       (I := 𝓘(Real, E)) gExt hExt (pt : E) (u : E) at hnot
   exact hnot
 
-
 theorem intrinsicExt_minVec_mem
     (g : SmoothRiemannianMetric I M)
     (hEnorm : ∀ (x : M) (v : TangentSpace I x),

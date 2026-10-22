@@ -10,7 +10,7 @@ open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.CheegerGromovCompactness
 
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 variable {E F H H' N : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -169,7 +169,7 @@ theorem tendsto_riemannianEDistOf_map_zero_of_metricCPConvergenceOn
         ENNReal.ofReal 2 * riemannianEDistOf gInf p (z n) := by
     filter_upwards [hconv.eventually_quadratic_bounds hK (by norm_num : (0 : ℝ) < 3),
       hsource, hmetric, hsmall] with n hn hs hm hz'
-    apply PDE.RicciFlow.Perelman.KappaSolutions.edistOf_map_le_of_metric_upper_on_ball
+    apply DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.edistOf_map_le_of_metric_upper_on_ball
       gInf (h n) (F n) p (z n) hR (by norm_num) hs _ hz'
     intro x hx v
     rw [← hm x hx v]

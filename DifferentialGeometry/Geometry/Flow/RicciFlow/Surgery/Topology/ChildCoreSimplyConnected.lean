@@ -5,7 +5,7 @@ noncomputable section
 
 open Set
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 namespace TubeSystem
 
@@ -105,7 +105,7 @@ theorem tubeComponent_eq_of_mem_range (p : ConnectedComponents M) {a : T.Index}
 
 end TubeSystem
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end
 
@@ -113,7 +113,7 @@ noncomputable section
 
 open Set
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -156,13 +156,13 @@ theorem tubeComponent_eq_childParent_of_childCapBoundary (c : ConnectedComponent
 
 end SmoothCutCapTransition
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.SmoothCutCapTransition
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.SmoothCutCapTransition
 
 universe u
 
@@ -185,7 +185,7 @@ theorem parent_tubes_componentwiseSimplyConnected
     (E.trace.tubes.component (E.childParent c)).componentwiseSimplyConnected :=
   E.component_tubes_componentwiseSimplyConnected (E.childParent c)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.SmoothCutCapTransition
+end DifferentialGeometry.RicciFlow.Surgery.Topology.SmoothCutCapTransition
 
 end
 
@@ -194,7 +194,7 @@ noncomputable section
 open Set
 open scoped unitInterval
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 namespace TubeSystem
 
@@ -241,14 +241,14 @@ def puncturedCoreComponentIntoParent (c : ConnectedComponents Q.Carrier) :
 
 end SmoothCutCapTransition
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end
 
 noncomputable section
 open Set
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 namespace SmoothCutCapTransition
 variable {P Q D N : OrientedThreeStage.{u}} (E : SmoothCutCapTransition P Q D N)
@@ -318,13 +318,13 @@ theorem simplyConnectedSpace_puncturedCoreComponent_of_parent_componentwiseSimpl
   exact (E.puncturedCoreComponentHomeomorphParentComponent c x).toHomotopyEquiv.simplyConnectedSpace
 
 end SmoothCutCapTransition
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.SmoothCutCapTransition
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.SmoothCutCapTransition
 
 universe u
 
@@ -344,6 +344,6 @@ theorem simplyConnectedSpace_childCore_of_parent_simplyConnected
   E.simplyConnectedSpace_childCore_of_puncturedCoreComponent c
     (E.simplyConnectedSpace_puncturedCoreComponent_of_parent_simplyConnected c)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.SmoothCutCapTransition
+end DifferentialGeometry.RicciFlow.Surgery.Topology.SmoothCutCapTransition
 
 end

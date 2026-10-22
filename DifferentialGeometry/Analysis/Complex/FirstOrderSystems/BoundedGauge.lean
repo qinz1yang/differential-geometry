@@ -36,8 +36,6 @@ private theorem integrable_and_integral_realTestDbar_eq_zero
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [CompleteSpace V]
 
-/-- The gauge is selected once from the same bounded measurable coefficient. Its literal
-ambient representative agrees at every disk point and satisfies the weak equation there. -/
 theorem bounded_measurable_unit_gauge_with_weak_equation
     (a : ℂ) (R : ℝ) (hR : 0 < R)
     (A : closedBall a R → V →L[ℂ] V)

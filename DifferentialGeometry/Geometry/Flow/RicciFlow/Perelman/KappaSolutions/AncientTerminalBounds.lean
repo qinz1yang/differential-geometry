@@ -4,7 +4,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Nonn
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Filter Set MeasureTheory
 open DifferentialGeometry.Geometry
@@ -113,6 +113,6 @@ theorem ancientKappa_regularSlabBound_finrank {kappa : ℝ}
   obtain ⟨K, hK⟩ := ancientKappa_rmNormSqBounded_finrank (I := I) F hF
   exact ⟨K, fun t ht z => hK t (D.regular_subset (hslab ht)) z⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

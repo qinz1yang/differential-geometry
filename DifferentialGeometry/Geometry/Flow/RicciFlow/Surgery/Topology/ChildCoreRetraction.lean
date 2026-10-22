@@ -10,7 +10,7 @@ noncomputable section
 open Set Topology Manifold
 open scoped Manifold ContDiff ContinuousMap unitInterval
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 namespace TubeSystem
 
@@ -218,4 +218,4 @@ theorem exists_tubeSystem_nonemptyIndex_not_simplyConnectedSpace_puncturedCore :
   ⟨TubeDomain, inferInstance, productNeckTubeSystem, ⟨⟨PUnit.unit⟩,
     fun _ => not_pathConnectedSpace_productNeckTubeSystem inferInstance⟩⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

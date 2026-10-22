@@ -10,7 +10,7 @@ noncomputable section
 open Set Function
 open scoped ContDiff Manifold BigOperators
 
-namespace DifferentialGeometry.PDE.DeTurck.DeTurckLinearization
+namespace DifferentialGeometry.RicciFlow.DeTurck.DeTurckLinearization
 
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.DivergenceTheorem
@@ -115,4 +115,4 @@ lemma chartDeTurckRicciRHS_joint_contDiffAt {S : Set ℝ}
   exact (contDiffAt_const.mul (chartRicciTensor_joint_contDiffAt (I := I) gfam α hG i k hs hy)).add
     (chartLieDeTurckComp_joint_contDiffAt (I := I) gfam α hG g_bg i k hs hy)
 
-end DifferentialGeometry.PDE.DeTurck.DeTurckLinearization
+end DifferentialGeometry.RicciFlow.DeTurck.DeTurckLinearization

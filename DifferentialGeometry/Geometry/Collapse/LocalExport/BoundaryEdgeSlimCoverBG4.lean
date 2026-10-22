@@ -1,23 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeSlimFunBG4
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleCornersInteriorConfigG6C
 
-/-!
-# BCF02 G4, group G5a: the slim cut, seen from the edge base (lane S-BCF02-G4)
-
-The removed slim part `int_{M₁} S` (with `S = X₃ ∩ f₃⁻¹(K₃ ∩ D₃)`, `K₃ = ⋃ arcs`) is, over the edge
-region `X₂`, exactly the preimage `f₃⁻¹(⋃ γ_j((0, 1)))` of the open arcs:
-
-* `exists_open_avoid_other_arcs_BG4`: a point of an arc has an open neighbourhood missing the other
-  arcs (finitely many disjoint compact arcs);
-* `mem_relInterior_of_arc_interior_BG4` (S1): a point `p ∈ M₁ ∩ X₃` with `f₃ p = γ_j t`,
-  `t ∈ (0, 1)`, lies in `int_{M₁} S` (the base points of `B₃` near `γ_j t` are arc points);
-* `not_arcEnd_of_mem_relInterior_BG4` (S2): a point of `int_{M₁} S` does not lie over an end of an
-  arc (the end of an arc is not interior in `B₃`; `Kc.faces_subset` on `∂M₁`, openness of `f₃` on
-  `int M₁`);
-* `exists_arc_interior_of_mem_relInterior_BG4` (S3): a point of `int_{M₁} S` lies over `γ_j t`,
-  `t ∈ (0, 1)`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -25,8 +8,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -56,7 +39,6 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
   (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-/-- **A point of an arc has an open neighbourhood missing the other arcs.** -/
 theorem exists_open_avoid_other_arcs_BG4 {Bs : BoundaryGaf02BasesV2 C.toChain}
     (Kc : BoundaryCompactSlimChoiceV2 Bs) (j : Fin Kc.arcCount) {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) :
     ∃ N : Set (BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)), IsOpen N ∧
@@ -72,7 +54,6 @@ theorem exists_open_avoid_other_arcs_BG4 {Bs : BoundaryGaf02BasesV2 C.toChain}
   · intro k hk
     refine Set.disjoint_left.mpr fun z hz hzk => hz (mem_iUnion.mpr ⟨⟨k, hk⟩, hzk⟩)
 
-/-- **(S1)** A point of `M₁ ∩ X₃` over an interior point of an arc lies in `int_{M₁} S`. -/
 theorem mem_relInterior_of_arc_interior_BG4 {Bs : BoundaryGaf02BasesV2 C.toChain}
     (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) (Kc : BoundaryCompactSlimChoiceV2 Bs)
     (j : Fin Kc.arcCount) {t : ℝ} (ht : t ∈ Ioo (0 : ℝ) 1) {p : W.Carrier}
@@ -99,7 +80,6 @@ theorem mem_relInterior_of_arc_interior_BG4 {Bs : BoundaryGaf02BasesV2 C.toChain
   have hK : C.toChain.stageMap 2 r ∈ Kc.K₃ := mem_iUnion.mpr ⟨j, harc _ ⟨hrB, hrV⟩⟩
   exact ⟨hrX, hK, ⟨r, ⟨hrM, hrX⟩, rfl⟩⟩
 
-/-- **(S2)** A point of `int_{M₁} S` does not lie over an end of an arc. -/
 theorem not_arcEnd_of_mem_relInterior_BG4 {Bs : BoundaryGaf02BasesV2 C.toChain}
     (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) (Kc : BoundaryCompactSlimChoiceV2 Bs)
     {p : W.Carrier} (hpX : p ∈ Bs.source 2) (hpM : p ∈ C.toChain.M₁_BIFc)
@@ -110,7 +90,6 @@ theorem not_arcEnd_of_mem_relInterior_BG4 {Bs : BoundaryGaf02BasesV2 C.toChain}
     rcases he with rfl | rfl
     · exact ⟨le_rfl, zero_le_one⟩
     · exact ⟨zero_le_one, le_rfl⟩
-  -- a neighbourhood of `f₃ p` in `B₃` inside `K₃`
   obtain ⟨N', hN', hyN', hN'K⟩ : ∃ N' : Set (BoundaryAmbient_BIF S.IntTag_BAUGA
       (Fin S.packet.cusp.count)), IsOpen N' ∧ C.toChain.stageMap 2 p ∈ N' ∧
       ∀ z ∈ N' ∩ Bs.base 2, z ∈ Kc.K₃ := by
@@ -138,7 +117,6 @@ theorem not_arcEnd_of_mem_relInterior_BG4 {Bs : BoundaryGaf02BasesV2 C.toChain}
     exact hzoff hk
   · exact Set.disjoint_left.mp (hdisj'' k hkj) hzN.2 hk
 
-/-- **(S3)** A point of `int_{M₁} S` lies over an interior point of an arc. -/
 theorem exists_arc_interior_of_mem_relInterior_BG4 {Bs : BoundaryGaf02BasesV2 C.toChain}
     (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) (Kc : BoundaryCompactSlimChoiceV2 Bs)
     {p : W.Carrier} (hpX : p ∈ Bs.source 2) (hpM : p ∈ C.toChain.M₁_BIFc)

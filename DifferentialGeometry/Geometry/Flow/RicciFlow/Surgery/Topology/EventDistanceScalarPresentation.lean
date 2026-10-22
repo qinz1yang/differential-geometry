@@ -8,12 +8,10 @@ open Set Manifold
 open DifferentialGeometry DifferentialGeometry.Geometry
 open scoped Manifold ContDiff NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- Transport scalar data after identifying the actual terminal open and old
-point domains. The same output function is retained by equality elimination. -/
 private theorem scalar_data_transport
     {P Q : OrientedThreeStage.{u}} {α : Type u} [TopologicalSpace α]
     {U V : TopologicalSpace.Opens P.Carrier} (hU : U = V)
@@ -40,8 +38,6 @@ private theorem scalar_data_transport
   cases eq_of_heq ho
   exact h
 
-/-- Vary finite truncations to recover the actual original terminal distance,
-including infinite distances and disconnected terminal components. -/
 theorem MetricCutCapEvent.HasUniformDistanceScalar.oldTerminal_edist_le
     {P Q : OrientedThreeStage.{u}} {a s : ℝ} {C : ℝ≥0}
     {E : MetricCutCapEvent P Q a s} (h : E.HasUniformDistanceScalar C)
@@ -74,8 +70,6 @@ theorem MetricCutCapEvent.HasUniformDistanceScalar.oldTerminal_edist_le
         ENNReal.coe_lt_coe.mpr (lt_add_of_pos_right _ zero_lt_one)
   exact (not_lt_of_ge (hmin N)) (lt_min hBd hBN)
 
-/-- The actual presentation identifies both metrics and both retained point
-maps. Transport preserves the same constant, truncation and scalar function. -/
 theorem MetricCutCapEvent.SamePresentation.hasUniformDistanceScalar
     {P Q P' Q' : OrientedThreeStage.{u}} {a s a' s' : ℝ} {C : ℝ≥0}
     {E : MetricCutCapEvent P Q a s} {F : MetricCutCapEvent P' Q' a' s'}
@@ -94,4 +88,4 @@ theorem MetricCutCapEvent.SamePresentation.hasUniformDistanceScalar
     (eq_of_heq R.old_heq) R.terminalMetric_heq (eq_of_heq R.outputMetric_heq)
     R.oldTerminal_heq R.oldOutput_heq h
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

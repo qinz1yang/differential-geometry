@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Uniform.Curvature.Supremum
-
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Curvature.PerturbationOperatorBounds
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.CovariantDerivativeQuadraticBounds
 
@@ -15,7 +14,7 @@ open scoped Manifold Topology ContDiff BigOperators
 open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Integral.Connection
 open DifferentialGeometry.Analysis.Laplacian
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 open DifferentialGeometry.Analysis.Elliptic
@@ -24,7 +23,6 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
 
 namespace DifferentialGeometry
-namespace PDE
 namespace RicciFlow
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -35,7 +33,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [T2Space M] [SigmaCompactSpace M]
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
-
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 private lemma gBase_le_scaled (gBase g₀ : SmoothRiemannianMetric I M) {Λ : ℝ} (hΛ : 1 ≤ Λ)
@@ -103,15 +100,15 @@ theorem connectionDifferenceSup_le
     (hjet1 : MetricCovDerivOrderBoundOn Set.univ 1 g₀ gBase Λ) :
     ∀ (x : M) (v w : TangentSpace I x),
       Real.sqrt (gBase.inner x
-          (DifferentialGeometry.PDE.DeTurck.connectionDifference (I := I) g₀ gBase x v w)
-          (DifferentialGeometry.PDE.DeTurck.connectionDifference (I := I) g₀ gBase x v w)) ≤
+          (DifferentialGeometry.RicciFlow.DeTurck.connectionDifference (I := I) g₀ gBase x v w)
+          (DifferentialGeometry.RicciFlow.DeTurck.connectionDifference (I := I) g₀ gBase x v w)) ≤
         connectionDifferenceZeroC Λ * Real.sqrt (gBase.inner x v v) *
           Real.sqrt (gBase.inner x w w) := by
   have hEq : MetricUniformEquivalentOn (I := I) Set.univ gBase g₀ Λ :=
     ⟨hΛ, fun x _ => hcomp x⟩
   intro x v w
   have h := connectionDifference_gJet_le (I := I) hEq hjet1 (Set.mem_univ x) w v
-  unfold DifferentialGeometry.PDE.DeTurck.connectionDifference
+  unfold DifferentialGeometry.RicciFlow.DeTurck.connectionDifference
     DifferentialGeometry.Geometry.Connection.LeviCivita
   simpa [connectionDifferenceZeroC, mul_assoc, mul_left_comm, mul_comm] using h
 
@@ -127,8 +124,8 @@ theorem uniformConnectionDifferenceSup
     ∃ C : ℝ, 0 ≤ C ∧
       ∀ (x : M) (v w : TangentSpace I x),
         Real.sqrt (gBase.inner x
-            (DifferentialGeometry.PDE.DeTurck.connectionDifference (I := I) g₀ gBase x v w)
-            (DifferentialGeometry.PDE.DeTurck.connectionDifference (I := I) g₀ gBase x v w)) ≤
+            (DifferentialGeometry.RicciFlow.DeTurck.connectionDifference (I := I) g₀ gBase x v w)
+            (DifferentialGeometry.RicciFlow.DeTurck.connectionDifference (I := I) g₀ gBase x v w)) ≤
           C * Real.sqrt (gBase.inner x v v) * Real.sqrt (gBase.inner x w w) := by
   refine ⟨connectionDifferenceZeroC Λ, ?_, ?_⟩
   · dsimp [connectionDifferenceZeroC]
@@ -198,11 +195,9 @@ theorem uniformCovConnectionDifferenceSup
   · exact covConnectionDifference_le (I := I) (M := M) gBase g₀
       hΛ hcomp hjet1 hjet2
 
-
 noncomputable def ricciZeroC (Λ Kb : ℝ) : ℝ :=
   (Module.finrank ℝ E : ℝ) *
     (Λ ^ 2 * (riemannDiffC Λ Λ Λ + Real.sqrt Kb))
-
 
 omit [CompactSpace M] [I.Boundaryless] [SigmaCompactSpace M] in
 theorem ricciBilin_of
@@ -296,7 +291,6 @@ theorem ricciBilin_of
       dsimp [ricciZeroC, F]
       ring
 
-
 theorem uniformRicBilin
     (gBase g₀ : SmoothRiemannianMetric I M) {Λ : ℝ} (hΛ : 1 ≤ Λ)
     (hcomp : ∀ (x : M) (v : TangentSpace I x),
@@ -321,7 +315,6 @@ theorem uniformRicBilin
       hKb0 hKb hcomp hjet1 hjet2
 
 end RicciFlow
-end PDE
 end DifferentialGeometry
 
 end

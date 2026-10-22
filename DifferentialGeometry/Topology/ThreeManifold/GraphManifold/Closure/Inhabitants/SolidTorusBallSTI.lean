@@ -1,27 +1,17 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.SolidTorusBallChartSTI
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.SolidTorusBallChartSTI
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0Base
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySphereCutCapped
-
-/-!
-# S-SOLIDTORUS (suffix `_STI`), part 2: the cap ball piece in the solid torus carrier
-
-The ball zero core `B = {Re z₂ ≥ 4/5}` of the solid torus `X135Radial.carrier` as the image of the
-closed unit cell under the graph chart (radius `3/5`), with the global linear ratio
-`4/5 - Re z₂`.
--/
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold.Assembly.FC39P0.SolidTorusSTI
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.SolidTorusSTI
 
-/-- The carrier of the instance: the solid torus of the X135 inhabitant. -/
 abbrev Wc : CompactCarrier.{0} := X135Radial.carrier
 
 local instance carrierCharts_BallSTI : ChartedSpace (EuclideanHalfSpace 3) Wc.Carrier := by
@@ -41,13 +31,10 @@ local instance ballSmooth_STI : IsManifold (𝓡∂ 3) ∞ (ClosedCell 3) :=
 local instance ballConnected_STI : ConnectedSpace (ClosedCell 3) :=
   closedCell_three_connectedSpace
 
-/-- The cap parameter `κ = 4/5`: the ball is `{Re z₂ ≥ κ}`. -/
 def capLevel_STI : ℝ := 4 / 5
 
-/-- The chart radius `3/5 = √(1 - κ²)` of the cap. -/
 def capRadius_STI : ℝ := 3 / 5
 
-/-- The cap map into `S³`: the closed cell under the graph chart. -/
 def capS_STI (x : ClosedCell 3) : SphereCarrier.{0} :=
   DifferentialGeometry.Topology.Manifold.closedCellChartMap graphChart_STI 0 capRadius_STI x
 
@@ -110,10 +97,6 @@ theorem cliffordHeight_capS_lt_STI (x : ClosedCell 3) : cliffordHeight (capS_STI
     nlinarith [norm_nonneg (capRadius_STI • x.val)]
   nlinarith
 
-
-/-! ## The ball piece in the solid torus -/
-
-/-- The cap map into the solid torus carrier. -/
 def capW_STI (x : ClosedCell 3) : Wc.Carrier :=
   ⟨capS_STI x, (cliffordHeight_capS_lt_STI x).le⟩
 
@@ -153,7 +136,6 @@ theorem mfderiv_capW_bijective_STI (x : ClosedCell 3) :
     exact Function.Injective.of_comp h2
   exact ⟨hinj, LinearMap.injective_iff_surjective.mp hinj⟩
 
-/-- **The ball piece** of the solid torus instance. -/
 def capPiece_STI : PieceEmbedding Wc where
   Piece := ClosedCell 3
   map := capW_STI
@@ -161,13 +143,8 @@ def capPiece_STI : PieceEmbedding Wc where
   mfderiv_bijective := mfderiv_capW_bijective_STI
   injective := injective_capW_STI
 
-
-/-! ## The ratio `κ - Re z₂` -/
-
-/-- The global ratio of the ball on `S³`: `κ - Re z₂`. -/
 def ratioS_STI (q : SphereCarrier.{0}) : ℝ := capLevel_STI - (sphereSecond q).re
 
-/-- The global ratio of the ball: `κ - Re z₂`. -/
 def ratioBall_STI (p : Wc.Carrier) : ℝ := ratioS_STI p.val
 
 theorem contMDiff_ratioS_STI : ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ ratioS_STI :=
@@ -176,7 +153,6 @@ theorem contMDiff_ratioS_STI : ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ ratioS_STI 
 theorem contMDiff_ratioBall_STI : ContMDiff (𝓡∂ 3) 𝓘(ℝ, ℝ) ∞ ratioBall_STI :=
   contMDiff_ratioS_STI.comp contMDiff_solidTorus_val
 
-/-- The ratio has nonzero differential at the chart image of a nonzero point of the open ball. -/
 theorem mfderiv_ratioS_ne_zero_chart_STI (v₀ : EuclideanSpace ℝ (Fin 3))
     (hv₀src : v₀ ∈ graphChart_STI.source) (hv₀ne : v₀ ≠ 0) :
     mfderiv (𝓡 3) 𝓘(ℝ, ℝ) ratioS_STI (graphChart_STI v₀) ≠ 0 := by
@@ -213,7 +189,6 @@ theorem mfderiv_ratioS_ne_zero_chart_STI (v₀ : EuclideanSpace ℝ (Fin 3))
   have h1 : 0 < (1 / (2 * √(1 - ‖v₀‖ ^ 2))) * (2 * ‖v₀‖ ^ 2) := by positivity
   linarith
 
-/-- The ratio has nonzero differential on the open hemisphere away from the pole `(0, 1)`. -/
 theorem mfderiv_ratioS_ne_zero_STI (p : SphereCarrier.{0}) (hp : 0 < (sphereSecond p).re)
     (hp1 : (sphereSecond p).re < 1) :
     mfderiv (𝓡 3) 𝓘(ℝ, ℝ) ratioS_STI p ≠ 0 := by
@@ -237,7 +212,6 @@ theorem ratioBall_le_zero_iff_STI {p : Wc.Carrier} :
     ratioBall_STI p ≤ 0 ↔ 4 / 5 ≤ (sphereSecond p.val).re := by
   rw [ratioBall_STI, ratioS_STI, capLevel_STI, sub_nonpos]
 
-/-- Points of the solid torus with `Re z₂ ≥ 4/5` are strictly interior. -/
 theorem cliffordHeight_lt_of_ratio_STI {p : Wc.Carrier} (h : 4 / 5 ≤ (sphereSecond p.val).re) :
     cliffordHeight p.val < 0 := by
   have h1 := norm_sphereSecond_sq_eq p.val
@@ -268,9 +242,6 @@ theorem ratioBall_regular_STI (p : Wc.Carrier) (hp : ratioBall_STI p = 0) :
     DFunLike.congr_fun hc u
   rw [hu] at h1
   exact h1
-
-
-/-! ## Range and boundary of the ball piece -/
 
 private lemma cap_inverse_scale_bound_STI {a b : ℝ}
     (hb : 4 / 5 ≤ b) (hab : a ^ 2 = 1 - b ^ 2) :
@@ -346,10 +317,6 @@ theorem pieceBoundary_capPiece_STI :
     have h0 : 0 ≤ ‖x.val‖ := norm_nonneg _
     nlinarith
 
-
-/-! ## The zero domains of the instance -/
-
-/-- The open set `{height < 0}` (the interior of the solid torus). -/
 def ballNear_STI : TopologicalSpace.Opens Wc.Carrier :=
   ⟨{p | X135Radial.height p < 0}, isOpen_lt X135Radial.height_continuous continuous_const⟩
 
@@ -357,7 +324,6 @@ theorem ballNear_interior_STI : (ballNear_STI : Set Wc.Carrier) ⊆ Wc.interior 
   intro p hp
   exact (solidTorus_isInteriorPoint_iff p).mpr hp
 
-/-- **The zero domains of the solid torus instance**: exactly one ball, the cap `Re z₂ ≥ 4/5`. -/
 def ballZeroDomains_STI : ZeroDomains Wc where
   count := 1
   piece _ := capPiece_STI
@@ -373,8 +339,6 @@ def ballZeroDomains_STI : ZeroDomains Wc where
   range_eq _ := range_capPiece_STI
   model _ := Sum.inl (.ball (Diffeomorph.refl (𝓡∂ 3) (ClosedCell 3) ∞))
 
-
-/-- On the ball `Re z₂ ≥ 4/5` the height is below `-1/4`. -/
 theorem height_lt_of_ratio_STI {p : Wc.Carrier} (h : 4 / 5 ≤ (sphereSecond p.val).re) :
     X135Radial.height p < -(1 / 4 : ℝ) := by
   have h1 := norm_sphereSecond_sq_eq p.val
@@ -384,8 +348,6 @@ theorem height_lt_of_ratio_STI {p : Wc.Carrier} (h : 4 / 5 ≤ (sphereSecond p.v
   change cliffordHeight p.val < -(1 / 4 : ℝ)
   nlinarith
 
-/-- The ball is disjoint from the cusp core of the X135 radial instance (`height ≥ -1/4`): the
-`zero_cusp_disjoint` field of the junctions. -/
 theorem ball_cusp_disjoint_STI :
     Disjoint (range capPiece_STI.map) (range X135Radial.cuspPiece.map) := by
   rw [Set.disjoint_left]
@@ -398,4 +360,4 @@ theorem ball_cusp_disjoint_STI :
   have hc' : -(1 / 4 : ℝ) ≤ X135Radial.height p := hc
   linarith
 
-end GC.GraphManifold.Assembly.FC39P0.SolidTorusSTI
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.SolidTorusSTI

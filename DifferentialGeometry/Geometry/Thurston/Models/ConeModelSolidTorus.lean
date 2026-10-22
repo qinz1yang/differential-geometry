@@ -2,39 +2,13 @@ import DifferentialGeometry.Geometry.Thurston.Models.ConeModel
 import DifferentialGeometry.Geometry.Thurston.Transport
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 
-/-!
-# The fibred solid torus `V(p, q)` as the open solid torus `D̊² × S¹`
-
-For the screw group `ScrewGroup θ ℓ` of `ConeModel.lean` (`ℓ ≠ 0`), the map
-`untwist θ ℓ (z, t) = (e^{-iθt/ℓ} z, e^{2πit/ℓ}) : ℝ² × ℝ → ℂ × Circle` is invariant
-(`ScrewGroup.untwist_smul`) and its restriction to `|2π(t - t₀)/ℓ| < π` is a chart with smooth
-inverse built from a branch of `arg` (`ScrewGroup.untwistChart`). Composing with local inverses
-of the quotient map shows that the descended map is a local diffeomorphism; it is bijective, hence
-a diffeomorphism `ScrewGroup.untwistDiffeo : ScrewQuotient θ ℓ ≃ₘ ℂ × Circle`. With the radial
-diffeomorphism `discDiffeo : ℂ ≃ₘ D̊²`, `w ↦ w / √(1 + |w|²)`, this gives
-`solidTorusDiffeo p q : FibredSolidTorus p q ≃ₘ D̊² × Circle` (`θ = 2πq/p`, `ℓ = 1/p`); the
-untwisting preserves `|z|`, so the sub-cylinder `|z| < 1` corresponds to `|w| < 1`
-(`ScrewGroup.norm_untwist_fst`).
-
-Pulling back along it, `coneSolidTorusAtlas p q m` is a model atlas on `D̊² × Circle` for each
-`ConnectionModel`, and `coneSolidTorusGeometry` a complete geometric structure when
-`m.baseCurvature ≤ 0`.
-
-Fibres. The core `{0} × ℝ` maps onto `{0} × Circle` (`solidTorusDiffeo_core`) and closes up after
-length `1/p` (`mk_fibreShift_eq_mk_fibreShift_iff`); for `z ≠ 0` and `p, q` coprime the vertical
-line through `(z, t)` closes up exactly after length `1` (`mk_add_fibreShift_eq_mk_iff`), so the
-core is the exceptional fibre of multiplicity `p`. Conversely `{w} × Circle` is the image of the
-helix `s ↦ (e^{2πiqs/p} ρ⁻¹(w), s/p)` (`solidTorusDiffeo_symm_apply`), which meets the screw orbit
-of `(ρ⁻¹(w), 0)` at integer `s` (`screwHelix_int`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 open DifferentialGeometry
 open scoped Manifold ContDiff
 
-namespace GC.Geometry
+namespace DifferentialGeometry.Geometry
 
 attribute [local instance] finrank_real_complex_fact'
 
@@ -542,4 +516,4 @@ theorem coneSolidTorusGeometry_metric (m : ConnectionModel) (hm : m.baseCurvatur
 
 end SolidTorus
 
-end GC.Geometry
+end DifferentialGeometry.Geometry

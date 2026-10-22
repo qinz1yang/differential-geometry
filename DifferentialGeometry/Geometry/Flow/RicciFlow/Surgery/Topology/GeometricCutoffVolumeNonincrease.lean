@@ -1,7 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventRetainedVolume
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoffCollapseBands
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StaticCapDistance
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.LipschitzImage
+import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.LipschitzImagePortC11X
 import DifferentialGeometry.Geometry.Metric.DistancePullback
 import DifferentialGeometry.Geometry.Metric.Completeness
 import Mathlib.MeasureTheory.Measure.Continuity
@@ -15,7 +15,7 @@ open DifferentialGeometry DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Measure DifferentialGeometry.Geometry.Metric
 open scoped Manifold ContDiff ENNReal Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.GeometricCutoffRecord
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord
 
 universe u
 
@@ -225,8 +225,6 @@ private theorem source_volume_budget :
       G.oldTerminal_subset_collapseBandHull
       (iUnion_subset fun b => G.negativeCollapseBand_subset_collapseBandHull b))
 
-/-- The original output volume is bounded by the volume of the original compact
-terminal hull of the retained region and collapse bands. -/
 theorem volume_le_collapseBandHull :
     riemannianVolumeMeasure ThreeModel (H.stage i.succ).Carrier
         (H.event i).outputMetric univ ≤
@@ -253,4 +251,4 @@ theorem volume_le_collapseBandHull :
       add_le_add (le_refl _) (ENNReal.tsum_le_tsum fun b => G.negativeCollapseImage_volume_le b)
     _ ≤ _ := G.source_volume_budget
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.GeometricCutoffRecord
+end DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord

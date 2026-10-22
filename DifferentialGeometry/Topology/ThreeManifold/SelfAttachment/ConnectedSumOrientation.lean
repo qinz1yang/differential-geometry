@@ -31,7 +31,6 @@ variable {M : ConnectedClosedOrientedManifold.{u} 3} {N : ConnectedClosedOriente
     ∃ hx : e.chart x ∈ (c.chart '' Metric.ball 0 1 ∪ d.chart '' Metric.ball 0 1)ᶜ,
       e'.chart x = SelfAttachment.coreInclusion c.toBallChart d.toBallChart hcd b.val.toHomeomorph ⟨e.chart x, hx⟩)
 
-
 local instance sourceCharts : ChartedSpace E3 (ConnectedSumQuotient m.toBallChart e.toBallChart a.val.toHomeomorph) :=
   (smoothConnectedSum M N m e a).charts
 

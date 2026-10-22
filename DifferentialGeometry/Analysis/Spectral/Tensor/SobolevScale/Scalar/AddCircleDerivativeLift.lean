@@ -201,7 +201,6 @@ theorem exists_timeL2_tensorHsInclusion_eq_of_parameterDerivative_lift
     exact ht i
   exact tensorHsInclusion_parameterDerivativeReconstruction g n (u t i) (v t i) hi
 
-
 theorem exists_continuousOn_tensorHsInclusion_eq_of_parameterDerivative_lift
     {X ι : Type*} [TopologicalSpace X] [Finite ι]
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (n : ℕ)
@@ -238,7 +237,6 @@ theorem exists_continuousOn_tensorHsInclusion_eq_of_parameterDerivative_lift
     rw [← tensorHsInclusion_trans_apply]
     exact h x hx i
   exact tensorHsInclusion_parameterDerivativeReconstruction g n (u x i) (v x i) hi
-
 
 private def secondDerivativeHsPredecessor
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (n : ℕ) :

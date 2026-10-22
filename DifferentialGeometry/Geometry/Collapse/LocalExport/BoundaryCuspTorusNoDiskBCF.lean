@@ -2,19 +2,6 @@ import DifferentialGeometry.Topology.Surface.Recognition.TorusComponentNoDiskBCF
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryHorizontalFaceBCF
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceFibresV2b
 
-/-!
-# BCF03 `hdisk`: a cusp front off `X₃` meets no horizontal disk (lane S-BCF03b, G27)
-
-The input `hdisk` of `cuspDichotomy_BCF03` (G18) / `cuspDichotomy_of_registers_BCF` (G20), PROVED
-from the embedded face partition of the torus component `H_b` (FC40 `diskCount_eq_zero_of_torus`)
-and the smooth product `T² × [0, 1]` of BCG06:
-
-* `cuspFront_homeomorph_torus_BCF`: a cusp front is homeomorphic to `S¹ × S¹` (it is the image of
-  `T² × {1}` under the diffeomorphism `D` of `labelled_smooth_product`);
-* `cuspFront_disjoint_edgePiece_BCF`: for a front off `X₃`, given the partition of every component
-  of `∂M₂` (the first conjunct of the frozen G7) and `P_e ∩ R_c = V_e`, the front misses `P_e`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -22,8 +9,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -52,8 +39,6 @@ namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-/-- **A cusp front is homeomorphic to the torus** (the image of `T² × {1}` under the diffeomorphism
-`D : T² × [0, 1] ≃ C_b` of BCG06). -/
 theorem cuspFront_homeomorph_torus_BCF {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
     (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
@@ -92,9 +77,6 @@ theorem cuspFront_homeomorph_torus_BCF {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 
       exact hp'
   exact ⟨((hemb.isEmbedding.toHomeomorph).trans (Homeomorph.setCongr hrange)).symm⟩
 
-/-- **`hdisk`: a cusp front off `X₃` misses the edge piece** (PROVED from the partition of the torus
-component `H_b` by FC40). `hVe` is `P_e ∩ R_c = V_e` (BCF02) and `hpart` the first conjunct of the
-frozen G7 (the embedded face partition of every component of `∂M₂`). -/
 theorem cuspFront_disjoint_edgePiece_BCF {Bs : BoundaryGaf02BasesV2 C.toChain}
     (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) (Z : BoundaryActualZeroDomains_BIFc C.toChain Bs)
     {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)

@@ -2,27 +2,12 @@ import Mathlib.Analysis.Convex.Slope
 import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 import Mathlib.Topology.Order.Compact
 
-/-!
-# Local-to-global convexity on intervals of `ℝ`
-
-* `convexOn_Icc_union`: a function convex on `[a, c]` and on `[b, d]` with `b < c` (overlap with
-  nonempty interior) is convex on `[a, d]`.
-* `convexOn_of_locally`: a function convex near every point of a convex set `J ⊆ ℝ` (on `J`
-  intersected with a small closed interval) is convex on `J`.
-
-No continuity is assumed. Route: adjacent slopes (`convexOn_of_slope_mono_adjacent`) for the
-gluing; a Lebesgue number on `[x, z]` and induction over steps of half its length for the
-globalization.
--/
-
 set_option autoImplicit false
 
 open Set Metric
 
 namespace DifferentialGeometry.Analysis.Convex
 
-/-- Slopes along `x < p < y`: if the left slope is at most the right slope, the total slope lies
-between them. -/
 theorem slope_le_slope_and_slope_le_of_adjacent {f : ℝ → ℝ} {x p y : ℝ} (hxp : x < p)
     (hpy : p < y) (h : (f p - f x) / (p - x) ≤ (f y - f p) / (y - p)) :
     (f p - f x) / (p - x) ≤ (f y - f x) / (y - x) ∧
@@ -37,7 +22,6 @@ theorem slope_le_slope_and_slope_le_of_adjacent {f : ℝ → ℝ} {x p y : ℝ} 
   · rw [div_le_div_iff₀ h3 h2]
     linarith
 
-/-- **Gluing.** Convex on `[a, c]` and on `[b, d]` with `b < c` implies convex on `[a, d]`. -/
 theorem convexOn_Icc_union {f : ℝ → ℝ} {a b c d : ℝ} (hbc : b < c)
     (h₁ : ConvexOn ℝ (Icc a c) f) (h₂ : ConvexOn ℝ (Icc b d) f) : ConvexOn ℝ (Icc a d) f := by
   refine convexOn_of_slope_mono_adjacent (convex_Icc a d) ?_
@@ -49,7 +33,6 @@ theorem convexOn_Icc_union {f : ℝ → ℝ} {a b c d : ℝ} (hbc : b < c)
   · exact h₂.slope_mono_adjacent ⟨hbx, (hxy.trans hyz).le.trans hz.2⟩
       ⟨hbx.trans (hxy.trans hyz).le, hz.2⟩ hxy hyz
   push Not at hzc hbx
-  -- `x < b < p < q < c < z`
   set p : ℝ := (2 * b + c) / 3 with hp
   set q : ℝ := (b + 2 * c) / 3 with hq
   have hbp : b < p := by rw [hp]; linarith
@@ -64,7 +47,7 @@ theorem convexOn_Icc_union {f : ℝ → ℝ} {a b c d : ℝ} (hbc : b < c)
   have hzI₂ : z ∈ Icc b d := ⟨(hbp.trans (hpq.trans (hqc.trans hzc))).le, hz.2⟩
   have hxI₁ : x ∈ Icc a c := ⟨hx.1, (hbx.trans (hbp.trans (hpq.trans hqc))).le⟩
   rcases lt_or_ge y q with hyq | hqy
-  · -- `s(x,y) ≤ s(y,q) ≤ s(y,z)`
+  ·
     have hA := h₁.slope_mono_adjacent hxI₁ hqI₁ hxy hyq
     have hqz : q < z := hqc.trans hzc
     have hB : (f q - f y) / (q - y) ≤ (f z - f q) / (z - q) := by
@@ -78,7 +61,7 @@ theorem convexOn_Icc_union {f : ℝ → ℝ} {a b c d : ℝ} (hbc : b < c)
         have h2 := h₂.slope_mono_adjacent hpI₂ hzI₂ hpq hqz
         exact h1.trans h2
     exact hA.trans (slope_le_slope_and_slope_le_of_adjacent hyq hqz hB).1
-  · -- `s(x,y) ≤ s(p,y) ≤ s(y,z)`
+  ·
     have hpy : p < y := hpq.trans_le hqy
     have hxp : x < p := hbx.trans hbp
     have hA := h₂.slope_mono_adjacent hpI₂ hzI₂ hpy hyz
@@ -94,8 +77,6 @@ theorem convexOn_Icc_union {f : ℝ → ℝ} {a b c d : ℝ} (hbc : b < c)
         exact h1.trans h2
     exact (slope_le_slope_and_slope_le_of_adjacent hxp hpy hB).2.trans hA
 
-/-- Convex near every point of `[x, z]` (on windows of a uniform length) implies convex on
-`[x, z]`. -/
 theorem convexOn_Icc_of_forall_window {f : ℝ → ℝ} {x z η : ℝ} (hη : 0 < η)
     (hwin : ∀ u ∈ Icc x z, ConvexOn ℝ (Icc u (min z (u + η))) f) :
     ConvexOn ℝ (Icc x z) f := by
@@ -139,8 +120,6 @@ theorem convexOn_Icc_of_forall_window {f : ℝ → ℝ} {x z η : ℝ} (hη : 0 
   have hk' := key k
   rwa [min_eq_left hzk] at hk'
 
-/-- **Local-to-global convexity.** If `f` is convex on `J ∩ [t - ε, t + ε]` for some `ε > 0`
-around every point `t` of a convex set `J ⊆ ℝ`, then `f` is convex on `J`. -/
 theorem convexOn_of_locally {J : Set ℝ} (hJ : Convex ℝ J) {f : ℝ → ℝ}
     (hloc : ∀ t ∈ J, ∃ ε > 0, ConvexOn ℝ (J ∩ Icc (t - ε) (t + ε)) f) : ConvexOn ℝ J f := by
   choose ε hε hconv using hloc

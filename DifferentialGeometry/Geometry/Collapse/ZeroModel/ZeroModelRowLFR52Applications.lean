@@ -1,19 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.ZeroModel.ZeroModelRowLFR52
 
-/-!
-# Consumer of rows LFR51 + LFR52: LC77 excludes the trivial surface-line rows
-
-Lane LFR54-ROW, group G3. Frozen blueprint master207A, LFR54 proof (A:29547–29549): "LFR51
-classifies that bundle. LFR52 and LC77 exclude its two trivial surface-line bundles and identify the
-remaining four disk types."
-
-`lfr52_lc77_surface_soul_twisted`: for a surface soul (oriented total space, `K ≥ 0` base metric)
-whose total space is carried by `e` onto a proper metric space `N` with LC77's at-most-one-end
-property, LFR51's surface clause leaves only the two twisted rows: LFR52's two-ends clause rules out
-`S² × ℝ` and `T² × ℝ`. The conclusion is exactly Q0's shape (an antipodal or a Klein unit map), the
-input of the disc-core dichotomy `discCore_surface_soul_types_of_unit_map_dichotomy` (LPA02).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -39,15 +25,10 @@ variable {F : Type uF} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensi
   [FiberBundle F V] [VectorBundle ℝ F V] [ContMDiffVectorBundle ∞ F V (𝓡 2)]
   [IsContMDiffRiemannianBundle (𝓡 2) ∞ F V]
 
-/-- The round sphere `S² ⊆ ℝ³` is connected. -/
 theorem connectedSpace_sphereTwo : ConnectedSpace S2 :=
   isConnected_iff_connectedSpace.mp
     (isConnected_sphere (Module.one_lt_rank_of_one_lt_finrank (by simp)) 0 zero_le_one)
 
-/-- **LC77 + LFR52 exclude the trivial surface-line rows.** For a surface soul with an oriented
-total space and a `C^n` base metric of `K ≥ 0` (`n ≥ 2`), if `e` carries the total space onto a
-proper metric space in which, for every compact `K`, all unbounded components of `Kᶜ` coincide
-(LC77), then the unit sphere bundle carries an antipodal unit map or a Klein unit map. -/
 theorem lfr52_lc77_surface_soul_twisted [CompactSpace B] [ConnectedSpace B] [T2Space B]
     (hd : finrank ℝ (E2 × F) = 2 + 1)
     (oN : SmoothOrientation ((𝓡 2).prod 𝓘(ℝ, F)) (TotalSpace F V))

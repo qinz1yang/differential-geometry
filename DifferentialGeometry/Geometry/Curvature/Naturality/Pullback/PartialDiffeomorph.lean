@@ -84,7 +84,6 @@ theorem curvatureOperatorLowerBoundAt_of_partialDiffeomorph_restriction
 
 end DifferentialGeometry.CheegerGromovCompactness
 
-
 open Manifold
 
 namespace DifferentialGeometry.Geometry.Curvature

@@ -16,18 +16,14 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] (I : ModelWithCorners ℝ E H)
   {M : Type*} [MetricSpace M] [ChartedSpace H M]
 
-
 def shavingSequence (C : Set M) : ℕ → Set M
   | 0 => C
   | n + 1 => deepest I (shavingSequence C n)
 
-
 @[simp] theorem shavingSequence_zero (C : Set M) : shavingSequence I C 0 = C := rfl
-
 
 @[simp] theorem shavingSequence_succ (C : Set M) (n : ℕ) :
     shavingSequence I C (n + 1) = deepest I (shavingSequence I C n) := rfl
-
 
 theorem shavingSequence_deepest (C : Set M) (n : ℕ) :
     shavingSequence I (deepest I C) n = shavingSequence I C (n + 1) := by
@@ -35,20 +31,16 @@ theorem shavingSequence_deepest (C : Set M) (n : ℕ) :
   | zero => rfl
   | succ n ih => simp only [shavingSequence_succ, ih]
 
-
 theorem shavingSequence_succ_subset (C : Set M) (n : ℕ) :
     shavingSequence I C (n + 1) ⊆ shavingSequence I C n := deepest_subset
 
-
 theorem shavingSequence_antitone (C : Set M) : Antitone (shavingSequence I C) :=
   antitone_nat_of_succ_le (shavingSequence_succ_subset I C)
-
 
 theorem shavingSequence_subset (C : Set M) (n : ℕ) : shavingSequence I C n ⊆ C :=
   shavingSequence_antitone I C (Nat.zero_le n)
 
 variable {I}
-
 
 theorem deepest_eq_self_of_relBoundary_eq_empty {C : Set M}
     (hne : C.Nonempty) (hB : relBoundary I C = ∅) : deepest I C = C := by
@@ -67,7 +59,6 @@ theorem deepest_eq_self_of_relBoundary_eq_empty {C : Set M}
   ext x
   simp only [mem_deepest_iff, hmax, hB, Metric.infDist_empty, le_refl, and_true]
 
-
 theorem exists_shavingSequence_exit {C : Set M} {r : M} (hr : r ∈ C)
     {n : ℕ} (hn : r ∉ shavingSequence I C n) :
     ∃ k < n, r ∈ shavingSequence I C k ∧ r ∉ deepest I (shavingSequence I C k) := by
@@ -78,7 +69,6 @@ theorem exists_shavingSequence_exit {C : Set M} {r : M} (hr : r ∈ C)
     · exact ⟨n, Nat.lt_succ_self n, hmem, hn⟩
     · obtain ⟨k, hk, hkin, hkout⟩ := ih hmem
       exact ⟨k, hk.trans (Nat.lt_succ_self n), hkin, hkout⟩
-
 
 def shavingSuperlevel (C : Set M) (t : ℝ) : Set M :=
   {z ∈ C | t ≤ Metric.infDist z (relBoundary I C)}

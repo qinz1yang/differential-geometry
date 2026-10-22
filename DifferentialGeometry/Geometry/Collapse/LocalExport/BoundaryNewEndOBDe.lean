@@ -2,23 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCornerFactsOBD
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeFibreSatBG4
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainBasesSplit
 
-/-!
-# The new slim ends: fibre constancy, `hprim`, and the complete corner / rim facts (lane S-BD2e)
-
-Lane O-BD1 (by S-BD2e, suffix `_OBDe`), group G11g. The G10 exit of S-BD2d2 exposes the defining
-function of every NEW slim end as a function of the slim stage map: `endFn en = a ∘ f₃` on the whole
-carrier with `a` smooth on the ambient base space (`exists_arcEnds_OBDd`, the rel3 clause of the
-closed route). From this clause (hypothesis `hnew`, per end, supplied by the G10 theorem):
-
-* `residual_localConst_newEnd_OBDe`: `endFn` is constant on the circle fibres (`f₃ = π₃ E` and the
-  circle fibres lie in `E`-fibres);
-* `hprim_newEnd_OBDe`: the endpoint primitive with `b := a ∘ π₃ ∘ ι_edge` (`π₃ π₂ = π₃`: the slim
-  stage map factors through the edge stage map); smooth on the whole edge base, so the sign model
-  uses only `exists_hprim_of_descended_OBDe`;
-* `exists_cornerCutFacts_OBDe`: the whole `CornerCutFacts74 F G` (all labels);
-* `exists_rims_OBDe`: the whole `JunctionRimFacts74` (all labels).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -26,10 +9,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Analysis DifferentialGeometry.Topology GC.GraphManifold
-  GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -62,15 +45,12 @@ variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
   {dec : BoundaryActualDecompositionV2b C.toChain} {zc : BoundaryZeroCuspExit74b C.toChain dec}
   (P : BoundaryStageGeometry74b zc) (R : StageCutRows74 P.stageGeometry P.cut)
 
-/-- The slim stage map factors through the edge stage map: `f₃ = π₃ ∘ f₂`. -/
 theorem stageMap_two_eq_proj_OBDe (x : W.Carrier) :
     C.toChain.stageMap 2 x =
       (actualSlotsV2_BAUGD S).stageProj 2 (C.toChain.stageMap 1 x) :=
   ((stageProj_one_two_V2_BAUGD S (C.toChain.E x)).1).symm
 
 include C in
-/-- **The face function of a new slim end of the form `a ∘ f₃` is constant on the circle
-fibres.** -/
 theorem residual_localConst_newEnd_OBDe (en : R.slimPieces.NewEnd)
     (a : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) → ℝ)
     (ha : ∀ x, R.slimPieces.endFn en x = a (C.toChain.stageMap 2 x)) :
@@ -88,7 +68,6 @@ theorem residual_localConst_newEnd_OBDe (en : R.slimPieces.NewEnd)
   rw [hE]
 
 include C in
-/-- **The endpoint primitive `hprim` for a new-slim-end label**: the end function is `a ∘ f₃`. -/
 theorem hprim_newEnd_OBDe (geom : BoundaryGeometricExports74b C.toChain dec)
     (cov : CutCoverFacts74 P.stageGeometry P.cut)
     (hι : ContMDiff (𝓡 1) 𝓘(ℝ, BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)) ∞
@@ -137,8 +116,6 @@ theorem hprim_newEnd_OBDe (geom : BoundaryGeometricExports74b C.toChain dec)
       hdisk hNeq⟩
 
 include C in
-/-- **Local fibre constancy of the face function of EVERY residual face**, given the `rel3` clause
-of the slim exit for the new ends. -/
 theorem residual_localConst_all_OBDe
     (hnew : ∀ en : R.slimPieces.NewEnd,
       ∃ a : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) → ℝ, ContDiff ℝ ∞ a ∧
@@ -156,8 +133,6 @@ theorem residual_localConst_all_OBDe
     exact C.residual_localConst_newEnd_OBDe P R en a ha
 
 include C in
-/-- **The endpoint primitive `hprim` at EVERY endpoint**, given the `rel3` clause for the new
-ends. -/
 theorem hprim_all_OBDe (geom : BoundaryGeometricExports74b C.toChain dec)
     (cov : CutCoverFacts74 P.stageGeometry P.cut)
     (hι : ContMDiff (𝓡 1) 𝓘(ℝ, BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)) ∞
@@ -191,8 +166,6 @@ theorem hprim_all_OBDe (geom : BoundaryGeometricExports74b C.toChain dec)
     exact C.hprim_newEnd_OBDe P R geom cov hι F e en a ha haf hfn
 
 include C in
-/-- **The whole `JunctionRimFacts74`** of rows over the produced stages, from the face facts and the
-`rel3` clause of the slim exit for the new ends. -/
 theorem exists_rims_OBDe (geom : BoundaryGeometricExports74b C.toChain dec)
     (cov : CutCoverFacts74 P.stageGeometry P.cut)
     (hι : IsSmoothEmbedding (𝓡 1) 𝓘(ℝ, BoundaryAmbient_BIF S.IntTag_BAUGA
@@ -212,8 +185,6 @@ theorem exists_rims_OBDe (geom : BoundaryGeometricExports74b C.toChain dec)
     (C.hprim_all_OBDe P R geom cov hι.contMDiff hnew F)
 
 include C in
-/-- **`CornerCutFacts74`** of rows over the produced stages, from the face facts, the rim facts and
-the `rel3` clause of the slim exit for the new ends. -/
 theorem exists_cornerCutFacts_OBDe (geom : BoundaryGeometricExports74b C.toChain dec)
     (cov : CutCoverFacts74 P.stageGeometry P.cut)
     (hι : ContMDiff (𝓡 1) 𝓘(ℝ, BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)) ∞

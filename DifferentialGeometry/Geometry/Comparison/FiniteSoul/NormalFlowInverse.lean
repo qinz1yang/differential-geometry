@@ -1,25 +1,6 @@
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalFlowGradient
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalParamGlobal
 
-/-!
-# The inverse of a normal parametrization along the tube (lane CMS3-FLOW2, G2)
-
-LFR46's inner inverse `Φ⁻¹ = ι⁻¹ ∘ ψ` (A:28965–28970) for ANY smooth Riemannian vector bundle
-`V → B` with a `C^m` fibrewise linear isometry `ι` onto the normal vectors over the base map `b`
-(the hypotheses of `exists_finite_normalFlowMap`), plus the BASE inverse contract (`hbinv`, D1).
-
-* `inner_iota_eq_tube`: polarization, `g(ι(s, w), ι(s, w')) = ⟪w, w'⟫`.
-* `injective_iota_tube`: `ι` is injective when `b` is.
-* `trivGram_apply_tube`, `isInvertible_trivGram_tube`: the Gram operator of a trivialization in an
-  orthonormal basis of the model fibre, `T a = Σ_i ⟪e⁻¹ fᵢ, e⁻¹ a⟫ fᵢ`, invertible on the base set.
-* `contMDiffAt_of_iota_eq_tube`: a map `κ` into the total space with `ι ∘ κ = β` and base `σ` is
-  `C^m` where `β` and `σ` are: in a trivialization its fibre coordinate is `T(σ)⁻¹ c` with
-  `cᵢ = g(β, ι(σ, e⁻¹ fᵢ))`. No inverse function theorem.
-* `exists_normalTube_partialDiffeomorph`: the tube `Φ = exp ∘ ι` on `{|z| < ε}` is a
-  `C^(r−1)` partial diffeomorphism onto `{d_S < ε}` with inverse `ι⁻¹ ∘ ψ`, for the SAME tube
-  `(ε, ψ)` of S3-TUBE; `|z| = d_S (Φ z)`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -37,13 +18,11 @@ variable {EB : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB]
   {V : B → Type*} [TopologicalSpace (TotalSpace F V)] [∀ s, NormedAddCommGroup (V s)]
   [∀ s, InnerProductSpace ℝ (V s)] [FiberBundle F V] [VectorBundle ℝ F V]
 
-/-- The Gram operator of the trivialization `e` at `s` in the orthonormal basis `fb` of `F`. -/
 def trivGramTube (e : Trivialization F (TotalSpace.proj : TotalSpace F V → B))
     {k : ℕ} (fb : OrthonormalBasis (Fin k) ℝ F) (s : B) : F →L[ℝ] F :=
   ∑ i, ∑ j, ⟪e.symm s (fb i), e.symm s (fb j)⟫_ℝ • (innerSL ℝ (fb j)).smulRight (fb i)
 
 omit [FiniteDimensional ℝ F] [FiberBundle F V] [VectorBundle ℝ F V] in
-/-- `e.symm s` expanded in the basis. -/
 theorem symm_eq_sum_tube (e : Trivialization F (TotalSpace.proj : TotalSpace F V → B))
     [e.IsLinear ℝ] {k : ℕ} (fb : OrthonormalBasis (Fin k) ℝ F) {s : B} (hs : s ∈ e.baseSet)
     (a : F) : e.symm s a = ∑ j, ⟪fb j, a⟫_ℝ • e.symm s (fb j) := by
@@ -125,7 +104,6 @@ omit [FiniteDimensional ℝ E] [I.Boundaryless] [RiemannianBundle (fun x : M => 
   [ContMDiffVectorBundle ∞ F V 𝓘(ℝ, EB)] [IsContMDiffRiemannianBundle 𝓘(ℝ, EB) ∞ F V]
   [TopologicalSpace B] [NormedAddCommGroup F] [InnerProductSpace ℝ F]
   [TopologicalSpace (TotalSpace F V)] in
-/-- **Polarization**: `ι` is fibrewise isometric for the inner products. -/
 theorem inner_iota_eq_tube {n : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _))
     (ι : TotalSpace F V → TangentBundle I M) (b : B → M) (hιb : ∀ z, (ι z).proj = b z.proj)
@@ -160,7 +138,6 @@ omit [FiniteDimensional ℝ E] [I.Boundaryless] [RiemannianBundle (fun x : M => 
   [ContMDiffVectorBundle ∞ F V 𝓘(ℝ, EB)] [IsContMDiffRiemannianBundle 𝓘(ℝ, EB) ∞ F V]
   [TopologicalSpace B] [NormedAddCommGroup F] [InnerProductSpace ℝ F]
   [TopologicalSpace (TotalSpace F V)] in
-/-- **`ι` is injective** when the base map is. -/
 theorem injective_iota_tube {n : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _))
     (ι : TotalSpace F V → TangentBundle I M) {b : B → M} (hbinj : Injective b)
@@ -186,8 +163,6 @@ theorem injective_iota_tube {n : ℕ∞ω}
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M] [FiniteDimensional ℝ EB]
   [IsManifold 𝓘(ℝ, EB) ∞ B] in
-/-- **Smoothness of a lift through `ι`.** A map `κ` into the total space with `ι ∘ κ = β` and base
-`σ` near `x₀` is `C^m` at `x₀` when `β` and `σ` are. -/
 theorem contMDiffAt_of_iota_eq_tube {n m : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) (hmn : m ≤ n)
     (hm : m ≤ ((⊤ : ℕ∞) : ℕ∞ω))
@@ -209,7 +184,6 @@ theorem contMDiffAt_of_iota_eq_tube {n m : ℕ∞ω}
     (e.open_baseSet.mem_nhds (mem_baseSet_trivializationAt F V (σ x₀)))
   set fb := stdOrthonormalBasis ℝ F with hfb
   have hs₀ : σ x₀ ∈ e.baseSet := mem_baseSet_trivializationAt F V (σ x₀)
-  -- the frame sections, smooth on the base set
   have hsecB : ∀ v : F, ContMDiffAt 𝓘(ℝ, EB) (𝓘(ℝ, EB).prod 𝓘(ℝ, F)) ∞
       (fun s => (⟨s, e.symm s v⟩ : TotalSpace F V)) (σ x₀) := by
     intro v
@@ -221,7 +195,6 @@ theorem contMDiffAt_of_iota_eq_tube {n m : ℕ∞ω}
   have hsec : ∀ v : F, ContMDiffAt I (𝓘(ℝ, EB).prod 𝓘(ℝ, F)) m
       (fun x => (⟨σ x, e.symm (σ x) v⟩ : TotalSpace F V)) x₀ := fun v =>
     ((hsecB v).of_le hm).comp x₀ hσ
-  -- the Gram operator on the base, then along `σ`
   have hKB : ∀ i j, ContMDiffAt 𝓘(ℝ, EB) 𝓘(ℝ, ℝ) ∞
       (fun s => ⟪e.symm s (fb i), e.symm s (fb j)⟫_ℝ) (σ x₀) := fun i j =>
     (hsecB (fb i)).inner_bundle (hsecB (fb j))
@@ -236,7 +209,6 @@ theorem contMDiffAt_of_iota_eq_tube {n m : ℕ∞ω}
       (fun x => (trivGramTube e fb (σ x)).inverse) x₀ :=
     ContDiffAt.comp_contMDiffAt (f := fun x => trivGramTube e fb (σ x))
       hTinv.contDiffAt_map_inverse hT
-  -- the pairing coefficients
   have hβb : ∀ᶠ x in 𝓝 x₀, (β x).proj = b (σ x) := hκ.mono fun x hx => by
     rw [← hx.1, hιb, hx.2]
   have hc : ContMDiffAt I 𝓘(ℝ, F) m (fun x => ∑ i, g.inner (β x).proj (β x).snd
@@ -250,7 +222,6 @@ theorem contMDiffAt_of_iota_eq_tube {n m : ℕ∞ω}
     exact (contMDiffAt_inner_along g hmn (β := fun x => (β x).proj) (v := fun x => (β x).snd)
       (w := fun x => (ι ⟨σ x, e.symm (σ x) (fb i)⟩).snd) hβ hw).smul
         (contMDiffAt_const (c := fb i))
-  -- the fibre coordinate
   apply (hinv.clm_apply hc).congr_of_eventuallyEq
   filter_upwards [hκ, hbase] with x hx hxb
   obtain ⟨hιx, hpx⟩ := hx
@@ -276,10 +247,6 @@ theorem contMDiffAt_of_iota_eq_tube {n m : ℕ∞ω}
   rw [← hTa, (isInvertible_trivGram_tube e fb hxb).inverse_apply_self]
 
 omit [FiniteDimensional ℝ EB] [IsManifold 𝓘(ℝ, EB) ∞ B] in
-/-- **The tube as a partial diffeomorphism of the bundle** (`2 ≤ r`): for the SAME tube `(ε, ψ)`
-of S3-TUBE and a normal parametrization `ι` over a base map with the BASE inverse contract,
-`Φ = exp ∘ ι` maps `{|z| < ε}` onto `{d_S < ε}`, `C^(r−1)` both ways, with inverse `ι⁻¹ ∘ ψ`, and
-`|z| = d_S (Φ z)`. -/
 theorem exists_normalTube_partialDiffeomorph
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)

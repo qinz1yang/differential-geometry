@@ -2,22 +2,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6KSWShortWind
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SliceLateCgP6S3
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6ShallowContractC11SH
 
-/-!
-# K-SW 喂 SHALLOW 合同 T1（O-CH11-KSW G1 consumer，后缀 `_C11KS`）
-
-`P6SliceLateCgP6S3` 的核心形 / 条件形两定理的副本（`hsliceR_lateHI_core_P6S3`、
-`hsliceRC_lateHI_of_slice_data_P6S3`），改动只有三处：
-1. 单切片二分 `slice_dichotomy_late_Cg_window_P6LS3` 换成 binder `hK : KSW_C11KS θ₀`（短窗 K-SW）；
-2. 存在量窗口深度 `Bw` 换成固定 `θ₀`：核心形输出 `∃ QB Dcap D₂ Rad`（不再输出 `Bw`），
-   U 侧供给 `hUVC` **只需对固定短窗 `[v − θ₀/R(v, w), v]` 成立**（原版须对任意 `B` 成立，即 SHALLOW 设计
-   §2.3 所说的深窗 / hscalU 型义务）；`T₀` 门槛用 `hT₀ (θ₀ − σ₁)`；
-3. 条件形的结论写成 SHALLOW 的 T1 `ObservedHistory.ShallowSliceRC_C11SH η₃ Lc Kh σ y R`（定义展开即
-   原结论逐字）；再经 `shallowBcadC_of_sliceRC_C11SH`（P6L3）⇒ T0 ⇒ driver。
-其余 binder / 证明逐字。非循环（D-19）：`hUVC` 是显式前提（U 侧：witness / 梯度 / 区域 κ 于短窗），本文件
-不经 hscalU / hclosG / M4 `hclosC` / CanonicalLateCore / hspine；`hUVC` 的短窗生产是 SHALLOW I1 第二层 /
-I3 的义务（不在本文件）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -25,17 +9,15 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
-/-- **短窗核心形（任意 filter，`_C11KS`）**：`hsliceR_lateHI_core_P6S3` 的副本，单切片换 K-SW binder
-`hK : KSW_C11KS θ₀`，输出不含 `Bw`，U 侧窗口 `v − θ₀/R(v, w)`。 -/
 theorem ObservedHistory.hsliceR_lateHI_core_short_C11KS
     {θ₀ : ℝ} (hK : KSW_C11KS.{u} θ₀)
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
@@ -308,8 +290,6 @@ theorem ObservedHistory.hsliceR_lateHI_core_short_C11KS
   rw [← add_div]
   exact div_le_div_of_nonneg_right (by linarith) hsq.le
 
-/-- **短窗条件形 ⇒ SHALLOW T1（consumer，`_C11KS`）**：`hsliceRC_lateHI_of_slice_data_P6S3` 的副本；
-K-SW + late K 层数据 + `hdistQC` + **固定短窗**的 `hUVC` ⇒ `ShallowSliceRC_C11SH η₃ Lc Kh σ y R`。 -/
 theorem ObservedHistory.shallowSliceRC_of_ksw_short_C11KS
     {θ₀ : ℝ} (hK : KSW_C11KS.{u} θ₀)
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
@@ -434,4 +414,4 @@ theorem ObservedHistory.shallowSliceRC_of_ksw_short_C11KS
   rw [sub_eq_add_neg, ← neg_div]
   linarith
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

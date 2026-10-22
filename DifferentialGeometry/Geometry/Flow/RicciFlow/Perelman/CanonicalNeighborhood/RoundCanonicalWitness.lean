@@ -14,11 +14,11 @@ noncomputable section
 open scoped Manifold ContDiff ENNReal Topology
 open scoped Bundle
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open Bundle
 open DifferentialGeometry.Integral.Measure DifferentialGeometry.Tensor0SBundle
 
@@ -295,4 +295,4 @@ theorem exists_canonicalWitness_roundSphereThree (x : RoundSphereThree)
     rw [roundSphereThree_time_derivative_zero, roundSphereThree_solution_scalar]
     simpa only [abs_zero, one_pow, mul_one] using Real.sqrt_nonneg 3
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

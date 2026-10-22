@@ -6,7 +6,7 @@ open scoped Topology
 
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 universe u v
 
@@ -115,4 +115,4 @@ theorem PointedGHConverges.exists_oriented_product_of_reciprocal_local_geometry
       simpa only [sub_zero, add_zero] using And.intro (hcal i j t).1 (hcal i j t).2.2.2)
     hconv
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

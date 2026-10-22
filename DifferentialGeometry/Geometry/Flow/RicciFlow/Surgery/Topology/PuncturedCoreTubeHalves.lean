@@ -6,7 +6,7 @@ noncomputable section
 
 open Set
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 namespace TubeSystem
 
@@ -88,4 +88,4 @@ theorem puncturedCore_ne_univ (a : T.Index) (y : Sphere 2) :
 
 end TubeSystem
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

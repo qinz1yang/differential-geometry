@@ -1,15 +1,6 @@
 import DifferentialGeometry.Geometry.Exponential.Flat.AffineTranslations
 import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
 
-/-!
-# Constructed axes of Euclidean affine isometries
-
-Orthogonal decomposition along the fixed linear subspace constructs an actual point where the
-isometry translates by a fixed vector. That vector realizes the minimum displacement. These
-objects supply the axis geometry for the translation restriction in the Bieberbach argument;
-no axis, minimum point, or translation subgroup is supplied as an input.
--/
-
 set_option autoImplicit false
 
 noncomputable section

@@ -2,39 +2,16 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.External.DeepR
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.External.DeepTranslateC12X
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffRecordModelRestriction.Basic
 
-/-!
-# Deep cut necks of the joined record family (C12X, S16 round 3 G2c, O-C12X-S16L G4)
-
-Lead ruling (S16 round 3): the deep backward necks of the *old* records come from the previous
-state's invariant `nativeRecordHyp` and are moved to the current history by transports; the
-Poincaré layer only certifies the record of the new event.  At the actual-history join
-(NC/CommonScaffoldExtensionPortC11P, history `J` = old history `H` followed by the affinely
-translated tower `K`) the joined records are identified with the old records (`castLE`) and with
-the tower records (`A.eventIndex`) only through `HEq` of their fields.  This file turns exactly
-those `HEq` facts into deep necks:
-
-* `GeometricCutoffRecord.deepNecks_restrictModelWindow_C12X`: restricting the static model window
-  keeps deep necks (necks and radii are untouched);
-* `GeometricCutoffRecord.deepNecks_rawInitialPrefix_C12X`: old part, along a raw initial prefix
-  (`IncomingBackwardNeckDeep_C12X.ofInitialEmbedding_C12X`);
-* `GeometricCutoffRecord.deepNecks_affineEventPrefix_C12X`: translated part, along an affine event
-  prefix (`AffineEventPrefix.translateBackwardNeckDeep_C12X`, S16K G2a), through the translated
-  terminal neck `translate_terminal_neck`;
-* **`deepNecks_join_C12X`**: the joined family has deep necks once the old family and the tower
-  family have them (the implication form of the lead ruling, Deep half).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open GC.GeneralFlow
+open DifferentialGeometry.RicciFlow.Surgery
 
 universe u
 
-/-- Restricting the static model window keeps deep necks (necks and nominal radii are the same). -/
 theorem GeometricCutoffRecord.deepNecks_restrictModelWindow_C12X {H : ObservedHistory.{u}}
     {i : Fin H.eventCount} {p : CutoffParameters} {D ε θ : ℝ} {m : ℕ}
     (R : GeometricCutoffRecord H i p) (hR : ∀ b, (R.static b).hasCanonicalWindow)
@@ -82,8 +59,6 @@ private theorem deep_join_family_aux_C12X
   cases eq_of_heq hnom
   exact fun α => T (F α) (F α) _ HEq.rfl (h α)
 
-/-- Old part of a join: a record of `H` and the record of the same event of `J` (raw initial
-prefix, fields identified by `HEq`) have the same deep necks. -/
 theorem GeometricCutoffRecord.deepNecks_rawInitialPrefix_C12X {H J : RetainedCoreHistory.{u}}
     (I : RawInitialPrefix H J) {θ : ℝ} {p p' : CutoffParameters} (i : Fin H.eventCount)
     (old : GeometricCutoffRecord H.toHistory i p)
@@ -104,8 +79,6 @@ theorem GeometricCutoffRecord.deepNecks_rawInitialPrefix_C12X {H J : RetainedCor
       (H := H.toHistory) (J := J.toHistory) I.count_le I.time_eq I.stage_eq hevent hN'))
     h
 
-/-- Translated part of a join: a tower record and the record of the translated event of `J`
-(affine event prefix, fields identified by `HEq`) have the same deep necks. -/
 theorem GeometricCutoffRecord.deepNecks_affineEventPrefix_C12X {K J : RetainedCoreHistory.{u}}
     {c : ℝ} {offset : ℕ} (A : AffineEventPrefix K J c offset (Fin.last K.eventCount))
     (hc : 0 ≤ c) {θ : ℝ} {p p' : CutoffParameters} (i : Fin K.eventCount)
@@ -135,10 +108,6 @@ theorem GeometricCutoffRecord.deepNecks_affineEventPrefix_C12X {K J : RetainedCo
       hD.map (AffineEventPrefix.translateBackwardNeckDeep_C12X A hc (hN'.trans h₀)))
     (fun α => ⟨tail.neck α, translate_terminal_neck_heq (K.coreEvent i) c (tail.neck α), h α⟩)
 
-/-- **Deep half of the join implication.**  The records of the joined history `J` (old history `H`
-at `castLE`, translated tower `K` at `A.eventIndex`, fields identified by `HEq` as produced by the
-concatenation and the common scaffold extension) have deep necks once the old records and the
-tower records have them. -/
 theorem deepNecks_join_C12X {H K J : RetainedCoreHistory.{u}} {c : ℝ}
     (A : AffineEventPrefix K J c H.eventCount (Fin.last K.eventCount)) (hc : 0 ≤ c)
     (I : RawInitialPrefix H J) (hn : H.eventCount ≤ J.eventCount) {θ : ℝ}
@@ -177,6 +146,6 @@ theorem deepNecks_join_C12X {H K J : RetainedCoreHistory.{u}} {c : ℝ}
       (records (A.eventIndex i)) (hTail i).1 (hTail i).2.1 (hTail i).2.2.1 (hTail i).2.2.2
       (htail i)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end

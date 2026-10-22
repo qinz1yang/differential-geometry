@@ -8,13 +8,13 @@ noncomputable section
 open Set Function
 open scoped Manifold ContDiff NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 private local instance uniformCapWindowSigmaCompact (D : ℝ) :
     SigmaCompactSpace (standardCapWindow D) :=
@@ -23,9 +23,6 @@ private local instance uniformCapWindowSigmaCompact (D : ℝ) :
 
 namespace RetainedCoreHistory
 
-/-- The cap-window coefficients are chosen before the initial metric. The later
-radius budget absorbs its Hamilton--Ivey shift, with the supplied cap trace and
-cutoff family retained throughout. -/
 theorem exists_uniform_capWindowPoint_bounds {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
     ∃ (C₀ τ₀ : ℝ) (Ctime₀ : ℝ≥0), 1 ≤ C₀ ∧ 0 < τ₀ ∧
     ∀ (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric),
@@ -212,7 +209,6 @@ theorem exists_uniform_capWindowPoint_bounds {ε : ℝ} (hε : 0 < ε) (hε' : �
   intro σ hσ
   exact ⟨by linarith only [hσ.1, hage2], hσ.2.trans hts⟩
 
-/-- The same uniform coefficients control the supplied cap windows on an interval. -/
 theorem exists_uniform_capWindow_canonicalBoundsOn {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
     ∃ (C₀ τ₀ : ℝ) (Ctime₀ : ℝ≥0), 1 ≤ C₀ ∧ 0 < τ₀ ∧
     ∀ (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric),
@@ -252,8 +248,6 @@ theorem exists_uniform_capWindow_canonicalBoundsOn {ε : ℝ} (hε : 0 < ε) (h�
 
 end RetainedCoreHistory
 
-/-- The cap continuation coefficients precede both the initial metric and the
-horizon. Slab-start continuity and bounds use the same selected cutoff records. -/
 theorem exists_uniform_capWindowContinuation :
   ∀ ε : ℝ, 0 < ε → ε < 1 / 11 →
   ∃ (C1₀ C2₀ τ₀ : ℝ) (Ctime₀ Cgrad₀ : ℝ≥0), 1 ≤ C1₀ ∧ 1 ≤ C2₀ ∧ 0 < τ₀ ∧
@@ -339,4 +333,4 @@ theorem exists_uniform_capWindowContinuation :
       (fun _ => hreg) (fun _ => hstart) hdb
     exact ⟨η, hη, hS _ s G hG.2 hder t₀ η hext⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

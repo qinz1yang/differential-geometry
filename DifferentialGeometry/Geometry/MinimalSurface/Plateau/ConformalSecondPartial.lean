@@ -1,7 +1,5 @@
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskCovariantCoordinates
 
-
-
 noncomputable section
 
 open Set Function Bundle Manifold DifferentialGeometry Filter
@@ -11,8 +9,6 @@ namespace DifferentialGeometry.Geometry
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
-
-
 
 theorem diskMapCovariantPartial_tangent_components
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {U : ℂ → M} {s : Set ℂ}

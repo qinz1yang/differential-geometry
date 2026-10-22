@@ -8,11 +8,11 @@ set_option autoImplicit false
 noncomputable section
 open scoped Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped _root_.DifferentialGeometry.Manifold ContDiff ENNReal
 
 universe u
@@ -194,8 +194,8 @@ theorem exists_coneChart_not_exists_metricScalarAt_ne_zero :
 
 theorem exists_metricScalarAt_ne_zero :
     ∃ g : SmoothRiemannianMetric I3 ThreeSpace, ∃ x : ThreeSpace, metricScalarAt g x ≠ 0 :=
-  ⟨DifferentialGeometry.PDE.RicciFlow.StandardCap.metric, 0, by
-    rw [DifferentialGeometry.PDE.RicciFlow.StandardCap.metricScalarAt_zero]
+  ⟨DifferentialGeometry.RicciFlow.StandardCap.metric, 0, by
+    rw [DifferentialGeometry.RicciFlow.StandardCap.metricScalarAt_zero]
     norm_num⟩
 
 theorem exists_curvatureOperatorNonnegative_and_metricScalarAt_ne_zero :
@@ -203,10 +203,10 @@ theorem exists_curvatureOperatorNonnegative_and_metricScalarAt_ne_zero :
       (∀ x : ThreeSpace, metricAlgebraicCurvatureTensorAt (I := I3) (M := ThreeSpace) g x ∈
         algebraicCurvatureOperatorNonnegativeCone (I := I3) (M := ThreeSpace)) ∧
       ∃ x : ThreeSpace, metricScalarAt g x ≠ 0 :=
-  ⟨DifferentialGeometry.PDE.RicciFlow.StandardCap.metric,
-    fun x => DifferentialGeometry.PDE.RicciFlow.StandardCap.metric_curvatureOperator_nonnegative x,
+  ⟨DifferentialGeometry.RicciFlow.StandardCap.metric,
+    fun x => DifferentialGeometry.RicciFlow.StandardCap.metric_curvatureOperator_nonnegative x,
     0, by
-      rw [DifferentialGeometry.PDE.RicciFlow.StandardCap.metricScalarAt_zero]
+      rw [DifferentialGeometry.RicciFlow.StandardCap.metricScalarAt_zero]
       norm_num⟩
 
 theorem exists_metricScalarAt_ne_zero_of_finiteHorn {W : Type u} [MetricSpace W]
@@ -218,4 +218,4 @@ theorem exists_metricScalarAt_ne_zero_of_finiteHorn {W : Type u} [MetricSpace W]
   exact ⟨H.axial.point (d / 2),
     ne_of_gt (hi _ (hmem (d / 2) ⟨by linarith, by linarith⟩))⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

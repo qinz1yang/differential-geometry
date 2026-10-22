@@ -1,32 +1,11 @@
 import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusLpa02WitnessFXT
 import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusRegisterFamilyFXR
 
-/-!
-# LPA02 on the flat torus, part 4: the register layer (S-LPA02-TOR, G4)
-
-Lane S-LPA02-TOR (suffix `_FXT`). The witness `torLpa02Witness_FXT` needs `4 T D ≤ δ² f V`
-(`T = T₀`, `D` a diameter bound, `f` the fibre, `δ` the cone error). The register records only
-`T₀ ≤ V` and `V = T.lpa02V …` (`ClosedLaterV4.V_eq`); `lpa02V` is the ONLY slot of the threshold
-record that no `ClosedStrategyBelowV4` comparison reads, and it may read the register values
-`β₂` (in `excl`), `w` (in `scale`), `ε₀` (in `err`) and `T₀`. So:
-
-* `ClosedThresholdsV4.withTorusV_FXT T`: `T` with `lpa02V` replaced by
-  `torLpa02V_FXT β₂ w ε₀ T₀ = T₀ + |4 T₀ D(β₂, w) / (δ(ε₀)² f(β₂, w))|`, where `f = min β₂ (w/4)` is
-  the fibre of the corrected register torus `torRegPeriodsR_RHB`, `D = 2 (2 N + f)` its diameter
-  bound (`N = ⌈8/β₂⌉`) and `δ(ε₀) = min(radialSmoothingConeError(ε_r/4), 1/2)/2` with
-  `ε_r = min(ε₀/2, 1/8)`; it is below every `U` that `T` is below
-  (`ClosedThresholdsV4.withTorusV_below_FXT`);
-* `torDiam_le_FXT`: `diam T³_Λ ≤ 2 (L₀ + L₁ + L₂)`;
-* **`torRegLpa02Witness_FXT`**: at EVERY register `R` of `T.withTorusV_FXT`, for EVERY `K_f`, the
-  LPA02 joint witness `Lpa02WitnessV2` of the corrected register torus at the register's own
-  `(Λ, w, T₀, V, e₀)` with `ε_r = ε_r(ε₀)`, `δ = δ(ε₀)` (no hypothesis).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-open Set Function Metric GC.Endpoint
+open Set Function Metric DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry DifferentialGeometry.Geometry.Riemannian
 open scoped Manifold ContDiff
 
@@ -37,7 +16,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] torMS_FXC1
 
-/-- The diameter of the flat torus is at most `2 (L₀ + L₁ + L₂)`. -/
 theorem torDiam_le_FXT (Λ : TorusPeriods_FXC1) :
     Metric.diam (univ : Set (Tor_FXC1 Λ)) ≤ 2 * (Λ.L 0 + Λ.L 1 + Λ.L 2) := by
   have hL : 0 ≤ Λ.L 0 + Λ.L 1 + Λ.L 2 := by
@@ -54,20 +32,15 @@ theorem torDiam_le_FXT (Λ : TorusPeriods_FXC1) :
   calc ‖a' - b'‖ ≤ ‖a'‖ + ‖b'‖ := norm_sub_le _ _
     _ ≤ 2 * (Λ.L 0 + Λ.L 1 + Λ.L 2) := by linarith only [ha', hb']
 
-/-- The fibre `min β₂ (w/4)` of the corrected register torus. -/
 def torFibre_FXT (β₂ w : ℝ) : ℝ := min β₂ (w / 4)
 
-/-- The diameter bound `2 (2 N + f)` of the corrected register torus, `N = ⌈8/β₂⌉`. -/
 def torDiam_FXT (β₂ w : ℝ) : ℝ := 2 * (2 * (torRegSide_OFC β₂ : ℝ) + torFibre_FXT β₂ w)
 
-/-- The `ε_r` chosen at `ε₀`. -/
 def torErr_FXT (ε₀ : ℝ) : ℝ := min (ε₀ / 2) (1 / 8)
 
-/-- The cone error `δ` chosen at `ε₀`. -/
 def torCone_FXT (ε₀ : ℝ) : ℝ :=
   min (radialSmoothingConeError (torErr_FXT ε₀ / 4)) (1 / 2) / 2
 
-/-- The enlarged `V` of the torus threshold record. -/
 def torLpa02V_FXT (β₂ w ε₀ T₀ : ℝ) : ℝ :=
   T₀ + |4 * T₀ * torDiam_FXT β₂ w / (torCone_FXT ε₀ ^ 2 * torFibre_FXT β₂ w)|
 
@@ -99,7 +72,6 @@ theorem torDiam_nonneg_FXT {β₂ w : ℝ} (hβ : 0 < β₂) (hw : 0 < w) : 0 �
   exact mul_nonneg (by norm_num)
     (add_nonneg (mul_nonneg (by norm_num) (Nat.cast_nonneg _)) hf)
 
-/-- The two inequalities of the witness for the enlarged `V`. -/
 theorem torLpa02V_spec_FXT {β₂ w ε₀ T₀ : ℝ} (hβ : 0 < β₂) (hw : 0 < w) (hε : 0 < ε₀)
     (hT : 0 < T₀) :
     T₀ ≤ torLpa02V_FXT β₂ w ε₀ T₀ ∧
@@ -126,7 +98,6 @@ theorem torLpa02V_spec_FXT {β₂ w ε₀ T₀ : ℝ} (hβ : 0 < β₂) (hw : 0 
           (T₀ + 4 * T₀ * torDiam_FXT β₂ w / (torCone_FXT ε₀ ^ 2 * torFibre_FXT β₂ w)) := by
         rw [mul_add, hcancel]
 
-/-- The diameter identity for the corrected register periods (private computation helper). -/
 private theorem torRegDiam_eq_FXT {β₂ w : ℝ} (hβ : 0 < β₂) (hw : 0 < w) :
     2 * ((torRegPeriodsF_RHB β₂ w hβ hw).L 0 + (torRegPeriodsF_RHB β₂ w hβ hw).L 1 +
       (torRegPeriodsF_RHB β₂ w hβ hw).L 2) = torDiam_FXT β₂ w := by
@@ -134,14 +105,12 @@ private theorem torRegDiam_eq_FXT {β₂ w : ℝ} (hβ : 0 < β₂) (hw : 0 < w)
     torDiam_FXT, torFibre_FXT]
   ring
 
-/-- **The threshold record with the enlarged `lpa02V`.** -/
 def ClosedThresholdsV4.withTorusV_FXT {D : ClosedEarlyData} (T : ClosedThresholdsV4 D) :
     ClosedThresholdsV4 D :=
   { T with
     lpa02V := fun _ _ ex er sc _ _ T₀ => torLpa02V_FXT ex.β₂ sc.w er.co.ε₀ T₀
     T₀_le_lpa02V := fun _ _ _ _ _ _ _ _ => le_add_of_nonneg_right (abs_nonneg _) }
 
-/-- `lpa02V` is the only slot changed, and no comparison reads it. -/
 theorem ClosedThresholdsV4.withTorusV_below_FXT {D : ClosedEarlyData}
     {T U : ClosedThresholdsV4 D} (h : ClosedStrategyBelowV4 T U) :
     ClosedStrategyBelowV4 T.withTorusV_FXT U := by
@@ -159,7 +128,6 @@ theorem ClosedRegisterV4.V_eq_FXT :
       R.later.split.T₀ :=
   R.later.V_eq
 
-/-- All periods of the corrected register torus are at least its fibre. -/
 theorem ClosedRegisterV4.torPeriods_lower_FXT :
     ∀ i, torFibre_FXT R.later.excl.β₂ R.later.scale.w ≤ (torRegPeriodsR_RHB R).L i := by
   have hβ := R.later.β₂_pos
@@ -179,8 +147,6 @@ theorem ClosedRegisterV4.torPeriods_lower_FXT :
         (torRegPeriodsR_RHB R).L 2 from by
       simp only [torRegPeriodsR_RHB, torRegPeriodsF_L2_eq_RHB, torFibre_FXT])
 
-/-- **LPA02's joint witness on the corrected register torus, at every register of the enlarged
-threshold record** (no hypothesis). -/
 theorem ClosedRegisterV4.torRegLpa02Witness_FXT (Kf : ℕ) :
     Lpa02WitnessV2 (torRegModelF_FXR R).gX Kf R.later.scale.Λ R.later.scale.w
       (torErr_FXT R.later.err.co.ε₀) R.later.err.co.e₀ R.later.split.T₀ R.later.split.V

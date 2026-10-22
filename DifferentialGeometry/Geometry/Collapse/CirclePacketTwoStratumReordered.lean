@@ -1,17 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.CirclePacketTwoStratum
 
-/-!
-# The circle kind of LPA03 / LPA06 in the blueprint parameter order
-
-`eventually_circle_packets_two_stratum_reordered` is `eventually_circle_packets_two_stratum`
-(`CirclePacketTwoStratum.lean`) with the splitting tolerances `β` quantified AFTER LC09's `w₀` and
-`w` (blueprint LPA04, A:30493–30507: `σ_col, Λ → w → b → β₁`). This is possible because `w₀` is
-LC09's (`exists_kl618_metric_model_tail` at `σ, Λ`) and does not depend on `β`.
-
-The old theorem is monolithic (its proof body is inline), so the body is copied with the
-re-chained head; the S1 lemmas are cited from `CirclePacketTwoStratum.lean`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -21,7 +9,7 @@ open scoped ContDiff Manifold Topology
 open DifferentialGeometry.Topology.Ehresmann
 open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry.Riemannian
-open GC.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
+open DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Analysis.Calculus
@@ -39,7 +27,6 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-/-- **The circle kind of LPA03 / LPA06, blueprint parameter order** (`w₀` before `β`). -/
 theorem eventually_circle_packets_two_stratum_reordered (hdim : Module.finrank ℝ E = 3) :
     ∃ a₂ : ℝ, 0 < a₂ ∧ ∀ γ : ℝ, 0 < γ → γ < 1 / 10 → ∃ β₀ : ℝ, 0 < β₀ ∧ β₀ ≤ a₂ ∧
       ∀ σ : ℝ, 0 < σ → σ < 1 → σ ≤ a₂ →

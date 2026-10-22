@@ -1,14 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySourceBuffered
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesCore
 
-/-!
-# Consumer of the v2b source buffer (O-WF G5a)
-
-`BoundaryGaf02ChainE.basesCore_source_buffered_OWF`: the sources of S-BASES-PORT2's BASES core
-`C.basesCore_BBP …` lie in `{D > 5}` — exactly the `hbuf` argument of
-`exists_boundaryGaf02BasesV2b_of_parts_BAUGD` (G19b).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -16,9 +8,9 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -46,7 +38,6 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
   (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-/-- **The core's sources lie in `{D > 5}`** (G19b's `hbuf` on `Bc := C.basesCore_BBP …`). -/
 theorem basesCore_source_buffered_OWF (hβ2 : β 2 ≤ 1 / 10000000) (hγ : γ ≤ 1 / 2)
     (hσ : σc ≤ 1 / 4) (hb : b ≤ 1 / (1000 * Δ)) (hn : 32 * (1000000 * Δ) ≤ (n : ℝ)) :
     ∀ st, (C.basesCore_BBP hβ2 hγ hσ hb).source st ⊆

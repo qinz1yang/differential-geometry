@@ -3,16 +3,10 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.FieldSimp
 
-/-! ZSP01 (master207B, B:6323): actual zero-block isolation and a global fixed-radius error.
-(ZL): the reference radius of every contributor beats `20 R_i / T₀`, so the zero support cannot
-meet that reference ball (SGP01/EGP02/TCP01 would give `R_i / R_a ≥ T₀/20`).
-(ZE): exact equality of the whole zero block where `ρ > 200 R_i/T₀` and the relative error
-`|f - F| < c₃ ρ` give the global error `200 c₃ R_i / T₀`, also on the segment `F → E`. -/
-
 set_option autoImplicit false
 open Set
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 theorem zero_reference_scale_contradiction {ρ Ri Ra T₀ : ℝ} (hT : 0 < T₀) (hRi : 0 < Ri)
     (hρ : 200 * Ri / T₀ < ρ) (hRa : 108 / 625 * ρ ≤ Ra) :
@@ -73,4 +67,4 @@ theorem zero_error_le_and_lt {c₃ T₀ : ℝ} (hT : 200 ≤ T₀) (hc₃ : 0 �
     exact (mul_le_mul_of_nonneg_right hT hc₃).trans_eq (mul_comm T₀ c₃)
   exact ⟨h, lt_of_le_of_lt h hc⟩
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

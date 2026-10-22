@@ -1,12 +1,11 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PointedUniformCovariantBounds
 import DifferentialGeometry.Geometry.Metric.Convergence.Compactness.Precompactness
 
-
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Filter Set
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Operator
@@ -69,7 +68,6 @@ private local instance chartJetMetricCharted
     (P : PointedRiemannianManifold.{u, uE, uH} (I := I)) : ChartedSpace H P.M := P.charted
 private local instance chartJetMetricSmooth
     (P : PointedRiemannianManifold.{u, uE, uH} (I := I)) : IsManifold I ∞ P.M := P.smooth
-
 
 theorem exists_pointed_uniform_chart_jet_bound
     (hdim : Module.finrank ℝ E = 3)
@@ -158,4 +156,4 @@ theorem exists_pointed_uniform_chart_jet_bound
   · exact (hiReg t ⟨ht.1, htneg⟩ y hy j k).trans (le_max_left _ _)
   · exact (hiZero 0 (mem_singleton 0) y hy j k).trans (le_max_right _ _)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

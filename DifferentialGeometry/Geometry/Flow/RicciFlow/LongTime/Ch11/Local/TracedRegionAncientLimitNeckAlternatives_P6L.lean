@@ -1,19 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimitNeckAlternatives
 
-/-!
-# `exists_neckAlternatives_of_survivor_maps` 的局部化副本（O-CH11-P6D G1，后缀 `_P6L`）
-
-原定理：`ObservedHistory.exists_neckAlternatives_of_survivor_maps`
-（`ST/TracedRegionAncientLimitNeckAlternatives.lean:21`）。
-
-**唯一改动**：全局 witness 前提 `hwit`（`∀ v < t₀`, 非 event 时刻, `∀ p : (H.stageAt v).Carrier`）
-换成 **survivor 点形**——只在 survivor maps 的像点
-`f ⟨H.activeStage v, _, _⟩ z`（`a ≤ v ≤ t`、`z : W`）上要 witness。原证明只在 `f j z` 一点求值
-`hwit`（[V] 原文 `hwit v hst₀ hreg' (f j z) hqz`），所以证明体照抄，使用点补 `hav` / `hvt`。
-成员关系来源：`j := ⟨H.activeStage v, H.activeStage_mono hav, H.activeStage_mono hvt⟩`，`hav` / `hvt`
-由 `s ∈ Icc (-θ) 0` 与 `a = t − θ/R` 给出（原证明已有）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -22,15 +8,14 @@ open Set Function
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 namespace ObservedHistory
 
-/-- `exists_neckAlternatives_of_survivor_maps` 的局部化：`hwit` 只在 survivor 点上要求。 -/
 theorem exists_neckAlternatives_of_survivor_maps_P6L :
     ∃ D : ℝ, 0 < D ∧ ∀ (H : ObservedHistory.{u}) (t : Icc (0 : ℝ) H.horizon)
       {R θ t₀ qs qW L : ℝ} (hR : 0 < R) {eps C1 C2 : ℝ} (_ : qs ≤ R * qW) (_ : 0 < L)
@@ -94,7 +79,6 @@ theorem exists_neckAlternatives_of_survivor_maps_P6L :
     have h1 : R * qW < R * metricScalarAt (h s) z := mul_lt_mul_of_pos_left hz hR
     rw [hsc, metricScalarAt_scaleMetric, ← mul_assoc, mul_inv_cancel₀ hR.ne', one_mul] at h1
     exact hqs.trans_lt h1
-  -- 局部化：witness 只在 survivor 点 `f j z` 取
   obtain ⟨Wt, hWt⟩ := hwit v hst₀ hreg' hav hvt z hqz
   have halt := neckAlternatives_of_spatialCanonicalWitness (Wt.scaleMetric R hR)
     (hWt.scaleMetric (c := R) (hc := hR))
@@ -109,6 +93,6 @@ theorem exists_neckAlternatives_of_survivor_maps_P6L :
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end

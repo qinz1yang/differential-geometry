@@ -10,9 +10,6 @@ open Set Metric Manifold DifferentialGeometry
 open DifferentialGeometry.Topology DifferentialGeometry.Geometry
 open scoped Topology ContDiff Manifold
 
-/-- For the literal original affine restriction with the supplied SAME selected
-trace-fiber law, deleting both actual disks' critical VALUES leaves a connected
-full source preimage. The alternate disk needs no boundary singleton law. -/
 theorem IMS03Embeddedness.ConsumerAudit.actual_proper_restriction_regular_value_source_connected
     {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]

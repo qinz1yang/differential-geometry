@@ -8,7 +8,7 @@ noncomputable section
 open Bundle Manifold MeasureTheory Set DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
-namespace DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.L2
@@ -48,7 +48,7 @@ theorem operatorFieldApplication_grad_uniform
               (covGrad (I := I) (M := M) g 0 (s + 1) V)‖ ≤
             C * A * B := by
   obtain ⟨Cg, hCg, hgrid⟩ :=
-    DifferentialGeometry.PDE.RicciFlow.grid_rs_uniform
+    DifferentialGeometry.RicciFlow.grid_rs_uniform
       (I := I) (M := M) hDim gBase hΛ (s + 2) 0 c (s + 1)
   refine ⟨Real.sqrt Cg, Real.sqrt_nonneg _, ?_⟩
   intro g hEq hjet1 hjet2 Φ V A B hA hB hΦjet hVjet
@@ -57,6 +57,6 @@ theorem operatorFieldApplication_grad_uniform
   exact operatorFieldApplication_grad_of_grid (I := I) (M := M) g s c Cg hCg
     Φ V A B hA hB hgridInt hgridBd
 
-end DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 end

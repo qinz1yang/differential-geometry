@@ -5,31 +5,6 @@ import DifferentialGeometry.Topology.Manifold.SphereDirection
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySphereCutBallChart
 import DifferentialGeometry.Topology.ThreeManifold.TwoBallCover
 
-/-!
-# FC42 sphere recursion, packet S3a (tools): ball charts of full-rank closed cells, two-cell spheres
-
-Lane ASM-SPH. The tree extends a SMOOTH EMBEDDING (Mathlib's `IsSmoothEmbedding`, an immersion in
-the chart-normal-form sense) of the closed `3`-cell to a ball chart
-(`exists_partialDiffeomorph_extension_closedCell`, `Manifold/ClosedBall/Extension.lean`;
-`exists_ballChart_of_closedCell_interior`, `Closure/AssemblySphereCutBallChart.lean`). The lifted
-ball vertex of a sphere cut is only known to be smooth, injective and of bijective differential
-(a `PieceEmbedding`), and the chart-normal-form immersion property is not available at boundary
-points of a manifold with boundary. The proofs of those two lemmas use the embedding only through
-these three properties; here they are redone with exactly those hypotheses:
-
-* `exists_ballChart_of_closedCell_bijective`: into a manifold without boundary (model `𝓡 3`);
-  the interior part is the injective local diffeomorphism on the open ball
-  (`exists_partialDiffeomorph_of_injOn`), the boundary part a two-sided collar extending the radial
-  half collar (`exists_smoothTwoSidedCollar_of_halfClosedInterval`), glued over the compact closed
-  ball (`PartialDiffeomorph.exists_gluing_of_isCompact`). The radial half-cell map and the closed
-  cell insertion are copied from `Manifold/ClosedBall/Collar.lean` and `…/BallChart.lean`, where
-  they are private.
-* `nonempty_sphereDiffeomorph_of_closedCell_cover`: an open set of interior points that is the union
-  of the images of two such cells is diffeomorphic to the round `S³` (two ball charts,
-  `exists_sphere_diffeomorph_of_ball_chart_cover`, `TwoBallCover.lean`). No condition on how the two
-  cells meet: this absorbs an arbitrary attaching map.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -38,7 +13,7 @@ open Set Function Manifold Metric Filter
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 local instance ballCharts_ASMSPH : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 2
@@ -65,9 +40,6 @@ local instance halfCharts_ASMSPH : ChartedSpace (EuclideanHalfSpace 1) (Ico (0 :
 local instance halfSmooth_ASMSPH : IsManifold (𝓡∂ 1) ∞ (Ico (0 : ℝ) (1 / 2)) :=
   halfClosedInterval_isManifold (by norm_num : (0 : ℝ) < 1 / 2)
 
-/-! ## The closed cell insertion and the radial half cell (copies of private tree helpers) -/
-
-/-- The insertion of `ℝ³` into the closed cell: the identity on the closed ball. -/
 def cellInsertion (x : EuclideanSpace ℝ (Fin 3)) : ClosedCell 3 :=
   if hx : ‖x‖ ≤ 1 then ⟨x, hx⟩ else ⟨0, by simp⟩
 
@@ -108,7 +80,6 @@ theorem norm_radial_le (z : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) {t
     mul_one]
   linarith
 
-/-- The radial half cell `(z, t) ↦ (1 - t) z`, near the boundary sphere. -/
 def radialHalf (p : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × Ico (0 : ℝ) (1 / 2)) :
     ClosedCell 3 :=
   ⟨(1 - p.2.val) • p.1.val, norm_radial_le p.1 p.2.property.1 (by linarith [p.2.property.2])⟩
@@ -124,7 +95,6 @@ theorem contMDiff_radialHalf : ContMDiff ((𝓡 2).prod (𝓡∂ 1)) (𝓡∂ 3)
   apply (ContMDiff.iff_comp_isImmersion (isSmoothEmbedding_closedCell_inclusion 2).isImmersion).mpr
   exact ⟨hrad.continuous.subtype_mk _, hrad⟩
 
-/-- The reflection `t ↦ 1 - t` of the line. -/
 def reverseLine : Diffeomorph 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ℝ ℝ ∞ where
   toFun t := 1 - t
   invFun t := 1 - t
@@ -184,16 +154,12 @@ theorem mfderiv_radialHalf_bijective
     (((isSmoothEmbedding_closedCell_inclusion 2).isImmersion.isImmersionAt _).mfderiv_injective
       (by simp))
 
-/-! ## Ball charts of full-rank closed cells in a manifold without boundary -/
-
 section Boundaryless
 
 variable {N : Type*} [TopologicalSpace N] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N]
   [IsManifold (𝓡 3) ∞ N] [T2Space N]
 
 omit [T2Space N] in
-/-- The interior part: an injective full-rank closed cell restricts to a partial diffeomorphism on
-the open unit ball. -/
 theorem exists_partialDiffeomorph_of_closedCell_bijective (f : ClosedCell 3 → N)
     (hf : ContMDiff (𝓡∂ 3) (𝓡 3) ∞ f) (hinj : Injective f)
     (hbij : ∀ x, Bijective (mfderiv (𝓡∂ 3) (𝓡 3) f x)) :
@@ -237,7 +203,6 @@ theorem exists_partialDiffeomorph_of_closedCell_bijective (f : ClosedCell 3 → 
   congr 1
   exact Subtype.ext (cellInsertion_val hx)
 
-/-- The boundary part: a two-sided collar of the boundary sphere extending the radial half cell. -/
 theorem exists_collar_of_closedCell_bijective (f : ClosedCell 3 → N)
     (hf : ContMDiff (𝓡∂ 3) (𝓡 3) ∞ f) (hinj : Injective f)
     (hbij : ∀ x, Bijective (mfderiv (𝓡∂ 3) (𝓡 3) f x)) :
@@ -284,7 +249,6 @@ theorem exists_collar_of_closedCell_bijective (f : ClosedCell 3 → N)
       zero_eq := fun z => (d.zero_eq z).trans (congrFun hzero z) }
   exact ⟨d', hwidth, hd⟩
 
-/-- **Ball chart of an injective full-rank closed cell** in a manifold without boundary. -/
 theorem exists_ballChart_of_closedCell_bijective (f : ClosedCell 3 → N)
     (hf : ContMDiff (𝓡∂ 3) (𝓡 3) ∞ f) (hinj : Injective f)
     (hbij : ∀ x, Bijective (mfderiv (𝓡∂ 3) (𝓡 3) f x)) :
@@ -357,21 +321,17 @@ theorem exists_ballChart_of_closedCell_bijective (f : ClosedCell 3 → N)
 
 end Boundaryless
 
-/-! ## Cells in an open set of interior points; the two-cell three-sphere -/
-
 section Interior
 
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ (EuclideanSpace ℝ (Fin 3)) H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
 omit [IsManifold I ∞ M] in
-/-- An open set of interior points is a manifold without boundary. -/
 theorem boundarylessManifold_of_forall_isInteriorPoint (U : TopologicalSpace.Opens M)
     (hU : ∀ y ∈ U, I.IsInteriorPoint y) : BoundarylessManifold I U :=
   ⟨fun x => I.isInteriorPoint_iff_isInteriorPoint_val.mpr (hU x.1 x.2)⟩
 
 omit [IsManifold I ∞ M] in
-/-- A full-rank cell into an open set, read in the open set. -/
 theorem cell_restrict_properties (U : TopologicalSpace.Opens M) (f : ClosedCell 3 → U)
     (hf : ContMDiff (𝓡∂ 3) I ∞ (fun x => (f x : M)))
     (hfb : ∀ x, Bijective (mfderiv (𝓡∂ 3) I (fun x => (f x : M)) x)) :
@@ -382,8 +342,6 @@ theorem cell_restrict_properties (U : TopologicalSpace.Opens M) (f : ClosedCell 
 
 variable [T2Space M]
 
-/-- **Two cells make a three-sphere.** An open set of interior points that is the union of the
-images of two injective full-rank closed cells is diffeomorphic to the round `S³`. -/
 theorem nonempty_sphereDiffeomorph_of_closedCell_cover (U : TopologicalSpace.Opens M)
     (hU : ∀ y ∈ U, I.IsInteriorPoint y) (f g : ClosedCell 3 → M)
     (hf : ContMDiff (𝓡∂ 3) I ∞ f) (hg : ContMDiff (𝓡∂ 3) I ∞ g) (hfi : Injective f)
@@ -437,4 +395,4 @@ theorem nonempty_sphereDiffeomorph_of_closedCell_cover (U : TopologicalSpace.Ope
 
 end Interior
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

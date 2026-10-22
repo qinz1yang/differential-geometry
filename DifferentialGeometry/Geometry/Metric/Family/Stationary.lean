@@ -4,7 +4,6 @@ import DifferentialGeometry.Geometry.Curvature.Riemann.Basic.Field
 import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
 import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Formula
 
-
 noncomputable section
 
 namespace DifferentialGeometry

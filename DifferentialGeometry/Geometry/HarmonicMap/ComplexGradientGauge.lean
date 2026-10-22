@@ -16,8 +16,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M]
   [IsManifold 𝓘(ℝ, E) ∞ M]
 
-/-- The actual coefficient matrix of the chart complex-gradient equation,
-acting on the ordinary finite product of complex coordinate spaces. -/
 def chartComplexGradientOperator
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (p : M) (U : ℂ → M) (z : ℂ) :
@@ -31,7 +29,6 @@ def chartComplexGradientOperator
           (ContinuousLinearMap.proj j :
             (Fin (Module.finrank ℝ E) → ℂ) →L[ℂ] ℂ))
 
-/-- The operator uses the original coefficient indices without a transpose. -/
 theorem chartComplexGradientOperator_apply
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (p : M) (U : ℂ → M) (z : ℂ)
@@ -42,8 +39,6 @@ theorem chartComplexGradientOperator_apply
   simp [chartComplexGradientOperator, ContinuousLinearMap.comp_apply,
     Pi.single_apply, smul_eq_mul]
 
-/-- Smoothness of the same scalar chart coefficients gives smoothness of their
-finite complex-linear operator assembly. -/
 theorem contDiffOn_chartComplexGradientOperator
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {U : ℂ → M} {s : Set ℂ} (hs : IsOpen s)
@@ -57,9 +52,6 @@ theorem contDiffOn_chartComplexGradientOperator
   intro j _
   exact (contDiffOn_chartComplexGradientCoefficient g hs hU p hsrc k j).smul_const _
 
-/-- The original Morrey disk has a continuous unit-valued integral gauge for its
-actual chart coefficient on a buffered interior disk. The same gauge supplies
-the Hölder integrand for the separate interior regularity theorem. -/
 theorem IsMorreyDisk.exists_small_ball_complex_gradient_gauge
     {g : SmoothRiemannianMetric 𝓘(ℝ, E) M} {γ : freeLoop M}
     {u : C(closedDisk, M)} (hu : IsMorreyDisk g γ u)

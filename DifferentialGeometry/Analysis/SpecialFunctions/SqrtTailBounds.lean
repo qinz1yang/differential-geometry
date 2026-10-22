@@ -1,7 +1,6 @@
 import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Tactic.Linarith
 
-
 namespace Real
 
 theorem min_sqrt_sub_le_sqrt_sub_max_half {δ tau a : ℝ} (h : δ ≤ tau) :

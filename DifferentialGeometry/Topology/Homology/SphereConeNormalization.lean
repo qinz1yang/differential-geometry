@@ -81,7 +81,6 @@ private theorem sphereFace_boundarySphereDesc
   rw [hb]
   exact congrArg f (e.apply_symm_apply p)
 
-
 private theorem terminalSphereFace_compatible
     (g : Fin 4 → C(coordinateSet ℝ (Fin 3), X)) (x : X)
     (hg : ∀ i, ∀ p ∈ Simplex.boundary (Fin 3), g i p = x)

@@ -1,31 +1,13 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeInteriorApplications
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainZeroExclusionM1Inhabitant
 
-/-!
-# The interior of the actual `X₂` on a nonempty closed instance (satisfiability check)
-
-The consumers `interior_edgeBase_eq_C14Z_EFC` / `fdc03_relative_removal_C14Z_EFC` carry the numeric
-premises of EDP-E's rim rank: `Δ ≥ 2`, `c₃ < 10⁻⁵`, `C_ρΛΔ < 10⁻⁶`, `0 ≤ ε < 1`, `0 < γc ≤ 1/100`,
-`βc ≤ 10⁻⁵`. On the `e = 1/1000` dihedral fixture of group G1
-(`dihedralRowZe_EFC`; `Λ = ε = βc = 0`, `Δ = 1200`) GAF02's producer is rerun with
-`γc = min(γ₀, 1/100)` (the producer only needs `0 < γc ≤ γ₀`) and `c_adj = 10⁻⁵`, so every
-premise holds at once.
-
-* `exists_gaf02ChainEJA_rowsZe_gc_dihedralTiny_EFC`;
-* `edge_interior_dihedralTiny_EFC` (on a variable `PZ` of the fixture's type, every premise
-  discharged) and the instance `exists_edge_interior_dihedralTiny_EFC`.
-
-VACUOUS-TRUTH CHECK: the fixture's edge family is EMPTY, so `X₂ = ∅` and the equality is `∅ = ∅`:
-the instance checks joint satisfiability of the parameter / family / chain premises only.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -38,10 +20,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] dihedralTinyMetricSpace_CHI
 
-/-- **GAF02's producer on the `e = 1/1000` fixture with `γc ≤ 1/100`**: `gaf02_chainEJA_row_GAFC`
-at `ν = 1/20`, `c_adj = 10⁻⁵`, with `β₂ = min(σ/3, η₂, 1/(2·10⁶))`, `γc = min(γ₀, 1/100)`,
-`σs, ζ` half the minimum of their
-upper bounds and `L_max` the maximum of its lower bounds and of an arbitrary `L'`. -/
 theorem exists_gaf02ChainEJA_rowsZe_gc_dihedralTiny_EFC (Kj : ℕ) (L' : ℝ) :
     ∃ (Ξ Γ S eg c cw : Fin 3 → ℝ) (β₂ γc Lmax σs ζ : ℝ) (h : β₂ ≤ 1 / 4)
       (C : Gaf02ChainEJA
@@ -127,8 +105,6 @@ variable {β₂ γc Lmax σs ζ : ℝ}
     0 γc 0 Lmax 0 0 (1 / 2) 0 (1 / 1000) (1600 * (1000000 * 1200)) (1600 * (1000000 * 1200)) 0 ζ 0
     dihedralTinyOrientation_CHI)
 
-/-- **The interior of the actual `X₂` on the dihedral type**, every numeric premise discharged
-(`Δ = 1200`, `Λ = ε = βc = 0`, `c₃ < 10⁻⁵` from (JA) with `c_adj = 10⁻⁵`, `0 < γc ≤ 1/100`). -/
 theorem edge_interior_dihedralTiny_EFC {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
     (C : Gaf02ChainEJA PZ.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw
       (1 / 100000)) (hγc : 0 < γc) (hγc1 : γc ≤ 1 / 100) :
@@ -171,11 +147,6 @@ theorem edge_interior_dihedralTiny_EFC {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → �
 
 end Generic
 
-/-- **The instance**: on the `e = 1/1000` dihedral final family, for every `L'`, a chain with
-`β₂ ∈ (0, 10⁻⁶)`, `L' ≤ L_max` and `0 < γc ≤ 1/100` — every premise of
-`edge_interior_dihedralTiny_EFC` (hence of `interior_edgeBase_eq_C14Z_EFC` and
-`fdc03_relative_removal_C14Z_EFC`) — to which that theorem applies.
-The fixture's edge family is empty (`edge.centres = ∅`: vacuous geometry). -/
 theorem exists_edge_interior_dihedralTiny_EFC (Kj : ℕ) (L' : ℝ) :
     ∃ (Ξ Γ S eg c cw : Fin 3 → ℝ) (β₂ γc Lmax σs ζ : ℝ) (h : β₂ ≤ 1 / 4)
       (C : Gaf02ChainEJA

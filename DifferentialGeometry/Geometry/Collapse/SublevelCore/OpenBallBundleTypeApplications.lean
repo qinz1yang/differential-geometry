@@ -1,14 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenBallBundleType
 
-/-!
-# Consumer of LC61 at a fixed normalized scale: the open balls are the soul's normal bundle
-
-`eventually_open_ball_bundle_type` for LC54's actual normal-flow diffeomorphism
-`e = normalFlowMap … ϕ ℓ : νS ≃ N` of a soul `S` (fibre radius `u = ‖(e.symm ·).2‖`, `du(V) = 1`
-beyond `ℓ`, `normalFlow_radius_core_data`): on one tail every open ball `B(p_i, ρ)`,
-`ρ ∈ [1/5, 2]`, is diffeomorphic to the whole normal bundle `νS`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -40,10 +31,6 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [∀ i, IsRiemannianManifold I (M i)] [∀ i, CompleteSpace (M i)]
   [∀ i, IsContinuousRiemannianBundle E (fun x : M i => TangentSpace I x)]
 
-/-- **Consumer of `eventually_open_ball_bundle_type`: `B(p_i, ρ) ≅ νS`.** For LC54's actual
-normal-flow diffeomorphism `e : νS ≃ N` of a soul `S`, a field `V` with flow `ϕ` and the LC55 collar
-bounds, and a level `T₀ > ℓ` whose fibre-radius sublevel lies in `B(n, 1/2)`, one tail has every
-open ball `B(p_i, ρ)`, `ρ ∈ [1/5, 2]`, diffeomorphic to the whole normal bundle. -/
 theorem eventually_open_ball_soul_normal_type {m : ℕ} (hdim : Module.finrank ℝ E = m + 1)
     (g : SmoothRiemannianMetric I N) (hNorm : IsMetricNorm g)
     (U : TopologicalSpace.Opens N) (n : U)

@@ -14,12 +14,10 @@ variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] [LinearOrder E]
 
 include hp
 
-
 theorem vertex_mem_openStar : p ∈ vertexOpenStar K p := by
   apply (vertexHeight_pos_iff K p ⟨p, Geometry.SimplicialComplex.vertices_subset_space hp⟩).mp
   rw [(vertexHeight_eq_one_iff K p hp _).mpr rfl]
   exact zero_lt_one
-
 
 theorem starConvex_vertexOpenStar : StarConvex ℝ p (vertexOpenStar K p) := by
   intro x hx a b ha hb hab
@@ -49,7 +47,6 @@ theorem starConvex_vertexOpenStar : StarConvex ℝ p (vertexOpenStar K p) := by
     exact zero_lt_one
   · exact add_pos_of_nonneg_of_pos ha (mul_pos (lt_of_le_of_ne hb (Ne.symm hb0)) hxx)
 
-
 def vertexOpenStarContraction :
     ContinuousMap.Homotopy (ContinuousMap.id (vertexOpenStar K p))
       (ContinuousMap.const (vertexOpenStar K p) ⟨p, vertex_mem_openStar K p hp⟩) where
@@ -67,22 +64,18 @@ def vertexOpenStarContraction :
     apply Subtype.ext
     simp
 
-
 @[simp]
 theorem vertexOpenStarContraction_apply (t : unitInterval) (x : vertexOpenStar K p) :
     (vertexOpenStarContraction K p hp (t, x)).val =
       t.val • p + (1 - t.val) • x.val := rfl
 
-
 theorem contractibleSpace_vertexOpenStar : ContractibleSpace (vertexOpenStar K p) :=
   (starConvex_vertexOpenStar K p hp).contractibleSpace ⟨p, vertex_mem_openStar K p hp⟩
-
 
 theorem finiteHomologyType_vertexOpenStar (k : Type u) [Field k] :
     DifferentialGeometry.Homology.finiteHomologyType k (TopCat.of (vertexOpenStar K p)) := by
   let := contractibleSpace_vertexOpenStar K p hp
   exact DifferentialGeometry.Homology.finiteHomologyType_of_contractible k
-
 
 theorem eulerChar_vertexOpenStar (k : Type u) [Field k] :
     DifferentialGeometry.Homology.eulerChar k (TopCat.of (vertexOpenStar K p)) = 1 := by

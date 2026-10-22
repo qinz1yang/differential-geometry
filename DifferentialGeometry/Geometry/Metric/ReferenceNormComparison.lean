@@ -8,7 +8,7 @@ import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.Riemannian
 set_option autoImplicit false
 noncomputable section
 open Set Bundle DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor.Coordinates
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff ENNReal BigOperators

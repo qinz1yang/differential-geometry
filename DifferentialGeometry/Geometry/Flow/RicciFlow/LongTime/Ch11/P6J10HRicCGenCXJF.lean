@@ -3,27 +3,16 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6J10CrossSlab
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6FirstExitFinalP6M6
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HUVFinalP6HF
 
-/-!
-# final slab 覆盖：条件 Ricci `hRicC` 的通用生产（CX-J10FIN G2，后缀 `_CXJF`）
-
-CXJD G3 `hRicC_of_hgood_ceiling_CXJD` 的 event / final 通用版（`activeStage σ < last` 换成 `σ < horizon`）。
-`k = e⁻` 支同 CXJD；`k = Fin.last` 支用 final 孪生：梯度
-`RetainedCoreHistory.gradient_of_hgood_final_P6HF`（hgood 空间分量，
-final slab）、局部传播在 `(finalSlab).restrictIncoming` 的 flow 上、端点 Ricci `ricci_seed_or_scal_final_P6M6`。
-时间导数仍只取 hgood 的时间分量（CXJT0 stopped ceiling，slab 无关）——**不用** horizon cap 阈值、
-也不用 time-last 阈值，故无"由 horizon 阈值单调推 time-last 阈值"。
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 
@@ -34,12 +23,11 @@ private theorem activeStage_eq_of_mem_CXJF2 (H : ObservedHistory.{u}) (e : Fin H
     simpa only [ObservedHistory.stageDomain, Fin.lastCases_castSucc] using
       (show (v : ℝ) ∈ Ico (H.time e.castSucc) (H.time e.succ) from ⟨h1, h2⟩))
 
-/-- **`hRicC` 的通用生产（`_CXJF`）**：event slab 支同 CXJD G3；final slab 支用 final 孪生。 -/
 theorem hRicC_gen_of_hgood_ceiling_CXJF {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
     {Cg Cball Qb T K ℓ : ℝ} (hC2 : 0 ≤ C2') (KH : RetainedCoreHistory.{u})
     {Tn aSeed a σ : Icc (0 : ℝ) KH.toHistory.horizon} (haT : aSeed ≤ Tn) {pT : (KH.toHistory.stageAt
       Tn).Carrier}
-    {r : ℝ} (hsmall : GC.LongTime.hasSmallParabolicCurvature KH.toHistory Tn pT r)
+    {r : ℝ} (hsmall : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature KH.toHistory Tn pT r)
     (hclock : (aSeed : ℝ) = (Tn : ℝ) - r ^ 2)
     (seedTrace : BackwardPointTrace KH.toHistory (KH.toHistory.activeStage aSeed)
       (KH.toHistory.activeStage Tn)
@@ -133,7 +121,6 @@ theorem hRicC_gen_of_hgood_ceiling_CXJF {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
     rw [← ENNReal.ofReal_add (by positivity) (by positivity)]
     congr 1
     ring
-  -- (1) stopped ceiling on `[t, σ]`（slab 无关）
   let A' := A.restrictFirst (KH.toHistory.activeStage_mono hatI)
     (KH.toHistory.activeStage_mono htIσ)
   have hceil := scalar_le_two_mul_stopped_ceiling_CXJT0 KH.toHistory haT hσT has seedTrace y L hR
@@ -158,7 +145,6 @@ theorem hRicC_gen_of_hgood_ceiling_CXJF {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
     exact hgoodF tI hatI htIσ le_rfl
   have hσL : (σ : ℝ) - L ^ 2 / R ≤ t := haL.trans hat.le
   have hRt : 1 ≤ R * t := hRa.trans (mul_le_mul_of_nonneg_left hat.le hR.le)
-  -- 三角不等式：`2ρ/√Q₀` 球落在 Ω 内（度量 `g` 抽象）
   have htri : ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
       [IsManifold ThreeModel ∞ M] (g : SmoothRiemannianMetric ThreeModel M) (p x w : M),
       riemannianEDistOf g p x < dσ + ENNReal.ofReal (L / 2 / Real.sqrt R) →
@@ -177,7 +163,7 @@ theorem hRicC_gen_of_hgood_ceiling_CXJF {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
     have hterm : 0 ≤ C * s * Real.sqrt s * Real.sqrt g := by positivity
     nlinarith only [hd, hterm]
   rcases Fin.eq_castSucc_or_eq_last k with ⟨e, rfl⟩ | rfl
-  · -- event slab `e`
+  ·
     have hte := hnext e rfl
     have hact : KH.toHistory.activeStage tI = e.castSucc :=
       activeStage_eq_of_mem_CXJF2 KH.toHistory e tI hkt.le hte
@@ -225,7 +211,7 @@ theorem hRicC_gen_of_hgood_ceiling_CXJF {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
       hkt hte (show (aSeed : ℝ) ≤ t from haS.trans hatI) (htσ.le.trans hσT) hRt hscal
     rw [stageMetric_castSucc_apply] at hw ⊢
     exact hric w ξ hw
-  · -- final slab
+  ·
     have hfin : KH.time (Fin.last KH.eventCount) < KH.horizon :=
       hkt.trans (htσ.trans hσH)
     have hact : KH.toHistory.activeStage tI = Fin.last KH.toHistory.eventCount :=
@@ -291,4 +277,4 @@ theorem hRicC_gen_of_hgood_ceiling_CXJF {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
       (htσ.le.trans hσT) hRt
       hscal w ξ hw
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

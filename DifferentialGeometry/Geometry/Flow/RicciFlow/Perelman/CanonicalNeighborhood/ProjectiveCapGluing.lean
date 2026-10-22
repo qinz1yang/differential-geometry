@@ -15,9 +15,9 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {P M : Type*} [TopologicalSpace P] [ChartedSpace ThreeSpace P]
   [TopologicalSpace M] [ChartedSpace ThreeSpace M] [T2Space M]
@@ -92,7 +92,7 @@ theorem exists_projectivePresentation_of_diagonal_slab_and_exterior_ball
   change Phi (d (E.symm (E (Geometry.cylinderDiagonalQuotientMap z)))) = _
   rw [Diffeomorph.symm_apply_apply]
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 end
 

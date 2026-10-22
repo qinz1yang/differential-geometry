@@ -1,30 +1,12 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageOneCutoff
 
-/-!
-# EDP02's height-factor estimate (EZ) on the original map `𝓔⁰`
-
-Blueprint `master207B.tex`, EDP02 (`lem:fibration-actual-edge-height-localization`, B:6797–6825),
-the part of the proof that involves only the original map: "Since the final marker is exactly
-`R_i`, `ζ_i > 1 − d`, `d = 5c₃/4`. The tangential cutoff equals one, so `ζ_i = g(t/Δ)` and
-`t < 9Δ`. Put `Z₀ = χ_{1/2,1}(Σ_{j∈I_e} ζ_j)`. … Its actual profile derivative bound gives
-`Z₀ ≥ 1 − 2P₀d`, since the sum is at least `1 − d`. Thus `g(t/Δ)Z₀ > 1 − β`, `β = (1 + 2P₀)d`
-(EZ). If `t ≥ .3Δ`, the original weak-edge vector is `ρ t g(t/Δ) Z₀`." (also used by FDC02).
-
-* `le_cgpEdgeSum_GAFS`: every edge cutoff is at most the edge sum `Σ_{I_e} ζ_j`.
-* `edgeSumRamp_ge_GAFS`: `χ_{1/2,1}(s) ≥ 1 − 2P₀d` for `s ≥ 1 − d` (`P₀ = cgpProfileBound`).
-* `edp02_ez_GAFS`: for an edge index `i`, a point `p` of its chart ball with `|η_i(p)| < 8Δ` and
-  `ζ_i(p) > 1 − d` (`0 ≤ d`, `2P₀d < 1`): `t(p) < 9Δ`, `Z₀(p) ≥ 1 − 2P₀d`,
-  `g(t/Δ)Z₀ > 1 − (1 + 2P₀)d`, and for `t ≥ .3Δ` the `E'` marker of `𝓔⁰` is `z₀ = g(t/Δ)Z₀`.
-The inequality `ζ_i > 1 − d` itself comes from the adjusted map (GAF06 and the exact final marker).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -36,7 +18,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-- CGP01's sum profile `χ_{1/2,1}` is at least `1 − 2P₀d` on `[1 − d, ∞)` (`0 ≤ d`). -/
 theorem edgeSumRamp_ge_GAFS {d s : ℝ} (hd : 0 ≤ d) (hs : 1 - d ≤ s) :
     1 - 2 * cgpProfileBound * d ≤ cfsRamp lc87EdgeTransition (1 / 2) 1 s := by
   have hP := cgpProfileBound_spec.1
@@ -63,7 +44,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc : ℝ}
 
-/-- Each actual edge cutoff is at most the edge sum `Σ_{I_e} ζ_j` (all cutoffs are nonnegative). -/
 theorem le_cgpEdgeSum_GAFS (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (hΔ : 0 < Δ) (i : L.edge.finite_centres.toFinset) (p : X) :
     L.edge.cutoff i.1 p ≤ cgpEdgeSum L p := by
@@ -71,10 +51,6 @@ theorem le_cgpEdgeSum_GAFS (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs
   exact Finset.single_le_sum (f := fun j : L.edge.finite_centres.toFinset => L.edge.cutoff j.1 p)
     (fun j _ => (cgpEdgeCutoff_mem_Icc L hΔ j.1 p).1) (Finset.mem_univ i)
 
-/-- **EDP02 (EZ) on `𝓔⁰`**: for an edge index `i` and `p ∈ B(c_i, 100Δρ(c_i))` with
-`|η_i(p)| < 8Δ` and `ζ_i(p) > 1 − d` (`0 ≤ d`, `2P₀d < 1`): `t(p) < 9Δ`, `Z₀(p) ≥ 1 − 2P₀d`,
-`g(t/Δ)Z₀(p) > 1 − (1 + 2P₀)d` (`g = 1 − χ_{8,9}`), and if `t ≥ .3Δ` the `E'` marker of `𝓔⁰` at `p`
-is `g(t/Δ)Z₀(p)`. -/
 theorem edp02_ez_GAFS (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (hΔ : 0 < Δ) (i : L.edge.finite_centres.toFinset) {p : X}
     (hp : p ∈ ball i.1 (100 * Δ * ρ i.1)) (hη : |L.edge.coord i.1 p| < 8 * Δ) {d : ℝ}
@@ -99,7 +75,6 @@ theorem edp02_ez_GAFS (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σ
     linarith
   have hZ₀ : 1 - 2 * cgpProfileBound * d ≤ Z₀ := edgeSumRamp_ge_GAFS hd hsum
   have hd1 : d < 1 / 2 := by nlinarith
-  -- `t < 9Δ`: otherwise `g(t/Δ) = 0`
   have ht : cgpHeight L p < 9 * Δ := by
     by_contra hcon
     have h9 : 9 ≤ cgpHeight L p / Δ := by

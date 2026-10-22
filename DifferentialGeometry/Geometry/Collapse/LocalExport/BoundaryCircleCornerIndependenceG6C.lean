@@ -1,17 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleCornersVerticalConfigG6C
 
-/-!
-# G6c corners: independence of a face function and `T` from a vanishing plane (lane O-G6C, G2h)
-
-* `surjective_pair_of_witnesses_G6C`: two functionals `c, b` with `c u ≠ 0` and some `w` with
-  `c w = 0`, `b w ≠ 0` are jointly onto `ℝ²`;
-* `exists_mem_ne_zero_of_finrank_range_G6C`: if `rank (A, b) = 2`, `dim V = 3` and `A` vanishes on a
-  plane `P`, then `b` does not vanish on `P`;
-* **`BoundaryGaf02ChainE.surjective_faceFun_height_of_plane_G6C`**: at a rim point of the edge
-  parent, a face function `F` with `dF ≠ 0` whose differential vanishes on a plane on which `df₂`
-  vanishes (the tangent plane of the edge disk) has `(dF, dT)` onto `ℝ²` (`rank d(f₂, T) = 2`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -19,8 +7,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -45,7 +33,6 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
 
-/-- **Two functionals with witnesses are jointly onto `ℝ²`.** -/
 theorem surjective_pair_of_witnesses_G6C {V : Type*} [AddCommGroup V] [Module ℝ V]
     (c b : V →ₗ[ℝ] ℝ) {u w : V} (hu : c u ≠ 0) (hw : c w = 0) (hbw : b w ≠ 0) :
     Surjective fun v : V => (c v, b v) := by
@@ -57,7 +44,6 @@ theorem surjective_pair_of_witnesses_G6C {V : Type*} [AddCommGroup V] [Module �
   · field_simp
     ring
 
-/-- **A rank-two pair does not vanish on a plane of a three-space.** -/
 theorem exists_mem_ne_zero_of_finrank_range_G6C {V F : Type*} [AddCommGroup V] [Module ℝ V]
     [FiniteDimensional ℝ V] [AddCommGroup F] [Module ℝ F] (A : V →ₗ[ℝ] F) (b : V →ₗ[ℝ] ℝ)
     (hV : Module.finrank ℝ V = 3) (P : Submodule ℝ V) (hP : Module.finrank ℝ P = 2)
@@ -75,7 +61,6 @@ namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-/-- **Corner independence from a vanishing plane.** -/
 theorem surjective_faceFun_height_of_plane_G6C {Bs : BoundaryGaf02BasesV2 C.toChain}
     {p : W.Carrier} (hp : p ∈ Bs.edgeParent) (hT : C.toChain.heightRatio p = 4 * Δ)
     (Fn : W.Carrier → ℝ) (hFn : mvfderiv W.model Fn p ≠ 0)

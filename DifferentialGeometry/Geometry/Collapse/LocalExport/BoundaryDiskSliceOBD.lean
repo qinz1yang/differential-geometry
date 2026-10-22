@@ -5,34 +5,13 @@ import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingOpenTarget
 import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingDiffeomorph
 import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingCompositionBoundarySource
 
-/-!
-# The slice of a disk chart into a carrier of either kind (lane S-BD2c)
-
-Lane O-BD1 (by S-BD2c, suffix `_OBD`), group G8b (hlift, the cut facts `H`: kernel of
-`EdgeCutFacts74.fibre_disk`). The tree composes smooth embeddings only into boundaryless targets or
-through a boundaryless middle manifold; the slice `z ↦ φ (0, z)` of a disk chart
-`φ : ℝ¹ × D² → W` (middle `ℝ¹ × D²` has boundary, target `W` may have boundary) is handled here:
-
-* `isSmoothEmbedding_diskSlice_OBD`: `z ↦ (0, z)` is a smooth embedding `D² → ℝ¹ × D²`
-  (`isSmoothEmbedding_const_prodMk_of_centered_chart`);
-* `isSmoothEmbedding_slice_halfSpace_OBD` (generic): an `𝓡∂ 3`-manifold `N`, an open set `U` whose
-  `𝓡∂ 3`-structure is identified with a boundaryless `𝓡 3`-structure by a diffeomorphism `e`
-  followed by a local diffeomorphism embedding `ι` (`ι ∘ e = val`): `φ` with values in `U` has the
-  smooth-embedding slice (interior lift by `diffeomorph_comp_fromHalfSpace_OCX`, composition with
-  `comp_of_smoothBoundary` into the boundaryless chart manifold, back by
-  `localDiffeomorph_comp_toHalfSpace_OED`);
-* `isSmoothEmbedding_slice_of_interior_OBD`: the carrier form (`W.kind` closed: the boundaryless
-  composition; with boundary: the interior atlas and the generic form), for `φ` with values in
-  `W°`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Topology Manifold
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Topology
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -43,17 +22,11 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 local notation "ℝ¹" => EuclideanSpace ℝ (Fin 1)
 local notation "ℝ³" => EuclideanSpace ℝ (Fin 3)
 
-/-- The slice `z ↦ (0, z)` of `ℝ¹ × D²` is a smooth embedding. -/
 theorem isSmoothEmbedding_diskSlice_OBD :
     IsSmoothEmbedding (𝓡∂ 2) ((𝓡 1).prod (𝓡∂ 2)) ∞ (fun z : ClosedCell 2 => ((0 : ℝ¹), z)) :=
   isSmoothEmbedding_const_prodMk_of_centered_chart (0 : ℝ¹) (chartAt ℝ¹ (0 : ℝ¹))
     (mem_chart_source ℝ¹ (0 : ℝ¹)) (IsManifold.chart_mem_maximalAtlas (0 : ℝ¹)) (by simp)
 
-/-- **The slice of a disk chart into the interior of a half-space manifold** (generic form):
-`φ : ℝ¹ × D² → N` a smooth embedding into an `𝓡∂ 3`-manifold with values in an open set `U` whose
-`𝓡∂ 3`-structure is identified with a boundaryless `𝓡 3`-structure `cs` by a diffeomorphism `e`
-(followed by a local diffeomorphism embedding `ι` into `N`, `ι ∘ e = val`): the slice `z ↦ φ (0, z)`
-is a smooth embedding of the closed cell. -/
 theorem isSmoothEmbedding_slice_halfSpace_OBD {N N₀ : Type*} [TopologicalSpace N]
     [ChartedSpace (EuclideanHalfSpace 3) N] [IsManifold (𝓡∂ 3) ∞ N] [TopologicalSpace N₀]
     (cs : ChartedSpace ℝ³ N₀) (hN₀ : IsManifold (𝓡 3) ∞ N₀) (U : TopologicalSpace.Opens N)
@@ -84,8 +57,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
 
-/-- **The slice of a disk chart of a carrier of either kind**: a smooth embedding
-`φ : ℝ¹ × D² → W` into the interior has the smooth-embedding slice `z ↦ φ (0, z)`. -/
 theorem isSmoothEmbedding_slice_of_interior_OBD (W : CompactCarrier.{0})
     (φ : ℝ¹ × ClosedCell 2 → W.Carrier)
     (hφ : IsSmoothEmbedding ((𝓡 1).prod (𝓡∂ 2)) W.model ∞ φ)

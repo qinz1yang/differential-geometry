@@ -2,21 +2,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurv
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.TerminalScalarRay_P6L
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BoundedCurvatureAtDistanceNecks_P6L
 
-/-!
-# L6-A 第 5 层：ray-with-necks 的局部化（`_P6L`，合同表 §3 行 8，L6-A 接口）
-
-局部化合同 `docs/geometrization/chapter8/design-C11-P6-localization-contract-20261006.md` §2 与
-rev1 §R2：原 `exists_isometric_ray_with_spatialNecks_of_bounded_threshold`
-（`ST/BoundedCurvatureAtDistanceBoundedThreshold.lean:137`）的全局前提：
-* (D-final) `htime`：只传给 `TSR:490`（Df，只为紧致）⇒ **删去**（合同 §1.4，`TSR:490_P6L` 无 Df）；
-* (G) `hgradient`：只传给 `TSR:490` ⇒ 限于 `U i`，加先验半径 `Rad > rho` 与
-  `hU : ∀ i y, d_{Q·L}(x i, y) < Rad → ∀ᶠ τ in 𝓝[<] s i, B_τ(y, 2·rad_C/√(2Q i)) ⊆ U i`；
-* (W) `hW`：只在 segment 点 `γ(φ n) τ` 求值（原 l.306 取 `W0`、l.320 经 `Necks:109`），
-  ⇒ `∀ y ∈ U i`；成员关系：`d(x, γ(φ n) τ) = τ < rho < Rad`，`hU` 的移动球含球心
-  （`riemannianEDistOf_self`）⇒ `γ(φ n) τ ∈ U`；`Necks:109` 换 pointwise 版 `Necks_P6L`。
-pinching 不出现。private `:33` 无前提，原样复制为 private `_P6L`。证明体照抄；结论逐字。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -26,9 +11,9 @@ open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 universe u
 
@@ -91,10 +76,6 @@ private theorem eventually_scalar_le_on_inner_ball_of_pointed_convergence_P6L
   rw [heq] at h
   exact (le_abs_self _).trans h
 
-
-/-- **`_P6L`（L6-A 接口）**：原 `exists_isometric_ray_with_spatialNecks_of_bounded_threshold`
-（`BoundedThreshold:137`）。改动：删 `htime`；`hgradient`、`hW` 限于 `U i`；加 `Rad`（`rho < Rad`）
-与 `hU`（基点 `Q·L`-距离 `< Rad` 的点处移动球包含）。结论逐字。 -/
 theorem exists_isometric_ray_with_spatialNecks_of_bounded_threshold_P6L
     (P : ℕ → OrientedThreeStage.{u}) (a s : ℕ → ℝ) (A : ∀ i, (P i).ClosedSlab (a i) (s i))
     (Cgrad : ℝ≥0) (q : ℕ → ℝ) (U : ∀ i, Set (P i).Carrier)
@@ -307,78 +288,4 @@ theorem exists_isometric_ray_with_spatialNecks_of_bounded_threshold_P6L
       (lt_of_le_of_lt (min_le_right _ _) (by linarith only [halpha, halpha1])) heps hτpos hn hmin'
       (hW _ _ hUmem hq) hleft hright
 
-/-- consumer：原 `BoundedThreshold:137`（全局 `htime`/`hgradient`/`hW`）由 `_P6L` 版
-（`U i = univ`、`Rad = rho + 1`）推出；`htime` 不再需要。 -/
-example
-    (P : ℕ → OrientedThreeStage.{u}) (a s : ℕ → ℝ) (A : ∀ i, (P i).ClosedSlab (a i) (s i))
-    (Ctime Cgrad : ℝ≥0) (q : ℕ → ℝ)
-    (_htime : ∀ i y, ∀ t ∈ Ioo (a i) (s i), q i < (A i).flow.scalar t y →
-      |derivWithin (fun v => (A i).flow.scalar v y) (Iic t) t| ≤
-        Ctime * (A i).flow.scalar t y ^ 2)
-    (hgradient : ∀ i y, ∀ t ∈ Ioo (a i) (s i), q i < (A i).flow.scalar t y →
-      ∀ v : TangentSpace ThreeModel y,
-        |Perelman.CanonicalNeighborhood.scalarDifferential
-            ((A i).restrictIncoming le_rfl (A i).lt le_rfl).flow t y v| ≤
-          Cgrad * (A i).flow.scalar t y * Real.sqrt ((A i).flow.scalar t y) *
-            Real.sqrt (((A i).flow.base.metric t).inner y v v))
-    (x : ∀ i, ((A i).restrictIncoming le_rfl (A i).lt le_rfl).terminalRegularOpen)
-    (hQ : ∀ i, 1 ≤ (A i).flow.scalar (s i) (x i).val)
-    (hqQ : ∀ i, q i ≤ (A i).flow.scalar (s i) (x i).val)
-    {eps C1 C2 alpha : ℝ} (halpha : 0 < alpha) (halpha1 : alpha < 1 / 11)
-    (heps : 13000 * (13000 * eps) ≤
-      min (neckModelTolerance (alpha / 26000)) ((alpha / 26000) / 64))
-    (hW : ∀ i y, q i < (A i).flow.scalar (s i) y →
-      ∃ W : SpatialCanonicalWitness ((A i).flow.base.metric (s i)) eps C1 C2 y,
-        W.capTubeHasNeckChart eps)
-    {rho : ℝ} (hrho : 0 < rho) (f : ℕ → ℕ) (hf : StrictMono f)
-    (r : ℕ → ℝ) (hr : ∀ n, 0 < r n) (hrlim : Tendsto r atTop (𝓝 rho))
-    (Pl : PointedRiemannianManifold.{u, 0, 0} ThreeModel)
-    (F : PointedRiemannianConvergenceMaps
-      ({ obj := fun i =>
-          { M := ((A i).restrictIncoming le_rfl (A i).lt le_rfl).terminalRegularOpen
-            basepoint := x i
-            metric := scaleMetric ((A i).flow.scalar (s i) (x i).val)
-              (zero_lt_one.trans_le (hQ i)) ((A i).endpointTerminalLimitMetric (P i)).metric } } :
-        PointedRiemannianSeq.{u, 0, 0} ThreeModel) Pl f)
-    (M : MetricConvergenceData F)
-    (hcanonical : ∀ n, M.domain n = CanonicalMetricCompactness.canonicalSourceData F n)
-    (hradial : ∀ z : Pl.M, riemannianEDistOf Pl.metric Pl.basepoint z < ENNReal.ofReal rho)
-    (hcompact : ∀ R : ℝ, 0 ≤ R → R < rho →
-      IsCompact (riemannianClosedBallOf Pl.metric Pl.basepoint R))
-    (hcapture : ∀ n, riemannianClosedBallOf
-      (scaleMetric ((A (f n)).flow.scalar (s (f n)) (x (f n)).val)
-        (zero_lt_one.trans_le (hQ (f n))) ((A (f n)).endpointTerminalLimitMetric (P (f n))).metric)
-      (x (f n)) (r n) ⊆ F.target n)
-    (hlower : ∀ ε : ℝ, 0 < ε → ∀ᶠ n in atTop, ∀ y ∈ F.source n, ∀ v : TangentSpace ThreeModel y,
-      (1 - ε) * Pl.metric.inner y v v ≤
-        (scaleMetric ((A (f n)).flow.scalar (s (f n)) (x (f n)).val)
-          (zero_lt_one.trans_le (hQ (f n)))
-          ((A (f n)).endpointTerminalLimitMetric (P (f n))).metric).inner (F.map n y)
-          (mfderiv ThreeModel ThreeModel (F.map n) y v)
-          (mfderiv ThreeModel ThreeModel (F.map n) y v))
-    (z : ∀ n, ((A (f n)).restrictIncoming le_rfl (A (f n)).lt le_rfl).terminalRegularOpen)
-    (hfinite : ∀ n, riemannianEDistOf
-      (scaleMetric ((A (f n)).flow.scalar (s (f n)) (x (f n)).val)
-        (zero_lt_one.trans_le (hQ (f n))) ((A (f n)).endpointTerminalLimitMetric (P (f n))).metric)
-      (x (f n)) (z n) ≠ ⊤)
-    (hdist : Tendsto (fun n => (riemannianEDistOf
-      (scaleMetric ((A (f n)).flow.scalar (s (f n)) (x (f n)).val)
-        (zero_lt_one.trans_le (hQ (f n))) ((A (f n)).endpointTerminalLimitMetric (P (f n))).metric)
-      (x (f n)) (z n)).toReal) atTop (𝓝 rho))
-    (hhigh : Tendsto (fun n => metricScalarAt
-      ((A (f n)).endpointTerminalLimitMetric (P (f n))).metric (z n) /
-        (A (f n)).flow.scalar (s (f n)) (x (f n)).val) atTop atTop) :
-    let _ : EMetricSpace Pl.M := Pl.emetricSpace
-    ∃ g : C(Ico 0 rho, Pl.M), Isometry g ∧ g ⟨0, le_rfl, hrho⟩ = Pl.basepoint ∧
-      Tendsto (fun t => metricScalarAt Pl.metric (g t))
-        (comap (Subtype.val : Ico 0 rho → ℝ) (𝓝 rho)) atTop ∧
-      ∀ᶠ t : Ico 0 rho in comap (Subtype.val : Ico 0 rho → ℝ) (𝓝 rho),
-        Nonempty (SpatialNeck Pl.metric alpha (g t)) := by
-  intro _
-  exact exists_isometric_ray_with_spatialNecks_of_bounded_threshold_P6L P a s A Cgrad q
-    (fun _ => univ) (fun i y _ => hgradient i y) x hQ hqQ halpha halpha1 heps
-    (fun i y _ => hW i y) hrho f hf r hr hrlim Pl F M hcanonical hradial hcompact hcapture
-    hlower z hfinite hdist hhigh (lt_add_one rho)
-    (fun _ _ _ => Eventually.of_forall fun _ => subset_univ _)
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -1,27 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Kappa.KappaRegionalSeedWindowCXSK
 
-/-!
-# `hκRF`（final slab 区域 κ）⇐ CXSK 同款 seed-restricted window（S-CH11-HSCALU2 G2，后缀 `_P6M6`）
-
-HCLOSEF `hcloseF_plus_P6HF` 的新增 binder **`hκRF`**（`hκR` 的 final slab 实例：
-`time last < τ < horizon`，中心 / 区域 `c, U : stage (Fin.last _)`）的来源核。
-
-**核查结论**：CXSK `regionalKappa_of_seedWindow_center_CXSK` 的**结论**量化 `j : Fin eventCount`、
-`time j⁻ < τ < time j⁺`（event slab only），故不直接覆盖 final slab；但它的**输入** `hW`（CXCW 的
-seed-restricted window，亦即 `LocalKappaWindowAt_P6B` 的 seed 版）对 `v : Icc 0 horizon` 与
-`stageMetric (activeStage v) v` 泛型，**已包含 final slab 的 `v`**；`edist_lt_of_center_C11Q4`（中心三角）
-与 `seedScale_of_seedWindow_CXCW`（antitone + `hseedWin`）也与 slab 无关。因此 CXSK 的证明逐行适用于
-final slab，只需把 `j.castSucc` / `time j⁻ < τ < time j⁺` 换成 `Fin.last` / `time last < τ < horizon`，
-`activeStage τ = last` 无需显式出现（`hW` 里是 `activeStage v` 泛型）。
-
-* **`hκRF_of_seedWindow_center_P6M6`**（PROVED，输入 binder 与 CXSK 逐字同款）：结论 = `hcloseF_plus_P6HF` 的
-  `hκRF` binder 逐字（`Aκ := A`，`b ≤ ρV n`，`ρV n ≤ r n / 200`）；对**任意** `Kh : ℕ → ObservedHistory`
-  （CXSK 固定为 `F.tower.history (ind n)`）。
-* `hκRF_of_tower_seedWindow_P6M6`：CXSK 原形（tower `F`、`ind`、`hW` 在 `F.tower.history n` 上）⇒ 上式
-  取 `Kh := fun n => (F.tower.history (ind n)).toHistory`。
-`hW` 的供给与 CXSK 完全一致（`LocalKappaWindowAt_P6B` ⇐ KAPPA 链 / CXCW）；本块**不**新增 κ 结论假设。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -29,15 +7,13 @@ noncomputable section
 open Set Filter DifferentialGeometry MeasureTheory
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal NNReal Topology
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- **`hκRF` ⇐ seed-restricted window + 中心绑定（final slab，`_P6M6`）**：CXSK
-`regionalKappa_of_seedWindow_center_CXSK` 的 final slab 孪生，对任意 `Kh`。 -/
 theorem hκRF_of_seedWindow_center_P6M6 (Kh : ℕ → ObservedHistory.{u}) {nr : ℝ → ℝ} {A κ : ℝ}
     (hκ : 0 ≤ κ)
     (hW : ∃ T : ℝ, 0 < T ∧
@@ -120,11 +96,8 @@ theorem hκRF_of_seedWindow_center_P6M6 (Kh : ℕ → ObservedHistory.{u}) {nr :
   rw [ENNReal.ofReal_mul hκ, ENNReal.ofReal_pow hb.le] at h
   exact h
 
-/-- **tower 形（`_P6M6`）**：CXSK 原输入（`F` tower、`ind`、`hW` 在 `F.tower.history n` 上、同一
-`hseedWin` / `hanti`）⇒ `Kh := fun n => (F.tower.history (ind n)).toHistory` 上的 `hκRF`。这是 CXSK
-`regionalKappa_of_seedWindow_center_CXSK` 的 final slab 对应物（同一 `hW`，同一 `d.kappa`）。 -/
 theorem hκRF_of_tower_seedWindow_P6M6 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {nr : ℝ → ℝ} {A κ : ℝ} (hκ : 0 ≤ κ)
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {nr : ℝ → ℝ} {A κ : ℝ} (hκ : 0 ≤ κ)
     (hW : ∃ T : ℝ, 0 < T ∧
       ∀ n, let H := (F.tower.history n).toHistory;
       ∀ (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier) (r : ℝ),
@@ -212,4 +185,4 @@ theorem hκRF_of_tower_seedWindow_P6M6 {P : OrientedThreeStage.{u}} {g : P.Metri
     (hW.imp fun _ h => ⟨h.1, fun n => h.2 (ind n)⟩) Tn aSeed haT pT seedTrace r ρV hlate htime
     hsmall hvol hclock hρV hanti hseedWin
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

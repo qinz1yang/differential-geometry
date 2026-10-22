@@ -1,16 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.KcanBackward_O67
 
-/-!
-# CH12-O67, group 2: the K-can tree theorem (no local volume test `hloc`)
-
-`final_slab_punctured_cone_end_exclusion_of_trace_chains_kcan_O67` and
-`exists_normalized_scalar_bound_of_chain_traces_kcan_O67` are the O3 theorems of
-`MicroGlueTracedLocal` (l.678, l.940) with `(σ, hσlim, hloc)` replaced by the centre volume `hvx`
-(first blow-up, `exists_pointed_convergence_at_scalar_escape_of_traced_buffer_kcan_O23`) and the
-K-can second-blow-up volume `hvw` (`KcanBackward_O67`).  Proofs otherwise verbatim.
--/
-
-
 set_option autoImplicit false
 
 noncomputable section
@@ -19,12 +8,12 @@ open Set Filter
 open DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -113,7 +102,6 @@ private theorem punctured_cone_scaled_distance_bounds_kcan_O67 {c R A d B : ℝ}
       exact (by nlinarith only [hupper, hmul] : A * d ^ 2 ≤ 2 * B).trans (le_max_right _ _)
     have := Real.le_sqrt_of_sq_le hup
     linarith only [this]
-
 
 theorem final_slab_punctured_cone_end_exclusion_of_trace_chains_kcan_O67
     (H : ℕ → RetainedCoreHistory.{u}) (time : ℕ → ℝ)
@@ -359,8 +347,6 @@ theorem final_slab_punctured_cone_end_exclusion_of_trace_chains_kcan_O67
     rw [hdistH, hdistP] at h
     exact h
 
-
-
 theorem exists_normalized_scalar_bound_of_chain_traces_kcan_O67
     (H : ℕ → RetainedCoreHistory.{u}) (time : ℕ → ℝ)
     (A : ∀ i, ((H i).stage (Fin.last (H i).eventCount)).ClosedSlab
@@ -558,5 +544,4 @@ theorem exists_normalized_scalar_bound_of_chain_traces_kcan_O67
     hcover hcone (fun n => xW (n + m₀)) (hxW.comp (tendsto_add_atTop_nat m₀))
     (hQW'.comp (tendsto_add_atTop_nat m₀)) θ₂ hθ₂ htr₂ _ (by norm_num) hlower' hupper'
 
-
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

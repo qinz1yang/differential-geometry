@@ -5,10 +5,9 @@ import DifferentialGeometry.Geometry.Metric.Approximation.ScalarPrescribedCoordi
 open Set Filter Metric
 open scoped Topology
 
-
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 universe v
 variable {A : ℕ → Type v} [∀ i, MetricSpace (A i)] [∀ i, CompleteSpace (A i)]
@@ -72,4 +71,4 @@ theorem exists_subsequence_prescribed_kleinerLott_approximations_of_reciprocal_l
     (fun i => aPlus (φ (ψ i)))
     (fun S hS η hη => (hclose S hS η hη).mono fun _ hi => hi.2) hδ hδone
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

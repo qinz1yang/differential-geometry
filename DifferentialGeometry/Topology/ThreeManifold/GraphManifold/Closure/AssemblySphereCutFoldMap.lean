@@ -1,42 +1,21 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySphereCutOrientApplications
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySphereCutFoldStretch
 
-/-!
-# Chapter-14 assembly, L2 COMPARE A6-c, part 2: the fold of a capped component onto `W`
-
-Lane ASM-L2d. For the cut sphere `j` of `X : SphereCutCapped W S E` (no boundary tori) with its
-shell chart `c = X.shellChart j` (A6-a), and a slope `0 < a ≤ μ_j`:
-
-* `foldLift j a : X.Q → X.C`: on the shell `c (r z)`, `1 ≤ r ≤ 2`, the cut collar point at the
-  stretched height `foldStretch a s₀ μ (r - 1)`; elsewhere the inverse of the core (`coreInv`);
-* `foldMap j a := X.fold ∘ foldLift j a`: on the shell it is the seam collar
-  `S.collar (z, ± foldStretch (r - 1))` (`foldMap_smul`), at the unit sphere the seam itself
-  (`foldMap_unit`), off the ball of radius `3/2` it is `coreFold` (`foldMap_eq_coreFold`).
-
-On the punctured component `{x ∈ piece | x ∉ c '' ball 0 1}`:
-* `foldLift` is injective, onto the core preimage of the component, and hits height `0` exactly
-  on the unit sphere of `c`;
-* `foldMap` is injective, a local diffeomorphism off `c '' closedBall 0 1`, and the two sides meet
-  exactly along the unit spheres (`foldMap_cross`) and cover `W` (`foldMap_cover`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-/-- The closed shell `1 ≤ ‖x‖ ≤ 2`. -/
 def foldShell : Set (EuclideanSpace ℝ (Fin 3)) := {y | 1 ≤ ‖y‖ ∧ ‖y‖ ≤ 2}
 
-/-- The sign of the side `j` of the seam. -/
 def sideSign (j : Fin 2) : ℝ := if j.val = 0 then 1 else -1
 
 theorem sideSign_ne_zero (j : Fin 2) : sideSign j ≠ 0 := by
@@ -72,7 +51,6 @@ namespace SphereCutCapped
 variable {W : CompactCarrier.{u}} {S : SphereSeam W} {E : BoundaryTori W 0}
   (X : SphereCutCapped W S E)
 
-/-- The inverse of the core (off the core: a fixed point). -/
 def coreInv (x : X.Q.Carrier) : X.C.Carrier :=
   haveI := Classical.propDecidable
   if h : ∃ y, X.capping.core y = x then h.choose
@@ -100,7 +78,6 @@ theorem shellChart_symm_apply (j : Fin 2) {y : EuclideanSpace ℝ (Fin 3)}
 theorem shellChart_injOn (j : Fin 2) : InjOn (X.shellChart j) (Metric.closedBall 0 2) :=
   (X.shellChart j).injOn.mono (X.closedBall_subset_shellChart_source j)
 
-/-- The lift of the fold: the stretched cut collar on the shell, the inverse of the core elsewhere. -/
 def foldLift (j : Fin 2) (a : ℝ) (x : X.Q.Carrier) : X.C.Carrier :=
   haveI := Classical.propDecidable
   if x ∈ X.shellChart j '' foldShell then
@@ -110,7 +87,6 @@ def foldLift (j : Fin 2) (a : ℝ) (x : X.Q.Carrier) : X.C.Carrier :=
           ((shellPolar ((X.shellChart j).symm x)).2 - 1)))
   else X.coreInv x
 
-/-- **The fold of a capped component.** -/
 def foldMap (j : Fin 2) (a : ℝ) (x : X.Q.Carrier) : W.Carrier := X.fold (X.foldLift j a x)
 
 theorem foldLift_smul (j : Fin 2) (a : ℝ) (z : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)
@@ -129,8 +105,6 @@ theorem foldLift_of_notMem (j : Fin 2) (a : ℝ) {x : X.Q.Carrier}
   unfold foldLift
   rw [ite_eq_right hx]
 
-/-- The cut collar of the sphere `j` up to the top of the shell lies in the closed ball of radius
-`2` of the shell chart: below `s₀` in the open unit ball, above in the shell. -/
 theorem core_sphere_mem_shellChart (j : Fin 2) (z : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)
     {h : ℝ} (h0 : 0 ≤ h) (h1 : h ≤ X.shellBase j + X.shellSlope j) :
     (h < X.shellBase j ∧ X.capping.core (X.B.sphere (Fin.cast X.h2.symm j)
@@ -179,7 +153,6 @@ theorem core_sphere_mem_closedBall (j : Fin 2) (z : Metric.sphere (0 : Euclidean
       linarith
     exact ⟨_, foldShell_subset_closedBall (smul_mem_foldShell z hr1 hr2), he.symm⟩
 
-/-- The unit ball of the shell chart contains the cut sphere at height `0`. -/
 theorem core_sphere_zero_mem_ball (j : Fin 2) (w : ClosureSphere.{u}) :
     X.capping.core (X.B.sphere (Fin.cast X.h2.symm j) (w, halfZero)) ∈
       X.shellChart j '' Metric.ball 0 1 := by
@@ -188,7 +161,6 @@ theorem core_sphere_zero_mem_ball (j : Fin 2) (w : ClosureSphere.{u}) :
   change (0 : ℝ) < X.shellBase j
   exact X.shellBase_pos j
 
-/-- A point of the cut carrier off the cut spheres is interior (no boundary tori). -/
 theorem isInteriorPoint_of_ne_sphere {y : X.C.Carrier}
     (h : ∀ i w, y ≠ X.B.sphere i (w, halfZero)) : X.C.model.IsInteriorPoint y := by
   by_contra hy
@@ -201,7 +173,6 @@ theorem isInteriorPoint_of_ne_sphere {y : X.C.Carrier}
   · obtain ⟨i, w, rfl⟩ := mem_iUnion.mp hs
     exact h i w rfl
 
-/-- A collar point of the cut sphere `i` at positive height is interior. -/
 theorem isInteriorPoint_sphere (i : Fin X.B.sphereCount) (w : ClosureSphere.{u})
     {h : EuclideanHalfSpace 1} (h0 : 0 < h.val 0) (h1 : h.val 0 < 1) :
     X.C.model.IsInteriorPoint (X.B.sphere i (w, h)) := by
@@ -229,13 +200,11 @@ section Pieces
 variable [ConnectedSpace W.Carrier] (DQ : X.Q.Components) (h2 : DQ.count = 2)
 include h2
 
-/-- With two components, distinct cut spheres lie in distinct components. -/
 theorem spherePiece_injective : Injective (X.spherePiece DQ) := by
   have hb := (Fintype.bijective_iff_surjective_and_card (X.spherePiece DQ)).mpr
     ⟨X.spherePiece_surjective DQ, by simp [X.h2, h2]⟩
   exact hb.1
 
-/-- A point of the component of `j` off the cap of `j` is in the core. -/
 theorem mem_range_core_of_mem_spherePiece (j : Fin 2) {x : X.Q.Carrier}
     (hx : x ∈ DQ.piece (X.spherePiece DQ (Fin.cast X.h2.symm j)))
     (hcap : x ∉ range (X.capping.cap (Fin.cast X.h2.symm j))) : x ∈ range X.capping.core := by
@@ -300,7 +269,6 @@ theorem foldStretch_lt_one {r : ℝ} (hr : 1 ≤ r) (hr2 : r ≤ 2) :
 variable [ConnectedSpace W.Carrier] (DQ : X.Q.Components) (h2 : DQ.count = 2)
 
 include h2 ha haμ in
-/-- The lift of a point of the punctured component lies over the component. -/
 theorem core_foldLift_mem {x : X.Q.Carrier}
     (hx : x ∈ DQ.piece (X.spherePiece DQ (Fin.cast X.h2.symm j)))
     (hxb : x ∉ X.shellChart j '' Metric.ball 0 1) :
@@ -316,7 +284,6 @@ theorem core_foldLift_mem {x : X.Q.Carrier}
     exact hx
 
 include h2 ha haμ in
-/-- The lift is injective on the punctured component. -/
 theorem foldLift_injOn :
     InjOn (X.foldLift j a) {x | x ∈ DQ.piece (X.spherePiece DQ (Fin.cast X.h2.symm j)) ∧
       x ∉ X.shellChart j '' Metric.ball 0 1} := by
@@ -377,7 +344,6 @@ theorem foldLift_injOn :
 
 omit [ConnectedSpace W.Carrier] in
 include ha haμ in
-/-- The lift is onto the core preimage of the component. -/
 theorem exists_foldLift_eq {y : X.C.Carrier}
     (hy : X.capping.core y ∈ DQ.piece (X.spherePiece DQ (Fin.cast X.h2.symm j))) :
     ∃ x, (x ∈ DQ.piece (X.spherePiece DQ (Fin.cast X.h2.symm j)) ∧
@@ -422,8 +388,6 @@ theorem exists_foldLift_eq {y : X.C.Carrier}
       rw [X.foldLift_of_notMem j a hs, X.coreInv_core]
 
 include h2 ha haμ in
-/-- The lift of a point of the punctured component reaches height `0` only on the unit sphere of
-the shell chart. -/
 theorem foldLift_eq_sphere_zero {x : X.Q.Carrier}
     (hx : x ∈ DQ.piece (X.spherePiece DQ (Fin.cast X.h2.symm j)))
     (hxb : x ∉ X.shellChart j '' Metric.ball 0 1) {w : ClosureSphere.{u}}
@@ -459,7 +423,6 @@ theorem foldLift_eq_sphere_zero {x : X.Q.Carrier}
 
 omit [ConnectedSpace W.Carrier] in
 include ha haμ in
-/-- On the shell, the fold is the seam collar at the stretched signed height. -/
 theorem foldMap_smul (z : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) {r : ℝ} (hr : 1 ≤ r)
     (hr2 : r ≤ 2) :
     X.foldMap j a (X.shellChart j (r • (z : EuclideanSpace ℝ (Fin 3)))) =
@@ -473,7 +436,6 @@ theorem foldMap_smul (z : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) {r :
 
 omit [ConnectedSpace W.Carrier] in
 include ha haμ in
-/-- On the unit sphere, the fold is the seam. -/
 theorem foldMap_unit (z : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :
     X.foldMap j a (X.shellChart j (z : EuclideanSpace ℝ (Fin 3))) = S.collar (ULift.up z, 0) := by
   have h := X.foldMap_smul j ha haμ z le_rfl one_le_two
@@ -481,7 +443,6 @@ theorem foldMap_unit (z : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :
   exact h
 
 omit [ConnectedSpace W.Carrier] in
-/-- Off the ball of radius `3/2`, the fold is `coreFold`. -/
 theorem foldMap_eq_coreFold {x : X.Q.Carrier}
     (hx : x ∉ X.shellChart j '' Metric.closedBall 0 (3 / 2)) : X.foldMap j a x = X.coreFold x := by
   by_cases hs : x ∈ X.shellChart j '' foldShell
@@ -497,7 +458,6 @@ theorem foldMap_eq_coreFold {x : X.Q.Carrier}
     rw [X.foldLift_of_notMem j a hs, X.fold_coreInv]
 
 omit [ConnectedSpace W.Carrier] in
-/-- The cut sphere `i` at height `0` lies only in its own component. -/
 theorem spherePiece_eq_of_mem {i : Fin X.B.sphereCount} {w : ClosureSphere.{u}}
     {k : Fin DQ.count} (h : X.capping.core (X.B.sphere i (w, halfZero)) ∈ DQ.piece k) :
     X.spherePiece DQ i = k := by
@@ -512,7 +472,6 @@ theorem spherePiece_ne : X.spherePiece DQ (Fin.cast X.h2.symm 0) ≠
   simp at this
 
 include h2 ha haμ in
-/-- The fold is injective on the punctured component. -/
 theorem foldMap_injOn :
     InjOn (X.foldMap j a) {x | x ∈ DQ.piece (X.spherePiece DQ (Fin.cast X.h2.symm j)) ∧
       x ∉ X.shellChart j '' Metric.ball 0 1} := by
@@ -527,8 +486,6 @@ theorem foldMap_injOn :
     exact (X.spherePiece_ne DQ h2 (k0.trans k1.symm)).elim
 
 include h2 in
-/-- A core point of the component of `j` off the closed unit ball of the shell chart comes from an
-interior point of the cut carrier. -/
 theorem isInteriorPoint_of_core_mem {y : X.C.Carrier}
     (hy : X.capping.core y ∈ DQ.piece (X.spherePiece DQ (Fin.cast X.h2.symm j)))
     (hyb : X.capping.core y ∉ X.shellChart j '' Metric.ball 0 1) :
@@ -541,7 +498,6 @@ theorem isInteriorPoint_of_core_mem {y : X.C.Carrier}
   · exact hi (X.spherePiece_injective DQ h2 (X.spherePiece_eq_of_mem DQ hy))
 
 include h2 ha haμ in
-/-- **The fold is a local diffeomorphism off the closed unit ball of the shell chart.** -/
 theorem isLocalDiffeomorphAt_foldMap {x : X.Q.Carrier}
     (hx : x ∈ DQ.piece (X.spherePiece DQ (Fin.cast X.h2.symm j)))
     (hxb : x ∉ X.shellChart j '' Metric.closedBall 0 1) :
@@ -625,8 +581,6 @@ theorem isLocalDiffeomorphAt_foldMap {x : X.Q.Carrier}
     exact X.foldMap_eq_coreFold j hx'
 
 omit [ConnectedSpace W.Carrier] in
-/-- A point of the component of `j` outside the ball of radius `3/2` of the shell chart, the core
-image of an interior point (the top of the shell). -/
 theorem exists_coreFold_point :
     ∃ x, x ∈ DQ.piece (X.spherePiece DQ (Fin.cast X.h2.symm j)) ∧
       x ∉ X.shellChart j '' Metric.closedBall 0 (3 / 2) ∧
@@ -657,7 +611,6 @@ variable [ConnectedSpace W.Carrier] (DQ : X.Q.Components) (h2 : DQ.count = 2) {a
 
 include h2 ha ha0 ha1 in
 variable {X} in
-/-- **The two sides meet exactly along the unit spheres.** -/
 theorem foldMap_cross {x x' : X.Q.Carrier}
     (hx : x ∈ DQ.piece (X.spherePiece DQ (Fin.cast X.h2.symm 0)))
     (hxb : x ∉ X.shellChart 0 '' Metric.ball 0 1)
@@ -681,7 +634,6 @@ theorem foldMap_cross {x x' : X.Q.Carrier}
     rw [X.foldMap_unit 0 ha ha0 z, X.foldMap_unit 1 ha ha1 z]
 
 include ha ha0 ha1 in
-/-- **The two sides cover `W`.** -/
 theorem foldMap_cover (w : W.Carrier) :
     (∃ x, (x ∈ DQ.piece (X.spherePiece DQ (Fin.cast X.h2.symm 0)) ∧
       x ∉ X.shellChart 0 '' Metric.ball 0 1) ∧ X.foldMap 0 a x = w) ∨
@@ -708,4 +660,4 @@ end TwoSides
 
 end SphereCutCapped
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

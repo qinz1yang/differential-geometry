@@ -2,39 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedOrigi
 import DifferentialGeometry.Analysis.Calculus.Cutoff.BoundaryBlockModel
 import DifferentialGeometry.Geometry.Fibration.ActualStagePlaneData
 
-/-!
-# BCG03: the augmented reference-model table and its derivative image (lane BAUG-C, G1)
-
-Blueprint 207B, BCG03 (`B:8960–9131`: "planes follow CFS27 on interior blocks and retain all
-boundary blocks"); external draft 61 §1.4, §2.1, §2.5; dispositions D61-4, D61-5, D61-6. The
-augmented target is `H^∂ = H_int ⊕ ⊕_b ℝ²_b = BlockSpace (ι ⊕ κ ↦ ℝ²)` in the `planeAxis`
-encoding of BAUG-A (`boundaryAugmentedMap_BAUGA`). For a reference `a` with interior model
-`Φ_a : E → H_int` (the active-family formula), interior pruning `K_a`, whole boundary list
-`J_∂(a)` and the (BM) blocks `Φ^∂_{a,b} = R_a⁻¹𝓑(h_{a,b})` (`boundaryModel_BCG8b`):
-
-* the continuous linear maps `pr_int` (`augIntProjCLM_BAUGC`), `ι_int` (`augIntInclCLM_BAUGC`)
-  and the slot inclusions `augSlotCLM_BAUGC b`;
-* the augmented pruning `K^∂ = ι_int K pr_int + (id − ι_int pr_int)` (`augmentedPrune_BAUGC`):
-  `K^∂|_{H_∂} = id` (`augmentedPrune_apply_inr_BAUGC`, `augmentedPrune_slot_BAUGC`,
-  `augmentedPrune_eq_self_of_proj_eq_zero_BAUGC`) — it keeps the WHOLE boundary part;
-* the augmented model `Φ^∂_a = (Φ_a, (b ∈ J_∂(a) ? Φ^∂_{a,b} : 0)_b)` (`augmentedModel_BAUGC`,
-  unlisted boundary blocks identically zero), its slot decomposition
-  (`augmentedModel_eq_sum_BAUGC`) and `K^∂ ∘ Φ^∂ = Φ^∂[K ∘ Φ]` (`augmentedPrune_comp_model_BAUGC`);
-* the derivative (`hasFDerivAt_augmentedModel_BAUGC`): `D Φ^∂ = ι_int DΦ + Σ_b slot_b DΦ^∂_{a,b}`
-  (listed `b` only), hence for the plane `(P)` `L = im D(K^∂Φ^∂)(η(q))`:
-  `pr_int ∘ D = D(KΦ)` (`augIntProj_comp_augDeriv_BAUGC`), slot `b` of `D w` is
-  `planeBlockEmbed (DΦ^∂_{a,b} w)` or `0` (`augDeriv_apply_inr_BAUGC`);
-* the boundary slot bound `‖(D(K^∂Φ^∂)(z) w)_b‖ ≤ 2P_*‖w‖` for a (BM) block with `‖A‖ ≤ 1`
-  (`norm_augDeriv_inr_le_BAUGC`): the possibly large marker `R_a⁻¹` never enters;
-* the degenerate case `J_∂(a) = ∅` (`augmentedModel_empty_BAUGC`,
-  `range_augDeriv_empty_BAUGC`): the augmented model is `ι_int ∘ Φ` and the plane is
-  `ι_int(L_int)` — the closed shape;
-* norms: `norm_sq_eq_proj_add_slots_BAUGC`, `norm_le_proj_add_slot_BAUGC`,
-  `norm_augIntProj_le_BAUGC`, `norm_augIntIncl_BAUGC`, `norm_augSlotCLM_apply_le_BAUGC`;
-* consumer `bm_augmented_plane_BAUGC`: the plane map of the augmented (BM) model at a point, with
-  BCG.0's `P_*` — interior part exact, boundary slots `≤ 2P_*‖w‖`, unlisted slots zero.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -52,7 +19,6 @@ section CLM
 
 variable {ι κ : Type*}
 
-/-- `pr_{H_int}` as a continuous linear map. -/
 def augIntProjCLM_BAUGC :
     BlockSpace (fun _ : ι ⊕ κ => ℝ²) →L[ℝ] BlockSpace (fun _ : ι => ℝ²) :=
   ((PiLp.continuousLinearEquiv 2 ℝ fun _ : ι => WithLp 2 (ℝ² × ℝ)).symm :
@@ -71,7 +37,6 @@ theorem augIntProjCLM_eq_BAUGC (x : BlockSpace (fun _ : ι ⊕ κ => ℝ²)) :
     augIntProjCLM_BAUGC x = augmentedInteriorProj_BAUGA x :=
   rfl
 
-/-- `ι_int` as a continuous linear map. -/
 def augIntInclCLM_BAUGC :
     BlockSpace (fun _ : ι => ℝ²) →L[ℝ] BlockSpace (fun _ : ι ⊕ κ => ℝ²) :=
   ((PiLp.continuousLinearEquiv 2 ℝ fun _ : ι ⊕ κ => WithLp 2 (ℝ² × ℝ)).symm :
@@ -98,7 +63,6 @@ theorem augIntProj_incl_BAUGC (y : BlockSpace (fun _ : ι => ℝ²)) :
     augIntProjCLM_BAUGC (augIntInclCLM_BAUGC (κ := κ) y) = y :=
   rfl
 
-/-- `ι_int` is injective. -/
 theorem augIntInclCLM_injective_BAUGC :
     Function.Injective (augIntInclCLM_BAUGC (ι := ι) (κ := κ)) := fun y y' h => by
   have := congrArg augIntProjCLM_BAUGC h
@@ -106,8 +70,6 @@ theorem augIntInclCLM_injective_BAUGC :
 
 variable [DecidableEq κ]
 
-/-- The slot inclusion of the boundary component `b`: `B ↦` the block-space vector whose slot `b`
-is the plane encoding of `B`, every other slot zero. -/
 def augSlotCLM_BAUGC (b : κ) : ℝ × ℝ →L[ℝ] BlockSpace (fun _ : ι ⊕ κ => ℝ²) :=
   ((PiLp.continuousLinearEquiv 2 ℝ fun _ : ι ⊕ κ => WithLp 2 (ℝ² × ℝ)).symm :
       (ι ⊕ κ → WithLp 2 (ℝ² × ℝ)) →L[ℝ] BlockSpace (fun _ : ι ⊕ κ => ℝ²)).comp
@@ -143,7 +105,6 @@ section SumApply
 
 variable {ι κ : Type*} {α : Type*}
 
-/-- A finite sum in the block space is computed slot by slot. -/
 theorem blockSpace_sum_apply_BAUGC (s : Finset α) (f : α → BlockSpace (fun _ : ι ⊕ κ => ℝ²))
     (t : ι ⊕ κ) : (∑ a ∈ s, f a) t = ∑ a ∈ s, f a t :=
   map_sum (PiLp.proj (𝕜 := ℝ) 2 (fun _ : ι ⊕ κ => WithLp 2 (ℝ² × ℝ)) t) f s
@@ -154,7 +115,6 @@ section Norms
 
 variable {ι κ : Type*} [Fintype ι] [Fintype κ] [DecidableEq κ]
 
-/-- The plane encoding at most doubles the (sup) norm of `ℝ × ℝ`. -/
 theorem norm_planeBlockEmbed_le_BAUGC (B : ℝ × ℝ) : ‖planeBlockEmbed_BAUGA B‖ ≤ 2 * ‖B‖ := by
   have h1 : ‖planeBlockEmbed_BAUGA B‖ ^ 2 = |B.1| ^ 2 + |B.2| ^ 2 := by
     rw [WithLp.prod_norm_sq_eq_of_L2, planeBlockEmbed_fst_BAUGA, planeBlockEmbed_snd_BAUGA,
@@ -171,13 +131,11 @@ theorem norm_planeBlockEmbed_le_BAUGC (B : ℝ × ℝ) : ‖planeBlockEmbed_BAUG
   exact (pow_le_pow_iff_left₀ (norm_nonneg _) (by positivity) two_ne_zero).mp h4
 
 omit [DecidableEq κ] in
-/-- A block-space vector with a single nonzero slot has the norm of that slot. -/
 theorem norm_eq_of_single_slot_BAUGC (x : BlockSpace (fun _ : ι ⊕ κ => ℝ²)) (t₀ : ι ⊕ κ)
     (h : ∀ t, t ≠ t₀ → x t = 0) : ‖x‖ = ‖x t₀‖ := by
   rw [PiLp.norm_eq_of_L2, Finset.sum_eq_single t₀ (fun t _ ht => by rw [h t ht, norm_zero]; ring)
     (fun h0 => absurd (Finset.mem_univ t₀) h0), Real.sqrt_sq (norm_nonneg _)]
 
-/-- `‖slot_b B‖ ≤ 2‖B‖`. -/
 theorem norm_augSlotCLM_apply_le_BAUGC (b : κ) (B : ℝ × ℝ) :
     ‖augSlotCLM_BAUGC (ι := ι) b B‖ ≤ 2 * ‖B‖ := by
   rw [norm_eq_of_single_slot_BAUGC _ (Sum.inr b) fun t ht => ?_, augSlotCLM_apply_self_BAUGC]
@@ -187,14 +145,12 @@ theorem norm_augSlotCLM_apply_le_BAUGC (b : κ) (B : ℝ × ℝ) :
     · exact augSlotCLM_apply_ne_BAUGC (fun hb => ht (by rw [hb])) B
 
 omit [DecidableEq κ] in
-/-- `‖x‖² = ‖pr_int x‖² + Σ_b ‖x_b‖²`. -/
 theorem norm_sq_eq_proj_add_slots_BAUGC (x : BlockSpace (fun _ : ι ⊕ κ => ℝ²)) :
     ‖x‖ ^ 2 = ‖augIntProjCLM_BAUGC x‖ ^ 2 + ∑ b, ‖x (Sum.inr b)‖ ^ 2 := by
   rw [PiLp.norm_sq_eq_of_L2, PiLp.norm_sq_eq_of_L2, Fintype.sum_sum_type]
   rfl
 
 omit [DecidableEq κ] in
-/-- With at most one nonzero boundary slot `b₀`: `‖x‖ ≤ ‖pr_int x‖ + ‖x_{b₀}‖`. -/
 theorem norm_le_proj_add_slot_BAUGC (x : BlockSpace (fun _ : ι ⊕ κ => ℝ²)) (b₀ : κ)
     (h : ∀ b, b ≠ b₀ → x (Sum.inr b) = 0) :
     ‖x‖ ≤ ‖augIntProjCLM_BAUGC x‖ + ‖x (Sum.inr b₀)‖ := by
@@ -207,7 +163,6 @@ theorem norm_le_proj_add_slot_BAUGC (x : BlockSpace (fun _ : ι ⊕ κ => ℝ²)
   exact (pow_le_pow_iff_left₀ (norm_nonneg _) (by positivity) two_ne_zero).mp hsq
 
 omit [DecidableEq κ] in
-/-- With every boundary slot zero: `‖x‖ = ‖pr_int x‖`. -/
 theorem norm_eq_proj_of_slots_zero_BAUGC (x : BlockSpace (fun _ : ι ⊕ κ => ℝ²))
     (h : ∀ b, x (Sum.inr b) = 0) : ‖x‖ = ‖augIntProjCLM_BAUGC x‖ := by
   have hsq : ‖x‖ ^ 2 = ‖augIntProjCLM_BAUGC x‖ ^ 2 := by
@@ -216,7 +171,6 @@ theorem norm_eq_proj_of_slots_zero_BAUGC (x : BlockSpace (fun _ : ι ⊕ κ => �
   rw [← Real.sqrt_sq (norm_nonneg x), hsq, Real.sqrt_sq (norm_nonneg _)]
 
 omit [DecidableEq κ] in
-/-- `pr_int` is `1`-Lipschitz: `‖pr_int x‖ ≤ ‖x‖`. -/
 theorem norm_augIntProj_le_BAUGC (x : BlockSpace (fun _ : ι ⊕ κ => ℝ²)) :
     ‖augIntProjCLM_BAUGC x‖ ≤ ‖x‖ := by
   have hsq : ‖augIntProjCLM_BAUGC x‖ ^ 2 ≤ ‖x‖ ^ 2 := by
@@ -226,7 +180,6 @@ theorem norm_augIntProj_le_BAUGC (x : BlockSpace (fun _ : ι ⊕ κ => ℝ²)) :
   exact (pow_le_pow_iff_left₀ (norm_nonneg _) (norm_nonneg _) two_ne_zero).mp hsq
 
 omit [DecidableEq κ] in
-/-- `ι_int` is an isometry: `‖ι_int y‖ = ‖y‖`. -/
 theorem norm_augIntIncl_BAUGC (y : BlockSpace (fun _ : ι => ℝ²)) :
     ‖augIntInclCLM_BAUGC (κ := κ) y‖ = ‖y‖ :=
   (norm_eq_proj_of_slots_zero_BAUGC _ fun b => augIntInclCLM_apply_inr_BAUGC y b).trans
@@ -238,8 +191,6 @@ section Prune
 
 variable {ι κ : Type*} [Fintype ι] [Fintype κ]
 
-/-- **The augmented pruning** `K^∂ = ι_int K pr_int + (id − ι_int pr_int)`: CFS27's pruning on the
-interior blocks, the identity on the WHOLE boundary part `H_∂` (draft 61 §2.1, D61-4). -/
 def augmentedPrune_BAUGC
     (Kint : BlockSpace (fun _ : ι => ℝ²) →L[ℝ] BlockSpace (fun _ : ι => ℝ²)) :
     BlockSpace (fun _ : ι ⊕ κ => ℝ²) →L[ℝ] BlockSpace (fun _ : ι ⊕ κ => ℝ²) :=
@@ -254,7 +205,6 @@ theorem augmentedPrune_apply_inl_BAUGC (x : BlockSpace (fun _ : ι ⊕ κ => ℝ
   change Kint (augIntProjCLM_BAUGC x) i + (x (Sum.inl i) - x (Sum.inl i)) = _
   rw [sub_self, add_zero]
 
-/-- **`K^∂|_{H_∂} = id`, slotwise**: every boundary slot is kept. -/
 theorem augmentedPrune_apply_inr_BAUGC (x : BlockSpace (fun _ : ι ⊕ κ => ℝ²)) (b : κ) :
     augmentedPrune_BAUGC Kint x (Sum.inr b) = x (Sum.inr b) := by
   change (0 : WithLp 2 (ℝ² × ℝ)) + (x (Sum.inr b) - 0) = _
@@ -264,7 +214,6 @@ theorem augIntProj_augmentedPrune_BAUGC (x : BlockSpace (fun _ : ι ⊕ κ => �
     augIntProjCLM_BAUGC (augmentedPrune_BAUGC Kint x) = Kint (augIntProjCLM_BAUGC x) :=
   PiLp.ext fun i => augmentedPrune_apply_inl_BAUGC Kint x i
 
-/-- **`K^∂|_{H_∂} = id`**: a vector of `H_∂ = ker pr_int` is fixed by the augmented pruning. -/
 theorem augmentedPrune_eq_self_of_proj_eq_zero_BAUGC {x : BlockSpace (fun _ : ι ⊕ κ => ℝ²)}
     (hx : augIntProjCLM_BAUGC x = 0) : augmentedPrune_BAUGC Kint x = x := by
   refine PiLp.ext fun t => ?_
@@ -288,7 +237,6 @@ theorem augmentedPrune_slot_BAUGC [DecidableEq κ] (b : κ) (B : ℝ × ℝ) :
     augmentedPrune_BAUGC Kint (augSlotCLM_BAUGC (ι := ι) b B) = augSlotCLM_BAUGC b B :=
   augmentedPrune_eq_self_of_proj_eq_zero_BAUGC Kint (augIntProj_slot_BAUGC b B)
 
-/-- The pruning acts on an augmented map through its interior part only. -/
 theorem augmentedPrune_boundaryAugmentedMap_BAUGC {M : Type*}
     (Fint : M → BlockSpace (fun _ : ι => ℝ²)) (B : κ → M → ℝ × ℝ) (p : M) :
     augmentedPrune_BAUGC Kint (boundaryAugmentedMap_BAUGA Fint B p) =
@@ -307,7 +255,6 @@ section Model
 variable {ι κ E : Type*}
 
 open Classical in
-/-- The boundary blocks of a reference: the given block if `b` is listed, zero otherwise. -/
 def augmentedBlocks_BAUGC (J : Set κ) (Φb : κ → E → ℝ × ℝ) (b : κ) (z : E) : ℝ × ℝ :=
   if b ∈ J then Φb b z else 0
 
@@ -319,8 +266,6 @@ theorem augmentedBlocks_of_notMem_BAUGC {J : Set κ} (Φb : κ → E → ℝ × 
     (hb : b ∉ J) : augmentedBlocks_BAUGC J Φb b = 0 :=
   funext fun _ => by rw [augmentedBlocks_BAUGC, ite_eq_right hb]; rfl
 
-/-- **The augmented reference model** (draft 61 §2.5, D61-5): the interior model `Φ_a` on the
-interior slots, the (BM) block of every LISTED boundary component, zero on unlisted ones. -/
 def augmentedModel_BAUGC (Φint : E → BlockSpace (fun _ : ι => ℝ²)) (J : Set κ)
     (Φb : κ → E → ℝ × ℝ) : E → BlockSpace (fun _ : ι ⊕ κ => ℝ²) :=
   boundaryAugmentedMap_BAUGA Φint (augmentedBlocks_BAUGC J Φb)
@@ -343,8 +288,6 @@ theorem augIntProj_augmentedModel_BAUGC (Φint : E → BlockSpace (fun _ : ι =>
 
 variable [Fintype ι] [Fintype κ]
 
-/-- `K^∂ ∘ Φ^∂ = Φ^∂[K ∘ Φ]`: the augmented pruned model is the augmented model of the pruned
-interior model, with the SAME boundary blocks. -/
 theorem augmentedPrune_comp_model_BAUGC
     (Kint : BlockSpace (fun _ : ι => ℝ²) →L[ℝ] BlockSpace (fun _ : ι => ℝ²))
     (Φint : E → BlockSpace (fun _ : ι => ℝ²)) (J : Set κ) (Φb : κ → E → ℝ × ℝ) :
@@ -355,7 +298,6 @@ theorem augmentedPrune_comp_model_BAUGC
 variable [DecidableEq κ]
 
 omit [Fintype ι] in
-/-- **Slot decomposition**: `Φ^∂ = ι_int Φ + Σ_b slot_b(block_b)`. -/
 theorem augmentedModel_eq_sum_BAUGC (Φint : E → BlockSpace (fun _ : ι => ℝ²)) (J : Set κ)
     (Φb : κ → E → ℝ × ℝ) (z : E) :
     augmentedModel_BAUGC Φint J Φb z = augIntInclCLM_BAUGC (Φint z) +
@@ -386,16 +328,13 @@ theorem augmentedModel_eq_sum_BAUGC (Φint : E → BlockSpace (fun _ : ι => ℝ
 
 variable [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- The (BM) blocks `Φ^∂_{a,b} = R⁻¹𝓑(c_b + R A_b(z − z₀))` of one reference. -/
 def bmBlocks_BAUGC (c : κ → ℝ) (R : ℝ) (A : κ → E →L[ℝ] ℝ) (z₀ : E) : κ → E → ℝ × ℝ :=
   fun b => boundaryModel_BCG8b (c b) R (A b) z₀
 
 open Classical in
-/-- The derivative of the boundary blocks: `DΦ^∂_{a,b}` on listed `b`, zero otherwise. -/
 def augmentedBlockDeriv_BAUGC (J : Set κ) (Db : κ → E →L[ℝ] ℝ × ℝ) (b : κ) : E →L[ℝ] ℝ × ℝ :=
   if b ∈ J then Db b else 0
 
-/-- The derivative of the augmented model: `ι_int ∘ T_int + Σ_b slot_b ∘ T_b`. -/
 def augDeriv_BAUGC (Tint : E →L[ℝ] BlockSpace (fun _ : ι => ℝ²)) (Tb : κ → E →L[ℝ] ℝ × ℝ) :
     E →L[ℝ] BlockSpace (fun _ : ι ⊕ κ => ℝ²) :=
   augIntInclCLM_BAUGC (κ := κ).comp Tint + ∑ b, (augSlotCLM_BAUGC (ι := ι) b).comp (Tb b)
@@ -409,7 +348,6 @@ theorem augDeriv_apply_inl_BAUGC (Tint : E →L[ℝ] BlockSpace (fun _ : ι => �
     rw [ContinuousLinearMap.comp_apply]; exact augSlotCLM_apply_inl_BAUGC b _ i, add_zero]
   rfl
 
-/-- Slot `b` of the derivative is the plane encoding of `T_b`. -/
 theorem augDeriv_apply_inr_BAUGC (Tint : E →L[ℝ] BlockSpace (fun _ : ι => ℝ²))
     (Tb : κ → E →L[ℝ] ℝ × ℝ) (w : E) (b : κ) :
     augDeriv_BAUGC Tint Tb w (Sum.inr b) = planeBlockEmbed_BAUGA (Tb b w) := by
@@ -423,12 +361,10 @@ theorem augDeriv_apply_inr_BAUGC (Tint : E →L[ℝ] BlockSpace (fun _ : ι => �
   change (0 : WithLp 2 (ℝ² × ℝ)) + _ = _
   rw [zero_add]
 
-/-- **`pr_int ∘ D = T_int`**: the interior part of the augmented derivative is the interior one. -/
 theorem augIntProj_comp_augDeriv_BAUGC (Tint : E →L[ℝ] BlockSpace (fun _ : ι => ℝ²))
     (Tb : κ → E →L[ℝ] ℝ × ℝ) : augIntProjCLM_BAUGC.comp (augDeriv_BAUGC Tint Tb) = Tint :=
   ContinuousLinearMap.ext fun w => PiLp.ext fun i => augDeriv_apply_inl_BAUGC Tint Tb w i
 
-/-- **The derivative of the augmented model** (`D Φ^∂ = ι_int DΦ + Σ_{b listed} slot_b DΦ^∂_b`). -/
 theorem hasFDerivAt_augmentedModel_BAUGC {Φint : E → BlockSpace (fun _ : ι => ℝ²)} {J : Set κ}
     {Φb : κ → E → ℝ × ℝ} {z : E} {Dint : E →L[ℝ] BlockSpace (fun _ : ι => ℝ²)}
     (hint : HasFDerivAt Φint Dint z) {Db : κ → E →L[ℝ] ℝ × ℝ}
@@ -450,8 +386,6 @@ theorem hasFDerivAt_augmentedModel_BAUGC {Φint : E → BlockSpace (fun _ : ι =
   exact (augIntInclCLM_BAUGC.hasFDerivAt.comp z hint).add
     (HasFDerivAt.fun_sum fun b _ => (augSlotCLM_BAUGC b).hasFDerivAt.comp z (hblock b))
 
-/-- **The augmented pruned derivative** at a point where the pruned interior model and every
-listed (BM) block are differentiable. -/
 theorem fderiv_augmented_pruned_BAUGC
     (Kint : BlockSpace (fun _ : ι => ℝ²) →L[ℝ] BlockSpace (fun _ : ι => ℝ²))
     {Φint : E → BlockSpace (fun _ : ι => ℝ²)} {J : Set κ} {Φb : κ → E → ℝ × ℝ} {z : E}
@@ -463,9 +397,6 @@ theorem fderiv_augmented_pruned_BAUGC
   exact (hasFDerivAt_augmentedModel_BAUGC hint.hasFDerivAt
     fun b hbJ => (hb b hbJ).hasFDerivAt).fderiv
 
-/-- **The (BM) slot bound**: for (BM) blocks with `R ≠ 0` and rows `‖A_b‖ ≤ 1`, every boundary slot
-of the augmented derivative has `‖(D w)_b‖ ≤ 2P_*‖w‖` (zero on unlisted `b`); the marker `R⁻¹`
-of the model never enters. -/
 theorem norm_augDeriv_inr_le_BAUGC {P : ℝ} (hP : ∀ t, ‖fderiv ℝ boundaryBlock t‖ ≤ P)
     (Tint : E →L[ℝ] BlockSpace (fun _ : ι => ℝ²)) (J : Set κ) (c : κ → ℝ) {R : ℝ} (hR : R ≠ 0)
     {A : κ → E →L[ℝ] ℝ} (hA : ∀ b ∈ J, ‖A b‖ ≤ 1) (z₀ z w : E) (b : κ) :
@@ -487,7 +418,6 @@ theorem norm_augDeriv_inr_le_BAUGC {P : ℝ} (hP : ∀ t, ‖fderiv ℝ boundary
     positivity
 
 omit [Fintype ι] [NormedAddCommGroup E] [NormedSpace ℝ E] in
-/-- **The degenerate case `J_∂(a) = ∅`**: the augmented model is `ι_int ∘ Φ` (the closed shape). -/
 theorem augmentedModel_empty_BAUGC (Φint : E → BlockSpace (fun _ : ι => ℝ²))
     (Φb : κ → E → ℝ × ℝ) :
     augmentedModel_BAUGC Φint ∅ Φb = augIntInclCLM_BAUGC ∘ Φint :=
@@ -499,7 +429,6 @@ theorem augmentedModel_empty_BAUGC (Φint : E → BlockSpace (fun _ : ι => ℝ�
       add_zero]
     rfl
 
-/-- **The degenerate plane**: with `J_∂(a) = ∅` the augmented plane is `ι_int(L_int)`. -/
 theorem range_augDeriv_empty_BAUGC (Tint : E →L[ℝ] BlockSpace (fun _ : ι => ℝ²))
     (Db : κ → E →L[ℝ] ℝ × ℝ) :
     LinearMap.range (augDeriv_BAUGC Tint (augmentedBlockDeriv_BAUGC ∅ Db) :
@@ -516,15 +445,10 @@ theorem range_augDeriv_empty_BAUGC (Tint : E →L[ℝ] BlockSpace (fun _ : ι =>
     (augIntInclCLM_BAUGC (κ := κ)).toLinearMap
 
 omit [Fintype κ] [DecidableEq κ] in
-/-- The (BM) blocks are differentiable everywhere (`R ≠ 0`). -/
 theorem differentiableAt_bmBlocks_BAUGC (c : κ → ℝ) {R : ℝ} (hR : R ≠ 0) (A : κ → E →L[ℝ] ℝ)
     (z₀ z : E) (b : κ) : DifferentiableAt ℝ (bmBlocks_BAUGC c R A z₀ b) z :=
   (hasFDerivAt_boundaryModel_BCG8b (c b) hR (A b) z₀ z).differentiableAt
 
-/-- **Consumer: the plane of the augmented (BM) model** (draft 61 (P) with D61-5). For a pruned
-interior model differentiable at `z`, (BM) blocks with `R > 0` and rows `‖A_b‖ ≤ 1` on the list,
-and BCG.0's constant `P_*`: the interior part of `D(K^∂Φ^∂)(z)` is exactly `D(KΦ)(z)`, every
-boundary slot is bounded by `2P_*‖w‖`, and unlisted slots vanish. -/
 theorem bm_augmented_plane_BAUGC {P : ℝ} (hP : ∀ t, ‖fderiv ℝ boundaryBlock t‖ ≤ P)
     (Kint : BlockSpace (fun _ : ι => ℝ²) →L[ℝ] BlockSpace (fun _ : ι => ℝ²))
     {Φint : E → BlockSpace (fun _ : ι => ℝ²)} (J : Set κ) (c : κ → ℝ) {R : ℝ} (hR : 0 < R)

@@ -2,21 +2,17 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.OnePiec
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MobiusBlockAssembly
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Flatten
 
-/-!
-Actual raw certificates for the solid torus, the annulus product, and the filled Mobius model.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 private theorem solidTorusCarrier_connected : ConnectedSpace solidTorusCarrier.{u}.Carrier :=
   solidTorusDiscCircle.toHomeomorph.connectedSpace_iff.mpr inferInstance
@@ -79,4 +75,4 @@ theorem twistedIBundleRawPresentation_counts :
     twistedIBundleRawPresentation.{u}.pairing.count = 2 ∧
     twistedIBundleRawPresentation.{u}.externalCount = 1 := ⟨rfl, rfl, rfl⟩
 
-end GC.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

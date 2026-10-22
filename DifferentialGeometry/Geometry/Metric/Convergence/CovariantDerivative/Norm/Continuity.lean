@@ -1,8 +1,6 @@
 import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
-
 import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Restriction
 import DifferentialGeometry.Geometry.Connection.ChartFrame.RicciIdentitySmoothFrame
-
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -13,7 +11,6 @@ noncomputable section
 
 open Set Function
 open scoped Manifold ContDiff Topology BigOperators
-
 
 namespace DifferentialGeometry
 namespace CheegerGromovCompactness

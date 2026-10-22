@@ -1,26 +1,11 @@
 import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarSplittingBCP02
 
-/-!
-# Row BCP02 for a given height with the Z contract
-
-`CuspEmbedding.bcp02` (BCP23) proves BCP02 for the height `η` it chooses through BCP01. The LC88
-collar packet (`LocalExport/BoundaryCollarPacket.lean`) fixes its own smoothed depth coordinate,
-with the Z contract of B-5b's E8 / E6 (value, differential and Hessian `ε`-close to the collar
-height in the reference norms on `2 ≤ z ≤ 98`). This module proves BCP02 for EVERY such height:
-
-* `CuspEmbedding.bcp01_band_of_contract`: the BCP01 band clauses in `g`-norms from the Z contract
-  (the conversion steps of `CuspEmbedding.bcp01`);
-* `CuspEmbedding.bcp02_of_contract`: the conclusion of `CuspEmbedding.bcp02` (BCP02.a, BCP02.b with
-  buffer, the adapted clauses of quality `γ`) for the given `η`. The proof is that of
-  `CuspEmbedding.bcp02` with the given height in place of the BCP01 choice.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Bundle Manifold
-open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic GC.Endpoint GC.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
   DifferentialGeometry.Topology.Manifold DifferentialGeometry.Geometry.Connection
   DifferentialGeometry.Geometry.Riemannian.Geodesic
 open scoped Manifold ENNReal ContDiff
@@ -32,8 +17,6 @@ universe u
 variable {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {δ : ℝ}
   {X : Set W.Carrier}
 
-/-- The BCP01 band clauses in `g`-norms for any height with the Z contract (tolerance
-`ε ≤ 1/1000`, `K ≥ 1`, `0 ≤ δ ≤ 1/1000`). -/
 theorem CuspEmbedding.bcp01_band_of_contract (e : CuspEmbedding W g K δ X) (hK : 1 ≤ K)
     (hδ0 : 0 ≤ δ) (hδ : δ ≤ 1 / 1000) {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1 / 1000)
     {η : W.Carrier → ℝ} (hη : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ η)
@@ -80,9 +63,6 @@ theorem CuspEmbedding.bcp01_band_of_contract (e : CuspEmbedding W g K δ X) (hK 
     h2' (e.abs_hessian_height_le hK hδ0 (by linarith) hp)
   exact ⟨h0, ha1, ha2, hb1, hb2, hH, hb3⟩
 
-/-- **Row BCP02 for a given height.** For any smooth `η` with the Z contract at tolerance
-`0 < ε ≤ 1/1000` (`K ≥ 1`, `0 ≤ δ ≤ 1/1000`), the conclusion of `CuspEmbedding.bcp02` holds for
-this `η`: BCP02.a, BCP02.b on the buffer ball and the adapted clauses of quality `γ`. -/
 theorem CuspEmbedding.bcp02_of_contract [ConnectedSpace W.Carrier] (e : CuspEmbedding W g K δ X)
     (hK : 1 ≤ K) (hδ0 : 0 ≤ δ) (hδ : δ ≤ 1 / 1000) {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1 / 1000)
     {η : W.Carrier → ℝ} (hη : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ η)
@@ -187,11 +167,9 @@ theorem CuspEmbedding.bcp02_of_contract [ConnectedSpace W.Carrier] (e : CuspEmbe
   have hp₀R : r⁻¹ * (riemannianEDistOf g p₀ p₀).toReal ≤ R₁ := by
     rw [riemannianEDistOf_self, ENNReal.toReal_zero, mul_zero]
     exact hR₁0.le
-  -- BCP02.b with the buffer
   have hbuf := fun x x' (hx : r⁻¹ * (riemannianEDistOf g x p₀).toReal ≤ R₁)
       (hx' : r⁻¹ * (riemannianEDistOf g x' p₀).toReal ≤ R₁) =>
     e.bcp02_distortion (η := η) hβ hβ1 hδβ hr hR₁0 hρ hz4 hz96 hε'0 hε'40 hΔ hx hx'
-  -- the Lipschitz clause on the unit ball
   have hlip : ∀ x x' : W.Carrier, r⁻¹ * (riemannianEDistOf g x p₀).toReal < 1 →
       r⁻¹ * (riemannianEDistOf g x' p₀).toReal < 1 →
       |(η x - η p₀) / r - (η x' - η p₀) / r| ≤
@@ -210,15 +188,15 @@ theorem CuspEmbedding.bcp02_of_contract [ConnectedSpace W.Carrier] (e : CuspEmbe
       _ ≤ (1 + β ^ 2 / 20) * (r⁻¹ * (riemannianEDistOf g x x').toReal) := hup
       _ ≤ (1 + γ / 2) * (r⁻¹ * (riemannianEDistOf g x x').toReal) := by gcongr
   refine ⟨?_, hbuf, hlip, ?_, ?_, ?_⟩
-  · -- BCP02.a: the splitting
+  ·
     have hc : 0 < r⁻¹ * Real.exp (-z₀ / 2) := mul_pos (inv_pos.mpr hr) (Real.exp_pos _)
     have hinv₀ : invFunOn e.toFun cuspDomain p₀ = q₀ := hinv q₀ hq₀
     have hRle : β⁻¹ + β ≤ R₁ := by linarith only [hL]
     refine @hasEuclideanSplitting_of_coordinate_bounds W.Carrier
       ((inducedMetricSpace g).rescale r⁻¹ (inv_pos.mpr hr)) p₀ β (β ^ 2 / 20)
-      (r⁻¹ * Real.exp (-z₀ / 2)) hβ hβ1 (by positivity) (by linarith only [hb1]) ?_ Torus
+      (r⁻¹ * Real.exp (-z₀ / 2)) hβ hβ1 (by positivity) (by linarith only [hb1]) ?_ Topology.Torus
       (fun x => (η x - η p₀) / r) (fun x => (invFunOn e.toFun cuspDomain x).1)
-      (fun t t' => (riemannianEDistOf e.cusp.torusMetric t t').toReal) (by simp) ?_ ?_ Torus
+      (fun t t' => (riemannianEDistOf e.cusp.torusMetric t t').toReal) (by simp) ?_ ?_ Topology.Torus
       ((inducedMetricSpace e.cusp.torusMetric).rescale _ hc) id surjective_id (fun _ _ => rfl)
     · have hinvβ' : β * β⁻¹ = 1 := mul_inv_cancel₀ hβ.ne'
       have h3 : β ^ 3 < β := by nlinarith only [hβ, hβ1, hb1]
@@ -235,11 +213,11 @@ theorem CuspEmbedding.bcp02_of_contract [ConnectedSpace W.Carrier] (e : CuspEmbe
       rw [hinv₀] at hst
       exact e.bcp02_coverage hq₀ hβ hβ1 hr hδ0 hδβ hρ0 hρ
         (mul_le_mul_of_nonneg_left hRle hr.le) hRle hz4 hz96 hε'0.le hε'b hΔlip s t hst
-  · -- the chord test
+  ·
     exact fun c x₀ ℓ hℓ hℓγ hc hgeo hband hspeed => e.bcp02_chord hη
       (fun p hp h2 h98 => (hb p hp h2 h98).2.2.2.2.2.1) hγ0 hγ1 hr hrγ3 c x₀ ℓ hℓ hℓγ hc hgeo
       hband hspeed
-  · -- the image clause
+  ·
     exact e.bcp02_image hq₀ hγ0 hγ1 hr hrγ hδ0 hδγ hz4 hz96 hε'0.le hε'γ
       (by linarith only [hinvβ, hβ, hL]) hΔlip
   · intro x hx

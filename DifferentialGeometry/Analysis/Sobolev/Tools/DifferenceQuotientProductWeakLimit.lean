@@ -50,7 +50,6 @@ theorem norm_spatialDiffQuot_le (k : Fin d) (h : ℝ) (u : X) {C : ℝ} (hC : 0 
 
 end MeasureTheory.Lp
 
-
 namespace DifferentialGeometry.Analysis.Sobolev
 
 variable {d : ℕ} {μ : Measure ℝ} [IsLocallyFiniteMeasure μ]

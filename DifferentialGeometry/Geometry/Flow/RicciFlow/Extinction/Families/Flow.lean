@@ -7,15 +7,13 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.P
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.Preparation
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Projection
 
-
-
 noncomputable section
 
 open Bundle Manifold Set MeasureTheory
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+namespace DifferentialGeometry.RicciFlow.Extinction.Families
 
 open Surgery.Topology Width CurveShortening
 
@@ -58,7 +56,6 @@ theorem rfs_prepared_family_flow (B : RicciBackground (I := I) (M := Q) D a b)
     exists_projected_regular_family e B.lt solutions hcont (fun p => (hsol p).1.smooth)
       prepared (fun p z => congrArg Prod.fst ((hsol p).2.2.2 z))
   exact ⟨solutions, projected, hcont, hsol, hproj, hstart, hsmooth', hclass⟩
-
 
 private def rampThetabar (B₀ C L₀ Θ₀ a b : ℝ) : ℝ :=
   (Θ₀ + L₀) * Real.exp ((C + B₀) * (b - a))
@@ -631,4 +628,4 @@ theorem rfs_ramp_area_bounds (B : RicciBackground (I := I) (M := Q) D a b)
     lambda hlambda hlambda_one c hsol γ hagree hctr hcont hlen htot hLa
   exact ⟨hcont, hrange, hslope⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+end DifferentialGeometry.RicciFlow.Extinction.Families

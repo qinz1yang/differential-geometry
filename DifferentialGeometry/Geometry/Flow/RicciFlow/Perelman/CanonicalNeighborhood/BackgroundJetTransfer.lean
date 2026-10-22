@@ -3,32 +3,28 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborho
 import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Addition
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.PullbackTowerBounds
 
-
 set_option autoImplicit false
 noncomputable section
 open Set
 open scoped Manifold ContDiff Topology BigOperators
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 universe u
-
 
 def backgroundJetBudget (E' : Type*) [NormedAddCommGroup E'] [NormedSpace ℝ E'] (order : ℕ) :
     ℝ :=
   Real.sqrt ((3 / 2 : ℝ) ^ (2 + order)) *
       (1 + metricCovariantDerivativeComparisonConstant (E := E') 2 order * (order : ℝ)) + 2
 
-
 def backgroundJetSmallness (E' : Type*) [NormedAddCommGroup E'] [NormedSpace ℝ E'] (order : ℕ) :
     ℝ :=
   min (1 / 4) (backgroundJetBudget E' order)⁻¹
-
 
 def backgroundJetConstant (E' : Type*) [NormedAddCommGroup E'] [NormedSpace ℝ E'] (order : ℕ) :
     ℝ :=
@@ -38,7 +34,6 @@ def backgroundJetConstant (E' : Type*) [NormedAddCommGroup E'] [NormedSpace ℝ 
 section Constants
 
 variable (E' : Type*) [NormedAddCommGroup E'] [NormedSpace ℝ E'] (order : ℕ)
-
 
 theorem two_le_backgroundJetBudget : (2 : ℝ) ≤ backgroundJetBudget E' order := by
   have hCc : (0 : ℝ) ≤ metricCovariantDerivativeComparisonConstant (E := E') 2 order :=
@@ -67,7 +62,6 @@ theorem backgroundJetSmallness_le_inv :
 theorem backgroundJetSmallness_pos : 0 < backgroundJetSmallness E' order :=
   lt_min (by norm_num) (inv_pos.mpr (backgroundJetBudget_pos E' order))
 
-
 theorem two_le_backgroundJetConstant : (2 : ℝ) ≤ backgroundJetConstant E' order := by
   have hCc : (0 : ℝ) ≤ metricCovariantDerivativeComparisonConstant (E := E') 2 order :=
     metric_covariant_derivative_comparison_constant_nonneg (E := E') 2 order
@@ -88,7 +82,6 @@ theorem backgroundJetConstant_pos : 0 < backgroundJetConstant E' order :=
   lt_of_lt_of_le (by norm_num) (two_le_backgroundJetConstant E' order)
 
 end Constants
-
 
 section BackgroundChange
 
@@ -400,7 +393,6 @@ theorem tensor02CovDerivNormWith_le_of_metric_close
 
 end BackgroundChange
 
-
 section Discharge
 
 variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
@@ -437,7 +429,6 @@ theorem jet_zero_eq_metric_difference {h : ℝ → SmoothRiemannianMetric J N}
   simp only [ContMDiffSection.coe_sub, Pi.sub_apply, Tensor0SBundle.Tensor0SSpace.sub_apply,
     Tensor0SBundle.metricTensorField_apply]
   rw [hjet, hpull, hcross]
-
 
 def TransportedErrorTower.ofPullbackCrossOfClose
     {k : ℝ → SmoothRiemannianMetric I3 P} {g : ℝ → SmoothRiemannianMetric I3 M} {F : P → M}
@@ -546,14 +537,12 @@ def TransportedErrorTower.ofPullbackCrossOfClose
 
 end Discharge
 
-
 section NeckTransport
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
   [T2Space M] [SigmaCompactSpace M]
   {P : Type u} [TopologicalSpace P] [ChartedSpace ThreeSpace P] [IsManifold I3 ∞ P]
   [T2Space P] [SigmaCompactSpace P]
-
 
 def StrongNeck.transportOfComparisons {Dm : RealTimeInterval}
     {Sm : SolutionOn (I := I3) (M := P) Dm} {p : P} {D : RealTimeInterval}
@@ -603,7 +592,6 @@ def StrongNeck.transportOfComparisons {Dm : RealTimeInterval}
       (nk.comparison.mono hsub horder2 le_rfl) hUopen hV horder heps ha halpha' hdiff)
     hsmall hKeps hbase hcore hVsource htime hjet
 
-
 def SpatialNeck.transportOfComparisons {gm : SmoothRiemannianMetric I3 P} {p : P}
     {g : SmoothRiemannianMetric I3 M} {x : M} {alpha eps : ℝ} {V : Set P} {order' : ℕ}
     (nk : SpatialNeck gm alpha p) (hQ : 0 < metricScalarAt g x)
@@ -641,6 +629,6 @@ def SpatialNeck.transportOfComparisons {gm : SmoothRiemannianMetric I3 P} {p : P
 
 end NeckTransport
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 end

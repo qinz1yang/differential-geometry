@@ -3,24 +3,18 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HDrift_S90
 
 set_option autoImplicit false
 
-/-! # CH12-S90 G3b: `hDd_S90` — `HDd` of `[FROZEN v3] CH12-S72 NEWESC-fin` from (S4 block of the old models) + `HDdist`
-
-`HDd` (text copied from `escape_persistence_S83`) = `HDdist` (same prefix, conclusion = the DISTANCE form of the
-slow-patch drift: for `q ∈ B(Rold i' - L i')` with `x t = mold i' t q`, `d_{r⁻¹ g_r}(mold i' r q, x r) < L i'/2`)
-composed with the covering half `hD_S90`.  `HDdist` is the remaining flow-transport input (not proved here). -/
-
 noncomputable section
 open Set Filter Topology DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Tensor.RSTensor
-open Manifold GC.LongTime DifferentialGeometry.CheegerGromovCompactness
+open Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff ENNReal
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 theorem hDd_S90 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (wstar a : ℝ)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (wstar a : ℝ)
     (old : ℕ) (Hold : Fin old → FiniteVolumeHyperbolicModel.{u}) (sold : Fin old → ℝ)
     (mold : ∀ i (t : ℝ), sold i ≤ t → (Hold i).Carrier → (postStage F.observation t).Carrier)
     (Rold : Fin old → ℝ) (H : FiniteVolumeHyperbolicModel.{u}) (S : LatePointSequence_S13 F)
@@ -176,4 +170,4 @@ theorem hDd_S90 {P : OrientedThreeStage.{u}} {g : P.Metric}
     linarith
   exact hT0 i' r hri hT0r _ ⟨q, hq, hd⟩
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

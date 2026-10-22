@@ -1,22 +1,17 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.SphereCutComponents
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.SphereCapPuncturedFactors
 
-/-!
-The two actual pieces of a signed spherical cut map into the original ambient carrier.
-Their maps are injective and cover it, with exactly the common signed zero sphere as overlap.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 variable {W : CompactCarrier.{u}} (c : SphereCutSignedCollars W)
   (hs : ∀ j, (c j).source = sphereSignedCollarSource)
@@ -170,4 +165,4 @@ theorem sphereCutPuncturedFactorMap_covers (y : W.Carrier) :
   · refine Or.inr ⟨B.sphereCapPuncturedFactorHomeomorph (D) (1 : Fin 2) x, ?_⟩
     simpa only [sphereCutPuncturedFactorMap, Homeomorph.symm_apply_apply] using hx
 
-end GC.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

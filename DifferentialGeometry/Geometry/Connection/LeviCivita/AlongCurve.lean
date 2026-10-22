@@ -134,7 +134,6 @@ theorem hessian_apply_velocity_of_hasGeodesicEquationAt
 
 end CovariantDerivative
 
-
 namespace DifferentialGeometry.Geometry.Connection
 
 open Riemannian.CovariantDerivativeAlong

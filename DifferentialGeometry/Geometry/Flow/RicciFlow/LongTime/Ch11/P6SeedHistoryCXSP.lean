@@ -4,24 +4,16 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SeedScaleP6A
 
 set_option autoImplicit false
 
-/-!
-# CX-SPINE G1：history seed adapter
-
-本文件单独承接 P6SeedScaleP6A 的宽 import；pure geodesic kernel 与它分离。
-同一 history metric/seed/curve 的实例化，不生产 Claim 2。
--/
-
 noncomputable section
 
 open Set DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- 实际 seed consumer：小抛物曲率给起点界，固定 H 后同一 segment 交付 high tail。 -/
 theorem exists_seed_scalar_tail_CXSP
     {H : ObservedHistory.{u}} {t : Icc (0 : ℝ) H.horizon}
     {p : (H.stageAt t).Carrier} {r A Kb L : ℝ}
@@ -72,4 +64,4 @@ theorem exists_seed_scalar_tail_CXSP
   · exact seed_tail_length_lt_normalized_CXSP hA
       (seed_threshold_constants_CXSP Kb).1 hr hshort
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

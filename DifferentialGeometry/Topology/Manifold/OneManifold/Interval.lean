@@ -6,23 +6,6 @@ import DifferentialGeometry.Topology.Ehresmann.BoundaryInterval
 import DifferentialGeometry.Topology.Ehresmann.Interval
 import DifferentialGeometry.Topology.Manifold.BoundaryExtrema
 
-/-!
-# Compact connected one-manifolds with boundary are closed intervals
-
-Let `M` be a compact connected smooth one-manifold (model `𝓡∂ 1`) with nonempty boundary.
-
-* `exists_injective_noncritical_coordinate`: the double of `M` is a circle (`Double`,
-  `nonempty_addCircle_diffeomorph_of_finrank_eq_one`); the upper sheet misses a point of the lower
-  sheet, so cutting the circle there gives a smooth injective function `u : M → ℝ` with
-  nonvanishing derivative.
-* `boundary_value_eq_or_eq`: such a function takes its extreme values at boundary points, and
-  only there.
-* `nonempty_diffeomorph_Icc_of_boundary_nonempty`: the Ehresmann trivialization
-  `exists_boundary_interval_trivialization` over `[min u, max u]` has a one-point fibre, so
-  `M ≃ₘ [0, 1]`; `ncard_boundary_eq_two_of_boundary_nonempty`: `M` has exactly two boundary
-  points.
--/
-
 set_option autoImplicit false
 
 open Set Filter
@@ -36,7 +19,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanHalfSpace 1) M
   [IsManifold (𝓡∂ 1) ∞ M] [CompactSpace M] [T2Space M]
 
 omit [CompactSpace M] [T2Space M] in
-/-- A point of the collar of a boundary point that is not a boundary point. -/
 theorem exists_notMem_boundary_of_mem_boundary {p : M} (hp : p ∈ (𝓡∂ 1).boundary M) :
     ∃ x : M, x ∉ (𝓡∂ 1).boundary M := by
   let q : Bdry M := ⟨p, hp⟩
@@ -106,8 +88,6 @@ theorem exists_injective_noncritical_coordinate [ConnectedSpace M]
     exact h4
 
 omit [T2Space M] in
-/-- A continuous injective function on a compact connected one-manifold takes the values strictly between
-its extreme values only at interior points. -/
 theorem boundary_value_eq_or_eq [ConnectedSpace M] {u : M → ℝ} (hu : Continuous u) (hinj : Function.Injective u)
     {a b : ℝ} (ha : a ∈ range u) (hb : b ∈ range u) (hab : ∀ x, u x ∈ Icc a b)
     {p : M} (hp : p ∈ (𝓡∂ 1).boundary M) : u p = a ∨ u p = b := by
@@ -209,7 +189,6 @@ theorem exists_coordinate_boundary_values [ConnectedSpace M]
     mem_range_self xb⟩
   exact boundary_value_eq_or_eq hu.continuous hinj (mem_range_self xa) (mem_range_self xb) hIcc hx
 
-/-- A product with a one-point factor is diffeomorphic to the other factor. -/
 def prodSubsingletonDiffeomorph {E' H' F' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
     [TopologicalSpace H'] [TopologicalSpace F'] [ChartedSpace H' F'] (J : ModelWithCorners ℝ E' H')
     {E'' H'' X : Type*} [NormedAddCommGroup E''] [NormedSpace ℝ E''] [TopologicalSpace H'']
@@ -222,8 +201,6 @@ def prodSubsingletonDiffeomorph {E' H' F' : Type*} [NormedAddCommGroup E'] [Norm
   contMDiff_toFun := contMDiff_snd
   contMDiff_invFun := contMDiff_const.prodMk contMDiff_id
 
-/-- **Classification of compact one-manifolds with boundary.** A compact connected smooth
-one-manifold with nonempty boundary is diffeomorphic to the closed interval `[0, 1]`. -/
 theorem nonempty_diffeomorph_Icc_of_boundary_nonempty [ConnectedSpace M]
     (hb : ((𝓡∂ 1).boundary M).Nonempty) : Nonempty (M ≃ₘ⟮𝓡∂ 1, 𝓡∂ 1⟯ Icc (0 : ℝ) 1) := by
   obtain ⟨u, a, b, hab, hu, hinj, hreg, hbdy, ha, hb'⟩ := exists_coordinate_boundary_values hb
@@ -242,8 +219,6 @@ theorem nonempty_diffeomorph_Icc_of_boundary_nonempty [ConnectedSpace M]
   exact ⟨(Θ.symm.trans (prodSubsingletonDiffeomorph _ (𝓡∂ 1) f₀ hsub)).trans
     (DifferentialGeometry.Topology.Ehresmann.affineIntervalDiffeomorph a b).symm⟩
 
-/-- A compact connected smooth one-manifold with nonempty boundary has exactly two boundary
-points. -/
 theorem ncard_boundary_eq_two_of_boundary_nonempty [ConnectedSpace M]
     (hb : ((𝓡∂ 1).boundary M).Nonempty) : ((𝓡∂ 1).boundary M).ncard = 2 := by
   obtain ⟨u, a, b, hab, hu, hinj, hreg, hbdy, ⟨xa, hxa⟩, ⟨xb, hxb⟩⟩ :=

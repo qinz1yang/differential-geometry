@@ -1,16 +1,5 @@
 import DifferentialGeometry.Topology.FixedPoint.Brouwer
 
-/-!
-# A continuous map within `r` of the identity on a closed ball hits its center (CGP07)
-
-Blueprint 207B, CGP07 (`thm:fibration-marked-base-one-sheet`, B:4176–4247), existence step: for
-`H(u) = u_i(f_j(s_i(u)))/R_i` on the closed ball of radius `1/100` about `a`, cumulative value control
-gives `|H(u) - u| < 1/100`; the continuous map `u ↦ a + u - H(u)` carries that closed ball into itself,
-and Brouwer's fixed-point theorem gives `H(u) = a`. This is the only foundational input; it is the
-tree's `exists_fixedPoint_closedBall_of_continuous` (finite-dimensional inner product spaces), so the
-one- and two-dimensional bases are covered by the same statement.
--/
-
 set_option autoImplicit false
 open Metric
 
@@ -18,8 +7,6 @@ namespace DifferentialGeometry.Topology.FixedPoint
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
 
-/-- CGP07: a map that is continuous on `closedBall a r` and moves every point by at most `r`
-takes the value `a` somewhere in that ball. -/
 theorem exists_eq_center_of_norm_sub_le (H : E → E) {a : E} {r : ℝ} (hr : 0 ≤ r)
     (hc : ContinuousOn H (closedBall a r)) (hnear : ∀ u ∈ closedBall a r, ‖H u - u‖ ≤ r) :
     ∃ u ∈ closedBall a r, H u = a := by

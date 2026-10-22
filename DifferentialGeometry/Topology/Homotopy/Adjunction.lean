@@ -1,8 +1,6 @@
 import DifferentialGeometry.Topology.Homotopy.LoopTopology
 import DifferentialGeometry.Topology.Homotopy.Map
 
-
-
 noncomputable section
 
 open Set Function ContinuousMap
@@ -12,11 +10,9 @@ namespace DifferentialGeometry.Topology
 
 variable {K N X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 
-
 theorem genLoop_uncurry_apply (x : X) (p : GenLoop K (GenLoop N X x) GenLoop.const)
     (t : K ⊕ N → unitInterval) :
     GenLoop.genLoopGenLoopEquiv x p t = p (t ∘ Sum.inl) (t ∘ Sum.inr) := rfl
-
 
 theorem genLoop_uncurry_transAt [DecidableEq K] [DecidableEq N]
     (x : X) (i : K) (p q : GenLoop K (GenLoop N X x) GenLoop.const) :
@@ -26,8 +22,6 @@ theorem genLoop_uncurry_transAt [DecidableEq K] [DecidableEq N]
   ext t
   simp only [genLoop_uncurry_apply, GenLoop.transAt, GenLoop.coe_copy, Function.comp_apply]
   split_ifs <;> congr 2 <;> funext j <;> simp [Function.update_apply, Function.comp_def]
-
-
 
 def homotopyGroupIteratedLoopMulEquiv [DecidableEq K] [DecidableEq N] [Nonempty K] (x : X) :
     HomotopyGroup K (GenLoop N X x) GenLoop.const ≃* HomotopyGroup (K ⊕ N) X x where

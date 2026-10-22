@@ -2,48 +2,22 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GAr
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GTraceRows
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0FixOwnerV2
 
-/-!
-# FC39 GROUP G arcs (A2, A7): the faces of the final circle region, end disks and corners
-
-Lane FC39-G-ARC (external draft 58 §四 A2 and A7, disposition D58-5). For adapted edge–rim data
-`A` (any), a seam–face link `sf` and ANY handle-end layer `HE`:
-
-* `AdaptedEdgeRimDataV2.defIndex_GARC G` — the defining function of `A.circ` of the actual horizontal
-  label `G` (through the ONE label system `faceIndex`, `actualFace`);
-* `AdaptedEdgeRimDataV2.mem_traceSet_defIndex_iff_GARC` — its unrounded trace is the set of points of
-  `C₁` whose whole fibre lies in the residual face `G`;
-* **A2** `AdaptedEdgeRimDataV2.residualSet_inter_region_GARC` — the part of the residual face in the
-  circle region is the whole circle preimage of that trace (saturation:
-  `FC39RowsV2.residualSet_inter_region_eq_tube_GTR` of lane FC39-G-TRACE);
-* the corner point `cornerPt_GARC h b` of the end `(h, b)`: it lies on the trace of the face
-  `HE.handleFace h b` (identified by the accepted `face_handleFace_eq_residualSet`), it is a second
-  zero there, and conversely every second zero of the trace of a partitioned face is the corner
-  point of an end whose handle face is that face (`exists_handle_of_traceBd_GARC`);
-* **A7** `AdaptedEdgeRimDataV2.endDisk_inter_region_GARC` — `endDisk ∩ R = ` the whole circle fibre
-  over the corner point, which is also the rim (`rim_eq_fibre_GARC`);
-* `AdaptedEdgeRimDataV2.face_diff_region_subset_GARC` — the part of a partitioned face off the circle
-  region lies in the end disks of the handle ends with that face (`region_boundary`, `edge_faces`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
   {Pr : FC39PreparedV2 W E} {safe : ProducerSafeNeighbourhoods Pr.rows}
 
-/-! ## The defining function of a residual label and its trace -/
-
-/-- The defining function of `A.circ` attached to the actual horizontal label `G`. -/
 def AdaptedEdgeRimDataV2.defIndex_GARC (A : AdaptedEdgeRimDataV2 Pr safe)
     (G : Pr.rows.slim.ResidualFace) : Fin A.circ.definingCount :=
   A.labelled.globalFaces.faceIndex.symm (Pr.globalFaces.actualFace.symm (.horizontal G))
@@ -54,8 +28,6 @@ theorem AdaptedEdgeRimDataV2.faceOfDefining_defIndex_GARC (A : AdaptedEdgeRimDat
   unfold GlobalFaceLinkV2.faceOfDefining AdaptedEdgeRimDataV2.defIndex_GARC
   rw [Equiv.apply_symm_apply, Equiv.apply_symm_apply]
 
-/-- The trace of the defining function of `G`: the points of `C₁` whose whole fibre lies in the
-residual face `G`. -/
 theorem AdaptedEdgeRimDataV2.mem_traceSet_defIndex_iff_GARC {A : AdaptedEdgeRimDataV2 Pr safe}
     {G : Pr.rows.slim.ResidualFace} {c : A.circ.Base} :
     c ∈ A.circ.traceSet_GARC (A.defIndex_GARC G) ↔
@@ -63,7 +35,6 @@ theorem AdaptedEdgeRimDataV2.mem_traceSet_defIndex_iff_GARC {A : AdaptedEdgeRimD
   rw [A.labelled.globalFaces.mem_traceSet_iff_GARC, A.faceOfDefining_defIndex_GARC]
   rfl
 
-/-- The whole circle preimage in `A.circ` of a set of its base is the row tube of its image. -/
 theorem AdaptedEdgeRimDataV2.tube_eq_GARC (A : AdaptedEdgeRimDataV2 Pr safe) (K : Set A.circ.Base) :
     Subtype.val '' (A.circ.proj ⁻¹' K) = Pr.rows.circle.tube (A.labelled.circleLink.ι '' K) := by
   set Lk := A.labelled.circleLink
@@ -84,8 +55,6 @@ theorem AdaptedEdgeRimDataV2.tube_eq_GARC (A : AdaptedEdgeRimDataV2 Pr safe) (K 
     rw [mem_preimage, this]
     exact hc
 
-/-- **A2 (saturation, on the final circle region).** The part of the residual face `G` in the
-circle region is the whole circle preimage of the trace of its defining function. -/
 theorem AdaptedEdgeRimDataV2.residualSet_inter_region_GARC (A : AdaptedEdgeRimDataV2 Pr safe)
     (G : Pr.rows.slim.ResidualFace) :
     Pr.rows.slim.residualSet G ∩ A.circ.region =
@@ -118,13 +87,10 @@ theorem AdaptedEdgeRimDataV2.residualSet_inter_region_GARC (A : AdaptedEdgeRimDa
       ← Lk.fibre_eq_GARC] at hc
     exact hc
 
-/-! ## Partitioned faces -/
-
 variable {V : VertexLayer W} {vlink : VertexModelLink Pr.rows V} {O : PortLayer W E V}
   {circ' : CircleRegion W} {S : SeamLayer W V circ'} {F : FaceLayer W E V S O}
   {N : Pr.rows.SharedFace → TopologicalSpace.Opens W.Carrier}
 
-/-- The residual label chosen for a partitioned face. -/
 def SeamFacesLink.resLabel_GARC (sf : SeamFacesLink Pr.rows V vlink O S F N)
     (f : {f : Fin F.faceCount // F.faceKind f = .partitioned}) : Pr.rows.slim.ResidualFace :=
   (sf.exists_residual_of_partitioned_GARC f.2).choose
@@ -134,7 +100,6 @@ theorem SeamFacesLink.face_eq_resLabel_GARC (sf : SeamFacesLink Pr.rows V vlink 
     F.face f.1 = Pr.rows.slim.residualSet (sf.resLabel_GARC f) :=
   (sf.exists_residual_of_partitioned_GARC f.2).choose_spec
 
-/-- The trace of a partitioned face: the points of `C₁` whose whole fibre lies in the face. -/
 theorem AdaptedEdgeRimDataV2.mem_traceSet_face_iff_GARC {A : AdaptedEdgeRimDataV2 Pr safe}
     (sf : SeamFacesLink Pr.rows V vlink O S F N)
     {f : {f : Fin F.faceCount // F.faceKind f = .partitioned}} {c : A.circ.Base} :
@@ -142,7 +107,6 @@ theorem AdaptedEdgeRimDataV2.mem_traceSet_face_iff_GARC {A : AdaptedEdgeRimDataV
       c ∈ A.circ.cornerBase ∧ A.circ.fibre_GARC c ⊆ F.face f.1 := by
   rw [AdaptedEdgeRimDataV2.mem_traceSet_defIndex_iff_GARC, sf.face_eq_resLabel_GARC]
 
-/-- **A2 for a partitioned face.** -/
 theorem AdaptedEdgeRimDataV2.face_inter_region_GARC (A : AdaptedEdgeRimDataV2 Pr safe)
     (sf : SeamFacesLink Pr.rows V vlink O S F N)
     (f : {f : Fin F.faceCount // F.faceKind f = .partitioned}) :
@@ -151,7 +115,6 @@ theorem AdaptedEdgeRimDataV2.face_inter_region_GARC (A : AdaptedEdgeRimDataV2 Pr
   rw [sf.face_eq_resLabel_GARC]
   exact A.residualSet_inter_region_GARC _
 
-/-- The traces of distinct partitioned faces are disjoint. -/
 theorem AdaptedEdgeRimDataV2.traceSet_disjoint_GARC (A : AdaptedEdgeRimDataV2 Pr safe)
     (sf : SeamFacesLink Pr.rows V vlink O S F N)
     {f f' : {f : Fin F.faceCount // F.faceKind f = .partitioned}} (h : f ≠ f') :
@@ -162,9 +125,6 @@ theorem AdaptedEdgeRimDataV2.traceSet_disjoint_GARC (A : AdaptedEdgeRimDataV2 Pr
   obtain ⟨x, hx⟩ := A.circ.fibre_nonempty_GARC c
   exact Subtype.ext (F.eq_of_partitioned_meet_GARC f.2 ⟨x, hc.2 hx, hc'.2 hx⟩)
 
-/-! ## Corner points of the handle ends -/
-
-/-- The corner point of the end `b` of the handle `h`. -/
 def AdaptedEdgeRimDataV2.cornerPt_GARC (A : AdaptedEdgeRimDataV2 Pr safe)
     (h : Fin A.edges.handleCount) (b : Bool) : A.circ.Base :=
   A.circ.cornerChart (A.rims.handleCorner h b) (0, 0)
@@ -196,7 +156,6 @@ theorem AdaptedEdgeRimDataV2.cornerPt_mem_cornerBase_GARC (A : AdaptedEdgeRimDat
   · rw [h2, A.defining_second_cornerPt_GARC]
   exact (A.circ.chart_other _ l _ h1 h2 rimBox_two_zero_GARC).le
 
-/-- The corner points of distinct ends are distinct. -/
 theorem AdaptedEdgeRimDataV2.cornerPt_injective_GARC (A : AdaptedEdgeRimDataV2 Pr safe) :
     Injective fun hb : Fin A.edges.handleCount × Bool => A.cornerPt_GARC hb.1 hb.2 := by
   intro hb hb' heq
@@ -214,7 +173,6 @@ theorem AdaptedEdgeRimDataV2.cornerPt_injective_GARC (A : AdaptedEdgeRimDataV2 P
   rw [show A.cornerPt_GARC hb.1 hb.2 = A.cornerPt_GARC hb'.1 hb'.2 from heq]
   exact (A.circ.cornerChart _).map_source hs'
 
-/-- The fibre over the corner point lies in the face of `HE` at that end. -/
 theorem AdaptedEdgeRimDataV2.fibre_cornerPt_subset_GARC (A : AdaptedEdgeRimDataV2 Pr safe)
     (sf : SeamFacesLink Pr.rows V vlink O S F N) (HE : HandleEndLayer W V A.edges F)
     (h : Fin A.edges.handleCount) (b : Bool) :
@@ -226,12 +184,10 @@ theorem AdaptedEdgeRimDataV2.fibre_cornerPt_subset_GARC (A : AdaptedEdgeRimDataV
   rw [A.face_handleFace_eq_residualSet vlink sf HE h b]
   exact hmem.2
 
-/-- The handle face as a partitioned face. -/
 def HandleEndLayer.pface_GARC {H : EdgeLayer W} (HE : HandleEndLayer W V H F)
     (h : Fin H.handleCount) (b : Bool) : {f : Fin F.faceCount // F.faceKind f = .partitioned} :=
   ⟨HE.handleFace h b, HE.handleFace_kind h b⟩
 
-/-- **The corner point lies on the trace of the handle face.** -/
 theorem AdaptedEdgeRimDataV2.cornerPt_mem_traceSet_GARC (A : AdaptedEdgeRimDataV2 Pr safe)
     (sf : SeamFacesLink Pr.rows V vlink O S F N) (HE : HandleEndLayer W V A.edges F)
     (h : Fin A.edges.handleCount) (b : Bool) :
@@ -240,7 +196,6 @@ theorem AdaptedEdgeRimDataV2.cornerPt_mem_traceSet_GARC (A : AdaptedEdgeRimDataV
   rw [AdaptedEdgeRimDataV2.mem_traceSet_face_iff_GARC sf]
   exact ⟨A.cornerPt_mem_cornerBase_GARC h b, A.fibre_cornerPt_subset_GARC sf HE h b⟩
 
-/-- **The corner point is a second zero of the trace of any horizontal label.** -/
 theorem AdaptedEdgeRimDataV2.traceBd_cornerPt_GARC (A : AdaptedEdgeRimDataV2 Pr safe)
     (G : Pr.rows.slim.ResidualFace) (h : Fin A.edges.handleCount) (b : Bool) :
     A.circ.traceBd_GARC (A.defIndex_GARC G) (A.cornerPt_GARC h b) := by
@@ -250,8 +205,6 @@ theorem AdaptedEdgeRimDataV2.traceBd_cornerPt_GARC (A : AdaptedEdgeRimDataV2 Pr 
   rw [heq, A.faceOfDefining_defIndex_GARC] at h1
   cases h1
 
-/-- **Conversely**, a second zero of the trace of a partitioned face is the corner point of an end
-whose handle face is that face. -/
 theorem AdaptedEdgeRimDataV2.exists_handle_of_traceBd_GARC (A : AdaptedEdgeRimDataV2 Pr safe)
     (sf : SeamFacesLink Pr.rows V vlink O S F N) (HE : HandleEndLayer W V A.edges F)
     (f : {f : Fin F.faceCount // F.faceKind f = .partitioned}) {c : A.circ.Base}
@@ -273,9 +226,6 @@ theorem AdaptedEdgeRimDataV2.exists_handle_of_traceBd_GARC (A : AdaptedEdgeRimDa
   exact (F.eq_of_partitioned_meet_GARC f.2
     ⟨x, hc.2 hx, A.fibre_cornerPt_subset_GARC sf HE hb.1 hb.2 hx'⟩).symm
 
-/-! ## End disks and the circle region (A7) -/
-
-/-- The row rim of the end `(h, b)` is the fibre of `A.circ` over the corner point. -/
 theorem AdaptedEdgeRimDataV2.rimBase_eq_GARC (A : AdaptedEdgeRimDataV2 Pr safe)
     (h : Fin A.edges.handleCount) (b : Bool) :
     Pr.rows.junctions.rimBase (A.labelled.edgeLink.endOfHandle h b).1 =
@@ -289,7 +239,6 @@ theorem AdaptedEdgeRimDataV2.edgeRim_eq_fibre_GARC (A : AdaptedEdgeRimDataV2 Pr 
   rw [Pr.rows.junctions.rim_fibre _ (Pr.rows.edge.mem_cbase_of_edgeEnd_GSAFE _), A.rimBase_eq_GARC,
     A.labelled.circleLink.fibre_eq_GARC]
 
-/-- **The rim of the end `(h, b)` is the whole circle fibre over its corner point.** -/
 theorem AdaptedEdgeRimDataV2.rim_eq_fibre_GARC (A : AdaptedEdgeRimDataV2 Pr safe)
     (h : Fin A.edges.handleCount) (b : Bool) :
     (fun x : ClosedCell 2 => (A.edges.handle h).map (x, iccEnd b)) '' diskRim =
@@ -297,7 +246,6 @@ theorem AdaptedEdgeRimDataV2.rim_eq_fibre_GARC (A : AdaptedEdgeRimDataV2 Pr safe
   rw [A.labelled.edgeLink.handle_rim h (iccEnd b), ← A.edgeRim_eq_fibre_GARC,
     EdgeComponentsLink.endOfHandle, Pr.rows.edgeModels.endpointEquiv_apply]
 
-/-- **A7: `endDisk ∩ R` is the whole fibre over the corner point (the rim).** -/
 theorem AdaptedEdgeRimDataV2.endDisk_inter_region_GARC (A : AdaptedEdgeRimDataV2 Pr safe)
     (h : Fin A.edges.handleCount) (b : Bool) :
     (A.edges.handle h).endDisk b ∩ A.circ.region = A.circ.fibre_GARC (A.cornerPt_GARC h b) := by
@@ -317,8 +265,6 @@ theorem AdaptedEdgeRimDataV2.endDisk_inter_region_GARC (A : AdaptedEdgeRimDataV2
   · intro x hx
     exact ⟨Pr.rows.edge.rim_subset_disk_GSAFE _ hx, Pr.rows.rim_subset_region_GSAFE he hx⟩
 
-/-- **The part of a partitioned face off the circle region lies in the end disks of the handle
-ends with that face.** -/
 theorem AdaptedEdgeRimDataV2.face_diff_region_subset_GARC (A : AdaptedEdgeRimDataV2 Pr safe)
     (sf : SeamFacesLink Pr.rows V vlink O S F N) (HE : HandleEndLayer W V A.edges F)
     (f : {f : Fin F.faceCount // F.faceKind f = .partitioned}) :
@@ -364,4 +310,4 @@ theorem AdaptedEdgeRimDataV2.face_diff_region_subset_GARC (A : AdaptedEdgeRimDat
   rw [L.endDisk_eq, hend]
   exact hye'
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

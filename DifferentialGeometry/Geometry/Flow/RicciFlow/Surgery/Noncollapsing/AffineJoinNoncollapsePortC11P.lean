@@ -1,12 +1,11 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.AffineHistoryParabolicBall
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryNoncollapsePrefix
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreHistoryRestriction
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalNeighborhoodInduction
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryPresentation
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryNoncollapsingPresentation.Basic
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryExtension
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryNoncollapsePrefix.Basic
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.InitialLayerBallVolume
-
-/-!
-S-CH11-FIX6 port（astra `Noncollapsing/AffineJoinNoncollapse` 的 elaboration 修补；陈述 / 定义 /
-证明思路逐字不变）：`exists_noncollapsed_affine_join` 里 `have hT := T.property.2` 后补一行
-`change (T : ℝ) ≤ J.horizon at hT`（`J.toHistory.horizon` 与 `J.horizon` head 不同，`rw [hhor]` 不匹配）。
--/
 
 set_option autoImplicit false
 noncomputable section
@@ -16,9 +15,9 @@ open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.GeneralFlow
+namespace DifferentialGeometry.RicciFlow.Surgery
 
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -27,9 +26,6 @@ private theorem exists_stage_cast_preimage {P Q : OrientedThreeStage.{u}}
   cases h
   exact ⟨x, rfl⟩
 
-/-- Join the old and local tail noncollapse bounds on the actual concatenated
-history. The coefficient is chosen before the histories, from the fixed tail
-initial metric and the two positive coefficients and radius ceilings. -/
 theorem exists_noncollapsed_affine_join
     (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric)
     {ρglobal ρtail κH κT : ℝ}
@@ -118,4 +114,4 @@ theorem exists_noncollapsed_affine_join
         _ ≤ _ := hv
         _ ≤ _ := MeasureTheory.measure_mono (riemannianBallOf_mono _ _ hrange.1)
 
-end GC.GeneralFlow
+end DifferentialGeometry.RicciFlow.Surgery

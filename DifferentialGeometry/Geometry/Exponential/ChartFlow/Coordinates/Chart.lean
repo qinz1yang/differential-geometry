@@ -8,6 +8,7 @@ import DifferentialGeometry.Geometry.Geodesic.Local.Uniqueness
 import DifferentialGeometry.Geometry.Exponential.ChartFlow.Orbit.Basic
 import DifferentialGeometry.Geometry.Exponential.Defs
 import Mathlib.Geometry.Manifold.VectorBundle.Basic
+
 open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section

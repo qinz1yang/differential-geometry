@@ -1,23 +1,18 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryCollars
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryTopology
 
-/-!
-Actual signed seam maps into abstract torus-pairing quotients. The two half-collar maps agree at
-the zero section through the given matching, and therefore define a continuous signed fold.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Topology TopologicalSpace
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
-open DifferentialGeometry.Topology.Manifold GC.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Topology.ThreeManifold.Seifert
 open scoped Manifold ContDiff
 
 universe u
 
-namespace GC.GraphManifold.TorusPairing
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.TorusPairing
 
 variable {C : CompactCarrier.{u}}
 
@@ -563,7 +558,7 @@ theorem surgerySignedSeam_disjoint (P : TorusPairing C)
     · exact (hd (fun h => hij (Sum.inr.inj h))).le_bot ⟨hx, hxj⟩
 
 private theorem surgeryHalfLift_halfPoint (s : ℝ) (hs : 0 ≤ s) :
-    halfSpaceOneLift s = halfPoint s hs :=
+    halfSpaceOneLift s = halfSpacePoint s hs :=
   (halfPoint_eq_self (halfSpaceOneLift s) hs (max_eq_left hs).symm).symm
 
 theorem surgerySignedSeam_zero (P : TorusPairing C)
@@ -579,7 +574,7 @@ theorem surgerySignedSeam_negative (P : TorusPairing C)
       (P.surgerySideCollar j).target)
     (j : Fin P.count) (t : Torus) (s : ℝ) (hs : s ≤ 0) (hs1 : -1 < s) :
     P.surgerySignedSeam hd j (t, s) =
-      P.quotientMap (P.leftCollar j (t, halfPoint (-s) (neg_nonneg.mpr hs))) := by
+      P.quotientMap (P.leftCollar j (t, halfSpacePoint (-s) (neg_nonneg.mpr hs))) := by
   rw [P.surgerySignedSeam_apply hd j (t, s) ⟨hs1, hs.trans_lt zero_lt_one⟩]
   simp only [surgerySeamMap, hs, ↓reduceIte, surgeryHalfLift_halfPoint (-s) (neg_nonneg.mpr hs)]
 
@@ -588,7 +583,7 @@ theorem surgerySignedSeam_positive (P : TorusPairing C)
       (P.surgerySideCollar j).target)
     (j : Fin P.count) (t : Torus) (s : ℝ) (hs : 0 ≤ s) (hs1 : s < 1) :
     P.surgerySignedSeam hd j (t, s) =
-      P.quotientMap (P.rightCollar j (P.matching j t, halfPoint s hs)) := by
+      P.quotientMap (P.rightCollar j (P.matching j t, halfSpacePoint s hs)) := by
   by_cases hzero : s ≤ 0
   · have he : s = 0 := le_antisymm hzero hs
     subst s
@@ -599,4 +594,4 @@ theorem surgerySignedSeam_positive (P : TorusPairing C)
   · rw [P.surgerySignedSeam_apply hd j (t, s) ⟨(by linarith), hs1⟩]
     simp only [surgerySeamMap, hzero, ↓reduceIte, surgeryHalfLift_halfPoint s hs]
 
-end GC.GraphManifold.TorusPairing
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.TorusPairing

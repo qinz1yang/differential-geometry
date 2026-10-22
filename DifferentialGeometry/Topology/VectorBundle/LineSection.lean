@@ -4,14 +4,6 @@ import DifferentialGeometry.Topology.VectorBundle.ClosedDiscCompact
 import DifferentialGeometry.Topology.VectorBundle.UnitOrientation
 import Mathlib.Topology.Connected.Clopen
 
-/-!
-# Smooth unit sections in rank-one bundles
-
-A continuous unit section of an actual smooth rank-one Riemannian bundle is smooth. Locally it
-agrees with the smooth unit frame through its value, since the other unit vector has negative
-inner product. This supplies the regularity step in LFR51-T1 without a supplied smooth frame.
--/
-
 set_option autoImplicit false
 
 noncomputable section

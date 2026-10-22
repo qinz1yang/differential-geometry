@@ -12,7 +12,7 @@ open DifferentialGeometry.TensorMetric
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
@@ -22,7 +22,7 @@ set_option backward.isDefEq.respectTransparency false
 open Bundle Manifold MeasureTheory Set DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.L2
@@ -31,7 +31,7 @@ open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 open DifferentialGeometry.Analysis.Sobolev.TensorHilbert
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.PDE.DeTurck.RicciLinearization
+open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
 
 variable
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -41,7 +41,7 @@ variable
       [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
       [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
-open DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+open DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
@@ -214,11 +214,11 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [Boundary
 private theorem conn_self_zero
     (g : SmoothRiemannianMetric I M) (x : M)
     (u v : TangentSpace I x) :
-    PDE.DeTurck.connectionDifference (I := I) g g x u v = 0 := by
-  have h := PDE.DeTurck.connectionDifference_cocycle (I := I) g g g x u v
-  have h' : PDE.DeTurck.connectionDifference (I := I) g g x u v +
-      PDE.DeTurck.connectionDifference (I := I) g g x u v =
-      PDE.DeTurck.connectionDifference (I := I) g g x u v + 0 := by
+    RicciFlow.DeTurck.connectionDifference (I := I) g g x u v = 0 := by
+  have h := RicciFlow.DeTurck.connectionDifference_cocycle (I := I) g g g x u v
+  have h' : RicciFlow.DeTurck.connectionDifference (I := I) g g x u v +
+      RicciFlow.DeTurck.connectionDifference (I := I) g g x u v =
+      RicciFlow.DeTurck.connectionDifference (I := I) g g x u v + 0 := by
     rw [add_zero]
     exact h.symm
   exact add_left_cancel h'
@@ -228,9 +228,9 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [Boundary
 private theorem conn_antisymm
     (gA gB : SmoothRiemannianMetric I M) (x : M)
     (u v : TangentSpace I x) :
-    PDE.DeTurck.connectionDifference (I := I) gA gB x u v =
-      -PDE.DeTurck.connectionDifference (I := I) gB gA x u v := by
-  have h := PDE.DeTurck.connectionDifference_cocycle (I := I) gB gA gA x u v
+    RicciFlow.DeTurck.connectionDifference (I := I) gA gB x u v =
+      -RicciFlow.DeTurck.connectionDifference (I := I) gB gA x u v := by
+  have h := RicciFlow.DeTurck.connectionDifference_cocycle (I := I) gB gA gA x u v
   rw [conn_self_zero (I := I) (M := M) gA x u v] at h
   exact eq_neg_of_add_eq_zero_left h.symm
 
@@ -262,9 +262,9 @@ private theorem fix_eq_neg
     Tensor0SSpace.eval_neg, Tensor0SSpace.eval_eq, connectionDifferenceFib_apply_eval,
     conn_antisymm (I := I) (M := M) g₀ gB x (YZ 0) (YZ 1)]
   rw [← cotangentToDual_apply (I := I) om
-      (-PDE.DeTurck.connectionDifference (I := I) gB g₀ x (YZ 0) (YZ 1)),
+      (-RicciFlow.DeTurck.connectionDifference (I := I) gB g₀ x (YZ 0) (YZ 1)),
     ← cotangentToDual_apply (I := I) om
-      (PDE.DeTurck.connectionDifference (I := I) gB g₀ x (YZ 0) (YZ 1)),
+      (RicciFlow.DeTurck.connectionDifference (I := I) gB g₀ x (YZ 0) (YZ 1)),
     map_neg]
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -552,7 +552,7 @@ private theorem lie_kappa_unit
     (x : M) (m : Fin 3 → E) :
     unitModel (I := I) (M := M) g₀ 3
         (deTurckLieFirstOrderBackgroundLoweredConnectionDifference (I := I) (M := M) g₀ g₁ gB) x m =
-      g₁.inner x (PDE.DeTurck.connectionDifference (I := I) gB g₁ x
+      g₁.inner x (RicciFlow.DeTurck.connectionDifference (I := I) gB g₁ x
         ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 0))
         ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 1)))
         ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 2)) := by
@@ -1902,6 +1902,6 @@ theorem deTurckLieFirstOrder_h2_bound
   simpa only [B] using htame g₁ P htie hδ_le hδ_nonneg hbound
     A A hA hA hP2 hP3
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end

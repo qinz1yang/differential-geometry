@@ -1,13 +1,11 @@
 import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor03.CovariantDerivative
 
-
 open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
 open Bundle Manifold Set FiberBundle
 open scoped Manifold Topology ContDiff
-
 
 namespace DifferentialGeometry
 namespace Geometry

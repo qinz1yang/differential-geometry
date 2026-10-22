@@ -8,7 +8,7 @@ open Set Function TopologicalSpace Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Metric DifferentialGeometry.Topology.ThreeManifold.Surgery DifferentialGeometry.Topology.Manifold.Attachment
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.StandardCap
 universe u v w z
 private abbrev UniformE3 := EuclideanSpace ℝ (Fin 3)
 private abbrev UniformIC := (𝓡 2).prod 𝓘(ℝ)
@@ -112,4 +112,4 @@ theorem exists_uniform_finite_full_metric :
     exact ⟨injective_finiteFullWitnessMap I Fact.out transitionEnd_pos hδ f hf hdisj hs R c hc b,
       isLocalDiffeomorph_finiteFullWitnessMap I Fact.out transitionEnd_pos hδ f hf hdisj hs R c hc b⟩
   · exact pairwise_disjoint_finiteFullWitnessMaps I Fact.out transitionEnd_pos hδ f hf hdisj hs R c hc
-end DifferentialGeometry.PDE.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.StandardCap

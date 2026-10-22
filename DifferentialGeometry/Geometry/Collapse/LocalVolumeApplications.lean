@@ -9,7 +9,7 @@ noncomputable section
 open Set Metric Filter Bundle Manifold Real
 open scoped Manifold ContDiff Topology ENNReal
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Metric
-open DifferentialGeometry.Geometry.Comparison.Toponogov GC.MetricGeometry
+open DifferentialGeometry.Geometry.Comparison.Toponogov DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -22,7 +22,6 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-/-- A genuine Riemannian consumer of LC10, with the comparison generated from sectional bounds. -/
 theorem dimH_three_of_sectional_bound_and_chart
     {M : Type*} [MetricSpace M] [CompleteSpace M] [ChartedSpace H M]
     [IsManifold I ∞ M] [SigmaCompactSpace M] [T2Space (TangentBundle I M)]
@@ -59,7 +58,6 @@ theorem dimH_three_of_sectional_bound_and_chart
     (fun a b η hη => exists_arbitrarily_short_riemannian_curve g hmetric a b hη)
     hcomp q hρ hL (by norm_num) f hlower hupper hopen
 
-/-- Actual Riemannian distance coordinates consume LC13 and LC14 with the original constant. -/
 theorem packet_distance_coordinates_volume_lower
     {M : Type*} [MetricSpace M] [CompleteSpace M] [ChartedSpace H M]
     [IsManifold I ∞ M] [SigmaCompactSpace M] [T2Space (TangentBundle I M)]
@@ -86,7 +84,6 @@ theorem packet_distance_coordinates_volume_lower
   exact ⟨he, (volume_lower_of_local_image_cube g hEnorm hdim hlip.lipschitzOnWith
     he (v := distanceCoordinates 2 a q) hcube).1⟩
 
-/-- Actual curvature balls produce a limit and the LC15 implication on that same subsequence. -/
 theorem exists_pointed_limit_with_volume_implication
     {Z : ℕ → Type u} [∀ n, MetricSpace (Z n)] [∀ n, CompleteSpace (Z n)]
     [∀ n, ChartedSpace H (Z n)] [∀ n, IsManifold I ∞ (Z n)]
@@ -113,7 +110,6 @@ theorem exists_pointed_limit_with_volume_implication
     (hκzero.comp hφ.tendsto_atTop) (hρ.comp hφ.tendsto_atTop)
     (fun n => hsec (φ n)) hconv hdimlo
 
-/-- The LC11–13 adapters supply actual coordinate cubes on one tail of the chosen sequence. -/
 theorem eventually_local_coordinate_cubes_of_limit_dimension
     {X : Type*} [MetricSpace X] {Z : ℕ → Type*}
     [∀ n, MetricSpace (Z n)] [∀ n, CompleteSpace (Z n)]

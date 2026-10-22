@@ -1,28 +1,15 @@
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainSaturationJN74
 
-/-!
-# Draft 74, FDC03's `edge_region` at `D_R` (field `edge_region` of `JunctionRimFacts74`)
-
-Lane S-JUNCTIONS (by S-JUNCTIONS3), G9 part 1 (suffix `_JN74`). From the raw FDC03 set geometry
-(`mem_relInt_iff_JN74`: `int_{M₂} M^edge = M^edge ∩ {T < 4Δ}`), with no corner record:
-
-* `goodCut_edgeSet_inter_M₃_JN74`: on the actual chain, `M^edge ∩ M₃ = M^edge ∩ {T = 4Δ}`;
-* `cut_M₃_at_JN74`: the carried `M₃` is `M.ψ(M₃(D_R))` (the first half of G8's `hsat`);
-* **`cut_edgeSet_inter_M₃_eq_vertical_JN74`**: `edge_region` of the rim facts, i.e.
-  `P.cut.edgeSet ∩ P.cut.M₃ = (edgeBundle74 P.A P.cut F).vertical` for the produced stage geometry
-  `P`, for any edge facts `F` (the vertical face does not depend on the proof fields).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry GC.Endpoint GC.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Analysis
 open DifferentialGeometry.Topology.Manifold
-open GC.GraphManifold GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -41,8 +28,6 @@ variable (S : ClosedChainEZRowsSource_RGC K R M δ εr Λz) (B : ClosedBases74 S
   (hT : ClosedStrategyBelowV4 T (closedStrategyCompleteV4C (earlyDataSharedV4 K)))
   (hεr : εr < 1 / 2)
 
-/-- **On the actual chain, `M^edge ∩ M₃ = M^edge ∩ {T = 4Δ}`** (FDC03 (Last): the points of
-`M^edge` below the level are in `int_{M₂} M^edge`, the rim points are not). -/
 theorem goodCut_edgeSet_inter_M₃_JN74 (A : SmoothStageBases74 S) (hNb : T.Nb = maxNb_V4C)
     (hcw : T.cw = maxCw_V4C) :
     (S.goodCut_OCL B hT hεr).edgeSet ∩ (S.goodCut_OCL B hT hεr).M₃ =
@@ -67,7 +52,6 @@ theorem goodCut_edgeSet_inter_M₃_JN74 (A : SmoothStageBases74 S) (hNb : T.Nb =
     rw [S.height_eq_OCL, ClosedRegisterV4.edgeLevel_R74] at hxT
     exact absurd hxT (ne_of_lt h)
 
-/-- **The carried `M₃` is `M.ψ(M₃(D_R))`** (`M₂_at_OCL`, `edgeSet_at_OCL`, `relInt_image_R74`). -/
 theorem cut_M₃_at_JN74 (A : SmoothStageBases74 S) (zero : ZSP02SmoothExit74 S)
     (hNb : T.Nb = maxNb_V4C) (hcw : T.cw = maxCw_V4C) :
     (S.closedStagesAt_OCL B hT hεr A zero).cut.M₃ = M.ψ '' (S.goodCut_OCL B hT hεr).M₃ := by
@@ -118,9 +102,6 @@ private theorem edgeSet_inter_M₃_eq_vertical_of_images_JN74
     rw [← h2, ← hlevel]
     exact hh
 
-/-- **`edge_region` of the rim facts at `D_R`**: `M^edge ∩ M₃ = V_e` for the carried cut, where
-`V_e = {x ∈ source | f₂ x ∈ C₂, T x = 4Δ}` is the vertical face of the rows' edge bundle (which
-does not depend on the proof fields `F` of the edge facts). -/
 theorem cut_edgeSet_inter_M₃_eq_vertical_JN74 (A : SmoothStageBases74 S)
     (zero : ZSP02SmoothExit74 S) (hNb : T.Nb = maxNb_V4C) (hcw : T.cw = maxCw_V4C)
     (F : EdgeCutFacts74 (S.closedStagesAt_OCL B hT hεr A zero).A
@@ -137,11 +118,6 @@ theorem cut_edgeSet_inter_M₃_eq_vertical_JN74 (A : SmoothStageBases74 S)
     (S.cut_M₃_at_JN74 B hT hεr A zero hNb hcw)
     (S.goodCut_edgeSet_inter_M₃_JN74 B hT hεr A hNb hcw)
 
-/-- **The rim facts of the produced stage geometry from the three remaining primitives**
-(`rimBase` with its smoothness and the whole-fibre equality, and the corner model `local_faces`
-of `C₁`): the field `edge_region` is PRODUCED by `cut_edgeSet_inter_M₃_eq_vertical_JN74`
-(O-CL1's head `rims`, with the explicit primitives listed as the remaining gaps h1 / h2 / h3 /
-h5 of the residual table). -/
 def junctionRimFacts_ofPrimitives_JN74 (A : SmoothStageBases74 S) (zero : ZSP02SmoothExit74 S)
     (hNb : T.Nb = maxNb_V4C) (hcw : T.cw = maxCw_V4C)
     (Rw : StageCutRows74 (S.closedStagesAt_OCL B hT hεr A zero).A

@@ -6,7 +6,7 @@ open Set Filter Metric
 open scoped Topology
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 variable {A : ℕ → Type*} [∀ i, MetricSpace (A i)]
 variable {Y ι : Type*} [MetricSpace Y] [ProperSpace Y] [Finite ι]
@@ -106,4 +106,4 @@ theorem PointedGHConverges.exists_line_coordinates_of_reciprocal_local_geometry
         (fun i => (hσpos i).le) hL hdim hlocal hR))
     (h.exists_metric_segment_of_source_curves hcurves) hcurves aPlus aMinus hσpos hσ hp hm hangle
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

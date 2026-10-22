@@ -1,33 +1,21 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyCertificateSphereFaces
 
-/-!
-# Consumer: FC40 on a partitioned sphere face
-
-With the `hbase` input (`AssemblyCertificateSphereFaces.lean`) and the other FC40 inputs
-(`AssemblyCertificateFaces.lean`), `Surface.disk_face_count_sphereTwo` applies to every partitioned
-face of a `DecompositionCertificate` homeomorphic to `S²`: it carries exactly two handle end disks and
-exactly one circle-region stratum (`card_faceStratum_eq_one_and_card_faceEnd_eq_two`); that stratum is
-an arc (`loopOwner_ne_of_sphere`, `exists_unique_arc_of_sphere`), and the two end disks are the two
-ends of that arc (`handleFace_eq_iff_of_sphere`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 namespace DecompositionCertificate
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} (D : DecompositionCertificate W E)
 
-/-- **FC40 on a partitioned sphere face.** Two handle end disks and one stratum. -/
 theorem card_faceStratum_eq_one_and_card_faceEnd_eq_two {f : Fin D.faceCount}
     (hf : D.faceKind f = .partitioned) (φ : D.face f ≃ₜ SphereTwo) :
     Fintype.card (D.FaceStratum f) = 1 ∧ Fintype.card (D.FaceEnd f) = 2 :=
@@ -47,14 +35,12 @@ theorem subsingleton_faceStratum_of_sphere {f : Fin D.faceCount}
   Fintype.card_le_one_iff_subsingleton.1
     (D.card_faceStratum_eq_one_and_card_faceEnd_eq_two hf φ).1.le
 
-/-- A partitioned sphere face has no loop. -/
 theorem loopOwner_ne_of_sphere {f : Fin D.faceCount} (hf : D.faceKind f = .partitioned)
     (φ : D.face f ≃ₜ SphereTwo) (l : Fin D.loopFaceCount) : D.loopOwner l ≠ f := fun hl => by
   obtain ⟨i⟩ := D.nonempty_faceEnd_of_sphere hf φ
   have := (D.subsingleton_faceStratum_of_sphere hf φ).elim (D.faceSide f i) (.inr ⟨l, hl⟩)
   exact Sum.inl_ne_inr this
 
-/-- **A partitioned sphere face has exactly one arc.** -/
 theorem exists_unique_arc_of_sphere {f : Fin D.faceCount} (hf : D.faceKind f = .partitioned)
     (φ : D.face f ≃ₜ SphereTwo) :
     ∃ j : Fin D.arcFaceCount, D.arcOwner j = f ∧
@@ -64,7 +50,6 @@ theorem exists_unique_arc_of_sphere {f : Fin D.faceCount} (hf : D.faceKind f = .
   have := (D.subsingleton_faceStratum_of_sphere hf φ).elim (.inl ⟨j', hj'⟩) (D.faceSide f i)
   exact congrArg Subtype.val (Sum.inl_injective this)
 
-/-- **The two end disks of a partitioned sphere face are the two ends of its arc.** -/
 theorem handleFace_eq_iff_of_sphere {D : DecompositionCertificate W E} {f : Fin D.faceCount}
     (hf : D.faceKind f = .partitioned) (φ : D.face f ≃ₜ SphereTwo) {j : Fin D.arcFaceCount}
     (hj : D.arcOwner j = f) {h : Fin D.handleCount} {b : Bool} :
@@ -79,4 +64,4 @@ theorem handleFace_eq_iff_of_sphere {D : DecompositionCertificate W E} {f : Fin 
 
 end DecompositionCertificate
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

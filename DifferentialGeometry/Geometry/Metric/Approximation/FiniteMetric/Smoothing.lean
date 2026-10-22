@@ -6,24 +6,6 @@ import Mathlib.Geometry.Manifold.PartitionOfUnity
 import Mathlib.Geometry.Manifold.LocalDiffeomorph
 import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 
-/-!
-# Gluing chartwise bilinear fields into a smooth metric (LFR50, part A1, first half)
-
-For a finite-regularity Riemannian metric `g` (a `Bundle.ContMDiffRiemannianMetric I n`) on a
-manifold with a boundaryless model, `chartCoeff g p` is the coefficient field of `g` in the
-extended chart at `p`: `y ↦ g((φ_p)⁻¹ y)(D(φ_p)⁻¹ ·, D(φ_p)⁻¹ ·)`. This file proves
-
-* the chart calculus used below (chain rule for chart transitions, frames in charts);
-* `chartCoeff_transition`: the transformation law of chart coefficients under a transition;
-* `contDiffOn_chartCoeff`: the coefficients of a `C^n` metric, `2 ≤ n`, are `C²` on the chart
-  target;
-* `exists_smoothMetric_glued`: smooth symmetric positive bilinear fields `G i` on the model
-  space, pulled back by the charts at finitely many points `c i` and glued by a smooth
-  partition of unity subordinate to the chart sources, form a smooth Riemannian metric;
-* `chartCoeff_glued` and `chartCoeff_eq_sum_transition`: the chart coefficients of the glued
-  metric and of `g` in any chart, as partition-of-unity sums over the transitions.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -47,10 +29,8 @@ theorem mdifferentiableAt_extChartAt_symm_of_mem (q : M) {y : E}
   ((contMDiffOn_extChartAt_symm (n := ∞) q).contMDiffAt
     ((isOpen_extChartAt_target q).mem_nhds hy)).mdifferentiableAt (by simp)
 
-/-- The transition between the extended charts at `q` and `p`, as a map of the model space. -/
 def chartTransition (p q : M) : E → E := (extChartAt I p) ∘ (extChartAt I q).symm
 
-/-- The open set of the chart at `q` on which the transition to the chart at `p` is defined. -/
 def transitionDomain (p q : M) : Set E :=
   (extChartAt I q).target ∩ (extChartAt I q).symm ⁻¹' (extChartAt I p).source
 
@@ -143,7 +123,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-/-- The coefficient field of a finite-regularity metric in the extended chart at `p`. -/
 def chartCoeff {n : ℕ∞ω} (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _))
     (p : M) (y : E) : E →L[ℝ] E →L[ℝ] ℝ :=
   let D : E →L[ℝ] E := mfderiv 𝓘(ℝ, E) I (extChartAt I p).symm y
@@ -173,7 +152,6 @@ theorem chartCoeff_pos {n : ℕ∞ω}
   exact g.pos _ _ fun h0 =>
     hv (injective_mfderiv_extChartAt_symm (I := I) p hy (h0.trans (map_zero _).symm))
 
-/-- **Transformation law** of chart coefficients under a chart transition. -/
 theorem chartCoeff_transition {n : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) (p q : M) {y : E}
     (hy : y ∈ transitionDomain (I := I) p q) :
@@ -218,7 +196,6 @@ private theorem source_mfderiv_contMDiffAt {f : E → M} {x : E}
     ContinuousLinearMap.comp_apply, ContinuousLinearMap.one_def]
   rfl
 
-/-- The chart coefficients of a `C^n` metric, `2 ≤ n`, are `C²` on the chart target. -/
 theorem contDiffOn_chartCoeff {n : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) (hn : (2 : ℕ∞ω) ≤ n)
     (p : M) : ContDiffOn ℝ 2 (chartCoeff g p) (extChartAt I p).target := by
@@ -249,7 +226,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-/-- The pullback by the extended chart at `p` of a bilinear field on the model space. -/
 def chartPullbackForm (p : M) (G : E → E →L[ℝ] E →L[ℝ] ℝ) (x : M) : E →L[ℝ] E →L[ℝ] ℝ :=
   let D : E →L[ℝ] E := mfderiv I 𝓘(ℝ, E) (extChartAt I p) x
   let B : E →L[ℝ] E →L[ℝ] ℝ := G (extChartAt I p x)
@@ -327,8 +303,6 @@ private theorem contMDiffAt_chartPullbackForm_coeff_of_mem (p : M)
       (contMDiffAt_extChartAt' hx')
   exact hQx.congr_of_eventuallyEq heq
 
-/-- The coefficients of a chart pullback, cut off by a smooth function supported in the chart,
-against the local frames are smooth. -/
 theorem contMDiffOn_chartPullbackForm_coeff (p : M) {G : E → E →L[ℝ] E →L[ℝ] ℝ}
     (hG : ContDiff ℝ ∞ G) {χ : M → ℝ} (hχ : ContMDiff I 𝓘(ℝ, ℝ) ∞ χ)
     (hχs : tsupport χ ⊆ (extChartAt I p).source) (x₀ : M) (k l : Fin (Module.finrank ℝ E)) :
@@ -352,7 +326,6 @@ theorem contMDiffOn_chartPullbackForm_coeff (p : M) {G : E → E →L[ℝ] E →
 
 variable {ι : Type*} [Fintype ι]
 
-/-- The glued bilinear form `∑ᵢ ρᵢ · (φ_{cᵢ})^* Gᵢ`. -/
 def gluedForm (c : ι → M) (ρ : ι → M → ℝ) (G : ι → E → E →L[ℝ] E →L[ℝ] ℝ) (x : M) :
     TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ := by
   exact (∑ i, ρ i x • chartPullbackForm (I := I) (c i) (G i) x : E →L[ℝ] E →L[ℝ] ℝ)
@@ -373,9 +346,6 @@ theorem sum_partition_eq_one {s : Set M} (ρ : SmoothPartitionOfUnity ι I M s) 
   rw [← finsum_eq_sum_of_fintype]
   exact ρ.sum_eq_one hx
 
-/-- **Gluing.** Smooth symmetric positive bilinear fields on the model space, pulled back by the
-charts at the points `c i` and glued by a smooth partition of unity subordinate to the chart
-sources, form a smooth Riemannian metric. -/
 theorem exists_smoothMetric_glued (c : ι → M) (ρ : SmoothPartitionOfUnity ι I M univ)
     (hρ : ρ.IsSubordinate fun i => (extChartAt I (c i)).source)
     (G : ι → E → E →L[ℝ] E →L[ℝ] ℝ) (hG : ∀ i, ContDiff ℝ ∞ (G i))
@@ -443,7 +413,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   {ι : Type*} [Fintype ι]
 
-/-- The chart coefficients of a glued metric, as a sum over the chart transitions. -/
 theorem chartCoeff_glued (c : ι → M) (ρ : ι → M → ℝ)
     (hρ : ∀ i, tsupport (ρ i) ⊆ (extChartAt I (c i)).source)
     (G : ι → E → E →L[ℝ] E →L[ℝ] ℝ) (h : SmoothRiemannianMetric I M)
@@ -472,8 +441,6 @@ theorem chartCoeff_glued (c : ι → M) (ρ : ι → M → ℝ)
     rw [hv, hw]
     rfl
 
-/-- The chart coefficients of a finite-regularity metric, as the partition-of-unity sum of the
-transformed coefficients in the other charts. -/
 theorem chartCoeff_eq_sum_transition {n : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) (c : ι → M)
     (ρ : ι → M → ℝ) (hρ : ∀ i, tsupport (ρ i) ⊆ (extChartAt I (c i)).source)

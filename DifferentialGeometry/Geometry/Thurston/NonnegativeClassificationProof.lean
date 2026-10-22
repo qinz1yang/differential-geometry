@@ -30,52 +30,19 @@ import DifferentialGeometry.Geometry.Thurston.ProjectiveSumDihedral
 import DifferentialGeometry.Geometry.Thurston.SphericalProductUniversalCover
 import DifferentialGeometry.Geometry.Thurston.EquivariantRoundMetricA5Closure
 
-/-!
-# Closed nonnegatively curved `3`-manifolds carry a spherical, `S² × ℝ` or flat structure
-
-Chapter 7, packet P8 (Hamilton 1986). `closed_nonnegative_sectional_classification_proved` has the
-statement of the admitted `closed_nonnegative_sectional_classification`; it is assembled from the
-Ricci flow results of the tree. `closedNonnegativeClassification` discharges the named input
-`ClosedNonnegativeClassification` and `geometrizes_of_sectional_nonneg_proved` feeds it, with
-`flatStructurePrime` and the `S² × ℝ` packets, to `geometrizes_of_nonnegative_of_classification`.
-
-* Assembly `exists_geometricStructure_of_sectional_nonneg` (model `𝓡 3`): run the flow from `g`
-  (`flow_to_seed`), keep the curvature operator nonnegative
-  (`metric_curvature_operator_nonnegative_preserved`), and at time `T / 2` use the constant rank
-  trichotomy `0, 1, 3` with a parallel kernel (strong maximum principle).
-* Rank `0`: the metric is flat and P4 gives a Euclidean atlas
-  (`exists_euclideanStructure_of_metricRm04At_eq_zero`).
-* Rank `3`: sectional curvature is positive, so Ricci is positive; Hamilton 1982
-  (`hamilton_admits_constant_positive_sectional_curvature`) and rescaling give a spherical atlas
-  (`exists_sphericalStructure_of_hasPositiveSectionalCurvature`).
-* Rank `1`: the flow is transported to the model `morseModelThree`, the image line is parallel and
-  the universal cover splits as `N × ℝ` with `N` compact of positive curvature
-  (`exists_sphericalProductStructure_of_parallelLine`). Deck transformations act by isometries
-  `φ × (affine)`; the local lemma `exists_isometryInvariant_roundMetric` (proved by
-  `exists_isometryInvariant_roundMetric_proved`, `EquivariantRoundMetricA5Closure`) gives a
-  round metric on `N` invariant under every isometry; it descends along the universal cover
-  (`GeometricStructure.ofFold`, `metricFiberCompatible_proj_of_deck_invariant`).
-* `exists_isometryInvariant_roundMetric` is equivariant uniformization of `S²`: by Hamilton 1988
-  the normalized Ricci flow of a positively curved surface converges to constant curvature, and by
-  uniqueness every isometry of the initial metric is an isometry of the limit (alternatively:
-  uniformization, and compact subgroups of the Möbius group are conjugate into `O(3)`).
-* A carrier with empty boundary is treated through its interior atlas on the type synonym
-  `InteriorCopy` (`exists_geometricStructure_of_boundaryless`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Riemannian.Topology
 open DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
-open GC.Geometry.SphericalProduct
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.Geometry.SphericalProduct
 open scoped Manifold ContDiff
 
-namespace GC.Geometry
+namespace DifferentialGeometry.Geometry
 
 universe u
 
@@ -143,13 +110,12 @@ theorem exists_sphericalStructure_of_hasPositiveSectionalCurvature
   have hcs : HasConstantSectionalCurvature g₂ 1 := by
     rw [hasConstantSectionalCurvature_iff]
     intro x X Y
-    rw [DifferentialGeometry.PDE.RicciFlow.metricRm04StandardAt_scaleMetric, hg₁ x X Y]
+    rw [DifferentialGeometry.RicciFlow.metricRm04StandardAt_scaleMetric, hg₁ x X Y]
     simp only [g₂, scaleMetric, FunLike.coe_smul, Pi.smul_apply, smul_eq_mul]
     ring
   have hg := DifferentialGeometry.RiemannianMetricComplete.of_compact g₂
   exact ⟨⟨.spherical, g₂, hg, hasThurstonAtlas_spherical_of_hasConstantSectionalCurvature g₂ hg hcs,
     fun h => by cases h⟩, rfl⟩
-
 
 theorem exists_sphericalProductStructure_of_parallelLine
     (g : SmoothRiemannianMetric morseModelThree M)
@@ -187,11 +153,11 @@ theorem exists_sphericalProductStructure_of_parallelLine
   haveI : T2Space SpatialNeckSphere := inferInstance
   haveI : T2Space SpatialNeckCylinder := inferInstance
   have hprod : Diffeomorph.pullbackMetricCross (liftedMetric (I := J) g) F =
-      h.prod (euclideanMetric (E := ℝ)) := by
+      h.prod (DifferentialGeometry.euclideanMetric (E := ℝ)) := by
     apply SmoothRiemannianMetric.ext_inner
     intro z u v
     rw [Diffeomorph.pullbackMetricCross_inner, SmoothRiemannianMetric.prod_inner]
-    have hflat : (euclideanMetric (E := ℝ)).inner z.2 u.2 v.2 = u.2 * v.2 := by
+    have hflat : (DifferentialGeometry.euclideanMetric (E := ℝ)).inner z.2 u.2 v.2 = u.2 * v.2 := by
       change inner ℝ u.2 v.2 = _
       exact mul_comm v.2 u.2
     rw [hflat]
@@ -202,10 +168,10 @@ theorem exists_sphericalProductStructure_of_parallelLine
   let : CompleteSpace MM2 := FiniteDimensional.complete ℝ _
   have hfactor : ∀ y : N, metricScalarAt h y = metricScalarAt g (proj (F (y, 0))) := by
     intro y
-    have hprod' : metricScalarAt (h.prod (euclideanMetric (E := ℝ))) (y, (0 : ℝ)) =
+    have hprod' : metricScalarAt (h.prod (DifferentialGeometry.euclideanMetric (E := ℝ))) (y, (0 : ℝ)) =
         metricScalarAt h y := by
       rw [metricScalarAt_productMetric,
-        metricScalarAt_eq_zero_of_finrank_le_one (euclideanMetric (E := ℝ)) (by simp), add_zero]
+        metricScalarAt_eq_zero_of_finrank_le_one (DifferentialGeometry.euclideanMetric (E := ℝ)) (by simp), add_zero]
     have hpull := DifferentialGeometry.CheegerGromovCompactness.metricScalar_cross
       (I := (𝓘(ℝ, MM2)).prod 𝓘(ℝ, ℝ)) (J := J) (g := liftedMetric g) (Phi := F) (x := (y, 0))
     have hs := congrArg
@@ -247,7 +213,7 @@ theorem exists_sphericalProductStructure_of_parallelLine
   have hround : Diffeomorph.pullbackMetricCross h₁ Φ'.symm = roundMetric (E := E3) (n := 2) :=
     Diffeomorph.pullbackMetricCross_symm_eq_iff.mp hΦ'
   let P : SmoothRiemannianMetric (𝓘(ℝ, MM2).prod 𝓘(ℝ, ℝ)) (N × ℝ) :=
-    h₁.prod (euclideanMetric (E := ℝ))
+    h₁.prod (DifferentialGeometry.euclideanMetric (E := ℝ))
   let gU : SmoothRiemannianMetric J (UniversalCover M) := Diffeomorph.pullbackMetricCross P F.symm
   have hgUF : Diffeomorph.pullbackMetricCross gU F = P := by
     exact (Diffeomorph.pullbackMetricCross_symm_eq_iff.mp rfl :
@@ -276,11 +242,11 @@ theorem exists_sphericalProductStructure_of_parallelLine
       exact deck_inner g a x v w
     let Θ : (N × ℝ) ≃ₘ⟮𝓘(ℝ, MM2).prod 𝓘(ℝ, ℝ),
         𝓘(ℝ, MM2).prod 𝓘(ℝ, ℝ)⟯ (N × ℝ) := F.trans (D.trans F.symm)
-    have hFsym : Diffeomorph.pullbackMetricCross (h.prod (euclideanMetric (E := ℝ))) F.symm =
+    have hFsym : Diffeomorph.pullbackMetricCross (h.prod (DifferentialGeometry.euclideanMetric (E := ℝ))) F.symm =
         liftedMetric (I := J) g :=
       Diffeomorph.pullbackMetricCross_symm_eq_iff.mp hprod
-    have hΘ : Diffeomorph.pullbackMetricCross (h.prod (euclideanMetric (E := ℝ))) Θ =
-        h.prod (euclideanMetric (E := ℝ)) := by
+    have hΘ : Diffeomorph.pullbackMetricCross (h.prod (DifferentialGeometry.euclideanMetric (E := ℝ))) Θ =
+        h.prod (DifferentialGeometry.euclideanMetric (E := ℝ)) := by
       rw [← Diffeomorph.pullbackMetricCross_trans, ← Diffeomorph.pullbackMetricCross_trans, hFsym,
         hD, hprod]
     obtain ⟨φ, ψ, hΘeq, hφ, hψ⟩ :=
@@ -401,7 +367,6 @@ theorem exists_geometricStructure_of_sectional_nonneg (g : SmoothRiemannianMetri
             rwa [hv])
     exact ⟨G, Or.inl hG⟩
 
-
 def InteriorCopy (X : Type u) : Type u := X
 
 theorem exists_geometricStructure_of_boundaryless {H : Type*} [TopologicalSpace H]
@@ -427,27 +392,27 @@ theorem exists_geometricStructure_of_boundaryless {H : Type*} [TopologicalSpace 
     fun h => ?_⟩, hG'⟩
   rcases hG' with h' | h' | h' <;> rw [h'] at h <;> cases h
 
-open GC.Endpoint in
+open DifferentialGeometry.Topology.ThreeManifold in
 theorem closed_nonnegative_sectional_classification_proved
     (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
     (g : SmoothRiemannianMetric W.model W.Carrier)
     (hboundary : W.model.boundary W.Carrier = ∅)
     (hsec : DifferentialGeometry.Geometry.Riemannian.SectionalBoundedBelow g 0) :
-    ∃ G : GC.Geometry.GeometricStructure W.model W.Carrier,
+    ∃ G : DifferentialGeometry.Geometry.GeometricStructure W.model W.Carrier,
       G.model = .spherical ∨ G.model = .sphericalProduct ∨ G.model = .euclidean := by
   have := ModelWithCorners.Boundaryless.of_boundary_eq_empty hboundary
   exact exists_geometricStructure_of_boundaryless g hsec
 
-theorem closedNonnegativeClassification : GC.Endpoint.ClosedNonnegativeClassification.{u} :=
+theorem closedNonnegativeClassification : DifferentialGeometry.Topology.ThreeManifold.ClosedNonnegativeClassification.{u} :=
   fun W _ g hboundary hsec => closed_nonnegative_sectional_classification_proved W g hboundary hsec
 
 theorem geometrizes_of_sectional_nonneg_proved
     (P : DifferentialGeometry.Topology.ConnectedClosedOrientedManifold.{u} 3)
     (g : SmoothRiemannianMetric (𝓡 3) P.Carrier) (hsec : Riemannian.SectionalBoundedBelow g 0) :
-    GC.Endpoint.Geometrizes P :=
-  GC.Endpoint.geometrizes_of_nonnegative_of_classification closedNonnegativeClassification
-    GC.Endpoint.flatStructurePrime
+    DifferentialGeometry.Topology.ThreeManifold.Geometrizes P :=
+  DifferentialGeometry.Topology.ThreeManifold.geometrizes_of_nonnegative_of_classification closedNonnegativeClassification
+    DifferentialGeometry.Topology.ThreeManifold.flatStructurePrime
     (sphericalProductStandardConnectedSum_of_universalCover_only sphericalProductUniversalCover)
     P g hsec
 
-end GC.Geometry
+end DifferentialGeometry.Geometry

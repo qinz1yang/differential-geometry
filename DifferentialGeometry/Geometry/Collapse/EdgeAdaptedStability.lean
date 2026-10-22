@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Collapse.LocalGradientLipschitz
 import DifferentialGeometry.Bundle.PartialMfderiv.Composition
 import DifferentialGeometry.Geometry.Collapse.AnnularDirections
+
 set_option autoImplicit false
 noncomputable section
 
@@ -26,14 +27,12 @@ variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
-/-- The actual gradient lift of the coordinate covectors. -/
 def edgeCoordinateGradientLift (g : SmoothRiemannianMetric I M)
     (χ : M → EuclideanSpace ℝ (Fin 2)) (y : M) :
     EuclideanSpace ℝ (Fin 2) →L[ℝ] TangentSpace I y :=
   ∑ j : Fin 2, (PiLp.proj 2 (fun _j : Fin 2 => ℝ) j).smulRight
     (gradFun g (fun z => χ z j) y)
 
-/-- Gradient Gram operator; its entries are g(grad χ_i, grad χ_j). -/
 def edgeCoordinateGradientGram (g : SmoothRiemannianMetric I M)
     (χ : M → EuclideanSpace ℝ (Fin 2)) (y : M) :
     EuclideanSpace ℝ (Fin 2) →L[ℝ] EuclideanSpace ℝ (Fin 2) :=
@@ -74,7 +73,6 @@ private theorem edgeCoordinateGradientLift_pairing (g : SmoothRiemannianMetric I
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M]
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
   [CompleteSpace M] [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)] in
-/-- The gradient Gram is the native differential Gram, with no adjoint in its public input. -/
 theorem edgeCoordinateGradientGram_entry (g : SmoothRiemannianMetric I M)
     (χ : M → EuclideanSpace ℝ (Fin 2)) {y : M}
     (hχ : MDifferentiableAt I 𝓘(ℝ, EuclideanSpace ℝ (Fin 2)) χ y) (i j : Fin 2) :

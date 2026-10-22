@@ -6,7 +6,7 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Presentation
 
 set_option autoImplicit false
 noncomputable section
-open DifferentialGeometry GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.Geometry.Collapse
 universe u
@@ -70,7 +70,7 @@ theorem staticCollapseHypotheses_exclusive (W : CompactCarrier.{u})
 
 end DifferentialGeometry.Geometry.Collapse
 
-namespace GC.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open DifferentialGeometry.Geometry.Collapse
 universe u
 
@@ -95,11 +95,9 @@ theorem RawGraphPresentation.external_matching {W : CompactCarrier.{u}} {g : Smo
     (B.covers.trans G.external_exhausted)
   exact ⟨e, fun i => (he i).symm⟩
 
-end GC.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 namespace DifferentialGeometry.Geometry.Collapse
 universe u
-
-
 
 end DifferentialGeometry.Geometry.Collapse

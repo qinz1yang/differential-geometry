@@ -4,10 +4,10 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalCur
 noncomputable section
 open Set Filter Manifold
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -89,4 +89,4 @@ theorem exists_terminal_scalar_escape_spatial_necks
       (fun n => x (f n)) (fun n => hfinite (n + N)) (hdist.comp (tendsto_add_atTop_nat N))
   exact ⟨R, f, hR, hf, hinner, v, fun n => ⟨nk n⟩, hfinite', hdist', hblow⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

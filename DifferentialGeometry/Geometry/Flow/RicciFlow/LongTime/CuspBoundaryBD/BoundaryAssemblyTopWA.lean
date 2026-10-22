@@ -3,32 +3,18 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspBoundaryBD.Boun
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspBoundaryBD.CurvatureKernel
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.MeridianTop
 
-/-!
-# IMS04 / G5b（S-A10-BOUNDARY, suffix `_BD`）：Gauss–Bonnet 边界项的组装
-
-把 G5a（`∫ diskMapTraceBoundaryDensity ≤ K · ∫_0^1 |γ'|`）、G2（`|γ_t'|_{g(t)} ≤ √(t(1+acc))·L`）、
-G4d（`γ_t` 光滑 / 周期 / 正则）合成到 S-A10-GAUSS G4 冻结的对象
-`∫_{-π..π} diskMapTraceBoundaryDensity (postMetric F.observation t) U γ_t φ θ dθ`：
-
-`|∫ …| ≤ Kc · (√(t(1+acc t)) · L)`，其中 `Kc ≥ sup_x |κ_{g(t)}(γ_t)(x)|_{g(t)}`。
-
-`Kc` 的曲率估计（`Kc ≲ t^{-1/2}`）是 G4 的内容，见 `CurvatureKernel`（kernel）与 DELIVERIES 的
-obstruction 备注；这里 `Kc` 是纯数值参数（性质 `hK`），不是新结构。
--/
-
 set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology MeasureTheory
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology GC.Endpoint Set
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Topology.ThreeManifold Set
 open scoped Manifold ContDiff Real
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g} {K : ℕ}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
   {cores : PersistentHyperbolicCores F K}
 
-/-- **G5b 主定理**：边界项 `|∫ diskMapTraceBoundaryDensity| ≤ Kc · (√(t(1+acc t)) · L)`。 -/
 theorem PrescribedCuspMeridianTop_CPQ.boundary_integral_le_TBD
     (M : PrescribedCuspMeridianTop_CPQ cores) :
     ∃ L : ℝ, 0 < L ∧ L < 1 ∧ ∀ (t : ℝ) (ht : M.exterior.start ≤ t), cores.accuracy t < 1 →
@@ -62,4 +48,4 @@ theorem PrescribedCuspMeridianTop_CPQ.boundary_integral_le_TBD
     simpa using this
   exact h1.trans (mul_le_mul_of_nonneg_left h2 hKc)
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

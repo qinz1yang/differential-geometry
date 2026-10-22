@@ -2,21 +2,6 @@ import DifferentialGeometry.Geometry.Thurston.EquivariantRoundMetricA5Evolution
 import DifferentialGeometry.Geometry.Operator.WeightedLaplacianTensorNorm
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CovariantTimeNorm
 
-/-!
-# The evolution of the squared norm of the traceless Hessian along a surface Ricci flow
-
-Chapter 7, packet P8, surface lemma U1, route (a), step a5.2 (potential gauge, design D18 (ii),
-review 18 §1.2).
-
-* `laplacian_normSq0S_eq`: `Δ|A|² = 2 ⟨ΔA, A⟩ + 2 |∇A|²` for a smooth `(0, s)`-tensor field
-  (`weightedLaplacian_normSq0S` with zero weight).
-* `ricciTimeCorrection_of_finrank_eq_two`: in dimension two `Ric♯ = (R / 2) id`, so the Ricci
-  correction of a `(0, 2)`-tensor is `R A`.
-* `surfaceFlow_tracelessHess_normSq_evolution` (D18 (ii), frozen): from (ii-T),
-  `∂ₜ |M|² = 2 R |M|² + 2 ⟨∂ₜ M, M⟩` (`hasDerivWithinAt_normSq0S_covariantTime`) gives
-  `(∂ₜ - Δ) |M|² = (2 / (T* - t) - 2 R) |M|² - 2 |∇M|²`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -24,11 +9,11 @@ noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.Tensor.RSTensor
+open DifferentialGeometry.RicciFlow DifferentialGeometry.Tensor.RSTensor
 open Bundle Filter Topology Set
 open scoped Manifold ContDiff
 
-namespace GC.Geometry
+namespace DifferentialGeometry.Geometry
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -138,4 +123,4 @@ theorem surfaceFlow_tracelessHess_normSq_evolution [NeZero (Module.finrank ℝ E
   unfold normSq0S
   ring
 
-end GC.Geometry
+end DifferentialGeometry.Geometry

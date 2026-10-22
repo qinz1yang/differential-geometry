@@ -62,8 +62,6 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]
   [IsManifold 𝓘(ℝ, E) ∞ M] [T3Space M]
 
-/-- The literal restriction of the original disk through a supplied local
-source chart. No extension of that chart outside its source is chosen. -/
 def diskThroughSourceChart (u : C(closedDisk, M)) {n : WithTop ℕ∞}
     (e : PartialDiffeomorph 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ℂ ℂ n)
     (hsrc : Metric.closedBall (0 : ℂ) 1 ⊆ e.source) : C(closedDisk, M) :=
@@ -143,9 +141,6 @@ theorem riemannianDiskArea_diskThroughSourceChart
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-/-- Paste an arbitrary genuine disk filling through one local source chart.
-The metric, exact outer trace and exterior are unchanged. The area is the old
-area minus the actual chart patch plus the actual filling area. -/
 theorem exists_sourceChart_disk_replacement
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (u d : C(closedDisk, M))
     {L C : ℝ≥0}
@@ -333,8 +328,6 @@ private theorem diskExtension_eq_on_sphere_of_trace_eq
   rw [hq] at heq
   exact (diskExtension_coe u q).trans (heq.trans (diskExtension_coe v q).symm)
 
-/-- Strict improvement of the literal chart restriction transfers to the
-original disk without choosing any global source reparameterization. -/
 theorem exists_disk_area_lt_of_sourceChart_competitor
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (u d : C(closedDisk, M))
     {L C : ℝ≥0}

@@ -4,23 +4,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborho
 import DifferentialGeometry.Geometry.Collapse.CurvatureScale
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionMaximalDepth
 
-/-!
-# 桥（L-RS 收尾 + G3）：`K.eventPrefix j T` ↔ `K` 的 traced region / 受控球 / tested κ（`_P6M`）
-
-selection 在 `K : RetainedCoreHistory` 的 `toHistory` 上；SLT / P6D2 G3 在
-`E := K.eventPrefix j T = (K.prefixAt j.castSucc).extendAt rfl (K.event j).incoming …`（定义等，
-`T ∈ (time j.castSucc, time j.succ)`）上。树内 `RetainedCoreHistoryPrefixTransport` 已有 `activeStage`
-（`eventPrefix_activeStage_val`）与 `stageMetric`（`eventPrefix_stageMetric`）识别，以及**全局**
-`NoncollapsedBefore` 的 transport `noncollapsedBefore_eventPrefix`。本文件把其中的受控球识别证法
-（E 的 trace ↦ `backwardPointTraceOfPrefix`，stage 指标 `subst` 推广）**局部化**：
-* `isTracedRegion_of_eventPrefix_P6M`：E 的 traced region ⇒ K 的 traced region（同一实时刻、同一中心，
-  `HEq`）；`isParabolicallyRmControlledBall_of_eventPrefix_P6M`：受控球同理（经树内
-  `isParabolicallyRmControlledBall_iff_isTracedRegion`）。
-* **L-RS `hnc`**（P6CON HANDOVER 第 2 项"唯一非机械项"）`tested_noncollapse_eventPrefix_P6M`：K 层
-  **区域 / 窗口形** tested κ（`a ≤ τ ≤ t`、中心 `∈ U`）⇒ SLT（`_P6L` / 窗口版）的 `hnc` 形
-  （`H := K.prefixAt j.castSucc`、`G := (K.event j).incoming`，每个 `T ≤ t` 的 `extendHorizon`）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -30,17 +13,16 @@ open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
 namespace RetainedCoreHistory
 
 variable (K : RetainedCoreHistory.{u})
 
-/-- stage 指标推广：`m' = m` 时 `‖Rm‖² ≤ C²` 在两种指标写法间搬运。 -/
 private theorem rm_sq_bound_of_stage_eq_P6M {H : ObservedHistory.{u}}
     {first last : Fin (H.eventCount + 1)} {hle : first ≤ last} {x : (H.stage last).Carrier}
     (B : BackwardPointTrace H first last hle x) {m m' : Fin (H.eventCount + 1)} (hm : m' = m)
@@ -52,7 +34,6 @@ private theorem rm_sq_bound_of_stage_eq_P6M {H : ObservedHistory.{u}}
   subst hm
   exact h
 
-/-- K 层 traced region（stage 指标 `last` 推广形，`subst` 后即定义）。 -/
 private theorem isTracedRegion_of_stage_index_P6M (H : ObservedHistory.{u})
     (τ : Icc (0 : ℝ) H.horizon) (last : Fin (H.eventCount + 1)) (hlast : H.activeStage τ = last)
     (p : (H.stage last).Carrier) (p' : (H.stageAt τ).Carrier) (hp : HEq p p')
@@ -81,9 +62,6 @@ private theorem isTracedRegion_of_stage_index_P6M (H : ObservedHistory.{u})
   obtain ⟨B, hobs, hseam⟩ := htrace x hx
   exact ⟨B.restrictFirst hfirst (H.activeStage_mono hat), hobs, fun i hi hil => hseam i hi hil⟩
 
-/-- **`_P6M`（桥 E → K）**：`K.eventPrefix j T` 的 traced region（时刻 `τ`、中心 `p`）⇒ `K` 的 traced
-region（同一实时刻 `τ'`、`HEq` 中心 `p'`），半径 / 深度 / 曲率界不变。证法 = 树内
-`noncollapsedBefore_eventPrefix` 的受控球识别（trace 经 `backwardPointTraceOfPrefix` 上推）。 -/
 theorem isTracedRegion_of_eventPrefix_P6M (j : Fin K.eventCount) {T : ℝ}
     (hjT : K.time j.castSucc < T) (hTj : T < K.time j.succ)
     (τ : Icc (0 : ℝ) (K.eventPrefix j T hjT hTj).toHistory.horizon)
@@ -145,7 +123,6 @@ theorem isTracedRegion_of_eventPrefix_P6M (j : Fin K.eventCount) {T : ℝ}
         change i.val < j.val
         omega⟩ (Fin.le_def.mpr hi') (Fin.le_def.mpr hil')
 
-/-- **`_P6M`（桥 E → K）**：E 的受控抛物球 ⇒ K 的受控抛物球（同一实时刻、`HEq` 中心、同半径）。 -/
 theorem isParabolicallyRmControlledBall_of_eventPrefix_P6M (j : Fin K.eventCount) {T : ℝ}
     (hjT : K.time j.castSucc < T) (hTj : T < K.time j.succ)
     (τ : Icc (0 : ℝ) (K.eventPrefix j T hjT hTj).toHistory.horizon)
@@ -159,7 +136,6 @@ theorem isParabolicallyRmControlledBall_of_eventPrefix_P6M (j : Fin K.eventCount
       (((K.eventPrefix j T hjT hTj).toHistory.isParabolicallyRmControlledBall_iff_isTracedRegion
         τ p r).1 h))
 
-/-- 体积按 stage 指标搬运（`m = m'`、度量 `g = stageMetric m v`、中心 `HEq`）。 -/
 private theorem volume_ball_congr_P6M (H : ObservedHistory.{u}) {m m' : Fin (H.eventCount + 1)}
     (hm : m = m') (v : ℝ) (g : (H.stage m).Metric) (hg : g = H.stageMetric m v)
     (p : (H.stage m).Carrier) (p' : (H.stage m').Carrier) (hp : HEq p p') (b : ℝ) :
@@ -171,10 +147,6 @@ private theorem volume_ball_congr_P6M (H : ObservedHistory.{u}) {m m' : Fin (H.e
   obtain rfl := eq_of_heq hp
   rfl
 
-/-- **`_P6M`（L-RS `hnc`）**：K 层区域 / 窗口形 tested κ（`a ≤ τ ≤ t`、`τ` 在 event slab `j` 内部、中心
-`∈ U`）⇒ SLT 的 `hnc` 形（`H := K.prefixAt j.castSucc`、`G := (K.event j).incoming`；每个
-`T ∈ (time j.castSucc, t]`、`a ≤ T` 的 `extendHorizon`）。`a` 任取（`a = time j.castSucc` 即 `_P6L` 原形，
-`a = t − Bw/R` 即窗口形）。 -/
 theorem tested_noncollapse_eventPrefix_P6M (j : Fin K.eventCount) {κ ρ a t : ℝ}
     (U : Set (K.stage j.castSucc).Carrier)
     (hK : ∀ (τ : Icc (0 : ℝ) K.toHistory.horizon), a ≤ (τ : ℝ) → (τ : ℝ) ≤ t →
@@ -219,32 +191,6 @@ theorem tested_noncollapse_eventPrefix_P6M (j : Fin K.eventCount) {κ ρ a t : �
     ((K.eventPrefix j T hT hTs).toHistory.stageMetric (B.toHistory.activeStage tm) T) hmet yy zz
     hzz.symm b).symm
 
-/-- consumer（L-RS `hnc` 推回树内形）：K 层全局 `NoncollapsedBefore κ ρ t` ⇒ SLT 的 `hnc`
-（`U = univ`、`a = time j.castSucc`）——即树内 `terminalNoncollapsedBefore_prefixAt` 的 tested-ball 版。 -/
-example (j : Fin K.eventCount) {κ ρ t : ℝ} (hH : K.NoncollapsedBefore κ ρ t)
-    (hend : (K.prefixAt j.castSucc).time (Fin.last (K.prefixAt j.castSucc).eventCount) =
-      (K.prefixAt j.castSucc).horizon) :
-    ∀ (T : ℝ) (hT : (K.prefixAt j.castSucc).time (Fin.last (K.prefixAt j.castSucc).eventCount) < T)
-      (hTs : T < K.time j.succ), T ≤ t → K.time j.castSucc ≤ T →
-        let B := (K.prefixAt j.castSucc).extendHorizon T (hend ▸ hT.le)
-          ((K.toHistory.event j).incoming.closedPrefix T hT hTs) (K.event_initial j)
-        let tm : Icc (0 : ℝ) B.horizon :=
-          ⟨T, (K.prefixAt j.castSucc).horizon_nonneg.trans (hend ▸ hT.le), le_rfl⟩
-        ∀ z ∈ (univ : Set (K.stage j.castSucc).Carrier), ∀ (yy : (B.toHistory.stageAt tm).Carrier),
-        HEq yy z → ∀ (b : ℝ), 0 < b → b ≤ ρ →
-          B.toHistory.isParabolicallyRmControlledBall tm yy b →
-            ENNReal.ofReal κ * ENNReal.ofReal b ^ 3 ≤
-              riemannianVolumeMeasure ThreeModel (B.toHistory.stageAt tm).Carrier
-                (B.toHistory.stageMetric (B.toHistory.activeStage tm) tm)
-                (riemannianBallOf (B.toHistory.stageMetric (B.toHistory.activeStage tm) tm)
-                  yy b) :=
-  K.tested_noncollapse_eventPrefix_P6M j univ
-    (fun τ _ hτt _ _ _ _ zz _ b _ hbρ hball => hH τ zz b hτt hbρ hball) hend
-
-
-/-! ### 桥 K → E：trace-local 前提的 pullback（P6D2 G3 / P6ClosureP6D2 的 `Hs`-层输入） -/
-
-/-- trace 指标推广：首末 stage 指标与端点 `HEq` 一致时，K 层"对所有 trace"的结论搬到给定 trace。 -/
 private theorem trace_index_P6M (H : ObservedHistory.{u})
     (P : ∀ m : Fin (H.eventCount + 1), (H.stage m).Carrier → Prop)
     {f l f' l' : Fin (H.eventCount + 1)} (hf : f = f') (hl : l = l') {hle : f ≤ l}
@@ -257,7 +203,6 @@ private theorem trace_index_P6M (H : ObservedHistory.{u})
   obtain rfl := eq_of_heq hx
   exact hK A
 
-/-- 两条 trace 版（同首末指标）。 -/
 private theorem trace_index₂_P6M (H : ObservedHistory.{u})
     (P : ∀ m : Fin (H.eventCount + 1), (H.stage m).Carrier → (H.stage m).Carrier → Prop)
     {f l f' l' : Fin (H.eventCount + 1)} (hf : f = f') (hl : l = l') {hle : f ≤ l}
@@ -273,9 +218,6 @@ private theorem trace_index₂_P6M (H : ObservedHistory.{u})
   obtain rfl := eq_of_heq hx₂
   exact hK A₁ A₂
 
-/-- **`_P6M`（桥 K → E，单 trace 通用形）**：E 的 trace（`v ≤ τ`）经 `backwardPointTraceOfPrefix` 上推成
-K 的 trace（同实时刻 `v' τ'`），K 层"对所有 trace 成立"的点态性质 `P` 回落到 E 的 trace 点
-（stage 指标写作 `Fin.castLE (E.activeStage v)`，载体定义等）。 -/
 theorem forall_trace_eventPrefix_P6M (j : Fin K.eventCount) {T : ℝ}
     (hjT : K.time j.castSucc < T) (hTj : T < K.time j.succ)
     (τ v : Icc (0 : ℝ) (K.eventPrefix j T hjT hTj).toHistory.horizon) (hvτ : v ≤ τ)
@@ -301,7 +243,6 @@ theorem forall_trace_eventPrefix_P6M (j : Fin K.eventCount) {T : ℝ}
   exact trace_index_P6M K.toHistory P (Fin.ext hAv) (Fin.ext hAτ) hx
     (K.backwardPointTraceOfPrefix j.castSucc ⟨tr.point, tr.endpoint_eq, tr.crossing⟩) (hK hvτ')
 
-/-- **`_P6M`（桥 K → E，双 trace 通用形）**：`hbcad` 用。 -/
 theorem forall_trace₂_eventPrefix_P6M (j : Fin K.eventCount) {T : ℝ}
     (hjT : K.time j.castSucc < T) (hTj : T < K.time j.succ)
     (τ v : Icc (0 : ℝ) (K.eventPrefix j T hjT hTj).toHistory.horizon) (hvτ : v ≤ τ)
@@ -339,7 +280,6 @@ theorem forall_trace₂_eventPrefix_P6M (j : Fin K.eventCount) {T : ℝ}
     (K.backwardPointTraceOfPrefix j.castSucc ⟨tr₂.point, tr₂.endpoint_eq, tr₂.crossing⟩)
     (hK hvτ')
 
-/-- 球成员按 stage 指标搬运（`m = m'`、度量 `g = stageMetric m v`、`HEq` 中心与点）。 -/
 private theorem mem_ball_congr_P6M (H : ObservedHistory.{u}) {m m' : Fin (H.eventCount + 1)}
     (hm : m = m') (v : ℝ) (g : (H.stage m).Metric) (hg : g = H.stageMetric m v)
     (p x : (H.stage m).Carrier) (p' x' : (H.stage m').Carrier) (hp : HEq p p') (hx : HEq x x')
@@ -350,7 +290,6 @@ private theorem mem_ball_congr_P6M (H : ObservedHistory.{u}) {m m' : Fin (H.even
   obtain rfl := eq_of_heq hx
   exact h
 
-/-- **`_P6M`（桥 K → E，基点球）**：E 在时刻 `τ` 的球成员 ⇒ K 在同一实时刻的球成员（`HEq` 搬运）。 -/
 theorem mem_ball_of_eventPrefix_P6M (j : Fin K.eventCount) {T : ℝ}
     (hjT : K.time j.castSucc < T) (hTj : T < K.time j.succ)
     (τ : Icc (0 : ℝ) (K.eventPrefix j T hjT hTj).toHistory.horizon)
@@ -367,7 +306,6 @@ theorem mem_ball_of_eventPrefix_P6M (j : Fin K.eventCount) {T : ℝ}
   rw [hττ] at h
   exact mem_ball_congr_P6M K.toHistory (Fin.ext hAτ) τ' _ hmet p x p' x' hp hx b h
 
-/-- **`_P6M`（K → E，`hwit` 单 history 形）**：K 层窗口 witness（中心 `p'`、半径 `ρ`、深度 `θ`）⇒ E 层同形。 -/
 theorem hwit_of_eventPrefix_P6M (j : Fin K.eventCount) {T : ℝ}
     (hjT : K.time j.castSucc < T) (hTj : T < K.time j.succ)
     (E : ObservedHistory.{u}) (hE : E = (K.eventPrefix j T hjT hTj).toHistory)
@@ -417,8 +355,6 @@ theorem hwit_of_eventPrefix_P6M (j : Fin K.eventCount) {T : ℝ}
   rw [hmet] at hq ⊢
   exact h hage hq
 
-/-- **`_P6M`（K → E，`hkappa` 单 history 形）**：K 层 trace-local κ（受控球 ⇒ 体积）⇒ E 层同形；
-E 的受控球经 `isParabolicallyRmControlledBall_of_eventPrefix_P6M` 回到 K。 -/
 theorem hkappa_of_eventPrefix_P6M (j : Fin K.eventCount) {T : ℝ}
     (hjT : K.time j.castSucc < T) (hTj : T < K.time j.succ)
     (E : ObservedHistory.{u}) (hE : E = (K.eventPrefix j T hjT hTj).toHistory)
@@ -473,8 +409,6 @@ theorem hkappa_of_eventPrefix_P6M (j : Fin K.eventCount) {T : ℝ}
   rw [hmet]
   exact h hc
 
-/-- **`_P6M`（K → E，`hbcad` 单 history 形）**：K 层双 trace BCAD（固定 `v`、阈值 `A'`、距离 `Dd'`、
-界 `C'`）⇒ E 层同形。 -/
 theorem hbcad_of_eventPrefix_P6M (j : Fin K.eventCount) {T : ℝ}
     (hjT : K.time j.castSucc < T) (hTj : T < K.time j.succ)
     (E : ObservedHistory.{u}) (hE : E = (K.eventPrefix j T hjT hTj).toHistory)
@@ -540,7 +474,6 @@ theorem hbcad_of_eventPrefix_P6M (j : Fin K.eventCount) {T : ℝ}
   rw [hmet] at hA hD ⊢
   exact h hA hD
 
-/-- **`_P6M`（K → E，`hseed` 单 history 形）**：基点球体积（同一实时刻、`HEq` 中心）。 -/
 theorem volume_ball_of_eventPrefix_P6M (j : Fin K.eventCount) {T : ℝ}
     (hjT : K.time j.castSucc < T) (hTj : T < K.time j.succ)
     (E : ObservedHistory.{u}) (hE : E = (K.eventPrefix j T hjT hTj).toHistory)
@@ -563,7 +496,6 @@ theorem volume_ball_of_eventPrefix_P6M (j : Fin K.eventCount) {T : ℝ}
   rw [hττ]
   exact volume_ball_congr_P6M K.toHistory hidx τ' _ hmet p p' hp b
 
-/-- traced region E → K（`E` 抽象 + 等式形，供序列层逐 n 调用）。 -/
 theorem isTracedRegion_of_eventPrefix'_P6M (j : Fin K.eventCount) {T : ℝ}
     (hjT : K.time j.castSucc < T) (hTj : T < K.time j.succ)
     (E : ObservedHistory.{u}) (hE : E = (K.eventPrefix j T hjT hTj).toHistory)
@@ -575,8 +507,6 @@ theorem isTracedRegion_of_eventPrefix'_P6M (j : Fin K.eventCount) {T : ℝ}
 
 end RetainedCoreHistory
 
-/-! ### 序列层：P6ClosureP6D2 / P6D2 G3 的 `Hs`-层输入 ⇐ K 层；`DepthExtendable` 回 K -/
-
 namespace ObservedHistory
 
 variable {K : ℕ → RetainedCoreHistory.{u}} {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ}
@@ -585,8 +515,6 @@ variable {K : ℕ → RetainedCoreHistory.{u}} {j : ∀ n, Fin (K n).eventCount}
   {Hs : ℕ → ObservedHistory.{u}} {ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon}
   {ys : ∀ n, ((Hs n).stageAt (ts n)).Carrier} {R : ℕ → ℝ}
 
-/-- **`_P6M`（序列 `hwit`）**：K 层（`σ n`、`y n`）⇒ `Hs n = (K n).eventPrefix (j n) (t n)` 层
-（P6ClosureP6D2 / P6D2 G3 的 `hwit` 逐字形）。 -/
 theorem hwit_seq_of_eventPrefix_P6M
     (hHs : ∀ n, Hs n = ((K n).eventPrefix (j n) (t n) (hjt n) (htj n)).toHistory)
     (hσ : ∀ n, (ts n : ℝ) = σ n) (hys : ∀ n, HEq (ys n) (y n)) {ε C1s C2s : ℝ} {qs : ℕ → ℝ}
@@ -622,7 +550,6 @@ theorem hwit_seq_of_eventPrefix_P6M
   exact (K n).hwit_of_eventPrefix_P6M (j n) (hjt n) (htj n) (Hs n) (hHs n) (ts n) (σ n) (hσ n)
     (ys n) (y n) (hys n) hn
 
-/-- **`_P6M`（序列 `hkappa`）**：K 层 trace-local κ ⇒ `Hs` 层（逐字形）。 -/
 theorem hkappa_seq_of_eventPrefix_P6M
     (hHs : ∀ n, Hs n = ((K n).eventPrefix (j n) (t n) (hjt n) (htj n)).toHistory)
     (hσ : ∀ n, (ts n : ℝ) = σ n) (hys : ∀ n, HEq (ys n) (y n)) {κ : ℝ} {ρnc : ℕ → ℝ}
@@ -658,7 +585,6 @@ theorem hkappa_seq_of_eventPrefix_P6M
   exact (K n).hkappa_of_eventPrefix_P6M (j n) (hjt n) (htj n) (Hs n) (hHs n) (ts n) (σ n) (hσ n)
     (ys n) (y n) (hys n) hn
 
-/-- **`_P6M`（序列 `hbcad`）**：K 层双 trace BCAD ⇒ `Hs` 层（逐字形）。 -/
 theorem hbcad_seq_of_eventPrefix_P6M
     (hHs : ∀ n, Hs n = ((K n).eventPrefix (j n) (t n) (hjt n) (htj n)).toHistory)
     (hσ : ∀ n, (ts n : ℝ) = σ n) (hys : ∀ n, HEq (ys n) (y n))
@@ -713,7 +639,6 @@ theorem hbcad_seq_of_eventPrefix_P6M
   exact (K n).hbcad_of_eventPrefix_P6M (j n) (hjt n) (htj n) (Hs n) (hHs n) (ts n) (σ n) (hσ n)
     (ys n) (y n) (hys n) hn
 
-/-- **`_P6M`（序列 `hseed`）**：K 层基点种子体积 ⇒ `Hs` 层（逐字形）。 -/
 theorem hseed_seq_of_eventPrefix_P6M
     (hHs : ∀ n, Hs n = ((K n).eventPrefix (j n) (t n) (hjt n) (htj n)).toHistory)
     (hσ : ∀ n, (ts n : ℝ) = σ n) (hys : ∀ n, HEq (ys n) (y n)) {r₀ w : ℝ}
@@ -734,8 +659,6 @@ theorem hseed_seq_of_eventPrefix_P6M
     (hσ n) (ys n) (y n) (hys n)]
   exact hn
 
-/-- **`_P6M`（`htraced` 回 K）**：`Hs` 层 `DepthExtendable`（P6D2 G3 输出）⇒ K 层 `DepthExtendable`
-（同子列、同深度）。 -/
 theorem depthExtendable_of_eventPrefix_P6M
     (hHs : ∀ n, Hs n = ((K n).eventPrefix (j n) (t n) (hjt n) (htj n)).toHistory)
     (hσ : ∀ n, (ts n : ℝ) = σ n) (hys : ∀ n, HEq (ys n) (y n)) {ψ : ℕ → ℕ} {T : ℝ}
@@ -750,4 +673,4 @@ theorem depthExtendable_of_eventPrefix_P6M
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

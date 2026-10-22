@@ -3,6 +3,7 @@ import DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.Scalar.RankZeroR
 import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.RankZeroInner
 import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.HessianNorm
 import DifferentialGeometry.Geometry.Operator.Laplacian.LeviCivitaIdentification
+
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

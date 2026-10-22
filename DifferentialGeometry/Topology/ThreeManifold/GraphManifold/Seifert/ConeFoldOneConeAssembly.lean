@@ -1,28 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldOneConeLayout
 import DifferentialGeometry.Compat.Ch567.Tensor.LinearAlgebra.ComplexDeterminant
 
-/-!
-# The assembled cone fold `E` of the one-cone shapes
-
-Lane A4b2 (design `docs/geometrization/handoffs/20261004-design-a4-cone-fold.md`, §6 and the
-errata after review 15). For a shape with a cusp at `0` (`θ₂ = 0`) and a cone of order `p` at
-`v₁` the map `foldE p` (built before the final mirror `u ↦ -conj u`) is
-* the cusp-`0` corner `cornerZero` on `R₂ = {η₀ < h}`,
-* the apex model `apexBefore p = -3/2 - conj(ω₁)^p/2` on the apex zone `{η₁ < foldA₁}`,
-* the cone corner `cornerCone` on the rest of `R₁ = {η₁ < h}`,
-* the wall-2 bridge `bridgeTwo` on the lens `|sinh n| < 1/10` outside `R₁ ∪ R₂`,
-* the corner at `∞`, `cornerInfW blendWeight`, elsewhere.
-`foldE_local`: at every point of the triangle outside the open inner core of the layout,
-`foldE p` agrees near the point with a map that is smooth on an open neighbourhood and has
-nonzero Jacobian there (off `v₁`). The branch boundaries outside the core are handled by the
-agreements J1 (`∂R₂`: `cornerZero = bridgeTwo` for `horoX < foldA₀`, `= bridgeZero` for
-`horoX > foldB₀`, where also `cornerInfW = bridgeZero`), J2 (`∂R₁`: `cornerCone = bridgeTwo`
-for `φ > foldPhiB`, `= bridgeOne` for `φ < foldPhiA`, where also `cornerInfW = bridgeOne`), the
-apex zone (`cornerCone = apexBefore`), and the core certificates (switch windows and the lens
-boundary lie in the inner core). The Jacobian of `bridgeTwo` on the lens is that of
-`cornerZero`, which agrees with it there (`horoX < foldA₀`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -30,7 +8,7 @@ noncomputable section
 open Complex Filter
 open scoped ComplexConjugate ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 theorem det_neg_conj_clm :
     LinearMap.det ((-(conjCLE : ℂ →L[ℝ] ℂ) : ℂ →L[ℝ] ℂ) : ℂ →ₗ[ℝ] ℂ) = -1 := by
@@ -76,8 +54,6 @@ def foldE (p : ℕ) (z : ℂ) : ℂ :=
   else if σ.etaOne z < σ.foldH then σ.cornerCone p σ.foldA₁ σ.foldB₁ σ.foldPhiA σ.foldPhiB z
   else if |σ.sinhN z| < 1 / 10 then σ.bridgeTwo z
   else σ.cornerInfW σ.blendWeight σ.foldY₁ σ.foldY₂ z
-
-/-! ### Continuity and smoothness of the pieces -/
 
 theorem continuousAt_etaOne {z : ℂ} (hz : 0 < z.im) : ContinuousAt σ.etaOne z := by
   have hv := σ.vertexOne_im_pos
@@ -195,8 +171,6 @@ theorem det_fderiv_apexBefore_ne_zero {p : ℕ} (hp : p ≠ 0) {z : ℂ} (hz : 0
   rw [σ.apexBefore_eq_neg_conj, det_fderiv_neg_conj hd]
   exact neg_ne_zero.2 (σ.det_fderiv_coneApexOne_pos hp hz hzv).ne'
 
-/-! ### Membership facts -/
-
 theorem isOpen_upper : IsOpen {z : ℂ | 0 < z.im} := isOpen_lt continuous_const continuous_im
 
 theorem sinhN_nonneg_of_mem_triangle {z : ℂ} (hz : z ∈ σ.triangle) : 0 ≤ σ.sinhN z := by
@@ -224,8 +198,6 @@ theorem ne_vertexOne_of_cuspZeroHeight_le (hθ : σ.θ₂ = 0)
   have := σ.foldH_lt_cuspZeroHeight_of_etaOne_le hθ σ.vertexOne_im_pos
     (by rw [σ.etaOne_vertexOne]; exact (σ.vertexOne_im_lt_foldH h₁ h₂).le)
   linarith
-
-/-! ### Local forms of `foldE` at the points of the triangle -/
 
 theorem adm_two_of_cusp (hθ : σ.θ₂ = 0) : Real.cos σ.θ₂ = 0 ∨ 1 / 2 ≤ Real.cos σ.θ₂ :=
   Or.inr (by rw [hθ, Real.cos_zero]; norm_num)
@@ -558,4 +530,4 @@ end Local
 
 end ConeShape
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

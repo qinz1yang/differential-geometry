@@ -67,7 +67,6 @@ theorem hasDerivAt_integral_of_compact_support
   rw [hdint] at hint
   exact hint.2.congr_of_eventuallyEq hfull
 
-
 theorem hasDerivAt_planeIntegral_of_compact_support
     {f : ℝ → ℂ → ℝ} {S : Set ℝ} {K : Set ℂ} (hS : IsOpen S) (hK : IsCompact K)
     (hzero : ∀ r, ∀ w, r ∈ S → w ∉ K → f r w = 0)

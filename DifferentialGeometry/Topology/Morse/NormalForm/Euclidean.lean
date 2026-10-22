@@ -4,9 +4,7 @@ import Mathlib.Analysis.Calculus.ContDiff.Comp
 import Mathlib.Analysis.Calculus.FDeriv.CompCLM
 import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
 
-
 namespace DifferentialGeometry.Topology.Morse
-
 
 noncomputable def bilinPullback {n : ℕ}
     (H : MorseModel (n + 1) →L[ℝ] MorseModel (n + 1) →L[ℝ] ℝ)
@@ -32,7 +30,6 @@ namespace Completion
 
 variable {n : ℕ}
 
-
 noncomputable def clmBilin {n : ℕ}
     (a : MorseModel (n + 1) → MorseModel (n + 1) →L[ℝ] MorseModel (n + 1) →L[ℝ] ℝ) :
     MorseModel (n + 1) → LinearMap.BilinForm ℝ (MorseModel (n + 1)) :=
@@ -42,8 +39,6 @@ noncomputable def clmBilin {n : ℕ}
                           map_smul' := by intro c v; simp [map_smul] }
       map_add' := by intro u₁ u₂; ext v; simp [map_add]
       map_smul' := by intro c u; ext v; simp [map_smul] }
-
-
 
 theorem hessian_pullback_at_critical (f : MorseModel (n + 1) → ℝ)
     (σ : MorseModel n → MorseModel (n + 1))
@@ -221,7 +216,6 @@ theorem hessian_pullback_at_critical (f : MorseModel (n + 1) → ℝ)
   have := congrArg (fun L : (MorseModel n) →L[ℝ] (MorseModel n →L[ℝ] ℝ) => L u v) hfinal
   simpa [bilinPullback, ContinuousLinearMap.comp_apply, ContinuousLinearMap.compL_apply] using this
 
-
 noncomputable def morseSection
     {n : ℕ} (φ : OpenPartialHomeomorph (MorseModel (n + 1)) (MorseModel (n + 1))) :
     MorseModel n → MorseModel (n + 1) :=
@@ -247,14 +241,11 @@ theorem morseSection_head_critical {n : ℕ}
     morseHead (morseSection φ x') = morseCriticalSection φ x' := by
   rfl
 
-
 noncomputable def morseSectionHead {n : ℕ}
     (a : MorseModel (n + 1) → LinearMap.BilinForm ℝ (MorseModel (n + 1)))
     (φ : OpenPartialHomeomorph (MorseModel (n + 1)) (MorseModel (n + 1))) :
     MorseModel n → ℝ :=
   fun x' => morseHead (morseCompletionMap a (morseSection φ x'))
-
-
 
 theorem morseReduction_identity (f : MorseModel (n + 1) → ℝ) (hg : ContDiff ℝ 2 f)
     (hcrit : fderiv ℝ f 0 = 0)
@@ -299,8 +290,6 @@ theorem morseReduction_identity (f : MorseModel (n + 1) → ℝ) (hg : ContDiff 
   simp [b]
   ring_nf
 
-
-
 theorem morsePartialDerivCLE_symm_tail {n : ℕ}
     (p' : MorseModel (n + 1) →L[ℝ] ℝ) (h₀ : p' morseE0 ≠ 0) (u : MorseModel n) :
     morseTail ((morsePartialDerivCLE p' h₀).symm (morseCons (0 : ℝ) u)) = u := by
@@ -331,8 +320,6 @@ theorem morsePartialDerivCLE_symm_tail {n : ℕ}
   rw [hleft]
   funext j
   simp [v, morseTail, morseCons, Fin.cons_succ]
-
-
 
 theorem morseSection_fderiv_tail {n : ℕ} (f : MorseModel (n + 1) → ℝ)
     (φ : OpenPartialHomeomorph (MorseModel (n + 1)) (MorseModel (n + 1)))
@@ -399,9 +386,6 @@ theorem morseSection_fderiv_tail {n : ℕ} (f : MorseModel (n + 1) → ℝ)
     simp
   simpa [morseTail, morseTailProj, ContinuousLinearMap.comp_apply] using happ
 
-
-
-
 theorem morseSection_fderiv_complete {n : ℕ} (f : MorseModel (n + 1) → ℝ)
     (φ : OpenPartialHomeomorph (MorseModel (n + 1)) (MorseModel (n + 1)))
     (hφ : (φ : MorseModel (n + 1) → MorseModel (n + 1)) = morsePartialMap f)
@@ -467,8 +451,6 @@ theorem morseSection_fderiv_complete {n : ℕ} (f : MorseModel (n + 1) → ℝ)
     simp
   simpa [ContinuousLinearMap.comp_apply] using happ'
 
-
-
 theorem fderiv_morsePartial_e0 {n : ℕ} (f : MorseModel (n + 1) → ℝ) (hg : ContDiff ℝ 2 f) :
     ⇑(fderiv ℝ (morsePartial f) 0) =
       (fun w : MorseModel (n + 1) => (fderiv ℝ (fderiv ℝ f) 0) w morseE0) := by
@@ -498,8 +480,6 @@ theorem fderiv_morsePartial_e0 {n : ℕ} (f : MorseModel (n + 1) → ℝ) (hg : 
   rw [hd]
   funext w
   exact (ContinuousLinearMap.flip_apply (fderiv ℝ (fderiv ℝ f) 0) w morseE0).symm
-
-
 
 theorem bilin_completed_head_zero {n : ℕ}
     (a : MorseModel (n + 1) → MorseModel (n + 1) →L[ℝ] MorseModel (n + 1) →L[ℝ] ℝ)
@@ -608,7 +588,6 @@ theorem bilin_completed_head_zero {n : ℕ}
   simp [hpiv2]
   field_simp [hpiv']
   ring_nf
-
 
 theorem hessian_morseReducedFn (f : MorseModel (n + 1) → ℝ) (hg : ContDiff ℝ 2 f)
     (hcrit : fderiv ℝ f 0 = 0)
@@ -770,7 +749,6 @@ theorem hessian_morseReducedFn (f : MorseModel (n + 1) → ℝ) (hg : ContDiff �
       simpa [ht', ht''] using hxy
     rw [hdecomp, ht', ht'']
   exact hsq
-
 
 theorem morseReducedFamily_separating (a : MorseModel (n + 1) → MorseModel (n + 1) →L[ℝ] MorseModel (n + 1) →L[ℝ] ℝ)
     (hsym : ∀ x y z, a x y z = a x z y)
@@ -2468,7 +2446,6 @@ theorem contDiffAt_morseTailEmbeddingFun_smooth {n : ℕ}
       (f := fun z : MorseModel (n + 1) => (morseHead z, ψ.symm (morseTail z)))
       (hg := hlin) (hf := hpair)).congr_of_eventuallyEq <|
         Filter.Eventually.of_forall fun z => by rfl
-
 
 theorem morse_lemma_diagonal_succ_smooth (n : ℕ)
     (ih : ∀ (g : MorseModel n → ℝ),

@@ -5,7 +5,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.HamiltonIvey.
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Set
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
@@ -155,7 +155,6 @@ theorem exists_positive_surface_global_product_of_curvatureOperator_rank_one_of_
   exact ⟨N, htop, hcs, hman, ht2, hσ, h, F, hconn, hsimply,
     fun t ht => hcomp t ht (hcomplete t ht), hprod, hderiv, hsolution,
     hancient, hscalar, hsectional⟩
-
 
 theorem exists_curvatureOperatorImageAt_finrank_eq_on_ancient_of_complete_existence_and_uniqueness
     [SimplyConnectedSpace M]
@@ -404,4 +403,4 @@ theorem exists_curvatureOperatorImageAt_finrank_eq_on_ancient_of_compact
 
 end Compact
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

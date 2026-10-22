@@ -13,7 +13,7 @@ open Bundle Manifold MeasureTheory Set
 open DifferentialGeometry.Geometry
 open scoped Manifold ContDiff _root_.Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 private local instance connectorSphereDimension :
     Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
@@ -136,4 +136,4 @@ theorem unitCylinder_exists_short_core_connector (epsilon : ℝ)
   · exact Subtype.ext ((hβval 0 ⟨le_rfl, zero_le_one⟩).trans hγ0)
   · exact Subtype.ext ((hβval 1 ⟨zero_le_one, le_rfl⟩).trans hγ1)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

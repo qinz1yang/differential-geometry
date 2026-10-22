@@ -464,6 +464,5 @@ theorem exists_whitney_isotopy (m r : ℕ) (hr : 1 ≤ r) (hrm : r + 2 ≤ m) {�
       rw [h9] at hB1
       linarith only [hB1, hy0, sq_nonneg (c * χ y * Rf y)]
 
-
 end DifferentialGeometry.Topology
 end

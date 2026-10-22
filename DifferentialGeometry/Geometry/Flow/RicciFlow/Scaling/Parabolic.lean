@@ -3,8 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.RicciNorm
 import DifferentialGeometry.Geometry.Operator.Scaling
 import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Scaling
 
-
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
@@ -13,7 +12,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff BigOperators
@@ -590,7 +589,7 @@ theorem metricVariation_parabolic
   have hcomp := hOld.comp (x := (t : Real)) htime hmaps
   have hscaled := hcomp.const_mul R
   simpa [MetricVariationEquationOn,
-    DifferentialGeometry.PDE.RicciFlow.MetricVariationEquationOn,
+    DifferentialGeometry.RicciFlow.MetricVariationEquationOn,
     SolutionOn.family, parabolicSolution, parabolicFamily, RicciAtFamily.toTensorField,
     SolutionFamily.ricciAt, metricRicciAt, DifferentialGeometry.Geometry.Curvature.metricRicciAt,
     DifferentialGeometry.Geometry.Curvature.metricCov, scaleMetric_inner,
@@ -851,4 +850,4 @@ theorem parabolic_tracefree_ratio_invariant
   rw [hq s x, hscalar s x]
   field_simp [ne_of_gt hR]
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

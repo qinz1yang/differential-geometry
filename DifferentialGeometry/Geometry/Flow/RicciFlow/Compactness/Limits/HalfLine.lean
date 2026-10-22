@@ -14,7 +14,7 @@ noncomputable section
 namespace DifferentialGeometry.CheegerGromovCompactness
 
 open Filter Set
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.RicciFlow DifferentialGeometry.Geometry.Curvature
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 universe u uE uH
@@ -184,7 +184,7 @@ theorem HalfLineMetricConvergenceData.exists_canonicalMetricConvergenceData
               (mfderiv I I (Phi.map (co.φ k)) x w) := by
     intro K hK
     have hG := co.strictMono.tendsto_atTop.eventually
-      (DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.eventually_gSeqExt_eq_pullback
+      (DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.eventually_gSeqExt_eq_pullback
         Phi R bf hsrc htgt K hK)
     filter_upwards [hG] with k hk
     obtain ⟨U, hU, hKU, hUsrc, hGk⟩ := hk
@@ -198,7 +198,6 @@ theorem HalfLineMetricConvergenceData.exists_canonicalMetricConvergenceData
   · change MetricCInfConvergenceOnCompacts Gseq (co.gInf t) (co.gInf t)
     exact hconv
   · exact hlocal
-
 
 end DifferentialGeometry.CheegerGromovCompactness
 

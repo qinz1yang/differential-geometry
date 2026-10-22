@@ -3,24 +3,6 @@ import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDiskCriterion
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.BoundarySmoothness
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Lipschitz
 
-/-!
-# S-MY-R7A G5：极限识别链 ⇒ `IsMorreyDisk` ⇒ normalized uniqueness ⇒ 整序列收敛
-
-外审 D-R-MY3-4/5：链
-`A_G(q) ≤ A_G(u∞) ≤ liminf A_{Gₙ}(uₙ) ≤ limsup A_{Gₙ}(uₙ) ≤ A_G(q)`，末项由
-`A_{Gₙ}(uₙ) ≤ A_{Gₙ}(q) → A_G(q)`（G1）；首项 `u∞` 是 `Γ`-weak-Jordan 的 Lipschitz competitor（F1a 给
-闭盘光滑延拓 ⇒ Lipschitz）；`liminf` 一项是 G4 的面积下半连续。结论 `A_G(u∞) = A_G(q)` ⇒
-`minimizesLipschitz` / `minimizesSmooth` / `finiteEnergy` ⇒ `IsMorreyDisk G Γ u∞`。
-
-* `limit_identification_chain_R7A`：单个极限 `u∞`（连续到闭盘、内部共形调和、正确 weak trace、
-  chart `C^∞_loc` 收敛）⇒ `IsMorreyDisk G Γ u∞`、`A_G(u∞) = A_G(q)`、`A_{Gₙ}(uₙ) → A_G(q)`。
-* `varying_metric_compactness_of_subsequence_R7A`：子列形 precompactness 前提 `hsub`（`C^∞_loc`
-  precompactness / no-bubbling 由 R7 本体供给）+ R5 的 normalized uniqueness `huniq` ⇒ 每个极限 `= q`
-  ⇒ 整序列收敛（`C⁰` 一致 + chart `C^∞_loc`，逐字 R8 的 `hC0` / `hCk` 形）。
-
-不含新 Prop / structure；`range u∞ ⊆ C` 不需要（链只用 `hrel` 于 `B` 与 `range uₙ ⊆ B`）。
--/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -33,9 +15,6 @@ namespace DifferentialGeometry.Geometry
 variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-/-- **G5a**（极限识别链，单个极限）：`u∞ = w` 连续到闭盘、内部共形调和、weak Jordan trace `Γ`、
-`uₙ → w` 在 chart `C^∞_loc`（`hCk` 形）、`Gₙ → G` 于 `B`（相对一致收敛）、`q` 与 `uₙ` 的像在 `B`、
-`q` 为 `G`-Morrey 且光滑到边界 ⇒ `w` 是 `G`-Morrey 盘、`A_G(w) = A_G(q)`、`A_{Gₙ}(uₙ) → A_G(q)`。 -/
 theorem limit_identification_chain_R7A [T3Space M]
     {G : SmoothRiemannianMetric 𝓘(ℝ, E) M} {Gn : ℕ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
     {B : Set M}
@@ -60,7 +39,6 @@ theorem limit_identification_chain_R7A [T3Space M]
       Tendsto (fun n => riemannianDiskArea (Gn n) (u n)) atTop (𝓝 (riemannianDiskArea G q)) := by
   obtain ⟨σ, hσm, hσ⟩ := hwtrace
   have hwtr : DiskWeakJordanTrace Γ w := ⟨σ, hσm, hσ⟩
-  -- F1a：闭盘光滑延拓 ⇒ Lipschitz ⇒ 有限能量
   obtain ⟨W, hW⟩ := exists_smooth_extension_of_conformal_harmonic_disk G hΓ w hwi hwconf hwharm
     σ hσ
   obtain ⟨L, hL⟩ := hW.lipschitz G
@@ -72,7 +50,6 @@ theorem limit_identification_chain_R7A [T3Space M]
     area_le_common_competitor_R7A hq hQ hu
   have hint : ∀ n, IntegrableOn (riemannianAreaDensity (Gn n) (diskExtension (u n)))
       (Metric.closedBall (0 : ℂ) 1) := fun n => (hu n).integrableArea
-  -- 链的上一半：`A_G(w) ≤ liminf ≤ lim A_{Gₙ}(q) = A_G(q)`
   have hup : ∀ c, riemannianDiskArea G q < c →
       IntegrableOn (riemannianAreaDensity G (diskExtension w)) (Metric.closedBall (0 : ℂ) 1) ∧
         riemannianDiskArea G w ≤ c := fun c hc =>
@@ -80,7 +57,6 @@ theorem limit_identification_chain_R7A [T3Space M]
       (((tendsto_order.1 hAn).2 c hc).mono fun n hn => (hle_n n).trans hn.le)
   have hwA : riemannianDiskArea G w ≤ riemannianDiskArea G q :=
     le_of_forall_gt_imp_ge_of_dense fun c hc => (hup c hc).2
-  -- 链的下一半：`w` 是 `Γ`-weak-Jordan 的 Lipschitz competitor，`q` 极小
   have hAw : riemannianDiskArea G q ≤ riemannianDiskArea G w :=
     hq.minimizesLipschitz w hwtr ⟨L, hL⟩
   have heq : riemannianDiskArea G w = riemannianDiskArea G q := le_antisymm hwA hAw
@@ -105,7 +81,6 @@ theorem limit_identification_chain_R7A [T3Space M]
       exact (ENNReal.ofReal_lt_ofReal_iff'.mp hn).1
   · exact ((tendsto_order.1 hAn).2 c hc).mono fun n hn => (hle_n n).trans_lt hn
 
-/-- 子列原理：若每个子列都有一个更细的子列使 `P` 终将成立，则 `P` 对整列终将成立。 -/
 theorem eventually_of_subseq_R7A {P : ℕ → Prop}
     (h : ∀ φ : ℕ → ℕ, StrictMono φ → ∃ ψ : ℕ → ℕ, StrictMono ψ ∧ ∀ᶠ k in atTop, P (φ (ψ k))) :
     ∀ᶠ n in atTop, P n := by
@@ -116,11 +91,6 @@ theorem eventually_of_subseq_R7A {P : ℕ → Prop}
   obtain ⟨k, hk⟩ := hk.exists
   exact hφP (ψ k) hk
 
-/-- **G5b**（R7 的整序列升级）：子列形 precompactness 前提 `hsub`（`C^∞_loc` precompactness / no-bubbling
-由 R7 本体供给：每个子列有更细的子列与极限 `w`：`C⁰` 一致于闭盘、chart `C^∞_loc`、内部共形调和、weak
-trace `Γ`）+ R5 的 normalized uniqueness `huniq` ⇒ 每个极限 `= q`（G5a 识别 `IsMorreyDisk`，三点归一由
-`C⁰` 收敛继承）⇒ 整序列 `C⁰` 一致 + chart `C^∞_loc` 收敛到 `q`（`hC0` / `hCk` 逐字 R8 形），
-且 `A_{Gₙ}(uₙ) → A_G(q)`。 -/
 theorem varying_metric_compactness_of_subsequence_R7A [T3Space M]
     {G : SmoothRiemannianMetric 𝓘(ℝ, E) M} {Gn : ℕ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
     {B : Set M}
@@ -156,7 +126,6 @@ theorem varying_metric_compactness_of_subsequence_R7A [T3Space M]
         (fun n => iteratedFDeriv ℝ k (fun z => extChartAt 𝓘(ℝ, E) p (diskExtension (u n) z)))
         (iteratedFDeriv ℝ k (fun z => extChartAt 𝓘(ℝ, E) p (diskExtension q z))) atTop Kc) ∧
     Tendsto (fun n => riemannianDiskArea (Gn n) (u n)) atTop (𝓝 (riemannianDiskArea G q)) := by
-  -- 每个子列的更细子列的极限都是 `q`
   have key : ∀ φ : ℕ → ℕ, StrictMono φ → ∃ ψ : ℕ → ℕ, StrictMono ψ ∧
       (∀ ε : ℝ≥0∞, 0 < ε → ∀ᶠ k in atTop, ∀ z, riemannianEDistOf G (u (φ (ψ k)) z) (q z) < ε) ∧
       (∀ (p : M) (Kc : Set ℂ), IsCompact Kc →
@@ -178,7 +147,6 @@ theorem varying_metric_compactness_of_subsequence_R7A [T3Space M]
     obtain ⟨hM, -, hT⟩ := limit_identification_chain_R7A (u := fun k => u (φ (ψ k)))
       (Gn := fun k => Gn (φ (ψ k))) hrel' hΓ hq hQ hqB (fun k => hu _) (fun k => huB _)
       hwi hwconf hwharm hwtr hCk
-    -- 三点归一由 `C⁰` 收敛继承
     have hθw : ∀ j, diskTrace w (θ j) = Γ (θ j) := by
       intro j
       by_contra hne
@@ -208,9 +176,6 @@ theorem varying_metric_compactness_of_subsequence_R7A [T3Space M]
     obtain ⟨ψ, hψ, -, -, hT⟩ := key φ hφ
     exact ⟨ψ, hψ, Metric.tendsto_nhds.mp hT ε hε⟩
 
-/-- **G5 consumer**（R7A → R8 接口）：G5b 的整序列 `hC0` / `hCk` 逐字喂
-`second_trim_regular_collar_R8`（R7 本体 precompactness 前提 `hsub` + R5 唯一性 `huniq` ⇒ 二次 trim 的
-rank / collar / 自身 trace 极小）。 -/
 theorem second_trim_regular_collar_of_subsequence_R7A [T3Space M]
     {G : SmoothRiemannianMetric 𝓘(ℝ, E) M} {Gn : ℕ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
     {B : Set M}

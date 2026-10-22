@@ -5,11 +5,9 @@ noncomputable section
 open Set DifferentialGeometry DifferentialGeometry.Integral.Measure
 open scoped Manifold ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
-/-- Enlarge the radius ceiling on the same history, with a positive coefficient
-chosen before the history and observation time. -/
 theorem exists_noncollapsedBefore_radius_enlargement
     {κ ρ σ : ℝ} (hκ : 0 < κ) (hρ : 0 < ρ) (hσ : 0 < σ) :
     ∃ κ' : ℝ, 0 < κ' ∧ ∀ (H : RetainedCoreHistory.{u}) (t₀ : ℝ),
@@ -33,4 +31,4 @@ theorem exists_noncollapsedBefore_radius_enlargement
     _ ≤ _ := hv
     _ ≤ _ := MeasureTheory.measure_mono (riemannianBallOf_mono _ _ har)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

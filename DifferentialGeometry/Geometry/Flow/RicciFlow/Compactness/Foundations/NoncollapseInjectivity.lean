@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Defs
-
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.InjectivityRadius
 import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.InjectivityRadius.Basic
 import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Polar.Basic
@@ -27,7 +26,7 @@ open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Integral.Connection
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman
 
 variable {E : Type uE} [NormedAddCommGroup E]
 variable [InnerProductSpace Real E] [FiniteDimensional Real E]
@@ -52,7 +51,7 @@ def baseFlowBall
       infer_instance
     letI : SigmaCompactSpace F.M := F.sigmaCompact
     letI : T2Space F.M := F.t2
-    DifferentialGeometry.PDE.RicciFlow.Perelman.FlowMetricBall
+    DifferentialGeometry.RicciFlow.Perelman.FlowMetricBall
       F.S ⟨0, hzero⟩ := by
   letI : TopologicalSpace F.M := F.topology
   letI : ChartedSpace H F.M := F.charted

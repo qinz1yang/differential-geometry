@@ -2,21 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.SplittingCompatibility.RiemannianO
 import DifferentialGeometry.Geometry.Collapse.SplittingCompatibility.RiemannianUniformCompatibility
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.ScaledMinimizingDirections
 
-/-!
-# Consumers: the AC76 producer feeding the FC23 and FC19 bindings on actual manifolds
-
-* `exists_overlap_comparison_parameter_riemannian` (consumer of
-  `exists_coisometry_overlap_comparison_of_splittingCompatible` and of the Riemannian AC76 producer):
-  there is `σ` such that at every point of a complete Riemannian manifold with sectional curvature
-  `≥ −σ` on `B(p, σ⁻¹)` and no `(k+1, ν)`-splitting, any two normalized splittings of error `σ`
-  and ranks `j ≤ k` satisfy FC23's conclusion (one coisometry, value error `τ + 24 j τ` on the short
-  buffer, FC22 derivative comparison on the tested domain) under the packet's own tests.
-* `exists_centered_affine_c1_parameter_riemannian` (consumer of
-  `centered_affine_c1_of_splittingCompatible`, which consumes
-  `norm_sub_comp_le_of_splittingCompatible_common_endpoints`): the same `σ` gives FC19's `C¹`
-  comparison of the original adapted coordinates on actual manifolds.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -36,7 +21,7 @@ universe u v uE uH
 
 section FC23
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -45,7 +30,6 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   {T : M → Type v} [∀ x, NormedAddCommGroup (T x)] [∀ x, InnerProductSpace ℝ (T x)]
   [∀ x, CompleteSpace (T x)]
 
-/-- FC23 with AC76's compatibility produced on an actual manifold. -/
 theorem exists_overlap_comparison_parameter_riemannian (g : SmoothRiemannianMetric I M)
     (hmetric : ∀ a b, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)) {j k : ℕ}
     (hj : 1 ≤ j) (hjk : j ≤ k) (hkn : k ≤ Module.finrank ℝ E)
@@ -84,7 +68,7 @@ theorem exists_overlap_comparison_parameter_riemannian (g : SmoothRiemannianMetr
       (hprop M g hmetric p hsec hno A B a₀ b₀ φ ψ) S D ha0 ha ha2 hS hSa dF dG hαF hℓ₀ ht hβ hδ
       hF hG hDS htests⟩
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry
 
 end FC23
 
@@ -101,7 +85,6 @@ variable {E : Type uE} {H : Type uH} {M : Type u} [NormedAddCommGroup E] [Normed
   [IsRiemannianManifold I M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
-/-- FC19's `C¹` comparison with AC76's compatibility produced on the actual manifold. -/
 theorem exists_centered_affine_c1_parameter_riemannian (g : SmoothRiemannianMetric I M)
     (hmetric : IsMetricNorm g) {j k : ℕ}
     (hj : 1 ≤ j) (hjk : j ≤ k) (hkn : k ≤ Module.finrank ℝ E)
@@ -110,12 +93,12 @@ theorem exists_centered_affine_c1_parameter_riemannian (g : SmoothRiemannianMetr
     ∃ σ : ℝ, 0 < σ ∧ σ < 1 ∧ ∀ p : M,
       (∀ y ∈ ball p σ⁻¹, SectionalBoundedBelowAt g y (-σ)) →
       (¬ ∃ (W : Type u) (m : MetricSpace W), letI := m
-        ∃ w : W, Nonempty (GC.MetricGeometry.KleinerLottApprox p
+        ∃ w : W, Nonempty (DifferentialGeometry.MetricGeometry.KleinerLottApprox p
           (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin (k + 1))), w)) ν)) →
       ∀ (A B : Type u) [MetricSpace A] [MetricSpace B] (a₀ : A) (b₀ : B)
-        (φ : GC.MetricGeometry.KleinerLottApprox p
+        (φ : DifferentialGeometry.MetricGeometry.KleinerLottApprox p
           (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin j)), a₀)) σ)
-        (ψ : GC.MetricGeometry.KleinerLottApprox p
+        (ψ : DifferentialGeometry.MetricGeometry.KleinerLottApprox p
           (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin k)), b₀)) σ)
         (F : M → EuclideanSpace ℝ (Fin j)) (G : M → EuclideanSpace ℝ (Fin k))
         {L T s H₀ α : ℝ}, H₀ ≤ τ⁻¹ → H₀ ≤ σ⁻¹ → H₀ + σ ≤ a → 0 < L → 0 ≤ T → 0 ≤ α →
@@ -141,7 +124,7 @@ theorem exists_centered_affine_c1_parameter_riemannian (g : SmoothRiemannianMetr
                 (s - 2 * (3 * σ))) + (α + (3 * (3 * σ) + 2 * ((1 + 24 * j) * τ)) /
                   (s - 2 * (3 * σ))) ^ 2))) := by
   obtain ⟨σ, hσ, hσone, hprop⟩ :=
-    GC.MetricGeometry.exists_splitting_compatibility_parameter_riemannian.{u} (I := I)
+    DifferentialGeometry.MetricGeometry.exists_splitting_compatibility_parameter_riemannian.{u} (I := I)
       hj hjk hkn hτ hτone hν hνone
   exact ⟨σ, hσ, hσone, fun p hsec hno A B _ _ a₀ b₀ φ ψ F G L T s H₀ α hHτ hHσ hHa hL hT hα
     hs hH hF hG hDF hDG htestF htestG =>

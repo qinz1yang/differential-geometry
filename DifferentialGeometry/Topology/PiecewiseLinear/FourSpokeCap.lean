@@ -1208,7 +1208,6 @@ private theorem exists_isPLHomeomorphOn_iUnion_union
   intro i x hx
   exact (hFH (mem_iUnion.mpr ⟨i, hx⟩)).trans (hHf i hx)
 
-
 theorem exists_isPLHomeomorphOn_fourSpokeCap
     {D D' E E' A₁ A₂ B₁ B₂ A₁' A₂' B₁' B₂' : Set Plane} {c c' : Plane}
     {T T' : Fin 4 → Set Plane} {v v' w w' : Fin 4 → Plane}

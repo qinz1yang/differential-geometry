@@ -7,7 +7,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Set
 open scoped ContDiff Manifold Topology
@@ -89,4 +89,4 @@ theorem lExpPosDom_nonempty_iff_mem_regular
     simp only [lExpPosDom, lRegularizedJointDom, Set.mem_ofPred_eq]
     exact ⟨by positivity, by rwa [Real.sqrt_sq (by positivity)]⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

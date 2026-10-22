@@ -6,10 +6,10 @@ noncomputable section
 open Set Function Manifold MeasureTheory
 open DifferentialGeometry DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.StandardCap
 
 private theorem exists_window_partialDiffeomorph_of_embedding
     {N : Type*} [TopologicalSpace N] [ChartedSpace ThreeSpace N]
@@ -51,7 +51,6 @@ private theorem exists_window_partialDiffeomorph_of_embedding
       DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph_symm_apply
         ThreeModel U ⟨x₀⟩ x.property]
     rfl
-
 
 variable {N : Type*} [TopologicalSpace N] [ChartedSpace ThreeSpace N]
   [IsManifold ThreeModel ∞ N] [T2Space N]
@@ -313,4 +312,4 @@ theorem exists_uniform_nearby_scaled_window_ball_volume_lower (R₁ : ℝ) (hR�
   have hvol := hvolume g Φ hemb q hq hmetric v hv r hr hr1 hrD
   simpa only [hvy, hphysical] using hvol
 
-end DifferentialGeometry.PDE.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.StandardCap

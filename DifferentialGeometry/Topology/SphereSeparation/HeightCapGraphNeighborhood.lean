@@ -346,5 +346,4 @@ theorem exists_isOpen_inter_range_eq_paraboloid_of_cylinder
     exact hψ hz.2.2
   · simpa only [Prod.eta, Q.symm_apply_apply] using hz.1.2
 
-
 end DifferentialGeometry.Topology.SphereSeparation

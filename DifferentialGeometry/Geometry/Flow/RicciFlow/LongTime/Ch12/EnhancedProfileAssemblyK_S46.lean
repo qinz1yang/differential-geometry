@@ -1,51 +1,33 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.EnhancedProfileAssembly
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.MicroWholeBallK_S44
 
-/-!
-# CH12-S46, group 1: `hW1_of_enhanced_O2` with the K-indexed micro glue
-
-`hW1_of_enhanced_K_S46` is `hW1_of_enhanced_O2` (`EnhancedProfileAssembly.lean:80`) with the
-micro-regime input `hMicro : ... → MicroWholeBall_O2 Hp` replaced by
-`hMicroK : ... → MicroWholeBallK_S44 Hp K`: the late time `T` and the constants of the micro glue may
-depend on the order cap `K` (derivative orders `k ≤ K`), which is what the recent-cap branch
-supports (see "[FROZEN v2] CH12-S44").  The conclusion is the conclusion of `hW1_of_enhanced_O2`
-verbatim.  The proof is copied: `K` is used only to feed `k ≤ K` to the micro bound; the macro
-branch ignores it.  `microWholeBallK_of_microWholeBall_S46` shows the old `MicroWholeBall_O2 Hp`
-implies `MicroWholeBallK_S44 Hp K` for every `K`, so every old `hMicro` yields an `hMicroK`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Topology
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian Set
 open scoped Manifold ContDiff ENNReal NNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {δ : ℝ → ℝ}
 
-/-- The uniform micro glue `MicroWholeBall_O2 Hp` implies the order-capped one, for every `K`
-(restrict to `k ≤ K`; same `b`, `T`, `A`). -/
-theorem microWholeBallK_of_microWholeBall_S46 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
+theorem microWholeBallK_of_microWholeBall_S46 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (K : ℕ) (h : MicroWholeBall_O2 Hp) : MicroWholeBallK_S44 Hp K := by
   intro w hw Λ hΛ
   obtain ⟨b, T, A, hb, h'⟩ := h w hw Λ hΛ
   exact ⟨b, T, A, hb, fun s hs p ρ hρ hρb hrec hneg hsec hvol k _ q hq =>
     h' s hs p ρ hρ hρb hrec hneg hsec hvol k q hq⟩
 
-/-- **WBD03, physical form, under P1–P4, with the K-indexed micro glue.**  Same conclusion as
-`hW1_of_enhanced_O2` (second component = `hphysical` of
-`UniformNormalizedDerivativeBounds.lean:21`); `hMicro` is replaced by `hMicroK`. -/
-theorem hW1_of_enhanced_K_S46 (F : GC.Interface.RawSurgery P g) (K : ℕ) (δ : ℝ → ℝ)
-    (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
+theorem hW1_of_enhanced_K_S46 (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ) (δ : ℝ → ℝ)
+    (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
     (hP1 : P1_O2 Hp) (Ctime : ℝ≥0) (hP2 : P2_O2 Hp Ctime) (hP3 : P3_O2 Hp) (hP4 : P4_O2 Hp)
     (hW3 : MacroWholeBall_O2 Hp)
@@ -98,4 +80,4 @@ theorem hW1_of_enhanced_K_S46 (F : GC.Interface.RawSurgery P g) (K : ℕ) (δ : 
   choose! b T A hb hbound using key
   exact ⟨b, T, A, hb, hbound⟩
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

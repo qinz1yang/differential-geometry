@@ -13,6 +13,7 @@ import DifferentialGeometry.Geometry.Curvature.DimensionThree.Reconstruction.Ric
 import DifferentialGeometry.Geometry.Curvature.DimensionThree.Algebra.Pinching
 import DifferentialGeometry.Geometry.Metric.RiemannianMetricTensor
 import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.Metric
+
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 
@@ -20,7 +21,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 attribute [local instance] Fintype.ofFinite Classical.propDecidable
 
@@ -1665,4 +1666,4 @@ theorem trace_free_ricci_reaction_relation_of_first_trace_frame
   exact DifferentialGeometry.Geometry.Curvature.traceDataOfFirst
     (I := I) (horth t x) (hcurv t x) (hRicTrace t x) (hScalarTrace t x)
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

@@ -1,33 +1,17 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageCircleDescentJN74
 
-/-!
-# Draft 74, the corner descent `CornerDescent74` from fibre-constancy
-
-Lane S-JUNCTIONS (by S-JUNCTIONS3), G18 (suffix `_JN74`). Layer 1 of D74-14 at an actual endpoint
-`e`, reduced to the face-specific input "`T − 4Δ` and the face function `h_F` are constant on the
-`q₀`-fibres over a patch whose preimage lies in the edge source and in the face neighbourhood":
-
-* `SlimPiecesV2.residualFn_contMDiffOn_JN74` (the face function is smooth on its neighbourhood) and
-  `SlimPiecesV2.residualFn_eq_zero_JN74` (it vanishes on the face), from the structure fields of
-  the zero domains, cusp cores and slim pieces;
-* **`cornerDescent_ofFibreConst_JN74`**: a `CornerDescent74 F G e` (patch, `Tb`, `hb`, `desc`,
-  `center`) from the patch `N ∋ rimBase e`, `hsrc` (preimage of `N` in the edge source and the
-  residual neighbourhood), the two fibre-constancies and a point of the rim fibre; `Tb` and `hb` are
-  produced by `cornerT_descends_JN74` / `exists_descended_of_fibreConst_JN74`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
 
@@ -35,7 +19,6 @@ namespace SlimPiecesV2
 
 variable {Z : ZeroDomains W} {C : CuspCores W E} (S : SlimPiecesV2 W Z C)
 
-/-- **The face function of a residual face is smooth on its neighbourhood.** -/
 theorem residualFn_contMDiffOn_JN74 (F : S.ResidualFace) :
     ContMDiffOn W.model 𝓘(ℝ, ℝ) ∞ (S.residualFn F) (S.residualNear F) := by
   rcases F with ⟨F | F, hF⟩ | e
@@ -43,7 +26,6 @@ theorem residualFn_contMDiffOn_JN74 (F : S.ResidualFace) :
   · exact C.fn_smooth F.1
   · exact S.endFn_smooth e
 
-/-- **The face function vanishes on its face.** -/
 theorem residualFn_eq_zero_JN74 (F : S.ResidualFace) {x : W.Carrier}
     (hx : x ∈ S.residualSet F) : S.residualFn F x = 0 := by
   rcases F with ⟨F | F, hF⟩ | e
@@ -73,11 +55,6 @@ section Descent
 variable {A : SmoothStageGeometry74 W E} {D : StageCutChoice74 A} {R : StageCutRows74 A D}
 
 open Classical in
-/-- **`CornerDescent74` from fibre-constancy** (layer 1 of D74-14 at an actual endpoint): over a
-patch `N ∋ rimBase e` of the circle base whose preimage lies in the edge source and in the face
-neighbourhood of `horizontal e`, on whose `q₀`-fibres `T − 4Δ` and `h_F` are constant, with a point
-over the rim base point: `Tb`, `hb` smooth on `N` with `T − 4Δ = Tb ∘ q₀`, `h_F = hb ∘ q₀`, both
-vanishing at the rim base point (the rim fibre lies on the vertical and the horizontal face). -/
 def cornerDescent_ofFibreConst_JN74 (F : JunctionFaceFacts74 A D R) (G : JunctionRimFacts74 A D R)
     (e : R.edge.EdgeEnd) (N : TopologicalSpace.Opens R.circle.Base) (hN : G.rimBase e.1 ∈ N)
     (hsrc : ∀ x : R.circle.domain, R.circle.proj x ∈ N → (x : W.Carrier) ∈ R.edge.source ∧
@@ -130,4 +107,4 @@ def cornerDescent_ofFibreConst_JN74 (F : JunctionFaceFacts74 A D R) (G : Junctio
 
 end Descent
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

@@ -1,26 +1,12 @@
 import DifferentialGeometry.Geometry.Thurston.FoldDescent
 
-/-!
-# The local composite relation of a fold
-
-Lane B3 (design `docs/geometrization/handoffs/20261004-design-b3-closed-triangle-assembly.md`,
-§3, after review 21: the same-image normal form of a fold is a relation closed under inverse and
-composition, not a list of generators). For a metric `g` on `X`, an open `N` and a map `F : X → M`
-(read on `N`), `FoldRel g N F y y'` holds when an isometry `γ` of `g` carries `y` to `y'` and
-preserves `F` on an open neighbourhood `U ⊆ N` of `y` with `γ U ⊆ N`: exactly the hypothesis of
-`metricFiberCompatible_of_foldPairs`. It is reflexive on `N`, symmetric and transitive
-(`FoldRel.refl`, `FoldRel.symm`, `FoldRel.trans`), and if every pair of points of `N` with the same
-image is related, the restricted metric is compatible with the fold
-(`metricFiberCompatible_of_foldRel`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 open DifferentialGeometry
 open scoped Manifold ContDiff Topology
 
-namespace GC.Geometry
+namespace DifferentialGeometry.Geometry
 
 variable {E H X M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -114,4 +100,4 @@ theorem metricFiberCompatible_of_foldRel [TopologicalSpace M] [ChartedSpace H M]
   obtain ⟨γ, hγ, hyy', U, hU, hyU, hUN, hmaps, hFU⟩ := hrel y y' y.2 y'.2 hyy
   exact ⟨γ, hγ, hyy', ⟨U, hU⟩, hyU, hUN, hmaps, fun z => hFU z z.2⟩
 
-end GC.Geometry
+end DifferentialGeometry.Geometry

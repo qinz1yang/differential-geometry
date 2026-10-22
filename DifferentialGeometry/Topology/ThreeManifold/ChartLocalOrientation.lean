@@ -9,7 +9,7 @@ open DifferentialGeometry.Topology
 open Convexity.StdSimplex (coordinateSet coordinateHomeomorph coordinateEquiv)
 open scoped ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -111,7 +111,6 @@ theorem OrientedChartSimplex.localHomologyNormalizationIso_localOrientationClass
     euclideanStandardSimplexClass simplexLocalClass
   congr 1
 
-
 theorem OrientedChartSimplex.localOrientationClass_chart_normalization
     (S : OrientedChartSimplex o x) :
     let e := S.chart.trans
@@ -140,4 +139,4 @@ theorem OrientedChartSimplex.localOrientationClass_chart_normalization
   rw [integralRelativeHomologyMap_smul_sub_eq_sub 3 (e x) (inv_pos.mpr S.radius_pos)] at h
   exact h
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

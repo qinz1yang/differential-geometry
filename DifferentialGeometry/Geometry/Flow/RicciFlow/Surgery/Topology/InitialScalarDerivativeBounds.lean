@@ -13,7 +13,7 @@ open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Opera
 open DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff BigOperators
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage
 
 universe u
 
@@ -79,8 +79,6 @@ private theorem exists_pos_scalar_derivative_threshold {A B C : ℝ} (hC : 0 < C
     have hp : q ≤ q ^ 2 := le_self_pow₀ hq1 (by decide)
     exact h.trans_le (by nlinarith [mul_le_mul_of_nonneg_left hp hC.le])
 
-
-
 theorem exists_uniform_initial_scalar_derivative_bounds
     (P : OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ τ : ℝ, 0 < τ ∧ ∀ C : ℝ, 0 < C → ∃ q : ℝ, 0 < q ∧
@@ -129,9 +127,9 @@ theorem exists_uniform_initial_scalar_derivative_bounds
   · rw [hderiv]
     exact htime.trans_lt (hTq.trans_le (mul_le_mul_of_nonneg_left hp2 hC.le))
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage
+end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage
 
 universe u v
 
@@ -182,9 +180,9 @@ theorem exists_uniform_initial_scalar_derivative_bounds_of_isometry
   rw [hgradient, hscalar t y, htimeFun] at hb
   exact hb
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage
+end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage
 
 universe u v
 
@@ -224,9 +222,9 @@ theorem exists_uniform_initial_scalar_bound_of_isometry
   rw [← hscalar, href]
   exact hbound.trans_lt (by linarith [le_max_left B 0])
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage
+end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -307,4 +305,4 @@ theorem exists_uniform_initial_scalar_and_derivative_bounds_of_initialIdentifica
   · exact hb.2.trans_le (mul_le_mul_of_nonneg_left
       (pow_le_pow_left₀ hmnonneg hmax 2) hC.le)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

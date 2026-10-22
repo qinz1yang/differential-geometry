@@ -1,20 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldTwoConeRegion
 
-/-!
-# The corner at the second cone vertex, by the swap
-
-Lane A4b3 (design `docs/geometrization/handoffs/20261004-design-a4-cone-fold.md`, §5, two-cone
-shapes). On the cone disc `R₂ = {η₂ < h}` at `v₂` the fold is
-`regionTwoC hθ q z = -conj (coneRegion' q (W - z̄))`, the mirror `u ↦ -ū` of the cone region at
-the first vertex of the swapped shape `σ' = σ.swap hθ` (angles `(θ₂, θ₁)`). Every property of
-`coneRegion` on `T' ∩ R₁'` transports (`swapPt_mem_triangle`, `swap_etaOne`, `swap_sinhN`,
-`swap_refl_*`, `det_fderiv_mirror`): local forms (`regionTwoC_local`), the image
-`‖E - 3/2‖ = coneRadial' η₂ < G(h)` (`regionTwoC_image`), injectivity, the agreements on `∂R₂` with
-`bridgeTwoC` (lens side, via `swap_bridgeTwoC`) and with `bridgeZeroC` (wall side, via
-`swap_bridgeOne`), the wall identities for the reflections in walls 0 and 2, the wall values, and
-the apex: near `v₂` the map is `3/2 + conj(ω₂)^q/2`, whose mirror is `coneApexTwo q`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -22,7 +7,7 @@ noncomputable section
 open Complex Filter Set
 open scoped ComplexConjugate ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace ConeShape
 
@@ -255,4 +240,4 @@ end VertexTwo
 
 end ConeShape
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

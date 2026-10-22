@@ -2,17 +2,6 @@ import DifferentialGeometry.Geometry.Metric.ConvexSourceLipschitz
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventCapNoShortcut
 import DifferentialGeometry.Topology.Manifold.OpenSubtype
 
-/-!
-# O-CH11-NATIVE-SEP G4：`hSEP` chart-reach 的 window 内径向长度 M4（后缀 `_C11SP`，无 binder）
-
-`window_tip_dist_le_C11SP`：canonical static cap window（`hasCanonicalWindow`，`ε ≤ 1/2`）中，
-`‖x‖ < D` 的点到 tip 的 output 距离 `≤ √(3/2)/√q · ‖x‖`（`q = S.neck.scale`）。
-证明：把 `S.window` 延拓成 `ThreeSpace → Q.Carrier`（窗外取常值），在凸集 `ball 0 D` 上用
-`riemannian_edist_le_on_convex_source`；速度界 = `actual_window_quad_bounds`
-（`q·g(dW v, dW v) ≤ (3/2)·std(v,v)`）
-+ `StandardCap.metric_inner_le`（`std(v,v) ≤ ‖v‖²`）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -20,7 +9,7 @@ noncomputable section
 open Set Manifold DifferentialGeometry.Geometry
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open private actual_window_quad_bounds from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventCapNoShortcut
@@ -34,7 +23,6 @@ variable {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : MetricCutCapEvent P Q a
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-/-- **M4（PROVED）**：window 内 `x → tip` 的 output 距离 `≤ √(3/2)/√q · ‖x‖`（`‖x‖ < D`）。 -/
 theorem window_tip_dist_le_C11SP (S : E.PresentedStaticCap fixed D m ε b)
     (hcan : S.hasCanonicalWindow) (hε : ε ≤ 1 / 2) (x : standardCapWindow D) (hx : ‖x.val‖ < D)
     (hx0 : (0 : ThreeSpace) ∈ standardCapWindow D) :
@@ -111,4 +99,4 @@ theorem window_tip_dist_le_C11SP (S : E.PresentedStaticCap fixed D m ε b)
 
 end MetricCutCapEvent.PresentedStaticCap
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -6,7 +6,7 @@ noncomputable section
 open Filter
 open scoped Topology Manifold ContDiff BigOperators
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature
@@ -169,4 +169,4 @@ theorem exists_local_metric_time_lipschitz_before_terminal
     hK₂.of_isClosed_subset isClosed_closure hclosure, had.trans hdc, hcb, hL,
     fun q s hs t ht x hx => hLip q s hs t ht x (hclosure hx)⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

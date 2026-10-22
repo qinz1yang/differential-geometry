@@ -6,26 +6,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.OriginalSlabCompactnes
 import DifferentialGeometry.Geometry.Fibration.ActualCircleGramExternal
 import DifferentialGeometry.Geometry.Fibration.ActualOriginalSlabs
 
-/-!
-# O-WF G2a: the whole adjusted circle level is connected (GAF07 Level on the boundary chain)
-
-Closed twin `Gaf02Chain.gaf07_circle_level_GAFC` (`Fibration/ActualStageChainGaf07Level.lean`).
-On the boundary chain `C`, for a circle chart `j` and `‖a‖ < 4`, the WHOLE adjusted level
-`{q ∈ Y_j | κ_j(f₀ q) = a}` of `W°` is connected, `Y_j = {q ∈ B(j, 200ρ_j) | ‖η_j q‖ < 5}`
-(`circleY_OWF`): FC34a (S-BAUG-D2's `connected_adjusted_level_of_isotopy_BAUGD`) with
-
-* the value / derivative clauses `‖κ_j f₀ − η_j‖ < 1/800`, `‖D(κ_j f₀) − Dη_j‖ ≤ H ν`
-  (S-BAUG-D2's `circle_final_coordinates_BAUGD`, gauge `ν q u = ρ_j⁻¹ √ĝ(u, u)`);
-* TCP01's right inverse of `Dη_j` of gauge size `≤ 2` (`circle_gram_right_inverse_OWF`, from the
-  boundary Gram bounds `circleAdapted_gram_lower_BBP` and the upper bound
-  `circleAdapted_physical_KA2_BAUGP` through `gram_external_right_inverse_FAM2`);
-* the compact slab and the connected original level of the family's circle chart
-  (`isCompact_circleSlab_OWF`, `isConnected_circleLevel_OWF`; LFR07's chart, generic over any
-  `LocalPacketsOnB`).
-
-Register premises: `c₂ < 1/1000`, `β₂ ≤ 10⁻⁷`, `γ + β₂ < 1/10` (the closed GAF07's).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -33,10 +13,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Analysis
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open scoped ENNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -58,7 +38,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
   {vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
 
-/-- **The whole closed circle slab** `{p ∈ B(j, 200ρ(j)) | ‖η_j p‖ ≤ a}` is compact (`a < 100`). -/
 theorem isCompact_circleSlab_OWF
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
       U₁ U₂ Ue₁ Ue₂) {j : X} (hj : j ∈ L.circle.centres) {a : ℝ} (ha : a < 100) :
@@ -74,8 +53,6 @@ theorem isCompact_circleSlab_OWF
   ext x
   exact and_congr_left' (mem_ball_rescale_iff_FPRE (m := mX) hr (k := 200)).symm
 
-/-- **The original circle level is connected** (LFR07's fibres): for `‖a‖ < 100`,
-`{p ∈ B(j, 200ρ(j)) | η_j p = a}` is connected. -/
 theorem isConnected_circleLevel_OWF
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
       U₁ U₂ Ue₁ Ue₂) {j : X} (hj : j ∈ L.circle.centres) {a : ℝ²} (ha : ‖a‖ < 100) :
@@ -110,9 +87,6 @@ theorem isConnected_circleLevel_OWF
     rw [hc] at hxR'
     exact ⟨(mem_ball_rescale_iff_FPRE (m := mX) hr (k := 200)).mp hxR', hy'⟩
 
-/-- **TCP01's right inverse of the circle differential** on the boundary family: for
-`β₂ ≤ 10⁻⁷` and `γ + β₂ < 1/10`, at every `x ∈ B(j, 200ρ(j))` the differential `Dη_j(x)` has a
-right inverse `R` with `ρ(j)⁻¹ √g(Rw, Rw) ≤ 2‖w‖`. -/
 theorem circle_gram_right_inverse_OWF
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
       U₁ U₂ Ue₁ Ue₂) (hβ : β 2 ≤ 1 / 10000000) (hd : γ + β 2 < 1 / 10) {j : X}

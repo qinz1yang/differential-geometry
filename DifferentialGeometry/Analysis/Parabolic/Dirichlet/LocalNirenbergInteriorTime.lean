@@ -116,5 +116,4 @@ theorem exists_local_dirichlet_nirenberg_integral_Icc_bound
       (∫ t, (∫ z in Ω, (f (t,z))^2) ∂μ))
   nlinarith only [hu, hp, hkp]
 
-
 end DifferentialGeometry.Analysis.Parabolic.Dirichlet

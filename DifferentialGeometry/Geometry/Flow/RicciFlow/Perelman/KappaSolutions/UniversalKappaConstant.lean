@@ -1,11 +1,10 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.UniversalReducedVolume
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CollapsedReducedVolume
 
-
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Set _root_.MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
@@ -13,7 +12,6 @@ open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
 open CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff
-
 
 def universalKappaTheta : ℝ :=
   Classical.choose (exists_collapsedVolumeTail_small (27 / 2))
@@ -23,7 +21,6 @@ theorem universalKappaTheta_spec :
       collapsedReducedVolumeTail (27 / 2) universalKappaTheta < Real.exp (-1) / 4 :=
   Classical.choose_spec (exists_collapsedVolumeTail_small (27 / 2))
 
-
 def universalKappaConstant : ℝ :=
   (4 * Real.pi * universalKappaTheta) ^ (3 / 2 : ℝ) *
     Real.exp (-((27 / 2 : ℝ) * universalKappaTheta)) * Real.exp (-1) / 4
@@ -32,7 +29,6 @@ theorem universalKappaConstant_pos : 0 < universalKappaConstant := by
   have htheta := universalKappaTheta_spec.1
   unfold universalKappaConstant
   positivity
-
 
 theorem universalKappaConstant_normalization :
     (4 * Real.pi * universalKappaTheta) ^ (-(3 / 2 : ℝ)) *
@@ -70,7 +66,6 @@ local instance universalKappaSigma : SigmaCompactSpace F.M := F.sigmaCompact
 private local instance : MeasurableSpace F.M := borel F.M
 private local instance : BorelSpace F.M := ⟨rfl⟩
 
-
 theorem ancientKappaThree_terminal_universal_noncollapsed
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F) (hdim : Module.finrank ℝ E = 3)
     (hnotround : ¬ IsShrinkingSphericalSpaceFormFlow F) (p : F.M)
@@ -98,4 +93,4 @@ theorem ancientKappaThree_terminal_universal_noncollapsed
   exact not_le_of_gt ((ENNReal.ofReal_lt_ofReal_iff_of_nonneg hnonneg).mpr hsmall)
     (hlower.trans hupper)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

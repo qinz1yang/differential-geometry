@@ -59,7 +59,6 @@ theorem sum_delta_erase_slot_eq [DecidableEq Idx] {s : ℕ}
   refine Finset.prod_eq_zero (Finset.mem_erase.mpr ⟨hab, Finset.mem_univ a⟩) ?_
   rw [identityInvMetric, diagonalInvMetric_eq_zero_of_ne hdis]
 
-
 private def slotUpdateEquiv {s : ℕ}
     (b : Fin s) : ((Fin s → Idx) × Idx) ≃ ((Fin s → Idx) × Idx) where
   toFun Ie := (Function.update Ie.1 b Ie.2, Ie.1 b)
@@ -282,8 +281,6 @@ theorem metricVariationContract_symm {s : ℕ}
     rw [hprod, hsum]
   rw [hcoeff]
   ring
-
-
 
 theorem metricVariationContract_identityInvMetric [DecidableEq Idx] {s : ℕ}
     (ric : Idx → Idx → Real) (cA cB : (Fin s → Idx) → Real) :

@@ -6,7 +6,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Filter
 open DifferentialGeometry.Geometry.Curvature
@@ -276,7 +276,6 @@ theorem exists_pointed_line_of_asymptotically_isometric_curves_with_bounded_cent
   intro s t
   rw [hrealizes, hgamma.dist_eq, Real.dist_eq]
 
-
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompleteSpace E]
     [I.Boundaryless] in
 private theorem tendsto_distance_of_growing_almost_isometric_segments
@@ -376,6 +375,6 @@ theorem exists_pointed_line_of_growing_minimizing_segments
   intro k s hs t ht
   simp only [sub_zero, add_zero, one_mul, hsegment k s hs t ht, le_refl, and_self]
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

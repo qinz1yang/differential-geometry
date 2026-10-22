@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Bounds.AllTimes
-
 import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Algebra
 import DifferentialGeometry.Geometry.Connection.Convergence.DifferenceDerivativeBound
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Uniform.Algebra.CovariantSumCross
@@ -2675,7 +2674,7 @@ theorem second_covariant_derivative_step_difference_le
   have hinv : MetricInverseInBasis (I := I) g₂ x basis
       (identityInvMetric (Idx := Fin (Module.finrank Real (TangentSpace I x)))) := by
     intro i j; constructor <;> simp [identityInvMetric, diagonalInvMetric, hON]
-  have hp1 := DifferentialGeometry.PDE.RicciFlow.covStepDiff_of_jets (I := I) g₁ g₂ (s + 1)
+  have hp1 := DifferentialGeometry.RicciFlow.covStepDiff_of_jets (I := I) g₁ g₂ (s + 1)
     (covStep (I := I) g₂ s S) x hEq hJet1 hJet2 hJet1' hx
   simp only [show s + 1 + 2 = s + 3 from rfl, ← hK1def] at hp1
   have hp2 := hCbr S x hx

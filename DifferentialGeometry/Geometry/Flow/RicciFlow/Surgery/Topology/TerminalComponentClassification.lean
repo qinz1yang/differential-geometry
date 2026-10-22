@@ -4,12 +4,12 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborho
 noncomputable section
 open Set
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Topology
 open scoped Manifold ContDiff NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 
 universe u
 variable {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s)
@@ -68,7 +68,6 @@ theorem TerminalLimitMetric.exists_component_poincareStandard_threshold
   exact hclass eps (min_le_left _ _) (P.toClosedOrientedManifold.component c)
     (G.componentTimeShift c) C C (t - a) W hchart
 
-
 theorem exists_component_poincareStandard_tolerance_of_spatial_neighborhoods :
     ∃ eta : ℝ, 0 < eta ∧ ∀ eps : ℝ, eps ≤ eta →
       ∀ (P : OrientedThreeStage.{u}) (a s : ℝ) (G : P.IncomingSlab a s)
@@ -110,7 +109,6 @@ theorem exists_component_poincareStandard_tolerance_of_spatial_neighborhoods :
     ((G.flow.base.metric t).restrictOpen (P.componentOpen c))
     (fun x hx => hspatial t htime x (hhigh t ht x.val x.property) hx)
 
-
 theorem exists_component_poincareStandard_tolerance_of_canonical_neighborhoods :
     ∃ eta : ℝ, 0 < eta ∧ ∀ eps : ℝ, eps ≤ eta →
       ∀ (P : OrientedThreeStage.{u}) (a s : ℝ) (G : P.IncomingSlab a s)
@@ -151,4 +149,4 @@ theorem exists_component_poincareStandard_tolerance_of_canonical_neighborhoods :
         (P.toClosedOrientedManifold.component c) hr.some))
   · exact Or.inr (Or.inr hc)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab

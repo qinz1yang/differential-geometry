@@ -7,7 +7,7 @@ noncomputable section
 open Set Function TopologicalSpace Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private theorem neckBuffer_le_centralOpen {δ δ₀ : ℝ} (hfit : δ⁻¹ + 1 < δ₀⁻¹) :
     neckBuffer δ ≤ neckCentralOpen δ₀ := by
@@ -71,4 +71,4 @@ theorem exists_scale_threshold_full_neck_in_horn
 
 end TerminalCorePresentation
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

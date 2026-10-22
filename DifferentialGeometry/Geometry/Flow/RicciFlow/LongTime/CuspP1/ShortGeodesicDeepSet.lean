@@ -3,12 +3,11 @@ import DifferentialGeometry.Topology.Manifold.HalfLine
 
 set_option autoImplicit false
 noncomputable section
-open Set Function Filter Manifold GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open Set Function Filter Manifold DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open scoped Manifold ContDiff Topology
 universe u
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-/-- The half-line points of height at most `b`. -/
 def halfSegment_CPA2 (b : ℝ) : Set (EuclideanHalfSpace 1) := {u | u.val 0 ≤ b}
 
 theorem halfSegment_eq_image_CPA2 (b : ℝ) :
@@ -41,11 +40,9 @@ theorem isConnected_halfSegment_CPA2 {b : ℝ} (hb : 0 ≤ b) : IsConnected (hal
 
 variable {H : FiniteVolumeHyperbolicModel.{u}} (T : HyperbolicTruncation H)
 
-/-- The part of the `i`-th cusp of height at most `b` (including the boundary torus). -/
 def cuspCollar_CPA2 (i : Fin T.count) (b : ℝ) : Set H.Carrier :=
   T.cuspMap i '' (univ ×ˢ halfSegment_CPA2 b)
 
-/-- The deeper core: points of `H` off the tails `{height > b}` of the cusps. -/
 def deepSet_CPA2 (b : ℝ) : Set H.Carrier := {p | deepHeight_CPA2 T b p ≤ 0}
 
 theorem isCompact_cuspCollar_CPA2 (i : Fin T.count) {b : ℝ} (hb : 0 ≤ b) :
@@ -86,7 +83,7 @@ theorem deepSet_eq_CPA2 {b : ℝ} (hb : 1 ≤ b) :
       obtain ⟨x, hx⟩ := hmem
       have := (T.cuspEmbedding j).isEmbedding.injective hx
       rw [← this] at hq
-      simp [halfZero, halfPoint] at hq
+      simp [halfZero, halfSpacePoint] at hq
     · obtain ⟨i, q', hq', rfl⟩ := mem_iUnion.mp hc
       by_cases hij : i = j
       · subst hij
@@ -109,7 +106,7 @@ theorem isConnected_deepSet_CPA2 {b : ℝ} (hb : 1 ≤ b) : IsConnected (deepSet
   have hpiece : ∀ i, IsConnected (range T.inclusion ∪ cuspCollar_CPA2 T i b) := by
     intro i
     refine IsConnected.union ?_ hcore (isConnected_cuspCollar_CPA2 T i (by linarith))
-    obtain ⟨x⟩ : Nonempty Torus := ⟨((1 : Circle), (1 : Circle))⟩
+    obtain ⟨x⟩ : Nonempty Topology.Torus := ⟨((1 : Circle), (1 : Circle))⟩
     refine ⟨T.cuspMap i (x, halfZero), ?_, ?_⟩
     · rw [T.cusp_zero]; exact ⟨_, rfl⟩
     · exact ⟨(x, halfZero), ⟨trivial, by change (0 : ℝ) ≤ b; linarith⟩, rfl⟩
@@ -137,4 +134,4 @@ theorem isConnected_deepSet_CPA2 {b : ℝ} (hb : 1 ≤ b) : IsConnected (deepSet
     · exact hcore.isPreconnected
     · exact (hpiece i).isPreconnected
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

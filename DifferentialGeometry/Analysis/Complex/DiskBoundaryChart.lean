@@ -263,5 +263,4 @@ theorem diskBoundaryChart_image_real_axis (p : ℂ) (hp : ‖p‖ = 1) :
     rw [hi]
     exact mem_sphere_zero_iff_norm.mp hw
 
-
 end Complex

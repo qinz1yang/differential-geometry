@@ -22,7 +22,6 @@ open scoped Topology ContDiff InnerProductSpace ComplexConjugate Matrix.Norms.El
 
 namespace DifferentialGeometry.Analysis
 
-
 private theorem branch_weak_laplacian_mono
     {Ω Θ : Set ℂ} (hΘΩ : Θ ⊆ Ω) (v S : ℂ → ℝ)
     (hweak : ∀ φ : ℂ → ℝ, ContDiff ℝ 1 φ → HasCompactSupport φ → tsupport φ ⊆ Ω →
@@ -75,10 +74,6 @@ private theorem branch_principal_posDef
     Complex.mul_re, Complex.mul_im]
   ring
 
-/-- The proved whole-ball deck equation and its literal principal produce a
-centered C1 isothermal chart and the exact weak equation of the SAME scalar
-composed with that chart's inverse. The divergence correction is retained.
-The chart, transformed equation and scalar are all outputs. -/
 theorem exists_branch_deck_isothermal_weak_equation
     {Ω : Set ℂ} (hΩ : IsOpen Ω) (h0 : (0 : ℂ) ∈ Ω)
     (K : ℂ → Matrix (Fin 2) (Fin 2) ℝ)
@@ -174,9 +169,6 @@ private theorem branch_scalar_source_locallyIntegrable
         ((mul_le_mul_of_nonneg_right (hqbound z (hkΩ hz)) (norm_nonneg _)).trans
           (mul_le_mul_of_nonneg_left (hCv z hz) hq₀))
 
-/-- A literal C1 weak scalar equation with bounded measurable lower fields
-produces one unit integral gauge and a zero-germ or finite C1 nodal alternative
-for that SAME scalar. No gauge, analytic section or nodal witness is assumed. -/
 theorem exists_branch_deck_analytic_inverse_gauge
     {Ω : Set ℂ} (hΩ : IsOpen Ω) (h0 : (0 : ℂ) ∈ Ω)
     {v : ℂ → ℝ} (hv : ContDiffOn ℝ 1 v Ω)
@@ -285,7 +277,6 @@ theorem exists_branch_deck_analytic_inverse_gauge
       (hPcontinuous.mono hsmallR) (hPunit 0 (mem_closedBall_self hR.le))
       (hanalytic 0 (mem_ball_self (half_pos hR))) hgerm hv0 hDv0
 
-
 private theorem branch_two_lower_coefficients_bound
     (a b s t : ℝ) {M T : ℝ} (ha : |a| ≤ M) (hb : |b| ≤ M)
     (hst : |s| + |t| ≤ T) : |a - s| + |b - t| ≤ 2 * M + T := by
@@ -321,10 +312,6 @@ private theorem branch_two_lower_vectors_bound
     _ = (|a 0| + |a 1|) * M := (add_mul _ _ _).symm
     _ ≤ D * M := mul_le_mul_of_nonneg_right hab hM
 
-/-- The literal determinant-normalized lower fields in a supplied C1 principal
-chart are measurable and bounded on a smaller centered ball. The original
-coefficient fields and this exact chart are preserved. The column-divergence
-correction is controlled using the actual C1 principal. -/
 theorem exists_bounded_branch_isothermal_lower_fields
     (e : OpenPartialHomeomorph ℂ ℂ)
     (he0 : (0 : ℂ) ∈ e.source) (hezero : e 0 = 0)
@@ -395,10 +382,6 @@ theorem exists_bounded_branch_isothermal_lower_fields
   let B₀ : ℝ := CJ * ((2 * b₀ + CT) * CE)
   let Q₀ : ℝ := c₀ * CJ
   have hballT : ball (0 : ℂ) r ⊆ e.target := ball_subset_closedBall.trans hrT
-  -- Measurability is proved directly on the ball.  Composing the
-  -- target-level measurability with `measurable_inclusion` makes the
-  -- elaborator unfold the large definition of `B` during the final defeq
-  -- check; the restricted component proofs avoid that unfolding.
   have hd_ball (j : Fin 2) : Measurable (fun z : ball (0 : ℂ) r => d (e.symm z) j) :=
     (hd j).comp (measurable_inclusion hballT)
   have hEB_ball (j : Fin 2) : Measurable (fun z : ball (0 : ℂ) r =>
@@ -435,12 +418,6 @@ theorem exists_bounded_branch_isothermal_lower_fields
     rw [div_eq_mul_inv, abs_mul]
     exact mul_le_mul (hcBound _ hys) hJy (abs_nonneg _) hc₀
 
-
-/-- Receiving classifier for the original whole-ball deck-height equation. All
-isothermal and gauge data are constructed from its literal coefficients. The
-output scalar is exactly the supplied scalar composed with the one selected
-C1 inverse chart. This is the consumer of the original Morrey weak-deck tuple
-once its literal lower fields have been shown measurable. -/
 theorem exists_branch_deck_c1_nodal_chart
     {Ω : Set ℂ} (hΩ : IsOpen Ω) (h0 : (0 : ℂ) ∈ Ω)
     (K : ℂ → Matrix (Fin 2) (Fin 2) ℝ)

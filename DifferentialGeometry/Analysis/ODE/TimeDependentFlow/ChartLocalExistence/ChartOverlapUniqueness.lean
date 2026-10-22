@@ -1,7 +1,6 @@
 import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.ChartLocalExistence.UniformExistence
 import Mathlib.Analysis.ODE.Gronwall
 
-
 namespace DifferentialGeometry.Analysis.ODE
 
 open Bundle

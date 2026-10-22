@@ -90,7 +90,6 @@ theorem hasFDerivAt_radialExtension_geometricCircleHomeomorph
   push_cast
   field_simp
 
-
 theorem det_radialStretchLinearMap (a : ℝ) :
     (radialStretchLinearMap a).toLinearMap.det = a := by
   rw [DifferentialGeometry.Geometry.complex_linearMap_det]
@@ -142,7 +141,6 @@ open MeasureTheory Set Filter
 open scoped Topology
 
 namespace DifferentialGeometry.Topology
-
 
 theorem fderiv_radialExtension_radialDirection
     (δ : loopCircle ≃ₜ loopCircle) {f : ℝ → ℝ}

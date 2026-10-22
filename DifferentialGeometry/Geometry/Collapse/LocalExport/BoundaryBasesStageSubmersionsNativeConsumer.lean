@@ -1,16 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesStageSubmersionSlim
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesStageSubmersionEdge
 
-/-!
-# A4 / G11 (lane S-BASES-PORT), group G1c: consumer of the three native stage submersions
-
-`BoundaryGaf02ChainE.stage_submersions_native_BBP` assembles the circle (B-BASES-PORT G1), slim
-(G1b) and edge (G1c) stage submersions into the family statement the BASES producer quantifies
-over: on the original plateau of every chart of every stage, `D(κ_j ∘ f_st⁰)` is onto the
-stage-`st` chart target (`ℝ²`, `ℝ`, `ℝ`). The register premises are explicit hypotheses
-(`β₂ ≤ 10⁻⁷`, `γ ≤ 1/2` for the circle; `σ_c ≤ 1/4`, `b ≤ 1/(1000Δ)` for the edge).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -18,9 +8,9 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -45,9 +35,6 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
 
-/-- **Consumer of G1 / G1b / G1c**: the three native stage submersions on their original
-plateaus (circle: `dist < 200ρ_j`, `‖η_j‖ < 6`; edge: `dist < 100Δρ_j`, `|η_j| < 6Δ`,
-`t_B < 6Δ`; slim: `dist < 10⁶Δρ_j`, `|η_j| < 6·10⁵Δ`). -/
 theorem BoundaryGaf02ChainE.stage_submersions_native_BBP
     (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
     (hβ2 : β 2 ≤ 1 / 10000000) (hγ : γ ≤ 1 / 2) (hσ : σc ≤ 1 / 4)

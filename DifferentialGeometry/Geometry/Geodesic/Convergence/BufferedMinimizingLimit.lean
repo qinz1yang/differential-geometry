@@ -4,13 +4,6 @@ import DifferentialGeometry.Geometry.Geodesic.Convergence.UnitBufferedFlow
 import DifferentialGeometry.Geometry.Geodesic.Convergence.MovingTimeFlowConvergence
 import DifferentialGeometry.Geometry.Metric.Convergence.Time.Lipschitz
 
-/-!
-# Original inward minimizing directions under buffered metric convergence
-
-The actual inverse unit vectors converge in the native open-source tangent bundle. Common
-flow domains and moving endpoint times identify their limit with an original inward direction.
--/
-
 set_option autoImplicit false
 
 noncomputable section

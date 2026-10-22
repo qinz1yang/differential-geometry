@@ -2,11 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.SimultaneousSlimComparisonReordere
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimOrientationThreshold
 import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.LPA02SequenceBinding
 
-/-!
-The reordered slim tail retains the orientation of its own comparison map and surface product.
-The original cover, packet, edge and analytic data are preserved on a common smaller threshold.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -17,7 +12,7 @@ open DifferentialGeometry.Topology.Ehresmann
 open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
-open GC.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
+open DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Topology
@@ -254,7 +249,6 @@ theorem slimCentre_orientation_upgrade_threshold {Δ σs : ℝ} (hΔ1 : 1 ≤ Δ
   let slimTangentT2 : T2Space (TangentBundle (𝓡 3) X) := inferInstance
   have Hout := Hnew β₁ hβ hβb X gR hnR oM j Hdata.1 Hdata.2.1 Hdata.2.2 Z z αs hD c
   exact ⟨Z, mZ, z, hD, αs, c, hc1, hc2, hc3, hc4, Hout.1, Hout.2⟩
-
 
 private def slimOrientationTailBound {Δ σs : ℝ} (hΔ1 : 1 ≤ Δ) (hσs : 0 < σs)
     (hσs1 : σs ≤ 1 / 100) (K : ℕ) (hK : 5 ≤ K) {v : ℝ} (hv : 0 < v)

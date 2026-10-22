@@ -3,32 +3,13 @@ import DifferentialGeometry.Geometry.Fibration.ActualStageChainPatches
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeLimit
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEReplacement
 
-/-!
-# FDC01's `π₂E(q) ∈ W₂ ∩ B₂` on the chain object
-
-Blueprint `master207B.tex`, FDC01 (B:7238–7240: "The original `i` coordinates put `q ∈ U₂`. GAF02
-and GAF05 therefore put its final image in `W₂`"), with BASES' actual stage-two base
-`W₂ = Θ₂(V₂⁰) = C.finalBase_BAS 1` (lane C14-BASES G3: `V₂⁰ = ⋃_j V_j⁰` the marked edge patches of
-the stage-two zero set, `Θ₂ = Ψ₃₂`, `π₂E = Θ₂ ∘ f₂` by `final_factor_BAS`) and EDP02's (ED)
-`B₂ = ⋃_i {w ∈ W₂ : v_i(w) > .9R_i, |u_i(w)| < 4Δ v_i(w)}` (written out; `|u_i| ≤ ‖u_i‖`).
-
-* `Gaf02Chain.stageTwo_mem_finalBase_FDC`: a point of FC33's threshold-5 domain `U₂` in chart `j`
-  (`q ∈ B(j, 100ΔR_j)`, `|η_j(q)| < 5Δ`, `t(q) < 5Δ`) has `π₂E(q) ∈ W₂`
-  (`edge_mem_patch_of_domain5_BAS`: `f₂(q) ∈ V_j⁰`).
-* `Gaf02ChainE.fdc01_base_clauses_FDC`: at a replacement index (`ζ_k = 1`, `d(q, k) < 7ΔR_k`,
-  `|η_k| < 2Δ`, `t ≤ 4.01Δ`) all of FDC01's base clauses on `π₂E q`, including `π₂E(q) ∈ W₂`.
-* `Gaf02Chain.stageTwo_mem_base_FDC`: an exact final marker `v_j(E q) = R_j`, `|u_j(E q)| < 4ΔR_j`
-  and `q ∈ V` give `π₂E(q) ∈ W₂`, `v_j(π₂E q) > .9R_j`, `|u_j(π₂E q)| < 4Δ v_j(π₂E q)`, i.e.
-  `π₂E(q) ∈ B₂` and `q ∈ X₂ = (π₂E)⁻¹(B₂) ∩ V` (localization by `fdc02_limit_point_FDC`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -56,8 +37,6 @@ variable {P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' 
     T V}
   {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-/-- **`π₂E(q) ∈ W₂` on the threshold-5 edge domain** (FDC01, B:7238–7240): `q ∈ B(j, 100ΔR_j)`,
-`|η_j(q)| < 5Δ`, `t(q) < 5Δ` give `π₂E(q) = Θ₂(f₂ q) ∈ Θ₂(V₂⁰) = W₂`. -/
 theorem stageTwo_mem_finalBase_FDC (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
     (j : P.edge.finite_centres.toFinset) {q : X} (hq : q ∈ ball j.1 (100 * Δ * ρ j.1))
     (hη : |P.edge.coord j.1 q| < 5 * Δ) (ht : P.edge.smoothing q / ρ q < 5 * Δ) :
@@ -67,9 +46,6 @@ theorem stageTwo_mem_finalBase_FDC (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
   change C.stageMap_BAS 1 q ∈ ⋃ k, C.edgePatch_BAS k
   exact mem_iUnion.mpr ⟨j, C.edge_mem_patch_of_domain5_BAS j hq hη ht⟩
 
-/-- **The witnessed edge candidate lies in `X₂`**: `v_j(E q) = R_j`, `|u_j(E q)| < 4ΔR_j` and
-`q ∈ V` give `π₂E(q) ∈ W₂`, `v_j(π₂E q) > .9R_j` and `|u_j(π₂E q)| < 4Δ v_j(π₂E q)` (so
-`π₂E(q) ∈ B₂`, `q ∈ X₂`). -/
 theorem stageTwo_mem_base_FDC (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
     (j : P.edge.finite_centres.toFinset) {q : X}
     (hv : blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
@@ -118,10 +94,6 @@ variable {vs ζ Λz : ℝ}
   {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
     εr e T V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-/-- **FDC01's base clauses at a replacement index** (enhanced chain): `ζ_k(q) = 1`,
-`d(q, k) < 7ΔR_k`, `|η_k(q)| < 2Δ`, `t(q) ≤ 4.01Δ` (`Δ ≥ 100`) give (Repl) on `π₂E q`
-(`v_k = R_k`, `|u_k|/R_k < 3Δ`), `π₂E(q) ∈ W₂`, and `v_k(π₂E q) > .9R_k`,
-`|u_k(π₂E q)| < 4Δ v_k(π₂E q)` (so `π₂E(q) ∈ B₂`). -/
 theorem fdc01_base_clauses_FDC (C : Gaf02ChainE P Kj Ξ Γ S eg c cw) (hΔ : 100 ≤ Δ)
     (k : P.toLocalChartFamily.edge.finite_centres.toFinset) {q : X}
     (hζ : P.edge.cutoff k.1 q = 1) (hqk : dist q k.1 < 7 * Δ * ρ k.1)

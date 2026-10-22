@@ -7,28 +7,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SeedVolumeBa
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6ScalarAnchorCXSP
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.ScalarRescaling
 
-/-!
-# SPINE-A1 G4：guard 分支 cone 端点高曲率点列处的二次 blow-up 反向极限（(A-2)）
-
-CODEX-C §3.3 路线 2 的 (A-2)：第一层（原 guard 坏序列在 anchor 处、尺度 `Q = Hbase/r²` 的
-pointed limit `Pl`）上任给高曲率点列 `xW`（`2 ≤ R_Pl`、`R_Pl → ∞`、shrinking 球 compact），
-在**同一原 history** 的 mapped 中心处做二次 blow-up，产出
-`RetainedCoreHistory.exists_local_backward_limit_at_final_slab_end_of_eventual_traces_P6L`
-（`Local/BoundedCurvatureAtDistanceTracedCone_P6L.lean:444`）结论的史无关形（= SPINE-A2
-`hflowA1` 的 per-Pl clause）。链：
-1. G64 `exists_prepared_time_triangular_mapped_jets_CXSP`（`Afac = 2A+3`、`d0 = 2A+1`、
-   `Δ = γ = 1`、`χ = Hbase/H0`）：三角子列 `ψ`，任意 strict `k` 的行 `ψ (k m)` 付 `xW m` 的
-   mapped 中心 traced region `(√R)⁻¹ / θ/R / K0 R`（F8 的 `T₀(L)` 由三角形支付）；
-2. G50 seed 距离尾段 + 前缀和 `η`（`Nm ≤ η m`）：mapped 中心落在 `B(p, Afac r)`；
-3. `exists_scalar_rescaled_source_comparison`（ScalarRescaling:129）于 `Phi.compSubseq (ψ∘η)`
-   选 `k`、给第一层比较 `q / G / F`；物理 scalar `R₂ = q·Q`，`t·R₂ ≥ 2 Hbase q → ∞`；
-4. TimeCore `hb Afac` + `exists_seed_volume_base_CXSP` 付 canonical witness 与低 scalar 点
-   （seed `p` 本身）；G46 `exists_inner_jets_of_traced_region_CXSP` 付 jets；
-   G45 `exists_stage_pointed_convergence_of_jets_CXSP` 得二次 limit `P₂`（base scalar 1）；
-5. G3 `guard_stageLocalFlow_endComparison_C11SP` 产 flow + end 比较，重索引成 P6L:444 形。
-不消费 hw / κ'' / Budget / SCRS⁺ / RegularSlice；TimeCore 只经 `hb Afac`（G64 内部与第 4 步）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -36,14 +14,14 @@ noncomputable section
 open Set Filter DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.RicciFlow.Perelman
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
-open GC.GeneralFlow
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -51,7 +29,6 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
-/-- 两次放缩合并（`c = a·b`）。 -/
 theorem scaleMetric_mul_eq_C11SP {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold ThreeModel ∞ M] (g : SmoothRiemannianMetric ThreeModel M) {a b c : ℝ}
     (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) (habc : c = a * b) :
@@ -62,7 +39,6 @@ theorem scaleMetric_mul_eq_C11SP {M : Type*} [TopologicalSpace M] [ChartedSpace 
   rw [habc]
   ring
 
-/-- 前缀和严格递增子列：`N m ≤ η n`（`m ≤ n`）。 -/
 theorem exists_strictMono_ge_prefix_C11SP (N : ℕ → ℕ) :
     ∃ η : ℕ → ℕ, StrictMono η ∧ ∀ m n, m ≤ n → N m ≤ η n := by
   let η : ℕ → ℕ := fun n => n + ∑ m ∈ Finset.range (n + 1), N m
@@ -77,12 +53,10 @@ theorem exists_strictMono_ge_prefix_C11SP (N : ℕ → ℕ) :
   change N m ≤ n + ∑ i ∈ Finset.range (n + 1), N i
   omega
 
-/-- G4 kernel：二次序列（m 索引）的 traced regions + canonical witness + 第一层比较数据 ⇒
-二次 limit `P₂`（base scalar 1）上的反向非负 flow 与 end 比较（P6L:444 结论史无关形）。 -/
 theorem secondBlowup_flow_of_traced_C11SP
     {P : OrientedThreeStage.{u}} {g : P.Metric}
     {pBase : CutoffParameters} {Γ : ClosedBirthConstants}
-    (chain : PreparedSpatialChain pBase Γ P g) (F : GC.Interface.RawSurgery P g)
+    (chain : PreparedSpatialChain pBase Γ P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (hTower : F.tower = chain.tower) (θ K0 : ℝ) (hθ : 0 < θ) (hK0 : 0 < K0)
     (ε C1 C2 : ℝ)
     (idx : ℕ → ℕ)
@@ -196,7 +170,6 @@ theorem secondBlowup_flow_of_traced_C11SP
     hratio.comp hjN.tendsto_atTop, P₂, V, hp, hpath, θ / 2, half_pos hθ, G, hG0, hsol, hnn,
     hscalarOne, C, hC, r, hr, hcpt, hcap, hdist⟩
 
-
 private theorem tendsto_scalar_of_ratio_C11SP (q s : ℕ → ℝ)
     (hs : ∀ n, 2 ≤ s n) (hsTop : Tendsto s atTop atTop)
     (hratio : Tendsto (fun n => q n / s n) atTop (𝓝 1)) :
@@ -242,7 +215,6 @@ private theorem compare_inner_of_error_C11SP (δ eta v w : ℝ) (hδ : δ < eta)
   exact ⟨(mul_le_mul_of_nonneg_right (by linarith only [hδ]) hv).trans hw.1,
     hw.2.trans (mul_le_mul_of_nonneg_right (by linarith only [hδ]) hv)⟩
 
-/-- 由 `L / C ≤ u m` 得到 `L ≤ C * u m`（`C > 0`）；只含小类型，避免大类型 ascription。 -/
 private theorem le_mul_of_div_le_C11SP {u : ℕ → ℝ} {C L : ℝ} (hC : 0 < C)
     (h : ∀ m, L / C ≤ u m) : ∀ m, L ≤ C * u m := by
   intro m
@@ -255,12 +227,10 @@ private theorem scalar_scale_cancel_C11SP {M : Type*} [TopologicalSpace M]
     metricScalarAt g x = metricScalarAt (scaleMetric Q hQ g) x * Q := by
   rw [metricScalarAt_scaleMetric, inv_mul_eq_div, div_mul_cancel₀ _ hQ.ne']
 
-/-- G4 装配：G64 行付款（`hpay`）+ G50 seed 尾段 + 前缀和 `η` + ScalarRescaling ⇒ 二次序列的
-traced / canonical / 比较数据，喂 `secondBlowup_flow_of_traced_C11SP`；`xW` 先平移 `N`。 -/
 theorem secondBlowup_assemble_C11SP
     {P : OrientedThreeStage.{u}} {g : P.Metric}
     {pBase : CutoffParameters} {Γf : ClosedBirthConstants} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
-    (S : PreparedSpatialChain pBase Γf P g) (F : GC.Interface.RawSurgery P g)
+    (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (hTower : F.tower = S.tower) (hb : CanonicalLateTimeCore_P6X F ε C1 C2 Ctime)
     (A : ℝ) (hA : 0 < A) (Hbase : ℝ) (hHpos : 0 < Hbase) (rho : ℝ)
     (hrhoH : rho / Real.sqrt Hbase ≤ A + 1 / 2)
@@ -449,16 +419,12 @@ theorem secondBlowup_assemble_C11SP
         exact compare_inner_of_error_C11SP _ _ _ _ hm hg hh)
   exact ⟨fun n => j n + N, fun a b hab => Nat.add_lt_add_right (hj hab) N, A₂, hA₂, hrat, hflow⟩
 
-
-/-- **SPINE-A1 G4**（(A-2)）：第一层 guard 数据（G60 证明体内的 anchor 子列、`Q = Hbase/r²`、
-到 `Pl` 的 canonical convergence）⇒ `Pl` 中任意高曲率点列 `xW` 处的二次 blow-up 反向极限
-（P6L:444 结论史无关形 = SPINE-A2 `hflowA1` per-Pl clause）。`ε₁` = G64 的 `ε₀`，在 S / A 之前。 -/
 theorem guard_secondBlowupFlow_C11SP
     (P : OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ ε₁ : ℝ, 0 < ε₁ ∧
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
         {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
-        (S : PreparedSpatialChain pBase Γf P g) (F : GC.Interface.RawSurgery P g)
+        (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
         (q : CutoffParameters), F.tower = S.tower →
         (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
           q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
@@ -571,4 +537,4 @@ theorem guard_secondBlowupFlow_C11SP
     hQWlim hcompactW N θ K0 hθ hK0 ψ hψ
     (fun k hk m => ⟨(hpay k hk m).1, (hpay k hk m).2.1⟩)
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

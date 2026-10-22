@@ -2,39 +2,13 @@ import DifferentialGeometry.Geometry.Fibration.ActualSegmentLocalization
 import DifferentialGeometry.Analysis.Calculus.Cutoff.BufferedEdgeCutoff
 import DifferentialGeometry.Analysis.Calculus.Cutoff.UniformAxisCutoff
 
-/-!
-# GAF02, stages two and three: CFS23's edge cutoff and CFS22's slim cutoff on the actual `𝓔⁰`
-
-Blueprint `master207B.tex`, GAF02 (`thm:fibration-actual-final-submersions`, B:5826–5834):
-"CFS31 first constructs the source cutoff, then the edge cutoff and then the slim cutoff. At each
-step its CLOSED support localizes the original point to the corresponding original core." Stage one
-is `gaf02_stageOne_sourceCutoff` (C14-GAF G2). This module binds CFS23 (`cfs23_row`) and CFS22
-(`cfs22_row`) to CGP01's actual `𝓔⁰ = cgpGlobalMap L Z` on `LocalChartPackets`:
-
-* edge family `𝓘₂ = I_e`: blocks `u_j = (·)_j.fst`, `v_j = (·)_j.snd` of the edge tags
-  (`gafEdgeVector`, `gafEdgeMarker`), `R_j = ρ(c_j)`, `η_j = planeAxis ∘ (edge coordinate)`,
-  `U_j = B(c_j, 100Δρ(c_j))`; scale `x_ρ = (·)_ρ.snd` (`gafScaleMarker`), the `E'` block
-  `x₁ = (·)_{E'}.fst`, `x₂ = (·)_{E'}.snd` (`gafHeightVector`, `gafHeightMarker`), height
-  `t = F/ρ` (`cgpHeight`) and CGP01's `h = cgpEdgeH`;
-* slim family `𝓘₃ = I_s`: slim blocks (`gafSlimVector`, `gafSlimMarker`), `ℓ = 10⁵Δ`,
-  `η_j = planeAxis ∘ (slim coordinate)`, `U_j = B(c_j, 10⁶Δρ(c_j))`;
-* profile `χ_E = lc87EdgeTransition`, `P₀ = cgpProfileBound`, `N = gafMultiplicity`.
-
-`gaf02_stageTwo_cutoff`, `gaf02_stageThree_cutoff`: for ANY map `f` (the preceding stage output)
-with CFS31's boxed contract — `|f − 𝓔⁰| ≤ (4κ/5)ρ` and `ζ_j = 0 ⇒ |v_j(f)| ≤ R_j/32` for the
-stage's family — the cutoff is smooth (edge: on `{x_ρ > 0}`), `[0,1]`-valued, exactly one on the
-threshold-`6` plateau, its closed support localizes the ORIGINAL point to the threshold-`7` core,
-and `‖Dψ‖ ≤ b_cut/ρ` along the whole segment from `𝓔⁰` to `f`. Hypotheses: the producer's
-parameter ranges only.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -60,57 +34,46 @@ section Blocks
 variable (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
   (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V)
 
-/-- The stage-two vector blocks `u_j` (edge centres) of `𝓔⁰`. -/
 def gafEdgeVector (j : L.edge.finite_centres.toFinset) :
     BlockSpace (fun _ : CGPTag L Z => ℝ²) →L[ℝ] ℝ² :=
   blockVectorCLM (V := fun _ : CGPTag L Z => ℝ²) (.inr (.inr (.inl j)))
 
-/-- The stage-two markers `v_j` (edge centres) of `𝓔⁰`. -/
 def gafEdgeMarker (j : L.edge.finite_centres.toFinset) :
     BlockSpace (fun _ : CGPTag L Z => ℝ²) →L[ℝ] ℝ :=
   blockMarkerCLM (V := fun _ : CGPTag L Z => ℝ²) (.inr (.inr (.inl j)))
 
-/-- The stage-three vector blocks `u_j` (slim centres) of `𝓔⁰`. -/
 def gafSlimVector (j : L.slim.finite_centres.toFinset) :
     BlockSpace (fun _ : CGPTag L Z => ℝ²) →L[ℝ] ℝ² :=
   blockVectorCLM (V := fun _ : CGPTag L Z => ℝ²) (.inr (.inl j))
 
-/-- The stage-three markers `v_j` (slim centres) of `𝓔⁰`. -/
 def gafSlimMarker (j : L.slim.finite_centres.toFinset) :
     BlockSpace (fun _ : CGPTag L Z => ℝ²) →L[ℝ] ℝ :=
   blockMarkerCLM (V := fun _ : CGPTag L Z => ℝ²) (.inr (.inl j))
 
-/-- The scale coordinate `x_ρ` of `𝓔⁰`. -/
 def gafScaleMarker : BlockSpace (fun _ : CGPTag L Z => ℝ²) →L[ℝ] ℝ :=
   blockMarkerCLM (V := fun _ : CGPTag L Z => ℝ²) (cgpScaleTag L Z)
 
-/-- The vector of the `E'` block (`ρ t z₀` on the axis). -/
 def gafHeightVector : BlockSpace (fun _ : CGPTag L Z => ℝ²) →L[ℝ] ℝ² :=
   blockVectorCLM (V := fun _ : CGPTag L Z => ℝ²) (cgpEdgeTag L Z)
 
-/-- The marker of the `E'` block (`ρ z₀`). -/
 def gafHeightMarker : BlockSpace (fun _ : CGPTag L Z => ℝ²) →L[ℝ] ℝ :=
   blockMarkerCLM (V := fun _ : CGPTag L Z => ℝ²) (cgpEdgeTag L Z)
 
-/-- **GAF02's stage-two cutoff**: CFS23's buffered edge cutoff on the actual edge family. -/
 def gafStageTwoCutoff : BlockSpace (fun _ : CGPTag L Z => ℝ²) → ℝ :=
   cfsBufferedEdgeCutoff lc87EdgeTransition Δ (fun j : L.edge.finite_centres.toFinset => ρ j.1)
     (gafEdgeVector L Z) (gafEdgeMarker L Z) (gafScaleMarker L Z) (gafHeightVector L Z)
     (gafHeightMarker L Z)
 
-/-- **GAF02's stage-three cutoff**: CFS22's uniform one-axis cutoff on the actual slim family. -/
 def gafStageThreeCutoff : BlockSpace (fun _ : CGPTag L Z => ℝ²) → ℝ :=
   cfsUniformAxisCutoff lc87EdgeTransition (10 ^ 5 * Δ)
     (fun j : L.slim.finite_centres.toFinset => ρ j.1) (gafSlimVector L Z) (gafSlimMarker L Z)
 
-/-- The edge blocks of `𝓔⁰`: `(u_j, v_j)(𝓔⁰ p) = (ρ(c_j) ζ_j(p) η_j(p), ρ(c_j) ζ_j(p))`. -/
 theorem gafEdge_block_GAF2 (j : L.edge.finite_centres.toFinset) (p : X) :
     gafEdgeVector L Z j (cgpGlobalMap L Z p) =
         (ρ j.1 * L.edge.cutoff j.1 p) • planeAxis (L.edge.coord j.1 p) ∧
       gafEdgeMarker L Z j (cgpGlobalMap L Z p) = ρ j.1 * L.edge.cutoff j.1 p :=
   cgpGlobalMap_edgeBlock L Z j p
 
-/-- The slim blocks of `𝓔⁰`. -/
 theorem gafSlim_block_GAF2 (j : L.slim.finite_centres.toFinset) (p : X) :
     gafSlimVector L Z j (cgpGlobalMap L Z p) =
         (ρ j.1 * L.slim.cutoff j.1 p) •
@@ -118,12 +81,10 @@ theorem gafSlim_block_GAF2 (j : L.slim.finite_centres.toFinset) (p : X) :
       gafSlimMarker L Z j (cgpGlobalMap L Z p) = ρ j.1 * L.slim.cutoff j.1 p :=
   ⟨rfl, rfl⟩
 
-/-- The scale coordinate of `𝓔⁰` is `ρ`. -/
 theorem gafScaleMarker_globalMap_GAF2 (p : X) :
     gafScaleMarker L Z (cgpGlobalMap L Z p) = ρ p :=
   cgpGlobalMap_scale L Z p
 
-/-- CFS23's joint edge block identity for the actual `E'` block. -/
 theorem gafHeight_block_GAF2 (p : X) :
     ‖gafHeightVector L Z (cgpGlobalMap L Z p)‖ = ρ p * cgpHeight L p *
         (cgpEdgeH (cgpHeight L p / Δ) * cfsRamp lc87EdgeTransition (1 / 2) 1
@@ -135,25 +96,21 @@ theorem gafHeight_block_GAF2 (p : X) :
 
 end Blocks
 
-/-- The model metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricNST_GAF2
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPackets`, as a named local instance. -/
 local instance instChartedNST_GAF2
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricCST_GAF2
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- The number of edge cutoffs positive at a point is at most `N = gafMultiplicity`. -/
 theorem gafEdge_count_GAF2
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
@@ -177,7 +134,6 @@ theorem gafEdge_count_GAF2
         p ∈ tsupport (P.edge.cutoff j)).card : ℝ) := by exact_mod_cast hcard
     _ ≤ fc07ActiveBound := h
 
-/-- The number of slim cutoffs positive at a point is at most `N = gafMultiplicity`. -/
 theorem gafSlim_count_GAF2
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
@@ -212,10 +168,6 @@ theorem gafSlim_count_GAF2
     exact_mod_cast this
   exact Nat.le_floor (hcard.trans hN)
 
-/-- **GAF02, stage two** (CFS23's edge cutoff on the actual `𝓔⁰`): for any `f` with CFS31's boxed
-contract for the edge family, the cutoff is smooth on `{x_ρ > 0}`, `[0,1]`-valued, one on the
-threshold-`6Δ` plateau, its closed support localizes the original point to the threshold-`7Δ` edge
-core, and `‖Dψ₂‖ ≤ b_cut/ρ` along the segment from `𝓔⁰` to `f`. -/
 theorem gaf02_stageTwo_cutoff
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
@@ -296,10 +248,6 @@ theorem gaf02_stageTwo_cutoff
   · obtain ⟨ha, hb⟩ := h5 p t ht
     exact ⟨ha, by rw [hC]; exact hb⟩
 
-/-- **GAF02, stage three** (CFS22's slim cutoff on the actual `𝓔⁰`): for any `f` with CFS31's boxed
-contract for the slim family, the cutoff is smooth, `[0,1]`-valued, one on the threshold-`6ℓ`
-plateau (`ℓ = 10⁵Δ`), its closed support localizes the original point to the threshold-`7ℓ` slim
-core, and `‖Dψ₃‖ ≤ b_cut/ρ` along the segment from `𝓔⁰` to `f`. -/
 theorem gaf02_stageThree_cutoff
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)

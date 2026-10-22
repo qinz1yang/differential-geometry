@@ -3,34 +3,20 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.SurgerySupplie
 
 set_option autoImplicit false
 
-/-!
-# CX-SPINE：从 P6(c) 的实际否定抽取同一 A 的坏种子序列
-
-第 i 次直接测试 `LargerBallScalarAt_C11S` 的 rbar=1/(i+1)、K=i+1。
-输出保留原 F、原 observation index、原 seed、原 A 的 volume 和 A*r ball，
-以及原 delta/alpha 在 [t/2,t] 上的 accuracy 条件。
-r/sqrt(t) -> 0 和 R*r² -> infinity 均由这些实际反例产生，不借 P6(b) 序列。
-
-第二定理消费 `P6SeedBadTimesCXSP` 当前 G37 source：prepared chain 的实际
-bounded-time estimate 排除全部有界时间子列，因此同一原坏序列已有 t -> infinity。
-这里不选择 nr guard，也不假设 r/nr 有界；该 ratio 的子列分支留给之后的消费。
--/
-
 noncomputable section
 
 open Set Filter DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Collapse
-open GC.GeneralFlow
+open DifferentialGeometry.RicciFlow.Surgery
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- 对实际 larger-ball scalar 结论取否定，保留所有原 seed 数据和原 A。 -/
 theorem exists_scalar_bad_sequence_of_not_larger_ball_CXSP
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     {delta : ℝ → ℝ} {alpha : ℝ → ℝ → ℝ} {A : ℝ}
     (hnot : ¬ LargerBallScalarAt_C11S F delta alpha A) :
     ∃ (idx : ℕ → ℕ)
@@ -106,11 +92,10 @@ theorem exists_scalar_bad_sequence_of_not_larger_ball_CXSP
   exact ⟨idx, t, p, x, r, hr, ht, htime, hacc, hsmall, hvol, hscale,
     hx, hbad, hratio, hescape⟩
 
-/-- prepared chain 上，同一实际坏序列的原时间趋无穷；无需预先选择 guard。 -/
 theorem exists_prepared_scalar_bad_sequence_CXSP
     {P : OrientedThreeStage.{u}} {g : P.Metric}
     {pBase : CutoffParameters} {C : ClosedBirthConstants}
-    (S : PreparedSpatialChain pBase C P g) (F : GC.Interface.RawSurgery P g)
+    (S : PreparedSpatialChain pBase C P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (hTower : F.tower = S.tower) {delta : ℝ → ℝ} {alpha : ℝ → ℝ → ℝ}
     {A : ℝ} (hA : 0 < A) (hnot : ¬ LargerBallScalarAt_C11S F delta alpha A) :
     ∃ (idx : ℕ → ℕ)
@@ -143,6 +128,6 @@ theorem exists_prepared_scalar_bad_sequence_CXSP
   exact seed_bad_times_tendsto_atTop_CXSP S F hTower A hA
     idx t p x r hsmall hx hscale hescape
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime
 
 end

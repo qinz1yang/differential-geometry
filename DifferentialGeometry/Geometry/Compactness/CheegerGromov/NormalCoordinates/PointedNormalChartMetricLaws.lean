@@ -3,10 +3,6 @@ import DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
 import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.RotatedBallImage
 import DifferentialGeometry.Geometry.Metric.Comparison.RadialChartDistance
 
-
-
-
-
 set_option autoImplicit false
 noncomputable section
 open Bundle Set Manifold

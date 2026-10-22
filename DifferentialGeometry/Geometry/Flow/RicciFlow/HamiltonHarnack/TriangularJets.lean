@@ -18,7 +18,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle Geometry Geometry.Connection Geometry.Operator
 open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.TensorLieDeriv
@@ -1700,4 +1700,4 @@ theorem hamilton_test_jet_realization
         (I := I) (U_tensor clock.time x) (hUskew clock.time x)]
     exact hUvalue
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

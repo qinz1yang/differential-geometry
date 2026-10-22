@@ -14,7 +14,7 @@ theorem PairedComparisonPacket.eventually_uniform_lift
     {X : Type v} [MetricSpace X] {Z : ℕ → Type u}
     [∀ n, MetricSpace (Z n)] [∀ n, CompleteSpace (Z n)]
     {ι : Type w} [Finite ι] {p : ∀ n, Z n} {x q : X} {a b : ι → X}
-    (hconv : GC.MetricGeometry.PointedGHConverges p x)
+    (hconv : DifferentialGeometry.MetricGeometry.PointedGHConverges p x)
     (hcomp : ∀ R : ℝ, 0 < R → ∀ᶠ n in atTop, fourPointComparison 1 (ball (p n) R))
     {τ δ a₀ A : ℝ} (hpacket : PairedComparisonPacket τ {q} a b)
     (hquality : τ < δ) (ha₀ : 0 < a₀)

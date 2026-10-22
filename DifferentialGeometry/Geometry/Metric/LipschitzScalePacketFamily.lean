@@ -1,28 +1,13 @@
 import DifferentialGeometry.Geometry.Metric.LipschitzScaleSelectionFinite
 
-/-!
-# Finite packet families from a scale selection (LC87, cover and multiplicity fields)
-
-Blueprint row LC87 (`def:collapse-local-export`, master207A) records finite families of local
-packets together with the LC86 cover and overlap bound.  This module is the combinatorial step of
-the producer: a finite selection `J` of centres (disjoint `a ρ`-balls, `b ρ`-balls covering the
-stratum `S`, multiplicity of the `C ρ`-balls at most `N`) and a packet at each selected centre,
-whose plateau contains the `b ρ`-ball and whose domain lies in the `C ρ`-ball, are turned into a
-family `F : Fin n → Pk` indexed as in LC87, with distinct centres, disjoint selection balls,
-plateaus covering `S` and domain multiplicity at most `N`.
--/
-
 set_option autoImplicit false
 
 open Set Metric
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 variable {X : Type*} [MetricSpace X]
 
-/-- LC87 producer, combinatorial step: a finite scale selection with a packet at each selected
-centre gives a `Fin`-indexed packet family with distinct centres, pairwise disjoint selection
-balls, plateaus covering `S` and domain multiplicity at most `N`. -/
 theorem exists_fin_packet_family_of_selection {Pk : Type*}
     (center : Pk → X) (plateau domain : Pk → Set X) (pk : X → Pk)
     {S J : Set X} {ρ : X → ℝ} {a b C N : ℝ} (hJ : J.Finite)
@@ -64,4 +49,4 @@ theorem exists_fin_packet_family_of_selection {Pk : Type*}
     exact_mod_cast ncard_le_ncard_of_injOn (t := J ∩ {i | x ∈ ball i (C * ρ i)}) c
       (fun k hk => ⟨hcJ k, hdomain (c k) (hcJ k) hk⟩) hcinj.injOn hT
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

@@ -1,46 +1,16 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabGradientScalarControl
 
-/-!
-# SlabGradientScalarControlC11X（S-CH11-EXT2）
-
-extension of 已跟踪 `Topology/SlabGradientScalarControl.lean`。
-
-astra 新增 `scalar_le_four_mul_max_of_gradient_bound_of_max_pos` 与
-`OrientedThreeStage.IncomingSlab.scalar_le_four_mul_max_of_gradient_bound_at_time_of_max_pos`
-（center scalar 可以非正，只要求 `max (S.scalar t x) qcan > 0`）；旧 `…_of_gradient_bound{,_at_time}`
-在 donor 里改写成它们的推论。W8 宿主保持不变；本文件逐字抄写两个新增定理。直接用户：
-`SmallTestLargeReserveVolume`、`PreparedSpatialReserveBall`（EXT1 的 port）。
--/
-
-/-!
-## O-CH11-FIX3 port（`PortC11P`）
-
-上面 S-CH11-EXT2 的文本（quarantine 原文 `build-logs/scratch/S-CH11-EXT2/quarantine/`
-`SlabGradientScalarControlC11X.lean`）在本树 elaboration 失败：
-`scalar_le_four_mul_max_of_gradient_bound_of_max_pos` 证明里 `set N := max (S.scalar t x) qcan
-with hNdef` 之后多处 whnf deterministic timeout（`set` 把 `N` 作为 let 变量留在 context，
-`positivity` 等反复展开）。
-
-本 port 只有一处 elaboration 层面修补（no statement / definition / proof idea altered；
-S-CH11-EXT2 `diag/SlabDiag2.lean` 已验证）：
-* `set N := max (S.scalar t x) qcan with hNdef` 改为
-  `obtain ⟨N, hNdef⟩ : ∃ N, N = max (S.scalar t x) qcan := ⟨_, rfl⟩` 加
-  `rw [← hNdef] at hmax hr ⊢`（`N` 成为不透明变量 + 等式，后续证明逐字不变）。
-
-原路径 `SlabGradientScalarControlC11X` 是只 import 本文件的 re-export shim。
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Analysis.Calculus
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 universe u uE uH
 
@@ -50,8 +20,6 @@ variable {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [IsManifold I 1 M] [T2Space M] {D : RealTimeInterval}
 
-/-- The scalar-gradient ball estimate only needs positivity of the same maximum;
-the center scalar itself may be nonpositive. -/
 theorem scalar_le_four_mul_max_of_gradient_bound_of_max_pos (S : SolutionOn (I := I) (M := M) D)
     {Cgrad : ℝ≥0} {qcan t r : ℝ} {x y : M}
     (hgrad : ∀ w, qcan < S.scalar t w → ∀ v : TangentSpace I w,
@@ -156,12 +124,12 @@ theorem scalar_le_four_mul_max_of_gradient_bound_of_max_pos (S : SolutionOn (I :
   simp only [hgam1] at h1
   exact h1
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 universe u
 
@@ -169,7 +137,6 @@ namespace OrientedThreeStage.IncomingSlab
 
 variable {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s)
 
-/-- The same incoming-slab estimate with positive scalar threshold maximum. -/
 theorem scalar_le_four_mul_max_of_gradient_bound_at_time_of_max_pos
     {Cgrad : ℝ≥0} {qcan t r : ℝ} {x y : P.Carrier}
     (hgrad : ∀ w, qcan < G.flow.scalar t w → ∀ v : TangentSpace I3 w,
@@ -185,4 +152,4 @@ theorem scalar_le_four_mul_max_of_gradient_bound_at_time_of_max_pos
 
 end OrientedThreeStage.IncomingSlab
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

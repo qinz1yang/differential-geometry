@@ -2,37 +2,22 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39Sta
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GTraceSign
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GSeamFacesParams
 
-/-!
-# Draft 74, `local_faces`, step 3: structural facts on the faces of `∂M₂`
-
-Lane S-JUNCTIONS (by S-JUNCTIONS4), G24 part 1 (suffix `_JN74`). Rows-free facts:
-
-* `exists_open_inter_pieceBoundary_eq_JN74`: a model boundary face of a piece is, in the ambient
-  space, the trace of an open set on the boundary of the piece (components of the boundary
-  manifold are open, the piece map is a closed embedding);
-* `exists_mem_lt_of_regular_JN74`: at an interior point a smooth function with `f x = 0`,
-  `df x ≠ 0` takes negative and positive values in every neighbourhood;
-* `lt_of_mem_interior_sublevel_JN74`: such an `x` in the interior of `{f ≤ 0}` has `f x < 0`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
 open Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 variable {W : CompactCarrier.{u}}
 
-/-- **A model boundary face of a piece is open in the boundary of the piece, in the ambient
-space.** -/
 theorem exists_open_inter_pieceBoundary_eq_JN74 (P : PieceEmbedding W)
     (Fm : ModelBoundaryFace P) :
     ∃ O : Set W.Carrier, IsOpen O ∧ O ∩ pieceBoundary P = P.map '' Fm.1 := by
@@ -63,7 +48,6 @@ theorem exists_open_inter_pieceBoundary_eq_JN74 (P : PieceEmbedding W)
     rw [← hOU] at hpU
     exact hpU
 
-/-- **A regular zero of a smooth function at an interior point takes both signs nearby.** -/
 theorem exists_mem_lt_of_regular_JN74 {f : W.Carrier → ℝ} {x : W.Carrier}
     (hx : x ∈ W.interior) (hf : MDifferentiableAt W.model 𝓘(ℝ, ℝ) f x) (hf0 : f x = 0)
     (hdf : mfderiv W.model 𝓘(ℝ, ℝ) f x ≠ 0) {s : Set W.Carrier} (hs : s ∈ 𝓝 x) :
@@ -86,7 +70,6 @@ theorem exists_mem_lt_of_regular_JN74 {f : W.Carrier → ℝ} {x : W.Carrier}
     exact neg_ne_zero.2 hdf)
   exact ⟨y, hy, by linarith⟩
 
-/-- **A regular zero at an interior point is not in the interior of the sublevel set.** -/
 theorem lt_of_mem_interior_sublevel_JN74 {f : W.Carrier → ℝ} {x : W.Carrier}
     (hx : x ∈ W.interior) (hf : MDifferentiableAt W.model 𝓘(ℝ, ℝ) f x)
     (hreg : f x = 0 → mfderiv W.model 𝓘(ℝ, ℝ) f x ≠ 0) (hxi : x ∈ interior {y | f y ≤ 0}) :
@@ -98,4 +81,4 @@ theorem lt_of_mem_interior_sublevel_JN74 {f : W.Carrier → ℝ} {x : W.Carrier}
       (mem_interior_iff_mem_nhds.1 hxi)
     exact absurd (show f y ≤ 0 from hy) (not_le.2 hpos)
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

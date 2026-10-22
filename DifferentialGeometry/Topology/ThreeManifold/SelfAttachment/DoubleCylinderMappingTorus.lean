@@ -192,7 +192,6 @@ def mappingTorusHomeomorph : Space f ≃ₜ SphereMappingTorus f where
   continuous_toFun := continuous_toMappingTorus f
   continuous_invFun := continuous_fromMappingTorus f
 
-
 private abbrev IC := (𝓡 2).prod 𝓘(ℝ, ℝ)
 
 def seamDomain : TopologicalSpace.Opens (SphereTwo × ℝ) :=
@@ -287,7 +286,6 @@ theorem lowerSeam_isLocalDiffeomorph (D : SphereMappingTorusIsotopy) :
     exact (toMappingTorus_lowerSeam D.target p).symm
   rw [heq] at h
   exact h
-
 
 theorem upperSeam_isLocalDiffeomorph (D : SphereMappingTorusIsotopy)
     (hD : ContMDiff IC (𝓡 2) ∞ (fun p : SphereTwo × ℝ => D.isotopy p.2 p.1))

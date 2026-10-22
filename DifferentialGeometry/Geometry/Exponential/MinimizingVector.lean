@@ -81,5 +81,4 @@ theorem Exponential.branchEnergy_min_germ
   congr 1
   exact (Real.sq_sqrt (metric_inner_self_nonneg g pt v)).symm
 
-
 end DifferentialGeometry.Geometry.Riemannian

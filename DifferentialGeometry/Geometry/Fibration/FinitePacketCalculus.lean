@@ -1,6 +1,5 @@
 import DifferentialGeometry.Analysis.Calculus.OrthogonalBlockDerivatives
 import Mathlib.Analysis.Calculus.MeanValue
-
 import DifferentialGeometry.Analysis.Calculus.ScaledCutoffBlock
 import DifferentialGeometry.Analysis.Calculus.OrthogonalBlockBounds
 import DifferentialGeometry.Analysis.Calculus.FixedJointCutoffNetwork
@@ -21,7 +20,6 @@ open DifferentialGeometry.Analysis
 variable {E V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup V] [NormedSpace ℝ V]
 
-/-- Orthogonal actual scaled blocks share a positive lower scale, without a large-scale loss. -/
 theorem finite_scaled_packet_c1 {ι : Type*} [Fintype ι]
     (φ : ι → E → ℝ) (s : ι → ℝ) {s₀ C L₁ L₂ ε L : ℝ}
     (hs₀ : 0 < s₀) (hs : ∀ j, s₀ ≤ s j) (hC : 0 ≤ C)
@@ -72,7 +70,6 @@ theorem finite_scaled_packet_c1 {ι : Type*} [Fintype ι]
     (fun j => (le_max_right _ _).trans ((hblock j).trans (hbound j)))
   exact max_le h.1 h.2
 
-/-- Actual fixed KL profiles and the SAME coordinate maps on an entire tested source set. -/
 theorem finite_joint_packet_c1_on {ι : Type*} [Fintype ι] {Δ : ℝ} (hΔ : 1 ≤ Δ)
     (s : ι → ℝ) (hs : ∀ j, s j ∈ Icc (1 / 2) 2)
     (u : ι → E →L[ℝ] ℝ) (v : E →L[ℝ] ℝ) (hu : ∀ j, ‖u j‖ ≤ 1) (hv : ‖v‖ ≤ 1)
@@ -93,7 +90,6 @@ theorem finite_joint_packet_c1_on {ι : Type*} [Fintype ι] {Δ : ℝ} (hΔ : 1 
   exact fixedJointCutoffNetwork_c1_comp_sub_le hΔ s hs u v hu hv (hU x hx) (hV x hx)
     hε hL (hclose x hx) (hDclose x hx) (hDV x hx)
 
-/-- A normalized actual Lipschitz scale supplies both variable-scale error terms. -/
 theorem finite_packet_freeze_actual_scale (ρ : V → ℝ) {Λ : NNReal}
     (hρ : LipschitzWith Λ ρ) {p x : V} (hp : ρ p = 1)
     {L Δ A C D₁ B : ℝ} (hx : x ∈ ball p L) (hsmall : L * Λ ≤ 1 / 2)
@@ -206,9 +202,6 @@ private theorem finite_packet_active_derivative_modulus {f : ∀ i, E → F i}
       (by norm_num : (1 : WithTop ℕ∞) + 1 ≤ 2)).differentiable (by norm_num) z)
     (fun z hz => (hb z hz).2) hD hx hy
 
-
-
-/-- Actual locally zero blocks supply the sparse derivative and Hessian modulus. -/
 theorem finite_packet_sparse_actual_modulus {f : ∀ i, E → F i}
     (hf : ∀ i, ContDiff ℝ 2 (f i)) (D : Set E) (hD : Convex ℝ D)
     (active : E → Finset ι) {N : ℕ} (hcard : ∀ x ∈ D, (active x).card ≤ N)

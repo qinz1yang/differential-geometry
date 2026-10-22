@@ -33,7 +33,6 @@ theorem iteratedDeriv_initial_realization_add
         iteratedDeriv m f₀ := by
   simp only [initial_realization_eq g u htrace, ContinuousMap.zero_apply, add_zero]
 
-
 theorem tendstoUniformly_initial_realization_add
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) {T : ℝ} (hT : 0 < T)
     (u : timeH1 (PiLp 2 (fun _ : ι => TensorHs g 0 0 1)) T)

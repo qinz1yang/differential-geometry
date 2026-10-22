@@ -1,21 +1,13 @@
 import DifferentialGeometry.Geometry.Fibration.ActualZeroDomainEstimates
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortGlobalBlockMapBridge
 
-/-!
-# ZSP02 on the boundary family (lane B-BCG-ROWS): ZSP02 original radial / annulus estimates on the boundary family
-
-GENERATED from `DifferentialGeometry/Geometry/Fibration/ActualZeroDomainEstimates.lean` by `build-logs/scratch/B-BCG-ROWSb/gen_zsp02.py` (engine B-PORT-A's
-`portlib2.py`). Closed family → boundary family (`LocalPacketsOnB`, `ZeroModelFamilyOn`, complete
-σ-compact carrier); every ported declaration `x` ↦ `x_BGR`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -37,7 +29,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   [∀ a, MetricSpace (C a)] {o : ∀ a, C a} {δ εr e T V : ℝ}
   {Lmax τ γ vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
 
-/-- FC01's zero block of `𝓔⁰` in coordinates: `⟨(J_k F)_vec, e₀⟩ = R ζ η` and `(J_k F)_mark = R ζ`. -/
 theorem cgpGlobalMap_zeroBlock_GAF2_BGR
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (k : Z.finite_centres.toFinset)
@@ -58,10 +49,6 @@ theorem cgpGlobalMap_zeroBlock_GAF2_BGR
       planeAxis ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial p) : ℝ²) 0 = _
   rw [PiLp.smul_apply, planeAxis_apply_zero_GAF2, smul_eq_mul]
 
-/-- **ZSP02 (ZR)** on the actual zero blocks: for every map `f` with ZSP01's (ZE)
-`|J_k(f p - F p)| < δ₀R_k` (`δ₀ < 1/1000`) and every point `p` of the carrier, an adjusted marker
-`v ≥ .9R_k` forces `ζ_k(p) > .899`; with `u ≤ .4v` also `η_k(p) < .402`; with `u = .4v` also
-`|η_k(p) − .4| < .002`. -/
 theorem zsp02_original_radial_BGR
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (k : Z.finite_centres.toFinset)
@@ -88,9 +75,6 @@ theorem zsp02_original_radial_BGR
   rw [WithLp.sub_snd, hF2] at hc2
   exact zero_domain_radial_bounds hR hδ₀ (hc1.trans_lt (hZE p)) (hc2.trans_lt (hZE p)) hv9
 
-/-- **ZSP02, the enclosing annulus** on the actual zero blocks: on `.3 ≤ η_k(p) < .381` the
-original annular cutoff is one, and for every `f` with (ZE) the adjusted marker exceeds `.999R_k`
-and the ratio `u/v` is below `.4`. -/
 theorem zsp02_original_annulus_BGR
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (k : Z.finite_centres.toFinset)
@@ -119,6 +103,5 @@ theorem zsp02_original_annulus_BGR
   rw [WithLp.sub_snd, hF2, hone, mul_one] at hc2
   exact ⟨hone, zero_domain_annulus_ratio_lt hR hδ₀ h381 (hc1.trans_lt (hZE p))
     (hc2.trans_lt (hZE p))⟩
-
 
 end DifferentialGeometry.Geometry.Collapse

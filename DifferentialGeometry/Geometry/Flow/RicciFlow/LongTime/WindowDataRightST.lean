@@ -1,41 +1,23 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WindowDataST
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PostStageRightST
 
-/-!
-# 右端点 window 数据（lane S-A14-STATIC，G7b）
-
-G6 的 `window_data_of_no_event_ST` 只处理 regular 时刻 `t₀`（两侧 event-free）。手术时刻 `t₀`
-（`t₀ ∈ O.eventTimes`）的 HT-R / barrier 用右侧：`(t₀, t₀ + η)` 内无新事件即可（`t₀` 本身可以是
-event 时刻，stage 恰于 `t₀` 开始）。本文件把 G6 的证明改到右端点：
-
-* `G`：G7a 的 stage flow metric，`MetricFamilySmoothOn D G` 在 `[t₀, b)` 上（`Ico t₀ b ⊆ D.carrier`，
-  `Ioo t₀ b ⊆ D.regular`，含 `t₀` 的单侧光滑），`G t₀ = postMetric t₀`（= outgoing stage 的 initial metric），
-  `(t₀, b)` 上 `HasDerivAt`、`t₀` 处右导数 `HasDerivWithinAt … (Ici t₀) t₀`（`∂ₜ g = -2 Ric`）；
-* `Φ`：SG 的 isotopy（`[t₀, b]` 在窗口 `J` 内；`J` 是 `t₀` 的开邻域，跨 event 的左侧也在 `J` 里，但我们只用
-  `t ∈ [t₀, b)`，那里 active stage 常值）经 `isotopyExtend_ST` 延拓成全 stage 的 joint `C^∞` diffeo 族；
-* 对 `t ∈ Ico t₀ b`：cast `ι`、`G t = ι^* postMetric t`、`ι ∘ Φ t ∘ γ_{t₀} = γ_t`、
-  `(ι ∘ Φ t) '' region t₀ = region t`。
--/
-
 set_option autoImplicit false
 noncomputable section
 
 open Set Function Filter Manifold DifferentialGeometry DifferentialGeometry.Topology
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.Geometry.Curvature GC.Endpoint GC.LongTime.CuspP1
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.RicciFlow.LongTime
 open DifferentialGeometry.Geometry.Hyperbolic
 open scoped Manifold ContDiff Topology
 
-namespace GC.LongTime
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
 section Main
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g} {K : ℕ}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
 
-/-- **G7b 主定理**：右端点 window 数据（`E.start < t₀`，`(t₀, b₁)` 内无新事件；`t₀` 可以是
-event 时刻）。 -/
 theorem window_data_right_of_no_event_ST (cores : PersistentHyperbolicCores F K)
     (E : PersistentCuspExterior cores) (i₀ : Fin cores.count)
     (port : Fin (E.truncation i₀).count) (loop : freeLoop Torus)
@@ -196,24 +178,9 @@ end Main
 
 section Consumer
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g} {K : ℕ}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
   {cores : PersistentHyperbolicCores F K}
-
-/-- G7b consumer：`PrescribedCuspMeridian`、`PrescribedCuspMeridianTop_CPQ` 的字段原样喂进去；
-`b₁` 由 `exists_noEvent_right_interval_ST` 给出（`t₀` 是任意时刻，包括 event 时刻）。 -/
-example (M : PrescribedCuspMeridian cores) {t₀ : ℝ} (ht₀ : M.exterior.start < t₀) : True := by
-  obtain ⟨b₁, hab, hno⟩ := exists_noEvent_right_interval_ST F.observation t₀
-  have _w := window_data_right_of_no_event_ST cores M.exterior M.model M.port M.loop M.transported
-    M.prescribed ht₀ hab hno
-  trivial
-
-example (M : PrescribedCuspMeridianTop_CPQ cores) {t₀ : ℝ} (ht₀ : M.exterior.start < t₀) :
-    True := by
-  obtain ⟨b₁, hab, hno⟩ := exists_noEvent_right_interval_ST F.observation t₀
-  have _w := window_data_right_of_no_event_ST cores M.exterior M.model M.port M.loop M.transported
-    M.prescribed ht₀ hab hno
-  trivial
 
 end Consumer
 
-end GC.LongTime
+end DifferentialGeometry.RicciFlow.LongTime

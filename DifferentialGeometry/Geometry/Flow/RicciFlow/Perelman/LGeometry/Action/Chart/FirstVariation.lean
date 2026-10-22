@@ -8,7 +8,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Filter MeasureTheory Set
 open scoped ContDiff Manifold Topology
@@ -1227,6 +1227,6 @@ theorem lChartAction_weak_euler_lagrange_of_isLocalMinOn
   rw [hscaled] at hzero
   exact (mul_eq_zero.mp hzero).resolve_left hscale.ne'
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end

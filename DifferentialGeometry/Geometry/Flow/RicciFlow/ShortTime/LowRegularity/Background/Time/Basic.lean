@@ -10,7 +10,7 @@ noncomputable section
 open Bundle Manifold MeasureTheory
 open scoped Manifold Topology ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
@@ -1043,7 +1043,6 @@ theorem radialFirstOrderActionThirdToSecondOrderBackground_pairing_bound
         ccToHsLin (I := I) (M := M) g 2 (3 : ℝ) U‖ := by
       simp only [D]
 
-
 theorem lowerScaleFirstOrderActionSecondToFirstOrderBackground_apply_ccToHsLin
     (g gB : SmoothRiemannianMetric I M)
     {ρ δ : ℝ} {hρ : 0 ≤ ρ} {hδ0 : 0 ≤ δ} {hδ_le : δ ≤ 1 / 3}
@@ -1068,7 +1067,6 @@ theorem lowerScaleFirstOrderActionSecondToFirstOrderBackground_apply_ccToHsLin
       g gB hρ hδ0 hδ_le hreal
         (fun A => A.firstOrderActionSecondToFirstOrder (I := I) (M := M)))
     (by simpa only [BackgroundFirstOrderActionCorePair] using hpair) T
-
 
 theorem lowerScaleFirstOrderActionSecondToFirstOrderBackground_continuous
     (g gB : SmoothRiemannianMetric I M)
@@ -1109,7 +1107,6 @@ theorem lowerScaleFirstOrderActionSecondToFirstOrderBackground_aestronglyMeasura
         g gB hρ hδ0 hδ_le hreal (u t)) μ :=
   (lowerScaleFirstOrderActionSecondToFirstOrderBackground_continuous (I := I) (M := M) g gB hpair).comp_aestronglyMeasurable hu
 
-
 theorem lowerScaleFirstOrderActionThirdToSecondOrderBackground_apply_ccToHsLin
     (g gB : SmoothRiemannianMetric I M)
     {ρ δ : ℝ} {hρ : 0 ≤ ρ} {hδ0 : 0 ≤ δ} {hδ_le : δ ≤ 1 / 3}
@@ -1134,7 +1131,6 @@ theorem lowerScaleFirstOrderActionThirdToSecondOrderBackground_apply_ccToHsLin
       g gB hρ hδ0 hδ_le hreal
         (fun A => A.firstOrderActionThirdToSecondOrder (I := I) (M := M)))
     (by simpa only [BackgroundFirstOrderActionThirdToSecondOrderCorePair] using hpair) T
-
 
 theorem lowerScaleFirstOrderActionThirdToSecondOrderBackground_continuous
     (g gB : SmoothRiemannianMetric I M)
@@ -1624,6 +1620,6 @@ theorem radialSecondOrderActionBackground_lipschitz
     (lowCoreActionCoefficientsBackground (I := I) (M := M)
       g gB hr0 hδ0 hδ_le hreal' T)
 
-end DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 end

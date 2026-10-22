@@ -3,25 +3,16 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ClosedOrien
 
 set_option autoImplicit false
 
-/-!
-# CX-SPINE G11：统一有限步数的实际 compact-stage 球链
-
-先按 S/δ 选 N，再任取 stage、metric、中心和内闭球点。
-复用实际 minimizing segment；N 个等长时间子段均留在原 S 闭球，相邻距离≤δ。
-不假设整个 stage connected，也不把给定的 segment 或球链作为输入。
--/
-
 noncomputable section
 
 open Set DifferentialGeometry
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- 步数先于全部几何数据的实际内球 chain，端点可以重合。 -/
 theorem exists_uniform_compact_ball_chain_CXSP {S δ : ℝ} (hS : 0 ≤ S) (hδ : 0 < δ) :
     ∃ N : ℕ, 0 < N ∧ ∀ {P : OrientedThreeStage.{u}} (g : P.Metric) (p x : P.Carrier),
       x ∈ riemannianClosedBallOf g p S → ∃ points : ℕ → P.Carrier,
@@ -83,4 +74,4 @@ theorem exists_uniform_compact_ball_chain_CXSP {S δ : ℝ} (hS : 0 ≤ S) (hδ 
     exact ENNReal.ofReal_le_ofReal
       ((div_le_div_of_nonneg_right hLS hNr.le).trans hstepS)
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

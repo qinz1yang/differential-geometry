@@ -1,13 +1,13 @@
 import DifferentialGeometry.Geometry.Metric.Pullback.Evaluation.DerivativeDecomposition
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.ConjugatingFlow.Properties
 import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.Regularity.PushforwardSmooth
+
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
-
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Pullback
+namespace DifferentialGeometry.RicciFlow.Pullback
 
 open Bundle Filter
 
@@ -285,7 +285,7 @@ section Gauge
 
 variable [CompactSpace M] [I.Boundaryless]
 
-open DifferentialGeometry.PDE.DeTurck
+open DifferentialGeometry.RicciFlow.DeTurck
 
 omit [CompactSpace M]
   [NeZero (Module.finrank ℝ E)]
@@ -407,4 +407,4 @@ theorem ricci_pullback_DT
 
 end Gauge
 
-end DifferentialGeometry.PDE.RicciFlow.Pullback
+end DifferentialGeometry.RicciFlow.Pullback

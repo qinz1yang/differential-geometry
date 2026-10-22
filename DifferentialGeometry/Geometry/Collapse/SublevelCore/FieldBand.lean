@@ -2,23 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.SublevelCore.Globalization
 import DifferentialGeometry.Topology.Morse.RegularLevel.Band
 import DifferentialGeometry.Geometry.Connection.LocalFrameRegularity
 
-/-!
-# LC46: a common field supplies a smooth product band
-
-Blueprint LC46 (master207A:22259). Let `f` be smooth with compact band `K = f⁻¹[a,b]`, and let
-`Y` be a vector field smooth on an open set `W ⊇ K` with `df(Y) > 0` on `K`. The flow of a
-compactly supported extension of `Y / df(Y)` gives product coordinates
-`Σ × [a,b] ≃ K`, `(x, s) ↦ Φ (s - c) x`, over any level `Σ = f⁻¹(c)`, `c ∈ [a,b]`, with
-`f (Φ (s - c) x) = s`; on the band the flow lines are integral curves of `Y / df(Y)`.
-No relation between `Y` and the gradient of `f` is required.
-
-* `exists_band_unit_field`: the cut-off field (equal to `-(Y / df Y)` near `K`).
-* `exists_field_band_product`: LC46 for a globally smooth `f` (kernel form).
-* `exists_field_band_product_of_contMDiffOn`: LC46 for a function smooth only near its band
-  (binding form, through `exists_contMDiff_eqOn_band`): the product is that of a globally smooth
-  `f` agreeing with `η` near the band, with the same band and the same level sets.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -34,8 +17,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [T2Space M] [SigmaCompactSpace M]
 
 omit [I.Boundaryless] in
-/-- The compactly supported field `-(Y / df(Y))`, cut off away from a compact set `K` on which
-`df(Y) > 0`. Its `f`-rate is `-1` near `K` and lies in `[-1, 0]` everywhere. -/
 theorem exists_band_unit_field {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {K W : Set M}
     (hK : IsCompact K) (hW : IsOpen W) (hKW : K ⊆ W) (Y : (x : M) → TangentSpace I x)
     (hY : ContMDiffOn I (I.prod 𝓘(ℝ, E)) ∞ (fun x => (⟨x, Y x⟩ : TangentBundle I M)) W)
@@ -105,8 +86,6 @@ theorem exists_band_unit_field {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) 
     · rw [hθ0 x hx, zero_div, zero_mul, neg_zero]
       constructor <;> norm_num
 
-/-- LC46, kernel form: product coordinates on the band of a smooth function from any field
-`Y` with `df(Y) > 0` on the band. -/
 theorem exists_field_band_product {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {a b c : ℝ}
     (hc : c ∈ Icc a b) (hB : IsCompact (f ⁻¹' Icc a b)) {W : Set M} (hW : IsOpen W)
     (hBW : f ⁻¹' Icc a b ⊆ W) (Y : (x : M) → TangentSpace I x)
@@ -232,9 +211,6 @@ private theorem mvfderiv_eq_of_eqOn_open {f η : M → ℝ} {O : Set M} (hO : Is
   rw [h.mfderiv_eq, hEq hx]
   rfl
 
-/-- LC46, binding form: `η` smooth only on an open `W ⊇ K = η⁻¹[a,b]` (as the LC30 radial
-function), `Y` smooth on `W` with `dη(Y) > 0` on `K`. Product coordinates
-`η⁻¹(c) × [a,b] ≃ K` whose coordinate curves are integral curves of `Y / dη(Y)`. -/
 theorem exists_field_band_product_of_contMDiffOn {η : M → ℝ} (hη : Continuous η) {W : Set M}
     (hW : IsOpen W) (hηW : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ η W) {a b c : ℝ} (hab : a < b)
     (hc : c ∈ Icc a b) (hK : IsCompact (η ⁻¹' Icc a b)) (hKW : η ⁻¹' Icc a b ⊆ W)

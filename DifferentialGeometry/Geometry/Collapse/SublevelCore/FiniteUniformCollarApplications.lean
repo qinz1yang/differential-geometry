@@ -1,16 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.FiniteUniformCollar
 import DifferentialGeometry.Geometry.Exponential.FiniteMetric.SmoothDirectionsSingleton
 
-/-!
-# Consumers of LC49′ and of the singleton direction bridge (B5)
-
-* `exists_uniform_margin_on_frontier_finite`: for a model core `D` of LC51's shape, strict
-  negativity on `∂D` against every limit minimizing direction to `n` upgrades to a uniform margin
-  `-2α` and a uniform bound on the closure of an open collar of `∂D`.
-* `inner_le_of_mem_inwardMinimizingDirections_of_finite`: a margin stated with the finite-metric
-  direction set holds for every `v ∈ 𝒰_n(q)` of a complete smooth metric (the form LC48 consumes).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -30,7 +20,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {N : Type*} [MetricSpace N] [ChartedSpace H N] [IsManifold I ∞ N] [ProperSpace N]
   [RiemannianBundle (fun x : N => TangentSpace I x)] [IsRiemannianManifold I N]
 
-/-- **Uniform margin on a collar of `∂D`** (consumer of LC49′). -/
 theorem exists_uniform_margin_on_frontier_finite {r : ℕ∞} (hr : 2 ≤ r)
     (G : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : N → Type _))
     (hGnorm : ∀ (x : N) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (G.inner x w w)))
@@ -58,7 +47,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
-/-- **Finite-set margins hold on `𝒰_n(q)`** (consumer of B5). -/
 theorem inner_le_of_mem_inwardMinimizingDirections_of_finite
     (g : SmoothRiemannianMetric I M)
     (hEnorm : DifferentialGeometry.Geometry.Riemannian.IsMetricNorm g) {n q : M}

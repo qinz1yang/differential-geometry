@@ -2,7 +2,7 @@ import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.Relower
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Integral.Connection
@@ -126,5 +126,4 @@ theorem trace_reLower (g₁ g₂ : SmoothRiemannianMetric I M) {k : ℕ}
   simp only [hL, hR]
   exact sum_comm4 _
 
-
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

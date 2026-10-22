@@ -3,32 +3,6 @@ import DifferentialGeometry.Geometry.Collapse.GraphManifold
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.CarrierDiffeomorphTransport
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyFC42Models
 
-/-!
-# BBR02's graph clause in the product branch, and BBR02 / BBR03 reduced to the separated branch
-(lane B-BBR-BSA)
-
-Blueprint 207B, BBR02 (B:10567–10590): "The whole-product case is already a graph piece. Otherwise
-BCG gives the actual augmented clouds …". This file proves the product case and states what is left
-of BBR02 / BBR03 exactly as the separated case of BCP03 / BCP05.
-
-* `exists_labelledRawGraphPresentation_of_torusProduct_BBS`: a carrier with nearly cuspidal boundary
-  data `B` that is diffeomorphic to `T² × [0, 1]` has a raw graph presentation whose external tori
-  are the components of `B` (A2's labelled conclusion; transport of the annulus presentation,
-  `exists_rawGraphPresentation_of_torusProduct_diffeomorph`, and `external_matching`).
-* `bbr02_graph_or_separated_BBS` (BBR02 sharpened): for every early choice and every standing
-  sequence, ONE zero scale, ONE register and ONE tail on which every member EITHER has the labelled
-  raw graph presentation (the product branch, proved) OR is in the separated branch with the full
-  BCP04 family and BCP05's separations (collars `B_i⁺ = e_i{z < 92}` pairwise disjoint, selected
-  zero balls pairwise disjoint and disjoint from every `B_i⁺`).
-* `bbr03_reduction_separated_BBS` (BBR03 sharpened): EITHER BBR03's threshold exists, OR there is a
-  standing sequence of nongraph counterexamples (at `δ₀ = δStar`) whose late members are, for every
-  early choice, in the separated branch with the full BCP04 / BCP05 data.
-
-What remains for the rows is the separated branch only: the augmented chain BCG03–BCF04 (draft 61
-§7.5) giving a decomposition certificate with the rim-product clause, then FC42 (form (b),
-`exists_rawGraphPresentation_or_aux_nonneg_of_certificate_of_rimProduct`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -36,14 +10,14 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Analysis.Calculus
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Riemannian.Geodesic
-open GC.GraphManifold GC.GraphManifold.Assembly
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -61,26 +35,16 @@ attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
 
 attribute [local instance] BoundaryStandingSequence_BSTD1.conn
 
-/-- **The product branch is a graph piece** (BBR02, B:10577): a carrier with nearly cuspidal
-boundary data `B` and a diffeomorphism from `T² × [0, 1]` has a raw graph presentation whose
-external tori are exactly the components of `B` (with a bijection of labels). -/
 theorem exists_labelledRawGraphPresentation_of_torusProduct_BBS {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {δ : ℝ}
     (B : NearlyCuspidalBoundary W g K δ)
-    (D : Diffeomorph (torusModel.prod (𝓡∂ 1)) W.model (Torus × Icc (0 : ℝ) 1) W.Carrier ∞) :
+    (D : Diffeomorph (torusModel.prod (𝓡∂ 1)) W.model (Topology.Torus × Icc (0 : ℝ) 1) W.Carrier ∞) :
     ∃ G : RawGraphPresentation W, ∃ e : Fin B.count ≃ Fin G.externalCount,
       ∀ i, Set.range (G.external.torusMap (e i)) = B.component i := by
   obtain ⟨G, -⟩ := exists_rawGraphPresentation_of_torusProduct_diffeomorph
     (annulusCircleCarrierDiffeomorphTorusInterval.{u}.trans D)
   exact ⟨G, G.external_matching B⟩
 
-/-- **BBR02 reduced to the separated branch**: for every early choice `E` and every standing
-sequence `S`, ONE zero scale `V`, ONE register `R` over `(E, V)` and ONE tail such that every member
-EITHER has a raw graph presentation labelled by its boundary components (product branch) OR has its
-labelled packet, BCP04.a, the completed interior and, for every orientation, ONE family
-`F : LocalPacketsOnBFRZ` on `{d > 10}`, `{d ≥ 20}` (ranks on `{d > 5}`, actual `g`-ball domains and
-zero balls) with BCP05's separations: all `B_i⁺ = e_i{z < 92}` and all selected zero balls are
-pairwise disjoint. -/
 theorem bbr02_graph_or_separated_BBS {K : ℕ} {hK : 10 ≤ K} {A : ℝ → ℝ}
     {hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w}
     (E : BoundaryEarlyChoices_BSTD1 K hK A hA)
@@ -150,7 +114,7 @@ theorem bbr02_graph_or_separated_BBS {K : ℕ} {hK : 10 ≤ K} {A : ℝ → ℝ}
   obtain ⟨V, R, n₀, hR⟩ := bcp04_bcp05_row_BBS E S
   refine ⟨V, R, n₀, fun n hn => ?_⟩
   by_cases hprod : Nonempty (Diffeomorph (torusModel.prod (𝓡∂ 1)) (S.W n).model
-      (Torus × Icc (0 : ℝ) 1) (S.W n).Carrier ∞)
+      (Topology.Torus × Icc (0 : ℝ) 1) (S.W n).Carrier ∞)
   · obtain ⟨D⟩ := hprod
     exact Or.inl (exists_labelledRawGraphPresentation_of_torusProduct_BBS (S.B n) D)
   · right
@@ -162,11 +126,6 @@ theorem bbr02_graph_or_separated_BBS {K : ℕ} {hK : 10 ≤ K} {A : ℝ → ℝ}
     · exact (hprod ⟨D⟩).elim
     · exact hsep
 
-/-- **BBR03 reduced to the separated branch**: EITHER BBR03's threshold exists (every member at
-`w₀` has a raw graph presentation labelled by its boundary components), OR there is a standing
-sequence below `δStar` (at `δ₀ = δStar`) of nongraph counterexamples whose late members are, for
-every early choice, in the separated branch of `bbr02_graph_or_separated_BBS` with the full
-BCP04 / BCP05 data. No hypothesis. -/
 theorem bbr03_reduction_separated_BBS (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) :
     (∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < euclideanThreeUnitBallVolume ∧
@@ -181,7 +140,7 @@ theorem bbr03_reduction_separated_BBS (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ
         ∀ i, Set.range (G.external.torusMap (e i)) = (S.B n).component i) ∧
       ∀ E : BoundaryEarlyChoices_BSTD1 K hK A hA,
       ∃ V : ℝ, ∃ R : BoundaryRegisterOver_BSTD1 E V, ∃ n₀ : ℕ, ∀ n, n₀ ≤ n →
-      IsEmpty (Diffeomorph (torusModel.prod (𝓡∂ 1)) (S.W n).model (Torus × Icc (0 : ℝ) 1)
+      IsEmpty (Diffeomorph (torusModel.prod (𝓡∂ 1)) (S.W n).model (Topology.Torus × Icc (0 : ℝ) 1)
         (S.W n).Carrier ∞) ∧
       ∃ P : BoundaryExportPacket (S.W n) (S.g n) K A (boundaryCounterexampleRatio S.δ₀ (n + 1))
         (cuspTolerance_BCUSP1 (E.β 1) R.βd R.εN),
@@ -275,7 +234,7 @@ theorem bbr03_reduction_separated_BBS (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ
           ∀ i, Set.range (G.external.torusMap (e i)) = (S.B n).component i :=
       hSng n
     have hempty : IsEmpty (Diffeomorph (torusModel.prod (𝓡∂ 1)) (S.W n).model
-        (Torus × Icc (0 : ℝ) 1) (S.W n).Carrier ∞) :=
+        (Topology.Torus × Icc (0 : ℝ) 1) (S.W n).Carrier ∞) :=
       ⟨fun D => hng (exists_labelledRawGraphPresentation_of_torusProduct_BBS (S.B n) D)⟩
     exact ⟨hempty, Or.resolve_left (hR n hn) hng⟩
 

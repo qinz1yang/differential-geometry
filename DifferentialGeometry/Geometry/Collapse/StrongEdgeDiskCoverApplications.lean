@@ -1,13 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.StrongEdgeDiskCover
 
-/-!
-# Consumer of the LFR44 disk clause: the height bound on the physical balls
-
-`strong_edge_disk_cover_height_le`: for the ONE smoothing `F` of
-`exists_shared_smoothing_strong_edge_disk_cover`, every point within `3Δρ(p)` (physical distance)
-of a centre `p` has `η = F/ρ ≤ 4Δ` and is `μΔρ(p)`-close in `F` to the distance to the weak set.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -17,7 +9,7 @@ open scoped Topology ContDiff Manifold NNReal
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Topology
-open GC.MetricGeometry DifferentialGeometry.Analysis
+open DifferentialGeometry.MetricGeometry DifferentialGeometry.Analysis
 
 universe u w
 
@@ -35,7 +27,6 @@ variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
-/-- The disk-domain height clause `η ≤ 4Δ` on the physical balls `B(p, 3Δρ(p))`. -/
 theorem strong_edge_disk_cover_height_le (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm g) {J : Finset M} (hJ : J.Nonempty)
     {ρ : M → ℝ} (hρpos : ∀ x, 0 < ρ x) {Λ : ℝ≥0} (hρ : LipschitzWith Λ ρ)

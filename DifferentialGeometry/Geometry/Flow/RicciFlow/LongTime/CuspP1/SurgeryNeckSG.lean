@@ -2,29 +2,12 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AnalyticAdmissibili
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventRetainedInterior
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventSurvivorMap
 
-/-!
-# neck 的 unchanged 侧（IMS07 / IAU02 的几何基础，G3，S-A14-SURGERY）
-
-`GeometricCutoffRecord.static b : PresentedStaticCap` 在保留侧的 static neck 坐标
-`z_s ∈ [0, δ_s⁻¹)`（`z_s = 0` 是切割球面，原 neck 坐标 `z = ±1`；蓝图的 "[0, δ⁻¹) × S²"）上给出
-`retainedPoint`（落在 `retainedCore`）与 `retained_eq`（经 `presentation` 对应到
-`inclusion (witness.retained x)`）。本文件证：
-
-* `neck_chart_isOpenEmbedding_SG`：`NormalizedNeck.chart` 是开嵌入；
-* `collar_mem_interior_retained_SG`：`0 < z_s < δ_s⁻¹` 的 collar 点在 `interior (val '' retainedCore)`；
-* `collar_regularCrossing_SG`：该点与 `inclusion (witness.retained x)` 是 `RegularCrossing`；
-* `exists_collar_partialDiffeomorph_SG`：开 collar `chart '' {0 < z_s < δ_s⁻¹}` 上的
-  `PartialDiffeomorph F`（`terminalRegularOpen → Q`），`F ∘ chart = inclusion ∘ witness.retained`，
-  `terminal.metric` 与 `outputMetric` 经 `F` 等距（"z ≥ z₀ 侧不变"）；
-* `collar_length_gt_SG`、`exists_late_collar_SG`：`δ_s⁻¹ > 100`（蓝图 z=50 切片所需），晚期事件成立。
--/
-
 set_option autoImplicit false
 noncomputable section
 open Set Manifold
-open DifferentialGeometry DifferentialGeometry.PDE.RicciFlow.Surgery.Topology GC.LongTime
+open DifferentialGeometry DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 section Neck
@@ -33,13 +16,11 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
 
 omit [T2Space M] [SigmaCompactSpace M] in
-/-- `NormalizedNeck.chart`（`C(neckBuffer δ, M)`）是开嵌入（同维光滑嵌入）。 -/
 theorem neck_chart_isOpenEmbedding_SG {h : SmoothRiemannianMetric ThreeModel M} {δ : ℝ} {k : ℕ}
     (N : NormalizedNeck h δ k) : Topology.IsOpenEmbedding N.chart :=
   ⟨N.chart_smooth.isEmbedding, Manifold.isOpen_range_of_isSmoothEmbedding
     (by simp [ThreeSpace]) N.chart_smooth⟩
 
-/-- collar 的开核 `{0 < z < δ⁻¹} ⊆ neckBuffer δ`。 -/
 def collarOpen_SG (δ : ℝ) : Set (neckBuffer δ) := {y | 0 < y.1.2 ∧ y.1.2 < δ⁻¹}
 
 theorem isOpen_collarOpen_SG (δ : ℝ) : IsOpen (collarOpen_SG δ) :=
@@ -53,7 +34,6 @@ section Event
 variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {p : CutoffParameters}
   (R : GeometricCutoffRecord H i p) (b : (H.event i).RetainedBoundaryIndex)
 
-/-- collar 的开像落在 `val '' retainedCore` 里（`retainedPoint` + `retained_point_eq`）。 -/
 theorem collar_image_subset_retained_SG :
     Subtype.val '' ((R.static b).neck.chart '' collarOpen_SG (R.static b).delta) ⊆
       Subtype.val '' (H.event i).transition.trace.retainedCore := by
@@ -62,7 +42,6 @@ theorem collar_image_subset_retained_SG :
   have h := (R.static b).retained_point_eq x y.2
   exact ⟨(R.static b).retainedPoint x |>.1, (R.static b).retainedPoint x |>.2, h⟩
 
-/-- `0 < z_s < δ_s⁻¹` 的 collar 点是 `interior (val '' retainedCore)` 的点。 -/
 theorem collar_mem_interior_retained_SG (y : neckBuffer (R.static b).delta)
     (hy : y ∈ collarOpen_SG (R.static b).delta) :
     ((R.static b).neck.chart y).1 ∈
@@ -73,7 +52,6 @@ theorem collar_mem_interior_retained_SG (y : neckBuffer (R.static b).delta)
         (isOpen_collarOpen_SG _))
   exact interior_maximal (collar_image_subset_retained_SG R b) hO ⟨_, ⟨y, hy, rfl⟩, rfl⟩
 
-/-- collar 点与 `inclusion (witness.retained x)` 是 `RegularCrossing`（x 的坐标 = y 的坐标）。 -/
 theorem collar_regularCrossing_SG (y : neckBuffer (R.static b).delta)
     (hy : y ∈ collarOpen_SG (R.static b).delta) :
     (H.event i).RegularCrossing ((R.static b).neck.chart y).1
@@ -94,9 +72,6 @@ theorem collar_regularCrossing_SG (y : neckBuffer (R.static b).delta)
   rw [← hout]
   exact hcross
 
-/-- **neck 的 unchanged 侧（G3 主定理）。** 开 collar `chart '' {0 < z_s < δ_s⁻¹}` 上存在
-`PartialDiffeomorph F : terminalRegularOpen → stage i.succ`：
-`F ∘ chart = inclusion ∘ witness.retained`，`terminal.metric` 与 `outputMetric` 经 `F` 等距。 -/
 theorem exists_collar_partialDiffeomorph_SG :
     ∃ F : PartialDiffeomorph ThreeModel ThreeModel (H.event i).incoming.terminalRegularOpen
         (H.stage i.succ).Carrier ∞,
@@ -131,8 +106,6 @@ theorem exists_collar_partialDiffeomorph_SG :
   exact (H.event i).regularCrossing_right_unique (hcross _ ⟨y, hy, rfl⟩)
     (collar_regularCrossing_SG R b y hy)
 
-/-- 小 δ ⇒ static neck 的 collar 长度 `δ_s⁻¹ > 100`（蓝图 `z = 50` 切片所需）：
-`δ_s = recenterConstant · δ_α ≤ recenterConstant · parameters.delta (time i.succ)`。 -/
 theorem collar_length_gt_SG
     (hδ : p.recenterConstant * p.delta (H.time i.succ) < 1 / 100) :
     100 < ((R.static b).delta)⁻¹ := by
@@ -151,10 +124,9 @@ end Event
 
 section Late
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {δ : ℝ → ℝ}
 
-/-- 晚期事件（`δ(t) → 0`）都满足 `δ_s⁻¹ > 100`。 -/
 theorem exists_late_collar_SG (pr : AnalyticSurgeryProfile F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε) :
     ∃ B : ℝ, ∀ (n : ℕ) (i : Fin (F.tower.history n).eventCount)
@@ -172,10 +144,6 @@ theorem exists_late_collar_SG (pr : AnalyticSurgeryProfile F δ)
         mul_lt_mul_of_pos_left h hc
     _ = 1 / 100 := by field_simp
 
-/-- **consumer：晚期事件的 neck unchanged 侧覆盖 `0 < z_s < 100`。** 每个晚期事件、每个保留边界 `b`：
-开 collar 上的 `PartialDiffeomorph F`（`F ∘ chart = inclusion ∘ witness.retained`，
-`terminal.metric ↔ outputMetric` 等距），且 `{0 < z_s < 100}`（蓝图 `z = 50` 的两侧缓冲）
-整个在 collar 内。 -/
 theorem exists_late_neck_unchanged_SG (pr : AnalyticSurgeryProfile F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε) :
     ∃ B : ℝ, ∀ (n : ℕ) (i : Fin (F.tower.history n).eventCount)
@@ -204,4 +172,4 @@ theorem exists_late_neck_unchanged_SG (pr : AnalyticSurgeryProfile F δ)
 
 end Late
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -6,7 +6,7 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff
 open DifferentialGeometry.Geometry.Curvature
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 theorem ProductCurve.localExistence_of_compact
     {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -28,5 +28,5 @@ theorem ProductCurve.localExistence_of_compact
       (curveShorteningLocalExistence_of_compact
         (I := I.prod 𝓘(ℝ, ℝ)) (M := M × Surgery.Topology.Circle) Bhat)
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 end

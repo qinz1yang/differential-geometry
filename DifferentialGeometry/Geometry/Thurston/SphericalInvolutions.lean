@@ -1,19 +1,13 @@
 import DifferentialGeometry.Geometry.Thurston.OrthogonalCyclicPlane
 import Mathlib.GroupTheory.Perm.Cycle.Type
 
-/-!
-A finite free spherical action has a unique involution, necessarily antipodal. Even cardinality
-forces this central antipodal element, and a Klein four group cannot embed in the actual action.
-These restrictions use the actual free sphere action rather than a classification premise.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open DifferentialGeometry.Topology
 
-namespace GC.Geometry.SphericalCyclic
+namespace DifferentialGeometry.Geometry.SphericalCyclic
 
 theorem spherical_involution_unique (G : SphericalSpaceFormGroup) (γ δ : G.group)
     (hγ : γ ≠ 1) (hγ2 : γ ^ 2 = 1) (hδ : δ ≠ 1) (hδ2 : δ ^ 2 = 1) : γ = δ :=
@@ -68,4 +62,4 @@ theorem spherical_no_klein_embedding (G : SphericalSpaceFormGroup) :
   have hfb2 : (f b) ^ 2 = 1 := by rw [← f.map_pow, hb2, f.map_one]
   exact hab (hf (spherical_involution_unique G (f a) (f b) hfa hfa2 hfb hfb2))
 
-end GC.Geometry.SphericalCyclic
+end DifferentialGeometry.Geometry.SphericalCyclic

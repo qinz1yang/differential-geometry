@@ -60,7 +60,6 @@ theorem contMDiff_curveAt_joint
   change curveAt V hc z.2 z.1 = Φ (curveAt V hc z.2 t) (z.1 - t)
   rw [← hagree _ hz.2 _ hz.1, ← curveAt_add V hv1 hc, add_sub_cancel]
 
-
 def completeFieldFlow (V : Cₛ^∞⟮I; E, TangentSpace I⟯)
     (hc : ∀ x : M, ∃ γ : ℝ → M, γ 0 = x ∧ IsMIntegralCurve γ V) : Flow ℝ M where
   toFun t x := curveAt V hc x t
@@ -282,7 +281,6 @@ theorem distance_shell_and_exterior_homeomorph
   intro s hs
   exact ⟨hprod s hs (Ici s) (fun r hr => hs.trans hr),
     fun s' _ => hprod s hs (Icc s s') (fun r hr => hs.trans hr.1)⟩
-
 
 theorem distance_levels_homeomorphic_at_infinity
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)

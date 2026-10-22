@@ -1,13 +1,5 @@
 import DifferentialGeometry.Geometry.Curvature.Surface.FlatTorusTranslation
 
-/-!
-# Consumers of FT2
-
-* the shift-segment producer in the periodic-cover form (any onto smooth local diffeomorphism
-  `E → M` with lattice fibres, e.g. LFR22's flat covers), and the translation isometries;
-* the trivial quotient `ℂ → ℂ`: segments of the Euclidean plane are shifted by translations.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -26,7 +18,6 @@ attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddC
 
 variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)] [IsRiemannianManifold I M]
 
-/-- The τ-producer for a flat surface with a periodic cover with lattice fibres. -/
 theorem exists_isometryEquiv_shift_segment_of_periodic_cover (hE : Module.finrank ℝ E = 2)
     (k : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) (hn : (2 : ℕ∞ω) ≤ n)
     (hnorm : ∀ x (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (√(k.inner x w w)))
@@ -43,8 +34,6 @@ theorem exists_isometryEquiv_shift_segment_of_periodic_cover (hE : Module.finran
   exact DifferentialGeometry.Analysis.exists_isometryEquiv_shift_segment_of_quotient hΨs hinv
     hfibΨ hle hreal hs hγ
 
-/-- On a flat torus every translation of the developed plane descends to an isometry: there are
-isometries `τ` moving any point to any other point (homogeneity). -/
 theorem exists_isometryEquiv_apply_eq_of_flat_torus (hE : Module.finrank ℝ E = 2)
     (k : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) (hn : (2 : ℕ∞ω) ≤ n)
     (hnorm : ∀ x (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (√(k.inner x w w)))
@@ -65,8 +54,6 @@ end Bundle.ContMDiffRiemannianMetric
 
 namespace DifferentialGeometry.Analysis
 
-/-- The trivial quotient: a segment of the Euclidean plane is shifted along itself by a
-translation. -/
 theorem complex_exists_isometryEquiv_shift_segment {γ : ℝ → ℂ} {s : ℝ} (hs : 0 ≤ s)
     (hγ : ∀ t ∈ Set.Icc 0 (2 * s), ∀ t' ∈ Set.Icc 0 (2 * s), dist (γ t) (γ t') = |t - t'|) :
     ∃ τ : ℂ ≃ᵢ ℂ, τ (γ 0) = γ s ∧ τ (γ s) = γ (2 * s) :=

@@ -12,24 +12,6 @@ import DifferentialGeometry.Geometry.Measure.OpenSubtypeVolume
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.InteriorScaleMain
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.NoncollapseLocalization
 
-/-!
-# CH12-O10, Group V: canonical neighbourhoods are not almost Euclidean
-
-Input (V) of KL Sublemma 86.3 (frozen in DELIVERIES CH12-O10).  A point `x` with a spatial
-canonical neighbourhood witness (constants `C1 C2`, neck accuracy `eps < 1/100`, cap tubes carried
-by a neck chart, as supplied by `AnalyticSurgeryProfile.canonical`) has, within distance
-`L / √R(x)`, a ball of radius `ρ ≤ L / √R(x)` whose volume is `< ρ³`; here `L` depends only on
-`C1, C2`.  Since `(1 - ε) ω₃ ≥ 1` for `ε ≤ 3/4`, such a ball is not `(1 - ε)`-Euclidean.
-
-* `spatialNeck_ball_volume_lt_O10`: on an `eps`-neck centred at `p`, the ball of radius
-  `30 / √R(p)` has volume `< (30 / √R(p))³` (the normalised ball of radius 30 lies in the image of
-  `S² × [-60, 60]`, of volume `≤ (1 + eps)^{3/2} · 8π · 120`).
-* neck alternative: the neck at `x`; cap alternative: the tube neck chart centred at a tube point
-  `v` with `R(v) ≥ C2⁻¹ R(x)`; positive / round alternatives: the domain is the whole component,
-  so every ball about `x` lies in `B(x, 2C1/√R)`, whose volume is bounded by Bishop–Gromov with
-  `sec ≥ -C2 R(x)` from the curvature bound of the witness.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -38,12 +20,12 @@ open Set MeasureTheory
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Integral.Measure DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -60,7 +42,6 @@ private theorem cylinder_metric_zero_eq_round_O10 (C : CylinderReference) :
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
 
-/-- **V1.** Volume deficit on a neck: `vol B(p, 30/√R(p)) < (30/√R(p))³`. -/
 theorem spatialNeck_ball_volume_lt_O10 {g : SmoothRiemannianMetric I3 M} {eps : ℝ} {p : M}
     (nk : SpatialNeck g eps p) (heps : eps < 1 / 100) :
     ballVolume g p (30 / Real.sqrt (metricScalarAt g p)) <
@@ -75,7 +56,6 @@ theorem spatialNeck_ball_volume_lt_O10 {g : SmoothRiemannianMetric I3 M} {eps : 
   have hdimM : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
   have hscale := ballVolume_scaleMetric hdimM Q nk.Q_pos g p ρ
   rw [hsρ] at hscale
-  -- the normalised ball lies in the image of a compact slab
   have hepspos := nk.eps_pos
   have hinv : (100 : ℝ) < eps⁻¹ := by
     rw [lt_inv_comm₀ (by norm_num) hepspos]; linarith
@@ -136,7 +116,6 @@ theorem spatialNeck_ball_volume_lt_O10 {g : SmoothRiemannianMetric I3 M} {eps : 
   have htop : ENNReal.ofReal (Real.sqrt Q) ^ 3 ≠ ⊤ := ENNReal.pow_ne_top ENNReal.ofReal_ne_top
   exact (ENNReal.mul_lt_mul_iff_right h0 htop).1 hlt
 
-/-- Neck / cap case: a neck centred at a point `v` of the witness domain. -/
 private theorem neck_case_O10 {g : SmoothRiemannianMetric I3 M} {eps C1 C2 L : ℝ} {x v : M}
     (heps : eps < 1 / 100) (nk : SpatialNeck g eps v) (hR : 0 < metricScalarAt g x)
     (hC2 : 0 < C2) (hRv : C2⁻¹ * metricScalarAt g x ≤ metricScalarAt g v)
@@ -170,7 +149,6 @@ private theorem mem_ball_mono_O10 {g : SmoothRiemannianMetric I3 M} {x y : M} {r
     (hy : y ∈ riemannianBallOf g x r) (hrs : r ≤ s) : y ∈ riemannianBallOf g x s :=
   lt_of_lt_of_le hy (ENNReal.ofReal_le_ofReal hrs)
 
-/-- Local Bishop–Gromov upper bound without `ConnectedSpace`: pass to the component of `x`. -/
 theorem ballVolume_le_modelVolume_component_O10 (g : SmoothRiemannianMetric I3 M)
     (hg : RiemannianMetricComplete (I := I3) g) (x : M) {κ s : ℝ} (hκ : 0 ≤ κ) (hs : 0 < s)
     (hsec : ∀ q ∈ riemannianBallOf g x s, SectionalBoundedBelowAt g q (-κ)) :
@@ -207,7 +185,6 @@ theorem ballVolume_le_modelVolume_component_O10 (g : SmoothRiemannianMetric I3 M
   rw [← hvol, hballC]
   exact hBG
 
-/-- Positive / round case: the domain is the whole component. -/
 private theorem component_case_O10 {g : SmoothRiemannianMetric I3 M}
     (hg : RiemannianMetricComplete (I := I3) g) {eps C1 C2 L : ℝ} {x : M}
     (W : SpatialCanonicalWitness g eps C1 C2 x)
@@ -284,7 +261,6 @@ private theorem component_case_O10 {g : SmoothRiemannianMetric I3 M}
     _ < ENNReal.ofReal ((L / Real.sqrt R) ^ 3) :=
       (ENNReal.ofReal_lt_ofReal_iff (by positivity)).mpr hkey
 
-/-- **V.** Canonical-neighbourhood volume deficit (input (V) of KL Sublemma 86.3). -/
 theorem canonical_volume_deficit_O10 (C1 C2 : ℝ) :
     ∃ L : ℝ, 0 < L ∧
       ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
@@ -351,4 +327,4 @@ theorem canonical_volume_deficit_O10 (C1 C2 : ℝ) :
   | positive whole data sec => exact component_case_O10 hg W whole hC1 hC2 hL3
   | round whole data => exact component_case_O10 hg W whole hC1 hC2 hL3
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

@@ -7,11 +7,6 @@ import DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality.Var
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorMetric
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
 
-/-!
-The actual native interior angular field and its covariant derivative have radial pole pairings.
-Actual chart metric and derivative identities derive these from the genuine pole geodesic field.
--/
-
 set_option autoImplicit false
 
 noncomputable section

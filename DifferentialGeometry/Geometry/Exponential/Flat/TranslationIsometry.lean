@@ -4,18 +4,6 @@ import DifferentialGeometry.Topology.Manifold.Quotient
 import Mathlib.Analysis.Convex.Contractible
 import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 
-/-!
-# SF4(b): translations of a flat orientable surface
-
-For a complete flat orientable surface and `F = exp_p`:
-* `flat_expMapIntrinsic_eq_iff`: `F y = F z ↔ z - y ∈ Λ` for a discrete additive subgroup `Λ`
-  (the translation lattice), equivalently the fibre relation of `F` is translation invariant;
-* `flat_exists_translation_isometryEquiv`: every translation `w ↦ w + u` descends to an isometry
-  `τ` of `M` with `τ (F w) = F (w + u)`;
-* `flat_exists_isometryEquiv_shift_segment`: a metric segment `γ` of length `2s` is shifted by `s`
-  by such an isometry — the producer that W4-F7c's `false_of_translation_of_lt` consumes.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -40,8 +28,6 @@ variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [IsManifold I ∞ M]
   [SigmaCompactSpace M] [T2Space M] in
-/-- A `C¹` self-map whose differential preserves the extended norm does not increase the
-Riemannian distance. -/
 theorem riemannianEDist_comp_le_of_enorm_mfderiv_eq (f : M → M) (hf : ContMDiff I I 1 f)
     (hiso : ∀ (x : M) (v : TangentSpace I x), ‖mfderiv I I f x v‖ₑ = ‖v‖ₑ) (x y : M) :
     riemannianEDist I (f x) (f y) ≤ riemannianEDist I x y := by
@@ -64,8 +50,6 @@ theorem riemannianEDist_comp_le_of_enorm_mfderiv_eq (f : M → M) (hf : ContMDif
 variable [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
 
-/-- The fibre relation of a flat `exp_p` on an orientable surface: `exp_p y = exp_p z` iff the
-translation by `z - y` preserves `exp_p`. -/
 theorem flat_expMapIntrinsic_eq_iff_forall_add (hdim : Module.finrank ℝ E = 2) [ConnectedSpace M]
     (o : DifferentialGeometry.ManifoldOrientation I M 2)
     {g : SmoothRiemannianMetric I M} {hEnorm : IsMetricNorm (I := I) (M := M) g}
@@ -96,8 +80,6 @@ theorem flat_expMapIntrinsic_eq_iff_forall_add (hdim : Module.finrank ℝ E = 2)
     simp only [add_sub_cancel] at this
     exact this.symm
 
-/-- SF4(b) core: the fibre relation of a flat `exp_p` on an orientable surface is a discrete
-translation lattice. -/
 theorem flat_exists_translationLattice (hdim : Module.finrank ℝ E = 2) [ConnectedSpace M]
     (o : DifferentialGeometry.ManifoldOrientation I M 2)
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
@@ -142,8 +124,6 @@ theorem flat_exists_translationLattice (hdim : Module.finrank ℝ E = 2) [Connec
   · rintro rfl
     exact he0
 
-/-- SF4(b): on a complete flat orientable surface every translation of `T_pM` descends along
-`exp_p` to an isometry of `M`. -/
 theorem flat_exists_translation_isometryEquiv (hdim : Module.finrank ℝ E = 2) [ConnectedSpace M]
     (o : DifferentialGeometry.ManifoldOrientation I M 2)
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
@@ -159,7 +139,6 @@ theorem flat_exists_translation_isometryEquiv (hdim : Module.finrank ℝ E = 2) 
     (flat_expMapIntrinsic_isLocalIsometry_isCoveringMap (I := I) g hEnorm hR p).2.2.2
   have hrel : ∀ y z : E, F y = F z ↔ ∀ w : E, F (w + (z - y)) = F w := fun y z =>
     flat_expMapIntrinsic_eq_iff_forall_add (I := I) hdim o hR
-  -- the descended translation
   let τ : E → M → M := fun c q => F (surjInv hsurj q + c)
   have hτ : ∀ c w, τ c (F w) = F (w + c) := by
     intro c w

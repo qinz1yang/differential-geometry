@@ -3,21 +3,6 @@ import DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
 import DifferentialGeometry.Geometry.Metric.Path.Composition
 import DifferentialGeometry.Geometry.Comparison.Variation.Curve.PathLength
 
-/-!
-# Local isometries out of complete manifolds are coverings
-
-* `exists_isPathLiftOn_of_isCompact`: along a local homeomorphism into a Hausdorff space, a
-  path lifts from a point of the fibre over its start as soon as all partial lifts end in a
-  fixed compact set.
-* `isCoveringMap_of_isLocalIsometry`: a local isometry `f : N → M` from a complete
-  Riemannian manifold `N` onto a connected Riemannian manifold `M` is a surjective covering
-  map. Partial lifts of a smooth path are smooth and have the length of the path below them
-  (`pathELength_comp_eq_of_enorm_mfderiv_eq`), so they stay in a closed metric ball of `N`,
-  compact by Hopf–Rinow (`RiemannianMetricComplete.closedEBall_isCompact`). Smooth chart
-  segments then show that the range of `f` is closed, and the covering criterion
-  `isCoveringMap_of_forall_smooth_path_lift` concludes.
--/
-
 set_option autoImplicit false
 
 noncomputable section

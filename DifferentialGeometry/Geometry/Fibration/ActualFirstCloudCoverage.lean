@@ -5,39 +5,13 @@ import DifferentialGeometry.Geometry.Fibration.ActualInnerSections
 import DifferentialGeometry.Geometry.Fibration.ActualFirstGraphTagsScalar
 import DifferentialGeometry.Geometry.Fibration.ActualCircleGram
 
-/-!
-# TCP06: coverage of the actual first cloud and the rank at every preimage (kernels)
-
-Blueprint `master207B.tex`, TCP06 (`thm:fibration-actual-first-cloud`, B:5600–5670), proof.
-"At every preimage of a core point the full `i` marker forces membership in its original domain
-and the vector block gives `η_i(q) = η_i(p) = a`, with `|a| ≤ 7`. Thus (TG) holds at every such
-`q` with exactly the SAME `T_x`." and "For coverage use `R_i` units, `r̂ = r(x)/R_i` and
-`R = r̂/Γ`. Full markers give `3Σ/4 ≤ r̂ ≤ 5Σ/4`, hence `R < 1/100`. For any `z ∈ S̃₁` with
-`|z − x| ≤ r(x)/Γ`, FC03 at EVERY preimage `q` gives `|η_i(q) − a| ≤ 8R/(1 − R) < 1/10` ...
-every `u ∈ B̄(a, R)` has `|u| < 8`; LFR07's original proper trivial circle bundle over `B(0, 100)`
-supplies an actual point with `η_i = u` ...
-FC25 now gives both coverage directions with error `3q`, `q = 2e + CR²/2`."
-
-Here `F = cgpGlobalMap` (CGP01's `𝓔⁰`), `η_i = cgpCircleCoord` at a circle centre `i` (own tag `j`,
-`j.1 = i`), the model `Φ : ℝ² → H` is any map with own block `(a, 1)` (TCP05's).
-
-* `circle_coord_cover_KA8`: LFR07's section in physical units: every `‖u‖ < 9` is `η_i(q)` for a
-  point `q ∈ B(i, 200ρ(i))`.
-* `tcp06_localization_KA8` (FC03 on `F`), `tcp06_full_marker_KA8` (exact coordinate at every
-  preimage), `tcp06_own_coordinate_KA8` (the `1`-Lipschitz own coordinate),
-  `fderiv_left_inverse_KA8` (`P ∘ Φ = id ⇒ P ∘ DΦ = id`).
-* `tcp06_scaled_coverage_KA8` (FC25 in `R_i` units on closed balls), `tcp06_point_KA8` (the open
-  cloud test at radius `r(x)/Γ = Σρ(p)/Γ` and `dim im DΦ = 2`), `tcp06_rank_point_KA8` (the rank at
-  every preimage, from (TG), TCP01's Gram clause and `tcp06_rank_metric_KA8`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -50,15 +24,11 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-- The scalar action on a block `ℓ²(ℝ² × ℝ)` is continuous (given directly: the instance search
-for it times out). -/
 local instance instContinuousSMulPlaneBlock_KA8C : ContinuousSMul ℝ (WithLp 2 (ℝ² × ℝ)) :=
   IsBoundedSMul.continuousSMul
 
 section Generic
 
-/-- A continuous linear left inverse of a map is a left inverse of its derivative:
-`P ∘ Φ = id ⇒ P ∘ DΦ(a) = id`. -/
 theorem fderiv_left_inverse_KA8 {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup F] [NormedSpace ℝ F] (Φ : E → F) (Pc : F →L[ℝ] E)
     (hgraph : ∀ u, Pc (Φ u) = u) {a : E} (hΦ : DifferentiableAt ℝ Φ a) (z : E) :
@@ -71,9 +41,6 @@ theorem fderiv_left_inverse_KA8 {E F : Type*} [NormedAddCommGroup E] [NormedSpac
   have h4 := congrArg (fun M : E →L[ℝ] E => M z) h3
   simpa using h4
 
-/-- `tcp06_rank_metric_KA8` with a block-space target `H = BlockSpace (fun _ : κ => ℝ²)`, stated
-with the instances found on block spaces (the generic statement routes the normed structure
-through the inner product structure; matching the two is done once, here). -/
 theorem tcp06_rank_block_KA8 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X) (q : X) (c : ℝ)
     {κ : Type*} [Fintype κ] (f : X → ℝ²) (F : X → BlockSpace (fun _ : κ => ℝ²))
@@ -106,8 +73,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc : ℝ}
 
-/-- **LFR07's coverage in physical units**: every `‖u‖ < 9` is `η_i(q)` for a point `q` of the chart
-domain `B(i, 200ρ(i))` (the trivial circle bundle of the chart over `B(0, 9)`). -/
 theorem circle_coord_cover_KA8
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc) {i : X}
     (hi : i ∈ L.circle.centres) {u : ℝ²} (hu : ‖u‖ < 9) :
@@ -136,27 +101,21 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
 
-/-- The model metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricN_TCP06_KA8
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPackets`, as a named local instance. -/
 local instance instChartedN_TCP06_KA8
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricC_TCP06_KA8
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- **TCP06, localization (FC03 on `F`).** If `p ∈ B(i, 200ρ(i))` has `‖η_i(p)‖ ≤ 7` and
-`|F(q) − F(p)| ≤ Rρ(i)` with `0 ≤ R < 1/100`, then `q ∈ B(i, 200ρ(i))`, the circle cutoff of `i` is
-`1` at `q` (full marker), `‖η_i(q) − η_i(p)‖ < 1/10` and `‖η_i(q)‖ < 8`. -/
 theorem tcp06_localization_KA8
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     {i : X} (hi : i ∈ P.circle.centres) (j : P.circle.finite_centres.toFinset) (hji : j.1 = i)
@@ -214,9 +173,6 @@ theorem tcp06_localization_KA8
   exact circle_cutoff_eq_one_of_coord_le_GAF P.toLocalChartFamilyE.toLocalChartFamilyQ P.zero
     ⟨j, hjmem⟩ hdom hqη.le
 
-/-- **TCP06, the exact coordinate at every preimage.** If `p ∈ B(i, 200ρ(i))` has `‖η_i(p)‖ ≤ 8`,
-every `q` with `F(q) = F(p)` lies in `B(i, 200ρ(i))` and has `η_i(q) = η_i(p)` (the full marker and
-the vector block of the own tag). -/
 theorem tcp06_full_marker_KA8
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     {i : X} (hi : i ∈ P.circle.centres) (j : P.circle.finite_centres.toFinset) (hji : j.1 = i)
@@ -254,9 +210,6 @@ theorem tcp06_full_marker_KA8
   rw [mem_ball]
   linarith
 
-/-- **TCP06, the own coordinate.** The `1`-Lipschitz linear map `z ↦ (z_j).fst` (the vector part of
-the own block of `j`, `j.1 = i`) reads `a` off every block `(a, m)`, and reads `η_i(q)` off
-`ρ(i)⁻¹F(q)` on `{‖η_i‖ ≤ 8} ∩ B(i, 200ρ(i))`. -/
 theorem tcp06_own_coordinate_KA8
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     {i : X} (hi : i ∈ P.circle.centres) (j : P.circle.finite_centres.toFinset) (hji : j.1 = i) :
@@ -279,11 +232,6 @@ theorem tcp06_own_coordinate_KA8
   · rw [hPc, PiLp.smul_apply, (tg_own_tag_KA7 P hi j hji hq hq8).1]
     rfl
 
-/-- **TCP06, FC25 in `R_i` units** (`hausdorffDist_coordinate_graph_coverage_le` with
-`F' = ρ(i)⁻¹F`, `η = η_i`, `D = {B(i, 200ρ(i)), ‖η_i‖ ≤ 8}`, the model `Φ`, the own coordinate,
-`X = F'(Ã₁)`, centre `F'(p)`): for a core witness `p` (`‖η_i(p)‖ ≤ 7`) and `0 < R < 1/100`, the
-closed-ball Hausdorff distance between `F'(Ã₁)` and the tangent plane `F'(p) + im DΦ(η_i p)` is at
-most `3(2e + C_d R²/2)`. -/
 theorem tcp06_scaled_coverage_KA8
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     {i : X} (hi : i ∈ P.circle.centres) (j : P.circle.finite_centres.toFinset) (hji : j.1 = i)
@@ -376,8 +324,6 @@ theorem tcp06_scaled_coverage_KA8
   rw [hPx] at hk
   exact hk
 
-/-- **TCP06, the model reference**: a differentiable model `Φ` with own block `(a, 1)` at `j` has
-`|z| ≤ ‖DΦ(a) z‖` (its identity component, through the own coordinate). -/
 theorem tcp06_model_reference_KA8
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     {i : X} (hi : i ∈ P.circle.centres) (j : P.circle.finite_centres.toFinset) (hji : j.1 = i)
@@ -389,8 +335,6 @@ theorem tcp06_model_reference_KA8
   have h := hP (fderiv ℝ Φ a z)
   rwa [fderiv_left_inverse_KA8 Φ Pc hgraph (hΦ a) z] at h
 
-/-- **TCP06, TCP01's Gram margin in norm form**: at `q ∈ B(i, 200ρ(i))`, with `β₂ ≤ 10⁻⁷`, every
-unit `ξ ∈ ℝ²` is within `γ + β₂` of `dη_i(w)` for a unit `w` of `ρ(i)⁻²g`. -/
 theorem tcp06_gram_low_KA8
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hβ : β 2 ≤ 1 / 10000000) {i : X} (hi : i ∈ P.circle.centres) {q : X}
@@ -402,11 +346,6 @@ theorem tcp06_gram_low_KA8
   obtain ⟨w, hw, hlt⟩ := circleAdapted_gram_lower_KA2 P hβ hi hq ξ hξ
   exact ⟨w, hw, hlt.le⟩
 
-/-- **TCP06 at one core witness.** For a model `Φ` with own block `(a, 1)` at `j` (`j.1 = i`),
-`‖D²Φ‖ ≤ C_d`, (TG)'s value clause with error `e`, a core witness `p` (`‖η_i(p)‖ ≤ 7`) and (TP)
-(`0 < Σ < min(Γ/200, Γ³/(100C_d))`, `0 < e < ΓΣ/100`): the plane `im DΦ(η_i p)` has dimension
-two, and the open-ball cloud test at `x = F(p)` with FC04's exact radius `r(x) = Σx_ρ = Σρ(p)`
-holds: `hausdorffEDist (S̃₁ ∩ B(x, r/Γ)) ((x + im DΦ(η_i p)) ∩ B(x, r/Γ)) ≤ Γr`. -/
 theorem tcp06_point_KA8
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΛ200 : Λ * 200 ≤ 1 / 4)
@@ -480,12 +419,6 @@ theorem tcp06_point_KA8
       (fderiv ℝ Φ (cgpCircleCoord P.toLocalChartFamily i hi p))
       hRh0 ht0 ht1 (lt_of_le_of_lt hcovR hbud) (lt_of_le_of_lt hcovt hbudt) hslack hr hd
 
-/-- **TCP06, the rank at every preimage.** For a model `Φ` with own block `(a, 1)` at `j`,
-`‖DΦ‖ ≤ C` (`C = tcpGraphConst`), (TG)'s derivative clause with error `e < 1/100`, TCP01's Gram
-margin `γ + β₂ ≤ 1/10` (`β₂ ≤ 10⁻⁷`), a core witness `p` and ANY `q` with `F(q) = F(p)`: with
-`T_x = DΦ(η_i p)` and `P_q` the projection onto `im T_x` of `ρ(i)⁻¹dF_q`, `P_q` is onto, the normal
-error is at most `eν`, `‖P_q v‖ ≥ ν(v)/2` on the `g`-orthogonal complement of `ker P_q` and
-`‖P_q v‖ ≤ 3Cν(v)` (`ν = √(ρ(i)⁻²g)`). -/
 theorem tcp06_rank_point_KA8
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hβ : β 2 ≤ 1 / 10000000) (hγβ : γ + β 2 ≤ 1 / 10)

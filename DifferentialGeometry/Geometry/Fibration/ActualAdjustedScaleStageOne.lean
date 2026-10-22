@@ -2,34 +2,13 @@ import DifferentialGeometry.Geometry.Fibration.ActualAdjustedScaleBlendApplicati
 import DifferentialGeometry.Geometry.Fibration.ActualStageFirstTest
 import DifferentialGeometry.Geometry.Fibration.ActualStageMean
 
-/-!
-# EDP01, step: the stage-one scale `z_ρ = (P₁𝓔⁰)_ρ` from the stage nearest map with (SM)/(SW)
-
-Blueprint `master207B.tex`, EDP01 (B:6684–6735): "With `z_ρ = (P₁F)_ρ`, `‖DF‖ ≤ L₀` and (SC)
-therefore give `|z_ρ − ρ| ≤ 20ΛR_i ≤ (80/3)Λρ`, `‖Dz_ρ‖ ≤ 80N_b c_wL₀/(3Σ₁) Λ`", and the blend
-`s = (1 − χ)ρ + χz_ρ`. This file is a STEP of the row, not the row: it takes as INPUTS the stage-one
-nearest map `a` with the literal conclusions of `gaf01_row_nearest_mean_GAFS2` at stage `0`
-(differentiability and (SMV) with CFS12's `c_w`) and the first-cloud planes with the SCALE clause
-`plane x ≤ ker ℓ_s` (`ℓ_s = blockMarkerCLM cgpScaleTag`; "every first-cloud plane has zero scale
-component", from TCP05's models — this clause is not yet a conclusion of the stage-0 test).
-
-* `edp01_stage_one_zrho_step_GAFS2`: on `tsupport χ` (`χ = ψ₁ ∘ 𝓔⁰`), `z_ρ = ℓ_s ∘ a ∘ 𝓔⁰` is
-  differentiable with `|z_ρ − ρ| ≤ (80/3)Λρ` and `|dz_ρ(v)| ≤ (80c_wL₀/(3Σ))Λ|v|_g` (CFS31's support
-  index `i` with `|η_i| ≤ 13/2`, (SC) for every contributing centre via
-  `edp01_contributor_scale_GAFS`, (SMV) with `R₀ = R_i`, `β = 10ΛR_i`, chain rule with
-  `‖D𝓔⁰‖ ≤ L₀`). `N_b` is absorbed into `c_w` (the tree's CFS12 bound is for `Σ_y ‖Dw_y‖`).
-* `edp01_value_arith_GAFS2`, `edp01_deriv_arith_GAFS2`: the real arithmetic of the two estimates.
-The blend `s` and (SD): `edp01_stage_one_blend_step_GAFS2`
-(`ActualAdjustedScaleStageOneApplications`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -48,26 +27,21 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
 
-/-- The model metrics of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instMetricNC14SO_GAFS2
     (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instChartedNC14SO_GAFS2
     (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instMetricCC14SO_GAFS2
     (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- EDP01's value arithmetic: `|z − R| ≤ 10ΛR` and `|ρ − R| ≤ 10ΛR` with `10Λ ≤ 1/4` give
-`|z − ρ| ≤ (80/3)Λρ`. -/
 theorem edp01_value_arith_GAFS2 {z ρp ρj Λ : ℝ} (hv : |z - ρj| ≤ 10 * Λ * ρj)
     (hp : |ρp - ρj| ≤ 10 * Λ * ρj) (hΛ : 0 ≤ Λ) (hΛ10 : 10 * Λ ≤ 1 / 4) (hρj : 0 < ρj) :
     |z - ρp| ≤ 80 / 3 * Λ * ρp := by
@@ -83,8 +57,6 @@ theorem edp01_value_arith_GAFS2 {z ρp ρj Λ : ℝ} (hv : |z - ρj| ≤ 10 * Λ
         linarith
     _ = 80 / 3 * Λ * ρp := by ring
 
-/-- EDP01's derivative arithmetic: `A ≤ 2c_w(10ΛR)/(Σρ)`, `w ≤ L₀t`, `R ≤ (4/3)ρ` give
-`A w ≤ (80c_wL₀/(3Σ))Λt`. -/
 theorem edp01_deriv_arith_GAFS2 {A w cw Λ ρj ρp sg L t : ℝ}
     (hA : A ≤ 2 * cw * (10 * Λ * ρj) / (sg * ρp)) (hA0 : 0 ≤ A) (hw : w ≤ L * t) (hw0 : 0 ≤ w)
     (hcw : 0 ≤ cw) (hΛ : 0 ≤ Λ) (hsg : 0 < sg) (hρp : 0 < ρp) (hL : 0 ≤ L) (ht : 0 ≤ t)
@@ -105,11 +77,6 @@ theorem edp01_deriv_arith_GAFS2 {A w cw Λ ρj ρp sg L t : ℝ}
     ring
   linarith
 
-/-- **EDP01, step: the estimates for `z_ρ = (P₁𝓔⁰)_ρ`.** For the stage-one nearest map `a` with
-(at stage `0`, selection `sel`, `r = Σρ ∘ sel`, accuracy `ε_c`, `Σ ≤ ε_c/10000`) differentiability
-and (SMV) with `c_w ≥ 0` on every `B(x, r_x)`, and first-cloud planes with the scale clause: at
-every point of `tsupport χ`, `z_ρ = ℓ_s ∘ a ∘ 𝓔⁰` is differentiable,
-`|z_ρ − ρ| ≤ (80/3)Λρ` and `|dz_ρ(v)| ≤ (80c_wL₀/(3Σ))Λ|v|_g`. -/
 theorem edp01_stage_one_zrho_step_GAFS2
     (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz)

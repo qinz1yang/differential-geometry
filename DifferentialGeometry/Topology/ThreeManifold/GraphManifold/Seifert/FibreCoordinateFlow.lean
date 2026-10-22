@@ -3,42 +3,16 @@ import DifferentialGeometry.Topology.Ehresmann.ProperSubmersion
 import DifferentialGeometry.Topology.Diffeomorph.Flow
 import DifferentialGeometry.Topology.Manifold.InteriorAtlas
 
-/-!
-# Lifted collar flows and test instances of the fibre-coordinate gluing
-
-Chapter 6, lane MD4 (second file; `SF/FibreCoordinate.lean` is frozen).
-
-`CircleFibration.exists_liftFlow` builds a `LiftedBicollar F c` for every bicollar `c` with
-`S¹ × [-R, R]` in its source (width `R / 8`, reach `R`). The base field is `(0, bump(s))` on
-`S¹ × ℝ` (`collarField`), supported in `|s| ≤ R / 2`; its flow (`collarFlowZ`) is the
-translation `(θ, s) ↦ (θ, s + t)` while `|s|, |s + t| < R / 8` (`collarFlowZ_apply`, uniqueness of
-integral curves). The total space over `c.target` consists of interior points
-(`isInteriorPoint_of_mem_target`, `FibreCoordinate.isInteriorPoint`), so it is a boundaryless
-manifold for the interior atlas (`CollarTotal`, `collarTotalEquiv`). There `c.symm ∘ π` is a
-submersion (`surjective_mfderiv_collarMap`, from `CircleFibration.surjective_mfderiv_projection`),
-the field lifts with compact support (`exists_smoothDerivativeLift_of_surjective`,
-`isCompact_collarMap_preimage`), the lifted and base flows are related
-(`compactSupportFlowDiffeomorph_map_of_mfderiv_eq`), and the lifted flow, extended by the identity
-outside `π⁻¹ (c.target)` (`collarLift`), is jointly smooth (`contMDiff_collarLift`), a group in
-the time (`collarLift_zero`, `collarLift_add`), covers the base flow (`projection_collarLift`) and
-is the identity off `π⁻¹ (c (S¹ × [-R, R]))`. The two compactly supported flows of the tree agree
-by definition (`compactSupportFlowDiffeomorph_eq_compactSupportFlow`, `rfl`).
-
-Test instances of `FibreCoordinate.glue`: one simply connected overlap
-(`glue_of_isSimplyConnected`) and two trivialisation charts of `F` made positive
-(`exists_glue_trivializationCharts`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 open Set
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 variable {C : CompactCarrier.{u}} {U : TopologicalSpace.Opens C.Carrier}
 
@@ -109,7 +83,6 @@ theorem CircleFibration.surjective_mfderiv_projection (F : CircleFibration C U) 
   rw [hcomp, hv', h3] at h2
   rw [← h1]
   exact h2
-
 
 variable {F : CircleFibration C U}
   {c : PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (SurfaceModel.model F.base.kind)
@@ -684,4 +657,4 @@ theorem FibreCoordinate.exists_glue_trivializationCharts
 
 end GlueInstances
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

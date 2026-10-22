@@ -8,7 +8,7 @@ open Set Manifold TopologicalSpace DifferentialGeometry
 open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric
 open scoped Manifold ContDiff ENNReal BigOperators
-namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.StandardCap
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 private local instance (U : Opens E3) : SigmaCompactSpace U :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
@@ -121,4 +121,4 @@ theorem exists_uniform_curvature_derivative_bound_of_standard_metric_close_on_op
   rw [curvCovDeriv_normSq_eq]
   exact (Real.sqrt_le_iff.mp hjet).2
 
-end DifferentialGeometry.PDE.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.StandardCap

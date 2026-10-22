@@ -1,18 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroDomainDefinerSmoothBGR
 
-/-!
-# BCG07 F3, step Z4 (part 3): regularity of the linearized definer at the zero face
-(lane S-BCG-ROWS)
-
-On `C : BoundaryGaf02ChainE DP …`: near ZSP02's face `H_k − 2/5 = (v_k/R_k)(u_k/v_k − 2/5)` on `W°`
-(`zspDefiner_sub_eq_ZSP35_BGR`) and the retained ratio `u_k/v_k − 2/5` is regular on the face
-(`zeroRatio_regular_BGR`, G21). Product rule at a zero of the ratio:
-
-* `mfderiv_zspDefiner_ne_zero_BGR`: `d(H_k − 2/5) ≠ 0` on ZSP02's face set (in `W°`);
-* `zeroDefinerW_regular_BGR`: the linearized definer of `W` has nonzero differential at each of
-  its zeros (G16: `{F = 0}` is the actual face `= val '' (ZSP02 face)`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -20,8 +7,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -47,8 +34,6 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
 
-/-- **Product rule at a simple zero of a factor** (generic): if `F = r · a` near `y`, `r y = 0`,
-`a y ≠ 0` and `dr(y) ≠ 0`, then `dF(y) ≠ 0`. -/
 theorem mfderiv_eventually_mul_ne_zero_BGR {M : Type*} [TopologicalSpace M] [ChartedSpace E3 M]
     {F r a : M → ℝ} {y : M} (hev : F =ᶠ[𝓝 y] fun z => r z * a z)
     (hr : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) r y) (ha : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) a y)
@@ -74,9 +59,6 @@ private theorem mfderiv_eventually_ratio_mul_ne_zero_BGR {M : Type*}
   exact mfderiv_eventually_mul_ne_zero_BGR hev hrd hbd hr0
     (mul_pos (inv_pos.mpr hR) hvpos).ne' hreg
 
-/-- **Scalar transfer on the thin band**: with `δ₀ < 1/1000` the marker bound
-`(1 - δ₀)R < m` implies `99/100 · R < m` (the arithmetic used to pass from the band
-marker to the `.99` bound of ZSP02's face set). -/
 private theorem marker_band_lt_BGR {d R m : ℝ} (hδ : d < 1 / 1000) (hR : 0 < R)
     (hb : (1 - d) * R < m) : 99 / 100 * R < m := by
   have h1 : (99 / 100 : ℝ) < 1 - d := by linarith only [hδ]
@@ -87,14 +69,11 @@ namespace BoundaryGaf02ChainE
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
 include C in
-/-- `0 ≤ 200 c₂ / T` on the enhanced chain. -/
 theorem delta_zero_nonneg_E_BGR : 0 ≤ 200 * c 2 / T := by
   have hc := C.toChain.c_two_pos_BCG6K
   have hT := C.T_ge_one_BGR
   exact div_nonneg (mul_nonneg (by norm_num) hc.le) (by linarith only [hT])
 
-/-- **The adjusted zero marker is positive on the thin band** `.39 < η_k < .41` (band `3/10 ..
-4/5` of (ZE) and `δ₀ < 1/1000`). -/
 theorem zeroMarker_pos_band_BGR (k : S.ZeroIdx_BAUGC) :
     letI := inducedMetricSpace S.completion.metric
     letI := S.completion.complete
@@ -129,8 +108,6 @@ theorem zeroMarker_pos_band_BGR (k : S.ZeroIdx_BAUGC) :
   have hlow : (1 - 200 * c 2 / T) * (S.family.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius < fz.snd := by
     linarith only [hlt]
   exact marker_band_lt_BGR C.delta_zero_lt_E_BGR hR hlow
-/-- **Eventual factorization**: near a point of the thin band,
-`H_k − 2/5 = (u_k/v_k − 2/5) · (R_k⁻¹ v_k)`. -/
 theorem zspDefiner_sub_eventually_BGR (k : S.ZeroIdx_BAUGC) :
     letI := inducedMetricSpace S.completion.metric
     letI := S.completion.complete
@@ -159,7 +136,6 @@ theorem zspDefiner_sub_eventually_BGR (k : S.ZeroIdx_BAUGC) :
   rw [zspDefiner_sub_eq_ZSP35_BGR S.family.toLocalPacketsOnB S.family.zero k
     C.toChain.zeroBindMap_BGR hz.1 hz.2 (by linarith only [hvz, hR])]
   ring
-/-- The coordinate `u_k` and the marker `v_k` of `f = pr_int ∘ C.E ∘ val` are smooth on `W°`. -/
 theorem contMDiff_zeroCoord_marker_E_BGR (k : S.ZeroIdx_BAUGC) :
     ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞
       (fun z => ((C.toChain.zeroBindMap_BGR z (.inr (.inr (.inr (.inl k))))).fst : ℝ²) 0) ∧
@@ -172,9 +148,6 @@ theorem contMDiff_zeroCoord_marker_E_BGR (k : S.ZeroIdx_BAUGC) :
     (blockMarkerCLM (V := fun _ : S.IntTag_BAUGA => ℝ²)
       (.inr (.inr (.inr (.inl k))))).contDiff.comp_contMDiff hsm⟩
 
-/-- **`H_k − 2/5` has nonzero differential on ZSP02's face set** (on `W°`): near the face
-`H_k − .4 = (u_k/v_k − .4)·(v_k/R_k)` (`zspDefiner_sub_eq_ZSP35_BGR` on the thin band) and the
-ratio is regular there (`zeroRatio_regular_BGR`). -/
 theorem mfderiv_zspDefiner_ne_zero_BGR (hεr : εr < 1 / 2) (k : S.ZeroIdx_BAUGC) :
     letI := inducedMetricSpace S.completion.metric
     letI := S.completion.complete
@@ -203,8 +176,6 @@ theorem mfderiv_zspDefiner_ne_zero_BGR (hεr : εr < 1 / 2) (k : S.ZeroIdx_BAUGC
   exact mfderiv_eventually_ratio_mul_ne_zero_BGR
     (C.zspDefiner_sub_eventually_BGR k y (by linarith only [hyη.1]) (by linarith only [hyη.2]))
     hvd hR hvpos hy.2 (C.zeroRatio_regular_BGR hεr k y hy)
-/-- **Chain-rule form of the regularity step**: if `H = F ∘ φ` on the nose and `dH(y) ≠ 0`,
-then a vanishing `dF(φ y)` is impossible. -/
 private theorem mfderiv_comp_ne_zero_of_eq_comp_BGR {F : W.Carrier → ℝ}
     {H : W.pieceInterior ⊤ → ℝ} {φ : W.pieceInterior ⊤ → W.Carrier} {y : W.pieceInterior ⊤}
     (hfun : H = F ∘ φ) (hF : MDifferentiableAt W.model 𝓘(ℝ, ℝ) F (φ y))
@@ -215,9 +186,6 @@ private theorem mfderiv_comp_ne_zero_of_eq_comp_BGR {F : W.Carrier → ℝ}
   rw [hfun, mfderiv_comp y hF hφ, hd] at hne
   exact hne (ContinuousLinearMap.ext fun v => rfl)
 
-/-- **The linearized definer of `W` is regular at its zeros**: `{F = 0}` is the actual face
-`= val '' (ZSP02 face)` (G16), `F ∘ val = H_k − 2/5` on `W°` and the inclusion `val` is
-differentiable, so a vanishing `dF` at `val y` would kill `d(H_k − 2/5)(y)`. -/
 theorem zeroDefinerW_regular_BGR (hεr : εr < 1 / 2) (k : S.ZeroIdx_BAUGC) :
     ∀ p, C.toChain.zeroDefinerW_BGR k p = 0 →
       mfderiv W.model 𝓘(ℝ, ℝ) (C.toChain.zeroDefinerW_BGR k) p ≠ 0 := by

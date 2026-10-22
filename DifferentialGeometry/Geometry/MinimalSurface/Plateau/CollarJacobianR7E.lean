@@ -1,21 +1,5 @@
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CollarFlowR7E
 
-/-!
-# O-MY-R7E G3-c：level projection 的 Jacobian 估计 `‖dR‖ ≤ 1`
-
-R-MY3 确认的核心估计。`R(z) = D (ρ z − c) z`（`D` 为 level field `X` 的 flow），`τ = ρ y − c ≥ 0`：
-
-1. `dR ξ = dρ(ξ) X(R y) + dD_τ ξ`（`mfderiv_collarFlow_joint_R7E`）；
-2. `ξ_T := ξ + dρ(ξ) X(y) ∈ ker dρ`（`dρ(X) = −1`），flow 不变量 `dD_τ X(y) = X(D_τ y)`
-   ⇒ `dR ξ = dD_τ ξ_T`；
-   特别地 `dR(X) = 0`；
-3. `J_s = dD_s ξ_T` 始终在 `ker dρ` 里（`ρ ∘ D_s = ρ − s` 在 `y` 附近），
-   `d/ds |J_s|² = L_X G(J_s, J_s) ≤ 0`（`hlie`；具体场里是 `−2 Hess ρ(J, J)/|∇ρ|²`）⇒ `|dD_τ ξ_T| ≤ |ξ_T|`；
-4. 正交分解 `ξ = ξ_T − dρ(ξ) X`，`G(X, ξ_T) = 0` ⇒ `|ξ_T| ≤ |ξ|`。
-
-结论 `|dR ξ|_G ≤ |ξ|_G`（`collarProjection_mfderiv_le_R7E`），从而 `‖Λ² dR‖ ≤ 1`。
--/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -39,7 +23,6 @@ variable (X : Cₛ^∞⟮𝓘(ℝ, E); E, (TangentSpace 𝓘(ℝ, E) : N → Typ
   (hβeq : ∀ r, a ≤ r → r ≤ b → β r = 1)
 
 include hρ hdρ hβ0 hβ1 hβeq in
-/-- `ρ ∘ D_s = ρ − s` 在 `y` 的邻域上（`a < c ≤ ρ y < b`，`0 ≤ s ≤ ρ y − c`）。 -/
 theorem rho_collarFlow_eventuallyEq_R7E {c : ℝ} (hac : a < c) {y : N} (hyb : ρ y < b)
     {s : ℝ} (hs0 : 0 ≤ s) (hs : s ≤ ρ y - c) :
     (fun z => ρ (collarFlow_R7E X hXc s z)) =ᶠ[𝓝 y] fun z => ρ z - s := by
@@ -51,7 +34,6 @@ theorem rho_collarFlow_eventuallyEq_R7E {c : ℝ} (hac : a < c) {y : N} (hyb : �
   exact rho_collarFlow_R7E X hXc hρ hdρ hβ0 hβ1 hβeq hz.2.le hs0 (by linarith [hz.1])
 
 include hρ hdρ hβ0 hβ1 hβeq in
-/-- `dD_s` 保持 `ker dρ`。 -/
 theorem mfderiv_rho_collarFlow_R7E {c : ℝ} (hac : a < c) {y : N} (hyb : ρ y < b)
     {s : ℝ} (hs0 : 0 ≤ s) (hs : s ≤ ρ y - c) (w : TangentSpace 𝓘(ℝ, E) y) :
     mfderiv 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ρ (collarFlow_R7E X hXc s y)
@@ -73,14 +55,12 @@ theorem mfderiv_rho_collarFlow_R7E {c : ℝ} (hac : a < c) {y : N} (hyb : ρ y <
   exact h
 
 include hρ hdρ hβ0 hβ1 hβeq in
-/-- **Jacobian 估计**（R-MY3）：`a < c ≤ ρ y < b`、`[c, ρ y]` 层上 `L_X G ≤ 0` on `ker dρ`、
-`X ⊥ ker dρ` ⇒ `|dR ξ|² ≤ |ξ|²`，`R z = D (ρ z − c) z`。 -/
 theorem collarProjection_mfderiv_le_R7E
     (hperp : ∀ y (w : TangentSpace 𝓘(ℝ, E) y), mfderiv 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ρ y w = 0 →
       G.inner y (X y) w = 0)
     {c : ℝ} (hac : a < c) {y : N} (hcy : c ≤ ρ y) (hyb : ρ y < b)
     (hlie : ∀ x, c ≤ ρ x → ρ x ≤ ρ y → ∀ w : TangentSpace 𝓘(ℝ, E) x,
-      mfderiv 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ρ x w = 0 → PDE.DeTurck.lieDerivMetric G X x w w ≤ 0)
+      mfderiv 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ρ x w = 0 → RicciFlow.DeTurck.lieDerivMetric G X x w w ≤ 0)
     (ξ : TangentSpace 𝓘(ℝ, E) y) :
     G.inner (collarFlow_R7E X hXc (ρ y - c) y)
         (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (fun z => collarFlow_R7E X hXc (ρ z - c) z) y ξ)

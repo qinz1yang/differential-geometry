@@ -309,7 +309,6 @@ theorem sum_sq_le_sq_sum_of_nonneg
         Finset.sum_nonneg fun i _ => hu i
       nlinarith [ih, hu n, sq_nonneg (u n)]
 
-
 theorem prod_le_pow_card_mul_pow_of_sum_le {ι : Type*} (s : Finset ι) (d : ι → ℕ)
     (f : ι → ℝ) {D ρ : ℝ} {w : ℕ} (hD : 0 ≤ D) (hρ : 1 ≤ ρ)
     (hf : ∀ i ∈ s, 0 ≤ f i) (hb : ∀ i ∈ s, f i ≤ D * ρ ^ d i)

@@ -1,26 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLandingExitsLND
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryDecompositionV2bOBD
 
-/-!
-# The boundary landing exits on the v2b decomposition (lane O-BD2)
-
-Lane O-BD2 (successor of O-BD1, suffix `_OBD`), group G3a. The exits records of S-LANDING G3b
-(`BoundaryLandingExitsLND`) restated VERBATIM on `dec : BoundaryActualDecompositionV2b C` (the named
-revision for text v3.2: the decomposition lives on the whole-fibre layer v2b, lead 21:2x). No field
-uses the buffer of the whole-fibre layer, so the text is token for token that of the v2 records:
-
-* `BoundaryZeroCuspExit74b C dec`: tori `Et` with the packet's labels, the zero domains linked to
-  `C.actualZeroDomain_BIFc` and `dec.zero.defFn`, the cusp cores linked to the cores, fronts and
-  `u_b − 40 v_b`;
-* `BoundaryStageGeometry74b zc`: the three stages over `W`, embedded in the ambient base by `ι_j`
-  (`StageIdentSrc_LND74` with the sources of `dec.bases`), height, level, the cut choice
-  identified with `dec.slim`;
-* `BoundaryLandingExits74b C dec`: those and the cut-dependent facts in the assembler's vocabulary;
-  `BoundaryLandingExits74b.geometry` the cut geometry `H`.
-
-The stage geometry `A` is S-LANDING's `assembleBoundaryStages74` (it does not depend on `dec`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -28,10 +8,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Analysis DifferentialGeometry.Topology GC.GraphManifold
-  GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -57,10 +37,6 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
     θ W g δn n B oM} {Φ : BoundaryInteriorSlots_BIF S} {D : BoundaryAugmentedData S Φ}
   {Kj : ℕ} {Ξ Sg eg c cw : Fin 3 → ℝ} {bcut bder κ : ℝ}
 
-/-- **The tori, the zero rows and the cusp rows of the boundary landing**: the boundary tori `Et`
-numbered by the packet's cusp components, the zero domains linked to the chain's actual zero
-domains and the decomposition's global defining functions, the cusp cores linked to the chain's
-cusp cores, fronts and `cuspFn = u_b − 40 v_b`. -/
 structure BoundaryZeroCuspExit74b (C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ)
     (dec : BoundaryActualDecompositionV2b C) where
   Et : BoundaryTori W S.packet.cusp.count
@@ -75,8 +51,6 @@ structure BoundaryZeroCuspExit74b (C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcu
     ∀ x ∈ cusp.near i,
       cusp.cuspFn i x = chainBoundaryU_BCG6K C.E i x - 40 * chainBoundaryV_BCG6K C.E i x
 
-/-- **`BoundaryStageGeometry74b C dec zc`**: the three stages of `A` over `W` identified with the
-decomposition's stage maps and sources, and the abstract cut choice identified with `dec.slim`. -/
 structure BoundaryStageGeometry74b {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ}
     {dec : BoundaryActualDecompositionV2b C} (zc : BoundaryZeroCuspExit74b C dec) where
   slim : SlimStage74 W
@@ -101,15 +75,11 @@ structure BoundaryStageGeometry74b {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bc
   edgePiece_eq : dec.slim.edgePiece = dec.bases.edgeParent ∩ C.stageMap 1 ⁻¹' (ιedge '' cut.C₂) ∩
     {p | C.heightRatio p ≤ 4 * Δ}
 
-/-- The stage geometry of the exits (`A` of the abstract assembler). -/
 abbrev BoundaryStageGeometry74b.stageGeometry {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ}
     {dec : BoundaryActualDecompositionV2b C} {zc : BoundaryZeroCuspExit74b C dec}
     (P : BoundaryStageGeometry74b zc) : SmoothStageGeometry74 W zc.Et :=
   assembleBoundaryStages74 zc.zero zc.cusp P.slim P.edge P.circle
 
-/-- **`BoundaryLandingExits74b C dec`**: the zero / cusp rows, the stages, and the cut-dependent
-facts of the boundary rows (slim pieces, edge facts and components, circle facts, FDC04 cover,
-faces, rims, corners), in the assembler's vocabulary. -/
 structure BoundaryLandingExits74b (C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ)
     (dec : BoundaryActualDecompositionV2b C) where
   zc : BoundaryZeroCuspExit74b C dec
@@ -125,7 +95,6 @@ structure BoundaryLandingExits74b (C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcu
     ⟨slim, edgeFacts, circleFacts, edgeModels⟩
   corners : CornerCutFacts74 faces rims
 
-/-- The cut geometry `H` of the boundary exits. -/
 def BoundaryLandingExits74b.geometry {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ}
     {dec : BoundaryActualDecompositionV2b C} (X : BoundaryLandingExits74b C dec) :
     StageCutGeometry74 X.stages.stageGeometry X.stages.cut where

@@ -12,7 +12,7 @@ open Set Filter MeasureTheory
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 variable {E H M : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -245,7 +245,6 @@ theorem exists_lRegularizedMinC1_free_endpoint_of_compact_action_sublevel [Topol
       (G := fun t y => DifferentialGeometry.Tensor.Coordinates.scalarOnE (I := I) p (S.scalar t) y)
       isOpen_interior (m := 0) (by simp)).continuousOn
 
-
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem exists_lRegularizedMinC1_of_compact_action_sublevel [TopologicalSpace.MetrizableSpace M]
@@ -273,7 +272,7 @@ theorem exists_lRegularizedMinC1_of_compact_action_sublevel [TopologicalSpace.Me
       (G := fun t y => DifferentialGeometry.Tensor.Coordinates.scalarOnE (I := I) p (S.scalar t) y)
       isOpen_interior (m := 0) (by simp)).continuousOn
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end
 
@@ -282,7 +281,7 @@ open Set MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 variable {E H M : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -326,8 +325,7 @@ theorem exists_lRegularizedMinC1_of_action_lt_frontier_barrier
   exact exists_lRegularizedMinC1_of_compact_action_sublevel (I := I) (M := M)
     S hS T hab hreg x y α₀ hα₀ hstart hend K hK hconf
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
-
+end DifferentialGeometry.RicciFlow.Perelman
 
 end
 
@@ -336,7 +334,7 @@ open Set MeasureTheory
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric
 open scoped Manifold ContDiff ENNReal Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 variable {E H M : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -375,4 +373,4 @@ theorem exists_compact_ball_lRegularizedMinC1_of_action_lt
   intro z hz
   rw [riemannianEDistOf_eq_of_mem_frontier_riemannianClosedBallOf g x hz]
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

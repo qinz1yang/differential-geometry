@@ -1,33 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.SimultaneousEdgeCollars
 import DifferentialGeometry.Geometry.Collapse.RankOneValueCoordinatesApplications
 
-/-!
-# The edge bracket of LPA04/LPA06 with an ACTUAL edge coordinate at every centre
-
-Blueprint `master207A.tex`, LPA04 (A:30447–30546; "every strong edge point has LFR28's disk packet
-and LFR38's full collar", step 5: "choose the strong SPLITTING quality `b = β_E` small enough for
-LFR29.1, LFR19, LFR28 and LFR38") and LPA06 (A:30586–30616: the finite strong-edge family with its
-domains, cutoff plateaus and one shared smoothing).
-
-`SimultaneousEdgeCollars` gives, on LPA04's tail, the disk domain, cutoff plateau and full LFR38
-collar for EVERY LFR19-type tangential coordinate `f` at a strong-edge centre. Here the coordinate
-itself is produced:
-
-* `exists_edge_coordinate_at_centre`: LFR19 with LFR36's parameters (`exists_edge_tangential_coordinate`)
-  in the standing convention, in the normalization `(ρ(p)⁻¹ d, ρ(p)⁻² g)` of a closed manifold with
-  an aligned metric; the lower curvature bound `-(b/ρ(p))²` on `B(p, b⁻¹ρ(p))` is the input.
-* `eventually_simultaneous_local_cover_with_edge_coordinates`: the statement of
-  `eventually_simultaneous_local_cover_with_edge_collars` with `0 < σc < 1`, one more threshold
-  `b₁ = b₁(Δ, μ, σc)` on the strong quality (chosen with LFR44's `a₀`, before `b`), and at every
-  strong-edge centre an actual `f` (smooth on an open set containing `B̄(p, 100Δ)`, `f(p) = 0`,
-  `(1+σc)`-Lipschitz, value error `< μΔ`, derivative test `< σc`) next to the `∀ f` clause.
-  The curvature at the centres is LPA01's all-radius clause at the radius `b⁻¹ρ`, on the SAME tail.
-
-The proper smooth disk BUNDLES of LFR28 (I6 model fibre, I7 endpoint model + LFR14 merge), the slim
-packets (LFR20 items 2–4) and the zero witnesses (LPA02) are not supplied; see
-`build-logs/resume/state-F8-LPA2.md`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -38,7 +11,7 @@ open DifferentialGeometry.Topology.Ehresmann
 open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
-open GC.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
+open DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Topology
@@ -58,7 +31,6 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-/-- **An actual LFR19 edge coordinate at a centre, in the standing convention.** -/
 theorem exists_edge_coordinate_at_centre {Δ μ σ : ℝ} (hΔ : 1 ≤ Δ) (hμ : 0 < μ) (hσ : 0 < σ)
     (hσone : σ < 1) :
     ∃ b₁ : ℝ, 0 < b₁ ∧ ∀ b : ℝ, 0 < b → b < b₁ →
@@ -99,9 +71,6 @@ theorem exists_edge_coordinate_at_centre {Δ μ σ : ℝ} (hΔ : 1 ≤ Δ) (hμ 
   let kR : CompleteSpace M := (m.rescale_completeSpace_iff R⁻¹ (inv_pos.mpr hR)).mpr hMc
   exact h b hb hbb E H I M gR hnR Y p q Fp hsecR
 
-
-/-- **The edge bracket on LPA04's tail with an actual coordinate at every centre.** See the module
-docstring. -/
 theorem eventually_simultaneous_local_cover_with_edge_coordinates (hdim : Module.finrank ℝ E = 3) :
     ∃ a₂ : ℝ, 0 < a₂ ∧ ∀ γ : ℝ, 0 < γ → γ < 1 / 10 → ∃ β₀ : ℝ, 0 < β₀ ∧ β₀ ≤ a₂ ∧
       ∀ βc γc : ℝ, 0 < βc → βc < γc / 1000 → 0 < γc → γc < 1 / 100 →

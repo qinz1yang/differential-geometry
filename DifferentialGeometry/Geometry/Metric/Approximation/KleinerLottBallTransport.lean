@@ -2,26 +2,13 @@ import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximati
 import DifferentialGeometry.Geometry.Metric.Approximation.PrescribedProductCoordinates
 import DifferentialGeometry.Geometry.Metric.Approximation.Bilipschitz
 
-/-!
-# Transport of a Kleiner–Lott approximation along a ball isometry (lane BCG-1)
-
-A Kleiner–Lott `δ`-approximation of `(X, p)` only sees the ball `B(p, δ⁻¹)`. If `φ : X' → X` maps
-`p'` to `p`, preserves distances on `B(p', δ⁻¹)` and its image of that ball contains `B(p, δ⁻¹)`,
-then `f ∘ φ` is a Kleiner–Lott `δ`-approximation of `(X', p')` with the same model point.
-
-* `KleinerLottApprox.transportBall_BCG1`, `KleinerLottApprox.transportBall_toFun_BCG1`.
-* `PointedBallApprox.exists_kleinerLott_with_first_coordinate_BCG1`: a bi-Lipschitz product map
-  `x ↦ (Φ x, φT (τ x))` into `ℝ ×₂ Y` with coverage gives a Kleiner–Lott approximation whose
-  first coordinate is EXACTLY `Φ` (the coordinate form of the rank-one splitting kernel).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Metric Function
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 universe u u' v
 
@@ -30,7 +17,6 @@ namespace KleinerLottApprox
 variable {X' : Type u'} {X : Type u} {Y : Type v} [MetricSpace X'] [MetricSpace X] [MetricSpace Y]
   {p : X} {q : Y} {δ : ℝ}
 
-/-- **Transport along a ball isometry.** -/
 def transportBall_BCG1 (f : KleinerLottApprox p q δ) (φ : X' → X) {p' : X'} (hp : φ p' = p)
     (hiso : ∀ x ∈ ball p' δ⁻¹, ∀ y ∈ ball p' δ⁻¹, dist (φ x) (φ y) = dist x y)
     (himg : ball p δ⁻¹ ⊆ φ '' ball p' δ⁻¹) : KleinerLottApprox p' q δ where
@@ -68,11 +54,6 @@ end KleinerLottApprox
 
 namespace PointedBallApprox
 
-/-- **A bi-Lipschitz product map with coverage gives a Kleiner–Lott approximation with the
-prescribed first coordinate.** For `x ↦ (Φ x, φT (τ x))` `(1 ± a)`-bi-Lipschitz on the closed
-ball of radius `β⁻¹ + β` about `p₀` and `β/4`-covering (measured with `√(ΔΦ² + (c d_T)²)`,
-`φT` a surjective metric model of `c d_T`), there is a Kleiner–Lott `β`-approximation of
-`(X, p₀)` to `(ℝ ×₂ Y, (0, φT (τ p₀)))` whose first coordinate is `Φ` everywhere. -/
 theorem exists_kleinerLott_with_first_coordinate_BCG1 {Xs : Type u} [MetricSpace Xs] {p₀ : Xs}
     {β a c : ℝ} (hβ : 0 < β) (hβ1 : β < 1) (ha : 0 ≤ a) (ha1 : a < 1)
     (herr : 2 * a * (β⁻¹ + β) < β / 4) {T : Type v} (Φ : Xs → ℝ) (τ : Xs → T)
@@ -130,4 +111,4 @@ theorem exists_kleinerLott_with_first_coordinate_BCG1 {Xs : Type u} [MetricSpace
 
 end PointedBallApprox
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

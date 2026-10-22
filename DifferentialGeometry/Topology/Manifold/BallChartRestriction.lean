@@ -62,7 +62,6 @@ theorem restrictTarget_apply {x : EuclideanSpace ℝ (Fin n)} (hx : x ∈ c.char
   change (e.symm (c.chart x)).val = c.chart x
   exact e.right_inv' he
 
-
 theorem restrictTarget_mfderiv {x : EuclideanSpace ℝ (Fin n)} (hx : x ∈ c.chart.source) :
     mfderiv (𝓡 n) I ((c.restrictTarget U hU).chart : EuclideanSpace ℝ (Fin n) → U) x =
       mfderiv (𝓡 n) I (c.chart : EuclideanSpace ℝ (Fin n) → M) x := by

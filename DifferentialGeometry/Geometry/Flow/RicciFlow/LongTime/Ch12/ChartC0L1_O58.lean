@@ -3,16 +3,6 @@ import DifferentialGeometry.Geometry.Metric.Distance.Topology
 import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ApproximatesLinearOn
 import Mathlib.Topology.UniformSpace.HeineCantor
 
-/-!
-# CH12-O58 G2: L1 R-B (`C⁰` chart ↔ `riemannianEDistOf`) + R-D (`ApproximatesLinearOn`, preimages)
-
-`[FROZEN] CH12-O58 G2`.  R-B is uniform continuity of the chart and of its inverse on compact sets
-for the pseudo-metric `H.metric.toPseudoMetricSpace` (same topology by `rfl`, `edist` =
-`riemannianEDistOf` by `rfl`): no path-length argument is needed for L1, which only uses
-`C⁰`-smallness in both directions.  R-D: `‖Du‖ ≤ 1/2` on a convex set makes `id + u`
-`ApproximatesLinearOn id (1/2)`, and `‖u y₀‖ ≤ ε/2` gives a preimage of `y₀` in `closedBall y₀ ε`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -21,14 +11,12 @@ open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
 open Set Metric Filter
 open scoped Manifold ContDiff Topology NNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-/-- **R-B (1)**: Riemannian closeness to a compact subset of the chart source gives chart
-membership and chart `C⁰`-closeness. -/
 theorem chart_C0_of_dist_O58 (H : FiniteVolumeHyperbolicModel.{u}) (c : H.Carrier)
     {K : Set H.Carrier} (hK : IsCompact K) (hKs : K ⊆ (extChartAt (𝓡 3) c).source)
     {θ₀ : ℝ} (hθ₀ : 0 < θ₀) :
@@ -54,8 +42,6 @@ theorem chart_C0_of_dist_O58 (H : FiniteVolumeHyperbolicModel.{u}) (c : H.Carrie
     rw [Set.mem_ofPred_eq, dist_comm, dist_eq_norm] at h
     exact h
 
-/-- **R-B (2)**: chart closeness to a compact subset of the chart target gives target membership
-and Riemannian closeness of the chart inverses. -/
 theorem dist_of_chart_C0_O58 (H : FiniteVolumeHyperbolicModel.{u}) (c : H.Carrier)
     {Kc : Set E3} (hKc : IsCompact Kc) (hKct : Kc ⊆ (extChartAt (𝓡 3) c).target)
     {ρ : ℝ} (hρ : 0 < ρ) :
@@ -82,7 +68,6 @@ theorem dist_of_chart_C0_O58 (H : FiniteVolumeHyperbolicModel.{u}) (c : H.Carrie
   · have h := hδ₂U (a := y) (b := z) (hd.trans_le (min_le_right _ _)) hy
     exact edist_lt_ofReal.2 h
 
-/-- **R-D (1)**: `‖Du‖ ≤ 1/2` on a convex set makes `id + u` approximately the identity. -/
 theorem approximatesLinearOn_of_fderiv_O58 {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {u : E → E} {s : Set E} (hs : Convex ℝ s) (hd : ∀ y ∈ s, DifferentiableAt ℝ u y)
     (hD : ∀ y ∈ s, ‖fderiv ℝ u y‖ ≤ 1 / 2) :
@@ -96,7 +81,6 @@ theorem approximatesLinearOn_of_fderiv_O58 {E : Type*} [NormedAddCommGroup E] [N
   rw [this]
   exact h
 
-/-- **R-D (2)**: a preimage of `y₀` under `id + u` near `y₀`. -/
 theorem exists_preimage_of_small_O58 {u : E3 → E3} {y₀ : E3} {ε : ℝ} (hε : 0 < ε)
     (hd : ∀ y ∈ closedBall y₀ ε, DifferentiableAt ℝ u y)
     (hD : ∀ y ∈ closedBall y₀ ε, ‖fderiv ℝ u y‖ ≤ 1 / 2) (h0 : ‖u y₀‖ ≤ ε / 2) :
@@ -116,4 +100,4 @@ theorem exists_preimage_of_small_O58 {u : E3 → E3} {y₀ : E3} {ε : ℝ} (hε
   obtain ⟨y, hy, hyy⟩ := hS hmem
   exact ⟨y, hy, hyy⟩
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

@@ -8,7 +8,7 @@ noncomputable section
 
 open Set MeasureTheory
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.RetainedCoreHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory
 
 universe u
 
@@ -418,4 +418,4 @@ theorem isParabolicallyRmControlledBall_extendHorizon {T' : ℝ} (hT' : H.horizo
   rw [hms]
   exact hA1 s₀ has hst
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.RetainedCoreHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory

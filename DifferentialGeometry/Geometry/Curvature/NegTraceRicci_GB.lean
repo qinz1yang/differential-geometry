@@ -2,21 +2,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.DiskVariati
 
 set_option autoImplicit false
 
-/-!
-# IMS09：三维里 `−tr_Σ Ric ≤ −R/2 − K_Σ` 的曲率代数部分（车道 S-A10-GAUSS，G1，后缀 `_GB`）
-
-纯线性代数 / 曲率代数引理，不涉及曲面：
-* `neg_ricci_trace_eq_GB`：dim 3，`v ⟂ w` 且等长 ⇒
-  `−(Ric v v + Ric w w) = −(sec(v,w)·|v|² + R·|v|²/2)`（非归一化；对应的
-  `neg_ricciTrace_eq_neg_sectional_and_half_scalar` 在
-  `Extinction/Width/DiskVariationCurvature.lean` 里是 private，这里重证）。
-* `neg_trace_ricci_le_GB`：单位正交 e₁ e₂ + 显式 II 参数（对称、`tr II = 0`）⇒
-  `−(Ric e₁e₁ + Ric e₂e₂) ≤ −R/2 − (sec(e₁,e₂) + det II)`。
-* `diskMap_neg_ricci_trace_eq_GB` / `diskMap_neg_ricci_trace_le_GB`：disk 密度版，
-  `−(Ric(U_x,U_x)+Ric(U_y,U_y)) = −(sec·a + R·a/2)` 与
-  `… ≤ −R·a/2 − K_Σ·a`（`K_Σ·a = −½Δ log a`，Gauss equation）。
--/
-
 noncomputable section
 
 open Bundle Manifold Set
@@ -87,10 +72,6 @@ private theorem neg_trace_eq_of_scaling_GB
     rw [hscaled, mul_add, mul_comm (b v v) (k v w),
       ← mul_div_assoc, mul_comm (b v v) S]
 
-/-- dim 3 里，`v ⟂ w` 且 `|v|² = |w|²` 时 `Ric v v + Ric w w = |v|²(sec(v,w) + R/2)`（取负号）。
-由单位正交版
-`Curvature.ricciTensor_add_eq_sectionalCurvature_add_half_metricScalarAt_of_orthonormal`
-加缩放得到。 -/
 theorem neg_ricci_trace_eq_GB
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (x : M) (hdim : Module.finrank ℝ E = 3)
     (v w : TangentSpace 𝓘(ℝ, E) x)
@@ -106,10 +87,6 @@ theorem neg_ricci_trace_eq_GB
     (Curvature.ricciTensor_add_eq_sectionalCurvature_add_half_metricScalarAt_of_orthonormal
       g x hdim) v w hvw heq
 
-/-- **IMS09 的曲率代数部分**：dim 3，`e₁ e₂` 单位正交（第三个方向 ν 由 `finrank = 3` 隐含），
-`II` 是 `Σ` 的第二基本形式在 `(e₁,e₂)` 上的分量（显式函数参数，对称、`tr II = 0`，即极小），
-则 `−(Ric e₁e₁ + Ric e₂e₂) ≤ −R/2 − (sec(e₁,e₂) + det II)`。
-（`sec + det II = K_Σ` 即 Gauss equation；`det II = −|II|²/2 ≤ 0`。） -/
 theorem neg_trace_ricci_le_GB
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (x : M) (hdim : Module.finrank ℝ E = 3)
     (v w : TangentSpace 𝓘(ℝ, E) x)
@@ -128,7 +105,6 @@ theorem neg_trace_ricci_le_GB
   rw [h]
   linarith
 
-/-- 等式版：`−(Ric e₁e₁ + Ric e₂e₂) = −R/2 − sec(e₁,e₂)`（dim 3，单位正交）。 -/
 theorem neg_ricci_trace_eq_neg_half_scalar_sub_sectional_GB
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (x : M) (hdim : Module.finrank ℝ E = 3)
     (v w : TangentSpace 𝓘(ℝ, E) x)
@@ -143,8 +119,6 @@ theorem neg_ricci_trace_eq_neg_half_scalar_sub_sectional_GB
 
 variable {U : ℂ → M} {z : ℂ}
 
-/-- disk 密度版（等式）：共形点上
-`−(Ric(U_x,U_x) + Ric(U_y,U_y)) = −(sec(TΣ)·a + R·a/2)`，`a = diskMapConformalCoefficient`。 -/
 theorem diskMap_neg_ricci_trace_eq_GB
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (hdim : Module.finrank ℝ E = 3)
     (hconf : DiskMapConformalAt g U z) :
@@ -156,9 +130,6 @@ theorem diskMap_neg_ricci_trace_eq_GB
   rw [neg_ricci_trace_eq_GB g (U z) hdim _ _ hconf.1 hconf.2]
   rw [diskMapSectionalDensity, diskMapConformalCoefficient]
 
-/-- disk 密度版（不等式，IMS09 逐点形式）：调和共形盘、`a > 0` 处
-`−(Ric(U_x,U_x)+Ric(U_y,U_y)) ≤ −R·a/2 − K_Σ·a`，其中 `K_Σ·a = −½·Δ(log a)`
-（Gauss equation：`K_Σ·a = sec·a − |II|²`-项）。 -/
 theorem diskMap_neg_ricci_trace_le_GB
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (hdim : Module.finrank ℝ E = 3) {s : Set ℂ}
     (hs : IsOpen s) (hU : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ U s)

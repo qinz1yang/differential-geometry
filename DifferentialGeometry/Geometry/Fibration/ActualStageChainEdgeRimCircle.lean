@@ -1,32 +1,13 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeInterior
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainCircleCover
 
-/-!
-# EDP06, first step: a point of the vertical boundary of the actual `X₂` lies in a rim box
-
-Blueprint `master207B.tex`, EDP06 (B:7102–7108: "At a point of (EV), (ELoc) and (EH) give
-`|η_i| < 4.01Δ` and `|t - 4Δ| < h_*` for a witnessing edge index. LFR38 applies to the SAME original
-pair on this full band and makes the point two-stratum ... LPA06's original circle cover supplies a
-circle chart with `|η_a| < 2`. GAF07 therefore puts the point in `X₁`"). Chain-level part:
-
-* `Gaf02ChainE.rim_localization_EFC`: a point of the ACTUAL `X₂ = (π₂E)⁻¹(B₂) ∩ V`
-  (`W₂ = C.finalBase_BAS 1`) with `T = 4Δ` has a witnessing edge index `k` with `p ∈ U_k`,
-  `|η_k(p)| < 5Δ`, `t(p) < 5Δ` and `|g_k(p)| < 4Δ` (the hypotheses of EDP-E's rim lemmas):
-  (ELoc) (`ratio_localization_FDC`) and GAF05's exact marker (`gaf05_edge_plateau_G47`);
-* `Gaf02ChainEJA.rim_mem_X₁_of_circle_ball_EFC`: such a point in a circle covering ball
-  `B(a, 2ρ_a)` lies in GAF07's `X₁ = (π₁E)⁻¹(W₁ ∩ R₁)` (lane C14-FDCb's `circle_ball_mem_X₁_FDC`).
-
-The tail step (LFR38 + LPA06: the rim point is two-stratum and in a circle covering ball) is lane
-C14-EDP-E's `eventually_edp06_final_rim_circle_EDPE`; the composition is in the Applications file.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -48,8 +29,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
 
 namespace Gaf02ChainE
 
-/-- **Rim localization for the actual `X₂`** (`Δ ≥ 2`): a point of `X₂` with `T = 4Δ` has a
-witnessing edge index `k` with `p ∈ U_k`, `|η_k(p)| < 5Δ`, `t(p) < 5Δ` and `|g_k(p)| < 4Δ`. -/
 theorem rim_localization_EFC
     {L : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz} (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw) (hΔ : 2 ≤ Δ) {p : X}
@@ -97,7 +76,6 @@ end Gaf02ChainE
 
 namespace Gaf02ChainEJA
 
-/-- **A rim point in a circle covering ball lies in `X₁`** (`0 ≤ γ ≤ 3/4`). -/
 theorem rim_mem_X₁_of_circle_ball_EFC {cadj : ℝ}
     {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz} (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj) (hγ : 0 ≤ γ) (hγ1 : γ ≤ 3 / 4)

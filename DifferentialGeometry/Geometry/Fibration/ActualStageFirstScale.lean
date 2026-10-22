@@ -1,28 +1,13 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageFirstTestPP
 import DifferentialGeometry.Geometry.Fibration.ActualFirstGraphScale
 
-/-!
-# FC27's first-cloud test with (PP) AND the scale clause
-
-Blueprint `master207B.tex`, FC27 (B:1658) / CFS27 (B:3626–3686) / EDP01's scale coordinate: the
-first-cloud planes built from CFS27-pruned TCP05 graphs whose scale block is constant
-(`tcp05_row_scale_GAF5`) lie in the kernel of the scale marker `v_s = (·)_{scale}.snd`, besides
-the small-marker rule (PP).
-
-* `tcp05_pruned_scale_GAF5`: pruning keeps the zero scale derivative.
-* `tcp06_centre_pps_GAF5`, `tcp06_point_of_mem_pps_GAF5`, `tcp06_planes_pps_GAF5`: TCP06 with (PP)
-  and `plane x ≤ ker v_s`.
-* `fc27_first_test_pps_GAF5`: `fc27_first_test_pp_GAF5` with a further conjunct
-  `∀ x ∈ S₁, plane x ≤ ker v_s` (placed before the (PP) conjunct).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -43,31 +28,21 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
 
-/-- The model metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricN_GAF5u
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPackets`, as a named local instance. -/
 local instance instChartedN_GAF5u
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricC_GAF5u
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- **TCP05 with CFS27's pruning, keeping the scale clause** (`tcp05_pruned_GAF5` for data whose
-derivative has zero scale block; the pruned derivative has zero scale marker). With `1 ≤ Δ`,
-`0 ≤ Λ`, `Λ·10⁶Δ ≤ 1/4`, `Λ·200 ≤ 1/4`: TCP05's
-data at every circle centre `i` (a smooth `Φ_i` with own block `(a, 1)`, `‖DΦ_i‖, ‖D²Φ_i‖ ≤ C` and
-(TG) on `{‖η_i‖ ≤ 8} ∩ B(i, 200ρ(i))` with error `e`) gives data with the same clauses whose
-derivative is annihilated by the marker of every retained block with `ρ(c_a) ≤ ρ(i)/2`
-(`Φ_i' = π_{keep_i} ∘ Φ_i`). -/
 theorem tcp05_pruned_scale_GAF5
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4) (hΛ200 : Λ * 200 ≤ 1 / 4)
@@ -156,12 +131,6 @@ theorem tcp05_pruned_scale_GAF5
       rfl
     · rfl
 
-
-
-/-- **TCP06 at one circle centre, with (PP).** As `tcp06_centre_KA8`, for a model `Φ` whose
-derivative is annihilated by every retained marker with `ρ(c_a) ≤ ρ(j)/2`: the plane
-`W = im DΦ(η_j p)` has in addition `W ≤ ker v_a` for every preimage `q` of `x` and every retained
-marker with `ρ(c_a) < ρ(q)/5`. -/
 theorem tcp06_centre_pps_GAF5
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΛ200 : Λ * 200 ≤ 1 / 4) (hβ : β 2 ≤ 1 / 10000000) (hγβ : γ + β 2 ≤ 1 / 10)
@@ -251,8 +220,6 @@ theorem tcp06_centre_pps_GAF5
   rw [LinearMap.mem_ker]
   exact hprune a hsa _ u
 
-/-- **TCP06 at one point of the core image, with (PP)**, from pruned TCP05 data at every circle
-centre (`tcp05_pruned_GAF5`'s conclusion). -/
 theorem tcp06_point_of_mem_pps_GAF5
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΛ200 : Λ * 200 ≤ 1 / 4) (hβ : β 2 ≤ 1 / 10000000) (hγβ : γ + β 2 ≤ 1 / 10)
@@ -319,8 +286,6 @@ theorem tcp06_point_of_mem_pps_GAF5
     (hΦ.2.1 j rfl) hΦ.2.2.1 hΦ.2.2.2.1 hΦ.2.2.2.2.1 hΦ.2.2.2.2.2 hj'.1 hj'.2
     hp.2
 
-/-- **TCP06 on the whole core image, with (PP)**: the planes of `tcp06_point_of_mem_pps_GAF5`,
-chosen over `S₁`. -/
 theorem tcp06_planes_pps_GAF5
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΛ200 : Λ * 200 ≤ 1 / 4) (hβ : β 2 ≤ 1 / 10000000) (hγβ : γ + β 2 ≤ 1 / 10)
@@ -393,7 +358,6 @@ theorem tcp06_planes_pps_GAF5
 
 end Packets
 
-/-- The model metrics of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instMetricNC14_GAF5u {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -403,7 +367,6 @@ local instance instMetricNC14_GAF5u {X : Type} [MetricSpace X] [ChartedSpace E3 
       V vs ζ Λz) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instChartedNC14_GAF5u {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -413,7 +376,6 @@ local instance instChartedNC14_GAF5u {X : Type} [MetricSpace X] [ChartedSpace E3
       V vs ζ Λz) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instMetricCC14_GAF5u {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -423,10 +385,6 @@ local instance instMetricCC14_GAF5u {X : Type} [MetricSpace X] [ChartedSpace E3 
       V vs ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- **FC27's first-cloud test with (PP)** (stage `0`): `fc27_first_test_GAF4` (TCP06's thresholds
-and hypotheses verbatim) with the planes built from CFS27-pruned TCP05 graphs, and in addition the
-small-marker rule (PP): for every `x ∈ S₁`, preimage `q` of `x` and retained marker with
-`ρ(c_a) < ρ(q)/5`, `plane x ≤ ker v_a`. -/
 theorem fc27_first_test_pps_GAF5 {ν Γ sg eg : ℝ} (hΓ : 0 < Γ) (hΓ1 : Γ < 1) (hsg : 0 < sg)
     (hsgΓ : sg < Γ / 200) (hsgC : sg < Γ ^ 3 / (100 * tcpGraphConst)) (heg : 0 < eg)
     (heg1 : eg < 1 / 100) (hegΓ : eg < Γ * sg / 100) (hν : 0 < ν) (hν1 : ν < 1) :

@@ -1,28 +1,10 @@
 import DifferentialGeometry.Topology.Maps.RelativeInteriorRemoval
 
-/-!
-# FDC03/FDC04 point-set kernel: the third relative removal and the four-piece cover
-
-Blueprint `master207B.tex`, FDC03 (B:7285–7308, (Last) `M₃ = M₂ \ int_{M₂} M^edge`,
-(LastFaces) `M₂ = M^edge ∪ M₃`, `M^edge ∩ M₃ = V_e`) and FDC04 (B:7367–7383: the domains
-`Z, M^slim, M^edge, M^{2-stratum}` "cover the carrier, and have disjoint ambient interiors";
-"Combine (RF) and (LastFaces) for the union and every complement identity"). Point-set form, after
-ZSP05's kernel `relative_interior_removal` (`M₁ = M \ int Z`, `M₂ = M₁ \ int_{M₁} S`, RELATIVE
-interiors in the subtype topology):
-
-* `relative_removal_third_FDC`: for a closed `A ⊆ M₂` and `M₃ = M₂ \ int_{M₂} A`: `M₃` is closed,
-  `M₂ = A ∪ M₃`, `A ∩ M₃ = A \ int_{M₂} A` (the relative frontier: FDC03's vertical face `V_e`),
-  `Z ∪ S ∪ A ∪ M₃ = M`, and the six pairs among `int Z, int S, int A, int M₃` are disjoint.
-* `isCompact_relative_removal_third_FDC`: in a compact space `M₃` is compact.
--/
-
 set_option autoImplicit false
 open Set
 
 namespace DifferentialGeometry.Topology
 
-/-- **The third relative removal and the four-piece cover** (FDC03 (Last)/(LastFaces), FDC04's
-cover and disjoint interiors, point-set form). -/
 theorem relative_removal_third_FDC {M : Type*} [TopologicalSpace M] (Z S A M₁ M₂ M₃ : Set M)
     (hM₁ : M₁ = (interior Z)ᶜ)
     (hM₂ : M₂ = M₁ \ Subtype.val '' interior (Subtype.val ⁻¹' S : Set M₁))
@@ -52,7 +34,6 @@ theorem relative_removal_third_FDC {M : Type*} [TopologicalSpace M] (Z S A M₁ 
   have hM₂M₁ : M₂ ⊆ M₁ := by
     rw [hM₂]
     exact sdiff_subset
-  -- interiors inside `M₂` are relative interiors
   have hintA : interior A ⊆ rel := fun x hx =>
     mem_image_interior_preimage_val_iff.mpr
       ⟨hA (interior_subset hx), interior A, isOpen_interior, hx,
@@ -69,7 +50,6 @@ theorem relative_removal_third_FDC {M : Type*} [TopologicalSpace M] (Z S A M₁ 
     have hxM₁ := hM₂M₁ hxM₂
     rw [hM₁] at hxM₁
     exact hxM₁ hx
-  -- `M₂ = A ∪ M₃`
   have hunion : M₂ = A ∪ M₃ := by
     ext x
     constructor
@@ -82,7 +62,6 @@ theorem relative_removal_third_FDC {M : Type*} [TopologicalSpace M] (Z S A M₁ 
     · rintro (hx | hx)
       · exact hA hx
       · exact hM₃M₂ hx
-  -- `M₃` is closed
   have hM₃c : IsClosed M₃ := by
     rw [← isOpen_compl_iff, isOpen_iff_forall_mem_open]
     intro x hx
@@ -131,7 +110,6 @@ theorem relative_removal_third_FDC {M : Type*} [TopologicalSpace M] (Z S A M₁ 
     rw [hM₃] at hx3
     exact hx3.2 (hintA hxA)
 
-/-- **The remainder `M₃` is compact** in a compact space. -/
 theorem isCompact_relative_removal_third_FDC {M : Type*} [TopologicalSpace M] [CompactSpace M]
     (Z S A M₁ M₂ M₃ : Set M) (hM₁ : M₁ = (interior Z)ᶜ)
     (hM₂ : M₂ = M₁ \ Subtype.val '' interior (Subtype.val ⁻¹' S : Set M₁))

@@ -8,9 +8,9 @@ noncomputable section
 open Set Function
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology (ThreeSpace)
+open DifferentialGeometry.RicciFlow.Surgery.Topology (ThreeSpace)
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 universe v
 
@@ -151,6 +151,6 @@ theorem exists_neckAlternatives_localPull_of_metric_lower :
     rw [hsc, hsc]
     exact hall (f y) (hf.contMDiff.continuous.image_connectedComponent_subset z ⟨y, hy, rfl⟩)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 end

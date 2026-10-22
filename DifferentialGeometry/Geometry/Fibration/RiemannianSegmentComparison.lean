@@ -22,7 +22,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsRiemannianManifold I M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
-/-- A genuine smooth minimizing path remains in the SAME tested ball. -/
 theorem exists_minimizing_path_in_ball
     (g : SmoothRiemannianMetric I M) (hmetric : IsMetricNorm g)
     (p : M) {L : ℝ} (hL : 0 < L) {x : M} (hx : x ∈ ball p L) :
@@ -79,7 +78,6 @@ private theorem enorm_apply_le_of_opNorm_le {U W : Type*}
   exact ENNReal.ofReal_le_ofReal
     ((A.le_opNorm v).trans (mul_le_mul_of_nonneg_right hA (norm_nonneg v)))
 
-/-- One-point C0 control and an actual mfderiv bound integrate on a complete manifold. -/
 theorem norm_map_le_of_mfderiv_ball_bound {V : Type*}
     [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     (g : SmoothRiemannianMetric I M) (hmetric : IsMetricNorm g)
@@ -130,7 +128,6 @@ theorem norm_map_le_of_mfderiv_ball_bound {V : Type*}
       simpa only [dist_eq_norm, norm_sub_rev] using hh
     _ ≤ e + c * dist p x := add_le_add hp hd'
 
-/-- SAME centered affine error: value and actual differential bounds on the tested ball. -/
 theorem centered_affine_c1_of_mfderiv_bound {k m : ℕ}
     (g : SmoothRiemannianMetric I M) (hmetric : IsMetricNorm g)
     (F : M → EuclideanSpace ℝ (Fin k)) (G : M → EuclideanSpace ℝ (Fin m))

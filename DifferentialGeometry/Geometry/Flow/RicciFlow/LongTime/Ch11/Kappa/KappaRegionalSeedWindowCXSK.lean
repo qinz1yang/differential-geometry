@@ -1,14 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.SmallVol.Pre841SeedWindowCXCW
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Kappa.KappaRegionalCenterC11Q4
 
-/-!
-# 同源 seed-restricted window 生产区域 κ（CX-SEEDK）
-
-输入 hW 逐字为 CXCW 实际消费的 seed-restricted window，不是全种子 nr=0 window。
-antitone + 真实 hseedWin 只在当前序列支付 shift 条件；triangle 只访问同一个 seed/trace。
-输出是原 P6 主形 hκR 的 existing RegionalKappa_C11Q3 展开形，ρV=r/200。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -16,16 +8,15 @@ noncomputable section
 open Set Filter DifferentialGeometry MeasureTheory
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal NNReal Topology
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- 对同一 seed 序列，实际 hseedWin 与 restricted hW 支付中心绑定的 hκR。 -/
 theorem regionalKappa_of_seedWindow_center_CXSK {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {nr : ℝ → ℝ} {A κ : ℝ} (hκ : 0 ≤ κ)
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {nr : ℝ → ℝ} {A κ : ℝ} (hκ : 0 ≤ κ)
     (hW : ∃ T : ℝ, 0 < T ∧
       ∀ n, let H := (F.tower.history n).toHistory;
       ∀ (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier) (r : ℝ),
@@ -114,4 +105,4 @@ theorem regionalKappa_of_seedWindow_center_CXSK {P : OrientedThreeStage.{u}} {g 
   rw [ENNReal.ofReal_mul hκ, ENNReal.ofReal_pow hb.le] at h
   exact h
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

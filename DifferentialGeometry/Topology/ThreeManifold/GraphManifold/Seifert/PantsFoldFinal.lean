@@ -2,25 +2,6 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsFo
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsCoreDescent
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsCollars
 
-/-!
-# `PantsQuotientDiffeo` holds
-
-Packet K16f, tier 3. Let `F` be the fold with its core replaced (`exists_foldCore`). The three
-hypotheses of `pantsQuotientDiffeo_of_core` left are proved here. Wall identities
-(`fold_hwall`): on `{|x| < 1/100, |holeX| < 1/100}` both a point and its mirror in wall 0 use
-`cornerZero` or `cornerInf` with the odd angle (`foldMap_neg_conj`); wall 1 follows by the
-mirror `foldMirror`; on the reflection-stable neighbourhood of wall 2 defined by
-`|wallTwo| < 1/250`, `|1 + 2 holeX| < 1/5` at the point and at its reflection, every branch equals
-`bridgeTwo` (`foldMap_eq_bridgeTwo_of`), whose reflection identity is `bridgeTwo_wallReflection`.
-Surjectivity onto `pantsPlus` (`fold_surjOn`): `F` of the open triangle is open (inverse function
-theorem), nonempty, and closed in the connected open upper half `foldPantsUpper`, because a point
-deep in a cusp is mapped close to the corresponding boundary circle (`foldMap_of_im_gt_one`,
-`norm_cornerZero_sub`, `norm_cornerHalf_add`), so preimages of a compact part lie in the compact
-`hexagonSet`, and boundary points of the triangle have real image (`im_eq_zero_of_boundary`);
-the real segments are the images of the walls (`foldMap_wall_zero`, `foldMap_wall_one`,
-`foldMap_wall_two`). Hence `pantsQuotientDiffeo : PantsQuotientDiffeo`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -28,7 +9,7 @@ noncomputable section
 open UpperHalfPlane
 open scoped ComplexConjugate ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 theorem heightOne_neg (x y : ℝ) : heightOne (-x) y = heightOne x y := by
   unfold heightOne
@@ -586,4 +567,4 @@ theorem pantsQuotientDiffeo : PantsQuotientDiffeo := by
     obtain ⟨z, hz, rfl⟩ := fold_surjOn hF1 hF2 hF3 hF6 hwall u hu
     exact ⟨⟨z, hz.1⟩, (coe_mem_triangleSet_iff _).1 hz, rfl⟩
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

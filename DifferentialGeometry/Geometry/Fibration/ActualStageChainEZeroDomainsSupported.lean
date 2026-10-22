@@ -1,31 +1,13 @@
 import DifferentialGeometry.Geometry.Fibration.ActualZeroDomainIsotopySupported
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEZeroDomains
 
-/-!
-# ZSP02 on `Gaf02ChainE`, strengthened: the isotopy is supported in a compact annulus
-
-Lane C14-ZSP35c. Blueprint `master207B.tex`, ZSP02 (B:6374–6479), the clause the boundary carrier
-version needs (B:9532–9544 and B:10537: the isotopy is extended by the identity near `∂M`; review
-72 D72-2: the flow fixes every original zero ball), bound to the chain `Ĉ : Gaf02ChainE` with
-`E = Ĉ.E` (inputs `Gaf02ChainE.zsp02_inputs_ZSP35`, radial bound `εr < 1/2` as in the ZSP02 row).
-
-* `Gaf02ChainE.zsp02_supported_isotopy_ZSP35`: for every zero index `k`, a jointly smooth family
-  `Φ : ℝ → X ≃ₘ X`, `Φ 0 = id`, the identity off a compact `K' ⊆ {.39 < η_k < .41}` — in metric
-  form the identity on `B̄(c_k, (.39 − e)R_k)` and outside `B(c_k, (.41 + e)R_k)` — with
-  `Φ 1 {η_k ≤ .4} = Z_k` and `Φ 1 {η_k = .4} = ∂Z_k` (ZF).
-
-Consumer: `zsp02_supported_isotopy_C14Z_ZSP35` (final family, chain on its `C14` projection;
-`Φ 1` carries the original face onto `frontier Z_k` and fixes the inner ball `B̄(c_k, .36R_k)` and
-everything outside `B(c_k, .44R_k)`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Analysis
 
@@ -49,11 +31,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
   {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-/-- **ZSP02's supported isotopy on `Gaf02ChainE`** (B:6449–6473 with the support clause of
-B:9532–9544 / B:10537, D72-2): for every zero index `k` there are a compact `K'` inside the thin
-annulus `{.39 < η_k < .41}` and a jointly smooth family `Φ : ℝ → X ≃ₘ X` with `Φ 0 = id`,
-`Φ t = id` off `K'` (in particular on `B̄(c_k, (.39 − e)R_k)` and outside
-`B(c_k, (.41 + e)R_k)`), `Φ 1 {η_k ≤ .4} = Z_k` and `Φ 1 {η_k = .4} = ∂Z_k`. -/
 theorem Gaf02ChainE.zsp02_supported_isotopy_ZSP35
     {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz} (Ĉ : Gaf02ChainE P Kj Ξ Γ S eg c cw) (hεr : εr < 1 / 2)
@@ -100,10 +77,6 @@ section Final
 
 variable {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3}
 
-/-- **Consumer: the supported zero-domain isotopy on the final family** (chain on the `C14`
-projection of `LocalChartPacketsC14Z`): for every zero index `k`, an isotopy `Φ` from the identity,
-fixing `B̄(c_k, .36R_k)` and the complement of `B(c_k, .44R_k)` pointwise at all times, whose time
-one carries `{η_k ≤ .4}` onto `Z_k` and the original face `{η_k = .4}` onto `∂Z_k`. -/
 theorem zsp02_supported_isotopy_C14Z_ZSP35
     {P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM}

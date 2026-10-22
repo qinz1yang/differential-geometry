@@ -24,7 +24,6 @@ def parallelTransportLinearMapToTime (g : SmoothRiemannianMetric I M) (γ : ℝ 
   map_add' v w := parallelTransportSectionOnIcc_add g γ hγ hL v w t.property
   map_smul' c v := parallelTransportSectionOnIcc_smul g γ hγ hL c v t.property
 
-
 theorem parallelTransportLinearMapToTime_injective (g : SmoothRiemannianMetric I M) (γ : ℝ → M)
     (hγ : ContMDiff 𝓘(ℝ, ℝ) I (2 : ℕ∞) γ) {L : ℝ} (hL : 0 < L)
     (t : Icc (0 : ℝ) L) : Function.Injective (parallelTransportLinearMapToTime g γ hγ hL t) := by
@@ -38,7 +37,6 @@ theorem parallelTransportLinearMapToTime_injective (g : SmoothRiemannianMetric I
     (fun s hs => parallelTransportSectionOnIcc_covDerivAlong g γ hγ hL w hs)
     t.property hvw 0 ⟨le_rfl, hL.le⟩
   simpa only [parallelTransportSectionOnIcc_initial] using hh
-
 
 def parallelTransportLinearEquivToTime (g : SmoothRiemannianMetric I M) (γ : ℝ → M)
     (hγ : ContMDiff 𝓘(ℝ, ℝ) I (2 : ℕ∞) γ) {L : ℝ} (hL : 0 < L)

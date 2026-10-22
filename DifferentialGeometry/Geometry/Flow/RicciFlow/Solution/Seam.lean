@@ -7,7 +7,7 @@ noncomputable section
 open Bundle Filter Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -109,4 +109,4 @@ theorem isSolutionOn_ite_of_ricciFlow :
   intro t ht x v w
   exact (metric_inner_hasDerivAt_ite_of_ricciFlow gL gR ha hb hL hR hpdeL hpdeR hmatch ht x v w).hasDerivWithinAt
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

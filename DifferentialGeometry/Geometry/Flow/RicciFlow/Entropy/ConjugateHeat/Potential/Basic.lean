@@ -2,7 +2,8 @@ import DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.Scalar.Potential
 import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Bochner.L2
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.ScalarUniform
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.JointRegularity
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.Analysis.Spectral
+
+open DifferentialGeometry.RicciFlow DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
@@ -12,8 +13,7 @@ noncomputable section
 open Bundle Filter MeasureTheory Set
 open scoped Manifold Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Entropy
-
+namespace DifferentialGeometry.RicciFlow.Entropy
 
 open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
@@ -343,6 +343,6 @@ theorem conjCoeff_bound
     _ ≤ max 0 C0 + 1 := add_le_add (le_max_right 0 C0) le_rfl
     _ = C := rfl
 
-end DifferentialGeometry.PDE.RicciFlow.Entropy
+end DifferentialGeometry.RicciFlow.Entropy
 
 end

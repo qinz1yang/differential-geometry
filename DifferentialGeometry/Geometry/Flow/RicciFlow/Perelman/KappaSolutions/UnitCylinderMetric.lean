@@ -6,18 +6,15 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Manifold
 open DifferentialGeometry.Geometry
 open scoped Manifold ContDiff _root_.Topology
 
-
 abbrev SpatialNeckSphere := Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 
-
 abbrev SpatialNeckCylinder := SpatialNeckSphere × ℝ
-
 
 abbrev SpatialNeckCylinderModel := (𝓡 2).prod 𝓘(ℝ, ℝ)
 
@@ -205,6 +202,6 @@ theorem unitCylinderMetric_unique
   intro p V W
   exact hinner p.1 p.2 V.1 W.1 V.2 W.2
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

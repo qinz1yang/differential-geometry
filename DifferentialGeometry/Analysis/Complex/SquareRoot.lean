@@ -166,7 +166,6 @@ theorem Complex.holderOnWith_of_sq
   rw [dist_eq_norm, norm_sub_rev]
   nlinarith [norm_nonneg (f y - f x)]
 
-
 theorem Complex.exists_holderOnWith_extension_of_sq_eq
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {s : Set E} {f q : E → ℂ} {C α : ℝ≥0} (hs : Convex ℝ s)

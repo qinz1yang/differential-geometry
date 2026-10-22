@@ -9,7 +9,7 @@ noncomputable section
 open Bundle Manifold Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -62,7 +62,6 @@ theorem transport_samePresentation {P Q P' Q' : OrientedThreeStage.{u}} {a s a' 
   oldCharts_heq := by cases hP; cases hQ; cases ha; cases hs; exact HEq.rfl
   oldTerminal_heq := by cases hP; cases hQ; cases ha; cases hs; exact HEq.rfl
   oldOutput_heq := by cases hP; cases hQ; cases ha; cases hs; exact HEq.rfl
-
 
 end MetricCutCapEvent
 
@@ -235,7 +234,6 @@ def appendEvent (H : ObservedHistory.{u}) {Q : OrientedThreeStage.{u}} {t : ℝ}
   finalSlab := fun h => absurd (by rw [extendTime_last] at h; exact h) (lt_irrefl t)
   final_initial := fun h => False.elim (absurd (by rw [extendTime_last] at h; exact h) (lt_irrefl t))
 
-
 theorem appendEvent_horizon (H : ObservedHistory.{u}) {Q : OrientedThreeStage.{u}} {t : ℝ}
     (ht : H.time (Fin.last H.eventCount) < t)
     (E : MetricCutCapEvent (H.stage (Fin.last H.eventCount)) Q
@@ -295,7 +293,6 @@ theorem appendEvent_event_last (H : ObservedHistory.{u}) {Q : OrientedThreeStage
     (H.appendEvent ht E hinit).event (Fin.last H.eventCount) = H.extendEventFamilyLast E := by
   rw [appendEvent_event_apply, extendEventFamily_last]
 
-
 theorem appendEvent_horizon_le (H : ObservedHistory.{u}) {Q : OrientedThreeStage.{u}} {t : ℝ}
     (ht : H.time (Fin.last H.eventCount) < t)
     (E : MetricCutCapEvent (H.stage (Fin.last H.eventCount)) Q
@@ -353,8 +350,6 @@ theorem appendEvent_restrict_eventCount (H : ObservedHistory.{u}) {Q : OrientedT
   rw [restrict_eventCount, activeStage_appendEvent]
   rfl
 
-
-
 theorem restrict_time_apply (K : ObservedHistory.{u}) (b : Icc (0 : ℝ) K.horizon)
     (m : Fin ((K.activeStage b).val + 1)) :
     (K.restrict b).time m =
@@ -407,8 +402,6 @@ theorem appendEvent_initialMetric_castSucc_heq (H : ObservedHistory.{u})
     HEq ((H.appendEvent ht E hinit).initialMetric i.castSucc) (H.initialMetric i) :=
   extendMetric_castSucc_heq H Q E.outputMetric i
 
-
-
 theorem appendEvent_spec (H : ObservedHistory.{u}) {Q : OrientedThreeStage.{u}} {t : ℝ}
     (ht : H.time (Fin.last H.eventCount) < t)
     (E : MetricCutCapEvent (H.stage (Fin.last H.eventCount)) Q
@@ -428,4 +421,4 @@ theorem appendEvent_spec (H : ObservedHistory.{u}) {Q : OrientedThreeStage.{u}} 
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

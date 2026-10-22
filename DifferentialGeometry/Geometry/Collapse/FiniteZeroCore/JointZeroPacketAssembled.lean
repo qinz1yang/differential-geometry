@@ -5,30 +5,6 @@ import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalFlowMarginTrans
 import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.IsometryTransport
 import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.CarrierPackage
 
-/-!
-# LFR49 (row): the joint zero packet for an ARBITRARY sequence, both branches
-
-Frozen blueprint master207A, LFR49 (A:29096), in the finite form that LPA02 consumes
-(state-F8-LPA2.md, "LPA02"). Assembled from the delivered interfaces (no stub):
-* (a) `lfr49A_carrier_package` (`CarrierPackage.lean`): the soul carrier re-charted over `E3` with
-  the transported metric, generator and SMOOTH comparison maps;
-* (b) `cms3flow2_finiteMinimizingDirectionsTo_map` (CMS3-FLOW2): finite minimizing directions move
-  along the `C¹` isometry `κ`;
-* (c) `exists_finite_soul_tube_bundle_data_dim_three` (`SoulTubeBundleData.lean`): soul, tube and
-  normal bundle data for every soul dimension;
-* (d) `hcone_of_isometryEquiv`, `pointedGHConverges_of_isometryEquiv` (`IsometryTransport.lean`).
-
-* `lfr49_finite_model_ball_type_all_scales` (T0′): extraction (L-CONS), the cone (LFR59 for the
-  finite model) and LFR49's item (3) at EVERY scale `R ≥ R₀` (compact branch: LFR48 + T2;
-  noncompact branch: LFR46 tube form + LFR47 + (a)–(d) + T4 + T5);
-* `lfr49_finite_joint_zero_packet` (T0, the row): T0′ + LFR49 step 1 + LC57 (1)–(2) at one scale
-  `R ≥ T`.
-
-Deviations from the frozen T0 (build-logs/scratch/LFR49/Target.lean): sources in `Type` (LC60 and
-GAP C live in `Type`); the unused instance `[∀ i, T2Space (TangentBundle I3 (X i))]` is dropped (it
-is a global instance, `FiberBundle.instT2SpaceTotalSpace`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -48,7 +24,7 @@ open DifferentialGeometry.Manifold
 open DifferentialGeometry.Analysis.Calculus
 open DifferentialGeometry.Geometry.FiniteSoul
 open DifferentialGeometry.Topology (TransportedCarrier)
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
@@ -56,8 +32,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "I3" => 𝓘(ℝ, EuclideanSpace ℝ (Fin 3))
 
-/-- A smooth source metric aligned with the distance makes the source a Riemannian manifold for
-the bundle structure `⟨g.toRiemannianMetric⟩`. -/
 theorem isRiemannianManifold_of_aligned {Y : Type} [MetricSpace Y] [ChartedSpace E3 Y]
     [IsManifold I3 ∞ Y] (g : SmoothRiemannianMetric I3 Y)
     (hmetric : ∀ a b, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)) :
@@ -70,13 +44,6 @@ theorem isRiemannianManifold_of_aligned {Y : Type} [MetricSpace Y] [ChartedSpace
   change edist a b = riemannianEDistOf g a b
   rw [edist_dist, hmetric]
 
-/-- **T0' (LFR49, item (3) at every large scale).** For ANY sequence with LFR14's eventual
-hypotheses (`10 ≤ K`): a subsequence `k`, one complete nonnegative `C^{K-1}` model `(N, G, q)` with
-pointed convergence, its cone `(C, o)` (Kleiner–Lott maps for every blow-down), a smooth `Ns ≃ₜ N`
-and `R₀` such that for EVERY `R ≥ R₀`, on a tail, every open ball `B(p_{k j}, ρ' R)`,
-`ρ' ∈ [1/5, 2]`, is diffeomorphic to `Ns` (compact model: `Ns = N`, LFR48 + T2; noncompact model:
-`Ns = N'` the re-charted soul carrier, (a) + (b) + (c) + (d) + T4 + T5). The source metric instance
-`mX` and its completeness `hXc` are named so that rescaled sources can be passed (LPA02). -/
 theorem lfr49_finite_model_ball_type_all_scales
     (K : ℕ) (hK : 10 ≤ K) {r v : ℝ} (hr : 0 < r) (hv : 0 < v) (A : ℝ → ℝ)
     {X : ℕ → Type} [mX : ∀ i, MetricSpace (X i)] [∀ i, ChartedSpace E3 (X i)]
@@ -122,7 +89,6 @@ theorem lfr49_finite_model_ball_type_all_scales
   obtain ⟨C, mC, o, ⟨Hc⟩, -, -, -, hcone⟩ :=
     exists_finite_cone_package_of_limit (by omega : 3 ≤ m + 10) G hRiem hsecG q
   obtain ⟨Hb, hHb, hsecM⟩ := exists_curvature_scale_along_of_eventual g hmetric p hη hL hsec hφ
-  -- item (3), both branches
   have h3 : ∃ (Ns : Type) (tNs : TopologicalSpace Ns) (cNs : ChartedSpace E3 Ns)
       (_ : IsManifold I3 ∞ Ns) (_ : Ns ≃ₜ N), ∃ R₃ : ℝ, ∀ R : ℝ, R₃ ≤ R →
       ∀ᶠ i in atTop, ∀ ρ ∈ Icc (1 / 5 : ℝ) 2, ∃ Ψ : PartialDiffeomorph I3 I3 (X (φ i)) Ns ∞,
@@ -147,12 +113,10 @@ theorem lfr49_finite_model_ball_type_all_scales
       have hGnorm8 : ∀ (z : N) (u : TangentSpace I3 z),
           ‖u‖ₑ = ENNReal.ofReal (Real.sqrt (G8.inner z u u)) := hGnorm
       have hsec8 : ∀ (x : N) (v w : TangentSpace I3 x), 0 ≤ G8.sectionalCurvature x v w := hsecG
-      -- LFR48 on the limit
       obtain ⟨jN, hjNpt, -, -, hjNexh, hjNconv, hjNdist, -⟩ :=
         exists_smooth_comparison_maps_of_finite_limit (X := fun i => X (φ i)) (by omega)
           (fun i => g (φ i)) (fun i => hmetric (φ i)) (fun i => p (φ i)) G q j hpt hexh hconv
           hdist
-      -- (c)
       obtain ⟨S, ε₀, ψ, EB, i1, i2, i3, soulData⟩ :=
         exists_finite_soul_tube_bundle_data_dim_three (finrank_euclideanSpace_fin) hr8 G8 hGnorm8
           hsec8
@@ -161,11 +125,9 @@ theorem lfr49_finite_model_ball_type_all_scales
       obtain ⟨V, i11, i12, i13, i14, i15, i16, i17, b, ι, properties⟩ := vectorData
       obtain ⟨hdimP, hSc, hSne, hout, hε₀, hψs, hψ, hψexp, hdS, hbinj, hbS, hbinv,
           hι, hιb, hιlin, hιnorm, hιν, hιonto⟩ := properties
-      -- LFR46 (tube form) + LFR47 flow + T5
       obtain ⟨X0, ℓ, A₂, eN, hℓ, -, hXB, hmargin, -, W, hW, hWX, -, hdu, -, -, -, -⟩ :=
         lfr49_noncompact_carrier_data G8 hr8 hGnorm8 hsec8 hSc hSne hout hε₀ ψ hψs hψ hψexp hdS b
           hbinj hbS hbinv ι hι hιb hιlin hιnorm hιν hιonto q
-      -- (a)
       obtain ⟨N', mN', cN', hMN', rbN', hRM', r', hr', G', κ, D', W', jt, hpN', hG'norm, hκ, hκG,
           -, hW', hW'X, hdu', hjtpt, hjtexh, hjtconv, hjtdist, hjtcov⟩ :=
         lfr49A_carrier_package (X := fun i => X (φ i))
@@ -173,7 +135,6 @@ theorem lfr49_finite_model_ball_type_all_scales
           G8 hGnorm8 (fun i => g (φ i))
           (fun i => hmetric (φ i)) q jN hjNexh
           (fun x L hL hLt => (hjNconv x L hL hLt).mono_order (by omega)) hjNdist hdimP eN W hW hdu
-      -- (b): the margin of `W'` for the finite minimizing directions of `G'`
       have hW'dir : ∀ y : N', A₂ ≤ dist (κ.symm q) y →
           ∀ w ∈ G'.finiteMinimizingDirectionsTo {κ.symm q} y,
             G'.inner y (W' y) w ≤ -(1 / 4) := by
@@ -190,7 +151,6 @@ theorem lfr49_finite_model_ball_type_all_scales
         intro y
         rw [hκG, hW'X, hWX]
         exact hXB (κ y)
-      -- (d): cone and pointed convergence of `N'`
       have hcone' := hcone_of_isometryEquiv κ hcone
       have hGH' : PointedGHConverges (fun i => jt i (κ.symm q)) (κ.symm q) := by
         have h := pointedGHConverges_of_isometryEquiv κ hGH
@@ -203,7 +163,6 @@ theorem lfr49_finite_model_ball_type_all_scales
         intro i y hy
         rw [(hjtpt i).2, (hjNpt i).2] at hy
         exact hsecM i y hy
-      -- T4 + T5 on `N'`
       obtain ⟨R₃, -, hball⟩ := exists_scale_eventually_open_ball_bundle_type_finite
         (M := fun i => X (φ i))
         (rbM := fun i => ⟨(g (φ i)).toRiemannianMetric⟩)
@@ -227,12 +186,6 @@ theorem lfr49_finite_model_ball_type_all_scales
         exact mem_univ _
   refine ⟨φ, hφ, N, mN, cN, hMN, G, q, hprop, hconn, hRiem, hsecG, hGH, C, mC, o, ⟨Hc⟩, hcone, h3⟩
 
-/-- **T0 = LFR49 (row, LPA02's shape).** For ANY sequence with LFR14's eventual hypotheses
-(`10 ≤ K`) and LC57's ranges `δ, ε, e, T` fixed first: a subsequence `k`, ONE scale `R ≥ T`, one
-complete nonnegative `C^{K-1}` model `(N, G, q)` with pointed convergence, its cone `(C, o)`, a
-smooth `Ns ≃ₜ N`, and one tail on which, at the scale `R`: (1) a Kleiner–Lott `δ`-map to `(C, o)`;
-(2) an LC30 radial function with LC31's cutoff; (3) every open ball `B(p_{k j}, ρ' R)`,
-`ρ' ∈ [1/5, 2]`, is diffeomorphic to `Ns` (both branches). -/
 theorem lfr49_finite_joint_zero_packet
     (K : ℕ) (hK : 10 ≤ K) {r v : ℝ} (hr : 0 < r) (hv : 0 < v) (A : ℝ → ℝ)
     {X : ℕ → Type} [mX : ∀ i, MetricSpace (X i)] [∀ i, ChartedSpace E3 (X i)]

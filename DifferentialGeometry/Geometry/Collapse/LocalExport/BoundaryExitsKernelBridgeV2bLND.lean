@@ -1,23 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLandingExitsV2bOBD
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.BoundaryExitsKernelLND
 
-/-!
-# The v2b boundary landing exits project to the plain-data kernel
-
-Lane S-LANDING (by S-LANDING2, suffix `_LND`), G6b. `BoundaryLandingExits74b C dec` (lane O-BD2,
-v2b decomposition; the text of S-LANDING G3b verbatim) is a record over a boundary chain;
-`BoundaryExitsKernel_LND` (`Closure/BoundaryExitsKernelLND`) is its chain-free mirror on plain
-data, inhabited on the S³ singleton and the S² × S¹ loop
-(`Closure/BoundaryExitsKernelApplicationsLND`, `n = 0`). This file
-proves that the boundary exits ARE instances of the kernel, field for field:
-
-* `BoundaryActualDecompositionV2b.exitsData_LND C dec`: the plain data of `(C, dec)`;
-* `BoundaryLandingExits74b.toKernel_LND X geom : BoundaryExitsKernel_LND dec.exitsData_LND …`
-  (`geom : BoundaryGeometricExports74b C dec` supplies the saturation of `R_c`);
-* `BoundaryLandingExits74b.rows_link_LND`: the kernel head on the boundary exits (the J1 rows
-  satisfy the plain form of `BoundaryRowsLink74b`), through the projection.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -25,10 +8,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Analysis DifferentialGeometry.Topology GC.GraphManifold
-  GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -54,7 +37,6 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
     θ W g δn n B oM} {Φ : BoundaryInteriorSlots_BIF S} {D : BoundaryAugmentedData S Φ}
   {Kj : ℕ} {Ξ Sg eg c cw : Fin 3 → ℝ} {bcut bder κ : ℝ}
 
-/-- **The plain data of the chain `C` and the decomposition `dec`** (v2). -/
 def BoundaryActualDecompositionV2b.exitsData_LND (C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut
     bder κ) (dec : BoundaryActualDecompositionV2b C) :
     BoundaryExitsData_LND W (BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count))
@@ -82,7 +64,6 @@ def BoundaryActualDecompositionV2b.exitsData_LND (C : BoundaryGaf02Chain D Kj Ξ
   cuspFront := C.cuspFront_BIF
   cuspFn := fun i x => chainBoundaryU_BCG6K C.E i x - 40 * chainBoundaryV_BCG6K C.E i x
 
-/-- **`BoundaryLandingExits74` is an instance of the boundary exits kernel.** -/
 def BoundaryLandingExits74b.toKernel_LND {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ}
     {dec : BoundaryActualDecompositionV2b C} (X : BoundaryLandingExits74b C dec)
     (geom : BoundaryGeometricExports74b C dec) :
@@ -121,8 +102,6 @@ def BoundaryLandingExits74b.toKernel_LND {C : BoundaryGaf02Chain D Kj Ξ Sg eg c
   remainder_eq := rfl
   remainder_sat := geom.pieces.2.2.2.2.2.2.1
 
-/-- **Kernel head on the boundary exits**: the J1 rows of the stage geometry satisfy the plain form
-of `BoundaryRowsLink`, through the projection to the kernel. -/
 theorem BoundaryLandingExits74b.rows_link_LND {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ}
     {dec : BoundaryActualDecompositionV2b C} (X : BoundaryLandingExits74b C dec)
     (geom : BoundaryGeometricExports74b C dec) :

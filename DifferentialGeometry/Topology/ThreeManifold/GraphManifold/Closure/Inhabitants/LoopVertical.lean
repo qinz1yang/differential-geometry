@@ -1,19 +1,14 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopShell
 
-/-!
-Every time slice of the actual one-handle loop has its whole first-Clifford circle orbit.
-The base coordinate is the actual second Clifford component, retaining both endpoints.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-open Set Function Metric DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint
-open GC.GraphManifold
+open Set Function Metric DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 private def verticalRadius (t : Icc (0 : ℝ) 1) : ℝ :=
   zoneRatio (1 / 16) 1 (zoneHeight 1 t)
@@ -121,4 +116,4 @@ theorem loopHandle_vertical_orbit (t : Icc (0 : ℝ) 1) :
     rw [← verticalInverse t θ]
     exact (loopCircleCoordinates.right_inv (verticalTarget t θ)).symm
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

@@ -5,43 +5,6 @@ import DifferentialGeometry.Analysis.Integration.Measure.NormalizedHausdorffMeas
 import DifferentialGeometry.Geometry.Collapse.CurvatureScale
 import Mathlib.Analysis.Matrix.Order
 
-/-!
-# Normalized Hausdorff measure versus Riemannian volume
-
-On a smooth Riemannian manifold whose extended distance is the length distance of `g`
-(`IsRiemannianManifold` together with `IsMetricNorm g`), the normalized `n`-dimensional Hausdorff
-measure (`n = finrank ℝ E`, Euclidean normalization of
-`Analysis/Integration/Measure/NormalizedHausdorffMeasure.lean`) and the chart-density volume
-`riemannianVolumeMeasure I M g` are comparable with constant `K ^ n * c` for every `K > 1` and
-`c > 1`, on every measurable set. In dimension three the choice `K = 2`, `c = 8` gives the uniform
-constant `64` in both directions. The constant is fixed before the manifold, the metric, the
-point and any sequence index. Letting `K, c ↓ 1` gives the exact identity
-`normalizedHausdorffMeasure n = riemannianVolumeMeasure I M g` of Borel measures.
-
-Route. At a point `p` the chart coordinates are mapped to `EuclideanSpace` by a linear map `L`
-with `‖L v‖ = g_p`-norm of `v`, built from a square root of the chart Gram matrix, so that the
-image of a set has Lebesgue measure `chartDensity g p p` times its `modelHaar` measure. The
-two-sided ambient distance comparison `exists_open_riemannianEDistOf_comparison` (which controls
-shortcuts leaving the chart) makes `L ∘ extChartAt I p` and its inverse `K`-Lipschitz near `p`;
-continuity of the chart density gives the factor `c`; a countable disjointed cover of the
-σ-compact manifold globalizes the estimate.
-
-## Main declarations
-
-* `exists_linearMap_chartGram_isometry`: the Euclidean coordinates of the Gram matrix at `p`.
-* `exists_isOpen_normalizedHausdorffMeasure_riemannianVolumeMeasure_comparison`: local version.
-* `normalizedHausdorffMeasure_riemannianVolumeMeasure_comparison`: every `K, c > 1`.
-* `normalizedHausdorffMeasure_le_sixtyFour_riemannianVolumeMeasure`,
-  `riemannianVolumeMeasure_le_sixtyFour_normalizedHausdorffMeasure`: dimension three, constant
-  `64`, measurable sets; the primed versions hold for all sets.
-* `normalizedHausdorffMeasure_eq_riemannianVolumeMeasure` (general `n`),
-  `normalizedHausdorffMeasure_three_eq_riemannianVolumeMeasure`,
-  `lengthMetric_normalizedHausdorffMeasure_three_eq_riemannianVolumeMeasure` (the length distance
-  of `g` itself), and the set-level forms `…_apply_eq_…_apply`: the exact identity.
-* `collapse_ballVolume_lower_of_normalizedHausdorffMeasure_lower`: a normalized Hausdorff lower
-  bound `L` for a metric ball gives the Riemannian `ballVolume` lower bound `L / 64`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -53,10 +16,6 @@ namespace DifferentialGeometry.Geometry.Metric
 
 open DifferentialGeometry.Integral.Measure DifferentialGeometry.Tensor.Coordinates
 
-/-! ### Countable disjointed covers -/
-
-/-- A comparison of two measures on the measurable subsets of each member of a countable cover
-holds on every measurable set. -/
 theorem measure_le_mul_of_iUnion_eq_univ {X : Type*} [MeasurableSpace X] (μ ν : Measure X)
     (C : ℝ≥0∞) (V : ℕ → Set X) (hV : ∀ k, MeasurableSet (V k)) (hcov : ⋃ k, V k = univ)
     (hloc : ∀ k, ∀ A, MeasurableSet A → A ⊆ V k → μ A ≤ C * ν A)
@@ -71,7 +30,6 @@ theorem measure_le_mul_of_iUnion_eq_univ {X : Type*} [MeasurableSpace X] (μ ν 
   exact ENNReal.tsum_le_tsum fun k =>
     hloc k _ (hD k) (inter_subset_right.trans (disjointed_subset V k))
 
-/-- A bound by `ofReal (r ^ n * r) * b` for every `r > 1` gives the bound by `b`. -/
 theorem le_of_forall_one_lt_le_ofReal_pow_mul {a b : ℝ≥0∞} (n : ℕ)
     (h : ∀ r : ℝ, 1 < r → a ≤ ENNReal.ofReal (r ^ n * r) * b) : a ≤ b := by
   have hcont : Tendsto (fun r : ℝ => ENNReal.ofReal (r ^ n * r)) (𝓝[>] 1) (𝓝 1) := by
@@ -83,8 +41,6 @@ theorem le_of_forall_one_lt_le_ofReal_pow_mul {a b : ℝ≥0∞} (n : ℕ)
   have hlim := ENNReal.Tendsto.mul_const hcont (Or.inl one_ne_zero) (b := b)
   rw [one_mul] at hlim
   exact ge_of_tendsto hlim (eventually_nhdsWithin_of_forall fun r hr => h r hr)
-
-/-! ### Euclidean coordinates for the Gram matrix at a point -/
 
 section Gram
 
@@ -134,9 +90,6 @@ theorem inner_symmL_self_eq_dotProduct_chartGramMatrix (g : SmoothRiemannianMetr
     rfl
   rw [hv]
 
-/-- Euclidean coordinates at `p`: a linear map `L` from the model space to `EuclideanSpace`
-whose norm is the `g_p`-norm of the chart vector, and which multiplies `modelHaar` by the chart
-density at `p`. -/
 theorem exists_linearMap_chartGram_isometry (g : SmoothRiemannianMetric I M) (p : M) :
     ∃ L : E →ₗ[ℝ] EuclideanSpace ℝ (Fin (Module.finrank ℝ E)),
       (∀ v : E, ‖L v‖ = Real.sqrt (g.inner p
@@ -174,8 +127,6 @@ theorem exists_linearMap_chartGram_isometry (g : SmoothRiemannianMetric I M) (p 
     exact congrArg _ hX
 
 end Gram
-
-/-! ### Chart density bounds for the chart-local measure -/
 
 section ChartLevel
 
@@ -242,8 +193,6 @@ theorem ofReal_mul_modelHaar_le_chartLocalMeasure (g : SmoothRiemannianMetric I 
 
 end ChartLevel
 
-/-! ### The local and global comparison -/
-
 section Local
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -267,9 +216,6 @@ theorem edist_eq_riemannianEDistOf_of_isMetricNorm (g : SmoothRiemannianMetric I
     edist x y = riemannianEDistOf (I := I) g x y := by
   rw [riemannianEDistOf_eq_riemannianEDist g hEnorm, IsRiemannianManifold.out (I := I)]
 
-/-- Local two-sided comparison: around every point, on every measurable subset of a
-neighborhood, the normalized Hausdorff measure and the Riemannian volume agree up to the factor
-`K ^ n * c`. -/
 theorem exists_isOpen_normalizedHausdorffMeasure_riemannianVolumeMeasure_comparison
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
     (p : M) {K c : ℝ} (hK : 1 < K) (hc : 1 < c) :
@@ -414,8 +360,6 @@ private theorem normalizedHausdorffMeasure_riemannianVolumeMeasure_comparison_bo
 
 end Local
 
-/-! ### Public statements for an arbitrary Borel structure -/
-
 section Public
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -431,8 +375,6 @@ variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)] [IsRiemannianManifo
 
 open DifferentialGeometry.Geometry.Riemannian
 
-/-- Two-sided comparison with constant `K ^ n * c` for every `K > 1`, `c > 1`, on every
-measurable set. -/
 theorem normalizedHausdorffMeasure_riemannianVolumeMeasure_comparison
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
     {K c : ℝ} (hK : 1 < K) (hc : 1 < c) {s : Set M} (hs : MeasurableSet s) :
@@ -445,7 +387,6 @@ theorem normalizedHausdorffMeasure_riemannianVolumeMeasure_comparison
   obtain rfl := BorelSpace.measurable_eq (α := M)
   exact normalizedHausdorffMeasure_riemannianVolumeMeasure_comparison_borel g hEnorm hK hc hs
 
-/-- Dimension three: normalized `ℋ³ ≤ 64 · vol_g` on measurable sets. -/
 theorem normalizedHausdorffMeasure_le_sixtyFour_riemannianVolumeMeasure
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
     (hdim : Module.finrank ℝ E = 3) {s : Set M} (hs : MeasurableSet s) :
@@ -457,7 +398,6 @@ theorem normalizedHausdorffMeasure_le_sixtyFour_riemannianVolumeMeasure
   norm_num at h
   exact h
 
-/-- Dimension three: `vol_g ≤ 64 ·` normalized `ℋ³` on measurable sets. -/
 theorem riemannianVolumeMeasure_le_sixtyFour_normalizedHausdorffMeasure
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
     (hdim : Module.finrank ℝ E = 3) {s : Set M} (hs : MeasurableSet s) :
@@ -469,7 +409,6 @@ theorem riemannianVolumeMeasure_le_sixtyFour_normalizedHausdorffMeasure
   norm_num at h
   exact h
 
-/-- Dimension three, every set: normalized `ℋ³ ≤ 64 · vol_g`. -/
 theorem normalizedHausdorffMeasure_le_sixtyFour_riemannianVolumeMeasure'
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
     (hdim : Module.finrank ℝ E = 3) (s : Set M) :
@@ -487,7 +426,6 @@ theorem normalizedHausdorffMeasure_le_sixtyFour_riemannianVolumeMeasure'
     _ = 64 * DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure I M g s := by
       rw [measure_toMeasurable]
 
-/-- Dimension three, every set: `vol_g ≤ 64 ·` normalized `ℋ³`. -/
 theorem riemannianVolumeMeasure_le_sixtyFour_normalizedHausdorffMeasure'
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
     (hdim : Module.finrank ℝ E = 3) (s : Set M) :
@@ -506,8 +444,6 @@ theorem riemannianVolumeMeasure_le_sixtyFour_normalizedHausdorffMeasure'
     _ = 64 * MeasureTheory.normalizedHausdorffMeasure 3 s := by
       rw [measure_toMeasurable]
 
-/-- The exact identity on every set: the normalized `n`-dimensional Hausdorff measure of the
-length distance is the Riemannian volume, `n = finrank ℝ E`. -/
 theorem normalizedHausdorffMeasure_apply_eq_riemannianVolumeMeasure_apply
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g) (s : Set M) :
     MeasureTheory.normalizedHausdorffMeasure (Module.finrank ℝ E) s =
@@ -524,7 +460,6 @@ theorem normalizedHausdorffMeasure_apply_eq_riemannianVolumeMeasure_apply
         (normalizedHausdorffMeasure_riemannianVolumeMeasure_comparison g hEnorm hr hr ht).2)
   rw [hμ]
 
-/-- Dimension three, every set: normalized `ℋ³ = vol_g`. -/
 theorem normalizedHausdorffMeasure_three_apply_eq_riemannianVolumeMeasure_apply
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
     (hdim : Module.finrank ℝ E = 3) (s : Set M) :
@@ -536,8 +471,6 @@ theorem normalizedHausdorffMeasure_three_apply_eq_riemannianVolumeMeasure_apply
 
 end Public
 
-/-! ### The exact identity as an equality of Borel measures -/
-
 section Identity
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -548,7 +481,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 open DifferentialGeometry.Geometry.Riemannian
 
-/-- The exact identity of Borel measures, `n = finrank ℝ E`. -/
 theorem normalizedHausdorffMeasure_eq_riemannianVolumeMeasure
     {M : Type*} [EMetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [SigmaCompactSpace M]
     [RiemannianBundle (fun x : M ↦ TangentSpace I x)] [IsRiemannianManifold I M]
@@ -563,8 +495,6 @@ theorem normalizedHausdorffMeasure_eq_riemannianVolumeMeasure
   ext s _
   exact normalizedHausdorffMeasure_apply_eq_riemannianVolumeMeasure_apply g hEnorm s
 
-/-- Dimension three: `normalizedHausdorffMeasure 3 = riemannianVolumeMeasure I M g` as Borel
-measures. -/
 theorem normalizedHausdorffMeasure_three_eq_riemannianVolumeMeasure
     {M : Type*} [EMetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [SigmaCompactSpace M]
     [RiemannianBundle (fun x : M ↦ TangentSpace I x)] [IsRiemannianManifold I M]
@@ -579,9 +509,6 @@ theorem normalizedHausdorffMeasure_three_eq_riemannianVolumeMeasure
   rw [hdim] at h
   exact h
 
-/-- The form recorded as missing by X67/X68: the same `g` installs the Riemannian bundle, the
-length extended distance (`EMetricSpace.ofRiemannianMetric`) and the Borel structure; then the
-normalized three-dimensional Hausdorff measure is the Riemannian volume of `g`. -/
 theorem lengthMetric_normalizedHausdorffMeasure_three_eq_riemannianVolumeMeasure
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T3Space M]
     [SigmaCompactSpace M] (g : SmoothRiemannianMetric I M) (hdim : Module.finrank ℝ E = 3) :
@@ -602,8 +529,6 @@ theorem lengthMetric_normalizedHausdorffMeasure_three_eq_riemannianVolumeMeasure
     (isMetricNorm_of_riemannianBundle (I := I) g) hdim
 
 end Identity
-
-/-! ### Riemannian ball volumes from normalized Hausdorff lower bounds -/
 
 section Ball
 
@@ -628,8 +553,6 @@ theorem riemannianBallOf_eq_ball_of_isMetricNorm
   rw [← edist_eq_riemannianEDistOf_of_isMetricNorm g hEnorm, edist_lt_ofReal, Metric.mem_ball,
     dist_comm]
 
-/-- The LC14 binding: a normalized Hausdorff lower bound `L` for the metric ball gives the
-Riemannian ball-volume lower bound `L / 64`. -/
 theorem collapse_ballVolume_lower_of_normalizedHausdorffMeasure_lower
     [MeasurableSpace M] [BorelSpace M]
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)

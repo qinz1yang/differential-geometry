@@ -4,22 +4,6 @@ import DifferentialGeometry.Topology.Embedding.Lift
 import DifferentialGeometry.Topology.Manifold.InjectiveLocalDiffeomorph
 import DifferentialGeometry.Topology.Diffeomorph.FiberwiseAffine
 
-/-!
-# Fibre bundles over the circle: cutting along one fibre
-
-Chapter-14 assembly, lane ASM-L3 (design `docs/geometrization/chapter14/design-fc39-fc42-assembly-20261004.md`,
-§3 L3). For a smooth submersion `p : M → S¹` of a compact boundaryless manifold the vector field
-`∂θ` of the unit circle (`AddCircle.parameterTangent`) lifts to a compactly supported field on `M`
-(`exists_compactlySupported_relatedFlow_of_surjective`); its flow `Φ` covers the rotation,
-`p (Φ t x) = p x + t` (`exists_addCircle_flow`). Cutting along the fibre `f : F → M` over `0` gives
-the cut map `cutMap Φ f (z, s) = Φ s (f z)`, the monodromy `f (monodromy z) = Φ 1 (f z)`
-(`cutMap_add_one`), the fibre coordinate through the embedding (`fibreCoord`), and the strip
-charts: on `F × (α, α + 1)` the cut map is a partial diffeomorphism onto `p⁻¹ (S¹ ∖ {α})` with
-inverse (fibre coordinate, angle) (`exists_stripChart`), hence a local diffeomorphism with bijective
-differential everywhere. `exists_circleCut` packages the circle-valued form used by the L3
-statements (fibre over `1 : Circle`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -68,10 +52,6 @@ theorem parameterTangentFlow_apply (t : ℝ) (y : AddCircle (1 : ℝ)) :
   rw [heq]
   simp [γ]
 
-
-/-! ### The angle lift off one point of the circle -/
-
-/-- The representative in `[α, α + 1)` of a point of the unit circle. -/
 def angleLift (α : ℝ) (y : AddCircle (1 : ℝ)) : ℝ := (AddCircle.equivIco 1 α y : ℝ)
 
 theorem coe_angleLift (α : ℝ) (y : AddCircle (1 : ℝ)) :
@@ -123,8 +103,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M] [CompactSpace M]
 
-/-- **Circle flow.** A smooth submersion `p : M → AddCircle 1` of a compact boundaryless manifold
-has a smooth flow by diffeomorphisms covering the unit-speed rotation: `p (Φ t x) = p x + t`. -/
 theorem exists_addCircle_flow (p : M → AddCircle (1 : ℝ)) (hp : ContMDiff I 𝓘(ℝ, ℝ) ∞ p)
     (hsub : ∀ x, Surjective (mfderiv I 𝓘(ℝ, ℝ) p x)) :
     ∃ Φ : ℝ → M ≃ₘ⟮I, I⟯ M,
@@ -144,7 +122,6 @@ theorem exists_addCircle_flow (p : M → AddCircle (1 : ℝ)) (hp : ContMDiff I 
 
 end Flow
 
-
 theorem coe_ne_of_mem_Ioo {α x : ℝ} (hx : x ∈ Ioo α (α + 1)) :
     (x : AddCircle (1 : ℝ)) ≠ (α : AddCircle (1 : ℝ)) := by
   intro h
@@ -161,15 +138,12 @@ theorem p_of_mem_range {M F : Type*} {p : M → AddCircle (1 : ℝ)} {f : F → 
   have h : f z ∈ p ⁻¹' {0} := hr ▸ mem_range_self z
   exact h
 
-/-! ### Cutting a circle flow along one fibre -/
-
 section Fibre
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] {F : Type*}
 
-/-- The cut map of a flow along a fibre parametrization: `(z, s) ↦ Φ s (f z)`. -/
 def cutMap (Φ : ℝ → M ≃ₘ⟮I, I⟯ M) (f : F → M) (q : F × ℝ) : M := Φ q.2 (f q.1)
 
 theorem cutMap_apply (Φ : ℝ → M ≃ₘ⟮I, I⟯ M) (f : F → M) (z : F) (s : ℝ) :
@@ -199,7 +173,6 @@ theorem p_cutMap (hΦp : ∀ t x, p (Φ t x) = p x + t) (hr : range f = p ⁻¹'
     p (cutMap Φ f q) = q.2 := by
   rw [cutMap, hΦp, p_of_mem_range hr, zero_add]
 
-/-- The return of a point to the fibre over `0` along the flow, by its angle in `[α, α + 1)`. -/
 def fibreReturn (Φ : ℝ → M ≃ₘ⟮I, I⟯ M) (p : M → AddCircle (1 : ℝ)) (α : ℝ) (x : M) : M :=
   Φ (-angleLift α (p x)) x
 
@@ -230,7 +203,6 @@ theorem contMDiff_cutMap (hΦ : ContMDiff (𝓘(ℝ, ℝ).prod I) I ∞ (fun q :
     (hf : ContMDiff IF I ∞ f) : ContMDiff (IF.prod 𝓘(ℝ, ℝ)) I ∞ (cutMap Φ f) :=
   hΦ.comp (contMDiff_snd.prodMk (hf.comp contMDiff_fst))
 
-/-- The fibre coordinate of a point: its return to the fibre, read through `f`. -/
 def fibreCoord (hf : IsSmoothEmbedding IF I ∞ f) (hΦp : ∀ t x, p (Φ t x) = p x + t)
     (hr : range f = p ⁻¹' {0}) (α : ℝ) : M → F :=
   hf.lift (fibreReturn Φ p α) (range_fibreReturn_subset hΦp hr α)
@@ -265,8 +237,6 @@ theorem contMDiffAt_fibreCoord (hf : IsSmoothEmbedding IF I ∞ f)
   · rw [hcomp]
     exact hret
 
-/-- The monodromy of the fibre parametrization `f` along the flow:
-`f (monodromy z) = Φ 1 (f z)`. -/
 def monodromy (hf : IsSmoothEmbedding IF I ∞ f) (hΦ0 : Φ 0 = Diffeomorph.refl I M ∞)
     (hΦadd : ∀ s t, (Φ s).trans (Φ t) = Φ (s + t)) (hΦp : ∀ t x, p (Φ t x) = p x + t)
     (hr : range f = p ⁻¹' {0}) : F ≃ₘ⟮IF, IF⟯ F where
@@ -297,8 +267,6 @@ theorem f_monodromy_symm (hf : IsSmoothEmbedding IF I ∞ f) (hΦ0 : Φ 0 = Diff
   hf.comp_lift (g := fun z => Φ (-1) (f z))
     (range_flow_fibre_subset hΦp hr coe_neg_one_addCircle) z
 
-/-- Endpoint matching: the end `s + 1` of the cut map is the start `s`, twisted by the
-monodromy. -/
 theorem cutMap_add_one (hf : IsSmoothEmbedding IF I ∞ f) (hΦ0 : Φ 0 = Diffeomorph.refl I M ∞)
     (hΦadd : ∀ s t, (Φ s).trans (Φ t) = Φ (s + t)) (hΦp : ∀ t x, p (Φ t x) = p x + t)
     (hr : range f = p ⁻¹' {0}) (z : F) (s : ℝ) :
@@ -330,9 +298,6 @@ theorem fibreCoord_cutMap (hf : IsSmoothEmbedding IF I ∞ f) (hΦ0 : Φ 0 = Dif
   refine ⟨(fibreCoord_eq_iff hf hΦp hr).mpr ?_, hθ⟩
   rw [fibreReturn, hθ, cutMap, flow_neg_apply hΦ0 hΦadd]
 
-/-- **Strip chart (interval trivialization with endpoints, open form).** On the strip
-`F × (α, α + 1)` the cut map is a diffeomorphism onto the complement of the fibre over `α`; its
-inverse is (fibre coordinate, angle). -/
 theorem exists_stripChart (hf : IsSmoothEmbedding IF I ∞ f)
     (hΦ : ContMDiff (𝓘(ℝ, ℝ).prod I) I ∞ (fun q : ℝ × M => Φ q.1 q.2))
     (hΦ0 : Φ 0 = Diffeomorph.refl I M ∞) (hΦadd : ∀ s t, (Φ s).trans (Φ t) = Φ (s + t))
@@ -394,8 +359,6 @@ theorem bijective_mfderiv_cutMap (hf : IsSmoothEmbedding IF I ∞ f)
   rw [← he]
   exact e.bijective
 
-/-- **Affine strip chart.** Any affine reparametrization `s ↦ a + b s` (`b > 0`) of the cut map
-is a partial diffeomorphism on a strip `F × (u, v)` of `b`-length at most one. -/
 theorem exists_affineStripChart [Nonempty F]
     (hf : IsSmoothEmbedding IF I ∞ f)
     (hΦ : ContMDiff (𝓘(ℝ, ℝ).prod I) I ∞ (fun q : ℝ × M => Φ q.1 q.2))
@@ -428,8 +391,6 @@ theorem exists_affineStripChart [Nonempty F]
 
 end Fibre
 
-/-! ### Circle-valued submersions -/
-
 theorem diffeomorphCircle_coe (t : ℝ) :
     AddCircle.diffeomorphCircle (t : AddCircle (1 : ℝ)) = Circle.exp (2 * Real.pi * t) := by
   change AddCircle.homeomorphCircle (T := (1 : ℝ)) one_ne_zero (t : AddCircle (1 : ℝ)) = _
@@ -451,13 +412,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [TopologicalSpace HF] {IF : ModelWithCorners ℝ EF HF}
   [TopologicalSpace F] [ChartedSpace HF F] [Nonempty F]
 
-/-- **Cut of a fibre bundle over the circle along one fibre (interval trivialization with
-endpoints).** For a smooth submersion `p : M → S¹` of a compact boundaryless manifold and a
-smooth embedding `f` onto the fibre over `1`, there are a smooth cut map `Ψ : F × ℝ → M` and a
-monodromy diffeomorphism `φ` of `F` such that `Ψ (·, 0) = f`, `p ∘ Ψ` is the angle,
-the ends match through `φ` (`Ψ (z, s + 1) = Ψ (φ z, s)`), `Ψ` is injective on every half-open
-strip of length one and maps each such strip onto `M`, and every affine reparametrization on a strip of length at most one
-is a partial diffeomorphism. -/
 theorem exists_circleCut (p : M → Circle) (hp : ContMDiff I (𝓡 1) ∞ p)
     (hsub : ∀ x, Surjective (mfderiv I (𝓡 1) p x)) (f : F → M)
     (hf : IsSmoothEmbedding IF I ∞ f) (hr : range f = p ⁻¹' {1}) :

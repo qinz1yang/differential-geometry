@@ -9,7 +9,7 @@ open Set
 open DifferentialGeometry.Topology.ThreeManifold.Surgery
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.GeometricCutoffRecord
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord
 
 universe u
 
@@ -18,7 +18,6 @@ variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffPa
   {V HY Y : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
   [TopologicalSpace HY] [TopologicalSpace Y] [ChartedSpace HY Y]
   (J : ModelWithCorners ℝ V HY)
-
 
 variable [hCompact : CompactSpace {x : (H.event i).transition.trace.tubes.core // x ∉ (H.event i).transition.trace.retainedCore}]
   (fCore : C({x : (H.event i).transition.trace.tubes.core // x ∉ (H.event i).transition.trace.retainedCore}, Y))
@@ -72,4 +71,4 @@ theorem discardedDesc_contMDiffOn_of_collar_profile
   intro d hd
   exact (contMDiffAt_subtype_iff.mp (hlocal ⟨d, hd⟩)).contMDiffWithinAt
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.GeometricCutoffRecord
+end DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord

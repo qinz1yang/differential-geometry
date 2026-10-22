@@ -3,37 +3,17 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Assembl
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySphereRecPortsApplications
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyCertificateSphereFaces
 
-/-!
-# FC42 sphere recursion, packet S4 (group G2): a circle region restricted to one component
-
-Lane ASM-SPH2 (review 40 §2.5: "circle fibres are connected, so the component label is constant on
-fibres, and the local product charts give the clopen restriction of the base").
-
-* `CircleRegion.surjective_proj`: every base point has a fibre (the trivialization).
-* `CircleRegion.restrictClopen O hO`: the restriction to a CLOPEN set `O` of the base; the corner
-  charts are those centred in `O` (`CornerIn`, renumbered by `cornerInEquiv`); every corner chart
-  target is either inside `O` or disjoint from it (`rimBox 2` is connected). Base, domain,
-  projection and trivializations are those of `restrictBase` (`restrictDomain`, `restrictProj`,
-  `restrictTrivialization`), defining functions and rounding are restricted.
-* `CircleRegion.compBase R DQ i`: the base part of the component `i` (clopen; a fibre lies in the
-  component iff its base point does, `mem_compBase_iff`).
-* `CircleRegion.toComponent R DQ i`: the circle region of the component carrier
-  `componentCarrier Q DQ i` (the clopen restriction, with the domain moved into the component by
-  `compDomainDiffeo`); its cornered region, rounded region and fibres are the preimages of those of
-  `R` (`val_image_proj_preimage_toComponent`, `region_toComponent`, `rounded_toComponent`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 theorem isPreconnected_rimBox (r : ℝ) : IsPreconnected (rimBox r) := by
   have h : rimBox r = Ioo (-r) r ×ˢ Ioo (-r) r := by
@@ -46,7 +26,6 @@ namespace CircleRegion
 
 variable {W : CompactCarrier.{u}} (R : CircleRegion W)
 
-/-- Every base point has a nonempty fibre. -/
 theorem surjective_proj : Surjective R.proj := by
   intro b
   let x := (R.trivialization b).symm (⟨b, R.mem_neighborhood b⟩, 1)
@@ -70,28 +49,22 @@ theorem cornerChart_mem_target (k : Fin R.cornerCount) {v : ℝ × ℝ} (hv : v 
     R.cornerChart k v ∈ (R.cornerChart k).target :=
   (R.cornerChart k).map_source (by rw [R.cornerChart_source]; exact hv)
 
-/-! ## Restriction to a clopen set of the base -/
-
 section Clopen
 
 variable (O : TopologicalSpace.Opens R.Base)
 
-/-- The corners centred in `O`. -/
 abbrev CornerIn : Type :=
   {k : Fin R.cornerCount // R.cornerChart k (0, 0) ∈ O}
 
-/-- The corners centred in `O` form a finite type. -/
 instance cornerInFintype_ASMSPH2 : Fintype (R.CornerIn O) :=
   Fintype.ofFinite _
 
-/-- The numbering of the corners centred in `O`. -/
 def cornerInEquiv : Fin (Fintype.card (R.CornerIn O)) ≃ R.CornerIn O :=
   (Fintype.equivFin _).symm
 
 variable {O} (hO : IsClosed (O : Set R.Base))
 
 include hO in
-/-- A corner chart target is inside `O` or disjoint from it. -/
 theorem cornerChart_target_subset_of_mem {k : Fin R.cornerCount} {b : R.Base}
     (hb : b ∈ (R.cornerChart k).target) (hbO : b ∈ O) : (R.cornerChart k).target ⊆ O :=
   (R.isPreconnected_cornerChart_target k).subset_isClopen ⟨hO, O.isOpen⟩ ⟨b, hb, hbO⟩
@@ -108,7 +81,6 @@ theorem center_mem_of_mem {k : Fin R.cornerCount} {b : R.Base}
 theorem nonempty_of_cornerIn (k : R.CornerIn O) : Nonempty O :=
   ⟨⟨_, k.2⟩⟩
 
-/-- The restricted corner chart of a corner centred in `O`. -/
 def clopenCornerChart (k : R.CornerIn O) :
     PartialDiffeomorph 𝓘(ℝ, ℝ × ℝ) (𝓡 2) (ℝ × ℝ) O ∞ :=
   codRestrictOpens (R.cornerChart k.1) O (R.nonempty_of_cornerIn k)
@@ -141,7 +113,6 @@ theorem mem_iUnion_clopenCornerChart_iff {b : O} :
     rw [R.clopenCornerChart_val hO _ (h12 hv), Equiv.apply_symm_apply]
     exact hvb
 
-/-- **A circle region restricted to a clopen set of its base** (corners centred in the set). -/
 def restrictClopen : CircleRegion W where
   Base := O
   domain := R.restrictDomain O
@@ -254,7 +225,6 @@ theorem restrictClopen_cornerChart_val (k : Fin (R.restrictClopen hO).cornerCoun
       R.cornerChart (R.cornerInEquiv O k).1 v :=
   R.clopenCornerChart_val hO _ hv
 
-/-- A base set has the same preimage after the restriction (inside `O`). -/
 theorem val_image_proj_preimage_restrictClopen (A : Set R.Base) :
     Subtype.val '' ((R.restrictClopen hO).proj ⁻¹' (Subtype.val ⁻¹' A : Set O)) =
       Subtype.val '' (R.proj ⁻¹' (A ∩ O)) := by
@@ -269,13 +239,10 @@ end Clopen
 
 end CircleRegion
 
-/-! ## The base part of a component and the circle region of the component carrier -/
-
 namespace CircleRegion
 
 variable {Q : CompactCarrier.{u}} (R : CircleRegion Q) (DQ : Q.Components) (i : Fin DQ.count)
 
-/-- The base part of the component `i`. -/
 def compBase : TopologicalSpace.Opens R.Base :=
   ⟨R.proj '' {x | x.val ∈ DQ.piece i}, R.isOpenMap_proj _
     ((DQ.piece i).isOpen.preimage continuous_subtype_val)⟩
@@ -305,26 +272,23 @@ theorem isClosed_compBase : IsClosed (R.compBase DQ i : Set R.Base) := by
   rw [← isOpen_compl_iff, h]
   exact R.isOpenMap_proj _ ((DQ.closed i).isOpen_compl.preimage continuous_subtype_val)
 
-/-- The clopen restriction to the component base. -/
 abbrev compRegion : CircleRegion Q :=
   R.restrictClopen (R.isClosed_compBase DQ i)
 
 theorem compRegion_domain_subset : ((R.compRegion DQ i).domain : Set Q.Carrier) ⊆ DQ.piece i :=
   fun _ hx => (mem_compBase_iff (x := ⟨_, hx.fst⟩)).mp hx.snd
 
-/-- The domain of the component circle region, inside the component carrier. -/
-def compDomain : TopologicalSpace.Opens (GC.Topology.componentCarrier Q DQ i).Carrier :=
+def compDomain : TopologicalSpace.Opens (DifferentialGeometry.Topology.componentCarrier Q DQ i).Carrier :=
   TopologicalSpace.Opens.comap ⟨Subtype.val, continuous_subtype_val⟩ (R.compRegion DQ i).domain
 
 theorem compDomain_subset_interior :
-    ((R.compDomain DQ i : TopologicalSpace.Opens (GC.Topology.componentCarrier Q DQ i).Carrier) :
-      Set (GC.Topology.componentCarrier Q DQ i).Carrier) ⊆
-      (GC.Topology.componentCarrier Q DQ i).interior :=
+    ((R.compDomain DQ i : TopologicalSpace.Opens (DifferentialGeometry.Topology.componentCarrier Q DQ i).Carrier) :
+      Set (DifferentialGeometry.Topology.componentCarrier Q DQ i).Carrier) ⊆
+      (DifferentialGeometry.Topology.componentCarrier Q DQ i).interior :=
   fun _ hx => mem_componentInterior_iff.mpr ((R.compRegion DQ i).domain_interior hx)
 
-/-- The domain of the component circle region moved into the component carrier. -/
 def compDomainDiffeo :
-    R.compDomain DQ i ≃ₘ⟮(GC.Topology.componentCarrier Q DQ i).model, Q.model⟯
+    R.compDomain DQ i ≃ₘ⟮(DifferentialGeometry.Topology.componentCarrier Q DQ i).model, Q.model⟯
       (R.compRegion DQ i).domain where
   toFun x := ⟨x.val.val, x.2⟩
   invFun y := ⟨⟨y.val, R.compRegion_domain_subset DQ i y.2⟩, y.2⟩
@@ -333,15 +297,15 @@ def compDomainDiffeo :
   contMDiff_toFun := by
     apply (DifferentialGeometry.Topology.contMDiff_subtypeVal_comp_iff (J := Q.model)
       ((R.compRegion DQ i).domain) _).mp
-    have h : ContMDiff (GC.Topology.componentCarrier Q DQ i).model Q.model ∞
+    have h : ContMDiff (DifferentialGeometry.Topology.componentCarrier Q DQ i).model Q.model ∞
         (fun x : R.compDomain DQ i => (x.val.val : Q.Carrier)) :=
       (contMDiff_subtype_val (I := Q.model) (U := DQ.piece i)).comp
-        (contMDiff_subtype_val (I := (GC.Topology.componentCarrier Q DQ i).model)
+        (contMDiff_subtype_val (I := (DifferentialGeometry.Topology.componentCarrier Q DQ i).model)
           (U := R.compDomain DQ i))
     exact h
   contMDiff_invFun := by
     apply (DifferentialGeometry.Topology.contMDiff_subtypeVal_comp_iff
-      (J := (GC.Topology.componentCarrier Q DQ i).model) (R.compDomain DQ i) _).mp
+      (J := (DifferentialGeometry.Topology.componentCarrier Q DQ i).model) (R.compDomain DQ i) _).mp
     apply (DifferentialGeometry.Topology.contMDiff_subtypeVal_comp_iff (J := Q.model)
       (DQ.piece i) _).mp
     have h : ContMDiff Q.model Q.model ∞
@@ -349,8 +313,7 @@ def compDomainDiffeo :
       contMDiff_subtype_val
     exact h
 
-/-- **The circle region of the component carrier.** -/
-def toComponent : CircleRegion (GC.Topology.componentCarrier Q DQ i) :=
+def toComponent : CircleRegion (DifferentialGeometry.Topology.componentCarrier Q DQ i) :=
   (R.compRegion DQ i).ofDomainDiffeomorph (R.compDomain DQ i) (R.compDomain_subset_interior DQ i)
     (R.compDomainDiffeo DQ i)
 
@@ -359,7 +322,7 @@ theorem toComponent_domain :
   rfl
 
 variable {R DQ i} in
-theorem mem_toComponent_domain_iff {x : (GC.Topology.componentCarrier Q DQ i).Carrier} :
+theorem mem_toComponent_domain_iff {x : (DifferentialGeometry.Topology.componentCarrier Q DQ i).Carrier} :
     x ∈ (R.toComponent DQ i).domain ↔ x.val ∈ R.domain := by
   constructor
   · intro hx
@@ -383,7 +346,6 @@ theorem toComponent_cornerChart_val (k : Fin (R.toComponent DQ i).cornerCount) {
       R.cornerChart (R.cornerInEquiv (R.compBase DQ i) k).1 v :=
   R.clopenCornerChart_val (R.isClosed_compBase DQ i) _ hv
 
-/-- **Base sets have preimage-of-preimage fibres in the component.** -/
 theorem val_image_proj_preimage_toComponent (A : Set R.Base) :
     Subtype.val '' ((R.toComponent DQ i).proj ⁻¹' (Subtype.val ⁻¹' A : Set (R.compBase DQ i))) =
       Subtype.val ⁻¹' (Subtype.val '' (R.proj ⁻¹' A)) := by
@@ -417,9 +379,7 @@ theorem fibre_toComponent (b : (R.toComponent DQ i).Base) :
   simp only [mem_singleton_iff]
   exact ⟨fun h => h ▸ rfl, fun h => Subtype.ext h⟩
 
-/-- A point of the component over the domain of `R` lies in the component domain, with the same
-base point. -/
-theorem exists_toComponent_proj {x : (GC.Topology.componentCarrier Q DQ i).Carrier}
+theorem exists_toComponent_proj {x : (DifferentialGeometry.Topology.componentCarrier Q DQ i).Carrier}
     {y : R.domain} (hxy : x.val = y.val) :
     ∃ hx : x ∈ (R.toComponent DQ i).domain,
       (show R.compBase DQ i from (R.toComponent DQ i).proj ⟨x, hx⟩).val = R.proj y := by
@@ -429,4 +389,4 @@ theorem exists_toComponent_proj {x : (GC.Topology.componentCarrier Q DQ i).Carri
 
 end CircleRegion
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

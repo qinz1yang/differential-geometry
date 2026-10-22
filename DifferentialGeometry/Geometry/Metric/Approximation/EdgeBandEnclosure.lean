@@ -1,28 +1,11 @@
 import DifferentialGeometry.Geometry.Metric.Approximation.CoarseBorderDistance
 import Mathlib.Topology.MetricSpace.Lipschitz
 
-/-!
-# LFR36, metric part: the tested band is enclosed before any small-ball comparison
-
-Blueprint 207A, LFR36 (`lem:collapse-edge-prescribed-gradient-pinning`, A:28073–28208), first
-paragraph of the proof (A:28100–28118). For a coarse-border chart (LFR25.1 clauses, unbundled as in
-`CoarseBorderDistance.lean`), a scale `ρ` with `ρ(p) = 1` and `100ΔΛ ≤ 10⁻⁶`, a function `F` with the
-global value estimate `|F - d_A| ≤ μΔ` (the LFR34 output) and a tangential function `f` with
-`|f - u| ≤ μΔ` on `B(p, 100Δ)` (the LFR19 output for the chart's first coordinate `u`), `μ ≤ 10⁻⁶`:
-every point of the band (LFR36.1)
-`x ∈ B(p, 100Δ)`, `|f(x)| ≤ 10Δ`, `Δ/10 ≤ F(x)/ρ(x) ≤ 10Δ`
-lies in `B(p, 15Δ)` with `.09Δ < d_A(x) < 10.1Δ` (LFR36.3). The estimate `b_Q(x) ≤ d_A(x) + 2τΔ`
-(here with an extra `Δ/1000`) is obtained from the ORIGINAL chart at an almost-nearest border point,
-not from the smaller-ball estimate LFR25.2. If moreover `Δ ≥ 10⁶`, every point within `303` of such
-an `x` (the buffer `B_{d/q}(x, 300)`, `q ≤ 1.01`) lies in `B(p, 16Δ)` with `Δ/25 ≤ d_A ≤ 10.5Δ`,
-i.e. inside the smoothing region `C⁺` of LFR34. No nearest point, curvature or continuity is used.
--/
-
 set_option autoImplicit false
 
 open Set Metric
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 variable {X : Type*} [MetricSpace X]
 
@@ -31,7 +14,6 @@ section Chart
 variable {Q : X → WithLp 2 (ℝ × ℝ)} {p : X} {A : Set X} {Δ τ μ : ℝ} {Λ : NNReal}
   {ρ F f : X → ℝ}
 
-/-- **LFR36.3**: the tested band lies in `B(p, 15Δ)` and in the window `.09Δ < d_A < 10.1Δ`. -/
 theorem edgeBand_mem_ball_and_infDist_window (hΔ : 0 < Δ) (hτ : τ ≤ 1 / 10000)
     (hμ : μ ≤ 1 / 1000000) (hΛ : 100 * Δ * Λ ≤ 1 / 1000000)
     (hQp : Q p = 0)
@@ -52,7 +34,6 @@ theorem edgeBand_mem_ball_and_infDist_window (hΔ : 0 < Δ) (hτ : τ ≤ 1 / 10
   have hμΔ : μ * Δ ≤ Δ / 1000000 := by nlinarith
   have hxp : dist x p < 100 * Δ := hx
   have hx200 : x ∈ ball p (200 * Δ) := (show dist x p < 200 * Δ by linarith)
-  -- the scale at `x`
   have hρx : |ρ x - 1| ≤ 1 / 1000000 := by
     have h := hρ.dist_le_mul x p
     rw [Real.dist_eq, hρp] at h
@@ -68,7 +49,6 @@ theorem edgeBand_mem_ball_and_infDist_window (hΔ : 0 < Δ) (hτ : τ ≤ 1 / 10
   have hdlo : 9 / 100 * Δ < infDist x A := by nlinarith
   have hdhi : infDist x A < 101 / 10 * Δ := by nlinarith
   refine ⟨?_, hdlo, hdhi⟩
-  -- an almost-nearest border point
   obtain ⟨z, hzA, hxz⟩ := (infDist_lt_iff ⟨p, hpA⟩).mp
     (show infDist x A < infDist x A + Δ / 1000 by linarith)
   have hzp : dist z p < 190 * Δ := by
@@ -104,8 +84,6 @@ theorem edgeBand_mem_ball_and_infDist_window (hΔ : 0 < Δ) (hτ : τ ≤ 1 / 10
   change dist x p < 15 * Δ
   linarith
 
-/-- The `d/q`-ball of radius `300` about a band point (`q ≤ 1.01`) is inside `B(p, 16Δ)` and inside
-the LFR34 smoothing window `Δ/25 ≤ d_A ≤ 10.5Δ`, once `Δ ≥ 10⁶`. -/
 theorem edgeBand_buffer_subset {x : X} (hΔ : 1000000 ≤ Δ) (hx : x ∈ ball p (15 * Δ))
     (hxA : 9 / 100 * Δ < infDist x A) (hxA' : infDist x A < 101 / 10 * Δ)
     {y : X} (hy : dist x y < 303) :
@@ -121,4 +99,4 @@ theorem edgeBand_buffer_subset {x : X} (hΔ : 1000000 ≤ Δ) (hx : x ∈ ball p
 
 end Chart
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

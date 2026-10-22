@@ -11,12 +11,6 @@ open DifferentialGeometry.Geometry DifferentialGeometry.Topology
 open DifferentialGeometry.Tensor.Coordinates
 open scoped Topology ContDiff Manifold
 
-/-- The same literal root coordinate of the original Morrey leading projection
-carries its normal height to a `C²` height at the branch center. The actual
-leading-projection ROOT2 producer supplies the forward Hessian bound, and the
-inverse adaptation supplies the inverse bound. Neither bound is an input.
-The supplied disk, gradient coefficient, normal direction and coordinate remain
-unchanged throughout the composition. -/
 theorem DiskRegularity.ConsumerAudit.morrey_normalized_height_hessian_bound_of_root_coordinate
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] {M : Type*} [TopologicalSpace M]

@@ -5,7 +5,6 @@ import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.ChartLocalExistence.C
 import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.ChartLocalExistence.UniformExistence
 import DifferentialGeometry.Analysis.ODE.Flow.HigherRegularity.InfiniteOrder
 
-
 namespace DifferentialGeometry.Analysis.ODE
 
 open Bundle

@@ -1,34 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SLTLocalP6SL
 
-/-!
-# 局部合同 `hslabsLoc` 的 producer：hgood 时间分量 + 坏点尺度 trace stay（O-CH11-SLTPROD G1，后缀 `_P6SP`）
-
-SLTLOCAL（`P6SLTLocalP6SL`）把 anchor 处 J10 残余从全局阈值槽 `hslabSel : EventSlabsDerivative Ctime (Cg·R)`
-换成坏点尺度局部合同 `hslabsLoc`（前 slab 导数只在 trace 起点 `z` 的抛物深度 `c / max(Cg·R, R(t, z))` 内要）。
-本文件给 `hslabsLoc` 的 **producer**（anchor 帧：`H := prefixAt (j n).castSucc`、`G := event (j n) incoming`、
-`q := Cg·R`），结论 = `hanchor0_eventSlab_local_P6SL` 的 `hslabsLoc` 槽逐字：
-* `ObservedHistory.slabDeriv_prefix_of_hgood_stay_P6SP`（单实例核，PROVED）：前 slab `i` 内时刻 `v`、prefix
-  trace 点 `x`，若 `x` 在 hgood good region 内（**距离形** `hstay`）且 `Cg·R < R(v, x)` ⇒
-  `|∂_v R(·, x)| ≤ Ctime′·R²`（hgood `HasSpatialCanonicalTimeControl` 的**时间分量**；prefix → K 帧经
-  `Fin.castLE` 定义相等 + JG3 helper `activeStage_eq_of_mem_slab_P6JG3H` / `scalar_of_incoming_P6JG3H` /
-  `deriv_of_stage_P6JG3H`）。
-* `hslabsLoc_fixed_of_hgood_P6SP`（**固定 `c` 版**）/ `hslabsLoc_of_hgood_P6SP`（**∀ `c` 版**）/
-  `hslabsLoc_cstar_of_hgood_P6SP`（**`c⋆ := 1/(2·max(Ctime′, 1))` 版**，WBADAPT 用）：⇐ hgood 时间分量 +
-  `hwin` + `hL` + 显式局部 binder **`hstayLoc`**（同一 `c` 档）。两版不混写：固定 `c` 的 `hstayLoc`
-  只推出同一 `c` 的 `hslabsLoc`。
-* `hstayLoc` = `hdistW`（同 slab，anchor 已有输入）的**前 slab 坏点尺度孪生**：起点 `z ∈ B(y, Rad/√R)`、
-  prefix trace、`v` 在前 slab、`(t − v)·max(Cg·R, R(t, z)) ≤ c`、`Cg·R < R(v, trace 点)` ⇒ trace 点在 `v`
-  时刻留在 hgood good region（`d_v(seed(v), ·) ≤ d_σ(seed, y) + L/√R`）。**纯距离形**：无导数、无阈值比较。
-* `ObservedHistory.hanchor0_eventSlab_prod_P6SP`（PROVISIONAL[`hWBloc`, `hstayLoc`]）：SLTLOCAL
-  anchor 切换逐字，`hslabsLoc` 槽由本文件 ∀ `c` 版 producer 付清（`hWBloc` 由 WBADAPT /
-  `hWBloc_of_hTPloc_P6SL` 付）。
-**`hstayLoc` 未证**（repair target 见 state-O-CH11-SLTPROD）：逐 slab 段 ⇐ DISTLA `hdistL_of_witness_P6DL`
-（slab 内 first-exit + worldline ODE `R ≤ 2M` + witness 尺度，`M = max(Cg·R, R(z))`）；**真缺口 = surgery
-crossing 距离比较**（`d_pre(O, x) ≤ d_post(O, x) + C·h_e`）+ `hsepX` + 窗口内 `Σ h_e` 有界，树里没有。
-**不声称 J10 已去。** 生成器 `build-logs/scratch/O-CH11-SLTPROD/gen/gen1.py`（`hslabsLoc` 槽与 anchor 陈述从
-tracked `P6SLTLocalP6SL.lean`（sha256 `bcc5186f…`）assert 切出）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -36,20 +7,17 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 namespace ObservedHistory
 
-/-- **单实例核（`_P6SP`，PROVED）**：前 slab 导数 ⇐ hgood **时间分量** + 距离形 stay。`K.prefixAt k` 的 slab
-`i`（= `K` 的 slab `Fin.castLE _ i`）内时刻 `v'`、trace 点 `x`：`x` 在 hgood good region 内（`hstay`，对与 `x`
-`HEq` 的 `stageAt v'` 点）且 `Cg·R < R(v', x)` ⇒ `|∂_v R(·, x)| ≤ Ctime′·R(v', x)²`。 -/
 theorem slabDeriv_prefix_of_hgood_stay_P6SP {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
     (K : RetainedCoreHistory.{u}) (k : Fin (K.eventCount + 1))
     {Tn aSeed σ : Icc (0 : ℝ) K.toHistory.horizon} (haT : aSeed ≤ Tn) (hsT : σ ≤ Tn)
@@ -101,10 +69,6 @@ theorem slabDeriv_prefix_of_hgood_stay_P6SP {eps C1' C2' : ℝ} {Ctime' : ℝ≥
     hv2.trans_le (K.toHistory.time_le_horizon_at _)
   exact K.deriv_of_stage_P6JG3H e hact.symm v' x x' hx' (hg.2 htv hvh)
 
-/-- **固定 `c` 版 producer（`_P6SP`，PROVED ⇐ 显式 binder `hstayLoc`）**：对**一个固定的** `c`，
-`hstayLoc`（同一 `c`）⇒ `hslabsLoc`（同一 `c`）。证明：guard `(t − v)·max(Cg·R, R(t, z)) ≤ c` 与 `1 ≤ Cg`
-给 `(t − v)·R ≤ max c 1` ⇒ `v ≥ σ − max c 1 / R ≥ aSeed`（`hwin`）且 `≥ σ − L²/R`（`L → ∞`）；
-再逐点调 `slabDeriv_prefix_of_hgood_stay_P6SP`（hgood **时间分量**）。 -/
 theorem hslabsLoc_fixed_of_hgood_P6SP {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ} (hCg : 1 ≤ Cg)
     {K : ℕ → RetainedCoreHistory.{u}}
     {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ} (hjt : ∀ n, (K n).time (j n).castSucc < t n)
@@ -212,9 +176,6 @@ theorem hslabsLoc_fixed_of_hgood_P6SP {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg
     (seedTrace n) (y n) (R n) (L n) (hgood n) i (Btr.point i.castSucc hf (Fin.le_last _)) v' hav
     hvs hv.1 hv.2 hLv (hst i first hf z hz Btr v hv hBv hcv hq v' hav hvs rfl) hq
 
-/-- **∀ `c` 版 producer（`_P6SP`，PROVED ⇐ 显式 binder `hstayLoc`）**：`hslabsLoc` 槽逐字
-（SLTLOCAL `hanchor0_eventSlab_local_P6SL` 的形，`∀ Rad B c, ∀ᶠ n`）⇐ hgood 时间分量 + `hwin` + `hL` +
-`hstayLoc`（∀ `c`）。逐 `c` 调固定 `c` 版；两版不混写。 -/
 theorem hslabsLoc_of_hgood_P6SP {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ} (hCg : 1 ≤ Cg)
     {K : ℕ → RetainedCoreHistory.{u}}
     {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ} (hjt : ∀ n, (K n).time (j n).castSucc < t n)
@@ -291,9 +252,6 @@ theorem hslabsLoc_of_hgood_P6SP {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ
     hslabsLoc_fixed_of_hgood_P6SP hCg hjt htj σ hσ y yG R hR Tn aSeed haT hsT has pT seedTrace
       L hL hgood hwin c (fun Rad' B' => hstayLoc Rad' B' c) Rad B
 
-/-- **固定 `c⋆ := 1/(2·max(Ctime′, 1))` 版 producer（`_P6SP`，PROVED ⇐ 显式 binder `hstayLoc⋆`）**：
-WBADAPT（`shortSLT_guarded_C11KX` 适配 `hWBloc`）用的固定常数形——一次小时间 ODE（BTSC：深度
-`≤ 1/(2·Ctime′·M)` ⇒ `R ≤ 2M`）只覆盖这一档 `c`。固定 `c` 版的实例，**不**推出 ∀ `c` 版。 -/
 theorem hslabsLoc_cstar_of_hgood_P6SP {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ} (hCg : 1 ≤ Cg)
     {K : ℕ → RetainedCoreHistory.{u}}
     {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ} (hjt : ∀ n, (K n).time (j n).castSucc < t n)
@@ -375,13 +333,6 @@ end ObservedHistory
 
 namespace ObservedHistory
 
-/-- **anchor consumer（kernel 帧，`_P6SP`，PROVISIONAL[`hWBloc`, `hstayLoc`]）**：SLTLOCAL
-`hanchor0_eventSlab_local_P6SL` 逐字，`hslabsLoc` 槽换成 `hstayLoc`（∀ `c` 版，Kh 帧），由本文件
-`hslabsLoc_of_hgood_P6SP`（hgood 时间分量 + `hwin` + `hL`）付清。前提里无 `hslabsLoc`、无 `hslabSel`
-（ANCHOR5 全局 `EventSlabsDerivative Ctime (Cg·R)`）、无 `hslabsSel`。剩 `hWBloc`
-（WBADAPT `shortSLT_guarded_C11KX` 适配 / `hWBloc_of_hTPloc_P6SL`）与 `hstayLoc`（纯距离 trace stay，
-repair target = surgery crossing 距离比较）。
-结论 = kernel 内 `hanchor0` 逐字形（喂 `exists_hctrl_lateHI_noJ10_P6JA` 的 `hanchor0`）。 -/
 theorem hanchor0_eventSlab_prod_P6SP
     (hWBloc : ∀ (ε : ℝ), ε ≤ coneAccuracy → ∀ (κ C1 C2 : ℝ), 0 < κ → ∀ (Ctime Cgrad : ℝ≥0)
       (phi : ℝ → ℝ), Perelman.AdmissiblePinchingFunction phi → ∀ (A : ℝ), 0 < A →
@@ -583,4 +534,4 @@ theorem hanchor0_eventSlab_prod_P6SP
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

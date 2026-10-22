@@ -11,7 +11,6 @@ namespace DifferentialGeometry.Topology.BallChart
 
 variable {n : ℕ}
 
-
 local instance : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin (n + 1))) = n + 1) := ⟨by simp⟩
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin (n + 1))) M]

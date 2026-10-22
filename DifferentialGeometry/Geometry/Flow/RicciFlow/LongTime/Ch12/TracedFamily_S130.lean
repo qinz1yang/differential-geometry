@@ -1,31 +1,17 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SeedsKL84EventSeed_S94
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.TracedBallPath_S88
 
-/-!
-# CH12-S130, group 1: the traced family of a centre trace (regular AND event times), ball-located barrier
-
-`[FROZEN] CH12-S130 G1` (see DELIVERIES): `traced_family_of_trace_S130` -- a backward trace `Y` of the centre `y`
-over `[a₀, t]` with `|Rm| ≤ K/r²` on the `20 r`-balls along it (`hbound`) and the located barrier at the events
-crossed (`hbar`, the clause of `record_seed_tracedRegion_ball_S88`) gives `isTracedRegion u (Y u) (2r) (τ r²) (K/r²)`
-for EVERY `u ∈ [a₀ + τ r², t]`.
-
-`record_seed_tracedRegion_ball_S88` needs a regular start time (`H.time (H.activeStage t) < t`); at an event time
-`t = H.time i.succ` the ball-located variant is a copy of the S94 event-time construction
-(`pathState_initial_event_S94` / `bounded_trace_of_seed_path_event_S94`), with `hprotect` in the ball form of S88
-(the ball hypothesis is automatic for the seed path: it has length `≤ 3 r < 20 r` about the centre).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+  DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
   DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
   DifferentialGeometry.Geometry.Riemannian
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -155,7 +141,6 @@ theorem pathState_initial_event_ball_S130 (H : ObservedHistory.{u})
     exact (terminalRmNormSq_congr_CX2 H i _ (η 1).property hp).trans_le
       (Real.sqrt_le_iff.mp (hηnorm 1 ⟨zero_le_one, le_rfl⟩)).2
 
-/-- The finite backward induction of `bounded_trace_of_seed_path_CX2`, started at an event time. -/
 theorem bounded_trace_of_seed_path_ball_event_S130 (H : ObservedHistory.{u})
     {a t : Icc (0 : ℝ) H.horizon} (hat : a < t)
     (hev : H.time (H.activeStage t) = t.val) (ht0 : 0 < t.val)
@@ -237,9 +222,6 @@ theorem bounded_trace_of_seed_path_ball_event_S130 (H : ObservedHistory.{u})
     (hprotect i hai hi.le)
   exact hfinish _ S
 
-
-/-- `record_seed_tracedRegion_ball_S88` at an event time: `hregular` replaced by
-`H.time (H.activeStage t) = t`, `0 < t` (the S94 construction with the ball-located barrier). -/
 theorem record_seed_tracedRegion_ball_event_S130 (H : ObservedHistory.{u})
     {a t : Icc (0 : ℝ) H.horizon} {τ r K : ℝ}
     (hτ : 0 < τ) (hr : 0 < r) (hK : 0 < K)
@@ -278,8 +260,6 @@ theorem record_seed_tracedRegion_ball_event_S130 (H : ObservedHistory.{u})
   intro i hf hl γ hγ hclip hRm hball q hcross
   exact lift_outgoing_path_of_barrier_in_S88 _ (hbar i hf hl) γ hball hγ hclip hRm q hcross
 
-/-- **[FROZEN] CH12-S130 G1.**  The traced family of a centre trace: for every `u ∈ [a₀ + τ r², t]` (regular or
-event time) the centre `Y u` has a traced region of radius `2 r`, depth `τ r²`, bound `K / r²`. -/
 theorem traced_family_of_trace_S130 (H : ObservedHistory.{u})
     {a₀ t : Icc (0 : ℝ) H.horizon} (ha₀t : a₀ ≤ t) {τ r K : ℝ}
     (hτ : 0 < τ) (hr : 0 < r) (hK : 0 < K) (hexp : Real.exp (9 * K * τ) < 2)
@@ -340,4 +320,4 @@ theorem traced_family_of_trace_S130 (H : ObservedHistory.{u})
   · exact record_seed_tracedRegion_ball_event_S130 H hτ hr hK hexp (a := au) (t := u) rfl haue hev
       (by linarith only [hau, h0, hdepth]) (hself _) Yu hb' hbar'
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

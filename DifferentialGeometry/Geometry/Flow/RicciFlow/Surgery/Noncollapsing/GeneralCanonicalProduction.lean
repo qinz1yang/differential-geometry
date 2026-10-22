@@ -1,8 +1,9 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.GeneralInitialBound
+
 set_option autoImplicit false
 noncomputable section
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-namespace GC.GeneralFlow
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery
 universe u
 
 theorem general_small_scale_noncollapsing (P : OrientedThreeStage.{u}) (g : P.Metric) :
@@ -23,7 +24,7 @@ theorem general_finite_geometric_horizon
       (∀ i : Fin K.eventCount, (K.coreEvent i).transition.boundaryFrameReversing) ∧
       (∀ i : Fin K.eventCount, (K.coreEvent i).toMetricCutCapEvent.poincareStandardDiscarded) ∧
       ∀ i : Fin K.eventCount,
-        GC.Surgery.ActualMetricEventGeometry (K.coreEvent i).toMetricCutCapEvent :=
+        DifferentialGeometry.RicciFlow.Surgery.ActualMetricEventGeometry (K.coreEvent i).toMetricCutCapEvent :=
   finite_geometric_horizon P g (general_strong_canonical P g) B hB
 
-end GC.GeneralFlow
+end DifferentialGeometry.RicciFlow.Surgery

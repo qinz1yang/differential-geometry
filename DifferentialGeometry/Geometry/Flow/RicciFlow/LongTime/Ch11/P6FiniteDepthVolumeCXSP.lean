@@ -2,15 +2,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BoundedC
 
 set_option autoImplicit false
 
-/-!
-# CX-SPINE G3：固定正归一深度与固定正 κ尺度下的 terminal volume producer
-
-源证明：Local/BoundedCurvatureAtDistanceConeWindow_P6WA:52–231。保留实际 tested κ、
-trace buffer、窗口导数与 pinching；将深度趋无穷改为统一正下界 β。
-内部 θ 同时受 Aβ/2 控制，重新取 controlled-ball 半径，输出真实 terminal volume 下界。
-归一化 κ测试尺度只要求固定 σ₀>0，不要求趋无穷。
--/
-
 noncomputable section
 
 open Set Filter
@@ -18,9 +9,9 @@ open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 universe u
 
@@ -30,7 +21,6 @@ private local instance {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingS
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)
 
 open ObservedHistory in
-/-- 固定正深度与固定正归一 κ测试半径足以生产 compactness 所需的 terminal volume 界。 -/
 theorem RetainedCoreHistory.normalized_terminal_volume_of_fixed_depth_CXSP
     (Phi : ℝ → ℝ) (hPhi : Perelman.AdmissiblePinchingFunction Phi) {C : ℝ≥0}
     (H : ℕ → RetainedCoreHistory.{u})
@@ -233,5 +223,4 @@ theorem RetainedCoreHistory.normalized_terminal_volume_of_fixed_depth_CXSP
     (by linarith only [hab.le]) B hB hBr hn.1 hy (by simpa only [hBRadius] using himage) hBσ
     (fun t ht hts hct => htested n t ht hts (hwn.trans hct))
 
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

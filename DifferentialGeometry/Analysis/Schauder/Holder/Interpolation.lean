@@ -4,7 +4,6 @@ import Mathlib.Topology.ContinuousMap.Bounded.Normed
 
 noncomputable section
 
-
 open Set
 open scoped BoundedContinuousFunction NNReal
 

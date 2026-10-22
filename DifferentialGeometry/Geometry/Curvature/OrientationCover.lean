@@ -1,8 +1,6 @@
 import DifferentialGeometry.Geometry.Curvature.LocalPullback
 import DifferentialGeometry.Geometry.Metric.OrientationCover
 
-
-
 noncomputable section
 open Bundle Manifold
 open scoped Manifold ContDiff

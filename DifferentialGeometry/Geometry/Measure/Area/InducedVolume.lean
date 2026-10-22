@@ -8,11 +8,6 @@ import DifferentialGeometry.Bundle.TangentOpenRestriction
 import DifferentialGeometry.Topology.Manifold.OpenSubtype
 import Mathlib.Analysis.InnerProductSpace.PiL2
 
-/- Scratch only. This identifies the canonical volume of the actual induced
-metric with the original complex-plane measure weighted by exactly one actual
-disk density. The arbitrary chart-basis Haar normalization is canceled using
-the Euclidean reference metric and Complex.orthonormalBasisOneI. -/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -95,9 +90,6 @@ private theorem volume_eq_complex_jacobian_withDensity
   funext z
   rw [volumeDensity_eq_complex_jacobian]
 
-/-- Canonical volume of the same actual induced metric on an open complex
-domain. This theorem uses the original area density based on `1, I`; it has
-no measure-normalization, conformality, stability, or Hessian premise. -/
 theorem riemannianVolumeMeasure_induced_complex_open
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]

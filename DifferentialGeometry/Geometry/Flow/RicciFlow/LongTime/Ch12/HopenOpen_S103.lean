@@ -3,31 +3,18 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.WeakStrong_S85
 
 set_option autoImplicit false
 
-/-!
-# CH12-S103 / G2: `hopen` of the first-failure bootstrap (openness of `Weak (η)` from `Strong (η/2)`)
-
-* `uniform_defect_core_S103` : abstract compactness core.  On a compact manifold, with `Q r`, `D r`
-  quadratic in the tangent vector and jointly continuous on `[s, s'] × TangentBundle`, if
-  `|D s| ≤ (η/2) Q s` on the vectors over `T`, then `|D r| ≤ η Q r` over `T` for `r ∈ [s, s + ε]`
-  (unit-sphere bundle of `g_s` over `closure T`, `metricUnitOn_compact`).
-* `defect_open_stage_S103` : the same for `D r = 2 r Ric_r(V,V) + g_r(V,V)`, `Q r = g_r(V,V)` of a stage
-  (joint continuity = `ricci_jointly_continuous_S103`).
-* `hopen_S103` : the `hopen` binder of `weak_bootstrap_S93` (needs `0 < η`; it is false at `η = 0`).
--/
-
 noncomputable section
 
 open Set Filter Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
+  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
-  DifferentialGeometry.Geometry.Riemannian GC.LongTime
+  DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff Topology
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u v
 
-/-- Abstract compactness core of `hopen`. -/
 theorem uniform_defect_core_S103 {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [CompactSpace M]
@@ -114,8 +101,6 @@ theorem uniform_defect_core_S103 {E : Type*} [NormedAddCommGroup E] [NormedSpace
       nlinarith
     linarith
 
-/-- **G2 stage version**: the defect `|2 r Ric(V,V) + g_r(V,V)| ≤ η g_r(V,V)` persists on `[s, s + ε]`
-from `(η/2)` at `s`, uniformly over every `T ⊆ stage j` (all vectors). -/
 theorem defect_open_stage_S103 (K : ObservedHistory.{u}) (j : Fin (K.eventCount + 1))
     {s s' : ℝ} (hss' : s < s') (hdom : Icc s s' ⊆ K.stageDomain j)
     (hlt : ∀ r ∈ Icc s s', r < K.horizon) {η : ℝ} (hη : 0 < η) (T : Set (K.stage j).Carrier)
@@ -141,8 +126,6 @@ theorem defectAll_of_stage_S103 (K : ObservedHistory.{u}) (j0 : Fin (K.eventCoun
   subst hact
   exact h
 
-/-- **G2** : the `hopen` binder of `weak_bootstrap_S93` (shape verbatim, plus `0 < η` : at `η = 0` it is
-false in general). -/
 theorem hopen_S103 (K : ObservedHistory.{u}) (j0 : Fin (K.eventCount + 1)) {X : Type v}
     (J : X → (K.stage j0).Carrier) (B : Set X) {η t : ℝ} (hη : 0 < η) (ht0 : 0 < t)
     (h2t : 2 * t ≤ K.horizon) :
@@ -174,4 +157,4 @@ theorem hopen_S103 (K : ObservedHistory.{u}) (j0 : Fin (K.eventCount + 1)) {X : 
   refine ⟨survAt_of_actS_eq_S85 K j0 J B (hact r hr').symm hW.1, ?_⟩
   exact defectAll_of_stage_S103 K j0 J B hrj fun _ x hx z hz V => hmain r hr z ⟨x, hx, hz⟩ V
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

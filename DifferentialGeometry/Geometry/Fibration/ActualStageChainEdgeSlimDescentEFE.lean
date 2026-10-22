@@ -2,37 +2,15 @@ import DifferentialGeometry.Geometry.Fibration.ActualStageChainSlimM2DomainZSP35
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeZeroDescentEFE
 import DifferentialGeometry.Topology.Ehresmann.ArcEndDescentEFE
 
-/-!
-# EDP05, slim faces: the descended defining identity on the edge stage
-
-Lane S-EDP-FDC3, group G8 (EDP05, slim half; draft 74 D74-11 / D74-14 layers 1–2).
-Blueprint `master207B.tex`, EDP05 (B:7040–7090): "If it meets a slim boundary, its constant `π₂E`
-makes `π₃E` constant; GAF07 and ZSP04 identify the WHOLE latter fiber with that slim boundary. Thus
-the entire disk lies in the same component of `∂M₂`. ... For a slim face use a local coordinate
-defining its chosen endpoint in `D₃`, composed with `π_{2,3}` on the base. This latter composition
-has its required domain: the whole compact edge disk lies in the open set `X₃`; properness of `f₂`
-gives a base neighborhood whose whole disks stay in `X₃`."
-
-* `slim_free_end_tube_descent_EFE`: ZSP05's tube over a free arc end of `D₃` with the defining
-  function exported as `h = a ∘ f₃` (kernel `exists_arc_end_tube_descent_EFE`, `a` smooth on the
-  block space);
-* `edge_slim_face_descent_EFE`: for a point `x` of the whole fibre `f₃⁻¹(y)` over a free end `y`:
-  (hface) the whole `π₂E`-fibre through `x` lies in `M₂ = M₁ ∖ int_{M₁} M^slim(K₃)`;
-  (hdesc) an open `N ∋ π₂E x` of the block space and a smooth `hh = a ∘ π_{2,3}` with
-  `z ∈ M₂ ↔ hh(π₂E z) ≥ 0` for all `z` with `π₂E z ∈ N`, and the ambient `F = h` (nonzero
-  differential at `x`) with `F = hh ∘ π₂E`. The domain `N = (π₂E '' U^c)^c` is the properness
-  argument, using compactness of `X`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
-open GC.GraphManifold GC.Endpoint
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Topology DifferentialGeometry.Topology.Ehresmann
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -63,9 +41,6 @@ variable {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3} {cadj : ℝ}
   {P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
     T V vs ζ Λz oM}
 
-/-- **The tube over a free arc end, inside `M₁`, with `h = a ∘ f₃`** (the kernel tube
-`exists_arc_end_tube_descent_EFE` for the proper submersion `f₃`, as ZSP05's
-`slim_free_end_tube_ZSP35`, with the extra open set `G ∋ y`, `G ∩ Bs ⊆ C₃`). -/
 theorem slim_free_end_tube_descent_EFE
     (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
     (hεr : εr < 1 / 2) (D₃ : SmoothCompactOneDomain_BCF C.slimBs_ZSP35)
@@ -94,11 +69,6 @@ theorem slim_free_end_tube_descent_EFE
   rw [← hsat] at this
   exact this.1
 
-/-- **EDP05 along a slim face** (hface and hdesc, pointwise on whole `π₂E`-fibres): for a point `x`
-of the whole fibre `f₃⁻¹(y)` over a free arc end `y ∈ int C₃` of `D₃` (`M^slim = f₃⁻¹(D₃)`):
-the whole `π₂E`-fibre through `x` lies in `M₂ = M₁ ∖ int_{M₁} M^slim`; and there are an open
-`N ∋ π₂E x` of the block space and a smooth `hh` with `z ∈ M₂ ↔ hh(π₂E z) ≥ 0` for all `z` with
-`π₂E z ∈ N`, together with an ambient `F` of nonzero differential at `x` with `F = hh ∘ π₂E`. -/
 theorem edge_slim_face_descent_EFE
     (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
     (hεr : εr < 1 / 2) (K₃ D₃ : SmoothCompactOneDomain_BCF C.slimBs_ZSP35)

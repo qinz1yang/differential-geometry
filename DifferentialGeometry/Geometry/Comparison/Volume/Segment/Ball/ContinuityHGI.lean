@@ -1,13 +1,5 @@
 import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Polar.Basic
 
-/-!
-# Ball-volume continuity for `C^∞` manifolds (S-HG-INTAKE, suffix `_HGI`)
-
-Donor file `Geometry/Comparison/Volume/Segment/Ball/Continuity.lean` (467465bc6c) with the
-theorem renamed `segmentBall_vol_cont_HGI`.  The tracked file of the same path assumes
-`IsManifold I (⊤ : WithTop ℕ∞) M` (analytic), the donor assumes `IsManifold I ∞ M`.
--/
-
 set_option autoImplicit false
 
 noncomputable section

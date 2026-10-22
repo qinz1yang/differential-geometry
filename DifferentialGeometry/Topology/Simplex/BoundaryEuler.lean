@@ -14,7 +14,6 @@ private def boundaryRealizationCoordinates (n : ℕ) :
     ((Homeomorph.ulift.trans (Convexity.StdSimplex.coordinateHomeomorph ℝ (Fin (n + 1)))).subtype
       (fun _ => Iff.rfl))
 
-
 theorem finiteHomologyType_boundary (k : Type) [Field k] (n : ℕ) :
     DifferentialGeometry.Homology.finiteHomologyType k (TopCat.of (boundary (Fin (n + 1)))) :=
   (DifferentialGeometry.Homology.finiteHomologyType_iff_of_homeomorph k (boundaryRealizationCoordinates n)).mp
@@ -37,7 +36,6 @@ private theorem boundary_count {n d : ℕ} (hd : d < n) :
   rw [card_facesOfCard_boundarySimplex_of_lt _ (d + 1) (by omega) (by simpa)]
   simp only [Finset.card_univ, Fintype.card_fin]
   simp
-
 
 theorem eulerChar_boundary (k : Type) [Field k] (n : ℕ) :
     DifferentialGeometry.Homology.eulerChar k (TopCat.of (boundary (Fin (n + 1)))) = 1 - (-1 : ℤ)^n := by

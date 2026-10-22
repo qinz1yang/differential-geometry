@@ -17,7 +17,6 @@ variable {E H M : Type*}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [CompactSpace M] [I.Boundaryless]
 
-/-- Compact-carrier sublevel transport needs transversality only on the actual boundary level. -/
 theorem exists_diffeomorph_sublevel_of_level_transport
     (g : M × ℝ → ℝ) (hg : ContMDiff (I.prod 𝓘(ℝ)) 𝓘(ℝ) ∞ g) (c : ℝ)
     (hreg : ∀ τ ∈ Icc (0 : ℝ) 1, ∀ x, g (x, τ) = c →
@@ -29,7 +28,6 @@ theorem exists_diffeomorph_sublevel_of_level_transport
   exact exists_diffeomorph_image_sublevel_of_band_transport g hg c hε
     (fun τ hτ x hx => hmargin τ hτ x (mem_univ x) (by simpa only [Real.norm_eq_abs] using hx))
 
-/-- A compactly supported ambient diffeomorphism moves a round disk and its boundary circle. -/
 theorem exists_compactSupport_moving_roundDisk :
     ∃ Ψ : (ℝ × ℝ) ≃ₘ⟮𝓘(ℝ, ℝ × ℝ), 𝓘(ℝ, ℝ × ℝ)⟯ (ℝ × ℝ),
       (∃ K : Set (ℝ × ℝ), IsCompact K ∧ ∀ x ∉ K, Ψ x = x) ∧

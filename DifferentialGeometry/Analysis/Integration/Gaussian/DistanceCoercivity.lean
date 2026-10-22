@@ -69,7 +69,7 @@ theorem sq_div_le_of_upper_dini_sqrt_sum_bound
 
 end DifferentialGeometry.Analysis
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 private theorem square_le_sum_of_sqrt_bound {d L₁ L₂ : ℝ}
     (hd : 0 ≤ d) (hL₁ : 0 ≤ L₁) (hL₂ : 0 ≤ L₂)
@@ -205,4 +205,4 @@ theorem two_point_coercivity_of_upper_dini_bound
     (by norm_num : (0 : ℝ) < 1) hL₁ hL₂ hcont hac hzero hnonneg
     (by simpa only [Real.one_rpow, mul_one] using hdini)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

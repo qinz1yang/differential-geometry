@@ -1,23 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoff
 
-/-!
-# Deep backward necks (C12X, S16 `hwin` route β; O-C12X-S16H G4a)
-
-The record field `GeometricCutoffRecord.backward` stores an `IncomingBackwardNeck` of depth
-exactly `r_α² = R_term(c_α)⁻¹` (`nominalRadius_sq_eq_inv_scalar_C12X`).  For far-early window
-points the depth-one window `[t - R(y,t)⁻¹, t]` of a full strong neck can start before
-`time i.succ - r²` (by up to `O(δ) r²`), and no hypothesis of `hwin` controls the flow there.
-
-Route β (lead decision, P1): the record producer supplies a backward neck of depth `θ r²`,
-`θ > 1` fixed.  `IncomingBackwardNeckDeep_C12X` is that contract: it extends the depth-one
-`IncomingBackwardNeck` (so the projection is `toIncomingBackwardNeck`) by charts, crossings,
-metric identification, jets and parabolic closeness on `[-θ, 0]`, for the same metric family.
-
-* `IncomingBackwardNeck.toDeepOne_C12X`: depth `θ = 1` is exactly the old contract.
-* `window_fits_of_depth_C12X`, `window_fits_two_C12X`: a depth `θ r²` covers the closed
-  depth-one window of `(y, t)`, `t ≥ time i.succ`, once `1 ≤ θ R r²` (`θ = 2`: `R r² ≥ 1/2`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -27,15 +9,12 @@ open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovC
 open DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 variable (H : ObservedHistory.{u}) (i : Fin H.eventCount)
 
-/-- A backward neck of depth `θ r²` (`θ ≥ 1`): the depth-one `IncomingBackwardNeck` together
-with stage charts, regular crossings, metric identification, time jets and parabolic
-`δ`-closeness to the shrinking cylinder on the normalized window `[-θ, 0]`. -/
 structure IncomingBackwardNeckDeep_C12X {δ : ℝ} {k : ℕ}
     (neck : NormalizedNeck (H.event i).terminal.metric δ k) (r θ : ℝ)
     extends IncomingBackwardNeck H i neck r where
@@ -97,8 +76,6 @@ structure IncomingBackwardNeckDeep_C12X {δ : ℝ} {k : ℕ}
 
 variable {H i}
 
-/-- Depth `θ = 1` is exactly the depth-one contract: every `IncomingBackwardNeck` is a deep
-backward neck of depth one. -/
 def IncomingBackwardNeck.toDeepOne_C12X {δ : ℝ} {k : ℕ}
     {neck : NormalizedNeck (H.event i).terminal.metric δ k} {r : ℝ}
     (N : IncomingBackwardNeck H i neck r) : IncomingBackwardNeckDeep_C12X H i neck r 1 where
@@ -120,14 +97,12 @@ namespace IncomingBackwardNeckDeep_C12X
 
 variable {δ : ℝ} {k : ℕ} {neck : NormalizedNeck (H.event i).terminal.metric δ k} {r θ : ℝ}
 
-/-- The deep window starts no later than the depth-one window. -/
 theorem start_le (D : IncomingBackwardNeckDeep_C12X H i neck r θ) :
     H.time i.succ - θ * r ^ 2 ≤ H.time i.succ - r ^ 2 := by
   have h1 := D.one_le_depth
   have h2 : r ^ 2 ≤ θ * r ^ 2 := le_mul_of_one_le_left (sq_nonneg r) h1
   linarith
 
-/-- The deep charts agree with the depth-one charts wherever the latter are defined. -/
 theorem deepChart_apply (D : IncomingBackwardNeckDeep_C12X H i neck r θ) (j : Fin H.eventCount)
     (hj : j.val ≤ i.val) (ha : H.time i.succ - r ^ 2 < H.time j.succ) (x : neckBuffer δ) :
     D.deepChart j hj (lt_of_le_of_lt D.start_le ha) x = D.stageChart j hj ha x := by
@@ -135,7 +110,6 @@ theorem deepChart_apply (D : IncomingBackwardNeckDeep_C12X H i neck r θ) (j : F
 
 end IncomingBackwardNeckDeep_C12X
 
-/-- Exact recorded depth: `r_α² = R_term(c_α)⁻¹` (terminal metric, record neck center). -/
 theorem GeometricCutoffRecord.nominalRadius_sq_eq_inv_scalar_C12X {p : CutoffParameters}
     (R : GeometricCutoffRecord H i p) (α : (H.event i).transition.trace.tubes.Index) :
     (R.nominalRadius ⟨α⟩) ^ 2 =
@@ -144,8 +118,6 @@ theorem GeometricCutoffRecord.nominalRadius_sq_eq_inv_scalar_C12X {p : CutoffPar
     (congrArg (fun x : ℝ => x⁻¹)
       ((R.scale_eq α).symm.trans (R.neck α).scale_scalar))
 
-/-- Route β window arithmetic: a backward depth `θ r²` with `1 ≤ θ R r²` covers the closed
-depth-one window `[t - R⁻¹, t]` of every `t ≥ t₀`. -/
 theorem window_fits_of_depth_C12X {t₀ t r R θ : ℝ} (hR : 0 < R) (ht : t₀ ≤ t)
     (hθ : 1 ≤ θ * R * r ^ 2) : t₀ - θ * r ^ 2 ≤ t - R⁻¹ := by
   have hinv : R⁻¹ ≤ θ * r ^ 2 := by
@@ -155,15 +127,12 @@ theorem window_fits_of_depth_C12X {t₀ t r R θ : ℝ} (hR : 0 < R) (ht : t₀ 
     linarith
   linarith
 
-/-- `θ = 2` suffices once `R r² ≥ 1/2`. -/
 theorem window_fits_two_C12X {t₀ t r R : ℝ} (hR : 0 < R) (ht : t₀ ≤ t)
     (hhalf : 1 / 2 ≤ R * r ^ 2) : t₀ - 2 * r ^ 2 ≤ t - R⁻¹ :=
   window_fits_of_depth_C12X hR ht (by nlinarith)
 
-/-- The depth-one gap is genuine: if `t - t₀ < R⁻¹ - r²` the closed window of `(y, t)` starts
-strictly before the depth-one data `t₀ - r²`. -/
 theorem window_starts_before_of_lt_C12X {t₀ t r R : ℝ} (ht : t - t₀ < R⁻¹ - r ^ 2) :
     t - R⁻¹ < t₀ - r ^ 2 := by
   linarith
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

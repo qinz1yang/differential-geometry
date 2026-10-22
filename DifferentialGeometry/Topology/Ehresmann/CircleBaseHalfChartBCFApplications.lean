@@ -1,14 +1,5 @@
 import DifferentialGeometry.Topology.Ehresmann.CircleBaseHalfChartBCF
 
-/-!
-# Consumer of the circle-base half chart lemmas (lane S-BCF03b)
-
-`M = ℝ² × S¹` with its product model, the trivial circle chart `σ = id`, `φ = id`, `f = fst` and the
-coordinate face functions `ψ i = x_i`: the half-plane edge `{x₀ = 0}` has an interior half chart
-at `0` (positive coordinate) and the quadrant ray `{x₀ = 0, x₁ ≤ 0}` a corner half chart at `0`
-(coordinate `0`).
--/
-
 set_option autoImplicit false
 
 open Set Function Manifold Topology
@@ -20,7 +11,6 @@ namespace DifferentialGeometry.Topology
 
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 
-/-- The `mvfderiv` of a coordinate function through `fst` on `ℝ² × S¹` is the coordinate. -/
 theorem mvfderiv_coord_BCF (i : Fin 2) (v : EuclideanSpace ℝ (Fin 2) × EuclideanSpace ℝ (Fin 1)) :
     mvfderiv ((𝓡 2).prod (𝓡 1)) (fun q : E2 × Circle => q.1 i) ((0 : E2), (1 : Circle)) v =
       v.1 i := by

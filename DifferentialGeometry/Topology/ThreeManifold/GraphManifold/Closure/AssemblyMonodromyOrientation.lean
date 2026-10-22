@@ -7,26 +7,6 @@ import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Analysis.Complex.RealDeriv
 
-/-!
-# Chapter-14 assembly, D2S1 input (c): the monodromy of a lift flow preserves orientation
-
-Frozen statement: `build-logs/scratch/ASM-D2S1/D2S1Inputs.lean` (`exists_monodromy_preservesOrientation`).
-Data: an oriented connected manifold `M` with boundary (model `𝓡∂ 3`), a smooth `p : M → Circle`, a
-jointly smooth flow `Φ` of diffeomorphisms lifting the rotation (`p (Φ t q) = exp(i t) · p q`), and a
-smooth embedding `fibre` of the closed disk onto `p⁻¹{1}`.
-
-* The monodromy `μ = fibre⁻¹ ∘ Φ (2π) ∘ fibre` is a diffeomorphism of the disk (inverse from
-  `Φ (−2π)`; smoothness by the immersion criterion `ContMDiffAt.iff_comp_isImmersionAt`).
-* Orientation, without any continuity-in-the-base argument: by Brouwer (`Topology/FixedPoint/Brouwer.lean`)
-  `μ` has a fixed point `x₀`, so `q₀ = fibre x₀` is fixed by `Φ (2π)`. The time-`2π` map preserves
-  the orientation of `M` (jointly smooth isotopy from the identity, `IsotopyOrientationModel.lean`), so
-  `det dΦ(2π)_{q₀} > 0`. In the basis `(dfibre ·, ∂ₜΦ)` of `T_{q₀} M` the differential is block
-  diagonal `dμ_{x₀} ⊕ 1` (the flow direction is fixed, `range dfibre` is invariant; the two are
-  separated by the functional `d(coe ∘ p)`), so `det dμ_{x₀} = det dΦ(2π)_{q₀} > 0`, and a
-  diffeomorphism of the connected disk that preserves the orientation at one fixed point preserves
-  it everywhere.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -37,7 +17,7 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 local instance diskChartsMonodromy_D2S1C : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
@@ -50,11 +30,6 @@ attribute [local instance] finrank_real_complex_fact'
 local instance closedCellNonemptyMonodromy_D2S1C : Nonempty (ClosedCell 2) :=
   ⟨closedCellCenter 2⟩
 
-/-! ## Linear algebra: a block-triangular determinant -/
-
-/-- If `T` leaves the image of an injective `i : W → V` invariant (acting there as `A`), fixes a
-vector `X` separated from `range i` by a functional vanishing on it, and `dim V = dim W + 1`, then
-`det T = det A`. -/
 theorem det_eq_det_of_invariant_of_fixed {V W G : Type*} [AddCommGroup V] [Module ℝ V]
     [FiniteDimensional ℝ V] [AddCommGroup W] [Module ℝ W] [FiniteDimensional ℝ W]
     [AddCommGroup G] [Module ℝ G]
@@ -93,10 +68,6 @@ theorem det_eq_det_of_invariant_of_fixed {V W G : Type*} [AddCommGroup V] [Modul
     rw [he₀, he₀, map_add, map_smul, hTA, hTX]
   rw [← hconj, LinearMap.det_conj, LinearMap.det_prodMap, LinearMap.det_id, mul_one]
 
-/-! ## Orientation at a fixed point -/
-
-/-- A diffeomorphism of a connected manifold with a fixed point `x` preserves an orientation iff its
-differential at `x` has positive determinant. -/
 theorem preservesOrientation_iff_det_mfderiv_pos_of_apply_eq {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [FiniteDimensional ℝ E] {H : Type*} [TopologicalSpace H]
     {I : ModelWithCorners ℝ E H} {N : Type*} [TopologicalSpace N] [ChartedSpace H N]
@@ -117,11 +88,8 @@ theorem preservesOrientation_iff_det_mfderiv_pos_of_apply_eq {E : Type*} [Normed
   rw [Diffeomorph.preservesOrientation_iff_eq_at f o o x]
   exact key (f x) hx _ rfl
 
-/-! ## The return map of the flow on the fibre over `1` -/
-
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace (EuclideanHalfSpace 3) M]
 
-/-- The return map `x ↦ fibre⁻¹ (Φ s (fibre x))` of the flow on the fibre over `1`. -/
 def fibreReturnMap (Φ : ℝ → (M ≃ₘ⟮𝓡∂ 3, 𝓡∂ 3⟯ M)) (fibre : ClosedCell 2 → M) (s : ℝ)
     (x : ClosedCell 2) : ClosedCell 2 :=
   invFun fibre (Φ s (fibre x))
@@ -173,7 +141,6 @@ theorem contMDiff_fibreReturnMap {p : M → Circle} {Φ : ℝ → (M ≃ₘ⟮�
   · rw [hcomp]
     exact hsm x
 
-/-- The monodromy `fibre⁻¹ ∘ Φ (2π) ∘ fibre` as a diffeomorphism of the disk. -/
 def monodromyDiffeomorph {p : M → Circle} {Φ : ℝ → (M ≃ₘ⟮𝓡∂ 3, 𝓡∂ 3⟯ M)}
     (hΦ : ContMDiff (𝓘(ℝ, ℝ).prod (𝓡∂ 3)) (𝓡∂ 3) ∞ (fun x : ℝ × M => Φ x.1 x.2))
     (hΦadd : ∀ s t q, Φ (s + t) q = Φ s (Φ t q)) (hΦp : ∀ t q, p (Φ t q) = Circle.exp t * p q)
@@ -200,8 +167,6 @@ theorem fibre_monodromyDiffeomorph {p : M → Circle} {Φ : ℝ → (M ≃ₘ⟮
     fibre (monodromyDiffeomorph hΦ hΦadd hΦp hfibre hrange x) = Φ (2 * Real.pi) (fibre x) :=
   fibre_fibreReturnMap hΦp hrange Circle.exp_two_pi x
 
-/-! ## Brouwer on the closed disk and connectedness -/
-
 theorem closedCell_two_preconnectedSpace : PreconnectedSpace (ClosedCell 2) := by
   have hconv : Convex ℝ ({x : EuclideanSpace ℝ (Fin 2) | ‖x‖ ≤ 1} : Set _) := by
     simpa only [Metric.closedBall, dist_zero_right] using
@@ -222,8 +187,6 @@ theorem exists_fixedPoint_closedCell_two {f : ClosedCell 2 → ClosedCell 2} (hf
   have h := congrArg Subtype.val hy
   exact h
 
-/-! ## The derivative of the rotation -/
-
 theorem mfderiv_circle_rotation_coe_ne_zero (c : Circle) :
     mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℂ) (fun t : ℝ => ((Circle.exp t * c : Circle) : ℂ)) 0 1 ≠ 0 := by
   have hfun : (fun t : ℝ => ((Circle.exp t * c : Circle) : ℂ)) =
@@ -240,12 +203,8 @@ theorem mfderiv_circle_rotation_coe_ne_zero (c : Circle) :
     mul_eq_zero, Complex.I_ne_zero, false_or]
   exact Circle.coe_ne_zero c
 
-/-! ## The monodromy preserves orientation -/
-
 variable [IsManifold (𝓡∂ 3) ∞ M]
 
-/-- The monodromy preserves every orientation of the disk when the total space is oriented and
-connected. -/
 theorem monodromyDiffeomorph_preservesOrientation [ConnectedSpace M]
     (oM : ManifoldOrientation (𝓡∂ 3) M 3) {p : M → Circle} (hp : ContMDiff (𝓡∂ 3) (𝓡 1) ∞ p)
     {Φ : ℝ → (M ≃ₘ⟮𝓡∂ 3, 𝓡∂ 3⟯ M)}
@@ -263,14 +222,12 @@ theorem monodromyDiffeomorph_preservesOrientation [ConnectedSpace M]
     fibre_monodromyDiffeomorph hΦ hΦadd hΦp hfibre hrange
   have hq₀fix : Φ (2 * Real.pi) q₀ = q₀ := by
     rw [hq₀, ← hfμ, hx₀]
-  -- `Φ (2π)` preserves `oM`, hence has positive determinant at its fixed point `q₀`
   have hΦpres : (Φ (2 * Real.pi)).preservesOrientation oM oM :=
     DifferentialGeometry.Topology.Manifold.preservesOrientation_of_contMDiff_flow oM Φ hΦ0 hΦ
       (2 * Real.pi)
   have hdetΦ := (preservesOrientation_iff_det_mfderiv_pos_of_apply_eq oM q₀
     hq₀fix).mp hΦpres
   rw [preservesOrientation_iff_det_mfderiv_pos_of_apply_eq o x₀ hx₀]
-  -- the data of the block decomposition
   have hp1 : ∀ x, p (fibre x) = 1 := by
     intro x
     have h : fibre x ∈ p ⁻¹' {1} := hrange ▸ mem_range_self x
@@ -296,7 +253,6 @@ theorem monodromyDiffeomorph_preservesOrientation [ConnectedSpace M]
     fun q => (Φ (2 * Real.pi)).contMDiff.mdifferentiableAt (by simp)
   have hmd_μ : MDifferentiableAt (𝓡∂ 2) (𝓡∂ 2) μ x₀ := μ.contMDiff.mdifferentiableAt (by simp)
   have hmd_γ : MDifferentiableAt 𝓘(ℝ, ℝ) (𝓡∂ 3) γ 0 := hγ.mdifferentiableAt (by simp)
-  -- `ℓ` kills the fibre directions
   have hℓi : ∀ w, ℓ (i w) = 0 := by
     intro w
     have hconst : (fun q => (p q : ℂ)) ∘ fibre = fun _ => (1 : ℂ) := by
@@ -305,7 +261,6 @@ theorem monodromyDiffeomorph_preservesOrientation [ConnectedSpace M]
     have h := mfderiv_comp_apply_of_eq x₀ hmd_cp (hmd_fibre x₀) rfl w
     rw [hconst, mfderiv_const] at h
     exact h.symm
-  -- `ℓ` does not kill the flow direction
   have hX : ℓ X ≠ 0 := by
     have hcomp : (fun q => (p q : ℂ)) ∘ γ = fun t : ℝ => ((Circle.exp t * p q₀ : Circle) : ℂ) := by
       funext t
@@ -315,7 +270,6 @@ theorem monodromyDiffeomorph_preservesOrientation [ConnectedSpace M]
     change _ = ℓ X at h
     rw [← h]
     exact mfderiv_circle_rotation_coe_ne_zero (p q₀)
-  -- `T` acts on the fibre directions as `A`
   have hTA : ∀ w, T (i w) = i (A w) := by
     intro w
     have hfun : fibre ∘ μ = (Φ (2 * Real.pi)) ∘ fibre := by
@@ -325,7 +279,6 @@ theorem monodromyDiffeomorph_preservesOrientation [ConnectedSpace M]
     have h2 := mfderiv_comp_apply_of_eq x₀ (hmd_Φ q₀) (hmd_fibre x₀) rfl w
     rw [hfun] at h1
     exact h2.symm.trans h1
-  -- `T` fixes the flow direction
   have hTX : T X = X := by
     have hfun : (Φ (2 * Real.pi)) ∘ γ = γ := by
       funext t
@@ -344,9 +297,6 @@ theorem monodromyDiffeomorph_preservesOrientation [ConnectedSpace M]
   rw [← hdet]
   exact hdetΦ
 
-/-- **D2S1 input (c)** (frozen statement minus the unused `[CompactSpace M] [T2Space M]`): the
-monodromy of a lift flow on the fibre over `1` is a diffeomorphism of the disk, and it preserves
-orientation when the total space is oriented. -/
 theorem exists_monodromy_preservesOrientation [ConnectedSpace M]
     (oM : ManifoldOrientation (𝓡∂ 3) M 3)
     (p : M → Circle) (hp : ContMDiff (𝓡∂ 3) (𝓡 1) ∞ p)
@@ -362,19 +312,4 @@ theorem exists_monodromy_preservesOrientation [ConnectedSpace M]
     fibre_monodromyDiffeomorph hΦ hΦadd hΦp hfibre hrange,
     monodromyDiffeomorph_preservesOrientation oM hp hΦ hΦ0 hΦadd hΦp hfibre hrange o⟩
 
-/-- The frozen text verbatim (with the unused `[CompactSpace M] [T2Space M]`). -/
-example {M : Type u} [TopologicalSpace M]
-    [ChartedSpace (EuclideanHalfSpace 3) M] [IsManifold (𝓡∂ 3) ∞ M] [CompactSpace M] [T2Space M]
-    [ConnectedSpace M] (oM : ManifoldOrientation (𝓡∂ 3) M 3)
-    (p : M → Circle) (hp : ContMDiff (𝓡∂ 3) (𝓡 1) ∞ p)
-    (Φ : ℝ → (M ≃ₘ⟮𝓡∂ 3, 𝓡∂ 3⟯ M))
-    (hΦ : ContMDiff (𝓘(ℝ, ℝ).prod (𝓡∂ 3)) (𝓡∂ 3) ∞ (fun x : ℝ × M => Φ x.1 x.2))
-    (hΦ0 : ∀ q, Φ 0 q = q) (hΦadd : ∀ s t q, Φ (s + t) q = Φ s (Φ t q))
-    (hΦp : ∀ t q, p (Φ t q) = Circle.exp t * p q)
-    (fibre : ClosedCell 2 → M) (hfibre : IsSmoothEmbedding (𝓡∂ 2) (𝓡∂ 3) ∞ fibre)
-    (hrange : range fibre = p ⁻¹' {1}) (o : ManifoldOrientation (𝓡∂ 2) (ClosedCell 2) 2) :
-    ∃ μ : ClosedCell 2 ≃ₘ⟮𝓡∂ 2, 𝓡∂ 2⟯ ClosedCell 2,
-      (∀ x, fibre (μ x) = Φ (2 * Real.pi) (fibre x)) ∧ μ.preservesOrientation o o :=
-  exists_monodromy_preservesOrientation oM p hp Φ hΦ hΦ0 hΦadd hΦp fibre hfibre hrange o
-
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

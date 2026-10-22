@@ -3,11 +3,6 @@ import DifferentialGeometry.Geometry.Comparison.Distance.Continuity
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorAtlasMetric
 import DifferentialGeometry.Geometry.Metric.Comparison.CurveLength
 
-/-!
-Actual unit native rays bound original subsegment and pole distances by physical elapsed time.
-The original pole point limit closes the positive-time bound without placing that pole inside.
--/
-
 set_option autoImplicit false
 
 noncomputable section

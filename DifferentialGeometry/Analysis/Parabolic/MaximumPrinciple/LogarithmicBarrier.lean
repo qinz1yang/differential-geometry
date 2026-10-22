@@ -146,5 +146,4 @@ theorem cutoff_logarithmic_reaction_bound_at_time_and_space_min
   have hcore' := nonpos_of_mul_nonpos_right hcore (mul_pos hφpos hqpos)
   linarith
 
-
 end DifferentialGeometry.Analysis.Parabolic

@@ -13,7 +13,7 @@ namespace DifferentialGeometry.CheegerGromovCompactness
 
 open Bundle Filter Manifold Set
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open DifferentialGeometry.Tensor0SBundle
 open scoped _root_.Topology ContDiff Manifold
 
@@ -200,7 +200,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Filter Manifold Set
 open DifferentialGeometry.Geometry.Curvature
@@ -388,8 +388,7 @@ theorem scalar_base_eq_in_canonicalMetricCompactness
   pointedScalar_base_eq_of_metricCG_canonical_domains C.compactness.convergence.metrics
     C.domain_eq_canonical (fun k => hbase (C.compactness.subseq k))
 
-
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end
 
@@ -397,7 +396,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Filter Manifold Set
 open DifferentialGeometry.Geometry.Curvature
@@ -508,11 +507,11 @@ theorem exists_pointed_scalar_bound_on_compact
       abs_add_le _ _
     _ ≤ max R 0 + 1 := by linarith
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Set Filter DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff Topology
@@ -554,4 +553,4 @@ theorem exists_positive_pointed_scalar_bounds_on_compact
   dsimp only [c] at *
   linarith
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

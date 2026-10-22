@@ -1,30 +1,18 @@
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4CaaFCW
 import DifferentialGeometry.Geometry.Collapse.ThresholdDisjunctive
 
-/-!
-# Consumers of the CAA02 wrapper: the closed threshold in the form FC45 reads
-
-Lane S-FC-WRAP, group G5 (suffix `_FCW`). `pbr03_closed_geometric_FCW`: PBR03's closed threshold
-(from the closed rows producer) turned into the V3 form without the finite-scale hypothesis whose
-nonnegative branch is a closed geometric structure (spherical, spherical product or Euclidean), by
-`finite_scales_disj_of_raw_or_aux_nonneg` and
-`exists_closed_graph_threshold_disj_of_finite_scales_disj` applied to `pbr03_threshold_FCW`.
-`caa02_static_FCW` is the third conjunct of `caa02_row_FCW` read back as the static threshold.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Geometry.Riemannian
-open GC.GraphManifold GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 universe u
 
-/-- **PBR03's closed threshold in the geometric disjunctive form** from the closed rows producer. -/
 theorem pbr03_closed_geometric_FCW (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ x, 0 < x → 0 < A x)
     (hrows : ∀ (T : ClosedThresholdsV4 (earlyDataSharedV4 K))
@@ -37,13 +25,12 @@ theorem pbr03_closed_geometric_FCW (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
         (g : SmoothRiemannianMetric W.model W.Carrier),
         closedCollapseHypotheses W g K A w₀ →
           Nonempty (RawGraphPresentation W) ∨
-            ∃ G : GC.Geometry.GeometricStructure W.model W.Carrier,
+            ∃ G : DifferentialGeometry.Geometry.GeometricStructure W.model W.Carrier,
               G.model = .spherical ∨ G.model = .sphericalProduct ∨ G.model = .euclidean := by
   obtain ⟨w₀, hw₀, hwu, hDI⟩ := pbr03_threshold_FCW K hK A hA hrows
   exact exists_closed_graph_threshold_disj_of_finite_scales_disj
     ⟨w₀, hw₀, hwu, fun W _ g hfin hcol => finite_scales_disj_of_raw_or_aux_nonneg hDI W g hfin hcol⟩
 
-/-- **The static threshold of CAA02** (third conjunct of `caa02_row_FCW`), unpacked. -/
 theorem caa02_static_FCW (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ) (hA : ∀ x, 0 < x → 0 < A x)
     (hrows : ∀ (T : ClosedThresholdsV4 (earlyDataSharedV4 K))
       (R : ClosedRegisterV4 (earlyDataSharedV4 K) T) (V : CompactCarrier.{u})
@@ -65,7 +52,7 @@ theorem caa02_static_FCW (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ) (hA : ∀ x
         staticCollapseHypotheses W g K A w₀ →
           Nonempty (RawGraphPresentation W) ∨
             (W.model.boundary W.Carrier = ∅ ∧
-              ∃ G : GC.Geometry.GeometricStructure W.model W.Carrier,
+              ∃ G : DifferentialGeometry.Geometry.GeometricStructure W.model W.Carrier,
                 G.model = .spherical ∨ G.model = .sphericalProduct ∨ G.model = .euclidean) :=
   (caa02_row_FCW K hK A hA hrows hbseq).2.2
 

@@ -1,7 +1,7 @@
 import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.Variation.InverseGram
+
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-
 
 noncomputable section
 
@@ -9,8 +9,7 @@ open Set Function
 open scoped Topology ContDiff Matrix Manifold
 
 namespace DifferentialGeometry
-namespace PDE
-namespace DeTurck
+namespace RicciFlow.DeTurck
 namespace RicciLinearization
 
 open DifferentialGeometry.Integral.Measure
@@ -234,6 +233,5 @@ theorem chartLinearizedChristoffelPrincipal_contDiffOn
   rw [chartLinearizedChristoffelPrincipal_def]
 
 end RicciLinearization
-end DeTurck
-end PDE
+end RicciFlow.DeTurck
 end DifferentialGeometry

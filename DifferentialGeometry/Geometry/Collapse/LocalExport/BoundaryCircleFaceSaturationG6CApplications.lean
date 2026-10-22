@@ -1,12 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleFaceSaturationG6C
 
-/-!
-# Consumer of the face saturation (lane O-G6C, G2d)
-
-`BoundaryGaf02ChainE.mem_circleLabelsAt_of_mem_G6C`: at a point `y` of the actual circle base, ONE
-point of the whole fibre on a face puts the face's label into `circleLabelsAt_G6C Kc y`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -14,8 +7,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -44,7 +37,6 @@ namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-/-- **One fibre point on a face gives the label.** -/
 theorem mem_circleLabelsAt_of_mem_G6C {Bs : BoundaryGaf02BasesV2 C.toChain}
     {Kc : BoundaryCompactSlimChoiceV2 Bs}
     (hsat : Kc.remainder =

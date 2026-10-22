@@ -17,14 +17,11 @@ variable {m : ℕ} {H G S M : Type*}
   (J : ModelWithCorners ℝ (MorseModel (m + 1)) G) (e : S → M)
   [IsManifold J 1 M]
 
-
 abbrev normalSpace (s : S) := TangentSpace J (e s) ⧸ (mfderiv I J e s).range
-
 
 def normalQuotientMap : TotalSpace (MorseModel (m + 1)) (e *ᵖ (TangentSpace J (M := M))) →
     TotalSpace ℝ (normalSpace I J e) :=
   fun z ↦ ⟨z.proj, (mfderiv I J e z.proj).range.mkQ z.snd⟩
-
 
 instance normalBundleTopology : TopologicalSpace (TotalSpace ℝ (normalSpace I J e)) :=
   TopologicalSpace.coinduced (normalQuotientMap I J e) inferInstance
@@ -35,14 +32,11 @@ theorem normalQuotientMap_surjective : Function.Surjective (normalQuotientMap I 
   obtain ⟨w, rfl⟩ := (mfderiv I J e s).range.mkQ_surjective v
   exact ⟨⟨s, w⟩, rfl⟩
 
-
 theorem isQuotientMap_normalQuotientMap : Topology.IsQuotientMap (normalQuotientMap I J e) :=
   ⟨⟨rfl⟩, normalQuotientMap_surjective I J e⟩
 
-
 theorem continuous_normalQuotientMap : Continuous (normalQuotientMap I J e) :=
   (isQuotientMap_normalQuotientMap I J e).continuous
-
 
 theorem continuous_normalBundle_proj :
     Continuous (TotalSpace.proj : TotalSpace ℝ (normalSpace I J e) → S) := by
@@ -55,17 +49,14 @@ variable (t : Trivialization ℝ (TotalSpace.proj : TotalSpace ℝ (normalSpace 
 def normalTrivializationSection (s : S) : normalSpace I J e s :=
   (t.linearEquivAt ℝ s (ht ▸ mem_univ s)).symm 1
 
-
 theorem normalTrivializationSection_coordinate (s : S) :
     (t ⟨s, normalTrivializationSection I J e t ht s⟩).2 = 1 :=
   (t.linearEquivAt ℝ s (ht ▸ mem_univ s)).apply_symm_apply 1
-
 
 theorem normalTrivializationSection_ne_zero (s : S) :
     normalTrivializationSection I J e t ht s ≠ 0 := by
   intro h
   exact one_ne_zero ((t.linearEquivAt ℝ s (ht ▸ mem_univ s)).symm.map_eq_zero_iff.mp h)
-
 
 theorem continuous_normalTrivializationSection :
     Continuous (fun s ↦ (⟨s, normalTrivializationSection I J e t ht s⟩ :
@@ -100,16 +91,13 @@ theorem finrank_normalSpace [I.Boundaryless] [J.Boundaryless] (s : S)
   change Module.finrank ℝ (normalSpace I J e s) + m = m + 1 at hq
   omega
 
-
 def normalTrivializationCovector (s : S) : TangentSpace J (e s) →L[ℝ] ℝ :=
   ((t.linearEquivAt ℝ s (ht ▸ mem_univ s)).toLinearMap.comp
     (mfderiv I J e s).range.mkQ).toContinuousLinearMap
 
-
 theorem normalTrivializationCovector_apply (s : S) (v : TangentSpace J (e s)) :
     normalTrivializationCovector I J e t ht s v =
       (t ⟨s, (mfderiv I J e s).range.mkQ v⟩).2 := rfl
-
 
 theorem ker_normalTrivializationCovector (s : S) :
     (normalTrivializationCovector I J e t ht s).ker = (mfderiv I J e s).range := by
@@ -119,7 +107,6 @@ theorem ker_normalTrivializationCovector (s : S) :
   rw [LinearEquiv.map_eq_zero_iff]
   exact Submodule.Quotient.mk_eq_zero _
 
-
 theorem normalTrivializationCovector_ne_zero (s : S) :
     normalTrivializationCovector I J e t ht s ≠ 0 := by
   obtain ⟨v, hv⟩ := (mfderiv I J e s).range.mkQ_surjective
@@ -128,7 +115,6 @@ theorem normalTrivializationCovector_ne_zero (s : S) :
   have h := normalTrivializationSection_coordinate I J e t ht s
   rw [← hv, ← normalTrivializationCovector_apply I J e t ht s v, hz] at h
   exact zero_ne_one h
-
 
 theorem continuous_normalTrivializationCovector_apply :
     Continuous (fun z : TotalSpace (MorseModel (m + 1)) (e *ᵖ (TangentSpace J (M := M))) ↦

@@ -10,7 +10,6 @@ variable {A B C : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A]
   [NormedAddCommGroup B] [NormedSpace ℝ B] [NormedAddCommGroup C] [NormedSpace ℝ C]
   {S : Set A}
 
-
 theorem injective_fderiv_zeroFiberChart_symm (g : A → B)
     (Φ : PartialDiffeomorph 𝓘(ℝ, A) 𝓘(ℝ, B × C) A (B × C) 1)
     (hΦ : ∀ y, (Φ y).1 = g y) (hΦS : Φ.source ⊆ S)
@@ -22,7 +21,6 @@ theorem injective_fderiv_zeroFiberChart_symm (g : A → B)
 section FiniteDimension
 variable [FiniteDimensional ℝ A] [FiniteDimensional ℝ B] {g : A → B}
 
-
 theorem mfderiv_regularZero_inclusion (hs : IsOpen S) (hg : ContDiffOn ℝ 1 g S)
     (hr : ∀ x ∈ S, g x = 0 → Surjective (fderiv ℝ g x)) (x : {y : A // y ∈ S ∧ g y = 0}) :
     let _ := regularZeroChartedSpace hs hg hr
@@ -33,14 +31,12 @@ theorem mfderiv_regularZero_inclusion (hs : IsOpen S) (hg : ContDiffOn ℝ 1 g S
         (regularZeroChart hs hg hr x x) :=
   DifferentialGeometry.Manifold.RegularZero.mfderiv_inclusion one_ne_zero hs hg hr x
 
-
 theorem injective_mfderiv_regularZero_inclusion (hs : IsOpen S) (hg : ContDiffOn ℝ 1 g S)
     (hr : ∀ x ∈ S, g x = 0 → Surjective (fderiv ℝ g x)) (x : {y : A // y ∈ S ∧ g y = 0}) :
     let _ := regularZeroChartedSpace hs hg hr
     Injective (mfderiv 𝓘(ℝ, Fin (Module.finrank ℝ A - Module.finrank ℝ B) → ℝ) 𝓘(ℝ, A)
       (Subtype.val : {y : A // y ∈ S ∧ g y = 0} → A) x) :=
   DifferentialGeometry.Manifold.RegularZero.injective_mfderiv_inclusion one_ne_zero hs hg hr x
-
 
 theorem range_mfderiv_regularZero_inclusion (hs : IsOpen S) (hg : ContDiffOn ℝ 1 g S)
     (hr : ∀ x ∈ S, g x = 0 → Surjective (fderiv ℝ g x)) (x : {y : A // y ∈ S ∧ g y = 0}) :

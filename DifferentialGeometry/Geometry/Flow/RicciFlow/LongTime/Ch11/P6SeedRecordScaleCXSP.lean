@@ -3,28 +3,19 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryRest
 
 set_option autoImplicit false
 
-/-!
-# CX-SPINE G21：固定种子归一化下的 actual record scale 分离
-
-直接消费已证明的 recent nominal/recenter 叶子；不重新证明其18C尺度界。
-nr(t)≤r 与 M*r²≤L（L 在 queries 之前固定）给 4M<static scale。
-事件只需在 [t/2,t]，包括终端 birth；native 小种子分支不由本结论支付。
--/
-
 noncomputable section
 
 open Set Filter DifferentialGeometry
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Topology
 
-open private GC.GeneralFlow.eventually_matched_raw_scale_on_history_family from
+open private DifferentialGeometry.RicciFlow.Surgery.eventually_matched_raw_scale_on_history_family from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.MatchedRawScale
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- 同一 actual records family 的固定 seed-scale gap；阈值先于全部 queries。 -/
 theorem exists_late_seed_record_scale_CXSP
     (histories : ℕ → ObservedHistory.{u}) (params : CutoffParameters)
     (records : ∀ n, ∀ e : Fin (histories n).eventCount,
@@ -42,7 +33,7 @@ theorem exists_late_seed_record_scale_CXSP
         ∀ b, 4 * M < ((records n e).static b).neck.scale := by
   let C := max 1 L
   have hC : 1 ≤ C := le_max_left _ _
-  obtain ⟨T₀, hT₀, hscale⟩ := GC.GeneralFlow.eventually_matched_raw_scale_on_history_family
+  obtain ⟨T₀, hT₀, hscale⟩ := DifferentialGeometry.RicciFlow.Surgery.eventually_matched_raw_scale_on_history_family
     histories params records hdecay hrecent C hC
   refine ⟨T₀, hT₀, ?_⟩
   intro t ht n e he r M hr hnr hML b
@@ -58,7 +49,6 @@ theorem exists_late_seed_record_scale_CXSP
   have hCQ : 0 < C * (r ^ 2)⁻¹ := mul_pos (zero_lt_one.trans_le hC) hQ
   nlinarith
 
-/-- 实际 crossed events 位于候选窗口之后；后半窗足以满足 recent 的闭区间条件。 -/
 theorem crossed_event_mem_half_window_CXSP
     (H : ObservedHistory.{u}) {a t : Icc (0 : ℝ) H.horizon}
     (hhalf : (t : ℝ) / 2 ≤ a) (e : Fin H.eventCount)
@@ -71,4 +61,4 @@ theorem crossed_event_mem_half_window_CXSP
   exact ⟨hhalf.trans hae.le,
     (H.time_strictMono.monotone hl).trans (H.activeStage_time_le t)⟩
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

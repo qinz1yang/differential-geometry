@@ -1,12 +1,12 @@
 import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.MetricCoord
 import DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.Inverse
+
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 
 set_option autoImplicit false
 
 noncomputable section
-
 
 namespace DifferentialGeometry.Geometry.Connection
 
@@ -55,7 +55,6 @@ theorem metricFlatModelInChart_center_isInvertible
     (metricFlatModelInChart (I := I) g x₀ (extChartAt I x₀ x₀)).IsInvertible := by
   rw [metricFlatModelInChart_center_eq (I := I) g x₀]
   exact ContinuousLinearMap.isInvertible_equiv
-
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 theorem metricFlatModelInChart_contDiffWithinAt
@@ -125,7 +124,6 @@ theorem metricFlatModelInChart_apply_of_target
   rw [← hpy, hcenter]
   exact Tensor.Coordinates.flatChart_apply (I := I) g x₀ hp_frame v w
 
-
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem inverseMetricFlatModelInChart_contDiffWithinAt
     (g : SmoothRiemannianMetric I M) (x₀ : M) :
@@ -192,7 +190,6 @@ theorem metricFlatModelInChart_contDiffWithinAt_of_mem
             rw [localMetricFlatBasis_eq_inner (I := I) e b g hp'E v w]
   exact hcomp.contDiffWithinAt.congr_of_eventuallyEq heq
     (heq.self_of_nhdsWithin (extChartAt_target_subset_range x₀ hy))
-
 
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem inverseMetricFlatModelInChart_component_contDiffWithinAt

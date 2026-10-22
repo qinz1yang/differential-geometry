@@ -11,10 +11,10 @@ open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.StandardCap
 
 private local instance : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp⟩
 private local instance (V : TopologicalSpace.Opens ThreeSpace) : SigmaCompactSpace V :=
@@ -78,9 +78,9 @@ private theorem exists_uniform_prepared_window_image_scalar_bound :
     abs_div, abs_of_pos hq] at hb
   exact (div_le_iff₀ hq).mp hb
 
-end DifferentialGeometry.PDE.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.StandardCap
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 universe u
 
 private theorem window_inclusion_isSmoothEmbedding {D D' : ℝ} (hDD : D ≤ D') :
@@ -299,4 +299,4 @@ theorem exists_uniform_prepared_incoming_cap_window_survival_time
   exact hsurvive wsmall hm hζ hupper H first last hle s G hinit J hJ q q₀ a₀ hq hq₀ hq₀Q haq
     hmetric hscalar parameters records hfixed hlower hδ hderiv hfinal htime z endpoint Atrace hanchor
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

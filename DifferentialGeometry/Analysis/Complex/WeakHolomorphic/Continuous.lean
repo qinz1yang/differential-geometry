@@ -156,9 +156,6 @@ private theorem analyticOnNhd_of_continuous_of_weak_dbar_zero
       hdiff isOpen_ball
   exact (hFdiff.differentiableAt (ball_mem_nhds p (half_pos hr))).differentiableWithinAt
 
-/-- A continuous representative whose weak `∂bar` vanishes is analytic on the
-original open set. The real test-function normalization is the literal one used
-by the Cauchy integral weak equation. No Sobolev or Lipschitz premise is needed. -/
 theorem analyticOnNhd_of_continuousOn_of_integral_realTestDbar_smul_eq_zero
     {Ω : Set ℂ} (hΩ : IsOpen Ω) {F : ℂ → V} (hF : ContinuousOn F Ω)
     (hweak : ∀ φ : ℂ → ℝ, ContDiff ℝ ∞ φ → HasCompactSupport φ → tsupport φ ⊆ Ω →

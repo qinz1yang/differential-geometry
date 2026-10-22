@@ -1,32 +1,13 @@
 import DifferentialGeometry.Geometry.Fibration.ActualEdgeComparisonList
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsResidualApplications
 
-/-!
-# SGP01's zero clauses on the actual zero family (FC09/FC13 with LC62's local comparison)
-
-Blueprint `master207B.tex`, SGP01 (`lem:fibration-slim-comparison-list`, B:4353–4408): "With the
-zero-radius parameter `T₀ ≥ 1600L`, at most one zero support meets `D_i`. If it does, its radius
-`R₀` satisfies `R₀/R_i ≥ T₀/20` and the whole `D_i` is inside FC13's buffered closed radial
-shell", `L = 10⁶Δ`, `D_i = B(p_i, .95LR_i)`; the same assertions in TCP01 (B:5259) and EGP02.
-On the final family with LC62's local comparison `P : LocalChartPacketsR`:
-
-* `zero_meeting_clauses_ZERO` (any reference point `p`, any comparison radius `ℓρ(p)` with
-  `2ℓ/T + 2ℓΛ ≤ 1/40`): at most one LC31 zero support of `P.zero` meets `B(p, ℓρ(p))`; for a
-  meeting one, every point `x` of the ball lies in the buffered shell `3r/20 < d(k,x) < 19r/20`,
-  in LC73's CLOSED shell `r/10 ≤ d(k,x) ≤ 10r`, and has `T/20 ≤ r/ρ(x)` (LC62); the ORIGINAL
-  radial function is smooth on an open neighbourhood of the ball.
-* `sgp01_zero_clauses`: SGP01's zero clauses (`ℓ = .95L`, `T ≥ 1600L`, `LΛ < 10⁻⁵`), with
-  `R₀/R_i ≥ T/20` at the reference point. The reference point need not be a slim centre (the
-  row's `i ∈ I_s` is unused; strengthening, verbatim form as an `example`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology NNReal
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -44,28 +25,21 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
 
-/-- The model metrics of `LocalChartPacketsR`, as a named local instance. -/
 local instance instMetricN_ZERO
     (P : LocalChartPacketsR X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPacketsR`, as a named local instance. -/
 local instance instChartedN_ZERO
     (P : LocalChartPacketsR X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPacketsR`, as a named local instance. -/
 local instance instMetricC_ZERO
     (P : LocalChartPacketsR X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- **FC09/FC13 with LC62 on the actual zero family**, at a reference ball `B(p, ℓρ(p))` with
-`2ℓ/T + 2ℓΛ ≤ 1/40`: at most one zero support meets the ball; a meeting one has every point of the
-ball in its buffered shell `3r/20 < d(k,·) < 19r/20`, in LC73's closed shell `r/10 ≤ d(k,·) ≤ 10r`,
-with `T/20 ≤ r/ρ(x)`, and its original radial function is smooth near the ball. -/
 theorem zero_meeting_clauses_ZERO
     (P : LocalChartPacketsR X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (he : e < 1 / 40) (hT : 0 < T) (p : X) {ℓ : ℝ} (hℓ : 0 < ℓ)
@@ -99,8 +73,6 @@ theorem zero_meeting_clauses_ZERO
   refine ⟨h1, h2, by linarith, by linarith, ?_⟩
   exact P.zero_local_comparison k hk x (by linarith)
 
-/-- The smallness of SGP01's comparison radius `ℓ = .95L` (`L = 10⁶Δ`) for `T ≥ 1600L` and
-`LΛ < 10⁻⁵`. -/
 theorem sgp01_zero_smallness_ZERO {Δ Λ T : ℝ} (hΔ : 1 ≤ Δ)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hT : 1600 * (1000000 * Δ) ≤ T) :
     0 < T ∧ 0 < 95 / 100 * (1000000 * Δ) ∧
@@ -114,11 +86,6 @@ theorem sgp01_zero_smallness_ZERO {Δ Λ T : ℝ} (hΔ : 1 ≤ Δ)
   have hΛL : 95 / 100 * (1000000 * Δ) * Λ ≤ 1 / 100000 := by nlinarith
   linarith
 
-/-- **SGP01, zero clauses** (`lem:fibration-slim-comparison-list`), at `D_i = B(i, .95Lρ(i))`,
-`L = 10⁶Δ`, `T ≥ 1600L`, `LΛ < 10⁻⁵`: at most one zero support meets `D_i`; a meeting one has
-`R₀/R_i ≥ T/20`, the whole `D_i` inside its buffered shell `3R₀/20 < d(k,·) < 19R₀/20` (and inside
-LC73's closed shell `R₀/10 ≤ d(k,·) ≤ 10R₀`, with `T/20 ≤ R₀/ρ(x)` at every `x ∈ D_i`), and its
-original radial function smooth on an open neighbourhood of `D_i`. -/
 theorem sgp01_zero_clauses
     (P : LocalChartPacketsR X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (he : e < 1 / 40)
@@ -147,16 +114,5 @@ theorem sgp01_zero_clauses
   obtain ⟨hball, hO⟩ := hcl k hk hmeet
   have hi : i ∈ ball i (95 / 100 * (1000000 * Δ) * ρ i) := mem_ball_self (mul_pos hℓ (hρ i))
   exact ⟨(hball i hi).2.2.2.2, hball, hO⟩
-
-/-- SGP01's zero clauses in the row's verbatim form (reference centre `i ∈ I_s`). -/
-example
-    (P : LocalChartPacketsR X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
-    (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (he : e < 1 / 40)
-    (hT : 1600 * (1000000 * Δ) ≤ T) :
-    ∀ i ∈ P.slim.centres, ∀ k (hk : k ∈ P.zero.centres),
-      (tsupport (fun y => Calculus.annularCutoff Calculus.cutoffProfile
-        ((P.zero.zero k hk).radial y)) ∩ ball i (95 / 100 * (1000000 * Δ) * ρ i)).Nonempty →
-      T / 20 ≤ (P.zero.zero k hk).radius / ρ i :=
-  fun i _ k hk hmeet => ((sgp01_zero_clauses P hΛ hΔ hLΛ he hT i).2 k hk hmeet).1
 
 end DifferentialGeometry.Geometry.Collapse

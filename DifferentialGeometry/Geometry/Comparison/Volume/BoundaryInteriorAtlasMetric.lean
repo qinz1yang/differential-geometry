@@ -4,11 +4,6 @@ import DifferentialGeometry.Geometry.Metric.Pullback.Cross
 import DifferentialGeometry.Geometry.Geodesic.Naturality.PullbackCross
 import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.SmoothSpray
 
-/-!
-The genuine original interior has its actual pulled-back metric in a boundaryless atlas.
-Its incomplete maximal geodesic flow maps to original-metric geodesics on every existing time.
--/
-
 set_option autoImplicit false
 
 noncomputable section

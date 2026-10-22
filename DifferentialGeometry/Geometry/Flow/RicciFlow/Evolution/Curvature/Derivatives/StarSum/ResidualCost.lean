@@ -1,14 +1,15 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.StarSum.TimeRecursion
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.StarSum.ResidualDecomposition
 import DifferentialGeometry.Geometry.Connection.LeviCivita.Curvature.Hamilton
-open DifferentialGeometry.PDE.RicciFlow
+
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open scoped Manifold ContDiff BigOperators
 
@@ -95,4 +96,4 @@ theorem rmResidualCost_three (k : ℕ) :
       simp only [rmResidualCost, resStarCost]
       rw [ih, rmGammaCost_three]
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

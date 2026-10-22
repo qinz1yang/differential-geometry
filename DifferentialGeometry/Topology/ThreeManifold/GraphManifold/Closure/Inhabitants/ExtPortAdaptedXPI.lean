@@ -2,40 +2,19 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabit
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GRimBundleRestrict
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0AdaptedV2
 
-/-!
-# FC39 external-port regression instance: the adapted edge–rim data V2 (no edge)
-
-External review 63 (D63-7), 67 (D67-6): the adapted edge–rim data V2 over the prepared rows
-`⟨extportRowsW_XPI, GF⟩` for EVERY global face family `GF` (in particular the general GFF output
-`exists_globalFaceFunctions_GGFF`) and EVERY safe family `safe` (in particular the general SAFE
-output). The instance has no edge, so the edge and rim data are EMPTY families; the only
-non-trivial datum is the final circle region:
-
-* `extportCirc_XPI GF` — base `GF.base`, domain / projection / trivializations the restriction of
-  the row bundle (RIMBOX R1, `CircleBundle.restrictDomain_GRIM` …), two defining functions
-  `GF.fn (faceIdx_XPI GF l) ∘ val` (the faces of `circleFaceEquiv_XPI`), no corner (a double zero of
-  `GF` would be a registered edge endpoint), the rounding `(‖w‖² − 9/4)(‖w‖² − 4)` whose sublevel is
-  exactly the cornered base `val⁻¹ C₁`;
-* `extportCircLink_XPI GF` (`ι = val`), `extportFaceLink_XPI GF` (`defining_eq` by `rfl`);
-* `extportAdapted_XPI GF safe : AdaptedEdgeRimDataV2 ⟨extportRowsW_XPI, GF⟩ safe`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold.Assembly.FC39P0.ExtPortXPI
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.ExtPortXPI
 
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 
-/-! ## The rounding of the circle base -/
-
-/-- The rounding of the circle base `(‖w‖² − 9/4)(‖w‖² − 4)`. -/
 def roundBase_XPI (c : circleBaseOpens_XPI) : ℝ :=
   baseRadialFn_XPI (-(9 / 4)) 1 c * baseRadialFn_XPI (-4) 1 c
 
@@ -47,7 +26,6 @@ theorem roundBase_eq_XPI (c : circleBaseOpens_XPI) :
   change (-(9 / 4) + 1 * ‖c.val‖ ^ 2) * (-4 + 1 * ‖c.val‖ ^ 2) = _
   ring
 
-/-- The rounding is nonpositive exactly on the closed base annulus `C₁`. -/
 theorem roundBase_nonpos_iff_XPI {c : circleBaseOpens_XPI} :
     roundBase_XPI c ≤ 0 ↔ c ∈ circleCbase_XPI := by
   rw [roundBase_eq_XPI]
@@ -84,7 +62,6 @@ theorem mfderiv_roundBase_self_XPI (c : circleBaseOpens_XPI) :
       ((2 * ‖c.val‖ ^ 2 - 25 / 4) * (2 * ‖c.val‖ ^ 2) : ℝ)
   ring
 
-/-- The rounding is regular at its zeros. -/
 theorem roundBase_regular_XPI (c : circleBaseOpens_XPI) (h : roundBase_XPI c = 0) :
     mfderiv (𝓡 2) 𝓘(ℝ, ℝ) roundBase_XPI c ≠ 0 := by
   intro h0
@@ -105,15 +82,11 @@ theorem roundBase_regular_XPI (c : circleBaseOpens_XPI) (h : roundBase_XPI c = 0
     rw [h3] at h1
     norm_num at h1
 
-/-! ## The labelled defining functions -/
-
 variable (GF : GlobalFaceFunctionsV2 extportRowsW_XPI)
 
-/-- The prepared rows of the instance over a global face family. -/
 abbrev preparedOf_XPI : FC39PreparedV2 carrierW_XPI portsE_XPI :=
   ⟨extportRowsW_XPI, GF⟩
 
-/-- The index of the two defining functions: `0` the new slim end, `1` the outer cusp face. -/
 def faceIdx_XPI : Fin 2 ≃ GF.Face :=
   circleFaceEquiv_XPI.trans GF.actualFace.symm
 
@@ -121,7 +94,6 @@ theorem actualFace_faceIdx_XPI (l : Fin 2) :
     GF.actualFace (faceIdx_XPI GF l) = circleFaceEquiv_XPI l :=
   GF.actualFace.apply_symm_apply _
 
-/-- On the global-face base, all labelled functions are nonpositive iff the point is in `C₁`. -/
 theorem forall_fn_nonpos_iff_XPI {c : extportRowsW_XPI.circle.Base} (hc : c ∈ GF.base) :
     (∀ l, GF.fn (faceIdx_XPI GF l) c ≤ 0) ↔ c ∈ extportRowsW_XPI.circle.cbase := by
   rw [GF.base_eq]
@@ -132,7 +104,6 @@ theorem forall_fn_nonpos_iff_XPI {c : extportRowsW_XPI.circle.Base} (hc : c ∈ 
     exact h _
   · exact fun h l => h.2 _
 
-/-- The cornered base of the final region: the points of `GF.base` over `C₁`. -/
 def cornerSet_XPI : Set GF.base :=
   {b | ∀ l, GF.fn (faceIdx_XPI GF l) b.val ≤ 0}
 
@@ -160,10 +131,6 @@ theorem isCompact_cornerSet_XPI : IsCompact (cornerSet_XPI GF) := by
   rw [himg]
   exact extportRowsW_XPI.circle.cbase_compact
 
-/-! ## The final circle region -/
-
-/-- **The final circle region of the instance over `GF`**: the row bundle restricted to `GF.base`,
-the two labelled face functions, no corner, the explicit rounding. -/
 def extportCirc_XPI : CircleRegion carrierW_XPI where
   Base := GF.base
   domain := extportRowsW_XPI.circle.restrictDomain_GRIM GF.base
@@ -226,7 +193,6 @@ theorem extportCirc_rounding_XPI :
   haveI : IsEmpty (Fin (extportCirc_XPI GF).cornerCount) := ⟨fun k => k.elim0⟩
   simpa only [Set.iUnion_of_empty, Set.sdiff_empty] using (extportCirc_XPI GF).rounding_agree
 
-/-- **The restriction link** (`ι = val`). -/
 def extportCircLink_XPI : CircleRestrictionLink extportRowsW_XPI.circle (extportCirc_XPI GF) where
   region_eq := by
     change Subtype.val '' ((extportRowsW_XPI.circle.restrictProj_GRIM GF.base) ⁻¹'
@@ -240,7 +206,6 @@ def extportCircLink_XPI : CircleRestrictionLink extportRowsW_XPI.circle (extport
   domain_eq := extportRowsW_XPI.circle.restrictDomain_eq_GRIM GF.base
   proj_eq := extportRowsW_XPI.circle.restrictProj_eq_GRIM GF.base
 
-/-- **The global face link**: the defining functions ARE the global face functions (`rfl`). -/
 def extportFaceLink_XPI :
     GlobalFaceLinkV2 GF (extportCirc_XPI GF) (extportCircLink_XPI GF) where
   range_subset := by
@@ -249,16 +214,12 @@ def extportFaceLink_XPI :
   faceIndex := faceIdx_XPI GF
   defining_eq _ _ := rfl
 
-/-! ## The empty edge and rim data -/
-
-/-- The empty edge layer (no handle, no edge circle). -/
 def emptyEdges_XPI : EdgeLayer carrierW_XPI where
   handleCount := 0
   handle h := h.elim0
   edgeCircleCount := 0
   edgeCircle j := j.elim0
 
-/-- The edge link of the empty edge layer to the empty component export. -/
 def emptyEdgeLink_XPI :
     EdgeComponentsLink extportRowsW_XPI.edge extportRowsW_XPI.edgeModels emptyEdges_XPI where
   handleEquiv := Equiv.refl _
@@ -272,7 +233,6 @@ def emptyEdgeLink_XPI :
   circle_disk j := j.elim0
   circle_rim j := j.elim0
 
-/-- The empty rim chart layer. -/
 def emptyRims_XPI : RimChartLayer carrierW_XPI emptyEdges_XPI (extportCirc_XPI GF) where
   handleCorner h := h.elim0
   handleCorner_bijective := ⟨fun a => a.1.elim0, fun k => k.elim0⟩
@@ -282,14 +242,12 @@ def emptyRims_XPI : RimChartLayer carrierW_XPI emptyEdges_XPI (extportCirc_XPI G
   rim_label h := h.elim0
   rim_disjoint h := h.elim0
 
-/-- The corners of the final region and the edge endpoints: both empty. -/
 def endOfCorner_XPI : Fin (extportCirc_XPI GF).cornerCount ≃ extportRowsW_XPI.edge.EdgeEnd where
   toFun k := k.elim0
   invFun e := isEmptyElim e
   left_inv k := k.elim0
   right_inv e := isEmptyElim e
 
-/-- **The labelled corner compatibility V2** (all corner clauses vacuous). -/
 def extportLabelled_XPI :
     LabelledCornerCompatibilityV2 (preparedOf_XPI GF) emptyEdges_XPI (extportCirc_XPI GF)
       (emptyRims_XPI GF) where
@@ -306,8 +264,6 @@ def extportLabelled_XPI :
   target_full h := h.elim0
   target_in_raw_tube h := h.elim0
 
-/-- **The adapted edge–rim data V2 of the instance**, over every global face family `GF` and every
-safe family `safe`: empty edge / rim families, the final circle region over `GF.base`. -/
 def extportAdapted_XPI (safe : ProducerSafeNeighbourhoods extportRowsW_XPI) :
     AdaptedEdgeRimDataV2 (preparedOf_XPI GF) safe where
   edges := emptyEdges_XPI
@@ -328,9 +284,8 @@ def extportAdapted_XPI (safe : ProducerSafeNeighbourhoods extportRowsW_XPI) :
     rw [h, preimage_empty, image_empty]
     exact empty_subset _
 
-/-- Adapted data exist over every global face family and every safe family of the instance. -/
 theorem nonempty_adapted_XPI (safe : ProducerSafeNeighbourhoods extportRowsW_XPI) :
     Nonempty (AdaptedEdgeRimDataV2 (preparedOf_XPI GF) safe) :=
   ⟨extportAdapted_XPI GF safe⟩
 
-end GC.GraphManifold.Assembly.FC39P0.ExtPortXPI
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.ExtPortXPI

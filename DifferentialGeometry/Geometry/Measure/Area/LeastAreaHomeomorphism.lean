@@ -1,12 +1,6 @@
 import DifferentialGeometry.Geometry.Measure.Area.WeakBoundaryCompetitors
 import DifferentialGeometry.Topology.LoopSpace.HomeomorphismOrientation
 
-
-
-
-
-
-
 noncomputable section
 
 open Manifold DifferentialGeometry Function
@@ -18,9 +12,6 @@ namespace DifferentialGeometry.Geometry
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
   [CompactSpace M] [T3Space M] [PreconnectedSpace M] [Nonempty M]
-
-
-
 
 theorem leastSpanningArea_comp_weak_boundary (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (γ δ : lipschitzContractibleLoop g) (ψ : C(loopCircle, loopCircle))
@@ -35,9 +26,6 @@ theorem leastSpanningArea_comp_weak_boundary (g : SmoothRiemannianMetric 𝓘(�
     exact hlift t
   rw [heq] at htrace
   exact leastSpanningArea_comp_monotone_lift g γ δ hc hm hp htrace
-
-
-
 
 theorem leastSpanningArea_comp_homeomorphism (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (γ δ : lipschitzContractibleLoop g) (ψ : loopCircle ≃ₜ loopCircle)

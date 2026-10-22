@@ -1,24 +1,13 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SeedsKL84Sub86Doubling_O16
 
-/-!
-# CH12-O16 G2b-(b2) tool: shifted backward barrier for `|∂ₜR| ≤ C R²`
-
-`backward_barrier_O16`: if `f b ≤ (β - 2Cσ₀)⁻¹` and `|f'| ≤ C f²` (left derivatives) wherever
-`f > M`, with `βM < 1`, then `f t ≤ (β - 2C(σ₀ + (b - t)))⁻¹` on `[c, b]` as long as the barrier
-denominator stays positive.  The barrier is shift-invariant in `σ₀`, so the estimate can be
-restarted slab by slab across surgery times (KL Sublemma 86.3, step (b2)): the value reached at
-the beginning of one slab is the input `σ₀` of the previous one.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-/-- Shifted backward barrier `B(σ) = (β - 2Cσ)⁻¹` for the backward scalar-curvature estimate. -/
 theorem backward_barrier_O16 {f : ℝ → ℝ} {c b M C β σ0 : ℝ} (hC : 0 < C) (hβ : 0 < β)
     (hβM : β * M < 1) (hσ0 : 0 ≤ σ0) (hden : 0 < β - 2 * C * (σ0 + (b - c)))
     (hcont : ContinuousOn f (Icc c b))
@@ -109,4 +98,4 @@ theorem backward_barrier_O16 {f : ℝ → ℝ} {c b M C β σ0 : ℝ} (hC : 0 < 
   rw [this] at h1
   exact h1
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

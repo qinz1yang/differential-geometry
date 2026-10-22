@@ -1,39 +1,17 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryHypPairs
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatAssembly
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryHypPairs
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatAssembly
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypFoldData
-
-/-!
-# The geometry of a hyperbolic-base closed triangle block
-
-Lane B3c (design `docs/geometrization/handoffs/20261004-design-b3c-hyperbolic-rows.md`, §0, with
-review 33: one assembly for the rows `H² × ℝ` and `SL₂~`). For charts `C` of a closed triangle
-block with `orbChi < 0` and a fold datum `D` on the hyperbolic triangle `C.closedHypShape`, the
-fold `hypMap` restricted to its open domain (`hypRestrict`) is a surjective local diffeomorphism
-onto the interior of the block whose same-image pairs are related by local isometries of the
-model (`foldRel_of_hypMap_eq`); the restricted model metric of `closedConnectionModel`
-(`H² × ℝ` if `e = 0`, `SL₂~` otherwise) therefore descends (`GeometricStructure.ofFold`), with
-the Thurston atlas of the cone profile and completeness from compactness of the closed block
-(`closedTriangleHypGeometry`, model `closedTable ⟨d, hc⟩` by `closedTriangleHypGeometry_model`).
-On a closed manifold `Q` this gives the one-piece geometric decomposition
-(`closedTriangleHypDecomposition`), and with CF-H's hyperbolic fold
-(`CompactShape.exists_foldData_hyperbolic`) every closed triangle block with `orbChi < 0` has one
-(`closedTriangleBlockGeometry_hyp`, the hyperbolic-base binder of B3b's
-`closedTriangleBlockGeometry_of_curved`). The frozen `ClosedTriangleBlockGeometry` then follows
-from the spherical family alone (`closedTriangleBlockGeometry_of_spherical`).
--/
 
 set_option autoImplicit false
 
 noncomputable section
 open Set Complex
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold GC.Geometry
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Geometry
 open scoped Topology ComplexConjugate ContDiff Manifold
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace ClosedTriangle
 
@@ -131,4 +109,4 @@ end Hyp
 
 end ClosedTriangle
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

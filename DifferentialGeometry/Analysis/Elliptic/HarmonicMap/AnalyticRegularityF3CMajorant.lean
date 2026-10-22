@@ -3,21 +3,6 @@ import Mathlib.Analysis.Analytic.ChangeOrigin
 import Mathlib.Analysis.Analytic.IteratedFDeriv
 import Mathlib.Data.Nat.Choose.Sum
 
-/-!
-# F3-c (c2)：truncated-jet composition majorant lemma（O-MY-F3C G3，后缀 `_F3C`）
-
-D-R-MY3-22 (c2)：对**有限阶** jets 工作，不先假设 `u` 的 analytic Banach norm 有限。
-* `risingF_F3C s n = s(s+1)⋯(s+n−1)`（递归定义）与 rising-factorial Vandermonde
-  `risingF_F3C_add`：`rf(a+b, n) = Σ C(n,i) rf(a,i) rf(b,n−i)`（factorial-weighted convolution）。
-* **大引理** `norm_iteratedFDeriv_comp_le_risingF_F3C`：`‖D^m g (f x)‖ ≤ A m! S^m`（`m ≤ n`，`S = 1/R`）、
-  `‖D^j f x‖ ≤ λ H^j rf(½, j−1)/2`（`1 ≤ j ≤ n`）、`λ S ≤ 1` ⇒ `‖D^n (g∘f) x‖ ≤ A H^n rf(½, n)`。
-  证明：Mathlib `norm_iteratedFDerivWithin_comp_le_aux` 的归纳（`D^{n+1}(g∘f) = D^n(g'∘f · f')` + 双线性
-  Leibniz），归纳量换成 super-solution `P ℓ n = A ℓ! S^ℓ H^n rf((ℓ+1)/2, n)`：递推右端恰为
-  `(λS) · P ℓ (n+1)`（Vandermonde + `rf(s, n+1) = s·rf(s+1, n)`）。
-* `exists_cauchy_bound_F3C`：`Γ` 在紧集 `K` 的每点 analytic ⇒ `∃ A S ≥ 0, ∀ y ∈ K, ∀ m,
-  ‖D^m Γ y‖ ≤ A m! S^m`（`HasFPowerSeriesOnBall.changeOrigin` 的一致界 + 有限覆盖）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -27,9 +12,6 @@ open scoped Topology ENNReal NNReal Nat ContDiff
 
 namespace DifferentialGeometry.Analysis.Elliptic.HarmonicMap
 
-/-! ## rising factorial 与 Vandermonde -/
-
-/-- rising factorial `s (s+1) ⋯ (s+n−1)`。 -/
 def risingF_F3C (s : ℝ) : ℕ → ℝ
   | 0 => 1
   | n + 1 => risingF_F3C s n * (s + n)
@@ -75,7 +57,6 @@ theorem risingF_F3C_half_le_factorial (n : ℕ) : risingF_F3C (1 / 2) n ≤ n ! 
   rw [← risingF_F3C_one]
   exact risingF_F3C_mono (by norm_num) (by norm_num) n
 
-/-- `rf(3/2, k) = (2k+1) rf(½, k)`。 -/
 theorem risingF_F3C_three_halves (k : ℕ) :
     risingF_F3C (3 / 2) k = (2 * k + 1) * risingF_F3C (1 / 2) k := by
   have h1 := risingF_F3C_succ_left (1 / 2) k
@@ -83,7 +64,6 @@ theorem risingF_F3C_three_halves (k : ℕ) :
   rw [show (1 / 2 : ℝ) + 1 = 3 / 2 by norm_num] at h1
   linarith
 
-/-- rising-factorial Vandermonde（antidiagonal 形）。 -/
 theorem risingF_F3C_add_antidiagonal (a b : ℝ) (n : ℕ) :
     risingF_F3C (a + b) n =
       ∑ ij ∈ antidiagonal n, (n.choose ij.1 : ℝ) * (risingF_F3C a ij.1 * risingF_F3C b ij.2) := by
@@ -100,7 +80,6 @@ theorem risingF_F3C_add_antidiagonal (a b : ℝ) (n : ℕ) :
       rw [hc]
       ring
 
-/-- **rising-factorial Vandermonde**（range 形）。 -/
 theorem risingF_F3C_add (a b : ℝ) (n : ℕ) :
     risingF_F3C (a + b) n =
       ∑ i ∈ range (n + 1), (n.choose i : ℝ) * risingF_F3C a i * risingF_F3C b (n - i) := by
@@ -109,9 +88,6 @@ theorem risingF_F3C_add (a b : ℝ) (n : ℕ) :
   refine sum_congr rfl fun i _ => ?_
   ring
 
-/-! ## composition majorant -/
-
-/-- 递推右端的代数恒等式：`Σ C(n,i) P(ℓ+1, i) â(n−i+1) = (λ S) · P(ℓ, n+1)`。 -/
 theorem sum_majorant_eq_F3C (A S H lam : ℝ) (ℓ n : ℕ) :
     ∑ i ∈ range (n + 1), (n.choose i : ℝ) *
         (A * ((ℓ + 1 : ℕ)! : ℝ) * S ^ (ℓ + 1) * H ^ i *
@@ -149,7 +125,6 @@ theorem sum_majorant_eq_F3C (A S H lam : ℝ) (ℓ n : ℕ) :
   push_cast
   ring
 
-/-- 归纳本体（`Fu`、`Gu` 同 universe，照 Mathlib `norm_iteratedFDerivWithin_comp_le_aux`）。 -/
 theorem norm_iteratedFDerivWithin_comp_le_risingF_aux_F3C.{u} {E : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] {Fu Gu : Type u} [NormedAddCommGroup Fu]
     [NormedSpace ℝ Fu] [NormedAddCommGroup Gu] [NormedSpace ℝ Gu] {g : Fu → Gu} {f : E → Fu}
@@ -232,9 +207,6 @@ theorem norm_iteratedFDerivWithin_comp_le_risingF_aux_F3C.{u} {E : Type*}
         risingF_F3C (((ℓ : ℝ) + 1) / 2) (n + 1)) := mul_le_mul_of_nonneg_right hlamS hP
     _ = _ := one_mul _
 
-/-- **(c2) truncated-jet composition majorant lemma**（开集、`iteratedFDeriv` 版，`ℓ = 0`）：
-`‖D^m g (f x)‖ ≤ A m! S^m`（`m ≤ n`）、`‖D^j f x‖ ≤ λ H^j rf(½, j−1)/2`（`1 ≤ j ≤ n`）、`λ S ≤ 1`
-⇒ `‖D^n (g ∘ f) x‖ ≤ A H^n rf(½, n)`。只用 `n` 阶以内的 jets。 -/
 theorem norm_iteratedFDeriv_comp_le_risingF_F3C.{u} {E : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] {Fu Gu : Type u} [NormedAddCommGroup Fu]
     [NormedSpace ℝ Fu] [NormedAddCommGroup Gu] [NormedSpace ℝ Gu] {g : Fu → Gu} {f : E → Fu}
@@ -256,14 +228,11 @@ theorem norm_iteratedFDeriv_comp_le_risingF_F3C.{u} {E : Type*}
   rw [iteratedFDerivWithin_of_isOpen n hs hx] at h
   simpa using h
 
-/-! ## analytic 函数在紧集上的一致 Cauchy 界 -/
-
 section Cauchy
 
 variable {F G : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   [NormedAddCommGroup G] [NormedSpace ℝ G] [CompleteSpace G]
 
-/-- 幂级数中心处：`‖D^m Γ y‖ ≤ m! ‖p m‖`（`D^m Γ y = Σ_σ p m ∘ σ`）。 -/
 theorem norm_iteratedFDeriv_le_of_hasFPowerSeriesOnBall_F3C {Γ : F → G}
     {p : FormalMultilinearSeries ℝ F G} {y : F} {r : ℝ≥0∞} (h : HasFPowerSeriesOnBall Γ p y r)
     (m : ℕ) : ‖iteratedFDeriv ℝ m Γ y‖ ≤ (m ! : ℝ) * ‖p m‖ := by
@@ -278,7 +247,6 @@ theorem norm_iteratedFDeriv_le_of_hasFPowerSeriesOnBall_F3C {Γ : F → G}
         rw [sum_const, card_univ, Fintype.card_perm, Fintype.card_fin, nsmul_eq_mul]
         ring
 
-/-- 局部一致 Cauchy 界：`AnalyticAt` ⇒ 某球内 `‖D^m Γ y‖ ≤ A m! S^m`。 -/
 theorem exists_local_cauchy_bound_F3C {Γ : F → G} {y₀ : F} (h : AnalyticAt ℝ Γ y₀) :
     ∃ ρ : ℝ, 0 < ρ ∧ ∃ A S : ℝ, 0 ≤ A ∧ 0 ≤ S ∧
       ∀ y ∈ ball y₀ ρ, ∀ m : ℕ, ‖iteratedFDeriv ℝ m Γ y‖ ≤ A * (m ! : ℝ) * S ^ m := by
@@ -343,8 +311,6 @@ theorem exists_local_cauchy_bound_F3C {Γ : F → G} {y₀ : F} (h : AnalyticAt 
     _ ≤ (m ! : ℝ) * ((T : ℝ) * ((r₀ : ℝ)⁻¹) ^ m) := by gcongr
     _ = (T : ℝ) * (m ! : ℝ) * ((r₀ : ℝ)⁻¹) ^ m := by ring
 
-/-- **紧集上的一致 Cauchy 界**：`Γ` 在紧集 `K` 每点 analytic ⇒
-`∃ A S ≥ 0, ∀ y ∈ K, ∀ m, ‖D^m Γ y‖ ≤ A m! S^m`（D-R-MY3-22 (c2) 的 `‖DᵐΓ‖/m! ≤ A R⁻ᵐ`）。 -/
 theorem exists_cauchy_bound_F3C {Γ : F → G} {K : Set F} (hK : IsCompact K)
     (hΓ : ∀ y ∈ K, AnalyticAt ℝ Γ y) :
     ∃ A S : ℝ, 0 ≤ A ∧ 0 ≤ S ∧
@@ -372,22 +338,3 @@ theorem exists_cauchy_bound_F3C {Γ : F → G} {K : Set F} (hK : IsCompact K)
 end Cauchy
 
 end DifferentialGeometry.Analysis.Elliptic.HarmonicMap
-
-/-! ## consumer（G3）-/
-
-open DifferentialGeometry.Analysis.Elliptic.HarmonicMap in
-/-- 紧集上的一致 Cauchy 界接 composition majorant：`Γ` 在 `univ` 上 analytic、`v` 的 jets 有
-rising-factorial 界 ⇒ `Γ ∘ v` 的 `n` 阶导数有同型界（只用到 `n` 阶以内的 jets）。 -/
-example {F G : Type} [NormedAddCommGroup F] [NormedSpace ℝ F] [NormedAddCommGroup G]
-    [NormedSpace ℝ G] [CompleteSpace G] {Γ : F → G} (hΓ : ContDiff ℝ ω Γ) {v : ℝ → F}
-    (hv : ContDiff ℝ ∞ v) {x : ℝ} (n : ℕ) {H lam : ℝ} (hH : 0 ≤ H) :
-    ∃ A S : ℝ, 0 ≤ A ∧ 0 ≤ S ∧ (lam * S ≤ 1 →
-      (∀ j, 1 ≤ j → j ≤ n →
-        ‖iteratedFDeriv ℝ j v x‖ ≤ lam * H ^ j * risingF_F3C (1 / 2) (j - 1) / 2) →
-      ‖iteratedFDeriv ℝ n (Γ ∘ v) x‖ ≤ A * H ^ n * risingF_F3C (1 / 2) n) := by
-  obtain ⟨A, S, hA, hS, hb⟩ := exists_cauchy_bound_F3C (isCompact_singleton (x := v x))
-    (fun y _ => hΓ.contDiffAt.analyticAt)
-  refine ⟨A, S, hA, hS, fun hlamS hD => ?_⟩
-  exact norm_iteratedFDeriv_comp_le_risingF_F3C (hΓ.of_le le_top).contDiffOn
-    (hv.of_le (by exact_mod_cast le_top)).contDiffOn isOpen_univ isOpen_univ (mapsTo_univ _ _)
-    (mem_univ x) hA hS hH hlamS (fun m _ => hb (v x) rfl m) hD

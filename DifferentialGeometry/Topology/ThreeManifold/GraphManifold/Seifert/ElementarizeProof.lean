@@ -1,56 +1,23 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.EmbeddedPieces
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MobiusBlockAssembly
 
-/-!
-# Splicing piece systems into a torus presentation
-
-Lane MD6 of `20261003-survey-p1-morse-decomposition.md`, the assembly over `W` (route G).
-
-A `TorusPresentation.Refinement T k` is a cut system of every component carrier of `T`, all with
-pieces modelled on `k`, together with a bijection from its external tori to the ports owned by
-the component such that the external half collars of the system are the port collars of `T` on
-the whole collar. `Refinement.splice` builds the cut system of `W` whose pieces are all the pieces
-of all the systems, mapped by the reconstruction of `T`; its seams are the seams of the systems,
-carried into `W` by the reconstruction (`newSeam`, a partial diffeomorphism by the inverse
-function theorem at interior points), followed by the seams of `T`; its external tori are those
-of `T`. The sides are numbered by one equivalence `sideEquiv`, so `sides_bijective` is the
-bijectivity of an equivalence. The spliced presentation has the external collars of `T`
-(`splice_external_collar`). The trivial refinement (`trivialRefinement`, every component by
-itself) splices back to `T`; for `mobiusPresentation` (two-piece seams, Möbius base) this is
-checked in `mobiusPresentation_splice_external_collar` and `mobiusPresentation_splice_seam`.
-
-A `ProductRefinement T` adds product certificates to every system; it gives an elementary
-presentation of `W` (`ProductRefinement.toElementaryPresentation`). Hence `ElementarizeOnSubCollar`
-holds as soon as every raw presentation has a torus presentation with the same external tori at
-`s = 0` up to `ψ` which admits a product refinement
-(`elementarizeOnSubCollar_of_productRefinement`).
-For route G the torus presentation is `(G.reparam ψ).shrink δ` of `SF/CollarGermAdapter.lean`
-(`elementarizeOnSubCollar_of_reparam_shrink`): the old seams are the old seams reparametrised and
-rescaled, and what is left is a product refinement of each old piece, the per-piece output of
-MD1, MD3, MD4 and MD5. Two convenient forms of that input are a `PieceRefinement` (a product
-`EmbeddedPieceSystem` of every component carrier) and an `ElementaryRefinement` (an elementary
-presentation of every component carrier, for instance a Möbius region presented by
-`mobiusPresentation`), each with external collars equal to the port collars on the whole collar
-(`elementarizeOnSubCollar_of_pieceRefinement`, `elementarizeOnSubCollar_of_elementaryRefinement`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace TorusPresentation
 
 variable {W : CompactCarrier.{u}} (T : TorusPresentation W)
 
 abbrev Component (i : Fin T.components.count) : CompactCarrier.{u} :=
-  GC.Topology.componentCarrier T.cutCarrier T.components i
+  DifferentialGeometry.Topology.componentCarrier T.cutCarrier T.components i
 
 structure Refinement (k : CarrierModel) where
   system : ∀ i, EmbeddedCutSystem (T.Component i) k
@@ -236,8 +203,8 @@ theorem foldAt_port (s : T.Side) {p : Torus × EuclideanHalfSpace 1} (hp : p ∈
 theorem seam_neg (c : Fin (R.newSeamCount + T.pairing.count)) (t : Torus) (s : ℝ) (hs : s ≤ 0)
     (h1 : -1 < s) :
     R.seam c (t, s) = R.map (R.sideEquiv (.inl (c, true))).1
-      (R.collar _ (R.sideEquiv (.inl (c, true))).2 (t, halfPoint (-s) (neg_nonneg.2 hs))) := by
-  have hp : ((t, halfPoint (-s) (neg_nonneg.2 hs)) : Torus × EuclideanHalfSpace 1) ∈
+      (R.collar _ (R.sideEquiv (.inl (c, true))).2 (t, halfSpacePoint (-s) (neg_nonneg.2 hs))) := by
+  have hp : ((t, halfSpacePoint (-s) (neg_nonneg.2 hs)) : Torus × EuclideanHalfSpace 1) ∈
       halfCollarSource := show -s < 1 by linarith
   obtain ⟨c', rfl⟩ := finSumFinEquiv.surjective c
   rcases c' with c' | d
@@ -265,14 +232,14 @@ theorem matching_old (d : Fin T.pairing.count) :
 theorem seam_pos (c : Fin (R.newSeamCount + T.pairing.count)) (t : Torus) (s : ℝ) (hs : 0 ≤ s)
     (h1 : s < 1) :
     R.seam c (t, s) = R.map (R.sideEquiv (.inl (c, false))).1
-      (R.collar _ (R.sideEquiv (.inl (c, false))).2 (R.matching c t, halfPoint s hs)) := by
+      (R.collar _ (R.sideEquiv (.inl (c, false))).2 (R.matching c t, halfSpacePoint s hs)) := by
   obtain ⟨c', rfl⟩ := finSumFinEquiv.surjective c
   rcases c' with c' | d
   · obtain ⟨⟨i, c⟩, rfl⟩ := finSigmaFinEquiv.surjective c'
     rw [seam_new, newSeam_apply, sideEquiv_new, map_collar_symm, matching_new,
       (R.system i).seam_pos c t s hs h1]
     rfl
-  · have hp : ((T.pairing.matching d t, halfPoint s hs) : Torus × EuclideanHalfSpace 1) ∈
+  · have hp : ((T.pairing.matching d t, halfSpacePoint s hs) : Torus × EuclideanHalfSpace 1) ∈
         halfCollarSource := h1
     rw [seam_old, sideEquiv_old, map_collar_symm, matching_old, R.foldAt_port _ hp,
       T.seam_positive d t s hs h1]
@@ -593,7 +560,6 @@ theorem elementarizeOnSubCollar_of_reparam_shrink
   exact (congrFun (BoundaryTori.shrink_torusMap (G.toTorusPresentation.reparam ψ).external
     hδ hδ1 i) t).trans rfl
 
-
 theorem elementarizeOnSubCollar_of_pieceRefinement
     (h : ∀ (W : CompactCarrier.{u}) (G : RawGraphPresentation W),
       ∃ (ψ : G.toTorusPresentation.Side → (Torus ≃ₘ⟮torusModel, torusModel⟯ Torus))
@@ -614,4 +580,4 @@ theorem elementarizeOnSubCollar_of_elementaryRefinement
     obtain ⟨ψ, δ, hδ, hδ1, ⟨R⟩⟩ := h W G
     exact ⟨ψ, δ, hδ, hδ1, ⟨R.toPieceRefinement⟩⟩
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

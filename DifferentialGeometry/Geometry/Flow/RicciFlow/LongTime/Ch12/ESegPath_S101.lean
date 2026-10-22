@@ -2,15 +2,12 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.PathDrift_S101
 
 set_option autoImplicit false
 
-/-! # CH12-S101 G2c (helper for the `hflow` producer): the isotopy segment `s ↦ E (μ₁ + s (μ₂ - μ₁), p)` is a
-`C¹` path with `h`-speed `≤ η` whenever the `E`-orbit of `p` has speed `≤ η` on `[0,1]` (`hispeed` of the S8 list)
-and `μ₁, μ₂ ∈ [0,1]`.  Ball membership (`⊆ B(4ρ_j)`) is a separate (bijectivity + `hsupp`) fact. -/
 noncomputable section
 open Set Filter Topology DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open Manifold GC.LongTime
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open Manifold DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff ENNReal
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 theorem eseg_path_S101 (H : FiniteVolumeHyperbolicModel.{u}) (E : ℝ × H.Carrier → H.Carrier)
@@ -57,7 +54,6 @@ theorem eseg_path_S101 (H : FiniteVolumeHyperbolicModel.{u}) (E : ℝ × H.Carri
           (mfderiv 𝓘(ℝ, ℝ) (𝓡 3) u (φ s) (timeVector_CX5 (φ s))) := mul_le_mul_of_nonneg_right hc hn
       _ ≤ η ^ 2 := by rw [one_mul]; exact h1
 
-/-- `E_μ` (bijective, identity outside the ball) maps a point of the ball into the ball. -/
 theorem E_mem_ball_S101 (H : FiniteVolumeHyperbolicModel.{u}) (E : ℝ × H.Carrier → H.Carrier) {ρ' : ℝ}
     (hbij : ∀ μ, Function.Bijective (fun p => E (μ, p)))
     (hsupp : ∀ μ p, p ∉ riemannianBallOf H.metric H.basepoint ρ' → E (μ, p) = p) (μ : ℝ) {p : H.Carrier}
@@ -68,8 +64,6 @@ theorem E_mem_ball_S101 (H : FiniteVolumeHyperbolicModel.{u}) (E : ℝ × H.Carr
   have h2 : E (μ, p) = p := (hbij μ).1 h1
   exact hy (by rw [h2]; exact hp)
 
-/-- The isotopy segment of `eseg_path_S101`, with its ball membership (the S8 conjuncts `hE`, `hbij`, `hsupp`,
-`hispeed` for window `j`, `ρ' = 4 ρ_j`, `p ∈ B(ρ')`): this is the NEW-track path of `hflow` for r, t in one window. -/
 theorem eseg_path_ball_S101 (H : FiniteVolumeHyperbolicModel.{u}) (E : ℝ × H.Carrier → H.Carrier)
     (hE : ContMDiff (𝓘(ℝ, ℝ).prod (𝓡 3)) (𝓡 3) ∞ E) {ρ' : ℝ}
     (hbij : ∀ μ, Function.Bijective (fun p => E (μ, p)))
@@ -87,4 +81,4 @@ theorem eseg_path_ball_S101 (H : FiniteVolumeHyperbolicModel.{u}) (E : ℝ × H.
   obtain ⟨γ, hγ, h0, h1, hform, hspeed⟩ := eseg_path_S101 H E hE p hspd h₁ h₂
   exact ⟨γ, hγ, h0, h1, fun s hs => (hform s hs) ▸ E_mem_ball_S101 H E hbij hsupp _ hp, hspeed⟩
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

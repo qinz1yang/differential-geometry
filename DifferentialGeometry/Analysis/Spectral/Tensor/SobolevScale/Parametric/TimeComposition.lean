@@ -112,7 +112,6 @@ end DifferentialGeometry.Analysis.Spectral
 
 end
 
-
 noncomputable section
 open scoped Manifold ContDiff NNReal
 namespace DifferentialGeometry.Analysis.Spectral
@@ -189,7 +188,6 @@ theorem exists_scalarH1_time_composition_on_symmetric_time_interval
         change t₀ + (Set.projIcc (-R) R hRR t : ℝ) = t₀ + t
         rw [Set.projIcc_of_mem hRR ht]
     | some i => rfl
-
 
 theorem exists_scalarH1_time_composition_on_closedBall
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) M)

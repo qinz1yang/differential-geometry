@@ -5,38 +5,15 @@ import DifferentialGeometry.Topology.Manifold.SphereOrientation
 import DifferentialGeometry.Topology.Manifold.ProductOrientation
 import DifferentialGeometry.Topology.Manifold.OrientationDiffeomorphTransport
 
-/-!
-# Closed torus presentations as torus decompositions
-
-Chapter 6, K04. A torus presentation `T` of a closed manifold `P` (of `NoCuts.carrier P`) has no
-external tori (`externalCount_eq_zero`, from `external_exhausted` and the empty boundary of `P`),
-so its pairing glues all of the boundary of the cut carrier: `toTorusGluing` is the `TorusGluing`
-with one gluing torus per pairing torus, the same blocks, parameters, matchings and collars, and
-`boundary_exhausted` read off `cut_boundary_exhausted`. The one field a pairing does not carry,
-`torusOrientation`, is the product orientation of the circle orientation transported from the
-unit sphere of `ℝ²` (`productTorusOrientation`); it is the same for every torus and no consumer
-reads it.
-
-The assembled space is the quotient of the pairing, charted by pulling back the charts of `P`
-along `T.reconstruction` (`quotientManifold`), so `T.reconstruction` becomes an oriented
-diffeomorphism (`reconstructionDiffeomorph`), as in the zero-torus template
-`NoCuts.assembly`. Smoothness, orientation, the interior diffeomorphism and the seams of the
-`SmoothAssembly` are those of `T` composed with its inverse; the boundary reversal is the
-pairing's. `toTorusDecomposition` keeps the cut carrier, the pieces and their ownership;
-its pieces are `T`'s pieces, its tori `T`'s pairing tori, and its tori and seams in `P` are
-`T`'s seams (`toTorusDecomposition_torusInPrime`, `toTorusDecomposition_primeSeam`).
-`RawGraphPresentation.toTorusDecomposition` goes through the forgetful map.
--/
-
 set_option autoImplicit false
 
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Topology GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 def circleOrientation : ManifoldOrientation (𝓡 1) Circle 1 :=
   (Manifold.exists_manifoldOrientation_diffeomorph_map sphereOneDiffeomorphCircle
@@ -246,10 +223,10 @@ end Closed
 
 end TorusPresentation
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert
 
-namespace GC.GraphManifold.RawGraphPresentation
-open GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RawGraphPresentation
+open DifferentialGeometry.Topology.ThreeManifold.Seifert
 variable {P : ConnectedClosedOrientedManifold.{u} 3}
 
 def toTorusDecomposition (G : RawGraphPresentation (NoCuts.carrier P)) : TorusDecomposition P :=
@@ -269,4 +246,4 @@ theorem toTorusDecomposition_torusInPrime (i : Fin G.toTorusDecomposition.bounda
       G.toTorusDecomposition.reconstruction i t = G.seam i (t, 0) :=
   G.toTorusPresentation.toTorusDecomposition_torusInPrime i t
 
-end GC.GraphManifold.RawGraphPresentation
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RawGraphPresentation

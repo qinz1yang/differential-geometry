@@ -1,15 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.CompactFactorRow
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceOrientationApplications
 
-/-!
-# Consumer of the LFR16 row: LFR17 for the factor of the finite limit
-
-`exists_finite_model_surface_factor_sphere_or_flat_torus`: under LFR16's hypotheses (oriented
-three-dimensional sources, eventual bounds, residual diameter `≤ D`), the compact factor `Z` of
-the SAME finite limit has a smooth carrier that is diffeomorphic to `S²` or to a flat `T²`
-(LFR16 → LFR17, `surfaceFactor_sphere_or_flat_torus_of_finite_limit`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -21,7 +12,7 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.ExactSplitting
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.MetricSmoothing
-open DifferentialGeometry.Integral.Measure GC.MetricGeometry
+open DifferentialGeometry.Integral.Measure DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Topology DifferentialGeometry.Geometry.Riemannian
 
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
@@ -32,7 +23,6 @@ local notation "E2" => EuclideanSpace ℝ (Fin 2)
 
 universe u w
 
-/-- **LFR16 → LFR17.** The factor of the finite limit is a sphere or a flat torus. -/
 theorem exists_finite_model_surface_factor_sphere_or_flat_torus
     (K : ℕ) (hK : 4 ≤ K) {r v : ℝ} (hr : 0 < r) (hv : 0 < v)
     (A : ℝ → ℝ)

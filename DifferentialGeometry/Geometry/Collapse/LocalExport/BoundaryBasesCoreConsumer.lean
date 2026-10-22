@@ -1,14 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesCore
 
-/-!
-# A4 / G11 (lane S-BASES-PORT2), group G3a: consumer of the BASES core
-
-`BoundaryGaf02ChainE.laterSplit_basesCore_BBP`: the core's sources and bases carry the later
-split `BoundaryLaterSplit_BIFc` (G10's `laterSplit_V2_BAUGD`) as soon as `Θ_st` embeds the native
-bases; the embedding is the one clause of the G11 target not proved here (CGP07 one-sheet), so it
-is the explicit argument `hemb` of this consumer.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -16,10 +7,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Analysis
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open scoped ENNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -50,8 +41,6 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
   (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
 include C in
-/-- **Consumer**: the later split on the core's sources and bases, given the embedding of `Θ_st`
-on the native bases. -/
 theorem laterSplit_basesCore_BBP
     (hemb : ∀ st, IsEmbedding (fun x : C.toChain.nativeStageMap_BIFc st '' C.baseSource_BBP st =>
       C.toChain.laterV2_BAUGD st x)) :
@@ -61,7 +50,6 @@ theorem laterSplit_basesCore_BBP
     hemb⟩
 
 include C in
-/-- The core's source and base are the `baseSource_BBP` / `baseSet_BBP` of the chain. -/
 theorem basesCore_source_base_BBP (hβ2 : β 2 ≤ 1 / 10000000) (hγ : γ ≤ 1 / 2)
     (hσ : σc ≤ 1 / 4) (hb : b ≤ 1 / (1000 * Δ)) :
     (C.basesCore_BBP hβ2 hγ hσ hb).source = C.baseSource_BBP ∧

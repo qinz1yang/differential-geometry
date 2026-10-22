@@ -1,15 +1,6 @@
 import DifferentialGeometry.Geometry.Measure.Area.TwoJacobian
 import DifferentialGeometry.Geometry.Metric.Scaling
 
-
-
-
-
-
-
-
-
-
 noncomputable section
 
 open Bundle Manifold DifferentialGeometry
@@ -17,13 +8,9 @@ open scoped Bundle Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry
 
-
-
-
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-
 
 def tangentTwoJacobian (g : SmoothRiemannianMetric I M) {x : M}
     (v w : TangentSpace I x) : ℝ :=
@@ -65,7 +52,6 @@ theorem tangentTwoJacobian_of_conformal (g : SmoothRiemannianMetric I M) {x : M}
   unfold tangentTwoJacobian
   rw [horth, zero_pow (by decide : 2 ≠ 0), sub_zero, ← heq]
   exact Real.sqrt_mul_self (@real_inner_self_nonneg (TangentSpace I x) _ _ v)
-
 
 theorem tangentTwoJacobian_scaleMetric (c : ℝ) (hc : 0 < c)
     (g : SmoothRiemannianMetric I M) {x : M} (v w : TangentSpace I x) :

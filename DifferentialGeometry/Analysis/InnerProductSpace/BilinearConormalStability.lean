@@ -5,21 +5,6 @@ import Mathlib.LinearAlgebra.FreeModule.Finite.Matrix
 import Mathlib.Topology.Algebra.Module.FiniteDimension
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
-/-!
-# LC40 for bilinear forms: the tangent-metric binding of conormal stability
-
-The kernel `ContinuousLinearMap.dual_apply_inverse_pos` (`PositiveInverseBounds.lean`) proves
-blueprint LC40 (master207A:21751) on a Hilbert space with a positive operator. Here the same
-inequality is proved for the data that a Riemannian manifold actually supplies at one point:
-two symmetric bilinear forms `G` (the metric `g`) and `Hf` (another metric `h`, for instance a
-pullback), the `G`-representer `b` of the covector `β` (so `‖β‖_{g*}² = G b b`), and an
-`Hf`-representer `w` of `ξ` (this is `h⁻¹ξ`). The dual-norm error is stated as
-`|ξ v - β v| ≤ σ √(G v v)` for all `v`.
-
-The proof is elementary: Cauchy–Schwarz for positive semidefinite forms and, in finite
-dimensions, the existence of the `Hf`-representer of `β`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -30,7 +15,6 @@ namespace DifferentialGeometry.BilinearConormal
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
-/-- Cauchy–Schwarz for a symmetric positive semidefinite bilinear form. -/
 theorem sq_apply_le_mul (B : V →L[ℝ] V →L[ℝ] ℝ) (hsymm : ∀ u v, B u v = B v u)
     (hnonneg : ∀ v, 0 ≤ B v v) (u v : V) :
     (B u v) ^ 2 ≤ B u u * B v v := by
@@ -44,15 +28,12 @@ theorem sq_apply_le_mul (B : V →L[ℝ] V →L[ℝ] ℝ) (hsymm : ∀ u v, B u 
   unfold discrim at hd
   nlinarith [hd]
 
-/-- Cauchy–Schwarz in square-root form. -/
 theorem abs_apply_le_sqrt_mul_sqrt (B : V →L[ℝ] V →L[ℝ] ℝ) (hsymm : ∀ u v, B u v = B v u)
     (hnonneg : ∀ v, 0 ≤ B v v) (u v : V) :
     |B u v| ≤ √(B u u) * √(B v v) := by
   rw [← Real.sqrt_mul (hnonneg u), ← Real.sqrt_sq_eq_abs]
   exact Real.sqrt_le_sqrt (sq_apply_le_mul B hsymm hnonneg u v)
 
-/-- A bilinear form bounded below by a positive definite form is surjective onto the dual
-in finite dimensions: every covector has an `Hf`-representer. -/
 theorem exists_representer [FiniteDimensional ℝ V] (G Hf : V →L[ℝ] V →L[ℝ] ℝ)
     (hGpos : ∀ v, v ≠ 0 → 0 < G v v) {δ : ℝ} (hδ1 : δ < 1)
     (hlower : ∀ v, (1 - δ) * G v v ≤ Hf v v) (β : V →L[ℝ] ℝ) :
@@ -74,7 +55,6 @@ theorem exists_representer [FiniteDimensional ℝ V] (G Hf : V →L[ℝ] V →L[
       Module.finrank_linearMap_self]
   exact (LinearMap.injective_iff_surjective_of_finrank_eq_finrank hrank).mp hinj β
 
-/-- LC40, bilinear-form version: quantitative lower bound for `β (h⁻¹ ξ)`. -/
 theorem le_apply_representer [FiniteDimensional ℝ V] (G Hf : V →L[ℝ] V →L[ℝ] ℝ)
     (hGsymm : ∀ u v, G u v = G v u) (hHsymm : ∀ u v, Hf u v = Hf v u)
     (hGpos : ∀ v, v ≠ 0 → 0 < G v v) {δ σ : ℝ} (hδ : 0 ≤ δ) (hδ1 : δ < 1)
@@ -94,7 +74,6 @@ theorem le_apply_representer [FiniteDimensional ℝ V] (G Hf : V →L[ℝ] V →
   obtain ⟨w₁, hw₁⟩ := exists_representer G Hf hGpos hδ1 hlower β
   set w₂ := w - w₁ with hw₂def
   have hsplit : β w = β w₁ + β w₂ := by rw [hw₂def, map_sub]; ring
-  -- main term
   have hmain : G b b / (1 + δ) ≤ β w₁ := by
     have hββ : Hf w₁ b = G b b := by rw [hw₁, ← hb]
     have hw₁w₁ : Hf w₁ w₁ = β w₁ := by rw [hw₁]
@@ -110,7 +89,6 @@ theorem le_apply_representer [FiniteDimensional ℝ V] (G Hf : V →L[ℝ] V →
       have h1 : G b b ^ 2 ≤ β w₁ * ((1 + δ) * G b b) :=
         hcs.trans (mul_le_mul_of_nonneg_left hup hβnn)
       nlinarith
-  -- error term
   have hσb : 0 ≤ σ * √(G b b) := by
     by_cases hbb : G b b = 0
     · rw [hbb, Real.sqrt_zero, mul_zero]
@@ -146,7 +124,6 @@ theorem le_apply_representer [FiniteDimensional ℝ V] (G Hf : V →L[ℝ] V →
   have hneg := neg_abs_le (β w₂)
   linarith
 
-/-- LC40, bilinear-form version: strict positivity of `β (h⁻¹ ξ)` under the strict budget. -/
 theorem apply_representer_pos [FiniteDimensional ℝ V] (G Hf : V →L[ℝ] V →L[ℝ] ℝ)
     (hGsymm : ∀ u v, G u v = G v u) (hHsymm : ∀ u v, Hf u v = Hf v u)
     (hGpos : ∀ v, v ≠ 0 → 0 < G v v) {δ σ m : ℝ} (hδ : 0 ≤ δ) (hδ1 : δ < 1)
@@ -189,9 +166,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-/-- LC40 at a point of a Riemannian manifold: `g` is the smooth metric, `Hf` a symmetric form on
-the same tangent space with `(1-δ) g ≤ Hf ≤ (1+δ) g` (for instance a pullback metric), `b` the
-`g`-gradient of `β`, `w` an `Hf`-gradient of `ξ`. -/
 theorem SmoothRiemannianMetric.conormal_apply_pos (g : SmoothRiemannianMetric I M) (x : M)
     (Hf : TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ)
     (hHsymm : ∀ u v, Hf u v = Hf v u) {δ σ m : ℝ} (hδ : 0 ≤ δ) (hδ1 : δ < 1)

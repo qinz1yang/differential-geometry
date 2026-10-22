@@ -1,16 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimPiecesOBDd
 
-/-!
-# The components of `D₃` as sub-arcs of the arcs of `dec.slim`, with the sub-arc form exposed
-(lane S-BD2d2, suffix `_OBDd`), group G10g
-
-Lane O-BD1 (by S-BD2d2), hlift, `SlimCutPieces74`. `exists_slimD3Arcs_OBDd` of S-BD2d (G10c2,
-untouched) with ONE more conjunct: every sub-arc `γ i` is the restriction
-`u ↦ arc k (s + (e - s) u)` of an arc `k` of `dec.slim` to a nondegenerate `[s, e] ⊆ [0, 1]`.
-(The proof is the proof of `exists_slimD3Arcs_OBDd`, the sub-arc form being the definition of
-`γ`.)
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -18,10 +7,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Analysis DifferentialGeometry.Topology GC.GraphManifold
-  GC.GraphManifold.Assembly
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -52,8 +41,6 @@ namespace BoundaryGaf02ChainE
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
 include C in
-/-- **The components of `D₃ = K₃ ∩ C₃` as sub-arcs of the arcs of `dec.slim`, with the sub-arc
-form of every `γ i`.** -/
 theorem exists_slimD3SubArcs_OBDd (dec : BoundaryActualDecompositionV2b C.toChain)
     (hεr : εr < 1 / 2) {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
     (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)

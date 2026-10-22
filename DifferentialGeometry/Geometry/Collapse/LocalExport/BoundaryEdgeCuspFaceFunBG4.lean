@@ -4,25 +4,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeTransverse
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspExitOBD
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspBaseEquationOBD
 
-/-!
-# BCF02 G4, group G3: the face function of a CUSP label (lane S-BCF02-G4)
-
-For a cusp `i` of the boundary chain, a function `h : H → ℝ` on the ambient base space with
-
-* `h` continuous on the edge base `B₂`;
-* on `B₂`: `h y < 0 ⟺` the whole edge fibre lies in `int C_i` (the cusp core), `h y = 0 ⟺` it
-  lies in the cusp front `H_i = ∂C_i`, `0 < h y ⟺` it lies in `C_iᶜ`;
-* `h` is smooth on an open subset of `H` around every zero in `B₂` (it is the linear functional
-  `φ_i = J_i¹ − 40 J_i²` of the base `H^∂` near the front, `cuspBaseCLM_OBD`);
-* at every `p ∈ X₂` with `h (f₂ p) = 0`: `h ∘ f₂` is smooth, has non-zero differential, and
-  `(d(h ∘ f₂), dT)` is onto `ℝ²` when `T = 4Δ`.
-
-Route: `exists_signed_function_BG4` with `R = int C_i`, `P = H_i`, `O` the open `near` of
-`cuspFnLink_OBD` (on which `F = u_i − 40 v_i` is smooth, regular at its zeros, the front is
-`{F = 0}` and the core is `{F ≤ 0}`), `d = F`, `a = φ_i` (a continuous linear functional of `H`,
-`φ_i ∘ f₂ = F` on all of `W` since every `π_j` keeps every boundary slot).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -30,8 +11,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -62,8 +43,6 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
   (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-/-- **The face function of a cusp label** (see the module docstring). The numerics are those of
-`frontier_M₁_BGR` / `cuspFnLink_OBD`. -/
 theorem exists_cuspFaceFun_BG4 {Bs : BoundaryGaf02BasesV2 C.toChain}
     (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
     (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
@@ -133,7 +112,6 @@ theorem exists_cuspFaceFun_BG4 {Bs : BoundaryGaf02BasesV2 C.toChain}
     intro p hpn
     rw [hfront']
     exact ⟨fun h => h.2, fun h => ⟨hpn, h⟩⟩
-  -- the dichotomy of the whole edge disks
   have hdich : ∀ y ∈ Bs.base 1,
       Bs.source 1 ∩ C.toChain.stageMap 1 ⁻¹' {y} ⊆ interior (C.toChain.cuspCore_BIF i) ∨
       Bs.source 1 ∩ C.toChain.stageMap 1 ⁻¹' {y} ⊆ C.toChain.cuspFront_BIF i ∨

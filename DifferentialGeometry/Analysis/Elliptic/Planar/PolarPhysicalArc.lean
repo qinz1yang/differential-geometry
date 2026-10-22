@@ -14,8 +14,6 @@ open scoped Topology ContDiff
 
 namespace DifferentialGeometry.Analysis
 
-/-- A one-sided polar arc with vanishing weighted angular derivative has a `C¹`
-straight extension through its center. No derivative of the angle at zero is assumed. -/
 theorem exists_contDiff_polar_physical_arc {ε : ℝ} (hε : 0 < ε)
     {θ : ℝ → ℝ} {θ₀ : ℝ} (hθ0 : θ 0 = θ₀)
     (hθc : ContinuousOn θ (Ico 0 ε)) (hθd : ContDiffOn ℝ 1 θ (Ioo 0 ε))

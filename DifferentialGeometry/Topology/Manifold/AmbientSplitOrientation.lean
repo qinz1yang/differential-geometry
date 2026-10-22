@@ -4,21 +4,6 @@ import DifferentialGeometry.Topology.Manifold.SmoothOrientationPullback
 import DifferentialGeometry.Topology.Manifold.SmoothOrientationCompatible
 import DifferentialGeometry.Topology.Manifold.SmoothMapDifferentialCoordinates
 
-/-!
-# Orientation of a manifold mapped into an oriented manifold with a complementary frame
-
-Let `f : S → M` be a `C¹` map between smooth manifolds (any models), `M` oriented, and let
-`ν x : F →L T_{f x} M` be a frame along `f` (continuous columns) such that
-`(u, v) ↦ ν x u + df_x v` is bijective at every point. Given an ordered basis `bF` of `F`, `S`
-carries the smooth orientation for which `(ν x (bF a))_a` followed by `df_x` of a positive basis
-of `T_x S` is positive in `M` (`ambientSplitSmoothOrientation`, characterised by
-`ambientSplitSmoothOrientation_eq_iff`).
-
-This is the general-rank version of `ambientHypersurfaceSmoothOrientation` (rank one, `𝓡 2 → 𝓡 3`),
-built on `splitInducedOrientation` instead of `normalFirstOrientation`; only `C¹` regularity of
-`f` is used.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -37,7 +22,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
   {ιF : Type*}
 
-/-- The frame `(u, v) ↦ ν x u + df_x v`. -/
 def ambientSplitFrame (f : S → M) (ν : ∀ x, F →L[ℝ] TangentSpace I (f x)) (x : S) :
     (F × E') →L[ℝ] E :=
   (ν x : F →L[ℝ] E).comp (ContinuousLinearMap.fst ℝ F E') +
@@ -62,7 +46,6 @@ theorem ambientSplitFrame_inr (f : S → M) (ν : ∀ x, F →L[ℝ] TangentSpac
   rw [ambientSplitFrame_apply]
   exact (congrArg (fun y => y + mfderiv I' I f x v) (map_zero (ν x))).trans (zero_add _)
 
-/-- The frame as a linear equivalence. -/
 def ambientSplitFrameEquiv (f : S → M) (ν : ∀ x, F →L[ℝ] TangentSpace I (f x))
     (h : ∀ x, Bijective (ambientSplitFrame I I' f ν x)) (x : S) : (F × E') ≃L[ℝ] E :=
   (LinearEquiv.ofBijective (ambientSplitFrame I I' f ν x).toLinearMap (h x)).toContinuousLinearEquiv
@@ -72,8 +55,6 @@ theorem ambientSplitFrameEquiv_apply (f : S → M) (ν : ∀ x, F →L[ℝ] Tang
     (h : ∀ x, Bijective (ambientSplitFrame I I' f ν x)) (x : S) (v : F × E') :
     ambientSplitFrameEquiv I I' f ν h x v = (ν x v.1 : E) + mfderiv I' I f x v.2 := rfl
 
-/-- The orientation field: the orientation of `T_x S` induced by `o (f x)` and the ordered frame
-`ν x ∘ bF`. -/
 def ambientSplitOrientationField (bF : Basis ιF ℝ F)
     (σ : ιF ⊕ Fin (finrank ℝ E') ≃ Fin (finrank ℝ E)) (f : S → M)
     (ν : ∀ x, F →L[ℝ] TangentSpace I (f x)) (h : ∀ x, Bijective (ambientSplitFrame I I' f ν x))
@@ -81,7 +62,6 @@ def ambientSplitOrientationField (bF : Basis ιF ℝ F)
   splitInducedOrientation bF (Module.finBasis ℝ E') σ (ambientSplitFrameEquiv I I' f ν h x).toLinearEquiv
     (o.val (f x))
 
-/-- The chart domain at `p`. -/
 def ambientSplitChartDomain (f : S → M) (hf : Continuous f) (p : S) : Opens S :=
   ⟨(extChartAt I' p).source ∩ f ⁻¹' (extChartAt I (f p)).source,
     (isOpen_extChartAt_source p).inter ((isOpen_extChartAt_source (f p)).preimage hf)⟩
@@ -98,7 +78,6 @@ theorem ambientSplitChartDomain_mem_right (f : S → M) (hf : Continuous f) (p :
   rw [mem_preimage, extChartAt_source] at hx
   exact hx
 
-/-- The frame in the charts at `p` and `f p`. -/
 def ambientSplitFrameInCharts (f : S → M) (hf : Continuous f)
     (ν : ∀ x, F →L[ℝ] TangentSpace I (f x)) (h : ∀ x, Bijective (ambientSplitFrame I I' f ν x)) (p : S)
     (x : ambientSplitChartDomain I I' f hf p) : (F × E') ≃L[ℝ] E :=
@@ -107,7 +86,6 @@ def ambientSplitFrameInCharts (f : S → M) (hf : Continuous f)
       (ambientSplitFrameEquiv I I' f ν h x.val)).trans
     (preferredChartTangentEquiv I (f p) (f x.val) (ambientSplitChartDomain_mem_right I I' f hf p x))
 
-/-- The chart representation of the orientation field. -/
 theorem ambientSplit_chart_representation (bF : Basis ιF ℝ F)
     (σ : ιF ⊕ Fin (finrank ℝ E') ≃ Fin (finrank ℝ E)) (f : S → M) (hf : Continuous f)
     (ν : ∀ x, F →L[ℝ] TangentSpace I (f x)) (h : ∀ x, Bijective (ambientSplitFrame I I' f ν x))
@@ -140,7 +118,6 @@ theorem preferredChartTangentEquiv_apply_eq_trivialization_snd (q y : M)
   rw [Trivialization.continuousLinearMapAt_apply, Trivialization.linearMapAt_def_of_mem _ hb]
   rfl
 
-/-- The derivative of `f` in the charts at `p` and `f p`, evaluated. -/
 theorem ambientSplit_derivative_in_chart_apply (f : S → M) (hf : Continuous f) (p : S)
     (x : ambientSplitChartDomain I I' f hf p) (v : E') :
     inTangentCoordinates I' I id f (mfderiv I' I f) p x.val v =
@@ -161,7 +138,6 @@ theorem ambientSplit_derivative_in_chart_apply (f : S → M) (hf : Continuous f)
   rw [preferredChartTangentEquiv_symm_apply]
   rfl
 
-/-- **Continuity of the frame in charts.** -/
 theorem ambientSplitFrameInCharts_continuousAt (f : S → M)
     (hf : ContMDiff I' I 1 f) (ν : ∀ x, F →L[ℝ] TangentSpace I (f x))
     (hν : ∀ a : F, Continuous (fun x => (⟨f x, ν x a⟩ : TangentBundle I M)))
@@ -213,7 +189,6 @@ theorem ambientSplitFrameInCharts_continuousAt (f : S → M)
   exact (map_add (preferredChartTangentEquiv I (f p) (f x.val)
     (ambientSplitChartDomain_mem_right I I' f hf.continuous p x)) (ν x.val v.1 : E) _).symm
 
-/-- **The orientation of `S` induced by an oriented `M` and a complementary frame.** -/
 def ambientSplitSmoothOrientation (bF : Basis ιF ℝ F)
     (σ : ιF ⊕ Fin (finrank ℝ E') ≃ Fin (finrank ℝ E)) (f : S → M) (hf : ContMDiff I' I 1 f)
     (ν : ∀ x, F →L[ℝ] TangentSpace I (f x))
@@ -264,8 +239,6 @@ theorem ambientSplitSmoothOrientation_apply (bF : Basis ιF ℝ F)
       ambientSplitOrientationField I I' bF σ f ν h o x := rfl
 
 variable {I I'} in
-/-- **Characterisation (compatibility with the product orientation).** A basis `b` of `T_x S` is
-positive iff the ordered frame `(ν x (bF a))_a, (df_x (b i))_i` is positive in `M`. -/
 theorem ambientSplitSmoothOrientation_eq_iff {bF : Basis ιF ℝ F}
     {σ : ιF ⊕ Fin (finrank ℝ E') ≃ Fin (finrank ℝ E)} {f : S → M} (hf : ContMDiff I' I 1 f)
     {ν : ∀ x, F →L[ℝ] TangentSpace I (f x)}

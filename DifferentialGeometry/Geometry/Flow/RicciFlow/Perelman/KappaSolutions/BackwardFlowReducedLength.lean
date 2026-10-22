@@ -11,7 +11,7 @@ import DifferentialGeometry.Analysis.Calculus.Compactness.LocalArzelaAscoli
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open Filter Set
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness CanonicalNeighborhood
@@ -605,9 +605,9 @@ theorem exists_backward_flow_limit_perelmanDensity_gradient_le_linear_distance
   exact hg.trans ((mul_le_mul_of_nonneg_right hdiv (sq_nonneg u)).trans
     (mul_le_mul_of_nonneg_right (by nlinarith only [hq']) (sq_nonneg u)))
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open Filter Set
 open DifferentialGeometry.CheegerGromovCompactness CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff NNReal _root_.Topology
@@ -711,4 +711,4 @@ theorem exists_backward_flow_reducedLength_limit
       F hF p tau htau q hbase hT
   exact ⟨L, phi, hphi, Phi, hconn, hcomp, hconv, hell⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

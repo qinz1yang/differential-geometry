@@ -100,7 +100,7 @@ theorem nonempty_ancientMetricSubsequence_const (gRef : SmoothRiemannianMetric I
 end CheegerGromovCompactness
 end DifferentialGeometry
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Filter
 open DifferentialGeometry.CheegerGromovCompactness
@@ -246,4 +246,4 @@ theorem FiniteArcFlowSeq.windowConverges_compSubseq
 
 end SubsequenceClosure
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

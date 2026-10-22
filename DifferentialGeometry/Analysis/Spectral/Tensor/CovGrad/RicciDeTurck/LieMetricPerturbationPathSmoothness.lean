@@ -4,13 +4,12 @@ import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Parametric.JointSmo
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.ContractedBianchi
 import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.SlotSubstitutionBound
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.LoweredTrilinear
+
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
-
 noncomputable section
-
 
 open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff BigOperators Matrix
@@ -24,11 +23,11 @@ open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.L2
 
 open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
 open DifferentialGeometry.Analysis.Spectral.DeTurck
-open DifferentialGeometry.PDE.DeTurck.RicciLinearization
-open DifferentialGeometry.PDE.DeTurck.DeTurckLinearization
+open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
+open DifferentialGeometry.RicciFlow.DeTurck.DeTurckLinearization
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -238,7 +237,7 @@ private theorem metricPerturbationPath_chartDeTurckVFComp_jointContMDiffOn
       δ')
     (g_bg : SmoothRiemannianMetric I M) (α : M) (k : Fin (Module.finrank ℝ E)) :
     ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ) ∞
-      (fun p : M × ℝ => PDE.DeTurck.DeTurckLinearization.chartDeTurckVFComp (I := I)
+      (fun p : M × ℝ => RicciFlow.DeTurck.DeTurckLinearization.chartDeTurckVFComp (I := I)
         (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2) g_bg α k (extChartAt I α p.1))
       ((chartAt H α).source ×ˢ metricPerturbationPathDomain (δ := δ) (δ' := δ')) := by
   have hG := metricPerturbationPath_chartGramFamilyJointSmoothOn (I := I) g₀ T T' hδ hδ' α
@@ -256,7 +255,7 @@ private theorem metricPerturbationPath_chartDeTurckVFComp_jointContMDiffOn
   have hentry := chartDeTurckVFComp_joint_contDiffAt (I := I)
     (metricPerturbationPath (I := I) g₀ T T' hδ hδ') α hG g_bg k hs hy
   have hentryM : ContMDiffAt (𝓘(ℝ, ℝ × E)) 𝓘(ℝ) ∞
-      (fun r : ℝ × E => PDE.DeTurck.DeTurckLinearization.chartDeTurckVFComp (I := I)
+      (fun r : ℝ × E => RicciFlow.DeTurck.DeTurckLinearization.chartDeTurckVFComp (I := I)
         (metricPerturbationPath (I := I) g₀ T T' hδ hδ' r.1) g_bg α k r.2) (p.2, extChartAt I α p.1) :=
     hentry.contMDiffAt
   have hmoveAt : ContMDiffWithinAt (I.prod 𝓘(ℝ, ℝ)) (𝓘(ℝ, ℝ × E)) ∞
@@ -280,25 +279,25 @@ private theorem deTurckVFChartLocal_metricPerturbationPath_jointContMDiffOn
     ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, E)) ∞
       (fun p : M × ℝ => TotalSpace.mk' E (E := fun z : M => TangentSpace I z) p.1
         (∑ k : Fin (Module.finrank ℝ E),
-          PDE.DeTurck.DeTurckLinearization.chartDeTurckVFComp (I := I)
+          RicciFlow.DeTurck.DeTurckLinearization.chartDeTurckVFComp (I := I)
               (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2) g_bg α k (extChartAt I α p.1) •
             DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k p.1))
       ((chartAt H α).source ×ˢ metricPerturbationPathDomain (δ := δ) (δ' := δ')) := by
   classical
   have hcoeff : ∀ k : Fin (Module.finrank ℝ E),
       ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ) ∞
-        (fun p : M × ℝ => PDE.DeTurck.DeTurckLinearization.chartDeTurckVFComp (I := I)
+        (fun p : M × ℝ => RicciFlow.DeTurck.DeTurckLinearization.chartDeTurckVFComp (I := I)
           (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2) g_bg α k (extChartAt I α p.1))
         ((chartAt H α).source ×ˢ metricPerturbationPathDomain (δ := δ) (δ' := δ')) :=
     fun k => metricPerturbationPath_chartDeTurckVFComp_jointContMDiffOn (I := I) g₀ T T' hδ hδ' g_bg α k
   set e := trivializationAt E (TangentSpace I) α with he
   have hcoord_eq : ∀ q ∈ (chartAt H α).source ×ˢ metricPerturbationPathDomain (δ := δ) (δ' := δ'),
       (e ⟨q.1, ∑ k : Fin (Module.finrank ℝ E),
-          PDE.DeTurck.DeTurckLinearization.chartDeTurckVFComp (I := I)
+          RicciFlow.DeTurck.DeTurckLinearization.chartDeTurckVFComp (I := I)
               (metricPerturbationPath (I := I) g₀ T T' hδ hδ' q.2) g_bg α k (extChartAt I α q.1) •
             DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k q.1⟩).2 =
         ∑ k : Fin (Module.finrank ℝ E),
-          PDE.DeTurck.DeTurckLinearization.chartDeTurckVFComp (I := I)
+          RicciFlow.DeTurck.DeTurckLinearization.chartDeTurckVFComp (I := I)
               (metricPerturbationPath (I := I) g₀ T T' hδ hδ' q.2) g_bg α k (extChartAt I α q.1) •
             (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k := by
     rintro q ⟨hqx, _⟩
@@ -315,7 +314,7 @@ private theorem deTurckVFChartLocal_metricPerturbationPath_jointContMDiffOn
     rw [DifferentialGeometry.Tensor.Coordinates.trivializationAt_chartBasisVec_snd (I := I) α k hqbase]
   have hcoordSmooth : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, E) ∞
       (fun q : M × ℝ => (e ⟨q.1, ∑ k : Fin (Module.finrank ℝ E),
-          PDE.DeTurck.DeTurckLinearization.chartDeTurckVFComp (I := I)
+          RicciFlow.DeTurck.DeTurckLinearization.chartDeTurckVFComp (I := I)
               (metricPerturbationPath (I := I) g₀ T T' hδ hδ' q.2) g_bg α k (extChartAt I α q.1) •
             DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k q.1⟩).2)
       ((chartAt H α).source ×ˢ metricPerturbationPathDomain (δ := δ) (δ' := δ')) := by
@@ -339,7 +338,7 @@ theorem deTurckVF_metricPerturbationPath_jointContMDiffOn
     (g_bg : SmoothRiemannianMetric I M) :
     ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, E)) ∞
       (fun p : M × ℝ => TotalSpace.mk' E (E := fun z : M => TangentSpace I z) p.1
-        ((PDE.DeTurck.deTurckVF (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2) g_bg :
+        ((RicciFlow.DeTurck.deTurckVF (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2) g_bg :
           Π b : M, TangentSpace I b) p.1))
       ((Set.univ : Set M) ×ˢ metricPerturbationPathDomain (δ := δ) (δ' := δ')) := by
   intro p hp
@@ -348,17 +347,17 @@ theorem deTurckVF_metricPerturbationPath_jointContMDiffOn
   have heqOn : ∀ q ∈ (chartAt H p.1).source ×ˢ metricPerturbationPathDomain (δ := δ) (δ' := δ'),
       TotalSpace.mk' E (E := fun z : M => TangentSpace I z) q.1
           (∑ k : Fin (Module.finrank ℝ E),
-            PDE.DeTurck.DeTurckLinearization.chartDeTurckVFComp (I := I)
+            RicciFlow.DeTurck.DeTurckLinearization.chartDeTurckVFComp (I := I)
                 (metricPerturbationPath (I := I) g₀ T T' hδ hδ' q.2) g_bg p.1 k (extChartAt I p.1 q.1) •
               DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) p.1 k q.1) =
         TotalSpace.mk' E (E := fun z : M => TangentSpace I z) q.1
-          ((PDE.DeTurck.deTurckVF (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' q.2) g_bg :
+          ((RicciFlow.DeTurck.deTurckVF (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' q.2) g_bg :
             Π b : M, TangentSpace I b) q.1) := by
     rintro q ⟨hqx, _⟩
     have hqgood : q.1 ∈ chartLeviCivitaGoodSet (I := I) p.1 := by
       rw [chartLeviCivitaGoodSet_eq_extChartAt_source (I := I), extChartAt_source (I := I)]
       exact hqx
-    rw [PDE.DeTurck.deTurckVF_apply_eq_chartDeTurckVFComp_sum (I := I)
+    rw [RicciFlow.DeTurck.deTurckVF_apply_eq_chartDeTurckVFComp_sum (I := I)
       (metricPerturbationPath (I := I) g₀ T T' hδ hδ' q.2) g_bg p.1 hqgood]
   have hpmem : p ∈ (chartAt H p.1).source ×ˢ metricPerturbationPathDomain (δ := δ) (δ' := δ') :=
     ⟨mem_chart_source H p.1, hps⟩
@@ -369,7 +368,7 @@ theorem deTurckVF_metricPerturbationPath_jointContMDiffOn
   have hlocalAt : ContMDiffWithinAt (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, E)) ∞
       (fun q : M × ℝ => TotalSpace.mk' E (E := fun z : M => TangentSpace I z) q.1
         (∑ k : Fin (Module.finrank ℝ E),
-          PDE.DeTurck.DeTurckLinearization.chartDeTurckVFComp (I := I)
+          RicciFlow.DeTurck.DeTurckLinearization.chartDeTurckVFComp (I := I)
               (metricPerturbationPath (I := I) g₀ T T' hδ hδ' q.2) g_bg p.1 k (extChartAt I p.1 q.1) •
             DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) p.1 k q.1))
       ((Set.univ : Set M) ×ˢ metricPerturbationPathDomain (δ := δ) (δ' := δ')) p :=
@@ -389,7 +388,6 @@ private noncomputable def covGradCcTensor02SymmValue (g₀ : SmoothRiemannianMet
     (covGrad (I := I) (M := M) g₀ 0 2 (ccTensor02Symm (I := I) g₀ V)).toSection x)
     (unitTensor (I := I) (M := M) x)
 
-
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 private theorem covGradCcTensor02SymmValue_contMDiff (g₀ : SmoothRiemannianMetric I M)
@@ -403,7 +401,6 @@ private theorem covGradCcTensor02SymmValue_contMDiff (g₀ : SmoothRiemannianMet
     (unitZeroSec (I := I) (M := M)).contMDiff
   refine h.congr (fun x => ?_)
   rfl
-
 
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
@@ -421,7 +418,6 @@ private theorem covGradCcTensor02SymmValue_convexPerturbation (g₀ : SmoothRiem
   rw [covGradCcTensor02SymmValue, hsplit, SmoothCcTensor.toSection_add, SmoothCcTensor.toSection_smul,
     SmoothCcTensor.toSection_smul]
   rfl
-
 
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
@@ -469,9 +465,9 @@ omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 private theorem connectionDifference_split_middle (gA gC gB : SmoothRiemannianMetric I M) (x : M)
     (u v : TangentSpace I x) :
-    PDE.DeTurck.connectionDifference (I := I) gA gB x u v =
-      PDE.DeTurck.connectionDifference (I := I) gA gC x u v +
-        PDE.DeTurck.connectionDifference (I := I) gC gB x u v := by
+    RicciFlow.DeTurck.connectionDifference (I := I) gA gB x u v =
+      RicciFlow.DeTurck.connectionDifference (I := I) gA gC x u v +
+        RicciFlow.DeTurck.connectionDifference (I := I) gC gB x u v := by
   classical
   set σ : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ :=
     ⟨smoothExtensionTangent (I := I) x u, smoothExtensionTangent_contMDiff (I := I) x u⟩ with hσdef
@@ -479,13 +475,12 @@ private theorem connectionDifference_split_middle (gA gC gB : SmoothRiemannianMe
   have hmd : MDifferentiableAt I (I.prod 𝓘(ℝ, E))
       (fun y : M => TotalSpace.mk' E (E := fun z : M => TangentSpace I z) y (σ y)) x :=
     (σ.contMDiff x).mdifferentiableAt (by simp)
-  have h1 := PDE.DeTurck.connectionDifference_apply (I := I) gA gB (σ := fun y => σ y) hmd v
-  have h2 := PDE.DeTurck.connectionDifference_apply (I := I) gA gC (σ := fun y => σ y) hmd v
-  have h3 := PDE.DeTurck.connectionDifference_apply (I := I) gC gB (σ := fun y => σ y) hmd v
+  have h1 := RicciFlow.DeTurck.connectionDifference_apply (I := I) gA gB (σ := fun y => σ y) hmd v
+  have h2 := RicciFlow.DeTurck.connectionDifference_apply (I := I) gA gC (σ := fun y => σ y) hmd v
+  have h3 := RicciFlow.DeTurck.connectionDifference_apply (I := I) gC gB (σ := fun y => σ y) hmd v
   rw [hσx] at h1 h2 h3
   rw [h1, h2, h3]
   exact (sub_add_sub_cancel _ _ _).symm
-
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in

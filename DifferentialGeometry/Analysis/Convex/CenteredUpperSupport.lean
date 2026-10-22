@@ -1,7 +1,6 @@
 import DifferentialGeometry.Analysis.Convex.UpperSupport
 import Mathlib.Analysis.Calculus.Deriv.Shift
 
-
 open Set Filter
 open scoped Topology
 

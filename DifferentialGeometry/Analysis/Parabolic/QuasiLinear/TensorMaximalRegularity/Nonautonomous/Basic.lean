@@ -51,7 +51,6 @@ def nonautMap (a : Real) {T : Real} (hT : 0 < T)
       timeOp A1 hA1 C1 hC1
         (maximalRegularityDuhamelSolutionFieldHa1 (I := I) (M := M) a hT u0 force)
 
-
 omit [NeZero (Module.finrank ℝ E)] in
 theorem nonautMap_apply (hT : 0 < T)
     (u0 : TensorHs (I := I) (M := M) g r s (a + 2))

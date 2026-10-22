@@ -1,9 +1,9 @@
 import DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.Semigroup.Basic
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
+
 open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
-
 
 open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal BigOperators

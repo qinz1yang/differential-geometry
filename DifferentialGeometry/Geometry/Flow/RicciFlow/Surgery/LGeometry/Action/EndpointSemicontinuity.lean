@@ -13,7 +13,7 @@ open Set Filter MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
 open scoped ContDiff Manifold Topology BigOperators
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 
@@ -116,7 +116,7 @@ theorem lowerSemicontinuous_regularizedCost
   | top => simpa only [preimage_univ, Iic_top] using isClosed_univ
   | coe A => exact H.isClosed_regularizedCost_sublevel first last hle T B u v hupper hscalar p A
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 end
 
@@ -132,7 +132,7 @@ open Set Filter Manifold MeasureTheory
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology Interval BigOperators
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe uHistoryCostLsc
 
@@ -196,7 +196,7 @@ theorem lowerSemicontinuous_regularizedC1Cost_past_endpoint
     rw [hext]
     exact WithTop.coe_le_coe.mpr (hgammaAction.trans hell.2)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 end
 

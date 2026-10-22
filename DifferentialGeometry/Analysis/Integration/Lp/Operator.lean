@@ -79,7 +79,6 @@ theorem Lp.multiplicationOperator_norm_le
   rw [hfa]
   exact ((A a).le_opNorm (f a)).trans (mul_le_mul_of_nonneg_right ha (norm_nonneg _))
 
-
 theorem Lp.multiplicationOperator_congr
     {A B : α → E →L[𝕜] F}
     (hA : ∀ v, AEStronglyMeasurable (fun a => A a v) μ)

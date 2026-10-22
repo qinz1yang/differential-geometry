@@ -1,44 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6AnchorFourthP6AN4
 
-/-!
-# ANCHOR 第五轮：ANCHOR 路径去 `hqR`（q_sel 版 `hlocal` / top-anchor 接口）（O-CH11-ANCHOR5，后缀 `_P6AN5`）
-
-外审 R-C11-18 Q1.2 第三点 / D-2(iii)：`hlocal_of_pickedBall_top_P6AN3`（AN3:140–155）用 `hqR : qcan < R`
-（AN3:236–252）证 `max qthr (2·qcan) ≤ max Cq 2 · R`；ANCHOR4 `topAnchorInputs_of_hgood_local_P6AN4` 与全链
-`hdistW_eventSlab_of_hgood_local_P6AN4` 原样传入。本文件给 **无 `hqR`** 的孪生，口径同 J10GEN / J10CORE
-（`kRouteHICond_noJ10_P6JG`：driver 取 `qcan := Cg·R`，导数在阈值 `Cg·R` 处由 hgood 供给）。
-**不声称 anchor 已去 J10**：`hqR` binder 与 `qcan < R` 比较已消去，但 prefix slab 导数仍由显式 binder `hslabSel`
-付——**J10 残余（阈值换皮）**，见下 (A′)。
-* **(A) 阈值比较 → q_sel**：`hlocal_of_pickedBall_top_noJ10_P6AN5` 取 `q := qthr n`（= q_sel，实例
-  `Cg·R_n`），`q ≤ Cq·R` 直接来自 `hqthr`；导数两子句改为 **q_sel 阈值的局域 binder** `hderE`（prefix slabs）/
-  `hderT`（event slab），常数 `Ctime′ := Ctime`。旧 `hslab`（`EventSlabsDerivative Ctime qcan`）/ `hderG`
-  （`2·Ctime, 2·qcan`）**完全退出 `hlocal`**，只作 cap-side B5 输入（depth driver 内部），不与 `R` 比较。
-  结论 = AN3 `hlocal` 逐字。
-* **导数来源**：event slab ⇐ hgood **时间分量**（`HasSpatialCanonicalTimeControl` 的 `Ctime`）+ hseedTop 定位
-  （`pickedBallDeriv_of_hgood_P6AN5` → `hderT_of_hgood_witness_P6AN5` →
-  `hderT_seq_of_hgood_P6AN5`，PROVED；与 ANCHOR4 梯度 `hgradL_*_P6AN4` 同手法）。
-* **(A′) J10 残余（阈值换皮）**：prefix slabs 的导数由显式全局 binder
-  `hslabSel : EventSlabsDerivative Ctime (Cg·R_n)` 付（`hderE_of_slabSel_P6AN5`，PROVED 接线）。它本质是
-  "slab 导数阈值 ≤ Cg·R"，即 J10 的换皮；anchor 的前 slab 导数不能由 first-exit producer 付（那是 anchor
-  自身结论，循环）。诚实修复 = SLT 核 `RetainedCoreHistory.eventually_scalar_bound_at_distance_window_P6M`
-  的孪生（导数槽只在坏点尺度 `1/R(z)` 的 trace 上要），repair target，owner 与 J10GEN3 共用。
-* **(B) schedule / 正性 → binder**：`selectionSchedule_P6AN2` 的 `R → ∞` 改由 binder `hRlim`，
-  `0 < R_n` 由 binder `hR`（`selectionSchedule_noJ10_P6AN5` = 去 R 部分的副本）。
-* 组合：`topAnchorInputs_of_pickedBall_noJ10_P6AN5`（AN3:306 孪生）、
-  `topAnchorInputs_of_hgood_local_noJ10_P6AN5`（AN4:283 孪生；witness / 梯度 / 时间导数 ⇐ hgood + hseedTop，
-  κ ⇐ `hkappa`，prefix 导数 ⇐ `hslabSel`（J10 残余））；top-anchor `hanchor0` 经 KSW2
-  `hanchor0_event_of_topInputs_P6AN2`（本身无 `hqR`）。
-* **(C) depth driver（lead 23:0x 裁定 (c1)）**：全链 `hdistW_eventSlab_of_hgood_local_noJ10_P6AN5` 的
-  `hscalW` 半原来经 AN2 G4 → 旧 driver `exists_subseq_htraced_extendAt_late_cond_P6CD`
-  （P6KRouteCondP6CD:147–163 用 `hqR` 得 `hR / hRlim / hqcan2`），是 driver 层 J10，不在 anchor 内。
-  这里改为显式 binder **`hdepthA`**
-  （`hanchor0 ⇒` `hdepth_toHistory_eventSlab_P6AN2` 的结论形）；旧链（带 `hqR`）可填此槽（审计
-  `O-CH11-ANCHOR5G2Audit.lean` 的 example）。repair target = J10GEN2A 的无 J10 late_cond driver
-  （`kRouteHICond_noJ10_full_P6JA` 口径），已发 J10GEN2A。
-非循环：前提中无 `hdistW` 槽 / `HU` / `hgapJ` / `hclosG` / `CanonicalLateCore` / `hspine` /
-`GradientBoundBefore`，也无 `qcan < R` 形比较（审计 deny 扫描）。hseedTop 仍 BLOCKED（owner KSWEXIT）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -47,18 +8,17 @@ open Set Function Filter
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
 section Arith
 
-/-- **系数单调（`_P6AN5`，算术）**：`a ≤ C · b²` ⇒ `a ≤ (C + C′) · b²`（`C C′ : ℝ≥0`）。 -/
 theorem le_add_coe_mul_sq_P6AN5 {C C' : ℝ≥0} {a b : ℝ} (h : a ≤ (C : ℝ) * b ^ 2) :
     a ≤ ((C + C' : ℝ≥0) : ℝ) * b ^ 2 := by
   have hb := sq_nonneg b
@@ -66,7 +26,6 @@ theorem le_add_coe_mul_sq_P6AN5 {C C' : ℝ≥0} {a b : ℝ} (h : a ≤ (C : ℝ
   push_cast
   nlinarith
 
-/-- **系数单调（`_P6AN5`，算术，右项）**：`a ≤ C′ · b²` ⇒ `a ≤ (C + C′) · b²`。 -/
 theorem le_add_coe_mul_sq'_P6AN5 {C C' : ℝ≥0} {a b : ℝ} (h : a ≤ (C' : ℝ) * b ^ 2) :
     a ≤ ((C + C' : ℝ≥0) : ℝ) * b ^ 2 := by
   have hb := sq_nonneg b
@@ -74,9 +33,6 @@ theorem le_add_coe_mul_sq'_P6AN5 {C C' : ℝ≥0} {a b : ℝ} (h : a ≤ (C' : �
   push_cast
   nlinarith
 
-/-- **schedule（`_P6AN5`，PROVED）**：`selectionSchedule_P6AN2` 去掉 `R → ∞` 与 `0 < qcan` 两项的副本——
-不再需要 `hqR`（`R → ∞` 改为调用方 binder `hRlim`）。`hpar / hθcap / β ≤ 1/2` ⇒ `Dsel → ∞`、
-`Dsel ≤ modelRadius`、阶 `≥ 2`、精度 → 0、eventually `β ≤ θcap`。 -/
 theorem selectionSchedule_noJ10_P6AN5 {β : ℝ} (hβ : β ≤ 1 / 2) {p : ℕ → CutoffParameters}
     {D θcap : ℕ → ℝ} {δb : ℕ → ℝ}
     (hpar : ∀ n : ℕ, (p n).modelAccuracy ≤ 1 / ((n : ℝ) + 1) ∧ (n : ℝ) + 1 ≤ D n ∧
@@ -99,10 +55,6 @@ end Arith
 
 section DerivLocal
 
-/-- **时间导数 ⇐ hgood + hseed（`_P6AN5`，PROVED）**：PICKBALL `pickedBallGrad_of_hgood_C11PB` 的时间分量
-孪生。窗口 `[v − β/q, v)` 上球点 `x` 在 `R(v′, x) > Cg·R_n` 处，hseed 把 `x` 放进 hgood 的 seed 域，hgood 的
-`HasSpatialCanonicalTimeControl` **时间分量**（`time (activeStage v′) < v′ < horizon` 时
-`|∂_t R| ≤ Ctg R²`）经 `stageMetric_castSucc_apply` 换成 event incoming flow。阈值 = `Cg·R_n`（q_sel）。 -/
 theorem pickedBallDeriv_of_hgood_P6AN5 {Cg β : ℝ} (K : ℕ → RetainedCoreHistory.{u})
     {Tn aSeed σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon}
     {haT : ∀ n, aSeed n ≤ Tn n} {hsT : ∀ n, σ n ≤ Tn n} {has : ∀ n, aSeed n ≤ σ n}
@@ -185,10 +137,6 @@ theorem pickedBallDeriv_of_hgood_P6AN5 {Cg β : ℝ} (K : ℕ → RetainedCoreHi
   simp only [ObservedHistory.stageMetric_castSucc_apply] at hres
   exact hres
 
-/-- **top 时间导数 ⇐ hgood + hseedTop 在 `n` 处（`_P6AN5`，PROVED）**：ANCHOR4
-`hgradL_of_hgood_witness_P6AN4` 的时间导数孪生（top 点 `v := t n`、`w := yG n`、阈值 `Cg·R_n`），结论 =
-`hlocal_of_pickedBall_top_noJ10_P6AN5` 的 `hderT` 在 `n` 处（`qthr n := Cg·R_n`、`Ctime := Ctg`）。窗口球点
-进 hgood 区域由 hseedTop（经 `pickedBallWindowSeed_top_of_window_P6AN4`）。 -/
 theorem hderT_of_hgood_witness_P6AN5 {Cg β Rad : ℝ}
     (K : ℕ → RetainedCoreHistory.{u})
     {Tn aSeed σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon}
@@ -259,8 +207,6 @@ theorem hderT_of_hgood_witness_P6AN5 {Cg β Rad : ℝ}
   exact pickedBallDeriv_of_hgood_P6AN5 K hgood n (j n) (t n) (htj n) h1 h2 (yG n) hav'
     (hσ n).ge hvL' hseed
 
-/-- **序列版（`_P6AN5`，PROVED ⇐ hgood + hseedTop）**：结论 = `hlocal_of_pickedBall_top_noJ10_P6AN5` 的
-`hderT` 槽逐字（`qthr n := Cg·R_n`、`Ctime := Ctg`）。时间域同 `hgradL_seq_of_hgood_witness_P6AN4`。 -/
 theorem hderT_seq_of_hgood_P6AN5 {Cg β : ℝ}
     (K : ℕ → RetainedCoreHistory.{u})
     {Tn aSeed σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon}
@@ -316,12 +262,6 @@ theorem hderT_seq_of_hgood_P6AN5 {Cg β : ℝ}
   have hdiv : β / R n ≤ L n ^ 2 / R n := div_le_div_of_nonneg_right hβL (hRpos n).le
   exact hderT_of_hgood_witness_P6AN5 K hgood hjt htj hσ hyG hRn n ha (by linarith) hW
 
-/-- **prefix 导数 ⇐ 全局前缀背景 `hslabSel`（`_P6AN5`，PROVED 接线；输入是 J10 残余（阈值换皮））**：
-`hslabSel`（prefix `EventSlabsDerivative Ctime (qthr n)`）⇒ `hlocal_of_pickedBall_top_noJ10_P6AN5` 的
-`hderE` 槽
-（球点 / trace / 窗口条件不用）。`hslabSel` 在 `qthr := Cg·R` 时 = "slab 导数阈值 ≤ Cg·R"，是 J10 的换皮，
-**不是**局域供给；诚实修复 = SLT 核 `RetainedCoreHistory.eventually_scalar_bound_at_distance_window_P6M`
-  的孪生（导数槽只在坏点尺度 `1/R(z)` 的 trace 上要），repair target，owner 与 J10GEN3 共用。 -/
 theorem hderE_of_slabSel_P6AN5 {β : ℝ} {K : ℕ → RetainedCoreHistory.{u}}
     {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ} {yG : ∀ n, ((K n).stage (j n).castSucc).Carrier}
     {Ctime : ℝ≥0} {qthr : ℕ → ℝ}
@@ -353,13 +293,6 @@ end DerivLocal
 
 section TopLocal
 
-/-- **`hlocal_of_pickedBall_top_noJ10_P6AN5`（G1，PROVED ⇐ 显式输入；无 `hqR`）**：AN3
-`hlocal_of_pickedBall_top_P6AN3` 的结论**逐字**（event 构形）。与 AN3 的差别只在阈值与导数来源：
-`q := qthr n`（q_sel；`hqthr` 直接给 `0 < q ≤ Cq·R`，**不**取 `max qthr (2·qcan)`、**不**比较 `qcan` 与 `R`）；
-导数两子句由 q_sel 阈值的局域 binder `hderE`（prefix slabs，经 trace）/ `hderT`（event slab）给，
-`Ctime′ := Ctime`（不再加倍）。witness / 梯度 / κ / pinching / `Λ ≤ ρ√R` 同 AN3。来源：`hderT` ⇐
-`hderT_seq_of_hgood_P6AN5`（hgood 时间分量 + hseedTop），`hderE` ⇐
-`hderE_of_slabSel_P6AN5`（`hslabSel`，**J10 残余（阈值换皮）**）。本定理自身只是局域槽接线。 -/
 theorem hlocal_of_pickedBall_top_noJ10_P6AN5 {β : ℝ} {K : ℕ → RetainedCoreHistory.{u}}
     {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ} {yG : ∀ n, ((K n).stage (j n).castSucc).Carrier}
     {ε : ℝ} (hε : ε ≤ coneAccuracy) {κ C1 C2 Cq : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
@@ -495,11 +428,6 @@ theorem hlocal_of_pickedBall_top_noJ10_P6AN5 {β : ℝ} {K : ℕ → RetainedCor
         (Rad / Real.sqrt (((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n))))
       hkap ((K n).prefixAt_time_last _)
 
-/-- **`topAnchorInputs_of_pickedBall_noJ10_P6AN5`（G1 组合，PROVISIONAL：binder = `hpb` + q_sel 导数
-`hderE / hderT` + `hRlim`；无 `hqR`、无 `hslab / hderG`）**：AN3 `topAnchorInputs_of_pickedBall_P6AN3`
-的孪生。
-schedule 经 `selectionSchedule_noJ10_P6AN5`（`R → ∞` = binder `hRlim`），`hlocal` 经
-`hlocal_of_pickedBall_top_noJ10_P6AN5`。结论 = event 构形 `TopAnchorInputs_P6AN2 β` 逐字。 -/
 theorem topAnchorInputs_of_pickedBall_noJ10_P6AN5 {β : ℝ} (hβ : β ≤ 1 / 2)
     {K : ℕ → RetainedCoreHistory.{u}} {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ}
     {yG : ∀ n, ((K n).stage (j n).castSucc).Carrier}
@@ -587,14 +515,6 @@ theorem topAnchorInputs_of_pickedBall_noJ10_P6AN5 {β : ℝ} (hβ : β ≤ 1 / 2
     hcan hscale0 hRlim hRt (hT₀ β) hDlim hDrad hord hacc hθ hnot
     (hlocal_of_pickedBall_top_noJ10_P6AN5 hε hκ hphi hpinch hqthr hradii hpb hderE hderT)
 
-/-- **`topAnchorInputs_of_hgood_local_noJ10_P6AN5`（G1 组合，PROVISIONAL：binder = hseedTop（BLOCKED，owner
-KSWEXIT）+ `hslabSel`（J10 残余（阈值换皮））+ `hkappa` + hgood + selection supplies + `hR / hRlim`；无 `hqR`、无
-`hslab / hderG`、无 `GradientBoundBefore`）**：ANCHOR4 `topAnchorInputs_of_hgood_local_P6AN4` 的孪生。阈值
-`qthr n := Cg·R_n`、`Cq := Cg`；witness ⇐ hgood（`pickedBallTopData_of_hgood_P6AN3`）、梯度 ⇐ hgood +
-hseedTop（`hgradL_seq_of_hgood_witness_P6AN4`）、event 时间导数 ⇐ hgood + hseedTop
-（`hderT_seq_of_hgood_P6AN5`）、prefix 导数 ⇐ `hslabSel`（`hderE_of_slabSel_P6AN5`）、κ ⇐ `hkappa`
-（`pickedBallKappa_top_seq_of_hkappa_P6AN3`）；两条导数合用
-`Ctime + Ctg`。结论 = `TopAnchorInputs_P6AN2 β`（event 构形）逐字。 -/
 theorem topAnchorInputs_of_hgood_local_noJ10_P6AN5 {β : ℝ} (hβ0 : 0 < β) (hβ : β ≤ 1 / 2)
     {K : ℕ → RetainedCoreHistory.{u}} {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ}
     (hjt : ∀ n, (K n).time (j n).castSucc < t n) (htj : ∀ n, t n < (K n).time (j n).succ)
@@ -705,18 +625,6 @@ end TopLocal
 
 section LocalChain
 
-/-- **`hdistW_eventSlab_of_hgood_local_noJ10_P6AN5`（G1 全链 (c1)，PROVISIONAL：binder = `hdepthA`（depth
-driver 槽，repair = J10GEN2A 无 J10 late_cond driver）+ hseedTop（BLOCKED，KSWEXIT）+ `hslabSel`（J10 残余
-（阈值换皮），repair = SLT 核 `eventually_scalar_bound_at_distance_window_P6M` 孪生，owner 与 J10GEN3 共用）
-+ `hkappa` + hgood + selection supplies + P6DW K0 / HI + `hR / hRlim`；**无 `hqR`**）**：ANCHOR4
-`hdistW_eventSlab_of_hgood_local_P6AN4` 的孪生。top-anchor 半：
-`topAnchorInputs_of_hgood_local_noJ10_P6AN5` →
-KSW2 `hanchor0_event_of_topInputs_P6AN2`；depth 半：`hdepthA hanchor0` 喂
-`hscalW_eventually_of_subseqDriver_P6AN2`（stage-birth top 在其内部排除）；`hσev` 由
-`hσev_of_selection_P6AN3`；合成 `hdistW_of_firstExit_P6DW`。旧 depth 链的 P6CD supplies
-（`recordsF / hHI / hδF / hslab / hderG / hseed / hwitC / hbcadC / hqs` 与 `hqR`）不再出现在前提里，
-都收进 `hdepthA` 的 producer（旧的带 `hqR` 的 `hdepth_toHistory_eventSlab_P6AN2` 可填，见审计 example）。
-结论 = `hdistW` 槽逐字（event 支）。 -/
 theorem hdistW_eventSlab_of_hgood_local_noJ10_P6AN5 :
       ∀ {Ctime : ℝ≥0} {phi : ℝ → ℝ},
       (hphi : Perelman.AdmissiblePinchingFunction phi) →
@@ -811,7 +719,7 @@ theorem hdistW_eventSlab_of_hgood_local_noJ10_P6AN5 :
                   ((Kh n).activeStage_mono (hsT n))) (y n) +
               ENNReal.ofReal (L n / Real.sqrt (R n))) →
       Tendsto L atTop atTop →
-      (∀ n, GC.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) (r n)) →
+      (∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) (r n)) →
       (∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - r n ^ 2) →
       Tendsto (fun n => R n * r n ^ 2) atTop atTop →
       (∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, (aSeed n : ℝ) ≤ σ n - T / R n) →
@@ -851,12 +759,4 @@ theorem hdistW_eventSlab_of_hgood_local_noJ10_P6AN5 :
 
 end LocalChain
 
-/-- consumer（G1，`_P6AN5`）：q_sel 阈值 `Cg·R_n` 满足 `hqthr` 形（`0 < Cg·R ≤ Cg·R`），无需比较 `qcan` 与 `R`。 -/
-example {Cg R : ℝ} (hCg : 0 < Cg) (hR : 0 < R) : 0 < Cg * R ∧ Cg * R ≤ Cg * R :=
-  ⟨mul_pos hCg hR, le_rfl⟩
-
-/-- consumer（G1，`_P6AN5`）：event 支 top-anchor 接口无 `hqR`——`topAnchorInputs_of_hgood_local_noJ10_P6AN5`
-喂 KSW2 adapter 得 G-flow `hanchor0`（全链 `hdistW_eventSlab_of_hgood_local_noJ10_P6AN5` 即如此使用）。 -/
-example := @hanchor0_event_of_topInputs_P6AN2.{u}
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

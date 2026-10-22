@@ -1,25 +1,12 @@
 import DifferentialGeometry.Geometry.Collapse.MetricRank.LineThreePoints
 import DifferentialGeometry.Geometry.Collapse.MetricRank.KLVertexImages
 
-/-!
-# Non-slim exclusion by three far-apart points (review 75, section C.6, S-X144 group G3)
-
-`not_small_factor_of_three_points_SMR`: if three points of `B(p, β⁻¹)` are at mutual distance
-`s ± κ` with `s > 3 (D + β + κ)`, there is no bounded metric factor `Z` of diameter `< D` and no
-Kleiner-Lott `β`-approximation from `(X, p)` to `ℝ ×₂ Z`. The negation is stated in the explicit
-form of `EdgeFamily.covers_nonslim` (an existential over `Z`, its metric, a point, boundedness,
-the diameter bound and a KL approximation into `WithLp 2 (ℝ × Z)`), without any new named
-proposition. Projecting the three images to `ℝ` leaves three reals with mutual distances in
-`[s - e, s + e]`, `e = D + β + κ`, which the line lemma `not_three_points_on_line_SMR` excludes.
--/
-
 set_option autoImplicit false
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 universe w
 
-/-- **C.6: three far-apart points exclude every small factor.** -/
 theorem not_small_factor_of_three_points_SMR {X : Type*} [MetricSpace X] {p : X} {β D κ s : ℝ}
     (x : Fin 3 → X) (hx : ∀ i, x i ∈ Metric.ball p β⁻¹)
     (hd : ∀ i j, i ≠ j → |dist (x i) (x j) - s| ≤ κ) (hs : 3 * (D + β + κ) < s) :
@@ -50,7 +37,6 @@ theorem not_small_factor_of_three_points_SMR {X : Type*} [MetricSpace X] {p : X}
     nlinarith [mul_nonneg ha hb0]
   constructor <;> linarith [hdist.1, hdist.2, hxd.1, hxd.2]
 
-/-- **The edge numbers of C.6**: `D = 1000 Δ`, `s = 4 (D + 1)`, `κ ≤ 1`, `1 ≤ Δ`. -/
 theorem not_small_factor_of_edge_numbers_SMR {X : Type*} [MetricSpace X] {p : X} {β Δ κ : ℝ}
     (hΔ : 1 ≤ Δ) (hκ : κ ≤ 1) (x : Fin 3 → X) (hx : ∀ i, x i ∈ Metric.ball p β⁻¹)
     (hd : ∀ i j, i ≠ j → |dist (x i) (x j) - 4 * (1000 * Δ + 1)| ≤ κ) :
@@ -61,9 +47,6 @@ theorem not_small_factor_of_edge_numbers_SMR {X : Type*} [MetricSpace X] {p : X}
   have hβ1 := hf.some.error_lt_one
   exact not_small_factor_of_three_points_SMR x hx hd (by linarith) ⟨Z, mZ, z, hb, hdiam, hf⟩
 
-/-- **Consumer (explicit numbers, `ℝ²`).** The Euclidean plane at the origin has no
-`3/20`-Kleiner-Lott approximation to `ℝ ×₂ Z` with `Z` of diameter `< 1`: an equilateral triangle
-of side `5` (vertex norm `5/√3 < 20/3 = (3/20)⁻¹`) has `s = 5 > 3 (1 + 3/20 + 0)`. -/
 theorem euclidean_plane_no_small_factor_SMR :
     ¬ ∃ (Z : Type) (mZ : MetricSpace Z) (z : Z), letI := mZ
       Bornology.IsBounded (Set.univ : Set Z) ∧ Metric.diam (Set.univ : Set Z) < 1 ∧
@@ -83,4 +66,4 @@ theorem euclidean_plane_no_small_factor_SMR :
     rw [this]
     norm_num
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

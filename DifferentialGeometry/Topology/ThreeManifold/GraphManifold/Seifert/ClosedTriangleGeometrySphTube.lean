@@ -1,35 +1,14 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryLift
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySphWallTwo
-
-/-!
-# Spherical tube coordinates at a vertex
-
-Lane B3d (design `docs/geometrization/handoffs/20261004-design-b3d-spherical-row.md`, §5, with
-review 32 §6.2–6.4). At a vertex `v` of the spherical chart, with a unit factor `μ`, a Bézout
-column `(a, b)` of a cone `(p, q)` and the signed fibre step `ℓ`, the tube coordinate is
-`sphTube x = (μ · disc_v z · e(a s), e(p s))`, `s = t/ℓ + β z`, `e(σ) = exp(2πiσ)`, with ONE
-convention: `β = -ψ_v/ℓ + β̂`, `ψ_v = psiS v`, so that `s = τ/ℓ + β̂ z` with the centred fibre
-coordinate `τ = t + arg(1 + v̄ z)` (`sphTubeS_eq_centred`).
-* Central local diffeomorphism (review §6.4): the map is the composite of
-  `x ↦ (g z, s x)` with `(w, s) ↦ (w e(a s), e(p s))`, and is a local diffeomorphism at every point
-  where `g` has a nonzero complex derivative and `β` is smooth, including the centre
-  (`isLocalDiffeomorphAt_tubeLift_of_hasDerivAt`, `isLocalDiffeomorphAt_sphTube`); `ℓ` may be
-  negative.
-* Invariance (review §6.3): for the clockwise screw `screwSph v (-2π/p) (-ℓq/p)` read in the chart
-  by `screwChart`, if `β̂` is invariant and `2π = n ℓ` (`n ∈ ℤ`), then the full tube map is
-  invariant, `sphTube ∘ screwChart = sphTube` (`sphTube_screwChart`), by `p b - a q = 1`; the base
-  coordinate itself turns by `e^{-2πi/p}` (`disc_screwChart`).
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySphWallTwo
 
 set_option autoImplicit false
 
 noncomputable section
 open Set Complex
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold GC.Geometry
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Geometry
 open scoped Topology ContDiff Manifold ComplexConjugate
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace ClosedTriangle
 
@@ -243,4 +222,4 @@ end Sph
 
 end ClosedTriangle
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

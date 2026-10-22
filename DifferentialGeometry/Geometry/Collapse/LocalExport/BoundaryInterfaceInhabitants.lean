@@ -1,34 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceDecomposition
 
-/-!
-# Boundary route interfaces, part 5: inhabitants and consumer (lane BIFACE)
-
-Compiled inhabitants of every structure of `BoundaryInterface{Augmented,Chain,Bases,Decomposition}`
-(the rule "interface structures need inhabitants"), on the ACTUAL supply object `S` (inhabited on
-the double-cusp standing sequence by BAUG-A's `lc88_boundarySupply_doubleCusp_BAUGA`).
-
-* `BoundarySupply.emptySlots_BIF S`: the slot with no interior stage tags, empty stage cores and
-  zero cutoffs; every stage adjustment is the identity (`emptySlots_adjust_BIF`).
-* `BoundarySupply.emptyStageReferences_BIF`: a stage table on the empty clouds whose boundary model
-  slots are EXACTLY the (BM) formula `R_a⁻¹ 𝓑(h_{a,b})` on the listed `b ∈ J_∂(a)` and `0`
-  elsewhere, for EVERY centre of the stored family (the centres are not assumed empty here).
-* `BoundarySupply.emptyAugmentedData_BIF`: `BoundaryAugmentedData S (emptySlots)` on the separated
-  branch, for every `S`; `BoundarySupply.product_or_augmentedData_BIF`: every supply is the
-  labelled whole product or carries augmented data.
-* The empty-family regime (draft 61 §3.3, D61-7: `ψ_j = 0`, `Ψ_j = id`, empty marked bases): for a
-  supply whose three stage-centre sets are empty, the chain `emptyChain_BIF` (inactive slots, the
-  explicit CHOICE numbers `Ξ = 1/10`, `Σ = c = (10⁻⁸, 10⁻⁷, 10⁻⁶)`, `e = c_w = b_cut = b_der = 0`,
-  `κ = 1`; the stage-one scale positivity is `ℓ_ρ(F_∂) = ρ > 0`), the empty bases / whole fibres /
-  zero cores / `K₃` / edge restriction and the decomposition `emptyDecomposition_BIF`.
-* Consumer: `nonempty_boundaryGeometricOutput_BIF` — on that regime (also no zero centre, and
-  BAUG-A's smoothness inequalities so that `F_∂` is continuous) every supply has a
-  `BoundaryGeometricOutput` (product branch, or separated with `D`, `C`, `dec`).
-
-The ACTIVE inhabitants (active slots with native CFS15 outputs, nonempty bases) are the producers
-`exists_boundaryGaf02Chain` / `buildBases` of lanes BAUG-C/D (frozen targets in
-`docs/geometrization/chapter14/evidence/boundary/TargetsBoundary.lean.txt`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -36,8 +7,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -59,7 +30,6 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {δn : ℝ} {n : ℕ} {B : NearlyCuspidalBoundary W g K δn}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
 
-/-- The empty slots have empty slim slabs when the slim centres are empty. -/
 theorem BoundarySupplyCore.slimSlabs_eq_empty_BIF (S : BoundarySupplyCore K A β βd εN Λ w Δ σs σc μ
     b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz W g δn n B oM)
     (h : S.stageCentres_BIF 2 = ∅) : S.slimSlabs_BIF = ∅ := by
@@ -69,7 +39,6 @@ theorem BoundarySupplyCore.slimSlabs_eq_empty_BIF (S : BoundarySupplyCore K A β
   rw [h] at hj
   exact notMem_empty j hj
 
-/-- The height coordinate `u_{E'}` of `H^∂` is continuous (a coordinate of a block projection). -/
 theorem BoundarySupplyCore.continuous_heightCoord_BIF (S : BoundarySupplyCore K A β βd εN Λ w Δ σs
     σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz W g δn n B oM) :
     Continuous S.heightCoord_BIF :=
@@ -82,15 +51,12 @@ namespace BoundarySupply
 variable (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
   θ W g δn n B oM)
 
-/-- **The empty slot**: no interior stage tags, empty stage cores and enlargements, zero
-cutoffs. -/
 def emptySlots_BIF : BoundaryInteriorSlots_BIF S where
   stageTags := fun _ => ∅
   stageCore := fun _ => ∅
   stageEnlargement := fun _ => ∅
   cutoff := fun _ _ => 0
 
-/-- On the empty slot every stage adjustment is the identity (`ψ_j = 0`). -/
 theorem emptySlots_adjust_BIF (st : Fin 3)
     (a : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) →
       BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)) :
@@ -98,14 +64,12 @@ theorem emptySlots_adjust_BIF (st : Fin 3)
   funext x
   simp [BoundaryInteriorSlots_BIF.adjust, adjustmentMap, emptySlots_BIF]
 
-/-- The stage clouds of the empty slot are empty. -/
 theorem isEmpty_emptySlots_stageCloud_BIF (st : Fin 3) :
     IsEmpty (S.emptySlots_BIF.stageCloud st) := by
   refine ⟨fun x => ?_⟩
   obtain ⟨p, hp, -⟩ := x.2
   exact notMem_empty p hp
 
-/-- The enlarged stage clouds of the empty slot are empty. -/
 theorem isEmpty_emptySlots_stageCloudEnlarged_BIF (st : Fin 3) :
     IsEmpty (S.emptySlots_BIF.stageCloudEnlarged st) := by
   refine ⟨fun x => ?_⟩
@@ -113,8 +77,6 @@ theorem isEmpty_emptySlots_stageCloudEnlarged_BIF (st : Fin 3) :
   exact notMem_empty p hp
 
 open Classical in
-/-- **A stage table on the empty clouds** whose boundary model slots are exactly (BM) on the listed
-components of EVERY centre and `0` on the unlisted ones; pruning `id`, coordinates `eta`. -/
 def emptyStageReferences_BIF (st : Fin 3) (E : Type) [NormedAddCommGroup E] [NormedSpace ℝ E]
     (eta : W.pieceInterior ⊤ → W.pieceInterior ⊤ → E)
     (row : W.pieceInterior ⊤ → Fin S.packet.cusp.count → E →L[ℝ] ℝ) :
@@ -138,8 +100,6 @@ def emptyStageReferences_BIF (st : Fin 3) (E : Type) [NormedAddCommGroup E] [Nor
   model_unlisted := fun a _ i hi z => by simp [hi]
   prune_boundary := fun _ _ _ => rfl
 
-/-- **`BoundaryAugmentedData` on the separated branch** of any supply (empty slot, the three
-stage tables of `emptyStageReferences_BIF` with the stored coordinates and rows). -/
 def emptyAugmentedData_BIF (hsep : S.SeparatedCollarZero_BIF) :
     BoundaryAugmentedData S S.emptySlots_BIF where
   separated := hsep
@@ -147,7 +107,6 @@ def emptyAugmentedData_BIF (hsep : S.SeparatedCollarZero_BIF) :
   edge := S.emptyStageReferences_BIF 1 ℝ S.edgeEta_BIF S.edgeRow_BIF
   slim := S.emptyStageReferences_BIF 2 ℝ S.slimEta_BIF S.slimRow_BIF
 
-/-- Every supply is T3B's labelled whole product or carries augmented data. -/
 theorem product_or_augmentedData_BIF :
     S.LabelledWholeProduct_BIF ∨ Nonempty (BoundaryAugmentedData S S.emptySlots_BIF) := by
   rcases S.geometric_cases_BIF with h | h
@@ -156,16 +115,12 @@ theorem product_or_augmentedData_BIF :
 
 end BoundarySupply
 
-/-- The accuracies `Ξ_j = 1/10` of the empty-family chain. -/
 def emptyChainXi_BIF : Fin 3 → ℝ :=
   fun _ => 1 / 10
 
-/-- The scale factors `Σ_j` and the CHOICE constants `c_j` of the empty-family chain:
-`(10⁻⁸, 10⁻⁷, 10⁻⁶)`. -/
 def emptyChainSg_BIF : Fin 3 → ℝ :=
   ![1 / 100000000, 1 / 10000000, 1 / 1000000]
 
-/-- GAF01's CHOICE inequalities hold for the explicit numbers of the empty-family chain. -/
 theorem emptyChain_numbers_BIF :
     (∀ j, 0 < emptyChainXi_BIF j ∧ 0 < emptyChainSg_BIF j ∧
       128 * (emptyChainXi_BIF j)⁻¹ * emptyChainSg_BIF j ≤ 1 / 5 ∧ 0 ≤ (fun _ : Fin 3 => (0 : ℝ)) j ∧
@@ -217,9 +172,6 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
 
 namespace BoundaryAugmentedData
 
-/-- **The empty-family chain** (D61-7's empty case): inactive slots, zero cutoffs, the explicit
-CHOICE numbers; requires the three stage-centre sets of the stored family to be empty (the cutoff
-plateaus are then vacuous). -/
 def emptyChain_BIF (D : BoundaryAugmentedData S S.emptySlots_BIF)
     (hc : ∀ st, S.stageCentres_BIF st = ∅) (Kj : ℕ) :
     BoundaryGaf02Chain D Kj emptyChainXi_BIF emptyChainSg_BIF (fun _ => 0) emptyChainSg_BIF
@@ -264,12 +216,10 @@ variable {D : BoundaryAugmentedData S S.emptySlots_BIF} {Kj : ℕ} {Ξ Sg eg c c
     letI := S.family.instMetricC
     S.family.zero.centres = ∅)
 
-/-- Over the empty slot every chain is the original map: `E = F_∂`. -/
 theorem E_eq_of_emptySlots_BIF : C.E = S.boundaryOriginalMap := by
   rw [C.E_eq]
   simp [BoundaryGaf02Chain.Ψ, BoundarySupply.emptySlots_adjust_BIF]
 
-/-- Over the empty slot `T = u_{E'}(F_∂)/ρ` is continuous when `F_∂` is. -/
 theorem continuous_heightRatio_of_emptySlots_BIF (hF : Continuous S.boundaryOriginalMap) :
     Continuous C.heightRatio := by
   have hE := C.E_eq_of_emptySlots_BIF
@@ -284,8 +234,6 @@ theorem continuous_heightRatio_of_emptySlots_BIF (hF : Continuous S.boundaryOrig
       rw [S.scaleMarker_boundaryOriginalMap_BIF p]
       exact (S.rho_pos p).ne'
 
-/-- **Empty bases** (no stage has a source or a base point) on a chain over the empty slot of a
-supply with empty stage centres. -/
 def emptyBases_BIF (hc : ∀ st, S.stageCentres_BIF st = ∅) (hF : Continuous S.boundaryOriginalMap) :
     BoundaryGaf02Bases C where
   source := fun _ => ∅
@@ -316,14 +264,12 @@ def emptyBases_BIF (hc : ∀ st, S.stageCentres_BIF st = ∅) (hF : Continuous S
   base_subset_zeroSet := fun _ _ _ => empty_subset _
   inactive_empty := fun _ _ _ _ => ⟨rfl, rfl⟩
 
-/-- The whole-fibre layer of the empty bases (vacuous: no base point). -/
 theorem emptyWholeFiberSpec_BIF : BoundaryWholeFiberSpec C (C.emptyBases_BIF hc hF) where
   circle_fibre := fun y hy => (notMem_empty y hy).elim
   slim_fibre := fun y hy => (notMem_empty y hy).elim
   edge_fibre := fun y hy => (notMem_empty y hy).elim
   source_buffered := fun _ => empty_subset _
 
-/-- No zero cores. -/
 def emptyInitialCores_BIF (hz0 : letI := inducedMetricSpace S.completion.metric
     letI := S.completion.complete
     letI := S.family.instMetricN
@@ -342,7 +288,6 @@ def emptyInitialCores_BIF (hz0 : letI := inducedMetricSpace S.completion.metric
   pairwise_disjoint := fun k => k.elim0
   face_type := fun k => k.elim0
 
-/-- `K₃ = ∅` (no arc) on the empty bases; (K) holds since there are no slabs and no slim source. -/
 def emptySlimChoice_BIF :
     BoundaryCompactSlimChoice (C.emptyBases_BIF hc hF) (C.emptyInitialCores_BIF hz0) where
   arcCount := 0
@@ -357,7 +302,6 @@ def emptySlimChoice_BIF :
     change C.stageMap 2 '' (frontier _ ∩ ∅) ⊆ _
     simp
 
-/-- The relative edge restriction with no face function on the empty bases. -/
 def emptyEdgeRestriction_BIF :
     BoundaryRelativeEdgeRestriction (C.emptyBases_BIF hc hF) (C.emptyInitialCores_BIF hz0)
       (C.emptySlimChoice_BIF hc hF hz0) where
@@ -374,7 +318,6 @@ def emptyEdgeRestriction_BIF :
   regular := fun k => k.elim0
   transverse := fun k => k.elim0
 
-/-- **The empty decomposition** of a chain over the empty slot (empty stage centres). -/
 def emptyDecomposition_BIF : BoundaryActualDecomposition C where
   bases := C.emptyBases_BIF hc hF
   fibres := C.emptyWholeFiberSpec_BIF hc hF
@@ -384,10 +327,6 @@ def emptyDecomposition_BIF : BoundaryActualDecomposition C where
 
 end BoundaryGaf02Chain
 
-/-- **Consumer**: for a supply whose three stage-centre sets and whose zero-centre set are empty,
-with BAUG-A's smoothness inequalities, the boundary route has a geometric output — T3B's labelled
-whole product, or the separated branch with the augmented data, the empty-family chain and its
-decomposition. -/
 theorem nonempty_boundaryGeometricOutput_BIF (hc : ∀ st, S.stageCentres_BIF st = ∅)
     (hz0 : letI := inducedMetricSpace S.completion.metric
       letI := S.completion.complete

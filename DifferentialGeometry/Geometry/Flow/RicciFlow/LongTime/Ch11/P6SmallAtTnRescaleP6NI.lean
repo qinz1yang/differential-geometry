@@ -2,26 +2,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6KdataRescale
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SepTnP6SN
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6LateKdataNominalP6NI
 
-/-!
-# 重标度 frame 的 at-Tn 小性 / (DLT) 搬运 + `hdistC` consumer（S-CH11-NOMID G3，后缀 `_P6NI`）
-
-SEPTN G1（`P6SepTnP6SN`）已给 **frame-covariant 的 at-Tn 核** `sepWK_of_smallAtTn_P6SN`（`ρn : ℕ → ℝ`
-逐 `n`、小性 / (DLT) 只在单个时刻 `Tn n` 的半窗上给出，不含 `Tn → ∞`），其 OPEN (i) / HANDOVER 第 1 项
-是它在重标度 prefix 路线上的输入搬运。本文件只做这个差集，不重做核：
-* `smallAtTn_rescale_P6NI`：原尺度 native `recent_cutoff_smallness` + 原尺度 `recordsK` 的 nominal 识别
-  `hnomO` ⇒ 重标度 late records 的 at-Tn 小性，`ρn n := (N.params.rescale_P6N (c n)).neckRadius (Tn n)`
-  （`= ρ(c Tn)/√c`；与 `nominal̃ = nominal/√c` 的因子抵消）。需要 `c n · Tn n → ∞`（P6SEL3 prefix
-  `k + 1 ≤ Tno k` 给，`tendsto_mul_Tn_atTop_P6SN`）；**不需要** `Tn → ∞`；
-* `deltaAtTn_rescale_P6NI`：共同 `δ / Λ`（`hpδ hprc`，`exists_lateKdata_…_nominal_P6NI` 的输出）+ 原尺度
-  `delta_tendsto` ⇒ 重标度侧 (DLT) at-Tn（`rescale_P6N_eval`：`δ̃(t/c) = δ(t)`）；
-* 文件末 `example`：G1 `exists_lateKdata_of_P5L_antitone_nominal_P6NI`（`q := N.params`、
-  `recs := N.records`）的输出 ⇒ 上面的 `hnomO / hpδ / hprc`；
-* consumer `hdistC_of_smallAtTn_rescale_P6NI`：重标度 history 上的条件形 `hdistC`，`hTn` 槽被 `hcT`
-  （`c·Tn → ∞`）取代，`hδK / hnomId / 原尺度 native smallness` 全部经上面两条搬运；`d`（HDISTC 体积数据）
-  只作为 `hdistC_of_sep_P6CD` 的输入，**不再**与 native `records / params` 绑定（lead：(A) 归 P6CGK）。
-由 build-logs/scratch/S-CH11-NOMID/mk_d.py 生成。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -30,17 +10,15 @@ open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- **重标度侧 at-Tn 小性（`_P6NI`）**：`ρn n = (N.params.rescale_P6N (c n)).neckRadius (Tn n)`；
-`c·Tn → ∞` 时，原时间窗 `[c Tn/2, c Tn]` 上取原尺度 native 小性，`nominal̃ = nominal/√c`。 -/
 theorem smallAtTn_rescale_P6NI {Ko : ℕ → RetainedCoreHistory.{u}} {c : ℕ → ℝ}
     {hc : ∀ n, 0 < c n} {T₀ : ℕ → ℝ} {p : ℕ → CutoffParameters}
     (recordsK : ∀ n (i : Fin (Ko n).eventCount), T₀ n ≤ (Ko n).time i.succ →
       GeometricCutoffRecord (Ko n).toHistory i (p n))
-    (N : GC.LongTime.Ch11.Pre841NativeData_C11K (fun n => (Ko n).toHistory))
+    (N : DifferentialGeometry.RicciFlow.LongTime.Pre841NativeData_C11K (fun n => (Ko n).toHistory))
     (hnomO : ∀ n (i : Fin (Ko n).eventCount) (hi : T₀ n ≤ (Ko n).time i.succ) h,
       (recordsK n i hi).nominalRadius h = (N.records n i).nominalRadius h)
     {Tn : ℕ → ℝ} (hcT : Tendsto (fun n => c n * Tn n) atTop atTop) :
@@ -70,11 +48,9 @@ theorem smallAtTn_rescale_P6NI {Ko : ℕ → RetainedCoreHistory.{u}} {c : ℕ �
   rw [hnomO n i hi0 h, ← mul_div_assoc]
   exact div_le_div_of_nonneg_right h1 (Real.sqrt_pos.mpr hcn).le
 
-/-- **重标度侧 (DLT) at-Tn（`_P6NI`）**：late 参数与 native 共用 `δ / Λ`（`hpδ hprc`）、原尺度
-`delta_tendsto`、`c·Tn → ∞` ⇒ 重标度侧半窗上 `Λ̃·δ̃ ≤ 1/2`（`rescale_P6N_eval`：`δ̃(t/c) = δ(t)`）。 -/
 theorem deltaAtTn_rescale_P6NI {Ko : ℕ → RetainedCoreHistory.{u}} {c : ℕ → ℝ}
     {hc : ∀ n, 0 < c n} {p : ℕ → CutoffParameters}
-    (N : GC.LongTime.Ch11.Pre841NativeData_C11K (fun n => (Ko n).toHistory))
+    (N : DifferentialGeometry.RicciFlow.LongTime.Pre841NativeData_C11K (fun n => (Ko n).toHistory))
     (hpδ : ∀ n, (p n).delta = N.params.delta)
     (hprc : ∀ n, (p n).recenterConstant = N.params.recenterConstant)
     {Tn : ℕ → ℝ} (hcT : Tendsto (fun n => c n * Tn n) atTop atTop) :
@@ -95,16 +71,11 @@ theorem deltaAtTn_rescale_P6NI {Ko : ℕ → RetainedCoreHistory.{u}} {c : ℕ �
   rw [((p n).rescale_P6N_eval (c n) (hc n) ((Ko n).time i.succ)).1]
   exact hδ n _ (by linarith)
 
-/-- **consumer：重标度 history 上的条件形 `hdistC`，`hTn` 槽被 `c·Tn → ∞`（`hcT`）取代（`_P6NI`）**：
-`hdistC_of_sep_P6CD` + SEPTN at-Tn 核 `sepWK_of_smallAtTn_P6SN`，核的输入 `hsm / hδ` 由
-`smallAtTn_rescale_P6NI / deltaAtTn_rescale_P6NI` 从**原尺度**数据给（`N`、`hnomO`、`hpδ hprc`）；
-`ρn n = (N.params.rescale_P6N (c n)).neckRadius (Tn n)`，`hsel4` 是 P6SEL3 G5 的 ④ 逐字（`q := N.params`）。
-`d` 只供 HDISTC 体积数据。其余输入（`hcanK hacc hrad hord hT₀` 与 HDISTC 数据）同 G2 consumer。 -/
 theorem hdistC_of_smallAtTn_rescale_P6NI (Ko : ℕ → RetainedCoreHistory.{u}) (c : ℕ → ℝ)
     (hc : ∀ n, 0 < c n) {T₀ : ℕ → ℝ} {p : ℕ → CutoffParameters}
     (recordsK : ∀ n (i : Fin (Ko n).eventCount), T₀ n ≤ (Ko n).time i.succ →
       GeometricCutoffRecord (Ko n).toHistory i (p n))
-    (N : GC.LongTime.Ch11.Pre841NativeData_C11K (fun n => (Ko n).toHistory))
+    (N : DifferentialGeometry.RicciFlow.LongTime.Pre841NativeData_C11K (fun n => (Ko n).toHistory))
     (hnomO : ∀ n (i : Fin (Ko n).eventCount) (hi : T₀ n ≤ (Ko n).time i.succ) h,
       (recordsK n i hi).nominalRadius h = (N.records n i).nominalRadius h)
     (hpδ : ∀ n, (p n).delta = N.params.delta)
@@ -116,7 +87,7 @@ theorem hdistC_of_smallAtTn_rescale_P6NI (Ko : ℕ → RetainedCoreHistory.{u}) 
       n).rescale_P6N (c n) (hc n)).toHistory.stageAt (σ
         n)).Carrier)
     (R : ℕ → ℝ) (hσ : ∀ n, (σ n : ℝ) = t n) (hRpos : ∀ n, 0 < R n)
-    (d : GC.LongTime.Ch11.Pre841Data_C11K (fun n => ((Ko n).rescale_P6N (c n) (hc n)).toHistory) σ
+    (d : DifferentialGeometry.RicciFlow.LongTime.Pre841Data_C11K (fun n => ((Ko n).rescale_P6N (c n) (hc n)).toHistory) σ
       y R
       hRpos)
     (Tn aSeed : ∀ n, Icc (0 : ℝ) ((Ko n).rescale_P6N (c n) (hc n)).toHistory.horizon) (haT : ∀ n,
@@ -130,7 +101,7 @@ theorem hdistC_of_smallAtTn_rescale_P6NI (Ko : ℕ → RetainedCoreHistory.{u}) 
     (r L : ℕ → ℝ) (hL : Tendsto L atTop atTop)
     (hroom : ∀ n, (Tn n : ℝ) - r n ^ 2 / 2 ≤ σ n - L n ^ 2 / R n)
     (htime : ∀ n, 2 * r n ^ 2 < (Tn n : ℝ))
-    (hsmall : ∀ n, GC.LongTime.hasSmallParabolicCurvature ((Ko n).rescale_P6N (c n) (hc
+    (hsmall : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature ((Ko n).rescale_P6N (c n) (hc
       n)).toHistory (Tn n) (pT n) (r n))
     (hclock : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - r n ^ 2)
     (hRr : Tendsto (fun n => R n * r n ^ 2) atTop atTop)
@@ -190,41 +161,4 @@ theorem hdistC_of_smallAtTn_rescale_P6NI (Ko : ℕ → RetainedCoreHistory.{u}) 
       hjt htT hhalf htime hRpos hRr hsel4
       (deltaAtTn_rescale_P6NI N hpδ hprc hcT) (smallAtTn_rescale_P6NI recordsK N hnomO hcT))
 
-/-- 接线：G1 的输出（`q := N.params`、`recs := N.records`）⇒ 本文件的 `hnomO / hpδ / hprc`。 -/
-example {Ko : ℕ → RetainedCoreHistory.{u}}
-    (N : GC.LongTime.Ch11.Pre841NativeData_C11K (fun n => (Ko n).toHistory))
-    (Q : ℕ → ℝ)
-    (hP5L : ∀ (D ζ : ℝ) (m : ℕ), 0 < ζ → ∃ T : ℝ, ∀ n, ∃ p : CutoffParameters,
-      p.delta = N.params.delta ∧ p.neckRadius = N.params.neckRadius ∧
-      p.fixed = N.params.fixed ∧ p.recenterConstant = N.params.recenterConstant ∧
-      D ≤ p.modelRadius ∧ p.modelAccuracy ≤ ζ ∧ m ≤ p.modelOrder ∧
-      ∃ records : ∀ i : Fin (Ko n).eventCount, T ≤ (Ko n).time i.succ →
-        GeometricCutoffRecord (Ko n).toHistory i p,
-      (∀ i hi b, GC.LongTime.Ch11.linkedCanonicalWindow_C11E ((records i hi).static b)) ∧
-      ∀ i hi, (records i hi).nominalRadius =
-          (N.records n i).nominalRadius ∧
-        (records i hi).delta =
-          (N.records n i).delta ∧
-        (records i hi).order =
-          (N.records n i).order ∧
-        (∀ α, HEq ((records i hi).neck α) ((N.records n i).neck α)) ∧
-        (∀ b, ((records i hi).static b).neck.scale =
-          ((N.records n i).static b).neck.scale) ∧
-        ∀ (b) (z : ThreeBall),
-          ((records i hi).static b).inclusion
-              (((records i hi).static b).witness.cap z) =
-            ((N.records n i).static b).inclusion
-              (((N.records n i).static b).witness.cap z)) :
-    ∃ (T₀ : ℕ → ℝ) (p : ℕ → CutoffParameters)
-      (recordsK : ∀ n (i : Fin (Ko n).eventCount), T₀ n ≤ (Ko n).time i.succ →
-        GeometricCutoffRecord (Ko n).toHistory i (p n)),
-      (∀ n (i : Fin (Ko n).eventCount) (hi : T₀ n ≤ (Ko n).time i.succ) h,
-        (recordsK n i hi).nominalRadius h = (N.records n i).nominalRadius h) ∧
-      (∀ n, (p n).delta = N.params.delta) ∧
-      ∀ n, (p n).recenterConstant = N.params.recenterConstant := by
-  obtain ⟨T₀, p, recordsK, -, -, -, -, -, -, hpδ, hprc, hrp⟩ :=
-    RetainedCoreHistory.exists_lateKdata_of_P5L_antitone_nominal_P6NI Q N.records hP5L
-      N.delta_tendsto N.radius_antitone
-  exact ⟨T₀, p, recordsK, fun n i hi h => congrFun (hrp n i hi).1 h, hpδ, hprc⟩
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -5,7 +5,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.Derivatives.Fi
 
 open DifferentialGeometry.Analysis.Parabolic (towerReactionSum TowerHeatBoundOn scalar_subsolution_affine_bound)
 
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
@@ -14,7 +14,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle Set
 open scoped Manifold ContDiff BigOperators
@@ -187,9 +187,9 @@ theorem towerConst_sq {c α : Real} (hc : 0 <= c) (hα : 0 <= α) (m : ℕ) :
     (towerConst c α m) ^ 2 = towerConstSq c α m := by
   rw [towerConst, Real.sq_sqrt (towerConstSq_nonneg hc hα m)]
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle Set
 open scoped Manifold ContDiff BigOperators
@@ -1022,4 +1022,4 @@ theorem estimate_div [CompactSpace M] (B : BernsteinTower (I := I) G)
 
 end BernsteinTower
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

@@ -16,7 +16,6 @@ theorem iteratedDerivWithin_clm_comp {A B : Type*}
     show (fun t => L (f t)) = ⇑L ∘ f from rfl, L.iteratedFDerivWithin_comp_left hf hs hx le_rfl]
   rfl
 
-
 theorem iteratedDerivWithin_prodMk {A B : Type*}
     [NormedAddCommGroup A] [NormedSpace ℝ A] [NormedAddCommGroup B] [NormedSpace ℝ B]
     {f : ℝ → A} {g : ℝ → B} {s : Set ℝ} {x : ℝ} {n : ℕ}

@@ -3,21 +3,6 @@ import DifferentialGeometry.Geometry.HarmonicMap.ConformalSource
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDisk
 import DifferentialGeometry.Analysis.InnerProductSpace.Laplacian
 
-/-!
-# F3-c (c3)：harmonic map 的 chart 方程推广到任意 maximal-atlas chart（选项 (α)；O-MY-F3C G1）
-
-lead 裁决 R8-AR 选项 (α)：树里的 chart 方程（`chart_planarTension`）只对 `chartAt E p`，而 R6b 的
-analytic atlas `𝒜` 一般不含 `chartAt`。本文件对**任意** `e ∈ maximalAtlas ∞`：
-* `metricForm_F3C G e y : E →L E →L ℝ`（chart `e` 中的度量形，`= metricCoeff_F3A`），`C^∞`（经 transition 到
-  `chartAt`，用树里 `chartGramOnE_contDiffOn`）；
-* `christoffelBilin_F3C G e b y : E →L E →L E`（`Σ christoffel_F3A G e b i j k y · ξ_i η_j b_k`）；
-  `IsAnalyticMetricOn_F3A` ⇒ 在 `e '' (P ∩ e.source)` 上 `AnalyticOnNhd`；
-* Koszul 刻画 `g_e(Γ_e(ξ,η), ζ) = K_e(ξ,η,ζ)` 与 Koszul 换 chart ⇒ **Christoffel 变换律**
-  `Dφ Γ_e(ξ,η) = Γ_{e'}(Dφξ, Dφη) + D²φ(ξ,η)`（`φ = e' ∘ e.symm`，与基无关）；
-* **chart 方程** `laplacian_chart_eq_christoffelBilin_F3C`：`diskMapTension G U z = 0` ⇒
-  `Δ(e ∘ U) z = −(Γ_e(∂₁, ∂₁) + Γ_e(∂₂, ∂₂))`（由 `chartAt` 版经变换律 + `ContDiffAt.laplacian_comp`）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -32,15 +17,12 @@ open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Analytic
 variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-/-! ## 1. 度量系数的线性、对称与光滑 -/
-
 omit [FiniteDimensional ℝ E] in
 theorem metricCoeff_F3C_symm (G : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (e : OpenPartialHomeomorph M E) (u w y : E) :
     metricCoeff_F3A G e u w y = metricCoeff_F3A G e w u y :=
   G.symm _ _ _
 
-/-- 基 `b` 下的常值双线性形 `(u, w) ↦ u_i w_j`。 -/
 def coordForm_F3C {ι : Type*} (b : Module.Basis ι ℝ E) (i j : ι) : E →L[ℝ] E →L[ℝ] ℝ :=
   (LinearMap.toContinuousLinearMap (b.coord i)).smulRight
     (LinearMap.toContinuousLinearMap (b.coord j))
@@ -49,7 +31,6 @@ theorem coordForm_F3C_apply {ι : Type*} (b : Module.Basis ι ℝ E) (i j : ι) 
     coordForm_F3C b i j u w = b.repr u i * b.repr w j := by
   rfl
 
-/-- chart `e` 中的度量形 `y ↦ g_e(y) ∈ E →L E →L ℝ`（用 `Module.finBasis` 展开）。 -/
 def metricForm_F3C (G : SmoothRiemannianMetric 𝓘(ℝ, E) M) (e : OpenPartialHomeomorph M E)
     (y : E) : E →L[ℝ] E →L[ℝ] ℝ :=
   ∑ i, ∑ j, metricCoeff_F3A G e (Module.finBasis ℝ E i) (Module.finBasis ℝ E j) y •
@@ -64,7 +45,6 @@ theorem metricForm_F3C_apply (G : SmoothRiemannianMetric 𝓘(ℝ, E) M)
   ring
 
 omit [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] in
-/-- maximal-atlas transition 在 overlap 上 `C^∞`。 -/
 theorem contDiffOn_transition_F3C {e e' : OpenPartialHomeomorph M E}
     (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, E) ∞ M)
     (he' : e' ∈ IsManifold.maximalAtlas 𝓘(ℝ, E) ∞ M) :
@@ -86,8 +66,6 @@ theorem contDiffAt_transition_F3C {e e' : OpenPartialHomeomorph M E}
   (contDiffOn_transition_F3C he he').contDiffAt
     ((e.isOpen_inter_preimage_symm e'.open_source).mem_nhds ⟨hy, hy'⟩)
 
-/-- **度量系数光滑**：`e ∈ maximalAtlas ∞`、`y ∈ e.target` ⇒ `metricCoeff_F3A G e u w` 在 `y` 处
-`C^∞`（transition 到 `chartAt E (e.symm y)`，树里 `chartGramOnE_contDiffOn`）。 -/
 theorem contDiffAt_metricCoeff_F3C (G : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {e : OpenPartialHomeomorph M E} (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, E) ∞ M) {y : E}
     (hy : y ∈ e.target) (u w : E) : ContDiffAt ℝ ∞ (metricCoeff_F3A G e u w) y := by
@@ -136,9 +114,6 @@ theorem contDiffAt_metricForm_F3C (G : SmoothRiemannianMetric 𝓘(ℝ, E) M)
   refine ContDiffAt.sum fun i _ => ContDiffAt.sum fun j _ => ?_
   exact (contDiffAt_metricCoeff_F3C G he hy _ _).smul contDiffAt_const
 
-/-! ## 2. Christoffel 双线性映射与 Koszul 刻画 -/
-
-/-- chart `e`、基 `b` 下的 Christoffel 双线性映射 `(ξ, η) ↦ Σ Γ^k_{ij} ξ_i η_j b_k`。 -/
 def christoffelBilin_F3C {ι : Type*} [Fintype ι] [DecidableEq ι]
     (G : SmoothRiemannianMetric 𝓘(ℝ, E) M) (e : OpenPartialHomeomorph M E)
     (b : Module.Basis ι ℝ E) (y : E) : E →L[ℝ] E →L[ℝ] E :=
@@ -166,7 +141,6 @@ theorem christoffelBilin_F3C_basis {ι : Type*} [Fintype ι] [DecidableEq ι]
   simp only [Module.Basis.repr_self, Finsupp.single_apply]
   simp
 
-/-- `IsAnalyticMetricOn_F3A` ⇒ `christoffelBilin_F3C` 在 `e '' (P ∩ e.source)` 上 `AnalyticOnNhd`。 -/
 theorem analyticOnNhd_christoffelBilin_F3C {ι : Type*} [Fintype ι] [DecidableEq ι]
     {𝒜 : Set (OpenPartialHomeomorph M E)} {P : Set M} {G : SmoothRiemannianMetric 𝓘(ℝ, E) M}
     (hG : IsAnalyticMetricOn_F3A 𝒜 P G) (hP : IsOpen P)
@@ -184,7 +158,6 @@ theorem analyticOnNhd_christoffelBilin_F3C {ι : Type*} [Fintype ι] [DecidableE
        exact (hG.analyticOnNhd_christoffel hP h𝒜 he b i j k y hy).smul analyticAt_const)
 
 omit [FiniteDimensional ℝ E] in
-/-- 三线性 CLM 的基上外延。 -/
 theorem trilinear_ext_F3C {ι : Type*} (b : Module.Basis ι ℝ E)
     {T₁ T₂ : E →L[ℝ] E →L[ℝ] E →L[ℝ] ℝ}
     (h : ∀ i j m, T₁ (b i) (b j) (b m) = T₂ (b i) (b j) (b m)) : T₁ = T₂ := by
@@ -195,7 +168,6 @@ theorem trilinear_ext_F3C {ι : Type*} (b : Module.Basis ι ℝ E)
   apply ContinuousLinearMap.coe_injective
   exact b.ext fun m => h i j m
 
-/-- Koszul 三线性形 `K(ξ,η,ζ) = ½(Dg(ξ)(η,ζ) + Dg(η)(ξ,ζ) − Dg(ζ)(ξ,η))`（`Dg = fderiv metricForm`）。 -/
 def koszulCLM_F3C (G : SmoothRiemannianMetric 𝓘(ℝ, E) M) (e : OpenPartialHomeomorph M E)
     (y : E) : E →L[ℝ] E →L[ℝ] E →L[ℝ] ℝ :=
   (1 / 2 : ℝ) • (fderiv ℝ (metricForm_F3C G e) y + (fderiv ℝ (metricForm_F3C G e) y).flip -
@@ -208,7 +180,6 @@ theorem koszulCLM_F3C_apply (G : SmoothRiemannianMetric 𝓘(ℝ, E) M)
       fderiv ℝ (metricForm_F3C G e) y η ξ ζ - fderiv ℝ (metricForm_F3C G e) y ζ ξ η) := by
   rfl
 
-/-- `metricCoeff` 的方向导数 = `fderiv metricForm`。 -/
 theorem fderiv_metricCoeff_F3C (G : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {e : OpenPartialHomeomorph M E} {y : E}
     (hd : DifferentiableAt ℝ (metricForm_F3C G e) y) (u w ξ : E) :
@@ -225,7 +196,6 @@ theorem fderiv_metricCoeff_F3C (G : SmoothRiemannianMetric 𝓘(ℝ, E) M)
   rw [hfun, show (fun x => L (metricForm_F3C G e x)) = ⇑L ∘ metricForm_F3C G e from rfl, h.fderiv]
   rfl
 
-/-- **Koszul 刻画**：`g_e(Γ_e(ξ,η), ζ) = K_e(ξ,η,ζ)`（`y ∈ e.target`，任意基 `b`）。 -/
 theorem metricCoeff_christoffelBilin_F3C {ι : Type*} [Fintype ι] [DecidableEq ι]
     (G : SmoothRiemannianMetric 𝓘(ℝ, E) M) {e : OpenPartialHomeomorph M E}
     (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, E) ∞ M) (b : Module.Basis ι ℝ E) {y : E}
@@ -246,7 +216,6 @@ theorem metricCoeff_christoffelBilin_F3C {ι : Type*} [Fintype ι] [DecidableEq 
     have hd₃ := fderiv_metricCoeff_F3C G hd (b i) (b j) (b m)
     rw [metricForm_F3C_apply, christoffelBilin_F3C_basis, koszulCLM_F3C_apply,
       ← hd₁, ← hd₂, ← hd₃]
-    -- 左边 `Σ_k Γ^k_{ij} g_{km}`
     have hlin : metricCoeff_F3A G e (∑ k, christoffel_F3A G e b i j k y • b k) (b m) y =
         ∑ k, christoffel_F3A G e b i j k y * A m k := by
       rw [← metricForm_F3C_apply]
@@ -295,15 +264,11 @@ theorem metricCoeff_christoffelBilin_F3C {ι : Type*} [Fintype ι] [DecidableEq 
     ContinuousLinearMap.compL_apply] at this
   rw [← this, metricForm_F3C_apply]
 
-/-! ## 3. Koszul 换 chart 与 Christoffel 变换律 -/
-
 theorem metricForm_F3C_symm (G : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (e : OpenPartialHomeomorph M E) (y u w : E) :
     metricForm_F3C G e y u w = metricForm_F3C G e y w u := by
   rw [metricForm_F3C_apply, metricForm_F3C_apply, metricCoeff_F3C_symm]
 
-/-- `metricForm` 的导数换 chart：`φ = e' ∘ e.symm`，
-`Dg_e(ξ)(u,w) = g'(Dφu, D²φ(ξ,w)) + g'(D²φ(ξ,u), Dφw) + Dg'(Dφξ)(Dφu, Dφw)`。 -/
 theorem fderiv_metricForm_transition_F3C (G : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {e e' : OpenPartialHomeomorph M E} (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, E) ∞ M)
     (he' : e' ∈ IsManifold.maximalAtlas 𝓘(ℝ, E) ∞ M) {y : E} (hy : y ∈ e.target)
@@ -343,7 +308,6 @@ theorem fderiv_metricForm_transition_F3C (G : SmoothRiemannianMetric 𝓘(ℝ, E
     ContinuousLinearMap.flip_apply, ContinuousLinearMap.apply_apply]
   ring
 
-/-- **Koszul 换 chart**：`K_e(ξ,η,ζ) = K_{e'}(Dφξ, Dφη, Dφζ) + g_{e'}(D²φ(ξ,η), Dφζ)`。 -/
 theorem koszul_transition_F3C (G : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {e e' : OpenPartialHomeomorph M E} (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, E) ∞ M)
     (he' : e' ∈ IsManifold.maximalAtlas 𝓘(ℝ, E) ∞ M) {y : E} (hy : y ∈ e.target)
@@ -372,14 +336,12 @@ theorem koszul_transition_F3C (G : SmoothRiemannianMetric 𝓘(ℝ, E) M)
   ring
 
 omit [FiniteDimensional ℝ E] in
-/-- `y ∈ e.target`、`v ≠ 0` ⇒ `g_e(v, v)(y) > 0`。 -/
 theorem metricCoeff_pos_F3C (G : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {e : OpenPartialHomeomorph M E} (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, E) ∞ M) {y : E}
     (hy : y ∈ e.target) {v : E} (hv : v ≠ 0) : 0 < metricCoeff_F3A G e v v y :=
   G.pos _ _ fun h0 => hv (mfderiv_symm_injective_F3A he hy (h0.trans (map_zero _).symm))
 
 omit [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] in
-/-- transition 的导数满射（逆 transition 的链式法则）。 -/
 theorem fderiv_transition_surjective_F3C {e e' : OpenPartialHomeomorph M E}
     (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, E) ∞ M)
     (he' : e' ∈ IsManifold.maximalAtlas 𝓘(ℝ, E) ∞ M) {y : E} (hy : y ∈ e.target)
@@ -408,8 +370,6 @@ theorem fderiv_transition_surjective_F3C {e e' : OpenPartialHomeomorph M E}
   have := congrArg (fun L : E →L[ℝ] E => L v) hcomp
   simpa using this.symm
 
-/-- **Christoffel 变换律**（任意两 maximal-atlas chart、任意基）：`φ = e' ∘ e.symm`，
-`Dφ(Γ_e(ξ,η)) = Γ_{e'}(Dφξ, Dφη) + D²φ(ξ,η)`。 -/
 theorem christoffelBilin_transition_F3C {ι ι' : Type*} [Fintype ι] [DecidableEq ι] [Fintype ι']
     [DecidableEq ι'] (G : SmoothRiemannianMetric 𝓘(ℝ, E) M) {e e' : OpenPartialHomeomorph M E}
     (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, E) ∞ M)
@@ -444,8 +404,6 @@ theorem christoffelBilin_transition_F3C {ι ι' : Type*} [Fintype ι] [Decidable
   have hVne : V ≠ 0 := fun h => hne (sub_eq_zero.mp h)
   exact (metricCoeff_pos_F3C G he' hφy hVne).ne' h0
 
-/-! ## 4. 任意 maximal-atlas chart 中的 harmonic map 方程（选项 (α)） -/
-
 open DifferentialGeometry.Geometry.Riemannian.Geodesic DifferentialGeometry.Tensor.Coordinates
   DifferentialGeometry.Geometry.Operator InnerProductSpace in
 private theorem bilin_trace_std_F3C {V : Type*} [AddCommGroup V] [Module ℝ V]
@@ -462,7 +420,6 @@ private theorem bilin_trace_std_F3C {V : Type*} [AddCommGroup V] [Module ℝ V]
 
 open DifferentialGeometry.Geometry.Riemannian.Geodesic DifferentialGeometry.Tensor.Coordinates
   DifferentialGeometry.Geometry.Operator in
-/-- 树里的 `chartChristoffelContraction`（chartAt 版）= `christoffelBilin_F3C`（`chartModelBasis`）。 -/
 theorem chartChristoffelContraction_eq_christoffelBilin_F3C
     (G : SmoothRiemannianMetric 𝓘(ℝ, E) M) (a : M) {y : E} (hy : y ∈ (chartAt E a).target)
     (v w : E) :
@@ -530,10 +487,6 @@ private theorem laplacian_eq_neg_of_transition_F3C {X Y : ℂ → E} {φ : E →
 
 open DifferentialGeometry.Geometry.Riemannian.Geodesic DifferentialGeometry.Tensor.Coordinates
   DifferentialGeometry.Geometry.Operator InnerProductSpace in
-/-- **(c3) chart 方程（选项 α）**：`e ∈ maximalAtlas ∞`（任意，不必是 `chartAt`）、
-`U` 在 `z` 处 `C^∞`、`U z ∈ e.source`、`diskMapTension G U z = 0` ⇒
-`Δ(e ∘ U) z = −(Γ_e(∂₁, ∂₁) + Γ_e(∂₂, ∂₂))`，`Γ_e = christoffelBilin_F3C G e b (e (U z))`，
-基 `b` 任意。 -/
 theorem laplacian_chart_eq_christoffelBilin_F3C {ι : Type*} [Fintype ι] [DecidableEq ι]
     (G : SmoothRiemannianMetric 𝓘(ℝ, E) M) {e : OpenPartialHomeomorph M E}
     (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, E) ∞ M) (b : Module.Basis ι ℝ E) {U : ℂ → M}
@@ -547,7 +500,6 @@ theorem laplacian_chart_eq_christoffelBilin_F3C {ι : Type*} [Fintype ι] [Decid
     IsManifold.chart_mem_maximalAtlas (U z)
   have hsrc₀ : U z ∈ (chartAt E (U z)).source := mem_chart_source E (U z)
   have hU2 : ContMDiffAt 𝓘(ℝ, ℂ) 𝓘(ℝ, E) 2 U z := hU.of_le two_le_infty_F3C
-  -- 树里 chartAt 版
   have hch := chart_planarTension G hU2 hsrc₀
   have hτ' : planarTension G U z = 0 := hτ
   rw [hτ', map_zero] at hch
@@ -574,7 +526,6 @@ theorem laplacian_chart_eq_christoffelBilin_F3C {ι : Type*} [Fintype ι] [Decid
     rw [h1, h1] at hch
     rw [eq_neg_iff_add_eq_zero, ← add_assoc]
     exact hch.symm
-  -- transition `φ = e ∘ (chartAt E (U z)).symm`
   obtain ⟨φ, hφdef⟩ : ∃ φ : E → E, φ = e ∘ (chartAt E (U z)).symm := ⟨_, rfl⟩
   have hφ : ContDiffAt ℝ ∞ φ (X₀ z) := by
     rw [hφdef]
@@ -596,10 +547,7 @@ theorem laplacian_chart_eq_christoffelBilin_F3C {ι : Type*} [Fintype ι] [Decid
   rw [hφdef]
   exact christoffelBilin_transition_F3C G he₀ he (chartModelBasis E) b hy₀ hy₀' v w
 
-/-! ## consumer（G1）：`IsMorreyDisk` 的内部（只用 `smoothInterior` + `harmonic`） -/
-
 open DifferentialGeometry.Topology in
-/-- Morrey 盘在任意 maximal-atlas chart 中满足 chart 方程（R8-AR 的 (c3) 输入；conformal / 极小性不用）。 -/
 theorem laplacian_chart_eq_of_isMorreyDisk_F3C {ι : Type*} [Fintype ι] [DecidableEq ι]
     {G : SmoothRiemannianMetric 𝓘(ℝ, E) M} {γ : freeLoop M} {u : C(closedDisk, M)}
     (hu : IsMorreyDisk G γ u) {e : OpenPartialHomeomorph M E}

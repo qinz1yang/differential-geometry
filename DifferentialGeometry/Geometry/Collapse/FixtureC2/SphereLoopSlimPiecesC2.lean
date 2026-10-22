@@ -1,24 +1,9 @@
 import DifferentialGeometry.Geometry.Collapse.FixtureC2.SphereLoopSlimPieces
 import DifferentialGeometry.Geometry.Collapse.FixtureC2.SphereLoopChainRows5
 
-/-!
-# ZSP04's full row on the C2 chain with a non-empty `K₃` (S-FIXTURE-C2d, G9 file 2)
-
-`loopChain_slimPieces_FXC2`: on ANY chain over the closed C2 family `PZ` (all packet parameters
-free) with an actual slim centre `j` and empty zero family, the admissible pair `K₃, D₃` of
-ZSP04 carries the whole full row with its arc / loop bundle clauses
-(`Gaf02ChainEJA.slim_pieces_nonempty_FXC2`, quoted by `type_of%`) and is non-empty.
-
-`loopSlimPieces_FXC2`: at the register of `loopSlimRows5_FXC2` (Δ = 1200, K = 5, εr = 0), for every
-orientation parameter, the closed family has a chain at every base point whose slim centre `j`
-lies in the slim piece `M^slim = f₃⁻¹(D₃)` of an admissible pair `K₃, D₃`, with the image of `j`
-in `K₃` and at least one arc or loop in `D₃`: the first non-vacuous run of `zsp04_full_row_ZSP35`
-(the dihedral fixture is an empty-truth test).
--/
-
 set_option autoImplicit false
 noncomputable section
-open Set Function Metric Bundle Manifold Filter GC.MetricGeometry
+open Set Function Metric Bundle Manifold Filter DifferentialGeometry.MetricGeometry
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Topology
@@ -42,7 +27,6 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "C14of" PZ => LocalChartPacketsC14D.toLocalChartPacketsC14
   (LocalChartPacketsC14Z.toLocalChartPacketsC14D PZ)
 
-/-- **ZSP04's full row with a non-empty `K₃` on any chain over the closed C2 family.** -/
 theorem loopChain_slimPieces_FXC2 {ℓ : LoopLen_FXC2} {R : ℝ} {hR : 0 < R} {Lam : ℝ}
     {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ} {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
     {oM : ManifoldOrientation 𝓘(ℝ, E3) (LoopC_FXC2 ℓ) 3}
@@ -55,7 +39,6 @@ theorem loopChain_slimPieces_FXC2 {ℓ : LoopLen_FXC2} {R : ℝ} {hR : 0 < R} {L
     type_of% (C.slim_pieces_nonempty_FXC2 (P := PZ) hεr hK hΔ hj h0) :=
   C.slim_pieces_nonempty_FXC2 (P := PZ) hεr hK hΔ hj h0
 
-/-- **The counted ZSP04 full row on the C2 chain, `K₃` non-empty.** See the module docstring. -/
 theorem loopSlimPieces_FXC2 :
     ∃ (Ξ : Fin 3 → ℝ → ℝ) (Γ S eg c cw : Fin 3 → ℝ) (R : ℝ) (hR : 0 < R)
       (ℓ : LoopLen_FXC2) (β : ℕ → ℝ) (σs vs γc Lmax ζ : ℝ),

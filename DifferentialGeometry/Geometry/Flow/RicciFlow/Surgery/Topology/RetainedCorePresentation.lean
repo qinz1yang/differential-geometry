@@ -6,7 +6,7 @@ noncomputable section
 open Bundle Manifold Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -305,13 +305,13 @@ theorem exists_cutCapTopology_retainedOutput :
       ⟨PUnit.unit, rfl⟩⟩,
     Subsingleton.elim _ _⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery
+namespace DifferentialGeometry.RicciFlow.Surgery
 
 universe u
 
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem toSurgeryFiniteSurgeryHistory_poincareControlled_iff {H : ObservedHistory.{u}}
     (hn : 0 < H.eventCount)
@@ -363,4 +363,4 @@ theorem exists_poincare_controlled_extinction_of_retainedCoreTower_cutCap
   exists_poincare_controlled_extinction_of_extinctObservationTower M g
     (hasExtinctObservationTower_of_retainedCoreTower_cutCap M g T hbfr hctrl hextinct)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery
+end DifferentialGeometry.RicciFlow.Surgery

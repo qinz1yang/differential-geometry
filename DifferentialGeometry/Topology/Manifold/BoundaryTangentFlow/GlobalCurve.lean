@@ -1,18 +1,6 @@
 import DifferentialGeometry.Topology.Manifold.BoundaryIntegralCurve
 import Mathlib.Geometry.Manifold.IntegralCurve.Transform
 
-/-!
-# Uniform time lemma for integral curves on manifolds with boundary
-
-Mathlib's `exists_isMIntegralCurve_of_isMIntegralCurveOn` (`IntegralCurve/UniformTime.lean`) assumes
-`[BoundarylessManifold I M]` only to use uniqueness of integral curves. The tree proves that
-uniqueness for manifolds with boundary (`Topology/Manifold/BoundaryIntegralCurve.lean:133`,
-`isMIntegralCurveOn_Ioo_eqOn`); this file repeats Mathlib's argument (Lee, Lemma 9.15) with it:
-if every point has an integral curve on a common interval `(-ε, ε)`, every point has a global
-integral curve (`exists_isMIntegralCurve_of_uniform_Ioo`), and global integral curves through the
-same point agree (`isMIntegralCurve_eq_of_eq`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -29,7 +17,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I 1 M] [T2Space M]
   {γ γ' : ℝ → M} {v : (x : M) → TangentSpace I x} {t₀ : ℝ}
 
-/-- Uniqueness for a family of integral curves with a common starting point. -/
 theorem eqOn_family_of_isMIntegralCurveOn_Ioo
     (hv : ContMDiff I I.tangent 1 (fun x ↦ (⟨x, v x⟩ : TangentBundle I M))) {x : M}
     (γ : ℝ → ℝ → M) (hγx : ∀ a, γ a 0 = x)
@@ -43,7 +30,6 @@ theorem eqOn_family_of_isMIntegralCurveOn_Ioo
     exact ⟨neg_lt_zero.mpr hpos, by positivity⟩
   · apply Ioo_subset_Ioo <;> linarith
 
-/-- The diagonal curve `t ↦ γ (|t| + 1) t` agrees with each member of the family. -/
 theorem eqOn_abs_add_one_family
     (hv : ContMDiff I I.tangent 1 (fun x ↦ (⟨x, v x⟩ : TangentBundle I M))) {x : M}
     (γ : ℝ → ℝ → M) (hγx : ∀ a, γ a 0 = x)
@@ -56,7 +42,6 @@ theorem eqOn_abs_add_one_family
   · exact eqOn_family_of_isMIntegralCurveOn_Ioo hv γ hγx hγ
       (neg_lt_self_iff.mp <| lt_trans ht.1 ht.2) hlt ht |>.symm
 
-/-- The diagonal curve of a family of local integral curves is a global integral curve. -/
 theorem isMIntegralCurve_abs_add_one_family
     (hv : ContMDiff I I.tangent 1 (fun x ↦ (⟨x, v x⟩ : TangentBundle I M))) {x : M}
     (γ : ℝ → ℝ → M) (hγx : ∀ a, γ a 0 = x)
@@ -75,7 +60,6 @@ theorem isMIntegralCurve_abs_add_one_family
     rw [abs_lt] at this
     exact Ioo_mem_nhds this.1 this.2
 
-/-- Global integral curves exist iff integral curves on every symmetric interval exist. -/
 theorem exists_isMIntegralCurve_iff_forall_Ioo
     (hv : ContMDiff I I.tangent 1 (fun x ↦ (⟨x, v x⟩ : TangentBundle I M))) {x : M} :
     (∃ γ, γ 0 = x ∧ IsMIntegralCurve γ v) ↔
@@ -85,8 +69,6 @@ theorem exists_isMIntegralCurve_iff_forall_Ioo
   exact ⟨fun t ↦ γ (|t| + 1) t, hγx (|0| + 1),
     isMIntegralCurve_abs_add_one_family hv γ hγx (fun a _ ↦ hγ a)⟩
 
-/-- A piecewise combination of two overlapping integral curves agrees with the second one on its
-interval. -/
 theorem eqOn_piecewise_Ioo
     (hv : ContMDiff I I.tangent 1 (fun x ↦ (⟨x, v x⟩ : TangentBundle I M)))
     {a b a' b' : ℝ} (hγ : IsMIntegralCurveOn γ v (Ioo a b))
@@ -105,7 +87,6 @@ theorem eqOn_piecewise_Ioo
     (hγ'.mono (Ioo_subset_Ioo (le_max_right ..) (min_le_right ..))) h
   exact ⟨max_lt ht₀.1.1 ht₀.2.1, lt_min ht₀.1.2 ht₀.2.2⟩
 
-/-- Two overlapping integral curves agreeing at a point glue to an integral curve. -/
 theorem isMIntegralCurveOn_piecewise_Ioo
     (hv : ContMDiff I I.tangent 1 (fun x ↦ (⟨x, v x⟩ : TangentBundle I M)))
     {a b a' b' : ℝ} (hγ : IsMIntegralCurveOn γ v (Ioo a b))
@@ -132,8 +113,6 @@ theorem isMIntegralCurveOn_piecewise_Ioo
     rw [(isOpen_Ioo.union isOpen_Ioo).nhdsWithin_eq ht']
     exact Ioo_mem_nhds (ht hmem).1 (ht hmem).2
 
-/-- **Uniform time lemma with boundary.** If every point has an integral curve on `(-ε, ε)`, every
-point has a global integral curve. -/
 theorem exists_isMIntegralCurve_of_uniform_Ioo
     (hv : ContMDiff I I.tangent 1 (fun x ↦ (⟨x, v x⟩ : TangentBundle I M)))
     {ε : ℝ} (hε : 0 < ε)
@@ -179,7 +158,6 @@ theorem exists_isMIntegralCurve_of_uniform_Ioo
       ⟨⟨neg_lt_neg hlt, by linarith⟩, ⟨by linarith, by linarith⟩⟩ heq1.symm).mono
     (union_comm _ _ ▸ Ioo_subset_Ioo_union_Ioo (by linarith) (by linarith) le_rfl)
 
-/-- Two global integral curves agreeing at one time agree everywhere. -/
 theorem isMIntegralCurve_eq_of_eq
     (hv : ContMDiff I I.tangent 1 (fun x ↦ (⟨x, v x⟩ : TangentBundle I M)))
     (hγ : IsMIntegralCurve γ v) (hγ' : IsMIntegralCurve γ' v) (h : γ t₀ = γ' t₀) :

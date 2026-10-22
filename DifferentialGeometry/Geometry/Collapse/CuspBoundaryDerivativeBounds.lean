@@ -7,15 +7,13 @@ set_option autoImplicit false
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Geometry.Curvature GC.Endpoint Set
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Topology.ThreeManifold Set
 open scoped Manifold ContDiff ENNReal Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 universe u
 
-/-- The uniform finite-order cusp estimate holds at height zero as well as at
-positive height. The bound is independent of the carrier and the cusp lattice. -/
 theorem exists_bound_curvatureDerivativeNorm_of_cuspEmbedding_allPoints (K : ℕ) :
     ∃ C > 0, ∀ (W : CompactCarrier.{u})
       (g : SmoothRiemannianMetric W.model W.Carrier)
@@ -39,7 +37,7 @@ theorem exists_bound_curvatureDerivativeNorm_of_cuspEmbedding_allPoints (K : ℕ
   obtain ⟨q, hqU, hqint⟩ := mem_closure_iff.mp
     ((ModelWithCorners.dense_interior halfCollarModel) p) U hU hpU
   change q ∈ (torusModel.prod (𝓡∂ 1)).interior
-    (Torus × EuclideanHalfSpace 1) at hqint
+    (Topology.Torus × EuclideanHalfSpace 1) at hqint
   rw [ModelWithCorners.interior_prod] at hqint
   have hqhalf : (𝓡∂ 1).IsInteriorPoint q.2 := hqint.2
   have hqpos : 0 < q.2.val 0 := by
@@ -48,9 +46,6 @@ theorem exists_bound_curvatureDerivativeNorm_of_cuspEmbedding_allPoints (K : ℕ
       modelWithCornersEuclideanHalfSpace_apply] using hqhalf
   exact (not_lt_of_ge (hbound W g e hL hδ k hk q hqU.1 hqpos)) hqU.2
 
-/-- One constant controls every derivative order through `K` throughout every
-tested closed ball centered within distance ten of an actual nearly cuspidal
-boundary. No volume premise or selected cut factory is required. -/
 theorem exists_bound_curvatureDerivativeNorm_near_cuspidalBoundary (K : ℕ) :
     ∃ A > 0, ∀ (W : CompactCarrier.{u})
       (g : SmoothRiemannianMetric W.model W.Carrier) {δ : ℝ}

@@ -1,7 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.ReferenceSecondDerivative
 
 noncomputable section
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 open Filter Set MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -128,4 +128,4 @@ theorem deriv_deriv_lRegularizedAction_div_le_of_reference_field_norm_bounds
     S hS T f hf a b hab hgeo hinitial hterminal head g hb hΛ hAconn
     hmetricEnd hconnectionEnd hvelocity hacceleration hRm hHess hRic
     hAvelActual hYActual hDYActual hs
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

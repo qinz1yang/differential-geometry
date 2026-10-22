@@ -2,26 +2,6 @@ import DifferentialGeometry.Topology.Ehresmann.SurfaceIntervalProductEFE
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 import Mathlib.Geometry.Manifold.Instances.Sphere
 
-/-!
-# The circle branch of a slim bundle: a loop of the base gives a circle-valued submersion
-
-Lane S-ZSP04, group G18 (ZSP04 `SlimModel.overCircle`, draft 74 D74-10 / S1). Blueprint
-`master207B.tex` ZSP04 (B:6531–6595): "on a circle component [of `D₃`] it gives the actual surface
-mapping torus". The tree's circle model of a slim piece is `SlimModel.overCircle`: a smooth
-submersion `p : piece → S¹` with an actual embedded fibre over `1` on a piece without boundary.
-The monodromy is NOT forced away (no product structure is asserted).
-
-`exists_loop_circle_submersion_ZSP35` (kernel, for any `ProperSmoothSurfaceSubmersion_EFE`): for a
-smooth `1`-periodic immersion `γ : ℝ → H` injective on `[0, 1)` whose range is relatively open in
-the base `Bs`, the open compact set `O = f⁻¹(range γ)` carries a circle-valued map `p` (total
-function, junk off `O`) that is smooth on `O`, has surjective differential at every point of `O`,
-and records the base position: `p x = e^{2π i t} ↔ f x = γ t`. Route: near `x₀ ∈ O` pick a chart `i`
-of the graph atlas whose region contains `f x₀`; `a = κ_i ∘ γ` has `a' ≠ 0` (from `γ' ≠ 0` and
-`γ = ψ_i ∘ a`), hence a smooth local inverse `e`; near `x₀`, `p = exp(2π e(κ_i ∘ f))` (a compact
-window argument shows that the points of `range γ` near `γ t₀` are `γ s` with `s` near `t₀`), and
-`d(κ_i ∘ f)` is onto by the submersion clause.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -33,7 +13,6 @@ namespace DifferentialGeometry.Topology.Ehresmann
 
 section Analysis
 
-/-- A `1`-periodic function injective on `[0, 1)`: equal values differ by an integer. -/
 theorem periodic_eq_int_ZSP35 {α : Type*} {φ : ℝ → α} (hper : Periodic φ 1)
     (hinj : InjOn φ (Ico 0 1)) {t t' : ℝ} (h : φ t = φ t') : ∃ n : ℤ, t = t' + n := by
   refine ⟨⌊t - t'⌋, ?_⟩
@@ -49,7 +28,6 @@ theorem periodic_eq_int_ZSP35 {α : Type*} {φ : ℝ → α} (hper : Periodic φ
   have := injOn_Ico_of_periodic_EFE hper hinj (t' + ⌊t - t'⌋) h1 h2 (h.trans hs.symm)
   linarith
 
-/-- `Circle.exp (2π t) = Circle.exp (2π t')` iff `t − t'` is an integer. -/
 theorem circleExp_eq_iff_ZSP35 {t t' : ℝ} :
     Circle.exp (2 * Real.pi * t) = Circle.exp (2 * Real.pi * t') ↔ ∃ n : ℤ, t = t' + n := by
   rw [Circle.exp_eq_exp]
@@ -62,7 +40,6 @@ theorem circleExp_eq_iff_ZSP35 {t t' : ℝ} :
   · rintro ⟨n, hn⟩
     exact ⟨n, by rw [hn]; ring⟩
 
-/-- The compact window: the points of `range γ` near `γ t₀` are `γ s` with `s` near `t₀`. -/
 theorem exists_window_ZSP35 {H : Type*} [TopologicalSpace H] [T2Space H] {γ : ℝ → H}
     (hc : Continuous γ) (hper : Periodic γ 1) (hinj : InjOn γ (Ico 0 1)) (t₀ δ : ℝ)
     (hδ : 0 < δ) (hδ4 : δ ≤ 1 / 4) :
@@ -102,8 +79,6 @@ theorem exists_window_ZSP35 {H : Type*} [TopologicalSpace H] [T2Space H] {γ : �
             ring
           rw [h2, this, hs']
 
-/-- The real inverse function theorem in the form used here: a smooth function with nonvanishing
-derivative has a smooth local left inverse with nonvanishing derivative. -/
 theorem exists_local_inverse_ZSP35 {a : ℝ → ℝ} {t₀ : ℝ} (ha : ContDiffAt ℝ ∞ a t₀)
     (hne : deriv a t₀ ≠ 0) :
     ∃ e : ℝ → ℝ, ContDiffAt ℝ ∞ e (a t₀) ∧ (∀ᶠ t in 𝓝 t₀, e (a t) = t) ∧
@@ -131,8 +106,6 @@ end Analysis
 
 section CircleExp
 
-/-- The differential of `s ↦ e^{2π i s}` is bijective (copy of the private lemma of
-`Topology/Manifold/AddCircle.lean`). -/
 theorem bijective_mfderiv_circleExp_ZSP35 [Fact (Module.finrank ℝ ℂ = 1 + 1)] (t : ℝ) :
     Function.Bijective (mfderiv 𝓘(ℝ, ℝ) (𝓡 1)
       (fun s : ℝ => (Circle.exp (2 * Real.pi * s) : Metric.sphere (0 : ℂ) 1)) t) := by
@@ -209,7 +182,6 @@ section Differential
 variable {E HM : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace HM]
   {I : ModelWithCorners ℝ E HM} {M : Type*} [TopologicalSpace M] [ChartedSpace HM M]
 
-/-- The differential of `x ↦ e^{2π i e(g x)}` is onto when `dg` is onto and `e' ≠ 0`. -/
 theorem surjective_mfderiv_exp_comp_ZSP35 {g : M → ℝ} {e : ℝ → ℝ} {x : M}
     (hg : MDifferentiableAt I 𝓘(ℝ, ℝ) g x) (hsg : Surjective (mfderiv I 𝓘(ℝ, ℝ) g x))
     (he : DifferentiableAt ℝ e (g x)) (hde : deriv e (g x) ≠ 0) :
@@ -247,12 +219,6 @@ variable {E HM : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalS
   {I : ModelWithCorners ℝ E HM} {M : Type*} [TopologicalSpace M] [ChartedSpace HM M]
   {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H] {ι : Type*} {Bs : Set H}
 
-/-- **A loop of the base gives a circle-valued submersion over its preimage** (S1, draft 74
-D74-10; the form of `SlimModel.overCircle`): for a smooth `1`-periodic immersion `γ` of the base
-`Bs`, injective on `[0, 1)`, whose range is relatively open in `Bs`, the preimage
-`O = f⁻¹(range γ)` of a proper smooth submersion is open and compact, and there is `p : M → S¹`
-(junk off `O`) smooth on `O`, with surjective differential at every point of `O`, such that
-`p x = e^{2π i t} ↔ f x = γ t`. -/
 theorem exists_loop_circle_submersion_ZSP35
     (P : ProperSmoothSurfaceSubmersion_EFE I M ι Bs) {γ : ℝ → H}
     (hs : ContDiff ℝ ∞ γ) (hper : Periodic γ 1) (hinj : InjOn γ (Ico 0 1))

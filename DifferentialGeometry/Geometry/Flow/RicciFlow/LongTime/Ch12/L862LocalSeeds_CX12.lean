@@ -5,13 +5,13 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
+  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
   DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Riemannian
   DifferentialGeometry.Geometry.Riemannian.VolumeComparison DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -48,10 +48,6 @@ variable (hKL82 : ∀ w : ℝ, 0 < w → ∃ τ₀ K₀ : ℝ, 0 < τ₀ ∧ τ�
 
 include hKL82
 
-/-- Local G2d conversion, with constants chosen before the history and its
-radius. This uses the frozen v2 KL82 input and an actual traced family;
-it does not assume a global G2c supplier. The uniform seed can be fed to
-KL84.1(c) when extending the Sublemma 86.6 window. -/
 theorem seeds_of_traced_family_CX12 {w K τ₁ τ₂ : ℝ}
     (hw : 0 < w) (hK : 0 < K) (hτ₁ : 0 < τ₁) (hτ₂ : 0 < τ₂) :
     ∃ α c c₁ : ℝ, 0 < α ∧ 2 * α ^ 2 < c ∧ 0 < c₁ ∧ c ≤ τ₁ ∧
@@ -215,4 +211,4 @@ theorem seeds_of_traced_family_CX12 {w K τ₁ τ₂ : ℝ}
       exact (ENNReal.ofReal_le_ofReal
         (mul_le_mul_of_nonneg_right hc₁sd (by positivity))).trans hvol'
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

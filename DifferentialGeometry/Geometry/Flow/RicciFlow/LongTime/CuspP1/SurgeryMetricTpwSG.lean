@@ -2,24 +2,12 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.SurgeryMetri
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.SurgeryTransportSG
 import DifferentialGeometry.Geometry.Metric.OpenEmbeddingPullback
 
-/-!
-# hmetric：`P^* g_t ≤ e^ε g_s`（G4c，S-A14-SURGERY）
-
-窗口里的 `P_{s→t} = ι_t ∘ Φ_{s,t} ∘ ι_s⁻¹`（G2）与 G4b 的 `windowQuad` 接近引理合成：
-
-* `window_hmetric_left_D_SG`：`s ↑ τ₀`（τ₀ 可以是 event 时刻）时
-  `G(τ₀)(dΦ_{s,τ₀} u) ≤ e^ε G(s)(u)`（`D` 的紧集 `KD` 上一致）；
-* `window_hmetric_right_D_SG`：`t ↓ τ₀` 时 `G(t)(dΦ_{τ₀,t} u) ≤ e^ε G(τ₀)(u)`；
-* `window_tpw_metric_left_SG` / `_right_SG`：翻译到 `postStage` 上的 `P`：
-  `∀ p ∈ ι_s '' KD, ∀ w, g_{τ₀}(dP w, dP w) ≤ e^ε g_s(w, w)`。
--/
-
 set_option autoImplicit false
 noncomputable section
 open Set Manifold Bundle DifferentialGeometry DifferentialGeometry.Topology
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology GC.LongTime
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} (T : ObservationTower P g) (N : ℕ)
@@ -28,7 +16,6 @@ variable {P : OrientedThreeStage.{u}} {g : P.Metric} (T : ObservationTower P g) 
     (hst : ∀ t (h0 : 0 ≤ t) (h1 : t ≤ (T.history N).horizon), t ∈ J →
       Fs ≤ (T.history N).activeStage ⟨t, h0, h1⟩ ∧ (T.history N).activeStage ⟨t, h0, h1⟩ ≤ Ls)
 
-/-- `D` 上的拉回度量 `G(t) = ι_t^* postMetric t`。 -/
 def windowMetric_SG (t : ℝ) (ht : t ∈ J) :
     SmoothRiemannianMetric (𝓡 3) ((T.history N).backwardSurvivorDomain Fs Ls hFL) :=
   DifferentialGeometry.Geometry.Metric.pullbackMetricOfInjectiveLocalDiffeomorph
@@ -42,7 +29,6 @@ theorem windowMetric_inner_SG (t : ℝ) (ht : t ∈ J)
       windowQuad_SG T N Fs Ls hFL J hJh hst t ht x u :=
   DifferentialGeometry.Geometry.Metric.pullbackMetricOfInjectiveLocalDiffeomorph_inner _ _ _ _ x u u
 
-/-- D 上、左侧：`G(τ₀)(dΦ_{s,τ₀} u) ≤ e^ε G(s)(u)`，`KD ⊆ D` 紧集上对 `s ↑ τ₀` 一致。 -/
 theorem window_hmetric_left_D_SG {τ₀ : ℝ} (hτ0 : 0 < τ₀) (hτ : τ₀ ∈ J) (hJo : IsOpen J)
     (Φ : ℝ → ℝ → (T.history N).backwardSurvivorDomain Fs Ls hFL →
       (T.history N).backwardSurvivorDomain Fs Ls hFL)
@@ -75,7 +61,6 @@ theorem window_hmetric_left_D_SG {τ₀ : ℝ} (hτ0 : 0 < τ₀) (hτ : τ₀ �
       mul_le_mul_of_nonneg_left b (Real.exp_pos _).le
     _ = _ := by ring
 
-/-- D 上、右侧：`G(t)(dΦ_{τ₀,t} u) ≤ e^ε G(τ₀)(u)`，`KD ⊆ D` 紧集上对 `t ↓ τ₀` 一致。 -/
 theorem window_hmetric_right_D_SG {τ₀ : ℝ} (hτ : τ₀ ∈ J)
     (Φ : ℝ → ℝ → (T.history N).backwardSurvivorDomain Fs Ls hFL →
       (T.history N).backwardSurvivorDomain Fs Ls hFL)
@@ -116,14 +101,12 @@ theorem window_hmetric_right_D_SG {τ₀ : ℝ} (hτ : τ₀ ∈ J)
       mul_le_mul_of_nonneg_left a (Real.exp_pos _).le
     _ = _ := by ring
 
-/-- 沿点相等改基点（`TangentSpace` 与基点无关，`inner` 只依赖基点）。 -/
 theorem inner_congr_point_SG {X : OrientedThreeStage.{u}} (m : X.Metric) {a b : X.Carrier}
     (h : a = b) (v : TangentSpace ThreeModel a) :
     m.inner a v v = m.inner b v v := by
   subst h
   rfl
 
-/-- `P_{s→t}` 在 `ι_s x` 处的切映射：`dP (dι_s u) = dι_t (dΦ u)`（`E` 里的向量相等）。 -/
 theorem window_transport_mfderiv_SG
     (Φ : ℝ → ℝ → (T.history N).backwardSurvivorDomain Fs Ls hFL →
       (T.history N).backwardSurvivorDomain Fs Ls hFL)
@@ -166,7 +149,6 @@ theorem window_transport_mfderiv_SG
   have h3 := congrArg (fun L => L u) (h1.symm.trans h2)
   exact h3
 
-/-- `P_{s→t}` 下的二次型：`g_t(dP (dι_s u)) = G(t)(dΦ_{s,t} u)`（`windowQuad` 的形式）。 -/
 theorem window_transport_quad_SG
     (Φ : ℝ → ℝ → (T.history N).backwardSurvivorDomain Fs Ls hFL →
       (T.history N).backwardSurvivorDomain Fs Ls hFL)
@@ -189,7 +171,6 @@ theorem window_transport_quad_SG
   exact inner_congr_point_SG (postMetric T t)
     (windowTransport_apply_SG T N Fs Ls hFL J hJh hst Φ s t hs ht w₀ x) _
 
-/-- 每个切向量都是 `dι_s u`（`ι_s` 是 local diffeo）。 -/
 theorem window_mfderiv_surj_SG (s : ℝ) (hs : s ∈ J)
     (x : (T.history N).backwardSurvivorDomain Fs Ls hFL)
     (w : TangentSpace (𝓡 3) (windowEmbed_SG T N Fs Ls hFL J hJh hst s hs x)) :
@@ -199,8 +180,6 @@ theorem window_mfderiv_surj_SG (s : ℝ) (hs : s ∈ J)
   let e := hl.mfderivToContinuousLinearEquiv (by decide) x
   exact ⟨e.symm w, e.apply_symm_apply w⟩
 
-/-- **hmetric（左）**：`s ↑ τ₀` 时，`P := P_{s→τ₀}` 在 `ι_s '' KD`（`KD ⊆ D` 紧）上
-`g_{τ₀}(dP w, dP w) ≤ e^ε g_s(w, w)`，`η` 对 `KD`、`ε` 一致（与 `w₀`、`s` 无关）。 -/
 theorem window_tpw_metric_left_SG {τ₀ : ℝ} (hτ0 : 0 < τ₀) (hτ : τ₀ ∈ J) (hJo : IsOpen J)
     (Φ : ℝ → ℝ → (T.history N).backwardSurvivorDomain Fs Ls hFL →
       (T.history N).backwardSurvivorDomain Fs Ls hFL)
@@ -225,8 +204,6 @@ theorem window_tpw_metric_left_SG {τ₀ : ℝ} (hτ0 : 0 < τ₀) (hτ : τ₀ 
   rw [window_transport_quad_SG T N Fs Ls hFL J hJh hst Φ hsm s τ₀ hs hτ w₀ x u]
   exact h s hs hlt hd x hx u
 
-/-- **hmetric（右）**：`t ↓ τ₀` 时，`P := P_{τ₀→t}` 在 `ι_{τ₀} '' KD` 上
-`g_t(dP w, dP w) ≤ e^ε g_{τ₀}(w, w)`。 -/
 theorem window_tpw_metric_right_SG {τ₀ : ℝ} (hτ : τ₀ ∈ J)
     (Φ : ℝ → ℝ → (T.history N).backwardSurvivorDomain Fs Ls hFL →
       (T.history N).backwardSurvivorDomain Fs Ls hFL)
@@ -250,4 +227,4 @@ theorem window_tpw_metric_right_SG {τ₀ : ℝ} (hτ : τ₀ ∈ J)
   rw [window_transport_quad_SG T N Fs Ls hFL J hJh hst Φ hsm τ₀ t hτ ht w₀ x u]
   exact h t ht hle hd x hx u
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

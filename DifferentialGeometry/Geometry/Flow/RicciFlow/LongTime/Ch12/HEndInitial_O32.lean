@@ -9,33 +9,23 @@ open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology Set
-open Manifold GC.LongTime DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.RicciFlow.Surgery.Topology Set
+open Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff ENNReal
 
 universe u
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-/-! CH12-O32 G1: `[FROZEN] CH12-O32 hEnd-initial`.  hEnd-S = hEnd v5 (`[FROZEN v5] CH12-O24`,
-binder of `hstep_of_window_v5_O24`) with the frequently-initial conjunct replaced by the
-S-indexed initial conjunct (lead decision): for all large `i`, S's own approximating map at
-slice `i` (the convergence map `Φ i`, transported to the post-surgery stage) is GOOD at
-accuracy `β (t_i)`.  Adapter: hEnd-S ⇒ hEnd v5. -/
-
-/-- S's approximating map at slice `i`: the `i`-th convergence map of
-`PointedSmoothConverges_S13 S H`, transported along `postStage_eq_sliceStage_CX4`. -/
-def sliceApprox_O32 {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+def sliceApprox_O32 {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     (S : LatePointSequence_S13 F) (H : FiniteVolumeHyperbolicModel.{u})
     (Φ : PointedRiemannianConvergenceMaps S.pointedSeq (modelPointed_S13 H) id) (i : ℕ) :
     H.Carrier → (postStage F.observation (S.slices i).time).Carrier :=
   fun x => cast (congrArg (fun Q : OrientedThreeStage.{u} => Q.Carrier)
     (postStage_eq_sliceStage_CX4 (S.slices i))).symm (Φ.partialDiffeomorph i x)
 
-/-- Adapter `[FROZEN] CH12-O32 hEnd-initial` ⇒ hEnd v5: the S-indexed initial conjunct gives
-the frequently-initial one because the slice times tend to infinity. -/
 theorem hEnd_v5_of_S_O32 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) (wstar a : ℝ)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) (wstar a : ℝ)
     (S : LatePointSequence_S13 F)
     (Φ : PointedRiemannianConvergenceMaps S.pointedSeq (modelPointed_S13 H) id)
     (hEndS : ∃ β : ℝ → ℝ, (∀ t, 0 < β t) ∧ Filter.Tendsto β Filter.atTop (nhds 0) ∧
@@ -149,4 +139,4 @@ theorem hEnd_v5_of_S_O32 {P : OrientedThreeStage.{u}} {g : P.Metric}
   exact ⟨(S.slices (max I N)).time, hN _ (le_max_right _ _), (S.slices (max I N)).positive,
     sliceApprox_O32 S H Φ (max I N), hI _ (le_max_left _ _)⟩
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

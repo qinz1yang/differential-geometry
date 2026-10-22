@@ -1,13 +1,12 @@
 import DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.Existence
+
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-
 
 noncomputable section
 
 open Set Function Filter Manifold Bundle
 open scoped Topology Manifold ContDiff
-
 
 namespace DifferentialGeometry
 namespace Geometry
@@ -25,12 +24,10 @@ open DifferentialGeometry.Geometry.Riemannian.AlongCurve
 open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
 open DifferentialGeometry.Geometry.Riemannian.Geodesic
 
-
 def parallelTransportVF (g : SmoothRiemannianMetric I M) (α : M) (γ : ℝ → M)
     (s : ℝ) (y : E) : E :=
   - chartChristoffelContraction (I := I) g α
       (deriv (chartCurve (I := I) α γ) s) y (chartCurve (I := I) α γ s)
-
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem parallelTransportVF_contDiffOn

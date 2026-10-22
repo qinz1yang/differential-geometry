@@ -1,34 +1,19 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BoundedCurvatureAtDistanceChainBuffers_P6Lm
 
-/-!
-# P6WIN-B G2：`ChainBuffers:18/84`、`CB:149/320`（`_P6Lm`）的时间窗形（`_P6WB`）
-
-P6CON G2b 窗口 spine 的 B 段（hgradient 链）：`hgradient` 只经 `TSB:27`（`…_on_time_window`，已是窗口形）
-求值 ⇒ 链 `CB:320 → CB:149 → CB:84 → CB:36 → TSB:27` 全部收窄为窗口形：
-* `CB:36 / CB:84`（ClosedSlab 层，起点 `a` 已占用，窗口起点记 `c`）：`U` 后加 `(c : ℝ) (hc : c < T)`，
-  `hgradient` 加 guard `c ≤ t →`；
-* `CB:149 / CB:320`（RetainedCoreHistory 层）：`U` 后加 `(a : ℝ) (ha : a < T)`，`hgradient` 加 guard
-  `a ≤ t →`。`htrace`（链球成员前提）、`hchainU`、`hlastU`、`hW`（终端时刻）与结论逐字。
-私有算术引理（`CB3_P6L` l.29–105 的 `_P6Lm` 副本）复制为 `_P6WB`。
-consumer：每层 `_P6L` / `_P6Lm`（全 slab 形）⇐ 窗口形取 `c = a = H.time (Fin.last _)`（或 slab 起点）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- **`_P6WB`（`CB:36` 窗口形）**：`hgradient` 只在窗口 `[c, T)` 内要（guard `c ≤ t`，窗口起点
-`c < T` 在 `U` 之后给出）。叶子换 `TSB:27` 窗口形 `…_on_time_window_P6L`。其余前提、结论、证明体逐字。 -/
 theorem OrientedThreeStage.ClosedSlab.scalar_le_six_mul_on_ball_of_gradient_bound_window_P6WB
     {P : OrientedThreeStage.{u}} {a T : ℝ} (A : P.ClosedSlab a T)
     (C : ℝ≥0) {q Mb : ℝ} (hMb : 0 < Mb) (hqMb : q ≤ Mb) (U : Set P.Carrier)
@@ -61,8 +46,6 @@ theorem OrientedThreeStage.ClosedSlab.scalar_le_six_mul_on_ball_of_gradient_boun
       exact hz.le)
   rwa [hL] at h
 
-/-- **`_P6WB`（`CB:84` 静态前提版窗口形）**：`hgradient` 只在窗口 `[c, T)` 内要（guard `c ≤ t`，窗口起点
-`c < T` 在 `U` 之后给出）。移动球前提换成终端时刻静态球 `B_T(p, 4·rad) ⊆ U`。其余前提、结论、证明体逐字。 -/
 theorem OrientedThreeStage.ClosedSlab.scalar_le_six_mul_on_ball_of_gradient_bound_static_window_P6WB
     {P : OrientedThreeStage.{u}} {a T : ℝ} (A : P.ClosedSlab a T)
     (C : ℝ≥0) {q Mb : ℝ} (hMb : 0 < Mb) (hqMb : q ≤ Mb) (U : Set P.Carrier)
@@ -82,13 +65,11 @@ theorem OrientedThreeStage.ClosedSlab.scalar_le_six_mul_on_ball_of_gradient_boun
     (A.eventually_moving_ball_subset_of_terminal_ball_P6L U p
       (by have := localPropagationRadius_pos C.coe_nonneg; positivity) hUT) hp
 
-/-- `_P6WB` 私有副本：原 private `two_mul_lt_of_mul_sub_one_lt`（ChainBuffers），逐字。 -/
 private theorem two_mul_lt_of_mul_sub_one_lt_P6WB {Q L R : ℝ} (hQ : 0 < Q) (hL : 3 ≤ L)
     (h : Q * (L - 1) < R) : 2 * Q < R := by
   have : 2 * Q ≤ Q * (L - 1) := by nlinarith
   linarith
 
-/-- `_P6WB` 私有副本：原 private `max_le_secondLevel_mul`（ChainBuffers），逐字。 -/
 private theorem max_le_secondLevel_mul_P6WB {K C2 Kc L Q Rn K₃ : ℝ} (hK₃6 : 6 * (K + 1) ≤ K₃)
     (hK₃C : 2 * C2 ≤ K₃) (hK₃K : Kc ≤ K₃) (hK₃1 : 1 ≤ K₃) (hK : 1 ≤ K) (hQ : 1 ≤ Q)
     (hL : 3 ≤ L) (hRn : Rn < Q * (L + 1)) (hC2 : 1 ≤ C2) :
@@ -120,7 +101,6 @@ private theorem max_le_secondLevel_mul_P6WB {K C2 Kc L Q Rn K₃ : ℝ} (hK₃6 
       _ ≤ K₃ * (L * Q) := le_mul_of_one_le_left hLQ0 hK₃1
       _ = K₃ * L * Q := by ring
 
-/-- `_P6WB` 私有副本：原 private `mul_div_le_three_halves`（ChainBuffers），逐字。 -/
 private theorem mul_div_le_three_halves_P6WB {M θ₂ Rn K₃ L Q : ℝ} (hM : M ≤ K₃ * L * Q)
     (hθ : 0 ≤ θ₂) (hRn : Q * (L - 1) < Rn) (hL : 3 ≤ L) (hQ : 0 < Q) (hK : 0 ≤ K₃) :
     M * (θ₂ / Rn) ≤ 3 / 2 * K₃ * θ₂ := by
@@ -137,7 +117,6 @@ private theorem mul_div_le_three_halves_P6WB {M θ₂ Rn K₃ L Q : ℝ} (hM : M
     _ ≤ K₃ * θ₂ * (3 / 2 * Rn) := h3
     _ = 3 / 2 * K₃ * θ₂ * Rn := by ring
 
-/-- `_P6WB` 私有副本：原 private `ctime_mul_le_half`（ChainBuffers），逐字。 -/
 private theorem ctime_mul_le_half_P6WB {C M τ K₃ θ₂ : ℝ} (hC : 0 ≤ C) (hτ : M * τ ≤ 3 / 2 * K₃ * θ₂)
     (hθ₂ : θ₂ ≤ 1 / (3 * (C + 1) * K₃)) (hK : 1 ≤ K₃) (hθ0 : 0 ≤ θ₂) :
     C * M * τ ≤ 1 / 2 := by
@@ -150,7 +129,6 @@ private theorem ctime_mul_le_half_P6WB {C M τ K₃ θ₂ : ℝ} (hC : 0 ≤ C) 
     nlinarith
   linarith
 
-/-- `_P6WB` 私有副本：原 private `four_mul_le_of_depth`（ChainBuffers），逐字。 -/
 private theorem four_mul_le_of_depth_P6WB {M τ K₃ θ₂ θ : ℝ} (hτ : M * τ ≤ 3 / 2 * K₃ * θ₂)
     (hθ₂ : θ₂ ≤ θ / (6 * K₃)) (hK : 1 ≤ K₃) : 4 * M * τ ≤ θ := by
   have hpos : 0 < 6 * K₃ := by linarith
@@ -159,8 +137,6 @@ private theorem four_mul_le_of_depth_P6WB {M τ K₃ θ₂ θ : ℝ} (hτ : M * 
   rw [this]
   linarith
 
-/-- **`_P6WB`（`CB:149_P6Lm` 窗口形）**：`hgradient` 只在窗口 `[a, T)` 内要（guard `a ≤ t`，窗口起点
-`a < T` 在 `U` 之后给出）。叶子换 `CB:84` 窗口形。其余前提、结论、证明体逐字。 -/
 theorem RetainedCoreHistory.exists_trace_first_of_chain_trace_on_witness_ball_window_P6WB
     (H : RetainedCoreHistory.{u}) {T : ℝ}
     (A : (H.stage (Fin.last H.eventCount)).ClosedSlab (H.time (Fin.last H.eventCount)) T)
@@ -267,8 +243,6 @@ theorem RetainedCoreHistory.exists_trace_first_of_chain_trace_on_witness_ball_wi
       exact hz)
   exact ⟨first, hfirst, fun z hz => hS z hz⟩
 
-/-- **`_P6WB`（`CB:320_P6Lm` 窗口形）**：`hgradient` 只在窗口 `[a, T)` 内要（guard `a ≤ t`，窗口起点
-`a < T` 在 `U` 之后给出）。调 `CB:149` 窗口形。其余前提、结论、证明体逐字。 -/
 theorem RetainedCoreHistory.exists_trace_first_on_witness_ball_of_ray_chain_window_P6WB
     (H : RetainedCoreHistory.{u}) {T : ℝ}
     (A : (H.stage (Fin.last H.eventCount)).ClosedSlab (H.time (Fin.last H.eventCount)) T)
@@ -427,42 +401,10 @@ theorem RetainedCoreHistory.exists_trace_first_on_witness_ball_of_ray_chain_wind
       field_simp
     linarith
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open Set
 
-/-- consumer：`CB:36_P6L`（全 slab `hgradient`）⇐ 窗口形（`c = a`）。 -/
-example :
-    type_of%
-      @OrientedThreeStage.ClosedSlab.scalar_le_six_mul_on_ball_of_gradient_bound_P6L.{0} :=
-    by
-  intro P a T A C q Mb hMb hqMb U hgradient
-  exact A.scalar_le_six_mul_on_ball_of_gradient_bound_window_P6WB C hMb hqMb U a A.lt
-    (fun y hy t ht _ => hgradient y hy t ht)
-
-/-- consumer：`CB:84_P6L`（静态前提版）⇐ 窗口形（`c = a`）。 -/
-example :
-    type_of%
-      @OrientedThreeStage.ClosedSlab.scalar_le_six_mul_on_ball_of_gradient_bound_static_P6L.{0}
-    := by
-  intro P a T A C q Mb hMb hqMb U hgradient
-  exact A.scalar_le_six_mul_on_ball_of_gradient_bound_static_window_P6WB C hMb hqMb U a A.lt
-    (fun y hy t ht _ => hgradient y hy t ht)
-
-/-- consumer：`CB:149_P6Lm`（全 slab `hgradient`）⇐ 窗口形（`a = H.time (Fin.last _)`）。 -/
-example : type_of% @RetainedCoreHistory.exists_trace_first_of_chain_trace_on_witness_ball_P6Lm.{0}
-    := by
-  intro H T A x Kc lam θ D Ctime Cgrad Phi U htrace q hgradient
-  exact H.exists_trace_first_of_chain_trace_on_witness_ball_window_P6WB A x U
-    (H.time (Fin.last H.eventCount)) A.lt htrace (fun y hy t ht _ => hgradient y hy t ht)
-
-/-- consumer：`CB:320_P6Lm`（全 slab `hgradient`）⇐ 窗口形（`a = H.time (Fin.last _)`）。 -/
-example : type_of% @RetainedCoreHistory.exists_trace_first_on_witness_ball_of_ray_chain_P6Lm.{0}
-    := by
-  intro H T A x hQ Kc lam θ D Ctime Cgrad Phi hPhi hlam hθ U htrace q hqQ hgradient
-  exact H.exists_trace_first_on_witness_ball_of_ray_chain_window_P6WB A x hQ hPhi hlam hθ U
-    (H.time (Fin.last H.eventCount)) A.lt htrace hqQ (fun y hy t ht _ => hgradient y hy t ht)
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

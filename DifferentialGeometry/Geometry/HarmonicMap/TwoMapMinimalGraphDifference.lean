@@ -461,10 +461,6 @@ private theorem graph_jet_linearization_on
   have hzero₂ : R y (J₂ y) = 0 := hEq₂ y hyS
   linarith
 
-/-- Smooth graph-jet coefficients on an ambient neighborhood linearize the
-height difference wherever both original graph equations hold. The equation
-may hold only on a specified subset: its validity is not extended across the
-boundary merely because the two heights extend smoothly. -/
 theorem graph_height_difference_on_subset
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] {M : Type*} [TopologicalSpace M]
@@ -561,11 +557,6 @@ theorem graph_height_difference_on_subset
   · intro y hy
     exact Analysis.planarConductivity_posDef (hHp y hy).diag_pos (hdet y hy)
 
-/-- The actual heights of two distinct original harmonic conformal maps satisfy
-one full linear elliptic equation on their common genuine source side. Smooth
-extensions of the heights supply smooth coefficients and positive principal
-part on the ambient graph neighborhood. Both original source sections, metric,
-projection and normal remain fixed; no equation is asserted on the other side. -/
 theorem two_original_maps_graph_height_difference_on
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] {M : Type*} [TopologicalSpace M]

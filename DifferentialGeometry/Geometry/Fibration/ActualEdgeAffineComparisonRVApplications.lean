@@ -1,19 +1,12 @@
 import DifferentialGeometry.Geometry.Fibration.ActualEdgeAffineComparisonRV
 
-/-!
-# Consumers of EGP04's row on the final family with LFR19's slim value tolerance
-
-* `egp04_slim_at_centre`: on the thresholds of `egp04_row`, (EC) for a slim chart meeting `D_i`
-  at the reference centre itself, where the translation is `c_j = s_j u_j(p_i)`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Metric
 open scoped Manifold ContDiff
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -22,8 +15,6 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-/-- **Consumer of `egp04_row`**: (EC) for a slim chart meeting `D_i`, at the reference centre
-`p_i ∈ D_i`. -/
 theorem egp04_slim_at_centre {Δ β₂ θ : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂)
     (hβ₂1 : β₂ < 1 / 1000000) (hθ : 0 < θ) (hθ1 : θ < 1) :
     ∃ Lc η₀ : ℝ, 0 < Lc ∧ 0 < η₀ ∧

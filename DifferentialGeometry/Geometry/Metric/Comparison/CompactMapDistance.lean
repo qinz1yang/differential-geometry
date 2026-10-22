@@ -32,7 +32,6 @@ private theorem le_of_tendsto_of_eventually_le_mul
   have hev : ∀ᶠ L : ℝ in 𝓝[>] 1, 1 < L := self_mem_nhdsWithin
   exact ge_of_tendsto hlim (hev.mono fun L h => hL L h)
 
-
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {N : Type*} [TopologicalSpace N] [ChartedSpace H N]
@@ -281,7 +280,6 @@ theorem tendsto_dist_of_compact_map_distance_convergence
         linarith
       filter_upwards [hbound C hC] with n hn
       exact hn.trans_lt hCb
-
 
 end CompactDistanceLimit
 

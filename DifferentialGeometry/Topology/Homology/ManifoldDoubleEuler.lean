@@ -20,10 +20,6 @@ theorem finiteHomologyType_and_eulerChar_intrinsicDouble
     finiteHomologyType K (TopCat.of (Double ((𝓡∂ (n + 1)).boundary M))) ∧
       eulerChar K (TopCat.of (Double ((𝓡∂ (n + 1)).boundary M))) =
         2 * eulerChar K (TopCat.of M) - eulerChar K (TopCat.of ((𝓡∂ (n + 1)).boundary M)) := by
-  -- The conclusion is a large expression and every existential elimination below
-  -- repeats it in the eliminator motive. Naming it once and destructuring only the
-  -- binders that are used keeps those motives and the resulting term small; what is
-  -- proved is unchanged.
   let B := (𝓡∂ (n + 1)).boundary M
   let goal : Prop :=
     finiteHomologyType K (TopCat.of (Double B)) ∧

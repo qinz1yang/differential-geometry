@@ -1,31 +1,17 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySphereRecCertFields2
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyL1WSideRimProduct
 
-/-!
-# FC42 sphere recursion, packet S4 (group G5, second module): corners, rim charts, protection
-
-Lane ASM-SPH2b (review 40 §2.4 "third layer"). On the component `i` of the capped carrier:
-
-* the corners of the handle rims `ccHandleCorner` (the corners of the component circle region are
-  the corners centred in the component base, `CircleRegion.CornerIn`), with `handleCorner_bijective`
-  and `arcBase_end`;
-* the rim charts `ccRimChart` (the lifted rim charts restricted to the piece) and their fields;
-* the protection fields (ports, seams, rim charts, circle region, handles);
-* the rim-product clause: `D.RimProduct → ` the clause for the inherited rims and handles
-  (`cc_rimProduct`: the same profiles, moved by the transport).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 local instance diskChartsF3_ASMSPH2b : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
@@ -38,8 +24,6 @@ namespace DecompositionCertificate
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} {D : DecompositionCertificate W E}
   {c : Fin D.sphereSeamCount} {X : SphereCutCapped W (D.sphereSeam c) E} {DQ : X.Q.Components}
   {i : Fin DQ.count}
-
-/-! ## Rim charts and corners in the certificate -/
 
 theorem rimTarget_subset_compl (h : Fin D.handleCount) (b : Bool) :
     (D.rimChart h b).target ⊆ (D.sphereSeam c).zeroSphereᶜ :=
@@ -60,7 +44,6 @@ theorem rimCenter_mem_source (h : Fin D.handleCount) (b : Bool) (θ : Circle) :
     (θ, ((0 : ℝ), (0 : ℝ))) ∈ (D.rimChart h b).source :=
   (D.rim_source h b).mpr (by simp [rimBox])
 
-/-- The centre of the rim chart: a point of the handle rim over the corner centre. -/
 theorem exists_rimCenter (h : Fin D.handleCount) (b : Bool) :
     ∃ y : D.circ.domain, D.circ.proj y = D.circ.cornerChart (D.handleCorner h b) (0, 0) ∧
       y.val ∈ (D.rimChart h b).target ∧ y.val ∈ range (D.handle h).map := by
@@ -76,7 +59,6 @@ theorem cornerChart_mem_seamAvoiding (k : Fin D.circ.cornerCount) {v : ℝ × �
     D.circ.cornerChart k v ∈ D.seamAvoidingBase c :=
   D.cornerChart_target_subset_seamAvoidingBase c k (D.circ.cornerChart_mem_target k hv)
 
-/-- The rim chart target of a handle of the component lies (transported) in the piece. -/
 theorem transport_rimTarget_subset {h : Fin D.handleCount} (hh : D.ccH c X DQ i h) (b : Bool) :
     X.transport '' (D.rimChart h b).target ⊆ DQ.piece i := by
   obtain ⟨y, -, hyT, p, hp⟩ := exists_rimCenter h b
@@ -90,7 +72,6 @@ theorem liftCirc_cornerChart_val (k : Fin D.circ.cornerCount) {v : ℝ × ℝ} (
   D.circ.restrictBase_cornerChart_val (D.cornerBase_subset_seamAvoidingBase c)
     (D.rounded_subset_seamAvoidingBase c) (D.cornerChart_target_subset_seamAvoidingBase c) k hv
 
-/-- The corner centre of a handle of the component lies in the component base. -/
 theorem center_mem_compBase {h : Fin D.handleCount} (hh : D.ccH c X DQ i h) (b : Bool) :
     (D.liftCircleRegion c X).cornerChart (D.handleCorner h b) (0, 0) ∈
       (D.liftCircleRegion c X).compBase DQ i := by
@@ -105,7 +86,6 @@ theorem center_mem_compBase {h : Fin D.handleCount} (hh : D.ccH c X DQ i h) (b :
     (x := ⟨_, transport_rimTarget_subset hh b ⟨_, hyT, rfl⟩⟩) hb rfl
   exact hb'
 
-/-- A handle whose corner centre lies in the component base is a handle of the component. -/
 theorem ccH_of_center_mem {h : Fin D.handleCount} {b : Bool}
     (hc : (D.liftCircleRegion c X).cornerChart (D.handleCorner h b) (0, 0) ∈
       (D.liftCircleRegion c X).compBase DQ i) : D.ccH c X DQ i h := by
@@ -132,7 +112,6 @@ theorem ccCirc_cornerChart_val (k : Fin (D.ccCirc c X DQ i).cornerCount) {v : �
 
 variable (D c X DQ i)
 
-/-- **The rim corners of the handles of the component.** -/
 def ccHandleCorner (h : Fin (Nat.card {h // D.ccH c X DQ i h})) (b : Bool) :
     Fin (D.ccCirc c X DQ i).cornerCount :=
   ((D.liftCircleRegion c X).cornerInEquiv ((D.liftCircleRegion c X).compBase DQ i)).symm
@@ -143,7 +122,6 @@ theorem cornerInEquiv_ccHandleCorner (h : Fin (Nat.card {h // D.ccH c X DQ i h})
       (D.ccHandleCorner c X DQ i h b)).1 = D.handleCorner (ccEquiv _ h).1 b := by
   rw [ccHandleCorner, Equiv.apply_symm_apply]
 
-/-- **Field `handleCorner_bijective`.** -/
 theorem cc_handleCorner_bijective :
     Bijective fun hb : Fin (Nat.card {h // D.ccH c X DQ i h}) × Bool =>
       D.ccHandleCorner c X DQ i hb.1 hb.2 := by
@@ -169,7 +147,6 @@ theorem cc_handleCorner_bijective :
     rw [cornerInEquiv_ccHandleCorner, Equiv.apply_symm_apply]
     exact hk
 
-/-- **Field `arcBase_end`.** -/
 theorem cc_arcBase_end (j : Fin (Nat.card {j // D.ccA c X DQ i j})) (e : Bool) :
     D.ccArcBase c X DQ i j (iccEnd e) = (D.ccCirc c X DQ i).cornerChart
       (D.ccHandleCorner c X DQ i (D.ccArcEnd c X DQ i j e).1 (D.ccArcEnd c X DQ i j e).2) (0, 0) := by
@@ -178,16 +155,13 @@ theorem cc_arcBase_end (j : Fin (Nat.card {j // D.ccA c X DQ i j})) (e : Bool) :
     ccEquiv_ccArcEnd_fst, D.arcBase_end]
   rfl
 
-/-! ## Rim charts -/
-
 theorem liftRimChart_target (h : Fin D.handleCount) (b : Bool) :
     (D.liftRimChart c X h b).target = X.transport '' (D.rimChart h b).target :=
   X.liftPartialDiffeomorph_target _ (rimTarget_subset_compl h b)
 
-/-- **The rim charts of the component.** -/
 def ccRimChart (h : Fin (Nat.card {h // D.ccH c X DQ i h})) (b : Bool) :
-    PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ × ℝ)) (GC.Topology.componentCarrier X.Q DQ i).model
-      (Circle × (ℝ × ℝ)) (GC.Topology.componentCarrier X.Q DQ i).Carrier ∞ :=
+    PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ × ℝ)) (DifferentialGeometry.Topology.componentCarrier X.Q DQ i).model
+      (Circle × (ℝ × ℝ)) (DifferentialGeometry.Topology.componentCarrier X.Q DQ i).Carrier ∞ :=
   (codRestrictOpens (J := X.Q.model) (D.liftRimChart c X (ccEquiv _ h).1 b) (DQ.piece i)
     (nonempty_piece DQ i) :
     PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ × ℝ)) X.Q.model (Circle × (ℝ × ℝ)) (DQ.piece i) ∞)
@@ -216,13 +190,11 @@ theorem ccRimChart_target (h : Fin (Nat.card {h // D.ccH c X DQ i h})) (b : Bool
 
 variable (D c X DQ i)
 
-/-- **Field `rim_source`.** -/
 theorem cc_rim_source (h : Fin (Nat.card {h // D.ccH c X DQ i h})) (b : Bool)
     {p : Circle × (ℝ × ℝ)} : p ∈ (D.ccRimChart c X DQ i h b).source ↔ p.2 ∈ rimBox 2 := by
   rw [ccRimChart_source]
   exact D.rim_source _ b
 
-/-- **Field `rim_proj`.** -/
 theorem cc_rim_proj (h : Fin (Nat.card {h // D.ccH c X DQ i h})) (b : Bool)
     (p : Circle × (ℝ × ℝ)) (hp : p ∈ (D.ccRimChart c X DQ i h b).source) :
     ∃ hx : D.ccRimChart c X DQ i h b p ∈ (D.ccCirc c X DQ i).domain,
@@ -242,7 +214,7 @@ theorem cc_rim_proj (h : Fin (Nat.card {h // D.ccH c X DQ i h})) (b : Bool)
 variable {D c X DQ i} in
 theorem mem_image_ccVertex_iff (hcap : ∀ b, X.spherePiece DQ (Fin.cast X.h2.symm (sideCopy b)) = i →
       D.SideSphereInterval c b) {k : Fin (Nat.card {k // D.ccV c X DQ i k})} {y : W.Carrier}
-    (hyS : y ∉ (D.sphereSeam c).zeroSphere) {x : (GC.Topology.componentCarrier X.Q DQ i).Carrier}
+    (hyS : y ∉ (D.sphereSeam c).zeroSphere) {x : (DifferentialGeometry.Topology.componentCarrier X.Q DQ i).Carrier}
     (hx : x.val = X.transport y) :
     x ∈ (D.ccVertex c X DQ i hcap k).image ↔ y ∈ (D.vertex (ccEquiv _ k).1).image := by
   rw [image_ccVertex]
@@ -263,10 +235,8 @@ theorem mem_image_ccVertex_iff (hcap : ∀ b, X.spherePiece DQ (Fin.cast X.h2.sy
 
 end DecompositionCertificate
 
-/-! ## Rim chart fields, protection, rim product -/
-
 theorem image_eq_preimage_val_on {Q : CompactCarrier.{u}} {DQ : Q.Components} {i : Fin DQ.count}
-    {α : Type*} {g : α → (GC.Topology.componentCarrier Q DQ i).Carrier} {g₀ : α → Q.Carrier}
+    {α : Type*} {g : α → (DifferentialGeometry.Topology.componentCarrier Q DQ i).Carrier} {g₀ : α → Q.Carrier}
     {A : Set α} (h : ∀ a ∈ A, (g a).val = g₀ a) : g '' A = Subtype.val ⁻¹' (g₀ '' A) := by
   ext x
   constructor
@@ -286,7 +256,6 @@ theorem ccEquiv_ccHandleEnd (h : Fin (Nat.card {h // D.ccH c X DQ i h})) (b : Bo
     (ccEquiv _ (D.ccHandleEnd c X DQ i h b)).1 = D.handleEnd (ccEquiv _ h).1 b := by
   rw [ccHandleEnd, Equiv.apply_symm_apply]
 
-/-- **Field `rim_vertex`.** -/
 theorem cc_rim_vertex (h : Fin (Nat.card {h // D.ccH c X DQ i h})) (b : Bool)
     {p : Circle × (ℝ × ℝ)} (hp : p ∈ (D.ccRimChart c X DQ i h b).source) :
     (D.ccRimChart c X DQ i h b p ∈ (D.ccVertex c X DQ i hcap (D.ccHandleEnd c X DQ i h b)).image ↔
@@ -296,7 +265,6 @@ theorem cc_rim_vertex (h : Fin (Nat.card {h // D.ccH c X DQ i h})) (b : Bool)
     (ccRimChart_val h b hp), ccEquiv_ccHandleEnd]
   exact D.rim_vertex _ b hp
 
-/-- **Field `rim_handle`.** -/
 theorem cc_rim_handle (h : Fin (Nat.card {h // D.ccH c X DQ i h})) (b : Bool)
     {p : Circle × (ℝ × ℝ)} (hp : p ∈ (D.ccRimChart c X DQ i h b).source) :
     (D.ccRimChart c X DQ i h b p ∈ range (D.ccHandle c X DQ i h).map ↔ (0 ≤ p.2.2 ∧ p.2.1 ≤ 0)) := by
@@ -307,7 +275,6 @@ theorem cc_rim_handle (h : Fin (Nat.card {h // D.ccH c X DQ i h})) (b : Bool)
     (rimTarget_subset_compl _ b ((D.rimChart _ b).map_source hp))]
   exact D.rim_handle _ b hp
 
-/-- **Field `rim_region`.** -/
 theorem cc_rim_region (h : Fin (Nat.card {h // D.ccH c X DQ i h})) (b : Bool)
     {p : Circle × (ℝ × ℝ)} (hp : p ∈ (D.ccRimChart c X DQ i h b).source) :
     (D.ccRimChart c X DQ i h b p ∈ (D.ccCirc c X DQ i).region ↔ (0 ≤ p.2.1 ∧ 0 ≤ p.2.2)) := by
@@ -318,7 +285,6 @@ theorem cc_rim_region (h : Fin (Nat.card {h // D.ccH c X DQ i h})) (b : Bool)
     (rimTarget_subset_compl _ b ((D.rimChart _ b).map_source hp))]
   exact D.rim_region _ b hp
 
-/-- **Field `rim_label`.** -/
 theorem cc_rim_label (h : Fin (Nat.card {h // D.ccH c X DQ i h})) (b : Bool) :
     D.ccRimChart c X DQ i h b '' {p | p.2 = (0, 0)} =
       (fun x : ClosedCell 2 => (D.ccHandle c X DQ i h).map (x, iccEnd b)) '' diskRim := by
@@ -332,7 +298,6 @@ theorem cc_rim_label (h : Fin (Nat.card {h // D.ccH c X DQ i h})) (b : Bool) :
   simp only [image_image] at h2
   rw [h2]
 
-/-- **Field `rim_disjoint`.** -/
 theorem cc_rim_disjoint (h : Fin (Nat.card {h // D.ccH c X DQ i h})) (b : Bool)
     (h' : Fin (Nat.card {h // D.ccH c X DQ i h})) (b' : Bool) (hne : (h, b) ≠ (h', b')) :
     Disjoint (D.ccRimChart c X DQ i h b).target (D.ccRimChart c X DQ i h' b').target := by
@@ -342,19 +307,16 @@ theorem cc_rim_disjoint (h : Fin (Nat.card {h // D.ccH c X DQ i h})) (b : Bool)
   obtain ⟨h1, h2⟩ := Prod.mk.inj he
   rw [(ccEquiv _).injective (Subtype.ext h1), h2]
 
-/-! ### Protection fields -/
-
 theorem externalTarget_trace_disjoint
     (a : Fin (Fintype.card (PortRestriction.ComponentPorts X.capping.retained DQ i)))
     {B : Set W.Carrier} (hB : B ⊆ (D.sphereSeam c).zeroSphereᶜ)
     (h : Disjoint (E.collar (Fin.cast X.hn (PortRestriction.componentPortEquiv
       X.capping.retained DQ i a).1)).target B) :
     Disjoint ((X.componentTori DQ i).collar a).target
-      (Subtype.val ⁻¹' (X.transport '' B) : Set (GC.Topology.componentCarrier X.Q DQ i).Carrier) := by
+      (Subtype.val ⁻¹' (X.transport '' B) : Set (DifferentialGeometry.Topology.componentCarrier X.Q DQ i).Carrier) := by
   rw [componentTori_target_eq]
   exact (X.disjoint_transport_image (X.externalTarget_subset_compl _) hB h).preimage _
 
-/-- **Field `external_region_disjoint`.** -/
 theorem cc_external_region_disjoint
     (a : Fin (Fintype.card (PortRestriction.ComponentPorts X.capping.retained DQ i))) :
     Disjoint ((X.componentTori DQ i).collar a).target (D.ccCirc c X DQ i).region := by
@@ -362,7 +324,6 @@ theorem cc_external_region_disjoint
   exact D.externalTarget_trace_disjoint c X DQ i a D.region_subset_compl
     (D.external_region_disjoint _)
 
-/-- **Field `external_handle_disjoint`.** -/
 theorem cc_external_handle_disjoint
     (a : Fin (Fintype.card (PortRestriction.ComponentPorts X.capping.retained DQ i)))
     (h : Fin (Nat.card {h // D.ccH c X DQ i h})) :
@@ -371,7 +332,6 @@ theorem cc_external_handle_disjoint
   exact D.externalTarget_trace_disjoint c X DQ i a (D.handle_subset_compl _)
     (D.external_handle_disjoint _ _)
 
-/-- **Field `external_edgeCircle_disjoint`.** -/
 theorem cc_external_edgeCircle_disjoint
     (a : Fin (Fintype.card (PortRestriction.ComponentPorts X.capping.retained DQ i)))
     (e : Fin (Nat.card {e // D.ccE c X DQ i e})) :
@@ -381,7 +341,6 @@ theorem cc_external_edgeCircle_disjoint
   exact D.externalTarget_trace_disjoint c X DQ i a (D.edgeCircle_subset_compl _)
     (D.external_edgeCircle_disjoint _ _)
 
-/-- **Field `external_torusSeam_disjoint`.** -/
 theorem cc_external_torusSeam_disjoint
     (a : Fin (Fintype.card (PortRestriction.ComponentPorts X.capping.retained DQ i)))
     (d : Fin (Nat.card {d // D.ccT c X DQ i d})) :
@@ -390,7 +349,6 @@ theorem cc_external_torusSeam_disjoint
   exact D.externalTarget_trace_disjoint c X DQ i a (D.torusTarget_subset_compl _)
     (D.external_torusSeam_disjoint _ _)
 
-/-- **Field `external_sphereSeam_disjoint`.** -/
 theorem cc_external_sphereSeam_disjoint
     (a : Fin (Fintype.card (PortRestriction.ComponentPorts X.capping.retained DQ i)))
     (d : Fin (Nat.card {c' // D.ccS c X DQ i c'})) :
@@ -399,7 +357,6 @@ theorem cc_external_sphereSeam_disjoint
   exact D.externalTarget_trace_disjoint c X DQ i a (D.sphereTarget_subset_compl (ccEquiv _ d).2.1)
     (D.external_sphereSeam_disjoint _ _)
 
-/-- **Field `rim_external_disjoint`.** -/
 theorem cc_rim_external_disjoint (h : Fin (Nat.card {h // D.ccH c X DQ i h})) (b : Bool)
     (a : Fin (Fintype.card (PortRestriction.ComponentPorts X.capping.retained DQ i))) :
     Disjoint (D.ccRimChart c X DQ i h b).target ((X.componentTori DQ i).collar a).target := by
@@ -407,7 +364,6 @@ theorem cc_rim_external_disjoint (h : Fin (Nat.card {h // D.ccH c X DQ i h})) (b
   exact (D.externalTarget_trace_disjoint c X DQ i a (rimTarget_subset_compl _ _)
     (D.rim_external_disjoint _ _ _).symm).symm
 
-/-- **Field `rim_torusSeam_disjoint`.** -/
 theorem cc_rim_torusSeam_disjoint (h : Fin (Nat.card {h // D.ccH c X DQ i h})) (b : Bool)
     (d : Fin (Nat.card {d // D.ccT c X DQ i d})) :
     Disjoint (D.ccRimChart c X DQ i h b).target (D.ccTorusSeam c X DQ i d).collar.target := by
@@ -415,7 +371,6 @@ theorem cc_rim_torusSeam_disjoint (h : Fin (Nat.card {h // D.ccH c X DQ i h})) (
   exact (X.disjoint_transport_image (rimTarget_subset_compl _ _) (D.torusTarget_subset_compl _)
     (D.rim_torusSeam_disjoint _ _ _)).preimage _
 
-/-- **Field `rim_sphereSeam_disjoint`.** -/
 theorem cc_rim_sphereSeam_disjoint (h : Fin (Nat.card {h // D.ccH c X DQ i h})) (b : Bool)
     (d : Fin (Nat.card {c' // D.ccS c X DQ i c'})) :
     Disjoint (D.ccRimChart c X DQ i h b).target (D.ccSphereSeam c X DQ i d).collar.target := by
@@ -423,14 +378,12 @@ theorem cc_rim_sphereSeam_disjoint (h : Fin (Nat.card {h // D.ccH c X DQ i h})) 
   exact (X.disjoint_transport_image (rimTarget_subset_compl _ _)
     (D.sphereTarget_subset_compl (ccEquiv _ d).2.1) (D.rim_sphereSeam_disjoint _ _ _)).preimage _
 
-/-- **Field `sphereSeam_region_disjoint`.** -/
 theorem cc_sphereSeam_region_disjoint (d : Fin (Nat.card {c' // D.ccS c X DQ i c'})) :
     Disjoint (D.ccSphereSeam c X DQ i d).collar.target (D.ccCirc c X DQ i).region := by
   rw [ccSphereSeam_target, region_ccCirc]
   exact (X.disjoint_transport_image (D.sphereTarget_subset_compl (ccEquiv _ d).2.1)
     D.region_subset_compl (D.sphereSeam_region_disjoint _)).preimage _
 
-/-- **Field `sphereSeam_handle_disjoint`.** -/
 theorem cc_sphereSeam_handle_disjoint (d : Fin (Nat.card {c' // D.ccS c X DQ i c'}))
     (h : Fin (Nat.card {h // D.ccH c X DQ i h})) :
     Disjoint (D.ccSphereSeam c X DQ i d).collar.target (range (D.ccHandle c X DQ i h).map) := by
@@ -438,9 +391,6 @@ theorem cc_sphereSeam_handle_disjoint (d : Fin (Nat.card {c' // D.ccS c X DQ i c
   exact (X.disjoint_transport_image (D.sphereTarget_subset_compl (ccEquiv _ d).2.1)
     (D.handle_subset_compl _) (D.sphereSeam_handle_disjoint _ _)).preimage _
 
-/-! ### The rim-product clause -/
-
-/-- **The rim-product clause is inherited**: the same collar profiles, moved by the transport. -/
 theorem cc_rimProduct (hR : D.RimProduct) (h : Fin (Nat.card {h // D.ccH c X DQ i h})) (b : Bool) :
     RimProductAt (D.ccRimChart c X DQ i h b) (D.ccHandle c X DQ i h) b := by
   obtain ⟨a, ha, ha', A, ρ, τ, hρ, hτ, hρ0, hτ0, hρd, hτd, heq⟩ := hR (ccEquiv _ h).1 b
@@ -458,24 +408,19 @@ theorem cc_rimProduct (hR : D.RimProduct) (h : Fin (Nat.card {h // D.ccH c X DQ 
 
 end DecompositionCertificate
 
-/-! ## Consumer (G5) -/
-
 namespace DecompositionCertificate
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} (D : DecompositionCertificate W E)
   (c : Fin D.sphereSeamCount) (X : SphereCutCapped W (D.sphereSeam c) E) (DQ : X.Q.Components)
   (i : Fin DQ.count)
 
-/-- **Consumer (G5).** The inherited handles of a capped component carry rim charts whose rim
-label is the handle rim, over corners of the component circle region labelled bijectively by the
-handle ends; the rim-product clause of `D` is inherited by these rims and handles. -/
 theorem exists_ccRims (hR : D.RimProduct) :
-    ∃ (mh : ℕ) (H : Fin mh → EdgeHandle (GC.Topology.componentCarrier X.Q DQ i))
-      (R : CircleRegion (GC.Topology.componentCarrier X.Q DQ i))
+    ∃ (mh : ℕ) (H : Fin mh → EdgeHandle (DifferentialGeometry.Topology.componentCarrier X.Q DQ i))
+      (R : CircleRegion (DifferentialGeometry.Topology.componentCarrier X.Q DQ i))
       (corner : Fin mh → Bool → Fin R.cornerCount)
       (χ : Fin mh → Bool → PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ × ℝ))
-        (GC.Topology.componentCarrier X.Q DQ i).model (Circle × (ℝ × ℝ))
-        (GC.Topology.componentCarrier X.Q DQ i).Carrier ∞),
+        (DifferentialGeometry.Topology.componentCarrier X.Q DQ i).model (Circle × (ℝ × ℝ))
+        (DifferentialGeometry.Topology.componentCarrier X.Q DQ i).Carrier ∞),
       Bijective (fun hb : Fin mh × Bool => corner hb.1 hb.2) ∧
       (∀ h b, RimProductAt (χ h b) (H h) b) ∧
       ∀ h b, χ h b '' {p | p.2 = (0, 0)} =
@@ -485,4 +430,4 @@ theorem exists_ccRims (hR : D.RimProduct) :
 
 end DecompositionCertificate
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

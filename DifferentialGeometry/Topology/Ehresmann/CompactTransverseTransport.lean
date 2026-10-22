@@ -1,18 +1,6 @@
 import DifferentialGeometry.Topology.Ehresmann.FiberType
 import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 
-/-!
-# Compact transverse transport of level sets (FC34, boundaryless level form)
-
-A smooth family `h τ : Y → F`, `τ ∈ [0,1]`, of maps that are submersions along the level `a`, whose whole
-trace `{(y, τ) : h τ y = a}` lies in one compact set `Q × [0,1]`, has diffeomorphic end levels
-`h 0 ⁻¹ a ≅ h 1 ⁻¹ a` (with their regular-level-set manifold structures).
-
-Proof: reparametrize time by `Real.smoothTransition`; the total level set `S ⊆ Y × ℝ` is a regular fibre,
-the time coordinate `S → ℝ` is a proper submersion, and the tree's Ehresmann theorem
-`nonempty_diffeomorph_regularFiber_of_mem_connectedComponent` identifies its fibres over `0` and `1`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -28,13 +16,11 @@ variable {E F H Y : Type*}
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace Y] [ChartedSpace H Y]
 
-/-- The time-`τ` slice of a smooth family is smooth. -/
 theorem contMDiff_familySlice {h : Y × ℝ → F}
     (hh : ContMDiff (I.prod 𝓘(ℝ)) 𝓘(ℝ, F) ∞ h) (τ : ℝ) :
     ContMDiff I 𝓘(ℝ, F) ∞ (fun y => h (y, τ)) :=
   hh.comp (contMDiff_id.prodMk contMDiff_const)
 
-/-- A map on `Y × ℝ` whose spatial slice has surjective differential has surjective differential. -/
 theorem surjective_mfderiv_of_surjective_slice {G : Y × ℝ → F}
     (hG : ContMDiff (I.prod 𝓘(ℝ)) 𝓘(ℝ, F) ∞ G) (x : Y × ℝ)
     (hslice : Surjective (mfderiv I 𝓘(ℝ, F) (fun z => G (z, x.2)) x.1)) :
@@ -54,8 +40,6 @@ theorem surjective_mfderiv_of_surjective_slice {G : Y × ℝ → F}
 
 variable [IsManifold I ∞ Y] [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] [I.Boundaryless]
 
-/-- On the regular level set of `G : Y × ℝ → F` whose spatial slices are submersions along the level,
-the time coordinate has surjective differential. -/
 theorem surjective_mfderiv_levelSet_time {G : Y × ℝ → F}
     (hG : ContMDiff (I.prod 𝓘(ℝ)) 𝓘(ℝ, F) ∞ G) (a : F)
     (hslice : ∀ x, G x = a → Surjective (mfderiv I 𝓘(ℝ, F) (fun z => G (z, x.2)) x.1)) :
@@ -80,7 +64,6 @@ theorem surjective_mfderiv_levelSet_time {G : Y × ℝ → F}
   let T : K →L[ℝ] E × ℝ :=
     mfderiv 𝓘(ℝ, K) (I.prod 𝓘(ℝ)) (Subtype.val : {x : Y × ℝ // G x = a} → Y × ℝ) s
   let D : E × ℝ →L[ℝ] F := mfderiv (I.prod 𝓘(ℝ)) 𝓘(ℝ, F) G x
-  -- the inclusion differential lands in the kernel of `D`
   have hDT : D.comp T = 0 := by
     have hc := mfderiv_comp s hGd hval
     have hconst : (G ∘ (Subtype.val : {x : Y × ℝ // G x = a} → Y × ℝ)) = fun _ => a :=
@@ -102,7 +85,6 @@ theorem surjective_mfderiv_levelSet_time {G : Y × ℝ → F}
     change Module.finrank ℝ K = _
     rw [Module.finrank_fin_fun]
     omega
-  -- a kernel vector with time component one
   let L : E →L[ℝ] E × ℝ := mfderiv I (I.prod 𝓘(ℝ)) (fun z : Y => (z, x.2)) x.1
   have hι : MDifferentiableAt I (I.prod 𝓘(ℝ)) (fun z : Y => (z, x.2)) x.1 :=
     ((contMDiff_id.prodMk contMDiff_const : ContMDiff I (I.prod 𝓘(ℝ)) ∞
@@ -152,9 +134,6 @@ theorem surjective_mfderiv_levelSet_time {G : Y × ℝ → F}
 
 variable [T2Space Y] [SigmaCompactSpace Y]
 
-/-- **FC34a.** Compact transverse transport of a level set: if the slices of a smooth family are submersions
-along the level `a` for every `τ ∈ [0,1]`, and the whole trace lies in one compact set, then the end level
-sets are diffeomorphic. -/
 theorem nonempty_diffeomorph_levelSet_of_compact_transport
     (h : Y × ℝ → F) (hh : ContMDiff (I.prod 𝓘(ℝ)) 𝓘(ℝ, F) ∞ h) (a : F)
     (hreg : ∀ τ ∈ Icc (0 : ℝ) 1, ∀ y, h (y, τ) = a →
@@ -213,7 +192,6 @@ theorem nonempty_diffeomorph_levelSet_of_compact_transport
       (Fin (Module.finrank ℝ (E × ℝ) - Module.finrank ℝ F) → ℝ) - Module.finrank ℝ ℝ) → ℝ) ∞
       {s : S // Φ s = w} := regularFiberIsManifold Φ w hΦ (fun s _ => hΦreg s)
   obtain ⟨d⟩ := hmid
-  -- identify a slice level set with the corresponding fibre of the time coordinate
   have hident : ∀ (c : ℝ) (hc : c ∈ Icc (0 : ℝ) 1), σ c = c →
       let _ := regularFiberChartedSpace (fun y => h (y, c)) a (contMDiff_familySlice hh c) (hreg c hc)
       Nonempty ({y : Y // h (y, c) = a} ≃ₘ⟮𝓘(ℝ, Fin (Module.finrank ℝ E - Module.finrank ℝ F) → ℝ),
@@ -268,8 +246,6 @@ theorem nonempty_diffeomorph_levelSet_of_compact_transport
   obtain ⟨e₁⟩ := hident 1 (right_mem_Icc.mpr zero_le_one) Real.smoothTransition.one
   exact ⟨(e₀.trans d).trans e₁.symm⟩
 
-/-- Consumer (closed carrier form, the ZSP02 level-surface instance): on a compact manifold, a smooth family
-whose slices are submersions along the level `a` has diffeomorphic end level sets. -/
 theorem nonempty_diffeomorph_levelSet_of_compactSpace [CompactSpace Y]
     (h : Y × ℝ → F) (hh : ContMDiff (I.prod 𝓘(ℝ)) 𝓘(ℝ, F) ∞ h) (a : F)
     (hreg : ∀ τ ∈ Icc (0 : ℝ) 1, ∀ y, h (y, τ) = a →

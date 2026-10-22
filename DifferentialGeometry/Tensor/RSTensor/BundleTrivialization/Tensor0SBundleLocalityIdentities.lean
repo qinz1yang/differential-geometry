@@ -7,7 +7,6 @@ import Mathlib.Geometry.Manifold.VectorBundle.Basic
 
 noncomputable section
 
-
 open Bundle Set IsManifold ContinuousLinearMap
 open scoped Manifold Topology Bundle ContDiff BigOperators
 

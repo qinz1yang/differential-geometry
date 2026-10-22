@@ -4,25 +4,18 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HliftBridgeV2_
 
 set_option autoImplicit false
 
-/-! # CH12-S72 G2: `hone_S4_S72` = `hone` ([FROZEN] CH12-O21 G0) minus the NEWESC conjunct, started from S's own maps
-
-`S` a late point sequence converging to `H` (`Φ` its pointed convergence maps), `hLTF04` and `hEndS`
-(= [FROZEN] CH12-O32 hEnd-initial, S-indexed initial approximation) as inline binders, exactly as in
-`hpi03_discrete_from_endS_O32`.  Conclusion = sheet S4 (`ckErr_S45`, `sourceSlice_CX5`), obtained by
-running S8 (escape-start form, started at the slice `i` of `S`, `i` large) and `singleModel_S72`.
-The NEWESC conjunct of O21 G0 is NOT provable from this (see state-CH12-S72 / DELIVERY G2 note). -/
 noncomputable section
 open Set Filter Topology DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Tensor.RSTensor
-open Manifold GC.LongTime DifferentialGeometry.CheegerGromovCompactness
+open Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff ENNReal
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 theorem hone_S4_S72 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (K : ℕ) (H : FiniteVolumeHyperbolicModel.{u}) (wstar a : ℝ)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ) (H : FiniteVolumeHyperbolicModel.{u}) (wstar a : ℝ)
     (S : LatePointSequence_S13 F)
     (Φ : PointedRiemannianConvergenceMaps S.pointedSeq (modelPointed_S13 H) id)
     (hLTF04 : ∀ (H' : FiniteVolumeHyperbolicModel.{u}) (R' ε' : ℝ) (k' : ℕ), 0 < R' → 0 < ε' →
@@ -166,4 +159,4 @@ theorem hone_S4_S72 {P : OrientedThreeStage.{u}} {g : P.Metric}
   exact singleModel_S72 F K H wstar a hTpos f E η ρ ν hη hηt hρm hρ hρpos hν hE hEb hE0 hsupp hispeed
     hEclose hend hacc J1 hlift0I hthick
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

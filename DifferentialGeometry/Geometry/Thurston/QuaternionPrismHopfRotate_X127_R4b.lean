@@ -7,12 +7,12 @@ set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Topology GC.Geometry
-open GC.Geometry.QuaternionPrismX127R3
-open GC.Geometry.QuaternionPrismAxisSignX127
-open GC.Geometry.QuaternionProjectiveX127
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry
+open DifferentialGeometry.Geometry.QuaternionPrismX127R3
+open DifferentialGeometry.Geometry.QuaternionPrismAxisSignX127
+open DifferentialGeometry.Geometry.QuaternionProjectiveX127
 
-namespace GC.Geometry.QuaternionPrismHopfRotateX127
+namespace DifferentialGeometry.Geometry.QuaternionPrismHopfRotateX127
 
 local notation "QH" => Quaternion ℝ
 local notation "UQ" => unitary (Quaternion ℝ)
@@ -42,4 +42,4 @@ theorem rotate_axis_X127 :
       axisI_X127]
   nlinarith [halfRoot_sq_X127]
 
-end GC.Geometry.QuaternionPrismHopfRotateX127
+end DifferentialGeometry.Geometry.QuaternionPrismHopfRotateX127

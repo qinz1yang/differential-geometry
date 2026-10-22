@@ -1,12 +1,13 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RegularMinimizerEndpointBarrier
+
 set_option autoImplicit false
 noncomputable section
 open Set Filter Manifold MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman
 open scoped Manifold ContDiff Topology NNReal BigOperators
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -51,9 +52,9 @@ theorem exists_uniform_static_cap_scale_lower_bound_of_recenterConstant_mul_delt
   have hlow := (le_div_iff₀ (R.neck b.val.1).scale_pos).mp hratio
   linarith only [hscale, hlow]
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 
@@ -518,4 +519,4 @@ theorem exists_uniform_regularCrossing_minimizer_of_regularizedCost_lt_of_recent
     herror hpc hδ hρp records hfixed hscalarInitial t hderiv p hball first hle v hv hvE hpast
     hscalar gamma hgamma hint hrecent hnode hsmall i hf hl (hcanonical i hf hl), hmin⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

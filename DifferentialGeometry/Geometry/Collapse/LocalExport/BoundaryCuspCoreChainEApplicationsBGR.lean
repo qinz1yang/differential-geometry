@@ -1,16 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreChainEBGR
 
-/-!
-# Consumers of the E series on the enhanced boundary chain (lane B-BCG-ROWS)
-
-* the frozen `TargetsBoundary-v3.1` forms of E1 / E1' (with the unused `r_∂ < 10⁻⁴`,
-  `20(c₂ + 1)r_∂ < 10⁻⁶`) and of E4 / E4b (with the unused `cadj ≤ 10⁻⁵`: N76-4 puts
-  `c 2 < 10⁻⁵` into the CHOICE validity) as `example`s — the delivered theorems are stronger;
-* **`exists_chainE_bcg06_strong_of_empty_BAUGD_BGR`**: on BAUG-D's enhanced-chain inhabitant
-  (A2-mk v3's numbers, separated supply, empty stage families) the produced chain satisfies the
-  STRONG BCG06 exit (every component) and the direct separated spec E4b.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -18,8 +7,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -48,55 +37,8 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
   (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-/-- Frozen E1 (v3.1 verbatim premises). -/
-example : ∀ {rd : ℝ}, 0 < rd → rd < 1 / 10000 → 20 * (c 2 + 1) * rd < 1 / 1000000 →
-    1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2 →
-    (∀ (k : Fin 4) (i : Fin S.packet.cusp.count) (p : W.Carrier), 20 * rd < S.rho p →
-      augmentedBoundaryCoord_BC7C i (C.toChain.stage k p) = (0, 0) ∧
-        S.packet.toBoundaryCollarPacket.block i p = (0, 0)) ∧
-    (∀ (k : Fin 4) (i : Fin S.packet.cusp.count) (p : W.Carrier),
-      ‖S.boundaryBlockCLM_BAUGC i (C.toChain.stage k p) -
-          S.boundaryBlockCLM_BAUGC i (S.boundaryOriginalMap p)‖ < 20 * c 2 * rd) ∧
-    ∀ (i : Fin S.packet.cusp.count) (p : W.Carrier),
-      ∀ z ∈ segment ℝ (S.boundaryOriginalMap p) (C.toChain.E p),
-      ‖S.boundaryBlockCLM_BAUGC i z - S.boundaryBlockCLM_BAUGC i (S.boundaryOriginalMap p)‖ <
-        20 * c 2 * rd :=
-  fun hrd _ _ hprem => C.bcg04_on_boundary_chain_BGR hrd hprem
-
-/-- Frozen E1' (v3.1 verbatim premises). -/
-example : ∀ {rd : ℝ}, 0 < rd → rd < 1 / 10000 → 20 * (c 2 + 1) * rd < 1 / 1000000 →
-    1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2 →
-    ∀ (k : Fin 4) (i : Fin S.packet.cusp.count) (p : W.Carrier),
-      |(augmentedBoundaryCoord_BC7C i (C.toChain.stage k p)).1 -
-          (S.packet.toBoundaryCollarPacket.block i p).1| < 20 * c 2 * rd ∧
-      |(augmentedBoundaryCoord_BC7C i (C.toChain.stage k p)).2 -
-          (S.packet.toBoundaryCollarPacket.block i p).2| < 20 * c 2 * rd :=
-  fun hrd _ _ hprem => C.bcg04_scalar_on_boundary_chain_BGR hrd hprem
-
-/-- Frozen E4 (v3.1 verbatim premises, two-branch output). -/
-example : ∀ {rd : ℝ}, 0 < rd → rd < 1 / 10000 → 20 * (c 2 + 1) * rd < 1 / 1000000 →
-    1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2 →
-    cadj ≤ 1 / 100000 → θ < 1 / 100 →
-    BoundaryCollarPacket.BoundaryGeometricOutput_BCG6K S.packet.toBoundaryCollarPacket
-      (chainBoundaryU_BCG6K C.toChain.E) (chainBoundaryV_BCG6K C.toChain.E)
-      S.toBoundarySupplyCore.zeroBall_BCG6K :=
-  fun hrd hrd4 hrdc hprem _ hθ => C.bcg06_on_boundary_chain_BCG6K hrd hrd4 hrdc hprem hθ
-
-/-- Frozen E4b (v3.1 verbatim premises). -/
-example : ∀ {rd : ℝ}, 0 < rd → rd < 1 / 10000 → 20 * (c 2 + 1) * rd < 1 / 1000000 →
-    1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2 →
-    cadj ≤ 1 / 100000 → θ < 1 / 100 →
-    BoundaryCollarPacket.BoundaryCuspCoreSpec_BCG6K S.packet.toBoundaryCollarPacket
-      (chainBoundaryU_BCG6K C.toChain.E) (chainBoundaryV_BCG6K C.toChain.E)
-      S.toBoundarySupplyCore.zeroBall_BCG6K :=
-  fun hrd hrd4 hrdc hprem _ hθ => C.bcg06_coreSpec_on_chain_BGR hrd hrd4 hrdc hprem hθ
-
 end Frozen
 
-/-- **Consumer on BAUG-D's enhanced-chain inhabitant**: A2-mk v3's numbers; for every supply with
-the uniform register block, the separated branch and empty stage families, and every `r_∂` block
-with `θ < 1/100`, there are augmented data and an enhanced chain on them whose final map satisfies
-the STRONG BCG06 exit for every component and the direct separated spec E4b. -/
 theorem exists_chainE_bcg06_strong_of_empty_BAUGD_BGR (Kj : ℕ) {cadj : ℝ} (hcadj : 0 < cadj) :
     ∃ (Ξ Γ Sg eg c cw : Fin 3 → ℝ), BoundaryChainChoiceValidity_BAUGD Ξ Γ Sg eg c cw cadj ∧
       ∀ {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}

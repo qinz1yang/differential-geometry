@@ -1,8 +1,6 @@
 import DifferentialGeometry.Geometry.Measure.Area.GeodesicStripArea
 import DifferentialGeometry.Topology.LoopSpace.CylinderLipschitz
 
-
-
 noncomputable section
 
 open Bundle Manifold Set DifferentialGeometry
@@ -14,8 +12,6 @@ namespace DifferentialGeometry.Geometry
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
   [CompactSpace M] [T3Space M]
-
-
 
 def geodesicAnnulus (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (γ₀ γ₁ : loopCircle → M) (p : ℝ × loopCircle) : M :=
@@ -60,8 +56,6 @@ theorem geodesicAnnulus_lipschitz_of_strip
   have hp := hs.comp Complex.equivRealProdCLM.symm.toContinuousLinearMap.lipschitzWith
   have hc := cylinder_lipschitz_of_lift (F := geodesicAnnulus g γ₀ γ₁) hp
   exact ⟨_, hc⟩
-
-
 
 def geodesicAnnulusArea (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (γ₀ γ₁ : loopCircle → M) : ℝ :=

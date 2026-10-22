@@ -1,24 +1,12 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.LensSolidTorus
 
-/-!
-# The seam of a twisted cover
-
-For a twisted cover `T : TwistedCover p e W`, the Clifford collar
-`(u, v, s) ↦ (u v'^e √((1 + s) / 2), v' √((1 - s) / 2))`, with `v'` any `p`-th root of `v`,
-descends to a partial diffeomorphism `T.seam` from `Torus × (-1, 1)` onto `{-1 < T.height < 1}`
-with `T.height (T.seam (t, s)) = s`. Its negative half is the half collar `T.collar` of the boundary
-of the solid torus `T.pieceSet`, and the boundary torus `T.torusPoint t = T.collar (t, 0)` has disc
-and circle coordinates `t` under `T.pieceDiffeo` (`T.pieceDiffeo_torusPoint`). The interior of the
-piece is connected.
--/
-
 set_option autoImplicit false
 noncomputable section
 open Set Function Metric Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 attribute [local instance] fact_finrank_euclideanSpace_four finrank_real_complex_fact'
 
@@ -56,7 +44,7 @@ theorem contMDiffAt_twistSeamInv (p : ℕ) (e : ℤ) {x : LensSphere} (h₁ : sp
     (h₂ : sphereSecond x ≠ 0) :
     ContMDiffAt (𝓡 3) signedCollarModel ∞ (twistSeamInv p e) x :=
   (((contMDiffAt_unitOf_sphereFirst h₁).mul
-    ((GC.Seifert.contMDiff_circle_zpow (-e)).contMDiffAt.comp x
+    ((DifferentialGeometry.Topology.ThreeManifold.Seifert.contMDiff_circle_zpow (-e)).contMDiffAt.comp x
       (contMDiffAt_unitOf_sphereSecond h₂))).prodMk
     ((contMDiff_pow p).contMDiffAt.comp x (contMDiffAt_unitOf_sphereSecond h₂))).prodMk
     contMDiff_cliffordHeight.contMDiffAt
@@ -68,7 +56,7 @@ theorem contMDiffAt_twistSeamPoint (e : ℤ) {y : Torus × ℝ} (hy : y ∈ sign
   have hg : ContMDiff (signedCollarModel.prod (𝓡 1)) signedCollarModel ∞
       (fun z : (Torus × ℝ) × Circle => ((z.1.1.1 * z.2 ^ e, z.2), z.1.2)) :=
     (((contMDiff_fst.comp (contMDiff_fst.comp contMDiff_fst)).mul
-      ((GC.Seifert.contMDiff_circle_zpow e).comp contMDiff_snd)).prodMk contMDiff_snd).prodMk
+      ((DifferentialGeometry.Topology.ThreeManifold.Seifert.contMDiff_circle_zpow e).comp contMDiff_snd)).prodMk contMDiff_snd).prodMk
       (contMDiff_snd.comp contMDiff_fst)
   have hmem : ((y.1.1 * v ^ e, v), y.2) ∈ cliffordSeam.{0}.source := hy
   exact (cliffordSeam.{0}.contMDiffOn.contMDiffAt
@@ -89,7 +77,7 @@ theorem sqrt_two_mul_seamFirst_zero' : (√2 : ℝ) * seamFirst 0 = 1 := by
   norm_num
 
 theorem halfPoint_congr {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (h : a = b) :
-    halfPoint a ha = halfPoint b hb := by
+    halfSpacePoint a ha = halfSpacePoint b hb := by
   subst h
   rfl
 
@@ -200,7 +188,7 @@ def collarMap (y : Torus × EuclideanHalfSpace 1) : T.pieceSet :=
     exact seamClamp_neg_nonpos y.2.2⟩
 
 def collarInv (w : T.pieceSet) : Torus × EuclideanHalfSpace 1 :=
-  ((T.seamInv w.val).1, halfPoint (-T.height w.val) (neg_nonneg.mpr w.2))
+  ((T.seamInv w.val).1, halfSpacePoint (-T.height w.val) (neg_nonneg.mpr w.2))
 
 theorem neg_halfCoord_mem {y : Torus × EuclideanHalfSpace 1} (hy : y ∈ halfCollarSource) :
     (y.1, -y.2.val 0) ∈ signedCollarSource := by
@@ -227,12 +215,12 @@ def collar :
     have hl := T.seamInv_seamMap hs
     have h1 := congrArg Prod.fst hl
     refine Prod.ext h1 ?_
-    change halfPoint (-T.height (T.seamMap (y.1, -y.2.val 0))) _ = y.2
+    change halfSpacePoint (-T.height (T.seamMap (y.1, -y.2.val 0))) _ = y.2
     exact (halfPoint_congr _ y.2.2 (by rw [T.height_seamMap_of_mem hs, neg_neg])).trans
       (halfPoint_coord_eq y.2)
   right_inv' w hw := by
     apply Subtype.ext
-    change T.seamMap ((T.seamInv w.val).1, -(halfPoint (-T.height w.val) _).val 0) = w.val
+    change T.seamMap ((T.seamInv w.val).1, -(halfSpacePoint (-T.height w.val) _).val 0) = w.val
     rw [halfPoint_val_zero, neg_neg]
     have hw' : -1 < T.height w.val := hw
     exact T.seamMap_seamInv ⟨hw', by linarith [show T.height w.val ≤ 0 from w.2]⟩
@@ -255,8 +243,8 @@ def collar :
         (⟨hw, by linarith [show T.height w.val ≤ 0 from w.2]⟩ : w.val ∈ T.seamTarget))
       exact contMDiff_fst.comp_contMDiffOn h
     have hheight : ContMDiff (𝓡∂ 3) (𝓡∂ 1) ∞
-        (fun w : T.pieceSet => halfPoint (-T.height w.val) (neg_nonneg.mpr w.2)) := by
-      have heq : (fun w : T.pieceSet => halfPoint (-T.height w.val) (neg_nonneg.mpr w.2)) =
+        (fun w : T.pieceSet => halfSpacePoint (-T.height w.val) (neg_nonneg.mpr w.2)) := by
+      have heq : (fun w : T.pieceSet => halfSpacePoint (-T.height w.val) (neg_nonneg.mpr w.2)) =
           fun w => Manifold.halfSpaceOneLift (-T.height w.val) := by
         funext w
         exact halfPoint_eq_halfSpaceOneLift _ _
@@ -305,7 +293,7 @@ theorem exists_torusPoint_eq {w : T.pieceSet} (hw : T.height w.val = 0) :
   refine ⟨(T.collar.symm w).1, ?_⟩
   have hinv : T.collar.symm w = ((T.collar.symm w).1, halfZero) := by
     refine Prod.ext rfl ?_
-    change halfPoint (-T.height w.val) _ = halfZero
+    change halfSpacePoint (-T.height w.val) _ = halfZero
     exact halfPoint_congr _ le_rfl (by rw [hw, neg_zero])
   rw [torusPoint, ← hinv]
   exact T.collar.right_inv hmem
@@ -363,4 +351,4 @@ instance instNonemptyPiece : Nonempty T.pieceSet := ⟨T.torusPoint 1⟩
 
 end TwistedCover
 
-end GC.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

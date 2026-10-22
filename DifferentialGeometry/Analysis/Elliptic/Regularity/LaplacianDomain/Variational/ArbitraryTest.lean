@@ -3,8 +3,8 @@ import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Equivalence.IntrinsicToCh
 import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.PartitionOfUnity
 import DifferentialGeometry.Geometry.Operator.Laplacian.Basic
 import DifferentialGeometry.Geometry.Operator.Gradient.Basic
-open DifferentialGeometry.Geometry.Operator
 
+open DifferentialGeometry.Geometry.Operator
 
 noncomputable section
 

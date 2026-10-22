@@ -1,13 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.SplittingFactor
 import DifferentialGeometry.Geometry.Exponential.FiniteMetric.HopfRinow
 
-/-!
-# Intrinsic distance of the exact splitting factor
-
-The original zero-fibre subtype distance agrees with the distance of the induced metric. Ambient
-minimizing geodesics remain in the slice, and their actual regular-zero lifts retain their length.
--/
-
 set_option autoImplicit false
 noncomputable section
 open Bundle Set Filter Manifold WithLp MeasureTheory

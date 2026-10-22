@@ -1,29 +1,22 @@
 import DifferentialGeometry.Geometry.Thurston.SphericalProductRawRecognition
 
-/-!
-Actual universe lifts of lens Raw presentations retain two solid tori and their gluing matrix.
-Any diffeomorphic compact carrier inherits the same presentation counts.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
 open scoped Manifold ContDiff
 
 universe u
 
-namespace GC.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 section Lens
 
 variable (p : ℕ) [NeZero p] (q : ℤ) (hpq : IsCoprime (p : ℤ) q)
 
-
 abbrev lensSpaceLift : ConnectedClosedOrientedManifold.{u} 3 :=
   (lensSpaceFormGroup p q hpq).manifold.ulift.{0, u}
-
 
 def lensSpaceLiftRawGraphPresentation :
     RawGraphPresentation (NoCuts.carrier (lensSpaceLift.{u} p q hpq)) :=
@@ -52,4 +45,4 @@ theorem exists_rawGraphPresentation_of_lensSpaceLift_diffeomorph {W : CompactCar
 
 end Lens
 
-end GC.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

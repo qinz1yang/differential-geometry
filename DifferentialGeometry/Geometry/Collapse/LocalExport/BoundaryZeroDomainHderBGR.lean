@@ -4,26 +4,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightTr
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreChain
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainERowsBGR
 
-/-!
-# BCG07 F3: the derivative input of ZSP02 on the enhanced chain, and the `transport` field
-(lane B-BCG-ROWS)
-
-A3c (`BoundaryGaf02ChainE.stage_derivative_lt_BAUGD`, BAUG-D G9) is read through the inclusion
-`val : W° → W` and the interior projection: for the kernel input `f = pr_int ∘ C.E ∘ val`
-(`zeroBindMap_BGR`) and the ported CGP01 map `𝓔⁰ = cgpGlobalMap_BAUGP S.family …`
-(`= pr_int ∘ F_∂ ∘ val`), `‖df − d𝓔⁰‖ ≤ H |·|_ĝ` with `0 ≤ H < c₂` (`‖pr_int‖ ≤ 1`, `g ≤ ĝ`
-on `W°`).
-
-* `mvfderiv_clm_comp_val_BGR` (chain rule through `val` and a continuous linear map);
-* `BoundarySupply.cgpGlobalMap_eq_proj_original_BGR`, `BoundarySupply.mvfderiv_cgpGlobalMap_BGR`;
-* `BoundaryGaf02ChainE.mdifferentiableAt_original_BGR`, `mdifferentiableAt_E_BGR`,
-  **`zeroBind_hder_of_BGR`** (the `hder` input from any bound of `‖(DE − DF_∂)v‖`; A3c supplies
-  one with `H < c₂`);
-* **`BoundaryGaf02ChainE.zsp02_transport_BGR`**: BIFACEc's `transport` field of
-  `BoundaryActualZeroDomains_BIFc` on the enhanced chain (premise `εr < 1/2` only, as frozen F3);
-* consumer `zeroDomains_transport_placement_BGR` (transport ∧ the four placement fields of G14/G15).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -31,8 +11,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -55,7 +35,6 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
 
 omit [ConnectedSpace W.Carrier] in
-/-- Chain rule through `val` followed by a continuous linear map. -/
 theorem mvfderiv_clm_comp_val_BGR {F G : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
     [NormedAddCommGroup G] [NormedSpace ℝ G] (L : F →L[ℝ] G) (f : W.Carrier → F)
     (x : W.pieceInterior ⊤) (hf : MDifferentiableAt W.model 𝓘(ℝ, F) f x)
@@ -74,7 +53,6 @@ namespace BoundarySupply
 variable (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ
   Λz θ W g δn n B oM)
 
-/-- The ported CGP01 global block map of the active family is `pr_int ∘ F_∂ ∘ val`. -/
 theorem cgpGlobalMap_eq_proj_original_BGR :
     letI := inducedMetricSpace S.completion.metric
     letI := S.completion.complete
@@ -94,7 +72,6 @@ theorem cgpGlobalMap_eq_proj_original_BGR :
   rw [← S.interiorMapW_val_BAUGA x]
   rfl
 
-/-- The differential of the ported CGP01 global block map: `d𝓔⁰ = pr_int ∘ dF_∂ ∘ dval`. -/
 theorem mvfderiv_cgpGlobalMap_BGR (p : W.pieceInterior ⊤) (v : TangentSpace (𝓡 3) p)
     (hFd : MDifferentiableAt W.model
       𝓘(ℝ, BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)) S.boundaryOriginalMap
@@ -126,20 +103,17 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
   (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
 include C in
-/-- `F_∂` is differentiable at every point (register block `C.std`). -/
 theorem mdifferentiableAt_original_BGR (p : W.Carrier) :
     MDifferentiableAt W.model 𝓘(ℝ, BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count))
       S.boundaryOriginalMap p := by
   obtain ⟨hΛ, hΔ, hμ, hτ, hΔΛ, hV, hβ1, hb0, he, -⟩ := C.std
   exact (S.boundaryOriginalMap_smooth hΛ hΔ hμ hτ hΔΛ hV hβ1 hb0 he).mdifferentiableAt (by simp)
 
-/-- `C.E` is differentiable at every point (A3a). -/
 theorem mdifferentiableAt_E_BGR (p : W.Carrier) :
     MDifferentiableAt W.model 𝓘(ℝ, BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count))
       C.toChain.E p :=
   (C.stage_smooth_BAUGD 3).mdifferentiableAt (by simp)
 
-/-- The derivative input through `val`, for a given bound `Hd ≥ 0` of `‖(DE − DF_∂)v‖` on `W`. -/
 theorem zeroBind_hder_of_BGR {Hd : ℝ} (hHd : 0 ≤ Hd)
     (hder : ∀ (p : W.Carrier) (v : TangentSpace W.model p),
       ‖mvfderiv W.model C.toChain.E p v - mvfderiv W.model S.boundaryOriginalMap p v‖ ≤
@@ -183,9 +157,6 @@ theorem zeroBind_hder_of_BGR {Hd : ℝ} (hHd : 0 ≤ Hd)
         mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt hg) hHd
   exact (congrArg₂ (fun a b => ‖a - b‖) e1 e2).trans_le key
 
-/-- **BIFACEc's `transport` field on the enhanced chain** (no derivative hypothesis: A3c): one
-ambient diffeomorphism of `W` carries the original model sublevel / level `{radial_k ≤ / = 2/5}`
-onto the actual zero domain / face of `C.E`. -/
 theorem zsp02_transport_BGR (hεr : εr < 1 / 2) (k : S.ZeroIdx_BAUGC) :
     ∃ Ψ : W.Carrier ≃ₘ⟮W.model, W.model⟯ W.Carrier,
       Ψ '' (Subtype.val '' {q | S.zeroRadial_BIFc k q ≤ 2 / 5}) =
@@ -199,10 +170,6 @@ theorem zsp02_transport_BGR (hεr : εr < 1 / 2) (k : S.ZeroIdx_BAUGC) :
     (C.zeroBind_hder_of_BGR (le_max_right Hd 0) fun p v => (hder p v).trans
       (mul_le_mul_of_nonneg_right (le_max_left _ _) (Real.sqrt_nonneg _)))
 
-/-- **Consumer**: on the enhanced chain, every actual zero domain of `C.E` is the transport of the
-original model sublevel by an ambient diffeomorphism of `W`, lies in its original zero ball, covers
-the `.38`-ball in its interior (`e ≤ 1/1000`, N76-6), is compact, and the domains are pairwise
-disjoint. -/
 theorem zeroDomains_transport_placement_BGR (hεr : εr < 1 / 2) (he : e ≤ 1 / 1000) :
     (∀ k : S.ZeroIdx_BAUGC, ∃ Ψ : W.Carrier ≃ₘ⟮W.model, W.model⟯ W.Carrier,
       Ψ '' (Subtype.val '' {q | S.zeroRadial_BIFc k q ≤ 2 / 5}) =

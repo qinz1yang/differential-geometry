@@ -3,23 +3,6 @@ import DifferentialGeometry.Geometry.Metric.Approximation.LimitVolumeLowerBound
 import DifferentialGeometry.Geometry.Metric.Sphere.Round.Metric
 import DifferentialGeometry.Geometry.Comparison.Volume.FirstCrossingScale
 
-/-!
-# Applications of the normalized Hausdorff / Riemannian volume comparison
-
-* `eventually_ballVolume_two_lower_bound_of_pointedGHConverges`: the LC14/LC15 binding. The
-  whole-tail normalized Hausdorff lower bound of
-  `PointedGHConverges.eventually_normalizedHausdorffMeasure_ball_lower_bound` becomes a whole-tail
-  lower bound for the actual Riemannian `ballVolume` of the sequence metrics, with the same
-  late tail and the constant divided by `64`.
-* `lengthMetric_normalizedHausdorffMeasure_comparison_sixtyFour`: every smooth Riemannian
-  three-manifold (regular, σ-compact, possibly disconnected), equipped with the extended length
-  distance of its own metric, satisfies the two-sided comparison with constant `64` on all sets.
-* `roundThreeSphere_normalizedHausdorffMeasure_comparison_sixtyFour`: the actual round metric on
-  the unit three-sphere of Euclidean four-space.
-* `lengthMetric_normalizedHausdorffMeasure_firstVolumeScale`: X67's first volume scale, restated
-  in the normalized Hausdorff measure of the length distance of `g`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -39,10 +22,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-/-- LC14/LC15: for a pointed sequence of complete Riemannian three-manifolds, each carrying the
-length distance of its metric, the hypotheses of the metric volume engine
-`PointedGHConverges.eventually_normalizedHausdorffMeasure_ball_lower_bound` give one positive
-lower bound for the Riemannian volume of the radius-two balls on the whole late tail. -/
 theorem eventually_ballVolume_two_lower_bound_of_pointedGHConverges
     {X : Type v} [MetricSpace X] {Z : ℕ → Type u}
     [∀ n, MetricSpace (Z n)] [∀ n, CompleteSpace (Z n)]
@@ -52,7 +31,7 @@ theorem eventually_ballVolume_two_lower_bound_of_pointedGHConverges
     [∀ n, IsContinuousRiemannianBundle E (fun x : Z n ↦ TangentSpace I x)]
     (g : ∀ n, SmoothRiemannianMetric I (Z n))
     (hEnorm : ∀ n, IsMetricNorm (I := I) (M := Z n) (g n)) (hdim : Module.finrank ℝ E = 3)
-    {p : ∀ n, Z n} {x : X} (hconv : GC.MetricGeometry.PointedGHConverges p x)
+    {p : ∀ n, Z n} {x : X} (hconv : DifferentialGeometry.MetricGeometry.PointedGHConverges p x)
     (hcurves : ∀ n, ∀ q y : Z n, ∀ η : ℝ, 0 < η →
       ∃ c : unitInterval → Z n, Continuous c ∧ c 0 = q ∧ c 1 = y ∧
         eVariationOn c univ < ENNReal.ofReal (dist q y + η))
@@ -71,8 +50,6 @@ theorem eventually_ballVolume_two_lower_bound_of_pointedGHConverges
   exact collapse_ballVolume_lower_of_normalizedHausdorffMeasure_lower (g n) (hEnorm n) hdim
     (p n) hn
 
-/-- Every smooth Riemannian three-manifold, with the extended length distance of its own metric
-and the Borel structure, satisfies the two-sided comparison with constant `64` on all sets. -/
 theorem lengthMetric_normalizedHausdorffMeasure_comparison_sixtyFour
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T3Space M]
     [SigmaCompactSpace M] (g : SmoothRiemannianMetric I M) (hdim : Module.finrank ℝ E = 3)
@@ -101,7 +78,6 @@ theorem lengthMetric_normalizedHausdorffMeasure_comparison_sixtyFour
 private instance roundThreeSphereDimension :
     Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 4)) = 3 + 1) := ⟨by simp⟩
 
-/-- The round unit three-sphere with its length distance: the comparison with constant `64`. -/
 theorem roundThreeSphere_normalizedHausdorffMeasure_comparison_sixtyFour
     (s : Set (Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1)) :
     letI : RiemannianBundle
@@ -125,9 +101,6 @@ theorem roundThreeSphere_normalizedHausdorffMeasure_comparison_sixtyFour
   lengthMetric_normalizedHausdorffMeasure_comparison_sixtyFour (roundMetric (n := 3))
     (by simp) s
 
-/-- X67's first volume scale in normalized Hausdorff measure: on a closed boundaryless Riemannian
-three-manifold with the length distance of `g`, the `g`-ball of radius `firstVolumeScale g p w`
-has normalized `ℋ³` equal to `w` times the cube of the radius. -/
 theorem lengthMetric_normalizedHausdorffMeasure_firstVolumeScale
     {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
     {H' : Type*} [TopologicalSpace H'] {J : ModelWithCorners ℝ F H'} [J.Boundaryless]

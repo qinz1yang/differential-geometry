@@ -1,8 +1,6 @@
 import DifferentialGeometry.Topology.Homotopy.CubePathExtension
 import DifferentialGeometry.Topology.Homotopy.CubePrismDeformation
 
-
-
 noncomputable section
 
 open Set Function ContinuousMap
@@ -11,8 +9,6 @@ open scoped Topology
 namespace DifferentialGeometry.Topology
 
 variable {X : Type*} [TopologicalSpace X] {x y : X}
-
-
 
 private theorem cubePathExtension_retract_eq (n : ℕ) (p : Path x y)
     (Γ : GenLoop (Fin (n + 1)) X x)
@@ -28,8 +24,6 @@ private theorem cubePathExtension_retract_eq (n : ℕ) (p : Path x y)
     rw [heq]
     exact h0 _
   · exact hb _ _ (cubePrismRetract_position_boundary n z (le_of_not_ge h))
-
-
 
 theorem genLoopTransport_extension_unique (n : ℕ) (p : Path x y)
     (Γ : GenLoop (Fin (n + 1)) X x) (Δ : GenLoop (Fin (n + 1)) X y)
@@ -56,8 +50,6 @@ theorem genLoopTransport_extension_unique (n : ℕ) (p : Path x y)
       {z : unitInterval × (Fin (n + 1) → unitInterval) |
         z.1 = 0 ∨ z.2 ∈ Cube.boundary (Fin (n + 1))} from Or.inr hv)]
     exact h1 v
-
-
 
 theorem genLoopTransport_refl_homotopic (n : ℕ) (Γ : GenLoop (Fin (n + 1)) X x) :
     GenLoop.Homotopic (genLoopTransport n (Path.refl x) Γ) Γ := by

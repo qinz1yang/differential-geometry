@@ -14,7 +14,7 @@ noncomputable section
 open Set Filter Bundle Manifold
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -309,4 +309,4 @@ theorem exists_solution_subsequence_on_closed_interval_of_initial_convergence [S
     have hh := hN i hi (t + -a) ⟨by linarith [ht.1],by linarith [ht.2]⟩
     simpa only [U,SolutionOn.timeShift_base_metric,neg_add_cancel_right] using hh
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

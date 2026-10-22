@@ -1,14 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurvatureAtDistanceNecks
 
-/-!
-# L6-A 第 1 层：`ClosedSlab.nonempty_scaled_spatialNeck_of_minimizing_segment` 的局部化（`_P6L`）
-
-局部化合同 `docs/geometrization/chapter8/design-C11-P6-localization-contract-20261006.md` §1–§2：
-原定理 `ST/BoundedCurvatureAtDistanceNecks.lean:109` 的前提 `hW : ∀ y, q < R_b(y) → ∃ W …`（slice 上全局）
-在证明里只于 `y = (γ t).val` 求值一次（原 l.145）。这里把它换成该点的单个 witness `hWt`（`q`、`hq` 一并去掉），
-证明体照抄。这是最一般的局部化：区域形 (W) `∀ y ∈ U, q < R → …` 在 `(γ t).val ∈ U` 时直接给 `hWt`。
--/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -17,10 +8,10 @@ open scoped Manifold ContDiff ENNReal Topology NNReal
 
 universe u
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 variable {P : OrientedThreeStage.{u}} {a b : ℝ}
 
@@ -30,8 +21,6 @@ private local instance (A : P.ClosedSlab a b) :
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel
       (A.restrictIncoming le_rfl A.lt le_rfl).terminalRegularOpen.isOpen)
 
-/-- **`_P6L`**：原 `ClosedSlab.nonempty_scaled_spatialNeck_of_minimizing_segment`（`Necks:109`），
-全局 `hW` 换成 `(γ t).val` 处的单个 witness `hWt`；其余前提与结论逐字。 -/
 theorem ClosedSlab.nonempty_scaled_spatialNeck_of_minimizing_segment_P6L (A : P.ClosedSlab a b)
     {eps C1 C2 alpha Q : ℝ} (hQ : 0 < Q) (halpha : alpha < 1 / 11)
     (heps : 13000 * (13000 * eps) ≤ alpha)
@@ -80,24 +69,4 @@ theorem ClosedSlab.nonempty_scaled_spatialNeck_of_minimizing_segment_P6L (A : P.
       rw [hU]
       trivial)).scaleMetric Q hQ⟩
 
-
-/-- consumer：原定理（全局 `hW` 形）由 `_P6L` 版推出——局部化只是推广。 -/
-example (A : P.ClosedSlab a b) {eps C1 C2 alpha q Q : ℝ} (hQ : 0 < Q) (halpha : alpha < 1 / 11)
-    (heps : 13000 * (13000 * eps) ≤ alpha)
-    (hW : ∀ y, q < A.flow.scalar b y →
-      ∃ W : SpatialCanonicalWitness (A.flow.base.metric b) eps C1 C2 y,
-        W.capTubeHasNeckChart eps)
-    {γ : ℝ → (A.restrictIncoming le_rfl A.lt le_rfl).terminalRegularOpen} {l t r : ℝ}
-    (hlt : l < t) (htr : t < r)
-    (hmin : ∀ s ∈ Icc l r, ∀ v ∈ Icc l r, riemannianEDistOf
-      (scaleMetric Q hQ (A.endpointTerminalLimitMetric P).metric) (γ s) (γ v) =
-        ENNReal.ofReal |s - v|)
-    (hq : q < A.flow.scalar b (γ t).val)
-    (hleft : C2 * A.flow.scalar b (γ l).val < A.flow.scalar b (γ t).val)
-    (hright : C2 * A.flow.scalar b (γ t).val < A.flow.scalar b (γ r).val) :
-    Nonempty (SpatialNeck (scaleMetric Q hQ (A.endpointTerminalLimitMetric P).metric)
-      alpha (γ t)) :=
-  A.nonempty_scaled_spatialNeck_of_minimizing_segment_P6L hQ halpha heps hlt htr hmin
-    (hW _ hq) hleft hright
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage
+end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage

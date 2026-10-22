@@ -13,7 +13,6 @@ open DifferentialGeometry.Geometry.Riemannian.Exponential
 
 universe uM uE uH
 
-/-- The full parameter map associated with a finite list of tangent vectors. -/
 def frameParameter {d : ℕ} {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (Y : Fin d → E) : (Fin d → ℝ) →L[ℝ] E :=
   ∑ k : Fin d, (ContinuousLinearMap.proj k).smulRight (Y k)
@@ -30,9 +29,6 @@ def frameParameter {d : ℕ} {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ
   classical
   simp [frameParameter_apply]
 
-/-- The finite-frame receiver for simultaneous endpoint variations. In the
-action application, the fields here are the same linear-cutoff adapted fields
-whose index trace is computed by `FiniteTraceEnergy`. -/
 theorem exists_compatible_joint_variation_of_fields
     {n d : ℕ} {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] {H : Type uH} [TopologicalSpace H]

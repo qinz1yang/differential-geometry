@@ -1,19 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.LPA05SelectedZeroPackets
 import DifferentialGeometry.Geometry.Collapse.SimultaneousLocalCoverSkeletonReordered
 
-/-!
-# LPA05 on the reordered tail's OWN scale (consumer)
-
-`lpa05_reordered_tail_zero_family`: the parameter prefix of
-`eventually_simultaneous_local_cover_reordered` (blueprint order, state-F8-LPA3.md) through `ζ`;
-then the zero constants (LCP04's and LC73's, combined with the skeleton's `Λ'`), `T ≥ 20 Λ'`, `e`,
-LPA01's standing data, and `V` LAST (LPA02). On ONE tail, the skeleton's modified scale `ρ` —
-chosen AFTER the tail, smooth, `Λ`-Lipschitz, with LC02's bounds — carries an LC87 zero-model
-family `ZeroModelFamily I3 (X i) (g i) ρ hρ β N C o δ ε e T V`. This is
-`lpa05_selected_zero_packets_with_witnesses` applied to the tail's own `ρ`
-(`ρ p < 2 r_p(w')` is the skeleton's upper LC02 bound).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -25,7 +12,7 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Curvature
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
@@ -33,10 +20,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "I3" => 𝓘(ℝ, EuclideanSpace ℝ (Fin 3))
 
-/-- **LPA05 on the reordered tail.** In the blueprint parameter order of LPA04 (through `ζ`), then
-the zero constants, `T ≥ 20 Λ'`, `e`, LPA01's standing data (`10 ≤ K`) and `V` last: on one tail
-the skeleton's own modified scale `ρ` (smooth, `Λ`-Lipschitz, LC02's bounds) carries an LC87
-zero-model family with ratios `T ≤ V`. -/
 theorem lpa05_reordered_tail_zero_family :
     ∃ a₂ : ℝ, 0 < a₂ ∧ ∀ γ : ℝ, 0 < γ → γ < 1 / 10 → ∃ β₀ : ℝ, 0 < β₀ ∧ β₀ ≤ a₂ ∧
       ∀ β₂ Δ : ℝ, 0 < β₂ → β₂ ≤ β₀ → β₂ < 1 / 100 → 100 / β₂ < Δ →

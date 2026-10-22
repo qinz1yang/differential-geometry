@@ -15,14 +15,12 @@ private theorem closedBallBoundary_mapsTo_compl :
   intro y hy hz
   exact (ne_of_lt (hZ hz)) (mem_sphere.mp hy)
 
-
 def closedBallPunctureHomologyMap (n : ℕ) :
     relativeHomology (TopCat.of (closedBall a r)) {y : closedBall a r | y.val ∈ sphere a r} A n ⟶
       relativeHomology (TopCat.of E) Zᶜ A n :=
   relativeHomologyMap A (X := TopCat.of (closedBall a r)) (Y := TopCat.of E)
     (TopCat.ofHom (⟨Subtype.val,continuous_subtype_val⟩ : C(closedBall a r,E)))
     (closedBallBoundary_mapsTo_compl a r Z hZ) n
-
 
 @[reassoc]
 theorem closedBallPunctureHomologyMap_projection (p : Z) (n : ℕ) :
@@ -37,7 +35,6 @@ theorem closedBallPunctureHomologyMap_projection (p : Z) (n : ℕ) :
       change x = p.val at he
       exact hx (he.symm ▸ p.property)) n).symm
 
-
 theorem closedBallPunctureHomologyMap_fundamentalClass {d : ℕ}
     (a : EuclideanSpace ℝ (Fin (d + 1))) (r : ℝ) (hr : 0 < r)
     (Z : Set (EuclideanSpace ℝ (Fin (d + 1)))) (hZ : Z ⊆ ball a r) (hfinite : Z.Finite) :
@@ -51,7 +48,6 @@ theorem closedBallPunctureHomologyMap_fundamentalClass {d : ℕ}
   exact (congrArg (fun g => g (euclideanClosedBallFundamentalClass a r hr))
     (closedBallPunctureHomologyMap_projection a r (ModuleCat.of ℤ ℤ) Z hZ p (d + 1))).trans
       (closedBallLocalHomologyMap_fundamentalClass a r hr p.val (hZ p.property))
-
 
 theorem closedBallPunctureHomologyMap_fundamentalClass_eq_finsum {d : ℕ}
     (a : EuclideanSpace ℝ (Fin (d + 1))) (r : ℝ) (hr : 0 < r)

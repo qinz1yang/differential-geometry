@@ -201,7 +201,6 @@ theorem exists_diffeomorph_eqOn_neighborhood_of_corner_curve
   · intro x hx
     exact ⟨hsource hx, hηW (hη₀range.symm ▸ mem_image_of_mem R₀ hx)⟩
 
-
 private theorem exists_band_corner_chart_subset
     (B : (ℝ × ℝ) ≃ₘ[ℝ] Schoenflies.Plane) {b r k : ℝ}
     (hb : b ^ 2 = 1) (hr : 0 < r) (hk : 0 < k)
@@ -245,7 +244,6 @@ private theorem exists_band_corner_chart_subset
     rw [Prod.dist_eq, Real.dist_eq, Real.dist_eq, sub_zero]
     apply (max_lt ?_ huabs).trans hsε₁
     exact abs_lt.mpr ⟨by linarith [hx.1], by linarith [hx.2]⟩
-
 
 theorem exists_diffeomorph_eqOn_neighborhood_of_band_corner_curve
     (B₀ : (ℝ × ℝ) ≃ₘ[ℝ] Schoenflies.Plane)
@@ -339,7 +337,6 @@ theorem exists_diffeomorph_eqOn_neighborhood_of_band_corner_curve
       · exact Or.inr hy
       · exact Or.inl (by linarith)
       · exact Or.inr hy
-
 
 end
 

@@ -1,13 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.HUVSlabGood_P6L3
 
-/-!
-# U 侧单点生产的阈值系数参数化（`4R` → `Cg·R`；S-CH11-P6CG G1，后缀 `_P6LS3`）
-
-`Local/HUVSlabGood_P6L3` 的 `witness_of_hgood_slab_P6L3` / `gradient_of_hgood_slab_P6L3` 逐字副本，只把
-`hgood` 与 `hR` 里的阈值 `4 * R` 换成任意系数 `Cg * R`（证明体逐字：阈值只是透传）；与 O-CH11-P6ANCH3 G5 的
-`_Cg_P6L3` / `_Cg_P6M3` 对齐。`activeStage_eq_of_slab_P6L3` / `witness_of_stage_P6L3` 阈值无关，直接复用。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -15,18 +7,16 @@ noncomputable section
 open Set Function Filter
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
 universe u
 
 namespace ObservedHistory
 
-/-- **selection `hgood` ⇒ slab 内 witness（`_Cg_P6LS3`，阈值 `Cg·R`）**：slab `j` 内时刻 `τ`（`aSeed ≤ τ ≤ σ`、
-`σ − L²/R ≤ τ`）、`d_τ(O_j, x) ≤ d_σ(O_σ, y) + L/√R`、`Cg·R ≤ R(τ, x)` ⇒ incoming 形 witness。 -/
 theorem witness_of_hgood_slab_Cg_P6LS3 {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
     (H : ObservedHistory.{u}) {Tn aSeed σ : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ Tn)
     (hsT : σ ≤ Tn) (has : aSeed ≤ σ) {pT : (H.stageAt Tn).Carrier}
@@ -80,8 +70,6 @@ theorem witness_of_hgood_slab_Cg_P6LS3 {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {C
     hR.trans_eq (scalar_stage_eq_P6L2 j hact τ xm x hxm).symm
   exact H.witness_of_stage_P6L3 j hact τ xm x hxm (hgood τI hav hvs hLτ xm hdm hRm).1
 
-/-- **selection `hgood` ⇒ slab 内梯度界（`_Cg_P6LS3`，阈值 `Cg·R`）**：`witness_of_hgood_slab_Cg_P6LS3` +
-witness `gradient` 字段（`Cgrad := C2'.toNNReal`，`0 ≤ C2'`）。 -/
 theorem gradient_of_hgood_slab_Cg_P6LS3 {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ} (hC2 : 0 ≤ C2')
     (H : ObservedHistory.{u}) {Tn aSeed σ : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ Tn)
     (hsT : σ ≤ Tn) (has : aSeed ≤ σ) {pT : (H.stageAt Tn).Carrier}
@@ -122,4 +110,4 @@ theorem gradient_of_hgood_slab_Cg_P6LS3 {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

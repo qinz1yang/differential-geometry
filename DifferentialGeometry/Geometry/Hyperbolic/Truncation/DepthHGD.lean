@@ -1,31 +1,17 @@
 import DifferentialGeometry.Geometry.Hyperbolic.Truncation.DepthTowerGlobalHGD
 import DifferentialGeometry.Geometry.Hyperbolic.TruncationEnds
 
-/-!
-# HG03 派生项 G1：截断深度 ∀ S ≥ 0（S-HG-DERIV G1，后缀 `_HGD`）
-
-`HyperbolicTruncation` 没有深度字段；深度 = 相对参考截断 `Tr₀` 的 cusp 坐标深度 `S`
-（cusp 坐标 = H 里到边界环面的距离，`TruncationDistance`）。输入 `exists_depth_tower_HGD`：
-
-* `range_inclusion_eq_of_compl_tail_HGD`：核心的补 = 深度 `> S` 的尾部 ⇒
-  核心 = `Tr₀` 的核心 ∪ cusp 深度 `≤ S` 的 collar（`cusp_zero / intersection / exhausts / 单射`）；
-* `exists_truncation_depth_HGD`：对每个 `S ≥ 0`（含所有 `R > 0`）有截断，形状同 ch12
-  `exists_truncation_at_level_C1`（`range T'.inclusion = range T.inclusion ∪ ⋃ T.cuspMap i '' …`），
-  cusp 个数不变（两边都 = `endCount`）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open scoped Manifold ContDiff ENNReal Topology
-open Set MeasureTheory Filter GC.Endpoint
+open Set MeasureTheory Filter DifferentialGeometry.Topology.ThreeManifold
 
 namespace DifferentialGeometry.Geometry.Hyperbolic
 
 universe u
 
-/-- 深度 tower 的两种写法等价：核心 = 参考核心 ∪ 深度 `≤ S` 的 cusp 区域。 -/
 theorem range_inclusion_eq_of_compl_tail_HGD {H : FiniteVolumeHyperbolicModel.{u}}
     (Tr₀ Tr : HyperbolicTruncation H) {S : ℝ} (hS : 0 ≤ S)
     (h : (range Tr.inclusion)ᶜ =
@@ -62,9 +48,6 @@ theorem range_inclusion_eq_of_compl_tail_HGD {H : FiniteVolumeHyperbolicModel.{u
       subst hpq
       linarith
 
-/-- **G1（ch12 `exists_truncation_at_level_C1` 同形，对所有深度 `S ≥ 0`）**：存在参考截断 `Tr₀`，
-对每个 `S ≥ 0` 有截断 `Tr`，核心 = `Tr₀` 的核心 ∪ cusp 深度 `≤ S` 的 collar，补 = 深度 `> S` 的尾部，
-cusp 个数不变。 -/
 theorem exists_truncation_depth_HGD (H : FiniteVolumeHyperbolicModel.{u}) :
     ∃ Tr₀ : HyperbolicTruncation H, ∀ S : ℝ, 0 ≤ S → ∃ Tr : HyperbolicTruncation H,
       Tr.count = Tr₀.count ∧
@@ -77,22 +60,5 @@ theorem exists_truncation_depth_HGD (H : FiniteVolumeHyperbolicModel.{u}) :
   refine ⟨Tr, ?_, hTr, range_inclusion_eq_of_compl_tail_HGD Tr₀ Tr hS hTr⟩
   have h := Tr.endCount_eq_count.symm.trans Tr₀.endCount_eq_count
   exact_mod_cast h
-
-/-- consumer：ch12 `exists_truncation_at_level_C1` 的结论形状（`univ ×ˢ {z ≤ S}`），
-对每个 `S ≥ 0`，相对同一个 `T`，不假设 `2 ≤ S`。 -/
-example (H : FiniteVolumeHyperbolicModel.{u}) :
-    ∃ T : HyperbolicTruncation H, ∀ S : ℝ, 0 ≤ S → ∃ T' : HyperbolicTruncation H,
-      ∃ _ : T'.count = T.count,
-        range T'.inclusion = range T.inclusion ∪
-          ⋃ i, T.cuspMap i '' (univ ×ˢ {u : EuclideanHalfSpace 1 | u.val 0 ≤ S}) := by
-  obtain ⟨T, hT⟩ := exists_truncation_depth_HGD H
-  refine ⟨T, fun S hS => ?_⟩
-  obtain ⟨T', hc, -, hrange⟩ := hT S hS
-  have hset : {p : CuspHalfSpace | p.2.val 0 ≤ S} =
-      univ ×ˢ {u : EuclideanHalfSpace 1 | u.val 0 ≤ S} := by
-    ext p
-    simp
-  rw [hset] at hrange
-  exact ⟨T', hc, hrange⟩
 
 end DifferentialGeometry.Geometry.Hyperbolic

@@ -3,19 +3,11 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.TransferIsotop
 
 set_option autoImplicit false
 
-/-!
-# CH12-CX3: map-level chart closeness supplies the S15 smallness hypothesis
-
-The original S15 smoothness and normal-radius assumptions on `O` are retained.
-The new higher-order input concerns only the actual displacement of `Φ` on `D2`.
-The cutoff is supported in `interior D2`, so no jets of `Φ` outside `D2` are used.
--/
-
 noncomputable section
 open scoped Manifold ContDiff Topology ENNReal
 open Set Function Bundle Filter Metric
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 open DifferentialGeometry DifferentialGeometry.Geometry.Riemannian
   DifferentialGeometry.Geometry.Riemannian.Exponential
 
@@ -26,8 +18,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-/-- Actual coordinate-displacement jets, with the chart-source condition stated
-explicitly.  This definition mentions neither a logarithm nor a vector field. -/
 def CkCloseInAtlas_CX3 (A : CkAtlas_S15 I M) (D : Set M) (k : ℕ) (δ : ℝ) (Φ : M → M) : Prop :=
   ∀ i : Fin A.n, ∀ x ∈ closedBall (extChartAt I (A.ctr i) (A.ctr i)) (A.rad i),
     (extChartAt I (A.ctr i)).symm x ∈ D →
@@ -129,10 +119,6 @@ theorem cutoffLog_eq_section_CX3 (c : M) (χ : M → ℝ) {Φ : M → M}
   rw [hpair, hlog]
   rfl
 
-/-- **H1-E, Φ-level input.**  For the fixed atlas and nested compact domains,
-choose the cutoff and normal neighborhood first.  Every requested `ε > 0` then
-has an input tolerance chosen before `Φ`; the S15 logarithmic section multiplied
-by this cutoff is globally smooth and `CkSmall_S15`. -/
 theorem exists_CkSmall_transfer_field_CX3 (A : CkAtlas_S15 I M)
     {D1 D2 : Set M} (hD1 : IsCompact D1) (hD2 : IsCompact D2)
     (hD12 : D1 ⊆ interior D2) (k : ℕ) :
@@ -250,4 +236,4 @@ theorem exists_CkSmall_transfer_field_CX3 (A : CkAtlas_S15 I M)
         simpa only [iteratedFDeriv_fun_zero, Pi.zero_apply, norm_zero] using hε
 
 end Complete
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

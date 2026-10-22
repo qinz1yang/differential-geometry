@@ -4,53 +4,18 @@ import Mathlib.Analysis.SpecialFunctions.Arsinh
 import Mathlib.Analysis.Convex.Contractible
 import Mathlib.Topology.Homotopy.Lifting
 
-/-!
-# The flat twisted `I`-bundle over the Klein bottle
-
-Chapter 7, item P3, twisted half: the orientable twisted `I`-bundle `W` over the Klein bottle,
-realized as `mobiusBundleCarrier = {Q ≤ 0} ⊆ L(4, -1)` (`Seifert/MobiusRefibration.lean`), is
-identified with the flat model, and its boundary torus has `π₁`-image of index two.
-
-Coordinates. `KleinBottleGroup` acts on `E³` by `(x₀, x₁, x₂) ↦ (x₀ + g/2, ±x₁ + m, ±x₂)`
-(`KleinBottleGroup.smul_coords`); `TwistedKleinBundle = E³ / KleinBottleGroup` carries the
-complete flat structure `twistedKleinBundleGeometry` of `Thurston/Descent.lean`. The point
-`kleinLens a b v` of `L(4, -1)` is the class of the normalized pair `e^{πia} (sinh ζ, cosh ζ)`,
-`2ζ = arsinh (v √(4 - cos² 2πb)) + 2πib`, with model point `(-e^{2πia}, e^{2ζ})`
-(`modelPoint_kleinPoint`). On the slab `|x₂| ≤ 1` the map `kleinLensMap` is invariant
-(`kleinLensMap_smul`), its fibres are the orbits (`kleinLensMap_eq_iff`), it is onto `{Q ≤ 0}`
-(`exists_kleinLens_eq`), and `Q = 0` exactly on `|x₂| = 1`
-(`bundleQuartic_kleinPoint_eq_zero_iff`).
-
-Interior. `kleinOpen x = kleinLens x₀ x₁ (x₂ / √(1 + x₂²))` is smooth with the smooth local left
-inverse `kleinChartAt` (branches of `arg` through `liftAngle`), so its differential is bijective
-and it is a local diffeomorphism (`isLocalDiffeomorph_kleinOpen`). It descends to an injective
-local diffeomorphism `kleinQuotient` of `TwistedKleinBundle` onto `{Q < 0}`, the interior of the
-carrier: `mobiusKleinInteriorDiffeo`, and the complete Euclidean interior geometry
-`mobiusBundle_interiorGeometry` (`mobiusBundle_interiorGeometry_model`).
-
-Boundary. The closed slab is a simply connected quotient covering of `W` for `KleinBottleGroup`
-(`isQuotientCoveringMap_kleinSlabMap`), and the plane `x₂ = 1` covers the boundary torus for the
-index-two subgroup `torusTranslations` (`isQuotientCoveringMap_boundaryLift`). Naturality of
-`IsQuotientCoveringMap.fundamentalGroupToMulOpposite` (`fundamentalGroupToMulOpposite_map`)
-identifies the boundary map on `π₁` with `torusTranslations ≤ KleinBottleGroup`: it is injective
-with image of index two (`boundary_fundamentalGroup`) for the boundary torus of any presentation
-of the carrier (`mobius_boundary_fundamentalGroup`), in particular for `mobiusTwistedIBundle`
-(`mobiusTwistedIBundle_boundary_fundamentalGroup`, `twistExternal_incompressible`,
-`twistExternal_index_two`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold GC.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
 open scoped Manifold ContDiff Topology RealInnerProductSpace
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
 universe u
 
-namespace GC.Geometry
+namespace DifferentialGeometry.Geometry
 
 theorem kleinFlip_apply (x : E3) : kleinFlip x = (2 * x 0) • kleinAxis - x := by
   rw [kleinFlip, Submodule.reflection_apply, Submodule.starProjection_singleton, norm_kleinAxis]
@@ -578,7 +543,6 @@ theorem exists_kleinLens_eq (y : mobiusLens.{u}.Carrier) (hy : mobiusBundleFunct
     hq).mpr (Or.inl ?_)
   rw [modelPoint_kleinPoint, hmodel]
 
-
 attribute [local instance] fact_finrank_euclideanSpace_four
 
 theorem contDiff_kleinWidth : ContDiff ℝ ∞ kleinWidth :=
@@ -625,7 +589,6 @@ theorem contMDiff_kleinLensMap : ContMDiff (𝓡 3) (𝓡 3) ∞ kleinLensMap.{u
 
 theorem continuous_kleinLensMap : Continuous kleinLensMap.{u} :=
   contMDiff_kleinLensMap.continuous
-
 
 theorem KleinBottleGroup.smul_two_sq (γ : KleinBottleGroup) (x : E3) :
     (γ • x) 2 ^ 2 = x 2 ^ 2 := by
@@ -753,7 +716,6 @@ theorem isQuotientCoveringMap_kleinSlabMap :
     rw [dist_comm e z] at h
     exact lt_of_le_of_lt h (by linarith)
 
-
 section Naturality
 
 variable {P S T W H G : Type*} [TopologicalSpace P] [TopologicalSpace S] [TopologicalSpace T]
@@ -791,7 +753,6 @@ theorem fundamentalGroupToMulOpposite_map (hr : IsQuotientCoveringMap r H)
     (monodromy_naturality hr.isCoveringMap hp.isCoveringMap f L hL γ z)).symm
 
 end Naturality
-
 
 def kleinTop : SubMulAction torusTranslations E3 where
   carrier := {x | x 2 = 1}
@@ -958,7 +919,6 @@ theorem boundary_fundamentalGroup (hf : Injective f) (t : Torus) :
 
 end Boundary
 
-
 theorem mobius_boundary_fundamentalGroup
     (T : TorusPresentation mobiusBundleCarrier.{u}) [Subsingleton (Fin T.externalCount)]
     (i : Fin T.externalCount) (t : Torus) :
@@ -993,7 +953,6 @@ theorem mobiusTwistedIBundle_boundary_fundamentalGroup
   haveI : Subsingleton (Fin mobiusTwistedIBundle.{u}.presentation.externalCount) :=
     inferInstanceAs (Subsingleton (Fin 1))
   mobius_boundary_fundamentalGroup _ i t
-
 
 def kleinSqueeze (t : ℝ) : ℝ := t / √(1 + t ^ 2)
 
@@ -1040,7 +999,6 @@ theorem kleinSqueeze_kleinStretch {v : ℝ} (hv : v ^ 2 < 1) : kleinSqueeze (kle
 
 theorem kleinSqueeze_injective : Injective kleinSqueeze := fun t t' h => by
   rw [← kleinStretch_kleinSqueeze t, h, kleinStretch_kleinSqueeze]
-
 
 theorem contMDiff_kleinPoint_comp {f0 f1 f2 : E3 → ℝ} (h0 : ContDiff ℝ ∞ f0)
     (h1 : ContDiff ℝ ∞ f1) (h2 : ContDiff ℝ ∞ f2) :
@@ -1138,7 +1096,6 @@ theorem exists_kleinOpen_eq (y : mobiusLens.{u}.Carrier) (hy : mobiusBundleFunct
   rw [e, kleinSqueeze_kleinStretch hlt]
   exact hxy
 
-
 theorem contDiffAt_modelFibrePoint {p : ℂ × ℂ} (hab : p.1 ^ 2 - p.2 ^ 2 ≠ 0) :
     ContDiffAt ℝ ∞ modelFibrePoint p := by
   have he : modelFibrePoint = (fun q : ℂ × ℂ => q.1 ^ 2 - q.2 ^ 2) *
@@ -1204,7 +1161,6 @@ theorem kleinChartAt_kleinPoint (x₀ : E3) {a b v : ℝ} (ha : |2 * Real.pi * (
   rw [kleinChartAt, hA, hB, hN, Real.log_exp, sinh_kleinHeight,
     mul_div_cancel_right₀ _ (kleinWidth_pos b).ne']
 
-
 theorem kleinInner_kleinPoint (x₀ : E3) {a b v : ℝ} (hb : |2 * Real.pi * (b - x₀ 1)| < Real.pi) :
     Real.sinh (Real.log ‖modelAnnulusPoint (lensPair (kleinPoint a b v : E4))‖) /
       kleinWidth (liftAngle (x₀ 1) (modelAnnulusPoint (lensPair (kleinPoint a b v : E4)))) = v := by
@@ -1256,7 +1212,6 @@ theorem contDiffAt_kleinChartAt (x₀ : E3) {v : ℝ} (hv : v ^ 2 < 1) :
       rw [hval]
       exact hv
     exact (contDiffAt_kleinStretch hv').comp (lensPair (kleinPoint (x₀ 0) (x₀ 1) v : E4)) hV
-
 
 def kleinSpherePoint (x : E3) : Metric.sphere (0 : E4) 1 :=
   kleinPoint (x 0) (x 1) (kleinSqueeze (x 2))
@@ -1316,7 +1271,6 @@ theorem isLocalDiffeomorph_kleinOpen : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ 
     (hf := isLocalDiffeomorph_kleinSpherePoint x)
     (hg := mobiusLensGroup.projection_isLocalDiffeomorph _))
     (hg := lensUpDiffeo.isLocalDiffeomorph _)
-
 
 def kleinQuotient : TwistedKleinBundle → mobiusLens.{u}.Carrier :=
   Quotient.lift kleinOpen fun a b h => by
@@ -1419,4 +1373,4 @@ theorem mobiusBundle_interiorGeometry_model :
     mobiusBundle_interiorGeometry.{u}.model = ThurstonModel.euclidean :=
   rfl
 
-end GC.Geometry
+end DifferentialGeometry.Geometry

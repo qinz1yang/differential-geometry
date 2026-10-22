@@ -12,10 +12,10 @@ noncomputable section
 open Set Function TopologicalSpace Manifold MeasureTheory Filter
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Topology.ThreeManifold.Surgery DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Manifold DifferentialGeometry.PDE.RicciFlow.StandardCap
+open DifferentialGeometry.Manifold DifferentialGeometry.RicciFlow.StandardCap
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff ENNReal Topology
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u v
 private instance : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
 private instance : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp⟩
@@ -100,7 +100,6 @@ private theorem exists_fin_chosen_data
     retained_terminal_reindex U g f e K hRet, ?_⟩
   exact positive_side_reindex U g f e K hδ hf hdisj hside
 
-
 private theorem exists_precision_order_compatible {δ η : ℝ} (hδ : 0 < δ) (hη : 0 < η) (m : ℕ) :
     ∃ ε : ℝ, 0 < ε ∧ ε ≤ η ∧ ε ≤ δ ∧ ε ≤ 1 / 8646 ∧
       δ⁻¹ + 2 < ε⁻¹ ∧ m + 6 ≤ ⌊ε⁻¹⌋₊ + 1 := by
@@ -133,7 +132,6 @@ private theorem precision_order_compatible_of_le {δ η ε₀ ε : ℝ} {m : ℕ
   have hinv : ε₀⁻¹ ≤ ε⁻¹ := (inv_le_inv₀ (hε.trans_le hle) hε).mpr hle
   exact ⟨hle.trans hη, hle.trans hδ, hle.trans hsmall, hwidth.trans_le hinv,
     horder.trans (Nat.add_le_add_right (Nat.floor_mono hinv) 1)⟩
-
 
 private theorem exists_finite_oriented_horn_neck_data_tolerance :
     ∃ eta : ℝ, 0 < eta ∧
@@ -271,7 +269,6 @@ private theorem exists_finite_oriented_horn_neck_data_tolerance :
         exact hdet (e j)
       · intro j
         exact HEq.rfl
-
 
 theorem exists_uniform_horn_cut_metricCutCapEvent_volume_debit_with_recenter_data :
     ∃ (c : ℝ) (hc : 4 ≤ c), ∃ C : ℕ → ℝ, (∀ j, 0 < C j) ∧
@@ -513,7 +510,6 @@ theorem exists_uniform_horn_cut_metricCutCapEvent_volume_debit_with_recenter_dat
     hf,hd,hlocal,hRet,hfaces,horiginal,?_⟩
   exact ⟨oQ,oRet,oDisc,rotationCap,B,aCap,hboundary,hchoice,hB,E,hDisc,hCap,htrace,htubes,hG,hL,hOld,hBoundary,
     hpin,hfloor,hvol,hrec,dCap,hcapMap,hcapSide,w,hOutput,hratio,hw,hbound'⟩
-
 
 theorem exists_uniform_horn_cut_metricCutCapEvent_volume_debit_cap_scalar_lower :
     ∃ (c : ℝ) (hc : 4 ≤ c), ∃ C : ℕ → ℝ, (∀ j, 0 < C j) ∧
@@ -981,4 +977,4 @@ theorem exists_uniform_horn_cut_metricCutCapEvent_volume_debit :
     hQ Q hQQ y
   exact ⟨F,K,hK,hfix,hF,hcore,e,t,a,ν,x₀,d,hcenter,ha,hside,hmap,hf,hd,hlocal,hRet,hfaces,hevent⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

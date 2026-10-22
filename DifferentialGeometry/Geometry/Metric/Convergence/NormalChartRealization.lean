@@ -12,7 +12,7 @@ open scoped ContDiff NNReal ENNReal
 open DifferentialGeometry.Geometry (pullbackMetricCoefficients)
 open DifferentialGeometry.CheegerGromovCompactness (MapCPConvergenceOn
   tendstoUniformlyOn_of_cPConvergence)
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 private theorem exists_extension_of_closedBall {E X : Type*} [NormedAddCommGroup E]
     (x₀ : X) {δ : ℝ} (g : closedBall (0 : E) δ → X) :
@@ -172,4 +172,4 @@ theorem exists_unique_metric_of_normal_chart_limits
     (fun j => Eventually.of_forall fun i => (hin j i).2.2.2.2)
     b hbs hcv (fun _ => 1 / 2) (fun _ => one_half_pos) hlow hcompat o p F hε L hdom hmap hch
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

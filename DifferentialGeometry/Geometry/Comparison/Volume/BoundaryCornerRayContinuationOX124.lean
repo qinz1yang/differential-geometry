@@ -1,24 +1,6 @@
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryCornerRayFrameOX124
 import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
 
-/-!
-# Continuation of a parallel normal frame along a geodesic flow curve (O-X124 G2)
-
-On a boundaryless manifold `N` modelled on `E` (in BSA02: the true interior `U` with the original
-metric `k`), the projection `Γ r = (g.geodesicFlow w r).proj` of a geodesic flow line is smooth
-and geodesic on its open flow interval. A parallel orthonormal normal frame given on an open time
-interval `(lo, r₁)` around `0` continues, by parallel transport along `Γ`, to any `(lo, T)` with
-`[0, T]` inside the flow interval, agreeing with the given frame on `(lo, min r₁ T)`.
-
-* `exists_smooth_clamp_OX124`: a smooth map `ℝ → ℝ` equal to the identity near `[c, d]` with
-  values in `[c - 2ε, d + 2ε]` (built from a smooth bump function).
-* `flowCurve_contMDiffAt_OX124`, `flowCurve_geodesic_OX124`: smoothness and the geodesic equation
-  of the flow curve on its flow interval.
-* `exists_flowCurve_clamp_OX124`: a globally smooth curve agreeing with the flow curve near
-  `[0, T]` and geodesic on `[0, T]`.
-* `flowCurve_frame_continuation_OX124`: the continuation of the frame.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -31,8 +13,6 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 
-/-- A smooth map of the line that is the identity on a neighbourhood of `[c, d]` and takes values
-in `[c - 2ε, d + 2ε]`. -/
 theorem exists_smooth_clamp_OX124 {c d ε : ℝ} (hcd : c ≤ d) (hε : 0 < ε) :
     ∃ φ : ℝ → ℝ, ContDiff ℝ ∞ φ ∧ (∀ t ∈ Ioo (c - ε) (d + ε), φ t = t) ∧
       ∀ t, φ t ∈ Icc (c - 2 * ε) (d + 2 * ε) := by
@@ -79,7 +59,6 @@ section FlowCurve
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {N : Type*} [TopologicalSpace N] [ChartedSpace E N] [IsManifold 𝓘(ℝ, E) ∞ N] [T2Space N]
 
-/-- The projected geodesic flow line is smooth on its flow interval. -/
 theorem flowCurve_contMDiffAt_OX124 (g : SmoothRiemannianMetric 𝓘(ℝ, E) N)
     (w : TangentBundle 𝓘(ℝ, E) N) {r : ℝ} (hr : (w, r) ∈ g.geodesicFlowDomain) :
     ContMDiffAt 𝓘(ℝ, ℝ) 𝓘(ℝ, E) ∞ (fun s => (g.geodesicFlow w s).proj) r := by
@@ -92,7 +71,6 @@ theorem flowCurve_contMDiffAt_OX124 (g : SmoothRiemannianMetric 𝓘(ℝ, E) N)
     contMDiff_proj (TangentSpace 𝓘(ℝ, E) : N → Type _)
   exact hproj.contMDiffAt.comp r (hflow.comp r hphase.contMDiffAt)
 
-/-- The projected geodesic flow line satisfies the geodesic equation on its flow interval. -/
 theorem flowCurve_geodesic_OX124 (g : SmoothRiemannianMetric 𝓘(ℝ, E) N)
     (w : TangentBundle 𝓘(ℝ, E) N) {r : ℝ} (hr : (w, r) ∈ g.geodesicFlowDomain) :
     HasGeodesicEquationAt g (fun s => (g.geodesicFlow w s).proj) r := by
@@ -100,7 +78,6 @@ theorem flowCurve_geodesic_OX124 (g : SmoothRiemannianMetric 𝓘(ℝ, E) N)
   exact ((g.isGeodesicOnWithInitial_geodesicFlow x u).isGeodesicAt
     (isOpen_maximalIntegralCurveInterval.mem_nhds hr)).hasGeodesicEquationAt
 
-/-- A globally smooth curve agreeing with the flow curve near `[0, T]`, geodesic on `[0, T]`. -/
 theorem exists_flowCurve_clamp_OX124 (g : SmoothRiemannianMetric 𝓘(ℝ, E) N)
     (w : TangentBundle 𝓘(ℝ, E) N) {T : ℝ} (hT : 0 ≤ T)
     (hdom : ∀ r ∈ Icc (0 : ℝ) T, (w, r) ∈ g.geodesicFlowDomain) :
@@ -151,8 +128,6 @@ theorem exists_flowCurve_clamp_OX124 (g : SmoothRiemannianMetric 𝓘(ℝ, E) N)
     exact HasGeodesicEquationAt.congr_of_eventuallyEq_at heq.eq_of_nhds heq
       (flowCurve_geodesic_OX124 g w (hdom s hs))
 
-/-- A parallel orthonormal normal frame along the flow curve on `(lo, r₁) ∋ 0` continues to
-`(lo, T)` whenever `[0, T]` lies in the flow interval; it is unchanged on `(lo, min r₁ T)`. -/
 theorem flowCurve_frame_continuation_OX124 (g : SmoothRiemannianMetric 𝓘(ℝ, E) N)
     (w : TangentBundle 𝓘(ℝ, E) N) {ι : Type*} [DecidableEq ι] {lo r₁ T : ℝ}
     (hlo : lo < 0) (hr₁ : 0 < r₁) (hT : 0 < T)
@@ -229,7 +204,6 @@ theorem flowCurve_frame_continuation_OX124 (g : SmoothRiemannianMetric 𝓘(ℝ,
   have hs₁ : 0 < s₁ := lt_min hr₁ hT
   have hs₁r : s₁ ≤ r₁ := min_le_left _ _
   have hs₁T : s₁ ≤ T := min_le_right _ _
-  -- the given frame along the clamped curve on `[0, s₁)`
   have hF₀bundleΓ (i : ι) (t : ℝ) (ht : t ∈ Ico (0 : ℝ) s₁) :
       ContMDiffAt 𝓘(ℝ, ℝ) (𝓘(ℝ, E)).tangent ∞
         (fun q => (⟨Γ q, F₀ i q⟩ : TangentBundle 𝓘(ℝ, E) N)) t := by
@@ -340,9 +314,6 @@ variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
 
 private theorem cornerRayCont_infty_ne_zero : (∞ : WithTop ℕ∞) ≠ 0 := by simp
 
-/-- `exists_boundary_corner_ray_pole_frame_OX124` with, in addition, the continuation of the pole
-frame along the actual phase curve to every `(-a, T)` with `[0, T]` in the original interior
-flow interval of `σ v`; the continued frame is the pole frame on `(-a, min (L - a) T)`. -/
 theorem exists_boundary_corner_ray_frame_OX124 (g : SmoothRiemannianMetric I M) (p : M)
     (b : modelBoundary.boundaryE) (hb : extChartAt I p p = modelBoundaryParam I b) :
     let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞

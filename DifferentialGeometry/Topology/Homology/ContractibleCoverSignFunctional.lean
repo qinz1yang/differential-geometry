@@ -36,7 +36,6 @@ theorem integralZeroChainClass_eq_liftCycles {X : Type u} [TopologicalSpace X]
     (K.homologyπ 0) (z (ULift.up 1))
   rw [hz]
 
-
 def integralZeroSignFunctional {X : Type u} [TopologicalSpace X]
     (s : C(X, ULift.{u} Bool)) (b : Bool) : integralSingularHomology 0 X →ₗ[ℤ] ℤ :=
   (LinearMap.proj b : (Bool → ℤ) →ₗ[ℤ] ℤ).comp

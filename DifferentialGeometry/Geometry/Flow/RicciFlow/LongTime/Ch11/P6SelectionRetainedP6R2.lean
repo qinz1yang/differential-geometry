@@ -1,40 +1,22 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SelectionP6X
 
-/-!
-# 保留 per-n room / ball 的 selector 变体（O-CH11-P6REST2 G1，后缀 `_P6R2`）
-
-树内 selector `exists_localized_canonical_time_control_point_selection` 一次选择给出 room
-`T − r²/2 ≤ s − L²/Q`（⑥）与 ball `y ∈ B_s(O_s, (A+1) r)`（⑧）；`selection_step_P6X` 丢 ⑧，
-`selection_of_bad_sequence_P6X` 再把 ⑥ 降成 eventual 版、`L` 的显式式只留在证明体里。对任意旧
-`σ y L` 这些分量无法事后恢复，所以本文件在**同一次** selection 里保留它们：
-
-* `selection_step_retained_P6R2`：直接调树内 selector（同前提，`L := √(R₀ r²)/4`），输出 =
-  `selection_step_P6X` 的输出 + ball ⑧；
-* `selection_of_bad_sequence_retained_P6R2`：同 `selection_of_bad_sequence_P6X` 的前提，结论 =
-  P6X 原结论 ∧ `L n = √(R₀ r²)/4` ∧ per-n room ∧ per-n ball；
-* consumer `example`：由本文件结论推回 `selection_of_bad_sequence_P6X` 的结论（新结论严格更强）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal Topology ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
 namespace ObservedHistory
 
-/-- **单点 selection，保留 ball（`_P6R2`）**：树内 selector 取 `L := √(R₀ r²)/4`；输出 =
-`selection_step_P6X` 的分量（坏、`0 < Q`、`R₀ ≤ Q`、`Q ≤ ρ(T)⁻²`、room、Good 区）+ ball
-`y ∈ B_s(O_s, (A+1) r)`（selector 的第 ⑧ 分量）。 -/
 theorem selection_step_retained_P6R2 (H : ObservedHistory.{u}) (q : CutoffParameters)
     {eps C1 C2 C1' C2' : ℝ} (hC1 : C1 ≤ C1') (hC2 : C2 ≤ C2')
     {Ctime Ctime' : ℝ≥0} (hCtime : Ctime ≤ Ctime')
@@ -96,10 +78,6 @@ theorem selection_step_retained_P6R2 (H : ObservedHistory.{u}) (q : CutoffParame
       (selection_htime_P6X hR) (selection_hspace_P6X hR hr)
   exact ⟨s, has, hsT, y, hbad', hQ, hRQ, hQρ, hwin, hball, hgood⟩
 
-/-- **坏点序列 ⇒ selection 输出，保留 per-n room / ball（G1 主定理，`_P6R2`）**：前提与
-`selection_of_bad_sequence_P6X` 逐字相同；结论 = P6X 原结论（逐字、同序）∧ `L n = √(R₀ r²)/4`
-∧ per-n room `Tn − r²/2 ≤ σ − L²/R`（闭合主形 `hroom` 逐字）∧ per-n ball
-`y ∈ B_σ(O_σ, (A+1) r)`（`hdistσ` 的来源）。 -/
 theorem selection_of_bad_sequence_retained_P6R2 {Kh : ℕ → ObservedHistory.{u}}
     (q : ℕ → CutoffParameters)
     {eps C1 C2 C1' C2' : ℝ} (hC1 : C1 ≤ C1') (hC2 : C2 ≤ C2')
@@ -192,16 +170,6 @@ theorem selection_of_bad_sequence_retained_P6R2 {Kh : ℕ → ObservedHistory.{u
     have := (hr n).le
     nlinarith [Real.sqrt_nonneg (R0 n)]
 
-/-- consumer：retained 结论的第一个合取分量逐字 = `selection_of_bad_sequence_P6X` 的结论
-（新 selector 严格更强；`hroom` / ball / `L` 式是追加分量）。 -/
-example : type_of% @selection_of_bad_sequence_P6X.{u} := by
-  intro Kh q eps C1 C2 C1' C2' hC1 hC2 Ctime Ctime' hCtime hanti hcanonical hderivative Tn pT r A
-    hr hA aSeed haT haSeed seedTrace x hx hR hbad hdiv
-  obtain ⟨σ, y, R, hsT, has, L, hmain, -, -, -⟩ := selection_of_bad_sequence_retained_P6R2 q hC1
-    hC2 hCtime hanti hcanonical hderivative Tn pT r A hr hA aSeed haT haSeed seedTrace x hx hR hbad
-    hdiv
-  exact ⟨σ, y, R, hsT, has, L, hmain⟩
-
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

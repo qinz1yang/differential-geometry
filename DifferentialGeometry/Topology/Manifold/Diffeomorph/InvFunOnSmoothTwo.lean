@@ -1,18 +1,5 @@
 import DifferentialGeometry.Topology.Manifold.Diffeomorph.InvFunOnSmooth
 
-/-!
-# The inverse of an open `C²` injective map with invertible differentials is `C²`
-
-The second-order companion of `InvFunOnSmooth.lean`, boundary and corners allowed.
-
-* `contDiffOn_two_of_leftInverse_of_isInvertible` (Euclidean kernel): a continuous right inverse
-  `g` on `T` of a map `f` that is `C²` on `S` with invertible derivatives is `C²` on `T`; the
-  derivative of `g` is `y ↦ (Df (g y))⁻¹`, which is `C¹` because `g` is `C¹`.
-* `contMDiffOn_invFunOn_two_of_isInvertible_mfderiv`: let `f : M → N` be `C²` on an open set `U`,
-  injective on `U`, sending open subsets of `U` to open sets, with invertible `mfderiv` at every
-  point of `U`. Then `invFunOn f U` is `C²` on `f '' U`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -27,8 +14,6 @@ section Euclidean
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- **Euclidean kernel, second order.** A continuous right inverse `g : T → S` of a map `f` that
-is `C²` on `S` with invertible derivatives (within `S`) is `C²` on `T`. -/
 theorem contDiffOn_two_of_leftInverse_of_isInvertible {S : Set E} {T : Set F}
     (hS : UniqueDiffOn ℝ S) (hT : UniqueDiffOn ℝ T) {f : E → F} {g : F → E}
     (hf : ContDiffOn ℝ 2 f S) (hg : ContinuousOn g T) (hgT : MapsTo g T S)
@@ -74,8 +59,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E
   {H' : Type*} [TopologicalSpace H'] {J : ModelWithCorners ℝ E' H'}
   {N : Type*} [TopologicalSpace N] [ChartedSpace H' N] [IsManifold J 2 N]
 
-/-- **The inverse of an open `C²` injective map with invertible differentials is `C²`** on the
-image (boundary and corners allowed). -/
 theorem contMDiffOn_invFunOn_two_of_isInvertible_mfderiv [Nonempty M] {f : M → N} {U : Set M}
     (hU : IsOpen U) (hf : ContMDiffOn I J 2 f U) (hinj : InjOn f U)
     (hopen : ∀ V ⊆ U, IsOpen V → IsOpen (f '' V))

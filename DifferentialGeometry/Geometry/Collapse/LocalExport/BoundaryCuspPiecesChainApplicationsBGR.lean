@@ -1,17 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspPiecesChainBGR
 
-/-!
-# Consumer of the BD0 skeleton: the frozen E4c from the same-product exit (S-BCG-ROWS2 G26)
-
-The hypothesis `hE` of `cuspCoresData_of_same_product_BGR` (the labelled product of the core with
-its concrete charted structure AND the smooth embedding of `val ∘ D`) implies the FROZEN E4c of
-`TargetsBoundary-v3.1` (`bcg06_product_embedding_on_chain`): every component has a smooth embedding
-`Φ : T² × [0, 1] → W` onto the core, end `0` onto `∂_bW`, end `1` onto the front. So a delivery of
-E4c in the `hE` form (lane O-CROSS) closes the frozen E4c and feeds BD0.
-
-* **`bcg06_product_embedding_of_same_product_BGR`**.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -19,10 +7,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Analysis DifferentialGeometry.Topology GC.GraphManifold
-  GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -50,7 +38,6 @@ namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-/-- **The frozen E4c (`bcg06_product_embedding_on_chain`) from the same-product exit `hE`.** -/
 theorem bcg06_product_embedding_of_same_product_BGR {rd : ℝ} (hrd : 0 < rd)
     (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)

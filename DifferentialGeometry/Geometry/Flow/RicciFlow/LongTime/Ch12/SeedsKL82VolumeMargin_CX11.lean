@@ -9,11 +9,8 @@ noncomputable section
 open Set Filter
 open scoped Topology
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-/-- The numerical room in the KL82 volume transfer. The radius loss and the
-volume growth are both charged to the actual elapsed time. The constant is
-uniform in `w` and `r0`; only the endpoint Ricci coefficient `C` enters. -/
 theorem exists_volume_transfer_margin_CX11 (C : ℝ) :
     ∃ τ₁ : ℝ, 0 < τ₁ ∧ τ₁ ≤ 1 ∧ ∀ τ : ℝ, 0 ≤ τ → τ ≤ τ₁ →
       0 < 1 / 4 - 16 * Real.sqrt (C / 3) * Real.sqrt τ ∧
@@ -51,4 +48,4 @@ theorem exists_volume_transfer_margin_CX11 (C : ℝ) :
     linarith
   exact ⟨(hball hτε).1, (hball hτε).2.le⟩
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

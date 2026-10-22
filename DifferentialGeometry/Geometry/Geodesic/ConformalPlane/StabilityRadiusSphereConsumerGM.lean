@@ -1,13 +1,5 @@
 import DifferentialGeometry.Geometry.Geodesic.ConformalPlane.StabilityRadiusSphereGM
 
-/-!
-# G3 consumer（O-W-GEO-MIN，后缀 `_GM`）：`σ = 1/2`（IMS06′ 的 neck band，`R ≥ 1/2`）
-
-`radius_le_of_sphere_GM` 在 `σ = 1/2` 时的结论逐字是 S-W-NECK G4 `hIMS05` 的结论
-`r ≤ 2 * π * √(2 / (3 * (1 / 2)))`，再经 O-IFACE G3 的数值事实 ⇒ `r < 8`
-（IMS06′：半径 8 的内蕴球不能满足 IMS05′ 的全部前提）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -17,7 +9,6 @@ open scoped ContDiff
 
 namespace DifferentialGeometry.Geometry
 
-/-- `σ = 1/2`：IMS05′ 的半径界，S-W-NECK `hIMS05` 的结论形状，并且 `< 8`。 -/
 theorem radius_lt_eight_of_sphere_GM {Ω : Set ℂ} (hΩ : IsOpen Ω) {lam u q d : ℂ → ℝ}
     {μ : ℝ} (hlam : ContDiffOn ℝ ∞ lam Ω) (hu : ContDiffOn ℝ ∞ u Ω)
     (hlam0 : ∀ z ∈ Ω, 0 < lam z) (hu0 : ∀ z ∈ Ω, 0 < u z) (hq : ContinuousOn q Ω)

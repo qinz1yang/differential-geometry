@@ -4,32 +4,6 @@ import DifferentialGeometry.Topology.VectorBundle.RankOneQuotient.Descend
 import DifferentialGeometry.Topology.VectorBundle.NormPreservingDisc
 import DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotientSmoothModels
 
-/-!
-# The surface-soul rows of LFR51 (rank-one normal bundles over a closed surface)
-
-Lane LFR54-ROW, group G2. Frozen blueprint master207A, LFR51 (A:29309), table (LFR51.1), rows
-`S² | S² × ℝ`, `T² | T² × ℝ`, `ℝP² | o(ℝP²)`, `K | o(K)`, and the identification (LFR51.2)
-`Ê ≅ (S̃_or × ℝ)/((x, t) ∼ (τ x, -t))` with the absolute-value fibre norm. For a smooth Riemannian
-line bundle `V` over a closed surface `B` (charted on `E2`) with an oriented total space and a
-`C^n` base metric of `K ≥ 0` (`n ≥ 2`):
-
-* `rankOneParam_package`: for a unit map `ν : Σ → S(V)` intertwining an involution `τ` with
-  `v ↦ -v`, the base is the double cover `proj ∘ ν` with fibres `{p, τ p}`, and
-  `Φ (p, t) = t • ν p` is smooth, onto, identifies exactly `(p, t) ∼ (τ p, -t)`, `‖Φ (p, t)‖ = |t|`
-  (LFR51.2);
-* `nonempty_baseOrientation_of_not_isPreconnected`: a disconnected unit sphere bundle and an
-  oriented total space orient the base (the unit sphere bundle is the tangent orientation cover,
-  Codex X112);
-* `exists_sphereAntipodalQuotient_diffeomorph_of_antipodal_unit_map`: an antipodal unit map
-  identifies the base with the fixed `ℝP²` model `SphereAntipodalQuotient`;
-* `trivialProdDiffeomorph`, `exists_normClosedDisc_diffeomorph_trivial_of_prod`: product ↔ trivial
-  bundle, and the closed disc bundle of a norm-preserving product row is that of the trivial line;
-* `exists_surface_soul_bundle_type` (the surface clause of the LFR51 row): `S² × ℝ` or flat
-  `T² × ℝ` (disconnected unit sphere bundle, closed disc bundle = that of the trivial line), or
-  `o(ℝP²)` (base `≅ ℝP²`), or `o(K)` (base the double cover `T² → B` with deck
-  `(x, y) ↦ (x + ½, -y)`), each with its (LFR51.2) identification.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -49,7 +23,7 @@ local notation "E2" => EuclideanSpace ℝ (Fin 2)
 local notation "S2" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 local notation "T2" => AddCircle (1 : ℝ) × AddCircle (1 : ℝ)
 local notation "RP2" =>
-  DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.SphereAntipodalQuotient
+  DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.SphereAntipodalQuotient
 
 section Product
 
@@ -58,7 +32,6 @@ variable {EB : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB]
   (B : Type*) [TopologicalSpace B] [ChartedSpace HB B]
   (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- The product `B × E` is the total space of the trivial bundle (`(b, x) ↦ ⟨b, x⟩`). -/
 def trivialProdDiffeomorph :
     Diffeomorph (IB.prod 𝓘(ℝ, E)) (IB.prod 𝓘(ℝ, E)) (B × E) (TotalSpace E (Trivial B E)) ∞ where
   toFun z := ⟨z.1, z.2⟩
@@ -95,10 +68,6 @@ variable {EB : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB]
   {ES : Type*} [NormedAddCommGroup ES] [NormedSpace ℝ ES] {HS : Type*} [TopologicalSpace HS]
   {IS : ModelWithCorners ℝ ES HS} {S : Type*} [TopologicalSpace S] [ChartedSpace HS S]
 
-/-- **(LFR51.2) for a unit map.** A smooth injective unit map `ν : Σ → S(V)` onto the unit sphere
-bundle of a line bundle, intertwining `τ` with `v ↦ -v`: the base is the double cover
-`proj ∘ ν` with fibres `{p, τ p}`; `Φ (p, t) = t • ν p` is smooth and onto, identifies exactly
-`(p, t)` with `(τ p, -t)`, and carries `|t|` to the fibre norm. -/
 theorem rankOneParam_package (h1 : finrank ℝ F = 1)
     (ν : S → TotalSpace F V) (hν : ContMDiff IS (IB.prod 𝓘(ℝ, F)) ∞ ν)
     (hνS : ∀ p, ‖(ν p).2‖ = 1) (hνinj : Injective ν)
@@ -137,9 +106,6 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimension
   [FiberBundle F V] [VectorBundle ℝ F V] [ContMDiffVectorBundle ∞ F V (𝓡 2)]
   [IsContMDiffRiemannianBundle (𝓡 2) ∞ F V]
 
-/-- **A disconnected unit sphere bundle orients the base.** For a line bundle over a compact
-connected surface with an oriented total space, the unit sphere bundle is the tangent orientation
-double cover (X112); if it is not preconnected, the base is orientable. -/
 theorem nonempty_baseOrientation_of_not_isPreconnected [CompactSpace B] [T2Space B]
     [ConnectedSpace B] (h1 : finrank ℝ F = 1)
     (o : ManifoldOrientation ((𝓡 2).prod 𝓘(ℝ, F)) (TotalSpace F V) 3)
@@ -160,8 +126,6 @@ theorem nonempty_baseOrientation_of_not_isPreconnected [CompactSpace B] [T2Space
 
 omit [FiniteDimensional ℝ F] [IsManifold (𝓡 2) ∞ B] [ContMDiffVectorBundle ∞ F V (𝓡 2)]
   [IsContMDiffRiemannianBundle (𝓡 2) ∞ F V] in
-/-- **The `ℝP²` base.** An antipodal unit map identifies the base with the fixed `ℝP²` model
-`SphereAntipodalQuotient`, the class of `x` corresponding to the base point of `ν x`. -/
 theorem exists_sphereAntipodalQuotient_diffeomorph_of_antipodal_unit_map
     (h1 : finrank ℝ F = 1)
     (ν : S2 → TotalSpace F V) (hνS : ∀ x, ‖(ν x).2‖ = 1) (hνinj : Injective ν)
@@ -170,14 +134,14 @@ theorem exists_sphereAntipodalQuotient_diffeomorph_of_antipodal_unit_map
     (hνloc : IsLocalDiffeomorph (𝓡 2) (𝓡 2) ∞ (fun x => (ν x).proj)) :
     ∃ h : Diffeomorph (𝓡 2) (𝓡 2) B RP2 ∞, ∀ x,
       h (ν x).proj =
-        DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.SphereAntipodalQuotient.proj x := by
+        DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.SphereAntipodalQuotient.proj x := by
   classical
   let q : S2 → RP2 :=
-    DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.SphereAntipodalQuotient.proj
+    DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.SphereAntipodalQuotient.proj
   have hq : IsLocalDiffeomorph (𝓡 2) (𝓡 2) ∞ q :=
-    DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.SphereAntipodalQuotient.isLocalDiffeomorph_proj
+    DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.SphereAntipodalQuotient.isLocalDiffeomorph_proj
   have hqs : Surjective q :=
-    DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.SphereAntipodalQuotient.surjective_proj
+    DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.SphereAntipodalQuotient.surjective_proj
   let p : S2 → B := fun x => (ν x).proj
   have hps : Surjective p := by
     intro b
@@ -187,7 +151,7 @@ theorem exists_sphereAntipodalQuotient_diffeomorph_of_antipodal_unit_map
     exact ⟨x, by simp only [p, hx]⟩
   have hrel : ∀ x y, p x = p y ↔ q x = q y := by
     intro x y
-    rw [DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.SphereAntipodalQuotient.proj_eq_iff]
+    rw [DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.SphereAntipodalQuotient.proj_eq_iff]
     constructor
     · intro h
       exact eq_or_eq_of_proj_eq ν (fun x => -x) h1 hνS hνinj hνneg h.symm
@@ -195,7 +159,6 @@ theorem exists_sphereAntipodalQuotient_diffeomorph_of_antipodal_unit_map
       · rfl
       · change (ν x).proj = (ν (-x)).proj
         rw [hνneg x]
-  -- the map `B → ℝP²` through local inverses of `p`
   let f : B → RP2 := q ∘ surjInv hps
   have hf : ∀ x, f (p x) = q x := fun x =>
     (hrel (surjInv hps (p x)) x).mp (surjInv_eq hps (p x))
@@ -222,24 +185,12 @@ theorem exists_sphereAntipodalQuotient_diffeomorph_of_antipodal_unit_map
     rw [hc]
     exact hνloc.contMDiff
 
-/-- `dim (ℝ² × ℝ¹) = 2 + 1`. -/
 theorem finrank_euclideanTwo_prod_one : finrank ℝ (E2 × E1) = 2 + 1 := by
   rw [finrank_prod, finrank_euclideanSpace_fin, finrank_euclideanSpace_fin]
 
-/-- `dim ((ℝ × ℝ) × ℝ¹) = 2 + 1`. -/
 theorem finrank_real_prod_real_prod_one : finrank ℝ ((ℝ × ℝ) × E1) = 2 + 1 := by
   rw [finrank_prod, finrank_prod, finrank_self, finrank_euclideanSpace_fin]
 
-/-- **The surface clause of LFR51.** A smooth Riemannian line bundle over a compact connected
-surface (charted on `E2`) with an oriented total space and a `C^n` base metric of `K ≥ 0`
-(`n ≥ 2`) is one of the four rank-one rows of (LFR51.1):
-* `S² × ℝ` (unit sphere bundle not preconnected), norm-preserving, and `D(Ê)` is the closed unit
-  disc bundle of the trivial line over `S²`, through the same map;
-* `T² × ℝ` with the base metric flat (unit sphere bundle not preconnected), likewise;
-* `o(ℝP²)`: an antipodal unit map `ν`, the base `≅ ℝP²` (`SphereAntipodalQuotient`) with `[x] ↔ ν x`,
-  and (LFR51.2) `Ê ≅ (S² × ℝ)/((x, t) ∼ (-x, -t))`, fibre norm `|t|`;
-* `o(K)`: a Klein unit map `ν`, the base the double cover `proj ∘ ν : T² → B` with fibres
-  `{p, (p₁ + ½, -p₂)}`, and (LFR51.2) `Ê ≅ (T² × ℝ)/((p, t) ∼ ((p₁ + ½, -p₂), -t))`, norm `|t|`. -/
 theorem exists_surface_soul_bundle_type [CompactSpace B] [ConnectedSpace B] [T2Space B]
     (hd : finrank ℝ (E2 × F) = 2 + 1)
     (oN : SmoothOrientation ((𝓡 2).prod 𝓘(ℝ, F)) (TotalSpace F V))
@@ -271,7 +222,7 @@ theorem exists_surface_soul_bundle_type [CompactSpace B] [ConnectedSpace B] [T2S
       (∀ x, ν (-x) = ⟨(ν x).proj, -(ν x).2⟩) ∧
       IsLocalDiffeomorph (𝓡 2) (𝓡 2) ∞ (fun x => (ν x).proj) ∧
       (∃ h : Diffeomorph (𝓡 2) (𝓡 2) B RP2 ∞, ∀ x, h (ν x).proj =
-        DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.SphereAntipodalQuotient.proj x) ∧
+        DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.SphereAntipodalQuotient.proj x) ∧
       ContMDiff ((𝓡 2).prod 𝓘(ℝ, ℝ)) ((𝓡 2).prod 𝓘(ℝ, F)) ∞ (rankOneParam ν) ∧
       Surjective (rankOneParam ν) ∧
       (∀ q q' : S2 × ℝ, rankOneParam ν q' = rankOneParam ν q ↔ q' = q ∨ q' = (-q.1, -q.2)) ∧

@@ -66,7 +66,6 @@ theorem parameterTangent_ne_zero (z : AddCircle (1 : ℝ)) : parameterTangent z 
   rw [parameterTangent_coe]
   exact fun hz => (one_ne_zero : (1 : ℝ) ≠ 0) ((bijective_mfderiv_coe x).1 (hz.trans (map_zero _).symm))
 
-
 set_option backward.isDefEq.respectTransparency false in
 theorem contMDiff_parameterTangent :
     ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ).tangent ∞
@@ -112,7 +111,6 @@ theorem deriv_comp_coe {f : AddCircle (1 : ℝ) → F} {x : ℝ}
     (contMDiff_coe.mdifferentiableAt (by decide))
   rw [mfderiv_eq_fderiv] at hh
   exact congrArg (fun L : ℝ →L[ℝ] F => L (1 : ℝ)) hh
-
 
 theorem contMDiffAt_mfderiv_parameterTangent {f : AddCircle (1 : ℝ) → F}
     {m n : ℕ∞ω} {z : AddCircle (1 : ℝ)}
@@ -188,7 +186,6 @@ theorem exists_smul_parameterTangent (z : AddCircle (1 : ℝ))
     (fun t : ℝ => (t : AddCircle (1 : ℝ))) x (aR * 1) = v
   simpa only [mul_one] using ha
 
-
 section
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -204,7 +201,6 @@ theorem mfderiv_comp_coe {f : AddCircle (1 : ℝ) → M} {x : ℝ}
   exact congrArg (fun L => L (1 : ℝ)) (mfderiv_comp (I := 𝓘(ℝ, ℝ))
     (I' := 𝓘(ℝ, ℝ)) (I'' := I) (f := fun y : ℝ => (y : AddCircle (1 : ℝ)))
     (g := f) x hf (contMDiff_coe.mdifferentiableAt (by simp)))
-
 
 end
 

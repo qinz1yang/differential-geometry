@@ -1,20 +1,12 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.EmbeddedPieces
 import DifferentialGeometry.Topology.ThreeManifold.CutCap
 
-/-!
-# The actual output ledger of a controlled cut and cap
-
-All presentations live on components of the actual capped carrier. Original seam maps are
-recorded only on their source. Piece origins need not be injective and are constrained only
-where the new piece meets the retained core. Uncut compact maps record orientation separately.
--/
-
 set_option autoImplicit false
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Topology GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 universe u
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 structure CappedMixedRefinement {M : ConnectedClosedOrientedManifold.{u} 3}
     {Q : ClosedOrientedManifold.{u} 3}
@@ -63,5 +55,4 @@ structure CappedMixedRefinement {M : ConnectedClosedOrientedManifold.{u} 3}
     ∃ y : X.tubes.core, y.val = T.cutMap x.val ∧ X.capping.coreInclusion y =
       ((presentation (uncut i).1).cutMap (uncutDiffeomorph i x).val).val
 
-
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

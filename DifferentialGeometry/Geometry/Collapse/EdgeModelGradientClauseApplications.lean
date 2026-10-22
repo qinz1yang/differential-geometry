@@ -1,18 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.EdgeModelGradientClause
 
-/-!
-# Consumer of LFR28 B7: `hGgrad` of (LFR28.4) from LFR24's rescaled gradient clause
-
-`edgeModel_gradient_clause_of_rescaled_carrier`: on the isometric product chart
-`Θ : ℝ × S → N` (`e ∘ Θ = (t, ψ ·)`, `Θ^*G = dt² + κ`), with R2's rescaled carrier metric
-`κΔ = Δ⁻² κ` and its direction transfer, a smoothing `F` of the distance to `s₀` on the rescaled
-carrier `(S, Δ⁻¹ d)` that is smooth on an open `O_F ⊇ {3/4 ≤ Δ⁻¹ d(·, s₀) ≤ 91/10}` with the
-all-direction gradient clause of error `ε` there (the exported clause of
-`finiteSurface_edge_model_core_global`, B6) gives the model gradient clause `hGgrad` of
-`eventually_abs_mvfderiv_edgeQuotient_comp_sub_model_le` (F7-LFR28B G3) VERBATIM, for
-`G_N = Δ · F ∘ (Θ⁻¹ ·).2`, `Φ = e`, `z₀ = ψ s₀`, `ε_N = ε`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -28,8 +15,6 @@ attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddC
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 
-/-- **LFR28 B7 (binding).** The model gradient clause `hGgrad` of `(LFR28.4)` for
-`G_N = Δ · F ∘ (Θ⁻¹ ·).2` from the rescaled gradient clause of LFR24's smoothing `F`. -/
 theorem edgeModel_gradient_clause_of_rescaled_carrier {N W S : Type} [MetricSpace N]
     [ChartedSpace E3 N] [IsManifold 𝓘(ℝ, E3) ∞ N] [CompleteSpace N]
     [RiemannianBundle (fun x : N => TangentSpace 𝓘(ℝ, E3) x)]

@@ -2,29 +2,12 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroLocal
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorCut
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorBudget
 
-/-!
-# LC88 / BCP04, packet P3c start: the zero stratum stays far from the boundary (BDRY-3)
-
-Lemma L-Z of sheet-BDRY-2 §P3c (review 45 §2.3: the zero family has centres in `U₁ = {D > 10}`
-without any `V·Λ` smallness). For an export packet `P` of the boundary collar (tolerance
-`ε ≤ β₁²/1000`, threshold `w₀ ≤ β₁²/1000`) and a scale `ρ` with the collar smallness
-`ρ ≤ β₁³/2000` on the collar heights `z ≤ 96`:
-* `one_le_rank_of_distance_band_BDRY3`: every `x` with `10 < D(x) ≤ 85` has scaled splitting rank
-  at least `1` (localisation E.4 at `b = 85` gives a collar point of height `< 92`; X121's small
-  ball height band puts its packet height in `(5, 95)` and its collar height in `(6, 93)`; KL 16.4's
-  adapted coordinate at `L = 0` splits it);
-* `ofReal_eightyFive_lt_of_rank_eq_zero_BDRY3`: hence a rank-zero point with `D > 10` has `D > 85`;
-* `ofReal_ten_lt_of_near_far_zero_BDRY3` (consumer, the centre margin): a point `v ∈ W°` whose
-  `d_ĝ`-distance to a point `z` with `D(z) > 85` is below `V ρ(v)`, with BCP04.a at `v`
-  (`ρ(v) < (D(v) + 3)/n`) and `13 V < 75 n`, has `D(v) > 10` (needs only `ĝ ≥ g°`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set
-open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic GC.Endpoint GC.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff ENNReal
 
@@ -32,15 +15,11 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 universe u
 
-
 section Packet
 
 variable {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier}
   {K : ℕ} {A : ℝ → ℝ} {w₀ ε : ℝ}
 
-/-- **The collar packet over PRESCRIBED premises.** The producer of
-`BoundaryCollarPacket.nonempty_of_premises` keeps the given premises: some collar packet has
-exactly them (in particular the given cusp structure). -/
 theorem exists_boundaryCollarPacket_premises_eq_BDRY3 (P : BoundaryCollapsePremises W g K A w₀)
     (hK : 2 ≤ K) (hw : w₀ ≤ 1 / 6408) (hε : 0 < ε) (hε1 : ε ≤ 1) :
     ∃ Q : BoundaryCollarPacket W g K A w₀ ε, Q.toBoundaryCollapsePremises = P := by
@@ -79,8 +58,6 @@ theorem exists_boundaryCollarPacket_premises_eq_BDRY3 (P : BoundaryCollapsePremi
   · intro i q hq u w
     exact (P.cusp.collar i).sectional_pinching hK (P.cusp.collar i).delta_nonneg hw hq u w
 
-/-- **The export packet over a prescribed cusp structure** (connected carrier, `2 ≤ K`,
-`w₀ ≤ 1/6408`, `0 < ε ≤ 1/1000`): some export packet has `P.cusp = B`. -/
 theorem exists_boundaryExportPacket_cusp_eq_BDRY3 [ConnectedSpace W.Carrier]
     (B : NearlyCuspidalBoundary W g K w₀) (hv : boundaryVolumeCollapsed W g w₀)
     (hd : curvatureDerivativesControlled g K A w₀) (hK : 2 ≤ K) (hw : w₀ ≤ 1 / 6408)
@@ -99,9 +76,6 @@ section Kernel
 variable {W : CompactCarrier.{u}} [ConnectedSpace W.Carrier]
   {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {A : ℝ → ℝ} {w₀ ε : ℝ}
 
-/-- **L-Z (kernel).** For an export packet with tolerance and threshold below `β₁²/1000` and a scale
-with the collar smallness `ρ ≤ β₁³/2000` on the collar heights `≤ 96`, every point at boundary
-distance in `(10, 85]` has scaled splitting rank at least `1`. -/
 theorem one_le_rank_of_distance_band_BDRY3 (P : BoundaryExportPacket W g K A w₀ ε)
     (ρ : W.Carrier → ℝ) (hρ : ∀ x, 0 < ρ x) (βs : ℕ → ℝ) (hβ : 0 < βs 1) (hβ1 : βs 1 < 1)
     (hδβ : w₀ ≤ βs 1 ^ 2 / 1000) (hεβ : ε ≤ βs 1 ^ 2 / 1000)
@@ -139,8 +113,6 @@ theorem one_le_rank_of_distance_band_BDRY3 (P : BoundaryExportPacket W g K A w�
     (by simpa only [hqy] using hη5.le) (by simpa only [hqy] using hη95.le)
   rwa [hqy] at hrank
 
-/-- **L-Z, contrapositive form.** Under the hypotheses of `one_le_rank_of_distance_band_BDRY3`, a
-rank-zero point at boundary distance `> 10` is at boundary distance `> 85`. -/
 theorem ofReal_eightyFive_lt_of_rank_eq_zero_BDRY3 (P : BoundaryExportPacket W g K A w₀ ε)
     (ρ : W.Carrier → ℝ) (hρ : ∀ x, 0 < ρ x) (βs : ℕ → ℝ) (hβ : 0 < βs 1) (hβ1 : βs 1 < 1)
     (hδβ : w₀ ≤ βs 1 ^ 2 / 1000) (hεβ : ε ≤ βs 1 ^ 2 / 1000)
@@ -158,9 +130,6 @@ end Kernel
 
 attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
 
-/-- **The centre margin (consumer).** For `ĝ ≥ g°` on `W°`, a point `v ∈ W°` within `d_ĝ`-distance
-`V ρ(v)` of a point `z` with `D(z) > 85`, with BCP04.a at `v` and `13 V < 75 n`, lies in
-`U₁ = {D > 10}`. -/
 theorem ofReal_ten_lt_of_near_far_zero_BDRY3 (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
     (g : SmoothRiemannianMetric W.model W.Carrier)
     (ĝ : SmoothRiemannianMetric (𝓡 3) (W.pieceInterior ⊤))
@@ -185,7 +154,6 @@ theorem ofReal_ten_lt_of_near_far_zero_BDRY3 (W : CompactCarrier.{u}) [Connected
     have hd00 : d = 0 := le_antisymm (not_lt.mp hd0') hd0
     rw [hd00] at hbcp
     simp at hbcp
-  -- BCP04.a at `v`: `n ρ(v) < d + 3 ≤ 13`
   have hnρ : n * ρv < d + 3 := by
     rw [div_lt_div_iff₀ (by linarith) hρv] at hbcp
     nlinarith

@@ -9,9 +9,10 @@ import DifferentialGeometry.Analysis.Integration.L2.Hilbert.SmoothSectionMap
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.DeTurckRemainderPathTimeJet.JointSmoothness
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.DeTurckRemainderPathTimeJet.OneMinusConnectionLaplacianNormContinuity
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.DeTurckRemainderPathTimeJet.FiniteOrderPairing
+
 open DifferentialGeometry.Analysis.Sobolev.CSupTensor
     DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev.SmoothCcTensorHs
-    DifferentialGeometry.PDE.RicciFlow
+    DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -229,7 +230,7 @@ private theorem reconChartRepr_jointContMDiffOn
   classical
   set gfam : ℝ → SmoothRiemannianMetric I M :=
     fun t : ℝ => tensorSectionRealizeMetric (I := I) g₀ (F t) hδ_lt (hδ t) with hgfam
-  have hJ : DifferentialGeometry.PDE.RicciFlow.JointChartGramSmooth (I := I) T gfam :=
+  have hJ : DifferentialGeometry.RicciFlow.JointChartGramSmooth (I := I) T gfam :=
     jointChartGramSmooth_of_spectralSmooth_timeSmooth (I := I) (M := M)
       g₀ hT F hδ_lt hδ φ hφ_smooth hcoeff hmodemass
   have hRHS_swap : ContMDiffOn (I.prod 𝓘(ℝ, ℝ))
@@ -392,7 +393,7 @@ private theorem reconSec_jointContMDiffOn
   classical
   set gfam : ℝ → SmoothRiemannianMetric I M :=
     fun t : ℝ => tensorSectionRealizeMetric (I := I) g₀ (F t) hδ_lt (hδ t) with hgfam
-  have hJ : DifferentialGeometry.PDE.RicciFlow.JointChartGramSmooth (I := I) T gfam :=
+  have hJ : DifferentialGeometry.RicciFlow.JointChartGramSmooth (I := I) T gfam :=
     jointChartGramSmooth_of_spectralSmooth_timeSmooth (I := I) (M := M)
       g₀ hT F hδ_lt hδ φ hφ_smooth hcoeff hmodemass
   have hRHS_swap : ContMDiffOn (I.prod 𝓘(ℝ, ℝ))

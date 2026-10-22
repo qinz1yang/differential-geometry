@@ -5,27 +5,6 @@ import DifferentialGeometry.Topology.Manifold.EuclideanBoundaryCoordinates
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Chart
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorphTrans
 
-/-!
-# LFR48 on the re-charted carrier (lane LFR49-FIN, group G1)
-
-LFR49's noncompact branch (master207A, LFR49, A:29096) needs SMOOTH comparison maps FROM the
-re-charted soul carrier `N' = CarrierRechart e Λ` (LFR49-A, `CarrierRechart.lean`). The chart
-transfer `CarrierRechart.exists_comparison_data` gives LFR48's input on `N'` at order `K' = 2`,
-except that LFR48 (`exists_smooth_comparison_maps_of_finite_limit`) wants the base point in the
-source of EVERY comparison map, while the exhaustion only gives it eventually.
-
-* `exists_partialDiffeomorph_mem_source_apply_eq`: between two smooth manifolds over the same
-  vector space any point is sent to any point by a smooth partial diffeomorphism (chart,
-  translation, inverse chart).
-* `CarrierRechart.exists_smooth_comparison_maps`: the comparison maps of order `≥ 2` of a finite
-  model `N` (exhaustion, `C¹` coefficient convergence, distortion at `q`) give SMOOTH pointed
-  comparison maps `jt` from `N'` with `jt i ⟨q⟩ = j i q` for EVERY `i`, exhaustion, `C¹`
-  convergence to the transported metric in every chart of `N'`, distortion at `⟨q⟩` and the
-  strict-radius coverage. The finitely many indices with `q ∉ (j i).source` are replaced by the
-  partial diffeomorphisms of the first item before LFR48 is applied; all clauses of LFR48's input
-  are insensitive to finitely many indices.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -37,7 +16,7 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.MetricSmoothing
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 section Fallback
 
@@ -45,8 +24,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
   {P : Type*} [TopologicalSpace P] [ChartedSpace E P] [IsManifold 𝓘(ℝ, E) ∞ P]
 
-/-- Between two smooth manifolds over the same vector space, any point is sent to any point by a
-smooth partial diffeomorphism: the chart at `x`, a translation, the inverse chart at `y`. -/
 theorem exists_partialDiffeomorph_mem_source_apply_eq (x : M) (y : P) :
     ∃ Φ : PartialDiffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) M P ∞, x ∈ Φ.source ∧ Φ x = y := by
   let c := DifferentialGeometry.PartialDiffeomorph.extChartAt 𝓘(ℝ, E) ∞ x
@@ -79,12 +56,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {Y : ℕ → Type*} [∀ i, MetricSpace (Y i)] [∀ i, ChartedSpace E (Y i)]
   [∀ i, IsManifold 𝓘(ℝ, E) ∞ (Y i)] [∀ i, SigmaCompactSpace (Y i)] [∀ i, CompleteSpace (Y i)]
 
-/-- **LFR48 on the re-charted carrier.** Comparison maps `j i : N → Y i` of order `≥ 2` with
-exhaustion, `C¹` coefficient convergence to `G` and distortion at `q` give SMOOTH comparison
-maps `jt i` from `N' = CarrierRechart e Λ` (`e` of class `C^s`, the transported metric of order
-`m ≥ 1`, `m ≤ n`, `m + 1 ≤ s`) with `⟨q⟩` in every source and `jt i ⟨q⟩ = j i q` for EVERY `i`,
-exhaustion, `C¹` convergence to the transported metric in every chart of `N'`, distortion at
-`⟨q⟩`, and the coverage `B(jt i ⟨q⟩, a) ⊆ jt i (B(⟨q⟩, b))` for `0 < a < b`. -/
 theorem CarrierRechart.exists_smooth_comparison_maps (Λ : (EB × F) ≃L[ℝ] E) {s : ℕ∞}
     (e : X ≃ₘ^s⟮𝓘(ℝ, EB).prod 𝓘(ℝ, F), 𝓘(ℝ, E)⟯ N) {m n : ℕ∞ω}
     (G : ContMDiffRiemannianMetric 𝓘(ℝ, E) n E (TangentSpace 𝓘(ℝ, E) : N → Type _))
@@ -130,7 +101,6 @@ theorem CarrierRechart.exists_smooth_comparison_maps (Λ : (EB × F) ≃L[ℝ] E
     norm_num
   obtain ⟨jc, hjc, hsrc, hcexh, hcconv, hcdist⟩ :=
     CarrierRechart.exists_comparison_data Λ e (m := 1) G h1n h1s g h1k j q hexh hconv hdist
-  -- the finitely many indices with `q ∉ (j i).source`
   have hfb : ∀ i, ∃ Φ : PartialDiffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) (CarrierRechart e.toHomeomorph Λ)
       (Y i) ∞, (⟨q⟩ : CarrierRechart e.toHomeomorph Λ) ∈ Φ.source ∧ Φ ⟨q⟩ = j i q :=
     fun i => exists_partialDiffeomorph_mem_source_apply_eq _ _

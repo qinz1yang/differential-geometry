@@ -3,11 +3,10 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Re
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.Reparametrization
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 
-
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Set MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
@@ -18,7 +17,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   {D : RealTimeInterval}
 
-
 theorem lLength_nonneg_of_scalar_nonneg
     (S : SolutionOn (I := I) (M := M) D) (T : ℝ) {tau : ℝ} (htau : 0 ≤ tau)
     (hscalar : ∀ s ∈ Icc 0 tau, ∀ x : M, 0 ≤ S.scalar (T - s) x) (gamma : ℝ → M) :
@@ -28,7 +26,6 @@ theorem lLength_nonneg_of_scalar_nonneg
   exact mul_nonneg (Real.sqrt_nonneg s) (add_nonneg (hscalar s hs (gamma s))
     (lSpeedSq_nonneg S T gamma s))
 
-
 theorem lCost_nonneg_of_scalar_nonneg
     (S : SolutionOn (I := I) (M := M) D) (T : ℝ) {tau : ℝ} (htau : 0 ≤ tau)
     (hscalar : ∀ s ∈ Icc 0 tau, ∀ x : M, 0 ≤ S.scalar (T - s) x) (p q : M) :
@@ -36,7 +33,6 @@ theorem lCost_nonneg_of_scalar_nonneg
   apply Real.sInf_nonneg
   rintro value ⟨alpha, _hsmooth, _hstart, _hend, rfl⟩
   exact lLength_nonneg_of_scalar_nonneg S T htau hscalar (squareRootReparametrization alpha)
-
 
 theorem lCost_le_stationary_path
     (S : SolutionOn (I := I) (M := M) D) (T : ℝ) {tau : ℝ} (htau : 0 ≤ tau)
@@ -47,7 +43,6 @@ theorem lCost_le_stationary_path
     rintro value ⟨alpha, _hsmooth, _hstart, _hend, rfl⟩
     exact lLength_nonneg_of_scalar_nonneg S T htau hscalar (squareRootReparametrization alpha)
   · exact ⟨fun _ => p, contMDiff_const, rfl, rfl, rfl⟩
-
 
 theorem reducedCost_at_pole_le
     (S : SolutionOn (I := I) (M := M) D) (T : ℝ) {tau : ℝ} (htau : 0 < tau)
@@ -108,4 +103,4 @@ theorem reducedCost_at_pole_le
       rw [pow_succ, hsqrtSq]
       field_simp [hsqrt.ne']
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

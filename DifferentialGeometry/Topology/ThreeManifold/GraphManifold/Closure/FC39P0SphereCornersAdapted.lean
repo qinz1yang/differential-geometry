@@ -5,40 +5,20 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0S
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0Adapted
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0SphereJointJunctions
 
-/-!
-# FC39 producer, packet P0 (gate 1): the S³ adapted edge–rim data, parametric in the junctions
-
-Part C of the circle kind of the S³ inhabitant. For EVERY joint junction structure `J`:
-
-* the WIDE rows `sphereRowsW J` (labelled tubes `sphereLabelledTubesW J`), their global face
-  functions `sphereGlobalFacesW J`, `spherePreparedW J` and the labelled corner compatibility
-  `sphereLabelledCompatibilityW J` (the G3 proofs; only the raw tube is wider);
-* the safe neighbourhoods `sphereSafe J : ProducerSafeNeighbourhoods (sphereRowsW J)`: the shared
-  face neighbourhood `sphereSharedSafeFamily` (`q₀ < −4/5`), the safe corner bases = the wide corner
-  chart images of the box `|x|, |y| < 9/4`; their closures lie in the compact images of the closed
-  boxes (`q₀ ≥ −3/5 − 9/64`), pairwise disjoint;
-* **`sphereAdaptedEdgeRimData J : AdaptedEdgeRimData (spherePreparedW J) (sphereSafe J)`**: edge layer
-  `sphereEdgeLayer`, circle region `sphereCircleRegion`, rim layer `sphereRimLayer`, rim product
-  `sphereRimLayer_rimProduct`; the closure of every rim target (`|x|, |y| < 2`) lies in the closed box
-  `|x|, |y| ≤ 2`, inside the safe tube; the rounding differs from `C₁` only on the unit boxes.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
-
-/-! ## Generic: tubes over disjoint base sets -/
 
 theorem CircleBundle.tube_disjoint_CIRCC {W : CompactCarrier.{u}} {R : CircleBundle W}
     {V V' : Set R.Base} (h : Disjoint V V') : Disjoint (R.tube V) (R.tube V') := by
@@ -51,8 +31,6 @@ theorem CircleBundle.tube_disjoint_CIRCC {W : CompactCarrier.{u}} {R : CircleBun
 theorem CircleBundle.tube_mono_CIRCC {W : CompactCarrier.{u}} {R : CircleBundle W}
     {V V' : Set R.Base} (h : V ⊆ V') : R.tube V ⊆ R.tube V' :=
   image_mono (preimage_mono h)
-
-/-! ## Wide targets of distinct corners are disjoint -/
 
 theorem circPlaneTargetW_disjoint {σ₁ σ₁' σ₂ σ₂' : Bool} (h : (σ₁, σ₁') ≠ (σ₂, σ₂')) :
     Disjoint (circPlaneTargetW σ₁ σ₁') (circPlaneTargetW σ₂ σ₂') := by
@@ -88,13 +66,9 @@ theorem circTubeBaseW_disjoint {e e' : sphereEdgeBundle.EdgeEnd} (h : e ≠ e') 
   exact Set.disjoint_left.1 (circPlaneTargetW_disjoint fun h' => h (circEnd_injective h'))
     (mem_circTubeBaseW.1 hc) (mem_circTubeBaseW.1 hc')
 
-/-! ## The wide corner map and compact boxes -/
-
-/-- The wide corner map `(θ, v) ↦ J(k_{b,e}(v), θ)`. -/
 def circWideMap (b e : Bool) (p : Circle × (ℝ × ℝ)) : sphereW.Carrier :=
   sphereCircleChart (sphereCircleEquiv.symm (circPlaneMap b (b ^^ e) p.2), p.1)
 
-/-- The closed square `[−ρ, ρ]²`. -/
 def circClosedSquare (ρ : ℝ) : Set (ℝ × ℝ) :=
   Icc (-ρ) ρ ×ˢ Icc (-ρ) ρ
 
@@ -125,7 +99,6 @@ theorem isCompact_circWideMap_square (b e : Bool) {ρ : ℝ} (hρ : ρ < 5 / 2) 
   (isCompact_univ.prod (isCompact_Icc.prod isCompact_Icc)).image_of_continuousOn
     ((continuousOn_circWideMap b e).mono (prod_mono subset_rfl (circClosedSquare_subset hρ)))
 
-/-- The saturated tube over a wide corner image is the image of the wide corner map. -/
 theorem tube_circCornerChartW_image (b e : Bool) {S : Set (ℝ × ℝ)} (hS : S ⊆ rimBox (5 / 2)) :
     sphereCircleBundle.tube (circCornerChartW b e '' S) = circWideMap b e '' (univ ×ˢ S) := by
   refine (sphereCircleBundle_tube _).trans ?_
@@ -140,7 +113,6 @@ theorem tube_circCornerChartW_image (b e : Bool) {S : Set (ℝ × ℝ)} (hS : S 
     change sphereCircleChart ((circCornerChartW b e v).val, θ) = sphereCircleChart _
     rw [circCornerChartW_val b e (hS hv)]
 
-/-- The stereographic height on the image of the closed square `[−9/4, 9/4]²` is `> −4/5`. -/
 theorem sphereHeight_circWideMap (b e : Bool) {p : Circle × (ℝ × ℝ)}
     (hp : p.2 ∈ circClosedSquare (9 / 4)) : -4 / 5 < sphereHeight (circWideMap b e p) := by
   have hv : p.2 ∈ rimBox (5 / 2) := circClosedSquare_subset (by norm_num) hp
@@ -161,12 +133,9 @@ theorem sphereHeight_circWideMap (b e : Bool) {p : Circle × (ℝ × ℝ)}
   · change 3 / 5 - circHeight _ = _ at hs
     linarith
 
-/-! ## The wide rows, global faces and labelled compatibility -/
-
 variable (J : JunctionsV2 sphereW (BoundaryTori.empty sphereW) sphereZeroDomains sphereCuspCores
   sphereSlimPieces sphereEdgeBundle sphereCircleBundle)
 
-/-- **The S³ rows with the WIDE labelled tubes.** -/
 def sphereRowsW : FC39RowsV2 sphereW (BoundaryTori.empty sphereW) where
   zero := sphereZeroDomains
   cusp := sphereCuspCores
@@ -184,7 +153,6 @@ theorem circDefining_canonicalW (e : sphereEdgeBundle.EdgeEnd) (c : sphereCircle
   rw [circTubeChartW_eq]
   exact circDefining_canonical J e c
 
-/-- **The global face functions of the wide S³ rows.** -/
 def sphereGlobalFacesW : GlobalFaceFunctions (sphereRowsW J) where
   base := ⊤
   cbase_subset _ _ := trivial
@@ -206,12 +174,10 @@ def sphereGlobalFacesW : GlobalFaceFunctions (sphereRowsW J) where
   double_registered c _ f f' hne h h' := circDefining_double_registered J c f f' hne h h'
   canonical_near_corner e c _ := circDefining_canonicalW J e c
 
-/-- **The wide S³ prepared rows.** -/
 def spherePreparedW : FC39Prepared sphereW (BoundaryTori.empty sphereW) where
   rows := sphereRowsW J
   globalFaces := sphereGlobalFacesW J
 
-/-- The global face link for the wide rows (`faceIndex = id`). -/
 def sphereGlobalFaceLinkW :
     GlobalFaceLink (sphereGlobalFacesW J) sphereCircleRegion sphereCircleRestriction where
   range_subset _ _ := trivial
@@ -225,7 +191,6 @@ theorem sphereRim_target_in_tubeW (h : Fin 2) (b : Bool) :
   rcases sphereRim_target_in_tube h b hx with ⟨y, hy, rfl⟩
   exact ⟨y, circTubeBase_subset_W (sphereEdgeEndEquiv (h, b)) hy, rfl⟩
 
-/-- **The S³ labelled corner compatibility for the wide rows.** -/
 def sphereLabelledCompatibilityW :
     LabelledCornerCompatibility (spherePreparedW J) sphereEdgeLayer sphereCircleRegion
       sphereRimLayer where
@@ -242,9 +207,6 @@ def sphereLabelledCompatibilityW :
   target_full h b := sphereRim_target_full h b
   target_in_raw_tube h b := sphereRim_target_in_tubeW h b
 
-/-! ## The safe neighbourhoods -/
-
-/-- The safe corner base of an endpoint: the wide corner image of the box `|x|, |y| < 9/4`. -/
 def circSafeBase (e : sphereEdgeBundle.EdgeEnd) : TopologicalSpace.Opens sphereCircleBaseOpens :=
   ⟨circCornerChartW (circEndSide e) (circEndEnd e) '' rimBox (9 / 4),
     (circCornerChartW (circEndSide e) (circEndEnd e)).toOpenPartialHomeomorph.isOpen_image_of_subset_source
@@ -264,7 +226,6 @@ theorem rimBase_mem_circSafeBase (e : sphereEdgeBundle.EdgeEnd) : J.rimBase e.1 
   rw [rimBase_eq_circCorner J e]
   exact ⟨(0, 0), ⟨by norm_num, by norm_num⟩, rfl⟩
 
-/-- **The closure of a safe tube** lies in the compact image of the closed square `[−9/4, 9/4]²`. -/
 theorem closure_tube_circSafeBase (e : sphereEdgeBundle.EdgeEnd) :
     closure (sphereCircleBundle.tube (circSafeBase e : Set sphereCircleBaseOpens)) ⊆
       circWideMap (circEndSide e) (circEndEnd e) '' (univ ×ˢ circClosedSquare (9 / 4)) := by
@@ -303,7 +264,6 @@ theorem circSafe_off_shared (e : sphereEdgeBundle.EdgeEnd) :
     closure_sphereSharedNear hx'
   linarith
 
-/-- **The S³ shared safe neighbourhoods** (`SharedSafe` for the wide rows). -/
 theorem sphereSharedSafe : SharedSafe (sphereRowsW J) sphereSharedSafeFamily where
   face_subset σ := sphereSharedSafe_face_subset σ
   closure_disjoint := sphereSharedSafe_closure_disjoint
@@ -311,7 +271,6 @@ theorem sphereSharedSafe : SharedSafe (sphereRowsW J) sphereSharedSafeFamily whe
   off_region σ := sphereSharedSafe_off_region σ
   off_external _ i := i.elim0
 
-/-- **The S³ producer safe neighbourhoods** for the wide rows. -/
 def sphereSafe : ProducerSafeNeighbourhoods (sphereRowsW J) where
   shared := sphereSharedSafeFamily
   shared_safe := sphereSharedSafe J
@@ -322,9 +281,6 @@ def sphereSafe : ProducerSafeNeighbourhoods (sphereRowsW J) where
   corner_off_external _ i := i.elim0
   corner_off_shared e _ := circSafe_off_shared e
 
-/-! ## The adapted edge–rim data -/
-
-/-- **The closure of a rim target lies in its safe tube.** -/
 theorem closure_circRim_target_subset (h : Fin 2) (b : Bool) :
     closure (circRim (finTwoEquiv h) b).target ⊆
       sphereCircleBundle.tube (circSafeBase (sphereEdgeEndEquiv (h, b)) : Set sphereCircleBaseOpens) := by
@@ -345,7 +301,6 @@ theorem closure_circRim_target_subset (h : Fin 2) (b : Bool) :
     (isCompact_circWideMap_square _ _ (by norm_num)).isClosed |>.trans ?_
   exact image_mono (prod_mono subset_rfl (circClosedSquare_subset (by norm_num)))
 
-/-- **The rounding differs from `C₁` only inside the safe tubes.** -/
 theorem sphere_rounding_in_safe :
     Subtype.val '' (sphereCircleProj ⁻¹'
         symmDiff {c | circRounding c ≤ 0} sphereCircleCbase) ⊆
@@ -369,7 +324,6 @@ theorem sphere_rounding_in_safe :
   rw [circEndOfCorner_apply, circEndSide_apply, circEndEnd_apply, Equiv.apply_symm_apply, ← hvk]
   exact ⟨v, rimBox_mono_CIRCC (by norm_num) hv, rfl⟩
 
-/-- **The S³ adapted edge–rim data** for every joint junction structure `J`. -/
 def sphereAdaptedEdgeRimData : AdaptedEdgeRimData (spherePreparedW J) (sphereSafe J) where
   edges := sphereEdgeLayer
   circ := sphereCircleRegion
@@ -383,7 +337,6 @@ def sphereAdaptedEdgeRimData : AdaptedEdgeRimData (spherePreparedW J) (sphereSaf
   rim_closure_in_safe h b := closure_circRim_target_subset h b
   rounding_in_safe := sphere_rounding_in_safe
 
-/-- **Regression test C on the wide S³ rows** (the rows of the certificate). -/
 theorem sphereRegressionCW (h : Fin 2) (b : Bool) :
     DryCircleLink sphereEdgeBundle sphereCircleBundle sphereCircleRegion ∧
       DryCircleLink sphereEdgeBundle sphereCircleBundle (swapAxesRegion sphereCircleRegion) ∧
@@ -397,24 +350,19 @@ theorem sphereRegressionCW (h : Fin 2) (b : Bool) :
   regressionC_projected sphereRimLayer (sphereLabelledCompatibilityW J) h b _ 1
     (circRim_vertex_side J h b)
 
-/-! ## At the actual S³ junctions `sphereJunctions` (FC39-JOINT) -/
-
-/-- **The S³ adapted edge–rim data at the actual junctions.** -/
 def sphereJointAdaptedEdgeRimData :
     AdaptedEdgeRimData (spherePreparedW sphereJunctions) (sphereSafe sphereJunctions) :=
   sphereAdaptedEdgeRimData sphereJunctions
 
-/-- **The S³ labelled corner compatibility at the actual junctions.** -/
 def sphereJointLabelledCompatibility :
     LabelledCornerCompatibility (spherePreparedW sphereJunctions) sphereEdgeLayer
       sphereCircleRegion sphereRimLayer :=
   sphereLabelledCompatibilityW sphereJunctions
 
-/-- **Regression test C at the actual junctions** (south handle, both ends). -/
 theorem sphereJointRegressionC (b : Bool) :
     DryCircleLink sphereEdgeBundle sphereCircleBundle (swapAxesRegion sphereCircleRegion) ∧
       IsEmpty (LabelledCornerCompatibility (spherePreparedW sphereJunctions) sphereEdgeLayer
         (swapAxesRegion sphereCircleRegion) sphereRimLayer.swap) :=
   ⟨(sphereRegressionCW sphereJunctions 0 b).2.1, (sphereRegressionCW sphereJunctions 0 b).2.2.2.2⟩
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

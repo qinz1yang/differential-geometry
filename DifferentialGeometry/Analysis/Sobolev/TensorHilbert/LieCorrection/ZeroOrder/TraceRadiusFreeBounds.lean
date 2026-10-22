@@ -13,7 +13,7 @@ set_option autoImplicit false
 open Bundle Manifold DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff BigOperators
 
-namespace DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Integral.Connection
@@ -343,4 +343,4 @@ theorem trace_grid_rf
     trace_grid_of (I := I) (M := M) p g₀ CD S hCD_nn hCD hS_nn hS
       g₁ P htie hδ_le hδ_nonneg hbound σ i x
 
-end DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.RicciFlow.IntrinsicSpectral

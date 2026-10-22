@@ -1,17 +1,5 @@
 import DifferentialGeometry.Topology.Manifold.FiniteOrderFlow.BufferedFibreStability
 
-/-!
-# Consumers of the fibre-stability theorems (LFR03, LC82)
-
-* `lfr03_exists_isotopy_point_fibre`: the case of a point `X = {c}` (no side boundary), with
-  transversality stated as surjectivity of `D f_t` along `f_t⁻¹ c`. This is the form used by the
-  zero-fibre consumers LFR20 (A:26494) and LC85 (A:30968).
-* `exists_smooth_isotopy_sublevel_interval`: an explicit family on `ℝ` whose preimages are manifolds
-  with nonempty boundary: `f_t x = 1 + t - x²`, `X = [0, ∞)` (pure sublevel, `G = Fin 0 → ℝ`).
-  LC82 gives a compactly supported smooth isotopy of `ℝ` carrying `{x² ≤ 1}` onto `{x² ≤ 2}` and
-  `{x² = 1}` onto `{x² = 2}`. All hypotheses of `lc82_exists_smooth_isotopy_fibre` are verified.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -29,12 +17,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [T2Space M] [BoundarylessManifold I M] [SigmaCompactSpace M]
   {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [FiniteDimensional ℝ E']
 
-/-- **LFR03 for fibres over a point.** Let `2 ≤ r`, let `F` be jointly `C^r` on `[0, 1] × M` with
-values in a finite-dimensional space `E'`, and let `c : E'`. If `D f_t` is surjective at every
-point of `f_t⁻¹ c`, `t ∈ [0, 1]`, and all these fibres lie in a compact `Q` and in an open `N`,
-then a jointly `C^{r-1}` isotopy `Φ`, `Φ 0 = id`, the identity off a compact `K ⊆ N`, carries
-`f_0⁻¹ c` onto `f_{σ t}⁻¹ c` (`σ = Real.smoothTransition`), in particular onto `f_1⁻¹ c` at
-`t = 1`. -/
 theorem lfr03_exists_isotopy_point_fibre {r : ℕ} (hr : 2 ≤ r)
     {F : ℝ × M → E'} (hF : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, E') r F (Icc 0 1 ×ˢ univ))
     (c : E')
@@ -87,17 +69,12 @@ end PointFibre
 
 section Interval
 
-/-- The time-dependent family `f_t x = 1 + t - x²` on `ℝ`. -/
 theorem contMDiff_one_add_fst_sub_snd_sq :
     ContMDiff (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) ∞ (fun q : ℝ × ℝ => 1 + q.1 - q.2 ^ 2) := by
   have hcd : ContDiff ℝ ∞ (fun q : ℝ × ℝ => 1 + q.1 - q.2 ^ 2) :=
     (contDiff_const.add contDiff_fst).sub (contDiff_snd.pow 2)
   exact hcd.contMDiff.comp (contMDiff_fst.prodMk_space contMDiff_snd)
 
-/-- **An explicit moving manifold with boundary (consumer of LC82).** The preimages of `[0, ∞)`
-under `f_t x = 1 + t - x²` are the intervals `{x² ≤ 1 + t}` with boundary `{x² = 1 + t}`; LC82
-gives a compactly supported jointly smooth isotopy of `ℝ` by smooth diffeomorphisms with
-`Φ 0 = id`, carrying `{x² ≤ 1}` onto `{x² ≤ 2}` and `{x² = 1}` onto `{x² = 2}`. -/
 theorem exists_smooth_isotopy_sublevel_interval :
     ∃ Φ : ℝ → ℝ ≃ₘ^∞⟮𝓘(ℝ, ℝ), 𝓘(ℝ, ℝ)⟯ ℝ,
       ContMDiff (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) ∞ (fun q : ℝ × ℝ => Φ q.1 q.2) ∧

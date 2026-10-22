@@ -1,15 +1,14 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffRecordSplicing
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffRecordSplicingPortC11P
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalNeighborhoodContinuationLeaves
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- Canonical windows and event bounds follow the selected records through a future splice. -/
 theorem RetainedCoreHistory.exists_isCanonicalCutoffRecordFamily_appendEvent_spliceAfter
     {Q : OrientedThreeStage.{u}} (H : RetainedCoreHistory.{u}) {s : ℝ}
     (hs : H.time (Fin.last H.eventCount) < s)
@@ -115,4 +114,4 @@ theorem RetainedCoreHistory.exists_isCanonicalCutoffRecordFamily_appendEvent_spl
         _ = p.neckRadius (H.time i.succ) := (p.spliceAfter_eval_of_le q hti).2.1
         _ ≤ ρbound := hρold i
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

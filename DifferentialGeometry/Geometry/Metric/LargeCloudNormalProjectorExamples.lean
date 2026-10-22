@@ -1,13 +1,11 @@
 import DifferentialGeometry.Geometry.Metric.LargeCloudNearestJetsExamples
 import DifferentialGeometry.Geometry.Metric.LargeCloudNormalProjectors
 
-/-! Actual geometric normals of the unchanged overlapping two-centre nearest map. -/
-
 set_option autoImplicit false
 noncomputable section
-open Set Metric DifferentialGeometry.Analysis GC.MetricGeometry
+open Set Metric DifferentialGeometry.Analysis DifferentialGeometry.MetricGeometry
 open scoped BigOperators ContDiff Manifold
-namespace GC.MetricGeometry.NearestJetsExamples
+namespace DifferentialGeometry.MetricGeometry.NearestJetsExamples
 
 theorem two_center_cloud_has_uniform_nearest_normal_projectors :
     dist (center false) (center true) = 1 ∧
@@ -95,4 +93,4 @@ theorem two_center_cloud_has_uniform_nearest_normal_projectors :
   norm_num at hnormal ⊢
   exact hnormal
 
-end GC.MetricGeometry.NearestJetsExamples
+end DifferentialGeometry.MetricGeometry.NearestJetsExamples

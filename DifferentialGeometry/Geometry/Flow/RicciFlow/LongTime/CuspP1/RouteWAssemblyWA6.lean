@@ -1,33 +1,24 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.RouteWAssemblyWA4
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MorreyBarrierHbConfDV
 
-/-!
-# Route W 端到端组装（O-W-ASSEMBLY G6，后缀 `_WA6`）
-
-相对 G4：`hbarW` 的边界前提 `hbdry` 多给一个闭盘共形前提（S-A10-DERIV G6″），即 BOUNDARY
-`boundary_integral_le_TBD` 要的 `hconf`；义务因此更弱。其余同 G4（`hcmp`、`hrightE` 已消，`hleftE` 经 IMS06
-`ht_left_at_event_IM6` 换成 `hpkt`）。剩余显式义务：`hbarW`（共形版）、`hpkt`。
--/
-
 set_option autoImplicit false
 noncomputable section
 
 open Set Function Filter TopologicalSpace
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.MinimalSurface DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology GC.Endpoint GC.LongTime
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff Topology
 
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
 section Top
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g} {K : ℕ}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
   {cores : PersistentHyperbolicCores F K}
 
-/-- Route W 核心（G6）：对一个 Top meridian `M`，四条剩余义务 ⇒ `False`。 -/
 theorem false_of_top_routeW_WA6 {δ : ℝ → ℝ} (H : AnalyticSurgeryProfile F δ)
     (M : PrescribedCuspMeridianTop_CPQ cores)
     (hcmp : ∀ (t₀ : ℝ)
@@ -203,9 +194,8 @@ theorem false_of_top_routeW_WA6 {δ : ℝ → ℝ} (H : AnalyticSurgeryProfile F
 
 end Top
 
-/-- **Route W 主组装定理（G6）**：A11 风格前提 + `H` + `hbarW`（共形版）+ `hpkt`。 -/
 theorem hasAttainedExteriorAreaObstructionAfter_of_routeW_WA6
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     (K : ℕ) (hK : lateDerivativeOrder ≤ K) (δ : ℝ → ℝ) (H : AnalyticSurgeryProfile F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
     {slices : ℕ → RegularSlice F.observation} (L : LateCutFamily F K slices)
@@ -312,9 +302,8 @@ theorem hasAttainedExteriorAreaObstructionAfter_of_routeW_WA6
     exact false_of_top_routeW_WA6 H M (hcmp_of_window_WA F) (hbarW M) (hrightE_of_window_WA M)
       (ht_left_at_event_IM6 M (hpkt M))
 
-/-- consumer：`.toObstruction`（`hasLateSequenceTests_of_thick_thin_and_obstruction` 的 producer 格）。 -/
 theorem hasExteriorAreaObstructionAfter_of_routeW_WA6
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     (K : ℕ) (hK : lateDerivativeOrder ≤ K) (δ : ℝ → ℝ) (H : AnalyticSurgeryProfile F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
     {slices : ℕ → RegularSlice F.observation} (L : LateCutFamily F K slices)
@@ -418,4 +407,4 @@ theorem hasExteriorAreaObstructionAfter_of_routeW_WA6
   (hasAttainedExteriorAreaObstructionAfter_of_routeW_WA6 K hK δ H hdec L j hj C hbarW
     hpkt).toObstruction
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

@@ -107,7 +107,6 @@ theorem puncturedPlanePositiveRayComplement_contractibleSpace :
     exact contractibleSpace_compl_nonpositive_ray (-planeDiagonalVector) (neg_ne_zero.mpr planeDiagonalVector_ne_zero)
   exact planePositiveRayPuncturedHomeomorph.contractibleSpace
 
-
 private theorem isClosed_plane_diagonal :
     IsClosed (Set.ofPred fun x : liftedSphereSpace.{u} 0 =>
       ∀ i : Fin 2, x.down i = x.down 0) := by
@@ -172,7 +171,6 @@ theorem puncturedPlaneRayComplements_cover :
   apply ULift.ext
   ext i
   exact (hx i).trans hr0
-
 
 theorem puncturedPlaneRayOverlap_coordinate_ne
     (x : subspaceIntersection puncturedPlanePositiveRayComplement.{u}

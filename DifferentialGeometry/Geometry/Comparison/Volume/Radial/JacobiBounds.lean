@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Comparison.Volume.Radial.Gronwall
 
-
 noncomputable section
 
 open Set
@@ -146,7 +145,6 @@ theorem exists_unitCoeff_ge
             (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)) := by
         rw [coeffModelCLM_eq_sum (E := E) v]
         rfl
-
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
     [T2Space (TangentBundle I M)] in
@@ -587,7 +585,6 @@ theorem radialJacobi_one_bounds
     (fun t _ => ?_) hcard F hpar hON hFdiff hJdiff hDJdiff hODE
   exact hγ.contMDiffAt
 
-
 omit [T2Space M] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [T2Space (TangentBundle I M)] in
@@ -736,7 +733,6 @@ theorem radialJacobi_one_le
     rw [← radialCurve_one (I := I) g p x]
     exact hbounds.1
   exact hupper.trans hB
-
 
 omit [T2Space M] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -887,7 +883,6 @@ theorem radialJacobi_one_ge
     exact hbounds.2
   exact hB.trans hlower
 
-
 omit [T2Space M] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [T2Space (TangentBundle I M)] in
@@ -1028,7 +1023,6 @@ theorem radialJacobi_sq_ge
         (radialJacobiField (I := I) g p x w 1) := by
     exact metric_inner_self_nonneg (I := I) g _ _
   exact hsq.trans_eq (Real.sq_sqrt hJ_nonneg)
-
 
 omit [T2Space M] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -1181,7 +1175,6 @@ theorem radialJacobi_dir_ge
     hB_nonneg hK hb h1b hγ hcard F hpar hON hFdiff (hJdiff v hv)
     (hDJdiff v hv) (hODE v hv) (hB v hv)
 
-
 omit [T2Space M] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [T2Space (TangentBundle I M)] in
@@ -1300,7 +1293,6 @@ theorem radialJacobi_fin_le
   intro k
   exact radialJacobi_one_le (I := I) g p x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k) hK hb h1b hγ
     hcard F hpar hON hFdiff (hJdiff k) (hDJdiff k) (hODE k) (hB k)
-
 
 omit [T2Space M] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in

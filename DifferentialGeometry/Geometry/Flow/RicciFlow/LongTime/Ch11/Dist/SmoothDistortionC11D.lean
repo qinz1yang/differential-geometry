@@ -5,29 +5,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabPointPi
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.MasterFlowCompatibility
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SeedTraceP6B
 
-/-!
-# P6 距离线 G2：(D3) 光滑段距离畸变（O-CH11-DIST，后缀 `_C11D`）
-
-R-C11-2 D-7 的 (D3)（Perelman I.8.3(b)）在 history stage 上的生产。树内**已有积分形**
-`riemannianEDistOf_le_add_of_endpoint_ricci_on_interval`
-（`Estimates/Distance/FixedEndpoints.lean:30`）：
-两端 `ℓ`-球上 `Ric ≤ (3/ℓ²) g`（只要求端点球，**不需**整条测地线；近距离情形树内已处理）⇒
-`d_a(p, x) ≤ d_b(p, x) + (8/ℓ)(b − a)`。这是 D-7 公式 `−2(m−1)(2Ka/3 + 1/a)` 在 `m = 3`、
-`K = 3/(2ℓ²)`、`a = ℓ` 的值 `−8/ℓ`。本文件只做 adapter（Hamilton 型整测地线界不需要）：
-
-* `edist_le_add_of_endpoint_ricci_solution_C11D`：stage carrier（紧）上的 solution 版——completeness 由
-  紧性给（`RiemannianMetricComplete.of_compact`），`d_b = ⊤`（不同分支）平凡。
-* **`smooth_distance_distortion_C11D`（(D3) 合同）**：history 的 stage `k`、`[t₁, t₂]` 在 stage 的 slab 内
-  （incoming slab `[time k, time k⁺)` 或 final slab）⇒ 同式。
-* 端点 Ricci 上界的生产：`ricciTensor_le_of_sqrt_rmNormSq_le_C11D`（`|Rm| ≤ K ⇒ Ric ≤ 3K g`）；
-  `sqrt_rmNormSq_stage_le_of_pinched_C11D`（窗口 pinching ⇒ `|Rm| ≤ C_φ max(R, 1)`，
-  stage 形；= `sqrt_rmNormSq_stageMetric_le_of_pinched_window_P6N` 去掉 `activeStage` 包装）。
-  种子端 `|Rm|` 界由 K0（`hasSmallParabolicCurvature`）给、另一端由严格内部区域的标量上界 + pinching 给
-  （都作显式前提）；标量下界 / 种子控制**不**提供另一端 Ricci 上界（D-7）。
-* `smooth_distance_distortion_of_rmNorm_le_C11D`：(D3) 的 `|Rm|` 前提版（`K ℓ² ≤ 1`）。
-* **`hsmooth_of_rmNorm_le_C11D`**：G1 `hdist_rel_of_stage_bounds_C11D` 的 `hsmooth` 前提（速率 `Λ = 8/ℓ`）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -37,14 +14,10 @@ open DifferentialGeometry DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection
 open scoped Manifold ContDiff Topology ENNReal NNReal BigOperators
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 
-/-! ## (D3) 的 solution / stage adapter -/
-
-/-- **(D3)，solution 版（`_C11D`）**：紧 stage carrier 上的 Ricci flow `S`，`[a, b]` 在 carrier 内、
-`(a, b)` regular；两端 `ℓ`-球 `Ric ≤ (3/ℓ²) g` ⇒ `d_a(p, x) ≤ d_b(p, x) + (8/ℓ)(b − a)`。 -/
 theorem edist_le_add_of_endpoint_ricci_solution_C11D {P : OrientedThreeStage.{u}}
     {D : RealTimeInterval} (S : SolutionOn (I := ThreeModel) (M := P.Carrier) D)
     (hS : IsSolutionOn S) {a b ℓ : ℝ} (hab : a ≤ b) (hℓ : 0 < ℓ)
@@ -58,14 +31,11 @@ theorem edist_le_add_of_endpoint_ricci_solution_C11D {P : OrientedThreeStage.{u}
   by_cases hfin : riemannianEDistOf (S.base.metric b) p x = ⊤
   · rw [hfin, top_add]
     exact le_top
-  · exact (DifferentialGeometry.PDE.RicciFlow.riemannianEDistOf_le_add_of_endpoint_ricci_on_interval
+  · exact (DifferentialGeometry.RicciFlow.riemannianEDistOf_le_add_of_endpoint_ricci_on_interval
       S hS (by simp) hab hℓ hcarrier hregular
       (fun t _ => DifferentialGeometry.RiemannianMetricComplete.of_compact _) p x hfin
       hRic).2
 
-/-- **(D3) 合同（`_C11D`）**：history 的 stage `k`，`time k ≤ t₁ ≤ t₂`，`t₂` 早于 `k` 的下一个 event
-（`k = e⁻ ⇒ t₂ < time e⁺`）且 `t₂ ≤ horizon`；两端点 `p, q` 的 `ℓ`-球在 `(t₁, t₂)` 上
-`Ric ≤ (3/ℓ²) g` ⇒ `d_{k,t₁}(p, q) ≤ d_{k,t₂}(p, q) + (8/ℓ)(t₂ − t₁)`（Perelman I.8.3(b) 积分形）。 -/
 theorem smooth_distance_distortion_C11D (H : ObservedHistory.{u})
     (k : Fin (H.eventCount + 1)) {t₁ t₂ ℓ : ℝ} (hℓ : 0 < ℓ) (h12 : t₁ ≤ t₂)
     (hk : H.time k ≤ t₁) (hnext : ∀ e : Fin H.eventCount, k = e.castSucc → t₂ < H.time e.succ)
@@ -95,9 +65,6 @@ theorem smooth_distance_distortion_C11D (H : ObservedHistory.{u})
       (H.event e).incoming.equation h12 hℓ (fun t ht => ⟨hk.trans ht.1, lt_of_le_of_lt ht.2 hlt⟩)
       (fun t ht => ⟨lt_of_le_of_lt hk ht.1, ht.2.trans hlt⟩) p q hRic
 
-/-! ## 端点 Ricci 上界的生产 -/
-
-/-- 正交基缩并：`|Ric(w, w)| ≤ n·|Rm|·g(w, w)`（`P6SeedTraceP6B` 私有引理的 `_C11D` 副本）。 -/
 private theorem ricciTensor_abs_le_dim_mul_sqrt_rmNormSq_C11D
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -144,7 +111,6 @@ private theorem ricciTensor_abs_le_dim_mul_sqrt_rmNormSq_C11D
       rw [show Module.finrank ℝ (TangentSpace I x) = Module.finrank ℝ E from rfl]
       ring
 
-/-- **`|Rm| ≤ K ⇒ Ric ≤ 3K g`（`_C11D`）**：stage 度量（维数 3）。 -/
 theorem ricciTensor_le_of_sqrt_rmNormSq_le_C11D {P : OrientedThreeStage.{u}} (g : P.Metric)
     (x : P.Carrier) {K : ℝ} (hK : Real.sqrt (normSq0S g x 4 (metricRm04At g x)) ≤ K)
     (w : TangentSpace ThreeModel x) :
@@ -159,9 +125,6 @@ theorem ricciTensor_le_of_sqrt_rmNormSq_le_C11D {P : OrientedThreeStage.{u}} (g 
       push_cast
       exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hK (by norm_num)) hg
 
-/-- **窗口 pinching ⇒ `|Rm| ≤ C_φ max(R, 1)`，stage 形（`_C11D`）**：`time k ≤ t`、`t` 在 stage `k` 的
-slab 内、`a ≤ t`；pinching 只在 `[a, ∞)` 上要（`sqrt_rmNormSq_stageMetric_le_of_pinched_window_P6N`
-去掉 `activeStage` 包装；证明同）。 -/
 theorem sqrt_rmNormSq_stage_le_of_pinched_C11D (H : ObservedHistory.{u}) {phi : ℝ → ℝ} {a : ℝ}
     (hphi : Perelman.AdmissiblePinchingFunction phi)
     (hpinch : ∀ j : Fin H.eventCount, Perelman.PhiAlmostNonnegative
@@ -196,9 +159,6 @@ theorem sqrt_rmNormSq_stage_le_of_pinched_C11D (H : ObservedHistory.{u}) {phi : 
     rw [stageMetric_castSucc_apply]
     exact hb
 
-/-- **(D3)，`|Rm|` 前提版（`_C11D`）**：两端 `ℓ`-球上 `|Rm| ≤ K`、`K ℓ² ≤ 1` ⇒ (D3) 积分形
-（`Ric ≤ 3K g ≤ (3/ℓ²) g`）。种子端 `K` 由 K0、另一端由标量上界 + pinching
-（`sqrt_rmNormSq_stage_le_of_pinched_C11D`）给。 -/
 theorem smooth_distance_distortion_of_rmNorm_le_C11D (H : ObservedHistory.{u})
     (k : Fin (H.eventCount + 1)) {t₁ t₂ ℓ K : ℝ} (hℓ : 0 < ℓ) (hKℓ : K * ℓ ^ 2 ≤ 1)
     (h12 : t₁ ≤ t₂) (hk : H.time k ≤ t₁)
@@ -223,9 +183,6 @@ theorem smooth_distance_distortion_of_rmNorm_le_C11D (H : ObservedHistory.{u})
       calc 3 * K ≤ 3 * (1 / ℓ ^ 2) := by linarith
         _ = 3 / ℓ ^ 2 := by ring
 
-/-! ## G1 `hsmooth` 前提的生产 -/
-
-/-- `activeStage s = e⁻ ⇒ s < time e⁺`（ObservedHistory 版）。 -/
 theorem lt_time_succ_of_activeStage_eq_C11D (H : ObservedHistory.{u})
     (s : Icc (0 : ℝ) H.horizon) :
     ∀ e : Fin H.eventCount, H.activeStage s = e.castSucc → (s : ℝ) < H.time e.succ := by
@@ -239,9 +196,6 @@ theorem lt_time_succ_of_activeStage_eq_C11D (H : ObservedHistory.{u})
     simp only [he, Fin.val_castSucc, Fin.val_succ]
   rwa [heq] at h
 
-/-- **G1 `hsmooth` 的生产（`_C11D`）**：末 stage `j = activeStage s` 上，窗口 `(s − θ/Q, s)` 内每个时刻
-种子点 `O_j` 与每个 `x ∈ B_s(y, Rad/√Q)` 的 `ℓ`-球上 `|Rm| ≤ K`、`K ℓ² ≤ 1` ⇒
-`hdist_rel_of_stage_bounds_C11D` 的 `hsmooth`（速率 `Λ = 8/ℓ`；`ℓ = ℓ'/√Q` 时 `Λ = (8/ℓ')√Q`）。 -/
 theorem hsmooth_of_rmNorm_le_C11D (H : ObservedHistory.{u})
     {T aSeed s : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ T) (hsT : s ≤ T) (has : aSeed ≤ s)
     {p : (H.stageAt T).Carrier}
@@ -271,50 +225,4 @@ theorem hsmooth_of_rmNorm_le_C11D (H : ObservedHistory.{u})
     (fun e he => H.lt_time_succ_of_activeStage_eq_C11D s e he) s.2.2 _ x
     (fun τ hτ z hz => hRm x hx τ (lt_of_le_of_lt hθt hτ.1) (lt_of_le_of_lt hjt hτ.1) hτ.2 z hz)
 
-/-- **consumer（G2）**：G2 生产的 `hsmooth`（`|Rm|` 端点界）喂 G1 主目标
-`hdist_rel_of_stage_bounds_C11D`（速率 `Λ = 8/ℓ`；event 跨越 `hevent` 仍显式，G3 生产）。 -/
-example (H : ObservedHistory.{u})
-    {T aSeed s : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ T) (hsT : s ≤ T) (has : aSeed ≤ s)
-    {p : (H.stageAt T).Carrier}
-    (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage T)
-      (H.activeStage_mono haT) p)
-    (y : (H.stageAt s).Carrier) {Q L θ Rad ℓ K : ℝ} (hℓ : 0 < ℓ) (hKℓ : K * ℓ ^ 2 ≤ 1)
-    (hnum : Rad / Real.sqrt Q + 8 / ℓ * (θ / Q) ≤ L / Real.sqrt Q)
-    (hRm : ∀ x ∈ riemannianBallOf (H.stageMetric (H.activeStage s) s) y (Rad / Real.sqrt Q),
-      ∀ t : ℝ, (s : ℝ) - θ / Q < t → H.time (H.activeStage s) < t → t < s →
-      ∀ z : (H.stageAt s).Carrier,
-        (riemannianEDistOf (H.stageMetric (H.activeStage s) t)
-            (seedTrace.point (H.activeStage s) (H.activeStage_mono has)
-              (H.activeStage_mono hsT)) z < ENNReal.ofReal ℓ ∨
-          riemannianEDistOf (H.stageMetric (H.activeStage s) t) x z < ENNReal.ofReal ℓ) →
-        Real.sqrt (normSq0S (H.stageMetric (H.activeStage s) t) z 4
-          (metricRm04At (H.stageMetric (H.activeStage s) t) z)) ≤ K)
-    (hevent : ∀ x ∈ riemannianBallOf (H.stageMetric (H.activeStage s) s) y (Rad / Real.sqrt Q),
-      ∀ (v : Icc (0 : ℝ) H.horizon) (_hav : aSeed ≤ v) (hvs : v ≤ s), (s : ℝ) - θ / Q ≤ v →
-      ∀ tr : BackwardPointTrace H (H.activeStage v) (H.activeStage s) (H.activeStage_mono hvs) x,
-      ∀ (e : Fin H.eventCount) (h1 : H.activeStage aSeed ≤ e.castSucc)
-        (h2 : e.succ ≤ H.activeStage T) (h3 : H.activeStage v ≤ e.castSucc)
-        (h4 : e.succ ≤ H.activeStage s) (t : ℝ),
-        (v : ℝ) ≤ t → H.time e.castSucc ≤ t → t < H.time e.succ →
-      riemannianEDistOf (H.stageMetric e.castSucc t)
-          (seedTrace.point e.castSucc h1 (e.castSucc_lt_succ.le.trans h2))
-          (tr.point e.castSucc h3 (e.castSucc_lt_succ.le.trans h4)) ≤
-        riemannianEDistOf (H.stageMetric e.succ (H.time e.succ))
-            (seedTrace.point e.succ (h1.trans e.castSucc_lt_succ.le) h2)
-            (tr.point e.succ (h3.trans e.castSucc_lt_succ.le) h4) +
-          ENNReal.ofReal (8 / ℓ * (H.time e.succ - t))) :
-    ∀ x ∈ riemannianBallOf (H.stageMetric (H.activeStage s) s) y (Rad / Real.sqrt Q),
-      ∀ (v : Icc (0 : ℝ) H.horizon) (hav : aSeed ≤ v) (hvs : v ≤ s), (s : ℝ) - θ / Q ≤ v →
-      ∀ tr : BackwardPointTrace H (H.activeStage v) (H.activeStage s) (H.activeStage_mono hvs) x,
-        riemannianEDistOf (H.stageMetric (H.activeStage v) v)
-            (seedTrace.point (H.activeStage v) (H.activeStage_mono hav)
-              (H.activeStage_mono (hvs.trans hsT)))
-            (tr.point (H.activeStage v) le_rfl (H.activeStage_mono hvs)) ≤
-          riemannianEDistOf (H.stageMetric (H.activeStage s) s)
-              (seedTrace.point (H.activeStage s) (H.activeStage_mono has)
-                (H.activeStage_mono hsT)) y +
-            ENNReal.ofReal (L / Real.sqrt Q) :=
-  H.hdist_rel_of_stage_bounds_C11D haT hsT has seedTrace y (div_nonneg (by norm_num) hℓ.le)
-    hnum (H.hsmooth_of_rmNorm_le_C11D haT hsT has seedTrace y hℓ hKℓ hRm) hevent
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

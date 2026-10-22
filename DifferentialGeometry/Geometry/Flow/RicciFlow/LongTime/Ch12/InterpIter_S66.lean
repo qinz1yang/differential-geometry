@@ -2,17 +2,7 @@ import Mathlib
 
 set_option autoImplicit false
 
-/-!
-# CH12-S66 / G2: iteration of the Landau–Kolmogorov recursion
-
-`a_j ≤ C (√(a_{j-1} a_{j+1}) + a_{j-1})` for `1 ≤ j ≤ N`, `a_0 ≤ ε ≤ 1`, `a_{N+1} ≤ B`
-implies `a_j ≤ max 1 B * (2C+1)^((N+1)(N+2)) * ε^(1 - j/(N+1))`.
-
-Proof: max-ratio principle against the barrier `W_j = λ D^{q_j} ε^{θ_j}` with `D = 2C+1`,
-`q_j = j (2N+3-j)` (second difference `-2`), `θ_j = 1 - j/(N+1)` (affine).
--/
-
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 theorem iterate_interp_S66 (N : ℕ) (a : ℕ → ℝ) {C B ε : ℝ} (hC : 0 ≤ C) (hε : 0 < ε)
     (hε1 : ε ≤ 1) (ha : ∀ j ≤ N + 1, 0 ≤ a j)
@@ -74,7 +64,6 @@ theorem iterate_interp_S66 (N : ℕ) (a : ℕ → ℝ) {C B ε : ℝ} (hC : 0 �
       have h2 : R ≤ 1 := by
         rw [hR, div_le_one (hWpos _)]; exact this
       linarith
-    -- interior index m = k + 1, 1 ≤ m ≤ N
     obtain ⟨k, rfl⟩ : ∃ k, m = k + 1 := ⟨m - 1, by omega⟩
     have hkN : k + 1 ≤ N := by omega
     have hr := hrec (k + 1) (by omega) hkN
@@ -88,7 +77,6 @@ theorem iterate_interp_S66 (N : ℕ) (a : ℕ → ℝ) {C B ε : ℝ} (hC : 0 �
     have hXpos : 0 < X := by simp only [hX]; positivity
     have hYpos : 0 < Y := by simp only [hY]; positivity
     have hkf : (k : ℝ) + 1 ≤ N := by exact_mod_cast hkN
-    -- exponent identities
     have hq1 : q k + q (k + 2) = (q (k + 1) - 1) + (q (k + 1) - 1) := by
       simp only [hq]; push_cast; ring
     have hθ1 : θ k + θ (k + 2) = θ (k + 1) + θ (k + 1) := by
@@ -142,4 +130,4 @@ theorem iterate_interp_S66 (N : ℕ) (a : ℕ → ℝ) {C B ε : ℝ} (hC : 0 �
     _ = lam * D ^ (q j) * ε ^ (1 - (j : ℝ) / (N + 1)) := rfl
     _ ≤ lam * D ^ ((N + 1) * (N + 2)) * ε ^ (1 - (j : ℝ) / (N + 1)) := by gcongr
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

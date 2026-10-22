@@ -1,29 +1,14 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldDescentComplete
 
-/-!
-# The gradient bound and properness for the cone-fold descent
-
-`exhaustFn` is smooth on the descent domain (`contDiffOn_exhaustFn`). Its derivative is bounded by
-the `.hyperbolicProduct` norm, `|D exhaustFn (p) v| ≤ C √g_p(v, v)` on the whole domain
-(`exists_bound_fderiv_exhaustFn`): a point is `FoldRel`-related to a point `p₀` over the triangle
-with fibre coordinate in `[0, 1)` by an isometry preserving `exhaustFn` near it; at `p₀` the
-exhaustion is `p 1` high in the outer cusp, `(S·p) 1` deep in the inner cusp (`S z = -1/z` an
-isometry), and the remaining points form the compact set `midSet` on which the derivative is
-bounded by continuity and the Euclidean norm by the metric. On the interior of the carrier the
-exhaustion `carrierExhaust = exhaust ∘ conePoint` is smooth (`contMDiff_carrierExhaust`) and proper
-(`isProperMap_carrierExhaust`): its sublevel sets are closed subsets of the compact sets
-`{x ∈ filledSet | ‖conePoint x‖ ≤ r, ‖conePoint x + 3/2‖ ≥ ρ}` with `r < 3`, `ρ > 1/2`.
--/
-
 set_option autoImplicit false
 noncomputable section
 open Complex Set Filter Topology
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold GC.Geometry
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Geometry
 open scoped ContDiff ComplexConjugate Manifold
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 private abbrev coord (i : Fin 3) : ModelCoordinates →L[ℝ] ℝ :=
   PiLp.proj 2 (fun _ : Fin 3 => ℝ) i
@@ -289,4 +274,4 @@ theorem isProperMap_carrierExhaust : IsProperMap (D.carrierExhaust.{u} c) := by
 
 end ConeShape.FoldData
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

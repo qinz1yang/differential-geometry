@@ -3,34 +3,24 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.CapExclude_S13
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.PrefixTrace_S106
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.EnhancedProfileHypotheses
 
-/-!
-# CH12-S138, group 1b: the centre trace of a point, pointwise (tower level)
-
-`centreTrace_S138`: on the tower history `H = sliceTowerHistory_CX2 s` of a regular slice, the backward trace `X`
-of the endpoint `x0` down to the time `a = s.time - L` exists, and along it the scalar curvature is `≤ 4 C0 / ρ²`.
-Template: `hsub86N_trace_S87` (`exists_trace_scalar_bound_S74`); the cap exclusion at the events is the delivered
-`exists_regularCrossing_of_nc_S133` (cap clause `hcap` = hCapWin, scale clause `hscale` = `hscale_of_record_S105`,
-`hno` = the `hnc` clause for the prefix trace of the partial trace `A`, see `exists_trace_scalar_bound_nc_S138`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-  DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+  DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
+  DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
   DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
   DifferentialGeometry.Geometry.Riemannian
 open scoped Manifold ContDiff ENNReal NNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ}
 
-theorem centreTrace_S138 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ) {Ctime : ℝ≥0}
+theorem centreTrace_S138 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ) {Ctime : ℝ≥0}
     (hP2 : P2_O2 Hp Ctime) (s : RegularSlice F.observation) {T₀ θ Dc c₀ ρ L C0 : ℝ}
     (pp : CutoffParameters)
     (records : ∀ i : Fin (sliceHistoryR_O3 F s).eventCount,
@@ -187,4 +177,4 @@ theorem centreTrace_S138 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ) {Ctime :
     hau (fun t ht => hθfun t ht) hreg hden x0 hx0' hcross
   exact ⟨a, rfl, hau, X, fun w haw hwu => (hX w haw hwu).trans (hS w haw hwu)⟩
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

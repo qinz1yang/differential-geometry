@@ -11,7 +11,8 @@ open ProjectiveOrthogonalGroup (PO)
 open Hyperbolic (HUpper)
 open CuspCrossSections (endStabilizer)
 open Busemann (horosphere)
-open GC.Endpoint (Torus halfPoint halfZero)
+open DifferentialGeometry.Topology (Torus)
+open DifferentialGeometry.Topology.ThreeManifold (halfSpacePoint halfZero)
 open Geometry.Hyperbolic (CuspHalfSpace)
 
 variable {Γ : Subgroup (PO 3 1)} {r : ℝ}
@@ -71,7 +72,7 @@ theorem range_outwardCuspMap (i : Fin count) :
   · rintro ⟨_, ⟨p, hp, rfl⟩, rfl⟩
     change R (σ i) ≤ p.2.val at hp
     refine ⟨((F (σ i)).symm p.1,
-      halfPoint (2 * (p.2.val - R (σ i)))
+      halfSpacePoint (2 * (p.2.val - R (σ i)))
         (mul_nonneg (by norm_num) (sub_nonneg.mpr hp))), ?_⟩
     apply congrArg e
     apply congrArg (D.horoballCylinderMap hΓ (σ i))

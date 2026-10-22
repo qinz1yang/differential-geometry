@@ -1,12 +1,12 @@
 import DifferentialGeometry.Geometry.Connection.TensorNabla.InducedConnection
 import DifferentialGeometry.Geometry.Connection.TensorNabla.Model.Tensor0S
+
 open DifferentialGeometry.Tensor.Multilinear
 
 namespace DifferentialGeometry
 namespace TensorLieDeriv
 
 noncomputable section
-
 
 open Bundle Set IsManifold ContinuousLinearMap VectorField Filter
     DifferentialGeometry.Tensor0SBundle Function

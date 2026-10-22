@@ -1,23 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6CwsUniformP6SN
 
-/-!
-# final 版 diagonal (CWS) producer：cap-window 步的 `hnotK` final 孪生（O-CH11-FINCOND G3，后缀 `_P6FC`）
-
-SEPTN G3 `cws_uniform_of_diagonal_P6SN` / `hnotK_of_diagonal_cws_P6SN` 只陈述 event-interior 坏点
-（`time (j n).castSucc < t n < time (j n).succ`）。final 侧合同（`hgapJF` / `hgapJF_cond` /
-`hgapJF_condW`）的 cap-window 合取项是常数无关的 `¬∃` 形（坏点 `σ` 在 final slab：
-`time last < t < horizon`，trace 终点 stage `Fin.last`），需 final 孪生：
-* `cws_uniform_of_diagonal_final_P6FC`：树内 `exists_scalar_lower_bound_of_cap_window_trace_late_P6LL`
-  对 stage `k`、incoming slab `Gk` 泛型，取 `k := Fin.last`、`s := horizon`、
-  `Gk := (finalSlab _).restrictIncoming …`（`final_initial`）。**与 event 版共用同一 diagonal 序列**
-  `Cb Rn ζ δ₀ m₀`（同一 `choose`，联合陈述 event ∧ final），因而 jointD 已选的 diagonal 参数同时服务 final 支。
-* `hnotK_of_diagonal_cws_final_P6FC`：diagonal 包 + final (SEP′) `hsepF`（`η := c`）⇒ final 版 `hnotK`
-  （结论 = `hgapJF` 的 cap-window 合取项在 `t = σ`、`yG' = yG` 处的形）。
-**Ccap(η₁)**：本 producer 只用标准解统一标量下界 `c`（与 `n`、常数 `C1 C2` 无关），cap-window 步在坏点精度
-`η₁` 处是空真反驳（`¬∃`），不产生 cap witness ⇒ **不需要** `Ccap(η₁)` / `2·Ccap(ηf)` / `1000·Ccap(ηf)` 项
-（CEIL2 watch W1 不触发）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -27,14 +9,10 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold NNReal Topology ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- **(CWS) 统一 `η` 的 diagonal 版，event ∧ final（`_P6FC`）**：`cws_uniform_of_diagonal_P6SN` 的联合版——
-同一 `c > 0` 与同一序列 `Cb Rn ζ δ₀ m₀`（只依赖 `(C, n)`），event 支结论逐字 = SN 版；final 支：坏点
-`time last < t < horizon`，trace 终点 stage `Fin.last`，标量取在 final slab `G n`（形状等式 `hG`）上，导数界
-`hderF`（`G n` 在 `horizon` 前，阈值 `Q n`）。 -/
 theorem cws_uniform_of_diagonal_final_P6FC :
     ∃ c : ℝ, 0 < c ∧ ∀ C : ℝ≥0, ∃ (Cb Rn ζ δ₀ : ℕ → ℝ) (m₀ : ℕ → ℕ),
       (∀ n, 0 < Cb n ∧ Cb n ≤ 1 / ((n : ℝ) + 1) ^ 2) ∧
@@ -127,7 +105,7 @@ theorem cws_uniform_of_diagonal_final_P6FC :
     fun n => ⟨lt_min (hζ n) (by positivity), min_le_right _ _⟩,
     fun n => ⟨lt_min (hδ n) (by positivity), min_le_right _ _⟩,
     fun n => le_max_right _ _, fun n => le_max_right _ _, ?_, ?_⟩
-  · -- event 支：SN 版证明逐字
+  ·
     intro K j t hjt htj Q T₀ p pF recordsK recordsF a₀ hHI hcanK hδF hacc hrad hord hslabK hbirth
       hbirthA n i hi hl z A b x hx hxn hage
     set q := ((recordsK n i hi).static b).neck.scale with hqdef
@@ -156,7 +134,7 @@ theorem cws_uniform_of_diagonal_final_P6FC :
       hbirth' (hbirthA n i hi b)
     exact scalar_ge_of_age_factor_P6SN hc hq hage0
       (lt_of_le_of_lt hqage (hθ1 n)) hmain
-  · -- final 支：`k := Fin.last`、`s := horizon`、`Gk := G n`
+  ·
     intro K t htl htK G hG Q T₀ p pF recordsK recordsF a₀ hHI hcanK hδF hacc hrad hord hslabK hderF
       hbirth hbirthA n i hi hl z A b x hx hxn hage
     set q := ((recordsK n i hi).static b).neck.scale with hqdef
@@ -187,8 +165,6 @@ theorem cws_uniform_of_diagonal_final_P6FC :
     exact scalar_ge_of_age_factor_P6SN hc hq hage0
       (lt_of_le_of_lt hqage (hθ1 n)) hmain
 
-/-- **final (SEP′) + (CWS) ⇒ final `hnotK`（`_P6FC`）**：`hnotK_of_capWindowScalar_P6R2` 的 final 孪生
-（trace 终点 `Fin.last`，标量在 `G n` 上）。 -/
 theorem hnotK_final_of_capWindowScalar_P6FC {K : ℕ → RetainedCoreHistory.{u}} {t : ℕ → ℝ}
     {G : ∀ n, ((K n).stage (Fin.last (K n).eventCount)).IncomingSlab
       ((K n).time (Fin.last (K n).eventCount)) (K n).horizon}
@@ -239,10 +215,6 @@ theorem hnotK_final_of_capWindowScalar_P6FC {K : ℕ → RetainedCoreHistory.{u}
   rw [hRn n] at h2
   exact absurd h1 (not_le.mpr h2)
 
-/-- **consumer：diagonal 包 + final (SEP′) ⇒ final `hnotK`（`_P6FC`）**：
-`hnotK_of_diagonal_cws_P6SN` 的 final 孪生（与 event 版共用 `c` 与 diagonal 序列，见
-`cws_uniform_of_diagonal_final_P6FC`）；
-结论 = final 合同 cap-window 合取项的 `¬∃` 形（`t = σ`）。只剩 final (SEP′) `hsepF`（`η = c`）与 diagonal 参数条件。 -/
 theorem hnotK_of_diagonal_cws_final_P6FC :
     ∃ c : ℝ, 0 < c ∧ ∀ C : ℝ≥0, ∃ (Cb Rn ζ δ₀ : ℕ → ℝ) (m₀ : ℕ → ℕ),
       (∀ n, 0 < Cb n ∧ Cb n ≤ 1 / ((n : ℝ) + 1) ^ 2) ∧
@@ -296,9 +268,4 @@ theorem hnotK_of_diagonal_cws_final_P6FC :
   exact hnotK_final_of_capWindowScalar_P6FC recordsK hRn'
     (hdiagF htl htK hG recordsF hHI hcanK hδF hacc hrad hord hslabK hderF hbirth hbirthA) hsepF
 
-/-- consumer（共用序列）：联合版的 event 支逐字给出 SN 版 `hcws` 形（同一 `c`、同一序列），final 支给
-final `hnotK`——同一 diagonal 选择同时服务 event / final 两支。 -/
-example : ∃ c : ℝ, 0 < c :=
-  cws_uniform_of_diagonal_final_P6FC.{0}.imp fun _ h => h.1
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

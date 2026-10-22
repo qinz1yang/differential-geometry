@@ -14,7 +14,6 @@ namespace DifferentialGeometry.Topology
 
 universe u v
 
-
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 
 theorem exists_orientation_adjusting_linearEquiv (q : Orientation ℝ E3 (Fin 3)) :
@@ -401,7 +400,6 @@ private theorem exists_oriented_ball_chart_data (M : ConnectedClosedOrientedMani
         ← orientation_map_trans ((NormedSpace.fromTangentSpace x).symm.toLinearEquiv) (D.trans Bz)
           b.orientation, hW, hAorient]
     exact (Orientation.map (Fin 3) Bz).injective (key.trans hclaim1.symm)
-
 
 theorem exists_oriented_ball_chart (M : ConnectedClosedOrientedManifold.{u} 3) :
     Nonempty (OrientedBallChart M.toClosedOrientedManifold) := by

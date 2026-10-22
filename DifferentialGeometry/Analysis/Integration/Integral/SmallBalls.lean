@@ -54,7 +54,6 @@ theorem exists_pos_abs_integral_ball_lt
     simpa only [mem_ofPred_eq, dist_zero_right, Real.norm_eq_abs] using hsmall hRball
   rwa [hrestrict] at ht
 
-
 end DifferentialGeometry.Analysis
 
 end

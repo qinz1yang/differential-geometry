@@ -4,13 +4,14 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.Derivatives.Al
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Endpoint.Metric
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Endpoint.Ricci
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Restart.SolutionBounds
-open DifferentialGeometry.PDE.RicciFlow
+
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle DifferentialGeometry.Tensor0SBundle
 open scoped _root_.Manifold ContDiff
@@ -83,4 +84,4 @@ def cinftyLimitDataOfSolution
   have hEquiv := hell_of_solution (I := I) hS hRicConst hRic
   exact cinftyLimitDataOfAllMBounds (I := I) S hS hdim hCan hEquiv
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

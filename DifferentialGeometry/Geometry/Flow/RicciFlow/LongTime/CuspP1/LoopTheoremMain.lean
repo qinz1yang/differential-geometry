@@ -13,24 +13,17 @@ import DifferentialGeometry.Topology.ThreeManifold.TriangulationOrientable
 
 set_option autoImplicit false
 
-/-!
-# LT-P4 wrapper: the Loop Theorem for the exterior region
-
-Chain: LT-P2/R2 triangulation, LT-P3 cut, Moise 5.2 (core).
--/
-
 noncomputable section
 open Set Topology
 open DifferentialGeometry DifferentialGeometry.Topology
 open DifferentialGeometry.Topology.PiecewiseLinear
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped ContDiff Manifold
 
-namespace GC.LongTime.CuspP1
-open GC.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime
+open DifferentialGeometry.Topology
 universe u
 
-/-- Abstract theorem (design doc section 0); no explicit inputs. -/
 theorem exists_essential_embedded_null_of_bicollared_boundary_LTP4
     {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
     [T2Space M] [CompactSpace M] (o : TangentOrientationSection M)
@@ -69,4 +62,4 @@ theorem exists_essential_embedded_null_of_bicollared_boundary_LTP4
   · rintro ⟨z, hz⟩
     exact ⟨z, (hφ z).symm.trans (congrArg Subtype.val hz)⟩
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

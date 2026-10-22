@@ -672,7 +672,6 @@ theorem lowerKyFanSum_pos_on_preconnected_open_set
         X reaction hreactionNull hreactionLip hgrad hheat hGconn hAt hevolution
   exact ⟨U, hUopen, haU, subset_closure.trans hUOmega, hUprop⟩
 
-
 theorem lowerKyFanSum_pos_at_of_local_dirichlet_solution_exists
     [VectorBundle ℝ EModel (TangentSpace I : M → Type _)]
     [fiberFinite : ∀ z, FiniteDimensional ℝ (V z)]
@@ -1330,7 +1329,6 @@ theorem finrank_range_le_at_later_time_of_interior_evolution
     (I := I) G cov hcov hT hkpos hkF A hAsymm hApos (hphiCont k hkF)
     hA_bound X reaction hreactionNull hreactionLip hgrad hheat hGconn hAt
     hevolution hs hst ht x y hsource
-
 
 theorem lowerKyFanSum_pos_at_later_time_of_metricFamilySmoothOn
     [I.Boundaryless] [ConnectedSpace M]

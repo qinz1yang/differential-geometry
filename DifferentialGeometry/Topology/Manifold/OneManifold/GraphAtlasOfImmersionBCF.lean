@@ -4,19 +4,6 @@ import Mathlib.Analysis.Normed.Module.HahnBanach
 import DifferentialGeometry.Topology.Manifold.OneManifold.GraphAtlasCoverBCF
 import DifferentialGeometry.Topology.Manifold.OneManifold.HalfChart
 
-/-!
-# Graph atlases of one-dimensional bases from immersed embedded curves (lane B-BCF134)
-
-The shared `K₃` kernel takes its base in graph-chart form (`GraphAtlas1_BCF`). A base described near
-each point by a smooth embedding `σ : ℝ¹ → H` with injective differential onto a relatively open piece
-(the boundary route's `SmoothProductChartAt_BIFc` base parametrizations, k = 1) has such an atlas:
-
-* `exists_graphChart_of_immersion_BCF`: for a smooth `τ : ℝ → H` with `τ'(0) ≠ 0`, a continuous
-  linear `ℓ` with `ℓ(τ'(0)) = 1` (Hahn–Banach) and the inverse function theorem for `ℓ ∘ τ` give a
-  smooth `π` on an open `D ∋ ℓ(τ 0)` with `ℓ ∘ π = id` and `π(D) = τ(U)` for an open `U ∋ 0`;
-* `exists_graphAtlas_of_immersions_BCF`: the atlas (indexed by the points of the base).
--/
-
 set_option autoImplicit false
 
 open Set Function Filter Topology
@@ -28,9 +15,6 @@ namespace DifferentialGeometry.Topology
 
 variable {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
 
-/-- **A graph chart along an immersed curve**: for a smooth `τ : ℝ → H` with `τ'(0) ≠ 0` there are a
-continuous linear `ℓ`, a map `π` smooth on an open `D ∋ ℓ (τ 0)` with `ℓ ∘ π = id` on `D`, and an open
-`U ∋ 0` with `π '' D = τ '' U`. -/
 theorem exists_graphChart_of_immersion_BCF {τ : ℝ → H} (hτ : ContDiff ℝ ∞ τ)
     (hd : deriv τ 0 ≠ 0) :
     ∃ (ℓ : H →L[ℝ] ℝ) (π : ℝ → H) (D U : Set ℝ), IsOpen D ∧ IsOpen U ∧ (0 : ℝ) ∈ U ∧
@@ -74,7 +58,6 @@ theorem exists_graphChart_of_immersion_BCF {τ : ℝ → H} (hτ : ContDiff ℝ 
     exact e'.right_inv hb
   · rw [image_comp, e'.symm_image_target_eq_source]
 
-/-- The embedding `t ↦ t e₀` of `ℝ` onto `ℝ¹`. -/
 def lineToEuclid_BCF : ℝ →L[ℝ] EuclideanSpace ℝ (Fin 1) :=
   (ContinuousLinearMap.id ℝ ℝ).smulRight (EuclideanSpace.single 0 1)
 
@@ -87,7 +70,6 @@ theorem lineToEuclid_coord_BCF (x : EuclideanSpace ℝ (Fin 1)) : lineToEuclid_B
   fin_cases i
   simp [lineToEuclid_BCF]
 
-/-- `lineToEuclid_BCF '' U = {x | x 0 ∈ U}`. -/
 theorem image_lineToEuclid_BCF (U : Set ℝ) :
     lineToEuclid_BCF '' U = (fun x : EuclideanSpace ℝ (Fin 1) => x 0) ⁻¹' U := by
   ext x
@@ -99,9 +81,6 @@ theorem image_lineToEuclid_BCF (U : Set ℝ) :
   · intro hx
     exact ⟨x 0, hx, lineToEuclid_coord_BCF x⟩
 
-/-- **A graph atlas from immersed embedded curves**: if every point `y` of `Bs` is `σ 0` for a smooth
-embedding `σ : ℝ¹ → H` with injective differential onto a relatively open piece `Bs ∩ O`, then `Bs`
-has a graph atlas (indexed by its points). -/
 theorem exists_graphAtlas_of_immersions_BCF {Bs : Set H}
     (hσ : ∀ y ∈ Bs, ∃ (σ : EuclideanSpace ℝ (Fin 1) → H) (O : Set H), σ 0 = y ∧
       ContDiff ℝ ∞ σ ∧ IsEmbedding σ ∧ (∀ x, Injective (fderiv ℝ σ x)) ∧ IsOpen O ∧

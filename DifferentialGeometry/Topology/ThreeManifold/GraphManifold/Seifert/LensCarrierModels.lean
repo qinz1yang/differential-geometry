@@ -3,23 +3,16 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockCh
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CliffordBlocks
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.LensCarrierIncidence
 
-/-!
-# Canonical solid-piece germs for the actual lens carrier
-
-An arbitrary actual solid piece admits a standard unit-disc product diffeomorphism whose
-positive collar germ agrees with the given port. Universe changes preserve the standard collar.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u v
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 def lensUnitDiscChangeUniverse : UnitDisc.{u} ≃ₘ⟮𝓡∂ 2, 𝓡∂ 2⟯ UnitDisc.{v} :=
   (uliftDiffeomorph (𝓡∂ 2) unitDiscSet).symm.trans
@@ -48,4 +41,4 @@ theorem SolidTorusPiece.exists_lensUnitDisc_germ {W : CompactCarrier.{u}}
     Θ (lensUnitDiscChangeUniverse (cliffordDiscCollarMap (p.1.1, p.2)), p.1.2)
   rw [lensUnitDiscChangeUniverse_collar]
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

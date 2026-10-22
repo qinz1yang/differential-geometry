@@ -1,25 +1,13 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageSmooth
 import DifferentialGeometry.Geometry.Fibration.ActualStageTwoThreeStep
 
-/-!
-# GAF02 step 5 on the actual data: the stage outputs are smooth
-
-`gaf02_stageOne_smooth_GAF6`, `gaf02_stageTwo_smooth_GAF6`, `gaf02_stageThree_smooth_GAF6`: with a
-stage projection smooth on every ball `B(x, Σρ(sel x))`, `x ∈ S_st`, the stage output
-`Ψ_st ∘ f` is smooth whenever the preceding map `f` is smooth with prior error `E ≤ 3Σ/10` (stage
-one: `f = 𝓔⁰`, `E = 0`; stages two and three: CFS31's (ZM) and `E ≤ 4κ/5`, the cutoff rows'
-inputs). Localization by the cutoffs' closed supports (`gaf02_stageOne_loc_GAF5`,
-`gaf02_stageTwo/Three_cutoff_point_GAF6`) and the preimage ratio
-(`gafCloud_preimage_ratio_two_GAF5`) feed `stage_step_contDiffAt_point_GAF6`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -36,26 +24,21 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
 
-/-- The model metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricN_GAF6m
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPackets`, as a named local instance. -/
 local instance instChartedN_GAF6m
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricC_GAF6m
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- **Stage one's output `Ψ₁ ∘ 𝓔⁰` is smooth** when the stage projection is smooth on the balls of
-the first cloud. -/
 theorem gaf02_stageOne_smooth_GAF6
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
@@ -91,9 +74,6 @@ theorem gaf02_stageOne_smooth_GAF6
     (gaf02_stageOne_loc_GAF5 P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 p) hratio (by simp)
     (fun _ => hcut.1.contDiffAt)
 
-/-- **Stage two's output `Ψ₂ ∘ f` is smooth** for a smooth `f` with prior error `E ≤ 3Σ/10`,
-`E ≤ 4κ/5` and CFS31's (ZM) for the edge family, when the stage projection is smooth on the balls
-of the edge cloud. -/
 theorem gaf02_stageTwo_smooth_GAF6
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
@@ -139,9 +119,6 @@ theorem gaf02_stageTwo_smooth_GAF6
     (gaf02_stageTwo_cutoff_point_GAF6 P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 f hpert hZM p).1
     hratio (hprior p) (fun _ => hcut.1.contDiffAt (hopen.mem_nhds hseg.1))
 
-/-- **Stage three's output `Ψ₃ ∘ f` is smooth** for a smooth `f` with prior error `E ≤ 3Σ/10`,
-`E ≤ 4κ/5` and CFS31's (ZM) for the slim family, when the stage projection is smooth on the balls
-of the slim cloud. -/
 theorem gaf02_stageThree_smooth_GAF6
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)

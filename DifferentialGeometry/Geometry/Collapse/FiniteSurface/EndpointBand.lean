@@ -2,28 +2,6 @@ import DifferentialGeometry.Geometry.Comparison.Toponogov.ComparisonAngle
 import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 
-/-!
-# LFR23 kernels: the metric content of the endpoint disk band
-
-Blueprint LFR23 (master207A:26745). `(Z, z₀)` is a metric space and `q : B̄(z₀,10) → [0,10]`
-is a based map, `q z₀ = 0`, with distortion at most `δ`. This file proves the metric and
-algebraic steps of the proof, for an arbitrary metric space:
-
-* `endpoint_triangle_bounds`: with `x⁺` at distance `19/2` and `r(x) ≤ 37/4`, the numbers
-  `a = r(x)`, `b = d(x,x⁺)` satisfy `|b - (19/2 - a)| ≤ 3δ`, `0 ≤ a + b - 19/2 ≤ 3δ`, `b > 6/25`;
-* `one_add_cos_metricComparisonAngle_lt`: hence the comparison angle at `x` of the triangle
-  `(z₀, x, x⁺)` satisfies `1 + cos ∠̃ < 300 δ` (the right-hand side of (LFR23.1));
-* `norm_add_sq_lt_of_one_add_inner_lt`, `norm_sub_lt_of_one_add_inner_lt`,
-  `inner_neg_lt_of_one_add_inner_lt`: the direction algebra (`‖v + w‖² < 600δ`, any two inward
-  directions within `2√(600δ)`, `⟪-v, v'⟫ < -7/8` once `δ ≤ 1/9600`);
-* `dist_le_three_mul_of_level`: two points of one distance level are within `3δ`;
-* `half_le_three_mul_of_equilateral`: an interval contains no `δ`-approximation of an equilateral
-  triangle of side `1/2` unless `1/2 ≤ 3δ` (the flat-torus exclusion).
-
-The Riemannian binding (hinge comparison for the `C^m` metric, which turns the comparison angle into
-the angle between ACTUAL minimizing directions) is blocked: see `build-logs/resume/sheet-W4-F7c.md`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -38,7 +16,6 @@ section Metric
 
 variable {Z : Type*} [PseudoMetricSpace Z]
 
-/-- **LFR23, the distortion bookkeeping.** -/
 theorem endpoint_triangle_bounds {z₀ x x' : Z} {q : Z → ℝ} {δ : ℝ} (hq0 : q z₀ = 0)
     (hqnn : ∀ y ∈ closedBall z₀ 10, 0 ≤ q y)
     (hdist : ∀ y ∈ closedBall z₀ 10, ∀ y' ∈ closedBall z₀ 10,
@@ -64,7 +41,6 @@ theorem endpoint_triangle_bounds {z₀ x x' : Z} {q : Z → ℝ} {δ : ℝ} (hq0
     linarith [hqxx'.2]
   refine ⟨abs_le.mpr ⟨by linarith, by linarith⟩, by linarith, by linarith, by linarith⟩
 
-/-- **(LFR23.1), comparison side, arithmetic form.** -/
 theorem one_add_comparisonCosine_lt {a b δ : ℝ} (hδ : 0 < δ) (hδ' : δ < 1 / 1000)
     (ha : 1 / 2 ≤ a) (hb : 6 / 25 < b) (hs₀ : 0 ≤ a + b - 19 / 2) (hs₁ : a + b - 19 / 2 ≤ 3 * δ) :
     1 + (a ^ 2 + b ^ 2 - (19 / 2) ^ 2) / (2 * a * b) < 300 * δ := by
@@ -80,7 +56,6 @@ theorem one_add_comparisonCosine_lt {a b δ : ℝ} (hδ : 0 < δ) (hδ' : δ < 1
   have hab' : 6 / 25 ≤ 2 * a * b := by nlinarith
   nlinarith
 
-/-- **(LFR23.1), comparison side.** The comparison angle at `x` of `(z₀, x, x⁺)` is almost `π`. -/
 theorem one_add_cos_metricComparisonAngle_lt {z₀ x x' : Z} {q : Z → ℝ} {δ : ℝ} (hδ : 0 < δ)
     (hδ' : δ < 1 / 1000) (hq0 : q z₀ = 0) (hqnn : ∀ y ∈ closedBall z₀ 10, 0 ≤ q y)
     (hdist : ∀ y ∈ closedBall z₀ 10, ∀ y' ∈ closedBall z₀ 10,
@@ -99,7 +74,6 @@ theorem one_add_cos_metricComparisonAngle_lt {z₀ x x' : Z} {q : Z → ℝ} {δ
   rw [metricComparisonAngle, cos_comparisonAngle ha hb' hlow hup, hx', dist_comm x z₀]
   exact one_add_comparisonCosine_lt hδ hδ' hx₁ hb (by linarith) (by linarith)
 
-/-- **LFR23, connectedness step.** Two points on one distance level `ρ ≤ 10` are within `3δ`. -/
 theorem dist_le_three_mul_of_level {z₀ x y : Z} {q : Z → ℝ} {δ ρ : ℝ} (hq0 : q z₀ = 0)
     (hqnn : ∀ y ∈ closedBall z₀ 10, 0 ≤ q y)
     (hdist : ∀ y ∈ closedBall z₀ 10, ∀ y' ∈ closedBall z₀ 10,
@@ -119,9 +93,6 @@ theorem dist_le_three_mul_of_level {z₀ x y : Z} {q : Z → ℝ} {δ ρ : ℝ} 
 
 end Metric
 
-/-- **LFR23, flat-torus exclusion.** If three points with pairwise distances `1/2` are mapped into
-`ℝ` with distortion at most `δ`, then `1/2 ≤ 3δ`: the largest of three distances on a line is the
-sum of the other two. -/
 theorem half_le_three_mul_of_equilateral {X : Type*} [PseudoMetricSpace X] {y₁ y₂ y₃ : X}
     {q : X → ℝ} {δ : ℝ} (h₁₂ : dist y₁ y₂ = 1 / 2) (h₁₃ : dist y₁ y₃ = 1 / 2)
     (h₂₃ : dist y₂ y₃ = 1 / 2) (d₁₂ : |dist (q y₁) (q y₂) - dist y₁ y₂| ≤ δ)
@@ -144,14 +115,11 @@ section Directions
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 
-/-- `‖v + w‖² = 2 (1 + ⟪v,w⟫)` for unit vectors, so `1 + ⟪v,w⟫ < c` gives `‖v + w‖² < 2c`. -/
 theorem norm_add_sq_lt_of_one_add_inner_lt {v w : V} {c : ℝ} (hv : ‖v‖ = 1) (hw : ‖w‖ = 1)
     (h : 1 + inner ℝ v w < c) : ‖v + w‖ ^ 2 < 2 * c := by
   rw [norm_add_sq_real, hv, hw]
   linarith
 
-/-- **LFR23, direction diameter.** Two unit vectors almost opposite to one unit vector `w`
-(`1 + ⟪v,w⟫ < c`, `1 + ⟪v',w⟫ < c`) are within `2√(2c)`; with `c = 300δ` this is `2√(600δ)`. -/
 theorem norm_sub_lt_of_one_add_inner_lt {v v' w : V} {c : ℝ} (hv : ‖v‖ = 1) (hv' : ‖v'‖ = 1)
     (hw : ‖w‖ = 1) (h : 1 + inner ℝ v w < c) (h' : 1 + inner ℝ v' w < c) :
     ‖v - v'‖ < 2 * Real.sqrt (2 * c) := by
@@ -163,8 +131,6 @@ theorem norm_sub_lt_of_one_add_inner_lt {v v' w : V} {c : ℝ} (hv : ‖v‖ = 1
   rw [hsub]
   linarith [norm_sub_le (v + w) (v' + w)]
 
-/-- **LFR23, the negated direction.** Under the same hypotheses with `c ≤ 1/32` (i.e. `δ ≤ 1/9600`
-for `c = 300δ`), `⟪-v, v'⟫ < -7/8`. -/
 theorem inner_neg_lt_of_one_add_inner_lt {v v' w : V} {c : ℝ} (hc : c ≤ 1 / 32) (hv : ‖v‖ = 1)
     (hv' : ‖v'‖ = 1) (hw : ‖w‖ = 1) (h : 1 + inner ℝ v w < c) (h' : 1 + inner ℝ v' w < c) :
     inner ℝ (-v) v' < -(7 / 8) := by

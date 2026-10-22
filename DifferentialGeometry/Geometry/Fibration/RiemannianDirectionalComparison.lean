@@ -9,7 +9,6 @@ open DifferentialGeometry.Geometry.Riemannian
 open scoped Manifold ContDiff InnerProductSpace
 namespace DifferentialGeometry.Geometry.Fibration
 
-/-- Coisometries are contractions, including the zero-dimensional target. -/
 theorem norm_coisometry_le_one {V W : Type*}
     [NormedAddCommGroup V] [InnerProductSpace ℝ V] [CompleteSpace V]
     [NormedAddCommGroup W] [InnerProductSpace ℝ W] [CompleteSpace W]
@@ -19,7 +18,6 @@ theorem norm_coisometry_le_one {V W : Type*}
   have hb : ‖A‖ * ‖A‖ ≤ 1 := by rw [← hs]; exact ContinuousLinearMap.norm_id_le
   nlinarith [norm_nonneg A]
 
-/-- FC15's pointwise estimate on a genuine Hilbert tangent space. -/
 theorem norm_difference_of_common_directions {V : Type*}
     [NormedAddCommGroup V] [InnerProductSpace ℝ V] [CompleteSpace V] {k m : ℕ}
     (f : V →L[ℝ] EuclideanSpace ℝ (Fin k))
@@ -78,7 +76,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsRiemannianManifold I M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
-/-- FC15 on an actual complete Riemannian ball, with native tangent vectors. -/
 theorem centered_affine_c1_of_common_directions {k m : ℕ}
     (g : SmoothRiemannianMetric I M) (hmetric : IsMetricNorm g)
     (F : M → EuclideanSpace ℝ (Fin k)) (G : M → EuclideanSpace ℝ (Fin m))
@@ -106,7 +103,6 @@ theorem centered_affine_c1_of_common_directions {k m : ℕ}
   convert (hh x hx).2 using 1
   ring
 
-/-- The blueprint's explicit strict FC15 error budget. -/
 theorem directional_comparison_bound_lt_of_budget {k : ℕ} {L ε τ : ℝ}
     (hk : 0 < k) (hε : 0 ≤ ε) (hτ : 0 < τ)
     (hbudget : ε < min 1 (τ ^ 2 / (20 * k * max 1 L ^ 2))) :
@@ -128,7 +124,6 @@ theorem directional_comparison_bound_lt_of_budget {k : ℕ} {L ε τ : ℝ}
   nlinarith [mul_nonneg (by positivity : 0 ≤ 2 * max 1 L)
     (Real.sqrt_nonneg (k * (4 * ε + ε ^ 2)))]
 
-/-- FC15 on an actual complete Riemannian ball, with native tangent vectors. -/
 theorem centered_affine_c1_lt_of_common_directions {k m : ℕ}
     (g : SmoothRiemannianMetric I M) (hmetric : IsMetricNorm g)
     (F : M → EuclideanSpace ℝ (Fin k)) (G : M → EuclideanSpace ℝ (Fin m))

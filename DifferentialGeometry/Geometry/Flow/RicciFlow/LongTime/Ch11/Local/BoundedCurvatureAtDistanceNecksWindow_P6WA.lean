@@ -1,15 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurvatureAtDistanceNecks
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.HistorySurvivorIncomingPinchingWindow_P6WA
 
-/-!
-# L6-A 窗口版：`BoundedCurvatureAtDistanceNecks:413`（`_P6WA`）
-
-原 `metricRm04StandardAt_nonneg_of_normalized_terminal_pinching`（`Necks:413`，TP:97 的 `hsec`）的
-`hpinch` 只经 `TPin:19` 在 `t → s⁻` 处求值。P6WIN 窗口版：加窗口起点 `(c : ℕ → ℝ)`、
-`hc : ∀ i, c i < s i`（`(A …)` 之后；坑 F6：全 `i` 的严格性），`hpinch` 取 `Ico (a i) (s i) ∩ Ici (c i)`，
-调 `TPin:19` 窗口版。结论逐字。consumer：原形由窗口版推回（取 `c i = a i`）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -20,9 +11,9 @@ open scoped Manifold ContDiff ENNReal Topology NNReal
 
 universe u
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open OrientedThreeStage.IncomingSlab
 
 attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
@@ -34,7 +25,6 @@ private local instance {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingS
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)
 
-/-- **`_window_P6WA`**：`Necks:413` 的时间窗版（`hpinch` 取 `Ico ∩ Ici (c i)`，加 `c`、`hc`）。 -/
 theorem metricRm04StandardAt_nonneg_of_normalized_terminal_pinching_window_P6WA
     (P : ℕ → OrientedThreeStage.{u}) (a s : ℕ → ℝ) (A : ∀ i, (P i).ClosedSlab (a i) (s i))
     (c : ℕ → ℝ) (hc : ∀ i, c i < s i)
@@ -75,11 +65,4 @@ theorem metricRm04StandardAt_nonneg_of_normalized_terminal_pinching_window_P6WA
     Perelman.rescalePinchingFunction]
   simpa only [← mul_assoc, mul_inv_cancel₀ (hQpos i).ne', one_mul] using hp
 
-/-- consumer：原 `Necks:413` 由窗口版推回（`c i = a i`，丢 guard）。 -/
-example : type_of%
-    @metricRm04StandardAt_nonneg_of_normalized_terminal_pinching.{u} := by
-  intro P a s A x hQ Phi hPhi hpinch f Pl F M hcanonical hQlim
-  exact metricRm04StandardAt_nonneg_of_normalized_terminal_pinching_window_P6WA P a s A a
-    (fun i => (A i).lt) x hQ hPhi (fun i t ht x => hpinch i t ht.1 x) Pl F M hcanonical hQlim
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

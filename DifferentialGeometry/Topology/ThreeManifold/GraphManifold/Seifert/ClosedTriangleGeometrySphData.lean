@@ -1,30 +1,15 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryData
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSpec
 
-/-!
-# Closed triangle blocks with positive orbifold Euler characteristic
-
-Lane B3d (design `docs/geometrization/handoffs/20261004-design-b3d-spherical-row.md`, §0–§1).
-For a closed triangle block with `0 < orbChi` the model is `.spherical`
-(`closedConnectionModel_of_sph`) and the hole orders give CF's spherical shape `closedSphShape`
-(cone `j` at hole `j`, the outer cone third). The signed fibre step is
-`sphStep = π orbChi / e` (`e = euler ≠ 0`), so the closing equation `sphStep · e = π orbChi` holds
-(`sphStep_mul_euler`). The spherical triples are, up to order, `(2, 2, n)`, `(2, 3, 3)`,
-`(2, 3, 4)`, `(2, 3, 5)`; in each case `D = p₂p₃ + p₁p₃ + p₁p₂ - p₁p₂p₃` divides `2 pᵢ pⱼ`
-(`sph_dvd`), hence `2e/orbChi` is an integer and the Hopf fibre length is an integer multiple of the
-step:
-`2π = n · sphStep` with `n ≠ 0` (`exists_two_pi_eq_mul_sphStep`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-open GC.Geometry GC.Endpoint
+open DifferentialGeometry.Geometry DifferentialGeometry.Topology.ThreeManifold
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace SeifertData
 
@@ -231,4 +216,4 @@ end Sph
 
 end ClosedTriangle
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

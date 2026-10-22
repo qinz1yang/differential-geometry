@@ -3,29 +3,12 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.SurgeryStati
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceLocalChart
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckChartBandNK
 
-/-!
-# R3（G3′，第 2 部分）：window 版——`U ⊆ ι_s '' interior KD`（S-A14-SURGERY-2）
-
-event 层的分离（`SurgerySepEventSG2.lean`）搬到 window 上。window = `Fs = i.castSucc`、
-`Ls = i.succ`（tight window：`s < τ₀ ⇒ activeStage s = Fs`；event 时刻 `τ₀ = time i.succ`）。
-
-* `sliceHomeo_SG2`：`(stage i.castSucc).Carrier ≃ₜ (postStage T s).Carrier`
-  （`activeStage s = i.castSucc`）；
-* `windowEmbed_eq_SG2`：`ι_s = sliceHomeo ∘ Φ_{i.castSucc}`；
-* `range_backwardSurvivorMap_SG2`：`range Φ_{i.castSucc} = {RegularCrossing 源点}`；
-* **`exists_window_separation_SG2`**：`∃ KD ⊆ D` 紧（不依赖 `s`），`∀ s ∈ J`（`activeStage s = i.castSucc`），
-  `∃ U V ⊆ M_s` 开不交，`M_s ∖ ⋃_b sliceHomeo '' Σ_b ⊆ U ∪ V`，`U ⊆ ι_s '' interior KD`，
-  且 `range ι_s` 里不碰 `sliceHomeo '' N_b` 的点都在 `U` 里（`γ_s ⊆ U` 的判据）；
-* `window_stages_eq_of_event_SG2`：tight window 在 event 时刻 `τ₀ = time i.succ` 处 `Fs = i.castSucc`、
-  `Ls = i.succ`。
--/
-
 set_option autoImplicit false
 noncomputable section
-open Set Manifold DifferentialGeometry DifferentialGeometry.Topology GC.Topology
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology GC.Surgery GC.LongTime
+open Set Manifold DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.RicciFlow.Surgery DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 section Window
@@ -33,8 +16,6 @@ section Window
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} (T : ObservationTower P g) (N : ℕ)
   (i : Fin (T.history N).eventCount)
 
-/-- window 的 slice 恒等：`activeStage s = i.castSucc` 时
-`(stage i.castSucc).Carrier ≃ₜ (postStage s).Carrier`。 -/
 def sliceHomeo_SG2 (s : ℝ) (hs0 : 0 ≤ s) (hsh : s ≤ (T.history N).horizon)
     (hact : (T.history N).activeStage ⟨s, hs0, hsh⟩ = i.castSucc) :
     ((T.history N).stage i.castSucc).Carrier ≃ₜ (postStage T s).Carrier :=
@@ -47,7 +28,6 @@ variable (hFL : i.castSucc ≤ i.succ) (J : Set ℝ)
     i.castSucc ≤ (T.history N).activeStage ⟨t, h0, h1⟩ ∧
       (T.history N).activeStage ⟨t, h0, h1⟩ ≤ i.succ)
 
-/-- `ι_s = sliceHomeo ∘ Φ_{i.castSucc}`（`activeStage s = i.castSucc`）。 -/
 theorem windowEmbed_eq_SG2 (s : ℝ) (hs : s ∈ J)
     (hact : (T.history N).activeStage ⟨s, (hJh s hs).1, (hJh s hs).2⟩ = i.castSucc)
     (w : (T.history N).backwardSurvivorDomain i.castSucc i.succ hFL) :
@@ -69,8 +49,6 @@ theorem windowEmbed_eq_SG2 (s : ℝ) (hs : s ∈ J)
     ((congrArg (T.history N).stage hact).symm.trans
       (postStage_eq_stage_active_CPD2 T N ⟨s, (hJh s hs).1, (hJh s hs).2⟩).symm)
 
-/-- `range Φ_{i.castSucc}` = `RegularCrossing` 源点
-（`D = backwardSurvivorDomain i.castSucc i.succ`）。 -/
 theorem range_backwardSurvivorMap_SG2 :
     range ((T.history N).backwardSurvivorMap i.castSucc i.succ hFL i.castSucc le_rfl hFL) =
       {x | ∃ q, ((T.history N).event i).RegularCrossing x q} := by
@@ -89,10 +67,6 @@ theorem range_backwardSurvivorMap_SG2 :
 
 variable {p : CutoffParameters}
 
-/-- **R3（window 版）**：晚期 event `i` 的 record `R`（`∀ b, δ_s⁻¹ > 100`）。存在紧 `KD ⊆ D`（与 `s` 无关），
-`∀ s ∈ J`（`activeStage s = i.castSucc`，即 tight window 的 `s < τ₀`）：开不交 `U V ⊆ M_s`，
-`M_s ∖ ⋃_b e_s '' Σ_b ⊆ U ∪ V`，`U ⊆ ι_s '' interior KD`；`range ι_s` 里不碰 `e_s '' N_b` 的点都在 `U` 里。
-这里 `e_s = sliceHomeo_SG2`，`Σ_b = {z_s = 50}`、`N_b = {0 ≤ z_s ≤ 50}`。 -/
 theorem exists_window_separation_SG2 (R : GeometricCutoffRecord (T.history N) i p)
     (hcol : ∀ b : ((T.history N).event i).RetainedBoundaryIndex,
       100 < ((R.static b).delta)⁻¹) :
@@ -150,8 +124,6 @@ end Window
 
 section Stages
 
-/-- tight window 在 event 时刻 `τ₀ = time i.succ`：`Fs = i.castSucc`、`Ls = i.succ`（`exists_tpw_SG` 的
-`hleft`/`hright` 子句；`J` 开）。 -/
 theorem window_stages_eq_of_event_SG2 (H : ObservedHistory.{u}) (i : Fin H.eventCount)
     {Fs Ls : Fin (H.eventCount + 1)} {J : Set ℝ} (hJo : IsOpen J)
     (hJh : ∀ t ∈ J, 0 ≤ t ∧ t ≤ H.horizon) (hτJ : H.time i.succ ∈ J)
@@ -177,8 +149,6 @@ theorem window_stages_eq_of_event_SG2 (H : ObservedHistory.{u}) (i : Fin H.event
       (lt_of_le_of_lt (H.activeStage_time_le ⟨t, h0, h1⟩) htτ)
   · exact H.le_activeStage ⟨t, h0, h1⟩ _ (le_max_left _ _)
 
-/-- `τ₀ ∈ T.eventTimes`、`τ₀ ≤ N` ⇒ `history N` 里有 event `i` 在 `τ₀`
-（`eventTimes_mono`/`integer_restrict`）。 -/
 theorem exists_event_index_SG2 {P : OrientedThreeStage.{u}} {g : P.Metric}
     (T : ObservationTower P g) {τ₀ : ℝ} (hτ : τ₀ ∈ T.eventTimes) (N : ℕ) (hN : τ₀ ≤ N) :
     ∃ i : Fin (T.history N).eventCount, (T.history N).time i.succ = τ₀ := by
@@ -195,8 +165,6 @@ theorem exists_event_index_SG2 {P : OrientedThreeStage.{u}} {g : P.Metric}
     change _ = (T.history N).time (Fin.cast R.count_eq i).succ at he
     exact ⟨Fin.cast R.count_eq i, he.symm.trans hi⟩
 
-/-- tight window（`hleft`/`hright`）在 event 时刻 `τ₀ ∈ T.eventTimes`：存在 event `i`，
-`time i.succ = τ₀`、`Fs = i.castSucc`、`Ls = i.succ`。 -/
 theorem window_event_stages_SG2 {P : OrientedThreeStage.{u}} {g : P.Metric}
     (T : ObservationTower P g) (N : ℕ) {τ₀ : ℝ} (hτ : τ₀ ∈ T.eventTimes)
     {Fs Ls : Fin ((T.history N).eventCount + 1)} {J : Set ℝ} (hJo : IsOpen J)
@@ -220,8 +188,6 @@ section Middle
 
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 
-/-- c5 的 `(N b, Z b)` 形：`N b := e '' range c`、`Z b y := chartHeight c (e.symm y) - 50`，
-`{y ∈ N b | Z b y = 0}` 恰是 `e '' (c '' {z = 50})`。 -/
 theorem mem_cutSphere_of_middle_SG2 (e : X ≃ₜ Y) {δ : ℝ} (c : neckBuffer δ → X)
     (hc : Function.Injective c) {y : Y} (hN : y ∈ e '' range c)
     (hZ : chartHeight_NK c (e.symm y) - 50 = 0) :
@@ -232,4 +198,4 @@ theorem mem_cutSphere_of_middle_SG2 (e : X ≃ₜ Y) {δ : ℝ} (c : neckBuffer 
 
 end Middle
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

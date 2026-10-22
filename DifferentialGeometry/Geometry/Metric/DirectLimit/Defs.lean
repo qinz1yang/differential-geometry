@@ -61,7 +61,6 @@ private theorem inner_base_eq
     (g₀.inner x : E →L[ℝ] E →L[ℝ] ℝ) v w = (g₀.inner y : E →L[ℝ] E →L[ℝ] ℝ) v w := by
   subst hxy; rfl
 
-
 omit [FiniteDimensional ℝ E] in
 private theorem mfd_base_eq
     {M₁ : Type*} [TopologicalSpace M₁] [ChartedSpace H M₁]
@@ -75,7 +74,6 @@ def MetricCocycle (g : ∀ k, SmoothRiemannianMetric I (A k)) : Prop :=
     (g ℓ).inner (S.toSeqSystem.map h a)
       (mfderiv I I (S.toSeqSystem.map h) a v) (mfderiv I I (S.toSeqSystem.map h) a w)
       = (g k).inner a v w
-
 
 omit [FiniteDimensional ℝ E] [∀ (k : ℕ), SigmaCompactSpace (A k)] [∀ (k : ℕ), T2Space (A k)] in
 theorem MetricCocycle.ofSucc (g : ∀ k, SmoothRiemannianMetric I (A k))

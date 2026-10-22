@@ -1,20 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Dist.PrefixUniformC11G2
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Dist.EarlierSeedC11G3
 
-/-!
-# eventPrefix 层 `hgeom`，K0 种子时刻 `Tk ≥ s` 任意（S-CH11-HDISTC G2b，后缀 `_C11G3`）
-
-P6PFX uniform 版 `exists_hgeom_eventPrefix_uniform_C11G2` 要 `Te = Tk`（K0 种子时刻 = E 层种子终点）；
-`Tk > s` 时 E（horizon `t`）上没有该种子。本文件用 G1 `earlier_seed_small_on_half_depth_C11G3` 把 K 层 K0 种子
-`(Tk, pk, r)`（trace `seedTraceK`）半深度回推到 `sK = s`（半径 `r/100`，新时钟 `a' = s − (r/100)²`），
-E 层种子取 `Te := s`、`aSeed = s − (r/100)²`、`pe ≈ seedTraceK.point s`（`HEq`）：
-
-* 新前提：K 层种子 `(Tk, aK, pk, seedTraceK)`（`aK = Tk − r²`），`sK ≤ Tk`、半深度 `Tk − r²/2 ≤ sK`、`2r² < Tk`；
-  E 层 `aSeed = s − (r/100)²`、`pe` 与 `seedTraceK` 在 `s` 处的点 `HEq`（E 层 trace 唯一，无需另给关系）；
-* `hwin` / `hlate` **不再是前提**（`R r² → ∞` 推出）；`hsepWK` 的 scale 阈值用新半径 `3/(r/100)²`；
-* 结论 = `exists_hgeom_eventPrefix_uniform_C11G2` 的结论逐字（`ℓ₀` 球半径、`hscal` 仍是前提）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -22,14 +8,13 @@ noncomputable section
 open Set Filter Manifold
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- **uniform `ε₀`，eventPrefix 层 `hgeom`，任意 `Tk ≥ s` 的 K0 种子（`_C11G3`）**。 -/
 theorem exists_hgeom_uniform_anySeed_C11G3 :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
     ∀ (ℓ₀ : ℝ), 0 < ℓ₀ → ℓ₀ ≤ 1 →
@@ -51,7 +36,7 @@ theorem exists_hgeom_uniform_anySeed_C11G3 :
       (∀ n, HEq (pe n) ((seedTraceK n).point ((K n).toHistory.activeStage (sK n))
         ((K n).toHistory.activeStage_mono (haK n)) ((K n).toHistory.activeStage_mono (hsTk n)))) →
       (∀ n, (Tk n : ℝ) - r n ^ 2 / 2 ≤ (sK n : ℝ)) → (∀ n, 2 * r n ^ 2 < (Tk n : ℝ)) →
-      (∀ n, GC.LongTime.hasSmallParabolicCurvature (K n).toHistory (Tk n) (pk n) (r n)) →
+      (∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (K n).toHistory (Tk n) (pk n) (r n)) →
       (∀ n, (aK n : ℝ) = (Tk n : ℝ) - r n ^ 2) →
       (∀ n, (aSeed n : ℝ) = (s n : ℝ) - (r n / 100) ^ 2) →
       Tendsto (fun n => R n * r n ^ 2) atTop atTop →
@@ -153,7 +138,7 @@ theorem exists_hgeom_uniform_anySeed_C11G3 :
   intro ℓ₀ hℓ₀1 hℓ₀2 K j t hjt htj Hs Tk aK haTk pk seedTraceK s sK hsK hsTk haK aSeed has pe
     seedTrace y R r hR hpe hhalf htime hsmallK hclockK hclock hRr a₀ ha₀ hpinK hscal q T₀ recordsK
     hcanK hacc0 hm hDm hsepWK
-  have hshift := fun n => GC.LongTime.Ch11.earlier_seed_small_on_half_depth_C11G3 (haTk n) (pk n)
+  have hshift := fun n => DifferentialGeometry.RicciFlow.LongTime.earlier_seed_small_on_half_depth_C11G3 (haTk n) (pk n)
     (r n) (htime n) (hclockK n) (hsmallK n) (seedTraceK n) (sK n) (haK n) (hsTk n) (hhalf n)
   choose a' haa' hav' tr' hclk' hsm' hR2' hpt' using hshift
   have hRr' : Tendsto (fun n => R n * (r n / 100) ^ 2) atTop atTop := by
@@ -185,10 +170,4 @@ theorem exists_hgeom_uniform_anySeed_C11G3 :
     (fun n => (hsK n).symm) hpe hsm' hclock hRr' hwin' hlate' ha₀ hpinK hscal q T₀ recordsK hcanK
     hacc0 hm hDm hsepWK
 
-/-- **consumer**：`exists_hgeom_uniform_anySeed_C11G3` 给出与种子无关的 uniform `ε₀`（`ℓ₀` 与种子时刻
-`Tk` 都不进 `ε₀`），与 `exists_hgeom_eventPrefix_uniform_C11G2` 同一个来源。 -/
-example : ∃ ε₀ : ℝ, 0 < ε₀ := by
-  obtain ⟨ε₀, hε₀, -⟩ := exists_hgeom_uniform_anySeed_C11G3.{u}
-  exact ⟨ε₀, hε₀⟩
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

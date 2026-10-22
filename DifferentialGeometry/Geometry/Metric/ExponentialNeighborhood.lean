@@ -1,12 +1,5 @@
 import DifferentialGeometry.Geometry.Metric.UniformExponential
 
-
-
-
-
-
-
-
 noncomputable section
 
 open Bundle Manifold Set DifferentialGeometry
@@ -28,8 +21,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 variable [RiemannianBundle (TangentSpace I : M → Type _)]
   [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (TangentSpace I : M → Type _)]
-
-
 
 theorem exists_smooth_exp_neighborhood (g : SmoothRiemannianMetric I M)
     (hg : IsMetricNorm (I := I) (M := M) g) (p : M) :
@@ -81,8 +72,6 @@ theorem exists_smooth_exp_neighborhood (g : SmoothRiemannianMetric I M)
     ⟨hρ, hT, ht, htpos, hG.of_le (by exact_mod_cast (le_top : (1 : ℕ∞) ≤ ⊤)),
       hinit, hode, htarget⟩ u.proj hubase u.2 (hphase.symm ▸ hu.2)
   simpa only [hphase, G] using hb
-
-
 
 theorem exists_smooth_exp_zeroSection_neighborhood (g : SmoothRiemannianMetric I M)
     (hg : IsMetricNorm (I := I) (M := M) g) :

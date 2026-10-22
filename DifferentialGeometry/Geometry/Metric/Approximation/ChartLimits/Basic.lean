@@ -7,7 +7,7 @@ set_option autoImplicit false
 noncomputable section
 open Filter Set Metric
 open scoped Topology NNReal
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 theorem exists_bilipschitz_chart_limit_of_approximations
     {A X : Type*} [MetricSpace A] [CompactSpace A] [MetricSpace X] [ProperSpace X]
@@ -126,4 +126,4 @@ theorem exists_bilipschitz_chart_limit_of_approximations
   rw [dist_comm (g x) ((F (τ n)).toFun z)] at hnx
   linarith [hnε.1]
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

@@ -4,26 +4,15 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HoneS83_S129
 
 set_option autoImplicit false
 
-/-! # CH12-S135 G2: `hneg_S135` = the `hneg` binder of `hone_S129` (all-`j` conditional form), proved.
-
-* `ckErr0_eval_S135`: `|c * g'(df V, df V) - h(V,V)| ≤ ckErr_S45 H g' c f 0 p * h(V,V)` for ANY `f` (no immersion needed):
-  the order-0 pull-back error is the `Tensor0S` fibre norm of `c • localPullInner g' f p - h`, evaluated on `(V,V)`
-  (`abs_apply_le_sqrt_normSq0S`).
-* `pos_inj_of_ckErr0_S135`: order-0 error `< 1` forces `0 < c` and `Injective (mfderiv f p)` (no `0 < T`, no immersion premise
-  is needed in `hneg`: both are derived from the error at one point of the ball).
-* `hneg_S135`: `ε₁ := 1/2882`; `defect_of_ckErr_S103` (δ := ε₁, η := 1, `U` := the ball `B(4 ρ j)`, open) gives the Ricci defect
-  `|2 t Ric + g| ≤ g`, hence `scalar_nonpos_of_quad_defect_S56` (c := t) gives `scal ≤ 0`.  Binder text of `hneg` cut from
-  `HoneS83_S129.lean` l.67-79 by `scratch/s135/gen_g2.py`. -/
-
 noncomputable section
 open Set Filter Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
+  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
   DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Topology.Manifold TopologicalSpace
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
   DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Connection
-  DifferentialGeometry.Tensor0SBundle GC.LongTime
+  DifferentialGeometry.Tensor0SBundle DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff Topology
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 theorem ckErr0_eval_S135 (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u} [TopologicalSpace N]
@@ -90,7 +79,7 @@ theorem pos_inj_of_ckErr0_S135 (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u
     rw [abs_of_pos hVV] at h1
     nlinarith
 
-theorem hneg_S135 {P : OrientedThreeStage.{u}} {g : P.Metric} (F : GC.Interface.RawSurgery P g) :
+theorem hneg_S135 {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) :
     ∃ ε₁ : ℝ, 0 < ε₁ ∧ ∀ (H : FiniteVolumeHyperbolicModel.{u}) (T : ℝ) (ρ : ℕ → ℝ) (η : ℕ → ℝ)
       (ν : ℕ → ℕ)
       (f : (j : ℕ) → (t : ℝ) → t ∈ Icc (dyadicTime_CX5 T j) (dyadicTime_CX5 T (j + 1)) →
@@ -124,4 +113,4 @@ theorem hneg_S135 {P : OrientedThreeStage.{u}} {g : P.Metric} (F : GC.Interface.
       (δ := 1 / 2882) (η := 1) (by norm_num) (by norm_num) hp (fun k hk => hck p hp k hk) V
   exact scalar_nonpos_of_quad_defect_S56 (postMetric F.observation t) (f j t ht p) htpos le_rfl hdef
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

@@ -118,7 +118,6 @@ theorem sphereSelfAttachmentReparametrizedHomeomorph_lowerSeam_eventually
     (⟨(z, 0), mem_univ _, by norm_num⟩ : DoubleCylinder.seamDomain))] with p hp
   exact sphereSelfAttachmentReparametrizedHomeomorph_lowerSeam P a D hI h0 h1 p hp
 
-
 theorem oppositeStereographicSmallBallChart_radial (z : S2) {r : ℝ} (hr : 0 < r) :
     (oppositeStereographicSmallBallChart P).chart (r • (-z).val) =
       (stereographic' 3 P).symm ((-8 / r) • z.val) := by

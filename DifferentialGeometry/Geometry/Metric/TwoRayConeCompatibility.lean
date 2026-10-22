@@ -2,7 +2,7 @@ import DifferentialGeometry.Geometry.Metric.TwoRayConeData
 
 set_option autoImplicit false
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 open Set
 open scoped NNReal InnerProductSpace
@@ -117,4 +117,4 @@ theorem nonempty_radialConeData_iff_subsingleton_or_twoRayConeData {p : X} :
     · obtain ⟨C⟩ := hC
       exact ⟨C.toRadialConeData⟩
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

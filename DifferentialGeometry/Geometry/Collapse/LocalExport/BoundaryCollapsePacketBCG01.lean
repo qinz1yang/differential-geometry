@@ -1,30 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollapsePacket
 import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.SupportListsZero
 
-/-!
-# BCG01 on the LC88 boundary packet: zero exclusion and the four-family cover (lane BCG-1, G1)
-
-Blueprint 207B, BCG01 (`B:8727–8820`), bound to the ONE boundary family of LC88 (T3,
-`lc88_boundary_collapse_packet_BDRY1`): the export packet `P` (`P.cusp = B n`), the ORIGINAL scale
-`ρ` on `W_n`, the completion `ĝ` and the packets `F : LocalPacketsOn` on `(W°, d_ĝ, ρ ∘ val)` with
-`U₁ = {D > 10}`, `U₂ = {D ≥ 20}`. The physical scale is `r_∂ = β₁³/1000` (T3's collar smallness is
-`ρ ≤ β₁³/2000`), `L = 10⁶Δ`, and BCG01's `r_∂ < 1/(1000L)` is the parameter request
-`β₁³·10⁶Δ < 1`.
-
-* `LocalPacketsOn.four_family_cover_BCG1`: at every point of `U₁ ∩ U₂` the four families cover
-  (zero tenth balls, circle `B(j, 2ρ_j)`, slim `B(j, 2Δρ_j)`, edge `d(x, j) < 2Δρ_j`).
-* `bcg01_boundary_support_lists_BCG1`: T3's prefix (plus the request), on one tail: T3's
-  conclusion with T2's two transport clauses kept (consumer domains, weak-edge locality; the
-  proof re-runs T3's on T2), the four-family cover on `D ≥ 35`, and in the nonproduct case, for
-  every reference domain `D_a = B_g(p, C ρ(p))` (`C ≤ .95L`) meeting the `b`th closed boundary
-  support: `ρ(p) < 2r_∂`, `D_a ⊂ e_b{19 < z < 91} ∩ {19 < η_b < 91}` (the SAME height `η_b` of
-  `P`), no other boundary support meets `D_a`, and NO zero ball of `F` meets `D_a` (BCP05).
-
-Not here (sheet `build-logs/resume/sheet-BCG-1.md`): the edge-collar clause and BCG02's slim case
-need the enriched family (design `build-logs/resume/design-BCG-1-boundary-enrichment.md`); the
-interior part of `‖DF‖` needs CGP01/CGP02 on `LocalPacketsOn`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -32,10 +8,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Analysis.Calculus
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -47,8 +23,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-- **The four-family cover of `LocalPacketsOn`** at a point of `U₁ ∩ U₂`: the exhaustion on `U₂`
-and the zero tenth-ball cover of `U₁ ∩ Z₀`. -/
 theorem LocalPacketsOn.four_family_cover_BCG1 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompleteSpace X] [SigmaCompactSpace X]
     {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -78,12 +52,6 @@ theorem LocalPacketsOn.four_family_cover_BCG1 {X : Type} [MetricSpace X] [Charte
 attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
   connectedSpace_interior_BDRY2
 
-/-- **BCG01 on the LC88 boundary packet.** T3's prefix with BCG01's physical-scale request
-`β₁³·10⁶Δ < 1` (`r_∂ = β₁³/1000 < 1/(1000L)`, `L = 10⁶Δ`). On one tail: T3's packet, scale,
-completion and packets with T2's consumer-domain and weak-edge clauses, the four-family cover on
-`D ≥ 35`, and in the nonproduct case BCG01 for every reference domain `B_g(p, Cρ(p))`, `C ≤ .95L`:
-`ρ(p) < 2r_∂`, the band inclusion for the SAME height `η_b`, uniqueness of the meeting support, and
-the exclusion of every zero ball (BCP05). -/
 theorem bcg01_boundary_support_lists_BCG1
     {σs : ℝ} (hσs : 0 < σs) (hσs1 : σs ≤ 1 / 100) (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) :
@@ -143,14 +111,12 @@ theorem bcg01_boundary_support_lists_BCG1
                 (fun x => ρ x) (fun x => hρpos x) Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
                 T V {x | ENNReal.ofReal 10 < distanceToBoundary (W n) (g n) x}
                 {x | ENNReal.ofReal 20 ≤ distanceToBoundary (W n) (g n) x},
-              -- ranks on U₀ = {D > 5}
               (∀ x : (W n).pieceInterior ⊤,
                 ENNReal.ofReal 5 < distanceToBoundary (W n) (g n) x →
                 scaledSplittingRank.{0, 0} (fun y : (W n).pieceInterior ⊤ => ρ y)
                     (fun y => hρpos y) β x =
                   @scaledSplittingRank.{0, 0} (W n).Carrier (inducedMetricSpace (g n)) ρ hρpos β
                     x) ∧
-              -- every per-centre consumer domain is an actual g-ball with the distances of W
               (∀ j : (W n).pieceInterior ⊤,
                 ENNReal.ofReal 10 < distanceToBoundary (W n) (g n) j →
                 Subtype.val '' Metric.ball j
@@ -163,11 +129,9 @@ theorem bcg01_boundary_support_lists_BCG1
               (letI := F.instMetricN
               letI := F.instChartedN
               letI := F.instMetricC
-              -- the zero balls are actual g-balls of W
               (∀ z (hz : z ∈ F.zero.centres),
                 Subtype.val '' Metric.ball z (F.zero.zero z hz).radius =
                   riemannianBallOf (g n) z.val (F.zero.zero z hz).radius) ∧
-              -- weak-edge distance locality on the active edge domains
               (∀ j ∈ F.edge.centres, ∀ x ∈ Metric.ball j (200 * Δ * ρ j),
                 Metric.infDist x (closure {y : (W n).pieceInterior ⊤ |
                     @isEdgePoint.{0, 0} _ ((inducedMetricSpace ĝ).rescale (ρ y)⁻¹
@@ -176,7 +140,6 @@ theorem bcg01_boundary_support_lists_BCG1
                     x.val (@closure (W n).Carrier _ {y : (W n).Carrier |
                       @isEdgePoint.{0, 0} _ ((inducedMetricSpace (g n)).rescale (ρ y)⁻¹
                         (inv_pos.mpr (hρpos y))) y Δ b' s'})) ∧
-              -- BCG01: the four-family cover on `D ≥ 35`
               (∀ x : (W n).pieceInterior ⊤,
                 ENNReal.ofReal 35 ≤ distanceToBoundary (W n) (g n) x →
                 (∃ z, ∃ hz : z ∈ F.zero.centres,
@@ -185,7 +148,7 @@ theorem bcg01_boundary_support_lists_BCG1
                 (∃ j ∈ F.slim.centres, x ∈ Metric.ball j (2 * (Δ * ρ j))) ∨
                 ∃ j ∈ F.edge.centres, dist x j < 2 * Δ * ρ j) ∧
               ((∃ (i j : Fin P.cusp.count), i ≠ j ∧
-                ∃ D : Diffeomorph (torusModel.prod (𝓡∂ 1)) (W n).model (Torus × Icc (0 : ℝ) 1)
+                ∃ D : Diffeomorph (torusModel.prod (𝓡∂ 1)) (W n).model (Topology.Torus × Icc (0 : ℝ) 1)
                   (W n).Carrier ∞,
                   (∀ p, D p ∈ P.cusp.component i ↔ p.2.1 = 0) ∧
                     ∀ p, D p ∈ P.cusp.component j ↔ p.2.1 = 1) ∨
@@ -201,7 +164,6 @@ theorem bcg01_boundary_support_lists_BCG1
               Disjoint (⋃ z, ⋃ hz : z ∈ F.zero.centres,
                   riemannianBallOf (g n) z.val (F.zero.zero z hz).radius)
                 (⋃ i, tsupport (P.toBoundaryCollarPacket.block i)) ∧
-              -- BCG01 on every reference domain meeting a boundary support
               ∀ (p : (W n).Carrier) (C : ℝ), C ≤ 95 / 100 * (1000000 * Δ) →
                 ∀ bb : Fin P.cusp.count,
                 (∃ x ∈ tsupport (P.toBoundaryCollarPacket.block bb),
@@ -282,7 +244,6 @@ theorem bcg01_boundary_support_lists_BCG1
     hdom, hzball, hweak⟩
   obtain ⟨P, hP⟩ := exists_boundaryExportPacket_cusp_eq_BDRY3 (B n) (hcoll n) (hder n)
     hK2 hδ6408 hεB hεB1 (A := A)
-  -- BCP04.a and the curvature scale at every point (the original scale `ρ < 2 r(w')`)
   have hbcp : ∀ p : (W n).Carrier, 0 < distanceToBoundary (W n) (g n) p →
       (n : ℝ) * (distanceToBoundary (W n) (g n) p).toReal /
           ((distanceToBoundary (W n) (g n) p).toReal + 3) <
@@ -301,7 +262,6 @@ theorem bcg01_boundary_support_lists_BCG1
       hn3 (boundaryCounterexampleRatio_mul_le δ₀ hn1) p).1
     exact ofReal_mul_lt_of_scale_BDRY5 hst
       (firstVolumeScale_anti_of_le (g n) p (inv_pos.mpr hn0) hnw') (hlc p).2 hn0
-  -- the collar smallness for `P`
   have hcolP : ∀ (i : Fin P.cusp.count) (q : CuspHalfSpace), q.2.val 0 ≤ 96 →
       ρ ((P.cusp.collar i).toFun q) ≤ β 1 ^ 3 / 2000 := by
     rw [hP]
@@ -315,7 +275,6 @@ theorem bcg01_boundary_support_lists_BCG1
   let _ := F.instMetricN
   let _ := F.instChartedN
   let _ := F.instMetricC
-  -- every actual zero ball misses every full enlarged collar (T3's argument)
   have hsep : ∀ z (hz : z ∈ F.zero.centres) (i : Fin P.cusp.count),
       Disjoint (riemannianBallOf (g n) z.val (F.zero.zero z hz).radius)
         ((P.cusp.collar i).toFun '' {q : CuspHalfSpace | q.2.val 0 < 92}) := by
@@ -336,7 +295,6 @@ theorem bcg01_boundary_support_lists_BCG1
       exact hy0
     exact P.zeroBall_disjoint_enlargedCollar_96 i ρ hρpos β ζ 0 hβ1 hζ1 hζ2 le_rfl hδβ hεBβ
       (hsmall i) z.val _ V n hV0 h300 hR (hscale z.val) hz10 ⟨y.val, hyg, hyW⟩
-  -- the four-family cover on `D ≥ 35`
   have hcover : ∀ x : (W n).pieceInterior ⊤,
       ENNReal.ofReal 35 ≤ distanceToBoundary (W n) (g n) x →
       (∃ z, ∃ hz : z ∈ F.zero.centres, x ∈ Metric.ball z ((F.zero.zero z hz).radius / 10)) ∨

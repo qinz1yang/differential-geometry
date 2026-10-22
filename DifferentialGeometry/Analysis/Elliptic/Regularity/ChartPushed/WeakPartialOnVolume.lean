@@ -2,7 +2,6 @@ import DifferentialGeometry.Analysis.Elliptic.Regularity.H1Compl.GradientH1Lipsc
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Closedness
 import Mathlib.MeasureTheory.Function.LpSpace.Basic
 
-
 noncomputable section
 
 open Bundle Manifold Set MeasureTheory Filter Topology Function

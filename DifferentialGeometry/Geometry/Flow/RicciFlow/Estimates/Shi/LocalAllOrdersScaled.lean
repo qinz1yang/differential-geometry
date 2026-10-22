@@ -2,7 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.LocalAllOrders
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Scaling.DerivativeNorm
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.IntervalTransport
 
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
@@ -11,12 +11,10 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle
 open scoped _root_.Manifold ContDiff BigOperators Bundle _root_.Topology
-
-
 
 section MetricRescaling
 
@@ -97,8 +95,6 @@ theorem sectionalBoundedBelowAt_scaleMetric
   exact mul_le_mul_of_nonneg_left h hc.le
 
 end MetricRescaling
-
-
 
 section CurvatureScale
 
@@ -244,8 +240,6 @@ theorem isSolutionOn_curvatureScaleSolution
     rfl
 
 end CurvatureScale
-
-
 
 section Corollary
 
@@ -449,6 +443,6 @@ theorem shi_local_all_orders_curvature_scale_of_laplacianInput
 
 end Corollary
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end

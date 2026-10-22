@@ -5,7 +5,7 @@ set_option autoImplicit false
 noncomputable section
 open scoped _root_.Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open DifferentialGeometry.Geometry.Riemannian.Topology
 open DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -63,4 +63,4 @@ theorem nonempty_terminalSurfaceProduct_iff_basepoint [ConnectedSpace M]
   let γ := Path.Homotopic.Quotient.mk (Joined.somePath (PathConnectedSpace.joined b a))
   exact ⟨fun ⟨P⟩ => ⟨P.changeBasepoint γ⟩, fun ⟨P⟩ => ⟨P.changeBasepoint γ.symm⟩⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

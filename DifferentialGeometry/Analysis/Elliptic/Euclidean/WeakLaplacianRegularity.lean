@@ -225,5 +225,4 @@ theorem exists_holder_iteratedFDeriv_two_of_holder_weak_laplacian
       (heatDuhamel_const_contDiff_two hα zero_lt_one gb hg)]
     exact holderWith_sub hheat hduh'
 
-
 end DifferentialGeometry.Analysis

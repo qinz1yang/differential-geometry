@@ -4,7 +4,6 @@ import Mathlib.Geometry.Manifold.VectorBundle.Tangent
 import Mathlib.Geometry.Manifold.MFDeriv.Basic
 import DifferentialGeometry.Geometry.Metric.Basic
 
-
 noncomputable section
 
 open Bundle Manifold Set

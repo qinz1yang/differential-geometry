@@ -1,26 +1,16 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BackwardTraceChainCapture_P6L
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BackwardTraceScalarControlTimeWindow_P6N
 
-/-!
-# G1 footprint 时间窗改形（`_P6L′`）：`BTDT:58` + `BTCC:91/358/409` 的 `[u, t]` 窗口形（`_P6N`）
-
-`BTCC:91_P6L` 只经 `BTDT:58_P6L` / `BTSC:168_P6L` 在窗口 `[u', t]`（`u' = time j.succ ≥ u`）上用导数界；
-`hcmp`（当前 stage 的 metric comparison）在 `:358/:409` 由 `[time (activeStage t), t] ⊆ [u', t]` 上的
-`normSq` 界给出 [V]。⇒ `hslabs`/`hcur`/`hcurrent`/`hfinal` 全加窗口 guard `(u : ℝ) ≤ v`，改调本车道
-`BTSC:168` 窗口形（`…_window_P6N`）；guard 由 `u ≤ u'` 传递。`BTDT:58` 窗口形复制为 private
-`…_window_P6N`。其余证明体照抄 `_P6L`；结论逐字。consumer：`BTCC:358/409_P6L`（全 slab）⇐ 窗口形。
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set TopologicalSpace Manifold
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -411,8 +401,6 @@ private theorem exists_cap_capture_of_chain_point_without_trace_of_comparison_wi
     (mul_nonneg (Real.exp_pos _).le hsum0) hwin'
   exact ⟨j, hlj, Classical.choice (htr (pc 0) hyS), b, x, hxeq.symm, hxn', hsM, hage⟩
 
-/-- **`_P6N`（`BTCC:358` 窗口形）**：`BTCC:358_P6L` 的 `hslabs`/`hcurrent` 只在 `[u, t]` 内要
-（guard `(u : ℝ) ≤ v`）。结论逐字。 -/
 theorem capWindowPoint_of_chain_point_without_trace_window_P6N {p : CutoffParameters}
     (records : ∀ i : Fin H.eventCount, GeometricCutoffRecord H.toHistory i p)
     (hcan : ∀ i b, ((records i).static b).hasCanonicalWindow)
@@ -481,8 +469,6 @@ theorem capWindowPoint_of_chain_point_without_trace_window_P6N {p : CutoffParame
   rw [← div_eq_mul_inv, le_div_iff₀ ((records j).static b).neck.scale_pos]
   simpa only [mul_comm] using hage.trans hθ
 
-/-- **`_P6N`（`BTCC:409` 窗口形）**：`BTCC:409_P6L` 的 `hslabs`/`hfinal` 只在 `[u, t]` 内要
-（guard `(u : ℝ) ≤ v`）。结论逐字。 -/
 theorem capWindowPoint_of_chain_point_without_trace_of_activeStage_eq_last_window_P6N
     {p : CutoffParameters}
     (records : ∀ i : Fin H.eventCount, GeometricCutoffRecord H.toHistory i p)
@@ -548,27 +534,6 @@ theorem capWindowPoint_of_chain_point_without_trace_of_activeStage_eq_last_windo
   rw [← div_eq_mul_inv, le_div_iff₀ ((records j).static b).neck.scale_pos]
   simpa only [mul_comm] using hage.trans hθ
 
-/-- consumer：`BTCC:358_P6L`（全 slab footprint 形）由窗口形推回（丢 guard）。 -/
-example : type_of% @capWindowPoint_of_chain_point_without_trace_P6L.{u} := by
-  intro H p records hcan hscale hacc Ctime qcan M Dcap Dstar θcap phi hphi hpinch u t hut i hi N pc
-    δ hδ hchain z hz hzt U hchainU hslabs hcurrent hM hqcan hspace htime hDstar hDmodel hθ hwin
-  exact capWindowPoint_of_chain_point_without_trace_window_P6N H records hcan hscale hacc hphi
-    hpinch hut i hi pc δ hδ hchain z hz hzt U hchainU
-    (fun j first hle hf hl z hz A v hv _ hR => hslabs j first hle hf hl z hz A v hv hR)
-    (fun y z hz hyz v hv _ hR => hcurrent y z hz hyz v hv hR) hM hqcan hspace htime hDstar
-    hDmodel hθ hwin
-
-/-- consumer：`BTCC:409_P6L`（全 slab footprint 形）由窗口形推回（丢 guard）。 -/
-example : type_of% @capWindowPoint_of_chain_point_without_trace_of_activeStage_eq_last_P6L.{u} := by
-  intro H p records hcan hscale hacc Ctime qcan M Dcap Dstar θcap phi hphi hpinch u t hut h hlastA
-    hfinalPinch N pc δ hδ hchain z hz hzt U hchainU hslabs hfinal hM hqcan hspace htime hDstar
-    hDmodel hθ hwin
-  exact capWindowPoint_of_chain_point_without_trace_of_activeStage_eq_last_window_P6N H records
-    hcan hscale hacc hphi hpinch hut h hlastA hfinalPinch pc δ hδ hchain z hz hzt U hchainU
-    (fun j first hle hf hl z hz A v hv _ hR => hslabs j first hle hf hl z hz A v hv hR)
-    (fun y z hz hyz v hv _ hR => hfinal y z hz hyz v hv hR) hM hqcan hspace htime hDstar hDmodel
-    hθ hwin
-
 end RetainedCoreHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

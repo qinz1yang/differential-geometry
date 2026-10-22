@@ -9,7 +9,7 @@ open Set Function TopologicalSpace Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Topology.ThreeManifold.Surgery
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.StandardCap
 universe u v w
 private abbrev PreparedIC := (𝓡 2).prod 𝓘(ℝ)
 
@@ -78,4 +78,4 @@ theorem exists_uniform_prepared_collar_correspondence :
   let qnew := Opens.inclusion (positiveCuttingCylinder_subset_controlled hwidth.2.2.le) q
   exact ⟨qorig, cuttingCollarCylinderMap_val hδ b _, qnew, rfl,
     preparedDatum_positive_collar d b hrec d' hmap hside hwidth.2.1 hwidth.2.2.le q⟩
-end DifferentialGeometry.PDE.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.StandardCap

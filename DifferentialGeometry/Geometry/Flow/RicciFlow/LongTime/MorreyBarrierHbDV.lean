@@ -3,31 +3,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.MorreyIntegr
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.MorreyAreaHCAT
 import DifferentialGeometry.Geometry.MinimalSurface.WeakDiskTransportK8
 
-/-!
-# G6（S-A10-DERIV，Route W）：`hb` 端到端——`_HC` 盘 + window 数据 ⇒ `morreyAreaS` 的 barrier 子句
-
-目标：O-IFACE `false_of_morreyAreaS_transport_IF`（`MorreyAreaBarrierIF.lean`）的 `hbar` 子句
-（`t ∈ Ici T \ E` 处）**逐字**：
-`∃ V B d, IsOpen V ∧ t ∈ V ∧ HasDerivAt B d t ∧ B t = morreyAreaS … t ∧
- (∀ s ∈ V ∩ Ici T, morreyAreaS … s ≤ B s) ∧ d < 3 * morreyAreaS … t / (4 * (t + c)) − π`，
-`c = H.scalarShift`。
-
-输入 = O-IFACE G2 的 window 数据（A.5 rev3）+ `_HC` 的 confined Morrey 盘（`let U δ hδ hU G` 与
-`exists_eventual_confined_morrey_disk_HC` 结论体、GAUSS G4 同形）+ Ricci flow 方程 `hder`
-（`∂_t G = −2 Ric` 在 `t₀`，window 度量族 `G` 上）+ **边界项前提 `hbdry`**
-（`∫ k_g − f < π`，对每个精确光滑迹 `(v, Q, φ)` 逐个陈述；BOUNDARY G5 的
-`∫ k < D/4`、`|f| < D/4` 到后由 `sub_lt_pi_of_boundary_bounds_DV` 喂入）。
-`hmin`（`morreyAreaS t₀ = Area u`）由 `morreyAreaS_eq_area_HC_AT` + 面积换度量局部性证明，
-`Ā ≥ A′` 由 O-IFACE 的 `exists_C1_barrier_of_window_IF`（经 `transported_mem_smoothClass`
-同款推理 + `morreyAreaS_le`）给出——都不留假设。
-
-第一部分 `IsMorreyDisk.exists_ambient_window_bound_DV`：S-A10-GAUSS 的
-`IsMorreyDisk.exists_ambient_integral_bound_GB` 的**加强版**（同一证明，多输出
-ambient 光滑延拓 / 闭盘共形 / 开盘调和 / 弱 Jordan trace / 面积换度量 / 点集包含）——
-GAUSS 的版本只暴露积分不等式，barrier 装配还需要这些条款，而它们必须来自同一个 `(v, Q, φ)`，
-故这里重跑一遍（不改 GAUSS 的文件）。没有新 def / structure / 具名 Prop。
--/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -42,7 +17,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {N : Type*} [TopologicalSpace N] [ChartedSpace E N] [IsManifold 𝓘(ℝ, E) ∞ N]
   [CompactSpace N] [T2Space N]
 
-/-- 加强版 `IsMorreyDisk.exists_ambient_integral_bound_GB`：额外输出 `Q` 的 ambient 数据。 -/
 theorem IsMorreyDisk.exists_ambient_window_bound_DV
     (hdim : Module.finrank ℝ E = 3) (Ω : TopologicalSpace.Opens N)
     (G : SmoothRiemannianMetric 𝓘(ℝ, E) Ω) (Gfam : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) N)
@@ -80,7 +54,6 @@ theorem IsMorreyDisk.exists_ambient_window_bound_DV
   have htr := hCMD.extension.angle_trace hCMD.trace hl
   obtain ⟨hQv, N₀, hN₀, hDN₀, hQsm⟩ := hCMD.extension
   have hext : SmoothDiskExtension (E := E) v Q := ⟨hQv, N₀, hN₀, hDN₀, hQsm⟩
-  -- 像集与 local metric clause 对 `v`
   have hvq : ∀ w : closedDisk, ∃ w' : closedDisk, v w = q w' := by
     rcases hv with rfl | rfl
     · exact fun w => ⟨w, rfl⟩
@@ -194,35 +167,22 @@ theorem IsMorreyDisk.exists_ambient_window_bound_DV
 
 end DifferentialGeometry.Geometry
 
-namespace GC.LongTime
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology GC.LongTime.CuspP1
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.RicciFlow.LongTime
 open TopologicalSpace DifferentialGeometry.Geometry DifferentialGeometry.Geometry.MinimalSurface
 
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {δ' : ℝ → ℝ}
 
-/-- 边界项合成（BOUNDARY G5 的形状）：`∫ k < D/4`、`|f| < D/4`、`D ≤ π` ⇒ `∫ k − f < π`。 -/
 theorem sub_lt_pi_of_boundary_bounds_DV {k f D : ℝ} (hk : k < D / 4) (hf : |f| < D / 4)
     (hD : D ≤ Real.pi) : k - f < Real.pi := by
   have h1 := (abs_lt.mp hf).1
   have h2 := abs_nonneg f
   linarith
 
-/-- **G6 主定理（`hb` 端到端）.**  `t₀ ∉ E`（`T ≤ t₀`）处的 barrier 子句，逐字为
-`false_of_morreyAreaS_transport_IF` 的 `hbar`（`c = H.scalarShift`）。
-
-输入：
-* `H : AnalyticSurgeryProfile F δ'`（`scalar_lower`）；
-* window 数据（O-IFACE A.5 rev3，与 `morreyAreaS_barrier_of_window_IF` 的参数逐个相同）；
-* `hder`：window 度量族 `Gw` 在 `t₀` 满足 `∂_t Gw = −2 Ric(Gw t₀)`（逐点，所有 `x`）；
-* `_HC` 的 confined Morrey 盘（`let U δ hδ hU G` 与 `_HC` / GAUSS G4 同形；只取需要的条款
-  `hγγ hsm hMor hrange hloc`）；
-* `hbdry`：对每个精确光滑迹 `(v, Q, φ)`（`v = q` 或其反射，`Q` 光滑延拓，`φ` 光滑单调，
-  `Q ∘ circleMap = γU ∘ φ`），边界曲率项减 flux 项 `< π`（BOUNDARY G5：`∫k < D/4`、`|f| < D/4`，
-  经 `sub_lt_pi_of_boundary_bounds_DV`）。 -/
 theorem morreyAreaS_barrier_of_confined_morrey_HC_DV
     (H : AnalyticSurgeryProfile F δ')
     (W : (t : ℝ) → Set (postStage F.observation t).Carrier) (T : ℝ)
@@ -333,10 +293,6 @@ theorem morreyAreaS_barrier_of_confined_morrey_HC_DV
   rw [hAreaEq]
   linarith [hbound]
 
-/-- G6 的 consumer：G6 的结论形状（逐点、`c = H.scalarShift`）直接是
-`false_of_morreyAreaS_transport_IF` 的 `hbar` 子句；这里把 HT-L / HT-R 与逐点 barrier 子句一起喂给
-IMS10′ 核心，得 `False`（`hbarHC` 的每个 `t` 由 `morreyAreaS_barrier_of_confined_morrey_HC_DV`
-在该 `t` 的 window + `_HC` 数据下给出）。 -/
 theorem false_of_morreyAreaS_transport_of_barrier_clauses_DV
     (H : AnalyticSurgeryProfile F δ')
     (W : (t : ℝ) → Set (postStage F.observation t).Carrier) (T : ℝ)
@@ -379,4 +335,4 @@ theorem false_of_morreyAreaS_transport_of_barrier_clauses_DV
     False :=
   false_of_morreyAreaS_transport_IF F.observation W T γ H.scalarShift hT E hE hL hR hbarHC
 
-end GC.LongTime
+end DifferentialGeometry.RicciFlow.LongTime

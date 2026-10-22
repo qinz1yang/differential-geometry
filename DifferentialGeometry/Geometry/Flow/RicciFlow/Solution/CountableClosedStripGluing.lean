@@ -2,29 +2,18 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Locality
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Congruence
 import DifferentialGeometry.Geometry.Metric.Completeness
 
-/-!
-# Ricci flow from coherent closed time strips
-
-Successive agreement on an actual increasing, cofinal family of closed strips
-constructs one solution on the closed backward half-line of the same carrier.
-The original metrics, time restrictions and complete slices are retained.
--/
-
 set_option autoImplicit false
 noncomputable section
 open Set Filter DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
 omit [FiniteDimensional ℝ E] [T2Space M] in
-/-- Successive agreement on whole old strips implies agreement with every
-later piece. The actual monotone depths pay the time-domain inclusion at each
-step; this is not an initial-data uniqueness argument. -/
 private theorem metric_eq_on_earlier_strip
     (depth : ℕ → ℝ) (hdepth : ∀ n, 0 < depth n) (hmono : Monotone depth)
     (S : ∀ n, SolutionOn (I := I) (M := M)
@@ -37,12 +26,6 @@ private theorem metric_eq_on_earlier_strip
     rfl (fun j hnj ih => ?_) m hnm
   exact (hnext j t ⟨(neg_le_neg (hmono hnj)).trans ht.1,ht.2⟩).trans ih
 
-/-- A genuinely coherent exhaustion of one carrier by closed time strips
-constructs one Ricci flow on (-infinity,0], retaining each full original strip.
-The countable family and its agreements are supplied; this theorem does not
-choose coherent extensions from unrelated finite-horizon existential outputs.
-The metric at positive times is only the all-real extension required by the
-existing SolutionOn type. -/
 theorem exists_solution_of_coherent_closed_strips
     (depth : ℕ → ℝ) (hdepth : ∀ n, 0 < depth n) (hmono : Monotone depth)
     (hcofinal : Tendsto depth atTop atTop)
@@ -89,9 +72,6 @@ theorem exists_solution_of_coherent_closed_strips
 
 variable [SigmaCompactSpace M]
 
-/-- Completeness is inherited from the actual containing strip at every
-closed ancient time. No curvature bound, noncollapse, profile or convergence
-hypothesis is manufactured by the gluing construction. -/
 theorem exists_complete_solution_of_coherent_closed_strips
     (depth : ℕ → ℝ) (hdepth : ∀ n, 0 < depth n) (hmono : Monotone depth)
     (hcofinal : Tendsto depth atTop atTop)
@@ -118,4 +98,4 @@ theorem exists_complete_solution_of_coherent_closed_strips
   rw [hmatch n t htn]
   exact hcomplete n t htn
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

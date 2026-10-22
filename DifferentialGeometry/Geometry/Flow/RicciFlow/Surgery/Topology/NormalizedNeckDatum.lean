@@ -8,7 +8,7 @@ open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geo
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff ENNReal
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 private instance : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨finrank_euclideanSpace_fin⟩
 private instance : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨finrank_euclideanSpace_fin⟩
@@ -183,4 +183,4 @@ theorem rotatedDatum_offset_scalar_bounds (N : NormalizedNeck g δ k)
     (div_le_iff₀ N.scale_pos).mp hhi⟩
 
 end NormalizedNeck
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

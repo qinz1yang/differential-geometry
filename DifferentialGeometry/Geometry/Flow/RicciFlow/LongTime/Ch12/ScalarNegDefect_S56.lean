@@ -3,23 +3,14 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.RmSurvivor_S56
 
 set_option autoImplicit false
 
-/-!
-# CH12-S56 / G2c: Ricci defect `< 1` forces negative scalar (the anchor hypothesis from LTF03)
-
-If `|2 c Ric(V,V) + g(V,V)| ≤ η g(V,V)` for all `V` at `q` with `0 < c`, `η < 1` (the output form of
-`ltf03_vector_threshold_S45` / `slice_defect_quad_S45`), then `scal_g(q) ≤ -(3/(2c)) (1 - η) < 0`.
-This is the `hflowx` (flow scalar `≤ 0`) hypothesis of `survivor_chart_of_flow_scalar_S56` /
-`survivor_chart_of_rm_bound_S56`, so a point of the near-hyperbolic window is a protected anchor.
--/
-
 noncomputable section
 
 open Set DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+  DifferentialGeometry.RicciFlow.Surgery.Topology
   DifferentialGeometry.Geometry.Curvature.DimensionThree
 open scoped Manifold ContDiff
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -52,7 +43,6 @@ theorem scalar_le_neg_of_quad_defect_S56 {P : OrientedThreeStage.{u}} (g : P.Met
       push_cast
       ring
 
-/-- Negative scalar (hence a protected anchor) when the defect is `< 1`. -/
 theorem scalar_nonpos_of_quad_defect_S56 {P : OrientedThreeStage.{u}} (g : P.Metric)
     (q : P.Carrier) {c η : ℝ} (hc : 0 < c) (hη : η ≤ 1)
     (hdef : ∀ V : TangentSpace ThreeModel q,
@@ -62,11 +52,9 @@ theorem scalar_nonpos_of_quad_defect_S56 {P : OrientedThreeStage.{u}} (g : P.Met
   have : 0 ≤ 3 / (2 * c) * (1 - η) := mul_nonneg (by positivity) (by linarith)
   linarith
 
-/-- Slice form: a point of a regular slice whose normalized Ricci defect is `≤ 1` has nonpositive
-physical scalar curvature. -/
 theorem scalar_nonpos_of_slice_defect_S56 {P : OrientedThreeStage.{u}} {g : P.Metric}
     {T : ObservationTower P g} (s : RegularSlice T) (q : s.stage.Carrier)
     (hD : NormalizedRicciDefect_S13 s q ≤ 1) : metricScalarAt s.metric q ≤ 0 :=
   scalar_nonpos_of_quad_defect_S56 s.metric q s.positive hD (slice_defect_quad_S45 s q)
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

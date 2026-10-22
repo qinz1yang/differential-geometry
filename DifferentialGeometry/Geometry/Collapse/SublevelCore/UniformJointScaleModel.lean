@@ -1,30 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenBallModelTypeJoint
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.UniformJointScaleConeRadial
 
-/-!
-# LC58 binding with all three LC57 conclusions (GAP C)
-
-Master207A, A:23194 (LC58). LC58's hypothesis "every normalized pointed sequence
-`(M^{α_i}, ρ_{α_i}(p_i)^{-2} g^{α_i}, p_i)` has a subsequence carrying ONE LC56 package" enters
-UNBUNDLED: the models `(N_b, g_b, n_b)` (complete, connected, `sec ≥ 0`, compact or not) carry
-their LC21 cone packages, and along every sequence some subsequence has a model `b` with
-(1) pointed convergence of the normalized sources, (2) A1 maps `N_b ⇀ M^{α}` sending `n_b` to the
-chosen points with per-radius `C¹` convergence of the pullbacks of the normalized tensors, and
-(4) the normalized curvature bounds.
-
-Conclusion (LC58 for the three LC57 conclusions with ONE model, ONE scale): there are `V ≥ T` and
-`α₀` such that for every `α > α₀` and every `p ∈ M^α` some `s ∈ [T, V]` and one model `b` give,
-at the scale `s ρ_α(p)`: (1) a Kleiner–Lott `δ`-map to `(C_b, o_b)`; (2) an LC30 function with all
-its clauses and LC31's cutoff; (3) for every `ρ' ∈ [1/5, 2]` a diffeomorphism of the open ball
-`B(p, ρ' s ρ_α(p))` onto the model `N_b` (LC61's smooth model type, which for a noncompact model
-encodes the LC37 packet through LC51/LC55/LC60, and for a compact model the global diffeomorphism).
-
-Proof: the LC58 kernel; on the extracted subsequence, LC57 (1)–(2) for normalized sources
-(`exists_scale_eventually_normalized_cone_radial_witnesses`) and
-`exists_scale_eventually_open_ball_model_type_joint` on the normalized family (rescaled instances
-passed by name), at one common scale `R ≥ T`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -34,7 +10,7 @@ open scoped Topology ContDiff Manifold NNReal
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Analysis.Calculus
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -47,12 +23,6 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   {H : Type} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-/-- **LC58 binding with all three LC57 conclusions** (master207A, A:23194). Under LC58's
-sequential hypothesis (unbundled LC56 packages of the normalized sources, either model branch),
-every `0 < δ < 1`, `0 < ε < 1`, `0 < e < 1/40`, `T` admit `V ≥ T` and `α₀` such that for
-`α > α₀` and every `p ∈ M^α` one `s ∈ [T, V]` and one model `b` give, at the scale `s ρ_α(p)`, a
-Kleiner–Lott `δ`-map to `(C_b, o_b)`, an LC30 function with LC31's cutoff, and every open ball
-`B(p, ρ' s ρ_α(p))`, `ρ' ∈ [1/5, 2]`, diffeomorphic to `N_b`. -/
 theorem exists_uniform_scale_interval_joint_witnesses {mdim : ℕ}
     (hdim : Module.finrank ℝ E = mdim + 1)
     {M : ℕ → Type} [mM : ∀ α, MetricSpace (M α)] [∀ α, ChartedSpace H (M α)]

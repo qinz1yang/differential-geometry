@@ -7,7 +7,6 @@ import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.Family
 import DifferentialGeometry.Analysis.Integration.Measure.Family.Basic
 import DifferentialGeometry.Geometry.Operator.Gradient.Basic
 
-
 noncomputable section
 
 open Bundle Manifold Set MeasureTheory

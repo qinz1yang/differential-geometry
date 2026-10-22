@@ -1,31 +1,17 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySeamCollar
 
-/-!
-# Chapter-14 assembly, B2: disjoint, port-avoiding families of seams
-
-Finitely many pairwise disjoint regular faces (tori and spheres, each with its own defining
-function) get B2 seams whose collar targets are pairwise disjoint and avoid the full collars of
-given external torus ports (design `docs/geometrization/chapter14/design-fc39-fc42-assembly-20261004.md`
-§3 "B2-interior": "shrink finitely many disjoint faces so collars are disjoint and avoid external
-ports"; §5: external ports are never shrunk, every later operation avoids their whole target).
-These are corollaries of `exists_torusSeam_of_regular_level` and
-`exists_sphereSeam_of_regular_level`; they are not frozen statements.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-/-- Finitely many pairwise disjoint compact sets in a Hausdorff space have pairwise disjoint open
-neighbourhoods. -/
 theorem exists_open_separation_of_pairwise_disjoint_compact {X : Type*} [TopologicalSpace X]
     [T2Space X] {ι : Type*} [Finite ι] (K : ι → Set X) (hK : ∀ k, IsCompact (K k))
     (hd : Pairwise fun k l => Disjoint (K k) (K l)) :
@@ -44,7 +30,6 @@ theorem exists_open_separation_of_pairwise_disjoint_compact {X : Type*} [Topolog
     have h2 : N l ⊆ B k l hkl := fun x hx => (mem_iInter₂.mp hx k (Ne.symm hkl)).2
     exact (hAB k l hkl).mono h1 h2
 
-/-- The points away from the closures of the full external port collars. -/
 def portAvoidingSet {W : CompactCarrier.{u}} {n : ℕ} (E : BoundaryTori W n) : Set W.Carrier :=
   ⋂ i, (closure (E.collar i).target)ᶜ
 
@@ -63,10 +48,6 @@ theorem subset_portAvoidingSet {W : CompactCarrier.{u}} {n : ℕ} (E : BoundaryT
     A ⊆ portAvoidingSet E :=
   fun _ hx => mem_iInter.mpr fun i hc => (hA i).le_bot ⟨hc, hx⟩
 
-/-- **Disjoint, port-avoiding seam families.** Pairwise disjoint regular torus faces and sphere
-faces (each with its own defining function on its own open subset of the interior) get B2 seams
-inside `V` whose collar targets are pairwise disjoint (tori, spheres, and across) and disjoint from
-every full external port collar. -/
 theorem exists_seamFamilies_of_regular_levels (W : CompactCarrier.{u}) {m m' : ℕ}
     (U : Fin m → TopologicalSpace.Opens W.Carrier) (hU : ∀ k, (U k : Set W.Carrier) ⊆ W.interior)
     (f : Fin m → W.Carrier → ℝ) (c : Fin m → ℝ)
@@ -151,4 +132,4 @@ theorem exists_seamFamilies_of_regular_levels (W : CompactCarrier.{u}) {m m' : �
   · intro i j
     exact (disjoint_portAvoidingSet E i).mono_right fun y hy => (hS' j hy).1.2
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

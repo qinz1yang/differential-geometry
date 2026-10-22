@@ -1,14 +1,6 @@
 import DifferentialGeometry.Geometry.Comparison.Toponogov.SuppliedProductAnchorGeometry
 import DifferentialGeometry.Geometry.Metric.Approximation.RankTwoAnchorMetric
 
-/-!
-# Actual Gram control for freely prescribed long rank-two anchors
-
-A genuine minimizing prefix and the same rank-two KL distortion control the
-transverse coordinate. Independent curvature tolerance avoids requiring the
-whole hinge buffer to lie in the approximation's source.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -17,7 +9,7 @@ open Set Metric Bundle Manifold Filter
 open scoped Manifold ContDiff ENNReal Topology
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Comparison.Toponogov
 

@@ -6,11 +6,11 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.Half
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open Set Filter
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 universe u
@@ -57,4 +57,4 @@ theorem StaticTerminalLimit.exists_bumpMetricConvergence_on_window
     (derivNorm_le_sup hK hq (G (rho i) t) (gInf t) L.space.metric hx).trans_lt
       (hN i hi t ht)⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

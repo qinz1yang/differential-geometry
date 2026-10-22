@@ -25,7 +25,6 @@ theorem localPullMetric_scaleMetric [T2Space M]
   intro x v w
   simp only [localPullMetric_inner, scaleMetric_inner]
 
-
 theorem Diffeomorph.pullbackMetricCross_scaleMetric
     [T2Space M]
     (g : SmoothRiemannianMetric J N) (Φ : M ≃ₘ⟮I, J⟯ N)

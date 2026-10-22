@@ -12,7 +12,7 @@ open DifferentialGeometry.Geometry.Riemannian.AlongCurve
 open DifferentialGeometry.Geometry.Riemannian.Geodesic
 open DifferentialGeometry.Tensor0SBundle
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -25,10 +25,8 @@ namespace CurveMap
 
 def lift (c : CurveMap M) (x t : ℝ) : M := c (x : AddCircle (1 : ℝ)) t
 
-
 def X (c : CurveMap M) (x t : ℝ) : TangentSpace I (c.lift x t) :=
   mfderiv 𝓘(ℝ, ℝ) I (fun y => c.lift y t) x (1 : ℝ)
-
 
 def velocity (c : CurveMap M) (J : Set ℝ) (x t : ℝ) :
     TangentSpace I (c.lift x t) :=
@@ -41,7 +39,6 @@ abbrev Field (c : CurveMap M) := (x t : ℝ) → TangentSpace I (c.lift x t)
 
 def unitTangent (c : CurveMap M) (g : ℝ → SmoothRiemannianMetric I M) : c.Field (I := I) :=
   fun x t => (c.speed g x t)⁻¹ • c.X x t
-
 
 def Dx (c : CurveMap M) (g : ℝ → SmoothRiemannianMetric I M)
     (V : c.Field (I := I)) : c.Field (I := I) :=
@@ -117,20 +114,17 @@ def iteratedDs (c : CurveMap M) (g : ℝ → SmoothRiemannianMetric I M)
     (m : ℕ) (V : c.Field (I := I)) : c.Field (I := I) :=
   (c.Ds g)^[m] V
 
-
 def SmoothOn (c : CurveMap M) (J : Set ℝ) : Prop :=
   ContMDiffOn 𝓘(ℝ, ℝ × ℝ) I ∞ (fun p => c.lift p.1 p.2) (univ ×ˢ J)
 
 def ImmersedOn (c : CurveMap M) (J : Set ℝ) : Prop :=
   ∀ x t, t ∈ J → c.X (I := I) x t ≠ 0
 
-
 structure IsSolutionOn (c : CurveMap M) (g : ℝ → SmoothRiemannianMetric I M)
     (J : Set ℝ) : Prop where
   smooth : c.SmoothOn (I := I) J
   immersed : c.ImmersedOn (I := I) J
   equation : ∀ x t, t ∈ J → c.velocity (I := I) J x t = c.curvatureVector g x t
-
 
 structure IsGeometricSolutionOn (c : CurveMap M) (g : ℝ → SmoothRiemannianMetric I M)
     (J : Set ℝ) (α : ℝ → ℝ → ℝ) : Prop where
@@ -166,7 +160,7 @@ structure SmoothMetricWindow (D : RealTimeInterval) (a b : ℝ) where
 
 structure RicciBackground (D : RealTimeInterval) (a b : ℝ) extends
     SmoothMetricWindow (I := I) (M := M) D a b where
-  equation : DifferentialGeometry.PDE.RicciFlow.IsSolutionOn
+  equation : DifferentialGeometry.RicciFlow.IsSolutionOn
     (show SolutionOn (I := I) (M := M) D from ⟨family⟩)
   B₀ : ℝ
   B₁ : ℝ
@@ -230,13 +224,13 @@ theorem space_slice_contMDiffOn (c : CurveMap M) (J : Set ℝ)
 
 end CurveMap
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 open Set
 open DifferentialGeometry.Geometry.Curvature
 open scoped ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -260,4 +254,4 @@ theorem SmoothMetricWindow.exists_right_extension
   · exact B.regular ⟨ht.1, htb⟩
   · exact hregular ⟨hb.1.le.trans (lt_of_not_ge htb).le, ht.2⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening

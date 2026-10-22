@@ -5,7 +5,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Filter Set
 open DifferentialGeometry.Geometry
@@ -46,12 +46,10 @@ def backwardSliceLimitRigidity (tau : ℕ → ℝ) (htau : ∀ i, 0 < tau i)
      (∃ x : L.M, metricScalarAt (I := I) L.metric x ≠ 0) ∧
      ∃ f : C^∞⟮I, L.M; ℝ⟯, gradientRicciSoliton (I := I) L.metric f 1)
 
-
 def backwardSliceShrinkerFrontier {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)
     (tau : ℕ → ℝ) (htau : ∀ i, 0 < tau i) : Prop :=
   ∃ q : ℕ → F.M, backwardSliceApproximateMetricCompactness F hF tau htau q ∧
     backwardSliceLimitRigidity F tau htau q
-
 
 theorem exists_backward_slice_asymptotic_shrinker_of_compactness_rigidity
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)
@@ -79,7 +77,6 @@ theorem exists_backward_slice_asymptotic_shrinker_of_compactness_rigidity
   exact ⟨q, L, phi, hphi, Phi, C, hdomain, hreference, hcomplete,
     hconnected, hnonflat, hsoliton⟩
 
-
 theorem backwardSliceShrinkerFrontier_of_asymptoticShrinkerInput
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)
     (tau : ℕ → ℝ) (htau : ∀ i, 0 < tau i)
@@ -89,6 +86,6 @@ theorem backwardSliceShrinkerFrontier_of_asymptoticShrinkerInput
   refine ⟨q, hcompact, fun phi L hphi Phi C hdomain hcomplete hconnected => ?_⟩
   exact hrigid hmono L ⟨phi, Phi, C, hphi, hdomain⟩ hcomplete hconnected
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

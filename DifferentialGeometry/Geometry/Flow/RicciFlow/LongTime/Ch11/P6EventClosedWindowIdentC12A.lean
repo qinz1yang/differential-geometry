@@ -2,29 +2,15 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6NativeBornGr
 
 set_option autoImplicit false
 
-/-!
-# C12-5：event 时刻 incoming flow 的闭窗光滑识别（通用 API，后缀 `_C12A`）
-
-NATIVE-BORN O2（`commonFlow_closedGram_traced_C11SP`）在 event 时刻用 `backwardSurvivorSlabMetric` 与
-`TerminalLimitMetric.extendedMetric` 的 `_before` / `_terminal` 把公共 flow 的度量认成 slab 的局部拉回。
-这里把该识别抽成**任意 `IncomingSlab` 终端**的引理，不涉及 `ObservedHistory` / survivor 数据：
-* `localPull_extendedMetric_ident_C12A`（PROVED）：`ψ : N → G.terminalRegularOpen` 局部微分同胚，
-  `g v`（`v ∈ [c, s)`）= incoming 度量限制到 `terminalRegularOpen` 的 `ψ`-局部拉回，`g s` = 终端极限度量
-  的拉回 ⇒ `[c, s]` 上 `g v = localPull (L.extendedMetric v) ψ`；
-* `chartGramMatrix_closedWindow_extended_C12A`（PROVED）：同前提 + `a ≤ c < s` ⇒ 闭窗 `[c, s]`
-  上 chart Gram 联合光滑（reset Shi 的 event 时刻右端可直接用）。
-前提只有两条识别式（`hbefore`、`hterm`），无新结构、无 `hpos`。
--/
-
 noncomputable section
 
 open Set Bundle Filter
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -36,7 +22,6 @@ private local instance terminalSigmaCompactC12A {P : OrientedThreeStage.{u}} {a 
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel
       G.terminalRegularOpen.isOpen)
 
-/-- **闭窗识别（`_C12A`，PROVED）**：任意 `IncomingSlab` 终端。 -/
 theorem localPull_extendedMetric_ident_C12A {P : OrientedThreeStage.{u}} {a s : ℝ}
     {G : P.IncomingSlab a s} (L : G.TerminalLimitMetric)
     {N : Type*} [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold ThreeModel ∞ N]
@@ -53,7 +38,6 @@ theorem localPull_extendedMetric_ident_C12A {P : OrientedThreeStage.{u}} {a s : 
   · subst hvs
     rw [hterm, L.extendedMetric_terminal]
 
-/-- **闭窗 chart Gram 联合光滑（`_C12A`，PROVED）**：任意 `IncomingSlab` 终端，`a ≤ c < s`。 -/
 theorem chartGramMatrix_closedWindow_extended_C12A {P : OrientedThreeStage.{u}} {a s : ℝ}
     {G : P.IncomingSlab a s} (L : G.TerminalLimitMetric)
     {N : Type*} [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold ThreeModel ∞ N]
@@ -73,4 +57,4 @@ theorem chartGramMatrix_closedWindow_extended_C12A {P : OrientedThreeStage.{u}} 
   intro t ht x u w
   rw [hid t ht, localPullMetric_inner]
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

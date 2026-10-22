@@ -6,20 +6,15 @@ import DifferentialGeometry.Geometry.Curvature.RiemannRicciNorm
 
 set_option autoImplicit false
 
-/-!
-# CH12-S122 / G1: time-shift + scaling `parabolicSolution S' t t⁻¹`, `|Rm| ≤ 189 / r` from the Einstein defect,
-Rm-tower ↔ Ric-tower bridge, and `↥(ball 2R)` is `σ`-compact.
--/
-
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric
 open Set TopologicalSpace Manifold
 open scoped Manifold ContDiff Topology ENNReal
 universe u
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 theorem sigmaCompact_ballU_S122 (H : FiniteVolumeHyperbolicModel.{u}) (R : ℝ) :
     SigmaCompactSpace (ballU_S98 H R) := by
@@ -104,7 +99,6 @@ theorem sqrt_normSq0S_ricci_le_of_quad_S122 (g : SmoothRiemannianMetric (𝓡 3)
     rw [show (9 : ℝ) = 3 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]
   rwa [h9] at h
 
-/-- generic-3-manifold form of `sqrt_normSq0S_rm_le_of_defect_S70`: `|Rm| ≤ 189 / t`. -/
 theorem sqrt_normSq0S_rm_le_of_defect_S122 (g : SmoothRiemannianMetric (𝓡 3) X)
     (x : X) {t η : ℝ} (ht : 0 < t) (hη : η ≤ 1)
     (hdef : ∀ V : TangentSpace (𝓡 3) x,
@@ -233,4 +227,4 @@ theorem ricTower_le_of_scaled_S122 {D : RealTimeInterval} (S' : SolutionOn (I :=
 
 end Scale
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

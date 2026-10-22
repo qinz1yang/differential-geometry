@@ -1,6 +1,5 @@
 import DifferentialGeometry.Analysis.ODE.Flow.HigherRegularity.Variational.FirstOrderExistence
 
-
 noncomputable section
 
 open Set Function Filter Metric Asymptotics Real

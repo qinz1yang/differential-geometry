@@ -2,34 +2,13 @@ import DifferentialGeometry.Geometry.Fibration.ActualStageCloudBudgetReordered
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdp01Reordered
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainRowReorderedInhabitant
 
-/-!
-# The reordered FC27 / EDP01 rows on a nonempty closed family (lane C14-CHAIN-INST, G6)
-
-Satisfiability instances of the reordered rows (`β₂` after the first-test thresholds `σ, η₂`) on
-the dihedral `LocalChartPacketsC14` fixture on `RP³ # RP³` (`dihedralTinyRowPackets_CHI`): with
-`ν = 1/20`, `Δ = 1200`, `β₂ = min(σ/3, η₂, 1/(2·10⁶))` chosen after `σ, η₂`, `γc = γ₀`, `σs, ζ`
-half the minimum of their upper bounds and `L_max` the maximum of its lower bounds, every premise
-of the row holds at once, and the row's conclusion is obtained.
-
-* GAF01's early ranges at `Γ_st = 1/1000` (`dihedralRowGamma_CHI`, `dihedralRowSigma_CHI`,
-  `dihedralRowE_CHI`, `dihedralRow_ranges_CHI`), buffers `b_st = 1` ((DS) and CFS12's interior
-  condition, `dihedralRow_buffer_CHI`).
-* Helpers `dihedralRow_slim_numbers_CHI` (`σs, ζ` below their bounds), `dihedralRow_upper_CHI`.
-* `fc27_row_reordered_dihedralTiny_CHI`, `fc27_row_nb_cw_reordered_dihedralTiny_CHI`,
-  `fc27_row_nb_cw_interior_reordered_dihedralTiny_CHI`,
-  `gaf02_edp01_row_reordered_dihedralTiny_CHI`.
-
-The fixture's stage clouds are empty; the instances check the joint satisfiability of each row's
-premise group, not a nonempty stage family.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -42,26 +21,21 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] dihedralTinyMetricSpace_CHI
 
-/-- The stage graph constants are positive. -/
 theorem gafGraphConst_pos_CHI (j : Fin 3) : 0 < gafGraphConst j := by
   fin_cases j
   · exact zero_lt_one.trans_le one_le_tcpGraphConst
   · exact egpGraphConst_pos_KC4
   · exact (by norm_num : (0 : ℝ) < 4000).trans_le four_le_sgpGraphBound_SGP4
 
-/-- GAF01's quality at every stage of the instance: `Γ_st = 1/1000`. -/
 def dihedralRowGamma_CHI : Fin 3 → ℝ := fun _ => 1 / 1000
 
-/-- GAF01's radius ratio of the instance: half of `min(Γ/200, Γ³/(100 C_st))`. -/
 def dihedralRowSigma_CHI : Fin 3 → ℝ := fun st =>
   min (dihedralRowGamma_CHI st / 200) (dihedralRowGamma_CHI st ^ 3 / (100 * gafGraphConst st)) / 2
 
-/-- GAF01's accuracy of the instance: half of `min(1/100, ΓΣ/100, Σ/1000)`. -/
 def dihedralRowE_CHI : Fin 3 → ℝ := fun st =>
   min (1 / 100) (min (dihedralRowGamma_CHI st * dihedralRowSigma_CHI st / 100)
     (dihedralRowSigma_CHI st / 1000)) / 2
 
-/-- The instance's numbers lie in GAF01's early ranges (the inputs of the FC27 rows). -/
 theorem dihedralRow_ranges_CHI :
     (∀ st, 0 < dihedralRowGamma_CHI st ∧ dihedralRowGamma_CHI st < 1) ∧
     (∀ st, 0 < dihedralRowSigma_CHI st ∧ dihedralRowSigma_CHI st <
@@ -88,8 +62,6 @@ theorem dihedralRow_ranges_CHI :
       (dihedralRowSigma_CHI st / 1000)) := by positivity
   exact ⟨half_pos hm, half_lt_self hm⟩
 
-/-- The buffers `b_st = 1` satisfy (DS) `Γ_st ≤ d_1` and CFS12's interior condition
-`Γ_st((80B + 31) + 2) < 1` at `Γ_st = 1/1000`. -/
 theorem dihedralRow_buffer_CHI :
     (∀ st, dihedralRowGamma_CHI st ≤ min (1 / (8 * (5 / 3)))
       (min (1 / (4 * (128 * (fun _ : Fin 3 => (1 : ℝ)) st * (5 / 3) + 3)))
@@ -102,7 +74,6 @@ theorem dihedralRow_buffer_CHI :
   · simp only [dihedralRowGamma_CHI]
     norm_num
 
-/-- The slim / zero numbers of the instances: `σs` and `ζ` below all their upper bounds. -/
 theorem dihedralRow_slim_numbers_CHI {θ θs A : ℝ} (hθ : 0 < θ) (hθs : 0 < θs) (hA : 0 < A) :
     ∃ σs ζ : ℝ, 0 < σs ∧ σs ≤ θ ^ 2 / 1000 ∧ σs ≤ A ^ 2 / 10 ^ 8 ∧ σs < θs ^ 2 / 10 ^ 6 ∧
       0 < ζ ∧ ζ ≤ θ ^ 2 / 1000 ∧ ζ ≤ A ^ 2 / 10 ^ 8 ∧ ζ ≤ 1 / (1000 * (1000000 * 1200)) ∧
@@ -121,15 +92,11 @@ theorem dihedralRow_slim_numbers_CHI {θ θs A : ℝ} (hθ : 0 < θ) (hθs : 0 <
     h2.trans_le ((min_le_left _ _).trans ((min_le_right _ _).trans (min_le_right _ _))),
     h2.trans_le (min_le_right _ _)⟩
 
-/-- An upper bound of four numbers. -/
 theorem dihedralRow_upper_CHI (a b c d : ℝ) : ∃ L : ℝ, a ≤ L ∧ b ≤ L ∧ c ≤ L ∧ d ≤ L :=
   ⟨max (max a b) (max c d), (le_max_left _ _).trans (le_max_left _ _),
     (le_max_right _ _).trans (le_max_left _ _), (le_max_left _ _).trans (le_max_right _ _),
     (le_max_right _ _).trans (le_max_right _ _)⟩
 
-/-- **The reordered FC27 row on the dihedral fixture.** At `ν = 1/20`, `Δ = 1200` and the
-instance's `Γ, Σ, e`, with `β₂ = min(σ/3, η₂, 1/(2·10⁶))` after TCP06's thresholds, all premises of
-`fc27_row_reordered_CHI` hold on the fixture and the row gives its planes. -/
 theorem fc27_row_reordered_dihedralTiny_CHI :
     ∃ (β₂ γc Lmax σs ζ : ℝ) (h : β₂ ≤ 1 / 4),
       let P := dihedralTinyRowPackets_CHI β₂ γc Lmax σs ζ h
@@ -179,11 +146,6 @@ theorem fc27_row_reordered_dihedralTiny_CHI :
       exact absurd hx (notMem_empty x))
   exact ⟨β₂, γ₀, Lmax, σs, ζ, hq, hβ₂, plane, fun st x hx => (hplane st x hx).1⟩
 
-/-- **The reordered `N_b`/`c_w` FC27 row ((DS) buffers) on the dihedral fixture.** At
-`ν = 1/20`, `Δ = 1200`, the instance's `Γ, Σ, e` and buffers `b_st = 1`, with
-`β₂ = min(σ/3, η₂, 1/(2·10⁶))` after TCP06's thresholds, all premises of
-`fc27_row_nb_cw_reordered_CHI` hold on the fixture and the row gives its weight constants and
-planes. -/
 theorem fc27_row_nb_cw_reordered_dihedralTiny_CHI :
     ∃ cw : Fin 3 → ℝ, (∀ st, 0 ≤ cw st) ∧
     ∃ (β₂ γc Lmax σs ζ : ℝ) (h : β₂ ≤ 1 / 4),
@@ -239,11 +201,6 @@ theorem fc27_row_nb_cw_reordered_dihedralTiny_CHI :
   exact ⟨cw, hcw, β₂, γ₀, Lmax, σs, ζ, hq, hβ₂, plane,
     fun st x hx => ((hplane st).1 x hx).1⟩
 
-/-- **The reordered `N_b`/`c_w` FC27 row (interior condition) on the dihedral fixture.** At
-`ν = 1/20`, `Δ = 1200`, the instance's `Γ, Σ, e` and buffers `b_st = 1`, with
-`β₂ = min(σ/3, η₂, 1/(2·10⁶))` after TCP06's thresholds, all premises of
-`fc27_row_nb_cw_interior_reordered_CHI` hold on the fixture and the row gives its weight constants
-and planes. -/
 theorem fc27_row_nb_cw_interior_reordered_dihedralTiny_CHI :
     ∃ cw : Fin 3 → ℝ, (∀ st, 0 ≤ cw st) ∧
     ∃ (β₂ γc Lmax σs ζ : ℝ) (h : β₂ ≤ 1 / 4),
@@ -298,11 +255,6 @@ theorem fc27_row_nb_cw_interior_reordered_dihedralTiny_CHI :
   exact ⟨cw, hcw, β₂, γ₀, Lmax, σs, ζ, hq, hβ₂, plane,
     fun st x hx => ((hplane st).1 x hx).1⟩
 
-
-/-- **The reordered EDP01 row on the dihedral fixture.** At `ν = 1/20`, `c_adj = 1`, `Δ = 1200`,
-with `β₂ = min(σ/3, η₂, 1/(2·10⁶))` after the producer's thresholds, all premises of
-`gaf02_edp01_row_reordered_CHI` hold on the fixture; the row gives a chain with constant
-selections whose scale is differentiable and positive. -/
 theorem gaf02_edp01_row_reordered_dihedralTiny_CHI (Kj : ℕ) :
     ∃ (Ξ Γ S eg c cw : Fin 3 → ℝ) (β₂ γc Lmax σs ζ : ℝ) (h : β₂ ≤ 1 / 4)
       (C : Gaf02Chain (dihedralTinyRowPackets_CHI β₂ γc Lmax σs ζ h).toLocalChartPackets Kj Ξ Γ S eg

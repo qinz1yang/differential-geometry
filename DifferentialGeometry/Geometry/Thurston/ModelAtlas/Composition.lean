@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Thurston.ModelAtlas
 
-namespace GC.Geometry
+namespace DifferentialGeometry.Geometry
 open DifferentialGeometry
 open scoped Manifold ContDiff
 set_option autoImplicit false
@@ -41,4 +41,4 @@ theorem CompleteModelAtlas.trans [FiniteDimensional ℝ E] [T2Space M] [SigmaCom
   ⟨hg.1, hg.2.trans hh⟩
 
 end
-end GC.Geometry
+end DifferentialGeometry.Geometry

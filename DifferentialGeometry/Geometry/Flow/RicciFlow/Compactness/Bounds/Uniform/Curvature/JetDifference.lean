@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Uniform.Curvature.Supremum
-
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Uniform.Algebra.CovariantSumCross
 import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Pullback
 
@@ -9,7 +8,6 @@ open DifferentialGeometry.SmoothRiemannianMetric
 set_option autoImplicit false
 
 noncomputable section
-
 
 open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff BigOperators
@@ -22,7 +20,6 @@ open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.CheegerGromovCompactness
 
 namespace DifferentialGeometry
-namespace PDE
 namespace RicciFlow
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -60,7 +57,6 @@ theorem curvJet1_diff_eq (g₀ gBase : SmoothRiemannianMetric I M) :
     (metricRm04 (I := I) (M := M) gBase)]
   simp only [diffStep]
   abel
-
 
 omit [SigmaCompactSpace M] in
 theorem uniformRm04Sup
@@ -134,7 +130,6 @@ theorem uniformRm04Sup
       ≤ Real.sqrt (((Module.finrank ℝ E : ℝ) ^ 2 * F) ^ 2) := Real.sqrt_le_sqrt hcard
     _ = (Module.finrank ℝ E : ℝ) ^ 2 * F := Real.sqrt_sq (by positivity)
 
-
 omit [SigmaCompactSpace M] in
 theorem uniformCurvJet1Conn
     (gBase g₀ : SmoothRiemannianMetric I M) {Λ : ℝ} (hΛ : 1 ≤ Λ)
@@ -171,5 +166,4 @@ theorem uniformCurvJet1Conn
   norm_num
 
 end RicciFlow
-end PDE
 end DifferentialGeometry

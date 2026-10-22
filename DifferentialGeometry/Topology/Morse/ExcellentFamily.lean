@@ -14,7 +14,6 @@ variable {E H M : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 variable [FiniteDimensional ℝ E] [IsManifold I ∞ M] [T2Space M]
 
-
 theorem exists_critical_value_perturbation_family {f : M → ℝ}
     (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     (hC : {x | IsCriticalPointAt I f x}.Finite) {U : Set M}

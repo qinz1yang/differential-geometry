@@ -5,15 +5,14 @@ import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.Iterates
 import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.CovariantDerivativeBounds.ChartPullbackFormula
 import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.MetricPerturbationPath.Basic
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.Chart.RemainderPolynomial
+
 open DifferentialGeometry.Tensor.Multilinear
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
-
 noncomputable section
-
 
 open Bundle Manifold Set Filter
 open scoped Manifold Topology ContDiff BigOperators
@@ -22,7 +21,6 @@ namespace DifferentialGeometry
 namespace Analysis
 namespace Spectral
 namespace MetricRealization
-
 
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.L2
@@ -59,7 +57,6 @@ def realizeMetricAt (g_bg : SmoothRiemannianMetric I M) {σ : ℝ}
   else
     g_bg
 
-
 omit [BoundarylessManifold I M] in
 theorem realizeMetricAt_inner_of_realizable (g_bg : SmoothRiemannianMetric I M)
     {σ : ℝ} (u : TensorHs (I := I) (M := M) g_bg 0 2 σ)
@@ -79,7 +76,6 @@ theorem realizeMetricAt_inner_of_realizable (g_bg : SmoothRiemannianMetric I M)
         (Analysis.Parabolic.TensorSpectral.tensorHsSmoothRepr
           (I := I) (M := M) u hu_fs) x v w = _
   rfl
-
 
 omit [BoundarylessManifold I M] in
 theorem realizeMetricAt_of_not_realizable (g_bg : SmoothRiemannianMetric I M)
@@ -147,10 +143,9 @@ section JointSmoothness
 
 open DifferentialGeometry.Integral.DivergenceTheorem
 open DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients
-open DifferentialGeometry.PDE.DeTurck.DeTurckLinearization
-open DifferentialGeometry.PDE.DeTurck.RicciLinearization
+open DifferentialGeometry.RicciFlow.DeTurck.DeTurckLinearization
+open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
 open DifferentialGeometry.TensorMultilinear DifferentialGeometry.Tensor0SBundle
-
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
@@ -159,7 +154,6 @@ private lemma chartFrameVec_eq_chartBasisVecFiber_helper (α : M)
     (trivializationAt E (TangentSpace I) α).symmL ℝ x (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i)
       = DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x := by
   rw [DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber]
-
 
 omit [BoundarylessManifold I M] in
 omit [CompactSpace M] in
@@ -323,7 +317,6 @@ theorem deTurckRHSField_realizeMetric_jointContMDiffOn
         (Bb.equivFun_apply _).symm]
     exact (Bb.equivFun.symm_apply_apply _).symm
 
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
 private theorem smoothCcChartRepr_jointContMDiffOn
@@ -387,7 +380,6 @@ private theorem smoothCcChartRepr_jointContMDiffOn
       (fun y : M => Tensor0SBundle.TensorRSSpace 0 2 I y) α).linearMapAt ℝ p.1
       ((F p.2).toSection p.1) = _
   rw [Bundle.Trivialization.coe_linearMapAt_of_mem _ hx]
-
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] [T2Space M]
     [SigmaCompactSpace M] in
@@ -462,7 +454,6 @@ private theorem smoothCcChartRepr_euclid_jointContDiffWithinAt
     exact hcomp
   rw [contMDiffWithinAt_iff_contDiffWithinAt] at hself
   exact hself
-
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [I.Boundaryless] in
@@ -637,7 +628,6 @@ private theorem smoothCcCovApplyChartRepr_euclid_jointContDiffWithinAt
     exact h_formula q.1 q.2 hq.2
   · exact h_formula t₀ (φ b) hx_mem
 
-
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 private theorem smoothCcCovApplyChartRepr_manifold_jointContMDiffOn
@@ -699,7 +689,6 @@ private theorem smoothCcCovApplyChartRepr_manifold_jointContMDiffOn
   · simp only [Function.comp_apply]
     have hpsrc : p.1 ∈ φ.source := by rw [hφ, extChartAt_source]; exact hpx
     rw [φ.left_inv hpsrc]
-
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
@@ -801,7 +790,6 @@ private theorem smoothCcCovApplySection_jointContMDiffOn
       (fun y : M => Tensor0SBundle.TensorRSSpace 0 2 I y) α) hsource).mpr
     ⟨contMDiffWithinAt_fst, hfib⟩)
 
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
 private theorem genChartRepr_jointContMDiffOn
@@ -880,7 +868,6 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M]
       fun z : M => Tensor0SBundle.TensorRSSpace 0 2 I z⟯) :
     (toSmoothCcTensor (I := I) g₀ σ).toSection = σ := rfl
 
-
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 private theorem covApplyFamily_jointContMDiffOn
     (g₀ : SmoothRiemannianMetric I M)
@@ -946,7 +933,6 @@ omit [SigmaCompactSpace M] in
     christoffelSelfField (I := I) g₀ B y =
       covApply (LeviCivita (I := I) g₀) B.toFun B.toFun y := rfl
 
-
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 private theorem traceTerm1_jointContMDiffOn
     (g₀ : SmoothRiemannianMetric I M)
@@ -969,7 +955,6 @@ private theorem traceTerm1_jointContMDiffOn
   have hStep := covApplyFamily_jointContMDiffOn (I := I) g₀ S B
     (fun t => covApplySection (I := I) g₀ B (F t)) hInner
   exact hStep
-
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
@@ -1041,7 +1026,6 @@ omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
       (TensorRSNabla.tensorRSCovariantDerivative I M 0 2 (LeviCivita (I := I) g₀)).toFun
         (fun z : M => T.toSection z) y
         ((LeviCivita (I := I) g₀).toFun B.toFun y (B.toFun y)) := rfl
-
 
 private theorem fixedFrameTrace_chartRepr_jointContMDiffOn
     (g₀ : SmoothRiemannianMetric I M)
@@ -1142,7 +1126,6 @@ private theorem fixedFrameTrace_chartRepr_jointContMDiffOn
         iteratedCovApplySection_apply, covApplyChristoffelSection_apply]
       change L (_ - _) = L _ - L _
       exact ContinuousLinearMap.map_sub L _ _
-
 
 theorem rawTensorConnLapSmooth_jointContMDiffOn
     (g₀ : SmoothRiemannianMetric I M)

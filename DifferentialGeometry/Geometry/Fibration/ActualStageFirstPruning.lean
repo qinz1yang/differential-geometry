@@ -1,36 +1,13 @@
 import DifferentialGeometry.Geometry.Fibration.ActualFirstCloud
 import DifferentialGeometry.Geometry.Fibration.ActualStageSmallMarkers
 
-/-!
-# CFS27's pruning of TCP05's first-cloud graphs (small markers at stage `0`)
-
-Blueprint `master207B.tex`, CFS27 (B:3626–3686): from a reference chart's model delete every
-retained block whose radius is at most half the reference radius; the pruned model has the same
-own block, the same `C²` bounds and the same (TG) comparisons on the reference chart domain, and
-its planes lie in the kernels of the deleted markers (rule (PP)).
-
-TCP05's graph `Φ_i` (`tcp05_row`) is opaque: only its own block, its `C²` bounds and (TG) are
-known. Pruning with `K_i = π_{keep_i}` (`keep_i` = all tags except the retained markers `a` with
-`ρ(c_a) ≤ ρ(i)/2`): on `B(i, 200ρ(i))` every deleted block of `𝓔⁰` is zero (a positive cutoff of
-such a marker forces `ρ ≤ 5ρ(i)/8`, while `ρ ≥ 3ρ(i)/4` on the chart domain), so `K_i𝓔⁰ = 𝓔⁰`
-there, and `K_i ∘ Φ_i` satisfies all of TCP05's clauses.
-
-* `clm_mvfderiv_eq_of_eventuallyEq_GAF5`: a linear map fixing `f` near `x` fixes `df_x`.
-* `clm_comp_bounds_GAF5`: postcomposition with `‖A‖ ≤ 1` keeps `C²` bounds.
-* `firstKeepTags_GAF5`, `firstKeep_own_GAF5`, `firstKeep_marker_GAF5`: the kept tags.
-* `firstPrune_globalMap_GAF5`, `firstPrune_mvfderiv_GAF5`: `K_i𝓔⁰ = 𝓔⁰` and `K_i d𝓔⁰ = d𝓔⁰` on
-  `B(i, 200ρ(i))`.
-* `tcp05_pruned_GAF5`: TCP05's data at every circle centre gives pruned data with all of TCP05's
-  clauses AND `v_a ∘ DΦ_i = 0` for every retained marker with `ρ(c_a) ≤ ρ(i)/2`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -43,8 +20,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-- The scalar action on a block `ℓ²(ℝ² × ℝ)` is continuous (given directly: the instance search
-for it times out). -/
 local instance instContinuousSMulPlaneBlock_GAF5 : ContinuousSMul ℝ (WithLp 2 (ℝ² × ℝ)) :=
   IsBoundedSMul.continuousSMul
 
@@ -55,7 +30,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- A continuous linear map that fixes `f` near `x` fixes the derivative of `f` at `x`. -/
 theorem clm_mvfderiv_eq_of_eventuallyEq_GAF5 (A : F →L[ℝ] F) {f : M → F} {x : M}
     (h : (fun y => A (f y)) =ᶠ[𝓝 x] f) (v : TangentSpace I x) :
     A (mvfderiv I f x v) = mvfderiv I f x v := by
@@ -66,8 +40,6 @@ theorem clm_mvfderiv_eq_of_eventuallyEq_GAF5 (A : F →L[ℝ] F) {f : M → F} {
   · rw [mvfderiv_apply_LC, mfderiv_zero_of_not_mdifferentiableAt hf]
     exact map_zero A
 
-/-- Postcomposition with a continuous linear map of norm at most one keeps `C²` bounds (any
-domain). -/
 theorem clm_comp_bounds_GAF5 {G K : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
     [NormedAddCommGroup K] [NormedSpace ℝ K] (A : G →L[ℝ] K) (hA : ‖A‖ ≤ 1) {h : E → G}
     (hh : ContDiff ℝ 2 h) {B : ℝ} (h1 : ∀ y, ‖fderiv ℝ h y‖ ≤ B)
@@ -108,14 +80,11 @@ variable (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s
   (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V)
 
 open Classical in
-/-- CFS27's kept tags at reference radius `r`: every tag except the retained markers `a` with
-`ρ(c_a) ≤ r/2`. -/
 def firstKeepTags_GAF5 (r : ℝ) : Finset (CGPTag L Z) :=
   Finset.univ.filter fun t => ∀ a : CGPMarkerIndex L, cgpMarkerTag L Z a = t →
     r / 2 < ρ (cgpMarkerCentre L a)
 
 open Classical in
-/-- The own circle tag of a centre `j` is kept at the reference radius `ρ(j)`. -/
 theorem firstKeep_own_GAF5 (j : L.circle.finite_centres.toFinset) :
     (.inl j : CGPTag L Z) ∈ firstKeepTags_GAF5 L Z (ρ j.1) := by
   rw [firstKeepTags_GAF5, Finset.mem_filter]
@@ -130,7 +99,6 @@ theorem firstKeep_own_GAF5 (j : L.circle.finite_centres.toFinset) :
   · exact absurd ha (by simp [cgpMarkerTag])
 
 open Classical in
-/-- A retained marker with `ρ(c_a) ≤ r/2` is deleted. -/
 theorem firstKeep_marker_GAF5 {r : ℝ} (a : CGPMarkerIndex L)
     (ha : ρ (cgpMarkerCentre L a) ≤ r / 2) : cgpMarkerTag L Z a ∉ firstKeepTags_GAF5 L Z r := by
   rw [firstKeepTags_GAF5, Finset.mem_filter]
@@ -138,7 +106,6 @@ theorem firstKeep_marker_GAF5 {r : ℝ} (a : CGPMarkerIndex L)
   exact absurd (h a rfl) (not_lt.mpr ha)
 
 open Classical in
-/-- The marker of a deleted block vanishes on the range of the pruning. -/
 theorem firstPrune_marker_GAF5 {r : ℝ} (a : CGPMarkerIndex L)
     (ha : ρ (cgpMarkerCentre L a) ≤ r / 2) (y : BlockSpace (fun _ : CGPTag L Z => ℝ²)) :
     blockMarkerCLM (cgpMarkerTag L Z a) (blockRestrict (firstKeepTags_GAF5 L Z r) y) = 0 := by
@@ -146,8 +113,6 @@ theorem firstPrune_marker_GAF5 {r : ℝ} (a : CGPMarkerIndex L)
   rfl
 
 open Classical in
-/-- **The pruning fixes `𝓔⁰` on the chart domain** `B(i, 200ρ(i))` (`Λ·200 ≤ 1/4`): every deleted
-block of `𝓔⁰(x)` is zero there. -/
 theorem firstPrune_globalMap_GAF5 (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
     (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4) (hΛ200 : Λ * 200 ≤ 1 / 4) {i x : X}
     (hx : x ∈ ball i (200 * ρ i)) :
@@ -174,7 +139,6 @@ theorem firstPrune_globalMap_GAF5 (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
     exact Prod.ext hb.1 hb.2
 
 open Classical in
-/-- **The pruning fixes `d𝓔⁰` on the chart domain** `B(i, 200ρ(i))`. -/
 theorem firstPrune_mvfderiv_GAF5 (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
     (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4) (hΛ200 : Λ * 200 ≤ 1 / 4) {i x : X}
     (hx : x ∈ ball i (200 * ρ i)) (w : TangentSpace 𝓘(ℝ, E3) x) :
@@ -194,29 +158,21 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
 
-/-- The model metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricN_GAF5p
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPackets`, as a named local instance. -/
 local instance instChartedN_GAF5p
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricC_GAF5p
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- **TCP05 with CFS27's pruning.** With `1 ≤ Δ`, `0 ≤ Λ`, `Λ·10⁶Δ ≤ 1/4`, `Λ·200 ≤ 1/4`: TCP05's
-data at every circle centre `i` (a smooth `Φ_i` with own block `(a, 1)`, `‖DΦ_i‖, ‖D²Φ_i‖ ≤ C` and
-(TG) on `{‖η_i‖ ≤ 8} ∩ B(i, 200ρ(i))` with error `e`) gives data with the same clauses whose
-derivative is annihilated by the marker of every retained block with `ρ(c_a) ≤ ρ(i)/2`
-(`Φ_i' = π_{keep_i} ∘ Φ_i`). -/
 theorem tcp05_pruned_GAF5
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4) (hΛ200 : Λ * 200 ≤ 1 / 4)

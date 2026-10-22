@@ -200,7 +200,6 @@ theorem contDiffAt_trivialized_diskMapTension
       (U z) (diskMapTension g U z)) z₀ :=
   (contDiffOn_diskMapTension_trivAt g hs hU hsrc).contDiffAt (hs.mem_nhds hz₀)
 
-
 theorem contMDiffOn_totalSpace_diskMapTension
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {U : ℂ → M} {s : Set ℂ} (hs : IsOpen s)
     (hU : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ U s) :

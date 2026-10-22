@@ -9,10 +9,10 @@ noncomputable section
 open Filter Set
 open scoped Topology Manifold ContDiff BigOperators
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -123,7 +123,6 @@ theorem highCurvatureFlowSequence_ancient_kappa_limit_of_scalar_bounded
     rw [show L.S.scalar 0 L.basepoint = 1 from hbase]
     exact one_ne_zero
 
-
 theorem highCurvatureFlowSequence_ancient_kappa_limit
     {T theta kappa : ℝ} (hT : 0 < T)
     (S : SolutionOn (I := I3) (M := M) (RealTimeInterval.closedOpen 0 T hT))
@@ -184,4 +183,4 @@ theorem highCurvatureFlowSequence_ancient_kappa_limit
     (fun s hs y => (hbound s hs y).2)
   exact ⟨hancient, hbase, hbound⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

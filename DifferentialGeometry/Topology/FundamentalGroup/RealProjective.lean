@@ -15,13 +15,11 @@ namespace DifferentialGeometry.Topology
 
 open DifferentialGeometry.Algebra.Group
 
-
 noncomputable def antipodalScalar : sphere (0 : ℝ) 1 :=
   ⟨-1, by simp⟩
 
 @[simp]
 theorem antipodalScalar_coe : (antipodalScalar : ℝ) = -1 := rfl
-
 
 noncomputable def twoElementAntipodalScalarHom :
     TwoElementGroup →* sphere (0 : ℝ) 1 :=
@@ -41,7 +39,6 @@ theorem twoElementAntipodalScalarHom_generator :
   rw [show (1 : ZMod 2) = Int.castAddHom (ZMod 2) 1 by simp,
     ZMod.lift_castAddHom]
   simp [zmultiplesHom_apply]
-
 
 theorem twoElementAntipodalScalarHom_injective :
     Function.Injective twoElementAntipodalScalarHom := by
@@ -74,10 +71,8 @@ theorem twoElementAntipodalScalarHom_injective :
     norm_num [antipodalScalar] at this
   · simpa using congrArg Multiplicative.ofAdd (hg.trans hh.symm)
 
-
 noncomputable instance twoElementAntipodalMulAction : MulAction TwoElementGroup SphereThree :=
   MulAction.compHom SphereThree twoElementAntipodalScalarHom
-
 
 @[simp]
 theorem twoElementAntipodal_generator_smul (x : SphereThree) :
@@ -91,7 +86,6 @@ theorem twoElementAntipodal_generator_smul (x : SphereThree) :
 noncomputable instance twoElementAntipodalContinuousConstSMul :
     ContinuousConstSMul TwoElementGroup SphereThree :=
   ⟨fun g ↦ continuous_const_smul (twoElementAntipodalScalarHom g)⟩
-
 
 noncomputable instance twoElementAntipodalIsCancelSMul :
     IsCancelSMul TwoElementGroup SphereThree where
@@ -110,13 +104,10 @@ noncomputable instance twoElementAntipodalIsCancelSMul :
       exact congrArg Subtype.val hsmul
     exact sub_eq_zero.mp ((smul_eq_zero.mp hzero).resolve_right hx0)
 
-
 abbrev RealProjectiveThree := MulActionOrbitQuotient TwoElementGroup SphereThree
-
 
 noncomputable def realProjectiveThreeBasepoint : RealProjectiveThree :=
   Quotient.mk (MulAction.orbitRel TwoElementGroup SphereThree) sphereThreeNorth
-
 
 noncomputable def fundamentalGroupRealProjectiveThreeEquivTwoElement :
     FundamentalGroup RealProjectiveThree realProjectiveThreeBasepoint ≃* TwoElementGroup :=

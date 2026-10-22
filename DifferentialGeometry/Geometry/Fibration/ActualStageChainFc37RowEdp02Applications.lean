@@ -1,23 +1,15 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainFc37RowEdp02
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainFc37RowApplications
 
-/-!
-# Consumer of FC37 with EDP02's row: the height bound of `X₂` is read off, not assumed
-
-Lane S-FC-WRAP, group G3b (suffix `_FCW`). `fc37_disk_over_image_FCW` needs `T(q) ≤ 4Δ` for the
-point `q ∈ X₂`; EDP02's clause (6) (`X₂ = (π₂E)⁻¹(B₂) ∩ {T ≤ 4Δ}`) in `fc37_row_edp02_FCW` gives it.
-So every point of `X₂` lies on a whole smooth embedded closed disk with rim `{T = 4Δ}`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
-open GC.Endpoint
+open DifferentialGeometry.Topology.ThreeManifold
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -45,8 +37,6 @@ variable {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3} {cadj : ℝ}
   {P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
     T V vs ζ Λz oM}
 
-/-- **Consumer of FC37 with EDP02's row**: every point of `X₂` lies on the whole disk fibre of
-`π₂E`, a smooth embedded closed disk (no height hypothesis: `T ≤ 4Δ` on `X₂` is EDP02's (6)). -/
 theorem fc37_disk_of_mem_X2_FCW
     (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
     (hΔ2 : 2 ≤ Δ) (hc : c 2 < 1 / 100000)

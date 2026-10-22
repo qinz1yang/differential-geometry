@@ -2,17 +2,6 @@ import DifferentialGeometry.Topology.VectorBundle.FrameTrivialization
 import DifferentialGeometry.Topology.VectorBundle.NormPreservingDisc
 import DifferentialGeometry.Topology.VectorBundle.DiscCoreTransport
 
-/-!
-# Consumers of the LFR51 bundle kernels: the point row on the actual sublevel
-
-Frozen blueprint master207A, LFR51 (lines 29309–29378), row `{*} | ℝ³ | D³`, as consumed by LFR54
-(lines 29526–29565): the actual radial sublevel `D_T = {‖(e⁻¹ x).2‖ ≤ T}` of a carrier `N` that is
-identified with a smooth Riemannian bundle over a one-point soul is diffeomorphic, with boundary,
-to the closed unit disc bundle of the trivial bundle `{*} × ℝᵏ`, through the SAME map `e`
-(`exists_discCore_diffeomorph_trivial_of_subsingleton`). The bundle-level form is
-`exists_normClosedDisc_diffeomorph_trivial_of_subsingleton`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -33,15 +22,11 @@ variable {EB F : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB]
   [FiberBundle F V] [VectorBundle ℝ F V] [ContMDiffVectorBundle ∞ F V IB]
   [IsContMDiffRiemannianBundle IB ∞ F V]
 
-/-- The trivial model `B × ℝᵏ` has the total dimension of the bundle. -/
 theorem finrank_prod_euclidean_eq {m k : ℕ} (hk : Module.finrank ℝ F = k)
     (hd : Module.finrank ℝ (EB × F) = m + 1) :
     Module.finrank ℝ (EB × EuclideanSpace ℝ (Fin k)) = m + 1 := by
   rw [← hd, Module.finrank_prod, Module.finrank_prod, finrank_euclideanSpace_fin, hk]
 
-/-- **LFR51 point row, disc form.** Over a base with at most one point, the closed unit disc
-bundle of any smooth Riemannian bundle is diffeomorphic, with boundary, to that of the trivial
-bundle `B × ℝᵏ`, fibrewise over the base. -/
 theorem exists_normClosedDisc_diffeomorph_trivial_of_subsingleton [Subsingleton B] {m k : ℕ}
     (hk : Module.finrank ℝ F = k) (hd : Module.finrank ℝ (EB × F) = m + 1) :
     letI := normClosedDiscBundleChartedSpace (IB := IB)
@@ -60,10 +45,6 @@ theorem exists_normClosedDisc_diffeomorph_trivial_of_subsingleton [Subsingleton 
   rw [hΨ]
   exact ⟨hΦp z.val, hΦn z.val⟩
 
-/-- **LFR51 point row on the actual sublevel (LFR54 consumer).** If `e` identifies a carrier `N`
-with a smooth Riemannian bundle over a one-point base, every actual sublevel
-`D_T = {‖(e⁻¹ x).2‖ ≤ T}`, `T > 0`, with its transported boundary charts, is diffeomorphic to the
-closed unit disc bundle of `{*} × ℝᵏ`; the transported radius is `T` times the model radius. -/
 theorem exists_discCore_diffeomorph_trivial_of_subsingleton [Subsingleton B] {m k : ℕ}
     (hk : Module.finrank ℝ F = k) (hd : Module.finrank ℝ (EB × F) = m + 1)
     {EN : Type*} [NormedAddCommGroup EN] [NormedSpace ℝ EN]

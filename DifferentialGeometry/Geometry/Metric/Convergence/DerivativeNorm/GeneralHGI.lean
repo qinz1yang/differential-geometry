@@ -9,18 +9,6 @@ import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PullbackCross
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorphTrans
 
-/-!
-# `σ`-compactness-free derivative-norm locality (S-HG-INTAKE, suffix `_HGI`)
-
-The donor branch `codex/della-mostow-smooth-adapter-20261004` (467465bc6c) removes the
-`[SigmaCompactSpace U]` hypotheses from `metricDerivNorm_restrictOpen`, `metricDerivNorm_flat`
-and `metricDerivNorm_eq_of_partialDiffeomorph_inner` (files
-`DerivativeNorm/{Restriction,Flat,PartialDiffeomorph}.lean`). The tracked files still carry
-them.  Here the three donor proofs (and the donor's helpers of `Flat`) are copied verbatim into
-the namespace `DifferentialGeometry.CheegerGromovCompactness.HGI`, so that the donor users can
-be pointed at `HGI.metricDerivNorm_restrictOpen` etc.
--/
-
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 

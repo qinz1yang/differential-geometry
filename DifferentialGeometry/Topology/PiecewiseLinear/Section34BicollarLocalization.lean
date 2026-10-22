@@ -101,7 +101,6 @@ theorem IsPLHomeomorphOn.exists_bicollar_inward_supported {B W R Z O : Set E}
   · intro x hx hfx
     exact hfix (Or.inl ((hBiff x hx).mp hfx))
 
-
 theorem IsPLHomeomorphOn.exists_bicollar_inward_ambient {B W P Z O : Set E}
     {ρ : E × ℝ → E} (hρ : IsPLHomeomorphOn ρ (B ×ˢ Icc (-1 : ℝ) 1) W)
     (hB : IsPolyhedron B) (hW : IsPolyhedron W) (hP : IsPolyhedron P)
@@ -155,7 +154,6 @@ theorem IsPLHomeomorphOn.exists_bicollar_inward_ambient {B W P Z O : Set E}
   · intro x hx hφx
     rw [hφf (hhalfP hx)] at hφx ⊢
     exact hboundary x hx hφx
-
 
 theorem IsPLHomeomorphOn.exists_bicollar_inward_preserving_region {W P T Z O : Set E}
     {ρ : E × ℝ → E} (hρ : IsPLHomeomorphOn ρ (frontier T ×ˢ Icc (-1 : ℝ) 1) W)

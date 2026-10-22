@@ -10,7 +10,7 @@ import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open MeasureTheory
 open DifferentialGeometry.Geometry
@@ -381,4 +381,4 @@ theorem noncompactShrinkerModelMasses : NoncompactShrinkerModelMasses :=
     normalizedShrinkerMass_realProjectivePlaneProduct,
     normalizedShrinkerMass_cylinderDiagonalQuotient⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

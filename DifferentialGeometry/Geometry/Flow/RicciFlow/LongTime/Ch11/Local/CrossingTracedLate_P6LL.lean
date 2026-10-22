@@ -1,21 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CrossingTracedRegion
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.TracedOrCapLate_P6LL
 
-/-!
-# `hsurvive` 核心（`CrossingTracedRegion:70`）的 late-records + hybrid 形（O-CH11-P6LATE G1 (1)，`_P6LL`）
-
-`exists_eventually_isTracedRegion_extendAt_of_scalar_le_along_traces` 的局部化副本：
-* records late（`T₀ n ≤ time i.succ`）、`hcan` / `hscale` / `hnot`（`CapWindowPoint` 展开形）late，
-  `p₀` 去掉（`hpar` 直接在 `p` 上，δb 一项给 full family `recordsF` 的 late delta 界 `hδF`）；
-  新增 `hT₀ : ∀ B, ∀ᶠ n, T₀ n ≤ t n − B / R n`（B5 的窗口起点 `uu = t − T/R` 在 `T₀` 之后）；
-* `hinit`（固定 `P₀ g₀` 的 initial identification）换成它唯一被消费的数据：时刻 0 的 fixed
-  Hamilton–Ivey `a₀`（`hHI`，与 `exists_pos_fixedHamiltonIveyRegion_for_identified_histories` 输出同形）
-  ——这样 rescale 后的 history（D-17 normalization adapter）也能喂；
-* `exists_capWindow_persistence_inputs_eventually` 换成 `persistence_inputs_eventually_late_P6LL`
-  （只留被用到的合取项，birth 比较只对 late records）；`capWindowPoint_extendHorizon_iff` 换成
-  `lateCWP_of_extendHorizon_P6LL`（late 展开形的 extendHorizon 回拉，定义等）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -24,14 +9,12 @@ open Set Filter
 open DifferentialGeometry.Geometry.Curvature
 open scoped NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 namespace RetainedCoreHistory
 
-/-- `exists_capWindow_persistence_inputs_eventually` 的 late 版（`_P6LL`）：HI 常数 `a₀` 由调用者给；
-只留 B5 用到的合取项；birth 比较只对 late records。 -/
 theorem persistence_inputs_eventually_late_P6LL {D qcan T₀ : ℕ → ℝ} {p : ℕ → CutoffParameters}
     {δb : ℕ → ℝ} {H : ℕ → RetainedCoreHistory.{u}}
     {records : ∀ n (i : Fin (H n).eventCount), T₀ n ≤ (H n).time i.succ →
@@ -84,9 +67,6 @@ theorem persistence_inputs_eventually_late_P6LL {D qcan T₀ : ℕ → ℝ} {p :
       _ ≤ a₀ * (((n : ℝ) + 1) * qcan n) := mul_le_mul_of_nonneg_left hsq ha₀.le
       _ ≤ a₀ * ((records n i hi).static b).neck.scale := mul_le_mul_of_nonneg_left hs ha₀.le
 
-/-- `capWindowPoint_extendHorizon_iff`（→ 方向）的 late 展开形版（`_P6LL`）：`extendHorizon` 上的 late
-cap window point（records 逐个 `extendHorizon`）回到原 history 的最后 stage（stage 指标 `= last`、
-`HEq` 点）。 -/
 theorem lateCWP_of_extendHorizon_P6LL (H : RetainedCoreHistory.{u}) {p : CutoffParameters}
     {T₀ : ℝ} (records : ∀ i : Fin H.eventCount, T₀ ≤ H.time i.succ →
       GeometricCutoffRecord H.toHistory i p) {T : ℝ} (hT : H.horizon ≤ T)
@@ -113,8 +93,6 @@ theorem lateCWP_of_extendHorizon_P6LL (H : RetainedCoreHistory.{u}) {p : CutoffP
   obtain ⟨j, hj, hl, A, b, x, h1, h2, h3⟩ := h
   exact ⟨j, hj, hl, ⟨A.point, A.endpoint_eq, A.crossing⟩, b, x, h1, h2, h3⟩
 
-/-- **`_P6LL`（(1)：`hsurvive` 核心，late records + hybrid）**：`CrossingTracedRegion:70` 的副本，
-见文件头。 -/
 theorem exists_eventually_isTracedRegion_extendAt_late_P6LL
     {Ctime : ℝ≥0} {phi : ℝ → ℝ}
     (hphi : Perelman.AdmissiblePinchingFunction phi)
@@ -276,4 +254,4 @@ theorem exists_eventually_isTracedRegion_extendAt_late_P6LL
 
 end RetainedCoreHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

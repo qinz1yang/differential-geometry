@@ -10,7 +10,7 @@ open Set Filter Manifold DifferentialGeometry DifferentialGeometry.Tensor0SBundl
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 
@@ -96,4 +96,4 @@ theorem standard_curvature_limsup_eq_top
               (metricRm04 (S.val.metric t) y))))
       x)
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

@@ -1,22 +1,6 @@
 import DifferentialGeometry.Topology.Manifold.RegularLevel.BoundarySublevelProduct
 import DifferentialGeometry.Topology.Manifold.RegularLevel.HalfSpaceSliceImmersionBdryOCX
 
-/-!
-# E6 kernel with the CONCRETE sublevel structure, and the product as a smooth embedding
-
-Lane O-CROSS (G2). `exists_boundarySublevel_diffeomorph_of_boundary_param` (lane E6) hides the
-charted space of the sublevel `{f ≤ r}` behind an `∃ cs`; the rows need the product as a smooth
-embedding into `M`, which uses the charts of lane SUB-BDY's `boundarySublevelChartedSpace`
-(`boundarySublevel_isSmoothEmbedding_val_OCX`). This file restates the E6 kernel for that charted
-space (same proof) and composes:
-
-* `exists_boundarySublevel_diffeomorph_of_boundary_param_OCX`: the product diffeomorphism
-  `T × [a, r] ≅ {f ≤ r}` for `boundarySublevelChartedSpace`;
-* `exists_boundarySublevel_embedding_of_boundary_param_OCX`: given a linear `Λ : F × ℝ¹ ≃ ℝ^{m+2}`
-  matching `range (J.prod (𝓡∂ 1))` with the half-space, a smooth embedding
-  `Φ : T × [a, r] → M` onto `{f ≤ r}` with `f ∘ Φ = pr₂` and `T × {a}` onto `range j`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -45,8 +29,6 @@ variable {F G T : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimen
   [TopologicalSpace G] {J : ModelWithCorners ℝ F G} [J.Boundaryless]
   [TopologicalSpace T] [ChartedSpace G T] [IsManifold J ∞ T]
 
-/-- **E6 kernel, pair form, for the concrete sublevel structure** (`boundarySublevelChartedSpace`;
-same proof as `exists_boundarySublevel_diffeomorph_of_boundary_param`). -/
 theorem exists_boundarySublevel_diffeomorph_of_boundary_param_OCX [T2Space M] [CompactSpace M]
     [Nonempty T] [CompactSpace T] [T2Space T] (hdim : Module.finrank ℝ F = m)
     {f : M → ℝ} {a r : ℝ} (har : a < r) (hf : ContMDiff (𝓡∂ (m + 1)) 𝓘(ℝ, ℝ) ∞ f)
@@ -82,7 +64,6 @@ theorem exists_boundarySublevel_diffeomorph_of_boundary_param_OCX [T2Space M] [C
     (hf.continuous.comp continuous_subtype_val)
     (boundarySublevel_eq_or_eq_of_isBoundaryPoint har hf hreg hbd)
   have hmemL := fun x : M => exists_mem_boundarySublevelBottom_iff har hf hreg hbd (x := x)
-  -- the parametrisation of the bottom boundary
   have hjS : ∀ t, f (j t) ≤ r := fun t => (hja t).le.trans har.le
   have hjSb : ∀ t, (𝓡∂ (m + 1)).IsBoundaryPoint (⟨j t, hjS t⟩ : {x : M // f x ≤ r}) :=
     fun t => (boundarySublevel_isBoundaryPoint_iff hf hreg' hint).mpr (Or.inl (hjbd t))
@@ -146,7 +127,6 @@ theorem exists_boundarySublevel_diffeomorph_of_boundary_param_OCX [T2Space M] [C
       obtain ⟨hyb, hya⟩ := (hmemL (d' p.1).1.1.1).mp ⟨d' p.1, rfl⟩
       exact hjrange _ hyb (hya.le.trans har.le)
 
-
 section Embedding
 
 variable {m : ℕ} {M : Type*} [TopologicalSpace M]
@@ -155,10 +135,6 @@ variable {m : ℕ} {M : Type*} [TopologicalSpace M]
   [TopologicalSpace G] {J : ModelWithCorners ℝ F G} [J.Boundaryless]
   [TopologicalSpace T] [ChartedSpace G T] [IsManifold J ∞ T]
 
-/-- **E6 kernel as a smooth embedding**: the product `T × [a, r] ≅ {f ≤ r}` followed by the
-inclusion is a smooth embedding into `M` (model change by a linear `Λ` matching
-`range (J.prod (𝓡∂ 1))` with the half-space), onto `{f ≤ r}`, with `f ∘ Φ = pr₂` and
-`T × {a}` onto `range j`. -/
 theorem exists_boundarySublevel_embedding_of_boundary_param_OCX [T2Space M] [CompactSpace M]
     [Nonempty T] [CompactSpace T] [T2Space T] (hdim : Module.finrank ℝ F = m + 1)
     (Λ : (F × EuclideanSpace ℝ (Fin 1)) ≃L[ℝ] EuclideanSpace ℝ (Fin (m + 1 + 1)))
@@ -194,9 +170,6 @@ theorem exists_boundarySublevel_embedding_of_boundary_param_OCX [T2Space M] [Com
     obtain ⟨p, hp⟩ := D.surjective ⟨x, hx⟩
     exact ⟨p, congrArg Subtype.val hp⟩
 
-/-- **E6 kernel, full concrete form**: the sublevel structure of lane SUB-BDY (manifold, smooth
-inclusion, boundary `range j ∪ {f = r}`) together with the product diffeomorphism `D` AND the
-smooth embedding `val ∘ D` into `M` (model change by `Λ`). -/
 theorem exists_boundarySublevel_product_embedding_full_OCX [T2Space M] [CompactSpace M]
     [Nonempty T] [CompactSpace T] [T2Space T] (hdim : Module.finrank ℝ F = m + 1)
     (Λ : (F × EuclideanSpace ℝ (Fin 1)) ≃L[ℝ] EuclideanSpace ℝ (Fin (m + 1 + 1)))

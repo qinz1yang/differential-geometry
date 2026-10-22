@@ -1,16 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.PoincareStandard
 
-/-!
-# PORT567 compatibility names: standard connected-sum presentations
-
-The chapters 5–7 workbench is written against the later PC layout, where the declarations of
-`Topology/ThreeManifold/PoincareStandard.lean` carry the names `StandardConnectedSumPresentation`
-and `isStandardConnectedSum…`. In the integration layout the same declarations (identical
-fields, statements and proofs) are named `PoincareStandardPresentation` and `isPoincareStandard…`.
-This module only provides the later names as reducible aliases / restated theorems of the
-existing declarations.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -21,12 +10,10 @@ namespace DifferentialGeometry.Topology
 
 universe u
 
-/-- Alias of `PoincareStandardPresentation` (later-layout name). -/
 abbrev StandardConnectedSumPresentation (M : Type u) [TopologicalSpace M]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] :=
   PoincareStandardPresentation M
 
-/-- Alias of `isPoincareStandard` (later-layout name). -/
 abbrev isStandardConnectedSum (M : Type u) [TopologicalSpace M]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] : Prop :=
   isPoincareStandard M

@@ -1,6 +1,6 @@
 import Mathlib.Topology.Algebra.Module.FiniteDimension
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Index.FiniteJointTrace
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.AdaptedField.ExistenceIcc
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Index.FiniteJointTracePortC11P
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.AdaptedField.Existence
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.AdaptedField.InnerProduct
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.LagrangianRegularity
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Hamilton.TraceIntegralGeodesic
@@ -8,27 +8,11 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Index.Int
 import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalCross
 import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.MetricComparison
 
-/-!
-# S-CH11-FIX4 `PortC11P` port
-
-Module `Perelman.LGeometry.Index.FiniteAdaptedJointVariation`.
-
-Source: donor file of the same relative path in the chapter-11 branch (ch11 HEAD a73e4bdbfd).
-Verbatim it does not elaborate against this tree (2 errors, both `simp made no progress` in
-`hBsingle`).  `simp` cannot use the dependent index type `Fin (finrank ℝ E)` against
-`Fin (finrank ℝ (TangentSpace I _))`.  One elaboration-level repair, `hBsingle`:
-`rw [hBsum]; simp` becomes `change V.equivFun.symm (Pi.single k 1) = (V k : E)`,
-`rw [LinearEquiv.symm_apply_eq]`, `funext j`, `rw [V.equivFun_self k j]` and a case split `k = j`
-closed by `Pi.single_eq_same` / `Pi.single_eq_of_ne` with `ite_eq_left` / `ite_eq_right`.
-No statement, definition or proof idea is altered.  The module
-`Perelman.LGeometry.Index.FiniteAdaptedJointVariation` is a shim re-exporting this file.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Set Bundle Filter MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
@@ -178,7 +162,6 @@ private theorem exists_compatible_lAdapted_frames
     rw [hinner _ r hr k l, ← hPhi i, hmatch i k, hmatch i l]
     exact ih _ ⟨le_rfl, hab i.succ⟩ k l
 
-
 private theorem lagrangian_continuousOn_and_hamilton_intervalIntegrable_on_piece
     {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E]
@@ -231,11 +214,6 @@ private theorem lagrangian_continuousOn_and_hamilton_intervalIntegrable_on_piece
   rw [hderiv]
   ring
 
-
-/-- Construct adapted frames and one compatible joint family on the actual smooth
-geodesic pieces. The chosen terminal orthonormal basis supplies the endpoint
-linear equivalence for this same family. All coefficient and index regularity
-are derived from the physical flows; the endpoint velocity is unrestricted. -/
 theorem exists_compatible_joint_variation_of_smooth_geodesic_pieces
     {n : ℕ} {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -498,4 +476,4 @@ theorem exists_compatible_joint_variation_of_smooth_geodesic_pieces
         rw [hBsingle k, hBsingle l]
         exact hV k l⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

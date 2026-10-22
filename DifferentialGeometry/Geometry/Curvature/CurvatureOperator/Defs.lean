@@ -8,10 +8,10 @@ import Mathlib.Geometry.Manifold.MFDeriv.Basic
 import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 import Mathlib.Topology.FiberBundle.Basic
 import DifferentialGeometry.Geometry.Connection.LeviCivita.Defs
+
 open DifferentialGeometry.Geometry.Curvature
 
 open DifferentialGeometry.Geometry.Connection
-
 
 noncomputable section
 
@@ -351,7 +351,6 @@ lemma riemannSec_add_third
   simp only [add_apply]
   abel
 
-
 omit [CompleteSpace E] [FiniteDimensional ℝ E] [BoundarylessManifold I M] in
 lemma riemannSec_smul_third
     {f : M → ℝ} {X Y : Π b : M, TangentSpace I b} {Z : Π b : M, V b} {x : M}
@@ -492,7 +491,6 @@ private lemma cov_covApply_sub_eq_cov_mlieBracket
     cov.isCovariantDerivativeOnUniv.congr_of_eventuallyEq
       hσ_mdiff hbracket (Filter.univ_mem) hsec_ev
   rw [← hcov_swap, hσ_val]
-
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in

@@ -404,7 +404,6 @@ private theorem conjugate_graph_equation
     (congrArg Φ hβη).symm.trans ((hgraph (η.symm c)).trans hchart)
   exact (congrArg f.symm heq).trans (f.symm_apply_apply _)
 
-
 end
 end
 
@@ -579,7 +578,6 @@ private def selectedChart (c : E.centers ⊕ Pairs) : OpenPartialHomeomorph ((T 
   | inr p => exact OrbifoldThinRegions.axialGraphChart 2 Λ p.val.1 p.val.2 p.property (by decide) s
 
 local notation "A" => selectedChart E
-
 
 end DifferentialGeometry.CuspTruncation.FiniteCuspTruncation
 end

@@ -2,24 +2,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryResc
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreTower
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Backward
 
-/-!
-# G3（AD-age，R-C11-1 9.1）：`RetainedCoreHistory` 的抛物重标度对象（`_P6N`）
-
-树内只有 `ObservedHistory.rescale`（`ST/HistoryRescaling`：time ↦ time/r、metric ↦ r⁻¹·g、
-`MetricCutCapEvent.rescale`、`ClosedSlab.rescale`）。本文件补 retained-core 层：
-* `RetainedCoreEvent.rescale_P6N`（照 `MetricCutCapEvent.rescale`：`oldTerminal` 沿
-  `IncomingSlab.rescale_terminalRegularOpen` cast；`old_metric_eq` 同 cast 引理）；
-  `toMetricCutCapEvent_rescale_P6N`：`(E.rescale_P6N r).toMetricCutCapEvent =
-  E.toMetricCutCapEvent.rescale r`（`rfl`）。
-* `RetainedCoreHistory.rescale_P6N`；**`toHistory_rescale_P6N : (H.rescale_P6N r).toHistory =
-  H.toHistory.rescale r`（`rfl`）**——于是树内 `ObservedHistory.rescale_activeStage` /
-  `rescale_stageMetric` / `rescale_stageDomain` 直接可用。
-* backward trace 双向 transport（stage、event 的 `old`/`oldOutput`/charts 不变 ⇒ `RegularCrossing` 定义等）；
-  终端 incoming slab `G ↦ G.rescale r`、`hend`/`hG` transport；`Λ ≤ R'·t' ⇔ Λ ≤ R·t`
-  （`R' = r·R(r ·)`、`t' = t/r`）。
-records（`GeometricCutoffRecord`）的 transport 在 `AdapterAgeObject_P6N`。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -27,7 +9,7 @@ noncomputable section
 open Bundle Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -55,8 +37,6 @@ private theorem cast_metric_inner_P6N {X : Type*} [TopologicalSpace X]
   cases h
   rfl
 
-/-- **`_P6N`**：retained-core event 的抛物重标度（time ↦ time/r、metric ↦ r⁻¹·g）；照
-`MetricCutCapEvent.rescale`。 -/
 def rescale_P6N (E : RetainedCoreEvent P Q a b) (r : ℝ) (hr : 0 < r) :
     RetainedCoreEvent P Q (a / r) (b / r) where
   discarded := E.discarded
@@ -97,7 +77,6 @@ end RetainedCoreEvent
 
 namespace RetainedCoreHistory
 
-/-- **`_P6N`**：retained-core history 的抛物重标度；`toHistory` 与树内 `ObservedHistory.rescale` 定义等。 -/
 def rescale_P6N (H : RetainedCoreHistory.{u}) (r : ℝ) (hr : 0 < r) : RetainedCoreHistory.{u} where
   horizon := H.horizon / r
   horizon_nonneg := div_nonneg H.horizon_nonneg hr.le
@@ -125,14 +104,12 @@ theorem toHistory_rescale_P6N (H : RetainedCoreHistory.{u}) (r : ℝ) (hr : 0 < 
 @[simp] theorem rescale_P6N_horizon (H : RetainedCoreHistory.{u}) (r : ℝ) (hr : 0 < r) :
     (H.rescale_P6N r hr).horizon = H.horizon / r := rfl
 
-/-- trace transport（重标度 → 原）：点、端点、crossing 逐字（event 的 `old`/`oldOutput` 不变）。 -/
 def traceOfRescale_P6N (H : RetainedCoreHistory.{u}) (r : ℝ) (hr : 0 < r)
     {first last : Fin (H.eventCount + 1)} {hle : first ≤ last} {x : (H.stage last).Carrier}
     (A : BackwardPointTrace (H.rescale_P6N r hr).toHistory first last hle x) :
     BackwardPointTrace H.toHistory first last hle x :=
   ⟨A.point, A.endpoint_eq, A.crossing⟩
 
-/-- trace transport（原 → 重标度）。 -/
 def traceToRescale_P6N (H : RetainedCoreHistory.{u}) (r : ℝ) (hr : 0 < r)
     {first last : Fin (H.eventCount + 1)} {hle : first ≤ last} {x : (H.stage last).Carrier}
     (A : BackwardPointTrace H.toHistory first last hle x) :
@@ -145,14 +122,12 @@ theorem nonempty_trace_rescale_iff_P6N {H : RetainedCoreHistory.{u}} (r : ℝ) (
       Nonempty (BackwardPointTrace H.toHistory first last hle x) :=
   ⟨fun ⟨A⟩ => ⟨H.traceOfRescale_P6N r hr A⟩, fun ⟨A⟩ => ⟨H.traceToRescale_P6N r hr A⟩⟩
 
-/-- 重标度 stage 度量（经 `toHistory_rescale_P6N` 落到树内 `ObservedHistory.rescale_stageMetric`）。 -/
 theorem rescale_P6N_stageMetric (H : RetainedCoreHistory.{u}) (r : ℝ) (hr : 0 < r)
     (j : Fin (H.eventCount + 1)) (t : ℝ) :
     (H.rescale_P6N r hr).toHistory.stageMetric j t =
       scaleMetric r⁻¹ (inv_pos.mpr hr) (H.toHistory.stageMetric j (r * t)) :=
   H.toHistory.rescale_stageMetric r hr j t
 
-/-- 终端 incoming slab 的 transport：`G ↦ G.rescale r`，`hG` 照搬（`r · (time/r) = time`）。 -/
 theorem rescale_P6N_incoming_initial (H : RetainedCoreHistory.{u}) (r : ℝ) (hr : 0 < r) {s : ℝ}
     (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
     (hG : G.flow.base.metric (H.time (Fin.last H.eventCount)) =
@@ -171,7 +146,6 @@ theorem rescale_P6N_hend (H : RetainedCoreHistory.{u}) (r : ℝ) (hr : 0 < r)
   change H.time (Fin.last H.eventCount) / r = H.horizon / r
   rw [hend]
 
-/-- 重标度后 incoming slab 的标量：`R'(t', x) = r · R(r t', x)`。 -/
 theorem rescale_scalar_P6N {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s)
     (r : ℝ) (hr : 0 < r) (t : ℝ) (x : P.Carrier) :
     (G.rescale r hr).flow.scalar t x = r * G.flow.scalar (r * t) x := by
@@ -181,8 +155,6 @@ theorem rescale_scalar_P6N {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.Incom
     DifferentialGeometry.Geometry.Curvature.metricScalarAt_scaleMetric, inv_inv]
   rfl
 
-/-- `R'·t' = R·t`（`t' = t/r`），故 `Λ ≤ R·t` 原样 transport；`R' = r·R` 给 `Λ ≤ R'` 的来源
-（`r = a₀ + s_n` 时由 `AdapterAge_P6L.tendsto_age_mul_of_selection_P6L`）。 -/
 theorem rescale_scalar_mul_time_P6N {P : OrientedThreeStage.{u}} {a s : ℝ}
     (G : P.IncomingSlab a s) (r : ℝ) (hr : 0 < r) (t : ℝ) (x : P.Carrier) :
     (G.rescale r hr).flow.scalar (t / r) x * (t / r) = G.flow.scalar t x * t := by
@@ -191,4 +163,4 @@ theorem rescale_scalar_mul_time_P6N {P : OrientedThreeStage.{u}} {a s : ℝ}
 
 end RetainedCoreHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

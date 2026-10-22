@@ -1,16 +1,5 @@
 import DifferentialGeometry.Topology.Ehresmann.ArcEndDefiningFunctionZSP35
 
-/-!
-# The zero side of ZSP05: `M₁ = (int Z)ᶜ` is a smooth domain `{F_k ≥ 0}` near `∂M₁`
-
-Lane S-ZSP04, group G21 (kernel). For a finite family of pairwise disjoint closed sets
-`Z_i = {F_i ≤ 0}` with `F_i` smooth on a boundaryless manifold and regular at its zeros
-(`dF_i ≠ 0` on `{F_i = 0}`; the ZSP02 zero domains with their global ratios): every point of
-`∂((int ⋃ Z_i)ᶜ)` has an open neighbourhood `U` and an index `k` with `F_k x = 0` and
-`(int ⋃ Z_i)ᶜ ∩ U = {F_k ≥ 0} ∩ U` (`zero_domain_local_ZSP35`), and every zero of an `F_i` lies in
-that frontier (`zero_mem_frontier_ZSP35`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -26,8 +15,6 @@ variable {E HM : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalS
   {I : ModelWithCorners ℝ E HM} [I.Boundaryless] {M : Type*} [TopologicalSpace M]
   [ChartedSpace HM M]
 
-/-- A regular zero of a smooth function on a boundaryless manifold is a limit of points where the
-function is negative. -/
 theorem mem_closure_neg_of_mfderiv_ne_zero_ZSP35 {h : M → ℝ} {x : M}
     (hh : mfderiv I 𝓘(ℝ, ℝ) h x ≠ 0) : x ∈ closure {y | h y < h x} := by
   by_contra hx
@@ -44,20 +31,17 @@ theorem mem_closure_neg_of_mfderiv_ne_zero_ZSP35 {h : M → ℝ} {x : M}
 
 variable {ι : Type*} [Finite ι] {Zs : ι → Set M} {F : ι → M → ℝ}
 
-/-- The open complement of the other `Z_j`. -/
 theorem isOpen_others_ZSP35 (hcl : ∀ i, IsClosed (Zs i)) (i : ι) :
     IsOpen (⋂ j ∈ ({i}ᶜ : Set ι), (Zs j)ᶜ) :=
   (Set.toFinite _).isOpen_biInter fun j _ => (hcl j).isOpen_compl
 
 omit [TopologicalSpace M] [Finite ι] in
-/-- A point of `Z_i` lies in the complement of the other `Z_j`. -/
 theorem mem_others_ZSP35 (hdisj : ∀ i j, i ≠ j → Disjoint (Zs i) (Zs j)) {i : ι} {x : M}
     (hx : x ∈ Zs i) : x ∈ ⋂ j ∈ ({i}ᶜ : Set ι), (Zs j)ᶜ := by
   simp only [mem_iInter, mem_compl_iff]
   intro j hj hxj
   exact disjoint_left.mp (hdisj i j (fun h => hj h.symm)) hx hxj
 
-/-- A zero of `F i` is not an interior point of the union. -/
 theorem zero_not_mem_interior_ZSP35 (hcl : ∀ i, IsClosed (Zs i))
     (hdisj : ∀ i j, i ≠ j → Disjoint (Zs i) (Zs j)) (hle : ∀ i, {z | F i z ≤ 0} = Zs i)
     (hreg : ∀ i x, F i x = 0 → mfderiv I 𝓘(ℝ, ℝ) (F i) x ≠ 0) {i : ι} {x : M}
@@ -82,9 +66,6 @@ theorem zero_not_mem_interior_ZSP35 (hcl : ∀ i, IsClosed (Zs i))
   have hyp' : F j x < F j y := hyp
   linarith
 
-/-- **`M₁ = (int Z)ᶜ` is a smooth domain near its frontier**: every `x ∈ ∂M₁` lies in some `Z_k`
-with `F_k x = 0`, and on an open `U ∋ x` (the complement of the other `Z_j`)
-`M₁ ∩ U = {F_k ≥ 0} ∩ U`. -/
 theorem zero_domain_local_ZSP35 (hcl : ∀ i, IsClosed (Zs i))
     (hdisj : ∀ i j, i ≠ j → Disjoint (Zs i) (Zs j)) (hF : ∀ i, ContMDiff I 𝓘(ℝ, ℝ) ∞ (F i))
     (hle : ∀ i, {z | F i z ≤ 0} = Zs i)
@@ -134,7 +115,6 @@ theorem zero_domain_local_ZSP35 (hcl : ∀ i, IsClosed (Zs i))
       · exact (mem_iInter₂.mp hzU j (fun h => hjk h)) hj
     · exact zero_not_mem_interior_ZSP35 hcl hdisj hle hreg hzero.symm
 
-/-- Every zero of an `F_i` lies in the frontier of `M₁ = (int Z)ᶜ`. -/
 theorem zero_mem_frontier_ZSP35 (hcl : ∀ i, IsClosed (Zs i))
     (hdisj : ∀ i j, i ≠ j → Disjoint (Zs i) (Zs j)) (hF : ∀ i, ContMDiff I 𝓘(ℝ, ℝ) ∞ (F i))
     (hle : ∀ i, {z | F i z ≤ 0} = Zs i)

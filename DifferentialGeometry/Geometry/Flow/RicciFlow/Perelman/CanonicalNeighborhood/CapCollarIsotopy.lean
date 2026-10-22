@@ -7,10 +7,10 @@ noncomputable section
 open Set Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
@@ -110,4 +110,4 @@ theorem LocalCap.exists_isotopy_with_strict_tube_depth [PreconnectedSpace M]
   exact cap.exists_uniform_depth_on_tube_strip g hdepth (mul_pos hs.1 hd)
     ((mul_le_mul_of_nonneg_right hs.2 hd.le).trans (by simpa only [one_mul] using hd1.le))
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

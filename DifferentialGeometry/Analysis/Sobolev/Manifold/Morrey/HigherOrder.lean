@@ -2,7 +2,6 @@ import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Morrey.HigherOr
 import DifferentialGeometry.Analysis.Sobolev.Manifold.Morrey.Basic
 import DifferentialGeometry.Analysis.Sobolev.Chart.SmoothDensity.ChartSobolevDensity
 
-
 noncomputable section
 
 open MeasureTheory Set Filter Topology Bundle Manifold Function

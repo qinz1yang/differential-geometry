@@ -4,21 +4,6 @@ import DifferentialGeometry.Analysis.Calculus.MapConvergence.FiniteComposition
 import DifferentialGeometry.Analysis.Calculus.MapConvergence.FiniteRegularity
 import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.CoefficientPullback
 
-/-!
-# `C²` convergence of metric coefficients gives `C¹` convergence of Christoffel fields (LFR09)
-
-Adapter (1) of LFR09 (lane CM-L3): for chart metric coefficients `b i → b∞` in `C²` on the compact
-subsets of an open set `U` (all coercive on `U`), the Christoffel fields
-`x ↦ raisedKoszulOp (b x) (fderiv b x)` (the second component of the tree's `metricSpray b`)
-converge in `C¹` on compact subsets of `U`.
-
-* `mapCPConvergenceOn_raisedKoszulOp_of_C2`: the adapter (composition of the `C¹` map
-  `(B, D) ↦ raisedKoszulOp B D`, on the open set of coercive `B`, with the `C¹`-convergent jets
-  `x ↦ (b x, Db x)`; tree `MapCPConvergenceOn.comp_finite`).
-* `exists_short_geodesics_of_metric_C2`: the LFR09 chart kernel in coefficient form — `C²`
-  metrics `b i → b∞` in `C²`: uniform short joining geodesics of the `b i` (no `C³` anywhere).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -86,7 +71,6 @@ private theorem mapCPConvergenceOn_const_family
   exact (le_of_eq ContinuousMultilinearMap.opNorm_zero).trans hε.le
 
 omit [FiniteDimensional ℝ E] [ContinuousDualEquiv E] in
-/-- Order-one convergence of the first jets `x ↦ (b x, Db x)` from order-two convergence. -/
 theorem mapCPConvergenceOn_jet_of_C2 {U : Set E} (hU : IsOpen U)
     {b : ℕ → E → E →L[ℝ] E →L[ℝ] ℝ} {bInf : E → E →L[ℝ] E →L[ℝ] ℝ}
     (hb : ∀ i, ContDiffOn ℝ 2 (b i) U) (hbInf : ContDiffOn ℝ 2 bInf U)
@@ -104,8 +88,6 @@ theorem mapCPConvergenceOn_jet_of_C2 {U : Set E} (hU : IsOpen U)
     (hconv.mono_order (by norm_num)) (finite_fderiv_convergence hU hKU 1 hb hbInf hconv)
 
 omit [FiniteDimensional ℝ E] in
-/-- `raisedKoszulOp` along `C^n` families of coercive forms and `3`-tensors, over an arbitrary
-normed domain `F` (the tree's `raisedKoszulOp_contDiffOn` has domain `E` itself). -/
 theorem raisedKoszulOp_contDiffOn_of_domain [FiniteDimensional ℝ E]
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     {n : WithTop ℕ∞} {U : Set F}
@@ -145,8 +127,6 @@ theorem raisedKoszulOp_contDiffOn_of_domain [FiniteDimensional ℝ E]
   change ContDiffOn ℝ n (fun x => post (Ring.inverse (gram (g x))) (riesz (D x))) U
   exact post.isBoundedBilinearMap.contDiff.comp₂_contDiffOn hinv hriesz
 
-/-- **Adapter (1) of LFR09.** `C²` convergence of coercive chart metric coefficients gives `C¹`
-convergence of their Christoffel fields on compact subsets. -/
 theorem mapCPConvergenceOn_raisedKoszulOp_of_C2 {U : Set E} (hU : IsOpen U)
     {b : ℕ → E → E →L[ℝ] E →L[ℝ] ℝ} {bInf : E → E →L[ℝ] E →L[ℝ] ℝ}
     (hb : ∀ i, ContDiffOn ℝ 2 (b i) U) (hbInf : ContDiffOn ℝ 2 bInf U)
@@ -180,10 +160,6 @@ theorem mapCPConvergenceOn_raisedKoszulOp_of_C2 {U : Set E} (hU : IsOpen U)
     (fun i => hjet (hb i)) (hjet hbInf) (fun _ => hΦ) hΦ hmap hmapk
   exact h
 
-/-- **LFR09, chart kernel in coefficient form.** Coercive `C²` chart metrics `b i → b∞` in `C²` on
-the compact subsets of `U`, `C ⊆ U` compact: there are `τ, L > 0` such that, for a tail of `i`, any
-`x ∈ C` and `y` with `‖y - x‖ ≤ τ` are joined by a `b i`-geodesic `γ : [0, 1] → U` (chart geodesic
-equation of `metricSpray (b i)`) with `‖γ'‖ ≤ L ‖y - x‖`. -/
 theorem exists_short_geodesics_of_metric_C2 {U : Set E} (hU : IsOpen U)
     {b : ℕ → E → E →L[ℝ] E →L[ℝ] ℝ} {bInf : E → E →L[ℝ] E →L[ℝ] ℝ}
     (hb : ∀ i, ContDiffOn ℝ 2 (b i) U) (hbInf : ContDiffOn ℝ 2 bInf U)

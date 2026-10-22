@@ -6,7 +6,7 @@ noncomputable section
 open Set Filter Bundle Manifold TopologicalSpace DifferentialGeometry
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Analysis
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.StandardCap
 universe u v w
 
 theorem exists_staticInsertion_modulus :
@@ -41,4 +41,4 @@ theorem exists_staticInsertion_modulus :
   obtain ⟨n, hn, hp⟩ := hw δ hδ hle
   intro E H M _ _ _ _ _ I _ _ _ _ _ g x₀ d
   simpa only [hn, inv_inv] using hp g x₀ d
-end DifferentialGeometry.PDE.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.StandardCap

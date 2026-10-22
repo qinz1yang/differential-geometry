@@ -1,15 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionShiWholeBall
 import DifferentialGeometry.Geometry.Curvature.Metric.DerivativeNormCompatibility
 
-/-!
-# Consumers of A11b
-
-* The WBD03 norm: A11b for the bundled norm `curvatureDerivativeNorm`, through
-  `curvatureDerivativeNorm_eq_curvDerivNorm`.
-* A parabolically `Rm`-controlled ball of radius `2s` (`isParabolicallyRmControlledBall`) is the
-  traced region `isTracedRegion t p (2s) (4 s²) (s⁻²/4)`, so A11b applies with `τ = 4`, `C₀ = 1/4`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -22,10 +13,9 @@ namespace FILL910
 universe u
 
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.CheegerGromovCompactness
 
-/-- A11b for the bundled curvature derivative norm (the norm of the WBD03 statements). -/
 theorem curvatureDerivativeNorm_le_whole_ball_of_isTracedRegion (H : ObservedHistory.{u})
     (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier) {τ s C₀ : ℝ}
     (hτ : 0 < τ) (hs : 0 < s) (hC₀ : 0 < C₀)
@@ -39,8 +29,6 @@ theorem curvatureDerivativeNorm_le_whole_ball_of_isTracedRegion (H : ObservedHis
   rw [curvatureDerivativeNorm_eq_curvDerivNorm]
   exact A11b_shi_whole_ball_of_isTracedRegion H t p hτ hs hC₀ htr m q hq
 
-/-- A parabolically `Rm`-controlled ball of radius `2s` gives the whole-ball Shi bound on
-`B(p, s)`: A11b with `τ = 4` and `C₀ = 1/4`. -/
 theorem shi_whole_ball_of_isParabolicallyRmControlledBall (H : ObservedHistory.{u})
     (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier) {s : ℝ} (hs : 0 < s)
     (hball : H.isParabolicallyRmControlledBall t p (2 * s)) (m : ℕ) :

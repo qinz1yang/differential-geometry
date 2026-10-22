@@ -1,24 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldTwoConeSwap
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldOneConeFoldData
 
-/-!
-# The cone region at `v₁` of a two-cone shape
-
-Lane A4b3 (design `docs/geometrization/handoffs/20261004-design-a4-cone-fold.md`, §5–§6, two-cone
-shapes). On the cone disc `R₁ = {η₁ < h}` the fold is `coneRegion p`: the apex model
-`apexBefore p` on the apex zone `η₁ < foldA₁`, the corner `cornerConeC` elsewhere. For a shape with
-a second cone (`θ₂ > 0`, admissible) this file proves, on `T ∩ R₁`:
-* `R₁` is disjoint from `R₂ = {η₂ < h}` and lies in `‖ω₁‖ < t`, hence in the domain of the
-  two-cone bridge (`foldH_lt_etaTwoC_of_etaOne_le`, `norm_discOne_lt_tCone`);
-* the local forms (`coneRegion_local`: smooth with nonzero Jacobian off `v₁`), the image
-  (`coneRegion_image`: `‖E + 3/2‖ = coneRadial η₁ < G(h)`, `Im E ≥ 0`), injectivity
-  (`coneRegion_injective`), the agreements on `∂R₁` with the wall-2 bridge on the lens side and
-  with the wall-1 bridge on the wall side (`coneRegion_eventually_bridgeTwoC`,
-  `coneRegion_eventually_bridgeOne`), the wall identities (`coneRegion_refl_one`,
-  `coneRegion_refl_two`) and the wall values (`coneRegion_wall_one`, `coneRegion_wall_two`).
-Applied to the swapped shape these give the same statements at `v₂`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -26,7 +8,7 @@ noncomputable section
 open Complex Filter Set
 open scoped ComplexConjugate ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace ConeShape
 
@@ -524,4 +506,4 @@ end Region
 
 end ConeShape
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

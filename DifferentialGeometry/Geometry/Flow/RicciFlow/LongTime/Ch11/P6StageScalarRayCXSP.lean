@@ -5,31 +5,15 @@ import DifferentialGeometry.Geometry.Metric.Distance.Ball
 
 set_option autoImplicit false
 
-/-!
-# CX-SPINE：原 stage 最短段的 scalar limit 在逃逸端点爆破
-
-公共 Curves.exists_isometric_segment_subseq_limit_with_missing_endpoint 负责产生实际 ray；
-pointedScalar_tendsto_of_inverse_tendsto 负责下面的逐点 scalar 收敛。
-本文件只补 terminal scalar blowup 的实质步骤，不重做 metric curve compactness。
-
-若段起点 scalar < Lambda，而终点 scalar > C2*Lambda，则 IVT 找到 scalar=Lambda 的点。
-该点的实际 canonical witness 在半径 Lambda^(-1/2) 内控制 scalar。
-最短段的剩余长度若更短，就与终点的高 scalar 矛盾。
-该步不需要 gradient 或 time derivative。
-TimeCore 在原 F/history、原 terminal time 上实际支付 witness，包括 birth/horizon。
-Awork 是本次 TimeCore/seed volume 参数；显式保留同 Awork 的整段几何包含。
-这里不消费或扩大 hspine 的 kappa window(A)，也不把 Awork 与该 A 混同。
--/
-
 noncomputable section
 
 open Set Filter DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -64,10 +48,8 @@ private theorem segment_scalar_le_of_canonical_level_CXSP
     (W.ball_inside (riemannianBallOf_mono g (γ v) W.radius_lower hball))).2
   simpa only [hRv] using hbound
 
-/-- 实际同 Awork 的 seed segments 与 TimeCore 给 pointwise limit 的 scalar blowup；
-scalar convergence 接 canonical metric convergence，不从 Good/Dt 取得。 -/
 theorem scalar_limit_tendsto_atTop_of_timeCore_segments_CXSP
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     (hcore : CanonicalLateTimeCore_P6X F ε C1 C2 Ctime)
     (Awork : ℝ) (hA : 0 < Awork) (idx : ℕ → ℕ)
@@ -179,6 +161,6 @@ theorem scalar_limit_tendsto_atTop_of_timeCore_segments_CXSP
   rw [hnorm] at hbound
   exact (not_lt_of_ge hbound) ((le_max_right _ _).trans_lt hhi)
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime
 
 end

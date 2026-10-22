@@ -3,13 +3,6 @@ import DifferentialGeometry.Analysis.Calculus.SmoothExtension.Ball
 import DifferentialGeometry.Geometry.Curvature.ConformalPlane
 import DifferentialGeometry.Geometry.Curvature.ConformalCircle
 
-
-
-
-
-
-
-
 noncomputable section
 
 open Set MeasureTheory InnerProductSpace Bundle Manifold
@@ -18,11 +11,6 @@ open scoped Topology ContDiff Manifold
 namespace DifferentialGeometry.Geometry
 
 open DifferentialGeometry.Analysis
-
-
-
-
-
 
 theorem exists_diskRegularizer_metric {κ : ℂ → ℝ}
     (hc : HasCompactSupport κ) (hκ : ContDiff ℝ ∞ κ)

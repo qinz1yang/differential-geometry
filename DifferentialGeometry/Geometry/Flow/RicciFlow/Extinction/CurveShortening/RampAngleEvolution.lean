@@ -8,7 +8,7 @@ open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Analysis.Parabolic
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -67,9 +67,8 @@ theorem le_zero_ds_ds_of_isLocalMin (c : ProductCurve M) (g : ℝ → SmoothRiem
   exact mul_nonneg (le_of_lt (inv_pos.mpr hspos))
     (mul_nonneg (le_of_lt (inv_pos.mpr hspos)) hB)
 
-
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -110,8 +109,8 @@ structure RampAngleEvolution (B : RicciBackground (I := I) (M := M) D a b) (lamb
           (c.curvatureSq B.family.metric lambda x t + c.ricciTangent B.family lambda x t) *
             c.angle B.family.metric lambda x t
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -119,7 +118,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
     [SigmaCompactSpace M] [T2Space M] [CompactSpace M] [Nonempty M] [I.Boundaryless]
     {D : RealTimeInterval} {a b : ℝ}
-
 
 theorem RampAngleInput.of_evolution (B : RicciBackground (I := I) (M := M) D a b)
     (lambda : ℝ) (hlambda : 0 < lambda) (s v : ℝ)
@@ -240,4 +238,4 @@ theorem RampAngleInput.of_evolution (B : RicciBackground (I := I) (M := M) D a b
           (Real.exp (B.B₀ * (t - s)) * Real.exp (-B.B₀ * (t - s))) := by ring
     _ = c.angle B.family.metric lambda x t := by rw [h4, mul_one]
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening

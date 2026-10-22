@@ -3,11 +3,10 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Spat
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CrossModelTimeJets
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Scaling.Parabolic
 
-
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle _root_.Manifold Set
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
@@ -19,19 +18,16 @@ universe u uE uH
 private local instance strongNeckSphereDimension :
     Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 
-
 def strongNeckBackgroundMetric (epsilon s : ℝ) :
     SmoothRiemannianMetric SpatialNeckCylinderModel (spatialNeckBuffer epsilon) :=
   (scalarOneShrinkingCylinderMetric (min s 0)
     ((min_le_right s 0).trans_lt (by norm_num))).restrictOpen (spatialNeckBuffer epsilon)
-
 
 theorem strongNeckBackgroundMetric_of_nonpos (epsilon s : ℝ) (hs : s ≤ 0) :
     strongNeckBackgroundMetric epsilon s =
       (scalarOneShrinkingCylinderMetric s (hs.trans_lt (by norm_num))).restrictOpen
         (spatialNeckBuffer epsilon) := by
   simp only [strongNeckBackgroundMetric, min_eq_left hs]
-
 
 def StrongNeckJetControl (epsilon : ℝ)
     (jet : ℕ → ℝ → Tensor0SField (I := SpatialNeckCylinderModel)
@@ -50,7 +46,6 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 private local instance strongNeckC1 : IsManifold I 1 M :=
   IsManifold.of_le (n := ∞) (by decide)
-
 
 def strongNeckNormalizedMetric (S : SolutionOn (I := I) (M := M) D)
     (p : M) (t : ℝ) (hQ : 0 < S.scalar t p) {epsilon : ℝ}
@@ -71,7 +66,6 @@ theorem strongNeckNormalizedMetric_inner (S : SolutionOn (I := I) (M := M) D)
         (mfderiv SpatialNeckCylinderModel I Phi x v)
         (mfderiv SpatialNeckCylinderModel I Phi x w) := by
   rfl
-
 
 structure StrongNeckWitness (S : SolutionOn (I := I) (M := M) D)
     (yStar : SpatialNeckSphere) (p : M) (t epsilon : ℝ) where
@@ -95,7 +89,6 @@ structure StrongNeckWitness (S : SolutionOn (I := I) (M := M) D)
     HasDerivWithinAt (fun r => jet b r x v) (jet (b + 1) s x v) (Icc (-1 : ℝ) 0) s
   closeness : StrongNeckJetControl epsilon jet
 
-
 def IsStrongNeckCenter (S : SolutionOn (I := I) (M := M) D)
     (yStar : SpatialNeckSphere) (p : M) (t epsilon : ℝ) : Prop :=
   Nonempty (StrongNeckWitness S yStar p t epsilon)
@@ -117,7 +110,6 @@ theorem normalized_time_mem {s : ℝ} (hs : s ∈ Icc (-1 : ℝ) 0) :
   change t - (S.scalar t p)⁻¹ ≤ t + s / S.scalar t p ∧ t + s / S.scalar t p ≤ t
   constructor <;> linarith
 
-
 theorem jet_eq_iteratedDerivWithin (q : ℕ) {s : ℝ} (hs : s ∈ Icc (-1 : ℝ) 0)
     (x : spatialNeckBuffer epsilon) (v : Fin 2 → TangentSpace SpatialNeckCylinderModel x) :
     W.jet q s x v = iteratedDerivWithin q
@@ -133,4 +125,4 @@ theorem jet_eq_iteratedDerivWithin (q : ℕ) {s : ℝ} (hs : s ∈ Icc (-1 : ℝ
       (derivWithin_congr (fun r hr => ih hr) (ih hs))
 
 end StrongNeckWitness
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

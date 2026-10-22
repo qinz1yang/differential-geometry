@@ -5,7 +5,7 @@ noncomputable section
 
 open Set Function
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.Capping
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.Capping
 
 variable {M N : Type*} [TopologicalSpace M] [TopologicalSpace N]
   {T : TubeSystem M} (K : Capping T N)
@@ -52,9 +52,9 @@ theorem range_cap_reparametrizeCaps (b : T.Boundary) :
     range ((K.reparametrizeCaps A a hboundary).cap b) = range (K.cap b) :=
   (A b).surjective.range_comp (K.cap b)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.Capping
+end DifferentialGeometry.RicciFlow.Surgery.Topology.Capping
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.CutCapTopology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.CutCapTopology
 
 variable {M Q D N : Type*} [TopologicalSpace M] [TopologicalSpace Q]
   [TopologicalSpace D] [TopologicalSpace N] (E : CutCapTopology M Q D N)
@@ -76,4 +76,4 @@ theorem reparametrizeCaps_tubes : (E.reparametrizeCaps A a hboundary).tubes = E.
 theorem reparametrizeCaps_presentation :
     (E.reparametrizeCaps A a hboundary).presentation = E.presentation := rfl
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.CutCapTopology
+end DifferentialGeometry.RicciFlow.Surgery.Topology.CutCapTopology

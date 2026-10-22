@@ -12,7 +12,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle Filter Function Manifold MeasureTheory Set
 open scoped ContDiff Manifold _root_.Topology
@@ -808,7 +808,6 @@ theorem exists_endpoint_action_branch_of_minimal
   intro z hz rho hrho
   exact hsupport z hz.1.1 rho hrho
 
-
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem exists_redWeak_sup [ConnectedSpace M]
@@ -928,7 +927,6 @@ theorem exists_redWeak_sup [ConnectedSpace M]
   rw [hPhi]
   exact div_le_div_of_nonneg_right hh (mul_pos (by norm_num) hsqrt).le
 
-
 omit [SigmaCompactSpace M] in
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
@@ -992,7 +990,6 @@ theorem exists_upper_support_of_free_endpoint_minimizers_on
   rw [hPhi]
   exact div_le_div_of_nonneg_right hle (mul_pos (by norm_num) hsqrt).le
 
-
 omit [SigmaCompactSpace M] in
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
@@ -1024,7 +1021,6 @@ theorem exists_upper_support_of_free_endpoint_minimizers
   exact exists_upper_support_of_free_endpoint_minimizers_on S hS T sigma tau (Ioo 0 sigma)
     isOpen_Ioo ⟨htau, htausigma⟩ Subset.rfl hreg x η
     hη hstart hmin eps heps
-
 
 omit [SigmaCompactSpace M] in
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
@@ -1105,7 +1101,6 @@ theorem exists_scaled_action_upper_support_of_free_endpoint_minimizers_on
     rw [hcancel] at hh
     linarith
 
-
 omit [SigmaCompactSpace M] in
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
@@ -1137,13 +1132,12 @@ theorem exists_scaled_action_upper_support_of_free_endpoint_minimizers
     isOpen_Ioo ⟨htau, htausigma⟩ Subset.rfl hreg x η
     hη hstart hmin eps heps
 
-
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end
 
 noncomputable section
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 open Set Filter
 open scoped Manifold ContDiff _root_.Topology
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection
@@ -1208,7 +1202,6 @@ theorem exists_time_upper_support_of_free_endpoint_minimizers_on
     convert hderiv.sub hdlin using 1
   · linarith
 
-
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace in
 theorem exists_time_upper_support_of_free_endpoint_minimizers
@@ -1231,6 +1224,6 @@ theorem exists_time_upper_support_of_free_endpoint_minimizers
     isOpen_Ioo ⟨htau, htausigma⟩ Subset.rfl hreg x η
     hη hstart hmin eps heps
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end

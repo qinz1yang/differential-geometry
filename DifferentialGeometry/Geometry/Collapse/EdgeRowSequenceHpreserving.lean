@@ -1,17 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.EdgeRowSequence
 import DifferentialGeometry.Geometry.Collapse.EdgeRowSlabAssemblyHpreserving
 
-/-!
-# LFR28 row, sequence form, with the `H`-preserving trivialization
-
-The three layers of `EdgeRowSequence.lean` (`edgeRowSlab_disk_bundle_of_limit_estimates`,
-`eventually_edgeSourceSlab_disk_bundle_of_model`, `eventually_edgeSourceSlab_disk_bundle`) with the
-same hypotheses and the same proofs, through `edgeRowSlab_disk_bundle_of_estimates_Hpreserving`:
-in the conclusion the trivialization `Θ'` moreover preserves `H` near the side boundary and is the
-restriction of a smooth flow `D` of an open `U ⊆ O` translating `f` on `{f = 0, H ≤ 4Δ + r'}` and
-preserving `H` on `{|H - 4Δ| < r'}` (the R2 part of lane ASM-L1b's rim-product clause).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -29,7 +18,7 @@ open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Geodesic
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Geometry.Operator
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
@@ -42,11 +31,6 @@ attribute [local instance] Handle.closedCellChartedSpaceSucc Handle.closedCellIs
 local instance nezero_finrank_euclidean_three_seqH_LFR28ROW2 : NeZero (Module.finrank ℝ E3) :=
   ⟨by rw [finrank_euclideanSpace_fin]; decide⟩
 
-/-- **LFR28.1 at one index from the limit estimates.** On one manifold `X` with an actual
-embedding `jX : N ⇀ X` of the model limit: the per-index estimates of a late index of the sequence
-((LFR28.3) on the cylinder, (LFR28.4) with the collar in LFR27's core, the values (LFR28.5) and
-the enclosure B5) and the model data give the conclusion of Row-A on an open `O ⊆ B(jX q, 20Δ)`
-containing the whole closed slab. -/
 theorem edgeRowSlab_disk_bundle_of_limit_estimates_Hpreserving
     {N : Type} [MetricSpace N] [ChartedSpace E3 N] [IsManifold 𝓘(ℝ, E3) ∞ N] [ProperSpace N]
     {k : ℕ} {n : ℕ∞ω}
@@ -188,7 +172,6 @@ theorem edgeRowSlab_disk_bundle_of_limit_estimates_Hpreserving
     exact mem_closedBall.mpr (by linarith)
   have hcylO : ∀ x ∈ edgeModelCylinder s₀ Δ, jX (Θ x) ∈ O := fun x hx =>
     hOsub _ (P5 x hx).1 (P5 x hx).2.1
-  -- the slab lies in `jX '' Cyl5`
   have hslab : ∀ y ∈ ball (jX q) (100 * Δ), |f y| ≤ 4 * Δ → H y ≤ 4 * Δ →
       ∃ x ∈ Cyl5, jX x = y := by
     intro y hy hfy hHy
@@ -288,8 +271,6 @@ theorem edgeRowSlab_disk_bundle_of_limit_estimates_Hpreserving
     (by omega : 3 ≤ k + 2) Θ G κ hpull V hΘV (fun y => Δ * FS (Θ.symm y).2) hGN hdir jX O hU'
     hfO hHO hval h3 hc0 hc1 h4' henc hprop ha₀ h0 hb₀
 
-
-/-- **LFR28.1, sequence form, with the model data given.** See the module docstring. -/
 theorem eventually_edgeSourceSlab_disk_bundle_of_model_Hpreserving
     {N : Type} [MetricSpace N] [ChartedSpace E3 N] [IsManifold 𝓘(ℝ, E3) ∞ N] [ProperSpace N]
     [RiemannianBundle (fun x : N => TangentSpace 𝓘(ℝ, E3) x)] [IsRiemannianManifold 𝓘(ℝ, E3) N]
@@ -449,7 +430,6 @@ theorem eventually_edgeSourceSlab_disk_bundle_of_model_Hpreserving
   have hΔ0 : 0 < Δ := by linarith only [hΔ]
   have hr2 : (2 : ℕ∞) ≤ (k : ℕ∞) := by exact_mod_cast (show 2 ≤ k by omega)
   have hK2 : 2 ≤ k + 2 := by omega
-  -- numerical facts
   have hsqτ : Real.sqrt τ ≤ 1 / 10 ^ 15 := by
     refine Real.sqrt_le_iff.mpr ⟨by norm_num, ?_⟩
     have h1 : (1 / 10 ^ 15 : ℝ) ^ 2 = 1 / 10 ^ 30 := by norm_num
@@ -470,7 +450,6 @@ theorem eventually_edgeSourceSlab_disk_bundle_of_model_Hpreserving
       linarith only [h6, hτ1, h5]
     linarith only [h1]
   have hh21 : 20 * Real.sqrt τ < 21 * Real.sqrt τ := by linarith only [hsqτ0]
-  -- the model cylinders on `N`
   set Cyl : Set N := {x | |(e x).fst| ≤ 6 * Δ ∧ dist (e x).snd w₀ ≤ 9 * Δ} with hCyldef
   set Cyl5 : Set N := {x | |(e x).fst| ≤ 5 * Δ ∧ dist (e x).snd w₀ ≤ 5 * Δ} with hCyl5def
   have hfstc : Continuous fun x : N => (e x).fst := (lipschitzWith_heightCoord e).continuous
@@ -509,7 +488,6 @@ theorem eventually_edgeSourceSlab_disk_bundle_of_model_Hpreserving
     push Not at hcon
     have := mul_le_mul_of_nonneg_left hcon hΔ0.le
     linarith only [this, h2, hΔ0]
-  -- the first coordinate of `Q` converges to `t`
   have hcoord : TendstoUniformlyOn (fun i x => (Q i (j i x)).fst) (fun x => (e x).fst) atTop
       (closedBall q (100 * Δ)) := by
     have h := hU _ (isCompact_closedBall q (100 * Δ))
@@ -519,7 +497,6 @@ theorem eventually_edgeSourceSlab_disk_bundle_of_model_Hpreserving
     intro i x hx
     rw [hQU]
     exact hfval i x hx
-  ------------------------------------------------------------------ (LFR28.3)
   set ℓ : ℝ := 200 * Δ with hℓdef
   have hℓ : 0 < ℓ := by positivity
   have hball3 : ∀ᶠ i in atTop, ∀ x ∈ Cyl, j i x ∈ ball (j i q) (100 * Δ) ∧
@@ -566,7 +543,6 @@ theorem eventually_edgeSourceSlab_disk_bundle_of_model_Hpreserving
     exact hftest i (j i x) hxb _ hshb hlt w hw1 hwend
   have h283 := eventually_abs_mvfderiv_sub_inner_vertical_le_thousandth hr2 G hGnorm g hmetric hK2
     q j hexh hconv hdist hcover e hℓ hσ hCyl V hVdir hVcont f U hflip hfsm h19 hU hσ1
-  ------------------------------------------------------------------ (LFR28.2), (LFR28.4)
   have hhgt := eventually_abs_height_sub_axisDist_le (fun i => (j i : N → M i)) q hdist e heq
     hΔ0 hτ.le (by linarith only [hτ1]) Q hQp hQdist hheight hcoord
   have hh0 : 0 < 20 * Real.sqrt τ := by positivity
@@ -579,7 +555,6 @@ theorem eventually_edgeSourceSlab_disk_bundle_of_model_Hpreserving
     (by norm_num)
   have hcore := eventually_mem_edgeSmoothingCore q j hdist e heq hΔ0 (by linarith only [hτ1] : τ ≤ 1 / 4) hh1
     Q A hQp hQdist hheight hpA hborder hbordercover hhgt
-  ------------------------------------------------------------------ (LFR28.5) and B5
   let Ω : TopologicalSpace.Opens N :=
     ⟨Θ '' edgeModelCylinder s₀ Δ, Θ.toHomeomorph.isOpenMap _ (edgeModelCylinder s₀ Δ).isOpen⟩
   have hΩ : ∀ x ∈ Ω, |(e x).fst| ≤ 6 * Δ ∧ dist (e x).snd w₀ ≤ 9 * Δ := by
@@ -593,7 +568,6 @@ theorem eventually_edgeSourceSlab_disk_bundle_of_model_Hpreserving
     hΔ0 (by linarith only [hμ1] : μ ≤ 1 / 1000) hτ.le (by linarith only [hτ1]) (by norm_num : (1 / 10 ^ 8 : ℝ) ≤ 1 / 1000)
     hh21 (by linarith only [hsqτ]) hΛ Q A F f ρ hQp hQdist hheight hcoord hpA hborder hbordercover
     (fun i x => (hF i x).le) (fun i x hx => (hfQ i x hx).le) hρ hρp
-  ------------------------------------------------------------------ one late index
   have hGNΘ : ∀ x : ℝ × S, edgeSublevelProfile (Δ * FS (Θ.symm (Θ x)).2 / Δ) = h x.2 := by
     intro x
     rw [Θ.symm_apply_apply, mul_div_cancel_left₀ _ hΔ0.ne', hhdef]
@@ -630,8 +604,6 @@ theorem eventually_edgeSourceSlab_disk_bundle_of_model_Hpreserving
   · obtain ⟨x, -, hxy, ht, hr⟩ := hbi y hy hfy hη
     exact ⟨x, hxy, ht, hr⟩
 
-
-/-- **LFR28.1 (the whole source edge disk bundle), sequence form.** See the module docstring. -/
 theorem eventually_edgeSourceSlab_disk_bundle_Hpreserving
     {N : Type} [MetricSpace N] [ChartedSpace E3 N] [IsManifold 𝓘(ℝ, E3) ∞ N] [ProperSpace N]
     [ConnectedSpace N]
@@ -762,7 +734,6 @@ theorem eventually_edgeSourceSlab_disk_bundle_Hpreserving
   have hk2 : (2 : ℕ∞) ≤ (k : ℕ∞) := by exact_mod_cast (show 2 ≤ k by omega)
   have _ : CompleteSpace N := complete_of_proper
   have _ : SecondCountableTopology N := secondCountable_of_proper
-  -- stage 1: the vertical product chart on the oriented carrier
   obtain ⟨S, mS, cS, iS, ψ, κ0, Θ, hcS, hconnS, ⟨oS⟩, hsecS, hRS, he, hpull, hvert⟩ :=
     edgeRowModelChart_of_carrier G hk2 hGnorm hGsec oN e
   let _ := mS
@@ -777,7 +748,6 @@ theorem eventually_edgeSourceSlab_disk_bundle_Hpreserving
       (TangentSpace (𝓡 2) : S → Type _) :=
     { κ0 with contMDiff := by rw [withTop_natCast_add_one]; exact κ0.contMDiff }
   have _ : ProperSpace S := Manifold.properSpace_of_isRiemannianManifold (𝓡 2)
-  -- I7(a): the endpoint model on the factor
   have hcoord : TendstoUniformlyOn (fun i x => (Q i (j i x)).fst) (fun x => (e x).fst) atTop
       (closedBall q (100 * Δ)) := by
     have h := hU _ (isCompact_closedBall q (100 * Δ))
@@ -786,7 +756,6 @@ theorem eventually_edgeSourceSlab_disk_bundle_Hpreserving
   obtain ⟨eW, heW0, -, -, -, heWnn, heWdist, heWdense⟩ :=
     exists_edgeEndpointModel (fun i => (j i : N → M i)) q hdist hcov e heq hΔ hτ
       (by linarith) Q hQp hQdist hheight hQcover hcoord
-  -- stage 2: the model surface data on the rescaled carrier
   have hδε : 20 * τ ≤ (1 / 1000 : ℝ) ^ 2 / 24000000 := by
     have h1 : (1 / 1000 : ℝ) ^ 2 / 24000000 = 1 / 24000000000000 := by norm_num
     rw [h1]
@@ -798,7 +767,6 @@ theorem eventually_edgeSourceSlab_disk_bundle_Hpreserving
       Θ he hpull hΔ0 w₀ eW (εm := 1 / 1000) (δ := 20 * τ) (μ := μ) (by norm_num) (by norm_num)
       (by positivity) hδε hμ (by linarith) heW0 heWnn heWdist heWdense
   obtain ⟨hW, hW9, hh, h4, hb, hrange, hQ, hGN, hdir⟩ := hmod
-  -- LFR18: the vertical field
   have hℓ : (0 : ℝ) < 200 * Δ := by positivity
   obtain ⟨V, hVdir, hVcont, -⟩ := exists_vertical_field_eventually_inverse_directions_close hk2 G
     hGnorm g hmetric (by omega : 2 ≤ k + 2) q j hexh hconv hdist hcover e hℓ
@@ -827,6 +795,5 @@ theorem eventually_edgeSourceSlab_disk_bundle_Hpreserving
     hVcont hΘV hGN hdir hσ hσ1 hε hεN hbudget hμ hμ1 hτ hτ1 hΛ hκs hκsΔ hGgrad hGval Q A U F f ρ
     hU hQU hQp hQdist hheight hQcover hAc hpA hborder hbordercover hsec hF OF hOF hCO hFs hFgrad
     hquot hHs hρ hρp hρs Of hOf hOfb hfs hflip hfval hftest
-
 
 end DifferentialGeometry.Geometry.Collapse

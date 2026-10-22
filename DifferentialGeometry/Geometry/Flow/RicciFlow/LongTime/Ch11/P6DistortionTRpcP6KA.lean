@@ -1,17 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6StayTRpcP6KA
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6DistortionLargeP6DL2
 
-/-!
-# R1′（B）：DISTLA2 大球畸变的逐中心 depth-capped 孪生（O-CH11-KAPPA-ADAPT，后缀 `_P6KA`）
-
-DISTLA2 G1 `hdistL_large_of_TR_P6DL2` 吃完整 hTR（`∀ T r`；stay 经 `hballT_of_tracedRegion_P6BB`（`T = 1`）/
-`hgridTr_of_tracedRegion_P6BB`，逐点界经 `htr := hTR T r`）。本孪生 `hdistL_large_of_TR_pc_P6KA`：删 `hTR`
-binder，结论 `∀ᶠ t ↑ σ` 内加**当前中心 `p′`、当前 `(T, r)`** 的 traced region 作前提；stay 用 A 文件
-`hstopE_deep_tower_pc_P6KA`（同一 traced region 给端点球界与格点界），逐点界用同一 traced region（原证明
-`htr'` 本就逐点用）。数值里 `Cball := fun _ => 0`（不再出现 `Ktr r 1`）。其余证明逐字。
-生成器 build-logs/scratch/O-CH11-KAPPA-ADAPT/gen/r1/gen_r1b.py（DISTLA2 文本逐字抽取 + 定点替换，assert）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -20,21 +9,18 @@ open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- **DISTLA2 G1 的逐中心 depth-capped 孪生（`_P6KA`，PROVED ⇐ `hfamT` + cap 参数）**：结论 = DISTLA2 G1 结论
-逐字，只在 `∀ᶠ t ↑ σ` 内多一个**当前中心、当前 `(T, r)`** 的 traced-region 前提（常数 `Ktr r T`）；
-无 `hTR` 合同 binder。 -/
 theorem hdistL_large_of_TR_pc_P6KA :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
-    ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+    ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
       {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {qp : CutoffParameters} {Ktr : ℝ → ℝ → ℝ},
     1 ≤ C2 → StandardCap.transitionEnd + 10 < qp.modelRadius → qp.modelAccuracy ≤ ε₀ →
     2 ≤ qp.modelOrder → Tendsto qp.delta atTop (𝓝 0) →
@@ -47,7 +33,7 @@ theorem hdistL_large_of_TR_pc_P6KA :
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
@@ -99,7 +85,7 @@ theorem hdistL_large_of_TR_pc_P6KA :
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
@@ -151,7 +137,6 @@ theorem hdistL_large_of_TR_pc_P6KA :
   obtain ⟨a₀, _T₀, _records, ha₀, hpin, -, -, -, hfin, -⟩ := hfamT ind c hc Tn pT hTc
     aSeed haT hclock hone hsm seedTrace σ y R hsT has L hRdef hRpos hRr hL hsel hgood haS hTnS
     hroom hradii
-  -- stay 用 L/2（hgood 对 L 反单调）
   have hL2 : Tendsto (fun k => L k / 2) atTop atTop := hL.atTop_div_const two_pos
   have hgood2 : ∀ k, ∀ (v : Icc (0 : ℝ) (Kh k).horizon) (hav : aSeed k ≤ v) (hvs : v ≤ σ k),
       (σ k : ℝ) - (L k / 2) ^ (2 : ℕ) / R k ≤ (v : ℝ) →
@@ -185,7 +170,6 @@ theorem hdistL_large_of_TR_pc_P6KA :
     T r hT hr ind c hc Tn pT hTc aSeed haT hclock hone hsm
     seedTrace σ y R hsT has (fun k => L k / 2) hRdef hRpos hRr hL2 hsel hgood2 haS hTnS hroom
     hradii i hi
-  -- 显式常数 Q
   obtain ⟨Q, hQ⟩ : ∃ Q : ℝ, Q = max (max (9 * Ktr r T) 4) 1 := ⟨_, rfl⟩
   have hQ1 : (1 : ℝ) ≤ Q := hQ ▸ le_max_right _ _
   have hQ4 : (4 : ℝ) ≤ Q := hQ ▸ (le_max_right _ _).trans (le_max_left _ _)
@@ -242,7 +226,6 @@ theorem hdistL_large_of_TR_pc_P6KA :
     rw [hzc']
     exact hz
   have hstay' := hst htr' tt htt htσ a₁ haSa₁ ha₁t (le_of_eq ha₁eq'.symm) z' hP A₁
-  -- 整窗逐点界（当前中心、当前深度的 traced region）+ 整窗 stay，搬到 slab 形
   have hpt : ∀ s ∈ Icc τ t,
       ((Kh k).event (i k)).incoming.flow.scalar s z ≤ Q * R k ∧
       riemannianEDistOf (((Kh k).event (i k)).incoming.flow.base.metric s)
@@ -280,7 +263,6 @@ theorem hdistL_large_of_TR_pc_P6KA :
     have h := hstay' sI ha₁s hst'
     rw [hd, ObservedHistory.stageMetric_castSucc_apply] at h
     exact h
-  -- 数值（E1）（E2）
   have hE1 : 8 * T * Real.sqrt (cDist_P6DL2 C2 Q) ≤ Real.sqrt (R k) := by
     have hsR := Real.sqrt_nonneg (R k)
     linarith only [hRk, hsR]
@@ -318,4 +300,4 @@ theorem hdistL_large_of_TR_pc_P6KA :
   calc 8 / ℓ * (t - τ) ≤ 8 / ℓ * (T / R k) := mul_le_mul_of_nonneg_left (by linarith only [hτ1]) hc8
     _ ≤ 1 := hdrift
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

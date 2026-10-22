@@ -2,16 +2,6 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleS
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabProof.Setup
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabProof.LevelMatch
 
-/-!
-# From a matching of the lower levels to a diffeomorphism of slabs
-
-Lane RG03c (MD2b). `exists_slabDiffeo_of_matching` is the gluing half of
-`oneSaddleSlabUniqueness`, stated for arbitrary maps `h`, `h'` between the lower levels with the
-properties produced by `exists_levelMatching` or `exists_levelMatching_connected`: two strips of
-the same model radius on the slabs, a level matching `ψ` (`exists_levelMatch`) and the glued maps
-`glue D D' ψ h`, `glue D' D ψ⁻¹ h'` give a level-preserving diffeomorphism of the slab manifolds.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -22,7 +12,7 @@ open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Top
 
 universe uN uN'
 
-namespace GC.Seifert.SaddleSlabProof
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.SaddleSlabProof
 
 theorem exists_slabDiffeo_of_matching {E H : Type} {N : Type uN} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [FiniteDimensional ℝ E] [TopologicalSpace H] [TopologicalSpace N]
@@ -146,4 +136,4 @@ theorem exists_slabDiffeo_of_matching {E H : Type} {N : Type uN} [NormedAddCommG
     rw [(hspec x.val (hmem x)).1, ← hψa, ← hψb]
     exact ⟨hψm.injective.eq_iff.symm, hψm.injective.eq_iff.symm⟩
 
-end GC.Seifert.SaddleSlabProof
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.SaddleSlabProof

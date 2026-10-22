@@ -6,43 +6,13 @@ import DifferentialGeometry.Geometry.Collapse.EdgeReferenceChartApplications
 import DifferentialGeometry.Geometry.Fibration.ActualZeroConstantComparison
 import DifferentialGeometry.Geometry.Fibration.ActualRawAlignmentZeroApplications
 
-/-!
-# TCP04: binding the SAME high-height coordinate `t = P/ρ` to the reference circle chart
-
-Blueprint `master207B.tex`, TCP04 (`lem:fibration-first-height-comparison`, B:5442–5516), on
-`LocalChartPackets`: at a circle centre `p_i`, either no edge support meets `D_i` (the weak-edge
-block vanishes), or the LOW branch `t < 3Δ/20` holds on `D_i` (FC14; the height factors are
-exactly one), or the HIGH branch: `Δ/10 ≤ t ≤ 181Δ/20`, `t` smooth, `‖Dt‖ ≤ 2` and one unit row
-`B` with `‖t − t(p_i) − B(η_i − η_i(p_i))‖_{C¹(D_i)}` small (TH).
-
-The high branch uses only the HEIGHT row of the SAME collar pair of an actual edge chart `j` at
-the point `p_i` itself (LFR38, field `EdgeChart.collar` at `x = p_i`): its `(2, β_c)` plane map,
-whose second real coordinate `h` is a rank-one splitting at `p_i` compared with the circle
-splitting by TCP02's kernel (`tcp02_pair_KA3`, displacement `0`), and the pair's long test.
-
-* `planeSwap_KA5`: the coordinate swap of `ℓ²(ℝ × ℝ)`.
-* `abs_sub_le_of_mvfderiv_le_ball_KA5`: the mean value inequality on a metric ball (paths of
-  almost minimal length stay in the ball).
-* `EdgeFamily.collar_height_KA5`: at a collar point `p` of the chart `j`, the height `h` of the
-  collar plane map is the real coordinate of a rank-one `(1, β_c)`-splitting of `(X, ρ(p)⁻¹ d, p)`
-  and `t` satisfies the long test `|ρ(p) dt(w₀) − (ρ(p)/d(y, z))(h(z) − h(y))| < γ_c` along physical
-  minimizing directions (`y ∈ B(p, 100ρ(p))`, `z ∈ B(p, 100ρ(p)/γ_c)`, `d(y, z) > ρ(p)`).
-* `height_component_saturation_KA5`, `height_derivative_comparison_KA5` (FC15, `k = 1`),
-  `height_value_KA5` (integration on `D_i`), `tcp04_high_KA5`: the high-branch kernel.
-* `height_raw_alignment_KA6`: TCP02's kernel (rank one, displacement `0`) for the height: (TR)
-  of `h` against the circle splitting at `p_i`.
-* `tcp04_row`: the row.
-
-Only the HEIGHT row of the collar is used; the joint `0.9` margin of `(η_j, F/ρ)` is not.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Analysis
 
@@ -57,7 +27,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-- The coordinate swap `(a, b) ↦ (b, a)` of `ℓ²(ℝ × ℝ)`, an isometry. -/
 def planeSwap_KA5 : WithLp 2 (ℝ × ℝ) ≃ᵢ WithLp 2 (ℝ × ℝ) where
   toFun z := WithLp.toLp 2 (z.snd, z.fst)
   invFun z := WithLp.toLp 2 (z.snd, z.fst)
@@ -74,8 +43,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   [CompactSpace X]
 
 omit [CompactSpace X] in
-/-- **The mean value inequality on a metric ball**: a function differentiable on `B(p, r)` with
-`|df(v)| ≤ M √(g(v, v))` there (`M > 0`) satisfies `|f(x) − f(p)| ≤ M d(p, x)` on `B(p, r)`. -/
 theorem abs_sub_le_of_mvfderiv_le_ball_KA5 (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
     (hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)) {f : X → ℝ}
     {p : X} {r M : ℝ} (hM : 0 < M)
@@ -130,7 +97,6 @@ theorem abs_sub_le_of_mvfderiv_le_ball_KA5 (g : SmoothRiemannianMetric 𝓘(ℝ,
   linarith only [hfin2, hτ]
 
 omit [CompactSpace X] [IsManifold 𝓘(ℝ, E3) ∞ X] in
-/-- The second component of the derivative of `x ↦ (f₀ x, f₁ x)` is the derivative of `f₁`. -/
 theorem mvfderiv_edgeRef_one_KA5 {f₀ f₁ : X → ℝ} {y : X}
     (hJ : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) (edgeReferenceCoordinates ![f₀, f₁]) y)
     (v : TangentSpace 𝓘(ℝ, E3) y) :
@@ -147,12 +113,6 @@ variable {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
 
-/-- **The height row of the collar at a collar point, in physical form.** At a collar point `p`
-of the edge chart `j` (`p ∈ B(j, 100Δρ(j))`, `|η_j(p)| ≤ 10Δ`, `Δ/10 ≤ t(p) ≤ 10Δ`, `t = F/ρ`), the
-second real coordinate `h` of the collar's `(2, β_c)` plane map is the real coordinate of a
-rank-one `(1, β_c)`-splitting of `(X, ρ(p)⁻¹ d, p)`, and `t` satisfies the long test
-`|ρ(p) dt(w₀) − (ρ(p)/d(y, z))(h(z) − h(y))| < γ_c` along every physical unit minimizing direction
-`w₀` from `y ∈ B(p, 100ρ(p))` to `z ∈ B(p, 100ρ(p)/γ_c)` with `d(y, z) > ρ(p)`. -/
 theorem EdgeFamily.collar_height_KA5
     (F : EdgeFamily X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc) {j : X} (hj : j ∈ F.centres)
     {p : X} (hp : p ∈ ball j (100 * Δ * ρ j)) (hcoord : |F.coord j p| ≤ 10 * Δ)
@@ -271,28 +231,21 @@ theorem EdgeFamily.collar_height_KA5
       rw [e1all, e2all] at h1c
       exact h1c
 
-/-- The model metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricN_TCP04_KA5
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPackets`, as a named local instance. -/
 local instance instChartedN_TCP04_KA5
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricC_TCP04_KA5
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- **TCP04, height saturation.** At `x ∈ D_i`, for a height `h` with (TR)
-`‖(h(z) − h(p_i)) e₀ − A u_i(z)‖ < E₀` on `B(i, 1000ρ(i))` and the collar's long height test at
-`p_i` (`0 < γ_c ≤ 1/5`, `β₂ ≤ 1/1000`), some `g`-unit `w₀` has `ρ(i) dt(w₀) ≥ 1 − ε` and
-`(A(ρ(i) dη_i(w₀)))₀ ≥ 1 − ε`, `ε = γ + γ_c + E₀ + β₂`. -/
 theorem height_component_saturation_KA5
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     {i : X} (hi : i ∈ P.circle.centres) {x : X} (hx : x ∈ ball i (10 * ρ i)) (hγc : 0 < γc)
@@ -366,10 +319,6 @@ theorem height_component_saturation_KA5
   have hown := saturation_scalar_KA4 hq hβ0 hβ hE0 hE hg hown0.le
   exact ⟨w₀, hw₀, by linarith only [hown, hγ0], by linarith only [href, hγc, hE0]⟩
 
-/-- **TCP04, height derivative clause** (FC15 with `k = 1`): under the hypotheses of
-`height_component_saturation_KA5`, with `t` differentiable at `x` and `(1 + γ_c)/ρ(i)`-Lipschitz on
-`B(i, 100ρ(i))`, every tangent vector `w` at `x` has
-`‖dt(w) e₀ − A dη_i(w)‖ ≤ 2√(4ε + ε²) · √(ρ(i)⁻² g(w, w))`, `ε = γ + γ_c + E₀ + β₂`. -/
 theorem height_derivative_comparison_KA5
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     {i : X} (hi : i ∈ P.circle.centres) {x : X} (hx : x ∈ ball i (10 * ρ i)) (hγc : 0 < γc)
@@ -496,7 +445,6 @@ theorem height_derivative_comparison_KA5
   exact hw.trans (mul_le_mul_of_nonneg_right hR (Real.sqrt_nonneg _))
 
 omit [CompactSpace X] in
-/-- A vector of `ℝ¹` minus a vector of the form `e₀ a`: `‖e₀ a − v‖ = |a − v₀|`. -/
 theorem norm_single_sub_eq_KA5 (a : ℝ) (v : ℝ¹) :
     ‖EuclideanSpace.single 0 a - v‖ = |a - v 0| := by
   have hv : v = EuclideanSpace.single 0 (v 0) := by
@@ -506,10 +454,6 @@ theorem norm_single_sub_eq_KA5 (a : ℝ) (v : ℝ¹) :
   rw [hv, ← PiLp.single_sub, PiLp.norm_single, Real.norm_eq_abs]
   simp
 
-/-- **TCP04, height value clause** (integration along near-minimal paths in `D_i`): if at every
-`z ∈ D_i` the function `t` and the reference coordinate are differentiable and
-`‖dt(w) e₀ − A dη_i(w)‖ ≤ (θ/20)√(ρ(i)⁻² g(w, w))`, then
-`‖(t(x) − t(p_i)) e₀ − A(η_i(x) − η_i(p_i))‖ ≤ θ/2` on `D_i`. -/
 theorem height_value_KA5
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     {i : X} (hi : i ∈ P.circle.centres) {θ : ℝ} (hθ : 0 < θ) {t : X → ℝ}
@@ -573,10 +517,6 @@ theorem height_value_KA5
         positivity
     _ = θ / 2 := by field_simp; ring
 
-/-- **TCP04, high branch kernel**: at a circle centre `i`, a height `t` smooth on `D_i` with
-values in `[Δ/10, 181Δ/20]`, `(1 + γ_c)/ρ(i)`-Lipschitz on `B(i, 100ρ(i))`, with a rank-one
-comparison height `h` ((TR) at `θ²/(2·10⁵)` for a coisometry `A`) and the collar's long test at
-`p_i`, satisfies (TH) with `B = A` when `γ, γ_c ≤ θ²/10⁵`, `0 < γ_c`, `β₂ ≤ θ²/(2·10⁵)`. -/
 theorem tcp04_high_KA5
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     {i : X} (hi : i ∈ P.circle.centres) {θ : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1)
@@ -666,12 +606,6 @@ theorem tcp04_high_KA5
         have h0 : 0 ≤ (ρ i)⁻¹ * Real.sqrt (g.inner x w w) := by positivity
         nlinarith only [this, h0]
 
-/-- **TCP04, the height (TR).** For a target error `E₀` and the exclusion quality `ν`
-(`3ν ≤ β₃ < 1`) there are an early `σ` and a collar splitting bound `η_c` (independent of `Δ`,
-TCP02's kernel with rank one and displacement `0`) such that, with `3β₂ ≤ σ`, `β_c ≤ η_c` and
-`σ⁻¹ ≤ Lmax`: at every circle centre `i`, every height `h` that is the real coordinate of a
-normalized rank-one `(1, β_c)`-splitting of `(X, ρ(i)⁻¹ d, p_i)` has one unit row `A : ℝ² → ℝ¹` with
-(TR) `‖(h(z) − h(p_i)) e₀ − A u_i(z)‖ < E₀` on `B(p_i, 1000ρ(i))` (`u_i = circleRaw_KA3`). -/
 theorem height_raw_alignment_KA6 {E₀ ν : ℝ} (hE : 0 < E₀) (hν : 0 < ν) (hν1 : ν < 1) :
     ∃ σ : ℝ, 0 < σ ∧ σ ≤ 1 / 1000 ∧ ∃ ηc : ℝ, 0 < ηc ∧
     ∀ {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
@@ -711,17 +645,6 @@ theorem height_raw_alignment_KA6 {E₀ ν : ℝ} (hE : 0 < E₀) (hν : 0 < ν) 
   rw [circleRaw_KA3_eq P hi]
   exact hmain
 
-/-- **TCP04** (`lem:fibration-first-height-comparison`, B:5442) on `LocalChartPackets`: for an
-early `0 < θ < 1` (and `ν`, `3ν ≤ β₃ < 1`) there are an early `σ`, a circle quality bound `η₂`,
-one adaptation bound `γ₀` (for the circle quality `γ` and the collar quality `γ_c`) and a collar
-splitting bound `η_c` (all independent of `Δ`) such that, with FC07's ranges, `Δ ≥ 1200`,
-`0 ≤ ε ≤ 1`, `0 ≤ σ_c ≤ 1`, `3β₂ ≤ σ`, `β₂ ≤ η₂`, `γ ≤ γ₀`, `0 < γ_c ≤ γ₀`, `β_c ≤ η_c` and
-`σ⁻¹ ≤ Lmax`, at every circle centre `i` (`t = F/ρ`): if no edge support meets `D_i` every edge
-cutoff vanishes on `D_i`; otherwise either the LOW branch holds on `D_i` (`t < 3Δ/20`, the edge
-cutoffs are their coordinate profiles: height factor one) or the HIGH branch: one unit row
-`B : ℝ² → ℝ¹` with, on `D_i`, `Δ/10 ≤ t ≤ 181Δ/20`, `t` smooth,
-`‖(t − t(p_i)) e₀ − B(η_i − η_i(p_i))‖ ≤ θ/2`, `‖dt(w) e₀ − B dη_i(w)‖ ≤ (θ/20)|w|` and
-`|dt(w)| ≤ 2|w|` in the norm of `ρ(i)⁻² g`. -/
 theorem tcp04_row {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν : 0 < ν) (hν1 : ν < 1) :
     ∃ σ : ℝ, 0 < σ ∧ σ ≤ 1 / 1000 ∧ ∃ η₂ : ℝ, 0 < η₂ ∧ ∃ γ₀ : ℝ, 0 < γ₀ ∧ ∃ ηc : ℝ, 0 < ηc ∧
     ∀ {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]

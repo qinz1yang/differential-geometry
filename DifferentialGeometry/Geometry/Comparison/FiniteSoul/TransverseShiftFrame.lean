@@ -3,23 +3,6 @@ import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Curvature
 import Mathlib.Analysis.CStarAlgebra.Matrix
 import Mathlib.LinearAlgebra.QuadraticForm.Basic
 
-/-!
-# Orthonormal frames and the Jacobi operator of a finite metric (lane CMS3-SHIFT, group G3)
-
-* `exists_orthonormal_of_pos`, `eq_sum_of_orthonormal`, `apply_eq_sum_of_orthonormal`: a positive
-  symmetric bilinear form on a finite-dimensional space has an orthonormal basis of `finrank` vectors;
-  every vector expands in an orthonormal family of `finrank` vectors (Parseval).
-* `coefficientRm04_sum_left`, `coefficientRm04_sum_right`: linearity of the coefficient curvature in its
-  first and last slots (`C²` coefficients).
-* `finiteRm04`: the curvature `Rm(X, Y, Z, W)` of a finite metric at a point, read in the chart at the
-  point; `finiteRm04_eq_chart`: it is the coefficient curvature in ANY chart containing the point
-  (`Analysis.coefficientRm04_transition`).
-* `finiteRm04_jacobi_symm`, `finiteRm04_nonneg_of_sectional`, `finiteRm04_le_of_sectional`: the Jacobi
-  form `Rm(X, u, u, Y)` is symmetric, `≥ 0` when `sec ≥ 0` and `≤ Λ |X|² |u|²` when `sec ≤ Λ`.
-* `isSelfAdjoint_toEuclideanCLM_of_symm`, `inner_toEuclideanCLM_self_eq_sum`,
-  `norm_le_of_inner_self_le`: the frame matrix as an operator on `EuclideanSpace`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -36,7 +19,6 @@ section Algebra
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
-/-- A positive symmetric bilinear form has an orthonormal basis. -/
 theorem exists_orthonormal_of_pos (B : E →L[ℝ] E →L[ℝ] ℝ) (hsymm : ∀ u v : E, B u v = B v u)
     (hpos : ∀ v : E, v ≠ 0 → 0 < B v v) :
     ∃ f : Fin (Module.finrank ℝ E) → E, ∀ i j, B (f i) (f j) = if i = j then 1 else 0 := by
@@ -61,7 +43,6 @@ theorem exists_orthonormal_of_pos (B : E →L[ℝ] E →L[ℝ] ℝ) (hsymm : ∀
   · have h0 : B (v i) (v j) = 0 := hv hij
     rw [h0, mul_zero, mul_zero]
 
-/-- **Expansion in an orthonormal family of `finrank` vectors.** -/
 theorem eq_sum_of_orthonormal (B : E →L[ℝ] E →L[ℝ] ℝ) {n : ℕ} (hn : n = Module.finrank ℝ E)
     (f : Fin n → E) (hf : ∀ i j, B (f i) (f j) = if i = j then 1 else 0) (X : E) :
     X = ∑ i, B X (f i) • f i := by
@@ -87,7 +68,6 @@ theorem eq_sum_of_orthonormal (B : E →L[ℝ] E →L[ℝ] ℝ) {n : ℕ} (hn : 
   rw [← hc] at hck
   rw [hck k]
 
-/-- **Parseval** for an orthonormal family of `finrank` vectors. -/
 theorem apply_eq_sum_of_orthonormal (B : E →L[ℝ] E →L[ℝ] ℝ) {n : ℕ}
     (hn : n = Module.finrank ℝ E) (f : Fin n → E) (hf : ∀ i j, B (f i) (f j) = if i = j then 1 else 0)
     (X Y : E) : B X Y = ∑ i, B X (f i) * B Y (f i) := by
@@ -105,7 +85,6 @@ local instance bilinNormedGroup_CMS3SHIFTf : NormedAddCommGroup (E →L[ℝ] E �
 local instance bilinNormedSpace_CMS3SHIFTf : NormedSpace ℝ (E →L[ℝ] E →L[ℝ] ℝ) :=
   ContinuousLinearMap.toNormedSpace
 
-/-- The coefficient curvature in its first and last slots is a bilinear map. -/
 theorem exists_clm_coefficientRm04 {b : E → E →L[ℝ] E →L[ℝ] ℝ} {x : E} (hb : ContDiffAt ℝ 2 b x)
     (hsymm : ∀ᶠ y in 𝓝 x, ∀ u v : E, b y u v = b y v u) (hco : IsCoercive (b x)) (Y Z : E) :
     ∃ Q : E →L[ℝ] E →L[ℝ] ℝ, ∀ X W : E, coefficientRm04 b x X Y Z W = Q X W := by
@@ -136,7 +115,6 @@ section Operator
 
 variable {n : ℕ}
 
-/-- A symmetric matrix gives a self-adjoint operator of `EuclideanSpace`. -/
 theorem isSelfAdjoint_toEuclideanCLM_of_symm {A : Matrix (Fin n) (Fin n) ℝ}
     (hA : ∀ i k, A i k = A k i) : IsSelfAdjoint (Matrix.toEuclideanCLM (𝕜 := ℝ) A) := by
   rw [ContinuousLinearMap.isSelfAdjoint_iff_isSymmetric]
@@ -149,7 +127,6 @@ theorem isSelfAdjoint_toEuclideanCLM_of_symm {A : Matrix (Fin n) (Fin n) ℝ}
   rw [hA i k]
   ring
 
-/-- The quadratic form of the matrix operator. -/
 theorem inner_toEuclideanCLM_self_eq_sum (A : Matrix (Fin n) (Fin n) ℝ)
     (a : EuclideanSpace ℝ (Fin n)) :
     ⟪Matrix.toEuclideanCLM (𝕜 := ℝ) A a, a⟫_ℝ = ∑ i, ∑ k, A i k * a k * a i := by
@@ -158,7 +135,6 @@ theorem inner_toEuclideanCLM_self_eq_sum (A : Matrix (Fin n) (Fin n) ℝ)
   refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun k _ => ?_
   ring
 
-/-- **Operator norm from the quadratic form** for a positive semidefinite self-adjoint operator. -/
 theorem norm_le_of_inner_self_le {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
     [CompleteSpace F] {T : F →L[ℝ] F} {Λ : ℝ} (hΛ : 0 ≤ Λ) (hT : IsSelfAdjoint T)
     (hpos : ∀ a : F, 0 ≤ ⟪T a, a⟫_ℝ) (hle : ∀ a : F, ⟪T a, a⟫_ℝ ≤ Λ * ‖a‖ ^ 2) : ‖T‖ ≤ Λ := by
@@ -166,7 +142,6 @@ theorem norm_le_of_inner_self_le {F : Type*} [NormedAddCommGroup F] [InnerProduc
   have hsym : ∀ x y : F, ⟪T x, y⟫_ℝ = ⟪T y, x⟫_ℝ := fun x y => by
     have h1 : ⟪T x, y⟫_ℝ = ⟪x, T y⟫_ℝ := hT.isSymmetric x y
     rw [h1, real_inner_comm]
-  -- Cauchy–Schwarz for the positive form `⟪T ·, ·⟫`
   have hcs : ⟪T a, T a⟫_ℝ ^ 2 ≤ ⟪T a, a⟫_ℝ * ⟪T (T a), T a⟫_ℝ := by
     have h := DifferentialGeometry.Analysis.bilin_gram_nonneg (B := (innerSL ℝ).comp T)
       (fun u v => hsym u v) (fun w => hpos w) a (T a)
@@ -206,14 +181,12 @@ theorem two_le_coe_add_one {r : ℕ∞} (hr : 1 ≤ r) : (2 : ℕ∞ω) ≤ (r :
   calc (2 : ℕ∞ω) = 1 + 1 := one_add_one_eq_two.symm
     _ ≤ (r : ℕ∞ω) + 1 := add_le_add_left h1 1
 
-/-- The curvature `Rm(X, Y, Z, W)` of a finite metric at `y`, read in the chart at `y`. -/
 def finiteRm04 {n : ℕ∞ω} (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _))
     (y : M) (X Y Z W : E) : ℝ :=
   coefficientRm04 (chartCoeffFinite g y) (extChartAt I y y)
     (mfderiv I 𝓘(ℝ, E) (extChartAt I y) y X) (mfderiv I 𝓘(ℝ, E) (extChartAt I y) y Y)
     (mfderiv I 𝓘(ℝ, E) (extChartAt I y) y Z) (mfderiv I 𝓘(ℝ, E) (extChartAt I y) y W)
 
-/-- Chart data: the coefficients are `C²` near the chart image, symmetric and coercive. -/
 theorem chartCoeffFinite_data (hr : 1 ≤ r)
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _)) (q : M)
     {y : E} (hy : y ∈ (extChartAt I q).target) :
@@ -225,7 +198,6 @@ theorem chartCoeffFinite_data (hr : 1 ≤ r)
     ((isOpen_extChartAt_target q).mem_nhds hy)), Eventually.of_forall fun z u v =>
       chartCoeffFinite_symm g q z u v, isCoercive_chartCoeffFinite g hy⟩
 
-/-- **Chart invariance** of `finiteRm04`: it is the coefficient curvature in any chart at `q ∋ y`. -/
 theorem finiteRm04_eq_chart (hr : 1 ≤ r)
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _)) {q y : M}
     (hy : y ∈ (chartAt H q).source) (X Y Z W : E) :
@@ -255,7 +227,6 @@ theorem finiteRm04_eq_chart (hr : 1 ≤ r)
     ← mfderiv_extChartAt_eq_fderiv_transition hyy hy, ← mfderiv_extChartAt_eq_fderiv_transition hyy hy] at h
   exact h
 
-/-- The Jacobi form of a finite metric is symmetric. -/
 theorem finiteRm04_jacobi_symm (hr : 1 ≤ r)
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _)) (y : M)
     (X u Y : E) : finiteRm04 g y X u u Y = finiteRm04 g y Y u u X := by
@@ -263,7 +234,6 @@ theorem finiteRm04_jacobi_symm (hr : 1 ≤ r)
     ((extChartAt I y).map_source (mem_extChartAt_source y))
   exact coefficientRm04_jacobi_symm hb hsymm hco _ _ _
 
-/-- `Rm(X, u, u, X) ≥ 0` where `sec ≥ 0`. -/
 theorem finiteRm04_nonneg_of_sectional (hr : 1 ≤ r)
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _)) (y : M)
     (hsec : ∀ v w : TangentSpace I y, 0 ≤ g.sectionalCurvature y v w) (X u : E) :
@@ -272,7 +242,6 @@ theorem finiteRm04_nonneg_of_sectional (hr : 1 ≤ r)
   exact DifferentialGeometry.Geometry.MetricSmoothing.coefficientRm04_chart_nonneg_of_sectional g h2 y
     (mem_extChartAt_source y) hsec _ _
 
-/-- `Rm(X, u, u, X) ≤ Λ g(X, X) g(u, u)` where `sec ≤ Λ`, `Λ ≥ 0`. -/
 theorem finiteRm04_le_of_sectional (hr : 1 ≤ r)
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _)) (y : M)
     {Λ : ℝ} (hΛ : 0 ≤ Λ) (hsec : ∀ v w : TangentSpace I y, g.sectionalCurvature y v w ≤ Λ) (X u : E) :
@@ -316,7 +285,6 @@ theorem finiteRm04_le_of_sectional (hr : 1 ≤ r)
   have hsq := sq_nonneg (b x (D X) (D u))
   nlinarith [hbound, hsq, hΛ]
 
-/-- Linearity of `finiteRm04` in the first slot. -/
 theorem finiteRm04_sum_left (hr : 1 ≤ r)
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _)) (y : M)
     {n : ℕ} (c : Fin n → ℝ) (X : Fin n → E) (Y Z W : E) :
@@ -331,7 +299,6 @@ theorem finiteRm04_sum_left (hr : 1 ≤ r)
   simp only [map_smul]
   exact coefficientRm04_sum_left hb hsymm hco c _ _ _ _
 
-/-- Linearity of `finiteRm04` in the last slot. -/
 theorem finiteRm04_sum_right (hr : 1 ≤ r)
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _)) (y : M)
     {n : ℕ} (c : Fin n → ℝ) (W : Fin n → E) (X Y Z : E) :

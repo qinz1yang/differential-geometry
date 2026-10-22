@@ -4,7 +4,7 @@ import DifferentialGeometry.Geometry.Metric.SmoothMapLipschitz
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle Filter MeasureTheory Set
 open scoped Manifold ContDiff Topology
@@ -75,4 +75,4 @@ theorem isFiniteActionLCurve_squareRootReparametrization_of_contMDiff
   isFiniteActionLCurve_squareRootReparametrization S T Ω a b ha hab alpha
     halpha.contMDiffOn hLag hΩ
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

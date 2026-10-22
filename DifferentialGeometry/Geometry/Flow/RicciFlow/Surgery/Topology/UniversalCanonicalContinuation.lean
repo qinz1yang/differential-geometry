@@ -8,10 +8,10 @@ noncomputable section
 
 open Set Filter
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold NNReal Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -206,8 +206,6 @@ private theorem universalCrossingContinuation :
           ∃ η : ℝ, 0 < η ∧ G.CanonicalBoundsOn ε C1 C2 qcan τmin Ctime Cgrad t₀ η
             fun y t => G.flow.scalar t y * (t - H.time (Fin.last H.eventCount)) < θ ∧
               ¬ H.CapWindowPoint records (Fin.last H.eventCount) y t Dcap θcap := by
-  -- Cache the manifold and bundle-topology instances that are re-synthesized
-  -- for the bound history and slab variables in the large existential package.
   have stageManifold : ∀ (H : RetainedCoreHistory.{u}) (k : Fin (H.eventCount + 1)),
       IsManifold ThreeModel 1 (H.stage k).Carrier := fun H k =>
     IsManifold.of_le (I := ThreeModel) (M := (H.stage k).Carrier)
@@ -486,10 +484,6 @@ private theorem universalCrossingContinuation :
       (fun n => (hbad n).2.2.2.1) (fun n => (hbad n).2.2.2.2.2) hRt (hσ.comp hψ₂) hT hM ŷ hŷ
       (fun T hT0 hTT => ObservedHistory.DepthExtendable.comp (hall T hT0 hTT) hψ₂) hanc
 
-/-- One canonical, scalar-time and scalar-gradient coefficient tuple works for
-every initial metric and horizon. Fine thresholds and model/cutoff budgets are
-chosen later. The cap and crossing branches use one selected record family on
-the supplied history, and every continuation bound is on its actual metric. -/
 theorem exists_universal_canonicalNeighborhoodContinuation :
   ∃ εbar : ℝ, 0 < εbar ∧
   ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ εbar →
@@ -626,6 +620,6 @@ theorem exists_universal_canonicalNeighborhoodContinuation :
       · exact Or.inr (Or.inl hc)
       · exact Or.inr (Or.inr ⟨h, hc⟩)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end

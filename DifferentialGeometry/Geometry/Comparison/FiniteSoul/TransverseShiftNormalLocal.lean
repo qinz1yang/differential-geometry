@@ -1,15 +1,5 @@
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftRegularity
 
-/-!
-# Local continuous unit normals along a geodesic of a surface (S-SHIFT2, existence part 1)
-
-* `continuousAt_negFiber`: fibrewise negation `(x, v) ↦ (x, -v)` of the tangent bundle is continuous;
-  hence the negative of a continuous field along a curve is continuous (`continuousOn_neg_field`).
-* `exists_local_unitNormal_dim_two`: in dimension two, near every time `t₀` there is a continuous unit
-  vector field along the unit geodesic `γ t = π φ_t(p)` orthogonal to `γ'` (the Gram–Schmidt normal of a
-  chart vector `W ∉ span γ'(t₀)`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -24,7 +14,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] in
-/-- **Fibrewise negation of the tangent bundle is continuous.** -/
 theorem continuousAt_negFiber (v : TangentBundle I M) :
     ContinuousAt (fun u : TangentBundle I M => (⟨u.proj, -u.snd⟩ : TangentBundle I M)) v := by
   set ψ := extChartAt I.tangent v with hψ
@@ -59,7 +48,6 @@ theorem continuousAt_negFiber (v : TangentBundle I M) :
   exact hc.congr heq.symm
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] in
-/-- The negative of a continuous field along a curve is continuous. -/
 theorem continuousOn_neg_field {s : Set ℝ} {γ : ℝ → M} {N : ℝ → E}
     (h : ContinuousOn (fun t => (⟨γ t, N t⟩ : TangentBundle I M)) s) :
     ContinuousOn (fun t => (⟨γ t, -N t⟩ : TangentBundle I M)) s := fun t ht =>
@@ -69,7 +57,6 @@ theorem continuousOn_neg_field {s : Set ℝ} {γ : ℝ → M} {N : ℝ → E}
     (continuousAt_negFiber (I := I) (⟨γ t, N t⟩ : TangentBundle I M)) (h t ht)
 
 omit [I.Boundaryless] [FiniteDimensional ℝ E] in
-/-- In dimension two every nonzero vector has a vector outside its span. -/
 theorem exists_not_mem_span_singleton_dim_two (hdim : Module.finrank ℝ E = 2) {U : E}
     (hU : U ≠ 0) : ∃ W : E, LinearIndependent ℝ ![U, W] := by
   by_contra hne
@@ -88,7 +75,6 @@ theorem exists_not_mem_span_singleton_dim_two (hdim : Module.finrank ℝ E = 2) 
   norm_num at h1
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] in
-/-- Points `(y, v)` with `y` in the chart target are in the target of the tangent-bundle chart. -/
 theorem mem_extChartAt_tangent_target (q : TangentBundle I M) (y v : E)
     (hy : y ∈ (extChartAt I q.proj).target) : (y, v) ∈ (extChartAt I.tangent q).target := by
   simp only [extChartAt, OpenPartialHomeomorph.extend, PartialEquiv.trans_target] at hy ⊢
@@ -102,7 +88,6 @@ theorem mem_extChartAt_tangent_target (q : TangentBundle I M) (y v : E)
   exact ⟨hy.1, ⟨hy.2, Set.mem_univ _⟩, (chartAt H q.proj).map_target hy.2⟩
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M] in
-/-- The normalized Gram–Schmidt vector of `W` against a unit `U` is a unit vector orthogonal to `U`. -/
 theorem gramSchmidt_unit (B : E →L[ℝ] E →L[ℝ] ℝ) (hsymm : ∀ a b, B a b = B b a) {U W : E}
     (hUU : B U U = 1) (hd : 0 < B W W - (B W U) ^ 2) :
     B ((Real.sqrt (B W W - (B W U) ^ 2))⁻¹ • (W - B W U • U)) U = 0 ∧
@@ -121,7 +106,6 @@ theorem gramSchmidt_unit (B : E →L[ℝ] E →L[ℝ] ℝ) (hsymm : ∀ a b, B a
 variable [T2Space M] {r : ℕ∞}
   (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
 
-/-- **Local unit normal (dimension two).** -/
 theorem exists_local_unitNormal_dim_two (hr : 1 ≤ r) (hdim : Module.finrank ℝ E = 2)
     (p : TangentBundle I M) (hdom : ∀ t, (p, t) ∈ g.geodesicFlowDomain)
     (hp : g.inner p.proj p.snd p.snd = 1) (t₀ : ℝ) :
@@ -179,7 +163,6 @@ theorem exists_local_unitNormal_dim_two (hr : 1 ≤ r) (hdim : Module.finrank �
       Y t ∈ (extChartAt I x₀).target := fun t ht => by
     rw [hYeq]
     exact (extChartAt I x₀).map_source (by rwa [extChartAt_source])
-  -- a chart vector off the velocity line
   have hU₀ : U t₀ ≠ 0 := by
     intro h0
     have h := hBUU t₀ hS₀
@@ -190,7 +173,6 @@ theorem exists_local_unitNormal_dim_two (hr : 1 ≤ r) (hdim : Module.finrank �
   have hgram := DifferentialGeometry.Analysis.bilin_gram_pos_of_linearIndependent (hBsymm t₀)
     hco₀ hW
   rw [hBUU t₀ hS₀, one_mul, hBsymm t₀ (U t₀) W] at hgram
-  -- continuity of the chart data near `t₀`
   have hψFl : ∀ t, (g.geodesicFlow p t).proj ∈ (chartAt H x₀).source →
       ContinuousAt (fun s => ψ (Fl s)) t := fun t ht =>
     (continuousAt_extChartAt' (by
@@ -202,7 +184,6 @@ theorem exists_local_unitNormal_dim_two (hr : 1 ≤ r) (hdim : Module.finrank �
   have hdc : ∀ t, (g.geodesicFlow p t).proj ∈ (chartAt H x₀).source → ContinuousAt d t :=
     fun t ht => (((hBc t ht).clm_apply continuousAt_const).clm_apply continuousAt_const).sub
       ((((hBc t ht).clm_apply continuousAt_const).clm_apply (hψFl t ht).snd).pow 2)
-  -- the interval
   have hγc : Continuous fun t => (g.geodesicFlow p t).proj :=
     (FiberBundle.continuous_proj E (TangentSpace I : M → Type _)).comp
       (continuous_iff_continuousAt.mpr hFlc)
@@ -217,7 +198,6 @@ theorem exists_local_unitNormal_dim_two (hr : 1 ≤ r) (hdim : Module.finrank �
     apply hball
     rw [Metric.mem_ball, Real.dist_eq, abs_lt]
     constructor <;> linarith [ht.1, ht.2]
-  -- the Gram–Schmidt normal, in the chart and on the manifold
   set Nc : ℝ → E := fun t => (Real.sqrt (d t))⁻¹ • (W - B t W (U t) • U t) with hNc
   set VN : ℝ → TangentBundle I M := fun t => ψ.symm (Y t, Nc t) with hVN
   have hfacts : ∀ t ∈ Ioo (t₀ - δ) (t₀ + δ),

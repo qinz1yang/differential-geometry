@@ -9,7 +9,7 @@ noncomputable section
 open Set Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.MetricCutCapEvent
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.MetricCutCapEvent
 
 universe u
 
@@ -139,7 +139,6 @@ theorem exists_survivor_partialDiffeomorph
     rw [happ x hx, hd ⟨x, hx⟩]
     exact hmetric ⟨x, hx⟩ v w
 
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.MetricCutCapEvent
+end DifferentialGeometry.RicciFlow.Surgery.Topology.MetricCutCapEvent
 
 end

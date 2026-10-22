@@ -7,7 +7,7 @@ noncomputable section
 
 open Set
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -29,4 +29,4 @@ theorem exists_forall_Icc_scalar_le_at_initial_slab_start (P₀ : OrientedThreeS
   have hlt := hstart H hH G hG y
   linarith [(abs_le.mp hclose).2]
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

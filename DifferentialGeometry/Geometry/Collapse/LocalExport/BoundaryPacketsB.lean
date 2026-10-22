@@ -1,32 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRegionalSlimValue
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsValueProducer
 
-/-!
-# The enriched boundary BASE family `LocalPacketsOnB` (lane BCG-2, review 51)
-
-Review 51 (dispositions `docs/geometrization/chapter14/out/dispositions-task51-boundary-family-
-enrichment.md`, binding): the local route is accepted — the shared regionalised packets
-`LocalPacketsOn … U₁ U₂` enriched by
-* LFR19's separate slim value tolerance `vs` at every slim centre (BCG02 value clause, R17), and
-* a SECOND, revised strong-edge family `edgeB` on its own regions `(Ue₁, Ue₂)` (boundary instance:
-  centres at `D > 20`, nonslim cover of `D ≥ 35`), whose packet domains `B(j, 1000Δρ(j))` lie in
-  `U₁`, with its coarse-border composite and the four-family cover of `Ue₂` with `edgeB`.
-This is the **enriched boundary base family**, NOT the final boundary family: the same-chart
-certificates of review 51 P0-B (`edgeDiskB`, `circle_residual`, `zero_local_comparison`, zero shell
-splitting, enlarged zero curvature, `edgeB_section`) and the request timing P0-C are added by the
-final family (lanes BCG/BZ/BE, after their kernels). The inherited `edge`, `edge_coarse`,
-`exhaustion` are retained only through `extends`; every boundary construction consumes `edgeB`
-(P0-A). No equality of the two edge smoothings or coordinates is required or claimed.
-
-* `LocalPacketsOnB` (structure);
-* `LocalPacketsOnB.ofClosedRV`: the closed specialization — every closed `LocalChartPacketsRV`
-  is an enriched base family with all four regions `univ` (`edgeB = edge`);
-* `eventually_nonempty_localPacketsOnB_closed_BCG2`: the closed producer
-  `eventually_nonempty_localChartPacketsRV` composed with the specialization — the structure is
-  inhabited on a tail of every closed standing sequence (non-vacuous use; the `PEmpty` fixture
-  pattern is a projection check only).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -34,7 +8,7 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Geometry.Curvature
@@ -48,10 +22,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-- **The enriched boundary base family** (review 51): `LocalPacketsOn … U₁ U₂` with LFR19's
-separate slim value tolerance `vs` and the revised strong-edge family `edgeB` on its own regions
-`(Ue₁, Ue₂)` (boundary instance `U₁ = {D > 10}`, `U₂ = {D ≥ 20}`, `Ue₁ = {D > 20}`,
-`Ue₂ = {D ≥ 35}`). Not the final boundary family (review 51 P0-B, P0-C are added later). -/
 structure LocalPacketsOnB (X : Type) [mX : MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompleteSpace X] [SigmaCompactSpace X]
     (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
@@ -60,17 +30,12 @@ structure LocalPacketsOnB (X : Type) [mX : MetricSpace X] [ChartedSpace E3 X]
     (σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs : ℝ) (U₁ U₂ Ue₁ Ue₂ : Set X)
     extends LocalPacketsOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
       U₁ U₂ where
-  /-- LFR19's separate value tolerance at every slim centre (BCG02 value clause; SGP03 (SB)),
-  on the physical ball `B(j, 10⁶Δρ(j))` only. -/
   slim_value : ∀ j (hj : j ∈ slim.centres), ∀ x ∈ ball j (10 ^ 6 * Δ * ρ j),
     |(slim.centre j hj).coord_BCG2 x -
       (letI := (slim.centre j hj).instZ
        @KleinerLottApprox.toFun X (WithLp 2 (ℝ × (slim.centre j hj).Z))
         (mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))) _ j _ (β 1) (slim.centre j hj).split x).fst| < vs
-  /-- The revised strong-edge family (B:8704): centres in `Ue₁`, strong cover of `Ue₁`, nonslim
-  cover of `Ue₂`; its OWN smoothing of the distance to the weak-edge set. -/
   edgeB : EdgeFamilyOn X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc Ue₁ Ue₂
-  /-- The coarse-border composite at every revised edge centre (the text of `edge_coarse`). -/
   edgeB_coarse : ∀ j (hj : j ∈ edgeB.centres),
     let c := edgeB.chart j hj
     let A : Set X := closure
@@ -93,10 +58,7 @@ structure LocalPacketsOnB (X : Type) [mX : MetricSpace X] [ChartedSpace E3 X]
       (∀ a ∈ A ∩ ball j (190 * Δ), (c.Qn a).snd ≤ τ * Δ) ∧
       (∀ t : ℝ, (|t| ≤ 100 * Δ) → ∃ a ∈ A ∩ ball j (190 * Δ),
         dist (c.Qn a) (WithLp.toLp 2 (t, (0 : ℝ))) ≤ τ * Δ))
-  /-- Every revised edge packet's domain lies in `U₁` (B:8752–8754; radius `1000Δρ(j)` ⊇ the
-  printed `100Δρ(j)`). Eligibility only: the collar cover still needs the two-stratum fact. -/
   edgeB_domain : ∀ j ∈ edgeB.centres, ball j (1000 * Δ * ρ j) ⊆ U₁
-  /-- The four-family cover of `Ue₂` with the revised edges (B:8750–8751). -/
   exhaustionB : ∀ x ∈ Ue₂, x ∈ scaledSplittingStratum.{0, 0} ρ hρ β 0 ∨
     (∃ j ∈ circle.centres, x ∈ ball j (2 * ρ j)) ∨
     (∃ j ∈ slim.centres, x ∈ ball j (2 * (Δ * ρ j))) ∨
@@ -110,9 +72,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs : ℝ}
 
-/-- **The closed specialization of the enriched base family**: every closed `LocalChartPacketsRV`
-(LFR19's slim value tolerance `vs` included) is a `LocalPacketsOnB` with all four regions `univ`;
-the revised edge family is the closed edge family, its domain clause is trivial. -/
 def LocalPacketsOnB.ofClosedRV
     (P : LocalChartPacketsRV X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs) :
@@ -128,10 +87,6 @@ def LocalPacketsOnB.ofClosedRV
 
 end Closed
 
-/-- **Non-vacuous use: the enriched base family on closed standing sequences.** The closed producer
-`eventually_nonempty_localChartPacketsRV` composed with `LocalPacketsOnB.ofClosedRV`: on one tail
-of every closed standing sequence the enriched base family with regions `univ` exists, on the
-same scale `ρ` with LC02's bounds, for every slim value tolerance `vs > 0`. -/
 theorem eventually_nonempty_localPacketsOnB_closed_BCG2 (K : ℕ) (hK : 10 ≤ K)
     (A : ℝ → ℝ → ℝ) (hA : ∀ C v, 0 < C → 0 < v → v < 4 * Real.pi / 3 → 0 < A C v) :
     ∃ a₂ : ℝ, 0 < a₂ ∧ ∀ γ : ℝ, 0 < γ → γ < 1 / 10 → ∃ β₀ : ℝ, 0 < β₀ ∧ β₀ ≤ a₂ ∧

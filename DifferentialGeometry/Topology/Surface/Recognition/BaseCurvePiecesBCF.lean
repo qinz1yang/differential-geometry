@@ -3,23 +3,6 @@ import DifferentialGeometry.Topology.Ehresmann.LocalTrivOverArcBCF
 import DifferentialGeometry.Topology.Ehresmann.LoopBundleBCF
 import DifferentialGeometry.Topology.Manifold.OneManifold.HalfChartComponentsBCF
 
-/-!
-# The circle-bundle pieces over the components of the base curve (lane S-BCF03b; BCF03 G7, P4–P7)
-
-Abstract kernel (no geometry of the chain): `S ⊆ Wt` is compact-closed, `f : Wt → H` is the circle
-map with circle charts over `Γ = f '' S`, and `S` is saturated by the whole fibres of `f`
-(`hsat`). The base curve `Γ` is a finite disjoint union of arcs `a k` and loops `l j`
-(`exists_components_of_halfCharts_BCF`); the pieces are `P k = S ∩ f⁻¹(component k)`.
-
-* `compSet_BCF`: the component sets of the arcs and loops;
-* `piece_BCF`: the piece over a component;
-* `piece_closed_BCF`, `piece_eq_source_BCF`, `piece_nonempty_BCF`, `piece_disjoint_BCF`,
-  `iUnion_piece_BCF`: closed nonempty pairwise disjoint pieces covering `S`, `P k = X ∩ f⁻¹ G k`;
-* `isPreconnected_piece_BCF`: the pieces are preconnected (annulus image / loop bundle);
-* `annulus_param_piece_BCF` (P6) and `circle_base_piece_BCF` (P7): the parametrizations demanded
-  by `EmbeddedFacePartition_BCF`, with the end circles equal to the whole end fibres.
--/
-
 set_option autoImplicit false
 
 open Set Function Topology
@@ -36,7 +19,6 @@ section Components
 
 variable {H : Type*} {n m : ℕ}
 
-/-- The base set of a component: an arc `a k '' [0, 1]` or a loop `range (l j)`. -/
 def compSet_BCF (a : Fin n → ℝ → H) (l : Fin m → Circle → H) : Fin n ⊕ Fin m → Set H
   | .inl k => a k '' Icc 0 1
   | .inr j => range (l j)
@@ -64,13 +46,11 @@ theorem isClosed_compSet_BCF {a : Fin n → ℝ → H} {l : Fin m → Circle →
 
 end Components
 
-
 section Pieces
 
 variable {Wt H : Type*} {n m : ℕ} {S X : Set Wt} {f : Wt → H} {a : Fin n → ℝ → H}
   {l : Fin m → Circle → H}
 
-/-- The piece of `S` over the component `k` of the base curve. -/
 def piece_BCF (S : Set Wt) (f : Wt → H) (a : Fin n → ℝ → H) (l : Fin m → Circle → H)
     (k : Fin n ⊕ Fin m) : Set Wt :=
   S ∩ f ⁻¹' compSet_BCF a l k
@@ -128,7 +108,6 @@ theorem piece_closed_BCF [T2Space H] (hS : IsClosed S) (hf : ContinuousOn f S)
     (k : Fin n ⊕ Fin m) : IsClosed (piece_BCF S f a l k) :=
   hf.preimage_isClosed_of_isClosed hS (isClosed_compSet_BCF ha hl k)
 
-/-- The whole fibre over a point with a circle chart is the circle slice of the chart. -/
 theorem fibre_eq_range_of_chart_BCF {B₀ : Set H} {y : H}
     (hch : ∃ (σ : E2 → H) (φ : E2 × Circle → Wt) (O : Set H) (x₀ : E2), σ x₀ = y ∧
       IsEmbedding σ ∧ IsOpen O ∧ range σ = B₀ ∩ O ∧ Continuous φ ∧ Injective φ ∧
@@ -154,14 +133,11 @@ theorem fibre_eq_range_of_chart_BCF {B₀ : Set H} {y : H}
 
 end PiecesTop
 
-
 section PiecesParam
 
 variable {Wt H : Type*} [TopologicalSpace Wt] [T2Space Wt] [TopologicalSpace H] {n m : ℕ}
   {S X : Set Wt} {f : Wt → H} {a : Fin n → ℝ → H} {l : Fin m → Circle → H} {B₀ : Set H}
 
-/-- **P6, the annulus parametrization of the piece over an arc** (the end circles are the whole
-fibres over the two ends). -/
 theorem annulus_param_piece_BCF (hSX : S ⊆ X) (hsat : ∀ p ∈ S, ∀ q ∈ X, f q = f p → q ∈ S)
     (hcov : f '' S = ⋃ k, compSet_BCF a l k) (hB : f '' S ⊆ B₀)
     (hch : ∀ y ∈ f '' S, ∃ (σ : E2 → H) (φ : E2 × Circle → Wt) (O : Set H) (x₀ : E2),
@@ -201,7 +177,6 @@ theorem annulus_param_piece_BCF (hSX : S ⊆ X) (hsat : ∀ p ∈ S, ∀ q ∈ X
   · rw [himg 1 _ rfl, he1]
 
 omit [T2Space Wt] in
-/-- **P7, the projection of the piece over a loop to the circle.** -/
 theorem circle_base_piece_BCF [T2Space H] (hSX : S ⊆ X)
     (hsat : ∀ p ∈ S, ∀ q ∈ X, f q = f p → q ∈ S) (hcov : f '' S = ⋃ k, compSet_BCF a l k)
     (hB : f '' S ⊆ B₀) (hf : ContinuousOn f X)
@@ -219,8 +194,6 @@ theorem circle_base_piece_BCF [T2Space H] (hSX : S ⊆ X)
     Homeomorph.setCongr (piece_eq_source_BCF hSX hsat hcov (.inr j))
   exact ⟨fun q => p (ψ q), hpc.comp ψ.continuous, hpo.comp ψ.isOpenMap⟩
 
-
-/-- **The pieces are preconnected** (an annulus over an arc, a circle bundle over a loop). -/
 theorem isPreconnected_piece_BCF (hSX : S ⊆ X) (hsat : ∀ p ∈ S, ∀ q ∈ X, f q = f p → q ∈ S)
     (hcov : f '' S = ⋃ k, compSet_BCF a l k) (hB : f '' S ⊆ B₀)
     (hch : ∀ y ∈ f '' S, ∃ (σ : E2 → H) (φ : E2 × Circle → Wt) (O : Set H) (x₀ : E2),

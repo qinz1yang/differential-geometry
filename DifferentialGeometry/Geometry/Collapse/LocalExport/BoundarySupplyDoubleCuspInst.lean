@@ -2,18 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySupplyProducer
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorOrientation
 import DifferentialGeometry.Geometry.Collapse.Inhabitants.DoubleCuspStandingSequenceInstApplications
 
-/-!
-# `BoundarySupply` is inhabited on an actual standing sequence (lane BAUG-A, G4)
-
-Non-vacuous use of D61-2's supply object (with D64-6's (BA) clauses): the producer
-`lc88_boundarySupply_BAUGA` applied to the
-double-cusp standing sequence `exists_doubleCusp_standing_sequence_ratio_INST` (members
-`T² × [0, 240]`, two boundary components each, no counterfactual hypothesis), with an orientation of
-`W°` from `nonempty_interiorOrientation_BDRY5`: on one tail EVERY member carries a `BoundarySupply`.
-The statement is the producer's prefix with the derivative-control function an output `A` and the
-sequence existential (the form of `lc88_boundary_packets_BFRZ_BA_doubleCusp_BIND`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -21,10 +9,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Analysis.Calculus
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Riemannian.Geodesic
@@ -41,9 +29,6 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
   connectedSpace_interior_BDRY2
 
-/-- **`BoundarySupply` on the double-cusp standing sequence** (non-vacuous use): one `A`, then the
-producer's prefix; for every `0 < δ₀ ≤ δStar` the double-cusp sequence has, on one tail, at every
-member an orientation `oM` of `W°` and a `BoundarySupply` over it. -/
 theorem lc88_boundarySupply_doubleCusp_BAUGA
     (K : ℕ) (hK : 10 ≤ K) {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν : 0 < ν)
     (hν1 : ν < 1 / 1000000) :

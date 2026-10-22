@@ -1,11 +1,6 @@
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorMetric
 import DifferentialGeometry.Geometry.Comparison.DistanceHessianLocal
 
-/-!
-Actual curve lengths agree under boundary charts and their interior inverses when the
-ambient metric is the original chart tensor. No boundaryless instance on M is required.
--/
-
 set_option autoImplicit false
 
 noncomputable section

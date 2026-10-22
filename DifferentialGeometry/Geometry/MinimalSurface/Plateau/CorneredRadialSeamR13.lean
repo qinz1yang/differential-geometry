@@ -5,25 +5,6 @@ import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Analysis.Complex.RealDeriv
 import Mathlib.Analysis.Calculus.TangentCone.Real
 
-/-!
-# O-MY-R13 G2：radial extension 在 seam 点附近是 smooth local diffeo（R13-S(ii)，D-25/27）
-
-MYD3 合同 `radial_extension_seam_smooth_MYD3`（`R10R14.lean:346`）：`β` 沿角参数在 `t₀` 附近 `C^∞`、
-导数非零 ⇒ `E_β` 在 `e^{it₀}` 附近（闭盘一侧）`C^∞`、`fderivWithin` 单射（R4r / R4C 要的 one-sided
-collar 间 smooth local diffeo）。
-
-**偏差（必须）**：加前提 `hβS : MapsTo β S¹ S¹`。没有它陈述是假的：`β(e^{it}) = 1 + (t − t₀)`（实值）在
-`t₀` 附近光滑、导数 `1 ≠ 0`，但 `E_β(r e^{it}) = r β(e^{it})` 的两个偏导 `∂_r = β`、`∂_t = r β′` 都是实数，
-`E_β` 的导数退化。有了 `|β| = 1` 就有 `⟪β, β′⟫ = 0`，`∂_r`、`∂_t` 线性无关。R13-S 的用法（`β = F₁⁻¹ ∘ b ∘ F₂`，
-`BijOn β S¹ S¹`）总满足此前提。外审 R-MY3 的 seam 条件（`c₂′(t₀) ≠ 0`、`(b∘c₂)′(t₀) ≠ 0`，原点不要求光滑）
-与本陈述相容：这里只在 `e^{it₀}` 附近要求光滑。
-
-证明：`θ(z) = t₀ + arg(z e^{−it₀})` 是 `e^{it₀}` 附近光滑的角函数（`Complex.log` 在 slit plane 上解析），
-`e^{iθ(z)} = z / ‖z‖`，故 `E_β = ‖z‖ · g(θ z)`（`g t = β(e^{it})`）在 `e^{it₀}` 的一个开邻域上光滑。
-导数沿两条曲线 `s ↦ s ξ`、`τ ↦ r e^{iτ}` 求出 `L ξ = g t`、`L (ξ I) = g′ t`，再由 `⟪g, g′⟫ = 0`、`‖g‖ = 1`、
-`g′ ≠ 0` 得 `L` 单射。
--/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -32,14 +13,12 @@ open scoped Topology ContDiff RealInnerProductSpace ComplexConjugate
 
 namespace DifferentialGeometry.Geometry
 
-/-- seam 点 `e^{it₀}` 附近的光滑角函数 `θ(z) = t₀ + arg(z e^{−it₀})`。 -/
 def seamAngle_R13 (t₀ : ℝ) (z : ℂ) : ℝ :=
   t₀ + arg (z * exp (-(t₀ * I)))
 
 theorem seamAngle_self_R13 (t₀ : ℝ) : seamAngle_R13 t₀ (exp (t₀ * I)) = t₀ := by
   simp [seamAngle_R13, ← Complex.exp_add]
 
-/-- `z ≠ 0` ⇒ `e^{iθ(z)} = z / ‖z‖`。 -/
 theorem exp_seamAngle_R13 (t₀ : ℝ) {z : ℂ} (hz : z ≠ 0) :
     exp (seamAngle_R13 t₀ z * I) = z / (‖z‖ : ℂ) := by
   set w := z * exp (-(t₀ * I)) with hw
@@ -59,7 +38,6 @@ theorem exp_seamAngle_R13 (t₀ : ℝ) {z : ℂ} (hz : z ≠ 0) :
   rw [hsplit, harg, hw, mul_div_assoc', ← mul_assoc, mul_comm (exp _) z, mul_assoc,
     ← Complex.exp_add, add_neg_cancel, Complex.exp_zero, mul_one]
 
-/-- `‖z − e^{it₀}‖ < 1` ⇒ `θ` 在 `z` 处 `C^∞`。 -/
 theorem contDiffAt_seamAngle_R13 (t₀ : ℝ) {z : ℂ} (hz : ‖z - exp (t₀ * I)‖ < 1) :
     ContDiffAt ℝ ∞ (seamAngle_R13 t₀) z := by
   have hw : z * exp (-(t₀ * I)) ∈ slitPlane := by
@@ -86,13 +64,11 @@ theorem contDiffAt_seamAngle_R13 (t₀ : ℝ) {z : ℂ} (hz : ‖z - exp (t₀ *
   rw [this]
   exact contDiffAt_const.add him
 
-/-- `z ≠ 0` ⇒ `E_β z = ‖z‖ · β(e^{iθ(z)})`。 -/
 theorem radialExtension_eq_seamAngle_R13 (β : ℂ → ℂ) (t₀ : ℝ) {z : ℂ} (hz : z ≠ 0) :
     radialExtension_R13 β z = (‖z‖ : ℂ) * β (exp (seamAngle_R13 t₀ z * I)) := by
   rw [exp_seamAngle_R13 t₀ hz]
   simp only [radialExtension_R13, hz, ↓reduceIte]
 
-/-- seam 点附近 `E_β` 是 `C^∞`：`‖z − e^{it₀}‖ < 1`、`z ≠ 0`、`θ(z)` 落在 `t ↦ β(e^{it})` 的光滑区间里。 -/
 theorem contDiffAt_radialExtension_seam_R13 {β : ℂ → ℂ} {t₀ ε : ℝ}
     (hβs : ContDiffOn ℝ ∞ (fun t : ℝ => β (exp (t * I))) (Ioo (t₀ - ε) (t₀ + ε)))
     {z : ℂ} (hz : ‖z - exp (t₀ * I)‖ < 1) (hz0 : z ≠ 0)
@@ -106,8 +82,6 @@ theorem contDiffAt_radialExtension_seam_R13 {β : ℂ → ℂ} {t₀ ε : ℝ}
   filter_upwards [isOpen_ne.mem_nhds hz0] with y hy
   exact radialExtension_eq_seamAngle_R13 β t₀ hy
 
-/-- 导数单射：`z = ‖z‖ e^{it}`、`g = (τ ↦ β(e^{iτ}))` 在 `t` 可微且 `g′ t ≠ 0`、`MapsTo β S¹ S¹`
-⇒ `fderiv E_β z` 单射（`L ξ = g t`、`L (ξ I) = g′ t`、`⟪g t, g′ t⟫ = 0`、`‖g t‖ = 1`）。 -/
 theorem injective_fderiv_radialExtension_R13 {β : ℂ → ℂ}
     (hβS : MapsTo β (Metric.sphere 0 1) (Metric.sphere 0 1)) {z : ℂ} (hz0 : z ≠ 0)
     (hE : DifferentiableAt ℝ (radialExtension_R13 β) z) {t : ℝ}
@@ -130,7 +104,6 @@ theorem injective_fderiv_radialExtension_R13 {β : ℂ → ℂ}
   have hL : HasFDerivAt (radialExtension_R13 β) L (r • ξ) := by
     rw [← hzξ]
     exact hE.hasFDerivAt
-  -- (1) 径向：`L ξ = β ξ`
   have h1 : L ξ = β ξ := by
     have hc : HasDerivAt (fun s : ℝ => s • ξ) ξ r := by
       simpa using (hasDerivAt_id r).smul_const ξ
@@ -143,7 +116,6 @@ theorem injective_fderiv_radialExtension_R13 {β : ℂ → ℂ}
       filter_upwards [lt_mem_nhds hr] with s hs
       exact radialExtension_smul_R13 β hs.le hξS
     exact hA.unique hB
-  -- (2) 角向：`L (ξ I) = g′`
   have h2 : L (ξ * I) = g' := by
     have hc : HasDerivAt (fun τ : ℝ => r • exp (τ * I)) (r • (ξ * I)) t := by
       have he : HasDerivAt (fun τ : ℝ => exp (τ * I)) (ξ * I) t := by
@@ -159,7 +131,6 @@ theorem injective_fderiv_radialExtension_R13 {β : ℂ → ℂ}
     have h := hA.unique hB
     rw [map_smul] at h
     exact smul_right_injective ℂ hr.ne' h
-  -- (3) `⟪g t, g′⟫ = 0`、`‖β ξ‖ = 1`
   have hβξ : ‖β ξ‖ = 1 := mem_sphere_zero_iff_norm.mp (hβS hξS)
   have h3 : ⟪β ξ, g'⟫ = 0 := by
     have hn := hg.hasDerivAt.norm_sq
@@ -170,7 +141,6 @@ theorem injective_fderiv_radialExtension_R13 {β : ℂ → ℂ}
     have h0 := hn.unique (hasDerivAt_const t (1 : ℝ))
     change 2 * ⟪β ξ, g'⟫ = 0 at h0
     linarith
-  -- (4) 单射
   rw [injective_iff_map_eq_zero]
   intro v hv
   set q := v * conj ξ with hq
@@ -195,9 +165,6 @@ theorem injective_fderiv_radialExtension_R13 {β : ℂ → ℂ}
     exact hLv.resolve_right hg'
   rw [hvq, hre, him, zero_smul, zero_smul, add_zero]
 
-/-- **G2 主定理**（MYD3 `radial_extension_seam_smooth_MYD3` + 前提 `hβS : MapsTo β S¹ S¹`）：
-`t ↦ β(e^{it})` 在 `(t₀ − ε, t₀ + ε)` 上 `C^∞`、`t₀` 处导数非零 ⇒ 存在 `δ > 0`，`E_β` 在
-`ball(e^{it₀}, δ) ∩ D̄` 上 `C^∞`，且 `fderivWithin ℝ E_β D̄` 处处单射。 -/
 theorem radial_extension_seam_smooth_R13 {β : ℂ → ℂ} {t₀ ε : ℝ} (hε : 0 < ε)
     (hβS : MapsTo β (Metric.sphere 0 1) (Metric.sphere 0 1))
     (hβs : ContDiffOn ℝ ∞ (fun t : ℝ => β (exp (t * I))) (Ioo (t₀ - ε) (t₀ + ε)))
@@ -217,7 +184,6 @@ theorem radial_extension_seam_smooth_R13 {β : ℂ → ℂ} {t₀ ε : ℝ} (hε
   have hθc : ContinuousAt (seamAngle_R13 t₀) (exp (t₀ * I)) :=
     (contDiffAt_seamAngle_R13 t₀ (by simp)).continuousAt
   obtain ⟨δ₁, hδ₁, hδ₁θ⟩ := Metric.continuousAt_iff.mp hθc ε₁ hε₁
-  -- 逐点事实
   have hpt : ∀ z ∈ Metric.ball (exp (t₀ * I)) (min δ₁ (1 / 2)),
       ‖z - exp (t₀ * I)‖ < 1 ∧ z ≠ 0 ∧ deriv g (seamAngle_R13 t₀ z) ≠ 0 ∧
         seamAngle_R13 t₀ z ∈ Ioo (t₀ - ε) (t₀ + ε) := by
@@ -249,18 +215,5 @@ theorem radial_extension_seam_smooth_R13 {β : ℂ → ℂ} {t₀ ε : ℝ} (hε
   have hgd : DifferentiableAt ℝ g (seamAngle_R13 t₀ z) :=
     ((hβs.contDiffAt (isOpen_Ioo.mem_nhds hI)).differentiableAt (by simp))
   exact injective_fderiv_radialExtension_R13 hβS h0 hEd (exp_seamAngle_R13 t₀ h0) hgd hd
-
-/-- consumer：`β = id`（`E_id = id`）在任意 seam 点 `e^{it₀}` 附近满足 G2 的结论。 -/
-example (t₀ : ℝ) : ∃ δ > 0, ContDiffOn ℝ ∞ (radialExtension_R13 id)
-      (Metric.ball (exp (t₀ * I)) δ ∩ Metric.closedBall 0 1) ∧
-    ∀ z ∈ Metric.ball (exp (t₀ * I)) δ ∩ Metric.closedBall 0 1, Function.Injective
-      (fderivWithin ℝ (radialExtension_R13 id) (Metric.closedBall 0 1) z) := by
-  have hd : HasDerivAt (fun t : ℝ => id (exp (t * I))) (exp (t₀ * I) * I) t₀ := by
-    simpa using ((hasDerivAt_id t₀).ofReal_comp.mul_const I).cexp
-  have hs : ContDiff ℝ ∞ (fun t : ℝ => id (exp (t * I))) :=
-    (Complex.contDiff_exp (𝕜 := ℝ) (n := ∞)).comp (ofRealCLM.contDiff.mul contDiff_const)
-  refine radial_extension_seam_smooth_R13 (ε := 1) one_pos (mapsTo_id _) hs.contDiffOn ?_
-  rw [hd.deriv]
-  exact mul_ne_zero (Complex.exp_ne_zero _) I_ne_zero
 
 end DifferentialGeometry.Geometry

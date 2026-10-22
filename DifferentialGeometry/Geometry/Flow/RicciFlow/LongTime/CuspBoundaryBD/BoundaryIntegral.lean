@@ -2,32 +2,16 @@ import DifferentialGeometry.Geometry.Curvature.DiskTraceDensity
 import DifferentialGeometry.Geometry.Metric.CurveUnitReparametrization
 import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
 
-/-!
-# IMS04 / G5a（S-A10-BOUNDARY, suffix `_BD`）：`diskMapTraceBoundaryDensity` 的积分 ≤ sup|κ| · 弧长
-
-IMS09 Gauss–Bonnet 的边界项是
-`∫_{-π}^{π} diskMapTraceBoundaryDensity g U γ φ θ dθ`，被积函数 = `⟨κ_γ(φθ), ν(z)⟩ · |∂_θ(U∘c)|`
-（`ν` 单位 inward conormal，`|∂_θ(U∘c)| = riemannianCurveSpeed g (γ∘φ) θ`）。
-
-* `abs_diskMapTraceBoundaryDensity_le_BD`：逐点 `|density θ| ≤ K · (φ'(θ) · |γ'(φ θ)|_g)`，
-  只要 `|κ_γ(φ θ)|_g ≤ K`（Cauchy–Schwarz + `ν` 单位 + `riemannianCurveSpeed_reparam`）；
-* `abs_integral_diskMapTraceBoundaryDensity_le_BD`：`|∫ density| ≤ K · ∫_0^1 |γ'|_g`
-  （换元 `integral_comp_mul_deriv` + `φ(π) = φ(-π) + 1`（degree-one）+ `γ` 周期 1）。
-
-`φ` monotone、`φ(π) = φ(-π) + 1` 是 weak-Jordan 迹（`IsWeaklyMonotoneOnce`）的性质，不是新几何假设。
--/
-
 set_option autoImplicit false
 noncomputable section
 open Set Function Bundle Manifold DifferentialGeometry MeasureTheory
 open scoped Topology ContDiff Bundle Manifold Real
-namespace GC.LongTime
+namespace DifferentialGeometry.RicciFlow.LongTime
 open DifferentialGeometry.Geometry
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-/-- 逐点：`|density θ| ≤ K · (|φ'(θ)| · speed_γ(φ θ))`。 -/
 theorem abs_diskMapTraceBoundaryDensity_le_BD (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {U : ℂ → M} {γ : ℝ → M} {φ : ℝ → ℝ} {θ : ℝ}
     (hU : MDifferentiableAt 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U (circleMap 0 1 θ))
@@ -66,8 +50,6 @@ theorem abs_diskMapTraceBoundaryDensity_le_BD (g : SmoothRiemannianMetric 𝓘(�
     rw [abs_mul, ← hspeed, abs_of_nonneg (Real.sqrt_nonneg _)]
     exact mul_le_mul_of_nonneg_right hcs (Real.sqrt_nonneg _)
 
-/-- **G5a 主定理**：`|∫_{-π}^{π} diskMapTraceBoundaryDensity| ≤ K · ∫_0^1 |γ'|_g`，
-`K ≥ sup |κ_γ|_g`；`φ` 光滑 monotone，`φ π = φ (-π) + 1`，`γ` 周期 1，`U ∘ c = γ ∘ φ`。 -/
 theorem abs_integral_diskMapTraceBoundaryDensity_le_BD (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {U : ℂ → M} {s : Set ℂ} (hs : IsOpen s) (hU : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ U s)
     (hDs : Metric.closedBall (0 : ℂ) 1 ⊆ s)
@@ -129,4 +111,4 @@ theorem abs_integral_diskMapTraceBoundaryDensity_le_BD (g : SmoothRiemannianMetr
           (hbound.intervalIntegrable _ _) (fun θ _ => hpt θ)
     _ = K * ∫ x in (0 : ℝ)..1, riemannianCurveSpeed g γ x := by rw [hsub, hcirc]
 
-end GC.LongTime
+end DifferentialGeometry.RicciFlow.LongTime

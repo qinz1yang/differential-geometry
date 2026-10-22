@@ -1,16 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.CrossingWindowAnchorBound_P6L
 
-/-!
-# survivor-block 两引理的 **block 形**（O-CH11-P6ANCH2 G2，后缀 `_P6L2`）
-
-`CrossingWindowAnchorBound_P6L` 的
-`exists_eventually_neckAlternatives_or_isCompact_of_survivor_blocks_P6L`
-（`hwit`）与 `eventually_abs_derivWithin_scalar_le_of_survivor_blocks_P6L`（`hstage`）的证明体只在
-block `(Dw, Tw) = (k + 3, τ k)` 取 trace-local 前提。这里把 `∀ Dw Tw` 前提换成 block 形
-`∀ k, ∀ᶠ n, …(k + 3, τ k)…`，证明体逐字（删去只服务于该处的 `hk3` / `hτ`）。用途：条件形 driver
-（`CrossingDepthExtension2_P6L2`）只在已控深度 `τ k < Tstar` 上提供 witness / 导数（深度自举）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -19,7 +8,7 @@ open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric
 open scoped Manifold NNReal Topology ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open private ObservedHistory.scaleMetric_restrictOpen
   ObservedHistory.isCompact_riemannianClosedBallOf_restrictOpen
@@ -28,7 +17,6 @@ open private ObservedHistory.scaleMetric_restrictOpen
 
 universe u
 
-/-- 照抄 `CrossingWindowAnchorBound_P6L` 的 private `closedBall_one_subset_of_ball_eq_window_P6L`。 -/
 private theorem closedBall_one_subset_of_ball_eq_window_P6L2 {M : Type*} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
     (g : SmoothRiemannianMetric ThreeModel M) (b : M) (W : TopologicalSpace.Opens M) (k : ℕ)
@@ -48,13 +36,10 @@ private theorem closedBall_one_subset_of_ball_eq_window_P6L2 {M : Type*} [Topolo
     _ < ENNReal.ofReal ((k + 3 : ℕ) : ℝ) :=
         (ENNReal.ofReal_lt_ofReal_iff (by positivity)).mpr (by push_cast; linarith)
 
-
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 namespace ObservedHistory
 
-/-- `exists_eventually_neckAlternatives_or_isCompact_of_survivor_blocks_P6L` 的 **block 形**（`_P6L2`）：
-`hwit` 只在 block `(k + 3, τ k)` 取值（证明体本来只用这一处），其余逐字。 -/
 theorem exists_eventually_neckAlternatives_or_isCompact_of_survivor_blocks_P6L2 :
     ∃ D : ℝ, 0 < D ∧ ∀ {Hs : ℕ → ObservedHistory.{u}} {ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon}
       {ys : ∀ n, ((Hs n).stageAt (ts n)).Carrier} {R : ℕ → ℝ} {hR : ∀ n, 0 < R n} {τ c : ℕ → ℝ}
@@ -149,7 +134,6 @@ theorem exists_eventually_neckAlternatives_or_isCompact_of_survivor_blocks_P6L2 
       Real.sqrt (max (2 * |C1|) C2)) < Real.sqrt (metricScalarAt (h k n s) z) := by
     refine lt_of_le_of_lt ?_ ((Real.lt_sqrt hxnn).mpr (hqWsq.trans_lt hqz))
     gcongr
-  -- 局部化：survivor 点形 witness 由 trace-local `hwit` 经 survivor maps 的 backward trace 给出
   have hwitS : ∀ v : Icc (0 : ℝ) (Hs n).horizon, (v : ℝ) < ts n →
       (Hs n).time ((Hs n).activeStage v) < v →
       ∀ (hav : a ≤ v) (hvt : v ≤ ts n) (z' : W k n),
@@ -194,8 +178,6 @@ variable {Hs : ℕ → ObservedHistory.{u}} {ts : ∀ n, Icc (0 : ℝ) (Hs n).ho
   {W : ∀ (_ : ℕ) (n : ℕ), TopologicalSpace.Opens ((Hs n).stageAt (ts n)).Carrier}
   {h : ∀ k n, ℝ → SmoothRiemannianMetric ThreeModel (W k n)}
 
-/-- `eventually_abs_derivWithin_scalar_le_of_survivor_blocks_P6L` 的 **block 形**（`_P6L2`）：
-`hstage` 只在 block `(k + 3, τ k)` 取值（证明体本来只用这一处；`hτ` 随之不再需要）。 -/
 theorem eventually_abs_derivWithin_scalar_le_of_survivor_blocks_P6L2
     (hWset : ∀ k : ℕ, ∀ᶠ n in atTop, (W k n : Set ((Hs n).stageAt (ts n)).Carrier) =
       riemannianBallOf (scaleMetric (R n) (hR n)
@@ -250,7 +232,6 @@ theorem eventually_abs_derivWithin_scalar_le_of_survivor_blocks_P6L2
     hCt (hqD n) a ha fs hfs hp ?_ ⟨hs.1, hs.2.le⟩ hst
     (fun hv => lt_of_le_of_ne (ObservedHistory.activeStage_time_le _ _)
       fun heq => hne _ heq.symm) z hz
-  -- 局部化：survivor 点形导数界由 trace-local `hstage` 经 survivor maps 的 backward trace 给出
   intro v hvlt hreg hav hvt z' hq'
   obtain ⟨tr, htr⟩ := exists_backwardPointTrace_of_survivor_maps_P6L (Hs n) (ts n) a hat fs
     hcross hlast v hav hvt z'
@@ -266,4 +247,4 @@ theorem eventually_abs_derivWithin_scalar_le_of_survivor_blocks_P6L2
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

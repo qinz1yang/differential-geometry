@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.PartialEval
 import DifferentialGeometry.Geometry.Connection.Realization.SmoothSections
 import DifferentialGeometry.Geometry.Connection.ChartFrame.RicciIdentitySmoothFrame
 import DifferentialGeometry.Geometry.Curvature.Bochner.OrthonormalFrameTrace
+
 open DifferentialGeometry.Geometry.Connection.Realization DifferentialGeometry.Tensor.Multilinear
 open DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev.SmoothCcTensorHs
 open DifferentialGeometry.Geometry.Curvature
@@ -10,10 +11,8 @@ open DifferentialGeometry.Geometry.Operator
 
 noncomputable section
 
-
 open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff BigOperators
-
 
 namespace DifferentialGeometry
 namespace Geometry
@@ -476,7 +475,6 @@ private lemma tensorRank2Section_sum_apply {ι : Type*} [Fintype ι]
     map_sum (ContMDiffSection.coeAddHom I (Tensor0SModel 2 ℝ E) ∞
       (fun z : M => Tensor0SSpace 2 I z)) S Finset.univ
   simpa only [Finset.sum_apply] using congrFun h x
-
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] [CompleteSpace E] in

@@ -2,20 +2,11 @@ import Mathlib.GroupTheory.Schreier
 import Mathlib.GroupTheory.Abelianization.Defs
 import Mathlib.GroupTheory.QuotientGroup.Finite
 
-/-!
-# A finite central quotient and finite abelianization force finiteness
-
-Commutators depend only on the cosets modulo the centre. A finite central quotient therefore
-has finitely many commutators; Schur's theorem makes the derived subgroup finite. Finiteness
-of the abelianization then gives finiteness of the original group. This separates the group
-argument from the actual carrier and Euler identifications still needed for a closed block.
--/
-
 set_option autoImplicit false
 noncomputable section
 open scoped commutatorElement
 universe u
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 variable {G : Type u} [Group G]
 
@@ -72,4 +63,4 @@ theorem finite_of_finite_fibreQuotient_abelianization (z : G)
   apply finite_of_finite_centralQuotient_abelianization (Subgroup.zpowers z)
   exact Subgroup.zpowers_le.mpr (Subgroup.mem_center_iff.mpr hz)
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

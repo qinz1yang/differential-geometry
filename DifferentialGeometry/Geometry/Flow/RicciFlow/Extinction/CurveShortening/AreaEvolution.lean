@@ -7,7 +7,7 @@ open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 open Surgery.Topology
 
@@ -23,7 +23,6 @@ variable [SigmaCompactSpace M]
 variable {D : RealTimeInterval} {a b : ℝ}
 
 include hBoundary hT2 hCompact hNonempty
-
 
 omit hNonempty [SigmaCompactSpace M] in
 theorem rfs_csf_generic_curves (B : RicciBackground (I := I) (M := M) D a b)
@@ -56,6 +55,4 @@ theorem rfs_csf_generic_curves (B : RicciBackground (I := I) (M := M) D a b)
   exact exists_generic_loopFamily_approximation_sequence hdim e B.family.metric
     B.smooth B.lt B.regular γ hγ hi
 
-
-
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening

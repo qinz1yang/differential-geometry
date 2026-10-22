@@ -1,13 +1,6 @@
 import DifferentialGeometry.Geometry.Exponential.Flat.InvolutionAxis
 import DifferentialGeometry.Geometry.Exponential.Flat.EuclideanAxis
 
-/-!
-An actual free positive affine three-dimensional group with involutive linear parts has
-an invariant unoriented axis. The linear image commutes, a nontranslation motion supplies
-its nonzero screw displacement, and half-turn fixed-space uniqueness produces the signs.
-No invariant direction, rational axis, or classification output is assumed.
--/
-
 set_option autoImplicit false
 
 noncomputable section

@@ -1,27 +1,20 @@
 import DifferentialGeometry.Geometry.Thurston.SphericalSpaceFormReduction_X127S
 import DifferentialGeometry.Geometry.Thurston.CyclicSphericalRaw
 
-/-!
-Consumer of the X127-S reduction: the hypotheses of the reduction are satisfied by the actual
-closed spherical-model carriers `S³/Γ` (actual spherical structure `sphericalGroupLiftStructure`),
-and for the conjugate prism groups the whole chain reduction followed by the known Raw families
-produces a raw graph presentation of the carrier.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
-open GC.Geometry GC.Geometry.SphericalSpaceFormReductionX127S
-open GC.Geometry.QuaternionPrismX127R3
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.SphericalSpaceFormReductionX127S
+open DifferentialGeometry.Geometry.QuaternionPrismX127R3
 open scoped Manifold ContDiff
 
 attribute [local instance] uliftChartedSpace isManifold_ulift
 
 universe u
 
-namespace GC.Geometry.SphericalSpaceFormReductionConsumerX127S
+namespace DifferentialGeometry.Geometry.SphericalSpaceFormReductionConsumerX127S
 
 theorem reduction_on_spaceForm_carrier_X127S (H : SphericalSpaceFormGroup) :
     ∃ H' : SphericalSpaceFormGroup,
@@ -50,4 +43,4 @@ theorem cyclicCarrier_raw_via_reduction_X127S (H : SphericalSpaceFormGroup)
     (NoCuts.carrier H.manifold.ulift.{0, u}) H (Or.inl hcyc)
     (uliftDiffeomorph.{0, u} (𝓡 3) H.manifold.Carrier).symm
 
-end GC.Geometry.SphericalSpaceFormReductionConsumerX127S
+end DifferentialGeometry.Geometry.SphericalSpaceFormReductionConsumerX127S

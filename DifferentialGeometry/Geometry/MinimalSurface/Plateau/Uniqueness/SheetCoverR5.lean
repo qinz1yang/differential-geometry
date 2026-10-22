@@ -2,18 +2,6 @@ import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Uniqueness.SheetPart
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Uniqueness.NormalizedUniquenessR5
 import Mathlib.Analysis.Complex.RemovableSingularity
 
-/-!
-# O-MY-R5：R5-B(i) 的覆盖与可去性零件
-
-* `image_mem_nhds_of_contDiffAt_R5`：`C^∞` 且导数单射 ⇒ 开映射（局部）。
-* `punctured_subset_morrey_regular_R5`：branch points 孤立（每点有去心球含于正则点集）。
-* `exists_differentiableOn_extension_R5`：开盘中去掉孤立点的有界全纯函数可去（D-3 的 single-valued
-  removability：此时函数已单值）。
-* `partner_of_tendsto_R5`：沿给定序列的 germ 闭性（`image_germs_eq_of_regular_interior_limit`）。
-* `sheetPartner_image_cover_R5`：`φ(Ω_in) ⊇ D_r \ C`，`C := closedBall 0 1 ∩ V⁻¹(U(B))` 可数——
-  properness（`u(∂D) ⊆ Γ`、`q⁻¹(Γ) ⊆ rS¹` ⇒ 极限不落在 `∂D`）+ 闭性 + 连通性。
--/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -23,7 +11,6 @@ open scoped Topology ContDiff Manifold NNReal ENNReal
 
 namespace DifferentialGeometry.Geometry
 
-/-- `C^∞` 且导数单射 ⇒ 邻域的像是邻域。 -/
 theorem image_mem_nhds_of_contDiffAt_R5 {Φ : ℂ → ℂ} {z : ℂ} (hΦ : ContDiffAt ℝ ∞ Φ z)
     (hinj : Injective (fderiv ℝ Φ z)) {N : Set ℂ} (hN : N ∈ 𝓝 z) : Φ '' N ∈ 𝓝 (Φ z) := by
   have hbij : Bijective (fderiv ℝ Φ z) :=
@@ -37,7 +24,6 @@ theorem image_mem_nhds_of_contDiffAt_R5 {Φ : ℂ → ℂ} {z : ℂ} (hΦ : Cont
   rw [← hstrict.map_nhds_eq_of_equiv]
   exact image_mem_map hN
 
-/-- 开盘中去掉一个"每点有去心球含于 `R`"的集合后的有界全纯函数可延拓为全纯函数。 -/
 theorem exists_differentiableOn_extension_R5 {f : ℂ → ℂ} {R : Set ℂ} (hRo : IsOpen R)
     (hdisc : ∀ b ∈ ball (0 : ℂ) 1, ∃ ε > 0, ball b ε ⊆ ball (0 : ℂ) 1 ∧
       ∀ z ∈ ball b ε, z ≠ b → z ∈ R)
@@ -74,7 +60,6 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]
   [IsManifold 𝓘(ℝ, E) ∞ M]
 
-/-- branch points 孤立：每个 `b ∈ D°` 有含于 `D°` 的球，去掉 `b` 后全是正则点。 -/
 theorem punctured_subset_morrey_regular_R5 [T2Space M] {g : SmoothRiemannianMetric 𝓘(ℝ, E) M}
     {Γ : freeLoop M} {u : C(closedDisk, M)} (hu : IsMorreyDisk g Γ u)
     (hΓ : IsSmoothEmbeddedLoop (E := E) Γ) {b : ℂ} (hb : b ∈ ball (0 : ℂ) 1) :
@@ -100,7 +85,6 @@ theorem punctured_subset_morrey_regular_R5 [T2Space M] {g : SmoothRiemannianMetr
   by_contra hni
   exact (hεsub hz).1 ⟨⟨ball_subset_closedBall hzρ, hni⟩, hzb⟩
 
-/-- 沿给定序列的 germ 闭性：`x n → z`（`z` 正则）、`W n → w ∈ D°`、每项 germ 相等 ⇒ 极限处值与 germ 相等。 -/
 theorem partner_of_tendsto_R5 [T2Space M] {g : SmoothRiemannianMetric 𝓘(ℝ, E) M}
     {Γ γ : freeLoop M} {u q : C(closedDisk, M)} (hu : IsMorreyDisk g Γ u)
     (hq : IsMorreyDisk g γ q) (hd3 : Module.finrank ℝ E = 3)
@@ -121,7 +105,6 @@ theorem partner_of_tendsto_R5 [T2Space M] {g : SmoothRiemannianMetric 𝓘(ℝ, 
   exact ⟨hv, IsMorreyDisk.image_germs_eq_of_regular_interior_limit hu hq hd3 hzB hwB hv hzi
     (hVrank w hwB) hx hW (Filter.Eventually.of_forall hgerm)⟩
 
-/-- `u` 的边界点落在 trace loop 的像里。 -/
 theorem diskExtension_mem_range_of_norm_eq_one_R5 {g : SmoothRiemannianMetric 𝓘(ℝ, E) M}
     {Γ : freeLoop M} {u : C(closedDisk, M)} (hu : IsMorreyDisk g Γ u) {z : ℂ} (hz : ‖z‖ = 1) :
     diskExtension u z ∈ range Γ := by
@@ -137,7 +120,6 @@ theorem diskExtension_mem_range_of_norm_eq_one_R5 {g : SmoothRiemannianMetric �
   rw [h1]
   exact h2.symm
 
-/-- **覆盖**：`φ(Ω_in) ⊇ D_r \ C`，`C := closedBall 0 1 ∩ V⁻¹(U(B))`（可数，作为假设给出）。 -/
 theorem sheetPartner_image_cover_R5 [T2Space M] {g : SmoothRiemannianMetric 𝓘(ℝ, E) M}
     {Γ γ : freeLoop M} {u q : C(closedDisk, M)} (hu : IsMorreyDisk g Γ u)
     (hq : IsMorreyDisk g γ q) (hd3 : Module.finrank ℝ E = 3)
@@ -171,7 +153,6 @@ theorem sheetPartner_image_cover_R5 [T2Space M] {g : SmoothRiemannianMetric 𝓘
       (ball (0 : ℂ) 1 \ R)) with hC
   set φ := sheetPartner_R5 u q with hφ
   have hr1' : r ≤ 1 := hr1.le
-  -- `Ω` 上的性质
   have hprops := fun z (hz : z ∈ Ω) =>
     sheetInside_props_R5 hu hq hVrank hcoin hr1' hRo hz
   have hφΩ : ∀ z ∈ Ω, ‖φ z‖ < r ∧ diskExtension u z = diskExtension q (φ z) ∧
@@ -182,7 +163,6 @@ theorem sheetPartner_image_cover_R5 [T2Space M] {g : SmoothRiemannianMetric 𝓘
     have hpW : φ z = W := sheetPartner_eq_R5 hcoin hWB hval hgerm
     rw [hpW]
     exact ⟨hWr, hval, hgerm⟩
-  -- `S := φ '' Ω` 开
   have hSo : IsOpen (φ '' Ω) := by
     rw [isOpen_iff_mem_nhds]
     rintro _ ⟨z, hz, rfl⟩
@@ -200,7 +180,6 @@ theorem sheetPartner_image_cover_R5 [T2Space M] {g : SmoothRiemannianMetric 𝓘
   have hSr : φ '' Ω ⊆ ball (0 : ℂ) r := by
     rintro _ ⟨z, hz, rfl⟩
     exact mem_ball_zero_iff.mpr (hφΩ z hz).1
-  -- 连通性
   have hYc : IsPreconnected (ball (0 : ℂ) r \ C) := isPreconnected_ball_diff_countable_R5 hCc
   have hYS : ((ball (0 : ℂ) r \ C) ∩ φ '' Ω).Nonempty := by
     obtain ⟨z, hz⟩ := hne
@@ -227,7 +206,7 @@ theorem sheetPartner_image_cover_R5 [T2Space M] {g : SmoothRiemannianMetric 𝓘
       ((hVc.tendsto w).comp hylim')
   have hwK : w ∈ closedBall (0 : ℂ) 1 := ball_subset_closedBall hwB
   rcases eq_or_lt_of_le (mem_closedBall_zero_iff.mp hzK) with hz1 | hz1
-  · -- 极限落在 `∂D`：`V w ∈ Γ` ⇒ `‖w‖ = r`，矛盾
+  ·
     exfalso
     have hmem := diskExtension_mem_range_of_norm_eq_one_R5 hu hz1
     rw [hval] at hmem

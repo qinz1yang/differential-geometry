@@ -1,14 +1,5 @@
 import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Homogeneity
 
-/-!
-# Small lemmas on the finite-order geodesic flow and normal charts
-
-Domain shift of the flow (`mem_geodesicFlowDomain_geodesicFlow_iff`), quadratic homogeneity of a
-metric (`inner_smul_self_smul`), existence of unit vectors (`exists_inner_self_eq_one`), and
-injectivity of `τ ↦ exp_x (τ v)` on unit vectors inside a normal chart (`eq_of_expMap_smul_eq`).
-Used by CM2 (segments are geodesics, Hopf–Rinow). Lane CM-H, 2026-10-04.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -26,7 +17,6 @@ variable {r : ℕ∞}
   (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
 
 variable [T2Space M] {g} in
-/-- Restarting the flow at time `t` translates its domain by `-t`. -/
 theorem mem_geodesicFlowDomain_geodesicFlow_iff (hr : 1 ≤ r) {p : TangentBundle I M}
     {t s : ℝ} (ht : (p, t) ∈ g.geodesicFlowDomain) :
     (g.geodesicFlow p t, s) ∈ g.geodesicFlowDomain ↔ (p, t + s) ∈ g.geodesicFlowDomain :=
@@ -34,7 +24,6 @@ theorem mem_geodesicFlowDomain_geodesicFlow_iff (hr : 1 ≤ r) {p : TangentBundl
     (g.contMDiff_geodesicSpray.of_le (by exact_mod_cast hr)) ht
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] in
-/-- Quadratic homogeneity of the metric. -/
 theorem inner_smul_self_smul (x : M) (a : ℝ) (v : TangentSpace I x) :
     g.inner x (a • v) (a • v) = a ^ 2 * g.inner x v v := by
   rw [ContinuousLinearMap.map_smul, ContinuousLinearMap.map_smul]
@@ -42,7 +31,6 @@ theorem inner_smul_self_smul (x : M) (a : ℝ) (v : TangentSpace I x) :
   ring
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] in
-/-- A unit vector for `g` exists in every tangent space. -/
 theorem exists_inner_self_eq_one [NeZero (Module.finrank ℝ E)] (x : M) :
     ∃ u : E, g.inner x u u = 1 := by
   have : Nontrivial E :=
@@ -54,7 +42,6 @@ theorem exists_inner_self_eq_one [NeZero (Module.finrank ℝ E)] (x : M) :
   rw [inv_pow, Real.sq_sqrt hpos.le, inv_mul_cancel₀ hpos.ne']
 
 omit [I.Boundaryless] in
-/-- Injectivity of the radial exponential map inside a normal chart. -/
 theorem eq_of_expMap_smul_eq {x : M} {ρ : ℝ} (e : OpenPartialHomeomorph E M)
     (hsrc : e.source = {v : E | g.inner x v v < ρ ^ 2})
     (hexp : ∀ v ∈ e.source, (⟨x, v⟩ : TangentBundle I M) ∈ g.expDomain ∧

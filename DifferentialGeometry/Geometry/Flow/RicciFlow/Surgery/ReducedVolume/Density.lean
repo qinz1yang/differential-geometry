@@ -10,10 +10,10 @@ noncomputable section
 
 open Set MeasureTheory
 open DifferentialGeometry.Integral.Measure DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 variable (H : ObservedHistory.{u})
@@ -160,9 +160,9 @@ theorem exists_open_pos_regularizedC1Density_mass_of_survivor_seed
       hlower hcarrier hmetric (α z) (hα z hz)
     simpa only [hstart z hz, hend z hz] using hmem
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 variable (H : ObservedHistory.{u})
@@ -221,9 +221,9 @@ theorem lintegral_regularizedC1Density_pos_of_backwardSurvivor
       (3 / 2 : ℝ) * Real.log (4 * Real.pi)))⟩
   exact (hpos.trans_le hmass).trans_le (MeasureTheory.setLIntegral_le_lintegral _ _)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 universe u
 variable (H : ObservedHistory.{u})
 
@@ -314,7 +314,7 @@ theorem lintegral_regularizedC1Density_lt_top_of_scalar_lower
     (H.regularizedC1Density_le_exp_of_scalar_lower first last hle T B hv hscalar p)
   exact hbound.trans_lt (by simp only [lintegral_const]; finiteness)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 end
 
@@ -323,7 +323,7 @@ noncomputable section
 open Set Filter MeasureTheory
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff ENNReal Topology
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 universe u
 variable (H : ObservedHistory.{u})
 
@@ -464,6 +464,6 @@ theorem measurable_regularizedDensity
   rw [heq]
   exact hf.comp hmeas
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 end

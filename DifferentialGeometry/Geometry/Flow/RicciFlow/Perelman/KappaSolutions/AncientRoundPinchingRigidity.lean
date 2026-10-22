@@ -1,10 +1,9 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.RoundBackwardSpaceForm
 
-
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Filter Set
 open DifferentialGeometry.Geometry
@@ -30,7 +29,6 @@ local instance pinchingRigiditySmooth : IsManifold I ∞ F.M := F.smooth
 local instance pinchingRigidityC1 : IsManifold I 1 F.M := IsManifold.of_le (n := ∞) (by decide)
 local instance pinchingRigidityT2 : T2Space F.M := F.t2
 local instance pinchingRigiditySigma : SigmaCompactSpace F.M := F.sigmaCompact
-
 
 theorem ancient_sphericalSpaceFormFlow_of_backward_pinching
     (hdim : Module.finrank ℝ E = 3) (hconn : ConnectedSpace F.M)
@@ -92,4 +90,4 @@ theorem ancient_sphericalSpaceFormFlow_of_backward_pinching
   simp only [div_mul_eq_div_div]
   ring
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

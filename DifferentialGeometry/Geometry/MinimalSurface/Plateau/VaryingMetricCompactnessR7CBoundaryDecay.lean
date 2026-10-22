@@ -3,17 +3,6 @@ import DifferentialGeometry.Geometry.MinimalSurface.Plateau.VaryingMetricCompact
 import DifferentialGeometry.Analysis.Complex.BoundaryLens.Rotation
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 
-/-!
-# R7C L5（三）：边界一致 Morrey decay（无边界 energy concentration）
-
-对 `(N, g)`（R7C 中取 completion buffer `(W, Ĝ)`）里 smooth embedded `γ`、对一切中心局部 `Λ`-quasi-minimal、
-能量 `≤ E₀`、trace 由连续单调 lift `ψ` 给出且 lift 有一致增量模 `ψ b − ψ a ≤ 2/3`（`0 ≤ b − a ≤ η`）的
-Lipschitz 盘 `u`：存在只依赖 `(g, γ, Λ, E₀, η)` 的 `N, θ < 1, ε₀, s₀`，使对每个边界点 `c` 与每个 `k`，
-`E(u, B̄_{s₀/2^{N+k}}(c) ∩ D) ≤ θ^k ε₀`。证明：旋转到 `−1`（`rotated_local_quasi_min_R7C`），
-lens hole-filling（`boundary_lens_hole_filling_qm_R7C`，lift 增量条件由增量模 + `1 − 2 arccos(ρ/2)/π ≤ ρ/2`
-给出），再用二进 small-drop 迭代（`dyadic_decay_of_hole_filling_R7C`）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -24,7 +13,6 @@ open scoped Topology ContDiff Manifold ENNReal NNReal
 
 namespace DifferentialGeometry.Geometry
 
-/-- lens 参数弧长估计（R7C）：`1 − 2 arccos(ρ/2)/π ≤ ρ/2`（`0 ≤ ρ ≤ 2`，Jordan 不等式）。 -/
 theorem one_sub_two_arccos_div_pi_le_R7C {ρ : ℝ} (hρ0 : 0 ≤ ρ) (hρ2 : ρ ≤ 2) :
     1 - 2 * (Real.arccos (ρ / 2) / Real.pi) ≤ ρ / 2 := by
   have hx0 : 0 ≤ ρ / 2 := by positivity
@@ -47,7 +35,6 @@ variable {E N : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace N] [ChartedSpace E N]
   [IsManifold 𝓘(ℝ, E) ∞ N] [T3Space N]
 
-/-- **L5 边界一致 dyadic decay**（R7C）：见文件头。 -/
 theorem boundary_dyadic_decay_R7C (g : SmoothRiemannianMetric 𝓘(ℝ, E) N) (γ : freeLoop N)
     (hγ : IsSmoothEmbeddedLoop (E := E) γ) {Λ E₀ η : ℝ} (hΛ : 0 ≤ Λ) (hE₀ : 0 ≤ E₀)
     (hη : 0 < η) :
@@ -79,7 +66,6 @@ theorem boundary_dyadic_decay_R7C (g : SmoothRiemannianMetric 𝓘(ℝ, E) N) (�
   refine ⟨K, Kc / (1 + Kc), ε₁, s₀, by positivity, by rw [div_lt_one (by linarith)]; linarith,
     hε₁, hs₀0, hs₀8, ?_⟩
   intro u L hu ψ hψ htrace hmod hE hqm c hc k
-  -- 旋转到 `−1`
   let ξ : Circle := ⟨-c, by
     apply mem_sphere_zero_iff_norm.mpr
     simpa only [mem_sphere, dist_zero_right, norm_neg] using hc⟩
@@ -105,7 +91,6 @@ theorem boundary_dyadic_decay_R7C (g : SmoothRiemannianMetric 𝓘(ℝ, E) N) (�
     have h := integral_diskMapEnergyDensity_rotatedDiskMap_boundaryLens g u
       (Circle.exp (2 * Real.pi * d)) r
     rwa [hcenter] at h
-  -- dyadic 序列
   set e : ℕ → ℝ := fun j =>
     ∫ z in boundaryLens (s₀ / 2 ^ j), diskMapEnergyDensity g (diskExtension v) z with hedef
   have hdi : IntegrableOn (diskMapEnergyDensity g (diskExtension v)) (closedBall (0 : ℂ) 1) :=

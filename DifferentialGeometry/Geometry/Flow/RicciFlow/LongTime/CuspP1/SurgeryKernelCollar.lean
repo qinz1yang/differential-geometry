@@ -5,16 +5,11 @@ import Mathlib.Analysis.Convex.Contractible
 
 set_option autoImplicit false
 
-/-!
-# CP1-D2 (G1b): a component of the complement of finitely many collared simply connected slices
-injects on `π₁`.
--/
-
 noncomputable section
 open Set DifferentialGeometry.Topology DifferentialGeometry.Topology.VanKampen
-open DifferentialGeometry.Topology.ThreeManifold GC.Topology
+open DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology
 
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u v w
 
@@ -23,7 +18,6 @@ section Collar
 variable {S : Type v} [TopologicalSpace S] {X : Type u} [TopologicalSpace X]
   {ι : Type w} {e : ι → S → X} (c : ∀ i, TwoSidedCollar (e i))
 
-/-- the two open halves of the `i`-th collar -/
 def halfCollar_CPD2 (i : ι) (b : Bool) : Set X :=
   (c i).toFun '' (univ ×ˢ (if b then Ioi (0 : ℝ) else Iio (0 : ℝ)))
 
@@ -95,9 +89,6 @@ variable {S : Type v} [TopologicalSpace S] [CompactSpace S] [SimplyConnectedSpac
   {X : Type u} [TopologicalSpace X] [T2Space X] [LocallyPathConnectedSpace X]
   {ι : Type w} [Finite ι] {e : ι → S → X} (c : ∀ i, TwoSidedCollar (e i))
 
-/-- A path component of the complement of finitely many pairwise disjoint collared simply
-connected slices includes `π₁`-injectively into the ambient space (gluing along simply connected
-slices gives a free product with a free group). -/
 theorem injective_component_compl_collars_CPD2
     (hdisj : Pairwise fun i j => Disjoint (c i).range (c j).range) (x : X)
     (hx : x ∈ (⋃ i, Set.range (e i))ᶜ) :
@@ -117,7 +108,6 @@ theorem injective_component_compl_collars_CPD2
   have : ConnectedSpace K :=
     isConnected_iff_connectedSpace.mp (isConnected_connectedComponentIn_iff.mpr hx)
   have : PathConnectedSpace K := PathConnectedSpace.of_locallyPathConnectedSpace
-  -- the pieces of the overlap
   let J : Type _ := {p : ι × Bool // halfCollar_CPD2 c p.1 p.2 ⊆ K}
   let Vf : J → Set X := fun p => halfCollar_CPD2 c p.1.1 p.1.2
   have hVA : ∀ i b, halfCollar_CPD2 c i b ⊆ A := by
@@ -183,4 +173,4 @@ theorem injective_component_compl_collars_CPD2
 
 end Main
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

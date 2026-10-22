@@ -7,7 +7,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature
@@ -1818,4 +1818,4 @@ theorem solutionRm04CompInFrame_fixed_frame_evolution
     simpa [hEq, e, solutionRm04CompInFrame, rm04Comp] using hdev
   exact hfin
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

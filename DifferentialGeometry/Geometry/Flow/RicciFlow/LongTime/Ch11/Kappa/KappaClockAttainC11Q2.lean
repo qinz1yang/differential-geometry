@@ -1,21 +1,6 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.PhysicalWeightedMinimum
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.PhysicalWeightedMinimumPortC11P
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.EndpointSemicontinuity
 import DifferentialGeometry.Geometry.Geodesic.ConformalPlane.CompleteMinimizerGM
-
-/-!
-# 单时钟加权极小的可达性（O-CH11-KAPPA2 G1，K3 空间逃逸子句，后缀 `_C11Q2`）
-
-树内 `physicalWeightedCost_minima_on_half_clock_of_cutoff_records`
-（`PhysicalWeightedStageAttainmentPortC11P:283`）要切片时刻 `T − w²` 落在**同一 stage 的开时段**
-（`hclock`，单 slab），所以在 event 时刻的切片（新 stage 的出生时刻）不适用。这里对**固定时钟 `v`**
-重证可达性：只用
-* `q ↦ regularizedCost(q)` 下半连续（`lowerSemicontinuous_regularizedCost`，无 `hclock`）；
-* 固定切片度量下 `q ↦ d(O, q)` 连续（`continuous_riemannianEDistOf_GM`）；
-* `φ = SingularBarrier.value` 在截断边界爆破 + 近期标量地板 `Bsharp` 给的正下界
-  `2vL + 2rv ≥ 2v(r − (2Bsharp/3)v³) > 0`；
-* stage carrier 紧。
-证明骨架逐段取自上面树内定理的 private 引理（把 `Icc a b × carrier` 换成 `carrier`）。
--/
 
 set_option autoImplicit false
 
@@ -25,12 +10,10 @@ open Set Filter
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 
-/-- 正系数仿射映射保持下半连续（`PhysicalWeightedSemicontinuityPortC11P` 里同名 private 引理的
-公开副本，证明逐字）。 -/
 theorem lowerSemicontinuous_positive_affine_map_C11Q2
     {X : Type*} [TopologicalSpace X]
     (f : X → WithTop ℝ) (hf : LowerSemicontinuous f)
@@ -56,9 +39,6 @@ theorem lowerSemicontinuous_positive_affine_map_C11Q2
       rw [le_div_iff₀ (hcpos x)]
       constructor <;> intro h <;> nlinarith only [h]
 
-/-- **单时钟可达性**：固定时钟 `v > 0`，加权 cutoff 函数
-`q ↦ physicalWeightedCost … v x O q` 的下确界被某点达到（含 event 时刻切片；`B` 为作用量截断地板，
-`Bsharp` 为真实的近期标量地板，`(2Bsharp/3)v³ < r`）。 -/
 theorem physicalWeightedCost_exists_min_at_clock_C11Q2
     (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
     (T B Bsharp r A v : ℝ) (hr : 0 < r) (hv : 0 < v)
@@ -236,4 +216,4 @@ theorem physicalWeightedCost_exists_min_at_clock_C11Q2
   rintro _ ⟨z, rfl⟩
   exact hy (mem_univ z)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

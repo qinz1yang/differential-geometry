@@ -1,15 +1,5 @@
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulCarrierFlow
 
-/-!
-# Consumer of the smooth carrier flow (lane CMS3-CARRIER2, group G4c)
-
-`exists_smooth_carrierFlow_inner_le`: LFR47's "its complete flow, norm bound ... are the same ones
-as before" for the norm bound. The generator `W` of the SAME flow `φ`, which is smooth in the
-carrier transported along `e`, has the same `g`-length as LFR46's field `X`. It is measured in the
-UNCHANGED metric `g` read in the new carrier (`TransportedCarrier.metric`, any admissible order).
-So LFR46's `g (X, X) ≤ 4` gives `|W| ≤ 2` there.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -25,7 +15,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
-/-- **The smooth carrier flow keeps LFR46's norm bound** in the unchanged metric. -/
 theorem exists_smooth_carrierFlow_inner_le {r : ℕ∞}
     {EB : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB] [FiniteDimensional ℝ EB]
     {B : Type*} [TopologicalSpace B] [ChartedSpace EB B] [IsManifold 𝓘(ℝ, EB) ∞ B]

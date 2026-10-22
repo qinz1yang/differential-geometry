@@ -5,64 +5,28 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.SlabScal
 
 set_option autoImplicit false
 
-/-!
-# O-CH11-SKEL (G1)：A12 `exists_surgery_with_decaying_accuracy` 的显式供给
-
-A12 的结论是 `∃ δ F, AntitoneOn δ (Ici 0) ∧ hdec ∧ hasAnalyticAdmissibility F δ`。这里把它拆成
-对**同一组数据** `(F, q, records, ε, C1, C2, κ, α)` 的命名供给（每个都是对树内已有类型的
-`Prop`），按选择顺序：先 flow `F` 与 `q : CutoffParameters`、records，再常数 `ε C1 C2`、`κ`，
-最后 larger-ball accuracy `α`。δ 取 `q.delta`（`accuracy_eq := rfl`）。
-
-供给（bundle `SurgerySupplies_C11S` 的九个合取项，与 profile 字段逐一对应）：
-* S1 `AccuracyDecaySupply_C11S q.delta`：A12 的两个 δ 条款；
-* S2 `RadiusAntitoneSupply_C11S q`：`radius_antitone`；
-* S3 `CanonicalWindowsSupply_C11S records`：`canonical_windows`；
-* S4 `CanonicalConstantsSupply_C11S ε C1 C2`：`epsilon_pos / epsilon_small / C1_ge_one / C2_ge_one`；
-* S5 `CanonicalSupply_C11S F q.neckRadius ε C1 C2`：`canonical`；
-* S6 `NoncollapseSupply_C11S F κ ε`：`kappa_pos / kappa_antitone / noncollapsed`；
-* S7 `LargerBallAccuracySupply_C11S q.delta α`：`largerBallAccuracy` 的三律 + `diagonal_smallness`；
-* S8 `LargerBallScalarLargeSupply_C11S F q.delta α`：`larger_ball_scalar_control` 的 **A > 1**
-  部分（KL 84.1(c)，DIGEST 的 `hLB`；astra 唯一 "Missing physical implication"）；
-* S9 `RecentCutoffSupply_C11S records`：`recent_cutoff_smallness`。
-
-树内已证、**不进 bundle** 的字段：`pinching` + `scalar_lower`（`curvatureLower_of_records_C11S`，
-只用 records 的 preservation 与 slab barrier）、`larger_ball_scalar_control` 的 `0 < A ≤ 1`
-（`largerBallScalarAt_of_le_one_C11S`，rbar = 1，K = 3）。另给上游 discharge 的树内适配：
-`accuracyDecaySupply_of_tendsto_C11S`（`Tendsto δ atTop (𝓝 0)` 形）、
-`largerBallAccuracySupply_diagonal_C11S`（α = `2 δ(max 0 (A/4))`）、
-`recentCutoffSupply_of_recentScale_C11S` 与 `recentScaleSupply_of_doubling_C11S`（S9 降为参数级）、
-`canonicalSupply_of_history_C11S`（history 形 ⇒ postMetric 形）。
--/
-
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Curvature.DimensionThree
-open DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Geometry.Collapse Set Filter
 open scoped Manifold ContDiff ENNReal Topology
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-! ## 数据：同一 flow 上的 records -/
-
-/-- 同一 flow `F` 的每个 history `n`、每个 event `i` 上、参数为 `q` 的 cutoff record（数据）。 -/
 abbrev CutoffRecords_C11S {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (q : CutoffParameters) :=
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters) :=
   ∀ n (i : Fin (F.tower.history n).eventCount),
     GeometricCutoffRecord (F.tower.history n).toHistory i q
 
-/-! ## S1：δ 条款 -/
-
-/-- **S1**：A12 结论里 δ 的两个条款（antitone 与 decay），逐字。 -/
 def AccuracyDecaySupply_C11S (δ : ℝ → ℝ) : Prop :=
   AntitoneOn δ (Ici 0) ∧ ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε
 
-/-- S1 的树内适配：astra 的 tuple 输出 `Tendsto q.delta atTop (𝓝 0)`，这里转成 A12 的 decay 形。 -/
 theorem accuracyDecaySupply_of_tendsto_C11S {δ : ℝ → ℝ} (hanti : AntitoneOn δ (Ici 0))
     (hlim : Tendsto δ atTop (𝓝 0)) : AccuracyDecaySupply_C11S δ := by
   refine ⟨hanti, fun ε hε => ?_⟩
@@ -72,35 +36,26 @@ theorem accuracyDecaySupply_of_tendsto_C11S {δ : ℝ → ℝ} (hanti : Antitone
   rw [Real.dist_eq, sub_zero] at hd
   exact (le_abs_self _).trans_lt hd
 
-/-! ## S2–S4：参数与常数 -/
-
-/-- **S2**：`radius_antitone`。 -/
 def RadiusAntitoneSupply_C11S (q : CutoffParameters) : Prop :=
   AntitoneOn q.neckRadius (Ici 0)
 
-/-- **S3**：`canonical_windows`（selected records 的每个 static witness 有 canonical window）。 -/
 def CanonicalWindowsSupply_C11S {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {q : CutoffParameters}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
     (records : CutoffRecords_C11S F q) : Prop :=
   ∀ n i b, ((records n i).static b).hasCanonicalWindow
 
-/-- **S4**：canonical 常数 `0 < ε < 1/100`、`1 ≤ C1`、`1 ≤ C2`（在一切时间与 history 之前选定）。 -/
 def CanonicalConstantsSupply_C11S (ε C1 C2 : ℝ) : Prop :=
   0 < ε ∧ ε < 1 / 100 ∧ 1 ≤ C1 ∧ 1 ≤ C2
 
-/-! ## S5：canonical（postMetric 形与 history 形） -/
-
-/-- **S5**：`canonical` 字段，阈值 `ρ(t)⁻²`（用时 `ρ := q.neckRadius`）。 -/
 def CanonicalSupply_C11S {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (ρ : ℝ → ℝ) (ε C1 C2 : ℝ) : Prop :=
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (ρ : ℝ → ℝ) (ε C1 C2 : ℝ) : Prop :=
   ∀ t, 0 ≤ t → ∀ x : (postStage F.observation t).Carrier,
     (ρ t ^ 2)⁻¹ < metricScalarAt (postMetric F.observation t) x →
     ∃ W : SpatialCanonicalWitness (postMetric F.observation t) ε C1 C2 x,
       W.capTubeHasNeckChart ε
 
-/-- S5 的 history 形（astra tuple `exists_surgery_with_spatial_control_and_decay` 的输出形）。 -/
 def HistoryCanonicalSupply_C11S {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (ρ : ℝ → ℝ) (ε C1 C2 : ℝ) : Prop :=
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (ρ : ℝ → ℝ) (ε C1 C2 : ℝ) : Prop :=
   ∀ (n : ℕ) (t : Icc (0 : ℝ) (F.tower.history n).toHistory.horizon)
     (x : ((F.tower.history n).toHistory.stageAt t).Carrier),
     (ρ t ^ 2)⁻¹ < metricScalarAt
@@ -111,9 +66,8 @@ def HistoryCanonicalSupply_C11S {P : OrientedThreeStage.{u}} {g : P.Metric}
         ((F.tower.history n).toHistory.activeStage t) t) ε C1 C2 x,
       W.capTubeHasNeckChart ε
 
-/-- 树内适配：history 形 ⇒ postMetric 形（在 `n = ⌈t⌉` 的 history 上读 `postMetric`）。 -/
 theorem canonicalSupply_of_history_C11S {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (ρ : ℝ → ℝ) (ε C1 C2 : ℝ)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (ρ : ℝ → ℝ) (ε C1 C2 : ℝ)
     (h : HistoryCanonicalSupply_C11S F ρ ε C1 C2) : CanonicalSupply_C11S F ρ ε C1 C2 := by
   intro t ht x hx
   let n := Nat.ceil (max t 0)
@@ -138,28 +92,20 @@ theorem canonicalSupply_of_history_C11S {P : OrientedThreeStage.{u}} {g : P.Metr
   rw [hρ]
   exact hx
 
-/-! ## S6：noncollapse -/
-
-/-- **S6**：`kappa_pos`、`kappa_antitone`、`noncollapsed`（κ 在 `n` 处取值）。 -/
 def NoncollapseSupply_C11S {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (κ : ℝ → ℝ) (ε : ℝ) : Prop :=
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (κ : ℝ → ℝ) (ε : ℝ) : Prop :=
   (∀ t, 0 ≤ t → 0 < κ t) ∧ AntitoneOn κ (Ici 0) ∧
     ∀ n, (F.tower.history n).NoncollapsedBefore (κ n) ε n
 
-/-! ## S7：larger-ball accuracy 的数值律 -/
-
-/-- **S7**：`largerBallAccuracy_pos`、两个 antitone 律、`diagonal_smallness`。 -/
 def LargerBallAccuracySupply_C11S (δ : ℝ → ℝ) (α : ℝ → ℝ → ℝ) : Prop :=
   (∀ A t, 0 < A → 0 ≤ t → 0 < α A t) ∧
     (∀ A, 0 < A → AntitoneOn (α A) (Ici 0)) ∧
     (∀ t, 0 ≤ t → AntitoneOn (fun A => α A t) (Ioi 0)) ∧
     ∀ t, 0 < t → δ t < α (2 * t) (2 * t)
 
-/-- 对角 accuracy `α(A, t) = 2 δ(max 0 (A/4))`（与 astra `diagonalLargerBallAccuracy` 同形）。 -/
 def diagonalAccuracy_C11S (δ : ℝ → ℝ) : ℝ → ℝ → ℝ :=
   fun A _ => 2 * δ (max 0 (A / 4))
 
-/-- 树内：δ antitone 时对角 α 满足 S7 的全部数值律。 -/
 theorem largerBallAccuracySupply_diagonal_C11S (q : CutoffParameters)
     (hanti : AntitoneOn q.delta (Ici 0)) :
     LargerBallAccuracySupply_C11S q.delta (diagonalAccuracy_C11S q.delta) := by
@@ -185,11 +131,8 @@ theorem largerBallAccuracySupply_diagonal_C11S (q : CutoffParameters)
       (show t ∈ Ici (0 : ℝ) from ht.le) (by linarith)
     linarith
 
-/-! ## S8：larger-ball scalar control（A ≤ 1 树内，A > 1 供给） -/
-
-/-- `larger_ball_scalar_control` 在一个放大因子 `A` 处的陈述（字段体逐字）。 -/
 def LargerBallScalarAt_C11S {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (δ : ℝ → ℝ) (α : ℝ → ℝ → ℝ) (A : ℝ) : Prop :=
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (δ : ℝ → ℝ) (α : ℝ → ℝ → ℝ) (A : ℝ) : Prop :=
   ∃ rbar K : ℝ, 0 < rbar ∧ 0 < K ∧
     ∀ n, let H := (F.tower.history n).toHistory;
     ∀ (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier) (r : ℝ),
@@ -201,12 +144,10 @@ def LargerBallScalarAt_C11S {P : OrientedThreeStage.{u}} {g : P.Metric}
       ∀ q ∈ riemannianBallOf (H.stageMetric (H.activeStage t) t) p (A * r),
         metricScalarAt (H.stageMetric (H.activeStage t) t) q ≤ K * (r ^ 2)⁻¹
 
-/-- **S8**（`hLB`）：`larger_ball_scalar_control` 的 `A > 1` 部分 = KL 84.1(c)。 -/
 def LargerBallScalarLargeSupply_C11S {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (δ : ℝ → ℝ) (α : ℝ → ℝ → ℝ) : Prop :=
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (δ : ℝ → ℝ) (α : ℝ → ℝ → ℝ) : Prop :=
   ∀ A, 1 < A → LargerBallScalarAt_C11S F δ α A
 
-/-- 树内：小抛物曲率 ⇒ `B(p, r)` 上 `|R| ≤ 3 r⁻²`（终端时刻读 trace 的 `|Rm|` 界）。 -/
 theorem hasSmallParabolicCurvature_scalar_abs_le_C11S
     {H : ObservedHistory.{u}} {t : Icc (0 : ℝ) H.horizon}
     {p : (H.stageAt t).Carrier} {r : ℝ}
@@ -228,9 +169,8 @@ theorem hasSmallParabolicCurvature_scalar_abs_le_C11S
   apply (le_div_iff₀ (sq_pos_of_pos hr)).mpr
   nlinarith
 
-/-- 树内：`A ≤ 1` 时 `larger_ball_scalar_control` 的字段体成立（rbar = 1，K = 3；任意 F、δ、α）。 -/
 theorem largerBallScalarAt_of_le_one_C11S {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (δ : ℝ → ℝ) (α : ℝ → ℝ → ℝ) {A : ℝ}
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (δ : ℝ → ℝ) (α : ℝ → ℝ → ℝ) {A : ℝ}
     (hA1 : A ≤ 1) : LargerBallScalarAt_C11S F δ α A := by
   refine ⟨1, 3, one_pos, by norm_num, ?_⟩
   intro n H t p r _ _ hsmall _ _ q hq
@@ -239,9 +179,8 @@ theorem largerBallScalarAt_of_le_one_C11S {P : OrientedThreeStage.{u}} {g : P.Me
   have hq' := riemannianBallOf_mono _ p hAr hq
   exact (le_abs_self _).trans (hasSmallParabolicCurvature_scalar_abs_le_C11S hsmall hq')
 
-/-- 树内：S8（A > 1）⇒ 整个 `larger_ball_scalar_control`。 -/
 theorem largerBallScalar_of_large_C11S {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ}
     (hLB : LargerBallScalarLargeSupply_C11S F δ α) :
     ∀ A, 0 < A → LargerBallScalarAt_C11S F δ α A := by
   intro A _
@@ -249,29 +188,23 @@ theorem largerBallScalar_of_large_C11S {P : OrientedThreeStage.{u}} {g : P.Metri
   · exact largerBallScalarAt_of_le_one_C11S F δ α hA1
   · exact hLB A hA1
 
-/-! ## S9：recent cutoff smallness -/
-
-/-- **S9**：`recent_cutoff_smallness`（字段体逐字）。 -/
 def RecentCutoffSupply_C11S {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {q : CutoffParameters}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
     (records : CutoffRecords_C11S F q) : Prop :=
   ∀ ε : ℝ, 0 < ε → ∃ T : ℝ, 0 < T ∧
     ∀ t, T ≤ t → ∀ n (i : Fin (F.tower.history n).eventCount),
       (F.tower.history n).time i.succ ∈ Icc (t / 2) t →
       ∀ h, (records n i).nominalRadius h ≤ ε * q.neckRadius t
 
-/-- S9 的参数级替代：晚期 `δ(u)² ρ(u) ≤ ε ρ(t)`（`u ∈ [t/2, t]`），只涉及 `q`。 -/
 def RecentScaleSupply_C11S (q : CutoffParameters) : Prop :=
   ∀ ε : ℝ, 0 < ε → ∃ T : ℝ, 0 < T ∧ ∀ t, T ≤ t → ∀ u ∈ Icc (t / 2) t,
     q.delta u ^ 2 * q.neckRadius u ≤ ε * q.neckRadius t
 
-/-- 半时倍增界：晚期 `ρ(u) ≤ C ρ(t)`（`u ∈ [t/2, t]`）。 -/
 def RadiusDoublingSupply_C11S (q : CutoffParameters) : Prop :=
   ∃ C T₀ : ℝ, 0 < C ∧ ∀ t, T₀ ≤ t → ∀ u ∈ Icc (t / 2) t, q.neckRadius u ≤ C * q.neckRadius t
 
-/-- 树内：参数级 S9′ ⇒ S9（用 record 的 `nominal_small : nominal < δ(u)² ρ(u)`）。 -/
 theorem recentCutoffSupply_of_recentScale_C11S {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {q : CutoffParameters}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
     (records : CutoffRecords_C11S F q) (h : RecentScaleSupply_C11S q) :
     RecentCutoffSupply_C11S records := by
   intro ε hε
@@ -279,7 +212,6 @@ theorem recentCutoffSupply_of_recentScale_C11S {P : OrientedThreeStage.{u}} {g :
   refine ⟨T, hT, fun t ht n i hi h' => ?_⟩
   exact ((records n i).nominal_small h').le.trans (hscale t ht _ hi)
 
-/-- 树内：δ decay + 半时倍增 ⇒ S9′。 -/
 theorem recentScaleSupply_of_doubling_C11S (q : CutoffParameters)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → q.delta t < ε)
     (hdbl : RadiusDoublingSupply_C11S q) : RecentScaleSupply_C11S q := by
@@ -304,8 +236,6 @@ theorem recentScaleSupply_of_doubling_C11S (q : CutoffParameters)
     _ ≤ ε / C * (C * q.neckRadius t) :=
         mul_le_mul_of_nonneg_right hδ.le (by positivity)
     _ = ε * q.neckRadius t := by field_simp
-
-/-! ## 树内：pinching 与 scalar lower（只用 records） -/
 
 private theorem stageMetric_scalarLower_C11S
     (H : ObservedHistory.{u}) {parameters : CutoffParameters}
@@ -342,10 +272,8 @@ private theorem stageMetric_scalarLower_C11S
     exact incomingSlab_scalarLowerBarrier_le (H.time_nonneg _) hc (H.event i).incoming
       (fun z => by rw [H.event_initial i]; exact hstage _ z) ht x
 
-/-- 树内：只要同一 flow 上有 records，就有 `a > 0` 使 postMetric 满足 `pinching`（shift `a`）与
-`scalar_lower`（shift `a/2`）。初始 `a` 由紧性取（`exists_pos_inFixedHamiltonIveyRegion_…`）。 -/
 theorem curvatureLower_of_records_C11S {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) {q : CutoffParameters}
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) {q : CutoffParameters}
     (records : CutoffRecords_C11S F q) :
     ∃ a : ℝ, 0 < a ∧ ∀ t, 0 ≤ t → ∀ x : (postStage F.observation t).Carrier,
       InFixedHamiltonIveyRegion (postMetric F.observation t) (a + t) x ∧
@@ -390,12 +318,8 @@ theorem curvatureLower_of_records_C11S {P : OrientedThreeStage.{u}} {g : P.Metri
     rw [hparameter]
     exact hsc
 
-/-! ## bundle -/
-
-/-- **A12 的供给 bundle**：同一组数据上 S1–S9 同时成立。数据按选择顺序存在量化；
-`pinching / scalar_lower` 与 `larger_ball_scalar_control`（`A ≤ 1`）不在其中（树内已证）。 -/
 def SurgerySupplies_C11S (P : OrientedThreeStage.{u}) (g : P.Metric) : Prop :=
-  ∃ (F : GC.Interface.RawSurgery P g) (q : CutoffParameters)
+  ∃ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters)
     (records : CutoffRecords_C11S F q) (ε C1 C2 : ℝ) (κ : ℝ → ℝ) (α : ℝ → ℝ → ℝ),
     AccuracyDecaySupply_C11S q.delta ∧ RadiusAntitoneSupply_C11S q ∧
     CanonicalWindowsSupply_C11S records ∧ CanonicalConstantsSupply_C11S ε C1 C2 ∧
@@ -403,4 +327,4 @@ def SurgerySupplies_C11S (P : OrientedThreeStage.{u}) (g : P.Metric) : Prop :=
     LargerBallAccuracySupply_C11S q.delta α ∧ LargerBallScalarLargeSupply_C11S F q.delta α ∧
     RecentCutoffSupply_C11S records
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

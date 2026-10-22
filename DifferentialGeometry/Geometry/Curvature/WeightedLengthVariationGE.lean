@@ -7,24 +7,6 @@ import Mathlib.Analysis.Calculus.ContDiff.Deriv
 import Mathlib.Analysis.Calculus.ContDiff.Basic
 import Mathlib.Analysis.InnerProductSpace.Calculus
 
-/-!
-# 平面加权长度的一阶 / 二阶变分（向量场形式；S-W-GEO G2）
-
-`ρ : ℂ → ℝ` 在开集 `W` 上 `C²`，`c : ℝ → ℂ` 是 `C¹` 的正则曲线（`c′ ≠ 0` 在 `[0, L]` 上，`c([0, L]) ⊆ W`），
-`c` 在 `W` 内的 `C¹` 曲线类里极小（固定端点）：
-
-`ℓ(c) = ∫₀ᴸ ρ(c) ‖c′‖ ds ≤ ℓ(η)`，`η` 为 `C¹`、`η([0,L]) ⊆ W`、`η(0) = c(0)`、`η(L) = c(L)`。
-
-对任意 `C¹` 向量场 `X : ℝ → ℂ`（`X(0) = X(L) = 0`）：
-
-* `∫₀ᴸ [Dρ(c)(X) ‖c′‖ + ρ(c) ⟪c′, X′⟫/‖c′‖] ds = 0`（一阶变分）；
-* `0 ≤ ∫₀ᴸ [D²ρ(c)(X, X) ‖c′‖ + 2 Dρ(c)(X) ⟪c′, X′⟫/‖c′‖ + ρ(c)(‖X′‖² − (⟪c′, X′⟫/‖c′‖)²)/‖c′‖] ds`
-  （二阶变分）。
-
-**不需要 `c ∈ C²`，也不需要测地线方程 / 正则性定理**：只对 `ε ↦ ℓ(c + εX)` 做逐点中值估计（
-`Analysis/Calculus/ParamVariationGE`）。
--/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -35,7 +17,6 @@ namespace DifferentialGeometry.Geometry
 
 open DifferentialGeometry.Analysis
 
-/-- 变分窗口：存在 `ε₀ > 0`，`|t| ≤ ε₀` 时 `c + tX` 仍在 `W` 内、`c′ + tX′ ≠ 0`（紧致性）。 -/
 theorem exists_variation_window_GE {W : Set ℂ} (hW : IsOpen W) {c X : ℝ → ℂ} {L : ℝ}
     (hc : ContDiff ℝ 1 c) (hX : ContDiff ℝ 1 X)
     (hcW : ∀ s ∈ Icc 0 L, c s ∈ W) (hreg : ∀ s ∈ Icc 0 L, deriv c s ≠ 0) :
@@ -70,7 +51,6 @@ theorem exists_variation_window_GE {W : Set ℂ} (hW : IsOpen W) {c X : ℝ → 
     constructor <;> linarith [ht.1, ht.2]
   exact hth hmem
 
-/-- `wlF / wlG1 / wlG2` 沿 `(ε, s)` 的连续性（窗口 `[−ε₀, ε₀] × [0, L]` 上）。 -/
 theorem wl_continuity_GE {W : Set ℂ} (hW : IsOpen W) {ρ : ℂ → ℝ}
     (hρ : ContDiffOn ℝ 2 ρ W) {c X : ℝ → ℂ} {L ε₀ : ℝ}
     (hc : ContDiff ℝ 1 c) (hX : ContDiff ℝ 1 X)
@@ -127,7 +107,6 @@ theorem wl_continuity_GE {W : Set ℂ} (hW : IsOpen W) {ρ : ℂ → ℝ}
     have hn : Continuous fun s => ‖deriv c s + ε • deriv X s‖ := by fun_prop
     exact h0.mul hn.continuousOn
 
-/-- 极小性转写：`c` 在 `W` 内 `C¹` 曲线类里极小 ⇒ `ε ↦ ∫ wlF` 在 `ε = 0` 处极小。 -/
 theorem wl_minimality_GE {W : Set ℂ} {ρ : ℂ → ℝ} {c X : ℝ → ℂ} {L ε₀ : ℝ}
     (hc : ContDiff ℝ 1 c) (hX : ContDiff ℝ 1 X) (hX0 : X 0 = 0) (hXL : X L = 0)
     (hwin : ∀ t ∈ Icc (-ε₀) ε₀, ∀ s ∈ Icc 0 L,
@@ -152,7 +131,6 @@ theorem wl_minimality_GE {W : Set ℂ} {ρ : ℂ → ℝ} {c X : ℝ → ℂ} {L
     (fun s hs => (hwin ε hε s hs).1) (by simp [hX0]) (by simp [hXL])
   simpa using this
 
-/-- 逐点的导数数据：`wlF' = wlG1`，`wlG1' = wlG2`（窗口内）。 -/
 theorem wl_slice_derivs_GE {W : Set ℂ} (hW : IsOpen W) {ρ : ℂ → ℝ}
     (hρ : ContDiffOn ℝ 2 ρ W) {c X : ℝ → ℂ} {L ε₀ : ℝ}
     (hwin : ∀ t ∈ Icc (-ε₀) ε₀, ∀ s ∈ Icc 0 L,
@@ -172,7 +150,6 @@ theorem wl_slice_derivs_GE {W : Set ℂ} (hW : IsOpen W) {ρ : ℂ → ℝ}
     fun s hs t ht => hasDerivAt_wlG1_GE (hρ1 _ (hwin t ht s hs).1) (hρ2 _ (hwin t ht s hs).1)
       (hwin t ht s hs).2⟩
 
-/-- 联合连续的 `G(ε, s)` 在 `ε = 0` 处对 `s` 连续。 -/
 theorem continuousOn_slice_zero_GE {G : ℝ → ℝ → ℝ} {L ε₀ : ℝ} (hε₀ : 0 < ε₀)
     (hG : ContinuousOn (fun p : ℝ × ℝ => G p.1 p.2) (Icc (-ε₀) ε₀ ×ˢ Icc 0 L)) :
     ContinuousOn (fun s => G 0 s) (Icc 0 L) := by
@@ -184,7 +161,6 @@ theorem continuousOn_slice_zero_GE {G : ℝ → ℝ → ℝ} {L ε₀ : ℝ} (h�
     hG hpair h00
   exact this
 
-/-- 向量场形式的一阶 / 二阶变分，`wlG1 / wlG2` 在 `ε = 0` 的写法。 -/
 theorem weightedLength_variation_wl_GE {W : Set ℂ} (hW : IsOpen W) {ρ : ℂ → ℝ}
     (hρ : ContDiffOn ℝ 2 ρ W) {c X : ℝ → ℂ} {L : ℝ} (hL : 0 ≤ L)
     (hc : ContDiff ℝ 1 c) (hX : ContDiff ℝ 1 X)
@@ -217,7 +193,6 @@ theorem weightedLength_variation_wl_GE {W : Set ℂ} (hW : IsOpen W) {ρ : ℂ �
       (G1 := fun ε s => wlG1 ρ (c s) (X s) (deriv c s) (deriv X s) ε)
       (G2 := fun ε s => wlG2 ρ (c s) (X s) (deriv c s) (deriv X s) ε) hL hε₀ h1 h2 hG2c hFc hmin'
 
-/-- 向量场形式的一阶 / 二阶变分（见文件头；显式被积函数）。 -/
 theorem weightedLength_variation_GE {W : Set ℂ} (hW : IsOpen W) {ρ : ℂ → ℝ}
     (hρ : ContDiffOn ℝ 2 ρ W) {c X : ℝ → ℂ} {L : ℝ} (hL : 0 ≤ L)
     (hc : ContDiff ℝ 1 c) (hX : ContDiff ℝ 1 X)

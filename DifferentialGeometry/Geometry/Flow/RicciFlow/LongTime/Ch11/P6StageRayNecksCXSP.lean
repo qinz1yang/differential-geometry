@@ -5,30 +5,17 @@ import DifferentialGeometry.Geometry.Neck.SpatialTolerance
 
 set_option autoImplicit false
 
-/-!
-# CX-SPINE：原 stage scalar-blowup ray 继承 canonical spatial necks
-
-消费 StageEscapeRay 实产的 gamma/ray、inverse/scalar convergence，
-以及同 Awork 的整段包含。固定 ray point 后，TimeCore 实际生产该点的 W；
-两端 scalar gaps 由 pointwise convergence 与终点 scalar blowup 支付。
-G33 证明同一个 scaled W 的 alternative 是 neck。
-随后公共 PointedRay:22 将 source necks 传入极限；不重做 metric neck transfer。
-目标精度 alpha=1/4000000，粗 epsilon<=coneAccuracy 足够。
-不调用 Gamma_f 的 analytic 常数。
-不增加 source-neck、Good、Dt、gradient、kappa 或 S16 前提；Awork 不冒充 hw(A)。
--/
-
 noncomputable section
 
 open Set Filter DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -36,10 +23,8 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
-/-- 在实产 minimizing segments 上从 TimeCore 的同一 W 生产 neck；
-公共 metric transfer 随后给固定精度的 limit-ray necks。 -/
 theorem eventually_stage_ray_necks_of_timeCore_CXSP
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     (hcore : CanonicalLateTimeCore_P6X F ε C1 C2 Ctime) (hε : ε ≤ coneAccuracy)
     (Awork : ℝ) (hA : 0 < Awork) (idx : ℕ → ℕ)
@@ -185,6 +170,6 @@ theorem eventually_stage_ray_necks_of_timeCore_CXSP
       obtain ⟨_W, _hchart, neck, _hneck⟩ := hn
       exact ⟨neck.neck.mono hεtol htolSmall⟩)
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime
 
 end

@@ -122,14 +122,12 @@ private theorem matrixQuadraticForm3_eq_inner (A : Matrix (Fin 3) (Fin 3) Real)
         (y := x)).symm
   exact hdot
 
-
 private theorem matrixQuadraticForm3_add_smul (a b : ℝ) (A B : Matrix (Fin 3) (Fin 3) Real)
     (x : EuclideanSpace Real (Fin 3)) :
     matrixQuadraticForm3 (a • A + b • B) x =
       a * matrixQuadraticForm3 A x + b * matrixQuadraticForm3 B x := by
   unfold matrixQuadraticForm3
   simp [Finset.mul_sum, Finset.sum_add_distrib, mul_add, add_mul, mul_assoc, mul_left_comm]
-
 
 private theorem matrix_one_smul_mulVec_shift_dot
     (c : Real) (A : Matrix (Fin 3) (Fin 3) Real) (x : Fin 3 → Real) :
@@ -177,7 +175,6 @@ private theorem matrix_one_smul_mulVec_shift_dot
     simp [Matrix.mulVec, dotProduct]]
   rw [← Finset.mul_sum]
   simp only [star_trivial]
-
 
 private theorem continuous_matrixQuadraticForm3 :
     Continuous (fun p : Matrix (Fin 3) (Fin 3) Real × EuclideanSpace Real (Fin 3) =>
@@ -253,7 +250,6 @@ theorem concave_minimumRayleighQuotient3 :
     have hle : a * sInf SA + b * sInf SB ≤ sInf SC := le_csInf hSC_nonempty hlower
     change sInf SC ≥ a * sInf SA + b * sInf SB
     exact hle
-
 
 theorem convex_neg_part_minimumRayleighQuotient3 :
     ConvexOn ℝ Set.univ (fun A : Matrix (Fin 3) (Fin 3) Real =>
@@ -420,7 +416,6 @@ theorem posSemidef_shift_iff_min_eigenvalue
     have hsumnonneg : 0 ≤ ∑ i : Fin 3, x i ^ 2 :=
       Finset.sum_nonneg (fun i _ => sq_nonneg (x i))
     nlinarith [mul_nonneg hnonneg hsumnonneg, hlow]
-
 
 theorem minimumRayleighQuotient3_eq_min_eigenvalue
     {A : Matrix (Fin 3) (Fin 3) Real} (hA : A.IsHermitian) :

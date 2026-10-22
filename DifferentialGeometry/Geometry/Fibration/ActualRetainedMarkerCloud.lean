@@ -1,38 +1,13 @@
 import DifferentialGeometry.Geometry.Fibration.ActualGlobalDerivativeApplications
 import DifferentialGeometry.Geometry.Metric.ActualCloudSupportScale
 
-/-!
-# FC26 and CFS07 on the actual retained-marker cloud of `𝓔⁰`
-
-Blueprint `master207B.tex`, FC26 (`lem:fibration-projected-radii`, B:1625) and CFS07
-(`lem:fibration-cloud-marker-scale-comparison`, B:2188), bound to CGP01's actual map
-`𝓔⁰ = cgpGlobalMap L Z` (`L : LocalChartFamily`, `Z` the zero family).
-
-* The retained constant-radius markers: the index type `CGPMarkerIndex L` (circle, slim, edge
-  centres), `cgpMarkerTag` (their tags in `𝓔⁰`), `cgpMarker` (`y ↦ (y_i).snd`, the block's scalar
-  component; `1`-Lipschitz, `lipschitzWith_cgpMarker`), centre radius `ρ(c_i)`, smooth-domain radius
-  `cgpMarkerDomain` (`200`, `10⁶Δ`, `100Δ`), original cores `cgpMarkerCore` (`B(j, 2ρ)`,
-  `B(j, 2Δρ)`, `B(j, 3Δρ)`: the LC87 plateaux) and the cloud `cgpRetainedCloud` (their union).
-* `cgpMarker_globalMap`: on `𝓔⁰`, `marker_i = ρ(c_i) ζ_i` with the actual cutoff `ζ_i`, which is the
-  zero extension of its restriction to the smooth domain.
-* `fc26_row`: (AS) every preimage `q` of an image point with positive `i` marker has
-  `3ρ(c_i)/4 ≤ ρ(q) ≤ 5ρ(c_i)/4`; every cloud point has a full marker; and for EVERY pair of cloud
-  preimages and `0 ≤ Σ ≤ 1/2`: `|Σρ(q) − Σρ(p)| ≤ 2(|𝓔⁰p − 𝓔⁰q| + Σρ(p))` (FC26 for every choice of
-  preimages).
-* `cfs07_row`: (MC) for every pair of cloud preimages and for every selection of preimages over the
-  image of the cloud, with `LΣ ≤ 1/5`; FC04's exact radius (the scale block) gives the stronger
-  ratio `4/5 … 5/4`.
-* `exhaustion_cgpRetainedCloud`: every point outside the zero stratum lies in the cloud.
-Parameter ranges: `Δ ≥ 1`, `0 ≤ σ_s ≤ 1/100`, `Λ ≥ 0`, `Λ·10⁶Δ ≤ 1/4`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -49,14 +24,12 @@ section Marker
 
 variable {κ : Type*} {V : κ → Type*} [∀ i, NormedAddCommGroup (V i)]
 
-/-- The scalar component of one block is `1`-Lipschitz on the block space. -/
 theorem lipschitzWith_blockSnd_KA2 [Fintype κ] (t : κ) :
     LipschitzWith 1 (fun y : BlockSpace V => (y t).snd) :=
   LipschitzWith.of_dist_le_mul fun y y' => by
     rw [NNReal.coe_one, one_mul]
     exact (WithLp.dist_snd_le (y t) (y' t)).trans (PiLp.dist_apply_le y y' t)
 
-/-- A function vanishing off a set is the zero extension of its restriction. -/
 theorem extend_val_restrict_eq_KA2 {Y : Type*} {S : Set Y} {f : Y → ℝ}
     (hf : ∀ p, f p ≠ 0 → p ∈ S) (p : Y) :
     (Subtype.val : S → Y).extend (fun z => f z.1) 0 p = f p := by
@@ -76,14 +49,11 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {N C : X → Type} [∀ a, MetricSpace (N a)] [∀ a, ChartedSpace E3 (N a)]
   [∀ a, MetricSpace (C a)] {o : ∀ a, C a} {δ εr e T V : ℝ}
 
-/-- The retained constant-radius markers of `𝓔⁰` used by FC26/CFS07: circle, slim and edge
-centres (the zero blocks, of radius `≥ Tρ`, are not among them). -/
 abbrev CGPMarkerIndex (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc) :
     Type :=
   L.circle.finite_centres.toFinset ⊕ L.slim.finite_centres.toFinset ⊕
     L.edge.finite_centres.toFinset
 
-/-- The tag of a retained marker in `𝓔⁰`. -/
 def cgpMarkerTag (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) :
     CGPMarkerIndex L → CGPTag L Z
@@ -91,41 +61,35 @@ def cgpMarkerTag (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ 
   | .inr (.inl j) => .inr (.inl j)
   | .inr (.inr j) => .inr (.inr (.inl j))
 
-/-- The centre of a retained marker. -/
 def cgpMarkerCentre (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc) :
     CGPMarkerIndex L → X
   | .inl j => j.1
   | .inr (.inl j) => j.1
   | .inr (.inr j) => j.1
 
-/-- The normalized smooth-domain radius of a retained marker (`200`, `10⁶Δ`, `100Δ`). -/
 def cgpMarkerDomain (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc) :
     CGPMarkerIndex L → ℝ
   | .inl _ => 200
   | .inr (.inl _) => 1000000 * Δ
   | .inr (.inr _) => 100 * Δ
 
-/-- The original core (LC87 plateau) of a retained marker: `B(j, 2ρ)`, `B(j, 2Δρ)`, `B(j, 3Δρ)`. -/
 def cgpMarkerCore (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc) :
     CGPMarkerIndex L → Set X
   | .inl j => ball j.1 (2 * ρ j.1)
   | .inr (.inl j) => ball j.1 (2 * (Δ * ρ j.1))
   | .inr (.inr j) => ball j.1 (3 * Δ * ρ j.1)
 
-/-- The actual cutoff of a retained marker. -/
 def cgpMarkerCutoff (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc) :
     CGPMarkerIndex L → X → ℝ
   | .inl j => L.circle.cutoff j
   | .inr (.inl j) => L.slim.cutoff j
   | .inr (.inr j) => L.edge.cutoff j
 
-/-- The retained marker `y ↦ (y_i).snd` of the block space of `𝓔⁰`. -/
 def cgpMarker (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (i : CGPMarkerIndex L)
     (y : BlockSpace (fun _ : CGPTag L Z => ℝ²)) : ℝ :=
   (y (cgpMarkerTag L Z i)).snd
 
-/-- The retained cloud: the union of the original cores of the retained markers. -/
 def cgpRetainedCloud (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc) :
     Set X :=
   {p | ∃ i, p ∈ cgpMarkerCore L i}
@@ -136,7 +100,6 @@ theorem lipschitzWith_cgpMarker
     LipschitzWith 1 (cgpMarker L Z i) :=
   lipschitzWith_blockSnd_KA2 (cgpMarkerTag L Z i)
 
-/-- Every actual retained cutoff vanishes off its smooth domain `B(c_i, D_i ρ(c_i))`. -/
 theorem cgpMarkerCutoff_ne_zero
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc) (hΔ : 0 < Δ)
     (i : CGPMarkerIndex L) (p : X) (hp : cgpMarkerCutoff L i p ≠ 0) :
@@ -158,8 +121,6 @@ theorem cgpMarkerCutoff_ne_zero
     change dist p j.1 < 100 * Δ * ρ j.1
     linarith
 
-/-- **The retained markers of `𝓔⁰`**: `marker_i(𝓔⁰ p) = ρ(c_i) ζ_i(p)`, `ζ_i` the zero extension of
-the actual cutoff's restriction to the smooth domain. -/
 theorem cgpMarker_globalMap
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (hΔ : 0 < Δ)
@@ -171,7 +132,6 @@ theorem cgpMarker_globalMap
   rw [extend_val_restrict_eq_KA2 (cgpMarkerCutoff_ne_zero L hΔ i) p]
   rcases i with j | j | j <;> rfl
 
-/-- The retained cutoffs are one on their original cores (LC87 plateaux). -/
 theorem cgpMarkerCutoff_core
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc) (hΔ : 0 < Δ)
     (hσs : 0 ≤ σs) (hσs1 : σs ≤ 1 / 100) (i : CGPMarkerIndex L) {p : X}
@@ -184,7 +144,6 @@ theorem cgpMarkerCutoff_core
     exact (L.slim.centre j.1 hj).cutoff_eq_one hΔ hσs hσs1 hp
   · exact L.edge.cutoff_eq_one ((Set.Finite.mem_toFinset _).mp j.2) (mem_ball.mp hp)
 
-/-- The original cores lie in the smooth domains. -/
 theorem cgpMarkerCore_subset
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc) (hΔ : 1 ≤ Δ)
     (i : CGPMarkerIndex L) :
@@ -198,7 +157,6 @@ theorem cgpMarkerCore_subset
   · change 3 * Δ * ρ j.1 ≤ 100 * Δ * ρ j.1
     nlinarith [hρ j.1]
 
-/-- Every point outside the zero stratum lies in the retained cloud (LC87's exhaustion). -/
 theorem exhaustion_cgpRetainedCloud
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc) (hΔ : 0 < Δ) {p : X}
     (hp : p ∉ scaledSplittingStratum.{0, 0} ρ hρ β 0) : p ∈ cgpRetainedCloud L := by
@@ -211,9 +169,6 @@ theorem exhaustion_cgpRetainedCloud
     rw [mem_ball]
     nlinarith [mul_pos hΔ (hρ j)]
 
-/-- **FC26** (`lem:fibration-projected-radii`) on the actual retained cloud of `𝓔⁰`: (AS) for every
-preimage of an image point with a positive retained marker, a full marker at every cloud point, and
-for EVERY pair of cloud preimages `|Σρ(q) − Σρ(p)| ≤ 2(|𝓔⁰p − 𝓔⁰q| + Σρ(p))`, `0 ≤ Σ ≤ 1/2`. -/
 theorem fc26_row (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (hΔ : 1 ≤ Δ) (hσs : 0 ≤ σs)
     (hσs1 : σs ≤ 1 / 100) (hΛ : 0 ≤ Λ) (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4) :
@@ -245,10 +200,6 @@ theorem fc26_row (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ 
     (fun i => ρ (cgpMarkerCentre L i)) (fun i => hρ _) (lipschitzWith_cgpMarker L Z)
     (fun z => hf z.1 z.2) (fun i z hz => hs i z.1 hz) hsg hsg1 ⟨p, hp⟩ ⟨q, hq⟩
 
-/-- **CFS07** (`lem:fibration-cloud-marker-scale-comparison`) on the actual retained cloud of `𝓔⁰`:
-for `L' ≥ 0`, `0 ≤ Σ` with `L'Σ ≤ 1/5`, (MC) for every pair of cloud preimages and for every
-selection of preimages over the image of the cloud; FC04's exact radius (the scale block of `𝓔⁰`)
-is `1`-Lipschitz on the image and gives the stronger ratio `4/5 … 5/4`. -/
 theorem cfs07_row (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (hΔ : 1 ≤ Δ) (hσs : 0 ≤ σs)
     (hσs1 : σs ≤ 1 / 100) (hΛ : 0 ≤ Λ) (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4) {L' sg : ℝ}

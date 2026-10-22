@@ -9,11 +9,11 @@ set_option autoImplicit false
 noncomputable section
 open scoped Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped _root_.Manifold ContDiff ENNReal
 
 universe u
@@ -24,7 +24,6 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
   PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
   PointedRiemannianManifold.t2TangentBundle
-
 
 structure FlowSequence where
   interval : ℕ → RealTimeInterval
@@ -62,13 +61,11 @@ structure NormalizedSequence (eps kappa sigma : ℝ) (Phi : ℝ → ℝ)
   higher_good : ∀ i t, t ∈ Set.Icc (-depth i) 0 → ∀ x,
     2 ≤ (term i).S.scalar t x → OrientedWitness (term i).S (orientation i) eps kappa x t
 
-
 def BoundedAtDistance {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     (X : NormalizedSequence.{u} eps kappa sigma Phi) : Prop :=
   ∀ rho : ℝ, 0 < rho → ∃ C : ℝ, ∀ i, ∀ y,
     metricDistance ((X.term i).S.base.metric 0) (X.term i).basepoint y ≤ rho →
       (X.term i).S.scalar 0 y ≤ C
-
 
 def TerminalDerivativeBounds {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     (X : NormalizedSequence.{u} eps kappa sigma Phi) : Prop :=
@@ -76,14 +73,12 @@ def TerminalDerivativeBounds {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     metricDistance ((X.term i).S.base.metric 0) (X.term i).basepoint y ≤ rho →
       curvDerivNorm (I := I3) a ((X.term i).S.base.metric 0) y ≤ C
 
-
 def MetricSourceCapture {X : PointedRiemannianSeq.{u, 0, 0} I3}
     {P : PointedRiemannianManifold.{u, 0, 0} I3} {f : ℕ → ℕ}
     (F : PointedRiemannianConvergenceMaps X P f) : Prop :=
   ∀ r : ℝ, 0 < r → ∀ᶠ i in Filter.atTop,
     riemannianBallOf (I := I3) (X.obj (f i)).metric (X.obj (f i)).basepoint r ⊆
       (F.partialDiffeomorph i) '' (F.partialDiffeomorph i).source
-
 
 theorem metricSourceCapture_of_metricConvergenceData
     {X : PointedRiemannianSeq.{u, 0, 0} I3}
@@ -110,7 +105,6 @@ theorem metricSourceCapture_of_metricConvergenceData
     (F.partialDiffeomorph k).symm.map_source ht,
     (F.partialDiffeomorph k).right_inv ht⟩
 
-
 def subsequenceMaps {X : PointedRiemannianSeq.{u, 0, 0} I3}
     {P : PointedRiemannianManifold.{u, 0, 0} I3} {f : ℕ → ℕ}
     (F : PointedRiemannianConvergenceMaps X P f) (k : ℕ → ℕ) (hk : StrictMono k) :
@@ -119,7 +113,6 @@ def subsequenceMaps {X : PointedRiemannianSeq.{u, 0, 0} I3}
   source_exhausts := F.source_exhausts.comp_subseq hk
   base_mem i := F.base_mem (k i)
   basepoint_map i := F.basepoint_map (k i)
-
 
 def MetricNoncollapsed (P : PointedRiemannianManifold.{u, 0, 0} I3)
     (kappa : ℝ) (scales : Set ℝ) : Prop :=
@@ -200,7 +193,7 @@ theorem noncollapse_passes_to_limit (X : PointedRiemannianSeq.{u, 0, 0} I3)
       (I := I3) (X := X) (L := P) (subseq := f) (Φ := F) conv hreference complete z
       hsj he hbuffer he
   obtain ⟨kc, hkc⟩ :=
-    DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.exists_pointed_ball_curvature_control
+    DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.exists_pointed_ball_curvature_control
       (I := I3) (X := X) (L := P) (subseq := f) (Φ := F) conv canonical_domains complete z
       hsj he hbuffer hcurvature
   obtain ⟨krad, hkrad⟩ := Filter.eventually_atTop.mp
@@ -299,7 +292,6 @@ def ConvergesOn {X : FlowSequence.{u}} {P : PointedRiemannianManifold.{u, 0, 0} 
         (fun s => (X.term (f i)).S.base.metric s) (F.partialDiffeomorph i)
         K (Set.Icc a b) order eps)
 
-
 structure BackwardExtension {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     {X : NormalizedSequence.{u} eps kappa sigma Phi} (L : TerminalLimit X)
     (D : RealTimeInterval) where
@@ -315,7 +307,7 @@ structure BackwardExtension {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
   compact_time_bound : ∀ a b : ℝ, a ≤ b → Set.Icc a b ⊆ D.carrier →
     ∃ C : ℝ, ∀ t ∈ Set.Icc a b, ∀ x, FlowMetricBall.rmNormSq solution t x ≤ C
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 end
 
@@ -323,10 +315,10 @@ noncomputable section
 open Filter Set
 open scoped Topology Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Integral.Measure
 
 universe u
@@ -355,6 +347,6 @@ theorem metricNoncollapsed_atTime_of_spatiallyKappaNoncollapsedBelowScale
     riemannianBallOf] at hvol ⊢
   with_unfolding_all exact hvol
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 end

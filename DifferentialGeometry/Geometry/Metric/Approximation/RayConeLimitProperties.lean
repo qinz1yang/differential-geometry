@@ -2,34 +2,6 @@ import DifferentialGeometry.Geometry.Metric.Approximation.RayConeAtInfinity
 import DifferentialGeometry.Topology.MetricSpace.GeodesicMidpoint
 import Mathlib.Topology.MetricSpace.HausdorffDimension
 
-/-!
-# The cone at infinity is geodesic, nonnegatively curved, and of no larger dimension
-
-Tier T4 of the Tits-cone producer of chapter 13 (design
-`docs/geometrization/chapter13/design-tits-cone-20261004.md` §3 "Tier 2", §4 table; required by the
-external review `build-logs/inbox/review-tits-cone.md` §9). It completes the LC21 package
-(`docs/geometrization/blueprint/master207A.tex:20789`) with the additional properties LFR59 lists
-(A:29862–29885): the ray cone `RayCone hcomp q` of tier T3 is
-
-* nonnegatively curved in the four-point sense (`fourPointComparison_rayCone`), from the general
-  kernel `fourPointComparison_zero_of_tendsto_mul_dist`: four-point comparison `0` passes to a metric
-  space whose distances are limits of scaled distances of `Y` (the comparison angle is scale
-  invariant and continuous where its first two sides are positive; the pattern of
-  `fourPointComparison.closure_zero`);
-* geodesic (`rayCone_segments`), from approximate midpoints (`RayCone.exists_approx_midpoint`: the
-  metric midpoint of two far points of `Y`, moved onto a ray by tier T2's density `exists_ray_near`,
-  or replaced by the apex when it stays near `q`), properness (`properSpace_rayCone`) and the existing
-  `Metric.exists_metric_segment_of_approximate_midpoints`;
-* of Hausdorff dimension at most that of `Y` (`dimH_univ_rayCone_le`): the radial projection
-  `rayConeProj hcomp 1` maps the ray union ONTO the cone (`rayConeProj_one_surjective`) and is
-  `1`-Lipschitz (T1's chord monotonicity), so Mathlib's `LipschitzWith.dimH_range_le` applies to
-  the whole cone, with no density or closure step.
-
-`exists_cone_at_infinity_package_of_fourPointComparison_zero` is the full LC21 package: the
-conclusion of (F) together with `CompleteSpace C`, segments in `C`, `fourPointComparison 0` on `C`
-and `dimH C ≤ dimH Y`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -37,17 +9,12 @@ noncomputable section
 open Set Filter Metric
 open scoped NNReal Topology
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 
 universe u
 
-/-! ## Four-point comparison passes to limits of scaled distances -/
-
-/-- If every distance of `C` is the limit of the scaled distances `lam i * d(P i z, P i w)` of
-lifts in a space `X` with nonnegative four-point comparison, then `C` has nonnegative four-point
-comparison. -/
 theorem fourPointComparison_zero_of_tendsto_mul_dist {ι Z X C : Type*} [MetricSpace X]
     [MetricSpace C] {l : Filter ι} [l.NeBot] (hX : fourPointComparison 0 (univ : Set X))
     {π : Z → C} (hπ : Function.Surjective π) (P : ι → Z → X) {lam : ι → ℝ}
@@ -95,8 +62,6 @@ theorem fourPointComparison_zero_of_tendsto_mul_dist {ι Z X C : Type*} [MetricS
 
 variable {Y : Type u} [mY : MetricSpace Y]
 
-/-- (b) The ray cone has nonnegative four-point comparison: its distances are the limits of the
-distances of `(n + 1)⁻¹ Y` (T1's I3). -/
 theorem fourPointComparison_rayCone (hcomp : fourPointComparison 0 (univ : Set Y)) (q : Y) :
     fourPointComparison 0 (univ : Set (RayCone hcomp q)) :=
   fourPointComparison_zero_of_tendsto_mul_dist (l := atTop) hcomp (RayCone.surjective_mk hcomp q)
@@ -105,21 +70,16 @@ theorem fourPointComparison_rayCone (hcomp : fourPointComparison 0 (univ : Set Y
     (fun z w => (tendsto_rayConeApprox_dist hcomp q z w).congr fun n => by
       rw [rayConeApprox_dist, div_eq_inv_mul])
 
-/-! ## Hausdorff dimension -/
-
-/-- The radial projection at scale `1` maps the ray union ONTO the cone. -/
 theorem rayConeProj_one_surjective (hcomp : fourPointComparison 0 (univ : Set Y)) (q : Y) :
     Function.Surjective (rayConeProj hcomp 1 (q := q)) := by
   intro z
   obtain ⟨⟨σ, hσ, b⟩, rfl⟩ := RayCone.surjective_mk hcomp q z
   exact ⟨⟨σ b, mem_rayUnion hσ b⟩, by rw [rayConeProj_mk_of_ray, one_mul]⟩
 
-/-- The radial projection at scale `c` is `c`-Lipschitz. -/
 theorem lipschitzWith_rayConeProj (hcomp : fourPointComparison 0 (univ : Set Y)) (q : Y)
     (c : ℝ≥0) : LipschitzWith c (rayConeProj hcomp c (q := q)) :=
   LipschitzWith.of_dist_le_mul fun x y => dist_rayConeProj_le hcomp c x y
 
-/-- (c) The cone has Hausdorff dimension at most that of the ray union. -/
 theorem dimH_univ_rayCone_le_rayUnion (hcomp : fourPointComparison 0 (univ : Set Y)) (q : Y) :
     dimH (univ : Set (RayCone hcomp q)) ≤ dimH (rayUnion q) := by
   rw [← (rayConeProj_one_surjective hcomp q).range_eq]
@@ -128,16 +88,10 @@ theorem dimH_univ_rayCone_le_rayUnion (hcomp : fourPointComparison 0 (univ : Set
     _ = dimH (rayUnion q) := by
         rw [← isometry_subtype_coe.dimH_image, image_univ, Subtype.range_coe]
 
-/-- (c) The cone has Hausdorff dimension at most that of `Y`. -/
 theorem dimH_univ_rayCone_le (hcomp : fourPointComparison 0 (univ : Set Y)) (q : Y) :
     dimH (univ : Set (RayCone hcomp q)) ≤ dimH (univ : Set Y) :=
   (dimH_univ_rayCone_le_rayUnion hcomp q).trans (dimH_mono (subset_univ _))
 
-/-! ## Geodesicity -/
-
-/-- (a) Approximate midpoints in the ray cone: the metric midpoint of `γ(a t)` and `σ(b t)` in `Y`
-for a large `t`, moved onto a nearby ray (T2's I5) at the same radius, or replaced by the apex if it
-stays near `q`. -/
 theorem RayCone.exists_approx_midpoint (hcomp : fourPointComparison 0 (univ : Set Y))
     [ProperSpace Y]
     (hsegments : ∀ a b : Y, ∃ f : Icc (0 : ℝ) 1 → Y, Continuous f ∧
@@ -255,8 +209,6 @@ theorem RayCone.exists_approx_midpoint (hcomp : fourPointComparison 0 (univ : Se
       have h : (b : ℝ) * t < (D / 2 + ε) * t := by linarith
       exact (lt_of_mul_lt_mul_right h htR.le).le
 
-/-- (a) The ray cone is geodesic: constant-speed segments between any two points, in the form
-(F) takes as its segment hypothesis. -/
 theorem rayCone_segments (hcomp : fourPointComparison 0 (univ : Set Y)) [ProperSpace Y]
     (hsegments : ∀ a b : Y, ∃ f : Icc (0 : ℝ) 1 → Y, Continuous f ∧
       f ⟨0, by norm_num⟩ = a ∧ f ⟨1, by norm_num⟩ = b ∧
@@ -269,13 +221,6 @@ theorem rayCone_segments (hcomp : fourPointComparison 0 (univ : Set Y)) [ProperS
   exact Metric.exists_metric_segment_of_approximate_midpoints
     fun x y ε hε => RayCone.exists_approx_midpoint hcomp hsegments q x y hε
 
-/-! ## The full LC21 package -/
-
-/-- The LC21 cone-at-infinity package with the properties LFR59 lists: a proper space `Y` with
-segments and nonnegative four-point comparison has a cone at infinity `(C, o)`, fixed before `ε`,
-with AC82 radial data, proper and complete, geodesic, with nonnegative four-point comparison and
-`dimH C ≤ dimH Y`, and Kleiner–Lott `ε`-maps from every blow-down `(R⁻¹ Y, q)`, `R ≥ R₀(ε)`.
-Bounded `Y` has the one-point cone; otherwise `C` is the ray cone (the cone of (F)). -/
 theorem exists_cone_at_infinity_package_of_fourPointComparison_zero
     {Y : Type u} [mY : MetricSpace Y] [ProperSpace Y]
     (hcomp : fourPointComparison 0 (univ : Set Y))
@@ -313,4 +258,4 @@ theorem exists_cone_at_infinity_package_of_fourPointComparison_zero
       fourPointComparison_rayCone hcomp q, dimH_univ_rayCone_le hcomp q,
       fun ε hε hε1 => exists_kleinerLottApprox_rayCone hcomp hsegments hγ₀ hε hε1⟩
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

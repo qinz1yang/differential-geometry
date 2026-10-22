@@ -1,21 +1,17 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementarizeProof
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Flatten
 
-/-!
-Raw certificates from actual product cut systems and compatible local product refinements.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 def rawGraphPresentation_of_productCutSystem {W : CompactCarrier.{u}} {k : CarrierModel}
     (S : EmbeddedCutSystem W k) (C : S.ProductCertificate) : RawGraphPresentation W :=
@@ -76,4 +72,4 @@ theorem rawGraphPresentation_of_productRefinement_counts {W : CompactCarrier.{u}
     (rawGraphPresentation_of_productRefinement T R).externalCount = T.externalCount :=
   ⟨rfl, rfl, rfl⟩
 
-end GC.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

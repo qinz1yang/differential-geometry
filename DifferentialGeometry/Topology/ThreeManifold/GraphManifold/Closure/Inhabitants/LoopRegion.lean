@@ -1,16 +1,11 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopCornerBase
 
-/-!
-The true circle region lifts the actual compact cornered base through the native orbit projection.
-It retains the same original rim quadrants and is exactly the shell with its two corner fills.
--/
-
 set_option autoImplicit false
 noncomputable section
-open Set Function Metric Manifold DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint
-open GC.GraphManifold
+open Set Function Metric Manifold DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 def loopCircleLift (A : Set loopCircleBase) : Set SphereCarrier.{0} :=
   Subtype.val '' (loopCircleProjection ⁻¹' A)
@@ -151,7 +146,6 @@ theorem loopCircleRegion_shell_fills : loopCircleRegion = loopRoundedShell ∪
   rw [loopCircleRegion, loopCircleCornerBase, hu, loopCircleLift_rounded, hi]
   simp_rw [loopCircleLift_fill]
 
-
 theorem loopCircleRegion_cover :
     (((⋃ k, Set.range (standardLoopBallHandleCycle.ball k).map) ∪
       ⋃ k, Set.range (standardLoopBallHandleCycle.handle k).map) ∪
@@ -185,4 +179,4 @@ theorem loopCircleRegion_cover :
     exact Or.inl hs
   · exact Or.inl (Or.inr hk)
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

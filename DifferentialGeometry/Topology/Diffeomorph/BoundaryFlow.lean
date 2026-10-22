@@ -5,7 +5,6 @@ import Mathlib.Geometry.Manifold.LocalDiffeomorph
 import Mathlib.Geometry.Manifold.Algebra.LieGroup
 import Mathlib.Topology.OpenPartialHomeomorph.IsImage
 import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
-
 import Mathlib.Tactic.Ring
 
 open Set Filter

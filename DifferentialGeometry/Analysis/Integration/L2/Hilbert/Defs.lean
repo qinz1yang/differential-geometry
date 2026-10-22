@@ -10,7 +10,6 @@ import Mathlib.Analysis.InnerProductSpace.Completion
 
 noncomputable section
 
-
 open Manifold MeasureTheory Set Filter Bundle DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal BigOperators Matrix
   RealInnerProductSpace InnerProductSpace

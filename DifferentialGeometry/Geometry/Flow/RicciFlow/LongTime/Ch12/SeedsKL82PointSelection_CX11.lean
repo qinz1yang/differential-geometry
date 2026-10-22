@@ -7,11 +7,8 @@ noncomputable section
 
 open Set
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-/-- A bounded weighted-curvature selection, valid without a compactness or
-maximum-attainment assumption. This is the radial part of KL (45.5)--(45.6).
-The available curvature-scale radius is retained in the last inequality. -/
 theorem exists_radial_curvature_selection_CX11
     {X : Type*} (S : Set X) (Q d : X → ℝ) {r Λ : ℝ}
     (hΛ : 0 < Λ) (hQ : BddAbove (Q '' S))
@@ -62,8 +59,6 @@ theorem exists_radial_curvature_selection_CX11
     have hh := Real.sqrt_lt_sqrt (by positivity : 0 ≤ Λ / 2) hscore
     rwa [Real.sqrt_mul hxg.1.le, Real.sqrt_sq hmargin.le] at hh
 
-/-- Points outside the age cutoff in (45.5) have scalar curvature at most twice
-the selected value on the selected backward time window. -/
 theorem scalar_le_two_of_age_cutoff_CX11 {a t s α Q R : ℝ}
     (hα : 0 < α) (hQ : 0 < Q) (hage : α ≤ Q * (t - a))
     (hwindow : t - α / (2 * Q) ≤ s) (hcutoff : R * (s - a) ≤ α) :
@@ -79,4 +74,4 @@ theorem scalar_le_two_of_age_cutoff_CX11 {a t s α Q R : ℝ}
   have hh := mul_nonneg (show 0 ≤ R by linarith) (sub_nonneg.mpr hage')
   nlinarith
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

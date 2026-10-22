@@ -1,28 +1,17 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.SolidTorusRimFibreSTR
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.SolidTorusRimFibreSTR
 import Mathlib.Analysis.InnerProductSpace.Calculus
-
-/-!
-# S-SOLIDTORUS4 (suffix `_STR`), G7 part 3: the face functions of `C₁` and the fibre / face tests
-
-The three face functions of `C₁ = {5/8 ≤ ‖q‖² ≤ 15/16, Re q ≤ κ}` on the circle base of the rows
-(`gCusp`, `gVert`, `gBall`: all `≤ 0` on `C₁`, planar and explicit), their smoothness and
-differentials (`mfderiv_planar_STR` carries the ambient derivative through the three open
-subtypes), the characterization of the base `C₁` (`mem_cbase_STR`) and the tests
-`fibre ⊆ face ↔ g = 0` (`fibre_cusp_iff_STR`, `fibre_ball_iff_STR`, `fibre_vert_iff_STR`).
--/
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology RealInnerProductSpace
 
-namespace GC.GraphManifold.Assembly.FC39P0.SolidTorusSTR
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.SolidTorusSTR
 
-open GC.GraphManifold.Assembly.FC39P0.SolidTorusSTI GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.SolidTorusSTI DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 local instance carrierCharts_FaceFnsSTR : ChartedSpace (EuclideanHalfSpace 3) Wc.Carrier := by
   change ChartedSpace (EuclideanHalfSpace 3) solidTorusSet.{0}
@@ -32,7 +21,6 @@ local instance carrierSmooth_FaceFnsSTR : IsManifold (𝓡∂ 3) ∞ Wc.Carrier 
   change IsManifold (𝓡∂ 3) ∞ solidTorusSet.{0}
   exact inferInstance
 
-/-- The planar vector of a point of the circle base of the rows. -/
 def vOf_STR (c : rows_STR.circle.Base) : EuclideanSpace ℝ (Fin 2) := c.val.val.val
 
 theorem qOf_eq_STR (c : rows_STR.circle.Base) : qOfBase_STR c.1 = modelPlaneComplex (vOf_STR c) :=
@@ -41,14 +29,12 @@ theorem qOf_eq_STR (c : rows_STR.circle.Base) : qOfBase_STR c.1 = modelPlaneComp
 theorem norm_q_sq_STR (c : rows_STR.circle.Base) : ‖qOfBase_STR c.1‖ ^ 2 = ‖vOf_STR c‖ ^ 2 := by
   rw [qOf_eq_STR, LinearIsometryEquiv.norm_map]
 
-/-- The real part as a continuous linear form on the plane model. -/
 def reL_STR : EuclideanSpace ℝ (Fin 2) →L[ℝ] ℝ :=
   Complex.reCLM.comp modelPlaneComplex.toContinuousLinearEquiv.toContinuousLinearMap
 
 theorem reL_apply_STR (w : EuclideanSpace ℝ (Fin 2)) : reL_STR w = w 0 := by
   simp [reL_STR, modelPlaneComplex]
 
-/-- The face functions on the plane model. -/
 def gCusp_STR (z : EuclideanSpace ℝ (Fin 2)) : ℝ := 5 / 8 - ‖z‖ ^ 2
 
 def gVert_STR (z : EuclideanSpace ℝ (Fin 2)) : ℝ := ‖z‖ ^ 2 - 15 / 16
@@ -77,7 +63,6 @@ theorem contDiff_gVert_STR : ContDiff ℝ ∞ gVert_STR :=
 theorem contDiff_gBall_STR : ContDiff ℝ ∞ gBall_STR :=
   reL_STR.contDiff.sub contDiff_const
 
-/-- The face functions as functions on the circle base of the rows. -/
 def phiCusp_STR (c : rows_STR.circle.Base) : ℝ := gCusp_STR (vOf_STR c)
 
 def phiVert_STR (c : rows_STR.circle.Base) : ℝ := gVert_STR (vOf_STR c)
@@ -91,7 +76,6 @@ theorem contMDiff_phi_STR {g : EuclideanSpace ℝ (Fin 2) → ℝ} (hg : ContDif
     ContMDiff (𝓡 2) 𝓘(ℝ, ℝ) ∞ (fun c : rows_STR.circle.Base => g (vOf_STR c)) :=
   hg.contMDiff.comp contMDiff_vOf_STR
 
-/-- The differential of an ambient function through the three open subtypes. -/
 theorem mfderiv_planar_STR {g : EuclideanSpace ℝ (Fin 2) → ℝ}
     {g' : EuclideanSpace ℝ (Fin 2) →L[ℝ] ℝ}
     (c : rows_STR.circle.Base) (hg : HasFDerivAt g g' (vOf_STR c)) :
@@ -108,4 +92,4 @@ theorem mfderiv_planar_STR {g : EuclideanSpace ℝ (Fin 2) → ℝ}
     exact hg.fderiv
   exact h1.trans (h2.trans (h3.trans h4))
 
-end GC.GraphManifold.Assembly.FC39P0.SolidTorusSTR
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.SolidTorusSTR

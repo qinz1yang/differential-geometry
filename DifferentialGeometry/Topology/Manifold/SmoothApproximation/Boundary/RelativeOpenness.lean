@@ -5,24 +5,6 @@ import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.Basic
 import DifferentialGeometry.Topology.Manifold.InteriorChart
 import Mathlib.Topology.Connected.Clopen
 
-/-!
-# Openness of diffeomorphisms relative to the boundary (W2 with boundary)
-
-`eventually_exists_diffeomorph_of_rel_chart_tendsto`: let `h : A ≃ₘ^n⟮I, J⟯ B` be a `C^n`
-diffeomorphism (`1 ≤ n`) of manifolds whose models may have boundary, `A` compact Hausdorff, `h`
-smooth on an open `O ⊇ ∂A`. If smooth maps `hs j` agree with `h` on `O`, converge to `h` locally
-uniformly, and converge chart-wise in `C^m` (`1 ≤ m`) on compact subsets of chart targets inside
-the interior of the model range, then eventually every `hs j` is a smooth diffeomorphism of
-manifolds with boundary.
-
-Local step at interior points (`exists_isOpen_eventually_injOn_isLocalDiffeomorphAt`): the
-Euclidean kernel `eventually_injOn_isInvertible_fderiv_of_mapCPConvergenceOn` on a small ball of
-the interior chart, the interior charts `interiorChart` as coordinates, and
-`DifferentiableAt.mem_interior_convex_of_surjective_fderiv` to keep the images interior. On `O`
-the maps equal `h`, a smooth local diffeomorphism there by `isLocalDiffeomorphAt_of_eqOn_diffeomorph`.
-The global step is W-1's: separation off the pieces, clopen range, components.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -42,7 +24,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {B : Type*} [TopologicalSpace B] [ChartedSpace H' B] [IsManifold J ∞ B]
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ A] in
-/-- The interior of an extended chart target is its part in the interior of the model range. -/
 theorem interior_extChartAt_target (p : A) :
     interior (extChartAt I p).target = (extChartAt I p).target ∩ interior (range I) := by
   apply Subset.antisymm
@@ -50,7 +31,6 @@ theorem interior_extChartAt_target (p : A) :
   · exact interior_maximal inter_subset_left (isOpen_extChartAt_target_inter_interior p)
 
 omit [FiniteDimensional ℝ E'] in
-/-- **Local step at an interior point.** -/
 theorem exists_isOpen_eventually_injOn_isLocalDiffeomorphAt {m : ℕ} (hm : 1 ≤ m)
     {h : A → B} (hh : ContMDiff I J 1 h) {hs : ℕ → A → B} (hsm : ∀ j, ContMDiff I J ∞ (hs j))
     (hconv : ∀ (p : A) (q : B) (K : Set E), IsCompact K → K ⊆ (extChartAt I p).target →
@@ -148,7 +128,7 @@ theorem exists_isOpen_eventually_injOn_isLocalDiffeomorphAt {m : ℕ} (hm : 1 �
     refine hj.1 (ball_subset_closedBall hx.2.2) (ball_subset_closedBall hx'.2.2) ?_
     change ψ (hs j (φ.symm (φ x))) = ψ (hs j (φ.symm (φ x')))
     rw [φ.left_inv hx.1, φ.left_inv hx'.1, hxx']
-  · -- coordinates: interior charts at `a` and `h a`
+  ·
     let c := interiorChart I ∞ a
     let d := interiorChart J ∞ (h a)
     have hxc : x ∈ c.source := by
@@ -182,10 +162,6 @@ theorem exists_isOpen_eventually_injOn_isLocalDiffeomorphAt {m : ℕ} (hm : 1 �
 variable [T2Space A] [CompactSpace A]
 
 omit [FiniteDimensional ℝ E'] in
-/-- **W2 relative to the boundary.** Smooth maps that agree with a `C^n` diffeomorphism `h`
-(`1 ≤ n`) on an open `O ⊇ ∂A` where `h` is smooth, converge to it locally uniformly and
-chart-wise in `C^m` (`1 ≤ m`) on interior compacta, are eventually smooth diffeomorphisms of
-manifolds with boundary. -/
 theorem eventually_exists_diffeomorph_of_rel_chart_tendsto {n : ℕ∞ω} (hn : 1 ≤ n)
     (h : A ≃ₘ^n⟮I, J⟯ B) {m : ℕ} (hm : 1 ≤ m) {O : Set A} (hO : IsOpen O)
     (hbO : I.boundary A ⊆ O) (hsmO : ContMDiffOn I J ∞ h O)
@@ -209,7 +185,6 @@ theorem eventually_exists_diffeomorph_of_rel_chart_tendsto {n : ℕ∞ω} (hn : 
   have : LocallyConnectedSpace H' :=
     J.isClosedEmbedding.isEmbedding.toHomeomorph.isOpenEmbedding.locallyConnectedSpace
   have : LocallyConnectedSpace B := ChartedSpace.locallyConnectedSpace H' B
-  -- local pieces
   have hpiece : ∀ a : A, ∃ N : Set A, IsOpen N ∧ a ∈ N ∧ ∀ᶠ j in atTop,
       InjOn (hs j) N ∧ ∀ x ∈ N, IsLocalDiffeomorphAt I J ∞ (hs j) x := by
     intro a
@@ -229,7 +204,6 @@ theorem eventually_exists_diffeomorph_of_rel_chart_tendsto {n : ℕ∞ω} (hn : 
   have hpieces : ∀ᶠ j in atTop, ∀ a ∈ t,
       InjOn (hs j) (N a) ∧ ∀ x ∈ N a, IsLocalDiffeomorphAt I J ∞ (hs j) x :=
     (eventually_all_finset t).2 fun a _ => hNev a
-  -- separation off the pieces
   set Z : Set (A × A) := univ \ ⋃ a ∈ t, N a ×ˢ N a with hZdef
   have hZ : IsCompact Z :=
     isCompact_univ.diff (isOpen_biUnion fun a _ => (hNo a).prod (hNo a))
@@ -246,7 +220,6 @@ theorem eventually_exists_diffeomorph_of_rel_chart_tendsto {n : ℕ∞ω} (hn : 
     refine ⟨N₁ ×ˢ N₂, prod_mem_nhds hN₁ hN₂, ?_⟩
     filter_upwards [hev₁, hev₂] with j hj₁ hj₂ z hz'
     exact hdisj.ne_of_mem (hj₁ hz'.2.1) (hj₂ hz'.2.2)
-  -- every connected component of `B` is eventually met
   obtain ⟨t', ht'⟩ := isCompact_univ.elim_finite_subcover (fun b : B => connectedComponent b)
     (fun _ => isOpen_connectedComponent) (fun b _ => mem_iUnion.2 ⟨b, mem_connectedComponent⟩)
   have hcomp : ∀ᶠ j in atTop, ∀ b ∈ t', hs j (h.symm b) ∈ connectedComponent b := by

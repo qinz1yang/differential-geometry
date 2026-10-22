@@ -2,29 +2,24 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.CompactPatch
 
 set_option autoImplicit false
 
-/-!
-# CP1-D6 (7): compact-set strengthening of `static_patches` and the global kernel statement
--/
-
 noncomputable section
-open Set Manifold DifferentialGeometry DifferentialGeometry.Topology GC.Topology
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology GC.Surgery GC.LongTime
+open Set Manifold DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.RicciFlow.Surgery DifferentialGeometry.RicciFlow.LongTime
 open DifferentialGeometry.Geometry.Hyperbolic
 open scoped Manifold ContDiff
 
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u v
 
 section Main
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {Hm : FiniteVolumeHyperbolicModel.{u}} {T₀ : ℝ} {α : ℝ → ℝ}
   {domain : ℝ → TopologicalSpace.Opens Hm.Carrier}
   {f : (t : ℝ) → T₀ ≤ t → Hm.Carrier → (postStage F.observation t).Carrier}
   {X : Type v} [TopologicalSpace X]
 
-/-- A single glued window datum around a time `τ₀`, built from finitely many patches. -/
 theorem exists_window_CPD6 [CompactSpace X] (ι : C(X, Hm.Carrier)) (x : X) {τ₀ : ℝ}
     (hτ₀ : T₀ ≤ τ₀)
     (hpt : ∀ y : X, ∃ (x₀ : Hm.Carrier) (p : PersistentModelPatch F Hm T₀ α domain f τ₀ x₀),
@@ -89,8 +84,6 @@ theorem exists_window_CPD6 [CompactSpace X] (ι : C(X, Hm.Carrier)) (x : X) {τ�
   · intro t ht
     exact mem_iInter.mpr fun k => ⟨mem_iInter.mp ht.1 k, ht.2⟩
 
-/-- IMS01 on `[T₀, ∞)` for a compact preconnected marked space: patches around every point of
-`ι (X)` at every time `τ ≥ T₀` suffice (no common patch needed). -/
 theorem kernel_const_Ici_pointwise_CPD6 [CompactSpace X] [PreconnectedSpace X]
     (ι : C(X, Hm.Carrier))
     (hpt : ∀ τ : ℝ, T₀ ≤ τ → ∀ y : X, ∃ (x₀ : Hm.Carrier)
@@ -114,13 +107,9 @@ end Main
 
 section Cores
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g} {K : ℕ}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
   {X : Type v} [TopologicalSpace X]
 
-/-- Compact-set strengthening of `static_patches` in the form needed for IMS01: for a compact
-preconnected marked space `X` mapped into the `i`-th model so that it lies in the domain at all
-times `t ≥ start`, the kernel of `π₁ X → π₁ M_t` induced by the actual cores is constant on
-`[start, ∞)`. -/
 theorem kernel_const_Ici_compact_CPD6 (cores : PersistentHyperbolicCores F K)
     (i : Fin cores.count) [CompactSpace X] [PreconnectedSpace X]
     (ι : C(X, (cores.model i).Carrier))
@@ -136,4 +125,4 @@ theorem kernel_const_Ici_compact_CPD6 (cores : PersistentHyperbolicCores F K)
 
 end Cores
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

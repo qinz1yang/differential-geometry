@@ -5,7 +5,6 @@ import DifferentialGeometry.Geometry.Comparison.Variation.PerpendicularFrame.Bas
 import DifferentialGeometry.Geometry.Comparison.Variation.SecondVariation.Basic
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Ricci.Basic
 
-
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false

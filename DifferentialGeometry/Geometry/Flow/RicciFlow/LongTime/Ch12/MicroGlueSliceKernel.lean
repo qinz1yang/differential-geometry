@@ -2,22 +2,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.MicroGlueLateR
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.MicroGlueSliceTransfer
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.MicroGlueVolumeTest
 
-/-!
-# CH12-O3, group 5: the micro-scale scalar bound at a late regular slice (P1–P5)
-
-`micro_slice_scalar_bound_O3`: under P2, P4, P5, for every `w > 0`, `A > 0`, `Cq` there are
-`Q, Λ, Dcap, T` such that at every regular slice `s` with `T ≤ s.time` there is a late record family
-(from P5, cap windows of radius `≥ Rrad`) on the slice history with the following property: for every
-test ball `B(p₀, r)` of `s.metric` (`sec ≥ -r⁻²`, `vol ≥ w r³`), every `y ∈ B(p₀, r/8)` with
-`(neckRadius t)⁻² ≤ Cq R(y)`, `Λ ≤ R(y)`, `Λ ≤ R(y) t`, `Λ ≤ (r/8)√R(y)`, and `y` not in a recent
-late cap window (radius `Dcap + 1`, age `≤ 1/scale`), one has `R ≤ Q R(y)` on `B(y, A/√R(y))`.
-
-Ingredients: the surgery-tolerant local-κ kernel with late records
-(`exists_scalar_bound_at_distance_of_not_capWindowPoint_closed_late_O3L`), the slice transfer
-(`MicroGlueSliceTransfer.lean`: canonical witnesses, P2 slab bounds, gradient, pinching) and the
-`w`-volume test (`local_volume_of_volume_test_O3`, κ = κ(w)).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -26,19 +10,19 @@ open Set Filter
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {δ : ℝ → ℝ}
 
-theorem micro_slice_scalar_bound_O3 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
+theorem micro_slice_scalar_bound_O3 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (hP4 : P4_O2 Hp) (Ctime : ℝ≥0) (hP2 : P2_O2 Hp Ctime) (hP5 : P5_O3 Hp)
     (w : ℝ) (hw : 0 < w) (A : ℝ) (hA : 0 < A) (Cq : ℝ) :
     ∃ Q Λ Dcap T : ℝ, 1 ≤ Q ∧ 1 ≤ Λ ∧ StandardCap.transitionEnd < Dcap ∧
@@ -101,4 +85,4 @@ theorem micro_slice_scalar_bound_O3 (Hp : GC.LongTime.AnalyticSurgeryProfile F �
     (sliceSlab_derivative_O3 Hp s Ctime _ hP2 le_rfl) (sliceSlab_gradient_O3 Hp s _ le_rfl)
     hpin1 hpin2 hloc hρ hnot z hz
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

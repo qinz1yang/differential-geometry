@@ -5,7 +5,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle Filter Manifold MeasureTheory Set
 open scoped Manifold Topology ContDiff
@@ -40,4 +40,4 @@ theorem tendsto_forward_unique_cutoff_energy
     (f := fun x => forwardUniqueDensity (I := I) g₁ g₂ t x) hden
   simpa only [forwardUniqueEnergy] using h
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

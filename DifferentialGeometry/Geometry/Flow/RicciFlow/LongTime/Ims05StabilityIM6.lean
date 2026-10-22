@@ -1,20 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ims05EigenIM6
 import DifferentialGeometry.Analysis.Elliptic.Euclidean.EigenfunctionComplex_EG
 
-/-!
-# c3 再收缩：S-W-EIG 的正第一特征函数接入，IMS05′ 只剩共形稳定性（O-W-IMS06 G6，后缀 `_IM6`）
-
-G5 的 `hU`（`u`、`qq`、`μ` 的存在 + B̄ 上 `qq ≥ σ/2` + 特征方程）由下面三件给出：
-* (3) `u`：S-W-EIG `exists_positive_first_eigenfunction_complex_EG`，`Ω = ball 0 ρ′`（`ρ′ < 1`，
-  `B̄ ⊆ Ω`，`closure Ω ⊆ ball 0 1`），权 `ρ = lam`、势 `W = lam · VJ`；
-* (2) `qq := K − VJ`（`K = −Δ log lam / (2 lam)`，平面共形曲率公式）；`VJ ≤ K − R/2`（S-W-STAB G3 的
-  `VJ ≤ S_{gN}/2 − R/2` 在共形坐标下）+ B̄ 上 `R ≥ σ` ⇒ `qq ≥ R/2 ≥ σ/2`；
-* 特征方程 `−Δu + lam VJ u = μ lam u` ⇔ `Δu = lam (K − qq − μ) u`（代数）。
-剩下的显式前提只有共形坐标下的稳定性 `hstab`（EIG 的 `hstab` 形，对 `ball` 内任意开 `Ω`）、`VJ` 光滑与
-`hVJle`——即 S-W-STAB-2 G1–G3（`IsMorreyDisk.planar_stability_WS2`，`_HC2` 实例在其 G3）的输出形状；
-`‖fderiv φ‖² = (∂₁φ)² + (∂_Iφ)²` 与 `S_{gN}/2 = K` 的换写在收缩时补。
--/
-
 set_option autoImplicit false
 noncomputable section
 open Set MeasureTheory Filter Manifold
@@ -22,12 +8,11 @@ open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Top
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Analysis.Sobolev.Euclidean
 open scoped Manifold ContDiff ENNReal NNReal Topology
 
-namespace GC.LongTime
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-/-- 平面共形曲率 `K = −Δ log lam / (2 lam)` 在开盘上连续（`lam` 光滑且正）。 -/
 theorem continuousOn_conformalCurvature_IM6 [FiniteDimensional ℝ E]
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {q : C(closedDisk, M)}
     (hq : DiskSmoothInterior (E := E) q)
@@ -45,8 +30,6 @@ theorem continuousOn_conformalCurvature_IM6 [FiniteDimensional ℝ E]
     continuousAt_const.mul (hlam.continuousOn.continuousAt (Metric.isOpen_ball.mem_nhds hz))
   exact (hlog.continuousAt_laplacian.neg.div hden (by positivity)).continuousWithinAt
 
-/-- **c3（再收缩版）**：开盘内光滑、共形、浸入的盘 + 共形坐标下的稳定性（`VJ` 光滑、
-`VJ ≤ K − R/2`、`hstab`：EIG 形）⇒ S-W-NECK G4 的 `hIMS05`（`σ` 版）。 -/
 theorem ims05_radius_bound_of_planarStability_IM6 [FiniteDimensional ℝ E]
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {q : C(closedDisk, M)}
     (hq : DiskSmoothInterior (E := E) q)
@@ -112,4 +95,4 @@ theorem ims05_radius_bound_of_planarStability_IM6 [FiniteDimensional ℝ E]
         lam z * VJ z * u z - μ * lam z * u z by ring]
     linarith
 
-end GC.LongTime
+end DifferentialGeometry.RicciFlow.LongTime

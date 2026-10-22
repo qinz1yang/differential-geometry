@@ -7,7 +7,7 @@ open Set Manifold
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 variable (H : ObservedHistory.{u}) (first : Fin (H.eventCount + 1))
@@ -94,4 +94,4 @@ theorem riemannianEDistOf_exp_bounds_backwardSurvivorFootprint
   simpa [H.backwardSurvivorFootprintMap_point, ThreeSpace,
     show (3 : ℝ) ^ 2 = 9 by norm_num] using hd
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

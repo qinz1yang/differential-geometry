@@ -1,34 +1,18 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySeamCollar
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.SphereCutCarrier
 
-/-!
-# Consumers of the B2-interior seams
-
-Two concrete consumers of `AssemblySeamCollar.lean`.
-
-* `exists_torusSeam_sides_of_regular_level`: the negative half of the produced torus seam lies in
-  the sublevel `{f ≤ c}` and the positive half in the superlevel `{c ≤ f}`; this is the shape of the
-  side clauses `torusSide_neg` / `torusSide_pos` of the assembly certificate when the two sides are
-  the B1-interior and B1-complement pieces of the same function.
-* `exists_sphereCutCarrier_of_regular_sphere_level`: a regular sphere level that stays away from
-  the closures of the external port collars is cut by the existing sphere-cut theorem
-  `exists_sphereCutCarrier` (`SphereCutCarrier.lean:2512`), the cut sphere collars being the two
-  halves of the produced seam.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-/-- The two halves of a B2 torus seam lie on the two sides of the level. -/
 theorem exists_torusSeam_sides_of_regular_level (W : CompactCarrier.{u})
     (U : TopologicalSpace.Opens W.Carrier) (hU : (U : Set W.Carrier) ⊆ W.interior)
     (f : W.Carrier → ℝ) (c : ℝ) (hf : ContMDiffOn W.model 𝓘(ℝ, ℝ) ∞ f U)
@@ -51,8 +35,6 @@ theorem exists_torusSeam_sides_of_regular_level (W : CompactCarrier.{u})
     rw [hside]
     exact le_add_of_nonneg_right (mul_nonneg (le_of_lt hδ) hs0)
 
-/-- A regular sphere level away from the external port collars is cut by the existing sphere-cut
-theorem; the cut sphere collars are the two halves of the B2 seam. -/
 theorem exists_sphereCutCarrier_of_regular_sphere_level (W : CompactCarrier.{u})
     (U : TopologicalSpace.Opens W.Carrier) (hU : (U : Set W.Carrier) ⊆ W.interior)
     (f : W.Carrier → ℝ) (c : ℝ) (hf : ContMDiffOn W.model 𝓘(ℝ, ℝ) ∞ f U)
@@ -66,7 +48,7 @@ theorem exists_sphereCutCarrier_of_regular_sphere_level (W : CompactCarrier.{u})
       (∀ z, S.collar (z, 0) = param z) ∧ (∀ i, Disjoint (E.collar i).target S.collar.target) ∧
       C.kind = .withBoundary ∧ ContMDiff C.model W.model ∞ fold ∧ Surjective fold ∧
       ∀ i z s (hs0 : 0 ≤ s), s < 1 →
-        fold (B.sphere (Fin.cast h2.symm i) (z, halfPoint s hs0)) =
+        fold (B.sphere (Fin.cast h2.symm i) (z, halfSpacePoint s hs0)) =
           S.collar (z, if i.val = 0 then s else -s) := by
   let V : Set W.Carrier := ⋂ i, (closure (E.collar i).target)ᶜ
   have hV : IsOpen V := isOpen_iInter_of_finite fun i => isClosed_closure.isOpen_compl
@@ -80,4 +62,4 @@ theorem exists_sphereCutCarrier_of_regular_sphere_level (W : CompactCarrier.{u})
     exists_sphereCutCarrier W S.collar S.source_eq S.target_interior E hE havoid
   exact ⟨S, C, B, hn, h2, fold, hzero, havoid, hkind, hsmooth, hsurj, hsphere⟩
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

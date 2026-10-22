@@ -21,6 +21,7 @@ import DifferentialGeometry.Geometry.Comparison.HopfRinow.GeodesicSpeedBound
 import DifferentialGeometry.Geometry.Comparison.HopfRinow.ChartVelocityConvergence
 import DifferentialGeometry.Geometry.Comparison.HopfRinow.LocalGeodesicSeed
 import DifferentialGeometry.Geometry.Comparison.HopfRinow.EndpointContinuation
+
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 

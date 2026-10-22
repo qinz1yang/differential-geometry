@@ -7,7 +7,6 @@ namespace Tensor0SBundle
 
 noncomputable section
 
-
 open Bundle Set IsManifold ContinuousLinearMap VectorField Filter Function
     DifferentialGeometry.TensorLieDeriv
 open scoped Manifold Topology Bundle ContDiff

@@ -1,19 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.MicroGlueSliceKernel
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.MicroP5Linked_O13
 
-/-!
-# CH12-S44, group 2: the θ-kernel on `P5Linked_O13` records with window radius `≥ 32 (Dcap+1) + 2`
-
-`micro_slice_scalar_bound_thetaL_S44` is `micro_slice_scalar_bound_theta_O13` (CH12-O13 G2) with
-`hP5 : P5_O3 Hp` replaced by `P5Linked_O13 Hp`, and the returned records additionally carry
-(a) the profile parameters' `delta`, `neckRadius`, `fixed`, `recenterConstant`,
-(b) `linkedCanonicalWindow_O2` on every static cap, and
-(c) model radius `≥ 32 (Dcap + 1) + 2`, so that the cap-window kernel
-`..._of_radius_lower_bound` can be run with `r := Dcap + 1`, `D := 32 r + 1`, `Dbig := p.modelRadius`
-(closing the window-radius gap `Dcap + 1` versus `capCoreRadius_O2`).
-Same proof as G2; `P5Linked_O13` is applied at the radius `max Rrad (32 (Dcap+1) + 2)`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -22,19 +9,19 @@ open Set Filter
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {δ : ℝ → ℝ}
 
-theorem micro_slice_scalar_bound_thetaL_S44 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
+theorem micro_slice_scalar_bound_thetaL_S44 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (hP4 : P4_O2 Hp) (Ctime : ℝ≥0) (hP2 : P2_O2 Hp Ctime) (hP5 : P5Linked_O13 Hp)
     (w : ℝ) (hw : 0 < w) (A : ℝ) (hA : 0 < A) (Cq θ : ℝ) (hθ : 0 < θ) :
     ∃ Q Λ Dcap T : ℝ, 1 ≤ Q ∧ 1 ≤ Λ ∧ StandardCap.transitionEnd < Dcap ∧
@@ -103,4 +90,4 @@ theorem micro_slice_scalar_bound_thetaL_S44 (Hp : GC.LongTime.AnalyticSurgeryPro
     (sliceSlab_derivative_O3 Hp s Ctime _ hP2 le_rfl) (sliceSlab_gradient_O3 Hp s _ le_rfl)
     hpin1 hpin2 hloc hρ hnot z hz
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

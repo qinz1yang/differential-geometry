@@ -1,13 +1,5 @@
 import DifferentialGeometry.Analysis.Elliptic.Euclidean.RayleighMinimizer_EG
 
-/-!
-# Stability on smooth test functions passes to `H¹₀(Ω)` (S-W-EIG, G2)
-
-If `0 ≤ ∫|∇φ|² + Wφ²` for all `φ ∈ C_c^∞(Ω)` (`W` bounded measurable), the same holds for every
-`v ∈ H¹₀(Ω)`: the smooth approximants of `v` converge in `L²` together with their gradients, and the
-quadratic forms are `L²`-continuous (`tendsto_weight_sq_of_L2_EG`).
--/
-
 set_option autoImplicit false
 
 noncomputable section

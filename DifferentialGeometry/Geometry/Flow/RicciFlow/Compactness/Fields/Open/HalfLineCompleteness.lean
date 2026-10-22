@@ -6,7 +6,7 @@ noncomputable section
 namespace DifferentialGeometry.CheegerGromovCompactness.HalfLineMetricConvergenceData
 
 open Set Filter
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 universe u uE uH

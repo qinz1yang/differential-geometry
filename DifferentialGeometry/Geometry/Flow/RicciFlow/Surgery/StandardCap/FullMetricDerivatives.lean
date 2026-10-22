@@ -9,7 +9,7 @@ open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.CheegerGromovCompa
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.StandardCap
 private abbrev JetGE3 := EuclideanSpace ℝ (Fin 3)
 private abbrev JetGIC := (𝓡 2).prod 𝓘(ℝ)
 private local instance {B : ℝ} {hB : 0 < B} : ChartedSpace JetGE3 (InsertionQuotient hB) :=
@@ -94,4 +94,4 @@ theorem finiteFullPreparedMetric_cap_derivatives {C : ℕ → ℝ}
   intro q hq j hj
   rw [finiteFullPreparedMetric_witness_curvature_jets]
   exact (hw b).cap_derivatives q hq j hj
-end DifferentialGeometry.PDE.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.StandardCap

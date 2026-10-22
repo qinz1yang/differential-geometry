@@ -11,7 +11,7 @@ open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Topology.Morse
 open DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 universe uE uH uM
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -114,4 +114,4 @@ theorem exists_surface_product_on_closed_interval_of_terminal_rank_one
     exact DimensionThree.metricScalarAt_pos_of_mem_nonnegativeCone_of_curvatureOperator_rank_one
       hdim _ _ (hR t ⟨ht.1.le,ht.2⟩ _) (hr t ht _)
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

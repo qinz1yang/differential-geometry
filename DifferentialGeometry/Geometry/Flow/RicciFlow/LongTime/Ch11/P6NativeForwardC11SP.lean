@@ -2,36 +2,20 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6RegularBadSe
 
 set_option autoImplicit false
 
-/-!
-# native 分支的 forward 归约（O-CH11-SPINE-B G1，后缀 `_C11SP`；CODEX-C §3.4 B2）
-
-输入 = CODEX-C §3.4 `native_regime_false_CXSP` 的序列前提（**不含** native 前提 `r < nr(t)`，
-也不含 δ 窗 / `hw`）。先由 `R r² → ∞` 抽子列付 G65 的 `hbad`，再调用 G65
-`exists_regularized_scalar_bad_sequence_CXSP`（同 F、RegularSlice `τ`、`ρ = r/2`、
-`A' = 32768·e³·A`），最后对**新**的 `(τ, ρ)` 做无穷鸽巢：
-`(∀ i, nr(τ i) ≤ ρ i) ∨ (∀ i, ρ i < nr(τ i))`。不假设 `nr` 连续，不用 antitone，
-不用 G65 末项的 Λ 分割；不运输 κ 窗 / 旧 α 窗（F9）。
-
-guard 支的输出逐项 = CODEX-C §3.3 T1 的序列前提（`A := A'`）；native 支额外带 RegularSlice
-`s i` 与 `(s i).time = τ i`。所以 birth / horizon / activation 右跳在此一次付清，
-native 支不再 forward（无循环，(B-2) 不发生）。
--/
-
 noncomputable section
 
 open Set Filter DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- **G1（PROVED 目标）**：T2 的序列前提 ⇒ 同 F 的 RegularSlice 坏序列，并在新时刻二分。 -/
 theorem native_forward_split_C11SP
     {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (q : CutoffParameters) (A : ℝ) (hA : 0 < A)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters) (A : ℝ) (hA : 0 < A)
     (idx : ℕ → ℕ) :
     let H : ℕ → ObservedHistory.{u} := fun i => (F.tower.history (idx i)).toHistory
     ∀ (t : ∀ i, Icc (0 : ℝ) (H i).horizon)
@@ -93,4 +77,4 @@ theorem native_forward_split_C11SP
     fun i => hsmall' (ψ i), fun i => hvol' (ψ i), fun i => hx' (ψ i), hτlim.comp hψt,
     hRlim.comp hψt, hρlim.comp hψt, hsplit⟩
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

@@ -4,37 +4,16 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.HclosFir
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.HUVSlabGoodCg_P6LS3
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.LocalPropagation_P6L
 
-/-!
-# 跨 slab `hstop` 的 first-exit producer（CX-J10DIST G3，后缀 `_CXJD`）
-
-R-C11-16 D-2 T0 跨 slab 定位：给 `scalar_le_two_mul_stopped_ceiling_CXJT0` 的 `hstop`。
-* `hRicC_of_hgood_ceiling_CXJD`：G2 的条件 Ricci 前提 `hRicC`。时刻 `t`（slab `e` 内部）、`[t, σ]` 上
-  trace 在 Ω′（预算 `L/(2√R)`）内 ⇒
-  (1) CXJT0 stopped ceiling（`hstop` 只在 `[t, σ]` 上）⇒ `R(t, A(t)) ≤ 2·Q_b·R`；
-  (2) hgood 空间分量（`gradient_of_hgood_slab_Cg_P6LS3`，Ω 内 `R ≥ Cg·R` 处 `|∇R| ≤ C₂′R^{3/2}`）+
-      局部传播 `scalar_le_on_ball_of_gradient_bound_P6L`（球 `2ρ/√(2Q_bR)` 由三角不等式落在 Ω 内）⇒
-      `B_t(A(t), ρ/√(2Q_bR))` 上 `R ≤ 6·Q_b·R`；
-  (3) `ricci_seed_or_scal_P6L4`（seed 端 K0、trace 端标量 + Hamilton–Ivey pinching）⇒
-      两端 `ℓ`-球 Ricci 界。
-  **只在 `[t, σ]` 上用 ceiling**，不假设整窗 ceiling——first-exit 的循环由 G1 打破。
-* `hstop_of_firstExit_CXJD`：G2 + 上式 + 余量 `D/√R + (8/ℓ)(T/R) < L/(2√R)` ⇒ 整窗 `[a, σ]` 的 `hstop`
-  （预算 `L/√R`）。
-* `scalar_le_two_mul_crossSlab_ceiling_CXJD`（consumer，G4）：`hstop` 喂
-  `scalar_le_two_mul_stopped_ceiling_CXJT0`
-  ⇒ 跨 slab 沿 trace `R ≤ 2·Q_b·R`。
-不出现 `qcap`；不以 traced region 为前提；crossing 比较只经树内 (D4)（RegularCrossing + no-shortcut）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 
@@ -45,12 +24,10 @@ private theorem activeStage_eq_of_mem_CXJD3 (H : ObservedHistory.{u}) (e : Fin H
     simpa only [ObservedHistory.stageDomain, Fin.lastCases_castSucc] using
       (show (v : ℝ) ∈ Ico (H.time e.castSucc) (H.time e.succ) from ⟨h1, h2⟩))
 
-/-- **G2 `hRicC` 的生产（`_CXJD`）**：hgood（时间 + 空间分量）+ CXJT0 stopped ceiling + 局部传播 +
-K0 + pinching。 -/
 theorem hRicC_of_hgood_ceiling_CXJD {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
     {Cg Cball Qb T K ℓ : ℝ} (hC2 : 0 ≤ C2') (H : ObservedHistory.{u})
     {Tn aSeed a σ : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ Tn) {pT : (H.stageAt Tn).Carrier}
-    {r : ℝ} (hsmall : GC.LongTime.hasSmallParabolicCurvature H Tn pT r)
+    {r : ℝ} (hsmall : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature H Tn pT r)
     (hclock : (aSeed : ℝ) = (Tn : ℝ) - r ^ 2)
     (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage Tn)
       (H.activeStage_mono haT) pT)
@@ -120,7 +97,6 @@ theorem hRicC_of_hgood_ceiling_CXJD {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
       have : L / 2 / Real.sqrt R ≤ 0 := div_nonpos_of_nonpos_of_nonneg (not_lt.mp hn) hsR.le
       linarith
     linarith
-  -- 时刻 `t` 与 stage
   have ht0 : 0 ≤ t := a.2.1.trans hat.le
   let tI : Icc (0 : ℝ) H.horizon := ⟨t, ht0, htσ.le.trans σ.2.2⟩
   have hatI : a ≤ tI := hat.le
@@ -135,7 +111,6 @@ theorem hRicC_of_hgood_ceiling_CXJD {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
       dσ + ENNReal.ofReal (L / Real.sqrt R) :=
     add_le_add le_rfl (ENNReal.ofReal_le_ofReal
       (div_le_div_of_nonneg_right (by linarith) hsR.le))
-  -- (1) stopped ceiling on `[t, σ]`
   let A' := A.restrictFirst (H.activeStage_mono hatI) (H.activeStage_mono htIσ)
   have hceil := scalar_le_two_mul_stopped_ceiling_CXJT0 H haT hσT has seedTrace y L hR hgood hQb
     hstep htIσ le_rfl (haS.trans hatI) (haL.trans hat.le) (by
@@ -151,7 +126,6 @@ theorem hRicC_of_hgood_ceiling_CXJD {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
     have h := hceilk e.castSucc hact hka hkσ
     rw [stageMetric_castSucc_apply] at h
     exact h
-  -- trace 点在 `t` 的距离
   have hdk : ∀ (m : Fin (H.eventCount + 1)) (hm : H.activeStage tI = m)
       (h1 : H.activeStage aSeed ≤ m) (h2 : m ≤ H.activeStage Tn)
       (h3 : H.activeStage a ≤ m) (h4 : m ≤ H.activeStage σ),
@@ -166,7 +140,6 @@ theorem hRicC_of_hgood_ceiling_CXJD {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
     have h := hdk e.castSucc hact h1 h2 hka hkσ
     rw [stageMetric_castSucc_apply] at h
     exact h
-  -- (2) 局部传播
   let U : Set (H.stage e.castSucc).Carrier := {w | riemannianEDistOf
     ((H.event e).incoming.flow.base.metric t) (seedTrace.point e.castSucc h1 h2) w ≤
       dσ + ENNReal.ofReal (L / Real.sqrt R)}
@@ -210,7 +183,6 @@ theorem hRicC_of_hgood_ceiling_CXJD {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
           Real.sqrt (((H.event e).incoming.flow.base.metric t).inner w v v)) := by ring
       rw [hring]
       linarith) hxR hw0
-  -- (3) 端点 Ricci
   have hscal : ∀ w : (H.stage e.castSucc).Carrier,
       riemannianEDistOf ((H.event e).incoming.flow.base.metric t) (A.point e.castSucc hka hkσ) w <
         ENNReal.ofReal ℓ → (H.event e).incoming.flow.scalar t w ≤ 6 * Qb * R := by
@@ -224,4 +196,4 @@ theorem hRicC_of_hgood_ceiling_CXJD {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
   rw [stageMetric_castSucc_apply] at hw ⊢
   exact hric w ξ hw
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

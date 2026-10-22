@@ -7,11 +7,11 @@ set_option autoImplicit false
 noncomputable section
 open scoped Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Tensor0SBundle
 open scoped _root_.Manifold ContDiff ENNReal
 
@@ -91,7 +91,6 @@ theorem exists_scalar_le_mul_scalar_of_modelCurvatureBound {kappa : ℝ}
     _ = ((Module.finrank ℝ ThreeSpace : ℝ) ^ 2 * sourceCurvatureBound 3 K) *
           (X.term i).S.scalar t x := by ring
 
-
 theorem exists_curvDerivNormSq_le_of_modelCurvatureBound {kappa : ℝ}
     (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} I3 kappa) :
     ∃ epsStar D : ℝ, 0 < epsStar ∧ 0 < D ∧
@@ -133,4 +132,4 @@ theorem exists_curvDerivNormSq_le_of_modelCurvatureBound {kappa : ℝ}
   rw [hcurv] at hrm
   exact (Real.sqrt_le_iff.mp hrm).2
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

@@ -8,7 +8,7 @@ noncomputable section
 open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal NNReal InnerProductSpace
 
-namespace DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Analysis.Parabolic
@@ -445,6 +445,6 @@ theorem high_order_forcing_eq_lifted_deTurck_remainder_ae
   exact tensorHsInclusion_injective (I := I) (M := M) (g := g₀)
     (r := 0) (s := 2) hOrd (ht.trans (hN2 (state t)).symm)
 
-end DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 end

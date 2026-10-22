@@ -7,27 +7,6 @@ import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.LimitChart
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.CarrierChart
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.CarrierChartOrientation
 
-/-!
-# I-LIM-OR: the oriented finite-regularity limit chart data (LFR14 steps 1–3)
-
-Blueprint 207A, LFR14 (Theorem 13.97, A:25869–26084), steps 1–3 for oriented sources, in the
-shape the oriented assembly (T1) consumes (frozen interface I-LIM-OR of
-`build-logs/scratch/D-LFR14/Interfaces.lean`).
-
-The proof binds the ported base theorem `exists_pointed_finite_metric_subsequence_of_curvature_bounds`
-(`Limit/FiniteMetricCompactness.lean`) to the aligned sources, with the oriented normal frames
-`Q i := orientedEuclideanNormalRotation (g i) (o i)`, and replays the orientation steps of the
-team's `OrientedCurvatureAtlas.lean` without its curvature-sign hypotheses (sheet-L-BIND, M1):
-* every source chart `Φ j i` is oriented against the standard orientation
-  (`isOrientedChart_of_eqOn_pointed`, a wrapper of `isOrientedChart_of_eqOn_intrinsicFramedExp`
-  stated in the theorem's own instance block);
-* every limit transition `ψ j ≫ (ψ d)⁻¹` has positive Jacobian, as a `C¹` limit of transitions of
-  oriented charts with nonzero Jacobian (`det_fderiv_trans_symm_pos_of_orientedCharts`);
-* the smooth carrier is then oriented (`SmoothCarrier.exists_of_contDiff_atlas_oriented`), and every
-  chart parametrization `σ a` is oriented (`orientation_map_mfderiv_carrierChartParam`).
-The remaining clauses are those of I-LIM, proved as in `LimitChartData.lean`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -37,7 +16,7 @@ open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.CheegerGromovCompactness
 
-open DifferentialGeometry.Geometry DifferentialGeometry.Integral.Measure GC.MetricGeometry
+open DifferentialGeometry.Geometry DifferentialGeometry.Integral.Measure DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Topology.Manifold
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
@@ -47,10 +26,6 @@ universe u
 
 open DifferentialGeometry.Geometry.Riemannian
   DifferentialGeometry.Geometry.Riemannian.NormalCoordinates in
-/-- The oriented normal charts of one pointed source, stated in the instance block of the
-finite-metric compactness theorem (so that its conclusion applies to the theorem's charts by
-unification): a chart that agrees on its source ball with the framed exponential map composed with
-the oriented normal rotation is oriented against the standard orientation. -/
 theorem isOrientedChart_of_eqOn_pointed {n : ℕ} (hn : 2 ≤ n)
     (P : PointedRiemannianManifold.{u} 𝓘(ℝ, EuclideanSpace ℝ (Fin n)))
     (hcomplete : MetricComplete P)
@@ -114,9 +89,6 @@ theorem isOrientedChart_of_eqOn_pointed {n : ℕ} (hn : 2 ≤ n)
     (det_firstCoordinateReflection_neg (show 0 < n by omega)) z Φ hρ hsrc hΦ
 
 open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates in
-/-- A `C¹` limit of chart transitions of oriented charts has positive Jacobian at every point of
-its source where it is a limit (the transitions of oriented charts have positive Jacobian, and the
-limit Jacobian is nonzero because the limit is a local diffeomorphism). -/
 theorem det_fderiv_trans_symm_pos_of_orientedCharts
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     {Y : Type*} [TopologicalSpace Y] {M : ℕ → Type*} [∀ i, TopologicalSpace (M i)]
@@ -143,16 +115,6 @@ theorem det_fderiv_trans_symm_pos_of_orientedCharts
   exact ⟨differentiableAt_symm_comp hui,
     det_fderiv_symm_comp_pos (o i) oE (Φ := Φ i) (Ψ := Ψ i) (hΦ i) (hΨ i) hui⟩
 
-/-- **I-LIM-OR.** I-LIM for oriented sources (frames `Q` replaced by the orientations `o`); in
-addition an orientation `oN` of the carrier for which every `σ a` and every `d a i` is oriented
-against one fixed orientation `oE` of the model.
-
-I-LIM text follows: The limit of LFR14 steps 1–3 (D: `exists_pointed_smooth_carrier_limit_of_curvature_bounds`,
-or its oriented form with frames `Q`), on its smooth carrier `N`: the countable limit chart
-parametrizations `σ a` (order `K`), the actual smooth normal charts `d a i` of the sources, the
-convex buffers `D a`, the `C^K` transition convergence, the `C^{K-1}` coefficient limits `b a`
-(= `G` in `σ a` coordinates), and the pointed ball approximations `F i : X (φ i) → N`
-with the chart capture. -/
 theorem exists_finite_limit_chart_data_oriented
     (n K : ℕ) (hn : 2 ≤ n) (hK : 1 ≤ K) {r v : ℝ} (hr : 0 < r) (hv : 0 < v)
     (A : ℝ → ℝ) (hA : ∀ R > 0, 0 < A R)
@@ -273,7 +235,6 @@ theorem exists_finite_limit_chart_data_oriented
   have h6 := hdata.2.2.2.2.2.1
   have h7 := hdata.2.2.2.2.2.2.1
   obtain ⟨hM, G, ⟨hGb, hRiem⟩, -⟩ := hdata.2.2.2.2.2.2.2.2.2
-  -- every source chart is oriented against the standard orientation
   have horient : ∀ (j : Option (ℕ × ℕ)) (i : ℕ),
       Riemannian.NormalCoordinates.IsOrientedChart (o (φ (ν i)))
         (Riemannian.NormalCoordinates.stdEuclideanOrientation n) (Φ j i) := by
@@ -282,7 +243,6 @@ theorem exists_finite_limit_chart_data_oriented
     exact isOrientedChart_of_eqOn_pointed hn (P (φ (ν i))) (hcomplete (φ (ν i)))
       (hconn (φ (ν i))) _
       (o (φ (ν i))) (z j i) (Φ j i) (by linarith only [hrad (j.elim 0 Prod.fst)]) hchart.1 hchart.2.1
-  -- every limit transition has positive Jacobian
   have hposψ : ∀ j d, ∀ u ∈ ((ψ j).trans (ψ d).symm).source,
       0 < (fderiv ℝ ((ψ j).trans (ψ d).symm) u).det := by
     intro j d u hu
@@ -294,7 +254,6 @@ theorem exists_finite_limit_chart_data_oriented
       (fun i => horient d (τ i)) ((h7 j d).1.of_le (by exact_mod_cast hK))
       ((h7 d j).1.of_le (by exact_mod_cast hK)) hu (hconvK.mono_order hK)
       (hev.mono fun i hi => hi.1 (mem_singleton u))
-  -- the oriented smooth carrier
   refine Exists.elim
     (SmoothCarrier.exists_of_contDiff_atlas_oriented hK ψ hcover (fun j d => (h7 j d).1) hM
       finrank_euclideanSpace_fin hposψ (Riemannian.NormalCoordinates.stdEuclideanOrientation n)
@@ -311,7 +270,6 @@ theorem exists_finite_limit_chart_data_oriented
   have : ProperSpace Y := hYp
   have : ConnectedSpace Y := hYconn
   have hK0 : (K : ℕ∞ω) ≠ 0 := by exact_mod_cast Nat.one_le_iff_ne_zero.mp hK
-  -- the per-chart clauses of the theorem
   have hψsrc : ∀ j, (ψ j).source = ball 0 (rad (j.elim 0 Prod.fst) / 16) := by
     intro j
     exact (h5 j).2.2.2.2.2.2.2.2.2.2.2.2.1
@@ -320,7 +278,6 @@ theorem exists_finite_limit_chart_data_oriented
     exact (h5 j).2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
   have hΦsrc : ∀ j i, (Φ j i).source = ball 0 (2 * rad (j.elim 0 Prod.fst)) := fun j i =>
     ((h5 j).2.2.2.2.1 i).1
-  -- the ball approximations, read with the given metric and post-composed with `ofBase`
   have hFex := fun i => exists_pointedBallApprox_of_metricSpace_eq
     (riemMetricSpace_aligned_eq (g (φ (ν (τ i)))) (hmetric (φ (ν (τ i))))) (F (τ i))
   choose F₁ hF₁ using hFex
@@ -334,7 +291,7 @@ theorem exists_finite_limit_chart_data_oriented
     inferInstance, inferInstanceAs (ConnectedSpace Y), hRiemN, ?_,
     hR.comp hτ.tendsto_atTop, hε.comp hτ.tendsto_atTop, fun x => hcover x, ?_, ?_,
     fun i => hΦ0 (τ i), ?_, ?_, ?_, ?_, ?_, ?_⟩
-  · -- pointed Gromov–Hausdorff convergence along `ν ∘ τ`, read with the given metrics
+  ·
     exact pointedGHConverges_comp_of_metricSpace_eq
       (fun i => riemMetricSpace_aligned_eq (g (φ i)) (hmetric (φ i))) (hν.comp hτ) hGH
   · change (0 : EuclideanSpace ℝ (Fin n)) ∈ (ψ none).source
@@ -408,7 +365,7 @@ theorem exists_finite_limit_chart_data_oriented
         (fun i (x : L) => Φ a (τ i) (x : EuclideanSpace ℝ (Fin n)))
         ((smoothCarrierOfBaseIsometryEquiv 𝒜).isometry.uniformContinuous.comp_tendstoUniformly
           key₁)
-  · -- the orientations: `σ a` against the carrier orientation, `d a i` against `o (φ i)`
+  ·
     exact ⟨Riemannian.NormalCoordinates.stdEuclideanOrientation n, O,
       fun a u hu => orientation_map_mfderiv_carrierChartParam 𝒜 hK (ψ a) a (κ a) (hchart a)
         (hreg a).1 (hreg a).2 (hdet a) hpos O

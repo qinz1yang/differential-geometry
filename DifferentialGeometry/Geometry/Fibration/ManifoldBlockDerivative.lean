@@ -2,32 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.BlockMapDerivative
 import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
 
-/-!
-# FC02 on a manifold: the derivative of a finite block map at a point
-
-Blueprint `master207B.tex`, FC02 (`lem:fibration-active-derivative`, B:138), in the form CGP02
-(B:3956) needs: the source is a manifold `M` and the derivative of the block map
-`F = blockMap R ζ η : M → H` is measured by an arbitrary nonnegative size `ν` of the tangent vector
-(for the actual map, `ν = √(g_x(v, v))`, the Riemannian norm). The tree's FC02
-(`norm_fderiv_blockMap_le`) is on a normed source; this module proves the manifold version
-pointwise, with `mvfderiv` (the manifold derivative with values in the target normed space).
-
-* `hasMFDerivAt_block_LC`: one block `y ↦ ((R ζ) η, R ζ)` has derivative
-  `blockDeriv (R x) (ζ x) (η x) dR dζ dη` (computed in the source chart).
-* `norm_mvfderiv_block_apply_le`: if `R(x) ≥ 0`, `ζ(x) ∈ [0, 1]`, `‖η(x)‖ ≤ C`,
-  `R(x)‖dη(v)‖ ≤ aν`, `R(x)|dζ(v)| ≤ bν` and `|dR(v)| ≤ lν`, the block's derivative at `v` has norm
-  at most `(a + (C + 1)(b + l))ν`.
-* `mvfderiv_blockMap_apply_apply`: the `i`-th component of `dF(v)` is the derivative of the `i`-th
-  block (for `F` differentiable at `x`); `mvfderiv_block_eq_zero_of_notMem_tsupport`: blocks whose
-  cutoff vanishes near `x` contribute nothing.
-* `norm_mvfderiv_blockMap_apply_le` (**manifold FC02, general form**): if every ACTIVE block
-  (`x ∈ supp ζ_i`) has derivative at most `K_i ν` at `v`, then
-  `‖dF(v)‖ ≤ (Σ_{active} K_i²)^{1/2} ν`, independently of the number of blocks.
-* `norm_mvfderiv_blockMap_apply_le_fc02` (**FC02's shape**): scale tag `(0, ρ)` with `|dρ(v)| ≤ Λν`,
-  at most `N` active constant-radius blocks with budget `B`, one `E'` tag with budget `B_E`:
-  `‖dF(v)‖ ≤ (Λ² + N B² + B_E²)^{1/2} ν`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -45,14 +19,11 @@ section Block
 
 variable {W : Type*} [NormedAddCommGroup W] [InnerProductSpace ℝ W]
 
-/-- The value of `blockDeriv` on a vector. -/
 theorem blockDeriv_apply_LC (r z : ℝ) (w : W) (dR dζ : E →L[ℝ] ℝ) (dη : E →L[ℝ] W) (v : E) :
     blockDeriv r z w dR dζ dη v =
       WithLp.toLp 2 ((r * z) • dη v + (r * dζ v + z * dR v) • w, r * dζ v + z * dR v) := by
   simp [blockDeriv, smul_eq_mul]
 
-/-- **One block on a manifold**: `y ↦ ((R ζ)(y) η(y), (R ζ)(y))` has derivative
-`blockDeriv (R x) (ζ x) (η x) dR dζ dη` at `x`. -/
 theorem hasMFDerivAt_block_LC {R ζ : M → ℝ} {η : M → W} {x : M} {dR dζ : E →L[ℝ] ℝ}
     {dη : E →L[ℝ] W} (hR : HasMFDerivAt I 𝓘(ℝ, ℝ) R x dR)
     (hζ : HasMFDerivAt I 𝓘(ℝ, ℝ) ζ x dζ) (hη : HasMFDerivAt I 𝓘(ℝ, W) η x dη) :
@@ -80,13 +51,11 @@ theorem hasMFDerivAt_block_LC {R ζ : M → ℝ} {η : M → W} {x : M} {dR dζ 
       simp only [Pi.mul_apply, Function.comp_apply, hx]
       rfl
 
-/-- `mvfderiv` on a vector is `mfderiv` on it (the identification of the model tangent space). -/
 theorem mvfderiv_apply_LC {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] (f : M → F)
     (x : M) (v : TangentSpace I x) : mvfderiv I f x v = mfderiv I 𝓘(ℝ, F) f x v :=
   rfl
 
 omit [InnerProductSpace ℝ W] in
-/-- The norm of a pair in `W ⊕₂ ℝ` is at most the sum of the norms. -/
 theorem norm_toLp_prod_le_LC (w : W) (t : ℝ) :
     ‖(WithLp.toLp 2 (w, t) : WithLp 2 (W × ℝ))‖ ≤ ‖w‖ + |t| := by
   rw [WithLp.prod_norm_eq_of_L2, Real.sqrt_le_left (by positivity)]
@@ -95,9 +64,6 @@ theorem norm_toLp_prod_le_LC (w : W) (t : ℝ) :
   rw [h1, h2, Real.norm_eq_abs]
   nlinarith [norm_nonneg w, abs_nonneg t, sq_abs t]
 
-/-- **One block's derivative bound.** With `R(x) ≥ 0`, `ζ(x) ∈ [0, 1]`, `‖η(x)‖ ≤ C`,
-`R(x)‖dη(v)‖ ≤ aν`, `R(x)|dζ(v)| ≤ bν` and `|dR(v)| ≤ lν`, the derivative of the block at `v` has
-norm at most `(a + (C + 1)(b + l))ν`. -/
 theorem norm_mvfderiv_block_apply_le {R ζ : M → ℝ} {η : M → W} {x : M}
     (hR : MDifferentiableAt I 𝓘(ℝ, ℝ) R x) (hζ : MDifferentiableAt I 𝓘(ℝ, ℝ) ζ x)
     (hη : MDifferentiableAt I 𝓘(ℝ, W) η x) (v : TangentSpace I x) {ν a b C l : ℝ}
@@ -147,8 +113,6 @@ section Assembly
 variable {κ : Type*} [Fintype κ] {V : κ → Type*} [∀ i, NormedAddCommGroup (V i)]
   [∀ i, InnerProductSpace ℝ (V i)]
 
-/-- The `i`-th component of the derivative of a differentiable block map is the derivative of the
-`i`-th block. -/
 theorem mvfderiv_blockMap_apply_apply {R ζ : κ → M → ℝ} {η : ∀ i, M → V i} {x : M}
     (hF : MDifferentiableAt I 𝓘(ℝ, BlockSpace V) (blockMap R ζ η) x) (v : TangentSpace I x)
     (i : κ) :
@@ -161,7 +125,6 @@ theorem mvfderiv_blockMap_apply_apply {R ζ : κ → M → ℝ} {η : ∀ i, M �
   rfl
 
 omit [Fintype κ] in
-/-- A block whose cutoff vanishes near `x` has zero derivative there. -/
 theorem mvfderiv_block_eq_zero_of_notMem_tsupport {R ζ : κ → M → ℝ} {η : ∀ i, M → V i}
     {x : M} {i : κ} (hx : x ∉ tsupport (ζ i)) (v : TangentSpace I x) :
     mvfderiv I (fun y => blockMap R ζ η y i) x v = 0 := by
@@ -175,9 +138,6 @@ theorem mvfderiv_block_eq_zero_of_notMem_tsupport {R ζ : κ → M → ℝ} {η 
   rfl
 
 open Classical in
-/-- **FC02 on a manifold, general form.** If `F = blockMap R ζ η` is differentiable at `x` and every
-ACTIVE block (`x ∈ supp ζ_i`) has derivative at most `K_i ν` at `v`, then
-`‖dF(v)‖ ≤ (Σ_{active} K_i²)^{1/2} ν`. -/
 theorem norm_mvfderiv_blockMap_apply_le {R ζ : κ → M → ℝ} {η : ∀ i, M → V i} {x : M}
     (hF : MDifferentiableAt I 𝓘(ℝ, BlockSpace V) (blockMap R ζ η) x) (v : TangentSpace I x)
     {ν : ℝ} (hν : 0 ≤ ν) {K : κ → ℝ}
@@ -210,9 +170,6 @@ theorem norm_mvfderiv_blockMap_apply_le {R ζ : κ → M → ℝ} {η : ∀ i, M
         rw [hsum, Real.sqrt_mul hS0, Real.sqrt_sq hν]
 
 open Classical in
-/-- **FC02 on a manifold, in FC02's shape**: the scale tag `iρ` contributes `Λν`, at most `N`
-active constant-radius blocks contribute `Bν` each, the `E'` tag `iE` contributes `B_E ν`; then
-`‖dF(v)‖ ≤ (Λ² + N B² + B_E²)^{1/2} ν`, independently of the number of blocks. -/
 theorem norm_mvfderiv_blockMap_apply_le_fc02 {R ζ : κ → M → ℝ} {η : ∀ i, M → V i} {x : M}
     (hF : MDifferentiableAt I 𝓘(ℝ, BlockSpace V) (blockMap R ζ η) x) (v : TangentSpace I x)
     {ν : ℝ} (hν : 0 ≤ ν) (iρ iE : κ) (hρE : iρ ≠ iE) {Λ B BE : ℝ}

@@ -92,7 +92,6 @@ theorem exists_supported_diffeomorph_eq_graph_shear
     (hV.of_le (by simp)) hflow hpath (by erw [Diffeomorph.compactSupportFlow_zero]; simp)
   simpa only [one_mul] using heq (by simp : (1 : ℝ) ∈ Icc (0 : ℝ) 1)
 
-
 theorem exists_supported_diffeomorph_eq_graph_collar
     (h : S2 → ℝ) (hh : ContMDiff (𝓡 2) 𝓘(ℝ) ∞ h)
     (a r l u : ℝ)

@@ -5,29 +5,19 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HeqStart_S93
 
 set_option autoImplicit false
 
-/-!
-# CH12-S132 / G3b (F-level): the weak bootstrap on `[t, 2t]` for the `postStage` data of hWA, and the
-`Ico` datum (hWA v3 clauses with `2t < b`, plus the scalar clause for the `Ioo` bridge)
-
-`hico_S132`: constants `η := min (min η₀ (1/2)) (ε₁/10)`, `δ' := min (1/2) (η/5764)`, `a₀ := min (R/8) (1/14)`,
-`v` (volume of `B(o, a₀/2)`); `h0` from `h0_defect_of_post_S103`, `hopen` from `hopen_S103`, `hev` from `hevS_S117`
-at `2η`, `himprove` from `himprove_of_regular_S107` + `hreg_S117` + `hK03_bridge_S132`; then
-`weak_bootstrap_S93` and `ico_datum_S132` at `K := (F.tower.history ⌈2t⌉₊+1).toHistory`.
--/
-
 noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
+  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
   DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Hyperbolic
-  DifferentialGeometry.Geometry.Collapse GC.LongTime GC.LongTime.CuspP1
+  DifferentialGeometry.Geometry.Collapse DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem hico_S132 {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+theorem hico_S132 {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
     (hneg : EventuallyNegativeScalar_S13 F)
@@ -91,7 +81,6 @@ theorem hico_S132 {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.
             metricScalarAt ((F.tower.history n).toHistory.initialMetric first)
               ((F.tower.history n).toHistory.backwardSurvivorMap first last ordered first le_rfl
                 ordered (φ p)) ≤ 0) := by
-  -- constants
   have hε₁ : 0 < min ε 1 := lt_min hε one_pos
   have hε₁1 : min ε 1 ≤ 1 := min_le_right _ _
   have hε₁ε : min ε 1 ≤ ε := min_le_left _ _
@@ -177,4 +166,4 @@ theorem hico_S132 {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.
   subst hr'
   exact heq_start_S93 n τ0 f last ordered φ p (hφJ p hp) (stages τ0 hr).1 (stages τ0 hr).2
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

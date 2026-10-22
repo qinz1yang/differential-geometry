@@ -1,15 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimLevelChain
 
-/-!
-# O-WF G3c: the whole adjusted slim levels are standard `S²` or `T²` (FC34 on `W°`)
-
-`BoundaryGaf02ChainE.slim_right_inverse_OWF` (LFR20.1: a right inverse of `Dη_j` of gauge size
-`≤ 4/3`), `BoundaryGaf02ChainE.slim_slab_compact_OWF`, and **`slim_level_standard_OWF`**: for
-`K ≥ 5`, EITHER every whole adjusted slim level `{q ∈ Y_j | κ_j(f₂ q) = a}`, `|a| < 4·10⁵Δ`, is
-the image of a smooth embedding of the standard `ClosureSphere`, OR every one of the standard
-`Torus` (closed twin `gaf07_slim_level_standard_GAFC`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -17,9 +7,9 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped ENNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -80,7 +70,6 @@ private theorem slim_right_inverse_of_scaled_unit
     exact (mul_le_mul_of_nonneg_left h2 (abs_nonneg t)).trans_eq (mul_comm _ _)
 
 include C in
-/-- **LFR20.1's right inverse** of `Dη_j` at a slim plateau point, of gauge size `≤ 4/3`. -/
 theorem slim_right_inverse_OWF (j : S.SlimIdx_BAUGD) {q : W.pieceInterior ⊤}
     (hq : letI := inducedMetricSpace S.completion.metric; dist q j.1 < 1000000 * Δ * S.rho j.1)
     (hη : |S.slimEta_BIF j.1 q| < 6 * (10 ^ 5 * Δ)) :
@@ -99,7 +88,6 @@ theorem slim_right_inverse_OWF (j : S.SlimIdx_BAUGD) {q : W.pieceInterior ⊤}
   simp only [map_smul, FunLike.coe_smul, Pi.smul_apply, smul_eq_mul, pow_two, mul_assoc]
 
 include C in
-/-- **The compact slab of `Y_j`**: `{y ∈ Y_j | ‖η_j y‖ ≤ 4.01·10⁵Δ}` is compact. -/
 theorem slim_slab_compact_OWF (j : S.SlimIdx_BAUGD) :
     IsCompact {y | y ∈ S.slimY_OWF j ∧ ‖S.slimEta_BIF j.1 y‖ ≤ 401 / 100 * (10 ^ 5 * Δ)} := by
   let _ := inducedMetricSpace S.completion.metric
@@ -126,12 +114,11 @@ theorem slim_slab_compact_OWF (j : S.SlimIdx_BAUGD) :
     linarith only [hxa', this]
 
 include C in
-/-- **The standard original slim levels on `Y_j`** (from the regional centre's standard type). -/
 theorem slim_original_standard_OWF (hK : 5 ≤ K) (j : S.SlimIdx_BAUGD) :
     (∀ a : ℝ, |a| < 4 * (10 ^ 5 * Δ) → ∃ e₀ : ClosureSphere.{0} → W.pieceInterior ⊤,
       IsSmoothEmbedding (𝓡 2) (𝓡 3) ∞ e₀ ∧
         range e₀ = {y | y ∈ S.slimY_OWF j ∧ S.slimEta_BIF j.1 y = a}) ∨
-    (∀ a : ℝ, |a| < 4 * (10 ^ 5 * Δ) → ∃ e₀ : Torus → W.pieceInterior ⊤,
+    (∀ a : ℝ, |a| < 4 * (10 ^ 5 * Δ) → ∃ e₀ : Topology.Torus → W.pieceInterior ⊤,
       IsSmoothEmbedding torusModel (𝓡 3) ∞ e₀ ∧
         range e₀ = {y | y ∈ S.slimY_OWF j ∧ S.slimEta_BIF j.1 y = a}) := by
   let _ := inducedMetricSpace S.completion.metric

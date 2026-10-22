@@ -1,10 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimSurfaceFactorProducer
 
-/-!
-The orientation of a slim surface factor is exposed on its actual splitting product map.
-The ordered line direction followed by the surface basis agrees with the model orientation.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -15,7 +10,7 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Geometry.Collapse
 
 open DifferentialGeometry.Geometry.ExactSplitting DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Manifold GC.MetricGeometry
+open DifferentialGeometry.Manifold DifferentialGeometry.MetricGeometry
 
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
@@ -45,7 +40,6 @@ variable {M : Type*} [instMetricM : MetricSpace M] [instChartedM : ChartedSpace 
   {Y : Type*} [instMetricY : MetricSpace Y] {p : M} {y₀ : Y} {β : ℝ}
   {α : KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), y₀)) β}
   {c : SlimChart g hEnorm Δ σ α} {K : ℕ}
-
 
 def SlimSurfaceFactor.zeroCarrier (P : SlimProductModel c K) (Q : SlimSurfaceFactor P)
     (s : Q.S) : {x : P.N // (P.e x).fst = 0} :=

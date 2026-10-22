@@ -1,12 +1,5 @@
 import DifferentialGeometry.External.DeGiorgi.WeakFormulation.ExistenceTheory
 
-/-!
-A coefficient comparison for the actual weak Dirichlet replacement. The second
-coefficient can be the constant matrix frozen at the center of a ball. The proof
-uses the existing weak stability theorem and preserves both supplied solutions
-and their exact Sobolev trace. No pointwise gradient regularity is asserted.
--/
-
 noncomputable section
 
 open MeasureTheory Filter
@@ -70,11 +63,6 @@ private theorem bilinForm_sub_coeff_bound
       mul_le_mul_of_nonneg_left hholder hε
     _ = _ := (mul_assoc _ _ _).symm
 
-/-- The same-trace weak `B`-harmonic replacement differs from the supplied weak
-`A`-harmonic function by at most the coefficient oscillation divided by the
-coercivity constant of `B`, in the actual `L²` gradient seminorm. In the frozen
-coefficient application, `B.a` is the constant matrix `A.a c` on the ball.
-No regularity or nonvanishing of either gradient is assumed or concluded. -/
 theorem weakGrad_l2_sub_le_of_coefficient_oscillation
     {Ω : Set E} (hΩ : IsOpen Ω) (A B : EllipticCoeff d Ω)
     {u h : E → ℝ} (hu : IsHomogeneousWeakSolution A u)

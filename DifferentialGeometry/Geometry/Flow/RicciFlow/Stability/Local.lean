@@ -13,7 +13,7 @@ open scoped Manifold ContDiff Topology ENNReal
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry (SmoothRiemannianMetric)
 
@@ -76,7 +76,7 @@ def isLocalStabilityInput : Prop :=
       (γ : SmoothRiemannianMetric (𝓘(ℝ, EuclideanSpace ℝ (Fin 3))) (EuclideanSpace ℝ (Fin 3)))
       (ℓ : (i : ℕ) → SolutionOn (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := ↥(ModelBall (L i)))
         (RealTimeInterval.closed (0 : ℝ) (v i) (le_of_lt (hv i)))),
-      (∀ i, DifferentialGeometry.PDE.RicciFlow.IsSolutionOn (ℓ i)) →
+      (∀ i, DifferentialGeometry.RicciFlow.IsSolutionOn (ℓ i)) →
       (∀ i, ∀ x : ↥(ModelBall (L i)),
         curvatureNormSq ((ℓ i).base.metric (v i)) x
           (DifferentialGeometry.Geometry.Curvature.metricRm04At (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3))))
@@ -84,4 +84,4 @@ def isLocalStabilityInput : Prop :=
       localStabilityInitialJetHypothesis L v hv γ ℓ →
       localStabilityCauchyConclusion L v hv γ ℓ
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

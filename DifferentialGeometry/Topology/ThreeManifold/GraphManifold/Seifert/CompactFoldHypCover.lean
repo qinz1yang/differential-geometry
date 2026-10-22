@@ -1,24 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypPieces
 
-/-!
-# The pieces of the hyperbolic compact fold cover the triangle outside the core
-
-Lane CF-H3, tier 3 (design `docs/geometrization/handoffs/
-20261004-design-cf-compact-triangle-fold.md`, §5, curvature `-1`, with review 23 §6.1). Every point
-of the triangle other than `v₃ = 0` and outside the shrunk core
-`‖mob (hypCoreCenter σ) z‖ < hypCoreRadius σ - hypCoreMargin σ` lies in the good set
-`hypGoodSet σ` of `CompactFoldHypPieces` (`mem_hypGoodSet`).
-
-The validity conditions of the formulas hold at every point of the triangle other than the three
-vertices (`mem_validOne`, …, from `CompactFoldHypValid`: the sector conditions, the bridge
-positivity and the corner Jacobians). The branch conditions follow from the canonical sums
-`canon i + canon j ≥ 0` on the triangle (`CompactFoldHypBlend`): inside a corner region the other
-two canonical coordinates are positive. Outside both corner regions the lens coordinate is below
-`β`, or above `β'` because the switch window lies in the shrunk core (`window_mem_core`); on the
-boundary of a corner region above the switch the outer weight saturates strictly, since the
-canonical sum of wall 2 is positive off wall 2 (`one_lt_blendThree`, `blendThree_lt_neg_one`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -26,7 +7,7 @@ noncomputable section
 open Complex Set Filter
 open scoped ComplexConjugate ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace HypFold
 
@@ -204,4 +185,4 @@ end Hyp
 
 end HypFold
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

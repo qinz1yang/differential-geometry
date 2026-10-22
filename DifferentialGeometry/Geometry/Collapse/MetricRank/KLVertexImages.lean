@@ -5,26 +5,9 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Module
 
-/-!
-# Vertex configurations and their KL images (review 75, section C.3-C.5, S-X144)
-
-Shared supplier of the binding lemmas of the rank-exactness exclusions.
-
-* `exists_regular_triangle_SMR` (`n ≥ 2`): three vectors of `ℝⁿ` of norm `r` and mutual distance
-  `√3 r` (squared forms: `‖v i‖² = r²`, `‖v i - v j‖² = 3 r²`). With `r² = 25/3` this is the
-  equilateral triangle of side `5` (C.4); with `r = 5` the three vectors of norm `5` at `120°`
-  (C.5).
-* `exists_regular_tetrahedron_SMR` (`n ≥ 3`): the vertices `(±a, ±a, ±a)` with an even number of
-  minus signs: `‖v i‖² = 3 a²`, `‖v i - v j‖² = 8 a²` (C.3: `a² = 25/8` gives side `5`).
-* `exists_images_of_vertices_SMR`: for `f : KleinerLottApprox p (0, q) β` with `β ≤ 3/20` and
-  an additive distortion map `π : X → W` on `B(p, 6)`, vertices of norm `≤ 5` have images
-  `z i = π (x i)` with `|d(z i, z j) - ‖v i - v j‖| < 5 β + ε_m` and
-  `d(z i, π p) < ‖v i‖ + 3 β + ε_m` (C.2 plus the distortion of `π`).
--/
-
 set_option autoImplicit false
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 section Frames
 
@@ -63,7 +46,6 @@ theorem norm_sq_comb3_SMR {V : Type*} [NormedAddCommGroup V] [InnerProductSpace 
   simp only [RCLike.conj_to_real]
   ring
 
-/-- Named form of `exists_regular_triangle_SMR`. -/
 theorem exists_regular_triangle_named_SMR (hn : 2 ≤ n) (r : ℝ) :
     ∃ a b c : EuclideanSpace ℝ (Fin n), ‖a‖ ^ 2 = r ^ 2 ∧ ‖b‖ ^ 2 = r ^ 2 ∧ ‖c‖ ^ 2 = r ^ 2 ∧
       ‖a - b‖ ^ 2 = 3 * r ^ 2 ∧ ‖a - c‖ ^ 2 = 3 * r ^ 2 ∧ ‖b - c‖ ^ 2 = 3 * r ^ 2 := by
@@ -81,8 +63,6 @@ theorem exists_regular_triangle_named_SMR (hn : 2 ≤ n) (r : ℝ) :
   · rw [hsub, key]; nlinarith [hs]
   · rw [hsub, key]; nlinarith [hs]
 
-/-- Three vectors of norm `r` with pairwise squared distance `3 r²` (a regular triangle centred at
-the origin, in a plane of `ℝⁿ`, `n ≥ 2`). -/
 theorem exists_regular_triangle_SMR (hn : 2 ≤ n) (r : ℝ) :
     ∃ v : Fin 3 → EuclideanSpace ℝ (Fin n), (∀ i, ‖v i‖ ^ 2 = r ^ 2) ∧
       ∀ i j, i ≠ j → ‖v i - v j‖ ^ 2 = 3 * r ^ 2 := by
@@ -103,7 +83,6 @@ theorem exists_regular_triangle_SMR (hn : 2 ≤ n) (r : ℝ) :
     · rw [norm_sub_rev]; simpa using hbc
     · exact absurd rfl hij
 
-/-- Named form of `exists_regular_tetrahedron_SMR`. -/
 theorem exists_regular_tetrahedron_named_SMR (hn : 3 ≤ n) (t : ℝ) :
     ∃ a b c d : EuclideanSpace ℝ (Fin n), ‖a‖ ^ 2 = 3 * t ^ 2 ∧ ‖b‖ ^ 2 = 3 * t ^ 2 ∧
       ‖c‖ ^ 2 = 3 * t ^ 2 ∧ ‖d‖ ^ 2 = 3 * t ^ 2 ∧ ‖a - b‖ ^ 2 = 8 * t ^ 2 ∧
@@ -118,8 +97,6 @@ theorem exists_regular_tetrahedron_named_SMR (hn : 3 ≤ n) (t : ℝ) :
     (-t) • u₀ + t • u₁ + (-t) • u₂, (-t) • u₀ + (-t) • u₁ + t • u₂,
     ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> first | (rw [key]; ring) | (rw [hsub, key]; ring)
 
-/-- Four vectors of squared norm `3 t²` with pairwise squared distance `8 t²`: the regular
-tetrahedron with vertices `(±t, ±t, ±t)` in a `3`-plane of `ℝⁿ`, `n ≥ 3`. -/
 theorem exists_regular_tetrahedron_SMR (hn : 3 ≤ n) (t : ℝ) :
     ∃ v : Fin 4 → EuclideanSpace ℝ (Fin n), (∀ i, ‖v i‖ ^ 2 = 3 * t ^ 2) ∧
       ∀ i j, i ≠ j → ‖v i - v j‖ ^ 2 = 8 * t ^ 2 := by
@@ -145,7 +122,6 @@ section Images
 
 variable {X : Type*} [MetricSpace X]
 
-/-- **Images of vertices under a KL approximation and an additive distortion map.** -/
 theorem exists_images_of_vertices_SMR {W Y : Type*} [MetricSpace W] [MetricSpace Y] {n : ℕ}
     {p : X} {q : Y} {β εm : ℝ} (hβ : β ≤ 3 / 20)
     (f : KleinerLottApprox p (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin n)), q)) β)
@@ -188,4 +164,4 @@ theorem exists_images_of_vertices_SMR {W Y : Type*} [MetricSpace W] [MetricSpace
 
 end Images
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

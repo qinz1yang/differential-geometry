@@ -8,7 +8,7 @@ open Set Filter Metric
 open scoped Topology
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 variable {X C : Type*} [mX : MetricSpace X] [ProperSpace X] [MetricSpace C] [ProperSpace C]
 
@@ -60,4 +60,4 @@ theorem exists_isometryEquiv_real_of_rescaled_approximations
     exact hR₀ (n + 1) (by linarith) (by positivity)
   exact h.exists_isometryEquiv_real_of_unbounded_components hc hc0 hcomp hsegments hK ha hb hab
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

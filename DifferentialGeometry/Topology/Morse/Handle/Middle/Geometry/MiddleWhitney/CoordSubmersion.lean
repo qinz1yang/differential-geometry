@@ -184,7 +184,6 @@ theorem leftCoord_submersion (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradie
     rw [hβ0] at key
     exact ⟨_, key⟩
 
-
 theorem rightCoord_submersion (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : GradientLikeStrip I f a b crit)
     {p : M} (hp : p ∈ crit) {ε c : ℝ} (hε : 0 < ε) (hrm : 2 * ε < D.rm p hp ^ 2)
     (hc : f p + ε ≤ c) (hcb : c ≤ b)
@@ -323,7 +322,6 @@ theorem rightCoord_submersion (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradi
     have h3 := DFunLike.congr_fun h1 1
     rw [ContinuousLinearMap.comp_apply] at h3
     exact h3.symm.trans h2
-
 
 end GradientLikeStrip
 

@@ -1,39 +1,16 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialPhysicalPolicy
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialRawCaps
-
-/-!
-# S-CH11-FIX12 port of astra `PreparedSpatialPhysicalRequests`（`PortC11P`）
-
-来源：donor `PreparedSpatialPhysicalRequests.lean`（Jui-Hui `chapter11-astra` @ `a73e4bdbfd`）。
-donor 文本在本树 elaboration 失败。本 port 只有 elaboration 层面修补（no statement / definition /
-proof idea altered；不加 `set_option`）：
-* 裸名 `SpatialCanonicalWitness`（`…Perelman.CanonicalNeighborhood.FiniteHorn`）与
-  `normalizedDatum`（`DifferentialGeometry.Geometry.Neck`）在本树 unknown identifier（`open` 不传递，
-  donor 文件头缺这两行）→ 补 `open DifferentialGeometry.Geometry.Neck` 与
-  `open …Perelman.CanonicalNeighborhood.FiniteHorn`（只是名字解析，同 RawCaps 的 open 行）；
-* `hRadiusZero` 里 `hParameters 0 0 ⟨le_rfl, le_rfl⟩`：第二个分量是 `0 ≤ ((0 : ℕ) : ℝ)`，`le_rfl`
-  在 reducible 下统一不了 `0` 与 `↑0` → `by norm_num`；
-* `hBounds` 里 `rw [← hBirth n i] at hEntry`：`hEntry` 整个合取含依赖于 `s = time + shift` 的
-  `translate_presented_static_cap` / `restrictModelWindow ⋯` 等，motive 不 type correct（"Application
-  type mismatch: `S.state (block n i + 1)` … `preparedSpatialHorizon`"）→ 先取出真正用到的两个分量
-  `hEntryRadius := hEntry.2.2.2.1`、`hEntryAccuracy := hEntry.2.2.2.2.1`（只含实数、无依赖类型），
-  再对它们 `rw [← hBirth n i]`，下游两处用点改用这两个名字；
-* 陈述里只出现、证明不引用的 binder（`hle` / `hf` / `hl` / `hstart`）加 `_` 前缀（unusedVariables；
-  binder 名不改变陈述）。
-
-原路径 `PreparedSpatialPhysicalRequests` 是只 import 本文件的 re-export shim。
--/
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialRawCapsPortC11P
 
 set_option autoImplicit false
 noncomputable section
-open Set Filter Manifold DifferentialGeometry DifferentialGeometry.PDE.RicciFlow
+open Set Filter Manifold DifferentialGeometry DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Neck
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff NNReal ENNReal Topology
 
-namespace GC.GeneralFlow
+namespace DifferentialGeometry.RicciFlow.Surgery
 universe u
 
 private local instance : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
@@ -41,8 +18,6 @@ private local instance : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp�
 open private physical_request_box_bounds_of_le_start from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialPhysicalPolicy
 
-/-- Keep the same selected surgery and complete birth-block raw certificate,
-and attach physical request data also at a closed curve start. -/
 theorem PreparedSpatialChain.exists_surgery_with_closed_start_physical_requests
     {pBase : CutoffParameters} {C : ClosedBirthConstants}
     {P : OrientedThreeStage.{u}} {g : P.Metric} {Cdist : ℝ≥0}
@@ -67,7 +42,7 @@ theorem PreparedSpatialChain.exists_surgery_with_closed_start_physical_requests
       let req := preparedSpatialPhysicalQualityRequest request m (rNext m)
       εcut m = req.1 ∧ Dcut m = req.2.1 ∧ mcut m = req.2.2.1 ∧
         S.accuracy m ≤ req.2.2.2) :
-    ∃ (F : GC.Interface.RawSurgery P g) (q : CutoffParameters) (κ : ℝ → ℝ)
+    ∃ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters) (κ : ℝ → ℝ)
       (records : ∀ n, ∀ i : Fin (F.tower.history n).eventCount,
         GeometricCutoffRecord (F.tower.history n).toHistory i q),
       (
@@ -434,8 +409,6 @@ theorem PreparedSpatialChain.exists_surgery_with_closed_start_physical_requests
       (hNativeSpec n i).2.2.2.2.2.2.2.2.2.1.trans hReq.1.le, hCapSpec.2.1,
       hCapSpec.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1⟩
 
-/-- Recover the original crossed-event interface from the same closed-start
-selection without choosing another surgery, block, or raw cap. -/
 theorem PreparedSpatialChain.exists_surgery_with_event_local_physical_requests
     {pBase : CutoffParameters} {C : ClosedBirthConstants}
     {P : OrientedThreeStage.{u}} {g : P.Metric} {Cdist : ℝ≥0}
@@ -460,7 +433,7 @@ theorem PreparedSpatialChain.exists_surgery_with_event_local_physical_requests
       let req := preparedSpatialPhysicalQualityRequest request m (rNext m)
       εcut m = req.1 ∧ Dcut m = req.2.1 ∧ mcut m = req.2.2.1 ∧
         S.accuracy m ≤ req.2.2.2) :
-    ∃ (F : GC.Interface.RawSurgery P g) (q : CutoffParameters) (κ : ℝ → ℝ)
+    ∃ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters) (κ : ℝ → ℝ)
       (records : ∀ n, ∀ i : Fin (F.tower.history n).eventCount,
         GeometricCutoffRecord (F.tower.history n).toHistory i q),
       (
@@ -689,4 +662,4 @@ theorem PreparedSpatialChain.exists_surgery_with_event_local_physical_requests
   · intro i hf hl
     exact hQueries.2 i (hf.trans i.castSucc_le_succ) hl (hstart i hf).le
 
-end GC.GeneralFlow
+end DifferentialGeometry.RicciFlow.Surgery

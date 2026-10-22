@@ -2,9 +2,9 @@ import DifferentialGeometry.Geometry.Metric.Basic
 import DifferentialGeometry.Geometry.Connection.LeviCivita.Chart.Local
 import DifferentialGeometry.Analysis.Spectral.Tensor.TrivProj.ChristoffelBilinear
 import DifferentialGeometry.Analysis.Sobolev.Tensor.Chart.Components
+
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-
 
 open DifferentialGeometry.Geometry.Connection
 namespace DifferentialGeometry.Analysis.Sobolev.HebeyBlock

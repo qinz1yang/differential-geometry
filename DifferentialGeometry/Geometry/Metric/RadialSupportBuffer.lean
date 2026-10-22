@@ -4,7 +4,7 @@ import Mathlib.Tactic.Linarith
 set_option autoImplicit false
 open Set Metric
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 variable {X : Type*} [PseudoMetricSpace X]
 
@@ -55,4 +55,4 @@ theorem radial_support_test_ball_buffer {ρ η : X → ℝ} {Λ : NNReal}
   exact ⟨(le_div_iff₀ hR0).mpr (by linarith),
     (div_le_iff₀ hR0).mpr (by linarith)⟩
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

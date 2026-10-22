@@ -1,29 +1,18 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.UniformComparison_S76
 
-/-!
-# CH12-S76 G3b: three-metric `C^m` closeness (the derivative part of S7 v2, no chart identity)
-
-On a manifold with three metrics `h, g1, k`: if `g1` is `δ`-close to `h` in `C^m` w.r.t. `h` and `g1`
-is `δ`-close to `k` in `C^m` w.r.t. `k`, then `k` is `ε`-close to `h` in `C^m` w.r.t. `h`.
-Route: `uniform_comparison_S76` (uniform constant; all a-priori jet bounds come from the two
-hypotheses by chaining through `g1`), then the triangle inequality.
--/
-
 set_option autoImplicit false
 noncomputable section
 open Set DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor.Coordinates
 open DifferentialGeometry.Geometry.Metric
 open scoped Manifold ContDiff ENNReal BigOperators
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
   [IsManifold (𝓡 3) ∞ M] [T2Space M]
 
-/-- `metricDerivNorm` as a plain tensor norm (copy of the private lemma of
-`Metric/ReferenceNormComparison`). -/
 theorem metricDerivNorm_eq_tensor_norm_S76
     (g h R : SmoothRiemannianMetric (𝓡 3) M) (j : ℕ) (x : M) :
     metricDerivNorm j g h R x = Real.sqrt (normSq0S R x (2 + j)
@@ -36,7 +25,6 @@ theorem metricDerivNorm_eq_tensor_norm_S76
     simpa [identityInvMetric, diagonalInvMetric] using hb i l
   exact metricDerivNorm_eq_iterCov g h R j basis hinv
 
-/-- For `j ≥ 1`, the jet of a metric `R₁` w.r.t. `R₀` is `metricDerivNorm j R₁ R₀ R₀`. -/
 theorem sqrt_normSq0S_iterCov_metric_S76
     (R₀ R₁ : SmoothRiemannianMetric (𝓡 3) M) (j : ℕ) (hj : 1 ≤ j) (x : M) :
     Real.sqrt (normSq0S R₀ x (2 + j) (iterCov R₀ 2 (metricTensorField R₁) j x)) =
@@ -48,7 +36,6 @@ theorem sqrt_normSq0S_iterCov_metric_S76
   rw [sub_add_cancel, iterCov_metric_zero, add_zero] at h
   rw [h]
 
-/-- Order-0 closeness gives metric equivalence with constant `2`. -/
 theorem metric_equiv_two_S76 (g h : SmoothRiemannianMetric (𝓡 3) M) (x : M) {δ : ℝ}
     (hδ : δ ≤ 1 / 2) (hg : metricDerivNorm 0 g h h x ≤ δ) (v : TangentSpace (𝓡 3) x) :
     (2 : ℝ)⁻¹ * h.inner x v v ≤ g.inner x v v ∧ g.inner x v v ≤ 2 * h.inner x v v := by
@@ -73,14 +60,12 @@ theorem metric_equiv_two_S76 (g h : SmoothRiemannianMetric (𝓡 3) M) (x : M) {
   have h1 := (abs_le.mp habs)
   constructor <;> nlinarith [h1.1, h1.2, hpos]
 
-/-- Reverse metric equivalence (`R₀ := g`, `R₁ := h`) from order-0 closeness. -/
 theorem metric_equiv_two_rev_S76 (g h : SmoothRiemannianMetric (𝓡 3) M) (x : M) {δ : ℝ}
     (hδ : δ ≤ 1 / 2) (hg : metricDerivNorm 0 g h h x ≤ δ) (v : TangentSpace (𝓡 3) x) :
     (2 : ℝ)⁻¹ * g.inner x v v ≤ h.inner x v v ∧ h.inner x v v ≤ 2 * g.inner x v v := by
   have := metric_equiv_two_S76 g h x hδ hg v
   constructor <;> linarith [this.1, this.2]
 
-/-- **Three-metric closeness.**  `δ` depends only on `(M, m, ε)`. -/
 theorem three_metric_closeness_S76 (m : ℕ) (ε : ℝ) (hε : 0 < ε) :
     ∃ δ : ℝ, 0 < δ ∧ ∀ (h g1 k : SmoothRiemannianMetric (𝓡 3) M),
       (∀ x : M, ∀ j ≤ m, metricDerivNorm j g1 h h x < δ) →
@@ -100,8 +85,6 @@ theorem three_metric_closeness_S76 (m : ℕ) (ε : ℝ) (hε : 0 < ε) :
       _ = 1 := by field_simp
   have hδ1 : δ ≤ 1 := by linarith
   have hδpos : 0 < δ := lt_min (lt_min (by norm_num) (by positivity)) (by positivity)
-  -- the tensors
-  -- Step P1': ‖∇^{g1,j}(h - g1)‖_{g1} ≤ C δ  (comparison h → g1)
   have hP1 : ∀ x : M, ∀ j ≤ m, metricDerivNorm j h g1 g1 x ≤ C * δ := by
     intro x j hj
     rw [metricDerivNorm_eq_tensor_norm_S76]
@@ -114,7 +97,6 @@ theorem three_metric_closeness_S76 (m : ℕ) (ε : ℝ) (hε : 0 < ε) :
     · intro i hi
       rw [← metricDerivNorm_eq_tensor_norm_S76, metricDerivNorm_symm]
       exact (h1 x i hi).le
-  -- Step X: ‖∇^{g1,j}(g1 - k)‖_{g1} ≤ C δ  (comparison k → g1)
   have hX : ∀ x : M, ∀ j ≤ m, metricDerivNorm j g1 k g1 x ≤ C * δ := by
     intro x j hj
     rw [metricDerivNorm_eq_tensor_norm_S76]
@@ -127,7 +109,6 @@ theorem three_metric_closeness_S76 (m : ℕ) (ε : ℝ) (hε : 0 < ε) :
     · intro i hi
       rw [← metricDerivNorm_eq_tensor_norm_S76]
       exact (h2 x i hi).le
-  -- Step Y: ‖∇^{h,j}(g1 - k)‖_h ≤ C (C δ)  (comparison g1 → h)
   have hY : ∀ x : M, ∀ j ≤ m, metricDerivNorm j g1 k h x ≤ C * (C * δ) := by
     intro x j hj
     rw [metricDerivNorm_eq_tensor_norm_S76]
@@ -153,4 +134,4 @@ theorem three_metric_closeness_S76 (m : ℕ) (ε : ℝ) (hε : 0 < ε) :
       _ = ε / 2 := by field_simp
   linarith
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

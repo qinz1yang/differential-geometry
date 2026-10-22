@@ -10,7 +10,7 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 local notation "SphereTwo" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 local notation "ThreeSpace" => EuclideanSpace ℝ (Fin 3)
@@ -103,6 +103,6 @@ theorem not_diagonal_slab_image_subset_partialDiffeomorph_image
   rintro y ⟨z, hz, rfl⟩
   exact chart.map_source (hA hz)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

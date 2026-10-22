@@ -7,13 +7,13 @@ import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Permutation.Natural
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ConnectionDifference.RicciPalatini
 import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.RicciTrace.Basic
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.TensorAction.Field
+
 open DifferentialGeometry.Geometry.Connection.Realization DifferentialGeometry.Tensor.Multilinear
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
-
 
 open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff BigOperators Matrix
@@ -27,7 +27,7 @@ open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.L2
 
 open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.Analysis.Sobolev
+open DifferentialGeometry.RicciFlow DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
 open DifferentialGeometry.Analysis.Spectral.DeTurck
 
@@ -56,7 +56,7 @@ theorem connectionDifference_inner_eq_half_covGradKoszul
         g₁.inner b u w - g₀.inner b u w)
     (X Y Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M) :
     2 * g₁.inner x
-        (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (Y x) (X x)) (Z x) =
+        (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (Y x) (X x)) (Z x) =
       covGradEval (I := I) (M := M) g₀ S X Y Z x
         + covGradEval (I := I) (M := M) g₀ S Y X Z x
         - covGradEval (I := I) (M := M) g₀ S Z X Y x := by
@@ -85,7 +85,7 @@ def koszulCovGradCovec (g₀ g₁ : SmoothRiemannianMetric I M)
     (X Y : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M) :
     Tensor0SSpace 1 I x :=
   dualToCotangent (I := I)
-    ((g₁.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (Y x) (X x))).toLinearMap)
+    ((g₁.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (Y x) (X x))).toLinearMap)
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
@@ -94,7 +94,7 @@ theorem koszulCovGradCovec_dual_apply
     (g₀ g₁ : SmoothRiemannianMetric I M)
     (X Y : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M) (ζ : TangentSpace I x) :
     cotangentToDual (I := I) (koszulCovGradCovec (I := I) (M := M) g₀ g₁ X Y x) ζ =
-      g₁.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (Y x) (X x)) ζ := by
+      g₁.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (Y x) (X x)) ζ := by
   rw [koszulCovGradCovec, cotangentToDual_dualToCotangent]
   rfl
 
@@ -120,7 +120,7 @@ omit [T2Space M] [SigmaCompactSpace M] in
 theorem connectionDifference_eq_operatorFieldApplication_invGram_covGrad
     (g₀ g₁ : SmoothRiemannianMetric I M)
     (X Y : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M) :
-    PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (Y x) (X x) =
+    RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (Y x) (X x) =
       inverseMetricSharpFib (I := I) g₁ x
         (koszulCovGradCovec (I := I) (M := M) g₀ g₁ X Y x) := by
   refine (SmoothRiemannianMetric.eq_of_inner_eq g₁ (fun ζ => ?_)).symm
@@ -138,7 +138,7 @@ theorem cotangentCov_leviCivita_diff
     (v w : TangentSpace I x) :
     ((cotangentCov (LeviCivita (I := I) g₁)).toFun θ x v) w -
         ((cotangentCov (LeviCivita (I := I) g₀)).toFun θ x v) w =
-      -θ x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x w v) := by
+      -θ x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x w v) := by
   classical
   set X : Π b : M, TangentSpace I b := smoothExtensionTangent (I := I) x v with hXdef
   set Y : Π b : M, TangentSpace I b := smoothExtensionTangent (I := I) x w with hYdef
@@ -157,9 +157,9 @@ theorem cotangentCov_leviCivita_diff
         show v = X x from hXx.symm, show w = Y x from hYx.symm,
         cotangentCovAt_apply_of_diff (LeviCivita (I := I) g₀) hθ hX hY]
   rw [h₁, h₀, cotangentScalar_def, cotangentScalar_def]
-  have hconn : PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x w v =
+  have hconn : RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x w v =
       (LeviCivita (I := I) g₁).toFun Y x v - (LeviCivita (I := I) g₀).toFun Y x v := by
-    have := PDE.DeTurck.connectionDifference_apply (I := I) g₁ g₀ (σ := Y) hY v
+    have := RicciFlow.DeTurck.connectionDifference_apply (I := I) g₁ g₀ (σ := Y) hY v
     rw [hYx] at this
     exact this
   rw [hconn, hXx]
@@ -173,14 +173,14 @@ theorem cotangentToCLM_koszulCovGradCovec
     (g₀ g₁ : SmoothRiemannianMetric I M)
     (Z Y : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (b : M) :
     cotangentToCLM (I := I) (koszulCovGradCovec (I := I) (M := M) g₀ g₁ Z Y b) =
-      g₁.inner b (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ b (Y b) (Z b)) := by
+      g₁.inner b (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ b (Y b) (Z b)) := by
   rw [koszulCovGradCovec]
   apply ContinuousLinearMap.ext
   intro w
   exact cotangentToDual_dualToCotangent (I := I)
-    ((g₁.inner b (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ b (Y b) (Z b))).toLinearMap) ▸
+    ((g₁.inner b (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ b (Y b) (Z b))).toLinearMap) ▸
       (rfl : cotangentToDual (I := I) (dualToCotangent (I := I)
-        ((g₁.inner b (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ b (Y b) (Z b))).toLinearMap)) w =
+        ((g₁.inner b (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ b (Y b) (Z b))).toLinearMap)) w =
         cotangentToCLM (I := I) (koszulCovGradCovec (I := I) (M := M) g₀ g₁ Z Y b) w)
 
 omit [CompactSpace M] [I.Boundaryless] in
@@ -195,12 +195,12 @@ theorem koszulCovGradCovecCLM_mdiffAtCotangent
   have hflat : (fun b : M => cotangentToCLM (I := I)
         (koszulCovGradCovec (I := I) (M := M) g₀ g₁ Z Y b)) =
       metricFlat (I := I) g₁
-        (fun b : M => PDE.DeTurck.connectionDifference (I := I) g₁ g₀ b (Y b) (Z b)) := by
+        (fun b : M => RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ b (Y b) (Z b)) := by
     funext b
     rw [cotangentToCLM_koszulCovGradCovec (I := I) (M := M) g₀ g₁ Z Y b]
     rfl
   rw [hflat]
-  have hconn_sm := PDE.DeTurck.connectionDifference_contMDiff (I := I) g₁ g₀ Y.contMDiff Z.contMDiff
+  have hconn_sm := RicciFlow.DeTurck.connectionDifference_contMDiff (I := I) g₁ g₀ Y.contMDiff Z.contMDiff
   have hconn_at := (hconn_sm x).mdifferentiableAt (by simp)
   exact metricFlat_mdiff (I := I) g₁ hconn_at
 
@@ -218,7 +218,7 @@ theorem covDerivConnectionDifference_principal_align
             (koszulCovGradCovec (I := I) (M := M) g₀ g₁ Z Y b)) x (X x)) w
         - cotangentToCLM (I := I)
             (koszulCovGradCovec (I := I) (M := M) g₀ g₁ Z Y x)
-            (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x w (X x)) := by
+            (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x w (X x)) := by
   have hθ := koszulCovGradCovecCLM_mdiffAtCotangent (I := I) (M := M) g₀ g₁ Z Y x
   have hbridge := cotangentCov_leviCivita_diff (I := I) (M := M) g₀ g₁ hθ (X x) w
   linarith [hbridge]
@@ -235,25 +235,25 @@ theorem covDerivConnectionDifference_eq_invGramSharp_graded
             ((cotangentCov (LeviCivita (I := I) g₁)).toFun
               (fun b : M => cotangentToCLM (I := I)
                 (koszulCovGradCovec (I := I) (M := M) g₀ g₁ Z Y b)) x (X x)))
-        - PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
+        - RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
             (inverseMetricSharpFib (I := I) g₁ x
               (koszulCovGradCovec (I := I) (M := M) g₀ g₁ Z Y x)) (X x)
-        - PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (Y x)
+        - RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (Y x)
             ((LeviCivita (I := I) g₀).toFun (fun b => Z b) x (X x))
-        - PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
+        - RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
             ((LeviCivita (I := I) g₀).toFun (fun b => Y b) x (X x)) (Z x) := by
   classical
   set K : Π b : M, Tensor0SSpace 1 I b :=
     fun b => koszulCovGradCovec (I := I) (M := M) g₀ g₁ Z Y b with hKdef
   have hWeq : (fun b : M => inverseMetricSharpFib (I := I) g₁ b (K b)) =
-      (fun b : M => PDE.DeTurck.connectionDifference (I := I) g₁ g₀ b (Y b) (Z b)) := by
+      (fun b : M => RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ b (Y b) (Z b)) := by
     funext b
     exact (connectionDifference_eq_operatorFieldApplication_invGram_covGrad (I := I) (M := M) g₀ g₁ Z Y b).symm
   set W : Π b : M, TangentSpace I b :=
-    fun b => PDE.DeTurck.connectionDifference (I := I) g₁ g₀ b (Y b) (Z b) with hWdef
+    fun b => RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ b (Y b) (Z b) with hWdef
   have hW_sm : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
       (fun b : M => TotalSpace.mk' E (E := fun z : M => TangentSpace I z) b (W b)) :=
-    PDE.DeTurck.connectionDifference_contMDiff (I := I) g₁ g₀ Y.contMDiff Z.contMDiff
+    RicciFlow.DeTurck.connectionDifference_contMDiff (I := I) g₁ g₀ Y.contMDiff Z.contMDiff
   have hW_at : MDifferentiableAt I (I.prod 𝓘(ℝ, E))
       (fun b : M => TotalSpace.mk' E (E := fun z : M => TangentSpace I z) b (W b)) x :=
     (hW_sm x).mdifferentiableAt (by simp)
@@ -267,8 +267,8 @@ theorem covDerivConnectionDifference_eq_invGramSharp_graded
     rw [hfun]; exact hW_at
   have hswap : (LeviCivita (I := I) g₀).toFun (fun b => W b) x (X x) =
       (LeviCivita (I := I) g₁).toFun (fun b => W b) x (X x) -
-        PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (W x) (X x) := by
-    have h := PDE.DeTurck.connectionDifference_apply (I := I) g₁ g₀ (σ := fun b => W b) (x := x) hW_at (X x)
+        RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (W x) (X x) := by
+    have h := RicciFlow.DeTurck.connectionDifference_apply (I := I) g₁ g₀ (σ := fun b => W b) (x := x) hW_at (X x)
     rw [h]; abel
   have hpar := inverseMetricSharpField_covGrad_eq_zero (I := I) g₁ K hWsharp_at (X x)
   have hW1 : (LeviCivita (I := I) g₁).toFun (fun b => W b) x (X x) =
@@ -285,9 +285,9 @@ theorem covDerivConnectionDifference_eq_invGramSharp_graded
   have hexpand : covDerivConnectionDifference (I := I) g₀ g₁
         (fun b => X b) (fun b => Z b) (fun b => Y b) x =
       (LeviCivita (I := I) g₀).toFun (fun b => W b) x (X x)
-        - PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (Y x)
+        - RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (Y x)
             ((LeviCivita (I := I) g₀).toFun (fun b => Z b) x (X x))
-        - PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
+        - RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
             ((LeviCivita (I := I) g₀).toFun (fun b => Y b) x (X x)) (Z x) := rfl
   rw [hexpand, hswap, hW1, hWx]
 
@@ -319,19 +319,19 @@ theorem covDerivConnectionDifference_diff_endpoint_graded
                   ((cotangentCov (LeviCivita (I := I) g₁')).toFun
                     (fun b : M => cotangentToCLM (I := I)
                       (koszulCovGradCovec (I := I) (M := M) g₀ g₁' Z Y b)) x (X x))))
-        - (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
+        - (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
               (inverseMetricSharpFib (I := I) g₁ x
                 (koszulCovGradCovec (I := I) (M := M) g₀ g₁ Z Y x)) (X x)
-            - PDE.DeTurck.connectionDifference (I := I) g₁' g₀ x
+            - RicciFlow.DeTurck.connectionDifference (I := I) g₁' g₀ x
                 (inverseMetricSharpFib (I := I) g₁' x
                   (koszulCovGradCovec (I := I) (M := M) g₀ g₁' Z Y x)) (X x))
-        - (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (Y x)
+        - (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (Y x)
               ((LeviCivita (I := I) g₀).toFun (fun b => Z b) x (X x))
-            - PDE.DeTurck.connectionDifference (I := I) g₁' g₀ x (Y x)
+            - RicciFlow.DeTurck.connectionDifference (I := I) g₁' g₀ x (Y x)
                 ((LeviCivita (I := I) g₀).toFun (fun b => Z b) x (X x)))
-        - (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
+        - (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
               ((LeviCivita (I := I) g₀).toFun (fun b => Y b) x (X x)) (Z x)
-            - PDE.DeTurck.connectionDifference (I := I) g₁' g₀ x
+            - RicciFlow.DeTurck.connectionDifference (I := I) g₁' g₀ x
                 ((LeviCivita (I := I) g₀).toFun (fun b => Y b) x (X x)) (Z x)) := by
   rw [covDerivConnectionDifference_eq_invGramSharp_graded (I := I) (M := M) g₀ g₁ X Y Z x,
       covDerivConnectionDifference_eq_invGramSharp_graded (I := I) (M := M) g₀ g₁' X Y Z x]

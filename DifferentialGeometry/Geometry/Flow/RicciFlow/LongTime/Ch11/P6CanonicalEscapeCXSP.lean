@@ -4,15 +4,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6ClosedSlabVo
 
 set_option autoImplicit false
 
-/-!
-# CX-SPINE G14：canonical base 供给下的实际 fixed-depth scalar escape
-
-保留 G3 的固定深度、空间逃逸、低阈值微分控制与实际 trace buffer。
-volume 分支改为调用 G3 jets → G12 closed-slab hvol；输入是同一 endpoint 上的
-canonical base、capTube chart 和同分支 scalar gap，不需要额外全中心 tested κ 窗。
-旧 G3 文件与接口冻结；本 consumer 不生产 Good、trace 或同 A footprint。
--/
-
 noncomputable section
 
 open Set Filter
@@ -20,7 +11,7 @@ open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -39,8 +30,6 @@ private theorem canonical_endpoint_scalar_eq_CXSP {P : OrientedThreeStage.{u}} {
     metricScalarAt (A.endpointTerminalLimitMetric P).metric x = A.flow.scalar s x.val :=
   metricScalarAt_restrictOpen _ _ _
 
-/-- 成员关系桥（rev1a C2.1）：若 scaled 终端极限球 `B_{Q·L}(x, Rad)` 的点都在 `U`，且 `√Q·r ≤ Rad`，
-则 closed slab 端点度量球 `B_s(x, r) ⊆ U`（`terminalRegularRegion = univ`，距离相等）。 -/
 private theorem canonical_endpoint_ball_subset_CXSP {P : OrientedThreeStage.{u}}
     {a s : ℝ} (A : P.ClosedSlab a s) {Q : ℝ} (hQ : 0 < Q)
     (x : (A.restrictIncoming le_rfl A.lt le_rfl).terminalRegularOpen) (U : Set P.Carrier)
@@ -68,7 +57,6 @@ private theorem canonical_endpoint_ball_subset_CXSP {P : OrientedThreeStage.{u}}
         (ENNReal.ofReal_mul (Real.sqrt_nonneg Q)).symm
     _ ≤ ENNReal.ofReal Rad := ENNReal.ofReal_le_ofReal hr
 
-/-- 固定正深度下，scalar escape 生产实际 pointed limit 及趋近有限半径的坏点。 -/
 theorem RetainedCoreHistory.exists_pointed_scalar_escape_of_canonical_base_CXSP
     (H : ℕ → RetainedCoreHistory.{u}) (time : ℕ → ℝ)
     (A : ∀ i, ((H i).stage (Fin.last (H i).eventCount)).ClosedSlab
@@ -342,7 +330,7 @@ theorem RetainedCoreHistory.exists_pointed_scalar_escape_of_canonical_base_CXSP
       hβ (hind.tendsto_atTop.eventually hdepth)
       (fun i j first _ hf _ => hderiv (ind i) j first hf) hfI
       (fun i j _ => hpinch (ind i) j) hpFI hrI hbufR
-  have hvol := GC.LongTime.Ch11.closed_slab_volume_window_of_jets_CXSP
+  have hvol := DifferentialGeometry.RicciFlow.LongTime.closed_slab_volume_window_of_jets_CXSP
     hsI htI TT AI SS hsQ XX ε C1 C2
     (hind.tendsto_atTop.eventually hcan) hjets
   refine ⟨rho, hrho, by linarith only [hrhoR, hR₀Rad], ind, hind, z, ?_⟩
@@ -369,5 +357,4 @@ theorem RetainedCoreHistory.exists_pointed_scalar_escape_of_canonical_base_CXSP
     hcapture, hmetric, fun n => hfinite (f n), hdist.comp hf.tendsto_atTop,
     hscalarEscape.comp hf.tendsto_atTop⟩
 
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

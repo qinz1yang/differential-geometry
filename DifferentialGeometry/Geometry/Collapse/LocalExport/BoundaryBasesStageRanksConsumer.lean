@@ -1,15 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesStageRank
 
-/-!
-# A4 / G11 (lane S-BASES-PORT), group G2: consumer of the rank equalities
-
-`BoundaryGaf02ChainE.stage_ranks_BBP` assembles the three `rank_eq` statements of the FINAL stage
-maps (`rank Df_st = k_st = 2, 1, 1`) on the original plateau of every chart of every stage, with
-the register premises as explicit hypotheses (`β₂ ≤ 10⁻⁷`, `γ ≤ 1/2`; `σ_c ≤ 1/4`,
-`b ≤ 1/(1000Δ)`). This is the pointwise content of the `rank_eq` field of
-`BoundaryGaf02BasesCore_BIFc` before the sources are defined.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -17,9 +7,9 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -44,7 +34,6 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
 
-/-- The rank of the final stage map `f_st` at a point (as in the `rank_eq` field). -/
 abbrev stageRankAt_BBP (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj) (st : Fin 3)
     (p : W.Carrier) : ℕ :=
   Module.finrank ℝ (LinearMap.range
@@ -54,7 +43,6 @@ abbrev stageRankAt_BBP (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
       TangentSpace W.model p →ₗ[ℝ]
         BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)))
 
-/-- **Consumer of G2**: `rank Df_st = k_st` on the original plateaus of all three stages. -/
 theorem BoundaryGaf02ChainE.stage_ranks_BBP
     (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
     (hβ2 : β 2 ≤ 1 / 10000000) (hγ : γ ≤ 1 / 2) (hσ : σc ≤ 1 / 4)

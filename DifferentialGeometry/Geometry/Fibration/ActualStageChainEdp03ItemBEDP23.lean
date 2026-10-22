@@ -1,55 +1,12 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdp02RowEDP23
 
-/-!
-# EDP03 item 5 (B): the base `W₂`, the exact marker, GAF05's coordinate, the third stage
-
-Blueprint `master207B.tex`, EDP03 (`lem:fibration-edge-original-buffer-and-height`, B:6837–6947)
-with the proof of EDP04 that consumes it (B:6949–7038: "On a witnessing patch `g_i` is its actual
-coordinate by GAF05", "Finally `s, A`, and therefore `V`, are unchanged by the third stage"), on an
-enhanced chain `Ĉ : Gaf02ChainE L …` of a family `L : LocalChartPacketsC14`
-(`π₂E = (gafStageQ … 1).starProjection ∘ E`, `W₂ = Ĉ.toChain.finalBase_BAS 1`, `g_k = u_k(E)/R_k`,
-`Y_k = {x ∈ B(k, 100Δρ_k) : |η_k x| < 5Δ, t x < 5Δ}`; group G3 of lane S-EDP02-03). Item 5 of lane
-C14-EDP-E's classification (sheet C14-EDP3 §4) — "`W₂`, marker `R_i`, GAF05 coordinate uniqueness
-and exact marker; EDP02's (ELoc); CGP08's `Θ₂` for the third-stage clause" — is, clause by clause:
-
-* `Gaf02ChainE.edgeDomain_base_coordinate_EDP23` (`W₂`, exact marker, GAF05's chart): on `Y_k`,
-  `π₂E x ∈ W₂ ∩ {v_k > .9R_k, |u_k| < 5.5ΔR_k}`, `v_k(E x) = R_k`, `g_k x ∈ (-5.5Δ, 5.5Δ)` and
-  `π₂E x = ψ_k(g_k x)` for GAF05's smooth inverse chart `ψ_k` of `W₂ ∩ {marked k}` (so `g_k` IS
-  the actual coordinate of the embedded base on `Y_k`);
-* `Gaf02ChainE.coordinate_uniqueness_EDP23`: for `x ∈ Y_k` and `w ∈ W₂ ∩ {marked k}`,
-  `π₂E x = w ↔ g_k x = R_k⁻¹u_k(w)` (coordinate uniqueness on `V_k`);
-* `Gaf02Chain.third_stage_unchanged_EDP23`: `u_{E'}(E) = u_{E'}(g₂)` and `ℓ_ρ(E) = ℓ_ρ(g₂)`
-  (the third stage keeps the `E'` block and the scale block), hence `s`, `A`, `T` and `V` are
-  the same whether computed from `E` or from `g₂`;
-* `Gaf02ChainE.thirdStage_fibre_eq_EDP23` (CGP08's `Θ₂`, B:7033–7038): for `w₀ ∈ V₂⁰` with
-  `Θ₂ w₀ ∈ B₂`, `{x ∈ V : π₂E x = Θ₂ w₀} = {x ∈ V : f₂⁰ x = w₀}` — both WHOLE restricted fibres
-  (`⊆` by (ELoc) ⇒ `x ∈ U₂ ⇒ f₂⁰ x ∈ V₂⁰` and injectivity of `Θ₂` on `V₂⁰`; `⊇` by
-  `π₂E = Θ₂ ∘ f₂⁰`);
-* (ELoc) and the vertical set equality: group G2 (`edp02_row_EDP23`, clauses 4 and 6).
-
-The row `Gaf02ChainE.edp03_itemB_row_EDP23` is the conjunction (numeric premise only `Δ ≥ 2`).
-
-CLAUSE TABLE (EDP03, B:6837–6947, with the part of EDP04's proof that uses it):
-* `Y_k ⊆ B(k, 8Δρ_k)`; `η_k`, `H₀` smooth on `Y_k`; `dη_k > .99`; compact `Q_k ⋐ Y_k` with
-  (EBuf); `H₀` versus `t`; the collar's least singular value `> .9`: `edp03_efree_C14`
-  (C14-EDP3 G1/G2, E-free; numerics `Δ ≥ 1`, `μ τ ≤ 10⁻⁸`, `100ΔΛ ≤ 10⁻⁸`, `σc ≤ 1/1000`,
-  `b·1000Δ ≤ 1`, `0 < γc ≤ 1/100`, `βc ≤ 10⁻⁵`).
-* `g_k`, `T` smooth on `Y_k`, `s > 0`; (ETan) `|g_k − η_k| < 5c₃/4`, `‖Dg_k − Dη_k‖ < c₃`:
-  `edp03_final_clauses_C14_EDPE` (C14-EDP-E G1, chain only).
-* (EH) `|T − t|`, `‖DT − Dt‖ < h_*` on the band; `T < .31Δ` for `t < .3Δ`:
-  `Gaf02Chain.edge_height_EH_EDPE` (C14-EDP-E G2), `edp02_final_clauses_C14_EDPE`.
-* item 5 (B): this file; (ELoc), vertical set equality: `edp02_row_EDP23` (G2).
-* the whole conjunction with explicit parameter premises: `Gaf02ChainE.edp03_row_EDP23`
-  (file `ActualStageChainEdp03RowEDP23`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -77,8 +34,6 @@ namespace Gaf02Chain
 variable {P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
     T V}
 
-/-- **The third stage keeps `s` and `A`** (B:7029, "`s, A`, and therefore `V`, are unchanged by the
-third stage"): the `E'` vector block and the scale block of `E = Ψ₃ ∘ g₂` are those of `g₂`. -/
 theorem third_stage_unchanged_EDP23 (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (p : X) :
     gafHeightVector P.toLocalChartFamily P.zero (C.E p) =
       gafHeightVector P.toLocalChartFamily P.zero (C.g₂ p) ∧
@@ -98,11 +53,6 @@ variable {L : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s 
 
 namespace Gaf02ChainE
 
-/-- **`W₂`, the exact marker and GAF05's chart on `Y_k`** (EDP03 item 5; B:6965–6968, B:6990–6991):
-for `x ∈ Y_k`, `π₂E x ∈ W₂ ∩ {v_k > .9R_k, |u_k| < 5.5ΔR_k}`, `v_k(E x) = R_k`,
-`g_k x ∈ (-5.5Δ, 5.5Δ)` and `π₂E x = ψ_k(g_k x)` for the smooth inverse chart `ψ_k` of the
-embedded base piece (GAF05: `R_k⁻¹u_k : V_k → (-5.5Δ, 5.5Δ)` is a bijection with smooth
-inverse). -/
 theorem edgeDomain_base_coordinate_EDP23 (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw)
     (k : L.edge.finite_centres.toFinset) :
     ∃ ψ : ℝ → BlockSpace (fun _ : CGPTag L.toLocalChartFamily L.zero => ℝ²),
@@ -142,9 +92,6 @@ theorem edgeDomain_base_coordinate_EDP23 (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw)
   · rw [← hκ]
     exact (hinv.1 hmem).symm
 
-/-- **GAF05's coordinate uniqueness on `V_k`** (B:6990–6995, EDP04's fibre identification): for
-`x ∈ Y_k` and `w ∈ W₂ ∩ {v_k > .9R_k, |u_k| < 5.5ΔR_k}`, `π₂E x = w` iff
-`g_k x = R_k⁻¹u_k(w)`. -/
 theorem coordinate_uniqueness_EDP23 {Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw}
     (k : L.edge.finite_centres.toFinset)
     {w : BlockSpace (fun _ : CGPTag L.toLocalChartFamily L.zero => ℝ²)}
@@ -174,9 +121,6 @@ theorem coordinate_uniqueness_EDP23 {Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw}
   · intro h
     exact ((Ĉ.gaf05_edgeBase_chart_GAFD k).2.1).injOn hmem hw h
 
-/-- **The third-stage clause (CGP08's `Θ₂`)** (B:7029–7038; `Δ ≥ 2`): for `w₀` in the marked base
-`V₂⁰` with `Θ₂ w₀ ∈ B₂`, the WHOLE restricted fibres agree,
-`{x ∈ V : π₂E x = Θ₂ w₀} = {x ∈ V : f₂⁰ x = w₀}` (`f₂⁰ = π_{Q₂} ∘ g₂ = stageMap_BAS 1`). -/
 theorem thirdStage_fibre_eq_EDP23 (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw) (hΔ : 2 ≤ Δ)
     {w₀ : BlockSpace (fun _ : CGPTag L.toLocalChartFamily L.zero => ℝ²)}
     (hw₀ : w₀ ∈ Ĉ.toChain.markedBase_BAS 1)
@@ -220,9 +164,6 @@ theorem thirdStage_fibre_eq_EDP23 (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw) (hΔ :
     refine ⟨hxV, ?_⟩
     rw [Ĉ.toChain.final_factor_BAS 1 x, hxw]
 
-/-- **EDP03 item 5 (B) as ONE statement on the chain** (`Δ ≥ 2`): the base coordinate (`W₂`, exact
-marker, GAF05's chart) on every `Y_k`, GAF05's coordinate uniqueness, the third stage keeps `s` and
-`A`, and CGP08's `Θ₂` identifies the whole restricted fibres. -/
 theorem edp03_itemB_row_EDP23 (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw) (hΔ : 2 ≤ Δ) :
     (∀ k : L.edge.finite_centres.toFinset, type_of% (Ĉ.edgeDomain_base_coordinate_EDP23 k)) ∧
     (∀ (k : L.edge.finite_centres.toFinset)

@@ -1,26 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.AttainedPhysicalSupport
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.AttainedPhysicalSupportPortC11P
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.ZeroPoleSupport
-
-/-!
-# S-CH11-FIX9 port of astra `ClosedPolePhysicalSupport`（`PortC11P`）
-
-来源：donor `ClosedPolePhysicalSupport.lean`（Jui-Hui `chapter11-astra` @ `a73e4bdbfd`）。
-donor 文本在本树 elaboration 失败。本 port 只有 elaboration 层面修补（no statement / definition /
-proof idea altered；不加 `set_option`）：
-* `/-- docstring -/ attribute [-instance] … in theorem` 的顺序对调；
-* 3 处 `simpa only [← hreal] using X`（`Loriginal` 是 let，simp 之后与 `X` 的形不一致）→
-  `rw [hLor]; exact X`（先 `have hLor : Loriginal = ∑ …gammaOld… := hreal`，defeq；把目标里的
-  `Loriginal` 换成旧和）；
-* `WithTop.not_top_le_coe hcompare`：本树 `WithTop.not_top_le_coe` 的 `a` 是显式参数 →
-  `WithTop.not_top_le_coe _ hcompare`。
-
-原路径 `ClosedPolePhysicalSupport` 是只 import 本文件的 re-export shim。
--/
 
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 open Bundle Set Filter _root_.MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
@@ -28,16 +12,13 @@ open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman
 open scoped _root_.Manifold ContDiff _root_.Topology BigOperators Interval
 
 universe u
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-/-- A closed-time pole retains the same attained curve and physical support.
-At birth only its zero-duration last stage is removed to construct the support;
-the original cost receives that same support by zero-pole comparison. -/
 theorem exists_physical_cost_upper_support_of_attained_action_at_closed_pole
     (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
     {T B v : ℝ} (hv : 0 < v)
@@ -231,4 +212,4 @@ theorem exists_physical_cost_upper_support_of_attained_action_at_closed_pole
   · rw [hLor]
     exact hADeriv
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

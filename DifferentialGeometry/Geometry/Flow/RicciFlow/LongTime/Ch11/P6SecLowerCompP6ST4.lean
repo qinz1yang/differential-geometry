@@ -1,21 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6BufferedTransferP6ST2
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ComparisonSectionalCurvature
 
-/-!
-# S-c OPEN-C (C1) + (C4)：`SecLower` 的 `C²` 扰动与 component 存活（O-CH11-STAB4 G2，后缀 `_P6ST4`）
-
-* **(C1)** `secLower_image_of_comparison_P6ST4`：树内 `MetricComparisonOn.secLower_image`
-  （ComparisonSectionalCurvature.lean:42，`SecLower c ⇒ SecLower (c − 4δ(c + 360 + K))`，`K` = Rm 界）的
-  canonical 归一化版：源 `SecLower g (C2⁻¹Q) U` + `|Rm| ≤ C2·Q` 于 `U` + `Rlow ≤ Q` +
-  `δ ≤ δsec(C2, Rlow) := C2⁻¹ / (8(C2⁻¹ + 360/Rlow + C2))` + `Q' ≤ 2Q` + `1000·C2 ≤ C2'` ⇒
-  `SecLower g' (C2'⁻¹Q') (F '' U)`。`δsec` 只依赖 `C2, Rlow`（在选 `n` 之前）。
-  （STAB3 G4 记 (C1) 为 "树内只有等距版"；实际树内已有 `C²` 扰动版，本文件只做归一化接线。）
-* **(C4)** `connectedComponent_subset_interior_old_P6ST4`：`RegularCrossing p q` + `comp(p)` 与每条
-  cut tube 的像不交 ⇒ `connectedComponent p ⊆ interior (val '' old)`（`comp(p) ⊆ core`；
-  retained 是 core 中 clopen 集，`comp(p)` 在 core 中 preconnected 且含 `p`（`p` 来自
-  `old ⊆ retained`）；再用 `old_contains_outside`）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -23,10 +8,10 @@ noncomputable section
 open Set Filter TopologicalSpace
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -35,13 +20,11 @@ variable {P : Type u} [TopologicalSpace P] [ChartedSpace ThreeSpace P] [IsManifo
   {N : Type u} [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold I3 ∞ N]
   [T2Space N] [SigmaCompactSpace N]
 
-/-- `δsec(C2, Rlow) := C2⁻¹ / (8(C2⁻¹ + 360/Rlow + C2))`，正。 -/
 theorem secDelta_pos_P6ST4 {C2 Rlow : ℝ} (hC2 : 1 ≤ C2) (hRlow : 0 < Rlow) :
     0 < C2⁻¹ / (8 * (C2⁻¹ + 360 / Rlow + C2)) := by
   have : 0 < C2 := by linarith
   positivity
 
-/-- 数值部分：`c' := C2⁻¹Q − 4δ(C2⁻¹Q + 360 + C2·Q) ≥ C2'⁻¹Q'`。 -/
 theorem secLower_constant_real_P6ST4 {C2 C2' Rlow Q Q' δ : ℝ} (hC2 : 1 ≤ C2)
     (hC2' : 1000 * C2 ≤ C2') (hRlow : 0 < Rlow) (hQ : Rlow ≤ Q) (hQ' : Q' ≤ 2 * Q)
     (hδ0 : 0 ≤ δ) (hδ : δ ≤ C2⁻¹ / (8 * (C2⁻¹ + 360 / Rlow + C2))) :
@@ -79,9 +62,6 @@ theorem secLower_constant_real_P6ST4 {C2 C2' Rlow Q Q' δ : ℝ} (hC2 : 1 ≤ C2
   nlinarith
 
 omit [SigmaCompactSpace N] in
-/-- **(C1) `SecLower` 的 `C²` 扰动（canonical 归一化）**：`MetricComparisonOn g g' F A {0} order δ`
-（`2 ≤ order`），开集 `U ⊆ A ∩ F.source`，`SecLower g (C2⁻¹Q) U`、`|Rm_g| ≤ C2·Q` 于 `U`，`Rlow ≤ Q`，
-`δ ≤ min (1/2) δsec`，`Q' ≤ 2Q`，`1000·C2 ≤ C2'` ⇒ `SecLower g' (C2'⁻¹Q') (F '' U)`。 -/
 theorem secLower_image_of_comparison_P6ST4 {g : SmoothRiemannianMetric I3 P}
     {g' : SmoothRiemannianMetric I3 N} {F : PartialDiffeomorph I3 I3 P N ∞} {A : Set P}
     {order : ℕ} {δ C2 C2' Rlow Q Q' : ℝ}
@@ -104,9 +84,9 @@ theorem secLower_image_of_comparison_P6ST4 {g : SmoothRiemannianMetric I3 P}
   have hs := C.secLower_image U hU hUA (s := 0) rfl hδ1 horder (by positivity) hK hsec hrm'
   exact hs.mono (secLower_constant_real_P6ST4 hC2 hC2' hRlow hQ hQ' hδ0 hδ)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -114,8 +94,6 @@ namespace MetricCutCapEvent
 
 variable {P Q : OrientedThreeStage.{u}} {a s : ℝ}
 
-/-- **(C4) component 存活**：`RegularCrossing p q` + `comp(p)` 与每条 cut tube 的像不交 ⇒
-`connectedComponent p ⊆ interior (val '' old)`。 -/
 theorem connectedComponent_subset_interior_old_P6ST4 (E : MetricCutCapEvent P Q a s)
     {p : P.Carrier} {q : Q.Carrier} (hcross : E.RegularCrossing p q)
     (htube : ∀ i, Disjoint (connectedComponent p)
@@ -151,4 +129,4 @@ theorem connectedComponent_subset_interior_old_P6ST4 (E : MetricCutCapEvent P Q 
 
 end MetricCutCapEvent
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

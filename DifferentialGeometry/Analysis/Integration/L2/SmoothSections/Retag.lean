@@ -2,7 +2,6 @@ import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.Defs
 
 noncomputable section
 
-
 open Manifold
 open scoped Manifold ContDiff
 
@@ -33,7 +32,6 @@ def retagEquiv
   map_smul' c S := by
     ext
     rfl
-
 
 @[simp]
 theorem retag_toSection

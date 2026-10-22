@@ -229,7 +229,6 @@ def busemannProdDiffeomorph
         Topology.Morse.contMDiff_levelSet_factor J b 0 hbJ hregJ F hFJ hFzero
       exact hfirst.prodMk htime }
 
-
 section Evaluation
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup

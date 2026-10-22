@@ -3,8 +3,6 @@ import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Strip
 import Mathlib.Analysis.Calculus.ContDiff.RCLike
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 
-
-
 noncomputable section
 
 open Set NormedSpace
@@ -12,7 +10,6 @@ open DifferentialGeometry.Analysis
 open scoped Topology NNReal ContDiff
 
 namespace DifferentialGeometry.Topology
-
 
 def annulusPolarMap (z : ℂ) : ℂ :=
   ((z.re + 1) / 2 : ℝ) • (AddCircle.toCircle (z.im : loopCircle) : ℂ)
@@ -30,7 +27,6 @@ theorem norm_annulusPolarMap {z : ℂ} (hz : z.re ∈ Icc (0 : ℝ) 1) :
   rw [annulusPolarMap, norm_smul, Real.norm_eq_abs, Circle.norm_coe, mul_one,
     abs_of_pos (by linarith [hz.1] : 0 < (z.re + 1) / 2)]
 
-
 theorem polarAnnulusCoordinates_annulusPolarMap {z : ℂ} (hz : z.re ∈ Icc (0 : ℝ) 1) :
     polarAnnulusCoordinates (annulusPolarMap z) = (z.re, (z.im : loopCircle)) := by
   unfold polarAnnulusCoordinates
@@ -41,8 +37,6 @@ theorem polarAnnulusCoordinates_annulusPolarMap {z : ℂ} (hz : z.re ∈ Icc (0 
   simp
   ring
 
-
-
 theorem exists_annulusPolarMap_lipschitz :
     ∃ K : ℝ≥0, LipschitzOnWith K annulusPolarMap unitSquare := by
   have hconv : Convex ℝ unitSquare := by
@@ -50,8 +44,6 @@ theorem exists_annulusPolarMap_lipschitz :
     exact ((convex_Icc (0 : ℝ) 1).linear_preimage Complex.reCLM.toLinearMap).inter
       ((convex_Icc (0 : ℝ) 1).linear_preimage Complex.imCLM.toLinearMap)
   exact contDiff_annulusPolarMap.contDiffOn.exists_lipschitzOnWith (by simp) hconv isCompact_unitSquare
-
-
 
 theorem annulusPolarMap_inverse_dist_le {a : ℝ} {z w : ℂ}
     (hz : z.re ∈ Icc (0 : ℝ) 1) (hw : w.re ∈ Icc (0 : ℝ) 1)
@@ -74,7 +66,6 @@ theorem annulusPolarMap_inverse_dist_le {a : ℝ} {z w : ℂ}
   have hh := max_le_iff.mp h
   norm_num only [NNReal.coe_ofNat] at hh
   linarith [hh.1, hh.2]
-
 
 def annulusSector (a : ℝ) : Set ℂ :=
   {z | z.re ∈ Ioo (0 : ℝ) 1 ∧ z.im ∈ Ioo a (a + 1 / 2)}

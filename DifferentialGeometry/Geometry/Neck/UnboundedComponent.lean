@@ -19,7 +19,7 @@ open private spatialNeckLineHomeomorph spatialNeckLine_center spatialNeckLine_ne
   spatialNeckLine_positive_iff
   from DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SpatialNeckTopology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
@@ -253,4 +253,4 @@ theorem exists_separated_dist_gt_of_reference_ray [NoncompactSpace N] [ProperSpa
 
 end SpatialNeckWitness
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

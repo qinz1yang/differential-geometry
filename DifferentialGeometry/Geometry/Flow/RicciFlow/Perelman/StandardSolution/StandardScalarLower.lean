@@ -8,10 +8,10 @@ set_option autoImplicit false
 noncomputable section
 open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.Analysis.Parabolic
+open DifferentialGeometry.RicciFlow DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.Integral.Measure DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff Topology ENNReal
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 
 private theorem scalar_lower_closed (S : PartialStandardSolution)
@@ -46,7 +46,7 @@ private theorem scalar_lower_closed (S : PartialStandardSolution)
   have hinit (x : E3) : q 0 x ≤ 0 := by
     change 1 - metricScalarAt (S.metric 0) x ≤ 0
     rw [S.initial]
-    exact sub_nonpos.mpr (DifferentialGeometry.PDE.RicciFlow.StandardCap.one_le_metricScalarAt x)
+    exact sub_nonpos.mpr (DifferentialGeometry.RicciFlow.StandardCap.one_le_metricScalarAt x)
   have hbound : ∀ t ∈ Icc 0 T, ∀ x : E3, q t x ≤ 1 + 9 * K := by
     intro t ht x
     have hs := scalar_abs_le_rm (S.metric t) x
@@ -92,5 +92,5 @@ theorem PartialStandardSolution.one_le_scalar (S : PartialStandardSolution)
   · exact scalar_lower_closed S t hp htime.2 t ⟨hp.le, le_rfl⟩ x
   · have hz : t = 0 := le_antisymm (le_of_not_gt hp) htime.1
     rw [hz, S.initial]
-    exact DifferentialGeometry.PDE.RicciFlow.StandardCap.one_le_metricScalarAt x
-end DifferentialGeometry.PDE.RicciFlow
+    exact DifferentialGeometry.RicciFlow.StandardCap.one_le_metricScalarAt x
+end DifferentialGeometry.RicciFlow

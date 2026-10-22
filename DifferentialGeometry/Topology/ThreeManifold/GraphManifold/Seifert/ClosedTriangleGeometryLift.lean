@@ -1,30 +1,14 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPantsGeometryLift
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatScrews
-
-/-!
-# Flat base lifts and signed tube lifts
-
-Lane B3 (design `docs/geometrization/handoffs/20261004-design-b3-closed-triangle-assembly.md`,
-§2.3, with review 27 item 1: the fibre step `ℓ` is any nonzero real, possibly negative). On
-`ModelCoordinates` with plane coordinate `z = planeOf x` and fibre coordinate `t = x 2`:
-the base lift `x ↦ (f z, e(t/ℓ) Ψ z)` is a local diffeomorphism wherever `f`, `Ψ` are smooth and
-`det Df ≠ 0` (`isLocalDiffeomorphAt_flatBaseLift`), and the tube lift
-`x ↦ (μ (z - v) e(a s), e(P s))`, `s = t/ℓ + β z`, is a local diffeomorphism wherever `β` is smooth,
-for `μ ≠ 0`, `P ≠ 0`, `ℓ ≠ 0`, including on the central fibre `z = v`
-(`isLocalDiffeomorphAt_flatTubeLift`): after the embedding `ℂ × S¹ ⊂ ℂ × ℂ` the derivative is
-injective, the fibre direction being detected by `2πiP/ℓ` and the base by the complex
-multiplication by `μ e(a s)`. Here `e(σ) = exp(2πiσ)`.
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatScrews
 
 set_option autoImplicit false
 
 noncomputable section
 open Set Complex Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold GC.Geometry
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Geometry
 open scoped Topology ComplexConjugate ContDiff Manifold
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace ClosedTriangle
 
@@ -205,4 +189,4 @@ theorem isLocalDiffeomorphAt_flatTubeLift {μ : ℂ} (hμ : μ ≠ 0) (v : ℂ) 
 
 end ClosedTriangle
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

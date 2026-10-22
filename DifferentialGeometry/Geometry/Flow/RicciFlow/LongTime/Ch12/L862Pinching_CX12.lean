@@ -7,18 +7,16 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
+  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
   DifferentialGeometry.Geometry.Curvature.DimensionThree
   DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open scoped Manifold ContDiff
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- The quantitative logarithmic step used in KL (86.7): a bounded scalar
-at a sufficiently small time-normalized scale forces a sectional lower bound. -/
 theorem fixedHI_negative_bound_CX12 {a R ν K D : ℝ} (hD : 0 < D) (hK : 0 ≤ K)
     (hlarge : Real.exp (K + 4) * D ≤ a)
     (hreg : (R, ν) ∈ fixedHamiltonIveyRegion a) (hR : R ≤ K / D) :
@@ -45,8 +43,6 @@ theorem fixedHI_negative_bound_CX12 {a R ν K D : ℝ} (hD : 0 < D) (hK : 0 ≤ 
     simpa only [div_eq_mul_inv, mul_comm] using this
   exact (not_lt_of_ge (hprod.trans (hb.trans hR))) hlt
 
-/-- Small normalized radius turns the preceding numerical estimate into
-the exact `-r⁻²` sectional lower bound, on any three-manifold. -/
 theorem sectional_of_fixedHI_small_scale_CX12
     {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold ThreeModel ∞ M] [T2Space M]
@@ -67,7 +63,6 @@ theorem sectional_of_fixedHI_small_scale_CX12
   have hinv : 0 ≤ (r ^ 2)⁻¹ := by positivity
   linarith
 
-/-- A positive scale depending only on the desired scalar bound. -/
 theorem exists_HI_scale_CX12 (K : ℝ) :
     ∃ b : ℝ, 0 < b ∧ ∀ t r : ℝ, 0 ≤ t → 0 ≤ r → r ≤ b * Real.sqrt t →
       Real.exp (K + 4) * r ^ 2 ≤ t := by
@@ -83,11 +78,8 @@ theorem exists_HI_scale_CX12 (K : ℝ) :
         mul_le_mul_of_nonneg_left hs (Real.exp_pos _).le
     _ = t := by rw [← mul_assoc, ← Real.exp_add]; simp
 
-/-- Transport of the profile's fixed Hamilton--Ivey region to every time
-of a slice history. This includes the post-surgery metric at event times.
-The transport follows the independently frozen O16 pinching adapter. -/
 theorem slice_history_fixedHI_CX12
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     (s : RegularSlice F.observation) (v : Icc (0 : ℝ) s.history.horizon) :
     ∀ x, InFixedHamiltonIveyRegion (s.history.stageMetric (s.history.activeStage v) v)
@@ -117,10 +109,8 @@ theorem slice_history_fixedHI_CX12
     (fun Q m => ∀ x : Q.Carrier, InFixedHamiltonIveyRegion m (Hp.pinchingShift + v) x)
     (Hp.pinching v hv0)
 
-/-- The scalar-to-sectional conversion is uniform over all slice histories,
-including their nonregular observation times. -/
 theorem slice_history_sectional_of_scalar_CX12
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ) {K : ℝ} (hK : 0 ≤ K) :
     ∃ b : ℝ, 0 < b ∧ ∀ (s : RegularSlice F.observation)
       (v : Icc (0 : ℝ) s.history.horizon) (x : (s.history.stageAt v).Carrier) (r : ℝ),
@@ -134,4 +124,4 @@ theorem slice_history_sectional_of_scalar_CX12
       (le_add_of_nonneg_left Hp.pinchingShift_pos.le))
     (slice_history_fixedHI_CX12 Hp s v x) hR
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

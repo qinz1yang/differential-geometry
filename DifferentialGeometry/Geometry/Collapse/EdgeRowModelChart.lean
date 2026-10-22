@@ -1,21 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.EdgeCylinderVectorsApplications
 
-/-!
-# LFR28 row, model side, stage 1: the vertical product chart on the actual carrier
-
-`edgeRowModelChart_of_carrier`: B2 (`surfaceFactor_smoothCarrier_oriented_noncompact`) composed
-with B4b (`exists_edgeCylinderProductChart_vertical`): on an oriented complete nonnegatively curved
-`3`-manifold with an exact line splitting `e : N ≃ᵢ ℓ²(ℝ × W)` there are an oriented complete
-connected smooth carrier `S` with its `C^{k+1}` metric `κ` (sec `≥ 0`, Riemannian for `⟨κ⟩`), an
-isometry `ψ : S ≃ᵢ W` and a `C^{k+2}` diffeomorphism `Θ : ℝ × S → N` with `e ∘ Θ = (t, ψ)`,
-`Θ^*G = dt² + κ`, and `dΘ_p(1, 0)` a minimizing direction from `Θ p` to its vertical shift by every
-`ℓ > 0` (the input of `mfderiv_edgeCylinder_eq_verticalField`). This is G8's
-`edgeCylinderProductChart_of_carrier` with the vertical clause added.
-
-`edgeRowModelChart_verticalField` (consumer): with LFR18's `hVdir` the chart carries `∂_t` to the
-vertical field, `dΘ_p(1, 0) = V (Θ p)` for all `p`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -33,8 +17,6 @@ attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddC
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 
-/-- **LFR28 row, stage 1.** The vertical product chart of the model on its actual oriented
-carrier. -/
 theorem edgeRowModelChart_of_carrier {N W : Type} [MetricSpace N] [ChartedSpace E3 N]
     [IsManifold 𝓘(ℝ, E3) ∞ N] [RiemannianBundle (fun x : N => TangentSpace 𝓘(ℝ, E3) x)]
     [IsRiemannianManifold 𝓘(ℝ, E3) N] [CompleteSpace N] [ConnectedSpace N]
@@ -73,7 +55,6 @@ theorem edgeRowModelChart_of_carrier {N W : Type} [MetricSpace N] [ChartedSpace 
   refine ⟨S, mS, cS, iS, ψ, κ, Θ, hc, hconn, ho, hsecS, hR, fun p => ?_, hpull, hvert⟩
   rw [he, hψ]
 
-/-- **Consumer.** With LFR18's uniqueness clause `hVdir` the chart carries `∂_t` to `V`. -/
 theorem edgeRowModelChart_verticalField {N W : Type} [MetricSpace N] [ChartedSpace E3 N]
     [IsManifold 𝓘(ℝ, E3) ∞ N] [RiemannianBundle (fun x : N => TangentSpace 𝓘(ℝ, E3) x)]
     [IsRiemannianManifold 𝓘(ℝ, E3) N] [CompleteSpace N] [ConnectedSpace N]

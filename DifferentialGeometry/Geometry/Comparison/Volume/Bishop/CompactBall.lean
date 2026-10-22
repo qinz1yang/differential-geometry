@@ -752,5 +752,4 @@ theorem volume_mul_pow_le_of_local_ricci_lower_bound
       congr 2
       ring
 
-
 end DifferentialGeometry.Geometry.Riemannian.VolumeComparison

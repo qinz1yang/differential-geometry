@@ -6,7 +6,7 @@ import Mathlib.Analysis.InnerProductSpace.ProdL2
 set_option autoImplicit false
 open Set Metric
 
-namespace GC.MetricGeometry.X81Sol
+namespace DifferentialGeometry.MetricGeometry.X81Sol
 
 variable {E V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup V] [NormedSpace ℝ V] [CompleteSpace E] [CompleteSpace V]
@@ -28,7 +28,7 @@ theorem hausdorffDist_actual_graph_tangent_closedBall_le
     (fun z => WithLp.norm_fst_le E z) (fun _ => rfl) X x hx hR hB he hreg hsecond hforward
     (fun u hu => by obtain ⟨y, hy, hc, hd⟩ := hbackward u hu; exact ⟨y, hy, by simpa only [hc] using hd⟩)
 
-end GC.MetricGeometry.X81Sol
+end DifferentialGeometry.MetricGeometry.X81Sol
 
 namespace ContinuousLinearMap.X81Sol
 

@@ -1,39 +1,12 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEJARow
 
-/-!
-# The enhanced assembler as a definition, its projections, and a realizable producer
-
-Review 71, dispositions D71-1, D71-5, D71-9, D71-10 (`docs/geometrization/chapter14/out/
-dispositions-task71-chainE-bases-as-built.md`).
-
-* D71-1: `gaf02_chainE_mk_GAF8` only states `∃ CE, CE.x₀ = x₀`. Here the SAME assembly is a
-  definition, `Gaf02ChainE.ofOutputs_GAFC` (enhanced planes `A_j`, native outputs `O_j` with plane
-  slot `A_j.plane`, rough facts), with its projection theorem `Gaf02ChainE.ofOutputs_data_GAFC` in
-  the
-  style of `Gaf02Chain.ofOutputs_data`: `toChain = Gaf02Chain.ofOutputs …`,
-  `toChain.slot j = .active O_j`,
-  `toChain.sel = ![A₀.rsel x₀, A₁.rsel x₀, A₂.rsel x₀]`,
-  `toChain.plane = ![A₀.plane, A₁.plane, A₂.plane]`,
-  the slot maps are the outputs' ambient maps, and the plane witnesses / base point are the given
-  ones (all `rfl`). A register that passes its own outputs reuses this without unfolding an
-  existence proof. `Gaf02ChainEJA.ofOutputs_GAFC` adds the `c₃`-part of (JA).
-* D71-5: the rows take `0 < ν < 1` but then require `3ν ≤ β 3 < 1`, so for `1/3 ≤ ν` they are
-  vacuous. `gaf02_chainEJA_row_beta3_GAFC` PROMISES realizability on the `β₃` side: it takes the
-  value `β₃` with `0 < β₃ ≤ threeSplittingExclusionThreshold` (the final family producer's range for
-  `β 3`), puts `ν = β₃/3`, and asks `β 3 = β₃` of the packet instead of `3ν ≤ β 3 < 1` (same
-  quantifier order and hypothesis list otherwise). The general rows stay.
-* D71-9 / D71-10: the default entries are `gaf02_chain_row_reordered_CHI`, `gaf02_chainE_row_GAF8`
-  and `gaf02_chainEJA_row_GAFC` (old `gaf02_chain_row_GAF8` retired as default); (JA) is the
-  `c₃`-part only — the full (JB) / (SE) budgets are NOT stored in `Gaf02ChainEJA`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -44,7 +17,6 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-/-- The model metrics of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instMetricNC14_GAFCA {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -54,7 +26,6 @@ local instance instMetricNC14_GAFCA {X : Type} [MetricSpace X] [ChartedSpace E3 
       V vs ζ Λz) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instChartedNC14_GAFCA {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -64,7 +35,6 @@ local instance instChartedNC14_GAFCA {X : Type} [MetricSpace X] [ChartedSpace E3
       V vs ζ Λz) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instMetricCC14_GAFCA {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -74,10 +44,6 @@ local instance instMetricCC14_GAFCA {X : Type} [MetricSpace X] [ChartedSpace E3 
       V vs ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-
-/-- The selection vector `![A₀.rsel x₀, A₁.rsel x₀, A₂.rsel x₀]` of the three enhanced plane
-witnesses: the single stage-indexed selection consumed by `Gaf02Chain.ofOutputs` (the selection
-of `Gaf02ChainE.ofOutputs_GAFC`, D71-1). -/
 private def selVec_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -91,9 +57,6 @@ private def selVec_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     Fin 3 → BlockSpace (fun _ : CGPTag P.toLocalChartPackets.toLocalChartFamily P.toLocalChartPackets.zero => ℝ²) → X :=
   ![A₀.rsel x₀, A₁.rsel x₀, A₂.rsel x₀]
 
-/-- The plane vector `![A₀.plane, A₁.plane, A₂.plane]` of the three enhanced plane witnesses: the
-single stage-indexed plane family consumed by `Gaf02Chain.ofOutputs` (the plane of
-`Gaf02ChainE.ofOutputs_GAFC`, D71-1). -/
 private def planeVec_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -106,8 +69,6 @@ private def planeVec_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     Fin 3 → BlockSpace (fun _ : CGPTag P.toLocalChartPackets.toLocalChartFamily P.toLocalChartPackets.zero => ℝ²) → Submodule ℝ (BlockSpace (fun _ : CGPTag P.toLocalChartPackets.toLocalChartFamily P.toLocalChartPackets.zero => ℝ²)) :=
   ![A₀.plane, A₁.plane, A₂.plane]
 
-/-- The selection vector is a section of the stage projections on the enlarged clouds (the `hsel`
-input of `Gaf02Chain.ofOutputs`): it reads the three radius selections `A_j.rsel x₀`. -/
 private theorem selVec_mem_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -128,7 +89,6 @@ private theorem selVec_mem_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
   · exact (A₁.cfs15_inputs x₀).1
   · exact (A₂.cfs15_inputs x₀).1
 
-/-- Stage-1 test, first conjunct: the plane dimension and stage subspace membership (`Dim` conjunct of the test conclusion). -/
 private theorem test0Dim_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -144,7 +104,6 @@ private theorem test0Dim_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
           planeVec_GAFC A₀ A₁ A₂ 0 x ≤ gafStageQ P.toLocalChartPackets.toLocalChartFamily P.toLocalChartPackets.zero 0) := by
   exact A₀.dimension
 
-/-- Stage-1 test, second conjunct: the hausdorff distance of the enlarged cloud and the plane section (`Cloudy` conjunct of the test conclusion). -/
 private theorem test0Cloudy_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -167,7 +126,6 @@ private theorem test0Cloudy_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
               ball x (S 0 * ρ (sel' x) / Γ 0)) ≤ ENNReal.ofReal (Γ 0 * (S 0 * ρ (sel' x)))) := by
   exact A₀.cloudy
 
-/-- Stage-1 test, third conjunct: the normal-graph surjectivity and the four graph bounds (`Normal` conjunct of the test conclusion). -/
 private theorem test0Normal_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -195,7 +153,6 @@ private theorem test0Normal_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
   rw [← tcpNormalSpec_PLN]
   first | (with_reducible exact A₀.normal x hx q hq) | (exact A₀.normal x hx q hq)
 
-/-- Stage-1 test, fourth conjunct: the scale-tag marker orthogonality (`Scale` conjunct of the test conclusion). -/
 private theorem test0Scale_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -214,7 +171,6 @@ private theorem test0Scale_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
           BlockSpace (fun _ : CGPTag P.toLocalChartPackets.toLocalChartFamily P.toLocalChartPackets.zero => ℝ²) →ₗ[ℝ] ℝ)) := by
   exact A₀.scale_zero
 
-/-- Stage-1 test, last conjunct: the small-marker orthogonality (`PP` conjunct of the test conclusion). -/
 private theorem test0PP_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -237,8 +193,6 @@ private theorem test0PP_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
             BlockSpace (fun _ : CGPTag P.toLocalChartPackets.toLocalChartFamily P.toLocalChartPackets.zero => ℝ²) →ₗ[ℝ] ℝ)) := by
   exact A₀.small_pp
 
-/-- The first-cloud test conclusion (FC27 with (PP) and the scale clause) of the stage-one plane
-witness, in the input form of `Gaf02Chain.ofOutputs` (plane vector `planeVec_GAFC`). -/
 private theorem test0OfPlanes_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -293,7 +247,6 @@ private theorem test0OfPlanes_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X
     test0Normal_GAFC Γ S eg A₀ A₁ A₂, test0Scale_GAFC Γ S eg A₀ A₁ A₂,
     test0PP_GAFC Γ S eg A₀ A₁ A₂⟩
 
-/-- Stage-2 test, first conjunct: the plane dimension and stage subspace membership (`Dim` conjunct of the test conclusion). -/
 private theorem test1Dim_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -309,7 +262,6 @@ private theorem test1Dim_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
           planeVec_GAFC A₀ A₁ A₂ 1 x ≤ gafStageQ P.toLocalChartPackets.toLocalChartFamily P.toLocalChartPackets.zero 1) := by
   exact A₁.dimension
 
-/-- Stage-2 test, second conjunct: the hausdorff distance of the enlarged cloud and the plane section (`Cloudy` conjunct of the test conclusion). -/
 private theorem test1Cloudy_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -332,7 +284,6 @@ private theorem test1Cloudy_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
               ball x (S 1 * ρ (sel' x) / Γ 1)) ≤ ENNReal.ofReal (Γ 1 * (S 1 * ρ (sel' x)))) := by
   exact A₁.cloudy
 
-/-- Stage-2 test, third conjunct: the normal-graph surjectivity and the four graph bounds (`Normal` conjunct of the test conclusion). -/
 private theorem test1Normal_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -371,7 +322,6 @@ private theorem test1Normal_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
   rw [← egpNormalSpec_PLN]
   first | (with_reducible exact A₁.normal x hx q hq) | (exact A₁.normal x hx q hq)
 
-/-- Stage-2 test, last conjunct: the small-marker orthogonality (`PP` conjunct of the test conclusion). -/
 private theorem test1PP_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -394,8 +344,6 @@ private theorem test1PP_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
             BlockSpace (fun _ : CGPTag P.toLocalChartPackets.toLocalChartFamily P.toLocalChartPackets.zero => ℝ²) →ₗ[ℝ] ℝ)) := by
   exact A₁.small_pp
 
-/-- The edge test conclusion of the stage-two plane witness, in the input form of
-`Gaf02Chain.ofOutputs` (plane vector `planeVec_GAFC`). -/
 private theorem test1OfPlanes_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -453,7 +401,6 @@ private theorem test1OfPlanes_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X
   ⟨test1Dim_GAFC Γ S eg A₀ A₁ A₂, test1Cloudy_GAFC Γ S eg A₀ A₁ A₂,
     test1Normal_GAFC Γ S eg A₀ A₁ A₂, test1PP_GAFC Γ S eg A₀ A₁ A₂⟩
 
-/-- Stage-3 test, first conjunct: the plane dimension and stage subspace membership (`Dim` conjunct of the test conclusion). -/
 private theorem test2Dim_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -469,7 +416,6 @@ private theorem test2Dim_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
           planeVec_GAFC A₀ A₁ A₂ 2 x ≤ gafStageQ P.toLocalChartPackets.toLocalChartFamily P.toLocalChartPackets.zero 2) := by
   exact A₂.dimension
 
-/-- Stage-3 test, second conjunct: the hausdorff distance of the enlarged cloud and the plane section (`Cloudy` conjunct of the test conclusion). -/
 private theorem test2Cloudy_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -492,7 +438,6 @@ private theorem test2Cloudy_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
               ball x (S 2 * ρ (sel' x) / Γ 2)) ≤ ENNReal.ofReal (Γ 2 * (S 2 * ρ (sel' x)))) := by
   exact A₂.cloudy
 
-/-- Stage-3 test, third conjunct: the normal-graph surjectivity and the four graph bounds (`Normal` conjunct of the test conclusion). -/
 private theorem test2Normal_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -522,7 +467,6 @@ private theorem test2Normal_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
   rw [← sgpNormalSpec_PLN]
   first | (with_reducible exact A₂.normal x hx q hq) | (exact A₂.normal x hx q hq)
 
-/-- Stage-3 test, last conjunct: the small-marker orthogonality (`PP` conjunct of the test conclusion). -/
 private theorem test2PP_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -545,9 +489,6 @@ private theorem test2PP_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
             BlockSpace (fun _ : CGPTag P.toLocalChartPackets.toLocalChartFamily P.toLocalChartPackets.zero => ℝ²) →ₗ[ℝ] ℝ)) := by
   exact A₂.small_pp
 
-
-/-- The slim test conclusion of the stage-three plane witness, in the input form of
-`Gaf02Chain.ofOutputs` (plane vector `planeVec_GAFC`). -/
 private theorem test2OfPlanes_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -597,8 +538,6 @@ private theorem test2OfPlanes_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X
   ⟨test2Dim_GAFC Γ S eg A₀ A₁ A₂, test2Cloudy_GAFC Γ S eg A₀ A₁ A₂,
     test2Normal_GAFC Γ S eg A₀ A₁ A₂, test2PP_GAFC Γ S eg A₀ A₁ A₂⟩
 
-/-- The three native CFS15 outputs as the single stage-indexed output family consumed by
-`Gaf02Chain.ofOutputs` (the `O` slot of `Gaf02ChainE.ofOutputs_GAFC`, D71-1). -/
 private def outputsOfPlanes_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -661,10 +600,6 @@ private def chainOfOutputs_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     (test1OfPlanes_GAFC Γ S eg A₀ A₁ A₂) (test2OfPlanes_GAFC Γ S eg A₀ A₁ A₂)
     (outputsOfPlanes_GAFC x₀ A₀ A₁ A₂ O₀ O₁ O₂)
 
-/-- **The enhanced assembler as a definition** (D66-2, D71-1): on given enhanced plane witnesses
-`A_j`, native outputs `O_j` whose plane slot is `A_j.plane` and radius `Σ_jρ ∘ A_j.rsel x₀`, the
-packet hypotheses, the numbers and the rough facts, the chain on the enhanced planes whose
-`toChain` is `Gaf02Chain.ofOutputs …` (the term of `gaf02_chainE_mk_GAF8`). -/
 def Gaf02ChainE.ofOutputs_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -714,10 +649,6 @@ def Gaf02ChainE.ofOutputs_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     plane_eq := ⟨rfl, rfl, rfl⟩
     rough := ⟨hT05, hE06, hS04, hos, hone, hrank, hsig, hcw⟩ }
 
-/-- **Projections of the enhanced assembler** (D71-1, in the style of `Gaf02Chain.ofOutputs_data`):
-the base point and plane witnesses are the given ones; the chain's selections and planes are the
-witnesses' `rsel x₀` and `plane`; every slot is `.active` with the given output, whose ambient
-nearest map is the slot map. -/
 theorem Gaf02ChainE.ofOutputs_data_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -789,8 +720,6 @@ theorem Gaf02ChainE.ofOutputs_data_GAFC {X : Type} [MetricSpace X] [ChartedSpace
     Eq.refl (Gaf02StageSlot.active O₂),
     Eq.refl O₀.ambient, Eq.refl O₁.ambient, Eq.refl O₂.ambient⟩
 
-/-- **The enhanced assembler with (JA)**: `Gaf02ChainE.ofOutputs_GAFC` together with the
-`c₃`-part of (JA) for the early target `cadj`. -/
 def Gaf02ChainEJA.ofOutputs_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -835,7 +764,6 @@ def Gaf02ChainEJA.ofOutputs_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
   { Gaf02ChainE.ofOutputs_GAFC P hstd hnum x₀ A₀ A₁ A₂ O₀ O₁ O₂ hT05 hE06 hS04 hos hone hrank hsig
       hcw with c_lt_adj := hca, c_two_lt := h1000 }
 
-/-- The (JA) assembler's underlying chain on the enhanced planes is `Gaf02ChainE.ofOutputs_GAFC`. -/
 theorem Gaf02ChainEJA.ofOutputs_toGaf02ChainE_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -883,10 +811,6 @@ theorem Gaf02ChainEJA.ofOutputs_toGaf02ChainE_GAFC {X : Type} [MetricSpace X] [C
           hsig hcw :=
   rfl
 
-/-- **A realizable entry of the producer on the `β₃` side** (D71-5): for every `β₃` in the final
-family producer's range `0 < β₃ ≤ threeSplittingExclusionThreshold`, the statement of
-`gaf02_chainEJA_row_GAFC` at `ν = β₃/3` with the packet premise `β 3 = β₃` (instead of
-`3ν ≤ β 3 < 1`, vacuous for `ν ≥ 1/3`); every other quantifier and premise verbatim. -/
 theorem gaf02_chainEJA_row_beta3_GAFC (Kj : ℕ) {β₃ cadj : ℝ} (hβ₃ : 0 < β₃)
     (hβ₃T : β₃ ≤ threeSplittingExclusionThreshold.{0, 0}) (hcadj : 0 < cadj) :
     ∃ (θ : Fin 3 → ℝ) (Ξ : Fin 3 → ℝ → ℝ) (c Γ S eg cw : Fin 3 → ℝ),

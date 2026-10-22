@@ -14,7 +14,6 @@ open scoped Manifold
 
 noncomputable section
 
-
 def modelModifiedDip {n k : ℕ} (hk : k ≤ n) (ε δ : ℝ) (y : MorseModel n) : ℝ :=
   modMu ε (‖negPart hk y‖ ^ 2) * modGamma δ ‖posPart hk y‖
 
@@ -172,7 +171,6 @@ theorem modelModifiedStretchMap_strict {n k : ℕ} (hk : k ≤ n) (c ε r δ : �
     nlinarith only [hmul]
   nlinarith only [hnorm]
 
-
 def modGammaSqrt (δ : ℝ) (u : ℝ) : ℝ := modGamma δ (Real.sqrt u)
 
 theorem modGammaSqrt_antitone {δ : ℝ} (hδ : 0 ≤ δ) : AntitoneOn (modGammaSqrt δ) (Ici (0 : ℝ)) := by
@@ -320,8 +318,6 @@ theorem modelModifiedFiberRoot_eq {ε δ r s w2 : ℝ} (hε : 0 < ε) (hδ : 0 <
   rw [modelModifiedFiberRoot, dite_eq_left hs, dite_eq_left hw]
   exact (Classical.choose_spec (exists_modelModifiedFiberRoot ε δ r s w2 hε hδ hr hs hw)).2
 
-
-
 noncomputable def modelModifiedUnstretchFactor (ε δ r : ℝ) (hε : 0 < ε) (hδ : 0 < δ)
     (hr : r ≠ 0) (s w2 : ℝ) : ℝ :=
   Real.sqrt ((s + 2 * modelModifiedFiberDip ε δ s (modelModifiedFiberRoot ε δ r hε hδ hr s w2)
@@ -352,7 +348,6 @@ theorem modelModifiedDip_eq_fiber {n k : ℕ} (hk : k ≤ n) (ε δ : ℝ) (y : 
   rw [Real.sqrt_sq_eq_abs]
   rw [abs_of_nonneg (norm_nonneg _)]
 
-
 theorem modifiedSublevel_norm_sq_le {n k : ℕ} (hk : k ≤ n) (c ε δ : ℝ)
     (hε : 0 ≤ ε) {z : MorseModel n} (hz : modifiedNormalForm hk c ε δ z ≤ c - ε) :
     morseNorm n z ^ 2 ≤ 2 * ‖negPart hk z‖ ^ 2 + ε := by
@@ -368,7 +363,6 @@ theorem modifiedSublevel_norm_sq_le {n k : ℕ} (hk : k ≤ n) (c ε δ : ℝ)
       _ = ‖negPart hk z‖ ^ 2 + ‖posPart hk z‖ ^ 2 :=
         morseNorm_recombine_sq hk (negPart hk z) (posPart hk z)
   nlinarith only [hpos, hdip, hnorm]
-
 
 theorem modelModifiedFiberDenom_root_nonneg {ε δ r s w2 : ℝ} (hε : 0 < ε) (hδ : 0 < δ)
     (hr : r ≠ 0) (hs : 0 ≤ s) (hw : 0 ≤ w2) :
@@ -467,8 +461,6 @@ theorem modelModifiedUnstretchMap_mem_modified {n k : ℕ} (hk : k ≤ n) (c ε 
     rw [hsq']
     rw [← hs_def]
     exact huleD)
-
-
 
 theorem modifiedNormalForm_eq_iff {n k : ℕ} (hk : k ≤ n) (c ε δ : ℝ) (y : MorseModel n) :
     modifiedNormalForm hk c ε δ y = c - ε ↔
@@ -623,9 +615,6 @@ theorem modelModifiedUnstretchMap_strict {n k : ℕ} (hk : k ≤ n) (c ε r δ :
     rw [← hs_def]
     exact hltD)
 
-
-
-
 theorem sqrt_div_mul_sqrt_rev {a b : ℝ} (ha : 0 < a) (hb : 0 < b) :
     Real.sqrt (a / b) * Real.sqrt (b / a) = 1 := by
   have h1 : 0 ≤ a / b := div_nonneg (le_of_lt ha) (le_of_lt hb)
@@ -718,7 +707,6 @@ theorem modelModifiedUnstretchMap_stretchMap {n k : ℕ} (hk : k ≤ n) (c ε r 
           _ = posPart hk y := by simp
     _ = y := recombine_decompose hk y
 
-
 theorem modelModifiedStretchMap_unstretchMap {n k : ℕ} (hk : k ≤ n) (ε r δ : ℝ)
     (hε : 0 < ε) (hδ : 0 < δ) (hr : r ≠ 0)
     (y : MorseModel n) :
@@ -797,10 +785,6 @@ theorem modelModifiedStretchMap_unstretchMap {n k : ℕ} (hk : k ≤ n) (ε r δ
               = (1 : ℝ) • posPart hk y := congrArg (fun t : ℝ => t • posPart hk y) hscalar2
           _ = posPart hk y := by simp
     _ = y := recombine_decompose hk y
-
-
-
-
 
 theorem recombine_pair_contDiff {n k : ℕ} (hk : k ≤ n) :
     ContDiff ℝ (⊤ : ℕ∞)
@@ -900,8 +884,6 @@ theorem contDiffOn_modelModifiedStretchMap {n k : ℕ} (hk : k ≤ n) (ε r δ :
   intro y hy
   exact (contDiffAt_modelModifiedStretchMap hk ε r δ hδ hr hy).contDiffWithinAt
 
-
-
 theorem contMDiff_modelModifiedStretchMap_sublevel {m k : ℕ} (hk : k ≤ m + 1) (c ε r δ : ℝ)
     (hε : 0 < ε) (hδ : 0 < δ) (hr : r ≠ 0)
     (hcs₁ : ChartedSpace (MorseHalfSpace m)
@@ -980,8 +962,6 @@ theorem contMDiff_modelModifiedStretchMap_sublevel {m k : ℕ} (hk : k ≤ m + 1
     (fun y hy => modelModifiedStretchMap_boundary hk c ε r δ hε hδ hy)
     (fun y hy => modelModifiedStretchMap_strict hk c ε r δ hε hδ (sq_pos_of_ne_zero hr) hy)
     (hcs₁ := hcs₁) (hcs₂ := hcs₂) (hchart₁ := hchart₁) (hchart₂ := hchart₂)
-
-
 
 theorem contDiff_modGammaSqrt {δ : ℝ} (hδ : 0 < δ) : ContDiff ℝ (⊤ : ℕ∞) (modGammaSqrt δ) := by
   let s : Set ℝ := {u | u < δ ^ 2 / 4}
@@ -2276,7 +2256,6 @@ theorem modelRoundedFunction_sublevel_eq_attached_union_lower {n k : ℕ} (hk : 
       · have hnorm' : R₀ < morseNorm n y := lt_of_not_ge hnorm
         exact (modelRoundedFunction_le_c_iff_of_norm_gt hk c ε r δ R₀ R₁ hε hδ hR hR0 hbig hnorm').mpr hlow
 
-
 end
 theorem modelRoundedFunction_gt_c_of_norm_ge_negPart_lt {n k : ℕ} (hk : k ≤ n)
     (c ε r δ R₀ R₁ : ℝ) (hε : 0 < ε) (hδ : 0 < δ) (hR : R₀ < R₁) (hR0 : 0 ≤ R₀)
@@ -2377,8 +2356,6 @@ theorem modelRoundedFunction_gt_c_of_norm_ge_negPart_lt {n k : ℕ} (hk : k ≤ 
       rw [← hrew] at hmain'
       exact sub_pos.mp hmain'
     exact hmain
-
-
 
 theorem modelAttachedRegion_of_negPart_large_lower {n k : ℕ} (hk : k ≤ n) (c ε r δ : ℝ)
     (hδ : 0 < δ) {y : MorseModel n}
@@ -3523,7 +3500,6 @@ theorem modelSublevelFamily_value_split {n k : ℕ} (hk : k ≤ n) (c ε r δ R�
   rw [hu, hnorm]
   ring
 
-
 theorem modelSublevelFamily_notCritical_of_strip {n k : ℕ} (hk : k ≤ n)
     (c ε r δ R₀ R₁ ε₀ : ℝ) (hε : 0 < ε) (hδ : 0 < δ) (hδr : δ < r ^ 2)
     (hR : R₀ < R₁) (hR0 : 0 ≤ R₀) (hbig : 2 * (r ^ 2 + 2 * ε + δ) ≤ R₀ ^ 2)
@@ -3651,7 +3627,6 @@ theorem modelSublevelFamily_notCritical_of_strip {n k : ℕ} (hk : k ≤ n)
       lt_of_lt_of_le hε₀le (le_trans (min_le_left _ _) (min_le_left _ _))
     have hhy : -(2 * ε₀) ≤ modelSublevelFamily hk c ε r δ R₀ R₁ s y := (abs_le.mp hy).1
     linarith only [hle, hgt, hhy]
-
 
 theorem fderiv_modelSublevelFamily_ne_zero_of_eq_zero {n k : ℕ} (hk : k ≤ n)
     (c ε r δ R₀ R₁ : ℝ) (hε : 0 < ε) (hδ : 0 < δ) (hδr : δ < r ^ 2)

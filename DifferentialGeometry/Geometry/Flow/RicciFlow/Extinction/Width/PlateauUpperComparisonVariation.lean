@@ -10,7 +10,7 @@ open scoped Manifold ContDiff Topology ENNReal NNReal
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+namespace DifferentialGeometry.RicciFlow.Extinction.Width
 
 open Surgery.Topology CurveShortening
 
@@ -294,8 +294,6 @@ theorem SmoothDisk.hasDerivAt_transportedArea_isotopy_flux
   rw [hDensInt, hFluxInt] at hderiv'
   exact ⟨hintDensity, hFluxHint, hderiv'⟩
 
-
-
 omit hSigma in
 theorem rfs_plateau_upper_comparison_of_minimizingDiskCompetitor
     (c : DifferentialGeometry.Geometry.Topology.StandardModelCopy I Q E) [CompactSpace c.Q]
@@ -391,7 +389,7 @@ theorem rfs_plateau_upper_comparison_of_minimizingDiskCompetitor
     convert hb using 1
     rw [hdensInt, hvel]
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+end DifferentialGeometry.RicciFlow.Extinction.Width
 
 end
 
@@ -404,7 +402,7 @@ open scoped Manifold ContDiff Topology ENNReal NNReal
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+namespace DifferentialGeometry.RicciFlow.Extinction.Width
 
 open Surgery.Topology CurveShortening
 
@@ -689,9 +687,7 @@ theorem SmoothDisk.hasDerivWithinAt_transportedArea_isotopy_flux_on_Icc
   rw [hDensInt, hFluxInt] at hderiv'
   exact ⟨hintDensity, hFluxHint, hderiv'⟩
 
-
-
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+end DifferentialGeometry.RicciFlow.Extinction.Width
 
 end
 

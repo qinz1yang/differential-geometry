@@ -3,21 +3,13 @@ import DifferentialGeometry.Geometry.Metric.Approximation.LowDimensionalRankAppl
 import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianSequence
 import DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
 
-/-!
-# Riemannian rank strata and actual low-dimensional limit consumers
-
-Pointwise tensor scaling agrees with the metric used to assign the finite strata.
-The actual limit binding uses the delivered X71 theorem. Local collapse from curvature and
-volume still needs the separate LC08 and LC09 model producers.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Metric Filter
 open scoped Manifold ContDiff ENNReal Topology
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 

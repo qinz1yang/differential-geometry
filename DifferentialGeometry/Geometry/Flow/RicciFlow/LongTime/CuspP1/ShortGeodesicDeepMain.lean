@@ -3,33 +3,25 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.ShortGeodesi
 
 set_option autoImplicit false
 noncomputable section
-open Set Function Filter Manifold GC.Endpoint DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open Set Function Filter Manifold DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry DifferentialGeometry.Topology
+  DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff Topology
 universe u
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-/-- **Deeper truncation, unconditional.** (`isClosed_range_cuspMap_CPA2` discharges the
-properness hypothesis from the structure axioms.) -/
 def deepenTruncationOf_CPA2 {H : FiniteVolumeHyperbolicModel.{u}} (T : HyperbolicTruncation H)
     {b : ℝ} (hb : 2 ≤ b) : HyperbolicTruncation H :=
   deepenTruncation_CPA2 T (isClosed_range_cuspMap_CPA2 T) hb
 
-open GC.LongTime in
-/-- **Deeper exterior, unconditional.** -/
+open DifferentialGeometry.RicciFlow.LongTime in
 def deepExteriorOf_CPA2 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {K : ℕ} {cores : PersistentHyperbolicCores F K}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ} {cores : PersistentHyperbolicCores F K}
     (E : PersistentCuspExterior cores) {b : ℝ} (hb : 2 ≤ b) : PersistentCuspExterior cores :=
   deepExterior_CPA2 E (fun i q => isClosed_range_cuspMap_CPA2 (E.truncation i) q) hb
 
-open GC.LongTime in
-/-- **`hshort`, geometric part, with no extra hypothesis.** For every persistent cusp exterior `E`
-and every port `q` of the model `i` there are a depth `b ≥ 2`, a deeper exterior
-`deepExteriorOf_CPA2 E hb` (starting no earlier than `E`; its truncations are
-`deepenTruncationOf_CPA2 (E.truncation i) hb`) and an embedded smooth primitive closed geodesic of
-the cusp torus of the port with speed `≤ L < 1`. -/
+open DifferentialGeometry.RicciFlow.LongTime in
 theorem exists_short_meridian_deepExteriorOf_CPA2 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {K : ℕ} {cores : PersistentHyperbolicCores F K}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ} {cores : PersistentHyperbolicCores F K}
     (E : PersistentCuspExterior cores) (i : Fin cores.count) (q : Fin (E.truncation i).count) :
     ∃ (b : ℝ) (hb : 2 ≤ b) (loop : freeLoop Torus),
       E.start ≤ (deepExteriorOf_CPA2 E hb).start ∧
@@ -46,4 +38,4 @@ theorem exists_short_meridian_deepExteriorOf_CPA2 {P : OrientedThreeStage.{u}} {
   exists_short_meridian_deepExterior_CPA2 E
     (fun i q => isClosed_range_cuspMap_CPA2 (E.truncation i) q) i q
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

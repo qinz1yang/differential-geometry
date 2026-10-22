@@ -23,7 +23,7 @@ open Set Filter
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 
@@ -97,8 +97,6 @@ private theorem exists_normalized_curvature_derivative_bounds_of_buffered_backwa
   rw [hmetric, curvDerivNorm_scaleMetric] at hbound
   exact (div_le_iff₀ (by positivity : 0 < A * Real.sqrt A ^ m)).mp hbound
 
-
-
 private local instance {P : OrientedThreeStage.{u}} {a s : ℝ}
     (G : P.IncomingSlab a s) : SigmaCompactSpace G.terminalRegularOpen :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
@@ -165,7 +163,6 @@ theorem exists_terminal_normalized_inner_ball_curvature_derivative_bounds_of_bac
   exact hbound (H n) first (last n) hle (G n) (L n) (hinit n) (x n)
     (hq n) (hqQ n) (hQ n) hn.1 (fun j _ hj => hderiv n j hj) (hfinal n)
     (fun j _ hj => hpinch n j hj) (hpinchFinal n) hn.2.1 htrace hstart p y hy
-
 
 theorem exists_terminal_pointed_convergence_of_buffered_backward_traces
     (Phi : ℝ → ℝ) (hPhi : Perelman.AdmissiblePinchingFunction Phi) {C : ℝ≥0}
@@ -512,7 +509,7 @@ theorem exists_normalized_terminal_pointed_convergence_at_scalar_escape_radius
   exact ⟨fun n => hfinite (f (k n)), hdist.comp (hf.comp hk).tendsto_atTop,
     hescape.comp (hf.comp hk).tendsto_atTop⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 end
 
@@ -521,7 +518,7 @@ open Set Filter
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff Topology NNReal ENNReal
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 private local instance {P : OrientedThreeStage.{u}} {a s : ℝ}
     (G : P.IncomingSlab a s) : SigmaCompactSpace G.terminalRegularOpen :=
@@ -782,7 +779,7 @@ theorem RetainedCoreHistory.exists_normalized_terminal_pointed_convergence_of_te
       exact ne_of_gt (zero_lt_one.trans_le (hQ (f n))))
   exact ⟨f, hf, r, hr, hrlim, P, F, M, hbase, hM, hradial, hcompactP, hcapture, hbounds⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end
 
@@ -793,7 +790,7 @@ open Set Filter Manifold
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 universe u
 
 private theorem exists_eventually_backward_window_on_bounded_scalar_ball_of_growing_preparation :
@@ -885,7 +882,7 @@ private theorem exists_eventually_backward_window_on_bounded_scalar_ball_of_grow
           Nonempty (BackwardPointTrace (H i) first (last i) hle y) := htraces
   simpa only [f, map_add_atTop_eq_nat] using hmapped
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 end
 end
@@ -897,9 +894,8 @@ open Set Filter Manifold
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 universe u
-
 
 private theorem exists_buffered_backward_traces_of_scalar_derivative_contacts :
     ∃ C : ℝ≥0, 0 < C ∧ ∀ eps : ℝ, 0 < eps → eps ≤ 1 / 1000 →
@@ -1014,7 +1010,7 @@ private theorem exists_buffered_backward_traces_of_scalar_derivative_contacts :
     intro y hy
     exact ht y.val (((A i).mem_scaled_endpoint_closedBall_iff _ (hQ i) (x i) y (R + r)).mp hy)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 end
 end
@@ -1026,9 +1022,8 @@ open Set Filter Manifold
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 universe u
-
 
 private theorem exists_scalar_escape_radius_with_buffered_backward_traces_of_contacts :
     ∃ C : ℝ≥0, 0 < C ∧ ∀ eps : ℝ, 0 < eps → eps ≤ 1 / 1000 →
@@ -1129,7 +1124,7 @@ private theorem exists_scalar_escape_radius_with_buffered_backward_traces_of_con
   filter_upwards [hB] with i hi y hy
   exact (div_le_iff₀ (hQ i)).mp (hi.2 y hy)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 end
 end
@@ -1142,7 +1137,7 @@ open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 private local instance {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s) :
@@ -1151,7 +1146,6 @@ private local instance {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingS
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)
 attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
-
 
 private theorem endpoint_scalar_eq {P : OrientedThreeStage.{u}} {a s : ℝ}
     (A : P.ClosedSlab a s)
@@ -1291,7 +1285,7 @@ theorem RetainedCoreHistory.exists_normalized_pointed_convergence_at_scalar_esca
   refine ⟨f, hf, r, hr, hrlim, P, F, M, hscalarOne, hcanonicalDomain, hradial, hcompact, hcapture,
     hmetric, fun n => hfinite (f n), hdist.comp hf.tendsto_atTop, hscalarEscape.comp hf.tendsto_atTop⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end
 end
@@ -1305,7 +1299,7 @@ open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
@@ -1380,7 +1374,7 @@ theorem exists_eventually_incomingFootprintLift_of_pointed_convergence
       (G (phi i)) K htrace Fv himage hFvinj,
     rfl⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 end
 end
@@ -1394,7 +1388,7 @@ open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
@@ -1512,7 +1506,7 @@ theorem exists_eventually_historical_solution_of_pointed_convergence
     simpa only [heq] using hmetric t
   exact ⟨first, hle, Ψ, hΨ, hFv, gflow, S, htrace, hstart, hinj, hmap, hS, hzero, hmetric', hslabs, hlast, hterminal⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 end
 end
@@ -1563,7 +1557,7 @@ private theorem centered_ball_in_scaled_buffer (g : SmoothRiemannianMetric I M)
 
 end DifferentialGeometry.Geometry.Metric
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
@@ -1742,7 +1736,7 @@ theorem exists_eventually_historical_solution_with_curvature_bounds_of_pointed_c
     (by nlinarith [htime])
   exact h m t ht
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 end
 end
@@ -1754,7 +1748,7 @@ open Set Filter Manifold DifferentialGeometry
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [CompleteSpace E] {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -1786,7 +1780,7 @@ private theorem metricCInfConvergenceOnCompacts_terminal_of_pointed_localPullbac
   change (X.obj (f (i + N))).metric.inner (F.map (i + N) z.val) _ _ = _
   exact congrArg₂ (fun v' w' => (X.obj (f (i + N))).metric.inner (F.map (i + N) z.val) v' w') hv hw
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end
 end
@@ -1800,7 +1794,7 @@ noncomputable section
 open Set Manifold TopologicalSpace
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 variable {H : ObservedHistory.{u}} {first next last : Fin (H.eventCount + 1)}
@@ -1863,7 +1857,7 @@ private theorem historical_scaled_localPullback_overlap_of_terminal_map_eq
   change Q * _ = Q * _
   exact congrArg (Q * ·) h
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 end
 end
@@ -1875,7 +1869,7 @@ open Set Filter Manifold DifferentialGeometry
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -1883,7 +1877,6 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
-
 
 private theorem exists_compatible_solution_limits_of_pointed_terminal_pullbacks
     {X : PointedRiemannianSeq.{u, uE, uH} I}
@@ -1936,7 +1929,7 @@ private theorem exists_compatible_solution_limits_of_pointed_terminal_pullbacks
     intro i hi t ht z _
     exact hi t ⟨by linarith [ht.1, hθ n], ht.2⟩ z
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end
 end
@@ -1949,7 +1942,7 @@ open Set Filter Manifold DifferentialGeometry
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 universe u
 attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
@@ -2148,7 +2141,7 @@ theorem exists_compatible_historical_solution_limits_of_pointed_convergence
         (L (phi i)) (gflow n ⟨i, hin⟩) (gflow m ⟨i, him⟩)
         (hslabs n ⟨i, hin⟩) (hslabs m ⟨i, him⟩) (hlast n ⟨i, hin⟩) (hlast m ⟨i, him⟩)
         (zero_lt_one.trans_le (hQ (phi i))) hclockn hclockm htn.2
-    exact DifferentialGeometry.PDE.RicciFlow.exists_compatible_solution_limits_of_pointed_terminal_pullbacks F Mconv hcanonical V N
+    exact DifferentialGeometry.RicciFlow.exists_compatible_solution_limits_of_pointed_terminal_pullbacks F Mconv hcanonical V N
       (fun n i => hsource n ⟨i + N n, Nat.le_add_left _ _⟩) θ hθ S
       (fun n i => hS n ⟨i + N n, Nat.le_add_left _ _⟩)
       (fun n i => hFv n ⟨i + N n, Nat.le_add_left _ _⟩)
@@ -2156,7 +2149,7 @@ theorem exists_compatible_historical_solution_limits_of_pointed_convergence
       (fun n m => ⟨B n m, hB n m, Eventually.of_forall
         (fun i t ht z => hcurv n ⟨i + N n, Nat.le_add_left _ _⟩ m t ht z)⟩) hcompat
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 end
 end
@@ -2169,7 +2162,7 @@ open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 universe u
 
 private local instance {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s) :
@@ -2178,7 +2171,6 @@ private local instance {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingS
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)
 attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
-
 
 private theorem endpoint_scalar_eq {P : OrientedThreeStage.{u}} {a s : ℝ}
     (A : P.ClosedSlab a s)
@@ -2339,7 +2331,7 @@ private theorem exists_tested_pointed_convergence_with_backward_traces_at_scalar
     refine ⟨f, hf, r, hr, hrlim, P, F, M, hscalarOne, hcanonicalDomain, hradial, hcompact, hcapture,
       hmetric, fun n => hfinite (f n), hdist.comp hf.tendsto_atTop, hscalarEscape.comp hf.tendsto_atTop⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 end
 end
@@ -2352,7 +2344,7 @@ open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 private local instance {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s) :
     SigmaCompactSpace G.terminalRegularOpen :=
@@ -2623,7 +2615,7 @@ theorem RetainedCoreHistory.exists_compatible_historical_solution_limits_at_scal
       Ψ hΨ (S n (ψ i - N n)) (fun v _ => hmetrics.1 v)
     exact hp t ⟨by linarith only [ht.1, hθ n], ht.2⟩ y
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end
 end

@@ -2,39 +2,23 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6LargeCapNonR
 
 set_option autoImplicit false
 
-/-!
-# supply-threaded fn twin（O-CH11-XSUP2 层 X1，后缀 `_P6XS`）
-
-孪生对象 `largeCap_crossing_count_of_nonResurgery_PB_C11SP`。
-生成器 `build-logs/scratch/O-CH11-XSUP2/gen/fnlib.py`；
-源 `P6LargeCapNonResurgeryPBC11SP.lean`（tracked，不改）。
-记 SUP := `TimeDerivativeSupply_C11E F q.neckRadius Γf.Ctime`：由 v8 collar 引擎孪生
-在同一 `T.toChain / F / q` 处用 `hTD` 付，不是对任意链的总前提。
-`Rn mn : ClosedBirthConstants → _`：请求依赖 `Γf`，provider 先取 `Γ Γf` 再请求，不交换量词。
-`ε₀ : ClosedBirthConstants → ℝ`：Dt 常数为 `Γf.Ctime`，精度门槛随 `Γf`。
-INTEGRATION-ONLY（无新 def / Prop）。
--/
-
 noncomputable section
 
 open Set Filter DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Metric GC.GeneralFlow
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Metric DifferentialGeometry.RicciFlow.Surgery
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- **XSUP2 supply-threaded fn twin** of `largeCap_crossing_count_of_nonResurgery_PB_C11SP`：
-PB 透传 binder 与结论经 (a) `hdiag` 后加供给前提 (b) `ε₀` 函数化 (c) `Rn Γf / mn Γf`；
-冻结 binder 不动；证明逐字 + `hSUP` 透传。 -/
 theorem largeCap_crossing_count_of_nonResurgery_SupFn_P6XS (P : OrientedThreeStage.{u}) (g :
     P.Metric)
     (Rn : ClosedBirthConstants → ℝ) (mn : ClosedBirthConstants → ℕ)
     (hNR : ∃ ε₀ : ClosedBirthConstants → ℝ, (∀ Γf, 0 < ε₀ Γf) ∧ ∃ θbar : ℝ, 0 < θbar ∧
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
-        (S : PreparedSpatialChain pBase Γf P g) (F : GC.Interface.RawSurgery P g),
+        (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g),
         F.tower = S.tower → ∀ q : CutoffParameters,
         (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
           q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
@@ -87,7 +71,7 @@ theorem largeCap_crossing_count_of_nonResurgery_SupFn_P6XS (P : OrientedThreeSta
           A.point e₂.succ (hf₂.trans e₂.castSucc_lt_succ.le) hl₂) :
     ∃ ε₀ : ClosedBirthConstants → ℝ, (∀ Γf, 0 < ε₀ Γf) ∧ ∃ (θbar : ℝ) (n₀ : ℕ), 0 < θbar ∧
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
-        (S : PreparedSpatialChain pBase Γf P g) (F : GC.Interface.RawSurgery P g),
+        (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g),
         F.tower = S.tower → ∀ q : CutoffParameters,
         (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
           q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
@@ -153,4 +137,4 @@ theorem largeCap_crossing_count_of_nonResurgery_SupFn_P6XS (P : OrientedThreeSta
   · exact hNRA e₁ e₂ hf₁ hl₁ hf₂ hl₂ hlt ⟨b₁, z₁, h11, h12, h13, h14⟩ b₂ z₂ h21 h22 h24 h23
   · exact hNRA e₂ e₁ hf₂ hl₂ hf₁ hl₁ hlt ⟨b₂, z₂, h21, h22, h23, h24⟩ b₁ z₁ h11 h12 h14 h13
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

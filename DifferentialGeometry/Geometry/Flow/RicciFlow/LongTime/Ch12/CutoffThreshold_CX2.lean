@@ -6,15 +6,13 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
+  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- The radius multiplier can dominate both the seed multiplier and the
-curvature threshold, uniformly in the event and its neck index. -/
 theorem exists_cutoff_multiplier_CX2 (K Λ₀ : ℝ) :
     ∃ Λ : ℝ, 1 ≤ Λ ∧ Λ₀ ≤ Λ ∧ 2 * K < Λ ^ 2 := by
   let Λ := max 1 (max Λ₀ (2 * K + 1))
@@ -24,8 +22,6 @@ theorem exists_cutoff_multiplier_CX2 (K Λ₀ : ℝ) :
   refine ⟨Λ, h₁, h₂, ?_⟩
   nlinarith
 
-/-- Convert the recent nominal-radius hypothesis to the actual cut-neck
-threshold in `EventCutScaleProtection`; the factor 4323 is retained exactly. -/
 theorem cutoff_threshold_of_nominal_CX2 {H : ObservedHistory.{u}} {i : Fin H.eventCount}
     {p : CutoffParameters} (R : GeometricCutoffRecord H i p)
     {r Λ K : ℝ} (hr : 0 < r) (hΛ : 1 ≤ Λ) (hKΛ : 2 * K < Λ ^ 2)
@@ -52,8 +48,6 @@ theorem cutoff_threshold_of_nominal_CX2 {H : ObservedHistory.{u}} {i : Fin H.eve
       apply mul_le_mul_of_nonneg_right _ (inv_nonneg.mpr hn2.le)
       linarith [hδ j]
 
-/-- A connected low-curvature terminal set containing a known seed crossing
-survives the event, with the genuine metric-preserving partial diffeomorphism. -/
 theorem survivor_chart_of_nominal_threshold_CX2
     {H : ObservedHistory.{u}} {i : Fin H.eventCount} {p : CutoffParameters}
     (R : GeometricCutoffRecord H i p) {r Λ K : ℝ}
@@ -76,11 +70,9 @@ theorem survivor_chart_of_nominal_threshold_CX2
     (fun j => (hδ j).trans (by norm_num))
     (cutoff_threshold_of_nominal_CX2 R hr hΛ hKΛ hδ hnom) hU hscalar hx hcross
 
-/-- Decay of the original accuracy controls every actual record in a late
-half-time window, without a history-dependent cutoff time. -/
 theorem eventually_recent_cutoff_accuracy_CX2
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
-    {δ : ℝ → ℝ} (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
+    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+    {δ : ℝ → ℝ} (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε) :
     ∃ T : ℝ, 0 < T ∧ ∀ t : ℝ, T ≤ t →
       ∀ n (i : Fin (F.tower.history n).eventCount),
@@ -96,4 +88,4 @@ theorem eventually_recent_cutoff_accuracy_CX2
   rw [Hp.accuracy_eq] at hd
   exact hd.trans (hB _ htime).le
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

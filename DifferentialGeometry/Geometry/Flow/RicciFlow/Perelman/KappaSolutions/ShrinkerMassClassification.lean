@@ -14,11 +14,10 @@ import DifferentialGeometry.Geometry.Metric.RicciSoliton.CylinderQuotients
 import DifferentialGeometry.Geometry.Metric.ProjectiveSpace
 import DifferentialGeometry.Analysis.Integration.Measure.PullbackCross
 
-
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle
 open DifferentialGeometry.Geometry
@@ -40,7 +39,6 @@ local instance massLimitCharted : ChartedSpace H L.M := L.charted
 local instance massLimitSmooth : IsManifold I ∞ L.M := L.smooth
 local instance massLimitT2 : T2Space L.M := L.t2
 local instance massLimitSigma : SigmaCompactSpace L.M := L.sigmaCompact
-
 
 private theorem round_three_shrinker_scalar_of_innerProductSpace
     {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -385,4 +383,4 @@ theorem normalized_nonflat_three_shrinker_round_or_mass_of_noncompactModels
           exact hpot x
       _ = ENNReal.ofReal (Real.exp (-1)) := hmasses.2.2
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

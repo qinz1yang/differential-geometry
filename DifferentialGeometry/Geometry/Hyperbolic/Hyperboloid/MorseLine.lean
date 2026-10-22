@@ -273,7 +273,6 @@ private theorem exists_quasi_geodesic_dist_le
   apply le_of_tendsto ((hzLim.comp hφ.tendsto_atTop).dist (hq.continuousAt.tendsto.comp hlim))
   exact Filter.Eventually.of_forall fun n => (hdist (φ n)).le
 
-
 theorem morse_lemma_line [FiniteDimensional ℝ E] (L C : ℝ) (hL : 1 ≤ L) (hC : 0 ≤ C) :
     ∃ R : ℝ, 0 ≤ R ∧ ∀ (q : ℝ → Hyperboloid E), Continuous q →
       (∀ s t : ℝ, L⁻¹ * dist s t - C ≤ dist (q s) (q t) ∧

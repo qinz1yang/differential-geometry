@@ -1,26 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.BoundaryPacketsOutBFRSeq
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPacketsBFRProducerT3Idx
 
-/-!
-# T3B-R's per-member conclusion on the index-shifted boundary sequence (lane BDRY-IDX4)
-
-The accepted verbatim check `lc88_boundary_packets_BFR_out_BQ` (`BoundaryPacketsOutBFRSeq.lean`)
-is T3B-R with its per-member conclusion written as `BoundaryPacketsOutBFR_BQ`; like T3B-R it takes
-the boundary sequence at `δ_n` for ALL `n`, an EMPTY hypothesis (`δ_0 = 0`; lane FC39-BQ).
-`lc88_boundary_packets_BFR_out_BQ_IDX4` is the same statement on sequences at `δ_{n+1}` (BBR03's
-sequence), on lane BDRY-IDX2's `lc88_boundary_packets_BFR_BCG5_IDX2`: the cusp requests
-`∀ βd εN` sit just before the eventual tail (after `V`, `δ`, `Lmax`, BBR01 BR24), the member's ratio
-is `δ_{n+1}` and the BCP04.a index is the member's counterexample index `((n + 1 : ℕ) : ℝ)` — so the
-per-member conclusion is literally the member clause of lane FC39-BQ's records
-`PartialBoundaryFamilyOnSeqV2_BQ` / `PartialBoundaryFamilyAtSeqTied_BQ` (no adapter).
-
-* `BoundaryPacketsOutBFR_BQ.mono_index_IDX4`: the per-member conclusion at one BCP04.a index gives
-  it at another index for which BCP04.a holds at every positive scale `ρ < 2 r(w')`;
-* `lc88_boundary_packets_BFR_out_BQ_IDX4`: T3B-R _IDX2 (index `n`, lane BDRY-IDX's convention)
-  raised to the index `n + 1` by the per-member BSA06 pair kernel `bsa06_pair_BDRY2` at the real
-  parameter `n + 1` (`δ_{n+1}·16(n+1)⁴ ≤ 1`, `(n+1)⁻¹ ≤ w'`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -28,10 +8,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Analysis.Calculus
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Riemannian.Geodesic
@@ -48,10 +28,6 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
   connectedSpace_interior_BDRY2
 
-/-- **Raising the BCP04.a index of T3B-R's per-member conclusion.** If BCP04.a holds at the index
-`idx'` for EVERY positive scale `ρ < 2 r(w')` (in the producers it comes from the per-member BSA06
-pair kernel `bsa06_pair_BDRY2`), then the per-member conclusion at `idx` gives the one at `idx'`
-(only the BCP04.a clause changes; the same packet, scale, completion and packets). -/
 theorem BoundaryPacketsOutBFR_BQ.mono_index_IDX4 {W : CompactCarrier.{0}} [ConnectedSpace W.Carrier]
     {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {A : ℝ → ℝ} {δn : ℝ}
     {B : NearlyCuspidalBoundary W g K δn} {idx idx' Λ w : ℝ} {β : ℕ → ℝ}
@@ -69,12 +45,6 @@ theorem BoundaryPacketsOutBFR_BQ.mono_index_IDX4 {W : CompactCarrier.{0}} [Conne
   exact ⟨P, hP, hδn, ρ, hρpos, hsm, hlip, hlc, hcol, h1, h2, h3, h4, h5,
     hup ρ hρpos (fun p => (hlc p).2), hrest⟩
 
-/-- **Consumer (verbatim check), index-shifted (lane BDRY-IDX4)**: T3B-R on the sequence at
-`δ_{n+1}` (BBR03's sequence; `lc88_boundary_packets_BFR_BCG5_IDX2`, cusp requests `βd εN` just
-before the eventual tail) with its per-member conclusion written as `BoundaryPacketsOutBFR_BQ` at
-the member's ratio `δ_{n+1}` and the member's counterexample index `idx = n + 1` — exactly the
-member clause of lane FC39-BQ's `PartialBoundaryFamilyOnSeqV2_BQ`. BCP04.a at `n + 1` is re-derived
-per member from `bsa06_pair_BDRY2` (`δ_{n+1}·16(n+1)⁴ ≤ 1`). -/
 theorem lc88_boundary_packets_BFR_out_BQ_IDX4
     (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) :
@@ -159,7 +129,6 @@ theorem lc88_boundary_packets_BFR_out_BQ_IDX4
     refine (inv_le_comm₀ hn0 hw').mpr ?_
     rw [hcast]
     exact hn.2.2.trans (le_add_of_nonneg_right zero_le_one)
-  -- BCP04.a at the member's counterexample index `n + 1` (BSA06 pair kernel, one member)
   exact BoundaryPacketsOutBFR_BQ.mono_index_IDX4 (idx := (n : ℝ))
     (fun ρ hρ hρw p hp => (hpair (W n) (g n) K _ hK2
       (boundaryCounterexampleRatio_pos hδ₀ (Nat.le_add_left 1 n)).le

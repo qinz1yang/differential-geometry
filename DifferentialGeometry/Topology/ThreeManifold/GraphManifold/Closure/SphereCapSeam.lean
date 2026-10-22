@@ -1,22 +1,18 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.SphereCapBallCollar
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.SphereCapOffBoundary
 
-/-!
-Full signed sphere seams in the actual quotient attaching tagged real balls to spherical faces.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Topology TopologicalSpace
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
 open DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.MixedBoundaryCertificate
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.MixedBoundaryCertificate
 
 local instance sphereCapSeamBallCharts : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
   Handle.closedCellChartedSpaceSucc 2
@@ -38,7 +34,7 @@ private theorem sphereCapHalfLift_zero : halfSpaceOneLift 0 = halfZero :=
   (halfSpaceOneLift_coord halfZero).trans rfl
 
 private theorem sphereCapHalfLift_halfPoint (s : ℝ) (hs : 0 ≤ s) :
-    halfSpaceOneLift s = halfPoint s hs :=
+    halfSpaceOneLift s = halfSpacePoint s hs :=
   (halfPoint_eq_self (halfSpaceOneLift s) hs (max_eq_left hs).symm).symm
 
 private theorem sphereCapHalfLift_nonpos {s : ℝ} (h : halfSpaceOneLift s = halfZero) : s ≤ 0 := by
@@ -447,14 +443,14 @@ theorem sphereCapSignedSeam_zero (i : Fin B.sphereCount) (z : ClosureSphere.{u})
 theorem sphereCapSignedSeam_positive (i : Fin B.sphereCount) (z : ClosureSphere.{u})
     (s : ℝ) (hs : 0 ≤ s) (hs1 : s < 1) :
     B.sphereCapSignedSeam i (z, s) =
-      B.sphereCapCore (B.sphere i (z, halfPoint s hs)) := by
+      B.sphereCapCore (B.sphere i (z, halfSpacePoint s hs)) := by
   rw [B.sphereCapSignedSeam_apply i (z, s) ⟨trivial, by linarith, hs1⟩]
   simp only [sphereCapSeamMap, hs, ↓reduceIte, sphereCapHalfLift_halfPoint s hs]
 
 theorem sphereCapSignedSeam_negative (i : Fin B.sphereCount) (z : ClosureSphere.{u})
     (s : ℝ) (hs : s ≤ 0) (hs1 : -1 < s) :
     B.sphereCapSignedSeam i (z, s) = B.sphereCapBall i
-      (sphereCapBallCollar (z, halfPoint (-s) (neg_nonneg.mpr hs))) := by
+      (sphereCapBallCollar (z, halfSpacePoint (-s) (neg_nonneg.mpr hs))) := by
   by_cases hn : 0 ≤ s
   · have he : s = 0 := le_antisymm hs hn
     subst s
@@ -465,4 +461,4 @@ theorem sphereCapSignedSeam_negative (i : Fin B.sphereCount) (z : ClosureSphere.
     simp only [sphereCapSeamMap, hn, ↓reduceIte,
       sphereCapHalfLift_halfPoint (-s) (neg_nonneg.mpr hs)]
 
-end GC.GraphManifold.MixedBoundaryCertificate
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.MixedBoundaryCertificate

@@ -1,25 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.CurvatureScaleCover
 import DifferentialGeometry.Topology.Manifold.ClosedOriented
 
-/-!
-# Consumers of the curvature-scale cover on closed 3-manifolds
-
-The selection and the LC86 cover of `CurvatureScaleCover.lean` are applied to an arbitrary smooth
-metric `g` on an actual connected closed oriented 3-manifold
-(`DifferentialGeometry.Topology.ConnectedClosedOrientedManifold 3`) whose sectional curvature is
-somewhere negative. The instance block of the cover (boundaryless model, `T3Space`, the tangent
-bundle's `T2Space`, `NeZero` of the dimension) is discharged here from the manifold structure; no
-hypothesis about the cover is made.
-
-* `closedThreeManifold_curvatureScale_selection`: LC63 for the radii `R_p / 100` from any set of
-  centres, with `g`-balls and the distance of `g`.
-* `closedThreeManifold_curvatureScale_cover`: LC86 at the scale `ρ = R / 100` with `Δ = C = 1`:
-  disjoint `ρ/3`-balls, `2ρ`-balls covering every `ρ`-ball, and multiplicity of the `ρ`-balls at
-  most `V_{-q²}(11/3) / V_{-q²}(1/3)` in dimension 3, `q = 3/11`.
-* `exists_nat_curvatureScale_cover_multiplicity`: one natural number `N` bounds that multiplicity
-  for every such metric on every connected closed oriented 3-manifold.
--/
-
 set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Riemannian
@@ -33,7 +14,6 @@ universe u
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-/-- The tangent bundle of a closed oriented manifold is Hausdorff. -/
 theorem closedOrientedManifold_t2Space_tangentBundle {n : ℕ}
     (M : ClosedOrientedManifold.{u} n) :
     T2Space (TangentBundle 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) M.Carrier) := by
@@ -41,8 +21,6 @@ theorem closedOrientedManifold_t2Space_tangentBundle {n : ℕ}
     IsManifold.of_le (by decide : (1 : WithTop ℕ∞) ≤ ∞)
   infer_instance
 
-/-- LC63 at the curvature scale on a connected closed oriented 3-manifold: radii `R_p / 100`,
-centres in an arbitrary set `P`. -/
 theorem closedThreeManifold_curvatureScale_selection (M : ConnectedClosedOrientedManifold.{u} 3)
     (g : SmoothRiemannianMetric 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) M.Carrier)
     (hneg : ¬ SectionalBoundedBelow g 0) (P : Set M.Carrier) :
@@ -66,8 +44,6 @@ theorem closedThreeManifold_curvatureScale_selection (M : ConnectedClosedOriente
   obtain ⟨i, hi, hmeet, hscale, hdist, hball⟩ := hsel p hp
   exact ⟨i, hi, hmeet, by linarith, hdist, hball⟩
 
-/-- LC86 at the curvature scale on a connected closed oriented 3-manifold, at `ρ = R / 100` with
-`Δ = C = 1`; the multiplicity bound is the 3-dimensional model-volume ratio for `q = 3/11`. -/
 theorem closedThreeManifold_curvatureScale_cover (M : ConnectedClosedOrientedManifold.{u} 3)
     (g : SmoothRiemannianMetric 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) M.Carrier)
     (hneg : ¬ SectionalBoundedBelow g 0) :
@@ -95,9 +71,6 @@ theorem closedThreeManifold_curvatureScale_cover (M : ConnectedClosedOrientedMan
     at hdisj hcover hmult
   exact ⟨J, hJ, hdisj, fun p => hcover p (mem_univ p), hmult⟩
 
-/-- The multiplicity of the curvature-scale cover is bounded by one natural number, uniformly over
-all connected closed oriented 3-manifolds and all metrics with somewhere negative sectional
-curvature. -/
 theorem exists_nat_curvatureScale_cover_multiplicity :
     ∃ N : ℕ, ∀ (M : ConnectedClosedOrientedManifold.{u} 3)
       (g : SmoothRiemannianMetric 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) M.Carrier),

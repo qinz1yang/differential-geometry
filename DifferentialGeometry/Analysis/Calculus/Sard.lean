@@ -282,7 +282,6 @@ private theorem holder_image_null [FiniteDimensional ℝ E] {m n : ℕ} (hn : 0 
     exact hh.trans_lt ((ENNReal.div_le_div_right hdim _).trans_lt hratio)
   exact hlt.trans_le (by exact_mod_cast hn)
 
-
 private theorem jet_evaluation_smooth {f : E → F} {U : Set E}
     (hU : IsOpen U) (hf : ContDiffOn ℝ ∞ f U) (k : ℕ) (v : Fin k → E) :
     ContDiffOn ℝ ∞ (fun x => iteratedFDeriv ℝ k f x v) U := by
@@ -394,7 +393,6 @@ private theorem flat_taylor_bound {f : E → F} {x y : E} {k : ℕ} {B : ℝ}
   exact (mul_le_mul_of_nonneg_left hint (inv_nonneg.mpr (Nat.cast_nonneg _))).trans_eq
     (mul_assoc _ _ _).symm
 
-
 private theorem exists_holderOnWith_on_flat_set {f : E → F} {U K : Set E}
     (hU : IsOpen U) (hf : ContDiffOn ℝ ∞ f U)
     (hK : IsCompact K) (hc : Convex ℝ K) (hKU : K ⊆ U) (k : ℕ) :
@@ -448,7 +446,6 @@ private theorem volume_image_flat_set_eq_zero [FiniteDimensional ℝ E] {n : ℕ
       (Metric.closedBall_mem_nhds x (half_pos hr))) self_mem_nhdsWithin
   · exact holder_image_null hn rfl (hC.mono fun y hy => ⟨hy.1, hy.2.2⟩)
 
-
 omit [CompleteSpace F] in
 private theorem critical_image_isSigmaCompact [FiniteDimensional ℝ E] [FiniteDimensional ℝ F]
     {f : E → F} {U : Set E} (hU : IsOpen U) (hf : ContDiffOn ℝ ∞ f U) :
@@ -479,7 +476,6 @@ private theorem measurableSet_of_isSigmaCompact {X : Type*}
   obtain ⟨K, hK, hKS⟩ := hS
   rw [← hKS]
   exact MeasurableSet.iUnion fun i => (hK i).measurableSet
-
 
 private def splitEuclidean (d : ℕ) :
     EuclideanSpace ℝ (Fin (d + 1)) ≃L[ℝ] ℝ × EuclideanSpace ℝ (Fin d) :=
@@ -867,8 +863,6 @@ theorem ContDiffOn.sard
   intro hs
   exact hc ((DifferentialGeometry.Analysis.surjective_fderiv_equiv_comp_iff T
     ((hf.contDiffAt (hU.mem_nhds hx)).differentiableAt (by simp))).mp hs)
-
-
 
 theorem LocallyLipschitzOn.ae_forall_hasFDerivAt_equiv
     {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]

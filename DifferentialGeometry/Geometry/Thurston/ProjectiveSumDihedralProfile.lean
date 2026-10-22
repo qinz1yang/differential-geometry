@@ -3,17 +3,6 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Topology.Order.IntermediateValue
 
-/-!
-# The radial profile of the dihedral model of `RP³ # RP³`
-
-Chapter 7, packet P8c. With `ω = 3π/4` the profile
-`μ s = 2 cos (ω (s + 1/4)) / cos (ω (s - 1/4))` is smooth, positive and strictly decreasing on
-`(-5/12, 5/12)`, satisfies the inversion identity `μ s * μ (-s) = 4` and, with
-`κ = 2 cos (3π/8) = μ (1/4)`, the neck identity `μ s + μ (1/2 - s) = 2κ`. In stereographic
-coordinates `w ↦ π (σ⁻¹ (μ s • w))` the first identity is the antipodal map and the second one is
-the affine collar gluing `r ↦ 2 - r` of the connected sum.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -21,7 +10,7 @@ noncomputable section
 open Real Set
 open scoped ContDiff
 
-namespace GC.Geometry.SphericalProduct
+namespace DifferentialGeometry.Geometry.SphericalProduct
 
 def dihedralFrequency : ℝ := 3 * π / 4
 
@@ -183,4 +172,4 @@ theorem lt_dihedralProfile_iff {t : ℝ} (ht : t ∈ dihedralDomain) :
   exact strictAntiOn_dihedralProfile.lt_iff_gt (Icc_subset_dihedralDomain ⟨le_rfl,
     by norm_num⟩) ht
 
-end GC.Geometry.SphericalProduct
+end DifferentialGeometry.Geometry.SphericalProduct

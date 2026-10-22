@@ -8,7 +8,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Set Manifold GC.Endpoint
+open Set Manifold DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.Hyperbolic.HyperbolicTruncation
@@ -17,7 +17,7 @@ universe u
 
 private theorem riemannianEDistOf_cuspMap_radial_le_of_le
     {H : FiniteVolumeHyperbolicModel.{u}} (Tr : HyperbolicTruncation H)
-    (i : Fin Tr.count) (x : Torus) (a b : EuclideanHalfSpace 1)
+    (i : Fin Tr.count) (x : Topology.Torus) (a b : EuclideanHalfSpace 1)
     (hab : a.val 0 ≤ b.val 0) :
     riemannianEDistOf H.metric (Tr.cuspMap i (x, a)) (Tr.cuspMap i (x, b)) ≤
       ENNReal.ofReal (b.val 0 - a.val 0) := by
@@ -87,7 +87,7 @@ private theorem riemannianEDistOf_cuspMap_radial_le_of_le
 
 private theorem riemannianEDistOf_cuspMap_radial_le
     {H : FiniteVolumeHyperbolicModel.{u}} (Tr : HyperbolicTruncation H)
-    (i : Fin Tr.count) (x : Torus) (a b : EuclideanHalfSpace 1) :
+    (i : Fin Tr.count) (x : Topology.Torus) (a b : EuclideanHalfSpace 1) :
     riemannianEDistOf H.metric (Tr.cuspMap i (x, a)) (Tr.cuspMap i (x, b)) ≤
       ENNReal.ofReal |a.val 0 - b.val 0| := by
   rcases le_total (a.val 0) (b.val 0) with hab | hba
@@ -131,7 +131,7 @@ theorem ofReal_abs_depth_sub_le_riemannianEDistOf_cuspMap
 
 theorem riemannianEDistOf_cuspMap_radial
     {H : FiniteVolumeHyperbolicModel.{u}} (Tr : HyperbolicTruncation H)
-    (i : Fin Tr.count) (x : Torus) (a b : EuclideanHalfSpace 1) :
+    (i : Fin Tr.count) (x : Topology.Torus) (a b : EuclideanHalfSpace 1) :
     riemannianEDistOf H.metric (Tr.cuspMap i (x, a)) (Tr.cuspMap i (x, b)) =
       ENNReal.ofReal |a.val 0 - b.val 0| :=
   le_antisymm (riemannianEDistOf_cuspMap_radial_le Tr i x a b)

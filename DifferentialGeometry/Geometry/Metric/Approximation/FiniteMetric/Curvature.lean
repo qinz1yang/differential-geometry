@@ -6,21 +6,6 @@ import DifferentialGeometry.Geometry.Curvature.Algebraic.Polarization
 import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.MetricComparison
 import DifferentialGeometry.Geometry.Comparison.RadialHessianLowerBound
 
-/-!
-# Curvature control of the smooth approximants (LFR50, parts A2 and A3)
-
-Bridges between the chart coefficients `chartCoeff` and curvature:
-* `chartCoeff_mfderiv`: chart coefficients read the metric;
-* `metricRm04StandardAt_eq_chart`: for a smooth metric, the sectional numerator
-  `Rm(v, w, w, v)` equals the coefficient numerator `coefficientRm04` in ANY extended chart;
-* `sectionalCurvature_nonneg_iff_chart_numerator_nonneg`: the finite-order normalized sectional
-  curvature `Bundle.ContMDiffRiemannianMetric.sectionalCurvature` is nonnegative iff all chart
-  numerators are (this is the bridge to the numerator form `metric2Rm04StandardAt ≥ 0` of the
-  design; the two conditions coincide);
-* `sectionalBoundedBelowAt_of_chart`, `sqrt_normSq0S_metricRm04_le_of_chart`: chart inequalities
-  give `SectionalBoundedBelowAt` and a bound of the full curvature norm `|Rm|` (polarization).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -38,7 +23,6 @@ section Coordinates
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
-/-- The coefficient numerator vanishes on linearly dependent pairs. -/
 theorem coefficientRm04_eq_zero_of_not_linearIndependent {b : E → E →L[ℝ] E →L[ℝ] ℝ} {y : E}
     (hb : ContDiffAt ℝ 2 b y) (hsymm : ∀ᶠ z in 𝓝 y, ∀ u v : E, b z u v = b z v u)
     (hco : IsCoercive (b y)) {V W : E} (hdep : ¬LinearIndependent ℝ ![V, W]) :
@@ -91,7 +75,6 @@ theorem mfderiv_extChartAt_apply_mfderiv_symm (q : M) {y : E}
   exact congrArg (fun L => L V) hc
 
 omit [FiniteDimensional ℝ E] in
-/-- Chart coefficients read the metric. -/
 theorem chartCoeff_mfderiv {n : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) (q : M) {x : M}
     (hx : x ∈ (extChartAt I q).source) (v w : TangentSpace I x) :
@@ -120,8 +103,6 @@ theorem sectionalCurvature_eq_chart {n : ℕ∞ω}
   Bundle.ContMDiffRiemannianMetric.sectionalCurvature_eq_coefficientSectional g hn
     (DifferentialGeometry.PartialDiffeomorph.extChartAt I 3 q) hx v w
 
-/-- **Numerator bridge.** For a smooth metric the sectional numerator `Rm(v, w, w, v)` is the
-coefficient numerator in any extended chart containing the point. -/
 theorem metricRm04StandardAt_eq_chart [T2Space M] (h : SmoothRiemannianMetric I M) (q : M)
     {x : M} (hx : x ∈ (extChartAt I q).source) (v w : TangentSpace I x) :
     DifferentialGeometry.Geometry.Curvature.metricRm04StandardAt h x v w w v =
@@ -162,8 +143,6 @@ theorem metricRm04StandardAt_eq_chart [T2Space M] (h : SmoothRiemannianMetric I 
     exact DifferentialGeometry.Geometry.metricRm04StandardAt_eq_zero_of_not_linearIndependent
       h x v w hind
 
-/-- Nonnegative finite-order sectional curvature at `x` gives nonnegative coefficient numerators
-at the chart image of `x`, in every chart containing `x`. -/
 theorem coefficientRm04_chart_nonneg_of_sectional {n : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) (hn : (2 : ℕ∞ω) ≤ n)
     (q : M) {x : M} (hx : x ∈ (extChartAt I q).source)
@@ -200,10 +179,6 @@ theorem coefficientRm04_chart_nonneg_of_sectional {n : ℕ∞ω}
     rwa [div_mul_cancel₀ _ hden.ne'] at h
   · rw [coefficientRm04_eq_zero_of_not_linearIndependent hcy hsy hco hind]
 
-/-- **Bridge to the numerator notion of the design.** Nonnegativity of the finite-order
-normalized sectional curvature is equivalent to nonnegativity of all chart numerators
-`Rm(V, W, W, V)`, i.e. to the numerator condition `metric2Rm04StandardAt g x v w w v ≥ 0` of
-design §1 (the two hypotheses define the same class of metrics). -/
 theorem sectionalCurvature_nonneg_iff_chart_numerator_nonneg {n : ℕ∞ω}
     {g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)} (hn : (2 : ℕ∞ω) ≤ n) :
     (∀ x (v w : TangentSpace I x), 0 ≤ g.sectionalCurvature x v w) ↔
@@ -221,7 +196,6 @@ theorem sectionalCurvature_nonneg_iff_chart_numerator_nonneg {n : ℕ∞ω}
     · simp [hu]
     · exact (chartCoeff_pos g x ((extChartAt I x).map_source (mem_extChartAt_source x)) hu).le
 
-/-- A chart lower bound for the coefficient numerators gives a sectional lower bound. -/
 theorem sectionalBoundedBelowAt_of_chart [T2Space M] (h : SmoothRiemannianMetric I M) (q : M)
     {x : M} (hx : x ∈ (extChartAt I q).source) {κ : ℝ}
     (hk : ∀ V W : E, κ * (chartCoeff h q (extChartAt I q x) V V *
@@ -234,8 +208,6 @@ theorem sectionalBoundedBelowAt_of_chart [T2Space M] (h : SmoothRiemannianMetric
   rw [metricRm04StandardAt_eq_chart h q hx v w]
   exact hvw
 
-/-- A chart bound for the coefficient numerators and a chart coercivity constant bound the full
-curvature norm `|Rm|` (polarization of the algebraic curvature form). -/
 theorem sqrt_normSq0S_metricRm04_le_of_chart [T2Space M] (h : SmoothRiemannianMetric I M)
     (q : M) {x : M} (hx : x ∈ (extChartAt I q).source) {C lam : ℝ} (hC : 0 ≤ C)
     (hlam : 0 < lam)
@@ -324,10 +296,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
-/-- **LFR50 part A2, eventual form.** If smooth metrics converge in chart coefficients (`C²` on
-compact chart sets covering the manifold) to a `C^n` metric with nonnegative finite-order
-sectional curvature, then for every `δ > 0` eventually `sec ≥ -δ`, and eventually `|Rm|` is
-bounded by one constant. -/
 theorem eventually_curvature_control {n : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) (hn : (2 : ℕ∞ω) ≤ n)
     (t : Finset M) (L : t → Set E) (gSeq : ℕ → SmoothRiemannianMetric I M)
@@ -399,12 +367,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   [CompactSpace M]
 
-/-- **LFR50 part A (A1–A3).** On a compact manifold with a boundaryless model, a `C^n` metric
-`g`, `2 ≤ n`, with nonnegative finite-order sectional curvature is approximated by smooth metrics
-`gSeq k` (chart-coefficient `C²` convergence on a finite family of compact chart sets covering
-the manifold) such that, for one `B`, one `gRef`, one `Λ` and errors `0 ≤ ε k → 0`:
-`|Rm(gSeq k)| ≤ B`, `sec(gSeq k) ≥ -ε k`, and `gSeq k` is `Λ`-bilipschitz to `gRef`. The
-sequence is the A1 sequence with a finite prefix dropped and then reindexed. -/
 theorem exists_smooth_approximants_of_sectional_nonneg {n : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) (hn : (2 : ℕ∞ω) ≤ n)
     (hsec : ∀ x (v w : TangentSpace I x), 0 ≤ g.sectionalCurvature x v w) :

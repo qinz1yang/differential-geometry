@@ -2,7 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Anci
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientMetricMonotonicity
 
 noncomputable section
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open Set
 open DifferentialGeometry.CheegerGromovCompactness CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Curvature
@@ -67,4 +67,4 @@ theorem lVelocity_terminal_norm_le_on_half_tail_of_ancient
   simpa only [Real.sqrt_one, one_mul] using
     lVelocity_norm_le_on_half_tail_of_ancient F hF (F.S.base.metric 0)
       alpha halpha p htau hs hgeo hcost (by norm_num : (0 : ℝ) ≤ 1) hmetric hA
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

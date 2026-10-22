@@ -218,7 +218,6 @@ theorem solitonModelCovering_roundThreeCylinder_target_isometry_trichotomy
       solitonModelCovering_cylinderDiagonalQuotient d hd
     exact ⟨hgroup, e, he, hpres⟩
 
-
 theorem solitonModelCovering_roundThreeCylinder_target_isometry_dichotomy_of_exists_nonvanishing_top_form
     {g : SmoothRiemannianMetric J N} {f : C^∞⟮J, N; Real⟯}
     {cover : Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1 × Real → N}
@@ -272,7 +271,6 @@ private theorem cylinder_exists_nonvanishing_top_form :
     cylinderDiagonalQuotientMap_isLocalDiffeomorph.contMDiff x (hΩ _)
     (cylinderDiagonalQuotientMap_isLocalDiffeomorph.mfderivToContinuousLinearEquiv (by simp) x).surjective
 
-
 theorem solitonModelCovering_roundThreeCylinder_exists_nonvanishing_top_form_iff
     {g : SmoothRiemannianMetric I M} {f : C^∞⟮I, M; Real⟯}
     {cover : Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1 × Real → M}
@@ -293,7 +291,6 @@ theorem solitonModelCovering_roundThreeCylinder_exists_nonvanishing_top_form_iff
   · have horient := (e.exists_nonvanishing_differentialForm_iff 3).mp
       exists_nonvanishing_puncturedRealProjectiveThreeSpace_top_form
     exact iff_of_true horient (hgroup ▸ cylinderAntipodalGroup_ne_cylinderDiagonalGroup.symm)
-
 
 end Orientation
 

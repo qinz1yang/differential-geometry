@@ -32,7 +32,6 @@ def sphereMapHomotopyOfBoundary {f g : E → F} {x : E} {R : ℝ}
     (fun v => h₀ _ (boundaryPoint_mem hf.pos v))
     (fun v => h₁ _ (boundaryPoint_mem hf.pos v))
 
-
 @[simp]
 theorem sphereMapHomotopyOfBoundary_apply {f g : E → F} {x : E} {R : ℝ}
     (hf : IsolatingRadius f x R) (hg : IsolatingRadius g x R)

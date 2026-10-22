@@ -1,7 +1,7 @@
 import DifferentialGeometry.Geometry.Hyperbolic.Cusps.SmoothInclusion
 import DifferentialGeometry.Geometry.Hyperbolic.ApproximationPullback
 import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BusemannGeodesic
-import DifferentialGeometry.Geometry.Metric.Approximation.Inverse
+import DifferentialGeometry.Geometry.Metric.Approximation.InversePortHGI
 import DifferentialGeometry.Geometry.Geodesic.Naturality.InverseCurve
 import Mathlib.Topology.Homotopy.Lifting
 import Mathlib.Topology.Covering.Quotient

@@ -2,28 +2,13 @@ import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeRimEFE
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeRimCircleApplications
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainZeroExclusionM1Applications
 
-/-!
-# Consumer of the EDP06 row (G10 of S-EDP-FDC4): the final closed family, eventual form
-
-Lane S-FC-WRAP4, group G14 (suffix `_FCW`). `eventually_edp06_row_C14Z_FCW`: on the final closed
-family `LocalChartPacketsC14Z`, merging the tail of `eventually_fdc02_M1_C14Z_EFC` (FDC02's limit
-argument; it discharges the compactness `hcpt` as in `eventually_fdc02_edgeRow_C14Z_EFE`) and the
-tail of `eventually_edp06_rim_mem_X₁_C14Z_EFC` (EDP06's first clause `∂X₂ ⊆ X₁`, which discharges
-the `hX₁` of the corner part via `mem_circleDomain_of_EFE`), for EVERY chain with (JA), stage
-bases `A` and every `K₃, D₃` with ZSP04's five properties: `hcpt` holds, and the three clauses of
-`edp06_row_EFE` (saturation of `M₂ ∩ X₁` by whole circle fibres, rim point over every point of
-`B₂`, corner data at every endpoint of `C₂` and rim point over it) hold, the corner part with the
-membership `q₀ ∈ circleDomain` PRODUCED (an `∃`). Numerics: those of the two tails plus the GAF07
-pair `β₂ ≤ 10⁻⁷`, `γ + β₂ < 1/10`, `0 ≤ γ ≤ 3/4`, `3 βc ≤ β₂` (register layer).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -42,7 +27,6 @@ attribute [local instance] LocalChartPackets.instMetricN LocalChartPackets.instC
 open DifferentialGeometry.Topology.Handle in
 attribute [local instance] closedCellChartedSpaceSucc closedCellIsManifold
 
-/-- **EDP06's whole row on the final closed family, eventual form** (see the module docstring). -/
 theorem eventually_edp06_row_C14Z_FCW {Δ β₂ Λ₀ : ℝ} (hΔ : 100 ≤ Δ)
     (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1 / 1000000) (hΛ₀ : 0 < Λ₀) :
     ∃ Lc η₀ : ℝ, 0 < Lc ∧ 0 < η₀ ∧ ∃ w₀ : ℝ, 0 < w₀ ∧

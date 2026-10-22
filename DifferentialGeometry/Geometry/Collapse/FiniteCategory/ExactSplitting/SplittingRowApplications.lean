@@ -1,15 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.SplittingRow
 import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.SplittingFrameExamples
 
-/-!
-# Consumers of the LFR11 row
-
-* `exactSplitting_curvature_and_product`: the (Ψ)-metric and (sec) clauses read off the row
-  for a nonnegatively curved exact splitting;
-* `realFrame_exactSplitting_regularity`: the whole row for the actual real-line splitting
-  `ℝ ≃ᵢ ℓ²(ℝ × PUnit)` of the tier-T3 examples, with no geometric input.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -35,8 +26,6 @@ local notation "P" => Fin (Module.finrank ℝ E - Module.finrank ℝ F) → ℝ
 local notation "IZ" => 𝓘(ℝ, P)
 local notation "IP" => ModelWithCorners.prod (𝓘(ℝ, F)) IZ
 
-/-- A nonnegatively curved exact splitting: the actual product diffeomorphism pulls `g` back to
-`du² + h`, and `h` is nonnegatively curved. -/
 theorem exactSplitting_curvature_and_product
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -69,8 +58,6 @@ private theorem realFrame_enorm_row_F7LFR11b : ∀ (x : ℝ) (w : TangentSpace �
   change ‖(w : ℝ)‖ₑ = ENNReal.ofReal (Real.sqrt (inner ℝ (w : ℝ) w))
   rw [← norm_eq_sqrt_real_inner, ← ofReal_norm]
 
-/-- The LFR11 row for the actual real-line splitting `ℝ ≃ᵢ ℓ²(ℝ × PUnit)`: its zero factor is
-complete, and the product map is a `C⁴` diffeomorphism with the stated value. -/
 theorem realFrame_exactSplitting_regularity :
     letI := splittingFactorChartedSpace (r := 2) realFrameMetric le_rfl
       realFrame_enorm_row_F7LFR11b realFrameSplitting.{0}

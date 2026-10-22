@@ -3,32 +3,19 @@ import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.TensorConverge
 import DifferentialGeometry.Geometry.Metric.Convergence.Time.Lipschitz
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.GoodPointDerivatives
 
-/-!
-# CH12-O36, G3b-3: the event-terminal clause of `isRmBoundedBy`
-
-* `terminal_rmNormSq_le_O36`: a bound on `|Rm|²` at a terminal-regular point along the incoming
-  flow on a final time interval `(d, s)` passes to the terminal limit metric
-  (`TerminalMetricConverges` on the compact set `{x}`, `C²` closeness, and continuity of
-  `|Rm|²` under `C²` convergence).
-* `isRmBoundedBy_of_stage_O36`: the event clause of `isRmBoundedBy` follows from its stage
-  clause, since the crossing point at event `i` is the trace point on stage `i.castSucc`, which
-  is the active stage on `(max a (time i.castSucc), time i.succ)`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter Manifold
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-  DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+  DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff Topology
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- A final-time bound on `|Rm|²` along the incoming flow passes to the terminal metric. -/
 theorem terminal_rmNormSq_le_O36 {P : OrientedThreeStage.{u}} {a s : ℝ}
     (G : P.IncomingSlab a s) (L : G.TerminalLimitMetric) (x : G.terminalRegularOpen)
     {B d : ℝ} (hd : d < s)
@@ -79,7 +66,6 @@ theorem terminal_rmNormSq_le_O36 {P : OrientedThreeStage.{u}} {a s : ℝ}
   rw [Perelman.CanonicalNeighborhood.rmNormSq_restrictOpen]
   exact hb _ (hτ k)
 
-/-- The event-terminal clause of `isRmBoundedBy` follows from its stage clause. -/
 theorem isRmBoundedBy_of_stage_O36 (H : ObservedHistory.{u}) {a t : Icc (0 : ℝ) H.horizon}
     {hat : a ≤ t} {p : (H.stageAt t).Carrier}
     (A : BackwardPointTrace H (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat) p)
@@ -93,7 +79,6 @@ theorem isRmBoundedBy_of_stage_O36 (H : ObservedHistory.{u}) {a t : Icc (0 : ℝ
     A.isRmBoundedBy (hat := hat) K := by
   refine ⟨hstage, ?_⟩
   intro i hf hl
-  -- the stage bound, transported along `activeStage s = j`
   have key : ∀ (s : Icc (0 : ℝ) H.horizon) (has : a ≤ s) (hst : s ≤ t)
       (j : Fin (H.eventCount + 1)) (hj : H.activeStage s = j)
       (hf' : H.activeStage a ≤ j) (hl' : j ≤ H.activeStage t),
@@ -129,4 +114,4 @@ theorem isRmBoundedBy_of_stage_O36 (H : ObservedHistory.{u}) {a t : Icc (0 : ℝ
   have h := key vv hav hvt i.castSucc hact hf (i.castSucc_lt_succ.le.trans hl)
   simpa [ObservedHistory.stageMetric] using h
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

@@ -4,7 +4,7 @@ import DifferentialGeometry.Geometry.Metric.Scaling.RescaleComposition
 set_option autoImplicit false
 open Set Metric
 open DifferentialGeometry.Geometry.Comparison.Toponogov
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 universe u v w w'
 
@@ -81,4 +81,4 @@ theorem exists_strong_edge_density_parameters
     refine ⟨a, ?_, hdist hd⟩
     rwa [heq a] at hed
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

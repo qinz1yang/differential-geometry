@@ -149,5 +149,4 @@ theorem connectingCylinderOpen_restrict (q : S2 × unitInterval) :
       constructor <;> linarith [q.2.property.1, q.2.property.2]⟩ =
       connectingCylinder c d a q := rfl
 
-
 end DifferentialGeometry.Topology.ConnectedSumQuotient

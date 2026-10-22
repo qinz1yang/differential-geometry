@@ -1,8 +1,6 @@
 import DifferentialGeometry.Geometry.Metric.UniformFiberInjectivity
 import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.LocalInverse
 
-
-
 noncomputable section
 
 open Bundle Manifold Set DifferentialGeometry
@@ -23,8 +21,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 variable [RiemannianBundle (TangentSpace I : M → Type _)]
   [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (TangentSpace I : M → Type _)]
-
-
 
 theorem exists_uniform_diagExp_injective (g : SmoothRiemannianMetric I M)
     (hg : IsMetricNorm (I := I) (M := M) g) :

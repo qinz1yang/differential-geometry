@@ -1,14 +1,6 @@
 import DifferentialGeometry.Topology.VectorBundle.DiscRadiusDiffeomorph
 import DifferentialGeometry.Topology.VectorBundle.ClosedDiscCompact
 
-/-!
-# Closed disc cores under the retained smooth ambient map
-
-The ambient core is the literal full inverse image of the bundle norm bound under the supplied
-smooth diffeomorphism. Its boundary charts, smooth ambient inclusion and unit-disc map all use
-that same map. Compactness and properness follow from the actual compact-base bundle.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -163,7 +155,6 @@ theorem isProperMap_discCoreRadius [CompactSpace B] :
     IsProperMap (fun x : N => ‖(e.symm x).2‖) := by
   let := smoothBundle_continuousMetric (IB := IB) (F := F) (V := V) inferInstance
   exact isProperMap_transportedFiberRadius e.toHomeomorph
-
 
 omit [FiniteDimensional ℝ EB] [FiniteDimensional ℝ F] [IB.Boundaryless]
   [IsManifold IB ∞ B] [ContMDiffVectorBundle ∞ F V IB] in

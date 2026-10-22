@@ -364,7 +364,6 @@ theorem geodesicSpray_zero {n : ℕ∞ω}
   · change -(_ : E →L[ℝ] E →L[ℝ] E) (0 : E) (0 : E) = 0
     rw [map_zero, neg_zero]
 
-
 end Bundle.ContMDiffRiemannianMetric
 
 end IntrinsicSpray

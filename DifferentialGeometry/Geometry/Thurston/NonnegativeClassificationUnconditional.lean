@@ -1,36 +1,19 @@
 import DifferentialGeometry.Geometry.Thurston.NonnegativeClassificationProof
 import DifferentialGeometry.Geometry.Thurston.EquivariantRoundMetricA5Closure
 
-/-!
-# The closed nonnegative classification without the surface admission
-
-Chapter 7, packet P8, with the ledger row U1 closed. `NonnegativeClassificationProof.lean`
-assembles the classification of closed nonnegatively curved `3`-manifolds from the Ricci flow
-results of the tree, calling the local lemma `exists_isometryInvariant_roundMetric`, which stays
-`sorry` there. Here the same assembly calls `exists_isometryInvariant_roundMetric_proved`
-(`EquivariantRoundMetricA5Closure.lean`), which has the identical statement:
-`exists_sphericalProductStructure_of_parallelLine_unconditional`,
-`exists_geometricStructure_of_sectional_nonneg_unconditional`,
-`exists_geometricStructure_of_boundaryless_unconditional`,
-`closed_nonnegative_sectional_classification_unconditional`,
-`closedNonnegativeClassification_unconditional` (the named input
-`ClosedNonnegativeClassification`) and `geometrizes_of_sectional_nonneg_unconditional` are the
-proofs of that file with only this call changed, and use the standard axioms only.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Riemannian.Topology
 open DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
-open GC.Geometry.SphericalProduct
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.Geometry.SphericalProduct
 open scoped Manifold ContDiff
 
-namespace GC.Geometry
+namespace DifferentialGeometry.Geometry
 
 universe u
 
@@ -70,12 +53,12 @@ theorem exists_sphericalProductStructure_of_parallelLine_unconditional
   let : ConnectedSpace N := hconn
   let : SimplyConnectedSpace N := hsc
   let gL := liftedMetric (I := J) g
-  let P₀ := h.prod (euclideanMetric (E := ℝ))
+  let P₀ := h.prod (DifferentialGeometry.euclideanMetric (E := ℝ))
   have hprod : Diffeomorph.pullbackMetricCross gL F = P₀ := by
     apply SmoothRiemannianMetric.ext_inner
     intro z u v
     rw [Diffeomorph.pullbackMetricCross_inner, SmoothRiemannianMetric.prod_inner]
-    have hflat : (euclideanMetric (E := ℝ)).inner z.2 u.2 v.2 = u.2 * v.2 := by
+    have hflat : (DifferentialGeometry.euclideanMetric (E := ℝ)).inner z.2 u.2 v.2 = u.2 * v.2 := by
       change inner ℝ u.2 v.2 = _
       rw [RCLike.inner_apply]
       simp only [conj_trivial]
@@ -97,7 +80,7 @@ theorem exists_sphericalProductStructure_of_parallelLine_unconditional
     have hprod' : metricScalarAt P₀ (y, (0 : ℝ)) =
         metricScalarAt h y := by
       rw [metricScalarAt_productMetric,
-        metricScalarAt_eq_zero_of_finrank_le_one (euclideanMetric (E := ℝ)) (by simp), add_zero]
+        metricScalarAt_eq_zero_of_finrank_le_one (DifferentialGeometry.euclideanMetric (E := ℝ)) (by simp), add_zero]
     have hpull := DifferentialGeometry.CheegerGromovCompactness.metricScalar_cross
       (I := (𝓘(ℝ, MM2)).prod 𝓘(ℝ, ℝ)) (J := J) (g := gL) (Phi := F) (x := (y, 0))
     have hs := congrArg
@@ -136,7 +119,7 @@ theorem exists_sphericalProductStructure_of_parallelLine_unconditional
     exact hx
   have hround : Diffeomorph.pullbackMetricCross h₁ Φ'.symm = roundMetric (E := E3) (n := 2) :=
     Diffeomorph.pullbackMetricCross_symm_eq_iff.mp hΦ'
-  let P := h₁.prod (euclideanMetric (E := ℝ))
+  let P := h₁.prod (DifferentialGeometry.euclideanMetric (E := ℝ))
   let gU : SmoothRiemannianMetric J (UniversalCover M) := Diffeomorph.pullbackMetricCross P F.symm
   have hgUF : Diffeomorph.pullbackMetricCross gU F = P := by
     exact (Diffeomorph.pullbackMetricCross_symm_eq_iff.mp rfl :
@@ -291,8 +274,6 @@ theorem exists_geometricStructure_of_sectional_nonneg_unconditional
             rwa [hv])
     exact ⟨G, Or.inl hG⟩
 
-
-
 theorem exists_geometricStructure_of_boundaryless_unconditional {H : Type*} [TopologicalSpace H]
     {I : ModelWithCorners ℝ E3 H} {X : Type u} [TopologicalSpace X] [ChartedSpace H X]
     [IsManifold I ∞ X] [BoundarylessManifold I X] [T2Space X] [CompactSpace X]
@@ -316,29 +297,29 @@ theorem exists_geometricStructure_of_boundaryless_unconditional {H : Type*} [Top
     fun h => ?_⟩, hG'⟩
   rcases hG' with h' | h' | h' <;> rw [h'] at h <;> cases h
 
-open GC.Endpoint in
+open DifferentialGeometry.Topology.ThreeManifold in
 theorem closed_nonnegative_sectional_classification_unconditional
     (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
     (g : SmoothRiemannianMetric W.model W.Carrier)
     (hboundary : W.model.boundary W.Carrier = ∅)
     (hsec : DifferentialGeometry.Geometry.Riemannian.SectionalBoundedBelow g 0) :
-    ∃ G : GC.Geometry.GeometricStructure W.model W.Carrier,
+    ∃ G : DifferentialGeometry.Geometry.GeometricStructure W.model W.Carrier,
       G.model = .spherical ∨ G.model = .sphericalProduct ∨ G.model = .euclidean := by
   have := ModelWithCorners.Boundaryless.of_boundary_eq_empty hboundary
   exact exists_geometricStructure_of_boundaryless_unconditional g hsec
 
 theorem closedNonnegativeClassification_unconditional :
-    GC.Endpoint.ClosedNonnegativeClassification.{u} :=
+    DifferentialGeometry.Topology.ThreeManifold.ClosedNonnegativeClassification.{u} :=
   fun W _ g hboundary hsec =>
     closed_nonnegative_sectional_classification_unconditional W g hboundary hsec
 
 theorem geometrizes_of_sectional_nonneg_unconditional
     (P : DifferentialGeometry.Topology.ConnectedClosedOrientedManifold.{u} 3)
     (g : SmoothRiemannianMetric (𝓡 3) P.Carrier) (hsec : Riemannian.SectionalBoundedBelow g 0) :
-    GC.Endpoint.Geometrizes P :=
-  GC.Endpoint.geometrizes_of_nonnegative_of_classification
-    closedNonnegativeClassification_unconditional GC.Endpoint.flatStructurePrime
+    DifferentialGeometry.Topology.ThreeManifold.Geometrizes P :=
+  DifferentialGeometry.Topology.ThreeManifold.geometrizes_of_nonnegative_of_classification
+    closedNonnegativeClassification_unconditional DifferentialGeometry.Topology.ThreeManifold.flatStructurePrime
     (sphericalProductStandardConnectedSum_of_universalCover_only sphericalProductUniversalCover)
     P g hsec
 
-end GC.Geometry
+end DifferentialGeometry.Geometry

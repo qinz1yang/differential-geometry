@@ -2,26 +2,13 @@ import DifferentialGeometry.Geometry.Fibration.ActualStageChainFc37RowFinalFCW
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdp05RowApplicationsEFE
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainZeroExclusionM1Applications
 
-/-!
-# Consumer of the FC37 final row (G10): the final closed family, eventual form
-
-Lane S-FC-WRAP3, group G10. `eventually_fc37_row_final_C14Z_FCW`: on the final closed family
-`LocalChartPacketsC14Z`, with the tail of `eventually_fdc02_M1_C14Z_EFC` (FDC02's limit argument,
-the argument of `eventually_edp05_row_C14Z_EFE`), for EVERY chain with (JA), stage bases `A` and
-ZSP04's `K₃, D₃`: FDC02's compactness `hcpt` of `M^edge` holds and
-`Gaf02ChainEJA.fc37_row_final_FCW` (EDP02 / EDP04 row, E1, finite components, the whole EDP05 row,
-the whole FDC02 row, rank two and corner independence) holds with that `hcpt`. The numerics are
-the register's. READING (review 77, R13 / D77-3): the EDP02 clause is the full-norm theorem; no
-claim is made for the axis-coordinate reading.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -40,8 +27,6 @@ attribute [local instance] LocalChartPackets.instMetricN LocalChartPackets.instC
 open DifferentialGeometry.Topology.Handle in
 attribute [local instance] closedCellChartedSpaceSucc closedCellIsManifold
 
-/-- **FC37, the final row on the final closed family, eventual form** (see the module docstring;
-full-norm reading of EDP02, no axis-coordinate claim). -/
 theorem eventually_fc37_row_final_C14Z_FCW {Δ β₂ Λ₀ : ℝ} (hΔ : 100 ≤ Δ)
     (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1 / 1000000) (hΛ₀ : 0 < Λ₀) :
     ∃ Lc η₀ : ℝ, 0 < Lc ∧ 0 < η₀ ∧ ∃ w₀ : ℝ, 0 < w₀ ∧

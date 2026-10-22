@@ -1,44 +1,15 @@
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainFdcFactsHeadFCW
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainGate4OCL
 
-/-!
-# The same-source sequence head of the closed rows producer (review 78 Q12, D78-12)
-
-Lane S-FC-WRAP5 (suffix `_FCW`), group G15. Two layers, as prescribed by D78-12:
-
-* the LOCAL layer `hrowsAt`: at ONE cut choice `D_R = S.goodCut_OCL B N.strategy_below N.eps_lt`,
-  `ClosedFdcFacts74 D_R → ∃ Rw : FC39RowsV2 W ∅, ClosedRowsLinkAtU74 S B D_R Rw`, for every source
-  `S` with its numerics record `N` and every bases object `B`. FC39 gate 1A at `D_R`
-  (`closed_rows_gate4_OCL`, O-CL1) gives it from the residual inputs (b) slim exit `X`, (f)
-  saturation `hsat`, (g) faces, (h) rims, (i) corner descent and rank data, which enter as the
-  explicit hypothesis `hres` of `closed_rows_sequence_head_FCW` (the data are produced once the
-  producers arrive: then `hres` is replaced by a proof and the head is unconditional).
-  `closed_rowsAt_of_residuals_FCW` is that step at one source.
-* the SAME-SOURCE sequence head (`closed_rows_sequence_head_of_rowsAt_FCW`): ONE strategy `T`
-  refining the complete one with validity, `T.Nb = maxNb`, `T.cw = maxCw`, a nonempty register
-  (`register_yields_fdcFacts_head_FCW`); at every register `R`: `ε_r ∈ (0, 1/4)`, `δ`, `Λ_z` and
-  `n ≥ R.later.tail` (the actual `n_good`, before any member); on every member `m ≥ n` the model
-  with its identification, nonempty `M.X`, and at EVERY base point `x₀` a source `S` with
-  `S.chain.x₀ = x₀`, numerics `N`, a bases object `B`, the FDC facts at `D_R` AND rows linked at
-  `D_R`. Quantifier order: strategy ≺
-  register ≺ parameters and common tail ≺ member ≺ base point; `n` does not depend on `x₀`; `Rw`
-  may depend on `x₀`.
-
-Universes: the local layer and the head are stated at `CompactCarrier.{u}`; the gate
-`closed_rows_gate4_OCL` is at `CompactCarrier.{0}`, so `closed_rows_sequence_head_FCW` (residual
-inputs as hypotheses) is at universe 0 and `closed_rows_sequence_head_of_rowsAt_FCW` is
-universe polymorphic.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry GC.Endpoint GC.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Analysis
-open GC.GraphManifold GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -47,8 +18,6 @@ universe u
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-/-- **The local layer at one source, universe 0**: the residual inputs of the gate at `D_R` give
-rows linked at `D_R` (`closed_rows_gate4_OCL`; the strong certificate is not needed here). -/
 theorem closed_rowsAt_of_residuals_FCW {K : ℕ} {T : ClosedThresholdsV4 (earlyDataSharedV4 K)}
     {R : ClosedRegisterV4 (earlyDataSharedV4 K) T} {W : CompactCarrier.{0}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
@@ -79,8 +48,6 @@ theorem closed_rowsAt_of_residuals_FCW {K : ℕ} {T : ClosedThresholdsV4 (earlyD
     Htail X hsat faces rims hdesc hrank
   exact ⟨Rw, L⟩
 
-/-- **The same-source sequence head** (review 78 Q12 / D78-12) from the local layer `hrowsAt`
-(module header). -/
 theorem closed_rows_sequence_head_of_rowsAt_FCW (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ x, 0 < x → 0 < A x) (Wseq : ℕ → CompactCarrier.{u})
     (gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier)
@@ -118,10 +85,6 @@ theorem closed_rows_sequence_head_of_rowsAt_FCW (K : ℕ) (hK : 10 ≤ K) (A : �
   exact ⟨S, hx, N, S.bases74, (hH S.bases74).facts _,
     hrowsAt T R (Wseq m) (gseq m) M δ εr Λz S N S.bases74 ((hH S.bases74).facts _)⟩
 
-/-- **The same-source sequence head with the gate's residual inputs as the explicit hypothesis
-`hres`** (universe 0): at every source `S` with numerics `N`, bases `B` and the FDC facts at `D_R`,
-the slim exit, the saturation, the faces, the rims and the corner descent / rank data of FC39 gate
-1A exist (the producers are not yet delivered; once they are, `hres` is replaced by a proof). -/
 theorem closed_rows_sequence_head_FCW (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ x, 0 < x → 0 < A x) (Wseq : ℕ → CompactCarrier.{0})
     (gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier)

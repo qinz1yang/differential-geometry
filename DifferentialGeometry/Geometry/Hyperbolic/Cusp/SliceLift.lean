@@ -8,7 +8,7 @@ import DifferentialGeometry.Geometry.Hyperbolic.Cusp.PositiveMetric
 set_option autoImplicit false
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff
 
@@ -37,7 +37,7 @@ theorem positiveModel_positiveSlice (r₀ r : ℝ) (hr : 0 < r) (z : V₂) :
 variable {H : FiniteVolumeHyperbolicModel}
 
 theorem positiveMap_positiveSlice (Tr : HyperbolicTruncation H) (i : Fin Tr.count)
-    (q : V₂ → Torus) (r : ℝ) (hr : 0 < r) (z : V₂) :
+    (q : V₂ → Topology.Torus) (r : ℝ) (hr : 0 < r) (z : V₂) :
     positiveMap Tr i q (positiveSlice r hr z) =
       Tr.cuspMap i (q z, halfSpaceOneLift r) := by
   have hz : horizontal (![r, z 0, z 1] : V₃) = z := by
@@ -47,7 +47,7 @@ theorem positiveMap_positiveSlice (Tr : HyperbolicTruncation H) (i : Fin Tr.coun
   rw [hz]
 
 theorem modelSlice_cover_square (Tr : HyperbolicTruncation H) (i : Fin Tr.count)
-    (q : V₂ → Torus) (r₀ r : ℝ) (hr : 0 < r) (P : Hyperboloid E₃ → H.Carrier)
+    (q : V₂ → Topology.Torus) (r₀ r : ℝ) (hr : 0 < r) (P : Hyperboloid E₃ → H.Carrier)
     (hcomm : positiveMap Tr i q = P ∘ positiveModel r₀) (z : V₂) :
     P (modelSlice r₀ r z) = Tr.cuspMap i (q z, halfSpaceOneLift r) := by
   have h := congrFun hcomm (positiveSlice r hr z)

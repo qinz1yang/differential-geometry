@@ -1,13 +1,6 @@
 import DifferentialGeometry.Analysis.Elliptic.Euclidean.RayleighMinimizer_EG
 import DifferentialGeometry.Analysis.Elliptic.Euclidean.LaplaceCoefficient
 
-/-!
-# Weak Euler–Lagrange equation of the Rayleigh minimizer (S-W-EIG, G2)
-
-A minimizer `u ∈ H¹₀(Ω)` of `(∫|∇v|² + W v²)/∫ρ v²` (normalized by `∫ρu² = 1`, value `μ`) satisfies
-`∫⟨∇u,∇φ⟩ = ∫ (μρ − W) u φ` for every `φ ∈ H¹₀(Ω)`.
--/
-
 set_option autoImplicit false
 
 noncomputable section

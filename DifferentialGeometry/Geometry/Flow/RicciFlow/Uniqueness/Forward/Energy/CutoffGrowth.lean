@@ -6,7 +6,7 @@ import DifferentialGeometry.Geometry.Metric.TensorInner.Estimates.CovariantSlotN
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle _root_.Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Analysis DifferentialGeometry.Analysis.ODE
@@ -160,4 +160,4 @@ theorem forward_unique_of_cutoff_energy_growth
   · change (∫ x, forwardUniqueDensity (I := I) g₁ g₂ c x ∂riemannianMeasureFamily g₁ c) = 0
     simp only [hzero, Pi.zero_apply, integral_zero]
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

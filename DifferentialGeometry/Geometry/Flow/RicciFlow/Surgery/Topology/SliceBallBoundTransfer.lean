@@ -8,7 +8,7 @@ noncomputable section
 open Set
 open scoped Manifold
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 
 universe u
 
@@ -136,4 +136,4 @@ theorem exists_earlier_slice_scalar_ball_transfer {t₀ t q ρ Cq Λ A θ S : �
     have hzd := abs_le.mp (hdiff z)
     nlinarith only [hzσ, hzd.1, hRσu, hQ, hR.le]
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab

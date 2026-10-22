@@ -113,7 +113,6 @@ theorem riemannianEDistOf_restrictOpen_le_of_lipschitz
   rw [he, ← hδa, ← hδb]
   exact hupper.trans hvar
 
-
 end DifferentialGeometry.Geometry
 
 namespace DifferentialGeometry.Geometry

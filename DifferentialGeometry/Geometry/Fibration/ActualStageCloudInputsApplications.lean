@@ -1,22 +1,12 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageCloudInputs
 
-/-!
-# CFS31's marker inputs at one actual stage (consumer)
-
-* `gafStage_marker_inputs_GAF5`: at every stage `st` of the actual `𝓔⁰` on `LocalChartPackets`
-  (`1 ≤ Δ`, `0 ≤ Λ`, `10⁶ΔΛ < 10⁻⁵`) and for every selection of preimages over `S̃_st`: CFS31's
-  `hretained` (`blockMarker_retained_GAF4`), `hsupport` (`gafStage_support_GAF4`), `hfullS`
-  (`gafStage_fullS_GAF5`) and `hselect` (`gafStage_select_GAF5`) with `v_a = (·)_{tag a}.snd`,
-  `R_a = ρ(c_a)`, `Q = gafStageQ st`, `S = gafCloud st`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -33,27 +23,21 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
 
-/-- The model metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricN_GAF5j
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPackets`, as a named local instance. -/
 local instance instChartedN_GAF5j
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricC_GAF5j
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- **CFS31's marker inputs at one actual stage**: `hretained`, `hsupport`, `hfullS`, `hselect`
-for `Q = gafStageQ st`, `S = gafCloud st`, `v_a = (·)_{tag a}.snd`, `R_a = ρ(c_a)`, `F = 𝓔⁰` and
-any selection of preimages over `S̃_st`. -/
 theorem gafStage_marker_inputs_GAF5
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (st : Fin 3)

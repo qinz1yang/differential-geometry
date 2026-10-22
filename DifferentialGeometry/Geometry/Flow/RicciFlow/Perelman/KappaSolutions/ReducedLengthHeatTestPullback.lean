@@ -3,11 +3,12 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Redu
 import DifferentialGeometry.Geometry.Operator.Laplacian.Pullback
 import DifferentialGeometry.Geometry.Operator.Scaling
 import DifferentialGeometry.Geometry.Connection.LeviCivita.Scaling
+
 set_option autoImplicit false
 noncomputable section
 open Filter
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.CheegerGromovCompactness CanonicalNeighborhood
@@ -124,4 +125,4 @@ theorem ancient_redLength_conjugate_heat_lower_test_pullback
       (Module.finrank ℝ E' : ℝ) / (2 * theta) := by ring
   nlinarith
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

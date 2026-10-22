@@ -7,7 +7,7 @@ noncomputable section
 
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -94,17 +94,17 @@ theorem exists_ne_zero_not_generator :
     have h1 : (k * 2) • g = (1 : ℤ) • g := by rw [← smul_smul, hk1, one_smul]
     have hk' : k * 2 = 1 := hg.1 h1
     omega
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open Lean in
 run_cmd do
   let allowed : List Name := [``propext, ``Classical.choice, ``Quot.sound]
-  for n in [``DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.EuclideanStandardSimplexDegreeOne,
-      ``DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.localOrientationClass_generator_of_degreeOne,
-      ``DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.localOrientationClass_generator_iff_simplexLocalClass,
-      ``DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.euclideanStandardSimplexClass_generator_iff_degreeOne,
-      ``DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.exists_generator_with_functional_eq_one,
-      ``DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.exists_ne_zero_not_generator] do
+  for n in [``DifferentialGeometry.RicciFlow.Surgery.Topology.EuclideanStandardSimplexDegreeOne,
+      ``DifferentialGeometry.RicciFlow.Surgery.Topology.localOrientationClass_generator_of_degreeOne,
+      ``DifferentialGeometry.RicciFlow.Surgery.Topology.localOrientationClass_generator_iff_simplexLocalClass,
+      ``DifferentialGeometry.RicciFlow.Surgery.Topology.euclideanStandardSimplexClass_generator_iff_degreeOne,
+      ``DifferentialGeometry.RicciFlow.Surgery.Topology.exists_generator_with_functional_eq_one,
+      ``DifferentialGeometry.RicciFlow.Surgery.Topology.exists_ne_zero_not_generator] do
     let axs ← Lean.collectAxioms n
     unless axs.all (fun a => allowed.contains a) do
       throwError "unexpected axioms for {n}: {axs}"

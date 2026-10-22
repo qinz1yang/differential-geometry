@@ -6,21 +6,19 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
+  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
   DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Riemannian
   DifferentialGeometry.Geometry.Riemannian.VolumeComparison DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
 
-/- This is the negation of the exact target, used only for contradiction
-reductions. It is never presented as a supplier of the geometric result. -/
 variable (hfail : ¬ (∃ ε C₁ K τ₁ τ₂ b T : ℝ, 0 < ε ∧ 1 ≤ C₁ ∧ 0 < K ∧ 0 < τ₁ ∧ 0 < τ₂ ∧ 0 < b ∧ 0 < T ∧
       ∀ s : RegularSlice F.observation, T ≤ s.time →
       ∀ (x0 : (s.history.stageAt (sliceTop_S8 s)).Carrier) (r0 : ℝ), 0 < r0 →
@@ -51,9 +49,6 @@ variable (hfail : ¬ (∃ ε C₁ K τ₁ τ₂ b T : ℝ, 0 < ε ∧ 1 ≤ C₁
 
 include hfail
 
-/-- Negating the frozen existential statement produces a bad ball for
-every positive normalized scale and every late-time threshold, in this
-same fixed flow. -/
 theorem bad_slice_of_not_hG2c_CX12 (ε C₁ K τ₁ τ₂ b T : ℝ)
     (hε : 0 < ε) (hC₁ : 1 ≤ C₁) (hK : 0 < K) (hτ₁ : 0 < τ₁) (hτ₂ : 0 < τ₂)
     (hb : 0 < b) (hT : 0 < T) :
@@ -87,9 +82,6 @@ theorem bad_slice_of_not_hG2c_CX12 (ε C₁ K τ₁ τ₂ b T : ℝ)
   push Not at hfail ⊢
   exact hfail ε C₁ K τ₁ τ₂ b T hε hC₁ hK hτ₁ hτ₂ hb hT
 
-/-- The frozen Sublemma 86.3 removes the small-neck case from every
-counterexample. The resulting balls occur at times at least n+1 and have
-r0/sqrt(t) at most 1/(n+1), all in one fixed flow. -/
 theorem bad_neck_scale_sequence_CX12
     (hsub86 : ∃ ε C₁ K τ₁ τ₂ T : ℝ, 0 < ε ∧ 1 ≤ C₁ ∧ 0 < K ∧ 0 < τ₁ ∧ 0 < τ₂ ∧ 0 < T ∧
       ∀ s : RegularSlice F.observation, T ≤ s.time →
@@ -160,4 +152,4 @@ theorem bad_neck_scale_sequence_CX12
   intro hneck
   exact hbad (hsub s ((le_max_left _ _).trans hs) x0 r0 hr hneck hrec hsec hvol)
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

@@ -1,12 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardDiscardedModels
 import DifferentialGeometry.Compat.Ch567.Topology.ThreeManifold.PoincareStandard
 
-/-!
-# PORT567 compatibility names: projective-space connected sums
-
-Later-layout name of `isPoincareStandard_connectedSum_projectiveThreeSpaceLift`.
--/
-
 set_option autoImplicit false
 
 noncomputable section

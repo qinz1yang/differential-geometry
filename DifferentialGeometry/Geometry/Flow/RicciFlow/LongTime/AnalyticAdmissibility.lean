@@ -6,21 +6,21 @@ set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Curvature.DimensionThree
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Geometry.Collapse Set
 open scoped Manifold ContDiff ENNReal
-namespace GC.LongTime
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 def hasCommonNeckAccuracy {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (δ : ℝ → ℝ) : Prop :=
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (δ : ℝ → ℝ) : Prop :=
   ∀ n : ℕ, ∃ p : CutoffParameters, p.delta = δ ∧
     ∀ i : Fin (F.tower.history n).eventCount,
       Nonempty (GeometricCutoffRecord (F.tower.history n).toHistory i p)
 
 theorem hasCommonNeckAccuracy.bounds {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ} (h : hasCommonNeckAccuracy F δ)
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (h : hasCommonNeckAccuracy F δ)
     (t : ℝ) (ht : 0 ≤ t) : 0 < δ t ∧ δ t < 1 := by
   obtain ⟨p, hp, _⟩ := h 0
   rw [← hp]
@@ -36,7 +36,7 @@ def hasSmallParabolicCurvature (H : ObservedHistory.{u})
           trace.isRmControlled (hat := hat) (Real.sqrt 3 * r)
 
 structure AnalyticSurgeryProfile {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (δ : ℝ → ℝ) where
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (δ : ℝ → ℝ) where
   parameters : CutoffParameters
   accuracy_eq : parameters.delta = δ
   records : ∀ n (i : Fin (F.tower.history n).eventCount),
@@ -88,17 +88,17 @@ structure AnalyticSurgeryProfile {P : OrientedThreeStage.{u}} {g : P.Metric}
       ∀ h, (records n i).nominalRadius h ≤ ε * parameters.neckRadius t
 
 def hasAnalyticAdmissibility {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (δ : ℝ → ℝ) : Prop :=
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (δ : ℝ → ℝ) : Prop :=
   Nonempty (AnalyticSurgeryProfile F δ)
 
 theorem AnalyticSurgeryProfile.commonNeckAccuracy {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ} (p : AnalyticSurgeryProfile F δ) :
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (p : AnalyticSurgeryProfile F δ) :
     hasCommonNeckAccuracy F δ :=
   fun n => ⟨p.parameters, p.accuracy_eq, fun i => ⟨p.records n i⟩⟩
 
 theorem AnalyticSurgeryProfile.largerBallAccuracy_on_late_half_interval
     {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ} (p : AnalyticSurgeryProfile F δ)
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (p : AnalyticSurgeryProfile F δ)
     {A t s : ℝ} (hA : 0 < A) (ht : A ≤ t) (hs : s ∈ Icc (t / 2) t) :
     δ s < p.largerBallAccuracy A s := by
   have htpos : 0 < t := hA.trans_le ht
@@ -112,5 +112,4 @@ theorem AnalyticSurgeryProfile.largerBallAccuracy_on_late_half_interval
     (by linarith : s ≤ 2 * s)
   exact (p.diagonal_smallness s hspos).trans_le (hrad.trans htime)
 
-
-end GC.LongTime
+end DifferentialGeometry.RicciFlow.LongTime

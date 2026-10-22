@@ -3,24 +3,6 @@ import DifferentialGeometry.Geometry.Hyperbolic.IsometryDiffeomorph
 import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.RawRestriction
 import DifferentialGeometry.Topology.Manifold.OpenEmbeddingPartialDiffeomorphHGA
 
-/-!
-# HG06 → ch12 消费形状的 adapter：基础件（S-HG-ADAPT G1 / G3 + 桥接，后缀 `_HGA`）
-
-* **G1** `truncation_count_eq_endCount_HGA`、`truncation_count_le_iff_endCount_le_HGA`：
-  `Tr.count = endCount`（donor `HyperbolicTruncation.endCount_eq_count` 的包装，无新前提）。
-* **ckErr**：`ckErr_HGA` = ch12 `ckErr_O19` 的逐字同体 ℝ-值 def（D4：ℝ-值 helper 允许；不是 Prop）。
-* **G2 桥**：`isMetricApproximationOnBall_of_ckErr_HGA`：ch12 形状的逐点 `ckErr` 估计（最大型范数）
-  ⇒ donor 的 `isMetricApproximationOnBall`（加权 `Σ_{a≤N} (a!)⁻¹ sup |∇^a err|` 范数）。
-  用到 `partialDiffeomorph_of_open_smooth_embedding_HGA`（G2）和 tree 里已有的
-  `metricDerivNorm_eq_raw_on_open`（`metricDerivNorm` = `ckErr` 表达式，无换算常数）。
-  换算常数只剩加权和 `S_N = Σ_{a≤N} 1/a!`（`S_N < e < 3`）。
-* **G3** `riemannian_isometry_of_dist_isometry_HGA`：距离 `IsometryEquiv` ⇒ 光滑保黎曼度量同构
-  （donor `exists_diffeomorph_eq_isometryEquiv_of_constant_negative_curvature` 对
-  `FiniteVolumeHyperbolicModel` 的包装；Myers–Steenrod 在常曲率 `-1/4` 下已在树里）。
-* **sSup → 逐点**：`hg06_pointwise_of_sSup_HGA`：donor 结论 `sSup (dist (e p) (f p)) < η`
-  ⇒ `∀ p ∈ closedBall, riemannianEDistOf H'.metric (e p) (f p) < ofReal η`（经紧性给出 `BddAbove`）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -33,8 +15,6 @@ open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.Geometry.Hyperbolic
 
 universe u v
-
-/-! ## G1：`Tr.count = endCount` -/
 
 theorem truncation_count_eq_endCount_HGA {H : FiniteVolumeHyperbolicModel.{u}}
     (Tr : HyperbolicTruncation H) :
@@ -49,9 +29,6 @@ theorem truncation_count_le_iff_endCount_le_HGA
   rw [Tr.endCount_eq_count, Tr'.endCount_eq_count]
   exact ENat.natCast_le_natCast.symm
 
-/-! ## `ckErr_HGA`：ch12 `ckErr_O19` 的逐字同体 -/
-
-/-- `C^k` pullback error `|∇^k (c • f^*g' - h)|_h` at `p`（与 ch12 `ckErr_O19` 同一表达式；ℝ-值）。 -/
 def ckErr_HGA (H : FiniteVolumeHyperbolicModel.{u}) {N : Type v} [TopologicalSpace N]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N] [IsManifold (𝓡 3) ∞ N]
     (g' : SmoothRiemannianMetric (𝓡 3) N) (c : ℝ) (f : H.Carrier → N) (k : ℕ)
@@ -62,8 +39,6 @@ def ckErr_HGA (H : FiniteVolumeHyperbolicModel.{u}) {N : Type v} [TopologicalSpa
         ((continuousMultilinearCurryFin1 ℝ (TangentSpace (𝓡 3) q) ℝ).symm.toContinuousLinearMap.comp
           (c • localPullInner g' f q - H.metric.inner q)).uncurryLeft) k p)
 
-/-- donor `hyperbolic_stability_of_cusp_count_le` 要的曲率恒等式（`TruncationStability` 里 private
-同名引理的复制）。 -/
 theorem curvature_identity_HGA (H : FiniteVolumeHyperbolicModel.{u})
     (x : H.Carrier) (v w : TangentSpace (𝓡 3) x) :
     Curvature.metricRm04StandardAt H.metric x v w w v =
@@ -72,8 +47,6 @@ theorem curvature_identity_HGA (H : FiniteVolumeHyperbolicModel.{u})
   simpa only [neg_div] using
     Curvature.metricRm04StandardAt_eq_of_sectionalCurvature_eq
       H.metric (-(1 / 4 : ℝ)) x (H.curvature x) v w
-
-/-! ## G2 桥：逐点 `ckErr` ⇒ `isMetricApproximationOnBall` -/
 
 private theorem metricDerivNorm_pullbackMetricOn_eq_ckErr_HGA
     (H : FiniteVolumeHyperbolicModel.{u}) (H' : FiniteVolumeHyperbolicModel.{v})
@@ -108,9 +81,6 @@ private theorem metricDerivNorm_pullbackMetricOn_eq_ckErr_HGA
   exact CheegerGromovCompactness.metricDerivNorm_eq_raw_on_open H.metric
     ⟨Φ.source, Φ.open_source⟩ _ A hA a x
 
-/-- **G2 桥。** ch12 形状的逐点 `ckErr_HGA ≤ c`（`a ≤ N`，半径 `ξ⁻¹` 的闭球上），加上
-`(Σ_{a ≤ N} 1/a!) * c < ξ`，推出 donor 的 `isMetricApproximationOnBall`（半径 `ξ⁻¹`、阶 `N`、
-误差 `ξ`）。`PartialDiffeomorph` 由 G2 给出，`metricCkErrorOn` = 加权和 `Σ (a!)⁻¹ sup`。 -/
 theorem isMetricApproximationOnBall_of_ckErr_HGA
     (H : FiniteVolumeHyperbolicModel.{u}) (H' : FiniteVolumeHyperbolicModel.{v}) (o : H.Carrier)
     {ξ c : ℝ} (hξ : 0 < ξ) (hc0 : 0 ≤ c) (N : ℕ)
@@ -151,7 +121,6 @@ theorem isMetricApproximationOnBall_of_ckErr_HGA
     ← Finset.sum_mul]
   exact (ENNReal.ofReal_lt_ofReal_iff hξ).2 hc
 
-/-- `Σ_{a ≤ N} 1/a! < 3`（`≤ e < 3`）：ch12 的 `ξ/3` 吸收加权和的换算。 -/
 theorem sum_inv_factorial_lt_three_HGA (N : ℕ) :
     ∑ a ∈ Finset.range (N + 1), ((a.factorial : ℝ))⁻¹ < 3 := by
   have h := Real.sum_le_exp_of_nonneg (x := 1) zero_le_one (N + 1)
@@ -161,13 +130,8 @@ theorem sum_inv_factorial_lt_three_HGA (N : ℕ) :
   rw [h1]
   exact h.trans_lt (Real.exp_one_lt_d9.trans (by norm_num))
 
-/-! ## G3：距离 `IsometryEquiv` ⇒ 光滑保黎曼度量同构 -/
-
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-/-- **G3。** `FiniteVolumeHyperbolicModel`（完备、常曲率 `-1/4`）之间由 `H.metric`/`H'.metric`
-诱导距离的 `IsometryEquiv` 是光滑 diffeomorphism，且保黎曼度量 `localPullInner H'.metric e p =
-H.metric.inner p`。 -/
 theorem riemannian_isometry_of_dist_isometry_HGA
     (H : FiniteVolumeHyperbolicModel.{u}) (H' : FiniteVolumeHyperbolicModel.{v}) :
     letI : TopologicalSpace.MetrizableSpace H.Carrier := Manifold.metrizableSpace (𝓡 3) H.Carrier

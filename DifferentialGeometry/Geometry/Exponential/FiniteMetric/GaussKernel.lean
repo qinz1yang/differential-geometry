@@ -1,17 +1,6 @@
 import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Speed
 import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 
-/-!
-# Chart kernel of the Gauss lemma for a finite-regularity metric
-
-Let `Z(s, t) = (y, η)` be a `C²` family of solutions of the metric spray `∂ₜ Z = metricSpray B Z`
-whose speed `B(y)(η, η)` depends on `s` only, through `q(s)`. Then the pairing of the velocity with
-the variation field, `P(t) = B(y)(η, ∂ₛ y)` at `s = 0`, has derivative `q'(0) / 2`
-(`hasDerivAt_gauss_chart`). This is the computation behind the Gauss lemma: symmetry of the mixed
-second derivatives (`ContDiffAt.isSymmSndFDerivAt`) and the Koszul identity
-(`MetricKoszul.metricSpray_snd_apply`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -30,7 +19,6 @@ local instance gaussBilinNormedGroup : NormedAddCommGroup (E →L[ℝ] E →L[�
 local instance gaussBilinNormedSpace : NormedSpace ℝ (E →L[ℝ] E →L[ℝ] ℝ) :=
   ContinuousLinearMap.toNormedSpace
 
-/-- **Gauss chart kernel.** -/
 theorem hasDerivAt_gauss_chart {B : E → E →L[ℝ] E →L[ℝ] ℝ} {Z : ℝ × ℝ → E × E} {t₀ : ℝ}
     {q : ℝ → ℝ} {c : ℝ}
     (hZ : ContDiffAt ℝ 2 Z (0, t₀))
@@ -47,14 +35,12 @@ theorem hasDerivAt_gauss_chart {B : E → E →L[ℝ] E →L[ℝ] ℝ} {Z : ℝ 
   set η₀ := (Z (0, t₀)).2
   set Y₀ := (D1 (0, t₀) (1, 0)).1
   set W₀ := (D1 (0, t₀) (1, 0)).2
-  -- regularity
   have hZev : ∀ᶠ p in 𝓝 ((0 : ℝ), t₀), DifferentiableAt ℝ Z p :=
     (hZ.eventually (by simp)).mono fun p hp => hp.differentiableAt (by simp)
   have hD1d : DifferentiableAt ℝ D1 (0, t₀) :=
     (hZ.fderiv_right (m := 1) (by norm_num)).differentiableAt (by simp)
   have hsymm : ∀ a b, D2 a b = D2 b a :=
     hZ.isSymmSndFDerivAt (by simp [minSmoothness_of_isRCLikeNormedField])
-  -- slices
   have hslice_t : ∀ s : ℝ, HasDerivAt (fun t : ℝ => (s, t)) ((0 : ℝ), (1 : ℝ)) t₀ := fun s =>
     (hasDerivAt_const t₀ s).prodMk (hasDerivAt_id t₀)
   have hslice_s : HasDerivAt (fun s : ℝ => (s, t₀)) ((1 : ℝ), (0 : ℝ)) 0 :=
@@ -63,7 +49,6 @@ theorem hasDerivAt_gauss_chart {B : E → E →L[ℝ] E →L[ℝ] ℝ} {Z : ℝ 
     (hZev.self_of_nhds.hasFDerivAt).comp_hasDerivAt 0 hslice_s
   have hZt : HasDerivAt (fun t : ℝ => Z (0, t)) (metricSpray B (Z (0, t₀))) t₀ :=
     hflow.self_of_nhds
-  -- the time derivative of the variation field
   have hD1t : HasDerivAt (fun t : ℝ => D1 (0, t)) (D2 (0, 1)) t₀ :=
     hD1d.hasFDerivAt.comp_hasDerivAt t₀ (hslice_t 0)
   have hD1s : HasDerivAt (fun s : ℝ => D1 (s, t₀)) (D2 (1, 0)) 0 :=
@@ -94,7 +79,6 @@ theorem hasDerivAt_gauss_chart {B : E → E →L[ℝ] E →L[ℝ] ℝ} {Z : ℝ 
     change HasDerivAt (fun t => (D1 (0, t) (1, 0)).1) (D2 (1, 0) (0, 1)).1 t₀ at h'
     rw [hW] at h'
     exact h'
-  -- the pairing
   have hy : HasDerivAt (fun t : ℝ => (Z (0, t)).1) η₀ t₀ :=
     (ContinuousLinearMap.fst ℝ E E).hasFDerivAt.comp_hasDerivAt t₀ hZt
   have hη : HasDerivAt (fun t : ℝ => (Z (0, t)).2) (metricSpray B (Z (0, t₀))).2 t₀ :=
@@ -102,7 +86,6 @@ theorem hasDerivAt_gauss_chart {B : E → E →L[ℝ] E →L[ℝ] ℝ} {Z : ℝ 
   have hBy : HasDerivAt (fun t : ℝ => B (Z (0, t)).1) (fderiv ℝ B y₀ η₀) t₀ :=
     hB.hasFDerivAt.comp_hasDerivAt t₀ hy
   have hP := (hBy.clm_apply hη).clm_apply hY
-  -- the speed
   have hys : HasDerivAt (fun s : ℝ => (Z (s, t₀)).1) Y₀ 0 :=
     (ContinuousLinearMap.fst ℝ E E).hasFDerivAt.comp_hasDerivAt 0 hZs
   have hηs : HasDerivAt (fun s : ℝ => (Z (s, t₀)).2) W₀ 0 :=
@@ -111,7 +94,6 @@ theorem hasDerivAt_gauss_chart {B : E → E →L[ℝ] E →L[ℝ] ℝ} {Z : ℝ 
     hB.hasFDerivAt.comp_hasDerivAt 0 hys
   have hQ := (hBs.clm_apply hηs).clm_apply hηs
   have hc := (hQ.congr_of_eventuallyEq hspeed.symm).unique hq
-  -- algebra
   have hk := metricSpray_snd_apply B y₀ η₀ Y₀ hco
   convert hP using 1
   simp only [add_apply] at hc ⊢

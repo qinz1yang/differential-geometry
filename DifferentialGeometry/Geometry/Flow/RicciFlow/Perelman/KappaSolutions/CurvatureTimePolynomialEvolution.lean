@@ -2,20 +2,17 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.Coefficient
 import DifferentialGeometry.Analysis.Calculus.TimeJet.PolynomialEvolution
 import DifferentialGeometry.Geometry.Curvature.Metric.LeviCivita
 
-
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Manifold Filter Set
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff _root_.Topology BigOperators
 
-
 abbrev CurvatureTimePolynomialVariable (n : ℕ) :=
   (Fin n × Fin n) ⊕ (ℕ × (Fin 4 → Fin n))
-
 
 def curvatureTimeRicciPolynomial {n : ℕ} (i j : Fin n) :
     MvPolynomial (CurvatureTimePolynomialVariable n) ℝ :=
@@ -23,11 +20,9 @@ def curvatureTimeRicciPolynomial {n : ℕ} (i j : Fin n) :
     MvPolynomial.X (Sum.inl (a, c)) *
       MvPolynomial.X (Sum.inr (0, slots4 a i j c))
 
-
 def curvatureTimeSharpPolynomial {n : ℕ} (i j : Fin n) :
     MvPolynomial (CurvatureTimePolynomialVariable n) ℝ :=
   ∑ k : Fin n, MvPolynomial.X (Sum.inl (j, k)) * curvatureTimeRicciPolynomial i k
-
 
 def curvatureTimeEvolution (n : ℕ) :
     CurvatureTimePolynomialVariable n → MvPolynomial (CurvatureTimePolynomialVariable n) ℝ
@@ -74,7 +69,6 @@ theorem eval_curvatureTimeRicciPolynomial {n : ℕ} {x : M}
     curvatureTimePolynomialValues, hA, ← rm04CompAt_apply, rm04CompAt,
     metricRicci_apply, metricRm04_apply] using hTrace.symm
 
-
 theorem eval_curvatureTimeSharpPolynomial {n : ℕ} {x : M}
     (g : ℝ → SmoothRiemannianMetric I M) (A : ℕ → ℝ → Tensor0SSpace 4 I x)
     (basis : Module.Basis (Fin n) ℝ (TangentSpace I x)) {t : ℝ}
@@ -89,7 +83,6 @@ theorem eval_curvatureTimeSharpPolynomial {n : ℕ} {x : M}
     (basis_repr_eq_sum_inv_inner (I := I) (g t) x basis
       (basisInvMetric (I := I) (g t) x basis) (basisInvMetric_isInverse (I := I) (g t) x basis)
       (ricciSharp (g t) x (basis i)) j)
-
 
 theorem curvatureTimePolynomialValues_hasDerivWithinAt {n : ℕ} {x : M}
     (g : ℝ → SmoothRiemannianMetric I M) (A : ℕ → ℝ → Tensor0SSpace 4 I x)
@@ -129,4 +122,4 @@ theorem curvatureTimePolynomialValues_hasDerivWithinAt {n : ℕ} {x : M}
     simp only [curvatureTimeEvolution, map_sub, map_sum, map_mul, MvPolynomial.eval_X,
       curvatureTimePolynomialValues, eval_curvatureTimeSharpPolynomial g A basis hzero]
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

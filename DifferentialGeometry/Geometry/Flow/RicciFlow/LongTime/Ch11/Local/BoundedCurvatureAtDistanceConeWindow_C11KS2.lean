@@ -1,21 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BoundedCurvatureAtDistanceConeWindow_P6WA
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.TracedTerminalCompactnessWindow_C11KS2
 
-/-!
-# KSW2 G1 / F2：`Cone:108` 窗口版（体积壳）的 Age_β 形（O-CH11-KSW2，后缀 `_C11KS2`）
-
-`BoundedCurvatureAtDistanceConeWindow_P6WA` 的副本（R-C11-12 D-4 (ii)、D-5）：
-* `hQc : Tendsto (Q n * (s n − c n))` 换 **Age_β**
-  `hQc : ∃ β : ℝ, 0 < β ∧ ∀ᶠ n in atTop, β ≤ Q n * (s n - c n)`；
-* 证明：取 buffer 后截短 `θ0 := min θ1 β`（`6C(Aθ0) ≤ 1`、`time first ≤ s − θ0/Q` 向下封闭），
-  内部 `θ := min (A θ0) ((a0 √A)²) ≤ A β`，于是原 `hQc.eventually_ge_atTop (θ / A)` 换成
-  `θ / A ≤ β ≤ Q (s − c)`；
-* κ 测试半径随固定窗缩小（D-5）：`α² ≤ θ`、`a = α/√A` 由更小的 `θ` 给出，结论的 `∃ a κ'` 不变形。
-其余逐字。consumer：窗口版 `_P6WA` 由 Age 版推回（`age_of_tendsto_C11KS2`）。
--/
-
 set_option autoImplicit false
-
 
 noncomputable section
 
@@ -24,9 +10,9 @@ open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 universe u v
 
@@ -45,8 +31,6 @@ private local instance pointedLimitRegular (L : PointedRiemannianManifold.{u, 0,
   infer_instance
 
 open ObservedHistory in
-/-- **`Cone:108` 的 Age_β 形（`_age_C11KS2`）**：`…_window_P6WA` 副本，`hQc` 换 Age_β；buffer 截短
-`θ0 := min θ1 β`，`c n ≤ s n − θ / (A Q n)` 由 `θ / A ≤ A θ0 / A ≤ β` 给。结论逐字。 -/
 theorem RetainedCoreHistory.normalized_terminal_ball_volume_lower_bound_of_scaled_tests_age_C11KS2
     (Phi : ℝ → ℝ) (hPhi : Perelman.AdmissiblePinchingFunction Phi) {C : ℝ≥0}
     (H : ℕ → RetainedCoreHistory.{u})
@@ -235,14 +219,5 @@ theorem RetainedCoreHistory.normalized_terminal_ball_volume_lower_bound_of_scale
     hQp hr.le
     (by linarith [hab.le]) B hB hBr hn.1 hy (by simpa only [hBRadius] using himage) hBσ
     (fun t ht hts hct => htested n t ht hts (hwn.trans hct))
-/-- consumer（新版推出旧版，`Cone:108` 窗口版）：`Tendsto ⇒ Age_β`（`β = 1`）。 -/
-example : type_of%
-    @RetainedCoreHistory.normalized_terminal_ball_volume_lower_bound_of_scaled_tests_window_P6WA.{u}
-    := by
-  intro Phi hPhi C H s G L hinit hs x q Q hq hqQ hQ U c hQc hderiv hfinal hpinch hpinchFinal rho hU
-    hbuffer κ σ₀ σ hκ hσ₀ hσQ htested
-  exact RetainedCoreHistory.normalized_terminal_ball_volume_lower_bound_of_scaled_tests_age_C11KS2
-    Phi hPhi H s G L hinit hs x q Q hq hqQ hQ U c (age_of_tendsto_C11KS2 hQc) hderiv hfinal hpinch
-    hpinchFinal hU hbuffer σ hκ hσ₀ hσQ htested
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

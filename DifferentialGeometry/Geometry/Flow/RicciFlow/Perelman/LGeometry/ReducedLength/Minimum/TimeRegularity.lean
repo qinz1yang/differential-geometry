@@ -7,7 +7,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle Filter Function Manifold MeasureTheory Set
 open scoped ContDiff ENNReal Manifold NNReal Topology
@@ -504,6 +504,6 @@ theorem redMinVal_cont [ConnectedSpace M]
   rw [redMinAct, Real.sq_sqrt htau.1.le]
   field_simp [(Real.sqrt_pos.2 htau.1).ne']
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end

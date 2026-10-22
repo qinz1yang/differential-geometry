@@ -2,42 +2,16 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveAbs
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.AnnulusLongCollar
 import DifferentialGeometry.Topology.Manifold.CollarStretch
 
-/-!
-# The merged piece of an absorb contraction is the solid torus
-
-Lane N3b: `mergedSolidTorus` proves `MergedSolidTorus` of `Seifert/MoveAbsorb.lean`, so the absorb
-move needs only `ContractionRecollar` (`moveAbsorb_of_contractionRecollar`).
-
-Let `j` be an absorb seam of an elementary presentation on side `b`: `V = seamPiece j b` is a solid
-torus, `A = hostPiece j b` is `P₂ × S¹` over an annulus, and the contraction of `{V, A}` has the
-region `R = cutMap (V ∪ A)` (with the `restrictCarrier` structure) as its merged piece
-(`contractLastDiffeomorph`). `IsAbsorbSeam.exists_diffeomorph_region` gives `V ≅ R` by the collar
-stretch `exists_diffeomorph_collarStretch` of `CollarStretch.lean`, with `X = V`, `F = cutMap`
-(`regionMap`), the collar `c` of `V` at `j`, `a = 10` and the external collar
-`ℓ : T² × [0, 11) → R` built as follows. `exists_annulus_longCollar` gives a half collar `Λ` of `A`
-on `T² × [0, 10)` from the far port of `A` to its port on `j`: near `0` it is the presentation
-collar of the far port, near `10` the presentation collar of the port on `j` read backwards. Then
-`ℓ (t, u)` is `cutMap (Λ (μ t, u))` for `u < 10` and the seam chart `seam j (ν t, ε (u - 10))` for
-`u ≥ 10`, with `ν = pairTwist j b`, `ε = seamSign b` and `μ = ι ∘ (pairTwist j !b)⁻¹ ∘ ν` (`ι`
-inverts the first circle), so that both formulas agree near `u = 10` and
-`cutMap (c (t, s)) = ℓ (t, s + 10)`. Locally `ℓ` is the crossing collar of the far port
-(`crossRegion`) near `0`, the cut map at an interior point of `A`
-(`isLocalDiffeomorphAt_regionMap`) in the middle and the seam chart of the region (`seamRegion`,
-composed with `seamCoordinate`) near `10`. Injectivity and covering come from the gluing relation:
-two distinct points of `V ∪ A` with the same image lie on the two sides of `j`
-(`IsAbsorbSeam.cutMap_eq_block`), and `Λ` never reaches the torus of `A` on `j`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace TorusPresentation
 
@@ -733,4 +707,4 @@ theorem mergedSolidTorus : MergedSolidTorus.{u} := by
 theorem moveAbsorb_of_contractionRecollar (hR : ContractionRecollar.{u}) : MoveAbsorb.{u} :=
   moveAbsorb_of_mergedSolidTorus_of_contractionRecollar mergedSolidTorus hR
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

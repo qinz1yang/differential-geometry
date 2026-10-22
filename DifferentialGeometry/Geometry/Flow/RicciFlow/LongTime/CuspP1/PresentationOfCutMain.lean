@@ -5,16 +5,14 @@ set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology
 open DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology GC.Endpoint GC.Topology GC.Seifert Set
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.Seifert Set
 open scoped Manifold ContDiff
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {K : ℕ} {slices : ℕ → RegularSlice F.observation}
 
-/-- The torus presentation (of the closed component) built from a decomposition, through the tree's
-`presentationOfWidth`; `externalCount = 0` by construction. -/
 def dp_CPG {M : ConnectedClosedOrientedManifold.{u} 3} (D : TorusDecomposition M) :
     TorusDecomposition.DecompositionPresentation D :=
   D.decompositionPresentationOfWidth
@@ -50,4 +48,4 @@ theorem side_data_CPG (L : LateCutFamily F K slices) (j : ℕ)
     simp
   · exact (Fin.cast (dp_CPG (L.decomposition j C)).presentation.externalCount_eq_zero k).elim0
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

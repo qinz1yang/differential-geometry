@@ -12,10 +12,8 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-/-- CH12-O40 G2: a self-map of `H` that is the identity on an open set has vanishing
-`ckErr_S45` (against `H.metric`, scale `1`) at every point of that set. -/
 theorem ckErr_eq_zero_of_eq_id_O40 (H : FiniteVolumeHyperbolicModel.{u})
     (F : H.Carrier → H.Carrier) (U : Opens H.Carrier) (hFU : ∀ x ∈ U, F x = x) (j : ℕ)
     (p : H.Carrier) (hp : p ∈ U) : ckErr_S45 H H.metric 1 F j p = 0 := by
@@ -40,4 +38,4 @@ theorem ckErr_eq_zero_of_eq_id_O40 (H : FiniteVolumeHyperbolicModel.{u})
       hFU z z.2]
     rfl
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

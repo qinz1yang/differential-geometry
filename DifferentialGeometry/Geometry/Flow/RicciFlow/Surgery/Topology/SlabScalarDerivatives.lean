@@ -11,7 +11,7 @@ open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Operator
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.ClosedSlab
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.ClosedSlab
 
 universe u
 variable {P : OrientedThreeStage.{u}} {a b : ℝ} (G : P.ClosedSlab a b)
@@ -35,9 +35,9 @@ theorem scalar_evolution_rhs_continuousOn :
     G.equation.smoothMetric.metricTensor_cont G.equation.ricciCont
   exact hlap.add (continuousOn_const.mul hric)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.ClosedSlab
+end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.ClosedSlab
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage
 
 universe u
 variable {P : OrientedThreeStage.{u}} {a b : ℝ}
@@ -100,9 +100,9 @@ theorem ClosedSlab.scalar_derivWithin_Ici_continuousOn
       derivWithin (fun t => G.flow.scalar t p.2) (Ici p.1) p.1) (Icc a c ×ˢ univ) :=
   G.continuousOn_scalar_derivWithin_Ici_of_continuous_evolution G.scalar_evolution_rhs_continuousOn hc
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage
+end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.ClosedSlab
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.ClosedSlab
 
 universe u
 variable {P : OrientedThreeStage.{u}} {a b : ℝ}
@@ -157,4 +157,4 @@ theorem eventually_birth_scalar_derivative_bounds
     with p hp hg hd
   exact ⟨hp,hg,hd⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.ClosedSlab
+end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.ClosedSlab

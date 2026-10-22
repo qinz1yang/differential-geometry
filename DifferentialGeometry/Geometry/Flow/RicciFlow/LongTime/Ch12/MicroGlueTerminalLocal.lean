@@ -2,19 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.MicroGlueTrace
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurvatureAtDistanceSliceTerminal
 import DifferentialGeometry.Analysis.Integration.Measure.OpenSubtypeBall
 
-/-!
-# CH12-O3, group 4b: the surgery-tolerant KL70.2 kernel with a local terminal volume test
-
-`exists_scalar_bound_at_distance_of_not_capWindowPoint_terminal_local_O3` is
-`RetainedCoreHistory.exists_scalar_bound_at_distance_of_not_capWindowPoint_terminal`
-(`ST/BoundedCurvatureAtDistanceSliceTerminal.lean:249`) with `TerminalNoncollapsedBefore κ ρ t`
-replaced by the terminal-time local volume test about `y` at scale `ρ`.  This kernel has no
-`H.time last ≤ t - Λ/R` window premise: recent surgeries are handled by backward chain traces and
-the alternative `CapWindowPoint` (to be covered by the cap-window jets, W5).
--/
-
 set_option autoImplicit false
-
 
 noncomputable section
 
@@ -22,13 +10,13 @@ open Set Filter
 open DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -431,5 +419,4 @@ theorem exists_scalar_bound_at_distance_of_not_capWindowPoint_terminal_local_O3
     hradius t ht hts y q ρ hq hqy hΛ hΛt hW hslabs hder hgrad hpinch hpinchG hnc hρ hnot z hz hbad
   exact tendsto_atTop_add_const_left atTop _ tendsto_natCast_atTop_atTop
 
-
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

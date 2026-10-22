@@ -7,7 +7,7 @@ noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Geometry.Curvature CheegerGromovCompactness
 open Perelman Perelman.CanonicalNeighborhood.FiniteHorn
@@ -177,4 +177,4 @@ theorem exists_nonnegative_local_flow_subsequence_of_pointed_terminal_convergenc
       hcurvL hPhi Q hQpos hQ hpinchL
   exact ⟨L, hL, hmetric, hterm, rho, hrho, g, hgb, hsol, hnonneg, hconv⟩
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

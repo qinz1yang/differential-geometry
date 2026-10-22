@@ -22,17 +22,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeight
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryWholeSupportCount
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryReplacementStrictBCF2K
 
-/-!
-# Boundary port (lane B-PORT-A): ActualFirstGraphAssembly (circle-stage closure)
-
-GENERATED from `DifferentialGeometry/Geometry/Fibration/ActualFirstGraphAssembly.lean` by
-`build-logs/scratch/B-PORT-A/gen_circle.py` (engine `portlib2.py`); do
-not edit by hand, re-run the script. Closed family → boundary family (`LocalPacketsOnB` /
-`LocalPacketsOnBF`, complete σ-compact carrier, regional `…On` families, ACTIVE edge `edgeB`); every
-ported declaration `x` ↦ `x_BAUGP` (namespaced `T.m` ↦ `TOn.m_BAUGP`). Substitution table and
-failure points: `build-logs/resume/state-B-PORT-A.md`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -42,7 +31,7 @@ open scoped ContDiff Manifold Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-open DifferentialGeometry.Analysis DifferentialGeometry.Analysis.Calculus GC.MetricGeometry
+open DifferentialGeometry.Analysis DifferentialGeometry.Analysis.Calculus DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
@@ -53,8 +42,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-- The scalar action on a block `ℓ²(ℝ² × ℝ)` is continuous (given directly: the instance search
-for it times out). -/
 local instance instContinuousSMulPlaneBlock_KA7A_BAUGP : ContinuousSMul ℝ (WithLp 2 (ℝ² × ℝ)) :=
   IsBoundedSMul.continuousSMul
 
@@ -67,7 +54,6 @@ variable {κ : Type*} [Fintype κ] {W : κ → Type*} [∀ t, NormedAddCommGroup
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   {Ep : Type*} [NormedAddCommGroup Ep] [NormedSpace ℝ Ep]
 
-/-- Orthogonal assembly specialized to the constant plane block used by TCP05. -/
 private theorem tcp05_plane_block_assembly
     {F : M → PiLp 2 (fun _ : κ => WithLp 2 (ℝ² × ℝ))} {x : M}
     (hF : MDifferentiableAt I 𝓘(ℝ, PiLp 2 (fun _ : κ => WithLp 2 (ℝ² × ℝ))) F x)
@@ -101,29 +87,24 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
   {vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
 
-/-- The model metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricN_TCP05A_KA7_BAUGP
     (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPackets`, as a named local instance. -/
 local instance instChartedN_TCP05A_KA7_BAUGP
     (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricC_TCP05A_KA7_BAUGP
     (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- **(TG) for a listed slim block** at `x ∈ B(j, 10⁶Δρ(j))` from TCP03's scalar comparison
-`|s_jη_j − A₁η_i − c| ≤ ε`, `|s_j dη_j − A₁ dη_i| ≤ εν` (`s_j ≥ 99/100`, `‖A₁‖ ≤ 1`). -/
 theorem tg_slim_tag_KA7_BAUGP
     (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
@@ -163,8 +144,6 @@ theorem tg_slim_tag_KA7_BAUGP
     (fun y => (hW y).1.trans hsP) (fun y => (hW y).2.trans hsP) hri.ne' hf hcd A₁ hA₁ c ν hval
     hder hηi
 
-/-- **(TG) for the zero block** (`s₀ = R₀/R ≥ 1`) at a point where the radial function is
-differentiable, from TCP03's scalar comparison. -/
 theorem tg_zero_tag_KA7_BAUGP
     (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
@@ -215,21 +194,18 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
   {vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
 
-/-- The model metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricN_TCP05B_KA7_BAUGP
     (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPackets`, as a named local instance. -/
 local instance instChartedN_TCP05B_KA7_BAUGP
     (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricC_TCP05B_KA7_BAUGP
     (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
@@ -237,7 +213,6 @@ local instance instMetricC_TCP05B_KA7_BAUGP
   P.instMetricC a
 
 open Classical in
-/-- **A listed circle block `j ≠ i`** within the budget (TCP03 at accuracy `θ/2`). -/
 theorem tcp05_circle_case_KA7_BAUGP
     (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
@@ -293,7 +268,6 @@ theorem tcp05_circle_case_KA7_BAUGP
   exact mul_le_mul_of_nonneg_right hb2 (Real.sqrt_nonneg _)
 
 open Classical in
-/-- **The own circle block** (`j.1 = i`): no error on `{|η_i| ≤ 8}`. -/
 theorem tcp05_own_case_KA7_BAUGP
     (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
@@ -329,7 +303,6 @@ theorem tcp05_own_case_KA7_BAUGP
     exact mul_nonneg hb (Real.sqrt_nonneg _)
 
 open Classical in
-/-- **A listed slim block** within the budget (TCP03 at accuracy `θ/2`). -/
 theorem tcp05_slim_case_KA7_BAUGP
     (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
@@ -382,7 +355,6 @@ theorem tcp05_slim_case_KA7_BAUGP
   exact mul_le_mul_of_nonneg_right hb2 (Real.sqrt_nonneg _)
 
 open Classical in
-/-- **The listed zero block** within the budget (TCP03 at accuracy `θ/2`). -/
 theorem tcp05_zero_case_KA7_BAUGP
     (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
@@ -440,8 +412,6 @@ theorem tcp05_zero_case_KA7_BAUGP
   exact mul_le_mul_of_nonneg_right hb2 (Real.sqrt_nonneg _)
 
 open Classical in
-/-- **A listed edge block** (`j ∈ S_e`) within the budget, from the input comparison
-`ε = √(#S_e + 1) θ`, `L = 4√(#S_e + 1)`. -/
 theorem tcp05_edge_case_KA7_BAUGP
     (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
@@ -497,7 +467,6 @@ theorem tcp05_edge_case_KA7_BAUGP
   exact mul_le_mul_of_nonneg_right hb.2 (Real.sqrt_nonneg _)
 
 open Classical in
-/-- **The `E'` block** within the budget (`θ ≤ 1`). -/
 theorem tcp05_marker_case_KA7_BAUGP
     (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
@@ -555,7 +524,6 @@ theorem tcp05_marker_case_KA7_BAUGP
   exact mul_le_mul_of_nonneg_right hb.2 (Real.sqrt_nonneg _)
 
 open Classical in
-/-- **The scale block** within the budget. -/
 theorem tcp05_scale_case_KA7_BAUGP
     (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
@@ -590,8 +558,6 @@ theorem tcp05_scale_case_KA7_BAUGP
   exact (h.2 w).trans (mul_le_mul_of_nonneg_right hb.2 (Real.sqrt_nonneg _))
 
 open Classical in
-/-- **An inactive tag**: off the active tags of the model (and with `x` outside the closed support
-of its cutoff) both the block of `R⁻¹𝓔⁰` and the model block vanish, with their derivatives. -/
 theorem tcp05_off_case_KA7_BAUGP
     (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
@@ -634,21 +600,18 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
   {vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
 
-/-- The model metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricN_TCP05C_KA7_BAUGP
     (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPackets`, as a named local instance. -/
 local instance instChartedN_TCP05C_KA7_BAUGP
     (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricC_TCP05C_KA7_BAUGP
     (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
@@ -656,12 +619,6 @@ local instance instMetricC_TCP05C_KA7_BAUGP
   P.instMetricC a
 
 open Classical in
-/-- **TCP05's (TG) at one point** `x ∈ D_i` with `|η_i(x)| ≤ 8`, for given model data: if every
-listed circle / slim / zero block satisfies TCP03's comparison at accuracy `θ/2`, the edge
-coordinates and `τ` satisfy the scalar comparison at accuracy `θ` (with the cutoff identities of
-TCP04's case on `D_i`), and the unlisted cutoffs have `x` outside their closed supports, then
-`‖R⁻¹𝓔⁰(x) − Φ_i(η_i(x))‖ ≤ √#A b` and the derivative error is `≤ √#A b |w|`
-(`A = tcpModelActive_BAUGP`, `b = tcpTagBudget θ Δ Λ`). -/
 theorem tcp05_point_KA7_BAUGP
     (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
@@ -903,8 +860,6 @@ theorem tcp05_point_KA7_BAUGP
         fderiv_orthogonalBlocks_apply_KA6 hφ]
       exact (hout t ht).2 w
 
-
 end Point
-
 
 end DifferentialGeometry.Geometry.Collapse

@@ -4,23 +4,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BoundedC
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BoundedCurvatureAtDistanceTracedSecondLevel_P6Lm
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BoundedCurvatureAtDistanceTracedCone_P6L
 
-/-!
-# L6 装配：`TracedPositive:97` 的局部化（`_P6L`，合同 §4 装配，E-local 的倒数第二层）
-
-原 `RetainedCoreHistory.exists_normalized_scalar_bound_of_chain_traces`
-（`ST/BoundedCurvatureAtDistanceTracedPositive.lean:97`）。改动（合同 §2、rev1 §R2、rev1a C2/C4）：
-* 区域 `U : ∀ i, Set (last stage).Carrier` 放 `hderiv` 前；`hderiv` footprint 形（trace 名 `B`）、
-  `hfinal`/`hgradient`/`hW` 限于 `U i`、`htested` 中心 `HEq` 于 `U i` 中点（同 TL:47_P6L）；
-  先验半径 `Rad` 与 `hU : ∀ i, B_{Q·L}(x i, Rad) ⊆ U i`（放 `hqQ` 后）。pinching 全局不变。
-* `htrace`（链形，SL:73_P6L 供给）在 `0 < δ k` 后加链球成员前提 `∀ k ≤ N, B_T(p k, δ k) ⊆ U i`。
-* 结论 `∀ R, 0 < R → R + 2 ≤ Rad → ∃ B, …`（原 `∀ R, 0 < R → ∃ B, …` 加半径余量）。
-证明：反证得失败半径 `R`；buffer（TL:47 的 `htrace` 形）对 `R' + ε' < R` 由 TP:33_P6L 给，
-对 `R' + ε' ≥ R` 前提蕴含失败球上统一界、与 `hB` 矛盾；调 `TL:47_rad_P6L` 得 `rho + 2 ≤ Rad`；
-`BT:137_P6L` 取 `Rad_BT = rho + 1`（移动球 `hU` 由 `ClosedSlab.ball_subset_of_scaled_dist_lt_P6L` +
-P6C `eventually_moving_ball_subset_of_terminal_ball_P6L`，余量 `√Q·4·rad_C/√(2Q) ≤ 1/5`）；
-P6C2 `TSL:170_P6Lm` 与 `TC:493` 的 `…_of_radius_P6L`（`hradial`、`hRad`）。其余照抄。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -30,9 +13,9 @@ open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 universe u
 
@@ -50,8 +33,6 @@ private local instance pointedLimitRegular (L : PointedRiemannianManifold.{u, 0,
   let _ : LocallyCompactSpace L.M := ChartedSpace.locallyCompactSpace ThreeSpace L.M
   infer_instance
 
-/-- **`_P6L`（L6 装配，合同 §4）**：原 `RetainedCoreHistory.exists_normalized_scalar_bound_of_chain_traces`
-（`TP:97`）。改动见文件头；结论 `∀ R, 0 < R → R + 2 ≤ Rad → ∃ B, …`。 -/
 theorem RetainedCoreHistory.exists_normalized_scalar_bound_of_chain_traces_P6L
     (H : ℕ → RetainedCoreHistory.{u}) (time : ℕ → ℝ)
     (A : ∀ i, ((H i).stage (Fin.last (H i).eventCount)).ClosedSlab
@@ -289,17 +270,4 @@ theorem RetainedCoreHistory.exists_normalized_scalar_bound_of_chain_traces_P6L
     hcover hcone (fun n => xW (n + m₀)) (hxW.comp (tendsto_add_atTop_nat m₀))
     (hQW'.comp (tendsto_add_atTop_nat m₀)) θ₂ hθ₂ htr₂ _ (by norm_num) hlower' hupper'
 
-/-- consumer：原 `TP:97`（carrier 全局前提、无成员前提的 `htrace`）由 `_P6L` 版取 `U i = univ`、
-`Rad = R + 2` 推出。 -/
-example : type_of% @RetainedCoreHistory.exists_normalized_scalar_bound_of_chain_traces.{u} := by
-  intro H time A hinit hs Ctime Cgrad q hq hderiv hfinal hgradient x hQ hqQ hQlim Phi hPhi hpinch
-    hpinchFinal κ σ₀ σ hκ hσ₀ hσQ htested eps C1 C2 heps hW htime Kc lam θ hlam hθ D hD htrace R hR
-  exact RetainedCoreHistory.exists_normalized_scalar_bound_of_chain_traces_P6L H time A hinit hs
-    Ctime Cgrad q hq (fun _ => univ)
-    (fun i j first hf _ _ B t ht hlt => hderiv i j (B.point j.castSucc hf (Fin.le_last _)) t ht hlt)
-    (fun i y _ => hfinal i y) (fun i y _ => hgradient i y) x hQ hqQ (R + 2)
-    (fun _ _ _ => mem_univ _) hQlim hPhi hpinch hpinchFinal σ hκ hσ₀ hσQ
-    (fun i t ht hts _ _ y _ => htested i t ht hts y) heps (fun i y _ => hW i y) htime hlam hθ D hD
-    (fun i N p δ M τ h0 hδ _ => htrace i N p δ M τ h0 hδ) R hR le_rfl
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

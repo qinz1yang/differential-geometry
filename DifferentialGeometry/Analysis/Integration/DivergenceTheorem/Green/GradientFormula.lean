@@ -43,7 +43,6 @@ private instance tangentSpace_finiteDimensional (x : M) :
     FiniteDimensional ℝ (TangentSpace I x) :=
   inferInstanceAs (FiniteDimensional ℝ E)
 
-
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 private lemma metricFlatLinear_finrank_eq (x : M) :
     Module.finrank ℝ (TangentSpace I x) =
@@ -62,7 +61,6 @@ private lemma hasMFDerivAt_rexp
   change f' v * Real.exp (f x) = Real.exp (f x) * f' v
   exact mul_comm _ _
 
-
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 lemma mfderiv_exp_neg_toLinearMap
     {f : M → ℝ} {x : M}
@@ -79,7 +77,6 @@ lemma mfderiv_exp_neg_toLinearMap
     -Real.exp (-(f x)) *
       (show ℝ from mfderiv I 𝓘(ℝ, ℝ) f x v)
   ring
-
 
 lemma gradFun_exp_neg
     (g : SmoothRiemannianMetric I M) {f : M → ℝ} {x : M}
@@ -429,7 +426,6 @@ private lemma gradChartLocal_contMDiffOn_total_baseSet [I.Boundaryless]
         (by rw [extChartAt_source_eq_chartAt_source (I := I)]; exact hx)
     · congr 1
       exact (isOpen_extChartAt_target (I := I) α).interior_eq
-
 
 theorem tangentSectionAction_grad_g_eq_inner [I.Boundaryless]
     (g : SmoothRiemannianMetric I M)

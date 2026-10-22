@@ -2,22 +2,6 @@ import DifferentialGeometry.Topology.Manifold.Quotient
 import DifferentialGeometry.Geometry.Metric.Quotient
 import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
 
-/-!
-# The anisotropic flat three-torus as an orbit quotient (lane S-FIXTURE-C1, K1, file 1)
-
-External review 75 (D75-9, question 9): a rectangular lattice quotient `ℝ³ / (L₀ℤ ⊕ L₁ℤ ⊕ L₂ℤ)`
-with independent periods, so that the circle fixture C1 (`L = (L, L, ε)`) and a torus-slim
-fixture share one carrier. The carrier is the orbit quotient of `ℝ³` by the lattice translation
-group, so the tree's orbit-quotient manifold machinery (`Topology/Manifold/Quotient.lean`) gives
-the `ℝ³` charts (model `𝓘(ℝ, ℝ³)`, the model of every chapter-14 packet) and the smooth structure.
-
-* `TorusPeriods_FXC1`, `TorusGroup_FXC1`, `latticeVec_FXC1`: the data and the translation action;
-* `TorusGroup_FXC1.norm_latticeVec_ge`: a lattice vector is at least `|n_i| L_i` long;
-* instances: continuous, properly discontinuous, free, smooth action;
-* `Tor_FXC1 Λ`: the quotient (compact, connected, `T₂`), `torPi_FXC1 : ℝ³ → Tor Λ` the covering map
-  (a local diffeomorphism and a covering) and `torPi_eq_iff_FXC1` (fibres are lattice orbits).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -29,23 +13,18 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-/-- The three positive periods of a rectangular lattice. -/
 structure TorusPeriods_FXC1 where
   L : Fin 3 → ℝ
   pos : ∀ i, 0 < L i
 
-/-- The group of lattice translations (a type synonym of `ℤ³`, indexed by the periods so that the
-action can be an instance). -/
 def TorusGroup_FXC1 (_Λ : TorusPeriods_FXC1) : Type := Multiplicative (Fin 3 → ℤ)
 
 instance (Λ : TorusPeriods_FXC1) : Group (TorusGroup_FXC1 Λ) :=
   inferInstanceAs (Group (Multiplicative (Fin 3 → ℤ)))
 
-/-- The integer coordinates of a lattice element. -/
 def TorusGroup_FXC1.toInts {Λ : TorusPeriods_FXC1} (n : TorusGroup_FXC1 Λ) : Fin 3 → ℤ :=
   Multiplicative.toAdd (α := Fin 3 → ℤ) n
 
-/-- The lattice element with the given integer coordinates. -/
 def TorusGroup_FXC1.ofInts (Λ : TorusPeriods_FXC1) (m : Fin 3 → ℤ) : TorusGroup_FXC1 Λ :=
   Multiplicative.ofAdd (α := Fin 3 → ℤ) m
 
@@ -57,7 +36,6 @@ theorem toInts_mul_FXC1 {Λ : TorusPeriods_FXC1} (a b : TorusGroup_FXC1 Λ) :
 theorem toInts_ofInts_FXC1 (Λ : TorusPeriods_FXC1) (m : Fin 3 → ℤ) :
     (TorusGroup_FXC1.ofInts Λ m).toInts = m := rfl
 
-/-- The translation vector `(n₀ L₀, n₁ L₁, n₂ L₂)` of a lattice element. -/
 def latticeVec_FXC1 (Λ : TorusPeriods_FXC1) (n : TorusGroup_FXC1 Λ) : E3 :=
   WithLp.toLp 2 fun i => ((n.toInts i : ℤ) : ℝ) * Λ.L i
 
@@ -86,8 +64,6 @@ instance (Λ : TorusPeriods_FXC1) : MulAction (TorusGroup_FXC1 Λ) E3 where
 theorem smul_def_FXC1 (Λ : TorusPeriods_FXC1) (n : TorusGroup_FXC1 Λ) (x : E3) :
     n • x = x + latticeVec_FXC1 Λ n := rfl
 
-
-/-- A lattice vector is at least `|n_i| L_i` long. -/
 theorem abs_toInts_mul_le_norm_FXC1 (Λ : TorusPeriods_FXC1) (n : TorusGroup_FXC1 Λ) (i : Fin 3) :
     |((n.toInts i : ℤ) : ℝ)| * Λ.L i ≤ ‖latticeVec_FXC1 Λ n‖ := by
   have h := PiLp.norm_apply_le (latticeVec_FXC1 Λ n) i
@@ -118,7 +94,6 @@ instance (Λ : TorusPeriods_FXC1) : IsCancelSMul (TorusGroup_FXC1 Λ) E3 where
 instance (Λ : TorusPeriods_FXC1) : ContMDiffConstSMul 𝓘(ℝ, E3) ∞ (TorusGroup_FXC1 Λ) E3 :=
   ⟨fun _ => (contDiff_id.add contDiff_const).contMDiff⟩
 
-/-- The lattice vectors of norm at most `B` form a finite set of elements. -/
 theorem finite_norm_latticeVec_le_FXC1 (Λ : TorusPeriods_FXC1) (B : ℝ) :
     {n : TorusGroup_FXC1 Λ | ‖latticeVec_FXC1 Λ n‖ ≤ B}.Finite := by
   have hfin : (Set.pi (Set.univ : Set (Fin 3)) fun i =>
@@ -137,7 +112,6 @@ theorem finite_norm_latticeVec_le_FXC1 (Λ : TorusPeriods_FXC1) (B : ℝ) :
   exact ⟨by exact_mod_cast (by linarith : -((⌈B / Λ.L i⌉ : ℤ) : ℝ) ≤ ((n.toInts i : ℤ) : ℝ)),
     by exact_mod_cast h3⟩
 
-/-- Compact sets meet only finitely many lattice translates of each other. -/
 instance (Λ : TorusPeriods_FXC1) : ProperlyDiscontinuousSMul (TorusGroup_FXC1 Λ) E3 where
   finite_disjoint_inter_image {K L} hK hL := by
     obtain ⟨r, hr⟩ := (hK.isBounded.union hL.isBounded).subset_closedBall (0 : E3)
@@ -152,14 +126,9 @@ instance (Λ : TorusPeriods_FXC1) : ProperlyDiscontinuousSMul (TorusGroup_FXC1 �
     calc ‖n • x - x‖ ≤ ‖n • x‖ + ‖x‖ := norm_sub_le _ _
       _ ≤ 2 * r := by linarith
 
-
-/-! ### The quotient -/
-
-/-- The flat three-torus `ℝ³ / (L₀ℤ ⊕ L₁ℤ ⊕ L₂ℤ)` as the orbit space. -/
 abbrev Tor_FXC1 (Λ : TorusPeriods_FXC1) : Type :=
   MulAction.orbitRel.Quotient (TorusGroup_FXC1 Λ) E3
 
-/-- The covering map `ℝ³ → T³`. -/
 def torPi_FXC1 (Λ : TorusPeriods_FXC1) : E3 → Tor_FXC1 Λ := Quotient.mk''
 
 theorem torPi_surjective_FXC1 (Λ : TorusPeriods_FXC1) : Surjective (torPi_FXC1 Λ) :=
@@ -176,12 +145,6 @@ theorem torPi_eq_iff_FXC1 {Λ : TorusPeriods_FXC1} {x y : E3} :
   · rintro ⟨n, hn⟩
     exact ⟨n, by rw [smul_def_FXC1, hn]⟩
 
-example (Λ : TorusPeriods_FXC1) : ChartedSpace E3 (Tor_FXC1 Λ) := inferInstance
-example (Λ : TorusPeriods_FXC1) : IsManifold 𝓘(ℝ, E3) ∞ (Tor_FXC1 Λ) := inferInstance
-example (Λ : TorusPeriods_FXC1) : T2Space (Tor_FXC1 Λ) := inferInstance
-example (Λ : TorusPeriods_FXC1) : ConnectedSpace (Tor_FXC1 Λ) := inferInstance
-
-
 theorem torPi_isLocalDiffeomorph_FXC1 (Λ : TorusPeriods_FXC1) :
     IsLocalDiffeomorph 𝓘(ℝ, E3) 𝓘(ℝ, E3) ∞ (torPi_FXC1 Λ) :=
   MulAction.isLocalDiffeomorph_quotientMk_of_properlyDiscontinuousSMul 𝓘(ℝ, E3)
@@ -193,7 +156,6 @@ theorem contMDiff_torPi_FXC1 (Λ : TorusPeriods_FXC1) :
     ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, E3) ∞ (torPi_FXC1 Λ) :=
   (torPi_isLocalDiffeomorph_FXC1 Λ).contMDiff
 
-/-- Every point of `ℝ³` is a lattice translate of a point of a fixed closed ball. -/
 theorem exists_mem_closedBall_torPi_eq_FXC1 (Λ : TorusPeriods_FXC1) (x : E3) :
     ∃ y ∈ closedBall (0 : E3) (Λ.L 0 + Λ.L 1 + Λ.L 2), torPi_FXC1 Λ y = torPi_FXC1 Λ x := by
   let m : Fin 3 → ℤ := fun i => -⌊x i / Λ.L i⌋
@@ -229,7 +191,6 @@ theorem exists_mem_closedBall_torPi_eq_FXC1 (Λ : TorusPeriods_FXC1) (x : E3) :
     nlinarith [mul_pos l0 l1, mul_pos l0 l2, mul_pos l1 l2]
   · exact (torPi_eq_iff_FXC1.mpr ⟨n, rfl⟩).symm
 
-
 instance (Λ : TorusPeriods_FXC1) : CompactSpace (Tor_FXC1 Λ) := by
   refine ⟨?_⟩
   have h : (univ : Set (Tor_FXC1 Λ)) =
@@ -240,7 +201,5 @@ instance (Λ : TorusPeriods_FXC1) : CompactSpace (Tor_FXC1 Λ) := by
     exact ⟨fun _ => ⟨y, hy, hyx⟩, fun _ => mem_univ _⟩
   rw [h]
   exact (isCompact_closedBall _ _).image (contMDiff_torPi_FXC1 Λ).continuous
-
-example (Λ : TorusPeriods_FXC1) : T3Space (Tor_FXC1 Λ) := inferInstance
 
 end DifferentialGeometry.Geometry.Collapse

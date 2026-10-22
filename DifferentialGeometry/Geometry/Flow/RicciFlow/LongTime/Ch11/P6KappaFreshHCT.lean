@@ -1,14 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6KappaFreshP6F4
 
-/-!
-# FRESH κ / footprint 的天花板透传孪生（O-CH11-HCEILT G5 P1–P2，后缀 `_HCT`）
-
-`hkappaL_of_fresh_P6F4` / `hfpL_of_gate_P6F4` 逐字（加隐式 `qc`），
-`hceil : ∀ k, R k ≤ ((q.rescale_P6N (c k) (hc k)).neckRadius (Tn k) ^ 2)⁻¹`
-逐 frame 透传（gate 块后插入；证明中 `hdσ` 后插 `hceil`）。
-槽形收窄 = 义务变弱（§0.2/§0.3），旧 → 新由忽略 `hceil` 得。生成器 gen/genP.py。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -16,20 +7,18 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 open Perelman.CanonicalNeighborhood.FiniteHorn
 
-/-- **G2（`_P6F4`，PROVISIONAL：`hsupK`（J11 重标度 adapter）、`hfpL`（DIST 局部 footprint））**：结论 =
-FOOT3 `hkappaL` + gate 前缀（`2 < Tn`、nr 兼容、top gate `hdσ`），`κ` 与 FRESH 同一个；`ρ_k := 1/200`。 -/
 theorem hkappaL_of_fresh_HCT {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {Aseed : ℝ}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {Aseed : ℝ}
     {nr : ℝ → ℝ} {qc : CutoffParameters} {κ Tf : ℝ} (hAs : 0 < Aseed) (hκ : 0 < κ)
     (hsupK : ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k) (k : ℕ),
       KappaSeedWindowFwd_C11PK (fun w => nr (c k * w) / Real.sqrt (c k)) (Aseed + 7) κ
@@ -43,7 +32,7 @@ theorem hkappaL_of_fresh_HCT {P : OrientedThreeStage.{u}} {g : P.Metric}
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
           (∀ k, ENNReal.ofReal (Aseed⁻¹ * 1 ^ 3) ≤
             riemannianVolumeMeasure ThreeModel ((Kh k).stageAt (Tn k)).Carrier
               ((Kh k).stageMetric ((Kh k).activeStage (Tn k)) (Tn k))
@@ -105,7 +94,7 @@ theorem hkappaL_of_fresh_HCT {P : OrientedThreeStage.{u}} {g : P.Metric}
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
           (∀ k, ENNReal.ofReal (Aseed⁻¹ * 1 ^ 3) ≤
             riemannianVolumeMeasure ThreeModel ((Kh k).stageAt (Tn k)).Carrier
               ((Kh k).stageMetric ((Kh k).activeStage (Tn k)) (Tn k))
@@ -203,16 +192,8 @@ theorem hkappaL_of_fresh_HCT {P : OrientedThreeStage.{u}} {g : P.Metric}
   rw [ENNReal.ofReal_mul hκ.le, ENNReal.ofReal_pow hb0.le] at hK
   exact hK
 
-/-- **G2b（`_P6F4`，PROVISIONAL：`hmargin`（BCDT 逐字，FOOT2 `hmargin_noD_P6F2`）、`hdistL`（DIST 短窗畸变））**：
-`hfpL`（G2 的局部 footprint binder）⇐ top gate `hdσ`（前缀）+ `hmargin`（`d_t(O, p′) ≤ d_σ + 1`）+
-`d_t(p′, z) < r/√R_k ≤ 1` + 短窗畸变 `hdistL`（`d_τ(O, z) ≤ d_t(O, z) + 1`，`τ ∈ [t − T/R_k, t]`）；
-`(Aseed + 3) + 3 < Aseed + 7`，`activeStage τ = i⁻`（`activeStage_eq_castSucc_C11PB`）把 slab 形距离搬到
-  FRESH 球。
-`hdistL` 的 producer 路线：`ObservedHistory.smooth_distance_distortion_C11D`（stage `i⁻`，端点 `ℓ`-球
-`Ric ≤ 3/ℓ²`，`ℓ = ℓ₀/√R_k` ⇒ 畸变 `≤ 8T/(ℓ₀√R_k) → 0`），端点 Ricci 同 PBKAPPA
-`PickedBallEndpointRicci_C11PK`（owner DIST / PICKBALL）。 -/
 theorem hfpL_of_gate_HCT {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {Aseed : ℝ}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {Aseed : ℝ}
     {nr : ℝ → ℝ} {qc : CutoffParameters} (hAs : 0 < Aseed)
     (hmargin :
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
@@ -222,7 +203,7 @@ theorem hfpL_of_gate_HCT {P : OrientedThreeStage.{u}} {g : P.Metric}
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
@@ -270,7 +251,7 @@ theorem hfpL_of_gate_HCT {P : OrientedThreeStage.{u}} {g : P.Metric}
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
           (∀ k, ENNReal.ofReal (Aseed⁻¹ * 1 ^ 3) ≤
             riemannianVolumeMeasure ThreeModel ((Kh k).stageAt (Tn k)).Carrier
               ((Kh k).stageMetric ((Kh k).activeStage (Tn k)) (Tn k))
@@ -332,7 +313,7 @@ theorem hfpL_of_gate_HCT {P : OrientedThreeStage.{u}} {g : P.Metric}
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
           (∀ k, ENNReal.ofReal (Aseed⁻¹ * 1 ^ 3) ≤
             riemannianVolumeMeasure ThreeModel ((Kh k).stageAt (Tn k)).Carrier
               ((Kh k).stageMetric ((Kh k).activeStage (Tn k)) (Tn k))
@@ -453,4 +434,4 @@ theorem hfpL_of_gate_HCT {P : OrientedThreeStage.{u}} {g : P.Metric}
     _ < ENNReal.ofReal ((Aseed + 7) * 1) :=
         (ENNReal.ofReal_lt_ofReal_iff (by linarith)).mpr (by linarith)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

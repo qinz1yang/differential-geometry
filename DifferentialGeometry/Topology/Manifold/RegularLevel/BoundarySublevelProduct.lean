@@ -4,29 +4,6 @@ import DifferentialGeometry.Topology.Manifold.Boundary.SmoothMap
 import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.FiniteInteriorPatch
 import DifferentialGeometry.Topology.Manifold.SmoothApproximation.SmoothDiffeomorph
 
-/-!
-# A regular sublevel of a manifold with boundary is a product over its bottom boundary (F-e, E6)
-
-Let `M` be a compact manifold with boundary (model `𝓡∂ (m + 1)`), `f : M → ℝ` smooth with no
-critical point on `{f ≤ r}`, and suppose that `f = a < r` on every boundary point of `M` in
-`{f ≤ r}`. Then the sublevel `{f ≤ r}`, with the manifold-with-boundary structure of lane SUB-BDY
-(`boundarySublevelChartedSpace`, boundary `(∂M ∩ {f ≤ r}) ∪ {f = r}`), is diffeomorphic to
-`(bottom boundary) × [a, r]`, by a diffeomorphism carrying the second coordinate to `f` and equal
-to the inclusion on the bottom boundary.
-
-This is the kernel of row E6 (BCP01.c: the closed inner collar is `T² × [0, 1]` as a pair): the
-bottom boundary is `∂M ∩ {f = a}` (`exists_mem_boundarySublevelBottom_iff`).
-
-* `boundarySublevel_isInteriorPoint_of_eq`, `boundarySublevel_eq_or_eq_of_isBoundaryPoint`: the
-  hypotheses of SUB-BDY and of `Ehresmann.exists_boundary_interval_trivialization`, derived;
-* `exists_boundarySublevel_interval_trivialization`: the product;
-* `exists_mem_boundarySublevelBottom_iff`: the bottom boundary, as a subset of `M`;
-* `exists_boundarySublevel_diffeomorph_of_boundary_param`: when the bottom boundary is the image
-  of an injective `C^k` immersion `j : T → M` of a compact boundaryless `T` (`1 ≤ k`), the sublevel
-  is diffeomorphic to `T × [a, r]` as a pair: `T × {a}` goes onto `range j`. The bottom boundary is
-  identified with `T` by the finite-order inverse function theorem (X87) and W-1's upgrade.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -41,7 +18,6 @@ open DifferentialGeometry.Geometry.Boundary
 
 variable {m : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanHalfSpace (m + 1)) M]
 
-/-- A level `f = r` avoids the boundary when `f = a ≠ r` on the boundary part of `{f ≤ r}`. -/
 theorem boundarySublevel_isInteriorPoint_of_eq {f : M → ℝ} {a r : ℝ} (har : a < r)
     (hbd : ∀ x, (𝓡∂ (m + 1)).IsBoundaryPoint x → f x ≤ r → f x = a) :
     ∀ x : M, f x = r → (𝓡∂ (m + 1)).IsInteriorPoint x := by
@@ -54,7 +30,6 @@ theorem boundarySublevel_isInteriorPoint_of_eq {f : M → ℝ} {a r : ℝ} (har 
 
 variable [IsManifold (𝓡∂ (m + 1)) ∞ M]
 
-/-- On the sublevel, boundary points sit at the two levels `a` and `r`. -/
 theorem boundarySublevel_eq_or_eq_of_isBoundaryPoint {f : M → ℝ} {a r : ℝ} (har : a < r)
     (hf : ContMDiff (𝓡∂ (m + 1)) 𝓘(ℝ, ℝ) ∞ f)
     (hreg : ∀ x, f x ≤ r → mfderiv (𝓡∂ (m + 1)) 𝓘(ℝ, ℝ) f x ≠ 0)
@@ -68,9 +43,6 @@ theorem boundarySublevel_eq_or_eq_of_isBoundaryPoint {f : M → ℝ} {a r : ℝ}
   · exact Or.inl (hbd y.1 h y.2)
   · exact Or.inr h
 
-/-- **E6 kernel.** A compact regular sublevel `{f ≤ r}` whose boundary part inside `∂M` lies at
-the level `a < r` is diffeomorphic to its bottom boundary times `[a, r]`, carrying the second
-coordinate to `f` and restricting to the inclusion at height `a`. -/
 theorem exists_boundarySublevel_interval_trivialization [T2Space M] [CompactSpace M]
     {f : M → ℝ} {a r : ℝ} (har : a < r) (hf : ContMDiff (𝓡∂ (m + 1)) 𝓘(ℝ, ℝ) ∞ f)
     (hreg : ∀ x, f x ≤ r → mfderiv (𝓡∂ (m + 1)) 𝓘(ℝ, ℝ) f x ≠ 0)
@@ -121,7 +93,6 @@ theorem exists_boundarySublevel_interval_trivialization [T2Space M] [CompactSpac
   exact Ehresmann.exists_boundary_interval_trivialization har hu hureg
     (boundarySublevel_eq_or_eq_of_isBoundaryPoint har hf hreg hbd) ha' hr'
 
-/-- The bottom boundary of the sublevel, as a subset of `M`, is `∂M ∩ {f = a}`. -/
 theorem exists_mem_boundarySublevelBottom_iff {f : M → ℝ} {a r : ℝ} (har : a < r)
     (hf : ContMDiff (𝓡∂ (m + 1)) 𝓘(ℝ, ℝ) ∞ f)
     (hreg : ∀ x, f x ≤ r → mfderiv (𝓡∂ (m + 1)) 𝓘(ℝ, ℝ) f x ≠ 0)
@@ -164,10 +135,6 @@ variable {F G T : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimen
   [TopologicalSpace G] {J : ModelWithCorners ℝ F G} [J.Boundaryless]
   [TopologicalSpace T] [ChartedSpace G T] [IsManifold J ∞ T]
 
-/-- **E6 kernel, pair form.** If the boundary part of a compact regular sublevel `{f ≤ r}` is the
-image of an injective `C^k` immersion `j` of a compact boundaryless `T` on which `f = a < r`, then
-the sublevel is diffeomorphic to `T × [a, r]`, carrying the second coordinate to `f`; `T × {a}`
-goes onto `range j`. -/
 theorem exists_boundarySublevel_diffeomorph_of_boundary_param [T2Space M] [CompactSpace M]
     [Nonempty T] [CompactSpace T] [T2Space T] (hdim : Module.finrank ℝ F = m)
     {f : M → ℝ} {a r : ℝ} (har : a < r) (hf : ContMDiff (𝓡∂ (m + 1)) 𝓘(ℝ, ℝ) ∞ f)
@@ -204,7 +171,6 @@ theorem exists_boundarySublevel_diffeomorph_of_boundary_param [T2Space M] [Compa
     (hf.continuous.comp continuous_subtype_val)
     (boundarySublevel_eq_or_eq_of_isBoundaryPoint har hf hreg hbd)
   have hmemL := fun x : M => exists_mem_boundarySublevelBottom_iff har hf hreg hbd (x := x)
-  -- the parametrisation of the bottom boundary
   have hjS : ∀ t, f (j t) ≤ r := fun t => (hja t).le.trans har.le
   have hjSb : ∀ t, (𝓡∂ (m + 1)).IsBoundaryPoint (⟨j t, hjS t⟩ : {x : M // f x ≤ r}) :=
     fun t => (boundarySublevel_isBoundaryPoint_iff hf hreg' hint).mpr (Or.inl (hjbd t))

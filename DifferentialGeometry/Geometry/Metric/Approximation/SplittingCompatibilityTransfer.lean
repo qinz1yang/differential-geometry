@@ -3,7 +3,7 @@ import DifferentialGeometry.Geometry.Metric.Approximation.DirectedSplittingCompa
 
 set_option autoImplicit false
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 open Set Filter Metric
 open scoped Topology
@@ -125,9 +125,9 @@ private theorem exists_compatibility_map_of_full_product_errors
   change dist (WithLp.toLp 2 ((Q (ψ.toFun x).fst).fst, F.toFun z.val)) (φ.toFun x) < τ
   linarith
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 open Set Filter Metric
 open scoped Topology
@@ -139,7 +139,6 @@ variable [∀ i, MetricSpace (X i)] [∀ i, MetricSpace (Aᵢ i)] [∀ i, Metric
 variable [MetricSpace Y] [MetricSpace A] [MetricSpace B]
 variable {p : ∀ i, X i} {aᵢ : ∀ i, Aᵢ i} {bᵢ : ∀ i, Bᵢ i} {q : Y} {a : A} {b : B}
 variable {j k : ℕ} {δ ν R ε P α L β : ℕ → ℝ}
-
 
 theorem eventually_exists_compatibility_map_of_full_product_convergence
     (φ : ∀ i, KleinerLottApprox (p i)
@@ -213,7 +212,6 @@ theorem eventually_exists_compatibility_map_of_full_product_convergence
       (h i).toFun ⟨((ψ i).toFun x).snd, hb.trans hiL⟩)) (eB ((f i).toFun xx)) < e
     exact hB.2 _
 
-
 theorem eventually_splittingCompatible_of_full_product_convergence
     (φ : ∀ i, KleinerLottApprox (p i)
       (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin j)), aᵢ i)) (δ i))
@@ -254,4 +252,4 @@ theorem eventually_splittingCompatible_of_full_product_convergence
   intro x hx
   exact (hF x hx).le
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

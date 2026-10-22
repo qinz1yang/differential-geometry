@@ -3,25 +3,6 @@ import DifferentialGeometry.Analysis.Calculus.GraphCoverage
 import DifferentialGeometry.Analysis.ParameterSelection.AcyclicBounds
 import Mathlib.Analysis.InnerProductSpace.ProdL2
 
-/-!
-# Abstract chapter 14 rows on graphs and parameters: FC06, FC25, FC46 (row-named wrappers)
-
-Blueprint `master207B.tex`: FC06 (`lem:fibration-rank-margin`, 311–350), FC25
-(`lem:fibration-truncated-coverage`, 1577–1624), FC46 (`lem:fibration-parameter-selection`,
-9979–9997). Each theorem has the row's hypotheses in the row's notation; the proofs are the
-existing kernels.
-
-* `fc06_row`: `T z = (z, G z)` in the orthogonal decomposition `F ⊕ K` (any finite-dimensional
-  `F`, the row has `F = ℝ²`), `‖T‖ ≤ b`, `‖L‖ ≤ ℓ`, `|L* z| ≥ a|z|`, `‖D − TL‖ ≤ e < a`: the
-  projection `P = π_{im T} D` is onto `im T`, `‖D − P‖ ≤ e` and
-  `(a − e)|v| ≤ |Pv| ≤ (bℓ + e)|v|` on `(ker P)⊥`.
-* `fc25_row`: a set `X ⊆ E ⊕ V` close to the graph `Φ(u) = (u, h(u))` in both directions, with
-  `‖D²Φ‖ ≤ B` near `B̄(u₀, R)`, is within Hausdorff distance `3(2e + BR²/2)` of the tangent plane
-  `x + im DΦ(u₀)` on the ball `B̄(x, R)`.
-* `fc46_row`: finite acyclic parameter selection with upper-bound nodes, lower-bound nodes and
-  mixed nodes with a supplied nonempty admissible interval.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -36,7 +17,6 @@ variable {V F K : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [Finit
   [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
   [NormedAddCommGroup K] [InnerProductSpace ℝ K]
 
-/-- FC06 (`lem:fibration-rank-margin`). -/
 theorem fc06_row (G : F →L[ℝ] K) (T : F →L[ℝ] WithLp 2 (F × K))
     (hgraph : ∀ z, T z = WithLp.toLp 2 (z, G z)) {b ℓ a e : ℝ} (hT : ‖T‖ ≤ b)
     (L : V →L[ℝ] F) (hL : ‖L‖ ≤ ℓ) (ha : 0 < a) (hLadj : ∀ z, a * ‖z‖ ≤ ‖L.adjoint z‖)
@@ -59,9 +39,6 @@ section FC25
 variable {E V : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
   [NormedAddCommGroup V] [InnerProductSpace ℝ V] [CompleteSpace V]
 
-/-- FC25 (`lem:fibration-truncated-coverage`): graph coverage with identical truncation radii, for
-`X ⊆ E ⊕ V` (the row has `E = ℝᵏ`, `V` finite-dimensional Euclidean), `x ∈ X` with first
-coordinate `u₀`, and `Φ(u) = (u, h(u))`. -/
 theorem fc25_row (h : E → V) (X : Set (WithLp 2 (E × V))) (x : WithLp 2 (E × V)) (hx : x ∈ X)
     {R B e : ℝ} (hR : 0 < R) (hB : 0 ≤ B) (he : 0 ≤ e)
     (hreg : ∀ u ∈ closedBall x.fst R, ContDiffAt ℝ 2 (fun w => WithLp.toLp 2 (w, h w)) u)
@@ -73,7 +50,7 @@ theorem fc25_row (h : E → V) (X : Set (WithLp 2 (E × V))) (x : WithLp 2 (E ×
     hausdorffDist (X ∩ closedBall x R)
       ((fun v => x + fderiv ℝ (fun w => WithLp.toLp 2 (w, h w)) x.fst v) '' (univ : Set E) ∩
         closedBall x R) ≤ 3 * (2 * e + B * R ^ 2 / 2) := by
-  have h' := GC.MetricGeometry.hausdorffDist_graph_tangent_closedBall_le
+  have h' := DifferentialGeometry.MetricGeometry.hausdorffDist_graph_tangent_closedBall_le
     (fun w => WithLp.toLp 2 (w, h w)) (WithLp.fstL 2 ℝ E V) (fun z => WithLp.norm_fst_le (x := z))
     (fun u => by simp) X x hx hR hB he (by simpa using hreg) (by simpa using hsecond)
     (by simpa using hforward)
@@ -88,11 +65,6 @@ section FC46
 
 open ParameterSelection
 
-/-- FC46 (`lem:fibration-parameter-selection`): parameters ordered by an acyclic relation `r`
-(`r j i`: `j` is chosen before `i`); at each node, after positive predecessor values `v` are
-fixed, the admissible set is either `{x > 0 | x < b, b ∈ U}` for finitely many positive upper
-bounds, or `{x > 0 | b < x, b ∈ L}` for finitely many lower bounds, or contains a specified
-nonempty interval `(lo, hi)`, `0 ≤ lo < hi`. Then all constraints have a simultaneous solution. -/
 theorem fc46_row {ι : Type*} [Finite ι] {r : ι → ι → Prop}
     (hr : ∀ i, ¬ Relation.TransGen r i i) (A : ∀ i, (∀ j, r j i → ℝ) → Set ℝ)
     (hA : ∀ i (v : ∀ j, r j i → ℝ), (∀ j hj, 0 < v j hj) →

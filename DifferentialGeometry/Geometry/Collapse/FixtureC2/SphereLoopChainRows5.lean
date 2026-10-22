@@ -1,31 +1,9 @@
 import DifferentialGeometry.Geometry.Collapse.FixtureC2.SphereLoopSgp5Rows
 import DifferentialGeometry.Geometry.Collapse.FixtureC2.SphereLoopChainRows
 
-/-!
-# The counted slim rows incl. SGP05 on the production chain over the sphere loop packet
-(S-FIXTURE-C2d, G8 file 2; acceptance configuration C-S of D75, slim stage)
-
-`loopSlimRows5_FXC2` is `loopSlimRows_FXC2` (SphereLoopChainRows.lean) with the thresholds of
-`loopSgp456_FXC2` (SGP04, SGP05, SGP06 on ONE triple) EXPOSED: the statement carries the triple
-`(θ', L_c', η')` together with the generic rows (`hS`: for every closed chapter-14 family
-`LocalChartPacketsC14` whose parameters satisfy the numeric hypotheses at `(θ', L_c', η')`, SGP04
-(`Sgp04OutV2`), SGP06 (`Sgp06OutV2`) and the SGP05 conclusion, verbatim from `sgp05_row_C14`, hold)
-and, for the closed family `loopPacketsC14Z_FXC2` of the C2 register (non-empty slim family, every
-orientation parameter `oM`; `Δ = 1200`, `K = 5`, `εr = 0`, all other scalars `0`), the numeric
-facts that make those hypotheses true, together with the chain row's conclusion (a chain
-`Gaf02ChainEJA` at every base point with an ACTIVE stage-2 slot at a slim centre), the empty zero
-family, and the register facts of GAF07's / ZSP02's strong rows (`loopChain_strongRows_FXC2`).
-`loopSlimRows5_sgp_FXC2` (SphereLoopSgp5C2.lean) then states SGP04, SGP05 and SGP06 on
-`C14of PZ` itself.
-
-The SGP05 conclusion is NOT repeated for `C14of PZ` inside the existential statement: its
-elaboration at the concrete C2 types alone costs about 80k heartbeats (generic form: 35k), which
-together with the proof exceeds the 200k budget of one declaration.
--/
-
 set_option autoImplicit false
 noncomputable section
-open Set Function Metric Bundle Manifold Filter GC.MetricGeometry
+open Set Function Metric Bundle Manifold Filter DifferentialGeometry.MetricGeometry
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Collapse
@@ -46,8 +24,6 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "C14of" PZ => LocalChartPacketsC14D.toLocalChartPacketsC14
   (LocalChartPacketsC14Z.toLocalChartPacketsC14D PZ)
 
-/-- **The counted slim rows on the C2 chain, thresholds of SGP04 / SGP05 / SGP06 exposed.** See
-the module docstring. -/
 theorem loopSlimRows5_FXC2 :
     ∃ (β₂ θ' Lc' η' Γ₆ sg eg₆ : ℝ), 0 < θ' ∧ 0 < Lc' ∧ 0 < η' ∧
       (

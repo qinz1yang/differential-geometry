@@ -3,21 +3,14 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.PathDrift_S101
 
 set_option autoImplicit false
 
-/-! # CH12-S101 G3: `hdist_S101` (HDdist v4) from the flow-line identification `hflow`, and `hDd_S101 : HDd v4`
-
-`hflow` (explicit input, producer = tower lift chain, NOT in S101): for the S8 data and `x t = mold i' t q`
-there is a point `w` of the time-`r` stage (the backward flow image of the common point `x t`) which is joined
-to the new track `x r` by an `h`-path of speed `≤ 3 (η_j + η_{j+1})` inside the chart ball `B(4 ρ_j)` of `f j r`
-and to the old track `mold i' r q` by an `h_old`-path of speed `≤ L/8` inside `B(Rold)`.  Everything else
-(near-isometry of both charts at time `r`, `η_j ≤ ε₀`, `α → 0`, triangle inequality) is proved here. -/
 noncomputable section
 open Set Filter Topology DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Tensor.RSTensor
-open Manifold GC.LongTime DifferentialGeometry.CheegerGromovCompactness
+open Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff ENNReal
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 private theorem hdist_epsilon_bounds_S101 {old : ℕ} (L : Fin old → ℝ)
@@ -101,7 +94,7 @@ private theorem hdist_glue_S101 {M : Type u} [TopologicalSpace M]
     _ < ENNReal.ofReal (L / 2) := by simpa only [add_assoc] using hbudget
 
 theorem hdist_S101 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (wstar a : ℝ)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (wstar a : ℝ)
     (old : ℕ) (Hold : Fin old → FiniteVolumeHyperbolicModel.{u}) (sold : Fin old → ℝ)
     (mold : ∀ i (t : ℝ), sold i ≤ t → (Hold i).Carrier → (postStage F.observation t).Carrier)
     (Rold : Fin old → ℝ) (H : FiniteVolumeHyperbolicModel.{u}) (S : LatePointSequence_S13 F)
@@ -256,7 +249,6 @@ theorem hdist_S101 {P : OrientedThreeStage.{u}} {g : P.Metric}
   intro L hL
   have hεbounds := hdist_epsilon_bounds_S101 L hL
   choose K α Ω hs hαpos hαanti hαlim hsm hemb hball hck using hold
-  -- T0 i' : for r ≥ T0 i', α i' r < 1 / (|Rold i'| + 1) (so α ≤ 1 and Rold i' ≤ 2 / α)
   have hT0 : ∀ i', ∃ T0 : ℝ, ∀ r, T0 ≤ r → α i' r < 1 / (|Rold i'| + 1) := fun i' =>
     hαlim i' _ (by positivity)
   choose T0 hT0 using hT0
@@ -273,7 +265,6 @@ theorem hdist_S101 {P : OrientedThreeStage.{u}} {g : P.Metric}
   have hε1 : ε ≤ 1 := hεbounds.2.1
   have hεL : ε ≤ L i' := hεbounds.2.2 i'
   have hεpos : 0 < ε := hεbounds.1
-  -- r ≥ T0 i'
   have hrT0 : T0 i' ≤ r := by
     have h1 : T0 i' ≤ ∑ j, |T0 j| :=
       (le_abs_self _).trans (Finset.single_le_sum (f := fun j => |T0 j|) (fun j _ => abs_nonneg _)
@@ -285,7 +276,6 @@ theorem hdist_S101 {P : OrientedThreeStage.{u}} {g : P.Metric}
   have hαbounds := hdist_old_radius_bounds_S101 (Rold i') (α i' r) (hαpos i' r hri) hαr
   have hα1 : α i' r ≤ 1 := hαbounds.1
   have hr0 : 0 < r := lt_of_lt_of_le hT hr
-  -- new track: x r to w (two paths)
   have hηj := hεη j
   have hηj1 := hεη (j + 1)
   obtain ⟨hη0, -, -, -, -, -, -, -, -, -, -, -, -, -, hacc, -⟩ := hS8'
@@ -303,7 +293,6 @@ theorem hdist_S101 {P : OrientedThreeStage.{u}} {g : P.Metric}
   have hn2 := hnewc γ₂ hγ₂ (fun s hs => (hγB s hs).2) (fun s hs => (hγs s hs).2)
   rw [hγ₁0, hγ₁1] at hn1
   rw [hγ₂1] at hn2
-  -- old track
   have hball' : riemannianBallOf (Hold i').metric (Hold i').basepoint (Rold i') ⊆
       riemannianBallOf (Hold i').metric (Hold i').basepoint (2 * (α i' r)⁻¹) := by
     apply riemannianBallOf_mono
@@ -322,7 +311,6 @@ theorem hdist_S101 {P : OrientedThreeStage.{u}} {g : P.Metric}
   rw [hγ'₁0, hγ'₁γ₂] at ho1
   rw [hγ'₂1] at ho2
   rw [riemannianEDistOf_comm] at hn1 hn2
-  -- triangle
   have hsum2 : ENNReal.ofReal (2 * (L i' / 20)) + ENNReal.ofReal (2 * (L i' / 20)) +
       ENNReal.ofReal (2 * (3 * (η j + η (j + 1)))) + ENNReal.ofReal (2 * (3 * (η j + η (j + 1)))) <
       ENNReal.ofReal (L i' / 2) :=
@@ -333,4 +321,4 @@ theorem hdist_S101 {P : OrientedThreeStage.{u}} {g : P.Metric}
     (smoothedPhysicalMap_CX5 H T hT θ f E r hr H.basepoint) w (f j r hmem (γ₂ 0))
     ho1 ho2 hn2 hn1 hsum2
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

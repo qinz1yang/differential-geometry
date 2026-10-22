@@ -1,16 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.CoordinateLines
 import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.SpeedBound
 
-/-!
-# LFR11, tier T1 (T1.c, first part): `dt` is `1`-Lipschitz and line vectors are unique
-
-Blueprint LFR11 (A:25566–25672), second paragraph: `t` is `1`-Lipschitz, so `‖dt_x(w)‖ ≤ |w|_g`
-(`norm_mvfderiv_splitting_fst_le`). Equality in Cauchy–Schwarz then makes a `g_x`-unit vector
-with `dt_x(w) = u`, `‖u‖ = 1`, unique (`eq_of_mvfderiv_splitting_fst_eq`). Consequently the
-initial vector of a lifted coordinate line does not depend on the length of the segment, and the
-line is `s ↦ exp_x(s w)` for ALL `s ≥ 0` (`exists_unit_line_expMap_forall`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -31,7 +21,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   {r : ℕ∞} {F Y : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
   [MetricSpace Y]
 
-/-- **LFR11 S3.** The differential of the splitting coordinate is `1`-Lipschitz for `g_x`. -/
 theorem norm_mvfderiv_splitting_fst_le
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -77,7 +66,6 @@ theorem norm_mvfderiv_splitting_fst_le
   have h := hder.le_of_lipschitz hlip
   rwa [Real.coe_toNNReal _ hsq] at h
 
-/-- **LFR11 S4 (uniqueness).** Two `g_x`-unit vectors with the same unit differential agree. -/
 theorem eq_of_mvfderiv_splitting_fst_eq
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -116,8 +104,6 @@ theorem eq_of_mvfderiv_splitting_fst_eq
   rw [hexp] at h4
   linarith
 
-/-- **LFR11 T1.c (lines for all times).** For a unit direction `u`, there is a `g_x`-unit vector
-`w` with `dt_x(w) = u` and `exp_x(s w) = e⁻¹((e x).fst + s u, (e x).snd)` for all `s ≥ 0`. -/
 theorem exists_unit_line_expMap_forall [NeZero (Module.finrank ℝ E)]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)

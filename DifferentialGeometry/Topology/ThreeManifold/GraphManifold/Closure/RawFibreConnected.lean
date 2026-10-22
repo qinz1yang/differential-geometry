@@ -1,21 +1,17 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FibrePairingTopology
 import Mathlib.Topology.Connected.TotallyDisconnected
 
-/-!
-The actual retained fibre-excision quotient is connected through the original finite gluing.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.RawGraphPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RawGraphPresentation
 
 private theorem rawComponent_exists {C : CompactCarrier.{u}} (D : C.Components)
     (x : C.Carrier) : ∃ i, x ∈ D.piece i := by
@@ -138,4 +134,4 @@ theorem fibreRetainedQuotient_connected :
     ⟨Quotient.mk'' (rawComponentPoint D j).val⟩
   exact { toPreconnectedSpace := hpre, toNonempty := hne }
 
-end GC.GraphManifold.RawGraphPresentation
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RawGraphPresentation

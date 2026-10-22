@@ -1,11 +1,5 @@
 import DifferentialGeometry.Geometry.Exponential.Flat.OrthogonalCubic
 
-/-!
-A nonidentity oriented orthogonal three-matrix whose cube is the identity has trace zero.
-Its cubic relation and invertibility exclude an idempotent nonidentity matrix. Its square
-is its transpose, so the square has the same zero trace. No eigenbasis is supplied.
--/
-
 set_option autoImplicit false
 
 noncomputable section

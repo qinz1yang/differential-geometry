@@ -2,12 +2,11 @@ import DifferentialGeometry.Geometry.Metric.LargeCloudZeroSetManifold
 import DifferentialGeometry.Analysis.InnerProductSpace.BufferedSectionGraphFamily
 import DifferentialGeometry.Geometry.Metric.ZeroSetCloudProximity
 
-
 set_option autoImplicit false
 noncomputable section
 open Set Metric DifferentialGeometry.Analysis
 open scoped BigOperators NNReal ContDiff Manifold
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 universe u
 
 theorem exists_uniform_large_cloud_buffered_graph_manifold_with_proximity
@@ -155,4 +154,4 @@ theorem exists_uniform_large_cloud_buffered_graph_manifold_with_proximity
       (fun _ z _ => (Q z).starProjection_apply_mem _) hgap
       (fun x m j hj z hz => hec m x x.property j hj z hz)
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

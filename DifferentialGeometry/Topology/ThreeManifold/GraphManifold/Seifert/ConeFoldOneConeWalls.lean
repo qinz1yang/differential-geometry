@@ -1,25 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldOneConeCore
 
-/-!
-# Wall identities and wall values of the assembled one-cone fold
-
-Lane A4b2 (design `docs/geometrization/handoffs/20261004-design-a4-cone-fold.md`, §5–§6, J5 and
-erratum 2). For each wall `i` an open set `wallSet i` containing the wall of the triangle on which
-`foldE p` is equivariant for the wall reflection, in the form
-`foldE (refl i z) = conj (foldE z)` whenever `z` and `refl i z` lie in `wallSet i`
-(`foldE_refl_zero`, `foldE_refl_one`, `foldE_refl_two`):
-* wall 0: the horocyclic band `|horoX| < -foldB₀` with the blend weight `0` and `η₁ > h`
-  (`cornerZero` and `cornerInfW` with odd angles);
-* wall 1: the apex zone, or `|φ| < foldPhiA` outside `R₂` with either `η₁ < h` (cone corner) or
-  `sinh n > 1/10` and weight `1` (corner at `∞`);
-* wall 2: the band `|sinh n| < 1/80` with `|horoX + 1/2| < foldA₀ + 1/2` inside `R₂` and
-  `cos(θ₁ - φ) > 0` outside the apex zone (erratum 2: the cone corner is the pure wall-2 bridge
-  there).
-The values of `foldE` on the walls (`foldE_wall_zero_re`, `foldE_wall_one_re`,
-`foldE_wall_two_re`) are the one-sided wall images required by `bijOn_of_local'` before the
-mirror.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -27,13 +7,11 @@ noncomputable section
 open Complex Filter Set Metric
 open scoped ComplexConjugate ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace ConeShape
 
 variable (σ : ConeShape)
-
-/-! ### Behaviour of the coordinates under the reflections -/
 
 theorem cuspZeroHeight_refl_zero (z : ℂ) : cuspZeroHeight (σ.refl 0 z) = cuspZeroHeight z := by
   simp [cuspZeroHeight, refl, normSq_apply]
@@ -67,8 +45,6 @@ theorem continuousAt_refl (i : Fin 3) {z : ℂ} (hz : 0 < z.im) : ContinuousAt (
   · change ContinuousAt (fun z : ℂ => (σ.centre : ℂ) + 1 / 16 / (conj z - σ.centre)) z
     exact continuousAt_const.add (continuousAt_const.div
       (continuous_conj.continuousAt.sub continuousAt_const) (σ.conj_centre_ne hz))
-
-/-! ### The wall sets -/
 
 def wallSetZero : Set ℂ :=
   {z | 0 < z.im ∧ |horoX z| < -σ.foldB₀ ∧ σ.blendFn z < -1 / 2 ∧ σ.foldH < σ.etaOne z}
@@ -152,8 +128,6 @@ theorem isOpen_wallSet (hθ : σ.θ₂ = 0) (i : Fin 3) : IsOpen (σ.wallSet i) 
         exact Or.inr ⟨hwd, hwc⟩
     filter_upwards [hup, hse, h0e, h1e] with w hw hws hw0 hw1
     exact ⟨hw, hws, hw0, hw1⟩
-
-/-! ### Wall identities of `foldE` -/
 
 section Identities
 
@@ -263,8 +237,6 @@ theorem foldE_refl_two {p : ℕ} (hpθ : σ.θ₁ * p = Real.pi) {z : ℂ} (hz :
 
 end Identities
 
-/-! ### Coordinates on the walls -/
-
 theorem discOne_of_wallOne {z : ℂ} (hx : z.re = σ.width) (hz : 0 < z.im) :
     σ.discOne z = (((z.im - σ.vertexOne.im) / (z.im + σ.vertexOne.im) : ℝ) : ℂ) := by
   have hv := σ.vertexOne_im_pos
@@ -358,8 +330,6 @@ theorem re_bound_of_bridgeTwo_real (hθ : σ.θ₂ = 0) {z : ℂ} (hz : z ∈ σ
   constructor
   · have := neg_abs_le ((σ.bridgeTwo z).re - 3 / 2); linarith
   · have := le_abs_self ((σ.bridgeTwo z).re + 3 / 2); linarith
-
-/-! ### The walls lie in the wall sets -/
 
 section WallSets
 
@@ -465,8 +435,6 @@ theorem foldWall_subset_wallSet (i : Fin 3) : σ.foldWall i ⊆ σ.wallSet i := 
       exact hr
 
 end WallSets
-
-/-! ### Values of `foldE` on the walls -/
 
 theorem bridgeZero_im_of_wallZero {z : ℂ} (hx : z.re = 0) : (σ.bridgeZero z).im = 0 := by
   rw [bridgeZero, outerBridge, hx]
@@ -697,4 +665,4 @@ end Values
 
 end ConeShape
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

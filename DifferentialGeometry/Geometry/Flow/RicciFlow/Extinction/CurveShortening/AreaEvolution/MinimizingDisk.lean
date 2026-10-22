@@ -15,7 +15,7 @@ open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+namespace DifferentialGeometry.RicciFlow.Extinction.Width
 
 open CurveShortening
 
@@ -41,7 +41,6 @@ theorem SmoothDisk.integrableOn_scalar_mul_conformalFactor
       u.conformalFactor g ⟨z, hz⟩ from dite_eq_left hz]
   rw [SmoothDisk.conformalFactor_eq_diskMapConformalCoefficient u g ⟨hUeq, N, hN, hDN, hUN⟩,
     hUeq ⟨z, hz⟩]
-
 
 omit [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ Q] [T2Space Q] [CompactSpace Q] in
 theorem SmoothDisk.nonconstant_of_embedded_trace
@@ -123,7 +122,6 @@ theorem SmoothDisk.intervalIntegrable_boundaryNormalVelocityError_isotopy
   exact ((hcont.comp sigma.smooth_lift.continuous).mul
     (sigma.smooth_lift.continuous_deriv (by simp))).intervalIntegrable 0 1
 
-
 variable [SigmaCompactSpace Q]
 
 private theorem leastArea_slope_le_of_minimizingDisk_and_boundaryIsotopy
@@ -203,8 +201,6 @@ private theorem leastArea_slope_le_of_minimizingDisk_and_boundaryIsotopy
   refine ⟨δ, hδ, fun h hh hb => ?_⟩
   linarith [hbound h hh hb]
 
-
-
 private theorem leastArea_slope_le_of_minimizingDisk
     {D : RealTimeInterval} {a b : ℝ}
     (B : RicciBackground (I := 𝓘(ℝ, E)) (M := Q) D a b)
@@ -282,7 +278,7 @@ private theorem leastArea_slope_le_of_minimizingDisk
   rw [herr] at hres
   exact hres
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+end DifferentialGeometry.RicciFlow.Extinction.Width
 
 end
 
@@ -296,7 +292,7 @@ open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 open Surgery.Topology
 
@@ -380,7 +376,7 @@ private theorem leastArea_slope_le_of_conformal_minimizing_disk_standardModel
   rw [hA (t + h) hth, hA t htcc, herr] at hresult
   exact hresult
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 end
 
@@ -394,7 +390,7 @@ open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 open Surgery.Topology
 
@@ -432,7 +428,6 @@ private theorem minimizing_comp_diffeomorph
     exact Φ.symm_apply_apply (u.map z)
   rw [hu]
   exact hm
-
 
 omit [T2Space A] [CompactSpace A] [SigmaCompactSpace A] [IsManifold 𝓘(ℝ, E) ∞ A] in
 theorem leastArea_slope_le_of_conformal_minimizing_disk
@@ -506,7 +501,7 @@ theorem leastArea_slope_le_of_conformal_minimizing_disk
       ⟨ht.1, ht.2.le⟩ ((uniqueDiffOn_Icc B.lt) t ⟨ht.1, ht.2.le⟩)
   simpa only [hA, hscalar, herr] using hslope
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 end
 

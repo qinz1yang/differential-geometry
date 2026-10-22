@@ -4,17 +4,12 @@ import DifferentialGeometry.Geometry.Geodesic.Maximal.Interval
 import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusGluing
 import DifferentialGeometry.Topology.LoopSpace.CircleDegree
 
-/-!
-# P2A-13 (step 1a): a geodesic with a zero-velocity instant is constant; embedded loops have
-nowhere-vanishing velocity.
--/
-
 set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology Bundle Set
-open DifferentialGeometry.Geometry.Riemannian.Geodesic GC.Endpoint
+open DifferentialGeometry.Geometry.Riemannian.Geodesic DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 section
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -39,7 +34,6 @@ theorem geodesic_const_of_zero_velocity_P2A (g : SmoothRiemannianMetric I M) {γ
 
 end
 
-/-- A topologically embedded smooth geodesic loop in the torus has non-vanishing velocity. -/
 theorem loop_velocity_ne_zero_P2A
     (g : SmoothRiemannianMetric torusModel Torus) (loop : freeLoop Torus)
     (hemb : Topology.IsEmbedding loop)
@@ -61,4 +55,4 @@ theorem loop_velocity_ne_zero_P2A
     norm_num at this
   exact this h01.symm
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

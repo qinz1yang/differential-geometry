@@ -3,23 +3,6 @@ import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.LPA05DiscCoreEmbedd
 import DifferentialGeometry.Topology.VectorBundle.DiscCoreConnected74
 import DifferentialGeometry.Topology.Manifold.MorseHalfSpaceSmooth
 
-/-!
-# Draft 74, G32: the solid parametrization of a LFR54 disc core
-
-Lane C14-REG-CHAIN (by S-REG-CHAIN3), G32. A sublevel `A` of the original source `X` carried by
-an ambient partial diffeomorphism `Ψ : X ⇀ Nc` onto the disc core
-`D_T = {y | ‖(D.symm y).2‖ ≤ T}` of a disc bundle `D : E ≃ Nc` over a compact connected base
-(the data of LPA05's sublevel clauses) is a `SolidParam74`:
-
-* `SolidParam74.ofDiscCore74`: the piece is the core with the boundary charts of
-  `discCoreChartedSpace`, re-expressed in the model `𝓡∂ 3` (`morseHalfSpaceEuclideanChartedSpace`);
-  the map is `y ↦ Ψ⁻¹ y`; its smooth embedding is `discCore_comp_isSmoothEmbedding_R74` after the
-  source model change; compact (`isCompact_discCore`), connected (`connectedSpace_discCore_R74`),
-  second countable (σ-compact charted space).
-* `Diffeomorph.ofMorseSource74` / `ofMorseTarget74`: the model change of the diffeomorphisms of
-  LPA05's clauses (`morseModelWithCornersHalfSpace 2` ↔ `𝓡∂ 3`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -27,7 +10,7 @@ noncomputable section
 open Set Function Bundle Manifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 open DifferentialGeometry DifferentialGeometry.Topology
 open DifferentialGeometry.Topology.VectorBundle
@@ -51,8 +34,6 @@ variable {E' : Type} [NormedAddCommGroup E'] [NormedSpace ℝ E'] {H' : Type}
   {M : Type} [TopologicalSpace M] [ChartedSpace (MorseHalfSpace 2) M]
   {Y : Type} [TopologicalSpace Y] [ChartedSpace H' Y]
 
-/-- **Source model change.** A diffeomorphism out of a manifold with the Morse boundary charts is a
-diffeomorphism out of the same space with the charts in the model `𝓡∂ 3`. -/
 def Diffeomorph.ofMorseSource74 (Φ : Diffeomorph (morseModelWithCornersHalfSpace 2) J M Y ∞) :
     letI := morseHalfSpaceEuclideanChartedSpace 2 M
     Diffeomorph (𝓡∂ 3) J M Y ∞ :=
@@ -69,8 +50,6 @@ def Diffeomorph.ofMorseSource74 (Φ : Diffeomorph (morseModelWithCornersHalfSpac
         (morseEuclideanCoordinates 2)
         (morseHalfSpaceHomeomorphism_model 2) J).mpr Φ.symm.contMDiff }
 
-/-- **Target model change.** A diffeomorphism into a manifold with the Morse boundary charts is a
-diffeomorphism into the same space with the charts in the model `𝓡∂ 3`. -/
 def Diffeomorph.ofMorseTarget74 (Φ : Diffeomorph J (morseModelWithCornersHalfSpace 2) Y M ∞) :
     letI := morseHalfSpaceEuclideanChartedSpace 2 M
     Diffeomorph J (𝓡∂ 3) Y M ∞ :=
@@ -106,7 +85,6 @@ variable {EB F : Type} [NormedAddCommGroup EB] [NormedSpace ℝ EB]
   {N : Type} [TopologicalSpace N] [T2Space N] [ChartedSpace E3 N]
 
 omit [CompactSpace B] [ConnectedSpace B] [T2Space N] in
-/-- The disc core is a manifold for its Morse boundary charts. -/
 theorem discCore_isManifold_R74
     (D : Diffeomorph (IB.prod 𝓘(ℝ, F)) I3 (TotalSpace F V) N ∞)
     (hd : Module.finrank ℝ (EB × F) = 2 + 1) (T : ℝ) (hT : 0 < T) :
@@ -120,8 +98,6 @@ theorem discCore_isManifold_R74
   exact DifferentialGeometry.Manifold.Homeomorph.instIsManifoldPullback
     (I := morseModelWithCornersHalfSpace 2) (n := ∞) (discCoreHomeomorph D T).symm
 
-/-- **The solid parametrization of a LFR54 disc core** (D74-8): the core with its boundary charts
-in the model `𝓡∂ 3`, mapped to `X` by `Ψ⁻¹`. -/
 def SolidParam74.ofDiscCore74 {A : Set X}
     (D : Diffeomorph (IB.prod 𝓘(ℝ, F)) I3 (TotalSpace F V) N ∞)
     (hd : Module.finrank ℝ (EB × F) = 2 + 1) (T : ℝ) (hT : 0 < T)
@@ -172,4 +148,4 @@ def SolidParam74.ofDiscCore74 {A : Set X}
 
 end DiscCore
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

@@ -2,14 +2,6 @@ import DifferentialGeometry.Geometry.Geodesic.Convergence.BufferedGeodesicEquati
 import DifferentialGeometry.Geometry.Geodesic.Flow.VelocityLift
 import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.SmoothSpray
 
-/-!
-# The literal inverse lift is the actual source geodesic flow
-
-An open neighborhood of the complete minimizing interval lies in the same inverse-map domain.
-The native integral-curve uniqueness theorem identifies its velocity lift with the source flow,
-including the endpoint and a zero-length interval, without completeness of the source metric.
--/
-
 set_option autoImplicit false
 
 noncomputable section

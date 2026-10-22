@@ -21,7 +21,6 @@ def normalCovector : F →L[ℝ] ℝ :=
   (ω b)⁻¹ • ((_root_.ContinuousAlternatingMap.apply ℝ E ℝ b).comp
     ((_root_.ContinuousAlternatingMap.compContinuousLinearMapCLM L).comp Ω.curryLeft))
 
-
 theorem normalCovector_spec (hω : ω ≠ 0) (v : F) (u : Fin m → E) :
     Ω (Matrix.vecCons v (L ∘ u)) = normalCovector hm ω Ω L v * ω u := by
   let b := Module.finBasisOfFinrankEq ℝ E hm
@@ -39,7 +38,6 @@ theorem normalCovector_spec (hω : ω ≠ 0) (v : F) (u : Fin m → E) :
   rw [h₁, h₂]
   field_simp
 
-
 theorem normalCovector_unique (hω : ω ≠ 0) (ν : F →L[ℝ] ℝ)
     (hν : ∀ v u, Ω (Matrix.vecCons v (L ∘ u)) = ν v * ω u) :
     ν = normalCovector hm ω Ω L := by
@@ -48,7 +46,6 @@ theorem normalCovector_unique (hω : ω ≠ 0) (ν : F →L[ℝ] ℝ)
     (fun h => hω (_root_.ContinuousAlternatingMap.toAlternatingMap_injective h))
   ext v
   exact mul_right_cancel₀ hb ((hν v b).symm.trans (normalCovector_spec hm ω Ω L hω v b))
-
 
 theorem normalCovector_apply_basis (hω : ω ≠ 0) (b : Basis (Fin m) ℝ E) (v : F) :
     normalCovector hm ω Ω L v = Ω (Matrix.vecCons v (L ∘ b)) / ω b := by
@@ -88,13 +85,11 @@ theorem normalCovector_apply_eq_zero_iff (hω : ω ≠ 0)
   change LinearIndependent ℝ (Fin.cons v (L ∘ b)) ↔ v ∉ L.range
   rw [linearIndependent_finCons, hs, and_iff_right hi]
 
-
 theorem ker_normalCovector (hω : ω ≠ 0)
     (hF : finrank ℝ F = m + 1) (hΩ : Ω ≠ 0) (hL : Function.Injective L) :
     (normalCovector hm ω Ω L).ker = L.range := by
   ext v
   exact normalCovector_apply_eq_zero_iff hm ω Ω L hω hF hΩ hL v
-
 
 theorem normalCovector_ne_zero (hω : ω ≠ 0)
     (hF : finrank ℝ F = m + 1) (hΩ : Ω ≠ 0) (hL : Function.Injective L) :
@@ -120,7 +115,6 @@ theorem normalCovector_smul_pos_iff (hω : ω ≠ 0) {a b : ℝ} (ha : 0 < a) (h
     0 < normalCovector hm (a • ω) (b • Ω) L v ↔ 0 < normalCovector hm ω Ω L v := by
   rw [normalCovector_smul hm ω Ω L hω a b ha.ne', smul_apply,
     smul_eq_mul, mul_pos_iff_of_pos_left (div_pos hb ha)]
-
 
 theorem normalCovector_surjective (hω : ω ≠ 0)
     (hF : finrank ℝ F = m + 1) (hΩ : Ω ≠ 0) (hL : Function.Injective L) :

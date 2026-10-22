@@ -1,5 +1,5 @@
 import Batteries.Tactic.OpenPrivate
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.UniformFineCutoffScaffold
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.UniformFineCutoffScaffoldPortC11P
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Cutoff.UniformDebit
 
 open private distanceScalar_toRetainedCoreEvent from
@@ -11,10 +11,10 @@ noncomputable section
 open Set Manifold
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -28,15 +28,12 @@ private local instance {P : OrientedThreeStage.{u}} {a s : ℝ}
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel
       G.terminalRegularOpen.isOpen)
 
-/-- One scaffold and recenter constant precede all initial metrics. Actual
-pinching, strong-neck and fine-cut suppliers then construct the finite-horizon
-step with parameters carrying that same pair and the same-event volume debit. -/
 theorem exists_uniform_scaffold_surgery_step_with_radial_coordinates_with_distance_scalars :
     ∃ Cdist : ℝ≥0, 1 ≤ Cdist ∧
   ∃ (fixed : StaticCapScaffold) (recenterConstant : ℝ),
   (4 ≤ recenterConstant ∧ ∃ (A : ℝ) (hA : 0 < A),
     fixed = StaticCapScaffold.ofCollarLength A hA ∧
-    DifferentialGeometry.PDE.RicciFlow.StandardCap.StaticCollarAdmits.{0, 0, u} A hA) ∧
+    DifferentialGeometry.RicciFlow.StandardCap.StaticCollarAdmits.{0, 0, u} A hA) ∧
   ∀ (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric),
   ∀ (B εbar : ℝ), 0 < B → 0 < εbar →
   ∀ Ctime : ℝ≥0,
@@ -360,7 +357,6 @@ theorem exists_uniform_scaffold_surgery_step_with_radial_coordinates_with_distan
     exact distanceScalar_toRetainedCoreEvent Eappend hOldAppend (hDistanceE hacc hD)
   · exact exists_compact_volume_debit_of_incoming_eq Eappend G L hEG hEL _ hvol
 
-/-- Forget the distance certificate from the same producer result. -/
 theorem exists_uniform_scaffold_surgery_step_with_radial_coordinates :
   ∃ (fixed : StaticCapScaffold) (recenterConstant : ℝ), 4 ≤ recenterConstant ∧
   ∀ (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric),
@@ -488,7 +484,6 @@ theorem exists_uniform_scaffold_surgery_step_with_radial_coordinates :
     distanceProjectionfield62, distanceProjectionfield63, ?_⟩
   exact distanceProjectionh64.2
 
-/-- Forget the radial certificate from the same stronger producer result. -/
 theorem exists_uniform_scaffold_surgery_step :
   ∃ (fixed : StaticCapScaffold) (recenterConstant : ℝ), 4 ≤ recenterConstant ∧
   ∀ (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric),
@@ -611,7 +606,6 @@ theorem exists_uniform_scaffold_surgery_step :
   obtain ⟨radialProjectionx65, _⟩ := radialProjectionh63.1
   exact ⟨radialProjectionx65⟩
 
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end

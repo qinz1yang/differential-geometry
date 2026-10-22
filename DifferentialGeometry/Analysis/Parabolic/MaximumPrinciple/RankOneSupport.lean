@@ -76,7 +76,7 @@ theorem exists_first_null
           let hwcont : ContinuousOn (fun u : Real => q u w) (Set.Icc a b) :=
             hcont.comp (continuous_id.prodMk continuous_const).continuousOn
               (fun _u hu => ⟨hu, hwK⟩)
-          DifferentialGeometry.PDE.RicciFlow.exists_left_neg_of_continuousOn
+          DifferentialGeometry.RicciFlow.exists_left_neg_of_continuousOn
             (a := a) (b := t) (c := b) hat ht.2
             hwcont hneg
         have hrbad : (r, w) ∈ bad :=
@@ -148,7 +148,7 @@ theorem exists_first_null_of_compact_representatives
         let hwcont : ContinuousOn (fun u : Real => q u w') (Set.Icc a b) :=
           hcont.comp (continuous_id.prodMk continuous_const).continuousOn
             (fun _u hu => ⟨hu, hw'K⟩)
-        DifferentialGeometry.PDE.RicciFlow.exists_left_neg_of_continuousOn
+        DifferentialGeometry.RicciFlow.exists_left_neg_of_continuousOn
           (a := a) (b := t) (c := b) hat ht.2 hwcont hneg'
       have hrbad : (r, w') ∈ bad :=
         ⟨⟨hrab, hw'K⟩, le_of_lt hrneg⟩

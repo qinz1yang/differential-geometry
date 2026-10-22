@@ -3,11 +3,6 @@ import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInwardGeodesic
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryGeodesicRegularity
 import DifferentialGeometry.Geometry.Geodesic.Local
 
-/-!
-Strictly inward chart velocities launch geodesic equations for the original metric
-on a positive interval in the genuine interior, by local ambient metric extension.
--/
-
 set_option autoImplicit false
 
 noncomputable section

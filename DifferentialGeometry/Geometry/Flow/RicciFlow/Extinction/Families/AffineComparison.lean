@@ -9,7 +9,7 @@ open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+namespace DifferentialGeometry.RicciFlow.Extinction.Families
 
 open CurveShortening
 
@@ -133,14 +133,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [SigmaCompactSpace Q] [hT2 : T2Space Q] [hCompact : CompactSpace Q]
     [hNonempty : Nonempty Q] [hBoundary : I.Boundaryless]
 
-
 def halfScalarMinimum (G : SolutionFamily (I := I) (M := Q)) (t : ℝ) : ℝ :=
   scalarMinimum G t / 2
 
-
 def scalarComparisonBound (G : SolutionFamily (I := I) (M := Q)) (a b : ℝ) : ℝ :=
   sSup ((fun t => |halfScalarMinimum G t|) '' Icc a b)
-
 
 def affineComparison (G : SolutionFamily (I := I) (M := Q)) (s t z : ℝ) : ℝ :=
   (areaIntegratingFactor G s t)⁻¹ *
@@ -237,7 +234,6 @@ theorem rfs_width_flow_background
     exact (hmax v hv).trans_eq hM.symm
   exact ⟨hcontinuous, hattain, (abs_nonneg _).trans (hbound t ht), hbound, t, ht, hM.symm⟩
 
-
 omit [SigmaCompactSpace Q] hBoundary hConnected in
 theorem areaIntegratingFactor_continuousOn
     (B : RicciBackground (I := I) (M := Q) D a b) {s : ℝ} (hs : s ∈ Icc a b) :
@@ -280,4 +276,4 @@ theorem rfs_width_affine_comparison
     have ht' : t ∈ Icc a b := ⟨hs.1.trans ht.1, ht.2⟩
     simpa only [affineComparison_eq_affine] using affine_lipschitz hs ht' ht.1 hM hbound z z'
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+end DifferentialGeometry.RicciFlow.Extinction.Families

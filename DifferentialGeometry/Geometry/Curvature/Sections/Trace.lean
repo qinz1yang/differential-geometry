@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Curvature.Riemann.RawFields
 import DifferentialGeometry.Tensor.RSTensor.Field
+
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
@@ -17,11 +18,9 @@ variable {H : Type*} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-
 section MetricTrace
 
 variable {Idx : Type*} [Fintype Idx]
-
 
 def ricciRealizesRm04TraceInFrame
     (Ric : RawTwoTensorField (I := I) (M := M))
@@ -62,7 +61,6 @@ theorem scalarCurvatureFromRicciTraceInFrame_apply
       ∑ i : Idx, ∑ j : Idx, gInv x i j * Ric x (frame i x) (frame j x) := by
   exact scalarFromRicciTraceInFrame_apply (I := I) Ric gInv frame x
 
-
 def scalarRealizesRicciTraceInFrame
     (scalar : M -> Real)
     (Ric : RawTwoTensorField (I := I) (M := M))
@@ -81,7 +79,6 @@ theorem scalar_eq_trace
     scalar x =
       ∑ i : Idx, ∑ j : Idx, gInv x i j * Ric x (frame i x) (frame j x) := by
   simpa [scalarFromRicciTraceInFrame] using hScalar x
-
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 theorem scalarCurvatureFromRicciTraceInFrame_realizes

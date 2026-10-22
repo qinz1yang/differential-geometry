@@ -7,10 +7,10 @@ noncomputable section
 open Set Filter Bundle
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman
 open DifferentialGeometry.Tensor.Coordinates (chartModelBasis)
 open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
 
@@ -264,4 +264,4 @@ theorem linearIndependent_historyLJacobiField {B₀ : ℝ}
 
 end LFamilyChain
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

@@ -18,7 +18,7 @@ open DifferentialGeometry.Geometry.Riemannian.HopfRinow
 open DifferentialGeometry.Geometry.Riemannian.Variation
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 private theorem convexOn_of_approx_lower_support {D : Set ℝ} {f : ℝ → ℝ}
     (hD : Convex ℝ D) (hf : ContinuousOn f D)
@@ -280,6 +280,6 @@ theorem convexOn_sq_sub_sq_of_sectional_nonnegative_on_minimizing_lenses
       rw [second_deriv_sq_sub_sq hw, hvalue]
       nlinarith [mul_nonneg hdelta.le (sq_nonneg (deriv w x))]
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 end

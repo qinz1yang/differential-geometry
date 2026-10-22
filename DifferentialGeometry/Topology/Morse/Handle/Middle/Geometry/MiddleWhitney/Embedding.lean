@@ -127,7 +127,6 @@ theorem isThin_leftSphere (D : GradientLikeStrip I f a b crit) (q : M) (hq : q �
       change D.flow (f q - ε - c) (d.χ (d.sphereParam ε (emb i s t))) = _
       rw [hemb, hscale, hwy]
 
-
 theorem isThin_rightSphere (D : GradientLikeStrip I f a b crit) (p : M) (hp : p ∈ crit) {ε : ℝ}
     (hε : 0 < ε) (hR : 2 * ε < (D.chart p hp).R ^ 2) (c : ℝ) :
     IndexOnePartner.isThin I (n - (D.chart p hp).k - 1) (D.rightSphere p hp ε c) := by
@@ -227,7 +226,6 @@ theorem isThin_rightSphere (D : GradientLikeStrip I f a b crit) (p : M) (hp : p 
       rw [hYw]
       exact d.mem_ball_of_le (d.morseNorm_le_R_of_mem_rightModelSphere hR.le hy)
     · simp only [hYw, hd]
-
 
 theorem exists_whitney_smoothing (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     (D : GradientLikeStrip I f a b crit) {c κ : ℝ} (hκ : 0 < κ) (hcκ : a ≤ c - κ ∧ c + κ ≤ b)
@@ -763,7 +761,6 @@ theorem exists_whitney_smoothing (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
         ← hFψ y (hband_mono _ (r / 2) (by positivity) (by linarith) hyb)]
       exact hFO y hy hy4
 
-
 theorem exists_whitney_embedding (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : GradientLikeStrip I f a b crit)
     {p q : M} (hp : p ∈ crit) (hq : q ∈ crit) {ℓ : ℕ} (hkp : (D.chart p hp).k = ℓ)
     (hkq : (D.chart q hq).k = ℓ + 1) (h6 : 6 ≤ n) (hℓ : 2 ≤ ℓ) (hℓn : ℓ + 3 ≤ n)
@@ -1017,7 +1014,6 @@ theorem exists_whitney_embedding (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gr
         · have h' : ℓ = 2 := by omega
           exact hnS₂ (Or.inr (by simpa [h'] using hR))
 
-
 theorem whitneyDisc_of_embedding (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : GradientLikeStrip I f a b crit)
     {p q : M} (hp : p ∈ crit) (hq : q ∈ crit) {ε c : ℝ} (hv : D.sardValid ε p hq hp)
     {x₁ x₂ : M} {r : ℝ} (hr : 0 < r) (hr4 : r < 1 / 4) {N : Set (Fin 2 → ℝ)}
@@ -1200,7 +1196,6 @@ theorem whitneyDisc_of_embedding (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gr
     exact hcol.corner₁
   · rw [hcorner 1 (by norm_num)]
     exact hcol.corner₂
-
 
 end GradientLikeStrip
 

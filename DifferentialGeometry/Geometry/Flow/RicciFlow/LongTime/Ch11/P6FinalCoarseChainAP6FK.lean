@@ -1,29 +1,20 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6KRouteHIFinalP6HF
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6AncientWitnessP6D
 
-/-!
-# final 核粗常数暴露链 A：P6HF prefix（O-CH11-FINCOARSE G1，后缀 `_P6FK`）
-
-`false_of_selection_finalSlab_lateHI_prefix_P6HF` 的 C 暴露孪生：原定理 `∃ C, 1 ≤ C ∧ Body_HF C` 由
-`P6AncientWitnessP6D` 的 `∃ C, 1 ≤ C ∧ Body_0 C` 经「对任意 `C` 与 `Body_0 C`」的匿名映射证出；本文件把该映射
-单列为 `∀ C, 1 ≤ C → Body_0 C → Body_HF C`（证明体逐字；生成器 build-logs/scratch/O-CH11-FINCOARSE/g1.py，
-照 CX-OUTER2 `P6CoarseChainACXOU2` 的做法）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal Topology ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
 namespace ObservedHistory
 
@@ -31,8 +22,6 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
-
-/-- 标量按 stage 指标搬运（`m = m'`、度量 `g = stageMetric m v`、`HEq` 点）。 -/
 private theorem scalar_congr_P6HFH (H : ObservedHistory.{u}) {m m' : Fin (H.eventCount + 1)}
     (hm : m = m') (v : ℝ) (g : (H.stage m).Metric) (hg : g = H.stageMetric m v)
     (p : (H.stage m).Carrier) (p' : (H.stage m').Carrier) (hp : HEq p p') :
@@ -42,7 +31,6 @@ private theorem scalar_congr_P6HFH (H : ObservedHistory.{u}) {m m' : Fin (H.even
   obtain rfl := eq_of_heq hp
   rfl
 
-/-- 基点标量：final 截断 history `E` 层 = K 层（同实时刻、`HEq` 点）。 -/
 private theorem scalar_eq_final_P6HFH (K : RetainedCoreHistory.{u})
     (hfin : K.time (Fin.last K.eventCount) < K.horizon) {T : ℝ}
     (hT : K.time (Fin.last K.eventCount) < T) (hTs : T < K.horizon) :
@@ -312,7 +300,6 @@ theorem false_of_selection_finalSlab_lateHI_prefix_exp_P6FK :
   subst hKh
   obtain rfl : G = fun n => ((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming le_rfl
       ((htl n).trans (htK n)) le_rfl := funext hG
-  -- E 层（`Hs n` = final 截断 history）的基点对象
   let Hs : ℕ → ObservedHistory.{u} := fun n =>
     (((K n).prefixAt (Fin.last (K n).eventCount)).extendAt ((K n).prefixAt_time_last _)
       (((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming le_rfl ((htl n).trans (htK n))
@@ -333,7 +320,6 @@ theorem false_of_selection_finalSlab_lateHI_prefix_exp_P6FK :
       ((K n).prefixAt_time_last _) (((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming
         le_rfl ((htl n).trans (htK n)) le_rfl) ((K n).final_initial ((htl n).trans (htK n)))
       (htl n) (htK n)).toHistory := fun _ => rfl
-  -- 1. lateHI kernel 在 E 上给 htraced（E 层 trace-local 前提由 final 桥从 K 层拉回）
   obtain ⟨ψ, hψ, hall⟩ := exists_subseq_htraced_extendAt_lateHI_P6LT
     (H := fun n => (K n).prefixAt (Fin.last (K n).eventCount))
     (G := fun n => ((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming le_rfl
@@ -346,10 +332,8 @@ theorem false_of_selection_finalSlab_lateHI_prefix_exp_P6FK :
     (hkappa_seq_final_P6M hHs' hσ' hysK hkappa) hε hεX hεN hqs
     (hwit_seq_final_P6M hHs' hσ' hysK hwit)
     (hbcad_seq_final_P6M hHs' hσ' hysK hbcad)
-  -- 2. htraced 回 K
   have hallK : ∀ T : ℝ, 0 < T → DepthExtendable (fun n => (K n).toHistory) σ y R ψ T :=
     fun T hT => depthExtendable_final_P6M hHs' hσ' hysK (hall T hT)
-  -- 3. P6D G2 直接在 K 上
   have hR : ∀ n, 0 < R n := fun n => by
     rw [hRn n]
     exact (lt_of_lt_of_le (by positivity) (hqcan n)).trans (hqR n)
@@ -375,10 +359,9 @@ theorem false_of_selection_finalSlab_lateHI_prefix_exp_P6FK :
     (fun D T hD hT => hψ.tendsto_atTop.eventually (hpinchK D T hD hT)) (fun m => hqs (ψ m))
     (fun m => hqd (ψ m)) (fun D T hD hT => hψ.tendsto_atTop.eventually (hwit D T hD hT))
     (fun D T hD hT => hψ.tendsto_atTop.eventually (hderivK D T hD hT))
-  -- 4. AD-good
   exact false_of_not_good_of_eventually_good_P6L hC1 hC2 hCt (fun m => (K (ψ m)).toHistory)
     (fun m => σ (ψ m)) (fun m => y (ψ m)) (fun m => hsel (ψ m)) ⟨ψ', hψ', hev⟩
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

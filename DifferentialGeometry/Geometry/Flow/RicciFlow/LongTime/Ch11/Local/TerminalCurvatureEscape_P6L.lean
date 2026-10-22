@@ -3,24 +3,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalSca
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.TerminalScalarBall_P6L
 import DifferentialGeometry.Geometry.Metric.Distance.Ball
 
-/-!
-# L6-A 第 3 层：`TerminalCurvatureEscape` 的局部化（`_P6L`，合同表 §3 行 5–6）
-
-局部化合同 `docs/geometrization/chapter8/design-C11-P6-localization-contract-20261006.md`
-§1.4 与 §2 (G)：
-* `exists_terminal_scalar_escape_radius_of_derivative_bounds`（`ST/TerminalCurvatureEscape:166`）：
-  `hgradient` 只经 `TerminalScalarBall:110` 在 `x n` 的 r₀-小球上用 ⇒ 限于 `U n`，加移动球包含
-  `hU n : ∀ᶠ t in 𝓝[<] s n, B_t(x n, 2·localPropagationRadius C/√(2 Q n)) ⊆ U n`
-  （与 G6 `TerminalScalarBall_P6L` 同形，叶子换 `_P6L`）。
-  `D` / `htime`（final-slab 导数界）只为闭球紧致（原 l.241）⇒ **删去**，紧致改由无前提的
-  `TerminalLimitMetric.isCompact_scalar_sublevel`（`ST/TerminalScalarSublevel:28`）给。
-* private `terminal_level_sublevel_isCompact`（`:292`）删 `D`/`htime` 后即
-  `isCompact_scalar_sublevel`，不再单独复制；private `exists_terminal_scalar_level_minimizers`
-  （`:303`）与 `exists_terminal_minimizing_segments_at_scalar_escape_radius`（`:358`）删 `D`/`htime`。
-* 无前提的 private 引理 `:12,:44,:63,:139` 原样复制为 private `_P6L`（合同 §1.2，不 `open private`）。
-证明体照抄；结论逐字。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -28,7 +10,7 @@ noncomputable section
 open Set Filter
 open scoped Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private theorem exists_radius_of_not_eventually_bounded_P6L
     {M : ℕ → Type*} (d : ∀ n, M n → ℝ≥0∞) (f : ∀ n, M n → ℝ)
@@ -149,10 +131,9 @@ private theorem exists_subsequence_radius_escape_P6L
   · apply tendsto_atTop_mono (fun n => (hy n).2.2.le)
     exact tendsto_natCast_atTop_atTop (R := ℝ)
 
-
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (CanonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (CanonicalWitness)
 open scoped _root_.Manifold ContDiff NNReal
 
 universe u
@@ -183,13 +164,6 @@ private theorem tendsto_radius_of_inner_bounds_of_escape_P6L
     filter_upwards [hdist.eventually_lt_const hb] with n hn
     exact (ENNReal.toReal_mono (hfinite n) (hupper n)).trans_lt hn
 
-
-
-/-- **`_P6L`（合同 §3 行 5）**：原 `exists_terminal_scalar_escape_radius_of_derivative_bounds`
-（`ST/TerminalCurvatureEscape:166`）。改动：`hgradient` 限于 `U n`；加 `hU`（移动球包含，
-成员关系来源：`TerminalScalarBall:110_P6L` 在 `x n` 处 r₀ = rad_C/(2√2) 小球的路径点距 `x n`
-< 2·rad_C/√(2Q n)）；删 `D`/`htime`（原 l.241 只为闭球紧致，改用无前提的
-`TerminalLimitMetric.isCompact_scalar_sublevel`）。结论逐字。 -/
 theorem exists_terminal_scalar_escape_radius_of_derivative_bounds_P6L
     (P : ℕ → OrientedThreeStage.{u}) (a s : ℕ → ℝ)
     (G : ∀ n, (P n).IncomingSlab (a n) (s n))
@@ -267,15 +241,12 @@ theorem exists_terminal_scalar_escape_radius_of_derivative_bounds_P6L
   · intro y hy
     exact (div_le_iff₀ (hQ n)).mp (hbound y hy)
 
-
 private local instance {P : OrientedThreeStage.{u}} {a s : ℝ}
     (G : P.IncomingSlab a s) : SigmaCompactSpace G.terminalRegularOpen :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel
       G.terminalRegularOpen.isOpen)
 
-/-- **`_P6L`（合同 §3 行 6）**：原 private `exists_terminal_scalar_level_minimizers`（`TCE:303`）。
-改动：删 `D`/`htime`（只经 `:292` 为 sublevel 紧致，改 `isCompact_scalar_sublevel`）。 -/
 private theorem exists_terminal_scalar_level_minimizers_P6L
     (P : ℕ → OrientedThreeStage.{u}) (a s : ℕ → ℝ)
     (G : ∀ n, (P n).IncomingSlab (a n) (s n))
@@ -327,10 +298,6 @@ private theorem exists_terminal_scalar_level_minimizers_P6L
   exact ⟨A, y, gamma, fun _ => rfl, hlevel, hfiniteY, hle,
     fun n => ⟨hzero n, hend n, hsmooth n, hbelow n, hbound n, hdist n⟩⟩
 
-
-/-- **`_P6L`（合同 §3 行 6）**：原 `exists_terminal_minimizing_segments_at_scalar_escape_radius`
-（`TCE:358`）。改动：删 `D`/`htime`（只经 `:303 → :292` 为 sublevel 紧致）。其余前提本就只涉及
-终端极限度量（无 carrier 全局前提）；结论逐字。 -/
 theorem exists_terminal_minimizing_segments_at_scalar_escape_radius_P6L
     (P : ℕ → OrientedThreeStage.{u}) (a s : ℕ → ℝ)
     (G : ∀ n, (P n).IncomingSlab (a n) (s n))
@@ -437,31 +404,4 @@ theorem exists_terminal_minimizing_segments_at_scalar_escape_radius_P6L
   · exact fun n => (hsegments n).2.2.2.2.1
   · exact fun n => (hsegments n).2.2.2.2.2
 
-/-- consumer：原 `TCE:166` 的全局形（carrier 全局 `hgradient`；不需要 `D`/`htime`）由 `_P6L` 版
-（`U n = univ`）推出：escape 半径 + 逃逸点序列的数据可用。 -/
-example (P : ℕ → OrientedThreeStage.{u}) (a s : ℕ → ℝ)
-    (G : ∀ n, (P n).IncomingSlab (a n) (s n))
-    (L : ∀ n, (G n).TerminalLimitMetric)
-    (x : ∀ n, (G n).terminalRegularOpen)
-    (Q : ℕ → ℝ) (hQ : ∀ n, 0 < Q n)
-    (C : ℝ≥0) (q : ℕ → ℝ) (hqQ : ∀ n, q n ≤ Q n)
-    (hgradient : ∀ n, ∀ y : (P n).Carrier, ∀ t ∈ Ioo (a n) (s n),
-      q n < (G n).flow.scalar t y → ∀ v : TangentSpace ThreeModel y,
-        |scalarDifferential (G n).flow t y v| ≤ C * (G n).flow.scalar t y *
-          Real.sqrt ((G n).flow.scalar t y) *
-            Real.sqrt (((G n).flow.base.metric t).inner y v v))
-    (hx : ∀ n, metricScalarAt (L n).metric (x n) ≤ Q n)
-    (hfail : ∃ r : ℝ, 0 < r ∧ ¬ ∃ A : ℝ,
-      ∀ᶠ n in atTop, ∀ y : (G n).terminalRegularOpen,
-        riemannianEDistOf (scaleMetric (Q n) (hQ n) (L n).metric) (x n) y < ENNReal.ofReal r →
-          metricScalarAt (L n).metric y / Q n ≤ A) :
-    ∃ (R : ℝ) (ind : ℕ → ℕ), 0 < R ∧ StrictMono ind ∧
-      ∃ y : ∀ n, (G (ind n)).terminalRegularOpen,
-        Tendsto (fun n => metricScalarAt (L (ind n)).metric (y n) / Q (ind n)) atTop atTop := by
-  obtain ⟨R, ind, hR, hind, -, y, -, -, hscalar⟩ :=
-    exists_terminal_scalar_escape_radius_of_derivative_bounds_P6L P a s G L x Q hQ C q hqQ
-      (fun _ => univ) (fun n y _ => hgradient n y)
-      (fun _ => Eventually.of_forall fun _ => subset_univ _) hx hfail
-  exact ⟨R, ind, hR, hind, y, hscalar⟩
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

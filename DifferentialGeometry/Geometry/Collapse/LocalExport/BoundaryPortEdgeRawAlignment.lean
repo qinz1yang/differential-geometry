@@ -3,31 +3,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimRaw
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightEdge
 import DifferentialGeometry.Geometry.Fibration.ActualEdgeRawAlignmentApplications
 
-/-!
-# EGP03 on the boundary family: fixed raw `edgeB` alignments (lane B-PORT-EDGE, G1)
-
-GENERATED from `Geometry/Fibration/ActualEdgeRawAlignment.lean` (sections `Actual`, `Row`) and
-`…/ActualEdgeRawAlignmentApplications.lean` by `build-logs/scratch/B-PORT-EDGE/gen_egp03.py`
-(tables of `portedge.py`); do not edit by hand, re-run the script.
-
-The closed EGP03 (ER) on the enriched boundary base family `L : LocalPacketsOnB X …` with the
-ACTIVE edge family `L.edgeB` (raw coordinate `egpRaw_BAUGP` = real factor of the `edgeB` chart's
-normalized splitting) and the regional slim family (`sgpRaw_BAUGP`, lane B-PORT-SLIM):
-
-* substitution table as in `BoundaryPortEdgeComparisonList.lean`; parameter lists gain
-  `γ δ εr e T V vs` and the regions `U₁ U₂ Ue₁ Ue₂` (`portedge.fix_param_lists`); every ported
-  declaration `x` ↦ `x_BAUGP`;
-* reused unchanged (generic): `exists_kleinerLott_of_base_eq_KC2`, `egp03_parameters_KC2`,
-  `abs_increment_lt_of_affine_KC2`, `kl_reference_tests_SGP`;
-* boundary twins in place of closed lemmas: `exists_sign_raw_alignment_real_complete_BCG1`
-  (BCG-1: the complete σ-compact form of `exists_sign_raw_alignment_real_KC`, same statement),
-  `LocalPacketsOnB.tsupport_edgeB_cutoff_subset_BAUGA` (FC18 (ii)),
-  `SlimFamilyOn.tsupport_cutoff_subset_BCNT` (in place of `fc18_slim_row`);
-* the ONE substantive difference: LPA01's curvature buffer of the boundary family is asserted at
-  points of `U₁` only; the reference centre `i ∈ edgeB.centres` lies in `U₁` by `edgeB_domain`
-  (`edgeB_centre_mem_U₁_BCNT`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -35,7 +10,7 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Analysis
 
@@ -58,7 +33,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {β : ℕ → ℝ} {Δ σc μ b s b' s' ε γc βc : ℝ}
   {U₁ U₂ : Set X}
 
-/-- The real factor of the edge chart's normalized `b`-splitting at a centre `j`. -/
 def egpChartRaw_BAUGP (F : EdgeFamilyOn X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc U₁ U₂) {j : X}
     (hj : j ∈ F.centres) (x : X) : ℝ :=
   let C := F.chart j hj
@@ -75,8 +49,6 @@ def egpChartRaw_BAUGP (F : EdgeFamilyOn X g hmetric ρ hρ β Δ σc μ b s b' s
   (C.split.toFun x).fst
 
 open Classical in
-/-- The ORIGINAL raw real coordinate `u_j` of the actual edge chart at `j`: the real factor of the
-chart's normalized `b`-splitting (zero off the centres). -/
 def egpRaw_BAUGP (F : EdgeFamilyOn X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc U₁ U₂) (j x : X) : ℝ :=
   if hj : j ∈ F.centres then egpChartRaw_BAUGP F hj x else 0
 
@@ -85,8 +57,6 @@ theorem egpRaw_of_mem_BAUGP (F : EdgeFamilyOn X g hmetric ρ hρ β Δ σc μ b 
   unfold egpRaw_BAUGP
   rw [dite_eq_left hj]
 
-/-- The edge chart's splitting, based at `j` itself (the chart centre is `j`), as a normalized
-rank-one `b`-splitting whose raw coordinate is `egpRaw_BAUGP`. -/
 theorem exists_edge_split_KC2_BAUGP (F : EdgeFamilyOn X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc U₁ U₂)
     {j : X} (hj : j ∈ F.centres) :
     ∃ (Y : Type) (mY : MetricSpace Y), letI := mY
@@ -123,17 +93,11 @@ theorem egpRaw_center_BAUGP (F : EdgeFamilyOn X g hmetric ρ hρ β Δ σc μ b 
   · unfold egpRaw_BAUGP
     rw [dite_eq_right hj]
 
-/-- EGP03: `a_i = 1`, `c_i = 0`. -/
 theorem egp03_self_BAUGP (F : EdgeFamilyOn X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc U₁ U₂) (i x : X) :
     ρ i / ρ i * egpRaw_BAUGP F i x - 1 * egpRaw_BAUGP F i x - ρ i / ρ i * egpRaw_BAUGP F i i = 0 := by
   rw [div_self (hρ i).ne', egpRaw_center_BAUGP]
   ring
 
-/-- **EGP03's side clauses for the edge reference splitting**: for `b ≤ min(1/(1000L), δ/100)`
-(`L = 10⁶Δ`) the original edge splitting at `i` (raw coordinate `u_i = egpRaw_BAUGP`) has tested ball
-containing `B(i, 100L)`, distortion at most `δ` there, and every target of radius `< 20L` lifts
-into `B(i, 21L)` to error `< δ` (reference units). The slim ones are C14-SGP's
-`sgp02_reference_tests`. -/
 theorem egp03_reference_tests_BAUGP (F : EdgeFamilyOn X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc U₁ U₂)
     {δ : ℝ} (hΔ : 1 ≤ Δ) (hb : b ≤ min (1 / (1000 * (1000000 * Δ))) (δ / 100)) {i : X}
     (hi : i ∈ F.centres) :
@@ -164,12 +128,6 @@ end Actual
 
 section Row
 
-/-- **EGP03 (ER) on the actual LC87 family with packet (iv).** Fix `Δ ≥ 1`, the exclusion
-quality `β₂ < 10⁻⁶` and `E > 0`. There are a curvature radius `Lc` (asked of LPA01's buffer) and a
-raw quality `η₀` such that for EVERY actual family `L` with `b, β₁ ≤ η₀`, `s < 10⁻⁶`, `Lc ≤ Lmax`,
-`10⁶ΔΛ < 10⁻⁵` and packet (iv)'s `μ, τ ≤ 1/100`, every edge centre `i` and every listed
-`j ∈ J_e ∪ J_s` have one sign `a_j` with `|s_j u_j − a_j u_i − s_j u_j(i)| < E` on
-`B(i, 600Δρ(i))`, `s_j = ρ(j)/ρ(i)`. -/
 theorem egp03_row_BAUGP {Δ β₂ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1 / 1000000)
     (hE : 0 < E) :
     ∃ Lc η₀ : ℝ, 0 < Lc ∧ 0 < η₀ ∧
@@ -215,7 +173,6 @@ theorem egp03_row_BAUGP {Δ β₂ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂)
     have := hb.trans ((min_le_right _ _).trans ((min_le_right _ _).trans (min_le_right _ _)))
     linarith only [this]
   have hβη : β 1 ≤ η := hβ1.trans (min_le_left _ _)
-  -- the common inputs at the reference centre
   have hsec := L.sectional_buffer σ⁻¹ (inv_pos.mpr hσ) hLc i
     (L.edgeB_centre_mem_U₁_BCNT hΔ0 hi)
   have hno : ¬ @HasEuclideanSplitting.{0, 0} X (mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri)) i 2 β₂ :=
@@ -228,7 +185,7 @@ theorem egp03_row_BAUGP {Δ β₂ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂)
   have hLΛ' : 1000000 * Δ * ((Real.toNNReal Λ : NNReal) : ℝ) < 1 / 100000 := by rwa [hc]
   obtain ⟨Bi, mBi, qi, ψ, hψx⟩ := exists_edge_split_KC2_BAUGP L.edgeB hi
   refine ⟨fun j hj => ?_, fun j hj => ?_⟩
-  · -- `j ∈ J_e`
+  ·
     obtain ⟨hjc, y, hy1, hy2⟩ := hj
     have h14 := (L.tsupport_edgeB_cutoff_subset_BAUGA hΛ hΔ0 hμ hτ hΔΛ hjc).1 hy1
     have hm : (closedBall j (15 * Δ * ρ j) ∩ ball i (20 * Δ * ρ i)).Nonempty := by
@@ -244,7 +201,7 @@ theorem egp03_row_BAUGP {Δ β₂ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂)
     have hmain := hlin x hx
     rw [hψx, hφx, hφx] at hmain
     linarith only [hmain, htE]
-  · -- `j ∈ J_s`
+  ·
     obtain ⟨hjc, y, hy1, hy2⟩ := hj
     have hsl1 : tsupport (L.slim.cutoff_BCNT j) ⊆ closedBall j ((910000 * Δ) * ρ j) := by
       rw [show (910000 * Δ) * ρ j = 91 / 100 * (10 ^ 6 * Δ) * ρ j by ring]
@@ -268,9 +225,6 @@ theorem egp03_row_BAUGP {Δ β₂ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂)
 
 end Row
 
-
-/-- **Consumer of `egp03_row_BAUGP`**: raw increments of every listed edge or slim chart agree with the
-reference edge increments up to the sign `a_j`, with error `2E`, on the same thresholds. -/
 theorem egp03_increment_BAUGP {Δ β₂ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1 / 1000000)
     (hE : 0 < E) :
     ∃ Lc η₀ : ℝ, 0 < Lc ∧ 0 < η₀ ∧
@@ -302,8 +256,6 @@ theorem egp03_increment_BAUGP {Δ β₂ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < 
   · obtain ⟨a, ha, hER⟩ := hsl j hj
     exact ⟨a, ha, fun x hx y hy => abs_increment_lt_of_affine_KC2 (hER x hx) (hER y hy)⟩
 
-/-- **Consumer of `egp03_self_BAUGP`**: for the reference chart itself, `a_i = 1` and the increments
-agree exactly. -/
 theorem egp03_self_increment_BAUGP {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompleteSpace X] [SigmaCompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}

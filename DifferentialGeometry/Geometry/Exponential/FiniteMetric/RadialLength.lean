@@ -3,16 +3,6 @@ import DifferentialGeometry.Analysis.Calculus.Seminorm.Radial
 import Mathlib.Geometry.Manifold.Riemannian.PathELength
 import Mathlib.Topology.VectorBundle.Riemannian
 
-/-!
-# Radial length bound in a normal chart of a finite-regularity metric
-
-For a chart `e` that agrees with `exp_x` on a `g_x`-ball and has a `C^r` inverse (`2 ≤ r`), the
-length of a `C¹` curve inside `e.target` bounds the increase of `|e.symm|_{g_x}` along it
-(`ofReal_sub_le_pathELength_of_expChart`): the finite Gauss lemma makes `|e.symm|_{g_x}`
-`1`-Lipschitz along curves. The analytic kernel is the semidefinite form of
-`ContDiffOn.norm_sub_le_integral_of_inner_deriv_le` (`sqrt_quad_sub_le_integral`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -26,7 +16,6 @@ section Kernel
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- Cauchy–Schwarz for a symmetric positive semidefinite bilinear form. -/
 theorem le_sqrt_mul_sqrt_of_psd (B : E →L[ℝ] E →L[ℝ] ℝ) (hsym : ∀ u w, B u w = B w u)
     (hnn : ∀ u, 0 ≤ B u u) (u w : E) : B u w ≤ Real.sqrt (B u u) * Real.sqrt (B w w) := by
   rw [← Real.sqrt_mul (hnn u)]
@@ -58,7 +47,6 @@ theorem le_sqrt_mul_sqrt_of_psd (B : E →L[ℝ] E →L[ℝ] ℝ) (hsym : ∀ u 
     rw [expand] at h
     nlinarith [(mul_nonneg_iff_of_pos_left hpos).mp h]
 
-/-- **Semidefinite radial kernel.** -/
 theorem sqrt_quad_sub_le_integral (B : E →L[ℝ] E →L[ℝ] ℝ) (hsym : ∀ u w, B u w = B w u)
     (hnn : ∀ u, 0 ≤ B u u) {η : ℝ → E} {φ : ℝ → ℝ} {a b : ℝ}
     (hη : ContDiffOn ℝ 1 η (Icc a b)) (hab : a ≤ b) (hφ : IntervalIntegrable φ volume a b)
@@ -126,8 +114,6 @@ theorem inner_self_nonneg' {n : ℕ∞ω}
 variable [RiemannianBundle (fun x : M => TangentSpace I x)] {r : ℕ∞}
   (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
 
-/-- **Radial length bound.** In a chart agreeing with `exp_x`, with `C^r` inverse, the length of a
-`C¹` curve inside the chart target bounds the increase of the `g_x`-length of `e.symm`. -/
 theorem ofReal_sub_le_pathELength_of_expChart (hr : 2 ≤ r)
     (hnorm : ∀ (y : M) (w : TangentSpace I y), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner y w w)))
     {x : M} (e : OpenPartialHomeomorph E M)
@@ -202,14 +188,12 @@ theorem ofReal_sub_le_pathELength_of_expChart (hr : 2 ≤ r)
       ((g.contMDiffOn_expMap_fiber hr1 x).contMDiffAt
         ((g.isOpen_expDomain_fiber hr1 x).mem_nhds hfdom)).mdifferentiableAt
         (by exact_mod_cast (zero_lt_one.trans_le hr1).ne')
-    -- the derivative of `η`
     have hderiv : deriv η t = mfderiv I 𝓘(ℝ, E) e.symm y (mfderiv 𝓘(ℝ, ℝ) I γ t 1) := by
       have hc := mfderiv_comp t hsd hγd
       have h := congrArg (fun D : ℝ →L[ℝ] E => D 1) hc
       change mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) η t (1 : ℝ) =
         (mfderiv I 𝓘(ℝ, E) e.symm y) (mfderiv 𝓘(ℝ, ℝ) I γ t 1) at h
       simpa only [mfderiv_eq_fderiv, fderiv_apply_one_eq_deriv] using! h
-    -- `f ∘ e.symm` is the identity near `y`
     have hfe : f ∘ e.symm =ᶠ[𝓝 y] id := by
       filter_upwards [e.open_target.mem_nhds hyt] with y' hy'
       change g.expMap (⟨x, e.symm y'⟩ : TangentBundle I M) = y'

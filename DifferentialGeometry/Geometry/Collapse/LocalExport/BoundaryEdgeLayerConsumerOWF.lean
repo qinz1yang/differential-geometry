@@ -1,19 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeParentOWF
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesCore
 
-/-!
-# Consumer of the edge whole-fibre layer (O-WF G6)
-
-On S-BASES-PORT2's BASES core `Bc := C.basesCore_BBP …` (sources / bases `C.baseSource_BBP`,
-`C.baseSet_BBP` by definition), the arguments of the A4 assembly
-`exists_boundaryGaf02BasesV2b_of_parts_BAUGD` (G19b) that the edge stage owed:
-
-* `basesCore_hemb_OWF`: the no-merging clause `hemb` at EVERY stage (circle: O-WF G2, edge: G6,
-  slim: S-BASES-PORT2);
-* `basesCore_edgeParent_OWF`: the open parent data `(U, hU, hcut, hsub, hrk)` with
-  `U = C.edgeParentSet_OWF`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -21,8 +8,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -51,7 +38,6 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
   (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-/-- **No merging at every stage of the BASES core** (G19b's `hemb` on `Bc := C.basesCore_BBP …`). -/
 theorem basesCore_hemb_OWF (hβ2 : β 2 ≤ 1 / 10000000) (hγ : γ ≤ 1 / 2) (hd : γ + β 2 < 1 / 10)
     (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8) (hσc : σc ≤ 1 / 1000)
     (hb : b ≤ 1 / (1000 * Δ)) (hc : c 2 < 1 / 100000)
@@ -66,7 +52,6 @@ theorem basesCore_hemb_OWF (hβ2 : β 2 ≤ 1 / 10000000) (hγ : γ ≤ 1 / 2) (
   · exact C.edge_later_isEmbedding_OWF hμ hτ hσc hb hc hC hε0 hε hγc hγc1 hβc1
   · exact C.later_isEmbedding_two_BBP
 
-/-- **The open edge parent data of the BASES core** (G19b's `U, hU, hcut, hsub, hrk`). -/
 theorem basesCore_edgeParent_OWF (hβ2 : β 2 ≤ 1 / 10000000) (hγ : γ ≤ 1 / 2)
     (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8) (hσc : σc ≤ 1 / 1000)
     (hb : b ≤ 1 / (1000 * Δ)) (hc : c 2 < 1 / 100000)

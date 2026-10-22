@@ -1,7 +1,5 @@
 import Mathlib.Topology.EMetricSpace.BoundedVariation
 
-
-
 noncomputable section
 
 open Set
@@ -12,7 +10,6 @@ namespace DifferentialGeometry.Analysis
 variable {X Y : Type*} [PseudoMetricSpace X] [PseudoMetricSpace Y]
   {f : ℝ → X} {ν : ℝ → Y} {s : Set ℝ}
 
-
 theorem eVariationOn_le_of_dist_le
     (h : ∀ x ∈ s, ∀ y ∈ s, dist (f x) (f y) ≤ dist (ν x) (ν y)) :
     eVariationOn f s ≤ eVariationOn ν s := by
@@ -21,8 +18,6 @@ theorem eVariationOn_le_of_dist_le
   apply (Finset.sum_le_sum (fun i _ => ?_)).trans (eVariationOn.sum_le hu hs)
   simp only [edist_dist]
   exact ENNReal.ofReal_le_ofReal (h _ (hs _) _ (hs _))
-
-
 
 theorem eVariationOn_Icc_le_of_dist_le_sub {v : ℝ → ℝ} (hv : Monotone v)
     (h : ∀ x y, x ≤ y → dist (f x) (f y) ≤ v y - v x) (a b : ℝ) :

@@ -1,13 +1,5 @@
 import DifferentialGeometry.Topology.Manifold.OneManifold.Double
 
-/-!
-# The double is a compact smooth one-manifold without boundary
-
-All coordinate changes of the atlas of `Double M` are smooth (`contDiffOn_fold_fold`,
-`contDiffOn_fold_sheet`, `contDiffOn_sheet_fold`, `contDiffOn_sheet_sheet`), so `Double M` is a
-smooth manifold modelled on `𝓘(ℝ, ℝ)`; it is compact.
--/
-
 set_option autoImplicit false
 
 open Set

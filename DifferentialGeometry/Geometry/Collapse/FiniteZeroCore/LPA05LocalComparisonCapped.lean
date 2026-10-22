@@ -1,22 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.LPA05LocalComparison
 
-/-!
-# LPA05 with a REQUESTED cap for the radial difference-Lipschitz constant
-
-Register R4 of external review 48 (lane C14-FAM, design `build-logs/resume/design-C14-FAM.md`
-(a)): SGP03 / EGP04 / TCP03 need the zero radial difference-Lipschitz constant
-`ε₀ < θ/(100L), θ/1000`, ZSP `ε₀ < 1/100` (blueprint 207B, PBR01 PR14, B:10148–10152: "requests
-before the joint cone/radial witnesses; no constructed function is subsequently replaced").
-
-`lpa05_selected_zero_packets_capped_FAM`: the statement of
-`lpa05_selected_zero_packets_with_local_comparison` with one more hypothesis `0 < cap` and one
-more output `ε < cap`. The proof is the delivered one with `ε := min (min εa ε₄) (cap / 2)` chosen
-BEFORE the joint zero witness `lpa02_uniform_joint_zero_witnesses` (which is called with this `ε`);
-`ε` is used only as an upper bound (LCP04's radial hypothesis, LC73), so every clause of LPA05
-holds for it. A family for a larger constant is NOT one for a smaller constant, which is why the
-cap is not a relabelling.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -35,7 +18,7 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Analysis.Calculus
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 open DifferentialGeometry.Geometry.Topology
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
@@ -43,10 +26,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "I3" => 𝓘(ℝ, EuclideanSpace ℝ (Fin 3))
 
-/-- **LPA05 with LC62's local comparison and a requested cap `ε < cap`** for the radial
-difference-Lipschitz constant (R4). The statement of
-`lpa05_selected_zero_packets_with_local_comparison` with the hypothesis `0 < cap` and the extra
-output `ε < cap`; the cap enters before the joint zero witness. -/
 theorem lpa05_selected_zero_packets_capped_FAM
     {β : ℕ → ℝ} (hβ : 0 < β 1) (hβone : β 1 < 1) {ζ : ℝ} (hβζ : β 1 < ζ) (hζone : ζ < 1)
     {cap : ℝ} (hcap : 0 < cap) :
@@ -198,7 +177,6 @@ theorem lpa05_selected_zero_packets_capped_FAM
     connectedSpace_of_aligned_metric (g i) (hmetric i) p₀
   choose s hsI hs N mN cN hMN G q hprop hconn hRiem hsecG hfour hseg C mC o hRCD hCp hcone Ns tNs
     cNs hNs hhom hbuf hKL hη hball using fun p => hi p (ρ p) (hρ p) (hρw p)
-  -- the radial functions and their smooth open sets, fixed once at every point
   let r : X i → ℝ := fun p => s p * ρ p
   have hr : ∀ p, 0 < r p := fun p => mul_pos (hs p) (hρ p)
   have hlower : ∀ p, T * ρ p ≤ r p := fun p => mul_le_mul_of_nonneg_right (hsI p).1 (hρ p).le
@@ -214,12 +192,10 @@ theorem lpa05_selected_zero_packets_capped_FAM
     rw [@Metric.infDist_singleton (X i)
       ((mX i).rescale (r p)⁻¹ (inv_pos.mpr (hr p))).toPseudoMetricSpace]
     rfl
-  -- the models: the smooth `Ns` with the pulled-back limit metric
   let mNs : ∀ p, MetricSpace (Ns p) := fun p => @homeomorphComapMetric _ _ (tNs p) (mN p) (hhom p)
   have hmod := fun p => @homeomorphComapMetric_model_clauses (Ns p) (N p) (C p) (tNs p) (mN p)
     (hprop p) (mC p) (hhom p) (q p) (o p) (hfour p) (hseg p) (hcone p)
   have instNsP_LPA02 : ∀ p, @ProperSpace (Ns p) (mNs p).toPseudoMetricSpace := fun p => (hmod p).2.1
-  -- LCP04 (aligned) on ONE selection
   obtain ⟨J, hfin, hdisj, hmeet, hloc, himp⟩ := hAl (X i) (g i) (mX i) (hmetric i) Ns C (mN := mNs)
     (mC := mC) (fun p => (hhom p).symm (q p)) o (fun p => (hRCD p).some) (fun _ => δ) η r ρ hρc
     hρ hT ((mul_le_mul_of_nonneg_left (le_max_left _ _) (by norm_num)).trans hTΛ) hTV hlower
@@ -228,7 +204,6 @@ theorem lpa05_selected_zero_packets_capped_FAM
     (hmod j).2.2.2.1, (hmod j).2.2.2.2, hδδ'.trans_le (min_le_left _ _), hKL j, (hrad j).1,
     fun x y => ((hrad j).2 x y).trans (mul_le_mul_of_nonneg_right hεa'
       (mul_nonneg (inv_nonneg.mpr (hr j).le) dist_nonneg))⟩
-  -- LPA06's zero cutoffs on the same selection
   obtain ⟨L, hL0, hcut, hcutdisj⟩ := selected_zero_cutoffs (I := I3) (g i) J r hr hdisj η O
     hεpos.le he1 (fun j _ => @LipschitzWith.continuous (X i) ℝ
       ((mX i).rescale (r j)⁻¹ (inv_pos.mpr (hr j))).toPseudoEMetricSpace _ _ _ (hηs j).1)

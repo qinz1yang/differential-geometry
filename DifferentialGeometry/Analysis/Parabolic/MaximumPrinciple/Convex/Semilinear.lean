@@ -1612,7 +1612,6 @@ theorem timeDepHalfspace_heat_reaction_mem_of_tangent
     field_simp [hnorm2_ne]
   linarith
 
-
 theorem closed_convex_timeDep_heat_reaction_mem_of_supporting_normal
     [I.Boundaryless] [CompactSpace M]
     [VectorBundle Real E (TangentSpace I : M → Type _)]
@@ -1653,7 +1652,6 @@ theorem closed_convex_timeDep_heat_reaction_mem_of_supporting_normal
       reaction u hsol L hL
       (fun t ht x p hp_eq => hreaction t ht x p ν hνne hp_eq)
       hinitν t ht x
-
 
 end
 

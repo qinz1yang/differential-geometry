@@ -3,7 +3,6 @@ import Mathlib.Analysis.Calculus.UniformLimitsDeriv
 
 noncomputable section
 
-
 open Filter Set
 open scoped Topology
 

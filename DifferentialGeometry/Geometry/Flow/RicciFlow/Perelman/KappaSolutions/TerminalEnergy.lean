@@ -6,12 +6,11 @@ import DifferentialGeometry.Geometry.Metric.Comparison.CurveCompactness
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.TensorNormFinrankNeZero
 
 noncomputable section
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open Bundle Filter Function MeasureTheory Set
 open DifferentialGeometry.CheegerGromovCompactness CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
 open scoped _root_.Manifold ContDiff _root_.Topology
-
 
 universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -110,7 +109,6 @@ theorem exists_compact_range_of_ancient_action_le
   exact hdist.trans (ENNReal.ofReal_le_ofReal
     (mul_le_mul_of_nonneg_right (Real.sqrt_le_sqrt (by linarith [hr.2])) (Real.sqrt_nonneg _)))
 
-
 theorem exists_uniform_subseq_of_ancient_action_le_of_tendsto_endpoint
     [I.Boundaryless]
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)
@@ -172,4 +170,4 @@ theorem exists_uniform_subseq_of_ancient_action_le
   apply exists_uniform_subseq_of_ancient_action_le_of_tendsto_endpoint F hF alpha halpha x y hab hstart
     (by simpa only [hend] using (tendsto_const_nhds : Tendsto (fun _ : ℕ => y) atTop (𝓝 y))) hA
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

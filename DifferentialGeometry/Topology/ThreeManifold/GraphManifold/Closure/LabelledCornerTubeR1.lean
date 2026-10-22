@@ -1,39 +1,18 @@
 import DifferentialGeometry.Geometry.Collapse.EdgeDisk.CornerTube
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0Base
 
-/-!
-# Consumer of R0 / R1: the per-endpoint fields of the rows' `LabelledCornerTubes`
-
-Draft 74 §3.8 / D74-14: for an actual edge endpoint `e`, `LabelledCornerTubes`
-(`FC39P0Junctions.lean`) asks for an open base `V_e` of the row circle bundle `R` containing the rim
-base point, a corner chart `PartialDiffeomorph (𝓡 2) 𝓘(ℝ, ℝ × ℝ) R.Base (ℝ × ℝ) ∞` with source
-`V_e` and centre `(0, 0)`, the whole tube `R.tube V_e` inside the edge source and the residual
-buffer, the height and face identities `chart₁ = height - level`, `chart₂ = h_F`, and the three
-whole-tube sides (`vertex ↔ y ≤ 0`, `edge component ↔ y ≥ 0 ∧ x ≤ 0`, `M₃ ↔ x ≥ 0 ∧ y ≥ 0`).
-`labelledCornerTube_fields_EFC` produces exactly these fields (for one endpoint, on the actual
-`CircleBundle` structure) from R1's inputs: a closed circle projection, descent of `(T, h_F)` over
-a base patch, rank two at one point of the rim fibre, and the sign model on an ambient
-neighbourhood of the whole rim fibre inside the edge source and the residual buffer.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Filter Manifold
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 universe u
 
-/-- **R1 ⇒ the `LabelledCornerTubes` fields at one endpoint.** For the row circle bundle `R` with a
-closed projection, a function `T` equal to `height - level` on the edge source, a residual function
-`h_F`, both descending over a base patch `V ∋ c₀` to smooth `T̄`, `h̄` vanishing at `c₀`, with
-`d(T, h_F)` of rank two at a point of the fibre over `c₀`, and an open neighbourhood `N` of that
-whole fibre inside the edge source and the residual buffer carrying the sign model: there are an
-open base `V_e ∋ c₀` and a corner chart with every per-endpoint field of `LabelledCornerTubes`. -/
 theorem labelledCornerTube_fields_EFC (W : CompactCarrier.{u}) (R : CircleBundle W)
     (hcl : IsClosedMap R.proj) (source : TopologicalSpace.Opens W.Carrier) (height : source → ℝ)
     (level : ℝ) (res : R.domain → ℝ) (near : Set W.Carrier) {Vtx Edg Reg : Set W.Carrier}
@@ -87,4 +66,4 @@ theorem labelledCornerTube_fields_EFC (W : CompactCarrier.{u}) (R : CircleBundle
   · intro x hx
     exact (hside x hx).2.2
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Formula
 import DifferentialGeometry.Geometry.Coordinates.Connection.Christoffel
 import DifferentialGeometry.Geometry.Coordinates.Frame.Coordinate
 import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetric
+
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 
@@ -39,7 +40,6 @@ theorem torsion_free_at_apply
   rw [cov.torsion_apply hX hY] at hzero
   exact sub_eq_zero.mp hzero
 
-
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem torsion_free_apply
     {cov : CovariantDerivative I E (TangentSpace I : M -> Type _)}
@@ -48,7 +48,6 @@ theorem torsion_free_apply
     (hX : MDiffAt (T% X) x) (hY : MDiffAt (T% Y) x) :
     cov Y x (X x) - cov X x (Y x) = VectorField.mlieBracket I X Y x :=
   torsion_free_at_apply (I := I) (htf x) hX hY
-
 
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem torsion_free_family_apply
@@ -215,7 +214,6 @@ theorem coordinate_christoffel_symm_of_torsionFree
   rw [hzero] at hskew
   exact sub_eq_zero.mp hskew.symm
 
-
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem leviCivitaConnectionOfMetric_coordinateFrame_apply_symm
     (g : SmoothRiemannianMetric I M) (x0 : M) (i j : CoordinateIdx (𝕜 := Real) E) :
@@ -344,7 +342,6 @@ theorem leviCivitaConnectionOfMetric_coordinate_christoffel_formula
           refine Finset.sum_congr rfl fun l _ => ?_
           rw [koszulScalar_coordinateFrame_eq_metric_derivs (I := I) g x0 i j l]
 
-
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem leviCivitaConnectionOfMetric_coordinate_torsion_basis_zero
     (g : SmoothRiemannianMetric I M) (x0 : M) (i j : CoordinateIdx (𝕜 := Real) E) :
@@ -366,7 +363,6 @@ theorem leviCivitaConnectionOfMetric_coordinate_torsion_basis_zero
     rw [leviCivitaConnectionOfMetric_coordinate_christoffel_symm (I := I) g x0 i j k]
     ring
   simpa [hframe, hx, IsLocalFrameOn.coeff] using hcoeff
-
 
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem leviCivitaConnectionOfMetric_isTorsionFree

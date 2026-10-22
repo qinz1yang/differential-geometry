@@ -2,7 +2,6 @@ import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.MeasureTheory.Integral.Bochner.Basic
 
-
 noncomputable section
 
 namespace DifferentialGeometry.Geometry.Operator

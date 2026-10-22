@@ -1,23 +1,18 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CollarGermAdapter
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementarizeWiringComponent
-
-/-!
-A common positive shrink of every old torus collar avoids a compact interior fibre tube.
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementarizeWiringComponent
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
 open DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 private theorem fibreCollarHalfLift_continuous : Continuous halfSpaceOneLift := by
   have he : halfSpaceOneLift = fun t : ℝ =>
@@ -100,4 +95,4 @@ theorem BoundaryTori.exists_shrink_avoiding_compact {C : CompactCarrier.{u}} {n 
     exists_shrinkHalfCollars_avoiding_compact E.collar E.source_eq E.boundary_zero hK hKI
   exact ⟨δ, hδ, hδ1, h⟩
 
-end GC.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

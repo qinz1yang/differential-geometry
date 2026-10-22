@@ -23,10 +23,10 @@ import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.Weitzenbock.In
 import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.Commutator.Pointwise
 import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.Commutator.HomFieldJetDecomposition
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.PrincipalTerm.CurvatureCommutatorJetTower
+
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
-
 
 noncomputable section
 

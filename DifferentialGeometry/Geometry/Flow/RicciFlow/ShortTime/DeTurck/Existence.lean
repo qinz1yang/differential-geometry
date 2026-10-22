@@ -7,7 +7,7 @@ import DifferentialGeometry.Analysis.Spectral.Intrinsic.ConnectionLaplacianMaxim
 import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Regularity.PointwiseDerivative
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.DeTurck.InitialData
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle
 open scoped Manifold ContDiff
@@ -22,10 +22,10 @@ omit [SigmaCompactSpace M] in
 theorem deTurckRicci_shortTime_existence_of_closed
     (g₀ g_bg : SmoothRiemannianMetric I M) :
     ∃ T : ℝ, ∃ g_DT : ℝ → SmoothRiemannianMetric I M,
-      IsQuasilinearMetricParabolicSolution (I := I)
+      Analysis.Parabolic.QuasiLinear.IsQuasilinearMetricParabolicSolution (I := I)
         (deTurckRicciRHS (I := I) g_bg) g₀ T g_DT := by
   obtain ⟨T, g_DT, hbundle⟩ :=
     deturck_ricci_flow_parabolic_short_time_existence (I := I) g₀ g_bg
   exact ⟨T, g_DT, hbundle.1⟩
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

@@ -8,9 +8,9 @@ open Set Manifold TopologicalSpace DifferentialGeometry
 open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Geometry.Neck
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal
-namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.StandardCap
 universe u
 
 private local instance (U : Opens ThreeSpace) : SigmaCompactSpace U :=
@@ -154,4 +154,4 @@ theorem exists_uniform_standard_cap_restriction_of_curvature_bound
       exact (hpoint t ht j (hj.trans (le_max_right _ _)) x).trans_le
         (((min_le_right _ _).trans (min_le_left _ _)).trans (half_le_self hη.le))
 
-end DifferentialGeometry.PDE.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.StandardCap

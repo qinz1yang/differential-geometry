@@ -257,7 +257,6 @@ theorem tensor04CurvatureOperatorMatrixAt_fiberOperatorTensor
   ext i j
   exact fiberOperatorTensor_apply_basis g basis horth Rmat i j
 
-
 omit [FiniteDimensional Real E] [CompleteSpace E] [IsManifold I 1 M] [IsManifold I 2 M]
   [SigmaCompactSpace M] [T2Space M] in
 private lemma fiberBivectorTwoForm_anti
@@ -603,7 +602,6 @@ theorem tensor04CurvatureOperatorMatrixAt_conj_of_orthonormal
           apply Finset.sum_congr rfl
           intro q hq
           simp only [O, bivectorFrameChangeMatrix]
-
 
 end DifferentialGeometry.Geometry.Curvature.DimensionThree
 

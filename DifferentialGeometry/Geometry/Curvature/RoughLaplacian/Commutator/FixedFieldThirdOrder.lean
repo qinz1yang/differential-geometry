@@ -12,9 +12,7 @@ open DifferentialGeometry.Geometry.Curvature
 
 open DifferentialGeometry.Geometry.Connection
 
-
 noncomputable section
-
 
 open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle CovariantDerivative
 open scoped Manifold Topology ContDiff BigOperators
@@ -38,7 +36,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [T2Space M]
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
-
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -73,7 +70,6 @@ def secondCovDerivCc (g : SmoothRiemannianMetric I M) (k : ℕ)
         (T := fun y : M => T.toSection y) T.toSection.contMDiff hV }
   hasCompactSupport := HasCompactSupport.of_compactSpace _
 
-
 omit [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
 @[simp] lemma secondCovDerivCc_toSection_apply (g : SmoothRiemannianMetric I M) (k : ℕ)
@@ -83,7 +79,6 @@ omit [NeZero (Module.finrank ℝ E)] in
     (T : SmoothCcTensor g 0 k) (x : M) :
     (secondCovDerivCc (I := I) (M := M) g k hV T).toSection x =
       tensorSecondCovDeriv (I := I) g 0 k V V (fun y : M => T.toSection y) x := rfl
-
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 omit [BoundarylessManifold I M] [T2Space M] in
@@ -95,13 +90,11 @@ private lemma tensor00Scalar_unitZeroSec (x : M) :
   rw [unitZeroSec_apply (I := I) (M := M) x, Tensor0SSpace.toModel_ofModel,
     ContinuousMultilinearMap.constOfIsEmpty_apply]
 
-
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
     [BoundarylessManifold I M] [T2Space M] in
 private lemma tensor0S_eq_of_toModel_eq {t : ℕ} {x : M} {T T' : Tensor0SSpace t I x}
     (h : ∀ v : Fin t → E, Tensor0SSpace.toModel T v = Tensor0SSpace.toModel T' v) : T = T' :=
   Tensor0SSpace.toModel_injective (ContinuousMultilinearMap.ext h)
-
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 omit [BoundarylessManifold I M] [T2Space M] in
@@ -119,7 +112,6 @@ private lemma tensor0S_zero_span (x : M) (τ : Tensor0SSpace 0 I x) :
       tensor00Scalar (I := I) (M := M) x τ from
     (tensor00Scalar_apply (I := I) (M := M) x τ (fun k : Fin 0 => k.elim0)).symm]
   rw [smul_eq_mul, mul_one]
-
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 omit [BoundarylessManifold I M] [T2Space M] in
@@ -139,7 +131,6 @@ private lemma tensor0SAsRS_rs_unit (t : ℕ) (x : M) (W : TensorRSSpace 0 t I x)
     tensor0SAsRS_apply (I := I) (M := M) x _ τ]
   conv_rhs => rw [tensor0S_zero_span (I := I) (M := M) x τ]
   rw [ContinuousLinearMap.map_smul]
-
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] in
@@ -165,7 +156,6 @@ private lemma tensor0SAsRS_sub (t : ℕ) (x : M) (C D : Tensor0SSpace t I x) :
     ring
   exact h
 
-
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
     [BoundarylessManifold I M] [T2Space M] in
 private lemma rs_sub_apply' {t : ℕ} {x : M} (A B : TensorRSSpace 0 t I x)
@@ -174,7 +164,6 @@ private lemma rs_sub_apply' {t : ℕ} {x : M} (A B : TensorRSSpace 0 t I x)
       (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace t I x from A) τ -
         (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace t I x from B) τ := rfl
 
-
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
     [BoundarylessManifold I M] [T2Space M] in
 private lemma rs_add_apply' {t : ℕ} {x : M} (A B : TensorRSSpace 0 t I x)
@@ -182,7 +171,6 @@ private lemma rs_add_apply' {t : ℕ} {x : M} (A B : TensorRSSpace 0 t I x)
     (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace t I x from A + B) τ =
       (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace t I x from A) τ +
         (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace t I x from B) τ := rfl
-
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -210,7 +198,6 @@ private lemma tensorCov_toFun_sub (g : SmoothRiemannianMetric I M) (k : ℕ)
     funext fun y => sub_add_cancel (P y) (Q y)] at hadd
   exact eq_sub_of_add_eq hadd.symm
 
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
 private lemma curry_covGrad_unit_read (g : SmoothRiemannianMetric I M) (k : ℕ)
     (P : SmoothCcTensor g 0 k) (y : M) (w : TangentSpace I y) :
@@ -223,7 +210,6 @@ private lemma curry_covGrad_unit_read (g : SmoothRiemannianMetric I M) (k : ℕ)
         (unitZeroSec (I := I) (M := M) y) :=
   curry_unitGradFieldCovariantTensor_eq (I := I) (M := M) g k P y w
 
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
 private lemma slotRead_covGrad_dir (g : SmoothRiemannianMetric I M) (k : ℕ)
     (P : SmoothCcTensor g 0 k) (y : M) (w : TangentSpace I y) :
@@ -235,7 +221,6 @@ private lemma slotRead_covGrad_dir (g : SmoothRiemannianMetric I M) (k : ℕ)
       (tensorCov (I := I) g 0 k).toFun (fun z : M => P.toSection z) y w := by
   rw [curry_covGrad_unit_read (I := I) (M := M) g k P y w]
   exact tensor0SAsRS_rs_unit (I := I) (M := M) k y _
-
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
 private lemma slotRead_covGrad_section (g : SmoothRiemannianMetric I M) (k : ℕ)

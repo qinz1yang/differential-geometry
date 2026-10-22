@@ -8,7 +8,6 @@ import DifferentialGeometry.External.DeGiorgi.SobolevSpace.Witnesses
 import DifferentialGeometry.Analysis.Sobolev.WithBoundary.Embedding.EvenReflectionExtension
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.MultiplyQuantK
 
-
 noncomputable section
 
 open MeasureTheory Set Filter Topology Bundle Manifold Function

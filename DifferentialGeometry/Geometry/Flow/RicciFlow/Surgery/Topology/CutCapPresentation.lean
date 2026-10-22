@@ -5,7 +5,7 @@ noncomputable section
 open Bundle Manifold Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -195,7 +195,6 @@ def OrientedThreeStage.sum (Q D : OrientedThreeStage.{u}) : OrientedThreeStage.{
     (d : D.Carrier) :
     (Q.sum D).orientation.orientation (Sum.inr d) = D.orientation.orientation d := rfl
 
-
 theorem OrientedThreeStage.sum_orientation_apply (Q D : OrientedThreeStage.{u})
     (x : Q.Carrier ⊕ D.Carrier) :
     (Q.sum D).orientation.orientation x =
@@ -325,4 +324,4 @@ theorem sphereThreeStage_sum_nonempty : Nonempty (sphereThreeStage.sum sphereThr
     rw [Metric.mem_sphere, dist_eq_norm, sub_zero, PiLp.norm_single]
     norm_num⟩⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

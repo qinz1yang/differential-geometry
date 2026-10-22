@@ -1,23 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SliceDichotomyLocalP6SD
 
-/-!
-# 切片二分局部孪生的 U 侧 guard 版（A1 续 HARNACK N4-a，后缀 `_P6HK`）
-
-SLICEDICH G1（`P6SliceDichotomyLocalP6SD`）的 L1 / L2 只在 D1（前 slab trace Dt）上带 guard
-`(v − v′)·max(q, R(v, z)) ≤ c⋆`（`c⋆ = 1/(2·max(Ctime, 1))`），D2 / 梯度 / κ 在整个短窗 `[v − Bw/R(v,w), v]`
-上要求——这正是 `hclosC`（U 点整窗 seed stay）被消费的原因。底层 KSWEXIT `shortSLT_guarded_C11KX` 本来只在
-guard 点要 U 侧数据。本文件把 guard 一路保留到 D2 / 梯度 / κ：
-* `hWBlocStarG_of_shortSLT_guarded_P6HK`（PROVED，无 binder）：WBADAPT
-  `hWBlocStar_of_shortSLT_guarded_P6WA2` 逐字，D2 / 梯度 / κ 加 c⋆ guard
-  （GuardKX ⇒ c⋆ 由 `mul_max_le_cstar_of_guard_P6WA2`）。
-* `slice_scalar_bound_of_not_capWindowPoint_window_local_starG_P6HK`（PROVED）：L1 逐字 + guard；κ 的
-  extendHorizon 形逐个 `T` 在区域 `U ∩ {guard(T, ·)}` 上调 `tested_noncollapse_eventPrefix_P6M`（guard 后缀封闭，
-  GUARDWIRE G3a 同法）。
-* `slice_dichotomy_late_Cg_window_localG_P6HK`（PROVED）：L2 逐字 + guard（q := Cg·R_n）。
-U 侧 guard 点上的 seed stay 由 WSBASE `windowSeed_pointAnchor_C11WB` 逐点付（PROVED，无 binder），见 N4-c。
-生成器 `build-logs/scratch/O-CH11-HARNACK/gen2/g2a.py`（从 tracked 源逐字切片 + 断言替换）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -25,22 +7,19 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- c⋆ guard 的后缀封闭（`_P6HK`）：`0 ≤ M`、`(t − a)·M ≤ c`、`a ≤ b` ⇒ `(t − b)·M ≤ c`。 -/
 theorem cstar_guard_mono_P6HK {M t a b c : ℝ} (hM : 0 ≤ M) (h : (t - a) * M ≤ c) (hab : a ≤ b) :
     (t - b) * M ≤ c := by
   nlinarith
 
-/-- **`hWBlocStar` guard 版 ⇐ guarded ShortSLT（`_P6HK`，PROVED，无 binder）**：WBADAPT
-`hWBlocStar_of_shortSLT_guarded_P6WA2` 逐字，D2 / 梯度 / κ 三槽保留 KSWEXIT guard（c⋆ 形）。 -/
 theorem hWBlocStarG_of_shortSLT_guarded_P6HK :
     ∀ (ε : ℝ), ε ≤ coneAccuracy → ∀ (κ C1 C2 : ℝ), 0 < κ → ∀ (Ctime Cgrad : ℝ≥0)
       (phi : ℝ → ℝ), Perelman.AdmissiblePinchingFunction phi → ∀ (A : ℝ), 0 < A →
@@ -147,8 +126,6 @@ theorem hWBlocStarG_of_shortSLT_guarded_P6HK :
     rw [coe_max_one_P6WA2] at hc
     exact hnc T hT hTs hTt hTw z hz hc
 
-/-- **L1 guard 版（`_P6HK`，PROVED，无 binder）**：SLICEDICH L1
-`slice_scalar_bound_of_not_capWindowPoint_window_local_star_P6SD` 逐字，D2 / 梯度 / κ 加 c⋆ guard。 -/
 theorem RetainedCoreHistory.slice_scalar_bound_of_not_capWindowPoint_window_local_starG_P6HK
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) (κ C1 C2 : ℝ) (hκ : 0 < κ) (Ctime Cgrad : ℝ≥0)
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) (A : ℝ) (hA : 0 < A)
@@ -258,9 +235,6 @@ theorem RetainedCoreHistory.slice_scalar_bound_of_not_capWindowPoint_window_loca
     (K.prefixAt_time_last _)
   exact hncT T hT hTs hTt le_rfl z ⟨hz, hg⟩
 
-/-- **L2 guard 版（`_P6HK`，PROVED，无 binder）**：SLICEDICH L2
-`slice_dichotomy_late_Cg_window_local_P6SD` 逐字，U 侧梯度 / κ / D2 合取加 c⋆ guard
-`(v − v′)·max(Cg·R_n, R(v, x)) ≤ c⋆`（与 D1 同形）。 -/
 theorem RetainedCoreHistory.slice_dichotomy_late_Cg_window_localG_P6HK
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) (κ C1 C2 : ℝ) (hκ : 0 < κ) (Ctime Cgrad : ℝ≥0) (Cg : ℝ)
     (hCg : 0 < Cg) {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {η₃ Lc : ℝ}
@@ -432,4 +406,4 @@ theorem RetainedCoreHistory.slice_dichotomy_late_Cg_window_localG_P6HK
       (hacc.trans (min_le_right _ _)) recordsF δb hdelta hδ qcan a₀ hq0 hHI hlow hbirth
       j hslab v hv1 hv2 hder w hcw
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

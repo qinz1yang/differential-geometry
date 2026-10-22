@@ -2,23 +2,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.ConvexContai
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.CanonicalMetricAgreeMY
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.OpenTargetAdaptersADP
 
-/-!
-# S-MY-ADAPT consumer（G1 + G3）：三个 carrier 在 `_HC2` confined Morrey disk 上的串联
-
-`_HC2` 的数据：原 ambient carrier `M_amb = (postStage F.observation t).Carrier`（`hcpt` 在此成立）、
-`U = {ρ < a}`（canonical positive-domain metric `G`，Morrey disk `q : C(closedDisk, U)` 在此）。
-
-* R1（`trim_collar_of_HC_clauses_MR1`）给 collar `ρ₀`，`ρ₀ < r < 1` 时 `q_r := affineSubdisk q 0 r` 仍是
-  `G`-Morrey disk；
-* R6a 在**原 ambient carrier 与原度量 `g`** 上用 G1（`convex_container_carrier_U_ADP`）；`G = g.restrictOpen U`
-  在 `K ⊆ {ρ ≤ 0}` 上逐点相等来自 `canonicalPositiveDomainMetric_inner_eq_of_nonpos_MY`（由 cutoff 定义，
-  **不是**沿 `q` 的 local metric clause）；
-* 搬到 `↥U`：`Kc := val ⁻¹' K` 在 `↥U` 中紧；`K° := interior Kc : Opens ↥U` 含 `range q_r`；
-* G3：`q_r` 到 `K°` 的 lift 有闭盘 smooth extension（`smoothDiskExtension_trimmed_liftToOpen_ADP`）。
-
-这就是 R6b（`hK`、`hconv`）、R7-E（`hKρ`、`hfr`）、K° glue G2、R15T-open 共同需要的 carrier 数据的陈述形。
--/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -26,22 +9,16 @@ open Bundle Filter Manifold Set TopologicalSpace
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Geometry.MinimalSurface
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology GC.Endpoint GC.LongTime
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.RicciFlow.LongTime
 open DifferentialGeometry.Geometry.Hyperbolic
 open scoped Manifold ContDiff Topology
 
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- **三个 carrier 串联（`_HC2` 实例）**：binder 前缀 `t a ha ρ hρ hcvx` 与 `let U δ hδ hU G ι` 同
-`convex_container_of_HC_clauses_R6A` 逐字相同，另带 `_HC2` 的紧性条款 `hcpt`。`ρ₀ < r < 1` 时：
-`∃ b δ' > 0`、`↥U` 里的紧集 `Kc`（`= val ⁻¹' K`）与开集 `K° = interior Kc`，使 `range q_r ⊆ K°`、
-`Kc ⊆ {ρ ≤ −b}`、`frontier Kc ⊆ {ρ = −b}`、`G = g.restrictOpen U` 在 `Kc` 上逐点成立、层
-`[−b−δ', −b]` 对 `G` 与 `ρ ∘ val` 全 Hessian 严格凸 + `dρ ≠ 0`，并且 `q_r` 到 `K°` 的 lift 有闭盘
-smooth extension。 -/
 theorem carrier_chain_of_HC_clauses_ADP
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g} (t : ℝ)
+    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} (t : ℝ)
     (a : ℝ) (ha : 0 < a)
     (ρ : (postStage F.observation t).Carrier → ℝ) (hρ : ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ ρ)
     (hcpt : IsCompact (closure {x | ρ x < a}))
@@ -99,4 +76,4 @@ theorem carrier_chain_of_HC_clauses_ADP
   obtain ⟨V, hV⟩ := smoothDiskExtension_trimmed_liftToOpen_ADP hMor hr0 hr1 hO
   exact ⟨b, δ', _, _, hb, hδ', hKc, rfl, hO, hKb, hfr, hKG, hlayer, hO, V, hV⟩
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

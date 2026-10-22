@@ -7,7 +7,7 @@ noncomputable section
 open Bundle Manifold Set Filter
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -64,4 +64,4 @@ theorem not_isReducedLengthRealization_of_not_hasAdmissibleCurve {H : ObservedHi
     hleast ((S.start + S.finish) / 2) (by constructor <;> linarith [S.start_lt_finish])
   exact h ⟨γ, hγ⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

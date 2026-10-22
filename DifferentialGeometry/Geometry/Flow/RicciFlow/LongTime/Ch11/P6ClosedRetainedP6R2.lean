@@ -1,17 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6RoomDistSigmaP6R2
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6CloseLateCgP6S3
 
-/-!
-# closed 主形消费 retained selection 原始分量（O-CH11-P6REST2 G2，后缀 `_P6R2`）
-
-`false_of_selection_eventSlab_late_closed_retained_P6R2`：tracked closed 主形
-`false_of_selection_eventSlab_late_closed_Cg_P6S3` 的副本，`hdistσ` binder 换成 G1 selector
-`selection_of_bad_sequence_retained_P6R2` 直接输出的原始分量（ball `y ∈ B_σ(O_σ, (A+1) r)`、
-`L = √(R₀ r²)/4`、`R₀ ≤ R`、`R₀ r² → ∞`、`r > 0`、`A + 3 ≤ Aκ`）；证明体内部用 G2
-`hdistσ_of_retained_P6R2` 生产 `hdistσ` 后逐字调用 closed 主形。`hroom` 保持原样（它本身就是 G1 的
-per-n room 分量）。由生成脚本 build-logs/scratch/O-CH11-P6REST2/mk_g2b.py 从 tracked 主形 binder 文本生成。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -19,20 +8,17 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
 namespace ObservedHistory
 
-/-- **closed 主形 ⇐ retained selection 原始分量（`_P6R2`）**：`hdistσ` binder 消去，换成 G1 selector
-同一次选择的 ball / `L` 式 / `R₀` 数据；其余 binder 与 `false_of_selection_eventSlab_late_closed_Cg_P6S3`
-逐字。 -/
 theorem false_of_selection_eventSlab_late_closed_retained_P6R2 :
     ∃ epsW : ℝ, 0 < epsW ∧ ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW →
     ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} → ε ≤ coneAccuracy →
@@ -74,7 +60,7 @@ theorem false_of_selection_eventSlab_late_closed_retained_P6R2 :
       (R : ℕ → ℝ) → (hσ : ∀ n, (σ n : ℝ) = t n) → (hyG : ∀ n, HEq (y n) (yG n)) →
       (hRn : ∀ n, R n = ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n)) →
       (hRpos : ∀ n, 0 < R n) →
-      (d : GC.LongTime.Ch11.Pre841Data_C11K Kh σ y R hRpos) →
+      (d : DifferentialGeometry.RicciFlow.LongTime.Pre841Data_C11K Kh σ y R hRpos) →
       (hT₀ : ∀ B : ℝ, ∀ᶠ n in atTop, T₀ n ≤ (σ n : ℝ) - B / R n) →
       (Tn aSeed : ∀ n, Icc (0 : ℝ) (Kh n).horizon) → (haT : ∀ n, aSeed n ≤ Tn n) →
       (hsT : ∀ n, σ n ≤ Tn n) → (has : ∀ n, aSeed n ≤ σ n) →
@@ -191,4 +177,4 @@ theorem false_of_selection_eventSlab_late_closed_retained_P6R2 :
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

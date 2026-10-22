@@ -9,10 +9,10 @@ open Set Filter
 open Bundle Manifold
 open scoped Topology ENNReal Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open DifferentialGeometry.PDE.RicciFlow.Extinction.Families
-open DifferentialGeometry.PDE.RicciFlow.Extinction.Width (ChildComparisonData)
+open DifferentialGeometry.RicciFlow.Extinction.Families
+open DifferentialGeometry.RicciFlow.Extinction.Width (ChildComparisonData)
 
 universe u
 
@@ -132,4 +132,4 @@ theorem ObservationTower.uniformRecordsAbove_of_childComparison_of_rampDeformati
     parameters cutoff h0 terminal (c := c) (A := A) hc (by simpa using hb)
     hscalar hinitial hchild hinc hclosed
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

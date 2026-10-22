@@ -8,7 +8,7 @@ noncomputable section
 open Bundle Manifold Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Soliton
+namespace DifferentialGeometry.RicciFlow.Soliton
 
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature
@@ -167,4 +167,4 @@ theorem canonicalPotential_gaussian
     _ = ‖x‖ ^ 2 / (4 * (1 - t)) := by
       rw [gaussianPotential_apply, div_div]
 
-end DifferentialGeometry.PDE.RicciFlow.Soliton
+end DifferentialGeometry.RicciFlow.Soliton

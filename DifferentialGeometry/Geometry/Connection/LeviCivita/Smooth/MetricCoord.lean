@@ -4,7 +4,6 @@ set_option autoImplicit false
 
 noncomputable section
 
-
 namespace DifferentialGeometry.Geometry.Connection
 
 open Bundle
@@ -64,7 +63,6 @@ theorem metric_coordinateFrame_component_contMDiffAt_of_mem
     ContMDiffAt.clm_bundle_apply₂ (F₁ := E) (F₂ := E) hg hi hj
   rw [contMDiffAt_totalSpace] at htotal
   exact htotal.2
-
 
 omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 theorem metric_coordinateFrame_component_contMDiffAt

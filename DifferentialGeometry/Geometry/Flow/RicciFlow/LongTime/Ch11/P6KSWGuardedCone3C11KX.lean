@@ -1,24 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6KSWGuardedTCC11KX
 
-/-!
-# KSW-EXIT G8：叶 C3（Cone3）证书 ⇒ guarded ShortSLT 无 binder（O-CH11-KSWEXIT，后缀 `_C11KX`）
-
-G7 剩余 binder C3 = `GuardedCone3Leaf_C11KX`（Cone3Window_P6WA:69 的 guarded 形）。Cone3 证明里 U 侧数据只经
-两个子叶：
-* Cone2Window_P6WA:47（scaled tests 的 pointed convergence）——其内部只调 Cone / TTC window 叶 = 本车道
-  S1 / S2（Tendsto 年龄 ⇒ Age_β：`age_of_tendsto_C11KS2`）⇒ guarded 副本
-  `RetainedCoreHistory.exists_normalized_terminal_pointed_convergence_guarded_C11KX`（PROVED）；
-* TTC2Window_P6WA:79（historical solution with curvature bounds）——在树内叶
-  `curvDerivNorm_historical_localPullback_le_of_backwardPointTrace_window_P6WA` 调用点（buffer 球 `K` 上
-  `R ≤ 2·A·Q`、窗口 `[s − θ/Q, s)`、`6·C·(A·θ) ≤ 1`）把 `U` 缩成 `U′ := U ∩ {Rtop ≤ 2·A·Q}`（同 S2）
-  ⇒ guarded 副本 `ObservedHistory.exists_eventually_historical_solution_guarded_C11KX`（PROVED；
-  TTC2 私有 helper 逐字复制，源文件超宽行折行）。
-* `guardedCone3Leaf_C11KX : GuardedCone3Leaf_C11KX`（**C3 PROVED**；Cone3 证明逐字，两处改调上面两条，
-  `Rtop := R(s, ·)`、一致性 `metricScalarAt_restrictOpen`）。
-**主定理** `shortSLT_guarded_C11KX (hθ : 0 < θ) : ShortSLTGuarded_C11KX θ`——**无 binder**
-（G1 壳 ∘ G2 L1 / L2 ∘ G3 ∘ G4 ∘ G5 S2 ∘ G6 S1 ∘ G7 ∘ 本文件 C3）。
--/
-
 set_option autoImplicit false
 
 section
@@ -68,19 +49,17 @@ private theorem centered_ball_in_scaled_buffer_C11KX (g : SmoothRiemannianMetric
 
 end DifferentialGeometry.Geometry.Metric
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
       PointedRiemannianManifold.sigmaCompact
 
-/-- 性能辅助（`_C11KX`）：`IsManifold … 1` 的实例搜索固定到 `∞` 情形；实例项逐字不变。 -/
 private local instance manifoldOne_of_infty_C11KX {M : Type u} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] : IsManifold ThreeModel 1 M :=
   IsManifold.of_le (n := ∞) (by decide)
 
-/-- 性能辅助（`_C11KX`）：开子流形 `↥U` 的实例搜索固定为既有实例（实例项逐字不变）。 -/
 private local instance opensTopology_C11KX {P : OrientedThreeStage.{u}}
     (U : TopologicalSpace.Opens P.Carrier) : TopologicalSpace ↥U := inferInstance
 
@@ -99,10 +78,6 @@ private local instance {H : ObservedHistory.{u}} {last : Fin (H.eventCount + 1)}
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)
 
-/-- **`_window_P6WA`**：`_P6L` 的时间窗版；原
-`ObservedHistory.exists_eventually_historical_solution_with_curvature_bounds_of_pointed_convergence`
-（`TracedTerminalCompactness:1576`）。改动：`U` 后加 `c`、`hQc`；`hderiv` / `hfinal` guard
-`c n ≤ t`，pinching 取 `Ici (c n)`。结论逐字。 -/
 theorem
     exists_eventually_historical_solution_guarded_C11KX
     (H : ℕ → ObservedHistory.{u}) (last : ∀ i, Fin ((H i).eventCount + 1))
@@ -338,7 +313,7 @@ theorem
     (by nlinarith only [htime])
   exact h m t ht
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 end
 end
@@ -350,9 +325,9 @@ open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 universe u v
 
@@ -365,13 +340,10 @@ private local instance {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingS
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)
 
-
-/-- 性能辅助（`_C11KX`）：`IsManifold … 1` 的实例搜索固定到 `∞` 情形；实例项逐字不变。 -/
 private local instance manifoldOne_of_infty_C11KX {M : Type u} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] : IsManifold ThreeModel 1 M :=
   IsManifold.of_le (n := ∞) (by decide)
 
-/-- 性能辅助（`_C11KX`）：开子流形 `↥U` 的实例搜索固定为既有实例（实例项逐字不变）。 -/
 private local instance opensTopology_C11KX {P : OrientedThreeStage.{u}}
     (U : TopologicalSpace.Opens P.Carrier) : TopologicalSpace ↥U := inferInstance
 
@@ -385,7 +357,6 @@ private local instance opensLocallyCompact_C11KX {P : OrientedThreeStage.{u}}
     (U : TopologicalSpace.Opens P.Carrier) : LocallyCompactSpace ↥U :=
   ChartedSpace.locallyCompactSpace ThreeSpace U
 
-/-- 性能辅助（`_C11KX`）：指向流形开子集 `↥V` 的实例搜索固定为既有实例（实例项逐字不变）。 -/
 private local instance pointedOpensTopology_C11KX {L : PointedRiemannianManifold.{u, 0, 0} ThreeModel}
     (U : TopologicalSpace.Opens L.M) : TopologicalSpace ↥U := inferInstance
 
@@ -400,8 +371,6 @@ private local instance pointedLimitRegular (L : PointedRiemannianManifold.{u, 0,
   let _ : LocallyCompactSpace L.M := ChartedSpace.locallyCompactSpace ThreeSpace L.M
   infer_instance
 
-/-- **guarded Cone2（`_C11KX`，PROVED）**：Cone2Window_P6WA:47 逐字 + `Rtop` / 一致性 + guard；证明改调
-S1 `guardedConeLeaf_C11KX` 与 S2 `ObservedHistory.guardedTTCLeaf_C11KX`（`age_of_tendsto_C11KS2`）。 -/
 theorem
     RetainedCoreHistory.exists_normalized_terminal_pointed_convergence_guarded_C11KX
     (Phi : ℝ → ℝ) (hPhi : Perelman.AdmissiblePinchingFunction Phi) {C : ℝ≥0}
@@ -528,7 +497,6 @@ theorem
       exact ne_of_gt (zero_lt_one.trans_le (hQ (f n))))
   exact ⟨f, hf, r, hr, hrlim, P, F, M, hbase, hM, hradial, hcompactP, hcapture, hbounds⟩
 
-/-- **`_P6L` 私有副本**：原 private `localPullMetric_restrict_inner`（`Cone:38`），逐字。 -/
 private theorem localPullMetric_restrict_inner_C11KX {M N : Type*} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] [T2Space M]
     [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold ThreeModel ∞ N]
@@ -544,10 +512,7 @@ private theorem localPullMetric_restrict_inner_C11KX {M N : Type*} [TopologicalS
   rw [hd]
   rfl
 
-
 open ObservedHistory in
-/-- **叶 C3 证书（`_C11KX`，PROVED）**：Cone3Window_P6WA:69 证明逐字；Cone2 / TTC2 两处调用改调 guarded 副本
-（`Rtop := R(s, ·)`，一致性 `metricScalarAt_restrictOpen`）。 -/
 theorem guardedCone3Leaf_C11KX : GuardedCone3Leaf_C11KX.{u, v} := by
   intro H s A hinit Ctime q hq U c hderiv hfinal x Q hQ hqQ hQlim hQc hU Phi hPhi hpinch hpinchFinal
     hbuffer hs hscale κ σ₀ σ hκ hσ₀ hσQ htested N _ _ _ _ Hn xN B R hR hBsource hBbase hcapture
@@ -696,7 +661,7 @@ theorem guardedCone3Leaf_C11KX : GuardedCone3Leaf_C11KX.{u, v} := by
             (1 + eta) * (Hn (f₂ (j + N))).inner y v v :=
     fun eta heta => (hf₂.comp hsh).tendsto_atTop.eventually (hBconv eta heta)
   obtain ⟨_, _, g, hgb, hsol, hnonneg, _, r, hr, hcpt, hcenter, hcap, hdist⟩ :=
-    DifferentialGeometry.PDE.RicciFlow.exists_nonnegative_local_flow_with_end_comparison
+    DifferentialGeometry.RicciFlow.exists_nonnegative_local_flow_with_end_comparison
       F₃ M₃ hcan₃ V hp (fun j => hsource j) S hS (a := -(θ / 2)) (b := 0) (by linarith)
       (fun t ht => ⟨by linarith [ht.1], ht.2⟩) (fun t ht => ⟨by linarith [ht.1], ht.2⟩)
       hterm hcurv' hPhi (fun j => Q (f₂ (j + N))) (fun j => zero_lt_one.trans_le (hQ _))
@@ -706,13 +671,7 @@ theorem guardedCone3Leaf_C11KX : GuardedCone3Leaf_C11KX.{u, v} := by
   exact ⟨fun j => f₂ (j + N), hf₂.comp hsh, P₂, V, hp, hpath, θ / 2, half_pos hθ, g, hgb,
     hbase₂, hsol, hnonneg, _, hcenter, r, hr, hcpt, hcap, hdist⟩
 
-
-/-- **KSW-EXIT 主定理（`_C11KX`，PROVED，无 binder）**：guarded ShortSLT 对任意 `θ > 0` 成立。 -/
 theorem shortSLT_guarded_C11KX {θ : ℝ} (hθ : 0 < θ) : ShortSLTGuarded_C11KX.{u} θ :=
   shortSLT_guarded_of_cone3_C11KX guardedCone3Leaf_C11KX hθ
 
-/-- consumer：guarded ShortSLT ⇒ 旧合同 ⇒ K-SW（`0 < θ₀ ≤ 1/2`），无 binder。 -/
-example {θ₀ : ℝ} (hθ₀ : 0 < θ₀) (hθ₀2 : θ₀ ≤ 1 / 2) : KSW_C11KS.{u} θ₀ :=
-  ksw_of_shortSLT_C11KS hθ₀ hθ₀2 (ShortSLTGuarded_C11KX.toShortSLT (shortSLT_guarded_C11KX hθ₀))
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

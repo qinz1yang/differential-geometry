@@ -10,7 +10,7 @@ open Set Filter
 open DifferentialGeometry.Geometry.Curvature
 open scoped NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -217,4 +217,4 @@ theorem exists_eventually_isTracedRegion_extendAt_of_scalar_le_along_traces
 
 end RetainedCoreHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

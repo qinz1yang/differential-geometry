@@ -1,30 +1,19 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyL1ModelBall
 
-/-!
-# Chapter-14 assembly, item L1, group G3a: the charts of the model cycle in `S³`
-
-The handle zone maps and the model balls, followed by the model map `modelSphere len` into `S³`,
-are injective local diffeomorphisms on the zone domain and on the ball of radius `6/5`; this gives
-the partial diffeomorphisms of the model cycle normal form: `zoneChart` (restricted to any open
-subset of the zone domain, through an affine reparametrization, for the necks) and `ballChart'`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
 open scoped ContDiff Topology Manifold
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 variable {ε : ℝ}
 
-/-- An injective endomorphism between finite-dimensional spaces of equal dimension is
-invertible. -/
 theorem isInvertible_of_injective_of_finrank_eq {E F : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [FiniteDimensional ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
     [FiniteDimensional ℝ F] (hEF : Module.finrank ℝ E = Module.finrank ℝ F) {A : E →L[ℝ] F}
@@ -34,8 +23,6 @@ theorem isInvertible_of_injective_of_finrank_eq {E F : Type*} [NormedAddCommGrou
   exact ⟨ContinuousLinearEquiv.ofBijective A (LinearMap.ker_eq_bot.mpr hA)
     (LinearMap.range_eq_top.mpr hAs), rfl⟩
 
-/-- A smooth map between open sets of spaces of equal finite dimension with injective
-differential is a local diffeomorphism. -/
 theorem isLocalDiffeomorphOn_of_injective_fderiv' {E F : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [FiniteDimensional ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
     [FiniteDimensional ℝ F] (hEF : Module.finrank ℝ E = Module.finrank ℝ F) {f : E → F}
@@ -46,8 +33,6 @@ theorem isLocalDiffeomorphOn_of_injective_fderiv' {E F : Type*} [NormedAddCommGr
   intro x hx
   rw [mfderiv_eq_fderiv]
   exact isInvertible_of_injective_of_finrank_eq hEF (hd x hx)
-
-/-! ## The model map on slabs -/
 
 theorem modelSphere_injOn_slab {len : ℕ} (hlen : 0 < len) (a : ℝ) :
     InjOn (modelSphere.{u} len) (modelSlab len a) := by
@@ -78,8 +63,6 @@ theorem isLocalDiffeomorphAt_modelSphere {len : ℕ} (hlen : 0 < len) {a : ℝ} 
     IsLocalDiffeomorphAt 𝓘(ℝ, ModelSpace) (𝓡 3) ∞ (modelSphere.{u} len) p :=
   (modelSphereChart.{u} hlen a).isLocalDiffeomorphAt _ _ _ hp
 
-/-! ## The zone charts -/
-
 theorem zoneChartMap_mem_modelSlab (hε : 0 < ε) (hε' : ε ≤ 1 / 8) {len : ℕ} (hlen : 0 < len)
     (c : ℝ) {y : ModelSpace} (hy : y ∈ zoneDomain) : zoneChartMap ε c y ∈ modelSlab len c := by
   have hU := zoneHeight_mem (norm_nonneg y.1) hy.1 hy.2.1 hy.2.2
@@ -97,7 +80,6 @@ theorem zoneChartMap_mem_modelSlab (hε : 0 < ε) (hε' : ε ≤ 1 / 8) {len : �
     simp only
     linarith [hU.2]
 
-/-- The zone map into `S³`. -/
 def zoneSphere (len : ℕ) (ε c : ℝ) (y : ModelSpace) : SphereCarrier.{u} :=
   modelSphere.{u} len (zoneChartMap ε c y)
 
@@ -113,7 +95,6 @@ theorem isLocalDiffeomorphAt_zoneSphere (hε : 0 < ε) (hε' : ε ≤ 1 / 8) {le
   (isLocalDiffeomorphOn_zoneChartMap hε hε' c ⟨y, hy⟩).comp (𝓡 3) SphereCarrier.{u}
     (isLocalDiffeomorphAt_modelSphere hlen (zoneChartMap_mem_modelSlab hε hε' hlen c hy))
 
-/-- A partial diffeomorphism from an injective local diffeomorphism on an open set. -/
 theorem exists_chart_of_injOn {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {f : E → SphereCarrier.{u}} {S : Set E} (hS : IsOpen S)
     (hloc : ∀ x ∈ S, IsLocalDiffeomorphAt 𝓘(ℝ, E) (𝓡 3) ∞ f x) (hinj : InjOn f S) :
@@ -122,8 +103,6 @@ theorem exists_chart_of_injOn {E : Type*} [NormedAddCommGroup E] [NormedSpace �
   DifferentialGeometry.Topology.Manifold.exists_partialDiffeomorph_of_injOn hS
     (fun x => hloc x.1 x.2) hinj
 
-/-- The zone chart restricted to an open set `S` read through a map `g` into the zone domain
-which is an injective local diffeomorphism of the model space. -/
 def zoneChart (hε : 0 < ε) (hε' : ε ≤ 1 / 8) {len : ℕ} (hlen : 0 < len) (c : ℝ)
     (g : ModelSpace ≃ₜ ModelSpace) (hg : ∀ x, IsLocalDiffeomorphAt 𝓘(ℝ, ModelSpace)
       𝓘(ℝ, ModelSpace) ∞ g x) {S : Set ModelSpace} (hS : IsOpen S) (hSz : MapsTo g S zoneDomain) :
@@ -145,9 +124,6 @@ theorem zoneChart_spec (hε : 0 < ε) (hε' : ε ≤ 1 / 8) {len : ℕ} (hlen : 
       (isLocalDiffeomorphAt_zoneSphere hε hε' hlen c (hSz hx)))
     (fun _ hx _ hx' h => g.injective (zoneSphere_injOn hε hε' hlen c (hSz hx) (hSz hx') h))).choose_spec
 
-/-! ## The ball charts -/
-
-/-- The model ball into `S³`. -/
 def ballSphere (len : ℕ) (ε c : ℝ) (x : EuclideanSpace ℝ (Fin 3)) : SphereCarrier.{u} :=
   modelSphere.{u} len (ballMap ε c x)
 
@@ -194,7 +170,6 @@ theorem isLocalDiffeomorphAt_ballSphere (hε : 0 < ε) (hε' : ε ≤ 1 / 8) {le
   exact (hloc ⟨x, mem_univ x⟩).comp (𝓡 3) SphereCarrier.{u} (isLocalDiffeomorphAt_modelSphere hlen
     (ballMap_mem_modelSlab hε hε' hlen c (mem_ball_zero_iff.mp hx)))
 
-/-- The ball chart. -/
 def ballChart' (hε : 0 < ε) (hε' : ε ≤ 1 / 8) {len : ℕ} (hlen : 0 < len) (c : ℝ) :
     PartialDiffeomorph (𝓡 3) (𝓡 3) (EuclideanSpace ℝ (Fin 3)) SphereCarrier.{u} ∞ :=
   (exists_chart_of_injOn (f := ballSphere.{u} len ε c) isOpen_ball
@@ -210,4 +185,4 @@ theorem ballChart'_spec (hε : 0 < ε) (hε' : ε ≤ 1 / 8) {len : ℕ} (hlen :
     (fun _ hx => isLocalDiffeomorphAt_ballSphere hε hε' hlen c hx)
     (ballSphere_injOn hε hε' hlen c)).choose_spec
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

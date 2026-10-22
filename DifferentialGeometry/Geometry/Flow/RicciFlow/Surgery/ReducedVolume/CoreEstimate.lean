@@ -15,12 +15,12 @@ open Set MeasureTheory
 open DifferentialGeometry.Integral.Measure
 open scoped ENNReal ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman
 
 private local instance (P : OrientedThreeStage.{u}) : MeasurableSpace P.Carrier :=
   borel P.Carrier
@@ -400,4 +400,4 @@ theorem exists_lintegral_image_historyMinDomain_core_le (R : ℝ) :
           rw [← Real.exp_add]; norm_num]
         ring
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

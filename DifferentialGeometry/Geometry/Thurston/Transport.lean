@@ -5,7 +5,7 @@ set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry
 open scoped Manifold ContDiff
-namespace GC.Geometry
+namespace DifferentialGeometry.Geometry
 variable {E F H K M N : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
@@ -61,4 +61,4 @@ def GeometricStructure.pullback [I.Boundaryless] (G : GeometricStructure J N)
     rw [MeasureTheory.Measure.map_apply f.symm.continuous.measurable MeasurableSet.univ]
     exact G.hyperbolic_finite_volume hk
 
-end GC.Geometry
+end DifferentialGeometry.Geometry

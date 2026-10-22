@@ -1,16 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.EdgeSharedNormalizedProfiles
 import DifferentialGeometry.Geometry.Collapse.EdgeQuotientModelDerivatives
 
-/-!
-# Consumer: the normalized LFR27.2 estimate at every centre of the shared smoothing
-
-`exists_shared_edge_smoothing_normalized` composed with F7-LFR28B's
-`abs_mvfderiv_quotient_add_inner_le` in the normalization of each centre: for the SAME `η = F/ρ`,
-`|dη(w) + ⟨v, w⟩_{g_p}| ≤ (ε + 100ΔΛ) |w|_{g_p}` for every point of LFR27's collar `C` (normalized
-scale `Δ`) and EVERY normalized inward nearest direction `v` — the (LFR27.2) input that the LFR28.4
-binding `eventually_abs_mvfderiv_edgeQuotient_comp_sub_model_le` consumes at each centre.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -21,7 +11,7 @@ open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Topology
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -36,9 +26,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsRiemannianManifold I M] [hM : CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
-/-- **Concrete consumer.** One shared smoothing, and at every centre, in its normalization, the
-quotient `η = F/ρ` satisfies the covector form of (LFR27.2) with error `ε + 100ΔΛ` on LFR27's collar
-for every normalized inward nearest direction. -/
 theorem exists_shared_edge_smoothing_normalized_quotient_pinning (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm g)
     {A : Set M} (hA : IsClosed A) {P : Finset M} (hP : P.Nonempty)

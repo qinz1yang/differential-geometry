@@ -7,7 +7,7 @@ noncomputable section
 open Bundle DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian
 open scoped Manifold InnerProductSpace
-namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.StandardCap
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev E4 := EuclideanSpace ℝ (Fin 4)
 private local instance : Fact (Module.finrank ℝ E4 = 3 + 1) := ⟨by simp⟩
@@ -77,4 +77,4 @@ theorem metricScalarAt_cylindrical {x : E3} (hx : transitionEnd ≤ ‖x‖) :
     warpingFunction_eq_sqrt_two hx]
   norm_num
 
-end DifferentialGeometry.PDE.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.StandardCap

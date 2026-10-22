@@ -16,16 +16,8 @@ open scoped Manifold ContDiff
 
 universe u
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-/-! CH12-O40 G1: two pieces of the P2 producer (`[FROZEN v2] CH12-O40`), common to the lead's
-ruling (A).  (b) GOOD of `g₂ := φ ∘ e` for an isometry `e` of `H` (N2); (d) the isotopy
-`E μ := Ψ μ 0` built from a two-time flow `Ψ` (CX3 output shape + the support-in-a-ball and
-`hloc` facts of the CX3 extension), via `dyadic_endpoint_algebra_O20` and S80's
-`ckErr_of_chartJets_S80`. -/
-
-/-- (b) GOOD transfers along an isometry of the source: if `φ` is GOOD at accuracy `β` on the
-`e`-image of the ball, then `φ ∘ e` is GOOD at `β` (v5 GOOD text). -/
 theorem good_comp_isometry_O40 (H : FiniteVolumeHyperbolicModel.{u})
     {N : Type u} [TopologicalSpace N] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N]
     [IsManifold (𝓡 3) ∞ N] (gN : SmoothRiemannianMetric (𝓡 3) N) (c : ℝ) (hc : 0 < c)
@@ -69,10 +61,6 @@ theorem good_comp_isometry_O40 (H : FiniteVolumeHyperbolicModel.{u})
     rw [ckErr_comp_isometry_source_O19 H H e he he' hiso gN U' φ hφ hinj c hc k p hep]
     exact herr k hk (e p) ⟨p, hp, rfl⟩
 
-/-- (d) The isotopy `E μ := Ψ μ 0` of a two-time flow `Ψ` (CX3 output shape; support set `C`
-inside a ball, `hloc` from the CX3 extension): smooth, bijective slices, `E 0 = id`, identity off
-the ball, all-`μ` ckErr closeness (S80, `hchart` inline = `[FROZEN v2] CH12-S80`), and the
-endpoint identity `f ∘ E 1 = φ ∘ e` (O20). -/
 theorem isotopy_assembly_O40 (H : FiniteVolumeHyperbolicModel.{u})
     (hchart : ∀ (A : CkAtlas_S15 (𝓡 3) H.Carrier) (D : Set H.Carrier) (k : ℕ) (ε : ℝ),
       IsCompact D → D ⊆ A.cover → 0 < ε → ∃ δ : ℝ, 0 < δ ∧
@@ -117,4 +105,4 @@ theorem isotopy_assembly_O40 (H : FiniteVolumeHyperbolicModel.{u})
     hS80 Ψ W hΨ hid hgrp hW hjets hloc, hend⟩
   exact hE.comp (contMDiff_const.prodMk contMDiff_id)
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

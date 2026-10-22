@@ -269,5 +269,4 @@ theorem exists_chartMetricJet2DiffSum_le
     _ = (C0 + C1 + C2) *
         (∑ q ∈ Finset.range 3, metricDerivNorm (I := I) q u u' gRef y) := by ring
 
-
 end DifferentialGeometry.Tensor.Coordinates

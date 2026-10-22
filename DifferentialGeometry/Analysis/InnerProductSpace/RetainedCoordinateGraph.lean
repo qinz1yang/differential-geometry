@@ -2,24 +2,6 @@ import DifferentialGeometry.Analysis.InnerProductSpace.ProjectionGap
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
 
-/-!
-# A retained coordinate is injective on the whole local graph (CGP06)
-
-Blueprint 207B, CGP06 (`lem:fibration-retained-coordinate-graph`, B:4130–4174).
-
-First part: `L` a subspace of a Euclidean space `H`, `π` a coordinate projection (`‖π‖ ≤ 1`) with
-`|π v| ≥ m |v|` on `L`, and `g` with `‖Dg‖ ≤ a` on the parameter ball. Then
-`|π(G t₁) - π(G t₂)| ≥ (m - a)|t₁ - t₂|` for the graph map `G t = x + t + g t`, so `π ∘ G` is
-injective when `a < m`, and its differential has the same lower bound (the local-diffeomorphism
-input of the inverse function theorem).
-
-Second part (the sufficient criterion): if `T = DΦ` has `π T = I`, `‖T‖ ≤ Ω`,
-`‖D - T Dη‖ ≤ e` with `Dη` admitting a right inverse of norm at most two, and the plane `L` of the
-same dimension has normal error `‖(I - Π_L) D‖ ≤ ν`, then `Ω ≥ 1` and `ν + e ≤ 1/(48Ω)` give
-`|π v| ≥ |v|/(2Ω)` on `L`. The projector comparison is CFS03's equal-dimensional estimate
-`Submodule.norm_starProjection_sub_le_three_mul_of_one_sided_bound`.
--/
-
 set_option autoImplicit false
 
 namespace DifferentialGeometry.Analysis
@@ -29,7 +11,6 @@ section Graph
 variable {H F : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- CGP06, quantitative injectivity of a retained coordinate along a graph over `L`. -/
 theorem retained_coordinate_lower_bound_on_graph (L : Submodule ℝ H) (π : H →L[ℝ] F)
     (hπ : ‖π‖ ≤ 1) {m a R : ℝ} (hm : ∀ v ∈ L, m * ‖v‖ ≤ ‖π v‖) (g : L → H)
     (hg : ∀ t ∈ Metric.ball (0 : L) R, DifferentiableAt ℝ g t)
@@ -52,7 +33,6 @@ theorem retained_coordinate_lower_bound_on_graph (L : Submodule ℝ H) (π : H �
   rw [sub_neg_eq_add, norm_neg] at htri
   linarith
 
-/-- CGP06: for `a < m` the retained coordinate is injective on the whole graph. -/
 theorem injOn_retained_coordinate_graph (L : Submodule ℝ H) (π : H →L[ℝ] F)
     (hπ : ‖π‖ ≤ 1) {m a R : ℝ} (hm : ∀ v ∈ L, m * ‖v‖ ≤ ‖π v‖) (hma : a < m) (g : L → H)
     (hg : ∀ t ∈ Metric.ball (0 : L) R, DifferentiableAt ℝ g t)
@@ -66,8 +46,6 @@ theorem injOn_retained_coordinate_graph (L : Submodule ℝ H) (π : H →L[ℝ] 
     (by nlinarith [norm_nonneg (t₁ - t₂)]) (norm_nonneg _)
   exact sub_eq_zero.mp (norm_eq_zero.mp hz)
 
-/-- CGP06: the differential of the retained coordinate along the graph has the same lower bound
-`m - a`; for `dim L = dim F` it is therefore invertible (local diffeomorphism input). -/
 theorem retained_coordinate_fderiv_lower_bound (L : Submodule ℝ H) (π : H →L[ℝ] F)
     (hπ : ‖π‖ ≤ 1) {m a : ℝ} (hm : ∀ v ∈ L, m * ‖v‖ ≤ ‖π v‖) (A : L →L[ℝ] H) (hA : ‖A‖ ≤ a)
     (v : L) : (m - a) * ‖v‖ ≤ ‖π ((v : H) + A v)‖ := by
@@ -90,10 +68,6 @@ variable {X E H : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
   [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
 
-/-- CGP06, the sufficient criterion: the reference graph derivative `T` (identity component
-`π T = I`, `‖T‖ ≤ Ω`), the comparison `‖D - T Dη‖ ≤ e` with a right inverse of `Dη` of norm at
-most two, and a same-dimensional plane `L` with normal error `‖(I - Π_L) D‖ ≤ ν` give the retained
-lower bound `|v| ≤ 2Ω |π v|` on `L`, provided `Ω ≥ 1` and `ν + e ≤ 1/(48Ω)`. -/
 theorem retained_coordinate_lower_bound_of_reference_graph (π : H →L[ℝ] E) (hπ : ‖π‖ ≤ 1)
     (T : E →L[ℝ] H) (hπT : π.comp T = ContinuousLinearMap.id ℝ E) {Ω e ν : ℝ} (hT : ‖T‖ ≤ Ω)
     (D : X →L[ℝ] H) (Dη : X →L[ℝ] E) (B : E →L[ℝ] X)
@@ -109,7 +83,6 @@ theorem retained_coordinate_lower_bound_of_reference_graph (π : H →L[ℝ] E) 
   have hΩ0 : 0 < Ω := by linarith
   have hsmall' : ν + e ≤ 1 / 48 := hsmall.trans (by
     rw [div_le_div_iff₀ (by positivity) (by norm_num)]; nlinarith)
-  -- the image of `T` is `2(e+ν)`-close to `L`
   set P : Submodule ℝ H := LinearMap.range (T : E →ₗ[ℝ] H) with hP
   have hTinj : Function.Injective T := by
     intro z₁ z₂ h
@@ -149,7 +122,6 @@ theorem retained_coordinate_lower_bound_of_reference_graph (π : H →L[ℝ] E) 
     nlinarith
   have hgap := Submodule.norm_starProjection_sub_le_three_mul_of_one_sided_bound P L hPdim
     (by positivity) (by linarith) hbound
-  -- the retained lower bound on `L`
   intro v hv
   set v₀ := P.starProjection v with hv₀
   have hv₀P : v₀ ∈ P := P.starProjection_apply_mem v

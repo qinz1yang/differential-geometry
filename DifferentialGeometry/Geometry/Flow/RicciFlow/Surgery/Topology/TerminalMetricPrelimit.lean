@@ -11,7 +11,7 @@ open DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage
 
 universe u
 variable {P : OrientedThreeStage.{u}} {a s : ℝ}
@@ -79,4 +79,4 @@ theorem IncomingSlab.exists_smooth_positive_metric_prelimit
     ((G.flow.base.metric a).restrictOpen G.terminalRegularOpen)
     (fun n => (G.flow.base.metric (τ n)).restrictOpen G.terminalRegularOpen) hbdd hlow
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage
+end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage

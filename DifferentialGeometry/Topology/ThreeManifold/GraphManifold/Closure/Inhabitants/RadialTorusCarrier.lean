@@ -6,10 +6,10 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold.Assembly.FC39P0.X135Radial
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X135Radial
 
 def carrier : CompactCarrier.{0} := solidTorusCarrier
 
@@ -96,7 +96,7 @@ theorem boundary_exhausted : carrier.model.boundary carrier.Carrier = boundary.i
     exact solidTorusBoundary.boundary_zero i t
 
 def internalPoint : carrier.Carrier :=
-  solidTorusCollar ((1, 1), halfPoint (1 / 4) (by norm_num))
+  solidTorusCollar ((1, 1), halfSpacePoint (1 / 4) (by norm_num))
 
 theorem internalPoint_height : height internalPoint = -(1 / 4 : ℝ) := by
   change cliffordHeight (cliffordSeamMap ((1, 1), -(1 / 4 : ℝ))) = _
@@ -105,4 +105,4 @@ theorem internalPoint_height : height internalPoint = -(1 / 4 : ℝ) := by
 theorem internal_level_nonempty : {p : carrier.Carrier | height p = -(1 / 4 : ℝ)}.Nonempty :=
   ⟨internalPoint, internalPoint_height⟩
 
-end GC.GraphManifold.Assembly.FC39P0.X135Radial
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X135Radial

@@ -4,29 +4,6 @@ import Mathlib.Topology.MetricSpace.ProperSpace
 import Mathlib.Topology.Connected.Clopen
 import Mathlib.Analysis.Normed.Module.Connected
 
-/-!
-# Ends of the total space of a Riemannian vector bundle over a compact base (LFR52)
-
-Frozen blueprint master207A, lemma `lem:collapse-twisted-core-identifications` (LFR52, lines
-29425–29436): "its closed radius-`R` disk bundles are a cofinal compact exhaustion … Hence its
-number of ends is the number of components of the unit sphere bundle. Rank at least two gives a
-connected sphere bundle over the connected base." LFR54 (lines 29547–29548): "LFR52 and LC77 exclude
-its two trivial surface-line bundles".
-
-The end count is stated in the language of LC77 (`exists_selected_model_one_end_parameter`): for a
-homeomorphism `e` of the total space onto a proper metric space `N`,
-
-* `unbounded_components_eq_of_isPreconnected_sphereBundle`: if the unit sphere bundle is
-  preconnected, then for every compact `K ⊆ N` all unbounded components of `Kᶜ` coincide;
-* `exists_two_unbounded_components_of_not_isPreconnected`: otherwise some compact `K` has two
-  different unbounded components of `Kᶜ`;
-* `isPreconnected_sphereBundle_iff`: the two statements combined;
-* `isConnected_sphereBundle_of_one_lt_finrank`: rank `≥ 2` over a connected base gives a connected
-  unit sphere bundle (rows `ℝ³`, `S¹ × ℝ²` have one end);
-* `not_isPreconnected_sphereBundle_trivial_real`: the trivial line bundle has a disconnected unit
-  sphere bundle (rows `S² × ℝ`, `T² × ℝ` have two ends).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -34,7 +11,6 @@ noncomputable section
 open Bundle Set Filter Topology
 
 namespace DifferentialGeometry.Topology.VectorBundle
-
 
 variable {B : Type*} [TopologicalSpace B]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
@@ -51,8 +27,6 @@ private theorem norm_smul_unit {u : TotalSpace F V} (hu : ‖u.2‖ = 1) {t : �
   rw [norm_smul, hu, mul_one, Real.norm_eq_abs, abs_of_nonneg ht]
 
 omit [FiniteDimensional ℝ F] [IsContinuousRiemannianBundle F V] in
-/-- Outside the closed `T`-disc bundle (`T ≥ 0`) the total space is the radial image of the unit
-sphere bundle; hence it is preconnected when the unit sphere bundle is. -/
 theorem isPreconnected_outside_of_isPreconnected_sphereBundle
     (hS : IsPreconnected {z : TotalSpace F V | ‖z.2‖ = 1}) {T : ℝ} (hT : 0 ≤ T) :
     IsPreconnected {z : TotalSpace F V | T < ‖z.2‖} := by
@@ -80,7 +54,6 @@ theorem isPreconnected_outside_of_isPreconnected_sphereBundle
       (continuous_snd.prodMk continuous_fst)).continuousOn
 
 omit [FiniteDimensional ℝ F] in
-/-- A subset of `N` on which the transported fibre radius is unbounded is not bounded. -/
 theorem not_isBounded_of_forall_exists_norm_gt (e : TotalSpace F V ≃ₜ N) {A : Set N}
     (hA : ∀ M : ℝ, ∃ x ∈ A, M < ‖(e.symm x).2‖) : ¬ Bornology.IsBounded A := by
   intro hbdd
@@ -92,8 +65,6 @@ theorem not_isBounded_of_forall_exists_norm_gt (e : TotalSpace F V ≃ₜ N) {A 
   exact (hM ⟨x, subset_closure hx, rfl⟩).not_gt hxM
 
 omit [FiniteDimensional ℝ F] in
-/-- The ray `t ↦ t • u` (`t > c`) through a unit vector, transported to `N`, is preconnected and
-unbounded. -/
 theorem isPreconnected_and_not_isBounded_ray (e : TotalSpace F V ≃ₜ N) {u : TotalSpace F V}
     (hu : ‖u.2‖ = 1) (c : ℝ) :
     IsPreconnected ((fun t : ℝ => e ⟨u.proj, t • u.2⟩) '' Ioi c) ∧
@@ -121,8 +92,6 @@ theorem isPreconnected_and_not_isBounded_ray (e : TotalSpace F V ≃ₜ N) {u : 
 variable [CompactSpace B]
 
 omit [ProperSpace N] in
-/-- **LFR52 one end, LC77 form.** If the unit sphere bundle is preconnected, then for every compact
-`K ⊆ N` all unbounded connected components of `Kᶜ` coincide. -/
 theorem unbounded_components_eq_of_isPreconnected_sphereBundle (e : TotalSpace F V ≃ₜ N)
     (hS : IsPreconnected {z : TotalSpace F V | ‖z.2‖ = 1}) (K : Set N) (hK : IsCompact K)
     (a b : N) (ha : ¬ Bornology.IsBounded (connectedComponentIn Kᶜ a))
@@ -159,8 +128,6 @@ theorem unbounded_components_eq_of_isPreconnected_sphereBundle (e : TotalSpace F
     hO.subset_connectedComponentIn hxO hOK hyO
   rw [connectedComponentIn_eq hxa, connectedComponentIn_eq hyb, connectedComponentIn_eq hxy]
 
-/-- **LFR52 at least two ends.** If the unit sphere bundle is not preconnected, some compact
-`K ⊆ N` has two different unbounded connected components of `Kᶜ`. -/
 theorem exists_two_unbounded_components_of_not_isPreconnected (e : TotalSpace F V ≃ₜ N)
     (hS : ¬ IsPreconnected {z : TotalSpace F V | ‖z.2‖ = 1}) :
     ∃ K : Set N, IsCompact K ∧ ∃ a b : N,
@@ -174,7 +141,6 @@ theorem exists_two_unbounded_components_of_not_isPreconnected (e : TotalSpace F 
     simpa only [IsPreconnected, not_forall, exists_prop] using hS
   let K : Set N := e '' {z : TotalSpace F V | ‖z.2‖ ≤ 1}
   have hK : IsCompact K := isCompact_transportedClosedDiscBundle e 1
-  -- radial normalization on the outside of the unit disc bundle
   let ρ : TotalSpace F V → TotalSpace F V := fun z => ⟨z.proj, ‖z.2‖⁻¹ • z.2⟩
   let Out : Set (TotalSpace F V) := {z | 1 < ‖z.2‖}
   have hρc : ContinuousOn ρ Out := by
@@ -198,7 +164,6 @@ theorem exists_two_unbounded_components_of_not_isPreconnected (e : TotalSpace F 
     · rintro hx ⟨z, hz, rfl⟩
       rw [e.symm_apply_apply] at hx
       exact (lt_irrefl (1 : ℝ)) (hx.trans_le hz)
-  -- the normalized image of a component meets only one side
   have hside : ∀ c : N, c ∈ Kᶜ →
       IsPreconnected (ρ '' (e.symm '' connectedComponentIn Kᶜ c)) ∧
         ρ '' (e.symm '' connectedComponentIn Kᶜ c) ⊆ S ∧
@@ -218,7 +183,6 @@ theorem exists_two_unbounded_components_of_not_isPreconnected (e : TotalSpace F 
     obtain ⟨hpre, hsubS, hmem⟩ := hside c hc
     obtain ⟨y, hy, hyuv⟩ := hpre u v hu hv (hsubS.trans hSuv) ⟨_, hmem, hcu⟩ hcv
     exact huv ⟨y, hsubS hy, hyuv⟩
-  -- the two base points
   let a : N := e ⟨p.proj, (2 : ℝ) • p.2⟩
   let b : N := e ⟨q.proj, (2 : ℝ) • q.2⟩
   have hp1 : ‖p.2‖ = 1 := hpS
@@ -243,7 +207,6 @@ theorem exists_two_unbounded_components_of_not_isPreconnected (e : TotalSpace F 
     change 1 < ‖(e.symm (e ⟨q.proj, (2 : ℝ) • q.2⟩)).2‖
     rw [e.symm_apply_apply, norm_smul_unit hq1 zero_le_two]
     norm_num
-  -- each component contains an unbounded ray
   have hunb : ∀ (w : TotalSpace F V), ‖w.2‖ = 1 → e ⟨w.proj, (2 : ℝ) • w.2⟩ ∈ Kᶜ →
       ¬ Bornology.IsBounded (connectedComponentIn Kᶜ (e ⟨w.proj, (2 : ℝ) • w.2⟩)) := by
     intro w hw hwK hbdd
@@ -264,8 +227,6 @@ theorem exists_two_unbounded_components_of_not_isPreconnected (e : TotalSpace F 
   apply hone a haK (by rw [hρa]; exact hpu)
   exact ⟨_, hbmem, by rw [hρb]; exact hqv⟩
 
-/-- **LFR52 end count in LC77's language.** The unit sphere bundle is preconnected iff for every
-compact `K ⊆ N` all unbounded connected components of `Kᶜ` coincide. -/
 theorem isPreconnected_sphereBundle_iff (e : TotalSpace F V ≃ₜ N) :
     IsPreconnected {z : TotalSpace F V | ‖z.2‖ = 1} ↔
       ∀ K : Set N, IsCompact K → ∀ a b : N,
@@ -279,8 +240,6 @@ theorem isPreconnected_sphereBundle_iff (e : TotalSpace F V ≃ₜ N) :
   exact hne (h K hK a b ha hb)
 
 omit [CompactSpace B] in
-/-- **LFR52, rank at least two.** Over a connected base, a Riemannian bundle of rank `≥ 2` has a
-connected unit sphere bundle (its fibres are connected spheres and the projection is open). -/
 theorem isConnected_sphereBundle_of_one_lt_finrank [ConnectedSpace B]
     (hF : 1 < Module.finrank ℝ F) : IsConnected {z : TotalSpace F V | ‖z.2‖ = 1} := by
   set S := {z : TotalSpace F V | ‖z.2‖ = 1} with hSdef
@@ -292,7 +251,6 @@ theorem isConnected_sphereBundle_of_one_lt_finrank [ConnectedSpace B]
   have hfd : ∀ b : B, FiniteDimensional ℝ (V b) := fun b =>
     ((trivializationAt F V b).continuousLinearEquivAt ℝ b
       (FiberBundle.mem_baseSet_trivializationAt' b)).toLinearEquiv.symm.finiteDimensional
-  -- fibres are spheres of dimension `≥ 1`
   have hfib : ∀ b : B, IsConnected (p ⁻¹' {b}) := by
     intro b
     have hrank : 1 < Module.rank ℝ (V b) := by
@@ -319,13 +277,11 @@ theorem isConnected_sphereBundle_of_one_lt_finrank [ConnectedSpace B]
         refine ⟨⟨w, mem_sphere_zero_iff_norm.mpr hw⟩, rfl⟩
     rw [← hrange]
     exact isConnected_range hf
-  -- the projection is surjective
   have hsurj : Function.Surjective p := by
     intro b
     have : Nontrivial (V b) := Module.nontrivial_of_finrank_pos (by rw [hfin b]; omega)
     obtain ⟨v, hv⟩ := exists_norm_eq (V b) zero_le_one
     exact ⟨⟨⟨b, v⟩, hv⟩, rfl⟩
-  -- the projection is open: normalized local sections through every point
   have hopen : IsOpenMap p := by
     intro O hO
     obtain ⟨O', hO', hOO'⟩ := isOpen_induced_iff.mp hO

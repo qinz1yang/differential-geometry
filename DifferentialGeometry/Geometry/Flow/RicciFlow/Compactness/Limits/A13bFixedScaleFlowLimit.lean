@@ -5,30 +5,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.Derivatives.Ha
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimitData
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionCompatibleFlows
 
-/-!
-# A13b — the fixed-scale local flow limit (chapters 9–10, REAL WORK L)
-
-Design: `docs/geometrization/chapter13/design-a13b-fixed-scale-flow-limit-20261004.md` (§0, §5, errata
-§10 E1–E11).  The statement is the frozen text of `build-logs/scratch/CH910-C5/A13bStatement.lean`,
-verbatim.
-
-`FILL910.A13b_fixed_scale_local_flow_limit` wraps `exists_pointed_local_flow_limits_of_local_solutions`
-(`RF/Compactness/Limits/LocalPointedFlowLimit.lean:221`) for the pointed sequence
-`(stage at t n, y n, lam n · g_n(t n))` with `c k = τ k / 2`.  The only condition on the scale is
-`lam n > 0`.  The inputs of `:221` are proved:
-
-* `hcompact`: the stages are compact;
-* `hvol`: L3 `FILL910.hvol_of_traced_seed` (physical seed volume, A13 + L2);
-* `W, h, hball, hsol, hzero` and the output (i): the scaled survivor data of each traced region
-  (`ObservedHistory.exists_isScaledSurvivorData_of_isTracedRegion`, private, opened here; erratum E9);
-* `hjets`: L1′ through `FILL910.exists_half_window_curvDerivNorm_bound_on_ball` (recentring with radius
-  1 at every point of `B̄(y n, k + 1)`, the intrinsic terminal ball of `W k n`; erratum E5);
-* `hcompat`: on the whole common window `[-min (τ k) (τ l), 0]`, from the public
-  `ObservedHistory.backwardMaps_comp_inclusion_eq` and `localPullMetric_restrictOpenOfSubset_eq_of_comp_eq`.
-
-No `hRlim`, no pinching, no metric comparison hypothesis, no curvature sign, no `0 ≤ K k`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -41,7 +17,7 @@ namespace FILL910
 universe u
 
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.CheegerGromovCompactness
 
 open private ObservedHistory.isScaledSurvivorData
@@ -52,7 +28,6 @@ open private ObservedHistory.scaleMetric_restrictOpenOfSubset ObservedHistory.me
   ObservedHistory.riemannianBallOf_scaleMetric_eq
   from DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimit
 
-/-- Needed by `LocalPointedFlowLimit.lean:221` (the existing copies are private). -/
 instance instNeZeroFinrankThreeSpace_CH910C5 : NeZero (Module.finrank ℝ ThreeSpace) :=
   ⟨by simp⟩
 
@@ -60,22 +35,6 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact
 
-/-- **A13b (chapter 10, REAL WORK L): fixed-scale local flow limit.**
-
-Inputs (all physical, i.e. in the unscaled history): a positive scaling factor `lam n` (no bound,
-`lam n → 0` allowed), per-radius depths `τ k > 0` and curvature bounds `K k` uniform in `n`, the
-traced regions `isTracedRegion (t n) (y n) ((k+3)/√lam n) (τ k / lam n) (K k · lam n)` for every `k`,
-eventually in `n`, and the physical seed volume `Vol B(y n, r₀/√lam n) ≥ w (r₀/√lam n)³`, eventually.
-
-Proved inside (not assumed): `hcompact` (stages are compact), `hvol` (L3 = A13 + L2), `hsol`,
-`hzero`, the window identities and `|Rm| ≤ K k` (scaled survivor data, A12 rescaled by `lam n`),
-`hcompat` (`ObservedHistory.backwardMaps_comp_inclusion_eq`), `hjets` on `[-(τ k/2), 0]` (L1').
-
-Output: the local data `W, h` with their link to the history, the jets, the compatibility, and the
-whole conclusion of `exists_pointed_local_flow_limits_of_local_solutions` with `c k = τ k / 2`:
-complete connected pointed limit `P`, strictly monotone `f`, maps `F`, local diffeomorphisms `φ`
-into `W k (f j)`, compatible local flows `Gloc k` on `[-(τ k/2), 0]`, and a second subsequence `ψ`
-with smooth local convergence of the pulled-back `h k (f (ψ i))`.  No curvature-sign output. -/
 theorem A13b_fixed_scale_local_flow_limit
     (H : ℕ → ObservedHistory.{u}) (t : ∀ n, Icc (0 : ℝ) (H n).horizon)
     (y : ∀ n, ((H n).stageAt (t n)).Carrier) (lam : ℕ → ℝ) (hlam : ∀ n, 0 < lam n)
@@ -98,7 +57,6 @@ theorem A13b_fixed_scale_local_flow_limit
               ((H n).stageMetric ((H n).activeStage (t n)) (t n)) } }
     ∃ (W : ∀ (_ : ℕ) (n : ℕ), Opens (X.obj n).M)
       (h : ∀ k n, ℝ → SmoothRiemannianMetric ThreeModel (W k n)),
-      -- (i) the local data and its link to the history
       (∀ k : ℕ, ∀ᶠ n in atTop,
         (W k n : Set (X.obj n).M) =
           riemannianBallOf (X.obj n).metric (X.obj n).basepoint ((k + 3 : ℕ) : ℝ) ∧
@@ -130,17 +88,14 @@ theorem A13b_fixed_scale_local_flow_limit
                     h k n s = scaleMetric (lam n) (hlam n)
                       (localPullMetric ((H n).stageMetric j.val ((t n : ℝ) + s / lam n)) (f j)
                         (hf j)))) ∧
-      -- (ii) jets on the half window (L1')
       (∀ k m : ℕ, ∃ B : ℝ, 0 ≤ B ∧ ∀ᶠ n in atTop,
         ∀ s ∈ Icc (-(τ k / 2)) 0, ∀ x : W k n,
           (x : (X.obj n).M) ∈
             riemannianClosedBallOf (X.obj n).metric (X.obj n).basepoint ((k + 1 : ℕ) : ℝ) →
           curvDerivNorm m (h k n s) x ≤ B) ∧
-      -- (iii) compatibility on the common window
       (∀ k l : ℕ, ∀ᶠ n in atTop, ∀ s ∈ Icc (-τ k) 0, s ∈ Icc (-τ l) 0 →
         (h k n s).restrictOpenOfSubset (inf_le_left : W k n ⊓ W l n ≤ W k n) =
           (h l n s).restrictOpenOfSubset (inf_le_right : W k n ⊓ W l n ≤ W l n)) ∧
-      -- (iv) the conclusion of `LocalPointedFlowLimit.lean:221` with `c k = τ k / 2`
       ∃ (f : ℕ → ℕ), StrictMono f ∧
         ∃ (P : PointedRiemannianManifold.{u, 0, 0} ThreeModel)
           (F : PointedRiemannianConvergenceMaps X P f),
@@ -176,7 +131,6 @@ theorem A13b_fixed_scale_local_flow_limit
   intro X
   have hc (k : ℕ) : 0 < τ k / 2 := half_pos (hτ k)
   have hcτ (k : ℕ) : τ k / 2 < τ k := half_lt_self (hτ k)
-  -- the scaled survivor data, chosen for every `(k, n)`
   have hex : ∀ k n, ∃ (Wk : Opens (X.obj n).M) (g : ℝ → SmoothRiemannianMetric ThreeModel Wk),
       (H n).isTracedRegion (t n) (y n) (((k + 3 : ℕ) : ℝ) / Real.sqrt (lam n)) (τ k / lam n)
           (K k * lam n) →
@@ -207,12 +161,10 @@ theorem A13b_fixed_scale_local_flow_limit
     intro z hz
     rw [hWset k n hn]
     exact lt_of_le_of_lt hz ((ENNReal.ofReal_lt_ofReal_iff (by positivity)).mpr hr)
-  -- `hcompact`: the stages are compact
   have hcompact : ∀ r : ℝ, 0 < r → ∀ᶠ n in atTop,
       IsCompact (riemannianClosedBallOf (X.obj n).metric (X.obj n).basepoint r) :=
     fun r _ => Eventually.of_forall fun n =>
       (Geometry.Metric.isClosed_riemannianClosedBallOf (X.obj n).metric _ r).isCompact
-  -- `hvol`: L3
   have hvolX : ∀ r R : ℝ, 0 < r → r < R → ∀ C : ℝ, 0 ≤ C →
       ∃ a κ : ℝ, 0 < a ∧ 0 < κ ∧ r + a ≤ R ∧ a ^ 4 * C ^ 2 ≤ 1 ∧
       ∀ᶠ n in atTop, ∀ x ∈ riemannianClosedBallOf (X.obj n).metric (X.obj n).basepoint r,
@@ -233,7 +185,6 @@ theorem A13b_fixed_scale_local_flow_limit
   have hzero : ∀ k : ℕ, ∀ᶠ n in atTop, h k n 0 = (X.obj n).metric.restrictOpen (W k n) := by
     intro k
     exact (hsurv k).mono fun n hn => hn.2.2.1
-  -- `hjets`: L1′ at every centre of `B̄(y n, k + 1)`, radius `1`
   have hjets : ∀ k m : ℕ, ∃ B : ℝ, 0 ≤ B ∧ ∀ᶠ n in atTop,
       ∀ s ∈ Icc (-(τ k / 2)) 0, ∀ x : W k n,
         (x : (X.obj n).M) ∈
@@ -246,7 +197,6 @@ theorem A13b_fixed_scale_local_flow_limit
     intro n hn s hs x hx
     exact hB (X.obj n).metric (W k n) (h k n) (X.obj n).basepoint (hn.2.1 (τ k) (hτ k).le le_rfl)
       hn.2.2.1 hn.2.2.2.1 (hsubW k n hn (by push_cast; linarith only [])) m s hs x hx
-  -- compatibility on the whole common window
   have hcompatτ : ∀ k l : ℕ, ∀ᶠ n in atTop, ∀ s ∈ Icc (-τ k) 0, s ∈ Icc (-τ l) 0 →
       (h k n s).restrictOpenOfSubset (inf_le_left : W k n ⊓ W l n ≤ W k n) =
         (h l n s).restrictOpenOfSubset (inf_le_right : W k n ⊓ W l n ≤ W l n) := by

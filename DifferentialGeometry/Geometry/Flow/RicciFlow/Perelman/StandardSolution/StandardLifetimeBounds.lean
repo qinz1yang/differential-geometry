@@ -10,7 +10,7 @@ open Set Filter Bundle Manifold
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev Cylinder := Metric.sphere (0 : E3) 1 × ℝ
@@ -48,7 +48,6 @@ theorem not_exists_continuous_metric_extension_shrinkingCylinder :
   have hz : (g 1).inner x v v = 0 := by simpa using hzero hm
   exact (ne_of_gt ((g 1).pos x v hv)) hz
 
-
 private theorem metric_inner_continuousOn_of_gram
     {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -78,7 +77,6 @@ private theorem cylinderCopy_extension_impossible
   simpa only [Diffeomorph.pullbackMetricCross_inner] using hcont (cylinderReferenceCopy.equiv x)
     (mfderiv IC (𝓡 3) cylinderReferenceCopy.equiv x v)
     (mfderiv IC (𝓡 3) cylinderReferenceCopy.equiv x w)
-
 
 theorem uniformStandardLifetime_le_one : uniformStandardLifetime ≤ 1 := by
   by_contra hnot
@@ -114,4 +112,4 @@ theorem uniformStandardLifetime_le_one : uniformStandardLifetime ≤ 1 := by
       (standardClosedPointedMaps_sourceSigma Φ) (standardClosedPointedMaps_targetSigma Φ)
       hinit bf co hzero hgram hpde t ⟨ht.1, ht.2.le.trans honeτ.le⟩ ht.2
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

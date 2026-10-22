@@ -310,7 +310,6 @@ namespace DifferentialGeometry.Geometry
 
 local notation "V" => EuclideanSpace ℝ (Fin 2)
 
-
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {ι : Type*} [Fintype ι]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M]

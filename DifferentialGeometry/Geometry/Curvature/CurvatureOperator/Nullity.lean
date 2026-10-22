@@ -40,7 +40,6 @@ private theorem tensor04_apply_basis_eq_zero_of_mem_curvatureOperatorImageAnnihi
   rw [curvatureOperatorEndomorphismAt_elementaryCovector_apply g x basis horth A] at happ
   exact neg_eq_zero.mp happ
 
-
 omit [FiniteDimensional Real E] in
 private theorem tensor04_apply_eq_zero_of_basis {Idx : Type*} (x : M)
     (basis : Module.Basis Idx Real (TangentSpace I x))
@@ -76,7 +75,6 @@ private theorem tensor04_apply_eq_zero_of_basis {Idx : Type*} (x : M)
   change A (Function.update ![a, b, v, w] 0 a) = 0 at hval
   rw [hu] at hval
   exact hval
-
 
 theorem tensor04StdAt_eq_zero_of_mem_curvatureOperatorImageAnnihilatorAt
     (g : SmoothRiemannianMetric I M) (x : M)
@@ -169,7 +167,7 @@ theorem riemannOp_eq_zero_of_mem_curvatureOperatorImageAnnihilatorAt
     g x ⟨metricRm04At (I := I) g x,
       metricRm04At_mem_algebraicCurvatureTensorSubmodule (I := I) g x⟩ hv a b c
   unfold tensor04StandardAt at h
-  rw [DifferentialGeometry.PDE.RicciFlow.metricRm04At_inner] at h
+  rw [DifferentialGeometry.RicciFlow.metricRm04At_inner] at h
   simpa [metricCov, LeviCivita] using h
 
 theorem ricciTensor_eq_zero_of_mem_curvatureOperatorImageAnnihilatorAt
@@ -198,7 +196,6 @@ theorem ricciSharp_eq_zero_of_mem_curvatureOperatorImageAnnihilatorAt
   rw [tangentFlatLinear_apply, tangentFlatLinear_apply, inner_ricciSharp,
     ricciTensor_eq_zero_of_mem_curvatureOperatorImageAnnihilatorAt g x hv w]
   simp
-
 
 theorem riemannOp_eq_zero_of_curvatureOperatorImageAt_finrank_eq_zero
     (g : SmoothRiemannianMetric I M)
@@ -234,7 +231,7 @@ theorem curvatureOperatorImageAt_finrank_eq_zero_of_riemannOp_eq_zero
     apply (mem_curvatureOperatorImageAnnihilatorAt_iff_tensor04StandardAt_eq_zero g x _ v).mpr
     intro a b w
     unfold tensor04StandardAt
-    rw [DifferentialGeometry.PDE.RicciFlow.metricRm04At_inner]
+    rw [DifferentialGeometry.RicciFlow.metricRm04At_inner]
     change g.inner x (riemannOp (LeviCivita g) x a b v) w = 0
     rw [hzero x a b v]
     simp

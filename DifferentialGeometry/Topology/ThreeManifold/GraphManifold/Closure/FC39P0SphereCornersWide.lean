@@ -1,38 +1,17 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0SphereCornersJunction
 
-/-!
-# FC39 producer, packet P0 (gate 1): the WIDE S³ labelled corner tubes
-
-Part C of the circle kind of the S³ inhabitant. The labelled corner tubes `sphereLabelledTubes J`
-have base EXACTLY the corner chart target of `sphereCircleRegion` (slacks `|16 · slack| < 2`), so
-their tubes equal the rim targets; `AdaptedEdgeRimData.rim_closure_in_safe` asks for the CLOSURE of
-the rim targets inside a safe tube inside the raw tube, which is impossible for an open proper
-subset of the connected `S³`. The raw tubes must be strictly wider than the final corners.
-
-This module gives the WIDE tubes (same slack-pair chart, same descended function):
-
-* the one-variable bounds for `|s| < 5/2` (`…W`), the wide plane target `circPlaneTargetW`
-  (`|16 · slack| < 5/2`), the wide plane and corner charts `circPlaneChartW`, `circCornerChartW`;
-* the corner-tube geometry on the wide targets (`circHandleS_memW`, `sphereCircleChart_eq_handleW`,
-  `circTube_mem_edgeSourceW`, `circTube_heightW`, `circTube_projEW`); `5/2 < 16 · 72/445` keeps the
-  handle parameter in the inner / outer zones of `cycleHandleRadius`;
-* **`sphereLabelledTubesW J : LabelledCornerTubes J`** with base the wide target (every `J`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
-
-/-! ## One-variable bounds for `|s| < 5/2` -/
 
 theorem one_add_pos_of_absW {s : ℝ} (hs : |s| < 5 / 2) : 0 < 1 + 1 / 16 * s := by
   have := (abs_lt.1 hs).1
@@ -104,7 +83,6 @@ theorem contDiffAt_circCornerInvW (a σ : Bool) {s : ℝ} (hs : |s| < 5 / 2) :
   · exact (contDiffAt_circQ ⟨by linarith, by linarith⟩).comp s
       (contDiffAt_const.sub (contDiffAt_const.mul contDiffAt_id))
 
-/-- The two slacks of one axis cannot both be `< 5/32` (wide version of `circSlack_other_gt`). -/
 theorem circSlack_other_gtW (a σ : Bool) {t : ℝ} (ht : 0 < t) (h : |circSlack a σ t| < 5 / 32) :
     1 < circSlack a (!σ) t := by
   have hl := (abs_lt.1 h).1
@@ -123,9 +101,6 @@ theorem abs_sixteen_mul_ltW {s : ℝ} (h : |16 * s| < 5 / 2) : -(5 / 32) < s ∧
   rw [abs_lt] at h
   constructor <;> linarith [h.1, h.2]
 
-/-! ## The wide plane and corner charts -/
-
-/-- The wide target: positive coordinates with slacks in `(−5/32, 5/32)`. -/
 def circPlaneTargetW (σ σ' : Bool) : Set (ℝ × ℝ) :=
   {u | 0 < u.1 ∧ 0 < u.2 ∧ |16 * circSlack false σ u.1| < 5 / 2 ∧
     |16 * circSlack true σ' u.2| < 5 / 2}
@@ -157,8 +132,6 @@ theorem contDiffOn_circPlaneMapW (σ σ' : Bool) :
   · intro v hv
     exact ((contDiffAt_circCornerInvW true σ' hv.2).comp v contDiffAt_snd).contDiffWithinAt
 
-/-- **The wide plane corner chart** `(x, y) ↦ (ψ, r)` with slacks `(x / 16, y / 16)`,
-`|x|, |y| < 5/2`. -/
 def circPlaneChartW (σ σ' : Bool) :
     PartialDiffeomorph 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, ℝ × ℝ) (ℝ × ℝ) (ℝ × ℝ) ∞ where
   toFun := circPlaneMap σ σ'
@@ -189,7 +162,6 @@ def circPlaneChartW (σ σ' : Bool) :
   contMDiffOn_invFun := contMDiffOn_iff_contDiffOn.2
     ((contDiffOn_circPlaneInv σ σ').mono fun _ hu => ⟨hu.1, hu.2.1⟩)
 
-/-- **The wide corner chart** of the corner `(b, e)`. -/
 def circCornerChartW (b e : Bool) :
     PartialDiffeomorph 𝓘(ℝ, ℝ × ℝ) (𝓡 2) (ℝ × ℝ) sphereCircleBaseOpens ∞ :=
   (circPlaneChartW b (b ^^ e)).trans circToBase
@@ -220,8 +192,6 @@ theorem circCornerChartW_eq (b e : Bool) (v : ℝ × ℝ) : circCornerChartW b e
 
 theorem circPlaneTarget_subset_W (σ σ' : Bool) : circPlaneTarget σ σ' ⊆ circPlaneTargetW σ σ' :=
   fun _ hu => ⟨hu.1, hu.2.1, by linarith [hu.2.2.1], by linarith [hu.2.2.2]⟩
-
-/-! ## The handle coordinates of a wide corner tube point -/
 
 theorem circHandleS_memW (σ' : Bool) {r : ℝ} (hr : 0 < r) (h : |16 * circSlack true σ' r| < 5 / 2) :
     circHandleS σ' r ∈ Ioo (-1 / 2 : ℝ) (3 / 2) ∧ cycleHandleRadius (circHandleS σ' r) = r ∧
@@ -271,7 +241,6 @@ theorem circTube_mem_edgeBoxW {b σ' : Bool} {u : ℝ × ℝ} (hu : u ∈ circPl
   ⟨circHandleW_mem_ballW b hu.1 θ hu.2.2.1,
     handleRadiusParam_mem_Ioo b (circHandleS_memW σ' hu.2.1 hu.2.2.2).1⟩
 
-/-- **A wide corner tube point is a handle chart point.** -/
 theorem sphereCircleChart_eq_handleW {b σ' : Bool} {u : ℝ × ℝ} (hu : u ∈ circPlaneTargetW b σ')
     (θ : Circle) :
     sphereCircleChart (sphereCircleEquiv.symm u, θ) =
@@ -330,9 +299,6 @@ theorem circTube_projEW
 
 end TubeW
 
-/-! ## The wide tube chart -/
-
-/-- The wide base neighbourhood of an endpoint: the target of its wide corner chart. -/
 def circTubeBaseW (e : sphereEdgeBundle.EdgeEnd) : TopologicalSpace.Opens sphereCircleBaseOpens :=
   ⟨(circCornerChartW (circEndSide e) (circEndEnd e)).target,
     (circCornerChartW (circEndSide e) (circEndEnd e)).open_target⟩
@@ -346,12 +312,10 @@ theorem circTubeBase_subset_W (e : sphereEdgeBundle.EdgeEnd) :
     (circTubeBase e : Set sphereCircleBaseOpens) ⊆ circTubeBaseW e := fun _ hc =>
   mem_circTubeBaseW.2 (circPlaneTarget_subset_W _ _ (mem_circTubeBase.1 hc))
 
-/-- **The wide labelled corner chart of an endpoint**: `c ↦ (ψ-slack, r-slack)`. -/
 def circTubeChartW (e : sphereEdgeBundle.EdgeEnd) :
     PartialDiffeomorph (𝓡 2) 𝓘(ℝ, ℝ × ℝ) sphereCircleBaseOpens (ℝ × ℝ) ∞ :=
   (circCornerChartW (circEndSide e) (circEndEnd e)).symm.trans circTubeScale
 
-/-- The wide chart is the same slack pair. -/
 theorem circTubeChartW_eq (e : sphereEdgeBundle.EdgeEnd) (c : sphereCircleBaseOpens) :
     circTubeChartW e c = circTubeChart e c :=
   rfl
@@ -467,8 +431,6 @@ theorem circTube_region_sideW (hx : sphereCircleProj x ∈ circTubeBaseW e) :
 
 end TubePointW
 
-/-! ## The wide labelled corner tubes -/
-
 variable (J : JunctionsV2 sphereW (BoundaryTori.empty sphereW) sphereZeroDomains sphereCuspCores
   sphereSlimPieces sphereEdgeBundle sphereCircleBundle)
 
@@ -479,8 +441,6 @@ theorem circTube_residual_descendedW {e : sphereEdgeBundle.EdgeEnd} {x : sphereC
   rw [horizontal_eq_circEndLabel J e, residualFn_circDomain]
   exact circTube_descendedW hx
 
-/-- **The wide S³ labelled corner tubes** for every joint junction structure `J`: base = the wide
-target `|16 · slack| < 5/2`, chart = the slack pair. -/
 def sphereLabelledTubesW : LabelledCornerTubes J where
   base := circTubeBaseW
   rimBase_mem e := circTubeBase_subset_W e ((sphereLabelledTubes J).rimBase_mem e)
@@ -520,4 +480,4 @@ theorem sphereLabelledTubesW_base (e : sphereEdgeBundle.EdgeEnd) :
     (sphereLabelledTubesW J).base e = circTubeBaseW e :=
   rfl
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

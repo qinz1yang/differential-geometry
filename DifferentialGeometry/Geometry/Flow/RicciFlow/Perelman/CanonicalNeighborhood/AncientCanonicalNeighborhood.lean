@@ -5,11 +5,11 @@ set_option autoImplicit false
 noncomputable section
 open scoped _root_.Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Tensor0SBundle
 open scoped _root_.DifferentialGeometry.Manifold ContDiff ENNReal
 
@@ -152,4 +152,4 @@ theorem kappa_canonical_neighborhood :
             Nonempty (CanonicalWitness P.S eps C1 C2 P.basepoint 0) :=
   kappa_canonical_neighborhood_of_buffered_canonical_pullback
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

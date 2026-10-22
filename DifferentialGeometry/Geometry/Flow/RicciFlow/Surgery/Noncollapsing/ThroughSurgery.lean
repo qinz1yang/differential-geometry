@@ -10,7 +10,7 @@ noncomputable section
 
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -22,6 +22,6 @@ theorem noncollapsing_through_surgery (P₀ : OrientedThreeStage.{u})
     (historyReducedVolumeInitialLowerBound_holds P₀ g₀)
     (smallScaleNoncollapsingThroughSurgery_of_simplyConnectedSpace P₀ g₀)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end

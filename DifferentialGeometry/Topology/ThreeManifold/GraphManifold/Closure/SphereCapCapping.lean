@@ -1,21 +1,17 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.SphereCapCarrier
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.SphereCapImmersions
 
-/-!
-Actual relative spherical capping, keeping standard cap orientation and all old torus collars.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.MixedBoundaryCertificate
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.MixedBoundaryCertificate
 
 local instance sphereCapCappingBallCharts :
     ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) := Handle.closedCellChartedSpaceSucc 2
@@ -75,13 +71,13 @@ def sphereCapRelativeCapping : RelativeSphereCapping C B.sphereCapCarrier B := b
   · intro x hx
     exact B.sphereCapCore_positive ⟨x, B.sphereCapCoreOpen_of_interior hx⟩
 
-end GC.GraphManifold.MixedBoundaryCertificate
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.MixedBoundaryCertificate
 
-namespace GC.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 theorem exists_relativeSphereCapping (C : CompactCarrier.{u})
     (B : MixedBoundaryCertificate C) :
     ∃ Q : CompactCarrier.{u}, Nonempty (RelativeSphereCapping C Q B) :=
   ⟨B.sphereCapCarrier, ⟨B.sphereCapRelativeCapping⟩⟩
 
-end GC.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

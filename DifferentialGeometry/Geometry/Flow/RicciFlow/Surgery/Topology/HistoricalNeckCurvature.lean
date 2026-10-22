@@ -6,12 +6,12 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci.Qua
 noncomputable section
 open Set Manifold
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable {H : ObservedHistory.{u}} {i : Fin H.eventCount}
@@ -43,8 +43,6 @@ private theorem abs_metric_deriv_le_riemannNorm
       ((H.event j).incoming.flow.base.metric t).inner x v v) = _
     ring)
 
-
-
 private theorem abs_extendedMetric_derivWithin_le_riemannNorm
     (j : Fin H.eventCount) {t : ℝ} (ht : t ∈ Icc (H.time j.castSucc) (H.time j.succ))
     (y : (H.event j).incoming.terminalRegularOpen)
@@ -72,7 +70,6 @@ private theorem abs_extendedMetric_derivWithin_le_riemannNorm
       (metricRm04At ((H.event j).terminal.extendedMetric t) y)) *
       ((H.event j).terminal.extendedMetric t).inner y v v at hh
   exact hh.trans_eq (by ring)
-
 
 theorem NormalizedNeck.exists_compact_footprint_historical_curvature_bound
     {δ₀ δ eps : ℝ} {k : ℕ} (N : NormalizedNeck (H.event i).terminal.metric δ₀ k)
@@ -202,4 +199,4 @@ theorem NormalizedNeck.exists_compact_footprint_historical_curvature_bound
     have hv := inner_self_nonneg ((H.event j).terminal.extendedMetric t) y v
     nlinarith only [hboth.2, hv]
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

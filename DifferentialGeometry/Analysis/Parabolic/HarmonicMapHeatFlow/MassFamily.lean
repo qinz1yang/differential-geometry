@@ -1,7 +1,8 @@
 import DifferentialGeometry.Analysis.Parabolic.HarmonicMapHeatFlow.MassRegularity
 import DifferentialGeometry.Analysis.ODE.Existence.StateCoerciveMass
+
 open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
@@ -10,7 +11,7 @@ noncomputable section
 open Bundle Manifold MeasureTheory Set DifferentialGeometry.Tensor0SBundle
 open scoped ENNReal Manifold NNReal Topology ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Pullback
+namespace DifferentialGeometry.RicciFlow.Pullback
 
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 open DifferentialGeometry.Integral.Measure
@@ -223,6 +224,6 @@ theorem exists_harmonic_map_flow_volume_equivalence_and_mass_operator_bounds
   · intro u hu
     exact htime g isCompact_Icc hgramI u (hclosed_time hu)
 
-end DifferentialGeometry.PDE.RicciFlow.Pullback
+end DifferentialGeometry.RicciFlow.Pullback
 
 end

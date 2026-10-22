@@ -2,35 +2,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.Crossing
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.TracedRegionTimeZeroScalarBound_P6L
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CrossingDepthExtension
 
-/-!
-# L7 任意深度的驱动（O-CH11-P6D2 G2，后缀 `_P6L`）
-
-树内全局版 = `CrossingContinuationLeaf.crossingContinuation_holds`（`:130`）的 maximal-depth 段 +
-`CrossingTimeZeroBound:276`（初始正深度）。这里写成 **`ObservedHistory` 序列形的抽象驱动**
-`exists_subseq_forall_depthExtendable_P6L`：
-
-* 输入（与 history 框架无关的两条"单步"）：`hsurvive`（基点 ball anchor `R ≤ Q R` + 深度
-  `4·Cst·Q·T ≤ 1` ⇒ traced region；= P6B L7 单窗口 / `CrossingTimeZeroBound:108`）与 `hextend`
-  （深度 `< Tstar` 全可延伸 + window anchor `M` ⇒ 深度 `Tstar + 1/(32(Cst+1)(M+1))`；
-  = `CrossingDepthExtension.depthExtendable_add_of_windowAnchorBound`）。二者在 G3 由
-  `RetainedCoreHistory` + `extendAt` 的数据前提（records / pinching / slab 导数 / `¬ CapWindowPoint`）
-  直接实例化；
-* `hanchor0`：基点时刻每个半径一个 `Q(A)` 的 ball anchor（L6 = `SLT:249_P6L` 的输出形）；
-* trace-local 前提（`hseed` / `hkappa` / `hpinch` / `hwit` / `hderiv` / `hbcad`），与 G2 anchor
-  `exists_subseq_windowAnchorBound_of_depthExtendable_P6L` 逐字相同。
-
-证明：(1) `hanchor0` + `hsurvive` ⇒ 深度 schedule `τs k = 1/(4(Cst+1)Q(k+3))` 的 traced regions；
-(2) 局部化的基点时刻一致界 `exists_subseq_scalar_le_on_normalized_balls_of_depth_schedule_P6L` ⇒
-`C₀`（与半径无关）⇒ 初始正深度 `1/(4(Cst+1)max(C₀,2))`；(3) `exists_strictMono_maximal_depth`：全深度
-⇒ 结论；最大 `Tstar` ⇒ G2 anchor（只用深度 `< Tstar` 的已控 traced regions）+ `hextend` ⇒ 深度
-`> Tstar`，与极大性矛盾。
-
-**D-9.5**：escape / anchor 只在已控深度 `T' < Tstar` 上产生（`hall`），延伸由 `hextend`（树内
-`depthExtendable_add_of_windowAnchorBound`：沿 trace 的 ODE 比较 +
-`exists_isTracedRegion_or_capWindowPoint_at_scale`）
-完成；没有任何一步在深度 `Tstar` 的球或未控球上调用控制（树内无 `BufferedParabolicControl`）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -40,7 +11,7 @@ open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metri
 open DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold NNReal Topology ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -48,8 +19,6 @@ open Perelman.CanonicalNeighborhood.FiniteHorn
 
 namespace ObservedHistory
 
-/-- **L7 任意深度（抽象驱动）**：`hsurvive` / `hextend` 两条单步 + 基点 anchor + trace-local 前提 ⇒
-存在子列 `σ`，**所有深度** `T > 0` 都 depth-extendable（即 P6D G2 要的 `htraced`，沿 `σ`）。 -/
 theorem exists_subseq_forall_depthExtendable_P6L
     (Hs : ℕ → ObservedHistory.{u}) (ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon)
     (ys : ∀ n, ((Hs n).stageAt (ts n)).Carrier) (R : ℕ → ℝ) (hR : ∀ n, 0 < R n)
@@ -166,7 +135,6 @@ theorem exists_subseq_forall_depthExtendable_P6L
               (tr₂.point ((Hs n).activeStage v) le_rfl ((Hs n).activeStage_mono hvt)) ≤ C * R n) :
     ∃ σ : ℕ → ℕ, StrictMono σ ∧ ∀ T : ℝ, 0 < T → DepthExtendable Hs ts ys R σ T := by
   have hC0 : (0 : ℝ) ≤ Cst := Cst.coe_nonneg
-  -- (1) 深度 schedule：基点 anchor（L6 形，`Q` 依赖半径）+ 单窗口 survival
   choose Q hQ2 hQev using fun k : ℕ => hanchor0 ((k + 3 : ℕ) : ℝ) (by positivity)
   have hτs0 : ∀ k : ℕ, 0 < 1 / (4 * ((Cst : ℝ) + 1) * Q k) := fun k => by
     have := hQ2 k
@@ -189,7 +157,6 @@ theorem exists_subseq_forall_depthExtendable_P6L
     obtain ⟨K, hK, hev⟩ := hsurvive ((k + 3 : ℕ) : ℝ) _ (Q k) (by positivity) (hτs0 k) (hQ2 k)
       (hstepk k)
     exact ⟨K, hK, by filter_upwards [hev, hQev k] with n hn hq using hn hq⟩
-  -- (2) 基点时刻一致界（局部化的 `TimeZeroScalarBound`）⇒ 初始正深度
   have hqsN : ∀ n, qs n ≤ R n * Cs := fun n => (hqs n).trans_eq (mul_comm _ _)
   obtain ⟨ψ, hψ, C₀, -, hball⟩ := exists_subseq_scalar_le_on_normalized_balls_of_depth_schedule_P6L
     Hs ts ys R hR hRlim (fun k => 1 / (4 * ((Cst : ℝ) + 1) * Q k)) hτs0 hτs1 htr hr₀ hw hseed hκ
@@ -207,7 +174,6 @@ theorem exists_subseq_forall_depthExtendable_P6L
     filter_upwards [hball A hA, hψ.tendsto_atTop.eventually hev] with i hi hn
     exact hn fun z hz => (hi z hz).trans
       (mul_le_mul_of_nonneg_right (le_max_left _ _) (hR (ψ i)).le)
-  -- (3) maximal-depth 二分（`CrossingContinuationLeaf:130` 的驱动段）
   obtain ⟨ψ', hψ', hdich⟩ := exists_strictMono_maximal_depth
     (fun σ T => DepthExtendable Hs ts ys R σ T)
     (fun _ _ _ hT' hle h => DepthExtendable.mono_depth h hR hT' hle)
@@ -216,7 +182,7 @@ theorem exists_subseq_forall_depthExtendable_P6L
     ⟨ψ, hψ, _, by positivity, hbase⟩
   rcases hdich with hall | ⟨Tstar, hT, hall, hmax⟩
   · exact ⟨id ∘ ψ', strictMono_id.comp hψ', hall⟩
-  · -- Tstar 分支：已控深度（`< Tstar`）的 window anchor（G2 `:555_P6L`）+ 延伸 ⇒ 与极大性矛盾
+  ·
     exfalso
     obtain ⟨ψ₂, hψ₂, M, hM, hanc⟩ := exists_subseq_windowAnchorBound_of_depthExtendable_P6L
       Hs ts ys R hR hRlim (strictMono_id.comp hψ') hT hall hr₀ hw hseed hκ ρnc hradii hkappa hPhi
@@ -228,4 +194,4 @@ theorem exists_subseq_forall_depthExtendable_P6L
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

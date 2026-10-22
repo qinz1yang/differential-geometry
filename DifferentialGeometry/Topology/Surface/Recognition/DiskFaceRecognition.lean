@@ -1,23 +1,6 @@
 import DifferentialGeometry.Topology.Surface.Recognition.DiskAnnulusSphere
 import DifferentialGeometry.Topology.Connected.DiskFaceCount
 
-/-!
-# FC40b: the sphere/torus decision for the disk faces of a closed surface
-
-Lane W4-FCb's FC40a (`disk_face_count_dichotomy`) shows, for a connected `Y` cut into pairwise disjoint
-closed disks `D i` and circle-bundle components `B j` (each with `0` or `2` attached disks), that there is
-exactly one bundle component and `0` or `2` disks.  FC40 (blueprint B:7457) needs the decision
-
-* `Y ≅ S²` ⇒ two disks: with no disk, `Y` is one circle bundle over a circle, whose projection is an open
-  map to the circle; a two-sphere has none (R1, `not_isOpenMap_circle`).
-* `Y ≅ T²` ⇒ no disk: with two disks, `Y` = disk ∪ annulus ∪ disk is a two-sphere (R2), which has no open
-  map to the circle, while the torus does.
-
-The hypotheses `hbase`, `hdisk`, `hann` are the face data of the decomposition (the bundle projection of a
-component without boundary circles, whose base is a circle by lane N1; the disk and annulus
-parametrizations), not conclusions.  No Euler characteristic is used.
--/
-
 set_option autoImplicit false
 
 open Set Function Topology
@@ -30,8 +13,6 @@ section Sphere
 
 variable {Y ι κ : Type*} [TopologicalSpace Y] [Fintype ι] [Fintype κ] [DecidableEq κ]
 
-/-- **FC40b, sphere side (kernel).** If `Y` has no continuous open map to the circle, a
-decomposition as in FC40a has exactly two disks. -/
 theorem disk_face_count_of_not_isOpenMap [ConnectedSpace Y]
     (hY : ∀ p : Y → Circle, Continuous p → ¬ IsOpenMap p)
     (D : ι → Set Y) (B : κ → Set Y) (hD : ∀ i, IsClosed (D i)) (hB : ∀ j, IsClosed (B j))
@@ -61,8 +42,6 @@ theorem disk_face_count_of_not_isOpenMap [ConnectedSpace Y]
   let φ : Y ≃ₜ B j₀ := (Homeomorph.Set.univ Y).symm.trans (Homeomorph.setCongr hBuniv.symm)
   exact hY _ (hp.comp φ.continuous) (hpo.comp φ.isOpenMap)
 
-/-- **FC40b, sphere side.** On a compact, simply connected, locally path-connected `Y`, a
-decomposition as in FC40a has exactly two disks. -/
 theorem disk_face_count_simplyConnected [CompactSpace Y] [SimplyConnectedSpace Y]
     [LocallyPathConnectedSpace Y]
     (D : ι → Set Y) (B : κ → Set Y) (hD : ∀ i, IsClosed (D i)) (hB : ∀ j, IsClosed (B j))
@@ -77,7 +56,6 @@ theorem disk_face_count_simplyConnected [CompactSpace Y] [SimplyConnectedSpace Y
   disk_face_count_of_not_isOpenMap (fun _ hp => not_isOpenMap_circle hp) D B hD hB hBne hcover
     hDD hBB side hDB hdeg hbase
 
-/-- **FC40 for a sphere face.** A face homeomorphic to `S²` has exactly two disks. -/
 theorem disk_face_count_sphereTwo (φ : Y ≃ₜ SphereTwo)
     (D : ι → Set Y) (B : κ → Set Y) (hD : ∀ i, IsClosed (D i)) (hB : ∀ j, IsClosed (B j))
     (hBne : ∀ j, (B j).Nonempty) (hcover : (⋃ i, D i) ∪ (⋃ j, B j) = univ)
@@ -100,8 +78,6 @@ section Torus
 variable {Y ι κ : Type*} [TopologicalSpace Y] [T2Space Y] [Fintype ι] [Fintype κ]
   [DecidableEq κ]
 
-/-- **FC40b, torus side (kernel).** If `Y` has a continuous open map to the circle, a
-decomposition as in FC40a, with disk and annulus parametrizations, has no disk. -/
 theorem disk_face_count_of_isOpenMap_circle [ConnectedSpace Y]
     (D : ι → Set Y) (B : κ → Set Y) (hD : ∀ i, IsClosed (D i)) (hB : ∀ j, IsClosed (B j))
     (hBne : ∀ j, (B j).Nonempty) (hcover : (⋃ i, D i) ∪ (⋃ j, B j) = univ)
@@ -175,8 +151,6 @@ theorem disk_face_count_of_isOpenMap_circle [ConnectedSpace Y]
 
 end Torus
 
-/-- **FC40 for a torus face.** A face homeomorphic to `T² = S¹ × S¹`, cut as in FC40a with disk
-and annulus parametrizations, has no disk. -/
 theorem disk_face_count_torus {Y ι κ : Type*} [TopologicalSpace Y] [Fintype ι] [Fintype κ]
     [DecidableEq κ] (φ : Y ≃ₜ Circle × Circle)
     (D : ι → Set Y) (B : κ → Set Y) (hD : ∀ i, IsClosed (D i)) (hB : ∀ j, IsClosed (B j))

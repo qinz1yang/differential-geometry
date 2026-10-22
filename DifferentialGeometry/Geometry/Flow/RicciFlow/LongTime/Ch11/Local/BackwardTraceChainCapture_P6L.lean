@@ -1,32 +1,16 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceChainCapture
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BackwardTraceDistortionTerminal_P6L
 
-/-!
-# L6-A spine 1(c)：`BackwardTraceChainCapture:91/358/409` 的 footprint 局部化（`_P6L`）
-
-原 `ST/BackwardTraceChainCapture.lean` 的 private `:91`
-`exists_cap_capture_of_chain_point_without_trace_of_comparison` 与 public `:358`/`:409`
-`capWindowPoint_of_chain_point_without_trace(_of_activeStage_eq_last)`。导数界前提（carrier 全局）
-只在链球并 `S = ⋃_{k ≤ N} B_t(pc k, δ k)` 中点 `q`（及其 backward trace）上用 [V]：
-* `hRm`（原 l.211）对 `q ∈ S` 与任一 trace `Aq` 调 `BTDT:58`；`hsM`（原 l.224）对 `zs ∈ S` 调 `BTSC:168`。
-⇒ 新增区域 `U : Set (stage (activeStage t)).Carrier` 与链球成员前提
-`hchainU : ∀ k ≤ N, ∀ x ∈ B_t(pc k, δ k), x ∈ U`（rev1a C2.2 的链形层；链点成员只作前提，不作结论）；
-`hslabs` 改 footprint 形（`∀ first hle hf hl, ∀ z ∈ U,
-∀ A : BackwardPointTrace … first (activeStage t) hle z`，在 `A.point i.castSucc …` 上）；
-`hcur`/`hcurrent`/`hfinal` 改 `U` 中点形（stage 依赖用 `HEq y z`）。
-调 `BTDT:58_P6L`（private，`open private`）与 P6A2 G6 `BTSC:168_P6L`。证明体照抄；结论逐字。
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set TopologicalSpace Manifold
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -346,9 +330,6 @@ private theorem exists_cap_capture_of_chain_point_without_trace_of_comparison_P6
     (mul_nonneg (Real.exp_pos _).le hsum0) hwin'
   exact ⟨j, hlj, Classical.choice (htr (pc 0) hyS), b, x, hxeq.symm, hxn', hsM, hage⟩
 
-/-- **`_P6L`**：原 `RetainedCoreHistory.capWindowPoint_of_chain_point_without_trace`（`BTCC:358`）。
-改动：区域 `U`（stage `activeStage t` 上）与链球成员前提 `hchainU`；`hslabs` 改 footprint 形（`U` 中点的
-任一 backward trace 的点）、`hcurrent` 改 `U` 中点形（`HEq`）。结论逐字。 -/
 theorem capWindowPoint_of_chain_point_without_trace_P6L {p : CutoffParameters}
     (records : ∀ i : Fin H.eventCount, GeometricCutoffRecord H.toHistory i p)
     (hcan : ∀ i b, ((records i).static b).hasCanonicalWindow)
@@ -417,10 +398,6 @@ theorem capWindowPoint_of_chain_point_without_trace_P6L {p : CutoffParameters}
   rw [← div_eq_mul_inv, le_div_iff₀ ((records j).static b).neck.scale_pos]
   simpa only [mul_comm] using hage.trans hθ
 
-/-- **`_P6L`**：原
-`RetainedCoreHistory.capWindowPoint_of_chain_point_without_trace_of_activeStage_eq_last`
-（`BTCC:409`）。
-改动同 `BTCC:358_P6L`；`hfinal` 改 `U` 中点形（`HEq`）。结论逐字。 -/
 theorem capWindowPoint_of_chain_point_without_trace_of_activeStage_eq_last_P6L
     {p : CutoffParameters}
     (records : ∀ i : Fin H.eventCount, GeometricCutoffRecord H.toHistory i p)
@@ -486,26 +463,6 @@ theorem capWindowPoint_of_chain_point_without_trace_of_activeStage_eq_last_P6L
   rw [← div_eq_mul_inv, le_div_iff₀ ((records j).static b).neck.scale_pos]
   simpa only [mul_comm] using hage.trans hθ
 
-/-- consumer：原 `BTCC:358`（carrier 全局 `EventSlabsDerivative` / `DerivativeBoundBefore`）由 `_P6L` 版
-取 `U = univ` 推出（全局界在 trace 点 / 端点处特化）。 -/
-example : type_of% @capWindowPoint_of_chain_point_without_trace.{u} := by
-  intro H p records hcan hscale hacc Ctime qcan M Dcap Dstar θcap phi hphi hpinch u t hut i hi N pc
-    δ hδ hchain z hz hzt hslabs hcurrent hM hqcan hspace htime hDstar hDmodel hθ hwin
-  exact capWindowPoint_of_chain_point_without_trace_P6L H records hcan hscale hacc hphi hpinch hut i
-    hi pc δ hδ hchain z hz hzt univ (fun _ _ _ _ => trivial)
-    (fun j _ _ _ hl _ _ _ v hv hR => hslabs j (j.castSucc_lt_succ.trans_le hl) _ v hv hR)
-    (fun y _ _ _ v hv hR => hcurrent y v hv hR) hM hqcan hspace htime hDstar hDmodel hθ hwin
-
-/-- consumer：原 `BTCC:409` 由 `_P6L` 版取 `U = univ` 推出。 -/
-example : type_of% @capWindowPoint_of_chain_point_without_trace_of_activeStage_eq_last.{u} := by
-  intro H p records hcan hscale hacc Ctime qcan M Dcap Dstar θcap phi hphi hpinch u t hut h hlastA
-    hfinalPinch N pc δ hδ hchain z hz hzt hslabs hfinal hM hqcan hspace htime hDstar hDmodel hθ hwin
-  exact capWindowPoint_of_chain_point_without_trace_of_activeStage_eq_last_P6L H records hcan hscale
-    hacc hphi hpinch hut h hlastA hfinalPinch pc δ hδ hchain z hz hzt univ
-    (fun _ _ _ _ => trivial)
-    (fun j _ _ _ hl _ _ _ v hv hR => hslabs j (j.castSucc_lt_succ.trans_le hl) _ v hv hR)
-    (fun y _ _ _ v hv hR => hfinal y v hv hR) hM hqcan hspace htime hDstar hDmodel hθ hwin
-
 end RetainedCoreHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

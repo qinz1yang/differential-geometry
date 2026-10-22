@@ -4,6 +4,7 @@ import DifferentialGeometry.Geometry.Comparison.Hessian.AlongGeodesic
 import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
 import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.CalibratedCoray
 import Mathlib.Analysis.Calculus.MeanValue
+
 set_option autoImplicit false
 noncomputable section
 open Bundle Set Function Manifold Metric Filter
@@ -16,9 +17,9 @@ open DifferentialGeometry.Geometry.Collapse.EdgeCapHeight
 open DifferentialGeometry.Geometry.Collapse.EdgeCapPlane
 open DifferentialGeometry.Geometry.Collapse.EdgeCapHessian
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.PDE.RicciFlow.StandardCap
+open DifferentialGeometry.RicciFlow.StandardCap
 open DifferentialGeometry.Analysis.Calculus
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 open scoped Manifold ContDiff Topology InnerProductSpace
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
@@ -88,7 +89,6 @@ theorem actual_geodesic_deriv2_zero (i : Fin 2) (x : E3) (u : TangentSpace (𝓡
   · rw [actualComponent_hessian i _ (actual_geodesic_end x u hu T hT hx t ht)] at hh
     exact hh
 
-
 private theorem eq_affine_of_deriv2_zero_on_Ioo (F : ℝ → ℝ) (d T : ℝ)
     (hT : 0 ≤ T) (hF : ContDiff ℝ ∞ F) (hd0 : deriv F 0 = d)
     (hzero : ∀ t ∈ Ioo (-1 : ℝ) (T + 1), deriv (deriv F) t = 0) :
@@ -111,7 +111,6 @@ private theorem eq_affine_of_deriv2_zero_on_Ioo (F : ℝ → ℝ) (d T : ℝ)
       (fun t ht => by rw [hder t ht, hd0, (hGd t).deriv]) h0
       (by simp only [G, zero_mul, add_zero])
   exact hEq ⟨by linarith, by linarith⟩
-
 
 theorem actualComponent_geodesic_affine (i : Fin 2) (x : E3)
     (u : TangentSpace (𝓡 3) x) (hu : capExampleMetric.inner x u u = 1)
@@ -141,7 +140,6 @@ theorem actualComponent_geodesic_affine (i : Fin 2) (x : E3)
     (fun t ht => actual_geodesic_deriv2_zero i x u hu T hT hx t ht)
   simpa only [F, Function.comp_apply, hc0] using h
 
-
 theorem actualComponent_geodesic_secant (i : Fin 2) (x z : E3)
     (u : TangentSpace (𝓡 3) x) (hu : capExampleMetric.inner x u u = 1)
     (hd : 0 < dist x z)
@@ -153,7 +151,6 @@ theorem actualComponent_geodesic_secant (i : Fin 2) (x z : E3)
   rw [hgeo] at h
   apply (eq_div_iff hd.ne').mpr
   nlinarith
-
 
 def actualJ : E3 → E2 := edgeReferenceCoordinates actualComponent
 
@@ -194,7 +191,6 @@ theorem actualJ_geodesic_secant (x z : E3)
   rw [edgeReferenceCoordinates_derivative (fun j => (actualComponent_smooth j).contMDiffAt)]
   rw [actualComponent_geodesic_secant i x z u hu hd hx hgeo, div_eq_mul_inv, mul_comm]
 
-
 theorem actual_coord_geodesic_secant (x z : E3)
     (u : TangentSpace (𝓡 3) x) (hu : capExampleMetric.inner x u u = 1)
     (hd : 0 < dist x z)
@@ -207,7 +203,6 @@ theorem actual_coord_geodesic_secant (x z : E3)
   rw [hgeo] at h
   apply (eq_div_iff hd.ne').mpr
   nlinarith
-
 
 theorem collar_ball_margin (x y : E3) (hx : capExampleDelta / 10 ≤ capExampleF x)
     (hy : y ∈ ball x 10000) :
@@ -271,7 +266,6 @@ theorem actual_native_geodesic_test (p x y z : E3)
   rw [hdiff, actualJ_geodesic_secant y z W hW (by linarith) hmargin hgeo,
     sub_self, norm_zero]
   norm_num
-
 
 def actualSampleVector : TangentSpace (𝓡 3) realCollarPoint :=
   gradFun capExampleMetric capThreeCoord realCollarPoint

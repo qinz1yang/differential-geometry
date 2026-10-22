@@ -7,7 +7,7 @@ noncomputable section
 
 open Set Function
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -339,4 +339,4 @@ theorem nonempty_neckTubeIndexBridge_of_isEmpty {G : GeometricCutoffRecord H i p
 
 end GeometricCutoffRecord
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

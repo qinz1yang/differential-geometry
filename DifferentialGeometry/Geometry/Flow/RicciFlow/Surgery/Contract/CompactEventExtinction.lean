@@ -7,10 +7,10 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ControlledE
 
 noncomputable section
 open Set
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff
 open DifferentialGeometry.Geometry.Curvature
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 theorem MetricCutCapEvent.isEmpty_output_of_preconnected_of_isEmpty_index
@@ -55,4 +55,4 @@ theorem MetricCutCapEvent.exists_poincare_controlled_extinction_of_isEmpty_index
     (fun i => (H.coreEvent i).toMetricCutCapEvent_coreInclusionIsSmoothEmbedding)
     hctrl hempty
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

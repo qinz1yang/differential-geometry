@@ -64,7 +64,6 @@ theorem boundedVariationOn_comp_of_locally_lipschitzOn
   ne_top_of_le_ne_top (by finiteness)
     (eVariationOn_comp_le_of_locally_lipschitzOn hγ hf)
 
-
 theorem IsCompact.exists_uniform_lipschitzOnWith_nhds
     {K : Set X} (hK : IsCompact K) {f : X → Y}
     (hf : ∀ x ∈ K, ∃ L : ℝ≥0, ∃ s ∈ 𝓝 x, LipschitzOnWith L f s) :

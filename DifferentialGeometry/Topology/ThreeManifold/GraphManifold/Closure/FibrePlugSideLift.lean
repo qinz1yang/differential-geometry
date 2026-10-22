@@ -1,20 +1,16 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FibrePlugSideBall
 
-/-!
-The complete native bounded side lift, retaining the true solid boundary seam and external collar.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert.ElementaryPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
 
 open SplitTube
 
@@ -87,7 +83,7 @@ theorem boundedPlugSideSolidPoint_boundary (θ w : Circle) :
   rw [E.boundedPlugSidePortSolid h] at e2
   rw [← e1, e2]
   change ((E.splitData h).ΘV (clampDisc ((3 : ℝ) • (θ : ℂ)), w) : E.toTorus.cutCarrier.Carrier) =
-    ((E.splitData h).ΘV ((discPlanarBase.{u} 1).collar 0 (θ, halfPoint 0 le_rfl), w) :
+    ((E.splitData h).ΘV ((discPlanarBase.{u} 1).collar 0 (θ, halfSpacePoint 0 le_rfl), w) :
       E.toTorus.cutCarrier.Carrier)
   rw [discCollar_eq le_rfl zero_lt_one]
   norm_num
@@ -104,7 +100,7 @@ theorem boundedPlugSideHostPoint_collar (l : Fin 3) (θ ν : Circle) :
   rw [← e1, e2]
   change ((E.splitData h).ΘH (clampPants (planarCollarFormula 3 l ((θ : ℂ), 0)), ν) :
       E.toTorus.cutCarrier.Carrier) =
-    ((E.splitData h).ΘH (pantsPlanarBase.{u}.collar l (θ, halfPoint 0 le_rfl), ν) :
+    ((E.splitData h).ΘH (pantsPlanarBase.{u}.collar l (θ, halfSpacePoint 0 le_rfl), ν) :
       E.toTorus.cutCarrier.Carrier)
   rw [pantsCollar_eq l le_rfl zero_lt_one]
 
@@ -555,7 +551,7 @@ theorem boundedPlugSideLiftPoint_collar (t : Bool) (p : Torus) {s : ℝ}
       E.toTorus.sideCollar (E.boundedPlugSidePort h t)
         (germHol ((E.boundedSplitCharts h hlin).e₀ * (E.boundedSplitCharts h hlin).d)
           (E.boundedSplitCharts h hlin).e₁ (E.boundedSplitCharts h hlin).he₁ p,
-          halfPoint s hs) := by
+          halfSpacePoint s hs) := by
   have hn := norm_three_sub_smul (s := s) (by linarith) p.1
   have hgt : ¬‖((3 - 3 * s / 2 : ℝ) • (p.1 : ℂ))‖ ≤ 3 / 2 := by
     rw [hn]
@@ -571,9 +567,9 @@ theorem boundedPlugSideLiftMap_collar (t : Bool) (p : Torus) {s : ℝ}
       E.toTorus.cutMap (E.toTorus.sideCollar (E.boundedPlugSidePort h t)
         (germHol ((E.boundedSplitCharts h hlin).e₀ * (E.boundedSplitCharts h hlin).d)
           (E.boundedSplitCharts h hlin).e₁ (E.boundedSplitCharts h hlin).he₁ p,
-          halfPoint s hs)) :=
+          halfSpacePoint s hs)) :=
   congrArg E.toTorus.cutMap (E.boundedPlugSideLiftPoint_collar h hlin t p hs hs3 hδ)
 
 end Smooth
 
-end GC.Seifert.ElementaryPresentation
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation

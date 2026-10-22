@@ -16,7 +16,7 @@ open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Geometry.Rieman
 open DifferentialGeometry.Analysis.Parabolic
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -206,4 +206,4 @@ theorem covariantDerivative_gradFun_eq_zero_on_slab_of_harmonic_of_ricci_nonnega
     exact hharmonic t ht y
   · simpa only [zero_mul] using hRic t ht x (gradFun (S.base.metric t) f x)
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

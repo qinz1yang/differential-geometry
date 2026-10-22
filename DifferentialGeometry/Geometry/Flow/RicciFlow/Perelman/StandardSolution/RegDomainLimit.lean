@@ -15,11 +15,11 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Perelman
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 variable {E H M : Type*}
   [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
@@ -363,7 +363,6 @@ theorem lRegDomain_lim_of_compact_range
       (hZ.prodMk_nhds tendsto_const_nhds)
   exact hCpt.isClosed.mem_of_tendsto hlim (Eventually.of_forall fun n ↦ hrange n hs)
 
-
 variable [NeZero (Module.finrank ℝ E)]
   [T2Space (TangentBundle I M)] [SigmaCompactSpace M]
 
@@ -505,6 +504,6 @@ theorem lRegDomain_lim_of_rm
   exact original_domain_of_compact_range_speed S hS T x Z₀ b hb hreg
     Cpt hCpt hpartial Q hspeed
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end

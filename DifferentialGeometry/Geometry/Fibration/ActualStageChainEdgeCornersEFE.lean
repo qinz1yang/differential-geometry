@@ -1,32 +1,12 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeRowFacesEFE
 
-/-!
-# EDP05: the horizontal face package and the row, group G11
-
-Lane S-EDP-FDC4, group G11. Blueprint `master207B.tex`, EDP05 (B:7040–7090). On the final-family
-chain `C : Gaf02ChainEJA …` with ZSP04's `K₃, D₃`, the smooth stage bases `A` and `hcpt`:
-
-* `edge_horizontal_face_EFE` (**the descended defining function of the horizontal face at an
-  endpoint `c₀` of `C₂`**, B:7067–7084): an open `N ∋ ι c₀` of the block space and `hh` smooth on
-  `N` with `z ∈ M₂ ↔ hh(π₂E z) ≥ 0` over the WHOLE open set `{π₂E ∈ N}` (a neighbourhood of the
-  whole disk over `c₀`), `hh(ι c₀) = 0`; `b = hh ∘ ι` has `db(c₀) ≠ 0` on `B₂`, `C₂ ∩ {ι ∈ N} =
-  {b ≥ 0}`; the ambient `F = hh ∘ π₂E` is regular at EVERY point of the source over `c₀`; and at
-  every such point with `T = 4Δ` the differentials of `F` and `T` are independent (the corner
-  `H ∩ V_e`, B:7052, B:7081–7084);
-* `edge_disk_in_face_EFE` (B:7053, "every horizontal disk lies in an actual zero or slim
-  boundary"): the whole disk over an endpoint of `C₂` lies in ONE face of `∂M₂` — a zero face
-  (`∂Z_k` with `f₃ ∉ K₃`) or a slim fibre `f₃⁻¹(y)` over a free end `y` of `D₃` — and in `∂M₂`;
-* `edge_edgeSet_frontier_EFE`: `M^edge ∩ ∂M₂ = ⋃_{c ∈ ∂C₂} disk(c)`;
-* `edp05_row_EFE`: the row (type_of% conjunction with G9's `edgeRow_EFE`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Topology DifferentialGeometry.Topology.Ehresmann
 
@@ -53,17 +33,11 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
   {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-
 namespace Gaf02ChainE
 
 variable {L : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
     εr e T V vs ζ Λz}
 
-/-- **The horizontal face package, raw form** (generic in `M₂`): from the descended defining
-function `hh` over `{π₂E ∈ N}` and a base point `f₂ x₁` with `d(hh ∘ ι) ≠ 0`: (1)
-`C₂ ∩ {ι ∈ N} = {hh ∘ ι ≥ 0}` (every fibre over `B₂` is a nonempty disk); (2) `F = hh ∘ π₂E` is
-regular at every point of the source over `f₂ x₁`; (3) at such a point with `T = 4Δ` the
-differentials of `hh ∘ ι ∘ f₂` and of `T` are independent. -/
 theorem edge_face_package_raw_EFE (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw)
     (A : SmoothStageBasesOn74 Ĉ.toChain) (hΔ2 : 2 ≤ Δ) (hc : c 2 < 1 / 100000)
     (hϑ : 100 * (gafDerivativeBound + 1) * (1 + gafCutoffConstant + 1 * cw 0 / S 0) * Λ * Δ <
@@ -134,9 +108,6 @@ variable {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3} {cadj : ℝ}
   {P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
     T V vs ζ Λz oM}
 
-/-- **Regular descended defining function at a point of `∂M₂`**: at a source point `x₁` with
-`x₁ ∈ ∂M₂` there are `N ∋ π₂E x₁` and `hh` smooth on `N` with `z ∈ M₂ ↔ hh(π₂E z) ≥ 0` over
-`{π₂E ∈ N}`, `hh(π₂E x₁) = 0` and `d(hh ∘ ι)(f₂ x₁) ≠ 0` on `B₂`. -/
 theorem edge_regular_data_EFE
     (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
     (A : SmoothStageBasesOn74 C.toChain)
@@ -174,8 +145,6 @@ theorem edge_regular_data_EFE
   exact ⟨N, hN, hx₁N, hh, hhN, hzero, hdef,
     (C.toGaf02ChainE.edge_regular_face_base_EFE A _ hN hhN hdef hFeq x₁ hx₁N hFne hzero).1⟩
 
-/-- **The descended defining function of the horizontal face at an endpoint of `C₂`** (see the
-module docstring). -/
 theorem edge_horizontal_face_EFE
     (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
     (A : SmoothStageBasesOn74 C.toChain)
@@ -247,9 +216,6 @@ theorem edge_horizontal_face_EFE
     C.toGaf02ChainE.edgeValB_edgeProj_EFE x₁
   exact ⟨N, hN, hvx ▸ hx₁N, hh, hhN, hvx ▸ hzero, hdef, hdb, hpk.1, hpk.2⟩
 
-/-- **EDP05, "every horizontal disk lies in an actual zero or slim boundary"** (B:7053): the
-whole disk over an endpoint `c₀` of `C₂` lies in `∂M₂` and in ONE face of it: a zero face
-(`∂Z_k` with `f₃ ∉ K₃`) or a slim fibre `f₃⁻¹(y)` over a free end `y` of `D₃`. -/
 theorem edge_disk_in_face_EFE
     (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
     (A : SmoothStageBasesOn74 C.toChain)
@@ -329,8 +295,6 @@ theorem edge_disk_in_face_EFE
   · right
     exact ⟨y, hy, hyC, fun x hx hxT => (hslx x hx).trans hxy⟩
 
-/-- **`M^edge ∩ ∂M₂ = ⋃_{c ∈ ∂C₂} disk(c)`** (EDP05's `H`, in the form `g3` of the junction facts;
-`∂M₂ ⊆ M₂` and `X₂ = {T ≤ 4Δ}`). -/
 theorem edge_edgeSet_frontier_EFE
     (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
     (A : SmoothStageBasesOn74 C.toChain)
@@ -375,13 +339,6 @@ theorem edge_edgeSet_frontier_EFE
   · rintro ⟨c, hcf, x, ⟨hxc, hxT⟩, rfl⟩
     exact ⟨x, ⟨hxT, hxc ▸ hcf⟩, rfl⟩
 
-/-- **The whole EDP05 row on the actual chain** (blueprint B:7040–7090): (1) `C₂` compact smooth
-domain with defining functions, saturation `M₂ ∩ X₂ = f₂⁻¹(C₂) ∩ X₂` (`edgeCompactDomain_EFE`);
-(2) the proper whole-disk bundle data over `B₂` with rank two (`edgeBundleData_EFE`); (3) the faces
-(EF): horizontal `∂M₂ ∩ X₂ = f₂⁻¹(∂C₂)` and vertical `M₂ ∩ ∂X₂` (`edge_frontier_H_EFE`,
-`edge_vertical_V_EFE`, `edge_edgeSet_frontier_EFE`); (4) every horizontal disk lies in one zero or
-slim face (`edge_disk_in_face_EFE`); (5) at every endpoint of `C₂` the descended defining function
-`b ∘ f₂` with `db ≠ 0` and, at `H ∩ V_e`, independent from `dT` (`edge_horizontal_face_EFE`). -/
 theorem edp05_row_EFE
     (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
     (A : SmoothStageBasesOn74 C.toChain)

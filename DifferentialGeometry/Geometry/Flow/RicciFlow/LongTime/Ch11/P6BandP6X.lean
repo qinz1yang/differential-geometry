@@ -1,38 +1,22 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6LateCoreP6X
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.S15.WireC11S15
 
-/-!
-# S15 的 `hband` ⇐ `CanonicalLateCore_P6X`；selected 反证 ⇐ 纯类反证（O-CH11-P6SEL G3，后缀 `_P6X`）
-
-* `hband_of_canonicalLateCore_P6X`：(b) 最小合同 ⇒ `s15_of_s8_C11S15` 的 `hband`（逐字形；`hband` 的
-  `r̄√t < r` 与 band 上界 `R ≤ ρ(t)⁻²` 只是多出的前提，`K₁ T` 不依赖 `r̄`）；
-* `s15_of_canonicalLateCore_P6X`：(b) 最小合同 ⇒ S15 = `LargerBallCanonicalLateSupply_C11E`（G2a slice 桥，
-  **不经 S8**，D-16/D-18 的依赖图 native → (b) → (c)）；consumer `example`：`a12Enhanced_of_chain_C11P2`
-  的 `hext` 里 `hband` 合取项换成 `CanonicalLateCore_P6X`，经 `s15_of_s8_C11S15` 的 `hband` 位给出（型对齐）；
-* **`selected_of_pureClass_P6X`**：G2 的缺口 `hP6`（任意 selected 坏序列 ⇒ False）⇐ 只对**纯类**序列的反证
-  `hP6'`：(U) event 内部 ∧ `n+1 < R`（G1 主形 P6D 接口）∨ final 内部 ∨ 边界（`¬∃` spatial witness）∨
-  `R` 尾有界（D-17 normalization）。证明 = 位置四分子列（`exists_strictMono_interior_or_boundary_P6S`）+
-  `R` 子列二分（`exists_strictMono_succ_lt_or_bdd_P6X`）+ selected 数据沿严格单调子列重索引；
-* `canonicalLateCore_of_pureClass_P6X`：S5 + S11 + `hP6'` ⇒ `CanonicalLateCore_P6X`。
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Geometry.Collapse Set Filter
 open scoped Manifold ContDiff ENNReal Topology NNReal
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- **(b) 最小合同 ⇒ S15 的 `hband`**（`s15_of_s8_C11S15` 的 binder 逐字形，`ρ` 任意）。 -/
 theorem hband_of_canonicalLateCore_P6X {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {ρ : ℝ → ℝ} {ε C1 C2 : ℝ}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ρ : ℝ → ℝ} {ε C1 C2 : ℝ}
     (h : CanonicalLateCore_P6X F ε C1 C2) :
     ∀ A : ℝ, 1 < A → ∀ rbar : ℝ, 0 < rbar → ∃ K₁ T : ℝ, 0 < K₁ ∧ 0 < T ∧
         ∀ n, let H := (F.tower.history n).toHistory;
@@ -49,23 +33,20 @@ theorem hband_of_canonicalLateCore_P6X {P : OrientedThreeStage.{u}} {g : P.Metri
   obtain ⟨K₁, T, hK₁, hT, hB⟩ := h A (zero_lt_one.trans hA)
   exact ⟨K₁, T, hK₁, hT, fun n t p r hTt _ ht hs hv y hy hK _ => hB n t p r hTt ht hs hv y hy hK⟩
 
-/-- **(b) 最小合同 ⇒ S15**（RegularSlice 形，G2a slice 桥；不经 S8）。 -/
 theorem s15_of_canonicalLateCore_P6X {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {ε C1 C2 : ℝ}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 : ℝ}
     (h : CanonicalLateCore_P6X F ε C1 C2) :
     LargerBallCanonicalLateSupply_C11E F ε C1 C2 :=
   largerBallCanonicalLateSupply_of_history_C11S15 h
 
-/-- 子列下标：`k + 1 ≤ φ k + 1`。 -/
 theorem natCast_succ_le_of_strictMono_P6X {φ : ℕ → ℕ} (hφ : StrictMono φ) (k : ℕ) :
     (k : ℝ) + 1 ≤ (φ k : ℝ) + 1 := by
   have := hφ.id_le k
   have h : (k : ℝ) ≤ (φ k : ℝ) := by exact_mod_cast this
   linarith
 
-/-- **selected 反证 ⇐ 纯类反证**（G2 缺口 `hP6` 的分情形归约）：见文件头。 -/
 theorem selected_of_pureClass_P6X {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {A : ℝ}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {A : ℝ}
     (hP6' : ∀ (ind : ℕ → ℕ),
       let Kh : ℕ → ObservedHistory.{u} := fun k => (F.tower.history (ind k)).toHistory
       ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier)
@@ -180,9 +161,8 @@ theorem selected_of_pureClass_P6X {P : OrientedThreeStage.{u}} {g : P.Metric}
   · exact key ψ hψ (Or.inr (Or.inl hfin))
   · exact key ψ hψ (Or.inr (Or.inr (Or.inl hbd)))
 
-/-- **S5 + S11 + 纯类反证 ⇒ `CanonicalLateCore_P6X`**（G2 ∘ `selected_of_pureClass_P6X`）。 -/
 theorem canonicalLateCore_of_pureClass_P6X {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     (hanti : AntitoneOn q.neckRadius (Ici 0))
     (hcan : HistoryCanonicalSupply_C11S F q.neckRadius ε C1 C2)
     (hder : TimeDerivativeSupply_C11E F q.neckRadius Ctime)
@@ -233,39 +213,4 @@ theorem canonicalLateCore_of_pureClass_P6X {P : OrientedThreeStage.{u}} {g : P.M
   canonicalLateCore_of_selected_P6X hanti hcan hder fun A hA =>
     selected_of_pureClass_P6X (hP6' A hA)
 
-/-- consumer（S15 型对齐）：`a12Enhanced_of_chain_C11P2` 的 `hext` 里 `hband` 合取项换成
-`CanonicalLateCore_P6X F ε C1 C2`，经 `hband_of_canonicalLateCore_P6X` 放进 `s15_of_s8_C11S15` 的
-`hband` 位。 -/
-example {pBase : CutoffParameters} {C : GC.GeneralFlow.ClosedBirthConstants}
-    {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (hP3 : CollarWindowSupply_C11E.{u} pBase)
-    (hprof : ModelConstraintsSupply_C11E pBase εProf_C11E.{u})
-    (hext : ∃ S : GC.GeneralFlow.PreparedSpatialChain pBase C P g,
-      ∃ (F : GC.Interface.RawSurgery P g) (q : CutoffParameters) (κ : ℝ → ℝ)
-        (records : CutoffRecords_C11S F q) (ε C1 C2 : ℝ),
-        F.tower = S.tower ∧ ε = C.epsilon ∧
-        (q.fixed = pBase.fixed ∧ q.modelRadius = pBase.modelRadius ∧
-          q.modelOrder = pBase.modelOrder ∧ q.modelAccuracy = pBase.modelAccuracy) ∧
-        CanonicalConstantsSupply_C11S ε C1 C2 ∧ (∀ t : ℝ, 0 < κ t) ∧ Antitone κ ∧
-        AntitoneOn q.delta (Ici 0) ∧ AntitoneOn q.neckRadius (Ici 0) ∧
-        HistoryCanonicalSupply_C11S F q.neckRadius ε C1 C2 ∧
-        (∀ (n : ℕ) (t : ℝ), t ∈ Icc (0 : ℝ) (n : ℝ) →
-          (F.tower.history n).NoncollapsedBefore (κ t) ε t) ∧
-        Tendsto q.delta atTop (𝓝 0) ∧ RecentCutoffSupply_C11S records ∧
-        LargerBallScalarLargeSupply_C11S F q.delta (diagonalAccuracy_C11S q.delta) ∧
-        LinkedWindowsSupply_C11E records ∧ TimeDerivativeSupply_C11E F q.neckRadius C.Ctime ∧
-        LateLinkedRecordsSupply_C11E F q ∧
-        CanonicalLateCore_P6X F ε C1 C2 ∧
-        StrongCanonicalSupplyV2_C11E F q.neckRadius ε C1 C2 ∧
-        CompatibleCapsSupply_C11E F q records ∧ FrontierCollarSupply_C11E F q) :
-    A12EnhancedConclusion_C11E P g := by
-  obtain ⟨S, F, q, κ, records, ε, C1, C2, hF, hε, hq, hconst, hκ, hκanti, hδanti, hρanti, hcan,
-    hnc, hδlim, hrecent, hS8, hP1, hP2, hP5, hcore, hStrong, hCompat, hRFC⟩ := hext
-  exact a12Enhanced_of_chain_C11P2 hP3 hprof
-    ⟨S, F, q, κ, records, ε, C1, C2, hF, hε, hq, hconst, hκ, hκanti, hδanti, hρanti, hcan, hnc,
-      hδlim, hrecent, hS8, hP1, hP2, hP5,
-      s15_of_s8_C11S15 (largerBallAccuracySupply_diagonal_C11S q hδanti) hS8 hcan
-        (hband_of_canonicalLateCore_P6X hcore),
-      hStrong, hCompat, hRFC⟩
-
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

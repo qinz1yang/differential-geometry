@@ -6,28 +6,17 @@ import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Properties
 
 set_option autoImplicit false
 
-/-!
-# Young cap 的 birth lateness / Birth lateness from actual cap volumes
-
-`canonical window` 给固定归一化球的体积下界；同一 `ObservationTower` 的有限早期
-`initialMetric` 给总体积上界。因此 early cap scale 有统一正下界，且不比较不同
-observation 的 records。晚事件使用已有 recenter bound，合并后由 age bound 排除早 birth。
-
-本文件不假设 query time 位于 observation horizon 内；适用于原 `SEPseq` 的全部 queries。
-模型精度 `modelAccuracy ≤ 1/2` 可在固定 epsilon threshold 处支付，不依赖 A。
--/
-
 noncomputable section
 
 open Set Filter MeasureTheory Bundle Manifold
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow GC.GeneralFlow
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal NNReal Topology
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -50,7 +39,6 @@ private theorem stageVolume_heq_P6EV {P Q : OrientedThreeStage.{u}} (h : P = Q)
   cases hk
   rfl
 
-/-- 固定 model window 实际给出归一化体积下界 / Actual normalized volume lower bound. -/
 theorem exists_static_scale_volume_lower_P6EV (q : CutoffParameters)
     (heps : q.modelAccuracy ≤ 1 / 2) :
     ∃ κ r : ℝ, 0 < κ ∧ 0 < r ∧
@@ -119,10 +107,8 @@ private theorem finite_stage_volumes_P6EV (T : ℕ → ObservedHistory.{u}) (N :
   change v k j ≤ 1 + ∑ n, w n
   linarith only [hj, hk]
 
-/-- 任意 observation 的早 output metric 体积统一有界 / Uniform early output volumes.
-只 transport `initialMetric`，不要求 records 在不同 observations 中一致。 -/
 theorem exists_early_output_volume_bound_P6EV {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (B : ℝ) :
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (B : ℝ) :
     ∃ V : ℝ, 0 < V ∧ ∀ n (i : Fin (F.tower.history n).eventCount),
       (F.tower.history n).time i.succ ≤ B →
       (stageVolume_P6EV ((F.tower.history n).initialMetric i.succ)).toReal ≤ V := by
@@ -197,10 +183,8 @@ private theorem scale_lower_of_volume_P6EV {κ r V S : ℝ}
   have hstrict := (mul_lt_mul_of_pos_left hza hV).trans_le haV
   linarith only [hmul, hcubeV, hstrict]
 
-/-- 全部 actual records 的 scale 有统一正下界 / Uniform positive actual static scale.
-早期用有限 stage volumes；晚期用 delta decay 和 antitone neck radius。 -/
 theorem exists_uniform_static_scale_lower_P6EV {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (q : CutoffParameters) (records : CutoffRecords_C11S F q)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters) (records : CutoffRecords_C11S F q)
     (hcan : ∀ n i b, ((records n i).static b).hasCanonicalWindow)
     (heps : q.modelAccuracy ≤ 1 / 2) (hanti : AntitoneOn q.neckRadius (Ici 0))
     (hlim : Tendsto q.delta atTop (𝓝 0)) :
@@ -234,9 +218,8 @@ theorem exists_uniform_static_scale_lower_P6EV {P : OrientedThreeStage.{u}} {g :
       (records n i) hΛδ le_rfl (hanti (by simp) ht0 ht0) b
     exact (min_le_right sE sL).trans hscale.le
 
-/-- Young age 排除早 birth / Young age forces late birth, with no query horizon premise. -/
 theorem young_cap_birth_late_P6EV {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (q : CutoffParameters) (records : CutoffRecords_C11S F q)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters) (records : CutoffRecords_C11S F q)
     (hcan : ∀ n i b, ((records n i).static b).hasCanonicalWindow)
     (heps : q.modelAccuracy ≤ 1 / 2) (hanti : AntitoneOn q.neckRadius (Ici 0))
     (hlim : Tendsto q.delta atTop (𝓝 0)) :
@@ -257,13 +240,12 @@ theorem young_cap_birth_late_P6EV {P : OrientedThreeStage.{u}} {g : P.Metric}
   have hT2 := (le_max_right (2 * D) (B + D)).trans ((le_max_right _ _).trans ht)
   constructor <;> linarith only [hage', hT1, hT2]
 
-/-- SCRS⁺ 解包同一 witnesses 并实际支付 birthLate / Same-witness SCRS⁺ consumer. -/
 theorem young_cap_birth_late_of_scrsPlus_P6EV {pB : CutoffParameters}
     {Γ : ClosedBirthConstants} {P : OrientedThreeStage.{u}} {g : P.Metric}
     {Cdist : ℝ≥0} {cMax Dstar εReserve : ℝ}
     {T : BlockTower_C11W pB Γ P g Cdist cMax Dstar εReserve}
     (h : SameConstructionRetentionSupplyPlus_C11GT6 T) (heps : pB.modelAccuracy ≤ 1 / 2) :
-    ∃ (F : GC.Interface.RawSurgery P g) (q : CutoffParameters)
+    ∃ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters)
       (records : CutoffRecords_C11S F q),
       F.tower = T.toChain.tower ∧
       (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A T.toChain).delta t ∧
@@ -280,4 +262,4 @@ theorem young_cap_birth_late_of_scrsPlus_P6EV {pB : CutoffParameters}
   exact ⟨F, q, records, hsame.1, hsame.2.1, hsame.2.2.2.2.2.2,
     young_cap_birth_late_P6EV F q records hcaps.1 hqeps hprof.2.1 hprof.2.2⟩
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

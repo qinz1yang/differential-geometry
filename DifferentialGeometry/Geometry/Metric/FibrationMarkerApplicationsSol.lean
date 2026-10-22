@@ -6,7 +6,7 @@ set_option autoImplicit false
 open scoped BigOperators
 open Set Metric
 
-namespace GC.MetricGeometry.X81Sol
+namespace DifferentialGeometry.MetricGeometry.X81Sol
 
 variable {ι P : Type*} [Fintype ι]
 
@@ -22,7 +22,7 @@ theorem radius_control_of_orthogonal_scalar_markers (f : P → EuclideanSpace �
   intro x y
   simpa only [NNReal.coe_one, one_mul] using PiLp.dist_apply_le x y i
 
-end GC.MetricGeometry.X81Sol
+end DifferentialGeometry.MetricGeometry.X81Sol
 
 namespace Submodule.X81Sol
 

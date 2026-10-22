@@ -651,7 +651,6 @@ theorem contDiffOn_of_homogeneous_metric_divergence_equation
   obtain ⟨m, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (NeZero.ne n)
   exact contDiffOn_of_metric_equation_succ hG hreg α hΩ hΩs
 
-
 theorem metric_divergence_eq_of_homogeneous_weak_equation
     {H M : Type*} [TopologicalSpace H]
     {I : ModelWithCorners ℝ (EuclideanSpace ℝ (Fin n)) H}

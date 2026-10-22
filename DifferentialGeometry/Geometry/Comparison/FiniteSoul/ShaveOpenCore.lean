@@ -4,25 +4,6 @@ import DifferentialGeometry.Geometry.Exponential.FiniteMetric.HopfRinow
 import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.SpeedBound
 import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.Finite.ChartMetric
 
-/-!
-# S-SHAVE, R1(i): the open core of a totally convex set (finite metric)
-
-Lane CMS-B (finite soul package CM-S-surface, review `review-finite-soul.md` §4 R1(i)). For a
-complete metric `g` of class `C^{r+1}` (`2 ≤ r`, `hnorm`) and a totally convex set `C`
-(`IsTotallyConvexFinite`, every geodesic-flow arc with ends in `C` stays in `C`):
-
-* `exists_expMap_smul_mem_interior` (radial cone, kernel): on a compact set `K` there is a uniform
-  radius `ρ` such that for `y ∈ K ∩ C` and `|v|_{g_y} < ρ`, `exp_y v ∈ int C` forces
-  `exp_y (a v) ∈ int C` for every `a ∈ (0, 1]`. Proof: in the normal chart `e` of CM1.d the map
-  `z ↦ e (a e⁻¹ z)` is open and, by total convexity, maps `int C ∩ ball y ρ` into `C`. No
-  "no conjugate points" statement and no short interpolation `J` is needed.
-* `IsTotallyConvexFinite.proj_geodesicFlow_mem_interior` (R1(i), propagation): if a geodesic arc
-  `γ = π ∘ φ_·(p)` maps `[a, b]` into `C` and meets `int C` at one time, then `γ (a, b) ⊆ int C`.
-  Short steps by the radial cone (always at the midpoint) and connectedness of `(a, b)`.
-* `IsTotallyConvexFinite.expMap_smul_mem_interior_of_segment`: the segment form `[x, y) ⊆ int C`.
-* `ball_infDist_frontier_subset_interior`: `ball y (d(y, ∂C)) ⊆ int C` for `y ∈ C` (no convexity).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -43,8 +24,6 @@ attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddC
 
 variable {r : ℕ∞}
 
-/-- **Radial cone (kernel of R1(i)).** Uniformly on a compact set `K`: for `y ∈ K ∩ C`, `C` totally
-convex, and `|v|_{g_y} < ρ`, if `exp_y v ∈ int C` then `exp_y (a v) ∈ int C` for all `a ∈ (0, 1]`. -/
 theorem exists_expMap_smul_mem_interior
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -103,7 +82,6 @@ private theorem convex_comb_mem_Ioo {a b s θ : ℝ} (hab : a < b) (hs : s ∈ I
   obtain ⟨hθ0, hθ1⟩ := hθ
   constructor <;> nlinarith [hs.1, hs.2]
 
-/-- The geodesic flow read through the exponential map from an intermediate time. -/
 theorem proj_geodesicFlow_add_eq_expMap
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -116,9 +94,6 @@ theorem proj_geodesicFlow_add_eq_expMap
   rw [g.geodesicFlow_add hr1 (by rw [hD]; exact mem_univ _) (by rw [hD]; exact mem_univ _),
     g.expMap_smul_eq_proj_geodesicFlow hr1 _ _ τ (by rw [hD]; exact mem_univ _)]
 
-/-- **R1(i): the open core along an arbitrary geodesic arc.** If `γ = π ∘ φ_·(p)` maps `[a, b]`
-into the totally convex set `C` and `γ s ∈ int C` for one `s ∈ [a, b]`, then `γ t ∈ int C` for every
-`t ∈ (a, b)`. -/
 theorem IsTotallyConvexFinite.proj_geodesicFlow_mem_interior
     {g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _)}
     (hr : 2 ≤ r)
@@ -145,7 +120,6 @@ theorem IsTotallyConvexFinite.proj_geodesicFlow_mem_interior
         nlinarith
   obtain ⟨ρ, hρ, hcone⟩ :=
     exists_expMap_smul_mem_interior g hr hnorm (isCompact_Icc.image hγc : IsCompact (γ '' Icc a b))
-  -- the short step
   have hstep : ∀ s₁ ∈ Icc a b, ∀ s₂ ∈ Icc a b, σ * |s₁ - s₂| < ρ → γ s₁ ∈ interior C →
       ∀ c ∈ Ioc (0 : ℝ) 1, γ (s₂ + c * (s₁ - s₂)) ∈ interior C := by
     intro s₁ hs₁ s₂ hs₂ hlt hint c hc
@@ -174,7 +148,6 @@ theorem IsTotallyConvexFinite.proj_geodesicFlow_mem_interior
     exact h
   intro t ht
   have hab : a < b := ht.1.trans ht.2
-  -- connectedness of `(a, b)`
   set u : Set ℝ := γ ⁻¹' interior C with hu
   set v : Set ℝ := {t | ∃ δ > 0, ∀ z ∈ Ioo a b, |z - t| < δ → γ z ∉ interior C} with hv
   have huo : IsOpen u := isOpen_interior.preimage hγc
@@ -214,7 +187,6 @@ theorem IsTotallyConvexFinite.proj_geodesicFlow_mem_interior
     simp only [mem_inter_iff, mem_empty_iff_false, iff_false, not_and]
     rintro hx hxu ⟨δ, hδ, hkey⟩
     exact hkey x hx (by rw [sub_self, abs_zero]; exact hδ) hxu
-  -- a point of `(a, b)` in `u`
   have hne : (Ioo a b ∩ u).Nonempty := by
     set m : ℝ := (a + b) / 2 with hm
     set c : ℝ := min 1 (ρ / ((σ + 1) * (|m - s| + 1))) with hc
@@ -241,8 +213,6 @@ theorem IsTotallyConvexFinite.proj_geodesicFlow_mem_interior
     obtain ⟨δ, hδ, hkey⟩ := hsub hx
     exact hkey x hx (by rw [sub_self, abs_zero]; exact hδ) hxu
 
-/-- **R1(i), segment form** (design R1(i)): for `x ∈ int C`, `y ∈ C` and the unit initial vector `u`
-of a segment from `x` to `y`, the half-open segment `[x, y)` lies in `int C`. -/
 theorem IsTotallyConvexFinite.expMap_smul_mem_interior_of_segment
     {g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _)}
     (hr : 2 ≤ r)
@@ -267,8 +237,6 @@ theorem IsTotallyConvexFinite.expMap_smul_mem_interior_of_segment
     exact hC.proj_geodesicFlow_mem_interior hr hnorm _ (fun t ht => by rw [← hflow]; exact hmem t ht)
       ⟨le_rfl, dist_nonneg⟩ h0 s ⟨h, hs.2⟩
 
-/-- The open ball of radius `d(y, ∂C)` about `y ∈ C` lies in `int C` (segments and connectedness; no
-convexity). -/
 theorem ball_infDist_frontier_subset_interior [NeZero (Module.finrank ℝ E)]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)

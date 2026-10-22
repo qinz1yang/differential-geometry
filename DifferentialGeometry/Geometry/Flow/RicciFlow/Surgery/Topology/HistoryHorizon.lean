@@ -6,7 +6,7 @@ noncomputable section
 open Set Filter
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.RetainedCoreHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory
 universe u
 variable (H : RetainedCoreHistory.{u})
 
@@ -31,7 +31,6 @@ theorem stageMetric_closedPrefixes_eq
       (U.toHistory.stageMetric_last_of_lt (h := H.time_le_horizon.trans_lt hu) v).symm
   | cast i =>
     exact (stageMetric_cast_eq A i v).trans (stageMetric_cast_eq U i v).symm
-
 
 theorem isParabolicallyRmControlledBall_closedPrefixes_iff
     {s t u : ℝ}
@@ -108,17 +107,17 @@ theorem isParabolicallyRmControlledBall_closedPrefixes_iff
     · intro i hfi hil
       exact hB.2 i hfi hil
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.RetainedCoreHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory
 
 end
 
 noncomputable section
 open Set MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman
 open scoped Manifold ContDiff BigOperators
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.RetainedCoreHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory
 
 universe u
 
@@ -333,6 +332,6 @@ theorem regularizedCost_closedPrefixes_eq
   exact congrArg sInf
     (regularizedActionValues_closedPrefixes_eq H G hinit ht htu hus first last hle hclock p q)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.RetainedCoreHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory
 
 end

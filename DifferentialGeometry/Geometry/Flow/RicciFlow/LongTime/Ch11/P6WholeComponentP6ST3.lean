@@ -2,40 +2,19 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SurvivorJP6S
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CanonicalAlternativeTransport
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
 
-/-!
-# S-c OPEN-C：整 component 型（positive / round）transfer 的拓扑与 comparison 部分（O-CH11-STAB3 G4）
-
-D-9：「涉及整块区域或整个 component，必须覆盖那个对象」。`positive` / `round` alternative 的 domain 是
-**整个** `connectedComponent x`，故 transfer 需要 component 全体存活。本文件（后缀 `_P6ST3`）证明：
-* `image_connectedComponent_of_subset_source_P6ST3`（一般拓扑）：`M` 紧、`connectedComponent x ⊆ e.source`
-  ⇒ `e '' connectedComponent x = connectedComponent (e x)`（像连通 + clopen：紧 ⇒ 闭，局部连通 ⇒ 开）。
-* **`wholeComponent_survivor_P6ST3`**（event 层）：`RegularCrossing p q` +
-  `connectedComponent p ⊆ interior (val '' old)` ⇒ `∃ J`（G2 survivor）：`J p = q`、
-  `J '' comp(p) = comp(q)`、`g⁻ = J*g⁺`，且对任意阶 `k`、`δ > 0`，
-  `t → s⁻` eventually `MetricComparisonOn (g t) g⁺ J comp(p) {0} k δ` —— comparison 覆盖
-  **整个** component
-  （G1 的 P-C，`U = K = comp(p)`：component 开且紧）。
-* `positiveComponent_of_survivor_P6ST3`：`PositiveComponent comp(p)` ⇒ `PositiveComponent comp(q)`
-  （树内 `positiveComponent_transport_of_partialDiffeomorph` + 上面的 component 等式）。
-OPEN-C 剩余（不在本文件，见 DELIVERIES G4 块 repair target）：`SecLower` 的 `C²`-扰动传递、round 型
-`SpatialRoundComponent` 的空间版 transport、component 直径的外侧 margin（`D ⊆ B(2r)` 在 `(1±δ)` 下需余量）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter TopologicalSpace
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- **component 搬运**：`M` 紧、`connectedComponent x ⊆ e.source` ⇒
-`e '' connectedComponent x = connectedComponent (e x)`。 -/
 theorem image_connectedComponent_of_subset_source_P6ST3 {M N : Type u} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [CompactSpace M] [TopologicalSpace N] [ChartedSpace ThreeSpace N]
     [T2Space N] (e : PartialDiffeomorph I3 I3 M N ∞) {x : M}
@@ -57,8 +36,6 @@ namespace MetricCutCapEvent
 
 variable {P Q : OrientedThreeStage.{u}} {a s : ℝ}
 
-/-- **OPEN-C（拓扑 + comparison 部分）**：crossing 点 `p` 的整个 component 存活（⊆ `interior (val '' old)`）⇒
-survivor `J` 把 `comp(p)` 映满 `comp(q)`，且 `C^k` comparison 覆盖整个 `comp(p)`。 -/
 theorem wholeComponent_survivor_P6ST3 (E : MetricCutCapEvent P Q a s) {p : P.Carrier}
     {q : Q.Carrier} (hcross : E.RegularCrossing p q)
     (hcomp : connectedComponent p ⊆ interior (Subtype.val '' E.old)) :
@@ -84,9 +61,6 @@ theorem wholeComponent_survivor_P6ST3 (E : MetricCutCapEvent P Q a s) {p : P.Car
       isClosed_connectedComponent.isCompact subset_rfl hsub hΩ
       (fun x hx hxK => hiso x hx (hsub hxK)) k hδ
 
-/-- **OPEN-C（positive 型拓扑数据）**：`PositiveComponent comp(p)` + 整 component 存活 ⇒
-`PositiveComponent comp(q)`（`J` = survivor，树内
-`positiveComponent_transport_of_partialDiffeomorph`）。 -/
 theorem positiveComponent_of_survivor_P6ST3 (E : MetricCutCapEvent P Q a s) {p : P.Carrier}
     {q : Q.Carrier} (hcross : E.RegularCrossing p q)
     (hcomp : connectedComponent p ⊆ interior (Subtype.val '' E.old))
@@ -98,4 +72,4 @@ theorem positiveComponent_of_survivor_P6ST3 (E : MetricCutCapEvent P Q a s) {p :
 
 end MetricCutCapEvent
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

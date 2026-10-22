@@ -52,7 +52,6 @@ private theorem graph_slope_inclusion
   simp only [tensorHsInclusion_coeff_apply, hc]
   rfl
 
-
 private theorem graph_coefficient_eval_eq_slope
     {ι : Type*} [Fintype ι] (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     (f₀ v : PiLp 2 (fun _ : ι => TensorHs g 0 0 (((1 : ℕ) : ℝ) + 2)))
@@ -106,7 +105,6 @@ private theorem graph_coefficient_eval_eq_slope
   simp only [hcast, hαeval, map_add]
   rfl
 
-
 private theorem graph_coefficient_eq_principal
     {ι : Type*} [Fintype ι] (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     (a : TensorHs g 0 0 1) (p : AddCircle (1 : ℝ) → EuclideanSpace ℝ ι)
@@ -126,7 +124,6 @@ private theorem graph_coefficient_eq_principal
     cases hab
     rfl
   exact hc _ _
-
 
 theorem exists_graphical_curve_shortening_sobolev_solution_of_metric_coefficient
     {ι : Type*} [Fintype ι] (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))

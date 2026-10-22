@@ -4,25 +4,19 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.NewLimB_O75
 
 set_option autoImplicit false
 
-/-! # CH12-O75 G3b: `hEndSfam_v5slack_O75` = the hEndSfam binder of `hone_v5_O75` (O80 slack, [FROZEN v2] CH12-O80
-hthickW'F with `C`/`hcan`, + [FROZEN v5] CH12-O75: `OLDGOOD → hRRlate →` after `hcan`), generated from
-`hEndSfam_wired_v2_O80`: `holdF` / `hNewLimF` are DISCHARGED (`hold_O66 … (hPRrev_O76 hHG03 hHG06) hgo`;
-`hNewLim_of_partsB_O75 … (hcptF wstar) (hthickW'F … C hcan hW) (hEvtLate_O75 … hRR)`, NewLimB_O75 = the O73 chain on
-the thickWB window binder); new input `hcptF` (= `hextract hneg` inside the terminal's hone lambda). -/
-
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology Set
-open Manifold GC.LongTime DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.RicciFlow.Surgery.Topology Set
+open Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.CheegerGromovCompactness
 open TopologicalSpace Bundle
 open scoped Manifold ContDiff ENNReal
 
 universe u
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 section CX3
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Riemannian
@@ -31,7 +25,7 @@ attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddC
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
 
 theorem hEndSfam_v5slack_O75 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (Kth : ℝ)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (Kth : ℝ)
     (hHG03 : ∀ H : FiniteVolumeHyperbolicModel.{u}, Nonempty (HyperbolicTruncation H))
     (hHG06 : ∀ (H : FiniteVolumeHyperbolicModel.{u}) (o : H.Carrier) (η : ℝ), 0 < η →
       ∃ ξ : ℝ, 0 < ξ ∧ ∃ n : ℕ, ξ = 1 / ((n : ℝ) + 1) ∧ η⁻¹ < ξ⁻¹ ∧
@@ -159,4 +153,4 @@ theorem hEndSfam_v5slack_O75 {P : OrientedThreeStage.{u}} {g : P.Metric}
 
 end CX3
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

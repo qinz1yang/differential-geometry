@@ -11,14 +11,6 @@ import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Topology.Separation.Hausdorff
 
-/-!
-# Harmonicity of a planar map conformal on a dense open set
-
-Equal lengths and orthogonality of the derivative columns imply zero Laplacian
-where a C² planar map is conformal. Continuity of the Laplacian extends this
-identity across the complement of a dense open set.
--/
-
 noncomputable section
 
 open Set Filter InnerProductSpace
@@ -118,8 +110,6 @@ private theorem laplacian_eq_zero_of_eventually_conformalAt
     _ = L := by simp only [L, p, q, hcolumn]
     _ = 0 := hL
 
-/-- A C² planar map conformal on a dense open subset of an open set is harmonic
-throughout that open set. No orientation choice is needed. -/
 theorem harmonicOnNhd_of_contDiffOn_of_dense_conformalAt
     {f : ℂ → ℂ} {D Ω : Set ℂ}
     (hD : IsOpen D) (hΩ : IsOpen Ω) (hΩD : Ω ⊆ D)

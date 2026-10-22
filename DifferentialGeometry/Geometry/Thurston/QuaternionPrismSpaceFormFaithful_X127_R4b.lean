@@ -5,11 +5,11 @@ set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Topology GC.Geometry
-open GC.Geometry.QuaternionPrismX127R3
-open GC.Geometry.QuaternionPrismFaithfulX127
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry
+open DifferentialGeometry.Geometry.QuaternionPrismX127R3
+open DifferentialGeometry.Geometry.QuaternionPrismFaithfulX127
 
-namespace GC.Geometry.QuaternionPrismSpaceFormFaithfulX127
+namespace DifferentialGeometry.Geometry.QuaternionPrismSpaceFormFaithfulX127
 
 local notation "UQ" => unitary (Quaternion ℝ)
 
@@ -49,4 +49,4 @@ theorem prismSpaceForm_noncommutative_X127 (n : ℕ) [NeZero n] (hn : 2 ≤ n) :
       (h.trans ((prismSpaceFormGroupEquiv_X127 n).map_mul _ _).symm))
   exact hne he
 
-end GC.Geometry.QuaternionPrismSpaceFormFaithfulX127
+end DifferentialGeometry.Geometry.QuaternionPrismSpaceFormFaithfulX127

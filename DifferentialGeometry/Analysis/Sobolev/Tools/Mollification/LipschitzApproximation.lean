@@ -3,7 +3,6 @@ import DifferentialGeometry.Analysis.Sobolev.Tools.Mollification.WeakDerivative
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.LocallyLipschitz.ChainRule
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
 
-
 noncomputable section
 
 open MeasureTheory Filter Set

@@ -2,23 +2,17 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HoneSlack_O80
 
 set_option autoImplicit false
 
-/-! # CH12-O75 G3b: `hone_v5_O75` = `hone_v2_O80` (O80 slack) with the `[FROZEN v5] CH12-O75` premises
-`OLDGOOD → hRRlate →` (hEndSfam binder after `hcan`; conclusion after `S`), text generated from `HoneSlack_O80.lean`;
-the proof forwards them to `hEndSfam`.  Producer of the binder: `hEndSfam_v5slack_O75`. -/
-
 noncomputable section
 open Set Filter Topology DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Tensor.RSTensor
-open Manifold GC.LongTime DifferentialGeometry.CheegerGromovCompactness
+open Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff ENNReal
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-/-- `hone_v5_O75` = `hone_v2_O80` + `[FROZEN v5] CH12-O75`: `OLDGOOD → hRRlate →` in the hEndSfam binder (after `hcan`) and
-in the conclusion (after `(S : LatePointSequence_S13 F),`), forwarded as `hgo hRR`. -/
-theorem hone_v5_O75 {P : OrientedThreeStage.{u}} {g : P.Metric} (F : GC.Interface.RawSurgery P g)
+theorem hone_v5_O75 {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (K : ℕ) (Kth : ℝ) (hKth : 1 ≤ Kth)
     (hLTF04 : ∀ (H' : FiniteVolumeHyperbolicModel.{u}) (R' ε' : ℝ) (k' : ℕ), 0 < R' → 0 < ε' →
       ∃ δ' T : ℝ, 0 < δ' ∧ 0 < T ∧ ∀ (t : ℝ) (_ht0 : 0 < t) (_htT : T ≤ t)
@@ -356,4 +350,4 @@ theorem hone_v5_O75 {P : OrientedThreeStage.{u}} {g : P.Metric} (F : GC.Interfac
   obtain ⟨T', hT'⟩ := hEPc i'
   exact ⟨T', fun t hn hi ht => by rw [hmap t hn]; exact hT' t (hTs.trans hn) hi ht⟩
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

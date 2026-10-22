@@ -9,11 +9,11 @@ noncomputable section
 
 open scoped Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open scoped _root_.DifferentialGeometry.Manifold ContDiff ENNReal
 
 universe u
@@ -25,12 +25,6 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
   PointedRiemannianManifold.t2TangentBundle
 
-/-- Local smoothness instances for this module.  The structures used below (`SolutionOn`,
-`IsSolutionOn`, the windowed/canonical witness structures and the compactness predicates) ask for
-`IsManifold I3 1 _`, `IsManifold I3 2 _` and `IsManifold I3 3 _`.  Without these instances every
-such goal is solved through the global smoothness-instance chain, which searches the whole global
-instance space at each synthesis site.  The instances are `Prop`-valued, derive nothing new and
-change no statement. -/
 private local instance manifoldOneOfInfty {X : Type*} [TopologicalSpace X]
     [ChartedSpace ThreeSpace X] [IsManifold I3 ∞ X] : IsManifold I3 1 X :=
   IsManifold.of_le (n := ∞) (by decide)
@@ -109,4 +103,4 @@ theorem arbitrary_high_curvature_blowup_of_maximalPointSlabCompactnessWithoutBas
   arbitrary_high_curvature_blowup_of_maximalPointSlabCompactness hT S hS o
     (maximalPointSlabCompactness_of_withoutBaseNormalization hT S hS o h)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

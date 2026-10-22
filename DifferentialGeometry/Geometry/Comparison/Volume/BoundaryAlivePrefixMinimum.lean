@@ -3,11 +3,6 @@ import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorMinimum
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorAtlasMetric
 import DifferentialGeometry.Geometry.Metric.Comparison.CurveLength
 
-/-!
-A true original endpoint minimum forces positive native prefixes and subsegments to minimize.
-Unit-speed distance bounds and finite metric cancellation derive every native competitor minimum.
--/
-
 set_option autoImplicit false
 
 noncomputable section

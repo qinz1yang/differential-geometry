@@ -1,26 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypBridges
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldAngles
 
-/-!
-# Hyperbolic circles about a point of the disc
-
-Lane CF-H, tier 2 (design
-`docs/geometrization/handoffs/20261004-design-cf-compact-triangle-fold.md`, §4, curvature `-1`).
-The hyperbolic circle about `v` through `z` is `hcirc v z t = mobInv v (mob v z · e^{it})`: in
-the disc coordinate at `v` it is the Euclidean rotation (`mob_hcirc`), so the pseudo-hyperbolic
-distance to `v` is constant along it (`norm_mob_hcirc`), and the distance to another point `a` is
-the distance from `mob v a` to the rotating point (`norm_mob_hcirc_other`). Its velocity at `t = 0`
-is `I · hrad v z` (`hasDerivAt_hcirc`), where the radial vector `hrad v z` is sent by the
-derivative of `mob v` to `mob v z` (`hasDerivAt_mob_hrad`): the pair `(hrad, I · hrad)` is the
-polar frame used with A4's `det_fderiv_polar`.
-
-The distance to `a` has the explicit derivative `Im(conj(mob v a) · mob v z) · (positive)` along
-the circle (`hasDerivAt_norm_mob_hcirc`), and the canonical form `(d - τ)/(1 - dτ)` multiplies it
-by `(1 - τ²)/(1 - dτ)²` (`hasDerivAt_canonForm`). The angle derivative of A4 for a `twoCircle`
-whose first radius is constant along a curve is restated for an arbitrary differentiable curve
-(`hasDerivAt_halfArg_curve`, `hasDerivAt_negHalfArg_curve`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -28,7 +8,7 @@ noncomputable section
 open Complex Set Filter
 open scoped ComplexConjugate ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace HypFold
 
@@ -264,4 +244,4 @@ theorem hasDerivAt_negHalfArg_curve {a b : ℝ} (hab : a ≠ b) {A B W P : ℂ �
 
 end HypFold
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

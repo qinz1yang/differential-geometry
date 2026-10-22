@@ -30,8 +30,6 @@ variable {M : ConnectedClosedOrientedManifold.{u} 3} {N : ConnectedClosedOriente
     ∃ hx : e.chart x ∈ (c.chart '' Metric.ball 0 1 ∪ d.chart '' Metric.ball 0 1)ᶜ,
       e'.chart x = SelfAttachment.coreInclusion c.toBallChart d.toBallChart hcd b.val.toHomeomorph ⟨e.chart x, hx⟩)
 
-
-
 def smoothSelfAttachmentConnectedSum : SmoothSelfAttachment c' d' hcd' b := by
   let _ : ChartedSpace E3 (SelfAttachment.Quotient c.toBallChart d.toBallChart hcd b.val.toHomeomorph) := s.charts
   let t := smoothConnectedSum M s.toConnectedClosedOrientedManifold m e' a
@@ -82,7 +80,6 @@ def smoothSelfAttachmentConnectedSum : SmoothSelfAttachment c' d' hcd' b := by
     (S.orientation.restrictOpen (SelfAttachment.coreInterior c'.toBallChart d'.toBallChart))
     Q.orientation T.orientation G.property
     (selfAttachmentConnectedSumHomeomorph_core_orientation m e c d a b hec hed hcd c' d' hc' hd' hcd' s e' he')
-
 
 def smoothSelfAttachmentConnectedSumEquiv : ClosedOrientedManifold.OrientedDiffeomorph
     (smoothSelfAttachmentConnectedSum m e c d a b hec hed hcd c' d' hc' hd' hcd' s e' he').toConnectedClosedOrientedManifold.toClosedOrientedManifold

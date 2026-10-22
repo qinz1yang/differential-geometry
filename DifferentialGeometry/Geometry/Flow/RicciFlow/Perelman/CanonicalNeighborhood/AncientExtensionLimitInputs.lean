@@ -5,11 +5,11 @@ set_option autoImplicit false
 noncomputable section
 open scoped Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped _root_.Manifold ContDiff ENNReal
 
 universe u
@@ -76,7 +76,7 @@ theorem rmNormSq_le_of_ancientKappaSolution {eps kappa sigma : ℝ} {Phi : ℝ �
       FlowMetricBall.rmNormSq ({ base := { metric := g } } :
         SolutionOn (I := I3) (M := L.space.M) ancientTimeInterval) t x ≤ C := by
   obtain ⟨C, _hscalar, hrm⟩ :=
-    DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.ancientKappa_rmNormSqBounded
+    DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.ancientKappa_rmNormSqBounded
       (I := I3) (flowOfMetric ancientTimeInterval L.space g hsol) (by simp [ThreeSpace]) hanc
   exact ⟨(Real.sqrt 3 * C) ^ 2, fun t ht x => hrm t ht x⟩
 
@@ -196,4 +196,4 @@ theorem exists_slab_not_subset_closedInterval {delta : ℝ} (hd : 0 < delta) :
       hsub ⟨by linarith, by linarith⟩
     linarith [hmem.1]
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

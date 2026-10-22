@@ -2,26 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.ZeroModel.ProjectiveBallChart
 import DifferentialGeometry.Geometry.Collapse.ZeroModel.SublevelEmbedding
 import DifferentialGeometry.Topology.Embedding.Diffeomorph
 
-/-!
-# Q1: the closed `ℝP³` clause of LFR52 — `D(V)` as `ℝP³` minus an open ball
-
-Lane LFR54-QUOT, frozen statement Q1 of `build-logs/scratch/F7-LFR51/QuotInputs.lean`
-(blueprint master207A, LFR52 first clause and (LFR52.1); LFR54 type `ℝP³ ∖ int D³`).
-
-Let `V → B` be a smooth Riemannian line bundle over a surface and `ν : S² → TotalSpace F V` a smooth
-injective map onto the unit sphere bundle with `ν (-x) = -ν x` and `proj ∘ ν` a local
-diffeomorphism. Then the closed unit disc bundle `D(V)` (native boundary charts) embeds smoothly
-into `P = projectiveThreeSpaceLift` onto the complement of the unit ball of an oriented ball chart
-(`exists_puncturedRP3_embedding_of_antipodal_unit_map`).
-
-Route (LFR52.1): `D(V) = (S² × [-1, 1]) / ((x, t) ∼ (-x, -t))` through `(x, t) ↦ t • ν x`, and the
-same quotient is the equatorial band `{w₃² ≤ ½}` of `ℝP³` through `projTheta`. Both maps are
-smooth on ambient open sets, so they restrict to a diffeomorphism of the two regular sublevels
-(`RegularLevel.exists_sublevel_diffeomorph_of_contMDiffOn`); the band includes as a smooth
-embedding (`SublevelEmbedding.isSmoothEmbedding_sublevel_val`); its complement is the polar cap,
-the unit ball of the oriented affine chart (`exists_orientedBallChart_image_ball_eq`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -42,7 +22,6 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "E4" => EuclideanSpace ℝ (Fin 4)
 local notation "S2" => sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 
-/-- The linear identification `ℝ³ ≃ MorseModel 3` of the model spaces. -/
 def rpMorseEquiv : E3 ≃L[ℝ] MorseModel 3 :=
   ContinuousLinearEquiv.ofFinrankEq (by simp)
 
@@ -58,8 +37,6 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimension
   [FiberBundle F V] [VectorBundle ℝ F V] [ContMDiffVectorBundle ∞ F V (𝓡 2)]
   [IsContMDiffRiemannianBundle (𝓡 2) ∞ F V]
 
-/-- **`D(V)` is the equatorial band of `ℝP³`.** An explicit smooth embedding of the closed unit
-disc bundle onto `{w₃² ≤ ½}`, with `w₃² = ‖z‖² / (1 + ‖z‖²)`. -/
 theorem exists_band_embedding_of_antipodal_unit_map
     (hd : Module.finrank ℝ (E2 × F) = 2 + 1)
     (ν : S2 → TotalSpace F V) (hν : ContMDiff (𝓡 2) ((𝓡 2).prod 𝓘(ℝ, F)) ∞ ν)
@@ -180,9 +157,6 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimension
   [FiberBundle F V] [VectorBundle ℝ F V] [ContMDiffVectorBundle ∞ F V (𝓡 2)]
   [IsContMDiffRiemannianBundle (𝓡 2) ∞ F V]
 
-/-- **Q1 (RP² row; LFR52 first clause on the actual disc bundle).** An antipodally equivariant
-unit map `ν : S² → S(V)` embeds the closed unit disc bundle `D(V)` (native boundary charts)
-smoothly into `ℝP³` onto the complement of the unit ball of an oriented ball chart. -/
 theorem exists_puncturedRP3_embedding_of_antipodal_unit_map
     (hd : Module.finrank ℝ (E2 × F) = 2 + 1)
     (ν : S2 → TotalSpace F V) (hν : ContMDiff (𝓡 2) ((𝓡 2).prod 𝓘(ℝ, F)) ∞ ν)

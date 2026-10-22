@@ -1,6 +1,7 @@
 import DifferentialGeometry.Topology.ThreeManifold.TorusCut.MarkedSeams
 import DifferentialGeometry.Topology.ThreeManifold.TorusCut.TorusCylinder
-namespace GC.Topology
+
+namespace DifferentialGeometry.Topology
 noncomputable section
 open scoped ContinuousMap
 
@@ -31,15 +32,15 @@ theorem loops_are_not_fixed_sides (s : ExampleSide) :
     oneCarrier (twoLoopSides.mate s) = oneCarrier s ∧ twoLoopSides.mate s ≠ s :=
   ⟨rfl, twoLoopSides.no_fixed s⟩
 
-def swapTorus : Torus ≃ₜ Torus := Homeomorph.prodComm Circle Circle
+def swapTorus : DifferentialGeometry.Topology.Torus ≃ₜ DifferentialGeometry.Topology.Torus := Homeomorph.prodComm Circle Circle
 
-def exampleSideMap (s : ExampleSide) : C(Torus, TorusCylinder) :=
-  if s.2 then (torusAt (s.1.val : ℝ)).comp (⟨swapTorus, swapTorus.continuous⟩ : C(Torus, Torus))
+def exampleSideMap (s : ExampleSide) : C(DifferentialGeometry.Topology.Torus, TorusCylinder) :=
+  if s.2 then (torusAt (s.1.val : ℝ)).comp (⟨swapTorus, swapTorus.continuous⟩ : C(DifferentialGeometry.Topology.Torus, DifferentialGeometry.Topology.Torus))
   else torusAt (s.1.val : ℝ)
 
-def examplePairing (_ : ExampleSide) : Torus ≃ Torus := swapTorus.toEquiv
+def examplePairing (_ : ExampleSide) : DifferentialGeometry.Topology.Torus ≃ DifferentialGeometry.Topology.Torus := swapTorus.toEquiv
 
-theorem example_pairing_commutes (s : ExampleSide) (x : Torus) :
+theorem example_pairing_commutes (s : ExampleSide) (x : DifferentialGeometry.Topology.Torus) :
     exampleSideMap (twoLoopSides.mate s) (examplePairing s x) = exampleSideMap s x := by
   rcases s with ⟨i, b⟩
   cases b <;> rfl
@@ -56,11 +57,11 @@ theorem actual_seams_disjoint :
   rw [actual_seam_image, actual_seam_image]
   simpa using torus_two_sides_disjoint 0 1 zero_ne_one
 
-theorem both_side_maps_piOne_injective (s : ExampleSide) (p : Torus) :
+theorem both_side_maps_piOne_injective (s : ExampleSide) (p : DifferentialGeometry.Topology.Torus) :
     Function.Injective (FundamentalGroup.map (exampleSideMap s) p) := by
   apply DifferentialGeometry.Topology.injective_fundamentalGroup_map_of_leftInverse
     (exampleSideMap s)
-    (if s.2 then (⟨swapTorus.symm, swapTorus.symm.continuous⟩ : C(Torus, Torus)).comp ContinuousMap.fst else ContinuousMap.fst)
+    (if s.2 then (⟨swapTorus.symm, swapTorus.symm.continuous⟩ : C(DifferentialGeometry.Topology.Torus, DifferentialGeometry.Topology.Torus)).comp ContinuousMap.fst else ContinuousMap.fst)
   intro x
   rcases s with ⟨i, b⟩
   cases b <;> rfl
@@ -73,4 +74,4 @@ theorem tagged_torus_maps_transport (x : Σ _ : Fin 2, Fin 1) :
   reindex_payload (J := fun _ : Fin 2 => Fin 1) (J' := fun _ : Fin 2 => Fin 1) _ _ (fun z => torusAt (z.1.val : ℝ)) x
 
 end
-end GC.Topology
+end DifferentialGeometry.Topology

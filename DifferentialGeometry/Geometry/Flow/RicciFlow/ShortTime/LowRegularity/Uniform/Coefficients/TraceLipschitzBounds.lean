@@ -13,7 +13,7 @@ noncomputable section
 open Bundle Manifold MeasureTheory Set DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
-namespace DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq)
 open DifferentialGeometry.CheegerGromovCompactness
@@ -289,7 +289,6 @@ private theorem dtJet (g : SmoothRiemannianMetric I M) (p : ℕ) :
     simp only [Finset.sum_range_succ, Finset.sum_range_zero, zero_add]
   rw [hexp, hsucc 0, hsucc 1]
   simpa using h0
-
 
 theorem trace24_h2_lip_uniform
     (hDim : Module.finrank ℝ E = 3)
@@ -1109,6 +1108,6 @@ theorem curv_pair_h2_uniform
   simpa only [sub_self, zeroHs (I := I) (M := M) g, norm_zero,
     mul_zero, zero_add] using hraw
 
-end DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 end

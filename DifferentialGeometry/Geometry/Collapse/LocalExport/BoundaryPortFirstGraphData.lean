@@ -32,17 +32,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeight
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryWholeSupportCount
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryReplacementStrictBCF2K
 
-/-!
-# Boundary port (lane B-PORT-A): ActualFirstGraphData (circle-stage closure)
-
-GENERATED from `DifferentialGeometry/Geometry/Fibration/ActualFirstGraphData.lean` by
-`build-logs/scratch/B-PORT-A/gen_circle.py` (engine `portlib2.py`); do
-not edit by hand, re-run the script. Closed family → boundary family (`LocalPacketsOnB` /
-`LocalPacketsOnBF`, complete σ-compact carrier, regional `…On` families, ACTIVE edge `edgeB`); every
-ported declaration `x` ↦ `x_BAUGP` (namespaced `T.m` ↦ `TOn.m_BAUGP`). Substitution table and
-failure points: `build-logs/resume/state-B-PORT-A.md`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -52,7 +41,7 @@ open scoped ContDiff Manifold Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-open DifferentialGeometry.Analysis DifferentialGeometry.Analysis.Calculus GC.MetricGeometry
+open DifferentialGeometry.Analysis DifferentialGeometry.Analysis.Calculus DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
@@ -79,8 +68,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   [∀ a, MetricSpace (C a)] {o : ∀ a, C a} {δ εr e T V : ℝ}
   {Lmax τ γ vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
 
-/-- The listed tags of `D_i` other than edges: the own circle tag, and every circle / slim / zero
-tag whose closed support meets `D_i = B(i, 10ρ(i))`. -/
 def tcpListedPred_BAUGP (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
     Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (i : X) : CGPTag_BAUGP L Z →
@@ -93,7 +80,6 @@ def tcpListedPred_BAUGP (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K �
   | .inr (.inr (.inr (.inr _))) => False
 
 open Classical in
-/-- **`S`**: the listed non-edge tags of `D_i` (see `tcpListedPred_BAUGP`). -/
 def tcpListedTags_BAUGP (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
     Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (i : X) : Finset
@@ -101,7 +87,6 @@ def tcpListedTags_BAUGP (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K �
   Finset.univ.filter (tcpListedPred_BAUGP L Z i)
 
 open Classical in
-/-- **`S_e`**: the edge charts whose closed support meets `D_i`. -/
 def tcpListedEdges_BAUGP (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
     Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (i : X) : Finset L.edgeB.finite_centres.toFinset :=
@@ -126,9 +111,6 @@ theorem mem_tcpListedEdges_KA7_BAUGP
   simp [tcpListedEdges_BAUGP]
 
 open Classical in
-/-- **The count of the listed tags** (`N = fc07ActiveBound`): from TCP01's count of the circle,
-slim, edge and zero supports meeting `D_i`, `#S + #S_e ≤ N + 1` (the `+1` is the own tag) and
-`#S_e ≤ N`. -/
 theorem tcpListed_card_KA7_BAUGP
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
@@ -230,28 +212,24 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
   {vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
 
-/-- The model metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricN_TCP05D_KA7_BAUGP
     (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPackets`, as a named local instance. -/
 local instance instChartedN_TCP05D_KA7_BAUGP
     (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricC_TCP05D_KA7_BAUGP
     (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- The circle rows `A_j` of the model from a coisometry family. -/
 def tcpAcOf_BAUGP (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ
     δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     {N C : X → Type} [∀ a, MetricSpace (N a)] [∀ a, ChartedSpace E3 (N a)]
@@ -261,7 +239,6 @@ def tcpAcOf_BAUGP (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ 
   | .inl j => Acf j.1
   | .inr _ => 0
 
-/-- The circle offsets `c_j = s_j u_j(p_i)` of the model. -/
 def tcpCcOf_BAUGP
     (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
@@ -269,7 +246,6 @@ def tcpCcOf_BAUGP
   | .inl j => (ρ j.1 / ρ i) • circleRaw_KA3_BAUGP P j.1 i
   | .inr _ => 0
 
-/-- The scalar rows of the model: slim `e₀∘A_j`, edge `s_j⁻¹ e₀∘A_j`, zero `e₀∘A₀`. -/
 def tcpA1Of_BAUGP (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ
     δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     {N C : X → Type} [∀ a, MetricSpace (N a)] [∀ a, ChartedSpace E3 (N a)]
@@ -282,7 +258,6 @@ def tcpA1Of_BAUGP (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ 
   | .inr (.inr (.inr (.inl k))) => (EuclideanSpace.proj (0 : Fin 1)).comp (Azf k.1)
   | .inr (.inr (.inr (.inr _))) => 0
 
-/-- The scalar offsets of the model: slim `s_j u_j(p_i)`, edge `u_j(p_i)`, zero `s₀η₀(p_i)`. -/
 def tcpC1Of_BAUGP (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ
     δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     {N C : X → Type} [∀ a, MetricSpace (N a)] [∀ a, ChartedSpace E3 (N a)]
@@ -308,11 +283,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
   {vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
 
-/-- **The height input of the edge network from TCP04** at a circle centre `i`: from TCP04's
-conclusion at `i` (no edge support / low branch / high branch) there are `τ`, a row `Bτ` of norm
-`≤ 1` and an offset `cτ` with, on `D_i`: the listed edge cutoffs are `f(η_k/Δ) g(τ/Δ)`; `τ = t` or
-(`τ = 0` and the `E'` marker vanishes); `τ` is smooth with `|τ − (Bτη_i + cτ)| ≤ θ/2` and
-`|dτ − Bτ dη_i| ≤ (θ/20)|·|`. -/
 theorem tcp05_height_data_KA7_BAUGP
     (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
@@ -354,7 +324,6 @@ theorem tcp05_height_data_KA7_BAUGP
           θ / 20 * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w) := by
   have hΔ0 : 0 < Δ := by linarith only [hΔ]
   have hg0 : edgeHeightProfile 0 = 1 := descendingIntervalProfile_one (by norm_num) (by norm_num)
-  -- the constant input `τ = 0` (no edge support or the low branch)
   have hconst : ∀ x ∈ ball i (10 * ρ i), ContMDiffAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ (fun _ : X => (0 : ℝ)) x ∧
       |(fun _ : X => (0 : ℝ)) x - ((0 : ℝ² →L[ℝ] ℝ) (cgpCircleCoord_BAUGP P i hi x) +
         0)| ≤ θ / 2 ∧
@@ -432,6 +401,5 @@ theorem tcp05_height_data_KA7_BAUGP
         mul_zero]
 
 end Height
-
 
 end DifferentialGeometry.Geometry.Collapse

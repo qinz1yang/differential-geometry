@@ -3,33 +3,22 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.StepWrap_O74
 
 set_option autoImplicit false
 
-/-! # CH12-O74 G2b: `hEndSfam_v3_O74` = `hEndSfam_v3_O66` with `hEnd_O74` (bounded window binder)
-
-Generated from `HoldAssembly_O66.lean` by `scratch/o74/gen_v3.py`.  Edits: name; the binder
-`hthickWF : ∀ H, <thickW_shape_O40 body>` becomes
-`hthickW'F : ∀ H S, PointedRiemannianConvergenceMaps S.pointedSeq (modelPointed_S13 H) id →
-  IsWThickSequence_S13 S wstar → <thickWB_shape_O74 body>` (`[FROZEN] CH12-O74`; the convergence
-maps and `hW` are supplied by the v3 lambda); proof `hEnd_O54 … (hthickWF H)` ↦
-`hEnd_O74 … (hthickW'F H S Φ hW)`.  The conclusion is `[FROZEN v3] CH12-O66 hEndSfam`, verbatim;
-`hEndSfam_v4_of_v3_O66` turns it into v4 (see `scratch/AxO74G2b.lean`). -/
-
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology Set
-open Manifold GC.LongTime DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.RicciFlow.Surgery.Topology Set
+open Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.CheegerGromovCompactness
 open TopologicalSpace Filter
 open scoped Manifold ContDiff ENNReal Topology
 
 universe u
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-/-- `[FROZEN v3] CH12-O66 hEndSfam` from `hEnd_O74` (window binder family `hthickW'F`). -/
 theorem hEndSfam_v3_O74 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (wstar a : ℝ)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (wstar a : ℝ)
     (hHG03 : ∀ H : FiniteVolumeHyperbolicModel.{u}, Nonempty (HyperbolicTruncation H))
     (hHG06 : ∀ (H : FiniteVolumeHyperbolicModel.{u}) (o : H.Carrier) (η : ℝ), 0 < η →
       ∃ ξ : ℝ, 0 < ξ ∧ ∃ n : ℕ, ξ = 1 / ((n : ℝ) + 1) ∧ η⁻¹ < ξ⁻¹ ∧
@@ -212,4 +201,4 @@ theorem hEndSfam_v3_O74 {P : OrientedThreeStage.{u}} {g : P.Metric}
     (hanchor_O60 F H wstar old Hold sold mold hHG03 hHG06 hMIN
       (hold_O66 F H old Hold sold mold hHG06 hPRrev hgo) (hNewLimF old Hold sold mold H))
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

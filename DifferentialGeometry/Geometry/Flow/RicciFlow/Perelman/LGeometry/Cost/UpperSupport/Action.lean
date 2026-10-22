@@ -11,7 +11,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle Set
 open scoped ContDiff Manifold Topology
@@ -944,9 +944,9 @@ theorem exists_contMDiffOn_lRegularizedAction_endpointBranch
   intro y _hy
   rfl
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle Set
 open scoped ContDiff Manifold Topology
@@ -1162,4 +1162,4 @@ theorem exists_contMDiffOn_lCost_upper_support
   rw [hF0y]
   simpa only [hloc, A, beta, hb2] using hle
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

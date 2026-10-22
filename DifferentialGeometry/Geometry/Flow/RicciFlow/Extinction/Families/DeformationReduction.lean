@@ -2,15 +2,13 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.UniformR
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Projection
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.LoopFamilyContinuity
 
-
-
 noncomputable section
 
 open Bundle Manifold Set MeasureTheory
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+namespace DifferentialGeometry.RicciFlow.Extinction.Families
 
 open Surgery.Topology Width CurveShortening
 
@@ -30,4 +28,4 @@ def rampUniformBoundsData (B : RicciBackground (I := I) (M := Q) D a b) : Prop :
   RampLengthEvolution (I := I) (Q := Q) (D := D) (a := a) (b := b) B ∧
     rampAreaData (I := I) (Q := Q) (D := D) (a := a) (b := b) B
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+end DifferentialGeometry.RicciFlow.Extinction.Families

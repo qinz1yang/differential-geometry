@@ -1,31 +1,15 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusBigonPush
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusBigonDescent
 
-/-!
-# The controlled-support bigon push on the torus
-
-Let `f : Circle → Torus` be a closed curve with a lift `γ` (`f (cexp t) = torusCover (γ t)`), and
-let `γ '' [t₁, t₂]` together with a segment of the line `ℓ = c` (`ℓ` the second coordinate, or
-the first one for vertical cuts) bound a bigon in the plane. Given an open neighbourhood `N` of
-the closed bigon that projects injectively to the torus, lies in the strip `|ℓ - c| < 1`, and
-meets the lifted curve only along `γ '' (t₁ - ε, t₂ + ε)` (the bigon is empty), there is a torus
-diffeomorphism `Q` isotopic to the identity with support in a compact subset of the projection
-of `N`, such that the level set `{z | ℓ (Q (f z)) = c}` is exactly the old level set with the two
-corners `cexp t₁ ≠ cexp t₂` removed, and `Q` is the identity near every remaining crossing.
-
-`Q` descends the planar push of `TorusBigonPush` (conjugated by the coordinate swap for vertical
-cuts) through `exists_torus_push`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 open AnnulusStraightening
 
@@ -303,4 +287,4 @@ theorem exists_torus_bigon_push_vertical {f : Circle → Torus} {γ : ℝ → �
     (fun y => by rw [torusCover_eq]) ht h₁ h₂ hin hout hinj hε hNc hsep hemp hH hH' h0 hKc hKN
     hHK hpush
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

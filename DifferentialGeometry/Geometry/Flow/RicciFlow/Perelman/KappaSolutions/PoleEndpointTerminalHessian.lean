@@ -4,7 +4,6 @@ import DifferentialGeometry.Geometry.Connection.ChartBridge.Curvature.Differenti
 import Mathlib.Analysis.Calculus.UniformLimitsDeriv
 import Mathlib.Analysis.SpecificLimits.Basic
 
-
 noncomputable section
 
 namespace DifferentialGeometry.CheegerGromovCompactness
@@ -42,7 +41,6 @@ private theorem bilinear_basis_reconstruction
   intro j
   exact (bilinear_basis_reconstruction_eval B
     (fun p q => L (B p) (B q)) i j).symm
-
 
 end Bilinear
 

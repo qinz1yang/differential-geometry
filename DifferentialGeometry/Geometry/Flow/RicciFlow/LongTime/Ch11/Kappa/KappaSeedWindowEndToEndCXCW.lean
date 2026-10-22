@@ -1,13 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.SmallVol.Pre841E2ESeedWindowCXCW
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Kappa.KappaBlockDataBridgeC11ND
 
-/-!
-# block/native bridge 保持下的 seed-window consumer（CX-SEEDWIN）
-
-C11ND 端到端变体：保留 `nr (3^k) = rad (k+1)`，消费显式 `hseedWin`。
-不通过 lookahead 或 global doubling；不生产 activation-window avoidance。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -16,18 +9,17 @@ open Set Filter DifferentialGeometry MeasureTheory
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open GC.GeneralFlow
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery
 open scoped Manifold ContDiff ENNReal NNReal Topology
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- 同一 tower/native 半径的 seed-window 路径，保留可核的三进 block bridge。 -/
 theorem exists_pre841Data_of_retention_seedWindow_bridge_CXCW (P : OrientedThreeStage.{u})
     (g : P.Metric) :
-    ∃ (F : GC.Interface.RawSurgery P g)
+    ∃ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
       (N : Pre841NativeData_C11K (fun n => (F.tower.history n).toHistory)) (rad : ℕ → ℝ),
       (∀ k : ℕ, N.params.neckRadius ((3 : ℝ) ^ k) = rad (k + 1)) ∧
       (∀ {A : ℝ}, 0 < A → CollarWindowSupply_C11E.{u} N.params →
@@ -86,4 +78,4 @@ theorem exists_pre841Data_of_retention_seedWindow_bridge_CXCW (P : OrientedThree
     hst y R hR hradii hwin hdist
     hseedWin
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

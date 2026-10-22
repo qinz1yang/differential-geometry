@@ -6,7 +6,7 @@ set_option autoImplicit false
 open Set Metric Real Filter
 open scoped Topology
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 
@@ -59,4 +59,4 @@ theorem polynomial_covering_of_growing_local_geometry
   exact eventual_polynomial_nets_of_growing_local_geometry p hn hcurves hκ hκzero hρ
     hdim hlocal hR hε hεone
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

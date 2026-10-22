@@ -10,7 +10,7 @@ open DifferentialGeometry.Topology (BallChart)
 open DifferentialGeometry.Topology.Manifold
   (exists_isotopy_eqOn_closedBall_of_partialDiffeomorphs_of_subset)
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -161,5 +161,4 @@ theorem OrientedBallEmbedding.transition_fderiv_det_pos_self {U : Type u} [Topol
       b.closedBall_subset_source (Metric.mem_closedBall_self (by norm_num))
     simpa using PartialEquiv.map_source b.chart.toPartialEquiv h0)
 
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

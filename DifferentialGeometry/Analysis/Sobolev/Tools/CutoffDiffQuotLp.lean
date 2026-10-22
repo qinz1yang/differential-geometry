@@ -57,7 +57,6 @@ theorem cutoffDiffQuotLp_coeFn {Ω : Set E} (hΩ : MeasurableSet Ω)
   rw [indicator_of_mem hxΩ, indicator_of_mem hsΩ, diffQuot_apply_of_ne k hh]
   ring
 
-
 theorem integral_sq_cutoffDiffQuotLp {Ω : Set E} (hΩ : MeasurableSet Ω)
     {η : E → ℝ} (hη : MemLp η ∞ volume) (k : Fin d) (h : ℝ)
     (hroom : cthickening |h| (tsupport η) ⊆ Ω) (u : Lp ℝ 2 (volume.restrict Ω)) :
@@ -81,7 +80,6 @@ theorem integrable_integral_sq_cutoff_diffQuot_comp
   filter_upwards [] with t
   change ‖cutoffDiffQuotLp hΩ hη k h (A (u t))‖ ^ 2 = _
   exact (integral_sq_cutoffDiffQuotLp hΩ hη k h hroom (A (u t))).symm
-
 
 theorem cutoff_diffQuot_congr_ae_local {Ω : Set E} (hΩ : MeasurableSet Ω)
     (k : Fin d) (h : ℝ) (η : E → ℝ)

@@ -1,13 +1,6 @@
 import DifferentialGeometry.Geometry.Comparison.Volume.BishopGromovSectionalThree
 import DifferentialGeometry.Geometry.Metric.RicciSoliton.Models
 
-/-!
-# Euclidean three-space consumers of the sectional Bishop–Gromov bindings
-
-The flat metric supplies its curvature and metric-norm compatibility directly.
-Both zero and negative comparison parameters are tested on actual positive-radius balls.
--/
-
 set_option autoImplicit false
 
 noncomputable section

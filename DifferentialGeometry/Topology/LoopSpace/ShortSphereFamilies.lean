@@ -2,13 +2,6 @@ import DifferentialGeometry.Topology.LoopSpace.ShortFamilies
 import DifferentialGeometry.Topology.LoopSpace.RegularFamily
 import DifferentialGeometry.Topology.Homotopy.SphereVanishing
 
-
-
-
-
-
-
-
 noncomputable section
 
 open Set Function ContinuousMap Manifold DifferentialGeometry
@@ -21,9 +14,6 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
   [CompactSpace M] [T3Space M] [PreconnectedSpace M] [Nonempty M]
-
-
-
 
 theorem exists_short_sphere_family_null_radius (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (e : M → F) (he : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, F) ∞ e)

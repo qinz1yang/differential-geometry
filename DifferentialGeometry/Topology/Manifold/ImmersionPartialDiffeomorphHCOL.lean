@@ -1,19 +1,6 @@
 import Mathlib.Geometry.Manifold.Immersion
 import Mathlib.Geometry.Manifold.LocalDiffeomorph
 
-/-!
-# An injective, open-at-every-point immersion on an open set is a partial diffeomorphism
-(lane S-COLLAR, G1, suffix `_HCOL`)
-
-`exists_partialDiffeomorph_of_open_injOn_immersion_HCOL`: let `f : M → N` be an immersion at every
-point of an open set `S`, injective on `S`, and open at every point of `S`
-(`𝓝 (f y) ≤ map f (𝓝 y)`).  Then `f` is a `C^∞` partial diffeomorphism with source `S` and target
-`f '' S`.  There is NO boundary hypothesis: the inverse is smooth because it is continuous and its
-composite with the immersion `f` is the identity (`ContMDiffAt.iff_comp_isImmersionAt`).  Together
-with `IsImmersionAt.nhds_le_map_of_halfSpace_HCOL` this is the inverse function theorem for models
-with boundary.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -32,7 +19,6 @@ variable {E : Type*} {E'' : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M N : Type*} [TopologicalSpace M] [ChartedSpace H M] [TopologicalSpace N] [ChartedSpace G N]
   {f : M → N}
 
-/-- **Partial diffeomorphism from an injective open immersion on an open set.** -/
 theorem exists_partialDiffeomorph_of_open_injOn_immersion_HCOL [Nonempty M] {S : Set M}
     (hS : IsOpen S) (hf : ∀ y ∈ S, IsImmersionAt I J ∞ f y)
     (hopen : ∀ y ∈ S, 𝓝 (f y) ≤ Filter.map f (𝓝 y)) (hinj : InjOn f S) :

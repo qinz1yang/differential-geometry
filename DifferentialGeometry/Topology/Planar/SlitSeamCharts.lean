@@ -9,13 +9,6 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.NormNum
 
-/-!
-The three explicit affine charts for a slit and its two branches. Their global
-smooth inverses, actual derivative determinants, and strict radial margins are
-paired with the accepted closed-cell slit-map identities. The common seam is
-handled after composition with the supplied paired-value map.
--/
-
 noncomputable section
 
 open Set
@@ -23,27 +16,21 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Topology.Planar.SlitSeamCharts
 
-/-- The affine chart transverse to the model slit. -/
 def T (lam η : ℝ) (w : ℂ) : ℂ :=
   Complex.I * (lam / 4 : ℝ) - Complex.I * (η : ℂ) * w
 
-/-- The affine chart on the positive branch. -/
 def Bplus (lam η : ℝ) (w : ℂ) : ℂ :=
   Complex.mk (lam / 4 + η * w.re + (3 * η / 2) * w.im) (η * w.im)
 
-/-- The affine chart on the negative branch. -/
 def Bminus (lam η : ℝ) (w : ℂ) : ℂ :=
   Complex.mk (-lam / 4 - η * w.re - (3 * η / 2) * w.im) (η * w.im)
 
-/-- The literal inverse of the transverse affine chart. -/
 def TInv (lam η : ℝ) (z : ℂ) : ℂ :=
   (Complex.I * (lam / 4 : ℝ) - z) / (Complex.I * (η : ℂ))
 
-/-- The literal inverse of the positive affine chart. -/
 def BplusInv (lam η : ℝ) (z : ℂ) : ℂ :=
   Complex.mk ((z.re - lam / 4 - (3 / 2 : ℝ) * z.im) / η) (z.im / η)
 
-/-- The literal inverse of the negative affine chart. -/
 def BminusInv (lam η : ℝ) (z : ℂ) : ℂ :=
   Complex.mk ((-z.re - lam / 4 - (3 / 2 : ℝ) * z.im) / η) (z.im / η)
 
@@ -105,7 +92,6 @@ private theorem Bminus_inverse (lam η : ℝ) (hη : η ≠ 0) :
     dsimp only [Bminus, BminusInv] <;>
     field_simp [hη] <;> ring
 
-/-- The global transverse affine chart with its literal inverse. -/
 def TChart (lam η : ℝ) (hη : η ≠ 0) :
     PartialDiffeomorph 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ℂ ℂ ∞ where
   toFun := T lam η
@@ -121,7 +107,6 @@ def TChart (lam η : ℝ) (hη : η ≠ 0) :
   contMDiffOn_toFun := (contDiff_T lam η).contDiffOn.contMDiffOn
   contMDiffOn_invFun := (contDiff_TInv lam η).contDiffOn.contMDiffOn
 
-/-- The global positive-branch affine chart with its literal inverse. -/
 def BplusChart (lam η : ℝ) (hη : η ≠ 0) :
     PartialDiffeomorph 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ℂ ℂ ∞ where
   toFun := Bplus lam η
@@ -137,7 +122,6 @@ def BplusChart (lam η : ℝ) (hη : η ≠ 0) :
   contMDiffOn_toFun := (contDiff_Bplus lam η).contDiffOn.contMDiffOn
   contMDiffOn_invFun := (contDiff_BplusInv lam η).contDiffOn.contMDiffOn
 
-/-- The global negative-branch affine chart with its literal inverse. -/
 def BminusChart (lam η : ℝ) (hη : η ≠ 0) :
     PartialDiffeomorph 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ℂ ℂ ∞ where
   toFun := Bminus lam η
@@ -239,7 +223,6 @@ private theorem slit_scaled_coordinates_le
     exact (mul_le_mul_of_nonneg_left ((Complex.abs_im_le_norm w).trans hn) hη.le).trans_eq
       (mul_one η)
 
-/-- The transverse chart stays uniformly away from zero and within half the model radius. -/
 theorem T_norm_bounds {lam η : ℝ} (hlam : 0 < lam) (hη : 0 < η) (hηlam : η < lam / 16)
     {w : ℂ} (hw : w ∈ Metric.closedBall (0 : ℂ) 1) :
     lam / 16 < ‖T lam η w‖ ∧ ‖T lam η w‖ < lam / 2 := by
@@ -265,7 +248,6 @@ theorem T_norm_bounds {lam η : ℝ} (hlam : 0 < lam) (hη : 0 < η) (hηlam : �
       _ ≤ η + (lam / 4 + η) := add_le_add hi ha
       _ < lam / 2 := by linarith
 
-/-- The positive affine branch lies in a fixed punctured subball. -/
 theorem Bplus_norm_bounds {lam η : ℝ} (hlam : 0 < lam) (hη : 0 < η) (hηlam : η < lam / 16)
     {w : ℂ} (hw : w ∈ Metric.closedBall (0 : ℂ) 1) :
     lam / 16 < ‖Bplus lam η w‖ ∧ ‖Bplus lam η w‖ < lam / 2 := by
@@ -297,7 +279,6 @@ theorem Bplus_norm_bounds {lam η : ℝ} (hlam : 0 < lam) (hη : 0 < η) (hηlam
       _ ≤ (lam / 4 + 5 * η / 2) + η := add_le_add ha hi
       _ < lam / 2 := by linarith
 
-/-- The negative affine branch has the same quantitative image bounds. -/
 theorem Bminus_norm_bounds {lam η : ℝ} (hlam : 0 < lam) (hη : 0 < η) (hηlam : η < lam / 16)
     {w : ℂ} (hw : w ∈ Metric.closedBall (0 : ℂ) 1) :
     lam / 16 < ‖Bminus lam η w‖ ∧ ‖Bminus lam η w‖ < lam / 2 := by
@@ -331,7 +312,6 @@ private theorem normalized_T_cell_inequalities {lam η : ℝ} (hlam : 0 < lam)
     _ ≤ (lam + η * w.im) / lam := (div_le_div_iff_of_pos_right hlam).mpr hlast
     _ = 1 + η * w.im / lam := by rw [add_div, div_self hlam.ne']
 
-/-- The transverse affine chart lies in the actual positive closed slit cell. -/
 theorem T_mem_sourceClosedCell {lam η : ℝ} (hlam : 0 < lam) (hη : 0 < η)
     (hsmall : η < lam / 16) {w : ℂ} (hw : w ∈ Metric.closedBall (0 : ℂ) 1)
     (him : 0 ≤ w.im) :
@@ -340,7 +320,6 @@ theorem T_mem_sourceClosedCell {lam η : ℝ} (hlam : 0 < lam) (hη : 0 < η)
     SlitRegluing.baseClosedCell, T, Complex.mul_re, Complex.mul_im]
     using normalized_T_cell_inequalities hlam hη hsmall hw him
 
-/-- Reflection of the parameter lies in the actual negative closed slit cell. -/
 theorem T_conj_mem_sourceClosedCell {lam η : ℝ} (hlam : 0 < lam) (hη : 0 < η)
     (hsmall : η < lam / 16) {w : ℂ} (hw : w ∈ Metric.closedBall (0 : ℂ) 1)
     (him : 0 ≤ w.im) :
@@ -355,7 +334,6 @@ theorem T_conj_mem_sourceClosedCell {lam η : ℝ} (hlam : 0 < lam) (hη : 0 < �
       using hreflected
   exact ⟨by linarith, hfirst, by linarith⟩
 
-/-- The literal positive affine branch after the transverse affine chart. -/
 theorem scaledBranch_T {lam η : ℝ} (hlam : lam ≠ 0) (w : ℂ) :
     SlitRegluing.scaledBranch lam (false, false) 1 (T lam η w) = Bplus lam η w := by
   apply Complex.ext <;>
@@ -364,7 +342,6 @@ theorem scaledBranch_T {lam η : ℝ} (hlam : lam ≠ 0) (w : ℂ) :
   all_goals field_simp [hlam]
   all_goals ring
 
-/-- The literal negative affine branch after reflection of the parameter. -/
 theorem scaledBranch_T_conj {lam η : ℝ} (hlam : lam ≠ 0) (w : ℂ) :
     SlitRegluing.scaledBranch lam (true, false) 1 (T lam η (star w)) = Bminus lam η w := by
   apply Complex.ext <;>
@@ -373,7 +350,6 @@ theorem scaledBranch_T_conj {lam η : ℝ} (hlam : lam ≠ 0) (w : ℂ) :
   all_goals field_simp [hlam]
   all_goals ring
 
-/-- The positive seam identity after composing with the supplied paired-value map. -/
 theorem comp_scaledSlitMap_T {Y : Type*} {f : ℂ → Y} {lam η : ℝ}
     (hlam : 0 < lam) (hη : 0 < η) (hsmall : η < lam / 16)
     (hpair : ∀ t ∈ Set.Icc (0 : ℝ) (lam / 2), f (t : ℂ) = f (-t : ℂ))
@@ -382,7 +358,6 @@ theorem comp_scaledSlitMap_T {Y : Type*} {f : ℂ → Y} {lam η : ℝ}
   rw [SlitRegluing.comp_scaledSlitMap_eq_scaledBranch hlam hpair (false, false) 1
     (T_mem_sourceClosedCell hlam hη hsmall hw him), scaledBranch_T hlam.ne']
 
-/-- The negative seam identity, including the common slit, after composition. -/
 theorem comp_scaledSlitMap_T_conj {Y : Type*} {f : ℂ → Y} {lam η : ℝ}
     (hlam : 0 < lam) (hη : 0 < η) (hsmall : η < lam / 16)
     (hpair : ∀ t ∈ Set.Icc (0 : ℝ) (lam / 2), f (t : ℂ) = f (-t : ℂ))

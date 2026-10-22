@@ -44,7 +44,6 @@ def attachmentSeam (f : C(B, X)) (c : C(B × Icc (0 : ℝ) ε, X))
   rw [hp, hn, hzero]
   exact mappingCylinder_seam f q.1
 
-
 theorem attachmentSeam_nonneg (f : C(B, X)) (c : C(B × Icc (0 : ℝ) ε, X))
     (a : Icc (0 : ℝ) ε)
     (hzero : ∀ p, c (p, ⟨0, ⟨le_rfl, a.property.1.trans a.property.2⟩⟩) = f p)

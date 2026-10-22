@@ -1,25 +1,19 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.PlugMarkedFactorRestoration
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.PlugMarkedFactorRestoration
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.PlugCoreCollarTransport
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.MarkedCollarGermOrientation
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.RestoredPlugOrientedCharts
-
-/-!
-The canonical physical restoration supplies both reversals and the same oriented puncture.
-No comparison homeomorphism or sphere compatibility is an input to this construction.
--/
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold GC.Seifert
-open GC.Endpoint.CompactCarrier GC.GraphManifold.RelativeSphereCapping
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry.Topology.ThreeManifold.CompactCarrier DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RelativeSphereCapping
 open scoped Manifold ContDiff Topology
 
 universe u
-namespace GC.Seifert.ElementaryPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
 open SplitTube
 
 variable {W : CompactCarrier.{u}} (E : ElementaryPresentation W)
@@ -50,7 +44,6 @@ variable (M : ConnectedClosedOrientedManifold.{u} 3)
     H.toContinuousLinearMap = mfderiv K.model (𝓡 3) ι x ∧
     Orientation.map (Fin 3) H.toLinearEquiv (K.orientation.orientation x) =
       M.orientation.orientation (ι x))
-
 
 local notation "Sₜ" => E.plugComponentCapCarrier h hlin d hs hI heq hc hn hρ hρ1 havρ
   (fibrePlugCutSideEquiv.symm t)
@@ -163,4 +156,4 @@ theorem exists_canonicalRestoredPlugPuncture :
   change (e0 _).val = c0.chart z.down.val at hh
   exact hh.trans (congrFun hchart z.down.val)
 
-end GC.Seifert.ElementaryPresentation
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation

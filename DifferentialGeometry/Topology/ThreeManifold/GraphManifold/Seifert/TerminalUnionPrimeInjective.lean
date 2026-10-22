@@ -1,27 +1,14 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.UnionGeometry
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.VertexGroupInjectiveClosed
 
-/-!
-# Seam and piece injectivity for unions of good blocks
-
-Chapter 5 plan P4, tier T1. For a union of good blocks `B : BlockedPresentation (NoCuts.carrier Q)`
-of a closed `Q` the ports of the pieces of `B.base` are the free ports of the blocks, hence
-π₁-injective (`pieceBoundaryTori_incompressible_of_isGood`, X12). So every seam torus of `B.base`
-is π₁-injective into `Q` at every basepoint (`injective_seamTorus_of_isGood`, through K09c) and so
-is every piece, closed or open (`injective_piece_of_isGood`, `injective_pieceInterior_of_isGood`,
-through K19 and X7). With at least one seam every block has a free port
-(`ports_ne_zero_of_pairing_pos`, the contrapositive of `unique_block_of_ports_eq_zero`), and the
-free ports of a good block are π₁-injective into the block (`injective_freePort_of_isGood`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace BlockedPresentation
 
@@ -61,4 +48,4 @@ theorem injective_freePort_of_isGood {W : CompactCarrier.{u}} (B : BlockedPresen
 
 end BlockedPresentation
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

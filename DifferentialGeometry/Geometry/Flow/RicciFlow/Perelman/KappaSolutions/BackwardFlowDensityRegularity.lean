@@ -6,11 +6,11 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Back
 
 noncomputable section
 open Set Filter MeasureTheory
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open DifferentialGeometry.CheegerGromovCompactness CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Tensor.Coordinates DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Entropy
+open DifferentialGeometry.RicciFlow.Entropy
 open scoped _root_.Manifold ContDiff _root_.Topology NNReal
 universe u uH
 variable {n : ℕ} {H : Type uH} [TopologicalSpace H]
@@ -193,4 +193,4 @@ theorem backward_flow_reducedLength_limit_hamilton_jacobi_eq_in_chart
     (htest.2 (by simpa only [f, sub_self] using
       (isLocalMin_const : IsLocalMin (fun _ : ℝ × EuclideanSpace ℝ (Fin n) => (0 : ℝ)) z)))
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

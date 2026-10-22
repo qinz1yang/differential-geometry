@@ -62,8 +62,6 @@ private theorem immersion_neighborhood_of_smoothDiskExtension
   rw [heq] at hinj
   exact hinj
 
-/-- An immersed smooth disk extension induces an actual pullback metric on an
-open neighborhood of the same closed disk. -/
 theorem SmoothDiskExtension.exists_pullback_metric_neighborhood
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {u : C(closedDisk, M)} {U : ℂ → M}

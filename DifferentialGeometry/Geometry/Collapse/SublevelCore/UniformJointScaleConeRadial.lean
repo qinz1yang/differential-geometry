@@ -3,27 +3,6 @@ import DifferentialGeometry.Geometry.Collapse.SublevelCore.UniformJointScale
 import DifferentialGeometry.Geometry.Metric.Scaling.RescaleComposition
 import DifferentialGeometry.Geometry.Collapse.CurvatureScaleBalls
 
-/-!
-# LC58 binding, items (1)–(2): a uniformly bounded scale for the cone map and the radial function
-
-Master207A, A:23194 (LC58), for LC57's first two conclusions. The manifolds `M^α` carry prescribed
-scales `ρ_α(p) > 0`; LC58's hypothesis "every normalized pointed sequence
-`(M^{α_i}, ρ_{α_i}(p_i)^{-2} g^{α_i}, p_i)` has a subsequence carrying ONE LC56 package" enters
-UNBUNDLED with the items LC57 (1)–(2) consume: the models are indexed by `ι`, each with its supplied
-LC21 cone package (radial cone data and Kleiner–Lott maps at every large scale), and along every
-sequence `α_i → ∞`, `p_i ∈ M^{α_i}` some subsequence has a model `b`, pointed Gromov–Hausdorff
-convergence of the normalized sources to `(N_b, n_b)` (LC56 (1)), and numbers `H_j → ∞` with the
-normalized curvature bounds `sec ≥ -H_j⁻²` on the normalized ball of radius `H_j` (LC56 (4)).
-
-The conclusion is LC58's for these witnesses: fixed `δ, ε, e, T`, there are `V ≥ T` and `α₀` such
-that for every `α > α₀` and every `p ∈ M^α` some `s ∈ [T, V]` gives, at the metric scale
-`(s ρ_α(p))⁻² g^α`, a Kleiner–Lott `δ`-map to the cone of one model, and an LC30 function with all
-its clauses together with LC31's cutoff (the SAME scale for both). The proof is the LC58 kernel
-`exists_uniform_scale_interval_of_eventual_witnesses` fed by LC57 (1)–(2),
-`exists_scale_eventually_normalized_cone_radial_witnesses` (LC57 (1)–(2) for normalized sources,
-stated at the scale `(R r_i)⁻² g_i` directly), on the normalized subsequence.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -33,7 +12,7 @@ open scoped Topology ContDiff Manifold
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Analysis.Calculus
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -45,12 +24,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 variable [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
 
-/-- **LC57 (1)–(2) for normalized sources.** The sources are normalized by scales `r_i > 0`:
-LC56's items (1) and (4) hold for `(M_i, r_i⁻² g_i, p_i)` (pointed convergence of the metric
-rescalings `r_i⁻¹ d_i`, curvature `sec ≥ -H_i⁻²` of `r_i⁻² g_i` on the normalized `H_i`-ball). Then
-there is `R₀ > 0` such that for every `R ≥ R₀` one tail has, at the metric scale `(R r_i)⁻² g_i`
-(stated directly, not as a nested rescaling), a Kleiner–Lott `δ`-map to `(C, o)`, an LC30 function
-with all its clauses, and LC31's cutoff with its bounds. -/
 theorem exists_scale_eventually_normalized_cone_radial_witnesses
     {M : ℕ → Type*} [mM : ∀ i, MetricSpace (M i)] [∀ i, ChartedSpace H (M i)]
     [∀ i, IsManifold I ∞ (M i)] [∀ i, SigmaCompactSpace (M i)] [∀ i, CompleteSpace (M i)]
@@ -134,7 +107,6 @@ theorem exists_scale_eventually_normalized_cone_radial_witnesses
   refine ⟨hKL1, ?_⟩
   obtain ⟨φ⟩ := hKL2
   have hRr : 0 < R * r i := mul_pos hR (hr i)
-  -- the curvature buffer at the scale `R r_i`
   have hsecR : ∀ y ∈ Metric.ball (p i) (400 * (R * r i)),
       SectionalBoundedBelowAt (g i) y (-((1 / 60) ^ 2 * (R * r i)⁻¹ ^ 2)) := by
     intro y hy
@@ -171,13 +143,6 @@ theorem exists_scale_eventually_normalized_cone_radial_witnesses
   exact ⟨F, hFlip, hFO, hclose, hout, hdiff, hnn, hp0, hgrad, hrng, hsub,
     ⟨O', hO', hband, hFO', hne⟩, L, hL0, hL, hc1, hc2, hc3, hc4, hc5⟩
 
-/-- **LC58 binding, items (1)–(2)** (master207A, A:23194). Under LC58's sequential hypothesis
-(unbundled: an LC56 model with its cone package, pointed convergence of the normalized sources,
-and the normalized curvature bounds along a subsequence of every sequence), every `0 < δ < 1`,
-`0 < ε < 1`, `0 < e < 1/40`, `T` admit `V ≥ T` and `α₀` such that for `α > α₀` and every
-`p ∈ M^α` one `s ∈ [T, V]` and one model `b` give, at the metric scale `(s ρ_α(p))⁻² g^α`, an
-actual Kleiner–Lott `δ`-map to `(C_b, o_b)` and an LC30 function with all LC30 clauses and LC31's
-cutoff with its bounds. -/
 theorem exists_uniform_scale_interval_cone_radial_witnesses
     {M : ℕ → Type*} [mM : ∀ α, MetricSpace (M α)] [∀ α, ChartedSpace H (M α)]
     [∀ α, IsManifold I ∞ (M α)] [∀ α, SigmaCompactSpace (M α)] [∀ α, CompleteSpace (M α)]

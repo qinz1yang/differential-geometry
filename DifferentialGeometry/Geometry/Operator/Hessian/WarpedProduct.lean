@@ -257,8 +257,6 @@ private theorem barrier_second_deriv (r : ℝ) :
     from funext (fun s => (barrier_hasDerivAt s).deriv)]
   simpa using (((hasDerivAt_id r).neg).exp.neg).deriv
 
-/-- The exact barrier Hessian for the actual exponentially warped cylinder.
-No flatness or curvature hypothesis on the base metric is needed. -/
 theorem hess_exp_neg_height_sub_one
     (hmetric : ∀ (p : M × ℝ) (v w : TangentSpace (I.prod 𝓘(ℝ)) p),
       G.inner p v w = v.2 * w.2 + Real.exp (-p.2) * h.inner p.1 v.1 w.1)

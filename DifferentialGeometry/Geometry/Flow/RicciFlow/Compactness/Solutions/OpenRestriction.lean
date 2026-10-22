@@ -6,7 +6,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
 
 open DifferentialGeometry.Tensor.RicciIdentity
 open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
 
@@ -18,7 +18,7 @@ open Set Function Filter Bundle Manifold DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal
 
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.PDE.RicciFlow (SolutionOn IsSolutionOn MetricVariationEquationOn
+open DifferentialGeometry.RicciFlow (SolutionOn IsSolutionOn MetricVariationEquationOn
   ricciNorm SolutionFamily RicciAtFamily)
 
 namespace DifferentialGeometry

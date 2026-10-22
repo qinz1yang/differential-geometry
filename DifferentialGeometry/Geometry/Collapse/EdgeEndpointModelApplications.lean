@@ -1,15 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.EdgeEndpointModel
 import Mathlib.Topology.Instances.NNReal.Lemmas
 
-/-!
-# Consumer: the flat half-plane edge has an actual endpoint model
-
-Model and source `N = M_i = ℓ²(ℝ × ℝ≥0)` (the flat edge), `j_i = id`, `Φ = id`, `q = (0, 0)`, chart
-`Q(t, r) = (t, r)` in `ℓ²(ℝ × ℝ)`. All hypotheses of `exists_edgeEndpointModel` hold exactly, so the
-factor `ℝ≥0` carries an endpoint model of `[0, 10Δ]` with error `20τΔ`
-(`halfPlane_edgeEndpointModel`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -19,7 +10,6 @@ open scoped NNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-/-- The flat edge chart `(t, r) ↦ (t, r)`. -/
 def halfPlaneChart (x : WithLp 2 (ℝ × ℝ≥0)) : WithLp 2 (ℝ × ℝ) :=
   WithLp.toLp 2 (x.fst, (x.snd : ℝ))
 
@@ -29,8 +19,6 @@ theorem dist_halfPlaneChart (x y : WithLp 2 (ℝ × ℝ≥0)) :
   simp only [halfPlaneChart, WithLp.toLp_fst, WithLp.toLp_snd]
   rfl
 
-/-- **Concrete consumer.** The flat half-plane edge: the factor `ℝ≥0` has an actual endpoint model
-of `[0, 10Δ]` (value `0` at the endpoint, distortion and density error `20τΔ`). -/
 theorem halfPlane_edgeEndpointModel {Δ τ : ℝ} (hΔ : 1 ≤ Δ) (hτ : 0 < τ) (hτ1 : τ ≤ 1 / 1000) :
     ∃ e : ℝ≥0 → ℝ, e 0 = 0 ∧
       (∀ w ∈ closedBall (0 : ℝ≥0) (10 * Δ), ∀ w' ∈ closedBall (0 : ℝ≥0) (10 * Δ),

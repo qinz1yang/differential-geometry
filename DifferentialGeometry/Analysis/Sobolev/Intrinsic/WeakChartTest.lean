@@ -23,7 +23,6 @@ private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-
 def weightedChartTest (g : SmoothRiemannianMetric I M) (α : M)
     (i : Fin (Module.finrank ℝ E)) (φ : M → ℝ)
     (hφ : ContMDiff I 𝓘(ℝ) ∞ φ) (hsupp : tsupport φ ⊆ (chartAt H α).source) :
@@ -80,7 +79,6 @@ theorem chartCoeff_weightedChartTest (g : SmoothRiemannianMetric I M) (α : M)
   · subst j
     simp
   · simp only [hji, Ne.symm hji, ite_false, mul_zero]
-
 
 theorem divergence_weightedChartTest [I.Boundaryless] [T2Space M]
     (g : SmoothRiemannianMetric I M) (α : M)
@@ -139,7 +137,6 @@ private lemma integral_eq_chart_of_support [CompactSpace M] [T2Space M]
     exact hlocal.integrable_of_forall_notMem_eq_zero hsupp
   rw [(Chart.chart_int_eq_global g α hfchart hsupp).2]
   exact integral_chart_ae g α f hfchart.aestronglyMeasurable
-
 
 theorem HasWeakRiemannianGradLp.chart_pairing [CompactSpace M] [T2Space M] [I.Boundaryless]
     {g : SmoothRiemannianMetric I M} {u : M → ℝ} {G : ∀ x : M, TangentSpace I x}

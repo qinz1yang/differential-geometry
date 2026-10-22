@@ -4,22 +4,20 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborho
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Curvature.TowerBridge
 import DifferentialGeometry.Geometry.Curvature.DimensionThree.Reconstruction.RiemannFromRicci
 
-
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Set
 open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
 open CanonicalNeighborhood CanonicalNeighborhood.FiniteHorn
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped _root_.DifferentialGeometry.Manifold ContDiff
 
 universe u uE uH
-
 
 private def curvEquiv : (m : ℕ) → Fin (4 + m) ≃ Fin (m + 4)
   | 0 => Equiv.refl _
@@ -99,14 +97,12 @@ private theorem curv_apply_iterCov (g : SmoothRiemannianMetric I M) :
 
 end TowerBridge
 
-
 section RicciEnd
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [T2Space M] [BoundarylessManifold I M]
-
 
 theorem ricciEndAt_metricRicciAt_eq_ricciSharp
     (g : SmoothRiemannianMetric I M) (x : M) (w : TangentSpace I x) :
@@ -117,7 +113,6 @@ theorem ricciEndAt_metricRicciAt_eq_ricciSharp
     inner_ricciSharp (I := I) g x w z]
 
 end RicciEnd
-
 
 section Bridge
 
@@ -271,7 +266,6 @@ theorem mixedCurvatureJet_norm_eq
 
 end Bridge
 
-
 section Slot
 
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
@@ -292,7 +286,6 @@ private local instance slotC2 {D : RealTimeInterval}
     (P : PointedFlowData.{u, 0, 0} (I := I3) D) : IsManifold I3 2 P.M :=
   IsManifold.of_le (n := ∞) (by decide)
 
-
 theorem ancientKappa_mixedCurvatureTensor_differentiableWithinAt
     {kappa : ℝ} (P : PointedFlowData.{u, 0, 0} (I := I3) ancientTimeInterval)
     (hP : IsAncientKappaSolution (I := I3) kappa P) (hbase : PointedFlowScalarAtBase P 1)
@@ -304,7 +297,6 @@ theorem ancientKappa_mixedCurvatureTensor_differentiableWithinAt
   exact (hbound ancientTimeInterval P
     (ancientKappaThree_toKLim P hP slotThreeSpaceFinrank) hbase t ht P.basepoint
     (by simp [riemannianEDistOf_self])).1
-
 
 theorem ancientKappa_universal_derivatives_jet (a b : ℕ) {C : ℝ}
     (hU : UniversalMixedJetBound.{u} a b C) :
@@ -327,7 +319,6 @@ theorem ancientKappa_universal_derivatives_jet (a b : ℕ) {C : ℝ}
   rw [hbridge]
   exact hjet
 
-
 theorem exists_kappa_universal_derivatives_of_round (a b : ℕ) {C₁ : ℝ}
     (hround : RoundMixedJetBound.{u} a b C₁) :
     ∃ C : ℝ, 0 < C ∧ ∀ kappa : ℝ, 0 < kappa →
@@ -339,6 +330,6 @@ theorem exists_kappa_universal_derivatives_of_round (a b : ℕ) {C₁ : ℝ}
 
 end Slot
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

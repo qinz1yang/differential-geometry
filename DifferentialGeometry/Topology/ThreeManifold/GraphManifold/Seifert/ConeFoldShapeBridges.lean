@@ -1,24 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldBridges
 
-/-!
-# The bridges of a cone shape
-
-Lane A4, tier 2 (design `docs/geometrization/handoffs/20261004-design-a4-cone-fold.md`, §4).
-For a `ConeShape` `σ` with `K = σ.constK`, `ω = coneDisc v₁ z`, `r = |ω|`:
-
-* `σ.bridgeOne` (wall 1, `x = W`, between the cone `v₁` and the cusp `∞`) is the outer bridge
-  with `|u| = 3/2 + G y`, `|u + 3/2| = G η₁`, `η₁ = coneHeight v₁`, wall function `Im ω` and
-  cofactor `σ.cofOne`, from `coneHeight_sub_im`; it is defined and smooth on `σ.domOne`
-  (`0 < r + Re ω`: the upper half-plane minus the closed vertical ray below `v₁`), and
-  `bridgeOne ∘ refl 1 = conj ∘ bridgeOne` there;
-* for the `(p, ⊤, ⊤)` shapes (`θ₂ = 0`, the cusp at `0`), `σ.bridgeZero` (wall 0) is the outer
-  bridge with `|u - 3/2| = G η₀`, `η₀ = |z|²/Im z`, wall function `x` and cofactor `1/y`
-  (`η₀ - y = x²/y`), smooth on the whole upper half-plane and odd under `z ↦ -z̄`, and
-  `σ.bridgeTwo` (wall 2) is the inner bridge with `|u - 3/2| = G η₀`, `|u + 3/2| = G η₁`, wall
-  function `-Im(e^{-iθ₁} ω)` and cofactor `2K/((r + Re(e^{-iθ₁}ω))(1 - r)²)`, from
-  `coneHeight_mul_cuspZero_sub` and `constK_eq_normSq`, odd under the circle reflection.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -26,7 +7,7 @@ noncomputable section
 open Complex
 open scoped ComplexConjugate ContDiff
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace ConeShape
 
@@ -372,4 +353,4 @@ end Cusp
 
 end ConeShape
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

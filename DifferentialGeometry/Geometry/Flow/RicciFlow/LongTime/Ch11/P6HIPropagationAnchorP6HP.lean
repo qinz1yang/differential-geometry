@@ -1,23 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HIPropagationP6HP
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6AnchorFourthFinalHgoodP6AN4
 
-/-!
-# HIPROP G2b：ANCHOR 链的 HI 类 binder（O-CH11-HIPROP，后缀 `_P6HP`）
-
-AN4 两条全链各有两个 HI 类 binder：`hpinch`（φ-pinching，`phi hphi`）与 P6DW HI 组的 `hpin`（固定 `a₁ ≥ 0`、
-`Kh = (K ·).toHistory` 全时刻 HI(`a₁ + τ'`)）。本文件把二者都换成 G1 producer（`a₁ := 0`）：
-* `hdistW_eventSlab_of_hgood_local_initialHI_P6HP`（event 链，AN4
-  `hdistW_eventSlab_of_hgood_local_P6AN4`）：`hpinch` ⇐ `hpinch_anchor_of_initial_P6HP`（**无新 binder**：
-  AN4 已有固定 `a₀ > 0` + prefix `recordsF hHI`）；
-  `hpin` ⇐ `hpin_of_initial_fixed_P6HP`，需 K 全事件 records（新 binder `pFK recordsFK`：prefix
-  `(j n).castSucc` 之后的事件 AN4 没有 records）；`hHI` 的 prefix 初始度量与 K 的 defeq。
-* `hdistW_finalSlab_of_hgood_local_initialHI_P6HP`（final 链）：`hpinch` ⇐
-  `hpinch_anchorFinal_of_initial_P6HP`（新 binder `ha₀ : 0 < a₀ n`、`0 < A ≤ a₀ n + T₀ n`），`hpin` ⇐
-  `hpin_of_prefixLast_P6HP`（prefix last 的
-  records 经 `_of_preservation` 直接作 K 的 `hcurvature / hpreserve`，**不需要** K 层 records）。
-结论逐字。由 build-logs/scratch/O-CH11-HIPROP/gen/gen_an4.py 从 tracked 文本生成（删项断言）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -26,16 +9,15 @@ open Set Function Filter
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
-/-- **AN4 event 链 `hpin`（`a₁ := 0`；`_P6HP`，PROVED）**⇐ K 全事件 records + 固定 `a₀ > 0` 的初始 HI。 -/
 theorem hpin_of_initial_fixed_P6HP {K : ℕ → RetainedCoreHistory.{u}} {pFK : ℕ → CutoffParameters}
     (recordsFK : ∀ n i, GeometricCutoffRecord (K n).toHistory i (pFK n)) {a₀ : ℝ} (ha₀ : 0 < a₀)
     (hHI0 : ∀ n x, InFixedHamiltonIveyRegion ((K n).initialMetric 0) a₀ x ∧
@@ -47,9 +29,6 @@ theorem hpin_of_initial_fixed_P6HP {K : ℕ → RetainedCoreHistory.{u}} {pFK : 
   exact hpin_of_hpinX_P6HP _ (fun _ => a₀) (fun _ => ha₀.le)
     (fun n => ObservedHistory.hiActive_of_records_P6HP (K n).toHistory (recordsFK n) ha₀ (hHI0 n))
 
-/-- **AN4 final 链 `hpin`（`a₁ := 0`；`_P6HP`，PROVED）**⇐ prefix last 的全事件 records（= K 的全部事件，
-经 `fixedHamiltonIveyRegion_and_scalar_lower_of_preservation` 作 K 的 `hcurvature / hpreserve`，defeq）+
-prefix 初始 HI（逐 `n` 的 `a₀ n > 0`）。 -/
 theorem hpin_of_prefixLast_P6HP {K : ℕ → RetainedCoreHistory.{u}} {pF : ℕ → CutoffParameters}
     (recordsF : ∀ n i,
       GeometricCutoffRecord ((K n).prefixAt (Fin.last (K n).eventCount)).toHistory i (pF n))
@@ -68,10 +47,6 @@ theorem hpin_of_prefixLast_P6HP {K : ℕ → RetainedCoreHistory.{u}} {pF : ℕ 
     (ha₀ n) (fun x => (hHI n x).1) (fun x => (hHI n x).2)).1 _ τ
     ((K n).toHistory.activeStage_mem τ) x).1
 
-/-- **G2b-1（AN4 event 链 consumer，`_P6HP`，PROVISIONAL[AN4 event 链其余 binder]）**：
-`hdistW_eventSlab_of_hgood_local_P6AN4` 删 `phi hphi hpinch a₁ ha₁ hpin`；`hpinch` 由
-`hpinch_anchor_of_initial_P6HP`（AN4 自有 `a₀ ha₀ recordsF hHI`）付，`hpin`（`a₁ := 0`）由
-`hpin_of_initial_fixed_P6HP` 付；新 binder 只有 K 全事件 records `pFK recordsFK`。结论逐字。 -/
 theorem hdistW_eventSlab_of_hgood_local_initialHI_P6HP :
       ∀ {Ctime : ℝ≥0},
       {ε : ℝ} → (hε : 0 < ε) → (hεX : ε ≤ crossingWindowNeckAccuracy.{u}) →
@@ -212,7 +187,7 @@ theorem hdistW_eventSlab_of_hgood_local_initialHI_P6HP :
                   ((Kh n).activeStage_mono (hsT n))) (y n) +
               ENNReal.ofReal (L n / Real.sqrt (R n))) →
       Tendsto L atTop atTop →
-      (∀ n, GC.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) (r n)) →
+      (∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) (r n)) →
       (∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - r n ^ 2) →
       Tendsto (fun n => R n * r n ^ 2) atTop atTop →
       (∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, (aSeed n : ℝ) ≤ σ n - T / R n) →
@@ -246,12 +221,6 @@ theorem hdistW_eventSlab_of_hgood_local_initialHI_P6HP :
     C1s C2s Cs qs hqs hwitC hbcadC Tn aSeed haT hsT has pT seedTrace L r Cg εg C1g C2g Ctg hCg hεg
     hgood Cgrad hC2 hseedTop hL hsmall hclock hRr hwin 0 le_rfl hpinT
 
-/-- **G2b-2（AN4 final 链 consumer，`_P6HP`，PROVISIONAL[AN4 final 链其余 binder]）**：
-`hdistW_finalSlab_of_hgood_local_P6AN4` 删 `phi hphi hpinch a₁ ha₁ hpin`；`hpinch` 由
-`hpinch_anchorFinal_of_initial_P6HP`（新 binder `ha₀`、`0 < A ≤ a₀ n + T₀ n`）付，`G n` 起点度量经
-`finalSlab_restrictIncoming_initial_P6HP`；`hpin`（`a₁ := 0`）由 `hpin_of_prefixLast_P6HP` 付
-（无新 records）。
-结论逐字。 -/
 theorem hdistW_finalSlab_of_hgood_local_initialHI_P6HP :
       ∀ {Ctime : ℝ≥0},
       {ε : ℝ} → (hε : 0 < ε) → (hεX : ε ≤ crossingWindowNeckAccuracy.{u}) →
@@ -402,7 +371,7 @@ theorem hdistW_finalSlab_of_hgood_local_initialHI_P6HP :
                   ((Kh n).activeStage_mono (hsT n))) (y n) +
               ENNReal.ofReal (L n / Real.sqrt (R n))) →
       Tendsto L atTop atTop →
-      (∀ n, GC.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) (r n)) →
+      (∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) (r n)) →
       (∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - r n ^ 2) →
       Tendsto (fun n => R n * r n ^ 2) atTop atTop →
       (∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, (aSeed n : ℝ) ≤ σ n - T / R n) →
@@ -437,4 +406,4 @@ theorem hdistW_finalSlab_of_hgood_local_initialHI_P6HP :
     hkappa C1s C2s Cs qs hqs hwitC hbcadC Tn aSeed haT hsT has pT seedTrace L r Cg εg C1g C2g Ctg
     hCg hεg hgood Cgrad hC2 hseedTop hL hsmall hclock hRr hwin 0 le_rfl hpinT
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

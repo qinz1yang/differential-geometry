@@ -3,31 +3,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryWholeSupportCo
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortGlobalBlockMapBridge
 import DifferentialGeometry.Geometry.Fibration.ActualGlobalDerivative
 
-/-!
-# CGP02 on the complete final boundary family `(W°, ĝ)` (lane B-DFB, G2)
-
-Blueprint `master207B.tex`, CGP02 (`prop:fibration-actual-global-derivative`, B:3956–4002) in the
-boundary setting of BCG.0/BCG01 (B:8700–8790): the interior part of the augmented map keeps the
-source formulas of the ACTIVE family, so CGP02's square-sum calculation applies on the completed
-interior `(W°, d_ĝ)` with LPA06's boundary multiplicity.
-
-* `cgp_active_tags_ncard_le_BDFB`: on `F : LocalPacketsOnBFRZ`, the circle, slim, `edgeB` and zero
-  tags whose cutoff's closed support contains `x` number at most `N_TCP + 1`
-  (`lpa06_pointwise_le_BFRZ` for circle, slim, `edgeB`; `zero_list_le_one_BFRZ` for the zero tags);
-* `cgp_active_edge_card_le_BDFB`: the `edgeB` cutoffs whose closed support contains `x` number at
-  most `N_TCP`;
-* `cgp02_row_BDFB`: `‖d𝓔⁰(v)‖ ≤ 1000 (N_TCP + 2) P₀² √(g_x(v, v))` for the ported global map
-  `cgpGlobalMap_BAUGP F.toLocalPacketsOnB F.zero` (FC02 `norm_mvfderiv_blockMap_apply_le_fc02`, the
-  ported block budgets of G1, `early_derivative_constant`);
-* `BoundarySupplyCore.norm_mvfderiv_interiorMapOn_le_BDFB`: the same for BAUG-A's interior formula
-  `S.interiorMapOn_BAUGA` on `(W°, ĝ)` (through `interiorMapOn_eq_cgpGlobalMap_BAUGP`).
-
-`N_TCP = tcp01SupportBound`, `P₀ = cgpProfileBound` are numerical (fixed before `Δ`, noncollapse,
-the number of charts and the scale range). Parameter ranges: B-COUNT's (`Δ ≥ 1`,
-`10⁶ΔΛ < 10⁻⁵`, `Lmax`, `e < 1/40`, `T`), FC18 (ii)'s `μ, τ ≤ 1/100`, and
-`σ_s, σ_c, γ_c, ε_r ∈ [0, 1]` (CGP02's constant-radius budget).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -35,7 +10,7 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry GC.Endpoint
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Analysis DifferentialGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -60,10 +35,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3}
 
-/-- **The active tags of the boundary `𝓔⁰` at `x`** (circle, slim, `edgeB`, zero tags whose
-cutoff's closed support contains `x`) are at most `N_TCP + 1`: LPA06 bounds the circle, slim and
-`edgeB` closed supports containing `x` by `N_TCP`, and at most one zero support meets
-`B(x, 10ρ(x))`. -/
 theorem cgp_active_tags_ncard_le_BDFB
     (F : LocalPacketsOnBFRZ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz U₁ U₂ Ue₁ Ue₂ oM)
@@ -130,7 +101,6 @@ theorem cgp_active_tags_ncard_le_BDFB
   omega
 
 open Classical in
-/-- The `edgeB` cutoffs whose closed support contains `x` number at most `N_TCP` (LPA06). -/
 theorem cgp_active_edge_card_le_BDFB
     (F : LocalPacketsOnBFRZ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz U₁ U₂ Ue₁ Ue₂ oM)
@@ -151,9 +121,6 @@ theorem cgp_active_edge_card_le_BDFB
       x ∈ tsupport (F.edgeB.cutoff_BAUGA i)).card ≤ tcp01SupportBound := by omega
   exact_mod_cast h
 
-/-- **CGP02 on the complete final boundary family**: the ported global map
-`𝓔⁰ = cgpGlobalMap_BAUGP F.toLocalPacketsOnB F.zero` (ACTIVE edge `edgeB`) satisfies
-`‖d𝓔⁰(v)‖ ≤ 1000 (N_TCP + 2) P₀² √(g_x(v, v))` for every tangent vector; `N_TCP`, `P₀` numerical. -/
 theorem cgp02_row_BDFB
     (F : LocalPacketsOnBFRZ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz U₁ U₂ Ue₁ Ue₂ oM)
@@ -224,8 +191,6 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   (S : BoundarySupplyCore K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
     W g δn n B oM)
 
-/-- **CGP02 for BAUG-A's interior formula on `(W°, ĝ)`**: `‖dF_int(u)‖ ≤ 1000 (N_TCP + 2) P₀² |u|_ĝ`
-for `F_int = S.interiorMapOn_BAUGA` (the ACTIVE family's FC01 block map). -/
 theorem norm_mvfderiv_interiorMapOn_le_BDFB (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100)
     (hτ : τ ≤ 1 / 100) (hLΛ : 1000000 * Δ * Λ < 1 / 100000)
     (hLmax : 4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax) (he : e < 1 / 40)

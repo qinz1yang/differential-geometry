@@ -31,7 +31,7 @@ theorem curvDerivNormSq_restrictOpen (g : SmoothRiemannianMetric I M) (U : Opens
 
 end DifferentialGeometry.CheegerGromovCompactness
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 
 universe u
 
@@ -83,9 +83,9 @@ theorem TerminalLimitMetric.curvDerivNormSq_le_of_eventually (L : G.TerminalLimi
   filter_upwards [hold, hR.eventually (lt_mem_nhds hx)] with t ht hq
   exact ht hq
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.MetricCutCapEvent
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.MetricCutCapEvent
 
 universe u
 
@@ -145,4 +145,4 @@ theorem curvDerivNormSq_le_at_slab_start_of_regularCrossing {s' K q : ℝ} {k : 
   rw [hG] at hy ⊢
   exact E.curvDerivNormSq_output_le_of_regularCrossing h hy hold
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.MetricCutCapEvent
+end DifferentialGeometry.RicciFlow.Surgery.Topology.MetricCutCapEvent

@@ -5,7 +5,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bornology Bundle Filter Function Set
 open scoped ContDiff Manifold Topology
@@ -269,4 +269,4 @@ theorem lInj_inj
   exact (lMinimizingVector_unique_lt S hS T x (Z := Z) (W := W)
     hZsigma htau htauSigma hWtau hend.symm).symm
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

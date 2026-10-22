@@ -1,17 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6BcadLateCgFinalP6HF
 
-/-!
-# final slab 条件化 kernel（一）：条件形 `hbcadC` ⇐ late 切片数据（O-CH11-FINCOND G1a，后缀 `_P6FC`）
-
-RERUN8B "下一步 3"：`hgapJF` 的 OPEN 项 `hdistQ`（无条件）换 P6COND 式条件形。本文件 = event 侧 P6CD / P6S3 /
-P6ANCH3 的条件化在 HCLOSEF final 孪生上的重放（由 build-logs/scratch/O-CH11-FINCOND/g1a.py 从 tracked 文本生成）：
-* `hbcadC_of_slice_dichotomy_open_final_P6FC`：final 右移二分的条件形（P6L3 改法）；
-* `hsliceRC_lateHI_of_slice_data_final_P6FC`：final 切片核心（filter 泛型）取 `map φ atTop`，
-  `hdistQ` → `hdistQC`；
-* `hbcadC_lateHI_of_slice_data_final_P6FC`：二者合成，结论 = driver 第二版 `hbcadC` binder。
-U 侧（`hUVG` / `hUVGF`，由全局 `hclosG` / `hclosGF` 产出）保持全局：条件化只针对 (TR) 循环所在的 `hdistQ`。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -19,20 +7,15 @@ noncomputable section
 open Set Function Filter
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
-/-- **条件形 `hbcadC` ⇐ 条件形 `hsliceRC`，final 孪生（`_P6FC`）**：HCLOSEF
-`hbcad_of_slice_dichotomy_open_final_P6HF` × P6ANCH3 `hbcadC_of_slice_dichotomy_open_P6L3` 的改法：
-前提 `hsliceR` → `hsliceRC`（常数在子列 `φ` 前，traced region `(2Dw, T, Kc)` 于 `map φ atTop`，`−σ₁ < T`）；
-结论 = driver 第二版 `hbcadC` binder 逐字（`Kh := (K n).toHistory`）。证明体逐字，只改两处 `hsliceRC` 取值（区间 `[σ', σ']` 与
-`[σ', σ'/2]` 共用同一 `(φ, Dw, T, Kc)`）与 `R ≥ 1` 的 `filter_mono`。 -/
 theorem ObservedHistory.hbcadC_of_slice_dichotomy_open_final_P6FC :
     ∃ η₃ Cup Lc : ℝ, 0 < η₃ ∧ 0 < Cup ∧ 0 < Lc ∧
     ∀ (K : ℕ → RetainedCoreHistory.{u}) (σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon)
@@ -136,15 +119,15 @@ theorem ObservedHistory.hbcadC_of_slice_dichotomy_open_final_P6FC :
   intro x₁ hx₁ x₂ _ v hvt hv tr₁ tr₂ hA1 hD
   have hA1' := hA1.trans (mul_le_mul_of_nonneg_right (le_max_left A 1) (hR n).le)
   rcases lt_or_eq_of_le (ObservedHistory.activeStage_time_le (K n).toHistory v) with hopen | hevent
-  · -- 开 slab：直接用 `hsliceR`（区间 `[σ', σ']`）+ rebase 二分
+  ·
     obtain ⟨CWP, hB3e, hP1⟩ := hn₁ x₁ hx₁ v hvt hv.ge hv.le hopen tr₁ hA1'
     have h := scalar_le_of_rebase_capWindow_dichotomy_P6L (AB := 2 * Dd * Real.sqrt (max A 1) + 1)
       (r := 2 * Dd * Lc * Real.sqrt (2 * (max A 1)) + 1) _ CWP _ (hR n) hA' hDd hQB₁ hCup hLc
       (by linarith only [hA']) (by linarith only [hA']) hD₂₁ hB3e hP1 hP3 _ hA1' hD
     exact h.trans (mul_le_mul_of_nonneg_right (le_max_left _ _) (hR n).le)
-  · -- event 时刻：`v = time (activeStage v)`，在 incoming slab 上右移
+  ·
     by_cases hlF : (K n).toHistory.activeStage v = Fin.last (K n).eventCount
-    · -- final 时刻 `v = time last`（`σ` 在 final slab 内）：在 final slab 上右移
+    ·
       have hva : (K n).toHistory.time (Fin.last (K n).eventCount) = v := by
         have h := hevent
         rw [hlF] at h
@@ -257,7 +240,6 @@ theorem ObservedHistory.hbcadC_of_slice_dichotomy_open_final_P6FC :
       le_rfl he zS ?_ xS hzA hzx
     · exact (scalar_stage_eq_P6L2 i hi.symm v _ xS hxS).trans_le
         (key.trans (mul_le_mul_of_nonneg_right (le_max_right _ _) hRn0.le))
-    -- 右移切片 `τ ∈ (v, v + e)` 上的统一界（hsliceR 区间 `[σ', σ'/2]` + rebase）
     intro τ hvτ hτe hτb hzτ x hx
     have hvσ : (v : ℝ) = σ n + σ' / R n := hv
     have hτσ2 : τ ≤ σ n + σ' / 2 / R n := by
@@ -298,10 +280,6 @@ theorem ObservedHistory.hbcadC_of_slice_dichotomy_open_final_P6FC :
       (by linarith only [hA'']) (by linarith only [hA'']) hD₂₂ hB3e hP1 hP3 xm hzτm hxτm
     exact (scalar_stage_eq_P6L2 i hτact τ xm x hxm).symm.trans_le h
 
-/-- **条件形 late `hsliceRC`（final 孪生，`_P6FC`）**：HCLOSEF `hsliceR_lateHI_of_slice_data_final_P6HF`
-的条件形——final 核心 `hsliceR_lateHI_core_final_P6HF` 是 filter 泛型，取 `l := map φ atTop`；`hdistQ` 换条件形
-`hdistQC`（P6CD `hdistC`，余量 `L/4`，在同一 `(φ, Dw, T, Kc)` 取值，`−σ₁ < T` 给窗口）；U 侧 `hUVG / hUVGF` 保持全局，
-经 `filter_mono` 搬到 `map φ atTop`（同 P6S3 `hsliceRC_lateHI_of_slice_data_P6S3` 的改法，但 U 侧不条件化）。 -/
 theorem ObservedHistory.hsliceRC_lateHI_of_slice_data_final_P6FC
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi)
@@ -538,10 +516,6 @@ theorem ObservedHistory.hsliceRC_lateHI_of_slice_data_final_P6FC
   rw [sub_eq_add_neg, ← neg_div]
   linarith
 
-/-- **条件形 `hbcadC` ⇐ late 切片数据（final 孪生，`_P6FC`）**：HCLOSEF `hbcad_lateHI_of_slice_data_final_P6HF`
-的条件形：`hdistQ` → 条件形 `hdistQC`（P6CD `hdistC`，余量 `L/4`）；U 侧 `hUVG`（event 块）+ `hUVGF`（final 块）保持全局；
-结论 = driver 第二版 `hbcadC` binder 逐字（`Kh := (K n).toHistory`），供
-`false_of_selection_finalSlab_lateHI_prefix_cond_P6FC`。 -/
 theorem ObservedHistory.hbcadC_lateHI_of_slice_data_final_P6FC
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {Cg : ℝ} (hCg : 1 ≤ Cg)
@@ -753,4 +727,4 @@ theorem ObservedHistory.hbcadC_lateHI_of_slice_data_final_P6FC
     linarith
   exact hB K σ y R hRpos hR1 hsl
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

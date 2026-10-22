@@ -3,20 +3,21 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Curva
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.ConjugateHeat.PositiveApproximation
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Scale.Collapse
 import DifferentialGeometry.Geometry.Comparison.Volume.SmallBall
-open DifferentialGeometry.PDE.RicciFlow
+
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 
 set_option autoImplicit false
 
 open DifferentialGeometry.Geometry.Connection
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 noncomputable section
 
 open Bundle DifferentialGeometry.Tensor0SBundle MeasureTheory Set Function
 open scoped Manifold ContDiff ENNReal
-open DifferentialGeometry.PDE.RicciFlow.Entropy
+open DifferentialGeometry.RicciFlow.Entropy
 
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 
@@ -383,4 +384,4 @@ theorem exists_sel_w_bound
 
 end
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

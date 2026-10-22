@@ -1,27 +1,5 @@
 import DifferentialGeometry.Geometry.Fibration.ActualFirstGraphTagsScalar
 
-/-!
-# TCP05: the edge group of `R_i⁻¹𝓔⁰` through ONE FC10 network (high, low and no-edge cases)
-
-Blueprint `master207B.tex`, TCP05 (B:5546–5585): "In the high branch use the WHOLE joint network
-of FC10 with affine inputs `u_j(a) = λ_j(a)/s_j`, `v(a) = λ_t(a)`. Its actual fixed-scale inputs are
-`(η_j, t)`. The actual sum cutoff includes no other index on `D_i`: every omitted edge block and
-cutoff vanish there. This network is therefore the same coupled cutoff as the original `F`." If
-there are no edge supports or the low branch holds, the weak-edge block is zero and the height
-factors are one: with the actual input `τ = 0` the SAME network reproduces this (`g(0) = 1`,
-`h(0) = 0`), so all three cases are handled uniformly with `τ = t` (high) or `τ = 0`.
-"The remaining variable output factor is `σ = ρ/R_i`, multiplying ONLY the weak-edge block".
-
-* `tcpEdgeActual L Se τ`: the actual input `V(y) = ((η_k(y))_{k ∈ S_e}, τ(y))`.
-* `edge_block_eq_network_KA7`, `edgeMarker_block_eq_network_KA7`: the actual edge blocks and the
-  `E'` block are `R • blockLift (W(V y) (some j))` and `(Rσ(y)) • blockLift (W(V y) none)` for the
-  network `W = tcpNetwork Δ s`, under the cutoff identities of the case at hand.
-* `tcp_edgeActual_compare_KA7`: the `C¹` comparison of `V` with the affine model input
-  `U(η_i)` from per-coordinate comparisons (square summation over `Option S_e`).
-* `tg_edge_tag_KA7`, `tg_edgeMarker_tag_KA7`: (TG) for an edge block and for the `E'` block
-  (the latter with FC11's variable factor `σ`: `|σ − 1| ≤ 10Λ`, `|dσ| ≤ Λ|·|`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -31,7 +9,7 @@ open scoped ContDiff Manifold Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-open DifferentialGeometry.Analysis DifferentialGeometry.Analysis.Calculus GC.MetricGeometry
+open DifferentialGeometry.Analysis DifferentialGeometry.Analysis.Calculus DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
@@ -42,8 +20,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-- The scalar action on a block `ℓ²(ℝ² × ℝ)` is continuous (given directly: the instance search
-for it times out). -/
 local instance instContinuousSMulPlaneBlock_KA7E : ContinuousSMul ℝ (WithLp 2 (ℝ² × ℝ)) :=
   IsBoundedSMul.continuousSMul
 
@@ -51,21 +27,18 @@ section Network
 
 variable {ι : Type*} [Fintype ι]
 
-/-- An edge block of the network: `W(v)_j = f(v_j/Δ) g(v_∅/Δ) (s_j v_j, s_j)`. -/
 theorem tcpNetwork_some_apply_KA7 (Δ : ℝ) (s : ι → ℝ) (v : EuclideanSpace ℝ (Option ι)) (j : ι) :
     tcpNetwork Δ s v (some j) =
       (edgeCoordinateProfile (Δ⁻¹ * v (some j)) * edgeHeightProfile (Δ⁻¹ * v none)) •
         WithLp.toLp 2 (s j * v (some j), s j) :=
   rfl
 
-/-- The `E'` block of the network: `W(v)_∅ = h(v_∅/Δ) χ(Σ_j f(v_j/Δ) g(v_∅/Δ)) (v_∅, 1)`. -/
 theorem tcpNetwork_none_apply_KA7 (Δ : ℝ) (s : ι → ℝ) (v : EuclideanSpace ℝ (Option ι)) :
     tcpNetwork Δ s v none =
       (cgpEdgeH (Δ⁻¹ * v none) * edgeSumProfile (∑ j, edgeCoordinateProfile (Δ⁻¹ * v (some j)) *
         edgeHeightProfile (Δ⁻¹ * v none))) • WithLp.toLp 2 (1 * v none, 1) :=
   rfl
 
-/-- FC10's value bound for `tcpNetwork`: `‖W(v)‖ ≤ 20√(#ι + 1) Δ`. -/
 theorem norm_tcpNetwork_le_KA7 {Δ : ℝ} (hΔ : 1 ≤ Δ) (s : ι → ℝ) (hs : ∀ j, s j ∈ Icc (1 / 2) 2)
     (y : EuclideanSpace ℝ (Option ι)) :
     ‖tcpNetwork Δ s y‖ ≤ 20 * Real.sqrt ((Fintype.card ι : ℝ) + 1) * Δ := by
@@ -84,8 +57,6 @@ theorem norm_tcpNetwork_le_KA7 {Δ : ℝ} (hΔ : 1 ≤ Δ) (s : ι → ℝ) (hs 
     (fun j => norm_euclideanProj_le_KA6 _) (norm_euclideanProj_le_KA6 _) y
   exact hb.1
 
-/-- The lifted block `v ↦ blockLift (W(v)_o)` of the network has first and second derivatives at
-most `tcpBlockBound` (`#ι ≤ N`, `s ∈ [1/2, 2]`, `Δ ≥ 1`). -/
 theorem tcp_networkBlock_bounds_KA7 {Δ : ℝ} (hΔ : 1 ≤ Δ) (s : ι → ℝ)
     (hs : ∀ j, s j ∈ Icc (1 / 2) 2) (hcard : (Fintype.card ι : ℝ) ≤ fc07ActiveBound)
     (o : Option ι) (y : EuclideanSpace ℝ (Option ι)) :
@@ -171,8 +142,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {N C : X → Type} [∀ a, MetricSpace (N a)] [∀ a, ChartedSpace E3 (N a)]
   [∀ a, MetricSpace (C a)] {o : ∀ a, C a} {δ εr e T V : ℝ}
 
-/-- **The actual input of the edge network**: `V(y) = ((η_k(y))_{k ∈ S_e}, τ(y))` (`τ = t` in the
-high branch of TCP04, `τ = 0` otherwise). -/
 def tcpEdgeActual (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Se : Finset L.edge.finite_centres.toFinset) (τ : X → ℝ) (y : X) :
     EuclideanSpace ℝ (Option Se) :=
@@ -188,14 +157,12 @@ theorem tcpEdgeActual_none (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs
     tcpEdgeActual L Se τ y none = τ y :=
   rfl
 
-/-- The linear part `M` of the model's affine network input (rows `A1_k`, `k ∈ S_e`, and `Bτ`). -/
 def tcpEdgeLinear (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V)
     (Se : Finset L.edge.finite_centres.toFinset) (A1 : CGPTag L Z → ℝ² →L[ℝ] ℝ)
     (Bτ : ℝ² →L[ℝ] ℝ) : ℝ² →L[ℝ] EuclideanSpace ℝ (Option Se) :=
   tcpEdgeRows (fun q : Option Se => Option.elim q Bτ fun j : Se => A1 (.inr (.inr (.inl j.1))))
 
-/-- The offset `u₀` of the model's affine network input (`c1_k`, `k ∈ S_e`, and `cτ`). -/
 def tcpEdgeOffset (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V)
     (Se : Finset L.edge.finite_centres.toFinset) (c1 : CGPTag L Z → ℝ) (cτ : ℝ) :
@@ -210,8 +177,6 @@ theorem tcpEdgeInput_eq_affine_KA7
     tcpEdgeInput L Z Se A1 c1 Bτ cτ a = tcpEdgeLinear L Z Se A1 Bτ a + tcpEdgeOffset L Z Se c1 cτ :=
   rfl
 
-/-- **An actual edge block as a network block**: where `ζ_j = f(η_j/Δ) g(τ/Δ)`,
-`𝓔⁰(y)_j = R • blockLift (W(V y)_j)` with `s_k = ρ(k)/R`. -/
 theorem edge_block_eq_network_KA7
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V)
@@ -234,8 +199,6 @@ theorem edge_block_eq_network_KA7
     WithLp.toLp 2 (φ * (ρ j.1 / ρ i * L.edge.coord j.1 y), φ * (ρ j.1 / ρ i))
   rw [mul_comm (ρ j.1 / ρ i) φ]
 
-/-- The actual edge sum is the network sum where the listed cutoffs are `f(η_k/Δ) g(τ/Δ)` and the
-unlisted ones vanish. -/
 theorem cgpEdgeSum_eq_network_KA7
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Se : Finset L.edge.finite_centres.toFinset) (τ : X → ℝ) {y : X}
@@ -251,14 +214,10 @@ theorem cgpEdgeSum_eq_network_KA7
   refine Finset.sum_congr rfl fun k _ => ?_
   rw [hcut k.1 k.2, tcpEdgeActual_some, tcpEdgeActual_none, div_eq_inv_mul, div_eq_inv_mul]
 
-/-- `edgeSumProfile = χ_{1/2,1}` for `χ = χ_E`. -/
 theorem edgeSumProfile_eq_cfsRamp_KA7 (u : ℝ) :
     edgeSumProfile u = cfsRamp lc87EdgeTransition (1 / 2) 1 u := by
   rw [edgeSumProfile, descendingIntervalProfile_eq_one_sub_cfsRamp, sub_sub_cancel]
 
-/-- **The `E'` block as a network block**: where the listed cutoffs are `f(η_k/Δ) g(τ/Δ)`, the
-unlisted ones vanish, and either `τ = t` or (`τ = 0` and the marker vanishes),
-`𝓔⁰(y)_{E'} = (Rσ(y)) • blockLift (W(V y)_∅)` with `σ = ρ/R`. -/
 theorem edgeMarker_block_eq_network_KA7
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V)
@@ -297,7 +256,6 @@ theorem edgeMarker_block_eq_network_KA7
       rw [hz, hτ0, mul_zero, cgpEdgeH_eq_zero_of_le (by norm_num), zero_mul]
     rw [hm, hz0, mul_zero, zero_smul, zero_smul]
 
-/-- The components of the derivative of the actual input are the derivatives of its components. -/
 theorem mvfderiv_tcpEdgeActual_apply_KA7
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Se : Finset L.edge.finite_centres.toFinset) (τ : X → ℝ) {x : X}
@@ -309,7 +267,6 @@ theorem mvfderiv_tcpEdgeActual_apply_KA7
     ((EuclideanSpace.proj q : EuclideanSpace ℝ (Option Se) →L[ℝ] ℝ).hasFDerivAt) w
   exact h.symm
 
-/-- The actual input is smooth at `x` when its coordinates are. -/
 theorem contMDiffAt_tcpEdgeActual_KA7
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Se : Finset L.edge.finite_centres.toFinset) (τ : X → ℝ) {x : X}
@@ -337,11 +294,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {N C : X → Type} [∀ a, MetricSpace (N a)] [∀ a, ChartedSpace E3 (N a)]
   [∀ a, MetricSpace (C a)] {o : ∀ a, C a} {δ εr e T V : ℝ}
 
-/-- **The `C¹` comparison of the actual and the affine model inputs** at `x`: from
-`|η_k(x) − (A1_k η(x) + c1_k)| ≤ θ`, `|dη_k(w) − A1_k dη(w)| ≤ θν(w)` (`k ∈ S_e`) and the same
-for `τ` against `Bτ, cτ`, the vector input differs by at most `√(#S_e + 1) θ` (values and
-derivatives), and `‖M dη(w)‖ ≤ 4√(#S_e + 1) ν(w)` when the rows have norm `≤ 2` and
-`‖dη(w)‖ ≤ 2ν(w)`. -/
 theorem tcp_edgeActual_compare_KA7
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V)
@@ -411,8 +363,6 @@ theorem tcp_edgeActual_compare_KA7
           mul_le_mul hM (hη w) (norm_nonneg _) (by positivity)
       _ = 4 * Real.sqrt ((Se.card : ℝ) + 1) * ν w := by ring
 
-/-- The variable scale `σ = ρ/R` on `D_i`: `|σ(x) − 1| ≤ 10Λ` and `|dσ(w)| ≤ Λ|w|` (`|w|` of
-`R⁻²g`), `σ` differentiable. -/
 theorem scale_ratio_bounds_KA7
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc) (hΛ : 0 ≤ Λ)
     {i x : X} (hx : x ∈ ball i (10 * ρ i)) :
@@ -450,10 +400,6 @@ theorem scale_ratio_bounds_KA7
     calc |mvfderiv 𝓘(ℝ, E3) ρ x w| ≤ Λ * Real.sqrt (g.inner x w w) := hb
       _ = Λ * ((ρ i)⁻¹ * Real.sqrt (g.inner x w w)) * ρ i := by field_simp
 
-/-- **(TG) for a listed edge block** (`j ∈ S_e`) at `x ∈ D_i`: with the cutoff identity
-`ζ_k = f(η_k/Δ) g(τ/Δ)` on `D_i` and the input comparison `ε`, `L`, the error against the network
-block of the model is `≤ C_B ε` (value) and `≤ (C_B + C_B L) ε ν` (derivative),
-`C_B = tcpBlockBound`. -/
 theorem tg_edge_tag_KA7
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V)
@@ -495,11 +441,6 @@ theorem tg_edge_tag_KA7
     ((contDiff_tcpNetworkBlock_KA7 Δ _ _).of_le (by simp)) (fun y => (hb y).1)
     (fun y => (hb y).2) hri.ne' hf hV η _ _ ν hval hder hbd
 
-/-- **(TG) for the `E'` block** at `x ∈ D_i` (FC11's variable factor `σ = ρ/R`): with the cutoff
-identities on `D_i` (listed `ζ_k = f(η_k/Δ) g(τ/Δ)`, unlisted zero, `τ = t` or (`τ = 0` and the
-marker zero)) and the input comparison `ε`, `L`, the error against the model's `E'` network block is
-`≤ 10Λ·20√(#S_e+1)Δ + C_B ε` (value) and `(Λ·20√(#S_e+1)Δ + 10Λ C_B (L + ε) + (C_B + C_B L) ε) ν`
-(derivative). -/
 theorem tg_edgeMarker_tag_KA7
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V)

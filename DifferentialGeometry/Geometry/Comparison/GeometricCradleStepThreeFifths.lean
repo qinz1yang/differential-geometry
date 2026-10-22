@@ -4,7 +4,6 @@ import DifferentialGeometry.Topology.MetricSpace.CradleStepThreeFifths
 
 set_option autoImplicit false
 
-
 open Set
 
 namespace Metric.MinimizingHinge

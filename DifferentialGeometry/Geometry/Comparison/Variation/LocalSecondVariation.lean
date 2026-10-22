@@ -29,7 +29,6 @@ lemma centralVariationField_eventuallyEq {d f : ℝ × ℝ → M} {t : ℝ}
   have hs := hu.comp_tendsto (continuous_id.prodMk continuous_const).continuousAt
   exact congrArg (fun A => A (1 : ℝ)) (hs.mfderiv_eq (I := 𝓘(ℝ, ℝ)) (I' := I))
 
-
 lemma centralCurvatureDensity_eq_of_eventuallyEq (g : SmoothRiemannianMetric I M)
     {d f : ℝ × ℝ → M} {t : ℝ} (h : d =ᶠ[𝓝 (0, t)] f) :
     centralCurvatureDensity (I := I) g (Function.curry d) t =

@@ -4,11 +4,6 @@ import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPoleJacobiFrame
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorMetric
 import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Gram
 
-/-!
-Actual common interior angular Jacobi frames have the metric density of the same pole frame.
-Original chart and interior inclusion derivatives identify every column before Gram transport.
--/
-
 set_option autoImplicit false
 
 noncomputable section

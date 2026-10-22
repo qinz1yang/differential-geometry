@@ -2,15 +2,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.SmallVol.Pre84
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.SmallVol.HsmallScaleSeedC11V5
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Kappa.KappaFineTowerC11Q6
 
-/-!
-# retention 到 Pre841 的 seed-window 变体（CX-SEEDWIN）
-
-替换 C11V5 的 `hnrDoubling / hRle` 为真实 native radius 上的 eventual `hseedWin`。
-K3、node、URE、query blocks、预算与 shifted seed 都沿用同一 `N.params` 和原始 retention 链。
-`hradii` 仍为构造 Pre841 radii 所需；坏点 ceiling 独立在 KappaSeedWindowCXCW 复核。
-`hseedWin` 的 construction + P6SEL producer 尚未闭合，本文件仅完成消费端改道。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -19,17 +10,16 @@ open Set Filter DifferentialGeometry MeasureTheory
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open GC.GeneralFlow
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery
 open scoped Manifold ContDiff ENNReal NNReal Topology
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- retention 的同一尺度链消费 seed-window，生产 Pre841 data。 -/
 theorem nonempty_pre841Data_of_retention_seedWindow_CXCW {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     (N : Pre841NativeData_C11K (fun n => (F.tower.history n).toHistory))
     (rad Df εf cap : ℕ → ℝ) (mf : ℕ → ℕ) (hrad : ∀ m, 0 < rad m)
     (hnr1 : ∀ s, 0 ≤ s → N.params.neckRadius s ≤ 1)
@@ -139,9 +129,8 @@ theorem nonempty_pre841Data_of_retention_seedWindow_CXCW {P : OrientedThreeStage
     (N.comp ind) t p r hlate htime hsmall hvol aSeed haT hclock seedTrace s hst y R hR hradii hwin
     hdist N.radius_antitone hseedWin
 
-/-- retention 的 existential consumer：同一个 native radius 满足显式 seed-window 条件。 -/
 theorem exists_pre841Data_of_retention_seedWindow_CXCW (P : OrientedThreeStage.{u}) (g : P.Metric) :
-    ∃ (F : GC.Interface.RawSurgery P g)
+    ∃ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
       (N : Pre841NativeData_C11K (fun n => (F.tower.history n).toHistory)),
       ∀ {A : ℝ}, 0 < A → CollarWindowSupply_C11E.{u} N.params →
       ModelConstraintsSupply_C11E N.params εProf_C11E.{u} →
@@ -198,4 +187,4 @@ theorem exists_pre841Data_of_retention_seedWindow_CXCW (P : OrientedThreeStage.{
     hdomE hdomU hA hP3 hprof hacc₀ ind t p r hlate htime hsmall hvol aSeed haT hclock seedTrace s
     hst y R hR hradii hwin hdist hseedWin
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

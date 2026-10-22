@@ -1,30 +1,20 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.L862TowerFamily_O28
 
-/-!
-# CH12-S94 G3: `sub86_3_S94`, the slice adapter for the traced-family output of `hsub86N`
-
-`hsub86N_S94` (= `hsub86N_S74_shape`) produces its traced family in the slice's own tower history
-`N := sliceTowerHistory_CX2 s` at `u = restrictTime_CX2 N cut (sliceTop_S8 s)` (`u = s.time`).
-`sub86_3_S94` repackages that family as the `s.history`-form conclusion of the `hG2c` binder of
-`hG2_of_kl82_kappa_O22` (via `tracedFamily_slice_of_tower_O28`): the left endpoint `a₁` of the tower
-window is a time of `s.history` (it lies below `s.time`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
+  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
   DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem sub86_3_S94 {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+theorem sub86_3_S94 {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     (s : RegularSlice F.observation) {x0 : (s.history.stageAt (sliceTop_S8 s)).Carrier}
     {ρ τ K c : ℝ}
     (hwin : ∃ (a₁ : Icc (0 : ℝ) (sliceTowerHistory_CX2 s).horizon)
@@ -52,4 +42,4 @@ theorem sub86_3_S94 {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interfac
   obtain ⟨a₁, hat₁, X', hc, hfam⟩ := hwin
   exact tracedFamily_slice_of_tower_O28 s (a := ⟨a₁.1, a₁.2.1, hat₁⟩) hat₁ hc X' hfam
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

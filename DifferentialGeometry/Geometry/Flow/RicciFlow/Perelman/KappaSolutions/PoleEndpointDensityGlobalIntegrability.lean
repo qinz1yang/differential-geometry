@@ -7,11 +7,9 @@ import DifferentialGeometry.Geometry.Operator.Gradient.ChartFamilyIdentification
 import Mathlib.Analysis.Calculus.Deriv.Support
 import Mathlib.Topology.Algebra.Support
 import Mathlib.MeasureTheory.Integral.Prod
-
 import DifferentialGeometry.Geometry.Measure.ManifoldRademacher
 import DifferentialGeometry.Geometry.Coordinates.Fields.Scalar
 import Mathlib.Analysis.Calculus.ContDiff.RCLike
-
 
 section
 
@@ -352,8 +350,8 @@ open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.PDE.RicciFlow.Perelman
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff _root_.Topology ENNReal
 

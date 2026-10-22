@@ -14,12 +14,10 @@ namespace DifferentialGeometry.Manifold.BoundaryCollar
 variable {n : ℕ} [NeZero n] {M : Type*} [TopologicalSpace M]
   [ChartedSpace (EuclideanHalfSpace n) M]
 
-
 def chartHeight (p : M) (y : M) : ℝ := extChartAt (𝓡∂ n) p y 0
 
 theorem chartHeight_nonneg (p y : M) : 0 ≤ chartHeight (n := n) p y :=
   (chartAt (EuclideanHalfSpace n) p y).property
-
 
 theorem contMDiffOn_chartHeight {k : ℕ∞ω} [IsManifold (𝓡∂ n) k M] (p : M) :
     ContMDiffOn (𝓡∂ n) 𝓘(ℝ, ℝ) k (chartHeight (n := n) p)
@@ -27,7 +25,6 @@ theorem contMDiffOn_chartHeight {k : ℕ∞ω} [IsManifold (𝓡∂ n) k M] (p :
   exact (EuclideanSpace.proj (𝕜 := ℝ) (0 : Fin n)).contMDiff.comp_contMDiffOn contMDiffOn_extChartAt
 
 variable [IsManifold (𝓡∂ n) 1 M]
-
 
 theorem chartHeight_eq_zero_iff (p : M) {y : M}
     (hy : y ∈ (chartAt (EuclideanHalfSpace n) p).source) :

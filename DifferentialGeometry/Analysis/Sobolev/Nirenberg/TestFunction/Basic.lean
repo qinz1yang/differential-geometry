@@ -87,7 +87,6 @@ theorem nirenbergTestFunction_tsupport_subset
   refine closure_minimal ?_ h_rhs_closed
   exact nirenbergTestFunction_support_subset (d := d) k h u
 
-
 omit [NeZero d] in
 theorem hasCompactSupport_nirenbergTestFunction
     {η u : E → ℝ} (hη_support : HasCompactSupport η)
@@ -237,6 +236,5 @@ theorem tsupport_nirenbergTestFunction_subset
         have h_in_tsupp_η : x ∈ tsupport η := subset_closure h_in_support_η
         exact h_self_subset_thick h_in_tsupp_η
   exact (closure_minimal h_support_subset h_thick_closed)
-
 
 end DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction

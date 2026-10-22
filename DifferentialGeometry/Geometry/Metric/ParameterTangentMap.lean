@@ -1,7 +1,5 @@
 import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 
-
-
 noncomputable section
 
 open Set Function Bundle Manifold
@@ -40,7 +38,6 @@ theorem mfderiv_parameter_time {A : ℝ × M → N} {t : ℝ} {x : M}
   exact congrArg (fun L => L v) h
 
 set_option backward.isDefEq.respectTransparency false in
-
 
 theorem contMDiffOn_parameter_tangentMap {A : ℝ × M → N} {T : Set ℝ}
     (hT : IsOpen T)

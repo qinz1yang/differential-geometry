@@ -45,7 +45,6 @@ private theorem relativeSmallSquare :
   · simp only [Iso.refl_hom, Category.id_comp, Category.comp_id]
   · simp only [Iso.refl_hom, Category.id_comp, Category.comp_id]
 
-
 theorem quasiIso_relativeChainMap_of_openCover (hs : IsOpen s) (ht : IsOpen t)
     (hcover : s ∪ t = Set.univ) :
     QuasiIso (relativeChainMap R
@@ -106,7 +105,6 @@ theorem quasiIso_relativeChainMap_of_openCover (hs : IsOpen s) (ht : IsOpen t)
   rw [heq]
   exact quasiIso_comp q q'
 
-
 def relativeExcisionIso (hs : IsOpen s) (ht : IsOpen t)
     (hcover : s ∪ t = Set.univ) (n : ℕ) :
     relativeHomology (TopCat.of s) {x : s | (x : X) ∈ t} R n ≅
@@ -115,7 +113,6 @@ def relativeExcisionIso (hs : IsOpen s) (ht : IsOpen t)
   exact isoOfQuasiIsoAt (relativeChainMap R
     (TopCat.ofHom (⟨Subtype.val, continuous_subtype_val⟩ : C(s, X)))
     (show Set.MapsTo Subtype.val {x : s | (x : X) ∈ t} t from fun _ hx => hx)) n
-
 
 @[simp]
 theorem relativeExcisionIso_hom (hs : IsOpen s) (ht : IsOpen t)

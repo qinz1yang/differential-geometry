@@ -1,35 +1,22 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SeedsKL82DistBootSlab_S68
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SeedsKL82TerminalDistance_CX11
 
-/-!
-# CH12-S68, Group G2: the terminal-time distance estimate with a Ricci bound on a fixed ball
-
-`incoming_dist_le_terminal_of_ricci_CX11` with the Ricci hypothesis around both `x` and `y`
-replaced by `Ric ≤ C/(v−a)` on `B_v(x, R0)` (`v ∈ (c, e)`) plus the margin
-`ℓ + 16√(C/3)√(e−a) + √(3(e−a)/C) < R0`.  The proof is CX11's (terminal path solution; length of a
-smooth path is continuous up to the terminal time), with the slab estimate `dist_boot_slab_S68`
-applied on `[c, v]` for `v` close to `e`, where the margin holds for the length of the chosen
-path (continuity at `e`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter Manifold Bundle TopologicalSpace DifferentialGeometry
   DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
-  DifferentialGeometry.Geometry.Metric DifferentialGeometry.PDE.RicciFlow
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+  DifferentialGeometry.Geometry.Metric DifferentialGeometry.RicciFlow
+  DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal Topology
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-/-- **G2 (terminal, ball form).**  The inverse-time distance estimate with a singular incoming
-terminal time, with the Ricci bound only on the `R0`-ball around `x`. -/
 theorem incoming_dist_boot_terminal_S68
     {P : OrientedThreeStage.{u}} {b e a c C R0 ℓ : ℝ}
     (G : P.IncomingSlab b e) (L : G.TerminalLimitMetric)
@@ -88,7 +75,6 @@ theorem incoming_dist_boot_terminal_S68
           (f := fun z => metricPathELength (S.base.metric z) γ 0 1) (hcont v hv)
       · fun_prop
     have hterminalmetric : S.base.metric e = L.metric := L.extendedMetric_terminal
-    -- the margin holds for the length of `γ` near the terminal time
     have hF : ContinuousOn (fun v => (metricPathELength (S.base.metric v) γ 0 1).toReal +
         16 * Real.sqrt (C / 3) * Real.sqrt (v - a) + Real.sqrt (3 * (v - a) / C)) (Icc c e) :=
       hcR.add (by fun_prop : Continuous fun v : ℝ => Real.sqrt (3 * (v - a) / C)).continuousOn
@@ -139,7 +125,6 @@ theorem incoming_dist_boot_terminal_S68
       (x := e) (by rw [closure_Ioo hc'e.ne]; exact ⟨hc'e.le, le_rfl⟩)
     rw [hterminalmetric] at hclosed
     exact ⟨hclosed.trans (add_le_add (ENNReal.toReal_lt_of_lt_ofReal hlen').le le_rfl), hfin c⟩
-  -- room: the margin is strict, so some `ℓ' > ℓ` fits
   set ε0 : ℝ := R0 - (ℓ + 16 * Real.sqrt (C / 3) * Real.sqrt (e - a) + Real.sqrt (3 * (e - a) / C))
     with hε0
   have hε0pos : 0 < ε0 := by rw [hε0]; linarith
@@ -155,4 +140,4 @@ theorem incoming_dist_boot_terminal_S68
   rw [← ENNReal.ofReal_toReal hfin]
   exact ENNReal.ofReal_le_ofReal hreal
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

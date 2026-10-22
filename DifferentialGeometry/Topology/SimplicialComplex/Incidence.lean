@@ -8,7 +8,6 @@ namespace DifferentialGeometry.Topology.SimplicialComplex
 
 variable {ι : Type*}
 
-
 def link [DecidableEq ι] (K : PreAbstractSimplicialComplex ι) (s : Finset ι) :
     PreAbstractSimplicialComplex ι where
   faces := {t | t.Nonempty ∧ Disjoint s t ∧ s ∪ t ∈ K}
@@ -52,7 +51,6 @@ noncomputable section
 
 variable (K : PreAbstractSimplicialComplex ι) [Finite K.faces]
 
-
 def facesOfCard (n : ℕ) : Finset (Finset ι) :=
   (Set.toFinite K.faces).toFinset.filter (fun s => s.card = n)
 
@@ -71,7 +69,6 @@ theorem facesOfCard_zero : facesOfCard K 0 = ∅ := by
   intro s hs
   obtain ⟨hs, hcard⟩ := (mem_facesOfCard K).mp hs
   exact (K.isRelLowerSet_faces hs).1.ne_empty (card_eq_zero.mp hcard)
-
 
 def cofaces [DecidableEq ι] (s : Finset ι) (n : ℕ) : Finset (Finset ι) :=
   (facesOfCard K n).filter (s ⊆ ·)
@@ -112,7 +109,6 @@ theorem linkFaceEquiv_symm_apply [DecidableEq ι] (s : Finset ι) (n : ℕ) (hn 
     (u : {u // u ∈ cofaces K s (s.card + n)}) :
     ((linkFaceEquiv K s n hn).symm u).1 = u.1 \ s := rfl
 
-
 theorem card_facesOfCard_link [DecidableEq ι] (s : Finset ι) (n : ℕ) (hn : 0 < n) :
     (facesOfCard (link K s) n).card = (cofaces K s (s.card + n)).card := by
   simpa only [Fintype.card_coe] using Fintype.card_congr (linkFaceEquiv K s n hn)
@@ -140,7 +136,6 @@ theorem sum_card_cofaces [DecidableEq ι] (k n : ℕ) (hk : 0 < k) :
       intro t ht
       rw [hcount t ht, card_powersetCard, ((mem_facesOfCard K).mp ht).2]
     _ = _ := by simp [Nat.mul_comm]
-
 
 theorem sum_card_facesOfCard_link [DecidableEq ι] (k n : ℕ) (hk : 0 < k) (hn : 0 < n) :
     ∑ s ∈ facesOfCard K k, (facesOfCard (link K s) n).card =

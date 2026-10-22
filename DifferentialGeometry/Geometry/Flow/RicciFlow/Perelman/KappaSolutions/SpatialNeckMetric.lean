@@ -1,12 +1,12 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SpatialNeck
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ImmersionInducedMetric
+import DifferentialGeometry.Geometry.Metric.Construction.Immersion
 import DifferentialGeometry.Geometry.Metric.Scaling
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Manifold Set
 open DifferentialGeometry.Geometry.Curvature
@@ -81,6 +81,6 @@ def SpatialNeckWitness.ofEmbedding (h : SmoothRiemannianMetric I N)
   normalized_inner := spatialNeckNormalizedMetric_inner h p hscalar hPhi
   closeness := hclose
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

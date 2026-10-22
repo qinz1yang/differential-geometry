@@ -4,7 +4,6 @@ import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Basic
 import DifferentialGeometry.Geometry.Curvature.Metric.Defs
 import Mathlib.Analysis.InnerProductSpace.Calculus
 
-
 open DifferentialGeometry.Geometry.Connection.Realization
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -19,7 +18,6 @@ namespace Geometry
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
 variable {n : ℕ} [Fact (finrank ℝ E = n + 1)]
-
 
 noncomputable def innerCoordFun (w : E) : C^∞⟮𝓡 n, sphere (0 : E) 1; ℝ⟯ :=
   ⟨fun p => ⟪w, (↑p : E)⟫, ((innerSL ℝ w).contMDiff).comp contMDiff_coe_sphere⟩
@@ -148,8 +146,6 @@ theorem dIncl_mlieBracket
           - ⟪w, ambDeriv (n := n) (⇑X) x (Y x)⟫ :=
       congrArg₂ (fun a b : ℝ => a - b) (hsecond Y X) (hsecond X Y)
 
-
-
 omit [FiniteDimensional ℝ E] in
 theorem projConn_torsion :
     (projConnCD (E := E) (n := n)).torsion = 0 := by
@@ -217,7 +213,6 @@ theorem projConn_metricCompat :
   congr 1
   · exact horth _ _ hmemZ
   · exact horth_right _ _ hmemY
-
 
 omit [FiniteDimensional ℝ E] in
 theorem projConn_eq_metricCov

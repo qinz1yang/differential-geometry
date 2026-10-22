@@ -4,7 +4,7 @@ import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottConvergence
 open Filter
 open scoped Topology
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 universe u v w z
 variable {X : Type u} {E : Type v} {Z : Type w} {W : Type z}
@@ -48,4 +48,4 @@ theorem PointedGHConverges.eventually_product_coordinate_approximation
   exact ⟨(f i).productLimitApprox g hε hεR hiδ hinv,
     (f i).productLimitApprox_fst g hε hεR hiδ hinv⟩
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

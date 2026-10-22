@@ -1,28 +1,16 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6TimeMappedJetsCXSP
 import DifferentialGeometry.Analysis.Calculus.Compactness.DiagonalSubsequence
 
-/-!
-# CX-SPINE：实际 mapped jets 的三角形预对角
-
-逐个 z_m 调用实际 G53 producer，才选严格递增 psi。第 n 行在同一原 history 查询
-f(psi n) 同时支付所有 m≤n 的 positive scalar、traced region 与全部 normalized jets。
-模型精度在 A 前，H0/L0 在空间余量前，theta/K0/J 在点序列前；不新增目标供给前提。
-
-后续 ScalarRescaling 应对 Phi.compSubseq psi 运行。无论它再选哪个严格 k，
-m≤k(m) 都使第 k(m) 行支付 z_m；实际查询是 f(psi(k(m)))。这里不假定
-ScalarRescaling 的私选子列预先知道任何 N_m。
--/
-
 set_option autoImplicit false
 noncomputable section
 
 open Set Filter DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open GC.GeneralFlow
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -30,7 +18,6 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
-/-- exists_strictMono_ge 的前缀 sup 构造同时支配先前各项的 eventual threshold。 -/
 private theorem exists_triangular_subsequence_CXSP (Paid : ℕ → ℕ → Prop)
     (hPaid : ∀ m, ∀ᶠ n in atTop, Paid m n) :
     ∃ ψ : ℕ → ℕ, StrictMono ψ ∧ ∀ n m : ℕ, m ≤ n → Paid m (ψ n) := by
@@ -41,13 +28,12 @@ private theorem exists_triangular_subsequence_CXSP (Paid : ℕ → ℕ → Prop)
   intro n m hmn
   exact hN m (ψ n) ((hψN m).trans (hψ.monotone hmn))
 
-/-- 同一真实 first-level maps 上的三角形付款；最后一项是任意严格后续子列的实际 consumer。 -/
 theorem exists_prepared_time_triangular_mapped_jets_CXSP
     (P : OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
         {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
-        (S : PreparedSpatialChain pBase Γf P g) (F : GC.Interface.RawSurgery P g)
+        (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
         (q : CutoffParameters), F.tower = S.tower →
         (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
           q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
@@ -128,4 +114,4 @@ theorem exists_prepared_time_triangular_mapped_jets_CXSP
   intro k hk m
   exact htriangle (k m) m (hk.id_le m)
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

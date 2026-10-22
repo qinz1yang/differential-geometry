@@ -1,33 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEnhancedPlaneSpec
 import DifferentialGeometry.Geometry.Fibration.ActualSlimCloud
 
-/-!
-# BCG03: the (CS) kernel of the augmented model (lane BAUG-C, G3)
-
-Draft 61 §1.4 (`plane_spec`: CS on the SAME plane (P)), §2.5 (BM), D61-5, D61-6. FC27's cloud test
-(CS) for the augmented stage tables, reduced to INTERIOR inputs plus the boundary (BA)/(BM) slot
-errors (the route of TCP06 / SGP06 / EGP07's second half, now with the augmented model):
-
-* `cloud_test_of_graph_coverage_BAUGC` (generic, any `M E H`): FC25's coverage kernel
-  (`hausdorffDist_coordinate_graph_coverage_le`) at the two radii `R = r̂/Γ`, `tR`
-  (`t = 1 − Γ²/2`, `r̂ = r/c`), SGP06's parameter bookkeeping (`sgp06_parameters_SGP5`) and the
-  open-ball test in actual units (`hausdorffEDist_ball_le_of_scaled_coverage_SGP5`): localization,
-  approximation `≤ e`, coverage and a `C²` bound `C` of a graph model `Φ` with a `1`-Lipschitz left
-  inverse give `hausdorffEDist (T ∩ B(x, r/Γ)) ((x + im DΦ(P(c⁻¹x))) ∩ B(x, r/Γ)) ≤ Γr`;
-* the augmented model with at most one listed boundary component `J ⊆ {b₀}` (BCG01's `#J_∂ ≤ 1`):
-  `augmentedModel_eq_two_BAUGC` (`Φ^∂ = ι_int Ψ + slot_{b₀}(block_{b₀})`), its left inverse
-  `Pc ∘ pr_int` (`norm_comp_augIntProj_le_BAUGC`, `comp_augIntProj_augmentedModel_BAUGC`), its `C²` bound
-  `‖D²Φ^∂‖ ≤ ‖D²Ψ‖ + 2‖D²block_{b₀}‖` (`norm_iteratedFDeriv_two_augmentedModel_le_BAUGC`), its
-  approximation error `≤ e_int + e_b` (`norm_sub_augmentedModel_le_BAUGC`);
-* **`augmented_cloud_test_BAUGC`**: (CS) for the augmented model from the interior localization /
-  approximation / coverage / `C²` inputs, the vanishing of the unlisted slots and the listed-slot error;
-* `bm_slot_error_BAUGC`: the listed-slot error from BCG-8b's (BM) value error (`≤ 2P_*θ`), and
-  `bm_iteratedFDeriv_two_le_BAUGC`: the (BM) `C²` bound `R P_*` in `iteratedFDeriv` form — the two
-  boundary inputs of the kernel (D61-5: `1/R_a` never enters);
-* consumer `augmented_bm_cloud_test_BAUGC`: (CS) for the augmented (BM) model at a reference with
-  one listed component, from the interior inputs and BCG02's (BA) value error.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -35,7 +8,7 @@ noncomputable section
 open Set Function Metric Filter
 open scoped ContDiff Topology
 
-open DifferentialGeometry.Analysis GC.MetricGeometry
+open DifferentialGeometry.Analysis DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -46,13 +19,6 @@ section Kernel
 variable {M E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup H]
   [NormedSpace ℝ H] [CompleteSpace H]
 
-/-- **The generic graph cloud test** (TCP06 / SGP06 / EGP07 second half, abstract): in the reference
-units `c > 0` of a model `Φ : E → H` with a `1`-Lipschitz left inverse `P`, with SGP06's parameters
-(`Σ < Γ/200`, `Σ < Γ³/(100C)`, `e < ΓΣ/100`, `3Σ/4 ≤ r/c ≤ 5Σ/4`), the `C²` bound `C` on the
-parameter ball, FC03-type localization of the scaled cloud `c⁻¹T` to source points with exact
-coordinate `P y = η q`, the approximation `dist(c⁻¹F q, Φ(η q)) ≤ e` and exact coordinate coverage:
-the open-ball (CS) test of `T` at `x` holds with the plane `im DΦ(P(c⁻¹x))`, radius `r/Γ` and
-error `Γr`. -/
 theorem cloud_test_of_graph_coverage_BAUGC (F : M → H) (η : M → E) (D : Set M) (Φ : E → H)
     (P : H →L[ℝ] E) (hP : ∀ z, ‖P z‖ ≤ ‖z‖) (hgraph : ∀ u, P (Φ u) = u) (T : Set H) {x : H}
     (hx : x ∈ T) {c r Γ sg C e : ℝ} (hc : 0 < c) (hΓ : 0 < Γ) (hΓ1 : Γ < 1) (hsg : 0 < sg)
@@ -97,14 +63,12 @@ end Kernel
 
 section Augmented
 
-/-- The left inverse of the augmented model: `‖Pc(pr_int z)‖ ≤ ‖z‖` for a `1`-Lipschitz `Pc`. -/
 theorem norm_comp_augIntProj_le_BAUGC {ι κ E : Type*} [Fintype ι] [Fintype κ]
     [NormedAddCommGroup E] [NormedSpace ℝ E] (Pc : BlockSpace (fun _ : ι => ℝ²) →L[ℝ] E)
     (hPc : ∀ z, ‖Pc z‖ ≤ ‖z‖) (z : BlockSpace (fun _ : ι ⊕ κ => ℝ²)) :
     ‖Pc.comp augIntProjCLM_BAUGC z‖ ≤ ‖z‖ :=
   (hPc _).trans (norm_augIntProj_le_BAUGC z)
 
-/-- `Pc ∘ pr_int` is a left inverse of the augmented model when `Pc` is one of `Ψ`. -/
 theorem comp_augIntProj_augmentedModel_BAUGC {ι κ E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] (Pc : BlockSpace (fun _ : ι => ℝ²) →L[ℝ] E)
     {Ψ : E → BlockSpace (fun _ : ι => ℝ²)} (hgraph : ∀ u, Pc (Ψ u) = u) (J : Set κ)
@@ -112,8 +76,6 @@ theorem comp_augIntProj_augmentedModel_BAUGC {ι κ E : Type*} [NormedAddCommGro
     (Pc.comp augIntProjCLM_BAUGC) (augmentedModel_BAUGC Ψ J Φb u) = u :=
   hgraph u
 
-/-- **At most one listed component**: with `J ⊆ {b₀}`,
-`Φ^∂ = ι_int ∘ Ψ + slot_{b₀} ∘ block_{b₀}`. -/
 theorem augmentedModel_eq_two_BAUGC {ι κ E : Type*} [Finite κ] [DecidableEq κ]
     (Ψ : E → BlockSpace (fun _ : ι => ℝ²)) {J : Set κ} (Φb : κ → E → ℝ × ℝ) {b₀ : κ}
     (hJ : J ⊆ {b₀}) :
@@ -126,18 +88,14 @@ theorem augmentedModel_eq_two_BAUGC {ι κ E : Type*} [Finite κ] [DecidableEq �
   have hbJ : b ∉ J := fun h => hb (hJ h)
   rw [augmentedBlocks_of_notMem_BAUGC Φb hbJ, Pi.zero_apply, map_zero]
 
-/-- `‖slot_b‖ ≤ 2` as an operator. -/
 theorem norm_augSlotCLM_le_BAUGC {ι κ : Type*} [Fintype ι] [Fintype κ] [DecidableEq κ] (b : κ) :
     ‖augSlotCLM_BAUGC (ι := ι) b‖ ≤ 2 :=
   ContinuousLinearMap.opNorm_le_bound _ zero_le_two fun B => norm_augSlotCLM_apply_le_BAUGC b B
 
-/-- `‖ι_int‖ ≤ 1` as an operator. -/
 theorem norm_augIntInclCLM_le_BAUGC {ι κ : Type*} [Fintype ι] [Fintype κ] :
     ‖augIntInclCLM_BAUGC (ι := ι) (κ := κ)‖ ≤ 1 :=
   ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun y => by rw [norm_augIntIncl_BAUGC, one_mul]
 
-/-- **The `C²` bound of the augmented model** (one listed component at most):
-`‖D²Φ^∂(u)‖ ≤ ‖D²Ψ(u)‖ + 2‖D²block_{b₀}(u)‖`. -/
 theorem norm_iteratedFDeriv_two_augmentedModel_le_BAUGC {ι κ E : Type*} [Fintype ι] [Fintype κ] [NormedAddCommGroup E] [NormedSpace ℝ E]
     {Ψ : E → BlockSpace (fun _ : ι => ℝ²)} {J : Set κ} {Φb : κ → E → ℝ × ℝ} {b₀ : κ}
     (hJ : J ⊆ {b₀}) {u : E} (hΨ : ContDiffAt ℝ 2 Ψ u)
@@ -161,9 +119,6 @@ theorem norm_iteratedFDeriv_two_augmentedModel_le_BAUGC {ι κ E : Type*} [Finty
   · exact ((augSlotCLM_BAUGC (ι := ι) b₀).norm_iteratedFDeriv_comp_left hb le_rfl).trans
       (mul_le_mul_of_nonneg_right (norm_augSlotCLM_le_BAUGC b₀) (norm_nonneg _))
 
-/-- **The approximation error of the augmented model** (one listed component at most): if the
-unlisted boundary slots of `y` vanish, the interior error is `≤ e₁` and the listed-slot error is
-`≤ e₂`, then `‖y − Φ^∂(u)‖ ≤ e₁ + e₂`. -/
 theorem norm_sub_augmentedModel_le_BAUGC {ι κ E : Type*} [Fintype ι] [Fintype κ]
     (y : BlockSpace (fun _ : ι ⊕ κ => ℝ²))
     (Ψ : E → BlockSpace (fun _ : ι => ℝ²)) {J : Set κ} (Φb : κ → E → ℝ × ℝ) {b₀ : κ}
@@ -180,12 +135,6 @@ theorem norm_sub_augmentedModel_le_BAUGC {ι κ E : Type*} [Fintype ι] [Fintype
   · rw [PiLp.sub_apply, augmentedModel_apply_inr_BAUGC]
     exact hslot
 
-/-- **(CS) for the augmented model** (draft 61 (P) with (BM), D61-5): FC27's open-ball cloud test
-for the augmented model `Φ^∂ = augmentedModel_BAUGC Ψ J Φb` (`J ⊆ {b₀}`) with the left inverse
-`Pc ∘ pr_int`, from the INTERIOR inputs (graph inverse `Pc` of `Ψ`, `C²` bound `C_int`,
-localization in the interior coordinate, interior approximation `e_int`, coverage) and the BOUNDARY
-inputs (unlisted slots vanish on the source set, listed-slot error `e_b`, `C²` bound `C_b` of the
-listed block): the test holds at `(Γ, Σ)` with `C = C_int + 2C_b`, `e = e_int + e_b`. -/
 theorem augmented_cloud_test_BAUGC {M ι κ E : Type*} [Fintype ι] [Fintype κ] [NormedAddCommGroup E] [NormedSpace ℝ E] (F : M → BlockSpace (fun _ : ι ⊕ κ => ℝ²))
     (η : M → E) (D : Set M) (Ψ : E → BlockSpace (fun _ : ι => ℝ²)) {J : Set κ}
     (Φb : κ → E → ℝ × ℝ) {b₀ : κ} (hJ : J ⊆ {b₀}) (Pc : BlockSpace (fun _ : ι => ℝ²) →L[ℝ] E)
@@ -247,15 +196,11 @@ theorem augmented_cloud_test_BAUGC {M ι κ E : Type*} [Fintype ι] [Fintype κ]
     (c := c) (r := r) (Γ := Γ) (sg := sg) (C := Cint + 2 * Cb) (e := eint + eb)
     hc hΓ hΓ1 hsg hsgΓ hC hsgC he0 heΓ hrlo hrhi hreg hsecond hlocal happrox hcover
 
-/-- The plane encoding is `2`-Lipschitz: `‖planeEmbed B − planeEmbed B'‖ ≤ 2‖B − B'‖`. -/
 theorem norm_planeBlockEmbed_sub_le_BAUGC (B B' : ℝ × ℝ) :
     ‖planeBlockEmbed_BAUGA B - planeBlockEmbed_BAUGA B'‖ ≤ 2 * ‖B - B'‖ := by
   rw [← map_sub]
   exact norm_planeBlockEmbed_le_BAUGC _
 
-/-- **The listed-slot error from (BA)** (BCG-8b's value error): if the normalized height of the
-source point is `ϑ`-close to the row, the listed slot of `R⁻¹ F_∂` differs from the plane encoding
-of the (BM) block by at most `2P_*ϑ` (D61-5: `1/R` never enters). -/
 theorem bm_slot_error_BAUGC {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {P : ℝ}
     (hP : ∀ t, ‖fderiv ℝ boundaryBlock t‖ ≤ P) (cb : ℝ) {R : ℝ} (hR : 0 < R) (Ar : E →L[ℝ] ℝ)
     (z₀ z : E) {t ϑ : ℝ} (hval : |(t - cb) / R - Ar (z - z₀)| < ϑ) :
@@ -264,7 +209,6 @@ theorem bm_slot_error_BAUGC {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ 
   (norm_planeBlockEmbed_sub_le_BAUGC _ _).trans (mul_le_mul_of_nonneg_left
     (boundaryModel_value_error_BCG8b hP cb hR Ar z₀ z hval) zero_le_two)
 
-/-- **The (BM) `C²` bound in `iteratedFDeriv` form**: `‖D²Φ^∂_{a,b}‖ ≤ R P_*` (BCG03.b). -/
 theorem bm_iteratedFDeriv_two_le_BAUGC {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {P : ℝ} (hP2 : ∀ t, ‖fderiv ℝ (fderiv ℝ boundaryBlock) t‖ ≤ P) (cb : ℝ) {R : ℝ} (hR : 0 < R)
     {Ar : E →L[ℝ] ℝ} (hA : ‖Ar‖ ≤ 1) (z₀ u : E) :
@@ -272,7 +216,6 @@ theorem bm_iteratedFDeriv_two_le_BAUGC {E : Type*} [NormedAddCommGroup E] [Norme
   rw [← norm_iteratedFDeriv_fderiv, norm_iteratedFDeriv_one]
   exact norm_fderiv_fderiv_boundaryModel_le_BCG8b hP2 cb hR hA z₀ u
 
-/-- The (BM) block is `C^∞`. -/
 theorem contDiff_bm_BAUGC {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] (cb R : ℝ)
     (Ar : E →L[ℝ] ℝ) (z₀ : E) : ContDiff ℝ ∞ (boundaryModel_BCG8b cb R Ar z₀) := by
   have hh : ContDiff ℝ ∞ (boundaryModelHeight_BCG8b cb R Ar z₀) := by
@@ -282,10 +225,6 @@ theorem contDiff_bm_BAUGC {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     contDiff_boundaryBlock.comp hh
   exact hB.const_smul R⁻¹
 
-/-- **Consumer: (CS) for the augmented (BM) model at a reference with ONE listed component**
-(`J = {b₀}`, reference scale `c = R = ρ(a)`, rows `‖A_b‖ ≤ 1`, BCG.0's `P_*`): the interior inputs and
-BCG02's (BA) value error `< ϑ` on the source set give the cloud test with `C = C_int + 2RP_*` and
-`e = e_int + 2P_*ϑ` — the boundary block enters only through `P_*` and `ϑ`, never through `1/R`. -/
 theorem augmented_bm_cloud_test_BAUGC {M ι κ E : Type*} [Fintype ι] [Fintype κ] [NormedAddCommGroup E] [NormedSpace ℝ E] {P : ℝ} (hP : ∀ t, ‖fderiv ℝ boundaryBlock t‖ ≤ P)
     (hP2 : ∀ t, ‖fderiv ℝ (fderiv ℝ boundaryBlock) t‖ ≤ P)
     (F : M → BlockSpace (fun _ : ι ⊕ κ => ℝ²)) (η : M → E) (D : Set M)

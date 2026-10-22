@@ -35,7 +35,7 @@ theorem continuousCuspMap_fundamentalGroup_injective {H : FiniteVolumeHyperbolic
   obtain ⟨b, rfl⟩ := (cuspSlice_fundamentalGroup_bijective r x).surjective b
   apply congrArg (FundamentalGroup.map (cuspSlice r) x)
   apply hr
-  simp only [GC.Topology.fundamentalGroup_map_comp, ContinuousMap.comp_apply,
+  simp only [DifferentialGeometry.Topology.fundamentalGroup_map_comp, ContinuousMap.comp_apply,
     cuspSlice_apply]
   change FundamentalGroup.map (Tr.continuousCuspMap i) (x, r)
       (FundamentalGroup.map (cuspSlice r) x a) =
@@ -45,16 +45,16 @@ theorem continuousCuspMap_fundamentalGroup_injective {H : FiniteVolumeHyperbolic
 
 theorem slice_injective {H : FiniteVolumeHyperbolicModel}
     (Tr : HyperbolicTruncation H) (i : Fin Tr.count)
-    (r : EuclideanHalfSpace 1) (x : GC.Endpoint.Torus) :
+    (r : EuclideanHalfSpace 1) (x : DifferentialGeometry.Topology.Torus) :
     Function.Injective
       (FundamentalGroup.map ((Tr.continuousCuspMap i).comp (cuspSlice r)) x) := by
-  rw [GC.Topology.fundamentalGroup_map_comp]
+  rw [DifferentialGeometry.Topology.fundamentalGroup_map_comp]
   exact (Tr.continuousCuspMap_fundamentalGroup_injective i (x, r)).comp
     (cuspSlice_fundamentalGroup_bijective r x).injective
 
 theorem boundary_incompressible {H : FiniteVolumeHyperbolicModel}
     (Tr : HyperbolicTruncation H) : Tr.boundary.incompressible :=
-  Tr.boundary_incompressible_of_slice_injective (fun _ => GC.Endpoint.halfZero)
-    (fun i x => Tr.slice_injective i GC.Endpoint.halfZero x)
+  Tr.boundary_incompressible_of_slice_injective (fun _ => DifferentialGeometry.Topology.ThreeManifold.halfZero)
+    (fun i x => Tr.slice_injective i DifferentialGeometry.Topology.ThreeManifold.halfZero x)
 
 end DifferentialGeometry.Geometry.Hyperbolic.HyperbolicTruncation

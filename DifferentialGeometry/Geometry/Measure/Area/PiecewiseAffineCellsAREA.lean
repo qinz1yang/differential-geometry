@@ -5,27 +5,6 @@ Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Geometry.Measure.Area.PiecewiseAreaAREA
 
-/-!
-# S-MY-AREA G2：有限 a.e. disjoint affine cells 的面积 multiplicity 恒等式（`_AREA`）
-
-外审 R-MY3 Q4(a) / D-R-MY3-16：R10.3 的 cap `a± = f ∘ α ∘ λ±`，`λ±` 在有限个 cells 上 affine
-（跨 sheet 处可不连续，但复合后连续）。这里的 `V` 是全局 Riemannian-Lipschitz 映射
-（取 `V = diskExtension f ∘ α'`，`α'` 是 `α|_{|T|}` 的 Lipschitz 延拓），`Λ` 是只在每个开 cell 上
-与一个 affine map `z ↦ A i z + b i` 重合的映射。
-
-* `area_affine_cell_AREA`：满秩（`A i` 单射）的开 cell：`A(V ∘ Λ, s) = A(V, Λ '' s)`。
-* `area_affine_cell_degenerate_AREA`：低秩（`A i` 不单射）的开 cell：`A(V ∘ Λ, s) = 0`——
-  这里**不**对 `V` 在 `Λ` 的像（一条线段）上求导：`V ∘ aff` 在沿 `ker A` 的方向上是常数，
-  所以它在 `z` 处若可微则导数把 `ker A` 的非零向量映到 0，面积密度（Gram 行列式）为 0；
-  不可微处面积密度按约定为 0。
-* `area_piecewise_affine_cells_AREA`（**G2**）：有限个开 cells `s i`，两两 a.e. disjoint，并集 a.e. 等于
-  `P`（不能只要有限覆盖）⇒ `A(V ∘ Λ, P) = ∑_{i : A i 单射} A(V, Λ '' s i)`，且面积密度在 `P` 上可积。
-* `area_piecewise_affine_cells_multiplicity_AREA`：每个满秩 cell 的像 a.e. 等于目标 cell `τ (σ i)` 时，
-  `A(V ∘ Λ, P) = ∑_k m_k * A(V, τ k)`，`m_k` = 满秩且 `σ i = k` 的 cell 个数（覆盖次数）。
-  `m₊,σ + m₋,σ` 的和恒等式 `A(a₊) + A(a₋) = ∑_σ (m₊,σ + m₋,σ) A_σ` 是对两个 cap 各用一次，
-  再 `Finset.sum_add_distrib`（见 `PiecewiseAreaConsumerAREA.lean` 的 `cap_area_pair_AREA`）。
--/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -40,7 +19,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-/-- 两个切向量线性相关（`a • p + b • q = 0`，`(a, b) ≠ 0`）⇒ `tangentTwoJacobian = 0`。 -/
 theorem tangentTwoJacobian_eq_zero_of_dependent_AREA (g : SmoothRiemannianMetric I M) {x : M}
     (p q : TangentSpace I x) (a b : ℝ) (h : a • p + b • q = 0) (hab : a ≠ 0 ∨ b ≠ 0) :
     tangentTwoJacobian g p q = 0 := by
@@ -62,13 +40,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
   [T3Space M]
 
-/-- `z ↦ A z + b` 是 `‖A‖`-Lipschitz。 -/
 theorem lipschitzWith_affine_AREA (A : ℂ →L[ℝ] ℂ) (b : ℂ) :
     LipschitzWith ‖A‖₊ (fun z => A z + b) := by
   intro x y
   simpa only [edist_add_right] using A.lipschitzWith x y
 
-/-- `A` 单射 ⇒ `z ↦ A z + b` 有下界 `edist x y ≤ L * edist (A x + b) (A y + b)`（有限维线性单射反 Lipschitz）。 -/
 theorem exists_lower_bound_affine_AREA {A : ℂ →L[ℝ] ℂ} (hA : Function.Injective A) (b : ℂ) :
     ∃ L : ℝ≥0, ∀ x y : ℂ, edist x y ≤ (L : ℝ≥0∞) * edist (A x + b) (A y + b) := by
   obtain ⟨L, -, hL⟩ := (LinearMap.injective_iff_antilipschitz A.toLinearMap).mp hA
@@ -77,7 +53,6 @@ theorem exists_lower_bound_affine_AREA {A : ℂ →L[ℝ] ℂ} (hA : Function.In
   rw [edist_add_right]
   exact h
 
-/-- 满秩 affine 开 cell：`A(V ∘ Λ, s) = A(V, Λ '' s)`。 -/
 theorem area_affine_cell_AREA (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {V : ℂ → M} {C : ℝ≥0}
     (hV : ∀ x y, riemannianEDistOf g (V x) (V y) ≤ (C : ℝ≥0∞) * edist x y)
@@ -100,7 +75,6 @@ section Degenerate2
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-/-- 低秩 affine 映射的复合在每点的面积密度为 0（不对 `V` 在像线段上求导）。 -/
 theorem riemannianAreaDensity_comp_degenerate_affine_AREA
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {V : ℂ → M} {A : ℂ →L[ℝ] ℂ} (b : ℂ)
     (hA : ¬ Function.Injective A) (z : ℂ) :
@@ -154,7 +128,6 @@ theorem riemannianAreaDensity_comp_degenerate_affine_AREA
     push Not at hcon
     exact hv0 (Complex.ext (by simpa using hcon.1) (by simpa using hcon.2))
 
-/-- 低秩 affine 开 cell 的面积为 0（`V` 任意，不需要 Lipschitz）。 -/
 theorem area_affine_cell_degenerate_AREA (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {V : ℂ → M}
     {Λ : ℂ → ℂ} {s : Set ℂ} (hs : IsOpen s) {A : ℂ →L[ℝ] ℂ} {b : ℂ}
     (hΛ : EqOn Λ (fun z => A z + b) s) (hA : ¬ Function.Injective A) :
@@ -174,9 +147,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [T3Space M]
 
 open scoped Classical in
-/-- **G2**（`area_piecewise_affine_cells_AREA`）：有限个开 affine cells `s i`（两两 a.e. disjoint，
-并集 a.e. 等于 `P`），`Λ` 在 `s i` 上与 `z ↦ A i z + b i` 重合 ⇒ 面积密度在 `P` 上可积，且
-`A(V ∘ Λ, P) = ∑_{i : A i 单射} A(V, Λ '' s i)`（低秩 cell 贡献 0；不需要 `Λ` 全局连续）。 -/
 theorem area_piecewise_affine_cells_AREA (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {V : ℂ → M} {C : ℝ≥0}
     (hV : ∀ x y, riemannianEDistOf g (V x) (V y) ≤ (C : ℝ≥0∞) * edist x y)
@@ -213,8 +183,6 @@ theorem area_piecewise_affine_cells_AREA (g : SmoothRiemannianMetric 𝓘(ℝ, E
     _ = _ := (Finset.sum_filter _ _).symm
 
 open scoped Classical in
-/-- **multiplicity 恒等式**：每个满秩 cell `i` 的像 a.e. 等于目标 cell `τ (σ i)` 时，
-`A(V ∘ Λ, P) = ∑_k m_k * A(V, τ k)`，`m_k` 是满秩且 `σ i = k` 的 cell 个数（覆盖次数）。 -/
 theorem area_piecewise_affine_cells_multiplicity_AREA (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {V : ℂ → M} {C : ℝ≥0}
     (hV : ∀ x y, riemannianEDistOf g (V x) (V y) ≤ (C : ℝ≥0∞) * edist x y)

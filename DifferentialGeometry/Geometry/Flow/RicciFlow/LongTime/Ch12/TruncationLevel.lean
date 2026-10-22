@@ -2,15 +2,14 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.ShortGeodesi
 
 set_option autoImplicit false
 noncomputable section
-open Set Function Manifold GC.Endpoint DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.Topology.Manifold DifferentialGeometry.Geometry.Hyperbolic GC.LongTime.CuspP1
+open Set Function Manifold DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry DifferentialGeometry.Topology
+  DifferentialGeometry.Topology.Manifold DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff
 universe u
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 variable {H : FiniteVolumeHyperbolicModel.{u}}
 
-/-- C1: the truncation of `H` at cusp depth `S ≥ 2` (core = old core ∪ collars of depth `≤ S`). -/
 def truncationAtLevel_C1 (T : HyperbolicTruncation H) {S : ℝ} (hS : 2 ≤ S) :
     HyperbolicTruncation H :=
   deepenTruncationOf_CPA2 T hS
@@ -34,7 +33,6 @@ theorem truncationAtLevel_cusp_zero_C1 (T : HyperbolicTruncation H) {S : ℝ} (h
     (truncationAtLevel_C1 T hS).cuspMap i (x, halfZero) = T.cuspMap i (x, halfSpaceOneLift S) :=
   deepCuspMap_zero_CPA2 T i x
 
-/-- The new core is the old core together with the cusp collars `cuspMap '' (T² × [0,S])`. -/
 theorem truncationAtLevel_core_image_C1 (T : HyperbolicTruncation H) {S : ℝ} (hS : 2 ≤ S) :
     range (truncationAtLevel_C1 T hS).inclusion =
       range T.inclusion ∪ ⋃ i, T.cuspMap i '' (univ ×ˢ {u : EuclideanHalfSpace 1 | u.val 0 ≤ S}) := by
@@ -47,7 +45,6 @@ theorem truncationAtLevel_core_image_C1 (T : HyperbolicTruncation H) {S : ℝ} (
     have hp' : p ∈ deepSet_CPA2 T S := (Set.ext_iff.mp h p).mpr hp
     exact ⟨⟨p, hp'⟩, rfl⟩
 
-/-- **(1) Existence at every level `S ≥ 2`.** -/
 theorem exists_truncation_at_level_C1 (T : HyperbolicTruncation H) {S : ℝ} (hS : 2 ≤ S) :
     ∃ T' : HyperbolicTruncation H, ∃ hc : T'.count = T.count,
       (∀ (i : Fin T.count) (q : CuspHalfSpace),
@@ -62,4 +59,4 @@ theorem exists_truncation_at_level_C1 (T : HyperbolicTruncation H) {S : ℝ} (hS
     fun i p v w => truncationAtLevel_cusp_torusMetric_C1 T hS i p v w,
     truncationAtLevel_core_image_C1 T hS⟩
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

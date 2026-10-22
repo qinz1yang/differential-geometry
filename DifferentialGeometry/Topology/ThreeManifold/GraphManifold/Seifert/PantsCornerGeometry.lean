@@ -1,21 +1,8 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsBridges
 
-/-!
-# Elementary inequalities at the corners of the pants hexagon
-
-Packet K16f, tier 2 (real inequalities). On the horocycle `heightOne x y = 3/5` about the cusp
-`0` one has `x² + y² = 5y/12`, `x = -(5/3) X y` and `y (25 X² + 9) = 15/4` for
-`X = holeX x y`, so the disc of radius `12/125` about `1/4 + 37i/100` cuts out an interval of
-`X`, and `horocycle_zero_cases` sorts the points outside it. `lens_arc_inside`,
-`lens_boundary_heightHalf` and `middle_box_inside` locate the lens between the semicircles
-`|z| = 1/2`, `|z - 1/2| = 1/2`, the wall `wallTwo = 1/25` and the horoballs of level `3/5`;
-`heightHalf_lt_of_heightOne` is the disjointness of the horoballs about `0` and `1/2` at level
-`599/1000`. The last statements compare the radial profiles `bridgeSigma` and `bridgeRho`.
--/
-
 set_option autoImplicit false
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 private theorem horo_relations {x y : ℝ} (hy : 0 < y) (hh : heightOne x y = 3 / 5) :
     x ^ 2 + y ^ 2 = 5 * y / 12 ∧ x = -(5 / 3) * holeX x y * y ∧
@@ -193,4 +180,4 @@ theorem lens_arc_inside {x y : ℝ} (hy : 0 < y) (hw : wallTwo x y = 1 / 25)
   have hy2 : 3111 / 10000 < y := by nlinarith only [hy, hc, hu]
   nlinarith only [hc, hy2]
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

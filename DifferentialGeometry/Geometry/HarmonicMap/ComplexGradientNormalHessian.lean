@@ -179,11 +179,6 @@ private theorem scalar_chart_complexGradient
     intro i _
     ring
 
-/-- A linear height that annihilates the supplied leading complex coefficient
-has a genuine Hessian of order `m` in the original source chart. The same
-factorization of the same chart map is retained. No nonzero leading coefficient,
-conformality, minimality, or dimension-three hypothesis is needed for this
-calculus consequence. -/
 theorem chartComplexGradient_normal_hessian_bound
     {U : ℂ → M} {a : ℂ} {p : M}
     (hU : ContMDiffAt 𝓘(ℝ, ℂ) 𝓘(ℝ, E) 1 U a)

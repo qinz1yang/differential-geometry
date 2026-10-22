@@ -1,11 +1,10 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CurvaturePolynomialConvergence
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.MixedCurvatureFields
 
-
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Filter Set
 open scoped _root_.Manifold ContDiff _root_.Topology
@@ -62,7 +61,6 @@ theorem mixed_curvature_components_contDiffOn {D : RealTimeInterval}
   apply (tensor_field_chart_components_contDiffOn (A q t) x₀ hWt slots).congr
   intro y _hy
   rw [(hA q t ht ((extChartAt I x₀).symm y)).1]
-
 
 theorem mixed_curvature_components_mapCInf_of_gram {D D₀ : RealTimeInterval}
     (S : ℕ → SolutionOn (I := I) (M := M) D) (hS : ∀ n, IsSolutionOn (S n))
@@ -144,7 +142,6 @@ theorem closedWindow_mixed_curvature_components_contDiffOn {D : RealTimeInterval
   intro y _hy
   rw [(hA q t ht ((extChartAt I x₀).symm y)).1]
 
-
 theorem closedWindow_mixed_curvature_components_mapCInf_of_gram {D D₀ : RealTimeInterval}
     (S : ℕ → SolutionOn (I := I) (M := M) D) (hS : ∀ n, IsSolutionOn (S n))
     (S₀ : SolutionOn (I := I) (M := M) D₀) (hS₀ : IsSolutionOn S₀)
@@ -191,4 +188,4 @@ theorem closedWindow_mixed_curvature_components_mapCInf_of_gram {D D₀ : RealTi
     (fun n y hy => hcomp (S n) (hS n) hac hcb hcarrier hregular (hτ n) y hy)
     (fun y hy => hcomp S₀ hS₀ ha₀c₀ hc₀b₀ hcarrier₀ hregular₀ ht₀ y hy)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

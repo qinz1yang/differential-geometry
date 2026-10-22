@@ -1,32 +1,17 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6ScalarAnchorCXSP
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6TimeScalarEscapeCXSP
 
-/-!
-# CX-SPINE：原 guard 分支的实际 first-level scalar escape consumer
-
-Awork = 4*A+4、d0 = 2*A+2、Delta = gamma = 1 在 query sequence 前固定。
-TimeCore 的实际 producer 先给 Haux 与 Kb，再取 chi≥1 支付 canonical threshold，
-并固定 Hbase = chi*Haux≥4。原坏序列的 last-crossing anchor 与 scalar failure
-由 P6ScalarAnchorCXSP 实际生产，不作为本定理的额外输入。
-
-原 A-volume 只通过 seed_volume_of_parameter_le_CXSP 的显式数值单调性供给
-TimeCore(Awork)；本定理不消费 hw(A)，也不扩大它的适用范围。原 p→x minimizing
-segment 及其 high tail 始终保留在原 A*r 球中。全项 nr(t)≤r 是唯一 ratio guard。
-输出实际正尺度 Q 及逐项等式 Q i = Hbase/r_i²，所有 pointed 数据直接使用同一 Q，
-避免整份 dependent convergence data 的重写。本层仍未给出最终 cone 矛盾。
--/
-
 set_option autoImplicit false
 noncomputable section
 
 open Set Filter DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open GC.GeneralFlow
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery
 open scoped Manifold ContDiff ENNReal Topology NNReal
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -41,14 +26,12 @@ private theorem guard_scaleMetric_congr_CXSP
   subst d
   rfl
 
-/-- 原 scalar 坏序列的 guard 分支直接产生完整 first-level pointed escape；所有尺度常数
-先于该序列选取，anchor、fit、scalar failure 和几何紧性供给均在证明内完成。 -/
 theorem exists_guard_scalar_escape_CXSP
     (P : OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
         {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
-        (S : PreparedSpatialChain pBase Γf P g) (F : GC.Interface.RawSurgery P g)
+        (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
         (q : CutoffParameters), F.tower = S.tower →
         (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
           q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
@@ -236,4 +219,4 @@ theorem exists_guard_scalar_escape_CXSP
       (htlim.comp hφ.tendsto_atTop) hanchorPrimary hanchorDist hfailurePrimary
     exact hout
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

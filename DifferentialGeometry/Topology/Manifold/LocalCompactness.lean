@@ -30,5 +30,4 @@ theorem sigmaCompactSpace_of_chartedSpace
 
 end ChartedSpaceInstances
 
-
 end DifferentialGeometry.Topology.Manifold

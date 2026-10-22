@@ -5,7 +5,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Manifold Set Module
 open scoped Manifold ContDiff Topology
@@ -76,6 +76,6 @@ theorem SurfaceOrientation.not_antipodal_localDiffeomorph
   exact orientation_ne_of_one_basis_vector_neg (E := E) (B 0) (B Real.pi)
     hfirst hsecond horientation
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

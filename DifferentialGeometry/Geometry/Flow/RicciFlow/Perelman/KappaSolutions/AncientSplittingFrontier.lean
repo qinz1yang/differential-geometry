@@ -6,13 +6,13 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian.Topology
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.PDE.RicciFlow.DimensionThree
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.DimensionThree
   (flow_time_slice_dichotomy_of_sectionalCurvature_eq_zero_at_later_time)
 open scoped _root_.Manifold ContDiff
 
@@ -231,6 +231,6 @@ theorem nullPlane_curvatureOperatorImageAt_finrank_le_one_on_past
     exact hmono.trans (hslice x₀)
   · exact hslice x
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

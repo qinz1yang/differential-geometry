@@ -5,7 +5,7 @@ noncomputable section
 open Bundle Filter Manifold Set Topology
 open scoped ContDiff ENNReal Manifold
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -223,4 +223,4 @@ theorem calabiDist_sharp_hess_support_on_minimizing_lens
   rw [hhess, hgrad, ← hell]
   exact hcomp Y
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

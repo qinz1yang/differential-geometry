@@ -4,28 +4,15 @@ import DifferentialGeometry.Topology.Manifold.ContMDiff.OpenSubtype
 
 set_option autoImplicit false
 
-/-!
-# CH12-S89 / G1: backward crossing at an event time (history-level core)
-
-An `Ico` lift datum (`a ≤ t0`, stage range `[first, last]`) whose survivor points sit at the
-START of stage `first = i.succ` with `time first = t0` cannot be an `Ioo` datum (`a' < t0`): the
-stage range would have to start before the event.  If the lifted points `q_p` of the initial slice
-of stage `i.succ` have scalar `≤ 0`, they are not cap points (cap exclusion
-`exists_regularCrossing_of_scalar_lt_S74`), so each `φ p` extends to a backward trace over
-`[i.castSucc, last]` (`BackwardPointTrace.prepend`).  The new lift `φ'` has the SAME underlying
-points as `φ` (smoothness is `val ∘ φ' = val ∘ φ`), and the survivor maps at all later stages
-agree, hence the HEq clause is unchanged.
--/
-
 noncomputable section
 
 open Set Filter Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
+  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
-  DifferentialGeometry.Geometry.Riemannian GC.LongTime
+  DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff Topology
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -36,8 +23,6 @@ theorem exists_nominal_bound_S89 {K : ObservedHistory.{u}} {i : Fin K.eventCount
   · exact ⟨R.nominalRadius hne, R.nominal_pos hne, fun _ => le_of_eq rfl⟩
   · exact ⟨1, one_pos, fun h => absurd h hne⟩
 
-/-- A point of the initial slice of stage `i.succ` with scalar `≤ 0` is a regular-crossing image
-(cap exclusion with `C₁ = 1` and `r0` any bound for the nominal radii). -/
 theorem exists_regularCrossing_of_scalar_nonpos_S89 {K : ObservedHistory.{u}}
     {i : Fin K.eventCount} {p : CutoffParameters} (R : GeometricCutoffRecord K i p)
     (hscale : ∀ (b : (K.event i).RetainedBoundaryIndex) (z : ThreeBall),
@@ -52,8 +37,6 @@ theorem exists_regularCrossing_of_scalar_nonpos_S89 {K : ObservedHistory.{u}}
   rw [K.event_output i]
   exact lt_of_le_of_lt hq (by positivity)
 
-/-- Extension of a survivor point of `[i.succ, last]` to `[i.castSucc, last]` across the event `i`,
-given a regular-crossing preimage of its first point; the later survivor maps are unchanged. -/
 theorem exists_extend_survivor_S89 {K : ObservedHistory.{u}} {i : Fin K.eventCount}
     {last : Fin (K.eventCount + 1)} (ordered : i.succ ≤ last)
     (x : K.backwardSurvivorDomain i.succ last ordered)
@@ -86,4 +69,4 @@ theorem exists_extend_survivor_S89 {K : ObservedHistory.{u}} {i : Fin K.eventCou
   change (if hki : ρ = i.castSucc then hki ▸ z else A.point ρ _ hl) = A.point ρ hj hl
   simp only [dite_eq_right hne]
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

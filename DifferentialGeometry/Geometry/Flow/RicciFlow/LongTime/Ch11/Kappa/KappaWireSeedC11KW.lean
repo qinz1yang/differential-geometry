@@ -3,44 +3,23 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Kappa.KappaSee
 
 set_option autoImplicit false
 
-/-!
-# hK 的 seedScale 形 `hKseed`：producer-closed（S-CH11-KWIRE G3a，后缀 `_C11KW`；INTEGRATION-ONLY）
-
-lead 13:4x 裁定 (b)：v3 `hK` 的未缩放 `LocalKappaWideSupply_C11Q` 强于 κ 线可生产（OPEN-1，小种子 event node 数据）。
-本文件把 `hK` 槽换成 **尺度 wide** 形（`LocalKappaWideScaledSupply_C11Q4b`，`LocalKappaWideAt_C11Q` 逐字多
-`nr t/100 ≤ r`）：
-
-* `seedReducedVolumeScaled_of_blocks_C11KW`：块数据 ⇒ K3（`nodes_of_retention_C11Q6`.1）⇒ K4 尺度
-  （`boundedReducedLengthScaled_of_end_C11Q4`）⇒ K5 尺度（`seedReducedVolumeScaled_of_block_C11Q4`，
-  URE 块），即 `nonempty_pre841Data_of_retention_C11Q6` 的 κ 段；**无 OPEN**。
-* `localKappaWideScaled_of_blocks_C11KW`：K5 尺度 ⇒ 尺度 wide
-  （`localKappaWideScaled_of_reducedVolumeScaled_C11Q4b`）。
-* `hKseed_of_producers_C11KW`：v3 `hK` 槽逐字，结论换成 `LocalKappaWideScaledSupply_C11Q4b F q.delta
-  (diagonalAccuracy_C11S q.delta) q.neckRadius`；**无任何额外 binder**（ADP-1 certified tower ⇒ 块数据，
-  KWIRE G2 `blockData_of_certifiedTower_C11KW`）。
-* `localKappaP6B_of_wideScaled_C11KW`：`L = 1` 时小种子 `r < nr t/100` 空真 ⇒ 尺度 wide ⇒
-  `LocalKappaSupply_P6B`。
--/
-
 noncomputable section
 
 open Set Filter DifferentialGeometry MeasureTheory
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
-open GC.GeneralFlow
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery
 open scoped Manifold ContDiff ENNReal NNReal Topology
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-! ## 1. 尺度 wide 的 congruence / tower transport -/
-
 theorem LocalKappaWideScaledSupply_C11Q4b.congr_C11KW {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {δ δ' : ℝ → ℝ} {α α' : ℝ → ℝ → ℝ} {nr nr' : ℝ → ℝ}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ δ' : ℝ → ℝ} {α α' : ℝ → ℝ → ℝ} {nr nr' : ℝ → ℝ}
     (hδ : ∀ s, 0 ≤ s → δ s = δ' s) (hα : ∀ A s, 0 ≤ s → α A s = α' A s)
     (hnr : ∀ t, 0 ≤ t → nr t = nr' t) (h : LocalKappaWideScaledSupply_C11Q4b F δ α nr) :
     LocalKappaWideScaledSupply_C11Q4b F δ' α' nr' := by
@@ -59,17 +38,14 @@ theorem LocalKappaWideScaledSupply_C11Q4b.congr_C11KW {P : OrientedThreeStage.{u
     exact hlow
 
 theorem LocalKappaWideScaledSupply_C11Q4b.of_tower_eq_C11KW {P : OrientedThreeStage.{u}}
-    {g : P.Metric} {F F' : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ}
+    {g : P.Metric} {F F' : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ}
     {nr : ℝ → ℝ} (h : F'.tower = F.tower) (hW : LocalKappaWideScaledSupply_C11Q4b F' δ α nr) :
     LocalKappaWideScaledSupply_C11Q4b F δ α nr := by
   obtain rfl := rawSurgery_eq_of_tower_eq_C11KW h.symm
   exact hW
 
-/-! ## 2. 块数据 ⇒ K5 尺度 ⇒ 尺度 wide（无 OPEN） -/
-
-/-- **块数据 ⇒ K5（种子尺度）**：`nonempty_pre841Data_of_retention_C11Q6` 的 κ 段。 -/
 theorem seedReducedVolumeScaled_of_blocks_C11KW {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     (N : Pre841NativeData_C11K (fun n => (F.tower.history n).toHistory))
     (rad Df εf cap : ℕ → ℝ) (mf : ℕ → ℕ) (hrad : ∀ m, 0 < rad m)
     (hnr1 : ∀ s, 0 ≤ s → N.params.neckRadius s ≤ 1)
@@ -123,9 +99,8 @@ theorem seedReducedVolumeScaled_of_blocks_C11KW {P : OrientedThreeStage.{u}} {g 
   exact ⟨_, seedReducedVolumeScaled_of_block_C11Q4 (fun A _ => ureBlockKappa_pos_C11Q3 A) hK4
     (seedRegularBlock_of_URE_C11Q4 N.params N.records N.Ctime hure)⟩
 
-/-- **块数据 ⇒ 尺度 wide 供给**（任意 `A L`，种子 `nr t/100 ≤ r`）。 -/
 theorem localKappaWideScaled_of_blocks_C11KW {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     (N : Pre841NativeData_C11K (fun n => (F.tower.history n).toHistory))
     (rad Df εf cap : ℕ → ℝ) (mf : ℕ → ℕ) (hrad : ∀ m, 0 < rad m)
     (hnr1 : ∀ s, 0 ≤ s → N.params.neckRadius s ≤ 1)
@@ -175,17 +150,13 @@ theorem localKappaWideScaled_of_blocks_C11KW {P : OrientedThreeStage.{u}} {g : P
     hdomK3 hdomE hdomU
   exact localKappaWideScaled_of_reducedVolumeScaled_C11Q4b hK5
 
-/-! ## 3. `hKseed_of_producers_C11KW` -/
-
-/-- **`hK` 槽的 seedScale 形（producer-closed）**：v3 `hK` 的 binder 逐字，结论换成尺度 wide。
-`εκ := 1`；无任何额外 binder。 -/
 theorem hKseed_of_producers_C11KW (P : OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ εκ : ClosedBirthConstants → ℝ, (∀ Γ, 0 < εκ Γ) ∧
       ∀ {pB : CutoffParameters} {Γ : ClosedBirthConstants} (Cdist : ℝ≥0) (εReserve : ℝ)
         (T : BlockTower_C11W pB Γ P g Cdist 1 (capWindowRadius_C11E + 1) εReserve),
       (∀ j, BudgetCertificate_C11GT2 pB.recenterConstant Γ.Ctime j (T.block j) (T.lookahead j)
         (T.request j)) →
-      ∀ (F : GC.Interface.RawSurgery P g) (q : CutoffParameters), F.tower = T.toChain.tower →
+      ∀ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters), F.tower = T.toChain.tower →
       (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A T.toChain).delta t ∧
         q.neckRadius t = (chainDiagonal_C11A T.toChain).neckRadius t) →
       (∀ (m : ℕ) (i : Fin (T.toChain.state (m + 1)).native.eventCount) (A : ℝ), 0 < A →
@@ -209,11 +180,8 @@ theorem hKseed_of_producers_C11KW (P : OrientedThreeStage.{u}) (g : P.Metric) :
     rw [(hdiagN _ hm).1.trans (hq _ hm).1.symm]
   · exact (hdiagN t ht).2.trans (hq t ht).2.symm
 
-/-! ## 4. consumer：尺度 wide ⇒ P6B 局部 κ（`L = 1`，小种子空真） -/
-
-/-- `L = 1`：`ρ' ∈ [nr t/100, r]` 非空 ⇒ `nr t/100 ≤ r`，尺度前提自动成立。 -/
 theorem localKappaP6B_of_wideScaled_C11KW {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {nr : ℝ → ℝ}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {nr : ℝ → ℝ}
     (h : LocalKappaWideScaledSupply_C11Q4b F δ α nr) : LocalKappaSupply_P6B F δ α nr := by
   intro A hA
   obtain ⟨κ, hκ, hW⟩ := h A 1 hA one_pos
@@ -221,8 +189,4 @@ theorem localKappaP6B_of_wideScaled_C11KW {P : OrientedThreeStage.{u}} {g : P.Me
   intro n H t p r hr hacc hsmall hvol x hx ρ' hlow hup hball
   exact hW n t p r hr hacc hsmall hvol (hlow.trans hup) x hx ρ' hlow (by rwa [one_mul]) hball
 
-/-- consumer：`hKseed` 槽的输出（某个 `T` 上）⇒ P6B 局部 κ。 -/
-example (P : OrientedThreeStage.{u}) (g : P.Metric) :
-    type_of% (hKseed_of_producers_C11KW P g) := hKseed_of_producers_C11KW P g
-
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

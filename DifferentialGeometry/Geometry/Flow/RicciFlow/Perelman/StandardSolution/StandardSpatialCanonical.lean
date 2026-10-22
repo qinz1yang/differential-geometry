@@ -10,10 +10,10 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 theorem PartialStandardSolution.exists_spatialCanonicalWitness_with_cap_neck_charts_of_age
     {eps : ℝ} (heps : 0 < eps) (hsmall : eps < 1 / 11) :
@@ -57,4 +57,4 @@ theorem StandardSolution.exists_spatialCanonicalWitness_with_cap_neck_charts_of_
     exact ⟨W.enlargeConstants (le_max_right _ _) (le_max_right _ _),
       hW.enlarge_constants (le_max_right _ _) (le_max_right _ _)⟩
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

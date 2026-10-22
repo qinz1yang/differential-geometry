@@ -2,34 +2,13 @@ import DifferentialGeometry.Geometry.Fibration.ActualStageChainEReplacement
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeLimit
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainReplacementApplications
 
-/-!
-# Consumers: FDC01 with the EXACT marker, and FDC02's compactness, on the final closed family
-
-Blueprint `master207B.tex`, FDC01 (B:7157–7243) and FDC02 (B:7246–7283), for an enhanced chain
-`Ĉ : Gaf02ChainE` on the final closed family `LocalChartPacketsC14Z` (projection
-`P.toLocalChartPacketsC14D.toLocalChartPacketsC14`; `Gaf02ChainEJA` projects to it).
-
-* `eventually_fdc01_exact_C14Z_FDC` (LC20's tail, LC02's window): for `q ∈ U_i` with
-  `|η_i(q)| ≤ 4.01Δ`, `t(q) ≤ 4.01Δ`, outside every selected `.38`-zero ball and slim region (the
-  original-coordinate consequences of `q ∈ M₂`), a selected edge index `k ∈ J_e(i)` has
-  `|η_k(q)| < 2Δ`, `ζ_k(q) = 1`, the EXACT marker `v_k(E q) = R_k`, `|u_k(E q)| < 3ΔR_k` and
-  `|u_k(E q)| < 4Δ v_k(E q)`, and (Repl) at `π₂E q` (`v_k(π₂E q) = R_k`, `|u_k(π₂E q)|/R_k < 3Δ`,
-  by `stageQ_edge_repl_FDC`). This is (Repl) except `π₂E(q) ∈ W₂`.
-* `eventually_fdc02_compact_C14Z_FDC`: for every closed `M₂` whose points satisfy those original
-  exclusions, the set `M₂ ∩ V ∩ {x | ∃ k, v_k(E x) = R_k, |u_k(E x)| < 4ΔR_k}` (EDP02's description
-  of `M₂ ∩ X₂` with `W₂` dropped: `π_{Q₂}` keeps the edge blocks) is COMPACT. Composes
-  `Gaf02Chain.fdc02_isCompact_FDC` (limit step, no (JA)) with the exact replacement above.
-
-NOT here: `π₂E(x) ∈ W₂` (BASES), the actual `M₂` (ZSP02, GAF07), `C₂`'s smooth structure (EDP05).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -45,11 +24,6 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] LocalChartPackets.instMetricN LocalChartPackets.instChartedN
   LocalChartPackets.instMetricC
 
-/-- **FDC01 with the EXACT replacement marker on the final closed family** (LC20's tail, LC02's
-window): for an enhanced chain `Ĉ` on the family, `q ∈ U_i`, `|η_i(q)| ≤ 4.01Δ`,
-`t(q) ≤ 4.01Δ`, outside the selected `.38`-zero balls and slim regions, a selected `k ∈ J_e(i)`
-has `|η_k(q)| < 2Δ`, `ζ_k(q) = 1`, `v_k(E q) = R_k`, `|u_k(E q)| < 3ΔR_k`,
-`|u_k(E q)| < 4Δ v_k(E q)`, and (Repl) on `π₂E q`: `v_k(π₂E q) = R_k`, `|u_k(π₂E q)|/R_k < 3Δ`. -/
 theorem eventually_fdc01_exact_C14Z_FDC {Δ β₂ Λ₀ : ℝ} (hΔ : 100 ≤ Δ)
     (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1 / 1000000) (hΛ₀ : 0 < Λ₀) :
     ∃ Lc η₀ : ℝ, 0 < Lc ∧ 0 < η₀ ∧ ∃ w₀ : ℝ, 0 < w₀ ∧
@@ -123,9 +97,6 @@ theorem eventually_fdc01_exact_C14Z_FDC {Δ β₂ Λ₀ : ℝ} (hΔ : 100 ≤ Δ
   refine ⟨k, hk.1, hηk, hζ, hv, h3, hk.2.2.2.2.2, ?_⟩
   exact stageQ_edge_repl_FDC P.toLocalChartPackets k (Ĉ.toChain.E q) hv h3
 
-/-- **FDC02's compactness on the final closed family, modulo `W₂`** (LC20's tail): for an enhanced
-chain `Ĉ` and every closed `M₂` outside the selected `.38`-zero balls and slim regions, the set
-`M₂ ∩ V ∩ {x | ∃ k, v_k(E x) = R_k, |u_k(E x)| < 4ΔR_k}` is compact. -/
 theorem eventually_fdc02_compact_C14Z_FDC {Δ β₂ Λ₀ : ℝ} (hΔ : 100 ≤ Δ)
     (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1 / 1000000) (hΛ₀ : 0 < Λ₀) :
     ∃ Lc η₀ : ℝ, 0 < Lc ∧ 0 < η₀ ∧ ∃ w₀ : ℝ, 0 < w₀ ∧

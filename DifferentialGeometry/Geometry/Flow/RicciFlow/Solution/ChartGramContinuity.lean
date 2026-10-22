@@ -46,7 +46,7 @@ theorem tensor0SFamilyContinuousOnSet.continuousOn_chartGram
 
 end DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow.SolutionOn
+namespace DifferentialGeometry.RicciFlow.SolutionOn
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -66,4 +66,4 @@ theorem continuousOn_chartGram (S : SolutionOn (I := I) (M := M) D)
       (D.carrier ×ˢ (trivializationAt E (TangentSpace I) α).baseSet) :=
   hS.smoothMetric.metricTensor_cont.continuousOn_chartGram α i j
 
-end DifferentialGeometry.PDE.RicciFlow.SolutionOn
+end DifferentialGeometry.RicciFlow.SolutionOn

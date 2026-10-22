@@ -1,20 +1,6 @@
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Uniqueness.TrimmedSeedR5
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Embeddedness.NoSheetCoincidenceR3B
 
-/-!
-# O-MY-R5 G4：R5 本体 `trimmed_morrey_disk_unique_up_to_mobius_R5` + R7 `huniq` 消费面
-
-MY-T §2 Lemma 8（proper subdisk uniqueness）。输入 = scratch `MYD3/R03R05.lean:90` 合同里**实际用到的**前提：
-`q` Morrey、`SmoothDiskExtension q Q`、闭盘 rank、collar `hcol`、`0 < ρ₀ < r₂ < 1`、`u` 是
-`Γ₂ := diskTrace (affineSubdisk q 0 r₂)` 的 Morrey 盘（MYD3 合同里的 `hγ`、`hseparate` 在证明中不需要——
-`hseparate` 由 `hcol` 推出；文件末 `example` 按 MYD3 原形状逐字型对齐）。结论：
-`u = q₂ ∘ mob ∨ u = q₂ ∘ mob ∘ conj`（D-R-MY3-1），且三点归一 ⇒ `u = q₂`（R7 的 `huniq`）。
-
-链：S0 collar 推论 + R3b（`coincidentGermPairs_eq_empty_confHarm_R3B`）→ S1–S3 seed
-（`exists_trimmed_seed_R5`）→ G3 `proper_sheet_continuation_R5` → G2 `degree_one_factor_rigidity_R5` →
-边界连续延拓（`eq_on_closedDisk_of_eq_on_ball_R5`）→ G1 `normalized_uniqueness_of_unique_up_to_mobius_R5`。
--/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -24,7 +10,6 @@ open scoped Topology ContDiff Manifold NNReal ENNReal
 
 namespace DifferentialGeometry.Geometry
 
-/-- 闭盘上两连续映射在开盘上相等 ⇒ 处处相等。 -/
 theorem eq_on_closedDisk_of_eq_on_ball_R5 {Y : Type*} [TopologicalSpace Y] [T2Space Y]
     {f g : closedDisk → Y} (hf : Continuous f) (hg : Continuous g)
     (h : ∀ z : closedDisk, ‖(z : ℂ)‖ < 1 → f z = g z) : ∀ z : closedDisk, f z = g z := by
@@ -68,7 +53,6 @@ theorem eq_on_closedDisk_of_eq_on_ball_R5 {Y : Type*} [TopologicalSpace Y] [T2Sp
   exact tendsto_nhds_unique (((hf.tendsto z).comp hx).congr fun n => h (x n) (hxn n))
     ((hg.tendsto z).comp hx)
 
-/-- Möbius 在闭盘上连续。 -/
 theorem continuousOn_diskMobius_R5 {a : ℂ} (ha : ‖a‖ < 1) (c : ℂ) :
     ContinuousOn (diskMobius_R5 a c) (closedBall 0 1) := by
   intro z hz
@@ -79,7 +63,6 @@ theorem continuousOn_diskMobius_R5 {a : ℂ} (ha : ‖a‖ < 1) (c : ℂ) :
   · fun_prop
   · exact one_sub_conj_mul_ne_zero_R5 ha (mem_closedBall_zero_iff.mp hz)
 
-/-- Möbius 把闭盘映进闭盘。 -/
 theorem diskMobius_mem_closedBall_R5 {a c z : ℂ} (ha : ‖a‖ < 1) (hc : ‖c‖ = 1)
     (hz : z ∈ closedBall (0 : ℂ) 1) : diskMobius_R5 a c z ∈ closedBall (0 : ℂ) 1 := by
   rcases lt_or_eq_of_le (mem_closedBall_zero_iff.mp hz) with h | h
@@ -90,7 +73,6 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]
   [IsManifold 𝓘(ℝ, E) ∞ M]
 
-/-- **G4（R5 本体）**：trimmed Morrey 盘唯一性。 -/
 theorem trimmed_morrey_disk_unique_up_to_mobius_R5 [T3Space M]
     {g : SmoothRiemannianMetric 𝓘(ℝ, E) M} (hdim : Module.finrank ℝ E = 3) {γ : freeLoop M}
     {q : C(closedDisk, M)} (hq : IsMorreyDisk g γ q)
@@ -124,7 +106,6 @@ theorem trimmed_morrey_disk_unique_up_to_mobius_R5 [T3Space M]
       riemannianArea g (diskExtension q) (ball 0 r₂) := by
     rw [riemannianArea_ball_eq_closedBall_R5, riemannianArea_ball_eq_closedBall_R5]
     exact hareaEq.le
-  -- seed 换到 `q` 坐标
   have hr0' : (r₂ : ℂ) ≠ 0 := by exact_mod_cast hr0.ne'
   set W₀ : ℂ := (r₂ : ℂ) * a with hW₀def
   have hW₀ : ‖W₀‖ < r₂ := by
@@ -183,7 +164,6 @@ theorem trimmed_morrey_disk_unique_up_to_mobius_R5 [T3Space M]
   exact ⟨⟨a', c', ha', hc', hmain⟩, fun θ hθ hmark =>
     normalized_uniqueness_of_unique_up_to_mobius_R5 htrinj ⟨a', c', ha', hc', hmain⟩ θ hθ hmark⟩
 
-/-- **R7 `huniq` 消费面**（MYD3:110 的结论形状）：三点归一 ⇒ `u = q₂`。 -/
 theorem trimmed_morrey_disk_normalized_unique_R5 [T3Space M]
     {g : SmoothRiemannianMetric 𝓘(ℝ, E) M} (hdim : Module.finrank ℝ E = 3) {γ : freeLoop M}
     {q : C(closedDisk, M)} (hq : IsMorreyDisk g γ q)
@@ -197,41 +177,5 @@ theorem trimmed_morrey_disk_normalized_unique_R5 [T3Space M]
       u = affineSubdisk q 0 r₂ :=
   fun _ hu hθu => (trimmed_morrey_disk_unique_up_to_mobius_R5 hdim hq hQ hrank hρ₀ hcol hr hr1
     hu).2 θ hθ hθu
-
-/-- 型对齐（consumer）：scratch `MYD3/R03R05.lean:90` 合同 `trimmed_morrey_disk_unique_MYD3` 的逐字形状
-（`diskMobius_MYD3` ↦ `diskMobius_R5`，同式），多出的 `hγ`、`hseparate` 不需要。 -/
-example [T3Space M]
-    {g : SmoothRiemannianMetric 𝓘(ℝ, E) M} {γ : freeLoop M} (hdim : Module.finrank ℝ E = 3)
-    {q : C(closedDisk, M)} (hq : IsMorreyDisk g γ q) (_hγ : IsSmoothEmbeddedLoop (E := E) γ)
-    {Q : ℂ → M} (hQ : SmoothDiskExtension (E := E) q Q)
-    (hrank : ∀ z ∈ Metric.closedBall (0 : ℂ) 1,
-      Function.Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) Q z))
-    (_hseparate : ∀ z : closedDisk, ‖(z : ℂ)‖ < 1 → ∀ θ : loopCircle, q z ≠ γ θ)
-    {ρ₀ r₂ : ℝ} (hρ₀ : 0 < ρ₀) (hcol : ∀ z w : closedDisk, ρ₀ < ‖(z : ℂ)‖ → q z = q w → z = w)
-    (hr : ρ₀ < r₂) (hr1 : r₂ < 1)
-    {u : C(closedDisk, M)} (hu : IsMorreyDisk g (diskTrace (affineSubdisk q 0 r₂)) u) :
-    (∃ a c : ℂ, ‖a‖ < 1 ∧ ‖c‖ = 1 ∧
-      ((∀ z : closedDisk, u z = diskExtension (affineSubdisk q 0 r₂) (diskMobius_R5 a c z)) ∨
-        (∀ z : closedDisk,
-          u z = diskExtension (affineSubdisk q 0 r₂) (diskMobius_R5 a c (conj (z : ℂ)))))) ∧
-      ∀ θ : Fin 3 → loopCircle, Function.Injective θ →
-        (∀ j, diskTrace u (θ j) = diskTrace (affineSubdisk q 0 r₂) (θ j)) →
-        u = affineSubdisk q 0 r₂ :=
-  trimmed_morrey_disk_unique_up_to_mobius_R5 hdim hq hQ hrank hρ₀ hcol hr hr1 hu
-
-/-- 型对齐（consumer）：R7 `huniq`（`MYD3/R06R07.lean:193`）在 `Γ := diskTrace q₂`、`q := q₂` 时的
-逐字形状。 -/
-example [T3Space M]
-    {g : SmoothRiemannianMetric 𝓘(ℝ, E) M} {γ : freeLoop M} (hdim : Module.finrank ℝ E = 3)
-    {q : C(closedDisk, M)} (hq : IsMorreyDisk g γ q)
-    {Q : ℂ → M} (hQ : SmoothDiskExtension (E := E) q Q)
-    (hrank : ∀ z ∈ Metric.closedBall (0 : ℂ) 1,
-      Function.Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) Q z))
-    {ρ₀ r₂ : ℝ} (hρ₀ : 0 < ρ₀) (hcol : ∀ z w : closedDisk, ρ₀ < ‖(z : ℂ)‖ → q z = q w → z = w)
-    (hr : ρ₀ < r₂) (hr1 : r₂ < 1) (θ : Fin 3 → loopCircle) (hθ : Function.Injective θ) :
-    ∀ u : C(closedDisk, M), IsMorreyDisk g (diskTrace (affineSubdisk q 0 r₂)) u →
-      (∀ j, diskTrace u (θ j) = (diskTrace (affineSubdisk q 0 r₂)) (θ j)) →
-      u = affineSubdisk q 0 r₂ :=
-  trimmed_morrey_disk_normalized_unique_R5 hdim hq hQ hrank hρ₀ hcol hr hr1 θ hθ
 
 end DifferentialGeometry.Geometry

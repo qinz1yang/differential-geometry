@@ -1,7 +1,6 @@
 import DifferentialGeometry.Geometry.Measure.ParametricIsometry
 import DifferentialGeometry.Analysis.Integration.Measure.ParamDensityCongruence
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SurvivorChartMetric
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SurvivorChartMetricInner
 
 noncomputable section
 
@@ -9,7 +8,7 @@ open Set Filter Manifold
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.MetricCutCapEvent
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.MetricCutCapEvent
 
 universe u
 variable {P Q : OrientedThreeStage.{u}} {a s : ℝ} (E : MetricCutCapEvent P Q a s)
@@ -29,4 +28,4 @@ theorem paramDensity_eq_of_regularCrossing
     paramDensity E.outputMetric ψ x = paramDensity E.terminal.metric φ x := by
   rw [paramDensity_apply, paramDensity_apply, E.paramGramMatrix_eq_of_regularCrossing hφ hcross]
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.MetricCutCapEvent
+end DifferentialGeometry.RicciFlow.Surgery.Topology.MetricCutCapEvent

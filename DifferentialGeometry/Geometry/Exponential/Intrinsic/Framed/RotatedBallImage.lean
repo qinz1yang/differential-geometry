@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.BallImage
 
-
 set_option autoImplicit false
 noncomputable section
 open Bundle Set Manifold Metric

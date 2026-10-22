@@ -1,13 +1,6 @@
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.Normed.Group.Bounded
 
-
-
-
-
-
-
-
 open Set
 open scoped ContDiff
 
@@ -17,7 +10,6 @@ variable {E F G : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
   [NormedAddCommGroup G] [NormedSpace ℝ G]
-
 
 theorem iteratedFDeriv_comp_affine
     {f : E → F} {s : Set E} {k : ℕ} (hs : IsOpen s)
@@ -37,8 +29,6 @@ theorem iteratedFDeriv_comp_affine
     iteratedFDeriv_comp_add_left] at h
   exact h
 
-
-
 theorem exists_bound_iteratedFDeriv_on_compact
     {f : E → F} {s K : Set E} (hs : IsOpen s)
     (hf : ContDiffOn ℝ ∞ f s) (hK : IsCompact K) (hKs : K ⊆ s) (k : ℕ) :
@@ -49,8 +39,6 @@ theorem exists_bound_iteratedFDeriv_on_compact
       (fun x hx => (iteratedFDerivWithin_of_isOpen k hs hx).symm)
   obtain ⟨C, hC⟩ := hK.exists_bound_of_continuousOn (hc.mono hKs)
   exact ⟨max C 0, le_max_right _ _, fun x hx => (hC x hx).trans (le_max_left _ _)⟩
-
-
 
 theorem exists_bound_iteratedFDeriv_comp_affine_on_compact
     {f : E → F} {s K : Set E} (hs : IsOpen s)

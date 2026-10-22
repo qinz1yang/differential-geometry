@@ -130,7 +130,6 @@ private theorem IsWeaklyMonotoneOnce.of_forall_of_tendsto
   exact ⟨ψ, ψ.continuous, hψ,
     signed_monotone_periodic_of_tendsto (Eventually.of_forall hFsign) hFconverges⟩
 
-
 theorem isClosed_isWeaklyMonotoneOnce :
     IsClosed {σ : C(loopCircle, loopCircle) | IsWeaklyMonotoneOnce σ} := by
   apply IsSeqClosed.isClosed

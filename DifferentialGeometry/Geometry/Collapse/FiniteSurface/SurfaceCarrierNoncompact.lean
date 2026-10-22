@@ -2,30 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceOrientationNo
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceFactorNoncompact
 import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.ProductDistance
 
-/-!
-# The smooth carrier of the NONCOMPACT LFR16 surface factor (LFR28 blocker B2)
-
-`surfaceFactor_smoothCarrier` / `surfaceFactor_smoothCarrier_oriented` (F7-LFR11b G5a/G5b) need a
-compact residual factor `W`. Compactness entered their proofs only through the compactness of the
-zero factor `Z = {(e x).fst = 0}` and through LFR17; the carrier itself (model change
-`Fin 2 → ℝ ⇝ 𝓡 2`, the smooth atlas of `exists_smoothCarrier_metric_with_derivative_orders`, the
-pulled-back metric and its curvature, the G5b orientation) never used it. Here the carrier is
-built over the SUBTYPE distance of `Z` (the smooth atlas does not depend on a metric), so that:
-
-* `surfaceFactor_smoothCarrier_noncompact`: `S` is a smooth surface (model `𝓡 2`), complete and
-  connected, `φ : S ≃ₜ Z` is `C^{k+2}` both ways and an isometry, `S ≃ᵢ W` through
-  `x ↦ (e (φ x)).snd` (`dist_S = dist_W` through `e`), the pulled-back `C^{k+1}` metric `κ` has
-  `sec ≥ 0`, and `(S, ⟨κ⟩)` is a Riemannian manifold (`IsRiemannianManifold`) whose tangent norm is
-  the `κ`-norm — exactly the input shape of LFR24 (`finiteSurface_edge_model_core`).
-* `surfaceFactor_smoothCarrier_oriented_noncompact`: the same, oriented from an orientation of `N`
-  (`nonempty_orientation_of_splittingFactor_homeomorph`: F7-LFR11c's `splittingCarrierOrientation`
-  applied to THIS carrier; F7-LFR11c's `surfaceFactor_oriented_smoothCarrier` orients a different
-  carrier, without the metric clauses).
-* `isRiemannianManifold_of_enorm_mfderiv_eq_cross`: a `C¹` bijection with `C¹` inverse between
-  Riemannian manifolds over different models, norm-preserving on tangent vectors and an
-  isometry of the given distances, transports `IsRiemannianManifold` backwards.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -58,7 +34,6 @@ variable {V E H H' M N : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
   [RiemannianBundle (fun x : M => TangentSpace I x)]
   [RiemannianBundle (fun y : N => TangentSpace J y)]
 
-/-- The inverse of a norm-preserving differentiable bijection preserves norms. -/
 theorem enorm_mfderiv_inverse_eq_cross (f : M → N) (g : N → M)
     (hf : ∀ x, MDifferentiableAt I J f x) (hg : ∀ y, MDifferentiableAt J I g y)
     (hfg : ∀ y, f (g y) = y)
@@ -73,9 +48,6 @@ theorem enorm_mfderiv_inverse_eq_cross (f : M → N) (g : N → M)
         (hiso (g y) _).symm
     _ = ‖w‖ₑ := by rw [hw, hfg y]
 
-/-- **Cross-model transport of `IsRiemannianManifold`.** If `f : M → N` and `g : N → M` are
-mutually inverse `C¹` maps, `f` preserves tangent norms and the distances, and `N` is a Riemannian
-manifold, then so is `M`. -/
 theorem isRiemannianManifold_of_enorm_mfderiv_eq_cross [IsRiemannianManifold J N]
     (f : M → N) (g : N → M) (hf : ContMDiff I J 1 f) (hg : ContMDiff J I 1 g)
     (hfg : ∀ y, f (g y) = y) (hgf : ∀ x, g (f x) = x)
@@ -101,10 +73,6 @@ end Transport
 
 universe u v
 
-/-- **The LFR11 orientation of ANY smooth carrier of the factor (rank one, dimension 3).** If
-`S` is a smooth surface (model `𝓡 2`) and `φ : S ≃ₜ Z` is `C^{k+2}` both ways onto the zero factor
-of an exact line splitting of an ORIENTED 3-manifold `N`, then `S` is orientable: F7-LFR11c's
-`splittingCarrierOrientation` (ordered factor `∂_t` first, `lineSurfaceIndex`) applied to `φ`. -/
 theorem nonempty_orientation_of_splittingFactor_homeomorph {N W : Type u} [MetricSpace N]
     [ChartedSpace E3 N] [IsManifold 𝓘(ℝ, E3) ∞ N]
     [RiemannianBundle (fun x : N => TangentSpace 𝓘(ℝ, E3) x)]
@@ -144,12 +112,6 @@ theorem nonempty_orientation_of_splittingFactor_homeomorph {N W : Type u} [Metri
   obtain ⟨O, -⟩ := exists_manifoldOrientation_eq_of_smoothOrientation (𝓡 2) oS
   exact ⟨manifoldOrientationCast (by simp) O⟩
 
-/-- **B2: the smooth carrier of the noncompact surface factor.** For an exact line splitting
-`e : N ≃ᵢ ℓ²(ℝ × W)` of a complete connected nonnegatively curved 3-manifold (ANY residual factor
-`W`), the zero factor `Z` has a smooth carrier `S` (model `𝓡 2`) with the subtype distance: `S` is
-complete and connected, `φ : S ≃ₜ Z` is `C^{k+2}` both ways and an isometry, `S ≃ᵢ W` through
-`x ↦ (e (φ x)).snd`, the pulled-back `C^{k+1}` metric `κ` has `sec ≥ 0`, and with the bundle
-`⟨κ⟩` the carrier is a Riemannian manifold whose tangent norm is the `κ`-norm. -/
 theorem surfaceFactor_smoothCarrier_noncompact {N W : Type u} [MetricSpace N] [ChartedSpace E3 N]
     [IsManifold 𝓘(ℝ, E3) ∞ N] [RiemannianBundle (fun x : N => TangentSpace 𝓘(ℝ, E3) x)]
     [IsRiemannianManifold 𝓘(ℝ, E3) N] [CompleteSpace N] [ConnectedSpace N]
@@ -194,7 +156,6 @@ theorem surfaceFactor_smoothCarrier_noncompact {N W : Type u} [MetricSpace N] [C
   obtain ⟨hE, -⟩ := exists_finite_order_pullback_metric_of_diffeomorph (k + 1) (k + 2)
     (k + 1) le_rfl le_rfl h' φ₀
   have hk2 : 2 ≤ k := by exact_mod_cast hk
-  -- the smooth atlas (independent of any metric on `ZE`)
   obtain ⟨s, A, hA⟩ : ∃ (s : Set ZE) (A : SmoothCompatibleAtlas E2 ZE s),
       A.IsCompatible (chartAt E2 : ZE → OpenPartialHomeomorph ZE E2) (k + 1 + 1) := by
     let _ : LocallyCompactSpace ZE := ChartedSpace.locallyCompactSpace E2 ZE
@@ -205,7 +166,6 @@ theorem surfaceFactor_smoothCarrier_noncompact {N W : Type u} [MetricSpace N] [C
       exists_smoothCarrier_metric_with_derivative_orders (E := E2) (X := ZE) (K := k + 1)
         (by omega) hE
     exact ⟨s, A, hA⟩
-  -- the carrier over the subtype distance of `Z`
   let _ : MetricSpace ZE := (inferInstance : MetricSpace Z)
   let S := SmoothCarrier A
   have hCs : ContMDiff (𝓡 2) (𝓡 2) ((k + 2 : ℕ) : ℕ∞ω) (SmoothCarrier.toBase A) :=
@@ -234,7 +194,6 @@ theorem surfaceFactor_smoothCarrier_noncompact {N W : Type u} [MetricSpace N] [C
         (mfderiv (𝓡 2) 𝓘(ℝ, P) Φ.toHomeomorph x v)
         (mfderiv (𝓡 2) 𝓘(ℝ, P) Φ.toHomeomorph x w) :=
     fun x v w => hκ x v w
-  -- completeness, connectedness, distances
   have hcZ : CompleteSpace ZE := completeSpace_splittingFactor e
   have hconnZ : ConnectedSpace Z := connectedSpace_splittingFactor e
   have hconnS : ConnectedSpace S :=
@@ -244,7 +203,6 @@ theorem surfaceFactor_smoothCarrier_noncompact {N W : Type u} [MetricSpace N] [C
   let Φi : S ≃ᵢ Z := ⟨Φ.toHomeomorph.toEquiv, Isometry.of_dist_eq hdist⟩
   let ψ : S ≃ᵢ W := Φi.trans (splittingFactorEquiv e).symm
   have hψ : ∀ x, ψ x = (e (Φ.toHomeomorph x : N)).snd := fun _ => rfl
-  -- the Riemannian structures
   let bZ : RiemannianBundle (fun z : Z => TangentSpace 𝓘(ℝ, P) z) :=
     ⟨(inducedMetric G hk hnorm e).toRiemannianMetric⟩
   have hRZ : IsRiemannianManifold 𝓘(ℝ, P) Z :=
@@ -275,8 +233,6 @@ theorem surfaceFactor_smoothCarrier_noncompact {N W : Type u} [MetricSpace N] [C
     Φ.toHomeomorph, Φ.contMDiff, Φ.symm.contMDiff, hdist, ⟨ψ, hψ⟩, κ, hinner, hsecS,
     hRS, hnormS⟩
 
-/-- **B2, oriented.** The carrier of `surfaceFactor_smoothCarrier_noncompact`, oriented from an
-orientation `oN` of `N` (LFR11 orientation clause on this carrier). -/
 theorem surfaceFactor_smoothCarrier_oriented_noncompact {N W : Type u} [MetricSpace N]
     [ChartedSpace E3 N] [IsManifold 𝓘(ℝ, E3) ∞ N]
     [RiemannianBundle (fun x : N => TangentSpace 𝓘(ℝ, E3) x)]

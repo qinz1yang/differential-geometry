@@ -1,7 +1,5 @@
 import DifferentialGeometry.Topology.LoopSpace.RegularTopology
 
-
-
 noncomputable section
 
 open Function ContinuousMap Manifold
@@ -14,7 +12,6 @@ variable {E V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M N : Type*} [TopologicalSpace M] [ChartedSpace E M]
   [TopologicalSpace N] [ChartedSpace V N]
 
-
 def regularLoopPostcompose (f : M → N) (hf : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, V) 1 f)
     (γ : regularLoop E M) : regularLoop V N :=
   ⟨(⟨f, hf.continuous⟩ : C(M, N)).comp γ.val, hf.comp γ.property⟩
@@ -22,8 +19,6 @@ def regularLoopPostcompose (f : M → N) (hf : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, 
 variable [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] [CompactSpace M] [Nonempty M]
   {F G : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
   [NormedAddCommGroup G] [NormedSpace ℝ G]
-
-
 
 theorem continuous_regularLoopPostcompose (e : M → F)
     (he : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, F) ∞ e) (hemb : _root_.Topology.IsEmbedding e)

@@ -1,19 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Dist.PrefixHdistC11G2
 
-/-!
-# traced region 与 E 层数据沿 `K.eventPrefix j T`（S-CH11-HDISTC G0 底层，后缀 `_C11G3`）
-
-P6PFX 的 K 层 `hdist` 经 `Hs := K.eventPrefix j T` 的 E 层 `hscal`；而 P6CE
-`exists_hscal_of_isTracedRegion_P6E` 需要 **E 层** traced region。本文件补两块：
-* `isTracedRegion_eventPrefix_C11G3`：**K → E** 的 traced region 搬运（同一实时刻 `τ ≤ T`、`HEq` 中心、
-  半径 / 深度 / 曲率界不变；`E → K` 方向树内已有 `isTracedRegion_of_eventPrefix_P6M`）。证法 = P6PFX
-  `hasSmallParabolicCurvature_eventPrefix_C11G2`（K0 搬运）同款：球成员 `mem_ball_of_eventPrefix_P6M`、trace 限制
-  `exists_eventPrefixTrace_C11G2`、`isRmBoundedBy` 逐 stage / 逐 event 搬运。
-* `exists_eventPrefixData_C11G3`：K 层种子数据 `(σ, aSeed, Tn, pT, y, seedTrace)`（`Tn ≤ T`）⇒ E 层数据
-  `(sE, aE, Te, pe, yE, seedE)`，满足 `hdist_Kdata_pointwise_eventPrefix_C11G2` 要的全部关系
-  （实时刻相等、`HEq` 中心、种子 trace 逐点相等）。序列层用 `choose` 取出。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -22,7 +8,7 @@ open Set Filter
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -30,7 +16,6 @@ namespace RetainedCoreHistory
 
 variable (K : RetainedCoreHistory.{u})
 
-/-- stage 指标推广：`‖Rm‖² ≤ C²` 在两种指标写法间搬运（`_C11G3`）。 -/
 private theorem rm_sq_bound_congr_C11G3 {H : ObservedHistory.{u}}
     {first last : Fin (H.eventCount + 1)} {hle : first ≤ last} {x : (H.stage last).Carrier}
     (B : BackwardPointTrace H first last hle x) {m m' : Fin (H.eventCount + 1)} (hm : m' = m)
@@ -42,8 +27,6 @@ private theorem rm_sq_bound_congr_C11G3 {H : ObservedHistory.{u}}
   subst hm
   exact h
 
-/-- **traced region 沿 eventPrefix（K → E，`_C11G3`）**：K 的 traced region `(ρ, δ, C)`（时刻 `τ'`、
-中心 `p'`）⇒ E 的同形（同一实时刻 `τ ≤ T`、`HEq` 中心）。 -/
 theorem isTracedRegion_eventPrefix_C11G3 (j : Fin K.eventCount) {T : ℝ}
     (hjT : K.time j.castSucc < T) (hTj : T < K.time j.succ)
     (τ : Icc (0 : ℝ) (K.eventPrefix j T hjT hTj).toHistory.horizon)
@@ -119,10 +102,6 @@ theorem isTracedRegion_eventPrefix_C11G3 (j : Fin K.eventCount) {T : ℝ}
     rw [hx]
     exact hb
 
-/-- **E 层数据（`_C11G3`）**：K 层种子数据 `(σ, aSeed, Tn, pT, y, seedTrace)`，`(Tn : ℝ) ≤ T`
-（K0 种子时刻在 prefix 的 horizon `T` 之内）⇒ E 层 `(sE, aE, Te, pe, yE, seedE)`，与
-`hdist_Kdata_pointwise_eventPrefix_C11G2` / uniform 版要的关系逐字一致：实时刻相等、`HEq` 中心、
-种子 trace 逐点相等（stage 指标 `eIdx`）。 -/
 theorem exists_eventPrefixData_C11G3 (j : Fin K.eventCount) {T : ℝ}
     (hjT : K.time j.castSucc < T) (hTj : T < K.time j.succ)
     {σ aSeed Tn : Icc (0 : ℝ) K.toHistory.horizon} (haT : aSeed ≤ Tn) (hsT : σ ≤ Tn)
@@ -179,4 +158,4 @@ theorem exists_eventPrefixData_C11G3 (j : Fin K.eventCount) {T : ℝ}
 
 end RetainedCoreHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

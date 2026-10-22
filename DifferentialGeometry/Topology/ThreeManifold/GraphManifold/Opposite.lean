@@ -3,24 +3,10 @@ import DifferentialGeometry.Topology.ThreeManifold.Geometrization.OrientationTra
 
 set_option autoImplicit false
 
-/-!
-# Raw graph presentations of the opposite orientation
-
-A raw graph presentation of a compact carrier `W` gives one of `W.opposite`: the cut carrier is
-replaced by its opposite and every other datum is kept. The two orientation conditions survive
-because `Orientation.map` commutes with negation: the quotient map still carries the (negated)
-orientation of the cut carrier to the (negated) orientation of `W`, and the two collars of each
-torus pair still induce opposite boundary orientations.
-
-Combined with the orientation dichotomy and `RawGraphPresentation.transport`, a raw graph
-presentation of a connected closed oriented manifold gives one of every manifold diffeomorphic
-to it, whatever the diffeomorphism does to orientations.
--/
-
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff Topology
-namespace GC.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 universe u
 
 def CircleFibration.opposite {C : CompactCarrier.{u}} {U : TopologicalSpace.Opens C.Carrier}
@@ -172,4 +158,4 @@ theorem rawGraphPresentation_of_diffeomorph {M N : ConnectedClosedOrientedManifo
         Diffeomorph.preservesOrientation_opposite hf
     exact ⟨G.opposite.transport (W' := NoCuts.carrier N) f hp⟩
 
-end GC.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

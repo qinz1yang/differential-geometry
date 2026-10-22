@@ -2,36 +2,23 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.MicroGlueSlice
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceReciprocal
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceScalarControl
 
-/-!
-# CH12-S77, group 1: the time half of the buffer low-curvature estimate
-
-`buffer_lowcurv_S77`: on the slice history, along any backward trace `A` of a point `y` of the slice
-stage (back to a stage `first`), a scalar-curvature bound `R ≤ M` at a time `t₁` of the last slab
-(`M ≥ neckRadius(s.time)⁻²`, so that P2 applies from `M` upward) gives `R ≤ 4 M` at the initial
-(post-surgery) time of EVERY earlier stage along the trace, as long as `4 Ctime M (t₁ - time first) ≤ 1`.
-This is the "P2 time half" of ZT's buffered neighbourhood (D-R3-13): with `M = C₀ / ρ²` it is the
-curvature upper bound `R ≤ 4 C₀ / ρ²` at the births of all traced preimages, which is what turns a
-young cap in the buffer into `h_j ≥ c ρ` (see `[FROZEN] CH12-S77`).  The spatial half is trivial:
-`B(q, 2 a ρ) ⊆ B(p, 2 ρ)` for `a ≤ 1/2`, `q ∈ B(p, ρ)` (`hZ0` doubled ball).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set
-open DifferentialGeometry DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open scoped Manifold ContDiff NNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ}
 
-theorem buffer_lowcurv_S77 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
+theorem buffer_lowcurv_S77 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (s : RegularSlice F.observation) (Ctime : ℝ≥0) (hP2 : P2_O2 Hp Ctime) {M t₁ : ℝ}
     (hM : 0 < M) (hq : (Hp.parameters.neckRadius s.time ^ 2)⁻¹ ≤ M)
     (hlt : (sliceHistoryR_O3 F s).time (Fin.last (sliceHistoryR_O3 F s).eventCount) ≤ t₁)
@@ -69,4 +56,4 @@ theorem buffer_lowcurv_S77 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
     (by nlinarith)
   linarith
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

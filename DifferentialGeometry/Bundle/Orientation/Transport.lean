@@ -3,8 +3,6 @@ import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Topology.LocallyConstant.Basic
 import Mathlib.Basic.Real.Sign
 
-
-
 noncomputable section
 open scoped Topology
 namespace DifferentialGeometry.VectorBundle
@@ -13,7 +11,6 @@ variable {n : ℕ}
 
 variable {V X : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
   [FiniteDimensional ℝ V] [TopologicalSpace X]
-
 
 @[instance_reducible]
 def orientationTopology : TopologicalSpace (Orientation ℝ V (Fin n)) := ⊥
@@ -55,7 +52,6 @@ theorem continuous_orientation_transport (hdim : Module.finrank ℝ V = n)
       hdet.continuousAt.eventually_const_lt hpos
     apply continuous_snd.continuousAt.congr_of_eventuallyEq
     exact hp.mono (fun w hw => (map_orientation_eq_iff hdim w.2 (A w.1).toLinearEquiv).mpr hw)
-
 
 theorem continuousOn_orientation_transport (hdim : Module.finrank ℝ V = n)
     (A : X → V ≃L[ℝ] V) {s : Set X}

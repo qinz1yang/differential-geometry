@@ -3,11 +3,10 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Unif
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CompactPointedChartControl
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PointedMetricErrorJets
 
-
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open DifferentialGeometry.Tensor.Coordinates
 open Bundle Filter Set
@@ -33,7 +32,6 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 private local instance pointedIntrinsicTimeC1 {D : RealTimeInterval}
     (L : PointedFlowData.{u, uE, uH} (I := I) D) : IsManifold I 1 L.M :=
   IsManifold.of_le (I := I) (M := L.M) (n := ∞) (by decide)
-
 
 theorem pointed_error_jets_uniform_on_compacts
     {X : PointedFlowSeq.{u, uE, uH} (I := I)}
@@ -122,7 +120,6 @@ theorem pointed_error_jets_uniform_on_compacts
     (hsource 0).carrier_eq (hsource 0).regular_eq isCompact_Icc
     (fun _ ht => ht.2) F (p : L.M) hU hUt hcoord hQ hQt r
 
-
 theorem exists_pointed_uniform_error_jets
     {X : PointedFlowSeq.{u, uE, uH} (I := I)}
     {L : PointedFlowData.{u, uE, uH} (I := I) X.D} {phi : ℕ → ℕ}
@@ -174,13 +171,13 @@ theorem exists_pointed_uniform_error_jets
       B' C' hBzero hCzero hBderiv (fun q t ht x => (hCderiv q t ht x).2)
       ha (fun t ht => hconv t ht.2) K hK r q
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Filter Set
 open DifferentialGeometry.Tensor.Coordinates DifferentialGeometry.Tensor0SBundle
@@ -280,6 +277,6 @@ theorem pointed_error_jets_uniform_on_compact_closedWindow
   exact uniform_tensor02_covariant_norm_on_compact_closedWindow L hL
     hac hcb hslab₀ hregular₀ hJ hJb F (p : P.M) hU hUt hcoord hQ hQt r
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

@@ -4,28 +4,6 @@ import DifferentialGeometry.Geometry.Collapse.SublevelCore.PointDistanceCoreAppl
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.PointDistanceCoreBinding
 import DifferentialGeometry.Topology.Manifold.OpenSubtypeDiffeomorph
 
-/-!
-# LC61 at a fixed normalized scale: every open ball is the whole normal bundle
-
-Master207A, A:23460 (LC61), noncompact branch, at the normalized scale of LC57. The data are those
-of the LC57 noncompact branch at that scale: LC50's actual maps `j i : U → M i` with the `C¹`
-pullback convergence on the buffered open set `U ⊇ closedBall(n, 10)`; the model radial function
-`ζ` with LC55's errors; a field `V` with LC55's collar bounds; the fibre radius
-`u = c ‖(e.symm ·).2‖` of a diffeomorphism `e : E ≃ N` from a smooth Riemannian vector bundle over a
-compact base with `du(V) > 0` beyond `T₀` (LC54's normal flow: `point_outward_normalFlow_kernel_u_inputs`);
-and selected source radial functions `η i` with LC30's clauses. Then one tail has, for every
-`ρ ∈ [1/5, 2]`, a diffeomorphism of the OPEN distance ball `B(p_i, ρ)` onto the whole total space
-`E` (for the soul's normal bundle: `B(p_i, ρ) ≅ νS ≅ N`).
-
-The proof composes, with ONE model core `D = {ζ ≤ 1}`:
-* LC51/LC48 (`eventually_core_isotopies_of_point_distance_core`): an ambient isotopy of `M i`
-  carries `j i (D)` onto `{η i ≤ ρ}`;
-* LC60 (`exists_open_distance_ball_diffeomorph`): `int {η i ≤ ρ} ≅ B(p_i, ρ)`;
-* the LC61 kernel (`exists_partialDiffeomorph_interior_of_core_isotopies`): `int D ≅ B(p_i, ρ)`;
-* LC55 (`point_distance_core_isotopy_discCore`): `D` is a disc core of `e' = e ∘ H₁⁻¹`;
-* `exists_partialDiffeomorph_discCore_interior`: `int D ≅ E`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -63,11 +41,6 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [∀ b, NormedAddCommGroup (Vb b)] [∀ b, InnerProductSpace ℝ (Vb b)]
   [FiberBundle F Vb] [VectorBundle ℝ F Vb] [IsContMDiffRiemannianBundle IB ∞ F Vb]
 
-/-- **LC61 at a fixed normalized scale** (master207A, A:23460, noncompact branch). With the LC57
-noncompact data at the normalized scale (LC50 maps, the model radial function `ζ`, the collar field
-`V`, the fibre radius `u = c ‖(e.symm ·).2‖` of a bundle diffeomorphism `e : E ≃ N`, and selected
-source radial functions `η i`), one tail has, for every `ρ ∈ [1/5, 2]`, a diffeomorphism of the
-open ball `B(p_i, ρ)`, `p_i = j i n`, onto the whole total space `E`. -/
 theorem eventually_open_ball_bundle_type {m : ℕ} (hdim : Module.finrank ℝ E = m + 1)
     (g : SmoothRiemannianMetric I N) (hNorm : IsMetricNorm g)
     (U : TopologicalSpace.Opens N) (n : U)
@@ -111,7 +84,6 @@ theorem eventually_open_ball_bundle_type {m : ℕ} (hdim : Module.finrank ℝ E 
     ∀ᶠ i in atTop, ∀ ρ ∈ Icc (1 / 5 : ℝ) 2,
       ∃ Ψ : PartialDiffeomorph I (IB.prod 𝓘(ℝ, F)) (M i) (TotalSpace F Vb) ∞,
         Ψ.source = Metric.ball (j i n) ρ ∧ Ψ.target = univ := by
-  -- the fibre radius as an LC55 coordinate
   have hrad := continuous_discCoreRadius_of_isContMDiffRiemannianBundle e
   have hu : Continuous u := (continuous_const.mul hrad).congr fun x => (hue x).symm
   have hucpt : ∀ T, IsCompact {x | u x ≤ T} := by
@@ -133,11 +105,9 @@ theorem eventually_open_ball_bundle_type {m : ℕ} (hdim : Module.finrank ℝ E 
   have hWu' : IsOpen (Wu ∩ {x | 0 < u x}) := hWu.inter (isOpen_lt continuous_const hu)
   have hWuT' : {x | T₀ ≤ u x} ⊆ Wu ∩ {x | 0 < u x} := fun x hx =>
     ⟨hWuT hx, lt_of_lt_of_le hT₀pos hx⟩
-  -- LC51 on the source side
   obtain ⟨_, -, -, hM⟩ := eventually_core_isotopies_of_point_distance_core g hNorm U n hbuffer hSeq
     gSeq hSeqNorm j hj hmetric hconv hεN hclose hlip hWζ hcollarW hζW V hVB hVdir hu hucpt hT₀ hWu'
     hWuT' (hupos.mono inter_subset_right) (hVW.mono inter_subset_left) huV hε η eη hη
-  -- LC55 on the model side: `D` is a disc core, whose interior is the whole bundle
   obtain ⟨-, -, hD2, -, -, T₁, hT₁, hiso⟩ := point_distance_core_isotopy_discCore g hNorm (n : N)
     hεN hclose hlip hWζ hcollarW hζW V hVB hVdir e hc hue hT₀pos hT₀ hWu hWuT hVW huV
   obtain ⟨-, -, -, -, -, -, ed, -, hDdisc⟩ :=
@@ -154,7 +124,6 @@ theorem eventually_open_ball_bundle_type {m : ℕ} (hdim : Module.finrank ℝ E 
   obtain ⟨Hs, -, hHs⟩ := hi ρ hρ
   obtain ⟨J, hJs, hJt, -⟩ := exists_open_distance_ball_diffeomorph hdim (gSeq i) (hSeqNorm i)
     (by linarith only [hε] : (ε : ℝ) < 1 / 4) heη hclη hlipη hWi hCWi hηWi hgradη hρ
-  -- the model embedding `N ⊇ U → M i`
   let ι := openSubtypePartialDiffeomorph I U ⟨n⟩
   let Φ := ι.symm.trans (j i)
   have hDΦ : {x | ζ x ≤ 1} ⊆ Φ.source := by

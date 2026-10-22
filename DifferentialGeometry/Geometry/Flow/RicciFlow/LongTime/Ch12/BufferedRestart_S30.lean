@@ -6,16 +6,15 @@ open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology Set
-open Manifold GC.LongTime
+open DifferentialGeometry.RicciFlow.Surgery.Topology Set
+open Manifold DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff ENNReal
 universe u
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 variable {P : OrientedThreeStage.{u}} {g : P.Metric}
-  {F : GC.Interface.RawSurgery P g} {K : ℕ}
+  {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
 
-/-- Restart persistent cores at a later time `T ≥ start`. -/
 def restartCores_S30 (B : PersistentHyperbolicCores F K) (T : ℝ)
     (hT : B.start ≤ T) : PersistentHyperbolicCores F K where
   count := B.count
@@ -49,7 +48,6 @@ def restartCores_S30 (B : PersistentHyperbolicCores F K) (T : ℝ)
       agrees := fun s hs hTs y hy => p.agrees s hs (hT.trans hTs) y hy
       speed := fun s hs hTs y hy => p.speed s hs (hT.trans hTs) y hy }⟩
 
-/-- Restart buffered cores at a later time `T ≥ start`. -/
 def BufferedPersistentCores.restart_S30 (B : BufferedPersistentCores F K) (T : ℝ)
     (hT : B.start ≤ T) : BufferedPersistentCores F K where
   toPersistentHyperbolicCores := restartCores_S30 B.toPersistentHyperbolicCores T hT
@@ -79,4 +77,4 @@ theorem BufferedPersistentCores.restart_image_S30 (i : Fin B.count) (t : ℝ) (h
 
 end simp
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

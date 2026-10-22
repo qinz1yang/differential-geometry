@@ -4,23 +4,14 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.S7Embed_S86
 
 set_option autoImplicit false
 
-/-! # CH12-O44 G2/G3: slow radius diagonal and the DISJ step `hstep_O44` ([FROZEN] CH12-O44).
-
-* `exists_slow_radius_O44` (G2): a left-continuous step radius `L t = ℓ0 + κ t` (κ t = last level whose
-  time `τ k` is `< t`), open tube `U = ⋃ k, Ioi (τ k) ×ˢ B(ℓ0 + k)`, `L ≤ 1/(2a)`, `L → ∞`, and every
-  fixed-radius "eventually" property `D R t` holds at `R = L t` for late `t`.
-* `patch_mono_alpha_O44`: a `PersistentModelPatch` for `α` is one for any `α' ≥ α ≥ 0` (only `speed`).
-* `hstep_O44` (G3): the hstep binder of [FROZEN v2] CH12-O44 (INV2) from hHG03 and HLOW;
-  αn := 2 / L, Ωn := ΩH ⊓ U, β := αH, Ω' := ΩH; DISJ from `disjoint_fixed_radius_O44`. -/
-
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology Set
-open Manifold GC.LongTime
+open DifferentialGeometry.RicciFlow.Surgery.Topology Set
+open Manifold DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff ENNReal Topology
 universe u
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 theorem exists_slow_radius_O44 (H : FiniteVolumeHyperbolicModel.{u}) {sH : ℝ} (hsH : 0 < sH)
     (a : ℝ → ℝ) (hpos : ∀ t, sH ≤ t → 0 < a t) (hanti : AntitoneOn a (Ici sH))
@@ -103,7 +94,7 @@ theorem exists_slow_radius_O44 (H : FiniteVolumeHyperbolicModel.{u}) {sH : ℝ} 
     exact hT1 (j + 1) t (by linarith [hT1τ j])
 
 theorem patch_mono_alpha_O44 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {H : FiniteVolumeHyperbolicModel.{u}} {T : ℝ} (hT : 0 < T)
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {H : FiniteVolumeHyperbolicModel.{u}} {T : ℝ} (hT : 0 < T)
     {α α' : ℝ → ℝ} (hαα : ∀ t, T ≤ t → 0 ≤ α t ∧ α t ≤ α' t)
     {domain : ℝ → TopologicalSpace.Opens H.Carrier}
     {f : (t : ℝ) → T ≤ t → H.Carrier → (postStage F.observation t).Carrier} {t₀ : ℝ} {x₀ : H.Carrier}
@@ -121,7 +112,7 @@ theorem patch_mono_alpha_O44 {P : OrientedThreeStage.{u}} {g : P.Metric}
       gcongr }⟩
 
 theorem hstep_O44 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (K : ℕ)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ)
     (hHG03 : ∀ H : FiniteVolumeHyperbolicModel.{u}, Nonempty (HyperbolicTruncation H))
     (HLOW : ∀ (H : FiniteVolumeHyperbolicModel.{u}) (sH : ℝ) (hsH : 0 < sH) (αH : ℝ → ℝ)
       (ΩH : TopologicalSpace.Opens (ℝ × H.Carrier))
@@ -298,4 +289,4 @@ theorem hstep_O44 {P : OrientedThreeStage.{u}} {g : P.Metric}
   · intro t i hi hn hT
     exact (hTd t hT hn i hi hn).mono_right (image_mono (hsl t hn).le)
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

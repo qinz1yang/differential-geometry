@@ -1,18 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.SplittingOrientation
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceOrientation
 
-/-!
-# The oriented smooth carrier of a (possibly noncompact) surface factor
-
-Consumer of the general-rank LFR11 orientation clause (`exists_oriented_smoothCarrier_splittingFactor`)
-in the rank-one 3-dimensional case, WITHOUT compactness of the residual factor: for an exact line
-splitting `e : N ≃ᵢ ℓ²(ℝ × W)` of an oriented 3-manifold with a `C^{k+1}` metric, the zero factor
-`Z` has a smooth carrier `S` modelled on `𝓡 2`, `C^{k+2}`-diffeomorphic to `Z`, with a
-`ManifoldOrientation (𝓡 2) S 2`; the orientation is the one for which `(∂_t, dι dφ b)` is positive
-in `N` exactly when `b` is (`surfaceFactor_oriented_smoothCarrier`). This is the orientation input
-(`o : ManifoldOrientation (𝓡 2) Z 2`) of LFR24 needed by LFR28 I6(c).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -37,13 +25,11 @@ local instance nezero_finrank_euclidean_three_orientNC_F7LFR11c :
 
 universe u
 
-/-- The index identification `Fin 1 ⊕ Fin 2 ≃ Fin 3` (normal direction first). -/
 def lineSurfaceIndex :
     Fin 1 ⊕ Fin (finrank ℝ (EuclideanSpace ℝ (Fin 2))) ≃
       Fin (finrank ℝ (EuclideanSpace ℝ (Fin 3))) :=
   finSumFinEquiv.trans (finCongr (by simp))
 
-/-- **The oriented smooth carrier of the surface factor (no compactness).** -/
 theorem surfaceFactor_oriented_smoothCarrier {N W : Type u} [MetricSpace N] [ChartedSpace E3 N]
     [IsManifold 𝓘(ℝ, E3) ∞ N] [RiemannianBundle (fun x : N => TangentSpace 𝓘(ℝ, E3) x)]
     [IsRiemannianManifold 𝓘(ℝ, E3) N] [CompleteSpace N] [SecondCountableTopology N]
@@ -80,7 +66,6 @@ theorem surfaceFactor_oriented_smoothCarrier {N W : Type u} [MetricSpace N] [Cha
       (smoothOrientationOfManifoldOrientation (𝓡 3) (manifoldOrientationCast (by simp) oN))
   exact ⟨S, mS, cS, iS, φ, hφ, hφs, hbij, oS, hiff, _, rfl⟩
 
-/-- The surface factor's carrier is orientable (the `Nonempty` form used by LFR17/LFR24). -/
 theorem surfaceFactor_smoothCarrier_orientable {N W : Type u} [MetricSpace N] [ChartedSpace E3 N]
     [IsManifold 𝓘(ℝ, E3) ∞ N] [RiemannianBundle (fun x : N => TangentSpace 𝓘(ℝ, E3) x)]
     [IsRiemannianManifold 𝓘(ℝ, E3) N] [CompleteSpace N] [SecondCountableTopology N]

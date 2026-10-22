@@ -14,7 +14,7 @@ noncomputable section
 open Set
 open scoped NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -135,7 +135,6 @@ theorem uniformDebitSurgeryStepStrong_of_strongNecks_of_fineCutNeckSupplyStrong
           (fun j y t ht hy => hgradH j y t ht (hqh.trans_lt hy)) hstrongEv hncH G L hsing
           (p₀.withNeckRadius ρ' hρ') hG (fun y t ht hy => hderG y t ht (hqh.trans_lt hy))
           (fun y t ht hy => hgradG y t ht (hqh.trans_lt hy)) hstrongG hncG P' hεPη Q hKQ))
-  -- Project conjunctions directly to keep elimination of the dependent factory result small.
   rcases hFactoryRest with ⟨ρ, hFactoryRest⟩
   rcases hFactoryRest with ⟨hρ, hFactoryRest⟩
   have hρle := And.left hFactoryRest
@@ -232,6 +231,6 @@ theorem uniformDebitSurgeryStepStrong_of_strongNecks_of_fineCutNeckSupplyStrong
       ((congrFun hpρ' s).le.trans ((hρle s hs0).trans (congrFun hpρ s).le))
   · exact exists_compact_volume_debit_of_incoming_eq Eappend G L hEG hEL _ hvol
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end

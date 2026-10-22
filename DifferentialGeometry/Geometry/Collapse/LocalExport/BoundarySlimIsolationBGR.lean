@@ -1,23 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceFibresV2
 import DifferentialGeometry.Topology.Maps.SaturatedFaces
 
-/-!
-# BCG07 F5 / F5z, part 1: isolation of the base value of a saturated regular zero set
-(lane S-BCG-ROWS; generic, any smooth manifolds)
-
-* `mfderiv_surjective_of_isSmoothEmbedding_BGR`: a smooth embedding `φ : ℝ¹ × F → M` between
-  manifolds of the same dimension has onto differential (injective + `finrank` count);
-* `mfderiv_comp_vertical_BGR`, `mfderiv_comp_horizontal_BGR`: the differential of `Fd ∘ φ` at
-  `(0, z₀)` on the vertical `(0, b)` and horizontal `(a, 0)` directions;
-* `exists_isOpen_slice_isolated_BGR`: if `Fd ∘ φ ≡ c` on the slice `{0} × F` and `d Fd ≠ 0` at
-  `φ (0, z₀)`, then `Fd (φ (s e₁, z₀)) = c` only at `s = 0` near `0`;
-* **`exists_isOpen_inter_image_zero_eq_singleton_BGR`**: for a smooth product chart
-  (`SmoothProductChartAt_BIFc`, `k = 1`) of `f` at `w`, a smooth `Fd` equal to `c` on the fibre
-  over `w`, the level `{Fd = c} ∩ X` saturated over `f`, and `d Fd ≠ 0` at a fibre point, the base
-  value `w` is isolated in `f '' ({Fd = c} ∩ X)` — the `hiso` input of the closed chapter's
-  `eq_fiber_of_isPreconnected_of_isolated` (ZSP03 `j = 3`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -38,8 +21,6 @@ variable {EM HM M : Type*} [NormedAddCommGroup EM] [NormedSpace ℝ EM] [FiniteD
   {EF HF F : Type*} [NormedAddCommGroup EF] [NormedSpace ℝ EF] [FiniteDimensional ℝ EF]
   [TopologicalSpace HF] {IF : ModelWithCorners ℝ EF HF} [TopologicalSpace F] [ChartedSpace HF F]
 
-/-- A smooth embedding of a product `ℝ¹ × F` onto a neighbourhood-sized piece of an `M` of the same
-dimension has onto differential at every point. -/
 theorem mfderiv_surjective_of_isSmoothEmbedding_BGR
     {φ : EuclideanSpace ℝ (Fin 1) × F → M}
     (hφ : IsSmoothEmbedding ((𝓡 1).prod IF) IM ∞ φ)
@@ -58,8 +39,6 @@ theorem mfderiv_surjective_of_isSmoothEmbedding_BGR
     (f := (mfderiv ((𝓡 1).prod IF) IM φ q).toLinearMap)).mp hinj
 
 omit [FiniteDimensional ℝ EM] [FiniteDimensional ℝ EF] in
-/-- The differential of `Fd ∘ φ` at `(0, z₀)` vanishes on the vertical directions `(0, b)` when
-`Fd ∘ φ` vanishes on the slice `{0} × F`. -/
 theorem mfderiv_comp_vertical_BGR
     {φ : EuclideanSpace ℝ (Fin 1) × F → M} (hφ : IsSmoothEmbedding ((𝓡 1).prod IF) IM ∞ φ)
     {Fd : M → ℝ} (hFd : ContMDiff IM 𝓘(ℝ, ℝ) ∞ Fd) {z₀ : F} {c : ℝ}
@@ -86,7 +65,6 @@ theorem mfderiv_comp_vertical_BGR
   exact h2.symm
 
 omit [FiniteDimensional ℝ EM] [FiniteDimensional ℝ EF] in
-/-- The horizontal part: `D(Fd ∘ φ)(0, z₀)(a, 0) = D(t ↦ Fd (φ (t, z₀)))(0) a`. -/
 theorem mfderiv_comp_horizontal_BGR
     {φ : EuclideanSpace ℝ (Fin 1) × F → M} (hφ : IsSmoothEmbedding ((𝓡 1).prod IF) IM ∞ φ)
     {Fd : M → ℝ} (hFd : ContMDiff IM 𝓘(ℝ, ℝ) ∞ Fd) {z₀ : F} (a : EuclideanSpace ℝ (Fin 1)) :
@@ -120,10 +98,6 @@ theorem mfderiv_comp_horizontal_BGR
     rfl
   exact h3.symm.trans h2
 
-/-- **A regular zero of `Fd` that contains a whole slice is isolated along the base direction**:
-if `φ : ℝ¹ × F → M` is a smooth embedding between manifolds of the same dimension, `Fd` smooth with
-`Fd ∘ φ = 0` on `{0} × F` and `d Fd ≠ 0` at `φ (0, z₀)`, then `Fd (φ (s e₁, z₀)) = 0` only at
-`s = 0` for `s` near `0`. -/
 theorem exists_isOpen_slice_isolated_BGR
     {φ : EuclideanSpace ℝ (Fin 1) × F → M} (hφ : IsSmoothEmbedding ((𝓡 1).prod IF) IM ∞ φ)
     (hdim : Module.finrank ℝ EM = 1 + Module.finrank ℝ EF)
@@ -194,10 +168,6 @@ theorem exists_isOpen_slice_isolated_BGR
 
 variable {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
 
-/-- **Isolation of the base value of a regular zero set that is saturated over a product chart**:
-`f` has a smooth product chart (`k = 1`, fibre `F`) at `w`, `Fd` is smooth and vanishes on the
-fibre `X ∩ f⁻¹{w}`, `{Fd = 0} ∩ X` is saturated (a union of whole `f`-fibres inside `X`), and
-`d Fd ≠ 0` at a point `p` of the fibre; then `w` is isolated in `f '' ({Fd = 0} ∩ X)`. -/
 theorem exists_isOpen_inter_image_zero_eq_singleton_BGR
     {f : M → H} {X : Set M} {B : Set H} {w : H}
     (hchart : SmoothProductChartAt_BIFc IM IF (F := F) 1 f X B w) (hB : f '' X ⊆ B)

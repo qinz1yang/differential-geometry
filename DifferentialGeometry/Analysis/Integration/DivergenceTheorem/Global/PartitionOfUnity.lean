@@ -9,7 +9,6 @@ import Mathlib.Geometry.Manifold.PartitionOfUnity
 import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
 import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
 
-
 noncomputable section
 
 open Bundle Manifold Set MeasureTheory

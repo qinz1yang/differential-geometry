@@ -6,6 +6,7 @@ import DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.N
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.Extension
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.DiagonalInverse.Existence
 import Mathlib.Topology.OpenPartialHomeomorph.Composition
+
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false

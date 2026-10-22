@@ -64,8 +64,6 @@ theorem isInnerDirection_iff {g : SmoothRiemannianMetric I M}
         intrinsicGeodesic (I := I) g hEnorm p v s ∈ maxSliceLocus I C := by
   simp only [IsInnerDirection, expMapIntrinsic_smul_eq_intrinsicGeodesic]
 
-
-
 theorem exists_nearest_relBoundary
     {g : SmoothRiemannianMetric I M} (hEnorm : IsMetricNorm (I := I) g)
     {C : Set M} (hC : IsTotallyConvex (I := I) g C) (hCcomp : IsCompact C)
@@ -102,8 +100,6 @@ theorem ball_inter_subset_maxSliceLocus {C : Set M} (x : M) {ρ : ℝ}
     exact hyb
   linarith
 
-
-
 omit [T2Space (TangentBundle I M)] in
 theorem eventually_mem_maxSliceLocus_of_inner_pos
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
@@ -132,8 +128,6 @@ theorem eventually_mem_maxSliceLocus_of_inner_pos
   refine ball_inter_subset_maxSliceLocus q hdist ⟨?_, hbC⟩
   rw [Metric.mem_ball, dist_comm]
   exact hlt
-
-
 
 theorem eventually_not_mem_maxSliceLocus_of_back
     {g : SmoothRiemannianMetric I M} (hEnorm : IsMetricNorm (I := I) g)
@@ -187,8 +181,6 @@ theorem eventually_not_mem_maxSliceLocus_of_back
   have harg : s / (s + ε) * (-ε - s) + s = 0 := by linear_combination -hkey
   rw [harg, hzero] at hpN
   exact hp.2 hpN
-
-
 
 theorem eventually_not_mem_maxSliceLocus_of_inner_neg
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)

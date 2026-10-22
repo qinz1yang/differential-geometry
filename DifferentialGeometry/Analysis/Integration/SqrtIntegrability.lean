@@ -60,7 +60,6 @@ theorem integral_sqrt_le_of_sub_mul_le {f : ℝ → ℝ} {a b A : ℝ}
   rw [← Real.sqrt_eq_rpow] at hle
   exact hle.trans_eq (by ring)
 
-
 end DifferentialGeometry.Analysis
 
 end

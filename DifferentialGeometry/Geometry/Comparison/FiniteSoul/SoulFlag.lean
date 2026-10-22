@@ -2,26 +2,6 @@ import DifferentialGeometry.Geometry.Comparison.FiniteSoul.RelativeShaveDrop
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulStrictOutward
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ExhaustionConsumers
 
-/-!
-# SOUL3: the finite soul with strict outward directions, any dimension (CMS3-REL, G4)
-
-Lane CMS3-REL, frozen interface SOUL3 of `build-logs/scratch/D-CMS3/FiniteSoulThreeInterfaces.lean`
-(`exists_finite_soul_strict_outward`, LFR45 first clause; design §0 decision 5, §3 SOUL3, review §8).
-
-* `exists_soul_flag_of_isCompact` (the flag): every nonempty compact totally convex `C` contains a
-  nonempty compact totally convex `S` with empty relative boundary such that every `q ∈ C \ S` has a unit
-  vector with negative pairing against all minimizing directions to `S`. Strong induction on the
-  relative dimension: if `B = relBoundary C ≠ ∅`, DROP gives the argmax set `C₁` of `h = d(·, B)` of
-  strictly smaller relative dimension; points of `C \ C₁` are handled by S-SEP (kernel K2
-  `exists_unit_strict_outward_of_lt`) with `φ = -h`, convex along the arcs of `C` by the REL binding —
-  no boundary exception (review §3).
-* `exists_finite_soul_strict_outward` (SOUL3, verbatim): the flag started at
-  `C₀ = {rayExhaustion o ≤ 0}` (compact, totally convex, CMS-A); points off `C₀` are handled by K2 with
-  `C = M`, `φ = rayExhaustion o`. The terminal set is a compact connected totally convex totally geodesic
-  `C^r` slice without relative boundary, of dimension `< dim` (a full-dimensional one would be open and
-  closed in the connected noncompact `M`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -45,7 +25,6 @@ attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddC
 
 variable {r : ℕ∞}
 
-/-- **The flag** (`3 ≤ r`, `sec ≥ 0`, any dimension). -/
 theorem exists_soul_flag_of_isCompact [NeZero (Module.finrank ℝ E)]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 3 ≤ r)
@@ -87,7 +66,6 @@ theorem exists_soul_flag_of_isCompact [NeZero (Module.finrank ℝ E)]
     · refine ⟨C, subset_rfl, hCne, hCc, hconv, not_nonempty_iff_eq_empty.1 hB,
         fun q hq hqS => absurd hq hqS⟩
 
-/-- **SOUL3** (`3 ≤ r`, i.e. `m ≥ 4`; LFR45 asks `m ≥ 8`). The frozen D-CMS3 statement, verbatim. -/
 theorem exists_finite_soul_strict_outward [NeZero (Module.finrank ℝ E)] [NoncompactSpace M]
     [ConnectedSpace M]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))

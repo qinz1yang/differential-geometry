@@ -6,7 +6,6 @@ import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
 
 noncomputable section
 
-
 open Bundle Manifold Set Metric Module
 open scoped Manifold Topology ContDiff RealInnerProductSpace
 

@@ -140,7 +140,6 @@ theorem contMDiff_isometryEquiv
     rfl
   exact contMDiff_isometryEquiv_of_covering q p hq hp hqs hps hqball' hpball' hqd hpd.contMDiff aN
 
-
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 private local instance : MeasurableSpace N := borel N

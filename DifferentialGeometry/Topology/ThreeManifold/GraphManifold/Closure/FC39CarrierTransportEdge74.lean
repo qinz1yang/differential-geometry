@@ -1,36 +1,18 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39CarrierTransportCircle74
 import DifferentialGeometry.Topology.Embedding.Diffeomorph
 
-/-!
-# Draft 74, D74-6: transport of the edge disk bundle between carriers of the same kind
-
-Lane C14-REG-CHAIN (by C14-REG-CHAINc), G19 (bundle package of `FC39RowsV2.transport74`, second
-half of G16). The edge bundle's `fibre_disk` asks for `IsSmoothEmbedding (𝓡∂ 2) W.model ∞ φ`; the
-tree composes embeddings with diffeomorphisms of ONE model (`IsSmoothEmbedding.diffeomorph_comp`),
-so the transport is stated for carriers of the SAME kind (`W₀.kind = W₁.kind`; the only case in
-which a carrier diffeomorphism is used by the rows). Every other field transports as for the
-circle bundle (G16):
-
-* `isSmoothEmbedding_comp_carrier_R74`: `e ∘ φ` is a smooth embedding into `W₁` (same kind);
-* `Diffeomorph.image_restrictOpens74`: the points of `Φ(U)` with a property of their
-  `Φ⁻¹`-preimage are the `Φ`-image of the points of `U` with that property;
-* **`EdgeBundle.mapCarrier74 e hk P`**: source `e(P.source)`, projection `P.proj ∘ e⁻¹`, height
-  `P.height ∘ e⁻¹`, the same base / level / compact base (rank two, properness and the whole disk
-  fibres carried by `e`), with `mapCarrier74_edgePiece` (`M^edge` is the image).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold TopologicalSpace
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 section Generic
 
@@ -39,8 +21,6 @@ variable {EN HN EN' HN' : Type*} [NormedAddCommGroup EN] [NormedSpace ℝ EN] [T
   {I : ModelWithCorners ℝ EN HN} {I' : ModelWithCorners ℝ EN' HN'} {N N' : Type*}
   [TopologicalSpace N] [ChartedSpace HN N] [TopologicalSpace N'] [ChartedSpace HN' N']
 
-/-- The points of `Φ(U)` whose `Φ⁻¹`-preimage satisfies `Q` are the `Φ`-image of the points of
-`U` satisfying `Q`. -/
 theorem _root_.Diffeomorph.image_restrictOpens74 (Φ : N ≃ₘ⟮I, I'⟯ N') (U : Opens N)
     (Q : U → Prop) :
     Subtype.val '' {x : Φ.imageOpens74 U | Q (Φ.restrictOpens74 U x)} =
@@ -59,7 +39,6 @@ end Generic
 
 variable {W₀ W₁ : CompactCarrier.{u}}
 
-/-- **A smooth embedding followed by a carrier diffeomorphism** (carriers of the same kind). -/
 theorem isSmoothEmbedding_comp_carrier_R74 {EQ HQ : Type*} [NormedAddCommGroup EQ]
     [NormedSpace ℝ EQ] [TopologicalSpace HQ] {IQ : ModelWithCorners ℝ EQ HQ} {Q : Type*}
     [TopologicalSpace Q] [ChartedSpace HQ Q]
@@ -72,17 +51,14 @@ theorem isSmoothEmbedding_comp_carrier_R74 {EQ HQ : Type*} [NormedAddCommGroup E
   subst hk
   exact hφ.diffeomorph_comp e
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 attribute [local instance] diskChartsBase_FC39P0
 
 variable {W₀ W₁ : CompactCarrier.{u}}
 
-/-- **The edge disk bundle transported along `e`** (carriers of the same kind; D74-6, bundle
-package): source `e(P.source)`, projection `P.proj ∘ e⁻¹`, height `P.height ∘ e⁻¹`, the same base,
-level and compact base. -/
 def EdgeBundle.mapCarrier74 (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.model⟯ W₁.Carrier)
     (hk : W₀.kind = W₁.kind) (P : EdgeBundle W₀) : EdgeBundle W₁ where
   Base := P.Base
@@ -139,17 +115,15 @@ def EdgeBundle.mapCarrier74 (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.model⟯
   cbase_compact := P.cbase_compact
   cbase_domain := P.cbase_domain
 
-/-- The transported actual edge piece `M^edge` is the image of the edge piece. -/
 theorem EdgeBundle.mapCarrier74_edgePiece (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.model⟯ W₁.Carrier)
     (hk : W₀.kind = W₁.kind) (P : EdgeBundle W₀) :
     (P.mapCarrier74 e hk).edgePiece = e '' P.edgePiece :=
   e.image_restrictOpens74 P.source (fun y => P.proj y ∈ P.cbase ∧ P.height y ≤ P.level)
 
-/-- The transported height and projection are the pulled-back ones. -/
 theorem EdgeBundle.mapCarrier74_height (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.model⟯ W₁.Carrier)
     (hk : W₀.kind = W₁.kind) (P : EdgeBundle W₀) (x : (P.mapCarrier74 e hk).source) :
     (P.mapCarrier74 e hk).height x = P.height (e.restrictOpens74 P.source x) ∧
       (P.mapCarrier74 e hk).proj x = P.proj (e.restrictOpens74 P.source x) :=
   ⟨rfl, rfl⟩
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

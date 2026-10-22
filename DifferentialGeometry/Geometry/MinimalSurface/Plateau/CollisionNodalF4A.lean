@@ -5,23 +5,6 @@ import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PreparedSheetComplex
 import DifferentialGeometry.Analysis.Elliptic.HarmonicMap.AnalyticRegularityF3C
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Embeddedness.SheetCoincidenceDiskR3B
 
-/-!
-# F4-a（`_F4A`）G2：解析 Morrey 盘 ⇒ pairwise collision nodal（R9 的 S8，`IsCollisionNodal_FIX2`，Ico 版）
-
-`pairwise_nodal_of_analytic_morrey_F4A`：`F : ℂ → M` 在 `ball 0 1` 上光滑、conformal、harmonic、浸入、
-像在开集 `P` 内，且对 analytic atlas `𝒜` 的每个 chart `e` 满足 F3C 结论形
-`AnalyticOn ℝ (e ∘ F) (ball 0 1 ∩ F⁻¹' (e.source ∩ P))`（`morrey_disk_analytic_F3C`），并且没有开 sheet 包含
-（R3b：`coincidentGermPairs = ∅` 的形式，`no_open_sheet_inclusion_of_coincidentGermPairs_eq_empty_R3B`）
-⇒ 内部每对碰撞点 `z ≠ w`、`F z = F w` 都有 `IsCollisionNodal_FIX2 F z w`。
-
-**消除 FIX2 G4 记录的两处差别**：同半径球版（`ballify_F4A`：每条弧取退出参数、线性重参数化，使
-`{z' ∈ ball z ρ | ∃ w' ∈ ball w ρ, F z' = F w'}` 恰为弧的并），横截条款用 `Surjective coprod`
-（`dw ≠ 0` ⇒ 横截，`fderiv_height_diff_eq_zero_F4A`；横截碰撞走隐函数）。
-
-证明链：chart `e ∈ 𝒜` ⇒ `chart_transfer_F4A`（模型空间 `(g', e ∘ F)`）⇒ 横截 / 切向二分
-（`collision_arcs_model_F4A`）⇒ `ballify_F4A` ⇒ 逐字对上 `IsCollisionNodal_FIX2`。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -40,8 +23,6 @@ section Pred
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace E M]
 
-/-- `IsCollisionNodal_FIX2` 的加强：每条半弧在 `Icc 0 ρ` 上 `C^∞`（R14 / R11-RT 的 up-to-endpoint 输入，
-D-R-MY4-15）。 -/
 def IsCollisionNodalSm_F4A (F : ℂ → M) (z w : ℂ) : Prop :=
   ∃ (ρ : ℝ) (k : ℕ) (Γ : Fin (2 * k) → ℝ → ℂ) (v : Fin (2 * k) → ℂ), 0 < ρ ∧ 1 ≤ k ∧
     Disjoint (Metric.ball z ρ) (Metric.ball w ρ) ∧
@@ -70,8 +51,6 @@ end Pred
 variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-/-- **G2 / G3**：解析 Morrey 盘（F3C 结论形）的内部逐对碰撞都有 `IsCollisionNodal_FIX2`（Ico 版、同半径球），
-并且每条半弧在 `Icc 0 ρ` 上 `C^∞`（`IsCollisionNodalSm_F4A`）。 -/
 theorem pairwise_nodal_smooth_of_analytic_morrey_F4A (hd3 : Module.finrank ℝ E = 3)
     {P : Set M} (hPo : IsOpen P) {𝒜 : Set (OpenPartialHomeomorph M E)}
     (h𝒜 : IsAnalyticCompatibleAtlas_F3A P 𝒜) {G : SmoothRiemannianMetric 𝓘(ℝ, E) M}
@@ -132,7 +111,6 @@ theorem pairwise_nodal_smooth_of_analytic_morrey_F4A (hd3 : Module.finrank ℝ E
   let Rfun : ℂ → ℂ → Prop := fun z' w' => F z' = F w'
   let Tfun : ℂ → ℂ → Prop := fun z' w' =>
     Function.Surjective ((Tmap z').coprod (-(Tmap w')))
-  -- 局部单射半径
   obtain ⟨rz, hrz, hinjz⟩ := exists_injOn_ball_of_injective_fderiv_F4A
     (((hX'.contMDiffAt (hs'o.mem_nhds hzs')).contDiffAt).of_le (by norm_num)) (hrankX z hzs')
   obtain ⟨rw, hrw, hinjw⟩ := exists_injOn_ball_of_injective_fderiv_F4A
@@ -189,7 +167,6 @@ theorem pairwise_nodal_smooth_of_analytic_morrey_F4A (hd3 : Module.finrank ℝ E
     exact ((hsmooth m).comp (contDiff_const.mul contDiff_id).contDiffOn hmaps).congr
       (fun r _ => hΓ r)
 
-/-- **G2**：`IsCollisionNodal_FIX2` 形（`C¹` 半弧，S8 冻结形）。 -/
 theorem pairwise_nodal_of_analytic_morrey_F4A (hd3 : Module.finrank ℝ E = 3)
     {P : Set M} (hPo : IsOpen P) {𝒜 : Set (OpenPartialHomeomorph M E)}
     (h𝒜 : IsAnalyticCompatibleAtlas_F3A P 𝒜) {G : SmoothRiemannianMetric 𝓘(ℝ, E) M}
@@ -209,9 +186,6 @@ theorem pairwise_nodal_of_analytic_morrey_F4A (hd3 : Module.finrank ℝ E = 3)
     z hz w hw hzw h).toFIX2
 
 open DifferentialGeometry.Analysis.Elliptic.HarmonicMap DifferentialGeometry.Topology in
-/-- **G2 的 consumer**：`F = diskExtension u`（`u` 是 analytic 度量下的 Morrey 盘）+ F3C
-（`morrey_disk_analytic_F3C`）+ R3b（`coincidentGermPairs = ∅`）+ rank ⇒ S8 的 `nodal` 字段形
-`∀ z w ∈ D°, z ≠ w → F z = F w → IsCollisionNodal_FIX2 F z w`（加强为 `C^∞` 半弧）。 -/
 theorem pairwise_nodal_smooth_of_morrey_disk_F4A [T2Space M] (hd3 : Module.finrank ℝ E = 3)
     {P : Set M} (hPo : IsOpen P) {𝒜 : Set (OpenPartialHomeomorph M E)}
     (h𝒜 : IsAnalyticCompatibleAtlas_F3A P 𝒜) {G : SmoothRiemannianMetric 𝓘(ℝ, E) M}
@@ -229,7 +203,6 @@ theorem pairwise_nodal_smooth_of_morrey_disk_F4A [T2Space M] (hd3 : Module.finra
         ⟨V₁, V₂, h₁, h₂, hne, hdisj, hV₁, hV₂, hi₁, hi₂, hsub⟩)
 
 open DifferentialGeometry.Analysis.Elliptic.HarmonicMap DifferentialGeometry.Topology in
-/-- **G2 的 consumer（FIX2 形）**：同上，只取 `IsCollisionNodal_FIX2`。 -/
 theorem pairwise_nodal_of_morrey_disk_F4A [T2Space M] (hd3 : Module.finrank ℝ E = 3)
     {P : Set M} (hPo : IsOpen P) {𝒜 : Set (OpenPartialHomeomorph M E)}
     (h𝒜 : IsAnalyticCompatibleAtlas_F3A P 𝒜) {G : SmoothRiemannianMetric 𝓘(ℝ, E) M}

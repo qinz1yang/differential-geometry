@@ -1,17 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyL1ModelSphere
 
-/-!
-# Chapter-14 assembly, item L1, group G3a: the handle zone map of the model cycle
-
-The `k`-th handle of the model and its two necks are restrictions of one map
-`zoneChartMap ε c = zoneMap ε c ∘ zoneLift` of `ℝ² × ℝ` (`c = 4k`):
-`zoneLift (z, t) = (z, zoneHeight ‖z‖ t)` lifts the handle parameter `t` to the height, and
-`zoneMap ε c (z, u) = (zoneRatio ε ‖z‖ u • z, c + u)` is fibrewise radial. On the zone domain
-`{‖z‖ < 13/10, -1/4 < t < 5/4}` it is smooth, injective, with injective differential; near `t = 0`
-it is the neck of the lower end (`zoneChartMap_neck`), near `t = 1` the flipped neck of the upper end
-(`zoneChartMap_neck_flip`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -19,25 +7,21 @@ noncomputable section
 open Set Function
 open scoped ContDiff Topology Manifold
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 variable {ε : ℝ}
 
-/-- The zone domain. -/
 def zoneDomain : Set ModelSpace := {y | ‖y.1‖ < 13 / 10 ∧ -1 / 4 < y.2 ∧ y.2 < 5 / 4}
 
 theorem isOpen_zoneDomain : IsOpen zoneDomain :=
   (isOpen_lt (continuous_norm.comp continuous_fst) continuous_const).inter
     ((isOpen_lt continuous_const continuous_snd).inter (isOpen_lt continuous_snd continuous_const))
 
-/-- The lift of the handle parameter to the height. -/
 def zoneLift : ModelSpace → ModelSpace := modelGraphMap fun y => zoneHeightSq (‖y.1‖ ^ 2) y.2
 
-/-- The fibrewise radial part of the zone map. -/
 def zoneMap (ε c : ℝ) : ModelSpace → ModelSpace :=
   modelRadialMap (fun y => zoneRatioSq ε (‖y.1‖ ^ 2) y.2) c 1
 
-/-- **The zone map.** -/
 def zoneChartMap (ε c : ℝ) (y : ModelSpace) : ModelSpace := zoneMap ε c (zoneLift y)
 
 theorem zoneLift_apply (y : ModelSpace) : zoneLift y = (y.1, zoneHeight ‖y.1‖ y.2) := rfl
@@ -86,8 +70,6 @@ theorem norm_zoneChartMap_fst (hε : 0 < ε) (hε' : ε ≤ 1 / 8) (c : ℝ) {y 
   rw [zoneChartMap_apply, norm_smul, Real.norm_of_nonneg
     (zoneRatio_pos hε hε' (norm_nonneg _) h1 hU.1 hU.2).le, zoneRadius, mul_comm]
 
-/-! ## Injectivity -/
-
 theorem zoneChartMap_injOn (hε : 0 < ε) (hε' : ε ≤ 1 / 8) (c : ℝ) :
     InjOn (zoneChartMap ε c) zoneDomain := by
   intro y hy y' hy' h
@@ -96,7 +78,6 @@ theorem zoneChartMap_injOn (hε : 0 < ε) (hε' : ε ≤ 1 / 8) (c : ℝ) :
   rw [zoneChartMap_apply, zoneChartMap_apply, Prod.mk.injEq] at h
   obtain ⟨hw, hv⟩ := h
   have hu : zoneHeight ‖y.1‖ y.2 = zoneHeight ‖y'.1‖ y'.2 := by linarith
-  -- equal radii
   have hrad : zoneRadius ε ‖y.1‖ (zoneHeight ‖y.1‖ y.2) =
       zoneRadius ε ‖y'.1‖ (zoneHeight ‖y.1‖ y.2) := by
     have := congrArg norm hw
@@ -119,8 +100,6 @@ theorem zoneChartMap_injOn (hε : 0 < ε) (hε' : ε ≤ 1 / 8) (c : ℝ) :
     (zoneHeight_strictMono (s := ‖y'.1‖) (by rw [abs_of_nonneg (norm_nonneg _)]; linarith [hy'.1])
       ).injective hu
   exact Prod.ext hz ht
-
-/-! ## Smoothness -/
 
 theorem contDiff_zoneLift : ContDiff ℝ ∞ zoneLift := by
   have hφ : ContDiff ℝ ∞ (fun y : ModelSpace => zoneHeightSq (‖y.1‖ ^ 2) y.2) := by
@@ -198,8 +177,6 @@ theorem contDiffOn_zoneChartMap (hε : 0 < ε) (hε' : ε ≤ 1 / 8) (c : ℝ) :
     contDiff_zoneLift.contDiffAt
   exact h.contDiffWithinAt
 
-/-! ## The differential -/
-
 theorem injective_fderiv_zoneLift (y : ModelSpace) (hy : ‖y.1‖ < 2) :
     Injective (fderiv ℝ zoneLift y) := by
   have hφd : DifferentiableAt ℝ (fun y : ModelSpace => zoneHeightSq (‖y.1‖ ^ 2) y.2) y :=
@@ -216,7 +193,6 @@ theorem injective_fderiv_zoneLift (y : ModelSpace) (hy : ‖y.1‖ < 2) :
   rw [heq]
   exact (deriv_zoneHeight_pos (by rw [abs_of_nonneg (norm_nonneg _)]; exact hy)).ne'
 
-/-- The radial derivative of the zone map is positive. -/
 theorem exists_hasDerivAt_zoneRatio (hε : 0 < ε) (hε' : ε ≤ 1 / 8) {z : ModelPlane} (hz : z ≠ 0)
     (hz' : ‖z‖ < 13 / 10) {u : ℝ} (hu : 3 / 10 < u) (hu' : u < 37 / 10) :
     ∃ d, d ≠ 0 ∧ HasDerivAt (fun t : ℝ => t * zoneRatioSq ε (‖t • z‖ ^ 2) u) d 1 := by
@@ -296,8 +272,6 @@ theorem isLocalDiffeomorphOn_zoneChartMap (hε : 0 < ε) (hε' : ε ≤ 1 / 8) (
   isLocalDiffeomorphOn_of_injective_fderiv isOpen_zoneDomain (contDiffOn_zoneChartMap hε hε' c)
     (fun _ hy => injective_fderiv_zoneChartMap hε hε' c hy)
 
-/-! ## The necks inside the zone map -/
-
 theorem zoneChartMap_neck (hε : 0 < ε) (hε' : ε ≤ 1 / 8) (c : ℝ) {z : ModelPlane} {τ : ℝ}
     (hz : ‖z‖ < 13 / 10) (hτ : -1 / 4 < τ) (hτ' : τ ≤ 1 / 3) :
     zoneChartMap ε c (z, τ) = (neckRatio ε ‖z‖ τ • z, c + (1 + τ) * capCos ‖z‖) := by
@@ -323,4 +297,4 @@ theorem zoneChartMap_neck_flip (hε : 0 < ε) (hε' : ε ≤ 1 / 8) (c : ℝ) {z
     sub_sub_cancel, mul_div_cancel_right₀ _ (by linarith : capCos ‖z‖ ≠ 0), add_sub_cancel_left,
     add_sub_assoc]
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

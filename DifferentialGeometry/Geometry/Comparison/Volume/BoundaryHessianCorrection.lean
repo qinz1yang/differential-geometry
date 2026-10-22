@@ -3,11 +3,6 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 
-/-!
-A bilinear Hessian negative on the tangent kernel becomes negative definite after
-a sufficiently large negative conormal square, as in the correction u-Cu².
--/
-
 set_option autoImplicit false
 
 noncomputable section

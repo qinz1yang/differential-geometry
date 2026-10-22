@@ -4,36 +4,13 @@ import DifferentialGeometry.Topology.Ehresmann.WholeDiskTransport
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdpBlocks
 import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeDiskPacketSmoothEFE
 
-/-!
-# EDP04, original whole disks at every level `|a| < 4Δ` as smooth embeddings (chart level)
-
-Lane S-EDP-FDC, group G3 (EDP04 whole-disk binding, steps A and B). Blueprint `master207B.tex`,
-EDP04 (B:6949–7038), draft 74 D74-11 ("`fibre_disk` by EDP04's whole-trace isotopy to the original
-disk, output: smooth embedding"). On the actual edge chart `j` of `L : LocalChartPacketsC14`, with
-`η = η_j`, `H₀ = edgeRowHeight Δ F ρ` and the original source
-`Y_j = {p ∈ B(j, 100Δρ(j)) : |η| < 5Δ, t < 5Δ}`:
-
-* `LocalChartPacketsC14.edge_smoothDisk_EFE` (step A): the ORIGINAL LFR28 disk (the packet's
-  `diskModel`, `EdgeDiskPacketSmoothEFE`) is a smooth embedding `ClosedCell 2 → X` onto the whole
-  zero fibre `{η_j = 0, H₀ ≤ 4Δ}` of `B(j, 100Δρ(j))`, boundary circle onto the rim `{H₀ = 4Δ}`;
-* `LocalChartPacketsC14.edge_levelDisk_EFE` (step B): the same at every level `|a| < 4Δ`:
-  E0 (`wholeDisk_of_compact_transverse_trace_opens_EFC`) applied to the family `(η_j - τ a, H₀)`,
-  `τ ∈ [0, 1]`, whose whole trace lies in EDP03's compact buffer (`edp03_buffer`) and which is
-  transverse to `{h = 0}` (EDP03: `dη_j > .99`) and has rank two on its rim (the collar co-norm of
-  the ORIGINAL pair, `EdgeFamily.collar_height_conorm_EDP3`);
-* calculus helpers for the pair `(f, h)` of real functions (`mvfderiv_pair_apply_EFE`,
-  `surjective_mfderiv_pair_EFE`, `pair_form_of_surjective_edgeReference_EFE`,
-  `mvfderiv_sub_const_EFE`, `surjective_mfderiv_of_mvfderiv_ne_zero_EFE`,
-  `mvfderiv_homotopy_scalar_EFE`) and the openness of `Y_j` (`isOpen_edgeSource_EFE`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology NNReal
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -54,7 +31,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
-/-- A real function with a nonzero directional derivative at `x` is a submersion there. -/
 theorem surjective_mfderiv_of_mvfderiv_ne_zero_EFE {f : M → ℝ} {x : M}
     (w : TangentSpace I x) (hw : mvfderiv (I := I) f x w ≠ 0) :
     Surjective (mfderiv I 𝓘(ℝ, ℝ) f x) := by
@@ -65,7 +41,6 @@ theorem surjective_mfderiv_of_mvfderiv_ne_zero_EFE {f : M → ℝ} {x : M}
   rw [map_smul, smul_eq_mul]
   exact div_mul_cancel₀ y hw
 
-/-- The differential of a pair of real functions, in the pair form. -/
 theorem mvfderiv_pair_apply_EFE {f h : M → ℝ} {x : M}
     (hf : ContMDiffAt I 𝓘(ℝ, ℝ) ∞ f x) (hh : ContMDiffAt I 𝓘(ℝ, ℝ) ∞ h x)
     (W : TangentSpace I x) :
@@ -90,7 +65,6 @@ theorem mvfderiv_pair_apply_EFE {f h : M → ℝ} {x : M}
   simp only [Matrix.cons_val_zero, Matrix.cons_val_one] at h0 h1
   exact Prod.ext h0 h1
 
-/-- Surjectivity of the pair differential in the pair form. -/
 theorem surjective_mfderiv_pair_EFE {f h : M → ℝ} {x : M}
     (hf : ContMDiffAt I 𝓘(ℝ, ℝ) ∞ f x) (hh : ContMDiffAt I 𝓘(ℝ, ℝ) ∞ h x)
     (hs : ∀ y : ℝ × ℝ, ∃ W : TangentSpace I x,
@@ -104,7 +78,6 @@ theorem surjective_mfderiv_pair_EFE {f h : M → ℝ} {x : M}
   rw [mvfderiv_pair_apply_EFE hf hh W, hW1, hW2]
   rfl
 
-/-- Surjectivity onto the reference plane gives the pair form. -/
 theorem pair_form_of_surjective_edgeReference_EFE {f h : M → ℝ} {x : M}
     (hf : ContMDiffAt I 𝓘(ℝ, ℝ) ∞ f x) (hh : ContMDiffAt I 𝓘(ℝ, ℝ) ∞ h x)
     (hs : Surjective (mvfderiv (I := I) (edgeReferenceCoordinates ![f, h]) x)) (y : ℝ × ℝ) :
@@ -124,7 +97,6 @@ theorem pair_form_of_surjective_edgeReference_EFE {f h : M → ℝ} {x : M}
     rw [edgeReferenceCoordinates_derivative hGc W 1] at h1
     simpa using h1
 
-/-- Subtracting a constant does not change the differential. -/
 theorem mvfderiv_sub_const_EFE {f : M → ℝ} {x : M} (hf : MDifferentiableAt I 𝓘(ℝ, ℝ) f x)
     (c : ℝ) (w : TangentSpace I x) :
     mvfderiv (I := I) (fun z => f z - c) x w = mvfderiv (I := I) f x w := by
@@ -134,7 +106,6 @@ theorem mvfderiv_sub_const_EFE {f : M → ℝ} {x : M} (hf : MDifferentiableAt I
   rw [h]
   simp
 
-/-- The differential of the scalar homotopy `(1 - τ) f + τ h`. -/
 theorem mvfderiv_homotopy_scalar_EFE {f h : M → ℝ} {x : M} (τ : ℝ)
     (hf : ContMDiffAt I 𝓘(ℝ, ℝ) ∞ f x) (hh : ContMDiffAt I 𝓘(ℝ, ℝ) ∞ h x)
     (W : TangentSpace I x) :
@@ -158,7 +129,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
 
-/-- The open original source `Y_j = {p ∈ B(j, 100Δρ(j)) : |η_j| < 5Δ, t < 5Δ}` of an edge chart. -/
 theorem isOpen_edgeSource_EFE
     (L : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz) {j : X} (hj : j ∈ L.edge.centres) :
@@ -173,8 +143,6 @@ theorem isOpen_edgeSource_EFE
   simp only [mem_ofPred_eq, mem_inter_iff, mem_preimage, mem_Ioo, mem_Iio, abs_lt]
   tauto
 
-/-- **The original LFR28 disk of an actual edge chart as a smooth embedding** into `X`, onto the
-WHOLE original zero fibre `{η_j = 0, H₀ ≤ 4Δ}` of `B(j, 100Δρ(j))`, boundary circle onto the rim. -/
 theorem LocalChartPacketsC14.edge_smoothDisk_EFE
     (L : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz) (hΔ : 0 < Δ) {j : X} (hj : j ∈ L.edge.centres) :
@@ -230,12 +198,6 @@ theorem LocalChartPacketsC14.edge_smoothDisk_EFE
     ext y
     simp only [mem_ofPred_eq, hPb]
 
-
-/-- **EDP04, step B: the original disk at level `a`.** The whole original fibre
-`{η_j = a, H₀ ≤ 4Δ}` of `B(j, 100Δρ(j))`, `|a| < 4Δ`, is the range of a smooth embedding of
-`ClosedCell 2` (boundary circle onto the rim `{H₀ = 4Δ}`): E0 applied to the family
-`(η_j - τ a, H₀)`, whose trace lies in EDP03's compact buffer and which is transverse (rank two on
-the rim, by the collar co-norm of the ORIGINAL pair). -/
 theorem LocalChartPacketsC14.edge_levelDisk_EFE
     (L : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8)

@@ -8,7 +8,7 @@ open scoped Manifold ContDiff ENNReal Topology
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 universe u
 variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -101,4 +101,4 @@ theorem exists_pointed_limit_of_growing_sectional_lower_bound
     ring
   rwa [heq] at hcard
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

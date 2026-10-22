@@ -1,27 +1,18 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.CompactPatchMain
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.ExteriorKernel
 
-/-!
-# CP1-D7 (1): core-side kernel constancy of the cusp torus, unconditional
-
-`hdom` of `kernel_const_Ici_compact_CPD6` is only available for `t ≥ E.start` (the ball
-`in_ball` is stated from `E.start`), so we weaken the base time of a patch from `cores.start` to
-`E.start` and use `kernel_const_Ici_pointwise_CPD6` with `T₀ = E.start`.
--/
-
 set_option autoImplicit false
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology Set
+open DifferentialGeometry.RicciFlow.Surgery.Topology Set
 open scoped Manifold ContDiff
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {K : ℕ} {slices : ℕ → RegularSlice F.observation}
 
-/-- A patch with base time `T` is a patch with any later base time `T'`. -/
 def patchMonoBase_CPD7 {H : FiniteVolumeHyperbolicModel.{u}} {T T' : ℝ}
     (hTT : T ≤ T') {α : ℝ → ℝ} {domain : ℝ → TopologicalSpace.Opens H.Carrier}
     {f : (t : ℝ) → T ≤ t → H.Carrier → (postStage F.observation t).Carrier} {t₀ : ℝ}
@@ -68,4 +59,4 @@ theorem kernel_portLoop_const_CPD7 {L : LateCutFamily F K slices}
   have h := L.cores.static_patches i τ (E.after_cores.trans hτ) (ι y) (hdom τ hτ y)
   exact ⟨ι y, patchMonoBase_CPD7 E.after_cores h.some, h.some.mem_neighborhood⟩
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

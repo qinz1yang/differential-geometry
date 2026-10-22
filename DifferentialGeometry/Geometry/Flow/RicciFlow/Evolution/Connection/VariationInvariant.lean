@@ -7,7 +7,7 @@ import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.Met
 import DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.InitialConnectionDifference
 
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
@@ -18,7 +18,7 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle Filter Set DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff Topology Bundle BigOperators
@@ -30,8 +30,6 @@ variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [IsManifold I 1 M]
   [SigmaCompactSpace M] [T2Space M]
-
-
 
 def nablaRicci
     {D : RealTimeInterval}
@@ -53,8 +51,6 @@ theorem nablaRicTraceAt_nablaRicci
     (S.base.metric s) basis gInv hinv
   intro A B C
   exact h A B C
-
-
 
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [IsManifold I 1 M]
   [SigmaCompactSpace M] [T2Space M] in
@@ -190,8 +186,6 @@ theorem nablaRicciNormBoundOn_nablaRicci
           Real.sqrt (nablaKRm04NormSqIntrinsic (I := I) S 1 s y) :=
         Real.sqrt_mul (by positivity) _
 
-
-
 omit [FiniteDimensional Real E] [NeZero (Module.finrank Real E)] [I.Boundaryless]
   [IsManifold I ∞ M] [IsManifold I 1 M] [SigmaCompactSpace M] [T2Space M] in
 private theorem vec3_update_zero {y : M} (p q r z : TangentSpace I y) :
@@ -256,8 +250,6 @@ theorem connectionVariationKoszulOn_connectionVariationSpeed
   exact inner_metricSharp (I := I) (S.base.metric s) y
     (koszulRicciCovector (I := I) (nablaRicci (I := I) S s y) u w) v
 
-
-
 def ConnectionDifferenceTimeDerivativeOn
     {D : RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D) (T : Real)
@@ -280,12 +272,12 @@ private theorem connectionDifference_metric_zero_self
         (LeviCivita (I := I) (S.base.metric 0))
         (LeviCivita (I := I) (S.base.metric 0)) x u w = 0 := by
   have h := congrFun
-    (DifferentialGeometry.PDE.DeTurck.connectionDifference_self
+    (DifferentialGeometry.RicciFlow.DeTurck.connectionDifference_self
       (I := I) (S.base.metric 0)) x
   have h2 := congrArg
     (fun A : TangentSpace I x →L[Real] TangentSpace I x →L[Real] TangentSpace I x =>
       A u w) h
-  simpa [DifferentialGeometry.PDE.DeTurck.connectionDifference] using h2
+  simpa [DifferentialGeometry.RicciFlow.DeTurck.connectionDifference] using h2
 
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [IsManifold I 1 M]
   [SigmaCompactSpace M] in
@@ -341,4 +333,4 @@ theorem connectionDifferenceTimeIntegralOn_of_hasDerivWithinAt
   rw [hftc]
   simp [connectionDifference_metric_zero_self (I := I) S x u w]
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

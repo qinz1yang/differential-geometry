@@ -12,7 +12,7 @@ namespace DifferentialGeometry.CheegerGromovCompactness
 
 open Filter Set
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open scoped _root_.Manifold ContDiff
 
 universe u uE uH
@@ -84,7 +84,6 @@ theorem PointedRiemannianConvergenceMaps.eventually_image_closed_ball_subset
     _ ≤ ENNReal.ofReal L * riemannianEDistOf P.metric p x := hi.2 p hp x hx
     _ ≤ ENNReal.ofReal L * ENNReal.ofReal A := mul_le_mul' le_rfl hx
     _ = ENNReal.ofReal (L * A) := (ENNReal.ofReal_mul (by linarith : 0 ≤ L)).symm
-
 
 omit [CompleteSpace E] in
 theorem PointedRiemannianConvergenceMaps.exists_eventually_image_compact_subset_ball_of_metric_upper
@@ -198,7 +197,6 @@ theorem PointedRiemannianConvergenceMaps.eventually_ball_subset_image_closed_bal
     exact ENNReal.ofReal_pos.mpr (by linarith)
   · linarith
 
-
 omit [NeZero (Module.finrank ℝ E)] [CompleteSpace E] [I.Boundaryless] in
 theorem PointedRiemannianConvergenceMaps.exists_eventually_image_compact_subset_inner_ball
     {X : PointedRiemannianSeq.{u, uE, uH} I}
@@ -251,7 +249,7 @@ theorem PointedRiemannianConvergenceMaps.exists_eventually_image_compact_subset_
   refine ⟨hKsource, ?_⟩
   rintro _ ⟨x, hx, rfl⟩
   have hdx : riemannianEDistOf L.metric L.basepoint x < ENNReal.ofReal r := hKr hx
-  have hd := PDE.RicciFlow.Perelman.KappaSolutions.edistOf_map_le_of_metric_upper_on_ball
+  have hd := DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.edistOf_map_le_of_metric_upper_on_ball
     L.metric (X.obj (f i)).metric (F.partialDiffeomorph i) L.basepoint x hB (zero_lt_one.trans hC)
     hsource hi (hdx.trans_le (ENNReal.ofReal_le_ofReal hrB.le))
   rw [F.basepoint_map i] at hd
@@ -262,7 +260,5 @@ theorem PointedRiemannianConvergenceMaps.exists_eventually_image_compact_subset_
       (ENNReal.mul_lt_mul_iff_right (ENNReal.ofReal_ne_zero_iff.mpr (zero_lt_one.trans hC))
         ENNReal.ofReal_ne_top).mpr hdx
     _ = ENNReal.ofReal R := by rw [← ENNReal.ofReal_mul (zero_lt_one.trans hC).le]; congr 1; exact div_mul_cancel₀ R hr.ne'
-
-
 
 end DifferentialGeometry.CheegerGromovCompactness

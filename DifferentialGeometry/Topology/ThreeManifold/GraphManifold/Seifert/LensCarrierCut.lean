@@ -1,22 +1,16 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.LensCarrierIncidence
 import DifferentialGeometry.Topology.Manifold.Diffeomorph.Sigma
 
-/-!
-# The cut carrier of a two-piece genus-one presentation
-
-The two clopen components give an actual smooth sum decomposition of the entire cut carrier.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u v
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 def lensClopenSumDiffeomorph (C : CompactCarrier.{u})
     (U V : TopologicalSpace.Opens C.Carrier)
@@ -136,4 +130,4 @@ theorem twoComponentComparisonDiffeomorph_right (x : D.piece j) :
 
 end Comparison
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

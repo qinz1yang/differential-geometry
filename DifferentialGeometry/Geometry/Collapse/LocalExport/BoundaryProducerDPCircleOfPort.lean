@@ -1,23 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedTransferStages
 
-/-!
-# ProducerDP v3.1, the CIRCLE stage table, conditional form (lane BAUG-C, group G6a)
-
-`exists_boundaryCircleTable_of_port_BAUGC`: the circle (`first`, stage `0`) stage table of the
-actual slot v2 with its spec V3 (ProducerDP v3.1,
-`docs/geometrization/chapter14/evidence/boundary/ProducerDP-v3.1.lean.txt`), from the circle port
-theorem `port_circle_interior_table_BAUGP` (frozen statement,
-`docs/geometrization/chapter14/evidence/boundary/PortTargets-v3.1.lean.txt`, v3.1) taken as the
-HYPOTHESIS `hport` (its statement, universally quantified in `ν Γ sg eg`), BAUG-C's stage
-transfer `BoundarySupply.exists_boundaryCircleSpec_of_port_BAUGC` (G4a) and the η-cap of the other
-stages. The circle port lane (O-PORT-A) delivers `port_circle_interior_table_BAUGP`; then
-`exists_boundaryCircleTable_BAUGC` (group G6b) is this theorem applied to it.
-
-* the port is called at `(Γ, 5Σ/4, eg/2)` (`transfer_numbers_BAUGC`);
-* `γ₀ := min (port γ₀) 1` (chart quality `γ ≤ 1` of the transfer), `η₁ := min (port η₁)
-  (1/(2·10⁶Δ))` (so that `β₁³·10⁶Δ < 1`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -25,8 +7,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -42,7 +24,6 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
   connectedSpace_interior_BDRY2
 
-/-- **The late-threshold cap makes `β₁³·10⁶Δ < 1`**: `0 < β₁ ≤ 1/(2·10⁶Δ)` (`Δ ≥ 1200`). -/
 theorem beta_cube_cap_BAUGC {x D : ℝ} (hx : 0 < x) (hD : 1200 ≤ D)
     (hxD : x ≤ 1 / (2 * (1000000 * D))) : x ^ 3 * (1000000 * D) < 1 := by
   have hD0 : 0 < D := by linarith only [hD]
@@ -61,9 +42,6 @@ theorem beta_cube_cap_BAUGC {x D : ℝ} (hx : 0 < x) (hD : 1200 ≤ D)
     _ < 1 := by norm_num
 
 open Classical in
-/-- **The CIRCLE stage table of the actual slot v2 with its spec V3, conditional on the circle port
-theorem** (ProducerDP v3.1 with N76-7 `0 ≤ θ` and (R2) dropped as unused; `hport` = the frozen
-PortTargets v3.1 circle statement): the boundary `exists_firstStagePlanes_PLN`. -/
 theorem exists_boundaryCircleTable_of_port_BAUGC
     (hport : ∀ {ν Γ sg eg : ℝ}, 0 < Γ → Γ < 1 → 0 < sg → sg < Γ / 200 →
       sg < Γ ^ 3 / (100 * tcpGraphConst) → 0 < eg → eg < 1 / 100 → eg < Γ * sg / 100 →
@@ -95,20 +73,15 @@ theorem exists_boundaryCircleTable_of_port_BAUGC
           (rpre : (actualSlotsV2_BAUGD S).stageCloudEnlarged 0 → W.pieceInterior ⊤)
           (pre : (actualSlotsV2_BAUGD S).stageCloud 0 → W.pieceInterior ⊤)
           (ref : (actualSlotsV2_BAUGD S).stageCloud 0 → W.pieceInterior ⊤),
-        -- (M)
         (∀ a ∈ S.stageCentres_BIF 0, ContDiff ℝ 2 (Kint a ∘ Ψ a) ∧ ∀ u,
           ‖fderiv ℝ (Kint a ∘ Ψ a) u‖ ≤ tcpGraphConst ∧ ‖fderiv ℝ (fderiv ℝ (Kint a ∘ Ψ a)) u‖ ≤
             tcpGraphConst) ∧
-        -- (OWN)
         (∀ a ∈ S.stageCentres_BIF 0, (∀ z, ‖Pc a z‖ ≤ ‖z‖) ∧ (∀ u, Pc a ((Kint a ∘ Ψ a) u) = u) ∧
           ∀ x : W.pieceInterior ⊤, (dist x a < 200 * S.rho a ∧ ‖S.circleEta_BIF a x‖ ≤ 8) →
             Pc a ((S.rho a)⁻¹ • blockRestrict (S.stageTagsV2_BAUGD 0) (S.interiorMapOn_BAUGA x)) =
               S.circleEta_BIF a x) ∧
-        -- (Q)
-        -- (stage 0: Q₁ = H, automatic)
         (∀ a ∈ S.stageCentres_BIF 0, ∀ u,
           blockRestrict (S.stageTagsV2_BAUGD 0) ((Kint a ∘ Ψ a) u) = (Kint a ∘ Ψ a) u) ∧
-        -- (TG)
         (∀ a ∈ S.stageCentres_BIF 0, ∀ x : W.pieceInterior ⊤, (dist x a < 200 * S.rho a ∧
           ‖S.circleEta_BIF a x‖ ≤ 8) →
           ‖(S.rho a)⁻¹ • blockRestrict (S.stageTagsV2_BAUGD 0) (S.interiorMapOn_BAUGA x) -
@@ -119,14 +92,11 @@ theorem exists_boundaryCircleTable_of_port_BAUGC
                 fderiv ℝ (Kint a ∘ Ψ a) (S.circleEta_BIF a x) (mvfderiv 𝓘(ℝ, E3) (S.circleEta_BIF
                   a) x w)‖ ≤
               eg * Real.sqrt ((S.rho a)⁻¹ ^ 2 * S.completion.metric.inner x w w)) ∧
-        -- (SEL)
-        -- (the clouds are images of W° sets)
         (∀ x, (actualSlotsV2_BAUGD S).stageProj 0 (S.boundaryOriginalMap (rpre x).val) = x.1) ∧
         (∀ x, ref x ∈ S.stageCentres_BIF 0 ∧ (dist (pre x) (ref x) < 200 * S.rho (ref x) ∧
           ‖S.circleEta_BIF (ref x) (pre x)‖ ≤ 7) ∧
           dist (pre x) (ref x) < stageDomain_BIF Δ 0 * S.rho (ref x) ∧
           (actualSlotsV2_BAUGD S).stageProj 0 (S.boundaryOriginalMap (pre x).val) = x.1) ∧
-        -- (LOC)
         (∀ x (hx : x ∈ (actualSlotsV2_BAUGD S).stageCloud 0),
           ∀ y ∈ (actualSlotsV2_BAUGD S).stageCloudEnlarged 0,
             ‖augIntProjCLM_BAUGC (y - x)‖ ≤ sg * S.rho (ref ⟨x, hx⟩) / Γ →
@@ -134,7 +104,6 @@ theorem exists_boundaryCircleTable_of_port_BAUGC
               ‖S.circleEta_BIF (ref ⟨x, hx⟩) q‖ ≤ 8) ∧
               dist q (ref ⟨x, hx⟩) < stageDomain_BIF Δ 0 * S.rho (ref ⟨x, hx⟩) ∧
               (actualSlotsV2_BAUGD S).stageProj 0 (S.boundaryOriginalMap q.val) = y) ∧
-        -- (COV)
         (∀ x (hx : x ∈ (actualSlotsV2_BAUGD S).stageCloud 0), ∀ u : ℝ²,
           ‖u - S.circleEta_BIF (ref ⟨x, hx⟩) (pre ⟨x, hx⟩)‖ ≤ 2 * sg / Γ →
           ∃ q : W.pieceInterior ⊤, (dist q (ref ⟨x, hx⟩) < 200 * S.rho (ref ⟨x, hx⟩) ∧
@@ -143,25 +112,19 @@ theorem exists_boundaryCircleTable_of_port_BAUGC
             S.circleEta_BIF (ref ⟨x, hx⟩) q = u ∧
             (actualSlotsV2_BAUGD S).stageProj 0 (S.boundaryOriginalMap q.val) ∈
               (actualSlotsV2_BAUGD S).stageCloudEnlarged 0) ∧
-        -- (PRE)
         (∀ x (hx : x ∈ (actualSlotsV2_BAUGD S).stageCloud 0), ∀ q : W.pieceInterior ⊤,
           (actualSlotsV2_BAUGD S).stageProj 0 (S.boundaryOriginalMap q.val) = x →
           (dist q (ref ⟨x, hx⟩) < 200 * S.rho (ref ⟨x, hx⟩) ∧ ‖S.circleEta_BIF (ref ⟨x, hx⟩) q‖ ≤
             8) ∧ dist q (ref ⟨x, hx⟩) < stageDomain_BIF Δ 0 * S.rho (ref ⟨x, hx⟩) ∧
             S.circleEta_BIF (ref ⟨x, hx⟩) q = S.circleEta_BIF (ref ⟨x, hx⟩) (pre ⟨x, hx⟩)) ∧
-        -- (PP-int)
         (∀ x (hx : x ∈ (actualSlotsV2_BAUGD S).stageCloud 0), ∀ q : W.pieceInterior ⊤,
           (actualSlotsV2_BAUGD S).stageProj 0 (S.boundaryOriginalMap q.val) = x →
           ∀ m : S.MarkerIdx_BAUGC, S.rho (S.markerCentre_BAUGC m) < S.rho q / 5 →
             ∀ v : ℝ², ((fderiv ℝ (Kint (ref ⟨x, hx⟩) ∘ Ψ (ref ⟨x, hx⟩))
               (S.circleEta_BIF (ref ⟨x, hx⟩) (pre ⟨x, hx⟩)) v) (S.markerTag_BAUGC m)).snd = 0) ∧
-        -- (SB-int)
         (∀ a ∈ S.stageCentres_BIF 0, ∀ m : S.MarkerIdx_BAUGC,
           S.rho (S.markerCentre_BAUGC m) ≤ smallBlockFactor_BAUGC 0 * S.rho a →
           ∀ u, (Kint a ∘ Ψ a) u (S.markerTag_BAUGC m) = 0) ∧
-        -- (FM*-int)
-        -- (ActualStagePlaneFullMarker.lean)
-        -- (edge: t_B = edgeB.smoothing/ρ)
         (∀ εc σ' : ℝ, 0 < εc → 0 ≤ σ' → σ' ≤ εc / 10000 → ∀ (x₀ : W.pieceInterior ⊤)
           (m : S.MarkerIdx_BAUGC), S.markerStage_BAUGC m = 0 → ∀ p ∈ S.markerCore7_BAUGC m,
           ∀ y (hy : y ∈ (actualSlotsV2_BAUGD S).stageCloud 0),
@@ -175,7 +138,6 @@ theorem exists_boundaryCircleTable_of_port_BAUGC
             S.markerCLM_BAUGC m y = S.rho (S.markerCentre_BAUGC m) ∧
             ∀ v : ℝ², ((fderiv ℝ (Kint (ref ⟨y, hy⟩) ∘ Ψ (ref ⟨y, hy⟩))
               (S.circleEta_BIF (ref ⟨y, hy⟩) (pre ⟨y, hy⟩)) v) (S.markerTag_BAUGC m)).snd = 0) ∧
-        -- (ZB*-int)
         (∀ εc σ' : ℝ, 0 < εc → σ' ≤ εc / 10000 → ∀ (x₀ : W.pieceInterior ⊤)
           (k : S.ZeroIdx_BAUGC) (p : W.pieceInterior ⊤),
           (actualSlotsV2_BAUGD S).stageProj 0 (S.boundaryOriginalMap p.val) ∈
@@ -192,7 +154,6 @@ theorem exists_boundaryCircleTable_of_port_BAUGC
             S.zeroBlockCLM_BAUGC k y = 0 ∧
             ∀ v : ℝ², (fderiv ℝ (Kint (ref ⟨y, hy⟩) ∘ Ψ (ref ⟨y, hy⟩))
               (S.circleEta_BIF (ref ⟨y, hy⟩) (pre ⟨y, hy⟩)) v) (S.zeroTag_BAUGC k) = 0) ∧
-        -- (SCL)
         (∀ a ∈ S.stageCentres_BIF 0, ∀ u v : ℝ²,
           ((fderiv ℝ (Kint a ∘ Ψ a) u v) S.scaleTag_BAUGA).snd = 0))
     {ν Γ sg eg : ℝ} (hΓ : 0 < Γ) (hΓ1 : Γ < 1)
@@ -209,7 +170,6 @@ theorem exists_boundaryCircleTable_of_port_BAUGC
       {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
       (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
         θ W g δn n B oM),
-      -- circle port block (PortTargets v3.1, port_circle_interior_table_BAUGP), eg ↦ eg / 2
       0 ≤ Λ → μ ≤ 1 / 100 → τ ≤ 1 / 100 → 10 ^ 6 * Δ * Λ < 1 / 10 ^ 5 →
       4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax → e < 1 / 40 → 1600 * (1000000 * Δ) ≤ T →
       0 ≤ ε → ε ≤ 1 → 0 ≤ σc → σc ≤ θt ^ 2 / 1000 → μ * Δ ≤ θt / 100 →
@@ -218,7 +178,6 @@ theorem exists_boundaryCircleTable_of_port_BAUGC
       ζ ≤ θt ^ 2 / 1000 → εr ≤ θt / 100 → 20 * Λz ≤ T → σ⁻¹ ≤ Lmax →
       1000 * tcpGraphConst * Δ * Λ < eg / 2 →
       0 < Δ → 100 * Δ * Λ ≤ 1 / 100 → 0 ≤ V → 0 < β 1 → 0 < b → e ≤ 1 / 10 →
-      -- transfer budget: N76-7 `0 ≤ θ` and (R1)
       0 ≤ θ → 16 * bmConst_BAUGC * θ ≤ eg →
       S.SeparatedCollarZero_BIF →
       ∃ R : BoundaryStageReferences_BIF (actualSlotsV2_BAUGD S) 0 ℝ² S.circleEta_BIF

@@ -1,47 +1,23 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialPhysicalRequests
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.DistinctPoleBirthStagePropagation
-
-/-!
-# S-CH11-FIX12 port of astra `PreparedSpatialBirthPhysicalRequests`（`PortC11P`）
-
-来源：donor `PreparedSpatialBirthPhysicalRequests.lean`（Jui-Hui `chapter11-astra` @
-`a73e4bdbfd`）。donor 文本在本树 elaboration 失败。本 port 只有 elaboration 层面修补（no statement /
-definition / proof idea altered）：
-* **heartbeat exception (statement size), lead 04:0x**：主定理
-  `PreparedSpatialChain.exists_surgery_with_closed_start_physical_requests_and_birth_pole_stage` 的陈述
-  单独就吃 110000–160000 heartbeats（证明换 `sorry` 后 `160000` 过、`110000` 不过），整条
-  （陈述 + 证明）实测在 200000–225000 之间（`225000` 过）→ 该声明前加
-  `set_option maxHeartbeats 300000 in`（逐声明、不整文件）；
-* 裸名 `SpatialCanonicalWitness` / `normalizedDatum` 在本树 unknown identifier（`open` 不传递）→ 补
-  `open DifferentialGeometry.Geometry.Neck` 与 `open …Perelman.CanonicalNeighborhood.FiniteHorn`；
-* `hBounds` 里 `rw [← hBirth] at hEntry`（`hEntry` 的大合取含依赖于 `s = time + shift` 的项，motive
-  不 type correct）→ 先取出真正用到的纯实数分量 `hEntryRadius := hEntry.2.2.2.1`，再对它 `rw`；
-* `hReserve` 里 `rw [← hbirth]`：目标里的时间是 `(F.tower.history n).time poleEvent.succ`，`hbirth`
-  讲 let 变量 `H.time poleEvent.succ`，`rw` 句法上找不到 → 先在 `H.time` 形上证 `hmem` 再
-  `exact hmem`（defeq）；
-* 陈述里只出现、证明不引用的 binder 加 `_`（unusedVariables）。
-
-原路径 `PreparedSpatialBirthPhysicalRequests` 是只 import 本文件的 re-export shim。
--/
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialPhysicalRequestsPortC11P
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.DistinctPoleBirthStagePropagationPortC11P
 
 set_option autoImplicit false
 noncomputable section
-open Set Filter MeasureTheory Manifold DifferentialGeometry DifferentialGeometry.PDE.RicciFlow
+open Set Filter MeasureTheory Manifold DifferentialGeometry DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.RicciFlow.Perelman
 open DifferentialGeometry.Geometry.Neck
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff NNReal ENNReal Topology BigOperators
 
-namespace GC.GeneralFlow
+namespace DifferentialGeometry.RicciFlow.Surgery
 universe u
 
 private local instance : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
 
 set_option maxHeartbeats 300000 in
--- heartbeat exception (statement size: 110k-160k heartbeats alone), lead 04:0x
 theorem PreparedSpatialChain.exists_surgery_with_closed_start_physical_requests_and_birth_pole_stage
     {pBase : CutoffParameters} {constants : ClosedBirthConstants}
     {P : OrientedThreeStage.{u}} {g : P.Metric} {Cdist : ℝ≥0}
@@ -239,7 +215,7 @@ theorem PreparedSpatialChain.exists_surgery_with_closed_start_physical_requests_
         (∀ᶠ w in 𝓝 v, M w ≠ ⊤ ∧ 0 ≤ m w ∧ m w ≤ W (q, t.val - w ^ 2)) ∧
         ∃ psi : ℝ → ℝ, ∃ d : ℝ,
           psi v = f v ∧ f ≤ᶠ[𝓝[>] v] psi ∧ HasDerivAt psi d v ∧ d ≤ 0) :
-    ∃ (F : GC.Interface.RawSurgery P g) (q : CutoffParameters) (κ : ℝ → ℝ)
+    ∃ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters) (κ : ℝ → ℝ)
       (records : ∀ n, ∀ i : Fin (F.tower.history n).eventCount,
         GeometricCutoffRecord (F.tower.history n).toHistory i q),
       (
@@ -634,4 +610,4 @@ theorem PreparedSpatialChain.exists_surgery_with_closed_start_physical_requests_
       (hRawAccuracy.trans hReq.1.le) hcanonical hscale
   exact ⟨hStage.1, hStage.2.1, hStage.2.2.1, hStage.2.2.2.1, hStage.2.2.2.2.1⟩
 
-end GC.GeneralFlow
+end DifferentialGeometry.RicciFlow.Surgery

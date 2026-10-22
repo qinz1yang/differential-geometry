@@ -1,16 +1,5 @@
 import DifferentialGeometry.Analysis.Elliptic.Euclidean.RayleighBasics_EG
 
-/-!
-# Existence of a Rayleigh-quotient minimizer for `-Δ + W` on `H¹₀(Ω)` (S-W-EIG, G1)
-
-`exists_rayleigh_minimizer_EG`: for `Ω ⊂ ℝᵈ` open, bounded, nonempty, a measurable weight
-`ρ ≥ c₀ > 0` and a measurable potential `W` (both bounded on `Ω`), the quotient
-`(∫|∇v|² + W v²) / ∫ ρ v²` has a minimizer `u ∈ H¹₀(Ω)` with `∫ ρ u² = 1`.  The direct method
-uses
-`rellich_kondrachov_W01p_seq_coordinates`, `exists_weakly_convergent_gradients_of_tendsto_L2`
-and the weak lower semicontinuity of the `L²` norm of the gradient.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -181,7 +170,6 @@ theorem exists_rayleigh_minimizer_EG (hΩ : IsOpen Ω) (hΩb : Bornology.IsBound
   choose v hv hNv hev using he_mem
   set m := sInf Adm with hm
   have hmle : ∀ q ∈ Adm, m ≤ q := fun q hq => csInf_le hAbdd hq
-  -- bounds along the minimizing sequence
   have hI : ∀ n, (∫ x in Ω, v n x ^ 2) ≤ 1 / c₀ := by
     intro n
     have := hN (v n) (hv n)

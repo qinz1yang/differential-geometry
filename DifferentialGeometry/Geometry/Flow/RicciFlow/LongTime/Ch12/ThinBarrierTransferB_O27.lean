@@ -3,27 +3,23 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.OuterTransferF
 
 set_option autoImplicit false
 
-/-! CH12-O27 G1 (part B) — count-free copy of the S41 curvature bridge and the S40 transfer assembly
-(`hTrans_of_curv_S40`, `hUp_S41`, `hLow_S41`, `hC0_S40`) for ONE model datum `hD`. -/
-
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology Set Filter
-open Manifold GC.LongTime DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry.RicciFlow.Surgery.Topology Set Filter
+open Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff ENNReal Topology
 universe u
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g} {K : ℕ}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
   {Hm : FiniteVolumeHyperbolicModel.{u}} {st : ℝ} {acc : ℝ → ℝ}
   {dom : ℝ → TopologicalSpace.Opens Hm.Carrier}
   {mp : (t : ℝ) → st ≤ t → Hm.Carrier → (postStage F.observation t).Carrier}
 
-/-- Count-free copy of `accuracy_inv_large_S29`. -/
 theorem accuracy_inv_large_O27 (hD : ((∀ t (ht : st ≤ t), ContMDiffOn (𝓡 3) (𝓡 3) ∞ (mp t ht) (dom t)) ∧
       (∀ t (ht : st ≤ t), IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : dom t => mp t ht x)) ∧
       (∀ t, st ≤ t → riemannianBallOf Hm.metric Hm.basepoint (2 * (acc t)⁻¹) ⊆ dom t) ∧
@@ -246,7 +242,6 @@ theorem hUp_O27 (hst : 0 < st) (hD : ((∀ t (ht : st ≤ t), ContMDiffOn (𝓡 
     hmodel
   exact fun hs => hnot ((hiff _).mpr hs)
 
-
 theorem hLow_O27 (hst : 0 < st) (hD : ((∀ t (ht : st ≤ t), ContMDiffOn (𝓡 3) (𝓡 3) ∞ (mp t ht) (dom t)) ∧
       (∀ t (ht : st ≤ t), IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : dom t => mp t ht x)) ∧
       (∀ t, st ≤ t → riemannianBallOf Hm.metric Hm.basepoint (2 * (acc t)⁻¹) ⊆ dom t) ∧
@@ -293,7 +288,6 @@ theorem hLow_O27 (hst : 0 < st) (hD : ((∀ t (ht : st ≤ t), ContMDiffOn (𝓡
   have hk : 2 ≤ max K ⌈(acc t)⁻¹⌉₊ := hceil.trans (le_max_right _ _)
   have hyd : y ∈ dom t := hD.2.2.1 t ht
     (riemannianBallOf_mono _ _ (by linarith only [hn]) hy)
-  -- first exit
   have hsource : riemannianClosedBallOf (Hm).metric y 4 ⊆ (dom t : Set _) := by
     intro z hz
     apply hD.2.2.1 t ht
@@ -339,7 +333,6 @@ theorem hLow_O27 (hst : 0 < st) (hD : ((∀ t (ht : st ≤ t), ContMDiffOn (𝓡
       ext a b
       simp only [localPullInner_apply, scaleMetric_inner, smul_apply, smul_eq_mul])
     z hz2 hk
-  -- reference norm bound
   have hsec : ∀ a b : TangentSpace (𝓡 3) z,
       metricRm04StandardAt (Hm).metric z a b b a =
         -(1 / 4 : ℝ) * ((Hm).metric.inner z a a * (Hm).metric.inner z b b -
@@ -366,11 +359,10 @@ theorem hLow_O27 (hst : 0 < st) (hD : ((∀ t (ht : st ≤ t), ContMDiffOn (𝓡
     rw [h0] at hbd
     have := Real.sqrt_le_left hCpos0.le |>.mp hbd
     exact this
-  have hsecq := DifferentialGeometry.PDE.RicciFlow.sectionalBoundedBelowAt_neg_sqrt_of_normSq0S_le
+  have hsecq := DifferentialGeometry.RicciFlow.sectionalBoundedBelowAt_neg_sqrt_of_normSq0S_le
     (I := 𝓡 3) q' z hbd'
   rw [Real.sqrt_sq hCpos0.le] at hsecq
   refine ((hiff _).mp hsecq).mono ?_
-  -- `Cs ≤ (c₀²)⁻¹`
   have hc0 : 0 < min 1 (1 / Cs) := lt_min one_pos (by positivity)
   have hc1' : min 1 (1 / Cs) ≤ 1 := min_le_left _ _
   have hc2 : min 1 (1 / Cs) ≤ 1 / Cs := min_le_right _ _
@@ -380,7 +372,6 @@ theorem hLow_O27 (hst : 0 < st) (hD : ((∀ t (ht : st ≤ t), ContMDiffOn (𝓡
     rw [le_inv_comm₀ (by linarith only [hCs1]) (by positivity)]
     simpa [one_div] using hsq
   linarith only [hCle, hinv]
-
 
 theorem accuracy_lt_quarter_O27 (hD : ((∀ t (ht : st ≤ t), ContMDiffOn (𝓡 3) (𝓡 3) ∞ (mp t ht) (dom t)) ∧
       (∀ t (ht : st ≤ t), IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : dom t => mp t ht x)) ∧
@@ -472,4 +463,4 @@ theorem hTrans_of_curv_O27 (hst : 0 < st) (hD : ((∀ t (ht : st ≤ t), ContMDi
     exact bufferedMap_ballVolume_le_O27 hst hD t ht y hy (hTv t ht ((le_max_right _ _).trans hT)).le
       hr hr8
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

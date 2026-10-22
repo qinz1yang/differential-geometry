@@ -44,8 +44,6 @@ private theorem complex_power_real_factor_zero
       zero_mul, one_mul, zero_add] using hdir (Complex.I ^ (k⁻¹ : ℂ))
   exact Complex.ext hre him
 
-
-
 private theorem exists_first_component_factor_of_real_second
     {Ω : Set ℂ} (hΩ : IsOpen Ω) {a : ℂ} (ha : a ∈ Ω)
     {ξ : ℂ → ℂ × ℂ} {P : ℂ → (ℂ × ℂ) →L[ℂ] (ℂ × ℂ)}
@@ -93,11 +91,6 @@ private theorem exists_first_component_factor_of_real_second
   have hh := congrArg Prod.fst (hUs hz).2
   simpa only [Prod.smul_fst, smul_eq_mul] using hh
 
-
-
-/-- A nonzero scalar germ at an actual critical zero has a nonvanishing continuous
-factor in its actual half-normalized complex gradient. The order is exactly the
-order of the same analytic inverse-gauge augmented section. -/
 theorem exists_planar_gradient_factor_of_analytic_inverse_gauge
     {Ω : Set ℂ} (hΩ : IsOpen Ω) {a : ℂ} (ha : a ∈ Ω)
     {v : ℂ → ℝ} {P : ℂ → (ℂ × ℂ) →L[ℂ] (ℂ × ℂ)}
@@ -124,8 +117,6 @@ theorem exists_planar_gradient_factor_of_analytic_inverse_gauge
   exact exists_first_component_factor_of_real_second hΩ ha hP hunit hF
     hsection hzero hreal
 
-/-- The same actual scalar is zero on a neighborhood, or its actual complex
- gradient has the continuous nonvanishing factor required by the polar argument. -/
 theorem planar_scalar_zero_germ_or_gradient_factor_of_critical_zero
     {Ω : Set ℂ} (hΩ : IsOpen Ω) {a : ℂ} (ha : a ∈ Ω)
     {v : ℂ → ℝ} {P : ℂ → (ℂ × ℂ) →L[ℂ] (ℂ × ℂ)}

@@ -5,7 +5,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 universe u uE uH
 
@@ -16,9 +16,9 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 theorem modelCurvatureBoundNearBase
     (hdim : Module.finrank ℝ E = 3) {kappa : ℝ} (hkappa : 0 < kappa) :
     ModelCurvatureBoundNearBase.{u, uE, uH} I kappa := by
-  exact DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.ancientKappa_modelCurvatureBoundNearBase
+  exact DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.ancientKappa_modelCurvatureBoundNearBase
     hdim hkappa
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 end

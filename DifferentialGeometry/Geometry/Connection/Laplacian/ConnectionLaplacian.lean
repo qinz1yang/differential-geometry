@@ -1,14 +1,13 @@
 import DifferentialGeometry.Geometry.Connection.ChartFrame.OrthonormalBasis
 import DifferentialGeometry.Geometry.Operator.Hessian.TraceFormula
+
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-
 
 noncomputable section
 
 open Bundle Manifold Set FiberBundle NormedSpace Filter
 open scoped Manifold Topology ContDiff
-
 
 namespace DifferentialGeometry
 namespace Geometry

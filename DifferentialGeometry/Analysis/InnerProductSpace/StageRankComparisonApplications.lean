@@ -1,14 +1,6 @@
 import DifferentialGeometry.Analysis.InnerProductSpace.StageRankComparison
 import Mathlib.Analysis.InnerProductSpace.PiL2
 
-/-!
-# Concrete consumers of the G6 rank kernels
-
-* `finrank_le_range_of_pp_comparison_euclid_BASP`: (b1) on `ℝ²` with the whole plane, `D0 = B` the
-  identity and `Q` the identity — the rank is `2`.
-* `ne_zero_of_unit_pp_comparison_real_BASP`: (b2) on `ℝ` with the unit vector `1`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -17,8 +9,6 @@ open Function
 
 namespace DifferentialGeometry.Analysis
 
-/-- (b1) on `ℝ²`: the identity has the full (PP) data for the whole plane, so the kernel gives
-rank `2`. -/
 theorem finrank_le_range_of_pp_comparison_euclid_BASP :
     2 ≤ Module.finrank ℝ (LinearMap.range
       ((ContinuousLinearMap.id ℝ (EuclideanSpace ℝ (Fin 2)) :
@@ -43,7 +33,6 @@ theorem finrank_le_range_of_pp_comparison_euclid_BASP :
     le_rfl (by norm_num)
   rwa [hL] at h
 
-/-- (b2) on `ℝ`: the unit vector `1` for the whole line. -/
 theorem ne_zero_of_unit_pp_comparison_real_BASP :
     (ContinuousLinearMap.id ℝ ℝ) ((LinearMap.id : ℝ →ₗ[ℝ] ℝ) 1) ≠ 0 := by
   set L : Submodule ℝ ℝ := ⊤

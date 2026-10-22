@@ -3,24 +3,15 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpat
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryExtension
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ObservationTower
 
-/-!
-# CX-SPINE: the bounded-time part of the prepared-chain scalar estimate
-
-The fixed observation N supplies every geometric input of the finite-history
-low-base theorem. Each query in any observation is compared at its actual time
-using the same tower's atIndex_independent theorem. Only the two scalar values
-and their distance are transported; the parabolic seed stays in its source.
--/
-
 set_option autoImplicit false
 noncomputable section
 
 open Set DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open GC.GeneralFlow
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -71,12 +62,10 @@ private theorem early_tower_slice_transport_CXSP
       ((R.sliceMetric_heq uK).trans ((T.history N).restrict_sliceMetric tN uL))
   exact early_metric_points_transport_CXSP e hm p x
 
-/-- All observations of an arbitrary prepared chain satisfy the same small-seed
-scalar estimate below any fixed positive integer time. -/
 theorem exists_prepared_early_scalar_bound_CXSP
     {P : OrientedThreeStage.{u}} {g : P.Metric}
     {pBase : CutoffParameters} {C : ClosedBirthConstants}
-    (S : PreparedSpatialChain pBase C P g) (F : GC.Interface.RawSurgery P g)
+    (S : PreparedSpatialChain pBase C P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (hTower : F.tower = S.tower) (N : ℕ) (hN : 1 ≤ N) (A : ℝ) (hA : 0 < A) :
     ∃ rbar K : ℝ, 0 < rbar ∧ 0 < K ∧
       ∀ n, let H := (F.tower.history n).toHistory
@@ -122,4 +111,4 @@ theorem exists_prepared_early_scalar_bound_CXSP
   have hbound := hfinite tN pN r hr hrr0 hseedN xN hballN
   exact hxN.symm.trans_le hbound
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

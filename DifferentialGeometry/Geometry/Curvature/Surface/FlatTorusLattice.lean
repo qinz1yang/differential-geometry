@@ -5,17 +5,6 @@ import Mathlib.Topology.Covering.Basic
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.Algebra.Group.Subgroup.ZPowers.Basic
 
-/-!
-# The period lattice of a developing map
-
-For a homeomorphism `φ : E ≃ₜ F` (normed spaces, `E` two-dimensional) turning the periods
-`v₁, v₂` (a basis of `E`) into translations by `l₁, l₂`, with a uniformly bounded inverse
-derivative, the image lattice `Λ = ℤ l₁ + ℤ l₂` is uniformly discrete and coercive:
-`‖n₁ v₁ + n₂ v₂‖ ≤ K ‖n₁ l₁ + n₂ l₂‖`. Consequences: a positive gap, attainment of
-`min_{λ ∈ Λ} ‖z − λ‖`, and (for any space `X`) a continuous open surjection `V → X` whose fibres are
-the `Λ`-orbits of a uniformly discrete subgroup `Λ` is a covering map.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -28,7 +17,6 @@ section Shift
 
 variable {A B : Type*} [AddCommGroup A] [AddCommGroup B]
 
-/-- An equivariance `f (y + a) = f y + b` iterates to integer multiples. -/
 theorem apply_add_zsmul_of_apply_add {f : A → B} {a : A} {b : B}
     (h : ∀ y, f (y + a) = f y + b) (n : ℤ) (y : A) : f (y + n • a) = f y + n • b := by
   induction n using Int.induction_on generalizing y with
@@ -43,7 +31,6 @@ theorem apply_add_zsmul_of_apply_add {f : A → B} {a : A} {b : B}
     rw [eq_sub_of_add_eq h'.symm, sub_smul, one_smul]
     abel
 
-/-- Equivariance along two periods iterates to the lattice. -/
 theorem apply_add_lattice {f : A → B} {a₁ a₂ : A} {b₁ b₂ : B}
     (h₁ : ∀ y, f (y + a₁) = f y + b₁) (h₂ : ∀ y, f (y + a₂) = f y + b₂) (n₁ n₂ : ℤ) (y : A) :
     f (y + (n₁ • a₁ + n₂ • a₂)) = f y + (n₁ • b₁ + n₂ • b₂) := by
@@ -56,7 +43,6 @@ section Lattice
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F]
   [NormedSpace ℝ F]
 
-/-- The inverse of a homeomorphism with uniformly bounded inverse derivative is Lipschitz. -/
 theorem norm_symm_sub_le {φ : E ≃ₜ F} {φ' : E → E ≃L[ℝ] F}
     (hφ : ∀ y, HasFDerivAt φ (φ' y : E →L[ℝ] F) y) {K : ℝ}
     (hK : ∀ y, ‖((φ' y).symm : F →L[ℝ] E)‖ ≤ K) (w w' : F) :
@@ -91,7 +77,6 @@ private theorem exists_coordinate_bound (hE : Module.finrank ℝ E = 2) {v₁ v�
     refine (c₂.le_opNorm _).trans (mul_le_mul_of_nonneg_right ?_ (norm_nonneg _))
     linarith [norm_nonneg c₁]
 
-/-- Coercivity of the image lattice: `|nᵢ| ≤ C ‖n₁ l₁ + n₂ l₂‖`. -/
 theorem exists_lattice_coercive (hE : Module.finrank ℝ E = 2) {v₁ v₂ : E}
     (hli : LinearIndependent ℝ ![v₁, v₂]) {φ : E ≃ₜ F} {φ' : E → E ≃L[ℝ] F}
     (hφ : ∀ y, HasFDerivAt φ (φ' y : E →L[ℝ] F) y) {K : ℝ}
@@ -112,7 +97,6 @@ theorem exists_lattice_coercive (hE : Module.finrank ℝ E = 2) {v₁ v₂ : E}
     have h3 := norm_nonneg (n₁ • l₁ + n₂ • l₂)
     nlinarith [mul_le_mul_of_nonneg_left h2 hC.le]
 
-/-- A positive gap of the image lattice. -/
 theorem exists_lattice_gap (hE : Module.finrank ℝ E = 2) {v₁ v₂ : E}
     (hli : LinearIndependent ℝ ![v₁, v₂]) {φ : E ≃ₜ F} {φ' : E → E ≃L[ℝ] F}
     (hφ : ∀ y, HasFDerivAt φ (φ' y : E →L[ℝ] F) y) {K : ℝ}
@@ -132,7 +116,6 @@ theorem exists_lattice_gap (hE : Module.finrank ℝ E = 2) {v₁ v₂ : E}
   rw [inv_le_iff_one_le_mul₀ hC]
   linarith [mul_comm C ‖n₁ • l₁ + n₂ • l₂‖]
 
-/-- The distance to the image lattice is attained. -/
 theorem exists_lattice_min (hE : Module.finrank ℝ E = 2) {v₁ v₂ : E}
     (hli : LinearIndependent ℝ ![v₁, v₂]) {φ : E ≃ₜ F} {φ' : E → E ≃L[ℝ] F}
     (hφ : ∀ y, HasFDerivAt φ (φ' y : E →L[ℝ] F) y) {K : ℝ}
@@ -173,8 +156,6 @@ section Covering
 
 variable {V X : Type*} [NormedAddCommGroup V] [TopologicalSpace X]
 
-/-- **Lattice quotients are coverings.** A continuous open surjection whose fibres are the orbits
-of a uniformly discrete additive subgroup is a covering map. -/
 theorem isCoveringMap_of_lattice_quotient {Ψ : V → X} (hcont : Continuous Ψ)
     (hopen : IsOpenMap Ψ) (hsurj : Surjective Ψ) {Λ : AddSubgroup V}
     (hinv : ∀ w, ∀ l ∈ Λ, Ψ (w + l) = Ψ w) (hfib : ∀ w w', Ψ w = Ψ w' → w' - w ∈ Λ)

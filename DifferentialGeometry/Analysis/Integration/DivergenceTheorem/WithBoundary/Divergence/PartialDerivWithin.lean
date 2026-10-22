@@ -9,7 +9,6 @@ import Mathlib.Analysis.Calculus.ContDiff.Comp
 import Mathlib.Analysis.Calculus.TangentCone.Basic
 import Mathlib.Geometry.Manifold.IsManifold.ExtChartAt
 
-
 noncomputable section
 
 open Set

@@ -1,17 +1,11 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopRegionCore
-
-/-!
-The actual circle region has disjoint ambient interiors from the original ball and handle.
-The rounded shell uses nonnegative height and every true corner fill uses the strict rim quadrant.
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopRegionCore
 
 set_option autoImplicit false
 noncomputable section
-open Set Function Metric Manifold DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint
-open GC.GraphManifold
+open Set Function Metric Manifold DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 theorem loopSolidTorus_interior_height {p : SphereCarrier.{0}}
     (hp : p ∈ interior solidTorusSet.{0}) : cliffordHeight p < 0 := by
@@ -93,4 +87,4 @@ theorem loopCircleRegion_handle_disjoint (k : Fin standardLoopBallHandleCycle.le
   loopCircleRegion_raw_disjoint.mono_right
     (interior_mono fun _ hp => Or.inr (mem_iUnion.mpr ⟨k, hp⟩))
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

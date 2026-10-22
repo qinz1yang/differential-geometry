@@ -1,18 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.LPA05SelectedZeroPackets
 
-/-!
-# LPA05 with LC62's local comparison on the selected zero balls
-
-Blueprint 207A, LC62 (`lem:collapse-maximal-candidate-balls`, A:23524: "If `T > 0` and `ρ` also
-satisfy `Tρ(q) ≤ r(q)` for every `q`, then `r(v)/ρ(q) ≥ T/20` on that same CLOSED ball
-`d(v, q) ≤ 10 r(v)`") and 207B, TCP01 (B:5250: the meeting zero support has `s₀ ≥ T₀/20`).
-
-`lpa05_selected_zero_packets_with_local_comparison`: `lpa05_selected_zero_packets_with_witnesses`
-(same statement, same proof) keeping the local comparison clause of the LC64 selection
-`exists_selected_zero_packets_of_aligned_metric` (its fifth component, dropped by the original row):
-the radius of the zero-model ball at `c` is the selected radius `r(c) = s(c) ρ(c)`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -31,7 +18,7 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Analysis.Calculus
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 open DifferentialGeometry.Geometry.Topology
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
@@ -39,10 +26,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "I3" => 𝓘(ℝ, EuclideanSpace ℝ (Fin 3))
 
-/-- **LPA05 (row) with LC62's local comparison.** The statement of
-`lpa05_selected_zero_packets_with_witnesses` in which the zero-model family `Z` in addition carries
-LC62's neighbouring-scale bound for its selected (maximal) balls: for every selected centre `c` and
-every `q` with `d(c, q) ≤ 10 r_c` (CLOSED ball), `T/20 ≤ r_c / ρ(q)`. -/
 theorem lpa05_selected_zero_packets_with_local_comparison
     {β : ℕ → ℝ} (hβ : 0 < β 1) (hβone : β 1 < 1) {ζ : ℝ} (hβζ : β 1 < ζ) (hζone : ζ < 1) :
     ∃ ε δ' Λ' : ℝ, 0 < ε ∧ ε < 1 / 4 ∧ 0 < δ' ∧ 0 < Λ' ∧
@@ -190,7 +173,6 @@ theorem lpa05_selected_zero_packets_with_local_comparison
     connectedSpace_of_aligned_metric (g i) (hmetric i) p₀
   choose s hsI hs N mN cN hMN G q hprop hconn hRiem hsecG hfour hseg C mC o hRCD hCp hcone Ns tNs
     cNs hNs hhom hbuf hKL hη hball using fun p => hi p (ρ p) (hρ p) (hρw p)
-  -- the radial functions and their smooth open sets, fixed once at every point
   let r : X i → ℝ := fun p => s p * ρ p
   have hr : ∀ p, 0 < r p := fun p => mul_pos (hs p) (hρ p)
   have hlower : ∀ p, T * ρ p ≤ r p := fun p => mul_le_mul_of_nonneg_right (hsI p).1 (hρ p).le
@@ -210,12 +192,10 @@ theorem lpa05_selected_zero_packets_with_local_comparison
       rfl
     rw [heq]
     exact h
-  -- the models: the smooth `Ns` with the pulled-back limit metric
   let mNs : ∀ p, MetricSpace (Ns p) := fun p => @homeomorphComapMetric _ _ (tNs p) (mN p) (hhom p)
   have hmod := fun p => @homeomorphComapMetric_model_clauses (Ns p) (N p) (C p) (tNs p) (mN p)
     (hprop p) (mC p) (hhom p) (q p) (o p) (hfour p) (hseg p) (hcone p)
   have instNsP_LPA02 : ∀ p, @ProperSpace (Ns p) (mNs p).toPseudoMetricSpace := fun p => (hmod p).2.1
-  -- LCP04 (aligned) on ONE selection
   have hSelectionData := hAl (X i) (g i) (mX i) (hmetric i) Ns C (mN := mNs)
     (mC := mC) (fun p => (hhom p).symm (q p)) o (fun p => (hRCD p).some) (fun _ => δ) η r ρ hρc
     hρ hT ((mul_le_mul_of_nonneg_left (le_max_left _ _) (by norm_num)).trans hTΛ) hTV hlower
@@ -226,7 +206,6 @@ theorem lpa05_selected_zero_packets_with_local_comparison
     fun x y => ((hrad j).2 x y).trans (mul_le_mul_of_nonneg_right (min_le_left _ _)
       (mul_nonneg (inv_nonneg.mpr (hr j).le) dist_nonneg))⟩
   rcases hSelectedClauses with ⟨hshell, hcover, hcoord, hend⟩
-  -- LPA06's zero cutoffs on the same selection
   have hCutoffData := selected_zero_cutoffs (I := I3) (g i) J r hr hdisj η O
     hεpos.le he1 (fun j _ => @LipschitzWith.continuous (X i) ℝ
       ((mX i).rescale (r j)⁻¹ (inv_pos.mpr (hr j))).toPseudoEMetricSpace _ _ _ (hηs j).1) (fun j _ => (hO j).1)

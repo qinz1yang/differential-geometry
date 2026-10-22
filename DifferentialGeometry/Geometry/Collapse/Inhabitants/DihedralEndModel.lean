@@ -5,17 +5,10 @@ import DifferentialGeometry.Geometry.Collapse.Inhabitants.DihedralCurvature
 import DifferentialGeometry.Geometry.Collapse.Inhabitants.DihedralAxis
 import DifferentialGeometry.Geometry.Metric.RicciSoliton.CylinderQuotientTautological
 
-/-!
-The actual diagonal sphere-line quotient, transported to a three-dimensional atlas, carries
-the thin endpoint metric with the same spherical scale. Its source pullback, completeness,
-nonnegative sectional curvature, full cone package and genuine one-end topology are
-supplied internally.
--/
-
 set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Topology
-open DifferentialGeometry.Geometry.Collapse GC.Geometry.SphericalProduct
+open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.SphericalProduct
 open scoped Manifold ContDiff
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
@@ -169,7 +162,7 @@ local instance dihedralEndRawConnected : ConnectedSpace CylinderDiagonalQuotient
     cylinderDiagonalQuotientMap_isLocalDiffeomorph.contMDiff.continuous
 local instance dihedralEndMetrizable : TopologicalSpace.MetrizableSpace dihedralEndCarrier :=
   Manifold.metrizableSpace (𝓡 3) dihedralEndCarrier
-open Set GC.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
+open Set DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
 open scoped ENNReal
 private theorem dihedralEndCone_package_of_metric
     (g : SmoothRiemannianMetric (𝓡 3) dihedralEndCarrier)
@@ -302,7 +295,6 @@ private theorem dihedralEndUnitCover_surjective (z : Bundle.TotalSpace ℝ EndFi
       rw [cylinderDiagonalDiffeomorph_apply]
       simp only [cylinderDiagonal, neg_neg]
     exact (congrArg cylinderDiagonalQuotientTautologicalTotalSpaceHomeomorph hquot).trans heq
-
 
 theorem dihedralEndMetric_one_end (ε : ℝ) (hε : 0 < ε) :
     let _modelMetric : MetricSpace dihedralEndCarrier := inducedMetricSpace (dihedralEndMetric ε hε)

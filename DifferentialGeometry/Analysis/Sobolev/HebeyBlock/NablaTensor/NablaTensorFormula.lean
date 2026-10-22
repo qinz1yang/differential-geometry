@@ -3,6 +3,7 @@ import DifferentialGeometry.Analysis.Sobolev.Tensor.PartitionOfUnity.WeightedNor
 import DifferentialGeometry.Analysis.Sobolev.Tensor.PartitionOfUnity.WeightedSobolevNorm
 import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.Hilbert.Inclusion
 import DifferentialGeometry.Tensor.Multilinear.Norm.HilbertSchmidt
+
 open DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev.SmoothCcTensorHs
 open DifferentialGeometry.Geometry.Curvature
 

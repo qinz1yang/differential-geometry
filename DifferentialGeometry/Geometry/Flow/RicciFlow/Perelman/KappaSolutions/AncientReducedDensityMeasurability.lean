@@ -6,7 +6,7 @@ import Mathlib.MeasureTheory.Constructions.BorelSpace.Order
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Set
 open CanonicalNeighborhood
@@ -53,4 +53,4 @@ theorem ancient_measurable_redDensity
       hphi.comp_upperSemicontinuous_antitone hcost hphiAnti
   exact hdensity.measurable
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

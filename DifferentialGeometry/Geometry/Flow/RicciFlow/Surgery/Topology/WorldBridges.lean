@@ -14,7 +14,7 @@ noncomputable section
 open Bundle Function Manifold Set Topology
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -174,7 +174,7 @@ private noncomputable def sphereThreeSmoothOrientation :
 theorem nonempty_orientedThreeStage : Nonempty OrientedThreeStage.{0} :=
   ⟨OrientedThreeStage.ofSmoothOrientation (Sphere 3) sphereThreeSmoothOrientation⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end
 
@@ -185,7 +185,7 @@ section
 open Manifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -215,8 +215,7 @@ theorem TangentOrientationSection.ofSmoothOrientation_apply
       (DifferentialGeometry.Topology.Manifold.exists_manifoldOrientation_eq_of_smoothOrientation
         ThreeModel o)) x)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end
 
@@ -224,7 +223,7 @@ section
 noncomputable section
 open DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 def OrientedThreeStage.smoothOrientation (P : OrientedThreeStage.{u}) :
     SmoothOrientation ThreeModel P.Carrier :=
@@ -256,7 +255,7 @@ theorem OrientedThreeStage.ofSmoothOrientation_smoothOrientation (P : OrientedTh
   exact congrArg (fun orientation : TangentOrientationSection P.Carrier =>
     { P with orientation := orientation }) ho
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 end
 
 end

@@ -10,7 +10,7 @@ import Mathlib.Analysis.InnerProductSpace.LinearMap
 set_option autoImplicit false
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Geometry.Riemannian.Topology
 open scoped Manifold ContDiff Bundle
 
@@ -26,7 +26,7 @@ variable {H : FiniteVolumeHyperbolicModel}
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem exists_normalized_cover_frame (Tr : HyperbolicTruncation H) (i : Fin Tr.count)
-    {q : V₂ → Torus} (hq : ContMDiff 𝓘(ℝ, V₂) torusModel ∞ q)
+    {q : V₂ → Topology.Torus} (hq : ContMDiff 𝓘(ℝ, V₂) torusModel ∞ q)
     (hqmetric : ∀ z v w, (Tr.cusp i).torusMetric.inner (q z)
       (mfderiv 𝓘(ℝ, V₂) torusModel q z v) (mfderiv 𝓘(ℝ, V₂) torusModel q z w) =
         v 0 * w 0 + v 1 * w 1)

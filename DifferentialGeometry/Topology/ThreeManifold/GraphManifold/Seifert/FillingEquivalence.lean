@@ -2,21 +2,13 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Filling
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FillingEquivalenceSign
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PrimitiveFillingComparison
 
-/-!
-# Equivalence of actual positive Seifert fillings
-
-Equal positive slope data and port assignments determine a full smooth filling comparison.
-The actual host orientation is retained, and every free port has a common product collar germ.
-The general boundary correction uses the explicitly supplied smooth mapping class input.
--/
-
 set_option autoImplicit false
 noncomputable section
 open Set
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 universe u
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 theorem exists_collarFillingDiffeomorph_of_mappingClassLinear
     (hT : TorusMappingClassLinear) {W W' : CompactCarrier.{u}} {d : SeifertData}
@@ -68,4 +60,4 @@ theorem exists_collarFillingDiffeomorph_of_mappingClassLinear
       B'.toPrimitiveFilling ψ H hHo δ₀ hδ₀ hδ₀1 hgerm hslope
   exact ⟨F, hFo, δ, hδ, hδ1, fun r p hp hlt => hfree r p hp hlt⟩
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

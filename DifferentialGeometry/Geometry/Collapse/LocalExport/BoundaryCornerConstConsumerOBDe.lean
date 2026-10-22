@@ -1,13 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCornerConstOBDe
 
-/-!
-# Consumer of the corner fibre constancy (lane S-BD2e, suffix `_OBDe`), group G11d
-
-The corner descents of ALL endpoints of rows over the produced stages, when no endpoint is attached
-to a new slim end (the new ends need the end-coordinate clause of the slim exit): the family
-`∀ e, CornerDescent74 F G e` of `CornerCutFacts74.descent`, and the fibre constancy of `T`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -15,10 +7,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Analysis DifferentialGeometry.Topology GC.GraphManifold
-  GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -52,7 +44,6 @@ variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
   (P : BoundaryStageGeometry74b zc) (R : StageCutRows74 P.stageGeometry P.cut)
 
 include C in
-/-- **The corner descents of all endpoints, when no endpoint label is a new slim end.** -/
 theorem corner_descent_family_nonNew_OBDe (F : JunctionFaceFacts74 P.stageGeometry P.cut R)
     (G : JunctionRimFacts74 P.stageGeometry P.cut R)
     (hlab : ∀ (e : R.edge.EdgeEnd) (en : R.slimPieces.NewEnd), F.horizontal e ≠ .inr en) :

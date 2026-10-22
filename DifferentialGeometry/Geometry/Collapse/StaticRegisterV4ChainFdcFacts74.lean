@@ -3,61 +3,15 @@ import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainFdcCaps74
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainCutChoiceSlimRNUM
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainZeroExclusionM1Applications
 
-/-!
-# D74-18: the record `Htail = ClosedFdcMemberFacts74 S B` on the CURRENT member
-
-Lane S-REG-NUM (`_RNUM`), G2. Draft 74 §6.3 / D74-18: the already-proved eventual FDC theorems are
-instantiated on the member BUILT by the register, in the order
-
-`Δ, β₂, Λ₀` → `(L_c, η₀, w₀)` → one strategy (the FDC caps of `StaticRegisterV4ChainFdcCaps74`
-on top of the complete strategy, then the chain strategy, then the realization) → `R` → the SAME
-FAMZ parameters `ε_r, δ, Λ_z` → the realized models of the tail → the FDC tail `∀ᶠ i` of the
-realized model sequence → the current member `m ≥ n` → its own `F` and chain `Ĉ` → `S = ⟨F, Ĉ⟩`.
-
-No fixed `S` is claimed to lie in the good tail after the fact: `n` is read from the models the
-register itself realized (a function of `R`), before any member, and `S` is built from the
-member's own family and chain. The eventual statements are `eventually_fdc02_M1_C14Z_EFC` (the
-equality `M₂ ∩ X₂ = M₂ ∩ V ∩ witness`, compactness) and `eventually_fdc04_M1_C14Z_EFC` (compact
-`M^edge, M₃`, `M₂ = M^edge ∪ M₃`, the four-piece cover, six disjoint interiors), with the ACTUAL
-zero domains (ZSP02, `εr < 1/2`, `e ≤ 1/1000`) and the slim facts of ZSP05 which hold for EVERY cut
-choice (`cutChoice_slim_spec_RNUM`), so the record keeps its `∀ D` form.
-
-## Audit table: premise of the FDC theorems → choice node → supplier
-
-* `100 ≤ Δ`: PR13 slot `Δ_gt` (`Δ > 10⁶`); `hundred_lt_Δ_VAL6`.
-* `0 < β₂ < 10⁻⁶`: PR12 slot `β₂_lt` (CAA01); `β₂_lt_audit_VAL6`. `0 < Λ₀ := Λ`: PR19 `Λ_pos`.
-* the window `ρ ∈ [w'/2.., ..]` with `Λ₀ = Λ`: `F.ρ_bounds` and `closedWPrime = w/(2(1+2Λ⁻¹)³)`.
-* `w < w₀(Δ, β₂, Λ)`: PR20 `w_lt`, slot `wUp ≤ w₀` — FDC cap; `w < 4π/3`: `w_lt` (unit ball volume).
-* `β₃ ≤ threeSplittingExclusionThreshold`: `β₃_lt` and `T.lc18 ≤` it (the realization's output).
-* `β 2 < 10⁻⁶`: `β_two_VAL6`, `β₂_lt_audit_VAL6`; `b < 10⁻⁶`: `b_lt_audit_VAL6`; `s < 10⁻⁶`:
-  `s_lt_audit_VAL6`.
-* `b ≤ η₀(Δ, β₂, Λ)`, `β 1 ≤ η₀`: slots `splitUp`, `β₁Up` — FDC caps (read at the scale `∋ Λ`).
-* `L_c ≤ L_max`: slot `T₀Low ≥ L_c` — FDC cap, then `T₀ ≤ V`, `400 V < L_max`.
-* `μ ≤ 10⁻⁸`, `τ ≤ 10⁻⁸`: `μ_lt_VAL6`, `τ_lt_VAL6`. `σ_c = q_e ≤ 10⁻¹²`: `qe_lt` (`θ_e²/10⁸`,
-  `θ_e < 1/100`).
-* `μΔ < 10⁻⁴`: slot `sectionUp ≤ 1/(10⁴ Δ)` — FDC cap (V4's chain cap gives only `μΔ < θ/100`).
-* `ε_r < 1/2`, `e ≤ 1/1000`: FAMZ's `ε_r < 1/4` and `e₀_lt` (record `N`, `G1`).
-* the standing sequence `α m = m + 2`, `hstand`: holds for EVERY normalized model of the member
-  (`closed_standing_clauses_VAL`, `ClosedModel.firstVolumeScale_eq`, `curvatureRadius_eq`).
-
-NEW register clauses (V5 candidates, all placed in V4 slots read after their arguments, none
-changes a quantifier): `sectionUp ≤ 1/(10⁴Δ)`, `wUp ≤ w₀`, `splitUp, β₁Up ≤ η₀`, `T₀Low ≥ L_c`.
-
-* **`register_yields_fdcFacts_RNUM`**: one strategy `T` refining the complete strategy with the two
-  PR10 equalities and, at every register, FAMZ's `ε_r < 1/4`, `δ`, `Λ_z`, an index `n` and on
-  every member `m ≥ n`, for every base point, a source `S` carrying `N` AND `Htail` for every bases
-  object.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry GC.Endpoint GC.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Analysis
-open GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -66,7 +20,6 @@ universe u
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-/-- **The register yields `N` and `Htail` on every member of a tail `m ≥ n`** (module header). -/
 theorem register_yields_fdcFacts_RNUM (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ x, 0 < x → 0 < A x) (Wseq : ℕ → CompactCarrier.{u})
     (gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier)
@@ -81,14 +34,12 @@ theorem register_yields_fdcFacts_RNUM (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ
             Nonempty (ClosedRowsNumericsAt74 S) ∧ ∀ B : ClosedBases74 S,
               ClosedFdcMemberFacts74 S B := by
   classical
-  -- the FDC triples at `(Δ, β₂, Λ₀)`, FIRST (D74-18: `Δ, β₂, Λ₀`, then `Lc, η₀, w₀`)
   have h2 := fun (Δ β₂ Λ : ℝ) (h : 100 ≤ Δ ∧ 0 < β₂ ∧ β₂ < 1 / 1000000 ∧ 0 < Λ) =>
     eventually_fdc02_M1_C14Z_EFC h.1 h.2.1 h.2.2.1 h.2.2.2
   choose! Lc₂ η₂ hLc₂ hη₂ w₂ hw₂ ht₂ using h2
   have h4 := fun (Δ β₂ Λ : ℝ) (h : 100 ≤ Δ ∧ 0 < β₂ ∧ β₂ < 1 / 1000000 ∧ 0 < Λ) =>
     eventually_fdc04_M1_C14Z_EFC h.1 h.2.1 h.2.2.1 h.2.2.2
   choose! Lc₄ η₄ hLc₄ hη₄ w₄ hw₄ ht₄ using h4
-  -- ONE strategy: the complete one with the FDC caps, then the chain strategy, then the realization
   obtain ⟨U', hU'U, hchain⟩ := exists_chainEStrategy_RGC K
     ((closedStrategyCompleteV4C (earlyDataSharedV4 K)).withFdcCaps_RNUM
       (fun Δ β₂ Λ => max (Lc₂ Δ β₂ Λ) (Lc₄ Δ β₂ Λ))
@@ -106,7 +57,6 @@ theorem register_yields_fdcFacts_RNUM (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ
   generalize ΛzF R.stage R.later.circle R.later.excl R.later.err R.later.scale R.later.split.b
     R.later.split.β₁ = Λz at hΛz ht
   refine ⟨εr, δc, Λz, hεr0, hεr14, ?_⟩
-  -- numerics from the register and the FDC caps (all read BEFORE the member)
   have hΔ100 : 100 ≤ R.later.excl.Δ := R.later.hundred_lt_Δ_VAL6.le
   have hβ₂1 : R.later.excl.β₂ < 1 / 1000000 := by
     exact R.later.β₂_lt_audit_VAL6.trans_le (by norm_num)
@@ -119,7 +69,6 @@ theorem register_yields_fdcFacts_RNUM (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ
       (w₄ R.later.excl.Δ R.later.excl.β₂ R.later.scale.Λ) :=
     lt_min (hw₂ _ _ _ hcond) (hw₄ _ _ _ hcond)
   obtain ⟨hμΔ, hw, hb, hβ1, hLcT⟩ := R.fdcCaps_RNUM hTU.below_VAL6 hη₀p hw₀p
-  -- the realized models of the register's tail: ONE sequence (chosen from `ht`, after `R`)
   have hne : ∀ m, Nonempty (ClosedModel (Wseq m) (gseq m)) := fun m =>
     nonempty_closedModel_VAL (Wseq m) (gseq m) (hf m)
   let M' : ∀ m, ClosedModel (Wseq m) (gseq m) := fun m =>
@@ -154,7 +103,6 @@ theorem register_yields_fdcFacts_RNUM (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ
     hΛz x₀
   refine ⟨⟨F, C⟩, hCx, ⟨closedRowsNumerics_of_register_RNUM hT0.below_VAL6 hT0.Nb_eq hT0.cw_eq
     (hεr14.trans (by norm_num)) ⟨F, C⟩⟩, fun B => ⟨fun D => ?_⟩⟩
-  -- the register values entering the FDC premises
   have hεr2 : εr < 1 / 2 := hεr14.trans (by norm_num)
   have he : R.later.err.co.e₀ ≤ 1 / 1000 := (R.later.e₀_lt.trans_le (min_le_left _ _)).le
   have hwin : ∀ p, firstVolumeScale (M' m).gX p R.later.scale.w / 2 ≤ F.ρ p ∧
@@ -195,7 +143,6 @@ theorem register_yields_fdcFacts_RNUM (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ
           simpa only [pow_two] using mul_self_le_mul_self h3.le h2.le
         _ = (1 / 10 ^ 12 : ℝ) * 10 ^ 8 := by norm_num
     exact h1.le.trans h4
-  -- ZSP05's slim facts for THIS cut choice (every cut choice has them)
   obtain ⟨hSeq, -, hSreg, hScollar, -⟩ :=
     Gaf02ChainEJA.cutChoice_slim_spec_RNUM (P := F.family) C hεr2 D.toCutChoiceOn74
   have hSfar : ∀ q ∈ D.M₂, ∀ k (hk : k ∈ F.family.slim.centres),
@@ -204,7 +151,6 @@ theorem register_yields_fdcFacts_RNUM (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ
     C.toGaf02ChainE.slim_far_of_relint_EFC (subset_union_left.trans D.K₃_req)
       (M₁ := C.toGaf02ChainE.cutM1_R74) (Msl := D.slimSet)
       (fun p hp hpK => by rw [hSeq]; exact ⟨hp, hpK⟩) (by rwa [D.M₂_eq] at hq) hk hd
-  -- FDC02 and FDC04 at the member (the tail is taken from the realized models)
   have K2 := hn2 F.ρ F.ρ_pos hwin R.later.scale.Λ R.β R.later.err.co.qs K R.later.err.co.qe
     R.later.err.bd.μ R.later.split.b R.later.err.s R.later.err.wk.b' R.later.err.wk.s'
     R.later.err.co.ε R.later.circle.γc R.later.circle.βc R.later.Lmax R.later.err.bd.τ

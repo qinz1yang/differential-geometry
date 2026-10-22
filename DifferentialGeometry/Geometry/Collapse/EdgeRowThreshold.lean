@@ -4,38 +4,6 @@ import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianHausdorffVol
 import DifferentialGeometry.Geometry.Comparison.SectionalLowerBound
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.ScaledMinimizingDirections
 
-/-!
-# LFR28 row, threshold form
-
-Blueprint 207A, LFR28 (`thm:collapse-finite-source-edge-packet`, A:27223): "These choices precede
-`K ≥ 5`, noncollapse data `r₀, v > 0` and finite derivative bounds `A(R) > 0`. For all
-sufficiently small `β > 0`, depending also on these later data, ..." and the compactness frame of
-its proof ("If the claimed uniform `β` threshold fails, take counterexamples `β_i → 0` ...").
-
-`edgeSourceSlab_disk_bundle_threshold`: the universal tolerances `Δ ≥ 1`, `σ ≤ 10⁻¹⁰`,
-`ε, μ ≤ 10⁻⁸`, `τ ≤ 10⁻³⁰`, `100ΔΛ ≤ 10⁻⁸` come first; then `K ≥ 5`, `r, v > 0`, `A`; then
-`∃ b₀ > 0` such that for every `b < b₀`, every complete connected ORIENTED smooth `3`-manifold
-`(M, g)` with `Vol B(p, r) ≥ v`, `|∇^k Rm| ≤ A(R)` on `B(p, R)` (`k ≤ K`, `R < b⁻¹`),
-`sec ≥ -b²` on `B(p, b⁻¹)`, every ACTUAL `(1, b)`-splitting `α` whose first coordinate is that of a
-coarse-border chart `Q` of a closed set `E ∋ p` (tolerance `τΔ`), every LFR27 output `F` of `d_E`
-with scale `ρ` (value, gradient, quotient and smooth-core clauses), and EVERY LFR19 coordinate `f`
-(smooth near `B̄(p, 100Δ)`, `(1+σ)`-Lipschitz, value error `μΔ` against `α`, the (LFR19.1) test
-on `B(p, 100Δ) × B(p, 1000Δ)`): with `H = Δψ(F/(ρΔ))` there is an open `O ⊆ B(p, 20Δ)` containing
-the whole closed slab `{y ∈ B(p, 100Δ) : |f y| ≤ 4Δ, H y ≤ 4Δ}` such that for every
-`-4Δ < a₀ < 0 < b₀' < 4Δ` (F8-LPA3's clauses (1)–(3)):
-(1) the fibre `S₀ = {f = 0, H ≤ 4Δ}` of `O` (regular sublevel of `(f, 4Δ - H)`, `O` charted on
-    `ModelProd ℝ E2` along `E3 ≃ ℝ × E2`) is diffeomorphic to `ClosedCell 2`, compact, connected;
-(2) `Θ' : S₀ × (a₀, b₀') → O` smooth, `f ∘ Θ' = pr₂`, `H ≤ 4Δ`, `Θ'(x, 0) = x`, injective, onto
-    `{a₀ < f < b₀', H ≤ 4Δ}` with a smooth retraction on an open neighbourhood;
-(3) the boundary points of `S₀` are exactly `{H = 4Δ}`.
-
-Proof: a sequence of counterexamples with `b_n → 0` (and `b_n < 1/(1000Δ)`); the L-CONS merge
-(`exists_lcons_merge_noncompact_oriented`) gives one subsequence with an oriented nonnegatively
-curved limit and an exact splitting tracked by the first coordinates of the `α_n`; the sequence
-form `eventually_edgeSourceSlab_disk_bundle` (curvature bound `κs = 1/(100Δ)` on `B(p, 1000Δ)`)
-contradicts.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -54,7 +22,7 @@ open DifferentialGeometry.Geometry.Riemannian.Geodesic
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Integral.Measure
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
@@ -68,8 +36,6 @@ local instance nezero_finrank_euclidean_three_threshold_LFR28ROW2 :
     NeZero (Module.finrank ℝ E3) :=
   ⟨by rw [finrank_euclideanSpace_fin]; decide⟩
 
-/-- The compactness-contradiction frame: if no sequence `β_n → 0` (`0 < β_n < c`) has
-`¬ P (β_n)` for every `n`, then `P b` holds for every sufficiently small `b > 0`. -/
 theorem exists_threshold_of_sequence {P : ℝ → Prop} {c : ℝ} (hc : 0 < c)
     (h : ∀ β : ℕ → ℝ, (∀ n, 0 < β n) → Tendsto β atTop (𝓝 0) → (∀ n, β n < c) →
       (∀ n, ¬ P (β n)) → False) :
@@ -84,7 +50,6 @@ theorem exists_threshold_of_sequence {P : ℝ → Prop} {c : ℝ} (hc : 0 < c)
     (Eventually.of_forall fun n => ((hβlt n).trans_le (min_le_left _ _)).le)
     tendsto_one_div_add_atTop_nhds_zero_nat
 
-/-- **LFR28 (the whole source edge disk bundle), threshold form.** See the module docstring. -/
 theorem edgeSourceSlab_disk_bundle_threshold {Δ σ ε μ τ : ℝ} {Λ : ℝ≥0} (hΔ : 1 ≤ Δ)
     (hσ : 0 < σ) (hσ1 : σ ≤ 1 / 10 ^ 10) (hε : 0 ≤ ε) (hε1 : ε ≤ 1 / 10 ^ 8) (hμ : 0 < μ)
     (hμ1 : μ ≤ 1 / 10 ^ 8) (hτ : 0 < τ) (hτ1 : τ ≤ 1 / 10 ^ 30)
@@ -262,7 +227,6 @@ theorem edgeSourceSlab_disk_bundle_threshold {Δ σ ε μ τ : ℝ} {Λ : ℝ≥
     rfl
   have hpt : ∀ i, j i q = p (φ i) := fun i => (hbase i).2
   have hβφ : ∀ i, β (φ i) ≤ 1 / (1000 * Δ) := fun i => (hβc (φ i)).le
-  -- the curvature bound `κs = 1/(100Δ)` on `B(p, 1000Δ)`
   have hsec' : ∀ i, ∀ z ∈ ball (j i q) (1000 * Δ),
       SectionalBoundedBelowAt (g (φ i)) z (-(1 / (100 * Δ)) ^ 2) := by
     intro i z hz

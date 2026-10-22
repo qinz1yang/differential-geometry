@@ -179,7 +179,6 @@ theorem integral_sublevel_laplacian_eq_levelSet_normGrad_of_isCompact
       · simp only [hzero, inv_zero, mul_zero]
       · rw [← mul_assoc, inv_mul_cancel₀ hzero, one_mul]
 
-
 theorem integral_lt_sublevel_laplacian_eq_levelSet_normGrad_of_isCompact
     (g : SmoothRiemannianMetric I M) (f : C^∞⟮I, M; ℝ⟯) (a : ℝ)
     (hreg : ∀ x : M, f x = a → ¬ IsCriticalPointAt I f x)
@@ -208,7 +207,6 @@ theorem integral_lt_sublevel_laplacian_eq_levelSet_normGrad_of_isCompact
     exact ⟨le_of_lt, fun h => lt_of_le_of_ne h hx⟩
   rw [hμ]
   exact integral_sublevel_laplacian_eq_levelSet_normGrad_of_isCompact I g f a hreg hcompact
-
 
 end
 

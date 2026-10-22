@@ -5,15 +5,15 @@ set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Topology GC.Geometry GC.GraphManifold
-open GC.Geometry.QuaternionProjectiveX127
-open GC.Geometry.QuaternionAmbientHopfX127
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry.Geometry.QuaternionProjectiveX127
+open DifferentialGeometry.Geometry.QuaternionAmbientHopfX127
 open scoped Manifold ContDiff
 
 local notation "E4" => EuclideanSpace ℝ (Fin 4)
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-namespace GC.Geometry.QuaternionHopfBaseSignX127
+namespace DifferentialGeometry.Geometry.QuaternionHopfBaseSignX127
 
 def quaternionHopfAxisStabilizer_X127 : Set (QuaternionGroup 2) :=
   {q | star (quaternionEightHom q : Quaternion ℝ) * quaternionEightHopfAxis_X127 *
@@ -113,4 +113,4 @@ theorem quaternionEightAmbientHopf_axisSign_X127 (q : QuaternionGroup 2) (x : E4
     ext i
     fin_cases i <;> simp
 
-end GC.Geometry.QuaternionHopfBaseSignX127
+end DifferentialGeometry.Geometry.QuaternionHopfBaseSignX127

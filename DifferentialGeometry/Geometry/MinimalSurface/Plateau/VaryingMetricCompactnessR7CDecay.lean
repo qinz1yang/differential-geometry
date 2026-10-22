@@ -1,19 +1,6 @@
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.VaryingMetricCompactnessR7CHoleFilling
 import DifferentialGeometry.Analysis.Asymptotics.SmallDrop
 
-/-!
-# R7C L4：内部一致 Morrey decay（无 energy concentration）
-
-由 `interior_hole_filling_R7C`（每个 Morrey 盘、常数只依赖 completion buffer）出发：
-- 纯实数引理 `dyadic_decay_of_hole_filling_R7C`：单调序列 `e_j = E(B̄_{R/2^j}(b))`，若"环能量 `< ε₀` ⇒
-  `e_{j+1} ≤ K (e_j − e_{j+1})`"，且 `e_0 ≤ Λ`，则存在只依赖 `(ε₀, K, Λ)` 的 `N` 使
-  `e_{N+k} ≤ θ^k ε₀`（`θ = K/(1+K)`）——小下降引理（树内 `exists_uniform_index_energy_le_of_small_drop`，
-  defect 取 0）给出起点，之后 hole-filling 逐级生效；
-- 盘版本 `interior_dyadic_decay_R7C`：对一切满足比较假设的 `(g, Γ, u)`（`E_G(u) ≤ Λ`）与内部球
-  `B̄_R(b) ⊆ D°`，`E_G(u, B̄_{R/2^{N+k}}(b)) ≤ θ^k ε₀`。`N, θ` 与 `u, g, b, R` 无关——这就是
-  "concentration set = ∅" 的一致定量形（route M，`design-R7-compactness-20261006.md` §0）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -24,7 +11,6 @@ open scoped Topology Manifold ContDiff ENNReal NNReal
 
 namespace DifferentialGeometry.Geometry
 
-/-- 二进 hole-filling 的一致 decay（纯实数，R7C）：见文件头。 -/
 theorem dyadic_decay_of_hole_filling_R7C {ε₀ K Λ : ℝ} (hε₀ : 0 < ε₀) (hK : 0 < K)
     (hΛ : 0 ≤ Λ) :
     ∃ N : ℕ, ∀ e : ℕ → ℝ, Antitone e → (∀ k, 0 ≤ e k) → e 0 ≤ Λ →
@@ -54,7 +40,6 @@ theorem dyadic_decay_of_hole_filling_R7C {ε₀ K Λ : ℝ} (hε₀ : 0 < ε₀)
           mul_le_mul_of_nonneg_left ih (by positivity)
       _ = (K / (1 + K)) ^ k * (K / (1 + K)) * ε₀ := by ring
 
-/-- 环能量 = 两闭球能量之差（R7C，同树内 private `integral_annulus_eq_sub_closedBall`）。 -/
 theorem integral_annulus_eq_sub_closedBall_R7C
     {f : ℂ → ℝ} {b : ℂ} {r R : ℝ} (hrR : r ≤ R)
     (hf : IntegrableOn f (closedBall b R)) :
@@ -78,10 +63,6 @@ theorem integral_annulus_eq_sub_closedBall_R7C
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-/-- **L4 内部一致 Morrey decay**（R7C）：completion buffer `(W, Ĝ, O)` 固定，对一切满足
-`g ≤ 2Ĝ`（于 `W`）、`G ≤ 2g`（于 `O`）的度量 `g`、smooth embedded `Γ`、像在 `O` 且 `E_G(u) ≤ Λ` 的
-`(M, g)`-Morrey 盘 `u`，以及内部球 `‖b‖ + R < 1`：`E_G(u, B̄_{R/2^{N+k}}(b)) ≤ θ^k ε₀`，`N, θ < 1, ε₀`
-只依赖 `(W, Ĝ, Λ)`。 -/
 theorem interior_dyadic_decay_R7C [T3Space M] {G : SmoothRiemannianMetric 𝓘(ℝ, E) M}
     (W : Opens M) (Ghat : SmoothRiemannianMetric 𝓘(ℝ, E) W) {O : Set M}
     (hHR : HomogeneouslyRegularMetric Ghat) (hOW : O ⊆ (W : Set M))
@@ -102,7 +83,6 @@ theorem interior_dyadic_decay_R7C [T3Space M] {G : SmoothRiemannianMetric 𝓘(�
   intro g hup hlo Γ u hΓ hu huO hΛu b R hR hbR k
   set e : ℕ → ℝ := fun j =>
     ∫ z in closedBall b (R / 2 ^ j), diskMapEnergyDensity G (diskExtension u) z with hedef
-  -- 可积性：`e_G(u) = e_Ĝ(u')`，后者因 `u'` 的 `Ĝ`-Lipschitz 可积
   have huW : range u ⊆ (W : Set M) := huO.trans hOW
   obtain ⟨σ, hσ, htr⟩ := hu.trace
   obtain ⟨Q, hQ⟩ := exists_smooth_extension_of_conformal_harmonic_disk g hΓ u hu.smoothInterior
@@ -150,10 +130,6 @@ theorem interior_dyadic_decay_R7C [T3Space M] {G : SmoothRiemannianMetric 𝓘(�
     exact h
   exact hN e heanti he0 heΛ hdrop k
 
-/-- **G2 consumer**（R7C）：R7 设定（`[SecondCountableTopology M]`、`finrank E = 3`、`C ⊆ int B`、R7A 的
-相对度量收敛 `hrel` 于 `B`）下，`Gₙ`-Morrey 盘列 `uₙ`（像在 `C`、`E_G(uₙ) ≤ Λ`）**终将**满足一致内部
-Morrey decay：`E_G(uₙ, B̄_{R/2^{N+k}}(b)) ≤ θ^k ε₀`，`N, θ < 1, ε₀` 与 `n, b, R` 无关。completion buffer
-（`exists_completion_buffer_R7C`）+ `hrel`（`ε = 1/2`）给出 `Gₙ ≤ 2Ĝ`、`G ≤ 2Gₙ`。 -/
 theorem eventually_interior_dyadic_decay_R7C [T3Space M] [SecondCountableTopology M]
     (hdim : Module.finrank ℝ E = 3) {G : SmoothRiemannianMetric 𝓘(ℝ, E) M}
     {Gn : ℕ → SmoothRiemannianMetric 𝓘(ℝ, E) M} {B C : Set M} (hC : IsCompact C)

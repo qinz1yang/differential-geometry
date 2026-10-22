@@ -6,9 +6,7 @@ import DifferentialGeometry.Analysis.Calculus.Inverse.MatrixSmoothness
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 
-
 noncomputable section
-
 
 open Set Function Bundle
 open scoped Topology Manifold BigOperators ContDiff Matrix

@@ -11,10 +11,10 @@ open Set Filter Bundle
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman
 open scoped Manifold ContDiff Topology NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private local instance : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp⟩
 
@@ -26,7 +26,7 @@ theorem exists_curvature_derivative_bounds_before_time_of_cylinder_convergence
     (hreg : Ioo (b - (12 * ((C : ℝ) + 1))⁻¹) b ⊆ D.regular)
     (hconv : ∀ K : Set (neckBuffer δ), IsCompact K → MetricCPConvergenceOn K 2
       (fun n => (S n).base.metric b)
-      ((PDE.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) b).restrictOpen (neckBuffer δ))
+      ((DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) b).restrictOpen (neckBuffer δ))
       (roundCylinderMetric.restrictOpen (neckBuffer δ)))
     (q Q : ℕ → ℝ) (hq : ∀ᶠ n in atTop, q n ≤ 1) (hQ : Tendsto Q atTop atTop)
     (hderiv : ∀ K : Set (neckBuffer δ), IsCompact K → ∀ᶠ n in atTop,
@@ -44,7 +44,7 @@ theorem exists_curvature_derivative_bounds_before_time_of_cylinder_convergence
         ∀ x ∈ K, curvDerivNorm m ((S n).base.metric t) x ≤ B m := by
   let _ : SigmaCompactSpace (neckBuffer δ) := isSigmaCompact_iff_sigmaCompactSpace.mp
     (Geometry.isSigmaCompact_of_isOpen NeckCylinderModel (neckBuffer δ).isOpen)
-  let R := (PDE.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) b).restrictOpen (neckBuffer δ)
+  let R := (DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) b).restrictOpen (neckBuffer δ)
   let p : neckBuffer δ := ⟨(Geometry.Neck.spherePoint, 0), by
     have hδinv := inv_pos.mpr hδ
     constructor <;> linarith only [hδinv]⟩
@@ -68,7 +68,7 @@ theorem exists_curvature_derivative_bounds_before_time_of_cylinder_convergence
       have hc := (hconv K hK).tendstoUniformlyOn_metricScalarAt hK
       have hmodel : (fun x : neckBuffer δ => metricScalarAt R x) = fun _ => (1-b)⁻¹ := by
         funext x
-        rw [metricScalarAt_restrictOpen, PDE.RicciFlow.shrinkingCylinderMetric_scalar (hb.trans_lt zero_lt_one)]
+        rw [metricScalarAt_restrictOpen, DifferentialGeometry.RicciFlow.shrinkingCylinderMetric_scalar (hb.trans_lt zero_lt_one)]
       rw [hmodel] at hc
       exact hc
     have hbound := (eventually_riemannNorm_le_on_backward_interval_of_rescaling_tendsto_atTop
@@ -119,4 +119,4 @@ theorem exists_curvature_derivative_bounds_before_time_of_cylinder_convergence
       b - (12 * ((C : ℝ) + 1))⁻¹ / 2 := by ring
   rwa [heq] at hc
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

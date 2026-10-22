@@ -3,29 +3,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceBases
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortBlockBudgets
 import DifferentialGeometry.Geometry.Fibration.ActualCircleGram
 
-/-!
-# A4 / G11 (lane B-BASES-PORT), group G1 (PARTIAL): stage submersions on the boundary chain
-
-Port of C14-BASES G5 (`Gaf02Chain.stage_submersion_circle_BAS`) to `C : BoundaryGaf02ChainE DP …`
-by the CHART ROUTE (the V3 plane specs carry no (PP) surjectivity): on the original threshold-6
-plateau of a chart, `κ_j ∘ F_∂ = η_j`, the native map is the smoothing map of the stage input, and
-`D(κ_j ∘ f⁰)` is a small perturbation of `dη_j`, which is quantitatively onto (TCP01 long test /
-LFR20.1).
-
-* abstract kernels: `surjective_of_unit_approx_BBP`, `surjective_of_apply_ne_zero_BBP`,
-  `kappa_error_BBP`, `kappa_error_gen_BBP`, `adjustmentMap_of_one_of_top_BBP`,
-  `starProjection_adjustmentMap_of_one_BBP`;
-* chart lemmas: `circleAdapted_gram_lower_BBP` (copy of B-PORT-A's undelivered
-  `circleAdapted_gram_lower_KA2_BAUGP`), `SlimCentreOn.derivative_BBP`,
-  `SlimCentreOn.enclosure_BBP`;
-* supply level: `circleKappa_BBP`, `slimKappa_BBP`, plateau neighbourhoods, `κ_j ∘ F_∂ = η_j`,
-  `D > 4` on the plateaus, `slim_derivative_lower_BBP`;
-* chain level: `native_zero_eventuallyEq_BBP`, generic `native_eventuallyEq_BBP`,
-  `native_mvfderiv_BBP`, `stage_tube_BBP`, `stage_deriv_close_BBP`, and
-  **`BoundaryGaf02ChainE.stage_submersion_circle_BBP`** (register premises `β₂ ≤ 10⁻⁷`, `γ ≤ 1/2`).
-  The slim and edge stage submersions are NOT in this file (handover: state-B-BASES-PORT.md).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -33,10 +10,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Analysis
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open scoped ENNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -61,31 +38,24 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
   {vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
 
-/-- The model metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricNG_BBP
     (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
       U₁ U₂ Ue₁ Ue₂)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPackets`, as a named local instance. -/
 local instance instChartedNG_BBP
     (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
       U₁ U₂ Ue₁ Ue₂)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricCG_BBP
     (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
       U₁ U₂ Ue₁ Ue₂)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- **The lower Gram bound of the circle coordinate** (TCP01): at every point of `B(j, 200ρ(j))` and
-for every unit `ξ ∈ ℝ²` there is a unit vector `w` of the normalized metric `ρ(j)⁻² g` with
-`‖dη_j(w) − ξ‖ < γ + β₂` (the long test of packet (i) toward a coverage point at distance `10⁶`
-in the direction `ξ`). -/
 theorem circleAdapted_gram_lower_BBP
     (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
       U₁ U₂ Ue₁ Ue₂)
@@ -226,9 +196,6 @@ theorem circleAdapted_gram_lower_BBP
         norm_sub_le_norm_sub_add_norm_sub _ _ _
     _ < γ + β 2 := by linarith
 
-
-/-- **LFR20.1 in physical form** (copy of `SlimCentre.derivative_GAFC` for `SlimCentreOn`): at
-`x ∈ B(j, .91Lρ(j))` there is a unit vector `w` of `ρ(j)⁻²g` with `dη_j(w) > 3/4`. -/
 theorem SlimCentreOn.derivative_BBP {β₁ : ℝ} {j : X} (c : SlimCentreOn X g hmetric ρ hρ β₁ Δ σs K j)
     {x : X} (hx : dist x j < 91 / 100 * (10 ^ 6 * Δ) * ρ j) :
     ∃ w : TangentSpace 𝓘(ℝ, E3) x, (ρ j)⁻¹ ^ 2 * g.inner x w w = 1 ∧
@@ -252,8 +219,6 @@ theorem SlimCentreOn.derivative_BBP {β₁ : ℝ} {j : X} (c : SlimCentreOn X g 
   rw [scaleMetric_inner] at hw
   exact hw
 
-/-- **LFR20.2 in physical form**: a point of `B(j, Lρ(j))` with `|η_j| ≤ 905·10³Δ` lies in
-`B(j, .91Lρ(j))`. -/
 theorem SlimCentreOn.enclosure_BBP {β₁ : ℝ} {j : X} (c : SlimCentreOn X g hmetric ρ hρ β₁ Δ σs K j)
     {x : X} (hx : dist x j < 10 ^ 6 * Δ * ρ j) (hc : |c.coord_BCG2 x| ≤ 905 * 10 ^ 3 * Δ) :
     dist x j < 91 / 100 * (10 ^ 6 * Δ) * ρ j := by
@@ -279,8 +244,6 @@ theorem SlimCentreOn.enclosure_BBP {β₁ : ℝ} {j : X} (c : SlimCentreOn X g h
 
 end GramBBP
 
-/-- **Surjectivity from approximate unit preimages**: a linear map into a finite-dimensional
-inner product space that comes within distance `< 1` of every unit vector is onto. -/
 theorem surjective_of_unit_approx_BBP {V F : Type*} [AddCommGroup V] [Module ℝ V]
     [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F] (A : V →ₗ[ℝ] F)
     (h : ∀ ξ : F, ‖ξ‖ = 1 → ∃ v, ‖A v - ξ‖ < 1) : Surjective A := by
@@ -316,12 +279,10 @@ namespace BoundarySupplyCore
 variable (S : BoundarySupplyCore K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
   ζ Λz W g δn n B oM)
 
-/-- The circle chart coordinate of `H^∂`: `κ_j = ρ_j⁻¹ u_j` (closed `ρ_j⁻¹ • gafCircleVector`). -/
 def circleKappa_BBP (j : S.CircleIdx_BAUGD) :
     BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) →L[ℝ] ℝ² :=
   (S.rho j.1)⁻¹ • S.circleVector_BAUGD j
 
-/-- `‖κ_j‖ ≤ ρ_j⁻¹`. -/
 theorem norm_circleKappa_le_BBP (j : S.CircleIdx_BAUGD) :
     ‖S.circleKappa_BBP j‖ ≤ (S.rho j.1)⁻¹ := by
   have hr := S.rho_pos j.1
@@ -332,7 +293,6 @@ theorem norm_circleKappa_le_BBP (j : S.CircleIdx_BAUGD) :
         mul_le_mul_of_nonneg_left h1 (inv_pos.mpr hr).le
     _ = (S.rho j.1)⁻¹ := mul_one _
 
-/-- The circle coordinate of BIFACE is the family's chart coordinate on `W°`. -/
 theorem circleEta_eq_coord_BBP (j : S.CircleIdx_BAUGD) :
     S.circleEta_BIF j.1 =
       (letI := inducedMetricSpace S.completion.metric
@@ -341,8 +301,6 @@ theorem circleEta_eq_coord_BBP (j : S.CircleIdx_BAUGD) :
   funext q
   rw [S.circleEta_eq_circleCoordW_BAUGD, S.circleCoordW_val_BAUGD]
 
-/-- **The original threshold-`6` circle plateau is a neighbourhood** of each of its points
-(in `W°`). -/
 theorem circle_plateau_mem_nhds_BBP (j : S.CircleIdx_BAUGD) {q : W.pieceInterior ⊤}
     (hq : letI := inducedMetricSpace S.completion.metric; dist q j.1 < 200 * S.rho j.1)
     (hη : ‖S.circleEta_BIF j.1 q‖ < 6) :
@@ -361,8 +319,6 @@ theorem circle_plateau_mem_nhds_BBP (j : S.CircleIdx_BAUGD) {q : W.pieceInterior
   filter_upwards [hball, hpre] with q' h1 h2
   exact ⟨h1, by simpa [mem_ball_zero_iff] using h2⟩
 
-/-- **On the plateau the circle chart coordinate of `F_∂` is `η_j`**: `κ_j(F_∂ q') = η_j(q')` near
-`q` (`ζ_j = 1` on `{‖η_j‖ ≤ 8}`). -/
 theorem circleKappa_boundaryOriginalMap_eventuallyEq_BBP (j : S.CircleIdx_BAUGD)
     {q : W.pieceInterior ⊤}
     (hq : letI := inducedMetricSpace S.completion.metric; dist q j.1 < 200 * S.rho j.1)
@@ -389,8 +345,6 @@ theorem circleKappa_boundaryOriginalMap_eventuallyEq_BBP (j : S.CircleIdx_BAUGD)
   rw [hblk, smul_smul, inv_mul_cancel₀ hr.ne', one_smul,
     congrFun (S.circleEta_eq_coord_BBP j) q']
 
-/-- **A plateau point is far from `∂W`**: `D(q) > 4` on the threshold-`6` circle plateau (the circle
-slot of `F_int` is nonzero there; B-DFB: non-scale slots live in `{D > 4}`). -/
 theorem four_le_distanceToBoundary_of_circle_plateau_BBP (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ)
     (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100) (hΔΛ : 100 * Δ * Λ ≤ 1 / 100) (hV : 0 ≤ V)
     (hβ1 : 0 < β 1) (hb : 0 < b) (he : e ≤ 1 / 10) (j : S.CircleIdx_BAUGD)
@@ -428,7 +382,6 @@ theorem four_le_distanceToBoundary_of_circle_plateau_BBP (hΛ : 0 ≤ Λ) (hΔ :
   exact (S.four_lt_distanceToBoundary_of_mem_tsupport_slot_BDFB hΛ hΔ hμ hτ hΔΛ hV hβ1 hb he hne
     (subset_tsupport _ hnz)).le
 
-/-- BIFACE's circle coordinate is the chart coordinate `cgpCircleCoord` of the family. -/
 theorem circleEta_eq_cgpCircleCoord_BBP (j : S.CircleIdx_BAUGD) :
     letI := inducedMetricSpace S.completion.metric
     letI := S.completion.complete
@@ -441,12 +394,10 @@ theorem circleEta_eq_cgpCircleCoord_BBP (j : S.CircleIdx_BAUGD) :
   simp only [circleEta_BIF, hj, ↓reduceDIte]
   rfl
 
-/-- The slim chart coordinate of `H^∂`: `κ_j = ρ_j⁻¹ proj₀ u_j` (closed `gaf07SlimCoord_GAFC`). -/
 def slimKappa_BBP (j : S.SlimIdx_BAUGD) :
     BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) →L[ℝ] ℝ :=
   (S.rho j.1)⁻¹ • ((EuclideanSpace.proj (0 : Fin 2)).comp (S.slimVector_BAUGD j))
 
-/-- `‖κ_j‖ ≤ ρ_j⁻¹` (slim). -/
 theorem norm_slimKappa_le_BBP (j : S.SlimIdx_BAUGD) : ‖S.slimKappa_BBP j‖ ≤ (S.rho j.1)⁻¹ := by
   have hr := S.rho_pos j.1
   unfold slimKappa_BBP
@@ -462,7 +413,6 @@ theorem norm_slimKappa_le_BBP (j : S.SlimIdx_BAUGD) : ‖S.slimKappa_BBP j‖ �
       ≤ (S.rho j.1)⁻¹ * 1 := mul_le_mul_of_nonneg_left h1 (inv_pos.mpr hr).le
     _ = (S.rho j.1)⁻¹ := mul_one _
 
-/-- The slim coordinate of BIFACE is the slim centre's chart coordinate on `W°`. -/
 theorem slimEta_eq_coord_fun_BBP (j : S.SlimIdx_BAUGD) :
     S.slimEta_BIF j.1 =
       (letI := inducedMetricSpace S.completion.metric
@@ -470,7 +420,6 @@ theorem slimEta_eq_coord_fun_BBP (j : S.SlimIdx_BAUGD) :
        (S.family.slim.centre j.1 ((Set.Finite.mem_toFinset _).mp j.2)).coord_BCG2) :=
   funext (S.slimEta_eq_coord_BAUGP2 j)
 
-/-- **The original threshold-`6` slim plateau is a neighbourhood** of each of its points. -/
 theorem slim_plateau_mem_nhds_BBP (j : S.SlimIdx_BAUGD) {q : W.pieceInterior ⊤}
     (hq : letI := inducedMetricSpace S.completion.metric;
       dist q j.1 < 1000000 * Δ * S.rho j.1)
@@ -493,7 +442,6 @@ theorem slim_plateau_mem_nhds_BBP (j : S.SlimIdx_BAUGD) {q : W.pieceInterior ⊤
   filter_upwards [hball, hpre] with q' h1 h2
   exact ⟨h1, h2⟩
 
-/-- The slim cutoff is `1` on the threshold-`6` plateau. -/
 theorem slim_cutoff_eq_one_BBP (j : S.SlimIdx_BAUGD) {q : W.pieceInterior ⊤}
     (hq : letI := inducedMetricSpace S.completion.metric;
       dist q j.1 < 1000000 * Δ * S.rho j.1)
@@ -511,7 +459,6 @@ theorem slim_cutoff_eq_one_BBP (j : S.SlimIdx_BAUGD) {q : W.pieceInterior ⊤}
     have : 6 * (10 ^ 5 * Δ) ≤ 8 * 10 ^ 5 * Δ := by nlinarith
     linarith
 
-/-- **On the plateau the slim chart coordinate of `F_∂` is `η_j`** near `q`. -/
 theorem slimKappa_boundaryOriginalMap_eventuallyEq_BBP (j : S.SlimIdx_BAUGD)
     {q : W.pieceInterior ⊤}
     (hq : letI := inducedMetricSpace S.completion.metric;
@@ -535,7 +482,6 @@ theorem slimKappa_boundaryOriginalMap_eventuallyEq_BBP (j : S.SlimIdx_BAUGD)
   rw [hp]
   field_simp
 
-/-- **A slim plateau point is far from `∂W`**: `D(q) > 4`. -/
 theorem four_le_distanceToBoundary_of_slim_plateau_BBP (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ)
     (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100) (hΔΛ : 100 * Δ * Λ ≤ 1 / 100) (hV : 0 ≤ V)
     (hβ1 : 0 < β 1) (hb : 0 < b) (he : e ≤ 1 / 10) (j : S.SlimIdx_BAUGD)
@@ -564,7 +510,6 @@ theorem four_le_distanceToBoundary_of_slim_plateau_BBP (hΛ : 0 ≤ Λ) (hΔ : 0
   exact (S.four_lt_distanceToBoundary_of_mem_tsupport_slot_BDFB hΛ hΔ hμ hτ hΔΛ hV hβ1 hb he hne
     (subset_tsupport _ hnz)).le
 
-/-- **LFR20.1 at a slim plateau point**: a unit vector `u` of `ρ_j⁻²ĝ` with `dη_j(u) > 3/4`. -/
 theorem slim_derivative_lower_BBP (j : S.SlimIdx_BAUGD) {q : W.pieceInterior ⊤}
     (hq : letI := inducedMetricSpace S.completion.metric;
       dist q j.1 < 1000000 * Δ * S.rho j.1)
@@ -590,8 +535,6 @@ theorem slim_derivative_lower_BBP (j : S.SlimIdx_BAUGD) {q : W.pieceInterior ⊤
 
 end BoundarySupplyCore
 
-/-- **The chart-error estimate** (abstract): `‖κ(Da w) − κ w‖ ≤ k(Ξ‖w‖ + ‖π_{L⊥} w‖)` for
-`‖κ‖ ≤ k` and `‖Da − π_L‖ ≤ Ξ`. -/
 theorem kappa_error_BBP {H F : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
     [NormedAddCommGroup F] [NormedSpace ℝ F] (κ : H →L[ℝ] F) (L : Submodule ℝ H)
     [L.HasOrthogonalProjection] (Da : H →L[ℝ] H) {Ξ k : ℝ} (hk : ‖κ‖ ≤ k)
@@ -617,8 +560,6 @@ theorem kappa_error_BBP {H F : Type*} [NormedAddCommGroup H] [InnerProductSpace 
       exact ((Da - L.starProjection).le_opNorm w).trans
         (mul_le_mul_of_nonneg_right hD (norm_nonneg w))
 
-/-- **The chart-error estimate with a prior error and a stage projection** (abstract):
-`‖κ(Da(Pa)) − κ(Pb)‖ ≤ k(Ξ‖a‖ + ‖a − b‖ + ‖π_{L⊥}(Pb)‖)` for a contraction `P`. -/
 theorem kappa_error_gen_BBP {H F : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
     [NormedAddCommGroup F] [NormedSpace ℝ F] (κ : H →L[ℝ] F) (L : Submodule ℝ H)
     [L.HasOrthogonalProjection] (P : H →L[ℝ] H) (hP : ∀ u, ‖P u‖ ≤ ‖u‖) (Da : H →L[ℝ] H)
@@ -655,7 +596,6 @@ theorem kappa_error_gen_BBP {H F : Type*} [NormedAddCommGroup H] [InnerProductSp
       refine (norm_sub_le _ _).trans (add_le_add ?_ le_rfl)
       exact (norm_add_le _ _).trans (add_le_add h1 h2)
 
-/-- An adjustment at cutoff value `1` projects to the smoothing map: `π_QΨ(y) = π_Q a(π_Q y)`. -/
 theorem starProjection_adjustmentMap_of_one_BBP {H : Type*} [NormedAddCommGroup H]
     [InnerProductSpace ℝ H] (Q : Submodule ℝ H) [Q.HasOrthogonalProjection] (a : H → H)
     (ψ : H → ℝ) (y : H) (hψ : ψ y = 1) :
@@ -666,12 +606,10 @@ theorem starProjection_adjustmentMap_of_one_BBP {H : Type*} [NormedAddCommGroup 
   rw [adjustmentMap_apply, hψ, one_smul, map_add, map_sub, hid, hid]
   abel
 
-/-- A nonzero real-valued linear map is onto. -/
 theorem surjective_of_apply_ne_zero_BBP {V : Type*} [AddCommGroup V] [Module ℝ V]
     (A : V →ₗ[ℝ] ℝ) {v : V} (hv : A v ≠ 0) : Surjective A := fun y =>
   ⟨(y / A v) • v, by rw [map_smul, smul_eq_mul, div_mul_cancel₀ _ hv]⟩
 
-/-- `π₀ = id` on the v2 slot (the stage-`0` tags are all tags). -/
 theorem stageProj_zero_BBP (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ
     γ δ εr e T V vs ζ Λz θ W g δn n B oM)
     (y : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)) :
@@ -684,7 +622,6 @@ theorem stageProj_zero_BBP (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ
   rw [h, blockRestrict_univ]
   rfl
 
-/-- `π_{Q₀} = id` on the v2 slot. -/
 theorem stageQ_zero_starProjection_BBP (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε
     γc βc Lmax τ γ δ εr e T V vs ζ Λz θ W g δn n B oM)
     (y : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)) :
@@ -692,7 +629,6 @@ theorem stageQ_zero_starProjection_BBP (S : BoundarySupply K A β βd εN Λ w �
   (DFunLike.congr_fun (stageQ_starProjection_BAUGD (Φ := actualSlotsV2_BAUGD S) 0) y).trans
     (stageProj_zero_BBP S y)
 
-/-- An adjustment with `π_Q = id` and cutoff value `1` is the smoothing map. -/
 theorem adjustmentMap_of_one_of_top_BBP {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
     (Q : Submodule ℝ H) [Q.HasOrthogonalProjection] (a : H → H) (ψ : H → ℝ) (x : H)
     (hQ : ∀ y, Q.starProjection y = y) (hψ : ψ x = 1) :
@@ -700,7 +636,6 @@ theorem adjustmentMap_of_one_of_top_BBP {H : Type*} [NormedAddCommGroup H] [Inne
   rw [adjustmentMap_apply, hψ, one_smul, hQ, hQ]
   abel
 
-/-- A stage projection keeps the vector blocks of its stage tags. -/
 theorem blockVector_stageProj_BBP (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc
     Lmax τ γ δ εr e T V vs ζ Λz θ W g δn n B oM) (st : Fin 3) {t : S.IntTag_BAUGA}
     (ht : t ∈ S.stageTagsV2_BAUGD st)
@@ -722,8 +657,6 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
   (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-/-- **On the circle plateau the native first-stage map is the smoothing map of `F_∂`**:
-`f₀⁰ = π₀ g₁ = a₀ ∘ F_∂` near `q` (`ψ₀ = 1` there, `π₀ = id`). -/
 theorem native_zero_eventuallyEq_BBP (j : S.CircleIdx_BAUGD) {q : W.pieceInterior ⊤}
     (hq : letI := inducedMetricSpace S.completion.metric; dist q j.1 < 200 * S.rho j.1)
     (hη : ‖S.circleEta_BIF j.1 q‖ < 6) :
@@ -744,7 +677,6 @@ theorem native_zero_eventuallyEq_BBP (j : S.CircleIdx_BAUGD) {q : W.pieceInterio
     adjustmentMap_of_one_of_top_BBP _ _ _ _ (stageQ_zero_starProjection_BBP S) hψ
   exact e1.trans ((C.toChain.g₁_apply_V2_BAUGD q'.val).trans e3)
 
-/-- A threshold-`6` circle plateau point is a stage-`0` core point. -/
 theorem circle_plateau_mem_core_BBP (j : S.CircleIdx_BAUGD) {q : W.pieceInterior ⊤}
     (hq : letI := inducedMetricSpace S.completion.metric; dist q j.1 < 200 * S.rho j.1)
     (hη : ‖S.circleEta_BIF j.1 q‖ < 6) : q ∈ (actualSlotsV2_BAUGD S).stageCore 0 := by
@@ -752,8 +684,6 @@ theorem circle_plateau_mem_core_BBP (j : S.CircleIdx_BAUGD) {q : W.pieceInterior
   exact Set.mem_biUnion (x := (.inl j : S.MarkerIdx_BAUGC)) rfl ⟨hq, hη.le.trans (by norm_num)⟩
 
 include C in
-/-- **The circle derivative error at a plateau point**: `‖κ_j(Da₀(F q)(DF v)) − κ_j(DF v)‖ ≤
-ρ_j⁻¹(Ξ₀ b_der + e₀)|v|_g` (`‖Da₀ − π_L‖ ≤ Ξ₀`, V3 `normal`, `C.deriv_bound`). -/
 theorem circle_native_deriv_close_BBP (j : S.CircleIdx_BAUGD) {q : W.pieceInterior ⊤}
     (hq : letI := inducedMetricSpace S.completion.metric; dist q j.1 < 200 * S.rho j.1)
     (hη : ‖S.circleEta_BIF j.1 q‖ < 6) (v : TangentSpace W.model q.val) :
@@ -801,8 +731,6 @@ theorem circle_native_deriv_close_BBP (j : S.CircleIdx_BAUGD) {q : W.pieceInteri
         add_le_add h1 hn
     _ = (Ξ 0 * bder + eg 0) * Real.sqrt (g.inner q.val v v) := by ring
 
-/-- The native-map derivative at a circle plateau point, through the smoothing map:
-`D(κ_j ∘ f₀⁰)(q) v = κ_j(Da₀(F q)(DF v))` for `v = dι u`. -/
 theorem circle_native_mvfderiv_BBP (j : S.CircleIdx_BAUGD) {q : W.pieceInterior ⊤}
     (hq : letI := inducedMetricSpace S.completion.metric; dist q j.1 < 200 * S.rho j.1)
     (hη : ‖S.circleEta_BIF j.1 q‖ < 6) (u : TangentSpace (𝓡 3) q) :
@@ -862,8 +790,6 @@ theorem circle_native_mvfderiv_BBP (j : S.CircleIdx_BAUGD) {q : W.pieceInterior 
     (e4.trans (congrArg (fderiv ℝ (C.toChain.slot 0).map (S.boundaryOriginalMap q.val)) e5)))))
 
 include C in
-/-- **The chart derivative of `F_∂` on the plateau is that of `η_j`**:
-`κ_j(DF_∂(dι u)) = dη_j(u)` (chart coordinate `cgpCircleCoord` of the family). -/
 theorem circleKappa_mvfderiv_eq_BBP (j : S.CircleIdx_BAUGD) {q : W.pieceInterior ⊤}
     (hq : letI := inducedMetricSpace S.completion.metric; dist q j.1 < 200 * S.rho j.1)
     (hη : ‖S.circleEta_BIF j.1 q‖ < 6) (u : TangentSpace (𝓡 3) q) :
@@ -889,13 +815,6 @@ theorem circleKappa_mvfderiv_eq_BBP (j : S.CircleIdx_BAUGD) {q : W.pieceInterior
   have f4 := congrArg (fun f => mvfderiv (𝓡 3) f q u) (S.circleEta_eq_cgpCircleCoord_BBP j)
   exact (congrArg (S.circleKappa_BBP j) f1).symm.trans (f2.symm.trans (f3.trans f4))
 
-/-- **G1, circle: the stage submersion** (closed twin `Gaf02Chain.stage_submersion_circle_BAS`;
-chart route): at every point `q` of the circle chart `j`'s ORIGINAL threshold-`6` plateau,
-`D(κ_j ∘ f₀⁰)(q)` is onto `ℝ²` (`κ_j = ρ_j⁻¹u_j`, `f₀⁰` the native first-stage map). Inputs:
-TCP01's long test (`circleAdapted_gram_lower_BBP`: every unit `ξ` is `γ + β₂`-close to some
-`dη_j(u)`, `u` unit for `ρ_j⁻²ĝ`), `κ_j ∘ F_∂ = η_j` on the plateau, the CFS15 derivative
-`‖Da₀ − π_L‖ ≤ Ξ₀`, V3 `normal`, `C.deriv_bound` and the CHOICE budget `Ξ₀b_der + e₀ < c₀ ≤
-1/512`. Register premises: `β₂ ≤ 10⁻⁷`, `γ ≤ 1/2`. -/
 theorem stage_submersion_circle_BBP (hβ2 : β 2 ≤ 1 / 10000000) (hγ : γ ≤ 1 / 2)
     (j : S.CircleIdx_BAUGD) {q : W.pieceInterior ⊤}
     (hq : letI := inducedMetricSpace S.completion.metric; dist q j.1 < 200 * S.rho j.1)
@@ -951,8 +870,6 @@ theorem stage_submersion_circle_BBP (hβ2 : β 2 ≤ 1 / 10000000) (hγ : γ ≤
     (fun p => S.circleKappa_BBP j (C.toChain.nativeStageMap_BIFc 0 p)) q.val :
       TangentSpace W.model q.val →L[ℝ] ℝ²) : TangentSpace W.model q.val →ₗ[ℝ] ℝ²) key
 
-/-- **On a stage plateau the native map is the projected smoothing map**: if `ψ_st(g_st q') = 1`
-on a neighbourhood `U` of `q`, then `f_st⁰ = π_st a_st(π_st g_st)` near `q`. -/
 theorem native_eventuallyEq_BBP (st : Fin 3) {q : W.pieceInterior ⊤}
     {U : Set (W.pieceInterior ⊤)} (hU : U ∈ 𝓝 q)
     (hψ : ∀ q' ∈ U, (actualSlotsV2_BAUGD S).cutoff st (C.toChain.stage st.castSucc q'.val) = 1) :
@@ -974,8 +891,6 @@ theorem native_eventuallyEq_BBP (st : Fin 3) {q : W.pieceInterior ⊤}
     (congrArg (fun y => (actualSlotsV2_BAUGD S).stageProj st ((C.toChain.slot st).map y))
       (hπ _)))))
 
-/-- **The native-map derivative on a stage plateau**: for a chart map `κ` with `κ ∘ π_st = κ`,
-`D(κ ∘ f_st⁰)(q)(dι u) = κ(Da_st(π_st g_st q)(π_st Dg_st(dι u)))`. -/
 theorem native_mvfderiv_BBP (st : Fin 3) {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     (κ : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) →L[ℝ] F)
     (hκ : ∀ y, κ ((actualSlotsV2_BAUGD S).stageProj st y) = κ y) {q : W.pieceInterior ⊤}
@@ -1032,8 +947,6 @@ theorem native_mvfderiv_BBP (st : Fin 3) {F : Type*} [NormedAddCommGroup F] [Nor
     rfl
   exact e1.symm.trans (e2.trans (e3.trans (e6.trans (hκ _))))
 
-/-- **The stage tube at a core point**: `π_st g_st q ∈ B(x, r_x)` for `x = π_st F_∂ q` when
-`‖g_st q − F_∂ q‖ ≤ Eρ(q)`, `E ≤ 3Σ_st/10`. -/
 theorem stage_tube_BBP (st : Fin 3) {q : W.pieceInterior ⊤}
     (hcore : q ∈ (actualSlotsV2_BAUGD S).stageCore st) {E : ℝ} (hE0 : 0 ≤ E)
     (hE : E ≤ 3 * Sg st / 10)
@@ -1054,9 +967,6 @@ theorem stage_tube_BBP (st : Fin 3) {q : W.pieceInterior ⊤}
     (S.boundaryOriginalMap q.val))) hπ).symm.trans_lt (mem_ball.mp hball))
 
 include C in
-/-- **The stage derivative error at a core point** (generic stage): with the tube and the prior
-derivative error `H₀` of `g_st`, `‖κ(Da(π g)(π Dg v)) − κ(π DF v)‖ ≤ k(Ξ_st(b_der + H₀) + H₀ +
-e_st)|v|_g`. -/
 theorem stage_deriv_close_BBP (st : Fin 3) {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     (κ : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) →L[ℝ] F) {k : ℝ}
     (hk : ‖κ‖ ≤ k) {q : W.pieceInterior ⊤} (hcore : q ∈ (actualSlotsV2_BAUGD S).stageCore st)
@@ -1107,7 +1017,6 @@ theorem stage_deriv_close_BBP (st : Fin 3) {F : Type*} [NormedAddCommGroup F] [N
         add_le_add (add_le_add h1 (hH v)) hn
     _ = (Ξ st * (bder + H₀) + H₀ + eg st) * Real.sqrt (g.inner q.val v v) := by ring
 
-/-- A threshold-`6` slim plateau point is a stage-`2` core point. -/
 theorem slim_plateau_mem_core_BBP (j : S.SlimIdx_BAUGD) {q : W.pieceInterior ⊤}
     (hq : letI := inducedMetricSpace S.completion.metric;
       dist q j.1 < 1000000 * Δ * S.rho j.1)
@@ -1119,7 +1028,6 @@ theorem slim_plateau_mem_core_BBP (j : S.SlimIdx_BAUGD) {q : W.pieceInterior ⊤
   linarith
 
 include C in
-/-- **The slim chart derivative of `F_∂` on the plateau is that of `η_j`**. -/
 theorem slimKappa_mvfderiv_eq_BBP (j : S.SlimIdx_BAUGD) {q : W.pieceInterior ⊤}
     (hq : letI := inducedMetricSpace S.completion.metric;
       dist q j.1 < 1000000 * Δ * S.rho j.1)

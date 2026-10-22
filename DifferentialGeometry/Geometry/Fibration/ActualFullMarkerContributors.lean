@@ -2,33 +2,13 @@ import DifferentialGeometry.Geometry.Fibration.ActualCloudPackets
 import DifferentialGeometry.Geometry.Metric.FullMarkerContributors
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyQuantitativeApplications
 
-/-!
-# GAF04 on the three actual clouds of `𝓔⁰`: (FD), (FV) and the exact contributor marker
-
-Blueprint `master207B.tex`, GAF04 (`lem:fibration-actual-full-marker-contributors`, B:5896–5970),
-bound to CGP01's actual map `𝓔⁰ = cgpGlobalMap L Z` and the three actual clouds of C14-KA3
-(`ActualCloudPackets.lean`): the first cloud `𝓔⁰(Ã₁)` (`fc04Set L Z 8`, no projection), the edge
-cloud `π₂𝓔⁰(Ã₂)` (`fc27EdgeSet L 8`, `Q₂`) and the slim cloud `π₃𝓔⁰(Ã₃)` (`fc27SlimSet L 8`, `Q₃`);
-radii `r = Σρ` at any preimage, `b = εc⁻¹`, `Σ ≤ ε/10000`.
-
-* `gaf04_fd_projected`: (FD) for any projection retaining the whole blocks of a retained marker
-  family on a cloud covered by plateau cores: a cloud point whose closed `80br` ball meets the
-  `8br_x` ball of a full-`i`-marker cloud point is within `R_i/50` (kernel
-  `contributor_dist_lt_fiftieth_of_full_marker`, inputs from `projected_cloud_scale_KA3`).
-* `gaf04_circle`, `gaf04_edge`, `gaf04_slim`: for `x = π_j𝓔⁰(p)` with `|η_i(p)| ≤ 7ℓ_i` (edges also
-  `t(p) ≤ 7Δ`) and every contributor `π_j𝓔⁰(q)`, `q ∈ Ã_j`: (FD), (FV) `|η_i(q)| < 351ℓ_i/49` and
-  the exact marker `v_i(π_j𝓔⁰ q) = R_i` (first half of (FM)). `ℓ_i = 1, Δ, 10⁵Δ`.
-The plane half of (FM) (`v_i|L_y = 0` for the actual planes of SGP04 / EGP06 / TCP05 and CFS27) is
-not part of this module.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -43,7 +23,6 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 
 section Generic
 
-/-- Normalizing two blocks of a common radius `R > 0`. -/
 theorem dist_block_scale_GAF {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {R : ℝ}
     (hR : 0 < R) (a b : E) (s t : ℝ) :
     dist (WithLp.toLp 2 ((R * s) • a, R * s)) (WithLp.toLp 2 ((R * t) • b, R * t)) =
@@ -54,7 +33,6 @@ theorem dist_block_scale_GAF {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ
     rw [← WithLp.toLp_smul, Prod.smul_mk, smul_smul, smul_eq_mul]
   rw [h, h, dist_smul₀, Real.norm_eq_abs, abs_of_pos hR]
 
-/-- (FV) from a block distance `< R/50` to a full-marker block `(R u, R)`. -/
 theorem fv_of_block_dist_GAF {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {R ℓ ζ : ℝ}
     (hR : 0 < R) (hℓ : 1 ≤ ℓ) {u v : E} (hu : ‖u‖ ≤ 7 * ℓ)
     (hd : dist (WithLp.toLp 2 ((R * ζ) • v, R * ζ)) (WithLp.toLp 2 ((R * 1) • u, R * 1)) <
@@ -80,9 +58,6 @@ section FD
 variable (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
   (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V)
 
-/-- **(FD)** of GAF04 for a projected actual cloud: retained markers `ι i` with whole blocks in
-`t`, plateau cores covering the cloud; with `Σ ≤ ε/10000`, `b = εc⁻¹`, any contributor whose closed
-`80bΣρ` ball meets the `8bΣρ` ball of a full-`i`-marker cloud point is within `R_i/50`. -/
 theorem gaf04_fd_projected (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4)
     {I : Type*} (ι : I → CGPMarkerIndex L) (t : Finset (CGPTag L Z))
     (ht : ∀ i, cgpMarkerTag L Z (ι i) ∈ t) (core : I → Set X)
@@ -103,13 +78,11 @@ theorem gaf04_fd_projected (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hsmall : Λ * (100
     (fun i => lipschitzWith_cgpMarker L Z (ι i)) (fun z => hfull _ ⟨z.1, z.2, rfl⟩)
     (fun i z hz => hs i z.1 hz) hε hσ hσε ⟨px, hpx⟩ ⟨pu, hpu⟩ i hfullx hmeet
 
-/-- The projection onto all tags is the identity: `π_univ 𝓔⁰ = 𝓔⁰`. -/
 theorem cgpProjMap_univ_GAF : cgpProjMap L Z Finset.univ = cgpGlobalMap L Z := by
   funext p
   refine PiLp.ext fun a => ?_
   simp only [cgpProjMap, blockRestrict_apply, Finset.mem_univ, ite_true]
 
-/-- The block of a retained tag of `π_t 𝓔⁰` is controlled by the distance of the images. -/
 theorem dist_block_le_projMap_GAF {t : Finset (CGPTag L Z)} {a : CGPTag L Z} (ha : a ∈ t)
     (p q : X) :
     dist (cgpGlobalMap L Z p a) (cgpGlobalMap L Z q a) ≤
@@ -121,9 +94,6 @@ end FD
 
 section Stages
 
-/-- **GAF04, edge stage** on `π₂𝓔⁰`: for `x = π₂𝓔⁰(p)` with `|η_i(p)| ≤ 7Δ`, `t(p) ≤ 7Δ` and every
-contributor `π₂𝓔⁰(q)`, `q ∈ Ã₂`: (FD) `|π₂𝓔⁰q − x| < R_i/50`, (FV) `|η_i(q)| < 351Δ/49` and the
-exact marker `v_i(π₂𝓔⁰ q) = R_i`. -/
 theorem gaf04_edge (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V)
     (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4) {εc σ : ℝ} (hε : 0 < εc)
@@ -156,7 +126,6 @@ theorem gaf04_edge (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc �
       (fun j p hp => L.edge.cutoff_eq_one_of_le hΔ0 ((Set.Finite.mem_toFinset _).mp j.2) hp.1
         hp.2.1 hp.2.2)
       (fc27EdgeSet L 8) (fun p hp => hp) hε hσ hσε hpx hpu i hfullx hmeet
-  -- the edge blocks
   have hblk := dist_block_le_projMap_GAF L Z (edge_mem_cgpQ2Tags L Z i) pu px
   have hblk' : dist (WithLp.toLp 2 ((ρ i.1 * L.edge.cutoff i.1 pu) •
       planeAxis (L.edge.coord i.1 pu), ρ i.1 * L.edge.cutoff i.1 pu))
@@ -179,7 +148,6 @@ theorem gaf04_edge (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc �
   change ρ i.1 * L.edge.cutoff i.1 pu = ρ i.1
   rw [hcutu, mul_one]
 
-/-- The LC87 circle cutoff is one where `‖η_j‖ ≤ 8` on the chart domain `B(j, 200ρ(j))`. -/
 theorem circle_cutoff_eq_one_of_coord_le_GAF
     (L : LocalChartFamilyQ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V)
@@ -193,9 +161,6 @@ theorem circle_cutoff_eq_one_of_coord_le_GAF
   rw [mem_closedBall, dist_zero_right]
   exact hη
 
-/-- **GAF04, circle stage** on `𝓔⁰` (first cloud `𝓔⁰(Ã₁)`): for `x = 𝓔⁰(p)` with `‖η_i(p)‖ ≤ 7` on
-`B(c_i, 200ρ(c_i))` and every contributor `𝓔⁰(q)`, `q ∈ Ã₁`: (FD) `|𝓔⁰q − x| < R_i/50`, (FV)
-`‖η_i(q)‖ < 351/49` and the exact marker `v_i(𝓔⁰ q) = R_i`. -/
 theorem gaf04_circle
     (L : LocalChartFamilyQ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V)
@@ -254,9 +219,6 @@ theorem gaf04_circle
   change ρ i.1 * L.circle.cutoff i.1 pu = ρ i.1
   rw [hcutu, mul_one]
 
-/-- **GAF04, slim stage** on `π₃𝓔⁰`: for `x = π₃𝓔⁰(p)` with `|η_i(p)| ≤ 7·10⁵Δ` on
-`B(c_i, 10⁶Δρ(c_i))` and every contributor `π₃𝓔⁰(q)`, `q ∈ Ã₃`: (FD), (FV)
-`|η_i(q)| < (351/49)·10⁵Δ` and the exact marker `v_i(π₃𝓔⁰ q) = R_i`. -/
 theorem gaf04_slim (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V)
     (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4) {εc σ : ℝ} (hε : 0 < εc)

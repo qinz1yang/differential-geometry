@@ -1,18 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SeedsKL82ClaimDatum_O36
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SeedsKL82BlowupLocal_O25
 
-/-!
-# CH12-O36, G4c: claim (C) and KL82.1 (frozen v2)
-
-* `kl82_claim_O36`: the `hclaim` input of `kl82_1_of_claim_O25` ("[FROZEN] CH12-O25 G2" (c)),
-  verbatim.  Proof by contradiction: for `N = n + 1` take `τc = τw(N)` from
-  `kl82_blowup_datum_O36`; a counterexample with `C₀ = B₀ = n + 1` gives a blow-up datum
-  `(t_n, y_n, Q_n)` with `Q_n r0_n² ≥ n + 1`; `blowup_core_local_O25` with `K = 8√3`,
-  `ε n = (Q_n r0_n²)⁻¹ ≤ 1/(n+1)`, `v = w/10·(2/17)³·e^{-25/16}` gives `False`.
-  (D-R4-6 constants; the pinching hypothesis of the frozen shape is not used.)
-* `kl82_1_O36`: `kl82_1_of_claim_O25 dist_trace_boot_S68 kl82_claim_O36` (frozen v2 KL82.1).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -20,14 +8,13 @@ noncomputable section
 open Set Filter Manifold MeasureTheory DifferentialGeometry
   DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
   DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Integral.Measure
-  DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+  DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal Topology
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- **Claim (C)** (`hclaim` of `kl82_1_of_claim_O25`, verbatim). -/
 theorem kl82_claim_O36 :
     ∀ w : ℝ, 0 < w → ∃ τc C₀ B₀ : ℝ, 0 < τc ∧ 0 ≤ C₀ ∧ 0 ≤ B₀ ∧
           ∀ (H : ObservedHistory.{u}) (top : Icc (0 : ℝ) H.horizon) (x0 : (H.stageAt top).Carrier)
@@ -131,7 +118,6 @@ theorem kl82_claim_O36 :
     filter_upwards [hlarge (1024 * D ^ 2)] with n h1
     exact hvl n D (hQ n) hD h1.le
 
-/-- **KL82.1 (frozen v2)**, unconditional. -/
 theorem kl82_1_O36 :
     ∀ w : ℝ, 0 < w → ∃ τ₀ K₀ : ℝ, 0 < τ₀ ∧ τ₀ ≤ 1 ∧ 0 < K₀ ∧
           ∀ (H : ObservedHistory.{u}) (top : Icc (0 : ℝ) H.horizon) (x0 : (H.stageAt top).Carrier)
@@ -165,4 +151,4 @@ theorem kl82_1_O36 :
                 (X.point (H.activeStage a) le_rfl (H.activeStage_mono hat)) (r0 / 4) :=
   kl82_1_of_claim_O25.{u} dist_trace_boot_S68.{u} kl82_claim_O36.{u}
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

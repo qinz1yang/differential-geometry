@@ -7,7 +7,7 @@ noncomputable section
 open Bundle Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -137,4 +137,4 @@ theorem exists_isSolutionOn_finite_gluing (n : ℕ)
   intro t ht x v w
   exact (hGpde t ht x v w).hasDerivWithinAt
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

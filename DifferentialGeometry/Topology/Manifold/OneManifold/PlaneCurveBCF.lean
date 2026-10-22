@@ -2,22 +2,6 @@ import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
 import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
 import Mathlib.Analysis.InnerProductSpace.PiL2
 
-/-!
-# The zero set of a regular function in the plane is a smooth curve, with its coordinate
-(lane S-BCF03; analytic kernel of the half charts of the circle-base curve of BCF03)
-
-For two functions `u, w` smooth near `0` of the plane `ℝ²`, vanishing at `0`, with linearly
-independent differentials at `0` (`Ξ = (u, w)` has an injective, hence invertible, derivative),
-the inverse function theorem gives an open neighbourhood `N` of `0` and a smooth curve
-`c : (−ε, ε) → ℝ²` with `c 0 = 0`, `u ∘ c = 0`, `w ∘ c = id` and `N ∩ {u = 0} = c ((−ε, ε))`
-(the second coordinate `w` of the corner chart): the curve is `s ↦ Ξ⁻¹(0, s)`. With `w` the
-face function of a second face this describes the corner `{u = 0, w ≤ 0}` as `c ((−ε, 0])`; with
-`w` a linear functional independent of `du` it describes `{u = 0}` near `0`.
-
-* `exists_curve_of_independent_BCF`: the statement; no condition on `u, w` away from a neighbourhood
-  of `0`.
--/
-
 set_option autoImplicit false
 
 open Set Function Filter Topology
@@ -29,7 +13,6 @@ namespace DifferentialGeometry.Topology
 
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 
-/-- **A smooth curve through `0` cut out by `u = 0`, parametrized by `w`.** -/
 theorem exists_curve_of_independent_BCF {u w : E2 → ℝ} {P : Set E2} (hP : IsOpen P)
     (h0 : (0 : E2) ∈ P)
     (hu : ContDiffOn ℝ ∞ u P) (hw : ContDiffOn ℝ ∞ w P) (hu0 : u 0 = 0) (hw0 : w 0 = 0)
@@ -45,7 +28,6 @@ theorem exists_curve_of_independent_BCF {u w : E2 → ℝ} {P : Set E2} (hP : Is
   have hΞat : ∀ x ∈ P, ContDiffAt ℝ ∞ Ξ x := fun x hx => hΞc.contDiffAt (hP.mem_nhds hx)
   have hdiff : ∀ x ∈ P, HasFDerivAt Ξ (fderiv ℝ Ξ x) x := fun x hx =>
     ((hΞat x hx).differentiableAt (by simp)).hasFDerivAt
-  -- the derivative at `0`
   have hdu : DifferentiableAt ℝ u 0 := ((hu.contDiffAt (hP.mem_nhds h0)).differentiableAt (by simp))
   have hdw : DifferentiableAt ℝ w 0 := ((hw.contDiffAt (hP.mem_nhds h0)).differentiableAt (by simp))
   have hf0 : fderiv ℝ Ξ 0 = (fderiv ℝ u 0).prod (fderiv ℝ w 0) :=
@@ -66,7 +48,6 @@ theorem exists_curve_of_independent_BCF {u w : E2 → ℝ} {P : Set E2} (hP : Is
   have he_coe : (e : E2 → ℝ × ℝ) = Ξ := rfl
   have he0 : (0 : E2) ∈ e.source :=
     ContDiffAt.mem_toOpenPartialHomeomorph_source _ _ _
-  -- the set where the derivative is invertible
   have hfd : ContinuousOn (fderiv ℝ Ξ) P := hΞc.continuousOn_fderiv_of_isOpen hP (by simp)
   have hOpenEq : IsOpen (range ((↑) : (E2 ≃L[ℝ] ℝ × ℝ) → E2 →L[ℝ] ℝ × ℝ)) :=
     ContinuousLinearEquiv.isOpen
@@ -80,9 +61,7 @@ theorem exists_curve_of_independent_BCF {u w : E2 → ℝ} {P : Set E2} (hP : Is
   have hS0 : (0 : E2) ∈ S := ⟨he0, h0inv⟩
   have heS : IsOpen (e '' S) := e.isOpen_image_of_subset_source hSo inter_subset_left
   have he0t : ((0 : ℝ), (0 : ℝ)) ∈ e '' S := ⟨0, hS0, by simp [he_coe, hΞ, hu0, hw0]⟩
-  -- the interval
   obtain ⟨ε₁, hε₁, hball⟩ := Metric.isOpen_iff.mp heS _ he0t
-  -- `w` is continuous on `P`; the neighbourhood `N`
   have hwc : ContinuousOn w P := hw.continuousOn
   have hNo' : IsOpen {x | x ∈ P ∧ |w x| < ε₁} := by
     have : {x | x ∈ P ∧ |w x| < ε₁} = P ∩ w ⁻¹' Ioo (-ε₁) ε₁ := by

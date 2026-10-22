@@ -5,14 +5,6 @@ import Mathlib.MeasureTheory.Measure.Hausdorff
 import Mathlib.Topology.Compactness.Lindelof
 import Mathlib.Topology.MetricSpace.Lipschitz
 
-
-
-
-
-
-
-
-
 noncomputable section
 
 open MeasureTheory Set Filter
@@ -57,8 +49,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [MeasureSpace E] [BorelSpace E]
   [Measure.IsAddHaarMeasure (volume : Measure E)]
 
-
-
 theorem volume_image_eq_zero_of_lipschitz {f : E → E} {K : ℝ≥0}
     (hf : LipschitzWith K f) {s : Set E} (hs : volume s = 0) :
     volume (f '' s) = 0 := by
@@ -81,8 +71,6 @@ theorem ae_comp_of_lipschitz_leftInverse_on {f k : E → E} {K : ℝ≥0}
   exact hx ⟨f x, hp, hki x hxs⟩
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
-
-
 
 theorem integral_image_eq_integral_abs_det_of_lipschitz {f : E → E} {K : ℝ≥0}
     (hf : LipschitzWith K f) {s : Set E} (hs : MeasurableSet s) (hi : InjOn f s)

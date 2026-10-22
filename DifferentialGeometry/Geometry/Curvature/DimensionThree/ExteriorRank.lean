@@ -57,7 +57,6 @@ theorem metricCurvatureOperatorRankAt_eq_curvatureOperatorImageAt_finrank
   exact Matrix.rank_smul_of_mem_nonZeroDivisors _
     (mem_nonZeroDivisors_of_ne_zero (by norm_num : (2 : ℝ) ≠ 0))
 
-
 omit [T2Space M] in
 theorem traceNormalizedCurvatureEndomorphism_pullback_finrank_range
     {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]

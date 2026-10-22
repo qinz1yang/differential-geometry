@@ -13,7 +13,7 @@ open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Tens
 open TopologicalSpace
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.StandardCap
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 
 theorem metricRm04_endTranslation (s : ℝ) (x : endTranslationDomain s)
@@ -77,4 +77,4 @@ theorem exists_pos_bound_iterCov_metricRm04 (k : ℕ) :
       (by simpa only [Metric.mem_closedBall, dist_zero_right, href] using (le_refl (transitionEnd + 2)))
     exact (congrArg Real.sqrt heq).le.trans hb
 
-end DifferentialGeometry.PDE.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.StandardCap

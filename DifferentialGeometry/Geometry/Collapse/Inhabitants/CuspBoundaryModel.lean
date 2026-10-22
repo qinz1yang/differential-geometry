@@ -3,18 +3,13 @@ import DifferentialGeometry.Geometry.Metric.Tensor.CompactBounds
 import DifferentialGeometry.Geometry.Metric.Distance.CompactImage
 import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Restriction
 
-/-!
-The fixed height 200 cusp truncation has two actual boundary collars. Their tensor errors
-and compact torus diameters have a common positive bound, without a small bound claim.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Bundle DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Tensor0SBundle
-open GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -34,14 +29,14 @@ private def cuspWindow : TopologicalSpace.Opens CuspHalfSpace :=
 
 local instance boundaryCircleHausdorff : T2Space Circle := inferInstance
 
-local instance boundaryTorusHausdorff : T2Space Torus :=
+local instance boundaryTorusHausdorff : T2Space Topology.Torus :=
   inferInstanceAs (T2Space (Circle × Circle))
 
 local instance boundaryHalfSpaceHausdorff : T2Space (EuclideanHalfSpace 1) :=
   inferInstanceAs (T2Space {x : EuclideanSpace ℝ (Fin 1) | 0 ≤ x 0})
 
 local instance cuspHalfSpaceHausdorff : T2Space CuspHalfSpace :=
-  inferInstanceAs (T2Space (Torus × EuclideanHalfSpace 1))
+  inferInstanceAs (T2Space (Topology.Torus × EuclideanHalfSpace 1))
 
 local instance cuspWindowHausdorff : T2Space cuspWindow :=
   inferInstanceAs (T2Space {p : CuspHalfSpace | p.2.val 0 < 150})
@@ -218,7 +213,7 @@ private theorem upperWindowTensor_error (q : cuspWindow) :
   exact congrArg (fun r : ℝ => r -
     standardHyperbolicCusp.metric.inner q.val (v 0) (v 1)) hI
 
-private def compactWindowMap (q : Torus × Icc (0 : ℝ) 100) : cuspWindow :=
+private def compactWindowMap (q : Topology.Torus × Icc (0 : ℝ) 100) : cuspWindow :=
   ⟨(q.1, halfSpaceOneLift q.2.val), by
     change max q.2.val 0 < 150
     rw [max_eq_left q.2.property.1]
@@ -256,7 +251,7 @@ private theorem upperError_bound : ∃ C : ℝ, 0 < C ∧ ∀ p ∈ cuspDomain,
   exact hh
 
 private theorem upperCollar_boundary_image :
-    Set.range (fun t : Torus => cuspTruncationUpperCollar.{u} (t, halfZero)) =
+    Set.range (fun t : Topology.Torus => cuspTruncationUpperCollar.{u} (t, halfZero)) =
       torusMonodromyEnd.{u} 1 := by
   have h10 : torusMonodromyIntervalReflection 1 = 0 := by
     apply Subtype.ext
@@ -300,7 +295,7 @@ theorem exists_cuspTruncationUpperCollar : ∃ C : ℝ, 0 < C ∧ Nonempty
   subst k
   exact hb p hp
 
-private def endParam (a : unitInterval) : C(Torus, productSet.{u} 2) where
+private def endParam (a : unitInterval) : C(Topology.Torus, productSet.{u} 2) where
   toFun t := (torusMonodromyEndParam.{u} a t).val
   continuous_toFun := continuous_subtype_val.comp (torusMonodromyEndParam.{u} a).continuous
 
@@ -360,7 +355,7 @@ private theorem components_disjoint : Pairwise
 
 theorem cuspTruncationBoundaryComponent_cover :
     ⋃ i, cuspTruncationBoundaryComponent.{u} i = (𝓡∂ 3).boundary (productSet.{u} 2) := by
-  rw [torusMonodromyGluing_boundary (Diffeomorph.refl torusModel Torus ∞)]
+  rw [torusMonodromyGluing_boundary (Diffeomorph.refl torusModel Topology.Torus ∞)]
   change (⋃ i, cuspTruncationBoundaryComponent.{u} i) =
     ⋃ i : Fin 1, (torusMonodromyEnd.{u} 1 ∪ torusMonodromyEnd.{u} 0)
   ext x
@@ -406,7 +401,7 @@ theorem cuspTruncationUpperCollar_polar (p : CuspHalfSpace) (hp : p ∈ cuspDoma
   have hm : p.2.val 0 / 200 ∈ Icc (0 : ℝ) 1 := by
     change p.2.val 0 < 100 at hp
     exact ⟨div_nonneg p.2.property (by norm_num), by linarith⟩
-  let q : Torus × unitInterval :=
+  let q : Topology.Torus × unitInterval :=
     (p.1, Set.projIcc 0 1 (by norm_num) (p.2.val 0 / 200))
   have hL : torusMonodromyPolarDiffeomorph.{u} (cuspTruncationCollar.{u} p) = q :=
     torusMonodromyPolarDiffeomorph.{u}.apply_symm_apply q
@@ -417,8 +412,7 @@ theorem cuspTruncationUpperCollar_polar (p : CuspHalfSpace) (hp : p ∈ cuspDoma
   have hq : q.2.val = p.2.val 0 / 200 :=
     congrArg Subtype.val (Set.projIcc_of_mem (by norm_num) hm)
   exact ⟨congrArg Prod.fst hU,
-    (congrArg (fun x : Torus × unitInterval => x.2.val) hU).trans
+    (congrArg (fun x : Topology.Torus × unitInterval => x.2.val) hU).trans
       (congrArg (fun r : ℝ => 1 - r) hq)⟩
 
 end DifferentialGeometry.Geometry.Collapse
-

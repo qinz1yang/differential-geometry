@@ -1,20 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainRimSmoothJN74
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeFrontierRelIntJN74
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageHorizontalDisksJN74
-
-/-!
-# Draft 74, FDC03's `region_boundary` at `D_R` (field g5 of `JunctionFaceFacts74`)
-
-Lane S-JUNCTIONS (by S-JUNCTIONS3), G17 (suffix `_JN74`). On the produced stage geometry
-`P = S.closedStagesAt_OCL B hT hεr A zero`:
-
-* `horizontalDisks_at_JN74`: the rows' horizontal disks are `M.ψ(H)`,
-  `H = ∂M₂ ∩ {x ∈ source | T ≤ 4Δ}` (`edgeHorizontalDisks_JN74`; `edge_frontier_H_EFE`);
-* **`region_boundary_at_JN74`**: given `frontier P.cut.M₂ = B` (field g4 `frontier_M2` with
-  `B = boundaryM2`), `P.cut.M₃ ∩ B = B \ relInt B (edge.horizontalDisks)` (transport of
-  `frontier_inter_cutM3_JN74` by `M.ψ`).
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageHorizontalDisksJN74
 
 set_option autoImplicit false
 
@@ -22,10 +8,10 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry GC.Endpoint GC.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Analysis
 open DifferentialGeometry.Topology.Manifold
-open GC.GraphManifold GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -44,7 +30,6 @@ variable (S : ClosedChainEZRowsSource_RGC K R M δ εr Λz) (B : ClosedBases74 S
   (hT : ClosedStrategyBelowV4 T (closedStrategyCompleteV4C (earlyDataSharedV4 K)))
   (hεr : εr < 1 / 2)
 
-/-- **Frontier of the image of a closed set under an open embedding** (the image also closed). -/
 theorem frontier_image_openEmbedding_JN74 {α β : Type*} [TopologicalSpace α] [TopologicalSpace β]
     {j : α → β} (hj : Topology.IsOpenEmbedding j) {s : Set α} (hs : IsClosed s)
     (hjs : IsClosed (j '' s)) {a : α} : j a ∈ frontier (j '' s) ↔ a ∈ frontier s := by
@@ -67,13 +52,11 @@ theorem frontier_image_openEmbedding_JN74 {α β : Type*} [TopologicalSpace α] 
   · rintro ⟨ha, hn⟩
     exact ⟨⟨a, ha, rfl⟩, fun ⟨a', hi, haa'⟩ => hn (hj.injective haa' ▸ hi)⟩
 
-/-- The inclusion of the good open edge base of `D_R` into the chain's `B₂`. -/
 theorem edgeBaseOpen_le_JN74 :
     (S.goodCut_OCL B hT hεr).edgeBaseOpens_R74 ≤ S.chain.toGaf02ChainE.edgeBaseOpens_EFE :=
   fun _ hb => ((S.goodCut_bases_OCL B hT hεr).1 hb).2
 
 variable {S B hT hεr} in
-/-- **`C₂` of the chain is `C₂(D_R)`**: for `cc ∈ B₂`, `cc ∈ edgeC2_EFE ↔ cc ∈ C₂(D_R)`. -/
 theorem mem_edgeC2_iff_JN74 {cc : S.chain.toGaf02ChainE.edgeBaseOpens_EFE} :
     cc ∈ S.chain.edgeC2_EFE (S.goodCut_OCL B hT hεr).K₃ ↔
       ((cc : S.chain.toChain.finalBase_BAS 1) : S.blockSpace_R74) ∈
@@ -89,7 +72,6 @@ theorem mem_edgeC2_iff_JN74 {cc : S.chain.toGaf02ChainE.edgeBaseOpens_EFE} :
     apply Subtype.ext
     exact hxq
 
-/-- **The rows' horizontal disks are `M.ψ(H)`**, `H = ∂M₂ ∩ {x ∈ source | T ≤ 4Δ}`. -/
 theorem horizontalDisks_at_JN74 (A : SmoothStageBases74 S) (zero : ZSP02SmoothExit74 S)
     (Htail : ClosedFdcFacts74 (S.goodCut_OCL B hT hεr))
     (F : EdgeCutFacts74 (S.closedStagesAt_OCL B hT hεr A zero).A
@@ -207,9 +189,6 @@ theorem horizontalDisks_at_JN74 (A : SmoothStageBases74 S) (zero : ZSP02SmoothEx
         ClosedRegisterV4.edgeLevel_R74]
       exact hxT
 
-/-- **FDC03's `region_boundary` at `D_R`** (field g5 of `JunctionFaceFacts74`), given the field g4
-`frontier P.cut.M₂ = Bd` for the boundary set `Bd = boundaryM2`:
-`P.cut.M₃ ∩ Bd = Bd \ relInt Bd (horizontal disks)`. -/
 theorem region_boundary_at_JN74 (A : SmoothStageBases74 S) (zero : ZSP02SmoothExit74 S)
     (Htail : ClosedFdcFacts74 (S.goodCut_OCL B hT hεr))
     (F : EdgeCutFacts74 (S.closedStagesAt_OCL B hT hεr A zero).A
@@ -237,10 +216,6 @@ theorem region_boundary_at_JN74 (A : SmoothStageBases74 S) (zero : ZSP02SmoothEx
     (S.goodCut_OCL B hT hεr).K₃ (S.goodCut_OCL B hT hεr).D₃ hD hKs hKF hDreg hdD
   exact (inter_comm _ _).trans h
 
-/-- **The face facts of the produced stage geometry from the primitives g1–g4, g6, g7**:
-the field g5 `region_boundary` is PRODUCED from `frontier_M2` by `region_boundary_at_JN74`
-(O-CL1's head `faces`; the remaining primitives are the explicit inputs, residual-table items
-g1–g4, g6, g7). -/
 def junctionFaceFacts_ofPrimitives_JN74 (A : SmoothStageBases74 S) (zero : ZSP02SmoothExit74 S)
     (Htail : ClosedFdcFacts74 (S.goodCut_OCL B hT hεr))
     (hNb : T.Nb = maxNb_V4C) (hcw : T.cw = maxCw_V4C)

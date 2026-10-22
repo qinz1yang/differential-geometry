@@ -1,36 +1,23 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GRimRimChartBinding
 
-/-!
-# FC39 GROUP G, RIMBOX route B (binding G6): consumers of the per-end rim charts
-
-Lane FC39-G-RIMBOXc.
-
-* `FC39PreparedV2.exists_handleRimChartFamily_GRIM` — the handles of ALL interval components with,
-  at every end, the corner chart and the rim chart (`choose` over `exists_handleRimCharts_GRIM`; the
-  form G8 uses);
-* `FC39PreparedV2.rimTargets_disjoint_GRIM` — rim charts at distinct endpoints whose target closures lie
-  in the safe tubes have disjoint targets (`corner_closure_disjoint`; `RimChartLayer.rim_disjoint`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 local instance diskChartsRCBA_GRIM : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
 
-/-- **The handles and the per-end corner / rim charts of all interval components.** -/
 theorem FC39PreparedV2.exists_handleRimChartFamily_GRIM (Pr : FC39PreparedV2 W E)
     (safe : ProducerSafeNeighbourhoods Pr.rows) :
     ∃ (H : Fin Pr.rows.edgeModels.intervalCount → EdgeHandle W)
@@ -86,8 +73,6 @@ theorem FC39PreparedV2.exists_handleRimChartFamily_GRIM (Pr : FC39PreparedV2 W E
   choose lam κ χ hlkc using h2
   exact ⟨H, lam, κ, χ, fun i => ⟨(hH i).1, (hH i).2.1, (hH i).2.2.1, (hH i).2.2.2.1⟩, hlkc⟩
 
-/-- **Rim charts at distinct endpoints have disjoint targets** when their target closures lie in
-the safe tubes of their endpoints. -/
 theorem FC39PreparedV2.rimTargets_disjoint_GRIM (Pr : FC39PreparedV2 W E)
     (safe : ProducerSafeNeighbourhoods Pr.rows) {e e' : Pr.rows.edge.EdgeEnd} (hne : e ≠ e')
     {χ χ' : PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ × ℝ)) W.model (Circle × (ℝ × ℝ)) W.Carrier ∞}
@@ -96,4 +81,4 @@ theorem FC39PreparedV2.rimTargets_disjoint_GRIM (Pr : FC39PreparedV2 W E)
   (safe.corner_closure_disjoint hne).mono (subset_closure.trans (h.trans subset_closure))
     (subset_closure.trans (h'.trans subset_closure))
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

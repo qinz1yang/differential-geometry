@@ -1,23 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidCore
 
-/-!
-# Bijectivity of the flat compact fold from local data
-
-Lane CF, tier 3, curvature `0` (design `docs/geometrization/handoffs/
-20261004-design-cf-compact-triangle-fold.md`, §6, the compact form of A4Q's open–closed argument).
-`bijOn_of_local` turns the local facts of a fold `F` of a flat triangle (smooth on an open set
-containing `T \ {0}` with nonzero Jacobian off `v₁, v₂`, real values on the walls, injective,
-`F(T \ {0}) ⊆ basePlusSeven`, `F(v₁) = 3/2`, `F(v₂) = -3/2`, and equal to the outer germ on a
-punctured disc about `v₃ = 0`) into `BijOn F (T \ {0}) basePlusSeven`:
-* the image of the open triangle is open (inverse function theorem), hence lies in the open upper
-  half disc `openHalfSeven`; it is closed in that convex set because near `v₃` the modulus
-  `7/2 - ‖z‖^{p₃}/2` of the outer germ is close to `7/2`, which confines the relevant preimages
-  to the compact set `T ∩ {‖z‖ ≥ δ}`, and the walls have real image;
-* the real segments are reached by the intermediate value theorem along the three walls: wall 1
-  from `F(v₁) = 3/2` to the outer germ `7/2 - a^{p₃}/2` near `v₃` (`germ_wallOne`), wall 0 from
-  `-3/2` to `-(7/2 - a^{p₃}/2)` (`germ_wallZero`), wall 2 from `-3/2` to `3/2`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -25,7 +7,7 @@ noncomputable section
 open Complex Filter Set Metric
 open scoped ComplexConjugate ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 theorem isPreconnected_openHalfSeven : IsPreconnected openHalfSeven := by
   have e : openHalfSeven = ball (0 : ℂ) (7 / 2) ∩ {u : ℂ | 0 < u.im} := by
@@ -346,4 +328,4 @@ end Local
 
 end EuclidShape
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

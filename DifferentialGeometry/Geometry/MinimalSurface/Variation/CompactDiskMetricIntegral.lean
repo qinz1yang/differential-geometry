@@ -84,9 +84,6 @@ private theorem hasDerivAt_integral_diskMapAreaDensity_metric_of_compact_image
     ((ae_restrict_mem hB.measurableSet).mono
       (fun z hz => hasDerivAt_diskMapAreaDensity_metric hG ht₀ (hconf z hz)))
 
-/-- First metric variation of the actual area of a smoothly extended disk.
-Compactness of the disk image suffices; the ambient manifold need not be compact.
-Conformality is an explicit property of the supplied parametrization at contact. -/
 theorem SmoothDiskExtension.hasDerivAt_riemannianDiskArea_metric
     {u : C(closedDisk, M)} {U : ℂ → M} (hu : SmoothDiskExtension (E := E) u U)
     {D : RealTimeInterval} {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M}

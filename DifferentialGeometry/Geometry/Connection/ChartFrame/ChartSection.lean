@@ -6,7 +6,6 @@ import Mathlib.Geometry.Manifold.MFDeriv.Atlas
 import Mathlib.Geometry.Manifold.ContMDiff.Atlas
 import DifferentialGeometry.Analysis.Integration.Measure.Chart.Density
 
-
 noncomputable section
 
 open Bundle Manifold Set

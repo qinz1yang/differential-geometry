@@ -44,7 +44,6 @@ theorem curvatureOperatorImageAt_finrank_prod_real
     metricScalarAt_eq_zero_of_finrank_le_one (euclideanMetric (E := ℝ)) (by simp) x.2
   rw [metricScalarAt_productMetric, heuc, add_zero]
 
-
 theorem curvatureOperatorImageAt_finrank_prod_real_le_one
     [I.Boundaryless]
     (g : SmoothRiemannianMetric I M) (hdim : Module.finrank ℝ E = 2)
@@ -97,7 +96,6 @@ theorem curvatureOperatorImageAt_finrank_pullback_prod_real
       (g.prod (euclideanMetric (E := ℝ))) Φ Φ.isLocalDiffeomorph x hdimM hdimprod,
     metricCurvatureOperatorRankAt_eq_curvatureOperatorImageAt_finrank]
   exact curvatureOperatorImageAt_finrank_prod_real g hdim (Φ x)
-
 
 theorem curvatureOperatorImageAt_finrank_pullback_prod_real_le_one
     (g : SmoothRiemannianMetric J N)

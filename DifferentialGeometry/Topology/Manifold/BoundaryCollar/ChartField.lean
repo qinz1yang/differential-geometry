@@ -15,12 +15,10 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace H M]
   (I : ModelWithCorners ℝ E H)
 
-
 def chartField (p : M) (V : (y : M) → TangentSpace I y) : E → E :=
   mpullbackWithin 𝓘(ℝ, E) I (extChartAt I p).symm V (range I)
 
 variable [IsManifold I 1 M]
-
 
 theorem chartField_self (p : M) (V : (y : M) → TangentSpace I y) :
     chartField I p V (extChartAt I p p) = V p := by

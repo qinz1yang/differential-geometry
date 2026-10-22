@@ -128,7 +128,6 @@ def closedStereographicCylinderHomeomorph (P : S3) {a b : ℝ}
       (closedStereographicCylinderMap_injective P ha hab) |>.isEmbedding.toHomeomorph
   exact H.trans (Homeomorph.setCongr hrange)
 
-
 private def affinePolarDiffeomorph (a b : ℝ) (hab : a < b) :
     Diffeomorph ((𝓡 2).prod 𝓘(ℝ, ℝ)) ((𝓡 2).prod 𝓘(ℝ, ℝ)) (S2 × ℝ) (S2 × ℝ) ∞ where
   toFun p := (-p.1, (a + (b - a) * p.2) / 2)

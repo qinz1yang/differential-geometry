@@ -9,7 +9,6 @@ open Set Function Bundle Manifold
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Riemannian
 open scoped Topology Manifold ContDiff ENNReal NNReal
 
-
 namespace DifferentialGeometry.Topology.FreeLoop
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -17,7 +16,6 @@ variable {F : Type*} [NormedAddCommGroup F]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [CompactSpace M] [T2Space M]
-
 
 variable [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
   [T2Space (TangentBundle I M)]
@@ -125,6 +123,5 @@ theorem exists_pos_forall_loopFamily_nullhomotopic_of_iteratedFDerivWithin_zero
   obtain ⟨δ, hδ, hclose⟩ := exists_pos_forall_loopFamily_nullhomotopic_of_norm_sub_lt g e he
   exact ⟨δ, hδ, fun γ Γ J hγ h =>
     hclose γ Γ J hγ (loopFamily_norm_sub_lt_of_iteratedFDerivWithin_zero e γ Γ J δ h)⟩
-
 
 end DifferentialGeometry.Topology.FreeLoop

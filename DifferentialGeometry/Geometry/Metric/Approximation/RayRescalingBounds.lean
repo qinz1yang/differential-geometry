@@ -5,7 +5,7 @@ import Mathlib.Tactic.FieldSimp
 
 set_option autoImplicit false
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 theorem strong_edge_ray_rescaling_bounds {Δ s η c d a h e θ : ℝ}
     (hΔ : 1 ≤ Δ) (hs : 0 < s) (hs1 : s < 1 / 100) (hη : 0 < η)
@@ -57,4 +57,4 @@ theorem strong_edge_ray_rescaling_bounds {Δ s η c d a h e θ : ℝ}
     rw [div_eq_mul_inv]
     linarith
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

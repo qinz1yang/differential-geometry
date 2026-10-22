@@ -1,20 +1,9 @@
 import DifferentialGeometry.Analysis.Calculus.Derivative.ClippedReciprocal
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceReciprocal
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryPartition
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryStageMetric
-
-/-!
-# 沿 backward trace 的标量下界（bootstrap；O-CH11-SLICE-BCBD2 G7 / G1-C L1，后缀 `_P6SB2`）
-
-树内 `BackwardTraceScalarControl/TimeLocal.lean` 只公开上界版
-`scalar_le_two_mul_of_time_local_derivative_control`；其核心（clipped reciprocal `(max M R)⁻¹` 沿 trace 的
-`Ctime`-Lipschitz，跨 surgery 经 crossing 标量相等）是 private。本文件逐字公开孪生该核心
-（`lipschitzOnWith_inv_max_scalar_Icc_P6SB2`、`inv_max_scalar_sub_endpoint_le_on_time_window_P6SB2`、
-`inv_max_scalar_sub_le_of_time_local_derivative_control_P6SB2`），并给出 G1-C 情形 (B) 需要的**下界**
-`scalar_gt_of_time_local_derivative_control_P6SB2`：导数界只在天花板 `{R > M}` 上要求（= 先验供给），
-端点 `R(t, y) > 2M`、`Ctime·R(t, y)·(t − a) ≤ 1/2` ⇒ 整段 trace `R > M`。
-生成器 `build-logs/scratch/O-CH11-SLICE-BCBD2/gen/gen7.py`（TimeLocal 源切片 + assert 替换）。
--/
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryRestriction
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.MasterFlowCompatibility
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TowerInductionStep
 
 set_option autoImplicit false
 
@@ -24,14 +13,13 @@ open Set
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff NNReal Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- clipped reciprocal 的 Lipschitz 性（TimeLocal 私有引理的公开孪生，`_P6SB2`）。 -/
 theorem lipschitzOnWith_inv_max_scalar_Icc_P6SB2 {P : OrientedThreeStage.{u}}
     {D : RealTimeInterval} {S : SolutionOn (I := ThreeModel) (M := P.Carrier) D}
-    (hS : DifferentialGeometry.PDE.RicciFlow.IsSolutionOn S) {a b q : ℝ} {C : ℝ≥0}
+    (hS : DifferentialGeometry.RicciFlow.IsSolutionOn S) {a b q : ℝ} {C : ℝ≥0}
     (hq : 0 < q) (hsub : Icc a b ⊆ D.carrier) (x : P.Carrier)
     (hbound : ∀ v ∈ Ioo a b, q < S.scalar v x →
       |derivWithin (fun w => S.scalar w x) (Iic v) v| ≤ C * S.scalar v x ^ 2) :
@@ -50,7 +38,6 @@ theorem lipschitzOnWith_inv_max_scalar_Icc_P6SB2 {P : OrientedThreeStage.{u}}
 
 namespace BackwardPointTrace
 
-/-- 首段从实际 cut 时刻起算的 reciprocal 估计（TimeLocal 私有引理的公开孪生，`_P6SB2`）。 -/
 theorem inv_max_scalar_sub_endpoint_le_on_time_window_P6SB2
     {H : ObservedHistory.{u}} {first last : Fin (H.eventCount + 1)} {hle : first ≤ last}
     {endpoint : (H.stage last).Carrier} (A : BackwardPointTrace H first last hle endpoint)
@@ -92,9 +79,6 @@ theorem inv_max_scalar_sub_endpoint_le_on_time_window_P6SB2
   dsimp only [B, restrictFirst] at htail
   nlinarith
 
-/-- **clipped reciprocal 沿 trace 的 Lipschitz 估计（`_P6SB2`，PROVED）**：TimeLocal
-`scalar_le_two_mul_of_time_local_derivative_control` 证明中的中间结论 `hrec` 单独陈述——导数界只在
-`{R > M}` 上要求，`|(max M R(v))⁻¹ − (max M R(t, y))⁻¹| ≤ C·(t − v)`（跨 surgery，crossing 处标量相等）。 -/
 theorem inv_max_scalar_sub_le_of_time_local_derivative_control_P6SB2
     {H : ObservedHistory.{u}} {a t : Icc (0 : ℝ) H.horizon} (hat : a ≤ t)
     {y : (H.stageAt t).Carrier}
@@ -240,9 +224,6 @@ theorem inv_max_scalar_sub_le_of_time_local_derivative_control_P6SB2
         abs_of_nonneg (sub_nonneg.mpr (show (v : ℝ) ≤ t from hvt))] using hh
   exact hrec
 
-/-- **trace 上的标量下界（bootstrap，`_P6SB2`，PROVED）**：导数界只在 `{R > M}` 上要求；端点
-`R(t, y) > 2M` 且 `Ctime·R(t, y)·(t − a) ≤ 1/2` ⇒ 整段 `[a, t]` 上 trace 点 `R > M`（实际
-`(max M R(v))⁻¹ ≤ (3/2)/R(t, y)`）。 -/
 theorem scalar_gt_of_time_local_derivative_control_P6SB2
     {H : ObservedHistory.{u}} {a t : Icc (0 : ℝ) H.horizon} (hat : a ≤ t)
     {y : (H.stageAt t).Carrier}
@@ -297,4 +278,4 @@ theorem scalar_gt_of_time_local_derivative_control_P6SB2
 
 end BackwardPointTrace
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

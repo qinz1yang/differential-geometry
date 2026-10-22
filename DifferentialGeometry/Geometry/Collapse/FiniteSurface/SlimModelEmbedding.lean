@@ -1,23 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimFibreTypeSequence
 
-/-!
-# LFR20 item 3 in sequence form (modulo LFR14 data)
-
-Blueprint LFR20 (master207A:26358), item 3, with `L = 10⁶Δ`, `e = Δ/100`, `a = 9L/10`,
-`b = 19L/20`, for LFR14's embeddings `j i` and slim charts `c i` (`f_i = η_i ∘ j_i`):
-eventually,
-
-1. `|f_i - t| < 2e` on the cylinder `{|t| ≤ b}`;
-2. `∂_t f_i = d f_i(V) > 3/4` on the cylinder, and `dt(V) = 1`, so every straight interpolation
-   `(1 - u) t + u f_i`, `u ∈ [0, 1]`, has derivative `> 3/4` along `V` (transverse);
-3. every point of every source fibre over `[-a, a]` in `B(p i, L)` is `j i` of a point with
-   `|t| < 0.93 L < b` (the image contains EVERY source fibre);
-4. the inverse images of `[-a, a]` under every interpolation lie in `{|t| < a + 2e}`, inside the
-   compact `Q = {|t| ≤ a + 3e} ⊂ {|t| < b}`.
-
-`mvfderiv_splitting_fst_vertical`: `dt(V) = 1` for LFR18's vertical field.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -32,7 +14,7 @@ open DifferentialGeometry.Geometry.MetricSmoothing
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Geodesic
 open DifferentialGeometry.Geometry.ExactSplitting
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
@@ -46,7 +28,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [RiemannianBundle (fun x : N => TangentSpace I x)] [IsRiemannianManifold I N]
   [CompleteSpace N] {r : ℕ∞} {W : Type*} [MetricSpace W]
 
-/-- **`dt(V) = 1`.** The splitting coordinate has derivative one along LFR18's vertical field. -/
 theorem mvfderiv_splitting_fst_vertical
     (G : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : N → Type _))
     (hr : 2 ≤ r)
@@ -83,7 +64,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [∀ i, IsContinuousRiemannianBundle E (fun x : M i => TangentSpace I x)]
   {W : Type*} [MetricSpace W]
 
-/-- **LFR20 item 3, sequence form (modulo LFR14 data).** -/
 theorem eventually_slimChart_model_embedding [CompactSpace W]
     {r : ℕ∞} (hr : 2 ≤ r)
     (G : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : N → Type _))

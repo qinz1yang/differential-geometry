@@ -7,26 +7,23 @@ set_option autoImplicit false
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Topology
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian Set
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- T4 (TCF05 + Adapter 4) assembly skeleton for A13.  The conclusion is the A13 statement
-`GC.LongTime.late_derivative_tests_of_flow` verbatim; T1, T2, T3 and W1 are explicit inputs. -/
 theorem late_derivative_tests_of_flow_assembly_W1 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (K : ℕ) (hK : lateDerivativeOrder ≤ K) (δ : ℝ → ℝ)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ) (hK : lateDerivativeOrder ≤ K) (δ : ℝ → ℝ)
     (hadm : hasAnalyticAdmissibility F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
     (slices : ℕ → RegularSlice F.observation)
     (htimes : ∀ j : ℕ, (j : ℝ) < (slices j).time)
     (hnonempty : ∀ j : ℕ, Nonempty (slices j).stage.Carrier)
     (L : LateCutFamily F K slices)
-    -- T1 (TCF03): near-boundary whole-ball bound
     (hT1 : ∃ A : ℝ, 0 < A ∧ ∃ N : ℕ, ∀ j, N ≤ j → ∀ C i, L.thin j C i →
       ∀ p : ((L.decomposition j C).component i).Carrier,
         distanceToBoundary ((L.decomposition j C).component i) (L.metric j C i) p ≤
@@ -34,7 +31,6 @@ theorem late_derivative_tests_of_flow_assembly_W1 {P : OrientedThreeStage.{u}} {
       ∀ r : ℝ, 0 < r → ENNReal.ofReal r < curvatureRadius (L.metric j C i) p →
       ∀ k : ℕ, k ≤ K → ∀ q ∈ riemannianBallOf (L.metric j C i) p r,
         curvatureDerivativeNorm (L.metric j C i) k q ≤ A * (r ^ (k + 2))⁻¹)
-    -- T2 (TCF02): interior scale / ball / volume agree with the ambient normalized slice
     (hT2 : ∃ N : ℕ, ∀ j, N ≤ j → ∀ c i, L.thin j c i →
       ∀ p : ((L.decomposition j c).component i).Carrier,
         ENNReal.ofReal 10 <
@@ -54,7 +50,6 @@ theorem late_derivative_tests_of_flow_assembly_W1 {P : OrientedThreeStage.{u}} {
             ∃ q' ∈ riemannianBallOf (slices j).normalizedMetric p' r,
               curvatureDerivativeNorm (L.metric j c i) k q =
                 curvatureDerivativeNorm (slices j).normalizedMetric k q'))
-    -- T3 (TCF04): no large test balls at interior points
     (hT3 : ∀ w : ℝ, 0 < w → w < euclideanThreeUnitBallVolume → ∀ b : ℝ, 0 < b →
       ∃ N : ℕ, ∀ j, N ≤ j → ∀ c i, L.thin j c i →
         ∀ p : ((L.decomposition j c).component i).Carrier,
@@ -62,7 +57,6 @@ theorem late_derivative_tests_of_flow_assembly_W1 {P : OrientedThreeStage.{u}} {
             distanceToBoundary ((L.decomposition j c).component i) (L.metric j c i) p →
           ∀ r : ℝ, 0 < r → ENNReal.ofReal r < curvatureRadius (L.metric j c i) p →
             ENNReal.ofReal (w * r ^ 3) ≤ ballVolume (L.metric j c i) p r → r < b)
-    -- W1 (WBD04 output, normalized form)
     (hW1 : ∃ (b T C : ℝ → ℝ), (∀ w : ℝ, 0 < w → 0 < b w) ∧ (∀ w, 0 < C w) ∧
       ∀ w : ℝ, 0 < w → ∀ s : RegularSlice F.observation, T w ≤ s.time →
       ∀ (p : s.stage.Carrier) (r : ℝ), 0 < r → r ≤ b w →
@@ -106,5 +100,4 @@ theorem late_derivative_tests_of_flow_assembly_W1 {P : OrientedThreeStage.{u}} {
     exact (hW w hw (slices j) hjT p' r hr hrb hneg' (hsec hrad) (hvolA w hw hvol) k hk q' hq').trans
       (mul_le_mul_of_nonneg_right (le_max_right _ _) hpos)
 
-end GC.LongTime.Ch12
-
+end DifferentialGeometry.RicciFlow.LongTime

@@ -4,48 +4,13 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14Ze
 import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Gradient
 import DifferentialGeometry.Geometry.Comparison.SectionalLowerBound
 
-/-!
-# A nonempty inhabitant of the closed chapter-14 families (lane C14-CHAIN-INST)
-
-The only compiled inhabitants of `LocalChartPackets…` so far live over `X = PEmpty`
-(`LocalChartPacketsInhabitants.lean`, `LocalChartPacketsC14ZeroTypesInhabitant.lean`). Structures
-with a field of type `… → X` (for instance the selections of `Gaf02Chain`) have no inhabitant there,
-so a nonempty fixture is needed. This file gives one on an actual closed three-manifold.
-
-The source is `RP³ # RP³` (`dihedralZeroSource`) with the unit dihedral metric
-(`dihedralMetric 1 1`, sectional curvature `≥ 0`) and its induced length metric (`hmetric` by
-`inducedMetricSpace_hmetric`). The scale is constant, `ρ ≡ R = diam X + 1`, so the rescaled source
-has diameter `< 1`. Then:
-
-* `not_kleinerLottApprox_prod_CHI`: no `β`-Kleiner–Lott map (`β ≤ 1/4`) from a space of radius
-  `< 1` to a product with a factor that has a vector of norm `2`. Hence every point has splitting
-  rank zero (`dihedralTiny_rank_zero_CHI`, for `β_j ≤ 1/4`, `j = 1, 2, 3`) and no point is a strong
-  edge point (`dihedralTiny_not_isEdgePoint_CHI`, for `b ≤ 1/4`).
-* The circle, slim and edge families are empty (`dihedralTinyCircle_CHI`, `dihedralTinySlim_CHI`,
-  `dihedralTinyEdge_CHI`, `dihedralTinyFamilyE_CHI`; the curvature buffer from `sec ≥ 0`).
-* One zero ball of radius `T·R` covers the source (`dihedralTinyZeroBall_CHI`,
-  `dihedralTinyZeroFamily_CHI`). Its model is the source itself with identity charts, its cone is a
-  point, and its radial function is the rescaled distance to the centre, for which every LC30 clause
-  holds (`tiny_radial_spec_CHI`: the shells are empty and the cutoff vanishes).
-* `dihedralTinyPackets_CHI : LocalChartPacketsC14 …`, `dihedralTinyPacketsC14D_CHI`,
-  `dihedralTinyPacketsC14Z_CHI` (at the canonical orientation: the zero sublevels are the whole
-  source, a compact model of type `RP³ # RP³`), and the base projection
-  `dihedralTinyBasePackets_CHI : LocalChartPackets …`.
-
-The parameter hypotheses are `β_j ≤ 1/4` (`j = 1, 2, 3`), `b ≤ 1/4`, `0 < δ < 1`, `0 ≤ εr`, `0 < e`,
-`1000 ≤ T`, `1 ≤ δT` and `T ≤ V`. All other parameters are free.
-
-The geometry is degenerate on purpose: no circle, slim or edge chart. The fixture tests the field
-texts on a nonempty manifold. It is not geometric existence evidence; the producers are.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis.Calculus DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 
@@ -60,60 +25,43 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 
 universe uX uV uY
 
-/-! ### The dihedral source with the unit dihedral metric -/
-
-/-- The unit dihedral metric on `RP³ # RP³` (sectional curvature `≥ 0`). -/
 abbrev dihedralTinyMetric_CHI : SmoothRiemannianMetric 𝓘(ℝ, E3) dihedralZeroSource :=
   dihedralMetric.{0} 1 1 one_pos one_pos
 
-/-- The metric space of the unit dihedral metric (the induced length metric). Not an instance. -/
 @[reducible] def dihedralTinyMetricSpace_CHI : MetricSpace dihedralZeroSource :=
   inducedMetricSpace dihedralTinyMetric_CHI
 
 attribute [local instance] dihedralTinyMetricSpace_CHI
 
-/-- The induced metric is the Riemannian distance. -/
 theorem dihedralTiny_hmetric_CHI : ∀ a b : dihedralZeroSource,
     riemannianEDistOf dihedralTinyMetric_CHI a b = ENNReal.ofReal (dist a b) :=
   inducedMetricSpace_hmetric dihedralTinyMetric_CHI
 
-/-- The diameter of the source. -/
 def dihedralTinyDiam_CHI : ℝ := Metric.diam (univ : Set dihedralZeroSource)
 
-/-- Distances are bounded by the diameter. -/
 theorem dist_le_dihedralTinyDiam_CHI (x y : dihedralZeroSource) :
     dist x y ≤ dihedralTinyDiam_CHI :=
   Metric.dist_le_diam_of_mem isCompact_univ.isBounded (mem_univ x) (mem_univ y)
 
-/-- The constant scale `R = diam + 1`. -/
 def dihedralTinyScale_CHI : ℝ := dihedralTinyDiam_CHI + 1
 
-/-- Distances are below the scale. -/
 theorem dist_lt_dihedralTinyScale_CHI (x y : dihedralZeroSource) :
     dist x y < dihedralTinyScale_CHI := by
   have h := dist_le_dihedralTinyDiam_CHI x y
   rw [dihedralTinyScale_CHI]
   linarith
 
-/-- The scale is positive. -/
 theorem dihedralTinyScale_pos_CHI : 0 < dihedralTinyScale_CHI :=
   lt_of_le_of_lt dist_nonneg (dist_lt_dihedralTinyScale_CHI (Classical.arbitrary _)
     (Classical.arbitrary _))
 
-/-- The constant scale function `ρ ≡ R`. -/
 def dihedralTinyRho_CHI : dihedralZeroSource → ℝ := fun _ => dihedralTinyScale_CHI
 
-/-- The scale function is positive. -/
 theorem dihedralTinyRho_pos_CHI : ∀ p, 0 < dihedralTinyRho_CHI p :=
   fun _ => dihedralTinyScale_pos_CHI
 
-/-- The base point of the source (the centre of its one zero ball). -/
 def dihedralTinyBase_CHI : dihedralZeroSource := Classical.arbitrary _
 
-/-! ### No splitting at the scale `ρ` -/
-
-/-- A space within distance `1` of `p` has no `β`-Kleiner–Lott map at `p` to a product with a
-factor containing a vector of norm `2`, for `β ≤ 1/4`. -/
 theorem not_kleinerLottApprox_prod_CHI {X : Type uX} [MetricSpace X] {V : Type uV} {Y : Type uY}
     [NormedAddCommGroup V] [MetricSpace Y] (v : V) (hv : ‖v‖ = 2) {p : X} {q : Y} {β : ℝ}
     (hβ : β ≤ 1 / 4) (hX : ∀ x, dist x p < 1)
@@ -136,7 +84,6 @@ theorem not_kleinerLottApprox_prod_CHI {X : Type uX} [MetricSpace X] {V : Type u
   have h3 := (abs_le.mp hr).2
   linarith
 
-/-- At the scale `ρ ≡ R` every point is within rescaled distance `1`. -/
 theorem dihedralTiny_rescaled_dist_lt_CHI (p x : dihedralZeroSource) :
     @dist dihedralZeroSource (dihedralTinyMetricSpace_CHI.rescale (dihedralTinyRho_CHI p)⁻¹
       (inv_pos.mpr (dihedralTinyRho_pos_CHI p))).toDist x p < 1 := by
@@ -144,7 +91,6 @@ theorem dihedralTiny_rescaled_dist_lt_CHI (p x : dihedralZeroSource) :
   rw [inv_mul_lt_iff₀ dihedralTinyScale_pos_CHI, mul_one]
   exact dist_lt_dihedralTinyScale_CHI x p
 
-/-- **Every point has splitting rank zero** at `ρ ≡ R` when `β_j ≤ 1/4` (`j = 1, 2, 3`). -/
 theorem dihedralTiny_rank_zero_CHI {β : ℕ → ℝ} (hβ : ∀ j, 1 ≤ j → j ≤ 3 → β j ≤ 1 / 4)
     (p : dihedralZeroSource) :
     scaledSplittingRank.{0, 0} dihedralTinyRho_CHI dihedralTinyRho_pos_CHI β p = 0 := by
@@ -158,13 +104,11 @@ theorem dihedralTiny_rank_zero_CHI {β : ℕ → ℝ} (hβ : ∀ j, 1 ≤ j → 
       (inv_pos.mpr (dihedralTinyRho_pos_CHI p))) _ _ _ mY _ hv p q (β j) (hβ j hj hj3)
     (fun x => dihedralTiny_rescaled_dist_lt_CHI p x) f
 
-/-- Every point lies in the zero stratum. -/
 theorem dihedralTiny_mem_stratum_zero_CHI {β : ℕ → ℝ} (hβ : ∀ j, 1 ≤ j → j ≤ 3 → β j ≤ 1 / 4)
     (p : dihedralZeroSource) :
     p ∈ scaledSplittingStratum.{0, 0} dihedralTinyRho_CHI dihedralTinyRho_pos_CHI β 0 :=
   dihedralTiny_rank_zero_CHI hβ p
 
-/-- No point lies in a positive stratum. -/
 theorem dihedralTiny_not_mem_stratum_CHI {β : ℕ → ℝ} (hβ : ∀ j, 1 ≤ j → j ≤ 3 → β j ≤ 1 / 4)
     {k : Fin 4} (hk : k ≠ 0) (p : dihedralZeroSource) :
     p ∉ scaledSplittingStratum.{0, 0} dihedralTinyRho_CHI dihedralTinyRho_pos_CHI β k := by
@@ -174,7 +118,6 @@ theorem dihedralTiny_not_mem_stratum_CHI {β : ℕ → ℝ} (hβ : ∀ j, 1 ≤ 
   rw [h0] at hp
   exact hk (Fin.ext hp.symm)
 
-/-- No point is a strong edge point at `ρ ≡ R` when `b ≤ 1/4`. -/
 theorem dihedralTiny_not_isEdgePoint_CHI {Δ b s : ℝ} (hb : b ≤ 1 / 4) (a : dihedralZeroSource) :
     ¬ @isEdgePoint.{0, 0} dihedralZeroSource
       (dihedralTinyMetricSpace_CHI.rescale (dihedralTinyRho_CHI a)⁻¹
@@ -185,15 +128,11 @@ theorem dihedralTiny_not_isEdgePoint_CHI {Δ b s : ℝ} (hb : b ≤ 1 / 4) (a : 
       (inv_pos.mpr (dihedralTinyRho_pos_CHI a))) _ _ _ mY (2 : ℝ) (by norm_num) a q b hb
     (fun x => dihedralTiny_rescaled_dist_lt_CHI a x) F
 
-/-- The multiplicity bounds of the families are nonnegative (negative model curvature). -/
 theorem dihedralTiny_multiplicity_ratio_nonneg_CHI (K r₁ r₂ : ℝ) (hK : K < 0) (h₁ : 0 < r₁)
     (h₂ : 0 < r₂) : 0 ≤ modelVolume K 3 r₁ / modelVolume K 3 r₂ :=
   div_nonneg (modelVolume_pos (by norm_num) h₁ ⟨h₁.le, fun h => absurd h (not_lt.mpr hK.le)⟩).le
     (modelVolume_pos (by norm_num) h₂ ⟨h₂.le, fun h => absurd h (not_lt.mpr hK.le)⟩).le
 
-/-- **LC30's radial clauses for a tiny ball**: if every point is within `r/1000` of `c`, the
-rescaled distance to `c` satisfies every clause of `ZeroModelBall.radial_spec` at the scale `r`
-(the shell and the annuli are empty and the cutoff vanishes identically). -/
 theorem tiny_radial_spec_CHI {M : Type} [mM : MetricSpace M] [ChartedSpace E3 M]
     [IsManifold 𝓘(ℝ, E3) ∞ M] (g : SmoothRiemannianMetric 𝓘(ℝ, E3) M) (c : M) {r ε e : ℝ}
     (hr : 0 < r) (hε : 0 ≤ ε) (he : 0 < e) (hsmall : ∀ x, dist x c < r / 1000) :
@@ -286,13 +225,9 @@ theorem tiny_radial_spec_CHI {M : Type} [mM : MetricSpace M] [ChartedSpace E3 M]
     simp only [map_zero, Real.sqrt_zero]
     exact mul_nonneg hL (by linarith)
 
-
-/-! ### The empty circle, slim and edge families -/
-
 variable {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
 
-/-- The empty circle family (no point of the two-stratum). -/
 def dihedralTinyCircle_CHI (hβ : ∀ j, 1 ≤ j → j ≤ 3 → β j ≤ 1 / 4) :
     CircleFamily 𝓘(ℝ, E3) dihedralZeroSource dihedralTinyRho_CHI dihedralTinyRho_pos_CHI β where
   centres := ∅
@@ -315,7 +250,6 @@ def dihedralTinyCircle_CHI (hβ : ∀ j, 1 ≤ j → j ≤ 3 → β j ≤ 1 / 4)
     exact dihedralTiny_multiplicity_ratio_nonneg_CHI _ _ _ (by norm_num) (by norm_num)
       (by norm_num)
 
-/-- The empty slim family (no point of the one-stratum). -/
 def dihedralTinySlim_CHI (hβ : ∀ j, 1 ≤ j → j ≤ 3 → β j ≤ 1 / 4) :
     SlimFamily dihedralZeroSource dihedralTinyMetric_CHI dihedralTiny_hmetric_CHI
       dihedralTinyRho_CHI dihedralTinyRho_pos_CHI β Δ σs K where
@@ -330,7 +264,6 @@ def dihedralTinySlim_CHI (hβ : ∀ j, 1 ≤ j → j ≤ 3 → β j ≤ 1 / 4) :
     exact dihedralTiny_multiplicity_ratio_nonneg_CHI _ _ _ (by norm_num) (by norm_num)
       (by norm_num)
 
-/-- The empty edge family (no strong edge point, no point of the one-stratum). -/
 def dihedralTinyEdge_CHI (hβ : ∀ j, 1 ≤ j → j ≤ 3 → β j ≤ 1 / 4) (hb : b ≤ 1 / 4) :
     EdgeFamily dihedralZeroSource dihedralTinyMetric_CHI dihedralTiny_hmetric_CHI
       dihedralTinyRho_CHI dihedralTinyRho_pos_CHI β Δ σc μ b s b' s' ε γc βc where
@@ -351,8 +284,6 @@ def dihedralTinyEdge_CHI (hβ : ∀ j, 1 ≤ j → j ≤ 3 → β j ≤ 1 / 4) (
   chart := fun j hj => absurd hj (notMem_empty j)
   chart_center := fun j hj => absurd hj (notMem_empty j)
 
-/-- **The LC87 family on the dihedral source** (empty circle, slim and edge families; every point
-in the zero stratum). -/
 def dihedralTinyFamilyE_CHI (hβ : ∀ j, 1 ≤ j → j ≤ 3 → β j ≤ 1 / 4) (hb : b ≤ 1 / 4) :
     LocalChartFamilyE dihedralZeroSource dihedralTinyMetric_CHI dihedralTiny_hmetric_CHI
       dihedralTinyRho_CHI dihedralTinyRho_pos_CHI Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ where
@@ -369,13 +300,9 @@ def dihedralTinyFamilyE_CHI (hβ : ∀ j, 1 ≤ j → j ≤ 3 → β j ≤ 1 / 4
       (neg_nonpos.mpr (inv_nonneg.mpr (sq_nonneg _)))
   edge_coarse := fun j hj => absurd hj (notMem_empty j)
 
-/-! ### One zero ball covering the source -/
-
-/-- The zero-ball radius `T·R` is positive. -/
 theorem dihedralTiny_radius_pos_CHI (hT : 1000 ≤ T) : 0 < T * dihedralTinyScale_CHI :=
   mul_pos (by linarith) dihedralTinyScale_pos_CHI
 
-/-- Distances are below a thousandth of the zero-ball radius. -/
 theorem dihedralTiny_dist_lt_radius_CHI (hT : 1000 ≤ T) (x y : dihedralZeroSource) :
     dist x y < T * dihedralTinyScale_CHI / 1000 := by
   have h := dist_lt_dihedralTinyScale_CHI x y
@@ -385,7 +312,6 @@ theorem dihedralTiny_dist_lt_radius_CHI (hT : 1000 ≤ T) (x y : dihedralZeroSou
     nlinarith
   linarith
 
-/-- At the zero-ball scale, rescaled distances are at most `δ`. -/
 theorem dihedralTiny_rescaled_dist_le_CHI (hT : 1000 ≤ T) (hδT : 1 ≤ δ * T)
     (x x' : dihedralZeroSource) :
     |@dist dihedralZeroSource (dihedralTinyMetricSpace_CHI.rescale (T * dihedralTinyScale_CHI)⁻¹
@@ -399,8 +325,6 @@ theorem dihedralTiny_rescaled_dist_le_CHI (hT : 1000 ≤ T) (hδT : 1 ≤ δ * T
     nlinarith [dihedralTinyScale_pos_CHI]
   linarith
 
-/-- The cone map of the zero ball: the constant map to the one-point cone (the rescaled source has
-diameter `< δ`). -/
 def dihedralTinyConeMap_CHI (hδ : 0 < δ) (hδ1 : δ < 1) (hT : 1000 ≤ T) (hδT : 1 ≤ δ * T)
     (c : dihedralZeroSource) :
     @KleinerLottApprox dihedralZeroSource PUnit.{1} (dihedralTinyMetricSpace_CHI.rescale
@@ -420,8 +344,6 @@ def dihedralTinyConeMap_CHI (hδ : 0 < δ) (hδ1 : δ < 1) (hT : 1000 ≤ T) (h�
         refine (Metric.infDist_zero_of_mem ((mem_image _ _ _).mpr
           ⟨c, Metric.mem_ball_self (inv_pos.mpr hδ), Subsingleton.elim _ _⟩)).le.trans hδ.le }
 
-/-- **The zero ball of radius `T·R` at `c`**: model `N = X` (identity charts), cone a point,
-radial function the rescaled distance to `c`. -/
 def dihedralTinyZeroBall_CHI (hδ : 0 < δ) (hδ1 : δ < 1) (hεr : 0 ≤ εr) (he : 0 < e)
     (hT : 1000 ≤ T) (hδT : 1 ≤ δ * T) (c : dihedralZeroSource) :
     ZeroModelBall 𝓘(ℝ, E3) dihedralZeroSource dihedralTinyMetric_CHI
@@ -445,7 +367,6 @@ def dihedralTinyZeroBall_CHI (hδ : 0 < δ) (hδ1 : δ < 1) (hεr : 0 ≤ εr) (
     nlinarith [hρ'.1]
   modelChart_target := fun _ _ => rfl
 
-/-- **The zero family**: one zero ball of radius `T·R` at the base point. -/
 def dihedralTinyZeroFamily_CHI (hβ : ∀ j, 1 ≤ j → j ≤ 3 → β j ≤ 1 / 4) (hδ : 0 < δ)
     (hδ1 : δ < 1) (hεr : 0 ≤ εr) (he : 0 < e) (hT : 1000 ≤ T) (hδT : 1 ≤ δ * T)
     (hTV : T ≤ V) :
@@ -470,13 +391,6 @@ def dihedralTinyZeroFamily_CHI (hβ : ∀ j, 1 ≤ j → j ≤ 3 → β j ≤ 1 
     linarith
   one_end := fun _ _ K _ a₁ _ h₁ _ => absurd (isCompact_univ.isBounded.subset (subset_univ _)) h₁
 
-/-! ### The final closed family on the dihedral source -/
-
-/-- **A nonempty inhabitant of `LocalChartPacketsC14`** on the compact three-manifold
-`RP³ # RP³` with the unit dihedral metric (sectional curvature `≥ 0`), at the constant scale
-`ρ ≡ R = diam + 1`: every point has splitting rank zero (`β_j ≤ 1/4`), the circle, slim and edge
-families are empty (`b ≤ 1/4`: no strong edge point), and one zero ball of radius `T·R` covers the
-source (model the source itself with identity charts, cone a point). -/
 def dihedralTinyPackets_CHI (hβ : ∀ j, 1 ≤ j → j ≤ 3 → β j ≤ 1 / 4) (hb : b ≤ 1 / 4)
     (hδ : 0 < δ) (hδ1 : δ < 1) (hεr : 0 ≤ εr) (he : 0 < e) (hT : 1000 ≤ T) (hδT : 1 ≤ δ * T)
     (hTV : T ≤ V) :
@@ -512,7 +426,6 @@ def dihedralTinyPackets_CHI (hβ : ∀ j, 1 ≤ j → j ≤ 3 → β j ≤ 1 / 4
       (neg_nonpos.mpr (mul_nonneg (sq_nonneg _) (sq_nonneg _)))
   edge_section := fun j hj => absurd hj (notMem_empty j)
 
-/-- The base projection `LocalChartPackets` of the dihedral inhabitant. -/
 def dihedralTinyBasePackets_CHI (hβ : ∀ j, 1 ≤ j → j ≤ 3 → β j ≤ 1 / 4) (hb : b ≤ 1 / 4)
     (hδ : 0 < δ) (hδ1 : δ < 1) (hεr : 0 ≤ εr) (he : 0 < e) (hT : 1000 ≤ T) (hδT : 1 ≤ δ * T)
     (hTV : T ≤ V) :
@@ -523,8 +436,6 @@ def dihedralTinyBasePackets_CHI (hβ : ∀ j, 1 ≤ j → j ≤ 3 → β j ≤ 1
     (b' := b') (s' := s') (ε := ε) (γc := γc) (βc := βc) (Lmax := Lmax) (τ := τ) (γ := γ)
     (vs := 0) (ζ := 0) (Λz := 0) hβ hb hδ hδ1 hεr he hT hδT hTV).toLocalChartPackets
 
-/-- `LocalChartPacketsC14D` on the dihedral source (`weak_edge_density` is vacuous: the
-one-stratum is empty). -/
 def dihedralTinyPacketsC14D_CHI (hβ : ∀ j, 1 ≤ j → j ≤ 3 → β j ≤ 1 / 4) (hb : b ≤ 1 / 4)
     (hδ : 0 < δ) (hδ1 : δ < 1) (hεr : 0 ≤ εr) (he : 0 < e) (hT : 1000 ≤ T) (hδT : 1 ≤ δ * T)
     (hTV : T ≤ V) :
@@ -534,16 +445,13 @@ def dihedralTinyPacketsC14D_CHI (hβ : ∀ j, 1 ≤ j → j ≤ 3 → β j ≤ 1
   toLocalChartPacketsC14 := dihedralTinyPackets_CHI hβ hb hδ hδ1 hεr he hT hδT hTV
   weak_edge_density := fun p hp => absurd hp (dihedralTiny_not_mem_stratum_CHI hβ (by decide) p)
 
-/-- `RP³ # RP³` as a connected closed oriented three-manifold (carrier `dihedralZeroSource`). -/
 abbrev dihedralTinyManifold_CHI : Topology.ConnectedClosedOrientedManifold.{0} 3 :=
   Topology.connectedSum Topology.projectiveThreeSpaceLift.{0}
     Topology.projectiveThreeSpaceLift.{0}
 
-/-- The canonical orientation of `RP³ # RP³`. -/
 def dihedralTinyOrientation_CHI : ManifoldOrientation 𝓘(ℝ, E3) dihedralZeroSource 3 :=
   dihedralTinyManifold_CHI.orientation
 
-/-- The rescaled distance to a centre is `< 1/1000` at the zero-ball scale. -/
 theorem dihedralTiny_radial_lt_CHI (hT : 1000 ≤ T) (c x : dihedralZeroSource) :
     @dist dihedralZeroSource (dihedralTinyMetricSpace_CHI.rescale (T * dihedralTinyScale_CHI)⁻¹
       (inv_pos.mpr (dihedralTiny_radius_pos_CHI hT))).toDist x c < 1 / 1000 := by
@@ -553,9 +461,6 @@ theorem dihedralTiny_radial_lt_CHI (hT : 1000 ≤ T) (c x : dihedralZeroSource) 
   have h := dihedralTiny_dist_lt_radius_CHI hT x c
   linarith
 
-/-- **The complete closed family `LocalChartPacketsC14Z` on the dihedral source**, at its canonical
-orientation: every zero sublevel `{η ≤ a}`, `a ∈ [1/5, 2]`, is the whole source, a compact model of
-type `RP³ # RP³` (`IsCompactNonnegativeType`, identity diffeomorphism). -/
 def dihedralTinyPacketsC14Z_CHI (hβ : ∀ j, 1 ≤ j → j ≤ 3 → β j ≤ 1 / 4) (hb : b ≤ 1 / 4)
     (hδ : 0 < δ) (hδ1 : δ < 1) (hεr : 0 ≤ εr) (he : 0 < e) (hT : 1000 ≤ T) (hδT : 1 ≤ δ * T)
     (hTV : T ≤ V) :

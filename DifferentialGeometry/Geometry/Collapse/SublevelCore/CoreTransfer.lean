@@ -3,25 +3,6 @@ import DifferentialGeometry.Analysis.InnerProductSpace.BilinearConormalStability
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.Defs
 import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
 
-/-!
-# LC41: finite comparison data produce a transverse core (hypotheses of LC36)
-
-Blueprint LC41 (master207A:21794), with LC39 at `L = 10`, `0 ≤ λ < 1/10`, the LC30 radial
-function (`|η - d_p| < e < 1/40`) and a closed model core `D_N` with
-`B̄(n, 1/2) ⊆ int D_N`, `D_N ⊆ B(n, 2)`.
-
-* `transverse_core_enclosure`: `{η ≤ 1/8} ⊆ int j(D_N)`, `j(D_N) ⊆ {η < 3}`, and the image of
-  the frontier of `D_N` lies in `9/20 < d_p < 11/5` (inside the smooth region of `η`).
-* `transverse_core_outward`: at a frontier point `x` of `D_N` with a local defining function `v`
-  (`D_N = {v ≤ 0}` near `x`), the conormal closeness `|d(η ∘ j) - dv| ≤ σ |·|` with
-  `σ < (1-δ)/(1+δ) m`, `m ≤ |∇v|`, and `(1-δ) g ≤ j^* ĝ ≤ (1+δ) g` at `x` give the local defining
-  function `v ∘ j⁻¹` of `j(D_N)` near `j x` with `d(v ∘ j⁻¹)(∇η) > 0` (LC40, gradient naturality).
-
-Together these are every hypothesis of LC36 for `D = j(D_N)` with the field `∇η`
-(equivalently `X = ∇η / |∇η|²`). The conclusion "smoothly isotopic to every `A_ρ`" is LC36
-itself, supplied by W3-F5b's common-field isotopy.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -55,7 +36,6 @@ private theorem edist_eq_riemannianEDistOf' (g : SmoothRiemannianMetric I M)
   rw [riemannianEDistOf_eq_riemannianEDist g hEnorm, IsRiemannianManifold.out (I := I)]
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] [CompleteSpace M] in
-/-- LC41, enclosure part. -/
 theorem transverse_core_enclosure (gN : SmoothRiemannianMetric I N)
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
     (j : PartialDiffeomorph I I N M ∞) (n : N) {lam : ℝ} (hlam0 : 0 ≤ lam)
@@ -84,7 +64,6 @@ theorem transverse_core_enclosure (gN : SmoothRiemannianMetric I N)
     rw [← edist_dist, edist_eq_riemannianEDistOf' g hEnorm]
     exact ⟨le_riemannianEDistOf_map_of_buffered gN g j n (by linarith) hcpt hsrc hlower hx,
       riemannianEDistOf_map_le_of_buffered gN g j n (by norm_num) hlam0 hsrc hupper hx⟩
-  -- distances in `N` as real numbers
   have hfin : ∀ x, riemannianEDistOf gN n x < ENNReal.ofReal 10 →
       riemannianEDistOf gN n x ≠ ⊤ := fun x hx => ne_top_of_lt hx
   refine ⟨?_, ?_, ?_⟩
@@ -162,8 +141,6 @@ theorem transverse_core_enclosure (gN : SmoothRiemannianMetric I N)
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] [CompleteSpace M]
   [T3Space N] [IsRiemannianManifold I M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)] in
-/-- LC41, outward part: the local defining function `v ∘ j⁻¹` of `j(D_N)` has positive
-derivative along `∇η` at `j x`. -/
 theorem transverse_core_outward (gN : SmoothRiemannianMetric I N)
     (g : SmoothRiemannianMetric I M) (j : PartialDiffeomorph I I N M ∞) {DN : Set N}
     (hDNsrc : DN ⊆ j.source) {x : N} (hxs : x ∈ j.source) {U : Set N} (hU : IsOpen U)
@@ -197,7 +174,6 @@ theorem transverse_core_outward (gN : SmoothRiemannianMetric I N)
     rintro _ ⟨z, hz, rfl⟩
     rw [hli z hz.2]
     exact hz
-  -- smoothness of `v ∘ j⁻¹` on `U'`
   have hsm : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (fun y => v (j.symm y)) U' := by
     intro y hy
     have hyt := hU'tgt hy
@@ -206,7 +182,6 @@ theorem transverse_core_outward (gN : SmoothRiemannianMetric I N)
     have h2 : ContMDiffAt I 𝓘(ℝ, ℝ) ∞ v (j.symm y) :=
       hv.contMDiffAt (hU.mem_nhds (hsymmU y hy).1)
     exact (h2.comp y h1).contMDiffWithinAt
-  -- the set identity
   have hset : ((j : N → M) '' DN) ∩ U' = {y | v (j.symm y) ≤ 0} ∩ U' := by
     ext y
     constructor
@@ -227,7 +202,6 @@ theorem transverse_core_outward (gN : SmoothRiemannianMetric I N)
         exact hmem.1
       exact ⟨⟨j.symm y, hzD, j.right_inv (hU'tgt hyU)⟩, hyU⟩
   refine ⟨U', hU'o, hjx, hsm, hset, ?_⟩
-  -- the derivative computation
   have hjxt : j x ∈ j.target := j.map_source' hxs
   have hjd : MDifferentiableAt I I (j : N → M) x :=
     ((j.contMDiffOn_toFun x hxs).contMDiffAt (j.open_source.mem_nhds hxs)).mdifferentiableAt
@@ -252,7 +226,6 @@ theorem transverse_core_outward (gN : SmoothRiemannianMetric I N)
   have hchain : mfderiv I I (j : N → M) x w = G := by
     have h0 := hchain0
     rwa [hjsx] at h0
-  -- the two covectors
   let β : TangentSpace I x →L[ℝ] ℝ := mvfderiv (I := I) v x
   let ξ : TangentSpace I x →L[ℝ] ℝ := mvfderiv (I := I) (fun z => η (j z)) x
   let Hf : TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ :=
@@ -277,7 +250,6 @@ theorem transverse_core_outward (gN : SmoothRiemannianMetric I N)
   have hpos := SmoothRiemannianMetric.conormal_apply_pos gN x Hf
     (fun a c => by rw [hHf, hHf, g.symm]) hδ hδ1 (fun c => by rw [hHf]; exact hlowδ c)
     (fun c => by rw [hHf]; exact hupδ c) β ξ hb hw hmpos hmv (fun c => herror c) hbudget
-  -- `β w` is the derivative of `v ∘ j⁻¹` along `∇η`
   have hfinal : mvfderiv (I := I) (fun y => v (j.symm y)) (j x) G = β w := by
     change NormedSpace.fromTangentSpace (v (j.symm (j x)))
         (mfderiv I 𝓘(ℝ, ℝ) (v ∘ (j.symm : M → N)) (j x) G) =
@@ -300,8 +272,6 @@ namespace DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Operator
 
-/-- LC42, constants: the eventual metric bound with `δ = 1/10` gives the LC39 bounds with
-`λ = 1/16`, and the boundary budget `σ = m/4` is admissible for `δ = 1/10`. -/
 theorem eventual_transfer_constants {G Hq m : ℝ} (hG : 0 ≤ G) (hm : 0 < m)
     (hlow : (1 - 1 / 10) * G ≤ Hq) (hup : Hq ≤ (1 + 1 / 10) * G) :
     (1 - 1 / 16) ^ 2 * G ≤ Hq ∧ Hq ≤ (1 + 1 / 16) ^ 2 * G ∧
@@ -322,12 +292,6 @@ variable [∀ i, RiemannianBundle (fun x : M i => TangentSpace I x)]
   [∀ i, IsRiemannianManifold I (M i)]
   [∀ i, IsContinuousRiemannianBundle E (fun x : M i => TangentSpace I x)]
 
-/-- LC42: one fixed model core transfers on one common tail. If the pullback metrics converge
-uniformly to the model metric on `B̄(n, 10)` (relative error `ε_i → 0`) and the boundary
-differential error is eventually at most `m/4`, then eventually `j_i(D_N)` satisfies every
-hypothesis of LC36: enclosure between `{η_i ≤ 1/8}` and `{η_i < 3}`, frontier image in the
-smooth region, and the local defining function `v ∘ j_i⁻¹` with positive derivative along
-`∇η_i`. -/
 theorem eventually_transverse_core (gN : SmoothRiemannianMetric I N)
     (g : ∀ i, SmoothRiemannianMetric I (M i)) (hEnorm : ∀ i, IsMetricNorm (I := I) (g i))
     (j : ∀ i, PartialDiffeomorph I I N (M i) ∞) (n : N)

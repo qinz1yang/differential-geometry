@@ -2,14 +2,15 @@ import Mathlib.Analysis.Calculus.ContDiff.Operations
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.RicciNorm
 import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Defs
 import DifferentialGeometry.Geometry.Coordinates.Connection.Christoffel
-open DifferentialGeometry.PDE.RicciFlow
+
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle
 open DifferentialGeometry.Tensor.Coordinates
@@ -149,7 +150,6 @@ def InverseMetricComponentsInFrameOn [DecidableEq Idx]
       (∑ k : Idx,
         metricCompInFrame (I := I) S frame t x i k * gInv t x k j) =
         (if i = j then 1 else 0)
-
 
 def InvMetricLocal [DecidableEq Idx]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
@@ -299,4 +299,4 @@ theorem MetricFrameSpacetimeRegularityInFrameOnLocal.congrInv
 
 end Components
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

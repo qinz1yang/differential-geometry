@@ -3,36 +3,20 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.InteriorScaleM
 
 set_option autoImplicit false
 
-/-!
-# CH12-O17 (G1): the thin side of the A09 assembly on the real cut
-
-* `hasThinVolumeGeometry_of_piece_O17`: the S27 reduction (T2 interior scale + ambient
-  `w`-collapse ⇒ `hasThinVolumeGeometry`) for ONE piece of an arbitrary torus decomposition with an
-  induced metric, without a finished `LateCutFamily` (the T2 core argument is pointwise:
-  `collarNegativePlane_S16` + `curvatureRadius_le_sub_one_of_negative_planes_T2`).
-* `exists_late_cut_family_thin_O17`: `exists_late_cut_family_assembly_S31` with `thin / hfin / halt`
-  supplied from two eventual leaves on the non-core blocks of the real cut: a nearly cuspidal
-  boundary of every accuracy `w` (`hNCB`) and ambient `w`-collapse at interior points (`hAmbS`).
--/
-
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Topology
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Curvature
-open GC.Endpoint GC.GraphManifold DifferentialGeometry.Geometry.Hyperbolic Set
-open GC.Topology GC.LongTime
+open DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Geometry.Hyperbolic Set
+open DifferentialGeometry.Topology DifferentialGeometry.RicciFlow.LongTime
 open DifferentialGeometry.Geometry.Riemannian
 open scoped Manifold ContDiff ENNReal
 
 universe u
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-/-- **Thin geometry of one piece (generic S27).**  For a piece of a torus decomposition with an
-induced metric `h`: finite curvature scales, a nearly cuspidal boundary of accuracy `1/10000`
-(for T2) and of accuracy `w` when the boundary is nonempty, and ambient `w`-collapse at the images
-of points at boundary distance `> 10`, give `hasThinVolumeGeometry`. -/
 theorem hasThinVolumeGeometry_of_piece_O17 {M : ConnectedClosedOrientedManifold.{u} 3}
     (g : SmoothRiemannianMetric (𝓡 3) M.Carrier) (D : TorusDecomposition M)
     (i : Fin D.components.count)
@@ -46,7 +30,6 @@ theorem hasThinVolumeGeometry_of_piece_O17 {M : ConnectedClosedOrientedManifold.
     (hAmb : ∀ p, ENNReal.ofReal 10 < distanceToBoundary (D.component i) h p →
       volumeCollapsedAtCurvatureScale g w (cutPieceMap D i p)) :
     hasThinVolumeGeometry (D.component i) h K w := by
-  -- T2 core: below the boundary distance
   have hlt : ∀ p, ENNReal.ofReal 10 < distanceToBoundary (D.component i) h p →
       curvatureRadius h p < distanceToBoundary (D.component i) h p := by
     intro p hD
@@ -61,7 +44,6 @@ theorem hasThinVolumeGeometry_of_piece_O17 {M : ConnectedClosedOrientedManifold.
         exact ⟨q, hq1, hq2⟩)
       exact hle.trans_lt (ENNReal.sub_lt_self ht (by
         intro h0; rw [h0] at hD; simp at hD) (by simp))
-  -- volume collapse at interior points
   have hv : ∀ p, ENNReal.ofReal 10 < distanceToBoundary (D.component i) h p →
       volumeCollapsedAtCurvatureScale h w p := by
     intro p hD r hr0 hcr
@@ -80,13 +62,8 @@ theorem hasThinVolumeGeometry_of_piece_O17 {M : ConnectedClosedOrientedManifold.
 
 variable {P : OrientedThreeStage.{u}} {g : P.Metric}
 
-/-- **A09 on the real cut, thin side discharged (O17 G1).**  The binders of
-`exists_late_cut_family_assembly_S31` without `thin / hfin / halt`; instead two eventual leaves on
-the non-core blocks of the real cut: `hNCB` (nearly cuspidal boundary of every accuracy `w`) and
-`hAmbS` (ambient `w`-collapse of the slice component at images of points at boundary distance
-`> 10`).  The thin predicate is `¬ (closed ∧ sec ≥ 0) ∧ finite curvature scales`. -/
 theorem exists_late_cut_family_thin_O17
-    (F : GC.Interface.RawSurgery P g) (K : ℕ) (hK : lateDerivativeOrder ≤ K) (δ : ℝ → ℝ)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ) (hK : lateDerivativeOrder ≤ K) (δ : ℝ → ℝ)
     (hadm : hasAnalyticAdmissibility F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
     (slices : ℕ → RegularSlice F.observation)
@@ -103,9 +80,6 @@ theorem exists_late_cut_family_thin_O17
       Set.range (trunc_S24 B base level two_le j i).inclusion ⊆
         riemannianBallOf (B.model i).metric (B.model i).basepoint
           (B.accuracy (slices j).time)⁻¹)
-    -- proved as `collarNegativePlane_S16` / `exists_negative_plane_of_nearlyCuspidal_S27`; inline only
-    -- because BoundaryWiringG2_S16 cannot be imported together with S29 (duplicate
-    -- `CuspEmbedding.isOpen_image`)
     (hG2 : CollarNegativePlane.{u} K)
     (hNP : ∀ (W : CompactCarrier.{u}) (h : SmoothRiemannianMetric W.model W.Carrier),
       NearlyCuspidalBoundary W h (K + 4) (1 / 10000) → ∃ q, ¬ SectionalBoundedBelowAt h q (-(1 / 81 : ℝ)))
@@ -191,4 +165,4 @@ theorem exists_late_cut_family_thin_O17
       (isInducedCutMetric_cutMetric_S25 _ _ i) K w hG2 hfin (h₁ j hj hN1 C i hnc)
       (h₂ j hj hN2 C i hnc) (h₃ j hj hN3 C i hnc)⟩
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

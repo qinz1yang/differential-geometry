@@ -8,7 +8,7 @@ noncomputable section
 open Set
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -120,4 +120,4 @@ theorem GeometricCutoffRecord.exists_poincareStandardDiscarded_threshold_of_isEm
   intro x hx
   exact interior_subset (R.protected_interior x (hx.trans hscale))
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

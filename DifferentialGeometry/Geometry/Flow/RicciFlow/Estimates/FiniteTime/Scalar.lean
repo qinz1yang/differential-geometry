@@ -1,12 +1,13 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.ScalarLowerBound
-open DifferentialGeometry.PDE.RicciFlow
+
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle Set
 open scoped Manifold ContDiff
@@ -304,4 +305,4 @@ theorem finiteTime3D
       hinit_min hinit_pos hscalar_cont hreg hevol hlap hricci hF_lip
   exact ⟨hc0, by simpa [scalarBlowupTime] using hbound⟩
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

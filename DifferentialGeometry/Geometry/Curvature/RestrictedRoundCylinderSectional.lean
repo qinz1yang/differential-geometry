@@ -98,7 +98,6 @@ private theorem metricRm04_horizontal_pos_of_small_metric_derivatives
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {n : ℕ} [Fact (Module.finrank ℝ E = n + 1)]
 
-
 private theorem riemannOp_roundCylinder_horizontal
     (x : Metric.sphere (0 : E) 1 × ℝ)
     (u v : TangentSpace (𝓡 n) x.1)
@@ -229,7 +228,6 @@ private theorem metricRm04_lower_bound_of_curvature_pair
     _ = κ * (A * B) - (360 + κ) * ε * (A * B) := by ring
     _ ≤ metricRm04StandardAt g x u v v u := by linarith only [hlo]
 
-
 private theorem riemannOp_scaled_roundCylinder_horizontal_orthogonal
     (a : ℝ) (ha : 0 < a) (x : Metric.sphere (0 : E) 1 × ℝ)
     (u v : TangentSpace (𝓡 n) x.1)
@@ -315,7 +313,6 @@ theorem metricRm04_restricted_scaled_roundCylinder_horizontal_lower_bound_of_sma
   exact metricRm04_lower_bound_of_curvature_pair g
     ((cylinderMetric (DifferentialGeometry.scaleMetric a ha (Geometry.roundMetric (E := E) (n := n)))).restrictOpen U) x hε hk hsmall (v₀, 0) (w₀, 0)
     (riemannOp_restricted_scaled_roundCylinder_horizontal_orthogonal a ha U x v₀ w₀ hab)
-
 
 theorem metricRm04_restricted_roundCylinder_horizontal_lower_bound_of_small_metric_derivatives
     (U : TopologicalSpace.Opens (Metric.sphere (0 : E) 1 × ℝ))

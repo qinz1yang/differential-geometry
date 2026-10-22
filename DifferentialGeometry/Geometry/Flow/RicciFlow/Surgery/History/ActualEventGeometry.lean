@@ -1,8 +1,9 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.MarkedDiscardedGeometry
-namespace GC.Surgery
+
+namespace DifferentialGeometry.RicciFlow.Surgery
 open DifferentialGeometry DifferentialGeometry.Topology
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open GC.Geometry
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry
 set_option autoImplicit false
 noncomputable section
 universe u
@@ -25,9 +26,9 @@ def HasMarkedDiscardedReconstruction
 
 def ActualMetricEventGeometry
     {P Q : OrientedThreeStage.{u}} {a s : ℝ}
-    (E : MetricCutCapEvent P Q a s) : Prop :=
+    (E : Topology.MetricCutCapEvent P Q a s) : Prop :=
   ∃ hc : SmoothCutCapCompletion E.transition,
-    let X := DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.SphericalCutCapTransition.ofSmoothCutCapTransition E.transition hc
+    let X := DifferentialGeometry.RicciFlow.Surgery.Topology.SphericalCutCapTransition.ofSmoothCutCapTransition E.transition hc
     HasMarkedDiscardedReconstruction X ∧
     (X.presentation : E.capped.Carrier → Q.Carrier ⊕ E.discarded.Carrier) = E.transition.presentation ∧
     (∀ x : E.transition.trace.tubes.core,
@@ -38,16 +39,16 @@ def ActualMetricEventGeometry
 
 theorem actual_metric_event_geometry
     {P Q : OrientedThreeStage.{u}} {a s : ℝ}
-    (E : MetricCutCapEvent P Q a s)
+    (E : Topology.MetricCutCapEvent P Q a s)
     (hbfr : E.transition.boundaryFrameReversing)
     (hctrl : E.poincareStandardDiscarded) : ActualMetricEventGeometry E := by
   let hc := E.transition.toSmoothCutCapCompletion hbfr
-  let X := DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.SphericalCutCapTransition.ofSmoothCutCapTransition E.transition hc
+  let X := DifferentialGeometry.RicciFlow.Surgery.Topology.SphericalCutCapTransition.ofSmoothCutCapTransition E.transition hc
   have hx : X.poincareControlled :=
-    DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.SphericalCutCapTransition.ofSmoothCutCapTransition_poincareControlled E.transition hc hctrl
+    DifferentialGeometry.RicciFlow.Surgery.Topology.SphericalCutCapTransition.ofSmoothCutCapTransition_poincareControlled E.transition hc hctrl
   refine ⟨hc,marked_reconstruction_with_discarded_geometry X hx,rfl,?_,?_⟩
   · exact hc.coreInclusion_eq
   · exact metric_event_discarded_geometry E hctrl
 
 end
-end GC.Surgery
+end DifferentialGeometry.RicciFlow.Surgery

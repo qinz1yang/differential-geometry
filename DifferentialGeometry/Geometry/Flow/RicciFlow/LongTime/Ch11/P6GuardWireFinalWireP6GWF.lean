@@ -2,48 +2,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6GuardWireFin
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6GuardWireFinalScalP6GWF
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6GuardWireFinalP6GW
 
-/-!
-# GUARDWIRE-FINAL G4：三核喂 `hseedG` ⇒ hdistW final 全链消去 hseedTop / hseedG（`_P6GWF`）
-
-1. `RetainedCoreHistory.windowSeed_pointAnchor_final_P6GWF`：WSBASE
-   `ObservedHistory.windowSeed_pointAnchor_C11WB` 的 final-slab 孪生（证明体逐字；closure 步 = G2
-   `seed_closure_firstExit_stopped_final_P6GWF`，`hscal` = G3
-   `windowScal_of_pickedTop_local_final_P6GWF`）。
-2. `hseedG_final_top_P6GWF` / `hseedG_final_seq_P6GWF`：GUARDWIRE G1
-   `pickedBallWindowSeedGuarded_top_P6GW` / `hseedTopGuarded_seq_P6GW` 的 final 孪生，结论**直接**是
-   GW G2b `hseedG` 槽的形（stageMetric /
-   `activeStage σ` 形；final 支 `activeStage σ = last`，经 `stageMetric_last_restrict_P6HF` 落到 restrict
-   final slab flow）。常数同 event：`θ := 1/(2·Ct·Cg)`、`C := max (max 1 (6Cg)) (2Cg/ρ_lp(C2)²)`、
-   `Lc := max (2·Rad) (2 + 16√K₀·θ)`。
-3. `hdistW_finalSlab_pointAnchor_P6GWF`（主定理）：GW G2b `hdistW_finalSlab_guarded_P6GW` 的陈述去掉 `hseedG`、
-   加 `0 ≤ C2g`；结论 = final hdistW 槽逐字。
-
-## binder 表（R-C11-19 D-19-3 口径：point-anchor 完整前提逐项，相对 GW G2b final 全链原表）
-（每项：point-anchor 前提 — final 链来源 — 状态）
-* `hxG`（ExitGuard `d_σ(O, x) ≤ dσ + (Lc/2)/√R_n`）— 三角不等式 + `x ∈ B_σ(y, Rad/√R_n)`、`2Rad ≤ Lc`
-  — 内部证出（无 binder）。
-* `hxv`（anchor `R(σ, x) ≤ Λq`）— `q := M/Cg`、`M := max(R(σ, x), Cg·R_n)`，恒真 — 内部证出。
-* 窗口包含 `σ − θ/q ≤ s ≤ σ`、`time last < s` — guard `2·Ct·M·(σ − s) ≤ 1` + `θ = 1/(2·Ct·Cg)`；
-  槽自带 `s < σ`、`time last < s` — 内部证出。
-* hgood（`HgoodCg_C11SH`，区域 `L/√R`、阈值 `Cg·R`）— 原表 `hgood` — 原表已有。
-* seed：`hsmall` / `hclock` / `seedTrace` / `haT hsT has` — 原表 K0 + 选择数据 — 原表已有。
-* pinching `hpin`（`a₁`、`0 ≤ a₁`）— 原表 HI `hpin` / `ha₁` — 原表已有。
-* 曲率—半径预算 `hRr`（`2500·K₀ ≤ R·r²`）— 原表 `hRr : R·r² → ∞`（eventually）— 原表已有。
-* 晚时刻 `hlate`（`1 ≤ R·(σ − θ/R)`）— 原表 `hRt`（`R(t, yG)·t → ∞`，经 `hRn`）— 原表已有。
-* 窗口深度 `hav`（`aSeed ≤ σ − θ/R`）— 原表 `hwin θ` — 原表已有。
-* `Lc / L` 裕量 `hL`、`hρL`、`θ ≤ L²` — 原表 `hL : L → ∞`（eventually）— 原表已有。
-* 时间导数预算 `Ctg·Cg·θ ≤ 1/2`、`1 ≤ 2·Ct·Cg·θ` — `Ct := Ctime + Ctg + 1`（`0 < Ct`、`Ctg ≤ Ct` 自动）
-  — 内部证出。
-* `0 < Cg` — 原表 — 原表已有。
-* `0 ≤ C2g`（witness 梯度常数符号，`localPropagationRadius_pos` 需要）— 无 — **新增**（平凡常数条件）。
-* `hseedG`（GW G2b）— 本文件 `hseedG_final_seq_P6GWF` — **消去**。
-
-净变化（final 支）：`hseedG` → `0 ≤ C2g`（与 event 支 GW G2 的 hseedTop → `0 ≤ C2g` 同形）。剩余 binder 表 = GW G2b
-原表去 `hseedG`：`hdepthAF`（⇐ J10GEN2A final）、`hslabSel`（J10 残余，owner SLTLOCAL）、final `hkappa`、hgood、
-FINCOND 层 supplies（`records / hcan / hqcan / hpar / hscale / hθcap / hpinch / hnot / hT₀ / hRt`）、
-K0 / HI、`hR / hRlim`、`C2g ≤ Cgrad`、`0 ≤ C2g`。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -52,26 +10,22 @@ open Set Function Filter
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
 section PointAnchorFinal
 
-/-- **point-anchor 窗口 seed closure（final slab，`_P6GWF`，PROVED，无 binder）**：WSBASE
-`windowSeed_pointAnchor_C11WB` 的 final 孪生。窗口尺度 `q` 泛型；anchor 只在 `x` 一点（`R(v, x) ≤ Λq`），
-ExitGuard 只在 `x`（`d_v(O, x) ≤ dσ + (Lc/2)/√R`）；结论：`v′ ∈ [v − β/q, v]`（`time last < v′`）⇒
-`d_{v′}(O, x) ≤ dσ + L/√R`（restrict final slab flow）。证明体逐字（closure = G2，`hscal` = G3）。 -/
 theorem RetainedCoreHistory.windowSeed_pointAnchor_final_P6GWF {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
     {Cg : ℝ} (hC2 : 0 ≤ C2') (K : RetainedCoreHistory.{u})
     (h : K.time (Fin.last K.eventCount) < K.horizon) {Tn aSeed σ : Icc (0 : ℝ) K.toHistory.horizon}
     (haT : aSeed ≤ Tn) (hsT : σ ≤ Tn) (has : aSeed ≤ σ) {pT : (K.toHistory.stageAt Tn).Carrier}
-    {r : ℝ} (hsmall : GC.LongTime.hasSmallParabolicCurvature K.toHistory Tn pT r)
+    {r : ℝ} (hsmall : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature K.toHistory Tn pT r)
     (hclock : (aSeed : ℝ) = (Tn : ℝ) - r ^ 2)
     (seedTrace : BackwardPointTrace K.toHistory (K.toHistory.activeStage aSeed)
       (K.toHistory.activeStage Tn) (K.toHistory.activeStage_mono haT) pT)
@@ -169,12 +123,6 @@ end PointAnchorFinal
 
 section SeedGFinal
 
-/-- **`hseedG` 在 `n` 处（final top 点，`_P6GWF`，PROVED，无 binder）**：GUARDWIRE G1
-`pickedBallWindowSeedGuarded_top_P6GW` 的 final 孪生，结论直接是 GW G2b `hseedG` 槽在 `n` 处的体
-（stageMetric / `activeStage σ` 形）。point-anchor（final）在 top 点逐点实例化：anchor 时刻 `v := σ_n`、
-`M := max(R(σ, x), Cg·R_n)`、`q := M/Cg`、`Λ := Cg`、深度 `θ`（`1 ≤ 2·Ct·Cg·θ`、`Ctg·Cg·θ ≤ 1/2`）；guard ⇒
-`σ − s ≤ θ/q`；ExitGuard ⇐ 三角不等式 + `x ∈ B_σ(y, Rad/√R_n)`、`2Rad ≤ Lc`。不需要 `hanchor0` / hpick /
-`hdistW` 槽。 -/
 theorem hseedG_final_top_P6GWF {Cg β Rad : ℝ} {Ct : ℝ≥0}
     (K : ℕ → RetainedCoreHistory.{u})
     {Tn aSeed σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon}
@@ -188,7 +136,7 @@ theorem hseedG_final_top_P6GWF {Cg β Rad : ℝ} {Ct : ℝ≥0}
       seedTrace y R L eps C1 C2 Ctg)
     (hC2 : 0 ≤ C2) (n : ℕ) (hR : 0 < R n)
     (hv1 : (K n).time (Fin.last (K n).eventCount) < σ n) (hv2 : (σ n : ℝ) < (K n).horizon)
-    {r : ℝ} (hsmall : GC.LongTime.hasSmallParabolicCurvature (K n).toHistory (Tn n) (pT n) r)
+    {r : ℝ} (hsmall : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (K n).toHistory (Tn n) (pT n) r)
     (hclock : (aSeed n : ℝ) = (Tn n : ℝ) - r ^ 2)
     {a₀ : ℝ} (ha₀ : 0 ≤ a₀)
     (hpin : ∀ (τ' : Icc (0 : ℝ) (K n).toHistory.horizon)
@@ -313,10 +261,6 @@ theorem hseedG_final_top_P6GWF {Cg β Rad : ℝ} {Ct : ℝ≥0}
       hwin hs2.le hts'
   exact key ((K n).toHistory.activeStage (σ n)) hact _ _ x (y n) HEq.rfl hx hts hRx hg
 
-/-- **`hseedG`（final，序列版，`_P6GWF`，PROVED，无 binder）**：GUARDWIRE G1 `hseedTopGuarded_seq_P6GW` 的
-final 孪生；结论 = GW G2b `hseedG` 槽（guard 常数 `Ct ≥ Ctg`、`Ct > 0`）。常数与 event 同：`θ := 1/(2·Ct·Cg)`、
-`C := max (max 1 (6Cg)) (2Cg/ρ_lp(C2)²)`、`Lc := max (2·Rad) (…)`；eventually 条件由 `hwin θ`、`L → ∞`、
-`R·r² → ∞`、`R·t → ∞` 给出。前提全部在 GW G2b final 全链原表里，新增只有 `0 ≤ C2`。 -/
 theorem hseedG_final_seq_P6GWF {Cg β : ℝ} {Ct : ℝ≥0}
     (K : ℕ → RetainedCoreHistory.{u})
     {Tn aSeed σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon}
@@ -334,7 +278,7 @@ theorem hseedG_final_seq_P6GWF {Cg β : ℝ} {Ct : ℝ≥0}
     (hRpos : ∀ n, 0 < R n) (hRt : Tendsto (fun n => R n * t n) atTop atTop)
     (hwin : ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, (aSeed n : ℝ) ≤ σ n - T / R n)
     (hL : Tendsto L atTop atTop) {r : ℕ → ℝ}
-    (hsmall : ∀ n, GC.LongTime.hasSmallParabolicCurvature (K n).toHistory (Tn n) (pT n) (r n))
+    (hsmall : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (K n).toHistory (Tn n) (pT n) (r n))
     (hclock : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - r n ^ 2)
     (hRr : Tendsto (fun n => R n * r n ^ 2) atTop atTop) {a₀ : ℝ} (ha₀ : 0 ≤ a₀)
     (hpin : ∀ n (τ' : Icc (0 : ℝ) (K n).toHistory.horizon)
@@ -406,12 +350,6 @@ end SeedGFinal
 
 section FinalChainPointAnchor
 
-/-- **G4 `hdistW_finalSlab_pointAnchor_P6GWF`（`_P6GWF`，PROVISIONAL：binder = GW G2b 原表去
-`hseedG`、加 `0 ≤ C2g`；即 `hdepthAF`（⇐ J10GEN2A final）+ `hslabSel`（J10 残余，owner SLTLOCAL）+
-final `hkappa` + hgood + FINCOND 层 supplies + K0 / HI + `hR / hRlim` + `C2g ≤ Cgrad` + `0 ≤ C2g`；
-**无 hseedTop、无 hseedG**、无 `hqR`）**：GUARDWIRE G2b `hdistW_finalSlab_guarded_P6GW` 的 `hseedG` 由
-`hseedG_final_seq_P6GWF`（point-anchor 三核 final 孪生，guard 常数 `Ctime + Ctg + 1`）付。
-结论 = final hdistW 槽逐字。 -/
 theorem hdistW_finalSlab_pointAnchor_P6GWF :
       ∀ {Ctime : ℝ≥0} {phi : ℝ → ℝ},
       (hphi : Perelman.AdmissiblePinchingFunction phi) →
@@ -496,7 +434,7 @@ theorem hdistW_finalSlab_pointAnchor_P6GWF :
       ∀ {Cgrad : ℝ≥0}, C2g ≤ (Cgrad : ℝ) →
       0 ≤ C2g →
       Tendsto L atTop atTop →
-      (∀ n, GC.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) (r n)) →
+      (∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) (r n)) →
       (∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - r n ^ 2) →
       Tendsto (fun n => R n * r n ^ 2) atTop atTop →
       (∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, (aSeed n : ℝ) ≤ σ n - T / R n) →
@@ -537,103 +475,4 @@ theorem hdistW_finalSlab_pointAnchor_P6GWF :
 
 end FinalChainPointAnchor
 
-/-- consumer（event 实例，`_P6GWF`）：event 支 point-anchor（WSBASE `windowSeed_pointAnchor_C11WB`，经 GW
-`hseedTopGuarded_seq_P6GW`）在 GW G2 event 链实际用的 guard 常数 `Ctime + Ctg + 1` 处给 hseedTop 的
-guarded 替代物；前提表 = point-anchor 完整前提（hgood、seed、pinching、窗口、预算、`Lc/L` 裕量）+ `0 ≤ C2`。 -/
-example {Cg β : ℝ} {Ctime : ℝ≥0}
-    (K : ℕ → RetainedCoreHistory.{u})
-    {Tn aSeed σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon}
-    {haT : ∀ n, aSeed n ≤ Tn n} {hsT : ∀ n, σ n ≤ Tn n} {has : ∀ n, aSeed n ≤ σ n}
-    {pT : ∀ n, ((K n).toHistory.stageAt (Tn n)).Carrier}
-    {seedTrace : ∀ n, BackwardPointTrace (K n).toHistory ((K n).toHistory.activeStage (aSeed n))
-      ((K n).toHistory.activeStage (Tn n)) ((K n).toHistory.activeStage_mono (haT n)) (pT n)}
-    {y : ∀ n, ((K n).toHistory.stageAt (σ n)).Carrier} {R L : ℕ → ℝ} {eps C1 C2 : ℝ}
-    {Ctg : ℝ≥0}
-    (hgood : ObservedHistory.HgoodCg_C11SH Cg (fun n => (K n).toHistory) Tn aSeed σ haT hsT has pT
-      seedTrace y R L eps C1 C2 Ctg)
-    (hC2 : 0 ≤ C2)
-    {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ}
-    (hjt : ∀ n, (K n).time (j n).castSucc < t n) (htj : ∀ n, t n < (K n).time (j n).succ)
-    {yG : ∀ n, ((K n).stage (j n).castSucc).Carrier}
-    (hσ : ∀ n, (σ n : ℝ) = t n) (hyG : ∀ n, HEq (y n) (yG n))
-    (hRn : ∀ n, R n = ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n))
-    (hRpos : ∀ n, 0 < R n) (hRt : Tendsto (fun n => R n * t n) atTop atTop)
-    (hwin : ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, (aSeed n : ℝ) ≤ σ n - T / R n)
-    (hL : Tendsto L atTop atTop) {r : ℕ → ℝ}
-    (hsmall : ∀ n, GC.LongTime.hasSmallParabolicCurvature (K n).toHistory (Tn n) (pT n) (r n))
-    (hclock : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - r n ^ 2)
-    (hRr : Tendsto (fun n => R n * r n ^ 2) atTop atTop) {a₀ : ℝ} (ha₀ : 0 ≤ a₀)
-    (hpin : ∀ n (τ' : Icc (0 : ℝ) (K n).toHistory.horizon)
-      (x : ((K n).toHistory.stageAt τ').Carrier),
-      InFixedHamiltonIveyRegion ((K n).toHistory.stageMetric ((K n).toHistory.activeStage τ') τ')
-        (a₀ + τ') x)
-    (hCg : 0 < Cg) :
-    ∀ Rad : ℝ, ∀ᶠ n in atTop,
-      ∀ (h1 : (K n).toHistory.activeStage (aSeed n) ≤ (j n).castSucc)
-        (h2 : (j n).castSucc ≤ (K n).toHistory.activeStage (Tn n)),
-      PickedBallWindowSeedGuarded_P6GW β Rad (Cg * R n) (Ctime + Ctg + 1) (K n) (j n) (t n) (yG n)
-        ((seedTrace n).point (j n).castSucc h1 h2)
-        (riemannianEDistOf ((K n).toHistory.stageMetric ((K n).toHistory.activeStage (σ n)) (σ n))
-            ((seedTrace n).point ((K n).toHistory.activeStage (σ n))
-              ((K n).toHistory.activeStage_mono (has n))
-              ((K n).toHistory.activeStage_mono (hsT n))) (y n) +
-          ENNReal.ofReal (L n / Real.sqrt (R n))) :=
-  hseedTopGuarded_seq_P6GW K hgood hC2 hjt htj hσ hyG hRn hRpos hRt hwin hL hsmall hclock hRr
-    ha₀ hpin hCg (by positivity) (by push_cast; linarith [Ctime.coe_nonneg])
-
-/-- consumer（final 实例，`_P6GWF`）：final 支 point-anchor（本文件 `windowSeed_pointAnchor_final_P6GWF`，经
-`hseedG_final_seq_P6GWF`）在 GW G2b final 链的 guard 常数 `Ctime + Ctg + 1` 处给出 `hseedG` 槽逐字；前提表与
-event 实例逐项同形（`j` → `Fin.last`，`hjt / htj` → `htl / htK`；无 `hyG / hRn`）。 -/
-example {Cg β : ℝ} {Ctime : ℝ≥0}
-    (K : ℕ → RetainedCoreHistory.{u})
-    {Tn aSeed σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon}
-    {haT : ∀ n, aSeed n ≤ Tn n} {hsT : ∀ n, σ n ≤ Tn n} {has : ∀ n, aSeed n ≤ σ n}
-    {pT : ∀ n, ((K n).toHistory.stageAt (Tn n)).Carrier}
-    {seedTrace : ∀ n, BackwardPointTrace (K n).toHistory ((K n).toHistory.activeStage (aSeed n))
-      ((K n).toHistory.activeStage (Tn n)) ((K n).toHistory.activeStage_mono (haT n)) (pT n)}
-    {y : ∀ n, ((K n).toHistory.stageAt (σ n)).Carrier} {R L : ℕ → ℝ} {eps C1 C2 : ℝ}
-    {Ctg : ℝ≥0}
-    (hgood : ObservedHistory.HgoodCg_C11SH Cg (fun n => (K n).toHistory) Tn aSeed σ haT hsT has pT
-      seedTrace y R L eps C1 C2 Ctg)
-    (hC2 : 0 ≤ C2) {t : ℕ → ℝ}
-    (htl : ∀ n, (K n).time (Fin.last (K n).eventCount) < t n) (htK : ∀ n, t n < (K n).horizon)
-    (hσ : ∀ n, (σ n : ℝ) = t n)
-    (hRpos : ∀ n, 0 < R n) (hRt : Tendsto (fun n => R n * t n) atTop atTop)
-    (hwin : ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, (aSeed n : ℝ) ≤ σ n - T / R n)
-    (hL : Tendsto L atTop atTop) {r : ℕ → ℝ}
-    (hsmall : ∀ n, GC.LongTime.hasSmallParabolicCurvature (K n).toHistory (Tn n) (pT n) (r n))
-    (hclock : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - r n ^ 2)
-    (hRr : Tendsto (fun n => R n * r n ^ 2) atTop atTop) {a₀ : ℝ} (ha₀ : 0 ≤ a₀)
-    (hpin : ∀ n (τ' : Icc (0 : ℝ) (K n).toHistory.horizon)
-      (x : ((K n).toHistory.stageAt τ').Carrier),
-      InFixedHamiltonIveyRegion ((K n).toHistory.stageMetric ((K n).toHistory.activeStage τ') τ')
-        (a₀ + τ') x)
-    (hCg : 0 < Cg) :
-    ∀ Rad : ℝ, ∀ᶠ n in atTop,
-      ∀ x ∈ riemannianBallOf
-          ((K n).toHistory.stageMetric ((K n).toHistory.activeStage (σ n)) (σ n)) (y n)
-          (Rad / Real.sqrt (R n)),
-      ∀ s : ℝ, (σ n : ℝ) - β / R n ≤ s → s < σ n →
-        (K n).toHistory.time ((K n).toHistory.activeStage (σ n)) < s →
-        Cg * R n < metricScalarAt
-          ((K n).toHistory.stageMetric ((K n).toHistory.activeStage (σ n)) s) x →
-        GuardKX_C11KX
-          (metricScalarAt ((K n).toHistory.stageMetric ((K n).toHistory.activeStage (σ n)) (σ n)))
-          (Cg * R n) ((Ctime + Ctg + 1 : ℝ≥0) : ℝ) (σ n) s x →
-        riemannianEDistOf ((K n).toHistory.stageMetric ((K n).toHistory.activeStage (σ n)) s)
-            ((seedTrace n).point ((K n).toHistory.activeStage (σ n))
-              ((K n).toHistory.activeStage_mono (has n))
-              ((K n).toHistory.activeStage_mono (hsT n))) x ≤
-          riemannianEDistOf
-              ((K n).toHistory.stageMetric ((K n).toHistory.activeStage (σ n)) (σ n))
-              ((seedTrace n).point ((K n).toHistory.activeStage (σ n))
-                ((K n).toHistory.activeStage_mono (has n))
-                ((K n).toHistory.activeStage_mono (hsT n))) (y n) +
-            ENNReal.ofReal (L n / Real.sqrt (R n)) :=
-  hseedG_final_seq_P6GWF K hgood hC2 htl htK hσ hRpos hRt hwin hL hsmall hclock hRr ha₀ hpin hCg
-    (by positivity) (by push_cast; linarith [Ctime.coe_nonneg])
-
-/-- consumer（G4，`_P6GWF`）：final 全链（无 hseedTop / hseedG）。 -/
-example := @hdistW_finalSlab_pointAnchor_P6GWF.{u}
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

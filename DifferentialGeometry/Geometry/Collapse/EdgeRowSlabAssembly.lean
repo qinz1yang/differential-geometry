@@ -1,23 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.EdgeSourceSlabDiskBundle
 import DifferentialGeometry.Geometry.Collapse.EdgeCylinderVectorsApplications
 
-/-!
-# LFR28 row, stage 4 at one index: the source slab from pointwise estimates
-
-Blueprint 207A, LFR28 (A:27223), proof step 4 at ONE index of the sequence: Row-A
-(`edgeSourceSlab_disk_bundle_of_model`, slab half-width `β = 4Δ`, value tolerance `δ = Δ/100`)
-with its vector hypotheses `hrow`, `hpair` produced by B4 (`edgeCylinder_row_of_productChart`,
-`edgeCylinder_vectors_of_productChart`) from POINTWISE estimates on the limit `N`:
-
-* (LFR28.3) at `Θ x`: `|d(f ∘ j)(Z) - G(V, Z)| ≤ 10⁻³|Z|_G` where `V ∘ Θ = dΘ(1, 0)`;
-* (LFR28.4) at `Θ x`, near the level `h = 4`: `|d(H ∘ j)(Z) - dG_N(Z)| ≤ c|Z|_G`, `c ≤ 10⁻³`, with
-  the model identity `dG_N(dΘ(a, Y)) = Δ dh(Y)` and a `κ`-unit direction `Y` with `Δ dh(Y) ≥ 1/2`;
-* the values (LFR28.5) on the whole cylinder, the enclosure (B5) and properness (B5), the compact
-  model window `[-Δ/100, Δ/100] × {h ≤ 4.01}` (LFR24's sublevel).
-
-`edgeRowSlab_disk_bundle_of_estimates`: the conclusion of Row-A.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -38,7 +21,6 @@ attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddC
 
 attribute [local instance] Handle.closedCellChartedSpaceSucc Handle.closedCellIsManifold
 
-/-- **LFR28 row, one index.** Row-A with `hrow`, `hpair` from the pointwise covector estimates. -/
 theorem edgeRowSlab_disk_bundle_of_estimates
     {S : Type} [MetricSpace S] [ChartedSpace E2 S] [IsManifold (𝓡 2) ∞ S]
     [LocallyCompactSpace S] [SecondCountableTopology S]
@@ -117,7 +99,6 @@ theorem edgeRowSlab_disk_bundle_of_estimates
   have hrne : ((r : ℕ) : WithTop ℕ∞) ≠ 0 := by
     exact_mod_cast (show r ≠ 0 by omega)
   have hr1 : (1 : WithTop ℕ∞) ≤ (r : WithTop ℕ∞) := by exact_mod_cast (show 1 ≤ r by omega)
-  -- differentiability of the composites at every cylinder point
   have hfj : ∀ x : edgeModelCylinder z₀ Δ,
       MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (fun y => f (jN y)) (Θ x) := by
     intro x
@@ -140,7 +121,6 @@ theorem edgeRowSlab_disk_bundle_of_estimates
     intro x
     have hx9 : (x : ℝ × S).2 ∈ Wh := hW9 (mem_closedBall.mpr x.2.2.le)
     exact ((hh _ hx9).contMDiffAt (hW.mem_nhds hx9)).mdifferentiableAt (by simp)
-  -- the row vectors
   have hrow : ∀ x : edgeModelCylinder z₀ Δ,
       |(((x : ℝ × S).1, Δ * h (x : ℝ × S).2) : ℝ × ℝ).1| ≤ 4 * Δ + Δ / 100 →
       (((x : ℝ × S).1, Δ * h (x : ℝ × S).2) : ℝ × ℝ).2 ≤ 4 * Δ + Δ / 100 →
@@ -162,7 +142,6 @@ theorem edgeRowSlab_disk_bundle_of_estimates
       nlinarith only [hΔ, hhv, hcon]
     exact edgeCylinder_row_of_productChart hrne Θ jN G κ hpull V x (hΘV x) (hhx x) (hfj x)
       (hHj x) (h3 x x.2 ht' hh')
-  -- the pair vectors
   have hpair : ∀ x : edgeModelCylinder z₀ Δ,
       |(((x : ℝ × S).1, Δ * h (x : ℝ × S).2) : ℝ × ℝ).1| ≤ 4 * Δ + Δ / 100 →
       |(((x : ℝ × S).1, Δ * h (x : ℝ × S).2) : ℝ × ℝ).2 - 4 * Δ| ≤ Δ / 100 →
@@ -217,7 +196,6 @@ theorem edgeRowSlab_disk_bundle_of_estimates
       exact hGN _ hx9 hlo hhi (x : ℝ × S).1 a Y
     exact edgeCylinder_vectors_of_productChart hrne Θ jN G κ hpull V x (hΘV x) (hhx x) (hfj x)
       (hHj x) (h3 x x.2 ht' hhi) hc0 hc (h4' x x.2 ht' hlo hhi) hGNx hY1 hY2
-  -- the compact model window
   set Qc : Set (edgeModelCylinder z₀ Δ) :=
     Subtype.val ⁻¹' (Icc (-(Δ / 100)) (Δ / 100) ×ˢ {s : S | dist s z₀ < 9 ∧ h s ≤ 401 / 100})
     with hQcdef

@@ -11,7 +11,7 @@ noncomputable section
 open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Metric
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.StandardCap
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [Fact (Module.finrank ℝ E = 2 + 1)]
 private abbrev IC := (𝓡 2).prod 𝓘(ℝ)
@@ -80,4 +80,4 @@ theorem metricCovDeriv_conformalFactor_eq_at_height_zero
   have hat := hvals.closure (hcont h') (hcont h) (positive_height_closure U x hx)
   simpa only [hW] using hat
 
-end DifferentialGeometry.PDE.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.StandardCap

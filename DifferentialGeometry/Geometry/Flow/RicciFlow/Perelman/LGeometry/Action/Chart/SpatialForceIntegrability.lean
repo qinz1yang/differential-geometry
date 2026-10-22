@@ -7,7 +7,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Filter MeasureTheory Set
 open scoped ContDiff Manifold Topology
@@ -196,6 +196,6 @@ theorem integrableOn_lChartForce_of_spatial_derivatives
   simpa using
     (lChartPositionDerivative (I := I) S T a p u r).adjoint.le_opNorm (1 : Real)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end

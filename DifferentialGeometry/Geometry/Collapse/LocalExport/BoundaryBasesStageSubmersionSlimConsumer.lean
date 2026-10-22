@@ -1,12 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesStageSubmersionSlim
 
-/-!
-# A4 / G11 (lane S-BASES-PORT), group G1b: consumer of the slim stage submersion
-
-The family form of `BoundaryGaf02ChainE.stage_submersion_slim_final_BBP` that the BASES producer
-quantifies over: every slim chart `j` and every point of its ORIGINAL threshold-`6` plateau.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -14,9 +7,9 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -40,8 +33,6 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
 
-/-- **Consumer of G1b**: on every slim plateau the final stage map `f₂ = π₂E`, read in the chart
-coordinate `κ_j`, is a submersion (the slim clause of BASES `submersion`, final map). -/
 theorem slim_stage_submersion_forall_BBP
     (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj) :
     ∀ (j : S.SlimIdx_BAUGD) (q : W.pieceInterior ⊤),

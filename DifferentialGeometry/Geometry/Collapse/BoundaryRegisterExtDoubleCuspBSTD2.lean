@@ -1,27 +1,13 @@
 import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterExtConsumersBSTD2
 import DifferentialGeometry.Geometry.Collapse.Inhabitants.DoubleCuspStandingSequenceInstApplications
 
-/-!
-# Joint satisfiability of the extended boundary register on the double cusps (lane BSTD2, G1)
-
-The acceptance instance of the extension: with the derivative-control function `A` of the
-double-cusp standing sequence (`exists_doubleCusp_standing_sequence_ratio_INST`, lane BDRY-INST;
-members `T² × [0, 240]`, two boundary components) and the CHI record `χ` of the closed chain
-producer (`exists_chainThresholds_chainE_BSTD2`, GAF01's CHOICE at `cadj`), there is ONE extended
-early choice, the double-cusp sequence at `δ₀ = δStar`, ONE extended register and ONE tail such that
-every tail member carries the extended output AND every numerical premise of the boundary rows
-holds there at once (`BoundaryRegisterPremisesX_BSTD2 E R (n + 1)`: BCF02's eighteen, A2-mk's
-block, the stage graph clauses, the closed CHI block, `θ < 1/100`, `θ ≤ ϑ₀`), and the closed chain
-producer runs at exactly these numbers. No counterfactual hypothesis.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -32,12 +18,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] BoundaryStandingSequence_BSTD1.conn
 
-/-- **Joint satisfiability on the double cusps** (G1 acceptance instance): one `A`, GAF01's
-moduli and CHOICE with `c 2 < cadj`, the closed CHI record `χ`, ONE extended early choice `E`, the
-double-cusp standing sequence (two boundary components per member), ONE extended register `R`
-over `(E, V)` and `n₀` such that every member `n ≥ n₀` carries the extended output, ALL numerical
-premises of the boundary rows at the supply index `n + 1`, and the closed enhanced chain on every
-packet at exactly the register's numbers. -/
 theorem boundarySequenceAssignmentX_doubleCusp_BSTD2 (K : ℕ) (hK : 10 ≤ K) (Kj : ℕ) {cadj : ℝ}
     (hcadj : 0 < cadj) :
     ∃ A : ℝ → ℝ, ∃ hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w,

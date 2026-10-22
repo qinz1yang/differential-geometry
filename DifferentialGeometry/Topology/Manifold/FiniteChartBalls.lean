@@ -5,20 +5,10 @@ import Mathlib.Data.Finset.Lattice.Fold
 import Mathlib.Tactic.Linarith
 import Mathlib.Topology.MetricSpace.Pseudo.Defs
 
-
-
-
-
-
-
-
 open Set
 open scoped Topology
 
 namespace DifferentialGeometry.Topology
-
-
-
 
 theorem exists_finite_chart_ball_cover
     {E M : Type*} [PseudoMetricSpace E] [TopologicalSpace M]
@@ -100,6 +90,5 @@ theorem exists_finite_extChartAt_cover_with_margin
   · refine ⟨1, zero_lt_one, t, K, fun p _ => hK p, fun q => ?_⟩
     obtain ⟨p, hp, _⟩ := ht q
     exact (htn ⟨p, hp⟩).elim
-
 
 end DifferentialGeometry.Topology

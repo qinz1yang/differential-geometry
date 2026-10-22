@@ -1,25 +1,11 @@
 import DifferentialGeometry.Analysis.InnerProductSpace.RetainedCoordinatePPCoframe
 
-/-!
-# Consumers of the (PP) coframe kernel (CGP06's retained-coordinate bound)
-
-Concrete instances of `RetainedCoordinatePPCoframe.lean`:
-
-* `exists_bounded_preimage_fst_BAS`: the first-coordinate surjection `ℝ × ℝ → ℝ` with the
-  Euclidean bilinear form and `N(v) = |v.1| + |v.2|` (the lower bound holds on the orthogonal
-  complement of the kernel `0 × ℝ`): every `y` has a preimage `w` with `N(w) ≤ 2|y|`.
-* `retained_coordinate_tilted_line_BAS`: the tilted line `L = {(t, e t)}` in `ℝ × ℝ` (sup norm), the
-  reference graph `T y = (y, 0)` with `π = fst`, the rough derivative `D w = (w, e w)` with error
-  `e|w|`, `e = 1/16`, `Ω = 1`: CGP06's bound `‖v‖ ≤ 2‖π v‖` on `L`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 namespace DifferentialGeometry.Analysis
 
-/-- The Euclidean bilinear form on `ℝ × ℝ`. -/
 def euclidBilin_BAS : (ℝ × ℝ) →ₗ[ℝ] (ℝ × ℝ) →ₗ[ℝ] ℝ :=
   LinearMap.mk₂ ℝ (fun v w => v.1 * w.1 + v.2 * w.2)
     (fun v v' w => by simp only [Prod.fst_add, Prod.snd_add]; ring)
@@ -27,8 +13,6 @@ def euclidBilin_BAS : (ℝ × ℝ) →ₗ[ℝ] (ℝ × ℝ) →ₗ[ℝ] ℝ :=
     (fun v w w' => by simp only [Prod.fst_add, Prod.snd_add]; ring)
     (fun c v w => by simp only [Prod.smul_fst, Prod.smul_snd, smul_eq_mul]; ring)
 
-/-- **Consumer of `exists_bounded_preimage_BAS`.** The first-coordinate projection of `ℝ × ℝ`
-with the Euclidean form and `N(v) = |v.1| + |v.2|`: bounded preimages `N(w) ≤ 2|y|`. -/
 theorem exists_bounded_preimage_fst_BAS (y : ℝ) :
     ∃ w : ℝ × ℝ, w.1 = y ∧ |w.1| + |w.2| ≤ 2 * ‖y‖ := by
   have hpos : ∀ v : ℝ × ℝ, v ≠ 0 → 0 < euclidBilin_BAS v v := by
@@ -56,9 +40,6 @@ theorem exists_bounded_preimage_fst_BAS (y : ℝ) :
     hsurj (fun v => |v.1| + |v.2|) hlow y
   exact ⟨w, hw, hN⟩
 
-/-- **Consumer of `retained_coordinate_lower_bound_of_pp_BAS`.** The tilted line
-`{(t, t/16)}` in `ℝ × ℝ`, reference graph `y ↦ (y, 0)`, rough derivative `w ↦ (w, w/16)`:
-`‖v‖ ≤ 2‖v.1‖` on the line. -/
 theorem retained_coordinate_tilted_line_BAS :
     ∀ v ∈ Set.range (fun t : ℝ => ((t, t / 16) : ℝ × ℝ)),
       ‖v‖ ≤ 2 * 1 * ‖ContinuousLinearMap.fst ℝ ℝ ℝ v‖ := by

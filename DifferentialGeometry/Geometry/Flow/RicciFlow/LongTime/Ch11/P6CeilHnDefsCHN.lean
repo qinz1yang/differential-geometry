@@ -5,45 +5,22 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HnotFinalCww
 
 set_option autoImplicit false
 
-/-!
-# CEIL-HN G1：HN 扩展 ceiling 的 def 与数值引理包（O-CH11-CEILHN，后缀 `_CHN`）
-
-R18 / R36（lead）：HNOT-A3 判定 O1 支配引理不可证（`Cs(ε)`、`Ctime₀(ε)` 是 `Classical.choose` 输出，
-与 `p6X1std / p6X2std / p6Ctime / p6CoarseC` 无可比较不等式）。本文件做 ceiling 的 **max 扩展孪生**
-（D-15″ 同款：新 def，不改冻结 def，不新增 binder）：
-
-* `csHN ε`、`ctHN ε`：G9 `hnotK_final_cww_P6HN` 的两个 `∃` 输出（`ε ∈ (0, 1/11)` 取 `choose`，否则 `1`）；
-* `p6CoarseCHN η := max (p6CoarseC η) (max (csHN η) (ctHN η))`（J8 / JF8 的 `Cf′`，取 `η := ηf`）；
-* `p6BadCHN Γ := max (p6BadC Γ) (p6CoarseCHN (p6FineEta Γ.ε))`（坏点常数 `cb′`）；
-* `p6X1HN Γ := max (p6X1std Γ) (max (2 (max cb′ 9 + √cb′)) (csHN Γ.ε))`；
-  `p6X2HN Γ := max (p6X2std Γ) (max (1200000 cb′) (csHN Γ.ε))`；
-* `p6CtimeHN Γ := max (p6Ctime Γ) (max (C1P6 X1HN Γ)ᵗᵒᴺᴺ (ctHN Γ.ε))`。
-
-**单调桥**：凡只用 `· ≤ ceiling` 的原引理，经 `C1P6std_le_C1P6HN` / `C2P6std_le_C2P6HN` /
-`p6Ctime_le_p6CtimeHN` 直接转移（`.trans`），不必重证；本文件只对 `p6BadC`（坏点常数增大）重述
-`hdomL / hdomF / htransMBad / hrestP_bad_numerics` 这类依赖 `cb` 的件。
--/
-
 noncomputable section
 
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
-open GC.GeneralFlow
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery
 open scoped NNReal
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-! ## 1. `csHN`、`ctHN` -/
-
-/-- G9 的 `Ctime₀`（`ε ∈ (0, 1/11)` 时取 `hnotK_final_cww_P6HN` 的 `∃ Ctime₀`，否则 `1`）。 -/
 def ctHN_CHN (ε : ℝ) : ℝ≥0 :=
   if h : 0 < ε ∧ ε < 1 / 11 then
     Classical.choose (RetainedCoreHistory.hnotK_final_cww_P6HN.{u} h.1 h.2)
   else 1
 
-/-- G9 的 `Cs`。 -/
 def csHN_CHN (ε : ℝ) : ℝ :=
   if h : 0 < ε ∧ ε < 1 / 11 then
     Classical.choose
@@ -59,13 +36,9 @@ theorem one_le_csHN_CHN (ε : ℝ) : 1 ≤ csHN_CHN.{u} ε := by
   · unfold csHN_CHN
     rw [dite_eq_right h]
 
-/-! ## 2. ceiling 的 HN 扩展 -/
-
-/-- J8 / JF8 的坏点 hsel 常数 `Cf′ η := max (p6CoarseC η) (max (csHN η) (ctHN η))`。 -/
 def p6CoarseCHN_CHN (η : ℝ) : ℝ :=
   max (p6CoarseC_C11GT6.{u} η) (max (csHN_CHN.{u} η) ((ctHN_CHN.{u} η : ℝ≥0) : ℝ))
 
-/-- 坏点常数 `cb′(Γ) := max (p6BadC Γ) (Cf′ ηf)`。 -/
 def p6BadCHN_CHN (Γ : ClosedBirthConstants) : ℝ :=
   max (p6BadC_C11G2.{u} Γ) (p6CoarseCHN_CHN.{u} (p6FineEta_C11GT6 Γ.epsilon))
 
@@ -81,8 +54,6 @@ def p6X2HN_CHN (Γ : ClosedBirthConstants) : ℝ :=
 def p6CtimeHN_CHN (Γ : ClosedBirthConstants) : ℝ≥0 :=
   max (p6Ctime_C11G7B.{u} Γ)
     (max (C1P6_C11GT6.{u} p6X1HN_CHN.{u} Γ).toNNReal (ctHN_CHN.{u} Γ.epsilon))
-
-/-! ## 3. 单调桥（std ≤ HN） -/
 
 theorem p6X1std_le_p6X1HN_CHN (Γ : ClosedBirthConstants) :
     p6X1std_C11GT6.{u} Γ ≤ p6X1HN_CHN.{u} Γ := le_max_left _ _
@@ -111,7 +82,6 @@ theorem C1ceil_le_C1P6HN_CHN (Γ : ClosedBirthConstants) :
 theorem C2ceil_le_C2P6HN_CHN (Γ : ClosedBirthConstants) :
     C2ceil_C11SC.{u} Γ ≤ C2P6_C11GT6.{u} p6X2HN_CHN.{u} Γ := le_max_left _ _
 
-/-- 通用桥：`x ≤ C1P6 std Γ ⇒ x ≤ C1P6 HN Γ`。 -/
 theorem le_C1P6HN_of_std_CHN {Γ : ClosedBirthConstants} {x : ℝ}
     (h : x ≤ C1P6_C11GT6.{u} p6X1std_C11GT6.{u} Γ) :
     x ≤ C1P6_C11GT6.{u} p6X1HN_CHN.{u} Γ := h.trans (C1P6std_le_C1P6HN_CHN Γ)
@@ -123,8 +93,6 @@ theorem le_C2P6HN_of_std_CHN {Γ : ClosedBirthConstants} {x : ℝ}
 theorem le_p6CtimeHN_of_std_CHN {Γ : ClosedBirthConstants} {x : ℝ≥0}
     (h : x ≤ p6Ctime_C11G7B.{u} Γ) : x ≤ p6CtimeHN_CHN.{u} Γ :=
   h.trans (p6Ctime_le_p6CtimeHN_CHN Γ)
-
-/-! ## 4. HN 分量 -/
 
 theorem csHN_le_C1P6HN_CHN (Γ : ClosedBirthConstants) :
     csHN_CHN.{u} Γ.epsilon ≤ C1P6_C11GT6.{u} p6X1HN_CHN.{u} Γ :=
@@ -154,7 +122,6 @@ theorem ctHN_le_p6CoarseCHN_CHN (η : ℝ) :
 theorem one_le_p6CoarseCHN_CHN (η : ℝ) : 1 ≤ p6CoarseCHN_CHN.{u} η :=
   (one_le_p6CoarseC_C11GT6.{u} η).trans (p6CoarseC_le_p6CoarseCHN_CHN η)
 
-/-- `ctHN η ≤ (Cf′ η)ᵗᵒᴺᴺ`（JF8 / J8 的 `Ctime₀ ≤ Ctime`，`Ctime := Cf′ᵗᵒᴺᴺ`）。 -/
 theorem ctHN_le_toNNReal_p6CoarseCHN_CHN (η : ℝ) :
     ctHN_CHN.{u} η ≤ (p6CoarseCHN_CHN.{u} η).toNNReal := by
   have h := Real.toNNReal_le_toNNReal (ctHN_le_p6CoarseCHN_CHN.{u} η)
@@ -181,7 +148,6 @@ theorem C2ceil_le_p6BadCHN_CHN (Γ : ClosedBirthConstants) :
     C2ceil_C11SC.{u} Γ ≤ p6BadCHN_CHN.{u} Γ :=
   (C2ceil_le_p6BadC_C11G2.{u} Γ).trans (p6BadC_le_p6BadCHN_CHN Γ)
 
-/-- D-15″ 结构项（C1 侧，HN）。 -/
 theorem two_mul_badHN_le_p6X1HN_CHN (Γ : ClosedBirthConstants) :
     2 * (max (p6BadCHN_CHN.{u} Γ) 9 + Real.sqrt (p6BadCHN_CHN.{u} Γ)) ≤ p6X1HN_CHN.{u} Γ :=
   (le_max_left _ _).trans (le_max_right _ _)
@@ -213,7 +179,6 @@ theorem badTimeHN_le_p6CtimeHN_CHN (Γ : ClosedBirthConstants) :
     (p6BadCHN_CHN.{u} Γ).toNNReal ≤ p6CtimeHN_CHN.{u} Γ :=
   toNNReal_le_p6CtimeHN_CHN Γ (p6BadCHN_le_C1P6HN_CHN Γ)
 
-/-- coarse joint 的时间门槛（std `p6CoarseC ε`）。 -/
 theorem coarseTime_le_p6CtimeHN_CHN (Γ : ClosedBirthConstants) :
     (p6CoarseC_C11GT6.{u} Γ.epsilon).toNNReal ≤ p6CtimeHN_CHN.{u} Γ :=
   le_p6CtimeHN_of_std_CHN (coarseTime_le_p6Ctime_C11G7B.{u} Γ)
@@ -231,7 +196,6 @@ theorem p6CtimeHN_bounds_CHN (Γ : ClosedBirthConstants) :
       (p6CoarseC_C11GT6.{u} Γ.epsilon).toNNReal ≤ p6CtimeHN_CHN.{u} Γ :=
   ⟨Ctime_le_p6CtimeHN_CHN Γ, coarseTime_le_p6CtimeHN_CHN Γ⟩
 
-/-- 保留的 fine rerun time 常数（`Cf′`，HN）。 -/
 theorem coarseHNFineTime_le_p6CtimeHN_CHN (Γ : ClosedBirthConstants) :
     (p6CoarseCHN_CHN.{u} (p6FineEta_C11GT6 Γ.epsilon)).toNNReal ≤ p6CtimeHN_CHN.{u} Γ :=
   toNNReal_le_p6CtimeHN_CHN Γ
@@ -242,7 +206,6 @@ theorem coarseFineTime_le_p6CtimeHN_CHN (Γ : ClosedBirthConstants) :
   toNNReal_le_p6CtimeHN_CHN Γ
     ((coarseFine_le_p6BadCHN_CHN Γ).trans (p6BadCHN_le_C1P6HN_CHN Γ))
 
-/-- 三分量 `hdomF`（HN，`Cf′` 版）。 -/
 theorem hdomF_twoLevel_CHN (Γ : ClosedBirthConstants) :
     p6BadCHN_CHN.{u} Γ ≤ C1P6_C11GT6.{u} p6X1HN_CHN.{u} Γ ∧
       p6BadCHN_CHN.{u} Γ ≤ C2P6_C11GT6.{u} p6X2HN_CHN.{u} Γ ∧
@@ -256,7 +219,6 @@ theorem hdomF_twoLevel_of_le_CHN (Γ : ClosedBirthConstants) {Ctime Ctime₁ : �
   ⟨p6BadCHN_le_C1P6HN_CHN Γ, p6BadCHN_le_C2P6HN_CHN Γ,
     hCt₁.trans ((badTimeHN_le_p6CtimeHN_CHN Γ).trans hCt)⟩
 
-/-- `hdomL` 在 `cb′(Γ)` 处。 -/
 theorem hdomL_badHN_CHN (Γ : ClosedBirthConstants) :
     2 * (max (p6BadCHN_CHN.{u} Γ) 9 + Real.sqrt (p6BadCHN_CHN.{u} Γ)) ≤
         C1P6_C11GT6.{u} p6X1HN_CHN.{u} Γ ∧
@@ -264,7 +226,6 @@ theorem hdomL_badHN_CHN (Γ : ClosedBirthConstants) :
   ⟨(two_mul_badHN_le_p6X1HN_CHN.{u} Γ).trans (X_le_C1P6_C11GT6 p6X1HN_CHN.{u} Γ),
     (mul1200k_badHN_le_p6X2HN_CHN.{u} Γ).trans (X_le_C2P6_C11GT6 p6X2HN_CHN.{u} Γ)⟩
 
-/-- `htransMBad` 的 HN 版（`c := cb′`）。 -/
 def htransMBadHN_CHN (Γ : ClosedBirthConstants) : ℝ :=
   min (1 / 20) (1 / (10 * p6BadCHN_CHN.{u} Γ * Real.sqrt (p6BadCHN_CHN.{u} Γ)))
 
@@ -274,7 +235,6 @@ theorem htransMBadHN_pos_CHN (Γ : ClosedBirthConstants) : 0 < htransMBadHN_CHN.
   have hc : 0 < 10 * p6BadCHN_CHN.{u} Γ * Real.sqrt (p6BadCHN_CHN.{u} Γ) := by positivity
   exact lt_min (by norm_num) (by positivity)
 
-/-- `hrestP` 的数值前提在 `cb′(Γ)` 处（`C1 / C2 / Ctime` 为 HN ceiling 的 lower bound 形）。 -/
 theorem hrestP_bad_numerics_CHN (Γ : ClosedBirthConstants) {C1 C2 : ℝ} {Ctime : ℝ≥0}
     (h1 : C1P6_C11GT6.{u} p6X1HN_CHN.{u} Γ ≤ C1)
     (h2 : C2P6_C11GT6.{u} p6X2HN_CHN.{u} Γ ≤ C2)
@@ -285,8 +245,6 @@ theorem hrestP_bad_numerics_CHN (Γ : ClosedBirthConstants) {C1 C2 : ℝ} {Ctime
       (p6CoarseCHN_CHN.{u} (p6FineEta_C11GT6 Γ.epsilon)).toNNReal ≤ Ctime :=
   ⟨coarseHNFine_le_p6BadCHN_CHN Γ, (hdomL_badHN_CHN.{u} Γ).1.trans h1,
     (hdomL_badHN_CHN.{u} Γ).2.trans h2, (coarseHNFineTime_le_p6CtimeHN_CHN.{u} Γ).trans ht⟩
-
-/-! ## 5. 其余 `· ≤ ceiling` 的桥（capCollar / capCs / hcapW witness） -/
 
 theorem capCollar_le_C1P6HN_CHN (Γ : ClosedBirthConstants) :
     capCollarCs_P6HE.{u} Γ.epsilon ≤ C1P6_C11GT6.{u} p6X1HN_CHN.{u} Γ :=
@@ -304,10 +262,9 @@ theorem capCs_le_C2P6HN_CHN (Γ : ClosedBirthConstants) :
     p6CapCs_C11GT6.{u} Γ.epsilon ≤ C2P6_C11GT6.{u} p6X2HN_CHN.{u} Γ :=
   le_C2P6HN_of_std_CHN (capCs_le_C2P6std_C11GT6.{u} Γ)
 
-/-- consumer（HCAPW）：`C1P6 / C2P6` HN 处的 cap-window witness。 -/
 theorem capWitness_at_C1P6HN_CHN (Γ : ClosedBirthConstants) :
     ∃ (Rcap : ℝ) (mcap : ℕ) (εcap : ℝ), 0 < εcap ∧
-    ∀ {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : MetricCutCapEvent P Q a s}
+    ∀ {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : Topology.MetricCutCapEvent P Q a s}
       {fixed : StaticCapScaffold} {D ε₀ : ℝ} {m : ℕ} {b : E.RetainedBoundaryIndex}
       (S : E.PresentedStaticCap fixed D m ε₀ b), S.hasCanonicalWindow →
       ε₀ ≤ εcap → Rcap ≤ D → mcap ≤ m → ∀ x : ThreeBall,
@@ -320,10 +277,8 @@ theorem capWitness_at_C1P6HN_CHN (Γ : ClosedBirthConstants) :
   exact ⟨Rcap, mcap, εcap, hεcap, fun S hS h1 h2 h3 x =>
     hW S hS h1 h2 h3 _ _ (capCs_le_C1P6HN_CHN Γ) (capCs_le_C2P6HN_CHN Γ) x⟩
 
-/-- `hCtt`（KERNB-W7 / KCONS producer 的 `Γf.Ctime ≤ Ctime′`）在 HN 钉上：
-`FineOf Γf Γ ⇒ Γf.Ctime ≤ p6CtimeHN Γ`。 -/
 theorem ctime_le_p6CtimeHN_of_fine_CHN {Γf Γ : ClosedBirthConstants}
     (hfine : FineOf_C11G2.{u} Γf Γ) : Γf.Ctime ≤ p6CtimeHN_CHN.{u} Γ :=
   hfine.2.2.2.trans (Ctime_le_p6CtimeHN_CHN Γ)
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

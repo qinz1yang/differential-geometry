@@ -1,19 +1,14 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopCorners
 
-/-!
-The actual smooth inner rounding in the free orbit plane, with the same standard function.
-Its pullback to both genuine loop corner charts is exactly the negative standard rim rounding.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-open Set Function Metric Manifold DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint
-open GC.GraphManifold
+open Set Function Metric Manifold DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 def loopInnerRounding (z : EuclideanSpace ℝ (Fin 2)) : ℝ :=
   16 * (1 - Real.sqrt (2 * (1 - ‖z‖ ^ 2)))
@@ -114,4 +109,4 @@ theorem loopInnerRounding_corner (b : Bool) (v : ℝ × ℝ) (hv : v ∈ rimBox 
   rw [loopInnerRounding, ha, Real.sqrt_sq hrpos.le, ← hr]
   ring
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

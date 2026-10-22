@@ -2,22 +2,6 @@ import DifferentialGeometry.Analysis.InnerProductSpace.ProjectionIntertwiner
 import DifferentialGeometry.Analysis.InnerProductSpace.RealSpectralProjectionRegularity
 import Mathlib.Geometry.Manifold.PartitionOfUnity
 
-/-!
-# S-BUNDLE: norm-preserving smoothing of a `C^k` field of orthogonal projections
-
-Lane CMS-BUN (finite soul package, binding G3; consumed by row LFR47). Corrected interface after the
-external review (§7 S-BUNDLE) and disposition D7:
-* the base `S` is a HAUSDORFF (`[T2Space S]`) smooth manifold, σ-compact (compact in the frozen form);
-* the smooth projection field `P̂` is within any prescribed `δ > 0` of `P` (`‖P̂ s - P s‖ < δ`);
-* `P̂` is the spectral (Riesz) projection of a smooth self-adjoint approximant `A`, onto the
-  eigenvalues in `ball 1 (1/2)` (the tree's `ContDiffOn.real_starProjection_eigenspace_ball_of_norm_sub_le`);
-* the isometry is the WHOLE-SPACE orthogonal operator `B = T (T* T)^{-1/2}`,
-  `T = P̂ P + (1 - P̂)(1 - P)` (`projIntertwiner`), of class `C^k`, with `B P = P̂ B`.
-
-Main results: `exists_smooth_projection_and_orthogonal_intertwiner` (corrected, full output) and
-`exists_smooth_projection_and_isometry` (the frozen D-CMS conclusions, with `[T2Space S]` added).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -31,14 +15,12 @@ open DifferentialGeometry.Analysis.NearOneSqrt DifferentialGeometry.Analysis.Pro
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
 
-/-- A self-adjoint idempotent operator is the orthogonal projection onto its range. -/
 theorem eq_starProjection_range_of_comp_self {P : F →L[ℝ] F} (hidem : P ∘L P = P)
     (hsymm : P.adjoint = P) : P = (LinearMap.range (P : F →ₗ[ℝ] F)).starProjection := by
   have hP : IsStarProjection P := ⟨hidem, ContinuousLinearMap.isSelfAdjoint_iff'.mpr hsymm⟩
   obtain ⟨_, h⟩ := isStarProjection_iff_eq_starProjection_range.mp hP
   exact h
 
-/-- The spectral projection of an operator onto its eigenvalues in `ball 1 (1/2)`. -/
 def spectralProjNearOne (A : F →L[ℝ] F) : F →L[ℝ] F :=
   (⨆ μ ∈ ball (1 : ℝ) (1 / 2), Module.End.eigenspace A.toLinearMap μ).starProjection
 
@@ -50,8 +32,6 @@ theorem adjoint_spectralProjNearOne (A : F →L[ℝ] F) :
     (spectralProjNearOne A).adjoint = spectralProjNearOne A :=
   ContinuousLinearMap.isSelfAdjoint_iff'.mp (isSelfAdjoint_starProjection _)
 
-/-- Quantitative closeness of the spectral projection (tree supplier
-`norm_real_starProjection_eigenspace_ball_sub_le`). -/
 theorem norm_spectralProjNearOne_sub_le {A P : F →L[ℝ] F} (hA : A.adjoint = A)
     (hidem : P ∘L P = P) (hsymm : P.adjoint = P) (hclose : ‖A - P‖ ≤ 1 / 4) :
     ‖spectralProjNearOne A - P‖ ≤ 4 * ‖A - P‖ := by
@@ -64,8 +44,6 @@ theorem norm_spectralProjNearOne_sub_le {A P : F →L[ℝ] F} (hA : A.adjoint = 
 variable {EB HB : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB] [TopologicalSpace HB]
   {IB : ModelWithCorners ℝ EB HB} {S : Type*} [TopologicalSpace S] [ChartedSpace HB S]
 
-/-- Adapter of the tree's Riesz spectral projection to a manifold parameter: no Hausdorff or
-compactness hypothesis is needed, only `‖A s - P s‖ < 1/8` against a continuous projection field. -/
 theorem contMDiff_spectralProjNearOne {n : ℕ∞ω} {A P : S → F →L[ℝ] F}
     (hA : ContMDiff IB 𝓘(ℝ, F →L[ℝ] F) n A) (hAs : ∀ s, (A s).adjoint = A s)
     (hP : Continuous P) (hidem : ∀ s, P s ∘L P s = P s) (hsymm : ∀ s, (P s).adjoint = P s)
@@ -97,8 +75,6 @@ theorem contMDiff_spectralProjNearOne {n : ℕ∞ω} {A P : S → F →L[ℝ] F}
   have hgA := (hg (A s₀) (hmaps hs₀)).comp_contMDiffWithinAt (hA s₀).contMDiffWithinAt hmaps
   exact hgA.contMDiffAt hUn
 
-/-- Smooth self-adjoint uniform approximation of a continuous self-adjoint operator field on a
-σ-compact Hausdorff smooth manifold (Mathlib's smooth partitions of unity). -/
 theorem exists_contMDiff_selfAdjoint_approx [FiniteDimensional ℝ EB] [IsManifold IB ∞ S]
     [T2Space S] [SigmaCompactSpace S] {P : S → F →L[ℝ] F} (hP : Continuous P)
     (hsymm : ∀ s, (P s).adjoint = P s) {θ : ℝ} (hθ : 0 < θ) :
@@ -118,10 +94,6 @@ theorem exists_contMDiff_selfAdjoint_approx [FiniteDimensional ℝ EB] [IsManifo
   rw [← dist_eq_norm]
   exact (hg s).1
 
-/-- **S-BUNDLE, corrected interface.** A `C^k` field of orthogonal projections on a σ-compact
-Hausdorff smooth manifold has, for every `δ > 0`, a smooth field of orthogonal projections `P̂`
-with `‖P̂ - P‖ < δ`, and a `C^k` field `B` of orthogonal operators of the whole space with
-`B P = P̂ B` (hence equal ranks, norm preservation, and `B` maps `range P` onto `range P̂`). -/
 theorem exists_smooth_projection_and_orthogonal_intertwiner [FiniteDimensional ℝ EB]
     [IsManifold IB ∞ S] [T2Space S] [SigmaCompactSpace S] {k : ℕ} (P : S → F →L[ℝ] F)
     (hP : ContMDiff IB 𝓘(ℝ, F →L[ℝ] F) k P) (hidem : ∀ s, P s ∘L P s = P s)
@@ -171,8 +143,6 @@ theorem exists_smooth_projection_and_orthogonal_intertwiner [FiniteDimensional �
   · exact projIntertwiner_mapsTo (hidem s) (hsymm s) (hPi s) (hPs s) (h1s s) (hηs s) hv
   · exact exists_projIntertwiner_eq (hidem s) (hsymm s) (hPi s) (hPs s) (h1s s) (hηs s) hw
 
-/-- **S-BUNDLE, frozen form** (D-CMS interface `exists_smooth_projection_and_isometry`, conclusions
-verbatim) with the review's correction `[T2Space S]`. -/
 theorem exists_smooth_projection_and_isometry [FiniteDimensional ℝ EB] [IsManifold IB ∞ S]
     [CompactSpace S] [T2Space S] {k : ℕ} (P : S → F →L[ℝ] F)
     (hP : ContMDiff IB 𝓘(ℝ, F →L[ℝ] F) k P) (hidem : ∀ s, P s ∘L P s = P s)

@@ -1,15 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HChart_O43
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.PullbackModel_O43
 
-/-!
-# CH12-O43 G2b prep: chart model of the `ckErr_S45` error field in an atlas chart
-
-For `y` in the chart target at `c` with `F (symm y)` in the chart source, the model
-representative of the pullback-error field of `ckErr_S45 H H.metric 1 F` is
-`pullbackErrorExpression_O43 H.metric H.metric c c (y, y + u y, D(ext ∘ F ∘ symm) y)`,
-`u = chartDisplacement_CX3 c F`: the starting point of S80's `hmodel` (step (c)).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -20,7 +11,7 @@ open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Manifold
 open Bundle Set
 open scoped Manifold ContDiff Topology
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -49,4 +40,4 @@ theorem errModel_eq_O43 (H : FiniteVolumeHyperbolicModel.{u}) (c : H.Carrier)
   rw [hu, ← h]
   simp only [one_smul]
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

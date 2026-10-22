@@ -21,8 +21,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   [BoundarylessManifold I M]
 
-/-- A negative reference plane persists under a small relative metric error
-through order two, with an explicit sectional-curvature margin. -/
 theorem metricRm04_lt_neg_mul_gram_of_small_metric_derivatives
     (g G : SmoothRiemannianMetric I M) (x : M) {eps c a K : ℝ}
     (heps : eps ≤ 1 / 2) (ha : 0 ≤ a)
@@ -56,8 +54,6 @@ theorem metricRm04_lt_neg_mul_gram_of_small_metric_derivatives
     linarith [(abs_le.mp herror).2]
   exact hstrict.trans_le (mul_le_mul_of_nonpos_left hgram (neg_nonpos.mpr ha))
 
-/-- The same controlled reference plane violates the proposed lower bound
-for the actual metric at the original point. -/
 theorem not_sectionalBoundedBelowAt_of_small_metric_derivatives
     (g G : SmoothRiemannianMetric I M) (x : M) {eps c a K : ℝ}
     (heps : eps ≤ 1 / 2) (ha : 0 ≤ a)

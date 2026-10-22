@@ -1,10 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CuttingSphereTwoSidedCollar
 import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CutCoreSelection
 
-/-!
-# CuttingSphereCollarSelection
--/
-
 set_option autoImplicit false
 noncomputable section
 open Set Function TopologicalSpace

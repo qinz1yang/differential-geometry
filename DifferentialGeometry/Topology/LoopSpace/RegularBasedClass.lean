@@ -1,8 +1,6 @@
 import DifferentialGeometry.Topology.LoopSpace.RegularHomotopyClasses
 import DifferentialGeometry.Topology.Homotopy.Map
 
-
-
 noncomputable section
 
 open Set Function ContinuousMap Manifold DifferentialGeometry
@@ -13,9 +11,6 @@ namespace DifferentialGeometry.Topology
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
   [T3Space M] [CompactSpace M] [Nonempty M]
-
-
-
 
 theorem regularContractibleLoop_homotopyGroupMap_bijective
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {n : ℕ}
@@ -54,7 +49,6 @@ theorem regularContractibleLoop_homotopyGroupMap_bijective
     let Hr : p.val.HomotopyRel (inc.comp S) (Cube.boundary (Fin d)) :=
       ⟨H, fun t k hk => (hfix k q (GenLoop.boundary p k hk) t).trans (GenLoop.boundary p k hk).symm⟩
     exact ⟨⟦r⟧, Quotient.sound ⟨Hr.symm⟩⟩
-
 
 def regularContractibleLoopPiTwoMulEquiv
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {n : ℕ}

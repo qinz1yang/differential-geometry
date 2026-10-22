@@ -10,7 +10,7 @@ open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -19,7 +19,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 variable [SigmaCompactSpace M] [T2Space M]
 variable [hBoundary : I.Boundaryless] {D : RealTimeInterval} {a b s u : ℝ}
 include hBoundary
-
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] hBoundary in
 private theorem continuousOn_integral_of_continuousOn {F : ℝ → ℝ → ℝ}
@@ -88,7 +87,6 @@ private theorem contDiffOn_paramIntervalIntegral_Icc {s u : ℝ} (hsu : s < u) {
   rw [contDiffOn_iff_forall_nat_le]
   intro m _
   exact key m hF
-
 
 private theorem ricciTangent_ge_neg (B : RicciBackground (I := I) (M := M) D a b)
     (hwindow : Icc s u ⊆ Icc a b)
@@ -611,9 +609,6 @@ private theorem integral_ds_ds_regularizedCurvature_mul_speed_eq_zero
   have h10 : ψ 1 = ψ 0 := by simpa using hψper 0
   rw [h10, sub_self]
 
-
-
-
 private theorem regularizedCurvature_joint (B : RicciBackground (I := I) (M := M) D a b)
     (hsu : s < u) (hwindow : Icc s u ⊆ Icc a b) (c : CurveMap M)
     (hc : c.IsSolutionOn B.family.metric (Icc s u)) (ε : ℝ) (hε : 0 < ε) :
@@ -708,10 +703,6 @@ private theorem hasDerivWithinAt_integral_regularizedCurvature
     continuousOn_const continuousOn_const
     (fun _ _ τ _ => hasDerivWithinAt_const τ (Icc s u) 1)
   simpa only [zero_mul, zero_add, one_mul, CurveMap.integral] using hd
-
-
-
-
 
 theorem weighted_regularized_total_curvature_derivWithin_le
     (B : RicciBackground (I := I) (M := M) D a b)
@@ -1082,7 +1073,6 @@ theorem weighted_total_curvature_le_of_sqrt_cutoff_bound
     ring
   exact h.trans_eq (by rw [hi])
 
-
 private theorem derivWithin_length_le (B : RicciBackground (I := I) (M := M) D a b)
     (hsu : s < u) (hwindow : Icc s u ⊆ Icc a b)
     (c : CurveMap M) (hc : c.IsSolutionOn B.family.metric (Icc s u))
@@ -1227,7 +1217,6 @@ private theorem regularizedTotalCurvature_derivWithin_le
   simp only [CurveMap.integral, CurveMap.length, one_mul]
   exact le_of_eq (by ring)
 
-
 private theorem derivWithin_integral_regularizedCurvature
     (B : RicciBackground (I := I) (M := M) D a b)
     (hsu : s < u) (hwindow : Icc s u ⊆ Icc a b) (c : CurveMap M)
@@ -1335,10 +1324,6 @@ private theorem regularizedTotalCurvature_sub_le_integral
         ⟨hr.1.trans hv.1, hv.2.le.trans ht.2⟩)
   linarith [hmain]
 
-
-
-
-
 private theorem totalCurvature_sub_le_integral (B : RicciBackground (I := I) (M := M) D a b)
     (hsu : s < u) (hwindow : Icc s u ⊆ Icc a b) (c : CurveMap M)
     (hc : c.IsSolutionOn B.family.metric (Icc s u))
@@ -1420,10 +1405,6 @@ private theorem totalCurvature_sub_le_integral (B : RicciBackground (I := I) (M 
     rw [hfun3]
     rw [intervalIntegral.integral_const_mul]
   linarith [hstar, hcmp_t, hcmp_r, hint_mono, hsplit3.le, hεsmall]
-
-
-
-
 
 private theorem exp_neg_mul_regularizedTotalCurvature_add_length_le
     (B : RicciBackground (I := I) (M := M) D a b)
@@ -2112,4 +2093,4 @@ theorem scalar_lower_comparison (g : ℝ → SmoothRiemannianMetric I M)
   intro x t ht
   exact neg_le_neg_iff.mp (hn x t ht)
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening

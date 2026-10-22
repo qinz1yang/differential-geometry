@@ -14,7 +14,7 @@ namespace DifferentialGeometry.Topology.SimplexDegree
 
 universe u
 
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 abbrev puncturedThreeSpace := ({(0 : liftedSphereSpace.{u} 1)}ᶜ : Set (liftedSphereSpace.{u} 1))
 
@@ -71,7 +71,6 @@ theorem standardTetrahedronSimplex_face_succ_mem_positiveDiagonalRayComplement
     exact (hc i).trans hrzero
   exact positiveTetrahedron_face_ne_zero
     ((coordinateHomeomorph ℝ _).symm (orientedSimplexFace j.succ q)) j.succ hzero he
-
 
 def puncturedPositiveRayComplement : Set puncturedThreeSpace.{u} :=
   {x | x.val ∈ positiveDiagonalRayComplement}
@@ -139,7 +138,6 @@ theorem tetrahedronFaceChain_split :
   simp only [pow_zero, one_smul]
   exact add_comm _ _
 
-
 private theorem split_boundary_mem_intersection {X : Type u} [TopologicalSpace X]
     (A B : Set X) (n : ℕ)
     (z : integralSingularCoefficients ⟶ (integralSingularChains X).X (n + 2))
@@ -199,7 +197,6 @@ theorem tetrahedronFaceBoundaryChain_boundary :
   exact LinearMap.congr_fun (congrArg ModuleCat.Hom.hom
     ((integralSingularChains puncturedNegativeRayComplement).d_comp_d 2 1 0))
       (tetrahedronNegativeFaceChain (ULift.up 1))
-
 
 private def diagonalVector : liftedSphereSpace.{u} 1 :=
   ULift.up (WithLp.toLp 2 (fun _ : Fin 3 => (1 : ℝ)))
@@ -283,7 +280,6 @@ theorem puncturedPositiveRayComplement_contractibleSpace :
     exact contractibleSpace_compl_nonpositive_ray (-diagonalVector) (neg_ne_zero.mpr diagonalVector_ne_zero)
   exact positiveRayPuncturedHomeomorph.contractibleSpace
 
-
 private theorem isClosed_diagonal :
     IsClosed (Set.ofPred fun x : liftedSphereSpace.{u} 1 =>
       ∀ i : Fin 3, x.down i = x.down 0) := by
@@ -349,7 +345,6 @@ theorem puncturedRayComplements_cover :
   ext i
   exact (hx i).trans hr0
 
-
 private theorem tetrahedronFaceBoundaryChain_inclusion_hom :
     integralChainHom 1 tetrahedronFaceBoundaryChain.{u} ≫
       (integralSingularChainMap (singularSubspaceInclusion
@@ -389,7 +384,6 @@ theorem tetrahedronBoundaryConnectingEquiv_euclideanStandardSimplexBoundaryClass
     (integralChainHom 1 tetrahedronFaceBoundaryChain)
     (by rw [integralChainHom_d, tetrahedronFaceBoundaryChain_boundary, integralChainHom_zero])
     tetrahedronFaceBoundaryChain_inclusion_hom
-
 
 def tetrahedronProjection : C(liftedSphereSpace.{u} 1, liftedSphereSpace.{u} 0) where
   toFun x := ULift.up (WithLp.toLp 2 ![x.down 0 - x.down 2, x.down 1 - x.down 2])
@@ -506,7 +500,6 @@ theorem tetrahedronOverlapProjection_faceBoundaryChain :
   have hh := congrArg (fun φ : integralSingularCoefficients ⟶
     (integralSingularChains (liftedSphereSpace.{u} 0)).X 2 => φ (ULift.up 1)) tetrahedronNegativeProjection_chain
   exact congrArg ((integralSingularChains (liftedSphereSpace.{u} 0)).d 2 1) hh
-
 
 theorem standardTriangleChain_boundary_mem :
     (integralSingularChains (liftedSphereSpace.{u} 0)).d 2 1 standardTriangleChain ∈

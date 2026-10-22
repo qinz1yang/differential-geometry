@@ -1,34 +1,21 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.RouteWAssemblyWA3
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.HtLeftEventIM6
 
-/-!
-# Route W 端到端组装，第三次收缩（O-W-ASSEMBLY G4，后缀 `_WA4`）
-
-相对 G3（保留）：event 时刻的 HT-L 义务 `hleftE` 换成 O-W-IMS06 G3 的 left packet `hpkt`
-（`ht_left_at_event_IM6`：近 minimizer = K16b 版 `_HC2` 盘、面积等号、光滑到边界都已证）。`hpkt` =
-TPW 五字段（SURGERY c7 window + G4 `hmetric`，经 `tpw_of_window_compact_IM6`）∧ confinement 判据
-（IMS05′ `hlamP` + neck band 数据 + `hγband` + R3，经 `hconf_of_neck_bands_IM6`）。
-
-剩余显式义务 2 条：`hbarW`（同 G2/G3）与 `hpkt`。
--/
-
 set_option autoImplicit false
 noncomputable section
 
 open Set Function Filter TopologicalSpace
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.MinimalSurface DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology GC.Endpoint GC.LongTime
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff Topology
 
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- **Route W 主组装定理（G4）**：A11 风格前提 + `H` + `hbarW` + `hpkt`
-⇒ `hasAttainedExteriorAreaObstructionAfter F (L.decomposition j C)`。 -/
 theorem hasAttainedExteriorAreaObstructionAfter_of_routeW_WA4
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     (K : ℕ) (hK : lateDerivativeOrder ≤ K) (δ : ℝ → ℝ) (H : AnalyticSurgeryProfile F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
     {slices : ℕ → RegularSlice F.observation} (L : LateCutFamily F K slices)
@@ -131,10 +118,8 @@ theorem hasAttainedExteriorAreaObstructionAfter_of_routeW_WA4
     (P := P) (g := g) (F := F) (slices := slices) K hK δ H hdec L j hj C hbarW
     (fun M => ht_left_at_event_IM6 (P := P) (g := g) (F := F) (K := K + 4) (cores := L.cores) M (hpkt M))
 
-/-- consumer：G4 主定理供给 `hasLateSequenceTests_of_thick_thin_and_obstruction` 证明体里
-`hasExteriorAreaObstructionAfter_of_producers` 那一格的 Prop（`.toObstruction`）。 -/
 theorem hasExteriorAreaObstructionAfter_of_routeW_WA4
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     (K : ℕ) (hK : lateDerivativeOrder ≤ K) (δ : ℝ → ℝ) (H : AnalyticSurgeryProfile F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
     {slices : ℕ → RegularSlice F.observation} (L : LateCutFamily F K slices)
@@ -236,4 +221,4 @@ theorem hasExteriorAreaObstructionAfter_of_routeW_WA4
   (hasAttainedExteriorAreaObstructionAfter_of_routeW_WA4 K hK δ H hdec L j hj C hbarW
     hpkt).toObstruction
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

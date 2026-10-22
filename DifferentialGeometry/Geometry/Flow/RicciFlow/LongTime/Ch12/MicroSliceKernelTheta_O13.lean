@@ -1,16 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.MicroGlueSliceKernel
 
-/-!
-# CH12-O13, group 2: the micro slice kernel with a prescribed cap-window age `θ`
-
-`micro_slice_scalar_bound_theta_O13` is `micro_slice_scalar_bound_O3` (CH12-O3,
-`MicroGlueSliceKernel.lean`) with the age window of the recent-cap alternative `θ / scale` for any
-prescribed `θ > 0` (O3 fixed `θ = 1`); the late-record threshold becomes `T - θ`.  Purpose (Z3):
-take `θ = η` of the cap-window jets `capWindowJets_O2`, so that the kernel's "recent cap point"
-alternative and the jets use the same age window.  Same proof (the surgery-tolerant late kernel
-`exists_scalar_bound_at_distance_of_not_capWindowPoint_closed_late_O3L` takes `θ` as a parameter).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -19,19 +8,19 @@ open Set Filter
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {δ : ℝ → ℝ}
 
-theorem micro_slice_scalar_bound_theta_O13 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
+theorem micro_slice_scalar_bound_theta_O13 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (hP4 : P4_O2 Hp) (Ctime : ℝ≥0) (hP2 : P2_O2 Hp Ctime) (hP5 : P5_O3 Hp)
     (w : ℝ) (hw : 0 < w) (A : ℝ) (hA : 0 < A) (Cq θ : ℝ) (hθ : 0 < θ) :
     ∃ Q Λ Dcap T : ℝ, 1 ≤ Q ∧ 1 ≤ Λ ∧ StandardCap.transitionEnd < Dcap ∧
@@ -94,4 +83,4 @@ theorem micro_slice_scalar_bound_theta_O13 (Hp : GC.LongTime.AnalyticSurgeryProf
     (sliceSlab_derivative_O3 Hp s Ctime _ hP2 le_rfl) (sliceSlab_gradient_O3 Hp s _ le_rfl)
     hpin1 hpin2 hloc hρ hnot z hz
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

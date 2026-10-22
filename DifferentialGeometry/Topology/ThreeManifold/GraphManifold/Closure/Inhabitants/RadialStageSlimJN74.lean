@@ -1,30 +1,17 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.RadialPreparedRows
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.RadialPreparedRows
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageOfBundlesModels74
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageCornerRankKernel74
-
-/-!
-# Draft 74, G5 (X135 radial `D² × S¹`): the slim stage, the cut choice and the slim pieces
-
-Lane S-JUNCTIONS2 (suffix `_JN74`). The solid torus `X135Radial.carrier` with the X135 decomposition
-(cusp collar `h ≥ -1/4`, slim band `-1/2 ≤ h ≤ -1/4`, circle region `-3/4 ≤ h ≤ -1/2`, edge core
-`h ≤ -3/4`, no zero domain) as a smooth stage geometry: the slim stage is the height
-`h : {-1 < h < 0} → ℝ¹` (a submersion), the edge and circle stages are those of the X135 edge and
-circle bundles (`SmoothStageGeometry74.ofBundles74`), the cut choice takes
-`K₃ = D₃ = {-1/2 ≤ h ≤ -1/4}` and the whole bases. The slim cut pieces are the X135 slim pieces
-`radialSlims` (one torus interval).
--/
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold.Assembly.FC39P0.X135Radial
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X135Radial
 
 local instance carrierCharts_StageSlimJN74 :
     ChartedSpace (EuclideanHalfSpace 3) carrier.Carrier := by
@@ -35,11 +22,9 @@ local instance carrierSmooth_StageSlimJN74 : IsManifold (𝓡∂ 3) ∞ carrier.
   change IsManifold (𝓡∂ 3) ∞ solidTorusSet.{0}
   exact inferInstance
 
-/-- The identification of `ℝ` with the one-dimensional model space. -/
 def e1Equiv74 : ℝ ≃L[ℝ] EuclideanSpace ℝ (Fin 1) :=
   ((EuclideanSpace.equiv (Fin 1) ℝ).trans (ContinuousLinearEquiv.funUnique (Fin 1) ℝ ℝ)).symm
 
-/-- The slim stage projection: the height, as a point of `ℝ¹`. -/
 def radialSlimProj74 : C(radialCircleDomain, EuclideanSpace ℝ (Fin 1)) where
   toFun x := e1Equiv74 (height x.1)
   continuous_toFun := e1Equiv74.continuous.comp (height_continuous.comp continuous_subtype_val)
@@ -84,7 +69,6 @@ theorem radialSlimProj74_submersion (x : radialCircleDomain) :
   rw [hu]
   exact e1Equiv74.apply_symm_apply v
 
-/-- **The slim stage of the radial solid torus**: `f₃ = h` on `{-1 < h < 0}`. -/
 def radialSlimStage74 : SlimStage74 carrier where
   Base := EuclideanSpace ℝ (Fin 1)
   parent := radialCircleDomain
@@ -96,7 +80,6 @@ def radialSlimStage74 : SlimStage74 carrier where
   slabImage := ∅
   facePoints := ∅
 
-/-- The compact slim base domain `K₃ = D₃ = [-1/2, -1/4]`. -/
 def radialK3_74 : Set (EuclideanSpace ℝ (Fin 1)) :=
   e1Equiv74 '' Icc (-(1 / 2 : ℝ)) (-(1 / 4 : ℝ))
 
@@ -106,13 +89,10 @@ theorem radialK3_74_compact : IsCompact radialK3_74 :=
 theorem radialK3_74_connected : IsPreconnected radialK3_74 :=
   (isPreconnected_Icc).image _ e1Equiv74.continuous.continuousOn
 
-/-- The stage geometry of the radial solid torus. -/
 def radialStage74 : SmoothStageGeometry74 carrier boundary :=
   SmoothStageGeometry74.ofBundles74 radialZeros radialCuspCores radialSlimStage74
     radialEdgeBundle radialCircleBundle
 
-/-- The cut choice of the radial solid torus: slim base `[-1/2, -1/4]`, the whole edge and circle
-bases. -/
 def radialCut74 : StageCutChoice74 radialStage74 :=
   StageCutChoice74.ofBundles74 radialZeros radialCuspCores radialSlimStage74 radialEdgeBundle
     radialCircleBundle ⟨(1 : Circle), mem_univ _⟩ radialK3_74 radialK3_74 radialK3_74_compact
@@ -122,7 +102,6 @@ def radialCut74 : StageCutChoice74 radialStage74 :=
       simp)
     (disjoint_empty _)
 
-/-- The slim set of the cut is the union of the X135 slim pieces. -/
 theorem radialCut74_slimSet : radialCut74.slimSet = radialSlims.union := by
   rw [radial_slim_union, slimToCarrier_range]
   ext x
@@ -134,4 +113,4 @@ theorem radialCut74_slimSet : radialCut74.slimSet = radialSlims.union := by
   · rintro ⟨hlo, hhi⟩
     refine ⟨⟨by linarith, by linarith⟩, height x, ⟨hlo, hhi⟩, rfl⟩
 
-end GC.GraphManifold.Assembly.FC39P0.X135Radial
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X135Radial

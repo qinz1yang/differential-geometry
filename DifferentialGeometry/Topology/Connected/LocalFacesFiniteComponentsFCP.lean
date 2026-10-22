@@ -6,26 +6,6 @@ import Mathlib.Geometry.Manifold.ContMDiff.Atlas
 import Mathlib.Geometry.Manifold.Instances.Real
 import Mathlib.Analysis.LocallyConvex.HahnBanach
 
-/-!
-# The local face model of `C₁` gives a finite list of components (FDC04 "all the lists are
-finite", FC39 `JunctionRimFacts74.local_faces`)
-
-Lane S-FINCOMP, group G2 (suffix `_FCP`). FC39's `JunctionRimFacts74.local_faces` states, at every
-frontier point `c` of the compact circle base `C₁` (a surface), an open `U ∋ c`, one or two smooth
-face functions `φ f` with surjective joint derivative and `C₁ ∩ U = {c' ∈ U | ∀ f ∈ L, φ f c' ≤ 0}`.
-That is the local model of a manifold with corners; this module proves that it forces
-local connectedness, hence (compactness) the finite list of components of `C₁`.
-
-* `exists_preconnected_of_convex_chart_FCP`: pointwise form of the convex-chart lemma (charts to a
-  normed space `E` that depends on the point).
-* `exists_preconnected_nhds_of_faces_FCP`: the submersion chart `(φ, ker)` of the implicit function
-  theorem straightens the faces: `C₁ ∩ U'` contains a preconnected neighbourhood of `c` within
-  `C₁`, inside every neighbourhood `U'` of `c`.
-* `finite_components_of_local_faces_FCP`: the finite list of components of a compact set `S` in a
-  surface all of whose frontier points carry the `local_faces` data (interior points are
-  automatic).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -37,10 +17,6 @@ namespace DifferentialGeometry.Topology
 
 variable {X : Type*} [TopologicalSpace X]
 
-/-- **Pointwise convex-chart lemma** (the chart target `E` may depend on the point): if `e` is an
-open partial homeomorphism to a real normed space with `x ∈ e.source` and
-`e '' (s ∩ e.source) = K ∩ e.target` for a convex `K`, then inside every neighbourhood `U` of `x`
-there is a preconnected neighbourhood of `x` within `s`. -/
 theorem exists_preconnected_of_convex_chart_FCP {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] {s : Set X} {x : X} (e : OpenPartialHomeomorph X E) (hxs : x ∈ s)
     (hxe : x ∈ e.source) {K : Set E} (hK : Convex ℝ K)
@@ -88,9 +64,6 @@ section Faces
 variable {B : Type*} [TopologicalSpace B] [ChartedSpace (EuclideanSpace ℝ (Fin 2)) B]
   [IsManifold (𝓡 2) ∞ B]
 
-/-- **The face functions in the chart at `c`**: `G x = (φ f (ψ.symm x))_{f ∈ L}` is smooth at
-`ψ c` (`ψ = extChartAt (𝓡 2) c`) and its Fréchet derivative there is onto as soon as the joint
-manifold derivative of the `φ f` at `c` is. -/
 theorem exists_chart_face_map_FCP {c : B} {U : Set B} (hU : IsOpen U) (hcU : c ∈ U)
     {ι : Type*} (L : Finset ι) (φ : ι → B → ℝ)
     (hφ : ∀ f ∈ L, ContMDiffOn (𝓡 2) 𝓘(ℝ, ℝ) ∞ (φ f) U)
@@ -132,11 +105,6 @@ theorem exists_chart_face_map_FCP {c : B} {U : Set B} (hU : IsOpen U) (hcU : c �
   rw [hdf f]
   exact congrFun hw f
 
-/-- **The submersion chart straightens the faces**: with `S ∩ U = {c' ∈ U | ∀ f ∈ L, φ f c' ≤ 0}`
-for smooth `φ f` with surjective joint derivative at `c ∈ S`, every neighbourhood `U'` of `c`
-contains a preconnected neighbourhood of `c` within `S`. (Chart: the implicit-function chart
-`(φ, ker)` of the face map composed with the chart at `c`, restricted to `U`; target a convex
-set `{y | ∀ f, y.1 f ≤ 0}`.) -/
 theorem exists_preconnected_nhds_of_faces_FCP {S : Set B} {c : B} {U : Set B} (hU : IsOpen U)
     (hcU : c ∈ U) (hcS : c ∈ S) {ι : Type*} (L : Finset ι) (φ : ι → B → ℝ)
     (hφ : ∀ f ∈ L, ContMDiffOn (𝓡 2) 𝓘(ℝ, ℝ) ∞ (φ f) U)
@@ -198,9 +166,6 @@ theorem exists_preconnected_nhds_of_faces_FCP {S : Set B} {c : B} {U : Set B} (h
       rw [← this]
       exact hyK ⟨f, hf⟩
 
-/-- **The finite list of components of a compact set with the local face model** (the shape of
-FC39's `JunctionRimFacts74.local_faces` at the frontier points of `C₁`; at the other points of `S`
-the surface is locally connected). -/
 theorem finite_components_of_local_faces_FCP {ι : Type*} {S : Set B} (hS : IsCompact S)
     (h : ∀ c ∈ frontier S, ∃ U : TopologicalSpace.Opens B, c ∈ U ∧
       ∃ (L : Finset ι) (φ : ι → B → ℝ),

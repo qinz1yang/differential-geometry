@@ -1,20 +1,5 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeSeifertNormalizationMerge
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeSeifertNormalizationMerge
 import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.Irreducible
-
-/-!
-# The non-separating single-sphere reconstruction with its core formula
-
-Lane BR, tier R7 (review 26 §7). For a single-tube spherical cut-cap transition `E` of a closed
-connected oriented `M` whose two capped sides lie in one component `A`, the proof of
-`nonempty_diffeomorph_connectedSum_sphereTwoTimesCircle_of_cutCapVertex_eq` composes the paired-ball
-uncapping diffeomorphism, the loop quotient step, the empty-gluing step and the sigma fibre over
-the looped factor `A # S² × S¹`, and forgets all formulas. `exists_loopDiffeomorph_core` re-runs
-the same construction and keeps them: there are a smooth self-attachment `S` of `A` along the two
-cap ball charts, an oriented diffeomorphism `F : S ≅⁺ A # S² × S¹`, and a diffeomorphism `K` from
-`M` onto `A # S² × S¹` sending a core point `y` whose core image lies in `A` outside both unit cap
-balls to `F` of `coreToBand` of that core image.
--/
 
 set_option autoImplicit false
 
@@ -25,7 +10,7 @@ open scoped Manifold ContDiff
 
 universe u
 
-namespace GC.Seifert.RelativeNormalization
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
@@ -177,4 +162,4 @@ theorem exists_loopDiffeomorph_core {M : ConnectedClosedOrientedManifold.{u} 3}
     have h4 : K y.val = z.val := eq_of_heq (Sigma.mk.inj h3).2
     exact (h4.trans hzv).trans (hy'2.trans rfl)
 
-end GC.Seifert.RelativeNormalization
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization

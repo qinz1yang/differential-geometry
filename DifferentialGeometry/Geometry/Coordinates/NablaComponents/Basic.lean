@@ -19,7 +19,6 @@ variable {I : ModelWithCorners 𝕜 E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 variable [IsManifold I 1 M] [IsManifold I 2 M] [IsManifold I ∞ M]
 
-
 def coordDeriv0SAt {s : ℕ}
     (X : (x : M) -> TangentSpace I x) (x₀ : M)
     (α : (x : M) -> Tensor0SSpace (𝕜 := 𝕜) (E := E) (H := H) (I := I) s x)
@@ -27,7 +26,6 @@ def coordDeriv0SAt {s : ℕ}
   mvfderiv (I := I)
     (fun y : M => α y (fun a => coordinateFrameAt (I := I) x₀ (slots a) y))
     x₀ (X x₀)
-
 
 def modelDeriv0SAt {s : ℕ}
     (X : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M -> Type _))

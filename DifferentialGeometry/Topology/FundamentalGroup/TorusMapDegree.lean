@@ -32,7 +32,7 @@ theorem matrixContinuousMap_comp_slope (A : Matrix (Fin 2) (Fin 2) ℤ)
 
 end Circle
 
-namespace GC.Topology
+namespace DifferentialGeometry.Topology
 
 theorem torusFundamentalGroup_map_slope (v : Fin 2 → ℤ)
     (a : FundamentalGroup Circle 1) :
@@ -52,7 +52,7 @@ theorem torusFundamentalGroup_map_slope (v : Fin 2 → ℤ)
   exact Prod.ext (fundamentalGroupCircleEquivInt_map_power (v 0) a)
     (fundamentalGroupCircleEquivInt_map_power (v 1) a)
 
-private theorem torus_split_coordinate_inclusions (a : FundamentalGroup Torus (1, 1)) :
+private theorem torus_split_coordinate_inclusions (a : FundamentalGroup DifferentialGeometry.Topology.Torus (1, 1)) :
     a = FundamentalGroup.mapOfEq (Circle.slopeContinuousMap ![1, 0])
         (Circle.slopeContinuousMap_one ![1, 0])
         ((fundamentalGroupProdEquiv (1 : Circle) (1 : Circle) a).1) *
@@ -83,7 +83,7 @@ theorem fundamentalGroup_map_matrix_slope (A : Matrix (Fin 2) (Fin 2) ℤ)
   simpa only [Circle.matrixContinuousMap_comp_slope, MonoidHom.comp_apply] using h.symm
 
 theorem torusFundamentalGroup_map_matrix (A : Matrix (Fin 2) (Fin 2) ℤ)
-    (a : FundamentalGroup Torus (1, 1)) :
+    (a : FundamentalGroup DifferentialGeometry.Topology.Torus (1, 1)) :
     torusFundamentalGroup
       (FundamentalGroup.mapOfEq (Circle.matrixContinuousMap A)
         (Circle.matrixContinuousMap_one A) a) =
@@ -106,4 +106,4 @@ theorem torusFundamentalGroup_map_matrix (A : Matrix (Fin 2) (Fin 2) ℤ)
      Multiplicative.ofAdd ((A *ᵥ ![0, 1]) 1 * (torusFundamentalGroup a).2.toAdd)) at h
   simpa [Matrix.mulVec, dotProduct, Fin.sum_univ_two, ← ofAdd_add] using h
 
-end GC.Topology
+end DifferentialGeometry.Topology

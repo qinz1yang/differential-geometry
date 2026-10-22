@@ -7,10 +7,8 @@ noncomputable section
 
 open Set
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-/-- A positive scale floor makes a strict radius reduction quantitative.
-This is the slack needed when an infimum of bad times need not be attained. -/
 theorem time_radius_slack_CX12 {t u r q ρ θ : ℝ}
     (hρ : 0 < ρ) (hθ : 0 ≤ θ) (hθ1 : θ < 1)
     (hr : ρ ≤ r) (hq : 0 ≤ q) (ht : u ≤ t) (hqr : q ≤ θ * r) :
@@ -23,9 +21,6 @@ theorem time_radius_slack_CX12 {t u r q ρ θ : ℝ}
   have hgap := mul_le_mul_of_nonneg_left hρ2 (by linarith : 0 ≤ 1 - θ ^ 2)
   nlinarith
 
-/-- Approximate minimization with definite slack selects a bad configuration
-whose earlier, strictly smaller-scale configurations are all good. No
-compactness, continuity, or attainment of a first bad time is assumed. -/
 theorem exists_bad_without_smaller_predecessor_CX12
     {ι : Type*} (time radius : ι → ℝ) (bad : Set ι)
     (hne : bad.Nonempty) {ρ θ : ℝ} (hρ : 0 < ρ) (hθ : 0 ≤ θ) (hθ1 : θ < 1)
@@ -49,9 +44,6 @@ theorem exists_bad_without_smaller_predecessor_CX12
   change f j ≤ f i - d at hstep
   linarith
 
-/-- A uniform extension increment contradicts a putative maximal backward
-depth below the target. This isolates the order-theoretic part of Sublemma
-86.6; callers must construct each extended geometric window. -/
 theorem depth_sup_ge_of_extension_CX12 (S : Set ℝ) {τ c : ℝ}
     (hbounded : BddAbove S) (hc : 0 < c)
     (hτ : 0 ≤ sSup S)
@@ -74,4 +66,4 @@ theorem depth_sup_ge_of_extension_CX12 (S : Set ℝ) {τ c : ℝ}
     have := le_csSup hbounded hmem
     linarith
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

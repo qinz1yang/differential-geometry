@@ -7,9 +7,9 @@ noncomputable section
 
 open Set
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialNeck)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialNeck)
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.RetainedCoreHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory
 
 universe u
 
@@ -123,4 +123,4 @@ theorem exists_tolerance_isTracedRegion_of_spatialNecks (C1 C2 : ℝ) :
   exact hsup H hε heps hclass v _ hev (hterm v hav hvt hev) (hqL.trans_le hB)
     (hfine x hx v hav hvt hev B hB)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.RetainedCoreHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory

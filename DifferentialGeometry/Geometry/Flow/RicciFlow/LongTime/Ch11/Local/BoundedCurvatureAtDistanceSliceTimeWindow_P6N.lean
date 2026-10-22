@@ -1,32 +1,21 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BoundedCurvatureAtDistanceSlice2_P6L
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BackwardTraceChainCaptureTimeWindow_P6N
 
-/-!
-# G1 footprint 时间窗改形（`_P6L′`）：`BoundedCurvatureAtDistanceSlice:23/73` 的窗口形（`_P6N`）
-
-`SL:73_P6L` 只在 `[t - τ, t]` 上调 `BTCC:409_P6L`（`u' = t - τ`）[V] ⇒ 窗口形：
-* `:23′`：`hslabs`/`hfinal` 加 guard `(u : ℝ) ≤ v`，改调 `BTCC:409` 窗口形；
-* `:73′`：显式窗口起点 `a`（`U` 后）；`hslabs`/`hderG` 加 guard `a ≤ v`；结论的链参数在 `τ ≤ t` 后加
-  `a ≤ t - τ`（guard 由 `a ≤ t - τ = u'` 传递）。
-consumer：`SL:73_P6L`（全 slab）⇐ 窗口形取 `a = t - τ`。证明体其余照抄；结论其余逐字。
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 namespace RetainedCoreHistory
-
 
 private theorem nonempty_backwardPointTrace_of_chain_of_not_capWindowPoint_aux_window_P6N
     (H : RetainedCoreHistory.{u}) {p : CutoffParameters}
@@ -94,9 +83,6 @@ private theorem sum_range_ite_add_P6N {Nc N : ℕ} (a b : ℕ → ℝ) :
   · refine Finset.sum_congr rfl fun j _ => ?_
     rw [ite_eq_right (by omega), Nat.add_sub_cancel_left]
 
-/-- **`_P6N`（`SL:73` 窗口形）**：`SL:73_P6L` 的 `hslabs`/`hderG` 只在窗口 `[a, t]` 内要（guard
-`a ≤ v`，`a` 在 history 数据后、`hslabs` 前给出）；结论的链参数多一条 `a ≤ t - τ`（原证明在
-`[t - τ, t]` 上调 `BTCC:409`）。其余逐字。 -/
 theorem chain_traces_of_not_capWindowPoint_of_incomingSlab_window_P6N
     (H : RetainedCoreHistory.{u}) (hend : H.time (Fin.last H.eventCount) = H.horizon) {s : ℝ}
     (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
@@ -285,17 +271,6 @@ theorem chain_traces_of_not_capWindowPoint_of_incomingSlab_window_P6N
   refine ⟨H'.toHistory.activeStage u', ?_, ⟨⟨A.point, A.endpoint_eq, A.crossing⟩⟩⟩
   exact H'.toHistory.activeStage_time_le u'
 
-/-- consumer：`SL:73_P6L`（全 slab footprint 形）由窗口形取 `a = t - τ` 推回（丢 guard）。 -/
-example : type_of% @chain_traces_of_not_capWindowPoint_of_incomingSlab_P6L.{u} := by
-  intro H hend s G hG t ht hts p records hcan hscale hacc Ctime qcan Dcap Dstar θ phi hphi hpinch
-    hpinchG U hslabs hderG hDstar hDmodel y hnot Nc pc δc hpc0 hδc hchainc hchainUc Mc lamc hMc
-    hlamc N pp δ M τ h0 hδ hUpp hch hb hMcM hq hM1 hτ0 hτt
-  exact chain_traces_of_not_capWindowPoint_of_incomingSlab_window_P6N H hend G hG ht hts records
-    hcan hscale hacc hphi hpinch hpinchG U (t - τ)
-    (fun j first hf z hz B v hv _ hR => hslabs j first hf z hz B v hv hR)
-    (fun y hy v hv _ hR => hderG y hy v hv hR) hDstar hDmodel y hnot pc δc hpc0 hδc hchainc
-    hchainUc hMc hlamc N pp δ M τ h0 hδ hUpp hch hb hMcM hq hM1 hτ0 hτt le_rfl
-
 end RetainedCoreHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

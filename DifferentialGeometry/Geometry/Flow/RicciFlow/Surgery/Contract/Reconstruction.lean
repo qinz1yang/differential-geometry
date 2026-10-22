@@ -13,7 +13,7 @@ noncomputable section
 open Bundle Manifold Set Topology
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -158,5 +158,4 @@ theorem ballEmbeddingAmbientDiffeomorphism_of_ambientIsotopy
     h PUnit U o (fun _ : PUnit => e) (fun _ : PUnit => e') hd hd'
   exact ⟨H 1, hpres 1, fun x hx => hball PUnit.unit x hx⟩
 
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

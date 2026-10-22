@@ -1,30 +1,17 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySphereCutRelPlugMap
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySphereCutRelNeckApplications
 
-/-!
-# Chapter-14 assembly, relative COMPARE G4: the neck of the placed plug
-
-Lane ASM-L2e, group G4. The two necks around the cut spheres — in `W` the seam collar between the
-two shell charts, in the plug the seam collar between the two cap germs — correspond under the
-placed plug.
-
-* W side (`SphereCutCapped`, a fold off the caps `F`, shell charts `c`):
-  `fold_capCore_sphere`, `F_capCore_sphere` (half collars of the cut spheres), `F_ne_sphere`
-  (`F` misses the seam sphere), `F_shellChart_mem_neck` / `exists_shellChart_of_mem_neck` (the
-  shell charts below radius `1 + η` fill exactly the neck `S.collar (S² × (-(s₀₁+μ₁η), s₀₀+μ₀η))`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold Metric
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
@@ -33,18 +20,17 @@ namespace SphereCutCapped
 variable {W : CompactCarrier.{u}} {S : SphereSeam W} {n : ℕ} {E : BoundaryTori W n}
   (X : SphereCutCapped W S E)
 
-/-- A positive-height point of a cut-sphere half collar is off the caps. -/
 theorem capCore_sphere_not_mem_caps (j : Fin X.B.sphereCount) (z : ClosureSphere.{u}) {τ : ℝ}
     (hτ0 : 0 < τ) (hτ1 : τ < 1) :
-    X.capping.core (X.B.sphere j (z, halfPoint τ hτ0.le)) ∉ ⋃ i, range (X.capping.cap i) := by
+    X.capping.core (X.B.sphere j (z, halfSpacePoint τ hτ0.le)) ∉ ⋃ i, range (X.capping.cap i) := by
   intro hcap
   obtain ⟨i, hi⟩ := mem_iUnion.mp hcap
-  have hmem : X.capping.core (X.B.sphere j (z, halfPoint τ hτ0.le)) ∈
+  have hmem : X.capping.core (X.B.sphere j (z, halfSpacePoint τ hτ0.le)) ∈
       range X.capping.core ∩ range (X.capping.cap i) := ⟨⟨_, rfl⟩, hi⟩
   rw [X.capping.core_cap_intersection i] at hmem
   obtain ⟨z', hz'⟩ := hmem
   have he := X.core_injective' hz'
-  have hs1 : (z, halfPoint τ hτ0.le) ∈ (X.B.sphere j).source := by
+  have hs1 : (z, halfSpacePoint τ hτ0.le) ∈ (X.B.sphere j).source := by
     rw [X.B.sphere_source]
     exact hτ1
   have hs0 : ∀ k, (z', halfZero) ∈ (X.B.sphere k).source := by
@@ -68,20 +54,18 @@ variable {F : PartialDiffeomorph X.Q.model W.model X.Q.Carrier W.Carrier ∞}
 include hFs in
 theorem capCore_sphere_mem_source (j : Fin X.B.sphereCount) (z : ClosureSphere.{u}) {τ : ℝ}
     (hτ0 : 0 < τ) (hτ1 : τ < 1) :
-    X.capping.core (X.B.sphere j (z, halfPoint τ hτ0.le)) ∈ F.source := by
+    X.capping.core (X.B.sphere j (z, halfSpacePoint τ hτ0.le)) ∈ F.source := by
   rw [hFs]
   exact X.capCore_sphere_not_mem_caps j z hτ0 hτ1
 
 include hFs hF in
-/-- `F` on the half collar of the cut sphere of side `t`. -/
 theorem F_capCore_sphere (t : Fin 2) (z : ClosureSphere.{u}) {τ : ℝ} (hτ0 : 0 < τ) (hτ1 : τ < 1) :
-    F (X.capping.core (X.B.sphere (Fin.cast X.h2.symm t) (z, halfPoint τ hτ0.le))) =
+    F (X.capping.core (X.B.sphere (Fin.cast X.h2.symm t) (z, halfSpacePoint τ hτ0.le))) =
       S.collar (z, if t.val = 0 then τ else -τ) := by
   rw [hF _ (X.capCore_sphere_mem_source hFs _ z hτ0 hτ1)]
   exact X.spheres t z τ hτ0.le hτ1
 
 include hFs hF in
-/-- `F` misses the seam sphere. -/
 theorem F_ne_sphere {y : X.Q.Carrier} (hy : y ∈ F.source) (z : ClosureSphere.{u}) :
     F y ≠ S.collar (z, 0) := by
   intro he
@@ -102,13 +86,12 @@ variable {X} {t : Fin 2} {c : PartialDiffeomorph (𝓡 3) X.Q.model E3 X.Q.Carri
   (hs₀ : 0 < s₀) (hμ : 0 < μ) (hsμ : s₀ + μ < 1)
   (hshell : ∀ (z : sphere (0 : E3) 1) (r : ℝ) (hr : 1 ≤ r), r ≤ 2 →
     c (r • (z : E3)) = X.capping.core (X.B.sphere (Fin.cast X.h2.symm t)
-      (ULift.up z, halfPoint (s₀ + μ * (r - 1))
+      (ULift.up z, halfSpacePoint (s₀ + μ * (r - 1))
         (add_nonneg hs₀.le (mul_nonneg hμ.le (sub_nonneg.mpr hr))))))
   (hball : c '' ball 0 1 = range (X.capping.cap (Fin.cast X.h2.symm t)) ∪
     X.capping.core '' (X.B.sphere (Fin.cast X.h2.symm t) '' {p | p.2.val 0 < s₀}))
 
 include hFs hF hsμ hshell hball in
-/-- **The shell chart below radius `1 + η` lies in the neck.** -/
 theorem F_shellChart_mem_neck {η : ℝ} (hη0 : 0 ≤ η) (hη : η ≤ 1) {w : E3} (hw : ‖w‖ < 1 + η)
     (hcw : c w ∈ F.source) :
     ∃ (z : ClosureSphere.{u}) (τ : ℝ), 0 < τ ∧ τ < s₀ + μ * η ∧
@@ -121,7 +104,7 @@ theorem F_shellChart_mem_neck {η : ℝ} (hη0 : 0 ≤ η) (hη : η ≤ 1) {w :
       exact (hcw (mem_iUnion.mpr ⟨_, hcap⟩)).elim
     · have hp' : h.val 0 < s₀ := hp
       rcases (h.2 : 0 ≤ h.val 0).lt_or_eq with hpos | hzero
-      · have hh : h = halfPoint (h.val 0) h.2 := (halfPoint_eq_self h h.2 rfl).symm
+      · have hh : h = halfSpacePoint (h.val 0) h.2 := (halfPoint_eq_self h h.2 rfl).symm
         refine ⟨z, h.val 0, hpos, by nlinarith [mul_nonneg hμ.le hη0], ?_⟩
         rw [← hcwe, hh]
         exact X.F_capCore_sphere hFs hF t z hpos (by linarith)
@@ -155,17 +138,16 @@ theorem F_shellChart_mem_neck {η : ℝ} (hη0 : 0 ≤ η) (hη : η ≤ 1) {w :
     exact X.F_capCore_sphere hFs hF t _ hτ0 hτ1
 
 include hFs hF hshell hball in
-/-- **Every neck point of side `t` comes from the shell chart below radius `1 + η`.** -/
 theorem exists_shellChart_of_neck {η : ℝ} (hη0 : 0 ≤ η) (hη : η ≤ 1) (hsμη : s₀ + μ * η < 1)
     (z : ClosureSphere.{u}) {τ : ℝ} (hτ0 : 0 < τ) (hτ : τ < s₀ + μ * η) :
     ∃ w : E3, ‖w‖ < 1 + η ∧ c w ∈ F.source ∧
       F (c w) = S.collar (z, if t.val = 0 then τ else -τ) := by
   have hτ1 : τ < 1 := lt_trans hτ hsμη
   rcases lt_or_ge τ s₀ with hτs | hτs
-  · have hmem : X.capping.core (X.B.sphere (Fin.cast X.h2.symm t) (z, halfPoint τ hτ0.le)) ∈
+  · have hmem : X.capping.core (X.B.sphere (Fin.cast X.h2.symm t) (z, halfSpacePoint τ hτ0.le)) ∈
         c '' ball 0 1 := by
       rw [hball]
-      exact Or.inr ⟨_, ⟨(z, halfPoint τ hτ0.le), hτs, rfl⟩, rfl⟩
+      exact Or.inr ⟨_, ⟨(z, halfSpacePoint τ hτ0.le), hτs, rfl⟩, rfl⟩
     obtain ⟨w, hw, hwe⟩ := hmem
     refine ⟨w, by have := mem_ball_zero_iff.mp hw; linarith, ?_, ?_⟩
     · rw [hwe]
@@ -185,8 +167,8 @@ theorem exists_shellChart_of_neck {η : ℝ} (hη0 : 0 ≤ η) (hη : η ≤ 1) 
       change s₀ + μ * (1 + (τ - s₀) / μ - 1) = τ
       field_simp
       ring
-    have hpt : halfPoint (s₀ + μ * (r - 1))
-        (add_nonneg hs₀.le (mul_nonneg hμ.le (sub_nonneg.mpr hr1))) = halfPoint τ hτ0.le := by
+    have hpt : halfSpacePoint (s₀ + μ * (r - 1))
+        (add_nonneg hs₀.le (mul_nonneg hμ.le (sub_nonneg.mpr hr1))) = halfSpacePoint τ hτ0.le := by
       apply Subtype.ext
       apply PiLp.ext
       intro k
@@ -204,8 +186,6 @@ end Shell
 
 end SphereCutCapped
 
-/-! ### The plug side -/
-
 namespace SolidCapPlug
 
 variable {P : CompactCarrier.{u}} (Y : SolidCapPlug P)
@@ -218,7 +198,6 @@ theorem plugFold_core (y : Y.cut.C.Carrier) (_ : Y.cut.capping.core y ∈ Y.cut.
     Y.cut.capComplementFold (Y.cut.capping.core y) = Y.cut.fold y :=
   Y.cut.capComplementFold_core y
 
-/-- **The cap germ of the plug in the plug neck.** -/
 theorem capChart_neck (t : Fin 2) (z : sphere (0 : E3) 1) {r : ℝ} (hr1 : 1 < r)
     (hr : r < 1 + Y.germ) :
     Y.capChart t (r • (z : E3)) ∈ Y.cut.capComplementFold.source ∧
@@ -230,7 +209,6 @@ theorem capChart_neck (t : Fin 2) (z : sphere (0 : E3) 1) {r : ℝ} (hr1 : 1 < r
   exact ⟨Y.cut.capCore_sphere_mem_source Y.plugFold_source _ _ hτ0 hτ1,
     Y.cut.F_capCore_sphere Y.plugFold_source Y.plugFold_core t _ hτ0 hτ1⟩
 
-/-- The neck of the plug. -/
 def neckSet : Set P.Carrier := Y.seam.collar '' (univ ×ˢ Ioo (-(2 * Y.germ)) (2 * Y.germ))
 
 theorem isOpen_neckSet : IsOpen Y.neckSet := by
@@ -261,8 +239,6 @@ variable {W : CompactCarrier.{u}} {S : SphereSeam W} {n : ℕ} {E : BoundaryTori
   (Θ : Fin 2 → solidSet.{u} ≃ₘ⟮𝓡∂ 3, 𝓡∂ 3⟯ solidSet.{u})
   (h : ℝ ≃ₘ⟮𝓘(ℝ, ℝ), 𝓘(ℝ, ℝ)⟯ ℝ)
 
-/-- **The placed plug in `W`**: the reparametrised seam collar of `W` on the plug neck, the fold
-off the caps of `W` after the placed plug elsewhere. -/
 def placedPlugMap (y : P.Carrier) : W.Carrier :=
   haveI := Classical.propDecidable
   if y ∈ Y.neckSet then S.neckCollar h (Y.seam.collar.symm y)
@@ -288,7 +264,6 @@ theorem placedPlugMap_neck {z : ClosureSphere.{u}} {σ : ℝ} (hσ : |σ| < 2 * 
 
 variable {Ψ φ Θ}
 
-/-- The placed plug carries the cap charts onto the given ball charts. -/
 theorem placedMap_capChart {c : Fin 2 → PartialDiffeomorph (𝓡 3) X.Q.model E3 X.Q.Carrier ∞}
     (hmatch : ∀ t, ∀ x ∈ closedBall (0 : E3) 2,
       Ψ (c t x) = solidTubeFill (φ t) (Θ t (Y.solidChart t x)))
@@ -306,4 +281,4 @@ theorem placedMap_capChart {c : Fin 2 → PartialDiffeomorph (𝓡 3) X.Q.model 
 
 end SolidCapPlug
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

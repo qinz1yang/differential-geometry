@@ -6,11 +6,11 @@ import Mathlib.Algebra.Order.Group.Pointwise.Interval
 set_option autoImplicit false
 noncomputable section
 open Set Manifold DifferentialGeometry
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 theorem parabolicTime_initialScalar {tau0 Q : ℝ} (htau0 : 0 < tau0) (hQ : 0 < Q)
     (t u : ℝ) :
@@ -127,6 +127,6 @@ theorem PartialStandardSolution.twoStage_parabolic_normalization
     exact (mem_lifetimeInterval_carrier S.lifetime S.lifetime_pos _).mpr
       ⟨hwindow.1, (ENNReal.ofReal_le_ofReal hwindow.2).trans_lt htime.2⟩
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end

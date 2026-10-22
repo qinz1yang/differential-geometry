@@ -1,7 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SpatialNeckMetric
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CylinderAxialNormalization
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.EqualDimensionImmersion
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.LocalDiffeomorphEmbedding
+import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Embedding
 import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Pullback
 import DifferentialGeometry.Topology.Manifold.OpenSubtype
 
@@ -13,7 +13,7 @@ open Bundle Manifold Set
 open DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff _root_.Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 private local instance reflectionSphereDimension :
     Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
@@ -38,7 +38,6 @@ private theorem neckReflectionMap_smooth (epsilon : ℝ) :
   apply (ContMDiff.subtypeVal_comp_iff (spatialNeckBuffer epsilon) _).mp
   exact (cylinderAxialScale (-1) (by norm_num)).contMDiff.comp
     (contMDiff_subtype_val (I := SpatialNeckCylinderModel))
-
 
 def spatialNeckReflection (epsilon : ℝ) :
     spatialNeckBuffer epsilon ≃ₘ⟮SpatialNeckCylinderModel, SpatialNeckCylinderModel⟯
@@ -91,7 +90,6 @@ theorem spatialNeckReflection_image_core (epsilon : ℝ) :
       (spatialNeckReflection_core_iff epsilon x).mpr hx,
       spatialNeckReflection_involutive epsilon x⟩
 
-
 theorem spatialNeckReflection_mfderiv (epsilon : ℝ) (x : spatialNeckBuffer epsilon)
     (V : TangentSpace SpatialNeckCylinderModel x) :
     mfderiv SpatialNeckCylinderModel SpatialNeckCylinderModel
@@ -124,7 +122,6 @@ theorem spatialNeckReflection_mfderiv (epsilon : ℝ) (x : spatialNeckBuffer eps
   simp only [neg_one_mul] at hscale
   exact hvalue.symm.trans hscale
 
-
 theorem spatialNeckReflection_pullback_reference (epsilon : ℝ) :
     DifferentialGeometry.Diffeomorph.pullbackMetric
       (unitCylinderMetric.restrictOpen (spatialNeckBuffer epsilon))
@@ -152,7 +149,6 @@ theorem spatialNeckReflection_pullback_reference (epsilon : ℝ) :
     (spatialNeckBuffer epsilon) x v w
   exact (((hpull.trans hrestrict).trans hd).trans hpoint).trans
     ((hneg.trans hpos.symm).trans hright.symm)
-
 
 theorem spatialNeckReflection_metricDerivNormSupOn (epsilon : ℝ) (p : ℕ)
     (g : SmoothRiemannianMetric SpatialNeckCylinderModel (spatialNeckBuffer epsilon)) :
@@ -267,4 +263,4 @@ def reflect : SpatialNeckWitness h yStar p epsilon where
 
 end SpatialNeckWitness
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

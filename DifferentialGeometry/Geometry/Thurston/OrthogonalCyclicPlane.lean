@@ -1,12 +1,6 @@
 import Mathlib.Analysis.InnerProductSpace.Spectrum
 import DifferentialGeometry.Topology.ThreeManifold.StandardFactors
 
-/-!
-The symmetric part of a real orthogonal map supplies a unit recurrence vector. Freeness excludes
-fixed vectors for a nonidentity spherical action and forces an involution to be antipodal. A free
-element of order greater than two has two nondegenerate rotation blocks in an orthonormal basis.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -14,7 +8,7 @@ noncomputable section
 open Set Function DifferentialGeometry.Topology
 open scoped InnerProductSpace
 
-namespace GC.Geometry.SphericalCyclic
+namespace DifferentialGeometry.Geometry.SphericalCyclic
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
@@ -141,7 +135,6 @@ theorem exists_rotation_plane [FiniteDimensional ℝ E] [Nontrivial E]
   refine ⟨v, w, ?_, c, s, hs, by nlinarith [hss], hav, haw⟩
   simp [orthonormal_vecCons_iff, hv, hw, hvw]
 
-
 theorem exists_free_rotation_plane (G : SphericalSpaceFormGroup) (γ : G.group)
     (horder : 2 < orderOf γ) : ∃ v w : EuclideanSpace ℝ (Fin 4),
     Orthonormal ℝ ![v, w] ∧ ∃ c s : ℝ, 0 < s ∧ c ^ 2 + s ^ 2 = 1 ∧
@@ -156,7 +149,6 @@ theorem exists_free_rotation_plane (G : SphericalSpaceFormGroup) (γ : G.group)
   · intro x hx
     apply free_isometry_no_fixed_vector G (γ ^ 2) hγ2 x
     exact hx
-
 
 theorem exists_free_rotation_basis (G : SphericalSpaceFormGroup) (γ : G.group)
     (horder : 2 < orderOf γ) :
@@ -248,4 +240,4 @@ theorem exists_free_rotation_basis (G : SphericalSpaceFormGroup) (γ : G.group)
   · simpa [b, OrthonormalBasis.coe_mk, hB] using congrArg Subtype.val haz
   · simpa [b, OrthonormalBasis.coe_mk, hB] using congrArg Subtype.val haa
 
-end GC.Geometry.SphericalCyclic
+end DifferentialGeometry.Geometry.SphericalCyclic

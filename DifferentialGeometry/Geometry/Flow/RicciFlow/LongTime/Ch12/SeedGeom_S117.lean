@@ -7,27 +7,15 @@ import DifferentialGeometry.Geometry.Collapse.CurvatureScale
 
 set_option autoImplicit false
 
-/-!
-# CH12-S117 / G1a: geometry of a `[1/4, 3]`-quasi-isometric injective map out of the model ball
-
-Abstract in `(H, N, gb, f, U)`.  Given `f : H → N` smooth and injective on the open `U ⊇ B(o, 2R)` with
-`(1/4) h ≤ f^*gb ≤ 3 h` on `U`:
-* `edist_le_two_S117` : `d_gb(f o, f y) ≤ 2 d_h(o, y)` for `y ∈ B(o, ρ)`, `B(o, ρ) ⊆ U` (Lipschitz 2, `L² = 4 ≥ 3`);
-* `volume_lower_S117` : `vol_gb(f '' S) ≥ vol_h(S) / 8` for open `S ⊆ U` (`h ≤ 4 f^*gb`, `√(4³) = 8`);
-* `seed_geom_S117` : the three facts used by the LTF03 seed at `p' = f o`:
-  (cover) `B_gb(f o, a) ⊆ f '' B(o, 2R)` for `a ≤ R/8`; (volume) `vol_h B(o, a/2) / 8 ≤ vol_gb B_gb(f o, a)`;
-  (Lipschitz) `f '' B(o, 2R) ⊆ B_gb(f o, 4R)`.
--/
-
 noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.Manifold
   DifferentialGeometry.Geometry.Riemannian
   DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+  DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -80,11 +68,10 @@ theorem edist_le_two_S117 (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
   have hy' : riemannianEDistOf H.metric H.basepoint y < ENNReal.ofReal R'' :=
     lt_of_eq_of_lt (ENNReal.ofReal_toReal hdtop).symm
       ((ENNReal.ofReal_lt_ofReal_iff hR''0).mpr (by rw [hR'']; linarith))
-  have key := DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.edistOf_map_le_of_metric_upper_on_ball
+  have key := DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.edistOf_map_le_of_metric_upper_on_ball
     H.metric gb Φ H.basepoint y hR''0 (by norm_num : (0 : ℝ) < 2) hsource hupper hy'
   rw [hΦ] at key
   exact key
-
 
 theorem volume_lower_S117 (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
     [TopologicalSpace N] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N] [IsManifold (𝓡 3) ∞ N]
@@ -162,7 +149,7 @@ theorem volume_lower_S117 (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
     have hlo := hlow x.val x.2 v
     change H.metric.inner x.val v v ≤ _
     nlinarith
-  have hle := DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.riemannianVolumeMeasure_le_on gp
+  have hle := DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.riemannianVolumeMeasure_le_on gp
     (H.metric.restrictOpen U) hSopen.measurableSet (by norm_num : (0 : ℝ) < 4) hcmp
   rw [hS2] at hle
   have hc : ENNReal.ofReal (1 / 8) * ENNReal.ofReal (Real.sqrt ((4 : ℝ) ^ Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)))) ≤ 1 := by
@@ -181,8 +168,6 @@ theorem volume_lower_S117 (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
     _ ≤ 1 * _ := mul_le_mul' hc le_rfl
     _ = _ := one_mul _
 
-
-/-- The three facts about `f` near the base point used by the seed at `p' = f o`. -/
 theorem seed_geom_S117 (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
     [TopologicalSpace N] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N] [IsManifold (𝓡 3) ∞ N]
     [T3Space N] [SigmaCompactSpace N] (gb : SmoothRiemannianMetric (𝓡 3) N) (f : H.Carrier → N)
@@ -214,7 +199,7 @@ theorem seed_geom_S117 (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
     norm_num
     linarith
   refine ⟨?_, ?_, ?_⟩
-  · -- cover
+  ·
     have hq : H.basepoint ∈ riemannianBallOf H.metric H.basepoint (R / 2) := by
       change riemannianEDistOf H.metric H.basepoint H.basepoint < _
       rw [riemannianEDistOf_self]
@@ -224,7 +209,7 @@ theorem seed_geom_S117 (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
     have hcov := ball_cover_of_lower_S90 H gb f U hf hinj (δ := 3 / 4) (by norm_num) hlow'
       (R := R) (hclo.trans hRU) hq (A := a) (by rw [hsq]; linarith)
     exact hcov.trans (Set.image_mono hclo)
-  · -- volume
+  ·
     have ha2 : riemannianBallOf H.metric H.basepoint (a / 2) ⊆ riemannianBallOf H.metric H.basepoint (2 * R) :=
       riemannianBallOf_mono _ _ (by linarith)
     have hv := volume_lower_S117 H gb f U hf hinj hlow (isOpen_riemannianBallOf_S61 H (a / 2))
@@ -242,7 +227,7 @@ theorem seed_geom_S117 (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
           rw [← ENNReal.ofReal_mul (by norm_num)]
           congr 1
           ring
-  · -- Lipschitz
+  ·
     intro y hy
     have hd := edist_le_two_S117 H gb f U hf hinj hlow hup hRU hy
     change riemannianEDistOf gb (f H.basepoint) (f y) < ENNReal.ofReal (4 * R)
@@ -256,4 +241,4 @@ theorem seed_geom_S117 (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
           congr 1
           ring
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

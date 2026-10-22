@@ -8,7 +8,6 @@ noncomputable section
 namespace DifferentialGeometry.LocalDegree
 variable {d : ℕ}
 
-
 theorem euclideanSphereDegree_sphereMap_eq
     (f : EuclideanSpace ℝ (Fin (d + 1)) → EuclideanSpace ℝ (Fin (d + 1)))
     (x : EuclideanSpace ℝ (Fin (d + 1))) (R : ℝ)
@@ -47,7 +46,6 @@ def euclideanLocalDegree
     (x : EuclideanSpace ℝ (Fin (d + 1))) (h : isolatedZero f x) : ℤ :=
   euclideanSphereDegree (radiusSphereMap h.choose_spec)
 
-
 theorem euclideanLocalDegree_eq_sphereDegree
     {f : EuclideanSpace ℝ (Fin (d + 1)) → EuclideanSpace ℝ (Fin (d + 1))}
     {x : EuclideanSpace ℝ (Fin (d + 1))} (h : isolatedZero f x)
@@ -56,7 +54,6 @@ theorem euclideanLocalDegree_eq_sphereDegree
       euclideanSphereDegree (sphereMap f x R hR.continuousOn hR.nonzero r) :=
   (radius_degree_eq h.choose_spec hR).trans
     (euclideanSphereDegree_sphereMap_eq _ _ _ _ _ _ _)
-
 
 theorem euclideanLocalDegree_generator
     {f : EuclideanSpace ℝ (Fin (d + 1)) → EuclideanSpace ℝ (Fin (d + 1))}
@@ -68,7 +65,6 @@ theorem euclideanLocalDegree_generator
       euclideanLocalDegree f x h • euclideanSphereTopGenerator d := by
   rw [euclideanLocalDegree_eq_sphereDegree h hR r]
   exact euclideanSphereDegree_generator _
-
 
 theorem euclideanLocalDegree_congr
     {f g : EuclideanSpace ℝ (Fin (d + 1)) → EuclideanSpace ℝ (Fin (d + 1))}
@@ -96,11 +92,9 @@ theorem euclideanLocalDegree_congr
     rw [mem_closedBall, dist_eq_norm, add_sub_cancel_left, norm_smul,
       Real.norm_of_nonneg hr.le, norm_eq_of_mem_sphere v, mul_one])]
 
-
 theorem isolatedZero_euclidean_id :
     isolatedZero (fun y : EuclideanSpace ℝ (Fin (d + 1)) => y) 0 :=
   ⟨1, ⟨by norm_num, continuousOn_id, fun _ _ => Iff.rfl⟩⟩
-
 
 @[simp]
 theorem euclideanLocalDegree_id :

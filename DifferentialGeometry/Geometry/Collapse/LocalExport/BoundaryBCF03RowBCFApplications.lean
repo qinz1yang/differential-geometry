@@ -1,17 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBCF03RowBCF
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryFaceCountsBCF
 
-/-!
-# Consumers of the BCF03 G7 whole row (lane S-BCF03c, G30)
-
-* `bcf03_counts_of_rows_BCF`: the row's partition of every component of `∂M₂` together with the
-  counts G7' (`bcf03_counts_BCF03`, G11) on THAT partition: a sphere component has two disks, a
-  torus component none (FC40);
-* `boundaryGeometricExports74V32_of_rows_BCF`: the V32 exports of ANY v2b decomposition `dec`, with
-  the two fields `partition` (`hG7`) and `cuspFace` (`hdisk`) discharged by the row instead of
-  being hypotheses of `boundaryGeometricExports74b_of_rows_OBD`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -19,8 +8,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -49,9 +38,6 @@ namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-/-- **The row with the counts** (G7 then G7'): for every component of `∂M₂` there is a partition
-with the frozen disk and piece identification, and every partition has two disks on a sphere and
-none on a torus. -/
 theorem bcf03_counts_of_rows_BCF {Bs : BoundaryGaf02BasesV2 C.toChain}
     (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) (Z : BoundaryActualZeroDomains_BIFc C.toChain Bs)
     {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
@@ -88,9 +74,6 @@ theorem bcf03_counts_of_rows_BCF {Bs : BoundaryGaf02BasesV2 C.toChain}
       hσs hσs1 hb hs hβ2 hσL hbη h3b hbH hLΛ hμΔ h3βc hγ hγ34 hC hG6 hG6c).1 x hx
   exact hpartition.imp fun P hP => ⟨hP.1, hP.2, Kc.bcf03_counts_BCF03 x hx⟩
 
-/-- **The V32 exports of a v2b decomposition from the rows**: `hG7` (partition) and `hdisk`
-(cusp branch) of `boundaryGeometricExports74b_of_rows_OBD` are produced by the BCF03 row; the corner
-record enters as the V32 record (`hG6c`), the exports are the V32 exports. -/
 theorem boundaryGeometricExports74V32_of_rows_BCF
     (dec : BoundaryActualDecompositionV2b C.toChain) (hεr : εr < 1 / 2) {rd : ℝ} (hrd : 0 < rd)
     (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)

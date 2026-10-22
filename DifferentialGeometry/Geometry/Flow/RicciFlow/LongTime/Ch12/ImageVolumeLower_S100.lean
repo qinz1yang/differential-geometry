@@ -2,32 +2,23 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ThinBarrierTra
 
 set_option autoImplicit false
 
-/-! # CH12-S100 G1: image-volume LOWER bound for one model datum.
-
-Mirror of `bufferedMap_image_volume_le_O27` (upper bound): for an open set `S` inside the closed
-ball `B(y, R)` with `y ∈ B(base, 1/acc t)`, `R ≤ 1/acc t` and `acc t ≤ 1/8`, the normalised volume
-of `mp t ht '' S` is at least `(2/3)` times the model volume of `S`.  The constant comes from
-`(1 - acc) h ≤ pullback`, hence `h ≤ (8/7) pullback`, and `riemannianVolumeMeasure_le_on`
-(`sqrt ((8/7)^3) ≤ 3/2`).  Source of the metric lower bound: `bufferedMap_metric_lower_O27`. -/
-
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology Set Filter
-open Manifold GC.LongTime DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry.RicciFlow.Surgery.Topology Set Filter
+open Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff ENNReal Topology
 universe u
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g} {K : ℕ}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
   {Hm : FiniteVolumeHyperbolicModel.{u}} {st : ℝ} {acc : ℝ → ℝ}
   {dom : ℝ → TopologicalSpace.Opens Hm.Carrier}
   {mp : (t : ℝ) → st ≤ t → Hm.Carrier → (postStage F.observation t).Carrier}
 
-/-- **G1.**  Image-volume lower bound (single model datum, Jacobian factor `2/3`). -/
 theorem image_volume_lower_S100 (hst : 0 < st) (hD : ((∀ t (ht : st ≤ t), ContMDiffOn (𝓡 3) (𝓡 3) ∞ (mp t ht) (dom t)) ∧
       (∀ t (ht : st ≤ t), IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : dom t => mp t ht x)) ∧
       (∀ t, st ≤ t → riemannianBallOf Hm.metric Hm.basepoint (2 * (acc t)⁻¹) ⊆ dom t) ∧
@@ -103,7 +94,7 @@ theorem image_volume_lower_S100 (hst : 0 < st) (hD : ((∀ t (ht : st ≤ t), Co
       (mul_le_mul_of_nonneg_right hδ' hnn).trans hlo
     change (Hm).metric.inner x.val v v ≤ _
     nlinarith
-  have hle := DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.riemannianVolumeMeasure_le_on gp
+  have hle := DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.riemannianVolumeMeasure_le_on gp
     ((Hm).metric.restrictOpen (dom t)) hSopen.measurableSet (by norm_num : (0 : ℝ) < 8 / 7) hcomp
   rw [hS2] at hle
   have hc : ENNReal.ofReal (2 / 3) * ENNReal.ofReal (Real.sqrt ((8 / 7 : ℝ) ^ Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)))) ≤ 1 := by
@@ -122,4 +113,4 @@ theorem image_volume_lower_S100 (hst : 0 < st) (hD : ((∀ t (ht : st ≤ t), Co
     _ ≤ 1 * _ := mul_le_mul' hc le_rfl
     _ = _ := one_mul _
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

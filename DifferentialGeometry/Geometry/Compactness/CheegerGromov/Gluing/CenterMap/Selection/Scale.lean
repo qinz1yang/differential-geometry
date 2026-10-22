@@ -1,7 +1,6 @@
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.Bounds
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.ChartFamily
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Uniform.HatBounds
-
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Covering.ExponentialBallCovering
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Transition.Refinement
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.MetricCompactness.Assumptions
@@ -9,6 +8,7 @@ import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.AtomWeight
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.AtomWeights.Subsequence
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Transition.Pairwise
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Source.Cover
+
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
@@ -500,7 +500,6 @@ theorem NormalRadiusProfile.sigmaCenterTail
           (seqCenterD hd P L n (gamma : Nat)) :=
         (h.mul_lambda_lt_exp (D := D) (c := 16)
           (R := seqRadius hd D P (L.φ n) (gamma : Nat)) hD h16 hx).le
-
 
 end CheegerGromovCompactness
 end DifferentialGeometry

@@ -122,7 +122,6 @@ private theorem exists_continuous_kernel_frame : ∀ {d r' s : ℕ} (K : Set (Fi
   rw [hrange y hy, LinearMap.mem_ker, Matrix.mulVecLin_apply] at h
   exact h
 
-
 private theorem linearIndependent_finCons_of_kernel_and_orthogonal : ∀ {N m' r : ℕ} (hN : N = m' + 1) (A : Matrix (Fin r) (Fin (n - 1)) ℝ)
     (x h : Fin (n - 1) → ℝ) (F : Fin m' → Fin (n - 1) → ℝ) (S : Fin N → Fin (n - 1) → ℝ),
     (∀ i : Fin N, S i = if hi : (i : ℕ) = 0 then h else F ⟨(i : ℕ) - 1, by omega⟩) →
@@ -159,7 +158,6 @@ private theorem linearIndependent_finCons_of_kernel_and_orthogonal : ∀ {N m' r
       · simpa using hAF j
     exact hAx (by simpa using hle hmem)
 
-
 private theorem linearIndependent_of_orthogonal_cons : ∀ {d N m' : ℕ} (hN : N = m' + 1) (h : Fin d → ℝ) (F : Fin m' → Fin d → ℝ)
     (S : Fin N → Fin d → ℝ),
     (∀ i : Fin N, S i = if hi : (i : ℕ) = 0 then h else F ⟨(i : ℕ) - 1, by omega⟩) →
@@ -186,7 +184,6 @@ private theorem linearIndependent_of_orthogonal_cons : ∀ {d N m' : ℕ} (hN : 
     exact hhF i
   exact hh0 (dotProduct_self_eq_zero.1 (hle hmem))
 
-
 private theorem sign_eq_of_continuousOn_nonzero : ∀ (φ : ℝ → ℝ) (a' b' : ℝ), a' ≤ b' → ContinuousOn φ (Icc a' b') →
     (∀ t ∈ Icc a' b', φ t ≠ 0) → SignType.sign (φ a') = SignType.sign (φ b') := by
   classical
@@ -200,7 +197,6 @@ private theorem sign_eq_of_continuousOn_nonzero : ∀ (φ : ℝ → ℝ) (a' b' 
   · obtain ⟨t, ht, hφt⟩ := intermediate_value_Icc' hab hc ⟨hb'.le, ha'.le⟩
     exact absurd hφt (h0 t ht)
   · rw [sign_pos ha', sign_pos hb']
-
 
 private theorem sign_blockMat_mul_kernel_complement {ℓ k : ℕ} (hℓn : ℓ ≤ n - 1)
     (hk : k = ℓ) (A : Matrix (Fin k) (Fin (n - 1)) ℝ)
@@ -295,7 +291,6 @@ private theorem sign_blockMat_mul_kernel_complement {ℓ k : ℕ} (hℓn : ℓ �
   rw [Matrix.det_reindex_self, Matrix.det_fromBlocks_zero₁₂, Matrix.det_mul] at h1
   rw [← sign_mul, mul_comm, h1, sign_mul, sign_pos hGm, mul_one]
 
-
 private theorem mfderiv_comp_eq_zero_of_constant_path (ψ : (Fin 2 → ℝ) → M) : ∀ {F : Type} [NormedAddCommGroup F] [NormedSpace ℝ F] (G : M → F) (C : F)
     (y : Fin 2 → ℝ) (γ : ℝ → Fin 2 → ℝ) (u : Fin 2 → ℝ),
     MDifferentiableAt I 𝓘(ℝ, F) G (ψ y) → MDifferentiableAt 𝓘(ℝ, Fin 2 → ℝ) I ψ y →
@@ -317,7 +312,6 @@ private theorem mfderiv_comp_eq_zero_of_constant_path (ψ : (Fin 2 → ℝ) → 
   calc _ = (mfderiv I 𝓘(ℝ, F) G (ψ (γ 0))) ((mfderiv 𝓘(ℝ, Fin 2 → ℝ) I ψ (γ 0))
         (((1 : ℝ →L[ℝ] ℝ).smulRight u) 1)) := by rw [h6]
     _ = 0 := h5
-
 
 private theorem continuousOn_mfderiv_apply_tangent_family : ∀ {r : ℕ} (G : M → EuclideanSpace ℝ (Fin r)) (O : Set M), IsOpen O →
     ContMDiffOn I 𝓘(ℝ, EuclideanSpace ℝ (Fin r)) ∞ G O → ∀ {d : ℕ} (S : Set (Fin d → ℝ))
@@ -342,7 +336,6 @@ private theorem continuousOn_mfderiv_apply_tangent_family : ∀ {r : ℕ} (G : M
   rw [tangentMapWithin_eq_tangentMap (hO.uniqueMDiffOn _ (hφ hy))
     ((hG.contMDiffAt (hO.mem_nhds (hφ hy))).mdifferentiableAt (by simp))]
   rfl
-
 
 theorem whitney_corner_frames (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : GradientLikeStrip I f a b crit)
     {p q : M} (hp : p ∈ crit) (hq : q ∈ crit) {ℓ : ℕ} (hkp : (D.chart p hp).k = ℓ)
@@ -1475,7 +1468,6 @@ theorem whitney_corner_frames (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradi
   · simp only [hSLdef, ↓reduceDIte]
   · simp only [hSRdef, ↓reduceDIte]
     rfl
-
 
 end GradientLikeStrip
 

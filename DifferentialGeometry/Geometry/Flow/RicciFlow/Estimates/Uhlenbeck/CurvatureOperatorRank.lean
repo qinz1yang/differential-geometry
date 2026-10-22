@@ -16,7 +16,7 @@ open DifferentialGeometry.Geometry.Curvature.DimensionThree
 open DifferentialGeometry.Geometry.Operator
 open scoped Manifold ContDiff Topology RealInnerProductSpace
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -688,4 +688,4 @@ theorem exists_uhlenbeck_isometry_with_curvatureOperator_rank_and_kernel
       curvature_pullback_rank_and_kernel S hS hdim isOpen_Ioo hJD hT hTJ
         ι hsmooth hmetric hode hR⟩
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

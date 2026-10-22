@@ -1,38 +1,23 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ConeEndRayScalarBound
 import DifferentialGeometry.Geometry.Comparison.RadialHessianLowerBound
 
-/-!
-# CH12-O39, group 2: B3 in cone-end form — the tree's punctured-cone end along a neck ray
-
-`[FROZEN v2] CH12-O39 B3` (finding D4): the cone structure that the cone exclusion
-(`rescaled_end_cone_exclusion`, `final_slab_punctured_cone_end_exclusion`) consumes is the tree's
-punctured-cone end data (`PuncturedConeApproximation` at the completion point, compact punctured
-closed ball, points `x n → q_W` with `c ≤ R d² ≤ B`).  `cone_end_of_ray_necks_O39` produces it from
-the B1 + B2 data in O38's form (`Rm ≥ 0` as `SectionalBoundedBelowAt gL · 0`, the unit-speed ray
-`γ` on `[0, ρ)` written with `riemannianEDistOf`, `R(γ t) → ∞` as `t → ρ⁻`, spatial necks along
-`[t₀, ρ)`), on a limit carrying a metric-space structure with `edist = riemannianEDistOf gL`;
-the completion point `q` is constructed (Cauchy ray).  Proof: the tree theorem
-`exists_punctured_cone_end_of_spatial_necks_with_ray_scalar_bound` (ConeEndRayScalarBound.lean).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Topology
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian Set Filter Topology
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Perelman
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- **B3 (cone-end form) from B1 + B2 data.** -/
 theorem cone_end_of_ray_necks_O39
     {M : Type u} [MetricSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
     (gL : SmoothRiemannianMetric I3 M)
@@ -116,4 +101,4 @@ theorem cone_end_of_ray_necks_O39
     exists_punctured_cone_end_of_spatial_necks_with_ray_scalar_bound gL hmetric hρ ha hsmall
       hsec g hg hblow' q hq hnecks'⟩
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

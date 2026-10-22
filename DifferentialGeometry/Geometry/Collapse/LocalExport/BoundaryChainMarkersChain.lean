@@ -1,19 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainMarkersNear
 
-/-!
-# BCG03: (ZM) and (AM0) on the boundary chain over the v2 slot (BAUG-Dd)
-
-Targets A3d / A3e (`TargetsBoundary-A-v3.lean.txt`; review 69 D69-5, draft 61 D61-7
-`prefix_am0`, `segment_am0`): for every chain `C` on augmented data with the V3 plane specs over the
-ACTUAL v2 slot and the six register inequalities of the comparability (`0 ≤ Λ`, `1 ≤ Δ`,
-`10⁶ΔΛ < 10⁻⁵`, `0 ≤ V`, `0 < β 1`, `0 < b`):
-
-* `markerCutoffW_val_BAUGD`: the W-extended marker cutoff is the stored block cutoff on `W°`;
-* **`BoundaryGaf02Chain.markers_V2_BAUGD`**: markers with `ρ(c_m) < ρ(q)/16` vanish at `g₁, g₂, g₃`;
-  (AM0) at every prefix `g_k` (`k = 0, …, 3`) and on the whole segment `[F_∂ p, E p]`, off the
-  marker support, on all of `W`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -21,8 +7,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -44,7 +30,6 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {δn : ℝ} {n : ℕ} {B : NearlyCuspidalBoundary W g K δn}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
 
-/-- The W-extended marker cutoff restricts on `W°` to the stored block cutoff of its tag. -/
 theorem BoundarySupplyCore.markerCutoffW_val_BAUGD
     (S : BoundarySupplyCore K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ
       Λz W g δn n B oM) (m : S.MarkerIdx_BAUGC) (q : W.pieceInterior ⊤) :
@@ -63,7 +48,6 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
   (C : BoundaryGaf02Chain DP.toBoundaryAugmentedData Kj Ξ Sg eg c cw bcut bder κ)
 
 include C in
-/-- The positivity and size facts of the chain's budgets used by the marker kernels. -/
 theorem budgets_V2_BAUGD :
     0 ≤ c 0 ∧ c 0 ≤ 1 / 512 ∧ 0 ≤ c 1 ∧ c 1 ≤ 1 / 512 ∧ 0 ≤ c 2 ∧ c 2 ≤ 1 / 512 ∧
       c 0 ≤ 3 * Sg 1 / 10 ∧ c 1 ≤ 3 * Sg 2 / 10 := by
@@ -83,7 +67,6 @@ theorem budgets_V2_BAUGD :
   exact ⟨hc0p, hN.2.2.1, hc1p, hN.2.2.2.2.2.2.2.1, hc2p, hN.2.2.2.2.2.2.2.2.2.2.2.2.1,
     hN.2.2.2.2.2.1, hN.2.2.2.2.2.2.2.2.2.2.1⟩
 
-/-- (ZM) at `g₁` and (AM0) on `[F_∂ p, g₁ p]` on the chain. -/
 theorem markers_one_V2_BAUGD (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ) (hΛΔ : 1000000 * Δ * Λ < 1 / 100000)
     (hV : 0 ≤ V) (hβ1 : 0 < β 1) (hb : 0 < b) :
     (∀ (q : W.Carrier) (m : S.MarkerIdx_BAUGC),
@@ -99,7 +82,6 @@ theorem markers_one_V2_BAUGD (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ) (hΛΔ : 1000000
   simp only [C.g₁_apply_V2_BAUGD]
   exact h
 
-/-- (ZM) at `g₁, g₂` and (AM0) on `[F_∂ p, g₂ p]` on the chain. -/
 theorem markers_two_V2_BAUGD (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ) (hΛΔ : 1000000 * Δ * Λ < 1 / 100000)
     (hV : 0 ≤ V) (hβ1 : 0 < β 1) (hb : 0 < b) :
     (∀ (q : W.Carrier) (m : S.MarkerIdx_BAUGC),
@@ -122,7 +104,6 @@ theorem markers_two_V2_BAUGD (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ) (hΛΔ : 1000000
   simp only [C.g₂_apply_V2_BAUGD, C.g₁_apply_V2_BAUGD]
   exact ⟨h.2.1, h.2.2⟩
 
-/-- (ZM) at `E = g₃` and (AM0) on `[F_∂ p, E p]` on the chain. -/
 theorem markers_three_V2_BAUGD (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ) (hΛΔ : 1000000 * Δ * Λ < 1 / 100000)
     (hV : 0 ≤ V) (hβ1 : 0 < β 1) (hb : 0 < b) :
     (∀ (q : W.Carrier) (m : S.MarkerIdx_BAUGC),
@@ -151,9 +132,6 @@ theorem markers_three_V2_BAUGD (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ) (hΛΔ : 10000
   simp only [C.E_apply_V2_BAUGD, C.g₂_apply_V2_BAUGD, C.g₁_apply_V2_BAUGD]
   exact ⟨h.2.2.1, h.2.2.2⟩
 
-/-- **(ZM) and (AM0) on the boundary chain** (A3d / A3e content): small markers vanish at the stage
-outputs `g₁, g₂, g₃`; off the marker support, `|v_m| ≤ ρ(c_m)/32` at every prefix `g_k` and on the
-segment `[F_∂ p, E p]`. -/
 theorem markers_V2_BAUGD (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ) (hΛΔ : 1000000 * Δ * Λ < 1 / 100000)
     (hV : 0 ≤ V) (hβ1 : 0 < β 1) (hb : 0 < b) :
     (∀ (k : Fin 3) (q : W.Carrier) (m : S.MarkerIdx_BAUGC),
@@ -187,8 +165,6 @@ section Raw
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ
   Λz θ W g δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
 
-/-- **Consumer: BAUG-PSI's (ZM) input of `ψ₁` at the raw first stage output** (`hZM` of
-`cutoffOne_binding_BAUGP2` with `f = Ψ₀ ∘ F_∂` written through the slot `σ₀`). -/
 theorem edge_zm_raw_BAUGD (DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg)
     (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ) (hΛΔ : 1000000 * Δ * Λ < 1 / 100000) (hV : 0 ≤ V) (hβ1 : 0 < β 1)
     (hb : 0 < b) {Kj : ℕ} {Ξ₀ cw₀ : ℝ}
@@ -206,8 +182,6 @@ theorem edge_zm_raw_BAUGD (DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD 
   (markers_stage_one_BAUGD DP hΛ hΔ1 hΛΔ hV hβ1 hb σ₀ hsg₀ hsgΞ₀ hloc₀ hE hE512 hcum).2
     (.inr (.inr j)) p hj _ (right_mem_segment ℝ _ _)
 
-/-- **Consumer: BAUG-PSI's (ZM) input of `ψ₂` at the raw second stage output** (`hZM` of
-`cutoffTwo_binding_BAUGP2` with `f = Ψ₁ ∘ Ψ₀ ∘ F_∂` written through the slots). -/
 theorem slim_zm_raw_BAUGD (DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg)
     (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ) (hΛΔ : 1000000 * Δ * Λ < 1 / 100000) (hV : 0 ≤ V) (hβ1 : 0 < β 1)
     (hb : 0 < b) {Kj : ℕ} {Ξ₀ cw₀ Ξ₁ cw₁ : ℝ}

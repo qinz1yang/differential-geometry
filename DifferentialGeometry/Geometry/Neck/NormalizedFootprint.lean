@@ -9,10 +9,10 @@ noncomputable section
 open Set Manifold
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 universe u
 
@@ -112,7 +112,6 @@ theorem NormalizedNeck.exists_compact_long_neck_footprint
   have hs := nk.scalar_bounds_on_image_window (image_mono hslab hx)
   rw [← N.scale_scalar] at hs
   constructor <;> nlinarith [N.scale_pos]
-
 
 theorem NormalizedNeck.exists_buffered_long_neck_region
     {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
@@ -221,9 +220,9 @@ theorem NormalizedNeck.exists_buffered_long_neck_region
   refine ⟨U,K,hUexact,hKexact,hU,hUconn,hK,hKconn,hUK,?_,hchartU,hinner,hUouter,hcball,hball,houter,hscalar⟩
   exact ⟨(nk.center,0),⟨mem_univ _,by constructor <;> linarith only [ha0]⟩,nk.center_eq⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeModel ∞ M] [T2Space M]
@@ -283,4 +282,4 @@ theorem NormalizedNeck.isConnected_interior_image_closedSlab
     simp only [mem_preimage, mem_prod, mem_univ, true_and, mem_Ioo, mem_ofPred_eq]
   exact hset ▸ hc.image N.chart N.chart.continuous.continuousOn
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

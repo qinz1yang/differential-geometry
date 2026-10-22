@@ -2,18 +2,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SliceBCBDGua
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6AnchorFinalSlabP6M
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6KernelsNoJ10P6JG3
 
-/-!
-# guarded `hder / hgrad` 槽的 final-slab 孪生（O-CH11-G9SHIFT G5，后缀 `_G9S`）
-
-BCBD-A2 G5（`P6SliceBCBDGuardSupplyA2B`）的 `hderSelG / hgradG` 在 σ 落 final slab
-（`time (Fin.last _) < t n < horizon`）时的换帧：中心 slab `(event (j n)).incoming` ↦ `G n`
-（`hG : G n = finalSlab.restrictIncoming …`，P6M 同款写法），`(j n).castSucc` ↦ `Fin.last _`，
-stage 识别用 `activeStage_eq_last_of_time_last_le` 与 `stageMetric_last_of_lt`
-（四个桥引理 `mem_ball_final / scalar_final / witness_final / deriv_final` 为 P6M private 版的公开副本）。
-`hdistWG` 陈述帧通用（只含 `activeStage v = activeStage σ`），原样作 binder，
-由 final 同 slab c⋆ stay（`stay_cstar_final_P6HK`）付。生成器 `gen/genF1.py`。无新分析、无新 binder。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -21,18 +9,17 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Integral.Measure DifferentialGeometry.Geometry.Collapse
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 namespace RetainedCoreHistory
 
-/-- 球成员：final slab incoming 度量 → `stageMetric m`（`_G9S`，P6M private 版的公开副本）。 -/
 theorem mem_ball_final_G9S (K : RetainedCoreHistory.{u})
     (hfin : K.time (Fin.last K.eventCount) < K.horizon)
     (G : (K.stage (Fin.last K.eventCount)).IncomingSlab (K.time (Fin.last K.eventCount)) K.horizon)
@@ -48,7 +35,6 @@ theorem mem_ball_final_G9S (K : RetainedCoreHistory.{u})
   rw [ObservedHistory.stageMetric_last_of_lt (H := K.toHistory) (h := hfin)]
   exact h
 
-/-- 标量 `stageMetric m` ↔ final slab incoming（`_G9S`）。 -/
 theorem scalar_final_G9S (K : RetainedCoreHistory.{u})
     (hfin : K.time (Fin.last K.eventCount) < K.horizon)
     (G : (K.stage (Fin.last K.eventCount)).IncomingSlab (K.time (Fin.last K.eventCount)) K.horizon)
@@ -62,7 +48,6 @@ theorem scalar_final_G9S (K : RetainedCoreHistory.{u})
   rw [ObservedHistory.stageMetric_last_of_lt (H := K.toHistory) (h := hfin)]
   rfl
 
-/-- witness `stageMetric m` → final slab incoming（`_G9S`）。 -/
 theorem witness_final_G9S (K : RetainedCoreHistory.{u})
     (hfin : K.time (Fin.last K.eventCount) < K.horizon)
     (G : (K.stage (Fin.last K.eventCount)).IncomingSlab (K.time (Fin.last K.eventCount)) K.horizon)
@@ -78,7 +63,6 @@ theorem witness_final_G9S (K : RetainedCoreHistory.{u})
   rw [ObservedHistory.stageMetric_last_of_lt (H := K.toHistory) (h := hfin)] at h
   exact h
 
-/-- 时间导数 `stageMetric m` → final slab incoming（`_G9S`）。 -/
 theorem deriv_final_G9S (K : RetainedCoreHistory.{u})
     (hfin : K.time (Fin.last K.eventCount) < K.horizon)
     (G : (K.stage (Fin.last K.eventCount)).IncomingSlab (K.time (Fin.last K.eventCount)) K.horizon)
@@ -96,8 +80,6 @@ theorem deriv_final_G9S (K : RetainedCoreHistory.{u})
 
 end RetainedCoreHistory
 
-/-- **guarded `hder` 槽（`_A2B`，PROVED ⇐ hgood + `hdistWG`）**：
-`hderSel_of_selection_sameSlab_Cg_P6JG3` 逐字，`hdistW` 与结论都加 c⋆ guard。 -/
 theorem ObservedHistory.hderSelGF_of_selection_sameSlab_Cg_G9S
     {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
     {K : ℕ → RetainedCoreHistory.{u}}
@@ -217,8 +199,6 @@ theorem ObservedHistory.hderSelGF_of_selection_sameSlab_Cg_G9S
     exact hv.1
   exact (K n).deriv_final_G9S hfin (G n) (hG n) hvact.symm v x _ hptx (hgoodv.2 htv hvh)
 
-/-- **guarded `hgrad` 槽（`_A2B`，PROVED ⇐ hgood + `hdistWG`）**：
-`hgrad_of_selection_sameSlab_Cg_P6CD` 逐字，`hdistW` 与结论都加 c⋆ guard。 -/
 theorem ObservedHistory.hgradGF_of_selection_sameSlab_Cg_G9S
     {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
     (hC2 : 0 ≤ C2')
@@ -342,4 +322,4 @@ theorem ObservedHistory.hgradGF_of_selection_sameSlab_Cg_G9S
   rw [Real.coe_toNNReal _ hC2]
   exact W.gradient w
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

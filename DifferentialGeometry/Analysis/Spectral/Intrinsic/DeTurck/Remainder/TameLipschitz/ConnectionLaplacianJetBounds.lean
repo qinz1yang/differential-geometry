@@ -35,12 +35,12 @@ import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckLie.FirstOrder
 import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckLie.SecondOrderTerm.L2JetBound
 import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Bounds.IteratedCovariantDerivative
 import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.PalatiniDecomposition.TameEstimates
+
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.Analysis.Sobolev
+open DifferentialGeometry.RicciFlow DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
-
 
 noncomputable section
 
@@ -55,7 +55,7 @@ open DifferentialGeometry.TensorMetric (norm_eq_sqrt_tensorInnerPointwise rieman
   riemannianFiberNormSq_nonneg riemannianFiberNormSq_zero tensorInnerPointwise_smul_left
   tensorInnerPointwise_smul_right)
 
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.Analysis.Sobolev
+open DifferentialGeometry.RicciFlow DifferentialGeometry.Analysis.Sobolev
     DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
 open DifferentialGeometry.Integral.L2
@@ -78,8 +78,8 @@ open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
   unitModel_basis_expand_two unitModel_eq_ccTensorBilin_local operatorFieldApplication_zero_left_local ccTensor02Symm
   ccTensor02Symm_sub smoothCcTensorBilinForm_ccTensor02Symm iteratedCovGrad_ccTensor02Symm_eq domDomCongrSection
   riemannianFiberNormSq_iteratedCovGrad_domDomCongrSection)
-open DifferentialGeometry.PDE.DeTurck (deTurckVF)
-open DifferentialGeometry.PDE.DeTurck.RicciLinearization
+open DifferentialGeometry.RicciFlow.DeTurck (deTurckVF)
+open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
   (metricPerturbationPathDomain metricPerturbationPathDomain_isOpen Icc_subset_metricPerturbationPathDomain linearizedRicciAt
   ricciTensor_realized_sub_eq_integral_linearizedRicci linearizedRicciAt_eq_deriv_chartSum_on_Ioo
   realizedRicciChartSum
@@ -225,7 +225,6 @@ private theorem pointwiseTensorCurv_iteratedCovGrad_fiberNormSq_jet_le
         · exact mul_le_mul_of_nonneg_left
             (mul_le_mul_of_nonneg_left hsubdR (hccdR_nn p)) (by norm_num)
     _ = (2 * ccR p + 2 * ccdR p) * FULL := by ring
-
 
 omit [SigmaCompactSpace M] in
 private theorem iteratedRoughLapGrad_commutator_fiberNormSq_jet_le
@@ -864,7 +863,7 @@ theorem tensorSectionRealizeMetric_ccTensor02Symm_eq
       (ccTensorBilinSymm (I := I) g₀ (ccTensor02Symm (I := I) g₀ T)) δ₁) :
     tensorSectionRealizeMetric (I := I) g₀ (ccTensor02Symm (I := I) g₀ T) hδ₁_lt hδ₁ =
       tensorSectionRealizeMetric (I := I) g₀ T hδ_lt hδ := by
-  refine DifferentialGeometry.PDE.DeTurck.RicciLinearization.riemannianMetric_eq_of_inner
+  refine DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization.riemannianMetric_eq_of_inner
     _ _ (fun b u z => ?_)
   rw [tensorSectionRealizeMetric_inner, tensorSectionRealizeMetric_inner,
     ccTensorBilinSymm_ccTensor02Symm_app (I := I) g₀ T b u z]

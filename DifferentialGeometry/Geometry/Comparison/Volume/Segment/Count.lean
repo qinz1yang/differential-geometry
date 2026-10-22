@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Polar.Basic
 import DifferentialGeometry.Geometry.Comparison.Volume.Packing
 import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Properties
+
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false

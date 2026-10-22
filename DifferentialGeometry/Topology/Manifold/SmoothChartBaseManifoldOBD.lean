@@ -1,19 +1,5 @@
 import DifferentialGeometry.Topology.Manifold.SmoothChartEmbeddingPieceOBD
 
-/-!
-# A subset with embedded parametrizations at each point is a smooth manifold (lane S-BD2, `_OBD`)
-
-Stage bases of the boundary landing. A subset `B` of a finite-dimensional normed space `H`, with at
-every point `y ∈ B` a smooth topological embedding `σ : E → H` (injective differential, `σ 0 = y`)
-onto `B ∩ O`
-    (`O` open) — the `SmoothProductChartAt_BIFc` data of the whole-fibre layer — is a smooth
-`E`-manifold, the inclusion is smooth, and a map into `B` is smooth as soon as its composite with
-the inclusion is.
-
-* **`exists_smoothChartedBase_OBD`**: `∃ ChartedSpace E B`, `IsManifold 𝓘(ℝ, E) ∞ B`, smooth
-  inclusion, and the smoothness of maps into `B` from the smoothness of their composite.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -26,7 +12,6 @@ namespace DifferentialGeometry.Topology.Manifold
 variable {H E : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H] [FiniteDimensional ℝ H]
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
-/-- **A subset with embedded parametrizations is a smooth manifold.** -/
 theorem exists_smoothChartedBase_OBD (B : Set H)
     (hchart : ∀ y ∈ B, ∃ (σ : E → H) (O : Set H), σ 0 = y ∧ ContDiff ℝ ∞ σ ∧ IsEmbedding σ ∧
       (∀ x, Injective (fderiv ℝ σ x)) ∧ IsOpen O ∧ range σ = B ∩ O) :

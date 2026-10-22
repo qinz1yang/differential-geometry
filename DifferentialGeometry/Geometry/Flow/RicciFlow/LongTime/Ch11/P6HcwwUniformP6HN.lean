@@ -1,23 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6CapWitnessUniformP6HN
 
-/-!
-# (CWW) witness `hcww` 的 producer（θ₀ 形）：cap-window trace 点的 spatial canonical witness
-（O-CH11-HNOT-LOCALDT G6，后缀 `_P6HN`）
-
-* `capWindow_trace_spatialWitness_theta_P6HN`（PROVED）：late records cap-window trace 点 `(t, y)`（年龄
-  `≤ θcap/scale`，`θcap ≤ Θ < 1`，`‖x‖ < D + 1`）上，`Gk.flow.base.metric t` 的 spatial canonical witness
-  `(ε, C1, C2)`、`capTubeHasNeckChart ε`。常数 `Cs` 只依赖 `(ε, Θ)`，选在 Dt 输入 `C` 与窗口半径 `D` 之前。
-  证明是 P6CW（age 0）的 time-T 孪生：
-  1. G6a `exists_window_spatialCanonicalWitness_uniform_P6HN` 在 `S.base.metric T` 上给 witness；
-  2. P6LL comparison 给 closeness、`capWindow_flow_metric_eq` 给 `S(T) = Φ^*(q·g(t))`；
-  3. 梯度前提来自 G1 θ 版的梯度子句（scale-invariant：
-     `abs_mfderiv_metricScalarAt_localPullMetric_scaleMetric_le`）；
-  4. `exists_window_ball_placement` 给紧球，`pushforwardOfInjectiveULift` 加 `scaleMetric q⁻¹` 推回 `g(t)`。
-* `spatialWitness_stage_of_incoming_P6HN`：incoming 形转成 `stageMetric` 形（经 `HEq`）。
-* `hcww_of_uniformCapWindow_P6HN`（PROVED）：diagonal 序列（`D = n+1`，θ₀ 固定），结论 = G2 主形的
-  `hcww` 槽逐字（θ ≡ θ₀）。导数前提仍是前缀 Dt。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -25,10 +7,10 @@ noncomputable section
 open Set Function Filter Bundle Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Metric
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private local instance capWindowSigmaCompactP6HN6 (D : ℝ) :
     SigmaCompactSpace (standardCapWindow D) :=
@@ -39,7 +21,6 @@ namespace RetainedCoreHistory
 
 universe u
 
-/-- **cap-window trace 点的 spatial witness（`_P6HN`，PROVED，固定 Θ）**。 -/
 theorem capWindow_trace_spatialWitness_theta_P6HN {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11)
     (Θ : ℝ) (hΘ : 0 < Θ) (hΘ1 : Θ < 1) :
     ∃ Cs : ℝ, 1 ≤ Cs ∧ ∀ C : ℝ≥0, ∃ Cbirth : ℝ, 0 < Cbirth ∧ ∀ D : ℝ, 0 < D →
@@ -208,7 +189,6 @@ theorem capWindow_trace_spatialWitness_theta_P6HN {ε : ℝ} (hε : 0 < ε) (hε
     (SpatialCanonicalWitness.capTubeHasNeckChart.scaleMetric q⁻¹ (inv_pos.mpr hq)
       (hW.pushforwardOfInjectiveULift hΦ hinj hWr hcpt)).enlarge_constants hC1' le_rfl⟩
 
-/-- incoming 形 spatial witness ⇒ `stageMetric` 形（`_P6HN`；`m = j.castSucc`，`HEq z zG`）。 -/
 theorem spatialWitness_stage_of_incoming_P6HN (K : RetainedCoreHistory.{u})
     (j : Fin K.eventCount) {m : Fin (K.eventCount + 1)} (hm : j.castSucc = m) (v : ℝ)
     (z : (K.stage m).Carrier) (zG : (K.stage j.castSucc).Carrier) (hz : HEq z zG)
@@ -222,9 +202,6 @@ theorem spatialWitness_stage_of_incoming_P6HN (K : RetainedCoreHistory.{u})
   rw [ObservedHistory.stageMetric_castSucc_apply]
   exact h
 
-/-- **`hcww_of_uniformCapWindow_P6HN`（PROVED，θ₀ 形）**：diagonal 序列（`D = n+1`），结论 = G2 主形
-`hnotK_of_capWindowWitness_theta_P6HN` 的 `hcww` 槽（`θ ≡ θ₀`，`Kh n = (K n).toHistory`）。常数 `Cs` 只依赖
-`(ε, θ₀)`；导数前提仍是前缀 Dt（与 G2 主形同一对）。 -/
 theorem hcww_of_uniformCapWindow_P6HN {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) {θ₀ : ℝ}
     (hθ₀ : 0 < θ₀) (hθ₀1 : θ₀ < 1) :
     ∃ Cs : ℝ, 1 ≤ Cs ∧ ∀ C : ℝ≥0, ∃ Cbirth : ℝ, 0 < Cbirth ∧
@@ -296,40 +273,4 @@ theorem hcww_of_uniformCapWindow_P6HN {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 /
 
 end RetainedCoreHistory
 
-/-- consumer（`_P6HN`）：`hcww_of_uniformCapWindow_P6HN` 的结论逐字 = G2 主形 `hcww` 槽在 `θ := fun _ => θ₀`、
-`Kh := fun n => (K n).toHistory` 处的形（β 等同）。 -/
-example {ε C1' C2' θ₀ : ℝ} {K : ℕ → RetainedCoreHistory.{0}} {j : ∀ n, Fin (K n).eventCount}
-    {t T₀ : ℕ → ℝ} {p : ℕ → CutoffParameters}
-    {recordsK : ∀ n (i : Fin (K n).eventCount), T₀ n ≤ (K n).time i.succ →
-      GeometricCutoffRecord (K n).toHistory i (p n)}
-    {yG : ∀ n, ((K n).stage (j n).castSucc).Carrier}
-    {Kh : ℕ → ObservedHistory.{0}} (hKh : Kh = fun n => (K n).toHistory)
-    (σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon) (y : ∀ n, ((Kh n).stageAt (σ n)).Carrier)
-    (h : ∀ (σ' : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon)
-      (y' : ∀ n, ((K n).toHistory.stageAt (σ' n)).Carrier),
-      ∀ n, (∃ (i : Fin (K n).eventCount) (hi : T₀ n ≤ (K n).time i.succ)
-        (hl : i.succ ≤ (j n).castSucc)
-        (A : BackwardPointTrace (K n).toHistory i.succ (j n).castSucc hl (yG n))
-        (b : ((K n).toHistory.event i).RetainedBoundaryIndex)
-        (x : standardCapWindow (p n).modelRadius),
-        A.point i.succ le_rfl hl = ((recordsK n i hi).static b).window x ∧
-          ‖x.val‖ < ((n : ℝ) + 1) + 1 ∧
-          t n - (K n).time i.succ ≤ θ₀ * (((recordsK n i hi).static b).neck.scale)⁻¹) →
-        ∃ W : SpatialCanonicalWitness ((K n).toHistory.stageMetric
-          ((K n).toHistory.activeStage (σ' n)) (σ' n)) ε C1' C2' (y' n),
-          W.capTubeHasNeckChart ε) :
-    ∀ n, (∃ (i : Fin (K n).eventCount) (hi : T₀ n ≤ (K n).time i.succ)
-        (hl : i.succ ≤ (j n).castSucc)
-        (A : BackwardPointTrace (K n).toHistory i.succ (j n).castSucc hl (yG n))
-        (b : ((K n).toHistory.event i).RetainedBoundaryIndex)
-        (x : standardCapWindow (p n).modelRadius),
-        A.point i.succ le_rfl hl = ((recordsK n i hi).static b).window x ∧
-          ‖x.val‖ < ((n : ℝ) + 1) + 1 ∧
-          t n - (K n).time i.succ ≤
-            (fun _ : ℕ => θ₀) n * (((recordsK n i hi).static b).neck.scale)⁻¹) →
-      ∃ W : SpatialCanonicalWitness ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n))
-        ε C1' C2' (y n), W.capTubeHasNeckChart ε := by
-  subst hKh
-  exact h σ y
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

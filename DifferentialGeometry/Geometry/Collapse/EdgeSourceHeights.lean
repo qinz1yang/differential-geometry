@@ -1,22 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.EdgeModelDirectionTransfer
 
-/-!
-# (LFR28.2): source heights converge to the model radial function (modulo LFR14 data)
-
-Blueprint LFR28 step 1 (master207A:27286–27305). The coarse-border charts `Q i = (u_i, b_i)` centred
-at `j i q` have distance distortion `τΔ` on `B(j i q, 200Δ)` and nonnegative heights; the model is a
-metric product `Φ : N ≃ᵢ ℓ²(ℝ × W)` with `Φ q = (0, z₀)` and `r(x) = d_W((Φ x).2, z₀)`; the maps
-`j i` have LFR14's pointed distance distortion and `u_i ∘ j_i → t` uniformly on `B̄(q, 100Δ)`.
-Comparing `d(q, x)² = t² + r²` with `|Q_i(j_i x)|² = u_i² + b_i²`:
-
-* `sq_sub_le_of_norm_sq_bounds`: the numerical step (`|a - b|² ≤ |a² - b²|` for `a, b ≥ 0`);
-* `eventually_abs_height_sub_axisDist_le` (**LFR28.2**): for every `h' > 20 √τ`, eventually
-  `|b_i(j_i x) - r(x)| ≤ h' Δ` on `B(q, 100Δ)`. This is exactly LFR26's height hypothesis (LFR26.1)
-  with `h = 20 √τ` (the blueprint uses `40 √τ`).
-
-Only metric data enter: no manifold structure is used.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -26,9 +9,6 @@ open scoped Topology
 
 namespace DifferentialGeometry.Geometry.Riemannian.Geodesic
 
-/-- Numerical step of (LFR28.2): from `|q - D| ≤ τΔ + η`, `q² = u² + b²`, `D² = t² + r²`,
-`|u - t| ≤ η`, `|t| ≤ D ≤ 100Δ`, `η ≤ Δ`, `τ ≤ 1` and `b, r ≥ 0`:
-`(b - r)² ≤ 202 τ Δ² + 403 Δ η`. -/
 theorem sq_sub_le_of_norm_sq_bounds {q D u t b r τ Δ η : ℝ} (hΔ : 0 < Δ) (hτ : 0 ≤ τ)
     (hτ1 : τ ≤ 1) (hη : 0 ≤ η) (hηΔ : η ≤ Δ) (hq0 : 0 ≤ q) (hD : D ≤ 100 * Δ)
     (hqD : |q - D| ≤ τ * Δ + η) (hqsq : q ^ 2 = u ^ 2 + b ^ 2) (hDsq : D ^ 2 = t ^ 2 + r ^ 2)
@@ -39,14 +19,12 @@ theorem sq_sub_le_of_norm_sq_bounds {q D u t b r τ Δ η : ℝ} (hΔ : 0 < Δ) 
   have hu' := abs_le.mp hu
   have ht' := abs_le.mp ht
   have hτΔ : τ * Δ ≤ Δ := by nlinarith
-  -- `|q² - D²| ≤ (τΔ + η) · 202Δ`
   have h1 : |q ^ 2 - D ^ 2| ≤ (τ * Δ + η) * (202 * Δ) := by
     rw [show q ^ 2 - D ^ 2 = (q - D) * (q + D) by ring, abs_mul]
     have hqD2 : |q + D| ≤ 202 * Δ := by
       rw [abs_of_nonneg (by linarith)]
       linarith
     exact mul_le_mul hqD hqD2 (abs_nonneg _) (by positivity)
-  -- `|u² - t²| ≤ η · 201Δ`
   have h2 : |u ^ 2 - t ^ 2| ≤ η * (201 * Δ) := by
     rw [show u ^ 2 - t ^ 2 = (u - t) * (u + t) by ring, abs_mul]
     have hut : |u + t| ≤ 201 * Δ := by
@@ -65,11 +43,6 @@ theorem sq_sub_le_of_norm_sq_bounds {q D u t b r τ Δ η : ℝ} (hΔ : 0 < Δ) 
     exact mul_le_mul_of_nonneg_left (by rw [abs_le]; constructor <;> linarith) (abs_nonneg _)
   linarith
 
-/-- **(LFR28.2): source heights converge to the model radial function.** Pointed distance distortion
-of `j i` tending to zero on balls around `q`, coarse-border charts `Q i` centred at `j i q` with
-distortion `τΔ` on `B(j i q, 200Δ)` (`0 ≤ τ ≤ 1`) and nonnegative heights, a metric product
-`Φ : N ≃ᵢ ℓ²(ℝ × W)` with `Φ q = (0, z₀)`, and `u_i ∘ j_i → t` uniformly on `B̄(q, 100Δ)`: for every
-`h' > 20 √τ`, eventually `|b_i(j_i x) - r(x)| ≤ h' Δ` for all `x ∈ B(q, 100Δ)`. -/
 theorem eventually_abs_height_sub_axisDist_le {N : Type*} [MetricSpace N] {M : ℕ → Type*}
     [∀ i, MetricSpace (M i)] (j : ∀ i, N → M i) (q : N)
     (hdist : ∀ R ε : ℝ, 0 < ε → ∀ᶠ i in atTop, ∀ x ∈ ball q R, ∀ y ∈ ball q R,

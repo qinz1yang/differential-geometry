@@ -50,5 +50,4 @@ theorem curvDerivNormSq_eq_of_metric_eventuallyEq
   simpa only [curvDerivNorm, curvDerivNormSq,
     Real.sq_sqrt (Tensor0SBundle.normSq0S_nonneg _ _ _ _)] using hh
 
-
 end DifferentialGeometry.CheegerGromovCompactness

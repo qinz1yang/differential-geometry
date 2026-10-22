@@ -1,25 +1,13 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEZeroIsolationRow
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEJAInhabitant
 
-/-!
-# ZSP01's row on the dihedral fixture (satisfiability instance, D71)
-
-Lane C14-ZSP35c. The only premise of `Gaf02ChainE.zsp01_row_ZSP35` is the chain `Ĉ`; it is met on
-the dihedral `LocalChartPacketsC14` fixture on `RP³ # RP³` by lane C14-CHAIN-INST's producer run
-`exists_gaf02ChainEJA_row_dihedralTiny_CHI` (`Ĉ = C.toGaf02ChainE`). The fixture has ONE zero ball
-(nonempty zero family), so (ZE) is exercised on a nonempty index set; its circle, edge and slim
-families are empty (the stage clauses are checked vacuously there).
-
-* `zsp01_row_dihedralTiny_ZSP35`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -32,9 +20,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] dihedralTinyMetricSpace_CHI
 
-/-- **ZSP01's row holds on a nonempty instance**: on the dihedral fixture there is a
-`Gaf02ChainEJA` whose zero family is nonempty, with `δ₀ = 200c₃/T < 1/1000` and (ZE) for `E` at
-every zero index and every point. -/
 theorem zsp01_row_dihedralTiny_ZSP35 (Kj : ℕ) :
     ∃ (Ξ Γ S eg c cw : Fin 3 → ℝ) (β₂ γc Lmax σs ζ : ℝ) (h : β₂ ≤ 1 / 4)
       (C : Gaf02ChainEJA (dihedralTinyRowPackets_CHI β₂ γc Lmax σs ζ h) Kj Ξ Γ S eg c cw

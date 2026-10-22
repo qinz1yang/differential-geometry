@@ -7,7 +7,7 @@ noncomputable section
 open Bundle Manifold Set Metric
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -1178,4 +1178,4 @@ theorem nonempty_smoothCutCapTransition_of_standardNeckInputs
   obtain ⟨S⟩ := nonempty_cutCapTransitionData_of_standardNeckInputs h
   exact ⟨S.toSmoothCutCapTransition⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

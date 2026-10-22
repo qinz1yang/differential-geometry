@@ -9,10 +9,10 @@ noncomputable section
 open Filter Set
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Integral.Measure
 
 universe u
@@ -89,7 +89,6 @@ theorem highCurvatureFlowSequence_hasInjRadiusAt_eventually_on_carrier
   exact hasInjRadiusAt_of_expMap_injOn (F.atTime s) y (mul_pos hiota (by norm_num))
     (hinj F.M (F.S.base.metric s) hcomplete y (1 / 4) (by norm_num) hcurv hvol')
 
-
 theorem highCurvatureFlowSequence_hasInjRadiusAt_eventually
     {T : ℝ} (hT : 0 < T)
     (S : SolutionOn (I := I3) (M := M) (RealTimeInterval.closedOpen 0 T hT))
@@ -111,4 +110,4 @@ theorem highCurvatureFlowSequence_hasInjRadiusAt_eventually
   filter_upwards [hbound] with i hi
   exact hi 0 ⟨neg_nonpos.mpr (mul_pos (htpos i) (hpos i)).le, le_rfl⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

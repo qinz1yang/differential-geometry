@@ -473,7 +473,6 @@ private theorem tendsto_integral_half_plane_of_integrableOn
     Measure.restrict_restrict (isOpen_lt continuous_const Complex.continuous_im).measurableSet,
     inter_eq_left.mpr hsub]
 
-
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
 
 omit [CompleteSpace F] in
@@ -568,7 +567,6 @@ private theorem integral_fderivWithin_re_half_plane
     simpa only [v, e, Complex.equivRealProdCLM_symm_apply, Complex.ofReal_zero,
       Complex.ofReal_one, zero_mul, add_zero] using fderivWithin_comp_equivRealProd hf hp (1, 0)
   rw [integral_congr_ae heq, h]
-
 
 omit [CompleteSpace F] in
 private theorem integrableOn_fderiv_half_plane
@@ -730,6 +728,5 @@ theorem integral_smul_laplacian_sub_laplacian_smul_half_plane
   have hxH : (x : ℂ) + t * Complex.I ∈ H := by simpa [H] using hta
   have hxS : S ∈ 𝓝 ((x : ℂ) + t * Complex.I) := mem_of_superset (hH.mem_nhds hxH) hHS
   simp only [B, fderivWithin_of_mem_nhds hxS]
-
 
 end DifferentialGeometry.Analysis

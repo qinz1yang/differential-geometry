@@ -6,7 +6,6 @@ import Mathlib.Analysis.Calculus.DifferentialForm.Basic
 
 noncomputable section
 
-
 open ContinuousAlternatingMap
 open scoped Topology Manifold ContDiff Bundle
 open Filter

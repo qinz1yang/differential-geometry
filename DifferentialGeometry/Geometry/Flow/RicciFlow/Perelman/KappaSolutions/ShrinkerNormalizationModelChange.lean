@@ -4,10 +4,9 @@ import DifferentialGeometry.Geometry.Curvature.ModelChange
 import DifferentialGeometry.Geometry.Operator.ModelChange
 import DifferentialGeometry.Geometry.Operator.Gradient.NormSquared
 
-
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
@@ -52,4 +51,4 @@ theorem normalizedShrinkerMass_transContinuousLinearEquiv
   unfold normalizedShrinkerMass
   rw [riemannianVolumeMeasure_transContinuousLinearEquiv, e.toLinearEquiv.finrank_eq]
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

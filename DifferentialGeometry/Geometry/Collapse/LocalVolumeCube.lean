@@ -23,7 +23,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 variable [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
-/-- LC14 with its exact constant, for an ambient map restricted to an arbitrary set. -/
 theorem volume_lower_of_local_image_cube
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
     (hdim : Module.finrank ℝ E = 3) {U : Set M}
@@ -39,7 +38,6 @@ theorem volume_lower_of_local_image_cube
     g hEnorm hdim U] at h
   exact h
 
-/-- LC14 for the literal restricted ambient metric on `U`; no extension of `f` is assumed. -/
 theorem volume_lower_of_subtype_image_cube
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
     (hdim : Module.finrank ℝ E = 3) {U : Set M}

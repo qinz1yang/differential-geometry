@@ -1,7 +1,6 @@
 import DifferentialGeometry.Analysis.ODE.Flow.C1Regularity.VariationalSolutionOperator
 import Mathlib.Analysis.Calculus.MeanValue
 
-
 noncomputable section
 
 open Set Function Filter Metric Asymptotics Real
@@ -131,7 +130,6 @@ end UniformPartial
 section MainTheorem
 
 variable {f : ℝ → E → E} {t₀ : ℝ} {x₀ : E} {r : ℝ≥0} {tmin tmax : ℝ} {Φ : E × ℝ → E}
-
 
 theorem hasFDerivAt_flow_at_initial_of_isLocalFlow
     (hΦ : IsLocalFlow f t₀ x₀ r tmin tmax Φ)

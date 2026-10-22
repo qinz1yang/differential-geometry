@@ -1,13 +1,5 @@
 import DifferentialGeometry.Topology.Surface.Recognition.DiskRimBaseBCF
 
-/-!
-# The embedded face partition from the base curve (lane S-BCF03b; BCF03 G7 part 1 assembly kernel)
-
-Generic combinatorial lemmas of the assembly: a preconnected set meeting a connected component of a
-set lies in it (`subset_component_of_meets_BCF`), and the degree count of the disks over an arc
-(`card_filter_eq_two_BCF`) or a loop (`card_filter_eq_zero_BCF`).
--/
-
 set_option autoImplicit false
 
 open Set Function Topology
@@ -20,14 +12,12 @@ open DifferentialGeometry.Topology
 
 section Generic
 
-/-- A preconnected subset of `Bd` meeting the component of `x` in `Bd` lies in it. -/
 theorem subset_component_of_meets_BCF {Wt : Type*} [TopologicalSpace Wt] {Bd s : Set Wt}
     (hs : IsPreconnected s) (hsB : s ⊆ Bd) {x q : Wt} (hq : q ∈ s)
     (hqY : q ∈ connectedComponentIn Bd x) : s ⊆ connectedComponentIn Bd x := by
   rw [connectedComponentIn_eq hqY]
   exact hs.subset_connectedComponentIn hq hsB
 
-/-- Exactly two disks over an arc: the two end points of the arc each carry one disk. -/
 theorem card_filter_eq_two_BCF {I J H : Type*} [Fintype I] [DecidableEq J] (side : I → J)
     (β : I → H) (hinj : Injective β) (j : J) {e₀ e₁ : H} (hne : e₀ ≠ e₁)
     (hsub : ∀ i, side i = j → β i = e₀ ∨ β i = e₁) (h0 : ∃ i, side i = j ∧ β i = e₀)
@@ -50,7 +40,6 @@ theorem card_filter_eq_two_BCF {I J H : Type*} [Fintype I] [DecidableEq J] (side
     · exact hs₀
     · exact hs₁
 
-/-- No disk over a loop. -/
 theorem card_filter_eq_zero_BCF {I J : Type*} [Fintype I] [DecidableEq J] (side : I → J) (j : J)
     (hempty : ∀ i, side i ≠ j) : (Finset.univ.filter (fun i => side i = j)).card = 0 := by
   classical
@@ -59,15 +48,11 @@ theorem card_filter_eq_zero_BCF {I J : Type*} [Fintype I] [DecidableEq J] (side 
 
 end Generic
 
-
 section RimBase
 
 variable {Wt H : Type*} [TopologicalSpace Wt] {fib₀ fib₁ : H → Set Wt} {f₁ f₂ : Wt → H}
   {T : Wt → ℝ} {c : ℝ} {X₁ X₂ Bd Rc : Set Wt} {Z0 : H → Prop}
 
-/-- **The rim base points.** Every horizontal disk has a rim base point `bpt y` on the base curve
-at which the zero-coordinate predicate holds; `bpt` is injective on the horizontal disks and every
-zero-coordinate point of the base curve is a rim base point. -/
 theorem exists_rimBasePoint_BCF (hfib₀ : ∀ y, fib₀ y = X₁ ∩ f₁ ⁻¹' {y})
     (hfib₁ : ∀ y, fib₁ y = X₂ ∩ f₂ ⁻¹' {y})
     (hdisk : ∀ p ∈ Bd ∩ X₂, ∃ ed : fib₁ (f₂ p) ≃ₜ ClosedCell 2,
@@ -111,7 +96,6 @@ theorem exists_rimBasePoint_BCF (hfib₀ : ∀ y, fib₀ y = X₁ ∩ f₁ ⁻¹
 
 end RimBase
 
-
 section Main
 
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
@@ -120,8 +104,6 @@ variable {Wt H : Type*} [TopologicalSpace Wt] [T2Space Wt] [TopologicalSpace H] 
   {fib₀ fib₁ : H → Set Wt} {f₁ f₂ : Wt → H} {T : Wt → ℝ} {c : ℝ} {X₁ X₂ Bd Rc : Set Wt}
   {B₀ : Set H} {n m : ℕ} {a : Fin n → ℝ → H} {l : Fin m → Circle → H} {Z0 : H → Prop}
 
-/-- **The embedded face partition of every component of `∂M₂` from the components of the base
-curve** (abstract assembly of BCF03 G7 part 1). -/
 theorem exists_partition_of_components_BCF (hfib₀ : ∀ y, fib₀ y = X₁ ∩ f₁ ⁻¹' {y})
     (hfib₁ : ∀ y, fib₁ y = X₂ ∩ f₂ ⁻¹' {y}) (hS : IsClosed (Bd ∩ Rc))
     (hRcX : Rc ⊆ X₁) (hf₁ : ContinuousOn f₁ X₁)
@@ -234,7 +216,6 @@ theorem exists_partition_of_components_BCF (hfib₀ : ∀ y, fib₀ y = X₁ ∩
     intro y hy hyY
     obtain ⟨q, hq⟩ := (hbpt y hy).2.1
     exact hPY _ ⟨q, hrimP y hy hq, hyY hq.1⟩
-  -- the index types
   let I : Type _ := ↥{y : H | y ∈ Dset ∧ fib₁ y ⊆ Y}
   let J : Type _ := {k : Fin n ⊕ Fin m // P k ⊆ Y}
   let _ : Fintype I := hIfin.fintype
@@ -242,7 +223,6 @@ theorem exists_partition_of_components_BCF (hfib₀ : ∀ y, fib₀ y = X₁ ∩
   let side : I → J := fun i => ⟨ks i.1, hPksY i.1 i.2.1 i.2.2⟩
   have hsideks : ∀ (i : I) (j : J), side i = j → ks i.1 = j.1 := fun i j h => congrArg Subtype.val h
   have hZi : ∀ i : I, Z0 (bpt i.1) := fun i => (hbpt i.1 i.2.1).2.2.2.2
-  -- degree over an arc / a loop
   have hcard2 : ∀ (j : J) (k : Fin n), j.1 = .inl k →
       (Finset.univ.filter (fun i : I => side i = j)).card = 2 := by
     intro j k hjk
@@ -289,7 +269,7 @@ theorem exists_partition_of_components_BCF (hfib₀ : ∀ y, fib₀ y = X₁ ∩
     refine exists_embeddedFacePartition_of_family_BCF (Y := Y) (I := I) (J := J)
       (fun i => fib₁ i.1) (fun j => P j.1) side (fun i => i.2.2) (fun j => j.2)
       (fun i => hDcl i.1 i.2.1) (fun j => hPcl j.1) (fun j => hPne j.1) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
-    · -- cover
+    ·
       intro p hpY
       rcases hcover (hYBd hpY) with hpHe | hpS
       · left
@@ -301,25 +281,25 @@ theorem exists_partition_of_components_BCF (hfib₀ : ∀ y, fib₀ y = X₁ ∩
       · right
         obtain ⟨k, hk⟩ := hmemP p hpS
         exact mem_iUnion.mpr ⟨⟨k, hPY k ⟨p, hk, hpY⟩⟩, hk⟩
-    · -- disks pairwise disjoint
+    ·
       intro i i' hii'
       have hne : i.1 ≠ i'.1 := fun h => hii' (Subtype.ext h)
       rw [Function.onFun, Set.disjoint_left]
       intro q hq hq'
       rw [hfib₁] at hq hq'
       exact hne (hq.2.symm.trans hq'.2)
-    · -- pieces pairwise disjoint
+    ·
       intro j j' hjj'
       exact hPdis fun e => hjj' (Subtype.ext e)
-    · -- side
+    ·
       intro i j hij
       exact Subtype.ext (hDPk i.1 i.2.1 j.1 hij).symm
-    · -- degree
+    ·
       rintro ⟨jj, hjP⟩
       rcases jj with k | j'
       · exact Or.inr (hcard2 ⟨.inl k, hjP⟩ k rfl)
       · exact Or.inl (hcard0 ⟨.inr j', hjP⟩ j' rfl)
-    · -- disk parametrization
+    ·
       rintro ⟨y, hyD, hyY⟩
       obtain ⟨p, hp, rfl⟩ := hyD
       obtain ⟨ed, hed⟩ := hdisk p hp
@@ -329,7 +309,7 @@ theorem exists_partition_of_components_BCF (hfib₀ : ∀ y, fib₀ y = X₁ ∩
       rw [himg]
       refine Subset.antisymm (fun q hq => ⟨hq.1, hrimP _ hyD' hq⟩) ?_
       exact hDP _ hyD' (ks (f₂ p))
-    · -- annulus parametrization
+    ·
       rintro ⟨jj, hjP⟩ hj2
       rcases jj with k | j'
       · obtain ⟨e, hec, hei, her, he0, he1⟩ := hannP k
@@ -350,7 +330,7 @@ theorem exists_partition_of_components_BCF (hfib₀ : ∀ y, fib₀ y = X₁ ∩
           change fib₁ i.1 ∩ P (.inl k) = _
           rw [hrim', h, he1, hfib₀]
       · exact absurd (hcard0 ⟨.inr j', hjP⟩ j' rfl) (by omega)
-    · -- circle base
+    ·
       rintro ⟨jj, hjP⟩ hj0
       rcases jj with k | j'
       · exact absurd (hcard2 ⟨.inl k, hjP⟩ k rfl) (by omega)

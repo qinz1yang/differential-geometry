@@ -1,17 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspRequest
 import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarSplittingBCP02KLProduct
 
-/-!
-# B3 on the packet returned by the requested T3 (lane BCUSP-1, G2 consumer)
-
-`lc88_cusp_splitting_req_BCUSP1`: on the tail of `lc88_boundary_collapse_packet_req_BCUSP1` (cusp
-requests `β∂, εN` registered before the height), the SAME packet `P` and scale `ρ` serve every late
-buffer `L` and adapted quality `γ∂ ∈ (β∂, 1)` passing the arithmetic test: at every band point
-`e_i q₀`, with `r = ρ(e_i q₀)`, the actual Kleiner–Lott `β∂`-splitting of `(W_n, r⁻¹ d_g, e_i q₀)`
-to `ℝ ×₂` the frozen flat torus has real coordinate EXACTLY `U = (η_i − η_i(e_i q₀))/r` everywhere
-and the actual torus coordinate on the test ball (`BoundaryExportPacket.cusp_splitting_BCUSP1`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -19,8 +8,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -32,7 +21,6 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
   connectedSpace_interior_BDRY2
 
-/-- **Consumer: B3 on the returned height.** -/
 theorem lc88_cusp_splitting_req_BCUSP1
     {σs : ℝ} (hσs : 0 < σs) (hσs1 : σs ≤ 1 / 100) (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) :
@@ -82,7 +70,7 @@ theorem lc88_cusp_splitting_req_BCUSP1
             letI := (inducedMetricSpace (P.cusp.collar i).cusp.torusMetric).rescale
               ((ρ ((P.cusp.collar i).toFun q₀))⁻¹ * Real.exp (-(q₀.2.val 0) / 2))
               (mul_pos (inv_pos.mpr (hρpos _)) (Real.exp_pos _))
-            ∃ t₀ : Torus, t₀ = q₀.1 ∧ ∃ f : KleinerLottApprox ((P.cusp.collar i).toFun q₀)
+            ∃ t₀ : Topology.Torus, t₀ = q₀.1 ∧ ∃ f : KleinerLottApprox ((P.cusp.collar i).toFun q₀)
                 (WithLp.toLp 2 ((0 : ℝ), t₀)) βd,
               (∀ x, (f.toFun x).fst = (P.height i x - P.height i ((P.cusp.collar i).toFun q₀)) /
                 ρ ((P.cusp.collar i).toFun q₀)) ∧

@@ -16,7 +16,6 @@ theorem puncturedNeighborhood_mapsTo :
   change y.val ≠ x
   exact fun he => hy (Subtype.ext he)
 
-
 def puncturedNeighborhoodChainMap :
     relativeChainComplex (TopCat.of U) ({(⟨x, hx⟩ : U)}ᶜ : Set U) R ⟶
       relativeChainComplex X ({x}ᶜ : Set X) R :=

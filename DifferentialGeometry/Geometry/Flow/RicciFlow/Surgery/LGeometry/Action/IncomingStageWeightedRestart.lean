@@ -1,36 +1,14 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.IncomingEventWeightedMinimum
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.IncomingEventWeightedMinimumPortC11P
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.DistinctPoleWeightedStagePropagation
-
-/-!
-# S-CH11-FIX11 patched-at-path `IncomingStageWeightedRestart`
-
-来源：donor `IncomingStageWeightedRestart.lean`（Jui-Hui `chapter11-astra` @ `a73e4bdbfd`）。
-donor 文本在本树 elaboration 失败；下游模块对本路径 `open private … from`，
-所以修补文本就放在原路径（patched-at-path）。只有 elaboration 层面修补
-（no statement / definition / proof idea altered；不加 `set_option`）：
-* 陈述里的 `ℝ≥0`（`Cderiv`）需要 `open scoped NNReal`（donor 漏开，`LE Type / OfNat Type 0` ×3 及其级联
-  "Unknown identifier traced_weighted_minimum_restarts_on_fixed_incoming_stage" / "No goals"）→ 在已有
-  的 `open scoped` 行补上 `NNReal`；
-* `(hsmall.and ((Ioo_mem_nhdsGT hkd).and (Ioo_mem_nhdsGT hkx))).exists`：`Ioo_mem_nhdsGT` 的类型是
-  集合成员 `Ioo k d ∈ 𝓝[>] k`，`.and` 字段记号不适用（"Invalid field `and`: … `Exists.and`"）→ 先
-  `have hd1 : ∀ᶠ a in 𝓝[>] k, a ∈ Ioo k d := Ioo_mem_nhdsGT hkd`（`hd2` 同）；
-* `huscF.mono (show Ioi k ⊆ Ici k from fun _ h => h.le)`（`h.le` 在成员位上类型不对）→
-  `huscF.mono Ioi_subset_Ici_self`；
-* `apply (mul_le_mul_right (mul_pos …)).mp`（本树 `mul_le_mul_right` 是单调性引理）→
-  `apply le_of_mul_le_mul_right ?_ (mul_pos …)`；
-* calc 末步 `field_simp` 已关目标，多余 `ring` "No goals"（坑 xiii）→ 删；
-* `haveI : NeBot … := …`（命题用 `have`，`linter.style.haveILetI`）→ `have`；
-* 8 个陈述 binder `hf` / `hl` 不被引用 → `_hf` / `_hl`。
--/
 
 set_option autoImplicit false
 noncomputable section
 open Set Filter MeasureTheory
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman
 open scoped Manifold ContDiff Topology BigOperators NNReal
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 universe u
 
 open private weighted_infimum_antitone_on_fixed_regular_stage from
@@ -826,4 +804,4 @@ theorem traced_weighted_minimum_restarts_on_incoming_stage_without_loss_at_close
     eventIndex hfSeed hl hevent S hcanonical hε hD O z hOin hO hz L hinside hcost hcontact
     hclockEnd
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

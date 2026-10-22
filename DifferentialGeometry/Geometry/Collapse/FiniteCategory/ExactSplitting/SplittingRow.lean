@@ -1,30 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.FactorCurvature
 import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.SplittingFactorDistance
 
-/-!
-# LFR11: finite regularity of an exact metric splitting (the row)
-
-Chapter 13, row LFR11 (`thm:collapse-exact-splitting-regularity`). Let `(M, g)` be a complete
-Riemannian manifold whose metric `g` is of class `C^{r+1}` (`r ≥ 2`, i.e. `K = r + 1 ≥ 3`) and let
-`e : M ≃ᵢ ℓ²(F × Y)` be a surjective distance isometry onto an `ℓ²` product with a Euclidean factor
-`F`; no structure on `Y` is assumed. Then, with `t = (e ·).fst` and `Z = t⁻¹(0)`:
-* (T) `t` is `C^{K+1}`;
-* (Z) `Z` is a `C^{K+1}` manifold (the actual subtype, X96's regular-zero atlas), the inclusion is
-  a `C^{K+1}` immersion with image `ker dt`;
-* (h) the induced metric `h` is `C^K`, is the pullback of `g` by the inclusion, its Riemannian
-  distance is the subtype distance, and `Z` is complete (connected if `M` is);
-* (Y) `y ↦ e.symm (0, y)` is an isometry `Y ≃ᵢ Z`;
-* (Ψ) the actual product map `Ψ (u, z) = e.symm (u, π_Y e z)` is a `C^{K+1}` diffeomorphism
-  `F × Z → M` with `Ψ^* g = du² + h`;
-* (sec) `h` has the ambient sectional curvature on its tangent planes, so `sec_g ≥ 0` gives
-  `sec_h ≥ 0`.
-The orientation clause of the blueprint row is NOT part of this theorem: an orientation of a
-manifold with only a `C^{K+1}` atlas is not expressible with the tree's `ManifoldOrientation`
-(which carries `IsManifold I ∞`); see build-logs/resume/sheet-F7-LFR11b.md §6.
-
-Tiers: T1 (F7-LFR11), T2 (Codex X96), T3 (Codex X97), T4 curvature (`FactorCurvature`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -48,8 +24,6 @@ local notation "P" => Fin (Module.finrank ℝ E - Module.finrank ℝ F) → ℝ
 local notation "IZ" => 𝓘(ℝ, P)
 local notation "IP" => ModelWithCorners.prod (𝓘(ℝ, F)) IZ
 
-/-- **LFR11 (row).** Finite regularity of an exact metric splitting: clauses (T), (Z), (h),
-(Y), (Ψ), (sec) of the module docstring. -/
 theorem exactSplitting_regularity
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -58,9 +32,7 @@ theorem exactSplitting_regularity
     (e : M ≃ᵢ WithLp 2 (F × Y)) :
     letI := splittingFactorChartedSpace g hr hnorm e
     letI := splittingFactor_isManifold_one g hr hnorm e
-    -- (T)
     ContMDiff I 𝓘(ℝ, F) ((r : ℕ∞ω) + 2) (fun x => (e x).fst) ∧
-    -- (Z)
     IsManifold IZ ((r : ℕ∞ω) + 2) {x : M // (e x).fst = 0} ∧
     ContMDiff IZ I ((r : ℕ∞ω) + 2) (Subtype.val : {x : M // (e x).fst = 0} → M) ∧
     (∀ z : {x : M // (e x).fst = 0},
@@ -68,7 +40,6 @@ theorem exactSplitting_regularity
     (∀ z : {x : M // (e x).fst = 0},
       LinearMap.range (mfderiv IZ I (Subtype.val : {x : M // (e x).fst = 0} → M) z).toLinearMap =
         LinearMap.ker (mvfderiv I (fun x => (e x).fst) z.val).toLinearMap) ∧
-    -- (h)
     (∀ (z : {x : M // (e x).fst = 0}) (v w : TangentSpace IZ z),
       (inducedMetric g hr hnorm e).inner z v w = g.inner z.val
         (mfderiv IZ I (Subtype.val : {x : M // (e x).fst = 0} → M) z v)
@@ -78,9 +49,7 @@ theorem exactSplitting_regularity
      IsRiemannianManifold IZ {x : M // (e x).fst = 0}) ∧
     CompleteSpace {x : M // (e x).fst = 0} ∧
     (ConnectedSpace M → ConnectedSpace {x : M // (e x).fst = 0}) ∧
-    -- (Y)
     (∀ y : Y, (splittingFactorEquiv e y).val = e.symm (toLp 2 (0, y))) ∧
-    -- (Ψ)
     ContMDiff IP I ((r : ℕ∞ω) + 2) (splittingProductDiffeomorph g hr hnorm e) ∧
     ContMDiff I IP ((r : ℕ∞ω) + 2) (splittingProductDiffeomorph g hr hnorm e).symm ∧
     (∀ p : F × {x : M // (e x).fst = 0},
@@ -90,7 +59,6 @@ theorem exactSplitting_regularity
         (mfderiv IP I (splittingProductDiffeomorph g hr hnorm e) p v)
         (mfderiv IP I (splittingProductDiffeomorph g hr hnorm e) p w) =
       inner ℝ v.1 w.1 + (inducedMetric g hr hnorm e).inner p.2 v.2 w.2) ∧
-    -- (sec)
     (∀ (z : {x : M // (e x).fst = 0}) (v w : TangentSpace IZ z),
       (inducedMetric g hr hnorm e).sectionalCurvature z v w =
         g.sectionalCurvature z.val

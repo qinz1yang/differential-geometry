@@ -2,28 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeWholeDiskO
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleFibreLevel
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesFinalSubmersion
 
-/-!
-# O-WF G6c: the whole edge fibre is the adjusted disk; no merging at the edge stage
-
-On `C : BoundaryGaf02ChainE DP …` with the BASES core sources `X₁ = C.baseSource_BBP 1` and
-bases `B₁ = C.baseSet_BBP 1` (lane S-BASES-PORT2), with the adjusted edge disks of
-`edge_wholeDisk_OWF`:
-
-* `isPreconnected_range_closedCell_OWF`, `isPreconnected_edgeDisk_OWF`: the adjusted disks
-  `D(a, δ) = {q ∈ Y_j : g = a, T ≤ 4Δ + δ}` are preconnected;
-* `edge_native_const_OWF`: the native map `f₁⁰` is CONSTANT on every preconnected subset of a
-  level `{q ∈ Y_j : κ_j(f₁ q) = a}` (local one-sheet `native_localInverse_OWF` on the plateau with
-  the edge stage submersion `stage_submersion_edge_BBP`);
-* **`edge_fibre_eq_disk_OWF`**: for `y ∈ B₁` in the ratio piece of chart `j`, the WHOLE fibre
-  `{x ∈ W° | x ∈ X₁, f₁ x = y}` EQUALS the adjusted disk `D(κ_j y, 0)` — closed twin
-  `edp04_original_fibre_C14` / `vertical_eq_FDC`, here without a global chart;
-* **`edge_later_isEmbedding_OWF`**: `Θ₁` is a topological embedding of the native base
-  `f₁⁰(X₁)` (the `hemb` clause of G11 at `st = 1`).
-
-Register premises: those of `edge_wholeDisk_OWF` (`μ, τ ≤ 10⁻⁸`, `σc ≤ 10⁻³`,
-`b ≤ 1/(1000Δ)`, `c₃ < 10⁻⁵`, N76-9, `0 ≤ ε < 1`, `0 < γc ≤ 1/100`, `βc ≤ 10⁻⁵`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -31,8 +9,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -50,7 +28,6 @@ attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
 open DifferentialGeometry.Topology.Handle in
 attribute [local instance] closedCellChartedSpaceSucc closedCellIsManifold
 
-/-- The image of a closed cell under a continuous map is preconnected. -/
 theorem isPreconnected_range_closedCell_OWF {X : Type*} [TopologicalSpace X] {m : ℕ}
     {f : ClosedCell m → X} (hf : Continuous f) : IsPreconnected (range f) := by
   have h : IsPreconnected {x : EuclideanSpace ℝ (Fin m) | ‖x‖ ≤ 1} := by
@@ -75,13 +52,11 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
   (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
 include C in
-/-- `κ_j(f₁ p) = λ_j(E p)` (the edge stage projection keeps the edge block). -/
 theorem edgeKappa_stageMap_OWF (j : S.EdgeIdx_BAUGD) (p : W.Carrier) :
     S.edgeKappa_BBP j (C.toChain.stageMap 1 p) = S.edgeRatio_BAUGD j (C.toChain.E p) :=
   edgeKappa_stageProj_BBP j (C.toChain.E p)
 
 include C in
-/-- A source-type point whose final value lies in the ratio piece of chart `j` lies in `Y_j`. -/
 theorem edge_mem_Y_of_piece_OWF (j : S.EdgeIdx_BAUGD) {p : W.Carrier}
     (hp : C.toChain.stageMap 1 p ∈
       ratioPiece_BBP (S.edgeKappa_BBP j) (S.edgeMarker_BAUGD j) (S.rho j.1) Δ)
@@ -92,7 +67,6 @@ theorem edge_mem_Y_of_piece_OWF (j : S.EdgeIdx_BAUGD) {p : W.Carrier}
   exact ⟨q, hq, hd, by linarith, by linarith⟩
 
 include C in
-/-- Such a point has `|κ_j(f₁ p)| < 4.05Δ`. -/
 theorem edge_kappa_lt_OWF (j : S.EdgeIdx_BAUGD) {p : W.Carrier}
     (hp : C.toChain.stageMap 1 p ∈
       ratioPiece_BBP (S.edgeKappa_BBP j) (S.edgeMarker_BAUGD j) (S.rho j.1) Δ)
@@ -107,7 +81,6 @@ theorem edge_kappa_lt_OWF (j : S.EdgeIdx_BAUGD) {p : W.Carrier}
   linarith
 
 include C in
-/-- **The adjusted edge disks are preconnected and nonempty.** -/
 theorem edgeDisk_preconnected_nonempty_OWF (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8)
     (hσc : σc ≤ 1 / 1000) (hb : b ≤ 1 / (1000 * Δ)) (hc : c 2 < 1 / 100000)
     (hC : 100 * (bder + 1) * (1 + bcut + cw 0 / Sg 0) * Λ * Δ < 1 / 1000000)
@@ -123,8 +96,6 @@ theorem edgeDisk_preconnected_nonempty_OWF (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ �
   exact ⟨isPreconnected_range_closedCell_OWF hφ.isEmbedding.continuous,
     ⟨φ (closedCellCenter 2), mem_range_self _⟩⟩
 
-/-- **The native map is constant on a preconnected part of an adjusted edge level** (see the
-module docstring). -/
 theorem edge_native_const_OWF (hσ : σc ≤ 1 / 4) (hb : b ≤ 1 / (1000 * Δ))
     (O : Cfs15StageOutput (gafStageDim 1) Kj (Ξ 1) (cw 1)
       ((actualSlotsV2_BAUGD S).stageCloud 1) ((actualSlotsV2_BAUGD S).stageCloudEnlarged 1)
@@ -156,7 +127,6 @@ theorem edge_native_const_OWF (hσ : σc ≤ 1 / 4) (hb : b ≤ 1 / (1000 * Δ))
       (hl w hw).2.symm.trans ((congrArg ζ' heq).trans (hl w' hw').2)⟩
 
 include C in
-/-- **The whole edge fibre is the adjusted disk** (see the module docstring). -/
 theorem edge_fibre_eq_disk_OWF (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8)
     (hσc : σc ≤ 1 / 1000) (hb : b ≤ 1 / (1000 * Δ)) (hc : c 2 < 1 / 100000)
     (hC : 100 * (bder + 1) * (1 + bcut + cw 0 / Sg 0) * Λ * Δ < 1 / 1000000)
@@ -207,7 +177,6 @@ theorem edge_fibre_eq_disk_OWF (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 
     exact hp₀.1
 
 include C in
-/-- **No merging at the edge stage**: `Θ₁` is a topological embedding of `f₁⁰(X₁)`. -/
 theorem edge_later_isEmbedding_OWF (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8)
     (hσc : σc ≤ 1 / 1000) (hb : b ≤ 1 / (1000 * Δ)) (hc : c 2 < 1 / 100000)
     (hC : 100 * (bder + 1) * (1 + bcut + cw 0 / Sg 0) * Λ * Δ < 1 / 1000000)

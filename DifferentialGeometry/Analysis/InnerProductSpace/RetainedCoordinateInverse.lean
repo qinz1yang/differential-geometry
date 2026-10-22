@@ -1,13 +1,6 @@
 import DifferentialGeometry.Analysis.InnerProductSpace.RetainedCoordinateGraph
 import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
 
-/-!
-# Smooth inverse of the actual retained coordinate on a graph
-
-The equal-dimensional differential lower bound gives local inverses. Quantitative
-injectivity glues their inverse functions on the whole open graph image.
--/
-
 set_option autoImplicit false
 
 noncomputable section

@@ -2,19 +2,6 @@ import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CollarJacobianR7E
 import DifferentialGeometry.Geometry.Measure.Area.ManifoldLipschitz
 import DifferentialGeometry.Geometry.Measure.Area.ManifoldRademacher
 
-/-!
-# O-MY-R7E G3-d：collar level projection `R_c` 与面积不增（generic level）
-
-* `exists_collar_levelField_R7E`：从 carrier 假设（`[lo, hi]` 上 `dρ ≠ 0`、`Hess_G ρ > 0`，
-  `{ρ ≤ hi + η}` 紧）造出 level field `X`（`CollarFieldR7E`）及其全部性质的打包（不引入新结构）。
-* `collarProj_R7E X hXc ρ c y = D_{(ρ y − c)₊} y`：`{ρ ≤ c}` 上是恒等，`[c, b)` 上推到 level `c`。
-* `riemannianDiskArea_collarProj_le_R7E`：`G`-Lipschitz 盘 `V`、像在 `{ρ ≤ hi}`、`{ρ ∘ V = c}` 零测
-  ⇒ `A_G(R_c ∘ V) ≤ A_G(V)`。逐点：`ρ ∘ V < c` 处 `R_c ∘ V = V`（局部）；`ρ ∘ V > c` 处链式法则 +
-  `collarProjection_mfderiv_le_R7E` + `tangentTwoJacobian_le_of_combinations`（`L = 1`）；
-  `V` 不可微处零测（树里 Rademacher `ae_mdifferentiableAt_of_riemannian_lipschitz`）。
-* `countable_not_null_level_R7E`：对每个连续 `V`，`{c | {ρ ∘ V = c} 非零测}` 可数（generic level）。
--/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -27,7 +14,6 @@ namespace DifferentialGeometry.Geometry
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {N : Type*} [TopologicalSpace N] [ChartedSpace E N] [IsManifold 𝓘(ℝ, E) ∞ N] [T2Space N]
 
-/-- 具体 collar level field 的存在与性质（`[lo, hi]` 是严格凸 collar）。 -/
 theorem exists_collar_levelField_R7E (G : SmoothRiemannianMetric 𝓘(ℝ, E) N)
     {ρ : N → ℝ} (hρ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ ρ) {lo hi η : ℝ} (hlohi : lo ≤ hi)
     (hη : 0 < η) (hcpt : IsCompact {x | ρ x ≤ hi + η})
@@ -41,7 +27,7 @@ theorem exists_collar_levelField_R7E (G : SmoothRiemannianMetric 𝓘(ℝ, E) N)
       (∀ y (w : TangentSpace 𝓘(ℝ, E) y), mfderiv 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ρ y w = 0 →
         G.inner y (X y) w = 0) ∧
       ∀ x, lo ≤ ρ x → ρ x ≤ hi → ∀ w : TangentSpace 𝓘(ℝ, E) x,
-        mfderiv 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ρ x w = 0 → PDE.DeTurck.lieDerivMetric G X x w w ≤ 0 := by
+        mfderiv 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ρ x w = 0 → RicciFlow.DeTurck.lieDerivMetric G X x w w ≤ 0 := by
   obtain ⟨ε, hε, hεη, hband⟩ := exists_regular_band_R7E G hρ hlohi hη hcpt
     (fun x h1 h2 => (hcoll x h1 h2).1)
   let β := collarProfile_R7E lo hi ε hlohi hε
@@ -71,7 +57,6 @@ theorem exists_collar_levelField_R7E (G : SmoothRiemannianMetric 𝓘(ℝ, E) N)
     div_nonpos_of_nonpos_of_nonneg (by linarith) hn.le
   nlinarith [mul_nonpos_of_nonpos_of_nonneg hφ hH]
 
-/-- collar level projection：`R_c y = D_{(ρ y − c)₊} y`。 -/
 def collarProj_R7E (X : Cₛ^∞⟮𝓘(ℝ, E); E, (TangentSpace 𝓘(ℝ, E) : N → Type _)⟯)
     (hXc : IsCompact (tsupport (X : (x : N) → TangentSpace 𝓘(ℝ, E) x))) (ρ : N → ℝ) (c : ℝ)
     (y : N) : N :=
@@ -116,7 +101,6 @@ variable (G : SmoothRiemannianMetric 𝓘(ℝ, E) N)
   (hβeq : ∀ r, a ≤ r → r ≤ b → β r = 1)
 
 include hρ hdρ hβ0 hβ1 hβeq in
-/-- `c ≤ ρ y ≤ b`、`a ≤ c` ⇒ `ρ (R_c y) = c`。 -/
 theorem rho_collarProj_R7E {c : ℝ} (hac : a ≤ c) {y : N} (hcy : c ≤ ρ y) (hyb : ρ y ≤ b) :
     ρ (collarProj_R7E X hXc ρ c y) = c := by
   rw [collarProj_of_ge_R7E X hXc hcy,
@@ -124,7 +108,6 @@ theorem rho_collarProj_R7E {c : ℝ} (hac : a ≤ c) {y : N} (hcy : c ≤ ρ y) 
   ring
 
 include hρ hdρ hβ0 hβ1 hβeq in
-/-- `ρ ∘ R_c = min ρ c`（`a ≤ c`、`ρ y ≤ b`）。 -/
 theorem rho_collarProj_le_R7E {c : ℝ} (hac : a ≤ c) {y : N} (hyb : ρ y ≤ b) :
     ρ (collarProj_R7E X hXc ρ c y) ≤ c := by
   rcases le_total (ρ y) c with h | h
@@ -133,15 +116,12 @@ theorem rho_collarProj_le_R7E {c : ℝ} (hac : a ≤ c) {y : N} (hyb : ρ y ≤ 
   · exact (rho_collarProj_R7E X hXc hρ hdρ hβ0 hβ1 hβeq hac h hyb).le
 
 include hρ hdρ hβ0 hβ1 hβeq in
-/-- **面积不增**（generic level）：`G`-Lipschitz 盘 `V`、像在 `{ρ ≤ hi}`（`hi < b`）、
-`{ρ ∘ V = c}` 在闭盘上零测、`[lo, hi]` 上 `L_X G ≤ 0` on `ker dρ`（`lo ≤ c`）⇒
-`A_G(R_c ∘ V) ≤ A_G(V)`。 -/
 theorem riemannianDiskArea_collarProj_le_R7E [T3Space N]
     (hperp : ∀ y (w : TangentSpace 𝓘(ℝ, E) y), mfderiv 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ρ y w = 0 →
       G.inner y (X y) w = 0)
     {lo hi c : ℝ} (hac : a < c) (hlo : lo ≤ c) (hhi : hi < b)
     (hlie : ∀ x, lo ≤ ρ x → ρ x ≤ hi → ∀ w : TangentSpace 𝓘(ℝ, E) x,
-      mfderiv 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ρ x w = 0 → PDE.DeTurck.lieDerivMetric G X x w w ≤ 0)
+      mfderiv 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ρ x w = 0 → RicciFlow.DeTurck.lieDerivMetric G X x w w ≤ 0)
     {V : closedDisk → N} {L : ℝ≥0}
     (hV : ∀ z w, riemannianEDistOf G (V z) (V w) ≤ (L : ℝ≥0∞) * edist z w)
     (hVhi : ∀ z, ρ (V z) ≤ hi)
@@ -206,7 +186,6 @@ theorem riemannianDiskArea_collarProj_le_R7E [T3Space N]
 end Projection
 
 omit [T2Space N] in
-/-- generic level：连续盘 `V`，`{c | {ρ ∘ V = c} 在闭盘上非零测}` 可数。 -/
 theorem countable_not_null_level_R7E {ρ : N → ℝ} (hρc : Continuous ρ) {V : closedDisk → N}
     (hV : Continuous V) :
     {c : ℝ | volume ({z : ℂ | ρ (diskExtension V z) = c} ∩ Metric.closedBall 0 1) ≠ 0}.Countable :=
@@ -221,7 +200,6 @@ theorem countable_not_null_level_R7E {ρ : N → ℝ} (hρc : Continuous ρ) {V 
   exact pos_iff_ne_zero.mpr hc
 
 omit [T2Space N] in
-/-- 区间里总有 generic level。 -/
 theorem exists_null_level_R7E {ρ : N → ℝ} (hρc : Continuous ρ) {V : closedDisk → N}
     (hV : Continuous V) {c₁ c₂ : ℝ} (h : c₁ < c₂) :
     ∃ c ∈ Ioo c₁ c₂,

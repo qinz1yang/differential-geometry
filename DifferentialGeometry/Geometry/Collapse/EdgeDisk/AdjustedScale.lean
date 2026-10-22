@@ -2,31 +2,6 @@ import Mathlib.Analysis.Calculus.FDeriv.Mul
 import Mathlib.Analysis.Calculus.FDeriv.Add
 import Mathlib.Analysis.Calculus.FDeriv.Const
 
-/-!
-# EDP01 kernel: the adjusted scale varies slowly
-
-Frozen blueprint master207B, lemma `lem:fibration-actual-adjusted-scale-derivative` (EDP01, lines
-6666–6746). The actual adjusted scale is the blend `s = (1 - χ) ρ + χ z` of the slowly varying scale
-`ρ` (LC02) with the scale component `z = (P₁F)_ρ` of the projected first-cloud map, cut off by
-`χ = ψ₁ ∘ F`. The proof has three analytic steps, proved here for functions on a real normed space
-(a chart at the point, normed by `g_p`, is an instance):
-
-* (SW) a weighted mean `μ = ∑ w_y a_y` of values `a_y` within `δ` of one constant `R`, with weights
-  summing to one near the point, has `‖Dμ‖ ≤ N c δ` (`weightedMean_hasFDerivAt_norm_le`), because
-  `∑ Dw_y = 0`; its value is within `δ` of `R` when the weights are nonnegative
-  (`abs_weightedMean_sub_le`);
-* (SD) the product rule for the blend (`adjustedScale_hasFDerivAt`) and the pointwise bounds
-  `|s - ρ| ≤ K₁Λρ`, `‖Ds‖ ≤ (1 + K₂ + K₁K₃)Λ` (`adjustedScale_bounds`);
-* the global statement, with hypotheses on `z, χ` only on the closed support of `χ`, since `s = ρ`
-  near every point outside it (`adjustedScale_slow`), and positivity (`adjustedScale_pos`).
-
-`adjustedScale_constant_le` checks that the blueprint's constant
-`C_ρ = 100 (L₀ + 1)(1 + b_cut + N_b c_w / Σ₁)` (here `S = Σ₁`) dominates `1 + K₂ + K₁K₃` and `K₁` for
-`K₁ = 80/3`, `K₂ = 80 N_b c_w L₀ / (3 S)`, `K₃ = b_cut L₀`.
-
-The binding to the actual `χ, z` (CFS12, CFS31, GAF01, GAF04) is not available in the tree.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -36,8 +11,6 @@ open scoped Topology
 
 namespace DifferentialGeometry.Geometry.Collapse.EdgeDisk
 
-/-- (SW), linear algebra: if `∑ d_y = 0` then `∑ a_y d_y = ∑ (a_y - R) d_y`, so it is bounded by
-`N δ c`. -/
 theorem norm_sum_smul_le_of_sum_eq_zero {ι V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
     (s : Finset ι) (a : ι → ℝ) (d : ι → V) {R δ c : ℝ} (hsum : ∑ y ∈ s, d y = 0)
     (ha : ∀ y ∈ s, |a y - R| ≤ δ) (hd : ∀ y ∈ s, ‖d y‖ ≤ c) :
@@ -56,8 +29,6 @@ theorem norm_sum_smul_le_of_sum_eq_zero {ι V : Type*} [NormedAddCommGroup V] [N
         exact mul_le_mul (ha y hy) (hd y hy) (norm_nonneg _) ((abs_nonneg _).trans (ha y hy))
     _ = s.card * (δ * c) := by rw [Finset.sum_const, nsmul_eq_mul]
 
-/-- (SW): the weighted mean of values within `δ` of `R`, for weights summing to one near `x`, has
-derivative `∑ a_y Dw_y` of norm at most `N δ c`, where `c` bounds every `‖Dw_y‖`. -/
 theorem weightedMean_hasFDerivAt_norm_le {ι E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (s : Finset ι) (w : ι → E → ℝ) (w' : ι → E →L[ℝ] ℝ) (a : ι → ℝ) {x : E} {R δ c : ℝ}
     (hw : ∀ y ∈ s, HasFDerivAt (w y) (w' y) x)
@@ -72,7 +43,6 @@ theorem weightedMean_hasFDerivAt_norm_le {ι E : Type*} [NormedAddCommGroup E] [
     (hasFDerivAt_const (1 : ℝ) x).congr_of_eventuallyEq hpart
   exact norm_sum_smul_le_of_sum_eq_zero s a w' (hsum.unique hconst) ha hw'
 
-/-- (SC)/(SM): a convex combination of values within `δ` of `R` is within `δ` of `R`. -/
 theorem abs_weightedMean_sub_le {ι : Type*} (s : Finset ι) (w a : ι → ℝ) {R δ : ℝ}
     (hw0 : ∀ y ∈ s, 0 ≤ w y) (hw1 : ∑ y ∈ s, w y = 1) (ha : ∀ y ∈ s, |a y - R| ≤ δ) :
     |∑ y ∈ s, w y * a y - R| ≤ δ := by
@@ -94,7 +64,6 @@ section Blend
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- The product rule for the blend `s = (1 - χ) ρ + χ z`. -/
 theorem adjustedScale_hasFDerivAt {ρ z χ : E → ℝ} {ρ' z' χ' : E →L[ℝ] ℝ} {x : E}
     (hρ : HasFDerivAt ρ ρ' x) (hz : HasFDerivAt z z' x) (hχ : HasFDerivAt χ χ' x) :
     HasFDerivAt (fun y => (1 - χ y) * ρ y + χ y * z y)
@@ -106,8 +75,6 @@ theorem adjustedScale_hasFDerivAt {ρ z χ : E → ℝ} {ρ' z' χ' : E →L[ℝ
   simp
   ring
 
-/-- (SD), pointwise: the value and derivative bounds of the blend at one point, for abstract
-derivative vectors in a normed space `V`. -/
 theorem adjustedScale_bounds {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
     {ρ z χ Λ K₁ K₂ K₃ : ℝ} {ρ' z' χ' : V} (hρ : 0 < ρ) (hχ0 : 0 ≤ χ) (hχ1 : χ ≤ 1)
     (hz : |z - ρ| ≤ K₁ * Λ * ρ) (hρ' : ‖ρ'‖ ≤ Λ) (hz' : ‖z'‖ ≤ K₂ * Λ) (hχ' : ‖χ'‖ ≤ K₃ / ρ) :
@@ -135,11 +102,6 @@ theorem adjustedScale_bounds {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ
       _ ≤ Λ + K₂ * Λ + K₁ * K₃ * Λ := by nlinarith
       _ = (1 + K₂ + K₁ * K₃) * Λ := by ring
 
-/-- **EDP01 kernel (SD), global form.** Let `ρ > 0` be differentiable with `‖Dρ‖ ≤ Λ` and let
-`0 ≤ χ ≤ 1`. Suppose that at every point of the closed support of `χ` the functions `z, χ` are
-differentiable with `|z - ρ| ≤ K₁Λρ`, `‖Dz‖ ≤ K₂Λ` and `‖Dχ‖ ≤ K₃/ρ`. Then the blend
-`s = (1 - χ)ρ + χ z` is differentiable everywhere, `|s - ρ| ≤ K₁Λρ` and `‖Ds‖ ≤ (1 + K₂ + K₁K₃)Λ`.
-Outside the closed support `s = ρ` near the point, as in the blueprint. -/
 theorem adjustedScale_slow {ρ z χ : E → ℝ} {Λ K₁ K₂ K₃ : ℝ} (hK₁ : 0 ≤ K₁)
     (hK : 0 ≤ K₂ + K₁ * K₃) (hρ : ∀ x, DifferentiableAt ℝ ρ x) (hρpos : ∀ x, 0 < ρ x)
     (hρ' : ∀ x, ‖fderiv ℝ ρ x‖ ≤ Λ) (hχ01 : ∀ x, 0 ≤ χ x ∧ χ x ≤ 1)
@@ -171,14 +133,11 @@ theorem adjustedScale_slow {ρ z χ : E → ℝ} {Λ K₁ K₂ K₃ : ℝ} (hK�
 
 end Blend
 
-/-- Positivity of the adjusted scale: `|σ - ρ| ≤ CΛρ` with `CΛ < 1` forces `σ > 0`. -/
 theorem adjustedScale_pos {σ ρ C Λ : ℝ} (hρ : 0 < ρ) (h : |σ - ρ| ≤ C * Λ * ρ)
     (hCΛ : C * Λ < 1) : 0 < σ := by
   have h1 := (abs_le.mp h).1
   nlinarith
 
-/-- The blueprint constant `C_ρ = 100 (L₀ + 1)(1 + b_cut + N_b c_w / Σ₁)` (here `S = Σ₁`) dominates both
-`K₁ = 80/3` and `1 + K₂ + K₁K₃` for `K₂ = 80 N_b c_w L₀ / (3 Σ₁)`, `K₃ = b_cut L₀`. -/
 theorem adjustedScale_constant_le {L b N c S : ℝ} (hL : 0 ≤ L) (hb : 0 ≤ b) (hN : 0 ≤ N)
     (hc : 0 ≤ c) (hS : 0 < S) :
     80 / 3 ≤ 100 * (L + 1) * (1 + b + N * c / S) ∧

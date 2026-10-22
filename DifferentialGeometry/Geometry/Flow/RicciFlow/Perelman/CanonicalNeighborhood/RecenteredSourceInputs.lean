@@ -4,7 +4,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature
 open scoped _root_.Manifold ContDiff
@@ -120,6 +120,6 @@ theorem recenteredSource_inputs [T2Space M] [SigmaCompactSpace M]
     exact htransport u (parabolicTime_mem_recenteredWindow hBpos hs.2 hu) x
   · exact parabolic_spatial_noncollapse S s B hBpos (hwindow hs) kappa rho hnc
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 end

@@ -6,60 +6,27 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.SmallVol.S8Wir
 
 set_option autoImplicit false
 
-/-!
-# A12′ 顶层缺口定理第五版（Route B：hK 槽 seedScale 形；S-CH11-KWIRE G3b，后缀 `_C11KW`；PROVISIONAL）
-
-lead 13:4x 裁定 (b)。消费者核查（`build-logs/scratch/S-CH11-KWIRE/TABLE.md` §5）：v3 `hK` 的结论
-`LocalKappaWideSupply_C11Q` 在 A12′ 顶层只有一个消费者——`hS8wire`（`s8_of_smallVol_C11V4`）→
-`smallVolWindow_of_hext_C11V4` → **全种子** `nr := 0` window
-（`∃ κ'', LocalKappaWindowAt_P6B F (fun _ => 0) A κ''`）→ `hspine` 的 `hw` 前提。种子尺度形只给
-**种子限制** 的 `nr := 0` window（SMALLVOL5 G2：只对 `∀ w ∈ [t − r²/2, t], nr w ≤ r` 的种子），
-因此：
-
-* `hK` 槽 → `hKseed`（`LocalKappaWideScaledSupply_C11Q4b`，**producer-closed**，
-  `hKseed_of_producers_C11KW`）：OK；
-* `hspine` 的 `hw` 前提 **必须** 同步换成种子限制 window（`hspine` 是 binder，其 producer 是 P6 selection
-  反证链，坏点序列满足 `r/nr → ∞`（`ratio_of_selection_C11Q4b`），只用种子限制 window）：
-  **这是唯一一处无法保持 v3 逐字的 binder**（全称 window 需要未缩放 wide ⇐ OPEN-1）。
-  `hP6b hfull` 与 v3 逐字同。
-
-本文件：
-* `s8_of_smallVolSeed_C11KW`：`s8_of_smallVol_C11V4` 的种子尺度类比（尺度 wide + V5 `hsmallSeed` +
-  P6B 真实 `nr` window（`L = 1` 小种子空真）+ V5 G2 拼接 ⇒ 种子限制 window ⇒ `hspine` ⇒ S8）；
-* `a12EnhancedFull_of_gaps_v5_C11KW`：binder `hKseed hspine hP6b hfull`；`hKseed` 逐字
-  （v3 `hK` 的结论换成尺度 wide）；
-  `hspine` 仅 `hw` 前提换成种子限制 window；证明 = v2 证明体（`hpbase` / `hlinkfine` 按 v3 实例化，S8 换成
-  `s8_of_smallVolSeed_C11KW`）；
-* `a12EnhancedFull_of_gaps_v5_noK_C11KW`：`hKseed` 由 `hKseed_of_producers_C11KW` 供给，binder 只剩
-  `hspine hP6b hfull`。
--/
-
 noncomputable section
 
 open Set Filter DifferentialGeometry MeasureTheory DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Integral.Measure DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
-open GC.GeneralFlow
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery
 open scoped NNReal Topology ContDiff Manifold ENNReal
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- `collarAdmitsAllOrders_C11E` 只依赖 `collarLength` 的值（正性证明无关）。 -/
 theorem collarAdmitsAllOrders_congr_C11KW (a a' : ℝ) (ha : 0 < a) (ha' : 0 < a') (h : a = a')
     (hh : collarAdmitsAllOrders_C11E.{u} a ha) : collarAdmitsAllOrders_C11E.{u} a' ha' := by
   subst h
   exact hh
 
-/-! ## 1. S8 wire 的种子尺度类比 -/
-
-/-- **`s8_of_smallVol_C11V4` 的种子尺度类比**：尺度 wide 供给（`hKseed` 的结论）+ P6 (b) + 种子限制 `hspine`
-⇒ S8。比 V4 多一个 `q.fixed = pBase.fixed`（`CollarWindowSupply_C11E q` 的 collar 条）。 -/
 theorem s8_of_smallVolSeed_C11KW (ε C1 C2 : ℝ) (P : OrientedThreeStage.{u}) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
-    ∀ {g : P.Metric} {F : GC.Interface.RawSurgery P g} {pBase q : CutoffParameters},
+    ∀ {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {pBase q : CutoffParameters},
       CollarWindowSupply_C11E.{u} pBase → ModelConstraintsSupply_C11E pBase εProf_C11E.{u} →
       q.fixed = pBase.fixed → q.modelRadius = pBase.modelRadius →
       q.modelOrder = pBase.modelOrder → q.modelAccuracy = pBase.modelAccuracy →
@@ -120,17 +87,13 @@ theorem s8_of_smallVolSeed_C11KW (ε C1 C2 : ℝ) (P : OrientedThreeStage.{u}) :
   exact hspine A hA ⟨min κ₁ κ', lt_min hκ₁ hκ',
     localKappaWindow_zero_of_window_and_small_seedScale_C11V5 hW₁ hsmall⟩ hb
 
-/-! ## 2. v5 顶层 -/
-
-/-- **A12′ v5 顶层缺口定理（Route B）**：binder `hKseed hspine hP6b hfull`。`hKseed` = v3 `hK` 的 binder 逐字、
-结论换成 `LocalKappaWideScaledSupply_C11Q4b`；`hspine` 仅 `hw` 前提换成种子限制 window；`hP6b hfull` 与 v3 逐字同。 -/
 theorem a12EnhancedFull_of_gaps_v5_C11KW (P : OrientedThreeStage.{u}) (g : P.Metric)
     (hKseed : ∃ εκ : ClosedBirthConstants → ℝ, (∀ Γ, 0 < εκ Γ) ∧
       ∀ {pB : CutoffParameters} {Γ : ClosedBirthConstants} (Cdist : ℝ≥0) (εReserve : ℝ)
         (T : BlockTower_C11W pB Γ P g Cdist 1 (capWindowRadius_C11E + 1) εReserve),
       (∀ j, BudgetCertificate_C11GT2 pB.recenterConstant Γ.Ctime j (T.block j) (T.lookahead j)
         (T.request j)) →
-      ∀ (F : GC.Interface.RawSurgery P g) (q : CutoffParameters), F.tower = T.toChain.tower →
+      ∀ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters), F.tower = T.toChain.tower →
       (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A T.toChain).delta t ∧
         q.neckRadius t = (chainDiagonal_C11A T.toChain).neckRadius t) →
       (∀ (m : ℕ) (i : Fin (T.toChain.state (m + 1)).native.eventCount) (A : ℝ), 0 < A →
@@ -142,7 +105,7 @@ theorem a12EnhancedFull_of_gaps_v5_C11KW (P : OrientedThreeStage.{u}) (g : P.Met
       LocalKappaWideScaledSupply_C11Q4b F q.delta (diagonalAccuracy_C11S q.delta) q.neckRadius)
     (hspine : ∃ εsp : ClosedBirthConstants → ℝ, (∀ Γ, 0 < εsp Γ) ∧
       ∀ {pB : CutoffParameters} {Γ : ClosedBirthConstants}
-      (S : PreparedSpatialChain pB Γ P g) (F : GC.Interface.RawSurgery P g) (q : CutoffParameters),
+      (S : PreparedSpatialChain pB Γ P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters),
       F.tower = S.tower →
       (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
         q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
@@ -171,7 +134,7 @@ theorem a12EnhancedFull_of_gaps_v5_C11KW (P : OrientedThreeStage.{u}) (g : P.Met
         LargerBallScalarAt_C11S F q.delta (diagonalAccuracy_C11S q.delta) A)
     (hP6b : ∃ εP6 : ClosedBirthConstants → ℝ, (∀ Γ, 0 < εP6 Γ) ∧
       ∀ {pB : CutoffParameters} {Γ : ClosedBirthConstants}
-      (S : PreparedSpatialChain pB Γ P g) (F : GC.Interface.RawSurgery P g) (q : CutoffParameters),
+      (S : PreparedSpatialChain pB Γ P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters),
       F.tower = S.tower →
       (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
         q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
@@ -180,7 +143,7 @@ theorem a12EnhancedFull_of_gaps_v5_C11KW (P : OrientedThreeStage.{u}) (g : P.Met
         (max Γ.C2s (max Γ.Cbirth (Γ.Cgrad : ℝ))))
     (hfull : ∃ εfull : ClosedBirthConstants → ℝ, (∀ Γ, 0 < εfull Γ) ∧
       ∀ {pB : CutoffParameters} {Γ : ClosedBirthConstants}
-      (S : PreparedSpatialChain pB Γ P g) (F : GC.Interface.RawSurgery P g) (q : CutoffParameters),
+      (S : PreparedSpatialChain pB Γ P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters),
       F.tower = S.tower →
       (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
         q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
@@ -293,11 +256,10 @@ theorem a12EnhancedFull_of_gaps_v5_C11KW (P : OrientedThreeStage.{u}) (g : P.Met
     hrecent, hS8, hlinkS, hTD, hlate, hP6, hStrong, hS17,
     frontierCollarSupplyFull_C12X F q⟩
 
-/-- `hKseed` 由 `hKseed_of_producers_C11KW` 供给：binder 只剩 `hspine hP6b hfull`。 -/
 theorem a12EnhancedFull_of_gaps_v5_noK_C11KW (P : OrientedThreeStage.{u}) (g : P.Metric)
     (hspine : ∃ εsp : ClosedBirthConstants → ℝ, (∀ Γ, 0 < εsp Γ) ∧
       ∀ {pB : CutoffParameters} {Γ : ClosedBirthConstants}
-      (S : PreparedSpatialChain pB Γ P g) (F : GC.Interface.RawSurgery P g) (q : CutoffParameters),
+      (S : PreparedSpatialChain pB Γ P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters),
       F.tower = S.tower →
       (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
         q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
@@ -326,7 +288,7 @@ theorem a12EnhancedFull_of_gaps_v5_noK_C11KW (P : OrientedThreeStage.{u}) (g : P
         LargerBallScalarAt_C11S F q.delta (diagonalAccuracy_C11S q.delta) A)
     (hP6b : ∃ εP6 : ClosedBirthConstants → ℝ, (∀ Γ, 0 < εP6 Γ) ∧
       ∀ {pB : CutoffParameters} {Γ : ClosedBirthConstants}
-      (S : PreparedSpatialChain pB Γ P g) (F : GC.Interface.RawSurgery P g) (q : CutoffParameters),
+      (S : PreparedSpatialChain pB Γ P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters),
       F.tower = S.tower →
       (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
         q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
@@ -335,7 +297,7 @@ theorem a12EnhancedFull_of_gaps_v5_noK_C11KW (P : OrientedThreeStage.{u}) (g : P
         (max Γ.C2s (max Γ.Cbirth (Γ.Cgrad : ℝ))))
     (hfull : ∃ εfull : ClosedBirthConstants → ℝ, (∀ Γ, 0 < εfull Γ) ∧
       ∀ {pB : CutoffParameters} {Γ : ClosedBirthConstants}
-      (S : PreparedSpatialChain pB Γ P g) (F : GC.Interface.RawSurgery P g) (q : CutoffParameters),
+      (S : PreparedSpatialChain pB Γ P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters),
       F.tower = S.tower →
       (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
         q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
@@ -356,12 +318,4 @@ theorem a12EnhancedFull_of_gaps_v5_noK_C11KW (P : OrientedThreeStage.{u}) (g : P
     A12EnhancedFullConclusion_C11F P g :=
   a12EnhancedFull_of_gaps_v5_C11KW P g (hKseed_of_producers_C11KW P g) hspine hP6b hfull
 
-/-- consumer：v5 的结论（A12′）⇒ 晚期共同 neck accuracy 与 A12 的 `hasCommonNeckAccuracy`
-（与 v1–v4 同一结论类型，下游不变）。 -/
-example {P : OrientedThreeStage.{u}} {g : P.Metric} (h : A12EnhancedFullConclusion_C11F P g) :
-    ∃ (δ : ℝ → ℝ) (F : GC.Interface.RawSurgery P g),
-      (∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε) ∧ hasCommonNeckAccuracy F δ := by
-  obtain ⟨δ, F, -, hdec, ⟨E⟩⟩ := h
-  exact ⟨δ, F, hdec, E.toAnalyticSurgeryProfile.commonNeckAccuracy⟩
-
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

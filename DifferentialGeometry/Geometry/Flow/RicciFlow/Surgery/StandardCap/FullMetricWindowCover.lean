@@ -7,10 +7,10 @@ open Set Function TopologicalSpace Manifold
 open DifferentialGeometry DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.Topology.ThreeManifold.Surgery
 open DifferentialGeometry.Topology.Manifold.Attachment
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology (standardCapWindow)
+open DifferentialGeometry.RicciFlow.Surgery.Topology (standardCapWindow)
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.StandardCap
 
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev IC := (𝓡 2).prod 𝓘(ℝ)
@@ -78,4 +78,4 @@ theorem finiteFullWitnessMap_exists_window_preimage_of_notMem_retainedInterior
   rw [hwindow]
   exact hplaced
 
-end DifferentialGeometry.PDE.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.StandardCap

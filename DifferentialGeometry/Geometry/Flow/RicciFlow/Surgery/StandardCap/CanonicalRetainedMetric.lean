@@ -17,7 +17,7 @@ open DifferentialGeometry.Topology.Manifold.Attachment
 open DifferentialGeometry.Manifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private abbrev IR := (𝓡 2).prod (𝓡∂ 1)
 private abbrev PM := ModelProd (EuclideanSpace ℝ (Fin 2)) (EuclideanHalfSpace 1)
@@ -79,7 +79,6 @@ def neckRetainedCollarDiffeomorph {δ : ℝ} (hδ : 0 < δ) :
           (contMDiff_homeomorph_symm_of_chartedSpaceOfHomeomorph
             (neckRetainedCollarHomeomorph δ) IR ∞) }
 
-
 theorem neckRetainedCollar_inclusion_isSmoothEmbedding {δ : ℝ} (hδ : 0 < δ) :
     letI := neckRetainedCollarChartedSpace hδ
     IsSmoothEmbedding (𝓡∂ 3) NeckCylinderModel ∞
@@ -105,11 +104,11 @@ theorem neckRetainedCollar_inclusion_isSmoothEmbedding {δ : ℝ} (hδ : 0 < δ)
     euclideanHalfSpaceProdHomeomorph euclideanHalfSpaceProdCoordinates
     euclideanHalfSpaceProdHomeomorph_model NeckCylinderModel).mpr hh
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.StandardCap
 
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev IR := (𝓡 2).prod (𝓡∂ 1)
@@ -137,10 +136,8 @@ def retainedMap : C(neckRetainedCollar δ, InsertionQuotient (inv_pos.mpr d.prec
     w.properties.retained_embedding.contMDiff.continuous.comp
       (neckRetainedCollarHomeomorph δ).continuous⟩
 
-
 @[simp] theorem retainedMap_apply (x : neckRetainedCollar δ) :
     w.retainedMap x = w.data.retainedInclusion (x.1.1, ⟨x.1.2, x.2⟩) := rfl
-
 
 theorem retainedMap_range : range w.retainedMap = range w.data.retainedInclusion :=
   (neckRetainedCollarHomeomorph δ).surjective.range_comp w.data.retainedInclusion
@@ -168,7 +165,6 @@ theorem retainedMap_mfderiv_injective :
     (Hd.contMDiff.mdifferentiableAt (by simp))]
   exact ((w.properties.retained_embedding.isImmersion.isImmersionAt (Hd x)).mfderiv_injective
     (by simp)).comp ((Hd.mfderivToContinuousLinearEquiv (by simp) x).injective)
-
 
 theorem retainedMap_isSmoothEmbedding :
     letI := neckRetainedCollarChartedSpace d.precision_pos
@@ -240,11 +236,11 @@ theorem retained_metric_input :
     (mfderiv (𝓡∂ 3) IR Hd x V) (mfderiv (𝓡∂ 3) IR Hd x W)
 
 end CanonicalStaticInsertionWitness
-end DifferentialGeometry.PDE.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.StandardCap
 
-namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.StandardCap
 
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeModel ∞ M] [T2Space M]
@@ -287,4 +283,4 @@ theorem CanonicalStaticInsertionWitness.retained_metric_input_neck
   rw [← he]
   exact w.retained_metric_input x V W
 
-end DifferentialGeometry.PDE.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.StandardCap

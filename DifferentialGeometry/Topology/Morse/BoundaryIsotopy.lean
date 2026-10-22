@@ -695,7 +695,6 @@ theorem exists_isotopy_eq_collar_preserving_domain
     have hneg : -t ∈ Ioo (-δ) δ := ⟨by linarith [ht.2], by linarith [ht.1]⟩
     simpa only [sub_eq_add_neg] using (hlocal x hx (-t) hneg).2
 
-
 theorem exists_isotopy_eq_collar_preserving_halfspace
     {n : ℕ} {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     {G : Type*} [TopologicalSpace G] {J : ModelWithCorners ℝ F G}

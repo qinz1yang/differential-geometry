@@ -1,38 +1,21 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SpatialBoundedCurvatureAtDistance
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StageBallVolumeRatio
 
-/-!
-# S-CH11-FIX5 port of astra `WholeCanonicalComponentSeedVolume`（`PortC11P`）
-
-来源：donor `WholeCanonicalComponentSeedVolume.lean`（Jui-Hui `chapter11-astra` @ `a73e4bdbfd`）。
-donor 文本在本树 elaboration 失败（`linarith failed`，系数比较一步）。
-
-本 port 只有 elaboration 层面修补（no statement / definition / proof idea altered）：
-* `hcoef` 的最后一步 `nlinarith only [hdiv]` 之前补两个 `ring` 等式把 `9 * (3 * C2 ^ 2 / r ^ 2)`
-  与 `2 * (36 * (C2 + 1) ^ 2 / r ^ 2)` 改写成 `hdiv` 的两侧，再 `linarith`
-  （`norm_num` 之后目标里是 `9 * (3 * C2 ^ 2 / r ^ 2)`，`linarith` 把它与 `hdiv` 里的
-  `27 * C2 ^ 2 / r ^ 2` 当作不同原子，所以显式给出两条 `ring` 等式）。
-
-原路径 `WholeCanonicalComponentSeedVolume` 是只 import 本文件的 re-export shim。
--/
-
 set_option autoImplicit false
 noncomputable section
 
 open Set MeasureTheory
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 private local instance wholeCanonicalThreeSpaceNeZero :
     NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp⟩
 
-/-- Transfer the actual seed volume within one whole canonical component, using
-the same metric and the general Ricci-lower Bishop comparison. -/
 theorem exists_ball_volume_lower_of_whole_canonical_component_and_seed
     (ε C1 C2 A : ℝ) (hA : 0 < A) :
     ∃ κ : ℝ, 0 < κ ∧
@@ -149,4 +132,4 @@ theorem exists_ball_volume_lower_of_whole_canonical_component_and_seed
   rw [hcoefficient, ENNReal.ofReal_mul (by positivity)]
   exact (mul_le_mul' le_rfl hlarge).trans hmain
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

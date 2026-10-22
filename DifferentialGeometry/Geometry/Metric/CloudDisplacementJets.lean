@@ -6,7 +6,7 @@ set_option autoImplicit false
 noncomputable section
 open Set Metric DifferentialGeometry.Analysis
 open scoped BigOperators NNReal ContDiff
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 universe u
 
 theorem exists_uniform_cloud_displacement_jets
@@ -224,4 +224,4 @@ theorem exists_uniform_cloud_displacement_jets
     (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hcoef hδ.le) hr₀.le)
     (pow_nonneg (inv_nonneg.mpr hr₀.le) _)
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

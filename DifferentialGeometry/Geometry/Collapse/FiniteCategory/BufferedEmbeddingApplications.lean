@@ -1,15 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.FiniteCategory.BufferedEmbeddingBinding
 
-/-!
-# LFR10: closed balls and finitely many radii (consumer)
-
-Blueprint 207A, LFR10 (A:25488–25555), the last two sentences: the comparison map is an
-embedding on a neighbourhood of the closed `R`-ball if one starts with a larger buffer, and a
-finite collection of radii has one common tail. Both follow from
-`eventually_buffered_embedding_of_basepoint_volume` (applied with the radii `R < R + 1`) and
-`Filter.eventually_all_finset`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -29,11 +19,6 @@ universe u
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-/-- **LFR10, closed balls, finitely many radii.** Under the hypotheses of
-`eventually_buffered_embedding_of_basepoint_volume`, for every finite set `s` of radii, eventually,
-for every `R ∈ s`, `f i` agrees with a `C^m` partial diffeomorphism whose (open) source contains
-the closed ball `B̄(p, R)`, is injective on `B̄(p, R)`, and its image of that source contains
-`B(q i, R)`. -/
 theorem eventually_buffered_embedding_closedBall_finset (k : ℕ) (hk : 2 ≤ k)
     {N : Type*} [MetricSpace N] [ChartedSpace (EuclideanSpace ℝ (Fin k)) N]
     [IsManifold 𝓘(ℝ, EuclideanSpace ℝ (Fin k)) ∞ N] [CompleteSpace N]

@@ -45,7 +45,6 @@ private theorem not_bddBelow_range_of_abs_sub_le_abs_sub_add
   rw [abs_of_nonpos (by linarith [hs.1] : -T - s ≤ 0)] at hb
   linarith [hs.1]
 
-
 variable {S X : Type*} [TopologicalSpace S] [PseudoMetricSpace X]
 
 theorem not_isometry_of_covering_reflection

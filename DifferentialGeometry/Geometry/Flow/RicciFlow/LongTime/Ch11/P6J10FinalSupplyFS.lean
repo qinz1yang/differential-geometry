@@ -5,21 +5,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HnotPrefixHN
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6KRouteBridgeP6JA
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SeedShiftP6JA
 
-/-!
-# FSUP W2-C：final 帧 `Cst hsurv hext` 的引擎供给（`j10ResE_of_2_JP` 的 final 孪生，`_FS`）
-
-`finalSurvExt_of_engine_FS`（PROVED）：K 帧数据（records 包 `qK T₀K recordsK`、`Q / a₀K / phi` 同元组、
-seed、`hgood`、final 帧 `hnot`（`hnotK_final_cww_P6HN` 形）、event / final slab 的 Dt 与 pinching）
-⇒ `∃ Cst, hsurvive ∧ hextend`（K 帧，`DrvResF_DT` 的 `Cst hsurv hext` 三项逐字）。
-证明：`H := K.prefixAt last`、`G := finalSlab.restrictIncoming`、`s := horizon`、`t := σ`、
-`Hs := finalE_FS`；J10 包各项由 K 帧数据经 final 搬运件供给（seed：
-`exists_seedSeq_hsmall_final_P6JA` / `hgood_seq_final_P6JA`；scalar：`scalar_eq_final_P6JAH` +
-`scal_of_extendAt_P6D2`；HI / records / `hfinX` / `hsepT`：`P6J10FinalAuxFS`；`hnot`：
-`capNot_mono_HNF` + `not_capWindowPoint_prefix_of_late_P6N` 于 `Fin.last`），再经
-`drvSlots_Hs_of_J10_sepT_FS`（HSEPX producer）与 `hsurvive/hextend_K_of_final_FS`。
-无新 binder；PROVED 相对列出的 K 帧前提（全部为引擎 / T0K 供给形，无 `∀ records` 槽）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -29,20 +14,19 @@ open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open ObservedHistory (DepthExtendable)
+open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (DepthExtendable)
 
 namespace ObservedHistory
 
-/-- **final 帧 `Cst hsurv hext` 引擎供给（`_FS`，PROVED 相对 K 帧前提）**。 -/
 theorem finalSurvExt_of_engine_FS
     {K : ℕ → RetainedCoreHistory.{u}} {σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon}
     {yK : ∀ n, ((K n).toHistory.stageAt (σ n)).Carrier} {R : ℕ → ℝ}
@@ -93,7 +77,7 @@ theorem finalSurvExt_of_engine_FS
         ((hevF n).1.trans (hevF n).2) le_rfl).DerivativeBoundBefore Ctime (Q n)
         (min (K n).horizon (Tn n : ℝ)))
     (hclock : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - 1 ^ 2) (h1 : ∀ n, 1 ≤ (aSeed n : ℝ))
-    (hsm : ∀ n, GC.LongTime.hasSmallParabolicCurvature (K n).toHistory (Tn n) (pT n) 1)
+    (hsm : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (K n).toHistory (Tn n) (pT n) 1)
     (hhalf : ∀ n, (Tn n : ℝ) - 1 ^ 2 / 2 ≤ σ n)
     {L : ℕ → ℝ} (hL : Tendsto L atTop atTop)
     (hgoodK : ∀ n, ∀ (v : Icc (0 : ℝ) (K n).toHistory.horizon) (hav : aSeed n ≤ v)
@@ -185,14 +169,12 @@ theorem finalSurvExt_of_engine_FS
     cast (congrArg (fun m => ((K n).stage m).Carrier) (hAτ n).symm) (yK n)
   have hysK : ∀ n, HEq (ys n) (yK n) := fun n => cast_heq _ _
   have hys : ∀ n, HEq (ys n) (yG n) := fun n => (hysK n).trans (hyG n)
-  -- E seed
   obtain ⟨aE, haTE, pTE, seedE, haa, hseedE, hsmE, hclockE⟩ :=
     exists_seedSeq_hsmall_final_P6JA hHs' hσ' Tn aSeed haT hsT has pT seedTrace hclock hsm hhalf
   have hgoodE := hgood_seq_final_P6JA (haTK := haT) (hsTK := hsT) (hasK := has) (haTE := haTE)
     (hsTE := fun _ => le_rfl) (hasE := haTE) hHs' hσ' hysK haa hseedE hgoodK
   have hwinE := hwinE_of_clock_P6JA (TnE := ts) (aE := aE) (fun _ => le_rfl) (fun _ => rfl)
     (by norm_num : (0 : ℝ) < 1 / 100) hclockE hRlim
-  -- 基点标量
   have hscalE := scal_of_extendAt_P6D2
     (H := fun n => (K n).prefixAt (Fin.last (K n).eventCount))
     (G := fun n => ((K n).finalSlab (hfin n)).restrictIncoming le_rfl (hfin n) le_rfl)
@@ -291,4 +273,4 @@ theorem finalSurvExt_of_engine_FS
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

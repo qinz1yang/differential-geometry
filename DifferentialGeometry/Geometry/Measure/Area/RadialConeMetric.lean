@@ -10,12 +10,6 @@ import DifferentialGeometry.Geometry.Metric.SmoothMapLipschitz
 import DifferentialGeometry.Geometry.Metric.ConvexProjection
 import DifferentialGeometry.Geometry.Metric.CurveLength
 
-/-! # Metric area of the literal periodic cone in a coordinate ball
-
-Both metric comparisons apply to the supplied map and the supplied metric on
-the original coordinate ball. The conclusion keeps the same parametrized cone.
--/
-
 noncomputable section
 
 open Set Metric MeasureTheory Filter Bundle Manifold
@@ -113,8 +107,6 @@ private theorem sqrt_mul_integral_norm_deriv_le_curveLength
   rw [ENNReal.toReal_ofReal (integral_nonneg hnonneg), integral_const_mul] at hreal
   exact hreal
 
-/-- Explicit bounds for the actual pulled-back metric transfer the literal cone
-area estimate to the length of its original coordinate-parametrized curve. -/
 theorem riemannianDiskArea_periodicLoopCone_le_radius_mul_length
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (φ : F → M) {U : Set F}
     (hU : IsOpen U) (hφ : ContMDiffOn 𝓘(ℝ, F) 𝓘(ℝ, E) 1 φ U)

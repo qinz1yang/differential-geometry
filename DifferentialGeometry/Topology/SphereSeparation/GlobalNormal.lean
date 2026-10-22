@@ -30,7 +30,6 @@ private theorem immersion_normal_form_at_base
   simpa [Function.comp_apply,
     h.domChart.left_inv h.mem_domChart_source] using hxNormal
 
-
 theorem contMDiffAt_sphereImmersionLocalRetraction
     (h : Manifold.IsImmersionAtOfComplement ℝ
       (𝓘(ℝ, EuclideanSpace ℝ (Fin 2)))
@@ -60,7 +59,6 @@ theorem contMDiffAt_sphereImmersionLocalRetraction
     exact contMDiffAt_symm_of_mem_maximalAtlas
       h.domChart_mem_maximalAtlas hxTarget
   exact hdom.comp (e x) (hlinear.comp (e x) hcod)
-
 
 theorem sphereImmersionLocalRetraction_comp_eventuallyEq
     (h : Manifold.IsImmersionAtOfComplement ℝ
@@ -137,7 +135,6 @@ theorem injective_mvfderiv_of_isImmersionAtOfComplement_real
   (NormedSpace.fromTangentSpace (e x)).injective.comp
     (injective_mfderiv_of_isImmersionAtOfComplement_real h)
 
-
 noncomputable def embeddedSphereTangentPlane
     (e : SphereTwo → EuclideanThree) (x : SphereTwo) :
     Submodule ℝ EuclideanThree :=
@@ -148,7 +145,6 @@ noncomputable def embeddedSphereNormalLine
     (e : SphereTwo → EuclideanThree) (x : SphereTwo) :
     Submodule ℝ EuclideanThree :=
   (embeddedSphereTangentPlane e x)ᗮ
-
 
 theorem finrank_embeddedSphereTangentPlane
     (he : Manifold.IsSmoothEmbedding

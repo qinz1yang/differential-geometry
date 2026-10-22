@@ -6,7 +6,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle Set
 open DifferentialGeometry.Geometry.Curvature
@@ -219,4 +219,4 @@ theorem flow_end_le
     (ricciNorm (I := I) S) K hinit_min hinit_pos hscalar_cont hreg hevol hlap
     hricci hF_lip).2
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

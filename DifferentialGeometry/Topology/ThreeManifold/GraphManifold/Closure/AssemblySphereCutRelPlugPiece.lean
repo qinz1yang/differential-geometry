@@ -1,32 +1,16 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySphereCutRelPlugNeck
 
-/-!
-# Chapter-14 assembly, relative COMPARE G4: the placed plug is an injective immersion into `W`
-
-Lane ASM-L2e, group G4. For a solid-cap plug placed into two disjoint tubes of the capped carrier
-of a sphere-cut `X` of `W` (the shape produced by G2), with a neck profile `h` gluing the two shell
-germs, the map `SolidCapPlug.placedPlugMap` (`AssemblySphereCutRelPlugNeck`) is
-
-* `placedMap_mem_source`: off the plug caps, the placed plug avoids the caps of `X`;
-* `placedPlugMap_overlap`: on the overlap of the neck and the complement of its core it agrees with
-  the fold of `W` after the placed plug (the two formulas glue);
-* `neck_iff`: a point off the plug caps folds into the plug neck iff its placed image folds into
-  the neck of `W` — the correspondence of the two necks;
-* `contMDiff_placedPlugMap`, `bijective_mfderiv_placedPlugMap`, `injective_placedPlugMap`,
-  `range_placedPlugMap`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold Metric
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
@@ -47,7 +31,7 @@ variable {P : CompactCarrier.{u}} (Y : SolidCapPlug P)
   (hs₀ : ∀ t, 0 < s₀ t) (hμ : ∀ t, 0 < μ t) (hsμ : ∀ t, s₀ t + μ t < 1)
   (hshell : ∀ t (z : sphere (0 : E3) 1) (r : ℝ) (hr : 1 ≤ r), r ≤ 2 →
     c t (r • (z : E3)) = X.capping.core (X.B.sphere (Fin.cast X.h2.symm t)
-      (ULift.up z, halfPoint (s₀ t + μ t * (r - 1))
+      (ULift.up z, halfSpacePoint (s₀ t + μ t * (r - 1))
         (add_nonneg (hs₀ t).le (mul_nonneg (hμ t).le (sub_nonneg.mpr hr))))))
   (hball : ∀ t, c t '' ball 0 1 = range (X.capping.cap (Fin.cast X.h2.symm t)) ∪
     X.capping.core '' (X.B.sphere (Fin.cast X.h2.symm t) '' {p | p.2.val 0 < s₀ t}))
@@ -55,19 +39,16 @@ variable {P : CompactCarrier.{u}} (Y : SolidCapPlug P)
   (hmatch : ∀ t, ∀ x ∈ closedBall (0 : E3) 2,
     Ψ (c t x) = solidTubeFill (φ t) (Θ t (Y.solidChart t x)))
 
-/-- A cap index of `X` is the cast of a side. -/
 theorem cast_side (j : Fin X.B.sphereCount) : j = Fin.cast X.h2.symm (Fin.cast X.h2 j) := by
   ext
   rfl
 
-/-- A cap index of the plug is the cast of a side. -/
 theorem plug_cast_side (j : Fin Y.cut.B.sphereCount) :
     j = Fin.cast Y.cut.h2.symm (Fin.cast Y.cut.h2 j) := by
   ext
   rfl
 
 include hball h3 hφd hmatch in
-/-- A point whose placed image lies on a cap of `X` lies on a cap of the plug. -/
 theorem mem_plugCap_of_placedMap_mem_cap {x : Y.cut.Q.Carrier} {j : Fin X.B.sphereCount}
     (hx : Y.placedMap Ψ φ Θ x ∈ range (X.capping.cap j)) :
     x ∈ ⋃ i, range (Y.cut.capping.cap i) := by
@@ -85,7 +66,6 @@ theorem mem_plugCap_of_placedMap_mem_cap {x : Y.cut.Q.Carrier} {j : Fin X.B.sphe
   exact ⟨w, ball_subset_closedBall hw, rfl⟩
 
 include hFs hball h3 hφd hmatch in
-/-- **Off the plug caps, the placed plug avoids the caps of `X`.** -/
 theorem placedMap_mem_source {x : Y.cut.Q.Carrier} (hx : x ∈ Y.cut.capComplementFold.source) :
     Y.placedMap Ψ φ Θ x ∈ F.source := by
   rw [hFs]
@@ -95,7 +75,6 @@ theorem placedMap_mem_source {x : Y.cut.Q.Carrier} (hx : x ∈ Y.cut.capCompleme
   exact hx (Y.mem_plugCap_of_placedMap_mem_cap h3 hφd hball hmatch hj)
 
 include hFs hF hshell in
-/-- `F` on the shell chart of side `t`. -/
 theorem F_shell (t : Fin 2) (z : sphere (0 : E3) 1) {r : ℝ} (hr : 1 ≤ r) (hr2 : r ≤ 2)
     (hτ1 : s₀ t + μ t * (r - 1) < 1) :
     c t (r • (z : E3)) ∈ F.source ∧
@@ -107,7 +86,6 @@ theorem F_shell (t : Fin 2) (z : sphere (0 : E3) 1) {r : ℝ} (hr : 1 ≤ r) (hr
   exact ⟨X.capCore_sphere_mem_source hFs _ _ hτ0 hτ1, X.F_capCore_sphere hFs hF t _ hτ0 hτ1⟩
 
 include hFs hF hshell hmatch in
-/-- The positive half of the plug neck, through the fold off the caps and the placed plug. -/
 theorem placed_seam_pos (hsμ : ∀ t, s₀ t + μ t < 1) (z : ClosureSphere.{u}) {σ : ℝ} (hσ0 : 0 < σ)
     (hσ : σ < 2 * Y.germ) :
     Y.seam.collar (z, σ) ∈ Y.cut.capComplementFold.target ∧
@@ -143,7 +121,6 @@ theorem placed_seam_pos (hsμ : ∀ t, s₀ t + μ t < 1) (z : ClosureSphere.{u}
   ring
 
 include hFs hF hshell hmatch in
-/-- The negative half of the plug neck, through the fold off the caps and the placed plug. -/
 theorem placed_seam_neg (hsμ : ∀ t, s₀ t + μ t < 1) (z : ClosureSphere.{u}) {σ : ℝ} (hσ0 : σ < 0)
     (hσ : -(2 * Y.germ) < σ) :
     Y.seam.collar (z, σ) ∈ Y.cut.capComplementFold.target ∧
@@ -178,7 +155,6 @@ theorem placed_seam_neg (hsμ : ∀ t, s₀ t + μ t < 1) (z : ClosureSphere.{u}
   simp only [Fin.val_one, one_ne_zero, ↓reduceIte]
   ring
 
-/-- A cap-chart point in the closed unit ball lies on a plug cap. -/
 theorem capChart_not_mem_source (t : Fin 2) {w : E3} (hw : ‖w‖ ≤ 1) :
     Y.capChart t w ∉ Y.cut.capComplementFold.source := by
   rw [Y.plugFold_source]
@@ -188,7 +164,6 @@ theorem capChart_not_mem_source (t : Fin 2) {w : E3} (hw : ‖w‖ ≤ 1) :
   rw [← Y.capChart_unit t]
   exact ⟨w, mem_closedBall_zero_iff.mpr hw, rfl⟩
 
-/-- A cap-chart point between radius one and `1 + germ` folds into the plug neck. -/
 theorem capChart_mem_neckSet (t : Fin 2) {w : E3} (hw1 : 1 < ‖w‖) (hw : ‖w‖ < 1 + Y.germ) :
     Y.capChart t w ∈ Y.cut.capComplementFold.source ∧
       Y.cut.capComplementFold (Y.capChart t w) ∈ Y.neckSet := by
@@ -210,7 +185,6 @@ theorem capChart_mem_neckSet (t : Fin 2) {w : E3} (hw1 : 1 < ‖w‖) (hw : ‖w
   · rw [abs_neg, abs_of_pos (by linarith)]
     linarith
 
-/-- The neck of `W` between the heights `L` and `U`. -/
 def neckW (S : SphereSeam W) (L U : ℝ) : Set W.Carrier := S.collar '' (univ ×ˢ Ioo L U)
 
 theorem mem_neckW {L U : ℝ} (z : ClosureSphere.{u}) {τ : ℝ} (hL : L < τ) (hU : τ < U) :
@@ -218,8 +192,6 @@ theorem mem_neckW {L U : ℝ} (z : ClosureSphere.{u}) {τ : ℝ} (hL : L < τ) (
   ⟨(z, τ), ⟨mem_univ _, hL, hU⟩, rfl⟩
 
 include hFs hF h3 hφd hshell hball hmatch in
-/-- **W neck ⇒ plug neck.** A point off the plug caps whose placed image folds into the neck of
-`W` folds into the plug neck. -/
 theorem mem_neckSet_of_mem_neckW (hsμ : ∀ t, s₀ t + μ t < 1) {x : Y.cut.Q.Carrier}
     (hx : x ∈ Y.cut.capComplementFold.source)
     (hT : F (Y.placedMap Ψ φ Θ x) ∈
@@ -233,7 +205,6 @@ theorem mem_neckSet_of_mem_neckW (hsμ : ∀ t, s₀ t + μ t < 1) {x : Y.cut.Q.
     intro h0
     rw [h0] at hzτ
     exact X.F_ne_sphere hFs hF hTs z hzτ.symm
-  -- a shell chart point with the same image
   have hshellw : ∃ (t : Fin 2) (w : E3), ‖w‖ < 1 + Y.germ ∧ c t w ∈ F.source ∧
       F (c t w) = S.collar (z, τ) := by
     rcases lt_or_gt_of_ne hτ0 with hneg | hpos
@@ -257,7 +228,6 @@ theorem mem_neckSet_of_mem_neckW (hsμ : ∀ t, s₀ t + μ t < 1) {x : Y.cut.Q.
     exact (Y.capChart_mem_neckSet t hw1 hw).2
 
 include hFs hF hshell hmatch in
-/-- **Plug neck ⇒ W neck.** -/
 theorem mem_neckW_of_mem_neckSet (hsμ : ∀ t, s₀ t + μ t < 1) {x : Y.cut.Q.Carrier}
     (hx : x ∈ Y.cut.capComplementFold.source) (hN : Y.cut.capComplementFold x ∈ Y.neckSet) :
     F (Y.placedMap Ψ φ Θ x) ∈ neckW S (-(s₀ 1 + μ 1 * Y.germ)) (s₀ 0 + μ 0 * Y.germ) := by
@@ -285,7 +255,6 @@ theorem mem_neckW_of_mem_neckSet (hsμ : ∀ t, s₀ t + μ t < 1) {x : Y.cut.Q.
     · nlinarith [hμ 0]
 
 include hFs hF hshell hball hmatch in
-/-- A plug-cap point whose placed image is off the caps of `X` lands in the neck of `W`. -/
 theorem mem_neckW_of_not_mem_source (hsμ : ∀ t, s₀ t + μ t < 1) {x : Y.cut.Q.Carrier}
     (hx : x ∉ Y.cut.capComplementFold.source) (hT : Y.placedMap Ψ φ Θ x ∈ F.source) :
     F (Y.placedMap Ψ φ Θ x) ∈ neckW S (-(s₀ 1 + μ 1 * Y.germ)) (s₀ 0 + μ 0 * Y.germ) := by
@@ -353,10 +322,8 @@ theorem exists_profile_eq (haη : a ≤ Y.germ) (hmono : StrictMono h)
     rw [h.apply_symm_apply, hU'] at this
     linarith
 
-/-- The core of the plug neck. -/
 def neckCore (a : ℝ) : Set P.Carrier := Y.seam.collar '' (univ ×ˢ Icc (-a) a)
 
-/-- Off the core of the plug neck and off the plug sphere. -/
 def offSet (a : ℝ) : Set P.Carrier := Y.cut.capComplementFold.target ∩ (Y.neckCore a)ᶜ
 
 theorem isCompact_neckCore (ha1 : a < 1) : IsCompact (Y.neckCore a) := by
@@ -385,7 +352,6 @@ theorem mem_neckSet_or_offSet (haη : a < 2 * Y.germ) (y : P.Carrier) :
       exact Y.mem_neckSet (abs_lt.mpr ⟨by linarith, by linarith⟩)
 
 include hFs hF hshell hmatch in
-/-- **The two formulas glue** on the plug neck off its core. -/
 theorem placedPlugMap_overlap (hsμ : ∀ t, s₀ t + μ t < 1) (ha : 0 < a)
     (h₀ : ∀ σ, a ≤ σ → h σ = s₀ 0 + μ 0 / 2 * σ) (h₁ : ∀ σ, σ ≤ -a → h σ = -s₀ 1 + μ 1 / 2 * σ)
     {y : P.Carrier} (hy : y ∈ Y.neckSet) (hy' : y ∉ Y.neckCore a) :
@@ -447,7 +413,6 @@ theorem neck_mem_source (hsμ : ∀ t, s₀ t + μ t < 1) (haη : a ≤ Y.germ) 
   exact ⟨mem_univ _, by nlinarith [hsμ 1, hμ 1], by nlinarith [hsμ 0, hμ 0]⟩
 
 include hFs hF h3 hφd hshell hball hmatch in
-/-- **Smooth with bijective differentials.** -/
 theorem contMDiffAt_placedPlugMap (hsμ : ∀ t, s₀ t + μ t < 1) (ha : 0 < a) (haη : a ≤ Y.germ)
     (hmono : StrictMono h)
     (h₀ : ∀ σ, a ≤ σ → h σ = s₀ 0 + μ 0 / 2 * σ) (h₁ : ∀ σ, σ ≤ -a → h σ = -s₀ 1 + μ 1 / 2 * σ)
@@ -490,7 +455,6 @@ theorem contMDiffAt_placedPlugMap (hsμ : ∀ t, s₀ t + μ t < 1) (ha : 0 < a)
     exact bijective_mfderiv_comp ((h2.comp y h1).mdifferentiableAt (by simp))
       (h3'.mdifferentiableAt (by simp)) hb12 (bijective_mfderiv_of_mem_source F hTs)
 
-/-- The neck part lands in the neck of `W`. -/
 theorem placedPlugMap_mem_neckW (haη : a ≤ Y.germ) (hmono : StrictMono h)
     (h₀ : ∀ σ, a ≤ σ → h σ = s₀ 0 + μ 0 / 2 * σ) (h₁ : ∀ σ, σ ≤ -a → h σ = -s₀ 1 + μ 1 / 2 * σ)
     {y : P.Carrier} (hy : y ∈ Y.neckSet) :
@@ -501,14 +465,12 @@ theorem placedPlugMap_mem_neckW (haη : a ≤ Y.germ) (hmono : StrictMono h)
   exact mem_neckW z hl hu
 
 include hFs hF h3 hφd hshell hball hmatch in
-/-- **The placed plug is injective.** -/
 theorem injective_placedPlugMap (hsμ : ∀ t, s₀ t + μ t < 1) (ha : 0 < a) (haη : a ≤ Y.germ)
     (hmono : StrictMono h)
     (h₀ : ∀ σ, a ≤ σ → h σ = s₀ 0 + μ 0 / 2 * σ) (h₁ : ∀ σ, σ ≤ -a → h σ = -s₀ 1 + μ 1 / 2 * σ) :
     Injective (Y.placedPlugMap F Ψ φ Θ h) := by
   have hη := Y.germ_pos
   have hη1 := Y.germ_le
-  -- the off part is injective and misses the neck of `W`
   have hoff : ∀ {y : P.Carrier}, y ∉ Y.neckSet →
       y ∈ Y.cut.capComplementFold.target ∧
       Y.placedPlugMap F Ψ φ Θ h y =
@@ -555,8 +517,6 @@ theorem injective_placedPlugMap (hsμ : ∀ t, s₀ t + μ t < 1) (ha : 0 < a) (
     exact Y.cut.capComplementFold.symm.injOn ht₁ ht₂ hx
 
 include hFs hF h3 hφd hshell hball hmatch in
-/-- **The image of the placed plug**: the fold of the placed closed unit tubes, plus the seam
-sphere of `W`. -/
 theorem range_placedPlugMap (hsμ : ∀ t, s₀ t + μ t < 1) (haη : a ≤ Y.germ)
     (hmono : StrictMono h)
     (h₀ : ∀ σ, a ≤ σ → h σ = s₀ 0 + μ 0 / 2 * σ) (h₁ : ∀ σ, σ ≤ -a → h σ = -s₀ 1 + μ 1 / 2 * σ) :
@@ -566,7 +526,6 @@ theorem range_placedPlugMap (hsμ : ∀ t, s₀ t + μ t < 1) (haη : a ≤ Y.ge
   have hη := Y.germ_pos
   have hη1 := Y.germ_le
   rw [← Y.range_placedMap (Ψ := Ψ) (φ := φ) (Θ := Θ)]
-  -- a neck point of `W` off the seam sphere is a fold of a placed point
   have hneckW : ∀ (z : ClosureSphere.{u}) (τ : ℝ), τ ≠ 0 → -(s₀ 1 + μ 1 * Y.germ) < τ →
       τ < s₀ 0 + μ 0 * Y.germ →
       S.collar (z, τ) ∈ F '' (range (Y.placedMap Ψ φ Θ) ∩ F.source) := by
@@ -628,4 +587,4 @@ end Profile
 
 end SolidCapPlug
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

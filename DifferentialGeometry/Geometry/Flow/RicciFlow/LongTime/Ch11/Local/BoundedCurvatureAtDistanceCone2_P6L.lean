@@ -1,16 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BoundedCurvatureAtDistanceCone_P6L
 
-/-!
-# L6-B 第 2 层：`BoundedCurvatureAtDistanceCone:258` 的局部化（`_P6L`）
-
-局部化合同 §2：原 `RetainedCoreHistory.exists_normalized_terminal_pointed_convergence_of_scaled_tests`
-（`ST/BoundedCurvatureAtDistanceCone.lean:258`）= `Cone:108` + `TTC:170` 的组合；这里两者换成 G1 的
-`_P6L` 版，前提形同 G1（`U`、`hU`、footprint `hderiv`、`U` 上 `hfinal`、`HEq` 形 `htested`）。
-证明体照抄（`hderiv` 喂 `TTC:170_P6L` 时补 `fun n j first _ hf _ => hderiv n j first hf`）。
--/
-
 set_option autoImplicit false
-
 
 noncomputable section
 
@@ -19,9 +9,9 @@ open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 universe u v
 
@@ -39,10 +29,6 @@ private local instance pointedLimitRegular (L : PointedRiemannianManifold.{u, 0,
   let _ : LocallyCompactSpace L.M := ChartedSpace.locallyCompactSpace ThreeSpace L.M
   infer_instance
 
-/-- **`_P6L`**：原
-`RetainedCoreHistory.exists_normalized_terminal_pointed_convergence_of_scaled_tests`
-（`Cone:258`）。改动同 `Cone:108_P6L`：加 `U`、`hU`；`hderiv` footprint 形、`hfinal` 限于 `U n`、
-`htested` 中心限于 `U n`（`HEq` 形）。结论逐字。 -/
 theorem RetainedCoreHistory.exists_normalized_terminal_pointed_convergence_of_scaled_tests_P6L
     (Phi : ℝ → ℝ) (hPhi : Perelman.AdmissiblePinchingFunction Phi) {C : ℝ≥0}
     (H : ℕ → RetainedCoreHistory.{u})
@@ -159,4 +145,4 @@ theorem RetainedCoreHistory.exists_normalized_terminal_pointed_convergence_of_sc
       exact ne_of_gt (zero_lt_one.trans_le (hQ (f n))))
   exact ⟨f, hf, r, hr, hrlim, P, F, M, hbase, hM, hradial, hcompactP, hcapture, hbounds⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

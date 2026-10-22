@@ -41,7 +41,6 @@ theorem parameterTangentCcTensor_apply
   fin_cases i
   rfl
 
-
 end AddCircle
 
 end
@@ -304,7 +303,6 @@ end AddCircle
 end
 
 end
-
 
 noncomputable section
 

@@ -2,28 +2,10 @@ import Mathlib.Analysis.InnerProductSpace.PiL2
 
 set_option autoImplicit false
 
-/-!
-# The metric step of FC16 (long tests control coordinate values)
-
-Blueprint 207B, `lem:fibration-adapted-values` (FC16, B:1036). FC16's proof has a Riemannian
-step and a metric step. The Riemannian step — `η_a + d_{q_a}` has differential at most
-`K = √(4ε+ε²)` almost everywhere on `B(p,R)` (Riesz estimate along every minimizing direction to
-`q_a`) and is therefore `K`-Lipschitz along the radial segment from `p` — needs the a.e.
-first-variation formula for the Riemannian distance and the local gradient-to-Lipschitz theorem,
-neither of which is in the tree; it is recorded as the obstruction of FC16.
-
-This file proves the metric step completely: for the long test points `q_a` (lifts of the axis
-points `(s eₐ, z₀)` from the coverage of the product approximation `φ = (u, z)`), the estimate
-`|η_a(x) − η_a(p) − d(p,q_a) + d(x,q_a)| ≤ R K` on `B(p,R)` implies the row's conclusion
-`|η(x) − η(p) − u(x)| ≤ √k (RK + 4δ + (R+δ)²/(2(s−R−δ)))`, using the distortion at the basepoint
-and the Pythagoras estimate `0 ≤ D_a − (s − u_a(x)) ≤ (R+δ)²/(2(s−R−δ))`.
-Conventions as in FC19: `ℓ²` product, coverage with a preimage within `δ`.
--/
-
 open Metric
 open scoped InnerProductSpace
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 variable {k : ℕ}
 
@@ -37,7 +19,6 @@ private theorem dist_toLp_sq {α β : Type*} [PseudoMetricSpace α] [PseudoMetri
   change ((dist a c ^ (2 : ℝ) + dist b d ^ (2 : ℝ)) ^ (1 / (2 : ℝ))) ^ 2 = _
   rw [Real.rpow_two, Real.rpow_two, ← Real.sqrt_eq_rpow, Real.sq_sqrt (by positivity)]
 
-/-- The Pythagoras estimate of FC16 for the axis point `(s eₐ, z₀)`. -/
 theorem axis_distance_sub_le {Z : Type*} [PseudoMetricSpace Z] (v : EuclideanSpace ℝ (Fin k))
     (w z₀ : Z) (a : Fin k) {s r : ℝ} (hr : dist (WithLp.toLp 2 (v, w) : WithLp 2 (_ × Z))
       (WithLp.toLp 2 (0, z₀)) ≤ r) (hs : r < s) :
@@ -59,7 +40,6 @@ theorem axis_distance_sub_le {Z : Type*} [PseudoMetricSpace Z] (v : EuclideanSpa
   have hvr : ‖v‖ ≤ r := by nlinarith [sq_nonneg (dist w z₀), norm_nonneg v]
   have hsv : s - r ≤ s - v a := by linarith [(abs_le.mp (hva.trans hvr)).2]
   have hsv0 : 0 < s - v a := by linarith
-  -- `D² = (s − vₐ)² + ρ²` with `0 ≤ ρ² ≤ r²`
   have hinner : ⟪v, s • EuclideanSpace.single a (1 : ℝ)⟫_ℝ = s * v a := by
     rw [real_inner_smul_right, EuclideanSpace.inner_single_right]; simp
   have hD2 : D ^ 2 = (s - v a) ^ 2 + (‖v‖ ^ 2 - v a ^ 2 + dist w z₀ ^ 2) := by
@@ -86,10 +66,6 @@ theorem axis_distance_sub_le {Z : Type*} [PseudoMetricSpace Z] (v : EuclideanSpa
         mul_le_mul_of_nonneg_left hsum hdiff0
     _ ≤ r ^ 2 := by rw [hkey]; exact hρr
 
-/-- **FC16, metric step**: on `B(p,R)`, the per-component Riemannian estimate along the radial
-segment for EVERY admissible long test point `q` (a preimage within `δ` of `(s eₐ, z₀)`) gives the
-row's value bound. Only this Riemannian estimate (`hstep`) is supplied; distortion, coverage
-and the Pythagoras estimate are proved. -/
 theorem norm_coordinate_value_sub_le_of_long_tests {X Z : Type*} [PseudoMetricSpace X]
     [PseudoMetricSpace Z] (u : X → EuclideanSpace ℝ (Fin k)) (z : X → Z)
     (η : X → EuclideanSpace ℝ (Fin k)) {p : X} {z₀ : Z} {R s H δ K : ℝ} (hR : 0 < R)
@@ -170,4 +146,4 @@ theorem norm_coordinate_value_sub_le_of_long_tests {X Z : Type*} [PseudoMetricSp
       _ = k * c ^ 2 := by rw [Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
   exact (pow_le_pow_iff_left₀ (norm_nonneg _) (by positivity) two_ne_zero).mp hsq
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

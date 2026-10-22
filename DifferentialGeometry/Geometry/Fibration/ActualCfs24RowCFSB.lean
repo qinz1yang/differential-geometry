@@ -1,33 +1,13 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageChain
 import DifferentialGeometry.Geometry.Metric.Cfs15StageOutputLocalityBLOC
 
-/-!
-# CFS24 on the actual stage outputs of the GAF02 chain
-
-Blueprint `master207B.tex`, CFS24 (`lem:fibration-spectral-marker-locality`, B:3477–3520). The
-"single smoothing construction CFS11–CFS14" of the row is, on the actual data, the native stage
-output `O : Cfs15StageOutput` of an active slot of the chain `C : Gaf02Chain P …` (stage cloud
-`S_st = gafCloud st`, radius `r = Σ_st ρ ∘ sel_st`, accuracy `ε = Ξ_st`, so `b = ε⁻¹`, planes
-`C.plane st`); the stage projection is `P = π_{Q_st} ∘ a` with `a = O.ambient`, and the blended
-adjustment is `adjustmentMap Q_st P ψ`, `z ↦ z + ψ z • (P(π_{Q_st} z) − π_{Q_st} z)` (the chain's
-`Ψ_j` for `ψ = ψ_j`).
-
-* `cfs24_kernel_CFSB`: the row on any native output whose cloud and planes lie in `Q`, for a
-  continuous linear `J` with `J w = 0 ⇒ J (π_Q w) = 0` (true for coordinate projections).
-* `cfs24_row_CFSB` (`J = π_T`, the orthogonal projection onto the coordinate subspace of a tag set
-  `T`) and `cfs24_row_marker_CFSB` (`J = v_t`, a scalar marker projection — "in particular scalar
-  marker projections are allowed"): under (ZL) for every selected centre of the whole contributor
-  window at the core point `x`, `Jη = Jz` on `B(x, 8br_x)`, `J ≡ 0` on `W ∩ B(x, 3br_x)`,
-  `JP = 0` on `B(x, r_x)`, and every blended adjustment keeps a zero `J` coordinate there.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -47,11 +27,6 @@ variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDim
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   {k Kj : ℕ} {ε cw : ℝ} {S T : Set H} {r : H → ℝ} {P : H → Submodule ℝ H}
 
-/-- **CFS24 on one native output** (kernel form). If the cloud and the planes lie in `Q`, `J`
-kills `π_Q w` whenever it kills `w`, and every selected centre `i` of the whole contributor window
-at `x ∈ S` has `J i = 0`, `P i ≤ ker J` (ZL), then `J ∘ η = J` on `B(x, 8ε⁻¹r_x)`, `J ≡ 0` on
-`W ∩ B(x, 3ε⁻¹r_x)`, `J (π_Q a z) = 0` on `B(x, r_x)`, and every blended adjustment
-`z + ψ z • (π_Q a(π_Q z) − π_Q z)` keeps `J z = 0` when `π_Q z ∈ B(x, r_x)`. -/
 theorem cfs24_kernel_CFSB (O : Cfs15StageOutput k Kj ε cw S T r P) (Q : Submodule ℝ H)
     (J : H →L[ℝ] F) (hJQ : ∀ w, J w = 0 → J (Q.starProjection w) = 0) {x : H} (hx : x ∈ S)
     (hZL : ∀ i ∈ O.I, (closedBall i (80 * ε⁻¹ * r i) ∩ ball x (8 * ε⁻¹ * r x)).Nonempty →
@@ -86,7 +61,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
 open Classical in
-/-- A coordinate projection `π_T` kills `π_{Q_st} w` whenever it kills `w`. -/
 theorem blockRestrict_stageQ_CFSB (st : Fin 3) (Tg : Finset (CGPTag P.toLocalChartFamily P.zero))
     (w : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))
     (hw : blockRestrict Tg w = 0) :
@@ -100,7 +74,6 @@ theorem blockRestrict_stageQ_CFSB (st : Fin 3) (Tg : Finset (CGPTag P.toLocalCha
   rw [h1, Finset.inter_comm, ← h2, hw, map_zero]
 
 open Classical in
-/-- A scalar marker projection `v_t` kills `π_{Q_st} w` whenever it kills `w`. -/
 theorem blockMarker_stageQ_CFSB (st : Fin 3) (t : CGPTag P.toLocalChartFamily P.zero)
     (w : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))
     (hw : blockMarkerCLM t w = 0) :
@@ -112,15 +85,6 @@ theorem blockMarker_stageQ_CFSB (st : Fin 3) (t : CGPTag P.toLocalChartFamily P.
   · rfl
 
 open Classical in
-/-- **CFS24** (`lem:fibration-spectral-marker-locality`) on the actual stage output of the chain,
-`J = π_T` the orthogonal projection onto the coordinate subspace of the tags `T`. If the slot of
-stage `st` is the native output `O` and EVERY selected centre `i` whose closed
-`80b r_i` ball meets `B(x, 8b r_x)` (`b = Ξ_st⁻¹`, `r = Σ_st ρ ∘ sel_st`, `x ∈ S_st`) has
-`π_T i = 0` and `L_i ⊆ ker π_T` (ZL), then the global section has `π_T η = π_T` on `B(x, 8br_x)`,
-every `w ∈ W ∩ B(x, 3br_x)` has `π_T w = 0`, `π_T P(z) = 0` on `B(x, r_x)` for the stage
-projection `P = π_{Q_st} ∘ a`, and every blended adjustment `adjustmentMap Q_st P ψ` (in
-particular the chain's `Ψ_j`) preserves a zero `π_T` coordinate at every input with
-`π_{Q_st} z ∈ B(x, r_x)`. -/
 theorem cfs24_row_CFSB (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (st : Fin 3)
     (O : Cfs15StageOutput (gafStageDim st) Kj (Ξ st) (cw st)
       (gafCloud P.toLocalChartFamily P.zero st) (gafCloudEnlarged P.toLocalChartFamily P.zero st)
@@ -156,8 +120,6 @@ theorem cfs24_row_CFSB (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (st : Fin 3)
     (blockRestrict_stageQ_CFSB st Tg) hx hZL
 
 open Classical in
-/-- **CFS24 with a scalar marker projection** `J = v_t` (the second coordinate of the block `t`):
-the same four conclusions under (ZL) for `v_t`. -/
 theorem cfs24_row_marker_CFSB (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (st : Fin 3)
     (O : Cfs15StageOutput (gafStageDim st) Kj (Ξ st) (cw st)
       (gafCloud P.toLocalChartFamily P.zero st) (gafCloudEnlarged P.toLocalChartFamily P.zero st)

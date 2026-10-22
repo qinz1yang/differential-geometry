@@ -7,9 +7,9 @@ noncomputable section
 open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open scoped Manifold ContDiff Topology ENNReal
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
 theorem chartGram_contMDiffOn_of_cartesian
@@ -89,4 +89,4 @@ theorem PartialStandardSolution.isSolutionOn (S : PartialStandardSolution) :
     exact (actualRicciNorm_smooth S t).mdifferentiableAt (by simp)
   · intro t _ x
     exact gradientFun_mdiffAt (S.metric t) (actualRicciNorm_smooth S t) x
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

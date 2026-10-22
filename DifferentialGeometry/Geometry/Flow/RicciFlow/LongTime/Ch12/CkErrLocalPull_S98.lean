@@ -4,13 +4,6 @@ import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalCross
 
 set_option autoImplicit false
 
-/-!
-# CH12-S98 / G3a: `ckErr` of a local-isometry pull-back equals `ckErr` of the composite
-
-`ckErr_S45 H (ψ^* m) c φ j p = ckErr_S45 H m c (ψ ∘ φ) j p` for `p` in an open set on which `φ` is smooth
-(`ψ` a smooth local diffeomorphism, e.g. the survivor map).
--/
-
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
@@ -19,7 +12,7 @@ open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Topology.Manif
 open Set Filter TopologicalSpace Manifold
 open scoped Manifold ContDiff Topology
 universe u
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 theorem ckErr_localPull_S98 (H : FiniteVolumeHyperbolicModel.{u}) {N M' : Type u}
     [TopologicalSpace N] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N] [IsManifold (𝓡 3) ∞ N]
@@ -50,4 +43,4 @@ theorem ckErr_localPull_S98 (H : FiniteVolumeHyperbolicModel.{u}) {N M' : Type u
     rw [hcomp v, hcomp w]
   rw [key]
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

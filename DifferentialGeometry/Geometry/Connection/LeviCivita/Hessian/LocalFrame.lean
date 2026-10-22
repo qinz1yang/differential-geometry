@@ -1,11 +1,11 @@
 import DifferentialGeometry.Geometry.Connection.LeviCivita.Curvature.Identities
 import DifferentialGeometry.Geometry.Connection.LeviCivita.Curvature.Sections
+
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
 noncomputable section
-
 
 namespace DifferentialGeometry.Geometry.Connection
 
@@ -87,7 +87,6 @@ theorem frameInvMetric_real
     (basisInvMetric (I := I) (M := M) g x (F.basisAt hx))
   exact basisInvMetric_isInverse (I := I) (M := M) (g := g) (x := x)
     (basis := F.basisAt hx)
-
 
 def frameScalHess
     (g : SmoothRiemannianMetric I M)

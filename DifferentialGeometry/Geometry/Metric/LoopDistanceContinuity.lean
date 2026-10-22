@@ -1,7 +1,5 @@
 import DifferentialGeometry.Geometry.Metric.LoopDistance
 
-
-
 noncomputable section
 
 open Bundle Manifold Set DifferentialGeometry

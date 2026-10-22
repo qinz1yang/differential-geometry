@@ -2,26 +2,13 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsValue
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsValueApplications
 import DifferentialGeometry.Geometry.Fibration.ActualZeroRawAlignment
 
-/-!
-# Consumer of the merged family: the zero alignment against the SMOOTH slim coordinate
-
-On `P : LocalChartPacketsRVZ`, the slim block (LFR19's separate value tolerance `vs`, field
-`slim_value` of the RV projection) and the zero block (SGP02's (R0), `sgp02_zero_supplier_ZERO` on
-the Z projection) hold on the SAME family:
-
-* `sgp02_zero_smooth_ZERO`: with the thresholds of (R0), at every slim centre `i` whose `D_i`
-  meets the support of the zero ball at `p₀ = k`, a sign `a₀` with
-  `|ρ(i)⁻¹ (d(p₀, x) − d(p₀, i)) − a₀ η_i(x)| < E + vs` on the smooth domain `B(i, Lρ(i))` of the
-  ORIGINAL slim coordinate `η_i` (the value input of SGP03's zero analogue, B:4483–4490).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -33,7 +20,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-- The model metrics of `LocalChartPacketsRVZ`, as a named local instance. -/
 local instance instMetricNRVZ_ZERO {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -43,7 +29,6 @@ local instance instMetricNRVZ_ZERO {X : Type} [MetricSpace X] [ChartedSpace E3 X
       V vs ζ Λz) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPacketsRVZ`, as a named local instance. -/
 local instance instChartedNRVZ_ZERO {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -53,7 +38,6 @@ local instance instChartedNRVZ_ZERO {X : Type} [MetricSpace X] [ChartedSpace E3 
       V vs ζ Λz) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPacketsRVZ`, as a named local instance. -/
 local instance instMetricCRVZ_ZERO {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -63,10 +47,6 @@ local instance instMetricCRVZ_ZERO {X : Type} [MetricSpace X] [ChartedSpace E3 X
       V vs ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- **The zero alignment against the smooth slim coordinate on the merged family.** With the
-thresholds `Lc`, `η₀` of SGP02's (R0): on every `P : LocalChartPacketsRVZ`, at every slim centre
-`i` whose `D_i` meets the support of the zero ball at `k`, a sign `a₀` with
-`|ρ(i)⁻¹ (d(k, x) − d(k, i)) − a₀ η_i(x)| < E + vs` on `B(i, 10⁶Δρ(i))`. -/
 theorem sgp02_zero_smooth_ZERO {Δ β₂ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1)
     (hE : 0 < E) :
     ∃ Lc η₀ : ℝ, 0 < Lc ∧ 0 < η₀ ∧

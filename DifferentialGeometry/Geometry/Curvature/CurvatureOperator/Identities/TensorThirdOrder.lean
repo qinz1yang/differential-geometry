@@ -1,11 +1,10 @@
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.TensorCommutator
+
 open DifferentialGeometry.Geometry.Curvature
 
 open DifferentialGeometry.Geometry.Connection
 
-
 noncomputable section
-
 
 open Bundle Manifold Set FiberBundle NormedSpace Filter CovariantDerivative
 open scoped Manifold Topology ContDiff BigOperators
@@ -31,7 +30,6 @@ variable {V : M → Type*} [TopologicalSpace (TotalSpace F V)]
   [∀ x, IsTopologicalAddGroup (V x)] [∀ x, ContinuousSMul ℝ (V x)]
   [FiberBundle F V] [VectorBundle ℝ F V] [ContMDiffVectorBundle ∞ F V I]
   [FiniteDimensional ℝ F]
-
 
 omit [CompleteSpace E] [FiniteDimensional ℝ E] [IsManifold I ∞ M] [T2Space M]
     [BoundarylessManifold I M] [VectorBundle ℝ F V] [ContMDiffVectorBundle ∞ F V I]
@@ -63,7 +61,6 @@ variable {V : M → Type*} [TopologicalSpace (TotalSpace F V)]
   [FiberBundle F V] [VectorBundle ℝ F V] [ContMDiffVectorBundle ∞ F V I]
   [FiniteDimensional ℝ F]
 
-
 omit [CompleteSpace E] [FiniteDimensional ℝ E] [T2Space M]
     [BoundarylessManifold I M] [ContMDiffVectorBundle ∞ F V I] [FiniteDimensional ℝ F] in
 theorem covApply_contMDiff
@@ -89,7 +86,6 @@ theorem covApply_covApply_contMDiff
     (hT : ContMDiff I (I.prod 𝓘(ℝ, F)) ∞ (T% T)) :
     ContMDiff I (I.prod 𝓘(ℝ, F)) ∞ (T% (covApply cov X (covApply cov Y T))) :=
   covApply_contMDiff (cov := cov) hX (covApply_contMDiff (cov := cov) hY hT)
-
 
 omit [FiniteDimensional ℝ E] [T2Space M] [BoundarylessManifold I M] in
 theorem mlieBracket_contMDiff

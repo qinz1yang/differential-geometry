@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Uniform.Curvature.FirstJet
-
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Uniform.DeTurck.RHS
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Uniform.JetComparison.ThirdCovariantDerivative
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Uniform.JetComparison.ReverseSecondDerivative
@@ -43,7 +42,6 @@ open DifferentialGeometry.Tensor.RSTensor
 open DifferentialGeometry.CheegerGromovCompactness
 
 namespace DifferentialGeometry
-namespace PDE
 namespace RicciFlow
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -236,8 +234,8 @@ private theorem connLowOne_eval
       (I := I) (M := M) g₀
   let A : ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M → Type _) :=
-    ⟨fun p => PDE.DeTurck.connectionDifference (I := I) gBase g₀ p (Y p) (Z p),
-      PDE.DeTurck.connectionDifference_contMDiff (I := I) gBase g₀ Y.contMDiff Z.contMDiff⟩
+    ⟨fun p => RicciFlow.DeTurck.connectionDifference (I := I) gBase g₀ p (Y p) (Z p),
+      RicciFlow.DeTurck.connectionDifference_contMDiff (I := I) gBase g₀ Y.contMDiff Z.contMDiff⟩
   let DY : ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M → Type _) :=
     ⟨fun p => (cov (fun q => Y q) p) (X p), by
@@ -302,9 +300,9 @@ private theorem connLowOne_eval
           (Function.update (fun b : Fin 3 => slots b x) q
             ((cov (fun p : M => slots q p) x) (X x)))) =
         g₀.inner x
-            (PDE.DeTurck.connectionDifference (I := I) gBase g₀ x (DY x) (Z x)) (W x) +
+            (RicciFlow.DeTurck.connectionDifference (I := I) gBase g₀ x (DY x) (Z x)) (W x) +
           g₀.inner x
-            (PDE.DeTurck.connectionDifference (I := I) gBase g₀ x (Y x) (DZ x)) (W x) +
+            (RicciFlow.DeTurck.connectionDifference (I := I) gBase g₀ x (Y x) (DZ x)) (W x) +
           g₀.inner x (A x) (DW x) := by
     rw [Fin.sum_univ_three]
     rfl
@@ -314,8 +312,8 @@ private theorem connLowOne_eval
   have hvalue :
       covDerivConnectionDifference (I := I) g₀ gBase X Z Y x =
         (cov (fun p : M => A p) x) (X x) -
-          PDE.DeTurck.connectionDifference (I := I) gBase g₀ x (Y x) (DZ x) -
-          PDE.DeTurck.connectionDifference (I := I) gBase g₀ x (DY x) (Z x) := by
+          RicciFlow.DeTurck.connectionDifference (I := I) gBase g₀ x (Y x) (DZ x) -
+          RicciFlow.DeTurck.connectionDifference (I := I) gBase g₀ x (DY x) (Z x) := by
     rw [covDerivConnectionDifference_eq]
     unfold covDerivDiff
     rw [LeviCivita_eq_leviCivitaConnectionOfMetric]
@@ -567,13 +565,13 @@ theorem uniformConnectionDifferenceZero
       |component0S (I := I) basis T slots| ≤ C := by
     intro slots
     let N : TangentSpace I x :=
-      PDE.DeTurck.connectionDifference (I := I) gBase g₀ x
+      RicciFlow.DeTurck.connectionDifference (I := I) gBase g₀ x
         (basis (slots 0)) (basis (slots 1))
     have hNN : Real.sqrt (g₀.inner x N N) ≤ C := by
       have h := connectionDifference_gJet_le (I := I) hEq' hrev1 (Set.mem_univ x)
         (basis (slots 1)) (basis (slots 0))
       rw [hunit (slots 1), hunit (slots 0)] at h
-      simpa [C, C₁, N, PDE.DeTurck.connectionDifference,
+      simpa [C, C₁, N, RicciFlow.DeTurck.connectionDifference,
         LeviCivita_eq_leviCivitaConnectionOfMetric] using h
     have hval :
         component0S (I := I) basis T slots =
@@ -941,7 +939,7 @@ private theorem connLow_self_zero
     rw [ContinuousLinearEquiv.apply_symm_apply]
   rw [hm]
   rw [connectionDifferenceLoweredCc_unitModel_apply]
-  rw [PDE.DeTurck.connectionDifference_self]
+  rw [RicciFlow.DeTurck.connectionDifference_self]
   simp
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
@@ -1416,7 +1414,7 @@ private theorem rhs_split
   simp only [Matrix.cons_val_zero, Matrix.cons_val_one]
   rw [deTurckVectorFieldCovariantDerivativeLoweredBase_unitModel_apply, deTurckVectorFieldCovariantDerivativeLoweredBase_unitModel_apply,
     deTurckRicciRHS_apply,
-    DifferentialGeometry.PDE.RicciFlow.Pullback.cartan_formula_for_lie_deriv_metric]
+    DifferentialGeometry.RicciFlow.Pullback.cartan_formula_for_lie_deriv_metric]
   simp only [ContinuousLinearEquiv.symm_apply_apply]
   rw [g.symm x ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 0))]
   unfold deTurckVectorFieldSection
@@ -1628,7 +1626,6 @@ theorem uniformKsupLow
       nlinarith [mul_nonneg hK₀ hK₁, sq_nonneg K₀])
 
 end RicciFlow
-end PDE
 end DifferentialGeometry
 
 end

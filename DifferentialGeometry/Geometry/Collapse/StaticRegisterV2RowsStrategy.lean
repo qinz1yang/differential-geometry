@@ -1,42 +1,13 @@
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV2ValidityRows
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV2RealizationC14D
 
-/-!
-# A rows strategy for the staged register (lane FC39-VAL4; PARTIAL: 11 of the 15 rows)
-
-External review 52 (`dispositions-task52-fc39-threshold-validity.md`): the `rows` field of
-`PartialClosedThresholdValidityV2Rows` is discharged by a threshold strategy `U` that encodes the
-rows' own early thresholds; the common strategy of the realization refines it.
-
-* Row thresholds as total functions of the values they are read from (the accepted rows' Skolem
-  witnesses, `1` outside a row's range): `tcp02σ_VAL4`, `tcp02η₂_VAL4`, `tcp02η₁_VAL4` (TCP02 at
-  `E₀ = E`, `ν = β₃/3`), `egp03Lc_VAL4`/`egp03η_VAL4`, `egp04…`, `egp06…`, `egp07…`, `sgp02…`,
-  `sgp03…`, `sgp04θ_VAL4`/`sgp04Lc_VAL4`/`sgp04η_VAL4`, `sgp06θ_VAL4`/`sgp06Lc_VAL4`/`sgp06η_VAL4`.
-* `partialRowsStrategyV2 D`: the strategy; each slot is the minimum (upper slots) or maximum
-  (lower slots) of the requests of the rows that read exactly the values before that slot.
-* `PartialClosedRowOutsV2 R P`: the conclusions of TCP01 (Gram), TCP02, EGP03, EGP04, EGP06, EGP07,
-  SGP01, SGP02, SGP03 (zero block), SGP04, SGP06 on a final family `P` at the register's values (as
-  in `ClosedRowOutsV2`, without TCP03–TCP06); `ClosedRowOutsV2.toPartial_VAL4`.
-* `partialRowOuts_of_refines_VAL4`: for every strategy `T` refining `partialRowsStrategyV2 D`
-  (with `C_ge`), every staged register `R` at `T`, every `εr < ε₀`, `20Λz ≤ T₀` and every final
-  family at `R`'s values, the 11 row conclusions hold.
-* Consumer `exists_closed_realization_rows_C14D_VAL4`: ONE common strategy at which every staged
-  register is realized on `LocalChartPacketsC14D` (FC39-VAL4 G1) and every instance carries the
-  11 row conclusions.
-
-OPEN (obstruction, recorded in `state-FC39-VAL4.md`): TCP03–TCP06 take `γ ≤ γ₀`, `γc ≤ γ₀`,
-`βc ≤ ηc` with `γ₀, ηc` depending on the exclusion quality `ν` (`3ν ≤ β₃`), while the register
-chooses `γ, γc, βc` (PR11) BEFORE `β₃` (PR12) with no lower bound on `β₃`; no strategy meets them
-for every register unless the rows' `γ₀, ηc` are made `ν`-independent or `β₃` is fixed before PR11.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry GC.Endpoint GC.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -50,130 +21,107 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-! ### Total threshold functions (the accepted rows' witnesses) -/
-
-/-- Two nested witnesses of `∃ a b, P a b` satisfy `P`. -/
 theorem choose₂_spec_VAL4 {P : ℝ → ℝ → Prop} (h : ∃ a b, P a b) :
     P (Classical.choose h) (Classical.choose (Classical.choose_spec h)) :=
   Classical.choose_spec (Classical.choose_spec h)
 
-/-- A strict upper bound by `posOr` of a total witness is a bound by the witness. -/
 theorem lt_of_lt_posOr_dite_VAL4 {c : Prop} [Decidable c] {f : c → ℝ} {x : ℝ} (hc : c)
     (hf : 0 < f hc) (h : x < posOr_VAL3 (dite c f fun _ => 1)) : x < f hc := by
   rwa [dite_eq_left hc, posOr_eq_VAL3 hf] at h
 
-/-- A total witness below `x` is a witness below `x`. -/
 theorem le_of_dite_le_VAL4 {c : Prop} [Decidable c] {f : c → ℝ} {x : ℝ} (hc : c)
     (h : (dite c f fun _ => 1) ≤ x) : f hc ≤ x := by
   rwa [dite_eq_left hc] at h
 
-/-- The inverse of a total witness below `x`. -/
 theorem inv_le_of_dite_le_VAL4 {c : Prop} [Decidable c] {f : c → ℝ} {x : ℝ} (hc : c)
     (h : (dite c f fun _ => 1)⁻¹ ≤ x) : (f hc)⁻¹ ≤ x := by
   rwa [dite_eq_left hc] at h
 
-/-- TCP02's early `σ` at `(E₀, ν)`. -/
 def tcp02σ_VAL4 (E ν : ℝ) : ℝ :=
   if h : 0 < E ∧ 0 < ν ∧ ν < 1 then Classical.choose (tcp02_row_out_VAL3 h.1 h.2.1 h.2.2) else 1
 
-/-- TCP02's early circle bound `η₂` at `(E₀, ν)`. -/
 def tcp02η₂_VAL4 (E ν : ℝ) : ℝ :=
   if h : 0 < E ∧ 0 < ν ∧ ν < 1 then
     Classical.choose (Classical.choose_spec (tcp02_row_out_VAL3 h.1 h.2.1 h.2.2)).2.2
   else 1
 
-/-- TCP02's bound `η₁` at `(E₀, ν, Δ)`. -/
 def tcp02η₁_VAL4 (E ν Δ : ℝ) : ℝ :=
   if h : 0 < E ∧ 0 < ν ∧ ν < 1 ∧ 1 ≤ Δ then
     Classical.choose ((Classical.choose_spec (Classical.choose_spec
       (tcp02_row_out_VAL3 h.1 h.2.1 h.2.2.1)).2.2).2 Δ h.2.2.2)
   else 1
 
-/-- EGP03's `L_c` at `(Δ, β₂, E)`. -/
 def egp03Lc_VAL4 (Δ β₂ E : ℝ) : ℝ :=
   if h : 1 ≤ Δ ∧ 0 < β₂ ∧ β₂ < 1 / 1000000 ∧ 0 < E then
     Classical.choose (egp03_row_out_VAL3 h.1 h.2.1 h.2.2.1 h.2.2.2)
   else 1
 
-/-- EGP03's `η₀` at `(Δ, β₂, E)`. -/
 def egp03η_VAL4 (Δ β₂ E : ℝ) : ℝ :=
   if h : 1 ≤ Δ ∧ 0 < β₂ ∧ β₂ < 1 / 1000000 ∧ 0 < E then
     Classical.choose (Classical.choose_spec (egp03_row_out_VAL3 h.1 h.2.1 h.2.2.1 h.2.2.2))
   else 1
 
-/-- EGP04's `L_c` at `(Δ, β₂, θ)`. -/
 def egp04Lc_VAL4 (Δ β₂ θ : ℝ) : ℝ :=
   if h : 1 ≤ Δ ∧ 0 < β₂ ∧ β₂ < 1 / 1000000 ∧ 0 < θ ∧ θ < 1 then
     Classical.choose (egp04_row_RVZ_out_VAL3 h.1 h.2.1 h.2.2.1 h.2.2.2.1 h.2.2.2.2)
   else 1
 
-/-- EGP04's `η₀` at `(Δ, β₂, θ)`. -/
 def egp04η_VAL4 (Δ β₂ θ : ℝ) : ℝ :=
   if h : 1 ≤ Δ ∧ 0 < β₂ ∧ β₂ < 1 / 1000000 ∧ 0 < θ ∧ θ < 1 then
     Classical.choose (Classical.choose_spec
       (egp04_row_RVZ_out_VAL3 h.1 h.2.1 h.2.2.1 h.2.2.2.1 h.2.2.2.2))
   else 1
 
-/-- SGP02's `L_c` at `(Δ, β₂, E)`. -/
 def sgp02Lc_VAL4 (Δ β₂ E : ℝ) : ℝ :=
   if h : 1 ≤ Δ ∧ 0 < β₂ ∧ β₂ < 1 ∧ 0 < E then
     Classical.choose (sgp02_row_out_VAL3 h.1 h.2.1 h.2.2.1 h.2.2.2)
   else 1
 
-/-- SGP02's `η₀` at `(Δ, β₂, E)`. -/
 def sgp02η_VAL4 (Δ β₂ E : ℝ) : ℝ :=
   if h : 1 ≤ Δ ∧ 0 < β₂ ∧ β₂ < 1 ∧ 0 < E then
     Classical.choose (Classical.choose_spec (sgp02_row_out_VAL3 h.1 h.2.1 h.2.2.1 h.2.2.2))
   else 1
 
-/-- SGP03's `L_c` at `(Δ, β₂, θ, E)`. -/
 def sgp03Lc_VAL4 (Δ β₂ θ E : ℝ) : ℝ :=
   if h : 1 ≤ Δ ∧ 0 < β₂ ∧ β₂ < 1 ∧ 0 < θ ∧ θ < 1 ∧ 0 < E ∧ E < θ ^ 2 / 10 ^ 6 then
     Classical.choose (sgp03_zero_row_out_VAL3 h.1 h.2.1 h.2.2.1 h.2.2.2.1 h.2.2.2.2.1
       h.2.2.2.2.2.1 h.2.2.2.2.2.2)
   else 1
 
-/-- SGP03's `η₀` at `(Δ, β₂, θ, E)`. -/
 def sgp03η_VAL4 (Δ β₂ θ E : ℝ) : ℝ :=
   if h : 1 ≤ Δ ∧ 0 < β₂ ∧ β₂ < 1 ∧ 0 < θ ∧ θ < 1 ∧ 0 < E ∧ E < θ ^ 2 / 10 ^ 6 then
     Classical.choose (Classical.choose_spec (sgp03_zero_row_out_VAL3 h.1 h.2.1 h.2.2.1
       h.2.2.2.1 h.2.2.2.2.1 h.2.2.2.2.2.1 h.2.2.2.2.2.2))
   else 1
 
-/-- SGP04's tolerance `θ` at `(Δ, β₂, e)`. -/
 def sgp04θ_VAL4 (Δ β₂ eg : ℝ) : ℝ :=
   if h : 1 ≤ Δ ∧ 0 < β₂ ∧ β₂ < 1 ∧ 0 < eg ∧ eg < 1 / 100 then
     Classical.choose (sgp04_row_out_VAL3 h.1 h.2.1 h.2.2.1 h.2.2.2.1 h.2.2.2.2)
   else 1
 
-/-- SGP04's `L_c` at `(Δ, β₂, e)`. -/
 def sgp04Lc_VAL4 (Δ β₂ eg : ℝ) : ℝ :=
   if h : 1 ≤ Δ ∧ 0 < β₂ ∧ β₂ < 1 ∧ 0 < eg ∧ eg < 1 / 100 then
     Classical.choose (Classical.choose_spec
       (sgp04_row_out_VAL3 h.1 h.2.1 h.2.2.1 h.2.2.2.1 h.2.2.2.2)).2.2
   else 1
 
-/-- SGP04's `η₀` at `(Δ, β₂, e)`. -/
 def sgp04η_VAL4 (Δ β₂ eg : ℝ) : ℝ :=
   if h : 1 ≤ Δ ∧ 0 < β₂ ∧ β₂ < 1 ∧ 0 < eg ∧ eg < 1 / 100 then
     Classical.choose (Classical.choose_spec (Classical.choose_spec
       (sgp04_row_out_VAL3 h.1 h.2.1 h.2.2.1 h.2.2.2.1 h.2.2.2.2)).2.2)
   else 1
 
-/-- EGP06's `L_c` at `(Δ, β₂, e)`. -/
 def egp06Lc_VAL4 (Δ β₂ eg : ℝ) : ℝ :=
   if h : 1 ≤ Δ ∧ 0 < β₂ ∧ β₂ < 1 / 1000000 ∧ 0 < eg ∧ eg < 1 / 100 then
     Classical.choose (egp06_row_out_VAL3 h.1 h.2.1 h.2.2.1 h.2.2.2.1 h.2.2.2.2)
   else 1
 
-/-- EGP06's `η₀` at `(Δ, β₂, e)`. -/
 def egp06η_VAL4 (Δ β₂ eg : ℝ) : ℝ :=
   if h : 1 ≤ Δ ∧ 0 < β₂ ∧ β₂ < 1 / 1000000 ∧ 0 < eg ∧ eg < 1 / 100 then
     Classical.choose (Classical.choose_spec
       (egp06_row_out_VAL3 h.1 h.2.1 h.2.2.1 h.2.2.2.1 h.2.2.2.2))
   else 1
 
-/-- EGP07's `L_c` at `(Δ, β₂, Γ, Σ, e)`. -/
 def egp07Lc_VAL4 (Δ β₂ Γ Sg eg : ℝ) : ℝ :=
   if h : 1 ≤ Δ ∧ 0 < β₂ ∧ β₂ < 1 / 1000000 ∧ Γ ∈ Ioo (0 : ℝ) 1 ∧ 0 < Sg ∧
       Sg < min (Γ / 200) (Γ ^ 3 / (100 * egpGraphConst)) ∧ 0 < eg ∧
@@ -182,7 +130,6 @@ def egp07Lc_VAL4 (Δ β₂ Γ Sg eg : ℝ) : ℝ :=
       h.2.2.2.2.2.1 h.2.2.2.2.2.2.1 h.2.2.2.2.2.2.2)
   else 1
 
-/-- EGP07's `η₀` at `(Δ, β₂, Γ, Σ, e)`. -/
 def egp07η_VAL4 (Δ β₂ Γ Sg eg : ℝ) : ℝ :=
   if h : 1 ≤ Δ ∧ 0 < β₂ ∧ β₂ < 1 / 1000000 ∧ Γ ∈ Ioo (0 : ℝ) 1 ∧ 0 < Sg ∧
       Sg < min (Γ / 200) (Γ ^ 3 / (100 * egpGraphConst)) ∧ 0 < eg ∧
@@ -191,7 +138,6 @@ def egp07η_VAL4 (Δ β₂ Γ Sg eg : ℝ) : ℝ :=
       h.2.2.2.1 h.2.2.2.2.1 h.2.2.2.2.2.1 h.2.2.2.2.2.2.1 h.2.2.2.2.2.2.2))
   else 1
 
-/-- SGP06's tolerance `θ` at `(Δ, β₂, Γ, σ, e)`. -/
 def sgp06θ_VAL4 (Δ β₂ Γ sg eg : ℝ) : ℝ :=
   if h : 1 ≤ Δ ∧ 0 < β₂ ∧ β₂ < 1 ∧ 0 < Γ ∧ Γ < 1 ∧ 0 < sg ∧ sg < Γ / 200 ∧
       sg < Γ ^ 3 / (100 * sgpGraphBound) ∧ 0 < eg ∧ eg < 1 / 100 ∧ eg < Γ * sg / 100 then
@@ -200,7 +146,6 @@ def sgp06θ_VAL4 (Δ β₂ Γ sg eg : ℝ) : ℝ :=
       h.2.2.2.2.2.2.2.2.2.1 h.2.2.2.2.2.2.2.2.2.2)
   else 1
 
-/-- SGP06's `L_c` at `(Δ, β₂, Γ, σ, e)`. -/
 def sgp06Lc_VAL4 (Δ β₂ Γ sg eg : ℝ) : ℝ :=
   if h : 1 ≤ Δ ∧ 0 < β₂ ∧ β₂ < 1 ∧ 0 < Γ ∧ Γ < 1 ∧ 0 < sg ∧ sg < Γ / 200 ∧
       sg < Γ ^ 3 / (100 * sgpGraphBound) ∧ 0 < eg ∧ eg < 1 / 100 ∧ eg < Γ * sg / 100 then
@@ -209,7 +154,6 @@ def sgp06Lc_VAL4 (Δ β₂ Γ sg eg : ℝ) : ℝ :=
       h.2.2.2.2.2.2.2.2.1 h.2.2.2.2.2.2.2.2.2.1 h.2.2.2.2.2.2.2.2.2.2)).2.2
   else 1
 
-/-- SGP06's `η₀` at `(Δ, β₂, Γ, σ, e)`. -/
 def sgp06η_VAL4 (Δ β₂ Γ sg eg : ℝ) : ℝ :=
   if h : 1 ≤ Δ ∧ 0 < β₂ ∧ β₂ < 1 ∧ 0 < Γ ∧ Γ < 1 ∧ 0 < sg ∧ sg < Γ / 200 ∧
       sg < Γ ^ 3 / (100 * sgpGraphBound) ∧ 0 < eg ∧ eg < 1 / 100 ∧ eg < Γ * sg / 100 then
@@ -218,13 +162,6 @@ def sgp06η_VAL4 (Δ β₂ Γ sg eg : ℝ) : ℝ :=
       h.2.2.2.2.2.2.2.2.1 h.2.2.2.2.2.2.2.2.2.1 h.2.2.2.2.2.2.2.2.2.2)).2.2)
   else 1
 
-/-! ### The strategy -/
-
-/-- **The rows strategy** (PARTIAL: the requests of TCP01, TCP02, EGP03, EGP04, EGP06, EGP07,
-SGP01, SGP02, SGP03, SGP04, SGP06; TCP02 at `ν = β₃/3`). Each upper slot is the minimum of the
-requests read from the values before it (wrapped in `posOr_VAL3`), `L_max`'s lower request is the
-maximum of the rows' `L_c`, `σ⁻¹` and `4(10 + 4·10⁶Δ + Δ/3)`; the slots the 11 rows do not read
-are `1` (upper), `0` (lower) or trivial. -/
 def partialRowsStrategyV2 (D : ClosedEarlyData) : ClosedThresholdsV2 D where
   Nb := fun _ => 0
   Nb_nonneg := fun _ => le_rfl
@@ -305,10 +242,6 @@ def partialRowsStrategyV2 (D : ClosedEarlyData) : ClosedThresholdsV2 D where
   H := fun m => (m : ℝ)
   H_tendsto := tendsto_natCast_atTop_atTop
 
-/-! ### The 11 row conclusions on a family at the register's values -/
-
-/-- **The row conclusions met by the rows strategy** (PARTIAL: `ClosedRowOutsV2` without
-TCP03–TCP06) on a final family `P` at the register's values. -/
 def PartialClosedRowOutsV2 {K : ℕ} {D : ClosedEarlyData} {T : ClosedThresholdsV2 D}
     (R : ClosedRegisterV2 D T) {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -332,7 +265,6 @@ def PartialClosedRowOutsV2 {K : ℕ} {D : ClosedEarlyData} {T : ClosedThresholds
   Sgp04OutV2 P.toLocalChartPacketsRVZ (R.stage.e 2) ∧
   Sgp06OutV2 P (R.stage.Γ 2) (R.stage.Sig 2) (R.stage.e 2)
 
-/-- The full row conclusions contain the partial ones. -/
 theorem ClosedRowOutsV2.toPartial_VAL4 {K : ℕ} {D : ClosedEarlyData} {T : ClosedThresholdsV2 D}
     {R : ClosedRegisterV2 D T} {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
@@ -342,13 +274,6 @@ theorem ClosedRowOutsV2.toPartial_VAL4 {K : ℕ} {D : ClosedEarlyData} {T : Clos
   unfold PartialClosedRowOutsV2
   exact ⟨h1, h2, h7, h8, h9, h10, h11, h12, h13, h14, h15⟩
 
-/-! ### The rows strategy discharges the 11 rows -/
-
-/-- **The 11 rows at every register of a strategy refining the rows strategy** (review 52's `rows`
-field, PARTIAL: TCP03–TCP06 are open, see the module docstring): with `C_ge`, for every staged
-register `R` at `T`, every `εr < ε₀`, `20Λz ≤ T₀` and every final family at `R`'s values, the
-conclusions of TCP01, TCP02, EGP03, EGP04, EGP06, EGP07, SGP01, SGP02, SGP03, SGP04, SGP06 hold at
-the register's tolerances. -/
 theorem partialRowOuts_of_refines_VAL4 {D : ClosedEarlyData} (hC : ∀ j, gafGraphConst j ≤ D.C j)
     {T : ClosedThresholdsV2 D} (hTU : ClosedStrategyRefinesV2 T (partialRowsStrategyV2 D))
     (R : ClosedRegisterV2 D T) {K : ℕ} {X : Type} [MetricSpace X] [ChartedSpace E3 X]
@@ -362,7 +287,6 @@ theorem partialRowOuts_of_refines_VAL4 {D : ClosedEarlyData} (hC : ∀ j, gafGra
       R.later.Lmax R.later.err.bd.τ R.later.circle.γ δ εr R.later.err.co.e₀ R.later.split.T₀
       R.later.split.V R.later.err.co.ve R.later.err.co.ζ Λz) :
     PartialClosedRowOutsV2 R P := by
-  -- the register's ranges
   have hΔ0 : 0 < R.later.excl.Δ := R.later.Δ_pos_VAL2
   have hΔ1 : 1 ≤ R.later.excl.Δ :=
     ((by norm_num : (1 : ℝ) < 100).trans R.later.hundred_lt_Δ_VAL2).le
@@ -402,7 +326,6 @@ theorem partialRowOuts_of_refines_VAL4 {D : ClosedEarlyData} (hC : ∀ j, gafGra
       _ < 1 := by rw [div_lt_one hD]; linarith
   have hκ : 0 < R.stage.e 1 / (20 * egpGraphConst) :=
     div_pos hrange1.2.2.2.2.2.1 (mul_pos (by norm_num) egpGraphConst_pos_KC4)
-  -- the strategy's slots at the register
   have hβ₂U : R.later.excl.β₂ < (partialRowsStrategyV2 D).β₂Up R.stage R.later.circle
       R.later.excl.β₃ := (R.later.β₂_lt.trans_le (min_le_left _ _)).trans_le (hTU.β₂Up_le _ _ _)
   simp only [partialRowsStrategyV2, lt_min_iff] at hβ₂U
@@ -432,7 +355,6 @@ theorem partialRowOuts_of_refines_VAL4 {D : ClosedEarlyData} (hC : ∀ j, gafGra
   rw [hTU.LmaxLow_eq] at hLU
   simp only [partialRowsStrategyV2, max_lt_iff] at hLU
   obtain ⟨-, hL4, hLσ, hLE3, hLE4, hLE6, hLE7, hLS2, hLS3, hLS4, hLS6⟩ := hLU
-  -- stripping `posOr` at the explicit tolerances
   have hp : ∀ {x y : ℝ}, 0 < y → x < posOr_VAL3 y → x < y := fun hy h =>
     h.trans_eq (posOr_eq_VAL3 hy)
   have hΔL : 0 < 1000000 * R.later.excl.Δ := by positivity
@@ -441,7 +363,7 @@ theorem partialRowOuts_of_refines_VAL4 {D : ClosedEarlyData} (hC : ∀ j, gafGra
     (R.β_two_VAL2.trans_le hβ₂7.le), ?_, ?_, ?_, ?_, ?_,
     sgp01_row_out_VAL3 P.toLocalChartPacketsR hΛ0 hΔ1 hLΛ he40 hT1600 hσs0.le
       R.later.qs_le_hundredth_VAL2, ?_, ?_, ?_, ?_⟩
-  · -- TCP02 at `E₀ = E`, `ν = β₃ / 3`
+  ·
     have hc : 0 < R.later.circle.E ∧ 0 < R.later.excl.β₃ / 3 ∧ R.later.excl.β₃ / 3 < 1 :=
       ⟨hE0, by positivity, by linarith only [hβ₃]⟩
     obtain ⟨sσ, -, s2⟩ := Classical.choose_spec (tcp02_row_out_VAL3 hc.1 hc.2.1 hc.2.2)
@@ -469,7 +391,7 @@ theorem partialRowOuts_of_refines_VAL4 {D : ClosedEarlyData} (hC : ∀ j, gafGra
       inv_le_of_dite_le_VAL4 hc hLσ.le
     exact s3.2 P.toLocalChartPackets hΛ0 hμ hτ hLΛ hL4.le he40 hT1600 hν3 hβ3
       (R.β_two_VAL2 ▸ hσ.le) (R.β_two_VAL2 ▸ hη.le) (R.β_one_VAL2.trans_le hη1.le) hb1.le hσL
-  · -- EGP03 at `E`
+  ·
     have hc : 1 ≤ R.later.excl.Δ ∧ 0 < R.later.excl.β₂ ∧ R.later.excl.β₂ < 1 / 1000000 ∧
         0 < R.later.circle.E := ⟨hΔ1, hβ₂0, hβ₂6, hE0⟩
     have s := choose₂_spec_VAL4 (egp03_row_out_VAL3 hc.1 hc.2.1 hc.2.2.1 hc.2.2.2)
@@ -477,7 +399,7 @@ theorem partialRowOuts_of_refines_VAL4 {D : ClosedEarlyData} (hC : ∀ j, gafGra
       P.toLocalChartFamilyE (lt_of_lt_posOr_dite_VAL4 hc s.2.1 hbE3).le hs6
       (R.β_one_VAL2.trans_le (lt_of_lt_posOr_dite_VAL4 hc s.2.1 h1E3).le)
       (le_of_dite_le_VAL4 hc hLE3.le) hΛ0 hLΛ hμ hτ
-  · -- EGP04 at `θ_e`
+  ·
     have hc : 1 ≤ R.later.excl.Δ ∧ 0 < R.later.excl.β₂ ∧ R.later.excl.β₂ < 1 / 1000000 ∧
         0 < R.later.circle.θe ∧ R.later.circle.θe < 1 := ⟨hΔ1, hβ₂0, hβ₂6, hθe0, hθe1⟩
     have s := choose₂_spec_VAL4 (egp04_row_RVZ_out_VAL3 hc.1 hc.2.1 hc.2.2.1 hc.2.2.2.1
@@ -490,7 +412,7 @@ theorem partialRowOuts_of_refines_VAL4 {D : ClosedEarlyData} (hC : ∀ j, gafGra
       ((lt_div_iff₀ hΔ0).mp (hp (by positivity) hμA)) hσs0 (hp hA1 hqsA1).le hve he40 hT1600
       hΛz hζ0 (hp hA1 hζA1).le (hp (by positivity) hζA2).le
       (hεr.trans (hp (by positivity) hε₀A3))
-  · -- EGP06 at `e₁`
+  ·
     have hc : 1 ≤ R.later.excl.Δ ∧ 0 < R.later.excl.β₂ ∧ R.later.excl.β₂ < 1 / 1000000 ∧
         0 < R.stage.e 1 ∧ R.stage.e 1 < 1 / 100 :=
       ⟨hΔ1, hβ₂0, hβ₂6, hrange1.2.2.2.2.2.1, hrange1.2.2.2.2.2.2.1⟩
@@ -503,7 +425,7 @@ theorem partialRowOuts_of_refines_VAL4 {D : ClosedEarlyData} (hC : ∀ j, gafGra
       ((lt_div_iff₀ hΔ0).mp (hp (by positivity) hμK)) hσs0 (hp hK1 hqsK1).le
       (hp (by positivity) hveK2) he40 hT1600 hΛz hζ0 (hp hK1 hζK1).le
       (hp (by positivity) hζA2).le (hεr.trans (hp (by positivity) hε₀K3))
-  · -- EGP07 at the edge stage values
+  ·
     have hc : 1 ≤ R.later.excl.Δ ∧ 0 < R.later.excl.β₂ ∧ R.later.excl.β₂ < 1 / 1000000 ∧
         R.stage.Γ 1 ∈ Ioo (0 : ℝ) 1 ∧ 0 < R.stage.Sig 1 ∧
         R.stage.Sig 1 < min (R.stage.Γ 1 / 200) (R.stage.Γ 1 ^ 3 / (100 * egpGraphConst)) ∧
@@ -520,7 +442,7 @@ theorem partialRowOuts_of_refines_VAL4 {D : ClosedEarlyData} (hC : ∀ j, gafGra
       ((lt_div_iff₀ hΔ0).mp (hp (by positivity) hμK)) hσs0 (hp hK1 hqsK1).le
       (hp (by positivity) hveK2) he40 hT1600 hΛz hζ0 (hp hK1 hζK1).le
       (hp (by positivity) hζA2).le (hεr.trans (hp (by positivity) hε₀K3))
-  · -- SGP02 at `E`
+  ·
     have hc : 1 ≤ R.later.excl.Δ ∧ 0 < R.later.excl.β₂ ∧ R.later.excl.β₂ < 1 ∧
         0 < R.later.circle.E := ⟨hΔ1, hβ₂0, hβ₂1, hE0⟩
     have s := choose₂_spec_VAL4 (sgp02_row_out_VAL3 hc.1 hc.2.1 hc.2.2.1 hc.2.2.2)
@@ -528,7 +450,7 @@ theorem partialRowOuts_of_refines_VAL4 {D : ClosedEarlyData} (hC : ∀ j, gafGra
       P.toLocalChartFamilyQ R.β_two_VAL2
       (R.β_one_VAL2.trans_le (lt_of_lt_posOr_dite_VAL4 hc s.2.1 h1S2).le)
       (le_of_dite_le_VAL4 hc hLS2.le) hΛ0 hLΛ
-  · -- SGP03 at `θ_s` with accuracy `θ_s² / (2·10⁶)`
+  ·
     have hθ2 : 0 < R.later.circle.θs ^ 2 := by positivity
     have hc : 1 ≤ R.later.excl.Δ ∧ 0 < R.later.excl.β₂ ∧ R.later.excl.β₂ < 1 ∧
         0 < R.later.circle.θs ∧ R.later.circle.θs < 1 ∧
@@ -544,7 +466,7 @@ theorem partialRowOuts_of_refines_VAL4 {D : ClosedEarlyData} (hC : ∀ j, gafGra
       (le_of_dite_le_VAL4 hc hLS3.le) hΛ0 hLΛ he40 hT1600 hΛz hσs0 (hp hB1 hqsB1)
       (hp (by positivity) hveB2) hζ0 (hp hB1 hζB1) (hp (by positivity) hζA2b)
       (hεr.trans (hp (by positivity) hε₀B3))
-  · -- SGP04 at `e₂`
+  ·
     have hc : 1 ≤ R.later.excl.Δ ∧ 0 < R.later.excl.β₂ ∧ R.later.excl.β₂ < 1 ∧
         0 < R.stage.e 2 ∧ R.stage.e 2 < 1 / 100 :=
       ⟨hΔ1, hβ₂0, hβ₂1, hrange2.2.2.2.2.2.1, hrange2.2.2.2.2.2.2.1⟩
@@ -563,7 +485,7 @@ theorem partialRowOuts_of_refines_VAL4 {D : ClosedEarlyData} (hC : ∀ j, gafGra
       (le_of_dite_le_VAL4 hc hLS4.le) hΛ0 hLΛ he40 hT1600 hΛz hσs0 (hp hC1 hqsC1)
       (hp (by have := s.1; positivity) hveC2) hζ0 (hp hC1 hζC1) (hp (by positivity) hζA2b)
       (hεr.trans (hp (by have := s.1; positivity) hε₀C3))
-  · -- SGP06 at the slim stage values
+  ·
     have hc : 1 ≤ R.later.excl.Δ ∧ 0 < R.later.excl.β₂ ∧ R.later.excl.β₂ < 1 ∧
         0 < R.stage.Γ 2 ∧ R.stage.Γ 2 < 1 ∧ 0 < R.stage.Sig 2 ∧
         R.stage.Sig 2 < R.stage.Γ 2 / 200 ∧
@@ -588,11 +510,6 @@ theorem partialRowOuts_of_refines_VAL4 {D : ClosedEarlyData} (hC : ∀ j, gafGra
       (hp (by positivity) hveD2) hζ0 (hp (by positivity) hζD1) (hp (by positivity) hζA2b)
       (hεr.trans (hp (by positivity) hε₀D3))
 
-/-- **The realization with the 11 rows on `LocalChartPacketsC14D`** (review 52, order of work steps
-3–4, PARTIAL): with `C_ge`, ONE common strategy `T` (refining the rows strategy) at which every
-staged register is realized on its tail by the final family `LocalChartPacketsC14D`
-(FC39-VAL4 G1), and every instance at every register carries the conclusions of TCP01, TCP02,
-EGP03, EGP04, EGP06, EGP07, SGP01, SGP02, SGP03, SGP04, SGP06 at the register's values. -/
 theorem exists_closed_realization_rows_C14D_VAL4 (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ x, 0 < x → 0 < A x) (Wseq : ℕ → CompactCarrier.{u})
     (gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier)

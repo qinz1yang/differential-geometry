@@ -1,15 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.RiemannianEDistIsometry_O26
 
-/-!
-# CH12-O26 G2: HPS01 two-model → single-model reduction
-
-`hps01_of_single_O26 (hSM : L1) : hHPS01 v3` (`[FROZEN] CH12-O26`).  With `Ψ := e.symm ∘ f`:
-the `C^m` input transfers by N1 (`ckErr_comp_isometry_target_O19`), the `C⁰` anchor by
-`riemannianEDistOf_isometry_O26`, `invFunOn f U ∘ e = invFunOn Ψ U` on `O ⊆ Ψ '' U`, and
-`CkCloseInAtlas_CX3` only sees a map on an open neighbourhood of `D2`.
-`L1` (single-model near-isometry rigidity, 1c+1d of the O19 HANDOVER) is the remaining gap.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -18,15 +8,14 @@ open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology Set
-open Manifold GC.LongTime GC.LongTime.Ch12
+open DifferentialGeometry.RicciFlow.Surgery.Topology Set
+open Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff ENNReal Topology
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- `CkCloseInAtlas_CX3` only depends on the map on an open neighbourhood of `D`. -/
 theorem CkCloseInAtlas_congr_O26 {M : Type u} [TopologicalSpace M]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] {A : CkAtlas_S15 (𝓡 3) M} {D O : Set M}
     (hO : IsOpen O) (hDO : D ⊆ O) {k : ℕ} {ε : ℝ} {Φ Φ' : M → M} (hEq : EqOn Φ Φ' O)
@@ -46,7 +35,6 @@ theorem CkCloseInAtlas_congr_O26 {M : Type u} [TopologicalSpace M]
   rw [← (hev.iteratedFDeriv ℝ j).eq_of_nhds]
   exact h2 j hj
 
-/-- `invFunOn f U ∘ e = invFunOn (e.symm ∘ f) U` on the image `(e.symm ∘ f) '' U`. -/
 theorem invFunOn_comp_isometry_O26 {X Y : Type u} [Nonempty X] (e : X ≃ Y) (U : Set X) (f : X → Y)
     (hinj : InjOn f U) {p : X} (hp : p ∈ (fun q => e.symm (f q)) '' U) :
     Function.invFunOn f U (e p) = Function.invFunOn (fun q => e.symm (f q)) U p := by
@@ -56,7 +44,6 @@ theorem invFunOn_comp_isometry_O26 {X Y : Type u} [Nonempty X] (e : X ≃ Y) (U 
   have hy := Function.invFunOn_pos (b := e p) ⟨_, hxU, hfx⟩
   exact hinj hy.1 hxU (hy.2.trans hfx.symm)
 
-/-- **HPS01 (two-model, hHPS01 v3) from the single-model core `L1`** (`[FROZEN] CH12-O26`). -/
 theorem hps01_of_single_O26
     (hSM : ∀ (H : FiniteVolumeHyperbolicModel.{u}) (o : H.Carrier)
       (A : CkAtlas_S15 (𝓡 3) H.Carrier) (D2 : Set H.Carrier), IsCompact D2 → D2 ⊆ A.cover →
@@ -130,4 +117,4 @@ theorem hps01_of_single_O26
   obtain ⟨x, hxU, hx⟩ := h3 hp
   exact ⟨x, hxU, (Equiv.symm_apply_eq e).1 hx⟩
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

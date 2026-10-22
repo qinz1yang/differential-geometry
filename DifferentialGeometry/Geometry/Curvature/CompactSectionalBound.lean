@@ -1,8 +1,6 @@
 import DifferentialGeometry.Geometry.Curvature.SectionalContraction
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Bounds.Uniform.OperatorNorm
 
-
-
 noncomputable section
 
 open Set Bundle Manifold DifferentialGeometry
@@ -19,9 +17,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [T2Space M]
-
-
-
 
 theorem exists_uniform_abs_sectionalCurvature_bound_orthogonal
     (g : SmoothRiemannianMetric I M) :

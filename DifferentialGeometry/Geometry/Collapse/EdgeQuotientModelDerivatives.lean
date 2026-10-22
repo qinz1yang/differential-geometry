@@ -1,30 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.EdgeSourceDerivatives
 import DifferentialGeometry.Geometry.Metric.Coordinates.InnerExpansion
 
-/-!
-# (LFR28.4) for the edge quotient `η_i = F_i / ρ_i`: the LFR27 binding of the kernel
-
-Blueprint 207A, LFR28 step 2 (A:27351–27363): "combine LFR26 with (LFR27.1) … The quotient-rule
-error is at most `150ΔΛ`, by LFR27." F7-DOWN's kernel `eventually_abs_mvfderiv_comp_sub_model_le`
-takes ANY source functions with a dual-form gradient estimate along `j_i` of LFR26's collar. Here
-the source functions are LFR27's quotients `η_i = F_i/ρ_i`, with LFR27's OUTPUT clauses as inputs
-(gradient form, on `C_i = B̄(p_i, 20Δ) ∩ {3Δ/4 ≤ d_{A_i} ≤ 21Δ/2}`, nearest directions in the
-finite-order vocabulary, which is LFR27's `minimizingDirectionsTo` by
-`minimizingDirectionsTo_eq_setOf_expMap`):
-
-* `abs_mvfderiv_quotient_add_inner_le`: `‖∇F + v‖ < ε` and `‖∇η - ∇F‖ ≤ 100ΔΛ` give
-  `|dη(w) + g(v, w)| ≤ (ε + 100ΔΛ)|w|` (Cauchy–Schwarz);
-* `eventually_mem_edgeSmoothingCore`: eventually `j_i` maps the collar
-  `|t| ≤ 10Δ, 2.5Δ ≤ r ≤ 6.5Δ` into `C_i` (metric convergence, LFR25.2
-  `coarseBorder_abs_infDist_sub_height_le`, the height comparison (LFR28.2) at slack `1/50`);
-* `eventually_abs_mvfderiv_edgeQuotient_comp_sub_model_le` (**LFR28.4 with η_i**): for every
-  `c > 40√(h+τ)`, `ε' > 0`, eventually on the collar
-  `|d(η_i ∘ j_i)(X) - dG_N(X)| ≤ (ε + 100ΔΛ + ε_N + c + ε')|X|`.
-
-Deviation: `τ ≤ 1/4` (instead of the kernel's `τ ≤ 1`) so that the collar lands in LFR27's core
-`C_i`; LFR28 has `τ ≤ τ₀ < 10⁻⁸`. The blueprint's `150ΔΛ` is LFR27's proved `100ΔΛ`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -38,7 +14,7 @@ open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.MetricSmoothing
 open DifferentialGeometry.Geometry.Riemannian.Geodesic
 open DifferentialGeometry.Geometry.Operator
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
@@ -49,8 +25,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M' : Type*} [TopologicalSpace M'] [ChartedSpace H M'] [IsManifold I ∞ M']
 
-/-- **Quotient gradient in dual form.** If `‖∇F + v‖ < ε` and `‖∇η - ∇F‖ ≤ λ` at `y`, then
-`|dη(w) + g(v, w)| ≤ (ε + λ)|w|` for every `w`. -/
 theorem abs_mvfderiv_quotient_add_inner_le (g : SmoothRiemannianMetric I M') {F η : M' → ℝ}
     {y : M'} {v : TangentSpace I y} {ε lam : ℝ}
     (hF : Real.sqrt (g.inner y (gradFun g F y + v) (gradFun g F y + v)) < ε)
@@ -95,10 +69,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [IsManifold I ∞ N]
   [∀ i, IsManifold I ∞ (M i)] in
-/-- **The collar lands in LFR27's core.** Under metric convergence on balls about `q`, the
-coarse-border chart data and the height comparison (LFR28.2) at slack `1/50`, with `τ ≤ 1/4`:
-eventually every collar point `|t| ≤ 10Δ`, `2.5Δ ≤ r ≤ 6.5Δ` is mapped by `j_i` into
-`B̄(p_i, 20Δ) ∩ {3Δ/4 ≤ d_{A_i} ≤ 21Δ/2}`. -/
 theorem eventually_mem_edgeSmoothingCore {K : ℕ} (q : N)
     (j : ∀ i, PartialDiffeomorph I I N (M i) K)
     (hdist : ∀ R ε : ℝ, 0 < ε → ∀ᶠ i in atTop, ∀ x ∈ ball q R, ∀ y ∈ ball q R,
@@ -150,12 +120,6 @@ theorem eventually_mem_edgeSmoothingCore {K : ℕ} (q : N)
   · nlinarith
   · nlinarith
 
-/-- **(LFR28.4) for the edge quotient `η_i = F_i/ρ_i` (the LFR27 binding).** The hypotheses of
-`eventually_abs_mvfderiv_comp_sub_model_le` with `τ ≤ 1/4`, where the source functions are LFR27's
-quotients: `ρ_i` `Λ`-Lipschitz, `ρ_i(p_i) = 1`, smooth on `B(p_i, 100Δ)`, `100ΔΛ < 1/100`; `F_i`
-smooth on an open `O_i ⊇ C_i` with LFR27's clauses `‖∇F_i + v‖ < ε` (every nearest direction) and
-`‖∇(F_i/ρ_i) - ∇F_i‖ ≤ 100ΔΛ` on `C_i`. Then for every `c > 40√(h+τ)` and `ε' > 0`, eventually on
-the collar `|d(η_i ∘ j_i)(X) - dG_N(X)| ≤ (ε + 100ΔΛ + ε_N + c + ε')|X|_G`. -/
 theorem eventually_abs_mvfderiv_edgeQuotient_comp_sub_model_le [∀ i, CompleteSpace (M i)]
     [ProperSpace N] [RiemannianBundle (fun x : N => TangentSpace I x)] [IsRiemannianManifold I N]
     [CompleteSpace N] {r : ℕ∞} (hr : 2 ≤ r)

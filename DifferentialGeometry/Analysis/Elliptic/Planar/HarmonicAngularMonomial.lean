@@ -20,8 +20,6 @@ private theorem hasDerivAt_angular_monomial (c : ℂ) (n : ℕ) (θ : ℝ) :
   simpa only [Function.comp_def, id_eq, Complex.ofReal_one, one_mul, Complex.reCLM_apply,
     Complex.exp_nat_mul, mul_assoc] using hreal
 
-/-- A nonzero complex monomial has only simple angular zeros, and finitely many
-on one closed period interval. -/
 theorem finite_simple_zeros_real_monomial_on_circle
     {c : ℂ} (hc : c ≠ 0) {n : ℕ} (hn : 2 ≤ n) :
     Set.Finite {θ : ℝ | θ ∈ Icc 0 (2 * Real.pi) ∧

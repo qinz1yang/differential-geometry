@@ -159,7 +159,6 @@ theorem contMDiff_hilbertSchmidtInnerSL :
     TotalSpace ((FU →L[ℝ] FV) →L[ℝ] (FU →L[ℝ] FV) →L[ℝ] ℝ)
       (fun x => (U x →L[ℝ] V x) →L[ℝ] (U x →L[ℝ] V x) →L[ℝ] ℝ))) (heq x hx).symm
 
-
 def homContMDiffRiemannianMetric :
     ContMDiffRiemannianMetric IB n (FU →L[ℝ] FV) (fun x => U x →L[ℝ] V x) where
   inner x := ContinuousLinearMap.hilbertSchmidtInnerSL

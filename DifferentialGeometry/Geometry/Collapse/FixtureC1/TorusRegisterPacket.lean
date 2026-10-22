@@ -1,28 +1,11 @@
 import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusStageSlot
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainEZComplete
 
-/-!
-# The flat torus packet at a register V4 (O-FIXTURE-C1, G7 file 1)
-
-* `ClosedThresholdsV4.withTorusCap_OFC U`: `U` with LC18's slot capped by the rank-exclusion
-  threshold (`threeSplittingExclusionThreshold < 1/10`, review 75 D75-9 addendum: the fixture takes
-  `β₃` from the register cap); below `U`.
-* `ClosedRegisterV4.torus_numbers_OFC`: at every register of a strategy below the combined strategy
-  `closedStrategyCompleteV4C` with that cap, `0 < β₂ ≤ 10⁻⁷`, `β₃ ≤ 3/20`, `0 < γ`, `b ≤ 1/6`,
-  `s ≤ 1/7`, `b + s ≤ 1/100` — every numeric hypothesis of the flat torus packet.
-* `torRegPeriods_OFC β₂`: the periods `(N, N, β₂)`, `N = ⌈8/β₂⌉₊` (scale `R = 1`: `L₂ ≤ R β₂`,
-  `8R/β₂ ≤ N R`).
-* `torRegPackets_OFC R hT hlc Kf δ εr Λz : LocalChartPacketsC14 …` at EXACTLY the register's
-  values (the parameter list of `exists_chainEStrategy_RGC`), with the origin node a circle centre
-  (`torRegPackets_origin_mem_OFC`) of vanishing coordinate; its closed extension
-  `torRegPacketsZ_OFC … oM : LocalChartPacketsC14Z …` (`oM` a parameter, zero family empty).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-open Set Function Metric Bundle GC.MetricGeometry
+open Set Function Metric Bundle DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian
 open scoped Manifold ContDiff Topology ENNReal
 
@@ -37,16 +20,12 @@ attribute [local instance] torMS_FXC1
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-! ### The torus cap of a strategy -/
-
-/-- LC18's slot capped by the rank-exclusion threshold (`< 1/10`). -/
 def ClosedThresholdsV4.withTorusCap_OFC {D : ClosedEarlyData} (U : ClosedThresholdsV4 D) :
     ClosedThresholdsV4 D :=
   { U with
     lc18 := min U.lc18 threeSplittingExclusionThreshold.{0, 0}
     lc18_pos := lt_min U.lc18_pos threeSplittingExclusionThreshold_pos }
 
-/-- The torus cap only lowers LC18's slot. -/
 theorem ClosedThresholdsV4.withTorusCap_below_OFC {D : ClosedEarlyData}
     (U : ClosedThresholdsV4 D) : ClosedStrategyBelowV4 U.withTorusCap_OFC U where
   lc18_le := min_le_left _ _
@@ -71,10 +50,6 @@ theorem ClosedThresholdsV4.withTorusCap_lc18_OFC {D : ClosedEarlyData}
     U.withTorusCap_OFC.lc18 ≤ threeSplittingExclusionThreshold.{0, 0} :=
   min_le_right _ _
 
-/-! ### The numbers of the torus packet at a register -/
-
-/-- **Every numeric hypothesis of the flat torus packet holds at the register** (below the
-combined strategy, LC18 capped by the rank-exclusion threshold). -/
 theorem ClosedRegisterV4.torus_numbers_OFC {D : ClosedEarlyData} {T : ClosedThresholdsV4 D}
     (R : ClosedRegisterV4 D T) (hT : ClosedStrategyBelowV4 T (closedStrategyCompleteV4C D))
     (hlc : T.lc18 ≤ threeSplittingExclusionThreshold.{0, 0}) :
@@ -92,15 +67,11 @@ theorem ClosedRegisterV4.torus_numbers_OFC {D : ClosedEarlyData} {T : ClosedThre
   rw [R.β_two_VAL6, R.β_three_VAL6]
   refine ⟨h2, hβ2, by linarith, hγ, by linarith, by linarith, by linarith⟩
 
-/-! ### The torus of a register -/
-
-/-- The plane side `N = ⌈8/β₂⌉₊` of the torus of `β₂`. -/
 def torRegSide_OFC (β₂ : ℝ) : ℕ := ⌈8 / β₂⌉₊
 
 theorem torRegSide_pos_OFC {β₂ : ℝ} (hβ₂ : 0 < β₂) : 0 < torRegSide_OFC β₂ :=
   Nat.ceil_pos.mpr (by positivity)
 
-/-- **The flat torus of `β₂`**: periods `(N, N, β₂)`, `N = ⌈8/β₂⌉₊`. -/
 def torRegPeriods_OFC (β₂ : ℝ) (hβ₂ : 0 < β₂) : TorusPeriods_FXC1 where
   L := ![(torRegSide_OFC β₂ : ℝ), (torRegSide_OFC β₂ : ℝ), β₂]
   pos := by
@@ -133,20 +104,14 @@ theorem torRegPeriods_plane_OFC : 8 * 1 / β₂ ≤ planePeriod_FXC1 (torRegPeri
 
 end Periods
 
-/-! ### The packet at the register -/
-
 section Packet
 
 variable {D : ClosedEarlyData} {T : ClosedThresholdsV4 D} (R : ClosedRegisterV4 D T)
   (hT : ClosedStrategyBelowV4 T (closedStrategyCompleteV4C D))
   (hlc : T.lc18 ≤ threeSplittingExclusionThreshold.{0, 0})
 
-/-- The flat torus of the register: `torRegPeriods_OFC β₂`. -/
 abbrev torRegTorus_OFC : Type := Tor_FXC1 (torRegPeriods_OFC R.later.excl.β₂ R.later.β₂_pos)
 
-/-- **The flat torus packet at the register** (scale `ρ ≡ 1`): `LocalChartPacketsC14` at exactly
-the register's values in the order of `exists_chainEStrategy_RGC` (free `K_f, δ, ε_r, Λ_z`);
-non-empty circle family, empty slim / edge / zero families. No orientation is involved. -/
 def torRegPackets_OFC (Kf : ℕ) (δ εr Λz : ℝ) :
     LocalChartPacketsC14 (torRegTorus_OFC R)
       (torMetric_FXC1 (torRegPeriods_OFC R.later.excl.β₂ R.later.β₂_pos))
@@ -166,9 +131,6 @@ def torRegPackets_OFC (Kf : ℕ) (δ εr Λz : ℝ) :
     (R.torus_numbers_OFC hT hlc).2.2.2.1 (R.torus_numbers_OFC hT hlc).2.2.2.2.1
     (R.torus_numbers_OFC hT hlc).2.2.2.2.2.1 (R.torus_numbers_OFC hT hlc).2.2.2.2.2.2
 
-/-- **The closed family `LocalChartPacketsC14Z` on the register torus** (`o_M` a parameter: the
-zero family is empty); its `LocalChartPacketsC14` is `torRegPackets_OFC` (by `rfl`,
-`torRegPacketsZ_toC14_OFC`). -/
 def torRegPacketsZ_OFC (Kf : ℕ) (δ εr Λz : ℝ)
     (oM : ManifoldOrientation 𝓘(ℝ, E3) (torRegTorus_OFC R) 3) :
     LocalChartPacketsC14Z (torRegTorus_OFC R)
@@ -195,20 +157,17 @@ theorem torRegPacketsZ_toC14_OFC {Kf : ℕ} {δ εr Λz : ℝ}
       torRegPackets_OFC R hT hlc Kf δ εr Λz :=
   rfl
 
-/-- The origin node of the register torus. -/
 def torRegOrigin_OFC : torRegTorus_OFC R :=
   torPi_FXC1 (torRegPeriods_OFC R.later.excl.β₂ R.later.β₂_pos) (torNode_FXC1 1 0 0)
 
 variable {Kf : ℕ} {δ εr Λz : ℝ}
 
-/-- **The origin node is a circle centre of the register packet.** -/
 theorem torRegPackets_origin_mem_OFC :
     torRegOrigin_OFC R ∈ (torRegPackets_OFC R hT hlc Kf δ εr Λz).circle.centres := by
   have hN : (0 : ℤ) < (torRegSide_OFC R.later.excl.β₂ : ℤ) :=
     Int.natCast_pos.mpr (torRegSide_pos_OFC R.later.β₂_pos)
   exact ⟨(0, 0), ⟨⟨le_rfl, hN⟩, ⟨le_rfl, hN⟩⟩, by simp [torRegOrigin_OFC]⟩
 
-/-- The circle coordinate of the origin centre vanishes at the origin. -/
 theorem torRegPackets_origin_coord_OFC :
     cgpCircleCoord (torRegPackets_OFC R hT hlc Kf δ εr Λz).toLocalChartFamily
       (torRegOrigin_OFC R) (torRegPackets_origin_mem_OFC R hT hlc) (torRegOrigin_OFC R) = 0 := by

@@ -5,7 +5,6 @@ import DifferentialGeometry.Geometry.Curvature.Riemann.Basic.Field
 import DifferentialGeometry.Geometry.Operator.Laplacian.LeviCivitaIdentification
 import Mathlib.Analysis.InnerProductSpace.Calculus
 
-
 set_option autoImplicit false
 
 namespace DifferentialGeometry.Analysis.Parabolic

@@ -1,36 +1,16 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryHypReduce
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatPairs
-
-/-!
-# Same-image pairs of a hyperbolic closed triangle fold
-
-Lane B3c (design `docs/geometrization/handoffs/20261004-design-b3c-hyperbolic-rows.md`, §3; the
-hyperbolic analogue of B3's `ClosedTriangleGeometryFlatPairs`, both rows at once). Two points of
-the fold domain with the same image are related by the local composite relation
-(`foldRel_of_hypMap_eq`): both reduce to the vertex fibres or the doubled triangle minus its
-vertices (`exists_foldRel_reduced`). Over a vertex the fibre coordinates differ by `n/p`, and the
-Bézout identity writes the difference as a power of the screw times a deck translation
-(`foldRel_vertex_fibre`; the screw fixes the vertex fibre and shifts it by `ℓ q/p`, the gauge
-terms cancelling at the centre). A core circle is never in the image of the punctured chart.
-Over the doubled triangle the closed punctured chart is injective, so equal images give equal
-base lifts: the fold is injective on the triangle minus `0`, `Im f > 0` inside and the walls go to
-the real line, so a point of the triangle and one of the mirror with the same image lie on a wall,
-and the matching pairing (`S₃` for wall 1, `S₂⁻¹` for wall 2, the identity for wall 0) relates them
-(`foldRel_TC`).
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryHypReduce
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatPairs
 
 set_option autoImplicit false
 
 noncomputable section
 open Set Complex
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold GC.Geometry
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Geometry
 open scoped Topology ComplexConjugate ContDiff Manifold
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace ClosedTriangle
 
@@ -584,4 +564,4 @@ end Hyp
 
 end ClosedTriangle
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

@@ -124,8 +124,6 @@ private theorem deriv_apply_eq_zero_of_left_kernel
   exact (h.hasDerivWithinAt.derivWithin (uniqueDiffOn_Ioc a b b ⟨hab, le_rfl⟩)).symm.trans
     (hz.derivWithin (uniqueDiffOn_Ioc a b b ⟨hab, le_rfl⟩))
 
-
-
 theorem curvatureOperator_kernel_parallel_and_reaction_annihilated_of_constant_rank
     (g : ℝ → SmoothRiemannianMetric I M)
     (cov : ℝ → CovariantDerivative I F V)
@@ -172,7 +170,6 @@ theorem curvatureOperator_kernel_parallel_and_reaction_annihilated_of_constant_r
   intro t ht x v hv
   exact (hrigidity.2.2.2.1 t ht x v hv).trans (hann t ht x v hv)
 
-
 theorem curvatureOperator_kernel_and_range_eq_of_constant_rank
     (g : ℝ → SmoothRiemannianMetric I M)
     (cov : ℝ → CovariantDerivative I F V)
@@ -207,7 +204,6 @@ theorem curvatureOperator_kernel_and_range_eq_of_constant_rank
     (fun _ _ => reaction_null) hrigidity.2.1
     (fun t ht x => (hevolution t ht x).differentiableAt)
     (fun t ht x => (hevolution t ht x).deriv) hs ht
-
 
 theorem curvatureOperator_finrank_range_le_at_later_time
     [I.Boundaryless] [ConnectedSpace M]
@@ -270,7 +266,6 @@ theorem curvatureOperator_finrank_range_le_at_later_time
   intro B hB
   exact mem_closedBall_zero_iff.mpr hB.2
 
-
 theorem curvatureOperator_rank_spatially_constant_and_locally_constant_from_left
     [I.Boundaryless] [ConnectedSpace M]
     (G : MetricConnectionFamily (I := I) (M := M) ℝ)
@@ -319,7 +314,6 @@ theorem curvatureOperator_rank_spatially_constant_and_locally_constant_from_left
   · intro s t hs hst ht x y
     exact curvatureOperator_finrank_range_le_at_later_time G cov hcov hT A hAsymm hApos
       hAcont X hG hreg hX hGconn hevolution hs hst ht x y
-
 
 theorem curvatureOperator_kernel_and_range_locally_constant_from_left
     [I.Boundaryless] [ConnectedSpace M]
@@ -610,7 +604,6 @@ theorem curvatureOperator_finrank_range_trichotomy_at_positive_time
     G cov hcov hT A hAsymm hApos hAcont hAspace X hG hreg hX hGconn
     hevolution ht x v hv
 
-
 private theorem continuousWithinAt_eq_zero_at_right_endpoint
     {W : Type*} [TopologicalSpace W] [T1Space W] [Zero W]
     {f : ℝ → W} {a b : ℝ} (hab : a < b)
@@ -760,6 +753,5 @@ theorem curvatureOperator_smooth_parallel_kernel_at_right_endpoint
     exact hparallel
   · intro x v hv
     exact hQ x v (LinearMap.mem_ker.mp (hKeq x ▸ hv))
-
 
 end DifferentialGeometry.Analysis.Parabolic

@@ -1,17 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14Staged
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14DensityProducer
 
-/-!
-# The staged assignment of the final family with LFR44 item 2 (`LocalChartPacketsC14D`)
-
-Lane C14-FAM3. `eventually_nonempty_localChartPacketsC14D` has the parameter prefix of
-`eventually_nonempty_localChartPacketsC14` verbatim (LFR44's thresholds are folded into the existing
-outputs `w₀` and `b₀`), so the staged requests contract `C14StagedRequests` (lanes C14-FAM2 /
-C14-FAM2b) applies unchanged: `exists_c14d_staged_assignment` is `exists_c14_staged_assignment`
-with the extended family in the conclusion. Every row stated on `C14StagedRequests` / `C14PreFinal`
-keeps its request; rows on `LocalChartPacketsC14` apply through `toLocalChartPacketsC14`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -22,7 +11,7 @@ open DifferentialGeometry.Topology.Ehresmann
 open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
-open GC.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
+open DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Topology
@@ -41,14 +30,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-- **ONE staged admissible assignment for the family with LFR44 item 2** (review 50, A1–A3; lead decision T50-2): for the external
-tolerances `t` and every staged requests record `Rq` there is ONE admissible prefix `P` (every
-parameter of `eventually_nonempty_localChartPacketsC14` together with the producer's threshold
-outputs, each stage below the request evaluated at the prefix BEFORE it) such that, for every
-standing sequence, with the joint zero output `V ≥ T`, `δ < δ'` and
-`Lmax := 1 + max(1, max(400V, Rq.Lmax P V))`, every late member carries the final family
-`LocalChartPacketsC14D` with exactly these parameters (the proof of
-`exists_c14_staged_assignment` verbatim, on `eventually_nonempty_localChartPacketsC14D`). -/
 theorem exists_c14d_staged_assignment (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ → ℝ)
     (hA : ∀ C v, 0 < C → 0 < v → v < 4 * Real.pi / 3 → 0 < A C v) (t : C14Tol)
     (Rq : C14StagedRequests) :

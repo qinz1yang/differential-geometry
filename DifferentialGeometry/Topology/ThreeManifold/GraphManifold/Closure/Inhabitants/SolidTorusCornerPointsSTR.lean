@@ -1,26 +1,16 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.SolidTorusNonemptySTR
-
-/-!
-# S-SOLIDTORUS4 (suffix `_STR`), G7 part 9: the two corner points and their actual rim fibres
-
-`qRim_zero_STR : qRim 0 = 4/5 + i √119/20` and `qRim_one_STR : qRim 1 = 4/5 - i √119/20` (the two
-corner points `q±` of `C₁`, `‖q±‖² = 15/16`, `Re q± = 4/5`, `Im q± ≠ 0`), the active labels at the
-rim base point of an endpoint (`corner_labels_STR`: ball and vertical face active, cusp face not,
-the whole fibre in both faces) and `corner_incidences_STR` (two incidences on the same ball face).
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.SolidTorusNonemptySTR
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology RealInnerProductSpace
 
-namespace GC.GraphManifold.Assembly.FC39P0.SolidTorusSTR
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.SolidTorusSTR
 
-open GC.GraphManifold.Assembly.FC39P0.SolidTorusSTI GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.SolidTorusSTI DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 local instance carrierCharts_CornerPointsSTR : ChartedSpace (EuclideanHalfSpace 3) Wc.Carrier := by
   change ChartedSpace (EuclideanHalfSpace 3) solidTorusSet.{0}
@@ -30,7 +20,6 @@ local instance carrierSmooth_CornerPointsSTR : IsManifold (𝓡∂ 3) ∞ Wc.Car
   change IsManifold (𝓡∂ 3) ∞ solidTorusSet.{0}
   exact inferInstance
 
-/-- The corner points `q± = 4/5 ± i √119/20`. -/
 def qPlus_STR : ℂ := ⟨4 / 5, √119 / 20⟩
 
 def qMinus_STR : ℂ := ⟨4 / 5, -(√119 / 20)⟩
@@ -98,8 +87,6 @@ theorem qPlus_ne_qMinus_STR : qPlus_STR ≠ qMinus_STR := by
   have h2 : 0 < √119 := Real.sqrt_pos.2 (by norm_num)
   linarith
 
-/-! ## The corner fibres -/
-
 theorem corner_labels_STR (e : rows_STR.edge.EdgeEnd) :
     phiL_STR labBall_STR (rimBase_STR e.1) = 0 ∧ phiL_STR labVert_STR (rimBase_STR e.1) = 0 ∧
       phiL_STR labCusp_STR (rimBase_STR e.1) < 0 ∧
@@ -133,8 +120,6 @@ theorem corner_labels_STR (e : rows_STR.edge.EdgeEnd) :
     rw [hc]
     exact (fibre_iff_STR (f := labVert_STR) hcb).2 hV
 
-/-- Two incidences: the two endpoints `t = 0, 1` have distinct rim base points `q±` and disjoint
-whole rims, and both are attached to the same ball face. -/
 theorem corner_incidences_STR : ∃ e₀ e₁ : rows_STR.edge.EdgeEnd, e₀ ≠ e₁ ∧
     faces_STR.horizontal e₀ = faces_STR.horizontal e₁ ∧
     qOfBase_STR (rimBase_STR e₀.1).1 = qPlus_STR ∧ qOfBase_STR (rimBase_STR e₁.1).1 = qMinus_STR ∧
@@ -181,4 +166,4 @@ theorem corner_incidences_STR : ∃ e₀ e₁ : rows_STR.edge.EdgeEnd, e₀ ≠ 
     rw [h]
     exact fibre_nonempty_STR _
 
-end GC.GraphManifold.Assembly.FC39P0.SolidTorusSTR
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.SolidTorusSTR

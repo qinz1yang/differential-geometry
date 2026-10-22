@@ -2,7 +2,6 @@ import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorW
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.TensorNonSmoothDiffQuotQuant
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevSpace.IteratedSobolevQuant
 
-
 noncomputable section
 
 open Bundle Manifold Set MeasureTheory Filter Topology Function
@@ -180,7 +179,6 @@ private lemma eLpNorm_volume_restrict_compact_le_weighted_uniform
     rw [smul_eq_mul, ENNReal.ofReal_toReal hc_d_enn_ne_top]
   rw [h_smul, h_smul_eq] at h_mono
   exact h_mono
-
 
 omit [CompleteSpace E] in
 private lemma eigenvectorChartIteratedPartial_wkpNorm_two_two_le_shared
@@ -844,7 +842,6 @@ private lemma eigenvectorChartIteratedPartial_wkpNorm_two_two_le_shared
     _ = ENNReal.ofReal (K_prom * C') * RHS_inner := by
         rw [← mul_assoc, ← ENNReal.ofReal_mul hK_prom_pos.le]
 
-
 omit [CompleteSpace E] in
 theorem eigenvectorChartIteratedPartial_wkpNorm_two_two_le
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
@@ -885,7 +882,6 @@ theorem eigenvectorChartIteratedPartial_wkpNorm_two_two_le
       (I := I) (M := M) (m := m) g r s α P₀
   obtain ⟨h_mem, h_norm⟩ := h_bound i directions D_m h_dir h_parent
   exact ⟨h_mem, C, hC_pos, h_norm⟩
-
 
 omit [CompleteSpace E] in
 theorem eigenvectorChartIteratedPartial_wkpNorm_two_two_le_uniform

@@ -3,22 +3,6 @@ import DifferentialGeometry.Geometry.Metric.Coordinates.InnerExpansion
 import DifferentialGeometry.Analysis.Calculus.Derivative.Curve
 import Mathlib.Geometry.Manifold.Riemannian.PathELength
 
-/-!
-# The metric at a chart centre versus the Riemannian distance (LC28, tier T2)
-
-For a point `b` of a Riemannian manifold `(M, g)`, write `φ = extChartAt I b`,
-`e = trivializationAt E (TangentSpace I) b` (so `e.symmL ℝ z` is the derivative of `φ.symm` at
-`φ z`), and `N_b w = √(g_b(w, w))` for the norm of the metric at the centre, read on the model
-space `E` (`metricSeminormAt`).
-
-* `eventually_chart_metric_comparison`: for `κ > 1`, near `b` the pulled back metric
-  `g_z(e.symmL z w, e.symmL z w)` is between `κ⁻¹ N_b(w)²` and `κ N_b(w)²`.
-* `exists_ball_metricSeminormAt_chart_sub_le` (chart Lipschitz bound): near `b`,
-  `N_b(φ x' - φ x) ≤ κ dist x x'`.
-* `exists_ball_dist_chart_symm_le` (inverse chart Lipschitz bound): near `φ b`,
-  `dist (φ.symm y) (φ.symm y') ≤ κ N_b(y - y')`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -43,7 +27,6 @@ section Seminorm
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M]
 
-/-- The metric at `b` as a bilinear form on the model space `E`. -/
 def metricFormAt (g : SmoothRiemannianMetric I M) (b : M) : E →L[ℝ] E →L[ℝ] ℝ := g.inner b
 
 omit [FiniteDimensional ℝ E] in
@@ -83,7 +66,6 @@ theorem metricFormAt_smul_self (g : SmoothRiemannianMetric I M) (b : M) (c : ℝ
   simp only [map_smul, smul_apply, smul_eq_mul]
   ring
 
-/-- The norm of the metric at `b`, read on the model space. -/
 def metricSeminormAt (g : SmoothRiemannianMetric I M) (b : M) : Seminorm ℝ E :=
   Seminorm.of (fun w : E => Real.sqrt (metricFormAt g b w w))
     (fun v w => sqrt_metricFormAt_add_le g b v w)
@@ -164,8 +146,6 @@ theorem continuousOn_trivializationAt_symm (b : M) :
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M]
   [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)] [I.Boundaryless] in
-/-- Near the chart centre, the pulled back metric `g_z(e.symmL z w, e.symmL z w)` is between
-`κ⁻¹ g_b(w, w)` and `κ g_b(w, w)`. -/
 theorem eventually_chart_metric_comparison (g : SmoothRiemannianMetric I M) (b : M) {κ : ℝ}
     (hκ : 1 < κ) :
     ∀ᶠ z in 𝓝 b, z ∈ (chartAt H b).source ∧ ∀ w : E,
@@ -234,8 +214,6 @@ theorem eventually_chart_metric_comparison (g : SmoothRiemannianMetric I M) (b :
     · nlinarith
     · nlinarith
 
-/-- Chart Lipschitz bound: near the chart centre `b`, `N_b(φ x' - φ x) ≤ κ dist x x'` for
-`φ = extChartAt I b` and every `κ > 1`. -/
 theorem exists_ball_metricSeminormAt_chart_sub_le (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm g) (b : M) {κ : ℝ} (hκ : 1 < κ) :
     ∃ r > 0, Metric.ball b r ⊆ (chartAt H b).source ∧
@@ -334,8 +312,6 @@ theorem exists_ball_metricSeminormAt_chart_sub_le (g : SmoothRiemannianMetric I 
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)] in
-/-- Inverse chart Lipschitz bound: near `φ b`, `dist (φ.symm y) (φ.symm y') ≤ κ N_b(y - y')`
-for `φ = extChartAt I b` and every `κ > 1` (Riemannian length of the coordinate segment). -/
 theorem exists_ball_dist_chart_symm_le (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm g) (b : M) {κ : ℝ} (hκ : 1 < κ) :
     ∃ ρ > 0, Metric.ball (extChartAt I b b) ρ ⊆ (extChartAt I b).target ∧

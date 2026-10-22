@@ -1,21 +1,12 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeRimSmoothJN74
 
-/-!
-# Draft 74, the rim base is smooth, general domain (chain level)
-
-Lane S-JUNCTIONS (by S-JUNCTIONS3), G15 part 1 (suffix `_JN74`). `rimBase_contMDiffOn_JN74` with
-the edge base replaced by an arbitrary one-dimensional manifold `Y` and a smooth map `j : Y → B₂`
-(the proof uses only the smoothness of `j`): `rimBase_contMDiffOn_gen_JN74`. Instance: `Y` the good
-open edge base `↥edgeBaseOpen` of the rows, `j` its inclusion into `B₂`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Topology DifferentialGeometry.Topology.Ehresmann
 
@@ -42,7 +33,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
   {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-
 namespace Gaf02ChainEJA
 
 section RimChartGen
@@ -51,9 +41,6 @@ variable {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3} {cadj : ℝ}
   {P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
     T V vs ζ Λz oM}
 
-/-- **The rim base is smooth, general domain**: `Y` a one-dimensional manifold, `j : Y → B₂`
-smooth, `rb : Y → B₁` sending every rim point over `j c`, `c ∈ S₂`, to its circle-base image;
-over every point of `S₂` there is a rim point in `X₁`. Then `rb` is smooth on `S₂`. -/
 theorem rimBase_contMDiffOn_gen_JN74
     (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
     (A : SmoothStageBasesOn74 C.toChain)

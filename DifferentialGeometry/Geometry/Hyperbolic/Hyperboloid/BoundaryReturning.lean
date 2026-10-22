@@ -31,7 +31,6 @@ private theorem continuous_boundary_isometry_conjugate
   have hout := (continuous_boundaryHomeomorph_apply (E := E') (F := E')).comp hpair'
   exact hout
 
-
 theorem tendsto_boundaryMap_isometry_orbit_conjugate
     (F : C(Hyperboloid E, Hyperboloid E'))
     (hdist : ∃ L C : ℝ, 1 ≤ L ∧ 0 ≤ C ∧ ∀ x y : Hyperboloid E,

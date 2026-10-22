@@ -9,7 +9,7 @@ noncomputable section
 open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff BigOperators
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
@@ -153,4 +153,4 @@ theorem covariantTimeDerivWithin_metric (g : ℝ → SmoothRiemannianMetric I M)
   exact (congrArg (fun U : Tensor0SSpace 2 I x => U + ricciTimeCorrection (g t) (metricTensorField (g t) x)) he).trans (by
     rw [ricciTimeCorrection_metric]
     module)
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

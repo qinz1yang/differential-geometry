@@ -1,23 +1,14 @@
-import
-DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeSeifertNormalizationMoves
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeSeifertNormalizationMoves
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CollarGermAdapter
-
-/-!
-# Mixed-stage assembly from actual whole product models
-
-Actual compact product maps and boundary counts determine port parameters and genuine collar
-germs. A finite common positive width supplies strict product pieces. Reparameterization and
-shrinking keep the actual cut carrier, its orientation and every frozen compact piece unchanged.
--/
 
 set_option autoImplicit false
 noncomputable section
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
-open GC.Topology (componentCarrier)
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry.Topology (componentCarrier)
 open scoped Manifold ContDiff Topology
 universe u
-namespace GC.Seifert.RelativeNormalization
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization
 
 structure MixedProductModels (Q : ConnectedClosedOrientedManifold.{u} 3) where
   T : TorusPresentation (NoCuts.carrier Q)
@@ -184,4 +175,4 @@ theorem exists_mixedProductAssembly : Nonempty (MixedProductAssembly D) := by
   exact htheta i j p hp (lt_of_lt_of_le hlt (hdeltae i))
 
 end MixedProductModels
-end GC.Seifert.RelativeNormalization
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization

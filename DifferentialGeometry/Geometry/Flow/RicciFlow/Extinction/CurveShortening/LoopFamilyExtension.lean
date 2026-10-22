@@ -11,7 +11,7 @@ noncomputable section
 open Set Manifold
 open scoped Topology ContDiff Manifold
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 open Surgery.Topology
 
@@ -48,7 +48,7 @@ theorem smoothOn_curveOfLoopFamily_of_contMDiff
     contDiff_snd.contMDiff.prodMk (AddCircle.contMDiff_coe.comp contDiff_fst.contMDiff)
   exact (hγ.comp hcoe).contMDiffOn
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 end
 
@@ -57,7 +57,7 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 open Surgery.Topology
 
@@ -100,7 +100,7 @@ theorem exists_smooth_loopFamily_extension
     intro z
     exact hGeq ⟨ht, mem_univ z⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 end
 
@@ -109,7 +109,7 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 open Surgery.Topology
 
@@ -140,7 +140,7 @@ theorem exists_smooth_immersed_loopFamily_extension
     CurveMap.exists_immersedOn_Icc_superset hab (curveOfLoopFamily γext) hext hiext
   exact ⟨γext, lo, hi, hlo, hhi, hext, himm, heq⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 end
 
@@ -151,9 +151,9 @@ noncomputable section
 open Manifold Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
-open Surgery.Topology (ContinuousFreeLoop)
+open DifferentialGeometry.RicciFlow.Surgery.Topology (ContinuousFreeLoop)
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -208,7 +208,7 @@ theorem exists_loopFamily_immersion_separation_radius {N : ℕ}
       e.map e.smooth e.injective_mfderiv (fun p => γ p.1 p.2) hab hγ hi
   exact ⟨ε, hε, δ, hδ, fun Γ hΓ hclose => hstable (fun p => Γ p.1 p.2) hΓ hclose⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 end
 

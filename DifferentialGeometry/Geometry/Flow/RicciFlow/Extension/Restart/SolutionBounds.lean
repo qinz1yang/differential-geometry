@@ -6,12 +6,13 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Shi.Estimate
 import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.Metric.ChartGramContinuity
 import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
 import DifferentialGeometry.Geometry.Curvature.Bounds.RicciOperatorNorm
-open DifferentialGeometry.PDE.RicciFlow
+
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 
 open DifferentialGeometry.Geometry.Connection
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle Set Filter
 open scoped _root_.Manifold ContDiff _root_.Topology
@@ -524,4 +525,4 @@ theorem exists_metric_equivalence_and_covariant_derivative_bounds_of_solution
   have hEquiv := hell_of_solution hS hK hric
   exact ⟨hEquiv, shiCovBound_of_solution hdim hS hbound hEquiv⟩
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

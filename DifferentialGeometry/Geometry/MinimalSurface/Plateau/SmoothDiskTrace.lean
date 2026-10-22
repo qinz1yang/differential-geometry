@@ -1,8 +1,6 @@
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskDifferential
 import Mathlib.Analysis.Complex.RealDeriv
 
-
-
 noncomputable section
 
 open Manifold DifferentialGeometry Set ContinuousMap
@@ -14,11 +12,9 @@ namespace DifferentialGeometry.Geometry
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M]
 
-
 theorem DiskSmoothUpToBoundary.interior {u : C(closedDisk, M)}
     (h : DiskSmoothUpToBoundary (E := E) u) : DiskSmoothInterior (E := E) u :=
   h.mono Metric.ball_subset_closedBall
-
 
 theorem diskBoundary_lift_contMDiff :
     ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℂ) ∞ (fun t : ℝ => (diskBoundary (t : loopCircle) : ℂ)) := by
@@ -27,8 +23,6 @@ theorem diskBoundary_lift_contMDiff :
     have hcomplex := Complex.ofRealCLM.contDiff.comp hreal
     exact Complex.contDiff_exp.comp (hcomplex.mul contDiff_const)
   exact h.contMDiff.congr (fun t => diskBoundary_coe t)
-
-
 
 theorem DiskSmoothUpToBoundary.trace {u : C(closedDisk, M)}
     (h : DiskSmoothUpToBoundary (E := E) u) :

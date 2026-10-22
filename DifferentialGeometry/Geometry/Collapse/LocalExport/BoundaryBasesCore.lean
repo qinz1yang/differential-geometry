@@ -1,18 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesCoreData
 
-/-!
-# A4 / G11 (lane S-BASES-PORT2), group G3a (part 7): the BASES core `exists_basesCore_BBP`
-
-`BoundaryGaf02ChainE.basesCore_BBP` (the producer, a def: sources `baseSource_BBP`, bases
-`baseSet_BBP`) and `exists_basesCore_noEmb_BBP`: a `BoundaryGaf02BasesCore_BIFc C.toChain` with the
-plateau clause `ψ_st = 1` on the sources and `B_st = Θ_st(f_st⁰(X_st))`. The only clause of the
-frozen G11 target that is NOT here is the embedding of `Θ_st` on `f_st⁰(X_st)`, which needs CGP07's
-one-sheet property of the native zero set (no boundary port yet).
-
-Register premises (not in `C.std`, as for the stage submersions of G1/G2): `β₂ ≤ 10⁻⁷`,
-`γ ≤ 1/2` (circle), `σ_c ≤ 1/4`, `b ≤ 1/(1000Δ)` (edge).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -20,10 +7,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Analysis
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open scoped ENNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -54,7 +41,6 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
   (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
 include C in
-/-- **`rank Df_st = k_st` on every source point** (localization and G2). -/
 theorem rank_eq_src_BBP (hβ2 : β 2 ≤ 1 / 10000000) (hγ : γ ≤ 1 / 2) (hσ : σc ≤ 1 / 4)
     (hb : b ≤ 1 / (1000 * Δ)) (st : Fin 3) {p : W.Carrier} (hp : p ∈ C.baseSource_BBP st) :
     C.toChain.stageRank_BIFc st p = gafStageDim st := by
@@ -72,9 +58,6 @@ theorem rank_eq_src_BBP (hβ2 : β 2 ≤ 1 / 10000000) (hγ : γ ≤ 1 / 2) (hσ
       (hη.trans (mul_lt_mul_of_pos_right hratio (mul_pos (by norm_num) hΔ)))
 
 include C in
-/-- **The BASES core** of the boundary chain (G11, without the later-embedding clause): sources
-`X_st = f_st⁻¹(O_st)` (`∩ {T ≤ 4Δ}` for the edge), bases `B_st = f_st(X_st)`; every field of v1's
-core is discharged by the open ratio sets, the marker route of localization and G1/G2. -/
 def basesCore_BBP (hβ2 : β 2 ≤ 1 / 10000000) (hγ : γ ≤ 1 / 2) (hσ : σc ≤ 1 / 4)
     (hb : b ≤ 1 / (1000 * Δ)) : BoundaryGaf02BasesCore_BIFc C.toChain where
   source := C.baseSource_BBP
@@ -171,8 +154,6 @@ def basesCore_BBP (hβ2 : β 2 ≤ 1 / 10000000) (hγ : γ ≤ 1 / 2) (hσ : σc
     rw [hempty, Set.image_empty]
 
 include C in
-/-- **G11 target without the later-embedding clause**: a BASES core of the boundary chain with
-the plateau clause and `B_st = Θ_st(f_st⁰(X_st))`. -/
 theorem exists_basesCore_noEmb_BBP (hβ2 : β 2 ≤ 1 / 10000000) (hγ : γ ≤ 1 / 2)
     (hσ : σc ≤ 1 / 4) (hb : b ≤ 1 / (1000 * Δ)) :
     ∃ Bc : BoundaryGaf02BasesCore_BIFc C.toChain,

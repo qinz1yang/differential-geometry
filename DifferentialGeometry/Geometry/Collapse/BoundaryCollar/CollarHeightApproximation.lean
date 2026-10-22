@@ -4,34 +4,13 @@ import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspHeightDifferenti
 import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspMetricEquivalence
 import DifferentialGeometry.Geometry.Connection.Hessian.SmoothApproximation
 
-/-!
-# `C²` smoothing of the collar height (F-e, row E8, the Z contract of the review, D9)
-
-For a cusp embedding `e : CuspEmbedding W g K δ X` with `K ≥ 1` let `ζ = z ∘ e⁻¹` be the collar
-height (`ζ y = (invFunOn e.toFun cuspDomain y).2.val 0`).
-
-* `CuspEmbedding.contMDiffAt_height_of_pos`: `ζ` is `C^{K+1}` at every point `e p` of positive
-  height (Codex X87's finite inverse patches).
-* `CuspEmbedding.exists_smooth_height_C2` (row E8 in the Z contract): for every `ε > 0` there is a
-  smooth `η : W → ℝ` such that on the compact band `2 ≤ z ≤ 98` the SAME `η` satisfies
-  `|η - ζ| < ε`, `|d(η ∘ e)(v) - dz(v)| ≤ ε |v|_H` and
-  `|Hess_g(η - ζ)(de v, de w)| ≤ ε |v|_H |w|_H`, with the EXISTING Hessian
-  `(CovariantDerivative.trivial W.model W.Carrier ℝ).hessian (LeviCivita g)`
-  (`Geometry/Connection/Hessian.lean`). It is a `C²` approximation of the scalar `ζ`; neither `e`
-  nor `g` is smoothed. The first two clauses are BDY-FILL's `Z_smooth_height_C1`.
-
-Proof: `exists_smooth_approx_C2_on_compact` on `U = e (1 < z < 99)` and `B = e (2 ≤ z ≤ 98)`, then
-`|de v|_g ≤ √(1 + |δ|) |v|_H` (`CuspEmbedding.pullback_inner_le_one_add_mul`) and
-`dζ (de v) = dz(v)` (`CuspEmbedding.mfderiv_height_invFunOn_mfderiv`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Filter
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold
   DifferentialGeometry.Topology.Manifold DifferentialGeometry.Geometry.Connection
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -41,7 +20,6 @@ universe u
 variable {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {δ : ℝ}
   {X : Set W.Carrier}
 
-/-- The collar height is `C^{K+1}` at every point of positive height. -/
 theorem CuspEmbedding.contMDiffAt_height_of_pos (e : CuspEmbedding W g K δ X)
     {p : CuspHalfSpace} (hp : p ∈ cuspDomain) (hz : 0 < p.2.val 0) :
     ContMDiffAt W.model 𝓘(ℝ, ℝ) (K + 1) (fun y => (invFunOn e.toFun cuspDomain y).2.val 0)
@@ -67,8 +45,6 @@ theorem CuspEmbedding.contMDiffAt_height_of_pos (e : CuspEmbedding W g K δ X)
   change (invFunOn e.toFun cuspDomain y).2.val 0 = (Φ.invFun y).2.val 0
   rw [hinv y hy]
 
-/-- **Row E8 in the Z contract (D9).** A smooth `η` whose restriction to the compact band
-`2 ≤ z ≤ 98` is `C⁰`-, `C¹`- and Hessian-close to the collar height, all with the same `η`. -/
 theorem CuspEmbedding.exists_smooth_height_C2 (e : CuspEmbedding W g K δ X) (hK : 1 ≤ K)
     {ε : ℝ} (hε : 0 < ε) :
     ∃ η : W.Carrier → ℝ, ContMDiff W.model 𝓘(ℝ, ℝ) ∞ η ∧

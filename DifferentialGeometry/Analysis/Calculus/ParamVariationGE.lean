@@ -4,26 +4,12 @@ import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import Mathlib.Topology.UniformSpace.Compact
 
-/-!
-# 参数族积分的一阶 / 二阶变分（纯分析；S-W-GEO G2）
-
-`f(ε) = ∫₀ᴸ F(ε, s) ds`，`ε ∈ [−ε₀, ε₀]`，`f(0) ≤ f(ε)`。**不对积分号下求导**，只用逐点的
-中值定理（Taylor 型）+ `(ε, s)` 的紧集上的一致连续性：
-
-* `sym_second_diff_GE`：`F(ε) + F(−ε) − 2F(0) = ε² F″(ξ)`（`ξ ∈ [−ε, ε]`；两次中值定理）；
-* `integral_second_nonneg_GE`：`F″ = G2` 联合连续 ⇒ `0 ≤ ∫₀ᴸ G2(0, s) ds`（二阶变分非负）；
-* `integral_first_eq_zero_GE`：`F′ = G1` 联合连续 ⇒ `∫₀ᴸ G1(0, s) ds = 0`（一阶变分为零）。
-
-`F`、`G1`、`G2` 是显式函数参数（`G1`、`G2` 由下游给出显式公式），没有新结构 / 新 Prop。
--/
-
 set_option autoImplicit false
 
 open Set intervalIntegral
 
 namespace DifferentialGeometry.Analysis
 
-/-- 对称二阶差分的中值公式：`F(ε) + F(−ε) − 2F(0) = ε² G2(ξ)`，`ξ ∈ [−ε, ε]`。 -/
 theorem sym_second_diff_GE {F G1 G2 : ℝ → ℝ} {ε : ℝ} (hε : 0 < ε)
     (h1 : ∀ t ∈ Icc (-ε) ε, HasDerivAt F (G1 t) t)
     (h2 : ∀ t ∈ Icc (-ε) ε, HasDerivAt G1 (G2 t) t) :
@@ -63,8 +49,6 @@ theorem sym_second_diff_GE {F G1 G2 : ℝ → ℝ} {ε : ℝ} (hε : 0 < ε)
     exact this
   simpa [hg] using h6
 
-/-- 一致连续性的使用形式：紧集 `[−ε₀, ε₀] × [0, L]` 上联合连续的 `G` 对每个 `η > 0` 有 `δ > 0`，
-使 `|ξ| < δ` ⇒ `∀ s ∈ [0, L], |G ξ s − G 0 s| < η`。 -/
 theorem uniform_in_second_GE {G : ℝ → ℝ → ℝ} {L ε₀ : ℝ} (hε₀ : 0 < ε₀)
     (hG : ContinuousOn (fun p : ℝ × ℝ => G p.1 p.2) (Icc (-ε₀) ε₀ ×ˢ Icc 0 L))
     {η : ℝ} (hη : 0 < η) :
@@ -81,7 +65,6 @@ theorem uniform_in_second_GE {G : ℝ → ℝ → ℝ} {L ε₀ : ℝ} (hε₀ :
     exact max_lt hξδ hδ)
   simpa [Real.dist_eq] using this
 
-/-- 二阶变分非负：`F(0) ≤ F(ε)`（积分意义），`F″ = G2` 联合连续 ⇒ `0 ≤ ∫₀ᴸ G2(0, s) ds`。 -/
 theorem integral_second_nonneg_GE {F G1 G2 : ℝ → ℝ → ℝ} {L ε₀ : ℝ} (hL : 0 ≤ L) (hε₀ : 0 < ε₀)
     (h1 : ∀ s ∈ Icc 0 L, ∀ t ∈ Icc (-ε₀) ε₀, HasDerivAt (fun ε => F ε s) (G1 t s) t)
     (h2 : ∀ s ∈ Icc 0 L, ∀ t ∈ Icc (-ε₀) ε₀, HasDerivAt (fun ε => G1 ε s) (G2 t s) t)
@@ -149,7 +132,6 @@ theorem integral_second_nonneg_GE {F G1 G2 : ℝ → ℝ → ℝ} {L ε₀ : ℝ
   rw [hz] at hup
   nlinarith [hlow, hup, hfin]
 
-/-- 一阶变分为零：`F(0) ≤ F(ε)`（积分意义），`F′ = G1` 联合连续 ⇒ `∫₀ᴸ G1(0, s) ds = 0`。 -/
 theorem integral_first_eq_zero_GE {F G1 : ℝ → ℝ → ℝ} {L ε₀ : ℝ} (hL : 0 ≤ L) (hε₀ : 0 < ε₀)
     (h1 : ∀ s ∈ Icc 0 L, ∀ t ∈ Icc (-ε₀) ε₀, HasDerivAt (fun ε => F ε s) (G1 t s) t)
     (hG1 : ContinuousOn (fun p : ℝ × ℝ => G1 p.1 p.2) (Icc (-ε₀) ε₀ ×ˢ Icc 0 L))

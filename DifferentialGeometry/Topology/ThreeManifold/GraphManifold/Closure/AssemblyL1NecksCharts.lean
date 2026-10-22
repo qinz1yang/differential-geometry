@@ -8,33 +8,17 @@ import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorp
 import Mathlib.Geometry.Manifold.Instances.Icc
 import Mathlib.Geometry.Manifold.Immersion
 
-/-!
-# Chapter-14 assembly, item L1, G3b / T1′: local charts of the master bicollar
-
-Lane ASM-L1e, group C. The master bicollar of a rim (`AssemblyL1NecksMaster.lean`) is, near each
-point, one of three local diffeomorphisms; this file provides them.
-
-* `isLocalDiffeomorphAt_of_contDiffOn_of_bijective`: the inverse function theorem between finite
-  dimensional spaces in the form `IsLocalDiffeomorphAt`.
-* `isLocalDiffeomorphAt_of_bijective_of_isInteriorPoint`: a smooth map from a vector space into a
-  manifold with corners, of bijective differential at a point sent to an interior point, is a
-  local diffeomorphism there (read in the interior chart `interiorChart`).
-* `planePolar`: polar coordinates `(z, s) ↦ (planeUnit z, (‖z‖, s))` of `ℝ² × ℝ` off the axis, as a
-  partial diffeomorphism onto `Circle × (0, ∞) × ℝ`.
-* `isLocalDiffeomorphAt_rimCoord`: `(θ, (r, s)) ↦ (θ, (f (8 (r - 1)), s))` for a compression `f`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Filter Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 local instance diskCharts_ASML1eC : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
@@ -46,9 +30,6 @@ local instance diskChartsSucc_ASML1eC :
     ChartedSpace (EuclideanHalfSpace (1 + 1)) (ClosedCell (1 + 1)) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
 
-/-! ## Inverse function theorems -/
-
-/-- The inverse function theorem between finite-dimensional spaces. -/
 theorem isLocalDiffeomorphAt_of_contDiffOn_of_bijective {E F : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [FiniteDimensional ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
     {f : E → F} {U : Set E} (hU : IsOpen U) {x : E} (hx : x ∈ U)
@@ -60,8 +41,6 @@ theorem isLocalDiffeomorphAt_of_contDiffOn_of_bijective {E F : Type*} [NormedAdd
   exact ⟨((LinearEquiv.ofBijective (fderiv ℝ f x).toLinearMap hbij).toContinuousLinearEquiv),
     rfl⟩
 
-/-- The inverse function theorem into a manifold with corners, at a point sent to an interior
-point. -/
 theorem isLocalDiffeomorphAt_of_bijective_of_isInteriorPoint {E E' H M : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [NormedAddCommGroup E'] [NormedSpace ℝ E'] [TopologicalSpace H]
@@ -98,9 +77,6 @@ theorem isLocalDiffeomorphAt_of_bijective_of_isInteriorPoint {E E' H M : Type*}
   filter_upwards [hVo.mem_nhds hxV] with y hy
   exact (c.left_inv hy.2).symm
 
-/-! ## Polar coordinates of `ℝ² × ℝ` -/
-
-/-- Polar coordinates `(z, s) ↦ (planeUnit z, (‖z‖, s))` off the axis `z = 0`. -/
 def planePolar : PartialDiffeomorph 𝓘(ℝ, EuclideanSpace ℝ (Fin 2) × ℝ)
     ((𝓡 1).prod 𝓘(ℝ, ℝ × ℝ)) (EuclideanSpace ℝ (Fin 2) × ℝ) (Circle × (ℝ × ℝ)) ∞ where
   toFun q := (planeUnit q.1, (‖q.1‖, q.2))
@@ -152,9 +128,6 @@ theorem planePolar_apply (q : EuclideanSpace ℝ (Fin 2) × ℝ) :
 theorem planePolar_source : planePolar.source = {q | q.1 ≠ 0} :=
   rfl
 
-/-! ## The compressed rim coordinate -/
-
-/-- `(r, s) ↦ (f (8 (r - 1)), s)` is a local diffeomorphism for `f' > 0`. -/
 theorem isLocalDiffeomorphAt_rimRadial {f : ℝ → ℝ} (hf : ContDiff ℝ ∞ f)
     (hfd : ∀ x, 0 < deriv f x) (p : ℝ × ℝ) :
     IsLocalDiffeomorphAt 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, ℝ × ℝ) ∞
@@ -186,8 +159,6 @@ theorem isLocalDiffeomorphAt_rimRadial {f : ℝ → ℝ} (hf : ContDiff ℝ ∞ 
       div_mul_cancel₀ w hne
     simpa using h2
 
-/-- The rim coordinate change `(θ, (r, s)) ↦ (θ, (f (8 (r - 1)), s))` is a local
-diffeomorphism. -/
 theorem isLocalDiffeomorphAt_rimCoord {f : ℝ → ℝ} (hf : ContDiff ℝ ∞ f)
     (hfd : ∀ x, 0 < deriv f x) (p : Circle × (ℝ × ℝ)) :
     IsLocalDiffeomorphAt ((𝓡 1).prod 𝓘(ℝ, ℝ × ℝ)) ((𝓡 1).prod 𝓘(ℝ, ℝ × ℝ)) ∞
@@ -195,4 +166,4 @@ theorem isLocalDiffeomorphAt_rimCoord {f : ℝ → ℝ} (hf : ContDiff ℝ ∞ f
   ((Diffeomorph.refl (𝓡 1) Circle ∞).isLocalDiffeomorph p.1).prodMap
     (isLocalDiffeomorphAt_rimRadial hf hfd p.2)
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

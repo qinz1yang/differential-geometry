@@ -6,7 +6,7 @@ noncomputable section
 open Set Metric Filter Real
 open scoped Manifold ContDiff ENNReal Topology
 open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Comparison.Toponogov GC.MetricGeometry
+open DifferentialGeometry.Geometry.Comparison.Toponogov DifferentialGeometry.MetricGeometry
 namespace DifferentialGeometry.Geometry.Collapse
 universe u v
 variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -16,7 +16,6 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [∀ n, ChartedSpace H (Z n)] [∀ n, IsManifold I ∞ (Z n)]
   [∀ n, SigmaCompactSpace (Z n)] [∀ n, CompleteSpace (Z n)]
 
-/-- The LC06 formulation is a specialization of the canonical LC15 producer. -/
 theorem eventually_rescaled_ballVolume_lower_of_localVolume_producer
     (hdim : Module.finrank ℝ E = 3)
     (g : ∀ n, SmoothRiemannianMetric I (Z n))

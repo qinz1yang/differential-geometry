@@ -9,7 +9,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry.TensorMetric (metricDiffAt metricDiffAt_apply metricDiffSq
   metricDiffSq_def traceNormSq_le)
@@ -522,6 +522,6 @@ theorem rmRemNormSq_le (g₁ g₂ : SmoothRiemannianMetric I M)
 
 end Curvature
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end

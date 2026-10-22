@@ -1,44 +1,22 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6ClosureKDataP6M
 
-/-!
-# 基点受控球 `hctrl` 的生产（O-CH11-P6ANCH2 G1，后缀 `_P6M2`）
-
-`false_of_selection_eventSlab_Kdata_P6M`（G4c，P6 收口当前最终形）的 `hctrl`：
-`∀ᶠ n, (Kh n).isParabolicallyRmControlledBall (σ n) (y n) (r₀ / √R n)`。生产链（**无循环**：
-`hsurvive_of_extendAt_P6D2` 不吃 `hseed` / `hkappa` / `hwit`）：
-1. 基点 anchor `hanchor0`（G 形）⇒ E 层（`Hs n = (K n).eventPrefix (j n) (t n)`）ball 标量界
-   （`hanchor0_of_extendAt_P6D2`，`A = 1`，得 `Q ≥ 2`）；
-2. `hsurvive_of_extendAt_P6D2` 在 `T := 1 / (4·Ctime·Q + 1)`（`4·Ctime·Q·T ≤ 1`）⇒ E 层
-   `isTracedRegion (ts n) (ys n) (1/√R) (T/R) (K₀·R)`；
-3. `isParabolicallyRmControlledBall_iff_isTracedRegion`（半径 `r`、深度 `r²`、界 `(r²)⁻¹`）+
-   `isTracedRegion.mono`，`r ≤ r₀ := √(min 1 (min T (1/(K₀+1))))` ⇒ E 层受控球；
-4. G3 桥 `isParabolicallyRmControlledBall_of_eventPrefix_P6M` ⇒ K 层 `hctrl`。
-
-`exists_hctrl_of_anchor0_P6M2`：prefix 形数据前提 + `hanchor0` ⇒ `hctrl`（`∀ r ∈ (0, r₀]`）。
-`exists_hctrl_of_Kdata_P6M2`：K 层数据前提 + selection + `Pre841` ⇒ `hctrl`（`hanchor0` 照 G1y
-`false_of_selection_eventSlab_final_P6M` 的证明由 SLT 窗口版生产）。
-consumer `false_of_selection_eventSlab_Kdata_ctrl_P6M2`：G4c 主形去掉 `r₀` / `hr₀` / `hctrl` 三个 binder。
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal Topology ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
 namespace ObservedHistory
 
-/-- 受控球半径的初等算术：E 层 traced region `(1/√R, T/R, K₀R)` 在 `r ≤ √m`、
-`m = min 1 (min T (1/(K₀+1)))` 时包含受控球 `(r/√R, (r/√R)², ((r/√R)²)⁻¹)` 所需的三个不等式。 -/
 theorem controlledBall_radius_arith_P6M2 {T K₀ R r : ℝ} (hK₀ : 0 ≤ K₀) (hR : 0 < R)
     (hr : 0 < r) (hrm : r ≤ Real.sqrt (min 1 (min T (1 / (K₀ + 1))))) :
     r / Real.sqrt R ≤ 1 / Real.sqrt R ∧ (r / Real.sqrt R) ^ 2 ≤ T / R ∧
@@ -71,9 +49,6 @@ theorem controlledBall_radius_arith_P6M2 {T K₀ R r : ℝ} (hK₀ : 0 ≤ K₀)
     have h2 : 0 ≤ r ^ 2 := sq_nonneg r
     nlinarith
 
-/-- **`hctrl` ⇐ 基点 anchor**（prefix 形数据前提，与 `false_of_selection_eventSlab_P6M` /
-`exists_subseq_htraced_extendAt_P6D2` 逐字同形）：存在 `r₀ > 0`，对每个 `r ∈ (0, r₀]`，K 层基点
-`(σ n, y n)` 处 `r/√R n` 受控球 eventually 成立。 -/
 theorem exists_hctrl_of_anchor0_P6M2
     {P₀ : OrientedThreeStage.{u}} {g₀ : P₀.Metric} {Ctime : ℝ≥0} {phi : ℝ → ℝ}
     (hphi : Perelman.AdmissiblePinchingFunction phi)
@@ -116,7 +91,6 @@ theorem exists_hctrl_of_anchor0_P6M2
     ∃ r₀ : ℝ, 0 < r₀ ∧ ∀ r : ℝ, 0 < r → r ≤ r₀ → ∀ᶠ n in atTop,
       (Kh n).isParabolicallyRmControlledBall (σ n) (y n) (r / Real.sqrt (R n)) := by
   subst hKh
-  -- E 层（`Hs n = (K n).eventPrefix (j n) (t n)`）的基点对象（同 K-route）
   let Hs : ℕ → ObservedHistory.{u} := fun n =>
     ((K n).eventPrefix (j n) (t n) (hjt n) (htj n)).toHistory
   let ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon := fun n =>
@@ -130,14 +104,12 @@ theorem exists_hctrl_of_anchor0_P6M2
     cast (congrArg (fun m => ((K n).stage m).Carrier) (hidx n)).symm (y n)
   have hysK : ∀ n, HEq (ys n) (y n) := fun n => cast_heq _ _
   have hys : ∀ n, HEq (ys n) (yG n) := fun n => (hysK n).trans (hyG n)
-  -- 1. anchor 搬到 E 层（`A = 1`）
   obtain ⟨Q, hQ, hball⟩ := hanchor0_of_extendAt_P6D2
     (H := fun n => (K n).prefixAt (j n).castSucc)
     (G := fun n => ((K n).toHistory.event (j n)).incoming)
     (s := fun n => (K n).time (j n).succ) (y := yG)
     (fun n => (K n).prefixAt_time_last _) (fun n => (K n).event_initial (j n)) hjt htj hanchor0
     Hs ts ys R rfl HEq.rfl hys hRn 1 one_pos
-  -- 2. survival：E 层 traced region
   have hC0 : (0 : ℝ) ≤ 4 * (Ctime : ℝ) * Q := by
     have := Ctime.coe_nonneg
     have : (0 : ℝ) ≤ Q := by linarith
@@ -153,7 +125,6 @@ theorem exists_hctrl_of_anchor0_P6M2
     (fun n => (K n).prefixAt_time_last _) (fun n => (K n).event_initial (j n)) hrec hqcan hpar
     hscale hθcap hpinch hslab hjt htj hderG hqR hnot hRt Hs ts ys R rfl HEq.rfl hys hRn
     1 _ Q one_pos hT hQ hstep
-  -- 3. 受控球半径
   have hm : 0 < min 1 (min (1 / (4 * (Ctime : ℝ) * Q + 1)) (1 / (K₀ + 1))) := by
     have : 0 < 1 / (K₀ + 1) := by positivity
     exact lt_min one_pos (lt_min hT this)
@@ -171,11 +142,6 @@ theorem exists_hctrl_of_anchor0_P6M2
   exact (K n).isParabolicallyRmControlledBall_of_eventPrefix_P6M (j n) (hjt n) (htj n) (ts n)
     (σ n) (hσ' n) (ys n) (y n) (hysK n) hE
 
-/-- **`hctrl` ⇐ K 层数据前提 + selection 输出 + `Pre841`**（前提与 G4c
-`false_of_selection_eventSlab_Kdata_P6M` 逐字，去掉 `r₀` / `hr₀` / `hctrl` 与 `hslice` / `hsel`）：
-K 层数据经 `RetainedCoreHistoryPrefixTransport` 换成 prefix 形；`hanchor0` 照 G1y
-（`hanchor0_of_closure_data_window_q_P6M`，`q = 4R`、`Cq = 4`；`hW` / `hgrad` ⇐ selection，窗口 `hnc` ⇐
-`Pre841` κ）；再 `exists_hctrl_of_anchor0_P6M2`。 -/
 theorem exists_hctrl_of_Kdata_P6M2 {ε C1' C2' : ℝ} {Ctime' : ℝ≥0} (hεcone : ε ≤ coneAccuracy)
     (hC20 : 0 ≤ C2') :
       ∀ {P₀ : OrientedThreeStage.{u}} {g₀ : P₀.Metric} {Ctime : ℝ≥0} {phi : ℝ → ℝ},
@@ -205,7 +171,7 @@ theorem exists_hctrl_of_Kdata_P6M2 {ε C1' C2' : ℝ} {Ctime' : ℝ≥0} (hεcon
       (R : ℕ → ℝ) → (hσ : ∀ n, (σ n : ℝ) = t n) → (hyG : ∀ n, HEq (y n) (yG n)) →
       (hRn : ∀ n, R n = ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n)) →
       (hRpos : ∀ n, 0 < R n) →
-      (d : GC.LongTime.Ch11.Pre841Data_C11K Kh σ y R hRpos) →
+      (d : DifferentialGeometry.RicciFlow.LongTime.Pre841Data_C11K Kh σ y R hRpos) →
       (Tn aSeed : ∀ n, Icc (0 : ℝ) (Kh n).horizon) → (haT : ∀ n, aSeed n ≤ Tn n) →
       (hsT : ∀ n, σ n ≤ Tn n) → (has : ∀ n, aSeed n ≤ σ n) →
       (pT : ∀ n, ((Kh n).stageAt (Tn n)).Carrier) →
@@ -260,7 +226,6 @@ theorem exists_hctrl_of_Kdata_P6M2 {ε C1' C2' : ℝ} {Ctime' : ℝ≥0} (hεcon
     have h0 : 0 ≤ (Ctime : ℝ) * ((K n).toHistory.event (j n)).incoming.flow.scalar v x ^ 2 :=
       mul_nonneg Ctime.coe_nonneg (sq_nonneg _)
     linarith
-  -- prefix 形数据前提（同 G4c 的证明）
   have hrec : ∀ n, ((K n).prefixAt (j n).castSucc).IsCanonicalCutoffRecordFamily (p₀ n) (δb n)
       (ρb n) ((K n).prefixRecords (j n).castSucc (recordsK n)) := fun n =>
     (K n).isCanonicalCutoffRecordFamily_prefixAt _ (hrecK n)
@@ -275,7 +240,6 @@ theorem exists_hctrl_of_Kdata_P6M2 {ε C1' C2' : ℝ} {Ctime' : ℝ≥0} (hεcon
       ((K n).prefixRecords (j n).castSucc (recordsK n))
       (Fin.last ((K n).prefixAt (j n).castSucc).eventCount) (yG n) (t n) (D n) (θcap n) :=
     fun n h => hnotK n ((K n).capWindowPoint_of_prefixAt (j n) (recordsK n) h)
-  -- `hanchor0`（照 G1y `false_of_selection_eventSlab_final_P6M` 的证明）
   obtain ⟨ρnc, hradii, hkappa⟩ := exists_tracedKappa_of_kseq_P6D2 d.volume_ge
   subst hKh
   have hnc := hnc_window_of_tracedKappa_P6M hjt htj σ hσ y yG hyG R hRpos hRn d.kappa_pos ρnc
@@ -308,8 +272,6 @@ theorem exists_hctrl_of_Kdata_P6M2 {ε C1' C2' : ℝ} {Ctime' : ℝ≥0} (hεcon
     hqcan hpar (fun n i b => hscaleK n _ b) hθcap hpinch hslab hderG hqR hnot hRt hanchor0
     (fun n => (K n).toHistory) rfl σ y R hσ hyG hRn
 
-/-- **consumer：P6 收口主形去掉 `hctrl`**（G4c `false_of_selection_eventSlab_Kdata_P6M` 去掉
-`r₀` / `hr₀` / `hctrl` 三个 binder；`hctrl` 由 `exists_hctrl_of_Kdata_P6M2` 逐字给出）。 -/
 theorem false_of_selection_eventSlab_Kdata_ctrl_P6M2 :
     ∃ η₃ Cup Lc : ℝ, 0 < η₃ ∧ 0 < Cup ∧ 0 < Lc ∧
     ∃ epsW : ℝ, 0 < epsW ∧ ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW →
@@ -342,7 +304,7 @@ theorem false_of_selection_eventSlab_Kdata_ctrl_P6M2 :
       (R : ℕ → ℝ) → (hσ : ∀ n, (σ n : ℝ) = t n) → (hyG : ∀ n, HEq (y n) (yG n)) →
       (hRn : ∀ n, R n = ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n)) →
       (hRpos : ∀ n, 0 < R n) →
-      (d : GC.LongTime.Ch11.Pre841Data_C11K Kh σ y R hRpos) →
+      (d : DifferentialGeometry.RicciFlow.LongTime.Pre841Data_C11K Kh σ y R hRpos) →
       (Tn aSeed : ∀ n, Icc (0 : ℝ) (Kh n).horizon) → (haT : ∀ n, aSeed n ≤ Tn n) →
       (hsT : ∀ n, σ n ≤ Tn n) → (has : ∀ n, aSeed n ≤ σ n) →
       (pT : ∀ n, ((Kh n).stageAt (Tn n)).Carrier) →
@@ -431,4 +393,4 @@ theorem false_of_selection_eventSlab_Kdata_ctrl_P6M2 :
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

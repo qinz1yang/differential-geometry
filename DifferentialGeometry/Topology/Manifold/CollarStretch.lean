@@ -6,29 +6,6 @@ import Mathlib.Analysis.Calculus.Deriv.Slope
 import Mathlib.Topology.Order.IntermediateValue
 import Mathlib.Geometry.Manifold.Diffeomorph
 
-/-!
-# Stretching an internal collar over an external one
-
-Let `X` be a manifold with an internal half collar `c : B × [0, 1) → X` of (a union of components
-of) its boundary, `B` compact and boundaryless. Suppose `X` sits in a manifold `Y` through a map
-`F` which is a local diffeomorphism off the collar, and that `Y` contains an external collar
-`ℓ : B × [0, 1 + a) → Y`, a local diffeomorphism and injective on its domain, which continues the
-collar of `X`: `F (c (b, s)) = ℓ (b, s + a)`. If `Y` is the disjoint union of the image of `F`
-off the collar and the image of `ℓ`, then `X` and `Y` are diffeomorphic
-(`exists_diffeomorph_collarStretch`): this is `X ∪_∂ (∂X × [0, a]) ≅ X`.
-
-The diffeomorphism is `F` off the half collar `c (B × [0, 1/2])` and `ℓ ∘ (id × g) ∘ c⁻¹` on the
-collar, where the stretch `g = collarStretch a`, `g s = s + a φ (2 s)` with `φ` the smooth
-transition, is the identity near `0`, the translation by `a` on `[1/2, ∞)`, and has derivative
-`≥ 1`; so it is a diffeomorphism of the line (`collarStretchIso`, smooth inverse by
-`Homeomorph.contDiff_symm_deriv`) preserving `[0, ∞)` (`halfStretch`). The two formulas agree on
-`c (B × (1/2, 1))`, the map is a local diffeomorphism everywhere and bijective, hence a
-diffeomorphism. It is `F` outside `c (B × [0, 1/2])` and sends `c (b, 0)` to `ℓ (b, 0)`.
-
-`isLocalDiffeomorphAt_of_comp` cancels a local diffeomorphism on the left: if `g` and `g ∘ f` are
-local diffeomorphisms at `f x` and `x` and `f` is continuous at `x`, so is `f`.
--/
-
 set_option autoImplicit false
 
 noncomputable section

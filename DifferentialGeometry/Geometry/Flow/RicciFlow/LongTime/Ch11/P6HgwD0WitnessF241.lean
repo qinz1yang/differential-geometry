@@ -4,22 +4,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HgapWireRes3
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HgwResJ11V11
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HgwResD0V11
 
-/-!
-# F-24-1 GAP-WITNESS + δ₀ 收缩可行性 + F-24-5 同见证推论（O-CH11-F241，后缀 `_F241`）
-
-* **GAP-WITNESS（F-24-1）**：kernel 元组 `δ₀ = ζ = 1/(n+1)`、`Cb = 1/(n+1)²`、`Rn = n+1`、`m₀ = n+2`
-  满足 hres 槽前全部数值前提（`cexTuple_premises_F241`），但 `2·δ₀(C,0)² = 2 > 1 = Cb(C,0)`。
-  故含无条件 `hδ₀Cb` 合取的开放核
-  `HgwResE2 / J8F / J8E / J8D_P6HGW`、`HgwResE3 / J8G_V11` 在该元组处为假；HGW5 顶层的 `_hresJ` / `_hresJ8` 槽类型
-  （逐字复制）在任一满足环境前提的实例中取 `T₀ := Θ` 即推出 `False`（`hgw5_hresJ_refuted_F241` 等）。
-* **修正线（W10 G8 v11j / v11）不受此反例影响**：`HgwResE4_V11` / `HgwResJ8H_V11` 对 kernel 元组定义上无关
-  （`Iff.rfl`），且反例元组经 `kernelDelta_shrink_all_V11` 得 `δ₀′` 满足 `2δ₀′² ≤ Cb`、`δ₀′ ≤ δ₀`。
-* **F-24-5 同见证**：`hgapJ{,8}Q_loc_V11` 的同一 ∃ 元组 `(p, Qs, recordsK)` 上 J6
-  （`(n+1)·max((n+1)/c, Qs) ≤ scale`）与 `hQsρ` 同时成立，合得 `(n+1)·ρ(Tno)⁻² ≤ scale`
-  （同 records、同 cutoff `max(T₀, c(σ−L/R))`）。
-生成器 `build-logs/scratch/F241/gen/gen.py`（逐字复制 Hgw5 槽类型与 hgapJQ 前缀并断言）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -31,34 +15,29 @@ open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open Perelman.CanonicalNeighborhood.FiniteHorn
-open GC.GeneralFlow (ClosedBirthConstants)
-open GC.LongTime.Ch11 (p6CoarseC_C11GT6 p6FineEta_C11GT6 p6FineEta_pos_C11GT6 epsW_CXOU2)
-open GC.LongTime.Ch11 (BlockTower_C11W capWindowRadius_C11E FineOf_C11G2 BudgetCertificate_C11GT2
+open DifferentialGeometry.RicciFlow.Surgery (ClosedBirthConstants)
+open DifferentialGeometry.RicciFlow.LongTime (p6CoarseC_C11GT6 p6FineEta_C11GT6 p6FineEta_pos_C11GT6 epsW_CXOU2)
+open DifferentialGeometry.RicciFlow.LongTime (BlockTower_C11W capWindowRadius_C11E FineOf_C11G2 BudgetCertificate_C11GT2
   SameConstructionRetentionSupplyPlus_C11GT6 chainDiagonal_C11A C1P6_C11GT6 C2P6_C11GT6
   p6X1std_C11GT6 p6X2std_C11GT6 p6Ctime_C11G7B p6BadC_C11G2 htransMBad_C11G7B)
 
 namespace ObservedHistory
 
-/-- 反例 `Cb`：`1/(n+1)²`。 -/
 def cexCb_F241 : ℝ≥0 → ℕ → ℝ := fun _ n => 1 / ((n : ℝ) + 1) ^ (2 : ℕ)
 
-/-- 反例 `δ₀ = ζ`：`1/(n+1)`。 -/
 def cexDelta_F241 : ℝ≥0 → ℕ → ℝ := fun _ n => 1 / ((n : ℝ) + 1)
 
-/-- 反例 `Rn`：`n+1`。 -/
 def cexRn_F241 : ℝ≥0 → ℕ → ℝ := fun _ n => (n : ℝ) + 1
 
-/-- 反例 `m₀`：`n+2`。 -/
 def cexM0_F241 : ℝ≥0 → ℕ → ℕ := fun _ n => n + 2
 
-/-- 反例元组满足 hres 槽前全部数值前提（`Cb, ζ, δ₀, Rn, m₀` 五行）。 -/
 theorem cexTuple_premises_F241 :
     (∀ (C : ℝ≥0) (n : ℕ), 0 < cexCb_F241 C n ∧ cexCb_F241 C n ≤ 1 / ((n : ℝ) + 1) ^ (2 : ℕ)) ∧
     (∀ (C : ℝ≥0) (n : ℕ), 0 < cexDelta_F241 C n ∧ cexDelta_F241 C n ≤ 1 / ((n : ℝ) + 1)) ∧
@@ -67,7 +46,6 @@ theorem cexTuple_premises_F241 :
   refine ⟨fun C n => ⟨by unfold cexCb_F241; positivity, le_rfl⟩,
     fun C n => ⟨by unfold cexDelta_F241; positivity, le_rfl⟩, fun C n => le_rfl, fun C n => le_rfl⟩
 
-/-- **GAP-WITNESS 核心**：反例元组下 `hδ₀Cb` 为假（`n = 0`：`2 ≤ 1`）。 -/
 theorem not_hδ₀Cb_cex_F241 :
     ¬ ∀ (C : ℝ≥0) (n : ℕ), 2 * cexDelta_F241 C n ^ 2 ≤ cexCb_F241 C n := by
   intro h
@@ -75,57 +53,49 @@ theorem not_hδ₀Cb_cex_F241 :
   simp only [cexDelta_F241, cexCb_F241, Nat.cast_zero, zero_add] at h0
   norm_num at h0
 
-/-- GAP-WITNESS：`HgwResE2_P6HGW` 在反例元组处为假（第二合取 = 无条件 `hδ₀Cb`）。 -/
 theorem hgwResE2_cex_false_F241 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (q : CutoffParameters)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters)
     (ε C1 C2 : ℝ) (Ctime Ctime₀ : ℝ≥0) (T₀ Qt : ℕ → ℝ) (a₀ : ℝ) :
     ¬ HgwResE2_P6HGW F q ε C1 C2 Ctime Ctime₀ T₀ Qt cexCb_F241 cexRn_F241
       cexDelta_F241 cexDelta_F241 cexM0_F241 a₀ :=
   fun h => not_hδ₀Cb_cex_F241 h.2.1
 
-/-- GAP-WITNESS：`HgwResJ8F_P6HGW` 在反例元组处为假（第二合取 = 无条件 `hδ₀Cb`）。 -/
 theorem hgwResJ8F_cex_false_F241 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (q : CutoffParameters)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters)
     (ε C1 C2 : ℝ) (Ctime Ctime₀ : ℝ≥0) (T₀ Qt : ℕ → ℝ) (a₀ : ℝ) :
     ¬ HgwResJ8F_P6HGW F q ε C1 C2 Ctime Ctime₀ T₀ Qt cexCb_F241 cexRn_F241
       cexDelta_F241 cexDelta_F241 cexM0_F241 a₀ :=
   fun h => not_hδ₀Cb_cex_F241 h.2.1
 
-/-- GAP-WITNESS：`HgwResJ8E_P6HGW` 在反例元组处为假（第二合取 = 无条件 `hδ₀Cb`）。 -/
 theorem hgwResJ8E_cex_false_F241 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (q : CutoffParameters)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters)
     (ε C1 C2 : ℝ) (Ctime Ctime₀ : ℝ≥0) (T₀ Qt : ℕ → ℝ) (a₀ : ℝ) :
     ¬ HgwResJ8E_P6HGW F q ε C1 C2 Ctime Ctime₀ T₀ Qt cexCb_F241 cexRn_F241
       cexDelta_F241 cexDelta_F241 cexM0_F241 a₀ :=
   fun h => not_hδ₀Cb_cex_F241 h.2.1
 
-/-- GAP-WITNESS：`HgwResJ8D_P6HGW` 在反例元组处为假（第二合取 = 无条件 `hδ₀Cb`）。 -/
 theorem hgwResJ8D_cex_false_F241 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (q : CutoffParameters)
-    (records : GC.LongTime.Ch11.CutoffRecords_C11S F q)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters)
+    (records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords_C11S F q)
     (ε C1 C2 : ℝ) (Ctime Ctime₀ : ℝ≥0) (T₀ Qt : ℕ → ℝ) (a₀ : ℝ) :
     ¬ HgwResJ8D_P6HGW F q records ε C1 C2 Ctime Ctime₀ T₀ Qt cexCb_F241 cexRn_F241
       cexDelta_F241 cexDelta_F241 cexM0_F241 a₀ :=
   fun h => not_hδ₀Cb_cex_F241 h.2.1
 
-/-- GAP-WITNESS：`HgwResE3_V11` 在反例元组处为假（第二合取 = 无条件 `hδ₀Cb`）。 -/
 theorem hgwResE3_cex_false_F241 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (q : CutoffParameters)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters)
     (ε C1 C2 : ℝ) (Ctime Ctime₀ : ℝ≥0) (T₀ Qt : ℕ → ℝ) (a₀ : ℝ) :
     ¬ HgwResE3_V11 F q ε C1 C2 Ctime Ctime₀ T₀ Qt cexCb_F241 cexRn_F241
       cexDelta_F241 cexDelta_F241 cexM0_F241 a₀ :=
   fun h => not_hδ₀Cb_cex_F241 h.2.1
 
-/-- GAP-WITNESS：`HgwResJ8G_V11` 在反例元组处为假（第二合取 = 无条件 `hδ₀Cb`）。 -/
 theorem hgwResJ8G_cex_false_F241 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (q : CutoffParameters)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters)
     (ε C1 C2 : ℝ) (Ctime Ctime₀ : ℝ≥0) (T₀ Qt : ℕ → ℝ) (a₀ : ℝ) :
     ¬ HgwResJ8G_V11 F q ε C1 C2 Ctime Ctime₀ T₀ Qt cexCb_F241 cexRn_F241
       cexDelta_F241 cexDelta_F241 cexM0_F241 a₀ :=
   fun h => not_hδ₀Cb_cex_F241 h.2.1
 
-/-- **GAP-WITNESS（F-24-1，binder 级）**：HGW5 顶层 `_hresJ` 槽类型（逐字）+ 任一环境实例 ⇒ `False`
-（反例元组、`T₀ := Θ`）。故 `a12EnhancedFull_of_slots_v10_loc_s14_hgw5_P6HGW` 在可实例化环境下空真。 -/
 theorem hgw5_hresJ_refuted_F241 (P : OrientedThreeStage.{u}) (g : P.Metric)
     (_hresJ :
         ∀ (Cb Rn ζ δ₀ : ℝ≥0 → ℕ → ℝ) (m₀ : ℝ≥0 → ℕ → ℕ),
@@ -140,7 +110,7 @@ theorem hgw5_hresJ_refuted_F241 (P : OrientedThreeStage.{u}) (g : P.Metric)
         (∀ j, BudgetCertificate_C11GT2 pB.recenterConstant Γf.Ctime j
           (T.block j) (T.lookahead j) (T.request j)) →
         SameConstructionRetentionSupplyPlus_C11GT6 T →
-        ∀ (F : GC.Interface.RawSurgery P g) (q : CutoffParameters), F.tower = T.toChain.tower →
+        ∀ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters), F.tower = T.toChain.tower →
         (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A T.toChain).delta t ∧
           q.neckRadius t = (chainDiagonal_C11A T.toChain).neckRadius t) →
         pB.modelAccuracy ≤ εSel_W9S.{u} Γ Γf → capWindowRadius_C11E + 1 ≤ pB.modelRadius →
@@ -161,7 +131,7 @@ theorem hgw5_hresJ_refuted_F241 (P : OrientedThreeStage.{u}) (g : P.Metric)
     (hcert : ∀ j, BudgetCertificate_C11GT2 pB.recenterConstant Γf.Ctime j
       (T.block j) (T.lookahead j) (T.request j))
     (hS : SameConstructionRetentionSupplyPlus_C11GT6 T)
-    (F : GC.Interface.RawSurgery P g) (q : CutoffParameters) (hF : F.tower = T.toChain.tower)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters) (hF : F.tower = T.toChain.tower)
     (hq : ∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A T.toChain).delta t ∧
       q.neckRadius t = (chainDiagonal_C11A T.toChain).neckRadius t)
     (hacc : pB.modelAccuracy ≤ εSel_W9S.{u} Γ Γf) (hrad : capWindowRadius_C11E + 1 ≤ pB.modelRadius)
@@ -175,8 +145,6 @@ theorem hgw5_hresJ_refuted_F241 (P : OrientedThreeStage.{u}) (g : P.Metric)
   exact hgwResE2_cex_false_F241 F q _ _ _ _ _ Θ _ a₀
     (hΘ rfl rfl rfl rfl rfl (fun n => le_refl (Θ n)))
 
-/-- **GAP-WITNESS（F-24-1，binder 级）**：HGW5 顶层 `_hresJ8` 槽类型（逐字）+ 任一环境实例 ⇒ `False`
-（反例元组、`T₀ := Θ`）。故 `a12EnhancedFull_of_slots_v10_loc_s14_hgw5_P6HGW` 在可实例化环境下空真。 -/
 theorem hgw5_hresJ8_refuted_F241 (P : OrientedThreeStage.{u}) (g : P.Metric)
     (_hresJ8 :
         ∀ (Cb Rn ζ δ₀ : ℝ≥0 → ℕ → ℝ) (m₀ : ℝ≥0 → ℕ → ℕ),
@@ -191,7 +159,7 @@ theorem hgw5_hresJ8_refuted_F241 (P : OrientedThreeStage.{u}) (g : P.Metric)
         (∀ j, BudgetCertificate_C11GT2 pB.recenterConstant Γf.Ctime j
           (T.block j) (T.lookahead j) (T.request j)) →
         SameConstructionRetentionSupplyPlus_C11GT6 T →
-        ∀ (F : GC.Interface.RawSurgery P g) (q : CutoffParameters), F.tower = T.toChain.tower →
+        ∀ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters), F.tower = T.toChain.tower →
         (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A T.toChain).delta t ∧
           q.neckRadius t = (chainDiagonal_C11A T.toChain).neckRadius t) →
         pB.modelAccuracy ≤ εSel_W9S.{u} Γ Γf → capWindowRadius_C11E + 1 ≤ pB.modelRadius →
@@ -212,7 +180,7 @@ theorem hgw5_hresJ8_refuted_F241 (P : OrientedThreeStage.{u}) (g : P.Metric)
     (hcert : ∀ j, BudgetCertificate_C11GT2 pB.recenterConstant Γf.Ctime j
       (T.block j) (T.lookahead j) (T.request j))
     (hS : SameConstructionRetentionSupplyPlus_C11GT6 T)
-    (F : GC.Interface.RawSurgery P g) (q : CutoffParameters) (hF : F.tower = T.toChain.tower)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters) (hF : F.tower = T.toChain.tower)
     (hq : ∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A T.toChain).delta t ∧
       q.neckRadius t = (chainDiagonal_C11A T.toChain).neckRadius t)
     (hacc : pB.modelAccuracy ≤ εSel_W9S.{u} Γ Γf) (hrad : capWindowRadius_C11E + 1 ≤ pB.modelRadius)
@@ -226,30 +194,25 @@ theorem hgw5_hresJ8_refuted_F241 (P : OrientedThreeStage.{u}) (g : P.Metric)
   exact hgwResJ8F_cex_false_F241 F q _ _ _ _ _ Θ _ a₀
     (hΘ rfl rfl rfl rfl rfl (fun n => le_refl (Θ n)))
 
-/-- 修正核 `HgwResE4_V11` 与 kernel 元组无关（`Iff.rfl`）：反例元组不能作用于它。 -/
 theorem hgwResE4_tuple_indep_F241 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime Ctime₀ : ℝ≥0}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime Ctime₀ : ℝ≥0}
     {T₀ Qt : ℕ → ℝ} (Cb Rn ζ δ₀ Cb' Rn' ζ' δ₀' : ℝ≥0 → ℕ → ℝ) (m₀ m₀' : ℝ≥0 → ℕ → ℕ) (a₀ a₀' : ℝ) :
     HgwResE4_V11 F q ε C1 C2 Ctime Ctime₀ T₀ Qt Cb Rn ζ δ₀ m₀ a₀ ↔
       HgwResE4_V11 F q ε C1 C2 Ctime Ctime₀ T₀ Qt Cb' Rn' ζ' δ₀' m₀' a₀' := Iff.rfl
 
-/-- 修正核 `HgwResJ8H_V11` 与 kernel 元组无关（`Iff.rfl`）。 -/
 theorem hgwResJ8H_tuple_indep_F241 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime Ctime₀ : ℝ≥0}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime Ctime₀ : ℝ≥0}
     {T₀ Qt : ℕ → ℝ} (Cb Rn ζ δ₀ Cb' Rn' ζ' δ₀' : ℝ≥0 → ℕ → ℝ) (m₀ m₀' : ℝ≥0 → ℕ → ℕ) (a₀ a₀' : ℝ) :
     HgwResJ8H_V11 F q ε C1 C2 Ctime Ctime₀ T₀ Qt Cb Rn ζ δ₀ m₀ a₀ ↔
       HgwResJ8H_V11 F q ε C1 C2 Ctime Ctime₀ T₀ Qt Cb' Rn' ζ' δ₀' m₀' a₀' := Iff.rfl
 
-/-- 反例元组下 v11j 引擎的 δ₀ 收缩可行：`δ₀′ ≤ δ₀`、`2δ₀′² ≤ Cb`、`0 < δ₀′ ≤ 1/(n+1)`。 -/
 theorem cexTuple_shrink_F241 :
     ∃ d : ℝ≥0 → ℕ → ℝ, (∀ (C : ℝ≥0) (n : ℕ), 0 < d C n ∧ d C n ≤ 1 / ((n : ℝ) + 1)) ∧
       (∀ C n, d C n ≤ cexDelta_F241 C n) ∧ (∀ (C : ℝ≥0) (n : ℕ), 2 * d C n ^ 2 ≤ cexCb_F241 C n) :=
   kernelDelta_shrink_all_V11 cexTuple_premises_F241.1 cexTuple_premises_F241.2.1
 
-/-- **F-24-5 同见证（`hgapJQ_loc_V11`）**：同一 ∃ 元组 `(p, Qs, recordsK)` 上 J6 与 `hQsρ` 同时成立，合得
-`(n+1)·ρ(Tno)⁻² ≤ scale`（同 records、同 cutoff `max(T₀, c(σ−L/R))`）。 -/
 theorem hgapJQ_sameWitness_Qsρ_F241 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime Ctime₀ : ℝ≥0}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime Ctime₀ : ℝ≥0}
     {T₀ Qt : ℕ → ℝ} {Cb Rn ζ δ₀ : ℝ≥0 → ℕ → ℝ} {m₀ : ℝ≥0 → ℕ → ℕ}
     (h : hgapJQ_loc_V11 F q ε C1 C2 Ctime Ctime₀ T₀ Qt Cb Rn ζ δ₀ m₀) :
   ∀ A : ℝ, 1 < A → ∀ (ind : ℕ → ℕ),
@@ -258,7 +221,7 @@ theorem hgapJQ_sameWitness_Qsρ_F241 {P : OrientedThreeStage.{u}} {g : P.Metric}
       (pTo : ∀ k, ((Ho k).toHistory.stageAt (Tno k)).Carrier) (r : ℕ → ℝ)
       (hr : ∀ k, 0 < r k), (∀ k : ℕ, (k : ℝ) + 1 ≤ (Tno k : ℝ)) →
       (∀ k, 2 * r k ^ 2 < (Tno k : ℝ)) →
-      (∀ k, GC.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
+      (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
       (∀ k, ENNReal.ofReal (A⁻¹ * r k ^ 3) ≤ ballVolume ((Ho k).toHistory.stageMetric
         ((Ho k).toHistory.activeStage (Tno k)) (Tno k)) (pTo k) (r k)) →
     let c : ℕ → ℝ := fun k => r k ^ 2
@@ -270,7 +233,7 @@ theorem hgapJQ_sameWitness_Qsρ_F241 {P : OrientedThreeStage.{u}} {g : P.Metric}
       (Ho k).castRescale_P6X (hc k) (Tno k) (pTo k)
     ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
       (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-      (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+      (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
       (∀ k, T₀ k ≤ c k * (aSeed k : ℝ)) →
     ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
         ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
@@ -329,10 +292,8 @@ theorem hgapJQ_sameWitness_Qsρ_F241 {P : OrientedThreeStage.{u}} {g : P.Metric}
     le_trans (mul_le_mul_of_nonneg_left ((hQs n).trans (le_max_right _ _))
       (Nat.cast_add_one_pos n).le) (hJ6 n i hi b)⟩
 
-/-- **F-24-5 同见证（`hgapJ8Q_loc_V11`）**：同一 ∃ 元组 `(p, Qs, recordsK)` 上 J6 与 `hQsρ` 同时成立，合得
-`(n+1)·ρ(Tno)⁻² ≤ scale`（同 records、同 cutoff `max(T₀, c(σ−L/R))`）。 -/
 theorem hgapJ8Q_sameWitness_Qsρ_F241 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {q : CutoffParameters} {η₁ C1₁ C2₁ : ℝ} {Ctime₁ : ℝ≥0}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {η₁ C1₁ C2₁ : ℝ} {Ctime₁ : ℝ≥0}
     {ε C1 C2 : ℝ} {Ctime Ctime₀ : ℝ≥0}
     {T₀ Qt : ℕ → ℝ} {Cb Rn ζ δ₀ : ℝ≥0 → ℕ → ℝ} {m₀ : ℝ≥0 → ℕ → ℕ}
     (h : hgapJ8Q_loc_V11 F q η₁ C1₁ C2₁ Ctime₁ ε C1 C2 Ctime Ctime₀ T₀ Qt Cb Rn ζ δ₀ m₀) :
@@ -342,7 +303,7 @@ theorem hgapJ8Q_sameWitness_Qsρ_F241 {P : OrientedThreeStage.{u}} {g : P.Metric
       (pTo : ∀ k, ((Ho k).toHistory.stageAt (Tno k)).Carrier) (r : ℕ → ℝ)
       (hr : ∀ k, 0 < r k), (∀ k : ℕ, (k : ℝ) + 1 ≤ (Tno k : ℝ)) →
       (∀ k, 2 * r k ^ 2 < (Tno k : ℝ)) →
-      (∀ k, GC.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
+      (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
       (∀ k, ENNReal.ofReal (A⁻¹ * r k ^ 3) ≤ ballVolume ((Ho k).toHistory.stageMetric
         ((Ho k).toHistory.activeStage (Tno k)) (Tno k)) (pTo k) (r k)) →
     let c : ℕ → ℝ := fun k => r k ^ 2
@@ -354,7 +315,7 @@ theorem hgapJ8Q_sameWitness_Qsρ_F241 {P : OrientedThreeStage.{u}} {g : P.Metric
       (Ho k).castRescale_P6X (hc k) (Tno k) (pTo k)
     ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
       (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-      (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+      (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
       (∀ k, T₀ k ≤ c k * (aSeed k : ℝ)) →
     ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
         ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
@@ -415,15 +376,6 @@ theorem hgapJ8Q_sameWitness_Qsρ_F241 {P : OrientedThreeStage.{u}} {g : P.Metric
     le_trans (mul_le_mul_of_nonneg_left ((hQs n).trans (le_max_right _ _))
       (Nat.cast_add_one_pos n).le) (hJ6 n i hi b)⟩
 
-/-- consumer：GAP-WITNESS 投影（E2 在反例元组任一实例为假）与修正线收缩同时可用。 -/
-example {P : OrientedThreeStage.{u}} {g : P.Metric} (F : GC.Interface.RawSurgery P g)
-    (q : CutoffParameters) :
-    (¬ HgwResE2_P6HGW F q 0 0 0 0 0 (fun _ => 0) (fun _ => 0) cexCb_F241 cexRn_F241
-        cexDelta_F241 cexDelta_F241 cexM0_F241 1) ∧
-      ∃ d : ℝ≥0 → ℕ → ℝ, ∀ (C : ℝ≥0) (n : ℕ), 2 * d C n ^ 2 ≤ cexCb_F241 C n :=
-  ⟨hgwResE2_cex_false_F241 F q 0 0 0 0 0 _ _ 1,
-    let ⟨d, _, _, hd⟩ := cexTuple_shrink_F241; ⟨d, hd⟩⟩
-
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -3,8 +3,6 @@ import DifferentialGeometry.Geometry.Measure.Area.CylinderArea
 import DifferentialGeometry.Topology.LoopSpace.AnnulusSectors
 import DifferentialGeometry.Topology.LoopSpace.AttachAnnulus
 
-
-
 noncomputable section
 
 open Manifold Set DifferentialGeometry
@@ -16,9 +14,6 @@ namespace DifferentialGeometry.Geometry
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
   [T3Space M]
-
-
-
 
 theorem attachDiskAnnulus_sector_area (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (u : ℂ → M) (H : ℝ × loopCircle → M) {K : ℝ≥0}

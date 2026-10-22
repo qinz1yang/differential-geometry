@@ -192,7 +192,6 @@ theorem reflect_apply (c : OrientedBallChart M) (x : E3) :
 
 end OrientedBallChart
 
-
 section Identity
 
 variable (X Y : ConnectedClosedOrientedManifold.{u} 3)
@@ -254,7 +253,6 @@ def reflectHomeomorph :
     (fun z => reflectHomeomorph_boundary_right Y z)
 
 end Identity
-
 
 section Smoothness
 
@@ -368,8 +366,6 @@ theorem reflectHomeomorph_collarMap (p : ConnectedSumQuotient.CollarDomain) :
     simp
 
 end CollarFormula
-
-
 
 section Smooth
 
@@ -552,7 +548,6 @@ theorem isLocalDiffeomorph_reflectHomeomorph :
     exact reflect_localDiffeomorphAt_cancel ((𝓡 2).prod 𝓘(ℝ, ℝ)) hg hFcomp
 
 end Smooth
-
 
 section Diffeomorphism
 

@@ -2,21 +2,6 @@ import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CollisionNodalF4ACha
 import DifferentialGeometry.Geometry.HarmonicMap.TangentGraphGerms
 import DifferentialGeometry.Geometry.HarmonicMap.MinimalGraphDifference
 
-/-!
-# F4-a（`_F4A`）模块 3：模型空间里的解析 height difference（G1 的欧氏核心）
-
-`(g', X)`：`X : ℂ → E` 在开集 `s` 上解析、conformal、harmonic（对全局光滑度量 `g'`），`E` 作为 `chartAt = refl`
-的流形。两个碰撞点 `a ≠ b`、`X a = X b`、同一切平面（非横截）。套树里的黑盒
-`chartLeadingPlaneProjection_exists_tangent_collision_germs` +
-`chartLeadingPlaneProjection_two_graphs_height_difference`
-（`M := E`，`extChartAt = id`），得 `e₁ e₂ : ℂ ≃ₚ ℂ`、`O`、height difference
-`w y = Q N (X (e₁.symm y) - X a) - Q N (X (e₂.symm y) - X a)` 和它的光滑系数椭圆方程；
-再用 Mathlib 的多元解析反函数 `OpenPartialHomeomorph.analyticAt_symm` 得 `w` 解析。
-
-* `analyticAt_symm_of_analytic_F4A`：`e` 在 source 上解析、逆 `C^∞` ⇒ 逆解析。
-* **`height_difference_model_F4A`**：G1 欧氏核心。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -30,8 +15,6 @@ open DifferentialGeometry.Tensor.Coordinates
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
-
-/-- 局部同胚 `e : ℂ → ℂ` 在 source 上解析、逆 `C^∞` ⇒ 逆在 target 上解析（多元解析反函数定理）。 -/
 theorem analyticAt_symm_of_analytic_F4A {e : OpenPartialHomeomorph ℂ ℂ}
     (hei : ContDiffOn ℝ ∞ e.symm e.target) (hana : ∀ z ∈ e.source, AnalyticAt ℝ e z) {y : ℂ}
     (hy : y ∈ e.target) : AnalyticAt ℝ e.symm y := by

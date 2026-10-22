@@ -1,17 +1,5 @@
 import DifferentialGeometry.Topology.Morse.Strip.Foundations.ModelField
 
-/-!
-# Algebra of the planar saddle
-
-Lane RG03c. On `MorseModel 2` put `saddleQ y = (y₁² - y₀²) / 2` (the index-one normal form
-minus its value) and `saddleK y = y₀ y₁`. The descending model field `modelField 1 r` of the
-gradient-like strips is `θ (y₀, -y₁)` with `θ = |y|⁻²` off the small ball, so along its integral
-curves `saddleK` is constant and `saddleQ` decreases at unit speed. `(y₀² + y₁²)² =
-4 (saddleQ² + saddleK²)`, and a point is determined by `saddleQ`, `saddleK` and the sign of one
-nonzero coordinate (`eq_of_saddle_zero`, `eq_of_saddle_one`). `footPt ε σ t = (σ √(2ε + t²), t)`
-parametrises the branch `σ y₀ > 0` of the level `saddleQ = -ε`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -20,7 +8,7 @@ open Set
 open DifferentialGeometry.Topology DifferentialGeometry.Topology.Morse
 open DifferentialGeometry.Topology.Morse.CellAttachment (morseNorm morseNormalForm negIdx posIdx)
 
-namespace GC.Seifert.SaddleSlabProof
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.SaddleSlabProof
 
 def saddleQ (y : MorseModel 2) : ℝ := (y 1 ^ 2 - y 0 ^ 2) / 2
 
@@ -186,4 +174,4 @@ theorem footPt_zero (ε σ t : ℝ) : footPt ε σ t 0 = σ * Real.sqrt (2 * ε 
 
 theorem footPt_one (ε σ t : ℝ) : footPt ε σ t 1 = t := rfl
 
-end GC.Seifert.SaddleSlabProof
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.SaddleSlabProof

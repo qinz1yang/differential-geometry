@@ -13,9 +13,7 @@ open Function
 
 namespace DifferentialGeometry.Algebra.Group
 
-
 abbrev TwoElementGroup := Multiplicative (ZMod 2)
-
 
 noncomputable def dihedralReflectionHom (i : ZMod 0) :
     TwoElementGroup →* DihedralGroup 0 :=
@@ -24,7 +22,6 @@ noncomputable def dihedralReflectionHom (i : ZMod 0) :
       change Additive.ofMul ((DihedralGroup.sr i) ^ (2 : ℕ)) = 0
       rw [pow_two, DihedralGroup.sr_mul_self]
       rfl⟩
-
 
 @[simp]
 theorem dihedralReflectionHom_generator (i : ZMod 0) :
@@ -40,14 +37,12 @@ noncomputable def twoElementCoprodToDihedral :
     Monoid.Coprod TwoElementGroup TwoElementGroup →* DihedralGroup 0 :=
   Monoid.Coprod.lift (dihedralReflectionHom 0) (dihedralReflectionHom 1)
 
-
 @[simp]
 theorem twoElementCoprodToDihedral_left_generator :
     twoElementCoprodToDihedral
         (Monoid.Coprod.inl (Multiplicative.ofAdd (1 : ZMod 2))) =
       (DihedralGroup.sr (0 : ZMod 0) : DihedralGroup 0) := by
   simp [twoElementCoprodToDihedral]
-
 
 @[simp]
 theorem twoElementCoprodToDihedral_right_generator :
@@ -56,11 +51,9 @@ theorem twoElementCoprodToDihedral_right_generator :
       (DihedralGroup.sr (1 : ZMod 0) : DihedralGroup 0) := by
   simp [twoElementCoprodToDihedral]
 
-
 def alternatingWord : ℤ → Monoid.Coprod TwoElementGroup TwoElementGroup := fun n =>
   (Monoid.Coprod.inl (Multiplicative.ofAdd (1 : ZMod 2)) *
     Monoid.Coprod.inr (Multiplicative.ofAdd (1 : ZMod 2))) ^ n
-
 
 theorem twoElementCoprodToDihedral_alternatingWord (n : ℤ) :
     twoElementCoprodToDihedral (alternatingWord n) =
@@ -74,14 +67,12 @@ theorem twoElementCoprodToDihedral_alternatingWord (n : ℤ) :
       simp
     _ = DihedralGroup.r (n : ZMod 0) := DihedralGroup.r_one_zpow n
 
-
 theorem alternatingWord_injective : Function.Injective alternatingWord := by
   intro m n h
   have hmap := congrArg twoElementCoprodToDihedral h
   rw [twoElementCoprodToDihedral_alternatingWord,
     twoElementCoprodToDihedral_alternatingWord] at hmap
   injection hmap with hmn
-
 
 instance twoElementCoprodInfinite :
     Infinite (Monoid.Coprod TwoElementGroup TwoElementGroup) :=

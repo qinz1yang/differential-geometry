@@ -6,38 +6,17 @@ import DifferentialGeometry.Topology.Manifold.ImmersionCriterion
 import DifferentialGeometry.Topology.Manifold.AddCircle.DiffeomorphLift
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarBundleMobiusTwist
 
-/-!
-# Chapter-14 assembly, bridge B2-param: circle-fibred surfaces over a circle are tori
-
-`exists_torus_param_of_circle_fibred_surface` (frozen B2-param, V3: the redundant
-`[ConnectedSpace S]` of V1/V2 is dropped, see its docstring) gives an actual torus parametrization
-`e : T² ≃ S` with `p ∘ e = fst` for an oriented compact surface fibred over the circle with
-connected fibres (design `docs/geometrization/chapter14/design-fc39-fc42-assembly-20261004.md`, §3
-"B2-param", §7 R7). It reuses ASM-L3's cut along one fibre
-(`DG/Topology/Ehresmann/CircleFibreTransport.lean`, `exists_circleCut`).
-
-* Orientation (`false_of_neg_monodromy_lift`): if the monodromy lift were decreasing, the deck map
-  `T = φ × (s ↦ s - 1)` of the cut would preserve the pulled-back orientation, hence the product
-  orientation (connectedness, `preservesOrientation_or_opposite`), while reversing it because `φ`
-  has derivative `-F' < 0` at a fixed point (`exists_fixed_mfderiv_neg`).
-* Isotopy (`lineInterp`, `circleInterp`): `(1 - χ θ) x + χ θ G x` with `G` the increasing lift of
-  `φ⁻¹` and `χ = stepThirds` flat outside `[1/3, 2/3]`; the derivative stays positive.
-* Torus map (`exists_torus_param_of_positive_cut`): `e₀ (y, z) = Ψ (hθ z, θ)` with
-  `θ = angleLift 0 y`; smooth across the cut by the periodicity on `[-1/3, 1/3]`; a bijective local
-  diffeomorphism, hence a diffeomorphism.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Filter Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 section Pullback
 
@@ -47,7 +26,6 @@ variable {E H M F K N : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Finit
   {J : ModelWithCorners ℝ F K} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [TopologicalSpace N] [ChartedSpace K N] [IsManifold J ∞ N]
 
-/-- A deck-type diffeomorphism (`f ∘ T = f`) preserves the orientation pulled back along `f`. -/
 theorem preservesOrientation_pullback_of_comp_eq {n : ℕ} (hn : Module.finrank ℝ E = n)
     (f : M → N) (hf : ContMDiff I J ∞ f) (hbij : ∀ x, Bijective (mfderiv I J f x))
     (O : ManifoldOrientation J N n) (T : M ≃ₘ⟮I, I⟯ M) (hT : ∀ x, f (T x) = f x) :
@@ -88,9 +66,6 @@ end Pullback
 
 section Fibre
 
-/-- **The fibre over `1` as an actual circle.** For a submersion of a compact surface onto the
-circle with connected fibre over `1`, that fibre is the range of a smooth embedding of the circle
-`AddCircle 1`. -/
 theorem exists_addCircle_fibre_embedding {S : Type u} [TopologicalSpace S]
     [ChartedSpace (EuclideanSpace ℝ (Fin 2)) S] [IsManifold (𝓡 2) ∞ S] [CompactSpace S]
     [T2Space S] (p : S → Circle) (hp : ContMDiff (𝓡 2) (𝓡 1) ∞ p)
@@ -144,20 +119,17 @@ end Fibre
 
 section CircleOrientation
 
-/-- An orientation of the circle `AddCircle 1` (pulled back from `circleOrientation`). -/
 def addCircleOrientation : ManifoldOrientation 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)) 1 :=
   DifferentialGeometry.Topology.Manifold.manifoldOrientationPullback 𝓘(ℝ, ℝ) (𝓡 1)
     (Module.finrank_self ℝ) AddCircle.diffeomorphCircle AddCircle.diffeomorphCircle.contMDiff
     (fun t => (AddCircle.diffeomorphCircle.mfderivToContinuousLinearEquiv (by simp) t).bijective)
-    GC.Seifert.circleOrientation
+    DifferentialGeometry.Topology.ThreeManifold.Seifert.circleOrientation
 
-/-- An orientation of the line (pulled back from the circle along the covering). -/
 def lineOrientation : ManifoldOrientation 𝓘(ℝ, ℝ) ℝ 1 :=
   DifferentialGeometry.Topology.Manifold.manifoldOrientationPullback 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ)
     (Module.finrank_self ℝ) (fun t : ℝ => (t : AddCircle (1 : ℝ))) AddCircle.contMDiff_coe
     AddCircle.bijective_mfderiv_coe addCircleOrientation
 
-/-- The unit translation of the line. -/
 def lineShift : ℝ ≃ₘ⟮𝓘(ℝ, ℝ), 𝓘(ℝ, ℝ)⟯ ℝ where
   toEquiv := Equiv.subRight 1
   contMDiff_toFun := (contDiff_id.sub contDiff_const).contMDiff
@@ -175,7 +147,6 @@ end CircleOrientation
 
 section Monodromy
 
-/-- The derivative of the covering `ℝ → AddCircle 1` depends only on the image point. -/
 theorem mfderiv_coe_eq_of_coe_eq {x y : ℝ} (h : (x : AddCircle (1 : ℝ)) = y) :
     mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (fun t : ℝ => (t : AddCircle (1 : ℝ))) x =
       mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (fun t : ℝ => (t : AddCircle (1 : ℝ))) y := by
@@ -205,8 +176,6 @@ theorem mfderiv_coe_eq_of_coe_eq {x y : ℝ} (h : (x : AddCircle (1 : ℝ)) = y)
   rw [show x + (y - x) = y by ring] at hcomp'
   exact hcomp'
 
-/-- A circle diffeomorphism with a decreasing lift (`φ t = -(F t)`, `F` increasing of degree
-one) has a fixed point, at which its derivative is multiplication by `-F' < 0`. -/
 theorem exists_fixed_mfderiv_neg (φ : AddCircle (1 : ℝ) ≃ₘ⟮𝓘(ℝ, ℝ), 𝓘(ℝ, ℝ)⟯ AddCircle (1 : ℝ))
     (F : ℝ ≃ₘ⟮𝓘(ℝ, ℝ), 𝓘(ℝ, ℝ)⟯ ℝ) (hF1 : ∀ t, F (t + 1) = F t + 1)
     (hneg : ∀ t : ℝ, φ (t : AddCircle (1 : ℝ)) = -(F t : AddCircle (1 : ℝ))) :
@@ -274,11 +243,6 @@ end Monodromy
 
 section Exclusion
 
-/-- **Orientation excludes the Klein bottle.** If an oriented surface is the image of a local
-diffeomorphism `Ψ : S¹ × ℝ → S` with `Ψ (z, s + 1) = Ψ (φ z, s)`, the monodromy `φ` cannot have a
-decreasing lift. Route: the deck map `T = φ × (s ↦ s - 1)` preserves the pulled-back orientation,
-hence the product orientation (connectedness), but reverses it because `φ` reverses the circle
-orientation (derivative `-F' < 0` at a fixed point). -/
 theorem false_of_neg_monodromy_lift {S : Type u} [TopologicalSpace S]
     [ChartedSpace (EuclideanSpace ℝ (Fin 2)) S] [IsManifold (𝓡 2) ∞ S]
     (o : ManifoldOrientation (𝓡 2) S 2) (Ψ : AddCircle (1 : ℝ) × ℝ → S)
@@ -290,9 +254,8 @@ theorem false_of_neg_monodromy_lift {S : Type u} [TopologicalSpace S]
     (hneg : ∀ t : ℝ, φ (t : AddCircle (1 : ℝ)) = -(F t : AddCircle (1 : ℝ))) : False := by
   obtain ⟨t₀, hfix, hdφ⟩ := exists_fixed_mfderiv_neg φ F hF1 hneg
   let oA := addCircleOrientation
-  -- `φ` reverses the circle orientation
   have hrev : φ.preservesOrientation oA oA.opposite := by
-    rcases GC.Seifert.preservesOrientation_or_opposite φ oA oA with h | h
+    rcases DifferentialGeometry.Topology.ThreeManifold.Seifert.preservesOrientation_or_opposite φ oA oA with h | h
     · exfalso
       let L : ℝ ≃ₗ[ℝ] ℝ :=
         (φ.mfderivToContinuousLinearEquiv (by simp) (t₀ : AddCircle (1 : ℝ))).toLinearEquiv
@@ -317,7 +280,6 @@ theorem false_of_neg_monodromy_lift {S : Type u} [TopologicalSpace S]
         (hpos.symm.trans hneg')
     · have h' := Diffeomorph.preservesOrientation_opposite h
       rwa [ManifoldOrientation.opposite_opposite] at h'
-  -- the deck map
   let T : (AddCircle (1 : ℝ) × ℝ) ≃ₘ⟮𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ), 𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)⟯
       (AddCircle (1 : ℝ) × ℝ) := φ.prodCongr lineShift
   have hT : ∀ q, Ψ (T q) = Ψ q := by
@@ -335,7 +297,7 @@ theorem false_of_neg_monodromy_lift {S : Type u} [TopologicalSpace S]
     have h := Diffeomorph.prodCongr_preservesOrientation (I := 𝓘(ℝ, ℝ)) (J := 𝓘(ℝ, ℝ))
       (I' := 𝓘(ℝ, ℝ)) (J' := 𝓘(ℝ, ℝ)) le_rfl le_rfl φ lineShift hrev
       lineShift_preservesOrientation
-    rw [← GC.Seifert.MobiusCover.productOrientation_opposite_left] at h
+    rw [← DifferentialGeometry.Topology.ThreeManifold.Seifert.MobiusCover.productOrientation_opposite_left] at h
     exact h
   let x₀ : AddCircle (1 : ℝ) × ℝ := (0, 0)
   have hcard : Fintype.card (Fin (1 + 1)) = Module.finrank ℝ (TangentSpace
@@ -362,7 +324,6 @@ end Exclusion
 
 section Interpolation
 
-/-- The smooth step: `0` on `(-∞, 1/3]`, `1` on `[2/3, ∞)`. -/
 def stepThirds (θ : ℝ) : ℝ := Real.smoothTransition (3 * θ - 1)
 
 theorem contDiff_stepThirds : ContDiff ℝ ∞ stepThirds :=
@@ -379,7 +340,6 @@ theorem stepThirds_nonneg (θ : ℝ) : 0 ≤ stepThirds θ := Real.smoothTransit
 
 theorem stepThirds_le_one (θ : ℝ) : stepThirds θ ≤ 1 := Real.smoothTransition.le_one _
 
-/-- The convex interpolation `(1 - χ θ) x + χ θ G x` between the identity and `G`. -/
 def lineInterp (G : ℝ → ℝ) (q : ℝ × ℝ) : ℝ :=
   (1 - stepThirds q.1) * q.2 + stepThirds q.1 * G q.2
 
@@ -465,7 +425,6 @@ theorem periodic_lineInterp (hG1 : ∀ t, G (t + 1) = G t + 1) (θ : ℝ) :
   intro x
   simp only [lineInterp_add_one hG1, AddCircle.coe_add, AddCircle.coe_period, add_zero]
 
-/-- The interpolated circle maps. -/
 def circleInterp (hG1 : ∀ t, G (t + 1) = G t + 1) (θ : ℝ) :
     AddCircle (1 : ℝ) → AddCircle (1 : ℝ) :=
   (periodic_lineInterp hG1 θ).lift
@@ -648,7 +607,6 @@ private theorem injective_mfderiv_cut_param {S : Type u} [TopologicalSpace S]
   set θ := angleLift 0 y with hθ
   have hd₀ : MDifferentiableAt (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) (𝓡 2) e₀ (y, z) :=
     (hE₀ (y, z)).mdifferentiableAt (by decide)
-  -- the first component vanishes
   have hv1 : (show ℝ × ℝ from v).1 = 0 := by
     have hpe' : (p ∘ e₀) = (dC ∘ Prod.fst) := funext hpe
     have hc1 := mfderiv_comp (y, z) ((hp (e₀ (y, z))).mdifferentiableAt (by decide)) hd₀
@@ -662,7 +620,6 @@ private theorem injective_mfderiv_cut_param {S : Type u} [TopologicalSpace S]
       at h
     rw [hv, map_zero] at h
     exact (dC.mfderivToContinuousLinearEquiv (by decide) y).injective (h.trans (map_zero _).symm)
-  -- the second component vanishes
   have hslice : (e₀ ∘ fun z' : AddCircle (1 : ℝ) => (y, z')) =
       (fun w : AddCircle (1 : ℝ) => Ψ (w, θ)) ∘ CI θ := by
     funext z'
@@ -696,7 +653,6 @@ private theorem injective_mfderiv_cut_param {S : Type u} [TopologicalSpace S]
   have h4 := (hCIbij θ z).1 (h3.trans (map_zero _).symm)
   exact hv'.trans (Prod.ext rfl h4)
 
-/-- **Torus parametrization from a cut with orientation-preserving monodromy.** -/
 theorem exists_torus_param_of_positive_cut {S : Type u} [TopologicalSpace S]
     [ChartedSpace (EuclideanSpace ℝ (Fin 2)) S] [IsManifold (𝓡 2) ∞ S]
     (p : S → Circle) (hp : ContMDiff (𝓡 2) (𝓡 1) ∞ p) (Ψ : AddCircle (1 : ℝ) × ℝ → S)
@@ -804,20 +760,6 @@ end TorusParam
 
 section Param
 
-/-- **B2-param (V3).** An oriented closed surface fibred over the circle with connected fibres is
-an actual torus, with the projection read as the first factor. Route: the fibre over `1` is an
-actual circle (regular fibre); ASM-L3's cut along it (`CircleFibre.exists_circleCut`) gives the
-local diffeomorphism `Ψ : S¹ × ℝ → S` with monodromy `φ`; the monodromy lift is increasing or
-decreasing (`AddCircle.exists_increasing_diffeomorphism_lift_or_neg`); the decreasing case is
-excluded by the orientation (`false_of_neg_monodromy_lift`); in the increasing case the convex
-interpolation of the lift of `φ⁻¹` with the identity (positive derivative, flattened at the time
-ends by `stepThirds`) gives the torus map, glued at the cut (`exists_torus_param_of_positive_cut`).
-
-V2 → V3 (main's decision): the frozen V1/V2 statement carried `[ConnectedSpace S]`, which is
-redundant. Every fibre is connected and nonempty (`hfib`); if `S = S₁ ⊔ S₂` with both parts
-nonempty, open and closed, then each `p (Sᵢ)` is open (submersion) and closed (compact) in the
-connected circle, hence all of it, so every fibre meets both parts and is disconnected. The
-instance is therefore dropped. -/
 theorem exists_torus_param_of_circle_fibred_surface {S : Type u} [TopologicalSpace S]
     [ChartedSpace (EuclideanSpace ℝ (Fin 2)) S] [IsManifold (𝓡 2) ∞ S] [CompactSpace S]
     [T2Space S] (o : ManifoldOrientation (𝓡 2) S 2)
@@ -851,4 +793,4 @@ theorem exists_torus_param_of_circle_fibred_surface {S : Type u} [TopologicalSpa
 
 end Param
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

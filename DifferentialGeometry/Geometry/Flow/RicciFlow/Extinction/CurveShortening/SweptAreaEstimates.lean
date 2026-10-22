@@ -8,7 +8,7 @@ open Bundle Manifold Set MeasureTheory
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 section
 
@@ -114,7 +114,6 @@ theorem CurveMap.continuousOn_sweptIntegrand
     Real.continuous_sqrt.comp_continuousOn hnorm.continuousOn
   exact hsqrt.mul hspeed
 
-
 omit [SigmaCompactSpace M] [CompactSpace M] [Nonempty M] [I.Boundaryless] in
 theorem continuousOn_sweptDensity (B : RicciBackground (I := I) (M := M) D a b)
     (γ : ℝ → ContinuousFreeLoop M)
@@ -127,4 +126,4 @@ theorem continuousOn_sweptDensity (B : RicciBackground (I := I) (M := M) D a b)
 
 end
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening

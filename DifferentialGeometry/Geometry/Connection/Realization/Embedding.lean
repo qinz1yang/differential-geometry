@@ -6,10 +6,7 @@ import Mathlib.RingTheory.Derivation.Lie
 
 namespace DifferentialGeometry.Geometry.Connection.Realization
 
-
 noncomputable section
-
-
 
 open scoped Manifold ContDiff Topology
 open _root_.Bundle

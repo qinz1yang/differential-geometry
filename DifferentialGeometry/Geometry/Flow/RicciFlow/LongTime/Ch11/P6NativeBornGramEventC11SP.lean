@@ -4,39 +4,20 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TowerInduct
 
 set_option autoImplicit false
 
-/-!
-# event 时刻的闭窗 Gram（O-CH11-NATIVE-BORN G5 = O2 repair，后缀 `_C11SP`）
-
-SPINE-B G6 `commonFlow_closedGram_C11SP` 要正 stage age `H.time (activeStage t) < t`，因为右端靠
-`activeStage t` 的 slab 往左延伸。t 恰为 event 时刻（`activeStage t = i.succ`，`time i.succ = t`）时，
-右端改用树内 survivor slab：`backwardSurvivorSlabMetric i`（`HistorySurvivorFlow`）=
-`localPullMetric (terminal.extendedMetric v) (backwardSurvivorTerminalMap)`，在**闭**区间
-`[time i.castSucc, time i.succ]` 上联合光滑（`backwardSurvivorSlabMetric_jointContMDiffOn`，
-`TerminalLimitMetric.extendedMetric` 在终端处光滑），并且
-* `v < time i.succ`：`= localPull(incoming v)(backwardSurvivorMap i.castSucc)`（`_before`）；
-* `v = time i.succ`：`= backwardSurvivorInitialMetric i.succ`（`_terminal`，即 crossing 处 output 度量）。
-公共 flow 的 `f j` 由 trace 唯一性认成 `backwardSurvivorMap j ∘ Ψ'`（`Ψ' : U → survivor domain`），
-所以 `[max a (time i.castSucc), t]` 上 `S(v) = localPull(slab v)(Ψ')`，闭窗 Gram 由
-`chartGramMatrix_joint_contMDiffOn_of_pullback` 给出。
-* `commonFlow_closedGram_traced_C11SP`：G6 的**无 hpos** 版（多一个输入：`f` 由 trace 给出）；
-* `exists_reset_shi_commonFlow_scaled_traced_C11SP`：G3b 的无 hpos 孪生。
--/
-
 noncomputable section
 
 open Set Bundle Filter
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
 private local instance : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp⟩
 
-/-- 局部拉回只依赖映射本身（局部微分同胚证明无关）。 -/
 theorem localPullMetric_congr_C11SP {M N : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold ThreeModel ∞ M] [T2Space M] [TopologicalSpace N] [ChartedSpace ThreeSpace N]
     [IsManifold ThreeModel ∞ N]
@@ -47,7 +28,6 @@ theorem localPullMetric_congr_C11SP {M N : Type*} [TopologicalSpace M] [ChartedS
   subst h
   rfl
 
-/-- **G5a（PROVED）**：公共 flow 的闭窗 chart Gram 联合光滑，**不要正 stage age**。 -/
 theorem commonFlow_closedGram_traced_C11SP (H : ObservedHistory.{u})
     {a t : Icc (0 : ℝ) H.horizon} (hat : a ≤ t) (hlt : (a : ℝ) < t)
     (U : TopologicalSpace.Opens (H.stageAt t).Carrier)
@@ -70,7 +50,6 @@ theorem commonFlow_closedGram_traced_C11SP (H : ObservedHistory.{u})
   have htime : H.time (H.activeStage t) = t :=
     le_antisymm (H.activeStage_time_le t) (not_lt.mp hpos)
   set B := (trivializationAt ThreeSpace (TangentSpace ThreeModel) x₀).baseSet with hB
-  -- activeStage t = i.succ
   have hne0 : H.activeStage t ≠ 0 := by
     intro h0
     have h := htime
@@ -90,7 +69,6 @@ theorem commonFlow_closedGram_traced_C11SP (H : ObservedHistory.{u})
     linarith
   have hlast : e.succ ≤ H.activeStage t := he.le
   have hle : H.activeStage a ≤ H.activeStage t := H.activeStage_mono hat
-  -- survivor domain 与 Ψ'
   have hsurv : ∀ x : U, x.val ∈ H.backwardSurvivorDomain (H.activeStage a) (H.activeStage t) hle :=
     fun x =>
     ⟨(htr x).choose⟩
@@ -114,7 +92,6 @@ theorem commonFlow_closedGram_traced_C11SP (H : ObservedHistory.{u})
   have hct : c < t := max_lt hlt (by
     rw [← hetime]
     exact H.time_strictMono e.castSucc_lt_succ)
-  -- 闭窗上 S = Ψ' 拉回 slab
   have hSv : ∀ v ∈ Icc c t.val, S.base.metric v = localPullMetric (slab v) Ψ hΨ := by
     intro v hv
     have hva : v ∈ Icc a.val t.val := ⟨(le_max_left _ _).trans hv.1, hv.2⟩
@@ -190,7 +167,7 @@ theorem commonFlow_closedGram_traced_C11SP (H : ObservedHistory.{u})
     rw [hmetric ja q.1 hq.1.1 hq.1.2]
   intro q hq
   rcases eq_or_lt_of_le hq.1.1 with hqa | hqa
-  · -- 左端
+  ·
     obtain ⟨O, hO, haO, hOsub⟩ := exists_open_right_stageDomain_C11SP H (H.activeStage a)
       (H.activeStage_mem a)
     refine (hleft q ⟨⟨hq.1, ?_⟩, hq.2⟩).mono_of_mem_nhdsWithin ?_
@@ -199,7 +176,7 @@ theorem commonFlow_closedGram_traced_C11SP (H : ObservedHistory.{u})
       rintro r ⟨⟨hrO, -⟩, hrI, hrB⟩
       exact ⟨⟨hrI, hOsub r.1 hrI.1 (hrI.2.trans t.2.2) hrO⟩, hrB⟩
   · rcases eq_or_lt_of_le hq.1.2 with hqt | hqt
-    · -- 右端（event 时刻）：survivor slab
+    ·
       refine (hright q ⟨⟨?_, hq.1.2⟩, hq.2⟩).mono_of_mem_nhdsWithin ?_
       · rw [hqt]; exact hct.le
       · refine mem_nhdsWithin.2 ⟨Ioi c ×ˢ univ, isOpen_Ioi.prod isOpen_univ,
@@ -212,7 +189,6 @@ theorem commonFlow_closedGram_traced_C11SP (H : ObservedHistory.{u})
       rintro r ⟨⟨hrO, -⟩, -, hrB⟩
       exact ⟨hrO, hrB⟩
 
-/-- **G5b（PROVED）**：G3b 的**无 hpos** 孪生（`f` 由 trace 给出，闭窗 Gram 用 G5a）。 -/
 theorem exists_reset_shi_commonFlow_scaled_traced_C11SP (N : ℕ) (T R K : ℝ) (hR : 0 < R)
     (A : ℕ → ℝ) (hA : ∀ k, 1 ≤ k → k ≤ N → 0 ≤ A k) :
     ∃ B : ℝ, 1 ≤ B ∧ ∀ (H : ObservedHistory.{u}) {a t : Icc (0 : ℝ) H.horizon} (hat : a ≤ t)
@@ -314,5 +290,4 @@ theorem exists_reset_shi_commonFlow_scaled_traced_C11SP (N : ℕ) (T R K : ℝ) 
   rw [curvDerivNorm_scaleMetric]
   exact (div_le_iff₀ hden).mpr hnorm
 
-
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

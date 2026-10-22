@@ -20,7 +20,7 @@ open private ambient_sobolev_solution_exists_with_smooth_chart from
 noncomputable section
 open MeasureTheory Filter Set
 open scoped Manifold ContDiff NNReal
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.SmoothImmersion
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
@@ -91,9 +91,9 @@ private theorem exists_solution_of_smooth_retraction [I.Boundaryless]
       c₀ g ht he hr hEU hleft β hG hg
   exact ⟨T, hT, _, hsol, hinit⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.SmoothImmersion
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 open DifferentialGeometry.Geometry.Curvature
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -180,13 +180,13 @@ theorem curveShorteningParabolicGaugeLocalExistence_of_compact
     hc.smooth hc.immersed x t ht
   exact (hc.equation x t ht).trans (eq_sub_iff_add_eq.mpr hpar.2.symm)
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 end
 
 noncomputable section
 open MeasureTheory Filter Set
 open scoped Manifold ContDiff NNReal
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.SmoothImmersion
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
@@ -236,14 +236,14 @@ private theorem exists_parametric_solution_of_smooth_retraction [I.Boundaryless]
     c₀ g ht he hr hEU hleft β hG hT hTρ hρC u gforce hfacts hlift
   exact ⟨T, hT, c, hcsm, hfinite.2.2.2, hfinite.1, hparam⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.SmoothImmersion
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
 end
 
 noncomputable section
 open Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.SmoothImmersion
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
 open DifferentialGeometry.Geometry.Curvature
 
 theorem exists_parametric_solution_of_compact
@@ -272,20 +272,20 @@ theorem exists_parametric_solution_of_compact
   have hG := metricFamilySmoothOn_retractionMetric g hg he hrU
   exact exists_parametric_solution_of_smooth_retraction c₀ g ht he hrU heV hleft β hG
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.SmoothImmersion
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
 end
 
 section
 
 open private
-  DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.SmoothImmersion.exists_initial_interval_eq_of_parametric_curves_of_retraction from
+  DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.exists_initial_interval_eq_of_parametric_curves_of_retraction from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.Uniqueness
 
 noncomputable section
 open Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -321,11 +321,11 @@ theorem exists_initial_interval_eq_of_parametric_curves_of_compact
   have hretU : ContMDiffOn 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) I ∞ ret U := hret
   let β : U := ⟨e (c₀.map 0), heV (mem_range_self _)⟩
   have hGret := metricFamilySmoothOn_retractionMetric g hG he hretU
-  exact DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.SmoothImmersion.exists_initial_interval_eq_of_parametric_curves_of_retraction
+  exact DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.exists_initial_interval_eq_of_parametric_curves_of_retraction
     c₀ g (hJD ⟨le_rfl, hT.le⟩) emb hretU heV hleft β hGret hT
     hc₁ hc₂ hi₁ hi₂ (fun _ => rfl) (fun z => (hinit z).symm) heq₁ heq₂
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 end
 
 end
@@ -335,7 +335,7 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.SmoothImmersion
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -363,9 +363,9 @@ theorem exists_parametric_solution_prod_of_compact
       (I.prod 𝓘(ℝ, F)) ∞ r U := hr
   let β : U := ⟨e (c₀.map 0), heV (mem_range_self _)⟩
   have hG := metricFamilySmoothOn_retractionMetric g hg he hrU
-  exact DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.SmoothImmersion.exists_parametric_solution_of_smooth_retraction
+  exact DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.exists_parametric_solution_of_smooth_retraction
     c₀ g ht he hrU heV hleft β hG
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.SmoothImmersion
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
 
 end

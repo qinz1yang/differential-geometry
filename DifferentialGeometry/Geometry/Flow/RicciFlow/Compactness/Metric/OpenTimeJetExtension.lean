@@ -7,7 +7,7 @@ import DifferentialGeometry.Analysis.Calculus.Cutoff.Compact
 
 set_option autoImplicit false
 noncomputable section
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open Bundle Filter Set
 open scoped _root_.Manifold ContDiff _root_.Topology
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
@@ -107,4 +107,4 @@ theorem exists_metric_time_jets_extension_on_compact
     rw [tensor02CovDerivNormWith_restrictOpen0S] at hnorm
     rw [hnorm]
     exact hN n hn t ht xU hx
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

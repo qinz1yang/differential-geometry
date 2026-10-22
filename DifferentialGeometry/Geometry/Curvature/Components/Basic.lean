@@ -6,8 +6,8 @@ import DifferentialGeometry.Geometry.Connection.RicciIdentity.MixedComponents
 import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Formula
 import DifferentialGeometry.Geometry.Coordinates.NablaComponents.Basic
 import DifferentialGeometry.Tensor.RSTensor.Coordinates.FieldComponents
-open DifferentialGeometry.Geometry.Curvature
 
+open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
@@ -29,16 +29,13 @@ variable {x : M}
 def slots2 (i j : Idx) : Fin 2 -> Idx :=
   fun a => if a = 0 then i else j
 
-
 def slots4 (i j k l : Idx) : Fin 4 -> Idx :=
   fun a => if a = 0 then i else if a = 1 then j else if a = 2 then k else l
-
 
 def ricciCompAt
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (Ric : Tensor02At (I := I) (M := M) x) (i j : Idx) : Real :=
   component0S (I := I) basis Ric (slots2 i j)
-
 
 def rm04CompAt
     (basis : Module.Basis Idx Real (TangentSpace I x))

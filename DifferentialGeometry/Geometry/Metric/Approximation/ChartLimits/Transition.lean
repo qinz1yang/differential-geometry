@@ -6,17 +6,14 @@ import Mathlib.Topology.MetricSpace.ProperSpace
 import Mathlib.Topology.UniformSpace.UniformApproximation
 import Mathlib.Topology.Order.Compact
 
-
-
 open Filter Set Metric Topology
 open scoped NNReal
 set_option autoImplicit false
 noncomputable section
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 variable {ι E X : Type*} [NormedAddCommGroup E] [MetricSpace X]
   {l : Filter ι} {Y : ι → Type*} [∀ i, MetricSpace (Y i)]
-
 
 theorem exists_chart_transition_limit_on_compact
     (p : X) (o : ∀ i, Y i) {R ε : ι → ℝ}
@@ -117,7 +114,6 @@ theorem exists_chart_transition_limit_on_compact
   rw [β.right_inv (hKt u hu)] at hanti
   exact hanti.trans_lt ((mul_le_mul_of_nonneg_left hsum.le C.property).trans_lt hprod)
 
-
 private theorem compact_overlap_neighborhood [LocallyCompactSpace E]
     {K W : Set E} (hK : IsCompact K) (hW : IsOpen W) (hKW : K ⊆ W) :
     ∃ U : Set E, IsOpen U ∧ K ⊆ U ∧ IsCompact (closure U) ∧ closure U ⊆ W := by
@@ -126,7 +122,6 @@ private theorem compact_overlap_neighborhood [LocallyCompactSpace E]
     ((hW.inter hV).mem_nhdsSet.mpr (subset_inter hKW hKV))
   exact ⟨U, hU, hKU, hVc.of_isClosed_subset isClosed_closure
     (fun x hx => subset_closure (hUV hx).2), fun x hx => (hUV hx).1⟩
-
 
 theorem exists_buffered_chart_transition_limit [ProperSpace E]
     (p : X) (o : ∀ i, Y i) {R ε : ι → ℝ}
@@ -160,4 +155,4 @@ theorem exists_buffered_chart_transition_limit [ProperSpace E]
   rw [hβs]
   exact closedBall_subset_ball hsρ
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

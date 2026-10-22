@@ -7,7 +7,7 @@ noncomputable section
 open Set Bundle Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -25,7 +25,6 @@ theorem tipCoordinate_neg : w.tipCoordinate < 0 := by
   have hL := standardCapL_pos
   linarith
 
-/-- The closed parameter band of the supplied collapse, including its tip and seam. -/
 abbrev CollapseBandDomain := Sphere 2 × Icc w.tipCoordinate 0
 
 private theorem collapseBandParameter_mem (x : w.CollapseBandDomain) :
@@ -49,12 +48,10 @@ def collapseBandSource : C(w.CollapseBandDomain, M) :=
   neck.chart.comp ⟨fun x => (w.collapseBandParameter x).1,
     continuous_subtype_val.comp w.collapseBandParameter.continuous⟩
 
-/-- The attaching seam is omitted from the source pieces used in volume sums. -/
 def negativeBandParameters : Set w.CollapseBandDomain := {x | (x.2 : ℝ) < 0}
 
 def negativeCollapseBand : Set M := w.collapseBandSource '' w.negativeBandParameters
 
-/-- Compact parameter pieces; early pieces may be empty. -/
 def compactBandParameters (n : ℕ) : Set w.CollapseBandDomain :=
   {x | (x.2 : ℝ) ≤ -(1 / ((n : ℝ) + 1))}
 
@@ -93,7 +90,6 @@ theorem negativeCollapseBand_eq_iUnion :
     w.negativeCollapseBand = ⋃ n : ℕ, w.collapseBandSource '' w.compactBandParameters n := by
   rw [negativeCollapseBand, ← w.iUnion_compactBandParameters, image_iUnion]
 
-/-- Radial surjectivity uses only the actual static witness, without a comparison support. -/
 theorem exists_collapseBandParameter_collapse_eq_cap (x : ThreeBall) :
     ∃ y : w.CollapseBandDomain, w.collapse (w.collapseBandParameter y) = w.cap x := by
   have hmem : w.cap x ∈ range w.capChart := by
@@ -146,7 +142,6 @@ namespace GeometricCutoffRecord
 variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffParameters}
   (G : GeometricCutoffRecord H i parameters)
 
-/-- The collapse into the original event output, with its original static inclusion. -/
 def collapseBandOutput (b : (H.event i).RetainedBoundaryIndex) :
     C((G.static b).witness.CollapseBandDomain, (H.stage i.succ).Carrier) :=
   (G.static b).inclusion.comp
@@ -228,7 +223,6 @@ theorem pairwise_disjoint_negativeCollapseBand :
   rw [hy] at hd
   exact disjoint_left.mp (G.buffer_disjoint hidx) hb hd
 
-/-- A compact subset of the actual terminal regular region containing every source piece. -/
 def collapseBandHull : Set (H.event i).incoming.terminalRegularOpen :=
   range (H.event i).oldTerminal ∪
     ⋃ b : (H.event i).RetainedBoundaryIndex, range (G.static b).witness.collapseBandSource
@@ -248,4 +242,4 @@ theorem negativeCollapseBand_subset_collapseBandHull (b : (H.event i).RetainedBo
 
 end GeometricCutoffRecord
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

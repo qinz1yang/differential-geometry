@@ -40,7 +40,7 @@ theorem scalarOnE_contDiffOn_of_chartGramFamilySmoothWithinOn
     rw [chartLeviCivitaGoodSet_eq_extChartAt_source]
     exact (extChartAt I p).map_target hy
   change metricScalarAt (g z.1) ((extChartAt I p).symm z.2) = _
-  rw [DifferentialGeometry.PDE.RicciFlow.metricScalar_chartTrace_eq (g z.1) p hx]
+  rw [DifferentialGeometry.RicciFlow.metricScalar_chartTrace_eq (g z.1) p hx]
   simp only [(extChartAt I p).right_inv hy]
   refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
   congr 1
@@ -50,7 +50,6 @@ theorem scalarOnE_contDiffOn_of_chartGramFamilySmoothWithinOn
 end DifferentialGeometry.Geometry.Curvature
 
 end
-
 
 noncomputable section
 open Set Bundle Manifold
@@ -188,6 +187,5 @@ theorem scalar_laplacian_continuousOn_of_joint_metric :
   rw [(extChartAt I α).left_inv (chartLeviCivitaGoodSet_mem_extChartAt_source hq.2)]
 
 end DifferentialGeometry.Geometry.Curvature
-
 
 end

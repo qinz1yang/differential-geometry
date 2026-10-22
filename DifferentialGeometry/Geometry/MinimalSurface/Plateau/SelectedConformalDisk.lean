@@ -2,12 +2,6 @@ import DifferentialGeometry.Geometry.MinimalSurface.Plateau.BoundaryRegularity
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PositiveTrace
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ExactAttainment
 
-
-
-
-
-
-
 noncomputable section
 
 open Bundle Manifold DifferentialGeometry ContinuousMap
@@ -18,9 +12,6 @@ namespace DifferentialGeometry.Geometry
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M] [T3Space M]
-
-
-
 
 theorem selectedMorreyDisk_conformal_output (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (hd : Module.finrank ℝ E = 3) (hcomplete : RiemannianMetricComplete g)
@@ -37,8 +28,6 @@ theorem selectedMorreyDisk_conformal_output (g : SmoothRiemannianMetric 𝓘(ℝ
   have hu := selectedMorreyDisk_isMorrey g hcomplete hregular γ hγ hfinite
   exact hu.exists_conformal_minimizing_disk g hd hγ
     (hu.exists_smooth_extension g hd hγ)
-
-
 
 theorem selectedMorreyDisk_area_eq_leastSpanningArea [CompactSpace M]
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)

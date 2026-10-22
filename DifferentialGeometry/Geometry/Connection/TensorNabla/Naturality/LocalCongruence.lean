@@ -1,13 +1,12 @@
 import DifferentialGeometry.Geometry.Connection.TensorNabla.TensorRS.Basic
 import DifferentialGeometry.Geometry.Connection.LeviCivita.Defs
+
 open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
-
 open Bundle CovariantDerivative Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff
-
 
 namespace DifferentialGeometry
 namespace Geometry

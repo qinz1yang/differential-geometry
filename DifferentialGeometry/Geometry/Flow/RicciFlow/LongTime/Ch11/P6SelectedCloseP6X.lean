@@ -1,42 +1,23 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6KDataSuppliedP6D
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SelectionP6X
 
-/-!
-# P6 反证顶层：event 内部类的 selected 坏点序列 ⇒ 主形 ⇒ False（O-CH11-P6SEL G1，后缀 `_P6X`）
-
-`false_of_selected_eventInterior_P6X`：主形 `false_of_selection_eventSlab_Kdata_supplied_P6D` 的
-`j t yG hjt htj hσ hyG hRn`（event slab 识别）由**位置类** `hpos`
-（`exists_strictMono_interior_or_boundary_P6S` 的第一类）经 `eventInterior_data_P6X` 给出；
-`hqR` 拆成 `hRlt : n+1 < R n`
-（子列重索引，`exists_strictMono_succ_lt_or_bdd_P6X`）与 `hQR : Q n < R n`（K 层数据的导数阈值；发现 F2：
-坏点 `R ≤ ρ(σ)⁻²`，故 `Q` 须低于 canonical 阈值）；`hnotK`（records 通用形）由 **`hcwp`**
-（"cap-window 点 ⇒ Good"，records 的 standard-cap 接近 ⇒ canonical witness + 导数）与 `hsel` 读出：
-坏点若是 `CapWindowPoint` 则 Good，矛盾。
-
-**显式缺口 binder**（本定理不证）：K 层数据 `hinitK hcanon hΛδ hacc hrad hord hδ hρ hslabK`
-（P6DATA 已核出全体-events 形对 chain 不成立；P6LATE late 形落地后换底座）、`hQR`、`hcwp`、
-Pre841 `d`（κ 线 `pre841Data_of_three_C11KD`）、`hdist`（P6ANCH2 hdistC + (α)）、`hslice`
-（P6ANCH2 G3 切片二分）。selection 组 `Tn aSeed … hgood hwin hsel` 由 `selection_of_bad_sequence_P6X` 给。
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal Topology ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
 namespace ObservedHistory
 
-/-- **event 内部类 selected 坏点序列 ⇒ False（`_P6X`）**：见文件头。 -/
 theorem false_of_selected_eventInterior_P6X :
     ∃ η₃ Cup Lc : ℝ, 0 < η₃ ∧ 0 < Cup ∧ 0 < Lc ∧
     ∃ epsW : ℝ, 0 < epsW ∧ ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW →
@@ -72,7 +53,7 @@ theorem false_of_selected_eventInterior_P6X :
           (K n).CapWindowPoint records j'.castSucc yG' (σ n) ((n : ℝ) + 1)
             (1 - 1 / ((n : ℝ) + 2)) →
           (Kh n).HasSpatialCanonicalTimeControl ε C1' C2' Ctime' (σ n) (y n)) →
-      (d : GC.LongTime.Ch11.Pre841Data_C11K Kh σ y R hRpos) →
+      (d : DifferentialGeometry.RicciFlow.LongTime.Pre841Data_C11K Kh σ y R hRpos) →
       (Tn aSeed : ∀ n, Icc (0 : ℝ) (Kh n).horizon) → (haT : ∀ n, aSeed n ≤ Tn n) →
       (hsT : ∀ n, σ n ≤ Tn n) → (has : ∀ n, aSeed n ≤ σ n) →
       (pT : ∀ n, ((Kh n).stageAt (Tn n)).Carrier) →
@@ -170,9 +151,6 @@ theorem false_of_selected_eventInterior_P6X :
     hslabK hqR hnotK _ rfl σ y R (fun _ => rfl) hyG hRn hRpos d Tn aSeed haT hsT has pT seedTrace
     L hL hgood hwin hdist hslice hsel
 
-/-- **consumer（G1）**：坏点序列经 selection（`selection_of_bad_sequence_P6X`）与 `hqR` 重索引
-（`exists_strictMono_succ_lt_or_bdd_P6X`）后，要么有子列 `ψ` 使 `n+1 < R(ψ n)` 且主形窗口 `hwin`
-沿 `ψ` 成立（进主形的 (U) 支），要么选出点标量沿尾有界（(Bd) 支，D-17 normalization 缺口）。 -/
 theorem selected_split_P6X {Kh : ℕ → ObservedHistory.{u}} (q : ℕ → CutoffParameters)
     {eps C1 C2 C1' C2' : ℝ} (hC1 : C1 ≤ C1') (hC2 : C2 ≤ C2')
     {Ctime Ctime' : ℝ≥0} (hCtime : Ctime ≤ Ctime')
@@ -215,4 +193,4 @@ theorem selected_split_P6X {Kh : ℕ → ObservedHistory.{u}} (q : ℕ → Cutof
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

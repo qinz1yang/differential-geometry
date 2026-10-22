@@ -1,19 +1,6 @@
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CollarRetractionR7E
 import DifferentialGeometry.Geometry.Metric.Conformal.BarrierProfile
 
-/-!
-# O-MY-R7E G2-a：collar 处 `K` 的局部拓扑（为 completion 的 defining function `δ_K` 光滑性）
-
-用 level flow（`CollarFlowR7E`）证明：
-* `rho_lt_of_mem_interior_R7E`：`interior K ⊆ {ρ < hi}`（`ρ = hi` 的内点是 `ρ` 的局部极大，而沿 flow
-  `d/ds ρ (D_s x) = −1`，Fermat 矛盾）；
-* `exists_nhds_dichotomy_R7E`：`ρ x = hi` 处有邻域 `V`，`V ∩ {ρ < hi}` 要么全在 `interior K`、要么全在
-  `Kᶜ`（flow 把 `V ∩ {ρ < hi}` 推进 `D_{s₀} x` 所在的 `{ρ < hi}` 连通分支）——即另一个 sublevel 分支不会在
-  `{ρ = hi}` 处碰到 `K`；
-* `contMDiff_collarDefining_R7E`：`δ_K = 1_K · cutoff(A, ρ − c₀)`（`A = hi − c₀`）光滑，
-  `{δ_K > 0} = interior K`。
--/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -37,7 +24,6 @@ variable (X : Cₛ^∞⟮𝓘(ℝ, E); E, (TangentSpace 𝓘(ℝ, E) : N → Typ
   (hβeq : ∀ r, a ≤ r → r ≤ b → β r = 1)
 
 include hXc hρ hdρ hβeq in
-/-- `interior K ⊆ {ρ < hi}`（`hi ∈ [a, b]` 在 `β = 1` 带内）。 -/
 theorem rho_lt_of_mem_interior_R7E {K : Set N} {hi : ℝ} (hahi : a ≤ hi) (hhib : hi ≤ b)
     (hKρ : K ⊆ {x | ρ x ≤ hi}) {x : N} (hx : x ∈ interior K) : ρ x < hi := by
   have hle : ρ x ≤ hi := hKρ (interior_subset hx)
@@ -61,7 +47,6 @@ theorem rho_lt_of_mem_interior_R7E {K : Set N} {hi : ℝ} (hahi : a ≤ hi) (hhi
     norm_num at h0
 
 include hXc hρ hdρ hβ0 hβ1 hβeq in
-/-- `ρ x = hi` 处的二分：邻域 `V` 里 `{ρ < hi}` 的点要么全在 `interior K`，要么全不在 `K`。 -/
 theorem exists_nhds_dichotomy_R7E {K : Set N} (hKcl : IsClosed K) {hi : ℝ} (hahi : a < hi)
     (hhib : hi < b) (hfr : frontier K ⊆ {x | ρ x = hi}) {x : N} (hx : ρ x = hi) :
     ∃ V ∈ 𝓝 x, (∀ y ∈ V, ρ y < hi → y ∈ interior K) ∨ (∀ y ∈ V, ρ y < hi → y ∉ K) := by
@@ -98,7 +83,6 @@ theorem exists_nhds_dichotomy_R7E {K : Set N} (hKcl : IsClosed K) {hi : ℝ} (ha
     · exact (isOpen_lt continuous_const hρ.continuous).mem_nhds
         (by change (a + hi) / 2 < ρ x; rw [hx]; linarith)
     · exact hDc.continuousAt.preimage_mem_nhds (hBo.mem_nhds hpB)
-  -- 每个 `y ∈ V ∩ Ω` 与 `p` 由 `Ω` 里的预连通集相连
   have hpath : ∀ y ∈ V, ρ y < hi → ∃ Q : Set N, IsPreconnected Q ∧ Q ⊆ Ω ∧ y ∈ Q ∧ p ∈ Q := by
     intro y hyV hyΩ
     have hy1 : (a + hi) / 2 < ρ y := hyV.1
@@ -135,7 +119,6 @@ theorem cutoff_eq_zero_of_le_R7E {A r : ℝ} (hA : 0 < A) (hr : A ≤ r) : cutof
   · exact h.symm
 
 include hXc hρ hdρ hβ0 hβ1 hβeq in
-/-- completion defining function `δ_K = 1_K · cutoff(hi − c₀, ρ − c₀)` 光滑。 -/
 theorem contMDiff_collarDefining_R7E {K : Set N} (hKcl : IsClosed K) {hi : ℝ} (hahi : a < hi)
     (hhib : hi < b) (hKρ : K ⊆ {x | ρ x ≤ hi}) (hfr : frontier K ⊆ {x | ρ x = hi}) {c₀ : ℝ}
     (hc₀ : c₀ < hi) :
@@ -183,7 +166,6 @@ theorem contMDiff_collarDefining_R7E {K : Set N} (hKcl : IsClosed K) {hi : ℝ} 
     exact indicator_of_notMem hy _
 
 include hXc hρ hdρ hβeq in
-/-- `{δ_K > 0} = interior K`。 -/
 theorem collarDefining_pos_iff_R7E {K : Set N} (hKcl : IsClosed K) {hi : ℝ} (hahi : a < hi)
     (hhib : hi < b) (hKρ : K ⊆ {x | ρ x ≤ hi}) (hfr : frontier K ⊆ {x | ρ x = hi}) {c₀ : ℝ}
     (hc₀ : c₀ < hi) {x : N} :

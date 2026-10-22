@@ -4,7 +4,6 @@ import DifferentialGeometry.Geometry.Boundary.Model.EuclideanHalfSpace
 import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
 
-
 noncomputable section
 
 open MeasureTheory Set Filter Topology

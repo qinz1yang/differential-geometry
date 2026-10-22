@@ -1,24 +1,18 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.PlugSideCapping
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.BoundaryCollarReversalTransport
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.BoundaryCollarReversalTransport
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FibrePairingOrientation
-
-/-!
-The actual capped-side core is a partial diffeomorphism on the original core open set.
-It transports the complete retained torus collar and its genuine positive interior point.
--/
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold GC.Seifert
-open GC.GraphManifold.MixedBoundaryCertificate GC.Endpoint.CompactCarrier
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.MixedBoundaryCertificate DifferentialGeometry.Topology.ThreeManifold.CompactCarrier
 open scoped Manifold ContDiff Topology
 
 universe u
-namespace GC.Seifert.ElementaryPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
 
 variable {W : CompactCarrier.{u}} (E : ElementaryPresentation W)
   {j : Fin E.toTorus.pairing.count} {b : Bool} (h : E.IsSplitSeam j b)
@@ -174,19 +168,19 @@ theorem plugCoreCollarTransport_collar_apply (i : Fin 2)
 
 theorem plugCoreCollarTransport_positive (i : Fin 2) :
     ∃ A : TangentSpace (Cᵢ i).model
-        ((Bᵢ i).tori.collar 0 (torusBase, halfPoint (1 / 2) (by norm_num))) ≃ₗ[ℝ]
+        ((Bᵢ i).tori.collar 0 (torusBase, halfSpacePoint (1 / 2) (by norm_num))) ≃ₗ[ℝ]
         TangentSpace (Sᵢ i).model
         (E.plugCoreCollarTransport h hlin d hs hI heq hc hn hρ hρ1 havρ i
-          ((Bᵢ i).tori.collar 0 (torusBase, halfPoint (1 / 2) (by norm_num)))),
+          ((Bᵢ i).tori.collar 0 (torusBase, halfSpacePoint (1 / 2) (by norm_num)))),
       (∀ v, A v = mfderiv (Cᵢ i).model (Sᵢ i).model
         (E.plugCoreCollarTransport h hlin d hs hI heq hc hn hρ hρ1 havρ i)
-        ((Bᵢ i).tori.collar 0 (torusBase, halfPoint (1 / 2) (by norm_num))) v) ∧
+        ((Bᵢ i).tori.collar 0 (torusBase, halfSpacePoint (1 / 2) (by norm_num))) v) ∧
       Orientation.map (Fin 3) A ((Cᵢ i).orientation.orientation
-        ((Bᵢ i).tori.collar 0 (torusBase, halfPoint (1 / 2) (by norm_num)))) =
+        ((Bᵢ i).tori.collar 0 (torusBase, halfSpacePoint (1 / 2) (by norm_num)))) =
         (Sᵢ i).orientation.orientation
         (E.plugCoreCollarTransport h hlin d hs hI heq hc hn hρ hρ1 havρ i
-          ((Bᵢ i).tori.collar 0 (torusBase, halfPoint (1 / 2) (by norm_num)))) := by
-  let p : Torus × EuclideanHalfSpace 1 := (torusBase, halfPoint (1 / 2) (by norm_num))
+          ((Bᵢ i).tori.collar 0 (torusBase, halfSpacePoint (1 / 2) (by norm_num)))) := by
+  let p : Torus × EuclideanHalfSpace 1 := (torusBase, halfSpacePoint (1 / 2) (by norm_num))
   let x := (Bᵢ i).tori.collar 0 p
   let τ := E.plugCoreCollarTransport h hlin d hs hI heq hc hn hρ hρ1 havρ i
   have hp : p ∈ halfCollarSource := by change (1 / 2 : ℝ) < 1; norm_num
@@ -264,4 +258,4 @@ theorem plugCoreCollarTransport_reversal_iff {i : Fin 2} {C1 : CompactCarrier.{u
   · intro hrev
     exact hcR.mpr (reversesBoundaryOrientation_congrOn hrev (eqOn_refl _ _) he.symm)
 
-end GC.Seifert.ElementaryPresentation
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation

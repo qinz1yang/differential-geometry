@@ -3,7 +3,6 @@ import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
 import Mathlib.Geometry.Manifold.VectorBundle.Tangent
 import Mathlib.Topology.VectorBundle.Riemannian
 
-
 noncomputable section
 
 open Bundle

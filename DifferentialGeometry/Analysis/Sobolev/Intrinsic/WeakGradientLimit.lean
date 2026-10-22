@@ -36,7 +36,6 @@ private lemma norm_le_mul_sqrt_inner (g : SmoothRiemannianMetric I M) (x : M) :
       (le_div_iff₀ hsqrt).2 (by simpa only [mul_comm] using h)
     _ = (Real.sqrt c)⁻¹ * Real.sqrt (g.inner x v v) := by ring
 
-
 theorem exists_ae_tendsto_of_summable_metric_steps [CompactSpace M] [T2Space M]
     (g : SmoothRiemannianMetric I M) (V : ℕ → ∀ x : M, TangentSpace I x)
     (hsum : (∑' n, eLpNorm (fun x => Real.sqrt
@@ -64,7 +63,6 @@ theorem exists_ae_tendsto_of_summable_metric_steps [CompactSpace M] [T2Space M]
   filter_upwards [hpoint] with x hx
   simpa only [G, dite_eq_left hx] using hx.choose_spec
 
-
 theorem eLpNorm_metric_sub_limit_le [CompactSpace M] [T2Space M]
     (g : SmoothRiemannianMetric I M) {V : ℕ → ∀ x : M, TangentSpace I x}
     {G W : ∀ x : M, TangentSpace I x}
@@ -91,7 +89,6 @@ theorem eLpNorm_metric_sub_limit_le [CompactSpace M] [T2Space M]
       (riemannianVolumeMeasure I M g) :=
     aestronglyMeasurable_of_tendsto_ae atTop hV h_tendsto
   exact Lp.eLpNorm_le_of_ae_tendsto hbound hV hG h_tendsto
-
 
 theorem exists_metricL2_limit_of_summable_steps [CompactSpace M] [T2Space M]
     (g : SmoothRiemannianMetric I M) (V : ℕ → ∀ x : M, TangentSpace I x)

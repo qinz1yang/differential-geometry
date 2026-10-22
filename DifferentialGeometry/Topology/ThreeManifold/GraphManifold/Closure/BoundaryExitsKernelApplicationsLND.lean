@@ -3,37 +3,17 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.RowsLin
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageSphereInhabitant74
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.ExitsKernelU74ApplicationsLND
 
-/-!
-# Compiled inhabitants of the boundary exits kernel (S³ singleton and S² × S¹ loop, `n = 0`)
-
-Lane S-LANDING (by S-LANDING2, suffix `_LND`), G6. `BoundaryExitsKernel_LND` (the plain-data mirror
-of the boundary landing exits `BoundaryLandingExits74b`) is inhabited, with no cusp component
-(`n = 0`, the degenerate boundary route of a closed member), on the two non-empty fixtures of the
-abstract assembler (lane S-JUNCTIONS):
-
-* **S³ singleton**: ONE zero domain (the whole sphere), empty slim / edge / circle stages, every
-  piece empty, `M₁ = ∅`;
-* **S² × S¹ loop**: no zero domain, ONE slim stage over `S¹` (parent `⊤`, source `X₂ = W`,
-  `D₃ = S¹`, whole `f₃`-preimage), empty edge / circle stages, `M₁ = W`, `M₂ = ∅`.
-
-Consumers: on each fixture the head `BoundaryExitsKernel_LND.rows_link` gives rows satisfying the
-plain form of `BoundaryRowsLink`. The cusp rows (`n ≥ 1`) are not exercised: they need the solid
-torus instance (lane S-SOLIDTORUS).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold.Assembly.FC39P0.X136
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X136
 
-/-- A stage whose parent is `⊥` and whose base is empty is identified with every map on the empty
-source. -/
 theorem stageIdentSrc_of_parent_bot_LND {k : ℕ} {W : CompactCarrier.{0}} {Bs : Type}
     [TopologicalSpace Bs] (Q : StageProj74 W k) [IsEmpty Q.Base] (hQ : Q.parent = ⊥)
     (q : W.Carrier → Bs) (ι : Q.Base → Bs) : StageIdentSrc_LND74 Q q ι ∅ :=
@@ -59,9 +39,6 @@ local instance isEmpty_edgeEmptyBaseBL_LND :
 local instance isEmpty_circleEmptyBaseBL_LND : IsEmpty (StageProj74.empty slimWc 2).Base :=
   inferInstanceAs (IsEmpty PEmpty.{1})
 
-/-! ## The S³ singleton -/
-
-/-- The plain data of the S³ singleton (`n = 0`): one zero domain `univ`, every piece empty. -/
 def sphereBoundaryData_LND : BoundaryExitsData_LND zeroW PUnit.{1} 0 (Fin 1) where
   q0 := fun _ => PUnit.unit
   q1 := fun _ => PUnit.unit
@@ -86,7 +63,6 @@ def sphereBoundaryData_LND : BoundaryExitsData_LND zeroW PUnit.{1} 0 (Fin 1) whe
   cuspFront := fun i => i.elim0
   cuspFn := fun i => i.elim0
 
-/-- **The boundary exits kernel of the S³ singleton**. -/
 def sphereBoundaryKernel_LND :
     BoundaryExitsKernel_LND sphereBoundaryData_LND (fun i => i.elim0) where
   Et := BoundaryTori.empty zeroW
@@ -128,16 +104,12 @@ def sphereBoundaryKernel_LND :
   remainder_eq := (empty_sdiff _).symm
   remainder_sat := (empty_inter _).symm
 
-/-- **Consumer on the S³ singleton**: the head gives rows with ONE zero piece (the whole sphere),
-`M₁ = ∅` and `M₃ = ∅`. -/
 theorem sphere_boundaryKernel_rows_LND :
     ∃ Rw : FC39RowsV2 zeroW (BoundaryTori.empty zeroW),
       Rw.zero.count = 1 ∧ (∀ k, range (Rw.zero.piece k).map = univ) ∧
       regionM1 Rw.zero Rw.cusp = ∅ ∧ regionM3 Rw.slim Rw.edge = ∅ := by
   obtain ⟨Rw, ⟨σ, hσ⟩, -, -, -, -, h1, -, h3⟩ := sphereBoundaryKernel_LND.rows_link
   exact ⟨Rw, Fin.equiv_iff_eq.1 ⟨σ⟩, fun k => (hσ k).1, h1, h3⟩
-
-/-! ## The S² × S¹ loop -/
 
 theorem empty_inter_inter_LND {α : Type*} (s t : Set α) : (∅ : Set α) = ∅ ∩ s ∩ t := by simp
 
@@ -147,8 +119,6 @@ theorem univ_eq_inter_preimage_LND {α β : Type*} (f : α → β) :
 theorem univ_eq_compl_interior_fin0_LND {α : Type*} [TopologicalSpace α] (f g : Fin 0 → Set α) :
     (univ : Set α) = (interior ((⋃ k, f k) ∪ ⋃ i, g i))ᶜ := by simp
 
-/-- The plain data of the S² × S¹ loop (`n = 0`): no zero domain, `X₂ = W`, `D₃ = S¹`, the slim
-piece is `W`, every other piece empty. -/
 def slimLoopBoundaryData_LND : BoundaryExitsData_LND slimWc Circle 0 (Fin 0) where
   q0 := fun _ => 1
   q1 := fun _ => 1
@@ -173,8 +143,6 @@ def slimLoopBoundaryData_LND : BoundaryExitsData_LND slimWc Circle 0 (Fin 0) whe
   cuspFront := fun i => i.elim0
   cuspFn := fun i => i.elim0
 
-/-- **The boundary exits kernel of the S² × S¹ loop**: ONE slim stage over `S¹` with source
-`X₂ = W`, identified with `f₃` by `ι = id`; empty edge / circle stages. -/
 def slimLoopBoundaryKernel_LND :
     BoundaryExitsKernel_LND slimLoopBoundaryData_LND (fun i => i.elim0) where
   Et := BoundaryTori.empty slimWc
@@ -217,8 +185,6 @@ def slimLoopBoundaryKernel_LND :
   remainder_eq := (empty_sdiff _).symm
   remainder_sat := (empty_inter _).symm
 
-/-- **Consumer on the S² × S¹ loop**: the head gives rows whose slim union is `W`, with ONE slim
-piece the whole `f₃`-preimage of the single component of `D₃ = S¹`, `M₁ = W`, `M₂ = ∅`. -/
 theorem slimLoop_boundaryKernel_rows_LND :
     ∃ Rw : FC39RowsV2 slimWc (BoundaryTori.empty slimWc),
       Rw.slim.union = univ ∧
@@ -228,4 +194,4 @@ theorem slimLoop_boundaryKernel_rows_LND :
   obtain ⟨Rw, -, -, hs, -, -, h1, h2, -⟩ := slimLoopBoundaryKernel_LND.rows_link
   exact ⟨Rw, hs.1, hs.2, h1, h2⟩
 
-end GC.GraphManifold.Assembly.FC39P0.X136
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X136

@@ -5,19 +5,6 @@ import DifferentialGeometry.Geometry.Hyperbolic.HaarCovolume
 import DifferentialGeometry.Geometry.Hyperbolic.ThinRegionCharts
 import DifferentialGeometry.Geometry.Curvature.Metric.SectionalIdentity
 
-/-!
-# HG03：消去 uniformization 前提 (U)（O-HG-HG03 G2，后缀 `_HG03`）
-
-`exists_truncation_of_peripheral_HG03`：对 `H : FiniteVolumeHyperbolicModel`，用 donor 的
-normalized universal cover（曲率 −1/4 rescale 到 −1，deck 群经 `projectiveOrthogonalGroupEquiv`
-进 `PO 3 1`）给出 G1 的全部 (U) 数据：离散（`exists_normalizedUniversalCoverThinRegionCharts`）、
-free（`isCancelSMul_projective_range_…`）、fundamental domain + covolume < ∞（`HaarCovolume`）、
-`e = normalizedUniversalCoverProjectiveQuotientHomeomorph`、`e ∘ πΓ` = projection（local diffeo，
-度量系数 `(-(-1/4))⁻¹ = 4`）。剩下的唯一显式前提是 (P)：对**每个** uniformization
-（normalized Γ 依赖 basepoint 与正交基的内部选择，所以对所有 Γ 量化），每个 parabolic
-不动点的周边稳定子共轭后恰为满秩平移格。(P) 由 G3（free action + orientation）消去。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -55,7 +42,6 @@ private theorem curvature_identity_HG03 (H : FiniteVolumeHyperbolicModel.{u})
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-/-- HG03 producer，唯一显式前提 = 周边格条件 (P)（对所有 uniformization 量化）。 -/
 theorem exists_truncation_of_peripheral_HG03 (H : FiniteVolumeHyperbolicModel.{u})
     (hper : ∀ (Γ : Subgroup (PO 3 1)) [DiscreteTopology Γ] [IsCancelSMul Γ (HUpper 3)]
       [HasFundamentalDomain Γ (PO 3 1)], covolume Γ (PO 3 1) ≠ ⊤ →
@@ -141,23 +127,5 @@ theorem exists_truncation_of_peripheral_HG03 (H : FiniteVolumeHyperbolicModel.{u
     rw [hproj, normalizedUniversalCoverProjection_inner g H.complete (-1 / 4) hκ o hsec i p v w]
     norm_num
   exact truncation_of_hypotheses_HG03 H σ.range hcov' e he hmetric (hper σ.range hcov' e he)
-
-/-- consumer（ch12 D-R3-20 形状）：(P) 的族 ⇒ ch12 的 binder
-`∀ H : FiniteVolumeHyperbolicModel.{u}, Nonempty (HyperbolicTruncation H)`。 -/
-example (hfam : ∀ H : FiniteVolumeHyperbolicModel.{u},
-    ∀ (Γ : Subgroup (PO 3 1)) [DiscreteTopology Γ] [IsCancelSMul Γ (HUpper 3)]
-      [HasFundamentalDomain Γ (PO 3 1)], covolume Γ (PO 3 1) ≠ ⊤ →
-      ∀ e : Q[Γ] ≃ₜ H.Carrier, IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ (e ∘ π[Γ]) →
-      ∀ ξ : HyperbolicBoundary.BoundaryH 3,
-        CuspCorrespondence.IsCuspCenter (Nat.le_add_left 1 2) Γ ξ → ∃ a : PO 3 1,
-          (HyperbolicBoundary.poBoundaryMulAction (Nat.le_add_left 1 2)).smul a ξ =
-            MobiusBoundary.ptInfty ∧
-          ∃ (Λ : Submodule ℤ (Horizontal 2)) (hΛ : DiscreteTopology Λ),
-            letI := hΛ
-            IsZLattice ℝ Λ ∧
-              (endStabilizer (Nat.le_add_left 1 2) Γ {ξ}).map (MulAut.conj a).toMonoidHom =
-                TranslationLattices.latticeGroup Λ) :
-    ∀ H : FiniteVolumeHyperbolicModel.{u}, Nonempty (HyperbolicTruncation H) :=
-  fun H => exists_truncation_of_peripheral_HG03 H (hfam H)
 
 end DifferentialGeometry.Geometry.Hyperbolic

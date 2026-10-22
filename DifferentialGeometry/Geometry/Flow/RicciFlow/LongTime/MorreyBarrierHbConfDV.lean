@@ -1,20 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MorreyBarrierHbDegDV
 
-/-!
-# G6″（S-A10-DERIV，Route W）：G6′ 的共形版——`hbdry` 带 `Q` 的闭盘共形前提
-
-与 `MorreyBarrierHbDegDV.lean`（G6′）完全相同，唯一区别：`hbdry` 的量化里（degree-one 之后）再加
-前提 `∀ z ∈ closedBall 0 1, DiskMapConformalAt (postMetric F.observation t₀)
-(Subtype.val ∘ Q) z`——S-A10-BOUNDARY 的 `boundary_integral_le_BD` / `_TBD`
-要求 `hconf`，而 `exists_ambient_window_bound_deg_DV` 对**同一个** `Q` 已产出闭盘共形 `hconfA`
-（关于 `Gw t₀`；经 `hG₀` 换成 `postMetric`），在内部调用时喂入。
-`hbdry` 因此比 G6′ 的更弱，G6″ 严格强于 G6′；consumer `…_of_conf_DV` 用 G6″ 重新证明 G6′ 的陈述。
-
-本文件只 import G6′ 并复用其 `exists_ambient_window_bound_deg_DV`（不重复证明），所以只有主定理与
-consumer 两个声明。结论仍是 `false_of_morreyAreaS_transport_IF` 的 `hbar` 子句逐字。不引入新 def /
-structure / 具名 Prop。
--/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -23,29 +8,16 @@ open DifferentialGeometry.Topology DifferentialGeometry.Analysis
 open DifferentialGeometry.Geometry.Curvature
 open scoped Topology ContDiff Bundle Manifold
 
-namespace GC.LongTime
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology GC.LongTime.CuspP1
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.RicciFlow.LongTime
 open TopologicalSpace DifferentialGeometry.Geometry DifferentialGeometry.Geometry.MinimalSurface
 
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {δ' : ℝ → ℝ}
 
-/-- **G6″ 主定理（degree-one + 共形版 `hb` 端到端）.**  `t₀ ∉ E`（`T ≤ t₀`）处的 barrier 子句，逐字为
-`false_of_morreyAreaS_transport_IF` 的 `hbar`（`c = H.scalarShift`）。
-
-输入：
-* `H : AnalyticSurgeryProfile F δ'`（`scalar_lower`）；
-* window 数据（O-IFACE A.5 rev3，与 `morreyAreaS_barrier_of_window_IF` 的参数逐个相同）；
-* `hder`：window 度量族 `Gw` 在 `t₀` 满足 `∂_t Gw = −2 Ric(Gw t₀)`（逐点，所有 `x`）；
-* `_HC` 的 confined Morrey 盘（`let U δ hδ hU G` 与 `_HC` / GAUSS G4 同形；只取需要的条款
-  `hγγ hsm hMor hrange hloc`）；
-* `hbdry`：对每个精确光滑迹 `(v, Q, φ)`（`v = q` 或其反射，`Q` 光滑延拓，`φ` 光滑单调，
-  `φ (θ + 2π) = φ θ + 1`（degree one），`Q ∘ circleMap = γU ∘ φ`，**`Q` 闭盘共形**
-  `DiskMapConformalAt (postMetric F.observation t₀) (val ∘ Q) z`），边界曲率项减 flux 项 `< π`
-  （BOUNDARY G5：`∫k < D/4`、`|f| < D/4`，经 G6 的 `sub_lt_pi_of_boundary_bounds_DV`）。 -/
 theorem morreyAreaS_barrier_of_confined_morrey_HC_conf_DV
     (H : AnalyticSurgeryProfile F δ')
     (W : (t : ℝ) → Set (postStage F.observation t).Carrier) (T : ℝ)
@@ -162,9 +134,6 @@ theorem morreyAreaS_barrier_of_confined_morrey_HC_conf_DV
   rw [hAreaEq]
   linarith [hbound]
 
-/-- Consumer：G6′（`MorreyBarrierHbDegDV.lean`）的陈述——`hbdry` **不带**共形前提——由 G6″
-重新得到：此时 `hbdry` 更强，调用 G6″ 时丢弃共形前提即可
-（`fun v Q φ hv hext hφ hm hdeg htr _ => hbdry v Q φ hv hext hφ hm hdeg htr`）。 -/
 theorem morreyAreaS_barrier_of_confined_morrey_HC_of_conf_DV
     (H : AnalyticSurgeryProfile F δ')
     (W : (t : ℝ) → Set (postStage F.observation t).Carrier) (T : ℝ)
@@ -234,4 +203,4 @@ theorem morreyAreaS_barrier_of_confined_morrey_HC_of_conf_DV
     hΦ₀ hι hder a ha ρ hρ hW γU q hγγ hsm hMor hrange hloc
     (fun v Q φ hv hext hφ hm hdeg htr _ => hbdry v Q φ hv hext hφ hm hdeg htr)
 
-end GC.LongTime
+end DifferentialGeometry.RicciFlow.LongTime

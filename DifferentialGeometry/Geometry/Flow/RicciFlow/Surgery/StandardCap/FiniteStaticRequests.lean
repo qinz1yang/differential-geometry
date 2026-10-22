@@ -5,7 +5,7 @@ noncomputable section
 open Set Function TopologicalSpace Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Metric
 open scoped Manifold ContDiff Topology ENNReal
-namespace DifferentialGeometry.PDE.RicciFlow.StandardCap.StaticRequest
+namespace DifferentialGeometry.RicciFlow.StandardCap.StaticRequest
 
 def baseline : StaticRequest := ⟨1, 0, 1, by norm_num, by norm_num⟩
 
@@ -103,4 +103,4 @@ theorem IsSatisfied.of_mem_combineWithLoss {ps : List (StaticRequest × ℝ)}
   have hweak := h.mono g Q hQ U J hJ hinj p (withLoss_dominatedBy_combineWithLoss hP)
   exact ⟨hweak.mono g Q hQ U J hJ hinj p (dominatedBy_withLoss P A),
     consumerNorm_lt P A hA hweak.2.2 hcomparison⟩
-end DifferentialGeometry.PDE.RicciFlow.StandardCap.StaticRequest
+end DifferentialGeometry.RicciFlow.StandardCap.StaticRequest

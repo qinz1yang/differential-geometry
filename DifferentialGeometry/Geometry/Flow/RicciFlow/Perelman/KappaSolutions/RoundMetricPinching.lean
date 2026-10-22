@@ -1,11 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.Scalar
+import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.Scalar
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.MetricRicciDifference
-
 
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Set
 open DifferentialGeometry.Geometry.Curvature
@@ -51,7 +50,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [BoundarylessManifold I M]
-
 
 theorem metric_ricci_pinching_of_relative_two_jets
     (g h : SmoothRiemannianMetric I M) (hdim : Module.finrank ℝ E = 3)
@@ -100,7 +98,6 @@ theorem metric_ricci_pinching_of_relative_two_jets
     nlinarith
   · have hupper := (abs_le.mp (hm0.trans hm1)).2
     nlinarith
-
 
 theorem metric_ricci_pinching_eventually_of_round_convergence [CompactSpace M]
     (gSeq : ℕ → SmoothRiemannianMetric I M) (g : SmoothRiemannianMetric I M)
@@ -151,4 +148,4 @@ theorem metric_ricci_pinching_eventually_of_round_convergence [CompactSpace M]
   have hlow := (abs_le.mp hs').1
   linarith
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

@@ -4,31 +4,6 @@ import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.ManifoldDer
 import DifferentialGeometry.Topology.Manifold.InjectiveLocalDiffeomorph
 import DifferentialGeometry.Geometry.Metric.Pullback.FiniteCoefficients
 
-/-!
-# LFR10, embedding clause: the comparison maps are buffered embeddings
-
-Blueprint 207A, LFR10 (`prop:collapse-actual-buffered-embeddings`, A:25488–25555), embedding
-clause. `(N, G, p)` complete with a `C^n` metric `G` (`2 ≤ n`) whose distance is its Riemannian
-distance; `(X i, g i)` complete smooth manifolds carrying their Riemannian distance; `C^m` maps
-`f i : N → X i` (`3 ≤ m`) on open sets `U i` that eventually contain every compact set, with
-`f i p = q i`, chart `C²` convergence `f_i^* g_i → G` (in the extended charts of `N`), pointed
-distortion `→ 0` on every ball, and an injectivity radius lower bound on every ball around `q i`.
-Then for every `R`, eventually `f i` restricted to `B(p, R)` is a `C^m` diffeomorphism onto its
-open image.
-
-* `injective_mfderiv_of_pullback_pos`, `eventually_injective_mfderiv_of_chart_convergence`
-  (**G10c input**): positive pulled-back chart coefficients give an injective differential;
-  `C⁰` chart convergence to the positive definite `chartCoeff G` gives this eventually on every
-  compact set.
-* `eventually_exists_partialDiffeomorph_ball` (**LFR10, embedding clause, kernel**): the route of
-  A:25520–25534 — local diffeomorphism by the finite-order inverse function theorem
-  (`ContMDiffOn.isLocalDiffeomorphOn_of_isInvertible_mfderiv`); injectivity: two points with
-  the same image are `ε_i`-close, LFR09 (`exists_short_geodesics_of_contMDiffRiemannianMetric`)
-  joins them by a short chart geodesic of `f_i^* g_i`, and the loop lemma G10b
-  (`eq_of_pullback_geodesic_loop`) shows it is constant; an injective local diffeomorphism is a
-  partial diffeomorphism onto its image (`exists_partialDiffeomorph_of_injOn`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -47,12 +22,9 @@ open DifferentialGeometry.Geometry.MetricSmoothing (chartCoeff chartCoeff_pos co
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-/-- An injective endomorphism of a finite-dimensional space is invertible. -/
 theorem isInvertible_of_injective_endo {T : E →L[ℝ] E} (hT : Injective T) : T.IsInvertible :=
   ⟨(LinearEquiv.ofInjectiveEndo (T : E →ₗ[ℝ] E) hT).toContinuousLinearEquiv, by ext a; rfl⟩
 
-/-- **G10c, pointwise.** If the coefficients of `f^* g` in the chart at `z` are positive at `u`,
-then the differential of `f` at the point `(extChartAt z)⁻¹ u` is injective. -/
 theorem injective_mfderiv_of_pullback_pos {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
     [IsManifold I ∞ M] {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
     (g : SmoothRiemannianMetric I M) {f : N → M} (z : N) {u : E}
@@ -85,9 +57,6 @@ theorem injective_mfderiv_of_pullback_pos {M : Type*} [TopologicalSpace M] [Char
   rw [ha, map_zero] at h
   exact lt_irrefl _ h
 
-/-- **G10c, eventual form.** `C⁰` convergence, in every extended chart of `N`, of the
-coefficients of `f_i^* g_i` to the positive definite coefficients `chartCoeff G` gives,
-eventually, an injective differential of `f i` at every point of a compact set. -/
 theorem eventually_injective_mfderiv_of_chart_convergence
     {X : ℕ → Type*} [∀ i, TopologicalSpace (X i)] [∀ i, ChartedSpace H (X i)]
     [∀ i, IsManifold I ∞ (X i)] (g : ∀ i, SmoothRiemannianMetric I (X i))
@@ -153,14 +122,6 @@ theorem eventually_injective_mfderiv_of_chart_convergence
   obtain ⟨z, hzt, hxz⟩ := mem_iUnion₂.mp (hCt hx)
   exact hi z hzt x hxz
 
-/-- **LFR10, embedding clause (kernel).** `(N, G, p)`: a complete manifold whose distance is the
-Riemannian distance of the `C^n` metric `G`, `2 ≤ n`. `(X i, g i)`: complete smooth manifolds
-carrying their Riemannian distance. `f i : N → X i` is `C^m` (`3 ≤ m`) on the open set `U i`,
-every compact set lies eventually in `U i`, `f i p = q i`, the chart coefficients of `f_i^* g_i`
-converge in `C²` on compact subsets of every extended chart target of `N` to those of `G`, the
-distortion of `f i` on every ball `B(p, S)` tends to `0`, and on every ball `B(q i, S)` the
-exponential maps of `g i` are eventually injective on a common radius. Then for every `R`,
-eventually `f i` restricted to `B(p, R)` is a `C^m` diffeomorphism onto its open image. -/
 theorem eventually_exists_partialDiffeomorph_ball
     {N : Type*} [MetricSpace N] [ChartedSpace H N] [IsManifold I ∞ N] [CompleteSpace N]
     {n : ℕ∞ω} (G : ContMDiffRiemannianMetric I n E (TangentSpace I : N → Type _))
@@ -200,17 +161,14 @@ theorem eventually_exists_partialDiffeomorph_ball
   have hm3 : (2 : ℕ∞ω) + 1 ≤ m := by exact_mod_cast (show 2 + 1 ≤ m by omega)
   have : IsManifold I m N := IsManifold.of_le (n := ∞) (by exact_mod_cast le_top)
   have : ∀ i, IsManifold I m (X i) := fun i => IsManifold.of_le (n := ∞) (by exact_mod_cast le_top)
-  -- buffers
   set W : Set N := ball p (R + 1) with hW_def
   have hWsub : W ⊆ closedBall p (R + 2) :=
     (ball_subset_closedBall).trans (closedBall_subset_closedBall (by linarith))
   have hWsub1 : W ⊆ closedBall p (R + 1) := ball_subset_closedBall
   have hWU := hUK _ (isCompact_closedBall p (R + 2))
-  -- injective differentials on the closed `(R + 1)`-ball (G10c)
   have hinjd := eventually_injective_mfderiv_of_chart_convergence g G hn f U hUo hUK
     (fun i => (hf i).of_le hm1) (fun z K hK hKt => (hconv z K hK hKt).mono_order (Nat.zero_le 2))
     (isCompact_closedBall p (R + 1))
-  -- LFR09: short chart geodesics of `f_i^* g_i`
   have hb : ∀ z : N, ∀ᶠ i in atTop, ContDiffOn ℝ 2
       (pullbackMetricCoefficients (g i) (f i ∘ (extChartAt I z).symm))
       ((extChartAt I z).target ∩ (extChartAt I z).symm ⁻¹' W) := by
@@ -228,9 +186,7 @@ theorem eventually_exists_partialDiffeomorph_ball
       G hn hG (fun i z => pullbackMetricCoefficients (g i) (f i ∘ (extChartAt I z).symm))
       isOpen_ball hb (fun z K hK hKs => hconv z K hK (hKs.trans inter_subset_left))
       (isCompact_closedBall p R) (closedBall_subset_ball (by linarith))
-  -- a common injectivity radius on `B(q i, R + 2)`
   obtain ⟨ι, hι, hinjexp⟩ := hinjrad (R + 2)
-  -- the distortion threshold
   set ε : ℝ := min (min τ 1) (ι / (L + 1)) with hε_def
   have hε : 0 < ε := lt_min (lt_min hτ one_pos) (div_pos hι (by linarith))
   have hετ : ε ≤ τ := (min_le_left _ _).trans (min_le_left _ _)
@@ -245,7 +201,6 @@ theorem eventually_exists_partialDiffeomorph_ball
   filter_upwards [hWU, hinjd, hgeo, hinjexp, hdist (R + 1) ε hε] with i hWi hinji hgeoi hexpi
     hdisti
   have hRW : ball p R ⊆ W := ball_subset_ball (by linarith)
-  -- injectivity on `B(p, R)` (LFR09 + G10a + G10b)
   have hinjOn : InjOn (f i) (ball p R) := by
     intro x hx y hy hxy
     have hpW : p ∈ W := mem_ball_self (by linarith [lt_of_le_of_lt dist_nonneg hx])
@@ -296,7 +251,6 @@ theorem eventually_exists_partialDiffeomorph_ball
       hloop hι hspeed (hexpi _ hmid)
     rw [h0, h1] at hγ01
     exact e.injOn hxs hys hγ01
-  -- local diffeomorphism on `B(p, R)` (finite-order inverse function theorem)
   have hloc : IsLocalDiffeomorphOn I I m (f i) (ball p R) :=
     ContMDiffOn.isLocalDiffeomorphOn_of_isInvertible_mfderiv
       ((hf i).mono ((hRW.trans hWsub).trans hWi)) isOpen_ball hm1

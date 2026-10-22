@@ -4,19 +4,15 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HCollar_S92
 
 set_option autoImplicit false
 
-/-!
-# CH12-S98 / G2c: `wbN_S98` — the N-level W-B assembly (R3 + S81 hRef + S82 core + S92 collar)
--/
-
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric
 open Set TopologicalSpace Manifold
 open scoped Manifold ContDiff Topology ENNReal
 universe u
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 private theorem wbN_metric_bounds (r h p η : ℝ) (hr : 0 < r) (hh : 0 ≤ h)
     (hη : η ≤ 1 / 2) (habs : |r⁻¹ * p - h| ≤ η * h) :
@@ -108,7 +104,6 @@ theorem wbN_S98 (H : FiniteVolumeHyperbolicModel.{u}) {R ε : ℝ} (k : ℕ) (hR
   have hηupper : 1 + η₀ ≤ 2 := by
     have hhalf : η₀ ≤ 1 / 2 := hη1
     linarith only [hhalf]
-  -- two-sided metric bound on `↥U`
   have hbd : ∀ r ∈ Icc t (2 * t), ∀ x : U, ∀ v : TangentSpace (𝓡 3) x,
       (1 / 2) * (r * H.metric.inner x v v) ≤ (pullbackRestrict_S57 H (g r) f U hF hinj).inner x v v ∧
       (pullbackRestrict_S57 H (g r) f U hF hinj).inner x v v ≤
@@ -215,4 +210,4 @@ theorem wbN_S98 (H : FiniteVolumeHyperbolicModel.{u}) {R ε : ℝ} (k : ℕ) (hR
       (ballLevel_succ_subset_S82_trans H U hR (k + 1) hy))) (min_le_right _ _))
     j hj s hs ⟨p, hpU⟩ (ball_subset_ballLevel_S82 H U hR (k + 1) (x := ⟨p, hpU⟩) hp)
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

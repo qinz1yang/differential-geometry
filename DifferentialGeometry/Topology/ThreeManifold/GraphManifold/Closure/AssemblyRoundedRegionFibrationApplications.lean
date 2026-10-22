@@ -1,34 +1,21 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyRoundedRegionFibration
 
-/-!
-# Consumers of FC42 packet T2: the rounded circle region as finitely many circle-fibred pieces
-
-* `CircleRegion.exists_roundedRegion_pieces` (consumer of T2a and T2b): the rounded circle region is a
-  finite disjoint union of `PieceEmbedding`s, in the output shape of B1-interior
-  (`exists_pieces_of_interior_sublevel`, here for `f = rounding ∘ proj` on `domain`), each carrying a
-  circle fibration over a compact surface, with boundary the preimage of the base boundary;
-* `CircleRegion.rawPiece_of_roundedRegionPiece_of_boundaryTori` (consumer of the Raw constructor): with
-  any boundary-torus family of the piece exhausting its boundary, the piece is a Raw piece in the
-  `hpiece` format of B3 (`exists_rawGraphPresentation_of_regularCutData`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 namespace CircleRegion
 
 variable {W : CompactCarrier.{u}} (R : CircleRegion W)
 
-/-- **The rounded circle region in pieces.** -/
 theorem exists_roundedRegion_pieces :
     ∃ (m : ℕ) (P : Fin m → PieceEmbedding W),
       (⋃ k, range (P k).map) = {x | x ∈ R.domain ∧ R.roundedFunction x ≤ 0} ∧
@@ -46,7 +33,6 @@ theorem exists_roundedRegion_pieces :
   · intro k k' hkk'
     exact R.pairwise_disjoint_range_roundedRegionPiece (e.symm.injective.ne hkk')
 
-/-- **Raw piece from boundary tori.** -/
 theorem rawPiece_of_roundedRegionPiece_of_boundaryTori (j : ConnectedComponents R.roundedBase)
     {n : ℕ} (E : BoundaryTori (R.roundedRegionPiece j).toCarrier n)
     (hb : (R.roundedRegionPiece j).toCarrier.model.boundary
@@ -60,4 +46,4 @@ theorem rawPiece_of_roundedRegionPiece_of_boundaryTori (j : ConnectedComponents 
 
 end CircleRegion
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

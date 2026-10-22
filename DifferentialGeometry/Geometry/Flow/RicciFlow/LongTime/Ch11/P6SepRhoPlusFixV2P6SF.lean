@@ -1,78 +1,31 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HscaleKSepRhoP6HN
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6KdataRescaleP6X3
 
-/-!
-# (SEP-ρ⁺)′：天花板统一在 seed 时刻 `T_n`，由已登记 haccuracy 付款（O-CH11-SEPFIX G1，后缀 `_P6SF`）
-
-R-C11-22 F-22-3/4/7（D-22-3/4/7）与 R-C11-21 D-21-3/4 的落实。记 `N = n+1`，`c n = r n²`，
-原尺度 seed 时刻 `Tno`，K 帧 `Tn = Tno/c`，`ρ̂ := (q.rescale_P6N c).neckRadius`（`ρ̂(Tn)⁻² = c·ρ(Tno)⁻²`）。
-
-**(SEP-ρ⁺)′（更正形，内联陈述，无 def）**
-* 原尺度（J6 形）：`N·max(N/c, (ρ(Tno)²)⁻¹) ≤ S`（records `tᵢ ≥ max T₀ (c·(σ − L/R))`）。
-* K 帧（kernel / SLICE 形）：`N·max(N, ρ̂(Tn)⁻²) ≤ Ŝ`，`Ŝ = c·S`；两形由树内 `hscaleK_rescale_P6X3`
-  互通（`sepK_iff_orig_P6SF` 为其纯实数等价）。
-* 与旧 (SEP-ρ⁺)（HNOT）的差异：(a) 天花板 `ρ̃(t n = σ)` ↦ `ρ(Tno)`（同 KTRUNC `tK := Tn`、`hslabKT`
-  阈值、`Qs_loc` 同一 Q）；(b) 原尺度 `max` 的第一支是 `N/c`（旧"两边同缩放"说法错误，R-C11-22 A3②）；
-  (c) 删除 "`R n > n+1` ⇒ 原始绝对窗 → 0" 推导（原始窗 = `c·B/R̂`，A3①），改为**相对时间前瞻**
-  `late_of_window_P6SF`（消费时刻原尺度 ∈ `(3Tno/4, Tno]`）。新 ⇒ 旧：`sepRhoPlus_old_of_new_P6SF`；
-  旧 ⇏ 新（`ρ` 在 `(σ, Tno]` 有跳即反例，A6②）。
-
-**来源（四条）**
-* `sepRhoPlus'_of_recent_P6SF`：单 record，`nominal ≤ η·ρ(T)`、`2η²N ≤ 1` ⇒ `N·ρ(T)⁻² ≤ S`
-  （recent 路线；`recenter_scale_comparison` + `scale_eq`）。
-* **`sepRhoPlus'_of_accuracy_P6SF`（主）**：已登记 haccuracy（`δ(u)²ρ(u) < ρ(2u)/(u+1)`，
-  `recentCutoffSupply_of_accuracy_C11RC` 的前提 / A12OfP6ObsC11A 的 `hscale`；δ 由
-  `exists_decaying_commonProfile_sq_mul_lt_and_diagonal` 构造）的 c 帧形 + antitone + recenter@tᵢ +
-  `T ≤ 2tᵢ` + `N ≤ c·T` ⇒ `N·ρ(T)⁻² ≤ S`。窗口 / 未来 records 一并覆盖（`2tᵢ ≥ T` ⇒ `ρ(2tᵢ) ≤ ρ(T)`）。
-* `sepRhoPlus'_of_construction_P6SF`（备用）：C12-7′c (i) `2·(c t)·δ(t′)⁴ρ(t′)² ≤ ρ(t)²`（`t′ ≤ t ≤ 2t′`）。
-* `c127c_of_accuracy_P6SF`：haccuracy ⇒ C12-7′c (i)（`2t ≤ 4t′ ≤ (t′+1)²`）。
-
-**adapter**：A1/A3 `hscaleK_of_accuracy_P6SF`（kernel / SLICEDICH `hscaleK` 槽，`T₀ n := Tn − 1/2` 由
-`hT₀_seed_P6SF` 付 kernel `hT₀`）；A2 `sepRhoPlusK_branch_of_accuracy_P6SF`（SLICE-BCBD3 G8″ `hsepρ`，
-`ρs n := fun _ => ρ̂(Tn)`，窗口支 + 年轻 cap 支）；A4 `hpastJ6_of_accuracy_P6SF` / `j6_of_accuracy_P6SF`
-（KTRUNC2c `j6Loc_of_sepRhoPlus_P6KT2c` 的 `hpast` / J6 ∀ n 形，小 n 由 `late_of_Ldomain_P6SF` 覆盖）。
--/
-
 set_option autoImplicit false
-
-/-! CX-WIRE 新文件修订：保留原件声明与证明，修复风格并保留冻结旧源。
-原文“已登记 haccuracy”仅指已有条件接口；actual q₀ 的该条件仍待 C12-7′c。
-本文件未生产全局 recenter 或 actual haccuracy；late adapter 另交新文件。
-不要同时 import/register 原版与 V2，以免同名声明重复。 -/
 
 noncomputable section
 
 open Set Filter Function
 open scoped NNReal Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-! ### §0 纯实数 -/
-
-/-- `2x ≤ (x/2+1)²`（`_P6SF`）。 -/
 theorem two_mul_le_sq_half_add_one_P6SF (x : ℝ) : 2 * x ≤ (x / 2 + 1) ^ 2 := by
   nlinarith [sq_nonneg (x / 2 - 1)]
 
-/-- `N·a ≤ ρT²`（`a > 0`）⇒ `N·(ρT²)⁻¹ ≤ a⁻¹`（`_P6SF`）。 -/
 theorem mul_inv_sq_le_inv_P6SF {N a ρT : ℝ} (ha : 0 < a) (hρT : 0 < ρT)
     (h : N * a ≤ ρT ^ 2) : N * (ρT ^ 2)⁻¹ ≤ a⁻¹ := by
   rw [← div_eq_mul_inv, div_le_iff₀ (pow_pos hρT 2), inv_mul_eq_div, le_div_iff₀ ha]
   exact h
 
-/-- **K 帧 ⇔ 原尺度（`_P6SF`）**：`c > 0`、`Ŝ = c·S` 时 `A·max(B, c·X) ≤ c·S ↔ A·max(B/c, X) ≤ S`
-（R-C11-22 A3②：`max` 里的 `N` 不随两边同缩放）。 -/
 theorem sepK_iff_orig_P6SF {A B X S c : ℝ} (hc : 0 < c) :
     A * max B (c * X) ≤ c * S ↔ A * max (B / c) X ≤ S := by
   have hmax : max B (c * X) = c * max (B / c) X := by
     rw [mul_max_of_nonneg _ _ hc.le, mul_div_cancel₀ B hc.ne']
   rw [hmax, mul_left_comm, mul_le_mul_iff_of_pos_left hc]
 
-/-! ### §1 相对时间前瞻（R-C11-22 A3⑤） -/
-
-/-- **前瞻（`_P6SF`，PROVED）**：`Tn = Tno/c`、`2c < Tno`、K 帧窗口 `Tn − 1/2 ≤ σ − B/R`（hgapJ / hPN
-`hwin`）⇒ 窗内消费时刻 `v` 的原尺度 `c·v > 3Tno/4`。 -/
 theorem late_of_window_P6SF {c Tno Tn σ R B v : ℝ} (hc : 0 < c) (hTn : Tn = Tno / c)
     (h2 : 2 * c < Tno) (hwin : Tn - 1 ^ 2 / 2 ≤ σ - B / R) (hv : σ - B / R ≤ v) :
     3 * Tno / 4 < c * v := by
@@ -82,7 +35,6 @@ theorem late_of_window_P6SF {c Tno Tn σ R B v : ℝ} (hc : 0 < c) (hTn : Tn = T
   have h1 : c * (Tn - 1 ^ 2 / 2) ≤ c * v := mul_le_mul_of_nonneg_left (hwin.trans hv) hc.le
   linarith
 
-/-- 前瞻的闭区间形（`_P6SF`）：另有 `v ≤ Tn` 时 `c·v ∈ (3Tno/4, Tno]`。 -/
 theorem late_mem_of_window_P6SF {c Tno Tn σ R B v : ℝ} (hc : 0 < c) (hTn : Tn = Tno / c)
     (h2 : 2 * c < Tno) (hwin : Tn - 1 ^ 2 / 2 ≤ σ - B / R) (hv : σ - B / R ≤ v) (hvT : v ≤ Tn) :
     c * v ∈ Ioc (3 * Tno / 4) Tno := by
@@ -90,15 +42,12 @@ theorem late_mem_of_window_P6SF {c Tno Tn σ R B v : ℝ} (hc : 0 < c) (hTn : Tn
   have h := mul_le_mul_of_nonneg_left hvT hc.le
   rwa [hTn, mul_div_cancel₀ Tno hc.ne'] at h
 
-/-- 前瞻序列形（`_P6SF`）：`hwin : ∀ T > 0, ∀ᶠ k, Tn − 1/2 ≤ σ − T/R`（hgapJ 逐字）。 -/
 theorem late_of_window_seq_P6SF {c Tno Tn σ R : ℕ → ℝ} (hc : ∀ k, 0 < c k)
     (hTn : ∀ k, Tn k = Tno k / c k) (h2 : ∀ k, 2 * c k < Tno k)
     (hwin : ∀ T : ℝ, 0 < T → ∀ᶠ k in atTop, Tn k - 1 ^ 2 / 2 ≤ σ k - T / R k) :
     ∀ B : ℝ, 0 < B → ∀ᶠ k in atTop, ∀ v : ℝ, σ k - B / R k ≤ v → 3 * Tno k / 4 < c k * v :=
   fun B hB => (hwin B hB).mono fun k hk _ hv => late_of_window_P6SF (hc k) (hTn k) (h2 k) hk hv
 
-/-- **前瞻 ∀ k 形（J6 域，`_P6SF`，PROVED）**：`∀ k, Tn − 1/2 ≤ σ − L²/R`（hgapJ 逐字）、`1 ≤ R` ⇒
-J6 records 下界 `c·(σ − L/R) > Tno/2`（用 `L − L² ≤ 1/4`；对每个 `k` 成立，无 eventually）。 -/
 theorem late_of_Ldomain_P6SF {c Tno Tn σ R L t : ℝ} (hc : 0 < c) (hTn : Tn = Tno / c)
     (h2 : 2 * c < Tno) (hR : 1 ≤ R) (hL : Tn - 1 ^ 2 / 2 ≤ σ - L ^ 2 / R)
     (ht : c * (σ - L / R) ≤ t) : Tno / 2 < t := by
@@ -118,9 +67,6 @@ theorem late_of_Ldomain_P6SF {c Tno Tn σ R L t : ℝ} (hc : 0 < c) (hTn : Tn = 
     ring
   linarith
 
-/-! ### §2 core：(SEP-ρ⁺)′ 的四条来源 -/
-
-/-- 重定心 + `scale_eq`（`_P6SF`）：`recenterConstant·δ(tᵢ) ≤ 1/2` ⇒ `neck.scale/2 ≤ static.scale`。 -/
 theorem neck_scale_half_le_static_P6SF {H : ObservedHistory.{u}} {i : Fin H.eventCount}
     {p : CutoffParameters} (R : GeometricCutoffRecord H i p)
     (b : (H.event i).RetainedBoundaryIndex)
@@ -142,8 +88,6 @@ theorem neck_scale_half_le_static_P6SF {H : ObservedHistory.{u}} {i : Fin H.even
   rw [le_div_iff₀ hNpos] at hhalf
   linarith
 
-/-- **recent 路线（`_P6SF`，PROVED）**：`nominalRadius ≤ η·ρT`（R-C11-21 D-21-3 的 recent 字段在本 record
-上的值）、`2η²N ≤ 1` ⇒ `N·(ρT²)⁻¹ ≤ scale`。 -/
 theorem sepRhoPlus'_of_recent_P6SF {H : ObservedHistory.{u}} {i : Fin H.eventCount}
     {p : CutoffParameters} (R : GeometricCutoffRecord H i p)
     (b : (H.event i).RetainedBoundaryIndex)
@@ -175,9 +119,6 @@ theorem sepRhoPlus'_of_recent_P6SF {H : ObservedHistory.{u}} {i : Fin H.eventCou
   rw [h3] at h2
   exact h2.trans hS
 
-/-- **主来源：haccuracy（c 帧形）⇒ (SEP-ρ⁺)′（`_P6SF`，PROVED）**。`hacc` 在 `c = 1` 即树内已登记
-`δ(u)²ρ(u) < ρ(2u)/(u+1)`（`hacc_one_P6SF`）；K 帧形由 `hacc_rescale_P6SF` 给出。`T ≤ 2tᵢ` 覆盖窗口
-records 与未来 records（不分情形）。 -/
 theorem sepRhoPlus'_of_accuracy_P6SF {H : ObservedHistory.{u}} {i : Fin H.eventCount}
     {p : CutoffParameters} (R : GeometricCutoffRecord H i p)
     (b : (H.event i).RetainedBoundaryIndex) (hanti : AntitoneOn p.neckRadius (Ici 0))
@@ -217,7 +158,6 @@ theorem sepRhoPlus'_of_accuracy_P6SF {H : ObservedHistory.{u}} {i : Fin H.eventC
       _ = 1 := mul_inv_cancel₀ hd2pos.ne'
   exact sepRhoPlus'_of_recent_P6SF R b hΛδ hρT hrec hηN
 
-/-- **备用来源：C12-7′c (i) ⇒ (SEP-ρ⁺)′（`_P6SF`，PROVED 相对构造形前提）**。 -/
 theorem sepRhoPlus'_of_construction_P6SF {H : ObservedHistory.{u}} {i : Fin H.eventCount}
     {p : CutoffParameters} (R : GeometricCutoffRecord H i p)
     (b : (H.event i).RetainedBoundaryIndex) (hanti : AntitoneOn p.neckRadius (Ici 0))
@@ -257,7 +197,6 @@ theorem sepRhoPlus'_of_construction_P6SF {H : ObservedHistory.{u}} {i : Fin H.ev
       linarith [sq_nonneg (p.neckRadius T)]
   exact (mul_inv_sq_le_inv_P6SF (by positivity) hρT hN').trans hS.le
 
-/-- **haccuracy ⇒ C12-7′c (i)（`_P6SF`，PROVED）**：C12-7′c 不是新 profile 条款。 -/
 theorem c127c_of_accuracy_P6SF {p : CutoffParameters} (hanti : AntitoneOn p.neckRadius (Ici 0))
     {c : ℝ} (hc : 0 < c)
     (hacc : ∀ u : ℝ, 0 ≤ u →
@@ -291,7 +230,6 @@ theorem c127c_of_accuracy_P6SF {p : CutoffParameters} (hanti : AntitoneOn p.neck
     _ = (A * (c * t' + 1)) ^ 2 := by ring
     _ ≤ _ := hsq
 
-/-- 树内已登记 haccuracy（`c = 1`）⇒ c 帧形（`_P6SF`）。 -/
 theorem hacc_one_P6SF {p : CutoffParameters}
     (hacc : ∀ u : ℝ, 0 ≤ u →
       p.delta u ^ 2 * p.neckRadius u < p.neckRadius (2 * u) / (u + 1)) :
@@ -301,7 +239,6 @@ theorem hacc_one_P6SF {p : CutoffParameters}
   rw [one_mul]
   exact hacc u hu
 
-/-- 原尺度 haccuracy ⇒ K 帧（`q.rescale_P6N c`）的 c 帧形（`_P6SF`）。 -/
 theorem hacc_rescale_P6SF {q : CutoffParameters} {c : ℝ} (hc : 0 < c)
     (hacc : ∀ u : ℝ, 0 ≤ u →
       q.delta u ^ 2 * q.neckRadius u < q.neckRadius (2 * u) / (u + 1)) :
@@ -319,7 +256,6 @@ theorem hacc_rescale_P6SF {q : CutoffParameters} {c : ℝ} (hc : 0 < c)
     _ < q.neckRadius (2 * (c * u)) / (c * u + 1) / Real.sqrt c := h'
     _ = q.neckRadius (2 * (c * u)) / Real.sqrt c / (c * u + 1) := by ring
 
-/-- 原尺度 antitone ⇒ K 帧 antitone（`_P6SF`）。 -/
 theorem anti_rescale_P6SF {q : CutoffParameters} {c : ℝ} (hc : 0 < c)
     (hanti : AntitoneOn q.neckRadius (Ici 0)) :
     AntitoneOn (q.rescale_P6N c hc).neckRadius (Ici 0) := by
@@ -329,8 +265,6 @@ theorem anti_rescale_P6SF {q : CutoffParameters} {c : ℝ} (hc : 0 < c)
     (hanti (mem_Ici.mpr (mul_nonneg hc.le ha)) (mem_Ici.mpr (mul_nonneg hc.le hb))
       (mul_le_mul_of_nonneg_left hab hc.le)) (Real.sqrt_nonneg c)
 
-/-- link（records 参数与 profile `q` 在 `[0,∞)` 上 delta / neckRadius 相同）⇒ haccuracy 与 antitone 搬到
-records 参数（`_P6SF`）。 -/
 theorem hacc_anti_of_link_P6SF {p q : CutoffParameters}
     (hlink : ∀ t : ℝ, 0 ≤ t → p.delta t = q.delta t ∧ p.neckRadius t = q.neckRadius t)
     (hanti : AntitoneOn q.neckRadius (Ici 0))
@@ -344,10 +278,6 @@ theorem hacc_anti_of_link_P6SF {p q : CutoffParameters}
   · rw [(hlink u hu).1, (hlink u hu).2, (hlink (2 * u) (by linarith)).2]
     exact hacc u hu
 
-/-! ### §3 新 ⇒ 旧（R-C11-22 A6②：反方向不成立） -/
-
-/-- **新 ⇒ 旧（`_P6SF`）**：同一 record，`0 ≤ t ≤ T`、`ρ` antitone、`0 ≤ N` 时
-`N·max(N, ρ(T)⁻²) ≤ S ⇒ N·max(N, ρ(t)⁻²) ≤ S`（旧 (SEP-ρ⁺)@σ 是新形在 `t := σ ≤ Tn` 的弱化）。 -/
 theorem sepRhoPlus_old_of_new_P6SF {q : CutoffParameters}
     (hanti : AntitoneOn q.neckRadius (Ici 0)) {t T N S : ℝ} (ht : 0 ≤ t) (htT : t ≤ T)
     (hN : 0 ≤ N) (h : N * max N (q.neckRadius T ^ 2)⁻¹ ≤ S) :
@@ -355,11 +285,6 @@ theorem sepRhoPlus_old_of_new_P6SF {q : CutoffParameters}
   (mul_le_mul_of_nonneg_left
     (max_le_max le_rfl (inv_sq_neckRadius_le_P6HN hanti ht htT)) hN).trans h
 
-/-! ### §4 adapter A1 / A3：kernel / SLICEDICH `hscaleK` 槽 -/
-
-/-- **seed 形 `T₀`（`_P6SF`，PROVED）**：`T₀ n := Tn n − 1/2` 满足 kernel `hT₀`
-（`∀ B, ∀ᶠ n, T₀ n ≤ σ n − B/R n`，由 hgapJ `hwin` 逐字；`B ≤ 0` 用 `hwin 1`），且 `Tn/2 ≤ T₀`
-（`Tn ≥ 1`）。HNOT G4 的对角抽取不再需要。 -/
 theorem hT₀_seed_P6SF {Tn σ R : ℕ → ℝ} (hR : ∀ n, 0 < R n)
     (hwin : ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, Tn n - 1 ^ 2 / 2 ≤ σ n - T / R n) :
     ∀ B : ℝ, ∀ᶠ n in atTop, Tn n - 1 ^ 2 / 2 ≤ σ n - B / R n := by
@@ -371,11 +296,6 @@ theorem hT₀_seed_P6SF {Tn σ R : ℕ → ℝ} (hR : ∀ n, 0 < R n)
       div_le_div_of_nonneg_right (by linarith) (hR n).le
     linarith
 
-/-- **A1 / A3：kernel `hscaleK` 槽 ⇐ haccuracy（`_P6SF`，PROVED，∀ n）**。K 帧 records（参数 `p n`，
-c 帧形 haccuracy），`T₀ n ≥ Tn n/2`（seed 形），`N = n+1 ≤ c·Tn = Tno`、ceiling 吸收
-`n+1 ≤ ρ̂(Tn)⁻²`（selection `n+1 < R ≤ ρ̂(Tn)⁻²`）⇒
-`∀ n i hi b, (n+1)·max(n+1, ρ̂(Tn)⁻²) ≤ scale`（= kernel / SLICEDICH `hscaleK`，`Q n := ρ̂(Tn)⁻²`，与
-KTRUNC `tK := Tn` / `hslabKT` 同一 Q）。 -/
 theorem hscaleK_of_accuracy_P6SF {K : ℕ → RetainedCoreHistory.{u}} {T₀ : ℕ → ℝ}
     {p : ℕ → CutoffParameters}
     (recordsK : ∀ n (i : Fin (K n).eventCount), T₀ n ≤ (K n).time i.succ →
@@ -395,25 +315,6 @@ theorem hscaleK_of_accuracy_P6SF {K : ℕ → RetainedCoreHistory.{u}} {T₀ : �
   exact sepRhoPlus'_of_accuracy_P6SF (recordsK n i hi) b (hanti n) (hΛδ n i hi) (hc n) (hTn0 n)
     ((hT₀ n).trans (by linarith)) (hNT n) (hacc n)
 
-/-- A1（HNOT G3 路线，`_P6SF`）：旧 `hscaleK_of_sepRhoPlus_P6HN` 在 `σ := Tn` 处调用即新形的 kernel 付款
-（`hpast` = (SEP-ρ⁺)′ 窗口支 `tᵢ ≤ Tn`；未来 records 由 `sepRhoPlus_future_P6HN`@Tn）。 -/
-example {H : RetainedCoreHistory.{u}} {p : CutoffParameters} {T₀ Tn N : ℝ}
-    (records : ∀ i : Fin H.eventCount, T₀ ≤ H.time i.succ →
-      GeometricCutoffRecord H.toHistory i p)
-    (hanti : AntitoneOn p.neckRadius (Ici 0)) (hTn0 : 0 ≤ Tn) (hN : 1 ≤ N)
-    (hpast : ∀ i hi b, H.time i.succ ≤ Tn →
-      N * max N (p.neckRadius Tn ^ 2)⁻¹ ≤ ((records i hi).static b).neck.scale)
-    (hΛδ : ∀ i : Fin H.eventCount, T₀ ≤ H.time i.succ → Tn < H.time i.succ →
-      p.recenterConstant * p.delta (H.time i.succ) ≤ 1 / 2)
-    (hδ : ∀ i : Fin H.eventCount, T₀ ≤ H.time i.succ → Tn < H.time i.succ →
-      p.delta (H.time i.succ) ^ 4 * (2 * N * max 1 (N * p.neckRadius 0 ^ 2)) ≤ 1) :
-    ∀ i hi b, N * max N (max N (p.neckRadius Tn ^ 2)⁻¹) ≤ ((records i hi).static b).neck.scale :=
-  hscaleK_of_sepRhoPlus_P6HN records hanti hTn0 hN hpast hΛδ hδ
-
-/-! ### §5 adapter A2：SLICE-BCBD3 G8″ `hsepρ`（窗口支 + 年轻 cap 支） -/
-
-/-- 年轻 cap 支的出生下界（`_P6SF`，PROVED）：`δ < 1`、锐形 birth ⇒ `scale > (2ρ(0)²)⁻¹`，故
-`t − tᵢ ≤ θ₀/scale` 时 `t − tᵢ < 2θ₀ρ(0)²`（尺度不变量）。 -/
 theorem youngCap_age_lt_P6SF {H : ObservedHistory.{u}} {i : Fin H.eventCount}
     {p : CutoffParameters} (R : GeometricCutoffRecord H i p)
     (b : (H.event i).RetainedBoundaryIndex) (hanti : AntitoneOn p.neckRadius (Ici 0))
@@ -447,10 +348,6 @@ theorem youngCap_age_lt_P6SF {H : ObservedHistory.{u}} {i : Fin H.eventCount}
     rwa [inv_inv] at this
   exact hage.trans (mul_le_mul_of_nonneg_left hinv hθ₀)
 
-/-- **A2：SLICE-BCBD3 G8″ `hsepρ` ⇐ haccuracy（`_P6SF`，PROVED）**。K 帧 records（参数 `p n`、c 帧形
-haccuracy），观测时刻 `t n ≤ Tn n`，`hwin`（hgapJ 逐字，以 `t n` 为窗心），`Tn = Tno/c`、`2c < Tno`、
-`n+1 ≤ Tno`，年轻 cap 余量 `8θ₀ρ̂(0)² ≤ Tn`（= 原尺度 `8θ₀ρ(0)² ≤ Tno`，eventually），ceiling 吸收。
-结论 = G8″ `hsepρ` 在 `ρs n := fun _ => (p n).neckRadius (Tn n)` 处逐字（窗口支 ∨ 年轻 cap 支）。 -/
 theorem sepRhoPlusK_branch_of_accuracy_P6SF {K : ℕ → RetainedCoreHistory.{u}}
     {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ}
     {T₀ : ℕ → ℝ} {p : ℕ → CutoffParameters}
@@ -495,12 +392,6 @@ theorem sepRhoPlusK_branch_of_accuracy_P6SF {K : ℕ → RetainedCoreHistory.{u}
   exact sepRhoPlus'_of_accuracy_P6SF (recordsK n i hi) b (hanti n) (hΛδ n i hi) hcn
     (by linarith) hlate hN (hacc n)
 
-/-! ### §6 adapter A4：KTRUNC2c J6（原尺度 Ho 帧，∀ n） -/
-
-/-- **A4：KTRUNC2c `j6Loc_of_sepRhoPlus_P6KT2c` 的 `hpast` 形 ⇐ haccuracy（`_P6SF`，PROVED，单 history）**。
-records 域 `T₀ ≤ tᵢ` 且 `σ ≤ 2T₀`（J6 域：`T₀ := max T₀ (c·(σ − L/R))`、`σ := Tno`，由
-`late_of_Ldomain_P6SF` 对**每个** `n` 给出）、`N ≤ σ`、`hρc : ρ(σ)² ≤ c/N`（KTRUNC2c 同名前提）⇒
-对**全部** records（含未来）`N·max(N/c, ρ(σ)⁻²) ≤ scale`；`hpast` 取 `fun i hi b _ => …`。 -/
 theorem hpastJ6_of_accuracy_P6SF {H : RetainedCoreHistory.{u}} {p : CutoffParameters}
     {T₀ σ N c : ℝ}
     (records : ∀ i : Fin H.eventCount, T₀ ≤ H.time i.succ →
@@ -523,10 +414,6 @@ theorem hpastJ6_of_accuracy_P6SF {H : RetainedCoreHistory.{u}} {p : CutoffParame
   exact sepRhoPlus'_of_accuracy_P6SF (records i hi) b hanti (hΛδ i hi) one_pos hσ0 hl
     (by linarith) (hacc_one_P6SF hacc)
 
-/-- **A4 序列形：J6 ∀ n ⇐ haccuracy（`_P6SF`，PROVED）**。hgapJ / hOpenJ 的 J6 合取
-`(n+1)·max((n+1)/c, Qs_loc) ≤ scale`（`Qs_loc n := max ((n+1)/c n) (ρ(Tno n)²)⁻¹`，与 KTRUNC2 L5 的
-J9 截断同一 Q）对**每个** `n` 成立：J6 域 `tᵢ ≥ c·(σ − L/R) > Tno/2`（`late_of_Ldomain_P6SF`）。
-records 参数 `p n` 经 link 与 profile `q` 相同。 -/
 theorem j6_of_accuracy_P6SF {Ho : ℕ → RetainedCoreHistory.{u}} {p : ℕ → CutoffParameters}
     {q : CutoffParameters} {T₀ c σ L R Tno Tn : ℕ → ℝ}
     (recordsK : ∀ n (i : Fin (Ho n).eventCount),
@@ -560,4 +447,4 @@ theorem j6_of_accuracy_P6SF {Ho : ℕ → RetainedCoreHistory.{u}} {p : ℕ → 
     hρc' hlate (hNT n) haccp (hΛδ n) i hi b
   rwa [hρeq] at h
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

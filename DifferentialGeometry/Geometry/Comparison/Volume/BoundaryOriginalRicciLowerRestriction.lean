@@ -10,9 +10,6 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 
-/-- A corners-native Ricci lower bound restricts to the intrinsic interior's genuine metric.
-The Ricci contraction is the original `metricRicciAt`; only after its restriction identity is
-applied is it rewritten as the interior `ricciTensor`. -/
 theorem boundaryOriginal_metricRicciLower_restrictOpen
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [CompleteSpace E]

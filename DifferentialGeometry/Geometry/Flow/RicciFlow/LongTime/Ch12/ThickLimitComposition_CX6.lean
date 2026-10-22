@@ -4,16 +4,14 @@ import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Addi
 
 set_option autoImplicit false
 
-/-! # CH12-CX6: the second diagonal, from actual slices back to models -/
-
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Curvature
 open Set Filter TopologicalSpace
 open scoped Manifold ContDiff ENNReal Topology
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 attribute [local instance] PointedRiemannianManifold.topology
@@ -21,9 +19,6 @@ attribute [local instance] PointedRiemannianManifold.topology
   PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
   PointedRiemannianManifold.t2TangentBundle
 
-/-- A convergent actual diagonal and the finite-order row approximations have
-the same canonical limit.  The proof constructs the inverse compositions,
-controls every fixed derivative order, and restricts to a monotone exhaustion. -/
 theorem exists_convergence_of_diagonal_CX6
     {X Y : PointedRiemannianSeq.{u, 0, 0} ThreeModel}
     {L : PointedRiemannianManifold.{u, 0, 0} ThreeModel} [PreconnectedSpace L.M]
@@ -104,4 +99,4 @@ theorem exists_convergence_of_diagonal_CX6
     linarith
   · exact hε1
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

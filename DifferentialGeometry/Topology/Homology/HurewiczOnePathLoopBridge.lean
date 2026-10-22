@@ -86,7 +86,6 @@ theorem integralPathChain_map_eq_singularChainImageGen (f : C(X, Y)) {x y : X} (
       singularChainImageGen 1 f (integralPathChain p) := by
   rw [integralPathChain, integralPathChain, integralPathSimplex_map, singularChainImageGen_simplex]
 
-
 def circleSphereLoop :
     Path (ULift.up (cubeSphereBasepoint 0) : liftedHomotopySphere.{u} 0)
       (ULift.up (cubeSphereBasepoint 0) : liftedHomotopySphere.{u} 0) where

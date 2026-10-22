@@ -14,7 +14,7 @@ open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open scoped Manifold ContDiff _root_.Topology ENNReal RealInnerProductSpace
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 private local instance antipodalSphereDimension :
     Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
@@ -115,4 +115,4 @@ theorem sphere2_antipodal_length_lower {γ : ℝ → SpatialNeckSphere} {a b : �
   have hend := congrArg (fun q => riemannianEDistOf (I := 𝓡 2) g (γ a) q) hanti
   exact ((sphere2_antipodal_riemannianEDist_lower (γ a)).trans_eq hend.symm).trans hdist
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

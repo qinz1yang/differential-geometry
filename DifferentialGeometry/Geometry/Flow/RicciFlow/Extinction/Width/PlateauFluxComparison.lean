@@ -9,7 +9,7 @@ open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+namespace DifferentialGeometry.RicciFlow.Extinction.Width
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -49,7 +49,7 @@ private theorem pullbackMetric_comp_conj
 
 end ParameterPullbackSmoothness
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+end DifferentialGeometry.RicciFlow.Extinction.Width
 
 namespace DifferentialGeometry.Geometry.Curvature
 
@@ -93,7 +93,7 @@ theorem MetricFamilySmoothOn.parameterPullback
   have hinner := congrArg (fun (m : SmoothRiemannianMetric 𝓘(ℝ, E) c.Q) =>
       m.inner (φ x) (mfderiv I 𝓘(ℝ, E) (φ : Q → c.Q) x v)
         (mfderiv I 𝓘(ℝ, E) (φ : Q → c.Q) x w))
-    (DifferentialGeometry.PDE.RicciFlow.Extinction.Width.pullbackMetric_comp_conj φ (G t) (Φ t))
+    (DifferentialGeometry.RicciFlow.Extinction.Width.pullbackMetric_comp_conj φ (G t) (Φ t))
   rw [hinner, Diffeomorph.pullbackMetricCross_inner]
   rw [Diffeomorph.mfderiv_symm_apply_mfderiv_apply φ x v,
     Diffeomorph.mfderiv_symm_apply_mfderiv_apply φ x w, φ.symm_apply_apply]
@@ -121,7 +121,7 @@ theorem exists_metricFamilySmoothOn_parameterPullback :
 
 end DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+namespace DifferentialGeometry.RicciFlow.Extinction.Width
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -170,4 +170,4 @@ theorem SmoothDisk.hasDerivAt_transportedArea_metricFamily
     at hderiv
   exact hderiv
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+end DifferentialGeometry.RicciFlow.Extinction.Width

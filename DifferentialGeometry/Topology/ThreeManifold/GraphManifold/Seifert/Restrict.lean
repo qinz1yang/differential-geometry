@@ -1,48 +1,14 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Gluing
 
-/-!
-# Restricting a torus presentation to a set of pieces
-
-Chapter 6, K22a (sub-presentations, first half of K22). For a torus presentation `T` of `W` and
-a finset `S` of pieces, `subPiece S` is the union of the pieces in `S`, open and closed in the cut
-carrier, so `subCarrier S` is a compact carrier with the restricted charts and orientation, as
-`componentCarrier` is for one piece. Its components are the pieces of `S`, indexed by
-`Fin S.card` along `S.orderIsoOfFin` (`subComponents`, `subIndex`, `subIndexOf`).
-
-A seam is kept (`KeptSeam`) when both of its sides lie in `S`. `restrictPairing S` pairs the kept
-seams in `subCarrier S` with the same blocks, parameters, matchings and collars (`subCollar`
-corestricts a side collar to `subPiece S`); its boundary reversal is that of `T`, because the
-corestriction changes neither derivatives nor orientations (`reversesBoundaryOrientation_sub`).
-The remaining sides of pieces of `S` (`RestrictSide`: external sides on `S` and the `S`-side of
-every crossing seam) give `restrictBoundaryTori S`. They exhaust the boundary together with the
-kept blocks (`subCarrier_boundary`), are disjoint from them (`restrict_external_disjoint`), and are
-owned through `restrictLeftPiece`, `restrictRightPiece`, `restrictExternalPiece`. Counts: `S.card`
-pieces, the kept seams (`restrictPairing_count_eq_card_filter`), and the external tori on `S` plus
-the crossing seams (`card_restrictSide`).
-
-`cutMap` descends to `restrictMap S` on the quotient by the kept seams, a closed embedding into
-`W` (`isClosedEmbedding_restrictMap`, `restrictHomeomorph`) onto the image of the pieces of `S`
-(`range_restrictMap`), sending kept collars to the seams of `T` (`restrictMap_leftCollar`). If `j`
-is the only crossing seam and its left side is in `S`, then `j` separates
-(`isSeparating_of_restrict`), the interior of the image is the image minus the seam torus
-(`interior_range_restrictMap`), and when this set is preconnected it is K09's `leftSide j`, so the
-image with the seam collar is `leftRegion j` (`range_union_seamCollar_eq_leftRegion`).
-
-With no kept seam the restriction is a torus presentation of `subCarrier S` itself
-(`restrictOfNoKeptSeam`, generalizing `ofPiece`). In general the reconstructed space is the
-quotient by the kept seams, not `subCarrier S`; a compact carrier structure on it (charts of the
-cut carrier off the kept blocks, signed seam collars on them) is the part of K22 not done here.
--/
-
 set_option autoImplicit false
 
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 def preimageValHomeomorph {X : Type*} [TopologicalSpace X] (U : Set X) (A : Set X)
     (h : A ⊆ U) : (Subtype.val ⁻¹' A : Set U) ≃ₜ A where
@@ -163,7 +129,6 @@ def subComponents (hS : S.Nonempty) : (T.subCarrier S).Components where
     exact hx
   interior_connected j := (T.subPieceInteriorHomeomorph S j).connectedSpace_iff.mpr
     (T.components.interior_connected (T.subIndex S j))
-
 
 theorem sideCollar_target_subset_subPiece {s : T.Side} (hs : T.sidePiece s ∈ S) :
     (T.sideCollar s).target ⊆ T.subPiece S :=
@@ -807,11 +772,11 @@ theorem range_inter_complImage_subset
 
 theorem leftPoint_mem_range (hj : T.leftPiece j ∈ S) :
     T.leftPoint j ∈ Set.range (T.restrictMap S) := by
-  have hp : ((1, 1), halfPoint 2⁻¹ (by norm_num)) ∈ halfCollarSource := by
+  have hp : ((1, 1), halfSpacePoint 2⁻¹ (by norm_num)) ∈ halfCollarSource := by
     change (2 : ℝ)⁻¹ < 1
     norm_num
   rw [range_restrictMap]
-  refine ⟨T.pairing.leftCollar j ((1, 1), halfPoint 2⁻¹ (by norm_num)),
+  refine ⟨T.pairing.leftCollar j ((1, 1), halfSpacePoint 2⁻¹ (by norm_num)),
     T.sideCollar_target_subset_subPiece S (s := .inl j) hj
       ((T.pairing.leftCollar j).map_source (by rw [T.pairing.left_source]; exact hp)), ?_⟩
   rw [T.cutMap_leftCollar j hp]
@@ -819,8 +784,8 @@ theorem leftPoint_mem_range (hj : T.leftPiece j ∈ S) :
 
 theorem seam_mem_complImage (hj' : T.rightPiece j ∉ S) (t : Torus) {a : ℝ} (ha : 0 ≤ a)
     (ha' : a < 1) : T.seam j (t, a) ∈ T.complImage S := by
-  have hp : (T.pairing.matching j t, halfPoint a ha) ∈ halfCollarSource := ha'
-  refine ⟨T.pairing.rightCollar j (T.pairing.matching j t, halfPoint a ha), fun hmem =>
+  have hp : (T.pairing.matching j t, halfSpacePoint a ha) ∈ halfCollarSource := ha'
+  refine ⟨T.pairing.rightCollar j (T.pairing.matching j t, halfSpacePoint a ha), fun hmem =>
     hj' (T.mem_of_mem_subPiece S hmem (T.sideCollar_target_subset (.inr (.inl j))
       ((T.pairing.rightCollar j).map_source (by rw [T.pairing.right_source]; exact hp)))), ?_⟩
   rw [T.cutMap_rightCollar j hp, Diffeomorph.symm_apply_apply]
@@ -953,4 +918,4 @@ end Side
 
 end TorusPresentation
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

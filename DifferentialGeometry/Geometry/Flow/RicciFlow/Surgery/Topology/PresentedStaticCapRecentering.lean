@@ -9,7 +9,7 @@ open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Topology.ThreeManifold.Surgery
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -95,4 +95,4 @@ theorem recenter_fields_of_neck_heq_terminal
   exact ⟨hd, ho, hm, hr, hb, fun q hq => heq_of_eq (hc q hq)⟩
 
 end MetricCutCapEvent.PresentedStaticCap
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

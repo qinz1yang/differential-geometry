@@ -7,7 +7,7 @@ open Filter Set MeasureTheory
 open scoped Topology
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 universe u v
 variable {X : ℕ → Type u} {Y : Type v}
@@ -76,4 +76,4 @@ theorem exists_pointedGHConverges_with_line_splitting
       hcomp hγ hsegments
   exact ⟨Z, mZ, z, e, halign, hp, hc, hfour, hseg, hdimZ.trans hdim⟩
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

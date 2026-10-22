@@ -3,22 +3,17 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Carrier
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.LocalRawFaces
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgery
 
-/-!
-Actual one-port boundary gluing of oriented bounded carriers, with its residual port and raw
-presentation obtained from the genuine component identifications and local face assembly.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Topology TopologicalSpace
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 variable (C D : CompactCarrier.{u}) (hC : C.kind = .withBoundary) (hD : D.kind = .withBoundary)
   [ConnectedSpace C.Carrier] [ConnectedSpace D.Carrier]
@@ -78,9 +73,9 @@ private theorem rawBoundaryOpenDiffeomorph_mfderiv {A S : CompactCarrier.{u}}
 
 def rawBoundaryLeftDiffeomorph :
     C.Carrier ≃ₘ⟮C.model,
-      (GC.Topology.componentCarrier (C.withBoundarySum D hC hD) (rawBoundarySumComponents C D hC hD)
+      (DifferentialGeometry.Topology.componentCarrier (C.withBoundarySum D hC hD) (rawBoundarySumComponents C D hC hD)
         (rawBoundaryLeftIndex C D hC hD)).model⟯
-      (GC.Topology.componentCarrier (C.withBoundarySum D hC hD) (rawBoundarySumComponents C D hC hD)
+      (DifferentialGeometry.Topology.componentCarrier (C.withBoundarySum D hC hD) (rawBoundarySumComponents C D hC hD)
         (rawBoundaryLeftIndex C D hC hD)).Carrier :=
   rawBoundaryOpenDiffeomorph (C.withBoundarySumLeft D hC hD)
     ((rawBoundarySumComponents C D hC hD).piece (rawBoundaryLeftIndex C D hC hD))
@@ -90,9 +85,9 @@ def rawBoundaryLeftDiffeomorph :
 
 def rawBoundaryRightDiffeomorph :
     D.Carrier ≃ₘ⟮D.model,
-      (GC.Topology.componentCarrier (C.withBoundarySum D hC hD) (rawBoundarySumComponents C D hC hD)
+      (DifferentialGeometry.Topology.componentCarrier (C.withBoundarySum D hC hD) (rawBoundarySumComponents C D hC hD)
         (rawBoundaryRightIndex C D hC hD)).model⟯
-      (GC.Topology.componentCarrier (C.withBoundarySum D hC hD) (rawBoundarySumComponents C D hC hD)
+      (DifferentialGeometry.Topology.componentCarrier (C.withBoundarySum D hC hD) (rawBoundarySumComponents C D hC hD)
         (rawBoundaryRightIndex C D hC hD)).Carrier :=
   rawBoundaryOpenDiffeomorph (C.withBoundarySumRight D hC hD)
     ((rawBoundarySumComponents C D hC hD).piece (rawBoundaryRightIndex C D hC hD))
@@ -111,7 +106,7 @@ theorem rawBoundaryRightDiffeomorph_apply (x : D.Carrier) :
 set_option backward.isDefEq.respectTransparency false in
 theorem rawBoundaryLeftDiffeomorph_positive :
     (rawBoundaryLeftDiffeomorph C D hC hD).preservesOrientation C.orientation
-      (GC.Topology.componentCarrier (C.withBoundarySum D hC hD) (rawBoundarySumComponents C D hC hD)
+      (DifferentialGeometry.Topology.componentCarrier (C.withBoundarySum D hC hD) (rawBoundarySumComponents C D hC hD)
         (rawBoundaryLeftIndex C D hC hD)).orientation := by
   intro x
   have he : ((rawBoundaryLeftDiffeomorph C D hC hD).mfderivToContinuousLinearEquiv
@@ -140,7 +135,7 @@ theorem rawBoundaryLeftDiffeomorph_positive :
 set_option backward.isDefEq.respectTransparency false in
 theorem rawBoundaryRightDiffeomorph_positive :
     (rawBoundaryRightDiffeomorph C D hC hD).preservesOrientation D.orientation
-      (GC.Topology.componentCarrier (C.withBoundarySum D hC hD) (rawBoundarySumComponents C D hC hD)
+      (DifferentialGeometry.Topology.componentCarrier (C.withBoundarySum D hC hD) (rawBoundarySumComponents C D hC hD)
         (rawBoundaryRightIndex C D hC hD)).orientation := by
   intro x
   have he : ((rawBoundaryRightDiffeomorph C D hC hD).mfderivToContinuousLinearEquiv
@@ -334,4 +329,4 @@ theorem exists_rawBoundaryGluing
   exact ⟨N, hN, hconn, G, hG.trans hn, edge (.inl j),
     (hmatch j).trans (hmatching j)⟩
 
-end GC.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

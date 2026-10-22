@@ -3,31 +3,14 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.FiniteGluing
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.Compact
 import DifferentialGeometry.Geometry.Metric.Family.JointSmoothness
 
-/-!
-# Restarting a flow from a smooth endpoint family
-
-Chapter 7, surface lemma U1, route (a), step a1 (lane U1E2), tier T4 of route E2 (review 17 §3.2).
-Dimension free. Let `S` be a Ricci flow on `[0, Tm)` on a closed manifold and `k` a family of
-metrics, jointly smooth on `(0, Tm + ε) × M`, equal to the flow on `[0, Tm)`. The family `k` is
-not claimed to be a Ricci flow after `Tm`.
-
-* `extendsPastEndpoint_of_smooth_endpoint_family`: `S` extends past `Tm`. A short-time flow
-  `r` is started at `k Tm` (`exists_completeBoundedCurvatureSolutionOn_of_compact`); the pieces
-  `k` on `[Tm/3, Tm]` and `r (· - Tm)` on `[Tm, Tm + c]` (`c` below the lifetime of `r`)
-  are glued by `exists_isSolutionOn_finite_gluing` (joint smoothness on the closed pieces, the
-  equation inside, `k Tm = r 0`); the glued flow, started at `Tm/2`, agrees with `S` on
-  `[Tm/2, Tm)` and is joined to `S` by `extend_construction_of_restart`, and
-  `isSolutionOn_of_metric_extension` gives the solution property. No uniqueness theorem is used.
--/
-
 set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open Bundle Set
 open scoped Manifold ContDiff
 
-namespace GC.Geometry
+namespace DifferentialGeometry.Geometry
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -184,4 +167,4 @@ theorem extendsPastEndpoint_of_smooth_endpoint_family {Tm : ℝ} (hTm : 0 < Tm)
       congr 1
       exact hteq.symm
 
-end GC.Geometry
+end DifferentialGeometry.Geometry

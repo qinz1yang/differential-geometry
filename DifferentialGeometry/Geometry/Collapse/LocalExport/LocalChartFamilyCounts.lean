@@ -1,21 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyQuantitativeApplications
 import DifferentialGeometry.Geometry.Comparison.Volume.EnlargedBallPackingRow
 
-/-!
-# LC87: the enlarged-ball active-list counts (review-42 packet (iii))
-
-Review 42 §6.5: FC07 / FC23 / FC24 use the number of ACTIVE supports meeting a given comparison ball,
-not only the pointwise multiplicity. With the curvature buffer of `LocalChartFamilyQ`
-(`sec ≥ -(Lρ(p))⁻²` on `B(p, Lρ(p))` for `L ≤ Lmax`) and the scale-Lipschitz bound, FC08's
-"bound chosen before Δ" (`fc08_count_of_sectional`) gives, for every point `p`,
-* `LocalChartFamilyQ.circle_active_count`: at most `V₁(4(10 + 400 + 1/3)) / V₁(1/3)` circle
-  supports meet `B(p, 10ρ(p))`;
-* `LocalChartFamilyQ.slim_active_count`: at most `V₁(4(10 + 4·10⁶ + 1/3)) / V₁(1/3)` slim supports;
-* `LocalChartFamilyQ.edge_active_count`: at most `V₁(4(10 + 200 + 1/3)) / V₁(1/3)` edge supports;
-all numerical (independent of `Δ`, `w'` and the manifold), as long as
-`Lmax ≥ 4(10 + 2C₀Δ + Δ/3)` (`C₀ = 200, 2·10⁶, 100`) and `Λ C₀Δ ≤ 1/4`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -23,7 +8,7 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -45,8 +30,6 @@ variable {X : Type u} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax : ℝ}
 
-/-- FC08's count on a finite family of supports of the family's scale, at a Riemannian
-three-manifold built from `g` (the generic step of the three counts). -/
 theorem active_count_of_buffer_LC87
     (L : LocalChartFamilyQ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax)
     (hΛ : 0 ≤ Λ) {J : Set X} (hJ : J.Finite) (S : X → Set X) {C₀ Δc : ℝ} (hΔ : 1 ≤ Δc)
@@ -89,7 +72,6 @@ theorem active_count_of_buffer_LC87
   rw [hset]
   exact h
 
-/-- **Active circle supports meeting a comparison ball `B(p, 10ρ(p))`.** -/
 theorem circle_active_count
     (L : LocalChartFamilyQ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax)
     (hΛ : 0 ≤ Λ) (hΛb : Λ * 200 ≤ 1 / 4) (hL : 4 * (10 + 2 * 200 + 1 / 3) ≤ Lmax) (p : X) :
@@ -108,7 +90,6 @@ theorem circle_active_count
     have h := L.circle.disjoint_centres hi hj hij
     simpa only [one_mul] using h
 
-/-- **Active slim supports meeting `B(p, 10ρ(p))`** (constant independent of `Δ`). -/
 theorem slim_active_count
     (L : LocalChartFamilyQ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax)
     (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hΛb : Λ * (2000000 * Δ) ≤ 1 / 4)
@@ -130,7 +111,6 @@ theorem slim_active_count
     have hr := hρ j
     nlinarith
 
-/-- **Active edge supports meeting `B(p, 10ρ(p))`** (constant independent of `Δ`). -/
 theorem edge_active_count
     (L : LocalChartFamilyQ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax)
     (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hΛb : Λ * (100 * Δ) ≤ 1 / 4)

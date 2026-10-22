@@ -18,9 +18,6 @@ namespace DifferentialGeometry.Geometry
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-/-- Projection onto the two real leading directions using the metric in the
-original target chart. Its denominator is proved positive for a nonzero
-isotropic leading coefficient. -/
 def chartLeadingPlaneProjection
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (p x : M)
     (b : Fin (Module.finrank ℝ E) → ℂ) : E →L[ℝ] ℂ :=
@@ -115,9 +112,6 @@ private theorem chart_fderiv_eq_leadingRealDifferential
     smul_eq_mul, chartCoordCLM_apply, chartModelBasis_repr_equivFunL_symm]
   ring
 
-/-- The coefficient of the same chart gradient is isotropic in the metric at
-the original base value. The scalar zero is canceled off the base point,
-then continuity supplies the value at the base point. -/
 theorem chartComplexGradient_leading_isotropic
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {U : ℂ → M} {s : Set ℂ} (hs : IsOpen s)
@@ -333,9 +327,6 @@ private theorem leading_projection_normalization
   rw [map_add, map_smul, map_smul, map_smul, map_smul, hprojA, hprojC]
   apply Complex.ext <;> simp
 
-/-- The metric projection of the original map has an invertible differential
-off the base point, with quantitative bounds at the order of the supplied
-complex-gradient factor. No sheet, inverse map, or branch removal is assumed. -/
 theorem chartComplexGradient_leading_projection_nondegenerate
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {U : ℂ → M} {s : Set ℂ} (hs : IsOpen s)
@@ -437,8 +428,6 @@ theorem chartComplexGradient_leading_projection_nondegenerate
     rfl
   exact ⟨⟨e, he⟩, hbounds⟩
 
-/-- A differentiable coefficient gives one additional order in the error of
-the original projected differential from its normalized complex monomial. -/
 theorem chartComplexGradient_leading_projection_fderiv_error
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {U : ℂ → M} {s : Set ℂ} (hs : IsOpen s)
@@ -519,8 +508,6 @@ theorem chartComplexGradient_leading_projection_fderiv_error
       rw [norm_mul, norm_pow, pow_succ]
       ring
 
-/-- A single normal for the original chart metric gives a scalar graph for every
-smooth inverse germ of the actual leading-plane projection in dimension three. -/
 theorem chartLeadingPlaneProjection_exists_graph_germs
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (hd3 : Module.finrank ℝ E = 3)
@@ -680,8 +667,6 @@ theorem chartLeadingPlaneProjection_exists_graph_germs
       rw [hsplit' (X (e.symm y) - X a), hp]
     _ = X a + lift (y - F a) + h y • N := (add_assoc _ _ _).symm
 
-/-- The actual chart differential retains one additional order beyond the
-leading coefficient of its supplied complex-gradient factor. -/
 theorem chartComplexGradient_leading_fderiv_error
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] {M : Type*} [TopologicalSpace M]
@@ -757,8 +742,6 @@ theorem chartComplexGradient_leading_fderiv_error
       rw [norm_mul, norm_pow, pow_succ]
       ring
 
-/-- The original-metric normal heights of all prescribed local inverse germs
-have a uniform linear bound in their source distance from the branch center. -/
 theorem chartComplexGradient_leading_graph_slope
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] {M : Type*} [TopologicalSpace M]
@@ -892,13 +875,6 @@ theorem chartComplexGradient_leading_graph_slope
         ((2 * C₀ * ‖Q N‖) * ‖z - a‖) * ‖w‖
       ring
 
-
-/- Append inside DifferentialGeometry.Geometry in ComplexGradientLeadingPlane.lean.
-   This fragment deliberately reuses that module's existing private metric
-   normalization facts. It is not a standalone importable file. -/
-
-/-- A vector killed by the original-metric leading-plane projection annihilates
-the same leading complex coefficient under the original metric. -/
 theorem chartLeadingPlaneProjection_normal_coefficient_eq_zero
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {p x : M}
     (hsrc : x ∈ (chartAt E p).source)
@@ -951,10 +927,6 @@ theorem chartLeadingPlaneProjection_normal_coefficient_eq_zero
     simpa only [map_sum, Complex.imCLM_apply, Complex.mul_im,
       Complex.ofReal_re, Complex.ofReal_im, zero_mul, add_zero] using hsumIm
 
-
-/-- The original leading-plane differential has a literal `C¹` real-linear
-coefficient normalized to the identity. The supplied order and coefficient are
-retained; the factorization holds on one neighborhood of the same base point. -/
 theorem chartComplexGradient_leading_projection_c1_factor
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {U : ℂ → M} {s : Set ℂ} (hs : IsOpen s)
@@ -1049,10 +1021,6 @@ theorem chartComplexGradient_leading_projection_c1_factor
     rw [hXD, hzf, leadingRealDifferential_smul]
     rfl
 
-
-/-- The literal leading lift and the same unit normal give the exact center
-Gram form. In the real and imaginary directions, its slope dependence is
-`κ I + p pᵀ` for one positive scalar from the original chart metric. -/
 theorem chartLeadingPlaneProjection_lift_normal_gram
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {p x : M}
     (hsrc : x ∈ (chartAt E p).source)

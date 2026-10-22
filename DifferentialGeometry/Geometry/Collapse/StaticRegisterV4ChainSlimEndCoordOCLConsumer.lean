@@ -1,28 +1,16 @@
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainSlimEndCoordOCL
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainCornerDescentJN74
 
-/-!
-# Draft 74, G3 consumer: the slim face function is constant on the `q₀`-fibres of the circle domain
-
-Lane C14-REG-CHAIN (by S-REG-CHAIN6), G3 consumer (suffix `_OCL`). `slimEnd_circleFibreConst_OCL` is
-the exact shape of the input `hconstH` of `cornerDescent_ofFibreConst_JN74` for a SLIM label
-`F.horizontal e = .inr en` (HANDOVER ADDENDUM 2 of S-JUNCTIONS3): on the rows `Rw` built from
-`slimExitAt2_OCL`, the residual face function `residualFn (.inr en)` takes equal values at two
-points `x, y` of the circle domain of its neighbourhood with the same circle projection `q₀`.
-The proof transports `q₀ = E` (`circle_ident.proj_eq`, `gafStageQ_zero_starProjection_BAS`) as in
-`cornerT_fibreConst_at_JN74` and applies `slimEnd_fibreConst_OCL`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry GC.Endpoint GC.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Analysis
 open DifferentialGeometry.Topology
-open GC.GraphManifold GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -43,10 +31,6 @@ variable (S : ClosedChainEZRowsSource_RGC K R M δ εr Λz) (B : ClosedBases74 S
   (edge : EDP04WholeDiskExitU74 (S.stagesAtZ_OCL B hT hεr A))
   (final : FDC03ActualRemainderU74 (S.stagesAtZ_OCL B hT hεr A))
 
-/-- **The slim face function is constant on the `q₀`-fibres** (the input `hconstH` of
-`cornerDescent_ofFibreConst_JN74` for a slim label): on the rows of the gate with the exit
-`slimExitAt2_OCL`, for every new slim end `en`, two points `x, y` of the circle domain inside the
-neighbourhood of `en` with the same circle projection have the same residual face function. -/
 theorem slimEnd_circleFibreConst_OCL
     (en : ((S.stagesAtZ_OCL B hT hεr A).rows
       (S.zsp04ExitAt_OCL B hT hεr A (S.zsp02SmoothExit74 hεr)

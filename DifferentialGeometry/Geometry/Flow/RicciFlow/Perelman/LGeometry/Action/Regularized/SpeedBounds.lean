@@ -6,7 +6,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 section normedSpaceCompatibility
 
@@ -275,4 +275,4 @@ theorem lRegularizedInitialVector_inner_le_of_integral_speedSq_le
 
 end normedSpaceCompatibility
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

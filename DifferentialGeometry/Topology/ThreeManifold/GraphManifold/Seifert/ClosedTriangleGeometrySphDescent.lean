@@ -1,34 +1,16 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryRelation
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryRelation
 import DifferentialGeometry.Geometry.Thurston.SphericalScrew
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
-
-/-!
-# Descent of a periodic chart fold to the round three-sphere
-
-Lane B3d (design `docs/geometrization/handoffs/20261004-design-b3d-spherical-row.md`, §2). The
-Hopf parametrisation `hopfParam : ModelCoordinates → RoundThree` is `2π`-periodic in the fibre
-coordinate and is the inverse of the partial diffeomorphism `hopfChart a` on each slab
-`a - π < t < a + π`. For an open set `Ω` of the base and a map `G : ModelCoordinates → M` which is
-`2π`-periodic in the fibre coordinate, the map `sphMap G` on the round sphere
-(`G` of the chart point `hopfLift u`) satisfies `sphMap G (hopfParam x) = G x`
-(`sphMap_hopfParam`), is a local diffeomorphism on `sphDomain Ω = hopfParam '' planeOf⁻¹' Ω`
-wherever `G` is one (`isLocalDiffeomorphAt_sphMap`), and every isometry `s3Diffeo γ` of the sphere
-which is read in the chart by a map `σ` preserving `G` near `x` relates `hopfParam x` to
-`hopfParam (σ x)` (`foldRel_sphMap`); `σ` need only be a local chart expression. If `G` is onto and
-all pairs with the same image are related, the descended metric is a complete spherical geometry
-on the compact target (`sphGeometry`, `sphGeometry_model`).
--/
 
 set_option autoImplicit false
 
 noncomputable section
 open Set Complex
-open DifferentialGeometry GC.Geometry
+open DifferentialGeometry DifferentialGeometry.Geometry
 open scoped Topology ContDiff Manifold
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace ClosedTriangle
 
@@ -115,40 +97,40 @@ variable {M : Type*}
 
 theorem eq_of_hopfParam_eq {G : ModelCoordinates → M}
     (hper : ∀ (x : ModelCoordinates) (m : ℤ),
-      G (x + GC.Geometry.fibreShift (2 * Real.pi * m)) = G x)
+      G (x + DifferentialGeometry.Geometry.fibreShift (2 * Real.pi * m)) = G x)
     {x y : ModelCoordinates} (h : hopfParam x = hopfParam y) : G y = G x := by
   obtain ⟨h0, h1, m, hm⟩ := (hopfParam_eq_hopfParam_iff x y).1 h
-  have hy : y = x + GC.Geometry.fibreShift (2 * Real.pi * m) := by
+  have hy : y = x + DifferentialGeometry.Geometry.fibreShift (2 * Real.pi * m) := by
     ext i
     fin_cases i
-    · simp [GC.Geometry.fibreShift, h0]
-    · simp [GC.Geometry.fibreShift, h1]
-    · simp [GC.Geometry.fibreShift, hm]
+    · simp [DifferentialGeometry.Geometry.fibreShift, h0]
+    · simp [DifferentialGeometry.Geometry.fibreShift, h1]
+    · simp [DifferentialGeometry.Geometry.fibreShift, hm]
   rw [hy, hper]
 
 theorem periodic_int {G : ModelCoordinates → M}
-    (hper : ∀ x : ModelCoordinates, G (x + GC.Geometry.fibreShift (2 * Real.pi)) = G x)
+    (hper : ∀ x : ModelCoordinates, G (x + DifferentialGeometry.Geometry.fibreShift (2 * Real.pi)) = G x)
     (x : ModelCoordinates) (m : ℤ) :
-    G (x + GC.Geometry.fibreShift (2 * Real.pi * m)) = G x := by
+    G (x + DifferentialGeometry.Geometry.fibreShift (2 * Real.pi * m)) = G x := by
   have hadd : ∀ (y : ModelCoordinates) (s t : ℝ),
-      y + GC.Geometry.fibreShift (s + t) =
-        y + GC.Geometry.fibreShift s + GC.Geometry.fibreShift t := by
+      y + DifferentialGeometry.Geometry.fibreShift (s + t) =
+        y + DifferentialGeometry.Geometry.fibreShift s + DifferentialGeometry.Geometry.fibreShift t := by
     intro y s t
     ext i
-    fin_cases i <;> simp [GC.Geometry.fibreShift]
+    fin_cases i <;> simp [DifferentialGeometry.Geometry.fibreShift]
     ring
   induction m using Int.induction_on generalizing x with
   | zero =>
-    have : x + GC.Geometry.fibreShift (2 * Real.pi * ((0 : ℤ) : ℝ)) = x := by
+    have : x + DifferentialGeometry.Geometry.fibreShift (2 * Real.pi * ((0 : ℤ) : ℝ)) = x := by
       ext i
-      fin_cases i <;> simp [GC.Geometry.fibreShift]
+      fin_cases i <;> simp [DifferentialGeometry.Geometry.fibreShift]
     rw [this]
   | succ n ih =>
     push_cast
     rw [show 2 * Real.pi * ((n : ℝ) + 1) = 2 * Real.pi * n + 2 * Real.pi by ring, hadd, hper]
     exact ih x
   | pred n ih =>
-    have h := hper (x + GC.Geometry.fibreShift (2 * Real.pi * ((-(n : ℤ) - 1 : ℤ) : ℝ)))
+    have h := hper (x + DifferentialGeometry.Geometry.fibreShift (2 * Real.pi * ((-(n : ℤ) - 1 : ℤ) : ℝ)))
     rw [← hadd] at h
     push_cast at h ⊢
     rw [← h, show 2 * Real.pi * (-(n : ℝ) - 1) + 2 * Real.pi = 2 * Real.pi * ((-(n : ℤ) : ℤ) : ℝ)
@@ -159,13 +141,13 @@ def sphMap (G : ModelCoordinates → M) (u : RoundThree) : M := G (hopfLift u)
 
 theorem sphMap_hopfParam {G : ModelCoordinates → M}
     (hper : ∀ (x : ModelCoordinates) (m : ℤ),
-      G (x + GC.Geometry.fibreShift (2 * Real.pi * m)) = G x)
+      G (x + DifferentialGeometry.Geometry.fibreShift (2 * Real.pi * m)) = G x)
     (x : ModelCoordinates) : sphMap G (hopfParam x) = G x :=
   eq_of_hopfParam_eq hper (hopfParam_hopfLift (ne_zero_hopfParam x)).symm
 
 theorem sphMap_eq_of_mem_source {G : ModelCoordinates → M}
     (hper : ∀ (x : ModelCoordinates) (m : ℤ),
-      G (x + GC.Geometry.fibreShift (2 * Real.pi * m)) = G x)
+      G (x + DifferentialGeometry.Geometry.fibreShift (2 * Real.pi * m)) = G x)
     {a : ℝ} {u : RoundThree} (hu : u ∈ (hopfChart a).source) :
     sphMap G u = G (hopfChart a u) := by
   have h1 : hopfParam (hopfChart a u) = u := (hopfChart a).left_inv hu
@@ -174,7 +156,7 @@ theorem sphMap_eq_of_mem_source {G : ModelCoordinates → M}
 
 def sphDomain (Ω : Set ℂ) (hΩ : IsOpen Ω) : TopologicalSpace.Opens RoundThree :=
   ⟨hopfParam '' (planeOf ⁻¹' Ω),
-    isOpen_image_hopfParam (hΩ.preimage GC.Geometry.ScrewGroup.contDiff_planeOf.continuous)⟩
+    isOpen_image_hopfParam (hΩ.preimage DifferentialGeometry.Geometry.ScrewGroup.contDiff_planeOf.continuous)⟩
 
 theorem hopfParam_mem_sphDomain {Ω : Set ℂ} (hΩ : IsOpen Ω) {x : ModelCoordinates}
     (hx : planeOf x ∈ Ω) : hopfParam x ∈ sphDomain Ω hΩ :=
@@ -184,7 +166,7 @@ variable [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
 
 theorem isLocalDiffeomorphAt_sphMap {G : ModelCoordinates → M}
     (hper : ∀ (x : ModelCoordinates) (m : ℤ),
-      G (x + GC.Geometry.fibreShift (2 * Real.pi * m)) = G x)
+      G (x + DifferentialGeometry.Geometry.fibreShift (2 * Real.pi * m)) = G x)
     {Ω : Set ℂ} (hΩ : IsOpen Ω)
     (hG : ∀ x, planeOf x ∈ Ω → IsLocalDiffeomorphAt (𝓡 3) (𝓡 3) ∞ G x)
     {u : RoundThree} (hu : u ∈ sphDomain Ω hΩ) :
@@ -203,7 +185,7 @@ theorem isLocalDiffeomorphAt_sphMap {G : ModelCoordinates → M}
 
 theorem isLocalDiffeomorph_sphMap {G : ModelCoordinates → M}
     (hper : ∀ (x : ModelCoordinates) (m : ℤ),
-      G (x + GC.Geometry.fibreShift (2 * Real.pi * m)) = G x)
+      G (x + DifferentialGeometry.Geometry.fibreShift (2 * Real.pi * m)) = G x)
     {Ω : Set ℂ} (hΩ : IsOpen Ω)
     (hG : ∀ x, planeOf x ∈ Ω → IsLocalDiffeomorphAt (𝓡 3) (𝓡 3) ∞ G x) :
     IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ (fun p : sphDomain Ω hΩ => sphMap G p) :=
@@ -213,7 +195,7 @@ theorem isLocalDiffeomorph_sphMap {G : ModelCoordinates → M}
 omit [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] in
 theorem foldRel_sphMap {G : ModelCoordinates → M}
     (hper : ∀ (x : ModelCoordinates) (m : ℤ),
-      G (x + GC.Geometry.fibreShift (2 * Real.pi * m)) = G x)
+      G (x + DifferentialGeometry.Geometry.fibreShift (2 * Real.pi * m)) = G x)
     {Ω : Set ℂ} (hΩ : IsOpen Ω) (γ : S3Lift) (σ : ModelCoordinates → ModelCoordinates)
     {U : Set ModelCoordinates} (hU : IsOpen U) {x : ModelCoordinates} (hx : x ∈ U)
     (hUΩ : ∀ z ∈ U, planeOf z ∈ Ω) (hσΩ : ∀ z ∈ U, planeOf (σ z) ∈ Ω)
@@ -238,7 +220,7 @@ theorem hasThurstonAtlas_sphericalModelMetric :
 
 def sphGeometry (G : ModelCoordinates → M)
     (hper : ∀ (x : ModelCoordinates) (m : ℤ),
-      G (x + GC.Geometry.fibreShift (2 * Real.pi * m)) = G x)
+      G (x + DifferentialGeometry.Geometry.fibreShift (2 * Real.pi * m)) = G x)
     {Ω : Set ℂ} (hΩ : IsOpen Ω)
     (hG : ∀ x, planeOf x ∈ Ω → IsLocalDiffeomorphAt (𝓡 3) (𝓡 3) ∞ G x)
     (hsurj : ∀ y : M, ∃ x, planeOf x ∈ Ω ∧ G x = y)
@@ -261,7 +243,7 @@ def sphGeometry (G : ModelCoordinates → M)
 
 theorem sphGeometry_model (G : ModelCoordinates → M)
     (hper : ∀ (x : ModelCoordinates) (m : ℤ),
-      G (x + GC.Geometry.fibreShift (2 * Real.pi * m)) = G x)
+      G (x + DifferentialGeometry.Geometry.fibreShift (2 * Real.pi * m)) = G x)
     {Ω : Set ℂ} (hΩ : IsOpen Ω)
     (hG : ∀ x, planeOf x ∈ Ω → IsLocalDiffeomorphAt (𝓡 3) (𝓡 3) ∞ G x)
     (hsurj : ∀ y : M, ∃ x, planeOf x ∈ Ω ∧ G x = y)
@@ -274,4 +256,4 @@ end Sph
 
 end ClosedTriangle
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

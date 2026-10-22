@@ -12,7 +12,7 @@ noncomputable section
 open Set Topology Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -168,7 +168,6 @@ theorem childCoreCapCoverProducer_of_seamCollarFrontier
   exact hassembly c hpar fun b =>
     E.nonempty_twoSidedCollar_of_seamSphereSmoothlyEmbedded c b (hfrontier c b)
 
-
 theorem childCoreCapCoverProducer_of_childCoreCapCoverAssembly
     (hassembly : E.childCoreCapCoverAssembly) : E.childCoreCapCoverProducer := by
   intro c hpar
@@ -176,7 +175,7 @@ theorem childCoreCapCoverProducer_of_childCoreCapCoverAssembly
 
 end SmoothCutCapTransition
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 namespace DifferentialGeometry.Topology
 

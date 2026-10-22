@@ -1,27 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.SimultaneousEdgeCoordinates
 import DifferentialGeometry.Geometry.Collapse.SimultaneousProductionBindings
 
-/-!
-# LPA04's edge tail with LPA01's analytic data at every centre
-
-Blueprint `master207A.tex`, LPA04 (A:30447–30546), step "We verify the simultaneous tail":
-"For all fixed radii required by the circle, edge and slim constructions … LPA01 provides the exact
-common analytic data and sectional bounds after one further index." This module puts the two on ONE
-tail:
-
-* `eventually_edge_coordinates_with_analytic_data`: the parameter chain of
-  `eventually_simultaneous_local_cover_with_edge_coordinates` with LPA01's standing hypotheses
-  `(K, A, hA, hder)` (= (LPA.1)) after the standing radius hypothesis. On one tail it gives ONE
-  smooth `Λ`-Lipschitz LC02 scale `ρ`; at EVERY point `p`, LPA01's analytic data for the normalized
-  metric `ρ(p)⁻² g` (unit-ball volume `≥ v_*`, `sec ≥ -(α/4)⁻²` on `B(p, α/4)`, derivative bounds
-  `2^{K+2} 𝒜(2R+2)` on `B(p, R)` for `2R + 2 < α`); the finite strong-edge family `Je` covering
-  every strong edge, ONE smoothing `F`, and at every centre an ACTUAL coordinate `f` with
-  `B(p, 3Δ) ⊆ edgeDiskDomain` and edge cutoff equal to one there.
-
-The analytic data is LPA01's (`eventually_simultaneous_analytic_data`) at the radius `r = ρ(p)`,
-which is admissible since `ρ(p) < 2 · firstVolumeScale(p, w')`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -32,7 +11,7 @@ open DifferentialGeometry.Topology.Ehresmann
 open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
-open GC.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
+open DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Topology
@@ -51,7 +30,6 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-/-- **LPA04's edge tail with LPA01's analytic data at every centre.** See the module docstring. -/
 theorem eventually_edge_coordinates_with_analytic_data (hdim : Module.finrank ℝ E = 3) :
     ∃ a₂ : ℝ, 0 < a₂ ∧ ∀ γ : ℝ, 0 < γ → γ < 1 / 10 → ∃ β₀ : ℝ, 0 < β₀ ∧ β₀ ≤ a₂ ∧
       ∀ βc γc : ℝ, 0 < βc → βc < γc / 1000 → 0 < γc → γc < 1 / 100 →

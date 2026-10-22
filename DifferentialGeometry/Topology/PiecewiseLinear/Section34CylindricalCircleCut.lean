@@ -121,7 +121,6 @@ private theorem isConnected_preimage_of_two_point_fiber
       exact Subset.antisymm (image_subset_iff.mpr fun x hx => hx.1.2)
         (hclosure ▸ closure_minimal hside hBclosed)
 
-
 theorem IsCylindricalDiagram.isConnected_preimage_circle_of_singleton_seam
     {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]

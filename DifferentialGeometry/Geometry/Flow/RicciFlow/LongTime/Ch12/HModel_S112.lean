@@ -1,15 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ThetaModel_S112
 
-/-!
-# CH12-S112 G1b: `hmodel_S112` (single-chart bound (c) of `[FROZEN] CH12-O43 G2`)
-
-For `K` compact in the chart target at `c`, `δ ≤ r/2` small and `F` with chart-displacement `u` whose
-jets at `x ∈ K` are `< δ`: near `x` the model of the pullback-error field is
-`y ↦ Θ (y, (u y, Du y))` with `Θ` the globally smooth map of `ThetaModel_S112` (cutoff of the chart
-Gram matrix `P`, `Θ (y, 0) = 0`), so `hadamard_jets_S112` gives
-`‖D^l model x‖ ≤ C_l * ∑_{i ≤ l} ‖D^i (u, Du) x‖ ≤ 2 C_l * ∑_{l' ≤ k+1} ‖D^{l'} u x‖`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -21,13 +11,12 @@ open DifferentialGeometry.Geometry DifferentialGeometry.CheegerGromovCompactness
 open Bundle Set Metric Filter
 open scoped Manifold ContDiff Topology
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-/-- Near a good chart point the model of the error field is `Θ (y, (u y, Du y))`. -/
 theorem model_eq_theta_S112 (H : FiniteVolumeHyperbolicModel.{u}) (c : H.Carrier)
     {F : H.Carrier → H.Carrier} {O : Set H.Carrier} (hO : IsOpen O)
     (hF : ContMDiffOn (𝓡 3) (𝓡 3) ∞ F O) {y : E3}
@@ -63,7 +52,6 @@ theorem model_eq_theta_S112 (H : FiniteVolumeHyperbolicModel.{u}) (c : H.Carrier
       ContinuousLinearMap.id ℝ E3 + fderiv ℝ (chartDisplacement_CX3 (I := 𝓡 3) c F) y) - P' y)
   rw [h1, h2]
 
-/-- Jets of the pair `(u, Du)`. -/
 theorem norm_iteratedFDeriv_pair_le_S112 {u : E3 → E3} {x : E3} (hu : ContDiffAt ℝ ∞ u x)
     (hdu : ContDiffAt ℝ ∞ (fderiv ℝ u) x) (i : ℕ) :
     ‖iteratedFDeriv ℝ i (fun y => (u y, fderiv ℝ u y)) x‖ ≤
@@ -71,7 +59,6 @@ theorem norm_iteratedFDeriv_pair_le_S112 {u : E3 → E3} {x : E3} (hu : ContDiff
   refine (norm_iteratedFDeriv_prodMk_le_S112 hu hdu i).trans ?_
   rw [norm_iteratedFDeriv_fderiv]
 
-/-- Sum estimate: `∑_{i ≤ l} (a_i + a_{i+1}) ≤ 2 ∑_{j < k+2} a_j` for `l ≤ k`. -/
 theorem sum_pair_le_S112 (a : ℕ → ℝ) (ha : ∀ i, 0 ≤ a i) {l k : ℕ} (hl : l ≤ k) :
     ∑ i ∈ Finset.range (l + 1), (a i + a (i + 1)) ≤ 2 * ∑ j ∈ Finset.range (k + 2), a j := by
   rw [Finset.sum_add_distrib]
@@ -85,7 +72,6 @@ theorem sum_pair_le_S112 (a : ℕ → ℝ) (ha : ∀ i, 0 ≤ a i) {l k : ℕ} (
     linarith [ha 0]
   linarith
 
-/-- **G1b.** Single-chart bound (c): `[FROZEN] CH12-O43 G2` `hmodel`, verbatim. -/
 theorem hmodel_S112 (H : FiniteVolumeHyperbolicModel.{u}) :
     ∀ (c : H.Carrier) (K : Set (EuclideanSpace ℝ (Fin 3))) (k : ℕ), IsCompact K →
       K ⊆ (extChartAt (𝓡 3) c).target → ∃ δ C : ℝ, 0 < δ ∧ 0 ≤ C ∧
@@ -186,4 +172,4 @@ theorem hmodel_S112 (H : FiniteVolumeHyperbolicModel.{u}) :
         mul_le_mul_of_nonneg_right hCle (by positivity)
     _ = 2 * (∑ l' ∈ Finset.range (k + 1), Cl l') * A := by ring
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

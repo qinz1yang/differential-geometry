@@ -7,7 +7,7 @@ open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold ContDiff Topology ENNReal NNReal
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 open Surgery.Topology
 
@@ -124,4 +124,4 @@ theorem rfs_csf_immersed_area_of_continuousOn_leastArea_of_minimalDiskAreaVariat
   rfs_csf_immersed_area_of_continuousOn_leastArea_of_slope B γ hγ hi hA
     (rfs_csf_embedded_area_of_minimalDiskAreaVariation B γ hvar)
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening

@@ -6,7 +6,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle Function Set
 open scoped Manifold Topology Interval
@@ -194,4 +194,4 @@ theorem exists_continuous_curve_of_chartH1_segment_replacement
       exact hrep j hr
   exact ⟨gammaV, hgammaV, hstart, hlast, hsrcV, hrepV⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

@@ -5,31 +5,15 @@ import DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
 
 set_option autoImplicit false
 
-/-! CH12-O33 G2b — the right-limit pull-back `hlim` ([FROZEN] CH12-O33 G2 addendum) and the
-event-time cover `cover_event_O33` ([FROZEN] CH12-O33 G2).
-* `patch_right_limit_O33`: a `PersistentModelPatch` at `(a, y)` gives right joint continuity of
-  `(t, x) ↦ map t x` at `(a, y)` into the FIXED stage `Q = postStage a`: on `[a, a + δ)` the active
-  stage of the patch history is constant (`exists_right_const_activeStage_CPD7`, event times
-  allowed), the patch survivor map is continuous (`survivorCM`), `agrees` identifies it with `f`,
-  and `postStage a` is the active stage (`postStage_eq_stage_active_CPD2`); Hausdorff ⇒ limit.
-* `hlim_O33`: closed model balls are compact (Hopf–Rinow, `closedEBall_isCompact` from
-  `FiniteVolumeHyperbolicModel.complete`), so a subsequence `y_n → z ∈ closedBall N ⊆ B(N+1)`,
-  and `B(N+1) ⊆ B(2α⁻¹) ⊆ slice(Ω) a` puts the patch at `(a, z)`.
-* `cover_event_O33 := cover_event_of_lim_O33 … (hlim_O33 …)`; the radius `w'⁻¹` at the event time
-  is recovered inside `cover_event_of_lim_O33` by `hpi07_thick_transfer_O27`, which is stated for
-  every `t ≥ T` with the post-metric (event times included) — this is the `hRadiusAtEvent` step of
-  review R4 Q9. -/
-
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology Set Filter Topology
-open Manifold GC.LongTime GC.LongTime.CuspP1
+open DifferentialGeometry.RicciFlow.Surgery.Topology Set Filter Topology
+open Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff ENNReal
 universe u
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-/-- Backward survivor maps at equal stage indices are `HEq`. -/
 theorem backwardSurvivorMap_heq_O33 (Hn : ObservedHistory.{u})
     (first last : Fin (Hn.eventCount + 1)) (hle : first ≤ last)
     {j j' : Fin (Hn.eventCount + 1)} (hjj : j = j')
@@ -40,11 +24,8 @@ theorem backwardSurvivorMap_heq_O33 (Hn : ObservedHistory.{u})
   subst hjj
   rfl
 
-/-- **Fixed-stage right limit through a persistent patch at `(a, y)`.** If `t_n ↓ a` (`t_n ≥ a`),
-`x_n → y`, all `t_n` have post stage `Q = postStage a`, and `f t_n x_n = q` in `Q`, then
-`f a y = q`. -/
 theorem patch_right_limit_O33 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {H : FiniteVolumeHyperbolicModel.{u}} {T₀ : ℝ}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {H : FiniteVolumeHyperbolicModel.{u}} {T₀ : ℝ}
     {α : ℝ → ℝ} {domain : ℝ → TopologicalSpace.Opens H.Carrier}
     {f : (t : ℝ) → T₀ ≤ t → H.Carrier → (postStage F.observation t).Carrier} {a : ℝ}
     {y : H.Carrier} (p : PersistentModelPatch F H T₀ α domain f a y) (hTa : T₀ ≤ a)
@@ -99,10 +80,8 @@ theorem patch_right_limit_O33 {P : OrientedThreeStage.{u}} {g : P.Metric}
   apply eq_of_heq
   exact (cast_heq _ _).trans (hΦa.symm.trans ((heq_of_eq hfin).trans (cast_heq _ q)))
 
-/-- **G2b `hlim_O33`**: the `hlim` binder of `cover_event_of_lim_O33` ([FROZEN] CH12-O33 G2
-addendum, verbatim) from the patch conjunct of `hfam` and `hball`. -/
 theorem hlim_O33 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (count : ℕ)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (count : ℕ)
     (model : Fin count → FiniteVolumeHyperbolicModel.{u})
     (start : Fin count → ℝ) (α : Fin count → ℝ → ℝ)
     (Ω : ∀ i, TopologicalSpace.Opens (ℝ × (model i).Carrier))
@@ -152,10 +131,8 @@ theorem hlim_O33 {P : OrientedThreeStage.{u}} {g : P.Metric}
     (fun n => t (φ n)) (fun n => y (φ n)) hts hlimz (fun n => (hat (φ n)).le)
     (fun n => ht (φ n)) (fun n => hQt (φ n)) (fun n => hyq (φ n))⟩
 
-/-- **R4e `cover_event_O33`** ([FROZEN] CH12-O33 G2, binders = `cover_regular_O27`'s + `hpatch`):
-the event-time cover with model radius `w'⁻¹`, COV not weakened. -/
 theorem cover_event_O33 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (K count : ℕ)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K count : ℕ)
     (model : Fin count → FiniteVolumeHyperbolicModel.{u}) (Tr : ∀ i, HyperbolicTruncation (model i))
     (start : Fin count → ℝ) (α : Fin count → ℝ → ℝ)
     (Ω : ∀ i, TopologicalSpace.Opens (ℝ × (model i).Carrier))
@@ -190,4 +167,4 @@ theorem cover_event_O33 {P : OrientedThreeStage.{u}} {g : P.Metric}
   cover_event_of_lim_O33 F K count model Tr start α Ω map hstart hpos hdecay hsmooth hemb hball
     hck hDone (hlim_O33 F count model start α Ω map hpos hball hpatch)
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

@@ -9,7 +9,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle Filter Function MeasureTheory Set
 open scoped ContDiff Manifold Topology Interval NNReal
@@ -335,6 +335,6 @@ theorem lChartAction_isLocalMinOn_of_lRegularizedAction_minimizer_of_carrier
         exact (Finset.sum_erase_add _ _ (Finset.mem_univ i)).symm
   simpa only [F, G, Function.update_self] using hcancel
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end

@@ -5,7 +5,7 @@ noncomputable section
 open Set Filter MeasureTheory Manifold
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian.Variation
 open scoped Manifold ContDiff Topology BigOperators
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 variable {E H M N : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -111,5 +111,5 @@ theorem hasDerivAt_sum_lRegularizedAction_of_local_isometries
     pair (Fin.last n) (t (Fin.last (n + 1))) - pair 0 (t 0) - _
   abel
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 end

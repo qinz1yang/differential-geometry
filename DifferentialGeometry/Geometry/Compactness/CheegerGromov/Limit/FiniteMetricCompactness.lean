@@ -11,7 +11,7 @@ open DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 namespace DifferentialGeometry.CheegerGromovCompactness
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
@@ -205,9 +205,6 @@ theorem exists_pointed_finite_metric_subsequence_of_curvature_bounds
   have hfinite :=
     exists_finite_metric_limit_of_approximations.{u, 0}
       n K hn hK hr hv A hA
-  -- Peel the existential telescopes with `Exists.elim` instead of `obtain`:
-  -- `obtain`/`rcases` re-traverses the very large remaining hypothesis type at
-  -- every pattern step, which dominated the tactic elaboration time here.
   refine Exists.elim hfinite (fun a hfinite₁ => ?_)
   refine Exists.elim hfinite₁ (fun C hfinite₂ => ?_)
   refine Exists.elim hfinite₂ (fun ha hfinite₃ => ?_)

@@ -2,7 +2,7 @@ import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.Weak
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 noncomputable section
 
@@ -235,4 +235,4 @@ theorem tensor_positive_definite_on_of_null_reaction_lower_bound
 
 end
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

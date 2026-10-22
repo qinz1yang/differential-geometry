@@ -7,7 +7,7 @@ open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
@@ -117,7 +117,7 @@ theorem exists_subsequence_selected_neck_append_backward_flow
             ((H (ind i)).backwardSurvivorIncomingFootprint first (Fin.last (H (ind i)).eventCount) hle (E (ind i)).incoming K)) ∧
         (∀ t ∈ Icc (-(3 / 2 : ℝ)) 0,
           metricDerivNormSupOn (neckClosedTest δ) k (S.base.metric t)
-            ((PDE.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) t).restrictOpen
+            ((DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) t).restrictOpen
               (neckBuffer δ)) (roundCylinderMetric.restrictOpen (neckBuffer δ)) < δ) ∧
         (∃ Zextra : (b : ℕ) → Icc (-(5 / 4 : ℝ)) 0 →
           Tensor0SField (I := NeckCylinderModel) (M := neckBuffer δ) ∞ 2,
@@ -173,8 +173,6 @@ theorem exists_subsequence_selected_neck_append_backward_flow
   exact ⟨first (rho i), hle (rho i), hstart (rho i), K (rho i), Phi (rho i), hPhi (rho i),
     gflow (rho i), S (rho i), hmap (rho i), hS (rho i), hterminal (rho i), hmetric (rho i),
     hslabs (rho i), hlast (rho i), hj i hij, hiExtra, N', hN', B, hBmetric⟩
-
-
 
 private theorem exists_selected_neck_append_backward_flow_threshold
     (D r tol a₀ : ℝ) (Ctime : ℝ≥0) (ha₀ : 0 < a₀)
@@ -264,7 +262,7 @@ private theorem exists_selected_neck_append_backward_flow_threshold
             (H.backwardSurvivorIncomingFootprint first (Fin.last H.eventCount) hle E.incoming K)) ∧
         (∀ t ∈ Icc (-(3 / 2 : ℝ)) 0,
           metricDerivNormSupOn (neckClosedTest δ) k (S.base.metric t)
-            ((PDE.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) t).restrictOpen
+            ((DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) t).restrictOpen
               (neckBuffer δ)) (roundCylinderMetric.restrictOpen (neckBuffer δ)) < δ) ∧
         (∃ Zextra : (b : ℕ) → Icc (-(5 / 4 : ℝ)) 0 →
           Tensor0SField (I := NeckCylinderModel) (M := neckBuffer δ) ∞ 2,
@@ -321,7 +319,6 @@ private theorem exists_selected_neck_append_backward_flow_threshold
       hδ hδ1 k
   obtain ⟨n, hn⟩ := hsuccess.exists
   exact hbad (ind n) hn
-
 
 theorem exists_uniform_selected_neck_append_backward_flow
     (D r tol a₀ : ℝ) (Ctime : ℝ≥0) (ha₀ : 0 < a₀)
@@ -411,7 +408,7 @@ theorem exists_uniform_selected_neck_append_backward_flow
             (H.backwardSurvivorIncomingFootprint first (Fin.last H.eventCount) hle E.incoming K)) ∧
         (∀ t ∈ Icc (-(3 / 2 : ℝ)) 0,
           metricDerivNormSupOn (neckClosedTest δ) k (S.base.metric t)
-            ((PDE.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) t).restrictOpen
+            ((DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) t).restrictOpen
               (neckBuffer δ)) (roundCylinderMetric.restrictOpen (neckBuffer δ)) < δ) ∧
         (∃ Zextra : (b : ℕ) → Icc (-(5 / 4 : ℝ)) 0 →
           Tensor0SField (I := NeckCylinderModel) (M := neckBuffer δ) ∞ 2,
@@ -443,7 +440,6 @@ theorem exists_uniform_selected_neck_append_backward_flow
   exact hmain H s Qstage E hinit hsa parameters records hfixed hlower hdelta haccuracy hmargin horder
     hderiv hfinal hpinch hpinchFinal hcap center precision order d w Jbig hJbig hzero hmark
     η m O hη hm hscale (hη.trans hηδ) (hkm.trans hm)
-
 
 private local instance : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
 
@@ -508,7 +504,7 @@ theorem exists_uniform_selected_neck_append_backward_flow_of_initialIdentificati
             (H.toHistory.backwardSurvivorIncomingFootprint first (Fin.last H.eventCount) hle E.incoming K)) ∧
         (∀ t ∈ Icc (-(3 / 2 : ℝ)) 0,
           metricDerivNormSupOn (neckClosedTest δ) k (S.base.metric t)
-            ((PDE.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) t).restrictOpen
+            ((DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) t).restrictOpen
               (neckBuffer δ)) (roundCylinderMetric.restrictOpen (neckBuffer δ)) < δ) ∧
         (∃ Zextra : (b : ℕ) → Icc (-(5 / 4 : ℝ)) 0 →
           Tensor0SField (I := NeckCylinderModel) (M := neckBuffer δ) ∞ 2,
@@ -575,4 +571,4 @@ theorem exists_uniform_selected_neck_append_backward_flow_of_initialIdentificati
     hcap center precision order datum w (fun j b => ((records j).static b).window)
     (fun j b => ((records j).static b).window_smooth) hzero hmark η m O hη hm hscale
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -7,14 +7,6 @@ import DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData
 import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Properties
 import Mathlib.MeasureTheory.Function.LocallyIntegrable
 
-/-! # Integrated normal first variation on the original disk
-
-The original immersion, induced metric, induced volume and normal section are
-fixed before any compact scalar test or realizing ambient field is chosen.
-The derivative is assembled from the existing immersed-disk integral engine,
-normal density derivative and induced-volume identity with one area density.
--/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -73,9 +65,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] {M : Type*} [TopologicalSpace M]
   [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M] [T2Space M]
 
-/-- Integrated first variation for the same original disk under a supplied
-canonical compact ambient flow with the stated normal speed. This does not
-assert the existence of a realizing field for every compact test. -/
 theorem SmoothDiskExtension.hasDerivAt_diskArea_normal_compactSupportFlow
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (u : C(closedDisk, M)) (U : ℂ → M)

@@ -2,23 +2,16 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.LensCar
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusMappingClassProof
 import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardComponentwise
 
-/-!
-# Arbitrary distance-one genus-one carriers and the zero-distance terminal move
-
-The proved smooth torus mapping class theorem linearizes the actual presentation without
-changing its carrier. The full sphere identification then closes the original terminal statement.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 theorem exists_orientedDiffeomorph_sphere_of_twoSolidTori
     {Q : ConnectedClosedOrientedManifold.{u} 3}
@@ -60,4 +53,4 @@ theorem seifertFactor_of_solidSeam_zero_of_lensCarrier
 
 end ElementaryPresentation
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

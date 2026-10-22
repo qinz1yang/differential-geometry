@@ -8,17 +8,15 @@ noncomputable section
 
 open Set Function Filter Manifold DifferentialGeometry DifferentialGeometry.Topology
   DifferentialGeometry.Topology.Manifold DifferentialGeometry.Geometry.Hyperbolic
-  GC.Endpoint GC.LongTime.CuspP1
+  DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff Topology
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
 variable {H : FiniteVolumeHyperbolicModel.{u}} (T : HyperbolicTruncation H)
 
-/-- A topological neighborhood of one entire end, using the given inward collar.
-Only its topology is used; no smoothness across its zero torus is asserted. -/
 def endNeighborhood_CX1 (i : Fin T.count) : Set H.Carrier :=
   (range fun z : thetaDom_CPA2 => theta_CPA2 T i z.val) ∪ cuspW_CPA2 T i
 
@@ -77,7 +75,6 @@ theorem endNeighborhood_disjoint_CX1 :
     · exact inclusion_not_mem_range_of_interior_CPA2 T i hy.2 hi
     · exact Set.disjoint_left.mp (T.cusp_disjoint hij) hi hj
 
-/-- Shrink a smooth bicollar uniformly over its compact zero torus. -/
 theorem exists_small_bicollar_CX1 {e : Torus → H.Carrier}
     (d : SmoothTwoSidedCollar torusModel (𝓡 3) e)
     {V : Set H.Carrier} (hV : IsOpen V) (heV : ∀ x, e x ∈ V) :
@@ -123,7 +120,6 @@ theorem exists_small_bicollar_CX1 {e : Torus → H.Carrier}
     (q.1, ⟨q.2.val, (Ioo_subset_Ioo (neg_le_neg (min_le_right δ d.radius))
       (min_le_right δ d.radius)) q.2.property⟩)] at hq
 
-/-- The actual open core is the complement of all closed cusp ends. -/
 theorem mem_openCoreImage_iff_CX1 (p : H.Carrier) :
     p ∈ T.inclusion '' (T.core.interior : Set T.core.Carrier) ↔
       ∀ i, p ∉ range (T.cuspMap i) := by
@@ -144,8 +140,6 @@ theorem mem_openCoreImage_iff_CX1 (p : H.Carrier) :
     · obtain ⟨i, hi⟩ := mem_iUnion.mp hex
       exact (hp i hi).elim
 
-/-- An actual cusp has a smooth bicollar whose negative side lies in the open
-core, and whose whole finite collar stays in its own disjoint end neighborhood. -/
 theorem exists_core_cusp_bicollar_CX1 (i : Fin T.count) :
     ∃ d : SmoothTwoSidedCollar torusModel (𝓡 3)
         (fun x => T.cuspMap i (x, halfZero)),
@@ -203,4 +197,4 @@ theorem exists_core_cusp_bicollar_CX1 (i : Fin T.count) :
   · exact Set.disjoint_left.mp (endNeighborhood_disjoint_CX1 T (Ne.symm hji))
       (hinside p).1 (cusp_subset_endNeighborhood_CX1 T j hj)
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

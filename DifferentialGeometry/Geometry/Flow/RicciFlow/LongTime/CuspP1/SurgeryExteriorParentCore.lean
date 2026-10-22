@@ -2,16 +2,12 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.SurgeryKerne
 
 set_option autoImplicit false
 
-/-!
-# CP1-D8 (G2a): a retained core component of the exterior `Oᶜ` includes `π₁`-injectively
--/
-
 noncomputable section
 open Set Manifold DifferentialGeometry.Topology DifferentialGeometry.Topology.VanKampen
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology GC.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Topology
 open scoped Manifold ContDiff unitInterval
 
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -19,8 +15,6 @@ section Key
 
 variable {M : Type*} [TopologicalSpace M] (T : TubeSystem M)
 
-/-- boundary spheres of the core are limits of removed-band points: an open subset of the core
-misses them -/
 theorem boundary_not_mem_CPD8 {O : Set M} (hO : IsOpen O) (hOc : O ⊆ T.core) (a : T.Index)
     (u : Sphere 2) (c : ℝ) (hc : c = 1 ∨ c = -1) (hc2 : c ∈ Icc (-2 : ℝ) 2) :
     T.tube a (u, ⟨c, hc2⟩) ∉ O := by
@@ -86,4 +80,4 @@ theorem coreFun_one_not_mem_CPD8 {O : Set M} (hO : IsOpen O) (hOc : O ⊆ T.core
 
 end Key
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

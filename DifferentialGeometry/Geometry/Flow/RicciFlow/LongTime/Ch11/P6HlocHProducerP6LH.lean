@@ -3,36 +3,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HtransEventC
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HbdLateP6HB
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.MasterFlowCompatibility
 
-/-!
-# `hlocH` 的 producer：final slab 上的四型 transfer + 类型鸽笼（O-CH11-HLOCH G1，后缀 `_P6LH`）
-
-`hbd_hor_late_P6HB` / `hbd_hor_jointPrefix_P6HP` 的 binder **`hlocH`**（horizon 支，坏点谓词 `¬∃ W η₁`，
-**无 margins**）。G0 判定 (a) 可拼、0 binder，与 `hfoot` 不同病：
-1. `0 < R_σ(y)` 是 hlocH 的显式前提（`Q_pos` obstruction 不出现）；
-2. `σ = horizon` 时 `HasSpatialCanonicalTimeControl` 的时间合取 `v < horizon → …` 空真 ⇒
-   `¬HSCTC ⟺ ¬∃ W (ε, C1, C2)`（chart）；
-3. `(time last, horizon]` 上无 surgery：`J = id`，buffer = 整个紧流形（`finalSlab`，`MetricSmoothUpTo` 到端点），
-   无 htube / footprint / 子列问题 ⇒ 对任意点量化无害；局部化点取 `z = y`。
-
-结构：
-* 逐点类型分类 = CX-HTRANS `alt_posOrRound_of_not_fineMarginGood_CXHT`（先入树，524480b050；不重证）：
-  margin 层 `(ηN, max C1₁ 9 + √C2₁, 1200 C2₁, m)` 坏 ⇒ `η₁`-witness 的 alternative 是 positive 或 round
-  （neck：STAB4 G1′；cap：CXCC）。
-* `witness_of_frequently_positive_P6LH` / `witness_of_frequently_round_P6LH`：`J = id` 的
-  whole-component transfer（STAB4 G3 / SCFIN G3 抽象版，`F = refl`，comparison 由 G5
-  `closedSlab_eventually_comparison_P6ST4` 经 `MetricComparisonOn.mono` 限到 `comp(y)`），
-  fine witness 只需 frequently。
-* **`closedSlab_frequently_bad_P6LH`**：端点 `¬∃ W (ε, C1, C2)` ⇒ `t → σ⁻` frequently
-  `¬∃ W (η₁, C1₁, C2₁)`（eventually margin-good 支用 G5 `spatialWitness_of_closedSlab_P6ST4`）。
-* `closedSlab_localizedBad_noMargin_P6LH`：G5 kernel 的无 margin 坏点版（`LeftLocalizedBadAt_CXST`）。
-* history adapter（`activeStage t = last` 的 HEq 运输 + `stageMetric_last_of_lt`）⇒
-  **`hlocH_history_P6LH`**；**`hlocH_of_transfers_P6LH`**：结论 = hlocH 槽逐字。
-  consumer：`hbd_hor_late_of_transfers_P6LH`。
-数值前提（非 binder）：`0 < ε < 1/11`、`13000 η₁ ≤ neckModelTolerance (ε/2)`、
-`η₁ ≤ backgroundJetSmallness ThreeSpace ⌈ε⁻¹⌉₊`、`2 (max C1₁ 9 + √C2₁) ≤ C1`、`1200000 C2₁ ≤ C2`
-（D-15′ / CEIL3 §5 恰好给出，见 `P6HlocHD15P6LH`）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -40,20 +10,19 @@ noncomputable section
 open Set Filter Function TopologicalSpace
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
   [T2Space M] [SigmaCompactSpace M] {g : SmoothRiemannianMetric I3 M} {x : M}
 
-/-- witness 的半径常数 `1 ≤ C1`（`(√Q)⁻¹ ≤ radius ≤ C1/√Q`）。 -/
 theorem one_le_radiusConstant_P6LH {eps C1 C2 : ℝ} (W : SpatialCanonicalWitness g eps C1 C2 x) :
     1 ≤ C1 := by
   have hsq : 0 < Real.sqrt (metricScalarAt g x) := Real.sqrt_pos.mpr W.Q_pos
@@ -61,9 +30,9 @@ theorem one_le_radiusConstant_P6LH {eps C1 C2 : ℝ} (W : SpatialCanonicalWitnes
   rw [inv_eq_one_div, div_le_div_iff_of_pos_right hsq] at h
   exact h
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -73,8 +42,6 @@ namespace OrientedThreeStage.ClosedSlab
 
 variable {P : OrientedThreeStage.{u}} {a σ : ℝ}
 
-/-- **`J = id` positive 型 transfer（frequently）**：`t → σ⁻` frequently 的 positive 型
-`(η₁, C1₁, C2₁)`-witness + 端点梯度界 ⇒ `(g σ, y)` 处 `(ε, C1, C2)` witness（chart）。 -/
 theorem witness_of_frequently_positive_P6LH (S : P.ClosedSlab a σ) {y : P.Carrier}
     {ε η₁ C1₁ C2₁ C1 C2 : ℝ} (hε0 : 0 < ε) (hε1 : ε < 1) (hC1₁ : 1 ≤ C1₁) (hC2₁ : 1 ≤ C2₁)
     (h1 : 2 * C1₁ ≤ C1) (h2 : 1000 * C2₁ ≤ C2)
@@ -101,8 +68,6 @@ theorem witness_of_frequently_positive_P6LH (S : P.ClosedSlab a σ) {y : P.Carri
     le_rfl (fun _ _ => mem_univ _) (C.mono (subset_univ _) le_rfl le_rfl) hε0 hε1 h1 h2 hgrad
   exact ⟨W', hW'⟩
 
-/-- **`J = id` round 型 transfer（frequently）**：`t → σ⁻` frequently 的 round 型 `(η₁, C1₁, C2₁)`-witness
-+ 端点梯度界 ⇒ `(g σ, y)` 处 `(ε, C1, C2)` witness（`0 < η₁ < ε ≤ 1/2`、`η₁ ≤ bJS ⌈ε⁻¹⌉₊`）。 -/
 theorem witness_of_frequently_round_P6LH (S : P.ClosedSlab a σ) {y : P.Carrier}
     {ε η₁ C1₁ C2₁ C1 C2 : ℝ} (hη0 : 0 < η₁) (hηlt : η₁ < ε) (hεhalf : ε ≤ 1 / 2)
     (hsmall : η₁ ≤ backgroundJetSmallness ThreeSpace ⌈ε⁻¹⌉₊) (hC1₁ : 1 ≤ C1₁) (hC2₁ : 1 ≤ C2₁)
@@ -139,8 +104,6 @@ theorem witness_of_frequently_round_P6LH (S : P.ClosedSlab a σ) {y : P.Carrier}
     (le_max_right _ _) hge le_rfl hεhalf h1 h2 hgrad
   exact ⟨W', hW'⟩
 
-/-- **类型鸽笼 + 四型 transfer（`J = id`）**：端点 `(g σ, y)` 无 `(ε, C1, C2)` witness（`R_σ(y) > 0`）⇒
-`t → σ⁻` frequently `(g t, y)` 无 `(η₁, C1₁, C2₁)` witness（无 margins）。 -/
 theorem closedSlab_frequently_bad_P6LH (S : P.ClosedSlab a σ) {y : P.Carrier}
     {ε η₁ C1₁ C2₁ C1 C2 : ℝ} (hε0 : 0 < ε) (hε : ε < 1 / 11)
     (hη : 13000 * η₁ ≤ neckModelTolerance (ε / 2))
@@ -196,8 +159,6 @@ theorem closedSlab_frequently_bad_P6LH (S : P.ClosedSlab a σ) {y : P.Carrier}
     · exact hnot (S.witness_of_frequently_round_P6LH hη0 hηlt (by linarith) hsmall hC1₁ hC2₁ h1'
         h2' hQ hgrad hr)
 
-/-- **`hlocH` 的无 margin 核（`J = id`）**：G5 `closedSlab_localizedBad_P6ST4` 的坏点谓词换成
-`¬∃ W (η₁, C1₁, C2₁)`（无 margins）；局部化点 `z = y`，seed 点 `o` 不动。 -/
 theorem closedSlab_localizedBad_noMargin_P6LH (S : P.ClosedSlab a σ) {y o : P.Carrier}
     {ε η₁ C1₁ C2₁ C1 C2 : ℝ} (hε0 : 0 < ε) (hε : ε < 1 / 11)
     (hη : 13000 * η₁ ≤ neckModelTolerance (ε / 2))
@@ -235,12 +196,10 @@ namespace ObservedHistory
 
 variable {H : ObservedHistory.{u}}
 
-/-- `time last ≤ t` ⇒ `activeStage t = last`。 -/
 theorem activeStage_eq_last_P6LH (t : Icc (0 : ℝ) H.horizon)
     (ht : H.time (Fin.last H.eventCount) ≤ (t : ℝ)) : H.activeStage t = Fin.last H.eventCount :=
   le_antisymm (Fin.le_last _) (H.le_activeStage t _ ht)
 
-/-- final stage 运输：witness 存在性（stage 指标 `k = last`、点 HEq）。 -/
 theorem final_witness_iff_P6LH (h : H.time (Fin.last H.eventCount) < H.horizon)
     {k : Fin (H.eventCount + 1)} (e : k = Fin.last H.eventCount) {τ : ℝ}
     {z : (H.stage k).Carrier} {z₀ : (H.stage (Fin.last H.eventCount)).Carrier} (hz : HEq z z₀)
@@ -252,7 +211,6 @@ theorem final_witness_iff_P6LH (h : H.time (Fin.last H.eventCount) < H.horizon)
   obtain rfl := eq_of_heq hz
   rw [ObservedHistory.stageMetric_last_of_lt (h := h)]
 
-/-- final stage 运输：scalar。 -/
 theorem final_scalar_eq_P6LH (h : H.time (Fin.last H.eventCount) < H.horizon)
     {k : Fin (H.eventCount + 1)} (e : k = Fin.last H.eventCount) (τ : ℝ)
     {z : (H.stage k).Carrier} {z₀ : (H.stage (Fin.last H.eventCount)).Carrier}
@@ -263,7 +221,6 @@ theorem final_scalar_eq_P6LH (h : H.time (Fin.last H.eventCount) < H.horizon)
   obtain rfl := eq_of_heq hz
   rw [ObservedHistory.stageMetric_last_of_lt (h := h)]
 
-/-- final stage 运输：距离。 -/
 theorem final_edist_eq_P6LH (h : H.time (Fin.last H.eventCount) < H.horizon)
     {k : Fin (H.eventCount + 1)} (e : k = Fin.last H.eventCount) (τ : ℝ)
     {o z : (H.stage k).Carrier} {o₀ z₀ : (H.stage (Fin.last H.eventCount)).Carrier}
@@ -275,7 +232,6 @@ theorem final_edist_eq_P6LH (h : H.time (Fin.last H.eventCount) < H.horizon)
   obtain rfl := eq_of_heq hz
   rw [ObservedHistory.stageMetric_last_of_lt (h := h)]
 
-/-- backward trace 的点只依赖 stage 指标。 -/
 theorem trace_point_heq_P6LH {first last : Fin (H.eventCount + 1)} {hle : first ≤ last}
     {endpoint : (H.stage last).Carrier} (T : BackwardPointTrace H first last hle endpoint)
     {j k : Fin (H.eventCount + 1)} (e : j = k) (h1 : first ≤ j) (h2 : j ≤ last)
@@ -283,7 +239,6 @@ theorem trace_point_heq_P6LH {first last : Fin (H.eventCount + 1)} {hle : first 
   subst e
   rfl
 
-/-- **`hlocH` 的 history 层 producer**：任意 `ObservedHistory`，结论 = hlocH 槽内 `let H` 之后的部分逐字。 -/
 theorem hlocH_history_P6LH (H : ObservedHistory.{u}) {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     {η₁ C1₁ C2₁ : ℝ} (hε0 : 0 < ε) (hε : ε < 1 / 11)
     (hη : 13000 * η₁ ≤ neckModelTolerance (ε / 2))
@@ -395,10 +350,8 @@ theorem hlocH_history_P6LH (H : ObservedHistory.{u}) {ε C1 C2 : ℝ} {Ctime : �
 
 end ObservedHistory
 
-/-- **G1：`hlocH` 的 producer**：结论 = `hbd_hor_late_P6HB` / `hbd_hor_jointPrefix_P6HP` 的 `hlocH` 槽逐字；
-0 binder，只有数值前提（D-15′ 下由 CEIL3 §5 给出，见 `P6HlocHD15P6LH`）。 -/
 theorem hlocH_of_transfers_P6LH {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     {η₁ C1₁ C2₁ : ℝ} (hε0 : 0 < ε) (hε : ε < 1 / 11)
     (hη : 13000 * η₁ ≤ neckModelTolerance (ε / 2))
     (hsmall : η₁ ≤ backgroundJetSmallness ThreeSpace ⌈ε⁻¹⌉₊)
@@ -430,11 +383,8 @@ theorem hlocH_of_transfers_P6LH {P : OrientedThreeStage.{u}} {g : P.Metric}
   intro nn cc hcc
   exact ObservedHistory.hlocH_history_P6LH _ hε0 hε hη hsmall h1 h2
 
-/-- **consumer**：`hbd_hor_late_P6HB` 的 `hlocH` 槽由 `hlocH_of_transfers_P6LH` 付清
-（只剩 `hrerunF8`）；`hrerunF8` 与结论由 build-logs/scratch/O-CH11-HLOCH/gen_consumer.py
-从 `P6HbdLateP6HB.lean:631–701` 逐字抽取。 -/
 theorem hbd_hor_late_of_transfers_P6LH {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     {η₁ C1₁ C2₁ : ℝ} {Ctime₁ : ℝ≥0} (hε0 : 0 < ε) (hε : ε < 1 / 11)
     (hη : 13000 * η₁ ≤ neckModelTolerance (ε / 2))
     (hsmall : η₁ ≤ backgroundJetSmallness ThreeSpace ⌈ε⁻¹⌉₊)
@@ -447,7 +397,7 @@ theorem hbd_hor_late_of_transfers_P6LH {P : OrientedThreeStage.{u}} {g : P.Metri
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
@@ -482,7 +432,7 @@ theorem hbd_hor_late_of_transfers_P6LH {P : OrientedThreeStage.{u}} {g : P.Metri
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
@@ -513,4 +463,4 @@ theorem hbd_hor_late_of_transfers_P6LH {P : OrientedThreeStage.{u}} {g : P.Metri
   ObservedHistory.hbd_hor_late_P6HB (Ctime₁ := Ctime₁)
     (hlocH_of_transfers_P6LH F hε0 hε hη hsmall h1 h2) hrerunF8
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -1,29 +1,21 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.TubeThread_S137
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HBirthPt_S146
 
-/-!
-# CH12-S146, group 2b: the S137 TUBE (tower stage metrics) read on the prefix history
-
-`tube_stage_S146` evaluates the tube at a time `t` with active stage `towerIdx m`; `tube_slab_S146` (incoming slab of an
-event, `t ∈ [time i.castSucc, time i.succ)`), `tube_out_S146` (initial metric of stage `i.succ`) and `tube_final_S146`
-(the closed final slab `sliceSlabR_O3`) are its three readings.  The TUBE text is `[FROZEN] CH12-S137 tube` with `R`, `Bd` free.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+  DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
   DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
   DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
 
 theorem tube_stage_S146 (s : RegularSlice F.observation) {j : Fin (sliceHistoryR_O3 F s).eventCount}
     {q : ((sliceHistoryR_O3 F s).toHistory.stage (Fin.last (sliceHistoryR_O3 F s).eventCount)).Carrier}
@@ -200,4 +192,4 @@ theorem tube_final_S146 (s : RegularSlice F.observation) {j : Fin (sliceHistoryR
   have h' := key x hx
   rwa [SolutionFamily.rm04, metricRm04_apply]
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

@@ -4,11 +4,10 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Glob
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.BackwardSliceSequence
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientRicciPinching
 
-
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Filter Set
 open DifferentialGeometry.Geometry.Curvature
@@ -47,7 +46,6 @@ local instance roundBackwardLimitSmooth : IsManifold I ∞ L.M := L.smooth
 local instance roundBackwardLimitC1 : IsManifold I 1 L.M := IsManifold.of_le (n := ∞) (by decide)
 local instance roundBackwardLimitT2 : T2Space L.M := L.t2
 local instance roundBackwardLimitSigma : SigmaCompactSpace L.M := L.sigmaCompact
-
 
 theorem exists_backward_ricci_pinching_of_round_limit
     (hdim : Module.finrank ℝ E = 3) (hconn : ConnectedSpace F.M)
@@ -123,7 +121,6 @@ theorem exists_backward_ricci_pinching_of_round_limit
   rw [metricRicciAt_apply_eq_ricciTensor]
   exact h
 
-
 theorem ancient_constant_sectional_of_round_backward_convergence
     (hdim : Module.finrank ℝ E = 3) (hconn : ConnectedSpace F.M)
     (hcompactF : CompactSpace F.M)
@@ -149,7 +146,6 @@ theorem ancient_constant_sectional_of_round_backward_convergence
   exact ancient_constant_sectional_of_backward_pinching F.S F.isSolution hdim ha hc hcUpper
     (fun i x v => (hpinch i x).2 v)
 
-
 theorem ancient_scalar_monotone_of_spatially_constant
     (hconstant : ∀ t : ℝ, t ≤ 0 → ∃ R : ℝ, ∀ x : F.M, F.S.scalar t x = R)
     (x : F.M) : MonotoneOn (fun t => F.S.scalar t x) (Iic 0) := by
@@ -167,7 +163,6 @@ theorem ancient_scalar_monotone_of_spatially_constant
     exact h.mono interior_subset
   · intro t _ht
     exact mul_nonneg (by norm_num) (normSq0S_nonneg _ _ _ _)
-
 
 theorem ancient_positive_constant_sectional_of_round_backward_convergence
     (hdim : Module.finrank ℝ E = 3) (hconn : ConnectedSpace F.M)
@@ -226,4 +221,4 @@ theorem ancient_positive_constant_sectional_of_round_backward_convergence
         (g.inner x X X * g.inner x Y Y - g.inner x X Y * g.inner x X Y) := hRm
     _ = _ := by rw [hRb x]; ring
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

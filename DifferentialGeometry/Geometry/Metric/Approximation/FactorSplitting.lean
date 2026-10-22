@@ -7,7 +7,7 @@ open Set Filter MeasureTheory
 open scoped Topology
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 universe u v w
 variable {X : ℕ → Type u} {Y : Type v} {Z : Type w}
@@ -112,4 +112,4 @@ theorem exists_pointedGHConverges_with_line_factor_dimension
   exact ⟨Y, m, q, φ, hφ, hproper, hconv, hdim, hcomp, hsegments,
     fun γ hγ => hconv.exists_isometryEquiv_real_prod_dimH_le hn hcoverφ hcomp hsegments hγ⟩
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

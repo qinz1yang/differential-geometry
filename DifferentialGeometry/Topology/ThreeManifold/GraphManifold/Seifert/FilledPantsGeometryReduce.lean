@@ -1,27 +1,15 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPantsGeometryGenerators
-
-/-!
-# Reduction of the fold domain to the doubled triangle
-
-Lane A5 (design `docs/geometrization/handoffs/20261004-design-a5-filled-pants-assembly.md`, §3.3,
-with review 21 §4.3). Every point `y` of the fold domain is related by `FoldRel` to a point over the
-doubled triangle `σ.domain = T ∪ σ₀T` (`exists_foldRel_domain`): points of the wall patches by one
-side pairing `γᵢ^{±1}`, points of the cone disc about `v₁` (or its mirror) by a power of the screw
-`S₁` (rounding the angle of the disc coordinate to the sectors of `T` and `σ₁T`) followed by `γ₁`,
-points of the cone disc about `v₂` by a power of `S₂` (rounding to the sectors of `T ∪ σ₀T`).
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPantsGeometryGenerators
 
 set_option autoImplicit false
 
 noncomputable section
 open Set Complex Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold GC.Geometry
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Geometry
 open scoped Topology ComplexConjugate ContDiff Manifold
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace TwoConeFold
 
@@ -495,4 +483,4 @@ end Fold
 
 end TwoConeFold
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

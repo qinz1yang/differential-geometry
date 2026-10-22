@@ -6,7 +6,6 @@ open DifferentialGeometry.TensorMetric (riemannianFiberNormSq
 
 noncomputable section
 
-
 open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology Bundle ContDiff ENNReal BigOperators
 

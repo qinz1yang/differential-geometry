@@ -1,8 +1,6 @@
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskMetricCoefficient
 import DifferentialGeometry.Geometry.Connection.SourceSectionPairing
 
-
-
 noncomputable section
 
 open Set Function Bundle Manifold DifferentialGeometry
@@ -16,8 +14,6 @@ open DifferentialGeometry.Geometry.Riemannian.Variation
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-
-
 theorem fderiv_diskMapMetricPairing
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {U : ℂ → M} {s : Set ℂ}
     (hs : IsOpen s) (hU : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ U s)
@@ -28,9 +24,6 @@ theorem fderiv_diskMapMetricPairing
   exact fderiv_sourceSectionPairing g hs hU
     (contMDiffOn_source_partial hs hU (by simp) w)
     (contMDiffOn_source_partial hs hU (by simp) x) hz v
-
-
-
 
 theorem fderiv_diskMapConformalCoefficient
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {U : ℂ → M} {s : Set ℂ}

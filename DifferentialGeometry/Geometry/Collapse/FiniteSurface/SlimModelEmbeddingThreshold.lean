@@ -6,21 +6,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimProductModel
 import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianHausdorffVolume
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.ScaledMinimizingDirections
 
-/-!
-# LFR20 item 3, threshold form
-
-Blueprint LFR20 (master207A:26358), item 3, under LFR20's hypotheses (as in
-`slimChart_zeroLevel_sphere_or_torus_threshold`, oriented): for EVERY slim chart `c` (coordinate
-`η`) there is a complete finite model `N` (proper, connected, Riemannian for a `C^{K-1}` metric `G`
-with `sec ≥ 0`) with an exact splitting `e : N ≃ᵢ ℓ²(ℝ × W)`, `W` compact of diameter `≤ 10³Δ`,
-LFR18's vertical field `V` (`dt(V) = 1`), and an actual `C^K` embedding `j` (a partial
-diffeomorphism) of a neighbourhood of the cylinder `{|t| ≤ b}`, `b = 19L/20`, into `M` with
-`j(t = 0 factor) ∋ j q = p`, such that on the cylinder `j` lands in `B(p, L)`, `|η ∘ j - t| < 2e`,
-`∂_t(η ∘ j) > 3/4`, every interpolation `(1 - u) t + u (η ∘ j)` is transverse along `V` with
-inverse images of `[-a, a]` inside `{|t| < a + 2e}`, and EVERY source fibre over `[-a, a]` in
-`B(p, L)` lies in `j({|t| < 0.93L})` (`slimChart_model_embedding_threshold`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -33,7 +18,7 @@ namespace DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.MetricSmoothing
 open DifferentialGeometry.Geometry.Riemannian
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Integral.Measure
 
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
@@ -47,7 +32,6 @@ local instance nezero_finrank_euclidean_three_embThreshold_F7LFR20b :
 
 universe u w
 
-/-- **LFR20 item 3, threshold form.** Every slim chart has an LC81 product model. -/
 theorem slimChart_model_embedding_threshold {Δ σ : ℝ} (hΔ : 1 ≤ Δ) (hσ : 0 < σ)
     (hσ1 : σ ≤ 1 / 100) (K : ℕ) (hK : 5 ≤ K) {r v : ℝ} (hr : 0 < r) (hv : 0 < v)
     (A : ℝ → ℝ) :

@@ -5,25 +5,16 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Background
 
 set_option autoImplicit false
 
-/-!
-# CX-SPINE G1：同一 minimizing metric segment 上的 scalar high tail
-
-输入是指定曲线的实际 riemannianEDistOf 等式，故不把一般路径伪装为 shortest geodesic。
-返回同一曲线 γ 的尾段 γ(s+v)，保留 pairwise distance、seed 球包含和 strict/closed threshold。
-这里只生产 Claim 2 的几何输入，不提供 curvature-at-distance 结论。
--/
-
 noncomputable section
 
 open Set DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- 指定 minimizing segment 的 last crossing；尾段仍在原 seed 球内，且仍然 minimizing。 -/
 theorem exists_scalar_high_tail_on_segment_CXSP
     {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold ThreeModel ∞ M] [T2Space M]
@@ -65,4 +56,4 @@ theorem exists_scalar_high_tail_on_segment_CXSP
     congr 2
     ring
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

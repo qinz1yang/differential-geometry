@@ -2,25 +2,6 @@ import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalParamFrame
 import Mathlib.Geometry.Manifold.PartitionOfUnity
 import Mathlib.Geometry.Manifold.Algebra.LieGroup
 
-/-!
-# A global normal frame of a slice along its base map (lane CMS3-CARRIER, group G2, part 2)
-
-For a `C^r` slice `S` (`r ≥ 2`) of dimension `d` and a `C^{r−1}` map `b : B → M` of a compact smooth
-manifold onto `S`, `exists_normalFrame_along` produces finitely many vectors
-`σ_α s = ρ_α s • n_α (b s)` (`α : Fin K`, `K = N (dim − d)`), where
-* `n_α` are slice-chart normal frame vectors (`sliceNormalFrame_spec`), `C^{r−1}` vector fields on
-  open sets `O_α ⊆ M`,
-* `ρ_α = ψ_j / √(Σ ψ_i²)` for a smooth partition of unity `ψ` on `B` subordinate to the chart
-  domains (so `Σ_j ρ_j² = 1`), with `tsupport ρ_α ⊆ b⁻¹ O_α`,
-
-such that every `σ_α s` is normal to `S` at `b s` and every normal vector `v` at `b s` satisfies
-the frame identity `v = Σ_α g(v, σ_α s) σ_α s`. This is the "finitely many frames, `Σ ρ_j² = 1`"
-isometric embedding of the D-CMS3 design (§3, §10).
-
-Also: `contMDiffAt_inner_along` (the metric on two `C^m` vector fields along a map) and
-`normalSubFinite` (the normal space as a submodule) with `finrank_normalSubFinite` (`= dim − d`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -39,7 +20,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {G : Type*} [TopologicalSpace G] {J : ModelWithCorners ℝ F G}
   {X : Type*} [TopologicalSpace X] [ChartedSpace G X]
 
-/-- The metric evaluated on two `C^m` vector fields along a `C^m` map is `C^m` (`m ≤ n`). -/
 theorem contMDiffAt_inner_along {n m : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) (hmn : m ≤ n)
     {β : X → M} {v w : ∀ x, TangentSpace I (β x)} {x₀ : X}
@@ -65,7 +45,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-/-- The `g`-normal space of `S` at `y`, as a submodule of the tangent space. -/
 def normalSubFinite {n : ℕ∞ω} (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _))
     (S : Set M) (y : M) : Submodule ℝ (TangentSpace I y) where
   carrier := {v | ∀ w ∈ sliceTangent I S y, g.inner y v w = 0}
@@ -88,7 +67,6 @@ theorem mem_normalSubFinite {n : ℕ∞ω}
     v ∈ normalSubFinite g S y ↔ ∀ w ∈ sliceTangent I S y, g.inner y v w = 0 :=
   Iff.rfl
 
-/-- A `g`-orthonormal family of normal vectors spanning the normal space computes its dimension. -/
 theorem finrank_normalSubFinite_of_frame {n : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) {S : Set M} {y : M}
     {m : ℕ} (f : Fin m → TangentSpace I y)
@@ -129,7 +107,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 variable {r : ℕ∞}
 
-/-- **A global normal frame along the base map.** -/
 theorem exists_normalFrame_along
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 1 ≤ r) {S : Set M} {d : ℕ} (hS : IsEmbeddedSliceOfOrder I (r : ℕ∞ω) d S)
@@ -150,7 +127,6 @@ theorem exists_normalFrame_along
     have h' : (1 : ℕ∞ω) ≤ r := by exact_mod_cast hr
     exact (zero_lt_one.trans_le h').ne'
   have hbS' : ∀ s, b s ∈ S := fun s => hbS ▸ mem_range_self s
-  -- a slice chart and a normal frame at every parameter
   have hchart : ∀ s : B, ∃ (c : PartialDiffeomorph I 𝓘(ℝ, E) M E (r : ℕ∞ω))
       (A : AffineSubspace ℝ E) (_ : FiniteDimensional ℝ A.direction) (ν : Fin m → E → E),
       b s ∈ c.source ∧ c.toPartialEquiv.IsImage S (A : Set E) ∧
@@ -165,7 +141,6 @@ theorem exists_normalFrame_along
     obtain ⟨ν, hν, hon, hnor, hspan⟩ := exists_sliceNormalFrame hr g c A hdim
     exact ⟨c, A, hA, ν, hsc, himage, hν, hon, hnor, hspan⟩
   choose c A hA ν hsc himage hν hon hnor hspan using hchart
-  -- finite subcover of `B` by chart domains
   set U : B → Set B := fun s => b ⁻¹' (c s).source with hU
   have hUo : ∀ s, IsOpen (U s) := fun s => (c s).open_source.preimage hb
   obtain ⟨t, ht⟩ := isCompact_univ.elim_finite_subcover U hUo
@@ -177,7 +152,6 @@ theorem exists_normalFrame_along
     obtain ⟨s', hs't, hs⟩ := mem_iUnion₂.mp (ht (mem_univ s))
     refine mem_iUnion.mpr ⟨t.equivFin ⟨s', hs't⟩, ?_⟩
     simpa [hpt] using hs
-  -- a smooth partition of unity, normalised to `Σ ρ_j² = 1`
   obtain ⟨ψ, hψ⟩ := SmoothPartitionOfUnity.exists_isSubordinate 𝓘(ℝ, EB) isClosed_univ
     (fun j : Fin N => U (pt j)) (fun j => hUo _) hcover
   have hψsum : ∀ s, ∑ j, ψ j s = 1 := fun s => by
@@ -208,7 +182,6 @@ theorem exists_normalFrame_along
     exact mul_inv_cancel₀ (hQpos s).ne'
   have hρjsupp : ∀ j, tsupport (ρj j) ⊆ U (pt j) := fun j =>
     (tsupport_mul_subset_left).trans (hψ j)
-  -- the indexed family
   set jk : Fin (N * m) → Fin N × Fin m := fun α => finProdFinEquiv.symm α with hjk
   set nfr : Fin N → Fin m → (y : M) → TangentSpace I y := fun j k y =>
     mfderiv 𝓘(ℝ, E) I (c (pt j)).symm (c (pt j) y) (ν (pt j) k (c (pt j) y)) with hnfr

@@ -4,18 +4,6 @@ import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CourantLebesgueR7A
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CoveringLift
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
 
-/-!
-# R7C L5（五）：R7 设定下的边界一致 Morrey decay（序列版，G3 consumer）
-
-R7 设定（`[SecondCountableTopology M]`、`finrank E = 3`、`C ⊆ int B`、S-MY-R7A 形相对度量收敛 `hrel` 于 `B`、
-smooth embedded `Γ`、三点归一 `huθ`（`θ` 单射）、`Gₙ`-Morrey `uₙ` 像在 `C`、面积一致界 `Λ`）下：
-**终将**对每个边界点 `c` 有 `E_G(uₙ, B̄_{s₀/2^{K+k}}(c) ∩ D) ≤ θ^k ε₀`，常数与 `n, c` 无关。
-组装：completion buffer（`exists_completion_buffer_R7C`）上 lift `uₙ' , Γ'`；局部 quasi-minimality
-（`local_quasi_minimality_R7C`，`Λ = 4`）；三点不动 ⇒ 单调 lift（`exists_monotone_lift_of_three_fixed_R7C`）；
-S-MY-R7A `courant_lebesgue_equicontinuity_varying_R7A`（`ε = 1/2`）+ 介值 ⇒ lift 增量模；
-`boundary_dyadic_decay_R7C`。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -29,7 +17,6 @@ namespace DifferentialGeometry.Geometry
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-/-- **G3 consumer**（R7C）：见文件头。 -/
 theorem eventually_boundary_dyadic_decay_R7C [T3Space M] [SecondCountableTopology M]
     (hdim : Module.finrank ℝ E = 3) {G : SmoothRiemannianMetric 𝓘(ℝ, E) M}
     {Gn : ℕ → SmoothRiemannianMetric 𝓘(ℝ, E) M} {B C : Set M} (hC : IsCompact C)
@@ -56,7 +43,6 @@ theorem eventually_boundary_dyadic_decay_R7C [T3Space M] [SecondCountableTopolog
   have hWB' : (W : Set M) ⊆ B := subset_closure.trans (hWB.trans interior_subset)
   have huB : ∀ n, range (u n) ⊆ B := fun n =>
     (huC n).trans (hCO.trans (hOW.trans hWB'))
-  -- `Γ` 落在 `W` 里，其 lift `Γ'` 是 smooth embedded loop
   have hΓW : ∀ t, Γ t ∈ (W : Set M) := by
     intro t
     obtain ⟨σ, hσ, htr⟩ := (hu 0).trace
@@ -97,7 +83,6 @@ theorem eventually_boundary_dyadic_decay_R7C [T3Space M] [SecondCountableTopolog
     (hu n).smoothInterior (hu n).conformal (hu n).harmonic σ htr
   obtain ⟨V, hV, _⟩ := smoothDiskExtension_liftToOpen_ADP hQ huW
   obtain ⟨L, hL⟩ := hV.lipschitz Ghat
-  -- 单调 lift
   have hfix : ∀ j, σ (θ j) = θ j := by
     intro j
     apply hΓ.embedding.injective
@@ -121,7 +106,6 @@ theorem eventually_boundary_dyadic_decay_R7C [T3Space M] [SecondCountableTopolog
     have := hinc a b hab (by linarith)
     change ψ b - ψ a ≤ 2 / 3
     linarith
-  -- 能量界
   have hdens : ∀ z, diskMapEnergyDensity Ghat (diskExtension u') z =
       diskMapEnergyDensity G (diskExtension (u n)) z :=
     diskMapEnergyDensity_lift_eq_R7C W Ghat hagree huO u' hu'
@@ -150,7 +134,6 @@ theorem eventually_boundary_dyadic_decay_R7C [T3Space M] [SecondCountableTopolog
             (by norm_num)) ((hu n).finiteEnergy.const_mul 2) (Eventually.of_forall hpt)
       _ = 2 * riemannianDiskArea (Gn n) (u n) := by rw [integral_const_mul, hEn]
       _ ≤ 2 * Λ := by linarith [hA n]
-  -- 局部 quasi-minimality（一切中心）
   have hqm : ∀ (c : ℂ) (s : ℝ) (w : C(closedDisk, W)) (Lw : ℝ≥0),
       (∀ z z', riemannianEDistOf Ghat (w z) (w z') ≤ (Lw : ℝ≥0∞) * edist z z') →
       DiskWeakJordanTrace Γ' w → (∀ z : closedDisk, s ≤ dist (z : ℂ) c → w z = u' z) →

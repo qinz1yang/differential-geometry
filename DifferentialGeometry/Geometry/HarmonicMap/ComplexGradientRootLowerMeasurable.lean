@@ -20,10 +20,6 @@ private theorem rootMeasurableEntry_apply (A : Matrix (Fin 2) (Fin 2) ℝ)
   fin_cases i <;> fin_cases j <;>
     simp [rootMeasurableEntry, complexPlaneMatrixOperator, Complex.real_smul]
 
-/-- Measurability of the literal lower fields of the original-metric root equation.
-The radius is common to all deck roots. Derivatives of one fixed joint graph
-residual supply measurable representatives, avoiding any regularity assertion
-for the total chart formulas outside their physical neighborhood. -/
 theorem DifferentialGeometry.Geometry.chartLeadingPlaneProjection_root_lower_terms_measurable
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]

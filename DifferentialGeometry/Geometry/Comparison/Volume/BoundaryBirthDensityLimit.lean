@@ -5,11 +5,6 @@ import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPoleJacobiFrame
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorMetric
 import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Gram
 
-/-!
-The same original true-interior angular family has density divided by t squared tending to one.
-The boundary point stays outside the true interior; actual positive birth transports the limit.
--/
-
 set_option autoImplicit false
 
 noncomputable section

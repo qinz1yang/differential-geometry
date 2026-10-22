@@ -9,8 +9,7 @@ open Bundle Manifold Set Filter
 open scoped Manifold Topology ContDiff BigOperators
 
 namespace DifferentialGeometry
-namespace PDE
-namespace DeTurck
+namespace RicciFlow.DeTurck
 
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
@@ -321,8 +320,7 @@ theorem deTurckVF_covDeriv_eq (g g_bg : SmoothRiemannianMetric I M) (x : M)
   rw [Finset.sum_congr rfl (fun i _ => hper i), Finset.sum_add_distrib,
     Finset.sum_add_distrib, hcorr, add_zero]
 
-end DeTurck
-end PDE
+end RicciFlow.DeTurck
 end DifferentialGeometry
 
 end

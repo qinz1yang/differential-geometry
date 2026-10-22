@@ -4,7 +4,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Comp
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Filter Set
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
@@ -75,4 +75,4 @@ theorem exists_eventually_pointed_extension_metric_bounds_on_compact
   exact ⟨fun q hq t ht x hx => hi.1 q hq t ht x (hKA hx),
     fun q hq s hs t ht x hx => hi.2 q hq s hs t ht x (hKA hx)⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

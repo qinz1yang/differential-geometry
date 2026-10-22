@@ -4,21 +4,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SliceBCBDGua
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6AnchorFinalSlabP6M
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.SliceTerminalRt_P6LS
 
-/-!
-# G5″ / G9″ guarded 孪生（逐 `n` FRESH）的 final-slab 外壳（O-CH11-G9SHIFT G9，后缀 `_G9S`）
-
-σ 落 final slab（`time (Fin.last _) < t n < horizon`）：
-* `hdistWStarF_of_firstExit_G9S`：同 slab c⋆ stay 付 guarded `hdistW⋆`（核 `stay_cstar_final_P6HK`）；
-* `hW_final_Cg_G9S`：`hW_final_P6M` 的 `Cg` 推广；
-  `hnc_window_of_freshGF_seq_G9S`：逐 `n` FRESH 的 final guarded `hnc`；
-* **`ObservedHistory.sliceBCBD_final_fresh_theta_ev_noProtC_alignedG_seq_G9S`**（G5″-final）：kernel G4
-  取 `H n := (K n).prefixAt (Fin.last _)`、`G n := finalSlab.restrictIncoming`、`s n := horizon`，
-  槽由 G5 / G6 / G7 的 final 件付；`hpinch` 增 final slab 一项 `hpinchF`；
-* **`ObservedHistory.sliceBCBD_final_fresh_sep_noProtC_alignedG_seq_G9S`**（G9″-final，验收终点形）：
-  `hnotK` 由 HARNACK `capCeiling_of_firstExit_sep_final_P6HK` 付，其余同 G9″。
-结论 = KFINAL 的 final anchor 陈述（`G n` 中心）。生成器 `gen/genG.py`。无新分析、无新 binder。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -26,16 +11,15 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Integral.Measure DifferentialGeometry.Geometry.Collapse
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- **同 slab c⋆ stay ⇒ guarded `hdistW⋆`，final（`_G9S`）**：A2B 同名引理换帧，核换 `stay_cstar_final_P6HK`。 -/
 theorem ObservedHistory.hdistWStarF_of_firstExit_G9S {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
     (hC2 : 0 ≤ C2') (hCg : 1 ≤ Cg) {K : ℕ → RetainedCoreHistory.{u}}
     {t : ℕ → ℝ} (htK : ∀ n, t n < (K n).horizon) (σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon)
@@ -64,7 +48,7 @@ theorem ObservedHistory.hdistWStarF_of_firstExit_G9S {eps C1' C2' : ℝ} {Ctime'
           z →
         (K n).toHistory.HasSpatialCanonicalTimeControl eps C1' C2' Ctime' v z)
     {r : ℝ} (hr : 0 < r)
-    (hsmall : ∀ n, GC.LongTime.hasSmallParabolicCurvature (K n).toHistory (Tn n) (pT n) r)
+    (hsmall : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (K n).toHistory (Tn n) (pT n) r)
     (hclock : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - r ^ 2)
     (a₀ : ℕ → ℝ) (ha₀ : ∀ n, 0 ≤ a₀ n)
     (hpin : ∀ n (s : Icc (0 : ℝ) (K n).toHistory.horizon)
@@ -170,7 +154,6 @@ theorem ObservedHistory.hdistWStarF_of_firstExit_G9S {eps C1' C2' : ℝ} {Ctime'
     (fun e _ _ h3 h4 _ _ b => absurd (h4.trans (hst ▸ h3)) (not_le.mpr e.castSucc_lt_succ))
     hx (hdσ n) hnum v le_rfl hvs
 
-/-- **selection ⇒ SLT 终端 `hW`，final slab，阈值 `Cg·R`（`_G9S`）**：`hW_final_P6M` 的 `Cg` 推广。 -/
 theorem ObservedHistory.hW_final_Cg_G9S {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
     {K : ℕ → RetainedCoreHistory.{u}}
     (hfin : ∀ n, (K n).time (Fin.last (K n).eventCount) < (K n).horizon)
@@ -235,8 +218,6 @@ theorem ObservedHistory.hW_final_Cg_G9S {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {
   rw [hσ n] at hw
   exact hw
 
-/-- **guarded kernel `hnc` ⇐ 逐 `n` FRESH + `hdistWG`，final（`_G9S`）**：`hnc_window_of_freshG_seq_G9S`
-    换帧。 -/
 theorem ObservedHistory.hnc_window_of_freshGF_seq_G9S {K : ℕ → RetainedCoreHistory.{u}} {Cg : ℝ}
     {Ctime' : ℝ≥0} (hCg0 : 0 ≤ Cg)
     {t : ℕ → ℝ} (htl : ∀ n, (K n).time (Fin.last (K n).eventCount) < t n)
@@ -258,7 +239,7 @@ theorem ObservedHistory.hnc_window_of_freshGF_seq_G9S {K : ℕ → RetainedCoreH
       ((K n).toHistory.activeStage (Tn n)) ((K n).toHistory.activeStage_mono (haT n)) (pT n))
     (L : ℕ → ℝ) (hL : Tendsto L atTop atTop)
     (hTκ : ∀ n, Tκ n ≤ (Tn n : ℝ)) (htimeS : ∀ n, 2 * r ^ 2 < (Tn n : ℝ))
-    (hsmallS : ∀ n, GC.LongTime.hasSmallParabolicCurvature (K n).toHistory (Tn n) (pT n) r)
+    (hsmallS : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (K n).toHistory (Tn n) (pT n) r)
     (hvolS : ∀ n, ENNReal.ofReal (Aκ⁻¹ * r ^ 3) ≤ ballVolume ((K n).toHistory.stageMetric
       ((K n).toHistory.activeStage (Tn n)) (Tn n)) (pT n) r)
     (hnrS : ∀ n (w : ℝ), (Tn n : ℝ) - r ^ 2 / 2 ≤ w → w ≤ (Tn n : ℝ) → nr n w ≤ r)
@@ -327,7 +308,6 @@ theorem ObservedHistory.hnc_window_of_freshGF_seq_G9S {K : ℕ → RetainedCoreH
       (hkappaSG_of_fresh_seq_G9S hWK Tn aSeed σ haT hsT has pT seedTrace y R L hRpos hL hTκ
         htimeS hsmallS hvolS hnrS hclock hwinF hgate hdistWG)
 
-/-- **G5″ guarded 孪生（逐 `n` FRESH），σ 在 final slab（`_G9S`）**：`…theta_ev…alignedG_seq_G9S` 换帧。 -/
 theorem ObservedHistory.sliceBCBD_final_fresh_theta_ev_noProtC_alignedG_seq_G9S
     {ε C1' C2' : ℝ} {Ctime' : ℝ≥0} (hεcone : ε ≤ coneAccuracy) (hC20 : 0 ≤ C2')
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {θ₀ : ℝ} (hθ₀ : 0 < θ₀)
@@ -387,7 +367,7 @@ theorem ObservedHistory.sliceBCBD_final_fresh_theta_ev_noProtC_alignedG_seq_G9S
         (Kh n).HasSpatialCanonicalTimeControl ε C1' C2' Ctime' v z)
     (hwin : ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, (aSeed n : ℝ) ≤ σ n - T / R n)
     {r : ℝ} (hr : 0 < r)
-    (hsmall : ∀ n, GC.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) r)
+    (hsmall : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) r)
     (hclock : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - r ^ 2)
     (a₀ : ℕ → ℝ) (ha₀ : ∀ n, 0 ≤ a₀ n)
     (hpin : ∀ n (s : Icc (0 : ℝ) (Kh n).horizon)
@@ -521,7 +501,6 @@ theorem ObservedHistory.sliceBCBD_final_fresh_theta_ev_noProtC_alignedG_seq_G9S
     (fun n => Cg * R n) hCg0 hqC
     hslabs hder hW hgrad hnc hρ
 
-/-- **G9″ guarded 孪生（逐 `n` FRESH），σ 在 final slab（`_G9S`）**：`…sep…alignedG_seq_G9S` 换帧。 -/
 theorem ObservedHistory.sliceBCBD_final_fresh_sep_noProtC_alignedG_seq_G9S
     {ε C1' C2' : ℝ} {Ctime' : ℝ≥0} (hεcone : ε ≤ coneAccuracy) (hC20 : 0 ≤ C2')
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {θ₀ : ℝ} (hθ₀ : 0 < θ₀)
@@ -572,7 +551,7 @@ theorem ObservedHistory.sliceBCBD_final_fresh_sep_noProtC_alignedG_seq_G9S
         (Kh n).HasSpatialCanonicalTimeControl ε C1' C2' Ctime' v z)
     (hwin : ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, (aSeed n : ℝ) ≤ σ n - T / R n)
     {r : ℝ} (hr : 0 < r)
-    (hsmall : ∀ n, GC.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) r)
+    (hsmall : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) r)
     (hclock : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - r ^ 2)
     (a₀ : ℕ → ℝ) (ha₀ : ∀ n, 0 ≤ a₀ n)
     (hpin : ∀ n (s : Icc (0 : ℝ) (Kh n).horizon)
@@ -676,4 +655,4 @@ theorem ObservedHistory.sliceBCBD_final_fresh_sep_noProtC_alignedG_seq_G9S
     (hgate := hgate) (ρs := ρs) (hsepρ := hsepρ) (hpre1 := hpre1)
     (hpre2 := hpre2)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

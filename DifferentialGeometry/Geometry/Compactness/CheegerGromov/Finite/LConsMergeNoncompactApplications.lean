@@ -1,19 +1,6 @@
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.LConsMergeNoncompact
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceCarrierNoncompact
 
-/-!
-# Consumers of the noncompact L-CONS merge (LFR28 blocker B1)
-
-* `exists_lcons_merge_noncompact_of_forall_bounds`: the verbatim form of the frozen statement
-  (volume and sectional bounds for EVERY `i`, as in `lfr16_lcons_merge_Stmt`), from the eventual
-  form `exists_lcons_merge_noncompact`.
-* `exists_lcons_merge_oriented_surfaceCarrier`: LFR16 for noncompact factors, on ONE subsequence —
-  B1 (oriented) followed by B2 (`surfaceFactor_smoothCarrier_oriented_noncompact`): the comparison
-  maps are almost isometric and cover strictly, the SAME maps track the exact splitting
-  `e : N ≃ᵢ ℓ²(ℝ × W)`, and the surface factor has an oriented complete connected smooth carrier
-  `S ≃ᵢ W` with a nonnegatively curved `C^{K-1}` metric for which it is a Riemannian manifold.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -24,7 +11,7 @@ open scoped Manifold ContDiff Topology ENNReal
 namespace DifferentialGeometry.CheegerGromovCompactness
 
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.MetricSmoothing
-open DifferentialGeometry.Integral.Measure GC.MetricGeometry
+open DifferentialGeometry.Integral.Measure DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Topology DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Collapse
 
@@ -33,7 +20,6 @@ attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddC
 
 universe u w
 
-/-- **B1, verbatim form** (bounds for every `i`). -/
 theorem exists_lcons_merge_noncompact_of_forall_bounds
     (K : ℕ) (hK : 4 ≤ K) {r v : ℝ} (hr : 0 < r) (hv : 0 < v) (A : ℝ → ℝ)
     {X : ℕ → Type u} [∀ i, MetricSpace (X i)]
@@ -96,7 +82,6 @@ theorem exists_lcons_merge_noncompact_of_forall_bounds
   exact exists_lcons_merge_noncompact K hK hr hv A g hmetric p (Eventually.of_forall hvol)
     hcurv hη hL (Eventually.of_forall hsec) Φ hδ
 
-/-- **LFR16 for noncompact factors on one subsequence (B1 + B2).** -/
 theorem exists_lcons_merge_oriented_surfaceCarrier
     (K : ℕ) (hK : 4 ≤ K) {r v : ℝ} (hr : 0 < r) (hv : 0 < v) (A : ℝ → ℝ)
     {X : ℕ → Type u} [∀ i, MetricSpace (X i)]

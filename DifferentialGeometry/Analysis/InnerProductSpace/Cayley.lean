@@ -227,7 +227,6 @@ theorem cayleyEquiv_symm_apply
     (p : {p : E ≃ₗᵢ[k] E | IsUnit (1 + (p : E →L[k] E))}) :
     cayleyEquiv.symm p = p.1.inverseCayleyTransform p.2 := rfl
 
-
 end skewAdjoint
 
 namespace skewAdjoint

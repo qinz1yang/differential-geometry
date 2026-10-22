@@ -9,7 +9,6 @@ import DifferentialGeometry.Analysis.Calculus.CompactSupportSection
 open DifferentialGeometry.TensorMetric (tensorInnerPointwise tensorInnerPointwise_add_left
   tensorInnerPointwise_eq_inner0S tensorInnerPointwise_smul_left tensorInnerPointwise_symm)
 
-
 noncomputable section
 set_option autoImplicit false
 
@@ -22,7 +21,7 @@ open DifferentialGeometry.Integral.Connection
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.TensorRSNabla DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.TensorRSNabla DifferentialGeometry.RicciFlow
 open scoped Manifold Topology ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -171,7 +170,6 @@ private theorem integral_weighted_covDivergence_eq_neg_covGrad
   rw [integral_congr_ae (Filter.Eventually.of_forall hpull)] at hgreen
   linarith
 
-
 omit [BoundarylessManifold I M] in
 theorem integral_weighted_covDiv0SField_eq_neg_metricNabla0S_of_hasCompactSupport
     (g : SmoothRiemannianMetric I M) (s : ℕ)
@@ -268,7 +266,6 @@ theorem integral_weighted_covDiv0SField_eq_neg_metricNabla0S_of_hasCompactSuppor
     integral_congr_ae (Filter.Eventually.of_forall hgrad),
     integral_congr_ae (Filter.Eventually.of_forall hcross)] at hgreen
   exact hgreen
-
 
 omit [BoundarylessManifold I M] in
 theorem integral_sq_weighted_covDiv0SField_eq_neg_metricNabla0S_of_hasCompactSupport

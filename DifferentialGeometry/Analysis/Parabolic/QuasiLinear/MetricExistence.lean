@@ -4,10 +4,11 @@ import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Existence.Quasil
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.Regularity.Solution
 import DifferentialGeometry.Geometry.Metric.Basic
 import DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.Regularity.JointChart
-open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.PDE.RicciFlow
 
-namespace DifferentialGeometry.PDE
+open DifferentialGeometry.Analysis.Elliptic
+open DifferentialGeometry.RicciFlow
+
+namespace DifferentialGeometry
 
 open Bundle
 open scoped Manifold ContDiff NNReal ENNReal Topology BigOperators
@@ -29,7 +30,7 @@ variable
       [IsManifold I ∞ M] [CompactSpace M] [BoundarylessManifold I M]
       [I.Boundaryless] [T2Space M]
 
-theorem quasilinear_metric_short_time_existence_of_nemytskii
+theorem Analysis.Parabolic.QuasiLinear.quasilinear_metric_short_time_existence_of_nemytskii
     (F : SmoothRiemannianMetric I M → (∀ x : M, TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ))
     (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
     (ha_eq : a = 4 * Module.finrank ℝ E + 10)
@@ -179,4 +180,4 @@ theorem quasilinear_metric_short_time_existence_of_nemytskii
     rw [hcongr]
     exact (hF_flow t ht x v w).const_add (g₀.inner x v w)
 
-end DifferentialGeometry.PDE
+end DifferentialGeometry

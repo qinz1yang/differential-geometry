@@ -5,17 +5,6 @@ import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
-/-!
-# Orientation signs under linear automorphisms (P1a, algebra)
-
-* `alternatingMap_vec3_combo`: an alternating form in three arguments under the substitution
-  `(h, x, y) ↦ (h, a x + b y, c x + d y)` is multiplied by `a d - b c`;
-* `orientation_map_eq_basis_iff`: pushing an orientation forward by `D` keeps it equal to a basis
-  orientation iff (it was equal ↔ `det D > 0`);
-* `orientation_sign_iff_map`: the statement "`o` is the basis orientation iff `b.det Y > 0`" is
-  invariant under pushing `o` and `Y` forward by a linear automorphism (for `b.det Y ≠ 0`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -36,7 +25,6 @@ private theorem update_two_vec3 (h x y z : E) :
   funext i
   fin_cases i <;> simp
 
-/-- An alternating form in three arguments under a substitution of its last two arguments. -/
 theorem alternatingMap_vec3_combo (φ : E [⋀^Fin 3]→ₗ[ℝ] ℝ) (h x y : E) (a b c d : ℝ) :
     φ ![h, a • x + b • y, c • x + d • y] = (a * d - b * c) * φ ![h, x, y] := by
   have add1 : ∀ x x' y : E, φ ![h, x + x', y] = φ ![h, x, y] + φ ![h, x', y] := by
@@ -68,8 +56,6 @@ theorem alternatingMap_vec3_combo (φ : E [⋀^Fin 3]→ₗ[ℝ] ℝ) (h x y : E
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- Pushing an orientation forward by a linear automorphism `D` keeps it equal to a basis
-orientation exactly when it was equal and `det D > 0`, or it was not equal and `det D < 0`. -/
 theorem orientation_map_eq_basis_iff
     {β₀ : Module.Basis ι ℝ E} {D : E ≃ₗ[ℝ] E} {o : Orientation ℝ E ι} :
     Orientation.map ι D o = β₀.orientation ↔
@@ -110,8 +96,6 @@ theorem orientation_map_eq_basis_iff
       rw [(β₀.orientation_ne_iff_eq_neg _).mp h']
       exact hnn _
 
-/-- **Sign transfer under a linear automorphism.** If `b.det Y ≠ 0`, the statement "`o` is the
-basis orientation iff `Y` is positive" is unchanged when `o` and `Y` are pushed forward by `D`. -/
 theorem orientation_sign_iff_map
     {κ : Type*} [Fintype κ] [DecidableEq κ]
     {β₀ : Module.Basis ι ℝ E} {b : Module.Basis κ ℝ E} (D : E ≃ₗ[ℝ] E)

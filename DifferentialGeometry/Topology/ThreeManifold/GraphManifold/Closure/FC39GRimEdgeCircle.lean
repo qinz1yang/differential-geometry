@@ -7,38 +7,19 @@ import DifferentialGeometry.Topology.Manifold.ModelTransportDiffeomorph
 import DifferentialGeometry.Topology.Manifold.BoundaryTangentFlow.CircleRotation
 import DifferentialGeometry.Topology.Embedding.Diffeomorph
 
-/-!
-# FC39 GROUP G, RIMBOX: the edge-circle pieces of the circle components (D62-5)
-
-Lane FC39-RIMBOX-ROUND, disposition D62-5 (external review 62 §六, suggested name
-`edgeCirclePiece_of_circleTriv`). For a circle component `j` of the edge export `M`, the whole
-fibre-preserving product `circleTriv j : D² × S¹ → W` (smooth, injective, full rank, image the whole
-component, slices = whole disks, slice rims = whole rims) is packaged as an `EdgeCirclePiece`:
-
-* the piece is `UnitDisc × Circle` in the half-space model `𝓡∂ 3`
-  (`euclideanHalfSpaceProdLeftChartedSpace 1 1`); `solidChart_GRND` is the diffeomorphism to
-  `ClosedCell 2 × Circle` with the product model (the model change composed with `unitDiscClosedCell`);
-* `map = circleTriv j ∘ solidChart_GRND`, `proj = snd ∘ solidChart_GRND`, `fibre x = solidChart⁻¹ (x, 1)`;
-* `boundary_submersion` through the rotation `γ t = solidChart⁻¹ (w, exp(t) z)` (review 62: `γ(s) =
-  (w, z e^{is})`), which stays in the model boundary (`solidChart_isBoundaryPoint_iff_GRND`).
-
-The four link clauses of `EdgeComponentsLink` for the piece: `edgeCirclePiece_whole_GRND`,
-`edgeCirclePiece_proj_GRND`, `edgeCirclePiece_disk_GRND`, `edgeCirclePiece_rim_GRND`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open DifferentialGeometry.Manifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 local instance diskChartsEC_GRND : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
@@ -76,16 +57,12 @@ local instance solidHalfCharts_GRND : ChartedSpace (EuclideanHalfSpace 3) (UnitD
 local instance solidHalfSmooth_GRND : IsManifold (𝓡∂ 3) ∞ (UnitDisc.{u} × Circle) :=
   euclideanHalfSpaceProdLeft_isManifold 1 1 (UnitDisc.{u} × Circle)
 
-/-! ## The solid torus chart -/
-
-/-- The identity of `D² × S¹` from the half-space model `𝓡∂ 3` to the product model. -/
 def solidModelChange_GRND :
     (UnitDisc.{u} × Circle) ≃ₘ⟮𝓡∂ 3, (𝓡∂ 2).prod (𝓡 1)⟯ (UnitDisc.{u} × Circle) :=
   (diffeomorphTransHomeomorph ((𝓡∂ 2).prod (𝓡 1)) (𝓡∂ 3)
     (euclideanHalfSpaceProdLeftHomeomorph 1 1) (euclideanHalfSpaceProdLeftCoordinates 1 1)
     (euclideanHalfSpaceProdLeftHomeomorph_model 1 1) ∞).symm
 
-/-- **The solid torus chart** `D² × S¹ (𝓡∂ 3) ≅ ClosedCell 2 × Circle (product model)`. -/
 def solidChart_GRND :
     (UnitDisc.{u} × Circle) ≃ₘ⟮𝓡∂ 3, (𝓡∂ 2).prod (𝓡 1)⟯ (ClosedCell 2 × Circle) :=
   solidModelChange_GRND.trans (unitDiscClosedCell.prodCongr (Diffeomorph.refl (𝓡 1) Circle ∞))
@@ -100,7 +77,6 @@ theorem solidChart_mfderiv_bijective_GRND (q : UnitDisc.{u} × Circle) :
   rw [← he, ContinuousLinearEquiv.coe_coe]
   exact e.bijective
 
-/-- A point of the solid torus is a model-boundary point iff its disk coordinate is on the rim. -/
 theorem solidChart_isBoundaryPoint_iff_GRND {q : UnitDisc.{u} × Circle} :
     (𝓡∂ 3).IsBoundaryPoint q ↔ (solidChart_GRND q).1 ∈ diskRim := by
   rw [(solidChart_GRND.isLocalDiffeomorph q).isBoundaryPoint_iff (by simp)]
@@ -114,7 +90,6 @@ theorem solidChart_isBoundaryPoint_iff_GRND {q : UnitDisc.{u} × Circle} :
   rw [ModelWithCorners.interior_prod, mem_prod, hc]
   simp only [mem_univ, and_true]
 
-/-- The circle projection of the solid torus. -/
 def solidProj_GRND (q : UnitDisc.{u} × Circle) : Circle :=
   (solidChart_GRND q).2
 
@@ -132,7 +107,6 @@ theorem solidProj_submersion_GRND (q : UnitDisc.{u} × Circle) :
   obtain ⟨w, hw⟩ := h.surjective (0, v)
   exact ⟨w, congrArg Prod.snd hw⟩
 
-/-- The rotation of the circle factor through `q`. -/
 def solidRotation_GRND (q : UnitDisc.{u} × Circle) (t : ℝ) : UnitDisc.{u} × Circle :=
   solidChart_GRND.symm ((solidChart_GRND q).1, Circle.exp t * (solidChart_GRND q).2)
 
@@ -170,7 +144,6 @@ theorem solidRotation_derivative_GRND (q : UnitDisc.{u} × Circle) :
   have hz := (mfderiv (𝓡 1) 𝓘(ℝ, ℂ) (fun w : Circle => (w : ℂ)) (solidChart_GRND q).2).map_zero
   exact (mul_ne_zero Complex.I_ne_zero (Circle.coe_ne_zero _)) (h.symm.trans hz)
 
-/-- The fibre disk over `1`. -/
 def solidFibre_GRND (x : ClosedCell 2) : UnitDisc.{u} × Circle :=
   solidChart_GRND.symm (x, 1)
 
@@ -201,11 +174,8 @@ theorem solidFibre_range_GRND :
     rw [← hq, Prod.mk.eta]
     exact solidChart_GRND.symm_apply_apply q
 
-/-! ## The edge-circle piece of a circle component -/
-
 variable {W : CompactCarrier.{u}}
 
-/-- **The edge-circle piece of the circle component `j`** (D62-5): `map = circleTriv j ∘ solidChart`. -/
 def EdgeComponentModels.edgeCirclePiece_of_circleTriv_GRND {P : EdgeBundle W}
     (M : EdgeComponentModels P) (j : Fin M.circleCount) : EdgeCirclePiece W where
   piece :=
@@ -235,7 +205,6 @@ theorem EdgeComponentModels.edgeCirclePiece_map_GRND {P : EdgeBundle W}
     (M.edgeCirclePiece_of_circleTriv_GRND j).piece.map q = M.circleTriv j (solidChart_GRND q) :=
   rfl
 
-/-- **`circle_whole`**: the image is the whole component. -/
 theorem EdgeComponentModels.edgeCirclePiece_whole_GRND {P : EdgeBundle W}
     (M : EdgeComponentModels P) (j : Fin M.circleCount) :
     range (M.edgeCirclePiece_of_circleTriv_GRND j).piece.map =
@@ -243,7 +212,6 @@ theorem EdgeComponentModels.edgeCirclePiece_whole_GRND {P : EdgeBundle W}
   rw [← M.circleTriv_range j]
   exact solidChart_GRND.surjective.range_comp (M.circleTriv j)
 
-/-- **`circle_proj`**: the piece projects to the circle parametrization of the component. -/
 theorem EdgeComponentModels.edgeCirclePiece_proj_GRND {P : EdgeBundle W}
     (M : EdgeComponentModels P) (j : Fin M.circleCount)
     (q : (M.edgeCirclePiece_of_circleTriv_GRND j).piece.Piece) :
@@ -252,7 +220,6 @@ theorem EdgeComponentModels.edgeCirclePiece_proj_GRND {P : EdgeBundle W}
         M.circleBase j ((M.edgeCirclePiece_of_circleTriv_GRND j).proj q) :=
   M.circleTriv_proj j (solidChart_GRND q).1 (solidChart_GRND q).2
 
-/-- **`circle_disk`**: every fibre of the projection is the whole disk. -/
 theorem EdgeComponentModels.edgeCirclePiece_disk_GRND {P : EdgeBundle W}
     (M : EdgeComponentModels P) (j : Fin M.circleCount) (z : Circle) :
     (M.edgeCirclePiece_of_circleTriv_GRND j).piece.map ''
@@ -272,7 +239,6 @@ theorem EdgeComponentModels.edgeCirclePiece_disk_GRND {P : EdgeBundle W}
     · change M.circleTriv j (solidChart_GRND.{u} (solidChart_GRND.{u}.symm (w, z))) = _
       rw [solidChart_GRND.{u}.apply_symm_apply]
 
-/-- **`circle_rim`**: the model-boundary part of every fibre is the whole rim. -/
 theorem EdgeComponentModels.edgeCirclePiece_rim_GRND {P : EdgeBundle W}
     (M : EdgeComponentModels P) (j : Fin M.circleCount) (z : Circle) :
     (M.edgeCirclePiece_of_circleTriv_GRND j).piece.map ''
@@ -295,4 +261,4 @@ theorem EdgeComponentModels.edgeCirclePiece_rim_GRND {P : EdgeBundle W}
     · change M.circleTriv j (solidChart_GRND.{u} (solidChart_GRND.{u}.symm (w, z))) = _
       rw [solidChart_GRND.{u}.apply_symm_apply]
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

@@ -1,14 +1,13 @@
 import DifferentialGeometry.Geometry.Metric.LieDerivative.Basic
 import DifferentialGeometry.Geometry.Connection.LeviCivita.Defs
+
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 
-
 noncomputable section
 
 namespace DifferentialGeometry
-namespace PDE
 namespace RicciFlow
 namespace Pullback
 
@@ -18,7 +17,7 @@ open scoped Manifold Topology ContDiff
 open DifferentialGeometry.Integral.Measure
 
 open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.PDE.DeTurck
+open DifferentialGeometry.RicciFlow.DeTurck
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -1018,7 +1017,6 @@ theorem cartan_formula_for_lie_deriv_metric
 
 end Pullback
 end RicciFlow
-end PDE
 end DifferentialGeometry
 
 end

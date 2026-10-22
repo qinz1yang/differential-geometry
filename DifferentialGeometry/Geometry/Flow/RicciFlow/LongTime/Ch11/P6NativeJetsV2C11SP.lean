@@ -3,49 +3,24 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6ScalarAnchor
 
 set_option autoImplicit false
 
-/-!
-# native bounded ball rev2（O-CH11-NATIVE-NJ G1 rev2，后缀 `_C11SP`；取代 G1 的 hSL1 形）
-
-**`hSL1`**（native trace window；lead 批准形 + NATIVE-CC 对齐）= CXSP
-`exists_prepared_time_trace_window_CXSP`（`P6PreparedTimeWindowCXSP:30`）的孪生：
-* 删 `q.neckRadius t ≤ r`，换成 native `r < q.neckRadius t`；
-* `∃ n₀ : ℕ` 紧跟 `∃ ε₀`（在 S 之前，与 NATIVE-CC CC 统一形同序）；records / params 块逐字取
-  `exists_records_of_prepared_chain_CXSP`（同 NATIVE-CC `pairEDist_window_of_CC_C11SP`）；
-* pair 距离第二行：`d_v ≤ C_buf^{2n₀} · (d_t + (8/ℓ)(t − v))`，`C_buf` 逐字 = NATIVE-CC
-  `pairEDist_window_of_CC_C11SP` 结论里的显式常数（两条 trace ⇒ 指数 `2n₀`），`Λ = 8/ℓ`；
-* 第一行（footprint）改为 `d_v < C_buf^{2n₀}·(d0+Δ)·r`（乘性 crossing 损失也作用在 `d_t`）；
-  消费端用 TimeCore `∀A` 取 `A′ = C_buf^{2n₀}·Afac`（NATIVE-CC `timeCore_absorb_C11SP` 同款）；
-* **born 分支**：trace 起于窗内某 event `e` 的 birth 时刻 `u`（`t − β/Q < u`），起点落在 `e` 某 static
-  cap 的内窗 `‖z‖ ≤ transitionEnd + 10`，且 `neck.scale ≤ 4·(m·Q)`（G1b
-  `exists_bornCap_scale_le_four_mul_C11SP` 的结论形）；第一行在 `[u, t]` 上成立。
-
-**`native_boundedBall_of_SL1_v2_C11SP`**（PROVISIONAL[hSL1 rev2]）= G46
-`exists_prepared_time_bounded_ball_CXSP` 的 native 孪生：footprint + G19 型 first-exit
-（TimeCore good window，不含 nr）+ pinching 给 Rm 界，
-结论是逐点二分：从 `a = t − β/Q` 活到底的 Rm-bounded trace，或 born 于 `a < u` 的 Rm-bounded trace
-（带 cap 数据）。`u ≤ a` 的 born trace 截到 `a` 归入 alive。NJ 的余下装配（patch 不 straddle、
-alive patch 用 TracedInnerJets、born patch 用 G3/G7 reset Shi + G63/G1b 初始 jets）见 state §G1。
--/
-
 noncomputable section
 
 open Set Filter DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open GC.GeneralFlow
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery
 open scoped Manifold ContDiff ENNReal NNReal Topology
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- **G1 rev2（PROVISIONAL[hSL1 rev2]）**：native bounded ball 逐点 alive / born 二分；footprint 乘性。 -/
 theorem native_boundedBall_of_SL1_v2_C11SP (P : OrientedThreeStage.{u}) (g : P.Metric)
     (hSL1 :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧ ∃ n₀ : ℕ,
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
         {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
-        (S : PreparedSpatialChain pBase Γf P g) (F : GC.Interface.RawSurgery P g)
+        (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
         (q : CutoffParameters), F.tower = S.tower →
         (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
           q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
@@ -119,7 +94,7 @@ theorem native_boundedBall_of_SL1_v2_C11SP (P : OrientedThreeStage.{u}) (g : P.M
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
         {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
-        (S : PreparedSpatialChain pBase Γf P g) (F : GC.Interface.RawSurgery P g)
+        (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
         (q : CutoffParameters), F.tower = S.tower →
         (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
           q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
@@ -335,4 +310,4 @@ theorem native_boundedBall_of_SL1_v2_C11SP (P : OrientedThreeStage.{u}) (g : P.M
       exact Or.inr ⟨u, hut, hau', e, he1, he2, Bu,
         key u hau'.le hut x hx Bu (fun v huv hvt => hrow v huv hvt), b, z, hz, hw, hsc⟩
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

@@ -310,7 +310,6 @@ theorem exists_compact_eventually_riemannianEDistOf_le
     exact exists_compact_eventually_riemannianEDistOf_le_of_nonzero
       g hg ht₀ hcomplete O r
 
-
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem exists_compact_riemannianEDistOf_le_of_isCompact
@@ -328,7 +327,6 @@ theorem exists_compact_riemannianEDistOf_le_of_isCompact
   obtain ⟨L, hL, hnear⟩ := exists_compact_eventually_riemannianEDistOf_le
     (I := I) (M := M) g hg (hKJ ht) (hcomplete t ht) O r
   exact ⟨L, hL, hnear.filter_mono (nhdsWithin_mono t hKJ)⟩
-
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
@@ -394,7 +392,6 @@ theorem lowerSemicontinuousWithinAt_riemannianEDistOf
   have hle := hdist.trans (ENNReal.ofReal_le_ofReal hddiv)
   exact (not_lt_of_ge hle) hps
 
-
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem continuousAt_riemannianEDistOf
@@ -428,7 +425,6 @@ theorem continuousAt_riemannianEDistOf
         rwa [hEFeq]))
     filter_upwards [hupper, hnear] with p hp hpF
     exact hp.trans_lt hpF
-
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in

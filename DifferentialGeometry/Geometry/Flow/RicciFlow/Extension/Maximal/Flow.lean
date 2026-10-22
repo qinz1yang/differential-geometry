@@ -6,7 +6,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle Set
 open scoped _root_.Manifold ContDiff
@@ -299,7 +299,6 @@ theorem exists_flowTo_beyond_or_maximal_before
     obtain ⟨omega, P, hmax⟩ := exists_maximal_flowTo_of_bddAbove g0 ⟨B, hb⟩
     exact Or.inr ⟨omega, P, hb omega ⟨P⟩, hmax⟩
 
-
 omit [SigmaCompactSpace M] in
 theorem exists_max_flow
     [Nonempty M]
@@ -332,4 +331,4 @@ theorem exists_max_flow
   obtain ⟨omega, Pmax, hmax⟩ := exists_maximal_flowTo_of_bddAbove g0 hends_bdd
   exact ⟨omega, Pmax.time_pos, Pmax.S, Pmax.isSolution, Pmax.start, hmax⟩
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

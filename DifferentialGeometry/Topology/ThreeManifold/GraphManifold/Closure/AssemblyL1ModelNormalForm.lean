@@ -1,26 +1,16 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyL1ModelUnion
 
-/-!
-# Chapter-14 assembly, item L1, group G3a: the model cycle normal form
-
-**G3a** (`exists_modelCycleNormalForm`, frozen statement of
-`build-logs/scratch/ASM-L1/G3Targets.lean`): for every combinatorial length `len ≥ 1` and every
-scale `0 < ε ≤ 1/8`, the standard solid torus of `S³` carries a model cycle normal form
-(`modelCycleNormalForm`): the balls, handles and necks of the explicit rotationally symmetric model
-in Clifford coordinates, with their charts.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
 open scoped ContDiff Topology Manifold
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 local instance ballChartsN_ASML1d : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 2
@@ -30,7 +20,6 @@ local instance diskChartsN_ASML1d : ChartedSpace (EuclideanHalfSpace 2) (ClosedC
 
 variable {len : ℕ} {ε : ℝ}
 
-/-- **The model cycle normal form** of the standard solid torus. -/
 def modelCycleNormalForm (hlen : 0 < len) (hε : 0 < ε) (hε' : ε ≤ 1 / 8) :
     ModelCycleNormalForm.{u} len ε where
   ε_pos := hε
@@ -67,9 +56,8 @@ def modelCycleNormalForm (hlen : 0 < len) (hε : 0 < ε) (hε' : ε ≤ 1 / 8) :
     exact ⟨by linarith [hq.1], by linarith [hq.2.1], by linarith [hq.2.2]⟩
   handleChart_eq := fun k q => (modelHandleChart_apply hlen hε hε' k _).symm
 
-/-- **G3a (frozen statement).** The solid torus of `S³` in the cycle normal form, at every scale. -/
 theorem exists_modelCycleNormalForm (len : ℕ) (hlen : 0 < len) (ε : ℝ) (hε : 0 < ε)
     (hε' : ε ≤ 1 / 8) : Nonempty (ModelCycleNormalForm.{u} len ε) :=
   ⟨modelCycleNormalForm hlen hε hε'⟩
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

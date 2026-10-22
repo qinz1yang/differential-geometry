@@ -6,7 +6,6 @@ import DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
 import DifferentialGeometry.Topology.FiberBundle.Separation
 import Mathlib.Topology.Order.Compact
 
-
 noncomputable section
 
 open Set
@@ -109,7 +108,6 @@ private theorem metric_approximation_closeness_transfer
     e.continuous.continuousOn hcont f (heq.mono (preimage_mono hsmall)) hclose
 
 end DifferentialGeometry.Geometry.Hyperbolic
-
 
 open scoped Manifold ContDiff ENNReal
 

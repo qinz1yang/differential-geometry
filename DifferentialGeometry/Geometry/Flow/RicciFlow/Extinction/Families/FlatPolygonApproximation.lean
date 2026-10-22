@@ -5,7 +5,7 @@ noncomputable section
 open Bundle Manifold Set MeasureTheory
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+namespace DifferentialGeometry.RicciFlow.Extinction.Families
 
 open Surgery.Topology Width
 
@@ -51,7 +51,7 @@ theorem exists_uniform_short_polygon_edges {K : Type*} [TopologicalSpace K] [Com
   have h := (div_lt_iff₀ hradius).mp (hN.trans_le hNn)
   nlinarith
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+end DifferentialGeometry.RicciFlow.Extinction.Families
 
 end
 
@@ -60,7 +60,7 @@ noncomputable section
 open Bundle Manifold Set MeasureTheory
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+namespace DifferentialGeometry.RicciFlow.Extinction.Families
 
 open Surgery.Topology Width
 
@@ -147,7 +147,6 @@ theorem flatPolygon_edist_le_of_lipschitz (g : SmoothRiemannianMetric I Q)
   rw [← hz]
   exact flatPolygon_edist_le_of_mem_Ico g P γ L hL hN hi hiN hic (hseg i hi hiN)
 
-
 theorem flatPolygon_loopUniformDistance_le (g : SmoothRiemannianMetric I Q)
     (P : FlatteningProfile) (γ c : RegularLoop I Q) (L : ℝ≥0)
     (hL : ∀ x y, riemannianEDistOf g (γ x) (γ y) ≤ (L : ℝ≥0∞) * edist x y)
@@ -163,4 +162,4 @@ theorem flatPolygon_loopUniformDistance_le (g : SmoothRiemannianMetric I Q)
   exact (ENNReal.toReal_mono ENNReal.ofReal_ne_top h).trans_eq
     (ENNReal.toReal_ofReal (by positivity))
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+end DifferentialGeometry.RicciFlow.Extinction.Families

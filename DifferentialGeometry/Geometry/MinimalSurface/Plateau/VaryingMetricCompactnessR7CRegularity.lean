@@ -2,23 +2,6 @@ import DifferentialGeometry.Analysis.Elliptic.Euclidean.InteriorGradient
 import Mathlib.Analysis.Calculus.ContDiff.Bounds
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
-/-!
-# R7C G1：small-oscillation 内部正则性（常数对方程族一致）
-
-R7 varying-metric compactness 的 L1（`design-R7-compactness-20261006.md` §2）：纯欧氏 PDE 层。
-设 `f : V → F` 在 `B_R(c)` 上光滑，满足拟线性方程 `Δf = N(f, Df)`，其中 `N` 对一阶 jet 至多二次增长
-（`‖N(y, L)‖ ≤ β‖L‖²`）且各阶导数在 `{y ∈ U, ‖L‖ ≤ Λ}` 上被给定函数 `K i Λ` 控制。若 `f` 在球上的振幅
-`‖f − y₀‖ ≤ δ` 满足 `βδ ≤ ε`（`ε` 只依赖 `V`），则对每个 `k`，`‖D^{k+1} f(c)‖` 有只依赖
-`(R, δ, β, K, k)` 的上界——与 `f`、`N`、`U`、`y₀` 无关。这正是 R7 中 `Gₙ`-调和映射在 chart 里的一致
-`C^k` 估计所需的形状（`N` = chart Christoffel 收缩，`K` 由 `Gₙ → G` 的 chart `C^∞` 收敛一致给出）。
-
-证明：一阶由树内 Heinz 型估计 `exists_pos_norm_fderiv_le_of_quadratic_laplacian_bound`；高阶对
-`w = D^{k+1} f` 用 `Δw = D^{k+1}(N ∘ (f, Df))`（`ContDiffAt.laplacian_iteratedFDeriv`）+ Mathlib 的
-Faà di Bruno 范数界，把最高阶项线性地分离为 `‖Δw‖ ≤ a‖Dw‖ + b`，再用加权极大点（weighted max）吸收
-（`exists_norm_fderiv_le_of_linear_laplacian_bound_R7C`）。内部 cutoff 梯度估计在树里是 private，
-这里重写为公开版 `norm_fderiv_center_le_of_laplacian_bound_R7C`（证明逐字同 `InteriorGradient.lean`）。
--/
-
 set_option autoImplicit false
 
 open Filter Set InnerProductSpace
@@ -59,9 +42,6 @@ variable {V F : Type*}
   [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
 
-/-- 内部 cutoff 梯度估计（公开版，R7C）：`f ∈ C²(B_R(c))`，`‖f‖ ≤ M`、`‖Df‖ ≤ D`、`‖Δf‖ ≤ B` 于
-`B_R(c)` ⇒ 对任意 `t > 0` 的 heat-kernel 型中心估计。证明同树内 private
-`norm_fderiv_center_le_of_laplacian_bound`（`Elliptic/Euclidean/InteriorGradient.lean`）。 -/
 theorem norm_fderiv_center_le_of_laplacian_bound_R7C
     [MeasurableSpace V] [BorelSpace V]
     {f : V → F} {c : V} {R t M D B : ℝ} (hR : 0 < R) (ht : 0 < t)
@@ -150,9 +130,6 @@ private theorem ballCutoffFDeriv2Bound_quarter_R7C {R : ℝ} (hR : 0 < R) :
   field_simp
   ring
 
-/-- 内部梯度估计的无量纲形（R7C）：存在只依赖 `V` 的 `K ≥ 1`，使 `f ∈ C²(B_R(c))`、`‖f‖ ≤ M`、
-`‖Df‖ ≤ D`、`‖Δf‖ ≤ B` 于 `B_R(c)` 时，对任意 `θ ∈ (0, 1]`：
-`‖Df(c)‖ ≤ K (M/(θR) + θD + θRB)`（取 heat 时间 `t = (θR)²`）。 -/
 theorem exists_norm_fderiv_center_le_R7C :
     ∃ K : ℝ, 1 ≤ K ∧ ∀ (f : V → F) (c : V) (R θ M D B : ℝ), 0 < R → 0 < θ → θ ≤ 1 →
       ContDiffOn ℝ 2 f (Metric.ball c R) →
@@ -233,10 +210,6 @@ theorem exists_norm_fderiv_center_le_R7C :
   refine hest.trans ?_
   linarith only [hK1, hK2, hK3]
 
-/-- 线性吸收的内部梯度估计（R7C）：`w ∈ C²(B_R(c))`，`‖w‖ ≤ M` 且 `‖Δw‖ ≤ a‖Dw‖ + b` 于 `B_R(c)`
-（`a, b ≥ 0`）⇒ `‖Dw(c)‖ ≤ K₀((1 + Ra)M/R + Rb)`，`K₀` 只依赖 `V`。证明：在 `B̄_{R/2}(c)` 上取
-`x ↦ (R/2 − |x − c|)‖Dw(x)‖` 的极大点 `q`，在 `B_{d/2}(q)` 上用 `exists_norm_fderiv_center_le_R7C`，
-`θ = 1/(2K(2 + Ra/2))` 使右端的 `Φ` 项系数 ≤ 1/2 而被吸收。高阶 bootstrap 中最高阶项正是这样线性出现。 -/
 theorem exists_norm_fderiv_le_of_linear_laplacian_bound_R7C :
     ∃ K₀ : ℝ, 0 < K₀ ∧ ∀ (w : V → F) (c : V) (R M a b : ℝ), 0 < R → 0 ≤ a → 0 ≤ b →
       ContDiffOn ℝ 2 w (Metric.ball c R) →
@@ -380,9 +353,6 @@ theorem exists_norm_fderiv_le_of_linear_laplacian_bound_R7C :
   linarith only [hΦbound, key]
 
 omit [FiniteDimensional ℝ V] [CompleteSpace F] in
-/-- Faà di Bruno 范数界对一阶 jet 复合（R7C）：`f` 在开集 `s` 上光滑、`N` 在开集 `t ∋ (f y, Df y)`
-上光滑 ⇒ `‖Dⁿ(N ∘ (f, Df))(x)‖ ≤ n! · C · Dⁿ`，只要 `‖Dⁱ N(f x, Df x)‖ ≤ C`（`i ≤ n`）且
-`‖Dⁱ f(x)‖ + ‖Dⁱ⁺¹ f(x)‖ ≤ Dⁱ`（`1 ≤ i ≤ n`）。由 Mathlib `norm_iteratedFDerivWithin_comp_le`。 -/
 theorem norm_iteratedFDeriv_comp_firstJet_le_R7C
     {f : V → F} {N : F × (V →L[ℝ] F) → F} {s : Set V} {t : Set (F × (V →L[ℝ] F))}
     (hs : IsOpen s) (ht : IsOpen t) (hf : ContDiffOn ℝ ∞ f s) (hN : ContDiffOn ℝ ∞ N t)
@@ -413,12 +383,6 @@ theorem norm_iteratedFDeriv_comp_firstJet_le_R7C
   rw [iteratedFDerivWithin_of_isOpen n hs hx] at hcomp
   exact hcomp
 
-/-- **G1 = L1**（R7C）`small_oscillation_regularity_R7C`：存在只依赖 `V` 的 `ε > 0`，使对任意
-`δ, β ≥ 0`（`βδ ≤ ε`）、导数界函数 `K`、阶数 `k` 与半径 `R > 0`，有常数 `C`，对**一切** 满足下列条件的
-`(f, N, U, c, y₀)`：`U` 开、`N` 在 `U × univ` 上光滑且 `‖Dⁱ N(y, L)‖ ≤ K i Λ`（`y ∈ U`、`‖L‖ ≤ Λ`）、
-`‖N(y, L)‖ ≤ β‖L‖²`，`f ∈ C^∞(B_R(c))`、`f(B_R(c)) ⊆ U`、`‖f − y₀‖ ≤ δ`、`Δf = N(f, Df)` 于 `B_R(c)`——
-都有 `‖D^{k+1} f(c)‖ ≤ C`。`C` 与 `f, N, U, c, y₀` 无关：这就是 R7 中变度量族 `Gₙ` 的一致内部估计
-（`N` 取 `Gₙ` 的 chart Christoffel 收缩，`K` 由 `Gₙ → G` 的 chart `C^∞` 收敛一致给出）。 -/
 theorem small_oscillation_regularity_R7C :
     ∃ ε : ℝ, 0 < ε ∧ ∀ (δ β : ℝ) (K : ℕ → ℝ → ℝ) (k : ℕ) (R : ℝ), 0 < R → 0 ≤ β →
       β * δ ≤ ε → ∃ C : ℝ, ∀ (f : V → F) (N : F × (V →L[ℝ] F) → F) (U : Set F) (c : V)
@@ -498,7 +462,6 @@ theorem small_oscillation_regularity_R7C :
     have hfact : (0 : ℝ) ≤ ((k + 1) ! : ℝ) := Nat.cast_nonneg _
     have ha : 0 ≤ a := mul_nonneg hfact hCn0
     have hb : 0 ≤ b := mul_nonneg ha (by positivity)
-    -- 半径 `R/2` 的邻球上的低阶界
     have hnb : ∀ x ∈ Metric.ball c (R / 2), ∀ j ≤ k,
         ‖iteratedFDeriv ℝ (j + 1) f x‖ ≤ Λ := by
       intro x hx j hj
@@ -592,11 +555,6 @@ theorem small_oscillation_regularity_R7C :
     rw [hnorm]
     exact hfinal
 
-/-- **G1 consumer**（R7C）：方程族的一致 jet 界。对指标族 `(fᵢ, Nᵢ, Uᵢ)`（`Nᵢ` 的导数界函数 `K` 与
-二次增长常数 `β` 对 `i` 一致），若每个 `x ∈ S` 处 `fᵢ` 在 `B_R(x)` 上光滑、取值于 `Uᵢ`、振幅
-`‖fᵢ − y₀ᵢ(x)‖ ≤ δ`（`βδ ≤ ε`）且解 `Δfᵢ = Nᵢ(fᵢ, Dfᵢ)`，则对每个 `k`，`‖D^{k+1} fᵢ(x)‖` 对 `i` 与
-`x ∈ S` 一致有界——这正是 `iteratedFDerivBoundsOnCompactsWithin`（`exists_c_inf_convergent_subsequence_on`
-的前提）在 `r ≥ 1` 部分的形状，R7C L7 里 `fᵢ` 取 `uₙ` 的 chart 表示。 -/
 theorem uniform_jet_bound_of_small_oscillation_R7C {ι : Type*} :
     ∃ ε : ℝ, 0 < ε ∧ ∀ (S : Set V) (δ β R : ℝ) (K : ℕ → ℝ → ℝ), 0 < R → 0 ≤ β → β * δ ≤ ε →
       ∀ (f : ι → V → F) (N : ι → F × (V →L[ℝ] F) → F) (U : ι → Set F) (y₀ : ι → V → F),

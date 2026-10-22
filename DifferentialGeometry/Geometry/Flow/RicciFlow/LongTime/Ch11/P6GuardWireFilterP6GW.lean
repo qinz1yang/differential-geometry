@@ -1,17 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6GuardWirePickSelP6GW
 
-/-!
-# GUARDWIRE G4：T1 filter 级 consumer（O-CH11-GUARDWIRE，后缀 `_P6GW`）
-
-* `hPCGuarded_filter_of_hgood_fresh_P6GW`：G3c 逐 `n` producer ⇒ G3 guarded T1 核心形的 `hPC` 槽
-  （`∀ᶠ n in l, PickedCenterNeighborhoodGuarded_P6GW Dw Dc (−σ₁) θ₀ (R n) (Cq·R n) (ρV n) κ ε C1 C2
-Ct Cgrad …`）。
-* `ObservedHistory.hsliceR_lateHI_core_pickedCenter_hgood_guarded_P6GW`：G3 核心形结论逐字，`hPC` 槽内部付清 ⇒
-T1 路线的
-  U 侧不再有 `hPC` / `hWS` / `hRic`；`hK` 无 binder（KSWEXIT）。
-常数对齐见 `hPCGuarded_filter_of_hgood_fresh_P6GW` docstring。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -20,14 +8,14 @@ open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
 section FilterPC
 
@@ -40,18 +28,6 @@ variable {K : ℕ → RetainedCoreHistory.{u}}
   {y : ∀ n, ((K n).toHistory.stageAt (σ n)).Carrier} {R L : ℕ → ℝ} {eps C1 C2 : ℝ}
   {Ctime : ℝ≥0} {Cg : ℝ}
 
-/-- **G4 filter 级 consumer（`_P6GW`，PROVED ⇐ 显式 family 输入）**：G3c 的逐 `n` producer
-`pickedCenterNeighborhoodGuarded_of_hgood_fresh_P6GW` 在 filter `l ≤ atTop` 上 eventually 成立，结论 = G3
-guarded T1 核心形
-`hsliceR_lateHI_core_pickedCenter_guarded_P6GW` 的 `hPC` 槽逐字（`Tc := −σ₁`、`θ := θ₀`、`qthr :=
-Cq·R_n`、`ρ := ρV n`）。
-常数对齐（state 方案）：hgood 阈值 `Cg ≤ Cq`（壳的 `Cg`）、hgood 时间常数 `Ctime ≤ Ct`（壳的 KSW `Ctime`）；WSBASE `Λ := Cg`、
-`θw := 1/(2·Ctime·Cg)`、`Cw := max (max 1 (6Cg)) (2Cg/ρ_lp(C2)²)`、`Lc := L_n/2 + 2·Dc`；`ℓ :=
-1`（guarded producer 里 `ℓ` 只供
-witness 余量）；`O j′` = seed trace 在 `j′⁻` 的点（`h1 h2` 不成立时取 `source_nonempty` 的任意点，合同只在成立处用）；
-`hdl` 由核心形的 `σ + σ₁/R_n ≤ v` 形换成 `σ − (−σ₁)/R_n ≤ v`。eventually 条件 ⇐ `hwin`、`L → ∞`、`R → ∞`、`R·σ →
-∞`、
-`R·r² → ∞`、`hwinF`、`hdσ`。 -/
 theorem hPCGuarded_filter_of_hgood_fresh_P6GW
     (hgood : ObservedHistory.HgoodCg_C11SH Cg (fun n => (K n).toHistory) Tn aSeed σ haT hsT has pT
       seedTrace y R L eps C1 C2 Ctime)
@@ -66,7 +42,7 @@ theorem hPCGuarded_filter_of_hgood_fresh_P6GW
       InFixedHamiltonIveyRegion ((K n).toHistory.stageMetric ((K n).toHistory.activeStage τ') τ')
         (a₁ + τ') x)
     {r : ℕ → ℝ}
-    (hsmall : ∀ n, GC.LongTime.hasSmallParabolicCurvature (K n).toHistory (Tn n) (pT n) (r n))
+    (hsmall : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (K n).toHistory (Tn n) (pT n) (r n))
     (hclock : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - r n ^ 2)
     (hRr : Tendsto (fun n => R n * r n ^ 2) atTop atTop)
     {nr : ℕ → ℝ → ℝ} {Aκ κ : ℝ} {Tκ ρV : ℕ → ℝ}
@@ -179,15 +155,6 @@ end FilterPC
 
 section Composite
 
-/-- **G4 组合：T1 核心形 ⇐ hgood + FRESH family（`_P6GW`，PROVISIONAL：binder = G3 核心形原有前提（KSW 侧无 binder、
-late K 层 / selection / `hqR` inherited）+ hgood（阈值 `Cgg ≤ Cg`、时间常数 `Ctg ≤ Ctime`）+ FRESH family（`hW
-/ hTκ / htime /
-hvol / hnr / hwinF / hρ`）+ top gate `hdσ` + K0 `hsmall / hclock / hRr` + `hpin` + `R → ∞`、`R·σ →
-∞` + `0 ≤ C2 ≤ Cgrad`；**无
-`hPC` 合同族、无 `hWS`、无 `hRic`**）**：G3 `hsliceR_lateHI_core_pickedCenter_guarded_P6GW` 的结论逐字，`hPC` 槽由
-`hPCGuarded_filter_of_hgood_fresh_P6GW` 付（`Dd + Rad ≥ 0`），`Dd + Rad < 0` 走 PICKSEL
-`pickedCenterNeighborhood_of_nonpos_P6PS`
-的弱化（区域球空）。 -/
 theorem ObservedHistory.hsliceR_lateHI_core_pickedCenter_hgood_guarded_P6GW
     {θ₀ : ℝ} (hθ₀ : 0 < θ₀) (hθ₀2 : θ₀ ≤ 1 / 2)
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
@@ -242,7 +209,7 @@ theorem ObservedHistory.hsliceR_lateHI_core_pickedCenter_hgood_guarded_P6GW
       InFixedHamiltonIveyRegion ((K n).toHistory.stageMetric ((K n).toHistory.activeStage τ') τ')
         (a₁ + τ') x)
     {r : ℕ → ℝ}
-    (hsmall : ∀ n, GC.LongTime.hasSmallParabolicCurvature (K n).toHistory (Tn n) (pT n) (r n))
+    (hsmall : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (K n).toHistory (Tn n) (pT n) (r n))
     (hclock : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - r n ^ 2)
     (hRr : Tendsto (fun n => R n * r n ^ 2) atTop atTop)
     {nr : ℕ → ℝ → ℝ} {Aκ : ℝ} {Tκ : ℕ → ℝ}
@@ -341,7 +308,4 @@ theorem ObservedHistory.hsliceR_lateHI_core_pickedCenter_hgood_guarded_P6GW
 
 end Composite
 
-/-- consumer（G4，`_P6GW`）：T1 核心形（guarded，`hPC` 内部付清）。 -/
-example := @ObservedHistory.hsliceR_lateHI_core_pickedCenter_hgood_guarded_P6GW.{u}
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

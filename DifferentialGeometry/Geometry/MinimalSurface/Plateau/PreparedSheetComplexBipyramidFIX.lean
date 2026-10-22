@@ -7,24 +7,6 @@ import DifferentialGeometry.Topology.PiecewiseLinear.ConvexPolytope
 import DifferentialGeometry.Topology.PiecewiseLinear.BallSphereLink
 import DifferentialGeometry.Topology.PiecewiseLinear.SimplicialImage
 
-/-!
-# S-MY-FIX G2：平坦标准盘 fixture 的 ambient 侧（`A`、`φ`、`h`，`_FIX`）
-
-`ℝ³ = EuclideanSpace ℝ (Fin 3)` 里的数据：
-
-* **`K_flat = φ(T)`**：`simplicialImage T flat`（平面 `z = 0` 里的 2-复形），`φ = flat` 是线性嵌入
-  `z ↦ (Re z, Im z, 0)`（作 affine map，便于 `simplicialMap_eqOn_affine`）。
-* **`A`** = `K_flat` 的 suspension：两个 cone（apex `(0,0,±1)`）的 `unionComplex`。cone 的 `IsConeBase`
-  由“`K_flat ⊆ {z = 0}`、apex 离开该平面”直接给；两个 cone 之间的交相容（`cone_cross_compat_FIX`）
-  用线性泛函 `p₂` 把交点压到 `z = 0` 的子复形（`mem_hull_filter_FIX`）再用 `K_flat` 自身的相容性。
-* **`|A| = {g(π p) + |p₂| ≤ 1}`**（`bipyramid_space_FIX`）是 6 个半空间的 H-多胞体，故由库里的
-  `IsHPolytope.isPLBall` 是 PL 3-球，再由 `isPLSphere_or_isPLBall_geometricLink_of_isPLBall` 得
-  `IsCombinatorialManifoldWithBoundary 3 A`（不手工验 vertex link）。
-* **`h p = f(α(π p)) + p₂ e₃`**：在 `|A|` 上单射；像集是显式的 `W = {‖π q‖ + |q₂| ≤ 1}`（Euclidean 范数的
-  双锥），所以 trace `∂D̄ × {0} ⊆ frontier W`、`D° × {0} ⊆ interior W` 是 sublevel 集的初等事实
-  （不需要 invariance of domain）。
--/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -36,10 +18,8 @@ namespace DifferentialGeometry.Geometry
 
 abbrev E3_FIX := EuclideanSpace ℝ (Fin 3)
 
-/-- 坐标图 `ℝ³ → (Fin 3 → ℝ)`。 -/
 def coord_FIX (p : E3_FIX) : Fin 3 → ℝ := EuclideanSpace.equiv (Fin 3) ℝ p
 
-/-- `(x, y, z) ∈ ℝ³`。 -/
 def mk3_FIX (x y z : ℝ) : E3_FIX := (EuclideanSpace.equiv (Fin 3) ℝ).symm ![x, y, z]
 
 theorem coord_mk3_FIX (x y z : ℝ) : coord_FIX (mk3_FIX x y z) = ![x, y, z] :=
@@ -62,7 +42,6 @@ theorem coord_smul_FIX (a : ℝ) (p : E3_FIX) (i : Fin 3) :
     coord_FIX (a • p) i = a * coord_FIX p i := by
   simp [coord_FIX]
 
-/-- 平坦嵌入 `ℂ → ℝ³`，`z ↦ (Re z, Im z, 0)`。 -/
 def flatCLM_FIX : ℂ →L[ℝ] E3_FIX :=
   (EuclideanSpace.equiv (Fin 3) ℝ).symm.toContinuousLinearMap.comp
     (ContinuousLinearMap.pi fun i => ![Complex.reCLM, Complex.imCLM, 0] i)
@@ -86,15 +65,12 @@ theorem flatCLM_injective_FIX : Function.Injective flatCLM_FIX := by
   have h1 := congrFun h 1
   exact Complex.ext (by simpa using h0) (by simpa using h1)
 
-
-/-- 第三坐标泛函。 -/
 def pzCLM_FIX : E3_FIX →L[ℝ] ℝ :=
   (ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin 3 => ℝ) 2).comp
     (EuclideanSpace.equiv (Fin 3) ℝ).toContinuousLinearMap
 
 theorem pzCLM_apply_FIX (p : E3_FIX) : pzCLM_FIX p = coord_FIX p 2 := rfl
 
-/-- 投影 `π : ℝ³ → ℂ`，`p ↦ p₀ + p₁ i`。 -/
 def proj12_FIX (p : E3_FIX) : ℂ := ⟨coord_FIX p 0, coord_FIX p 1⟩
 
 theorem proj12_flat_FIX (z : ℂ) : proj12_FIX (flatCLM_FIX z) = z := by
@@ -106,7 +82,6 @@ theorem pz_flat_FIX (z : ℂ) : pzCLM_FIX (flatCLM_FIX z) = 0 := by
 theorem pz_mk3_FIX (x y z : ℝ) : pzCLM_FIX (mk3_FIX x y z) = z := by
   rw [pzCLM_apply_FIX, coord_mk3_FIX]; rfl
 
-/-- `φ`：平坦线性嵌入（affine 版本）。 -/
 def flatAffine_FIX : ℂ →ᵃ[ℝ] E3_FIX := flatCLM_FIX.toLinearMap.toAffineMap
 
 theorem flatAffine_apply_FIX (z : ℂ) : flatAffine_FIX z = flatCLM_FIX z := rfl
@@ -123,7 +98,6 @@ theorem affineIndependent_flat_faces_FIX :
   affineIndependent_image_of_injOn_convexHull flatAffine_FIX (triComplex_FIX.indep hσ)
     (flatCLM_injective_FIX.injOn)
 
-/-- 平坦 2-复形 `K_flat = φ(T)`（在 `ℝ³` 里，位于平面 `z = 0`）。 -/
 def Kflat_FIX : Geometry.SimplicialComplex ℝ E3_FIX :=
   simplicialImage triComplex_FIX (⇑flatAffine_FIX) affineIndependent_flat_faces_FIX
     injOn_simplicialMap_flat_FIX
@@ -171,17 +145,12 @@ theorem isConeBase_Kflat_FIX {a : E3_FIX} (ha : pzCLM_FIX a ≠ 0) : IsConeBase 
       · exact absurd h ha
     rw [hyx, ht, one_smul, add_sub_cancel]
 
-
-/-! ## apex `±e₃` 上的 cone 与 bipyramid `A` -/
-
 theorem pz_ne_zero_apex_FIX {ε : ℝ} (hε : ε ≠ 0) : pzCLM_FIX (mk3_FIX 0 0 ε) ≠ 0 := by
   rw [pz_mk3_FIX]; exact hε
 
-/-- 以 `(0, 0, ε)` 为 apex 的 `K_flat` 上的 cone。 -/
 def coneKflat_FIX (ε : ℝ) (hε : ε ≠ 0) : Geometry.SimplicialComplex ℝ E3_FIX :=
   coneComplex (isConeBase_Kflat_FIX (pz_ne_zero_apex_FIX hε))
 
-/-- 线性泛函 `λ ≥ 0` 的顶点集上，`λ p = 0` 的点落在 `λ = 0` 的子集的凸包里。 -/
 theorem mem_hull_filter_FIX {E : Type*} [AddCommGroup E] [Module ℝ E]
     (lam : E →ₗ[ℝ] ℝ) {s : Finset E} (hs : ∀ v ∈ s, 0 ≤ lam v) {p : E}
     (hp : p ∈ convexHull ℝ (s : Set E)) (hlam : lam p = 0) :
@@ -207,7 +176,6 @@ theorem lam_nonneg_of_mem_hull_FIX {E : Type*} [AddCommGroup E] [Module ℝ E]
   exact Finset.sum_nonneg fun v hv => by
     rw [map_smul, smul_eq_mul]
     exact mul_nonneg (hw0 v hv) (hs v hv)
-
 
 theorem coneKflat_face_FIX {ε : ℝ} (hε : ε ≠ 0) {s : Finset E3_FIX}
     (hs : s ∈ (coneKflat_FIX ε hε).faces) :
@@ -241,7 +209,6 @@ theorem coneKflat_face_FIX {ε : ℝ} (hε : ε ≠ 0) {s : Finset E3_FIX}
       simp only [hap, ↓reduceIte]
       rw [Finset.filter_true_of_mem fun v hv => pz_eq_zero_of_mem_face_FIX hσ hv]
       exact hσ
-
 
 theorem neg_one_ne_zero_FIX : (-1 : ℝ) ≠ 0 := by norm_num
 
@@ -293,7 +260,6 @@ theorem cone_cross_compat_FIX :
   exact convexHull_mono (inter_subset_inter (Finset.coe_subset.mpr (Finset.filter_subset _ _))
     (Finset.coe_subset.mpr (Finset.filter_subset _ _))) h3
 
-/-- thickening `A`：`K_flat` 的 suspension（两个 cone，apex `±e₃`）。 -/
 def bipyramid_FIX : Geometry.SimplicialComplex ℝ E3_FIX :=
   unionComplex (coneKflat_FIX 1 one_ne_zero) (coneKflat_FIX (-1) neg_one_ne_zero_FIX)
     cone_cross_compat_FIX
@@ -302,10 +268,6 @@ theorem bipyramid_faces_finite_FIX : bipyramid_FIX.faces.Finite :=
   unionComplex_faces_finite _ _ _ (coneComplex_faces_finite _ Kflat_faces_finite_FIX)
     (coneComplex_faces_finite _ Kflat_faces_finite_FIX)
 
-
-/-! ## `|A| = {g(π p) + |p₂| ≤ 1}`（多胞体） -/
-
-/-- `|A|` 的 H-多胞体描述。 -/
 def bipyramidSet_FIX : Set E3_FIX := {p | triGauge_FIX (proj12_FIX p) + |pzCLM_FIX p| ≤ 1}
 
 theorem proj12_add_FIX (p q : E3_FIX) : proj12_FIX (p + q) = proj12_FIX p + proj12_FIX q := by
@@ -346,7 +308,6 @@ theorem cone_space_subset_bipyramidSet_FIX {ε : ℝ} (hε0 : ε ≠ 0) (hε : �
   obtain ⟨z, hz, rfl⟩ := hx
   rw [triComplex_space_FIX] at hz
   exact mem_bipyramidSet_flat_FIX hz
-
 
 theorem apex_combo_FIX (ε s x y : ℝ) :
     mk3_FIX 0 0 ε + s • (mk3_FIX x y 0 - mk3_FIX 0 0 ε) =
@@ -395,7 +356,6 @@ theorem mk3_mem_cone_space_FIX {ε : ℝ} (hε0 : ε ≠ 0) (hε : ε = 1 ∨ ε
       rw [show ε + -((1 - |z|) * ε) = |z| * ε by ring, habs]
       rcases hε with rfl | rfl <;> ring
 
-
 theorem bipyramid_space_FIX : bipyramid_FIX.space = bipyramidSet_FIX := by
   rw [bipyramid_FIX, unionComplex_space]
   refine Subset.antisymm (union_subset
@@ -412,8 +372,6 @@ theorem isCompact_bipyramidSet_FIX : IsCompact bipyramidSet_FIX := by
   exact bipyramid_faces_finite_FIX.isCompact_biUnion
     (fun s _ => s.finite_toSet.isCompact_convexHull ℝ)
 
-
-/-- 坐标泛函。 -/
 def coordCLM_FIX (i : Fin 3) : E3_FIX →L[ℝ] ℝ :=
   (ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin 3 => ℝ) i).comp
     (EuclideanSpace.equiv (Fin 3) ℝ).toContinuousLinearMap
@@ -424,7 +382,6 @@ theorem abs_coord_le_norm_FIX (p : E3_FIX) (i : Fin 3) : |coord_FIX p i| ≤ ‖
   have h := PiLp.norm_apply_le p i
   rwa [Real.norm_eq_abs] at h
 
-/-- 六个半空间（`H`-多胞体的描述）。 -/
 def hplanes_FIX : Fin 6 → E3_FIX →L[ℝ] ℝ :=
   ![-coordCLM_FIX 1 + coordCLM_FIX 2, -coordCLM_FIX 1 - coordCLM_FIX 2,
     coordCLM_FIX 0 + coordCLM_FIX 1 + coordCLM_FIX 2,
@@ -518,14 +475,9 @@ theorem bipyramid_manifold_FIX : IsCombinatorialManifoldWithBoundary 3 bipyramid
   intro v hv
   exact isPLSphere_or_isPLBall_geometricLink_of_isPLBall bipyramid_FIX (n := 2) hball hv
 
-
-/-! ## `h` 与像集 `W = {‖π q‖ + |q₂| ≤ 1}` -/
-
-/-- 平坦标准盘。 -/
 def flatDisk_FIX : C(closedDisk, E3_FIX) :=
   ⟨fun z => flatCLM_FIX z, flatCLM_FIX.continuous.comp continuous_subtype_val⟩
 
-/-- `h(p) = f(α(π p)) + p₂ e₃`。 -/
 def bipyramidRealization_FIX (p : E3_FIX) : E3_FIX :=
   diskExtension flatDisk_FIX (radialGrid_FIX (proj12_FIX p)) + pzCLM_FIX p • mk3_FIX 0 0 1
 
@@ -548,7 +500,6 @@ theorem realization_eq_FIX {p : E3_FIX} (hp : p ∈ bipyramidSet_FIX) :
     linarith [abs_nonneg (pzCLM_FIX p)]
   rw [bipyramidRealization_FIX, diskExtension_flat_FIX hn, flat_eq_mk3_FIX, mk3_add_smul_FIX]
 
-/-- 像集 `W`。 -/
 def realizationImage_FIX : Set E3_FIX := {q | ‖proj12_FIX q‖ + |pzCLM_FIX q| ≤ 1}
 
 theorem proj12_eq_FIX (q : E3_FIX) : proj12_FIX q = ⟨coord_FIX q 0, coord_FIX q 1⟩ := rfl
@@ -609,7 +560,6 @@ theorem realization_injOn_FIX : InjOn bipyramidRealization_FIX bipyramid_FIX.spa
   have e2 : coord_FIX p 2 = coord_FIX q 2 := h2
   rw [e0, e1, e2]
 
-
 theorem continuous_coord_FIX (i : Fin 3) : Continuous fun p : E3_FIX => coord_FIX p i :=
   (continuous_apply i).comp (EuclideanSpace.equiv (Fin 3) ℝ).continuous
 
@@ -651,6 +601,5 @@ theorem flat_mem_frontier_FIX {w : ℂ} (hw : ‖w‖ = 1) :
     ring
   · simp only [proj12_flat_FIX, pz_flat_FIX, abs_zero, add_zero]
     exact hw
-
 
 end DifferentialGeometry.Geometry

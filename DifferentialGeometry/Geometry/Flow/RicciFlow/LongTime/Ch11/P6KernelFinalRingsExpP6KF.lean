@@ -4,18 +4,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6CoarseChainA
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6CeilingC11GT6
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6ReserveAccuracyCXOU2
 
-/-!
-# KFINAL G1：final kernel rings 的 exp 形（hkerFx 机械前置；O-CH11-KFINAL，`_P6KF`）
-
-J10KERNEL G2x 把 `hcloseF_rings_noJ10_P6JK2` 的 exp 形整体写成单声明时超 200k heartbeats。本文件把证明体拆成两条声明：
-* `hcloseF_rings_core_KF`：`hcloseF_rings_noJ10_P6JK2` 的证明体逐字，对 final prefix 环结论 `hB'` 参数化；
-* `hcloseF_rings_noJ10_exp_P6KF`：`∀ epsW ε C, Body_0 C → ·`，
-  用 JK2 已编的 `…prefix_full_exp_P6JK2` 付 `hB'`；
-* `finalBody_noJ10_coarse_P6KF`：`epsW_CXOU2`、`C = p6CoarseC ε`，
-  `Body_0` 由 `ancientWitness_decoupled_P6P` 付。
-不加 set_option；槽同原（PROVISIONAL[anchor 结论槽 | slice 槽 | (B) 行]），无新 binder。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -24,14 +12,14 @@ open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
 namespace ObservedHistory
 
@@ -39,9 +27,8 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
-open GC.LongTime.Ch11 (epsW_CXOU2 p6CoarseC_C11GT6 p6CoarseC_eq_C11GT6)
+open DifferentialGeometry.RicciFlow.LongTime (epsW_CXOU2 p6CoarseC_C11GT6 p6CoarseC_eq_C11GT6)
 
-/-- 陈述（拆声明）：prefix 环结论 / rings 结论 / `Body_0` 三个命题，各自 heartbeats 独立。 -/
 def FinalPrefixBodyExp_P6KF (ε C : ℝ) : Prop :=
     ∀ {C1' C2' : ℝ} {Ctime' : ℝ≥0}, C ≤ C1' → C ≤ C2' → C.toNNReal ≤ Ctime' →
       ∀ {Ctime : ℝ≥0} {phi : ℝ → ℝ},
@@ -266,7 +253,7 @@ def FinalPrefixBodyExp_P6KF (ε C : ℝ) : Prop :=
       {rX : ℝ} →
       (hC2G : 0 ≤ C2G) →
       (hrX : 0 < rX) →
-      (hsmall : ∀ n, GC.LongTime.hasSmallParabolicCurvature (Hs n) (TnE n) (pTE n) rX) →
+      (hsmall : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Hs n) (TnE n) (pTE n) rX) →
       (hclock : ∀ n, (aE n : ℝ) = (TnE n : ℝ) - rX ^ 2) →
       (a₀X : ℕ → ℝ) →
       (ha₀X : ∀ n, 0 ≤ a₀X n) →
@@ -665,7 +652,7 @@ def FinalRingsBodyExp_P6KF (ε C : ℝ) : Prop :=
           metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage v) v)
               (tr₂.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt)) ≤ C * R n) →
       (hclock : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - 1 ^ 2) →
-      (hsmall : ∀ n, GC.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) 1) →
+      (hsmall : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) 1) →
       (hhalf : ∀ n, (Tn n : ℝ) - 1 ^ 2 / 2 ≤ σ n) →
       (ha₀ : ∀ n, 0 < a₀ n) →
       (hDmX : ∀ n, StandardCap.transitionEnd + 10 < (p n).modelRadius) →
@@ -766,7 +753,6 @@ def FinalBody0Exp_P6KF (ε C : ℝ) : Prop :=
     ∃ ψ : ℕ → ℕ, StrictMono ψ ∧ ∀ᶠ i in atTop,
       (H (ψ i)).HasSpatialCanonicalTimeControl ε C C C.toNNReal (t (ψ i)) (y (ψ i)))
 
-/-- **core（`_P6KF`，PROVISIONAL 同 `hcloseF_rings_noJ10_P6JK2`）**：证明体对 prefix 环结论 `hB'` 参数化（拆声明）。 -/
 theorem hcloseF_rings_core_KF {ε C : ℝ} (hC : 1 ≤ C)
     (hB' : FinalPrefixBodyExp_P6KF.{u} ε C) :
     FinalRingsBodyExp_P6KF.{u} ε C := by
@@ -812,11 +798,9 @@ theorem hcloseF_rings_core_KF {ε C : ℝ} (hC : 1 ≤ C)
     intro x hx v hav hvs hvT tr
     refine (hn x hx v hav hvs hvT tr).trans (add_le_add le_rfl (ENNReal.ofReal_le_ofReal ?_))
     exact div_le_div_of_nonneg_right (by linarith only [hL0]) (Real.sqrt_nonneg _)
-  -- slice 环：槽 `hbcadC`（以 kernel 的 slice 专用输入为前提）
   have hbcad := hbcadC hκ hρV hroom hdistσ hκR hclosG hκRF hclosGF
   have hRt := tendsto_scalar_mul_time_of_window_P6LS hσ hRn hRpos hwin
   obtain ⟨qcan, θcap, D, hqc, hθ, hD, hqcan, hQq, hθcap, hDn⟩ := exists_params_P6D Q
-  -- K 层 → prefix 形（prefix 取 `Fin.last`）
   have hpar : ∀ n : ℕ, (p n).modelAccuracy ≤ 1 / ((n : ℝ) + 1) ∧ (n : ℝ) + 1 ≤ D n ∧
       D n ≤ (p n).modelRadius ∧ n + 2 ≤ (p n).modelOrder ∧
       (1 : ℝ) / ((n : ℝ) + 1) ≤ 1 / ((n : ℝ) + 1) :=
@@ -898,7 +882,6 @@ theorem hcloseF_rings_core_KF {ε C : ℝ} (hC : 1 ≤ C)
       (pF n).delta (((K n).prefixAt (Fin.last (K n).eventCount)).time i.succ) ≤
         1 / ((n : ℝ) + 1) :=
     fun n i hi => hδF n (Fin.castLE (Nat.le_of_lt_succ (Fin.last (K n).eventCount).isLt) i) hi
-  -- selection / `Pre841` 侧（final slab 版）
   obtain ⟨ρnc, hradii, hkappa⟩ := exists_tracedKappa_of_kseq_P6D2 hvolK
   obtain ⟨Phi, hPhi, hpinchK⟩ := exists_tracedPinching_of_late_P6CK (y := y) haP hpinL
   have hRlt : ∀ n : ℕ, (n : ℝ) + 1 < R n := fun n => (hqR n).trans_eq (hRn n).symm
@@ -906,7 +889,6 @@ theorem hcloseF_rings_core_KF {ε C : ℝ} (hC : 1 ≤ C)
     (tendsto_atTop_add_const_right _ 1 tendsto_natCast_atTop_atTop)
   obtain ⟨hwit, hderivK⟩ := hwit_hderiv_of_selection_Cg_P6M3 (fun n => (K n).toHistory) Tn aSeed σ
     haT hsT has pT seedTrace y R L hRpos hL hgood hwin hdist
-  -- E 帧（final 截断 history；J10GEN2A final prefix_full 原式）
   let Hs : ℕ → ObservedHistory.{u} := fun n =>
     (((K n).prefixAt (Fin.last (K n).eventCount)).extendAt ((K n).prefixAt_time_last _)
       (((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming le_rfl ((htl n).trans (htK n))
@@ -923,18 +905,15 @@ theorem hcloseF_rings_core_KF {ε C : ℝ} (hC : 1 ≤ C)
     cast (congrArg (fun m => ((K n).stage m).Carrier) (hidx n)).symm (y n)
   have hysK : ∀ n, HEq (ys n) (y n) := fun n => cast_heq _ _
   have hys : ∀ n, HEq (ys n) (yG n) := fun n => (hysK n).trans (hyG n)
-  -- (B) seed：J10GEN2A G5 final（hgapJ 合同 seed `r = 1`）
   obtain ⟨aE, haTE, pTE, seedE, haa, hseedC, hsmallE, hclockE⟩ :=
     exists_seedSeq_hsmall_final_P6JA (K := K) (t := t) (htl := htl) (htK := htK) (Hs := Hs)
       (fun _ => rfl) (ts := ts) (σ := σ) hσ' Tn aSeed haT hsT has pT seedTrace hclock hsmall hhalf
   have hrX : (0 : ℝ) < 1 / 100 := by norm_num
-  -- (B) hpinX：HIPROP `hpinX_of_initial_P6HP`（extendAt final 帧，`a₀X := a₀`）
   have hpinX := hpinX_of_initial_P6HP (H := fun n => (K n).prefixAt (Fin.last (K n).eventCount))
     (fun n => (K n).prefixAt_time_last _)
     (fun n => ((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming le_rfl
       ((htl n).trans (htK n)) le_rfl) (fun n => (K n).final_initial ((htl n).trans (htK n)))
     htl htK (fun n => (K n).prefixRecords (Fin.last (K n).eventCount) (recordsF n)) ha₀ hHI' Hs rfl
-  -- (B) records-X ⇐ recordsK 限制（prefixLate + extendHorizon，`qX := p`、`T₀X := T₀`）
   let recordsX : ∀ n (e : Fin (Hs n).eventCount), T₀ n ≤ (Hs n).time e.succ →
       GeometricCutoffRecord (Hs n) e (p n) := fun n e he =>
     ((K n).prefixLateRecords_P6N (Fin.last (K n).eventCount) (recordsK n) e he).extendHorizon
@@ -957,7 +936,6 @@ theorem hcloseF_rings_core_KF {ε C : ℝ} (hC : 1 ≤ C)
     fun M => (hsepX M).mono fun n hn e he b hae =>
       hn (Fin.castLE (Nat.le_of_lt_succ (Fin.last (K n).eventCount).isLt) e) he b
         ((haa n).trans_lt hae)
-  -- (B) hfinX ⇐ K 层行（final `stageMetric_final_P6M` + 指标相等 + G5 seed 兼容）
   have hfinE : ∀ n, riemannianEDistOf ((Hs n).stageMetric ((Hs n).activeStage (ts n)) (ts n))
       ((seedE n).point ((Hs n).activeStage (ts n)) ((Hs n).activeStage_mono (haTE n))
         ((Hs n).activeStage_mono (le_refl (ts n)))) (ys n) ≠ ⊤ := fun n => by
@@ -975,7 +953,6 @@ theorem hcloseF_rings_core_KF {ε C : ℝ} (hC : 1 ≤ C)
       ((seedE n).point ((Hs n).activeStage (ts n)) ((Hs n).activeStage_mono (haTE n))
         ((Hs n).activeStage_mono (le_refl (ts n)))) (ys n)) hmet).trans
       (edist_congr_idx_P6JK2 (K n).toHistory (hidx n) _ hpt (hysK n))).trans htime) (hfinX n)
-  -- hctrl 环：G2a `exists_hctrl_lateHI_final_noJ10_P6JK2`
   obtain ⟨r₀, hr₀, hctrl⟩ := exists_hctrl_lateHI_final_noJ10_P6JK2
     (records := fun n => (K n).prefixLateRecords_P6N (Fin.last (K n).eventCount) (recordsK n))
     hphi htl htK (fun _ => rfl) (fun n => (K n).prefixRecords (Fin.last (K n).eventCount)
@@ -985,7 +962,6 @@ theorem hcloseF_rings_core_KF {ε C : ℝ} (hC : 1 ≤ C)
     seedE haa hseedC hC2' hrX hsmallE hclockE a₀ (fun n => (ha₀ n).le) hpinX hRaE p T₀ hT₀E
     recordsX (fun _ _ _ => rfl) hcanX hDmX hacc hmX hsepE hfinE
   have hctrl' := hctrl r₀ hr₀ le_rfl
-  -- prefix 环：J10GEN2A `false_of_selection_finalSlab_lateHI_prefix_full_P6JA`
   exact hB' hC1 hC2 hCt hphi htl htK (fun _ => rfl)
     (records := fun n => (K n).prefixLateRecords_P6N (Fin.last (K n).eventCount) (recordsK n))
     (fun n => (K n).prefixRecords (Fin.last (K n).eventCount) (recordsF n)) hHI' hcan hδF' hqcan
@@ -1002,7 +978,6 @@ theorem hcloseF_rings_core_KF {ε C : ℝ} (hC : 1 ≤ C)
     (fun n => (ha₀ n).le) hpinX hRaE p T₀ hT₀E recordsX (fun _ _ _ => rfl) hcanX hDmX hacc hmX
     hsepE hfinE hsel
 
-/-- **exp 形（`_P6KF`，PROVISIONAL 同 `hcloseF_rings_noJ10_P6JK2`）**：`∀ epsW ε C, Body_0 C → ·`。 -/
 theorem hcloseF_rings_noJ10_exp_P6KF :
     ∀ epsW : ℝ, ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW →
     ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} → ε ≤ coneAccuracy →
@@ -1014,8 +989,6 @@ theorem hcloseF_rings_noJ10_exp_P6KF :
     (@false_of_selection_finalSlab_lateHI_prefix_full_exp_P6JK2.{u}
       epsW ε hε h11 hεW hεX hεN C hC hB0)
 
-/-- **coarse（`_P6KF`，PROVISIONAL 同 `hcloseF_rings_noJ10_P6JK2`）**：`C = p6CoarseC ε`，
-`Body_0` 由 `ancientWitness_decoupled_P6P` 付。 -/
 theorem finalBody_noJ10_coarse_P6KF :
     ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW_CXOU2.{u} →
     ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} → ε ≤ coneAccuracy →
@@ -1034,9 +1007,6 @@ theorem finalBody_noJ10_coarse_P6KF :
         ((Classical.choose_spec ancientWitness_decoupled_P6P.{u}).2 ε hε h11))
       hspec.1 (hspec.2 ε hε hεW))
 
-/-- consumer（接线见证）。 -/
-example := @finalBody_noJ10_coarse_P6KF.{u}
-
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -10,9 +10,8 @@ open scoped Topology ENNReal NNReal
 namespace DifferentialGeometry.Geometry.Collapse
 
 open DifferentialGeometry.Geometry.Comparison.Toponogov
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
-/-- LC11: the six actual anchors are distinct and avoid the packet centre. -/
 theorem exists_local_volume_packet
     {X : Type*} [MetricSpace X] [CompleteSpace X]
     (hcurves : ∀ a b : X, ∀ η : ℝ, 0 < η →
@@ -29,13 +28,11 @@ theorem exists_local_volume_packet
   exact ⟨q, hq, a, b, hp, hp.injective_anchors hquality,
     hp.not_mem_anchors (by simp) hquality⟩
 
-/-- The LC13 radius, with the LC12 bounds on the entire lifted packet neighbourhood. -/
 def localVolumeCubeRadius (a₀ A r : ℝ) : ℝ :=
   min 1 (min ((a₀ / 2) / 2)
     (min ((1 / 600) ^ 2 / (4 * cosh ((A + 1) + 1) / sinh (a₀ / 2)))
       ((1 - 3 * (1 / 600) ^ 2 - 12 * (1 / 600)) * r / 2)))
 
-/-- LC12–13 share the same constants, lifts and tail of the original convergent sequence. -/
 theorem exists_uniform_local_volume_cubes
     {X : Type*} [MetricSpace X] {Z : ℕ → Type*}
     [∀ n, MetricSpace (Z n)] [∀ n, CompleteSpace (Z n)]

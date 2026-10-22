@@ -18,7 +18,6 @@ noncomputable def intrinsicBallMetricSpace
   intrinsicMetricSpace (ball o L) (fun a b =>
     (intrinsicEDist_lt_top_on_ball_of_arbitrarily_short_curves hcurves o hL a b).ne)
 
-
 theorem dist_le_intrinsicMetricSpace_dist {X : Type*} [MetricSpace X]
     (hfinite : ∀ x y : X, intrinsicEDist x y ≠ ⊤) (x y : X) :
     dist x y ≤ @dist X (intrinsicMetricSpace X hfinite).toDist x y := by

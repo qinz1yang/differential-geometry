@@ -7,21 +7,17 @@ import DifferentialGeometry.Topology.PuncturedConnected
 import DifferentialGeometry.Topology.Manifold.HalfSpaceCenteredChart
 import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingDiffeomorph
 
-/-!
-Actual boundaryless bases of closed circle fibrations and excision in a fixed base chart.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Metric Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.CircleFibration
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CircleFibration
 
 variable {C : CompactCarrier.{u}}
 
@@ -709,4 +705,4 @@ theorem exists_fibreBaseExcision (F : CircleFibration C ⊤) (hc : C.kind = .clo
         range (fun t : Circle => γ (t, halfZero)) := by
   exact (And.intro hβI (exists_fibreBaseExcision_of_source F hc β hβ)).2
 
-end GC.GraphManifold.CircleFibration
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CircleFibration

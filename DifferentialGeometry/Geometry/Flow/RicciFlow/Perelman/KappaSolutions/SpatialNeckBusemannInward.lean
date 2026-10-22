@@ -11,7 +11,7 @@ open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Topology
 open scoped Manifold ContDiff _root_.Topology ENNReal NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -101,7 +101,6 @@ theorem busemann_inward_le (hEnorm : IsMetricNorm (I := I) h)
     (tendsto_busemannApprox hc p)) hevent
   linarith
 
-
 theorem busemann_inward_lt (hEnorm : IsMetricNorm (I := I) h)
     (hsmall : epsilon ≤ spatialNeckControlEpsilon)
     {c : ℝ≥0 → N} (hc : Isometry c) {q : N}
@@ -115,4 +114,4 @@ end CompatibleMetric
 
 end SpatialNeckSideData
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

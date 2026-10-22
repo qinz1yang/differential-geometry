@@ -1,21 +1,16 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FibrePlug
 
-/-!
-Two actual connected cut pieces meeting across a genuine seam have connected reconstructed
-carrier; in particular the physical bounded fibre plug is connected.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert.TorusPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.TorusPresentation
 
 theorem connected_of_two_pieces {W : CompactCarrier.{u}} (T : TorusPresentation W)
     (hc : T.components.count = 2) (j : Fin T.pairing.count)
@@ -65,9 +60,9 @@ theorem connected_of_two_pieces {W : CompactCarrier.{u}} (T : TorusPresentation 
     ⟨T.cutMap x.val, ⟨⟨x.val, hx⟩, rfl⟩, ⟨⟨y.val, hy⟩, hxy.symm⟩⟩
   exact connectedSpace_iff_univ.mpr (hcov ▸ hfc.union hinter hgc)
 
-end GC.Seifert.TorusPresentation
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.TorusPresentation
 
-namespace GC.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 theorem exists_connectedFibrePlug :
     ∃ (W : CompactCarrier.{u}) (E : ElementaryPresentation W)
@@ -81,4 +76,4 @@ theorem exists_connectedFibrePlug :
       E.seamPiece_ne_hostPiece h
   exact ⟨W, E, j, E.toTorus.connected_of_two_pieces hC j hne, hW, hC, hP, hE, h, hlin⟩
 
-end GC.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

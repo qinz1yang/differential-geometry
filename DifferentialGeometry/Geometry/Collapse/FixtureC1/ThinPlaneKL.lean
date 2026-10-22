@@ -1,23 +1,13 @@
 import DifferentialGeometry.Geometry.Collapse.MetricRank.ThinOnlyRank
 import DifferentialGeometry.Geometry.Metric.L2Product
 
-/-!
-# A thin plane chart is a Kleiner-Lott approximation (S-FIXTURE-C1, K1, file 5)
-
-Generic metric-space lemma used by the lattice torus (and reusable by other thin-fibre fixtures):
-if a map `ell : X → A` into a normed space satisfies, on the ball `B(p, Rδ⁻¹)`,
-`‖ell q - ell q'‖ ≤ d(q, q') ≤ ‖ell q - ell q'‖ + D` with `D ≤ Rδ`, `ell p = 0`, and every
-`u` with `‖u‖ < Rδ⁻¹` is a value of `ell` on that ball, then `R⁻¹ ell` is a Kleiner-Lott
-`δ`-approximation of the rescaled metric `R⁻¹ d` into `A ×₂ PUnit` at `p ↦ (0, ★)`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Metric
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 theorem prod_punit_dist_FXC1 {A : Type*} [NormedAddCommGroup A] (a b : WithLp 2 (A × PUnit.{1})) :
     dist a b = ‖a.fst - b.fst‖ := by
@@ -28,7 +18,6 @@ theorem prod_punit_dist_FXC1 {A : Type*} [NormedAddCommGroup A] (a b : WithLp 2 
   have h2 : dist a b ^ 2 = ‖a.fst - b.fst‖ ^ 2 := by rw [h]; ring
   exact (sq_eq_sq₀ dist_nonneg (norm_nonneg _)).mp h2
 
-/-- **A thin chart is a Kleiner-Lott approximation** into `A ×₂ PUnit` of the rescaled metric. -/
 def kleinerLott_of_thin_chart_FXC1 {X : Type*} [m : MetricSpace X] {A : Type*}
     [NormedAddCommGroup A] [NormedSpace ℝ A] {p : X} {R δ D : ℝ} (hR : 0 < R) (hδ : 0 < δ)
     (hδ1 : δ < 1) (ell : X → A) (hp : ell p = 0)
@@ -81,4 +70,4 @@ def kleinerLott_of_thin_chart_FXC1 {X : Type*} [m : MetricSpace X] {A : Type*}
     rw [Metric.infDist_zero_of_mem himg]
     exact hδ.le
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

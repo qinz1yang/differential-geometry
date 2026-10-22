@@ -7,7 +7,7 @@ set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology
 open scoped Manifold ContDiff Topology
-namespace GC.Endpoint
+namespace DifferentialGeometry.Topology.ThreeManifold
 universe u
 
 def ReversesBoundaryOrientation (C : CompactCarrier)
@@ -43,9 +43,9 @@ structure SmoothAssembly {C : CompactCarrier.{u}} (G : TorusGluing C) where
   seam_source : ∀ i, (seam i).source = signedCollarSource
   seam_zero : ∀ i t, seam i (t, 0) = G.torusMap i t
   seam_positive : ∀ i t s (hs : 0 ≤ s), s < 1 →
-    seam i (t, s) = G.quotientMap (G.rightCollar i (G.matching i t, halfPoint s hs))
+    seam i (t, s) = G.quotientMap (G.rightCollar i (G.matching i t, halfSpacePoint s hs))
   seam_negative : ∀ i t s (hs : s ≤ 0), -1 < s →
-    seam i (t, s) = G.quotientMap (G.leftCollar i (t, halfPoint (-s) (neg_nonneg.mpr hs)))
+    seam i (t, s) = G.quotientMap (G.leftCollar i (t, halfSpacePoint (-s) (neg_nonneg.mpr hs)))
 
 namespace SmoothAssembly
 variable {C : CompactCarrier.{u}} {G : TorusGluing C}
@@ -108,4 +108,4 @@ theorem primeSeam_zero (A : SmoothAssembly G)
   rw [A.seam_zero]
 
 end SmoothAssembly
-end GC.Endpoint
+end DifferentialGeometry.Topology.ThreeManifold

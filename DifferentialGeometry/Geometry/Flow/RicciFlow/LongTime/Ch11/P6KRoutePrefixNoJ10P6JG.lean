@@ -1,24 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6KRouteNoJ10P6JG
 
-/-!
-# J10GEN G2：prefix 主形去 J10（O-CH11-J10GEN，后缀 `_P6JG`）
-
-`false_of_selection_eventSlab_lateHI_prefix_cond_P6CD`（`P6KRouteHICondP6CD.lean`）的无 J10 孪生，结论逐字。
-五处 J10 用法逐处处理：
-* **:244**（合同槽 `hqR : qcan n < R_n`）→ **删**；换 binder `hR : ∀ n, 0 < R n`、
-  `hRlim : Tendsto R atTop atTop`（`hR` 与 J10WIRE (B) 族同名同式，只付一次）+ E 层对象
-  `Hs` / `ts` / `ys`（`hHs` / `hts'` / `hys`，`Hs = eventPrefix`、`ts = extendAtTime`、`ys ≍ yG`）
-  + G1 的 E 层槽（hgood 族、`hdistC`、`hceilQ`、`hextend`）；
-* **:365**（intro）→ 同上换名；
-* **:392**（driver 调用）→ 换 G1 `kRouteHICond_noJ10_P6JG`（无 `hqR`；E 层 hwitC / hbcadC / hseed / hkappa 桥
-  逐字不变）；
-* **:405 / :409**（P6D G2 段的 `hR` / `hRlim`）→ 直接用 binder。
-注：`hderivKC`（P6D G2 段的 K 层条件形导数，阈值 `qd ≤ Cq·R`）**不**进 driver——driver 的 `hderivC` 由 G1 从
-hgood + `hdistC` 产出；`hderivKC` 原样留在 P6D G2 段（非 J10，D-2 的循环问题只涉及用它生产 traced region）。
-`ys` 改为 binder（旧证明里由 `hidx` + `cast` 定义），其余逐字。KRouteHICond 的两个 private helper 逐字复制为
-`_P6JGH`。由 build-logs/scratch/O-CH11-J10GEN/gen2.py 从 tracked 文本生成。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -26,20 +7,18 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
 namespace ObservedHistory
 
-/-- （`_P6JGH`，KRouteHICond 私有 helper 的逐字副本）
-标量按 stage 指标搬运（`m = m'`、度量 `g = stageMetric m v`、`HEq` 点）。 -/
 theorem scalar_congr_P6JGH (H : ObservedHistory.{u}) {m m' : Fin (H.eventCount + 1)}
     (hm : m = m') (v : ℝ) (g : (H.stage m).Metric) (hg : g = H.stageMetric m v)
     (p : (H.stage m).Carrier) (p' : (H.stage m').Carrier) (hp : HEq p p') :
@@ -49,7 +28,6 @@ theorem scalar_congr_P6JGH (H : ObservedHistory.{u}) {m m' : Fin (H.eventCount +
   obtain rfl := eq_of_heq hp
   rfl
 
-/-- 基点标量：E（`K.eventPrefix j T`）层 = K 层（同实时刻、`HEq` 点）。 -/
 theorem scalar_eq_of_eventPrefix_P6JGH (K : RetainedCoreHistory.{u}) (j : Fin K.eventCount)
     {T : ℝ} (hjT : K.time j.castSucc < T) (hTj : T < K.time j.succ)
     (τ : Icc (0 : ℝ) (K.eventPrefix j T hjT hTj).toHistory.horizon)
@@ -68,9 +46,6 @@ theorem scalar_eq_of_eventPrefix_P6JGH (K : RetainedCoreHistory.{u}) (j : Fin K.
   rw [hττ]
   exact scalar_congr_P6JGH K.toHistory hidx τ' _ hmet p p' hp
 
-/-- **G2（`_P6JG`，PROVISIONAL：`hceilQ` / `hdistC` / `hextend`，E 层）**：
-`false_of_selection_eventSlab_lateHI_prefix_cond_P6CD` 的无 J10 孪生（:244 合同槽 `hqR` 删，driver 段换 G1，
-P6D G2 段 `hR` / `hRlim` 用 binder）；结论逐字。 -/
 theorem false_of_selection_eventSlab_lateHI_prefix_noJ10_P6JG :
     ∃ epsW : ℝ, 0 < epsW ∧ ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW →
     ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} →
@@ -318,7 +293,6 @@ theorem false_of_selection_eventSlab_lateHI_prefix_noJ10_P6JG :
   subst hKh
   subst hHs
   obtain rfl := eq_of_heq hts'
-  -- E 层（`Hs n = (K n).eventPrefix (j n) (t n)`）的基点对象
   let Hs : ℕ → ObservedHistory.{u} := fun n =>
     ((K n).eventPrefix (j n) (t n) (hjt n) (htj n)).toHistory
   let ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon := fun n =>
@@ -328,7 +302,6 @@ theorem false_of_selection_eventSlab_lateHI_prefix_noJ10_P6JG :
   have hysK : ∀ n, HEq (ys n) (y n) := fun n => (hys n).trans (hyG n).symm
   have hHs' : ∀ n, Hs n = ((K n).eventPrefix (j n) (t n) (hjt n) (htj n)).toHistory :=
     fun _ => rfl
-  -- 1. P6D2 G3 在 E 上给 htraced（E 层 trace-local 前提由 G3 桥从 K 层拉回）
   have hroute : ∃ ψ : ℕ → ℕ, StrictMono ψ ∧
       ∀ T : ℝ, 0 < T → DepthExtendable Hs ts ys R ψ T := kRouteHICond_noJ10_P6JG
     (H := fun n => (K n).prefixAt (j n).castSucc)
@@ -344,10 +317,8 @@ theorem false_of_selection_eventSlab_lateHI_prefix_noJ10_P6JG :
     (hbcadC_seq_of_eventPrefix_P6CD hHs' hσ' hysK hbcadC)
     hR hRlim Tn aSeed haT hsT has pT seedTrace L hL hgood hwin hdistC hceilQ hextend
   obtain ⟨ψ, hψ, hall⟩ := hroute
-  -- 2. htraced 回 K
   have hallK : ∀ T : ℝ, 0 < T → DepthExtendable (fun n => (K n).toHistory) σ y R ψ T :=
     fun T hT => depthExtendable_of_eventPrefix_P6M hHs' hσ' hysK (hall T hT)
-  -- 3. P6D G2 直接在 K 上
   have hscalE := scal_of_extendAt_P6D2 (H := fun n => (K n).prefixAt (j n).castSucc)
     (G := fun n => ((K n).toHistory.event (j n)).incoming) (s := fun n => (K n).time (j n).succ)
     (y := yG) (fun n => (K n).prefixAt_time_last _) (fun n => (K n).event_initial (j n)) hjt htj
@@ -369,10 +340,9 @@ theorem false_of_selection_eventSlab_lateHI_prefix_noJ10_P6JG :
       obtain ⟨Kc, hKc, hev⟩ := hallK T hT (2 * D) (mul_pos zero_lt_two hD)
       exact Filter.eventually_map.mp
         (hderivKC ψ hψ D T Kc hD hT hKc (Filter.eventually_map.mpr hev)))
-  -- 4. AD-good
   exact false_of_not_good_of_eventually_good_P6L hC1 hC2 hCt (fun m => (K (ψ m)).toHistory)
     (fun m => σ (ψ m)) (fun m => y (ψ m)) (fun m => hsel (ψ m)) ⟨ψ', hψ', hev⟩
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

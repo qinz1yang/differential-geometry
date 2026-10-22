@@ -74,5 +74,4 @@ theorem comparisonAngle_le_of_side_le_sin_mul_min {a b c theta : ℝ}
   rw [hcos]
   nlinarith [sq_nonneg (a - b)]
 
-
 end DifferentialGeometry.Toponogov

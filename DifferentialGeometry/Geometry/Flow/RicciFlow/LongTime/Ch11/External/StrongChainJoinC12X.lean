@@ -1,37 +1,17 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.External.StrongChainAffineC12X
 
-/-!
-# The extended old native inside the new full history (C12X, S16 G4: join affine prefix)
-
-In a prepared successor step (`Surgery/History/PreparedSpatialStep`, data of
-`exists_prepared_two_overlap_extension_with_closed_seam…`): the old native `K` sits in the old
-full history `H` (`AL : AffineEventPrefix K H c offset`), the new native piece `N` is appended to
-`H` and to `K` (`AJ : AffineEventPrefix N J b H.eventCount`, `AK : AffineEventPrefix N Kp a
-K.eventCount`), with structural prefixes `IH : RawInitialPrefix H J`, `IK : RawInitialPrefix K Kp`
-and `b = a + c`. Then the extended old native `Kp` (astra `Kplus`, retention `oldNative`) is an
-affine tail of `J` with the old shift and offset:
-
-`affineEventPrefix_join_C12X : AffineEventPrefix Kp J c offset (Fin.last Kp.eventCount)`.
-
-Together with `AffineEventPrefix.historyStrongNeckFull_affine_C12X` (TC) this carries the
-`strongControl` output on `Kp` to the new full history (producer spec v2 §3.5, new window).
-Events of the appended piece are translated twice (`a`, then `c`); `s16d_translate_translate`
-identifies this with one translation by `a + c` (`oldTerminal` is determined by its values).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set TopologicalSpace
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff
 
-namespace GC.GeneralFlow
+namespace DifferentialGeometry.RicciFlow.Surgery
 
 universe u
 
-/-- Two incoming slabs with the same metric family are `HEq` across equal endpoints. -/
 theorem s16d_incomingSlab_heq {P : OrientedThreeStage.{u}} {a e a' e' : ℝ} (ha : a = a')
     (he : e = e') (G : P.IncomingSlab a e) (G' : P.IncomingSlab a' e')
     (hm : ∀ t, G.flow.base.metric t = G'.flow.base.metric t) : HEq G G' := by
@@ -41,8 +21,6 @@ theorem s16d_incomingSlab_heq {P : OrientedThreeStage.{u}} {a e a' e' : ℝ} (ha
   obtain rfl : m = m' := funext hm
   rfl
 
-/-- Two retained events with the same discrete data, incoming slab, terminal metric, output
-metric and old output map are `HEq` (the old terminal map is determined by its values). -/
 theorem s16d_retainedEvent_heq {P Q : OrientedThreeStage.{u}} {a s a' s' : ℝ} (ha : a = a')
     (hs : s = s') {E : RetainedCoreEvent P Q a s} {E' : RetainedCoreEvent P Q a' s'}
     (hd : E.discarded = E'.discarded) (hc : E.capped = E'.capped)
@@ -62,7 +40,6 @@ theorem s16d_retainedEvent_heq {P Q : OrientedThreeStage.{u}} {a s a' s' : ℝ} 
   obtain rfl : oT = oT' := ContinuousMap.ext fun x => Subtype.ext ((hoT x).trans (hoT' x).symm)
   rfl
 
-/-- Translating by `a` and then by `c` is translating by `a + c`. -/
 theorem s16d_translate_translate {P Q : OrientedThreeStage.{u}} {a₀ s₀ : ℝ}
     (E : RetainedCoreEvent P Q a₀ s₀) (a c : ℝ) :
     HEq (translate_retained_event (translate_retained_event E a) c)
@@ -78,7 +55,6 @@ theorem s16d_translate_translate {P Q : OrientedThreeStage.{u}} {a₀ s₀ : ℝ
         (s16d_rec_heq (translated_terminal_open E.incoming (a + c)).symm
           E.terminal.metric).symm)
 
-/-- Translation respects `HEq` of events (with matching stages and times). -/
 theorem s16d_translate_congr {P Q P' Q' : OrientedThreeStage.{u}} {a s a' s' : ℝ}
     {E : RetainedCoreEvent P Q a s} {E' : RetainedCoreEvent P' Q' a' s'} (hP : P' = P)
     (hQ : Q' = Q) (ha : a' = a) (hs : s' = s) (hE : HEq E' E) (c : ℝ) :
@@ -87,7 +63,6 @@ theorem s16d_translate_congr {P Q P' Q' : OrientedThreeStage.{u}} {a s a' s' : �
   cases eq_of_heq hE
   rfl
 
-/-- The initial metric at the start of an event is carried by a structural prefix. -/
 theorem s16d_rawPrefix_initial_heq {X Y : RetainedCoreHistory.{u}} (I : RawInitialPrefix X Y)
     (i : Fin X.eventCount) :
     HEq (Y.initialMetric (i.castSucc.castLE (Nat.succ_le_succ I.count_le)))
@@ -104,7 +79,6 @@ theorem s16d_rawPrefix_initial_heq {X Y : RetainedCoreHistory.{u}} (I : RawIniti
     ((key (I.stage_eq i.castSucc) (I.stage_eq i.succ) (I.time_eq i.castSucc) (I.time_eq i.succ)
       (I.event_heq i)).trans (heq_of_eq (X.event_initial i)))
 
-/-- **Join**：the extended old native `Kp` is an affine tail of the new full history `J`. -/
 theorem affineEventPrefix_join_C12X {K H N Kp J : RetainedCoreHistory.{u}} {c a b : ℝ}
     {offset : ℕ} (AL : AffineEventPrefix K H c offset (Fin.last K.eventCount))
     (IH : RawInitialPrefix H J) (AJ : AffineEventPrefix N J b H.eventCount (Fin.last N.eventCount))
@@ -190,6 +164,6 @@ theorem affineEventPrefix_join_C12X {K H N Kp J : RetainedCoreHistory.{u}} {c a 
           (hK.symm.trans (congr_arg_heq (fun i => translate_retained_event (Kp.coreEvent i) c)
             e2).symm)))
 
-end GC.GeneralFlow
+end DifferentialGeometry.RicciFlow.Surgery
 
 end

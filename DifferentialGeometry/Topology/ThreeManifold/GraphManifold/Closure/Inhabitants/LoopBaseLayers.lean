@@ -1,22 +1,14 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopVertexFaces
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopCircleData
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopVerticalBase
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopVertexFaces
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopCircleData
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopVerticalBase
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0Layers
 
-/-!
-The SAME actual two vertices, one original nonempty handle and full circle region give native
-layers.
-The genuine closed fixture has no external ports or whole seams; its true cover and fibres persist.
--/
 set_option autoImplicit false
 noncomputable section
 open Set Function Metric Manifold DifferentialGeometry DifferentialGeometry.Topology
-open GC.GraphManifold GC.Endpoint
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff Topology
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open FC39P0
 
 private def loopBaseLayerIndex : Fin standardLoopBallHandleCycle.len :=
@@ -83,4 +75,4 @@ theorem loopVerticalLayer : VerticalLayer (NoCuts.carrier standardThreeSphereLif
   vertical_fibre := fun _h t => ⟨loopHandleBase t,loopHandle_vertical_fibre t⟩
   edgeCircle_vertical := fun e => e.elim0
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

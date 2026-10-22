@@ -8,7 +8,7 @@ open scoped Topology
 
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 variable {A : ℕ → Type*} [∀ i, MetricSpace (A i)] [∀ i, CompleteSpace (A i)]
 variable {Y ι : Type*} [MetricSpace Y]
@@ -121,4 +121,4 @@ theorem germComparisonAngle_eq_pi_div_two_of_converging_radial_prefixes
   exact germComparisonAngle_eq_pi_div_two_of_opposite_cross_lower_bounds hs
     (hγ j) (hγ k) (by rw [hγ0, hγ0]) zero_lt_one hp hm
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

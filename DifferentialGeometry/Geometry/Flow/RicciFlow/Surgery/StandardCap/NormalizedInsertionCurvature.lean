@@ -14,7 +14,7 @@ open DifferentialGeometry.Geometry.Curvature.DimensionThree
 open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Neck
 open scoped Manifold ContDiff ENNReal
-namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.StandardCap
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
 
@@ -106,4 +106,4 @@ theorem exists_normalizedDatum_insertedMetric_core_HamiltonIvey (A : ℝ) (hA : 
   obtain ⟨hs, hR⟩ := hp k hk g x₀ d x hx
   exact core_HamiltonIvey_of_positive out x hs hR
 
-end DifferentialGeometry.PDE.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.StandardCap

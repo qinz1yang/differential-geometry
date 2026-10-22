@@ -8,17 +8,14 @@ namespace DifferentialGeometry.LocalDegree
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-
 def linearSphereMap (A : E ≃L[ℝ] F) : C(sphere (0 : E) 1, sphere (0 : F) 1) :=
   sphereMap A 0 1 A.continuous.continuousOn
     (fun _ _ hy => mt A.map_eq_zero_iff.mp hy) ⟨1, by norm_num, le_rfl⟩
-
 
 @[simp]
 theorem linearSphereMap_apply (A : E ≃L[ℝ] F) (v : sphere (0 : E) 1) :
     (linearSphereMap A v : F) = ‖A v‖⁻¹ • A v := by
   simp only [linearSphereMap, sphereMap_apply, zero_add, one_smul]
-
 
 @[simp]
 theorem linearSphereMap_symm_apply (A : E ≃L[ℝ] F) (v : sphere (0 : E) 1) :
@@ -34,7 +31,6 @@ theorem linearSphereMap_symm_apply (A : E ≃L[ℝ] F) (v : sphere (0 : E) 1) :
     norm_smul, Real.norm_of_nonneg (inv_nonneg.mpr (norm_nonneg _)),
     norm_eq_of_mem_sphere v, mul_one, inv_inv, smul_smul, mul_inv_cancel₀ hA, one_smul]
 
-
 def linearSphereHomeomorph (A : E ≃L[ℝ] F) : sphere (0 : E) 1 ≃ₜ sphere (0 : F) 1 where
   toFun := linearSphereMap A
   invFun := linearSphereMap A.symm
@@ -43,11 +39,9 @@ def linearSphereHomeomorph (A : E ≃L[ℝ] F) : sphere (0 : E) 1 ≃ₜ sphere 
   continuous_toFun := (linearSphereMap A).continuous
   continuous_invFun := (linearSphereMap A.symm).continuous
 
-
 @[simp]
 theorem linearSphereHomeomorph_apply (A : E ≃L[ℝ] F) (v : sphere (0 : E) 1) :
     linearSphereHomeomorph A v = linearSphereMap A v := rfl
-
 
 theorem sphereMap_linear_eq (A : E ≃L[ℝ] F) (R : ℝ) (r : Set.Ioc (0 : ℝ) R) :
     sphereMap A 0 R A.continuous.continuousOn

@@ -330,7 +330,6 @@ theorem exists_local_weak_partial_trees_of_second_time_derivative_of_metric_dive
   refine ⟨Q, Rt, hQweak, hRtw, hQtime, ?_⟩
   simpa only [interior_Icc] using hRt
 
-
 theorem exists_local_second_weak_time_derivative_of_metric_divergence_equation
     {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I_hs M}
     (hG : MetricFamilySmoothOn (I := I_hs) (M := M) D g)

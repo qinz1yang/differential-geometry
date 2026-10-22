@@ -1,25 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldTwoConeAssembly
 
-/-!
-# Image and injectivity of the two-cone fold on the triangle
-
-Lane A4b3 (design `docs/geometrization/handoffs/20261004-design-a4-cone-fold.md`, §6, "separation
-is structural", two-cone shapes). On the triangle `T` every branch of `foldE₂` has an explicit
-image region (`foldE₂_cases`):
-* on `R₂`: `‖E - 3/2‖ < G(h)`; on `R₁`: `‖E + 3/2‖ < G(h)`;
-* on the lens: `‖E ∓ 3/2‖ ≥ G(h)` and `‖E‖ < 2`;
-* elsewhere: `‖E‖ = outerProfile y > 2` and `‖E ∓ 3/2‖ ≥ G(h)` (`foldE₂_image_inf`: below `Y₁` the
-  angle lies between those of `bridgeZeroC` and `bridgeOne`, above `Y₁` the outer profile exceeds
-  `3/2 + G(Y₁)`).
-Since `G(h) < 3/2` the regions are pairwise disjoint, and each branch is injective: the corners at
-the vertices by `coneRegion_injective` (and its swap `regionTwoC_injective`), `bridgeTwoC` because
-its two moduli fix `η₁, η₂` and hence the Fermi chart point on the side `Re ζ ≤ 0`
-(`bridgeTwoC_injective`, from `√K η₁ η₂ (1 - t₁ t₂) = Y [η₂(η₁² + y₁²) - t₁ η₁ (η₂² + y₂²)]`), and
-`cornerInfC` because the modulus fixes the height and the angle increases along horizontal lines
-(`cornerInfC_injective`). Hence `foldE₂` is injective on `T` (`foldE₂_injOn`) with values in
-`{‖u‖ < 3, Im u ≥ 0}` (`foldE₂_mem_target`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -27,7 +7,7 @@ noncomputable section
 open Complex Filter Set
 open scoped ComplexConjugate ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace ConeShape
 
@@ -449,4 +429,4 @@ end Inj
 
 end ConeShape
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

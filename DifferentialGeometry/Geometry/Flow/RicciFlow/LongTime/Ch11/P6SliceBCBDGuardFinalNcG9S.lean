@@ -2,15 +2,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SliceBCBDGua
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SliceBCBDGuardFinalSupplyG9S
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SliceHistoryBridgeFinalP6M
 
-/-!
-# guarded `hnc` 的 final-slab 孪生（O-CH11-G9SHIFT G6，后缀 `_G9S`）
-
-BCBD-A2 G5 `tested_kappaG_window_sameStage / hnc_window_sameStageG / hnc_window_of_freshG`
-的 final 换帧（P6M `tested_kappa_window_final / hnc_window_final` 加 c⋆ guard 与同 stage 条件）：
-桥用 `tested_noncollapse_final_P6M`（`a := T`，guard 对 `τ ≥ T` 单调）。
-`hkappaSG_of_fresh_A2B` 帧通用，直接复用。生成器 `gen/genF2.py`。无新分析、无新 binder。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -18,16 +9,15 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Integral.Measure DifferentialGeometry.Geometry.Collapse
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- **单 history 同 stage tested κ，guarded，final（`_G9S`）**：A2B 同名引理换帧。 -/
 theorem RetainedCoreHistory.tested_kappaGF_window_final_G9S (K : RetainedCoreHistory.{u})
     (hfin : K.time (Fin.last K.eventCount) < K.horizon)
     (G : (K.stage (Fin.last K.eventCount)).IncomingSlab (K.time (Fin.last K.eventCount)) K.horizon)
@@ -88,7 +78,6 @@ theorem RetainedCoreHistory.tested_kappaGF_window_final_G9S (K : RetainedCoreHis
   rw [hpt, ENNReal.ofReal_mul hκ, ENNReal.ofReal_pow hb.le] at h
   exact h
 
-/-- **guarded kernel `hnc`（同 stage，final，`_G9S`）**：A2B 同名引理换帧，桥 `tested_noncollapse_final_P6M`。 -/
 theorem ObservedHistory.hnc_window_sameStageGF_G9S {K : ℕ → RetainedCoreHistory.{u}} {Cg : ℝ}
     {Ctime' : ℝ≥0} (hCg0 : 0 ≤ Cg)
     {t : ℕ → ℝ} (htl : ∀ n, (K n).time (Fin.last (K n).eventCount) < t n)
@@ -182,7 +171,6 @@ theorem ObservedHistory.hnc_window_sameStageGF_G9S {K : ℕ → RetainedCoreHist
   intro Bh tm z hz hg
   exact hbridge T hT hTs hTt le_rfl z ⟨hz, hg⟩
 
-/-- **guarded kernel `hnc` ⇐ FRESH + `hdistWG`，final（`_G9S`）**：A2B 同名引理换帧。 -/
 theorem ObservedHistory.hnc_window_of_freshGF_G9S {K : ℕ → RetainedCoreHistory.{u}} {Cg : ℝ}
     {Ctime' : ℝ≥0} (hCg0 : 0 ≤ Cg)
     {t : ℕ → ℝ} (htl : ∀ n, (K n).time (Fin.last (K n).eventCount) < t n)
@@ -204,7 +192,7 @@ theorem ObservedHistory.hnc_window_of_freshGF_G9S {K : ℕ → RetainedCoreHisto
       ((K n).toHistory.activeStage (Tn n)) ((K n).toHistory.activeStage_mono (haT n)) (pT n))
     (L : ℕ → ℝ) (hL : Tendsto L atTop atTop)
     (hTκ : ∀ n, Tκ ≤ (Tn n : ℝ)) (htimeS : ∀ n, 2 * r ^ 2 < (Tn n : ℝ))
-    (hsmallS : ∀ n, GC.LongTime.hasSmallParabolicCurvature (K n).toHistory (Tn n) (pT n) r)
+    (hsmallS : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (K n).toHistory (Tn n) (pT n) r)
     (hvolS : ∀ n, ENNReal.ofReal (Aκ⁻¹ * r ^ 3) ≤ ballVolume ((K n).toHistory.stageMetric
       ((K n).toHistory.activeStage (Tn n)) (Tn n)) (pT n) r)
     (hnrS : ∀ n (w : ℝ), (Tn n : ℝ) - r ^ 2 / 2 ≤ w → w ≤ (Tn n : ℝ) → nr w ≤ r)
@@ -273,4 +261,4 @@ theorem ObservedHistory.hnc_window_of_freshGF_G9S {K : ℕ → RetainedCoreHisto
       (hkappaSG_of_fresh_A2B hWK Tn aSeed σ haT hsT has pT seedTrace y R L hRpos hL hTκ
         htimeS hsmallS hvolS hnrS hclock hwinF hgate hdistWG)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

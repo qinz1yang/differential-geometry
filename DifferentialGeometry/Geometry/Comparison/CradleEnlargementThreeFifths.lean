@@ -3,7 +3,6 @@ import DifferentialGeometry.Geometry.Comparison.CradleIterationThreeFifths
 
 set_option autoImplicit false
 
-
 open Set
 
 namespace Metric.MinimizingHinge

@@ -4,7 +4,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 open Set
 open DifferentialGeometry.Geometry.Curvature
@@ -14,9 +14,6 @@ universe u
 
 variable (H : ObservedHistory.{u})
 
-/-- The actual constant competitor on a zero-duration stage has extended action
-zero. The scalar-floor parameter is arbitrary because the integration interval
-is empty. -/
 theorem zero_mem_regularizedActionValues_self
     (j : Fin (H.eventCount + 1)) (B : ℝ) (p : (H.stage j).Carrier) :
     (0 : WithTop ℝ) ∈ H.regularizedActionValues j j le_rfl (H.time j) B 0 0 p p := by
@@ -44,9 +41,6 @@ theorem zero_mem_regularizedActionValues_self
   exact H.coe_mem_regularizedActionValues_of_mem_regularizedC1ActionValues
     j j le_rfl hfloor p p hconstant
 
-/-- Extend every older extended-action value through the original old/output
-node at clock zero. Infinite values are retained; no integrability or finiteness
-assumption is imposed on the older competitor. -/
 theorem regularizedActionValues_subset_of_zero_pole
     (first : Fin (H.eventCount + 1)) (i : Fin H.eventCount)
     (hf : first ≤ i.castSucc) (B w : ℝ)
@@ -69,9 +63,6 @@ theorem regularizedActionValues_subset_of_zero_pole
   · simpa only [sub_self, Real.sqrt_zero] using
       H.zero_mem_regularizedActionValues_self i.succ B ((H.event i).oldOutput z)
 
-/-- At a surgery-time pole, passing from the actual older node to its actual
-output can only lower cost. The infimum argument includes empty action sets and
-infinite values and preserves the same history, floor parameter and endpoints. -/
 theorem regularizedCost_le_of_zero_pole
     (first : Fin (H.eventCount + 1)) (i : Fin H.eventCount)
     (hf : first ≤ i.castSucc) (B w : ℝ)
@@ -89,4 +80,4 @@ theorem regularizedCost_le_of_zero_pole
     (H.time i.succ) B 0 w ((H.event i).oldOutput z) y
     (H.regularizedActionValues_subset_of_zero_pole first i hf B w z y hA)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

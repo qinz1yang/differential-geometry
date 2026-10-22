@@ -2,25 +2,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6TracedBallSu
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6AnchorP6AN
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionMaximalDepth
 
-/-!
-# hgap J16 ⇐ hPN 中心 driver 输出 `hDext` + HI pinching（J16PT G2，后缀 `_J16`）
-
-KT2c `hOpenJ` / `hOpen8J` 的 J16 合取（同 slab **与** 跨 event，同一证明）⇐
-* `hDext : ∀ φ StrictMono, ∃ ψ StrictMono, ∀ T > 0, DepthExtendable Kh σ y R (φ ∘ ψ) T`
-  （hOpenJ 内已有的 driver 输出合取，J14 同源，`j14_of_depthExt_P6HA`）；
-* `hpin`（stage 度量处于参数 `aP n + s` 的 fixed HI region，`0 ≤ aP n`；guarded driver
-  `exists_subseq_forall_depthExtendable_of_hPN_anyPos_guarded_P6HK` 的既有输入，同形）；
-* hgap 现成前提：`1 ≤ aSeed n`、`hwin`、`n + 1 ≤ R n`。
-**为何没有 K(A) 循环**：G1 `scalar_le_of_twoStep_survival_HI_J16` 的覆盖因子是
-`exp(3Φ(9K·R)·θ/R)`（单侧 Grönwall + HI 的 Ric 下界），`Φ(s)/s → 0` ⇒ K 固定后 n 充分大时 ≤ 2
-（`eventually_exp_le_two_J16`）。于是先取半径 `ρb := Dw + 2(Dd + max Rad 0) + 2`、深度
-`θb := max B 0 − σ₁ + 1`，再由 `hDext` 取 `K(ρb)`，`C := max (9K) 1`；子列 → `∀ᶠ n` 由
-`exists_const_eventually_of_subseq_P6AN`（结论对 `C ≥ C₀` 一致成立）。
-J16 的两个 footprint 前提不用。不需要半径一致 `K`（`huni`）、F7、w 尺度深度延伸。
-* `j16_slice_of_traced_HI_J16`：单 history 版（固定 n）。
-* **`j16_of_depthExt_HI_J16`**：结论 = J16 合取逐字（与 `j16_of_uniformK_PCE` 结论同文）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -29,14 +10,12 @@ open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 namespace ObservedHistory
 
-/-- **覆盖因子最终 ≤ 2（`_J16`）**：`Φ` 允许、`n + 1 ≤ R n`、`K ≥ 0`、`θ > 0` ⇒
-`∀ᶠ n, exp(3Φ(9(K·R n))·(θ / R n)) ≤ 2`。 -/
 theorem eventually_exp_le_two_J16 {Phi : ℝ → ℝ} (hPhi : Perelman.AdmissiblePinchingFunction Phi)
     (R : ℕ → ℝ) (hR : ∀ n : ℕ, (n : ℝ) + 1 ≤ R n) {K θ : ℝ} (hK : 0 ≤ K) (hθ : 0 < θ) :
     ∀ᶠ n in atTop, Real.exp (3 * Phi (9 * (K * R n)) * (θ / R n)) ≤ 2 := by
@@ -67,9 +46,6 @@ theorem eventually_exp_le_two_J16 {Phi : ℝ → ℝ} (hPhi : Perelman.Admissibl
         Real.exp_le_exp.2 hkey
     _ = 2 := Real.exp_log two_pos
 
-/-- **J16 单 history 版（`_J16`）**：固定 `n` 的 J16 体（`Kh n ↦ H` 等），前提为半径
-`(Dw + 2(Dd + max Rad 0) + 2·1)/√R`、深度 `(max B 0 − σ₁ + 1)/R` 的 traced region（`K·R`）、
-覆盖因子 ≤ 2、HI（`hpin`）与 `1 ≤ aSeed ≤ σ − θb/R`；对任意 `C ≥ max (9K) 1` 成立。 -/
 theorem j16_slice_of_traced_HI_J16 (H : ObservedHistory.{u})
     (Tn aSeed σ : Icc (0 : ℝ) H.horizon) (haT : aSeed ≤ Tn) (hsT : σ ≤ Tn) (has : aSeed ≤ σ)
     (pT : (H.stageAt Tn).Carrier)
@@ -163,7 +139,6 @@ theorem j16_slice_of_traced_HI_J16 (H : ObservedHistory.{u})
   have hvσ : v ≤ (σ : ℝ) := by
     have : σ₂ / Rn < 0 := div_neg_of_neg_of_pos hσ₂ hR
     linarith
-  -- HI 在 stage 形
   have hpinJ : ∀ (k : Fin (H.eventCount + 1)) (τ : ℝ), τ ∈ H.stageDomain k →
       (σ : ℝ) - θb / Rn ≤ τ → τ ≤ σ → ∀ q : (H.stage k).Carrier,
         InFixedHamiltonIveyRegion (H.stageMetric k τ) (aP + τ) q := by
@@ -193,8 +168,6 @@ theorem j16_slice_of_traced_HI_J16 (H : ObservedHistory.{u})
 
 end ObservedHistory
 
-/-- **J16 ⇐ `hDext` + HI（`_J16`，PROVED 相对 `hDext`、`hpin`）**：结论 = KT2c `hOpenJ` J16 合取逐字
-（同 slab 与跨 event）。 -/
 theorem ObservedHistory.j16_of_depthExt_HI_J16 (Kh : ℕ → ObservedHistory.{u})
     (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
@@ -268,24 +241,4 @@ theorem ObservedHistory.j16_of_depthExt_HI_J16 (Kh : ℕ → ObservedHistory.{u}
     (R (φ (ψ i))) (L (φ (ψ i))) (hR _) hPhi hbound (aP _) (haP _) (hpin _) Rad B σ₁ σ₂ hσ₂
     Dw Dd hDd K hK htri hEi (ha1 _) hWi C hC
 
-/-- consumer：`hDext` + HI 下 J16 在具体参数处给出常数 `C ≥ 1`（`_J16`）。 -/
-example (Kh : ℕ → ObservedHistory.{u}) (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
-    (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
-    (pT : ∀ n, ((Kh n).stageAt (Tn n)).Carrier)
-    (seedTrace : ∀ n, BackwardPointTrace (Kh n) ((Kh n).activeStage (aSeed n))
-      ((Kh n).activeStage (Tn n)) ((Kh n).activeStage_mono (haT n)) (pT n))
-    (y : ∀ n, ((Kh n).stageAt (σ n)).Carrier) (R L : ℕ → ℝ) (hR : ∀ n, 0 < R n)
-    (hRr : ∀ n : ℕ, (n : ℝ) + 1 ≤ R n) (ha1 : ∀ n, 1 ≤ (aSeed n : ℝ))
-    (hwin : ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, (aSeed n : ℝ) ≤ σ n - T / R n)
-    (aP : ℕ → ℝ) (haP : ∀ n, 0 ≤ aP n)
-    (hpin : ∀ n (s : Icc (0 : ℝ) (Kh n).horizon) (x : ((Kh n).stageAt s).Carrier),
-      InFixedHamiltonIveyRegion ((Kh n).stageMetric ((Kh n).activeStage s) s) (aP n + s) x)
-    (hDext : ∀ φ : ℕ → ℕ, StrictMono φ → ∃ ψ : ℕ → ℕ, StrictMono ψ ∧
-      ∀ T : ℝ, 0 < T → ObservedHistory.DepthExtendable Kh σ y R (φ ∘ ψ) T) :
-    ∃ C : ℝ, 1 ≤ C := by
-  obtain ⟨C, hC, -⟩ := ObservedHistory.j16_of_depthExt_HI_J16 Kh Tn aSeed σ haT hsT has pT
-    seedTrace y R L hR hRr ha1 hwin aP haP hpin hDext 1 1 (-1) (-1) le_rfl (by norm_num) 1 1
-    one_pos one_pos
-  exact ⟨C, hC⟩
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

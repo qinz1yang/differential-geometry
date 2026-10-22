@@ -3,34 +3,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FirstCurvat
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.HistoryDegreeBound
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.SmallVol.BGAdapterC11V
 
-/-!
-# O-CH11-SMALLVOL2 G1：曲率接触情形的体积装配（V3）+ 接触体积统一定理（后缀 `_C11V2`）
-
-KL Sublemma 79.23 的 history 级 first-contact：`σ := sSup {r ∈ [q₀, R] | P(p, t, r) controlled}`
-（树内三分类 `ObservedHistory.csSup_parabolicallyRmControlledBall_eq_or_cap_or_curvature_eq`，
-`Surgery/Topology/HistoryBallVolume.lean:712`）。树内已有 (a) cap 接触体积（`:1775`）与时刻 0 接触体积
-（`:2010`），只缺 (b) 曲率饱和接触的**装配**（原语 `exists_inward_point_with_earlier_volume_comparison`
-在 `:1534`）。本文件：
-
-* **§1 (b) 核心** `terminal_volume_of_curvature_contact_seed_C11V2`：曲率分支的数据（`a < t − σ²` 的
-  closed trace buffer、接触点 `w = A.point v`、`σ⁴|Rm(w)|² ≤ 1`）+ 接触切片上 `w` 的 canonical witness
-  （只用 `ball_inside` / `radius_lower` / `rm_bound`）+ **native 体积种子**
-  `κ_w (σ/100)³ ≤ Vol_v B(w, σ/100)` ⇒ `κ r³ ≤ Vol_t B(p, r)`（`r ≤ σ`），`κ = κ(κ_w, C₂)`。
-  路线 = KL (b)：`:1534` 向内取点 `z`
-  （`B̄_t(z, θσ/2) ⊆ B_t(p, σ)`，`d_v(π z, w) ≤ e⁹θσ = σ/100`）→ witness domain 内 BG 把种子从 `w` 搬到
-  `π z`（`B_v(π z, σ/50) ⊆ domain`，`|Rm| ≤ 9C₂/σ²`）→ `e⁻²⁷` 体积运输回 `t` → history BG 降到 `r`。
-* **§2 种子来源**（接触点的 native 体积；`hcan` 是显式前提）：
-  - `…_of_degree_C11V2`：witness + `capTubeHasNeckChart` + `StageFiniteDegreeBound … N`（四分支含 round，
-    树内 `canonicalBallConsumer_of_stage_degree`）。**P6 profile 不带 `N`**（`LongTime/` grep 0 命中），
-    故 `N` 作显式前提；供给者 `uniformHistoryDegree_of_completed_freeFactorBound`。
-  - `…_of_nonround_C11V2`：非 round（`requiresVolume`）+ chart，无需 `N`（`exists_ball_volume_of_…`）。
-  - `…_of_BGAdapter_C11V2`：非 round + `Ric ≥ −2KQ g`（S-CH11-SMALLVOL G2 `BGAdapterC11V` 非 round 分支）。
-* **§3 统一定理**（陈述按 KL 79.23 顺序 (a) surgery cap / (b) 曲率饱和 / (c) 到达上限）：
-  `contact_volume_trichotomy_C11V2`（`R² ≤ t`）与加上时刻 0 接触 (d) 的
-  `contact_volume_of_initial_or_trichotomy_C11V2`（`R² > t` 时用 `:2010`）。结论是目标半径 `q₀`
-  （`P(p, t, q₀)` controlled）处的 `κ q₀³ ≤ Vol`，`κ` 只依赖 `(D, ε, C₁, C₂, N)` 与 (c) 的种子系数。
--/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -38,11 +10,11 @@ open Set MeasureTheory
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -51,10 +23,6 @@ open private volume_lower_of_scaled_rm_bound from
 open private ObservedHistory.volume_lower_bound_of_smaller_controlled_radii
   from DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryBallVolume
 
-/-! ## §1 (b) 曲率饱和接触：核心装配 -/
-
-/-- 接触切片上：`w` 的 witness domain 包含 `B_v(y, σ/50)`（`d_v(y, w) ≤ σ/100`、`√Q σ ≤ 3`），且其上
-`√|Rm|² ≤ 9 max(C₂, 1)/σ²`。 -/
 theorem witness_ball_control_near_contact_C11V2 {P : OrientedThreeStage.{u}} {g : P.Metric}
     {w y : P.Carrier} {ε C1 C2 σ : ℝ} (V : SpatialCanonicalWitness g ε C1 C2 w) (hσ : 0 < σ)
     (hcurv : σ ^ 4 * normSq0S g w 4 (metricRm04At g w) ≤ 1)
@@ -116,8 +84,6 @@ theorem witness_ball_control_near_contact_C11V2 {P : OrientedThreeStage.{u}} {g 
       _ ≤ max C2 1 * (9 / σ ^ 2) := mul_le_mul_of_nonneg_left hQσ hB
       _ = 9 * max C2 1 / σ ^ 2 := by ring
 
-/-- 接触切片上的 BG（witness domain 内）：种子 `κ_w (σ/100)³ ≤ Vol_v B(w, σ/100)` ⇒ `π z` 处
-`c₂ ρ³ ≤ Vol_v B(y, ρ)`（`ρ ≤ σ/50`），`c₂ = κ_w/100³ · e^{−14√B/50}/(8/50³)`，`B = max(C₂, 1)`。 -/
 theorem volume_near_contact_of_witness_seed_C11V2 {P : OrientedThreeStage.{u}} {g : P.Metric}
     {w y : P.Carrier} {ε C1 C2 σ κw ρ : ℝ} (V : SpatialCanonicalWitness g ε C1 C2 w)
     (hσ : 0 < σ) (hcurv : σ ^ 4 * normSq0S g w 4 (metricRm04At g w) ≤ 1)
@@ -141,10 +107,6 @@ theorem volume_near_contact_of_witness_seed_C11V2 {P : OrientedThreeStage.{u}} {
   exact volume_lower_of_scaled_rm_bound g y (c := 7 * Real.sqrt (max C2 1)) (k := 9 * max C2 1)
     (α := 1 / 50) (by positivity) (by norm_num) hσ hρ hρD (le_of_eq (by ring)) hk hctrl.2 hvolD
 
-/-- **(b) 核心装配**（KL 79.23 (b)）：曲率分支数据 + 接触点 `w = A.point v` 的 witness（任意 `ε C₁`，
-比较常数 `C₂`）+ native 体积种子 `κ_w (σ/100)³ ≤ Vol_v B(w, σ/100)` ⇒ 所有 `0 < r ≤ σ` 有
-`κ r³ ≤ Vol_t B(p, r)`；`κ` 只依赖 `κ_w` 与 `C₂`。前提形与三分类 `:712` 曲率分支的输出逐项对应
-（`hcurv` 只需 `≤ 1`：接触等式只用于取 witness）。 -/
 theorem terminal_volume_of_curvature_contact_seed_C11V2 (C2 κw : ℝ) (hκw : 0 < κw) :
     ∃ κ : ℝ, 0 < κ ∧
     ∀ (H : ObservedHistory.{u}) (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier)
@@ -238,9 +200,6 @@ theorem terminal_volume_of_curvature_contact_seed_C11V2 (C2 κw : ℝ) (hκw : 0
   intro r hr hrσ
   exact ObservedHistory.volume_lower_bound_of_smaller_controlled_radii H t p hr hrσ hsmall hseedT
 
-/-! ## §2 接触点 native 体积种子的来源 -/
-
-/-- 种子尺度检查：`σ⁴|Rm(w)|² ≤ 1` ⇒ `(σ/100)⁴|Rm(w)|² ≤ 1`。 -/
 theorem curvature_scale_hundredth_C11V2 {P : OrientedThreeStage.{u}} {g : P.Metric}
     {w : P.Carrier} {σ : ℝ} (hσ : 0 < σ)
     (hcurv : σ ^ 4 * normSq0S g w 4 (metricRm04At g w) ≤ 1) :
@@ -248,9 +207,6 @@ theorem curvature_scale_hundredth_C11V2 {P : OrientedThreeStage.{u}} {g : P.Metr
   have hle : (σ / 100) ^ 4 ≤ σ ^ 4 := pow_le_pow_left₀ (by positivity) (by linarith) 4
   exact (mul_le_mul_of_nonneg_right hle (normSq0S_nonneg _ _ _ _)).trans hcurv
 
-/-- **(b) + 度数界**（四分支含 round）：接触点 witness + `capTubeHasNeckChart` +
-`StageFiniteDegreeBound (H.stage (activeStage v)) N`（树内 `canonicalBallConsumer_of_stage_degree`
-给 native 种子）⇒ `κ r³ ≤ Vol_t B(p, r)`，`κ = κ(ε, C₁, C₂, N)`。 -/
 theorem terminal_volume_of_curvature_contact_of_degree_C11V2 (ε C1 C2 : ℝ) (N : ℕ)
     (hN : 0 < N) :
     ∃ κ : ℝ, 0 < κ ∧
@@ -272,14 +228,14 @@ theorem terminal_volume_of_curvature_contact_of_degree_C11V2 (ε C1 C2 : ℝ) (N
       (∃ V : SpatialCanonicalWitness (H.stageMetric (H.activeStage v) v) ε C1 C2
           (A.point (H.activeStage v) (H.activeStage_mono hav) (H.activeStage_mono hvt)),
         V.capTubeHasNeckChart ε) →
-      GC.GeneralFlow.StageFiniteDegreeBound (H.stage (H.activeStage v)) N →
+      DifferentialGeometry.RicciFlow.Surgery.StageFiniteDegreeBound (H.stage (H.activeStage v)) N →
       ∀ r : ℝ, 0 < r → r ≤ σ →
         ENNReal.ofReal κ * ENNReal.ofReal r ^ 3 ≤
           riemannianVolumeMeasure ThreeModel (H.stageAt t).Carrier
             (H.stageMetric (H.activeStage t) t)
             (riemannianBallOf (H.stageMetric (H.activeStage t) t) p r) := by
   obtain ⟨κN, hκN, hconsumer⟩ :=
-    GC.GeneralFlow.canonicalBallConsumer_of_stage_degree.{u} ε C1 C2 N hN
+    DifferentialGeometry.RicciFlow.Surgery.canonicalBallConsumer_of_stage_degree.{u} ε C1 C2 N hN
   obtain ⟨κ, hκ, hcore⟩ := terminal_volume_of_curvature_contact_seed_C11V2.{u} C2 κN hκN
   refine ⟨κ, hκ, ?_⟩
   intro H t p σ hσ hsmall a hat ha htrace x hx A v hav hvt hv hcurv hcan hdeg
@@ -288,8 +244,6 @@ theorem terminal_volume_of_curvature_contact_of_degree_C11V2 (ε C1 C2 : ℝ) (N
     (curvature_scale_hundredth_C11V2 hσ hcurv)
   exact hcore H t p hσ hsmall a hat ha htrace x hx A v hav hvt hv hcurv V hseed
 
-/-- **(b) 非 round**（无需 `N`）：接触点 witness 非 round（`requiresVolume`）+ chart
-（树内 `exists_ball_volume_of_spatialCanonicalWitness`）⇒ `κ r³ ≤ Vol_t B(p, r)`。 -/
 theorem terminal_volume_of_curvature_contact_of_nonround_C11V2 (ε C1 C2 : ℝ) :
     ∃ κ : ℝ, 0 < κ ∧
     ∀ (H : ObservedHistory.{u}) (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier)
@@ -324,9 +278,6 @@ theorem terminal_volume_of_curvature_contact_of_nonround_C11V2 (ε C1 C2 : ℝ) 
     (curvature_scale_hundredth_C11V2 hσ hcurv)
   exact hcore H t p hσ hsmall a hat ha htrace x hx A v hav hvt hv hcurv V hseed
 
-/-- **(b) 经 BG 适配合同**（S-CH11-SMALLVOL G2 `vol_ball_ge_of_nonround_witness_C11V` 的非 round
-分支）：非 round witness + `Ric ≥ −2KQ g` 于 `B_v(w, 2C₁/√Q)` ⇒ `κ r³ ≤ Vol_t B(p, r)`；
-`κ = κ(C₁, C₂, K)`（`1 ≤ C₁`、`1 ≤ C₂` 只用于常数为正）。 -/
 theorem terminal_volume_of_curvature_contact_of_BGAdapter_C11V2 (ε C1 C2 K : ℝ)
     (hC1 : 1 ≤ C1) (hC2 : 1 ≤ C2) (hK : 0 ≤ K) :
     ∃ κ : ℝ, 0 < κ ∧
@@ -381,21 +332,10 @@ theorem terminal_volume_of_curvature_contact_of_BGAdapter_C11V2 (ε C1 C2 K : �
   have hseed := vol_ball_ge_of_nonround_witness_C11V V hnr hK hRic (by positivity) hρQ
   exact hcore H t p hσ hsmall a hat ha htrace x hx A v hav hvt hv hcurv V hseed
 
-/-! ## §3 接触体积统一定理（KL 79.23 顺序：(a) surgery cap / (b) 曲率饱和 / (c) 到达上限） -/
-
 section Unified
 
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 
-/-- **统一核心**：三分类 `:712` 在 `[q₀, R]`（`q₀ < R`、`R² ≤ t`）上的 first contact `σ`，三种情形各给目标
-半径 `q₀` 的体积：
-* (a) **surgery cap**（`:1775`）：`t − R² ≤ T_{i+1} ≤ t` 的 event 都带 `η ≤ ε₀`、`m ≥ 2`、有 canonical
-  window 的 presented static cap（显式前提 `hcapS`；profile 的 `(records i).static b` 接线待核）；
-* (b) **曲率饱和**（§2 `…_of_degree_C11V2`）：`[t − s², t]` 内曲率水平 `s⁻²`（`s < R`）的点有带
-  chart 的 canonical witness（显式 `hcan`）+ 各 stage 的 `StageFiniteDegreeBound … N`（显式 `hdeg`）；
-* (c) **到达上限**：抽象成 `htop`（`R` 以下全 controlled ⇒ `κ_T q₀³ ≤ Vol`），由下面两个定理分别用
-  种子（79.21 + BG）与时刻 0（`:2010`）供给。
-结论 `min(κ, κ_T) q₀³ ≤ Vol_t B(p, q₀)`，`κ = κ(D, ε, C₁, C₂, N)`。 -/
 theorem contact_volume_of_top_C11V2 (D : ℝ) (hD : 4 * StandardCap.transitionEnd + 6 ≤ D)
     (ε C1 C2 : ℝ) (N : ℕ) (hN : 0 < N) :
     ∃ ε₀ κ : ℝ, 0 < ε₀ ∧ 0 < κ ∧
@@ -414,7 +354,7 @@ theorem contact_volume_of_top_C11V2 (D : ℝ) (hD : 4 * StandardCap.transitionEn
           (metricRm04At (H.stageMetric (H.activeStage v) v) w) = 1 →
         ∃ V : SpatialCanonicalWitness (H.stageMetric (H.activeStage v) v) ε C1 C2 w,
           V.capTubeHasNeckChart ε) →
-      (∀ j, GC.GeneralFlow.StageFiniteDegreeBound (H.stage j) N) →
+      (∀ j, DifferentialGeometry.RicciFlow.Surgery.StageFiniteDegreeBound (H.stage j) N) →
       ∀ {κT : ℝ},
       ((∀ q : ℝ, 0 < q → q < R → H.isParabolicallyRmControlledBall t p q) →
         ENNReal.ofReal κT * ENNReal.ofReal q₀ ^ 3 ≤
@@ -440,7 +380,7 @@ theorem contact_volume_of_top_C11V2 (D : ℝ) (hD : 4 * StandardCap.transitionEn
   have hsmallσ : ∀ q : ℝ, 0 < q → q < σ → H.isParabolicallyRmControlledBall t p q :=
     fun q hq hqσ => H.isParabolicallyRmControlledBall_of_lt_csSup hq₀ hq₀R.le hq hqσ
   by_cases hσR : σ = R
-  · -- (c) 到达上限
+  ·
     have hall : ∀ q : ℝ, 0 < q → q < R → H.isParabolicallyRmControlledBall t p q := by
       intro q hq hqR
       exact hsmallσ q hq (hσR ▸ hqR)
@@ -448,7 +388,7 @@ theorem contact_volume_of_top_C11V2 (D : ℝ) (hD : 4 * StandardCap.transitionEn
   have hσR' : σ < R := lt_of_le_of_ne hσmem.2 hσR
   rcases hcases with htop' | hcapc | hcurvc
   · exact (hσR htop').elim
-  · -- (a) surgery cap
+  ·
     obtain ⟨x, hx, i, hl, A, b, z, hbirth, hkt, -, hpres, -⟩ := hcapc
     have hσ2 : σ ^ 2 ≤ R ^ 2 := pow_le_pow_left₀ hσpos.le hσmem.2 2
     have hcapData := hcapS i b (by linarith) hkt
@@ -457,7 +397,7 @@ theorem contact_volume_of_top_C11V2 (D : ℝ) (hD : 4 * StandardCap.transitionEn
       hq₀pos hσmem.1
     refine (mul_le_mul' (ENNReal.ofReal_le_ofReal ?_) le_rfl).trans hvol
     exact (min_le_left _ _).trans (min_le_left _ _)
-  · -- (b) 曲率饱和
+  ·
     obtain ⟨a, hat, ha, htrace, x, hx, A, v, hav, hvt, hv, hcont⟩ := hcurvc
     have hwit := hcan v hvt _ σ hσpos hσR' hv hcont
     have hvol := hcurvVol H t p hσpos hsmallσ a hat ha htrace x hx A v hav hvt hv hcont.le hwit
@@ -465,9 +405,6 @@ theorem contact_volume_of_top_C11V2 (D : ℝ) (hD : 4 * StandardCap.transitionEn
     refine (mul_le_mul' (ENNReal.ofReal_le_ofReal ?_) le_rfl).trans hvol
     exact (min_le_left _ _).trans (min_le_right _ _)
 
-/-- (c) 的种子形：`θR ≤ q < R` 的 controlled 球有 `κ_R q³ ≤ Vol`（KL (79.21)；G2 由 wide window 或
-种子球包含供给）⇒ `R` 以下全 controlled 时 `κ_R/(8e⁶) q₀³ ≤ Vol`（`θ < 1`；`θR > q₀` 时用 history BG
-从 `θR` 降到 `q₀`）。 -/
 theorem top_volume_of_seed_C11V2 (H : ObservedHistory.{u}) (t : Icc (0 : ℝ) H.horizon)
     (p : (H.stageAt t).Carrier) {q₀ R θ κR : ℝ} (hq₀ : 0 < q₀) (hq₀R : q₀ < R) (hθ : θ < 1)
     (hκR : 0 ≤ κR)
@@ -496,7 +433,6 @@ theorem top_volume_of_seed_C11V2 (H : ObservedHistory.{u}) (t : Icc (0 : ℝ) H.
     exact ObservedHistory.volume_lower_bound_of_smaller_controlled_radii H t p hq₀ hlt.le
       (fun q hq hqθ => hall q hq (hqθ.trans hθR)) hs
 
-/-- **接触体积统一定理（KL 79.23 (a)(b)(c)）**：`R² ≤ t`，(c) 由种子形 `hseed` 供给。 -/
 theorem contact_volume_trichotomy_C11V2 (D : ℝ) (hD : 4 * StandardCap.transitionEnd + 6 ≤ D)
     (ε C1 C2 : ℝ) (N : ℕ) (hN : 0 < N) :
     ∃ ε₀ κ : ℝ, 0 < ε₀ ∧ 0 < κ ∧
@@ -515,7 +451,7 @@ theorem contact_volume_trichotomy_C11V2 (D : ℝ) (hD : 4 * StandardCap.transiti
           (metricRm04At (H.stageMetric (H.activeStage v) v) w) = 1 →
         ∃ V : SpatialCanonicalWitness (H.stageMetric (H.activeStage v) v) ε C1 C2 w,
           V.capTubeHasNeckChart ε) →
-      (∀ j, GC.GeneralFlow.StageFiniteDegreeBound (H.stage j) N) →
+      (∀ j, DifferentialGeometry.RicciFlow.Surgery.StageFiniteDegreeBound (H.stage j) N) →
       ∀ {θ κR : ℝ}, θ < 1 → 0 ≤ κR →
       (∀ q : ℝ, θ * R ≤ q → q < R → H.isParabolicallyRmControlledBall t p q →
         ENNReal.ofReal κR * ENNReal.ofReal q ^ 3 ≤
@@ -532,8 +468,6 @@ theorem contact_volume_trichotomy_C11V2 (D : ℝ) (hD : 4 * StandardCap.transiti
   exact hcore H t p hq₀ hq₀R hRt hOld hcapS hcan hdeg
     (top_volume_of_seed_C11V2 H t p hq₀.1 hq₀R hθ hκR hseed)
 
-/-- **加上 (d) 时刻 0 接触**（`:2010`）：去掉 `R² ≤ t`，改要 `InitialIdentification P g H` 与
-`R ≤ ρ₀`（`ρ₀` 来自初始度量的一致小球体积）。`R² > t` 时上限 `√t` 处的 first contact 是时刻 0 接触。 -/
 theorem contact_volume_of_initial_or_trichotomy_C11V2 (P : OrientedThreeStage.{u}) (g : P.Metric)
     (D : ℝ) (hD : 4 * StandardCap.transitionEnd + 6 ≤ D) (ε C1 C2 : ℝ) (N : ℕ) (hN : 0 < N) :
     ∃ ε₀ ρ₀ κ : ℝ, 0 < ε₀ ∧ 0 < ρ₀ ∧ 0 < κ ∧
@@ -553,7 +487,7 @@ theorem contact_volume_of_initial_or_trichotomy_C11V2 (P : OrientedThreeStage.{u
           (metricRm04At (H.stageMetric (H.activeStage v) v) w) = 1 →
         ∃ V : SpatialCanonicalWitness (H.stageMetric (H.activeStage v) v) ε C1 C2 w,
           V.capTubeHasNeckChart ε) →
-      (∀ j, GC.GeneralFlow.StageFiniteDegreeBound (H.stage j) N) →
+      (∀ j, DifferentialGeometry.RicciFlow.Surgery.StageFiniteDegreeBound (H.stage j) N) →
       ∀ {θ κR : ℝ}, θ < 1 → 0 ≤ κR →
       (∀ q : ℝ, θ * R ≤ q → q < R → H.isParabolicallyRmControlledBall t p q →
         ENNReal.ofReal κR * ENNReal.ofReal q ^ 3 ≤
@@ -589,7 +523,7 @@ theorem contact_volume_of_initial_or_trichotomy_C11V2 (P : OrientedThreeStage.{u
   · exact (mul_le_mul' hmono le_rfl).trans
       (hcore H t p hq₀ hq₀R hRt.le hOld hcapS hcan hdeg
         (top_volume_of_seed_C11V2 H t p hq₀pos hq₀R hθ hκR hseed))
-  · -- `R² ≥ t`：上限取 `√t`
+  ·
     set R' := Real.sqrt (t : ℝ) with hR'
     have hR'sq : R' ^ 2 = (t : ℝ) := Real.sq_sqrt ht0
     have hR'R : R' ≤ R := by
@@ -618,48 +552,10 @@ theorem contact_volume_of_initial_or_trichotomy_C11V2 (P : OrientedThreeStage.{u
           (fun q hq hqq => hq₀.mono_radius H hq hqq.le) q₀ hq₀pos le_rfl)
       exact (min_le_left _ _).trans (min_le_right _ _)
 
-
-/-- `ENNReal` 形转换：`ofReal κ · ofReal q ³ = ofReal (κ q³)`（`q ≥ 0`，`κ` 不限符号）。 -/
 theorem ofReal_mul_ofReal_cube_C11V2 (κ : ℝ) {q : ℝ} (hq : 0 ≤ q) :
     ENNReal.ofReal κ * ENNReal.ofReal q ^ 3 = ENNReal.ofReal (κ * q ^ 3) := by
   rw [ENNReal.ofReal_mul' (pow_nonneg hq 3), ENNReal.ofReal_pow hq]
 
 end Unified
 
-/-- consumer（P6B `ballVolume` 形）：统一定理 + (c) 种子形 ⇒ 目标半径 `q₀` 处
-`∃ κ' > 0, κ' q₀³ ≤ ballVolume`；`κ'` 只依赖常数与种子系数（不依赖 `H, t, p, q₀, R`）。 -/
-example (D : ℝ) (hD : 4 * DifferentialGeometry.PDE.RicciFlow.StandardCap.transitionEnd + 6 ≤ D)
-    (ε C1 C2 : ℝ) (N : ℕ) (hN : 0 < N) (κR : ℝ) (hκR : 0 < κR) :
-    ∃ ε₀ κ' : ℝ, 0 < ε₀ ∧ 0 < κ' ∧
-    ∀ (H : ObservedHistory.{u}) (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier)
-      {q₀ R : ℝ}, H.isParabolicallyRmControlledBall t p q₀ → q₀ < R → R ^ 2 ≤ (t : ℝ) →
-      (∀ i : Fin H.eventCount, (t : ℝ) - R ^ 2 < H.time i.succ → H.time i.succ ≤ t →
-        (H.event i).old = (H.event i).transition.trace.retainedCore) →
-      (∀ (i : Fin H.eventCount) (b : (H.event i).RetainedBoundaryIndex),
-        (t : ℝ) - R ^ 2 ≤ H.time i.succ → H.time i.succ ≤ t →
-        ∃ (fixed : StaticCapScaffold) (m : ℕ) (η : ℝ)
-          (S : (H.event i).PresentedStaticCap fixed D m η b),
-          η ≤ ε₀ ∧ 2 ≤ m ∧ S.hasCanonicalWindow) →
-      (∀ v : Icc (0 : ℝ) H.horizon, v ≤ t → ∀ (w : (H.stageAt v).Carrier) (s : ℝ),
-        0 < s → s < R → (t : ℝ) - s ^ 2 ≤ v →
-        s ^ 4 * normSq0S (H.stageMetric (H.activeStage v) v) w 4
-          (metricRm04At (H.stageMetric (H.activeStage v) v) w) = 1 →
-        ∃ V : SpatialCanonicalWitness (H.stageMetric (H.activeStage v) v) ε C1 C2 w,
-          V.capTubeHasNeckChart ε) →
-      (∀ j, GC.GeneralFlow.StageFiniteDegreeBound (H.stage j) N) →
-      (∀ q : ℝ, R / 2 ≤ q → q < R → H.isParabolicallyRmControlledBall t p q →
-        ENNReal.ofReal (κR * q ^ 3) ≤
-          Geometry.Collapse.ballVolume (H.stageMetric (H.activeStage t) t) p q) →
-      ENNReal.ofReal (κ' * q₀ ^ 3) ≤
-        Geometry.Collapse.ballVolume (H.stageMetric (H.activeStage t) t) p q₀ := by
-  obtain ⟨ε₀, κ, hε₀, hκ, hU⟩ := contact_volume_trichotomy_C11V2.{u} D hD ε C1 C2 N hN
-  refine ⟨ε₀, min κ (κR / (8 * Real.exp 6)), hε₀, lt_min hκ (by positivity), ?_⟩
-  intro H t p q₀ R hq₀ hq₀R hRt hOld hcapS hcan hdeg hseed
-  have h := hU H t p hq₀ hq₀R hRt hOld hcapS hcan hdeg (θ := 1 / 2) (by norm_num) hκR.le
-    (fun q hq hqR hc => by
-      rw [ofReal_mul_ofReal_cube_C11V2 κR hc.1.le]
-      exact hseed q (by linarith) hqR hc)
-  rw [ofReal_mul_ofReal_cube_C11V2 _ hq₀.1.le] at h
-  exact h
-
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

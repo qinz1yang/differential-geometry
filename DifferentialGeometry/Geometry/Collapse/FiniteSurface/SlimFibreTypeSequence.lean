@@ -3,26 +3,6 @@ import DifferentialGeometry.Geometry.Collapse.FiniteSurface.VerticalDerivativeBr
 import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimChart
 import DifferentialGeometry.Geometry.Exponential.FiniteMetric.SmoothAgreement
 
-/-!
-# LFR20 item 2, the fibre type along a converging sequence (modulo LFR14 data)
-
-Blueprint LFR20 (master207A:26358), steps 1–4 in the sequence form of the compactness argument.
-Data: LFR14's output for a sequence `(M i, p i)` (the limit `N`, its `C^{r+1}` metric `G`, the
-pointed embeddings `j i` with exhaustion, `C¹` metric convergence, distance comparison and
-coverage), an exact splitting `Φ : N ≃ᵢ ℓ²(ℝ × W)` with compact `W`, `diam W ≤ 10³Δ`, and, on every
-`M i`, a normalized splitting `α i` with an LC85 slim chart `c i` (LFR19/LFR20's coordinate
-`η i`), whose first coordinates converge: `u_i ∘ j_i → t` uniformly on compact sets.
-
-`eventually_nonempty_homeomorph_zeroLevel_slimChart`: eventually the ENTIRE zero fibre
-`{y ∈ B(p i, L) | η i y = 0}` is homeomorphic to the zero factor `{t = 0}` of `N`.
-
-The proof: LFR18 (`exists_vertical_field_eventually_inverse_directions_close`) gives `V`; the chart's
-(LFR19.1) becomes the lifted estimate of F7-DOWN's bridge, which gives (LFR20.1)
-`d(η_i ∘ j_i)(V) > 3/4` on the cylinder `|t| ≤ 19L/20`; the chart's value clause gives
-`|η_i ∘ j_i - t| < Δ/50`; (LFR20.2) and LFR14's coverage give the enclosure; then
-`nonempty_homeomorph_zeroLevel_of_splitting`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -36,7 +16,7 @@ open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.MetricSmoothing
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
@@ -45,7 +25,6 @@ section Cylinder
 
 variable {N W : Type*} [MetricSpace N] [MetricSpace W]
 
-/-- The cylinder `{|t| ≤ b}` of an exact splitting with compact factor is compact. -/
 theorem isCompact_splitting_cylinder [CompactSpace W] (Φ : N ≃ᵢ WithLp 2 (ℝ × W)) (b : ℝ) :
     IsCompact {x : N | |(Φ x).fst| ≤ b} := by
   have hc : Continuous fun q : ℝ × W => Φ.symm (toLp 2 q) :=
@@ -66,7 +45,6 @@ theorem isCompact_splitting_cylinder [CompactSpace W] (Φ : N ≃ᵢ WithLp 2 (�
   rw [heq]
   exact (isCompact_Icc.prod isCompact_univ).image hc
 
-/-- The distance from a point of the cylinder to a point of the zero factor. -/
 theorem dist_le_of_splitting {D : ℝ} (hD : ∀ a b : W, dist a b ≤ D) (Φ : N ≃ᵢ WithLp 2 (ℝ × W))
     {q x : N} (hq : (Φ q).fst = 0) {c : ℝ} (hx : |(Φ x).fst| ≤ c) :
     dist x q ≤ Real.sqrt (c ^ 2 + D ^ 2) := by
@@ -89,8 +67,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [∀ i, IsContinuousRiemannianBundle E (fun x : M i => TangentSpace I x)]
   {W : Type*} [MetricSpace W]
 
-/-- **LFR20 item 2, fibre type, sequence form (modulo LFR14 data).** Eventually the entire zero
-fibre of the slim chart in `B(p i, L)` is homeomorphic to the zero factor of the limit. -/
 theorem eventually_nonempty_homeomorph_zeroLevel_slimChart [CompactSpace W]
     {r : ℕ∞} (hr : 2 ≤ r)
     (G : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : N → Type _))
@@ -128,7 +104,6 @@ theorem eventually_nonempty_homeomorph_zeroLevel_slimChart [CompactSpace W]
     change (Φ (Φ.symm (toLp 2 ((Φ x).fst + ℓ, (Φ x).snd)))).fst = _
     rw [Φ.apply_symm_apply]
     rfl
-  -- the basepoint is on the zero factor
   have hq0 : (Φ q).fst = 0 := by
     have h := (hU {q} isCompact_singleton).tendsto_at (mem_singleton q)
     have h0 : (fun i => ((α i).toFun (j i q)).fst) = fun _ => (0 : ℝ) := by
@@ -137,7 +112,6 @@ theorem eventually_nonempty_homeomorph_zeroLevel_slimChart [CompactSpace W]
       rfl
     rw [h0] at h
     exact (tendsto_nhds_unique tendsto_const_nhds h).symm
-  -- the cylinder and its distances
   set Cyl : Set N := {x | |(Φ x).fst| ≤ b} with hCyldef
   have hCyl : IsCompact Cyl := isCompact_splitting_cylinder Φ b
   have hDb : ∀ x ∈ Cyl, dist x q < 96 / 100 * L := by
@@ -156,10 +130,8 @@ theorem eventually_nonempty_homeomorph_zeroLevel_slimChart [CompactSpace W]
     dsimp [b, ℓ, L]
     nlinarith only [sq_pos_of_pos hΔ0]
   have hshd : ∀ x, dist x (sh x) = ℓ := fun x => dist_splitting_shift Φ x hℓ.le
-  -- LFR18: the vertical field
   obtain ⟨V, hVdir, hVcont, -⟩ := exists_vertical_field_eventually_inverse_directions_close hr G
     hGnorm g hmetric hK q j hexh hconv hdist hcover Φ hℓ hCyl
-  -- eventual facts
   have hball : ∀ᶠ i in atTop, ∀ x ∈ Cyl, j i x ∈ ball (p i) L ∧ dist (j i (sh x)) (p i) < 4 * L ∧
       L < dist (j i x) (j i (sh x)) := by
     filter_upwards [hdist (3 * L) (L / 100) (by positivity)] with i hi x hx

@@ -9,11 +9,11 @@ import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.Riemannian
 set_option autoImplicit false
 noncomputable section
 open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.RicciFlow
 open scoped Manifold ContDiff BigOperators ENNReal
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 
 theorem PartialStandardSolution.curvature_time_jet_regular (S : PartialStandardSolution) (a b : ℕ) (x : E3) :
@@ -115,4 +115,4 @@ theorem uniformStandardLifetime_first_time_curvature_bounds_closed (θ : ℝ) (h
   have hc : ContinuousOn f (closure (Ioc 0 η)) := by rw [hcl]; exact hcont
   have htcl : t ∈ closure (Ioc 0 η) := by rw [hcl]; exact ⟨ht.1, ht.2.trans hltη.le⟩
   exact le_on_closure (fun r hr => hbound S k hk r hr x) hc continuousOn_const htcl
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

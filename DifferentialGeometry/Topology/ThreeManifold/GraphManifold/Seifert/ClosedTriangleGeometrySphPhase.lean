@@ -1,36 +1,15 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryPhase
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySphMoebius
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySphData
-
-/-!
-# The fibre phase of a closed triangle block on a spherical base
-
-Lane B3d (design `docs/geometrization/handoffs/20261004-design-b3d-spherical-row.md`, §4, with
-review 32 §5). The spherical gauge at a vertex `v` is the real function
-`psi v z = -arg (1 + v̄ z)`, the fibre shift of the recentring isometry of the round sphere
-(`recentreInvS3`); it is smooth where `1 + v̄ z` lies in the slit plane. The phase of a
-`SphPhaseData` (twists `kⱼ`, signed fibre step `ℓ`, inner vertices `v₁`, `v₂`) is the flat phase
-of B3 with connection curvature `0` (`flatPart`, the cut-offs and `φ` terms) plus the gauge term
-`(2π/ℓ)(χ₁ ψ₁ + χ₂ ψ₂)`. The wall rules are exact identities: walls `1`, `0` from the reflection
-rules of the gauge (`theta_wallOne`, `theta_wallZero`), wall `2` from the real closing identity
-`ψ₁ z + ψ₁ z' - ψ₂ z - ψ₂ z' = ℓ e` taken as a hypothesis (`theta_wallTwo`); the vertex formulas
-`theta_vertexOne`, `theta_vertexTwo`, `theta_outer` carry the gauge of their vertex only.
-
-For a spherical shape the excess formula `1 + v₂ v₁ = (sin θ₃ / cos (S - θ₃)) e^{i(S - π/2)}`,
-`S = (θ₁ + θ₂ + θ₃)/2`, gives `2 arg (1 + v₂ v₁) = θ₁ + θ₂ + θ₃ - π`
-(`two_mul_arg_one_add_vertexTwo_mul_vertexOne`): the value of the closing identity.
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySphMoebius
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySphData
 
 set_option autoImplicit false
 
 noncomputable section
 open Set Complex
-open DifferentialGeometry GC.Geometry
+open DifferentialGeometry DifferentialGeometry.Geometry
 open scoped ContDiff ComplexConjugate
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace ClosedTriangle
 
@@ -70,7 +49,7 @@ theorem contDiffAt_psiS (v : ℂ) {z : ℂ} (hz : 1 + conj v * z ∈ slitPlane) 
     ContDiffAt ℝ ∞ (psiS v) z := by
   have h1 : ContDiff ℝ ∞ (fun z : ℂ => 1 + conj v * z) :=
     contDiff_const.add (contDiff_const.mul contDiff_id)
-  exact ((GC.Geometry.contDiffAt_arg hz).comp z h1.contDiffAt).neg
+  exact ((DifferentialGeometry.Geometry.contDiffAt_arg hz).comp z h1.contDiffAt).neg
 
 structure SphPhaseData where
   k₁ : ℝ
@@ -372,4 +351,4 @@ end Sph
 
 end ClosedTriangle
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

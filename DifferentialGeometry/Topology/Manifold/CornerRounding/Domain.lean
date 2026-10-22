@@ -6,15 +6,6 @@ Authors: Yuan Liao
 import DifferentialGeometry.Topology.Manifold.CornerRounding.Regular
 import DifferentialGeometry.Topology.Manifold.RegularSuperlevel
 
-/-!
-# Both rounded sides are smooth manifolds with boundary
-
-For globally defined `φ ψ` on a boundaryless manifold, the rounded piece `{F ≥ 0}` and the rounded
-complementary side `{F ≤ 0}`, `F = roundedMin ε (φ, ψ)`, carry half-space atlases for which the
-inclusion is smooth with bijective differential, and whose boundary points are exactly the common
-level `{F = 0}`.  Supplier: `exists_isManifold_superlevel` / `Morse.exists_isManifold_sublevel`.
--/
-
 set_option autoImplicit false
 
 open Set
@@ -26,8 +17,6 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensiona
   [Nontrivial E] {H : Type} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-/-- The rounded piece `{roundedMin ε (φ, ψ) ≥ 0}` is a smooth manifold with boundary
-`{roundedMin ε (φ, ψ) = 0}`. -/
 theorem exists_isManifold_roundedPiece
     {φ ψ : M → ℝ} (hφ : ContMDiff I 𝓘(ℝ, ℝ) ∞ φ) (hψ : ContMDiff I 𝓘(ℝ, ℝ) ∞ ψ) {δ : ℝ}
     (hφreg : ∀ x, φ x = 0 → 0 ≤ ψ x → mfderiv I 𝓘(ℝ, ℝ) φ x ≠ 0)
@@ -53,8 +42,6 @@ theorem exists_isManifold_roundedPiece
   exact exists_isManifold_superlevel (fun x => roundedMin ε (φ x) (ψ x)) 0 hF
     (fun x hx => hreg x hx)
 
-/-- The rounded complementary side `{roundedMin ε (φ, ψ) ≤ 0}` is a smooth manifold with the SAME
-boundary `{roundedMin ε (φ, ψ) = 0}`. -/
 theorem exists_isManifold_roundedComplement
     {φ ψ : M → ℝ} (hφ : ContMDiff I 𝓘(ℝ, ℝ) ∞ φ) (hψ : ContMDiff I 𝓘(ℝ, ℝ) ∞ ψ) {δ : ℝ}
     (hφreg : ∀ x, φ x = 0 → 0 ≤ ψ x → mfderiv I 𝓘(ℝ, ℝ) φ x ≠ 0)

@@ -19,10 +19,8 @@ section Metric
 
 variable {X : Type*} [MetricSpace X]
 
-
 def rayBusemannSublevel (p : X) (a : ℝ) : Set X :=
   {x | ∀ c : ℝ≥0 → X, Isometry c → c 0 = p → busemann c x ≤ a}
-
 
 theorem isClosed_rayBusemannSublevel (p : X) (a : ℝ) :
     IsClosed (rayBusemannSublevel p a) := by
@@ -30,18 +28,15 @@ theorem isClosed_rayBusemannSublevel (p : X) (a : ℝ) :
   exact isClosed_iInter fun c => isClosed_iInter fun hc =>
     isClosed_iInter fun _ => isClosed_le (lipschitzWith_busemann hc).continuous continuous_const
 
-
 theorem rayBusemannSublevel_mono (p : X) : Monotone (rayBusemannSublevel p) := by
   intro a b hab x hx c hc hc0
   exact (hx c hc hc0).trans hab
-
 
 theorem self_mem_rayBusemannSublevel (p : X) {a : ℝ} (ha : 0 ≤ a) :
     p ∈ rayBusemannSublevel p a := by
   intro c hc hc0
   have h := busemann_ray hc 0
   simpa only [hc0, NNReal.coe_zero] using h.le.trans ha
-
 
 theorem closedBall_subset_rayBusemannSublevel (p : X) (a : ℝ) :
     Metric.closedBall p a ⊆ rayBusemannSublevel p a := by
@@ -50,14 +45,12 @@ theorem closedBall_subset_rayBusemannSublevel (p : X) (a : ℝ) :
   rw [hc0] at h
   exact h.trans hx
 
-
 theorem iUnion_rayBusemannSublevel (p : X) :
     (⋃ n : ℕ, rayBusemannSublevel p (n : ℝ)) = univ := by
   apply eq_univ_of_forall
   intro x
   obtain ⟨n, hn⟩ := exists_nat_ge (dist x p)
   exact mem_iUnion.2 ⟨n, closedBall_subset_rayBusemannSublevel p n hn⟩
-
 
 theorem rayBusemannSublevel_subset_interior (p : X) {a b : ℝ} (hab : a < b) :
     rayBusemannSublevel p a ⊆ interior (rayBusemannSublevel p b) := by

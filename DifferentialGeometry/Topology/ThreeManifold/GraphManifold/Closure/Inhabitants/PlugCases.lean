@@ -1,20 +1,13 @@
-import
-DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySphereCutRelPlugFibre
-
-/-!
-The actual bounded fibre plug has two nonempty solid pieces, two retained torus ports and genuine
-cap-centres in the capped interior. The connected carrier and raw presentation come from the
-existing geometric construction, without assuming the desired plug or its port count.
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySphereCutRelPlugFibre
 
 set_option autoImplicit false
 
 noncomputable section
 
-open Set Metric Manifold DifferentialGeometry GC.Endpoint GC.GraphManifold
+open Set Metric Manifold DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 universe u
 
@@ -38,4 +31,4 @@ theorem exists_twoPiece_solidCapPlug :
     have ht := (Y.capChart t).map_source hz
     exact ⟨Y.capChart_piece t ht, Y.capChart_interior t ht⟩
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

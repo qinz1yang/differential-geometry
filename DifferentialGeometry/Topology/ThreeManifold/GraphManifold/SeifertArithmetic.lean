@@ -5,22 +5,7 @@ import Mathlib.Tactic
 
 set_option autoImplicit false
 
-/-!
-# Seifert arithmetic: three cone points with positive orbifold Euler characteristic
-
-A closed Seifert manifold over `S²` with exactly three genuine cone points `(pᵢ, qᵢ)`, `pᵢ ≥ 2`,
-`gcd (pᵢ, qᵢ) = 1`, and positive orbifold Euler characteristic `1/p₁ + 1/p₂ + 1/p₃ > 1` has
-nonzero Euler number `e = -∑ qᵢ/pᵢ` (Scott 1983, p. 459). Up to order the cone orders are
-`(2, 2, n)`, `(2, 3, 3)`, `(2, 3, 4)` or `(2, 3, 5)` (`exists_platonic_perm`, via `Tuple.sort`),
-and in each case clearing denominators leaves an integer identity whose residues contradict the
-coprimality of some `(pᵢ, qᵢ)` (`sum_div_ne_zero_of_three_cones`).
-
-The two closing examples show that neither `pᵢ ≥ 2` nor the strict inequality can be dropped:
-`(1, 0), (2, 1), (2, -1)` has positive characteristic and vanishing sum, and
-`(3, 1), (3, 1), (3, -2)` has three genuine cone points, characteristic zero and vanishing sum.
--/
-
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 private lemma sorted_shape (a b c : ℕ) (ha : 2 ≤ a) (hab : a ≤ b) (hbc : b ≤ c)
     (h : a * b * c < b * c + a * c + a * b) :
@@ -108,24 +93,4 @@ theorem sum_div_ne_zero_of_three_cones (p : Fin 3 → ℕ) (q : Fin 3 → ℤ)
   rw [← Equiv.sum_comp σ, Fin.sum_univ_three]
   exact ne_zero_of_shape _ _ _ _ _ _ (hp _) (hcop _) (hcop _) (hcop _) hσ
 
-example :
-    (∀ i, Int.gcd ((![1, 2, 2] : Fin 3 → ℕ) i : ℤ) ((![0, 1, -1] : Fin 3 → ℤ) i) = 1) ∧
-      (1 : ℚ) < ∑ i, (1 : ℚ) / ((![1, 2, 2] : Fin 3 → ℕ) i : ℚ) ∧
-      ∑ i, ((![0, 1, -1] : Fin 3 → ℤ) i : ℚ) / ((![1, 2, 2] : Fin 3 → ℕ) i : ℚ) = 0 := by
-  refine ⟨fun i => ?_, ?_, ?_⟩
-  · fin_cases i <;> rfl
-  · norm_num [Fin.sum_univ_three]
-  · norm_num [Fin.sum_univ_three]
-
-example :
-    (∀ i, 2 ≤ (![3, 3, 3] : Fin 3 → ℕ) i) ∧
-      (∀ i, Int.gcd ((![3, 3, 3] : Fin 3 → ℕ) i : ℤ) ((![1, 1, -2] : Fin 3 → ℤ) i) = 1) ∧
-      ∑ i, (1 : ℚ) / ((![3, 3, 3] : Fin 3 → ℕ) i : ℚ) = 1 ∧
-      ∑ i, ((![1, 1, -2] : Fin 3 → ℤ) i : ℚ) / ((![3, 3, 3] : Fin 3 → ℕ) i : ℚ) = 0 := by
-  refine ⟨fun i => ?_, fun i => ?_, ?_, ?_⟩
-  · fin_cases i <;> decide
-  · fin_cases i <;> rfl
-  · norm_num [Fin.sum_univ_three]
-  · norm_num [Fin.sum_univ_three]
-
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

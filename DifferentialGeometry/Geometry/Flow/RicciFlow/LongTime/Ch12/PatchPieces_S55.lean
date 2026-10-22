@@ -4,24 +4,17 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.TimeSmoothingP
 
 set_option autoImplicit false
 
-/-! # CH12-S55 G3a: the `hmetric` binder of `persistentModelPatch_of_dyadic_lifts_CX5` from the
-order-0 `ckErr` accuracy of the discrete maps (S8: `ckErr < η_j ≤ 1`).  Window-level statement in
-exactly the shape of the CX5 binder (history `n`, stage range `[first, last]`, lift `φ`). -/
-
 noncomputable section
 open Set DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open Manifold GC.LongTime
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open Manifold DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-/-- `hmetric` (CX5) for one window: if the lift `φ` of the window is `HEq` to the actual-flow map
-`w t` on the open set `A`, and `ckErr_S45 … (w t) 0 < 1` there, then the physical map
-`bsm ∘ φ` has `ψ^* g_t ≤ 4 t · h`. -/
 theorem hmetric_window_S55 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) (n : ℕ)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) (n : ℕ)
     (first last : Fin ((F.tower.history n).eventCount + 1)) (ordered : first ≤ last) (a b : ℝ)
     (ha0 : 0 ≤ a)
     (hb : b ≤ (F.tower.history n).horizon)
@@ -53,7 +46,6 @@ theorem hmetric_window_S55 {P : OrientedThreeStage.{u}} {g : P.Metric}
     exact ht.2.le.trans (this ▸ hb)
   have hpd := postData_eq_history_O3 F.observation n t t.2.1 hτn
     ((F.tower.history n).toHistory.activeStage t) rfl
-  -- the physical bound on the sheet `A`, for the family `w t`
   have hf : ∀ q ∈ A, ∀ u : TangentSpace (𝓡 3) q,
       (t : ℝ)⁻¹ * (postMetric F.observation t).inner (w t ht q) (mfderiv (𝓡 3) (𝓡 3) (w t ht) q u)
         (mfderiv (𝓡 3) (𝓡 3) (w t ht) q u) ≤ 2 * H.metric.inner q u u := by
@@ -64,4 +56,4 @@ theorem hmetric_window_S55 {P : OrientedThreeStage.{u}} {g : P.Metric}
   exact physical_metric_of_heq_S49 H hpd.1.symm _ _ hpd.2.symm _ (w t ht) A hA
     (fun q hq => hraw t ht q hq) htpos hf p hp v
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

@@ -1,11 +1,6 @@
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInwardSmooth
 import DifferentialGeometry.Geometry.Geodesic.Flow.CrossVectorFieldReduction
 
-/-!
-An actual positive-time original interior launch seeds the native incomplete maximal flow.
-The seed, positive overlap and original equations at all existing flow times are constructed.
--/
-
 set_option autoImplicit false
 
 noncomputable section

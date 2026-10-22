@@ -2,8 +2,6 @@ import Mathlib.Topology.MetricSpace.Thickening
 import Mathlib.Topology.UniformSpace.HeineCantor
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 
-
-
 noncomputable section
 
 open Set Metric
@@ -13,8 +11,6 @@ namespace DifferentialGeometry.Analysis
 
 variable {F Q : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
   [PseudoEMetricSpace Q] [CompactSpace Q]
-
-
 
 theorem exists_uniform_retraction_radius {e : Q → F} {r : F → Q} {U : Set F}
     (he : Continuous e) (hU : IsOpen U) (heU : range e ⊆ U)

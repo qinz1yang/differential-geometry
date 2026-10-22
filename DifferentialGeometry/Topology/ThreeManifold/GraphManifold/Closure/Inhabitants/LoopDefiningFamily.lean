@@ -1,21 +1,13 @@
-import
-DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopCornerIndependent
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopCorePairs
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopBallRegular
-
-/-!
-The actual handle, ball, and deep core form the genuine global defining family on the whole base.
-Their active depth, native pair independence, and true corner centers satisfy the original contract.
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopCornerIndependent
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopCorePairs
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopBallRegular
 
 set_option autoImplicit false
 noncomputable section
 open Set Function Metric Manifold DifferentialGeometry DifferentialGeometry.Topology
-open GC.GraphManifold
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 def loopDefining (l : Fin 3) : loopCircleBase → ℝ :=
   ![loopHandleDefining, loopBallDefining, loopCoreDefining] l
@@ -97,4 +89,4 @@ theorem loopDefining_chart_other (b : Bool) (l : Fin 3) (hl0 : l ≠ 0) (hl1 : l
   · exact False.elim (hl1 rfl)
   · exact loopCoreDefining_corner b hv
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

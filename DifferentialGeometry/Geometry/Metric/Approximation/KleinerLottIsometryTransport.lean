@@ -2,7 +2,7 @@ import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximati
 
 set_option autoImplicit false
 
-namespace GC.MetricGeometry.KleinerLottApprox
+namespace DifferentialGeometry.MetricGeometry.KleinerLottApprox
 
 variable {X Y Z : Type*} [MetricSpace X] [MetricSpace Y] [MetricSpace Z]
 variable {p : X} {q : Y} {δ : ℝ}
@@ -68,4 +68,4 @@ def comapSourceIsometry (f : KleinerLottApprox p q δ) (e : Z ≃ᵢ X) :
 theorem comapSourceIsometry_apply (f : KleinerLottApprox p q δ) (e : Z ≃ᵢ X) (x : Z) :
     (f.comapSourceIsometry e).toFun x = f.toFun (e x) := rfl
 
-end GC.MetricGeometry.KleinerLottApprox
+end DifferentialGeometry.MetricGeometry.KleinerLottApprox

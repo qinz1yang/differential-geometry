@@ -201,7 +201,6 @@ theorem sphereMappingTorusHomeomorphSphereTwoTimesCircle_circleExp
   congr 1
   ring_nf
 
-
 def sphereMappingTorusIsotopyRefl : SphereMappingTorusIsotopy where
   target := Diffeomorph.refl (𝓡 2) SphereTwo ∞
   isotopy := fun _ => Diffeomorph.refl (𝓡 2) SphereTwo ∞

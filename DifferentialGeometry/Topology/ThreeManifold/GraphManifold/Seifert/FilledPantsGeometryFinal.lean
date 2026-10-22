@@ -3,31 +3,16 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledP
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPantsGeometryRouteR
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldTwoConeFoldData
 
-/-!
-# The geometry of every filled pants block
-
-Lane A5 (design `docs/geometrization/handoffs/20261004-design-a5-filled-pants-assembly.md`, §0 and
-§6 tier T4, with review 21). For the two-cone data `twoConeData p₁ q₁ p₂ q₂` the charts are
-relabelled so that the port is the outer circle and the cones sit at `3/2` and `-3/2`
-(`exists_twoConePortCharts`); with the shape `θᵢ = π/pᵢ` and lane A4b3's fold
-`twoConeFoldData`, route D (`twoConeGeometryOfFold`) gives an `H² × ℝ` interior geometry
-(`standardTwoConeGeometry`). Transporting the charts along `d = twoConeData …` gives the two-cone
-family for every block (`twoConeBlock_interiorGeometry`), which is the remaining input of
-`filledPantsBlockGeometry_of_twoCone`; hence `filledPantsBlockGeometry` holds unconditionally.
-`filledInteriorGeometryOfCharts` is the chart-level geometry of DA5 §0, by route R for one cone
-and route D for two cones.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 open Set Complex Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold GC.Geometry
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Geometry
 open scoped Topology ComplexConjugate ContDiff Manifold
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 section Standard
 
@@ -247,4 +232,4 @@ theorem filledInteriorGeometryOfCharts_model (C : SeifertBlockCharts W d) (hk : 
 
 end Charts
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

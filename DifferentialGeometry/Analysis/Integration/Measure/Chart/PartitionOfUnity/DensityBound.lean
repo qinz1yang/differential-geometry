@@ -2,7 +2,6 @@ import DifferentialGeometry.Analysis.Integration.Measure.Chart.Density
 import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Basic
 import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Invariance
 
-
 noncomputable section
 
 open Bundle Manifold Set MeasureTheory Filter Topology
@@ -21,7 +20,6 @@ private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
-
 
 theorem exists_pou_chartDensity_bound_on_chartTarget
     [T2Space M] [CompactSpace M]

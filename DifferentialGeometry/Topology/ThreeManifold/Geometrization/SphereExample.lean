@@ -7,7 +7,7 @@ set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology
 open scoped Manifold ContDiff Topology
-namespace GC.Endpoint
+namespace DifferentialGeometry.Topology.ThreeManifold
 universe u
 
 theorem isPrime_of_simplyConnected (P : ConnectedClosedOrientedManifold.{u} 3)
@@ -21,17 +21,17 @@ theorem isPrime_of_simplyConnected (P : ConnectedClosedOrientedManifold.{u} 3)
   obtain ⟨f⟩ := DifferentialGeometry.Topology.smooth_poincare_conjecture A.Carrier
   exact Or.inl ⟨f.trans standardThreeSphereLiftDiffeomorph⟩
 
-def sphericalStructure : GC.Geometry.GeometricStructure (𝓡 3)
+def sphericalStructure : DifferentialGeometry.Geometry.GeometricStructure (𝓡 3)
     standardThreeSphere.Carrier where
   model := .spherical
-  metric := GC.Geometry.sphericalModelMetric
-  complete := GC.Geometry.sphericalModel_complete
+  metric := DifferentialGeometry.Geometry.sphericalModelMetric
+  complete := DifferentialGeometry.Geometry.sphericalModel_complete
   atlas := by
-    change GC.Geometry.ModelAtlas GC.Geometry.sphericalModelMetric GC.Geometry.sphericalModelMetric
-    exact GC.Geometry.ModelAtlas.refl _
+    change DifferentialGeometry.Geometry.ModelAtlas DifferentialGeometry.Geometry.sphericalModelMetric DifferentialGeometry.Geometry.sphericalModelMetric
+    exact DifferentialGeometry.Geometry.ModelAtlas.refl _
   hyperbolic_finite_volume := by intro h; cases h
 
-def sphereLiftStructure : GC.Geometry.GeometricStructure (𝓡 3)
+def sphereLiftStructure : DifferentialGeometry.Geometry.GeometricStructure (𝓡 3)
     standardThreeSphereLift.{u}.Carrier :=
   sphericalStructure.pullback standardThreeSphereLiftDiffeomorph.symm
 
@@ -57,4 +57,4 @@ def sphereCertificate : GeometrizationCertificate standardThreeSphereLift.{u} :=
 theorem standardThreeSphereLift_geometrizes : Geometrizes standardThreeSphereLift.{u} :=
   ⟨sphereCertificate⟩
 
-end GC.Endpoint
+end DifferentialGeometry.Topology.ThreeManifold

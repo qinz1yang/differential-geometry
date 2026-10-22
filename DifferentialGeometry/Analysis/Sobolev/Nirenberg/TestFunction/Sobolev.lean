@@ -178,5 +178,4 @@ theorem memLp_cutoff_mul_diffQuot_local
   · simp [hx]
   · rw [diffQuot_indicator_eq_on_support k _ hηs hx]
 
-
 end DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction

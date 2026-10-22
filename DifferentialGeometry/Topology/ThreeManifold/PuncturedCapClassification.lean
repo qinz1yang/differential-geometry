@@ -11,8 +11,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapCoreCapp
 noncomputable section
 
 open Set Metric Manifold
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Topology.SphericalCapping
@@ -393,7 +393,7 @@ end
 
 section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 universe u
 variable {Z M N : Type u} {ι : Type*} [Finite ι]
@@ -528,7 +528,7 @@ private theorem nonempty_capCore_of_recapped_projective_holes
       simp only [Finset.mem_univ,iUnion_true]
     exact hi ▸ hc.1
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 end
 
@@ -692,7 +692,6 @@ theorem isPoincareStandard_component_of_projective_containing_coreComponent
         exact mem_iUnion.mpr ⟨⟨b,(Finset.mem_filter.mp hb).2.2⟩,hy⟩
   exact C.isPoincareStandard_component_of_projective_spherical_frontier pr A F hA hF x outer houter s
     hregular hconnected hcontained hinside' hfront'
-
 
 end DifferentialGeometry.Topology.SphericalCapping
 

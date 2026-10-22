@@ -1,29 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphGood
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphCore
 
-/-!
-# The pieces of the spherical fold cover the triangle outside the core
-
-Lane CF-S3, tier 3, curvature `+4` (design `docs/geometrization/handoffs/
-20261004-design-cf-compact-triangle-fold.md`, §5, review 23 §6.1). Every point of the triangle
-other than `v₃ = 0` and outside the inner core disc `‖rotTwo z - c‖ < r - m` lies in one of the
-nine pieces of `CompactFoldSphGood` (`mem_sphGoodSet`); this is the hypothesis `hcover` of the
-core replacement `exists_sphFoldCore`. The validity conditions hold pointwise on `T`:
-* the lens switch of the corner at `v₁`: with `ζ = rotTwo z`, `t = t₁₂` and `q = sphMoeb t ζ`,
-  `Re((ζ - t)(1 + tζ)) = Re q · |1 + tζ|² - 2t (Im ζ)²`, and `Re q ≤ 0` on `T`, so this is
-  negative on `T` minus `v₁` (`sph_hlam_one`); at `v₂`, `Re ζ ≥ 0` on `T` and `Re ζ = 0` forces
-  `Im ζ = ‖ζ‖` (`sph_hlam_two`);
-* the outer blend saturates on the boundary circles of the corner discs because the canonical
-  sums `Tᵢ + Tⱼ` are nonnegative on `T` (`sphFoldBlend_gt_of_cornerOne`,
-  `sphFoldBlend_lt_of_cornerTwo`), and on the walls `0`, `1` by the helper lemmas of
-  `CompactFoldSphWalls`;
-* the lens arc and the switch windows lie in the inner core (`sphInCore_of_band`), so outside
-  the core the side coordinate is below `sphLensWidth` or above `sphSwitchTop`.
-The core disc together with its margin lies in the open triangle (`sphCore_hin`, the hypothesis
-`hin` of `exists_sphFoldCore`), so the walls lie outside it (`sphCore_add_le_of_wall`) and
-`wall i ∩ T \ {0}` lies in the good set (`wall_mem_sphGoodSet`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -31,7 +8,7 @@ noncomputable section
 open Complex Set Filter
 open scoped ComplexConjugate ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace CompactShape
 
@@ -288,4 +265,4 @@ end Spherical
 
 end CompactShape
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

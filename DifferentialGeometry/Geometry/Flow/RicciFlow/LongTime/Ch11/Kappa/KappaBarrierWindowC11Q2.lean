@@ -3,55 +3,19 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Kappa.KappaClo
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Kappa.KappaReducedLengthC11Q
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ReducedVolumeTruncation
 
-/-!
-# K3 窗口版 producer + δ₀ 尺度处理 + K4 常数链闭合（O-CH11-KAPPA2 G1，后缀 `_C11Q2`）
-
-喂 `localKappa_of_K1_K2_K3_K5a_C11Q` 的 K3 槽：`SurgeryActionBarrier_C11Q F δ α nr Λ` 的两个子句
-都由树内对象证出，只剩**一条显式尺度前提**（简报 G1 选项二："把 `δ₀(r₀)` 作显式参数"）。
-
-## 子句 1（barely admissible 排除）
-`windowBarrier_slice_C11Q2`：`KappaBarrierWindowCoreC11Q2` 的窗口屏障（常数 `(δ₀, ε₀, R₀, m₀)`
-= 树内同一组，依赖绝对输入 `(E, A, r₀, qcan, Λ_rec, ρ, Ctime)`）+ 地板换算（合同的任意真实地板 `Bf`
-↔ 树内 `3/a₀`：取 `b = min Bf (3/a₀)`，`regularizedCost / regularMinimizerEndpoints_eq_of_scalar_lower_
-bound_le`）+ 切片换元（`√(t − s)`）。
-
-## 子句 2（空间边界逃逸 / cutoff 最小值可达）
-`cutoffValue_attained_C11Q2`：**无条件**可达（任何 `v ∈ (0, r/√2]`，含 event 时刻切片），由单时钟
-可达性 `physicalWeightedCost_exists_min_at_clock_C11Q2`（`KappaClockAttainC11Q2`）+ 近期地板
-`3/(a₀ + t/2)`（Hamilton–Ivey 沿 records 传播）。合同里的前提 `M(v) < Λ·2rv` 没有用到。
-
-## 尺度一致性（`δ₀` 依赖绝对半径 `r₀`）
-树内常数是**绝对尺度**的；对种子 `(t, r)` 与基点受控球 `ϱ₀ ≥ nr(t)/100`，取最坏情形输入
-`E = √(t/2)`（窗口 `[t/2, t]`，正是 S7 accuracy 的窗口；`v ≤ r/√2 < √(t/2)`）、
-`A = Λ_A·√(t/2)`（`𝓛 ≤ (Λ_A − 1)r < Λ_A r < Λ_A√(t/2)`）、`r₀ = nr(t)/100`（`mono_radius`）、
-`qcan(t)`、`ρ̄(t)`——单调性把每个种子的要求归到**每个时刻 `t` 一组常数**
-`kappaWindowConsts_C11Q2 … t`。显式前提 `KappaWindowScale_C11Q2`：F 的 cutoff 参数满足这组常数，且
-`α A ≤ δ₀(A, t)` 于 `[t/2, t]`。**注意**：`ε₀, R₀, m₀`（model accuracy / radius / order，F 的固定常数）
-随 `t` 的一致性正是"δ₀ 尺度引理"的内容（需 parabolic rescaling 或 seed 归一化重证屏障，本组未做）；
-在有界时间段上它由常数单调性满足。
-
-## K4 常数链闭合
-`Λ := kappaBarrierLevel_C11Q2 C₂ = 4 e^{C₂/2 + 32/√2}`（K4 的要求，只依赖 `C₂`）；`δ₀` 由该 `Λ` 经
-尺度前提给出——**无循环**（`boundedReducedLength_of_window_C11Q2`）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter DifferentialGeometry MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal NNReal Topology
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-! ## 1. 窗口屏障的常数（树内常数的显式化） -/
-
-/-- 窗口屏障在常数 `c = (δ₀, ε₀, R₀, m₀)` 下成立（`exists_window_regularMinimizerEndpoint_C11Q2`
-的结论体；作用量地板 `3/a₀`）。 -/
 def WindowBarrierSpec_C11Q2 (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric)
     (a₀ E A r₀ qcan Λ ρ : ℝ) (Ctime : ℝ≥0) (c : ℝ × ℝ × ℝ × ℕ) : Prop :=
   0 < c.1 ∧ 0 < c.2.1 ∧ 0 < c.2.2.1 ∧
@@ -77,8 +41,6 @@ def WindowBarrierSpec_C11Q2 (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric)
     H.regularizedCost first (H.activeStage t) hle t (3 / a₀) 0 v p q < (A : WithTop ℝ) →
     q ∈ H.regularMinimizerEndpoints first (H.activeStage t) hle t (3 / a₀) v p
 
-/-- 初始数据 `(P₀, g₀)` 给 `a₀`（Hamilton–Ivey 区域 + 初始标量地板 `−3/a₀`），并对每组正输入给出窗口屏障
-常数。 -/
 theorem exists_windowBarrierSpec_C11Q2 (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) :
     ∃ a₀ : ℝ, 0 < a₀ ∧
     (∀ (H : ObservedHistory.{u}), InitialIdentification P₀ g₀ H →
@@ -100,7 +62,6 @@ theorem exists_windowBarrierSpec_C11Q2 (P₀ : OrientedThreeStage.{u}) (g₀ : P
   exact hbarrier H parameters hm hradius haccuracy hrecenter records hstart.1 hstart.2 t hδ hρp
     hderiv p hball first hle v hvE (fun i _ _ b => hcanonical i b) q hcost
 
-/-- 树内 `a₀`（只依赖初始数据）。 -/
 def windowBarrierA₀_C11Q2 (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) : ℝ :=
   Classical.choose (exists_windowBarrierSpec_C11Q2 P₀ g₀)
 
@@ -114,7 +75,6 @@ theorem windowBarrierA₀_spec_C11Q2 (P₀ : OrientedThreeStage.{u}) (g₀ : P�
       WindowBarrierSpec_C11Q2 P₀ g₀ (windowBarrierA₀_C11Q2 P₀ g₀) E A r₀ qcan Λ ρ Ctime c :=
   Classical.choose_spec (exists_windowBarrierSpec_C11Q2 P₀ g₀)
 
-/-- **树内窗口屏障常数** `(δ₀, ε₀, R₀, m₀)`（绝对尺度输入；非正输入时取占位值，不被使用）。 -/
 def windowBarrierConsts_C11Q2 (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric)
     (E A r₀ qcan Λ ρ : ℝ) (Ctime : ℝ≥0) : ℝ × ℝ × ℝ × ℕ :=
   if h : 0 ≤ E ∧ 0 < r₀ ∧ 0 < qcan ∧ 0 < Λ ∧ 0 < ρ then
@@ -133,9 +93,6 @@ theorem windowBarrierConsts_spec_C11Q2 (P₀ : OrientedThreeStage.{u}) (g₀ : P
   exact Classical.choose_spec ((windowBarrierA₀_spec_C11Q2 P₀ g₀).2.2 E A r₀ qcan Λ ρ Ctime
     h.1 h.2.1 h.2.2.1 h.2.2.2.1 h.2.2.2.2)
 
-/-! ## 2. 子句 1：切片形屏障（地板换算 + 窗口屏障） -/
-
-/-- 真实地板 `Bf` 与树内 `3/a₀` 的公共下界 `min Bf (3/a₀)`（records + 初始 Hamilton–Ivey）。 -/
 theorem scalarFloor_min_C11Q2 (R : RetainedCoreHistory.{u}) {Bf a₀ : ℝ} (ha₀ : 0 < a₀)
     (hBf : ScalarFloor_C11Q R Bf) {params : CutoffParameters}
     (records : ∀ i, GeometricCutoffRecord R.toHistory i params)
@@ -158,9 +115,6 @@ theorem scalarFloor_min_C11Q2 (R : RetainedCoreHistory.{u}) {Bf a₀ : ℝ} (ha�
   rw [neg_le] at h1 h2
   exact le_min h2 h1
 
-/-- **子句 1 的切片形**：窗口屏障常数 `c = windowBarrierConsts …` 满足（model 参数、窗口 δ / neck /
-导数控制、基点受控球 `r₀`）时，`𝓛_{Bf}(x → q@s) < A` 且 `√(t − s) ≤ E` ⇒ `q` 是非 barely admissible
-极小端点（合同地板 `Bf`）。 -/
 theorem windowBarrier_slice_C11Q2 {P : OrientedThreeStage.{u}} {g : P.Metric}
     (R : RetainedCoreHistory.{u}) (hid : Nonempty (InitialIdentification P g R.toHistory))
     (params : CutoffParameters) (records : ∀ i, GeometricCutoffRecord R.toHistory i params)
@@ -213,10 +167,6 @@ theorem windowBarrier_slice_C11Q2 {P : OrientedThreeStage.{u}} {g : P.Metric}
     exact hmem
   · exact absurd hcost (not_lt.mpr le_top)
 
-/-! ## 3. 子句 2：cutoff 最小值无条件可达 -/
-
-/-- **子句 2**：`0 < v`、`v² ≤ r²/2`、`2r² < t`，切片在 `[b, t]` 内 ⇒ cutoff 最小值 `M(v)` 被某点达到
-（含 event 时刻切片；地板 `Bf` 为任一真实地板）。 -/
 theorem cutoffValue_attained_C11Q2 {P : OrientedThreeStage.{u}} {g : P.Metric}
     (R : RetainedCoreHistory.{u}) (hid : Nonempty (InitialIdentification P g R.toHistory))
     {params : CutoffParameters} (records : ∀ i, GeometricCutoffRecord R.toHistory i params)
@@ -294,20 +244,11 @@ theorem cutoffValue_attained_C11Q2 {P : OrientedThreeStage.{u}} {g : P.Metric}
   rw [hfun]
   exact hq.symm
 
-/-! ## 4. 尺度：每个种子时刻一组常数 + 显式尺度前提 -/
-
-/-- **种子时刻 `t` 的最坏情形常数**：`E = √(t/2)`（窗口 `[t/2, t]`）、`A = Λ_A·√(t/2)`、
-`r₀ = nr(t)/100`、`qcan(t)`、recenter 常数 `Λrec`、`ρ̄(t)`。 -/
 def kappaWindowConsts_C11Q2 (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) (ΛA : ℝ)
     (nr qcan ρbar : ℝ → ℝ) (Λrec : ℝ) (Ctime : ℝ≥0) (t : ℝ) : ℝ × ℝ × ℝ × ℕ :=
   windowBarrierConsts_C11Q2 P₀ g₀ (Real.sqrt (t / 2)) (ΛA * Real.sqrt (t / 2)) (nr t / 100)
     (qcan t) Λrec (ρbar t) Ctime
 
-/-- **K3 窗口版的 δ₀ 尺度前提**（简报 G1 选项二：`δ₀(r₀)` 作显式参数）：对每个 `A > 0`、每个种子时刻
-`t > 0`，F 的 cutoff 参数满足最坏情形树内常数 `kappaWindowConsts_C11Q2 … t = (δ₀, ε₀, R₀, m₀)`
-（`modelAccuracy ≤ ε₀`、`R₀ ≤ modelRadius`、`m₀ ≤ modelOrder`），且 S7 accuracy `α A ≤ δ₀` 于窗口
-`[t/2, t]`。`δ₀` 的 `t` 依赖由 `α A s` 吸收（KL 的 `δ̄_A(t)`）；`ε₀, R₀, m₀` 对 `t` 的一致性 = 尚缺的
-"δ₀ 尺度引理"（parabolic rescaling / seed 归一化屏障）。 -/
 def KappaWindowScale_C11Q2 (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric)
     (params : CutoffParameters) (α : ℝ → ℝ → ℝ) (nr Λ qcan ρbar : ℝ → ℝ) (Ctime : ℝ≥0) : Prop :=
   ∀ A, 0 < A → ∀ t : ℝ, 0 < t →
@@ -321,8 +262,6 @@ def KappaWindowScale_C11Q2 (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric)
         α A s ≤ (kappaWindowConsts_C11Q2 P₀ g₀ (Λ A) nr qcan ρbar params.recenterConstant Ctime
           t).1
 
-/-- 半时钟 `0 < v ≤ r/√2`、`2r² < t` 的切片事实：`clockSlice = t − v²`、`√(t − s) = v ≤ √(t/2)`、
-`b ≤ s ≤ t`（`b = t − r²`）、`v² ≤ r²/2`。 -/
 theorem halfClock_slice_facts_C11Q2 (R : RetainedCoreHistory.{u})
     {t b : Icc (0 : ℝ) R.toHistory.horizon} {r v : ℝ} (hT : 2 * r ^ 2 < (t : ℝ))
     (hb : (b : ℝ) = (t : ℝ) - r ^ 2) (hv : v ∈ Ioc 0 (r / Real.sqrt 2)) :
@@ -346,11 +285,8 @@ theorem halfClock_slice_facts_C11Q2 (R : RetainedCoreHistory.{u})
     rw [hval]
     nlinarith [sq_nonneg v]
 
-/-- **K3 producer（窗口版）**：显式数据（cutoff 参数 / records / canonical windows、`params.delta ≤ δ`、
-窗口 neck 界 `ρ̄`、窗口导数控制 `(qcan, Ctime)`、`nr > 0`、`Λ > 0`）+ **尺度前提**
-`KappaWindowScale_C11Q2` ⇒ 合同 `SurgeryActionBarrier_C11Q F δ α nr Λ`（两个子句）。 -/
 theorem surgeryActionBarrier_of_window_C11Q2 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {nr Λ : ℝ → ℝ}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {nr Λ : ℝ → ℝ}
     (params : CutoffParameters)
     (records : ∀ n i, GeometricCutoffRecord (F.tower.history n).toHistory i params)
     (hcanon : ∀ n i b, ((records n i).static b).hasCanonicalWindow)
@@ -405,9 +341,6 @@ theorem surgeryActionBarrier_of_window_C11Q2 {P : OrientedThreeStage.{u}} {g : P
     have hΛA := hΛ A hA
     nlinarith
 
-/-! ## 5. K4 常数链闭合与 consumer -/
-
-/-- K4 要求的屏障高度 `Λ_A = 4 e^{C₂(A)/2 + 32/√2}`（只依赖 K2 的 `C₂`）。 -/
 def kappaBarrierLevel_C11Q2 (C₂ : ℝ → ℝ) (A : ℝ) : ℝ :=
   4 * Real.exp (C₂ A / 2 + 32 / Real.sqrt 2)
 
@@ -415,11 +348,8 @@ theorem kappaBarrierLevel_pos_C11Q2 (C₂ : ℝ → ℝ) (A : ℝ) : 0 < kappaBa
   unfold kappaBarrierLevel_C11Q2
   positivity
 
-/-- **K4 常数链在显式 `δ₀` 参数下闭合**：`Λ := kappaBarrierLevel_C11Q2 C₂` 使 K4 的相容条件
-`4e^{C₂/2+32/√2} ≤ Λ` 取等号；窗口 K3 producer 在该 `Λ` 处给 K3（`δ₀` 由 `Λ` 经尺度前提定出，无循环）；
-`boundedReducedLength_of_maxPrinciple_C11Q` ⇒ K4。 -/
 theorem boundedReducedLength_of_window_C11Q2 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {nr C₂ : ℝ → ℝ}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {nr C₂ : ℝ → ℝ}
     (hC₂ : ∀ A, 0 < A → 0 ≤ C₂ A) (hK2 : LocalizedLCutoffInequality_C11Q F nr C₂)
     (params : CutoffParameters)
     (records : ∀ n i, GeometricCutoffRecord (F.tower.history n).toHistory i params)
@@ -446,41 +376,4 @@ theorem boundedReducedLength_of_window_C11Q2 {P : OrientedThreeStage.{u}} {g : P
       (fun A _ => kappaBarrierLevel_pos_C11Q2 C₂ A) hnr qcan ρbar hqcan hρbar hneck Ctime hderiv
       hscale)
 
-/-- **consumer（G1）**：窗口 K3 producer 喂强链 `localKappa_of_K1_K2_K3_K5a_C11Q` 的 K3 槽
-（`Λ = kappaBarrierLevel_C11Q2 C₂`，`hΛ` 取等号）⇒ `LocalKappaWideSupply_C11Q`；剩余前提 = K1、
-K1 → K2、K1 → K5a、`C₂ ≥ 0`、K3 的显式数据与尺度前提。 -/
-example {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {nr C₂ C₅ : ℝ → ℝ}
-    (hK1 : ∀ n, AdmissibleLCalculus_C11Q (F.tower.history n))
-    (hK2 : (∀ n, AdmissibleLCalculus_C11Q (F.tower.history n)) →
-      LocalizedLCutoffInequality_C11Q F nr C₂)
-    (hC₂ : ∀ A, 0 < A → 0 ≤ C₂ A)
-    (hK5a : (∀ n, AdmissibleLCalculus_C11Q (F.tower.history n)) →
-      SeedPatchLowAction_C11Q F δ α nr (boundedLengthConst_C11Q C₂) C₅)
-    (params : CutoffParameters)
-    (records : ∀ n i, GeometricCutoffRecord (F.tower.history n).toHistory i params)
-    (hcanon : ∀ n i b, ((records n i).static b).hasCanonicalWindow)
-    (hδ : ∀ s, 0 ≤ s → params.delta s ≤ δ s) (hnr : ∀ t, 0 < t → 0 < nr t)
-    (qcan ρbar : ℝ → ℝ) (hqcan : ∀ t, 0 < t → 0 < qcan t) (hρbar : ∀ t, 0 < t → 0 < ρbar t)
-    (hneck : ∀ t s, 0 < t → t / 2 ≤ s → s ≤ t → params.neckRadius s ≤ ρbar t)
-    (Ctime : ℝ≥0)
-    (hderiv : ∀ n, ∀ (t : Icc (0 : ℝ) (F.tower.history n).toHistory.horizon)
-      (j : Fin ((F.tower.history n).toHistory.eventCount + 1))
-      (y : ((F.tower.history n).toHistory.stage j).Carrier),
-      (t : ℝ) / 2 ≤ (F.tower.history n).toHistory.time j →
-      ∀ s ∈ Ioo ((F.tower.history n).toHistory.time j)
-        ((F.tower.history n).toHistory.stageEndTime j), s < t.val →
-        qcan t < metricScalarAt ((F.tower.history n).toHistory.stageMetric j s) y →
-          |derivWithin (fun z => metricScalarAt ((F.tower.history n).toHistory.stageMetric j z) y)
-              (Iic s) s| ≤
-            Ctime * metricScalarAt ((F.tower.history n).toHistory.stageMetric j s) y ^ 2)
-    (hscale : KappaWindowScale_C11Q2 P g params α nr (kappaBarrierLevel_C11Q2 C₂) qcan ρbar
-      Ctime) :
-    LocalKappaWideSupply_C11Q F δ α nr :=
-  localKappa_of_K1_K2_K3_K5a_C11Q hK1 hK2
-    (surgeryActionBarrier_of_window_C11Q2 params records hcanon hδ
-      (fun A _ => kappaBarrierLevel_pos_C11Q2 C₂ A) hnr qcan ρbar hqcan hρbar hneck Ctime hderiv
-      hscale)
-    hC₂ (fun _ _ => le_rfl) hK5a
-
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

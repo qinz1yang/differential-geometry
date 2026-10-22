@@ -3,19 +3,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeRestrictio
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBCF01WholeV2bBCFApplications
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleCornersProducerG6C
 
-/-!
-# The V32 exports producer with the edge parent in the interior (obstruction O1)
-
-Lane O-BD1 (by S-BD2f, suffix `_OBDg`), group G12b.
-`exists_boundaryGeometricExports74V32_A4_rim3_BG4` (HEADPLUG) produces `dec` with its V32 exports
-from the register numerics and `hrim`, but forgets the bases it chose. This is the same
-construction with the A4 bases of `exists_boundaryGaf02BasesV2b_edgeParent_OBDg` (edge parent
-`C.edgeParentSet_OWF`, which lies in `W°`): the conclusion carries `dec.bases.edgeParent ⊆ W°`.
-The three supplies are the ones of the layers G6C / BC3d / BC3e / BG4 (`hG4` =
-`exists_boundaryRelativeEdgeRestrictionV2_BG4`, `hG6 = bcf02_pieces_of_rest_BC2`,
-`hG6c = circleBaseCornersV32_G6C`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -23,10 +10,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Analysis DifferentialGeometry.Topology GC.GraphManifold
-  GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -61,8 +48,6 @@ namespace BoundaryGaf02ChainE
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
 include C in
-/-- **The V32 exports with A4 produced and the edge parent in the interior**: inputs as in
-`exists_boundaryGeometricExports74V32_A4_rim3_BG4` (the register numerics and `hrim`). -/
 theorem exists_boundaryGeometricExports74V32_A4_rim3_interior_OBDg
     (hβ2 : β 2 ≤ 1 / 10000000) (hγ : γ ≤ 1 / 2) (hd : γ + β 2 < 1 / 10) (hK : 5 ≤ K)
     (hn : 32 * (1000000 * Δ) ≤ (n : ℝ)) (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8)

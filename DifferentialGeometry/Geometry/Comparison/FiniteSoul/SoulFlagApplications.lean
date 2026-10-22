@@ -1,16 +1,5 @@
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulFlag
 
-/-!
-# Consumers of SOUL3 (CMS3-REL, G4)
-
-* `exists_finite_soul_strict_outward_dim_three`: the three-dimensional instance (LFR45's "dimension at
-  most two"): the soul of a complete noncompact connected `3`-manifold with `sec ≥ 0` is a compact
-  connected totally convex totally geodesic `C^r` slice without relative boundary of relative dimension
-  `≤ 2`, with strict outward directions off it.
-* `exists_finite_soul_strict_outward_dim_two`-shaped consequence (`finrank = 2`): relative dimension
-  `≤ 1` (a point or a closed geodesic, as in CMS-C's S-SOUL2).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -31,7 +20,6 @@ attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddC
 
 variable {r : ℕ∞}
 
-/-- **SOUL3 in dimension three**: the soul has relative dimension at most two. -/
 theorem exists_finite_soul_strict_outward_dim_three [NoncompactSpace M] [ConnectedSpace M]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 3 ≤ r)
@@ -48,7 +36,6 @@ theorem exists_finite_soul_strict_outward_dim_three [NoncompactSpace M] [Connect
   obtain ⟨S, h1, h2, h3, h4, h5, h6, h7, h8, h9⟩ := exists_finite_soul_strict_outward g hr hnorm hsec
   exact ⟨S, h1, h2, h3, h4, h5, h6, by omega, h8, h9⟩
 
-/-- **SOUL3 in dimension two**: the soul has relative dimension at most one. -/
 theorem exists_finite_soul_strict_outward_dim_le_one [NoncompactSpace M] [ConnectedSpace M]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 3 ≤ r)

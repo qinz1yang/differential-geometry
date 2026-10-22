@@ -11,8 +11,6 @@ open scoped Simplicial
 
 namespace DifferentialGeometry.Topology.SphereSeparation
 
-
-
 noncomputable def appendOmittedVertexPermutation {n : ℕ}
     (p : Fin (n + 2)) (τ : Equiv.Perm (Fin (n + 1))) :
     Equiv.Perm (Fin (n + 2)) :=
@@ -135,8 +133,6 @@ theorem delta_barycentricPiece_appendOmittedVertex_finalFace
     Equiv.apply_symm_apply, barycentricPermutationSimplexMap_finalFace,
     appendOmittedVertexPermutation_apply_last,
     eraseLastPermutation_appendOmittedVertexPermutation]
-
-
 
 theorem sum_sign_delta_barycentricPiece_castSucc_eq_zero
     (X : TopCat) {n : ℕ}

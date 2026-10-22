@@ -3,33 +3,24 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6TraceSurviva
 
 set_option autoImplicit false
 
-/-!
-# CX-SPINE G25：guarded 种子短窗中另一端 trace 的实际存活
-
-exact hb 支付空间输入；actual suffix 上未退出时的 full Good 仍为显式残余。
-G24 给每条实际 suffix 的整窗距离，再用出生标量与同一 capture records 的 scale 排除失效。
-Kwin 先于 L，late threshold 同时支付 first-exit 和 capture scale；不新增顶层前提。
--/
-
 noncomputable section
 
 open Set DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open GC.GeneralFlow
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery
 open scoped Manifold ContDiff ENNReal NNReal
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- 对任意实际 suffix 的条件 full Good 支付 trace 存活，并给完整短窗距离界。 -/
 theorem exists_prepared_trace_survival_CXSP
     (P : OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
       ∀ {pBase : CutoffParameters} {Γ : ClosedBirthConstants}
-        (S : PreparedSpatialChain pBase Γ P g) (F : GC.Interface.RawSurgery P g)
+        (S : PreparedSpatialChain pBase Γ P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
         (q : CutoffParameters), F.tower = S.tower →
         (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
           q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
@@ -184,4 +175,4 @@ theorem exists_prepared_trace_survival_CXSP
   obtain ⟨B⟩ := hex
   exact ⟨B, hfirstU a le_rfl hat B⟩
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

@@ -1,24 +1,14 @@
 import DifferentialGeometry.Analysis.InnerProductSpace.AdjustmentFactorization
 import DifferentialGeometry.Geometry.Metric.RetainedMarkerBindings
 
-/-! CFS29 (master207B, B:3733): one adjustment stage preserves the small originally zero markers.
-
-The stage is FC32's `adjustmentMap Q P ψ`. Outside the cutoff support it is the identity. On the support the cutoff
-localizes the ORIGINAL point to the stage core (`π_Q F q ∈ S`), CFS16 puts the projected input in the core ball
-`B(x, σ ρ(select x))`, and there the stage projection has zero small blocks (`hnear`, supplied for the actual
-CFS14 nearest map by CFS28 → CFS24, see `ActualCloudStageBinding`). A retained block is a blend of two zeros; a block
-outside `Q` is unchanged (FC32). The threshold uses the ORIGINAL `ρ(q)`. -/
-
 set_option autoImplicit false
 noncomputable section
 open Set Metric DifferentialGeometry.Analysis
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
 
-/-- The blend of two zero `V` blocks: a retained block (`V ≤ Q`) stays zero where the projection has zero `V` block,
-and a block orthogonal to `Q` is not moved by the adjustment. -/
 theorem actualCloud_adjustment_block_eq_zero (Q V : Submodule ℝ H) {P : H → H} (hP : ∀ z, P z ∈ Q)
     (ψ : H → ℝ) {y : H} (hy : V.starProjection y = 0)
     (hcase : (V ≤ Q ∧ (ψ y ≠ 0 → V.starProjection (P (Q.starProjection y)) = 0)) ∨ V ≤ Qᗮ) :
@@ -37,7 +27,6 @@ theorem actualCloud_adjustment_block_eq_zero (Q V : Submodule ℝ H) {P : H → 
       hQV (Q.sub_mem (hP _) (Q.starProjection_apply_mem y))
     rw [(V.starProjection_apply_eq_zero_iff).mpr hmem, smul_zero]
 
-/-- CFS29: one stage preserves the zero small markers (`R_i < ρ(q)/16`, original `ρ`). -/
 theorem actualCloud_stage_small_marker_preservation {M A : Type*}
     (Q : Submodule ℝ H) (Pst : H → H) (hP : ∀ z, Pst z ∈ Q) (ψ : H → ℝ)
     (F f : M → H) (ρ : M → ℝ) (V : A → Submodule ℝ H) (marker : A → H → ℝ) (R : A → ℝ)
@@ -71,4 +60,4 @@ theorem actualCloud_stage_small_marker_preservation {M A : Type*}
     exact hnear x hx _ hz q rfl i hi
   · exact Or.inr hVQ
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

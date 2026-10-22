@@ -2,27 +2,6 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Assembl
 import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
 import Mathlib.Analysis.Calculus.LocalExtr.Basic
 
-/-!
-# FC42 normalization, packet N1 (a)–(b): the blended box rounding and the box scalings
-
-Lane ASM-NRM (frozen text `build-logs/scratch/ASM-NRM/Targets.lean`, sections N1 (a), (b)). The
-support preparation N1 shrinks every corner chart of the circle region and every rim chart by the
-scaling `v ↦ ε • v` of the rim box. Since the standard rim rounding `ψ_std = roundedMin (1/4)` is
-not homogeneous, the common rounding must be re-chosen on the old charts; this file provides the
-plane function used there and the two scalings as partial diffeomorphisms.
-
-* `boxCutoff`: a smooth cutoff, `0` on the closed box `|x|, |y| ≤ 5/4`, `1` off the open box
-  `rimBox (3/2)`, with values in `[0, 1]` and vanishing differential where it is `0` or `1`.
-* `boxBlend ε = (1 - φ) · ε ψ_std(ε⁻¹ •  ·) + φ · ψ_std`. Facts (for `0 < ε ≤ 1/2`):
-  `boxBlend_smul` (`g (ε • v) = ε ψ_std v` on `rimBox 2`), `boxBlend_eq_of_not_mem`
-  (`g = ψ_std` off `rimBox (3/2)`), `boxBlend_nonneg_iff` (off `rimBox ε`, `0 ≤ g` is the closed
-  quadrant), `fderiv_boxBlend_diag` (at a zero of `g`, the derivative along `(1, 1)` is `1`).
-  Regularity: at a zero either the cutoff is `0` or `1` (a critical point of the cutoff), or both
-  roundings equal `min` (`|x - y| ≥ 1/4`); in the remaining band both have the same strict sign.
-* `boxScaling ε`: `v ↦ ε • v` from `rimBox 2` onto `rimBox (2 ε)`; `rimScaling ε`:
-  `(θ, v) ↦ (θ, ε • v)` from `Circle × rimBox 2` onto `Circle × rimBox (2 ε)`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -31,11 +10,8 @@ open Set Function
 open DifferentialGeometry.Topology.Manifold.CornerRounding
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-/-! ## The cutoff -/
-
-/-- The line bump: `1` on `[-5/4, 5/4]`, `0` off `(-3/2, 3/2)`. -/
 def cutoffBump : ContDiffBump (0 : ℝ) :=
   ⟨5 / 4, 3 / 2, by norm_num, by norm_num⟩
 
@@ -49,7 +25,6 @@ theorem cutoffBump_eq_zero {t : ℝ} (ht : 3 / 2 ≤ |t|) : cutoffBump t = 0 :=
     rw [Real.dist_eq, sub_zero]
     exact ht)
 
-/-- **N1.** The plateau cutoff of the blend: `0` on `closedBox (5/4)`, `1` off `rimBox (3/2)`. -/
 def boxCutoff (v : ℝ × ℝ) : ℝ :=
   1 - cutoffBump v.1 * cutoffBump v.2
 
@@ -87,7 +62,6 @@ theorem boxCutoff_eq_one {v : ℝ × ℝ} (hv : v ∉ rimBox (3 / 2)) : boxCutof
 theorem boxCutoff_eq_zero_of_mem {v : ℝ × ℝ} (hv : v ∈ rimBox 1) : boxCutoff v = 0 :=
   boxCutoff_eq_zero (by linarith [hv.1]) (by linarith [hv.2])
 
-/-- Where the cutoff is `0` or `1` its differential vanishes (a global minimum or maximum). -/
 theorem fderiv_boxCutoff_eq_zero {v : ℝ × ℝ} (h : boxCutoff v = 0 ∨ boxCutoff v = 1) :
     fderiv ℝ boxCutoff v = 0 := by
   rcases h with h | h
@@ -96,10 +70,6 @@ theorem fderiv_boxCutoff_eq_zero {v : ℝ × ℝ} (h : boxCutoff v = 0 ∨ boxCu
   · apply IsLocalMax.fderiv_eq_zero
     exact Filter.Eventually.of_forall fun y => by rw [h]; exact boxCutoff_le_one y
 
-/-! ## The diagonal-slope lemma -/
-
-/-- A function differentiable at `v` that grows with slope one along the diagonal has derivative
-`1` in the direction `(1, 1)`. -/
 theorem fderiv_diag_eq_one_of_add_diag {f : ℝ × ℝ → ℝ} {v : ℝ × ℝ}
     (hf : DifferentiableAt ℝ f v) (hdiag : ∀ t : ℝ, f (v + (t, t)) = f v + t) :
     fderiv ℝ f v (1, 1) = 1 := by
@@ -116,9 +86,6 @@ theorem fderiv_diag_eq_one_of_add_diag {f : ℝ × ℝ → ℝ} {v : ℝ × ℝ}
   rw [hfun] at hcomp
   exact hcomp.unique ((hasDerivAt_id (0 : ℝ)).const_add (f v))
 
-/-! ## The scaled standard rounding -/
-
-/-- The scaled standard rim rounding `ε ψ_std(ε⁻¹ • v)`. -/
 def scaledRimRounding (ε : ℝ) (v : ℝ × ℝ) : ℝ :=
   ε * standardRimRounding (ε⁻¹ • v)
 
@@ -200,7 +167,6 @@ theorem min_sub_le_standardRimRounding (v : ℝ × ℝ) : min v.1 v.2 - 1 / 4 �
   rw [rimRoundingWidth] at h
   exact h
 
-/-- Off the box `rimBox ε`, the scaled rounding is nonnegative exactly on the closed quadrant. -/
 theorem scaledRimRounding_nonneg_iff {ε : ℝ} (hε : 0 < ε) {v : ℝ × ℝ} (hv : v ∉ rimBox ε) :
     0 ≤ scaledRimRounding ε v ↔ (0 ≤ v.1 ∧ 0 ≤ v.2) := by
   have hv' : ε⁻¹ • v ∉ rimBox 1 := by
@@ -222,10 +188,6 @@ theorem scaledRimRounding_nonneg_iff {ε : ℝ} (hε : 0 < ε) {v : ℝ × ℝ} 
   · rintro ⟨h1, h2⟩
     exact ⟨mul_nonneg hi.le h1, mul_nonneg hi.le h2⟩
 
-/-! ## The blend -/
-
-/-- **N1.** The blend `g_ε = (1 - φ) · ε ψ_std(ε⁻¹ •  ·) + φ · ψ_std` of the scaled and the original
-standard rim rounding. -/
 def boxBlend (ε : ℝ) (v : ℝ × ℝ) : ℝ :=
   (1 - boxCutoff v) * (ε * standardRimRounding (ε⁻¹ • v)) + boxCutoff v * standardRimRounding v
 
@@ -251,7 +213,6 @@ theorem boxBlend_eq_of_not_mem {ε : ℝ} {v : ℝ × ℝ} (hv : v ∉ rimBox (3
   rw [boxBlend, boxCutoff_eq_one hv]
   ring
 
-/-- A positive cutoff value puts the point off the open unit box. -/
 theorem not_mem_rimBox_one_of_boxCutoff_ne_zero {v : ℝ × ℝ} (h : boxCutoff v ≠ 0) :
     v ∉ rimBox 1 :=
   fun hv => h (boxCutoff_eq_zero_of_mem hv)
@@ -278,7 +239,6 @@ theorem boxBlend_nonneg_iff {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1 / 2) {v :
       have hB' := hB.mpr hq
       nlinarith
 
-/-- The derivative of the blend in the direction `(1, 1)`. -/
 theorem fderiv_boxBlend_diag_eq {ε : ℝ} (hε : ε ≠ 0) (v : ℝ × ℝ) :
     fderiv ℝ (boxBlend ε) v (1, 1) =
       1 + (standardRimRounding v - scaledRimRounding ε v) * fderiv ℝ boxCutoff v (1, 1) := by
@@ -304,7 +264,6 @@ theorem fderiv_boxBlend_diag_eq {ε : ℝ} (hε : ε ≠ 0) (v : ℝ × ℝ) :
     fderiv_standardRimRounding_diag]
   ring
 
-/-- **Regularity of the blend.** At a zero of the blend the derivative along `(1, 1)` is `1`. -/
 theorem fderiv_boxBlend_diag {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1 / 2) {v : ℝ × ℝ}
     (hv : boxBlend ε v = 0) : fderiv ℝ (boxBlend ε) v (1, 1) = 1 := by
   rw [fderiv_boxBlend_diag_eq hε.ne']
@@ -331,7 +290,6 @@ theorem fderiv_boxBlend_diag {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1 / 2) {v 
   have hAg := min_sub_le_scaledRimRounding hε v
   have hBl := standardRimRounding_le_min v
   have hBg := min_sub_le_standardRimRounding v
-  -- both coordinates exceed `1` in absolute value and have the same sign
   rcases not_and_or.mp hout with ho | ho <;> rw [not_le] at ho <;>
     rcases lt_abs.mp ho with ho' | ho'
   · have hm : 1 < min v.1 v.2 := lt_min (by linarith) (by linarith)
@@ -351,15 +309,12 @@ theorem fderiv_boxBlend_diag {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1 / 2) {v 
     have hB : standardRimRounding v < 0 := by linarith [min_le_right v.1 v.2]
     nlinarith
 
-/-- The blend is everywhere differentiable with nonzero differential at its zeros. -/
 theorem fderiv_boxBlend_ne_zero {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1 / 2) {v : ℝ × ℝ}
     (hv : boxBlend ε v = 0) : fderiv ℝ (boxBlend ε) v ≠ 0 := by
   intro h
   have := fderiv_boxBlend_diag hε hε1 hv
   rw [h] at this
   simp at this
-
-/-! ## The box scalings -/
 
 theorem isOpen_rimBox (r : ℝ) : IsOpen (rimBox r) :=
   (isOpen_lt (continuous_abs.comp continuous_fst) continuous_const).inter
@@ -382,7 +337,6 @@ theorem smul_mem_rimBox {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1) {r : ℝ} {v
   have hr : 0 ≤ r := (abs_nonneg _).trans hv.1.le
   nlinarith
 
-/-- **N1.** `v ↦ ε • v` from `rimBox 2` onto `rimBox (2 ε)`. -/
 def boxScaling (ε : ℝ) (hε : 0 < ε) :
     PartialDiffeomorph 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, ℝ × ℝ) (ℝ × ℝ) (ℝ × ℝ) ∞ where
   toFun v := ε • v
@@ -413,7 +367,6 @@ theorem boxScaling_symm_apply (ε : ℝ) (hε : 0 < ε) (w : ℝ × ℝ) :
     (boxScaling ε hε).symm w = ε⁻¹ • w :=
   rfl
 
-/-- The rim scaling as a map. -/
 def rimScaleMap (ε : ℝ) (p : Circle × (ℝ × ℝ)) : Circle × (ℝ × ℝ) :=
   (p.1, ε • p.2)
 
@@ -421,7 +374,6 @@ theorem contMDiff_rimScaleMap (ε : ℝ) :
     ContMDiff ((𝓡 1).prod 𝓘(ℝ, ℝ × ℝ)) ((𝓡 1).prod 𝓘(ℝ, ℝ × ℝ)) ∞ (rimScaleMap ε) :=
   contMDiff_fst.prodMk ((contDiff_const_smul ε).contMDiff.comp contMDiff_snd)
 
-/-- **N1.** `(θ, v) ↦ (θ, ε • v)` from `Circle × rimBox 2` onto `Circle × rimBox (2 ε)`. -/
 def rimScaling (ε : ℝ) (hε : 0 < ε) :
     PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ × ℝ)) ((𝓡 1).prod 𝓘(ℝ, ℝ × ℝ)) (Circle × (ℝ × ℝ))
       (Circle × (ℝ × ℝ)) ∞ where
@@ -457,4 +409,4 @@ theorem rimScaling_apply (ε : ℝ) (hε : 0 < ε) (p : Circle × (ℝ × ℝ)) 
     rimScaling ε hε p = (p.1, ε • p.2) :=
   rfl
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

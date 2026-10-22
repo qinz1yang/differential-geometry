@@ -1,31 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypCore
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidBijective
 
-/-!
-# Bijectivity of the hyperbolic compact fold from local data
-
-Lane CF-H3w, tier 3, curvature `-1` (design `docs/geometrization/handoffs/
-20261004-design-cf-compact-triangle-fold.md`, §6). Template: `CompactFoldEuclidBijective`.
-
-`hypBijOn_of_local` turns the local facts of a fold `F` of a hyperbolic triangle (smooth on an
-open set containing `T \ {0}` with nonzero Jacobian off `v₁, v₂`, real on the walls, injective,
-`F(T \ {0}) ⊆ basePlusSeven`, `F(v₁) = 3/2`, `F(v₂) = -3/2`, the outer germ on `T` near `v₃ = 0`)
-into `BijOn F (T \ {0}) basePlusSeven`, as in the flat case: the image of the open triangle is
-open, hence in the open upper half disc, and closed there (the outer germ confines the relevant
-preimages to the compact `T ∩ {‖z‖ ≥ δ}`); the real segments come from the intermediate value
-theorem along the walls. Walls 0 and 1 are straight segments of the disc model. Wall 2 is a
-circular arc, so it is parametrised as the straight segment `s ↦ s · mob v₂ v₁` of the chart
-`mob v₂` (`wallTwoPath`): there `rotTwo` is real, so `wallSide 2 = 0`, and the other two side
-functions stay nonnegative by the transport of `hpForm` along segments from `v₂`
-(`wallSide_mobInv_smul_nonneg`, `wallTwoPath_mem`).
-
-For the fold of `exists_hypFoldCore_layout` the hypotheses are derived (`hypFold_bijOn`): wall
-reality from the reflection identities on `hypWallNbhd` and `refl_eq_self`, the vertex values
-from `F = hypPreFold` outside the core (`vertexOne_far_core`, `hypPreFold_vertexOne`, …), the
-outer germ from `core_separation` and `hypPreFold_eq_outer`. `exists_hypFoldCore_bijOn` packages
-the core replacement with its bijectivity.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -33,7 +8,7 @@ noncomputable section
 open Complex Filter Set Metric
 open scoped ComplexConjugate ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace HypFold
 
@@ -467,4 +442,4 @@ end Local
 
 end HypFold
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

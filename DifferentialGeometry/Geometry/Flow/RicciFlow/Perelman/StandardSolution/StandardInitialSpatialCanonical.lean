@@ -24,11 +24,11 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -228,16 +228,16 @@ theorem exists_uniform_spatialNeck_canonicalWitness (B K G : ℝ) :
   change SpatialCanonicalAlternative.neck data = _ at heq
   cases heq
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
-namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.StandardCap
 
 open Function DifferentialGeometry DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 theorem metric_pullback_linearIsometryEquiv_eq (e : ThreeSpace ≃ₗᵢ[ℝ] ThreeSpace)
     (he : IsLocalDiffeomorph I3 I3 ∞ (e : ThreeSpace → ThreeSpace)) :
@@ -626,14 +626,14 @@ theorem exists_uniform_spatialCanonicalWitness_of_metric_close
     obtain ⟨W, hW⟩ := hneck nk hR hRm (hG x)
     exact ⟨W.enlargeConstants h9 hCn', hW.enlarge_constants h9 hCn'⟩
 
-end DifferentialGeometry.PDE.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.StandardCap
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 theorem StandardSolution.exists_initial_spatialCanonicalWitness_with_cap_neck_charts
     {eps : ℝ} (heps : 0 < eps) (hsmall : eps < 1 / 11) :
@@ -714,4 +714,4 @@ theorem StandardSolution.exists_initial_spatialCanonicalWitness_with_cap_neck_ch
     linarith
   exact hstatic (S.val.metric t) hR hRm hG hclose x
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

@@ -1,42 +1,20 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.PreparedObservationEstimates
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.InitialScalarUpperBound
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.PreparedDistanceData
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.PreparedDistanceDataPortC11P
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.External.StrongCeilingC11SC
-
-/-!
-# S-CH11-FIX12 patched-at-path `PreparedClosedBirthClass`
-
-来源：donor `PreparedClosedBirthClass.lean`（Jui-Hui `chapter11-astra` @ `a73e4bdbfd`）。
-donor 文本在本树 elaboration 失败；本文件只有 elaboration 层面修补（no statement / definition /
-proof idea altered；不加 `set_option`）。patched-at-path：下游 `PreparedOverlapClosedBirth` 对它做
-`open private … from` 原路径，故不做 PortC11P + shim（原路径文本 = 本文件）：
-* 两处陈述里 `PreparedDistanceClassProvider fixed recenter Cdist` 的 universe 被自动成 `u_1`，而
-  证明体全是 `.{u}`（"constant has level params [u, u_1] but expected [u_1]"）→ 陈述里写
-  `PreparedDistanceClassProvider.{u}`；
-* 陈述里只出现、证明不引用的 binder（`I` / `IV` / `IL`，共 11 处）加 `_` 前缀（unusedVariables；
-  binder 名不改变陈述）；
-* 两处孤立 `·`（单独一行后接 `exact`）合并成 `· exact …`（风格 linter）。
-（初稿由 S-CH11-FIX11 在 overlay 探得，02:46 overlay exit 0；FIX12 接手落树。）
--/
 
 set_option autoImplicit false
 noncomputable section
 
-open Set DifferentialGeometry DifferentialGeometry.PDE.RicciFlow
+open Set DifferentialGeometry DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff NNReal
 
-namespace GC.GeneralFlow
+namespace DifferentialGeometry.RicciFlow.Surgery
 universe u
 
-/-- Prepare one exact class from the common scaffold and the paid combined
-analytic provider. The original-metric zero-time bound precedes the horizon,
-birth threshold, class quality, actual histories and fine requests. The class
-retains its own extension callback and the combined physical control callback.
-The strong constants are the uniform closed terms `strongC1_C11SC ε C1` /
-`strongC2_C11SC ε C2 Cgrad` (O-CH11-S16CEIL), exported as upper bounds. -/
 private theorem exists_prepared_closed_birth_class_before_quality_with_native_certificate_with_reserve_quality
     (Dstar εReserve : ℝ) (hDstar : 0 < Dstar) (hεReserve : 0 < εReserve)
     (certificate : RetainedCoreHistory.{u} → Prop)
@@ -176,7 +154,6 @@ private theorem exists_prepared_closed_birth_class_before_quality_with_native_ce
     exact ⟨hnc, control p₀ δb ρb hacc hrad hord hδAnalB hρAnalBound hrec
       V IV pV records hVB hclass hnc⟩
 
-/-- Retain the original native API by projecting the same strengthened engine. -/
 private theorem exists_prepared_closed_birth_class_before_quality_with_native_certificate
     (certificate : RetainedCoreHistory.{u} → Prop)
     (fixed : StaticCapScaffold) (recenter : ℝ)
@@ -240,7 +217,6 @@ private theorem exists_prepared_closed_birth_class_before_quality_with_native_ce
     _, _, _, _, _, hOld⟩ := prepare B hB
   exact ⟨p₀, δb, ρb, εClass, κClass, κ, qcan, qs, Qbirth, Qall, hOld⟩
 
-/-- Compatibility projection of the same generic native construction. -/
 theorem exists_prepared_closed_birth_class_before_quality
     (fixed : StaticCapScaffold) (recenter : ℝ)
     (prepareClass :
@@ -339,7 +315,6 @@ theorem exists_prepared_closed_birth_class_before_quality
   · exact PreparedGeometricObservationExtensionWithNative.forget nativeProjectionh24.1
   · exact nativeProjectionh24.2
 
-/-- The same native construction retaining the actual event distance certificate. -/
 theorem exists_prepared_closed_birth_class_before_quality_with_distance_scalars
     (Cdist : ℝ≥0)
     (fixed : StaticCapScaffold) (recenter : ℝ)
@@ -397,7 +372,6 @@ theorem exists_prepared_closed_birth_class_before_quality_with_distance_scalars
     : Fin K.eventCount, (K.toHistory.event i).HasUniformDistanceScalar Cdist) fixed recenter
     prepareClass.toNative ε C1 C2 C1s C2s Cs τmin Cbirth Ctime Cgrad hε hstr analytic P g
 
-/-- Retain all four reserve bounds with the original distance certificate. -/
 theorem exists_prepared_closed_birth_class_before_quality_with_distance_scalars_with_reserve_quality
     (Dstar εReserve : ℝ) (hDstar : 0 < Dstar) (hεReserve : 0 < εReserve)
     (Cdist : ℝ≥0)
@@ -471,4 +445,4 @@ theorem exists_prepared_closed_birth_class_before_quality_with_distance_scalars_
       (K.toHistory.event i).HasUniformDistanceScalar Cdist) fixed recenter
     prepareClass.toNative ε C1 C2 C1s C2s Cs τmin Cbirth Ctime Cgrad hε hstr analytic P g
 
-end GC.GeneralFlow
+end DifferentialGeometry.RicciFlow.Surgery

@@ -24,7 +24,6 @@ private local instance : BorelSpace M := ⟨rfl⟩
 
 variable [CompactSpace M] [T2Space M]
 
-
 theorem HasWeakRiemannianGradLp.congr_fun_ae
     {g : SmoothRiemannianMetric I M} {u v : M → ℝ} {G : M → E}
     (hG : HasWeakRiemannianGradLp g u G)
@@ -45,7 +44,6 @@ private lemma integrable_mul_continuous {μ : Measure M} {u f : M → ℝ}
   exact hu.mul_bdd hf.aestronglyMeasurable
     (Eventually.of_forall fun x => hC x (mem_univ x))
 
-
 theorem HasWeakRiemannianGradLp.pairing_integrable
     {g : SmoothRiemannianMetric I M} {u : M → ℝ} {G : M → E}
     (hG : HasWeakRiemannianGradLp g u G)
@@ -61,7 +59,6 @@ theorem HasWeakRiemannianGradLp.pairing_integrable
   filter_upwards with x
   rw [Real.norm_eq_abs]
   exact EquivalenceReverse.abs_g_inner_le_sqrt_mul_sqrt g x (G x) (X x)
-
 
 theorem HasWeakRiemannianGradLp.pairing_memLp
     {g : SmoothRiemannianMetric I M} {u : M → ℝ} {G : M → E} {p : ℝ≥0∞}
@@ -82,7 +79,6 @@ theorem HasWeakRiemannianGradLp.pairing_memLp
     (mul_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _))]
   simpa only [mul_comm] using
     EquivalenceReverse.abs_g_inner_le_sqrt_mul_sqrt g x (G x) (X x)
-
 
 theorem HasWeakRiemannianGradLp.smooth_mul [I.Boundaryless]
     {g : SmoothRiemannianMetric I M} {u : M → ℝ} {G : ∀ x : M, TangentSpace I x}
@@ -144,7 +140,6 @@ theorem HasWeakRiemannianGradLp.smooth_mul [I.Boundaryless]
     rw [hleft_eq, hright_eq, integral_add hdiv hright] at hweak
     rw [integral_congr_ae (Eventually.of_forall (hpair X)), integral_add hleft hright]
     linarith
-
 
 theorem HasWeakRiemannianGradLp.smooth_mul_witness [I.Boundaryless]
     {g : SmoothRiemannianMetric I M} {p : ℝ≥0∞} (hp : 1 ≤ p)
@@ -214,7 +209,6 @@ theorem HasWeakRiemannianGradLp.smooth_mul_witness [I.Boundaryless]
     have hb := Geometry.Riemannian.sqrt_inner_add_le g x (φ x • (G x : TangentSpace I x)) (u x • Z x)
     rw [Geometry.Riemannian.sqrt_inner_smul, Geometry.Riemannian.sqrt_inner_smul] at hb
     simpa only [Real.norm_eq_abs, mul_comm] using hb
-
 
 theorem MemW1pIntrinsicLp.smooth_mul [I.Boundaryless]
     {g : SmoothRiemannianMetric I M} {p : ℝ≥0∞} (hp : 1 ≤ p)

@@ -6,27 +6,15 @@ import DifferentialGeometry.Geometry.Curvature.RoundSphere
 import DifferentialGeometry.Geometry.Curvature.Line
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CylinderDeckProductForm
 
-/-!
-# Isometries of the model `S² × ℝ` are product isometries
-
-Chapter 7, packet P8b. The Ricci tensor of the model metric `sphericalProductModelMetric` is
-the round metric of the sphere factor (`ricciTensor_sphericalProductModelMetric`), so its kernel
-is the line factor. An isometry preserves the Ricci tensor (`ricciTensor_pullbackMetricCross`),
-hence maps the line factor to itself and, being orthogonal, the sphere factor to itself. It then
-preserves every metric `λ g_{S²} + dt²`, and the two-scale product theorem
-`cylinderDeck_exists_orthogonal_product` shows it is `(x, s) ↦ (A x, ε s + c)`:
-`exists_cylinderIsometry_of_isometry` writes it as `cylinderAct γ` with `γ : CylinderIsometry`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open scoped Manifold ContDiff
 
-namespace GC.Geometry.SphericalProduct
+namespace DifferentialGeometry.Geometry.SphericalProduct
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "CI" => SpatialNeckCylinderModel
@@ -185,4 +173,4 @@ theorem exists_cylinderIsometry_of_isometry :
       simp only [vsub_eq_sub, vadd_eq_add]
       ring
 
-end GC.Geometry.SphericalProduct
+end DifferentialGeometry.Geometry.SphericalProduct

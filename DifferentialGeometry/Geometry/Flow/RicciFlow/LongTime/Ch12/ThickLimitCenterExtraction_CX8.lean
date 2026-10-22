@@ -6,23 +6,15 @@ import DifferentialGeometry.Geometry.Metric.PullbackScaling
 
 set_option autoImplicit false
 
-/-!
-# CH12-CX8: extracting a linked parabolic limit from survivor flows
-
-The compactness input uses the intrinsic metrics of the open survivor balls. Its volume
-hypothesis follows from the original single-time seed, and its compactness hypothesis from
-a strictly smaller closed ball in the compact ambient slice. Only a local limit is extracted.
--/
-
 noncomputable section
 open Set Filter TopologicalSpace
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 private local instance : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp⟩
@@ -37,11 +29,9 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
-/-- Any late seeded sequence with uniformly controlled, realized survivor flows has a centre
-with arbitrarily small Ricci defect. This is the contradiction kernel for O5's C1 statement. -/
 theorem exists_center_defect_lt_of_survivors_CX8
-    {P : OrientedThreeStage.{u}} {g₀ : P.Metric} {F : GC.Interface.RawSurgery P g₀}
-    {δ : ℝ → ℝ} (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
+    {P : OrientedThreeStage.{u}} {g₀ : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g₀}
+    {δ : ℝ → ℝ} (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (S : LatePointSequence_S13 F) {a v b θ K : ℝ}
     (hv : 0 < v) (hb : 0 < b) (hba : b ≤ a) (hθ : 0 < θ) (hθ1 : θ < 1) (hK : 0 < K)
     (hseed : ∀ n, HasNormalizedSeed_S13 (S.slices n) (S.point n) a v)
@@ -60,7 +50,7 @@ theorem exists_center_defect_lt_of_survivors_CX8
       (∀ x : X.Carrier, -3 / (2 * ((S.slices n).time * (1 + s) + Hp.scalarShift)) ≤
         metricScalarAt m x) ∧
       metricDeficit_O7 m Hp.scalarShift ((S.slices n).time * (1 + s)) =
-        metricDeficit_O7 (GC.LongTime.postMetric F.observation ((S.slices n).time * (1 + s)))
+        metricDeficit_O7 (DifferentialGeometry.RicciFlow.LongTime.postMetric F.observation ((S.slices n).time * (1 + s)))
           Hp.scalarShift ((S.slices n).time * (1 + s)))
     {ε : ℝ} (hε : 0 < ε) :
     ∃ n, NormalizedRicciDefect_S13 (S.slices n) (S.point n) < ε := by
@@ -173,7 +163,7 @@ theorem exists_center_defect_lt_of_survivors_CX8
         (∀ x : Y.Carrier, -3 / (2 * ((S.slices (φ (ρ n))).time * (1 + s) + Hp.scalarShift)) ≤
           metricScalarAt m x) ∧
         metricDeficit_O7 m Hp.scalarShift ((S.slices (φ (ρ n))).time * (1 + s)) =
-          metricDeficit_O7 (GC.LongTime.postMetric F.observation
+          metricDeficit_O7 (DifferentialGeometry.RicciFlow.LongTime.postMetric F.observation
             ((S.slices (φ (ρ n))).time * (1 + s))) Hp.scalarShift
               ((S.slices (φ (ρ n))).time * (1 + s)) := by
     intro n s hs
@@ -197,4 +187,4 @@ theorem exists_center_defect_lt_of_survivors_CX8
   rw [hzero, defectSet_restrictOpen_CX8] at hn
   exact hn
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

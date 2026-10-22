@@ -1,25 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14DensityProducer
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14ProducerWitness
 
-/-!
-# The final producer EXPORTING LPA02's joint witness and the zero-ball selection (lane FC39-WIT)
-
-External review 52, §3.2: the validity slot `lpa02V` keeps LPA02's full joint witness
-`∀ p, ∀ 0 < r ≤ 2 r_p(w'), ∃ s ∈ [T, V], …` in the SAME producer chain as the final family, with
-a proof that the finite zero family is SELECTED from it.
-
-`eventually_nonempty_localChartPacketsC14D_WIT`: the statement of
-`eventually_nonempty_localChartPacketsC14D` (every clause verbatim, the same tail) with, on that
-tail, the per-member joint witness `Lpa02WitnessV2 (g i) K Λ w εr e T V δ` and the final family
-`P : LocalChartPacketsC14D …` whose zero balls are selected from it (radius `t ρ(c)`,
-`t ∈ [T, V]`, `Lpa02WitnessAtV2 (g i) K εr e δ c (ρ c) t`) — the `witness` and `selected` fields
-of `ClosedFamilyInstanceV2`. The proof is the accepted one (generated from
-`LocalChartPacketsC14DensityProducer.lean` by `build-logs/scratch/FC39-WIT/gen_g2.py`) on
-`eventually_nonempty_localChartPacketsC14_WIT`, the two outputs passed on.
-
-Consumer: `eventually_nonempty_localChartPacketsC14D_of_WIT` (the old statement follows).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -30,7 +11,7 @@ open DifferentialGeometry.Topology.Ehresmann
 open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
-open GC.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
+open DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Topology
@@ -51,11 +32,6 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 
 universe u
 
-/-- **The final producer exporting LPA02's joint witness and the selection.** The statement of
-`eventually_nonempty_localChartPacketsC14D` (every clause verbatim, the same tail) with, on that
-tail, the per-member joint witness `Lpa02WitnessV2 (g i) K Λ w εr e T V δ` and the final family `P`
-(instead of `Nonempty`) whose zero balls are selected from it: radius `t ρ(c)`, `t ∈ [T, V]`,
-`Lpa02WitnessAtV2 (g i) K εr e δ c (ρ c) t`. -/
 theorem eventually_nonempty_localChartPacketsC14D_WIT (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ → ℝ)
     (hA : ∀ C v, 0 < C → 0 < v → v < 4 * Real.pi / 3 → 0 < A C v) :
     ∃ a₂ : ℝ, 0 < a₂ ∧ ∀ γ : ℝ, 0 < γ → γ < 1 / 10 → ∃ β₀ : ℝ, 0 < β₀ ∧ β₀ ≤ a₂ ∧
@@ -118,7 +94,6 @@ theorem eventually_nonempty_localChartPacketsC14D_WIT (K : ℕ) (hK : 10 ≤ K) 
     s' hs hssmall hsb' hss' hb'd hs'd hb'e hs'e
   refine ⟨a₀, b₁, ha₀, hb₁, fun σ hσ hσa hση hσa₀ Λ hΛ hΛΔ hΛ44 hlam hbudget hend hΛ8 => ?_⟩
   obtain ⟨w₀, hw₀, h⟩ := h σ hσ hσa hση hσa₀ Λ hΛ hΛΔ hΛ44 hlam hbudget hend hΛ8
-  -- LFR44 item 2 on LC09's tail: `Λ₀ := Λ`, its volume threshold folded into `w₀`
   obtain ⟨bD, hbD, wD, hwD, hD⟩ :=
     exists_strong_edge_density_tail_FAM3.{0} hβ₂ hβ₂small hΔ hs hssmall hΛ
   refine ⟨min w₀ wD, lt_min hw₀ hwD, fun w hw hww hwc => ?_⟩
@@ -128,7 +103,6 @@ theorem eventually_nonempty_localChartPacketsC14D_WIT (K : ℕ) (hK : 10 ≤ K) 
     have h1 : s / 100000 < 1 / 100 := by linarith
     linarith
   obtain ⟨b₀, hb₀, h⟩ := h b hb hbs hbc hbb₁ hsource hbd σs vs hσs hσs1 hvs
-  -- the rank-one threshold of LFR44 at the strong quality `βE := b`, folded into `b₀`
   refine ⟨min b₀ (bD b), lt_min hb₀ (hbD b hb hb100),
     fun β hβ2 hβ1 hβ1b hβone hβ3 ζ cap hβζ hζone hcap => ?_⟩
   obtain ⟨εr, δ', Λ', hεr, hεr4, hεrcap, hδ', hΛ', h⟩ :=
@@ -155,9 +129,6 @@ theorem eventually_nonempty_localChartPacketsC14D_WIT (K : ℕ) (hK : 10 ≤ K) 
       exact hns ⟨Z, mZ, z, hbdd, hdiam, hne⟩)).2 b' s' q
     (hb'd.trans_le hinv) (hs'd.trans_le hinv) hq hqp
 
-/-- **Consumer: the old statement follows.** `eventually_nonempty_localChartPacketsC14D_WIT`
-implies the statement of `eventually_nonempty_localChartPacketsC14D`
-(final producer; drop the witness and the selection). -/
 theorem eventually_nonempty_localChartPacketsC14D_of_WIT (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ → ℝ)
     (hA : ∀ C v, 0 < C → 0 < v → v < 4 * Real.pi / 3 → 0 < A C v) :
     ∃ a₂ : ℝ, 0 < a₂ ∧ ∀ γ : ℝ, 0 < γ → γ < 1 / 10 → ∃ β₀ : ℝ, 0 < β₀ ∧ β₀ ≤ a₂ ∧

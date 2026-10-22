@@ -1,17 +1,6 @@
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteParallelChart
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftGauss
 
-/-!
-# A parallel field along a geodesic is `C^r` (lane CMS3-SHIFT, group G3)
-
-* `contDiffOn_of_hasDerivAt_linear`: a solution of a linear ODE `f' = A f` with `C^n` coefficients on an
-  open set is `C^n` there (bootstrap through `contDiffOn_succ_iff_deriv_of_isOpen`).
-* `contMDiffAt_parallel_geodesicFlow`: for a `C^(r+1)` metric, a field `ξ` parallel along a complete
-  geodesic `t ↦ π φ_t p` (`IsParallelAlongFinite … univ`) gives a `C^r` curve `t ↦ (γ t, ξ t)` in `TM`
-  (the chart ODE `ξ' = −Γ(γ', ξ)` has `C^r` coefficients).
-* `contMDiffAt_transverseFlow`: then `(t, h) ↦ φ_h(γ t, ξ t)` is `C^r` in `TM`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -25,7 +14,6 @@ section Bootstrap
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- **Bootstrap for linear ODEs.** -/
 theorem contDiffOn_of_hasDerivAt_linear {s : Set ℝ} (hs : IsOpen s) {A : ℝ → F →L[ℝ] F}
     {f : ℝ → F} {n : ℕ∞} (hA : ContDiffOn ℝ n A s) (hf : ∀ t ∈ s, HasDerivAt f (A t (f t)) t) :
     ContDiffOn ℝ n f s := by
@@ -71,7 +59,6 @@ local instance bilinNormedSpace_CMS3SHIFTr : NormedSpace ℝ (E →L[ℝ] E →L
   ContinuousLinearMap.toNormedSpace
 
 omit [T2Space M] in
-/-- The chart Christoffel operator of a `C^(r+1)` metric is `C^r` on the chart target. -/
 theorem contDiffOn_chartChristoffelFinite
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _)) (q : M) :
     ContDiffOn ℝ r (chartChristoffelFinite g q) (extChartAt I q).target := by
@@ -82,7 +69,6 @@ theorem contDiffOn_chartChristoffelFinite
   exact MetricKoszul.raisedKoszulOp_contDiffOn (hb.of_le le_self_add) hD
     fun y hy => isCoercive_chartCoeffFinite g hy
 
-/-- **A parallel field along a complete geodesic is `C^r`** as a curve in `TM`. -/
 theorem contMDiffAt_parallel_geodesicFlow (hr : 1 ≤ r)
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     {p : TangentBundle I M} (hdom : ∀ t : ℝ, (p, t) ∈ g.geodesicFlowDomain) {ξ : ℝ → E}
@@ -110,7 +96,6 @@ theorem contMDiffAt_parallel_geodesicFlow (hr : 1 ≤ r)
     fun t ht => (TangentBundle.mem_chart_source_iff _ _).mpr ht
   have hsrcV : ∀ t ∈ s, V t ∈ (chartAt (ModelProd H E) (⟨x₀, 0⟩ : TangentBundle I M)).source :=
     fun t ht => (TangentBundle.mem_chart_source_iff _ _).mpr ht
-  -- chart reading of the flow line
   have hψFl : ContDiffOn ℝ r (fun t => ψ (Fl t)) s := by
     intro t ht
     have h := (contMDiffAt_extChartAt' (I := I.tangent) (n := r) (hsrc t ht)).comp t (hFlc t)
@@ -123,14 +108,12 @@ theorem contMDiffAt_parallel_geodesicFlow (hr : 1 ≤ r)
   have hmaps : ∀ t ∈ s, (ψ (Fl t)).1 ∈ (extChartAt I x₀).target := fun t ht => by
     rw [hfst t]
     exact (extChartAt I x₀).map_source (by rw [extChartAt_source]; exact ht)
-  -- the coefficient of the chart ODE
   set A : ℝ → E →L[ℝ] E := fun t => -(chartChristoffelFinite g x₀ (ψ (Fl t)).1 (ψ (Fl t)).2)
     with hA
   have hAc : ContDiffOn ℝ r A s := by
     have h1 : ContDiffOn ℝ r (fun t => chartChristoffelFinite g x₀ (ψ (Fl t)).1) s :=
       (contDiffOn_chartChristoffelFinite g x₀).comp hψFl.fst hmaps
     exact (h1.clm_apply hψFl.snd).neg
-  -- the chart representative of `ξ` solves the chart ODE
   have hode : ∀ t ∈ s, HasDerivAt (fun τ => (ψ (V τ)).2) (A t (ψ (V t)).2) t := by
     intro t ht
     have h := (isParallelAlongFinite_geodesicFlow_iff hr (fun τ _ => hdom τ)
@@ -141,7 +124,6 @@ theorem contMDiffAt_parallel_geodesicFlow (hr : 1 ≤ r)
     dsimp only
     rw [neg_apply, hfst t]
   have hXc : ContDiffOn ℝ r (fun τ => (ψ (V τ)).2) s := contDiffOn_of_hasDerivAt_linear hso hAc hode
-  -- conclusion through the inverse chart
   have hVeq : V =ᶠ[𝓝 t₀] fun t => ψ.symm ((ψ (Fl t)).1, (ψ (V t)).2) := by
     filter_upwards [hso.mem_nhds ht₀] with t ht
     have hsrc' : V t ∈ ψ.source := by rw [hψ, extChartAt_source]; exact hsrcV t ht
@@ -161,7 +143,6 @@ theorem contMDiffAt_parallel_geodesicFlow (hr : 1 ≤ r)
       (hXc.contDiffAt (hso.mem_nhds ht₀))).contMDiffAt
   exact ((hsymm_sm.of_le (by exact_mod_cast le_top)).comp t₀ hpairc).congr_of_eventuallyEq hVeq
 
-/-- The transverse flow `(t, h) ↦ φ_h(γ t, ξ t)` is `C^r` when `t ↦ (γ t, ξ t)` is. -/
 theorem contMDiffAt_transverseFlow (hr : 1 ≤ r)
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hdom : g.geodesicFlowDomain = univ) (p : TangentBundle I M) {ξ : ℝ → E} {z : ℝ × ℝ}

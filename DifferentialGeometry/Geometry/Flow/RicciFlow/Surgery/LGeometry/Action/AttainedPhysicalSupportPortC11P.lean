@@ -1,36 +1,13 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.SmoothCollarGeometry
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.SmoothPhysicalCollarSupport
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Index.FiniteAdaptedJointVariation
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.SmoothCollarGeometryPortC11P
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.SmoothPhysicalCollarSupportPortC11P
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Index.FiniteAdaptedJointVariationPortC11P
 import Mathlib.LinearAlgebra.StdBasis
-
-/-!
-# S-CH11-FIX9 port of astra `AttainedPhysicalSupport`（`PortC11P`）
-
-来源：donor `AttainedPhysicalSupport.lean`（Jui-Hui `chapter11-astra` @ `a73e4bdbfd`）。
-donor 文本在本树 elaboration 失败。本 port 只有 elaboration 层面修补（no statement / definition /
-proof idea altered；不加 `set_option`；思路沿 S-CH11-FIX8 / FIX9 对 `SmoothCollarTraceEnergy` /
-`SmoothPhysicalCollarSupport` 的修补）：
-* `/-- docstring -/ attribute [-instance] … in theorem` 的顺序对调；
-* 陈述里所有 `x ^ 2` 写成 `x ^ (2 : ℕ)`（同一个项）；
-* 证明里一族 `simpa only [h₁, h₂] using X`：等式 `h` 的左端写在 `(fun i ↦ ⟨…⟩) i` / `⟨first, _⟩` /
-  `s (Fin.last (2 * N + 1 + 1))` 形（beta-redex、字面量、`2 * N + 2` 与 `2 * N + 1 + 1`），而目标里是 `let`
-  变量 `jn i` / `jf` / `tail` / `N`，simp 不做 zeta-delta 因而不匹配 → 改成先 `have e : 目标形 = … := h`
-  （defeq）再 `rw [e]; exact …`：`hgeoS'` / `hgeoT'` / `hTCenter`（两处）/ `htailPacket`（两处，
-  用 `hvalueT' : alphaT v = gamma jf v`）/ `hexp'` `hON'`（`hsv'`）/ `hbasisON` / `hfield'` /
-  `hindexInt'`；
-* `hfield'` / `hindexInt'` 的陈述里 `•`（`Pframe i k r : TangentSpace …`）触发
-  `typeclass instance problem is stuck`（`HSMul ℝ (TangentSpace …) ThreeSpace`；FIX8 / FIX9 在
-  TraceEnergy / SmoothPhysicalCollarSupport 里的同一处）→ 写成
-  `SMul.smul (…) (Pframe i k r : ThreeSpace)`。
-
-原路径 `AttainedPhysicalSupport` 是只 import 本文件的 re-export shim。
--/
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 open Bundle Set Filter _root_.MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
@@ -38,16 +15,13 @@ open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman
 open scoped _root_.Manifold ContDiff _root_.Topology BigOperators Interval
 
 universe u
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-/-- A fixed-endpoint attained actual-history curve with regular crossings gives
-one physical cost upper support. Its collar reserve precedes the prefix choice,
-and one compatible joint family supplies all jets of the same support. -/
 theorem exists_physical_cost_upper_support_of_attained_action
     (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
     {T B v : ℝ} (hv : 0 < v)
@@ -510,4 +484,4 @@ theorem exists_physical_cost_upper_support_of_attained_action
     (fun z hz => (hsupportNear z hz).2.2.2.2), hgradient, hclock, htraceApprox,
     hphysicalSupport⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

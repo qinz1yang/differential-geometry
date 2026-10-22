@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Connection.Coordinates.CovariantDerivativeRealization
-
 import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Algebra
+
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
@@ -8,7 +8,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Tensor.Coordinates
@@ -154,4 +154,4 @@ theorem iterCovComp_eq_iterCov
         (iterCov_realizes (I := I) gRef T a)
         frame hframe hu hx n
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

@@ -1,34 +1,16 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledCarrier
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Sphere
 
-/-!
-# Gluing the filling solid torus into the pants
-
-Chapter 6, packet K06c, third part. The matching is `linearTorusDiffeomorph` of
-`!![-p, a; -q, b]` (`matching`), whose inverse `!![-b, a; -q, p]` is the angular part of
-`coneLift` on the outward collar of the hole about `3/2` (`coneLift_productCollar`). Both the
-collar of the solid torus and the collar of the hole are then restrictions of the single signed
-map `seamPoint (t, s) = (seamRadius p s t₁, t₂)` (`solidCollar_val_eq`,
-`coneLift_productCollar_matching`). The boundary gluing `gluing` of `FilledCut` identifies the
-solid-torus side `leftTorus t` with `rightTorus (matching t)`; the fold identifies exactly the
-glued points (`filledFold_eq_iff_rel`) and is onto, so it descends to `filledReconstruction`. The
-cut carrier has two pieces (`filledComponents`), its boundary is the two sides of the seam and the
-two free tori `cutExternal` (`cut_boundary`), and the boundary of the filled carrier is the image of
-the free tori `external` (`filled_boundary`), carried by `outerLift`, the restriction of
-`coneLift` away from the filled hole. The seam is `seam`, and `filledInteriorDiffeomorph`
-identifies the interior of the cut carrier with the complement of the boundary and the seam torus.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 open Set Metric Function Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology ComplexConjugate
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace ConeFilling
 
@@ -872,4 +854,4 @@ theorem external_seam_disjoint (i : Fin 2) :
 
 end ConeFilling
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

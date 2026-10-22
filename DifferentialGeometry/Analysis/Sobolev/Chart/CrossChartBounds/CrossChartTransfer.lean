@@ -4,7 +4,6 @@ import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.CompositionBoun
 import DifferentialGeometry.Analysis.Integration.Measure.Chart.MeasureComparison
 import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Basic
 
-
 noncomputable section
 
 open MeasureTheory Set Filter Topology Bundle Manifold Function
@@ -142,7 +141,6 @@ lemma pouCoeffPushed_contDiffOn
   have h_contDiffOn : ContDiffOn ℝ ∞ Φ (chartTargetEuclid (I := I) (M := M) β) :=
     (contMDiffOn_iff_contDiffOn).mp h_comp
   exact h_contDiffOn.congr hEqOn
-
 
 theorem crossChart_transfer_bound
     [I.Boundaryless] (ρ : SmoothPartitionOfUnity M I M Set.univ) (β α : M) (k : ℕ)

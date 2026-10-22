@@ -1,23 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6WBAdaptStarP6WA2
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SLTLocalProdP6SP
 
-/-!
-# anchor 接 SLTPROD producer：`hWBloc` 已付，只剩 trace-stay 输入（O-CH11-WBADAPT G4，后缀 `_P6WA2`）
-
-SLTPROD G1（`P6SLTLocalProdP6SP.lean`，root #99）的 anchor consumer `hanchor0_eventSlab_prod_P6SP` 带两个
-binder `hWBloc` 与 `hstayLoc`（∀ `c`）。本文件：
-* `ObservedHistory.hanchor0_eventSlab_prod_P6WA2`（PROVISIONAL[`hstayLoc`（∀ `c`）]）：P6SP 陈述逐字去掉
-  `hWBloc`（G1 `hWBloc_of_shortSLT_guarded_P6WA2` 支付；生成器 `gen4.py` 断言 P6SP 的 `hWBloc` 文本 sha 与
-  SLTLOCAL 相同）。
-* `ObservedHistory.hanchor0_eventSlab_prod_star_P6WA2`（**PROVISIONAL[`hstayLocStar`]**）：同一陈述，
-  trace-stay 输入只在固定 `c⋆ = 1/(2·max(Ctime', 1))` 要（`hstayLocStar`，`c⋆` 写法与 SLTPROD
-  `hslabsLoc_cstar_of_hgood_P6SP` 逐字一致）；证明 = SLTPROD `c⋆` producer ⇒ G3 star anchor
-  `hanchor0_eventSlab_local_star_P6WA2`。**anchor 处唯一非 kernel 前提 = `hstayLocStar`**（纯距离 trace stay）。
-* consumer：(b) ⇒ (a)（∀ `c` 的 `hstayLoc` 特化到 `c⋆`），即 star 前提更弱。
-`c` 对照：G1 适配取的 `c := 1/(2·Ĉt)`、`Ĉt := max Ctime 1`（`ℝ≥0` 内）与 SLTPROD 的 `c⋆ = 1/(2·max(Ctime′, 1))`
-（`ℝ` 内）是同一个数（`coe_max_one_P6WA2`），`Ctime` 都是 anchor 的时间导数常数 `Ctime′`。不声称 J10 已去。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -25,19 +8,17 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 namespace ObservedHistory
 
-/-- **anchor consumer，`hWBloc` 已付（`_P6WA2`，PROVISIONAL[`hstayLoc`（∀ `c`）]）**：SLTPROD
-`hanchor0_eventSlab_prod_P6SP` 逐字去掉 binder `hWBloc`。 -/
 theorem hanchor0_eventSlab_prod_P6WA2
     {ε C1' C2' : ℝ} {Ctime' : ℝ≥0} (hεcone : ε ≤ coneAccuracy) (hC20 : 0 ≤ C2')
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi)
@@ -165,11 +146,6 @@ theorem hanchor0_eventSlab_prod_P6WA2
     hT₀ hRt Kh hKh σ hσ y hyG R hRpos hRn hRlt κd hκd hvolK Tn aSeed haT hsT has pT seedTrace L hL
     Cg hCg hgood hwin hdistW hstayLoc
 
-/-- **anchor consumer，固定 `c⋆`（`_P6WA2`，PROVISIONAL[`hstayLocStar`]）**：
-`hanchor0_eventSlab_prod_P6WA2` 的陈述，`hstayLoc`（∀ `c`）收窄为 `hstayLocStar`
-（只在 `c⋆ = 1/(2·max(Ctime', 1))`）。证明：SLTPROD
-`hslabsLoc_cstar_of_hgood_P6SP`（hgood 时间分量 + `hwin` + `hL` + `hstayLocStar`）⇒ G3
-`hanchor0_eventSlab_local_star_P6WA2`（`hWBlocStar` 由 guarded ShortSLT 付）。 -/
 theorem hanchor0_eventSlab_prod_star_P6WA2
     {ε C1' C2' : ℝ} {Ctime' : ℝ≥0} (hεcone : ε ≤ coneAccuracy) (hC20 : 0 ≤ C2')
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi)
@@ -302,14 +278,4 @@ theorem hanchor0_eventSlab_prod_star_P6WA2
 
 end ObservedHistory
 
-/-- consumer（G4）：`c⋆` 版 ⇒ ∀ `c` 版（`hstayLoc Rad B c⋆` 特化）。 -/
-example : type_of% @ObservedHistory.hanchor0_eventSlab_prod_P6WA2.{u} := by
-  intro ε C1' C2' Ctime' hεcone hC20 phi hphi K j t hjt htj D θcap T₀ p δb records yG hcan hpar
-    hθcap hpinch hnot hT₀ hRt Kh hKh σ hσ y hyG R hRpos hRn hRlt κd hκd hvolK Tn aSeed haT hsT has
-    pT seedTrace L hL Cg hCg hgood hwin hdistW hstayLoc
-  exact @ObservedHistory.hanchor0_eventSlab_prod_star_P6WA2.{u} ε C1' C2' Ctime' hεcone hC20 phi
-    hphi K j t hjt htj D θcap T₀ p δb records yG hcan hpar hθcap hpinch hnot hT₀ hRt Kh hKh σ hσ y
-    hyG R hRpos hRn hRlt κd hκd hvolK Tn aSeed haT hsT has pT seedTrace L hL Cg hCg hgood hwin
-    hdistW (fun Rad B => hstayLoc Rad B _)
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -2,14 +2,6 @@ import DifferentialGeometry.Analysis.Elliptic.Planar.AnalyticNodalJetsR3AW
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import Mathlib.Analysis.SpecialFunctions.Complex.Arg
 
-/-!
-# R3a-ω（`_R3AW`）F2a：角函数 ODE 层
-
-`g(θ) = cos θ ξ₀ + sin θ ξ₁` 上对称多线性型的对角值 `φ(θ) = S(g(θ), …, g(θ))`：若主部调和条件
-`S(ξ₀, ξ₀, h^{k-2}) + S(ξ₁, ξ₁, h^{k-2}) = 0`（`∀ h`）成立，则 `φ'' = -k² φ`；该 ODE 的解是
-`a cos kθ + b sin kθ`，非零时平移后为 `A sin (k t)`。纯多线性 + 一元微积分，不涉及 elliptic 方程。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -19,10 +11,8 @@ open scoped Topology ContDiff
 
 namespace DifferentialGeometry.Analysis
 
-/-- 平面上以 `ξ₀ ξ₁` 为基的「圆」`θ ↦ cos θ ξ₀ + sin θ ξ₁`。 -/
 def circR3AW (ξ₀ ξ₁ : ℂ) (θ : ℝ) : ℂ := Real.cos θ • ξ₀ + Real.sin θ • ξ₁
 
-/-- 圆的速度 `-sin θ ξ₀ + cos θ ξ₁`。 -/
 def circVelR3AW (ξ₀ ξ₁ : ℂ) (θ : ℝ) : ℂ := -Real.sin θ • ξ₀ + Real.cos θ • ξ₁
 
 theorem hasDerivAt_circ_R3AW (ξ₀ ξ₁ : ℂ) (θ : ℝ) :
@@ -40,7 +30,6 @@ theorem hasDerivAt_circVel_R3AW (ξ₀ ξ₁ : ℂ) (θ : ℝ) :
   rw [e]
   exact h
 
-/-- 旋转下 `Σ_l B(ξ_l, ξ_l)` 不变（`B` 为 `Fin.cons` 前两槽的双线性型）。 -/
 theorem trace_rotate_R3AW {n : ℕ} (S : ContinuousMultilinearMap ℝ (fun _ : Fin (n + 2) => ℂ) ℝ)
     (ξ₀ ξ₁ : ℂ) (r : Fin n → ℂ) (θ : ℝ) :
     S (Fin.cons (circR3AW ξ₀ ξ₁ θ) (Fin.cons (circR3AW ξ₀ ξ₁ θ) r)) +
@@ -75,7 +64,6 @@ theorem cons_cons_const_R3AW {n : ℕ} (g : ℂ) :
     | zero => simp
     | succ l => simp
 
-/-- 角函数 `φ(θ) = S(g(θ)^k)` 满足 `φ'' = -k² φ`（`k = n + 2`，调和条件 `hharm`）。 -/
 theorem angular_ode_R3AW {n : ℕ}
     (S : ContinuousMultilinearMap ℝ (fun _ : Fin (n + 2) => ℂ) ℝ)
     (hS : ∀ (σ : Equiv.Perm (Fin (n + 2))) (v : Fin (n + 2) → ℂ), S (v ∘ σ) = S v)
@@ -124,7 +112,6 @@ theorem hasDerivAt_sin_mul_R3AW (k θ : ℝ) :
   have h := ((hasDerivAt_id θ).const_mul k).sin
   simpa using h
 
-/-- `φ'' = -k² φ` 的唯一解（能量法）。 -/
 theorem ode_solution_R3AW {k : ℝ} (hk : 0 < k) {φ φ₁ : ℝ → ℝ}
     (h1 : ∀ θ, HasDerivAt φ (φ₁ θ) θ) (h2 : ∀ θ, HasDerivAt φ₁ (-(k ^ 2) * φ θ) θ) (θ : ℝ) :
     φ θ = φ 0 * Real.cos (k * θ) + φ₁ 0 / k * Real.sin (k * θ) := by
@@ -174,7 +161,6 @@ theorem ode_solution_R3AW {k : ℝ} (hk : 0 < k) {φ φ₁ : ℝ → ℝ}
   simp only [E] at hEθ
   linarith
 
-/-- `a cos x + b sin x = A sin (x + α)`：把非零 `(a, b)` 写成 `A sin` 形，平移 `θ₀` 吸收相位。 -/
 theorem sin_form_R3AW {a b k : ℝ} (hk : 0 < k) (hab : a ≠ 0 ∨ b ≠ 0) :
     ∃ θ₀ A : ℝ, 0 < A ∧ ∀ t : ℝ,
       a * Real.cos (k * (θ₀ + t)) + b * Real.sin (k * (θ₀ + t)) = A * Real.sin (k * t) := by

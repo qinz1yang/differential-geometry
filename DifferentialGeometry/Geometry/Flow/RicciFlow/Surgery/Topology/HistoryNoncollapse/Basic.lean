@@ -1,24 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryParabolicBall.Defs
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryRestriction
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceLocalChart
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryParabolicBall
+import DifferentialGeometry.Geometry.Metric.Distance.Ball
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreTower
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalNeighborhoodInduction
-
-/-!
-# S-CH11-SHIM shim for `Surgery.Topology.HistoryNoncollapse.Basic` (not a copy of the astra file)
-
-Jui-Hui's chapter-11 branch (`gc/juihuichung/chapter11-astra-20261005`) split this
-module out of the fat W8 module(s) below.  In this tree the host module(s) still
-contain every public declaration of the astra file with the same signature, so this
-shim only re-exports them: the import lines are those of the astra file verbatim,
-plus an import of the host.  Modules copied verbatim from astra that import this
-path then compile unchanged, without duplicate declarations.
-The only declarations are the two `private` helpers of the astra file; they must live
-in *this* module because astra users write
-`open private ... from ...HistoryNoncollapse.Basic`.  The public declarations are the
-host's.  No new public declaration here.
-
-Host module(s) (prefix `DifferentialGeometry.Geometry.Flow.RicciFlow.` omitted):
-  `Surgery.Topology.CanonicalNeighborhoodInduction`
--/
 
 set_option autoImplicit false
 noncomputable section
@@ -26,7 +11,7 @@ open Set
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff NNReal ENNReal
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 namespace RetainedCoreHistory
 variable {P₀ : OrientedThreeStage.{u}} (H : RetainedCoreHistory.{u})
@@ -79,4 +64,4 @@ private theorem volume_lower_bound_of_stage_index {κ ρ t₀ : ℝ} (hH : H.Non
 
 end RetainedCoreHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

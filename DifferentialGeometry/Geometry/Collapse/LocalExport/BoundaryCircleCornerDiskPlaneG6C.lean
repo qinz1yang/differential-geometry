@@ -1,16 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleCornerIndependenceG6CApplications
 import DifferentialGeometry.Topology.Ehresmann.SlicePlaneG6C
 
-/-!
-# G6c corners: the tangent plane of the edge disk (lane O-G6C, G2i)
-
-`BoundaryGaf02ChainE.exists_edgeDiskPlane_G6C`: at a point `p` of the edge source `X₂` there is a
-plane `P ⊆ T_pW` (the tangent plane of the whole edge disk through `p`, from the edge chart
-`WF.edge_chart`) on which `df₂` vanishes, and on which the differential of every function constant
-on the edge disk vanishes. Consumer: `BoundaryGaf02ChainE.surjective_zeroDefFn_height_of_disk_G6C`
-(corner independence at a rim point whose whole edge disk lies in a zero face).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -18,8 +8,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -51,7 +41,6 @@ namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-/-- **The tangent plane of the edge disk.** -/
 theorem exists_edgeDiskPlane_G6C {Bs : BoundaryGaf02BasesV2 C.toChain}
     (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) {p : W.Carrier} (hp : p ∈ Bs.source 1) :
     ∃ P : Submodule ℝ (TangentSpace W.model p), Module.finrank ℝ P = 2 ∧

@@ -64,7 +64,6 @@ private theorem thin_chart_transHomeomorph
     DifferentialGeometry.isLocalDiffeomorph_comp (f := A) (g := e) he hA
   exact ⟨B.toPartialDiffeomorph (hB.isLocalDiffeomorphOn B.source), rfl⟩
 
-
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem exists_normalizedUniversalCoverThinRegionCharts :

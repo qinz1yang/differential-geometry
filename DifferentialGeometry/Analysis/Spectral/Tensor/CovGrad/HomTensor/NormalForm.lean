@@ -11,7 +11,6 @@ noncomputable section
 open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
-
 namespace DifferentialGeometry
 namespace Geometry
 namespace Connection
@@ -40,7 +39,6 @@ def CovariantOperatorNormalForm (g : SmoothRiemannianMetric I M) (r d : ℕ)
           homTensorRSFieldApply (I := I) (M := M) g r (rr + k) (rr + d + p) (Q k)
             (iteratedCovGrad g r rr k W)
 
-
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem covariantOperatorNormalForm_zero (g : SmoothRiemannianMetric I M) (r d : ℕ)
@@ -52,7 +50,6 @@ theorem covariantOperatorNormalForm_zero (g : SmoothRiemannianMetric I M) (r d :
   refine ⟨fun k => match k with | 0 => Q₀ | (_ + 1) => 0, fun W => ?_⟩
   rw [hbase W, Finset.sum_range_one]
   rfl
-
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem covGrad_sum_homTensorRSFieldApply_iteratedCovGrad (g : SmoothRiemannianMetric I M) (r d p rr : ℕ)
@@ -77,7 +74,6 @@ theorem covGrad_sum_homTensorRSFieldApply_iteratedCovGrad (g : SmoothRiemannianM
       iteratedCovGrad g r rr (k + 1) W from (iteratedCovGrad_succ g r rr k W).symm]
   rfl
 
-
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem castRankCc_homTensorRSFieldApply_iteratedCovGrad_covGrad (g : SmoothRiemannianMetric I M)
@@ -101,7 +97,6 @@ theorem castRankCc_homTensorRSFieldApply_iteratedCovGrad_covGrad (g : SmoothRiem
   refine HEq.trans ?_ (iteratedCovGrad_covGrad_comm_heq g r rr k W)
   exact castCcTensorRank_heq g r (by omega : (rr + 1) + k = rr + (k + 1))
     (iteratedCovGrad g r (rr + 1) k (covGrad g r rr W))
-
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem covariantOperatorNormalForm_succ (g : SmoothRiemannianMetric I M) (r d : ℕ)
@@ -175,7 +170,6 @@ theorem covariantOperatorNormalForm_succ (g : SmoothRiemannianMetric I M) (r d :
       (iteratedCovGrad g r rr k W)) p]
   simp only [iteratedCovGrad_zero]
   abel
-
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem covariantOperatorNormalForm_of_base (g : SmoothRiemannianMetric I M) (r d : ℕ)

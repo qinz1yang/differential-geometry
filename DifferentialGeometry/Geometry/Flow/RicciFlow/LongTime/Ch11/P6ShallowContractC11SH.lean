@@ -2,36 +2,13 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.Crossing
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BcadSliceOpenCond_P6L3
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6AlphaSecondScaleC11AL
 
-/-!
-# 浅窗 SLT 的合同骨架（O-CH11-SHALLOW，后缀 `_C11SH`）
-
-设计：`docs/geometrization/chapter8/design-C11-shallow-20261007.md`。依据 R-C11-10 D-17–D-20、
-alpha addendum3 R1–R10、DD10 B-REPORT B4–B6。**本文件不证浅窗 SLT**（D-18：SHALLOW 设计先行），
-只登记 `def … : Prop` 合同与无占位证明的接线；都不是闭合声明，端点口径不变（`{A12′}`）。
-
-* `ShallowBcadC_C11SH`（目标 T0）= driver `exists_subseq_forall_depthExtendable_bcadC_P6L2` 的
-  `hbcadC` binder 逐字：`C = C(A, Dd)` 在 `φ σ′ Dw T K` 之前，余量 `T + σ′ > 0` 任意小。
-  consumer `depthExtendable_of_shallowBcadC_C11SH`：把它喂 driver（INTEGRATION-ONLY）。
-* `ShallowSliceRC_C11SH`（目标 T1）= `hbcadC_of_slice_dichotomy_open_P6L3` 的 `hsliceRC` 前件逐字；
-  `shallowBcadC_of_sliceRC_C11SH`：T1 ⇒ T0（P6L3 已证，INTEGRATION-ONLY）。
-* `HgoodCg_C11SH Cg`：P6R2 `hgood` 的阈值 `4 R` 换成 `Cg R`；`HgoodCg_C11SH.mono`（`Cg ≤ Cg′`）。
-  `SecondScaleCg_C11SH Cg` = G1 结论（`max 1 (Cg/η)`）。`Cg = 4` 由 G1 `hgood_secondScale_C11AL`
-  给出（`secondScaleCg_four_C11SH`）；**`Cg = 8` 未付**（G1 在 L147 写死 `4 R`，须另实例化）。
-* `SliceLocalization_C11SH`（输入 I1 的切片层：driver 已控 traced region 上的 seed-distance 闭合，
-  余量 `Lsmall`，下游要 `2 Lsmall ≤ L`）。
-* `SecondScaleSurvival_C11SH Cg θ`（输入 I2 的存活部分 = A3 的 b → 0 义务）：坏点 `w`
-  （`q = R(v, w) ≥ 2 Cg R_n`，离低曲率 trace 点 `< Dd/√R_n`）有**实际** backward trace 到
-  `v − θ/q`，或落在 cap alternative `capAlt`。前件**不含** `b·q/R_n ≥ B`（D-18 (i)）。
-  `SecondScaleSurvival_C11SH.mono`：`θ ≤ θ′` 时深的推浅的。
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -44,9 +21,6 @@ open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metri
 open DifferentialGeometry.CheegerGromovCompactness
 open Perelman.CanonicalNeighborhood.FiniteHorn
 
-/-- **目标 T0（`_C11SH`）**：driver `exists_subseq_forall_depthExtendable_bcadC_P6L2` 的 `hbcadC`
-binder 逐字（`Local/CrossingDepthExtension2C_P6L2.lean:132–153`）。量词序
-`∀ A Dd ∃ C ∀ φ σ′ Dw T K`：`C` 在余量 `T + σ′` 与 traced bound `K` 之前。 -/
 def ShallowBcadC_C11SH (Hs : ℕ → ObservedHistory.{u}) (ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon)
     (ys : ∀ n, ((Hs n).stageAt (ts n)).Carrier) (R : ℕ → ℝ) : Prop :=
   ∀ A Dd : ℝ, 0 < A → 0 < Dd → ∃ C : ℝ, ∀ φ : ℕ → ℕ, StrictMono φ →
@@ -72,8 +46,6 @@ def ShallowBcadC_C11SH (Hs : ℕ → ObservedHistory.{u}) (ts : ∀ n, Icc (0 : 
         metricScalarAt ((Hs n).stageMetric ((Hs n).activeStage v) v)
             (tr₂.point ((Hs n).activeStage v) le_rfl ((Hs n).activeStage_mono hvt)) ≤ C * R n
 
-/-- **consumer（INTEGRATION-ONLY）**：driver 的其余 binder 逐字 + `ShallowBcadC_C11SH` ⇒ 任意深度
-depth-extendable 子列。证明 = driver 本身（`hbcadC := hS`，定义展开）。 -/
 theorem depthExtendable_of_shallowBcadC_C11SH
     (Hs : ℕ → ObservedHistory.{u}) (ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon)
     (ys : ∀ n, ((Hs n).stageAt (ts n)).Carrier) (R : ℕ → ℝ) (hR : ∀ n, 0 < R n)
@@ -178,12 +150,6 @@ theorem depthExtendable_of_shallowBcadC_C11SH
   exists_subseq_forall_depthExtendable_bcadC_P6L2 Hs ts ys R hR hRlim hsurvive hanchor0 hextend
     hr₀ hw hseed hκ ρnc hradii hkappa hPhi hpinch hε hεX hεN hqs hwitC hqcan hderivC hS
 
-/-- **输入 I2 的存活部分（`_C11SH`；A3 的 b → 0 义务，PROVISIONAL 合同）**：对 driver 的每个 traced
-配置（与 T0 同一量词序，`θ` 在最前），切片 `v = σ + σ′/R` 上离低曲率 trace 点（`R ≤ A R_n`）
-`< Dd/√R_n` 的每个坏点 `w`（`q = R(v, w) ≥ 2 Cg R_n`），要么有**实际** backward trace 到
-`v − θ/q`（二次尺度历史深度 `q (v − a) ≥ θ`），要么 `capAlt n v w`（records / 年龄 / 空间窗口的
-cap alternative；`capAlt` 须实例化为 `CapWindowPoint` 形，不得取平凡谓词）。前件不含
-`b·q/R_n ≥ B`；`b = T + σ′` 只在 `∀ᶠ n` 的门槛里出现。 -/
 def SecondScaleSurvival_C11SH (Cg θ : ℝ) (Hs : ℕ → ObservedHistory.{u})
     (ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon) (ys : ∀ n, ((Hs n).stageAt (ts n)).Carrier)
     (R : ℕ → ℝ)
@@ -212,8 +178,6 @@ def SecondScaleSurvival_C11SH (Cg θ : ℝ) (Hs : ℕ → ObservedHistory.{u})
             ((Hs n).activeStage_mono hav) w)) ∨
         capAlt n v w
 
-/-- **深推浅（`_C11SH`）**：`θ ≤ θ′` 时 `SecondScaleSurvival_C11SH Cg θ′ ⇒ … Cg θ`（`0 < Cg`、
-`0 < R n`）。浅窗 kernel 只需固定的 `θ_*`；保留 TP:55 深窗则需 `∀ θ`（设计 §3）。 -/
 theorem SecondScaleSurvival_C11SH.mono {Cg θ θ' : ℝ} {Hs : ℕ → ObservedHistory.{u}}
     {ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon} {ys : ∀ n, ((Hs n).stageAt (ts n)).Carrier}
     {R : ℕ → ℝ}
@@ -236,9 +200,6 @@ section SliceSlot
 open Set Function Filter
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 
-/-- **目标 T1（`_C11SH`）**：`hbcadC_of_slice_dichotomy_open_P6L3` 的 `hsliceRC` 前件逐字
-（`Local/BcadSliceOpenCond_P6L3.lean:37–73`；`QB Dcap D₂` 只依赖 `(A, Dd)`，在 `φ σ₁ σ₂ Dw T Kc`
-之前）。 -/
 def ShallowSliceRC_C11SH (η₃ Lc : ℝ) (Kh : ℕ → ObservedHistory.{u})
     (σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon) (y : ∀ n, ((Kh n).stageAt (σ n)).Carrier)
     (R : ℕ → ℝ) : Prop :=
@@ -280,7 +241,6 @@ def ShallowSliceRC_C11SH (η₃ Lc : ℝ) (Kh : ℕ → ObservedHistory.{u})
                     ((Q.val.metric τw).restrictOpen (standardCapWindow D₂))
                     (StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < η₃)
 
-/-- **T1 ⇒ T0（INTEGRATION-ONLY）**：= `hbcadC_of_slice_dichotomy_open_P6L3`（定义展开）。 -/
 theorem shallowBcadC_of_sliceRC_C11SH :
     ∃ η₃ Cup Lc : ℝ, 0 < η₃ ∧ 0 < Cup ∧ 0 < Lc ∧
     ∀ (Kh : ℕ → ObservedHistory.{u}) (σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
@@ -296,10 +256,8 @@ section HgoodSlot
 
 open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-/-- **`Cg`-参数化的 selection `hgood`（`_C11SH`）**：P6R2 / G1 的 `hgood` 合取项逐字，只把阈值
-`4 * R n` 换成 `Cg * R n`（D-18：新分析定理须明确覆盖 `Cg ∈ {4, 8}`）。 -/
 def HgoodCg_C11SH (Cg : ℝ) (Kh : ℕ → ObservedHistory.{u})
     (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
@@ -321,8 +279,6 @@ def HgoodCg_C11SH (Cg : ℝ) (Kh : ℕ → ObservedHistory.{u})
       Cg * R n ≤ metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage v) v) z →
       (Kh n).HasSpatialCanonicalTimeControl eps C1 C2 Ctime v z
 
-/-- **G1 结论的 `Cg` 版（`_C11SH`）**：`hgood_secondScale_C11AL` 的结论逐字，只把二次尺度下界
-`max 1 (4 / η)` 换成 `max 1 (Cg / η)`。 -/
 def SecondScaleCg_C11SH (Cg : ℝ) (Kh : ℕ → ObservedHistory.{u})
     (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
@@ -356,9 +312,6 @@ def SecondScaleCg_C11SH (Cg : ℝ) (Kh : ℕ → ObservedHistory.{u})
       η * q ≤ metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage v) v) z →
       (Kh n).HasSpatialCanonicalTimeControl eps C1 C2 Ctime v z
 
-/-- **输入 I1 的切片层（`_C11SH`，PROVISIONAL 合同）**：driver 已控的 traced region 上，切片
-`v = σ + σ′/R` 处离 trace 点 `< Dd/√R_n` 的点 `w` 的 seed-distance 闭合，余量 `Lsmall n`
-（下游要 `Lsmall → ∞`、`2 Lsmall ≤ L`，即 `L_small < L_good`）。只用 traced region，不用 hscalU。 -/
 def SliceLocalization_C11SH (Kh : ℕ → ObservedHistory.{u})
     (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
@@ -396,22 +349,17 @@ variable {Kh : ℕ → ObservedHistory.{u}} {Tn aSeed σ : ∀ n, Icc (0 : ℝ) 
     ((Kh n).activeStage (Tn n)) ((Kh n).activeStage_mono (haT n)) (pT n)}
   {y : ∀ n, ((Kh n).stageAt (σ n)).Carrier} {R L : ℕ → ℝ} {eps C1 C2 : ℝ} {Ctime : ℝ≥0}
 
-/-- **阈值单调（`_C11SH`）**：`Cg ≤ Cg′`、`0 ≤ R n` ⇒ `HgoodCg Cg ⇒ HgoodCg Cg′`（阈值越高，前提越弱）。
-故 `Cg = 8` 的输入比 `Cg = 4` 弱：对 `Cg = 8` 证出的分析定理覆盖 `Cg = 4`，反之不然。 -/
 theorem HgoodCg_C11SH.mono {Cg Cg' : ℝ} (hCg : Cg ≤ Cg') (hR : ∀ n, 0 ≤ R n)
     (h : HgoodCg_C11SH Cg Kh Tn aSeed σ haT hsT has pT seedTrace y R L eps C1 C2 Ctime) :
     HgoodCg_C11SH Cg' Kh Tn aSeed σ haT hsT has pT seedTrace y R L eps C1 C2 Ctime :=
   fun n v hav hvs hvL z hz hRz =>
     h n v hav hvs hvL z hz ((mul_le_mul_of_nonneg_right hCg (hR n)).trans hRz)
 
-/-- **consumer（`Cg = 4`，INTEGRATION-ONLY）**：G1 `hgood_secondScale_C11AL` 即
-`HgoodCg_C11SH 4 ⇒ SecondScaleCg_C11SH 4`（定义展开）。`Cg = 8` 无对应 producer（OPEN）。 -/
 theorem secondScaleCg_four_C11SH (hR : ∀ n, 0 < R n) (hL : Tendsto L atTop atTop)
     (h : HgoodCg_C11SH 4 Kh Tn aSeed σ haT hsT has pT seedTrace y R L eps C1 C2 Ctime) :
     SecondScaleCg_C11SH 4 Kh Tn aSeed σ haT hsT has pT seedTrace y R L eps C1 C2 Ctime :=
   hgood_secondScale_C11AL Kh Tn aSeed σ haT hsT has pT seedTrace y R L hR hL h
 
-/-- **consumer（`Cg`：4 ⇒ 8）**：P6R2 输出（`Cg = 4`）蕴含 `Cg = 8` 版的 `hgood`。 -/
 theorem hgoodCg_eight_of_four_C11SH (hR : ∀ n, 0 ≤ R n)
     (h : HgoodCg_C11SH 4 Kh Tn aSeed σ haT hsT has pT seedTrace y R L eps C1 C2 Ctime) :
     HgoodCg_C11SH 8 Kh Tn aSeed σ haT hsT has pT seedTrace y R L eps C1 C2 Ctime :=
@@ -421,4 +369,4 @@ end HgoodSlot
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

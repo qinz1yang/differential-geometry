@@ -2,19 +2,12 @@ import DifferentialGeometry.Geometry.Metric.Approximation.OriginalRadialSplittin
 import DifferentialGeometry.Geometry.Metric.Approximation.ZeroStratumSmallCoreCover
 import DifferentialGeometry.Geometry.Metric.Scaling.RescaleComposition
 
-/-!
-# The original radial splitting on selected closed shells
-
-This is the splitting clause of LC80 item 3, with the original selected center and scale.
-The output uses ρ(q)⁻¹ times the original distance, with its exact centered radial coordinate.
--/
-
 set_option autoImplicit false
 
 open Set Metric
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 universe u v
 
@@ -89,4 +82,4 @@ theorem original_radial_selected_shell_export {n : ℕ} (hn : 1 ≤ n)
   rw [heq] at hpack
   exact hpack
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

@@ -8,10 +8,10 @@ noncomputable section
 
 open Set Filter Manifold Bundle
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.MetricCutCapEvent
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.MetricCutCapEvent
 
 universe u
 variable {P Q : OrientedThreeStage.{u}} {a s b : ℝ} (E : MetricCutCapEvent P Q a s)
@@ -26,7 +26,6 @@ private local instance : IsManifold ThreeModel 1 E.incoming.terminalRegularOpen 
 
 private local instance (W : TopologicalSpace.Opens E.incoming.terminalRegularOpen) :
     IsManifold ThreeModel 1 W := IsManifold.of_le (n := ∞) (by decide)
-
 
 theorem exists_survivor_solution_across_event
     (G : Q.IncomingSlab s b) (hmetric : G.flow.base.metric s = E.outputMetric)
@@ -116,4 +115,4 @@ theorem exists_survivor_solution_across_event
     fun m x => metricTensorField_iteratedDerivWithin_eq_of_ricciFlow gL S.base.metric
       hcs hsd hleft hright hpdeL hpdeR hmatch m x⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.MetricCutCapEvent
+end DifferentialGeometry.RicciFlow.Surgery.Topology.MetricCutCapEvent

@@ -4,12 +4,12 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.VolumeBridgeMa
 set_option autoImplicit false
 noncomputable section
 open Set MeasureTheory DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open GC.LongTime
+open DifferentialGeometry.Integral.Measure DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.LongTime
 open scoped ENNReal
 universe u
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 private local instance sigmaCompactTRO_LM {Q : OrientedThreeStage.{u}} {a s : ℝ}
     (G : Q.IncomingSlab a s) : SigmaCompactSpace G.terminalRegularOpen :=
@@ -27,7 +27,6 @@ theorem vol_transport_S10 {A B : OrientedThreeStage.{u}} (h : A = B) {m1 : A.Met
 
 variable {P : OrientedThreeStage.{u}} {g : P.Metric}
 
-/-- Volume at time `a` is the same whether read in `observe a` or in `observe b`, `a ≤ b`. -/
 theorem slice_vol_eq_S10 (O : ObservationTower P g) (a b : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) (hab : a ≤ b) :
     (riemannianVolumeMeasure ThreeModel ((O.observe a ha).stage (Fin.last (O.observe a ha).eventCount)).Carrier
       ((O.observe a ha).stageMetric (Fin.last (O.observe a ha).eventCount) a) univ).toReal =
@@ -49,8 +48,7 @@ theorem slice_vol_eq_S10 (O : ObservationTower P g) (a b : ℝ) (ha : 0 ≤ a) (
     exact hme
   rw [vol_transport_S10 hst' hme']
 
-/-- `hBLate` (VB-B for late events only): all events at time `≥ T` have the volume input. -/
-theorem normalized_volume_bounded_of_lateEventBound_S10 {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ}
+theorem normalized_volume_bounded_of_lateEventBound_S10 {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ}
     (Hp : AnalyticSurgeryProfile F δ)
     (hBLate : ∃ T : ℝ, ∀ n (i : Fin (F.tower.history n).eventCount),
       T ≤ (F.tower.history n).toHistory.time i.succ →
@@ -124,7 +122,7 @@ theorem normalized_volume_bounded_of_lateEventBound_S10 {F : GC.Interface.RawSur
           rw [ENNReal.ofReal_mul (pow_nonneg (Real.sqrt_nonneg _) _), ENNReal.ofReal_pow (Real.sqrt_nonneg _)]
       _ ≤ ENNReal.ofReal (M1 + D + 1) := ENNReal.ofReal_le_ofReal hreal
   by_cases hcase : s.time ≤ B1
-  · -- early slice: bound inside the single history `HS`
+  ·
     have hbound : (sliceTotalVolume_S10 s).toReal ≤ M1 := by
       have h1 := slice_vol_eq_S10 F.observation s.time B1 ht.le hB1pos.le hcase
       have h2 := history_slice_bound_S10 HS hc hltS hRevS (hRfinS hltS) s.time
@@ -146,7 +144,7 @@ theorem normalized_volume_bounded_of_lateEventBound_S10 {F : GC.Interface.RawSur
       have h1 : (Real.sqrt s.time⁻¹) ^ 3 * M1 ≤ 1 * M1 := mul_le_mul_of_nonneg_right hsq hM1nn
       linarith only [h1, hDnn]
     exact finish hle hreal
-  · -- late slice: chain from time `B1`
+  ·
     let n := Nat.ceil s.time
     let H := (F.tower.history n).toHistory
     have hHhorizon : H.horizon = (n : ℝ) := F.observation.horizon_eq n
@@ -197,4 +195,4 @@ theorem normalized_volume_bounded_of_lateEventBound_S10 {F : GC.Interface.RawSur
     have hle : sliceTotalVolume_S10 s ≤ ENNReal.ofReal (W0 / (B1 + c) ^ (3 / 2 : ℝ) * (s.time + c) ^ (3 / 2 : ℝ)) := hle_of hb1
     exact finish hle (by linarith only [hreal, hM1nn])
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

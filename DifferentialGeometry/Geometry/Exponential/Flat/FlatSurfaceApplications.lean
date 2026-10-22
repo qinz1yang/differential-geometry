@@ -1,16 +1,6 @@
 import DifferentialGeometry.Geometry.Exponential.Flat.SegmentShift
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.TranslationExclusion
 
-/-!
-# Consumers of SF4(a)–(b)
-
-* `flat_false_of_endpoint_interval_model`: LFR23's torus exclusion for a SMOOTH complete flat
-  orientable surface — SF-B's segment-shift producer feeds W4-F7c's `false_of_translation_of_lt`.
-  (LFR23's own binding needs the same producer for the `C^m` metric `k`: lane SF-FT.)
-* `isZLattice_intSpan_euclidean`: the plane-lattice lemma on the standard lattice `ℤ²` of the
-  Euclidean plane (cocompactness via `ZSpan.fract`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -35,8 +25,6 @@ variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 variable [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
 
-/-- LFR23's torus exclusion, smooth flat form: a complete flat orientable smooth surface with a
-segment of length `5` from `z₀` carries no based interval model of distortion `δ < 5/3`. -/
 theorem flat_false_of_endpoint_interval_model (hdim : Module.finrank ℝ E = 2) [ConnectedSpace M]
     (o : DifferentialGeometry.ManifoldOrientation I M 2)
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
@@ -57,7 +45,6 @@ end DifferentialGeometry.Geometry.Riemannian.Exponential
 
 namespace DifferentialGeometry.Geometry.FlatSurface
 
-/-- Concrete consumer of the lattice lemma: the standard `ℤ²` in the Euclidean plane. -/
 theorem isZLattice_intSpan_euclidean :
     IsZLattice ℝ (Submodule.span ℤ (Set.range (EuclideanSpace.basisFun (Fin 2) ℝ).toBasis)) := by
   let b := (EuclideanSpace.basisFun (Fin 2) ℝ).toBasis
@@ -66,7 +53,6 @@ theorem isZLattice_intSpan_euclidean :
   rw [← ZSpan.fract_apply]
   exact ZSpan.norm_fract_le b y
 
-/-- Concrete consumer of the planar translation lemma: a nonzero translation of the plane. -/
 theorem translation_apply_eq_add_example (c : EuclideanSpace ℝ (Fin 2)) (hc : c ≠ 0)
     (y : EuclideanSpace ℝ (Fin 2)) :
     (AffineIsometryEquiv.constVAdd ℝ (EuclideanSpace ℝ (Fin 2)) c) y =

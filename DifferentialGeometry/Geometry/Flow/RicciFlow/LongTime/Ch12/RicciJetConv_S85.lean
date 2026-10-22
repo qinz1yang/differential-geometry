@@ -2,22 +2,13 @@ import DifferentialGeometry.Geometry.Curvature.RicciNonnegativeConvergence
 
 set_option autoImplicit false
 
-/-!
-# CH12-S85 / G2a: `Ric` and `g(V,V)` are continuous under `C²` metric-jet convergence at a point
-
-Quantitative form (adapting `ricciTensor_nonnegative_of_local_metric_jet_convergence`): if
-`metricDerivNorm a u G G q < δ` for `a ≤ 2`, then `|Ric_u(v,v) − Ric_G(v,v)| < ε'` and
-`|u(v,v) − G(v,v)| < ε'`.  This turns the terminal `C^a` convergence of the flow metrics at an event
-time into pointwise convergence of the vector defect.
--/
-
 noncomputable section
 open Set Filter Bundle Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff BigOperators Topology ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 section JetConv
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -90,4 +81,4 @@ theorem ricci_inner_close_of_jet_S85 (G : SmoothRiemannianMetric I M) (q : M)
   nlinarith [hGnn v]
 
 end JetConv
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

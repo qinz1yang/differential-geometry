@@ -7,7 +7,7 @@ noncomputable section
 open Set
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -62,7 +62,6 @@ structure InitialTerminalRegion (D : OneStepIncoming.{u}) (ε Λ : ℝ) where
     metricScalarAt D.terminal.metric
       ⟨((core c).sphere b y).1, core_terminal c ((core c).sphere b y).2⟩ ≤
         Λ * (coreRadius ^ 2)⁻¹
-
 
 namespace TerminalNeckFrontier
 
@@ -131,8 +130,6 @@ theorem scalar_gt_on_core_frontier (c : {c // c ∈ R.component})
   have hxcore : x.1 ∈ (R.core c).region := (R.core c).compact.isClosed.frontier_subset hx
   have hcomp : ConnectedComponents.mk x = c.1 := R.core_component c ⟨x.1, hxcore⟩
   exact hx.2 (R.low_mem_interior c x hcomp hscalar)
-
-
 
 theorem low_mem_component {x : D.slab.terminalRegularOpen}
     (hx : metricScalarAt D.terminal.metric x ≤ (R.coreRadius ^ 2)⁻¹) :
@@ -218,7 +215,6 @@ theorem inv_sq_le_mul_inv_sq {Λ r : ℝ} (hΛ : 1 ≤ Λ) :
   have h : (1 : ℝ) * (r ^ 2)⁻¹ ≤ Λ * (r ^ 2)⁻¹ :=
     mul_le_mul_of_nonneg_right hΛ (inv_nonneg.mpr (sq_nonneg r))
   simpa using h
-
 
 structure HasInitialTerminalRegion (τ : ℝ) where
   tau_pos : 0 < τ
@@ -327,5 +323,4 @@ theorem exists_pos_forall_le_of_finite {ι : Type u} [Finite ι] (f : ι → ℝ
     obtain ⟨j, -, hj⟩ := Finset.exists_min_image Finset.univ f Finset.univ_nonempty
     exact ⟨f j, hf j, fun i => hj i (Finset.mem_univ i)⟩
 
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

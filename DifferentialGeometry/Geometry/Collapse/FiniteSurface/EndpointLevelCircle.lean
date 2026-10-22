@@ -2,21 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.FiniteSurface.EndpointLevels
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.RegularLevelCircle
 import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.Finite.LocalizedDistanceSmoothing
 
-/-!
-# LFR23: every distance level `{r = a}`, `a ∈ [1, 9]`, is a Jordan circle
-
-Blueprint LFR23 (master207A:26745): "each level is a compact one-manifold … this level, and every
-level in `[1, 9]`, is one circle". Route (sheet-CMS-C, LFR23 (iii)): the distance `r` is not smooth,
-so the circle structure comes from a smooth cross-section of the SAME outward flow:
-* LFR02 (`exists_localized_distance_smoothing_lfr02`, `ε = 1`) gives `F`, smooth near
-  `3/4 ≤ r ≤ 91/10`, `|F - r| < 1/100`, `dF ≈ -⟨v, ·⟩`; with `|V| < 2` and `⟨V, v⟩ < -3/4` this gives
-  `dF(V) > 1/2` (`add_mul_le_comp_flow_of_mvfderiv`: `F` increases at rate `1/2` along the flow);
-* in the band product `{r = 5} × [1, 9]` the function `F` is strictly increasing along every fibre,
-  so `{F = 5}` is a cross-section homeomorphic to `{r = 5}` (`exists_embedding_level_of_band_product`);
-* `{F = 5}` is a compact connected regular level, hence a Jordan circle (`exists_circle_of_regular_level`),
-  and so is every level `{r = a}` (the band product moves `{r = 5}` onto it).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -38,8 +23,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
 omit [IsManifold I ∞ M] in
-/-- **Rate of a smooth function along a flow.** If `F` is smooth on an open `W` and its derivative
-along the field is at least `κ` on `W`, then `F` grows at rate `κ` along orbit segments in `W`. -/
 theorem add_mul_le_comp_flow_of_mvfderiv {F : M → ℝ} {W : Set M} (hW : IsOpen W)
     (hF : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ F W) {Φ : ℝ → M → M} (hΦ0 : ∀ x, Φ 0 x = x)
     {V : (x : M) → TangentSpace I x}
@@ -83,9 +66,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [CompleteSpace M]
   {r : ℕ∞}
 
-/-- **LFR23: the distance levels are Jordan circles.** For `a ∈ [1, 9]` (and `δ ≤ 1/24000000`, a
-universal threshold), the level `{r = a}` is the image of a continuous injective map of the
-circle. -/
 theorem exists_circle_sphere_of_endpoint
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -103,10 +83,8 @@ theorem exists_circle_sphere_of_endpoint
   have hδ1 : δ ≤ 1 / 9600 := hδ'.trans (by norm_num)
   set η : M → ℝ := fun x => infDist x ({z₀} : Set M) with hη
   have hηd : ∀ x, η x = dist x z₀ := fun x => infDist_singleton
-  ---------------------------------------------------------------- the outward field and flow
   obtain ⟨V, -, hVR, O, hO, hAO, hOout, Φ, hΦ, hΦ0, hΦadd, hder, hrate, -, hspec, e, he1, -, he3,
     he4, -⟩ := exists_endpoint_field g hr hnorm hsec hδ hδ1 hq0 hqnn hdist hdense
-  ---------------------------------------------------------------- LFR02
   set U : Set M := {x | 1 / 2 < dist x z₀ ∧ dist x z₀ < 37 / 4} with hU
   set C : Set M := {x | 3 / 4 ≤ dist x z₀ ∧ dist x z₀ ≤ 91 / 10} with hC
   have hUo : IsOpen U :=
@@ -135,7 +113,6 @@ theorem exists_circle_sphere_of_endpoint
         exact (sqrt_inner_sub_lt_of_endpoint_band g hr hnorm hsec hδ (by linarith only [hδ']) hq0 hqnn hdist
           hdense hx₁ hx₂ hv hv').trans_le hsqrt) hCc hCU (e := 1 / 100) (by norm_num)
   have hFr' : ∀ x, |F x - η x| < 1 / 100 := hFr
-  ---------------------------------------------------------------- `dF(V) > 1/2`
   set W : Set M := OF ∩ O with hW
   have hWo : IsOpen W := hOF.inter hO
   have hdFV : ∀ y ∈ W, 1 / 2 ≤ mvfderiv I F y (V y) := by
@@ -152,7 +129,6 @@ theorem exists_circle_sphere_of_endpoint
     rw [h3] at h5
     nlinarith only [h5.1, h2, h4, Real.sqrt_nonneg (g.inner y (V y) (V y))]
   have hFrate := add_mul_le_comp_flow_of_mvfderiv hWo (hFs.mono inter_subset_left) hΦ0 hder hdFV
-  ---------------------------------------------------------------- the band `1 ≤ r ≤ 9`
   have hC₀W : ∀ x, η x ∈ Icc (1 : ℝ) 9 → x ∈ W ∩ ({z₀} : Set M)ᶜ := by
     intro x hx
     have hxd : dist x z₀ ∈ Icc (1 : ℝ) 9 := by rw [← hηd]; exact hx
@@ -187,7 +163,6 @@ theorem exists_circle_sphere_of_endpoint
       have h4 := congrArg (fun z : Icc (1 / 2 : ℝ) (37 / 4) => (z : ℝ)) h2
       exact h4
     exact Prod.ext h1 (Subtype.ext h3)
-  -- along each fibre, `F` increases strictly
   have hmono : ∀ p, StrictMono (fun s : Icc (1 : ℝ) 9 => F (e₁ (p, s))) := by
     intro p s s' hss'
     have hs := hIcc s.1 s.2
@@ -244,7 +219,6 @@ theorem exists_circle_sphere_of_endpoint
     change F (e (p, ⟨s.1, hs⟩) : M) < F (e (p, ⟨s'.1, hs'⟩) : M)
     rw [he1, he1]
     exact hF
-  ---------------------------------------------------------------- the cross-section `{F = 5}`
   have hFc : Continuous F := hFlip.continuous
   have hkey : ∀ (p : P) (s : Icc (1 : ℝ) 9), η (e₁ (p, s)) = s := fun p s =>
     he4 (p, ⟨s.1, hIcc s.1 s.2⟩)
@@ -276,7 +250,6 @@ theorem exists_circle_sphere_of_endpoint
       Prod.ext rfl (Subtype.ext (he3 y).symm)
     change (e ((e.symm y).1, ⟨η x, hIcc _ hx19⟩) : M) = x
     rw [hq, e.apply_symm_apply]
-  ---------------------------------------------------------------- `{F = 5}` is a Jordan circle
   have hPconn : ConnectedSpace P := by
     have h := (isPathConnected_sphere_of_endpoint g hr hnorm hsec hδ hδ1 hq0 hqnn hdist hdense
       (a := 5) ⟨by norm_num, by norm_num⟩).isConnected
@@ -292,7 +265,6 @@ theorem exists_circle_sphere_of_endpoint
     (hFs.mono inter_subset_left) (fun y hy => (hC₀W y (hlev19 y hy)).1)
     (fun y hy => ⟨V y, (lt_of_lt_of_le (by norm_num) (hdFV y (hC₀W y (hlev19 y hy)).1)).ne'⟩)
     hcpt hconn
-  ---------------------------------------------------------------- transport to `{r = a}`
   have hemb := (hc₀c.isClosedEmbedding hc₀i).isEmbedding
   set h₀ : P ≃ₜ range c₀ := hemb.toHomeomorph with hh₀
   have hmem₁ : ∀ z, c₁ z ∈ range c₀ := fun z => by rw [hrange0, ← hc₁r]; exact mem_range_self z

@@ -13,7 +13,7 @@ open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology ENNReal
-namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.StandardCap
 private abbrev ModelGE3 := EuclideanSpace ℝ (Fin 3)
 private abbrev ModelGIC := (𝓡 2).prod 𝓘(ℝ)
 private local instance {B : ℝ} {hB : 0 < B} : ChartedSpace ModelGE3 (InsertionQuotient hB) :=
@@ -200,4 +200,4 @@ theorem finiteFullPreparedMetric_positive_sectional {C : ℕ → ℝ}
     (finiteFullPreparedMetric_witness_inner I hδ f hf hdisj hs U g R hRet c hc
       x₀ order d₀ hOriginal hrec d hmap hside w b)
     ((w b).data.capMap x) ((hw b).positive_region x hx)
-end DifferentialGeometry.PDE.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.StandardCap

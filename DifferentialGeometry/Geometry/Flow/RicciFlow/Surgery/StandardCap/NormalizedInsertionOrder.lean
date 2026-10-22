@@ -4,7 +4,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.Quotient
 set_option autoImplicit false
 noncomputable section
 open Set Function TopologicalSpace Manifold DifferentialGeometry
-open DifferentialGeometry.PDE.RicciFlow.StandardCap DifferentialGeometry.Topology.Manifold.Attachment DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry.RicciFlow.StandardCap DifferentialGeometry.Topology.Manifold.Attachment DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Geometry.Neck.normalizedDatum
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)

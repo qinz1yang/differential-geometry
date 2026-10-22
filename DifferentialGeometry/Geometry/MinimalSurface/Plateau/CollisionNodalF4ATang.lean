@@ -5,23 +5,6 @@ import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PreparedSheetComplex
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CollisionNodalF4ABallify
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CollisionNodalF4ACross
 
-/-!
-# F4-a（`_F4A`）模块 7：切向碰撞（非横截）的弧对
-
-模型空间 `(g', X)` 下，非横截碰撞 `(a, b)`：
-1. `height_difference_model_F4A`（G1 欧氏核心）给解析 height difference `w`、光滑系数椭圆方程；
-2. `no open sheet coincidence`（`hncX`）⇒ `w` 在 `y₀ = proj (X a)` 的芽非零；
-3. `two_sheet_nodal_structure_analytic_R3AW` ⇒ `2k` 条 half-arcs `Γ'`（`IsNodalHalfArcsAt_R3AW`）；
-4. 经 `e₁.symm`、`e₂.symm` 拉回源坐标得弧对 `(c m, d m) = (e₁.symm ∘ Γ' m, e₂.symm ∘ Γ' m)`，
-   覆盖（含配对 sheet 侧的 `w'`）与横截性（`dw ≠ 0` ⇒ `Surjective coprod`，`fderiv_height_diff_eq_zero_F4A`）。
-输出与 `transverse_collision_arcs_F4A` 同形，直接喂 `ballify_F4A`。
-
-* `posDef_quad_F4A` / `posDef_symm_F4A`：`Matrix.PosDef` ⇒ 椭圆二次型 / 对称。
-* `nodal_shape_align_reg_F4A`：`nodal_shape_align_FIX2` 加上 `V ⊆ O` 与 regular zeros 条款。
-* `fderiv_fderiv_symm_F4A` / `injective_fderiv_symm_F4A`。
-* **`tangent_collision_arcs_F4A`**。
--/
-
 set_option autoImplicit false
 noncomputable section
 open Set Filter Metric Manifold
@@ -129,7 +112,6 @@ theorem injective_fderiv_symm_F4A {e : OpenPartialHomeomorph ℂ ℂ}
   rw [← h1, ← h2, h]
 
 open DifferentialGeometry.Analysis in
-/-- 切向碰撞（非横截）：模型空间里的 `X`，由解析 height difference + R3AW 得到弧对。 -/
 theorem tangent_collision_arcs_F4A {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] (hd3 : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) E) {X : ℂ → E} {s : Set ℂ} (hs : IsOpen s)
@@ -227,7 +209,6 @@ theorem tangent_collision_arcs_F4A {E : Type*} [NormedAddCommGroup E] [NormedSpa
     · exact (hinj e₂ he₂).mono (by rintro _ ⟨y, hy, rfl⟩; exact hsub₂ y hy)
     · rintro _ ⟨_, ⟨y, hy, rfl⟩, rfl⟩
       exact ⟨e₂.symm y, ⟨y, hy, rfl⟩, ((hwiff y (hw0' y hy).2).mpr (hw0' y hy).1).symm⟩
-  -- R3AW
   let a' : Fin 2 → Fin 2 → ℂ → ℝ := fun i j y => (A y i j + A y j i) / 2
   have ha'eq : ∀ y ∈ O, ∀ i j, a' i j y = A y i j := by
     intro y hy i j

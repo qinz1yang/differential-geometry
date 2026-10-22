@@ -1,24 +1,19 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryQuotientAtlas
 
-/-!
-Smooth patch parametrizations and the actual quotient fold in the newly installed surgery atlas.
-The fold is computed locally through interior, signed seam and retained half-collar coordinates.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Topology TopologicalSpace
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
-open DifferentialGeometry.Topology.Manifold GC.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Topology.ThreeManifold.Seifert
 open scoped Manifold ContDiff
 
 universe u
 
 attribute [local instance] uliftChartedSpace isManifold_ulift
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 section Unlift
 
@@ -69,9 +64,9 @@ theorem surgery_unlift_inverse_contMDiffOn (a : M ≃ₘ⟮I, I⟯ N)
 
 end Unlift
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert
 
-namespace GC.GraphManifold.TorusPairing
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.TorusPairing
 
 variable {C : CompactCarrier.{u}} (P : TorusPairing C) (D : C.Components) {n : ℕ}
   (E : BoundaryTori C n)
@@ -168,4 +163,4 @@ theorem surgeryQuotientFold_contMDiff : ContMDiff C.model k.model ∞ P.quotient
     rw [P.surgeryExternalCollar_apply E he j hs]
     exact congrArg P.quotientMap ((E.collar j).right_inv' hy).symm
 
-end GC.GraphManifold.TorusPairing
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.TorusPairing

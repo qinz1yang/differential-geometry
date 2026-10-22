@@ -291,10 +291,10 @@ end ChartCorrection
 
 end DifferentialGeometry.Geometry.Riemannian.Variation
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman
 open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
 open DifferentialGeometry.Geometry.Riemannian.Variation (IsSmoothVariation)
 
@@ -389,7 +389,6 @@ def GluedAt (Y : ch.Field) {k : ℕ} (hk : k + 1 < ch.n) : Prop :=
 
 def IsGlued (Y : ch.Field) : Prop :=
   ∀ k (hk : k + 1 < ch.n), ch.GluedAt Y hk
-
 
 def IsRegularField (Y : ch.Field) : Prop :=
   ∀ k < ch.n, ∀ s ∈ uIcc (ch.c k) (ch.c (k + 1)),
@@ -1789,4 +1788,4 @@ end NotConjugate
 
 end LWindowChain
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

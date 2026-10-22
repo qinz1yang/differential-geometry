@@ -12,7 +12,7 @@ open Bundle Manifold Set
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -253,7 +253,6 @@ theorem exists_closedSlab_duration_uniform_start_time
   rw [zero_add, add_comm δ a] at h
   exact h
 
-
 theorem exists_incomingSlab_of_metric (P : OrientedThreeStage.{u}) (g : P.Metric) (a : ℝ) :
     ∃ s : ℝ, a < s ∧ Nonempty (P.IncomingSlab a s) := by
   obtain ⟨d, had, Q, -, -, hjoint, -⟩ :=
@@ -281,4 +280,4 @@ theorem exists_closedSlab_threeSphere (a : ℝ) :
     (DifferentialGeometry.Geometry.roundMetric (E := EuclideanSpace ℝ (Fin 4)) (n := 3)) a
   exact ⟨b, hab, ⟨S⟩⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

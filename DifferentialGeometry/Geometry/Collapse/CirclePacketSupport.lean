@@ -1,18 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.CirclePacketFamily
 
-/-!
-# Closed supports of the circle cutoffs lie strictly inside the packet domain
-
-Blueprint `master207A.tex`, LPA06 (A:30591–30592): "all cutoffs have closed supports strictly
-within their smooth domains". For the circle packets of `exists_circle_packet_at_scale` the
-cutoff `ζ` satisfies `ζ x ≠ 0 → x ∈ B(q, 200) ∧ ‖η x‖ < 9`, and the enclosure
-`‖η x‖ < 100 → x ∈ B(q, 102)` holds on `B(q, 200)`. Hence the CLOSED support of `ζ` lies in
-`{x ∈ B(q, 200) | ‖η x‖ ≤ 9}`, inside the bundle domain `{x ∈ B(q, 200) | ‖η x‖ < 100}`.
-
-* `tsupport_subset_of_circle_packet` (metric kernel): any space, any `η` continuous on `B(q, 200)`;
-  applied to the CF2 packets in `CirclePacketFamilyLate.lean`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -22,7 +9,6 @@ open scoped Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-/-- **Closed support of a circle cutoff (kernel).** -/
 theorem tsupport_subset_of_circle_packet {M F : Type*} [MetricSpace M] [NormedAddCommGroup F]
     {q : M} {η : M → F} {ζ : M → ℝ} (hη : ContinuousOn η (ball q 200))
     (h102 : ∀ x ∈ ball q 200, ‖η x‖ < 100 → x ∈ ball q 102)

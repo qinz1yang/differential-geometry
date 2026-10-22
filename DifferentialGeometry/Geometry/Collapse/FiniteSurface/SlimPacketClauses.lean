@@ -1,30 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimCoordinateClauses
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimSlabBundle
 
-/-!
-# LFR20 items 2 and 4 for EVERY coordinate of LFR19 (no limit argument)
-
-Blueprint LFR20 (master207A:26358) with `L = 10⁶Δ`, `D = 10³Δ`, `e = Δ/100`, `a = 9L/10`. Let
-`α = (u, v)` be a normalized `(1, β)`-splitting with `diam Y ≤ D`, `β ≤ 10⁻⁸Δ⁻¹`, and let `η` be
-ANY coordinate with LFR19's displayed estimates on `B(p, L)` (smooth near `B̄(p, L)`,
-`(1 + σ)`-Lipschitz, `|η - u| < e`, (LFR19.1) with `T = L/σ`, `σ ≤ 1/100`). Then
-(`slimPacket_clauses_of_coordinate`), with `a' = 905·10³Δ` and `r = 0.91L`:
-
-1. (LFR20.2) `|η x| ≤ a'` on `B(p, L)` forces `d(x, p) < r`;
-2. every `x ∈ B(p, r)` has a unit `w` with `dη_x(w) > 3/4`;
-3. `η(B(p, L)) ⊇ [-a', a']`;
-4. `η : {x ∈ B(p, L) | |η x| < a'} → (-a', a')` is a smooth proper submersion, trivial over every
-   `(-R, R)`, `R < a'` — in particular over `(-a, a)` (item 2 except the fibre type);
-5. item 4: every smooth profile `ψ` vanishing for `|s| > c`, `c ≤ a'`, gives a smooth compactly
-   supported `1_{B(p,L)} · ψ ∘ η` with support in `{d(x,p) ≤ r, |η| ≤ c}`; such a profile with
-   plateau `|s| ≤ 8·10⁵Δ` and support in `|s| < 89·10⁴Δ` exists (`exists_slim_profile`).
-
-`exists_slimPacket_coordinate` composes this with LFR19 (`exists_rankOne_coordinate_value_tolerance`):
-LFR20 item 1 together with the clauses above, under LFR20's hypotheses, after one reduction of β₀.
-The fibre TYPE (S² or T²), connectedness and the model embedding (item 3) need the limit
-(LFR14/LFR16/LFR17) and are not claimed here.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -35,14 +11,11 @@ open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Geometry.Topology
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-/-- **LFR20, the profile of item 4.** A smooth `ψ : ℝ → [0, 1]`, equal to one on
-`|s| ≤ 8·10⁵Δ`, nonzero only where `|s| < 89·10⁴Δ` (closed support strictly inside
-`|s| < 9·10⁵Δ`). -/
 theorem exists_slim_profile {Δ : ℝ} (hΔ : 0 < Δ) :
     ∃ ψ : ℝ → ℝ, ContDiff ℝ ∞ ψ ∧ (∀ s, ψ s ∈ Icc (0 : ℝ) 1) ∧
       (∀ s, |s| ≤ 8 * 10 ^ 5 * Δ → ψ s = 1) ∧ (∀ s, ψ s ≠ 0 → |s| < 89 * 10 ^ 4 * Δ) := by
@@ -57,7 +30,6 @@ theorem exists_slim_profile {Δ : ℝ} (hΔ : 0 < Δ) :
     rw [b.support_eq, mem_ball, dist_zero_right, Real.norm_eq_abs] at h
     exact h
 
-/-- The numerical facts used below, for `Δ ≥ 1`, `σ ≤ 1/100`, `0 < β ≤ 10⁻⁸Δ⁻¹`. -/
 theorem slimPacket_coordinate_constants {Δ σ β : ℝ} (hΔ : 1 ≤ Δ) (hσ : 0 < σ)
     (hσ1 : σ ≤ 1 / 100) (hβ : 0 < β) (hβΔ : β * (10 ^ 8 * Δ) ≤ 1) :
     Real.sqrt ((905 * 10 ^ 3 * Δ + Δ / 100) ^ 2 + (10 ^ 3 * Δ) ^ 2) + β <
@@ -109,7 +81,6 @@ variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
-/-- **LFR20, items 2 (minus the fibre type) and 4, for EVERY coordinate of LFR19.** -/
 theorem slimPacket_clauses_of_coordinate (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm g) {Δ σ β : ℝ} (hΔ : 1 ≤ Δ) (hσ : 0 < σ) (hσ1 : σ ≤ 1 / 100)
     (hβΔ : β * (10 ^ 8 * Δ) ≤ 1) {Y : Type*} [MetricSpace Y] {p : M} {y₀ : Y}
@@ -164,17 +135,14 @@ theorem slimPacket_clauses_of_coordinate (g : SmoothRiemannianMetric I M)
   have hrL : r < L := by rw [hrdef, hLdef]; nlinarith
   have hηc : Continuous η := hηl.continuous
   have hD' : ∀ y : Y, dist y y₀ ≤ 10 ^ 3 * Δ := fun y => hD y y₀
-  -- (LFR20.2)
   have hencl : ∀ x ∈ ball p L, |η x| ≤ a' → dist x p < r := by
     intro x hx hxa
     exact (dist_le_of_abs_coord_le α hD' hval hLβ hx hxa).trans_lt hsq
-  -- derivative
   have hder : ∀ x ∈ ball p r, ∃ w : TangentSpace I x, g.inner x w w = 1 ∧
       3 / 4 < mvfderiv (I := I) η x w := by
     intro x hx
     obtain ⟨w, hw, hlt⟩ := exists_unit_lt_mvfderiv_of_rankOne g hEnorm α h19 hrL.le hL3 hTR hβR hx
     exact ⟨w, hw, hratio.trans_lt hlt⟩
-  -- the compact enclosing ball
   have hcpt : IsCompact (closedBall p r) := soul_isCompact_closedBall (I := I) g hEnorm p r
   have hηball : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ η (ball p L) := hη.mono (ball_subset_closedBall.trans hLO)
   have hreg : ∀ x ∈ ball p L, |η x| < a' → ∃ w : E, mfderiv I 𝓘(ℝ, ℝ) η x w ≠ 0 := by

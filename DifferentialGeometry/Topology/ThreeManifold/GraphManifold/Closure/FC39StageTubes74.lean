@@ -2,33 +2,21 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39Sta
 import DifferentialGeometry.Geometry.Collapse.EdgeDisk.CornerTube
 import Mathlib.Topology.Maps.Proper.CompactlyGenerated
 
-/-!
-# Draft 74, package J0 (part 2): the `LabelledCornerTubes` from the cut geometry (R1)
-
-Lane S-JUNCTIONS (suffix `_JN74`). For every actual endpoint `e` of the rows' edge bundle the
-corner facts of `H` (descent patch, rank two, sign model on a neighbourhood of the whole rim fibre,
-the descended face equation) are exactly R1's inputs (`exists_whole_corner_tube74`,
-`Geometry/Collapse/EdgeDisk/CornerTube.lean`); the whole-circle properness of the restricted circle
-map gives the closed projection R1 needs. `labelledCornerTubes_of_actual_decomposition74` assembles
-all sixteen fields of `LabelledCornerTubes` over `junctions_of_actual_decomposition74`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
 
-/-- The whole-circle properness of the restricted circle map gives a closed projection. -/
 theorem isClosedMap_circleBundle74 {A : SmoothStageGeometry74 W E} {D : StageCutChoice74 A}
     (F : CircleCutFacts74 A D) : IsClosedMap (circleBundle74 A D F).proj := by
   have : LocallyCompactSpace D.circleBaseOpen :=
@@ -38,10 +26,6 @@ theorem isClosedMap_circleBundle74 {A : SmoothStageGeometry74 W E} {D : StageCut
     ⟨(A.circle.restrictProj D.circleBaseOpen).continuous, fun {K} hK => ?_⟩).isClosedMap
   exact (Topology.IsEmbedding.subtypeVal.isCompact_iff).2 (F.proper K hK)
 
-/-- **R1 at an actual endpoint** (the per-endpoint fields of `LabelledCornerTubes`): the descent
-patch, the rank-two point, the sign neighbourhood of the WHOLE rim fibre and the descended equation
-give an open base `V_e`, a corner chart, the whole tube inside the edge source and the residual
-buffer, the height / face / descended identities on the whole tube and the three side equalities. -/
 theorem exists_cornerTubeFields_JN74 {A : SmoothStageGeometry74 W E} {D : StageCutChoice74 A}
     {R : StageCutRows74 A D} {F : JunctionFaceFacts74 A D R} {G : JunctionRimFacts74 A D R}
     (hcl : IsClosedMap R.circle.proj) (e : R.edge.EdgeEnd) (d : CornerDescent74 F G e)
@@ -96,7 +80,6 @@ theorem exists_cornerTubeFields_JN74 {A : SmoothStageGeometry74 W E} {D : StageC
   · intro x hx
     exact (hside x hx).2.2
 
-/-- **R1 over all endpoints: the labelled corner tubes of the rows** (J0, second half). -/
 def labelledCornerTubes_of_actual_decomposition74 (A : SmoothStageGeometry74 W E)
     (D : StageCutChoice74 A) (H : StageCutGeometry74 A D) :
     LabelledCornerTubes (junctions_of_actual_decomposition74 A D H) := by
@@ -123,4 +106,4 @@ def labelledCornerTubes_of_actual_decomposition74 (A : SmoothStageGeometry74 W E
       edge_side := fun {e} {x} hx => hedge e x hx
       region_side := fun {e} {x} hx => hreg e x hx }
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

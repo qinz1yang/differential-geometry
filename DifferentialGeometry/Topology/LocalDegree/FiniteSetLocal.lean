@@ -93,7 +93,6 @@ theorem IsolatingRadius.finitePunctureHomologyMap_generator_self :
     (hr.finitePunctureHomologyMap_projection_self (ModuleCat.of ℤ ℤ) (d + 1))
   exact he.trans (euclideanBallLocalGenerator_inclusion p r hr.pos)
 
-
 theorem IsolatingRadius.finitePunctureHomologyMap_generator_ne
     (q : {x | f x = 0}) (hpq : p ≠ q.val) :
     finitePunctureProjection (TopCat.of (EuclideanSpace ℝ (Fin (d + 1)))) {x | f x = 0}

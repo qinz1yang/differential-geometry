@@ -6,7 +6,6 @@ import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
 import DifferentialGeometry.Geometry.Operator.Gradient.NormSquared
 import DifferentialGeometry.Geometry.Operator.Gradient.NormSquaredTime
 
-
 noncomputable section
 
 open Bundle Manifold MeasureTheory Set

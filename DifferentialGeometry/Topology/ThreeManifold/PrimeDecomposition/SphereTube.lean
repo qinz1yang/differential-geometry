@@ -3,15 +3,6 @@ import DifferentialGeometry.Topology.Manifold.SmoothBicollar
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
 import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.OriginalTubularEmbedding
 
-/-!
-# Tubes around smoothly embedded spheres
-
-Every smoothly embedded `2`-sphere `e` in a closed oriented `3`-manifold has a smooth two-sided
-collar (`exists_smoothTwoSidedCollar_of_smoothSphereEmbedding`). Rescaling the collar parameter
-gives a buffered cylinder chart, whose restriction to `S² × [-2, 2]` is a one-tube spherical tube
-system with middle sphere `e`. This proves `SphereTubeExtension`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -20,7 +11,7 @@ open DifferentialGeometry DifferentialGeometry.Topology Set Metric
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Topology.ThreeManifold.Surgery
 open scoped Manifold ContDiff
 
-namespace GC.Endpoint
+namespace DifferentialGeometry.Topology.ThreeManifold
 
 universe u
 
@@ -112,4 +103,4 @@ theorem sphereTubeExtension : SphereTubeExtension.{u} := by
   exact ⟨collarTubeSystem (M := M.toClosedOrientedManifold) h,
     inferInstanceAs (Subsingleton Unit), (), funext fun z => collarBufferedChart_zero h z⟩
 
-end GC.Endpoint
+end DifferentialGeometry.Topology.ThreeManifold

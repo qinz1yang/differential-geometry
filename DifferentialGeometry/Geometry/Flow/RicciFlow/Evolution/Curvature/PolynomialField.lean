@@ -2,12 +2,11 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.TimeCoeffic
 import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Chart.Inner
 import DifferentialGeometry.Tensor.Multilinear.Bundle.Evaluation
 
-
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open DifferentialGeometry.Tensor.Coordinates
 open Bundle Manifold Filter Set
@@ -85,7 +84,6 @@ private theorem curvatureValues_eq_chartValues {D : RealTimeInterval}
     simp only [curvatureJetPolynomialValues, chartCurvatureValues,
       component0S_apply, chartBasisFamily_apply]
 
-
 theorem exists_curvature_polynomial_field {D : RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D) (N r : ℕ) (t : ℝ)
     (P : (Fin r → Fin (Module.finrank ℝ E)) →
@@ -115,4 +113,4 @@ theorem exists_curvature_polynomial_field {D : RealTimeInterval}
   rw [curvatureValues_eq_chartValues S N t x₀ hx] at h
   simpa only [component0S_apply, chartBasisFamily_apply, chartBasisVecFiber, b, e] using h
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

@@ -5,7 +5,7 @@ import DifferentialGeometry.Geometry.Metric.AffinePlaneCoherence
 set_option autoImplicit false
 noncomputable section
 open Set Metric
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
 
@@ -111,4 +111,4 @@ theorem exists_large_cloud_cover_of_hausdorffEDist_le
   · exact large_cloud_selected_center_geometry S T hST r P k hdim I hIS hI hdisj hr
       b B δ hb hB hδ hδinterior hscale hcloud
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

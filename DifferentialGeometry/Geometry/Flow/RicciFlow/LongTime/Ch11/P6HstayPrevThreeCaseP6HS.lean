@@ -5,22 +5,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6BCDBootstrap
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6J10WireStayProdP6JW
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6TerminalBCDLocalDerivP6F3
 
-/-!
-# gate 帧前 slab 导数的三情形核（HSTAY-A4 G8，后缀 `_P6HS`；lead R14）
-
-FOOT3 guarded gate 的 `hderivL⋆` 第一合取（U_t 点 `z` 出发的 trace `B` 在前 slab `i′` 的求值点
-`(v′, x = B.point i′⁻)`，c⋆ guard `(t − v′)·max(ΛR, R(t, z)) ≤ c⋆`、阈值 `ΛR < R(v′, x)`）按
-SLICE-BCBD2 G8（`hslabs_of_sepRho_supply_P6SB2`）的三情形直接付，history 帧、单点：
-* (A) `Q < R(v′, x)`：天花板级先验 Dt（`hslab`：被跨越 slab 与当前 slab 上 `DerivativeBoundBefore Ctime Q`）；
-* (B) `R(v′, x) ≤ Q < R(t, z)/2`：不可能（`scalar_gt_of_time_local_derivative_control_P6SB2` + 本文件
-  `hbound_of_slabsUpTo_P6HS`）；
-* (C) 其余：`ΛR < R(v′, x) ≤ Q` 与 `R(t, z) ≤ 2Q` ⇒ `Qb·R ≤ 2Q`（**不假设** `Q ≤ Cg·R`：带内点由阈值
-  自身给 `ΛR < Q`）；trace stay = SLTPROD G3 `stay_cstar_of_firstExit_P6SP`，在 `(t, p′)` 重新居中
-  （`hgood′ ⇐ hgood + hmargin`，`L′ = L/2`），保护 = `hprotC_of_ceiling_guarded_P6SB2`，其 scale 分离
-  `hsep : max 6 (8Q) < scale`（被跨越 records）；再 hgood ⇒ HSCTC ⇒ `deriv_incoming_of_hgood_P6F3`。
-结论：`|∂ₜR(v′, x)| ≤ Ctime·R(v′, x)²`。前提全是逐点数据（无 stay binder）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -28,29 +12,23 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 namespace ObservedHistory
 
--- Local instance helpers (optimization only): `metricScalarAt`/`riemannianEDistOf` demand
--- `IsManifold ThreeModel 1` and `IsManifold ThreeModel ∞` for `(H.stage k).Carrier`. Without a
--- syntactic match the level-1 search goes through `IsManifold.of_le` with an unresolved source
--- level and explores every `IsManifold` instance in the environment (~1-3s per occurrence).
--- These are scoped local instances: no declaration, statement, attribute or exported API changes.
 private local instance stageSmoothInf (H : ObservedHistory.{u}) (k : Fin (H.eventCount + 1)) :
     IsManifold ThreeModel ∞ (H.stage k).Carrier := inferInstance
 
 private local instance stageSmoothOne (H : ObservedHistory.{u}) (k : Fin (H.eventCount + 1)) :
     IsManifold ThreeModel 1 (H.stage k).Carrier := IsManifold.of_le (n := ∞) (by decide)
 
-/-- trace 起止指标同时搬运（`_P6HS`，PROVED）。 -/
 theorem exists_trace_transport2_P6HS {H : ObservedHistory.{u}} {f f' l l' : Fin (H.eventCount + 1)}
     {hle : f ≤ l} (hle' : f' ≤ l') {x : (H.stage l).Carrier} (x' : (H.stage l').Carrier)
     (hf : f = f') (hl : l = l') (hx : HEq x x') (A : BackwardPointTrace H f l hle x) :
@@ -60,7 +38,6 @@ theorem exists_trace_transport2_P6HS {H : ObservedHistory.{u}} {f f' l l' : Fin 
   obtain rfl := eq_of_heq hx
   exact ⟨A, fun _ _ _ _ _ => rfl⟩
 
-/-- 同一 trace 在相等指标处的点 HEq（`_P6HS`）。 -/
 theorem trace_point_heq_P6HS {H : ObservedHistory.{u}} {f l : Fin (H.eventCount + 1)}
     {hle : f ≤ l} {x : (H.stage l).Carrier} (A : BackwardPointTrace H f l hle x)
     {m m' : Fin (H.eventCount + 1)} (hm : m = m') (h1 : f ≤ m) (h2 : m ≤ l) (h1' : f ≤ m')
@@ -68,7 +45,6 @@ theorem trace_point_heq_P6HS {H : ObservedHistory.{u}} {f l : Fin (H.eventCount 
   subst hm
   rfl
 
-/-- stage 距离搬运（`_P6HS`）：`activeStage τ = k`、`τ = s`、两端点 HEq。 -/
 theorem edist_transport_P6HS {H : ObservedHistory.{u}} {τ : Icc (0 : ℝ) H.horizon}
     {k : Fin (H.eventCount + 1)} (hk : H.activeStage τ = k) {s : ℝ} (hs : (τ : ℝ) = s)
     (a b : (H.stageAt τ).Carrier) (a' b' : (H.stage k).Carrier) (ha : HEq a a') (hb : HEq b b') :
@@ -80,8 +56,6 @@ theorem edist_transport_P6HS {H : ObservedHistory.{u}} {τ : Icc (0 : ℝ) H.hor
   obtain rfl := eq_of_heq hb
   rfl
 
-/-- **先验 Dt（截至 slab `j₀`）⇒ trace 上逐点导数界（`_P6HS`，PROVED）**：`hbound_of_eventSlabs_P6SB2` 的
-孪生，`EventSlabsDerivative … (last)` 换成 `e⁻ ≤ j₀⁻` 的 slab 上 `DerivativeBoundBefore … (time e⁺)`。 -/
 theorem hbound_of_slabsUpTo_P6HS (H : ObservedHistory.{u}) {C : ℝ≥0} {Q : ℝ}
     (j₀ : Fin H.eventCount)
     (hslab : ∀ e : Fin H.eventCount, e.castSucc ≤ j₀.castSucc →
@@ -127,11 +101,10 @@ theorem hbound_of_slabsUpTo_P6HS (H : ObservedHistory.{u}) {C : ℝ≥0} {Q : �
     exact hslab e hej _ v ⟨htm, hv2⟩ hqm
   exact hgen _ he _ _ htv hq
 
-/-- **三情形核（`_P6HS`，PROVED，逐点）**：见模块注释。 -/
 theorem prevDeriv_threeCase_P6HS {eps C1' C2' : ℝ} {Ctime : ℝ≥0} (hC2 : 0 ≤ C2')
     (H : ObservedHistory.{u}) {Tn aSeed σ : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ Tn)
     (hsT : σ ≤ Tn) (has : aSeed ≤ σ) {pT : (H.stageAt Tn).Carrier}
-    (hsmall : GC.LongTime.hasSmallParabolicCurvature H Tn pT 1)
+    (hsmall : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature H Tn pT 1)
     (hclock : (aSeed : ℝ) = (Tn : ℝ) - 1 ^ 2) (hone : (1 : ℝ) ≤ aSeed)
     (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage Tn)
       (H.activeStage_mono haT) pT)
@@ -197,7 +170,6 @@ theorem prevDeriv_threeCase_P6HS {eps C1' C2' : ℝ} {Ctime : ℝ≥0} (hC2 : 0 
       Ctime * (H.event i').incoming.flow.scalar v' (B.point i'.castSucc hf hij.le) ^ 2 := by
   letI stageRegularity (k : Fin (H.eventCount + 1)) :
       IsManifold ThreeModel 1 (H.stage k).Carrier := inferInstance
-  -- 基本数值
   have hR0 : 0 < R := by linarith only [hR1]
   have hsR : 0 < Real.sqrt R := Real.sqrt_pos.2 hR0
   have hΛ0 : 0 < Λ := by linarith only [hΛ]
@@ -253,7 +225,6 @@ theorem prevDeriv_threeCase_P6HS {eps C1' C2' : ℝ} {Ctime : ℝ≥0} (hC2 : 0 
     have e2 : 2 / R = 1 / R + 1 / R := by ring
     have e3 : (aSeed : ℝ) ≤ v' := hav'
     linarith only [haS2, e3, e1, e2, ht2, htv1]
-  -- trace A：`activeStage vI → activeStage tI`
   obtain ⟨z'', hz''⟩ := exists_heq_stageAt_P6JW H hact_t z
   have hfi : first ≤ i'.castSucc := hf
   let B1 := B.restrictFirst hfi hij.le
@@ -266,7 +237,6 @@ theorem prevDeriv_threeCase_P6HS {eps C1' C2' : ℝ} {Ctime : ℝ≥0} (hC2 : 0 
       (H.activeStage_mono le_rfl) (H.activeStage_mono hvtI)
     rw [e1]
     exact trace_point_heq_P6HS B hmeq _ _ hf hij.le
-  -- 标量换算
   have hRz : metricScalarAt (H.stageMetric (H.activeStage tI) tI) z'' =
       (H.event i₀).incoming.flow.scalar t z := by
     rw [ObservedHistory.scalar_transport_P6BB hact_t (rfl : (tI : ℝ) = t) z'' z hz'',
@@ -279,11 +249,11 @@ theorem prevDeriv_threeCase_P6HS {eps C1' C2' : ℝ} {Ctime : ℝ≥0} (hC2 : 0 
       ObservedHistory.stageMetric_castSucc_apply]
     rfl
   by_cases hA' : Q < (H.event i').incoming.flow.scalar v' (B.point i'.castSucc hf hij.le)
-  · -- (A) 天花板以上
+  ·
     exact hslab i' hij.le _ v' hv' hA'
   push Not at hA'
   by_cases hB : 2 * Q < (H.event i₀).incoming.flow.scalar t z
-  · -- (B) 不可能
+  ·
     exfalso
     have htime : (Ctime : ℝ) * metricScalarAt (H.stageMetric (H.activeStage tI) tI) z'' *
         ((tI : ℝ) - vI) ≤ 1 / 2 := by
@@ -303,7 +273,6 @@ theorem prevDeriv_threeCase_P6HS {eps C1' C2' : ℝ} {Ctime : ℝ≥0} (hC2 : 0 
     rw [hRx] at hgt
     exact absurd hgt (not_lt.mpr hA')
   push Not at hB
-  -- (C) 天花板以下：重新居中的 c⋆ stay
   obtain ⟨y'', hy''⟩ := exists_heq_stageAt_P6JW H hact_t p'
   set dσ := riemannianEDistOf (H.stageMetric (H.activeStage σ) σ)
     (seedTrace.point (H.activeStage σ) (H.activeStage_mono has) (H.activeStage_mono hsT)) y
@@ -325,7 +294,6 @@ theorem prevDeriv_threeCase_P6HS {eps C1' C2' : ℝ} {Ctime : ℝ≥0} (hC2 : 0 
   by_cases hdtop : dσ = ⊤
   · rw [hdtop, top_add]
     exact le_top
-  -- 重新居中的 hgood′
   have hseedt : HEq (seedTrace.point (H.activeStage tI) (H.activeStage_mono hast)
       (H.activeStage_mono htT)) (seedTrace.point i₀.castSucc h1 h2) :=
     trace_point_heq_P6HS seedTrace hact_t _ _ h1 h2
@@ -366,7 +334,6 @@ theorem prevDeriv_threeCase_P6HS {eps C1' C2' : ℝ} {Ctime : ℝ≥0} (hC2 : 0 
       linarith only [hvL, ht2, e1]
     exact hgood v hav (hvs.trans htIσ) hσLv w (hbud _ hw)
       ((mul_le_mul_of_nonneg_right hΛ hR0.le).trans hRw)
-  -- Qb / T / 数值
   set Rz := metricScalarAt (H.stageMetric (H.activeStage tI) tI) z'' with hRzdef
   obtain ⟨Qb, hQbdef⟩ : ∃ Qb : ℝ, Qb = max (max (Rz / R) Λ) 1 := ⟨_, rfl⟩
   obtain ⟨T, hTdef⟩ : ∃ T : ℝ, T = 1 / (2 * max (Ctime : ℝ) 1) / Qb := ⟨_, rfl⟩
@@ -454,4 +421,4 @@ theorem prevDeriv_threeCase_P6HS {eps C1' C2' : ℝ} {Ctime : ℝ≥0} (hC2 : 0 
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

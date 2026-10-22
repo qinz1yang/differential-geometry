@@ -2,28 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.SublevelCore.CommonFieldCore
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.DirectionMargin
 import DifferentialGeometry.Geometry.Operator.Gradient.Regularity
 
-/-!
-# Collar-field transfer (LC48, source side)
-
-Frozen blueprint master207A, theorem `thm:collapse-collar-field-transfer` (LC48, lines
-22349–22430). On the source manifold `M` (PC Riemannian setting) let `η` be the selected radial
-function: continuous, smooth on an open `W` containing the compact band `K = η⁻¹[a, b]`, with
-nonvanishing gradient on `K`, and with `η - d_p` globally `ε`-Lipschitz. Let `D` be a closed core
-with `{η ≤ a} ⊆ int D`, `D ⊆ {η < b}`, and let `Z` be a smooth field on an OPEN collar `Wc` of the
-frontier of `D`, `p ∉ Wc`, with `|Z| ≤ B` and `g(Z, w) ≤ -α` for EVERY inward unit minimizing
-direction `w` to `p` at every point of `Wc`, `ε B < α`, and strictly outward on the frontier of `D`
-(local defining functions `f` with `df(Z) > 0`). Then `D` is carried onto every `{η ≤ ρ}`,
-`ρ ∈ (a, b)`, by one compactly supported smooth isotopy.
-
-Proof: LC44 (`sub_mul_le_mvfderiv_of_lipschitz_sub_dist`, W3-F5a) gives `dη(Z) ≥ α - ε B > 0` on the
-collar; the band field is `∇η`; the patch and LC47 are `exists_isotopy_of_collar_field`.
-
-In the blueprint, `D = j₀(D_N)` is the image of a model core and `Z = (j₀)_* V`; its enclosure and
-the collar position come from LC39/LC41 (`transverse_core_enclosure`, W3-F5a) and the outward
-clause from pushing forward a model defining function. The packet repair `j₁ = H₁ ∘ j₀` is then the
-time-one map composed with `j₀`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -47,9 +25,6 @@ variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
-/-- **LC48 (source side).** A collar field with an LC44 direction margin against all inward
-minimizing directions to `p`, strictly outward on the frontier of the core, carries the core onto
-every radial sublevel `{η ≤ ρ}`, `ρ ∈ (a, b)`, by one compactly supported smooth isotopy. -/
 theorem exists_isotopy_of_collar_direction_margin
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g) {p : M}
     {η : M → ℝ} (hη : Continuous η) {W : Set M} (hW : IsOpen W)

@@ -12,30 +12,16 @@ import DifferentialGeometry.Geometry.Hyperbolic.ModelAtlasBridge
 
 set_option autoImplicit false
 
-/-!
-# CH12-S103 / G3: the defect half of `h0` (the vector defect at the start time `t`)
-
-* `ricci_hyperbolic_S103` : `Ric(H.metric) = -(1/2) H.metric` (constant sectional curvature `-1/4`).
-* `defect_of_ckErr_S103` : if the order `≤ 2` pull-back errors `ckErr_S45 H g' t⁻¹ f j x` are `< δ`
-  (`δ ≤ 1/2`, `2882 δ ≤ η`), then `|2 t Ric_{g'}(V,V) + g'(V,V)| ≤ η g'(V,V)` for *every* `V` at `f x`.
-  (`ckErr_S45` = `metricDerivNorm` of `(f|_U)^*(t⁻¹ g')` against `h_U`; `Ric(h_U) = -1/2 h_U`; the Ricci
-  difference bound `abs_ricci_difference_bound_of_small_metric_derivatives`; Ricci naturality of the
-  local isometry `f|_U`.)
-* `h0_defect_S103` : the defect half of `h0 : WeakAt (η/2) t` at `actS t = j0` for a map `J : H.Carrier →
-  stage j0`, from the order `≤ 2` closeness of `(K.stageMetric j0 t)` to `H` along `J` (the tracked point
-  of `x` is `J x`).
--/
-
 noncomputable section
 
 open Set Filter Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
+  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
   DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Topology.Manifold TopologicalSpace
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
-  DifferentialGeometry.Geometry.Riemannian GC.LongTime
+  DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff Topology
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -43,16 +29,13 @@ theorem ricci_hyperbolic_S103 (H : FiniteVolumeHyperbolicModel.{u}) (x : H.Carri
     (v w : TangentSpace (𝓡 3) x) :
     ricciTensor H.metric x v w = -(1 / 2) * H.metric.inner x v w := by
   have h := ricci_of_op (I := 𝓡 3) H.metric x (-(1 / 4 : ℝ))
-    (fun X Y Z => GC.Geometry.riemannOp_eq_smul_of_hasConstantSectionalCurvature
+    (fun X Y Z => DifferentialGeometry.Geometry.riemannOp_eq_smul_of_hasConstantSectionalCurvature
       H.curvature.toGC x X Y Z) v w
   rw [h]
   simp only [finrank_euclideanSpace_fin]
   push_cast
   ring
 
-/-- **G3a** (pointwise, all vectors).  Order `≤ 2` closeness `< δ` of `(f|_U)^*(t⁻¹ g')` to the hyperbolic
-metric at `x ∈ U` gives the vector defect `|2 t Ric_{g'}(V,V) + g'(V,V)| ≤ η g'(V,V)` at `f x`, for every
-`V` (`δ ≤ 1/2`, `2882 δ ≤ η`). -/
 theorem defect_of_ckErr_S103 (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
     [TopologicalSpace N] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N] [IsManifold (𝓡 3) ∞ N]
     [T2Space N] [SigmaCompactSpace N]
@@ -134,7 +117,6 @@ theorem defect_of_ckErr_S103 (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
         mul_le_mul_of_nonneg_left hhu (mul_nonneg (by norm_num) hε0)
       _ = (2882 * δ) * u.inner xU W W := by ring
       _ ≤ η * u.inner xU W W := mul_le_mul_of_nonneg_right hδη hu_nn
-  -- back to `g'`
   have hRm : ricciTensor m (f x) V V = ricciTensor g' (f x) V V := ricciTensor_scaleMetric t⁻¹ htinv g' _ V V
   have hIm : m.inner (f x) V V = t⁻¹ * g'.inner (f x) V V := by
     simp only [m, scaleMetric_inner]
@@ -153,10 +135,6 @@ theorem defect_of_ckErr_S103 (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
     _ = η * g'.inner (f x) V V := by
       rw [mul_left_comm t η, ← mul_assoc t, mul_inv_cancel₀ ht.ne', one_mul]
 
-/-- **G3b** (K-level): the defect half of `h0 : WeakAt (η/2) t` for `J : H.Carrier → stage j0` an immersion
-on `U ⊇ B` when `actS t = j0`: the tracked point of `J x` at time `t` is `J x` itself, and the order `≤ 2`
-closeness of `K.stageMetric j0 t` to `H` along `J` (`ckErr_S45 … < δ`, `δ ≤ 1/2`, `2882 δ ≤ η`) gives the
-vector defect `≤ η` (use `η/2` for `h0`). -/
 theorem h0_defect_S103 (H : FiniteVolumeHyperbolicModel.{u}) (K : ObservedHistory.{u})
     (j0 : Fin (K.eventCount + 1)) {t : ℝ} (ht : 0 < t) (hact : actS_S70 K t = j0)
     (J : H.Carrier → (K.stage j0).Carrier) (U : Opens H.Carrier)
@@ -176,4 +154,4 @@ theorem h0_defect_S103 (H : FiniteVolumeHyperbolicModel.{u}) (K : ObservedHistor
   exact defect_of_ckErr_S103 H (K.stageMetric j0 t) ht J U hF hinj hδ hδη (hBU hx)
     (fun j hj => hck j hj x hx) V
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

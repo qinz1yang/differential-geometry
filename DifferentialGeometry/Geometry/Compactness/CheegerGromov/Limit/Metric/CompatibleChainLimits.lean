@@ -32,7 +32,6 @@ variable [∀ j, RiemannianBundle (fun x : M j => TangentSpace I x)]
 variable [∀ j, IsRiemannianManifold I (M j)]
 variable [NeZero (Module.finrank ℝ E)]
 
-
 omit [I.Boundaryless] [∀ j, IsRiemannianManifold I (M j)]
   [∀ j, RiemannianBundle (fun x : M j => TangentSpace I x)]
   [NeZero (Module.finrank ℝ E)] in
@@ -412,7 +411,6 @@ theorem exists_chain_pullback_metric_limits_on_balls
     (Geometry.isSigmaCompact_of_isOpen I (U n).isOpen)
   exact (hPφ n).choose_spec
 
-
 omit [NeZero (Module.finrank ℝ E)] in
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
@@ -653,7 +651,6 @@ theorem exists_compatible_chain_pullback_metric_limits
   refine ⟨J, fun j hj a ha => ?_⟩
   obtain ⟨D⟩ := hJ j hj a
   exact chain_image_open (I := I) b Ψ hbase g hnorm ha D
-
 
 end ApproxData
 

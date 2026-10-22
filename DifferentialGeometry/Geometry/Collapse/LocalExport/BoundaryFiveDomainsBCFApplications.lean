@@ -1,12 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryFiveDomainsBCF
 
-/-!
-# Consumer of BCF03's first sentence (lane B-BCF134)
-
-`BoundaryGaf02Chain.emptyDecomposition_five_domains_BCF03`: on BIFACE's empty-family decomposition
-with the saturated empty cores, the five domains cover `W` and have pairwise disjoint interiors.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -14,8 +7,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -50,7 +43,6 @@ variable {D : BoundaryAugmentedData S S.emptySlots_BIF} {Kj : ℕ} {Ξ Sg eg c c
     letI := S.family.instMetricC
     S.family.zero.centres = ∅)
 
-/-- **Consumer**: BCF03's first sentence on BIFACE's empty-family decomposition. -/
 theorem emptyDecomposition_five_domains_BCF03 :
     (C.emptyInitialCores_BIF hz0).union ∪ C.cuspCores_BIF ∪
         (C.emptySlimChoice_BIF hc hF hz0).piece ∪ (C.emptySlimChoice_BIF hc hF hz0).edgePiece ∪

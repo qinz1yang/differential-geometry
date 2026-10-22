@@ -31,10 +31,6 @@ private theorem density_comp_conj (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
 
 variable [FiniteDimensional ℝ E] [T3Space M]
 
-/-- Differentiate the actual full folded patch, with its lower half represented
-by the literal reflection of the same disk extension. Both quotients are
-integrable before the two integrals are added. Neither seam differentiability,
-normality, minimality, nor an area-derivative identity is an input. -/
 theorem hasDerivAt_riemannianArea_isotopy_of_halfDisk_immersion
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (u : C(closedDisk, M))
     {L : ℝ≥0} (huLip : ∀ z w, riemannianEDistOf g (u z) (u w) ≤

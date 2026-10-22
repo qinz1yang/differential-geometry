@@ -1,34 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.CapWindowStdCompLate_P6LL
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.UniformCapWindowContinuation
 
-/-!
-# cap-window trace 点的局部 `|∂ₜR| ≤ C·R²`：late-records 孪生（O-CH11-HNOT-LOCALDT G1，后缀 `_P6HN`）
-
-**核清（G0 更正）**：树内已有 cap-window trace 点上的导数界，但只有 full-family records 形
-（`IsCanonicalCutoffRecordFamily` / `InitialIdentification`）：
-* `exists_uniform_derivative_gradient_bounds_of_cap_window_trace`（`CapWindowDerivativeTransfer:68`）：
-  固定 `Θ < 1`，常数 `c, C'` 选在输入 `Ctime` 与窗口半径 `D` **之前**（jets 路线：点态 jets 核
-  `abs_scalar_derivatives_le_of_scaled_curvature_jets` + C⁴ closeness + 标准解 jets 比较
-  `exists_uniform_curvature_derivative_bound_of_standard_metric_close_on_opens`
-  + pullback/scale 搬运）；
-* `exists_uniform_capWindowPoint_bounds`（`UniformCapWindowContinuation:29`）：`Ctime₀` 选在
-  `(Dcap, θcap)` **之前**，即对 `Dw → ∞`、`θcap → 1` 一致。两段：`T = scale·age ≤ Θ₃` 走上一条；
-  `T ≥ Θ₃` 时 `τQ ≤ T·R_S`，标准解高曲率端点给 `OrientedWitness`
-  （`exists_uniform_orientedWitness_of_standard_close_endpoint`），再由
-  `exists_scalar_derivative_bounds_of_window_orientedWitness`（κ-model 窗）给 Dt。
-所以 "θcap → 1 缺标准解一致 jets" 不成立；真正缺的只是 P6 kernel 用的 **late records** 形
-（`records : ∀ i, T₀ ≤ time i⁺ → GeometricCutoffRecord`，full family `recordsF` 只交 late delta 界，
-HI 显式）。本文件把两条都换到 late 底座 `exists_standard_comparison_of_cap_window_trace_late_P6LL`：
-* `capWindow_trace_localDt_theta_P6HN`（固定 `Θ`；`c, C'` 在 `C, D` 之前）：证明逐字取自
-  `CapWindowDerivativeBounds:217–287`（生成器切片，`records j ↦ records j hj`）。
-* **`capWindow_trace_localDt_P6HN`（G1 主定理）**：`Ctime₀` 在输入 Dt 常数 `C`、`Dcap`、`θcap` 之前，
-  结论 `|∂ₜ⁻R(t, y)| ≤ Ctime₀·R(t, y)²` 与梯度界。
-**导数前提（未去掉，逐字保留）**：`H.EventSlabsDerivative C qcan k`（slab `< k`）与
-`Gk.DerivativeBoundBefore C qcan t`（当前 slab 的 `Ioo (time k) t`）——全在 `t` 之前；它们是
-`WindowPersistence:127` Riccati 步（`q·(s − time first) ≤ 1/(2·C·C₀ + 1)`）的结构性输入，
-`0 < qcan ≤ Cbirth·scale` 之内 `qcan` 自由。不出现 `t` 处或 `t` 之后的导数界。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -36,11 +8,11 @@ noncomputable section
 open Set Function Filter Bundle Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Metric
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private local instance capWindowSigmaCompactP6HN (D : ℝ) :
     SigmaCompactSpace (standardCapWindow D) :=
@@ -51,8 +23,6 @@ namespace RetainedCoreHistory
 
 universe u
 
-/-- **固定 `Θ` 的 late 孪生（`_P6HN`）**：`CapWindowDerivativeTransfer:68` 的 late-records 形。
-`c, C'` 只依赖 `Θ`（选在 Dt 输入常数 `C` 与窗口半径 `D` 之前）。 -/
 theorem capWindow_trace_localDt_theta_P6HN (Θ : ℝ) (hΘ : 0 < Θ) (hΘ1 : Θ < 1) :
     ∃ c C' : ℝ, 0 < c ∧ 0 < C' ∧ ∀ C : ℝ≥0, ∃ Cbirth : ℝ, 0 < Cbirth ∧
     ∀ D : ℝ, 0 < D →
@@ -194,11 +164,6 @@ theorem capWindow_trace_localDt_theta_P6HN (Θ : ℝ) (hΘ : 0 < Θ) (hΘ1 : Θ 
     hq hB hc y hjG hRG
   exact ⟨hRG, hd, hg⟩
 
-/-- **G1 主定理（`_P6HN`，PROVED）**：late-records cap-window trace 点 `(t, y)` 上
-`|∂ₜ⁻R(t, y)| ≤ Ctime₀·R(t, y)²`（及梯度界）。`Ctime₀` 选在 Dt 输入常数 `C`、窗口半径 `Dcap`、年龄
-上界 `θcap < 1` **之前**——对 `Dw → ∞`、`θcap → 1` 一致、与 `C` 无关。`UniformCapWindowContinuation:29`
-的 Dt / 梯度子句的 late 孪生（HI、birth 尺度显式；canonical witness 子句不取）。导数前提全在 `t` 之前。
-`Cbirth` 只依赖 `(C, θcap)`（选在 `Dcap` 之前）。 -/
 theorem capWindow_trace_localDt_P6HN :
     ∃ Ctime₀ : ℝ≥0, 0 < Ctime₀ ∧ ∀ C : ℝ≥0, ∀ θcap : ℝ, θcap < 1 →
     ∃ Cbirth : ℝ, 0 < Cbirth ∧ ∀ Dcap : ℝ, 0 < Dcap →
@@ -327,27 +292,4 @@ theorem capWindow_trace_localDt_P6HN :
 
 end RetainedCoreHistory
 
-/-- consumer（`_P6HN`）：G1 主定理的 Dt 子句即 `HasSpatialCanonicalTimeControl` 时间半在 incoming
-slab 上的形（`Ctime₀ ≤ Ctime'` 单调放大）。 -/
-example {Ctime₀ Ctime' : ℝ≥0} (hC : Ctime₀ ≤ Ctime') {P : OrientedThreeStage.{0}} {a s : ℝ}
-    (Gk : P.IncomingSlab a s) (t : ℝ) (y : P.Carrier)
-    (h : |derivWithin (fun v => Gk.flow.scalar v y) (Iic t) t| ≤
-      (Ctime₀ : ℝ) * Gk.flow.scalar t y ^ 2) :
-    |derivWithin (fun v => Gk.flow.scalar v y) (Iic t) t| ≤
-      (Ctime' : ℝ) * Gk.flow.scalar t y ^ 2 :=
-  h.trans (mul_le_mul_of_nonneg_right (NNReal.coe_le_coe.mpr hC) (sq_nonneg _))
-
-/-- consumer（`_P6HN`）：主定理的常数 `Ctime₀` 在 `(C, Dcap, θcap)` 之前取定——对任意 `n`，`Dcap = n + 1`、
-`θcap = 1 − 1/(n+2)` 用同一个 `Ctime₀`（这里取输入 `C = Ctime₀`）。 -/
-example : ∃ Ctime₀ : ℝ≥0, 0 < Ctime₀ ∧ ∀ n : ℕ,
-    ∃ Cbirth : ℝ, 0 < Cbirth ∧ ∃ Rcap : ℝ, ((n : ℝ) + 1) + 1 < Rcap := by
-  obtain ⟨Ctime₀, hC₀, hall⟩ := RetainedCoreHistory.capWindow_trace_localDt_P6HN.{0}
-  refine ⟨Ctime₀, hC₀, fun n => ?_⟩
-  have hθ : 1 - 1 / ((n : ℝ) + 2) < 1 := by
-    have : (0 : ℝ) < 1 / ((n : ℝ) + 2) := by positivity
-    linarith
-  obtain ⟨Cbirth, hCb, hD⟩ := hall Ctime₀ (1 - 1 / ((n : ℝ) + 2)) hθ
-  obtain ⟨Rcap, -, hR, -⟩ := hD ((n : ℝ) + 1) (by positivity)
-  exact ⟨Cbirth, hCb, Rcap, hR⟩
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

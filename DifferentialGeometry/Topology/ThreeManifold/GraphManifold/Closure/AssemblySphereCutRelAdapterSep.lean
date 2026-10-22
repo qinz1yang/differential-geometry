@@ -4,38 +4,20 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Assembl
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySphereCutRelPlaceExtend
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySphereCutOrientCharts
 
-/-!
-# Chapter-14 assembly, relative COMPARE side adapters (c): the separating placement
-
-Lane ASM-L2f, group G1. For a sphere-cut-capped carrier `X` and the component of the cut sphere
-`t`, with a raw presentation of that component:
-
-* `solidTubeFill_mem_image`: the fill of the solid torus lies in the closed unit tube.
-* `SphereCutCapped.exists_sidePlacement`: the relative drill (`exists_relativeRawAmbientExcision`)
-  of the component, the placement G2 (`exists_solidPlacement`) of the shell chart of `t` (A6-a,
-  `componentShellChart`) onto the fill of a given solid ball chart in the drilled tube, extended by
-  the identity (`exists_extend_of_isCompact`); everything read in the capped carrier, the support
-  inside the component.
-* `SphereCutCapped.spherePiece_cast_ne`: with two components the cut spheres are apart.
-* `exists_separatingPlacement`: the frozen G5 side adapter (ASM-L2e `Targets.lean`, verbatim): the
-  two side placements composed (their supports lie in the two distinct components).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold Metric
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-/-- The fill of the solid torus lies in the closed unit tube. -/
 theorem solidTubeFill_mem_image {H M : Type*} [TopologicalSpace H]
     {I : ModelWithCorners ℝ E3 H} [TopologicalSpace M] [ChartedSpace H M]
     (φ : PartialDiffeomorph (𝓘(ℝ, ℂ).prod (𝓡 1)) I (PlaneLift.{u} × Circle) M ∞)
@@ -52,7 +34,6 @@ namespace SphereCutCapped
 variable {W : CompactCarrier.{u}} {S : SphereSeam W} {n : ℕ} {E : BoundaryTori W n}
   (X : SphereCutCapped W S E) (DQ : X.Q.Components)
 
-/-- With two components, the two cut spheres lie in distinct components (any number of ports). -/
 theorem spherePiece_cast_ne [ConnectedSpace W.Carrier] (h2 : DQ.count = 2) :
     X.spherePiece DQ (Fin.cast X.h2.symm 0) ≠ X.spherePiece DQ (Fin.cast X.h2.symm 1) := by
   have hb := (Fintype.bijective_iff_surjective_and_card (X.spherePiece DQ)).mpr
@@ -61,11 +42,10 @@ theorem spherePiece_cast_ne [ConnectedSpace W.Carrier] (h2 : DQ.count = 2) :
   have := congrArg Fin.val (hb.1 he)
   simp at this
 
-/-- The shell chart restricted to the component, read in the component, has interior target. -/
 theorem componentShellChart_target_subset_interior (t : Fin 2) :
     (X.componentShellChart DQ t).target ⊆
-      (GC.Topology.componentCarrier X.Q DQ (X.spherePiece DQ (Fin.cast X.h2.symm t))).model.interior
-        (GC.Topology.componentCarrier X.Q DQ (X.spherePiece DQ (Fin.cast X.h2.symm t))).Carrier := by
+      (DifferentialGeometry.Topology.componentCarrier X.Q DQ (X.spherePiece DQ (Fin.cast X.h2.symm t))).model.interior
+        (DifferentialGeometry.Topology.componentCarrier X.Q DQ (X.spherePiece DQ (Fin.cast X.h2.symm t))).Carrier := by
   intro y hy
   have hy' : y ∈ Subtype.val ⁻¹' (X.shellChartCore t).target := by
     rw [componentShellChart, codRestrictOpens_target] at hy
@@ -74,11 +54,9 @@ theorem componentShellChart_target_subset_interior (t : Fin 2) :
     X.shellChart_target_subset t hy'.1
   exact (mem_interior_val_iff (I := X.Q.model) (x := y)).mp hval
 
-/-- **One side.** The drill of the component of the cut sphere `t` and the placement of its shell
-chart onto the fill of the solid ball chart `v` in the drilled tube, read in the capped carrier. -/
 theorem exists_sidePlacement (t : Fin 2)
     (R : RawGraphPresentation
-      (GC.Topology.componentCarrier X.Q DQ (X.spherePiece DQ (Fin.cast X.h2.symm t))))
+      (DifferentialGeometry.Topology.componentCarrier X.Q DQ (X.spherePiece DQ (Fin.cast X.h2.symm t))))
     (v : PartialDiffeomorph (𝓡 3) (𝓡∂ 3) E3 solidSet.{u} ∞)
     (hv : closedBall 0 2 ⊆ v.source) (hvI : v.target ⊆ (𝓡∂ 3).interior solidSet.{u}) :
     ∃ (Ψ : X.Q.Carrier ≃ₘ⟮X.Q.model, X.Q.model⟯ X.Q.Carrier) (K : Set X.Q.Carrier)
@@ -109,7 +87,7 @@ theorem exists_sidePlacement (t : Fin 2)
         if ε then (ULift.up ((starRingEnd ℂ) x.val.1.down), x.val.2) else x.val) ∧
       ∀ x ∈ closedBall (0 : E3) 2, Ψ (X.shellChart t x) = solidTubeFill φ (Θ (v x)) := by
   let i := X.spherePiece DQ (Fin.cast X.h2.symm t)
-  let C := GC.Topology.componentCarrier X.Q DQ i
+  let C := DifferentialGeometry.Topology.componentCarrier X.Q DQ i
   have : ConnectedSpace C.Carrier := DQ.connected i
   obtain ⟨φ', h3', hI', L, η', R', he, δ, hδ, O, -, hLk, hLc, hη', hrange', hbij', hb', -, -, -,
     -, hnew'⟩ := exists_relativeRawAmbientExcision C R
@@ -121,7 +99,6 @@ theorem exists_sidePlacement (t : Fin 2)
       (X.componentShellChart_target_subset_interior DQ t) v hv hvI
   have hne : Nonempty (DQ.piece i) :=
     ⟨⟨X.shellChart t 0, X.shellChart_image_subset DQ t ⟨0, mem_closedBall_self (by norm_num), rfl⟩⟩⟩
-  -- the drilled data, retyped on the open subset `DQ.piece i` of the capped carrier
   let φo : PartialDiffeomorph (𝓘(ℝ, ℂ).prod (𝓡 1)) X.Q.model (PlaneLift.{u} × Circle)
     (DQ.piece i) ∞ := φ'
   let ηo : L.Carrier → DQ.piece i := η'
@@ -168,11 +145,10 @@ theorem exists_sidePlacement (t : Fin 2)
 
 end SphereCutCapped
 
-/-- **G5 side adapter (separating)**, the frozen text of ASM-L2e (`Targets.lean`), verbatim. -/
 theorem exists_separatingPlacement (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
     {S : SphereSeam W} {n : ℕ} {E : BoundaryTori W n}
     (X : SphereCutCapped W S E) (DQ : X.Q.Components) (h2 : DQ.count = 2)
-    (R : ∀ i, RawGraphPresentation (GC.Topology.componentCarrier X.Q DQ i))
+    (R : ∀ i, RawGraphPresentation (DifferentialGeometry.Topology.componentCarrier X.Q DQ i))
     (v : Fin 2 → PartialDiffeomorph (𝓡 3) (𝓡∂ 3) E3 solidSet.{u} ∞)
     (hv : ∀ t, closedBall 0 2 ⊆ (v t).source)
     (hvI : ∀ t, (v t).target ⊆ (𝓡∂ 3).interior solidSet.{u}) :
@@ -207,7 +183,7 @@ theorem exists_separatingPlacement (W : CompactCarrier.{u}) [ConnectedSpace W.Ca
       (∀ t, s₀ t + μ t < 1) ∧ (∀ t, closedBall 0 2 ⊆ (c t).source) ∧
       (∀ t (z : sphere (0 : E3) 1) (r : ℝ) (hr : 1 ≤ r), r ≤ 2 →
         c t (r • (z : E3)) = X.capping.core (X.B.sphere (Fin.cast X.h2.symm t)
-          (ULift.up z, halfPoint (s₀ t + μ t * (r - 1))
+          (ULift.up z, halfSpacePoint (s₀ t + μ t * (r - 1))
             (add_nonneg (hs₀ t).le (mul_nonneg (hμ t).le (sub_nonneg.mpr hr)))))) ∧
       (∀ t, c t '' ball 0 1 = range (X.capping.cap (Fin.cast X.h2.symm t)) ∪
         X.capping.core '' (X.B.sphere (Fin.cast X.h2.symm t) '' {p | p.2.val 0 < s₀ t})) ∧
@@ -222,7 +198,6 @@ theorem exists_separatingPlacement (W : CompactCarrier.{u}) [ConnectedSpace W.Ca
   have hne := X.spherePiece_cast_ne DQ h2
   have hdisj : Disjoint (DQ.piece (X.spherePiece DQ (Fin.cast X.h2.symm 0)) : Set X.Q.Carrier)
       (DQ.piece (X.spherePiece DQ (Fin.cast X.h2.symm 1))) := DQ.disjoint hne
-  -- a point of a component is not moved by the extension of the other side
   have hother0 : ∀ y ∈ (DQ.piece (X.spherePiece DQ (Fin.cast X.h2.symm 0)) : Set X.Q.Carrier),
       Ψ 1 y = y := fun y hy => hfix 1 y fun hk => disjoint_left.mp hdisj hy (hKp 1 hk)
   have hother1 : ∀ y ∈ (DQ.piece (X.spherePiece DQ (Fin.cast X.h2.symm 1)) : Set X.Q.Carrier),
@@ -267,4 +242,4 @@ theorem exists_separatingPlacement (W : CompactCarrier.{u}) [ConnectedSpace W.Ca
     · rw [hmatch 0 x hx, hother0 _ (hfill 0 _)]
     · rw [hother1 _ hmem, hmatch 1 x hx]
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

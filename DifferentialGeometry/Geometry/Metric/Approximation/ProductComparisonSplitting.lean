@@ -2,28 +2,12 @@ import DifferentialGeometry.Geometry.Metric.Approximation.Bilipschitz
 import DifferentialGeometry.Geometry.Metric.Approximation.RealSplitting
 import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 
-/-!
-# Rank-one splittings from bi-Lipschitz product comparisons (foundation F-f, metric kernel)
-
-`hasEuclideanSplitting_one_of_bilipschitz_product`: a map `F : X → ℝ ×₂ Y` sending `p` to `(0, y₀)`
-which is `(1 ± a)`-bi-Lipschitz on the closed ball `B̄(p, β⁻¹ + β)` and `β/4`-covers the target ball
-of radius `β⁻¹ + β - β/4` around `(0, y₀)` is a rank-one Kleiner–Lott splitting at scale `β`,
-provided the distortion budget `2a(β⁻¹ + β) < β/4` holds.
-
-This is the interface of the actual cusp splitting maps of BCP02 (blueprint 207B, `B:8212–8321`):
-the hypotheses are the DISTORTION and the COVERAGE of the map itself, in the source and target
-distances, as required by the foundations review (§3.4). Proof: `PointedBallApprox.ofBilipschitz`,
-`PointedBallApprox.toKleinerLott`, `hasEuclideanSplitting_one_iff`.
--/
-
 set_option autoImplicit false
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 universe u v
 
-/-- F-f.K1: a bi-Lipschitz map of the buffered ball into `ℝ ×₂ Y` with coverage gives a rank-one
-Kleiner–Lott splitting. -/
 theorem hasEuclideanSplitting_one_of_bilipschitz_product {X : Type u} [MetricSpace X]
     {Y : Type v} [MetricSpace Y] {p : X} {y₀ : Y} {β a : ℝ} (hβ : 0 < β) (hβ1 : β < 1)
     (ha : 0 ≤ a) (ha1 : a < 1) (herr : 2 * a * (β⁻¹ + β) < β / 4)
@@ -46,4 +30,4 @@ theorem hasEuclideanSplitting_one_of_bilipschitz_product {X : Type u} [MetricSpa
   exact hasEuclideanSplitting_one_iff.mpr
     ⟨Y, inferInstance, y₀, ⟨f.toKleinerLott hβ hβ1⟩⟩
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

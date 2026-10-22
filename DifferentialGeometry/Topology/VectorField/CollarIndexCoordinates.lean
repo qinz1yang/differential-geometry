@@ -32,7 +32,6 @@ private def productWithIdentity
   contMDiffOn_toFun := f.contMDiffOn.prodMap contMDiffOn_id
   contMDiffOn_invFun := f.symm.contMDiffOn.prodMap contMDiffOn_id
 
-
 def collarParametrization
     (f : PartialDiffeomorph 𝓘(ℝ, EuclideanSpace ℝ (Fin (d + 1))) I
       (EuclideanSpace ℝ (Fin (d + 1))) M 1) :
@@ -40,18 +39,15 @@ def collarParametrization
       (I.prod 𝓘(ℝ, ℝ)) (EuclideanSpace ℝ (Fin (d + 2))) (M × ℝ) 1 :=
   (productCoordinateDiffeomorph d).toPartialDiffeomorph.trans (productWithIdentity I f)
 
-
 theorem collarParametrization_apply
     (f : PartialDiffeomorph 𝓘(ℝ, EuclideanSpace ℝ (Fin (d + 1))) I
       (EuclideanSpace ℝ (Fin (d + 1))) M 1) (z : EuclideanSpace ℝ (Fin (d + 2))) :
     collarParametrization I f z = (f (euclideanProductChart d z).1, (euclideanProductChart d z).2) := rfl
 
-
 theorem collarParametrization_symm_apply
     (f : PartialDiffeomorph 𝓘(ℝ, EuclideanSpace ℝ (Fin (d + 1))) I
       (EuclideanSpace ℝ (Fin (d + 1))) M 1) (p : M × ℝ) :
     (collarParametrization I f).symm p = euclideanProductPoint d (f.symm p.1) p.2 := rfl
-
 
 theorem collarParametrization_mem_source
     (f : PartialDiffeomorph 𝓘(ℝ, EuclideanSpace ℝ (Fin (d + 1))) I
@@ -61,14 +57,12 @@ theorem collarParametrization_mem_source
     (euclideanProductChart d z).2 ∈ univ)) ↔ _
   simp
 
-
 theorem collarParametrization_mem_target
     (f : PartialDiffeomorph 𝓘(ℝ, EuclideanSpace ℝ (Fin (d + 1))) I
       (EuclideanSpace ℝ (Fin (d + 1))) M 1) (p : M × ℝ) :
     p ∈ (collarParametrization I f).target ↔ p.1 ∈ f.target := by
   change ((p.1 ∈ f.target ∧ p.2 ∈ univ) ∧ (f.symm p.1, p.2) ∈ univ) ↔ _
   simp
-
 
 theorem collarParametrization_point
     (f : PartialDiffeomorph 𝓘(ℝ, EuclideanSpace ℝ (Fin (d + 1))) I

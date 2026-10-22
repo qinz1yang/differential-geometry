@@ -1,20 +1,6 @@
 import DifferentialGeometry.Analysis.ODE.GeodesicLimits.CommonLocalFlows
 import Mathlib.Analysis.Normed.Operator.Prod
 
-/-!
-# `C¹` convergence of geodesic sprays (LFR09 kernel, G9.2 input)
-
-For a Christoffel field `Γ : E → E →L E →L E` the geodesic spray is
-`q ↦ (q.2, -(Γ q.1 q.2 q.2))` on `E × E` (for `Γ = raisedKoszulOp (g ·) (fderiv g ·)` this is the
-tree's `metricSpray g`, definitionally).
-
-* `exists_hasFDerivAt_quadratic`: derivative of `p ↦ B p.1 p.2 p.2` with the bound
-  `2 ‖B x‖ ‖v‖ + ‖DB x‖ ‖v‖²`.
-* `contDiffOn_spray`: the spray of a field that is `C¹` on `U` is `C¹` on `U ×ˢ univ`.
-* `mapCPConvergenceOn_spray`: `C¹` convergence of `Γ i` on the compact subsets of `U` gives `C¹`
-  convergence of the sprays on the compact subsets of `U ×ˢ univ`, the hypothesis of CM4.b.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -38,7 +24,6 @@ noncomputable local instance sprayConvTriNormedGroup :
 noncomputable local instance sprayConvTriNormedSpace : NormedSpace ℝ (E →L[ℝ] E →L[ℝ] E →L[ℝ] E) :=
   ContinuousLinearMap.toNormedSpace
 
-/-- Derivative of the quadratic map `p ↦ B p.1 p.2 p.2`, with a norm bound. -/
 theorem exists_hasFDerivAt_quadratic {B : E → E →L[ℝ] E →L[ℝ] E} {q : E × E}
     (hB : DifferentiableAt ℝ B q.1) :
     ∃ L : E × E →L[ℝ] E, HasFDerivAt (fun p : E × E => B p.1 p.2 p.2) L q ∧
@@ -82,14 +67,12 @@ theorem exists_hasFDerivAt_quadratic {B : E → E →L[ℝ] E →L[ℝ] E} {q : 
   refine (norm_add_le _ _).trans ?_
   nlinarith [hC, hflip2]
 
-/-- The geodesic spray of a field that is `C¹` on `U` is `C¹` on `U ×ˢ univ`. -/
 theorem contDiffOn_spray {U : Set E} {Γ : E → E →L[ℝ] E →L[ℝ] E} (hΓ : ContDiffOn ℝ 1 Γ U) :
     ContDiffOn ℝ 1 (fun q : E × E => (q.2, -(Γ q.1 q.2 q.2))) (U ×ˢ univ) := by
   have h1 : ContDiffOn ℝ 1 (fun q : E × E => Γ q.1) (U ×ˢ univ) :=
     hΓ.comp contDiffOn_fst (fun q hq => hq.1)
   exact contDiffOn_snd.prodMk ((h1.clm_apply contDiffOn_snd).clm_apply contDiffOn_snd).neg
 
-/-- **`C¹` convergence of geodesic sprays.** -/
 theorem mapCPConvergenceOn_spray {U : Set E} (hU : IsOpen U) {Γ : ℕ → E → E →L[ℝ] E →L[ℝ] E}
     {ΓInf : E → E →L[ℝ] E →L[ℝ] E} (hΓ : ∀ i, ContDiffOn ℝ 1 (Γ i) U)
     (hΓInf : ContDiffOn ℝ 1 ΓInf U)
@@ -105,7 +88,6 @@ theorem mapCPConvergenceOn_spray {U : Set E} (hU : IsOpen U) {Γ : ℕ → E →
     ((hΓ i).contDiffAt (hU.mem_nhds hx)).differentiableAt one_ne_zero
   have hdΓInf : ∀ x ∈ U, DifferentiableAt ℝ ΓInf x := fun x hx =>
     (hΓInf.contDiffAt (hU.mem_nhds hx)).differentiableAt one_ne_zero
-  -- compact projections
   have hC1 : IsCompact (Prod.fst '' C) := hC.image continuous_fst
   have hC1U : Prod.fst '' C ⊆ U := by
     rintro _ ⟨q, hq, rfl⟩
@@ -117,7 +99,6 @@ theorem mapCPConvergenceOn_spray {U : Set E} (hU : IsOpen U) {Γ : ℕ → E →
   have hRR' : ∀ q ∈ C, ‖q.2‖ ≤ R' := fun q hq => (hR0 q hq).trans (by linarith [le_abs_self R])
   have hΓc := forall_norm_sub_le_of_mapCPConvergenceOn_one (hconv _ hC1 hC1U)
     (fun i x hx => hdΓ i x (hC1U hx)) (fun x hx => hdΓInf x (hC1U hx))
-  -- the difference of the sprays
   have hsub : ∀ i, ((fun p : E × E => (p.2, -(Γ i p.1 p.2 p.2))) -
       fun p : E × E => (p.2, -(ΓInf p.1 p.2 p.2))) =
       fun p : E × E => ((0 : E), -((fun x => Γ i x - ΓInf x) p.1 p.2 p.2)) := by

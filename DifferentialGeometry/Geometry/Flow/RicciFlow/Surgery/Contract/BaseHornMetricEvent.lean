@@ -25,14 +25,13 @@ open private exists_fin_chosen_data exists_precision_order_compatible
   precision_order_compatible_of_le from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornMetricEvent
 
-
 set_option autoImplicit false
 noncomputable section
 open Set Function TopologicalSpace Manifold
 open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.TerminalCorePresentation
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.TerminalCorePresentation
 
 universe u
 variable {D : OneStepIncoming.{u}} {ε Λ : ℝ} (P : TerminalCorePresentation D ε Λ)
@@ -99,7 +98,7 @@ private theorem exists_common_deep_coordinates_after_rescaling
     change IsSmoothEmbedding NeckCylinderModel NeckCylinderModel ∞
       (A ∘ (Subtype.val : positiveHornDomain → NeckCylinder) ∘ Θ c e)
     exact IsSmoothEmbedding.comp
-      (DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.diffeomorph_isSmoothEmbedding A)
+      (DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.diffeomorph_isSmoothEmbedding A)
       (isSmoothEmbedding_fromOpen NeckCylinderModel NeckCylinderModel positiveHornDomain
         (Θ c e) (hΘ c e)) (by simp)
   refine ⟨r,hr,hle,lambda,hlambda,F,hF,?_,?_⟩
@@ -115,7 +114,7 @@ private theorem exists_common_deep_coordinates_after_rescaling
     have heq : lambda * m = 4 * (R + 4) := by dsimp only [lambda]; field_simp
     nlinarith
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.TerminalCorePresentation
+end DifferentialGeometry.RicciFlow.Surgery.Topology.TerminalCorePresentation
 
 end
 
@@ -125,7 +124,7 @@ open Set Function TopologicalSpace Manifold
 open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.TerminalCorePresentation
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.TerminalCorePresentation
 
 universe u
 variable {D : OneStepIncoming.{u}} {ε Λ : ℝ} (P : TerminalCorePresentation D ε Λ)
@@ -190,7 +189,7 @@ private theorem exists_common_deep_coordinates_of_neck_family
       height hheight hbound R hR
   exact ⟨hδ,r,hr,hle,lambda,hlambda,F,hF,hFmap,hFdepth⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.TerminalCorePresentation
+end DifferentialGeometry.RicciFlow.Surgery.Topology.TerminalCorePresentation
 
 end
 
@@ -200,7 +199,7 @@ open Set Function TopologicalSpace Manifold
 open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -260,7 +259,7 @@ private theorem exists_common_scale_horn_matching_of_neck_family :
       (Padapt.hornCollar c e).radius_pos.le hδ hfit (hdepth c e)
   exact ⟨a,β,σ,ha,hβ,hσ,F,hF,K,hK,hKr,hfix,hfixi⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end
 
@@ -269,7 +268,7 @@ noncomputable section
 open Set Function Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.Topology.Manifold
 
@@ -401,7 +400,7 @@ private theorem exists_common_scale_reparametrized_horn_necks_of_base_bound :
   exact ⟨mul_pos hlambda (hN c e).1,hcenter,(hN c e).2.2.1,le_rfl,
     (hN c e).2.2.2.2,hmatching c e⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end
 
@@ -412,7 +411,7 @@ open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry
 open DifferentialGeometry.Topology.ThreeManifold.Surgery
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.Topology.Manifold
 
@@ -566,7 +565,7 @@ private theorem exists_common_scale_oriented_horn_necks_of_base_bound :
   exact ⟨(hdata c e).1,(hdata c e).2.1,(hdata c e).2.2.1,(hdata c e).2.2.2.1,
     (hdata c e).2.2.2.2.1⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end
 
@@ -574,10 +573,10 @@ noncomputable section
 open Set Function TopologicalSpace Manifold MeasureTheory Filter
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Topology.ThreeManifold.Surgery DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Manifold DifferentialGeometry.PDE.RicciFlow.StandardCap
+open DifferentialGeometry.Manifold DifferentialGeometry.RicciFlow.StandardCap
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff ENNReal Topology
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u v
 private instance : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
 private instance : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp⟩
@@ -773,7 +772,6 @@ private theorem exists_finite_oriented_horn_neck_data_of_base_bound :
       exact hdet (e j)
     · intro j
       exact HEq.rfl
-
 
 theorem exists_horn_cut_metricCutCapEvent_of_base_scalar_bound :
     ∃ (c : ℝ) (hc : 4 ≤ c), ∃ C : ℕ → ℝ, (∀ j, 0 < C j) ∧
@@ -1203,10 +1201,9 @@ theorem exists_horn_cut_metricCutCapEvent_at_base_bounded_scale :
   have hb := hcapLower q hq
   linarith only [hscale,hb]
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end
-
 
 set_option autoImplicit false
 noncomputable section
@@ -1215,7 +1212,7 @@ open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.TerminalCorePresentation
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.TerminalCorePresentation
 
 universe u
 
@@ -1369,10 +1366,9 @@ private theorem scalar_le_on_rescaled_reparametrized_truncatedRegion
     (hprefix c e) lambda hlambda (F c e) (mul_pos hlambda (hr c e))
     (hfix c e) (hmatch c e) z s hs
 
+end DifferentialGeometry.RicciFlow.Surgery.Topology.TerminalCorePresentation
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.TerminalCorePresentation
-
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 private local instance {D : OneStepIncoming.{u}} : SigmaCompactSpace D.slab.terminalRegularOpen :=
@@ -1443,10 +1439,9 @@ private theorem exists_first_hit_reparametrized_horn_matching :
   simp only [sub_zero, mul_zero, (β c e).apply_symm_apply] at hval
   exact hval.trans (by rfl)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
-
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 open DifferentialGeometry.Geometry
@@ -1537,7 +1532,7 @@ private theorem exists_first_hit_oriented_horn_necks :
   exact ⟨r,hr,hle,lambda,hlambda,δ₀,k,N,hδ,a,F,K,hK,hfix,hF,rfl,hdata,hscalar,
     e,he,side,ν,hdet,ham,hm,hgeometry⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end
 
@@ -1547,7 +1542,7 @@ open Set Function TopologicalSpace Manifold
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Topology.ThreeManifold.Surgery DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 private local instance {D : OneStepIncoming.{u}} : SigmaCompactSpace D.slab.terminalRegularOpen :=
@@ -1706,6 +1701,6 @@ private theorem exists_finite_first_hit_oriented_horn_neck_data :
     · intro j
       exact HEq.rfl
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end

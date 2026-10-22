@@ -66,7 +66,6 @@ private theorem fderiv_tensor_mul_time {η : ℝ → ℝ} {ψ : E → ℝ}
   rw [fderiv_apply_one_eq_deriv]
   exact mul_comm _ _
 
-
 variable {a b : ℝ}
 
 private theorem weak_deriv_of_spacetime_test_identity
@@ -225,7 +224,6 @@ theorem exists_timeH1_of_spacetime_weak_deriv
     exact hUt
   · rw [hdt]
     exact hRt
-
 
 open DifferentialGeometry.Analysis.Sobolev.Euclidean
 

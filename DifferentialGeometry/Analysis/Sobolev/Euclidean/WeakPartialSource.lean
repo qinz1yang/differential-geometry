@@ -225,7 +225,6 @@ theorem exists_lp_spatial_weak_partials_of_ae_eq_finite_sum_family
   exact ⟨DF, (fun k j => hDF k j), (fun k j => hDFformula k j),
     (fun k j => (hDFnorm k).1 j)⟩
 
-
 theorem exists_lp_second_spatial_weak_partials_of_ae_eq_finite_sum
     {Z ι κ : Type*} [Fintype ι] [MeasurableSpace Z]
     {μ : Measure Z} {Ω : Set E} (hΩ : IsOpen Ω)

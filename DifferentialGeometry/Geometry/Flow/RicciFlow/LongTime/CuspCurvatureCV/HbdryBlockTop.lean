@@ -1,29 +1,19 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspCurvatureCV.BoundaryFluxTop
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.RouteWAssemblyWA6
 
-/-!
-# IMS04 / G4b（O-W-CURV, suffix `_CV`）：`hbarW` 的 `hbdry` 块（Top，`hvel` 显式）
-
-O-W-ASSEMBLY G6 `hbarW` 的最内层（`∀ a ha ρ hρ, region = {ρ ≤ 0} → let U … → ∀ γU q … → ∀ v Q φ … →
-∫k − f < π`）逐字由 G4 `boundary_sub_flux_lt_pi_CV` 给出：Morrey 盘的其余条款不用，只用
-`SmoothDiskExtension` 的光滑延拓、迹、degree one、闭盘共形。窗口 `(Gw, Φ)` 任意，只要
-`Gw t₀ = g(t₀)` 与 `hvel`（S-A14-STATIC-2 `window_data_flux_of_no_event_ST` 的新增合取）。
--/
-
 set_option autoImplicit false
 noncomputable section
 open Set Function Filter TopologicalSpace
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.MinimalSurface DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology GC.Endpoint GC.LongTime
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff Topology
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g} {K : ℕ}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
   {cores : PersistentHyperbolicCores F K}
 
-/-- **G4b**：`t₀ ≥ T₁` 时，对任意满足 `Gw t₀ = g(t₀)` 与 `hvel` 的窗口 `(Gw, Φ)`，`hbarW` 的 `hbdry` 块成立。 -/
 theorem PrescribedCuspMeridianTop_CPQ.hbdry_block_of_hvel_CV
     (M : PrescribedCuspMeridianTop_CPQ cores) :
     ∃ T₁ : ℝ, M.exterior.start ≤ T₁ ∧
@@ -88,4 +78,4 @@ theorem PrescribedCuspMeridianTop_CPQ.hbdry_block_of_hvel_CV
   exact hmain t₀ ht₀ hT₁ Gw Φ hG₀ hvel U γU Q φ N hN hDN
     (contMDiff_subtype_val.comp_contMDiffOn hQ) hγγ hφ hmono hper htrace hconf
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

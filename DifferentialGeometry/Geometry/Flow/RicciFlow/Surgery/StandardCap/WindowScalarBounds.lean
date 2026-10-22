@@ -12,9 +12,9 @@ noncomputable section
 open Set Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff Topology ENNReal
-namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.StandardCap
 private local instance (V : TopologicalSpace.Opens ThreeSpace) : SigmaCompactSpace V :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel V.isOpen)
@@ -146,7 +146,6 @@ theorem eventually_half_lt_metricScalarAt_of_metric_cp_convergence
     exact one_le_metricScalarAt x.val
   linarith [(abs_lt.mp herr).1]
 
-
 open Filter in
 theorem exists_uniform_scalar_bound_on_core_of_metric_cp_convergence :
     ∃ C : ℝ, 0 < C ∧ ∀ D : ℝ, transitionEnd < D + 1 →
@@ -187,5 +186,4 @@ theorem exists_uniform_scalar_bound_on_core_of_metric_cp_convergence :
   have herr := (abs_lt.mp he).1
   linarith
 
-
-end DifferentialGeometry.PDE.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.StandardCap

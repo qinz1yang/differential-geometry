@@ -14,7 +14,7 @@ open Set Filter Manifold Bundle TopologicalSpace
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 variable (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
@@ -182,7 +182,6 @@ theorem backwardSurvivorIncomingClosedSlab_isSolutionOn :
   intro t ht x v w
   exact (H.backwardSurvivorIncomingMetric_hasDerivAt first last hle G L ht x v w).hasDerivWithinAt
 
-
 theorem mem_range_backwardSurvivorIncomingMap_iff
     (x : G.terminalRegularOpen) :
     x ∈ range (H.backwardSurvivorIncomingMap first last hle G) ↔
@@ -277,7 +276,6 @@ theorem exists_backwardSurvivorIncoming_isSolutionOn
     · exact metricCLMSection_jointContMDiffOn_ite_of_ricciFlow gL gR ha hb
         hL hR hpdeL hpdeR hmatch
     · exact isSolutionOn_ite_of_ricciFlow gL gR ha hb hL hR hpdeL hpdeR hmatch
-
 
 theorem backwardSurvivorIncomingMap_isOpenEmbedding :
     _root_.Topology.IsOpenEmbedding (H.backwardSurvivorIncomingMap first last hle G) :=
@@ -429,7 +427,6 @@ theorem exists_backwardSurvivorIncomingFootprint_isSolutionOn
   · let _ : IsManifold ThreeModel 1 V := IsManifold.of_le (n := ∞) (by decide)
     exact DifferentialGeometry.CheegerGromovCompactness.isSolutionOn_restrictOpen _ hsol V
 
-
 theorem exists_incomingFootprint_point_isCompact_terminal_closedBall
     (x : G.terminalRegularOpen) {R : ℝ} (hR : 0 < R)
     (hcompact : IsCompact (riemannianClosedBallOf L.metric x R))
@@ -471,7 +468,6 @@ theorem exists_incomingFootprint_point_isCompact_terminal_closedBall
       (riemannianClosedBallOf L.metric x R)) x hR hcompact hball
   exact ⟨p, hp, fun r hr => hg.symm ▸ hc r hr⟩
 
-
 def backwardSurvivorIncomingFootprintPoint
     (K : Set G.terminalRegularOpen)
     (htrace : ∀ x ∈ K, Nonempty (BackwardPointTrace H first last hle x.val))
@@ -486,9 +482,9 @@ def backwardSurvivorIncomingFootprintPoint
     H.backwardSurvivorIncomingFootprintMap first last hle G K
       (H.backwardSurvivorIncomingFootprintPoint first last hle G K htrace p hp) = p := rfl
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 variable {H : ObservedHistory.{u}} {first last : Fin (H.eventCount + 1)} {hle : first ≤ last}
@@ -574,14 +570,13 @@ theorem localPullMetric_backwardSurvivorIncomingFootprint_eq
   rw [hslabs₁ j hkfirst hjnext t htj, hslabs₂ j hkfirst hjnext t htj]
   exact localPullMetric_incoming_footprint_restrict_eq _ K₁ K₂ Φ₁ Φ₂ hΦ₁ hΦ₂ hcomp
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
-
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 noncomputable section
 open Set Manifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 variable (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
@@ -600,14 +595,13 @@ theorem backwardSurvivorIncomingMap_eq_of_initial_point_eq
     exact he.symm.trans ((hF y).trans hbirth)
   exact Subtype.ext (B.endpoint_eq_of_point_first_eq A hB)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
-
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 noncomputable section
 open Set Manifold TopologicalSpace
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 universe u
 variable (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
   {s : ℝ} (G : (H.stage last).IncomingSlab (H.time last) s) (L : G.TerminalLimitMetric)
@@ -685,10 +679,9 @@ theorem localPullMetric_backwardSurvivorIncoming_overlap_of_initial_eq
   apply Subtype.ext
   exact H.backwardSurvivorMap_injective first last hle first le_rfl hle (hbirth y)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
-
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 variable (H : ObservedHistory.{u}) {first next last : Fin (H.eventCount + 1)}
@@ -853,7 +846,7 @@ theorem localPullMetric_backwardSurvivorIncoming_restrictFirst_of_slab_eq
   rw [hFslabs j (hfn.trans hknext) hjnext t htj, hNslabs j hknext hjnext t htj]
   exact H.localPullMetric_backwardSurvivorSlabMetric_incoming_restrictFirst hfn G j hknext hjnext t
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 end
 
@@ -866,7 +859,7 @@ noncomputable section
 open Set Manifold TopologicalSpace
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 variable {H : ObservedHistory.{u}} {first next last : Fin (H.eventCount + 1)}
@@ -930,7 +923,7 @@ theorem localPullMetric_backwardSurvivorIncoming_overlap_of_terminal_eq
   exact localPullMetric_restrictOpenOfSubset_eq_of_comp_eq (gShort t) hWU hWV
     _ hFshortLocal FShort hShort hrestrict
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 end
 end
@@ -944,7 +937,7 @@ noncomputable section
 open Set Manifold TopologicalSpace
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 variable {H : ObservedHistory.{u}} {first next last : Fin (H.eventCount + 1)}
@@ -1056,7 +1049,7 @@ theorem localPullMetric_backwardSurvivorIncomingFootprint_overlap_of_terminal_eq
     (H.localPullMetric_backwardSurvivorSlabMetric_incoming_restrictFirst
       hfn G j hknext hjnext t)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 end
 end
@@ -1068,7 +1061,7 @@ noncomputable section
 open Set Manifold Bundle TopologicalSpace
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u uE uH uM
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -1152,18 +1145,17 @@ theorem localPullMetric_backwardSurvivorIncomingFootprintLift_terminal
   exact H.localPullMetric_backwardSurvivorIncomingFootprintLift first last hle G K
     htrace F himage hF L.metric
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 end
 end
-
 
 noncomputable section
 open Set Manifold Filter
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u uE uH uM
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -1240,10 +1232,9 @@ theorem exists_historical_localPullback_solution_from_incoming_slab
     first last hle G K htrace F hinside L hF gflow hterminal]
   exact (DifferentialGeometry.localPullMetric_scaleMetric L.metric F hF Q hQ).symm
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
-
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 
@@ -1302,10 +1293,9 @@ theorem localPullMetric_backwardSurvivorIncomingMetric_eq_stage_of_initial_eq
   rw [hd, congrFun he x]
   rfl
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
-
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 
@@ -1471,9 +1461,9 @@ theorem localPullMetric_backwardSurvivorIncoming_eq_terminalFace_of_initial_eq
         (congrArg (fun g => localPullMetric g Ξ hΞ)
           (hslabs₂ l hkfirst (hlnext.trans hji) t htl).symm)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 
@@ -1567,7 +1557,6 @@ theorem localPullMetric_backwardSurvivorIncoming_flow_eq_of_source_eq
     rw [hd, congrFun he x]
     rfl
 
-
 omit G₀ L₀ G L in
 theorem localPullMetric_backwardSurvivorIncomingMetric_eq_slab_of_source_eq
     (j : Fin H.eventCount) (hf : first ≤ j.castSucc) (hl : j.succ ≤ last)
@@ -1617,7 +1606,6 @@ theorem localPullMetric_backwardSurvivorIncomingMetric_eq_slab_of_source_eq
       (mfderiv I ThreeModel f x v) (mfderiv I ThreeModel f x w)
   rw [hd, congrFun he x]
   rfl
-
 
 omit G₀ L₀ L in
 theorem localPullMetric_backwardSurvivorIncoming_flow_eq_of_earlier_source_eq
@@ -1691,10 +1679,10 @@ theorem localPullMetric_backwardSurvivorIncoming_flow_eq_of_earlier_source_eq
     exact H.localPullMetric_backwardSurvivorSlabMetric_eq_of_initial_eq first j.castSucc last hf hle
       F₀ F hF₀ hF hbirth i hfirst hi hilast t
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 noncomputable section
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 universe u
 
 theorem metric_eq_stage_pullback_of_backwardSurvivorIncoming
@@ -1763,6 +1751,6 @@ theorem metric_eq_stage_pullback_of_backwardSurvivorIncoming
         (localPullMetric_comp ((H.event i).incoming.flow.base.metric t) p Subtype.val hp hv
           (isLocalDiffeomorph_comp hp hv))
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 end

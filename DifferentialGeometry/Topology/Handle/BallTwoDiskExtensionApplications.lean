@@ -1,17 +1,6 @@
 import DifferentialGeometry.Topology.Handle.BallTwoDiskExtension
 import DifferentialGeometry.Topology.Handle.BallIsotopy
 
-/-!
-# Two boundary disks of the closed 3-cell (consumer of group G2 of lane ASM-L1)
-
-The ball model of L1 is `ClosedCell 3` with its `𝓡∂ 3` structure. A diffeomorphism of `ℝ³`
-preserving the closed unit ball restricts to a diffeomorphism of `ClosedCell 3`
-(`closedCellDiffeomorphOfImageEq`), so the two-disk normalization
-`exists_diffeomorph_closedBall_eqOn_two_boundary_disks` gives a self-diffeomorphism of the closed
-3-cell which agrees with the two prescribed germs near the cap and near `K₁`
-(`exists_closedCell_diffeomorph_eqOn_two_boundary_disks`, the form route A consumes).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -23,7 +12,6 @@ namespace DifferentialGeometry.Topology.Handle
 
 attribute [local instance] closedCellChartedSpaceSucc closedCellIsManifold
 
-/-- A diffeomorphism of `ℝ³` preserving the closed unit ball, restricted to the closed 3-cell. -/
 def closedCellDiffeomorphOfImageEq
     (Q : EuclideanSpace ℝ (Fin 3) ≃ₘ[ℝ] EuclideanSpace ℝ (Fin 3))
     (hQ : Q '' closedBall 0 1 = closedBall 0 1) :
@@ -58,10 +46,6 @@ theorem closedCellDiffeomorphOfImageEq_val
       Q (x : EuclideanSpace ℝ (Fin 3)) :=
   rfl
 
-/-- **Consumer (closed 3-cell form of G2).** Under the hypotheses of
-`exists_diffeomorph_closedBall_eqOn_two_boundary_disks`, a self-diffeomorphism of `ClosedCell 3`
-agrees with `F₀` on the cell points of a neighbourhood of the round cap and with `F₁` on the cell
-points of a neighbourhood of `K₁`. -/
 theorem exists_closedCell_diffeomorph_eqOn_two_boundary_disks
     (F₀ F₁ : PartialDiffeomorph (𝓡 3) (𝓡 3) (EuclideanSpace ℝ (Fin 3))
       (EuclideanSpace ℝ (Fin 3)) ∞)

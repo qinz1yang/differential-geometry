@@ -1,15 +1,5 @@
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulCarrierCurvature
 
-/-!
-# Consumer of the cross-model curvature transfer (lane CMS3-CARRIER2, group G4a)
-
-`finiteSoul_transportedCarrier_sectional_nonneg`: the curvature half of LFR47 in its frozen setting.
-The carrier is the total space of a smooth vector bundle `V → B` (model `EB × F`, not the model `E`
-of `M`), transported to `M` along the `C^{r−2}` diffeomorphism `e` (`5 ≤ r`); the UNCHANGED metric
-`g` (order `r + 1`, `sec ≥ 0`) read in that carrier at any order `2 ≤ m' ≤ r − 3` still has
-`sec ≥ 0`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -25,11 +15,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-/-- `5 ≤ r` gives `3 ≤ r − 2` in `ℕ∞`. -/
 theorem three_le_sub_two_of_five_le {r : ℕ∞} (hr : 5 ≤ r) : (3 : ℕ∞) ≤ r - 2 :=
   le_of_eq_of_le rfl (tsub_le_tsub_right hr 2)
 
-/-- **LFR47, curvature half, in the soul-bundle carrier.** -/
 theorem finiteSoul_transportedCarrier_sectional_nonneg {r : ℕ∞}
     {EB : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB] [FiniteDimensional ℝ EB]
     {B : Type*} [TopologicalSpace B] [ChartedSpace EB B] [IsManifold 𝓘(ℝ, EB) ∞ B]

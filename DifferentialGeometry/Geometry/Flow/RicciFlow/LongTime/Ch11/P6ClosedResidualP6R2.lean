@@ -2,20 +2,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6ClosedRetain
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6DistQResidualP6R2
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6NotKResidualP6R2
 
-/-!
-# closed 主形的残余义务形（O-CH11-P6REST2 G3 consumer，后缀 `_P6R2`）
-
-`false_of_selection_eventSlab_late_closed_residual_P6R2`：G2 `false_of_..._closed_retained_P6R2`
-（`hdistσ` 已换成 selector 原始分量）再去掉 `hdistQ` 与 `hnotK` 两个 binder，换成本车道 G3 判定的真实
-义务（显式 binder，不包装）：
-* `hdistQ` ⇐ (TR) `htr` + (SEP) `hsepWK` + 链上种子数据 `htime hsmallS hclock`
-  （`hdistQ_of_traced_sep_P6R2`；`R r² → ∞` 由 `R₀ r² → ∞` 与 `R₀ ≤ R` 推出，`hpin` 由
-  `d.native.pinching` 给出）；
-* `hnotK` ⇐ (CWS) `η hcws` + (SEP′) `hsepK`（`hnotK_of_capWindowScalar_P6R2`）。
-其余 binder 与 tracked `false_of_selection_eventSlab_late_closed_Cg_P6S3` 逐字。由
-build-logs/scratch/O-CH11-P6REST2/mk_g3c.py 从 G2 consumer 文本生成。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -23,19 +9,17 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
 namespace ObservedHistory
 
-/-- **closed 主形的残余义务形（`_P6R2`）**：`hroom`（G1 per-n room）保留；`hdistσ` / `hdistQ` /
-`hnotK` 三个 binder 消去，换成 selector 原始分量 + (TR) + (SEP) + (CWS) + (SEP′) + 种子数据。 -/
 theorem false_of_selection_eventSlab_late_closed_residual_P6R2 :
     ∃ epsW : ℝ, 0 < epsW ∧ ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW →
     ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} → ε ≤ coneAccuracy →
@@ -80,7 +64,7 @@ theorem false_of_selection_eventSlab_late_closed_residual_P6R2 :
       (R : ℕ → ℝ) → (hσ : ∀ n, (σ n : ℝ) = t n) → (hyG : ∀ n, HEq (y n) (yG n)) →
       (hRn : ∀ n, R n = ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n)) →
       (hRpos : ∀ n, 0 < R n) →
-      (d : GC.LongTime.Ch11.Pre841Data_C11K Kh σ y R hRpos) →
+      (d : DifferentialGeometry.RicciFlow.LongTime.Pre841Data_C11K Kh σ y R hRpos) →
       (hT₀ : ∀ B : ℝ, ∀ᶠ n in atTop, T₀ n ≤ (σ n : ℝ) - B / R n) →
       (Tn aSeed : ∀ n, Icc (0 : ℝ) (Kh n).horizon) → (haT : ∀ n, aSeed n ≤ Tn n) →
       (hsT : ∀ n, σ n ≤ Tn n) → (has : ∀ n, aSeed n ≤ σ n) →
@@ -106,7 +90,7 @@ theorem false_of_selection_eventSlab_late_closed_residual_P6R2 :
       (hρV : Tendsto (fun n => ρV n * Real.sqrt (R n)) atTop atTop) →
       (hroom : ∀ n, (Tn n : ℝ) - r n ^ 2 / 2 ≤ σ n - L n ^ 2 / R n) →
       (htime : ∀ n, 2 * r n ^ 2 < (Tn n : ℝ)) →
-      (hsmallS : ∀ n, GC.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) (r n)) →
+      (hsmallS : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) (r n)) →
       (hclock : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - r n ^ 2) →
       (hsepWK : ∀ T : ℝ, 0 < T → ∀ C : ℝ, 0 ≤ C → ∀ᶠ n in atTop,
         ∀ (i : Fin (K n).eventCount) (_hij : i.val < (j n).val) (hi : T₀ n ≤ (K n).time i.succ) b,
@@ -199,4 +183,4 @@ theorem false_of_selection_eventSlab_late_closed_residual_P6R2 :
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

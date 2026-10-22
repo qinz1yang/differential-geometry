@@ -80,7 +80,6 @@ private lemma partialDeriv_scalarOnE_chartPullback [I.Boundaryless]
   simp only [ContinuousLinearMap.comp_apply, ContinuousLinearEquiv.coe_coe,
     chartModelBasis_apply, ContinuousLinearEquiv.apply_symm_apply]
 
-
 theorem HasWeakRiemannianGradLp.hasWeakPartialDeriv_chartPushedRaw
     [CompactSpace M] [T2Space M] [I.Boundaryless]
     {g : SmoothRiemannianMetric I M} {u : M → ℝ} {G : ∀ x : M, TangentSpace I x}

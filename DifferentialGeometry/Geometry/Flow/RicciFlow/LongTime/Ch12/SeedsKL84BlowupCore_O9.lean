@@ -2,33 +2,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegio
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientAvrZero
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SeedsKL84AvrNoncollapse_O9
 
-/-!
-# CH12-O9, Group A: the blow-up core of KL Cor. 45.1 / 45.13 (= KL82.1(1)) on surgery histories
-
-`blowup_core_O9` (frozen in DELIVERIES CH12-O9 as *G2a-core*).  Consider a sequence of observed
-histories `H n`, times `t n` and points `y n` with `R(y n, t n) = R n → ∞` such that
-
-* (bounded curvature at every parabolic scale) for every `A, T > 0`, eventually the backward
-  parabolic region `P(y n, t n, A R⁻¹ᐟ², −T R⁻¹)` is traced (unscathed) with `|Rm| ≤ K R n`,
-  `K` **uniform**;
-* (pinching) an admissible pinching function `Φ` bounds the curvature operator below on the
-  histories up to time `t n` (Hamilton–Ivey; gives `Rm ≥ 0` in the limit);
-* (local volume test, time `t n` only) in the rescaled metric `R n · g(t n)`, every ball
-  `B(x, s)` with `x ∈ B̄(y n, D)` and `s ≤ D` has volume `≥ v s³`, eventually in `n` for each `D`.
-
-Then we reach a contradiction.  The rescaled sequence has an ancient pointed limit (proof of
-`exists_ancient_pointed_flow_limit_of_isTracedRegion`, with its global noncollapsing input
-replaced by the local volume test); the limit is complete with `Rm ≥ 0`, bounded curvature and
-`R = 1` at the base point; its time-zero volume growth `v r³` propagates to all times
-(`ballVolume_lower_all_times_of_ancient_O9`), so it is an ancient κ-solution
-(`isAncientKappaSolution_flowOfMetric_of_curvatureOperator_nonnegative`) with positive
-asymptotic volume ratio, contradicting `ancientKappaThree_avr_eq_zero`.
-
-Unlike the canonical-neighbourhood blow-ups of the tree, no global noncollapsing before `t n`
-and no canonical neighbourhoods at the blow-up scale are assumed: this is what KL82.1 needs
-(a volume test on one ball, at one time).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -36,12 +9,12 @@ noncomputable section
 open Set Filter TopologicalSpace
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood (ancientTimeInterval
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood (ancientTimeInterval
   IsAncientKappaSolution PointedFlowScalarAtBase)
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
   (isAncientKappaSolution_flowOfMetric_of_curvatureOperator_nonnegative)
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
@@ -54,7 +27,7 @@ open private ObservedHistory.isScaledSurvivor ObservedHistory.riemannianBallOf_s
   ObservedHistory.scaleMetric_restrictOpenOfSubset
   from DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimit
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -64,7 +37,6 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
-/-- Scalar upper bounds on the local approximating flows pass to the ancient limit. -/
 theorem metricScalarAt_le_of_local_flow_limit_O9
     {X : PointedRiemannianSeq.{u, 0, 0} ThreeModel}
     {P : PointedRiemannianManifold.{u, 0, 0} ThreeModel}
@@ -129,7 +101,6 @@ theorem metricScalarAt_le_of_local_flow_limit_O9
     exact hBi t htk _
   exact le_of_tendsto hlim hev
 
-/-- **G2a-core** (KL Cor. 45.1(a)/45.13 blow-up contradiction on surgery histories). -/
 theorem blowup_core_O9
     (H : ℕ → ObservedHistory.{u}) (t : ∀ n, Icc (0 : ℝ) (H n).horizon)
     (y : ∀ n, ((H n).stageAt (t n)).Carrier) (R : ℕ → ℝ) (hR : ∀ n, 0 < R n)
@@ -278,7 +249,6 @@ theorem blowup_core_O9
     exact localPullMetric_restrictOpenOfSubset_eq_of_comp_eq _ _ _ _ _ _ _
       (ObservedHistory.comp_inclusion_eq_of_backward_maps (H n) hat₁ hat₂ f₁ hc₁ hl₁ f₂ hc₂
         hl₂ _ hja₁ hja₂ hjt)
-  -- the time-zero local noncollapsing input of the limit theorem, from the volume test
   have hvolX : ∀ r R' : ℝ, 0 < r → r < R' → ∀ C : ℝ, 0 ≤ C →
       ∃ a κ' : ℝ, 0 < a ∧ 0 < κ' ∧ r + a ≤ R' ∧ a ^ 4 * C ^ 2 ≤ 1 ∧
       ∀ᶠ n in atTop, ∀ x ∈ riemannianClosedBallOf (X.obj n).metric (X.obj n).basepoint r,
@@ -308,7 +278,6 @@ theorem blowup_core_O9
       hconv⟩ :=
     exists_ancient_pointed_flow_limit_of_local_solutions X hcompact hvolX W h hball hsol hzero
       hjets hcompat
-  -- curvature operator `≥ 0` and completeness of the limit (Hamilton–Ivey pinching, `R n → ∞`)
   have hpinchW : ∀ k : ℕ, ∀ᶠ n in atTop, ∀ q ∈ Icc (-((k + 1 : ℕ) : ℝ)) 0,
       ∀ x : W k n, curvatureOperatorLowerBoundAt (h k n q) x
         (metricAlgebraicCurvatureTensorAt (h k n q) x)
@@ -335,7 +304,6 @@ theorem blowup_core_O9
     exact hpull
   obtain ⟨hcone, hcomplete⟩ := ancient_pointed_flow_limit_curvatureOperator_nonnegative_and_complete
     hf hPc hconn hV hG0 hG hψ hconv hRlim hPhi hpinchW
-  -- scalar curvature `1` at the base point
   have hbaseP : metricScalarAt P.metric P.basepoint = 1 := by
     refine metricScalarAt_basepoint_eq_of_local_flow_limit hf F hV hφF hG0 hψ hconv ?_ ?_
     · intro k
@@ -345,7 +313,6 @@ theorem blowup_core_O9
       change metricScalarAt (scaleMetric (R n) (hR n)
         ((H n).stageMetric ((H n).activeStage (t n)) (t n))) (y n) = 1
       rw [Geometry.Curvature.metricScalarAt_scaleMetric, hscal n, inv_mul_cancel₀ (hR n).ne']
-  -- uniformly bounded curvature of the limit
   set Bs : ℝ := (Module.finrank ℝ ThreeSpace : ℝ) ^ 2 * |K| with hBs
   have hscalW : ∀ k, ∀ᶠ n in atTop, ∀ s ∈ Icc (-((k + 1 : ℕ) : ℝ)) 0, ∀ z : W k n,
       metricScalarAt (h k n s) z ≤ Bs := by
@@ -362,7 +329,6 @@ theorem blowup_core_O9
     exact (le_abs_self _).trans ((scalar_abs_le_rm (h k n s) z).trans
       (mul_le_mul_of_nonneg_left hsq (by positivity)))
   have hbound := metricScalarAt_le_of_local_flow_limit_O9 hf hV hψ hconv hscalW hconn
-  -- time-zero volume growth of the limit, from the volume test
   have hsource : ∀ s : ℝ, 0 < s → ∀ᶠ k : ℕ in atTop,
       ENNReal.ofReal v * ENNReal.ofReal (s ^ Module.finrank ℝ ThreeSpace) ≤
         Integral.Measure.riemannianVolumeMeasure ThreeModel (X.obj (f k)).M
@@ -388,7 +354,6 @@ theorem blowup_core_O9
   have hBs0 : 0 ≤ Bs := by positivity
   have hall := ballVolume_lower_all_times_of_ancient_O9 (by simp [ThreeSpace]) G hG hcomplete
     hcone hBs0 hbound P.basepoint (ENNReal.ofReal v) hG0vol
-  -- the limit is an ancient κ-solution
   have hkappa : ∀ ρ : ℝ, 0 < ρ → Perelman.ParabolicallyKappaNoncollapsedBelowScale
       ({ base.metric := G } : SolutionOn (I := ThreeModel) (M := P.M) ancientTimeInterval)
         v ρ := by
@@ -402,7 +367,6 @@ theorem blowup_core_O9
     exact h
   obtain ⟨hanc, -⟩ := isAncientKappaSolution_flowOfMetric_of_curvatureOperator_nonnegative
     P hG hG0 hconn hcomplete hcone hbound hv hkappa hbaseP
-  -- noncompactness and positive asymptotic volume ratio
   have hnoncompact : NoncompactSpace P.M :=
     noncompact_of_positive_ball_volume_lower P.metric P.basepoint (ENNReal.ofReal v) hv0
       hlimvol
@@ -418,4 +382,4 @@ theorem blowup_core_O9
     ENNReal.div_pos hv0 (euclideanUnitBallVolume_ne_top _)
   exact (not_le.mpr hpos) havr
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

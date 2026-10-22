@@ -2,24 +2,6 @@ import DifferentialGeometry.Topology.Ehresmann.SideBoundaryIntervalPreserving
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyCertificateParts
 import DifferentialGeometry.Topology.Manifold.OpenTarget
 
-/-!
-# FC39 GROUP G, RIMBOX R4/R5 (route B): the flow handle kernel (RB-H)
-
-External draft 58 §三 R4–R5, disposition D58-4, route note `build-logs/resume/sheet-FC39-G-RIMBOX.md`
-§0 and §3 K3 (lane FC39-G-RIMBOX). On a boundaryless 3-manifold `Y` let `P` (the axial coordinate of
-an interval component, `P = φ ∘ proj`) and `B` (`level − height`) satisfy the hypotheses of the
-side-boundary transport (`exists_sideBoundary_interval_trivialization_preserving`,
-`Topology/Ehresmann/SideBoundaryIntervalPreserving.lean`), and let `D : ClosedCell 2 → Y` be a smooth
-injective immersion onto the end fibre `{P = 0, B ≥ 0}`. Then the map
-`Hm (w, t) = Fl_t (D w)` (the transport flow applied to the end disk) is a smooth injective immersion
-of `ClosedCell 2 × [0, 1]` onto `{P ∈ [0, 1], B ≥ 0}` with `P ∘ Hm = t`, equal to `D` on the first end,
-which keeps `B` on the collar `{B < r'}` of every slice; the flow (with the group law, `P ∘ Fl_t = P + t`
-on the end slice also beyond the wall, `B` preserved on `{|B| < r'}`) is exported for the rim charts.
-
-* `exists_flowHandle_GRIM` — the kernel (consumer: `FC39GRimFlowHandleApplications.lean`,
-  `exists_flowHandle_polar_GRIM`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -28,7 +10,7 @@ open Set Function Manifold
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.Ehresmann
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 local instance diskCharts_GRIM : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
@@ -40,9 +22,6 @@ variable {E H Y : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [TopologicalSpace Y] [ChartedSpace H Y] [IsManifold I ∞ Y] [T2Space Y] [SigmaCompactSpace Y]
 
-/-- **The flow handle (RB-H kernel).** The transport flow of the side-boundary trivialization
-applied to an immersed end disk is a smooth injective immersion of `D² × [0, 1]` onto
-`{P ∈ [0, 1], B ≥ 0}` with `P (Hm (w, t)) = t`; the flow is exported. -/
 theorem exists_flowHandle_GRIM (hdim : Module.finrank ℝ E = 1 + 1 + Module.finrank ℝ ℝ)
     {P B : Y → ℝ} (hP : ContMDiff I 𝓘(ℝ, ℝ) ∞ P) (hB : ContMDiff I 𝓘(ℝ, ℝ) ∞ B) {a b : ℝ}
     (hreg : ∀ y, P y ∈ Ioo a b → 0 ≤ B y → Surjective (mfderiv I 𝓘(ℝ, ℝ) P y))
@@ -90,7 +69,6 @@ theorem exists_flowHandle_GRIM (hdim : Module.finrank ℝ E = 1 + 1 + Module.fin
   have hBHm : ∀ p : ClosedCell 2 × Icc (0 : ℝ) 1, 0 ≤ B (Hm p) := fun p => by
     rw [hHmΘ]
     exact (hΘP _).2
-  -- smoothness
   have hD' : ContMDiff (𝓡∂ 2) I ∞ D' := (ContMDiff.subtypeVal_comp_iff U' _).mp hD
   have hG : ContMDiff ((𝓡∂ 2).prod (𝓡∂ 1)) (𝓘(ℝ, ℝ).prod I) ∞
       (fun p : ClosedCell 2 × Icc (0 : ℝ) 1 => ((p.2 : ℝ), D' p.1)) :=
@@ -99,7 +77,7 @@ theorem exists_flowHandle_GRIM (hdim : Module.finrank ℝ E = 1 + 1 + Module.fin
     contMDiff_subtype_val.comp (hFl.comp hG)
   refine ⟨Hm, hHm, ?_, ?_, fun p => ⟨hPHm p, hBHm p⟩, ?_, ?_, r', hr', ?_, U', Fl, hFl, hFl0,
     hFlgrp, hDU, fun p => ⟨hDU p.1, rfl⟩, hFlP, hFlB⟩
-  · -- injective
+  ·
     intro p p' h
     have ht : p.2 = p'.2 := Subtype.ext (by rw [← hPHm p, ← hPHm p', h])
     have h' : Fl (p.2 : ℝ) (D' p.1) = Fl (p.2 : ℝ) (D' p'.1) := by
@@ -108,13 +86,12 @@ theorem exists_flowHandle_GRIM (hdim : Module.finrank ℝ E = 1 + 1 + Module.fin
       rw [h, ht]
     have h'' := congrArg Subtype.val ((Fl (p.2 : ℝ)).injective h')
     exact Prod.ext (hDinj h'') ht
-  · -- injective differential
+  ·
     intro p
     have hn : (∞ : WithTop ℕ∞) ≠ 0 := by simp
     have hHmd : MDifferentiableAt ((𝓡∂ 2).prod (𝓡∂ 1)) I Hm p := (hHm p).mdifferentiableAt hn
     rw [injective_iff_map_eq_zero]
     intro v hv
-    -- (i) the axial component vanishes
     have hPd : MDifferentiableAt I 𝓘(ℝ, ℝ) P (Hm p) := (hP (Hm p)).mdifferentiableAt hn
     have hcomp : P ∘ Hm = (Subtype.val : Icc (0 : ℝ) 1 → ℝ) ∘ Prod.snd := funext hPHm
     have h1 : mfderiv ((𝓡∂ 2).prod (𝓡∂ 1)) 𝓘(ℝ, ℝ) (P ∘ Hm) p v = 0 := by
@@ -144,7 +121,6 @@ theorem exists_flowHandle_GRIM (hdim : Module.finrank ℝ E = 1 + 1 + Module.fin
         · exact absurd (show (1 : ℝ) = 0 from h) one_ne_zero
       rw [← hc, hc0, zero_smul]
       rfl
-    -- (ii) the disk component vanishes
     let ι : ClosedCell 2 → ClosedCell 2 × Icc (0 : ℝ) 1 := fun w => (w, p.2)
     have hιD : HasMFDerivAt (𝓡∂ 2) ((𝓡∂ 2).prod (𝓡∂ 1)) ι p.1
         ((ContinuousLinearMap.id ℝ (TangentSpace (𝓡∂ 2) p.1)).prod 0) :=
@@ -182,7 +158,7 @@ theorem exists_flowHandle_GRIM (hdim : Module.finrank ℝ E = 1 + 1 + Module.fin
       exact h3
     have hv1 : v.1 = 0 := hDimm p.1 (h4.trans (map_zero _).symm)
     exact Prod.ext hv1 hv2
-  · -- range
+  ·
     ext y
     constructor
     · rintro ⟨p, rfl⟩
@@ -196,14 +172,14 @@ theorem exists_flowHandle_GRIM (hdim : Module.finrank ℝ E = 1 + 1 + Module.fin
       refine Eq.trans ?_ hΘy
       congr 1
       exact Prod.ext (Subtype.ext hw) rfl
-  · -- the first end
+  ·
     intro w
     change (Fl ((iccEnd false : Icc (0 : ℝ) 1) : ℝ) (D' w) : Y) = D w
     have h0' : ((iccEnd false : Icc (0 : ℝ) 1) : ℝ) = 0 := by simp [iccEnd]
     rw [h0', hFl0]
     rfl
-  · -- polar on every slice
+  ·
     intro p hp
     exact hFlB (D' p.1) p.2 (abs_lt.mpr ⟨by linarith [(hF0 p.1).2], hp⟩)
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

@@ -2,20 +2,11 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HCX3ExtFinal_S
 
 set_option autoImplicit false
 
-/-! # CH12-S120: `hCX3ext` v4 = `hCX3ext_S109` plus the conjunct `O ⊆ V` (O54 FINDING F3, ruling (A))
-
-`exists_CkSmall_transfer_field_CX3` (through S99) is a black box whose hypotheses on `Φ`
-(`ContMDiffOn Φ O`, displacement `< ρ` on `O`) refer to ITS neighbourhood `O`; restricting `O` to
-`O ∩ V` weakens them and cannot be derived from the statement.  So the two lemmas that produce `O`
-are re-run with `O := O ∩ U` (`exists_transfer_section_sub_S120`, S15 H1-C; and
-`exists_CkSmall_transfer_field_sub_S120`, CX3 H1-E in `riemannianEDistOf g` form), then the S109
-core / assembly are repeated with the extra conjunct. -/
-
 noncomputable section
 open scoped Manifold ContDiff Topology ENNReal
 open Set Function Bundle Filter Metric
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Riemannian
   DifferentialGeometry.Geometry.Riemannian.Exponential DifferentialGeometry.Geometry.Hyperbolic
 
@@ -33,7 +24,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 variable (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm g)
 
-/-- **H1-C with a prescribed ambient open set** (`exists_transfer_section_S15`, `O := O ∩ U`). -/
 theorem exists_transfer_section_sub_S120 {K U : Set M} (hK : IsCompact K) (hU : IsOpen U)
     (hKU : K ⊆ U) :
     ∃ O : Set M, IsOpen O ∧ K ⊆ O ∧ O ⊆ U ∧ ∃ ρ : ℝ, 0 < ρ ∧
@@ -100,8 +90,6 @@ theorem exists_transfer_section_sub_S120 {K U : Set M} (hK : IsCompact K) (hU : 
     rw [hvp]
     exact ⟨rfl, hw2, hw3⟩
 
-/-- **H1-E with a prescribed ambient open set** (`exists_CkSmall_transfer_field_CX3`, in
-`riemannianEDistOf g` form, `O := O ∩ U`, v-conjuncts not needed downstream are dropped). -/
 theorem exists_CkSmall_transfer_field_sub_S120 (A : CkAtlas_S15 I M)
     {D1 D2 U : Set M} (hD1 : IsCompact D1) (hD2 : IsCompact D2)
     (hD12 : D1 ⊆ interior D2) (hU : IsOpen U) (hD2U : D2 ⊆ U) (k : ℕ) :
@@ -221,7 +209,6 @@ theorem exists_CkSmall_transfer_field_sub_S120 (A : CkAtlas_S15 I M)
         rw [((cutoff_coord_zero_germ_CX3 (A.ctr i) χ v hxT hp).iteratedFDeriv ℝ j).eq_of_nhds]
         simpa only [iteratedFDeriv_fun_zero, Pi.zero_apply, norm_zero] using hε
 
-/-- **Core v4** = `hCX3ext_core_S109` with the extra conjunct `O ⊆ V` (`O := O ∩ V` inside). -/
 theorem hCX3ext_core_v4_S120 [ConnectedSpace M] (A : CkAtlas_S15 I M)
     {D1 D2 V : Set M} (hD1 : IsCompact D1) (hD2 : IsCompact D2) (hD12 : D1 ⊆ interior D2)
     (hD2A : D2 ⊆ A.cover) (hV : IsOpen V) (hD2V : D2 ⊆ V) (k : ℕ) (hk : 1 ≤ k)
@@ -279,9 +266,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 variable (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (hEnorm : IsMetricNorm g)
 
-/-- **`hCX3ext` v4**, generic form (`riemannianEDistOf g` edist clauses): `hCX3ext_edistOf_S109`
-with the extra conjunct `O ⊆ V` right after `D2 ⊆ O`.  The binder `_hD : IsCompact D` is unused
-(frozen shape); `hV : IsOpen V` is used. -/
 theorem hCX3ext_edistOf_v4_S120 [ConnectedSpace M] (A : CkAtlas_S15 𝓘(ℝ, E) M)
     {D D1 D2 V : Set M} (_hD : IsCompact D) (hD1 : IsCompact D1) (hD2 : IsCompact D2)
     (hDD1 : D ⊆ D1) (hD12 : D1 ⊆ interior D2) (hD2A : D2 ⊆ A.cover) (hV : IsOpen V)
@@ -349,9 +333,6 @@ end Generic2
 
 universe u
 
-/-- **`hCX3ext_v4_S120` = `hCX3ext_S109` plus the conjunct `O ⊆ V`** (right after `D2 ⊆ O`; O54
-FINDING F3, ruling (A)), at `⟨Hm.metric⟩` (`withS99%`, edist clauses `riemannianEDistOf Hm.metric`).
-Unused binder (frozen shape): `hD : IsCompact D`. -/
 theorem hCX3ext_v4_S120 (Hm : FiniteVolumeHyperbolicModel.{u})
     (A : CkAtlas_S15 (𝓡 3) Hm.Carrier) {D D1 D2 V : Set Hm.Carrier}
     (hD : IsCompact D) (hD1 : IsCompact D1) (hD2 : IsCompact D2)
@@ -385,4 +366,4 @@ theorem hCX3ext_v4_S120 (Hm : FiniteVolumeHyperbolicModel.{u})
   withS99% Hm as hE,
     hCX3ext_edistOf_v4_S120 Hm.metric hE A hD hD1 hD2 hDD1 hD12 hD2A hV hD2V k hk
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

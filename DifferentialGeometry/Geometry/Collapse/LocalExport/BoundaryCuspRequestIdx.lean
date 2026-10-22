@@ -1,20 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspRequest
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollapsePacketIdx
 
-/-!
-# LC88, cusp side, on BBR03's sequence (lane BDRY-IDX2)
-
-`lc88_boundary_collapse_packet_req_BCUSP1_IDX2` is lane BCUSP-1's requested T3
-`lc88_boundary_collapse_packet_req_BCUSP1` (cusp requests `β∂, εN` at T3's tolerance slot, the
-tolerance `cuspTolerance_BCUSP1 β₁ β∂ εN` they determine, `δ ≤ β∂²/1000` and the late `ρ`
-certificate on the tail; same proof) re-run on lane BDRY-IDX's index-corrected T3
-`lc88_boundary_collapse_packet_BDRY1_IDX`: the sequence is at
-`boundaryCounterexampleRatio δ₀ (n + 1)` (BBR03's sequence; the accepted statement at
-`boundaryCounterexampleRatio δ₀ n` cannot be supplied, the ratio being `0` at `n = 0`), and every
-clause naming the member's ratio is at `n + 1`.
-The requests stay at T3's tolerance slot (as in the accepted statement): T3_IDX takes `εB` there.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -22,10 +8,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Analysis.Calculus
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Riemannian.Geodesic
 
@@ -41,14 +27,6 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
   connectedSpace_interior_BDRY2
 
-/-- **T3 with the cusp requests registered before the height, index-corrected** (lane
-BDRY-IDX2): BCUSP-1's requested T3 on the index-corrected T3 (lane BDRY-IDX), for a sequence
-at `boundaryCounterexampleRatio δ₀ (n + 1)` (BBR03's sequence; `δ_n` below is the member's
-ratio `δ_{n+1}`). Text of BCUSP-1: T3's prefix, with the tolerance
-slot replaced by the requests `β∂, εN`; the export packet `P` is produced at the tolerance
-`cuspTolerance_BCUSP1 β₁ β∂ εN` they determine. On the same tail as T3's data: `δ_n ≤ β∂²/1000` and,
-for the same `ρ`, the late certificate `1000 δ_n² < w' min(1/2, r/4)² ⟹ ρ < r` on every collar
-`z ≤ 96` (every `r > 0`). -/
 theorem lc88_boundary_collapse_packet_req_BCUSP1_IDX2
     {σs : ℝ} (hσs : 0 < σs) (hσs1 : σs ≤ 1 / 100) (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) :
@@ -127,7 +105,7 @@ theorem lc88_boundary_collapse_packet_req_BCUSP1_IDX2
                 Subtype.val '' Metric.ball z (F.zero.zero z hz).radius =
                   riemannianBallOf (g n) z.val (F.zero.zero z hz).radius) ∧
               ((∃ (i j : Fin P.cusp.count), i ≠ j ∧
-                ∃ D : Diffeomorph (torusModel.prod (𝓡∂ 1)) (W n).model (Torus × Icc (0 : ℝ) 1)
+                ∃ D : Diffeomorph (torusModel.prod (𝓡∂ 1)) (W n).model (Topology.Torus × Icc (0 : ℝ) 1)
                   (W n).Carrier ∞,
                   (∀ p, D p ∈ P.cusp.component i ↔ p.2.1 = 0) ∧
                     ∀ p, D p ∈ P.cusp.component j ↔ p.2.1 = 1) ∨

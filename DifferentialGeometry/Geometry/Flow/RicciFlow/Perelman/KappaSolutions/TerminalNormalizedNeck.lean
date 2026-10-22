@@ -8,7 +8,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Filter
 open DifferentialGeometry.Geometry
@@ -92,6 +92,6 @@ theorem terminalCurvatureNormalizedFlowSeq_limit_eventually_spatialNeckWitness
   obtain ⟨W, hW⟩ := hscaledWitness
   exact ⟨W.ofScaleMetric (F.S.scalar 0 (x (psi k))) (hQ (psi k)), hW⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

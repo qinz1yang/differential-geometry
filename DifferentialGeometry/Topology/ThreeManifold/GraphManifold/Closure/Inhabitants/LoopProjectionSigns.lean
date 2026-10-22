@@ -1,19 +1,12 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopPositiveGeometry
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopHandleOrbit
-
-/-!
-The original closed handle retains its genuine radial defining profile under the first circle.
-Positive original ball values lie in its true interior. Original handle-ball overlaps are faces.
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopPositiveGeometry
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopHandleOrbit
 
 set_option autoImplicit false
 noncomputable section
 open Set Function Metric Manifold DifferentialGeometry DifferentialGeometry.Topology
-open GC.GraphManifold
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 private theorem projectionSigns_single (k : Fin standardLoopBallHandleCycle.len) :
     k = ⟨0, standardLoopBallHandleCycle.len_pos⟩ := by
@@ -91,4 +84,4 @@ theorem loopHandleBall_intersection_face {p : SphereCarrier.{0}}
   · have hf := standardLoopBallHandleCycle.end_face k hend
     rwa [hrot] at hf
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

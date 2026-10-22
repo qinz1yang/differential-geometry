@@ -15,7 +15,7 @@ open DifferentialGeometry.Topology.Manifold (SmoothOrientation
   exists_subsequence_smoothOrientation_on_monotone_open_cover)
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -98,4 +98,4 @@ theorem nonempty_tangentOrientationSection_of_pointedConvergence
       P.basepoint hbase oV
   exact nonempty_tangentOrientationSection_of_smoothOrientation O
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

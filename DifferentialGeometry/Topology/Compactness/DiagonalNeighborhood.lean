@@ -1,14 +1,10 @@
 import Mathlib.Topology.EMetricSpace.Basic
 import Mathlib.Topology.UniformSpace.Compact
 
-
-
 open Set Filter Uniformity UniformSpace
 open scoped Topology NNReal ENNReal
 
 namespace DifferentialGeometry.Analysis
-
-
 
 theorem exists_uniform_diagonal_radius {M : Type*} [PseudoEMetricSpace M] [CompactSpace M]
     {U : Set (M × M)} (hU : IsOpen U) (hdiag : ∀ x, (x, x) ∈ U) :

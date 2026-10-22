@@ -4,17 +4,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspSplitting
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspTaylor
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspPhysical
 
-/-!
-# T3B on the extended final boundary family (lane BCG-5)
-
-`lc88_boundary_packets_BFR_BCG5` is lane BCG-3's T3B (`lc88_boundary_packets_BF_BCG3`; same
-statement, same tail, same packet, same proof) re-run on the output of T2B v2 on the extended family
-(`eventually_nonempty_boundaryPacketsBFR_BCG5`): the ONE family is `F : LocalPacketsOnBFR …`, whose
-new field `rank_le_two` gives rank `≤ 2` of the scale on `U₁ = {D > 10}` (producer gap found by lane
-BCG-4: no 3-splitting at the collar points of the revised edge charts). No conjunction of two
-existence statements: the rank bound is a field of the same `F`. Every other clause is verbatim.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -22,10 +11,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Analysis.Calculus
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Riemannian.Geodesic
@@ -42,15 +31,6 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
   connectedSpace_interior_BDRY2
 
-/-- **T3B on the extended final boundary family** (lane BCG-5): BCG-3's T3B with
-`F : LocalPacketsOnBFR …` (new field `rank_le_two` on `{D > 10}`). Text of BCG-3:
-(reviews 51/52;
-ONE producer, ONE family). T2B v2's prefix with the cusp requests `β∂, εN` at T3's tolerance
-slot. On one tail: the export packet `P` at the requested tolerance with the supplied labels,
-`δ_n ≤ β∂²/1000`, ONE scale `ρ` (T2B's clauses, collar smallness on `P.cusp`, BCUSP-1's late
-certificate and cusp certificates B3–B5 for the same `P` and `ρ`), BCP04.a at `n`, ONE completion
-`ĝ`, ONE `F : LocalPacketsOnBF …` with every clause of T2B v2, and T3's product alternative OR
-separation. -/
 theorem lc88_boundary_packets_BFR_BCG5
     (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) :
@@ -96,7 +76,6 @@ theorem lc88_boundary_packets_BFR_BCG5
             ρ p < 2 * firstVolumeScale (g n) p (w / (2 * (1 + 2 * Λ⁻¹) ^ 3))) ∧
           (∀ (i : Fin P.cusp.count) (q : CuspHalfSpace), q.2.val 0 ≤ 96 →
             ρ ((P.cusp.collar i).toFun q) ≤ β 1 ^ 3 / 2000) ∧
-          -- BCUSP-1: the late `ρ` certificate and the cusp certificates B3–B5 on the SAME `P`, `ρ`
           (∀ r : ℝ, 0 < r →
             1000 * boundaryCounterexampleRatio δ₀ n ^ 2 <
               w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (r / 4) ^ 2 →
@@ -113,7 +92,7 @@ theorem lc88_boundary_packets_BFR_BCG5
               letI := (inducedMetricSpace (P.cusp.collar i).cusp.torusMetric).rescale
                 ((ρ ((P.cusp.collar i).toFun q₀))⁻¹ * Real.exp (-(q₀.2.val 0) / 2))
                 (mul_pos (inv_pos.mpr (hρpos _)) (Real.exp_pos _));
-              ∃ t₀ : Torus, t₀ = q₀.1 ∧ ∃ f : KleinerLottApprox ((P.cusp.collar i).toFun q₀)
+              ∃ t₀ : Topology.Torus, t₀ = q₀.1 ∧ ∃ f : KleinerLottApprox ((P.cusp.collar i).toFun q₀)
                   (WithLp.toLp 2 ((0 : ℝ), t₀)) βd,
                 (∀ x, (f.toFun x).fst = (P.height i x - P.height i ((P.cusp.collar i).toFun q₀)) /
                   ρ ((P.cusp.collar i).toFun q₀)) ∧
@@ -189,14 +168,12 @@ theorem lc88_boundary_packets_BFR_BCG5
                 {x | ENNReal.ofReal 20 ≤ distanceToBoundary (W n) (g n) x}
                 {x | ENNReal.ofReal 20 < distanceToBoundary (W n) (g n) x}
                 {x | ENNReal.ofReal 35 ≤ distanceToBoundary (W n) (g n) x},
-              -- ranks on U₀ = {D > 5}
               (∀ x : (W n).pieceInterior ⊤,
                 ENNReal.ofReal 5 < distanceToBoundary (W n) (g n) x →
                 scaledSplittingRank.{0, 0} (fun y : (W n).pieceInterior ⊤ => ρ y)
                     (fun y => hρpos y) β x =
                   @scaledSplittingRank.{0, 0} (W n).Carrier (inducedMetricSpace (g n)) ρ hρpos β
                     x) ∧
-              -- every per-centre consumer domain is an actual g-ball with the distances of W
               (∀ j : (W n).pieceInterior ⊤,
                 ENNReal.ofReal 10 < distanceToBoundary (W n) (g n) j →
                 Subtype.val '' Metric.ball j
@@ -206,14 +183,12 @@ theorem lc88_boundary_packets_BFR_BCG5
                 ∀ y ∈ Metric.ball j ((2010000 + 2000000 * Δ + 400 * V + (β 1)⁻¹ + b⁻¹) * ρ j),
                   ∀ z ∈ Metric.ball j ((2010000 + 2000000 * Δ + 400 * V + (β 1)⁻¹ + b⁻¹) * ρ j),
                     riemannianEDistOf (g n) y.val z.val = edist y z) ∧
-              -- the zero balls are actual g-balls of W
               (letI := F.instMetricN
               letI := F.instChartedN
               letI := F.instMetricC
               ∀ z (hz : z ∈ F.zero.centres),
                 Subtype.val '' Metric.ball z (F.zero.zero z hz).radius =
                   riemannianBallOf (g n) z.val (F.zero.zero z hz).radius) ∧
-              -- weak-edge distance locality on the active edge domains
               (∀ j ∈ F.edge.centres, ∀ x ∈ Metric.ball j (200 * Δ * ρ j),
                 Metric.infDist x (closure {y : (W n).pieceInterior ⊤ |
                     @isEdgePoint.{0, 0} _ ((inducedMetricSpace ĝ).rescale (ρ y)⁻¹
@@ -222,7 +197,6 @@ theorem lc88_boundary_packets_BFR_BCG5
                     x.val (@closure (W n).Carrier _ {y : (W n).Carrier |
                       @isEdgePoint.{0, 0} _ ((inducedMetricSpace (g n)).rescale (ρ y)⁻¹
                         (inv_pos.mpr (hρpos y))) y Δ b' s'})) ∧
-              -- weak-edge distance locality on the revised (active) edge domains
               (∀ j ∈ F.edgeB.centres, ∀ x ∈ Metric.ball j (200 * Δ * ρ j),
                 Metric.infDist x (closure {y : (W n).pieceInterior ⊤ |
                     @isEdgePoint.{0, 0} _ ((inducedMetricSpace ĝ).rescale (ρ y)⁻¹
@@ -231,23 +205,19 @@ theorem lc88_boundary_packets_BFR_BCG5
                     x.val (@closure (W n).Carrier _ {y : (W n).Carrier |
                       @isEdgePoint.{0, 0} _ ((inducedMetricSpace (g n)).rescale (ρ y)⁻¹
                         (inv_pos.mpr (hρpos y))) y Δ b' s'})) ∧
-              -- BZ-1: the original-metric zero certificates of the producer v2 on `F.zero`
               (letI := F.instMetricN
               letI := F.instChartedN
               letI := F.instMetricC
-              -- (A6') enlarged zero curvature of the ORIGINAL metric
               (∀ c (hc : c ∈ F.zero.centres),
                 ∀ y ∈ riemannianBallOf (g n) c.val (400 * (F.zero.zero c hc).radius),
                 SectionalBoundedBelowAt (g n) y
                   (-((1 / 60) ^ 2 * ((F.zero.zero c hc).radius)⁻¹ ^ 2))) ∧
-              -- (I) `ĝ` is `g` on the enlarged zero balls
               (∀ c (hc : c ∈ F.zero.centres),
                 Subtype.val '' Metric.ball c (400 * (F.zero.zero c hc).radius) =
                   riemannianBallOf (g n) c.val (400 * (F.zero.zero c hc).radius) ∧
                 ∀ y ∈ Metric.ball c (400 * (F.zero.zero c hc).radius),
                   ∀ z ∈ Metric.ball c (400 * (F.zero.zero c hc).radius),
                     riemannianEDistOf (g n) y.val z.val = edist y z) ∧
-              -- (TD) test domains inside `B(c, 11 r_c)`
               (∀ c (hc : c ∈ F.zero.centres), ∀ q, (F.zero.zero c hc).radius / 10 ≤ dist c q →
                 dist c q ≤ 10 * (F.zero.zero c hc).radius →
                 (∀ x ∈ @Metric.ball _ ((inducedMetricSpace ĝ).rescale (ρ q)⁻¹
@@ -259,17 +229,15 @@ theorem lc88_boundary_packets_BFR_BCG5
                       (inv_pos.mpr (F.zero.zero c hc).radius_pos)).rescale lam
                       hlam).toPseudoMetricSpace q ζ⁻¹,
                     x ∈ Metric.ball c (11 * (F.zero.zero c hc).radius)) ∧
-              -- (A3') LC62 for the points of `W`
               ∀ c (hc : c ∈ F.zero.centres), ∀ q : (W n).Carrier,
                 riemannianEDistOf (g n) c.val q ≤
                   ENNReal.ofReal (10 * (F.zero.zero c hc).radius) →
                 T / 20 ≤ (F.zero.zero c hc).radius / ρ q) ∧
-              -- T3: the labelled product alternative OR the separation of zero balls and collars
               (letI := F.instMetricN
               letI := F.instChartedN
               letI := F.instMetricC
               (∃ (i j : Fin P.cusp.count), i ≠ j ∧
-                ∃ D : Diffeomorph (torusModel.prod (𝓡∂ 1)) (W n).model (Torus × Icc (0 : ℝ) 1)
+                ∃ D : Diffeomorph (torusModel.prod (𝓡∂ 1)) (W n).model (Topology.Torus × Icc (0 : ℝ) 1)
                   (W n).Carrier ∞,
                   (∀ p, D p ∈ P.cusp.component i ↔ p.2.1 = 0) ∧
                     ∀ p, D p ∈ P.cusp.component j ↔ p.2.1 = 1) ∨
@@ -285,8 +253,6 @@ theorem lc88_boundary_packets_BFR_BCG5
               Disjoint (⋃ z, ⋃ hz : z ∈ F.zero.centres,
                   riemannianBallOf (g n) z.val (F.zero.zero z hz).radius)
                 (⋃ i, tsupport (P.toBoundaryCollarPacket.block i)))) := by
-  -- every supplier is destructured by `Exists.elim` and projections (no `obtain`/`rintro` on the
-  -- large goal: each `cases` motive would re-check it)
   refine (eventually_nonempty_boundaryPacketsBFR_BCG5 K hK A hA).elim fun δ2 t1 => ?_
   refine (bsa04_row.{0}).elim fun δC hC => ?_
   refine t1.2.elim fun a₂ t2 => ?_
@@ -324,7 +290,6 @@ theorem lc88_boundary_packets_BFR_BCG5
   have hβsq : 0 < β 1 ^ 2 / 1000 := div_pos (pow_pos hβ1 2) (by norm_num)
   have hβd2 : 0 < βd ^ 2 / 1000 := div_pos (pow_pos hβd 2) (by norm_num)
   have hnR : Tendsto (fun n : ℕ => (n : ℝ)) atTop atTop := tendsto_natCast_atTop_atTop
-  -- `filter_upwards` would `dsimp` the (large) goal: combine the tail facts by hand instead
   have hev := (t17.2.2 Lmax hLmax).and ((hnR.eventually_ge_atTop 7).and
     ((hnR.eventually_ge_atTop (w / (2 * (1 + 2 * Λ⁻¹) ^ 3))⁻¹).and
     ((hnR.eventually_ge_atTop (300 * V + 1)).and
@@ -353,7 +318,6 @@ theorem lc88_boundary_packets_BFR_BCG5
     (boundaryCounterexampleRatio_pos hδ₀ hn1).le
   have hnw' : (n : ℝ)⁻¹ ≤ w / (2 * (1 + 2 * Λ⁻¹) ^ 3) := (inv_le_comm₀ hn0 hw').mpr hn.2.2.1
   have h1000 := cuspTolerance_le_thousandth_BCUSP1 (β 1) βd εN
-  -- T2B v2's data at `n`
   refine Exists.elim hn.1 fun ρ u1 => ?_
   refine Exists.elim u1 fun hρpos u2 => ?_
   have hsm := u2.1
@@ -366,10 +330,8 @@ theorem lc88_boundary_packets_BFR_BCG5
   refine Exists.elim u5 fun O u6 => ?_
   refine Exists.elim u6.2.2.2.2 fun hcN u7 => ?_
   refine Exists.elim u7 fun F u8 => ?_
-  -- the export packet at the REQUESTED tolerance, with the supplied labels
   refine (exists_boundaryExportPacket_req_BCUSP1 (B n) (hcoll n) (hder n) hK2 hδ6408 hβ1 hβd hεN
     (A := A)).elim fun P hP => ?_
-  -- the curvature scale at every point (the original scale `ρ < 2 r(w')`)
   have hscale : ∀ p : (W n).Carrier,
       ENNReal.ofReal ((n : ℝ) * ρ p) < curvatureRadius (g n) p := by
     intro p
@@ -378,7 +340,6 @@ theorem lc88_boundary_packets_BFR_BCG5
       (hcoll n) (hder n) hn3 (boundaryCounterexampleRatio_mul_le δ₀ hn1) p).1
     exact ofReal_mul_lt_of_scale_BDRY5 hst
       (firstVolumeScale_anti_of_le (g n) p (inv_pos.mpr hn0) hnw') (hlc p).2 hn0
-  -- the collar smallness for `P`
   have hcolP : ∀ (i : Fin P.cusp.count) (q : CuspHalfSpace), q.2.val 0 ≤ 96 →
       ρ ((P.cusp.collar i).toFun q) ≤ β 1 ^ 3 / 2000 := by
     exact hP.symm ▸ hcol
@@ -387,7 +348,6 @@ theorem lc88_boundary_packets_BFR_BCG5
     intro i q _ hq
     have h := hcolP i q hq
     rwa [add_zero, mul_one]
-  -- BCUSP-1's late certificate for the same `ρ`
   have hcert : ∀ r : ℝ, 0 < r →
       1000 * boundaryCounterexampleRatio δ₀ n ^ 2 <
         w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (r / 4) ^ 2 →
@@ -405,7 +365,6 @@ theorem lc88_boundary_packets_BFR_BCG5
   let _ := F.instMetricN
   let _ := F.instChartedN
   let _ := F.instMetricC
-  -- every actual zero ball misses every full enlarged collar (T3's separation, same `F`)
   have hsep : ∀ z (hz : z ∈ F.zero.centres) (i : Fin P.cusp.count),
       Disjoint (riemannianBallOf (g n) z.val (F.zero.zero z hz).radius)
         ((P.cusp.collar i).toFun '' {q : CuspHalfSpace | q.2.val 0 < 92}) := by
@@ -430,7 +389,7 @@ theorem lc88_boundary_packets_BFR_BCG5
   refine ⟨P, hP, hratio, ρ, hρpos, hsm, hlip, hlc, hcolP, hcert, ?_, ?_, ?_, ?_, hbcp, hconn, ĝ, O,
     u6.1, u6.2.1, u6.2.2.1, u6.2.2.2.1, hcN, F, u8.1, u8.2.1, u8.2.2.1, u8.2.2.2.1, u8.2.2.2.2.1,
     u8.2.2.2.2.2, ?_⟩
-  · -- B3
+  ·
     intro L γd hL hβγ hγ1 hcond i q₀ hz2 hz98 h5 h95
     have hq₀ : q₀ ∈ cuspDomain := cusp_mem_cuspDomain_of_le (by norm_num [cuspDepth]) hz98
     have hz96 : q₀.2.val 0 ≤ 96 := by
@@ -444,7 +403,7 @@ theorem lc88_boundary_packets_BFR_BCG5
     exact (P.cusp_splitting_BCUSP1 hK1 h1000 i βd γd L (ρ ((P.cusp.collar i).toFun q₀)) q₀
       (hρpos _) hβd hβγ hγ1 hL hratio (cuspTolerance_le_request_BCUSP1 _ _ _) hρL hz2 hz98 h5
       h95).1
-  · -- B4, norm and Hessian
+  ·
     intro i p hp h2 h98
     have hNH := P.cusp_norm_hessian_BCUSP1 hK1 h1000 i hp h2 h98
     refine ⟨fun u => ?_, hNH.2.2⟩
@@ -452,7 +411,7 @@ theorem lc88_boundary_packets_BFR_BCG5
     have hg := Real.sqrt_nonneg ((g n).inner ((P.cusp.collar i).toFun p) u u)
     refine (hNH.2.1 u).trans (mul_le_mul_of_nonneg_right ?_ hg)
     linarith only [hN, hratio]
-  · -- B4, Taylor
+  ·
     intro H hH hcond i pa p hpa h19 h91 a c x₀ ℓ hℓ hℓH hc hgeo hspeed hpc
     have hR := hρpos ((P.cusp.collar i).toFun pa)
     have hRH : ρ ((P.cusp.collar i).toFun pa) < H⁻¹ := hcert H⁻¹ (inv_pos.mpr hH) hcond i pa hpa
@@ -463,7 +422,7 @@ theorem lc88_boundary_packets_BFR_BCG5
         _ = 1 := inv_mul_cancel₀ hH.ne'
     exact P.cusp_taylor_BCUSP1 hK1 h1000 i hR c x₀ ℓ hℓ hc hgeo hspeed hpc (by linarith only [h19, h91, hRℓ])
       (by linarith only [h19, h91, hRℓ])
-  · -- B5
+  ·
     intro L H ϑ c₃ hL hH hϑ hc₃ hcond
     have hr0 := cuspPhysicalScale_pos_BCUSP1 hβd hL hH hϑ hc₃
     have hsm5 := hcert _ hr0 hcond
@@ -485,7 +444,7 @@ theorem lc88_boundary_packets_BFR_BCG5
       mul_le_mul_of_nonneg_left h.le (by linarith only [hc₃])
     exact ⟨h, h.le.trans (cuspPhysicalScale_le_bcp02_BCUSP1 hβd hL hH hϑ hc₃),
       by linarith only [hh1, hrH], by linarith only [hh2, hrT], by linarith only [hh3, hrE]⟩
-  · -- T3's product alternative OR separation
+  ·
     refine P.alternative.elim Or.inl fun hdisj => Or.inr ⟨hdisj, hsep, ?_⟩
     apply Set.disjoint_left.mpr
     intro x hx hb

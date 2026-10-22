@@ -5,7 +5,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Manifold Filter DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature
@@ -134,6 +134,6 @@ theorem iteratedMetricTimeDerivWithin_eq_of_terminal_tower_Icc
     (Filter.eventuallyEq_of_mem (hlocal t ht) fun s hs => heq q s hs)
     (heq q t ht)).differentiableWithinAt
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

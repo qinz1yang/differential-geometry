@@ -3,8 +3,6 @@ import DifferentialGeometry.Geometry.Connection.SectionAlongRegularity
 import DifferentialGeometry.Geometry.Connection.SectionAlongSmooth
 import DifferentialGeometry.Geometry.Comparison.Variation.FirstVariation.Basic
 
-
-
 noncomputable section
 
 open Set Function Bundle Manifold DifferentialGeometry
@@ -18,14 +16,10 @@ open DifferentialGeometry.Geometry.Riemannian.Variation
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-
-
 def riemannianCurveCurvature (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (γ : ℝ → M) (t : ℝ) : TangentSpace 𝓘(ℝ, E) (γ t) :=
   (riemannianCurveSpeed g γ t)⁻¹ •
     covDerivAlong g γ (riemannianCurveUnitTangent g γ) t
-
-
 
 theorem contMDiff_riemannianCurveCurvature (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {γ : ℝ → M} (hγ : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, E) ∞ γ)
@@ -37,8 +31,6 @@ theorem contMDiff_riemannianCurveCurvature (g : SmoothRiemannianMetric 𝓘(ℝ,
     (fun t => ne_of_gt (riemannianCurveSpeed_pos g (hi t)))
   intro t
   exact contMDiffAt_tangent_smul hs.contMDiff.contMDiffAt hD.contMDiffAt
-
-
 
 theorem riemannianCurveCurvature_orthogonal (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {γ : ℝ → M} (hγ : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, E) ∞ γ)
@@ -59,9 +51,6 @@ theorem riemannianCurveCurvature_orthogonal (g : SmoothRiemannianMetric 𝓘(ℝ
       (covDerivAlong g γ (riemannianCurveUnitTangent g γ) t)
       (riemannianCurveUnitTangent g γ t) = 0 := by linarith
   simp only [riemannianCurveCurvature, map_smul, smul_apply, smul_eq_mul, hzero, mul_zero]
-
-
-
 
 theorem riemannianCurveCurvature_inner_normal (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {γ : ℝ → M} (hγ : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, E) ∞ γ)

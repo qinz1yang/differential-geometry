@@ -1,33 +1,13 @@
 import DifferentialGeometry.Geometry.Fibration.ActualEdgeLevelDiskEFE
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdpHeightApplications
 
-/-!
-# EDP04: the WHOLE time-one fibre of the actual transport is a smooth disk (chain level)
-
-Lane S-EDP-FDC, group G3 (EDP04 whole-disk binding, step C). Blueprint `master207B.tex`, EDP04
-(B:6949–7038), draft 74 D74-11. For an edge centre `j` of `L : LocalChartPacketsC14` and a chain
-`C : Gaf02Chain L.toLocalChartPackets …`, with the original source
-`Y_j = {p ∈ B(j, 100Δρ(j)) : |η_j| < 5Δ, t < 5Δ}`, `g = u_j(E)/R_j`, `T = A/s`
-(`final_smooth_EDPE`: both smooth on all of `X`, `s > 0`) and `|a| < 4Δ`:
-
-* **`Gaf02Chain.edp04_whole_disk_EFE`**: `{p ∈ Y_j : g_j p = a, T p ≤ 4Δ}` is the range of a smooth
-  embedding `ClosedCell 2 → X`, with boundary circle onto `{p ∈ Y_j : g_j p = a, T p = 4Δ}`.
-  E0 (`wholeDisk_of_compact_transverse_trace_opens_EFC`) is applied to the family (EI)
-  `((1 - τ)η_j + τ g_j, (1 - τ)H₀ + τ T)` on the open source `Y_j`, starting from the ORIGINAL disk
-  at level `a` (`LocalChartPacketsC14.edge_levelDisk_EFE`): the whole time trace lies in the
-  compact buffer of EDP03/EDP04 (`edp04_trace_compact_C14_EDPE`), the first differential is
-  nonzero (`dη_j > .99` from `edp03_buffer` and `|dg_j - dη_j| ≤ H`, `final_derivative_EDPE`), and
-  the pair has rank two on the rim for every `τ` (`edge_homotopy_conorm_EDPE`, collar from
-  `edge_trace_EDPE`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -49,7 +29,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
   {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-/-- **EDP04: the WHOLE time-one fibre is a smooth disk (chain level).** -/
 theorem Gaf02Chain.edp04_whole_disk_EFE
     {L : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz}

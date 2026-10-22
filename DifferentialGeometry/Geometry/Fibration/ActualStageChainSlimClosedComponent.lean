@@ -1,29 +1,12 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainSlimBaseDomain
 
-/-!
-# ZSP04/ZSP05 on one `K₃`: the whole closed decomposition, and closed slim components
-
-Lane C14-ZSP35d. Blueprint `master207B.tex`, ZSP04 (B:6531–6595) and ZSP05 (B:6597–6640), last
-clause of ZSP05: "A closed connected zero or slim component, if present, is the entire connected
-carrier `M`" (slim part; the zero part is G6's `zsp05_closed_zero_component_ZSP35`).
-
-* `Gaf02ChainEJA.zsp05_closed_slim_component_ZSP35` (connected carrier): the whole preimage of a
-  LOOP component of `D₃` is open and closed and nonempty, hence all of `M` — then `M^slim = M`.
-* `Gaf02ChainEJA.zsp0405_row_ZSP35`: for ONE `K₃` (with `D₃ = K₃ ∩ C₃` a compact smooth
-  one-dimensional domain): (SK), `∂D₃` classification, `M^slim` compact / regular / saturated /
-  onto `D₃` with the collar and the shared faces `M^slim ∩ ∂Z = f⁻¹(K₃ ∩ ∂C₃)`, `∂M^slim =
-  f⁻¹(∂D₃)`, and ZSP05's `M = Z ∪ M^slim ∪ M₂` with `M₂` compact.
-
-Consumer: `zsp0405_row_C14Z_ZSP35`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -52,10 +35,6 @@ variable {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3} {cadj : ℝ}
   {P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
     T V vs ζ Λz oM}
 
-/-- **ZSP05, a closed slim component is the whole connected carrier** (B:6616–6617, slim part):
-for a compact smooth one-dimensional `D ⊆ C₃` (e.g. ZSP04's `D₃`) and a LOOP component of `D`,
-its whole preimage `f⁻¹(loop)` is open (the loop is relatively open in `Bs`), closed (compact,
-properness) and nonempty, so on a connected carrier it is all of `M`. -/
 theorem zsp05_closed_slim_component_ZSP35 [ConnectedSpace X]
     (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
     (D : DifferentialGeometry.Topology.SmoothCompactOneDomain_BCF C.slimBs_ZSP35)
@@ -84,11 +63,6 @@ theorem zsp05_closed_slim_component_ZSP35 [ConnectedSpace X]
   · exact absurd h hne.ne_empty
   · exact h
 
-/-- **ZSP04 and ZSP05 for one `K₃`** (B:6531–6640): there are compact smooth one-dimensional
-`K₃ ⊇ D₃ = K₃ ∩ C₃` (arcs and loops) with (SK) and `∂K₃ ∩ ∂C₃ = ∅`; the slim piece
-`M^slim = f⁻¹(D₃) = M₁ ∩ f⁻¹(K₃)` is compact, regular closed, maps onto `D₃`, contains its
-relative collar along `∂M₁`, meets `∂Z` exactly in `f⁻¹(K₃ ∩ ∂C₃)`, and has frontier
-`f⁻¹(∂D₃)`; the remainder `M₂ = M₁ ∖ int_{M₁} M^slim` is compact and `M = Z ∪ M^slim ∪ M₂`. -/
 theorem zsp0405_row_ZSP35
     (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
     (hεr : εr < 1 / 2) :
@@ -133,9 +107,6 @@ theorem zsp0405_row_ZSP35
 
 end Gaf02ChainEJA
 
-/-- **Consumer: the closed decomposition on the final family, slim components** (connected
-carrier): with the `K₃, D₃` of `zsp0405_row_ZSP35`, `M = Z ∪ M^slim ∪ M₂`, and if `D₃` has a
-loop component then `M^slim` is all of `M`. -/
 theorem zsp0405_row_C14Z_ZSP35 [ConnectedSpace X] {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3}
     {cadj : ℝ}
     {P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e

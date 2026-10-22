@@ -2,18 +2,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SliceBCBDGua
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SliceBCBDAdaptA2B
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SliceBCBDShiftGG9S
 
-/-!
-# final slab 外壳 G9″（逐 `n` FRESH）的平移孪生（O-CH11-G9SHIFT G10，后缀 `_G9S`）
-
-`P6SliceBCBDShiftSeqG9S` 的 final 换帧：底座 `sliceBCBD_final_fresh_sep_noProtC_alignedG_seq_G9S`
-（`P6SliceBCBDGuardFinalAlignedG9S`）要 `∀ n` 的 `hsepT / hsep4`、严格 `hRlt`、`n + 2 ≤ modelRadius`、
-`Tκ n ≤ Tn n`；本文件给 eventually 形：
-* `hsepT_hsep4_ev_of_sepRhoF_G9S`：A2B 同名引理的 final 指标版（`i⁺ ≤ Fin.last`）；
-* **`ObservedHistory.sliceBCBD_final_fresh_sep_noProtC_alignedG_seq_ev_G9S`**：同 `…ShiftSeqG9S` 的做法
-  （平移量 `N0 + 1`、`ρs′` 构造、`eventually_of_shift_G9S`），`G` / `hG` / `hpinchF` 随之平移。
-无新 binder。生成器 `gen/genH.py`。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -21,18 +9,17 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Integral.Measure DifferentialGeometry.Geometry.Collapse
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 namespace ObservedHistory
 
-/-- **final 版 `hsepT / hsep4` ⇐ `hsepρ` + 天花板（`_G9S`，PROVED）**：A2B 同名引理，指标 `i⁺ ≤ Fin.last`。 -/
 theorem hsepT_hsep4_ev_of_sepRhoF_G9S {Ctime' : ℝ≥0} {Cg θ₀ : ℝ}
     {K : ℕ → RetainedCoreHistory.{u}} {t : ℕ → ℝ}
     {T₀ : ℕ → ℝ} {p : ℕ → CutoffParameters}
@@ -64,10 +51,6 @@ theorem hsepT_hsep4_ev_of_sepRhoF_G9S {Ctime' : ℝ≥0} {Cg θ₀ : ℝ}
   exact sepT_sep4_of_sepRho_ceiling_A2B (hRpos n) (hceil n) (hs i hi b hij (Or.inr hy))
     (by linarith) (by linarith)
 
-/-! ### §2 CXJD 族数值项 ⇐ hPN 字段 -/
-
-/-- **G9″ 平移孪生（tower 帧逐 `n` FRESH，`_G9S`，PROVED ⇐ GuardSeqG9S + A2B G1；
-前提同 GuardSeqG9S，`hsepT / hsep4 / hRlt / hrad2 / hTκ` 换 eventually 形 + 天花板 `hceil`）**。 -/
 theorem sliceBCBD_final_fresh_sep_noProtC_alignedG_seq_ev_G9S
     {ε C1' C2' : ℝ} {Ctime' : ℝ≥0} (hεcone : ε ≤ coneAccuracy) (hC20 : 0 ≤ C2')
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {θ₀ : ℝ} (hθ₀ : 0 < θ₀)
@@ -118,7 +101,7 @@ theorem sliceBCBD_final_fresh_sep_noProtC_alignedG_seq_ev_G9S
         (Kh n).HasSpatialCanonicalTimeControl ε C1' C2' Ctime' v z)
     (hwin : ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, (aSeed n : ℝ) ≤ σ n - T / R n)
     {r : ℝ} (hr : 0 < r)
-    (hsmall : ∀ n, GC.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) r)
+    (hsmall : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) r)
     (hclock : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - r ^ 2)
     (a₀ : ℕ → ℝ) (ha₀ : ∀ n, 0 ≤ a₀ n)
     (hpin : ∀ n (s : Icc (0 : ℝ) (Kh n).horizon)
@@ -260,4 +243,4 @@ theorem sliceBCBD_final_fresh_sep_noProtC_alignedG_seq_ev_G9S
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

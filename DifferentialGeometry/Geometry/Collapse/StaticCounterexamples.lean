@@ -2,28 +2,12 @@ import DifferentialGeometry.Geometry.Collapse.GraphManifold
 import DifferentialGeometry.Geometry.Collapse.BoundaryScale.StandingSequence
 import DifferentialGeometry.Geometry.Collapse.BoundaryRegister
 
-/-!
-# Counterexample sequences for the static thresholds (PBR02/PBR03 and BBR02/BBR03 framework)
-
-Blueprint 207B: the failure reduction of PBR03 (B:10293–10333) and of BBR03 (B:10621–10645).
-If no positive threshold exists, one chooses for every index `n` a counterexample at the ratio
-`w_n = min{ω₃/4, 1/(16n⁴)}` (closed, B:10296) or `δ_n = min{δ_*, ω₃/8, 1/(16n⁴)}` (nonempty
-boundary, B:10623). On such a closed member the volume collapse gives `R_p > 2n r_p(1/n)` at every
-point and the whole-ball trigger gives the (Reduce) bounds with ONE function
-`A'(C, w) = boundaryDerivativeConstant A K C w` (B:10302; W4-BSA's BSA04 kernels).
-
-The certificate the PBR02/BBR02 producers must supply is a parameter `Good` of these statements:
-the raw presentation, or the literal DI disjunction of the merged LFR50 design, or the labelled
-boundary presentation. Nothing here assumes a producer; the two admitted threshold theorems of
-`GraphManifold` are not used.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Filter Set
-open DifferentialGeometry GC.Endpoint GC.GraphManifold DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff ENNReal Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -34,7 +18,6 @@ theorem euclideanThreeUnitBallVolume_pos : 0 < euclideanThreeUnitBallVolume := b
   unfold euclideanThreeUnitBallVolume
   positivity
 
-/-- PBR03's counterexample ratio `w_n = min{ω₃/4, 1/(16n⁴)}` (B:10296). -/
 def closedCounterexampleRatio (n : ℕ) : ℝ :=
   min (euclideanThreeUnitBallVolume / 4) (1 / (16 * (n : ℝ) ^ 4))
 
@@ -56,7 +39,6 @@ theorem closedCounterexampleRatio_mul_le {n : ℕ} (hn : 1 ≤ n) :
         mul_le_mul_of_nonneg_right hle (by positivity)
     _ = 1 := by field_simp
 
-/-- BBR03's counterexample ratio `δ_n = min{δ_*, ω₃/8, 1/(16n⁴)}` (B:10623). -/
 def boundaryCounterexampleRatio (δStar : ℝ) (n : ℕ) : ℝ :=
   min δStar (min (euclideanThreeUnitBallVolume / 8) (1 / (16 * (n : ℝ) ^ 4)))
 
@@ -90,10 +72,6 @@ theorem boundaryCounterexampleRatio_mul_le (δStar : ℝ) {n : ℕ} (hn : 1 ≤ 
         mul_le_mul_of_nonneg_right hle (by positivity)
     _ = 1 := by field_simp
 
-/-! ### From "no threshold" to counterexamples -/
-
-/-- PBR03's failure step (B:10293–10297): if no closed finite-scale threshold exists for the
-certificate `Good`, every index `n ≥ 1` has a closed counterexample at the ratio `w_n`. -/
 theorem exists_closed_counterexample_of_no_threshold (K : ℕ) (A : ℝ → ℝ)
     (Good : CompactCarrier.{u} → Prop)
     (h : ¬ ∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < euclideanThreeUnitBallVolume ∧
@@ -113,9 +91,6 @@ theorem exists_closed_counterexample_of_no_threshold (K : ℕ) (A : ℝ → ℝ)
   by_contra hgood
   exact hno ⟨W, hW, g, hfin, hcol, hgood⟩
 
-/-- BBR03's failure step (B:10621–10625): if no nonempty-boundary threshold exists for the
-certificate `Good` (which may read the boundary data, e.g. its labels), every index `n ≥ 1` has a
-boundary counterexample at the ratio `δ_n`. -/
 theorem exists_boundary_counterexample_of_no_threshold (K : ℕ) (A : ℝ → ℝ) {δStar : ℝ}
     (hδ : 0 < δStar)
     (Good : ∀ (W : CompactCarrier.{u}) (g : SmoothRiemannianMetric W.model W.Carrier) (w : ℝ),
@@ -139,10 +114,6 @@ theorem exists_boundary_counterexample_of_no_threshold (K : ℕ) (A : ℝ → �
   by_contra hgood
   exact hno ⟨W, hW, g, B, hvol, hder, hgood⟩
 
-/-! ### Standing data on one closed member -/
-
-/-- PBR03 (B:10298–10304): on a closed member at the ratio `w_n`, `R_p > 2n r_p(1/n)` at every
-point (BSA04.a kernel of W4-BSA; also when `R_p = ∞`). -/
 theorem closed_standing_of_closedCollapseHypotheses {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {A : ℝ → ℝ} {n : ℕ} (hn : 1 ≤ n)
     (h : closedCollapseHypotheses W g K A (closedCounterexampleRatio n)) (p : W.Carrier) :
@@ -150,9 +121,6 @@ theorem closed_standing_of_closedCollapseHypotheses {W : CompactCarrier.{u}}
   ofReal_two_mul_firstVolumeScale_lt_of_collapsed g p (by exact_mod_cast hn)
     (closedCounterexampleRatio_mul_le hn) (h.2.1 p)
 
-/-- PBR03 (B:10305–10328): on a closed member at the ratio `w_n`, `n ≥ 2`, the whole-ball trigger
-gives, for `0 < C < n` (any real `C < n`) and `1/n ≤ w < ω₃`, every order `k ≤ K` of the bound
-`|∇^k Rm| ≤ A'(C, w) r_p(w)^{-(k+2)}` on `B(p, C r_p(w))`, with the ONE function (Reduce). -/
 theorem closed_reduce_of_closedCollapseHypotheses {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {A : ℝ → ℝ} {n : ℕ} (hn : 2 ≤ n)
     (h : closedCollapseHypotheses W g K A (closedCounterexampleRatio n)) (p : W.Carrier)
@@ -170,8 +138,6 @@ theorem closed_reduce_of_closedCollapseHypotheses {W : CompactCarrier.{u}}
   exact curvatureDerivativeNorm_le_on_firstVolumeScale_ball g h.2.2 hnR hδ
     (closed_standing_of_closedCollapseHypotheses hn1 h p) hCn hwn hwc
 
-/-- The exact standing input of LC09 (`exists_kl618_metric_model_tail`) with `α = n`:
-`n r_p(1/n) ≤ R_p` at every point. -/
 theorem closed_lc09_standing_of_closedCollapseHypotheses {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {A : ℝ → ℝ} {n : ℕ} (hn : 1 ≤ n)
     (h : closedCollapseHypotheses W g K A (closedCounterexampleRatio n)) (p : W.Carrier) :
@@ -181,13 +147,6 @@ theorem closed_lc09_standing_of_closedCollapseHypotheses {W : CompactCarrier.{u}
   have : (0 : ℝ) ≤ n := Nat.cast_nonneg n
   nlinarith
 
-/-! ### The closed standing sequence -/
-
-/-- PBR02/PBR03 framework (B:10293–10333): if no closed finite-scale threshold exists for the
-certificate `Good`, there is a sequence of closed connected counterexamples `(W_n, g_n)` at the
-ratios `w_{n+2}`, each with finite curvature scales, without `Good`, with
-`R_p > 2(n+2) r_p(1/(n+2))` at every point and the (Reduce) bounds for `C < n+2`,
-`1/(n+2) ≤ w < ω₃`. The PBR02 producer must supply `Good` on a tail of exactly such members. -/
 theorem exists_closed_standing_sequence_of_no_threshold (K : ℕ) (A : ℝ → ℝ)
     (Good : CompactCarrier.{u} → Prop)
     (h : ¬ ∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < euclideanThreeUnitBallVolume ∧
@@ -217,11 +176,6 @@ theorem exists_closed_standing_sequence_of_no_threshold (K : ℕ) (A : ℝ → �
   · intro p C w hCn hwn hwc
     exact closed_reduce_of_closedCollapseHypotheses (by omega) (hg n).2.1 p hCn hwn hwc
 
-/-- BBR02/BBR03 framework (B:10621–10645): if no nonempty-boundary threshold exists for the
-certificate `Good`, there is a sequence of connected boundary counterexamples at the ratios
-`δ_{n+1}`, each with its nearly cuspidal boundary data, without `Good`. The per-member standing
-data are BSA04's (W4-BSA, from BSA01's near-boundary output); the BBR02 producer must supply
-`Good` on a tail of exactly such members. -/
 theorem exists_boundary_counterexample_sequence_of_no_threshold (K : ℕ) (A : ℝ → ℝ)
     {δStar : ℝ} (hδ : 0 < δStar)
     (Good : ∀ (W : CompactCarrier.{u}) (g : SmoothRiemannianMetric W.model W.Carrier) (w : ℝ),

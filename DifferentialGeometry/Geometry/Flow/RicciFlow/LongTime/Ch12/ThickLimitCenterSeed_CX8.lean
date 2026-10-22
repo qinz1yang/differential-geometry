@@ -2,30 +2,20 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.CanonicalNbhdP
 
 set_option autoImplicit false
 
-/-!
-# CH12-CX8: a fixed normalized backward window from a normalized seed
-
-W2 is retained verbatim as an explicit input. The radius is chosen after its volume constant
-and before the late-time threshold. The recent-surgery premise follows from the profile's
-cutoff smallness and the monotonicity of its neck radius, as in S23's K2 argument.
--/
-
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open GC.LongTime Set Filter
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.LongTime Set Filter
 open scoped Manifold ContDiff ENNReal Topology
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-/-- A single-time normalized seed supplies a uniform positive backward time and spatial radius.
-Only W2 is assumed; in particular its recent-surgery condition is proved here. -/
 theorem traced_window_of_seed_CX8 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     (hW2 : ∀ w : ℝ, 0 < w → ∃ T Λ b τ C : ℝ, 0 < T ∧ 1 ≤ Λ ∧ 0 < b ∧ 0 < τ ∧ 0 < C ∧
       τ * b ^ 2 < 1 / 2 ∧
-      ∀ s : GC.LongTime.RegularSlice F.observation, T ≤ s.time →
+      ∀ s : DifferentialGeometry.RicciFlow.LongTime.RegularSlice F.observation, T ≤ s.time →
       ∀ (p : (s.history.stageAt (sliceTop_S8 s)).Carrier) (r : ℝ), 0 < r →
         r ≤ b * Real.sqrt s.time →
         (∀ q ∈ riemannianBallOf (s.history.stageMetric (s.history.activeStage (sliceTop_S8 s))
@@ -103,4 +93,4 @@ theorem traced_window_of_seed_CX8 {P : OrientedThreeStage.{u}} {g : P.Metric}
     simpa only [mul_pow, hsq, ← mul_assoc, div_mul_eq_div_div] using htr
   exact hgen (Fin.last _) s.history.activeStage_at_horizon p hsec hvol
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

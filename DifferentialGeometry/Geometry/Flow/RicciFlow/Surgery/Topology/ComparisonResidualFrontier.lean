@@ -10,7 +10,7 @@ noncomputable section
 open Set Bundle Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -95,16 +95,16 @@ theorem child_simplyConnected_of_collaredStarCoverProducer_and_middleSphereCutti
 
 end SmoothCutCapTransition
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open Lean in
 run_cmd do
   let allowed : List Name := [``propext, ``Classical.choice, ``Quot.sound]
-  for n in [``DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.GeometricCutoffRecord.ComparisonSupport.localTerminalDistanceControl_of_collapseDegreeLipschitzInput,
-      ``DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.GeometricCutoffRecord.ComparisonSupport.rfs_collapse_degree_of_lipschitzInput_and_classGenerator,
-      ``DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.GeometricCutoffRecord.rfs_child_comparison_of_inputs,
-      ``DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.SmoothCutCapTransition.middleSphereCuttingSeparation_iff_componentwisePuncturedCoreOfParent,
-      ``DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.SmoothCutCapTransition.child_simplyConnected_of_collaredStarCoverProducer_and_middleSphereCuttingSeparation] do
+  for n in [``DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord.ComparisonSupport.localTerminalDistanceControl_of_collapseDegreeLipschitzInput,
+      ``DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord.ComparisonSupport.rfs_collapse_degree_of_lipschitzInput_and_classGenerator,
+      ``DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord.rfs_child_comparison_of_inputs,
+      ``DifferentialGeometry.RicciFlow.Surgery.Topology.SmoothCutCapTransition.middleSphereCuttingSeparation_iff_componentwisePuncturedCoreOfParent,
+      ``DifferentialGeometry.RicciFlow.Surgery.Topology.SmoothCutCapTransition.child_simplyConnected_of_collaredStarCoverProducer_and_middleSphereCuttingSeparation] do
     let axs ← Lean.collectAxioms n
     unless axs.all (fun a => allowed.contains a) do
       throwError "unexpected dependencies for {n}: {axs}"

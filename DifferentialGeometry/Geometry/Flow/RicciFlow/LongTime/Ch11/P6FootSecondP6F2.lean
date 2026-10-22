@@ -3,44 +3,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6ScaleSepP6SS
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6GoodConstantsP6P
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.AdapterAgeRecord_P6M
 
-/-!
-# R-C11-13 D-4 / D-9 第二轮：不带 footprint 的 `hmargin`、event 时刻 ceiling、由 separation 付 `6 < scale`
-# （O-CH11-FOOT2 G1 / G2 / G3，后缀 `_P6F2`）
-
-三项都以 selected family 前缀（`hlocBCD.txt` 第 2–35 行逐字：clock、small-seed、`k+1 ≤ R k`、hsel、hgood、
-late room、`σ k = time (i k).succ`）为前件。
-
-* **G1 `hmargin_noD_P6F2`**（D-4(i)）：结论 = BCDT `hlocBCD_of_supplies_P6BT` 的 `hmargin` binder **逐字**。
-  单 history kernel `hmargin_history_P6F2` 直接调 `surgery_no_shortcut_C11D`（seed crossing 用 hmargin 自带的
-  `h1`；坏点保护 `bad_not_mem_innerWindow_P6HE`、种子保护 `exists_seed_not_mem_innerWindow_P6HE`；RHS 换元同
-  `hcenE_history_P6HE` 的 `hRHS`）。**没有 footprint `D`、不经 `hcenE(D)`**，所以没有
-  `D ← hlocBCD ← hcenE(D)` 的循环。binder：`hCs1 hCs2`（collar 常数，同 HCENP）+ **`hrec6S`**（hrec6 的五合取
-  收窄到 selected family，前缀逐字）。`hrec6S_of_hrec6_P6F2`：旧全 family `hrec6`（Tendsto 形）⇒ `hrec6S`。
-* **G2 `hceil_event_P6F2`**（D-4(ii)）：结论 = SCALESEP `hscaleSep_of_ceiling_P6SS` 的 `hceil` binder
-  **逐字**（`R_k ≤ ρ̃(σ_k)⁻²`，**取在 event 时刻 σ_k**，不是 `T_n`）。证明是 `ceiling_of_bad_P6HP` 的
-  S5 逆否核（`canonical_rescale_P6X`，取 `Tn := σ`，不需要 `hanti`）。关键点：`σ_k = time (i k).succ` 时
-  `time (activeStage σ_k) = σ_k`，Good 的时间导数分量**空真**，所以 **S11 不需要**；hsel 只否定 spatial witness，
-  再经 `hasSpatialCanonicalTimeControl_mono_all_P6P` 降到细元组 `(η₁, C1₁, C2₁)`。binder =
-  `hcan₁ hηε hsmall hC1 hC2`，**与 HRESTP/HP2 组装（`hrestP_of_slots_P6HP2`）的
-  `hcan₁ hdomF hηε hsmall` 是同一组**：
-  元组对齐，不新增 binder。
-* **G3 `six_lt_scale_of_sep_P6F2`**（D-9）：单 record kernel `static_scale_gt_of_sep_P6F2`——event-scale
-  separation `∀ j, Q_A·R < (1 − 4323 δ_j)·scale_cut_j`（hscaleSep 结论形）+ `recenter_scale_comparison`
-  （`Λ δ_j ≤ 1/2`）⇒ `∀ b, Q_A·R/2 < scale_static_b`；取 `Q_A = 12`、`1 ≤ R` 得 `6 < scale`。
-  selected-family producer `hrec6S_of_sep_P6F2`：S14（P5L records）+ S1（`hδq`）+ `hceil`（G2）+
-  `record_scaleSep_P6SS` ⇒ `hrec6S`，**不用 `hcompat` / `hlateT`**。lateness 只用于与 `c` 无关的阈值（P5L 的 `T`、
-  `δ` 小），scale 下界来自 event ceiling（`R_k ≤ ρ̃(σ_k)⁻²` 把 `c_k` 与几何绑在一起）。
-  **收窄理由**：全 family 的 `hrec6′` 仍不可无条件证（审稿反例成立）；字面 `(k+1)² ≤ c_k s_k^orig` 需
-  `δ(t_k)⁴ ≤ 1/(2(k+1))` 的衰减率（固定 `Q_A` 只给 `Q_A (k+1)/2`），而第 5 合取只要 `6 < scale`，故不需要它。
-* consumers：`hcenE_of_noShortcut_sel_P6F2`（HCENP 孪生，`hrec` → `hrec6S`；喂 HB2 的 `hcenE` 槽）、
-  闭合形 `hrec6S_of_supplies_P6F2` / `hmargin_of_supplies_P6F2`；`example` 见
-  `P6FootSecondConsumerP6F2.lean`（喂 BCDT `hmargin`、SCALESEP `hceil`、HB2 `hcenE`、HP2 元组对齐）。
-**PROVISIONAL**：G1 binder `hCs1 hCs2 hrec6S`；G2 binder `hcan₁`（S5 在细元组，owner P6OUTER /
-CX-OUTER2，与 HRESTP 同一个）+ 常数比较 `hηε hsmall hC1 hC2`；G3 kernel PROVED，producer binder
-`hP5L hδq hceil`（S14 / S1 树内具名供给 + G2）。
-陈述由 build-logs/scratch/O-CH11-FOOT2/gen.py 从 `hlocBCD.txt` / BCDT / SCALESEP / HCENP 源文本逐字生成。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -48,26 +10,21 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 open Perelman.CanonicalNeighborhood.FiniteHorn
 
-/-! ## G3 kernel：event-scale separation ⇒ static cap neck scale -/
-
 namespace GeometricCutoffRecord
 
 variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {pp : CutoffParameters}
 
-/-- **separation ⇒ static scale（PROVED，`_P6F2`）**：cut neck 的 event-scale separation
-`Q_A·R < (1 − 4323 δ_j)·scale_j`（hscaleSep 的结论形）与 `Λ δ_j ≤ 1/2` ⇒ 每个 static cap 的 neck scale
-`> Q_A·R/2`（`recenter_scale_comparison`：`|s_b/s_j − 1| ≤ Λ δ_j`，`j = b.1.1`）。 -/
 theorem static_scale_gt_of_sep_P6F2 (Rc : GeometricCutoffRecord H i pp) {QA R : ℝ}
     (hsep : ∀ j, QA * R < (1 - 4323 * Rc.delta j) * (Rc.neck j).scale)
     (hΛ : ∀ j, pp.recenterConstant * Rc.delta j ≤ 1 / 2) :
@@ -87,8 +44,6 @@ theorem static_scale_gt_of_sep_P6F2 (Rc : GeometricCutoffRecord H i pp) {QA R : 
     linarith
   linarith
 
-/-- **`six_lt_scale_of_sep_P6F2`（G3，PROVED）**：`Q_A = 12` 的 separation + `1 ≤ R` + `Λ δ_j ≤ 1/2`
-⇒ `∀ b, 6 < scale_static_b`（hrec6 第 5 合取的单 record 形）。 -/
 theorem six_lt_scale_of_sep_P6F2 (Rc : GeometricCutoffRecord H i pp) {R : ℝ} (hR : 1 ≤ R)
     (hsep : ∀ j, 12 * R < (1 - 4323 * Rc.delta j) * (Rc.neck j).scale)
     (hΛ : ∀ j, pp.recenterConstant * Rc.delta j ≤ 1 / 2) :
@@ -99,15 +54,8 @@ theorem six_lt_scale_of_sep_P6F2 (Rc : GeometricCutoffRecord H i pp) {R : ℝ} (
 
 end GeometricCutoffRecord
 
-/-! ## G1 kernel：不带 footprint 的 no-shortcut 距离余量 -/
-
 namespace ObservedHistory
 
-/-- **`hmargin` 的单 history kernel（`_P6F2`）**：record `Rc`（canonical windows、`modelAccuracy ≤ 1/2`、
-`transitionEnd + 10 < modelRadius`）、collar witness `hcol`、hsel、种子保护 `hseed` ⇒ 对实际 crossing
-`(p', q)`（`HEq y q`）与 seed 跨过 event `i` 的索引证明 `h1 h2`，`∀ δ > 0`，`t → time i.succ⁻` 时
-`d_{e⁻,t}(seed, p') ≤ d_{g(σ)}(seed_σ, y) + δ`。= `surgery_no_shortcut_C11D` + `hRHS` 换元；
-**无 footprint `D`**。 -/
 theorem hmargin_history_P6F2 (H : ObservedHistory.{u}) (i : Fin H.eventCount)
     {pp : CutoffParameters} (Rc : GeometricCutoffRecord H i pp)
     {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
@@ -157,18 +105,11 @@ theorem hmargin_history_P6F2 (H : ObservedHistory.{u}) (i : Fin H.eventCount)
 
 end ObservedHistory
 
-/-! ## G1：`hmargin` 逐字（binder `hrec6S`） -/
-
-/-- **`hmargin` producer（G1，PROVISIONAL，`_P6F2`）**：结论 = BCDT `hlocBCD_of_supplies_P6BT` 的 `hmargin`
-binder **逐字**（`verify.py` 字节核对）。证明 = HCENP 的 record / collar / 种子保护准备 +
-`hmargin_history_P6F2`（直接 `surgery_no_shortcut_C11D`），**无 footprint `D`、不经 `hcenE`**。
-binder：`hCs1 hCs2`（collar 常数，同 `hcenE_of_noShortcut_P6HE`）、`hrec6S`（五合取 late records，收窄到
-selected family；G3 `hrec6S_of_sep_P6F2` 付）。 -/
 theorem hmargin_noD_P6F2 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     (hε : 0 < ε) (hε' : ε < 1 / 11)
-    (hCs1 : GC.LongTime.Ch11.capCollarCs_P6HE.{u} ε ≤ C1)
-    (hCs2 : GC.LongTime.Ch11.capCollarCs_P6HE.{u} ε ≤ C2)
+    (hCs1 : DifferentialGeometry.RicciFlow.LongTime.capCollarCs_P6HE.{u} ε ≤ C1)
+    (hCs2 : DifferentialGeometry.RicciFlow.LongTime.capCollarCs_P6HE.{u} ε ≤ C2)
     (hrec6S :
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
@@ -177,7 +118,7 @@ theorem hmargin_noD_P6F2 {P : OrientedThreeStage.{u}} {g : P.Metric}
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
@@ -215,7 +156,7 @@ theorem hmargin_noD_P6F2 {P : OrientedThreeStage.{u}} {g : P.Metric}
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
@@ -258,7 +199,7 @@ theorem hmargin_noD_P6F2 {P : OrientedThreeStage.{u}} {g : P.Metric}
     hsel hgood hwin hwin' hroom hradii i hi
   obtain ⟨ε₀, hε₀, hseedprot⟩ := exists_seed_not_mem_innerWindow_P6HE.{u}
   obtain ⟨Rcap, mcap, εcap, -, hεcap, hRcap, hcolev⟩ :=
-    GC.LongTime.Ch11.capCollar_of_record_P6HE.{u} hε hε'
+    DifferentialGeometry.RicciFlow.LongTime.capCollar_of_record_P6HE.{u} hε hε'
   have hrecEv := hrec6S ind c hc Tn pT hTc aSeed haT hclock h1 hsm seedTrace σ y R hsT has L hRdef
     hRpos hRr hL hsel hgood hwin hwin' hroom hradii i hi (min (min (1 / 2) ε₀) εcap) Rcap
     (max mcap 2) (lt_min (lt_min (by norm_num) hε₀) hεcap)
@@ -283,11 +224,8 @@ theorem hmargin_noD_P6F2 {P : OrientedThreeStage.{u}} {g : P.Metric}
   exact (Kh k).hmargin_history_P6F2 (i k) Rc hcan hacc1 hD hcol (haT k) (seedTrace k) (hsT k)
     (has k) (hi k) hseedk (y k) (hsel k) p' q hyq hcp h1' h2' hδ
 
-/-- **旧 `hrec6` ⇒ `hrec6S`（PROVED）**：全 family 的 `hrec6`（`Tendsto (c k · time)` 前提，HCENP binder 形）
-在 selected family 上的限制；`Tendsto` 由前缀的 clock / `k+1 ≤ c·Tn` / `1 ≤ aSeed` 推出（同 HCENP 的 `hlate`）。
-旧 producer（HREC6 G1b/G1d）因此仍可喂 G1。 -/
 theorem hrec6S_of_hrec6_P6F2 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     (hrec6 : ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
       let Kh : ℕ → ObservedHistory.{u} := fun k =>
         ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
@@ -304,7 +242,7 @@ theorem hrec6S_of_hrec6_P6F2 {P : OrientedThreeStage.{u}} {g : P.Metric}
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
@@ -349,20 +287,10 @@ theorem hrec6S_of_hrec6_P6F2 {P : OrientedThreeStage.{u}} {g : P.Metric}
   nlinarith [mul_le_mul_of_nonneg_left has' hck.le,
     mul_nonneg hck.le (by nlinarith : (0 : ℝ) ≤ (Tn k : ℝ) - 2)]
 
-/-! ## G2：event 时刻 ceiling -/
-
-/-- **`hceil` producer（G2，PROVISIONAL，`_P6F2`）**：结论 = SCALESEP `hscaleSep_of_ceiling_P6SS` 的 `hceil`
-binder **逐字**（`R_k ≤ ρ̃(σ_k)⁻²`，event 时刻）。若 `R_k > ρ̃(σ_k)⁻²`：S5（`hcan₁`，细元组）经
-`canonical_rescale_P6X`（= `ceiling_of_bad_P6HP` 的 S5 逆否核，`Tn := σ`）给 `(η₁, C1₁, C2₁)`
-spatial witness；
-`σ_k = time (i k).succ` ⇒ `time (activeStage σ_k) = σ_k`，时间导数分量空真（**S11 不需要**）；
-`hasSpatialCanonicalTimeControl_mono_all_P6P`（`η₁ ≤ ε < 1/11`、`C1₁ ≤ C1`、`C2₁ ≤ C2`）⇒
-Good`(ε, C1, C2, Ctime)`，
-与 hsel 矛盾。binder 与 HRESTP/HP2 的 `hcan₁ hdomF hηε hsmall` 同组（元组对齐）。 -/
 theorem hceil_event_P6F2 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {q : CutoffParameters}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {q : CutoffParameters}
     {η₁ C1₁ C2₁ : ℝ}
-    (hcan₁ : GC.LongTime.Ch11.HistoryCanonicalSupply_C11S F q.neckRadius η₁ C1₁ C2₁)
+    (hcan₁ : DifferentialGeometry.RicciFlow.LongTime.HistoryCanonicalSupply_C11S F q.neckRadius η₁ C1₁ C2₁)
     (hηε : η₁ ≤ ε) (hsmall : ε < 1 / 11) (hC1 : C1₁ ≤ C1) (hC2 : C2₁ ≤ C2) :
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
@@ -371,7 +299,7 @@ theorem hceil_event_P6F2 {P : OrientedThreeStage.{u}} {g : P.Metric}
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
@@ -414,18 +342,9 @@ theorem hceil_event_P6F2 {P : OrientedThreeStage.{u}} {g : P.Metric}
   exact hsel k (ObservedHistory.hasSpatialCanonicalTimeControl_mono_all_P6P hηε hsmall hC1 hC2
     le_rfl ⟨⟨W, hW⟩, fun hlt2 _ => absurd hb (ne_of_lt hlt2)⟩)
 
-/-! ## G3：`hrec6S` 由 event-scale separation 付 -/
-
-/-- **`hrec6S` producer（G3，PROVISIONAL，`_P6F2`）**：S14 `LateLinkedRecordsSupply_C11E F q`（固定目标
-`(Rcap, εcap, mcap)` 的 linked records，`p.delta = q.delta`、`p.neckRadius = q.neckRadius`、
-`p.recenterConstant = q.recenterConstant`）+ S1 `hδq` + event ceiling `hceil`（G2）⇒ `hrec6S`。
-record = P5L record 的 `rescale_P6M`；`6 < scale` = `record_scaleSep_P6SS`（`Q_A = 12`，ceiling 在
-`σ_k = time (i k).succ`，`δ(t_k) ≤ 1/(8646·13)`）+ `six_lt_scale_of_sep_P6F2`
-（`Λ δ_j ≤ Λ δ(t_k) ≤ 1/2`、
-`1 ≤ R_k`）。**不用 `hcompat` / `hlateT`**：event time `→ ∞` 只喂 `c` 无关阈值（P5L 的 `T` 与 `δ` 小）。 -/
 theorem hrec6S_of_sep_P6F2 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {q : CutoffParameters}
-    (hP5L : GC.LongTime.Ch11.LateLinkedRecordsSupply_C11E F q)
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {q : CutoffParameters}
+    (hP5L : DifferentialGeometry.RicciFlow.LongTime.LateLinkedRecordsSupply_C11E F q)
     (hδq : Tendsto q.delta atTop (𝓝 0))
     (hceil :
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
@@ -435,7 +354,7 @@ theorem hrec6S_of_sep_P6F2 {P : OrientedThreeStage.{u}} {g : P.Metric}
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
@@ -470,7 +389,7 @@ theorem hrec6S_of_sep_P6F2 {P : OrientedThreeStage.{u}} {g : P.Metric}
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
@@ -536,7 +455,7 @@ theorem hrec6S_of_sep_P6F2 {P : OrientedThreeStage.{u}} {g : P.Metric}
   refine ⟨p.rescale_P6N (c k) (hc k), (records (i k) hkT).rescale_P6M (c k) (hc k),
     fun b => ?_, hacc, hD, hord, ?_⟩
   · exact ((records (i k) hkT).static b).hasCanonicalWindow_rescale_P6M
-      (GC.LongTime.Ch11.linkedCanonicalWindow_hasCanonicalWindow_C11E _ (hlink (i k) hkT b))
+      (DifferentialGeometry.RicciFlow.LongTime.linkedCanonicalWindow_hasCanonicalWindow_C11E _ (hlink (i k) hkT b))
       (c k) (hc k)
   · have et : c k * (Kh k).time (i k).succ = (F.tower.history (ind k)).time (i k).succ :=
       mul_div_cancel₀ _ (hc k).ne'
@@ -579,13 +498,12 @@ theorem hrec6S_of_sep_P6F2 {P : OrientedThreeStage.{u}} {g : P.Metric}
     exact ((records (i k) hkT).rescale_P6M (c k) (hc k)).six_lt_scale_of_sep_P6F2 hR1
       hsep.2 hΛδ
 
-/-- **闭合形（G2 ∘ G3，PROVISIONAL）**：S14 + S1 + `hcan₁`（细元组 S5）+ 常数比较 ⇒ `hrec6S`。 -/
 theorem hrec6S_of_supplies_P6F2 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {q : CutoffParameters}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {q : CutoffParameters}
     {η₁ C1₁ C2₁ : ℝ}
-    (hP5L : GC.LongTime.Ch11.LateLinkedRecordsSupply_C11E F q)
+    (hP5L : DifferentialGeometry.RicciFlow.LongTime.LateLinkedRecordsSupply_C11E F q)
     (hδq : Tendsto q.delta atTop (𝓝 0))
-    (hcan₁ : GC.LongTime.Ch11.HistoryCanonicalSupply_C11S F q.neckRadius η₁ C1₁ C2₁)
+    (hcan₁ : DifferentialGeometry.RicciFlow.LongTime.HistoryCanonicalSupply_C11S F q.neckRadius η₁ C1₁ C2₁)
     (hηε : η₁ ≤ ε) (hsmall : ε < 1 / 11) (hC1 : C1₁ ≤ C1) (hC2 : C2₁ ≤ C2) :
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
@@ -594,7 +512,7 @@ theorem hrec6S_of_supplies_P6F2 {P : OrientedThreeStage.{u}} {g : P.Metric}
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
@@ -627,16 +545,14 @@ theorem hrec6S_of_supplies_P6F2 {P : OrientedThreeStage.{u}} {g : P.Metric}
             Rcap ≤ pp.modelRadius ∧ mcap ≤ pp.modelOrder ∧ ∀ b, 6 < (Rc.static b).neck.scale :=
   hrec6S_of_sep_P6F2 (Ctime := Ctime) hP5L hδq (hceil_event_P6F2 hcan₁ hηε hsmall hC1 hC2)
 
-/-- **闭合形（G1 ∘ G2 ∘ G3，PROVISIONAL）**：`hmargin` 逐字 ⇐ `hCs1 hCs2` + S14 + S1 + `hcan₁` + 常数比较。
-无 footprint、无 `hcenE`、无 `hcompat`。 -/
 theorem hmargin_of_supplies_P6F2 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {q : CutoffParameters}
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {q : CutoffParameters}
     {η₁ C1₁ C2₁ : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11)
-    (hCs1 : GC.LongTime.Ch11.capCollarCs_P6HE.{u} ε ≤ C1)
-    (hCs2 : GC.LongTime.Ch11.capCollarCs_P6HE.{u} ε ≤ C2)
-    (hP5L : GC.LongTime.Ch11.LateLinkedRecordsSupply_C11E F q)
+    (hCs1 : DifferentialGeometry.RicciFlow.LongTime.capCollarCs_P6HE.{u} ε ≤ C1)
+    (hCs2 : DifferentialGeometry.RicciFlow.LongTime.capCollarCs_P6HE.{u} ε ≤ C2)
+    (hP5L : DifferentialGeometry.RicciFlow.LongTime.LateLinkedRecordsSupply_C11E F q)
     (hδq : Tendsto q.delta atTop (𝓝 0))
-    (hcan₁ : GC.LongTime.Ch11.HistoryCanonicalSupply_C11S F q.neckRadius η₁ C1₁ C2₁)
+    (hcan₁ : DifferentialGeometry.RicciFlow.LongTime.HistoryCanonicalSupply_C11S F q.neckRadius η₁ C1₁ C2₁)
     (hηε : η₁ ≤ ε) (hC1 : C1₁ ≤ C1) (hC2 : C2₁ ≤ C2) :
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
@@ -645,7 +561,7 @@ theorem hmargin_of_supplies_P6F2 {P : OrientedThreeStage.{u}} {g : P.Metric}
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
@@ -687,15 +603,11 @@ theorem hmargin_of_supplies_P6F2 {P : OrientedThreeStage.{u}} {g : P.Metric}
   hmargin_noD_P6F2 (Ctime := Ctime) F hε hε' hCs1 hCs2
     (hrec6S_of_supplies_P6F2 hP5L hδq hcan₁ hηε hε' hC1 hC2)
 
-/-! ## consumer 定理：`hcenE` 孪生（`hrec` → `hrec6S`） -/
-
-/-- **`hcenE` 孪生（`_P6F2`）**：`hcenE_of_noShortcut_P6HE` 的结论**逐字**（= HB2 `hcenE` binder），只把全 family
-`hrec`（Tendsto 形，第 5 合取对任意 `c` 不可付）换成 selected-family **`hrec6S`**（G3 付）。证明同 HCENP。 -/
 theorem hcenE_of_noShortcut_sel_P6F2 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {C1f C2f m : ℝ} {kk : ℕ}
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {C1f C2f m : ℝ} {kk : ℕ}
     (hε : 0 < ε) (hε' : ε < 1 / 11)
-    (hCs1 : GC.LongTime.Ch11.capCollarCs_P6HE.{u} ε ≤ C1)
-    (hCs2 : GC.LongTime.Ch11.capCollarCs_P6HE.{u} ε ≤ C2)
+    (hCs1 : DifferentialGeometry.RicciFlow.LongTime.capCollarCs_P6HE.{u} ε ≤ C1)
+    (hCs2 : DifferentialGeometry.RicciFlow.LongTime.capCollarCs_P6HE.{u} ε ≤ C2)
     (hrec6S :
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
@@ -704,7 +616,7 @@ theorem hcenE_of_noShortcut_sel_P6F2 {P : OrientedThreeStage.{u}} {g : P.Metric}
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
@@ -742,7 +654,7 @@ theorem hcenE_of_noShortcut_sel_P6F2 {P : OrientedThreeStage.{u}} {g : P.Metric}
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
@@ -786,7 +698,7 @@ theorem hcenE_of_noShortcut_sel_P6F2 {P : OrientedThreeStage.{u}} {g : P.Metric}
     hsel hgood hwin hwin' hroom hradii i hi
   obtain ⟨ε₀, hε₀, hseedprot⟩ := exists_seed_not_mem_innerWindow_P6HE.{u}
   obtain ⟨Rcap, mcap, εcap, -, hεcap, hRcap, hcolev⟩ :=
-    GC.LongTime.Ch11.capCollar_of_record_P6HE.{u} hε hε'
+    DifferentialGeometry.RicciFlow.LongTime.capCollar_of_record_P6HE.{u} hε hε'
   have hrecEv := hrec6S ind c hc Tn pT hTc aSeed haT hclock h1 hsm seedTrace σ y R hsT has L hRdef
     hRpos hRr hL hsel hgood hwin hwin' hroom hradii i hi (min (min (1 / 2) ε₀) εcap) Rcap
     (max mcap 2) (lt_min (lt_min (by norm_num) hε₀) hεcap)
@@ -820,4 +732,4 @@ theorem hcenE_of_noShortcut_sel_P6F2 {P : OrientedThreeStage.{u}} {g : P.Metric}
   exact (Kh k).hcenE_history_P6HE (i k) Rc hcan hacc1 hD hcol (haT k) (seedTrace k) (hsT k)
     (has k) (hi k) haσk hseedk (y k) (hsel k) hδ
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

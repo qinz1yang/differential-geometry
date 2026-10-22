@@ -7,10 +7,10 @@ noncomputable section
 open Set DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Tensor.RSTensor DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.PDE.RicciFlow
-open Manifold GC.LongTime
+open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.RicciFlow
+open Manifold DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff ENNReal
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
   [IsManifold (𝓡 3) ∞ M] [T2Space M] [SigmaCompactSpace M]
@@ -39,7 +39,6 @@ theorem defectJet0_apply_S91 {D : RealTimeInterval} (S : SolutionOn (I := 𝓡 3
       (2 * r) * nablaRicReal (I := 𝓡 3) (fun _ s => S.base.metric s) h 0 0 r x slots := rfl
   rw [e3, e1, e2]
 
-/-- polarisation: a symmetric `B` with `|B(w,w)| ≤ c h(w,w)` has `|B(e_i,e_j)| ≤ c` on an `h`-orthonormal basis. -/
 theorem abs_basis_le_of_quad_S91 {V : Type*} [AddCommGroup V] [Module ℝ V] (B hh : V → V → ℝ)
     (hBs : ∀ v w, B v w = B w v) (hhs : ∀ v w, hh v w = hh w v)
     (hBa : ∀ u v w, B (u + v) w = B u w + B v w) (hBa' : ∀ u v w, B u (v + w) = B u v + B u w)
@@ -66,4 +65,4 @@ theorem abs_basis_le_of_quad_S91 {V : Type*} [AddCommGroup V] [Module ℝ V] (B 
   rw [abs_le] at h1 h2 h3 h4 ⊢
   constructor <;> nlinarith [h1.1, h1.2, h2.1, h2.2, h3.1, h3.2, h4.1, h4.2]
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

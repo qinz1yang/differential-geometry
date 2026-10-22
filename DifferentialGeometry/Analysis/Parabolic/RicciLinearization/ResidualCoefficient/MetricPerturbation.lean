@@ -10,6 +10,7 @@ import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckLie.Kernel.L2J
 import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.Curvature.DecompositionMonomialBounds
 import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ConnectionDifference.Coefficients
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Algebra.InputSlotSymmetrization
+
 open DifferentialGeometry.Tensor.Multilinear
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -30,10 +31,10 @@ open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.L2
 
 open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
 open DifferentialGeometry.Analysis.Spectral.DeTurck
-open DifferentialGeometry.PDE.DeTurck.RicciLinearization
+open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -219,8 +220,8 @@ theorem gInvDiffQuadResidualField_self (g₀ : SmoothRiemannianMetric I M) :
         connectionDifferenceBiContrFibFixedFrame (I := I) g₀ g₀ g₀ g₀
           (smoothOrthoFrame (I := I) g₀ x) x from rfl]
     rw [connectionDifferenceBiContrFibFixedFrame_toModel]
-    have hconn : PDE.DeTurck.connectionDifference (I := I) g₀ g₀ = 0 :=
-      PDE.DeTurck.connectionDifference_self (I := I) g₀
+    have hconn : RicciFlow.DeTurck.connectionDifference (I := I) g₀ g₀ = 0 :=
+      RicciFlow.DeTurck.connectionDifference_self (I := I) g₀
     simp only [hconn, Pi.zero_apply, zero_apply, map_zero,
       zero_mul, Finset.sum_const_zero, Tensor0SSpace.toModel_zero]
   rw [hzero]

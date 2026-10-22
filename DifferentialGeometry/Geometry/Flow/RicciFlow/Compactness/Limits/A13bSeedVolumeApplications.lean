@@ -1,15 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.A13bSeedVolume
 
-/-!
-# Consumer of A13b L3: the unscaled `hvol` input
-
-L3 (`hvol_of_traced_seed`) at the constant scale `lam n = 1`: traced regions
-`isTracedRegion (t n) (y n) (k + 3) (τ k) (K k)` for every `k`, eventually in `n`, and the seed
-`Vol B(y n, r₀) ≥ w r₀³`, eventually, give the `hvol` input of `LocalPointedFlowLimit.lean:221` for
-the stage metrics themselves.  `scaleMetric 1 g = g` by `SmoothRiemannianMetric.ext_inner` and
-`scaleMetric_one`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -21,10 +11,8 @@ namespace FILL910
 
 universe u
 
-open DifferentialGeometry DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry DifferentialGeometry.RicciFlow.Surgery.Topology
 
-/-- The `hvol` input of the local flow-limit theorem for an unscaled sequence of stages, from
-traced regions of radius `k + 3` and a seed volume at radius `r₀`. -/
 theorem hvol_of_traced_seed_unscaled (H : ℕ → ObservedHistory.{u})
     (t : ∀ n, Icc (0 : ℝ) (H n).horizon) (y : ∀ n, ((H n).stageAt (t n)).Carrier) (τ K : ℕ → ℝ)
     (htraced : ∀ k : ℕ, ∀ᶠ n in atTop,

@@ -18,7 +18,7 @@ open scoped ENNReal NNReal BigOperators Manifold ContDiff
 
 namespace DifferentialGeometry.Analysis.Sobolev
 
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Integral.DivergenceTheorem
 open DifferentialGeometry.Integral.Measure
@@ -26,7 +26,7 @@ open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 open DifferentialGeometry.Analysis.Spectral.DeTurck
 open DifferentialGeometry.Analysis.Sobolev.TensorHilbert
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.PDE.DeTurck.RicciLinearization
+open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
   (metricPerturbationPath convexPerturbation metricPerturbationPath_inner_of_mem convexPerturbation_gFibreOpBound_abs
     abs_convex_smallConstant_lt_one metricPerturbationPathDomain)
 open DifferentialGeometry.SmoothRiemannianMetric
@@ -735,7 +735,6 @@ private theorem exists_riemannianFiberNormSq_deTurckLieConnectionDifferenceDeriv
   rw [hperm]
   exact deTurckLieConnectionDifferenceDerivativeSym_symm_bound
     _ KtopL (KcL i) cPer (CLT i) (diagonalGridGrowthFactor (E := E) i) _ W hG1
-
 
 private lemma deTurckLieConnectionDifferenceDerivCoeff_top_mul_bound
     (q fr Ktop Kc G τ W : ℝ)

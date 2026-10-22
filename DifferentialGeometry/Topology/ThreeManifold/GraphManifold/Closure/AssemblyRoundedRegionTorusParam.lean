@@ -2,40 +2,19 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Assembl
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyRoundedRegionLevelCircles
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyRoundedRegionInteriorCollar
 
-/-!
-# FC42 packet T3, part 3: every boundary torus of the rounded circle region is an embedded torus
-
-For the component `c` of the base level `Λ = {rounding = 0}` (part 2), the level torus
-`T_c = val '' proj⁻¹(Γ_c)` is the image of a smooth torus embedding into `W`
-(`exists_levelTorus_param`). Route (review 42 §4.4): on the open set `O_c = val '' proj⁻¹(G_c)` of the
-interior of `W` (with `G_c` isolating `Γ_c` in the base level) with the boundaryless recharted interior
-model of B2, the level `{rounding ∘ proj = 0}` is exactly `T_c`; the submersion to the circle is the
-projection followed by the circle chart of `Γ_c` (its derivative is onto: the trivializations give
-local sections); its fibres are the circle fibres; the orientation is `W.orientation` restricted
-(`exists_smoothOrientation_interiorSeam`). Part 1 (`exists_torus_embedding_of_oriented_level`) then
-gives the torus.
-
-* `exists_smoothOrientation_interiorSeam`: `W.orientation` on an open subset of the interior, for
-  the recharted interior model;
-* `exists_isolating_open_levelTorus`: an open set of `W` around `T_c` in which the zero level of the
-  rounded function is exactly `T_c` (the `hiso` input of B2);
-* `exists_levelTorus_param`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
 open DifferentialGeometry.Topology.Morse
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-/-- `W.orientation` on an open subset of the interior, for the recharted interior model. -/
 theorem exists_smoothOrientation_interiorSeam (W : CompactCarrier.{u})
     (O : TopologicalSpace.Opens W.Carrier) :
     letI := interiorSeamCharts W O
@@ -63,7 +42,6 @@ namespace CircleRegion
 
 variable {W : CompactCarrier.{u}} (R : CircleRegion W)
 
-/-- The open set `val '' proj⁻¹(G)` of `W` over an open set `G` of the base. -/
 def projOpens (G : Set R.Base) (hG : IsOpen G) : TopologicalSpace.Opens W.Carrier :=
   ⟨Subtype.val '' (R.proj ⁻¹' G), R.domain.isOpen.isOpenMap_subtype_val _ (hG.preimage R.proj.continuous)⟩
 
@@ -79,7 +57,6 @@ theorem proj_mem_of_mem_projOpens {G : Set R.Base} {hG : IsOpen G} {x : R.domain
   rw [← this]
   exact hz
 
-/-- An open set of `W` around `T_c` in which the zero level of the rounded function is `T_c`. -/
 theorem exists_isolating_open_levelTorus (c : ConnectedComponents R.BaseLevel) :
     ∃ V₀ : Set W.Carrier, IsOpen V₀ ∧ R.levelTorus c ⊆ V₀ ∧
       ∀ x ∈ V₀ ∩ R.domain, R.roundedFunction x = 0 → x ∈ R.levelTorus c := by
@@ -96,11 +73,6 @@ theorem exists_isolating_open_levelTorus (c : ConnectedComponents R.BaseLevel) :
     rw [← hGeq]
     exact ⟨hG', hl⟩
 
-/-- **The level torus with a two-sided collar.** Every level torus `T_c` of the rounded circle
-region is the zero section of a B2 torus seam whose collar lies in any prescribed open
-neighbourhood `V` of `T_c` inside the domain, with `rounding ∘ proj (seam (t, s)) = δ s` (negative
-side in the rounded region). The zero section is a smooth torus embedding into the recharted
-interior (oriented level, B2-param). -/
 theorem exists_levelTorus_seam (c : ConnectedComponents R.BaseLevel) (V : Set W.Carrier)
     (hV : IsOpen V) (hTV : R.levelTorus c ⊆ V) :
     ∃ (δ : ℝ) (_ : 0 < δ) (T : TorusSeam W), T.collar.target ⊆ V ∩ R.domain ∧
@@ -130,7 +102,6 @@ theorem exists_levelTorus_seam (c : ConnectedComponents R.BaseLevel) (V : Set W.
   have hFeq : ∀ y, F y = R.rounding (R.proj (dom y)) := fun y => R.roundedFunction_apply (dom y)
   have hGdom : ∀ y : W.pieceInterior O, R.proj (dom y) ∈ G := fun y =>
     R.proj_mem_of_mem_projOpens (x := dom y) y.2.1.1
-  -- the level is the level torus
   have hlev : ∀ y : W.pieceInterior O, F y = 0 → R.proj (dom y) ∈ R.levelCircle c := by
     intro y hy
     rw [← hGeq]
@@ -150,7 +121,6 @@ theorem exists_levelTorus_seam (c : ConnectedComponents R.BaseLevel) (V : Set W.
   have hK : IsCompact {y : W.pieceInterior O | F y = 0} := by
     rw [Subtype.isCompact_iff, himage]
     exact R.isCompact_levelTorus c
-  -- the circle chart of `Γ_c`
   let _ := R.baseLevelCharts
   have hLm := R.baseLevel_isManifold
   obtain ⟨D⟩ := R.nonempty_circle_diffeomorph_baseLevelComponent c
@@ -175,7 +145,6 @@ theorem exists_levelTorus_seam (c : ConnectedComponents R.BaseLevel) (V : Set W.
     refine contMDiff_baseLevel_iff.mpr ?_
     exact R.proj_smooth.comp (hdom.comp hincl)
   have hp : ContMDiff 𝓘(ℝ, MorseModel 2) (𝓡 1) ∞ p := D.symm.contMDiff.comp hq
-  -- the derivative of `q` is onto: local sections from the trivializations
   have hsubq : ∀ y, Surjective (mfderiv 𝓘(ℝ, MorseModel 2) 𝓘(ℝ, BaseLevelModel) q y) := by
     intro y
     set b0 := R.proj (dom y.1) with hb0
@@ -249,7 +218,6 @@ theorem exists_levelTorus_seam (c : ConnectedComponents R.BaseLevel) (V : Set W.
       (mfderiv 𝓘(ℝ, MorseModel 2) 𝓘(ℝ, BaseLevelModel) q y v) = w
     rw [hv]
     exact hu
-  -- the fibres of `p` are the circle fibres
   have hfib : ∀ z, IsConnected (p ⁻¹' {z}) := by
     intro z
     set b : R.Base := (((D z : R.baseLevelComponent c) : R.BaseLevel) : R.Base) with hbdef
@@ -300,4 +268,4 @@ theorem exists_levelTorus_seam (c : ConnectedComponents R.BaseLevel) (V : Set W.
 
 end CircleRegion
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

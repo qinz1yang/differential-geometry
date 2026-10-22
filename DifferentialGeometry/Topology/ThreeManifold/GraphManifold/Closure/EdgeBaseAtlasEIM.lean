@@ -2,24 +2,6 @@ import Mathlib.Geometry.Manifold.Immersion
 import DifferentialGeometry.Topology.Manifold.OneManifold.HalfChart
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.EdgeBaseAdaptedChartEIM
 
-/-!
-# E2 kernel, part 2: the half-line atlas of a smooth domain of a one-manifold (lane S-EDGE-INT)
-
-Draft 74, package E2. Let `Base` be a smooth one-manifold (model `𝓡 1`) and `C ⊆ Base` a set such
-that every point of `C` has an ADAPTED chart (a chart `ψ` of the maximal atlas with
-`C ∩ ψ.source = {0 ≤ ψ y 0}`, `EdgeBaseAdaptedChartEIM.lean`). Then `↥C` is a smooth manifold with
-boundary modelled on `EuclideanHalfSpace 1`:
-
-* `halfChart_EIM`: the chart of `↥C` given by an adapted chart `ψ` (value `halfPt (ψ y 0)`);
-* `chartedSpace_EIM` (a definition, not an instance) and `isManifold_EIM`;
-* `isImmersion_val_EIM`: the inclusion `↥C → Base` is an immersion (in the adapted chart it is the
-  identity of the half-line; no extension across the boundary is needed);
-* `isBoundaryPoint_iff_frontier_EIM`: the boundary points of `↥C` are the frontier points of `C`.
-
-Template: `OneManifold/HalfChartAtlasBCF.lean` (the same construction for a subset of a normed
-space with half-line graph charts).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -28,7 +10,7 @@ open Set Function
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Topology.Manifold.OneManifold
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 section Chart
 
@@ -41,8 +23,6 @@ theorem halfPt_val_of_coord_nonneg_EIM {x : EuclideanSpace ℝ (Fin 1)} (hx : 0 
   exact (val_eq_single x).symm
 
 open scoped Classical in
-/-- **The half chart of `↥C` given by an adapted chart `ψ` of `Base`** (`y₀` is the default
-value of the inverse off the target). -/
 def halfChart_EIM (ψ : OpenPartialHomeomorph Base (EuclideanSpace ℝ (Fin 1)))
     (hψ : ∀ y ∈ ψ.source, (y ∈ C ↔ 0 ≤ ψ y 0)) (y₀ : C) :
     OpenPartialHomeomorph C (EuclideanHalfSpace 1) where
@@ -108,7 +88,6 @@ def halfChart_EIM (ψ : OpenPartialHomeomorph Base (EuclideanSpace ℝ (Fin 1)))
       exact z.2
     simp only [Function.comp_apply, hmem, dite_true]
 
-
 section HalfChartLemmas
 
 variable {ψ : OpenPartialHomeomorph Base (EuclideanSpace ℝ (Fin 1))}
@@ -121,19 +100,16 @@ theorem halfChart_source_EIM : (halfChart_EIM ψ hψ y₀).source = Subtype.val 
 
 theorem halfChart_target_EIM : (halfChart_EIM ψ hψ y₀).target = {z | z.val ∈ ψ.target} := rfl
 
-/-- The vector of the chart value of a point of the source is `ψ y`. -/
 theorem halfChart_val_EIM {y : C} (hy : (y : Base) ∈ ψ.source) :
     (halfChart_EIM ψ hψ y₀ y).val = ψ y := by
   rw [halfChart_apply_EIM]
   exact halfPt_val_of_coord_nonneg_EIM ((hψ y hy).mp y.2)
 
-/-- The coordinate of the chart value of a point of the source is `ψ y 0`. -/
 theorem halfChart_val_zero_EIM {y : C} (hy : (y : Base) ∈ ψ.source) :
     (halfChart_EIM ψ hψ y₀ y).val 0 = ψ y 0 := by
   rw [halfChart_val_EIM hy]
 
 open scoped Classical in
-/-- The inverse chart on the target is `ψ.symm` of the vector. -/
 theorem halfChart_symm_val_EIM {z : EuclideanHalfSpace 1}
     (hz : z ∈ (halfChart_EIM ψ hψ y₀).target) :
     (((halfChart_EIM ψ hψ y₀).symm z : C) : Base) = ψ.symm z.val := by
@@ -146,7 +122,6 @@ theorem halfChart_symm_val_EIM {z : EuclideanHalfSpace 1}
 
 end HalfChartLemmas
 
-/-- In an adapted chart, a point of `C` lies in the frontier of `C` iff its coordinate is `0`. -/
 theorem mem_frontier_iff_coord_eq_zero_EIM
     {ψ : OpenPartialHomeomorph Base (EuclideanSpace ℝ (Fin 1))}
     (hψ : ∀ y ∈ ψ.source, (y ∈ C ↔ 0 ≤ ψ y 0)) {y : Base} (hy : y ∈ ψ.source) (hyC : y ∈ C) :
@@ -184,20 +159,17 @@ theorem mem_frontier_iff_coord_eq_zero_EIM
 
 end Chart
 
-
 section Atlas
 
 variable {Base : Type*} [TopologicalSpace Base] {C : Set Base}
   [ChartedSpace (EuclideanSpace ℝ (Fin 1)) Base]
 
-/-- For `x` in the model half-line range, `(𝓡∂ 1).symm x` has underlying vector `x`. -/
 theorem val_symm_of_mem_range_EIM {x : EuclideanSpace ℝ (Fin 1)} (hx : x ∈ range (𝓡∂ 1)) :
     ((𝓡∂ 1).symm x).val = x := by
   obtain ⟨p, rfl⟩ := hx
   rw [ModelWithCorners.left_inv]
   rfl
 
-/-- **Smooth coordinate changes** between two adapted half charts. -/
 theorem contDiffOn_halfChart_transition_EIM
     {ψ₁ ψ₂ : OpenPartialHomeomorph Base (EuclideanSpace ℝ (Fin 1))}
     (h₁ : ψ₁ ∈ IsManifold.maximalAtlas (𝓡 1) ∞ Base)
@@ -246,7 +218,6 @@ variable {Base : Type*} [TopologicalSpace Base] {C : Set Base}
     ψ ∈ IsManifold.maximalAtlas (𝓡 1) ∞ Base ∧ (x : Base) ∈ ψ.source ∧
       ∀ y ∈ ψ.source, (y ∈ C ↔ 0 ≤ ψ y 0))
 
-/-- The adapted chart chosen at `x`. -/
 def adaptedChart_EIM (x : C) : OpenPartialHomeomorph Base (EuclideanSpace ℝ (Fin 1)) :=
   (hadapt x).choose
 
@@ -262,7 +233,6 @@ theorem adaptedChart_iff_EIM (x : C) :
       (y ∈ C ↔ 0 ≤ adaptedChart_EIM hadapt x y 0) :=
   (hadapt x).choose_spec.2.2
 
-/-- **The charted space of `↥C` by the adapted half charts** (a definition, not an instance). -/
 abbrev chartedSpace_EIM : ChartedSpace (EuclideanHalfSpace 1) C where
   atlas := range fun x : C =>
     halfChart_EIM (adaptedChart_EIM hadapt x) (adaptedChart_iff_EIM hadapt x) x
@@ -270,7 +240,6 @@ abbrev chartedSpace_EIM : ChartedSpace (EuclideanHalfSpace 1) C where
   mem_chart_source x := adaptedChart_source_EIM hadapt x
   chart_mem_atlas x := ⟨x, rfl⟩
 
-/-- **`↥C` is a smooth one-manifold with boundary.** -/
 theorem isManifold_EIM :
     letI := chartedSpace_EIM hadapt
     IsManifold (𝓡∂ 1) ∞ C := by
@@ -280,9 +249,6 @@ theorem isManifold_EIM :
   exact contDiffOn_halfChart_transition_EIM (adaptedChart_mem_EIM hadapt x)
     (adaptedChart_mem_EIM hadapt x') x x'
 
-
-/-- **The inclusion `↥C → Base` is an immersion.** Route: in the adapted chart the inclusion is the
-identity of the half-line (with the trivial complement). -/
 theorem isImmersion_val_EIM :
     letI := chartedSpace_EIM hadapt
     Manifold.IsImmersion (𝓡∂ 1) (𝓡 1) ∞ (Subtype.val : C → Base) := by
@@ -312,8 +278,6 @@ theorem isImmersion_val_EIM :
       (adaptedChart_EIM hadapt x).symm z := hs
   rw [hs', OpenPartialHomeomorph.right_inv _ htgt]
 
-
-/-- **Boundary points of `↥C` are the frontier points of `C` in `Base`.** -/
 theorem isBoundaryPoint_iff_frontier_EIM :
     letI := chartedSpace_EIM hadapt
     ∀ {y : C}, (𝓡∂ 1).IsBoundaryPoint y ↔ (y : Base) ∈ frontier C := by
@@ -331,5 +295,4 @@ theorem isBoundaryPoint_iff_frontier_EIM :
 
 end Cover
 
-
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

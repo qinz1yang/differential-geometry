@@ -2,41 +2,16 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Classic
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Blocks
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarModels
 
-/-!
-# The double cover of a Möbius base by the annulus
-
-Chapter 6, lane MD5, tier T4 of the P1 Morse-decomposition plan
-(`docs/geometrization/handoffs/20261003-survey-p1-morse-decomposition.md`, §3, errata after
-review 8), first file. A circle fibration over a Möbius base is studied on the annulus that
-double covers the base, because the gluing of fibre coordinates needs an orientation of the base.
-
-The annulus `annulus = {1/2 ≤ ‖w‖ ≤ 3}` (`planarModel 2`, the surface `annulusSurface`) maps to
-the Möbius model by `model w = modelOf (w / ‖w‖) ((4‖w‖ - 7) / 5)`, where `modelOf z s` is the
-formula of `mobiusPoint` with `s = 2t - 1`; `unwrap z t = (1/2 + 5t/2) z` gives
-`model (unwrap z t) = mobiusPoint z t` (`model_unwrap`) and turns `mobiusDeck` into the involution
-`deck w = -((7/2 - ‖w‖)/‖w‖) w` (`unwrap_symm`). The fibres of `model` on the annulus are exactly
-`{w, deck w}` (`eq_or_eq_deck_of_model_eq`: the first two coordinates give `R z²` with
-`R = 2 + s re z ≥ 1`, hence `R` and `z²`; the third gives `s im z`). On the half annulus
-`re (w z̄₀) > 0` the explicit map `localInv z₀` inverts `model`, recovering `z = z₀ v` from
-`v² + 1 = 2 (re v) v` and `s = re z (R - 2) + im z X₂` without square roots (`localInv_model`), and
-it is smooth there (`contDiffAt_localInv`).
-
-For a smooth embedding `E` of a compact surface `B` onto `mobiusModel`, `cover = E⁻¹ ∘ model` is
-a smooth map `annulusSurface → B` (`contMDiff_cover`), surjective, with fibres `{x, annDeck x}`
-(`cover_eq_cover_iff`); on every half annulus `sheet z₀` it is injective with open image and has
-the smooth local inverse `localSection z₀` (`contMDiffOn_localSection`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 open Set
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology ComplexConjugate
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace MobiusCover
 
@@ -649,4 +624,4 @@ end Cover
 
 end MobiusCover
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

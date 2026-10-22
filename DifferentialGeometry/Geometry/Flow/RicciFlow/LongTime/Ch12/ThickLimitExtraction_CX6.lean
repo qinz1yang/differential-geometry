@@ -6,27 +6,23 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ThickLimitSmal
 
 set_option autoImplicit false
 
-/-! # CH12-CX6: LTF05 hyperbolic extraction with the exact S13 conclusion -/
-
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.CheegerGromovCompactness
-open GC.LongTime Set Filter
+open DifferentialGeometry.RicciFlow.LongTime Set Filter
 open scoped Manifold ContDiff ENNReal Topology
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
 
 attribute [local instance] PointedRiemannianManifold.topology
   PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
   PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
   PointedRiemannianManifold.t2TangentBundle
 
-/-- The extracted limit is first realized on a genuine Type 0 manifold.
-The returned universe-u model is specifically its S13 ULift. -/
 theorem exists_hyperbolic_subsequence_CX6 {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
     (hneg : EventuallyNegativeScalar_S13 F)
@@ -59,8 +55,6 @@ theorem exists_hyperbolic_subsequence_CX6 {δ : ℝ → ℝ} (Hp : AnalyticSurge
   obtain ⟨C', hC'⟩ := exists_canonical_subseq_convergence_CX6 Φ C hC
   exact ⟨Q.subseq, Q.strictMono, H, sequence_subseq_maps_CX6 Φ, C', hC'⟩
 
-/-- Explicit fixed-ball compactness suppliers, together with LTF03, discharge
-exactly the frozen S13 extraction predicate. -/
 theorem thickSequenceHasHyperbolicSubsequence_CX6 {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
     (hneg : EventuallyNegativeScalar_S13 F)
@@ -83,4 +77,4 @@ theorem thickSequenceHasHyperbolicSubsequence_CX6 {δ : ℝ → ℝ} (Hp : Analy
     (hjets S hS) (hinj S hS)
   exact ⟨σ, hσ, uliftModel_S13 H, hconv⟩
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

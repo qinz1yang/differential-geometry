@@ -3,21 +3,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborho
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HornSeparationSliceTransfer
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalMetricCompactComparison
 
-/-!
-# S-c `hcen`：seed 距离沿 crossing 的左半连续（O-CH11-STAB4 G4，后缀 `_P6ST4`）
-
-HREST2 binder `hcen`：crossing `o⁻ ↦ o⁺`（seed trace）、`p' ↦ y`（坏点）时，`t = v n → s⁻`
-eventually `d_{g(t)}(o⁻, p') ≤ d_{g⁺}(o⁺, y) + η`。本文件证明（`eventually_seedDist_le_P6ST4` / 序列版
-`seedDist_seq_le_P6ST4`）：在**种子 terminal footprint**
-`B̄_ḡ(o⁻, r)` 紧、`val '' B̄_ḡ(o⁻, r) ⊆ interior (val '' old)`、`17(d⁺ + 1) < 16r`
-（`d⁺ := d_{g⁺}(o⁺, y)`）之下成立，0 其它 binder。证明：survivor `F : Ω ⇢ Q`（`F*g⁺ = ḡ`，`F o⁻ = o⁺`）+ 树内相对二次界
-`exists_compact_relative_quad_bound`（`g(t)|Ω ≤ (1−ε)⁻¹ ḡ` 于 footprint）+ `16/17` 球包含
-（`eventually_riemannianBallOf_subset_image_closedBall`，把 `g(t)|Ω` 闭球压进 footprint）+ ball capture
-`ball_subset_image_closedBall_of_metric_lower`（`B_{g⁺}(o⁺, R/L) ⊆ F '' B̄_{g(t)|Ω}(o⁻, R)`）+
-crossing 左唯一（`F z = y ⇒ z = p'`）+ `restrictOpen` 距离不减。
-footprint 本身（种子到坏点之间不碰 cut tube / cap 区）不是本文件的结论：见 DELIVERIES G4 块 repair target。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -26,7 +11,7 @@ open Set Filter TopologicalSpace
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -34,7 +19,6 @@ namespace MetricCutCapEvent
 
 variable {P Q : OrientedThreeStage.{u}} {a s : ℝ}
 
-/-- 数值：`ε := min (1/2) (η'/(2(d+1)))` 时 `√((1−ε)⁻¹)·d < d + η'`。 -/
 theorem seed_eps_real_P6ST4 {d η' : ℝ} (hd0 : 0 ≤ d) (hη' : 0 < η') :
     Real.sqrt ((1 - min (1 / 2) (η' / (2 * (d + 1))))⁻¹) * d < d + η' := by
   set ε := min (1 / 2) (η' / (2 * (d + 1))) with hεdef
@@ -54,8 +38,6 @@ theorem seed_eps_real_P6ST4 {d η' : ℝ} (hd0 : 0 ≤ d) (hη' : 0 < η') :
   calc Real.sqrt ((1 - ε)⁻¹) * d ≤ (1 + ε) * d := mul_le_mul_of_nonneg_right hL hd0
     _ < d + η' := by nlinarith
 
-/-- **`hcen`（t 层）**：种子 terminal footprint ⇒ `t → s⁻` eventually
-`d_{g(t)}(o⁻, p') ≤ d_{g⁺}(o⁺, y) + η`。 -/
 theorem eventually_seedDist_le_P6ST4 (E : MetricCutCapEvent P Q a s) {o p' : P.Carrier}
     {o' y : Q.Carrier} (hco : E.RegularCrossing o o') (hcp : E.RegularCrossing p' y) {r d : ℝ}
     (hd0 : 0 ≤ d) (hd : riemannianEDistOf (I := ThreeModel) E.outputMetric o' y = ENNReal.ofReal d)
@@ -97,7 +79,6 @@ theorem eventually_seedDist_le_P6ST4 (E : MetricCutCapEvent P Q a s) {o p' : P.C
   have hR2r : R2 < 16 * r / 17 := by
     have : η' ≤ 1 / 2 := min_le_right _ _
     linarith
-  -- `g(t)|Ω` 闭球 ⊆ footprint
   have hballK : riemannianClosedBallOf (I := ThreeModel)
       ((E.incoming.flow.base.metric t).restrictOpen E.incoming.terminalRegularOpen)
       ⟨o, ho⟩ R2 ⊆ K := by
@@ -145,7 +126,6 @@ theorem eventually_seedDist_le_P6ST4 (E : MetricCutCapEvent P Q a s) {o p' : P.C
   rw [hd, ENNReal.ofReal_add hd0 hη'0.le]
   exact add_le_add le_rfl (ENNReal.ofReal_le_ofReal (min_le_left _ _))
 
-/-- **`hcen`（序列形，合同 `v n` 上）**：`v n ∈ (a, s)`、`v n → s` ⇒ eventually in `n`。 -/
 theorem seedDist_seq_le_P6ST4 (E : MetricCutCapEvent P Q a s) {o p' : P.Carrier}
     {o' y : Q.Carrier} (hco : E.RegularCrossing o o') (hcp : E.RegularCrossing p' y) {r d : ℝ}
     (hd0 : 0 ≤ d) (hd : riemannianEDistOf (I := ThreeModel) E.outputMetric o' y = ENNReal.ofReal d)
@@ -162,4 +142,4 @@ theorem seedDist_seq_le_P6ST4 (E : MetricCutCapEvent P Q a s) {o p' : P.Carrier}
 
 end MetricCutCapEvent
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

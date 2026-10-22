@@ -1,30 +1,13 @@
 import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarHeightBCP01
 import DifferentialGeometry.Analysis.Calculus.Taylor.TangentChord
 
-/-!
-# BCP01 discharges the chord hypothesis of BCP02.c
-
-The BCP02.c kernel `abs_deriv_sub_chord_le` (`Analysis/Calculus/Taylor/TangentChord.lean`) takes a
-bound `‖iteratedFDeriv ℝ 2 f t‖ ≤ c` on a segment. For `f = η ∘ γ`, `γ` a geodesic of `g` running
-in the band `2 ≤ z ≤ 98` of a collar, `(η ∘ γ)'' = Hess_g η(γ', γ')`
-(`abstractHessian_apply_velocity_of_hasGeodesicEquationAt`) and BCP01.b gives
-`|Hess_g η(γ', γ')| ≤ (3/2) |γ'|_g²`.
-
-* `CuspEmbedding.abs_iteratedDeriv_two_comp_geodesic_le`: the second-derivative bound along a
-  geodesic, for any smooth `η` with the BCP01.b Hessian bound on the band.
-* `CuspEmbedding.exists_smooth_height_chord` (BCP02.c with the BCP01 height): there is a smooth
-  `η` (the BCP01 height, `|η − ζ| < ε` on the band) such that for every geodesic segment
-  `γ : [x, x + ℓ] → e(2 ≤ z ≤ 98)` of speed `|γ'|_g ≤ s`,
-  `|(η ∘ γ)'(x) − (η(γ(x + ℓ)) − η(γ x))/ℓ| ≤ (3/4) s² ℓ`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold
   DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Riemannian.Geodesic
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -34,8 +17,6 @@ universe u
 variable {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {δ : ℝ}
   {X : Set W.Carrier}
 
-/-- Along a geodesic through a band point, `|(η ∘ γ)''| ≤ (3/2) |γ'|_g²` when `η` has the
-BCP01.b Hessian bound there. -/
 theorem CuspEmbedding.abs_iteratedDeriv_two_comp_geodesic_le (e : CuspEmbedding W g K δ X)
     {η : W.Carrier → ℝ} (hη : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ η) {γ : ℝ → W.Carrier} {t s : ℝ}
     (hγ : ContMDiffAt 𝓘(ℝ, ℝ) W.model 2 γ t) (hgeo : HasGeodesicEquationAt g γ t)
@@ -69,9 +50,6 @@ theorem CuspEmbedding.abs_iteratedDeriv_two_comp_geodesic_le (e : CuspEmbedding 
   calc _ ≤ 3 / 2 * g.inner (γ t) v v := h
     _ ≤ 3 / 2 * s ^ 2 := by linarith
 
-/-- **BCP02.c from BCP01.** The BCP01 height satisfies the chord estimate along every geodesic
-segment in the band `2 ≤ z ≤ 98` (speed `≤ s`): the hypothesis `hM` of `abs_deriv_sub_chord_le`
-is discharged with `c = (3/2) s²`. -/
 theorem CuspEmbedding.exists_smooth_height_chord (e : CuspEmbedding W g K δ X) (hK : 1 ≤ K)
     (hδ0 : 0 ≤ δ) (hδ : δ ≤ 1 / 1000) {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1 / 1000) :
     ∃ η : W.Carrier → ℝ, ContMDiff W.model 𝓘(ℝ, ℝ) ∞ η ∧

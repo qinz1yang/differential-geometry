@@ -9,7 +9,7 @@ import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetric
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Integral.Connection
@@ -26,7 +26,6 @@ variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
 variable [SigmaCompactSpace M] [T2Space M] [I.Boundaryless]
-
 
 section Slots
 
@@ -135,7 +134,6 @@ theorem driftSlots_sub
   ring
 
 variable [NeZero (Module.finrank Real E)]
-
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] in
 theorem driftSlotsSq_le (g : SmoothRiemannianMetric I M)
@@ -426,10 +424,9 @@ theorem ricciDrift04_apply
   rw [h1, h2, h3]
   ring
 
+end DifferentialGeometry.RicciFlow
 
-end DifferentialGeometry.PDE.RicciFlow
-
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff BigOperators
@@ -483,4 +480,4 @@ theorem ricciSharp_conjugate_apply_eq_sum
   have hexp := c.sum_repr (ricciSharp (I := I) g x (ι (b a)))
   simpa only [hcoord, hc] using hexp.symm
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

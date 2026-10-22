@@ -13,8 +13,6 @@ open scoped Topology ContDiff Manifold NNReal ENNReal
 
 namespace DifferentialGeometry.Geometry
 
--- This is the local part of the singleton-fiber openness proof in
--- Topology.Maps.CoincidentGerms; no global local-injectivity premise is needed.
 private theorem eventually_singleton_fiber
     {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
     [CompactSpace X] [T2Space Y] {f : X → Y} (hf : Continuous f)
@@ -40,8 +38,6 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]
   [IsManifold 𝓘(ℝ, E) ∞ M]
 
--- Reuses the open-subtype normal-form argument of EmbeddedSubdisk, with the
--- arbitrary open neighborhood supplied by the actual smooth extension.
 private theorem exists_injective_regular_neighborhood
     {Q : ℂ → M} {N : Set ℂ} (hN : IsOpen N)
     (hQ : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ Q N)
@@ -93,8 +89,6 @@ private theorem exists_injective_regular_neighborhood
     rw [DifferentialGeometry.mfderiv_restrict_open] at hd
     exact hd
 
-/-- Singleton boundary fibers and boundary rank persist on one collar of the
-same closed disk. Nothing is asserted about collisions deeper in the disk. -/
 theorem SmoothDiskExtension.exists_singleton_regular_collar [T2Space M]
     {q : C(closedDisk, M)} {Q : ℂ → M}
     (hQ : SmoothDiskExtension (E := E) q Q)
@@ -144,10 +138,6 @@ theorem SmoothDiskExtension.exists_singleton_regular_collar [T2Space M]
       exact hne ⟨z, h⟩
     exact (interior_subset : interior P ⊆ P) hzS
 
-/-- Every sufficiently large proper concentric restriction has a smooth
-embedded boundary, retains the original metric and Morrey minimality, and
-its entire boundary has singleton fibers in the original disk. The restricted
-disk itself is not asserted to be embedded. -/
 theorem IsMorreyDisk.exists_regular_concentric_restrictions [T3Space M]
     {g : SmoothRiemannianMetric 𝓘(ℝ, E) M} {γ : freeLoop M}
     {q : C(closedDisk, M)} (hq : IsMorreyDisk g γ q)

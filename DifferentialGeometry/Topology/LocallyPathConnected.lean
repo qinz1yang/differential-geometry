@@ -13,7 +13,6 @@ universe u v
 
 namespace DifferentialGeometry.Topology
 
-
 theorem locallyPathConnectedSpace_of_openCover
     {X : Type u} [TopologicalSpace X] {ι : Type v} (U : ι → Set X)
     (hU : ∀ i, IsOpen (U i)) (hcover : ∀ x, ∃ i, x ∈ U i)

@@ -2,29 +2,6 @@ import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulArc
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SeparationConsumers
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShaveConcavity
 
-/-!
-# Strict outward directions off the finite surface soul (LFR45.1 in dimension two)
-
-Review of the finite soul design, §3 ("application has no boundary exception"): along a minimizing
-segment from `q ∉ S` to the soul `S`, a function `φ` that is Lipschitz and convex along geodesic
-arcs in a totally convex `C ⊇ S ∪ {q}` and is smaller on `S` than at `q` drops at once, so the
-separation lemma S-SEP gives a unit vector with negative pairing against every minimizing
-direction. One kernel (`exists_unit_strict_outward_of_lt`) serves both non-arc layers:
-* `q ∉ C₀ = {f ≤ 0}`: `C = M`, `φ = f = rayExhaustion o` (`f q > 0 ≥ f` on `S`);
-* `q ∈ C₀ \ C₁`, `C₁ = argmax_{C₀} d(·, ∂C₀)`: `C = C₀`, `φ = -d(·, ∂C₀)` (CMS-B's boundary
-  concavity; `q` is not a maximum point, every point of `S ⊆ C₁` is), including `q ∈ ∂C₀`.
-The arc layer uses the unique direction to the midpoint (`SoulArc.lean`).
-
-Main statements:
-* K1 `lt_left_of_convexOn_Icc`, K2 `exists_unit_strict_outward_of_lt`;
-* `exists_soul_of_interior_eq_empty_dim_two`: the last flag set (compact, totally convex, empty
-  interior) contains a soul (a point or a simple closed geodesic) with strict outward directions
-  at its other points;
-* `exists_soul_of_layer_dim_two`: the flag assembly: a layer `C' ⊆ C₀` of this kind whose
-  complement in `C₀` is handled by the middle-layer kernel gives the S-SOUL2 conclusion;
-* `exists_unit_strict_outward_middle_layer`: the middle layer `q ∈ C₀ \ C₁`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -37,7 +14,6 @@ namespace DifferentialGeometry.Geometry.FiniteSoul
 open DifferentialGeometry.Geometry.Topology (rayExhaustion lipschitzWith_rayExhaustion
   rayExhaustion_nonneg rayExhaustion_self)
 
-/-- **K1.** A function convex on `[0, d]` with `ψ d < ψ 0` is below `ψ 0` on `(0, d]`. -/
 theorem lt_left_of_convexOn_Icc {ψ : ℝ → ℝ} {d : ℝ} (hψ : ConvexOn ℝ (Icc 0 d) ψ)
     (hd : ψ d < ψ 0) : ∀ t ∈ Ioc 0 d, ψ t < ψ 0 := by
   intro t ht
@@ -65,9 +41,6 @@ attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddC
 
 variable {r : ℕ∞}
 
-/-- **K2.** Strict outward unit vectors from a drop on the soul: `S ⊆ C` closed and nonempty,
-`C` totally convex, `φ` Lipschitz and convex along the geodesic arcs in `C`, `q ∈ C \ S` with
-`φ < φ q` on `S`. -/
 theorem exists_unit_strict_outward_of_lt
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -105,10 +78,6 @@ theorem exists_unit_strict_outward_of_lt
   rw [g.geodesicFlow_zero hr1] at h
   exact (congrArg (fun y => φ y < φ q) (hflowE q u t)).mpr h
 
-/-- **The last flag set.** A compact, nonempty, totally convex set with empty interior in a
-complete surface contains a soul: a point or a simple closed unit geodesic, compact and totally
-convex, with strict outward unit vectors at every other point of the set. (Point and closed
-geodesic: the set itself; arc: its midpoint.) -/
 theorem exists_soul_of_interior_eq_empty_dim_two
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -140,10 +109,6 @@ theorem exists_soul_of_interior_eq_empty_dim_two
   · exact ⟨C, subset_rfl, hCne, hCc, hconv, Or.inr ⟨p, ℓ, hℓ, hunit, hper, hinj, hC⟩,
       fun q hq hqS => absurd hq hqS⟩
 
-/-- **The flag assembly.** Let `C₀ = {f ≤ 0}`, `f = rayExhaustion o`, and let `C' ⊆ C₀` be a
-compact, nonempty, totally convex set with empty interior such that every point of `C₀ \ C'` has
-strict outward unit vectors towards every closed nonempty `S ⊆ C'`. Then the S-SOUL2 conclusion
-holds. -/
 theorem exists_soul_of_layer_dim_two
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -177,8 +142,6 @@ theorem exists_soul_of_layer_dim_two
     have : rayExhaustion o s ≤ 0 := hC'C₀ (hSC' hs)
     linarith
 
-/-- **The middle layer** `q ∈ C₀ \ C₁`, `C₁ = argmax_{C₀} d(·, ∂C₀)`: strict outward unit vectors
-towards every closed nonempty `S ⊆ C₁` (CMS-B's boundary concavity; no boundary exception). -/
 theorem exists_unit_strict_outward_middle_layer
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 3 ≤ r)

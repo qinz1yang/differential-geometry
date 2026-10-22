@@ -1,18 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeDiskPacketFamily
 import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeDiskPacketSection
 
-/-!
-# EGP05 at the family level: the strong-edge family's disk packets with their core sections
-
-`exists_edgeDiskPackets_sections_of_strong_edge_family`: the statement of
-`exists_edgeDiskPackets_of_strong_edge_family` (same binders, same parameter order, the threshold
-`bd₀` after the analytic data `(K, r, v, A_curv)`) whose per-centre clause is augmented by EGP05's
-section (blueprint 207B B:5042–5053): at every strong edge centre `p`, next to the LC84 packet `P`
-over the chart `c`, a continuous section of `c.coord` over `(-8.5Δ, 8.5Δ)` with
-`(F/ρ(p))/(ρ/ρ(p)) < Δ/100` and normalized distance to `p` below `10Δ`
-(`exists_edgeDiskPacket_section_threshold` at every centre, ONE threshold).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -24,7 +12,7 @@ open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Topology
 open DifferentialGeometry.Integral.Measure
-open GC.MetricGeometry DifferentialGeometry.Analysis
+open DifferentialGeometry.MetricGeometry DifferentialGeometry.Analysis
 open DifferentialGeometry.CheegerGromovCompactness
 
 universe w
@@ -39,8 +27,6 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local instance nezero_finrank_euclidean_three_familySection_KC : NeZero (Module.finrank ℝ E3) :=
   ⟨by rw [finrank_euclideanSpace_fin]; decide⟩
 
-/-- **EGP05 on the strong-edge family**: the disk packets of
-`exists_edgeDiskPackets_of_strong_edge_family` together with their core sections, ONE threshold. -/
 theorem exists_edgeDiskPackets_sections_of_strong_edge_family {β γ : ℝ} (hβ : 0 < β)
     (hβγ : β < γ / 1000)
     (hγ : 0 < γ) (hγ1 : γ < 1 / 100) :

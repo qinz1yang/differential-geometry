@@ -6,7 +6,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Filter Set MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
@@ -277,6 +277,6 @@ theorem hamilton_ancient_trace_harnack_at_terminal
       field_simp [ne_of_gt hh]
     linarith
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

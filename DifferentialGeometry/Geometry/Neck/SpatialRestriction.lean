@@ -8,7 +8,7 @@ noncomputable section
 open Set Bundle
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open CheegerGromovCompactness Geometry.Curvature Surgery.Topology
 
@@ -156,7 +156,6 @@ theorem SpatialNeck.exists_of_restrictOpen
       rw [DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph_symm_apply I3 U ⟨p⟩ y.property]
       exact hy
 
-
 theorem exists_spatial_neck_frontier_on_connectedComponent
     {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
     [T2Space M] {g : SmoothRiemannianMetric I3 M} {eps : ℝ}
@@ -242,4 +241,4 @@ theorem exists_spatial_neck_frontier_on_connectedComponent
     rw [hrange, hrange]
     exact (hdisjoint i.property j.property (fun h => hij (Subtype.ext h))).preimage _
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

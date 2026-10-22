@@ -6,12 +6,12 @@ set_option autoImplicit false
 noncomputable section
 open Set Filter
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold Topology ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 private local instance windowSigmaCompact (V : TopologicalSpace.Opens ThreeSpace) :
     SigmaCompactSpace V :=
@@ -209,7 +209,6 @@ private theorem eventually_orientedWitness_of_strict_standard_witness_endpoint
     standardModelKappa).mp (orientedWitness_of_timeRestrict (hcarS n hbn) hw)
   rwa [parabolicTime_zero] at hw3
 
-
 private theorem eventually_orientedWitness_of_standard_close_endpoint
     {δ Θ D T₀ Λ r : ℝ} (hδ : 0 < δ) (hδ1 : δ < 1) (hΘ : Θ < 1)
     {Q : ℕ → StandardSolution} {Q' : StandardSolution}
@@ -351,4 +350,4 @@ theorem exists_uniform_orientedWitness_of_standard_close_endpoint {δ : ℝ} (h�
 
 end Core
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

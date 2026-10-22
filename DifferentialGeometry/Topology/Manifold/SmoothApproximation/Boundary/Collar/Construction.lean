@@ -2,22 +2,6 @@ import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.Colla
 import DifferentialGeometry.Topology.VectorField.CollarExtension
 import Mathlib.Geometry.Manifold.Instances.Icc
 
-/-!
-# The collar straightening map and its regularity
-
-`collarPush cB ret X h rA δ' x` is `cB (ret (X x).1, projIcc (X x).2)` on the collar `{rA < δ'}`
-and `h x` elsewhere: `X : A → F × ℝ` is a map in "collar coordinates of `B`" (a point of an
-ambient vector space `F ⊇ ∂B` and a height), pushed into `B` by the retraction `ret : F → ∂B` and
-the collar `cB` of `B`.
-
-* `contMDiff_collarPush`: if `X` is `C¹` on the collar, smooth on a smaller collar, stays where
-  `ret` is smooth and in `[0, aB]`, and reproduces `h` on an outer annulus, then the pushed map is
-  `C¹`, smooth on the smaller collar, and equal to `h` off a neighbourhood of `∂A`.
-* `straightenModel`, `straightenBlend`: the first-order model `(e (Φ (πA x)), 0) + rA x • w (πA x)`
-  and its blend with `g` by `collarTransition (rA / δ)`; `straightenBlend_eq_model`,
-  `straightenBlend_eq_target`, `contMDiffOn_straightenBlend`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -35,7 +19,6 @@ variable {n : ℕ}
   [IsManifold (𝓡∂ (n + 1)) ∞ B]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- Push a map in collar coordinates of `B` into `B` on the collar `{rA < δ'}`, `h` elsewhere. -/
 def collarPush {aB : ℝ} [Fact ((0 : ℝ) < aB)]
     (cB : BoundaryManifold (𝓡∂ (n + 1)) B × Icc (0 : ℝ) aB → B)
     (ret : F → BoundaryManifold (𝓡∂ (n + 1)) B) (X : A → F × ℝ) (h : A → B) (rA : A → ℝ)
@@ -60,7 +43,6 @@ theorem contMDiffOn_collarPush_aux {aB : ℝ} [Fact ((0 : ℝ) < aB)]
     contMDiffOn_projIcc.comp (contDiff_snd.contMDiff.comp_contMDiffOn hX) hX2
   exact (hcB.of_le (by exact_mod_cast le_top)).comp_contMDiffOn (h1.prodMk h2)
 
-/-- **Regularity of the pushed map.** -/
 theorem contMDiff_collarPush {aB : ℝ} [Fact ((0 : ℝ) < aB)]
     {cB : BoundaryManifold (𝓡∂ (n + 1)) B × Icc (0 : ℝ) aB → B}
     (hcB : ContMDiff ((HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1))).prod (𝓡∂ 1))
@@ -104,7 +86,6 @@ theorem contMDiff_collarPush {aB : ℝ} [Fact ((0 : ℝ) < aB)]
       (hXinf.mono fun x (hx : rA x < min δ₀ δ') => (lt_of_lt_of_le hx (min_le_left _ _) :
         rA x < δ₀))
 
-/-- The blend `M + collarTransition (rA / δ) • (g - M)` of a model `M` with a target `g`. -/
 def straightenBlend (rA : A → ℝ) (δ : ℝ) (M g : A → F × ℝ) (x : A) : F × ℝ :=
   M x + collarTransition (rA x / δ) • (g x - M x)
 

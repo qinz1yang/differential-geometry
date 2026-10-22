@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Exponential.ChartFlow.Rescaling.Lift
 import DifferentialGeometry.Geometry.Exponential.ChartFlow.Orbit.UniformExistence
 import DifferentialGeometry.Geometry.Geodesic.Maximal.Interval
 import DifferentialGeometry.Geometry.Geodesic.Maximal.Rescaling
+
 open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
@@ -268,7 +269,6 @@ theorem maximalGeodesic_continuousOn_Icc_of_norm_lt
       (Set.Icc (0 : ℝ) 1) :=
     (continuousOn_extChartAt_symm (I := I) p).comp h_fst hmaps_target
   exact hF_cont.congr h_eqOn
-
 
 end UniformSmallRescaling
 

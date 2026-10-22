@@ -2,21 +2,6 @@ import DifferentialGeometry.Analysis.InnerProductSpace.NearOneSquareRoot
 import Mathlib.Analysis.InnerProductSpace.Adjoint
 import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 
-/-!
-# The orthogonal intertwiner of two close orthogonal projections
-
-Lane CMS-BUN (S-BUNDLE, kernel and family G2). For orthogonal projections `P`, `Q` of a real
-Hilbert space `F` put `T = Q P + (1 - Q)(1 - P)` (`intertwinerCore`). Then `T P = Q T`,
-`T* T = 1 - (Q - P)²` and `‖T - 1‖ ≤ ‖Q - P‖`. With the smooth near-one square root `W` of
-`T* T`, the whole-space operator `B = T W⁻¹` (`projIntertwiner`) is orthogonal (`B* B = B B* = 1`),
-norm preserving, and intertwines: `B P = Q B`; it maps `range P` onto `range Q`, so the ranks agree.
-This is the polar correction of the external review (finite soul, §7 S-BUNDLE, disposition D7);
-it is NOT the polar decomposition of `L* L` read on all of `F`.
-
-`B` is jointly `C^∞` in `(P, Q)` on the open set `‖(Q - P)²‖ < sqrtRadius`, hence `C^k` along any
-`C^k` family of pairs over a manifold (`ContMDiffAt.projIntertwiner`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -64,14 +49,11 @@ end RingAlgebra
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [CompleteSpace F]
 
-/-- `T = Q P + (1 - Q)(1 - P)`. -/
 def intertwinerCore (P Q : F →L[ℝ] F) : F →L[ℝ] F := Q * P + (1 - Q) * (1 - P)
 
-/-- `B = T (T* T)^{-1/2}`, written with `T* T = 1 - (Q - P)²` for orthogonal projections. -/
 def projIntertwiner (P Q : F →L[ℝ] F) : F →L[ℝ] F :=
   intertwinerCore P Q * Ring.inverse (sqrtNearOne (F →L[ℝ] F) (1 - (Q - P) * (Q - P)))
 
-/-- An operator with `star U * U = 1` preserves norms. -/
 theorem norm_apply_eq_of_star_mul_self_eq_one {U : F →L[ℝ] F} (hU : star U * U = 1) (v : F) :
     ‖U v‖ = ‖v‖ := by
   have hinner : inner ℝ (U v) (U v) = inner ℝ v v := by
@@ -121,7 +103,6 @@ theorem sub_mul_sub_mem_ball (hη : ‖Q - P‖ ^ 2 < sqrtRadius (F →L[ℝ] F)
   rw [mem_ball, dist_eq_norm, sub_sub_cancel_left, norm_neg]
   exact lt_of_le_of_lt ((norm_mul_le _ _).trans_eq (sq _).symm) hη
 
-/-- The kernel: `B` is orthogonal and intertwines `P` and `Q`. -/
 theorem projIntertwiner_spec (hP : P ∘L P = P) (hPs : P.adjoint = P) (hQ : Q ∘L Q = Q)
     (hQs : Q.adjoint = Q) (h1 : ‖Q - P‖ < 1) (hη : ‖Q - P‖ ^ 2 < sqrtRadius (F →L[ℝ] F)) :
     projIntertwiner P Q ∘L P = Q ∘L projIntertwiner P Q ∧
@@ -254,8 +235,6 @@ theorem finrank_range_eq_of_projIntertwiner (hP : P ∘L P = P) (hPs : P.adjoint
   rw [range_eq_map_projIntertwiner hP hPs hQ hQs h1 hη]
   exact (Submodule.equivMapOfInjective _ hinj _).finrank_eq.symm
 
-/-- FAMILY form: `B` is jointly `C^∞` in the pair `(P, Q)` near any pair with
-`‖Q - P‖² < sqrtRadius` (no projection hypothesis is needed for smoothness). -/
 theorem contDiffAt_projIntertwiner {P₀ Q₀ : F →L[ℝ] F}
     (hη : ‖Q₀ - P₀‖ ^ 2 < sqrtRadius (F →L[ℝ] F)) :
     ContDiffAt ℝ ∞ (fun pq : (F →L[ℝ] F) × (F →L[ℝ] F) => projIntertwiner pq.1 pq.2) (P₀, Q₀) := by
@@ -281,8 +260,6 @@ theorem contDiffAt_projIntertwiner {P₀ Q₀ : F →L[ℝ] F}
     ContDiffAt.comp (g := Ring.inverse) (x := (P₀, Q₀)) hinv hS
   exact hTc.contDiffAt.mul hI
 
-/-- FAMILY form over a manifold parameter: along `C^n` families `P`, `Q` with `‖Q - P‖²` below
-`sqrtRadius`, the intertwiner is `C^n`. -/
 theorem _root_.ContMDiffAt.projIntertwiner
     {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
     {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M] {n : ℕ∞}

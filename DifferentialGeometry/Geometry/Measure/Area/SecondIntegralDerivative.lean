@@ -2,10 +2,6 @@ import DifferentialGeometry.Geometry.Measure.Area.ImmersedMetricSmoothness
 import DifferentialGeometry.Geometry.Metric.Family.Stationary
 import DifferentialGeometry.Topology.Diffeomorph.Flow
 
-/- Scratch only. Both differentiations use the existing compact-source
-integral theorem, whose tube-lemma proof produces the uniform local majorant.
-No bound on a derivative, or identity for the area derivative, is assumed. -/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -42,8 +38,6 @@ private theorem hasDerivAt_integral_compactOn_scalar
   rw [ContinuousLinearMap.integral_apply hI] at hh
   simpa only [L, ContinuousLinearMap.toSpanSingleton_apply, one_smul] using hh
 
-/-- The scalar density and both of its time derivatives are the actual ones.
-The open joint domain contains one entire time-set times the compact source. -/
 private theorem hasDerivAt_deriv_setIntegral_of_smooth
     {K : Set ℂ} (hK : IsCompact K) {T : Set ℝ} {Ω : Set (ℝ × ℂ)}
     (hT : IsOpen T) (hΩ : IsOpen Ω) (hsub : T ×ˢ K ⊆ Ω)
@@ -120,9 +114,6 @@ private theorem hasDerivAt_deriv_setIntegral_of_smooth
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-/-- Second differentiation under the integral for the actual area of one smooth
-immersed disk in a smooth metric family. Immersion is required through the
-closed disk, which makes the actual Gram determinant strictly positive there. -/
 theorem hasDerivAt_deriv_diskArea_metric_integral
     {u : C(closedDisk, M)} {U : ℂ → M} (hu : SmoothDiskExtension (E := E) u U)
     {D : RealTimeInterval} {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
@@ -166,9 +157,6 @@ theorem hasDerivAt_deriv_diskArea_metric_integral
   rw [harea]
   exact hh
 
-/-- The canonical compactly supported flow gives the actual moving disk, in the
-original fixed ambient metric. Neither an area second derivative nor its
-integrable domination is a premise. The contact time is arbitrary. -/
 theorem hasDerivAt_deriv_diskArea_compactSupportFlow_integral [T2Space M]
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {u : C(closedDisk, M)} {U : ℂ → M} (hu : SmoothDiskExtension (E := E) u U)

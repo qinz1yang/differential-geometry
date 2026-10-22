@@ -7,7 +7,6 @@ import DifferentialGeometry.Analysis.Sobolev.Chart.BanachCompleteness.Completene
 import Mathlib.Geometry.Manifold.PartitionOfUnity
 import Mathlib.Analysis.InnerProductSpace.EuclideanDist
 
-
 noncomputable section
 
 open MeasureTheory Set Filter Topology Bundle Manifold Function

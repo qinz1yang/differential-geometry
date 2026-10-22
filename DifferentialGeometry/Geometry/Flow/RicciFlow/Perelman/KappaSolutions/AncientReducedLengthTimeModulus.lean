@@ -2,7 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Anci
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Filter Set
 open DifferentialGeometry.Geometry.Curvature
@@ -97,4 +97,4 @@ theorem ancient_abs_redLength_sub_le_mul_abs_sub_of_le
       (ha.trans_le hs.1) (ha.trans_le ht.1)
     simpa only [max_comm ((t / s) ^ 2) ((s / t) ^ 2)] using h
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

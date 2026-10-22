@@ -4,7 +4,7 @@ import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Curve.Partition
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Filter MeasureTheory Set
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
@@ -59,13 +59,13 @@ theorem exists_timeH1_chart_partition_of_intervalIntegrable_lRegularizedLagrangi
       (fun s hs ↦ hreg s (hsub i hs))
   exact ⟨m, t, p, u, ht0, htmono, htlast, hsrc, fun i ↦ (hu i).1, fun i ↦ (hu i).2⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Filter MeasureTheory Set
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
@@ -118,4 +118,4 @@ theorem exists_timeH1_chart_partition_of_absolutelyContinuousOnInterval
       (fun s hs ↦ hreg s (hsub i hs))
   exact ⟨m, t, p, u, ht0, htmono, htlast, hsrc, fun i ↦ (hu i).1, fun i ↦ (hu i).2⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

@@ -1,24 +1,6 @@
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.RelativeShaveApplications
 import DifferentialGeometry.Geometry.Comparison.Nonnegative.BoundaryConcavity
 
-/-!
-# REL: concavity of the distance to the relative boundary, in the ambient manifold (CMS3-REL, G2)
-
-Lane CMS3-REL, frozen interfaces §6 of `build-logs/scratch/D-CMS3/FiniteSoulThreeInterfaces.lean`
-(review `out/review-finite-soul-three.md` item 7, disposition D3, design §11 errata).
-
-* `concaveOn_infDist_relBoundaryOfOrder_of_transverseShift` (REL kernel, `2 ≤ r`, `sec ≥ 0`, any
-  dimension). The frozen statement with the errata applied: the tangency clause of the inline transverse
-  shift is PREFIX-UNIFORM inside the same `∃ ξ`
-  (`∀ T ∈ [0, L], γ [0, T] ⊆ Z → w ∈ T_{γ 0} Z → ∀ t ∈ [0, T], ξ t ∈ T_{γ t} Z`). Proof:
-  `concaveOn_of_linear_upper_support`; at a parameter with `γ s ∈ Z` the linear upper support comes from
-  the relative orthogonal shift (A1-rel: relative ball, relative foot point, first exit on the shift
-  rectangle) and the ambient hinge steps (SL4); otherwise the whole open arc lies in `B` (relative
-  open-core propagation, SLICE (7)) and the function vanishes nearby. No intrinsic metric on `Z`.
-* `concaveOn_infDist_relBoundaryOfOrder_geodesicFlow` (REL binding, `3 ≤ r`): the kernel fed with
-  CMS3-SHIFT's prefix supplier (`relShift_hypothesis_of_sectional_nonneg`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -39,10 +21,6 @@ attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddC
 
 variable {r : ℕ∞}
 
-/-- **REL kernel** (`2 ≤ r`, `sec ≥ 0`, any dimension). Concavity of the distance to the relative
-boundary along every geodesic arc of `C`, from a transverse shift whose parallel field stays tangent to
-the relative interior `Z` along every prefix of the base arc that lies in `Z` (frozen D-CMS3 statement
-with the errata of design §11 / disposition D3). -/
 theorem concaveOn_infDist_relBoundaryOfOrder_of_transverseShift [NeZero (Module.finrank ℝ E)]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -92,8 +70,6 @@ theorem concaveOn_infDist_relBoundaryOfOrder_of_transverseShift [NeZero (Module.
     rw [infDist_zero_of_mem (hall y hy), infDist_zero_of_mem (hall s hs)]
     simp
 
-/-- **REL binding** (`3 ≤ r`, `sec ≥ 0`, any dimension): the kernel with S3-SHIFT + S3-PT.b + S3-SLICE.
-The frozen D-CMS3 statement, verbatim. -/
 theorem concaveOn_infDist_relBoundaryOfOrder_geodesicFlow [NeZero (Module.finrank ℝ E)]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 3 ≤ r)

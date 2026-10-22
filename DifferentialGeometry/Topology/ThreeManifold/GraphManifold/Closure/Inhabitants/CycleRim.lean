@@ -1,19 +1,15 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyL1Standard
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CliffordCoordinates
 
-/-!
-A genuine full-circle polar rim chart and the corrected local ball-handle quadrant geometry.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 private theorem planeOfCircle_norm (t : Circle) : ‖planeOfCircle t‖ = 1 := by
   rw [planeOfCircle, LinearIsometryEquiv.norm_map, Circle.norm_coe]
@@ -168,4 +164,4 @@ theorem standardCycleRim_rounding {p : Circle × (ℝ × ℝ)}
   · change ((1 / 16 : ℝ) * p.2.2) / (1 / 16 : ℝ) = p.2.2
     ring
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

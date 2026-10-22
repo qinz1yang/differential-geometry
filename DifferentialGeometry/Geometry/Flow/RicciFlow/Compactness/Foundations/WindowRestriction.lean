@@ -6,11 +6,11 @@ section
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open Set Filter
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 universe u
@@ -33,7 +33,7 @@ def FlowSequence.timeRestrict (X : FlowSequence.{u}) (D : RealTimeInterval)
     (hregular : ∀ i, D.regular ⊆ (X.interval i).regular) (t : ℝ) :
     (X.timeRestrict D hcarrier hregular).atTime t = X.atTime t := rfl
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 end
 
@@ -45,7 +45,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.FlowSequence
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.FlowSequence
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 
@@ -137,7 +137,7 @@ def reindexMaps {P : PointedRiemannianManifold.{u, 0, 0} I3} {f : ℕ → ℕ}
     (k : ℕ → ℕ) (hk : StrictMono k) (i : ℕ) :
     (reindexMaps F k hk).partialDiffeomorph i = F.partialDiffeomorph (k i) := rfl
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.FlowSequence
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.FlowSequence
 
 end
 

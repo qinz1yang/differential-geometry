@@ -4,28 +4,19 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6StatementP6A
 
 set_option autoImplicit false
 
-/-!
-# CX-SPINE G21：同一 RawSurgery 的实际 records 生产统一 Hamilton–Ivey
-
-先由固定 initial metric 取 a₀，再任取 F、history 和 records。实际 tower.initial 支付
-初始识别，逐 record 的 curvature/scalar preservation 支付全 stageDomain。
-不需要 PreparedSpatialStepRetention、BlockTower 或 SCRS⁺。
--/
-
 noncomputable section
 
 open Set DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- 固定初始数据先选统一年龄常数，同一 F 的实际 records 给全部观测时刻的 HI。 -/
 theorem exists_history_pinching_of_records_CXSP (P : OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ a₀ : ℝ, 0 < a₀ ∧
-      ∀ (F : GC.Interface.RawSurgery P g) (n : ℕ) {params : CutoffParameters}
+      ∀ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (n : ℕ) {params : CutoffParameters}
         (_records : ∀ e : Fin (F.tower.history n).eventCount,
           GeometricCutoffRecord (F.tower.history n).toHistory e params)
         (w : Icc (0 : ℝ) (F.tower.history n).toHistory.horizon)
@@ -41,4 +32,4 @@ theorem exists_history_pinching_of_records_CXSP (P : OrientedThreeStage.{u}) (g 
   have hHI := (H.fixedHamiltonIveyRegion_and_scalar_lower records ha₀ hinit.1 hinit.2).1
   exact (hHI (H.activeStage w) w (H.activeStage_mem w) z).1
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

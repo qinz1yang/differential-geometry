@@ -2,32 +2,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SLTLocalProd
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.SliceDichotomyLateCg_P6LS3
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HctrlNoJ10P6JA
 
-/-!
-# slice / hctrl 接同一局部合同（O-CH11-SLTPROD G2，后缀 `_P6SP`；J10GEN3 缺口表 4(i)）
-
-J10GEN3 缺口表 4(i)：slice `hqRR`——`hsliceR_lateHI_core_P6S3` 把 `qcan` 喂单切片
-`slice_dichotomy_late_Cg_window_P6LS3`；其非 CWP 分支
-`slice_scalar_bound_of_not_capWindowPoint_window_pinch_P6LS3`（P6LS3:41）经 P6WB:515 SLT 窗口核吃
-**全局** `K.EventSlabsDerivative Ctime qd` / `DerivativeBoundBefore Ctime qd v`（`qd ≤ q`；
-`qd = qcan ≤ Cg·R` = J10 型阈值）。本文件：
-* `RetainedCoreHistory.slice_scalar_bound_of_not_capWindowPoint_window_local_P6SP`
-  （PROVISIONAL[`hWBloc`]）：P6LS3:41 孪生。P6WB:515 换 SLTLOCAL `hWBloc`（同一 binder 形，WBADAPT 可付）；
-  `qd` 退出（阈值 = `q` 本身，slice 处 `q := Cg·Rn`）；前 slab 槽 = **与 anchor `hslabsLoc` 同一局部合同**
-  （slice 帧 `t := v`、`y := w`，guard `(v − v')·max(q, R(v, z)) ≤ c`）；同 slab 槽 = U 形 `q` 阈值导数。
-* `ObservedHistory.sliceSlabsLoc_of_hgood_stay_P6SP`（PROVED ⇐ slice 帧 `hstaySl`）：slice 前 slab 槽 ⇐
-  **同一 producer 核** `slabDeriv_prefix_of_hgood_stay_P6SP`（G1：hgood 时间分量 + 距离形 stay），`Cg·R ≤ q`。
-* `RetainedCoreHistory.slice_scalar_bound_local_of_hgood_P6SP`（PROVISIONAL[`hWBloc`, `hstaySl`]）：
-  组合——slice 孪生的前 slab 槽由上条付清（hgood 单实例 + slice 帧 stay + 窗口两行）。
-* `ObservedHistory.exists_hctrl_lateHI_noJ10_prod_P6SP`（PROVISIONAL[`hWBloc`, `hstayLoc`] + J10GEN2A
-  hctrl 自带输入）：J10GEN2A `exists_hctrl_lateHI_noJ10_P6JA`（已无 `hqR′`）的 `hanchor0` 槽由 G1 anchor
-  consumer `hanchor0_eventSlab_prod_P6SP` 付（hctrl 在 anchor 之后）。hctrl 自身 survival 槽
-  `hslab` / `hderG`（`qcan` 阈值，全局形）原样保留。
-birth 比较（缺口表 4(ii)：`qcan ≤ Cbirth·scale` 对 T₀ 之后全部 records）**不做**。**不声称 J10 已去。**
-生成器 `build-logs/scratch/O-CH11-SLTPROD/gen/gen2.py` / `gen2b.py`（P6LS3:41 陈述 sha256 `c9f11faf…`、
-J10GEN2A hctrl 陈述 sha256 `5e74261c…`、SLTLOCAL `hWBloc` 块 sha256 `bcc5186f…`、G1 `hstayLoc` 块 sha256
-`6be42e3e…` assert 切出）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -35,18 +9,15 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- **slice 非 CWP 分支局部孪生（`_P6SP`，PROVISIONAL[`hWBloc`]）**：P6LS3:41 逐字，P6WB:515 换 `hWBloc`
-（∃ 常数多 `c`），`∀ qd, qd ≤ q → EventSlabsDerivative Ctime qd → DerivativeBoundBefore Ctime qd v` 换成
-前 slab 局部槽（guard `(v − v')·max(q, R(v, z)) ≤ c`，与 anchor `hslabsLoc` 同形）+ 同 slab U 形 `q` 阈值槽。 -/
 theorem RetainedCoreHistory.slice_scalar_bound_of_not_capWindowPoint_window_local_P6SP
     (hWBloc : ∀ (ε : ℝ), ε ≤ coneAccuracy → ∀ (κ C1 C2 : ℝ), 0 < κ → ∀ (Ctime Cgrad : ℝ≥0)
       (phi : ℝ → ℝ), Perelman.AdmissiblePinchingFunction phi → ∀ (A : ℝ), 0 < A →
@@ -214,11 +185,6 @@ theorem RetainedCoreHistory.slice_scalar_bound_of_not_capWindowPoint_window_loca
 
 namespace ObservedHistory
 
-/-- **slice 前 slab 局部槽 ⇐ 同一 producer 核（`_P6SP`，PROVED ⇐ 显式 binder `hstaySl`）**：slice 帧
-（slab `j` 内切片时刻 `v`、基点 `w`、`U`、阈值 `q ≥ Cg·R`）的前 slab 局部槽
-（guard `(v − v')·max(q, R(v, z)) ≤ c`）⇐ hgood 单实例时间分量 + slice 帧距离形 stay `hstaySl` +
-窗口两行（`aSeed ≤ v − max c 1/R`、`σ − L²/R ≤ v − max c 1/R`），逐点调 G1
-`slabDeriv_prefix_of_hgood_stay_P6SP`——与 anchor `hslabsLoc` 同一核。 -/
 theorem sliceSlabsLoc_of_hgood_stay_P6SP {eps C1' C2' : ℝ} {Ctime : ℝ≥0} {Cg R L q Bw c : ℝ}
     (hCg : 1 ≤ Cg) (hR : 0 < R) (hqC : Cg * R ≤ q)
     (K : RetainedCoreHistory.{u}) (j : Fin K.eventCount)
@@ -308,9 +274,6 @@ theorem sliceSlabsLoc_of_hgood_stay_P6SP {eps C1' C2' : ℝ} {Ctime : ℝ≥0} {
 
 end ObservedHistory
 
-/-- **slice 组合（`_P6SP`，PROVISIONAL[`hWBloc`, `hstaySl`]）**：slice 局部孪生的前 slab 槽由
-`sliceSlabsLoc_of_hgood_stay_P6SP`（同一 producer 核）付清；剩 hgood 单实例 + slice 帧 stay + 窗口两行 +
-`Cg·R ≤ q`（slice 处 `q := Cg·Rn`）。无 `qd` / `EventSlabsDerivative` / `DerivativeBoundBefore` 前提。 -/
 theorem RetainedCoreHistory.slice_scalar_bound_local_of_hgood_P6SP
     (hWBloc : ∀ (ε : ℝ), ε ≤ coneAccuracy → ∀ (κ C1 C2 : ℝ), 0 < κ → ∀ (Ctime Cgrad : ℝ≥0)
       (phi : ℝ → ℝ), Perelman.AdmissiblePinchingFunction phi → ∀ (A : ℝ), 0 < A →
@@ -491,12 +454,6 @@ theorem RetainedCoreHistory.slice_scalar_bound_local_of_hgood_P6SP
 
 namespace ObservedHistory
 
-/-- **hctrl 接 anchor 局部合同（`_P6SP`，PROVISIONAL[`hWBloc`, `hstayLoc`] + J10GEN2A hctrl 自带输入）**：
-J10GEN2A `exists_hctrl_lateHI_noJ10_P6JA`（已无 `hqR′`）逐字，`hanchor0` 槽删去、由 G1 anchor consumer
-`hanchor0_eventSlab_prod_P6SP` 付（hctrl 在 anchor 之后）；anchor 侧多出的输入（`hWBloc`、`hεcone`、`hCg`、
-`hRlt`、κ 侧 `hvolK`、`hwin`、`hdistW`、`hstayLoc`）追加为 binder，hgood 常数统一为 hctrl 的
-`epsG C1G C2G CtG`。注意：hctrl 自身的 survival 槽 `hslab` / `hderG`（`qcan` 阈值，全局形）原样保留——
-其局部化（survival 核 `hsurvive_noJ10_P6JC` 孪生，anchor 之后可用 first-exit）不在本块。 -/
 theorem exists_hctrl_lateHI_noJ10_prod_P6SP
     (hWBloc : ∀ (ε : ℝ), ε ≤ coneAccuracy → ∀ (κ C1 C2 : ℝ), 0 < κ → ∀ (Ctime Cgrad : ℝ≥0)
       (phi : ℝ → ℝ), Perelman.AdmissiblePinchingFunction phi → ∀ (A : ℝ), 0 < A →
@@ -667,7 +624,7 @@ theorem exists_hctrl_lateHI_noJ10_prod_P6SP
     {rX : ℝ}
     (hC2G : 0 ≤ C2G)
     (hrX : 0 < rX)
-    (hsmall : ∀ n, GC.LongTime.hasSmallParabolicCurvature (Hs n) (TnE n) (pTE n) rX)
+    (hsmall : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Hs n) (TnE n) (pTE n) rX)
     (hclock : ∀ n, (aE n : ℝ) = (TnE n : ℝ) - rX ^ 2)
     (a₀X : ℕ → ℝ)
     (ha₀X : ∀ n, 0 ≤ a₀X n)
@@ -765,4 +722,4 @@ theorem exists_hctrl_lateHI_noJ10_prod_P6SP
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

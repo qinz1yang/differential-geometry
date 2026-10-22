@@ -12,8 +12,6 @@ namespace DifferentialGeometry.Geometry.MinimalSurface
 variable {M : Type*} [TopologicalSpace M]
   [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [IsManifold (𝓡 3) ∞ M]
 
-/-- Attainment of the actual exterior disk infimum gives a local minimum along
-every variation that remains in the same fixed-boundary competitor class. -/
 theorem isLocalMin_area_of_attains_leastExteriorDiskArea
     (g : SmoothRiemannianMetric (𝓡 3) M) {W : Set M} {γ : freeLoop M}
     {v : ℝ → C(closedDisk, M)} {t₀ : ℝ}
@@ -24,9 +22,6 @@ theorem isLocalMin_area_of_attains_leastExteriorDiskArea
   rw [harea]
   exact leastExteriorDiskArea_le g W γ (v t) ht
 
-/-- Every attaining exterior disk satisfies the first and second derivative
-tests along any admissible variation whose actual area derivatives exist.
-Identifying these derivatives with geometric variation formulas is separate. -/
 theorem area_derivative_tests_of_attains_leastExteriorDiskArea
     (g : SmoothRiemannianMetric (𝓡 3) M) {W : Set M} {γ : freeLoop M}
     {v : ℝ → C(closedDisk, M)} {t₀ a b : ℝ}
@@ -40,9 +35,6 @@ theorem area_derivative_tests_of_attains_leastExteriorDiskArea
   rw [← hsecond.deriv]
   exact Analysis.second_deriv_nonneg_of_isLocalMin hmin hfirst.continuousAt
 
-/-- Ambient diffeomorphisms supported in the exterior's interior test every
-attaining disk without choosing a preferred minimizer. The support condition
-ensures preservation of the exterior and the exact boundary curve. -/
 theorem isLocalMin_area_comp_diffeomorph_of_attains_leastExteriorDiskArea
     (g : SmoothRiemannianMetric (𝓡 3) M) {W : Set M} {γ : freeLoop M}
     {u : C(closedDisk, M)} (hu : isExteriorSpanningDisk W γ u)

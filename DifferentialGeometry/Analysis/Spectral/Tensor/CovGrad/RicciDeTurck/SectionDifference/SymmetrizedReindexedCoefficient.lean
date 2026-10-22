@@ -9,13 +9,13 @@ import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.RicciTrace.Basic
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.TensorAction.Field
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.KoszulSecondCovariantDerivative
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.PrincipalEndomorphismTrace
+
 open DifferentialGeometry.Geometry.Connection.Realization DifferentialGeometry.Tensor.Multilinear
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
-
 
 open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff BigOperators Matrix
@@ -29,7 +29,7 @@ open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.L2
 
 open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.Analysis.Sobolev
+open DifferentialGeometry.RicciFlow DifferentialGeometry.Analysis.Sobolev
     DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
 open DifferentialGeometry.Analysis.Spectral.DeTurck
@@ -327,17 +327,17 @@ private def alignCorrectionVecCrossMetric (g₀ gop gcov : SmoothRiemannianMetri
       (-(LinearMap.toContinuousLinearMap
         { toFun := fun w => cotangentToCLM (I := I)
             (koszulCovGradCovec (I := I) (M := M) g₀ gcov Z Y x)
-            (PDE.DeTurck.connectionDifference (I := I) gop g₀ x w v)
+            (RicciFlow.DeTurck.connectionDifference (I := I) gop g₀ x w v)
           map_add' := by
             intro w w'
-            rw [show PDE.DeTurck.connectionDifference (I := I) gop g₀ x (w + w') v =
-              PDE.DeTurck.connectionDifference (I := I) gop g₀ x w v +
-                PDE.DeTurck.connectionDifference (I := I) gop g₀ x w' v from by rw [map_add]; rfl]
+            rw [show RicciFlow.DeTurck.connectionDifference (I := I) gop g₀ x (w + w') v =
+              RicciFlow.DeTurck.connectionDifference (I := I) gop g₀ x w v +
+                RicciFlow.DeTurck.connectionDifference (I := I) gop g₀ x w' v from by rw [map_add]; rfl]
             rw [map_add]
           map_smul' := by
             intro c w
-            rw [show PDE.DeTurck.connectionDifference (I := I) gop g₀ x (c • w) v =
-              c • PDE.DeTurck.connectionDifference (I := I) gop g₀ x w v from by rw [map_smul]; rfl]
+            rw [show RicciFlow.DeTurck.connectionDifference (I := I) gop g₀ x (c • w) v =
+              c • RicciFlow.DeTurck.connectionDifference (I := I) gop g₀ x w v from by rw [map_smul]; rfl]
             rw [map_smul]; rfl } : TangentSpace I x →L[ℝ] ℝ)))
 
 omit [CompactSpace M] [I.Boundaryless] in
@@ -373,26 +373,26 @@ private lemma g1Principal_splitCcross
             (koszulCovGradCovec (I := I) (M := M) g₀ gcov Z Y b)) x v) w
         - cotangentToCLM (I := I)
             (koszulCovGradCovec (I := I) (M := M) g₀ gcov Z Y x)
-            (PDE.DeTurck.connectionDifference (I := I) gop g₀ x w v) from by linarith [halign]]
+            (RicciFlow.DeTurck.connectionDifference (I := I) gop g₀ x w v) from by linarith [halign]]
   rw [show ((-(LinearMap.toContinuousLinearMap
         { toFun := fun w => cotangentToCLM (I := I)
             (koszulCovGradCovec (I := I) (M := M) g₀ gcov Z Y x)
-            (PDE.DeTurck.connectionDifference (I := I) gop g₀ x w v)
+            (RicciFlow.DeTurck.connectionDifference (I := I) gop g₀ x w v)
           map_add' := by
             intro w w'
-            rw [show PDE.DeTurck.connectionDifference (I := I) gop g₀ x (w + w') v =
-              PDE.DeTurck.connectionDifference (I := I) gop g₀ x w v +
-                PDE.DeTurck.connectionDifference (I := I) gop g₀ x w' v from by rw [map_add]; rfl]
+            rw [show RicciFlow.DeTurck.connectionDifference (I := I) gop g₀ x (w + w') v =
+              RicciFlow.DeTurck.connectionDifference (I := I) gop g₀ x w v +
+                RicciFlow.DeTurck.connectionDifference (I := I) gop g₀ x w' v from by rw [map_add]; rfl]
             rw [map_add]
           map_smul' := by
             intro c w
-            rw [show PDE.DeTurck.connectionDifference (I := I) gop g₀ x (c • w) v =
-              c • PDE.DeTurck.connectionDifference (I := I) gop g₀ x w v from by rw [map_smul]; rfl]
+            rw [show RicciFlow.DeTurck.connectionDifference (I := I) gop g₀ x (c • w) v =
+              c • RicciFlow.DeTurck.connectionDifference (I := I) gop g₀ x w v from by rw [map_smul]; rfl]
             rw [map_smul]; rfl } : TangentSpace I x →L[ℝ] ℝ) : Module.Dual ℝ (TangentSpace I x)) w)
               =
       -(cotangentToCLM (I := I)
         (koszulCovGradCovec (I := I) (M := M) g₀ gcov Z Y x)
-        (PDE.DeTurck.connectionDifference (I := I) gop g₀ x w v)) from rfl]
+        (RicciFlow.DeTurck.connectionDifference (I := I) gop g₀ x w v)) from rfl]
   ring
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
@@ -650,7 +650,6 @@ theorem palatini_tracedPrincipalDiff_covector_eq_combinedTrace
       (palatiniTracedPrincipalRemainder (I := I) (M := M) g₀ g₁ S Z Y x -
         palatiniTracedPrincipalRemainderCrossMetric (I := I) (M := M) g₀ g₁ g₁' S' Z Y x))
       hprincipal.symm)
-
 
 def palatiniTracedPrincipalZRemainderCross (g₀ gop gcov : SmoothRiemannianMetric I M)
     (S' : SmoothCcTensor g₀ 0 2) (V W : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M) : ℝ :=

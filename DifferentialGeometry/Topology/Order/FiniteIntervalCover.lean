@@ -2,10 +2,6 @@ import Mathlib.Topology.Instances.Real.Lemmas
 import Mathlib.Order.Interval.Set.Infinite
 import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 
-/-! ZSP04 (master207B, B:6531), base step in a coordinate interval: a compact subset of an open
-set of the line is covered by the interiors of finitely many nondegenerate closed intervals inside
-the open set whose endpoints avoid a prescribed finite set (the zero-face levels `∂C₃`). -/
-
 set_option autoImplicit false
 open Set Metric
 

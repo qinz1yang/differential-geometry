@@ -30,7 +30,6 @@ private theorem reverse_isometry {eta : ℝ → X} (heta : Isometry eta) :
   intro s t
   rw [heta.dist_eq, dist_neg_neg]
 
-
 theorem lineDistanceSupport_mono {eta : ℝ → X} (heta : Isometry eta)
     {R S : ℝ} (hRS : R ≤ S) (x : X) :
     lineDistanceSupport eta R x ≤ lineDistanceSupport eta S x := by
@@ -39,20 +38,17 @@ theorem lineDistanceSupport_mono {eta : ℝ → X} (heta : Isometry eta)
   dsimp only [lineDistanceSupport]
   linarith
 
-
 theorem lineDistanceSupport_on_line {eta : ℝ → X} (heta : Isometry eta)
     {s R : ℝ} (hsR : s ≤ R) : lineDistanceSupport eta R (eta s) = s := by
   rw [lineDistanceSupport, heta.dist_eq, Real.dist_eq,
     abs_of_nonpos (sub_nonpos.mpr hsR), neg_sub]
   ring
 
-
 theorem lineDistanceSupport_reverse_on_line {eta : ℝ → X} (heta : Isometry eta)
     {s S : ℝ} (hsS : -s ≤ S) :
     lineDistanceSupport (fun t => eta (-t)) S (eta s) = -s := by
   have h := lineDistanceSupport_on_line (reverse_isometry heta) hsS
   simpa only [neg_neg] using h
-
 
 theorem lineDistanceSupport_opposite_sum_nonpos {eta : ℝ → X} (heta : Isometry eta)
     {R S : ℝ} (hRS : 0 ≤ R + S) (x : X) :

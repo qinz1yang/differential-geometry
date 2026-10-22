@@ -387,5 +387,4 @@ theorem image_eball_subset_closedEBall_of_quad_le
     _ ≤ ENNReal.ofReal (Real.sqrt C) * ENNReal.ofReal r := by
       gcongr
 
-
 end DifferentialGeometry.PartialDiffeomorph

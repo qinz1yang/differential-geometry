@@ -1,13 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.EdgeSlabBoundaryRank
 
-/-!
-# Consumer: the source slab boundary is a regular level of `η`
-
-`exists_edge_slab_boundary_rankTwo` at `γ = 1/1000`, `β₂ = 10⁻⁷`: under LFR38's ordered
-parameters, every point of the source slab boundary `{|f| < 4Δ, F/ρ = 4Δ} ∩ B(p, 100Δ)` is a
-regular point of `η = F/ρ` (and of `f`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -18,7 +10,7 @@ open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Geometry.Topology
 open DifferentialGeometry.Geometry.Operator
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -27,7 +19,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 universe uE uH uM uY
 
-/-- The level `η = 4Δ` of the source slab is regular for `η`. -/
 theorem edge_slab_boundary_regular_level :
     ∃ σ₀ : ℝ, 0 < σ₀ ∧ ∃ Δ₀ : ℝ, 0 < Δ₀ ∧ ∀ Δ : ℝ, Δ₀ ≤ Δ →
       ∃ τ₀ : ℝ, 0 < τ₀ ∧ ∃ κ₀ : ℝ, 0 < κ₀ ∧ ∃ b₀ : ℝ, 0 < b₀ ∧

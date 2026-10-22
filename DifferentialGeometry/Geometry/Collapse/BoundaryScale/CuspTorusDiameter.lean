@@ -1,30 +1,12 @@
 import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspFirstExit
 import DifferentialGeometry.Geometry.Collapse.BoundaryScale.TorusAreaRatio
 
-/-!
-# The reference torus of a nearly cuspidal collar is small (statement G-diam of BSA01)
-
-Blueprint 207B, BSA01 proof `B:7641–7653`. The boundary diameter `≤ δ` of a
-`NearlyCuspidalBoundary` is measured in the ambient intrinsic distance of `W` (the weaker
-convention). It is NOT taken as the intrinsic diameter of the reference torus: a `C¹` path of
-`g`-length `< r ≤ 1/2` between two boundary points of a collar is trapped below height `1` by the
-first exit (statement E), lifts to the cusp domain, and its torus projection has `g_T`-length
-`< 2r` (`g_T ≤ e^z H ≤ e (1 - δ)^{-1} e*g ≤ 4 e*g` below height `1`). Hence
-
-* `NearlyCuspidalBoundary.torus_riemannianEDistOf_le_two_mul`: `diam(T², g_T) ≤ 2δ`;
-* `NearlyCuspidalBoundary.torus_area_le_four_pi_mul_sq`: `Area(T², g_T) ≤ 4πδ²`, by the flat-torus
-  area bound of statement M (two-dimensional Bishop–Gromov), with no lattice classification and
-  no Dirichlet-cell argument.
-
-Also `CuspEmbedding.delta_nonneg`: the error bound of a cusp embedding is nonnegative.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter Function Bundle Manifold MeasureTheory DifferentialGeometry
-open DifferentialGeometry.Geometry.Hyperbolic GC.Endpoint DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -34,7 +16,6 @@ universe u
 variable {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ}
   {δ : ℝ} {X : Set W.Carrier}
 
-/-- The metric error bound of a cusp embedding is nonnegative (it bounds a norm). -/
 theorem CuspEmbedding.delta_nonneg (e : CuspEmbedding W g K δ X) : 0 ≤ δ := by
   have hp : (((1 : Circle), (1 : Circle)), halfZero) ∈ cuspDomain := by
     change (halfZero : EuclideanHalfSpace 1).val 0 < cuspDepth
@@ -42,8 +23,6 @@ theorem CuspEmbedding.delta_nonneg (e : CuspEmbedding W g K δ X) : 0 ≤ δ := 
     norm_num
   exact (Real.sqrt_nonneg _).trans (e.metric_error 0 (Nat.zero_le _) _ hp)
 
-/-- Below height `1`, the torus part of a tangent vector is controlled by the actual metric:
-`g_T(v_T, v_T) ≤ 4 g(De v, De v)` for `δ ≤ 1/100`. -/
 theorem CuspEmbedding.torus_inner_le_four_mul_pullback (e : CuspEmbedding W g K δ X)
     (hδ : δ ≤ 1 / 100) {p : CuspHalfSpace} (hp : p ∈ cuspDomain) (hz : p.2.val 0 ≤ 1)
     (v : TangentSpace halfCollarModel p) :
@@ -68,10 +47,8 @@ theorem CuspEmbedding.torus_inner_le_four_mul_pullback (e : CuspEmbedding W g K 
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-/-- **Torus distance from the ambient distance.** If two boundary points `e(x,0)`, `e(y,0)` of a
-collar are at `g`-distance `< r ≤ 1/2`, then `d_{g_T}(x, y) ≤ 2r` (for `δ ≤ 1/100`). -/
 theorem CuspEmbedding.torus_riemannianEDistOf_le_of_lt (e : CuspEmbedding W g K δ X)
-    (hδ : δ ≤ 1 / 100) {x y : Torus} {r : ℝ} (hr : r ≤ 1 / 2)
+    (hδ : δ ≤ 1 / 100) {x y : Topology.Torus} {r : ℝ} (hr : r ≤ 1 / 2)
     (hxy : riemannianEDistOf g (e.toFun (x, halfZero)) (e.toFun (y, halfZero)) <
       ENNReal.ofReal r) :
     riemannianEDistOf e.cusp.torusMetric x y ≤ ENNReal.ofReal (2 * r) := by
@@ -80,12 +57,11 @@ theorem CuspEmbedding.torus_riemannianEDistOf_le_of_lt (e : CuspEmbedding W g K 
       ENNReal.ofReal r := hxy
   obtain ⟨γ, hγ0, hγ1, hγ, hlen⟩ := Manifold.exists_lt_of_riemannianEDist_lt hxy'
   have hm : (100 / 101 : ℝ) ≤ Real.sqrt (1 - δ) := Real.le_sqrt_of_sq_le (by nlinarith)
-  have hdom0 : ∀ t : Torus, ((t, halfZero) : CuspHalfSpace) ∈ cuspDomain := by
+  have hdom0 : ∀ t : Topology.Torus, ((t, halfZero) : CuspHalfSpace) ∈ cuspDomain := by
     intro t
     change (halfZero : EuclideanHalfSpace 1).val 0 < cuspDepth
     change (0 : ℝ) < 100
     norm_num
-  -- the short curve stays below height `1`
   have hstay : ∀ t ∈ Icc (0 : ℝ) 1, γ t ∈ e.toFun '' {q : CuspHalfSpace | q.2.val 0 < 1} := by
     intro t ht
     by_contra hnot
@@ -121,8 +97,7 @@ theorem CuspEmbedding.torus_riemannianEDistOf_le_of_lt (e : CuspEmbedding W g K 
   have hlen' : pathELength W.model (e.toFun ∘ c) 0 1 < ENNReal.ofReal r :=
     (pathELength_congr (γ := e.toFun ∘ c) fun t ht => hce t ht).trans_lt hlen
   rw [pathELength_eq_lintegral_mfderiv_Ioo] at hlen'
-  -- the torus projection
-  let : RiemannianBundle (fun z : Torus => TangentSpace torusModel z) :=
+  let : RiemannianBundle (fun z : Topology.Torus => TangentSpace torusModel z) :=
     ⟨e.cusp.torusMetric.toRiemannianMetric⟩
   have hfst : ContMDiffOn 𝓘(ℝ, ℝ) torusModel 1 (Prod.fst ∘ c) (Icc 0 1) :=
     contMDiff_fst.comp_contMDiffOn hc
@@ -171,14 +146,11 @@ theorem CuspEmbedding.torus_riemannianEDistOf_le_of_lt (e : CuspEmbedding W g K 
     _ ≤ ENNReal.ofReal 2 * ENNReal.ofReal r := by gcongr
     _ = ENNReal.ofReal (2 * r) := by rw [ENNReal.ofReal_mul (by norm_num)]
 
-/-- **G-diam.** The reference torus of every collar of a nearly cuspidal boundary has
-`g_T`-diameter at most `2δ` (for `δ ≤ 1/100`), although the boundary diameter `≤ δ` is only
-measured in the ambient distance of `W`. -/
 theorem NearlyCuspidalBoundary.torus_riemannianEDistOf_le_two_mul
-    (B : NearlyCuspidalBoundary W g K δ) (hδ : δ ≤ 1 / 100) (i : Fin B.count) (x y : Torus) :
+    (B : NearlyCuspidalBoundary W g K δ) (hδ : δ ≤ 1 / 100) (i : Fin B.count) (x y : Topology.Torus) :
     riemannianEDistOf (B.collar i).cusp.torusMetric x y ≤ ENNReal.ofReal (2 * δ) := by
   have hδ0 : 0 ≤ δ := (B.collar i).delta_nonneg
-  have hmem : ∀ t : Torus, (B.collar i).toFun (t, halfZero) ∈ B.component i := by
+  have hmem : ∀ t : Topology.Torus, (B.collar i).toFun (t, halfZero) ∈ B.component i := by
     intro t
     exact (B.collar i).boundary_image.subset (mem_range_self t)
   have hd := B.diameter i _ (hmem x) _ (hmem y)
@@ -196,11 +168,9 @@ theorem NearlyCuspidalBoundary.torus_riemannianEDistOf_le_two_mul
   rw [← ENNReal.ofReal_coe_nnreal]
   exact ENNReal.ofReal_le_ofReal (by linarith)
 
-/-- **G-diam, area form.** `Area(T², g_T) ≤ 4πδ²` for the reference torus of every collar
-(`δ ≤ 1/100`); no lattice classification is used. -/
 theorem NearlyCuspidalBoundary.torus_area_le_four_pi_mul_sq (B : NearlyCuspidalBoundary W g K δ)
     (hδ : δ ≤ 1 / 100) (i : Fin B.count) :
-    (Integral.Measure.riemannianVolumeMeasure torusModel Torus
+    (Integral.Measure.riemannianVolumeMeasure torusModel Topology.Torus
       (B.collar i).cusp.torusMetric univ).toReal ≤ 4 * Real.pi * δ ^ 2 :=
   torus_area_le_four_pi_mul_sq_of_dist_le_two_mul (B.collar i).cusp
     (B.torus_riemannianEDistOf_le_two_mul hδ i)

@@ -1,29 +1,13 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageSmoothingRows
 import DifferentialGeometry.Geometry.Fibration.ActualStagePlaneTypes
 
-/-!
-# Consumers of CFS14 / CFS15 on the actual stage clouds: the (CS) tests from the stage planes
-
-The (CS) hypothesis of `cfs14_row_CFSA` / `cfs15_row_CFSA` is supplied by the producer: the enhanced
-stage planes of lane C14-PLANES (`FirstStagePlanes_PLN`, `EdgeStagePlanes_PLN`,
-`SlimStagePlanes_PLN`) carry FC27's (CS) for EVERY selection of preimages (`cloudy`), their own
-total radius selection `A.rsel x₀` (`rsel_spec` from `rpre_spec`) and the stage dimension
-(`dimension`). Hence, at their quality `Γ` and radius factor `Σ`:
-
-* `cfs15_firstStagePlanes_CFSA`, `cfs15_edgeStagePlanes_CFSA`, `cfs15_slimStagePlanes_CFSA`: CFS15's
-  native output on the stage cloud with radius `Σρ(A.rsel x₀ x)` and plane `A.plane`, for every
-  `0 < Γ < θ₁` and `0 < Σ ≤ Ξ(Γ)/640`.
-* `cfs14_firstStagePlanes_CFSA`: CFS14 at a fixed accuracy `ε` for first-stage planes of quality
-  `Γ ≤ d_*`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -35,7 +19,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-- The model metrics of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instMetricNC14A_CFSA {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -45,7 +28,6 @@ local instance instMetricNC14A_CFSA {X : Type} [MetricSpace X] [ChartedSpace E3 
       V vs ζ Λz) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instChartedNC14A_CFSA {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -55,7 +37,6 @@ local instance instChartedNC14A_CFSA {X : Type} [MetricSpace X] [ChartedSpace E3
       V vs ζ Λz) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instMetricCC14A_CFSA {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -65,9 +46,6 @@ local instance instMetricCC14A_CFSA {X : Type} [MetricSpace X] [ChartedSpace E3 
       V vs ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- **CFS15 on the first-stage planes**: for `0 < Γ < θ₁` and `0 < Σ ≤ Ξ(Γ)/640`, every
-first-stage plane witness `A` of quality `Γ` gives the native output on `S₁` with radius
-`Σρ(A.rsel x₀ x)` and plane `A.plane` (its (CS) is `A.cloudy`). -/
 theorem cfs15_firstStagePlanes_CFSA (Kj : ℕ) :
     ∃ θ₁ : ℝ, 0 < θ₁ ∧ ∃ Ξ : ℝ → ℝ, Tendsto Ξ (𝓝[>] 0) (𝓝 0) ∧
       ∀ Γ, 0 < Γ → Γ < θ₁ → ∃ cw : ℝ, 0 ≤ cw ∧
@@ -98,7 +76,6 @@ theorem cfs15_firstStagePlanes_CFSA (Kj : ℕ) :
     vs ζ Λz P hΛ hΔ hμ hτ he hLΛ (A.rsel x₀) hsel sg hsg hsgΞ A.plane
     (fun x hx => (A.dimension x hx).1) (A.cloudy (A.rsel x₀) hsel)
 
-/-- **CFS15 on the edge-stage planes** (as `cfs15_firstStagePlanes_CFSA`, stage `1`). -/
 theorem cfs15_edgeStagePlanes_CFSA (Kj : ℕ) :
     ∃ θ₁ : ℝ, 0 < θ₁ ∧ ∃ Ξ : ℝ → ℝ, Tendsto Ξ (𝓝[>] 0) (𝓝 0) ∧
       ∀ Γ, 0 < Γ → Γ < θ₁ → ∃ cw : ℝ, 0 ≤ cw ∧
@@ -129,7 +106,6 @@ theorem cfs15_edgeStagePlanes_CFSA (Kj : ℕ) :
     vs ζ Λz P hΛ hΔ hμ hτ he hLΛ (A.rsel x₀) hsel sg hsg hsgΞ A.plane
     (fun x hx => (A.dimension x hx).1) (A.cloudy (A.rsel x₀) hsel)
 
-/-- **CFS15 on the slim-stage planes** (as `cfs15_firstStagePlanes_CFSA`, stage `2`). -/
 theorem cfs15_slimStagePlanes_CFSA (Kj : ℕ) :
     ∃ θ₁ : ℝ, 0 < θ₁ ∧ ∃ Ξ : ℝ → ℝ, Tendsto Ξ (𝓝[>] 0) (𝓝 0) ∧
       ∀ Γ, 0 < Γ → Γ < θ₁ → ∃ cw : ℝ, 0 ≤ cw ∧
@@ -160,9 +136,6 @@ theorem cfs15_slimStagePlanes_CFSA (Kj : ℕ) :
     vs ζ Λz P hΛ hΔ hμ hτ he hLΛ (A.rsel x₀) hsel sg hsg hsgΞ A.plane
     (fun x hx => (A.dimension x hx).1) (A.cloudy (A.rsel x₀) hsel)
 
-/-- **CFS14 on the first-stage planes**: at a fixed accuracy `0 < ε ≤ 1/10` and jet order `K`, a
-first-stage plane witness of quality `0 < Γ ≤ d_*` with `128 ε⁻¹ Σ ≤ 1/5` gives the native output on
-`S₁` with radius `Σρ(A.rsel x₀ x)` and plane `A.plane`. -/
 theorem cfs14_firstStagePlanes_CFSA (Kj : ℕ) (εa : ℝ) (hεa : 0 < εa) (hεa10 : εa ≤ 1 / 10) :
     ∃ dstar : ℝ, 0 < dstar ∧ ∃ cw : ℝ, 0 ≤ cw ∧
       ∀ (X : Type) [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]

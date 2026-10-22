@@ -5,7 +5,6 @@ import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Logic.Equiv.Fin.Basic
 import Mathlib.Data.Fin.Tuple.Basic
 
-
 noncomputable section
 
 open Manifold Set Filter Bundle DifferentialGeometry.Tensor0SBundle
@@ -13,7 +12,6 @@ open scoped Manifold Topology ContDiff BigOperators Matrix
 
 namespace DifferentialGeometry
 namespace TensorMetric
-
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]

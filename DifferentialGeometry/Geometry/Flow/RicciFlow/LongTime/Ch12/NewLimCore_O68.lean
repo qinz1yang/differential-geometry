@@ -2,28 +2,20 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HAnchor_O60
 
 set_option autoImplicit false
 
-/-! # CH12-O68 G1: regular-time limit for the `hNewLim` binder of `hanchor_O60`
-
-From the LTF05a compactness body (`hcpt`) and `hthickW` (thickW_shape_O40 body): a sequence of
-admissible maps `q m` at regular times `t m → ∞` whose basepoint images escape every old core
-yields, after a subsequence, a w-thick ESC late sequence `S'` (points `q m bp`) converging to a
-hyperbolic `H'`, and maps `ψ m = sliceApprox_O32 S' H' Φ m` (convergence by `hconvS_O32`). -/
-
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology Set
-open Manifold GC.LongTime DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.RicciFlow.Surgery.Topology Set
+open Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.CheegerGromovCompactness
 open TopologicalSpace Filter
 open scoped Manifold ContDiff ENNReal Topology
 
 universe u
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-/-- Curvature radius and ball volume of a scaled metric transported along a stage equality. -/
 theorem thickTransport_O68 {A B : OrientedThreeStage.{u}} (h : A = B) (mA : A.Metric)
     (mB : B.Metric) (hm : HEq mA mB) (c : ℝ) (hc hc' : 0 < c) (x : A.Carrier) (r : ℝ) :
     curvatureRadius (scaleMetric c hc mB) (cast (congrArg (fun Q : OrientedThreeStage.{u} =>
@@ -34,9 +26,8 @@ theorem thickTransport_O68 {A B : OrientedThreeStage.{u}} (h : A = B) (mA : A.Me
   obtain rfl := eq_of_heq hm
   exact ⟨rfl, rfl⟩
 
-/-- `[FROZEN] CH12-O68` G1: regular-time limit + convergence maps + ESC + thickness. -/
 theorem newLimCore_O68 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) (wstar : ℝ)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) (wstar : ℝ)
     (old : ℕ) (Hold : Fin old → FiniteVolumeHyperbolicModel.{u}) (sold : Fin old → ℝ)
     (mold : ∀ i (t : ℝ), sold i ≤ t → (Hold i).Carrier → (postStage F.observation t).Carrier)
     (hw : 0 < wstar)
@@ -126,4 +117,4 @@ theorem newLimCore_O68 {P : OrientedThreeStage.{u}} {g : P.Metric}
   · intro m
     exact eq_of_heq ((cast_heq _ _).trans ((heq_of_eq (Φ.basepoint_map m)).trans (cast_heq _ _)))
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

@@ -4,19 +4,19 @@ import DifferentialGeometry.Geometry.Hyperbolic.CuspCurvatureFields
 
 set_option autoImplicit false
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Geometry.Curvature GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff
 namespace DifferentialGeometry.Geometry.Hyperbolic
 
-abbrev CuspHalfSpace := Torus × EuclideanHalfSpace 1
+abbrev CuspHalfSpace := Topology.Torus × EuclideanHalfSpace 1
 
 def cuspDepth : ℝ := 100
 
 def cuspDomain : Set CuspHalfSpace := {p | p.2.val 0 < cuspDepth}
 
 structure HyperbolicCusp where
-  torusMetric : SmoothRiemannianMetric torusModel Torus
-  torus_flat : ∀ (p : Torus) (v w : TangentSpace torusModel p),
+  torusMetric : SmoothRiemannianMetric torusModel Topology.Torus
+  torus_flat : ∀ (p : Topology.Torus) (v w : TangentSpace torusModel p),
     metricRm04StandardAt torusMetric p v w w v = 0
   metric : SmoothRiemannianMetric halfCollarModel CuspHalfSpace
   metric_formula : ∀ (p : CuspHalfSpace) (v w : TangentSpace halfCollarModel p),

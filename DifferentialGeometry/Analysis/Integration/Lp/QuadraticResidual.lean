@@ -96,8 +96,6 @@ noncomputable section
 open Filter MeasureTheory
 open scoped Topology
 
-
-
 namespace DifferentialGeometry.Analysis
 
 private theorem abs_integral_weighted_bilinear_sub_le_energy

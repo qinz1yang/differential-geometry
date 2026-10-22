@@ -84,11 +84,6 @@ private theorem harmonicOnNhd_comp_spdSqrt_of_hasWeakDiv
   rw [laplacian_comp_spdSqrt]
   exact hmat (L y) hy
 
-/-- Freeze the actual coefficient at the chosen center and construct its actual
-weak Dirichlet replacement. Only the constant-coefficient comparator receives a
-smooth representative; the original solution keeps its given weak regularity.
-The trace, gradient comparison and a.e. identifications all concern this same
-chosen replacement and representative. -/
 theorem exists_frozen_harmonic_replacement_with_gradient_comparison
     (hd : 2 ≤ d) {c : E} {R : ℝ}
     (A : EllipticCoeff d (Metric.ball c R)) (hAc : (A.a c).PosDef)
@@ -146,10 +141,6 @@ theorem exists_frozen_harmonic_replacement_with_gradient_comparison
       (hv.of_le (by norm_cast)) hdivK⟩
 
 omit [NeZero d] in
-/-- The actual smooth representative of a frozen planar replacement obeys the
-paid fourth-power harmonic gradient-excess estimate after the literal square-root
-change of variables. The closed-ball inclusion supplies integrability. This does
-not yet transport the estimate back to the original variable-coefficient solution. -/
 theorem frozen_harmonic_transformed_gradient_excess
     {Ω : Set (EuclideanSpace ℝ (Fin 2))} (hΩ : IsOpen Ω)
     (K : Matrix (Fin 2) (Fin 2) ℝ) (hK : K.PosDef)

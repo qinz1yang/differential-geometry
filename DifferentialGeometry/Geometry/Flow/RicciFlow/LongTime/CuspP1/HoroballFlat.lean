@@ -9,7 +9,7 @@ set_option autoImplicit false
 noncomputable section
 open Bundle Manifold Set Function
 open scoped Manifold ContDiff Topology
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Riemannian
   DifferentialGeometry.Geometry.Riemannian.Exponential
@@ -33,8 +33,6 @@ variable [instR : RiemannianBundle (fun x : M => TangentSpace I x)]
   [instContinuous : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
   [instConn : ConnectedSpace M]
 
-/-- A complete flat connected Riemannian manifold of dimension `n` is covered by `ℝⁿ` through a
-local isometry. -/
 theorem exists_flat_cover_metric_CPF3 {n : ℕ} (hn : Module.finrank ℝ E = n)
     (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g)
@@ -77,43 +75,37 @@ theorem exists_flat_cover_metric_CPF3 {n : ℕ} (hn : Module.finrank ℝ E = n)
 
 end Generic
 
-
-open DifferentialGeometry.Geometry.Hyperbolic GC.Endpoint
+open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold
 
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 
 private instance finrankTorusModelNeZero : NeZero (Module.finrank ℝ (EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1))) :=
   ⟨by simp⟩
 
-theorem torus_riemannOp_eq_zero_CPF3 (C : HyperbolicCusp) (x : Torus)
+theorem torus_riemannOp_eq_zero_CPF3 (C : HyperbolicCusp) (x : Topology.Torus)
     (X Y Z : TangentSpace torusModel x) :
     riemannOp (LeviCivita (I := torusModel) C.torusMetric) x X Y Z = 0 := by
-  have hsec : GC.Geometry.HasConstantSectionalCurvature C.torusMetric (0 : ℝ) := by
+  have hsec : DifferentialGeometry.Geometry.HasConstantSectionalCurvature C.torusMetric (0 : ℝ) := by
     intro p v w _
     exact sectionalCurvature_eq_zero_of_metricRm04StandardAt_eq_zero C.torusMetric p v w
       (C.torus_flat p v w)
-  rw [GC.Geometry.riemannOp_eq_smul_of_hasConstantSectionalCurvature hsec x X Y Z, zero_smul]
+  rw [DifferentialGeometry.Geometry.riemannOp_eq_smul_of_hasConstantSectionalCurvature hsec x X Y Z, zero_smul]
 
-/-- The torus without its product metric structure (so that a Riemannian metric structure can be
-attached). -/
-def TorusSyn : Type := Torus
+def TorusSyn : Type := Topology.Torus
 
-instance : TopologicalSpace TorusSyn := inferInstanceAs (TopologicalSpace Torus)
+instance : TopologicalSpace TorusSyn := inferInstanceAs (TopologicalSpace Topology.Torus)
 instance : ChartedSpace (ModelProd (EuclideanSpace ℝ (Fin 1)) (EuclideanSpace ℝ (Fin 1))) TorusSyn :=
-  inferInstanceAs (ChartedSpace (ModelProd (EuclideanSpace ℝ (Fin 1)) (EuclideanSpace ℝ (Fin 1))) Torus)
-instance : IsManifold torusModel ∞ TorusSyn := inferInstanceAs (IsManifold torusModel ∞ Torus)
-instance : T2Space TorusSyn := inferInstanceAs (T2Space Torus)
-instance : CompactSpace TorusSyn := inferInstanceAs (CompactSpace Torus)
-instance : ConnectedSpace TorusSyn := inferInstanceAs (ConnectedSpace Torus)
-instance : SigmaCompactSpace TorusSyn := inferInstanceAs (SigmaCompactSpace Torus)
+  inferInstanceAs (ChartedSpace (ModelProd (EuclideanSpace ℝ (Fin 1)) (EuclideanSpace ℝ (Fin 1))) Topology.Torus)
+instance : IsManifold torusModel ∞ TorusSyn := inferInstanceAs (IsManifold torusModel ∞ Topology.Torus)
+instance : T2Space TorusSyn := inferInstanceAs (T2Space Topology.Torus)
+instance : CompactSpace TorusSyn := inferInstanceAs (CompactSpace Topology.Torus)
+instance : ConnectedSpace TorusSyn := inferInstanceAs (ConnectedSpace Topology.Torus)
+instance : SigmaCompactSpace TorusSyn := inferInstanceAs (SigmaCompactSpace Topology.Torus)
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-/-- **Flat developing cover of the cusp cross-section.**  The flat metric `C.torusMetric` on
-`Circle × Circle` is covered by the Euclidean plane through a surjective covering map which is a
-local isometry. -/
 theorem exists_flat_cover_torus_CPF3 (C : HyperbolicCusp) :
-    ∃ cov : E2 → Torus, IsLocalDiffeomorph 𝓘(ℝ, E2) torusModel ∞ cov ∧ IsCoveringMap cov ∧
+    ∃ cov : E2 → Topology.Torus, IsLocalDiffeomorph 𝓘(ℝ, E2) torusModel ∞ cov ∧ IsCoveringMap cov ∧
       Function.Surjective cov ∧
       ∀ (x v w : E2), C.torusMetric.inner (cov x) (mfderiv 𝓘(ℝ, E2) torusModel cov x v)
         (mfderiv 𝓘(ℝ, E2) torusModel cov x w) = inner ℝ v w := by
@@ -133,4 +125,4 @@ theorem exists_flat_cover_torus_CPF3 (C : HyperbolicCusp) :
   exact exists_flat_cover_metric_CPF3 (I := torusModel) (M := TorusSyn) (n := 2)
     (by simp) h hEg (torus_riemannOp_eq_zero_CPF3 C)
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

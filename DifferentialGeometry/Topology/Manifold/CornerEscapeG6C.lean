@@ -3,15 +3,6 @@ import Mathlib.Analysis.Calculus.Deriv.Slope
 import Mathlib.Analysis.Normed.Module.Basic
 import Mathlib.Topology.Algebra.Module.Basic
 
-/-!
-# Escaping a corner along a curve (lane O-G6C, G2j)
-
-`exists_escape_of_surjective_G6C`: at an interior point `p` of a manifold, if two real functions
-`g, T` differentiable at `p` have jointly onto differentials, then every neighbourhood of `p`
-contains a point where both `g` and `T` are strictly larger than at `p` (follow a curve with
-velocity `v`, `dg v = dT v = 1`).
--/
-
 set_option autoImplicit false
 
 open Set Filter Function Bundle
@@ -25,7 +16,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-/-- A real function along a curve: positive derivative gives larger values just after `0`. -/
 theorem eventually_lt_of_hasDerivAt_pos_G6C {f : ℝ → ℝ} {d : ℝ} (hf : HasDerivAt f d 0)
     (hd : 0 < d) : ∀ᶠ t in 𝓝[>] (0 : ℝ), f 0 < f t := by
   have hs := (hasDerivAt_iff_tendsto_slope.mp hf).eventually_const_lt hd
@@ -37,7 +27,6 @@ theorem eventually_lt_of_hasDerivAt_pos_G6C {f : ℝ → ℝ} {d : ℝ} (hf : Ha
   have := (div_pos_iff_of_pos_right htp).mp ht
   linarith
 
-/-- **Escaping a corner.** -/
 theorem exists_escape_of_surjective_G6C {g T : M → ℝ} {p : M} (hp : I.IsInteriorPoint p)
     (hg : MDifferentiableAt I 𝓘(ℝ, ℝ) g p) (hT : MDifferentiableAt I 𝓘(ℝ, ℝ) T p)
     (hsurj : Surjective fun v : TangentSpace I p => (mvfderiv I g p v, mvfderiv I T p v))

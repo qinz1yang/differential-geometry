@@ -1,12 +1,13 @@
 import DifferentialGeometry.Topology.FundamentalGroup.FiniteGeneration.CoverSubdivision
 import Mathlib.GroupTheory.Finiteness
+
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open Set CategoryTheory
 open DifferentialGeometry.Topology.VanKampen
 open private conjugationFunctor from DifferentialGeometry.Topology.VanKampen.TorsionFreeCover
-namespace GC.Topology
+namespace DifferentialGeometry.Topology
 universe u v
 variable {X : Type u} [TopologicalSpace X] {ι : Type v} (V : ι → Set X) (x₀ : X)
 
@@ -114,4 +115,4 @@ theorem groupFG [Finite ι] (hopen : ∀ i, IsOpen (V i))
   exact he ▸ h
 
 end CoverConnectors
-end GC.Topology
+end DifferentialGeometry.Topology

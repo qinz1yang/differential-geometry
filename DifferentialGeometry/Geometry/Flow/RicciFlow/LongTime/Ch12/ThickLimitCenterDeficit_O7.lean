@@ -2,43 +2,24 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.VolumeBridgeLa
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.VolumeBridgeLateMain_S10
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.VolumeBridgeUnconditional_S10
 
-/-!
-# CH12-O7 / C1, group D: the normalised-volume deficit is summable
-
-For a Ricci flow with surgery and `R ≥ -3/(2(t+c))`, put `V̄(t) = V(t)(t+c)^{-3/2}` and the
-*deficit* `𝒟(t) = ∫ R dV + 3/(2(t+c)) V(t) ≥ 0`.  On smooth stages `V̄' = -(t+c)^{-3/2} 𝒟`, and
-surgery only decreases `V̄`.  Hence on a window where `𝒟 ≥ d`,
-`φ(t) = V̄(t) - 2 d (t+c)^{-1/2}` is non-increasing, and summing over disjoint windows the total
-deficit is bounded by a fixed constant (`V̄ ≥ 0`, `V̄(1) ≤` LTF01a).
-
-* `flowVolume_deficit_antitone_O7` (smooth stage);
-* `event_step_deficit_O7`, `closed_slab_step_deficit_O7` (one event / final slab);
-* `history_chain_deficit_O7` (one observed history, from a start time to the horizon);
-* `sliceDeficit_O7`, `deficit_windows_bounded_O7` (D1).
--/
-
 set_option autoImplicit false
 noncomputable section
 open Set Filter MeasureTheory DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Integral.Measure DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal Topology
 universe u
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 variable {P Q : OrientedThreeStage.{u}} {D : RealTimeInterval}
 
-/-- The deficit of a compact stage metric at time `t`: `∫ R + 3/(2(t+c)) · vol`. -/
 def metricDeficit_O7 {X : OrientedThreeStage.{u}} (m : X.Metric) (c t : ℝ) : ℝ :=
   (∫ x, metricScalarAt m x ∂(riemannianVolumeMeasure ThreeModel X.Carrier m)) +
     3 / (2 * (t + c)) * (riemannianVolumeMeasure ThreeModel X.Carrier m univ).toReal
 
-/-- `φ_d(t) = V(t)(t+c)^{-3/2} - 2 d (t+c)^{-1/2}` for the volume `V` of a metric. -/
 def phiDeficit_O7 (V c d t : ℝ) : ℝ :=
   V / (t + c) ^ (3 / 2 : ℝ) - 2 * d / (t + c) ^ (1 / 2 : ℝ)
 
-/-- **Smooth stage.** If the deficit is at least `d` on the interior of a convex set `J` of
-regular times, `φ_d` is antitone on `J`. -/
 theorem flowVolume_deficit_antitone_O7 (S : SolutionOn (I := ThreeModel) (M := P.Carrier) D)
     (hS : IsSolutionOn S) {c d : ℝ} {J : Set ℝ} (hJconv : Convex ℝ J) (hJ : J ⊆ D.carrier)
     (hint : interior J ⊆ D.regular) (hpos : ∀ t ∈ J, 0 < t + c)
@@ -110,7 +91,6 @@ theorem flowVolume_deficit_antitone_O7 (S : SolutionOn (I := ThreeModel) (M := P
     have : 0 ≤ (A + 3 / (2 * (t + c)) * W) - d := by linarith
     nlinarith
 
-/-- The deficit is nonnegative under `R ≥ -3/(2(t+c))`. -/
 theorem metricDeficit_nonneg_O7 {X : OrientedThreeStage.{u}} (m : X.Metric) {c t : ℝ}
     (hp : 0 < t + c) (hR : ∀ x, -(3 / (2 * (t + c))) ≤ metricScalarAt m x) :
     0 ≤ metricDeficit_O7 m c t := by
@@ -157,8 +137,6 @@ private local instance sigmaCompactTRO_O7 {a s : ℝ} (G : P.IncomingSlab a s) :
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel
       G.terminalRegularOpen.isOpen)
 
-/-- **Event step.** Across one event, from any start `a' ∈ [a, s)` of the incoming slab with
-deficit `≥ d` on `(a', s)`: `φ_d(out, s) ≤ φ_d(g(a'), a')`. -/
 theorem event_step_deficit_O7 {a s : ℝ} (E : MetricCutCapEvent P Q a s) {c d : ℝ} (hc : 0 < c)
     (ha : 0 ≤ a) (a' : ℝ) (haa : a ≤ a') (has' : a' < s)
     (hdef : ∀ t ∈ Ioo a' s, d ≤ metricDeficit_O7 (E.incoming.flow.base.metric t) c t)
@@ -222,7 +200,6 @@ theorem event_step_deficit_O7 {a s : ℝ} (E : MetricCutCapEvent P Q a s) {c d :
   change phiDeficit_O7 _ c d s ≤ φ0
   exact (phiDeficit_le_iff_O7 _ c d s φ0 hspos).2 hout'
 
-/-- **Final slab step.** -/
 theorem closed_slab_step_deficit_O7 {a b : ℝ} (G : P.ClosedSlab a b) {c d : ℝ} (hc : 0 < c)
     (ha : 0 ≤ a) (a' : ℝ) (haa : a ≤ a') (hab' : a' ≤ b)
     (hdef : ∀ t ∈ Ioo a' b, d ≤ metricDeficit_O7 (G.flow.base.metric t) c t) :
@@ -240,8 +217,6 @@ theorem closed_slab_step_deficit_O7 {a b : ℝ} (G : P.ClosedSlab a b) {c d : �
     (fun t ht => by rw [interior_Icc] at ht; exact hdef t ht)
   exact hanti ⟨le_rfl, hab'⟩ ⟨hab', le_rfl⟩ hab'
 
-/-- **History chain.** On one observed history with a final slab, starting at time `T0` in stage
-`k0`, with deficit `≥ d` at all smooth times after `T0`: `φ_d(horizon) ≤ φ_d(T0)`. -/
 theorem history_chain_deficit_O7 (H : ObservedHistory.{u}) {c d : ℝ} (hc : 0 < c)
     (hlt : H.time (Fin.last H.eventCount) < H.horizon)
     (T0 : ℝ) (hT0 : T0 ≤ H.horizon) (k0 : Fin (H.eventCount + 1)) (hk0 : H.time k0 ≤ T0)
@@ -343,11 +318,9 @@ theorem metricDeficit_transport_O7 {A B : OrientedThreeStage.{u}} (h : A = B) {m
   cases eq_of_heq hm
   rfl
 
-/-- The deficit of the post-surgery slice at time `t ∈ (0, B]` is the deficit read in the
-active stage of `observe B`. -/
 theorem metricDeficit_postMetric_eq_O7 (O : ObservationTower P g) (B : ℝ) (hB : 0 ≤ B)
     (t : ℝ) (ht : 0 < t) (htB : t ≤ B) (c : ℝ) :
-    metricDeficit_O7 (GC.LongTime.postMetric O t) c t =
+    metricDeficit_O7 (DifferentialGeometry.RicciFlow.LongTime.postMetric O t) c t =
       metricDeficit_O7 ((O.observe B hB).stageMetric
         ((O.observe B hB).activeStage ⟨t, ht.le, htB⟩) t) c t := by
   have key : ∀ (b : ℝ) (hb : 0 ≤ b), b = t →
@@ -357,7 +330,7 @@ theorem metricDeficit_postMetric_eq_O7 (O : ObservationTower P g) (B : ℝ) (hB 
     intro b hb hbt
     subst hbt
     rfl
-  have h1 : metricDeficit_O7 (GC.LongTime.postMetric O t) c t =
+  have h1 : metricDeficit_O7 (DifferentialGeometry.RicciFlow.LongTime.postMetric O t) c t =
       metricDeficit_O7 ((O.observe t ht.le).stageMetric
         (Fin.last (O.observe t ht.le).eventCount) t) c t :=
     key (max t 0) (le_max_right t 0) (max_eq_left ht.le)
@@ -381,7 +354,6 @@ section SliceStep
 
 variable {g : P.Metric}
 
-/-- A time strictly between two consecutive event times of `observe B` is not an event time. -/
 theorem not_mem_eventTimes_of_between_O7 (O : ObservationTower P g) (B : ℝ) (hB : 0 ≤ B)
     {t : ℝ} (ht0 : 0 < t) (htB : t ≤ B)
     (hgap : ∀ j : Fin ((O.observe B hB).eventCount), (O.observe B hB).time j.succ ≠ t) :
@@ -392,13 +364,11 @@ theorem not_mem_eventTimes_of_between_O7 (O : ObservationTower P g) (B : ℝ) (h
   obtain ⟨j, hj⟩ := this
   exact hgap j hj
 
-/-- **Slice step.** For regular slices `s₁, s₂` with `s₁.time ≤ s₂.time` and deficit `≥ d` at all
-non-event times between them, `φ_d(s₂) ≤ φ_d(s₁)`. -/
-theorem slice_step_deficit_O7 {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ}
-    (Hp : GC.LongTime.AnalyticSurgeryProfile F δ) (s1 s2 : GC.LongTime.RegularSlice F.observation)
+theorem slice_step_deficit_O7 {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ}
+    (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ) (s1 s2 : DifferentialGeometry.RicciFlow.LongTime.RegularSlice F.observation)
     (h12 : s1.time ≤ s2.time) {d : ℝ}
     (hdef : ∀ t ∈ Ioo s1.time s2.time, t ∉ F.observation.eventTimes →
-      d ≤ metricDeficit_O7 (GC.LongTime.postMetric F.observation t) Hp.scalarShift t) :
+      d ≤ metricDeficit_O7 (DifferentialGeometry.RicciFlow.LongTime.postMetric F.observation t) Hp.scalarShift t) :
     phiDeficit_O7 (riemannianVolumeMeasure ThreeModel s2.stage.Carrier s2.metric univ).toReal
         Hp.scalarShift d s2.time ≤
       phiDeficit_O7 (riemannianVolumeMeasure ThreeModel s1.stage.Carrier s1.metric univ).toReal
@@ -413,7 +383,6 @@ theorem slice_step_deficit_O7 {F : GC.Interface.RawSurgery P g} {δ : ℝ → �
   have hk0 : H.time k0 ≤ s1.time := H.activeStage_time_le T0i
   have hmax : ∀ k, H.time k ≤ s1.time → k ≤ k0 := fun k hk => H.le_activeStage T0i k hk
   have hpos : ∀ t, s1.time < t → 0 < t := fun t ht => s1.positive.trans ht
-  -- the deficit inside the smooth intervals of `H`
   have hgapEv : ∀ i : Fin H.eventCount, ∀ t ∈ Ioo (H.time i.castSucc) (H.time i.succ),
       ∀ j : Fin H.eventCount, H.time j.succ ≠ t := by
     intro i t ht j hj
@@ -502,34 +471,29 @@ section Windows
 
 variable {g : P.Metric}
 
-/-- **D1 (sequence form).** There is no infinite ordered sequence of disjoint windows
-`[(sa j).time, (sb j).time]` on each of which the deficit is at least `d j ≥ 0`, with a fixed
-positive lower bound `δ₀` for the window weights `2 d (α+c)^{-1/2} - 2 d (β+c)^{-1/2}`. -/
-theorem deficit_windows_impossible_O7 {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ}
-    (Hp : GC.LongTime.AnalyticSurgeryProfile F δ) {δ₀ : ℝ} (hδ₀ : 0 < δ₀)
-    (sa sb : ℕ → GC.LongTime.RegularSlice F.observation) (d : ℕ → ℝ)
+theorem deficit_windows_impossible_O7 {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ}
+    (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ) {δ₀ : ℝ} (hδ₀ : 0 < δ₀)
+    (sa sb : ℕ → DifferentialGeometry.RicciFlow.LongTime.RegularSlice F.observation) (d : ℕ → ℝ)
     (hab : ∀ j, (sa j).time ≤ (sb j).time) (hba : ∀ j, (sb j).time ≤ (sa (j + 1)).time)
     (hdef : ∀ j, ∀ t ∈ Ioo (sa j).time (sb j).time, t ∉ F.observation.eventTimes →
-      d j ≤ metricDeficit_O7 (GC.LongTime.postMetric F.observation t) Hp.scalarShift t)
+      d j ≤ metricDeficit_O7 (DifferentialGeometry.RicciFlow.LongTime.postMetric F.observation t) Hp.scalarShift t)
     (hW : ∀ j, δ₀ ≤ 2 * d j / ((sa j).time + Hp.scalarShift) ^ (1 / 2 : ℝ) -
       2 * d j / ((sb j).time + Hp.scalarShift) ^ (1 / 2 : ℝ)) : False := by
   set c := Hp.scalarShift with hcdef
   have hc : 0 < c := Hp.scalarShift_pos
-  let f : GC.LongTime.RegularSlice F.observation → ℝ := fun s =>
+  let f : DifferentialGeometry.RicciFlow.LongTime.RegularSlice F.observation → ℝ := fun s =>
     phiDeficit_O7 (riemannianVolumeMeasure ThreeModel s.stage.Carrier s.metric univ).toReal c 0 s.time
-  have hf0 : ∀ s : GC.LongTime.RegularSlice F.observation, 0 ≤ f s := by
+  have hf0 : ∀ s : DifferentialGeometry.RicciFlow.LongTime.RegularSlice F.observation, 0 ≤ f s := by
     intro s
     simp only [f, phiDeficit_O7, mul_zero, zero_div, sub_zero]
     have : 0 < s.time + c := by linarith [s.positive]
     positivity
-  -- the window step
   have hwin : ∀ j, f (sb j) + δ₀ ≤ f (sa j) := by
     intro j
     have h := slice_step_deficit_O7 Hp (sa j) (sb j) (hab j) (hdef j)
     have hW' := hW j
     simp only [f, phiDeficit_O7, mul_zero, zero_div, sub_zero] at h ⊢
     linarith
-  -- between windows: deficit ≥ 0
   have hgap : ∀ j, f (sa (j + 1)) ≤ f (sb j) := by
     intro j
     apply slice_step_deficit_O7 Hp (sb j) (sa (j + 1)) (hba j)
@@ -557,4 +521,4 @@ theorem deficit_windows_impossible_O7 {F : GC.Interface.RawSurgery P g} {δ : �
 
 end Windows
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

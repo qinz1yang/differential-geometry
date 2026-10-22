@@ -1,14 +1,5 @@
 import DifferentialGeometry.Topology.Manifold.RegularLevel.HalfSpaceSliceCharts
 
-/-!
-# Regular sublevels `{Ψ = 0, 0 ≤ B}` as manifolds with boundary
-
-For a boundaryless ambient `M`, `Ψ : M → G` and `B : M → ℝ` smooth with `dΨ` onto on
-`{Ψ = 0, 0 ≤ B}` and `d(Ψ, B)` onto on `{Ψ = 0, B = 0}`, the set `{Ψ = 0, 0 ≤ B}` carries a
-manifold-with-boundary structure modelled on `𝓡∂ (d + 1)` (`finrank E = d + 1 + finrank G`), with
-boundary `{B = 0}`, smooth immersive inclusion, and the universal property for maps into it.
--/
-
 set_option autoImplicit false
 noncomputable section
 open Set Function Filter
@@ -43,7 +34,6 @@ theorem regularSublevel_sliceCharts (hdim : Module.finrank ℝ E = d + 1 + Modul
   · obtain ⟨Φ, hxΦ, hΦpos, hΦ⟩ := exists_sliceChart_of_pos hdim hΨ hB hint hpos (hreg x hx.1 hx.2)
     exact ⟨(Φ, 0), le_rfl, hxΦ, hΦ, iff_of_false (hΦpos x hxΦ).ne' hpos.ne'⟩
 
-/-- The manifold-with-boundary structure on a regular sublevel `{Ψ = 0, 0 ≤ B}`. -/
 @[reducible]
 def regularSublevelChartedSpace (hdim : Module.finrank ℝ E = d + 1 + Module.finrank ℝ G)
     {Ψ : M → G} (hΨ : ContMDiff I 𝓘(ℝ, G) ∞ Ψ) {B : M → ℝ} (hB : ContMDiff I 𝓘(ℝ, ℝ) ∞ B)

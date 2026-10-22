@@ -7,7 +7,7 @@ open Manifold
 open DifferentialGeometry.Topology
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery
+namespace DifferentialGeometry.RicciFlow.Surgery
 
 universe u
 
@@ -48,4 +48,4 @@ theorem controlled_extinct_trace :
 
 end PoincareControlledExtinction
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery
+end DifferentialGeometry.RicciFlow.Surgery

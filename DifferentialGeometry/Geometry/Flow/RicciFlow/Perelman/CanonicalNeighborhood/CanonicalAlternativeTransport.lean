@@ -8,10 +8,10 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Tensor0SBundle
 
 universe u
@@ -159,7 +159,6 @@ theorem canonicalAlternative_transport_positive {P : Type u} [TopologicalSpace P
     Nonempty (CanonicalAlternative S eps C x t (connectedComponent x)) := by
   obtain ⟨d⟩ := positiveComponent_transport_of_partialDiffeomorph data e he
   exact ⟨hwhole ▸ CanonicalAlternative.positive hwhole d hsec⟩
-
 
 theorem roundComponent_transport_of_comparison {P : Type u} [TopologicalSpace P]
     [ChartedSpace ThreeSpace P] [IsManifold I3 ∞ P] [T2Space P] [SigmaCompactSpace P]
@@ -334,4 +333,4 @@ theorem exists_round_transport_parameters (order : ℕ) (horder : 2 ≤ order) :
             (backgroundJetSmallness ThreeSpace order / 2))⁻¹⌉₊ := Nat.ceil_mono hinv_ge
   · rw [inv_inv, Nat.ceil_natCast]
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

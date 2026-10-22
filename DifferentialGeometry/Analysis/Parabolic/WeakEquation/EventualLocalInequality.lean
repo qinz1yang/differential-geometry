@@ -1,7 +1,6 @@
 import DifferentialGeometry.Analysis.Parabolic.WeakEquation.LocalInequality
 import Mathlib.Order.Filter.Finite
 
-
 noncomputable section
 
 namespace DifferentialGeometry.Analysis

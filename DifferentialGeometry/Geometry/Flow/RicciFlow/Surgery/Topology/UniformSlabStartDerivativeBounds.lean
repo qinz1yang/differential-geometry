@@ -7,15 +7,12 @@ open Set
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 namespace RetainedCoreHistory
 
-/-- The scalar time-derivative coefficient at a slab start is chosen before the
-initial stage and metric. Those data affect the scalar threshold, while the
-selected cap records and actual regular crossings supply the later-stage bound. -/
 theorem exists_uniform_slice_bounds_at_slab_start :
     ∃ Cs : ℝ≥0, ∀ (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric),
       ∀ Ctime : ℝ≥0, Cs ≤ Ctime →
@@ -59,6 +56,5 @@ theorem exists_uniform_slice_bounds_at_slab_start :
       exact (H.toHistory.event j).abs_derivWithin_Ici_scalar_le_at_slab_start_of_regularCrossing
         Gk (hGk.trans (H.event_output j).symm) hp' (hder j Fin.castSucc_lt_succ) hy
 
-
 end RetainedCoreHistory
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

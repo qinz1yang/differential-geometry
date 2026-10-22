@@ -1,35 +1,15 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusBigonHeight
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusCurveCrossing
 
-/-!
-# Removing two crossings with a vertical cut inside the annulus
-
-Let `φ` have matrix one with `φ (α)` disjoint from the level circle `α_s`, so `φ (α)` lies in the
-annulus `T² ∖ α_s`, and let `θ` be a regular value of the first coordinate along `φ (α)`. If
-`φ (α)` has a same-side arc against the vertical circle `β_θ = {θ} × S¹` (two crossings with no
-crossing in between, in the shape of `HasSameSideArcIn`), then composing with a diffeomorphism
-`Q` isotopic to the identity removes exactly two crossings with `β_θ`, keeps `θ` regular, keeps
-`φ (α)` off `α_s`, and `Q` is the identity on an open set containing `α_s`
-(`exists_isotopic_annulus_push`).
-
-Proof. The lift `γ t = Φ (t, 0)` lies in one strip `lo < y < lo + 1`. The same-side arc has a
-side `τ = ±1`; `G = τ (γ₁ - θ)` satisfies `G (t + 1) = G t + τ`, and a minimal upper arc of `G`
-(vertical extent minimal, `exists_minimal_upperArc_add`) bounds a bigon. In the chart
-`(x, y) ↦ (y, τ x)` (`cutChart`) it is an upper bigon, empty for the family `Φ (·, n)`
-(`IsUpperBigon.family_mem_region'`); it lies in the strip and in a band `0 ≤ τ (x - c) < 1`, so
-it is disjoint from its non-zero integer translates, and `exists_push_nbhd` gives the
-neighbourhood for `exists_torus_bigon_push_vertical`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter Metric
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 open AnnulusStraightening
 
@@ -776,4 +756,4 @@ theorem exists_isotopic_annulus_push (φ : TDiff) (h : torusMatrix φ = 1) (s : 
   obtain ⟨ψ, h1, h2, h3, h4, -⟩ := exists_isotopic_annulus_push_add_two φ h s hs θ hθ harc
   exact ⟨ψ, h1, h2, h3, by omega⟩
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

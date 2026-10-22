@@ -206,7 +206,6 @@ theorem exists_ballChart_inr (c : BallChart 3 (𝓡 3) M) (d : BallChart 3 (𝓡
   · intro x hx
     exact ⟨hmemW (hWclosed hx), by rw [hfun, huW x (hWclosed hx)]⟩
 
-
 theorem exists_ballChart_inl (c : BallChart 3 (𝓡 3) M) (d : BallChart 3 (𝓡 3) N)
     (a : csSphere ≃ₘ⟮𝓡 2, 𝓡 2⟯ csSphere) (c' : BallChart 3 (𝓡 3) M)
     (hdisj : ∀ x ∈ Metric.closedBall (0 : csModel) 2,

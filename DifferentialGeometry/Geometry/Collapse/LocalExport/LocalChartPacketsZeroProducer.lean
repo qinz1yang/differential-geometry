@@ -1,17 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsZero
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsResidualProducer
 
-/-!
-# Producer of the final family with LC73's zero shell clauses (`LocalChartPacketsZ`)
-
-`eventually_nonempty_localChartPacketsZ`: the statement of `eventually_nonempty_localChartPacketsR`
-(same binders, same order) with `LocalChartPacketsZ … ζ Λ'`, where `ζ` is LC73's adapted quality
-(the bound variable `β₁ < ζ < 1`) and `Λ'` the zero ratio threshold chosen with `εr, δ'` (and
-`T ≥ 20Λ'`). The proof is that of the R producer, keeping LPA05's X82 and LC73 clauses
-(`lpa05_selected_zero_packets_with_local_comparison`, fourth and fifth clauses) on the SAME zero
-family, which the R producer drops.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -22,7 +11,7 @@ open DifferentialGeometry.Topology.Ehresmann
 open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
-open GC.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
+open DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Topology
@@ -41,11 +30,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-- **Producer of the final family with LC73's zero shell clauses.** The statement of
-`eventually_nonempty_localChartPacketsR` with `LocalChartPacketsZ … ζ Λ'`: on ONE tail the final
-family carries, in addition, X82's exact-coordinate splitting and LC73's adapted coordinate of
-quality `ζ` (every ratio `λ ≥ Λ'`) at every point of the closed shell of every selected zero
-ball. -/
 theorem eventually_nonempty_localChartPacketsZ
     {σs : ℝ} (hσs : 0 < σs) (hσs1 : σs ≤ 1 / 100) (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ → ℝ)
     (hA : ∀ C v, 0 < C → 0 < v → v < 4 * Real.pi / 3 → 0 < A C v) :
@@ -136,6 +120,5 @@ theorem eventually_nonempty_localChartPacketsZ
     zero_local_comparison := hZloc
     zero_shell_split := hsplit
     zero_adapted := hadapt }⟩⟩
-
 
 end DifferentialGeometry.Geometry.Collapse

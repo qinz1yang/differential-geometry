@@ -1,35 +1,16 @@
 import DifferentialGeometry.Geometry.Thurston.SurfaceFlowExtensionSlice
 import DifferentialGeometry.Geometry.Thurston.SurfaceFlowExtensionRestart
 
-/-!
-# Extension of surface Ricci flows with bounded curvature
-
-Chapter 7, surface lemma U1, route (a), step a1 (lane U1E2): route E2 of the design note D17
-(`docs/geometrization/handoffs/20261004-design-u1-ricci-flow-core.md`, §4) as corrected by
-review 17 (§3). A Ricci flow on `[0, Tm)` on a closed surface with bounded scalar curvature extends
-past `Tm`; no maximality hypothesis is involved.
-
-* `circleProductFlow_extendsPastEndpoint` (T2): the circle product `G(t) = g(t) ⊕ dθ²` on
-  `M × S¹` has `|Rm_G|² = R_g²` bounded, so the three-dimensional criterion
-  `extends_of_rmBounded` extends it; `ExtendsPastEndpoint` already records the agreement with `G`
-  on `[0, Tm)`, so no uniqueness theorem is needed.
-* `surfaceFlow_exists_smooth_endpoint_family` (T3): slicing the extension at `θ = 0` gives a
-  family of metrics on `M`, jointly smooth on `(0, Tm + ε) × M` and equal to the flow on `[0, Tm)`.
-* `surfaceFlow_extendsPastEndpoint_of_scalar_bounded` (a1, D17 §3 signature): the extension
-  itself, by `extendsPastEndpoint_of_smooth_endpoint_family` (T4: restart from the endpoint slice
-  and glue).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open Bundle Set
 open scoped Manifold ContDiff
 
-namespace GC.Geometry
+namespace DifferentialGeometry.Geometry
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -76,4 +57,4 @@ theorem surfaceFlow_extendsPastEndpoint_of_scalar_bounded (hdim : Module.finrank
   obtain ⟨ε, hε, k, hk, hksmooth⟩ := surfaceFlow_exists_smooth_endpoint_family hdim hTm S hS hbound
   exact extendsPastEndpoint_of_smooth_endpoint_family hTm S hS hε k hk hksmooth
 
-end GC.Geometry
+end DifferentialGeometry.Geometry

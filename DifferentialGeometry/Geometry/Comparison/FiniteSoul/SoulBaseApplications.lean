@@ -1,16 +1,5 @@
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulBaseSurface
 
-/-!
-# Consumers of BASE-2 (lane CMS3-FLOW, G3)
-
-* `soulBase_surface_of_isConnected`: the form consumed by the soul (a connected soul is nonempty).
-* `soulBase_surface_carrier`: the smooth carrier `Shat` is a compact Hausdorff smooth manifold (the
-  instance hypotheses of the normal parametrization `exists_normalParametrization`, design §4 §10), with
-  the same base contract.
-* `unitNormalCover_wsub_inputs`: the full input list of W-SUB's one-sided kernel, assembled for the
-  unit-normal double cover (compactness, Hausdorff, deck involution, equivariance, projection data).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -32,7 +21,6 @@ attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddC
 
 variable {r : ℕ∞}
 
-/-- **BASE-2 for a connected soul** (nonemptiness from connectedness). -/
 theorem soulBase_surface_of_isConnected [NeZero (Module.finrank ℝ E)]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -46,8 +34,6 @@ theorem soulBase_surface_of_isConnected [NeZero (Module.finrank ℝ E)]
           ∀ x ∈ S, ContMDiffAt I 𝓘(ℝ, Fin 2 → ℝ) ((r - 1 : ℕ∞) : ℕ∞ω) R x :=
   soulBase_surface g hr hnorm hdim hSc hconn.nonempty hS
 
-/-- **The smooth carrier of a two-dimensional soul is a compact Hausdorff smooth manifold**, with the
-base contract of BASE-2. -/
 theorem soulBase_surface_carrier [NeZero (Module.finrank ℝ E)]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -66,9 +52,6 @@ theorem soulBase_surface_carrier [NeZero (Module.finrank ℝ E)]
   exact ⟨isCompact_iff_compactSpace.mp hc, inferInstance,
     DifferentialGeometry.Geometry.Topology.embeddedSlice_isManifold hShat, hrest⟩
 
-/-- **The input list of W-SUB's one-sided kernel for the unit-normal double cover** (codimension one):
-compactness, Hausdorff, the antipodal deck involution, equivariance of the tube map, injectivity modulo
-the deck map, the local-diffeomorphism properties, and the projection's surjectivity and fibres. -/
 theorem unitNormalCover_wsub_inputs [NeZero (Module.finrank ℝ E)]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)

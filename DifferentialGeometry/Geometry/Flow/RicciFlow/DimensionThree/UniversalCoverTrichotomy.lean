@@ -6,7 +6,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.CurvatureTric
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Set
 open DifferentialGeometry.Geometry.Curvature
@@ -21,7 +21,6 @@ variable {H : Type} [TopologicalSpace H]
   [I.Boundaryless] {M : Type} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M]
   [LocallyPathConnectedSpace M] [SemilocallySimplyConnectedSpace M] [Inhabited M]
-
 
 theorem whole_flow_trichotomy_exclusive_of_complete_existence_and_uniqueness
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
@@ -227,4 +226,4 @@ theorem whole_flow_trichotomy_exclusive_of_complete_existence_and_uniqueness
       omega
     · exact hp x beta hbeta
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

@@ -1,33 +1,20 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageGeometryH74
 
-/-!
-# Draft 74, descent of fibre-constant smooth functions along a circle bundle
-
-Lane S-JUNCTIONS (by S-JUNCTIONS3), G16 (suffix `_JN74`). A smooth function `f` on the tube
-`R.tube N` of a circle bundle which is constant on the fibres of `R.proj` over `N` is
-`hb ∘ R.proj` for a smooth `hb` on `N` (the section is the local trivialization at `1 ∈ S¹`):
-`exists_descended_of_fibreConst_JN74`. This is the form in which `T − 4Δ` and the face function
-`h_F` descend to the circle base in `CornerDescent74` (layer 1 of D74-14) once their fibre-constancy
-is known.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 variable {W : CompactCarrier.{u}}
 
-/-- The local section of a circle bundle at `1 ∈ S¹` in a trivialization over the neighbourhood of
-`c`. -/
 def CircleBundle.sectionAt_JN74 (R : CircleBundle W) (c : R.Base) :
     R.neighborhood c → W.Carrier :=
   fun b => (((R.trivialization c).symm (b, (1 : Circle))).1 : R.domain).1
@@ -48,7 +35,6 @@ theorem CircleBundle.contMDiff_sectionAt_JN74 (R : CircleBundle W) (c : R.Base) 
   exact (contMDiff_subtype_val (I := W.model)).comp
     ((contMDiff_subtype_val (I := W.model)).comp h2)
 
-/-- **A smooth fibre-constant function on the tube descends to a smooth function of the base.** -/
 theorem exists_descended_of_fibreConst_JN74 (R : CircleBundle W)
     (N : TopologicalSpace.Opens R.Base) (f : W.Carrier → ℝ)
     (hf : ContMDiffOn W.model 𝓘(ℝ, ℝ) ∞ f (R.tube (N : Set R.Base)))
@@ -100,10 +86,6 @@ section Corner
 variable {n : ℕ} {E : BoundaryTori W n} {A : SmoothStageGeometry74 W E}
   {D : StageCutChoice74 A}
 
-/-- **`T − 4Δ` descends to the circle base where it is fibre-constant** (consumer: the `Tb` part of
-`CornerDescent74`, layer 1 of D74-14): over an open patch `N` of the circle base whose preimage lies
-in the edge source and on whose fibres `cornerT` is constant, `cornerT = Tb ∘ proj` for a smooth
-`Tb`. -/
 theorem cornerT_descends_JN74 (R : StageCutRows74 A D) (N : TopologicalSpace.Opens R.circle.Base)
     (hsrc : ∀ x : R.circle.domain, R.circle.proj x ∈ N → (x : W.Carrier) ∈ R.edge.source)
     (hconst : ∀ x y : R.circle.domain, R.circle.proj x ∈ N → R.circle.proj y = R.circle.proj x →
@@ -136,4 +118,4 @@ theorem cornerT_descends_JN74 (R : StageCutRows74 A D) (N : TopologicalSpace.Ope
 
 end Corner
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

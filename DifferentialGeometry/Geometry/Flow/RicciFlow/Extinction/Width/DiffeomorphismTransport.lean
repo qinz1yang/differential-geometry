@@ -10,7 +10,7 @@ open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+open DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 namespace DifferentialGeometry
 namespace Diffeomorph
@@ -65,7 +65,7 @@ theorem inner_pullbackMetricCross_comp [T2Space A]
 
 end Diffeomorph
 end DifferentialGeometry
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -203,8 +203,8 @@ theorem curvatureVector_postcomposeDiffeomorph [I.Boundaryless]
   rfl
 
 end CurveMap
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.Width
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -245,7 +245,6 @@ theorem SmoothDisk.differential_comp_diffeomorph (Φ : Q ≃ₘ⟮I, 𝓘(ℝ, E
   simp only [Function.comp_def] at hcomp ⊢
   rw [hcomp]
   rfl
-
 
 theorem SmoothDisk.inner_pullback_comp_diffeomorph [T2Space A]
     (Φ : Q ≃ₘ⟮I, 𝓘(ℝ, E)⟯ A) (g : SmoothRiemannianMetric I Q) (p : Q)
@@ -300,7 +299,6 @@ theorem sectionalCurvature_pullbackMetricCross [I.Boundaryless] [T2Space Q] [T2S
   rw [DifferentialGeometry.Geometry.Curvature.metricRm04Standard_pullbackCross]
   simp only [Diffeomorph.pullbackMetricCross_inner]
 
-
 theorem sectionalCurvature_pullbackMetricCross_comp [I.Boundaryless] [T2Space Q] [T2Space A]
     (g : SmoothRiemannianMetric I Q) (Φ : Q ≃ₘ⟮I, 𝓘(ℝ, E)⟯ A)
     (x : Q) (v w : TangentSpace I x) :
@@ -332,7 +330,6 @@ theorem SmoothDisk.sectionalDensity_comp_diffeomorph [I.Boundaryless] [T2Space Q
     exact sectionalCurvature_pullbackMetricCross_comp g Φ (u.map z)
       (u.differential z 1) (u.differential z Complex.I)
   · rw [ite_eq_right hpos, ite_eq_right hpos]
-
 
 theorem SmoothDisk.inwardConormal_comp_diffeomorph [T2Space A]
     (Φ : Q ≃ₘ⟮I, 𝓘(ℝ, E)⟯ A) (g : SmoothRiemannianMetric I Q)
@@ -831,5 +828,4 @@ theorem SmoothDisk.isHarmonic_comp_diffeomorph_symm
   exact (mfderiv_eq_zero_iff_of_diffeomorph Φ (diskLocalTension g F.map z)).mp
     (hnat.symm.trans hzero)
 
-
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+end DifferentialGeometry.RicciFlow.Extinction.Width

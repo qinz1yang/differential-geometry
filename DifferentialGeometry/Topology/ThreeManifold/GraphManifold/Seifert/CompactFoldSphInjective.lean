@@ -1,29 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphValid
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidInjective
 
-/-!
-# Injectivity of the spherical compact fold before the core replacement
-
-Lane CF-S3i, tier 3, curvature `+4` (design `docs/geometrization/handoffs/
-20261004-design-cf-compact-triangle-fold.md`, §5; the flat model is `CompactFoldEuclidInjective`).
-The map `sphPreFold` is injective on the whole triangle minus `v₃ = 0` (`injOn_sphPreFold`); the
-core is not used. With `cⱼ = sphCornerRad j = τⱼ ⊖ d` (so `sphCanonF τⱼ cⱼ = -d`) and
-`κ = compactProfileSlope`, the triangle splits into four regions:
-* `sphRegionOne = {‖rotOne‖ < c₁}`: `sphPreFold = sphFoldCornerOne`, `‖E - 3/2‖` is the inner
-  radial profile of `‖rotOne‖`, below `3/2 - κd`;
-* `sphRegionTwo = {‖rotTwo‖ < c₂}`: likewise `‖E + 3/2‖ < 3/2 - κd`;
-* `sphRegionLens = {‖rotOne‖ ≥ c₁, ‖rotTwo‖ ≥ c₂, Im rotTwo < β}`: `sphPreFold = sphBridgeTwo`,
-  `‖E ∓ 3/2‖ ≥ 3/2 - κd` and `‖E‖ < 3/2`;
-* `sphRegionThree` (the rest, minus `0`): `sphPreFold = sphFoldCornerThree`, `‖E‖ > 13/5` and
-  `‖E ∓ 3/2‖ ≥ 3/2 - κd` (the angle lies between the two bridge angles at `v₃`).
-So the images are pairwise disjoint. Inside a region the modulus fixes the distance to the vertex
-(the radial profiles are strictly monotone) and the angle in `[0, π]` is strictly monotone along the
-arc `sphCirc` of that distance: at `v₁`, `v₂` the arc of radius `< τⱼ` lies in the triangle (an
-intermediate value argument, since wall points of `T` are at distance `≥ τⱼ`), at `v₃` every
-validity condition holds on the whole open sector arc (`sphValidSector_sphInj`). On the lens the
-two distances and `Im rotTwo ≥ 0` fix the point.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -31,9 +8,7 @@ noncomputable section
 open Complex Filter Set
 open scoped ComplexConjugate ContDiff Topology
 
-namespace GC.Seifert
-
-/-! ### Real profiles -/
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 theorem sphCanonF_lt_sphInj {τ x y : ℝ} (hτ : 0 ≤ τ) (hx : 0 ≤ x) (hy : 0 ≤ y) (hxy : x < y) :
     sphCanonF τ x < sphCanonF τ y := by
@@ -109,8 +84,6 @@ theorem sphOuterRadial_of_ge_sphInj {p : ℕ} {a b τ x : ℝ} (hab : a < b) (hx
   rw [sphOuterRadial, coneStep_eq_one hab hx]
   ring
 
-/-! ### Arcs of the rotation coordinates -/
-
 def sphInjArc (a u : ℂ) (ρ φ : ℝ) : ℂ := sphMoebInv a (u * ((ρ : ℂ) * exp ((φ : ℂ) * I)))
 
 theorem sphInjArc_ne {a u : ℂ} (ha : ‖a‖ ≤ 1) (hu : ‖u‖ = 1) {ρ : ℝ} (hρ0 : 0 ≤ ρ)
@@ -179,7 +152,6 @@ theorem strictAntiOn_sphInjArc {a u : ℂ} {ρ : ℝ} {Θ : ℂ → ℝ} {lo hi 
   simp only [sphCirc_sphInjArc (hne φ)] at h
   rw [(hasDerivAt_of_shift' h).deriv]
   exact hD
-
 
 theorem sphInjArc_zero_one (r φ : ℝ) : sphInjArc 0 1 r φ = (r : ℂ) * exp ((φ : ℂ) * I) := by
   simp [sphInjArc, sphMoebInv]
@@ -328,8 +300,6 @@ theorem tau_one_lt_tTwoThree_sphInj : σ.sphTau 1 < σ.sphTTwoThree := by
   nlinarith [mul_le_mul_of_nonneg_right h (by linarith : (0 : ℝ) ≤ 1 - σ.sphTau 1 * σ.sphTau 2),
     mul_pos (mul_pos t1 t1) t2]
 
-/-! ### Sectors -/
-
 theorem sphPsiOne_mem_sphInj {z : ℂ} (hz : z ∈ σ.triangle) (h1 : z ≠ σ.vertexOne) :
     0 < ‖σ.rotOne z‖ + (σ.rotOne z).re ∧ 0 ≤ σ.sphPsiOne z ∧ σ.sphPsiOne z ≤ σ.θ₁ := by
   have hv1 := one_add_conj_vertexOne_ne_sph hs hz
@@ -355,8 +325,6 @@ theorem discAngle_mem_sphInj {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0) :
   rw [wallSide_one_eq_neg_im_sph] at b
   obtain ⟨c, d, -⟩ := discAngle_sector σ.θ₃_pos_sph σ.θ₃_le_sph hψ a b
   exact ⟨hψ, c, d⟩
-
-/-! ### The arcs about `v₁` and `v₂` -/
 
 theorem sphInjArcOne_ne {ρ : ℝ} (hρ0 : 0 ≤ ρ) (hρ1 : ρ < 1) (φ : ℝ) :
     1 - conj σ.vertexOne * (-exp ((σ.θ₃ : ℂ) * I) * ((ρ : ℂ) * exp ((φ : ℂ) * I))) ≠ 0 :=
@@ -419,8 +387,6 @@ section Spherical
 
 variable (hs : σ.curv = .spherical)
 include hs
-
-/-! ### The arcs lie in the triangle, and the corner angles are monotone along them -/
 
 theorem sphInjArcOne_walls {ρ : ℝ} (hρ0 : 0 ≤ ρ) (hρ1 : ρ < 1) {φ : ℝ} (hφ0 : 0 ≤ φ)
     (hφ1 : φ ≤ σ.θ₁) :
@@ -674,8 +640,6 @@ section Spherical
 variable (hs : σ.curv = .spherical)
 include hs
 
-/-! ### The four regions and the formula of `sphPreFold` on each -/
-
 theorem sphBlendEnd_le_cornerRad_sphInj :
     σ.sphBlendEnd ≤ σ.sphCornerRad 0 ∧ σ.sphBlendEnd ≤ σ.sphCornerRad 1 := by
   have c0 := (sphCornerRad_bounds hs 0).1
@@ -799,8 +763,6 @@ theorem sphPreFold_regionThree {z : ℂ} (hz : z ∈ σ.sphRegionThree) :
       (discAngle_mem_sphInj hs hT h0).1).symm
   · simp only [sphPreFold, hg1, hg2, h3, not_lt.2 c1, not_lt.2 c2, hl, ↓reduceIte]
 
-/-! ### Radial profiles of the fold -/
-
 theorem strictMono_sphInnerOne :
     StrictMonoOn (sphInnerRadial σ.p₁ σ.sphBlendStart σ.sphBlendEnd (σ.sphTau 0)) (Ici 0) :=
   strictMonoOn_sphInnerRadial_sphInj (by have := σ.two_le_p₁; omega) (sphParams hs).2.2.2.2.2.1
@@ -876,8 +838,6 @@ theorem sphOuter_gt_sphInj {z : ℂ} (hz : z ∈ σ.triangle) :
   · linarith [sphOuter_ge_three_sphInj hs hz h]
   · rw [sphOuterRadial_of_ge_sphInj (sphParams hs).2.2.2.2.2.2.2.2.2.1 h]
     exact (sphModThree_mem hs hz).1
-
-/-! ### The images of the regions -/
 
 theorem norm_sphPreFold_regionOne {z : ℂ} (hz : z ∈ σ.sphRegionOne) :
     ‖σ.sphPreFold z - 3 / 2‖ =
@@ -1074,8 +1034,6 @@ section Spherical
 variable (hs : σ.curv = .spherical)
 include hs
 
-/-! ### Injectivity on each region -/
-
 theorem rotTwo_inj_sphInj {z w : ℂ} (hz : 1 + σ.vertexTwo * z ≠ 0) (hw : 1 + σ.vertexTwo * w ≠ 0)
     (h : σ.rotTwo z = σ.rotTwo w) : z = w := by
   have hz' : 1 + conj σ.vertexTwo * z ≠ 0 := by rwa [conj_vertexTwo_sph]
@@ -1239,8 +1197,6 @@ theorem injOn_sphRegionTwo : InjOn σ.sphPreFold σ.sphRegionTwo := by
     calc z = σ.sphInjArcTwo ‖σ.rotTwo z‖ (σ.sphPsiTwo z) := pz
       _ = σ.sphInjArcTwo ‖σ.rotTwo z‖ (σ.sphPsiTwo w) := by rw [he]
       _ = w := pw.symm
-
-/-! ### The corner at `v₃`: validity on the whole open sector arc -/
 
 theorem sphValidSector_sphInj {z : ℂ} (hn : ‖z‖ ≤ 1) (hw0 : 0 < σ.wallSide 0 z)
     (hw1 : 0 < σ.wallSide 1 z) :
@@ -1414,8 +1370,6 @@ theorem injOn_sphRegionThree : InjOn σ.sphPreFold σ.sphRegionThree := by
     rw [← pz, ← pw] at this
     linarith
 
-/-! ### Injectivity on the triangle minus `v₃` -/
-
 theorem injOn_sphPreFold : InjOn σ.sphPreFold (σ.triangle \ {0}) := by
   intro z hz w hw h
   obtain ⟨hk, hk'⟩ := kappa_shrink_sphInj hs
@@ -1466,4 +1420,4 @@ theorem injOn_sphPreFold : InjOn σ.sphPreFold (σ.triangle \ {0}) := by
 end Spherical
 
 end CompactShape
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

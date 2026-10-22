@@ -1,21 +1,17 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FibrePlugSolidModels
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.SphereCapCapping
 
-/-!
-The actual cap normal partial diffeomorphism in the same canonical capping quotient.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.GraphManifold GC.Seifert GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.MixedBoundaryCertificate
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.MixedBoundaryCertificate
 
 local instance boundedPlugCapBallCharts : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
   Handle.closedCellChartedSpaceSucc 2
@@ -49,7 +45,7 @@ theorem boundedPlugCapNormal_apply (i : Fin B.sphereCount)
 theorem boundedPlugCapNormal_positive (i : Fin B.sphereCount)
     (z : ClosureSphere.{u}) {r : ℝ} (hr : 1 ≤ r) (hr1 : r ≤ 5 / 4) :
     B.boundedPlugCapNormal i (z, r) =
-      B.sphereCapCore (B.sphere i (z, GC.Endpoint.halfPoint (2 * r - 2) (by linarith))) := by
+      B.sphereCapCore (B.sphere i (z, DifferentialGeometry.Topology.ThreeManifold.halfSpacePoint (2 * r - 2) (by linarith))) := by
   rw [B.boundedPlugCapNormal_apply, boundedPlugCapProfile_inner hr1]
   exact B.sphereCapSignedSeam_positive i z (2 * r - 2) (by linarith) (by linarith)
 
@@ -57,7 +53,7 @@ theorem boundedPlugCapNormal_negative (i : Fin B.sphereCount)
     (z : ClosureSphere.{u}) {r : ℝ} (hr : 3 / 4 < r) (hr1 : r ≤ 1) :
     B.boundedPlugCapNormal i (z, r) =
       B.sphereCapBall i (sphereCapBallCollar
-        (z, GC.Endpoint.halfPoint (2 - 2 * r) (by linarith))) := by
+        (z, DifferentialGeometry.Topology.ThreeManifold.halfSpacePoint (2 - 2 * r) (by linarith))) := by
   rw [B.boundedPlugCapNormal_apply, boundedPlugCapProfile_inner (by linarith)]
   have he : -(2 * r - 2) = 2 - 2 * r := by ring
   have hneg := B.sphereCapSignedSeam_negative i z (2 * r - 2)
@@ -76,7 +72,7 @@ theorem boundedPlugCapNormal_actualCap (i : Fin B.sphereCount)
     B.boundedPlugCapNormal i (z, r) =
       B.sphereCapRelativeCapping.cap i
         ((B.sphereCapOrientationData.reparameterization i).symm
-          (sphereCapBallCollar (z, GC.Endpoint.halfPoint (2 - 2 * r) (by linarith)))) := by
+          (sphereCapBallCollar (z, DifferentialGeometry.Topology.ThreeManifold.halfSpacePoint (2 - 2 * r) (by linarith)))) := by
   rw [B.boundedPlugCapNormal_negative i z hr hr1]
   change B.sphereCapBall i _ = B.sphereCapBall i
     (B.sphereCapOrientationData.reparameterization i
@@ -95,4 +91,4 @@ theorem boundedPlugCapNormal_actualAttaching (i : Fin B.sphereCount)
     B.sphereCapReparameterizedCap i _
   rw [B.sphereCapReparameterizedCap_boundary, Diffeomorph.apply_symm_apply]
 
-end GC.GraphManifold.MixedBoundaryCertificate
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.MixedBoundaryCertificate

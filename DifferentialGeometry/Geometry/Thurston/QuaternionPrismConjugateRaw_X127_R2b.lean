@@ -6,17 +6,17 @@ set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold GC.Geometry
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Geometry
 open scoped Manifold ContDiff
 
 attribute [local instance] uliftChartedSpace isManifold_ulift
 
 universe u
 
-namespace GC.Geometry.QuaternionPrismConjugateRawX127
+namespace DifferentialGeometry.Geometry.QuaternionPrismConjugateRawX127
 
-open GC.Geometry.QuaternionPrismX127R3
-open GC.Geometry.QuaternionPrismCircleBundleRawX127
+open DifferentialGeometry.Geometry.QuaternionPrismX127R3
+open DifferentialGeometry.Geometry.QuaternionPrismCircleBundleRawX127
 
 def prismConjugateLiftDiffeomorph_X127 (n : ℕ) [NeZero n]
     (φ : EuclideanSpace ℝ (Fin 4) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 4)) :
@@ -36,4 +36,4 @@ by
   exact nonempty_rawGraphPresentation_of_carrierDiffeomorph R
     (prismConjugateLiftDiffeomorph_X127 n φ)
 
-end GC.Geometry.QuaternionPrismConjugateRawX127
+end DifferentialGeometry.Geometry.QuaternionPrismConjugateRawX127

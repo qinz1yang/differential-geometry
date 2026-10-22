@@ -7,9 +7,10 @@ import DifferentialGeometry.Geometry.Metric.Family.Continuity
 import DifferentialGeometry.Analysis.Calculus.TimeJet.Commutation
 import Mathlib.Analysis.Calculus.ContDiff.Comp
 import DifferentialGeometry.Geometry.Connection.ChartBridge.Connection.ChristoffelDerivative
+
 open DifferentialGeometry.Tensor.RicciIdentity
 open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Analysis.Spectral
@@ -18,7 +19,7 @@ open DifferentialGeometry.Geometry.Operator
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle
 open scoped Manifold ContDiff
@@ -651,7 +652,7 @@ theorem metricVariationEquationOn_of_pde
       (Set.Ico a b) (t : ℝ) :=
     (hpde (t : ℝ) htmem x X Y).mono Set.Ico_subset_Ici_self
   simpa [MetricVariationEquationOn,
-    DifferentialGeometry.PDE.RicciFlow.MetricConnectionFamilyVariationEquationOn,
+    DifferentialGeometry.RicciFlow.MetricConnectionFamilyVariationEquationOn,
     SolutionOn.family, RicciAtFamily.toTensorField, SolutionOn.ricciAt,
     SolutionFamily.ricciAt,
     DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen,
@@ -1232,4 +1233,4 @@ theorem isSolutionOn_of_metric_extension
   · intro t ht x
     exact gradientFun_mdiffAt (I := I) (g_ext (t : ℝ)) (hnormSmooth (t : ℝ)) x
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

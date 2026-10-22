@@ -66,7 +66,6 @@ theorem IsSolution.injOn_complex_stream_of_coordinate_boundary
   · have hh := congrArg Complex.im hzw
     simpa using hh
 
-
 theorem IsSolution.injOn_complex_stream_of_coordinate_trace
     {R r : ℝ} (hr : 0 < r) (hrR : r ≤ R)
     {A : EllipticCoeff 2 (Metric.ball (0 : V) R)} {u v s : V → ℝ} (hu : IsSolution A u)

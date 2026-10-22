@@ -45,7 +45,7 @@ open scoped Manifold
 open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.CurveMap
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -91,7 +91,6 @@ private theorem exists_scalar_derivative_bound (c : CurveMap M)
       exact ⟨C, hC, fun p hp => hb p.1 p.2 hp.2⟩)
   exact ⟨C, hC, fun x t ht => hb (x, t) ⟨mem_univ _, ht⟩⟩
 
-
 theorem exists_iteratedDeriv_comp_lift_bound [CompactSpace M]
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
     (c : CurveMap M) {D : RealTimeInterval} (g : ℝ → SmoothRiemannianMetric I M)
@@ -128,10 +127,9 @@ theorem exists_iteratedDeriv_comp_lift_bound [CompactSpace M]
       exact ⟨C, hC, fun p => hb p.1 p.2 p.2.property⟩)
   exact ⟨C, hC, fun x t ht => hb (x, ⟨t, ht⟩)⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.CurveMap
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
 
-
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.CurveMap
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] {H : Type*} [TopologicalSpace H]
@@ -158,4 +156,4 @@ theorem exists_iteratedDeriv_comp_lift_bounds_on_Ico_of_curvature_le
     f hf hT j
   exact fun i _ => hv i
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.CurveMap
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap

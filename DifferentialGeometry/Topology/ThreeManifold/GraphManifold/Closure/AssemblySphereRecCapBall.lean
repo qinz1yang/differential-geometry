@@ -5,38 +5,17 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Assembl
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyCyclePartitionBallFace
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyFC42ClosedPieces
 
-/-!
-# FC42 sphere recursion, packet S3a: a ball side and its cap make a three-sphere
-
-Lane ASM-SPH (review 40 §2.1 table, §2.4 "second layer"). For the cut-and-capped data
-`X : SphereCutCapped W S E` and a piece `P` of `W` on side `j` of the seam whose whole half collar
-of side `j` lies in it and whose model boundary is exactly the seam sphere (a ball side vertex):
-
-* `range_liftPiece_inter_cap`: the lifted piece meets the cap of its copy exactly in the cut sphere;
-* `isOpen_capUnion`: the union `lift ∪ cap` is open (near the cut sphere it contains the shell ball
-  chart of the cap, `RelativeSphereCapping.exists_shellBallChart`), and compact;
-* `nonempty_capUnion_sphereDiffeomorph`: for a ball side (`P ≅ D³`) the union is diffeomorphic to the
-  round `S³` — for the ACTUAL attaching map of the capping: two full-rank cells cover it
-  (`nonempty_sphereDiffeomorph_of_closedCell_cover`), whatever the gluing.
-
-Certificate level (`DecompositionCertificate`): for a sphere seam `c` whose side `b` is a ball
-(`Vertex.IsBall`, lane ASM-CYC3), the lifted side vertex and the cap of its copy make an open set of
-the capped carrier diffeomorphic to `S³` (`capUnion_ball_sphere`); it is the whole component of the
-capped carrier containing that cap (`capUnion_eq_componentPiece`), so that component is `S³`
-(`componentCarrier_sphere_of_ball`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold Metric
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 local instance ballChartsCapBall_ASMSPH : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 2
@@ -48,7 +27,6 @@ local instance sphereDimFourCapBall_ASMSPH :
     Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 4)) = 3 + 1) :=
   ⟨by simp⟩
 
-/-- A piece whose model boundary is the seam sphere lies in `W.interior`. -/
 theorem range_subset_interior_of_boundary_eq_zeroSphere {W : CompactCarrier.{u}}
     {S : SphereSeam W} (P : PieceEmbedding W)
     (hbd : P.map '' (𝓡∂ 3).boundary P.Piece = S.zeroSphere) : range P.map ⊆ W.interior := by
@@ -63,20 +41,17 @@ namespace SphereCutCapped
 variable {W : CompactCarrier.{u}} {S : SphereSeam W} {n : ℕ} {E : BoundaryTori W n}
   (X : SphereCutCapped W S E)
 
-/-- The core image of a cut sphere lies in the cap of its copy. -/
 theorem core_cutSphere_mem_range_cap (j : Fin 2) (z : ClosureSphere.{u}) :
     X.capping.core (X.cutSphere j z) ∈ range (X.capping.cap (Fin.cast X.h2.symm j)) := by
   refine ⟨closureSphereToBall ((X.capping.attaching (Fin.cast X.h2.symm j)).symm z), ?_⟩
   rw [X.capping.boundary_eq, Diffeomorph.apply_symm_apply]
   rfl
 
-/-- The cap of copy `j` meets the core exactly in the cut sphere of copy `j`. -/
 theorem range_core_inter_cap (j : Fin 2) :
     range X.capping.core ∩ range (X.capping.cap (Fin.cast X.h2.symm j)) =
       range fun z => X.capping.core (X.cutSphere j z) :=
   X.capping.core_cap_intersection _
 
-/-- The differential of a cap is bijective. -/
 theorem mfderiv_cap_bijective (j : Fin X.B.sphereCount) (x : ClosedCell 3) :
     Bijective (mfderiv (𝓡∂ 3) X.Q.model (X.capping.cap j) x) := by
   have hinj : Injective (mfderiv (𝓡∂ 3) X.Q.model (X.capping.cap j) x) :=
@@ -88,7 +63,6 @@ section Side
 variable (P : PieceEmbedding W) (j : Fin 2)
   (hside : ∀ q p, p ∈ S.collar.source → P.map q = S.collar p → 0 ≤ cutSideSign j * p.2)
 
-/-- The lifted piece meets the cap of its copy exactly in the cut sphere. -/
 theorem range_liftPiece_inter_cap (hzero : S.zeroSphere ⊆ range P.map) :
     range (X.liftPiece P j hside).map ∩ range (X.capping.cap (Fin.cast X.h2.symm j)) =
       range fun z => X.capping.core (X.cutSphere j z) := by
@@ -101,7 +75,6 @@ theorem range_liftPiece_inter_cap (hzero : S.zeroSphere ⊆ range P.map) :
     obtain ⟨q, hq⟩ := hzero ⟨z, rfl⟩
     exact ⟨q, X.liftPiece_map_of_mem P j hside hq⟩
 
-/-- A lifted piece of interior points has interior points. -/
 theorem liftPiece_mem_interior (hint : range P.map ⊆ W.interior) (q : P.Piece) :
     (X.liftPiece P j hside).map q ∈ X.Q.interior := by
   by_cases hq : P.map q ∈ S.zeroSphere
@@ -111,8 +84,6 @@ theorem liftPiece_mem_interior (hint : range P.map ⊆ W.interior) (q : P.Piece)
   · rw [X.liftPiece_map_of_notMem P j hside hq]
     exact X.transport_mem_interior (hint ⟨q, rfl⟩)
 
-/-- **The union of a lifted side piece and its cap is open**, when the half collar of its side lies
-in the piece and its model boundary is the seam sphere. -/
 theorem isOpen_capUnion (hbd : P.map '' (𝓡∂ 3).boundary P.Piece = S.zeroSphere)
     (hhalf : ∀ z s, 0 ≤ s → s < 1 → S.collar (z, cutSideSign j * s) ∈ range P.map) :
     IsOpen (range (X.liftPiece P j hside).map ∪ range (X.capping.cap (Fin.cast X.h2.symm j))) := by
@@ -132,7 +103,7 @@ theorem isOpen_capUnion (hbd : P.map '' (𝓡∂ 3).boundary P.Piece = S.zeroSph
       have hh1 : h.val 0 < 1 := by
         have : h.val 0 < s₀ := hp
         linarith
-      have hh : h = halfPoint (h.val 0) hh0 := (halfPoint_eq_self h hh0 rfl).symm
+      have hh : h = halfSpacePoint (h.val 0) hh0 := (halfPoint_eq_self h hh0 rfl).symm
       obtain ⟨q, hq⟩ := hhalf z (h.val 0) hh0 hh1
       refine ⟨q, ?_⟩
       rw [liftPiece_map, hq, X.sideLift_collar j z hh0 hh1, ← hh]
@@ -158,7 +129,6 @@ theorem isCompact_capUnion :
   (X.liftPiece P j hside).isCompact_range.union
     (isCompact_range (X.capping.cap (Fin.cast X.h2.symm j)).continuous)
 
-/-- **Ball ∪ cap = S³** (actual attaching map). -/
 theorem nonempty_capUnion_sphereDiffeomorph
     (e : P.Piece ≃ₘ⟮𝓡∂ 3, 𝓡∂ 3⟯ ClosedCell 3)
     (hbd : P.map '' (𝓡∂ 3).boundary P.Piece = S.zeroSphere)
@@ -199,14 +169,11 @@ end Side
 
 end SphereCutCapped
 
-/-! ## Certificate level -/
-
 namespace DecompositionCertificate
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} (D : DecompositionCertificate W E)
   (c : Fin D.sphereSeamCount) (X : SphereCutCapped W (D.sphereSeam c) E)
 
-/-- The half collar of side `b` lies in the side vertex `b`. -/
 theorem halfCollar_mem_image (b : Bool) (z : ClosureSphere.{u}) {s : ℝ} (hs0 : 0 ≤ s)
     (hs1 : s < 1) :
     (D.sphereSeam c).collar (z, cutSideSign (sideCopy b) * s) ∈
@@ -218,7 +185,6 @@ theorem halfCollar_mem_image (b : Bool) (z : ClosureSphere.{u}) {s : ℝ} (hs0 :
   · simp only [↓reduceIte, neg_mul, one_mul]
     exact D.sphereSide_neg c z (-s) (by linarith) (by linarith)
 
-/-- The model boundary of a ball side vertex is the seam sphere. -/
 theorem boundaryImage_eq_zeroSphere_of_isBall (b : Bool)
     (hk : (D.vertex (D.sphereSide c b)).IsBall) :
     (D.vertex (D.sphereSide c b)).boundaryImage = (D.sphereSeam c).zeroSphere := by
@@ -226,13 +192,10 @@ theorem boundaryImage_eq_zeroSphere_of_isBall (b : Bool)
   rw [← D.face_eq_boundaryImage_of_isBall hk hfo, (D.face_sphereSeam f c b hfk).1]
   rfl
 
-/-- The side copy of the side vertex `b` (definitionally the copy used by `liftVertex`). -/
 theorem sideCopy_vertexSide (b : Bool) :
     sideCopy (D.vertexSide c (D.sphereSide c b)) = sideCopy b := by
   rw [D.vertexSide_sphereSide]
 
-/-- **S3a, ball ∪ cap = S³** (actual attaching map): the lifted ball side vertex and the cap of its
-copy form an open set of the capped carrier diffeomorphic to the round `S³`. -/
 theorem capUnion_ball_sphere (b : Bool) (hk : (D.vertex (D.sphereSide c b)).IsBall) :
     ∃ hU : IsOpen (range (D.liftVertex c X (D.sphereSide c b)).map ∪
         range (X.capping.cap (Fin.cast X.h2.symm (sideCopy b)))),
@@ -266,7 +229,6 @@ theorem capUnion_ball_sphere (b : Bool) (hk : (D.vertex (D.sphereSide c b)).IsBa
   rw [← hopens]
   exact hsph
 
-/-- The capped ball side is a whole component of the capped carrier: the one containing its cap. -/
 theorem capUnion_eq_componentPiece (b : Bool) (hk : (D.vertex (D.sphereSide c b)).IsBall)
     (DQ : X.Q.Components) :
     range (D.liftVertex c X (D.sphereSide c b)).map ∪
@@ -303,13 +265,11 @@ theorem capUnion_eq_componentPiece (b : Bool) (hk : (D.vertex (D.sphereSide c b)
   exact Subset.antisymm (hUconn.subset_isClopen hpi ⟨_, hx₀U, hx₀i⟩)
     (hpconn.subset_isClopen hclopen ⟨_, hx₀i, hx₀U⟩)
 
-/-- **S3a, consumer form**: the component of the capped carrier containing the cap of a ball side
-is the round `S³`. -/
 theorem componentCarrier_sphere_of_ball (b : Bool) (hk : (D.vertex (D.sphereSide c b)).IsBall)
     (DQ : X.Q.Components) :
-    Nonempty ((GC.Topology.componentCarrier X.Q DQ
+    Nonempty ((DifferentialGeometry.Topology.componentCarrier X.Q DQ
         (X.spherePiece DQ (Fin.cast X.h2.symm (sideCopy b)))).Carrier ≃ₘ⟮
-      (GC.Topology.componentCarrier X.Q DQ
+      (DifferentialGeometry.Topology.componentCarrier X.Q DQ
         (X.spherePiece DQ (Fin.cast X.h2.symm (sideCopy b)))).model, 𝓡 3⟯
       Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) := by
   obtain ⟨hU, -, ⟨φ⟩⟩ := D.capUnion_ball_sphere c X b hk
@@ -322,4 +282,4 @@ theorem componentCarrier_sphere_of_ball (b : Bool) (hk : (D.vertex (D.sphereSide
 
 end DecompositionCertificate
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

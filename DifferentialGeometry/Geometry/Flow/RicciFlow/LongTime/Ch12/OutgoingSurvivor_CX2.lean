@@ -7,15 +7,13 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
+  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- Scalar matching extends to the boundary of the retained compact manifold.
-This is a continuity argument from its dense manifold interior. -/
 theorem old_scalar_eq_CX2 {P Q : OrientedThreeStage.{u}} {a s : ℝ}
     (E : MetricCutCapEvent P Q a s) (z : E.old) :
     metricScalarAt E.terminal.metric (E.oldTerminal z) =
@@ -33,7 +31,6 @@ theorem old_scalar_eq_CX2 {P Q : OrientedThreeStage.{u}} {a s : ℝ}
     ((metricScalar_smooth E.outputMetric).continuous.comp E.oldOutput.continuous)
     (ModelWithCorners.dense_interior (𝓡∂ 3) z)
 
-/-- A regular crossing lands in the ambient interior of the retained image. -/
 theorem crossing_mem_interior_oldOutput_CX2 {P Q : OrientedThreeStage.{u}} {a s : ℝ}
     (E : MetricCutCapEvent P Q a s) {x : E.incoming.terminalRegularOpen} {y : Q.Carrier}
     (hcross : E.RegularCrossing x.val y) : y ∈ interior (range E.oldOutput) := by
@@ -43,8 +40,6 @@ theorem crossing_mem_interior_oldOutput_CX2 {P Q : OrientedThreeStage.{u}} {a s 
   obtain ⟨z, _, _, hz⟩ := hFcross (F.symm q) (F.map_target hq)
   exact ⟨z, hz.trans (F.right_inv hq)⟩
 
-/-- The cut-neck scalar barrier excludes the frontier of the retained image
-on the outgoing side too. No scalar lower bound inside an inserted cap is used. -/
 theorem low_scalar_oldOutput_mem_interior_CX2
     {H : ObservedHistory.{u}} {i : Fin H.eventCount} {p : CutoffParameters}
     (R : GeometricCutoffRecord H i p) {L : ℝ}
@@ -74,8 +69,6 @@ theorem low_scalar_oldOutput_mem_interior_CX2
   subst w
   exact crossing_mem_interior_oldOutput_CX2 E hcross
 
-/-- First exit across a surgery frontier is impossible for a connected
-outgoing low-scalar set anchored at one surviving point. -/
 theorem outgoing_low_scalar_subset_oldInterior_CX2
     {H : ObservedHistory.{u}} {i : Fin H.eventCount} {p : CutoffParameters}
     (R : GeometricCutoffRecord H i p) {L : ℝ}
@@ -93,8 +86,6 @@ theorem outgoing_low_scalar_subset_oldInterior_CX2
   obtain ⟨z, rfl⟩ := (closure_minimal interior_subset hclosed) hq.1
   exact low_scalar_oldOutput_mem_interior_CX2 R hδ hscale z (hscalar _ hq.2)
 
-/-- A single genuine survivor chart covers the entire outgoing low-scalar
-set; its inverse supplies the compatible incoming points. -/
 theorem outgoing_survivor_chart_of_nominal_threshold_CX2
     {H : ObservedHistory.{u}} {i : Fin H.eventCount} {p : CutoffParameters}
     (R : GeometricCutoffRecord H i p) {r Λ K : ℝ}
@@ -133,4 +124,4 @@ theorem outgoing_survivor_chart_of_nominal_threshold_CX2
   have heq : E (E.symm q) = q := E.right_inv hqE
   exact (congrArg (fun z => (H.event i).RegularCrossing (E.symm q).val z) heq).mp hc
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

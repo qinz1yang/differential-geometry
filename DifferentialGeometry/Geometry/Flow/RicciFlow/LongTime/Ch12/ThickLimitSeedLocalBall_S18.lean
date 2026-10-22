@@ -3,14 +3,6 @@ import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergen
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Volume
 import DifferentialGeometry.Geometry.Metric.Distance.LocalBall
 
-/-!
-# CH12-S18 / V1a, group B: local (non-complete) ball-image lemmas
-
-Local versions of `eventually_edist_map_le_on_closed_ball` and
-`eventually_ball_subset_image_closed_ball` of `Pointed/Convergence/BallImage.lean`: the hypothesis
-`MetricComplete P` is replaced by compactness of the one closed ball actually used.
--/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -18,7 +10,7 @@ namespace DifferentialGeometry.CheegerGromovCompactness
 
 open Filter Set
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open scoped _root_.Manifold ContDiff
 
 universe u uE uH

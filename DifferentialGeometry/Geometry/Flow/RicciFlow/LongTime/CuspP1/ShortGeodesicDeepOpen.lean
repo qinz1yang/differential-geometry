@@ -5,7 +5,7 @@ set_option autoImplicit false
 noncomputable section
 open Set Function Filter
 open scoped Manifold ContDiff Topology
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 section Open
 
@@ -15,8 +15,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   {N : Type*} [TopologicalSpace N] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N]
 
-/-- A continuous injective map from a `3`-manifold with boundary into a `3`-manifold is open at
-interior points: the image of the interior is a neighbourhood of the image of every interior point. -/
 theorem image_interior_mem_nhds_CPA2 (hE : Module.finrank ℝ E = 3) {e : M → N}
     (he : Continuous e) (hinj : Injective e) {x : M} (hx : I.IsInteriorPoint x) :
     e '' (I.interior M) ∈ 𝓝 (e x) := by
@@ -85,7 +83,6 @@ theorem isOpen_image_interior_CPA2 (hE : Module.finrank ℝ E = 3) {e : M → N}
 
 end Open
 
-/-- Invariance of domain transfers along a continuous linear equivalence. -/
 theorem hasInvarianceOfDomain_of_equiv_CPA2 {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup F] [NormedSpace ℝ F] [DifferentialGeometry.Topology.HasInvarianceOfDomain F]
     (L : E ≃L[ℝ] F) : DifferentialGeometry.Topology.HasInvarianceOfDomain E := by
@@ -124,4 +121,4 @@ theorem hasInvarianceOfDomain_of_equiv_CPA2 {E F : Type*} [NormedAddCommGroup E]
   have h4 : L.symm (L (f x)) = f x := by simp
   simpa [h3, h4] using h2
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

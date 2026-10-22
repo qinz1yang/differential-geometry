@@ -6,29 +6,20 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborho
 
 set_option autoImplicit false
 
-/-!
-# CX-SPINE G11：有限曲率域内从基点传播全部内球中心体积
-
-N 先于 stage/metric/测试点选定，沿原 S 闭球内的实际链逐次使用 local Bishop–Gromov。
-每个 2δ 球包含于 B(p,S+2δ)，故适用于任意正厚度的有限 escape buffer。
-canonical-base consumer 用 G10 实际生产基点 volume，再得到全部内球中心（可低曲率）的下界。
--/
-
 noncomputable section
 
 open Set DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- 只在 S+2δ 球控制 Ricci，即可由基点 δ 球体积控制全部 S 内球中心。 -/
 theorem exists_inner_ball_volume_ratio_CXSP {S δ q : ℝ}
     (hS : 0 ≤ S) (hδ : 0 < δ) (hq : 0 ≤ q) :
     ∃ c : ℝ, 0 < c ∧ ∀ {P : OrientedThreeStage.{u}} (g : P.Metric) (p : P.Carrier),
@@ -65,7 +56,6 @@ theorem exists_inner_ball_volume_ratio_CXSP {S δ q : ℝ}
   simpa only [ThreeSpace, finrank_euclideanSpace, Fintype.card_fin, Nat.reduceSub,
     Nat.cast_ofNat, hstart, hend, c₀, ballVolume] using hvol
 
-/-- canonical 基点和同分支 scalar gap 支付基点体积，内球测试中心无需 canonical 或高曲率。 -/
 theorem exists_inner_ball_volume_of_canonical_base_CXSP (ε C1 C2 : ℝ) {S δ q : ℝ}
     (hS : 0 ≤ S) (hδ : 0 < δ) (hq : 0 ≤ q) :
     ∃ κ : ℝ, 0 < κ ∧ ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {p : P.Carrier}
@@ -90,7 +80,6 @@ theorem exists_inner_ball_volume_of_canonical_base_CXSP (ε C1 C2 : ℝ) {S δ q
     _ ≤ ENNReal.ofReal c * ballVolume g p δ := mul_le_mul' le_rfl hv
     _ ≤ _ := hratio g p hRic x hx
 
-/-- canonical 基点与较大内球的曲率界生产 compactness 所需的统一半径及全中心 volume。 -/
 theorem exists_inner_ball_volume_of_canonical_curvature_CXSP (ε C1 C2 : ℝ)
     {S R J C : ℝ} (hS : 0 ≤ S) (hSR : S < R) (hJ : 0 ≤ J) (hC : 0 ≤ C) :
     ∃ a κ : ℝ, 0 < a ∧ 0 < κ ∧ S + a ≤ R ∧ a ^ 4 * C ^ 2 ≤ 1 ∧
@@ -148,4 +137,4 @@ theorem exists_inner_ball_volume_of_canonical_curvature_CXSP (ε C1 C2 : ℝ)
   rw [hq2]
   exact (mul_le_mul_of_nonneg_right (by linarith : -(2 * (9 * J)) ≤ -(9 * J)) hi).trans hRic'
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

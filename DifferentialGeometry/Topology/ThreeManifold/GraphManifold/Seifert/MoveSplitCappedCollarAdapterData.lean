@@ -1,21 +1,16 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSide
 
-/-!
-Actual capped-side data retains the original smooth maps and all coverage fields. The collar
-identity holds on a positive germ on each side, and its target width stays fixed.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff
 
 universe u
 
-namespace GC.Seifert.ElementaryPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
 
 variable {Q : ConnectedClosedOrientedManifold.{u} 3} (E : ElementaryPresentation (NoCuts.carrier Q))
   {j : Fin E.toTorus.pairing.count} {b : Bool} (h : E.IsSplitSeam j b)
@@ -38,7 +33,7 @@ structure SideDataGerm where
     ((SurfaceModel.model (discPlanarBase.{u} 1).surface.kind).prod (𝓡 1)) (𝓡 3) (solid t) q)
   injective : ∀ t, Function.Injective (solid t)
   collar : ∀ t (p : Torus) (s : ℝ) (hs : 0 ≤ s), s < η t →
-    solid t ((discPlanarBase.{u} 1).collar 0 (p.1, halfPoint s hs), p.2) =
+    solid t ((discPlanarBase.{u} 1).collar 0 (p.1, halfSpacePoint s hs), p.2) =
       SplitTube.coreMap K (E.hostMap h (planarCollarFormula 3 (port t)
         (((holonomy t p).1 : ℂ), δ_star * s), (holonomy t p).2))
   cap_mem : ∀ t w, ∃ q, solid t q = K.cap (a, t) w
@@ -85,4 +80,4 @@ theorem ratio_mul_lt {δ₂ s : ℝ} (hδ₂ : 0 < δ₂) (hbound : δ₂ ≤ G.
 
 end SideDataGerm
 
-end GC.Seifert.ElementaryPresentation
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation

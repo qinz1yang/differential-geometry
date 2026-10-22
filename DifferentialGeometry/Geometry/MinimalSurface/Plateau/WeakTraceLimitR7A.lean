@@ -1,18 +1,6 @@
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.WeaklyMonotoneLimitR7A
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SecondTrimR8
 
-/-!
-# S-MY-R7A G3 consumer：`C⁰` 极限盘的 trace 仍是 `Γ` 的 weak Jordan 参数化
-
-R7 需要"正确 weak trace"：`uₙ` 的 trace 是 `Γ ∘ σₙ`（`σₙ` weakly monotone once），`uₙ → w` 在闭盘上
-`C⁰` 一致（`riemannianEDistOf G`），`Γ` 是 embedding ⇒ `w` 的 trace 也是 `Γ ∘ σ`，`σ` weakly monotone once。
-
-证明：`C⁰` 收敛使 `Γ (σₙ θ) = uₙ (∂θ) → w (∂θ)`，`range Γ` 闭 ⇒ `w (∂θ) = Γ (σ θ)`；`Γ` embedding ⇒
-`σ` 连续；`σₙ → σ` 一致（紧集 `{dist ≥ ε'}` 上 `edist_G (Γ ·) (Γ ·)` 有正下界）；
-再由 G3（`weaklyMonotoneOnce_closed_under_uniform_limit_R7A`）得 `σ` weakly monotone once。
-不加 chord-arc，不把"极限严格单调"当中间结论。
--/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -27,7 +15,6 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-/-- `riemannianEDistOf G` 的小球给出流形拓扑下的收敛。 -/
 theorem tendsto_of_riemannianEDistOf_R7A (G : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {ι : Type*} {l : Filter ι} {f : ι → M} {x : M}
     (h : ∀ ε : ℝ≥0∞, 0 < ε → ∀ᶠ i in l, riemannianEDistOf G (f i) x < ε) :
@@ -47,7 +34,6 @@ theorem tendsto_of_riemannianEDistOf_R7A (G : SmoothRiemannianMetric 𝓘(ℝ, E
     rwa [riemannianEDistOf_comm] at hi
   exact Filter.mem_of_superset hball fun i hi => hcs hi
 
-/-- **G3 consumer**：`C⁰` 一致极限盘的 trace 仍是 `Γ` 的 weak Jordan 参数化（`Γ` embedding）。 -/
 theorem diskWeakJordanTrace_of_C0_limit_R7A (G : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {Γ : freeLoop M} (hΓ : Topology.IsEmbedding Γ)
     {u : ℕ → C(closedDisk, M)} (hu : ∀ n, DiskWeakJordanTrace Γ (u n)) {w : C(closedDisk, M)}
@@ -56,7 +42,6 @@ theorem diskWeakJordanTrace_of_C0_limit_R7A (G : SmoothRiemannianMetric 𝓘(ℝ
   choose σs hσs hσtr using hu
   have hclosed : IsClosed (range Γ) :=
     (Γ.continuous.isClosedEmbedding hΓ.injective).isClosed_range
-  -- 极限 trace 落在 `range Γ`
   have hmem : ∀ θ : loopCircle, ∃ a : loopCircle, Γ a = w (diskBoundary θ) := by
     intro θ
     have hlim : Tendsto (fun n => u n (diskBoundary θ)) atTop (𝓝 (w (diskBoundary θ))) :=
@@ -70,7 +55,6 @@ theorem diskWeakJordanTrace_of_C0_limit_R7A (G : SmoothRiemannianMetric 𝓘(ℝ
     rw [hcomp]
     exact w.continuous.comp diskBoundary.continuous)
   let σ : C(loopCircle, loopCircle) := ⟨σf, hσc⟩
-  -- `σₙ → σ` 一致
   have hunif : TendstoUniformly (fun n => (σs n : loopCircle → loopCircle)) σ atTop := by
     rw [Metric.tendstoUniformly_iff]
     intro ε' hε'

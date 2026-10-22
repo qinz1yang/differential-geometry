@@ -3,25 +3,15 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HPS01Reduction
 
 set_option autoImplicit false
 
-/-!
-# CH12-S80 / G2b: `ckErr_of_chartJets_S80`
-
-Frozen statement: `[FROZEN] CH12-S80` (DELIVERIES).  From the CX3 transfer-isotopy output (joint
-smoothness, two-time group law, `Ψ 0 t = scaledExp X t` on `D`, chart-displacement jets of
-`scaledExp X t`) and the speed/location input `Ψ μ 0 '' B ⊆ D'` to `ckErr_S45 H H.metric 1 (Ψ μ · 0) j ≤ ε`
-for all `μ ∈ [0,1]`.  The forward conversion chart jets ⇒ `ckErr` is the inline binder `hchart` (awaits O35's
-chart connection identity); the inverse step is `ckErr_inverse_S80`.
--/
-
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open Set TopologicalSpace
 open scoped Manifold ContDiff
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -74,4 +64,4 @@ theorem ckErr_of_chartJets_S80 (H : FiniteVolumeHyperbolicModel.{u})
     exact lt_of_le_of_lt this (by linarith)
   exact (hinv e hone j hj p hp).le
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

@@ -1,20 +1,11 @@
 import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarOverlap
 
-/-!
-# Consumer of BCP03.b: the level-90 collars of two components are separated
-
-* `NearlyCuspidalBoundary.bcp03b_inner_collars`: for two distinct components with disjoint
-  enlarged collars `e_i{z < 92}`, `e_j{z < 92}`, the BCP01.c inner collars `B̄_i = {F_i ≤ 90}`,
-  `B̄_j = {F_j ≤ 90}` (each containing its boundary component) are disjoint and at distance
-  `≥ 1`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set
-open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -23,7 +14,6 @@ universe u
 
 variable {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {δ : ℝ}
 
-/-- The inner collar of BCP01 contains its boundary component and lies in `e{z ≤ 90.5}`. -/
 theorem CuspEmbedding.exists_inner_collar_bcp03 {X : Set W.Carrier} (e : CuspEmbedding W g K δ X)
     (hK : 1 ≤ K) (hδ0 : 0 ≤ δ) (hδ : δ ≤ 1 / 1000) :
     ∃ F : W.Carrier → ℝ, ContMDiff W.model 𝓘(ℝ, ℝ) ∞ F ∧ (∀ x ∈ X, F x ≤ 90) ∧
@@ -47,7 +37,6 @@ theorem CuspEmbedding.exists_inner_collar_bcp03 {X : Set W.Carrier} (e : CuspEmb
       · have h := (hb p hp h2.le h98).1
         linarith [(abs_lt.mp h).1]
 
-/-- **BCP03.b for the inner collars.** -/
 theorem NearlyCuspidalBoundary.bcp03b_inner_collars (B : NearlyCuspidalBoundary W g K δ)
     (hK : 1 ≤ K) (hδ0 : 0 ≤ δ) (hδ : δ ≤ 1 / 1000) {i j : Fin B.count}
     (hdisj : Disjoint ((B.collar i).toFun '' {p : CuspHalfSpace | p.2.val 0 < 92})

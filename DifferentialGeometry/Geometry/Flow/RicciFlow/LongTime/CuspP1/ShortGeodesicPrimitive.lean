@@ -3,9 +3,9 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.ShortGeodesi
 
 set_option autoImplicit false
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Topology Set Function GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Topology Set Function DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff ContinuousMap
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 private theorem addCircle_coe_eq_coe_iff_CPA2 {a b : ℝ} :
     (a : AddCircle (1 : ℝ)) = (b : AddCircle (1 : ℝ)) ↔ ∃ m : ℤ, b - a = m := by
@@ -17,7 +17,6 @@ private theorem addCircle_coe_eq_coe_iff_CPA2 {a b : ℝ} :
   · rintro ⟨m, hm⟩
     exact ⟨m, by rw [zsmul_eq_mul, mul_one]; linarith⟩
 
-/-- The standard homeomorphism `ℝ/ℤ ≃ Circle`. -/
 abbrev phiC : AddCircle (1 : ℝ) ≃ₜ Circle :=
   AddCircle.homeomorphCircle (show (1 : ℝ) ≠ 0 from one_ne_zero)
 
@@ -25,8 +24,6 @@ theorem phiC_zero : phiC 0 = 1 := by
   rw [phiC, AddCircle.homeomorphCircle_apply]
   exact AddCircle.toCircle_zero
 
-/-- The standard cover of the torus by its model plane, in the lattice basis `(v₁, v₂)`: a
-self-homeomorphism of the torus with prescribed lift. -/
 theorem exists_homeo_of_lattice_cover_CPA2 (F : TorusPlane → Torus) (v₁ v₂ : TorusPlane)
     (hF : Continuous F) (hFs : Surjective F) (hli : LinearIndependent ℝ ![v₁, v₂])
     (hfib : ∀ y z, F y = F z ↔ ∃ m n : ℤ, z - y = m • v₁ + n • v₂) :
@@ -104,4 +101,4 @@ theorem exists_homeo_of_lattice_cover_CPA2 (F : TorusPlane → Torus) (v₁ v₂
     rw [AddCircle.coe_zero, phiC_zero]
   rw [this]
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

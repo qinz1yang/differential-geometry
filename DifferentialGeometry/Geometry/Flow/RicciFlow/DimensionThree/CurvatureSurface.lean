@@ -9,7 +9,7 @@ open DifferentialGeometry.Geometry.Curvature
 open TopologicalSpace Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -68,4 +68,4 @@ theorem exists_positive_surface_local_product_at_later_time
       S hS hdim hst hreg hR y x₀).trans hrank)
     (curvatureOperatorKernelAt_parallel_at_later_time S hS hdim hst hreg hR) x
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

@@ -4,22 +4,14 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveMer
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveAbsorbLedgerCounting
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveAbsorbLedgerTransport
 
-/-!
-# Actual mixed product models after a selected contraction
-
-The selected quotient is the last native component of contraction. Every other compact piece
-is transported by its actual kept-component diffeomorphism. Protected seams and frozen pieces
-retain their native finite ledgers, and the new product models are assembled with genuine germs.
--/
-
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-open Set Function DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
-open GC.Topology (componentCarrier)
+open Set Function DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry.Topology (componentCarrier)
 open scoped Manifold ContDiff Topology
 universe u
-namespace GC.Seifert.RelativeNormalization
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization
 
 structure UncollaredProduct {Q : ConnectedClosedOrientedManifold.{u} 3}
     (T : TorusPresentation (NoCuts.carrier Q)) (i : Fin T.components.count) (k : ℕ) where
@@ -149,7 +141,6 @@ def selectedKeptProduct (j : Fin σ.toTorus.pairing.count) (hj : j ∉ σ.prot)
   rw [he] at hc
   exact hc.trans P.card_ownedSide
 
-
 def selectedLastProduct (j : Fin σ.toTorus.pairing.count) (b : Bool) (hj : j ∉ σ.prot)
     (hsolid : σ.kind (σ.seamPiece j b) = 1) (hhost : 2 ≤ σ.kind (σ.hostPiece j b))
     {k : ℕ} (hkind : σ.kind (σ.hostPiece j b) = k + 1) (B : PlanarBase.{u} k)
@@ -235,4 +226,4 @@ def selectedProductModels (j : Fin σ.toTorus.pairing.count) (b : Bool) (hj : j 
     exact (σ.toTorus.mem_contractAlongProtected {j} σ.prot c).mpr (σ.right_prot _ hf)
 
 end MixedStage
-end GC.Seifert.RelativeNormalization
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization

@@ -2,8 +2,6 @@ import DifferentialGeometry.Topology.LoopSpace.AnnulusSectors
 import DifferentialGeometry.Analysis.Integration.Measure.ComplexNullLines
 import Mathlib.MeasureTheory.Constructions.Polish.Basic
 
-
-
 noncomputable section
 
 open Set MeasureTheory Metric
@@ -11,8 +9,6 @@ open DifferentialGeometry.Analysis
 open scoped Topology
 
 namespace DifferentialGeometry.Topology
-
-
 
 theorem unitSquare_ae_eq_sectors :
     unitSquare =ᵐ[volume] (annulusSector 0 ∪ annulusSector (1 / 2) : Set ℂ) := by
@@ -35,7 +31,6 @@ theorem disjoint_annulusSectors : Disjoint (annulusSector 0) (annulusSector (1 /
   apply disjoint_left.mpr
   intro z hz hw
   linarith [hz.2.2, hw.2.1]
-
 
 theorem annulusPolarMap_injOn_sector (a : ℝ) : InjOn annulusPolarMap (annulusSector a) := by
   intro z hz w hw heq
@@ -66,8 +61,6 @@ theorem disjoint_annulusSector_images :
     ⟨Ioo_subset_Icc_self hy.1, by linarith [hy.2.1], by linarith [hy.2.2]⟩
   have hxy := annulusPolarMap_injective_on_period hx' hy' heq.symm
   exact disjoint_annulusSectors.le_bot ⟨hx, hxy ▸ hy⟩
-
-
 
 theorem mem_annulusSector_images_of_im_ne_zero {z : ℂ}
     (hz : 1 / 2 < ‖z‖ ∧ ‖z‖ < 1) (hzi : z.im ≠ 0) :
@@ -104,8 +97,6 @@ theorem mem_annulusSector_images_of_im_ne_zero {z : ℂ}
   · exact Or.inl ⟨w, ⟨hwr, lt_of_le_of_ne ht.1 ht₀.symm, by simpa [w] using htlt⟩, hφ⟩
   · exact Or.inr ⟨w, ⟨hwr, lt_of_le_of_ne (le_of_not_gt htlt) htₘ.symm,
       by dsimp [w]; linarith [ht.2]⟩, hφ⟩
-
-
 
 theorem closedDisk_ae_eq_annulusPieces :
     closedBall (0 : ℂ) 1 =ᵐ[volume]

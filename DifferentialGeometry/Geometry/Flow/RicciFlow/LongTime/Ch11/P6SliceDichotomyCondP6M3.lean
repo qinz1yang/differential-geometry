@@ -1,20 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SliceDichotomyP6M2
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.SliceDichotomyNear_P6L3
 
-/-!
-# 条件形 `hsliceRC`：窗口切片二分的深度自举版（O-CH11-P6ANCH3 G1，后缀 `_P6M3`）
-
-`hsliceR_of_slice_data_P6M2`（P6ANCH2 G3）的条件形副本（R-C11-5 D-1 口径：常数 `QB Dcap D₂` 在子列 `φ`
-之前、traced region `(2Dw, T, Kc)` 的 `Kc` 在 `∀ᶠ` 之前、前提与结论同一子列 `map φ atTop`、buffer `2Dw`）：
-* `hdistQ` → **`hdistQC`**：S-CH11-HDISTC `hdistC_of_traced_anySeed_C11G3` 的结论形（`L := L/4`）逐字；
-* `hUV` → **`hUVC`**：同一 `(φ, Dw, T, Kc)` 条件下，U 侧（witness / 梯度 / 区域 κ）只在 **near-trace** 的
-  `w` 上要求：`d_v(tr.point j', w) < Dd/√R`（`tr` = 基点 `x₁ ∈ B_σ(y, Dw/√R)` 从 stage `j'.castSucc` 起的
-  backward trace）+ seed Good 区 `d_v(O_v, w) ≤ d_σ + L/(2√R)` + `R ≤ R(w)`；
-* 单切片装配换 `slice_dichotomy_near_P6L3`（near-trace 形）；全局 eventually 事实用
-  `Filter.Eventually.filter_mono hφ.tendsto_atTop` 搬到 `map φ atTop`。
-深度条件 `−σ₁ < T`：切片 `v ≥ σ + σ₁/R` 落在 traced 深度 `T/R` 内（`hdistQC` 的窗口）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -22,19 +8,15 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
-/-- **条件形 `hsliceRC`（`_P6M3`）**：`hsliceR_of_slice_data_P6M2` 的深度自举版——沿任一子列 `φ`，
-traced region `(2Dw, T, Kc)`（`−σ₁ < T`）eventually ⇒ 开 slab 切片二分（同一子列）。显式前提：K 层数据
-（Kdata 形，同 P6M2）+ 初始 Hamilton–Ivey `a₀` + 条件形 `hdistQC`（HDISTC 形，余量 `L/4`）+ 条件形
-near-trace `hUVC`。 -/
 theorem ObservedHistory.hsliceRC_of_slice_data_P6M3
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {η₃ Lc : ℝ}
@@ -300,4 +282,4 @@ theorem ObservedHistory.hsliceRC_of_slice_data_P6M3
   rw [← add_div]
   exact div_le_div_of_nonneg_right (by linarith only [e9]) hsq.le
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

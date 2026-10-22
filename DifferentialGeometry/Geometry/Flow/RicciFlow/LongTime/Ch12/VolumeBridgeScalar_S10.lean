@@ -4,10 +4,10 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AnalyticAdmissibili
 set_option autoImplicit false
 noncomputable section
 open Set DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open GC.LongTime
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.LongTime
 universe u
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 theorem lower_transport_S10 {A B : OrientedThreeStage.{u}} (hAB : A = B) {mA : A.Metric}
     {mB : B.Metric} (hm : HEq mA mB) {r : ℝ}
@@ -18,8 +18,6 @@ theorem lower_transport_S10 {A B : OrientedThreeStage.{u}} (hAB : A = B) {mA : A
 
 variable {P : OrientedThreeStage.{u}} {g : P.Metric}
 
-/-- The profile scalar lower bound (stated on `postMetric`) transfers to every smooth interval of
-any observed history `observe b`. -/
 theorem postMetric_lower_on_observe_S10 (O : ObservationTower P g) (B : ℝ → ℝ)
     (hlow : ∀ t, 0 ≤ t → ∀ x : (postStage O t).Carrier, B t ≤ metricScalarAt (postMetric O t) x)
     (b : ℝ) (hb : 0 ≤ b) (t : Icc (0 : ℝ) b) :
@@ -47,7 +45,6 @@ theorem postMetric_lower_on_observe_S10 (O : ObservationTower P g) (B : ℝ → 
         (Fin.last (O.observe (max t.1 0) (le_max_right t.1 0)).eventCount) τ) hmax)).trans
       (hm hobs t.1)
   have h1 := lower_transport_S10 hstage hmetric (hlow t.1 ht0)
-  -- identify with the observation at `b`
   let t' : Icc (0 : ℝ) t.1 := ⟨t.1, ht0, le_rfl⟩
   have hst := O.observe_slice_stage t.1 b ht0 hb t.2.2 t'
   have hme := O.observe_slice_metric t.1 b ht0 hb t.2.2 t'
@@ -63,4 +60,4 @@ theorem postMetric_lower_on_observe_S10 (O : ObservationTower P g) (B : ℝ → 
     exact hme
   exact lower_transport_S10 hst' hme' h1
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

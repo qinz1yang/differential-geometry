@@ -6,24 +6,6 @@ import DifferentialGeometry.Geometry.Curvature.Bochner.Scalar.TensorFormula
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.JointRegularity
 import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricIneq
 
-/-!
-# Joint smoothness of the squared norm of the traceless Hessian
-
-Chapter 7, packet P8, surface lemma U1, route (a), step a5.2 (potential gauge, design D18 (ii′)).
-
-* `laplacian_family_contMDiffOn`: for a smooth metric family `g` and a function family `u` jointly
-  smooth on `J × M` (`J` open, inside the regular times), `(t, x) ↦ Δ_{g(t)} u(t)(x)` is jointly
-  smooth: in a chart it is the Voss–Weyl expression `ρ⁻¹ ∂ᵢ(ρ gⁱʲ ∂ⱼ u)`, whose ingredients are
-  jointly smooth (`chartVossWeylIntegrand_contDiffOn_of_metricFamilySmoothOn`,
-  `chartDensityOnE_contDiffOn`).
-* `normSq0S_tracelessHessAt_eq`: in dimension two, with `M = ∇²f - ½ (Δf) g`,
-  `|M|² = ½ Δ|∇f|² - (R / 2) |∇f|² - ⟨∇f, ∇Δf⟩ - (Δf)² / 2` (`|M|² = |∇²f|² - (Δf)² / 2` and the
-  scalar Bochner formula `laplacian_gradient_norm_sq_eq`).
-* `surfaceFlow_tracelessHess_normSq_contMDiffOn`: along the flow, with `Δf = R - 1 / (T* - t)`,
-  `(t, x) ↦ |M(t, x)|²_{g(t)}` is jointly smooth on `(0, T) × M`: each term of the identity is
-  (`gradSq_joint`, `scalar_joint`, `laplacian_family_contMDiffOn`; `⟨∇f, ∇R⟩` by polarization).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -31,12 +13,12 @@ noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.RicciFlow DifferentialGeometry.Tensor.Coordinates
 open DifferentialGeometry.Integral.Measure
 open Bundle Filter Topology Set
 open scoped Manifold ContDiff
 
-namespace GC.Geometry
+namespace DifferentialGeometry.Geometry
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -264,4 +246,4 @@ theorem surfaceFlow_tracelessHess_normSq_contMDiffOn [NeZero (Module.finrank ℝ
   simp only [Pi.mul_apply]
   ring
 
-end GC.Geometry
+end DifferentialGeometry.Geometry

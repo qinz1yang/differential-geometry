@@ -72,9 +72,6 @@ private theorem isotropicSlopeConductivity_hasFDerivAt {κ : ℝ} (hκ : 0 < κ)
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-/-- At the original chart center, the unaveraged conductivity of the literal
-leading graph has identity value and zero derivative in the slope variable.
-The normal, leading coefficient and target metric are the supplied ones. -/
 theorem chartLeadingPlaneProjection_center_conductivity
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {p x : M}
     (hsrc : x ∈ (chartAt E p).source)

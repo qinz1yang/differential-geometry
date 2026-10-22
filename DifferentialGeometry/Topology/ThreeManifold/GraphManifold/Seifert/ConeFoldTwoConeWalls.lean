@@ -1,24 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldTwoConeCore
 
-/-!
-# Wall identities and wall values of the assembled two-cone fold
-
-Lane A4b3 (design `docs/geometrization/handoffs/20261004-design-a4-cone-fold.md`, §5–§6, J5 and
-erratum 2, two-cone shapes). For each wall `i` an open set containing the wall of the triangle on
-which `foldE₂` is equivariant for the wall reflection:
-* wall 1: `wallSetOneC`, outside `R₂`, the apex zone at `v₁`, or `|φ₁| < foldPhiA` with either
-  `η₁ < h` (cone region) or `sinh n > 1/10` and blend weight `1` (corner at `∞`)
-  (`foldE₂_refl_one`);
-* wall 0: `wallSetZeroC = swapPt⁻¹ (wallSetOneC of the swap)`, the same conditions at `v₂` with
-  blend weight `0` (`swap_blendFn`: the swap negates the blend function) (`foldE₂_refl_zero`);
-* wall 2: `wallSetTwoC`, the band `|sinh n| < 1/80` with `cos(θᵢ - φᵢ) > 0` outside both apex zones,
-  where both cone regions are pure in the angle and the lens branch is the globally equivariant
-  bridge `bridgeTwoC` (`foldE₂_refl_two`).
-The walls of the triangle lie in these sets (`foldWall_subset_wallSetC`), and the wall values are
-the one-sided segments required by `bijOn_of_local'` before the mirror (`foldE₂_wall_zero_re`,
-`foldE₂_wall_one_re`, `foldE₂_wall_two_re`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -26,7 +7,7 @@ noncomputable section
 open Complex Filter Set Metric
 open scoped ComplexConjugate ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace ConeShape
 
@@ -240,8 +221,6 @@ theorem foldE₂_refl_two {p q : ℕ} (hpθ : σ.θ₁ * p = Real.pi) (hqθ : σ
 
 end Identities
 
-/-! ### The walls lie in the wall sets -/
-
 section WallSets
 
 variable (hθ : 0 < σ.θ₂) (h₁ : Real.cos σ.θ₁ = 0 ∨ 1 / 2 ≤ Real.cos σ.θ₁)
@@ -342,8 +321,6 @@ theorem foldWall_subset_wallSetC (i : Fin 3) : σ.foldWall i ⊆ σ.wallSetC hθ
       (by rw [σ.swap_wallSide_two hθ]; exact hw)
 
 end WallSets
-
-/-! ### Values of `foldE₂` on the walls -/
 
 section Values
 
@@ -475,4 +452,4 @@ end Values
 
 end ConeShape
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

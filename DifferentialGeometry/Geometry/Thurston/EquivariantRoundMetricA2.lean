@@ -2,34 +2,16 @@ import DifferentialGeometry.Geometry.Thurston.EquivariantRoundMetricA3
 import DifferentialGeometry.Geometry.Thurston.SurfaceFlowExtension
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Maximal.Flow
 
-/-!
-# The maximal time of a positively curved surface flow
-
-Chapter 7, surface lemma U1, route (a), step a2 (lane U1E2), the short closure of review 17 §4.4
-on the design note D17 (`docs/geometrization/handoffs/20261004-design-u1-ricci-flow-core.md`).
-For a Ricci flow on a compact connected surface with positive initial scalar curvature put
-`A₀ = Area` and `C₀ = ∫ R dμ` at time `0`, and `T* = A₀ / C₀`.
-
-* `surfaceFlow_maximal_time_eq` (D17 §3 `a2_maximal_time_eq`): a maximal flow on `[0, Tm)` has
-  `Tm = T*`. The area formula gives `Tm ≤ T*` (`surfaceFlow_le_extinctionTime`). If `Tm < T*`,
-  the normalised upper bound `R (2 (T* - t)) ≤ C` (`surfaceFlow_normalized_scalar_upper`, a3) and
-  `R > 0` (`surfaceFlow_scalar_pos`) bound `|R|` by `C / (2 (T* - Tm))`, so the flow extends
-  (`surfaceFlow_extendsPastEndpoint_of_scalar_bounded`, a1), against maximality.
-* `exists_maximal_surfaceFlow`: from any such initial metric there is a maximal flow
-  (`exists_maximal_flowTo_of_bddAbove`, the time set being bounded by `T*`), and its maximal time
-  is `T*`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open Set
 open scoped Manifold ContDiff
 
-namespace GC.Geometry
+namespace DifferentialGeometry.Geometry
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -75,4 +57,4 @@ theorem exists_maximal_surfaceFlow (hdim : Module.finrank ℝ E = 2)
   have h := surfaceFlow_maximal_time_eq hdim P.time_pos P.S P.isSolution (hscalP P) hmax
   rwa [P.start] at h
 
-end GC.Geometry
+end DifferentialGeometry.Geometry

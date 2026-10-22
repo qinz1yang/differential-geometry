@@ -8,7 +8,7 @@ noncomputable section
 open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff BigOperators RealInnerProductSpace
 
-namespace DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.L2
@@ -380,6 +380,6 @@ theorem galerkin_background_action_sobolev_four_pairing_bound_of_low_view_norm_l
   obtain ⟨R0, hR0, hR0one, hpair0⟩ := hpair hdelta le_rfl
   exact ⟨delta, R0, hdelta, hdeltathird, hR0, hR0one, hpair0⟩
 
-end DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 end

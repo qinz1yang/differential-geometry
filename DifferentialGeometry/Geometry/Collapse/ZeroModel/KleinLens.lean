@@ -4,20 +4,6 @@ import DifferentialGeometry.Topology.VectorBundle.RankOneQuotient.Descend
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Product
 import DifferentialGeometry.Topology.Manifold.Quotient
 
-/-!
-# The Klein parametrisation of the lens space `L(4, -1)`
-
-Lane LFR54-QUOT (Q2). With the explicit map `kleinW` of `KleinParam`:
-* `kleinTheta : T² × ℝ → L(4, -1)` is smooth (`contMDiff_kleinTheta`, through the covering
-  `ℝ² × ℝ → T² × ℝ`) and invariant under the Klein deck map `(x, y, t) ↦ (x + ½, -y, -t)`
-  (`kleinTheta_deck`); its model point is `(e^{2πix}, kleinU (e^{2πiy}) t)`.
-* For a unit map `ν : T² → TotalSpace F V` intertwining the deck map with `v ↦ -v`, the map
-  `kleinLensMap ν : L(4, -1) → TotalSpace F V`, `[w] ↦ kleinT u • ν (circleArg z, circleArg u)` on
-  model points `(z, u)`, is well defined and smooth off `{w₁² = w₂²}` (`contMDiffAt_kleinLensMap`).
-Two points of `S³` off `{w₁² = w₂²}` with equal or deck-related model points have the same image
-in `L(4, -1)` (`projection_eq_of_modelPoint`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -27,7 +13,7 @@ open scoped Manifold ContDiff Topology ComplexConjugate Real
 
 namespace DifferentialGeometry.Geometry.Collapse.ZeroModel.Klein
 
-open GC.Seifert DifferentialGeometry.Topology
+open DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology
 open DifferentialGeometry.Topology.VectorBundle.RankOneQuotient
 open DifferentialGeometry.Geometry.Collapse.ZeroModel.SpaceForm
 
@@ -37,10 +23,7 @@ local notation "E4" => EuclideanSpace ℝ (Fin 4)
 local notation "S3" => sphere (0 : EuclideanSpace ℝ (Fin 4)) 1
 local notation "T2" => AddCircle (1 : ℝ) × AddCircle (1 : ℝ)
 
-/-- `ℝ⁴` has dimension `3 + 1`. -/
 local instance finrankFourFact_LFR54QUOT : Fact (finrank ℝ E4 = 3 + 1) := ⟨by simp⟩
-
-/-! ### Model points and the lens projection -/
 
 theorem sq_sub_sq_lensUnitAction {ε : Circle} (hε : ε ^ 4 = 1) (p : ℂ × ℂ) :
     (lensUnitAction ε p).1 ^ 2 - (lensUnitAction ε p).2 ^ 2 =
@@ -49,8 +32,6 @@ theorem sq_sub_sq_lensUnitAction {ε : Circle} (hε : ε ^ 4 = 1) (p : ℂ × �
   rw [h1, h2]
   ring
 
-/-- Points of `S³` off `{w₁² = w₂²}` whose model points agree or differ by the deck map have the
-same image in `L(4, -1)`. -/
 theorem projection_eq_of_modelPoint {x y : S3}
     (hx : (lensPair x).1 ^ 2 - (lensPair x).2 ^ 2 ≠ 0)
     (hy : (lensPair y).1 ^ 2 - (lensPair y).2 ^ 2 ≠ 0)
@@ -120,15 +101,12 @@ theorem contDiffAt_modelPoint {p : ℂ × ℂ} (hab : p.1 ^ 2 - p.2 ^ 2 ≠ 0) :
     exact (contDiffAt_fst.add contDiffAt_snd).neg.mul ((contDiffAt_fst.sub contDiffAt_snd).inv h1)
   exact hF.prodMk hA
 
-/-! ### The parametrisation `T² × ℝ → L(4, -1)` -/
-
 theorem kleinW_mem_sphere (x y t : ℝ) : lensPair.symm (kleinW x y t) ∈ S3 := by
   rw [mem_sphere_zero_iff_norm]
   have h := norm_sq_eq_lensPair (lensPair.symm (kleinW x y t))
   rw [ContinuousLinearEquiv.apply_symm_apply] at h
   exact (pow_eq_one_iff_of_nonneg (norm_nonneg _) two_ne_zero).mp (h.trans (norm_sq_kleinW x y t))
 
-/-- The point of `S³` with coordinates `kleinW`. -/
 def kleinSphere (q : (ℝ × ℝ) × ℝ) : S3 :=
   ⟨lensPair.symm (kleinW q.1.1 q.1.2 q.2), kleinW_mem_sphere _ _ _⟩
 
@@ -158,14 +136,12 @@ theorem contMDiff_kleinSphere :
     (lensPair.symm.contDiff.comp contDiff_kleinW).contMDiff.comp hid
   exact hf.codRestrict_sphere fun q => kleinW_mem_sphere _ _ _
 
-/-- A real representative of a point of `ℝ / ℤ`. -/
 def addCircleRep (a : AddCircle (1 : ℝ)) : ℝ :=
   Classical.choose (QuotientAddGroup.mk_surjective a)
 
 theorem coe_addCircleRep (a : AddCircle (1 : ℝ)) : ((addCircleRep a : ℝ) : AddCircle (1 : ℝ)) = a :=
   Classical.choose_spec (QuotientAddGroup.mk_surjective a)
 
-/-- The representative point of `S³` over `(p, t) ∈ T² × ℝ`. -/
 def kleinRepSphere (q : T2 × ℝ) : S3 :=
   kleinSphere ((addCircleRep q.1.1, addCircleRep q.1.2), q.2)
 
@@ -178,7 +154,6 @@ theorem sq_sub_sq_kleinRepSphere (q : T2 × ℝ) :
     (lensPair (kleinRepSphere q)).1 ^ 2 - (lensPair (kleinRepSphere q)).2 ^ 2 ≠ 0 :=
   sq_sub_sq_kleinSphere _
 
-/-- **The Klein parametrisation** `T² × ℝ → L(4, -1)`. -/
 def kleinTheta (q : T2 × ℝ) : mobiusLens.{u}.Carrier :=
   lensUp (mobiusLensGroup.projection (kleinRepSphere q))
 
@@ -191,7 +166,6 @@ theorem kleinTheta_coe (q : (ℝ × ℝ) × ℝ) :
   left
   rw [modelPoint_kleinSphere, modelPoint_kleinRepSphere]
 
-/-- The covering `ℝ² × ℝ → T² × ℝ`. -/
 theorem isLocalDiffeomorph_kleinCover :
     IsLocalDiffeomorph ((𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)).prod 𝓘(ℝ, ℝ))
       ((𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)).prod 𝓘(ℝ, ℝ)) ∞
@@ -219,7 +193,6 @@ theorem toCircle_half :
   rw [show (2 * π * (1 / 2 : ℝ) : ℝ) = π by ring]
   exact Complex.exp_pi_mul_I
 
-/-- **Klein deck invariance** of the parametrisation. -/
 theorem kleinTheta_deck (p : T2) (t : ℝ) :
     kleinTheta.{u} ((p.1 + ((1 / 2 : ℝ) : AddCircle (1 : ℝ)), -p.2), -t) = kleinTheta.{u} (p, t) := by
   rw [kleinTheta, kleinTheta]
@@ -236,7 +209,6 @@ theorem mobiusBundleFunction_lensUp (x : S3) :
     mobiusBundleFunction.{u} (lensUp (mobiusLensGroup.projection x)) =
       bundleQuartic (lensPair x) := rfl
 
-/-- `kleinTheta (p, t)` lies in the twisted `I`-bundle `{Q ≤ 0}` exactly when `|t| ≤ 1`. -/
 theorem mobiusBundleFunction_kleinTheta_nonpos_iff {q : T2 × ℝ} :
     mobiusBundleFunction.{u} (kleinTheta q) ≤ 0 ↔ |q.2| ≤ 1 := by
   rw [kleinTheta, mobiusBundleFunction_lensUp,
@@ -248,8 +220,6 @@ theorem mobiusBundleFunction_kleinTheta_nonpos_iff {q : T2 × ℝ} :
   rw [hA, norm_joukowski_le_three_iff (kleinU_ne_zero (Circle.coe_ne_zero _) q.2),
     kleinT_kleinU (Circle.norm_coe _)]
 
-/-! ### The inverse map `L(4, -1) → TotalSpace F V` -/
-
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   {EB : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB] {HB : Type*} [TopologicalSpace HB]
   {IB : ModelWithCorners ℝ EB HB}
@@ -258,10 +228,8 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   [∀ b, NormedAddCommGroup (V b)] [∀ b, InnerProductSpace ℝ (V b)]
   [FiberBundle F V] [VectorBundle ℝ F V]
 
-/-- The Klein deck map `(x, y) ↦ (x + ½, -y)` of the torus. -/
 def kleinDeck (p : T2) : T2 := (p.1 + ((1 / 2 : ℝ) : AddCircle (1 : ℝ)), -p.2)
 
-/-- On model points `(z, u)`: `kleinT u • ν (circleArg z, circleArg u)`. -/
 def kleinCoordMap (ν : T2 → TotalSpace F V) (m : ℂ × ℂ) : TotalSpace F V :=
   rankOneParam ν ((circleArg m.1, circleArg m.2), kleinT m.2)
 
@@ -275,7 +243,6 @@ theorem kleinCoordMap_deck (ν : T2 → TotalSpace F V)
   rw [circleArg_neg h1, circleArg_inv h2, kleinT_inv]
   exact rankOneParam_deck ν kleinDeck hνneg (circleArg m.1, circleArg m.2) (kleinT m.2)
 
-/-- The map on `S³` (a constant off the model region). -/
 def kleinSphereMap (ν : T2 → TotalSpace F V) (x : S3) : TotalSpace F V :=
   if (lensPair x).1 ^ 2 - (lensPair x).2 ^ 2 = 0 then ν (0, 0)
   else kleinCoordMap ν (modelPoint (lensPair x))
@@ -309,7 +276,6 @@ theorem kleinSphereMap_invariant (ν : T2 → TotalSpace F V)
     · rw [modelPoint_lensUnitAction_of_sq_eq_neg_one h2,
         kleinCoordMap_deck ν hνneg (modelFibrePoint_ne_zero hx0) (modelAnnulusPoint_ne_zero hx0)]
 
-/-- **The inverse map** `L(4, -1) → TotalSpace F V`. -/
 def kleinLensMap (ν : T2 → TotalSpace F V)
     (hνneg : ∀ p, ν (kleinDeck p) = ⟨(ν p).proj, -(ν p).2⟩) (y : mobiusLens.{u}.Carrier) :
     TotalSpace F V :=

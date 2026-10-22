@@ -14,26 +14,26 @@ noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Topology.Manifold
-open GC.Endpoint Bundle Manifold Set
+open DifferentialGeometry.Topology.ThreeManifold Bundle Manifold Set
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.Hyperbolic
 
 local instance cuspWarpedCircleHausdorff : T2Space Circle := inferInstance
 
-local instance cuspWarpedTorusHausdorff : T2Space Torus :=
+local instance cuspWarpedTorusHausdorff : T2Space Topology.Torus :=
   inferInstanceAs (T2Space (Circle × Circle))
 
 local instance cuspWarpedHalfSpaceHausdorff : T2Space (EuclideanHalfSpace 1) :=
   inferInstanceAs (T2Space {x : EuclideanSpace ℝ (Fin 1) | 0 ≤ x 0})
 
 local instance cuspWarpedHalfSpaceProdHausdorff : T2Space CuspHalfSpace :=
-  inferInstanceAs (T2Space (Torus × EuclideanHalfSpace 1))
+  inferInstanceAs (T2Space (Topology.Torus × EuclideanHalfSpace 1))
 
 private abbrev realBaseCuspModel := 𝓘(ℝ, ℝ).prod torusModel
 
 private def positiveHeightDiffeomorph :
-    PartialDiffeomorph halfCollarModel realBaseCuspModel CuspHalfSpace (ℝ × Torus) ∞ where
+    PartialDiffeomorph halfCollarModel realBaseCuspModel CuspHalfSpace (ℝ × Topology.Torus) ∞ where
   toFun p := (p.2.val 0, p.1)
   invFun q := (q.2, halfSpaceOneLift q.1)
   source := {p | 0 < p.2.val 0}
@@ -87,10 +87,10 @@ private theorem cusp_curvature_positiveHeight (H : HyperbolicCusp)
         H.metric.inner p v w ^ 2) := by
   have hf : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ∞ (fun r : ℝ => Real.exp (-r / 2)) :=
     (Real.contDiff_exp.comp (contDiff_id.neg.div_const 2)).contMDiff
-  let G : SmoothRiemannianMetric realBaseCuspModel (ℝ × Torus) :=
+  let G : SmoothRiemannianMetric realBaseCuspModel (ℝ × Topology.Torus) :=
     (euclideanMetric (E := ℝ)).warpedProduct H.torusMetric
       (fun r => Real.exp (-r / 2)) hf (fun r => Real.exp_pos (-r / 2))
-  have hG (q : ℝ × Torus) (a b : TangentSpace realBaseCuspModel q) :
+  have hG (q : ℝ × Topology.Torus) (a b : TangentSpace realBaseCuspModel q) :
       G.inner q a b = a.1 * b.1 + Real.exp (-q.1) * H.torusMetric.inner q.2 a.2 b.2 := by
     rw [SmoothRiemannianMetric.warpedProduct_inner, euclideanMetric_inner,
       exp_neg_half_sq]
@@ -112,9 +112,6 @@ private theorem cusp_curvature_positiveHeight (H : HyperbolicCusp)
     G H.torusMetric hG H.torus_flat]
   rw [← hmet q v v, ← hmet q w w, ← hmet q v w]
 
-/-- The original cusp metric has sectional curvature `-1/4`, including at
-height zero. This derives the identity from its metric formula and the flat
-torus fiber, without using the inherited cusp curvature admission. -/
 theorem HyperbolicCusp.metricRm04StandardAt_eq_neg_quarter_gram (H : HyperbolicCusp)
     (p : CuspHalfSpace) (v w : TangentSpace halfCollarModel p) :
     metricRm04StandardAt H.metric p v w w v =
@@ -144,7 +141,7 @@ theorem HyperbolicCusp.metricRm04StandardAt_eq_neg_quarter_gram (H : HyperbolicC
       (halfCollarModel.interior CuspHalfSpace) := by
     intro q hq
     change q ∈ (torusModel.prod (𝓡∂ 1)).interior
-      (Torus × EuclideanHalfSpace 1) at hq
+      (Topology.Torus × EuclideanHalfSpace 1) at hq
     rw [ModelWithCorners.interior_prod] at hq
     have ht : (𝓡∂ 1).IsInteriorPoint q.2 := hq.2
     have hpos : 0 < q.2.val 0 := by

@@ -10,8 +10,6 @@ open scoped Topology ContDiff Manifold
 
 namespace DifferentialGeometry.Geometry
 
-/-- The actual interior critical values of a Morrey disk are countable. This
-allows boundary accumulation and asserts no global finiteness or boundary rank. -/
 theorem IsMorreyDisk.countable_interior_critical_values
     {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]

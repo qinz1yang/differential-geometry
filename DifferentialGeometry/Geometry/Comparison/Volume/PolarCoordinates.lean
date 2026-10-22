@@ -886,7 +886,6 @@ theorem lintegral_polarJacobian_minimizingInterior
   run_tac do Lean.logInfo m!"PTR_PROFILE_HEADLINE_END {(← IO.monoMsNow)}"
   exact hprofile
 
-
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem riemannianVolumeMeasure_eq_map_normalPolarMap

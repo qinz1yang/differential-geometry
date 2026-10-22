@@ -1,22 +1,14 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusMappingClass
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusBigonRegular
 
-/-!
-# Regular heights and bigons on the torus
-
-Chapter 6, packet K08, lane MC2. A height `s` is regular for `φ` when the height of `φ` along
-the first circle has nonzero derivative at every point of the level `s`. Regular heights exist
-(and are dense), and the level set of a regular height is finite.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 open Set
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 def IsRegularHeight (φ : TDiff) (s : Circle) : Prop :=
   ∀ z, heightOnCircle φ z = s → mfderiv (𝓡 1) (𝓡 1) (heightOnCircle φ) z ≠ 0
@@ -40,4 +32,4 @@ theorem IsRegularHeight.finite {φ : TDiff} {s : Circle} (hs : IsRegularHeight �
     {z | heightOnCircle φ z = s}.Finite :=
   circle_finite_fiber_of_regular (contMDiff_heightOnCircle φ) hs
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

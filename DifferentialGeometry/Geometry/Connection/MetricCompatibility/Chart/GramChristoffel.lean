@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Operator.Hessian.TraceFormula
-open DifferentialGeometry.Geometry.Operator
 
+open DifferentialGeometry.Geometry.Operator
 
 noncomputable section
 

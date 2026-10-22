@@ -150,7 +150,6 @@ theorem leviCivita_prod
       leviCivitaConnectionOfMetric h Ws x.2 (Y x.2))
   exact leviCivita_productVectorField_apply g h Zs Ws x (X x.1, Y x.2)
 
-
 theorem connectionForm_leviCivita_prod_of_mem (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric J N)
     (p : M × N) {q : M × N}
     (hq : q ∈ (trivializationAt (E × F) (TangentSpace (I.prod J)) p).baseSet)

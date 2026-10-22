@@ -8,9 +8,8 @@ import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 set_option autoImplicit false
 noncomputable section
 open Set Metric Schoenflies DifferentialGeometry.Topology DifferentialGeometry.Topology.PlanarJordan
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-/-- Standard identification `ℂ ≃ₜ Plane`. -/
 def planeHomeo_CPP2 : ℂ ≃ₜ Plane := Complex.orthonormalBasisOneI.repr.toHomeomorph
 
 theorem planeHomeo_norm_CPP2 (z : ℂ) : ‖planeHomeo_CPP2 z‖ = ‖z‖ :=
@@ -24,7 +23,6 @@ theorem planeHomeo_symm_ne_zero_CPP2 {x : Plane} (hx : x ≠ 0) : planeHomeo_CPP
   apply hx
   rw [← planeHomeo_CPP2.apply_symm_apply x, h, planeHomeo_zero_CPP2]
 
-/-- Round circles are Jordan curves. -/
 theorem isJordanCurve_sphere_CPP2 {r : ℝ} (hr : 0 < r) : IsJordanCurve (sphere (0 : Plane) r) := by
   have hJ : IsJordanCurve (sphere (0 : Plane) 1) := by
     simpa only [Subtype.range_coe] using isJordanCurve_range_of_isEmbedding_circle
@@ -55,7 +53,6 @@ theorem unit_mem_CPP2 {z : ℂ} (hz : z ≠ 0) : z / (‖z‖ : ℂ) ∈ Submono
   rw [mem_sphere_zero_iff_norm, norm_div, Complex.norm_real, norm_norm]
   exact div_self (norm_ne_zero_iff.mpr hz)
 
-/-- Unit direction of a complex number (junk value `1` at `0`). -/
 def dirOf_CPP2 (z : ℂ) : Circle :=
   if hz : z = 0 then 1 else ⟨z / (‖z‖ : ℂ), unit_mem_CPP2 hz⟩
 
@@ -82,4 +79,4 @@ theorem continuous_dirOf_comp_CPP2 {X : Type*} [TopologicalSpace X] {f : X → �
   exact hf.div (Complex.continuous_ofReal.comp hf.norm) (fun x => by
     exact_mod_cast norm_ne_zero_iff.mpr (h0 x))
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

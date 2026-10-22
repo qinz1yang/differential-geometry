@@ -1,9 +1,7 @@
 import DifferentialGeometry.Geometry.Exponential.GaussLemma.Basic
-
-
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Metric.Instances
-open DifferentialGeometry.Geometry.Curvature
 
+open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 

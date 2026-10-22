@@ -4,7 +4,7 @@ import DifferentialGeometry.Analysis.ODE.Gronwall.Integrable
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle Manifold MeasureTheory Set DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Analysis.ODE
@@ -82,4 +82,4 @@ theorem forward_unique_of_uniform_bounds_of_integrable_energy
   exact metric_eq_of_energy_zero_noncompact (I := I) g₁ g₂
     (dens_continuous (I := I) g₁ g₂ t) (hden t ht) hEt
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

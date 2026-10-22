@@ -1,17 +1,13 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.ExteriorWindowBasic
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.CompactPatchMain
 
-/-!
-# CP1-D7 (3): smooth survivor families over open sets
--/
-
 set_option autoImplicit false
 noncomputable section
-open Set Manifold DifferentialGeometry DifferentialGeometry.Topology GC.Topology
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology GC.Surgery GC.LongTime
+open Set Manifold DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.RicciFlow.Surgery DifferentialGeometry.RicciFlow.LongTime
 open DifferentialGeometry.Geometry.Hyperbolic
 open scoped Manifold ContDiff
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 theorem contMDiff_carrierHomeo_CPD7 {A B : OrientedThreeStage.{u}} (h : A = B) :
@@ -37,7 +33,6 @@ variable {P : OrientedThreeStage.{u}} {g : P.Metric} (T : ObservationTower P g)
   {H : FiniteVolumeHyperbolicModel.{u}} (T₀ : ℝ)
   (m : ∀ t : ℝ, T₀ ≤ t → H.Carrier → (postStage T t).Carrier)
 
-/-- a local datum that is smooth in `(t, y)` on the open time set `J` and the set `U` -/
 structure SmoothDatum_CPD7 (N : ℕ) (J : Set ℝ) (U : Set H.Carrier)
     (F L : Fin ((T.history N).eventCount + 1)) (hFL : F ≤ L) extends
     LocalDatum_CPD6 T T₀ m N J U F L hFL where
@@ -66,7 +61,6 @@ def SmoothDatum_CPD7.restrictRange {N : ℕ} {J : Set ℝ} {U : Set H.Carrier}
   isOpen_J := D.isOpen_J
   smooth := (contMDiff_restrictDom_CPD7 (T.history N) hFL hFL' hF hL).comp_contMDiffOn D.smooth
 
-/-- gluing over a family of open sets -/
 def SmoothDatum_CPD7.glue {κ : Type*} [Nonempty κ] {N : ℕ} {J : Set ℝ} (U : κ → Set H.Carrier)
     (hU : ∀ k, IsOpen (U k))
     {F L : Fin ((T.history N).eventCount + 1)} {hFL : F ≤ L}
@@ -113,13 +107,12 @@ end Datum
 
 section Patch
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {Hm : FiniteVolumeHyperbolicModel.{u}} {T₀ : ℝ} {α : ℝ → ℝ}
   {domain : ℝ → TopologicalSpace.Opens Hm.Carrier}
   {f : (t : ℝ) → T₀ ≤ t → Hm.Carrier → (postStage F.observation t).Carrier}
   {t₀ : ℝ} {x₀ : Hm.Carrier}
 
-/-- the smooth datum of a patch over the open time set `(a, b) ∩ (T₀, ∞)` and its neighbourhood -/
 def patchSmoothDatum_CPD7 (p : PersistentModelPatch F Hm T₀ α domain f t₀ x₀)
     (N : ℕ) (hnN : p.n ≤ N) :
     SmoothDatum_CPD7 F.observation T₀ f N (Ioo p.a p.b ∩ Ioi T₀)
@@ -139,5 +132,4 @@ def patchSmoothDatum_CPD7 (p : PersistentModelPatch F Hm T₀ α domain f t₀ x
 
 end Patch
 
-
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

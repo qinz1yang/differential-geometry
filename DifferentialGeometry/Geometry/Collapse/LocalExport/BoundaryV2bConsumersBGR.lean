@@ -3,27 +3,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryFc43RowOfChain
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspFrontSlimFibreApplicationsBGR
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimBaseDomainBGR
 
-/-!
-# The row consumers on the whole-fibre layer v2b (S-BCG-ROWS2 G31)
-
-Lead decision 2026-10-05 20:4x (relayed by O-WF): the frozen
-`BoundaryWholeFiberSpecV2.source_buffered` (sources in `{D > 10}`) is unprovable; the named revision
-for text v3.2 is v2b (`BoundaryWholeFiberSpecV2b`, sources in `{D > 5}`,
-LE/BoundaryInterfaceFibresV2b.lean, lane O-WF). The production A4 gives v2b. Every consumer of this
-lane that takes the whole-fibre layer uses it only through its charts and the derived fibre types,
-so it is re-stated here on v2b (same proofs, the exits `circle_fibre_OWF`, `slim_fibre_OWF`,
-`edge_fibre_OWF`):
-
-* `isPreconnected_*_V2b_BGR` (circle / slim whole fibres), **`face_saturated_actual_V2b_BGR`**,
-  `M₁_saturated_of_defining_V2b_BGR`, **`M₁_saturated_unconditional_V2b_BGR`** (BCG07 F4d);
-* `slim_isolation_V2b_BGR`, **`cuspFront_eq_slimFibre_direct_V2b_BGR`** (F5),
-  `cuspFront_image_eq_singleton_V2b_BGR`;
-* **`relFrontier_slimBaseDomain_of_chain_V2b_BGR`** (D₃ regularity input of BCF01 G1a);
-* **`fc43_row_V2b_BGR`**, **`fc43_row_of_chain_V2b_BGR`** (FC43 on a non-empty chain with an A4
-  output).
-Not ported (take Z / `face_param`): the F5z chain (`zeroFace_eq_slimFibre_BGR`, G19 / G23).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -31,8 +10,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -60,7 +39,6 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {Ξ Sg eg c cw : Fin 3 → ℝ} {bcut bder κ : ℝ}
   {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ} {Bs : BoundaryGaf02BasesV2 C}
 
-/-- **Whole slim fibres are preconnected** (`≃ₜ S²` or `≃ₜ T²`). -/
 theorem isPreconnected_slimFibre_V2b_BGR (WF : BoundaryWholeFiberSpecV2b C Bs) {y : _}
     (hy : y ∈ Bs.base 2) : IsPreconnected (Bs.fibre 2 y) := by
   rw [isPreconnected_iff_preconnectedSpace]
@@ -73,13 +51,11 @@ theorem isPreconnected_slimFibre_V2b_BGR (WF : BoundaryWholeFiberSpecV2b C Bs) {
     exact e.symm.surjective.denseRange.preconnectedSpace e.symm.continuous
   · exact e.symm.surjective.denseRange.preconnectedSpace e.symm.continuous
 
-/-- **Whole circle fibres are preconnected** (`≃ₜ S¹`). -/
 theorem isPreconnected_circleFibre_V2b_BGR (WF : BoundaryWholeFiberSpecV2b C Bs) {y : _}
     (hy : y ∈ Bs.base 0) : IsPreconnected (Bs.fibre 0 y) := by
   obtain ⟨e⟩ := WF.circle_fibre_OWF y hy
   exact isPreconnected_of_homeomorph_BGR e
 
-/-- **The whole circle and slim fibres of the v2 bases are preconnected.** -/
 theorem isPreconnected_fibre_V2b_BGR (WF : BoundaryWholeFiberSpecV2b C Bs) {st : Fin 3}
     (hst : st ≠ 1) {y : _} (hy : y ∈ Bs.base st) : IsPreconnected (Bs.fibre st y) := by
   fin_cases st
@@ -99,17 +75,10 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
 
-
-
 namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-/-- **`face_saturated`** (BCG07 F4d, the field of `BoundaryActualZeroDomains_BIFc`, verbatim): a
-point of the saturated frontier carrier `⋃ faces ∪ ⋃ fronts` has its whole `f_st`-fibre in the
-carrier (`π_j` retains the whole zero and boundary blocks), the carrier is disjoint from the
-interior of `⋃ Z_k ∪ C_∂`, and the circle / slim fibres are connected (ZSP03). Premises: the
-analytic half `Zd` of the actual zero domains (ZSP02, G22) and E4's `r_∂` block with `θ < 1/100`. -/
 theorem face_saturated_actual_V2b_BGR {Bs : BoundaryGaf02BasesV2 C.toChain}
     (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) (Zd : BoundaryZeroDefining_BIFc C.toChain)
     {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
@@ -162,8 +131,6 @@ theorem face_saturated_actual_V2b_BGR {Bs : BoundaryGaf02BasesV2 C.toChain}
     rw [hf] at hj ⊢
     exact C.toChain.cuspFront_saturated_BIF st i hj hxr
 
-/-- **F4d `M₁_saturated`** (frozen v3.1 statement verbatim) from the analytic half only: for
-`st ≠ 1`, `M₁ ∩ X_st` is the whole `f_st`-preimage of its image in `X_st`. -/
 theorem M₁_saturated_of_defining_V2b_BGR {Bs : BoundaryGaf02BasesV2 C.toChain}
     (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) (Zd : BoundaryZeroDefining_BIFc C.toChain)
     {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
@@ -181,8 +148,6 @@ theorem M₁_saturated_of_defining_V2b_BGR {Bs : BoundaryGaf02BasesV2 C.toChain}
     exact ⟨C.face_saturated_actual_V2b_BGR WF Zd hrd hrd4 hrdc hprem hθ st hst p hpX q hqX hpq.symm
       hpM, hqX⟩
 
-/-- **F4d on the enhanced chain, unconditional** (premises: `εr < 1/2` of ZSP02, E4's `r_∂` block,
-`θ < 1/100`; inputs: the v2 bases and the whole-fibre layer). -/
 theorem M₁_saturated_unconditional_V2b_BGR {Bs : BoundaryGaf02BasesV2 C.toChain}
     (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) (hεr : εr < 1 / 2) {rd : ℝ} (hrd : 0 < rd)
     (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
@@ -194,7 +159,6 @@ theorem M₁_saturated_unconditional_V2b_BGR {Bs : BoundaryGaf02BasesV2 C.toChai
   obtain ⟨Zd⟩ := C.exists_boundaryZeroDefining_BGR hεr
   exact C.M₁_saturated_of_defining_V2b_BGR WF Zd hrd hrd4 hrdc hprem hθ
 
-/-- **`X₃ ∩ f₃⁻¹(D₃) = M₁ ∩ X₃`** (the slim base domain `D₃ = f₃(M₁ ∩ X₃)`), unconditional. -/
 theorem slimSource_inter_preimage_unconditional_V2b_BGR {Bs : BoundaryGaf02BasesV2 C.toChain}
     (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) (hεr : εr < 1 / 2) {rd : ℝ} (hrd : 0 < rd)
     (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
@@ -204,7 +168,6 @@ theorem slimSource_inter_preimage_unconditional_V2b_BGR {Bs : BoundaryGaf02Bases
       C.toChain.M₁_BIFc ∩ Bs.source 2 :=
   (C.M₁_saturated_unconditional_V2b_BGR WF hεr hrd hrd4 hrdc hprem hθ 2 (by decide)).symm
 
-/-- slim isolation, chart cases combined. -/
 theorem slim_isolation_V2b_BGR {Bs : BoundaryGaf02BasesV2 C.toChain}
     (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) {Fd : W.Carrier → ℝ}
     (hFd : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ Fd) {cc : ℝ} {p : W.Carrier} (hpX : p ∈ Bs.source 2)
@@ -223,8 +186,6 @@ theorem slim_isolation_V2b_BGR {Bs : BoundaryGaf02BasesV2 C.toChain}
       (by rw [finrank_euclideanSpace_fin, Module.finrank_prod, finrank_euclideanSpace_fin]) hFd hfib
       hsat hpX rfl hreg
 
-/-- **F5 without `Z`: a cusp front meeting `X₃` is ONE whole slim fibre** (frozen v3.1 F5 with the
-premises of E4; the zero domains of `C.E` do not occur). -/
 theorem cuspFront_eq_slimFibre_direct_V2b_BGR {Bs : BoundaryGaf02BasesV2 C.toChain}
     (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
     (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
@@ -273,8 +234,6 @@ section
 
 variable {Bs : BoundaryGaf02BasesV2 C.toChain}
 
-/-- **A cusp front meeting `X₃` has ONE base point**: `f₃(H_b ∩ X₃) = {y}` with `y ∈ B₃` (the cusp
-half of the finiteness of `f₃(∂M₁ ∩ X₃)`, BCF01 G1a input (a)). -/
 theorem cuspFront_image_eq_singleton_V2b_BGR (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) {rd : ℝ}
     (hrd : 0 < rd) (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
@@ -299,9 +258,6 @@ theorem cuspFront_image_eq_singleton_V2b_BGR (WF : BoundaryWholeFiberSpecV2b C.t
 
 end
 
-/-- **`D₃ ∖ int_{B₃} D₃ ⊆ f₃(∂M₁ ∩ X₃)` on the enhanced chain** (properness of `f₃|X₃` and the
-saturation of `M₁`, `face_saturated_actual_V2b_BGR`; premises `hεr : εr < 1/2` of ZSP02 and
-E4's). -/
 theorem relFrontier_slimBaseDomain_of_chain_V2b_BGR {Bs : BoundaryGaf02BasesV2 C.toChain}
     (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) (hεr : εr < 1 / 2) {rd : ℝ} (hrd : 0 < rd)
     (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
@@ -314,13 +270,6 @@ theorem relFrontier_slimBaseDomain_of_chain_V2b_BGR {Bs : BoundaryGaf02BasesV2 C
     (Bs.proper 2) C.toChain.isClosed_M₁_BCF fun p hp q hq hpq hpM =>
     C.face_saturated_actual_V2b_BGR WF Zd hrd hrd4 hrdc hprem hθ 2 (by decide) p hp q hq hpq hpM
 
-/-- **FC43, assembly form** on the enhanced chain `C` (A2's output) and an A4 output `(Bs, WF)`:
-(FC43 block) the E-free collar block of the export packet for every boundary component;
-(BCG03) the A3 exits of `C` (smoothness of every stage, value errors `< c_k ρ`, derivative errors
-`< c_k`) and the whole circle / slim (`S²` or `T²`) / edge-disk fibres derived from `WF`;
-(BCG04) E1 (isolation, whole-block exit, segment) and E2 (derivative half on the tight band);
-(BCG06) the STRONG component exit and the two-branch geometric output. Premises: the `r_∂` block
-and `θ < 1/100`. -/
 theorem fc43_row_V2b_BGR {Bs : BoundaryGaf02BasesV2 C.toChain}
     (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
     (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
@@ -384,11 +333,6 @@ theorem fc43_row_V2b_BGR {Bs : BoundaryGaf02BasesV2 C.toChain}
 
 end BoundaryGaf02ChainE
 
-/-- **FC43 on a non-empty enhanced chain with an A4 output**: `h` is the conclusion of the
-production A2 v3 (a chain on `DP`), `hA4` the conclusion of A4 (v2 bases with the whole-fibre layer
-on every chain). The conclusion is `fc43_row_V2b_BGR`'s conjunction (FC43 collar block ∧ BCG03 (A3
-exits, fibre types of `WF`) ∧ BCG04 ∧ BCG06 strong exit) on one chain and one A4 output.
-Premises: the `r_∂` block and `θ < 1/100`. -/
 theorem fc43_row_of_chain_V2b_BGR
     (h : Nonempty (BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj))
     (hA4 : ∀ C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj,

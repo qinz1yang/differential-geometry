@@ -1,22 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPacketsBFRZJointBABIND
 import DifferentialGeometry.Geometry.Collapse.Inhabitants.DoubleCuspStandingSequenceInstApplications
 
-/-!
-# Consumer: T3B on BFRZ with the joint (BA) clauses on the double-cusp standing sequence (lane
-BCG2-BIND, G3)
-
-`lc88_boundary_packets_BFRZ_BA_doubleCusp_BIND` is the statement of
-`lc88_boundary_packets_BFRZ_BA_BIND` (generator `build-logs/scratch/BCG2-BIND/gen_g2.py`) with the
-two changes of lane BDRY-INST2's instances (as in
-`lc88_boundary_packets_BFRZ_eligible_doubleCusp_BC7C`): the derivative-control function is an
-OUTPUT `A` (positive everywhere) fixed before the thresholds, and the universally quantified
-sequence with its standing hypotheses becomes the double-cusp sequence
-`exists_doubleCusp_standing_sequence_ratio_INST` (connected universe-`0` carriers, two boundary
-components, volume collapse, derivative control with `A`, all at `δ_{n+1}`), followed by the whole
-conclusion — in particular BCG02's three joint (BA) clauses on the projection of the SAME final
-family `F` of an actual standing sequence, with NO counterfactual hypothesis.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -24,10 +8,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Analysis.Calculus
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Riemannian.Geodesic
@@ -184,12 +168,6 @@ private theorem lc88_prefix_imp_lc88
   refine ⟨εr, δ', Λ', hεr, hεr4, hεrcap, hδ', hΛ', ?_⟩
   exact f σC δStar γ βc γc Δ σE σS σc ε μ τ s b' s' Λ w b σs vs β ζ εr δ' Λ' h
 
-/-- **Consumer: T3B on BFRZ with the joint (BA) clauses on an actual standing sequence** (no
-counterfactual): one derivative-control function `A`, then the prefix of
-`lc88_boundary_packets_BFRZ_BA_BIND`; for every `0 < δ₀ ≤ δStar` the double-cusp sequence carries
-its whole conclusion (packet, scale, cusp certificates, ONE `F : LocalPacketsOnBFRZ` per
-orientation, every clause of T2B, product OR separation, and BCG02's three joint (BA) clauses on
-`F.forgetBFR_BFZD`) on one tail. -/
 theorem lc88_boundary_packets_BFRZ_BA_doubleCusp_BIND
     (K : ℕ) (hK : 10 ≤ K) {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν : 0 < ν)
     (hν1 : ν < 1 / 1000000) :
@@ -248,7 +226,6 @@ theorem lc88_boundary_packets_BFRZ_BA_doubleCusp_BIND
             ρ p < 2 * firstVolumeScale (g n) p (w / (2 * (1 + 2 * Λ⁻¹) ^ 3))) ∧
           (∀ (i : Fin P.cusp.count) (q : CuspHalfSpace), q.2.val 0 ≤ 96 →
             ρ ((P.cusp.collar i).toFun q) ≤ β 1 ^ 3 / 2000) ∧
-          -- BCUSP-1: the late `ρ` certificate and the cusp certificates B3–B5 on the SAME `P`, `ρ`
           (∀ r : ℝ, 0 < r →
             1000 * boundaryCounterexampleRatio δ₀ (n + 1) ^ 2 <
               w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (r / 4) ^ 2 →
@@ -265,7 +242,7 @@ theorem lc88_boundary_packets_BFRZ_BA_doubleCusp_BIND
               letI := (inducedMetricSpace (P.cusp.collar i).cusp.torusMetric).rescale
                 ((ρ ((P.cusp.collar i).toFun q₀))⁻¹ * Real.exp (-(q₀.2.val 0) / 2))
                 (mul_pos (inv_pos.mpr (hρpos _)) (Real.exp_pos _));
-              ∃ t₀ : Torus, t₀ = q₀.1 ∧ ∃ f : KleinerLottApprox ((P.cusp.collar i).toFun q₀)
+              ∃ t₀ : Topology.Torus, t₀ = q₀.1 ∧ ∃ f : KleinerLottApprox ((P.cusp.collar i).toFun q₀)
                   (WithLp.toLp 2 ((0 : ℝ), t₀)) βd,
                 (∀ x, (f.toFun x).fst = (P.height i x - P.height i ((P.cusp.collar i).toFun q₀)) /
                   ρ ((P.cusp.collar i).toFun q₀)) ∧
@@ -342,14 +319,12 @@ theorem lc88_boundary_packets_BFRZ_BA_doubleCusp_BIND
                 {x | ENNReal.ofReal 20 ≤ distanceToBoundary (W n) (g n) x}
                 {x | ENNReal.ofReal 20 < distanceToBoundary (W n) (g n) x}
                 {x | ENNReal.ofReal 35 ≤ distanceToBoundary (W n) (g n) x} oM,
-              -- ranks on U₀ = {D > 5}
               (∀ x : (W n).pieceInterior ⊤,
                 ENNReal.ofReal 5 < distanceToBoundary (W n) (g n) x →
                 scaledSplittingRank.{0, 0} (fun y : (W n).pieceInterior ⊤ => ρ y)
                     (fun y => hρpos y) β x =
                   @scaledSplittingRank.{0, 0} (W n).Carrier (inducedMetricSpace (g n)) ρ hρpos β
                     x) ∧
-              -- every per-centre consumer domain is an actual g-ball with the distances of W
               (∀ j : (W n).pieceInterior ⊤,
                 ENNReal.ofReal 10 < distanceToBoundary (W n) (g n) j →
                 Subtype.val '' Metric.ball j
@@ -359,14 +334,12 @@ theorem lc88_boundary_packets_BFRZ_BA_doubleCusp_BIND
                 ∀ y ∈ Metric.ball j ((2010000 + 2000000 * Δ + 400 * V + (β 1)⁻¹ + b⁻¹) * ρ j),
                   ∀ z ∈ Metric.ball j ((2010000 + 2000000 * Δ + 400 * V + (β 1)⁻¹ + b⁻¹) * ρ j),
                     riemannianEDistOf (g n) y.val z.val = edist y z) ∧
-              -- the zero balls are actual g-balls of W
               (letI := F.instMetricN
               letI := F.instChartedN
               letI := F.instMetricC
               ∀ z (hz : z ∈ F.zero.centres),
                 Subtype.val '' Metric.ball z (F.zero.zero z hz).radius =
                   riemannianBallOf (g n) z.val (F.zero.zero z hz).radius) ∧
-              -- weak-edge distance locality on the active edge domains
               (∀ j ∈ F.edge.centres, ∀ x ∈ Metric.ball j (200 * Δ * ρ j),
                 Metric.infDist x (closure {y : (W n).pieceInterior ⊤ |
                     @isEdgePoint.{0, 0} _ ((inducedMetricSpace ĝ).rescale (ρ y)⁻¹
@@ -375,7 +348,6 @@ theorem lc88_boundary_packets_BFRZ_BA_doubleCusp_BIND
                     x.val (@closure (W n).Carrier _ {y : (W n).Carrier |
                       @isEdgePoint.{0, 0} _ ((inducedMetricSpace (g n)).rescale (ρ y)⁻¹
                         (inv_pos.mpr (hρpos y))) y Δ b' s'})) ∧
-              -- weak-edge distance locality on the revised (active) edge domains
               (∀ j ∈ F.edgeB.centres, ∀ x ∈ Metric.ball j (200 * Δ * ρ j),
                 Metric.infDist x (closure {y : (W n).pieceInterior ⊤ |
                     @isEdgePoint.{0, 0} _ ((inducedMetricSpace ĝ).rescale (ρ y)⁻¹
@@ -384,23 +356,19 @@ theorem lc88_boundary_packets_BFRZ_BA_doubleCusp_BIND
                     x.val (@closure (W n).Carrier _ {y : (W n).Carrier |
                       @isEdgePoint.{0, 0} _ ((inducedMetricSpace (g n)).rescale (ρ y)⁻¹
                         (inv_pos.mpr (hρpos y))) y Δ b' s'})) ∧
-              -- BZ-1: the original-metric zero certificates of the producer v2 on `F.zero`
               (letI := F.instMetricN
               letI := F.instChartedN
               letI := F.instMetricC
-              -- (A6') enlarged zero curvature of the ORIGINAL metric
               (∀ c (hc : c ∈ F.zero.centres),
                 ∀ y ∈ riemannianBallOf (g n) c.val (400 * (F.zero.zero c hc).radius),
                 SectionalBoundedBelowAt (g n) y
                   (-((1 / 60) ^ 2 * ((F.zero.zero c hc).radius)⁻¹ ^ 2))) ∧
-              -- (I) `ĝ` is `g` on the enlarged zero balls
               (∀ c (hc : c ∈ F.zero.centres),
                 Subtype.val '' Metric.ball c (400 * (F.zero.zero c hc).radius) =
                   riemannianBallOf (g n) c.val (400 * (F.zero.zero c hc).radius) ∧
                 ∀ y ∈ Metric.ball c (400 * (F.zero.zero c hc).radius),
                   ∀ z ∈ Metric.ball c (400 * (F.zero.zero c hc).radius),
                     riemannianEDistOf (g n) y.val z.val = edist y z) ∧
-              -- (TD) test domains inside `B(c, 11 r_c)`
               (∀ c (hc : c ∈ F.zero.centres), ∀ q, (F.zero.zero c hc).radius / 10 ≤ dist c q →
                 dist c q ≤ 10 * (F.zero.zero c hc).radius →
                 (∀ x ∈ @Metric.ball _ ((inducedMetricSpace ĝ).rescale (ρ q)⁻¹
@@ -412,17 +380,15 @@ theorem lc88_boundary_packets_BFRZ_BA_doubleCusp_BIND
                       (inv_pos.mpr (F.zero.zero c hc).radius_pos)).rescale lam
                       hlam).toPseudoMetricSpace q ζ⁻¹,
                     x ∈ Metric.ball c (11 * (F.zero.zero c hc).radius)) ∧
-              -- (A3') LC62 for the points of `W`
               ∀ c (hc : c ∈ F.zero.centres), ∀ q : (W n).Carrier,
                 riemannianEDistOf (g n) c.val q ≤
                   ENNReal.ofReal (10 * (F.zero.zero c hc).radius) →
                 T / 20 ≤ (F.zero.zero c hc).radius / ρ q) ∧
-              -- T3: the labelled product alternative OR the separation of zero balls and collars
               (letI := F.instMetricN
               letI := F.instChartedN
               letI := F.instMetricC
               (∃ (i j : Fin P.cusp.count), i ≠ j ∧
-                ∃ D : Diffeomorph (torusModel.prod (𝓡∂ 1)) (W n).model (Torus × Icc (0 : ℝ) 1)
+                ∃ D : Diffeomorph (torusModel.prod (𝓡∂ 1)) (W n).model (Topology.Torus × Icc (0 : ℝ) 1)
                   (W n).Carrier ∞,
                   (∀ p, D p ∈ P.cusp.component i ↔ p.2.1 = 0) ∧
                     ∀ p, D p ∈ P.cusp.component j ↔ p.2.1 = 1) ∨
@@ -438,8 +404,6 @@ theorem lc88_boundary_packets_BFRZ_BA_doubleCusp_BIND
               Disjoint (⋃ z, ⋃ hz : z ∈ F.zero.centres,
                   riemannianBallOf (g n) z.val (F.zero.zero z hz).radius)
                 (⋃ i, tsupport (P.toBoundaryCollarPacket.block i)))) ∧
-              -- BCG2-BIND: BCG02 (BA) on the projection `F.forgetBFR_BFZD` of the SAME `F`
-              -- BCG02 at the circle references: value AND differential with ONE unit row (BCG-7 G6)
               (∀ (j : (W n).pieceInterior ⊤) (hj : j ∈ F.forgetBFR_BFZD.circle.centres)
                 (bb : Fin P.cusp.count),
                 (∃ x ∈ tsupport (P.toBoundaryCollarPacket.block bb),
@@ -464,8 +428,6 @@ theorem lc88_boundary_packets_BFRZ_BA_doubleCusp_BIND
                           c.coord) x u) 0| ≤
                       θ' * Real.sqrt ((scaleMetric ((ρ j)⁻¹ ^ 2)
                         (pow_pos (inv_pos.mpr (hρpos j)) 2) ĝ).inner x u u)) ∧
-              -- BCG02 at the REVISED (active) edge references `F.edgeB`: value AND differential
-              -- with ONE sign (BCG-7/BCG-8 G8)
               (∀ (j : (W n).pieceInterior ⊤) (hj : j ∈ F.forgetBFR_BFZD.edgeB.centres)
                 (bb : Fin P.cusp.count),
                 (∃ x ∈ tsupport (P.toBoundaryCollarPacket.block bb),
@@ -483,7 +445,6 @@ theorem lc88_boundary_packets_BFRZ_BA_doubleCusp_BIND
                       a * mvfderiv 𝓘(ℝ, E3) (F.forgetBFR_BFZD.edgeB.coord_BCG1 j hj) x u| ≤
                       θ' * Real.sqrt ((scaleMetric ((ρ j)⁻¹ ^ 2)
                         (pow_pos (inv_pos.mpr (hρpos j)) 2) ĝ).inner x u u)) ∧
-              -- BCG02 at the slim references: value AND differential with ONE sign (BCG-8 G9)
               ∀ (j : (W n).pieceInterior ⊤) (hj : j ∈ F.forgetBFR_BFZD.slim.centres)
                 (bb : Fin P.cusp.count),
                 (∃ x ∈ tsupport (P.toBoundaryCollarPacket.block bb),

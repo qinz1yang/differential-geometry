@@ -6,8 +6,8 @@ import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Equivalence.IntrinsicToCh
 import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Equivalence.Basic
 import Mathlib.Analysis.Normed.Operator.Compact.Basic
 import Mathlib.Topology.Sequences
-open DifferentialGeometry.Geometry.Operator
 
+open DifferentialGeometry.Geometry.Operator
 
 noncomputable section
 
@@ -196,7 +196,6 @@ private lemma exists_smooth_close_to_H1 (g : SmoothRiemannianMetric I M)
   rw [show smoothToH1Compl (I := I) (M := M) g s = q from hs_eq]
   rw [dist_eq_norm] at hs_close
   exact hs_close
-
 
 theorem H1ComplToLp_isCompactOperator (g : SmoothRiemannianMetric I M) :
     IsCompactOperator (H1ComplToLp (I := I) (M := M) g) := by

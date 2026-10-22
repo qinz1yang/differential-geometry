@@ -1,19 +1,11 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroSeparation
 
-/-!
-# Local scale control for boundary zero-ball exclusion
-
-The splitting-rank argument consumes scale control only at its actual collar point.
-Consequently BSA06's height-96 bound suffices: every witness in a meeting selected
-ball has height below 93. No extension of scale control to height 98 is needed.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set
-open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic GC.Endpoint GC.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
 open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.Geometry.Collapse

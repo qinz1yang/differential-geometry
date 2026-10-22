@@ -11,7 +11,7 @@ open scoped ContDiff NNReal
 open DifferentialGeometry.Geometry (pullbackMetricCoefficients)
 open DifferentialGeometry.CheegerGromovCompactness (MapCPConvergenceOn
   tendstoUniformlyOn_of_cPConvergence)
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 private theorem contDiffOn_partialDiffeomorph_transition
     {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -362,4 +362,4 @@ theorem mapCPConvergenceOn_of_isOpen_sUnion_eq
     exact hQO
   exact mapCPConvergenceOn_of_isCompact_subset_sUnion hSo hloc hQ hQS
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

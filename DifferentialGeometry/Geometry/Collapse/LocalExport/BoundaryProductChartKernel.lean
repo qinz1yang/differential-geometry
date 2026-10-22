@@ -5,22 +5,6 @@ import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingComposition
 import DifferentialGeometry.Topology.Manifold.ImmersionCriterionInteriorTarget
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBaseChartKernel
 
-/-!
-# G17 kernel (b): a smooth product chart from a proper submersion and ONE standard fibre
-(S-BAUG-D2)
-
-`exists_productChart_of_proper_submersion_BAUGD` (generic, chain-free): `N` a smooth
-boundaryless manifold (the interior `W°`), `g : N → ℝᵏ` smooth, `R ⊆ N` open with
-`g : R → ball b₀ ε` a proper surjective submersion, and a smooth embedding `ψ : F → N` of the
-standard fibre model onto the whole fibre `R ∩ g⁻¹{b₀}`. Then for some `0 < ε'` there is a smooth
-embedding `Φ : ℝᵏ × F → N` onto `R ∩ g⁻¹(ball b₀ ε')` with `g (Φ (x, z)) = univBall b₀ ε' x`:
-Ehresmann's local triviality (`ehresmann_local_triviality`, the regular fibre over `b₀`), the
-identification of `F` with that fibre through the smooth embedding `ψ`, a smooth parametrization
-of a small ball by `ℝᵏ` (`univBall`), and the swap `F × Q ≃ Q × F`. Closed twin:
-`local_trivial_of_proper_submersion_GAFD` (GAF07 Trivial), which stops at the fibre
-diffeomorphism `fibre × Q ≃ f⁻¹Q` and never produces the product chart over `ℝᵏ`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -39,8 +23,6 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensiona
   {N : Type} [TopologicalSpace N] [ChartedSpace HN N] [IsManifold I ∞ N] [T2Space N]
   [LocallyCompactSpace N] [SecondCountableTopology N]
 
-/-- **A smooth product chart from a proper submersion onto a ball and one standard fibre**
-(see the module docstring). -/
 theorem exists_productChart_of_proper_submersion_BAUGD {k : ℕ} (hk : 0 < k)
     (hdim : k < Module.finrank ℝ E)
     {EF : Type} [NormedAddCommGroup EF] [NormedSpace ℝ EF] [FiniteDimensional ℝ EF]
@@ -74,7 +56,6 @@ theorem exists_productChart_of_proper_submersion_BAUGD {k : ℕ} (hk : 0 < k)
   have hregF : ∀ x, fW x = y₀ → Surjective (mfderiv I (𝓡 k) fW x) := fun x _ => hregW x
   let _ := regularFiberChartedSpace fW y₀ hsm hregF
   have := regularFiberIsManifold fW y₀ hsm hregF
-  -- the whole fibre over `y₀` as a submanifold of `N`
   have hincl : IsSmoothEmbedding
       𝓘(ℝ, Fin (Module.finrank ℝ E - Module.finrank ℝ (EuclideanSpace ℝ (Fin k))) → ℝ) I ∞
       (Subtype.val ∘ Subtype.val : {x : V // fW x = y₀} → N) := by
@@ -90,7 +71,6 @@ theorem exists_productChart_of_proper_submersion_BAUGD {k : ℕ} (hk : 0 < k)
     rw [hψr]
     rintro x ⟨hxR, hxb⟩
     exact ⟨⟨⟨x, hxR⟩, Subtype.ext hxb⟩, rfl⟩
-  -- `ψ` lifted to the fibre: a smooth embedding onto the whole fibre
   let ψ' := hincl.lift ψ hrange_sub
   have hψ'emb : IsSmoothEmbedding IF
       𝓘(ℝ, Fin (Module.finrank ℝ E - Module.finrank ℝ (EuclideanSpace ℝ (Fin k))) → ℝ) ∞ ψ' :=
@@ -103,7 +83,6 @@ theorem exists_productChart_of_proper_submersion_BAUGD {k : ℕ} (hk : 0 < k)
     obtain ⟨w, hw⟩ := hz
     refine ⟨w, hincl.isEmbedding.injective ?_⟩
     exact (hincl.comp_lift hrange_sub w).trans hw
-  -- a ball around `b₀` inside the trivialized neighbourhood `Q`
   obtain ⟨ε', hε', hballQ⟩ : ∃ ε' > 0,
       ball b₀ ε' ⊆ (Subtype.val : O → EuclideanSpace ℝ (Fin k)) '' (Q : Set O) := by
     have hopen : IsOpen ((Subtype.val : O → EuclideanSpace ℝ (Fin k)) '' (Q : Set O)) :=
@@ -132,7 +111,6 @@ theorem exists_productChart_of_proper_submersion_BAUGD {k : ℕ} (hk : 0 < k)
   have hιQ : IsSmoothEmbedding (𝓡 k) (𝓡 k) ∞ ιQ := hj.isSmoothEmbedding_lift hcEmb (by decide) hcj
   have hjιQ : ∀ x, ((ιQ x : Q) : O).1 = OpenPartialHomeomorph.univBall b₀ ε' x :=
     fun x => hj.comp_lift hcj x
-  -- the trivialization restricted to `fibre × (small ball)`
   let U : TopologicalSpace.Opens V := ⟨fW ⁻¹' (Q : Set O), Q.isOpen.preimage hsm.continuous⟩
   have hΘemb : IsSmoothEmbedding
       ((𝓘(ℝ, Fin (Module.finrank ℝ E - Module.finrank ℝ (EuclideanSpace ℝ (Fin k))) → ℝ)).prod

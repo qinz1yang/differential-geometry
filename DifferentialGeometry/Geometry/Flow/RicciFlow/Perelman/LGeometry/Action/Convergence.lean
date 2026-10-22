@@ -15,7 +15,7 @@ namespace DifferentialGeometry.CheegerGromovCompactness
 open Filter MeasureTheory Set
 open scoped _root_.Manifold ContDiff _root_.Topology
 
-open PDE.RicciFlow.Perelman (lDensity lLength lSpeedSq lVelocity)
+open DifferentialGeometry.RicciFlow.Perelman (lDensity lLength lSpeedSq lVelocity)
 
 universe u uE uH
 
@@ -201,8 +201,8 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]
 variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H}
 
-open PDE.RicciFlow (SolutionOn)
-open PDE.RicciFlow.Perelman (lSpeedSq_contOn aestronglyMeasurable_lDensity)
+open DifferentialGeometry.RicciFlow (SolutionOn)
+open DifferentialGeometry.RicciFlow.Perelman (lSpeedSq_contOn aestronglyMeasurable_lDensity)
 open Geometry.Curvature (metricScalarAt)
 
 variable [I.Boundaryless]
@@ -229,7 +229,6 @@ private theorem density_ae_bound
   rw [norm_mul]
   exact mul_le_mul ((hCs ⟨s, hsIcc, rfl⟩).trans (le_max_left _ _))
     (hk s hsIcc) (norm_nonneg _) (le_max_right _ _)
-
 
 theorem FlowMetricConvergenceData.tendsto_lLength_map
     {X : PointedFlowSeq.{u, uE, uH} (I := I)}
@@ -477,7 +476,6 @@ theorem FlowMetricConvergenceData.tendsto_lLength_map
       infer_instance
     exact ⟨fun _ => C, integrable_const C, hC⟩
 
-
 end Geometric
 
 section Sobolev
@@ -485,7 +483,7 @@ section Sobolev
 open Bundle Function
 open scoped Interval
 
-open Analysis.Parabolic.TimeSobolev Geometry.Curvature PDE.RicciFlow PDE.RicciFlow.Perelman
+open Analysis.Parabolic.TimeSobolev Geometry.Curvature DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Perelman
 
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace Real E]
   [FiniteDimensional Real E]
@@ -838,14 +836,6 @@ theorem FlowMetricConvergenceData.lRegularizedAction_le_liminf_of_timeH1
         hOne _ (hGrowW hGrowAt)
       have hDiffR' : MDiffAt (alpha n) (r + a) := by
         simpa only [add_comm r a] using hDiffR
-      /- On the bump support the extension metric agrees with the source metric,
-      and the source metric pulls back to the ambient solution metric along the
-      comparison map. Composing these two equalities gives the chart-to-intrinsic
-      metric comparison used in the kinetic integral identity. The intrinsic
-      kinetic integrand is kept packaged as `kinFun` and the chart integrand as
-      `chartIntegrand`, so that the chart-to-intrinsic integral identity below
-      does not need to restate either full unfolded form. Both packagings are
-      definitional and leave the two integrals unchanged. -/
       have hExt := gSeqExt_inner_of_mem (I := I) Phi R bf hSrc hTgt
         (co.φ n) (T - (r + a) ^ 2) (alpha n (r + a)) hSource
         (lVelocity (I := I) (alpha n) (r + a))
@@ -1127,10 +1117,6 @@ theorem FlowMetricConvergenceData.lRegularizedAction_le_liminf_of_timeH1
   rw [hLimSplit]
   exact hSum
 where
-  /-- Weighted interval integrals of a uniformly convergent sequence of continuous
-  functions converge to the weighted integral of the limit. This isolates the
-  dominated-convergence step in the lower-semicontinuity proof for the regularized
-  action. -/
   lRegularizedAction_potential_integral_tendsto_of_tendstoUniformly
       {G : Nat → Real → Real} {g w : Real → Real} {a b : Real}
       (hw : ContinuousOn w (Icc a b))

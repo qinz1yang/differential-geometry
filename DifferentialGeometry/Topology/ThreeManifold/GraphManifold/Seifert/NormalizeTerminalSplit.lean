@@ -3,49 +3,16 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSpl
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.HopfSphere
 import DifferentialGeometry.Compat.Ch567.Topology.ThreeManifold.ConnectedSum.OppositeSumOrientation
 
-/-!
-# The strengthened split move from the capped surgery
-
-Chapter 5 plan P0, the backend of `MoveSplitTerminalRaw` (review 19 §6.2). Three steps.
-
-The terminal leaf `S² × S¹`. The product chart of `sphereTwoTimesCircleLift`, read through the
-universe lifts of the carrier and of the two-sphere (`sphereTwoSurfaceLift`), is a circle
-fibration of the whole universe-lifted carrier (`CircleFibration.ofProductDiffeomorph`), hence
-the one-piece raw presentation `sphereTwoTimesCircleUliftRawGraphPresentation`, the universe-`u`
-form of `sphereTwoTimesCircleRawGraphPresentation`. With the standard-factor proofs of `S² × S¹`
-and of its opposite this gives terminal presentations of both
-(`TerminalPresentation.sphereTwoTimesCircle`,
-`TerminalPresentation.nonempty_sphereTwoTimesCircle_opposite`).
-
-Oriented reconstruction. `FibreFillingSphereSurgery` gives `Q ≅ A # B` with
-`n_A + n_B + 1 = n` when the split sphere separates, and `Q ≅ A # S² × S¹` with `n_A + 1 = n`
-otherwise, by unoriented diffeomorphisms. If such a diffeomorphism reverses orientation,
-`Q ≅ A̅ # B̅` orientedly (`connectedSum_opposite`); opposite elementary presentations keep the
-count (`terminalBelow_of_complexity_lt`) and `S² × S¹` is terminal in both orientations. So the
-summands with an elementary presentation descend strictly and the `S² × S¹` summand is an
-immediate terminal leaf: `moveSplitTerminalRaw_of_fibreFillingSphereSurgery`.
-
-The capped surgery. For a linear split seam N2c's `exists_splitSeamSurgery` gives the explicit
-cut-cap transition along the split tube with its separating/non-separating dichotomy,
-`exists_cappedConditions` the avoidance of every other piece and every other seam collar, and
-`exists_cappedElementary_of_sideData` the capped elementary presentations with the seam counts
-`n_A + n_B + 1 = n` and `n′ + 1 = n`, from the capped solid tori `SideData` of the two sides;
-`TorusMappingClassLinear`, proved, linearizes every presentation. The only input left is the
-existence of `SideData`, the ledger item N4 (`exists_sideData`), which enters here as the
-explicit hypothesis `hN4` with exactly that statement: `fibreFillingSphereSurgery_of_sideData`
-and `moveSplitTerminalRaw_of_sideData`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 open Metric
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 attribute [local instance] uliftChartedSpace isManifold_ulift
 
@@ -66,9 +33,9 @@ def sphereTwoTimesCircleUliftRawGraphPresentation :
       ((topOpensDiffeomorph (I := 𝓡 3) sphereTwoTimesCircleLift.ulift.{0, u}.Carrier).trans
         sphereTwoTimesCircleUliftProduct))
 
-end GC.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 open ElementaryPresentation
 
@@ -157,4 +124,4 @@ theorem moveSplitTerminalRaw_of_sideData
     MoveSplitTerminalRaw.{u} :=
   moveSplitTerminalRaw_of_fibreFillingSphereSurgery (fibreFillingSphereSurgery_of_sideData hN4)
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

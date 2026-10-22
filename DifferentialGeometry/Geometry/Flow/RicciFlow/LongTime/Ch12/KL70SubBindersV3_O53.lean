@@ -1,34 +1,19 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.KL70C2Cone_O53
 
-/-!
-# CH12-O53, group 2: hKL v3 — the cone-end route with one escape-limit slot
-
-`[FROZEN v2] CH12-O53 hC2` (2).  `hNoEscPos_of_ABC_v3_O53` has the conclusion of
-`hNoEscPos_of_ABC_O38` / `hNoEscPos_of_ABC_v2_O51` (verbatim) and the slots
-* `hA1`, `hA2` verbatim (KL70SubBinders_O38);
-* `hE`: from the premises of B1 v3 (`[FROZEN] CH12-O51 G3`, incl. `¬ capPt` and `a1`, `a2`) the
-  escape limit of the rescaled slice slabs at the points `x i` (the inputs of
-  `slice_b12_of_escape_limit_O47`) together with the local volume test and the backward traces
-  that `hC2_O53` needs.
-The B1/B2 data (`escape_ray_necks_O47`, `escape_sec_nonneg_O47`), B3 (`cone_end_of_ray_necks_O39`)
-and C2 (`hC2_O53`) are theorems on this route; hC1 is not consumed (finding F3).  Profile inputs:
-`P2_O2 Hp Ctime` and the neck tolerance `heps` at `alpha = 1/4000000`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Topology
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian Set Filter Topology
 open DifferentialGeometry.Integral.Measure DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Perelman
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff ENNReal NNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -41,12 +26,10 @@ private local instance {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingS
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {δ : ℝ → ℝ}
 
-/-- **hKL v3** (cone-end route): hA1, hA2 and the escape-limit slot `hE`; pure composition with
-`hC2_O53`. -/
-theorem hNoEscPos_of_ABC_v3_O53 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
+theorem hNoEscPos_of_ABC_v3_O53 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (capPt : ℝ → ∀ s : RegularSlice F.observation, s.stage.Carrier → Prop)
     (Ctime : ℝ≥0) (hP2 : P2_O2 Hp Ctime)
     (heps : 13000 * (13000 * Hp.epsilon) ≤
@@ -277,4 +260,4 @@ theorem hNoEscPos_of_ABC_v3_O53 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
     heps hrho f hf r hr hrlim Pl Fc Mc hcan hradial hcompact hcapture hlower zz hfinite hdist hhigh
     hQlim σ hκ hσlim hloc htrace
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

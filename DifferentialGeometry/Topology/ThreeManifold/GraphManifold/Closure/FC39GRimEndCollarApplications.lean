@@ -1,14 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GRimEndCollar
 
-/-!
-# FC39 GROUP G, RIMBOX route B: consumer of the polar end collar
-
-Lane FC39-G-RIMBOX. `exists_polarEndDisk_GRIM`: the re-parametrized end disk `D = ι₀ ∘ d` is a
-smooth injective immersion with the SAME image as `ι₀` (the actual end disk), polar near the rim
-(`T (D w) = c + κ (‖w‖ − 1)`), and equal to the two-sided collar on the inner side — exactly the end
-disk input of the flow handle (`exists_flowHandle_polar_GRIM`, with `B = c − T`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -17,7 +8,7 @@ open Set Function
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.Morse
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 local instance diskChartsECA_GRIM : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
@@ -28,8 +19,6 @@ local instance diskSmoothECA_GRIM : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=
 variable {H Y : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ (MorseModel 3) H}
   [I.Boundaryless] [TopologicalSpace Y] [ChartedSpace H Y] [IsManifold I ∞ Y] [T2Space Y]
 
-/-- **The polar end disk**: same image as the old end disk, polar near the rim, equal to the
-two-sided collar on the inner side. -/
 theorem exists_polarEndDisk_GRIM {g T : Y → ℝ} (hg : ContMDiff I 𝓘(ℝ, ℝ) ∞ g)
     (hT : ContMDiff I 𝓘(ℝ, ℝ) ∞ T) (hgr : ∀ y, g y = 0 → mfderiv I 𝓘(ℝ, ℝ) g y ≠ 0)
     (ι₀ : ClosedCell 2 → Y) (hι₀ : ContMDiff (𝓡∂ 2) I ∞ ι₀) (hι₀inj : Injective ι₀)
@@ -65,4 +54,4 @@ theorem exists_polarEndDisk_GRIM {g T : Y → ℝ} (hg : ContMDiff I 𝓘(ℝ, �
       exact ⟨by linarith, by linarith [w.2]⟩
     exact (hCT _ hz).2
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

@@ -2,32 +2,13 @@ import DifferentialGeometry.Geometry.Fibration.ActualStageChainChartTools
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainPatches
 import DifferentialGeometry.Geometry.Fibration.ActualInnerSections
 
-/-!
-# GAF02 BASES on the chain: CGP06 and CGP07 for the circle charts (stage one)
-
-Blueprint `master207B.tex`, CGP06 (B:4130–4174), CGP07 (B:4176–4247); external draft 59 §4, third
-to fifth steps (D59-5); review 66 §5.4 steps 3–5 (D66-7). Indexed by ONE chain
-`C : Gaf02Chain P.toLocalChartPackets …` and its rough data `R : Gaf02RoughData C`; no further
-hypothesis.
-
-* `circle_section_BAS`: CGP03's circle inner section extended to `ℝ²`.
-* `Gaf02Chain.cgp06_circle_BAS`: at a first-cloud point `x` and a preimage `q` in chart `j`
-  (`‖η_j(q)‖ ≤ 8`), `‖v‖ ≤ 2Ω‖u_j v‖` on the chain's plane `L_x` (the plane's (PP) at `q` from
-  `C.test0`, TCP05's graph from `R.circle`, (OS) from `R.os`; deviation: no right inverse of `Dη_j`,
-  see G4).
-* `Gaf02Chain.cgp07_circle_BAS`: `R_j⁻¹u_j : V_j⁰ → B(0, 5.5)` bijective, `V_j⁰ ⊆ f₁(B⁶_j)`
-  (ORIGINAL threshold-6 plateau of the chart), smooth inverse chart landing in `V_j⁰`, compact
-  preimages — on the native zero set of the chain's own stage output, with (MW) from CGP05, (SN)
-  from (OS), the section's Brouwer step and (PLAT).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -44,9 +25,6 @@ variable {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
 
-/-- **CGP03's circle section, extended to `ℝ²`** (`exists_ball_extension_BAS`): continuous on
-`B(0, 23/4)`, there `η_j(s b) = b`, `s b ∈ B(c_j, 200ρ_j)`, `ζ_j(s b) = 1`,
-`ρ(s b) ∈ [3ρ_j/4, 5ρ_j/4]`. -/
 theorem circle_section_BAS (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
     Lmax τ γ δ εr e T V) (hΛ : 0 ≤ Λ) (hbud : Λ * 102 ≤ 1 / 4)
     (j : P.toLocalChartFamily.circle.finite_centres.toFinset) :
@@ -61,18 +39,11 @@ theorem circle_section_BAS (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σ
   rw [heq b hb]
   exact hs ⟨b, hb⟩
 
-
 namespace Gaf02Chain
-
 
 variable {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
     εr e T V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-/-- **CGP06 on the chain, circle stage** (draft 59 §4 third step, review 66 §5.4 step 3): at a
-point `x` of the first cloud and a preimage `q` of `x` in the circle chart `j` with `‖η_j(q)‖ ≤ 8`,
-every vector of the chain's plane `L_x` has `‖v‖ ≤ 2Ω‖u_j v‖`. Inputs: the plane's (PP) data at `q`
-(`C.test0`, any reference), TCP05's rough graph `Φ_j` at `q` (`R.circle`) and GAF01's (OS)
-(`R.os`). -/
 theorem cgp06_circle_BAS (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)
     (R : Gaf02RoughData C) (j : P.toLocalChartFamily.circle.finite_centres.toFinset)
     {x : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)}
@@ -109,13 +80,6 @@ theorem cgp06_circle_BAS (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c c
     (gafCircleVector P.toLocalChartPackets j) (norm_blockVectorCLM_le _) _ hπT hT _ hrough
     one_le_gafGraphOmega_BAS (os_small_BAS R 0)
 
-
-/-- **CGP07 on the chain, circle stage** (draft 59 §4 fourth–fifth steps; `cgp07_one_sheet_BPRE`
-instantiated on `(C, R)`): the retained coordinate `R_j⁻¹u_j` is a bijection of the circle patch
-`V_j⁰` (`v_j > .9R_j` only, no GAF05 marker) onto `B(0, 5.5)`; every point of `V_j⁰` is `f₁(p)`
-for a `p` of the chart's ORIGINAL threshold-6 plateau; the inverse chart `φ_j` is smooth on the
-ball, inverts the coordinate and lands in `V_j⁰`; compact subsets of the ball have compact
-preimages in `V_j⁰`. -/
 theorem cgp07_circle_BAS (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)
     (R : Gaf02RoughData C) (j : P.toLocalChartFamily.circle.finite_centres.toFinset) :
     BijOn ((ρ j.1)⁻¹ • gafCircleVector P.toLocalChartPackets j) (C.circlePatch_BAS j)
@@ -143,7 +107,6 @@ theorem cgp07_circle_BAS (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c c
   obtain ⟨hεos, heos, -⟩ := R.os 0
   have hc0 := C.c_pos_BAS 0
   have hc1 := C.c_le_BAS 0
-  -- the inner section stays in the section's ball
   have hsub : ∀ a ∈ ball (0 : ℝ²) (11 / 2 * 1), closedBall a (1 / 100) ⊆ ball (0 : ℝ²) (23 / 4) := by
     intro a ha b hb
     rw [mem_ball_zero_iff] at ha ⊢
@@ -165,7 +128,6 @@ theorem cgp07_circle_BAS (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c c
     unfold circlePatch_BAS
     rw [hO]
     rfl
-  -- block formula on the section
   have hblock : ∀ b ∈ ball (0 : ℝ²) (23 / 4),
       gafCircleVector P.toLocalChartPackets j (cgpGlobalMap P.toLocalChartFamily P.zero (secE b)) =
         ρ j.1 • b ∧
@@ -188,7 +150,6 @@ theorem cgp07_circle_BAS (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c c
           (cgpGlobalMap P.toLocalChartFamily P.zero (secE b)) = _
       rw [hbl.2]
       rfl
-  -- the section points are cloud points
   have hcloud : ∀ a ∈ ball (0 : ℝ²) (11 / 2 * 1),
       cgpGlobalMap P.toLocalChartFamily P.zero (secE a) ∈ gafCloud P.toLocalChartFamily P.zero 0 := by
     intro a ha
@@ -235,7 +196,6 @@ theorem cgp07_circle_BAS (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c c
         exact mul_nonneg hS0.le hsel0.le
       have hmul := mul_le_mul_of_nonneg_right hinv hr
       nlinarith only [hmul, hr]
-  -- the local graphs (CGP06 + the output's graph)
   have hm : ∀ a ∈ ball (0 : ℝ²) (11 / 2 * 1),
       ∀ v ∈ C.plane 0 (cgpGlobalMap P.toLocalChartFamily P.zero (secE a)),
         1 / (2 * gafGraphOmega_BAS) * ‖v‖ ≤ ‖gafCircleVector P.toLocalChartPackets j v‖ := by
@@ -258,7 +218,6 @@ theorem cgp07_circle_BAS (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c c
   have hgraph := fun a (ha : a ∈ ball (0 : ℝ²) (11 / 2 * 1)) =>
     cfs15_hgraph_BAS O (gafCircleVector P.toLocalChartPackets j) ⟨_, hcloud a ha⟩ (hm a ha)
       (R.eps_lt_margin_BAS 0).2 (hdim a ha)
-  -- (MW) on the patch, with TCP05's value error at the witness
   have hMW : ∀ w ∈ markedPatch_BPRE O.Z (gafCircleVector P.toLocalChartPackets j)
       (gafCircleMarker P.toLocalChartPackets j) (ρ j.1) 1, ∃ (y : BlockSpace (fun _ : CGPTag
         P.toLocalChartFamily P.zero => ℝ²)) (sw : ℝ²), sw ∈ (univ : Set ℝ²) ∧
@@ -272,7 +231,6 @@ theorem cgp07_circle_BAS (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c c
       exact (le_of_lt h).trans (by norm_num)
     exact ⟨cgpGlobalMap P.toLocalChartFamily P.zero q, cgpCoord P.toLocalChartFamily P.zero (.inl j) q,
       mem_univ _, (hΦcl q hqb hηq').1.le, hu, hmw.le⟩
-  -- the inner-section data on the closed balls `B̄(a, 1/100)`
   have hcont : ∀ a ∈ ball (0 : ℝ²) (11 / 2 * 1),
       ContinuousOn (fun b => C.stageMap_BAS 0 (secE b)) (closedBall a (1 / 100)) := fun a ha =>
     (C.stageMap_contMDiff_BAS 0).continuous.comp_continuousOn (hsecC.mono (hsub a ha))

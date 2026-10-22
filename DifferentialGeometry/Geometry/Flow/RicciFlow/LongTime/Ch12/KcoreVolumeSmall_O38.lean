@@ -1,14 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.KcoreVolumeChainRev_O38
 
-/-!
-# CH12-O38, group 2b: small-ball volume at `p` from the volume at the centre `w`
-
-`ballVolume_small_of_centre_O38`: the A1 inequality at one slice — `vol B(w,h) ≥ κ₀` and the
-chain `w → x → p` inside `B(x,(N+4)h)` give, for every `ℓ ∈ (0, h]`,
-`vol B(p, ℓ) ≥ e^{-q(n-1)h} (ℓ/2h)^n c^{2(N+1)} κ₀` (Bishop–Gromov at `p` from `h` down to `ℓ`,
-ball `B(p,h) ⊆ B(x,(N+4)h)`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -19,7 +10,7 @@ open DifferentialGeometry DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -27,7 +18,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [T2Space (TangentBundle I M)] [SigmaCompactSpace M]
 
-/-- **Small-ball volume at `p` from the centre volume at `w`** (A1 at one slice). -/
 theorem ballVolume_small_of_centre_O38 (g : SmoothRiemannianMetric I M) (x : M) {q h : ℝ}
     (hq : 0 ≤ q) (hh : 0 < h) (N : ℕ)
     (hcpt : IsCompact (riemannianClosedBallOf g x ((N + 4) * h)))
@@ -73,4 +63,4 @@ theorem ballVolume_small_of_centre_O38 (g : SmoothRiemannianMetric I M) (x : M) 
         riemannianVolumeMeasure I M g (riemannianBallOf g p h) := mul_le_mul' le_rfl ht
     _ ≤ _ := hr
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

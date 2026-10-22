@@ -1,23 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6KernelAssembleP6JK2
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6DbbMinRescaleP6KT
 
-/-!
-# kernel 截断孪生：event ordinary（rings / closed / notK）（O-CH11-KTRUNC1 G2，`_P6KT`）
-
-J10KERNEL 的 kernel producer（`_P6JK2`）在 kernel body 槽改**截断形**后的孪生（lead 10-08 裁定 `tK := Tn`）：
-陈述逐字，`hslabK`（final：(D1)(D2)）终点换 `min … (tK n)`，`{Q T₀ tK}`，`has` 后加 `hTnK`；结论逐字（`False`）。
-证明逐字；只在 rings 层两处使用点做 min 处理（G0 核查：全部使用点 `≤ t n = σ n ≤ Tn n ≤ tK n`），
-closed / notK 层只多传 `hTnK`。PROVISIONAL 与原 `_P6JK2` 同槽（anchor `hWBloc`/`hslabsLoc`、slice `hbcadC`、(B)
-行），
-无新 binder。孪生对：`false_of_selection_eventSlab_lateHI_closed_rings_noJ10_P6JK2` ↦
-`false_of_selection_eventSlab_lateHI_closed_rings_noJ10_P6KT`,
-`false_of_selection_eventSlab_lateHI_closed_noJ10_P6JK2` ↦
-`false_of_selection_eventSlab_lateHI_closed_noJ10_P6KT`,
-`false_of_selected_eventInterior_lateHI_cond_kappaOnly_notK_noJ10_P6JK2` ↦
-`false_of_selected_eventInterior_lateHI_cond_kappaOnly_notK_noJ10_P6KT`。
-生成：`build-logs/scratch/O-CH11-KTRUNC1/gen/gen_g2.py`（替换计数断言）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -26,21 +9,17 @@ open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
 namespace ObservedHistory
 
-/-- **`false_of_selection_eventSlab_lateHI_closed_rings_noJ10_P6JK2` 的截断孪生（O-CH11-KTRUNC1
-G2，`_P6KT`，PROVISIONAL 同原：槽 = 原同名 binder）**：陈述 = 原陈述逐字，`hslabK` 换截断形（`{Q T₀ tK}`，终点 `min … (tK
-n)`，`has` 后加 `hTnK : ∀ n, (Tn n : ℝ) ≤ tK n`）；结论逐字。证明逐字 + 使用点 min 处理（`hderG`：当前 slab 到 `t n` ⇐
-`lt_min`；prefix slab：`time i.succ ≤ time (j n).castSucc < t n ≤ tK n`）。 -/
 theorem false_of_selection_eventSlab_lateHI_closed_rings_noJ10_P6KT :
     ∃ epsW : ℝ, 0 < epsW ∧ ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW →
     ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} →
@@ -174,7 +153,7 @@ theorem false_of_selection_eventSlab_lateHI_closed_rings_noJ10_P6KT :
           metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage v) v)
               (tr₂.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt)) ≤ C * R n) →
       (hclock : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - 1 ^ 2) →
-      (hsmall : ∀ n, GC.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) 1) →
+      (hsmall : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) 1) →
       (hhalf : ∀ n, (Tn n : ℝ) - 1 ^ 2 / 2 ≤ σ n) →
       (ha₀ : ∀ n, 0 < a₀ n) →
       (hDmX : ∀ n, StandardCap.transitionEnd + 10 < (p n).modelRadius) →
@@ -197,7 +176,6 @@ theorem false_of_selection_eventSlab_lateHI_closed_rings_noJ10_P6KT :
     haP hpinL hT₀ Tn aSeed haT hsT has hTnK pT seedTrace L hL Cg hgood hwin hdistC hanchor0 hbcadC
     hclock hsmall hhalf ha₀ hDmX hT₀X hRa hsepX hfinX hsel
   have hC2' : 0 ≤ C2' := by linarith
-  -- (1b) 条件形 witness / 导数界（`hdistC` 余量 `L/4 ≤ L`；closed-kappa 原文）
   obtain ⟨hwitC, hderivKC⟩ := hwitC_hderivC_of_hdistC_Cg_P6CD Kh Tn aSeed σ haT hsT has pT seedTrace
     y R L hRpos hL hgood hwin (fun φ hφ D T Kc hD hT hKc htr => by
       filter_upwards [hdistC φ hφ D T Kc hD hT hKc htr,
@@ -223,7 +201,6 @@ theorem false_of_selection_eventSlab_lateHI_closed_rings_noJ10_P6KT :
       ((K n).toHistory.event i).incoming.DerivativeBoundBefore Ctime (qcan n)
         (min ((K n).time i.succ) (tK n)) :=
     fun n i y v hv hR => hslabK n i y v hv ((hQq n).trans_lt hR)
-  -- 截断点（KTRUNC1 G0）：使用点都在 `t n = σ n ≤ Tn n ≤ tK n` 之前
   have htTK : ∀ n, t n ≤ tK n := fun n => by
     have h1 : (σ n : ℝ) ≤ (Tn n : ℝ) := hsT n
     rw [← hσ n]
@@ -305,7 +282,6 @@ theorem false_of_selection_eventSlab_lateHI_closed_rings_noJ10_P6KT :
   obtain ⟨Phi, hPhi, hpinchK⟩ := exists_tracedPinching_of_late_P6CK (y := y) haP hpinL
   subst hKh
   have hC20 : 0 ≤ C2' := hC2'
-  -- E 帧（`Hs n = (K n).eventPrefix (j n) (t n)`；P6CD 原式）
   let Hs : ℕ → ObservedHistory.{u} := fun n =>
     ((K n).eventPrefix (j n) (t n) (hjt n) (htj n)).toHistory
   let ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon := fun n =>
@@ -319,18 +295,15 @@ theorem false_of_selection_eventSlab_lateHI_closed_rings_noJ10_P6KT :
     cast (congrArg (fun m => ((K n).stage m).Carrier) (hidx n)).symm (y n)
   have hysK : ∀ n, HEq (ys n) (y n) := fun n => cast_heq _ _
   have hys : ∀ n, HEq (ys n) (yG n) := fun n => (hysK n).trans (hyG n)
-  -- (B) seed：J10GEN2A G5（hgapJ 合同 seed `r = 1` ⇒ E seed，`rX = 1/100`）
   obtain ⟨aE, haTE, pTE, seedE, haa, hseedC, hsmallE, hclockE⟩ :=
     exists_seedSeq_hsmall_eventPrefix_P6JA (K := K) (j := j) (t := t) (hjt := hjt) (htj := htj)
       (Hs := Hs) (fun _ => rfl) (ts := ts) (σ := σ) hσ' Tn aSeed haT hsT has pT seedTrace
       hclock hsmall hhalf
   have hrX : (0 : ℝ) < 1 / 100 := by norm_num
-  -- (B) hpinX：HIPROP K 层 HI 传播 + C11G2 eventPrefix 搬运（`a₀X := a₀`）
   have hpinX : ∀ n (τ : Icc (0 : ℝ) (Hs n).horizon) (x : ((Hs n).stageAt τ).Carrier),
       InFixedHamiltonIveyRegion ((Hs n).stageMetric ((Hs n).activeStage τ) τ) (a₀ n + τ) x :=
     fun n τ x => (K n).inFixedHI_eventPrefix_C11G2 (j n) (hjt n) (htj n)
       (ObservedHistory.hiActive_of_records_P6HP (K n).toHistory (recordsF n) (ha₀ n) (hHI n)) τ x
-  -- (B) records-X ⇐ recordsK 限制（C11G2 eventPrefix records，`qX := p`、`T₀X := T₀`）
   let recordsX : ∀ n (e : Fin (Hs n).eventCount), T₀ n ≤ (Hs n).time e.succ →
       GeometricCutoffRecord (Hs n) e (p n) := fun n =>
     (K n).eventPrefixRecords_C11G2 (j n) (hjt n) (htj n) (recordsK n)
@@ -350,7 +323,6 @@ theorem false_of_selection_eventSlab_lateHI_closed_rings_noJ10_P6KT :
         M * R n < ((recordsX n e he).static b).neck.scale :=
     fun M => (hsepX M).mono fun n hn e he b hae =>
       hn (Fin.castLE (Nat.le_of_lt_succ (j n).castSucc.isLt) e) he b ((haa n).trans_lt hae)
-  -- (B) hfinX ⇐ K 层行 `hfinX`（C11G2 距离搬运 + G5 seed 兼容）
   have hfinE : ∀ n, riemannianEDistOf ((Hs n).stageMetric ((Hs n).activeStage (ts n)) (ts n))
       ((seedE n).point ((Hs n).activeStage (ts n)) ((Hs n).activeStage_mono (haTE n))
         ((Hs n).activeStage_mono (le_refl (ts n)))) (ys n) ≠ ⊤ := fun n => by
@@ -364,7 +336,6 @@ theorem false_of_selection_eventSlab_lateHI_closed_rings_noJ10_P6KT :
     have hK := hfinX n
     rw [← hσ' n] at hK
     exact ne_of_eq_of_ne ((K n).edist_eventPrefix_C11G2 (j n) (hjt n) (htj n) hm _ hpt (hysK n)) hK
-  -- hctrl 环：J10GEN2A `exists_hctrl_lateHI_noJ10_P6JA`（无 `hqR`）
   obtain ⟨r₀, hr₀, hctrl⟩ := exists_hctrl_lateHI_noJ10_P6JA
     (records := fun n => (K n).prefixLateRecords_P6N (j n).castSucc (recordsK n)) hphi hjt htj
     (fun n => (K n).prefixRecords (j n).castSucc (recordsF n)) hHI' hcan hδF' hqcan hpar hscale
@@ -374,7 +345,6 @@ theorem false_of_selection_eventSlab_lateHI_closed_rings_noJ10_P6KT :
     (fun n => (ha₀ n).le) hpinX hRaE p T₀ hT₀E recordsX (fun _ _ _ => rfl) hcanX hDmX hacc hmX hsepE
     hfinE
   have hctrl' := hctrl r₀ hr₀ le_rfl
-  -- prefix 环：J10GEN2A `false_of_selection_eventSlab_lateHI_prefix_full_P6JA`
   exact hB' hC1 hC2 hCt hphi hjt htj
     (records := fun n => (K n).prefixLateRecords_P6N (j n).castSucc (recordsK n))
     (fun n => (K n).prefixRecords (j n).castSucc (recordsF n)) hHI' hcan hδF' hqcan hpar
@@ -393,9 +363,6 @@ theorem false_of_selection_eventSlab_lateHI_closed_rings_noJ10_P6KT :
     (fun n => (ha₀ n).le) hpinX hRaE p T₀ hT₀E recordsX (fun _ _ _ => rfl) hcanX hDmX hacc hmX hsepE
     hfinE hsel
 
-/-- **`false_of_selection_eventSlab_lateHI_closed_noJ10_P6JK2` 的截断孪生（O-CH11-KTRUNC1
-G2，`_P6KT`，PROVISIONAL 同原：槽 = 原同名 binder）**：陈述 = 原陈述逐字，`hslabK` 换截断形（`{Q T₀ tK}`，终点 `min … (tK
-n)`，`has` 后加 `hTnK : ∀ n, (Tn n : ℝ) ≤ tK n`）；结论逐字。证明逐字 + 下层调用多传 `hTnK`（`tK` 由 `hslabK` 的类型合一）。 -/
 theorem false_of_selection_eventSlab_lateHI_closed_noJ10_P6KT
     (hWBloc : ∀ (ε : ℝ), ε ≤ coneAccuracy → ∀ (κ C1 C2 : ℝ), 0 < κ → ∀ (Ctime Cgrad : ℝ≥0)
       (phi : ℝ → ℝ), Perelman.AdmissiblePinchingFunction phi → ∀ (A : ℝ), 0 < A →
@@ -629,7 +596,7 @@ theorem false_of_selection_eventSlab_lateHI_closed_noJ10_P6KT
           metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage v) v)
               (tr₂.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt)) ≤ C * R n) →
       (hclock : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - 1 ^ 2) →
-      (hsmall : ∀ n, GC.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) 1) →
+      (hsmall : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) 1) →
       (hhalf : ∀ n, (Tn n : ℝ) - 1 ^ 2 / 2 ≤ σ n) →
       (ha₀ : ∀ n, 0 < a₀ n) →
       (hDmX : ∀ n, StandardCap.transitionEnd + 10 < (p n).modelRadius) →
@@ -654,7 +621,6 @@ theorem false_of_selection_eventSlab_lateHI_closed_noJ10_P6KT
     hbcadC hclock hsmall hhalf ha₀ hDmX hT₀X hRa hsepX hfinX hsel
   have hC20 : 0 ≤ C2' := by linarith
   have hRt := tendsto_scalar_mul_time_of_window_P6LS hσ hRn hRpos hwin
-  -- anchor 环：SLTLOCAL `hanchor0_eventSlab_local_P6SL`（prefix 形参数照 closed-kappa 原文）
   obtain ⟨qcan, θcap, D, hqc, hθ, hD, hqcan, hQq, hθcap, hDn⟩ := exists_params_P6D Q
   have hpar : ∀ n : ℕ, (p n).modelAccuracy ≤ 1 / ((n : ℝ) + 1) ∧ (n : ℝ) + 1 ≤ D n ∧
       D n ≤ (p n).modelRadius ∧ n + 2 ≤ (p n).modelOrder ∧
@@ -696,15 +662,11 @@ theorem false_of_selection_eventSlab_lateHI_closed_noJ10_P6KT
   have hanchor0 := hanchor0_eventSlab_local_P6SL hWBloc hεcone hC20 hphi hjt htj hcan hpar hθcap
     hpinch hnot' hT₀' hRt Kh hKh σ hσ y hyG R hRpos hRn hRlt hκd hvolK Tn aSeed haT hsT has pT
     seedTrace L hL hCg hgood hwin hdistW hslabsLoc
-  -- prefix / hctrl 环：G1
   exact hB' hC1 hC2 hCt hphi hjt htj recordsF hHI hcanK hδF hacc hrad hord hscaleK hbirthA
     hpinchK0 hslabK hnotK Kh hKh σ y R hσ hyG hRn hRpos hRlt hκd hvolK haP hpinL hT₀ Tn aSeed haT
     hsT has hTnK pT seedTrace L hL Cg hgood hwin hdistC hanchor0 hbcadC hclock hsmall hhalf ha₀
     hDmX hT₀X hRa hsepX hfinX hsel
 
-/-- **`false_of_selected_eventInterior_lateHI_cond_kappaOnly_notK_noJ10_P6JK2` 的截断孪生（O-CH11-KTRUNC1
-G2，`_P6KT`，PROVISIONAL 同原：槽 = 原同名 binder）**：陈述 = 原陈述逐字，`hslabK` 换截断形（`{Q T₀ tK}`，终点 `min … (tK
-n)`，`has` 后加 `hTnK : ∀ n, (Tn n : ℝ) ≤ tK n`）；结论逐字。证明逐字 + 下层调用多传 `hTnK`（`tK` 由 `hslabK` 的类型合一）。 -/
 theorem false_of_selected_eventInterior_lateHI_cond_kappaOnly_notK_noJ10_P6KT
     (hWBloc : ∀ (ε : ℝ), ε ≤ coneAccuracy → ∀ (κ C1 C2 : ℝ), 0 < κ → ∀ (Ctime Cgrad : ℝ≥0)
       (phi : ℝ → ℝ), Perelman.AdmissiblePinchingFunction phi → ∀ (A : ℝ), 0 < A →
@@ -1065,7 +1027,7 @@ theorem false_of_selected_eventInterior_lateHI_cond_kappaOnly_notK_noJ10_P6KT
           metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage v) v)
               (tr₂.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt)) ≤ C * R n) →
       (hclock : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - 1 ^ 2) →
-      (hsmall : ∀ n, GC.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) 1) →
+      (hsmall : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) 1) →
       (hhalf : ∀ n, (Tn n : ℝ) - 1 ^ 2 / 2 ≤ σ n) →
       (ha₀ : ∀ n, 0 < a₀ n) →
       (hDmX : ∀ n, StandardCap.transitionEnd + 10 < (p n).modelRadius) →
@@ -1102,4 +1064,4 @@ theorem false_of_selected_eventInterior_lateHI_cond_kappaOnly_notK_noJ10_P6KT
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -1,7 +1,5 @@
 import DifferentialGeometry.Topology.LoopSpace.SmoothingDerivatives
 
-
-
 noncomputable section
 
 open Function ContinuousMap Manifold
@@ -11,9 +9,6 @@ namespace DifferentialGeometry.Topology
 
 variable {K F : Type*} [TopologicalSpace K] [CompactSpace K]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
-
-
-
 
 theorem smoothPeriodic_uniform_C1_approximation (Γ : C(K, freeLoop F))
     (hΓ : ∀ k, ContDiff ℝ 1 (fun t : ℝ => Γ k (t : loopCircle)))

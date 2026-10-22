@@ -1,19 +1,11 @@
 import Mathlib.GroupTheory.FiniteAbelian.Basic
 import Mathlib.Tactic.Module
 
-/-!
-# Finite abelian groups with closed triangle filling relations
-
-The boundary and filling relations annihilate the fibre by the Euler numerator. Positive
-cone orders then make all generators torsion, so the generated commutative group is finite.
-This algebraic backend does not identify an actual manifold fundamental group or its generators.
--/
-
 set_option autoImplicit false
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 private theorem closedTriangleEuler_smul_eq_zero
     {A : Type u} [AddCommGroup A] (x : Fin 3 → A) (z : A)
@@ -86,4 +78,4 @@ theorem finite_closedTriangleAbelianGroup
     ⟨Set.range x ∪ {z}, hgen, (Set.finite_range x).union (Set.finite_singleton z)⟩
   exact CommGroup.finite_of_fg_isMulTorsion G htorsion
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

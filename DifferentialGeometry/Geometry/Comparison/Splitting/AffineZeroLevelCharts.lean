@@ -29,7 +29,6 @@ abbrev affineFunctionKernel (b : M → ℝ) (p : M) : Submodule ℝ E :=
 
 variable [FiniteDimensional ℝ E]
 
-
 def affineFunctionKernelProjection
     (g : SmoothRiemannianMetric I M) {b : M → ℝ}
     (hunit : ∀ p, g.inner p (gradientFun (I := I) g b p) (gradientFun (I := I) g b p) = 1)
@@ -45,14 +44,12 @@ def affineFunctionKernelProjection
   rw [map_sub, map_smul, hL]
   simp only [smul_eq_mul, mul_one, sub_self]
 
-
 theorem affineFunctionKernelProjection_apply
     (g : SmoothRiemannianMetric I M) {b : M → ℝ}
     (hunit : ∀ p, g.inner p (gradientFun (I := I) g b p) (gradientFun (I := I) g b p) = 1)
     (p : M) (v : E) :
     (affineFunctionKernelProjection (I := I) g hunit p v : E) =
       v - @SMul.smul ℝ E _ (mvfderiv (I := I) b p v) (gradientFun (I := I) g b p) := rfl
-
 
 theorem affineFunctionKernelProjection_coe_eq
     (g : SmoothRiemannianMetric I M) {b : M → ℝ}
@@ -160,7 +157,6 @@ def affineZeroLevelChart (p₀ p : {q : M // b q = 0}) :
   · apply _root_.Topology.IsInducing.subtypeVal.continuousOn_iff.mpr
     exact Φ.contMDiffOn_toFun.continuousOn.comp
       (continuous_subtype_val.comp e.symm.continuous).continuousOn (fun z hz => hz)
-
 
 theorem mem_affineZeroLevelChart_source (p₀ p : {q : M // b q = 0}) :
     p ∈ (affineZeroLevelChart (I := I) g hEnorm hb hunit hH p₀ p).source :=

@@ -7,7 +7,7 @@ noncomputable section
 open Bundle Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Tensor.Coordinates
@@ -97,4 +97,4 @@ theorem solution_ricciPair_hasDerivWithinAt_terminal
   ricciPair_hasDerivWithinAt_terminal_of_rhsContinuous S hS hab hslab hreg x v w
     (solution_ricciPairRHS_continuousWithinAt_terminal S hS hab hslab hreg x v w)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

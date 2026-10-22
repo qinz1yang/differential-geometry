@@ -2,26 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsValue
 import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimChartValueTolerance
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsResidualProducer
 
-/-!
-# Producer of the final family with LFR19's separate slim value tolerance (`LocalChartPacketsRV`)
-
-* `eventually_nonempty_localChartFamilyEADRV`: the statement of
-  `eventually_nonempty_localChartFamilyEADR` with the slim quality `σs` and LFR19's value tolerance
-  `vs` chosen AFTER `Δ` and `b`, immediately before the slim threshold `b₀` (SGP03: "choose at the
-  initial construction the slim qualities `σ_s` and value tolerances `v_s` sufficiently small",
-  B:4485; "the scalar qualities and value errors are chosen after `Δ`", B:4793), and one more
-  conjunct: `|η_j − u_j| < vs` on `B(j, 10⁶Δρ(j))` at every slim centre. Proof: the EADR family on
-  its tail (any fixed quality, curvature radius `max Lmax β₁⁻¹`), with its slim family rebuilt at
-  the SAME centres by `exists_slimCentre_with_formula_threshold_vs` (LPA01's data at the centre, the
-  family's own curvature buffer at radius `β₁⁻¹`); no other field mentions the slim packets.
-* `eventually_nonempty_localChartPacketsRV`: the statement of
-  `eventually_nonempty_localChartPacketsR` with `σs, vs` moved the same way and
-  `LocalChartPacketsRV … vs`; a thin wrapper: `eventually_nonempty_localChartFamilyEADRV` plus the
-  LPA05 zero family `lpa05_selected_zero_packets_with_local_comparison`, exactly as the R producer.
-
-Design: `build-logs/resume/design-C14-SGP-vs.md` (steps 5–6).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -32,7 +12,7 @@ open DifferentialGeometry.Topology.Ehresmann
 open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
-open GC.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
+open DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Topology
@@ -51,7 +31,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-- LPA01's volume constant `v_* = w / (2(1 + 2Λ⁻¹)³) / (24 ∫₀¹ sinh²)` is positive. -/
 theorem lpa01_volume_constant_pos_SGP2 {Λ w : ℝ} (hΛ : 0 < Λ) (hw : 0 < w) :
     0 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) / (24 * ∫ t in (0 : ℝ)..1, Real.sinh t ^ 2) := by
   have hden : 1 < 2 * (1 + 2 * Λ⁻¹) ^ 3 := by
@@ -63,14 +42,9 @@ theorem lpa01_volume_constant_pos_SGP2 {Λ w : ℝ} (hΛ : 0 < Λ) (hw : 0 < w) 
     exact pow_pos (Real.sinh_pos_iff.mpr hx.1) 2
   exact div_pos (div_pos hw (by linarith)) (by positivity)
 
-/-- The curvature buffer at radius `r ρ` in the normalization of the slim centre:
-`-((r ρ)²)⁻¹ = -(r⁻¹/ρ)²`. -/
 theorem sectional_radius_eq_SGP2 (r ρ : ℝ) : -((r * ρ) ^ 2)⁻¹ = -(r⁻¹ / ρ) ^ 2 := by
   rw [mul_pow, mul_inv, div_pow, div_eq_mul_inv, ← inv_pow, ← inv_pow]
 
-/-- **Producer of `LocalChartFamilyE` with circle adapted-coordinate packets, LFR07's residual
-enclosure, an LC84 edge disk packet at every edge centre AND LFR19's separate slim value tolerance
-`vs`**, with `σs, vs` chosen after `Δ` and `b`. See the module docstring. -/
 theorem eventually_nonempty_localChartFamilyEADRV (K : ℕ) (hK : 5 ≤ K) (A : ℝ → ℝ → ℝ)
     (hA : ∀ C v, 0 < C → 0 < v → v < 4 * Real.pi / 3 → 0 < A C v) :
     ∃ a₂ : ℝ, 0 < a₂ ∧ ∀ γ : ℝ, 0 < γ → γ < 1 / 10 → ∃ β₀ : ℝ, 0 < β₀ ∧ β₀ ≤ a₂ ∧
@@ -168,7 +142,6 @@ theorem eventually_nonempty_localChartFamilyEADRV (K : ℕ) (hK : 5 ≤ K) (A : 
   obtain ⟨bd₀, hbd₀, h⟩ := h w hw hww hwc
   refine ⟨bd₀, hbd₀, fun b hb hbs hbc hbb₁ hsource hbd σs vs hσs hσs1 hvs => ?_⟩
   obtain ⟨b₀, hb₀, h⟩ := h b hb hbs hbc hbb₁ hsource hbd
-  -- LPA01's `v_*` and `𝒜` for this `w` (as in `eventually_nonempty_localChartFamilyEADR`)
   have hv := lpa01_volume_constant_pos_SGP2 hΛ hw
   obtain ⟨βS, hβS, hslim⟩ := exists_slimCentre_with_formula_threshold_vs hΔ1 hσs hσs1 hvs K hK hv
     (fun R => 2 ^ (K + 2) * A (2 * R + 2) (w / (2 * (1 + 2 * Λ⁻¹) ^ 3)))
@@ -184,7 +157,6 @@ theorem eventually_nonempty_localChartFamilyEADRV (K : ℕ) (hK : 5 ≤ K) (A : 
   obtain ⟨-, -, -, hdata⟩ := han
   have hbuf := L.sectional_buffer
   have hsub := L.slim.centres_subset
-  -- the slim centres again, now with LFR19's tolerance `vs` and the late quality `σs`
   have hscent : ∀ j ∈ L.slim.centres,
       ∃ S : SlimCentre (X i) (g i) (hmetric i) ρ hρpos (β 1) Δ σs K j,
         (let P := S.packet
@@ -220,10 +192,6 @@ theorem eventually_nonempty_localChartFamilyEADRV (K : ℕ) (hK : 5 ≤ K) (A : 
       sectional_buffer := fun r hr hrL p y hy => hbuf r hr (hrL.trans (le_max_left _ _)) p y hy }
   exact ⟨ρ, hρpos, hρb, L', hAd, hRes, hDisk, hscv⟩
 
-
-/-- **Producer of the final family with LFR19's separate slim value tolerance.** The statement of
-`eventually_nonempty_localChartPacketsR` with `σs, vs` chosen after `Δ` and `b` (immediately before
-`b₀`) and `LocalChartPacketsRV … vs`. See the module docstring. -/
 theorem eventually_nonempty_localChartPacketsRV (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ → ℝ)
     (hA : ∀ C v, 0 < C → 0 < v → v < 4 * Real.pi / 3 → 0 < A C v) :
     ∃ a₂ : ℝ, 0 < a₂ ∧ ∀ γ : ℝ, 0 < γ → γ < 1 / 10 → ∃ β₀ : ℝ, 0 < β₀ ∧ β₀ ≤ a₂ ∧

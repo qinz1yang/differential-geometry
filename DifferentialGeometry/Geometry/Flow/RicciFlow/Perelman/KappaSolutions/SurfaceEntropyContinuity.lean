@@ -5,7 +5,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
@@ -103,6 +103,6 @@ theorem surfaceEntropy_continuousOn [Nonempty M]
       (g := g) (f := fun p x => metricScalarAt (I := I) (g p) x *
         Real.log (metricScalarAt (I := I) (g p) x * surfaceArea (g p))) hK hg hintegrand
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

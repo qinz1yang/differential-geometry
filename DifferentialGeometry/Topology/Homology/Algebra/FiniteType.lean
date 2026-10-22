@@ -8,7 +8,6 @@ universe u v
 namespace DifferentialGeometry.ShortComplex
 variable {k : Type u} [Field k]
 
-
 theorem finiteDimensional_of_exact (S : CategoryTheory.ShortComplex (ModuleCat.{v} k))
     (hS : S.Exact) [FiniteDimensional k S.X₁] [FiniteDimensional k S.X₃] :
     FiniteDimensional k S.X₂ := by
@@ -25,7 +24,6 @@ end DifferentialGeometry.ShortComplex
 namespace DifferentialGeometry.HomologicalComplex
 variable {k : Type u} [Field k]
 
-
 def finiteHomologyType (K : ChainComplex (ModuleCat.{v} k) ℕ) : Prop :=
   (∀ n : ℕ, FiniteDimensional k (K.homology n)) ∧
     ∃ N : ℕ, ∀ n : ℕ, N < n → IsZero (K.homology n)
@@ -34,7 +32,6 @@ variable (S : CategoryTheory.ShortComplex (ChainComplex (ModuleCat.{v} k) ℕ))
   (hS : S.ShortExact)
 
 include hS
-
 
 theorem finiteHomologyType_middle
     (h₁ : finiteHomologyType S.X₁) (h₃ : finiteHomologyType S.X₃) :
@@ -51,7 +48,6 @@ theorem finiteHomologyType_middle
       (h₁ n (lt_of_le_of_lt (le_max_left _ _) hn))
       (h₃ n (lt_of_le_of_lt (le_max_right _ _) hn))
 
-
 theorem finiteHomologyType_first
     (h₂ : finiteHomologyType S.X₂) (h₃ : finiteHomologyType S.X₃) :
     finiteHomologyType S.X₁ := by
@@ -66,7 +62,6 @@ theorem finiteHomologyType_first
     exact (hS.homology_exact₁ (n + 1) n rfl).isZero_of_both_isZero
       (h₃ (n + 1) (lt_of_le_of_lt (le_max_right _ _) (hn.trans (Nat.lt_succ_self n))))
       (h₂ n (lt_of_le_of_lt (le_max_left _ _) hn))
-
 
 theorem finiteHomologyType_last
     (h₁ : finiteHomologyType S.X₁) (h₂ : finiteHomologyType S.X₂) :

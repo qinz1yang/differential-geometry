@@ -9,7 +9,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H M : Type*} [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace H M]
   {I : ModelWithCorners ℝ E H}
 
-
 theorem surjective_parameterDifferential_partialDiffeomorph_symm_iff {n : ℕ} {φ : Fin n → M → ℝ}
     (hφ : ∀ i, ContMDiff I 𝓘(ℝ, ℝ) ∞ (φ i)) (c : PartialDiffeomorph I 𝓘(ℝ, E) M E ∞)
     {z : E} (hz : z ∈ c.target) :
@@ -28,7 +27,6 @@ theorem surjective_parameterDifferential_partialDiffeomorph_symm_iff {n : ℕ} {
   exact congrArg (fun T : E →L[ℝ] ℝ => T w) hp
 
 variable [FiniteDimensional ℝ E] [IsManifold I ∞ M]
-
 
 theorem exists_open_surjective_parameterDifferential {n : ℕ} {φ : Fin n → M → ℝ}
     (hφ : ∀ i, ContMDiff I 𝓘(ℝ, ℝ) ∞ (φ i)) {x : M} (hx : I.IsInteriorPoint x)
@@ -61,7 +59,6 @@ theorem exists_open_surjective_parameterDifferential {n : ℕ} {φ : Fin n → M
   rw [heq _ hy.2.1] at hyR
   have hh := (surjective_parameterDifferential_partialDiffeomorph_symm_iff hφ c (hWc hy.2.1)).mp hyR
   exact (congrArg (fun t => Surjective (parameterDifferential (I := I) φ t)) (c.left_inv hy.1)).mp hh
-
 
 theorem eventually_mfderiv_finitePerturbation_ne_zero {n : ℕ} {f : M → ℝ}
     {φ : Fin n → M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
@@ -114,7 +111,6 @@ theorem eventually_mfderiv_finitePerturbation_ne_zero {n : ℕ} {f : M → ℝ}
   let D : M → E →L[ℝ] ℝ := fun y => mfderiv I 𝓘(ℝ, ℝ) (finitePerturbation f φ q.1) y
   exact (congrArg D (c.left_inv hqs)).trans hqcrit
 
-
 theorem exists_radius_mfderiv_finitePerturbation_ne_zero {n : ℕ} {f : M → ℝ}
     {φ : Fin n → M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     (hφ : ∀ i, ContMDiff I 𝓘(ℝ, ℝ) ∞ (φ i)) {K : Set M}
@@ -129,7 +125,6 @@ theorem exists_radius_mfderiv_finitePerturbation_ne_zero {n : ℕ} {f : M → �
     exact eventually_mfderiv_finitePerturbation_ne_zero hf hφ (hKI x hx) (hcrit x hx)
   obtain ⟨ε,hε,hball⟩ := Metric.mem_nhds_iff.mp hnear
   exact ⟨ε,hε,fun p hp => hball (by simpa only [Metric.mem_ball,dist_zero_right] using hp)⟩
-
 
 theorem exists_open_radius_critical_mem_surjective_parameterDifferential {n : ℕ} {f : M → ℝ}
     {φ : Fin n → M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)

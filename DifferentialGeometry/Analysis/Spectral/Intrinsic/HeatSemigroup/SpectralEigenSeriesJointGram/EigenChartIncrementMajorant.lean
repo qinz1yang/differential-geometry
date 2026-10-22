@@ -17,10 +17,10 @@ import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.Representati
 import DifferentialGeometry.Analysis.Calculus.Smoothness.AnisotropicJoint
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.Projection.JointGramJetBounds
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.SpectralEigenSeriesJointGram.RawComponentJetBounds
+
 open DifferentialGeometry.Analysis.Calculus
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
-
 
 noncomputable section
 

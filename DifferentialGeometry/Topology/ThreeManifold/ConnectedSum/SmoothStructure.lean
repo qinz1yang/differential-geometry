@@ -47,7 +47,6 @@ theorem seamShellChart_target : seamShellChart.target = SeamShell := by
   · intro hx
     exact ⟨⟨x, hx⟩, rfl⟩
 
-
 private local instance : Fact (Module.finrank ℝ csModel = 2 + 1) := ⟨by simp⟩
 
 theorem contMDiffAt_unitVecFun_self (x : csModel) (hx : x ≠ 0) :
@@ -105,7 +104,6 @@ theorem contDiffOn_reflectMapInv (a : csSphere ≃ₘ⟮𝓡 2, 𝓡 2⟯ csSphe
     simp [reflectMap, reflectMapInv]
   rw [heq]
   exact h
-
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace csModel M] [IsManifold (𝓡 3) ∞ M]
   {N : Type*} [TopologicalSpace N] [ChartedSpace csModel N] [IsManifold (𝓡 3) ∞ N]
@@ -212,7 +210,6 @@ theorem csChart_covers (x : ConnectedSumQuotient c d a) :
         seamLeft_eq_boundary c d a _ hnorm, boundary_eq]
       exact congrArg (inr c d a) (congrArg d.boundaryMap (by rw [hdir, a.apply_symm_apply]))
 
-
 theorem radialMap_mem_interior {M : Type*} [TopologicalSpace M] [ChartedSpace csModel M] [T2Space M]
     (c : BallChart 3 (𝓡 3) M) {z : csSphere} {r : ℝ}
     (hr : r ∈ Set.Icc 1 2) (h1 : 1 < r) :
@@ -307,7 +304,6 @@ theorem rightChart_symm_seamMap {g : OpenPartialHomeomorph N csModel} {x : Seam}
   rw [← hqx, rightChart_symm_apply_inr c d a (by norm_num : 0 < (3 : ℕ)) g hq]
   exact congrArg g hval
 
-
 omit [IsManifold (𝓡 3) ∞ M] [IsManifold (𝓡 3) ∞ N] [T2Space M] [T2Space N] in
 theorem seamChartX_target : (seamChartX c d a).target = SeamShell := by
   rw [seamChartX, OpenPartialHomeomorph.trans_target, seamShellChart_target,
@@ -396,7 +392,6 @@ theorem contDiffOn_seamChart_trans_seamChart :
   rw [OpenPartialHomeomorph.trans_source] at hx
   exact OpenPartialHomeomorph.right_inv _ hx.1
 
-
 omit [IsManifold (𝓡 3) ∞ N] in
 theorem contDiffOn_seamChart_trans_leftChart (f : OpenPartialHomeomorph M csModel)
     (hf : f ∈ atlas csModel M) :
@@ -434,7 +429,6 @@ theorem contDiffOn_seamChart_trans_leftChart (f : OpenPartialHomeomorph M csMode
       exact hx.2
     rw [OpenPartialHomeomorph.trans_apply, seamChartX_symm_apply_of_mem c d a hx.1,
       leftChart_symm_seamMap c d a hx2]
-
 
 omit [IsManifold (𝓡 3) ∞ M] [IsManifold (𝓡 3) ∞ N] in
 theorem symm_mem_chart_target_of_leftChart_mem_range {f : OpenPartialHomeomorph M csModel}
@@ -533,7 +527,6 @@ theorem contDiffOn_leftChart_trans_seamChart (f : OpenPartialHomeomorph M csMode
       have := z.2.2
       linarith))).symm
 
-
 omit [IsManifold (𝓡 3) ∞ M] in
 theorem contDiffOn_seamChart_trans_rightChart (g : OpenPartialHomeomorph N csModel)
     (hg : g ∈ atlas csModel N)
@@ -592,8 +585,6 @@ theorem contDiffOn_seamChart_trans_rightChart (g : OpenPartialHomeomorph N csMod
       = g (d.chart (reflectMap a x))
     rw [OpenPartialHomeomorph.trans_apply,
       seamChartX_symm_apply_of_mem c d a hx1, rightChart_symm_seamMap c d a hx2']
-
-
 
 omit [IsManifold (𝓡 3) ∞ M] [IsManifold (𝓡 3) ∞ N] [T2Space M] in
 theorem mem_inter_of_rightChart_trans_mem {g : OpenPartialHomeomorph N csModel} {x : csModel}
@@ -706,8 +697,6 @@ theorem contDiffOn_rightChart_trans_seamChart (g : OpenPartialHomeomorph N csMod
     rw [hz3]
     exact (reflectMapInv_reflectMap a z).symm
 
-
-/-- The chart family of the connected-sum atlas, as a bundled function. -/
 def csChartFamily : CSIndex (M := M) (N := N) →
     OpenPartialHomeomorph (ConnectedSumQuotient c d a) csModel :=
   fun k => csChart c d a k

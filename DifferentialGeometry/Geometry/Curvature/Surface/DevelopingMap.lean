@@ -4,26 +4,6 @@ import DifferentialGeometry.Analysis.Calculus.Inverse.UniformCovering
 import Mathlib.Analysis.Complex.Trigonometric
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 
-/-!
-# The developing map of a doubly periodic coefficient field with closed connection form
-
-Let `b` be a `C²` positive symmetric coefficient field on a two-dimensional space `E`,
-periodic along a basis `(v₁, v₂)`, whose connection form `ω = P dx + Q dy`
-(`ConnectionPotential.lean`) is closed: `∂₂ P = ∂₁ Q` (this is flatness, by the divergence
-identity of `DivergenceForm.lean`). Then:
-
-1. `ω` has a potential `α` (the tree's radial Poincaré lemma, `radialPotential_hasFDerivAt`);
-2. the rotated coframe `η¹ + i η² = e^{iα} (θ¹ + i θ²)` is closed (structure equations of
-   `DevelopingCoframe.lean`), so it has a potential `φ : E → ℂ` with `φ*⟨·,·⟩ = b`;
-3. `φ (y + vⱼ) = e^{i aⱼ} φ y + dⱼ` (`α (y + vⱼ) − α y` is constant);
-4. the uniform inverse function theorem (`UniformCovering.lean`: derivative bounded below by
-   periodicity and compactness, uniformly continuous by equivariance) makes `φ` a covering map,
-   hence a homeomorphism `E ≃ₜ ℂ`;
-5. `e^{i aⱼ} = 1`, since an affine rotation of `ℂ` with nontrivial linear part has a fixed point.
-
-Result: `exists_developing_of_closed_connection`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -48,7 +28,6 @@ private theorem exists_coords (hE : Module.finrank ℝ E = 2) {v₁ v₂ : E}
   obtain ⟨a, c, h⟩ := Submodule.mem_span_pair.mp hx
   exact ⟨a, c, h.symm⟩
 
-/-- Coordinate functionals of a basis pair. -/
 private theorem exists_coordinate_functionals (hE : Module.finrank ℝ E = 2) {v₁ v₂ : E}
     (hli : LinearIndependent ℝ ![v₁, v₂]) :
     ∃ c₁ c₂ : E →L[ℝ] ℝ, c₁ v₁ = 1 ∧ c₁ v₂ = 0 ∧ c₂ v₁ = 0 ∧ c₂ v₂ = 1 := by
@@ -63,8 +42,6 @@ private theorem exists_coordinate_functionals (hE : Module.finrank ℝ E = 2) {v
   · rw [← h0, Module.Basis.coord_apply, Module.Basis.repr_self]; simp
   · rw [← h1, Module.Basis.coord_apply, Module.Basis.repr_self]; simp
 
-/-- A bilinear form on a two-dimensional space is symmetric as soon as it is symmetric on a basis
-pair. -/
 private theorem bilinear_symm_of_pair (hE : Module.finrank ℝ E = 2) {v₁ v₂ : E}
     (hli : LinearIndependent ℝ ![v₁, v₂]) (β : E →L[ℝ] E →L[ℝ] ℝ) (h : β v₁ v₂ = β v₂ v₁)
     (u w : E) : β u w = β w u := by
@@ -138,12 +115,10 @@ section Rotated
 
 variable {b : E → E →L[ℝ] E →L[ℝ] ℝ} {v₁ v₂ : E}
 
-/-- The rotated coframe, real part: `cos α θ¹ − sin α θ²`. -/
 def surfaceRotatedCoframe₁ (b : E → E →L[ℝ] E →L[ℝ] ℝ) (v₁ v₂ : E) (α : E → ℝ) (y : E) :
     E →L[ℝ] ℝ :=
   Real.cos (α y) • surfaceCoframe₁ b v₁ y - Real.sin (α y) • surfaceCoframe₂ b v₁ v₂ y
 
-/-- The rotated coframe, imaginary part: `sin α θ¹ + cos α θ²`. -/
 def surfaceRotatedCoframe₂ (b : E → E →L[ℝ] E →L[ℝ] ℝ) (v₁ v₂ : E) (α : E → ℝ) (y : E) :
     E →L[ℝ] ℝ :=
   Real.sin (α y) • surfaceCoframe₁ b v₁ y + Real.cos (α y) • surfaceCoframe₂ b v₁ v₂ y
@@ -183,8 +158,6 @@ private theorem hasFDerivAt_trig_mul {f g : E → ℝ} {y : E} (hf : Differentia
       smul_eq_mul]
     ring
 
-/-- **Closedness of the rotated coframe.** If `∂₁ α = P` and `∂₂ α = Q`, the two rotated
-coframe forms have symmetric derivatives. -/
 theorem surfaceRotatedCoframe_closed (hE : Module.finrank ℝ E = 2) (hb : ContDiff ℝ 2 b)
     (hsymm : ∀ y u v, b y u v = b y v u) (hpos : ∀ y v, v ≠ 0 → 0 < b y v v)
     (hli : LinearIndependent ℝ ![v₁, v₂]) {α : E → ℝ} (hα : ContDiff ℝ 1 α)
@@ -250,7 +223,6 @@ section Periodic
 
 variable {v₁ v₂ : E}
 
-/-- Every point is within `‖v₁‖ + ‖v₂‖` of the lattice `ℤ v₁ + ℤ v₂`. -/
 private theorem exists_lattice_near (hE : Module.finrank ℝ E = 2)
     (hli : LinearIndependent ℝ ![v₁, v₂]) (y : E) :
     ∃ n₁ n₂ : ℤ, ‖y - (n₁ • v₁ + n₂ • v₂)‖ ≤ ‖v₁‖ + ‖v₂‖ := by
@@ -265,7 +237,6 @@ private theorem exists_lattice_near (hE : Module.finrank ℝ E = 2)
   · rw [norm_smul, Real.norm_of_nonneg (Int.fract_nonneg _)]
     exact mul_le_of_le_one_left (norm_nonneg _) (Int.fract_lt_one _).le
 
-/-- A doubly periodic continuous positive coefficient field is uniformly positive. -/
 theorem exists_pos_mul_sq_le_of_periodic (hE : Module.finrank ℝ E = 2)
     {b : E → E →L[ℝ] E →L[ℝ] ℝ} (hb : Continuous b) (hpos : ∀ y v, v ≠ 0 → 0 < b y v v)
     (hli : LinearIndependent ℝ ![v₁, v₂])
@@ -308,8 +279,6 @@ theorem exists_pos_mul_sq_le_of_periodic (hE : Module.finrank ℝ E = 2)
   rw [hscale]
   nlinarith [sq_nonneg ‖u‖]
 
-/-- A continuous map whose oscillation is invariant under a set of translations reaching every
-point within distance `R` is uniformly continuous. -/
 private theorem uniform_of_translation_invariant {X : Type*} [NormedAddCommGroup X] {D : E → X}
     (hD : Continuous D) {R : ℝ} {Λ : Set E} (hred : ∀ y, ∃ w ∈ Λ, ‖y - w‖ ≤ R)
     (hinv : ∀ w ∈ Λ, ∀ z z', ‖D (z + w) - D (z' + w)‖ = ‖D z - D z'‖) :
@@ -335,9 +304,6 @@ private theorem uniform_of_translation_invariant {X : Type*} [NormedAddCommGroup
     linarith
 
 omit [FiniteDimensional ℝ E] in
-/-- An equivariant developing map with an invertible differential: a translation of the domain
-by `v ≠ 0` becomes a translation of `ℂ` (an affine rotation with nontrivial linear part has a
-fixed point, which a bijection cannot have). -/
 private theorem exists_translation_of_equivariant {φ : E → ℂ} {D : E → E →L[ℝ] ℂ}
     (hφ : ∀ y, HasFDerivAt φ (D y) y) (hbij : Bijective φ) {v : E} (hv : v ≠ 0) {c : ℂ}
     (hc : ∀ y, D (y + v) = c • D y) : ∃ l : ℂ, ∀ y, φ (y + v) = φ y + l := by
@@ -377,7 +343,6 @@ section Assembly
 
 variable {b : E → E →L[ℝ] E →L[ℝ] ℝ} {v₁ v₂ : E}
 
-/-- A potential `α` of the connection form `ω = P dx + Q dy` when `∂₂ P = ∂₁ Q`. -/
 theorem exists_surfaceConnection_potential (hE : Module.finrank ℝ E = 2) (hb : ContDiff ℝ 2 b)
     (hsymm : ∀ y u v, b y u v = b y v u) (hpos : ∀ y v, v ≠ 0 → 0 < b y v v)
     (hli : LinearIndependent ℝ ![v₁, v₂])
@@ -421,10 +386,6 @@ theorem exists_surfaceConnection_potential (hE : Module.finrank ℝ E = 2) (hb :
   · rw [(hα _).fderiv, (hα y).fderiv]
     simp only [κ, P, Q, surfaceConnectionP_add_period hper, surfaceConnectionQ_add_period hper]
 
-/-- **Developing map of a doubly periodic field with closed connection form.** There is a
-homeomorphism `φ : E ≃ₜ ℂ` with invertible derivative `φ' y`, isometric from `b y` to the
-Euclidean plane, with a uniform bound on `(φ' y)⁻¹`, translating the periods `v₁, v₂` into
-translations of `ℂ`. -/
 theorem exists_developing_of_closed_connection (hE : Module.finrank ℝ E = 2)
     (hb : ContDiff ℝ 2 b) (hsymm : ∀ y u v, b y u v = b y v u)
     (hpos : ∀ y v, v ≠ 0 → 0 < b y v v) (hli : LinearIndependent ℝ ![v₁, v₂])
@@ -517,7 +478,6 @@ theorem exists_developing_of_closed_connection (hE : Module.finrank ℝ E = 2)
     change ‖u‖ ≤ (√m)⁻¹ * ‖w‖
     rw [inv_mul_eq_div, le_div_iff₀ hsm]
     linarith
-  -- lattice of periods along which `α` shifts by constants
   have hαshift : ∀ w, (∀ y, b (y + w) = b y) → ∃ a : ℝ, ∀ y, α (y + w) = α y + a := by
     intro w hw
     refine ⟨α (0 + w) - α 0, fun y => ?_⟩

@@ -1,23 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14Producer
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyBindings
 
-/-!
-# Consumers of the final chapter-13 family (`LocalChartPacketsC14`)
-
-Lane C14-FAM (design `build-logs/resume/design-C14-FAM.md` (b), (c)).
-
-* `LocalChartPacketsZ.zero_shell_rank_FAM` (R5): LPA05's raw shell clause, dropped by every
-  producer, is DERIVABLE from the field `zero_shell_split`: at every point `q` of a closed zero
-  shell, `HasEuclideanSplitting q 1 β₁` in `ρ(q)⁻¹ d` and `splittingRank β 3 ≠ 0`.
-* `LocalChartPackets.zero_curvature_of_buffer_FAM` (R6, the quantifier route): once `400V ≤ Lmax`
-  (requestable in `eventually_nonempty_localChartPacketsC14`, where `Lmax` is bound after `V`), the
-  family's own `sectional_buffer` gives LPA05's enlarged zero-ball curvature
-  `sec ≥ -(1/60)² r_c⁻²` on `B(c, 400 r_c)` (the field `zero_curvature` holds for every `Lmax`).
-* `LocalChartPacketsC14.edge_section_FAM` (R9): EGP05's section in physical form: a continuous
-  `s : (-8.5Δ, 8.5Δ) → X` with `η_j ∘ s = id` (`EdgeFamily.coord`), `0 ≤ t ∘ s < Δ/100` (`t = F/ρ`)
-  and image in `B(p_j, 10Δρ(j))` (blueprint 207B, B:5042–5053).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -25,7 +8,7 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology NNReal
 open DifferentialGeometry.Geometry.Riemannian
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -42,27 +25,21 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
 
-/-- The model metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricN_FAM
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPackets`, as a named local instance. -/
 local instance instChartedN_FAM
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricC_FAM
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- **LPA05's raw shell clause from the zero shell field** (R5): at every point `q` of the closed
-shell `r/10 ≤ d(c, q) ≤ 10r` of a selected zero ball, `(X, ρ(q)⁻¹ d, q)` has a `(1, β₁)`-splitting
-and its splitting rank (up to `3`) is not zero. -/
 theorem LocalChartPacketsZ.zero_shell_rank_FAM
     (P : LocalChartPacketsZ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
       ζ Λz) {c : X} (hc : c ∈ P.zero.centres) {q : X}
@@ -78,9 +55,6 @@ theorem LocalChartPacketsZ.zero_shell_rank_FAM
     (by norm_num) h
   omega
 
-/-- **LPA05's enlarged zero-ball curvature from the sectional buffer** (R6, quantifier route):
-if `400V ≤ Lmax`, then at every selected zero centre `c`, `sec ≥ -(1/60)² r_c⁻²` on
-`B(c, 400 r_c)`. -/
 theorem LocalChartPackets.zero_curvature_of_buffer_FAM
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hL : 400 * V ≤ Lmax) {c : X} (hc : c ∈ P.zero.centres) :
@@ -105,9 +79,6 @@ theorem LocalChartPackets.zero_curvature_of_buffer_FAM
   apply pow_le_pow_left₀ (by positivity)
   nlinarith
 
-/-- **EGP05's section on the final family, physical form** (R9): at every edge centre `j`, a
-continuous `s : (-8.5Δ, 8.5Δ) → X` with `η_j(s(a)) = a`, `0 ≤ F(s(a))/ρ(s(a)) < Δ/100` and
-`d(s(a), j) < 10Δρ(j)`. -/
 theorem LocalChartPacketsC14.edge_section_FAM
     (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
       vs ζ Λz) {j : X} (hj : j ∈ P.edge.centres) :

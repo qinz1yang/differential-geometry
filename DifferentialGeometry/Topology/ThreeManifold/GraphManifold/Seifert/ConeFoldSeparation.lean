@@ -1,33 +1,12 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldFermi
 
-/-!
-# Separation of the cone discs and the blend of the outer corner
-
-Lane A4, layout (errata after review 15 to the design
-`docs/geometrization/handoffs/20261004-design-a4-cone-fold.md`). The virtual heights of the two
-vertices of the circle wall satisfy `η₁ η₂ ≥ K` on the whole upper half-plane
-(`constK_le_coneHeight_mul`, `constK_le_coneHeight_mul_cuspZero`), the hyperbolic triangle
-inequality `d(z, v₁) + d(z, v₂) ≥ d(v₁, v₂)` (horocyclic for the cusp), proved from the height
-identities of the Fermi chart: `x₂ = η₂/√K ≥ Im ζ` and then `1/x₂` lies between the roots of the
-quadratic of `x₁ = η₁/√K` (`le_mul_of_height_identities`).
-
-Consequently the closed cone discs `η₂ ≤ √K/λ` and `η₁ ≤ √K/λ` (`λ = 21/20`) are separated by the
-ratio `η₁/η₂ ≥ λ²` resp. `≤ λ⁻²`, uniformly in the shape. The blend function of the outer corner
-`blendFn z = 2x/W - 1 + 42 (η₂ - η₁)/(η₂ + η₁)` replaces the vertical strip of the design: it is
-`≤ -1` on the closed disc at `v₂` (for `x ≤ W`) and near wall 0 where `η₂ ≤ η₁`, `≥ 1` on the closed
-disc at `v₁` (for `x ≥ 0`) and near wall 1 where `η₁ ≤ η₂` (`blendFn_le_of_etaTwo_le`,
-`one_le_blendFn_of_etaOne_le`, `blendFn_lt_of_wallZero`, `blendFn_gt_of_wallOne`); it increases
-along horizontal lines in the strip `0 ≤ x ≤ W` because `η₂` increases and `η₁` decreases there,
-so a smooth step of it is an admissible weight for the corner at `∞` (no separation in `x` needed).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Complex
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 theorem le_mul_of_height_identities {s K e₁ e₂ Y N t₁ t₂ : ℝ} (hs : 0 < s) (hsK : s ^ 2 = K)
     (he₁ : 0 < e₁) (he₂ : 0 < e₂) (hY : 0 < Y) (hN : Y ^ 2 ≤ N) (ht₁ : 0 ≤ t₁)
@@ -254,4 +233,4 @@ theorem one_le_blendFn_of_wallOne {z : ℂ} (hz : 0 < z.im) (hx : σ.width ≤ z
 
 end ConeShape
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

@@ -4,30 +4,18 @@ import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.MeridianTop
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspBoundaryBD.TransportedTopWA
 
-/-!
-# IMS04 / O4c（S-A10-BOUNDARY, suffix `_BD`）：stage 上 `γ_t` 的曲率 = 模型 ball 上 `β_B` 在 `ĝ_t` 下的曲率
-
-`β_B : ℝ → ↥ball`、`f_t|ball ∘ β_B = γ_t`。结合 `BallNaturality`（local isometry naturality）与
-`CurvatureKernel`（缩放）：
-
-`|κ_{g(t)}(γ_t)(s)|_{g(t)} = (√t)⁻¹ · |κ_{ĝ_t}(β_B)(s)|_{ĝ_t}`，`ĝ_t = t⁻¹ (f_t|ball)^* g(t)`。
-
-于是 IMS04 的曲率界归结为 `↥ball` 上 `(h_B, ĝ_t, β_B)` 的曲率界（O-W-CURV）。
--/
-
 set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Hyperbolic TopologicalSpace Set
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology GC.Endpoint
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g} {K : ℕ}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
   {cores : PersistentHyperbolicCores F K}
 
-/-- `β_B s = cuspMap port (loop s, halfZero)`，作为 `↥ball` 里的曲线。 -/
 def PrescribedCuspMeridianTop_CPQ.sliceBall_TBD (M : PrescribedCuspMeridianTop_CPQ cores) (t : ℝ)
     (ht : M.exterior.start ≤ t) (s : ℝ) : ↥(cores.ballOpen_BD M.model t) :=
   ⟨(M.exterior.truncation M.model).cuspMap M.port (loopLift M.loop s, halfZero),
@@ -42,7 +30,6 @@ theorem PrescribedCuspMeridianTop_CPQ.sliceBall_contMDiff_TBD
     (h := M.sliceBall_TBD t ht) (m := ∞)
     (continuous_induced_rng.mpr M.slice_contMDiff_TBD.continuous) M.slice_contMDiff_TBD le_rfl
 
-/-- `f_t|ball ∘ β_B = γ_t`。 -/
 theorem PrescribedCuspMeridianTop_CPQ.mapBall_comp_sliceBall_TBD
     (M : PrescribedCuspMeridianTop_CPQ cores)
     (t : ℝ) (ht : M.exterior.start ≤ t) :
@@ -51,7 +38,6 @@ theorem PrescribedCuspMeridianTop_CPQ.mapBall_comp_sliceBall_TBD
   rw [M.transported_eq_comp_TBD t ht]
   rfl
 
-/-- `β = cuspMap ∘ (loop, halfZero)` 的速度非零（`loop` 正则 + `torusMetric` 与模型度量一致）。 -/
 theorem PrescribedCuspMeridianTop_CPQ.slice_velocity_ne_zero_TBD
     (M : PrescribedCuspMeridianTop_CPQ cores)
     (s : ℝ) : mfderiv 𝓘(ℝ, ℝ) (𝓡 3) (fun s : ℝ => (M.exterior.truncation M.model).cuspMap
@@ -67,7 +53,6 @@ theorem PrescribedCuspMeridianTop_CPQ.slice_velocity_ne_zero_TBD
   exact (((M.exterior.truncation M.model).cusp M.port).torusMetric.pos _ _
     (M.loop_velocity_ne_zero_TBD s)).ne' h3
 
-/-- `β_B` 的速度非零。 -/
 theorem PrescribedCuspMeridianTop_CPQ.sliceBall_velocity_ne_zero_TBD
     (M : PrescribedCuspMeridianTop_CPQ cores)
     (t : ℝ) (ht : M.exterior.start ≤ t) (s : ℝ) :
@@ -87,8 +72,6 @@ theorem PrescribedCuspMeridianTop_CPQ.sliceBall_velocity_ne_zero_TBD
   rw [h0]
   exact map_zero _
 
-/-- **O4c 主定理**：stage 上 `γ_t` 在 `g(t)` 下的曲率范数 `= (√t)⁻¹ ·` 模型 ball 上 `β_B` 在
-`ĝ_t = t⁻¹ f_t^* g(t)` 下的曲率范数。 -/
 theorem PrescribedCuspMeridianTop_CPQ.sqrt_curvature_transported_eq_TBD
     (M : PrescribedCuspMeridianTop_CPQ cores)
     (t : ℝ) (ht : M.exterior.start ≤ t) (hacc : cores.accuracy t < 1) (s : ℝ) :
@@ -122,4 +105,4 @@ theorem PrescribedCuspMeridianTop_CPQ.sqrt_curvature_transported_eq_TBD
   rw [h1, hdef, h2, Real.sqrt_inv, inv_inv, ← mul_assoc,
     inv_mul_cancel₀ (Real.sqrt_pos.mpr htpos).ne', one_mul]
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

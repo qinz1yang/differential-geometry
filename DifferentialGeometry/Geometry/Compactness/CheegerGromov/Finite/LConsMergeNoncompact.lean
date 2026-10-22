@@ -2,41 +2,6 @@ import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.QuasiInver
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.EventualBounds
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.SplittingLimitMerge
 
-/-!
-# The L-CONS merge, noncompact (LFR28 blocker B1)
-
-`lfr16_lcons_merge_Stmt` (build-logs/scratch/F7-LFR11b/LConsMergeStatement.lean) asks for ONE
-subsequence and ONE finite Cheeger–Gromov limit carrying at once the L-CONS package (T0), the
-curvature sign (T2), and an exact line splitting `e : N ≃ᵢ ℓ²(ℝ × W)` tracked by the SAME
-comparison maps. The compact version also asked `W` compact of diameter `≤ D`; LFR28 needs the
-NONCOMPACT variant, plus the source coverage of the comparison maps and, for oriented sources,
-the limit orientation. Here:
-
-* `exists_coordinate_subsequence_of_comparison_maps` (kernel): pointed comparison maps with
-  eventual injectivity, distortion `→ 0` and strict-radius coverage, and Kleiner–Lott splittings
-  `Φᵢ` of the targets with errors `δᵢ → 0`, have a subsequence along which the SAME maps track an
-  exact product structure `e : N ≃ᵢ ℓ²(ℝ × W)` of the source (`W` proper complete):
-  `(Φ ∘ j)_ℝ → e_ℝ` uniformly on bounded sets. Route: L-CONS's quasi-inverses
-  (`exists_quasiInverse_of_comparison_maps`, index shift `T`) and
-  `exists_product_limit_with_coordinate_pullback` (further subsequence `χ`); the subsequence is
-  `χ i + T`.
-* `exists_lcons_merge_noncompact`: F7-LFR11c's LFR15 merge
-  (`exists_finite_cheeger_gromov_limit_with_nonneg_splitting`, which never assumes `W` compact),
-  with the eventual bounds absorbed (`exists_uniform_curvature_bound_of_eventual`, index shift past
-  the volume and sectional thresholds), plus the approximate source coverage
-  `∀ R ε, ∀ᶠ i, ∀ y ∈ B(p_{φ i}, R), ∃ x ∈ B(q, R + 1), d(j i x, y) < ε`, derived from the exact
-  strict-radius coverage `∀ a < b, ∀ᶠ i, B(p_{φ i}, a) ⊆ j i (B(q, b))` (both are in the conclusion).
-* `exists_lcons_merge_noncompact_oriented`: the merge cannot be re-used here (its T0 run carries no
-  orientation), so the oriented T0 + T2
-  (`exists_finite_cheeger_gromov_limit_oriented_with_nonneg_sectional_of_eventual_bounds`) is
-  re-indexed along the kernel's subsequence; `oN` is preserved by every late `j i` on its whole
-  source (T1); both coverage clauses as above.
-
-Strengthening (recorded): the volume and sectional hypotheses are only required eventually; the
-verbatim `∀ i` form is `exists_lcons_merge_noncompact_of_forall_bounds` (Applications).
-Compactness of `W` (the compact Stmt) is not used anywhere.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -47,16 +12,11 @@ open scoped Manifold ContDiff Topology ENNReal
 namespace DifferentialGeometry.CheegerGromovCompactness
 
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.MetricSmoothing
-open DifferentialGeometry.Integral.Measure GC.MetricGeometry
+open DifferentialGeometry.Integral.Measure DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Topology DifferentialGeometry.Geometry.Riemannian
 
 universe u w
 
-/-- **Coordinate tracking along a subsequence, for given comparison maps.** If `j i : N → Y i`
-are pointed, eventually injective on every ball, with distortion `→ 0` and the strict-radius
-coverage, and `Φ i` are Kleiner–Lott `δᵢ`-splittings of `(Y i, p i)` with `δᵢ → 0`, then along a
-subsequence `ψ` the source `N` is an exact product `e : N ≃ᵢ ℓ²(ℝ × W)` (`W` proper complete,
-`e q = (a, w)`) and `(Φ_{ψ i} ∘ j_{ψ i})_ℝ → e_ℝ` uniformly on bounded sets. -/
 theorem exists_coordinate_subsequence_of_comparison_maps {N : Type} [MetricSpace N]
     [ProperSpace N] {Y : ℕ → Type u} [∀ i, MetricSpace (Y i)] (q : N) (p : ∀ i, Y i)
     (j : ∀ i, N → Y i) (hpt : ∀ i, j i q = p i)
@@ -88,8 +48,6 @@ theorem exists_coordinate_subsequence_of_comparison_maps {N : Type} [MetricSpace
       (hδ.comp (tendsto_add_atTop_nat T)) (fun i => j (i + T)) hdom hround
   exact ⟨fun i => χ i + T, hχ.add_const T, W, m, w, hWp, hWc, e, he, hcoord⟩
 
-/-- **B1 (unoriented).** `lfr16_lcons_merge_Stmt` without `CompactSpace W` and `dist ≤ D`, plus
-the source coverage, on ONE subsequence; volume and sectional bounds only eventually. -/
 theorem exists_lcons_merge_noncompact
     (K : ℕ) (hK : 4 ≤ K) {r v : ℝ} (hr : 0 < r) (hv : 0 < v) (A : ℝ → ℝ)
     {X : ℕ → Type u} [∀ i, MetricSpace (X i)]
@@ -173,8 +131,6 @@ theorem exists_lcons_merge_noncompact
     obtain ⟨x, hx, hxy⟩ := hi hy
     exact ⟨x, hx, by rw [hxy, dist_self]; exact hε⟩
 
-/-- **B1 (oriented).** The same for oriented sources: moreover an orientation `oN` of the limit
-that every `j i` eventually preserves on its whole source. -/
 theorem exists_lcons_merge_noncompact_oriented
     (K : ℕ) (hK : 4 ≤ K) {r v : ℝ} (hr : 0 < r) (hv : 0 < v) (A : ℝ → ℝ)
     {X : ℕ → Type u} [∀ i, MetricSpace (X i)]
@@ -270,6 +226,5 @@ theorem exists_lcons_merge_noncompact_oriented
   · filter_upwards [hψt.eventually (hcov R (R + 1) hR0 (by linarith))] with i hi y hy
     obtain ⟨x, hx, hxy⟩ := hi hy
     exact ⟨x, hx, by rw [hxy, dist_self]; exact hε⟩
-
 
 end DifferentialGeometry.CheegerGromovCompactness

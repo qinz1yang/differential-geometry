@@ -88,7 +88,6 @@ theorem integral_mul_fderiv_eq_neg_lineDeriv_mul_of_locallyLipschitzOn
     _ = -∫ x in Ω, lineDeriv ℝ g x v * φ x ∂μ := by linarith [hibp]
     _ = _ := congrArg Neg.neg (integral_congr_ae (.of_forall hright))
 
-
 theorem integral_fderiv_fderiv_mul_eq_of_locallyLipschitzOn_fderiv
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure]

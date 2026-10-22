@@ -1,18 +1,17 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.BackwardNeckWitness
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.BackwardComparisonTimeJets
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PointedDomainEmbedding
-
+import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.DomainEmbedding
 
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle _root_.Manifold Set Filter
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Curvature
 open CanonicalNeighborhood CanonicalNeighborhood.FiniteHorn
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 universe u
@@ -35,7 +34,6 @@ private local instance backwardComparisonNeckBufferSigma (epsilon : ℝ) :
     SigmaCompactSpace (spatialNeckBuffer epsilon) :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (Geometry.isSigmaCompact_of_isOpen SpatialNeckCylinderModel (spatialNeckBuffer epsilon).isOpen)
-
 
 theorem backwardMetricComparisons_eventually_strongNeckWitness
     (F : PointedFlowData.{u, 0, 0} (I := I3) ancientTimeInterval)
@@ -88,7 +86,6 @@ theorem backwardMetricComparisons_eventually_strongNeckWitness
       (congrArg (fun r : ℝ => r - (strongNeckBackgroundMetric epsilon (1 - theta)).inner
         x (v 0) (v 1)) (C.pullback_eq theta x (mem_univ x) v))
   · exact backwardMetricComparison_hasDerivWithinAt F (tau i) (htau i) epsilon C
-
 
 theorem canonicalBackwardMetricComparisons_eventually_strongNeckWitness
     (F : PointedFlowData.{u, 0, 0} (I := I3) ancientTimeInterval)
@@ -160,4 +157,4 @@ theorem canonicalBackwardMetricComparisons_eventually_strongNeckWitness
   intro x
   exact (congrArg (fun g => g x) hW).trans (hmaps_i.2 x)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

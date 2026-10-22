@@ -3,37 +3,6 @@ import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Tactic.IntervalCases
 
-/-!
-# The flat triangles of the compact fold
-
-Lane CF, tier 1, curvature `0` (design `docs/geometrization/handoffs/
-20261004-design-cf-compact-triangle-fold.md`, §1–2). A `EuclidShape` is a triple of cone orders
-`pᵢ ≥ 2` with `∑ 1/pᵢ = 1`, i.e. `(2,3,6)`, `(2,4,4)`, `(3,3,3)` in some order
-(`orders_mem`; the instances `shape236`, `shape244`, `shape333`); the angles are `θᵢ = π/pᵢ`.
-The triangle has the vertex `v₃ = 0` (the cone on the outer hole), `v₂ = sin θ₁` on
-the positive real axis and `v₁ = sin θ₂ e^{iθ₃}`, so its sides have lengths `sin θₖ` opposite to
-`vₖ` (law of sines with circumdiameter one) and `v₂ - v₁ = sin θ₃ e^{-iθ₂}`. Wall `0` is
-`[v₃, v₂]`, wall `1` is `[v₃, v₁]`, wall `2` is `[v₁, v₂]`; the side functions `wallSide i` are
-nonnegative on the triangle, vanish on the lines of the walls and are reversed by the reflections
-`refl i` (`z̄`, `e^{2iθ₃} z̄`, `v₂ + e^{-2iθ₂} conj (z - v₂)`), which are isometric involutions
-fixing the two vertices of their wall.
-
-The rotated disc coordinates `rotOne`, `rotTwo`, `rotThree` put the vertex at `0`, the first wall
-of the sector (`1`, `2`, `0` respectively) on the positive axis and the second at angle `θⱼ`; in
-them the two reflections through the vertex are `ω ↦ ω̄` and `ω ↦ e^{2iθⱼ} ω̄`. Consequently the
-branched apex models `3/2 + rotOne^{p₁}/2`, `-3/2 + rotTwo^{p₂}/2` and the outer germ
-`compactOuterGerm p₃ z = -(7/2 - ‖z‖^{p₃}/2) (z̄/‖z‖)^{p₃}` satisfy the wall identities
-`f ∘ refl = conj ∘ f`. Barycentric coordinates (`eq_bary`, `bary_sum`) bound the triangle:
-it lies in the unit disc, at distance at most `1` from each vertex, and the cofactors of the
-segment identities are positive on it off the two vertices of their wall.
-
-The canonical radii `radOne`, `radTwo`, `radThree` are the tangent lengths of the incircle
-(`radᵢ + radⱼ = |vᵢ vⱼ|`), and `canon j z = ‖z - vⱼ‖ - radⱼ`. On wall `ij` one has
-`canon i + canon j = 0`, and everywhere `canon i + canon j = Y² Q` (`segment_identity`) with `Y`
-the side function of that wall and an explicit cofactor `Q`, positive off the two rays beyond the
-vertices (`canon_add_canon_zero_three`, `canon_add_canon_one_three`, `canon_add_canon_one_two`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -41,7 +10,7 @@ noncomputable section
 open Complex
 open scoped ComplexConjugate
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 def compactOuterGerm (p : ℕ) (z : ℂ) : ℂ :=
   -(((7 / 2 - ‖z‖ ^ p / 2 : ℝ) : ℂ) * (conj z / ‖z‖) ^ p)
@@ -258,7 +227,6 @@ theorem norm_vertexOne_sub_vertexTwo : ‖σ.vertexOne - σ.vertexTwo‖ = Real.
     show -((σ.θ₂ : ℂ) * I) = ((-σ.θ₂ : ℝ) : ℂ) * I by push_cast; ring, norm_exp_mul_I,
     mul_one, Complex.norm_real, Real.norm_eq_abs, abs_of_pos σ.sin_θ₃_pos]
 
-
 def rotOne (z : ℂ) : ℂ := -(exp (-((σ.θ₃ : ℂ) * I)) * (z - σ.vertexOne))
 
 def rotTwo (z : ℂ) : ℂ := -(exp ((σ.θ₂ : ℂ) * I) * (z - σ.vertexTwo))
@@ -372,7 +340,6 @@ theorem rotOne_refl_two (z : ℂ) :
   rw [e3, Complex.exp_add (2 * (σ.θ₁ : ℂ) * I + _), Complex.exp_neg, Complex.exp_two_pi_mul_I,
     inv_one, mul_one]
 
-
 theorem im_conj_mul (a w : ℂ) : (conj a * conj w).im = -(a * w).im := by
   rw [← map_mul, Complex.conj_im]
 
@@ -443,7 +410,6 @@ theorem wallSide_one_eq_im_rotOne (z : ℂ) : σ.wallSide 1 z = (σ.rotOne z).im
   simp only [neg_im, sub_im, mul_im, Complex.exp_ofReal_mul_I_re, Complex.exp_ofReal_mul_I_im,
     conj_re, conj_im, ofReal_im, Real.cos_neg, Real.sin_neg]
   ring
-
 
 theorem wallSide_two_eq_rotOne (z : ℂ) :
     σ.wallSide 2 z = -(exp (-((σ.θ₁ : ℂ) * I)) * σ.rotOne z).im := by
@@ -644,7 +610,6 @@ theorem canon_add_canon_one_two {z : ℂ} (h1 : 0 < ‖z - σ.vertexTwo‖ + (σ
   · rw [← hn1, normSq_eq_sq_norm, sub_re, sub_im, ofReal_re, ofReal_im, sub_zero]
     rfl
 
-
 theorem wallSide_zero_apply (z : ℂ) : σ.wallSide 0 z = z.im := rfl
 
 theorem wallSide_one_apply (z : ℂ) :
@@ -786,7 +751,6 @@ theorem re_mem {z : ℂ} (hz : z ∈ σ.triangle) : 0 ≤ z.re ∧ z.re ≤ Real
   · rw [hz']
     nlinarith
 
-
 theorem re_rotThree_mem {z : ℂ} (hz : z ∈ σ.triangle) :
     0 ≤ (exp (-((σ.θ₃ : ℂ) * I)) * z).re ∧
       (exp (-((σ.θ₃ : ℂ) * I)) * z).re ≤ Real.sin σ.θ₂ := by
@@ -905,7 +869,6 @@ theorem vertexTwo_mem_triangle : σ.vertexTwo ∈ σ.triangle := by
     exact (mul_pos σ.sin_θ₃_pos σ.sin_θ₁_pos).le
   · exact σ.wallSide_two_vertexTwo.ge
 
-
 def shape236 : EuclidShape where
   p₁ := 2
   p₂ := 3
@@ -982,4 +945,4 @@ theorem orders_mem :
 
 end EuclidShape
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

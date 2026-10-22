@@ -111,7 +111,6 @@ theorem eventually_pairwise_approximation_and_symm_on_captured_sets
       _root_.PartialDiffeomorph.symm_apply_apply Φ (hUΦ (hVU (subset_closure hq))), hΨq]
   · exact hcomparison l k hl₀ hk₀ Ψ Φ hUΨ hUΦ hGΨ hGΦ hcapΨ
 
-
 theorem eventually_pairwise_approximation_on_captured_sets
     (V U : TopologicalSpace.Opens Q) [SigmaCompactSpace U]
     (hV : IsCompact (closure (V : Set Q))) (hVU : closure (V : Set Q) ⊆ U)

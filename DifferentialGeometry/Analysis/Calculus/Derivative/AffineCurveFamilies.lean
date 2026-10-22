@@ -2,8 +2,6 @@ import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.Families
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.Calculus.Deriv.Add
 
-
-
 noncomputable section
 
 open Function
@@ -14,15 +12,11 @@ namespace DifferentialGeometry.Analysis
 variable {T K F : Type*} [TopologicalSpace T] [TopologicalSpace K]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-
-
 theorem deriv_affine_curve {f g : ℝ → F} (hf : Differentiable ℝ f)
     (hg : Differentiable ℝ g) (a t : ℝ) :
     deriv (fun x => f x + a • (g x - f x)) t =
       deriv f t + a • (deriv g t - deriv f t) := by
   exact ((hf t).hasDerivAt.add (((hg t).hasDerivAt.sub (hf t).hasDerivAt).const_smul a)).deriv
-
-
 
 theorem continuous_deriv_affine_family {f g : K × ℝ → F} {a : T → ℝ}
     (hf : ∀ k, Differentiable ℝ (fun t => f (k, t)))

@@ -5,11 +5,11 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalAll
 noncomputable section
 open Set Manifold
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Topology (SmoothTwoSidedCollar symmetricOpenInterval)
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Contract
+namespace DifferentialGeometry.RicciFlow.Surgery.Contract
 universe u
 
 theorem exists_smoothSphericalRegion_covering_scalar_sublevel_with_spatial_necks
@@ -159,4 +159,4 @@ theorem exists_smoothSphericalRegion_covering_scalar_sublevel_noncompact
     hregion A hA y hyA hnoncompact
   exact ⟨B, hB, S, ⟨F⟩, hcomponent, hlow, hscalar⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Contract
+end DifferentialGeometry.RicciFlow.Surgery.Contract

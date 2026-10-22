@@ -1,19 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BoundedCurvatureAtDistanceCone2_P6L
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.TracedTerminalCompactness2_P6L
 
-/-!
-# L6-B 第 3 层：`BoundedCurvatureAtDistanceCone:365` 的局部化（`_P6L`）
-
-局部化合同 §2：原 `RetainedCoreHistory.exists_nonnegative_local_flow_with_comparison_of_final_slab_window`
-（`ST/BoundedCurvatureAtDistanceCone.lean:365`）的 `hderiv`/`hfinal`/`htested` 只整体传给
-`Cone:258` 与 `TTC:1576`（buffer 半径 `< 1`）；这里两者换成 `_P6L` 版，加
-`U : ∀ n, Set ((H n).stage (Fin.last _)).Carrier`、`hU : ∀ n, B_{Q n·g}(x n, 1) ⊆ U n`（在 `hQlim` 之后），
-`hderiv` footprint 形、`hfinal` 限于 `U n`、`htested` 中心限于 `U n`（`HEq` 形）。
-pinching 全局。私有 `localPullMetric_restrict_inner`（`:38`）一并复制。证明体照抄。
--/
-
 set_option autoImplicit false
-
 
 noncomputable section
 
@@ -22,9 +10,9 @@ open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 universe u v
 
@@ -42,7 +30,6 @@ private local instance pointedLimitRegular (L : PointedRiemannianManifold.{u, 0,
   let _ : LocallyCompactSpace L.M := ChartedSpace.locallyCompactSpace ThreeSpace L.M
   infer_instance
 
-/-- **`_P6L` 私有副本**：原 private `localPullMetric_restrict_inner`（`Cone:38`），逐字。 -/
 private theorem localPullMetric_restrict_inner_P6L {M N : Type*} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] [T2Space M]
     [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold ThreeModel ∞ N]
@@ -58,10 +45,6 @@ private theorem localPullMetric_restrict_inner_P6L {M N : Type*} [TopologicalSpa
   rw [hd]
   rfl
 
-/-- **`_P6L`**：原
-`RetainedCoreHistory.exists_nonnegative_local_flow_with_comparison_of_final_slab_window`
-（`Cone:365`）。改动：加 `U`（`hderiv` 之前）、`hU : ∀ n, B_{Q n·g}(x n, 1) ⊆ U n`（`hQlim` 之后）；
-`hderiv` footprint 形、`hfinal` 限于 `U n`、`htested` 中心限于 `U n`（`HEq` 形）。结论逐字。 -/
 theorem RetainedCoreHistory.exists_nonnegative_local_flow_with_comparison_of_final_slab_window_P6L
     (H : ℕ → RetainedCoreHistory.{u}) (s : ℕ → ℝ)
     (A : ∀ n, ((H n).stage (Fin.last (H n).eventCount)).ClosedSlab
@@ -304,7 +287,7 @@ theorem RetainedCoreHistory.exists_nonnegative_local_flow_with_comparison_of_fin
               (1 + eta) * (Hn (f₂ (j + N))).inner y v v :=
       fun eta heta => (hf₂.comp hsh).tendsto_atTop.eventually (hBconv eta heta)
     obtain ⟨_, _, g, hgb, hsol, hnonneg, _, r, hr, hcpt, hcenter, hcap, hdist⟩ :=
-      DifferentialGeometry.PDE.RicciFlow.exists_nonnegative_local_flow_with_end_comparison
+      DifferentialGeometry.RicciFlow.exists_nonnegative_local_flow_with_end_comparison
         F₃ M₃ hcan₃ V hp (fun j => hsource j) S hS (a := -(θ / 2)) (b := 0) (by linarith)
         (fun t ht => ⟨by linarith [ht.1], ht.2⟩) (fun t ht => ⟨by linarith [ht.1], ht.2⟩)
         hterm hcurv' hPhi (fun j => Q (f₂ (j + N))) (fun j => zero_lt_one.trans_le (hQ _))
@@ -314,4 +297,4 @@ theorem RetainedCoreHistory.exists_nonnegative_local_flow_with_comparison_of_fin
     exact ⟨fun j => f₂ (j + N), hf₂.comp hsh, P₂, V, hp, hpath, θ / 2, by positivity, g, hgb,
       hbase₂, hsol, hnonneg, _, hcenter, r, hr, hcpt, hcap, hdist⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -1,15 +1,5 @@
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulTube
 
-/-!
-# Consumers of the LFR45 assembly (lane CMS3-FLOW2, G1)
-
-* `exists_finite_soul_strict_outward_tube_dim_three`: LFR45 in dimension three, as the blueprint states
-  it (soul of dimension at most two), with the tube of the SAME soul and the punctured-tube regularity
-  of `d_S`.
-* `infDist_eq_sqrt_tube`: on the tube of the same witness, `d_S = |ψ|` and `d_S (exp (t • ψ x / |ψ x|))`
-  is calibrated along the normal ray (the hand-off used by LFR46).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -29,8 +19,6 @@ attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddC
 
 variable {r : ℕ∞}
 
-/-- **LFR45 in dimension three** (`3 ≤ r`): a soul of relative dimension at most two with strict
-outward directions, one normal tube of it, and `d_S` of class `C^(r−1)` on the punctured tube. -/
 theorem exists_finite_soul_strict_outward_tube_dim_three [NoncompactSpace M] [ConnectedSpace M]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 3 ≤ r)
@@ -51,8 +39,6 @@ theorem exists_finite_soul_strict_outward_tube_dim_three [NoncompactSpace M] [Co
     exists_finite_soul_strict_outward_tube_data g hr hnorm hsec
   exact ⟨S, hSne, hSc, hSconn, hrel, by omega, hout, ε, hε, ψ, hψ, hdS⟩
 
-/-- **The hand-off to LFR46**: for the SAME soul and tube, the foot of every point of the tube lies
-in `S`, the tube vector at the foot is zero exactly on `S`, and `d_S = |ψ|`. -/
 theorem infDist_eq_sqrt_tube [NeZero (Module.finrank ℝ E)] [NoncompactSpace M] [ConnectedSpace M]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 3 ≤ r)

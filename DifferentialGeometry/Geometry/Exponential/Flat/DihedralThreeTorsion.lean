@@ -1,12 +1,6 @@
 import DifferentialGeometry.Geometry.Exponential.Flat.LineReverseInvolution
 import DifferentialGeometry.Geometry.Exponential.Flat.AffineScrewPeriods
 
-/-!
-An actual free affine group cannot have a half-turn reversing the axis and conjugating
-an order-three rotation to its inverse. The half-turn square translation is in the actual
-translation module; its rotated translation corrects that lift to actual order two.
--/
-
 set_option autoImplicit false
 
 noncomputable section

@@ -6,17 +6,6 @@ import Mathlib.Topology.Instances.Real.Lemmas
 import Mathlib.Analysis.Normed.Module.HahnBanach
 import Mathlib.Analysis.InnerProductSpace.PiL2
 
-/-!
-# The side of an arc end in a curve (lane O-G6C, G2l)
-
-* `exists_strictMonoOn_of_deriv_pos_G6C`: a `C¹` real function with `h' 0 > 0` is strictly
-  increasing near `0`;
-* **`exists_side_of_arcEnd_G6C`**: let `B` be locally the curve `s : ℝ → H` near `a = s 0`
-  (`range s = B ∩ O`, `s` an embedding), `χ : H → ℝ` continuous with `χ ∘ s` strictly increasing on
-  `(-δ, δ)` and `χ a = 0`, and `γ` an arc injective on `[0, 1]` in `B` starting at `a`. Then for a
-  sign `c = ±1` and an open `N ∋ a`, `γ([0, 1])` is `{c χ ≥ 0}` on `B ∩ N`.
--/
-
 set_option autoImplicit false
 
 open Set Function Topology Filter
@@ -24,7 +13,6 @@ open scoped ContDiff
 
 namespace DifferentialGeometry.Topology
 
-/-- **A `C¹` function with positive derivative at `0` is strictly increasing near `0`.** -/
 theorem exists_strictMonoOn_of_deriv_pos_G6C {h : ℝ → ℝ} (hh : ContDiff ℝ 1 h)
     (h0 : 0 < deriv h 0) : ∃ δ > 0, StrictMonoOn h (Ioo (-δ) δ) := by
   have hc : Continuous (deriv h) := hh.continuous_deriv le_rfl
@@ -38,7 +26,6 @@ theorem exists_strictMonoOn_of_deriv_pos_G6C {h : ℝ → ℝ} (hh : ContDiff �
   rw [Metric.mem_ball, Real.dist_eq, sub_zero, abs_lt]
   exact hx
 
-/-- **The side of an arc end in a curve.** -/
 theorem exists_side_of_arcEnd_G6C {H : Type*} [TopologicalSpace H] [T2Space H] {B O : Set H}
     {s : ℝ → H}
     (hs : IsEmbedding s) (hO : IsOpen O) (hsr : range s = B ∩ O) {χ : H → ℝ} {δ : ℝ}
@@ -48,12 +35,10 @@ theorem exists_side_of_arcEnd_G6C {H : Type*} [TopologicalSpace H] [T2Space H] {
     ∃ c : ℝ, (c = 1 ∨ c = -1) ∧ ∃ N : Set H, IsOpen N ∧ s 0 ∈ N ∧
       ∀ b ∈ B ∩ N, (b ∈ γ '' Icc 0 1 ↔ 0 ≤ c * χ b) := by
   classical
-  -- the curve chart around `a = s 0`
   obtain ⟨N₁, hN₁, hN₁s⟩ := hs.isOpen_iff.mp (isOpen_Ioo (a := -δ) (b := δ))
   have haN₁ : s 0 ∈ N₁ := by
     have : (0 : ℝ) ∈ s ⁻¹' N₁ := by rw [hN₁s]; exact ⟨by linarith, hδ⟩
     exact this
-  -- an initial piece `[0, η]` of the arc inside `N₁ ∩ O`
   have hγ0c : ContinuousWithinAt γ (Icc 0 1) 0 := hγc 0 ⟨le_rfl, zero_le_one⟩
   have hmem : γ ⁻¹' (N₁ ∩ O) ∈ 𝓝[Icc 0 1] (0 : ℝ) := by
     apply hγ0c.preimage_mem_nhdsWithin
@@ -94,7 +79,6 @@ theorem exists_side_of_arcEnd_G6C {H : Type*} [TopologicalSpace H] [T2Space H] {
   have h0I : (0 : ℝ) ∈ Icc 0 η := ⟨le_rfl, hη.le⟩
   have hηI : η ∈ Icc 0 η := ⟨hη.le, le_rfl⟩
   have hg0 : g 0 = 0 := hs.injective (by rw [hg 0 h0I, hγ0])
-  -- the sign `c`
   obtain ⟨c, hc, hcg, hcr, hivt⟩ : ∃ c : ℝ, (c = 1 ∨ c = -1) ∧
       (∀ t ∈ Icc 0 η, 0 ≤ c * g t) ∧ 0 < c * g η ∧
       (∀ r, 0 ≤ c * r → c * r ≤ c * g η → r ∈ g '' Icc 0 η) := by
@@ -114,7 +98,6 @@ theorem exists_side_of_arcEnd_G6C {H : Type*} [TopologicalSpace H] [T2Space H] {
         rw [hg0] at this
         linarith
       · exact intermediate_value_Icc' hη.le hgc ⟨by linarith, by rw [hg0]; linarith⟩
-  -- the sign of `χ ∘ s` is the sign of the parameter
   have hsign : ∀ r ∈ Ioo (-δ) δ, (0 ≤ c * χ (s r) ↔ 0 ≤ c * r) := by
     intro r hr
     have h0δ : (0 : ℝ) ∈ Ioo (-δ) δ := ⟨by linarith, hδ⟩
@@ -154,14 +137,12 @@ theorem exists_side_of_arcEnd_G6C {H : Type*} [TopologicalSpace H] [T2Space H] {
       · intro h
         have : r ≤ 0 := by linarith
         linarith [key'.mpr this]
-  -- the far part of the arc misses `a`
   have hFc : IsCompact (γ '' Icc η 1) :=
     isCompact_Icc.image_of_continuousOn (hγc.mono (Icc_subset_Icc hη.le le_rfl))
   have haF : s 0 ∉ γ '' Icc η 1 := by
     rintro ⟨t, ht, hts⟩
     have : t = 0 := hγi ⟨by linarith [ht.1], ht.2⟩ ⟨le_rfl, zero_le_one⟩ (by rw [hts, hγ0])
     linarith [ht.1]
-  -- the parameter window `(-r₀, r₀)`
   obtain ⟨N₄, hN₄, hN₄s⟩ := hs.isOpen_iff.mp (isOpen_Ioo (a := -(c * g η)) (b := c * g η))
   have haN₄ : s 0 ∈ N₄ := by
     have : (0 : ℝ) ∈ s ⁻¹' N₄ := by rw [hN₄s]; exact ⟨by linarith, hcr⟩
@@ -198,12 +179,6 @@ theorem exists_side_of_arcEnd_G6C {H : Type*} [TopologicalSpace H] [T2Space H] {
     obtain ⟨t, ht, htr⟩ := hivt r hr hcr2
     exact ⟨t, hI ht, by rw [← hg t ht, htr]⟩
 
-/-- **An affine side function at the end of an arc in a smooth curve**: for a smooth immersed
-embedded curve `σ : ℝ¹ → H` onto `B ∩ O` with `σ 0 = a`, an arc `γ` in `B` starting at `a` and a set
-`K` agreeing with `γ([0, 1])` near `a`, some `χ = c · ℓ(· − a)` (`ℓ` continuous linear, `c = ±1`)
-describes `K` as `{χ ≥ 0}` on `B` near `a`, vanishes on `B` near `a` only at `a`, and has
-`(χ ∘ σ ∘ e)'(0) ≠ 0`, the sign of `χ ∘ σ ∘ e` being the sign of `c · r` near `0` (`e : ℝ ≃ ℝ¹`).
--/
 theorem exists_side_function_G6C {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
     {B O K N₀ : Set H} {a : H} {σ : EuclideanSpace ℝ (Fin 1) → H} (hσs : ContDiff ℝ ∞ σ)
     (hσe : IsEmbedding σ) (hσd : ∀ x, Injective (fderiv ℝ σ x)) (hO : IsOpen O)
@@ -230,7 +205,6 @@ theorem exists_side_function_G6C {H : Type*} [NormedAddCommGroup H] [NormedSpace
     exact hrσ
   have hs0 : s 0 = a := by
     simp only [hsdef, comp_apply, map_zero, hσ0]
-  -- the velocity `w = s'(0) ≠ 0` and a functional `ℓ` with `ℓ w > 0`
   have hsd : HasFDerivAt s ((fderiv ℝ σ (e 0)).comp (e : ℝ →L[ℝ] EuclideanSpace ℝ (Fin 1))) 0 :=
     ((hσs.differentiable (by simp)) (e 0)).hasFDerivAt.comp 0 e.hasFDerivAt
   set w : H := fderiv ℝ σ (e 0) (e 1) with hwdef
@@ -243,7 +217,6 @@ theorem exists_side_function_G6C {H : Type*} [NormedAddCommGroup H] [NormedSpace
   have hℓw' : 0 < ℓ w := by
     rw [hℓw]
     exact_mod_cast norm_pos_iff.mpr hw
-  -- `h = ℓ (s · - a)` is strictly increasing near `0`
   set h : ℝ → ℝ := fun r => ℓ (s r - a) with hhdef
   have hsc : ContDiff ℝ 1 s := (hσs.of_le (by simp)).comp e.contDiff
   have hhs : ContDiff ℝ 1 h := ℓ.contDiff.comp (ContDiff.sub hsc contDiff_const)
@@ -258,7 +231,6 @@ theorem exists_side_function_G6C {H : Type*} [NormedAddCommGroup H] [NormedSpace
   obtain ⟨c, hc, Nγ, hNγ, haNγ, hside⟩ := exists_side_of_arcEnd_G6C hse hO hsr hδ₀ hmono' hχ0
     hγc hγi hγB (hγ0.trans hs0.symm)
   rw [hs0] at haNγ
-  -- the window `s((-δ₀, δ₀))`
   obtain ⟨N₁, hN₁, hN₁s⟩ := hse.isOpen_iff.mp (isOpen_Ioo (a := -δ₀) (b := δ₀))
   have haN₁ : a ∈ N₁ := by
     have : (0 : ℝ) ∈ s ⁻¹' N₁ := by rw [hN₁s]; exact ⟨by linarith, hδ₀⟩
@@ -271,7 +243,6 @@ theorem exists_side_function_G6C {H : Type*} [NormedAddCommGroup H] [NormedSpace
   set N : Set H := Nγ ∩ N₀ ∩ N₁ ∩ O with hNdef
   have hNo : IsOpen N := ((hNγ.inter hN₀).inter hN₁).inter hO
   have haN : a ∈ N := ⟨⟨⟨haNγ, haN₀⟩, haN₁⟩, haO⟩
-  -- the parameters near `0` land in `N`
   have hpre : s ⁻¹' N ∈ 𝓝 (0 : ℝ) := by
     apply (hse.continuous.isOpen_preimage _ hNo).mem_nhds
     change s 0 ∈ N

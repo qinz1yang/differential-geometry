@@ -3,34 +3,14 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.RawSurgery
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalNeighborhoodInduction
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceLocalChart
 
-/-!
-# S-CH11-FIX7 port of astra `RawPrefixFineRecords`（`PortC11P`）
-
-来源：donor `RawPrefixFineRecords.lean`（Jui-Hui `chapter11-astra` @ `a73e4bdbfd`）。
-donor 文本在本树有 3 个 error 外加后续的级联；本 port 只做 elaboration 层面修补
-（no statement / definition / proof idea altered）：
-* `prefixPullTrace`：`(I.stage_eq last) ▸ y` 与 `(I.stage_eq j) ▸ B.point …` 的期望类型是
-  `(H.toHistory.stage last).Carrier`，不含等式两端的 `H.stage last`，`▸` 不识别；
-  加类型标注 `( … : (H.stage last).Carrier)` 让 `▸` 看见它（目标类型 defeq，不变）。
-* `open scoped … NNReal`：`ℝ≥0` 记号（`prefix_before_of_event_heq` /
-  `prefix_incoming_before_iff` 的 `(C : ℝ≥0)`）在本树的 `open` 下被读成 `ℝ ≥ 0`。
-* `exists_uniform_expiry_of_original_fine_prefix`：`Finset.mem_univ ⟨i, b⟩` 的匿名构造子
-  期望类型未定，写成 `(⟨i, b⟩ : labels)`。
--/
-
-/-! Original fine records under literal initial-history embeddings. The original
-stage, event, clock, cap window and finite scale are retained. Supplied traces
-can be pulled back; no future continuation or cross-seam analytic bound is
-constructed by these structural statements. -/
 set_option autoImplicit false
 noncomputable section
 open Set DifferentialGeometry
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff BigOperators NNReal
-namespace GC.GeneralFlow
+namespace DifferentialGeometry.RicciFlow.Surgery
 universe u
 
-/-- The structural old-event witness composes on the already chosen histories. -/
 def rawPrefix_trans {H J K : RetainedCoreHistory.{u}}
     (I : RawInitialPrefix H J) (I' : RawInitialPrefix J K) : RawInitialPrefix H K where
   count_le := I.count_le.trans I'.count_le
@@ -60,8 +40,6 @@ private theorem prefix_crossing_iff
   cases eq_of_heq hy
   rfl
 
-/-- Pull back exactly the old part of a supplied trace. Its points and actual
-retained crossings are preserved; existence of a future continuation is not claimed. -/
 def prefixPullTrace {H J : RetainedCoreHistory.{u}} (I : RawInitialPrefix H J)
     {first last : Fin (H.eventCount + 1)} (hle : first ≤ last)
     {y : (J.stage (last.castLE (Nat.succ_le_succ I.count_le))).Carrier}
@@ -121,8 +99,6 @@ private theorem prefix_label_of_event_heq
   cases eq_of_heq hell
   exact ⟨b', HEq.rfl, fun _ => HEq.rfl, rfl, rfl⟩
 
-/-- The transported fine record has the original cap label, complete finite
-window, scale and nominal radius. Its parameter may differ from the coarse family. -/
 theorem prefix_fine_cap_label {H J : RetainedCoreHistory.{u}} (I : RawInitialPrefix H J)
     {i : Fin H.eventCount} {p : CutoffParameters}
     (R : GeometricCutoffRecord H.toHistory i p)
@@ -139,9 +115,6 @@ theorem prefix_fine_cap_label {H J : RetainedCoreHistory.{u}} (I : RawInitialPre
     R.static (I.transportRecord R).static hpres.2.2.2.2
     R.nominalRadius (I.transportRecord R).nominalRadius hpres.1 b'
 
-/-- A supplied future trace is restricted at any original prefix stage, then
-pulled back with its SAME original cap anchor. The future endpoint is not
-identified with a point in the old prefix and no additional survival is inferred. -/
 theorem prefix_part_of_fine_cap_trace
     {H J : RetainedCoreHistory.{u}} (I : RawInitialPrefix H J)
     {i : Fin H.eventCount} {p : CutoffParameters}
@@ -192,9 +165,6 @@ private theorem prefix_before_of_event_heq
   cases eq_of_heq hE
   exact ⟨Iff.rfl, Iff.rfl⟩
 
-/-- Existing incoming derivative/gradient obligations on every OLD event keep
-exactly their coefficient, trigger and time cutoff. This says nothing about
-new slabs, the changed final slab, or a later threshold at an old cap. -/
 theorem prefix_incoming_before_iff {H J : RetainedCoreHistory.{u}} (I : RawInitialPrefix H J)
     (i : Fin H.eventCount) (C : ℝ≥0) (q T : ℝ) :
     ((J.toHistory.event (i.castLE I.count_le)).incoming.DerivativeBoundBefore C q T ↔
@@ -205,9 +175,6 @@ theorem prefix_incoming_before_iff {H J : RetainedCoreHistory.{u}} (I : RawIniti
     (I.stage_eq i.castSucc) (I.stage_eq i.succ)
     (I.time_eq i.castSucc) (I.time_eq i.succ) (I.event_heq i) C q T
 
-/-- One original finite fine family has a single expiry cutoff in EVERY later
-raw-prefix presentation. Labels/scales are transported from that original
-family, not replaced by the joined coarse records. -/
 theorem exists_uniform_expiry_of_original_fine_prefix
     (H : RetainedCoreHistory.{u}) (parameters : Fin H.eventCount → CutoffParameters)
     (records : ∀ i, GeometricCutoffRecord H.toHistory i (parameters i)) (θ : ℝ) :
@@ -238,13 +205,12 @@ theorem exists_uniform_expiry_of_original_fine_prefix
     dsimp only [T] at ht
     linarith [abs_nonneg H.horizon]
 
-/-- Compose the actual chosen successor embeddings on the same raw surgery. -/
 def rawPrefixOfLE {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (step : ∀ n, RawInitialPrefix (F.tower.history n) (F.tower.history (n + 1)))
     (m n : ℕ) (hmn : m ≤ n) : RawInitialPrefix (F.tower.history m) (F.tower.history n) := by
   exact Nat.leRec (motive := fun n _ =>
     RawInitialPrefix (F.tower.history m) (F.tower.history n))
     (RawInitialPrefix.refl _) (fun {_n} _ ih => rawPrefix_trans ih (step _n)) hmn
 
-end GC.GeneralFlow
+end DifferentialGeometry.RicciFlow.Surgery

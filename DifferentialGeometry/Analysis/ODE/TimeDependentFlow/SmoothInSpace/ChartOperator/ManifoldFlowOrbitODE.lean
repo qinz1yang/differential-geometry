@@ -1,6 +1,6 @@
 import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothInSpace.ChartOperator.ManifoldFlowOrbitReduction
-open DifferentialGeometry.Geometry.Connection
 
+open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 

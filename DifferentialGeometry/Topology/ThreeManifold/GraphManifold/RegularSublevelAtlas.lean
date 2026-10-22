@@ -2,15 +2,6 @@ import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Orientation
 import DifferentialGeometry.Topology.Manifold.RegularLevel.Coordinates
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
 
-/-!
-# Regular sublevel sets as smooth boundary atlases
-
-For a smooth function `f` on a boundaryless manifold whose differential does not vanish on the
-level `f = a`, the sublevel set `{f ≤ a}` carries a `SmoothBoundaryAtlas` whose boundary points
-are exactly the points of the level set. We also pull back a manifold orientation along any
-smooth map with bijective differentials.
--/
-
 set_option autoImplicit false
 noncomputable section
 open Set Function

@@ -7,21 +7,6 @@ import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds.ThinRegio
 import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Lattices.ThickPartCompactness
 import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.Stabilizer
 
-/-!
-# MGL 前半 (A)：uniformization 数据 + 一致 thick 点（O-C12X-MGLA G1，后缀 `_C12X`）
-
-`exists_thick_uniformization_C12X`：存在 `ε > 0`（只依赖维数，取 Margulis-geometry 常数的一半），
-使每个 `H : FiniteVolumeHyperbolicModel` 都有 uniformization `Γ ≤ PO 3 1`（离散、free）、
-`e : Q[Γ] ≃ₜ H.Carrier`，`e ∘ π[Γ]` 是 local diffeomorphism 且度量拉回 = `4 ×` hyperboloid 度量，
-并且 `HUpper 3` 中有一点 `x ∈ thickPart Γ ε`。
-
-uniformization prelude 逐行照抄 `Truncation/UniformizationHG03.lean`（normalized universal cover，
-曲率 −1/4 rescale 到 −1，deck 群经 `projectiveOrthogonalGroupEquiv` 进 `PO 3 1`）。thick 点：
-`finiteLocus_nonempty` 给 `x` 使 `closedSmallSubgroup Γ (ε₀/2) x` 有限；位移 `< ε₀/2` 的 `γ` 落在
-该有限群里 ⇒ 有限阶 ⇒ `γ = 1`（deck 群无挠，
-`projective_range_normalizedUniversalCoverDeckRepresentation_isOfFinOrder_iff_eq_one`）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -37,7 +22,7 @@ open DifferentialGeometry.LatticeCompactness (thickPart)
 open Riemannian.Topology (UniversalCover SemilocallySimplyConnectedSpace
   manifold_semilocallySimplyConnectedSpace)
 
-namespace GC.LongTime.Ch11.External
+namespace DifferentialGeometry.RicciFlow.LongTime.External
 
 universe u
 
@@ -58,7 +43,6 @@ private theorem curvature_identity_C12X (H : FiniteVolumeHyperbolicModel.{u})
     Curvature.metricRm04StandardAt_eq_of_sectionalCurvature_eq
       H.metric (-(1 / 4 : ℝ)) x (H.curvature x) v w
 
-/-- 无挠离散群里，`finiteLocus` 的点是 thick 点（同一半径）。 -/
 private theorem mglA_mem_thickPart_of_mem_finiteLocus (Γ : Subgroup (PO 3 1))
     (htf : ∀ a : Γ, IsOfFinOrder a → a = 1) {r : ℝ} {x : HUpper 3}
     (hx : x ∈ OrbifoldStrata.finiteLocus (Nat.le_add_left 1 2) Γ r) :
@@ -76,7 +60,6 @@ private theorem mglA_mem_thickPart_of_mem_finiteLocus (Γ : Subgroup (PO 3 1))
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-/-- **MGL (A)**：一致 `ε` 下，每个有限体积双曲 3-流形的 uniformization 数据与一个 thick 点。 -/
 theorem exists_thick_uniformization_C12X :
     ∃ ε : ℝ, 0 < ε ∧ ∀ H : FiniteVolumeHyperbolicModel.{u},
       ∃ (Γ : Subgroup (PO 3 1)) (_ : DiscreteTopology Γ) (_ : IsCancelSMul Γ (HUpper 3))
@@ -180,17 +163,4 @@ theorem exists_thick_uniformization_C12X :
   exact ⟨σ.range, inferInstance, inferInstance, e, he, hmetric, x,
     mglA_mem_thickPart_of_mem_finiteLocus σ.range htf hx⟩
 
-/-- consumer：一致 `ε` 下取出 uniformization 与 thick 点，展开 `thickPart` 得非平凡元素的
-位移下界（`γ • x` 是 `subAction` 的作用）。 -/
-example : ∃ ε : ℝ, 0 < ε ∧ ∀ H : FiniteVolumeHyperbolicModel.{u},
-    ∃ (Γ : Subgroup (PO 3 1)) (e : Q[Γ] ≃ₜ H.Carrier) (x : HUpper 3),
-      DiscreteTopology Γ ∧ IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ (e ∘ π[Γ]) ∧
-      ∀ γ : Γ, γ ≠ 1 → ε ≤ dist x (γ • x) := by
-  have huniformization := exists_thick_uniformization_C12X.{u}
-  obtain ⟨ε, hε, h⟩ := huniformization
-  refine ⟨ε, hε, fun H => ?_⟩
-  have hH := h H
-  obtain ⟨Γ, hd, _, e, he, _, x, hx⟩ := hH
-  exact ⟨Γ, e, x, hd, he, hx⟩
-
-end GC.LongTime.Ch11.External
+end DifferentialGeometry.RicciFlow.LongTime.External

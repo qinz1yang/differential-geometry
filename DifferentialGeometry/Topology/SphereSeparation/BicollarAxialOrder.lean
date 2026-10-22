@@ -7,7 +7,7 @@ noncomputable section
 
 open Set Metric Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 theorem bicollar_axial_strictMono (a : ℝ) (ha : 0 < a) :
     StrictMono (OpenPartialHomeomorph.univBall (0 : ℝ) a) := by
@@ -28,7 +28,6 @@ theorem bicollar_axial_strictMono (a : ℝ) (ha : 0 < a) :
     rw [OpenPartialHomeomorph.univBall_apply_zero] at hneg
     exact False.elim (lt_asymm hpos hneg)
 
-
 theorem bicollar_axial_apply_inverse (a : ℝ) (ha : 0 < a) (s : ℝ)
     (hs : -a < s ∧ s < a) :
     OpenPartialHomeomorph.univBall (0 : ℝ) a
@@ -37,14 +36,12 @@ theorem bicollar_axial_apply_inverse (a : ℝ) (ha : 0 < a) (s : ℝ)
   rw [OpenPartialHomeomorph.univBall_target _ ha, Real.ball_eq_Ioo]
   simpa using hs
 
-
 theorem bicollarLineHomeomorph_slice {A : Type*} [TopologicalSpace A]
     (a : ℝ) (ha : 0 < a) (s : ℝ) (hs : -a < s ∧ s < a) (y : A) :
     bicollarLineHomeomorph a ha
       (y, (OpenPartialHomeomorph.univBall (0 : ℝ) a).symm s) = ⟨(y, s), hs⟩ := by
   apply Subtype.ext
   exact Prod.ext rfl (bicollar_axial_apply_inverse a ha s hs)
-
 
 theorem bicollar_axial_inverse_lt_iff (a : ℝ) (ha : 0 < a) (s t : ℝ)
     (hs : -a < s ∧ s < a) (ht : -a < t ∧ t < a) :
@@ -86,4 +83,4 @@ theorem bicollarLineHomeomorph_image_band {A : Type*} [TopologicalSpace A]
       rw [hft, bicollar_axial_apply_inverse a ha q.val.2 q.property]
       exact hq.2
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

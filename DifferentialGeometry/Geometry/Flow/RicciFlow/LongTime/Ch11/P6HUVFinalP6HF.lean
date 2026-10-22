@@ -1,16 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HUVGlobalCgP6S3
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.SliceDichotomyFinalP6HF
 
-/-!
-# final slab 的 U 侧（witness / 梯度 / 区域 κ）⇐ selection 数据（O-CH11-HCLOSEF G3a，后缀 `_P6HF`）
-
-`Local/HUVSlabGoodCg_P6LS3`、`Local/HUVKappaClosure_P6L3`、`P6HUVGlobalCgP6S3` 的 final slab 孪生。
-final 情形 `σ` 在 final slab 内，切片 `v ∈ (time last, σ]` 的 U 侧数据需要 final slab 上的 seed closure 与区域 κ：
-**`hclosGF`**（`hclosG` 的 final 实例，DF-1 同性质）与 **`hκRF`**（`hκR` 的 final 实例，KAPPA3 D-8 同性质）——
-二者不能由 HREST `hcloseF` 的其余 binder 推出（`hκR` / `hclosG` 只量化 event slab），是 `hcloseF⁺` 新增的两条 binder。
-witness / 梯度仍由 `hgood` 给（`activeStage τ = last` ⇐ `time last < τ`）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -18,16 +8,15 @@ noncomputable section
 open Set Function Filter
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
-/-- seed 三角不等式（任意度量版，`seed_triangle_P6L3` 的度量泛化）。 -/
 theorem seed_triangle_metric_P6HF {P : OrientedThreeStage.{u}} (g : P.Metric)
     (O w x : P.Carrier) (dσ : ℝ≥0∞) {L Rad R Rw : ℝ} (hR : 0 < R)
     (hRw : R ≤ Rw) (hL0 : 0 ≤ L) (hRad : 2 * max Rad 0 ≤ L)
@@ -54,7 +43,6 @@ theorem seed_triangle_metric_P6HF {P : OrientedThreeStage.{u}} (g : P.Metric)
 
 namespace RetainedCoreHistory
 
-/-- final stage 指标对齐：`m = last`、`HEq` 点 ⇒ stage 度量标量 = 限制 final slab 标量。 -/
 theorem scalar_stage_eq_last_P6HF (K : RetainedCoreHistory.{u})
     (hfin : K.time (Fin.last K.eventCount) < K.horizon) {m : Fin (K.eventCount + 1)}
     (hm : m = Fin.last K.eventCount) (τ : ℝ) (pm : (K.stage m).Carrier)
@@ -66,7 +54,6 @@ theorem scalar_stage_eq_last_P6HF (K : RetainedCoreHistory.{u})
   rw [K.stageMetric_last_restrict_P6HF hfin]
   rfl
 
-/-- final stage 指标对齐：距离版。 -/
 theorem edist_stage_eq_last_P6HF (K : RetainedCoreHistory.{u})
     (hfin : K.time (Fin.last K.eventCount) < K.horizon) {m : Fin (K.eventCount + 1)}
     (hm : m = Fin.last K.eventCount) (τ : ℝ) (pm qm : (K.stage m).Carrier)
@@ -79,7 +66,6 @@ theorem edist_stage_eq_last_P6HF (K : RetainedCoreHistory.{u})
   obtain rfl := eq_of_heq hq
   rw [K.stageMetric_last_restrict_P6HF hfin]
 
-/-- witness `stageMetric m` → 限制 final slab 度量（`m = last`）。 -/
 theorem witness_of_stage_last_P6HF (K : RetainedCoreHistory.{u})
     (hfin : K.time (Fin.last K.eventCount) < K.horizon) {m : Fin (K.eventCount + 1)}
     (hm : m = Fin.last K.eventCount) (τ : ℝ) {eps C1 C2 : ℝ} (xm : (K.stage m).Carrier)
@@ -94,8 +80,6 @@ theorem witness_of_stage_last_P6HF (K : RetainedCoreHistory.{u})
   rw [K.stageMetric_last_restrict_P6HF hfin] at h
   exact h
 
-/-- **selection `hgood` ⇒ final slab 内 witness（`_P6HF`，阈值 `Cg·R`）**：
-`witness_of_hgood_slab_Cg_P6LS3` 的 final 孪生（`activeStage τ = last` ⇐ `time last < τ`）。 -/
 theorem witness_of_hgood_final_P6HF {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
     (K : RetainedCoreHistory.{u}) (hfin : K.time (Fin.last K.eventCount) < K.horizon)
     {Tn aSeed σ : Icc (0 : ℝ) K.toHistory.horizon} (haT : aSeed ≤ Tn)
@@ -153,7 +137,6 @@ theorem witness_of_hgood_final_P6HF {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg :
     hR.trans_eq (K.scalar_stage_eq_last_P6HF hfin hact τ xm x hxm).symm
   exact K.witness_of_stage_last_P6HF hfin hact τ xm x hxm (hgood τI hav hvs hLτ xm hdm hRm).1
 
-/-- **selection `hgood` ⇒ final slab 内梯度界（`_P6HF`）**：witness 的 `gradient` 字段。 -/
 theorem gradient_of_hgood_final_P6HF {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ} (hC2 : 0 ≤ C2')
     (K : RetainedCoreHistory.{u}) (hfin : K.time (Fin.last K.eventCount) < K.horizon)
     {Tn aSeed σ : Icc (0 : ℝ) K.toHistory.horizon} (haT : aSeed ≤ Tn)
@@ -196,8 +179,6 @@ theorem gradient_of_hgood_final_P6HF {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg 
   rw [Real.coe_toNNReal _ hC2]
   exact W.gradient ξ
 
-/-- **区域 κ ⇐ seed closure（final slab，`_P6HF`）**：`regionalKappa_of_closure_P6L3` 的 final 孪生；
-区域 κ 前提 `hκRF` = KAPPA3 D-8 形 `hκR` 在 final slab（`time last < τ < horizon`）上的实例。 -/
 theorem regionalKappa_of_closure_final_P6HF (K : RetainedCoreHistory.{u})
     (hfin : K.time (Fin.last K.eventCount) < K.horizon)
     {Tn aSeed σ : Icc (0 : ℝ) K.toHistory.horizon} (haT : aSeed ≤ Tn) (hsT : σ ≤ Tn)
@@ -282,10 +263,6 @@ theorem regionalKappa_of_closure_final_P6HF (K : RetainedCoreHistory.{u})
 
 end RetainedCoreHistory
 
-/-- **final slab 的 near-trace U 侧块 `hUVGF` ⇐ `hgood` + final slab closure `hclosGF` + 区域 κ `hκRF`**
-（`hUVG_of_selection_Cg_P6S3` 的 final 孪生，`_P6HF`）：`hκRF` / `hclosGF` = `hκR` / `hclosG` 的 final slab
-实例（stage 度量形 `stageMetric (Fin.last _)`、时间 `time last < · < horizon`）。结论 = G2
-`hsliceR_lateHI_of_slice_data_final_P6HF` 的 `hUVGF` 前提逐字。 -/
 theorem ObservedHistory.hUVGF_of_selection_Cg_P6HF {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
     (hC2 : 0 ≤ C2')
     {κ Aκ : ℝ} {K : ℕ → RetainedCoreHistory.{u}}
@@ -494,4 +471,4 @@ theorem ObservedHistory.hUVGF_of_selection_Cg_P6HF {eps C1' C2' : ℝ} {Ctime' :
       (y n) hRn hL0 hκn hdσ _ _ v ha (hvσ.trans (hsT n)) h1 h2
       (fun τ haτ hτv hτ1 _ x hx => hcl' x hx τ haτ hτv hτ1)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

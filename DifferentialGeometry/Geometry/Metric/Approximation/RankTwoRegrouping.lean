@@ -2,20 +2,13 @@ import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottIsometryTra
 import DifferentialGeometry.Geometry.Metric.L2Product
 import Mathlib.Analysis.InnerProductSpace.PiL2
 
-/-!
-# Actual coordinate regrouping of a rank-two L2 splitting
-
-Each coordinate is made the first real coordinate by an isometry, with the
-other real coordinate retained in the residual factor. Supplied anchors are unchanged.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Metric
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 private def rankTwoPair (j : Fin 2) :
     EuclideanSpace ℝ (Fin 2) ≃ᵢ WithLp 2 (ℝ × ℝ) where
@@ -99,4 +92,4 @@ theorem coordinateSplitting_anchor_dist
 
 end KleinerLottApprox
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

@@ -3,12 +3,12 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.GaugeRecovery.Conj
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.GaugeRecovery.RicciFlowPdeAtZero
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.ConjugatingFlow.Properties
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle
 open scoped Manifold ContDiff NNReal ENNReal Topology BigOperators
-open DifferentialGeometry.PDE.DeTurck
-open DifferentialGeometry.PDE.RicciFlow.Pullback
+open DifferentialGeometry.RicciFlow.DeTurck
+open DifferentialGeometry.RicciFlow.Pullback
 open DifferentialGeometry.Analysis.ODE
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Integral.Connection
@@ -142,7 +142,7 @@ omit [NeZero (Module.finrank ℝ E)] in
 theorem ricci_gauge_of_dt
     (g₀ g_bg : SmoothRiemannianMetric I M) {T : ℝ}
     (g_DT : ℝ → SmoothRiemannianMetric I M)
-    (hDT : IsQuasilinearMetricParabolicSolution (I := I)
+    (hDT : Analysis.Parabolic.QuasiLinear.IsQuasilinearMetricParabolicSolution (I := I)
       (deTurckRicciRHS (I := I) g_bg) g₀ T g_DT)
     (hJ : JointChartGramSmooth (I := I) T g_DT) :
     ∃ Φ_fam : ℝ → (M ≃ₘ⟮I, I⟯ M),
@@ -222,4 +222,4 @@ theorem ricci_gauge_of_dt
         (fun s hs => hinterior s hs x v w)
     · exact hinterior t ⟨hpos, ht.2⟩ x v w
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

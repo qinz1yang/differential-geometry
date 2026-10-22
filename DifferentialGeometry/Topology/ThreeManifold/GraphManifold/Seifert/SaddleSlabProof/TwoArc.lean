@@ -1,22 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabProof.TwoArcLift
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabProof.Components
 
-/-!
-# Two attaching arcs on one circle
-
-Lane RG03c (MD2b). Two arcs `β₁, β₂ : ℝ → ℝ/ℤ` have the attaching type `s = d₁ d₂ = ±1`
-(`HasArcType β₁ β₂ T s`) when they have lifts `b₁`, `b₂` on `[-T, T]` whose derivatives have the
-constant signs `d₁`, `d₂`; immersed arcs always have a type (`exists_hasArcType`). The type is
-the attaching sign (coherent or twisted); the classification never needs to know which value is
-which. `exists_addCircle_diffeo_twoArc`: if two
-pairs of disjoint arcs, the first arc of each pair injective, have the same type, one
-diffeomorphism `k` of the circle carries `β₁` to `β'₁` and `β₂` to `β'₂` on `[-T₁, T₁]`. After
-reversing the circle (`signDiffeo`) the first lifts increase; the second arc, read as
-`t ↦ β₂ (s t)`, then has an increasing lift, which is shifted into the gap left by the first arc
-and joined to it (`exists_two_piece_lift`) into one increasing lift of total increase below `1`
-(`exists_concat_lift`), and `exists_addCircle_diffeo_comp_eqOn` matches the two joined lifts.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -24,7 +8,7 @@ noncomputable section
 open Set Filter Function
 open scoped Manifold ContDiff Topology
 
-namespace GC.Seifert.SaddleSlabProof
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.SaddleSlabProof
 
 def HasArcType (β₁ β₂ : ℝ → AddCircle (1 : ℝ)) (T s : ℝ) : Prop :=
   ∃ b₁ b₂ : ℝ → ℝ, ∃ d₁ d₂ : ℝ, d₁ ^ 2 = 1 ∧ d₂ ^ 2 = 1 ∧ d₁ * d₂ = s ∧
@@ -267,4 +251,4 @@ theorem exists_addCircle_diffeo_twoArc {β₁ β₂ β'₁ β'₂ : ℝ → AddC
     rw [← hG2 t ht₃, hk₀ (L + s * t) ⟨by linarith [hst.1], by linarith [hst.2]⟩, hG2' t ht₃,
       Diffeomorph.symm_apply_apply]
 
-end GC.Seifert.SaddleSlabProof
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.SaddleSlabProof

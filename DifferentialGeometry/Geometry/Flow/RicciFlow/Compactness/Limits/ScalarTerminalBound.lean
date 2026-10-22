@@ -9,7 +9,7 @@ open Set Filter
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -43,4 +43,4 @@ theorem metricScalarAt_le_max_terminal_of_deriv_nonneg_above
       (Ioo_mem_nhds hs.1 hs.2), hderivn s hs hhigh⟩
   exact hbound.trans (max_le_max hqn le_rfl)
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

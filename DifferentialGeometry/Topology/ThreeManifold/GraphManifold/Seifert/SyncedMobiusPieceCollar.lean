@@ -1,27 +1,15 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SyncedMobiusPieceMap
 
-/-!
-# The flow-out collar of the Möbius circle bundle
-
-Lane MD5b, step (3) of `exists_syncedMobiusPiece`. Pulling the flow of a lifted bicollar `L` of
-`c` back along `χ₀` gives a second half collar of the boundary torus of `mobiusBundleSet`:
-`flowCollar (t, s) = χ₀⁻¹ (L.flow (±s) (χ₀ (mobiusExternalCollar (t, 0))))` for `s < wd`, a
-partial diffeomorphism whose inverse records the bicollar coordinate of the base point and the
-point where the backward flow meets the boundary (`tc`). Near the zero section the piece lies on
-the side of `c` prescribed by the collar formula (`exists_side_mobius`), which makes the inverse
-well defined.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 open Set Function Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace MobiusPiece
 
@@ -106,7 +94,7 @@ theorem projection_flow {x : U} {θ : Circle} {s r : ℝ} (hx : F.projection x =
 
 theorem mem_range_ι_of_side {θ : Circle} {s : ℝ} (hs : 0 ≤ s) (hs1 : s < 1) :
     D.c (θ, D.sg s) ∈ range D.ι := by
-  refine ⟨M.collar (D.σ.symm θ, halfPoint s hs), ?_⟩
+  refine ⟨M.collar (D.σ.symm θ, halfSpacePoint s hs), ?_⟩
   rw [D.hcol _ s hs hs1, Diffeomorph.apply_symm_apply, sg_eq]
 
 theorem flow_bd_mem (t : Torus) {s : ℝ} (hs : 0 ≤ s) (hsw : s < D.wd L) :
@@ -188,7 +176,6 @@ theorem externalCollar_tc {x : mobiusBundleSet.{u}} (hx : x ∈ D.collarTarget L
     exact mobiusExternalCollar.toOpenPartialHomeomorph.left_inv hsrc
   unfold tc
   rw [h1, ht]
-
 
 theorem halfSpaceOneLift_coord (t : ℝ) : (Manifold.halfSpaceOneLift t).1 0 = max t 0 := rfl
 
@@ -329,4 +316,4 @@ end PieceData
 
 end MobiusPiece
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

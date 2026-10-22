@@ -60,10 +60,6 @@ private theorem exists_lipschitz_disk_comp_smooth
   simpa only [Function.comp_apply, U, diskExtension_coe, hmetric, Subtype.edist_eq] using
     hcomp z.property w.property
 
-/-- Apply a smooth ambient map only on an interior source ball. The actual map
-fixes the image of the patch circle. The replacement is constructed with its
-metric Lipschitz bound, original boundary trace, and exterior range. No ambient
-connectedness or smoothness across a fold of the original disk is assumed. -/
 theorem exists_disk_replacement_of_smooth_map
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (u : C(closedDisk, M))
     {L : ℝ≥0} (hu : ∀ z w, riemannianEDistOf g (u z) (u w) ≤
@@ -94,7 +90,6 @@ theorem exists_disk_replacement_of_smooth_map
       exact huW ⟨z, rfl⟩
   · intro z hz
     exact (hinner z hz).trans (diskExtension_coe f z)
-
 
 open MeasureTheory _root_.Metric
 open DifferentialGeometry.Geometry.ImmersedDiskDivergence.Within
@@ -162,12 +157,6 @@ private theorem riemannianDiskArea_replacement_eq
   rw [houtside, hinside, hsu] at hsw
   linarith
 
-
-/-- A genuine folded disk with strictly negative paired ambient divergence has
-an admissible fixed-boundary competitor of strictly smaller area in the original
-metric. The moving patch is pasted into the same disk, preserving its exact trace
-and its image in the supplied exterior set. The lower sheet is the literal
-reflection of this disk, not a separately chosen source sheet. -/
 theorem exists_disk_area_lt_of_fold_divergence_neg
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (u : C(closedDisk, M))
     {L : ℝ≥0} (huLip : ∀ z w, riemannianEDistOf g (u z) (u w) ≤

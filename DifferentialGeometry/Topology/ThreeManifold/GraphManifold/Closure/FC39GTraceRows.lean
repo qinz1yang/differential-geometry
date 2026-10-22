@@ -2,40 +2,18 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GTr
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GTraceSign
 import DifferentialGeometry.Topology.Manifold.OpenSubtype
 
-/-!
-# FC39 GROUP G, lane FC39-G-TRACE: HH impossible, saturation, classification of labels
-
-External draft task 58 §二 F2 and §四 A2 (disposition D58-3; sheet
-`build-logs/resume/sheet-FC39-G-TRACE.md`). All statements are about ONE `Rw : FC39RowsV2 W E`.
-
-* the residual face equations, read from the row fields: `residualSet_subset_GTR` (R1),
-  `residualFn_smoothOn_GTR` (R2), `residualFn_regular_GTR` (R3), `residualFn_nonpos_subset_GTR`
-  (R4, owner side), `residualNear_subset_interior_GTR` (R5);
-* **HH, different owners**: `false_of_two_owners_GTR` — at a point of the circle region over `∂C₁`
-  two residual faces of different owners cannot meet: the region side (`local_faces` pulled back by
-  the projection, with a common descent direction from the submersion) and the two owner sides
-  (`interiors_disjoint`) contradict `false_of_three_sides_GTR`;
-* `residualFace_eq_of_mem_region_GTR` (a point of the circle region lies on at most one residual
-  face), `baseTrace_horizontal_disjoint_GTR` (HH impossible);
-* **saturation (A2)** `mem_baseTrace_of_mem_residualSet_GTR`, `residualSet_inter_region_eq_tube_GTR`:
-  a point of the circle region on a residual face has its WHOLE fibre in that face;
-* **classification** `label_classification_GTR` (two labels at a point: one vertical, one horizontal,
-  at a registered rim base point), `labels_rimBase_eq_GTR`, `labels_subsingleton_GTR`,
-  `ncard_labels_le_two_GTR`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
 
@@ -43,9 +21,6 @@ namespace FC39RowsV2
 
 variable (Rw : FC39RowsV2 W E)
 
-/-! ## The residual face equations -/
-
-/-- (R1) A residual face lies in its face neighbourhood, on the zero set of its function. -/
 theorem residualSet_subset_GTR : ∀ F : Rw.slim.ResidualFace,
     Rw.slim.residualSet F ⊆
       {x | x ∈ Rw.slim.residualNear F ∧ Rw.slim.residualFn F x = 0}
@@ -70,21 +45,18 @@ theorem residualSet_subset_GTR : ∀ F : Rw.slim.ResidualFace,
     rw [Rw.slim.endFn_level e] at h
     exact h
 
-/-- (R2) The defining function of a residual face is smooth on its neighbourhood. -/
 theorem residualFn_smoothOn_GTR : ∀ F : Rw.slim.ResidualFace,
     ContMDiffOn W.model 𝓘(ℝ, ℝ) ∞ (Rw.slim.residualFn F) (Rw.slim.residualNear F)
   | .inl ⟨.inl F, _⟩ => (Rw.zero.ratio_smooth F.1).contMDiffOn
   | .inl ⟨.inr F, _⟩ => Rw.cusp.fn_smooth F.1
   | .inr e => Rw.slim.endFn_smooth e
 
-/-- (R3) Every zero of the defining function of a residual face on its neighbourhood is regular. -/
 theorem residualFn_regular_GTR : ∀ F : Rw.slim.ResidualFace, ∀ x ∈ Rw.slim.residualNear F,
     Rw.slim.residualFn F x = 0 → mfderiv W.model 𝓘(ℝ, ℝ) (Rw.slim.residualFn F) x ≠ 0
   | .inl ⟨.inl F, _⟩ => fun x _ h => Rw.zero.ratio_regular F.1 x h
   | .inl ⟨.inr F, _⟩ => Rw.cusp.fn_regular F.1
   | .inr e => Rw.slim.endFn_regular e
 
-/-- (R4) The nonpositive side of a residual face (on its neighbourhood) lies in its owner. -/
 theorem residualFn_nonpos_subset_GTR : ∀ F : Rw.slim.ResidualFace,
     {x | x ∈ Rw.slim.residualNear F ∧ Rw.slim.residualFn F x ≤ 0} ⊆
       Rw.slim.rowSet (Rw.slim.residualOwner F)
@@ -103,41 +75,32 @@ theorem residualFn_nonpos_subset_GTR : ∀ F : Rw.slim.ResidualFace,
     rw [← Rw.slim.endFn_eq] at h
     exact h.1
 
-/-- (R5) The neighbourhood of a residual face lies in the interior of `W`. -/
 theorem residualNear_subset_interior_GTR : ∀ F : Rw.slim.ResidualFace,
     (Rw.slim.residualNear F : Set W.Carrier) ⊆ W.interior
   | .inl ⟨.inl F, _⟩ => Rw.zero.near_interior F.1
   | .inl ⟨.inr F, _⟩ => Rw.cusp.near_interior F.1
   | .inr e => Rw.slim.endNear_interior e
 
-/-- A residual face lies in `∂M₂`. -/
 theorem residualSet_subset_boundaryM2_GTR (F : Rw.slim.ResidualFace) :
     Rw.slim.residualSet F ⊆ Rw.slim.boundaryM2 :=
   subset_iUnion (Rw.slim.residualSet) F
 
-/-- Two distinct residual faces of zero / cusp type are disjoint. -/
 theorem residualSet_inl_disjoint_GTR
     {F F' : {F : NeighbourFace Rw.zero Rw.cusp // ∀ e, Rw.slim.endKind e ≠ some F}}
     (h : F ≠ F') :
     Disjoint (Rw.slim.residualSet (.inl F)) (Rw.slim.residualSet (.inl F')) :=
   Rw.neighbourSet_disjoint_GSAFE fun h' => h (Subtype.ext h')
 
-/-- Two distinct new slim ends are disjoint. -/
 theorem residualSet_inr_disjoint_GTR {e e' : Rw.slim.NewEnd} (h : e ≠ e') :
     Disjoint (Rw.slim.residualSet (.inr e)) (Rw.slim.residualSet (.inr e')) :=
   Rw.slim.endSet_disjoint_GSAFE fun h' => h (Subtype.ext h')
 
-/-- A zero / cusp residual face and a new slim end have different owners. -/
 theorem residualOwner_inl_ne_inr_GTR
     (F : {F : NeighbourFace Rw.zero Rw.cusp // ∀ e, Rw.slim.endKind e ≠ some F})
     (e : Rw.slim.NewEnd) :
     Rw.slim.residualOwner (.inl F) ≠ Rw.slim.residualOwner (.inr e) := by
   obtain ⟨F | F, hF⟩ := F <;> simp [SlimPiecesV2.residualOwner]
 
-/-! ## HH for different owners: the three-sides argument -/
-
-/-- On a `local_faces` neighbourhood, the strict negative side of the labelled functions lies in
-the interior of `C₁`. -/
 theorem mem_interior_cbase_of_neg_GTR {U : Set Rw.circle.Base} (hU : IsOpen U)
     {L : Finset Rw.CircleFace} {φ : Rw.CircleFace → Rw.circle.Base → ℝ}
     (hφc : ∀ f ∈ L, ContinuousOn (φ f) U)
@@ -153,14 +116,11 @@ theorem mem_interior_cbase_of_neg_GTR {U : Set Rw.circle.Base} (hU : IsOpen U)
   rw [← hcb] at h
   exact h.1
 
-/-- The tube over the interior of `C₁` lies in the interior of the circle region. -/
 theorem tube_interior_subset_interior_region_GTR :
     Rw.circle.tube (interior Rw.circle.cbase) ⊆ interior Rw.circle.region :=
   interior_maximal (Rw.circle.tube_mono_GSAFE interior_subset)
     (Rw.circle.isOpen_tube_GTR isOpen_interior)
 
-/-- The strict negative side of a residual face (on its neighbourhood) lies in the interior of its
-owner. -/
 theorem residualFn_neg_subset_interior_GTR (F : Rw.slim.ResidualFace) {x : W.Carrier}
     (hx : x ∈ Rw.slim.residualNear F) (hneg : Rw.slim.residualFn F x < 0) :
     x ∈ interior (Rw.slim.rowSet (Rw.slim.residualOwner F)) := by
@@ -172,8 +132,6 @@ theorem residualFn_neg_subset_interior_GTR (F : Rw.slim.ResidualFace) {x : W.Car
   rintro y ⟨hy, hy'⟩
   exact Rw.residualFn_nonpos_subset_GTR F ⟨hy, le_of_lt hy'⟩
 
-/-- **HH, different owners.** At a point of the circle domain over `∂C₁`, two residual faces with
-different owners cannot meet. -/
 theorem false_of_two_owners_GTR {x : Rw.circle.domain}
     (hc : Rw.circle.proj x ∈ frontier Rw.circle.cbase) {F F' : Rw.slim.ResidualFace}
     (hown : Rw.slim.residualOwner F ≠ Rw.slim.residualOwner F')
@@ -252,7 +210,6 @@ theorem false_of_two_owners_GTR {x : Rw.circle.domain}
     (hdisj (.inr false) (.inl _) (by simp)) (hdisj (.inr false) (.inl _) (by simp))
     (hdisj (.inl _) (.inl _) fun h => hown (Sum.inl_injective h))
 
-/-- **A point of the circle region lies on at most one residual face.** -/
 theorem residualFace_eq_of_mem_region_GTR {x : W.Carrier} (hx : x ∈ Rw.circle.region)
     {F F' : Rw.slim.ResidualFace} (hF : x ∈ Rw.slim.residualSet F)
     (hF' : x ∈ Rw.slim.residualSet F') : F = F' := by
@@ -266,7 +223,6 @@ theorem residualFace_eq_of_mem_region_GTR {x : W.Carrier} (hx : x ∈ Rw.circle.
   · exact Rw.false_of_two_owners_GTR hfr (Rw.residualOwner_inl_ne_inr_GTR F' e).symm hF hF'
   · exact Set.disjoint_left.1 (Rw.residualSet_inr_disjoint_GTR fun h => hne (congrArg _ h)) hF hF'
 
-/-- **F2 (HH impossible)** Distinct residual faces have disjoint traces. -/
 theorem baseTrace_horizontal_disjoint_GTR {F F' : Rw.slim.ResidualFace} (h : F ≠ F') :
     Disjoint (Rw.baseTrace (.horizontal F)) (Rw.baseTrace (.horizontal F')) := by
   refine Set.disjoint_left.2 fun c hc hc' => h ?_
@@ -274,10 +230,6 @@ theorem baseTrace_horizontal_disjoint_GTR {F F' : Rw.slim.ResidualFace} (h : F �
   exact Rw.residualFace_eq_of_mem_region_GTR (Rw.circle.fibre_subset_region_GTR hc.1 hx)
     (hc.2 hx) (hc'.2 hx)
 
-/-! ## Saturation (A2) -/
-
-/-- **Saturation.** A point of the circle domain over `C₁` lying on a residual face has its whole
-fibre in that face. -/
 theorem mem_baseTrace_of_mem_residualSet_GTR {x : Rw.circle.domain}
     (hxc : Rw.circle.proj x ∈ Rw.circle.cbase) {G : Rw.slim.ResidualFace}
     (hxG : (x : W.Carrier) ∈ Rw.slim.residualSet G) :
@@ -308,8 +260,6 @@ theorem mem_baseTrace_of_mem_residualSet_GTR {x : Rw.circle.domain}
     rw [← hc₂eq, hce, ← heG]
     exact Rw.rimBase_mem_baseTrace_horizontal_GTR e
 
-/-- **Saturation (A2), set form.** The part of a residual face in the circle region is the whole
-circle preimage of its trace. -/
 theorem residualSet_inter_region_eq_tube_GTR (G : Rw.slim.ResidualFace) :
     Rw.slim.residualSet G ∩ Rw.circle.region = Rw.circle.tube (Rw.baseTrace (.horizontal G)) := by
   apply Subset.antisymm
@@ -319,10 +269,6 @@ theorem residualSet_inter_region_eq_tube_GTR (G : Rw.slim.ResidualFace) :
     have hyf : (y : W.Carrier) ∈ Rw.circle.fibre (Rw.circle.proj y) := ⟨y, rfl, rfl⟩
     exact ⟨hy.2 hyf, y, hy.1, rfl⟩
 
-/-! ## Classification of the labels at a point -/
-
-/-- **Classification.** Two distinct labels at a point: one vertical and one horizontal, and the
-point is the registered rim base point of an endpoint carrying both labels. -/
 theorem label_classification_GTR {c : Rw.circle.Base} {f f' : Rw.CircleFace}
     (hf : c ∈ Rw.baseTrace f) (hf' : c ∈ Rw.baseTrace f') (hne : f ≠ f') :
     ∃ e : Rw.edge.EdgeEnd, c = Rw.junctions.rimBase e.1 ∧
@@ -342,7 +288,6 @@ theorem label_classification_GTR {c : Rw.circle.Base} {f f' : Rw.CircleFace}
   · exact absurd (Set.disjoint_left.1 (Rw.baseTrace_vertical_disjoint_GTR
       fun h => hne (congrArg _ h)) hf hf') id
 
-/-- **The labels at a registered rim base point** are exactly its vertical and horizontal labels. -/
 theorem labels_rimBase_eq_GTR (e : Rw.edge.EdgeEnd) :
     {f : Rw.CircleFace | Rw.junctions.rimBase e.1 ∈ Rw.baseTrace f} =
       {.vertical e.component, .horizontal (Rw.junctions.horizontal e)} := by
@@ -363,7 +308,6 @@ theorem labels_rimBase_eq_GTR (e : Rw.edge.EdgeEnd) :
     · exact Rw.rimBase_mem_baseTrace_vertical_GTR e
     · exact Rw.rimBase_mem_baseTrace_horizontal_GTR e
 
-/-- **Away from the registered rim base points a point carries at most one label.** -/
 theorem labels_subsingleton_GTR {c : Rw.circle.Base}
     (hc : ∀ e : Rw.edge.EdgeEnd, c ≠ Rw.junctions.rimBase e.1) :
     {f : Rw.CircleFace | c ∈ Rw.baseTrace f}.Subsingleton := by
@@ -372,7 +316,6 @@ theorem labels_subsingleton_GTR {c : Rw.circle.Base}
   obtain ⟨e, he, -⟩ := Rw.label_classification_GTR hf hf' hne
   exact hc e he
 
-/-- **Depth at most two:** every point carries at most two labels. -/
 theorem ncard_labels_le_two_GTR (c : Rw.circle.Base) :
     {f : Rw.CircleFace | c ∈ Rw.baseTrace f}.ncard ≤ 2 := by
   by_cases hc : ∃ e : Rw.edge.EdgeEnd, c = Rw.junctions.rimBase e.1
@@ -386,4 +329,4 @@ theorem ncard_labels_le_two_GTR (c : Rw.circle.Base) :
 
 end FC39RowsV2
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

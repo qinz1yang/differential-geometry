@@ -1,8 +1,6 @@
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskCovariantCoordinates
 import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.TwoParameterFields
 
-
-
 noncomputable section
 
 open Set Function Bundle Manifold DifferentialGeometry Filter
@@ -17,8 +15,6 @@ open DifferentialGeometry.Geometry.Connection
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
-
-
 
 def diskMapCovariantThirdPartial (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (U : ℂ → M) (z v w x : ℂ) : TangentSpace 𝓘(ℝ, E) (U z) :=
@@ -42,8 +38,6 @@ private theorem diskPartial_plane_smooth {U : ℂ → M} {s : Set ℂ}
   have hcomp := h.comp_of_eq (hp.contMDiffAt (x := (0, 0))) hp0
   exact hcomp.of_le (ENat.natCast_le_of_coe_top_le_withTop le_rfl 2)
 
-
-
 theorem contMDiffAt_diskMapCovariantPartial_line
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {U : ℂ → M} {s : Set ℂ}
     (hs : IsOpen s) (hU : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ U s)
@@ -63,9 +57,6 @@ theorem contMDiffAt_diskMapCovariantPartial_line
   dsimp only [Function.comp_apply, plane]
   congr 1
   simp
-
-
-
 
 theorem diskMapCovariantThirdPartial_commute [T2Space M]
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {U : ℂ → M} {s : Set ℂ}

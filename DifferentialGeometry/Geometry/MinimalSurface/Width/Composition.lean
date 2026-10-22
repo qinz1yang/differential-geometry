@@ -1,13 +1,6 @@
 import DifferentialGeometry.Geometry.MinimalSurface.Width.SmoothRepresentatives
 import DifferentialGeometry.Geometry.Measure.Area.LeastAreaComposition
 
-
-
-
-
-
-
-
 noncomputable section
 
 open Set Function ContinuousMap Manifold DifferentialGeometry
@@ -23,9 +16,6 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   [CompactSpace M] [T3Space M] [Nonempty M] [PreconnectedSpace M]
   [CompactSpace N] [T3Space N] [Nonempty N] [PreconnectedSpace N]
   {n m : ℕ}
-
-
-
 
 theorem exists_regularized_composed_family
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (h : SmoothRiemannianMetric 𝓘(ℝ, F) N)
@@ -83,8 +73,6 @@ theorem exists_regularized_composed_family
     change _ ≤ (L : ℝ) ^ 2 * regularLeastArea g (Γ k) at hb
     linarith
 
-
-
 theorem classWidth_postcompose_le_familyMaximum
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (h : SmoothRiemannianMetric 𝓘(ℝ, F) N)
     (e : M → EuclideanSpace ℝ (Fin n))
@@ -112,8 +100,6 @@ theorem classWidth_postcompose_le_familyMaximum
   have hB := mul_le_mul_of_nonneg_left (regularLeastArea_le_familyMaximum g e he hemb hi Γ k)
     (sq_nonneg (L : ℝ))
   linarith [harea k]
-
-
 
 theorem classWidth_postcompose_le
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (h : SmoothRiemannianMetric 𝓘(ℝ, F) N)

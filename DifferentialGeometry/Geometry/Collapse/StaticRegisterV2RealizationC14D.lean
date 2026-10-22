@@ -1,39 +1,13 @@
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV2Realization
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14DensityProducer
 
-/-!
-# The closed realization on the final family `LocalChartPacketsC14D` (lane FC39-VAL4; PARTIAL)
-
-Since 2026-10-05 06:40 the final chapter-14 family is `LocalChartPacketsC14D` (lane C14-FAM3:
-`LocalChartPacketsC14` with LFR44 item 2, `weak_edge_density`); the final certificates (FC39
-validity realization, PBR01) are stated on it. This file regenerates FC39-VAL3's realization
-(`exists_closed_realization_VAL3`) on that family: the producer is
-`eventually_nonempty_localChartPacketsC14D`, whose statement is the C14 producer's verbatim (same
-quantifier chain, same tail) with the family type replaced, so the proof is unchanged.
-
-* `PartialClosedFamilyInstanceC14DV2`: the family part of one instance at `R` on
-  `LocalChartPacketsC14D` (PARTIAL: no LPA02 joint witness, no zero-ball selection);
-  `PartialClosedFamilyInstanceC14DV2.toC14_VAL4` projects to FC39-VAL3's
-  `PartialClosedFamilyInstanceV2` through `toLocalChartPacketsC14` (so every row conclusion on
-  the C14 family carries over).
-* `PartialClosedFamilyOnTailC14DV2`, `PartialClosedFamilyAtC14DV2` (prefix witness functions and
-  the chain at every staged register), `PartialClosedFamilyAtC14DV2.toC14_VAL4`.
-* `exists_closed_realization_C14D_VAL4`: for every strategy `U` a common strategy `T` refining it
-  with `H m = m + 2` and `lc18 ≤` LC18's obstruction, at which EVERY staged register is realized
-  on its tail with `LocalChartPacketsC14D` at exactly the register's values, LC09 at `σ_col` and
-  LC18's exclusion.
-* Consumer `exists_realized_closedRegisterV2_C14D_VAL4`: one admissible register realized on
-  `LocalChartPacketsC14D`, with LFR44 item 2 in finite form (`weak_edge_centre_two_FAM3`) on every
-  member of its tail.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Filter Manifold
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry GC.Endpoint GC.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Integral.Measure
 
@@ -43,25 +17,19 @@ universe u
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-/-- **The family part of one instance of the final family `LocalChartPacketsC14D` at `R`**
-(PARTIAL: LPA02's joint witness and the selection of the zero balls from it are not part of it). -/
 structure PartialClosedFamilyInstanceC14DV2 (K : ℕ) {D : ClosedEarlyData}
     {T : ClosedThresholdsV2 D} (R : ClosedRegisterV2 D T) {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} (M : ClosedModel W g) (δ εr Λz : ℝ) where
-  /-- The scale. -/
   ρ : M.X → ℝ
   ρ_pos : ∀ p, 0 < ρ p
-  /-- LPA01's window. -/
   ρ_bounds : ∀ p, firstVolumeScale M.gX p R.later.scale.w / 2 < ρ p ∧
     ρ p < 2 * firstVolumeScale M.gX p (closedWPrime R.later.scale)
-  /-- The final family (with LFR44 item 2) at the register's values. -/
   family : LocalChartPacketsC14D M.X M.gX M.hmetric ρ ρ_pos R.later.scale.Λ R.β R.later.excl.Δ
     R.later.err.co.qs K R.later.err.co.qe R.later.err.bd.μ R.later.split.b R.later.err.s
     R.later.err.wk.b' R.later.err.wk.s' R.later.err.co.ε R.later.circle.γc R.later.circle.βc
     R.later.Lmax R.later.err.bd.τ R.later.circle.γ δ εr R.later.err.co.e₀ R.later.split.T₀
     R.later.split.V R.later.err.co.ve R.later.err.co.ζ Λz
 
-/-- Projection to the C14 instance (`toLocalChartPacketsC14`). -/
 def PartialClosedFamilyInstanceC14DV2.toC14_VAL4 {K : ℕ} {D : ClosedEarlyData}
     {T : ClosedThresholdsV2 D} {R : ClosedRegisterV2 D T} {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
@@ -69,7 +37,6 @@ def PartialClosedFamilyInstanceC14DV2.toC14_VAL4 {K : ℕ} {D : ClosedEarlyData}
     PartialClosedFamilyInstanceV2 K R M δ εr Λz :=
   ⟨F.ρ, F.ρ_pos, F.ρ_bounds, F.family.toLocalChartPacketsC14⟩
 
-/-- `PartialClosedFamilyOnTailV2` on `LocalChartPacketsC14D`. -/
 def PartialClosedFamilyOnTailC14DV2 (K : ℕ) (Wseq : ℕ → CompactCarrier.{u})
     (gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier) {D : ClosedEarlyData}
     {T : ClosedThresholdsV2 D} (R : ClosedRegisterV2 D T) (εr δ' Λz : ℝ) : Prop :=
@@ -80,8 +47,6 @@ def PartialClosedFamilyOnTailC14DV2 (K : ℕ) (Wseq : ℕ → CompactCarrier.{u}
       Nonempty (PartialClosedFamilyInstanceC14DV2 K R M δ εr Λz) ∧
         Lc09Out R.later.err.σcol R.later.scale.Λ R.later.scale.w M ∧ Lc18ExclusionOutV2 R M
 
-/-- `PartialClosedFamilyAtV2` on `LocalChartPacketsC14D`: prefix witness functions `εr, δ', Λz`
-and the chain on every staged register. -/
 def PartialClosedFamilyAtC14DV2 (K : ℕ) (Wseq : ℕ → CompactCarrier.{u})
     (gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier) {D : ClosedEarlyData}
     (T : ClosedThresholdsV2 D) : Prop :=
@@ -96,7 +61,6 @@ def PartialClosedFamilyAtC14DV2 (K : ℕ) (Wseq : ℕ → CompactCarrier.{u})
         (ΛzF R.stage R.later.circle R.later.excl R.later.err R.later.scale R.later.split.b
           R.later.split.β₁)
 
-/-- **The C14D package projects to the C14 package.** -/
 theorem PartialClosedFamilyAtC14DV2.toC14_VAL4 {K : ℕ} {Wseq : ℕ → CompactCarrier.{u}}
     {gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier} {D : ClosedEarlyData}
     {T : ClosedThresholdsV2 D} (h : PartialClosedFamilyAtC14DV2 K Wseq gseq T) :
@@ -121,14 +85,6 @@ private theorem le_dite_self_C14D_VAL4 {p : Prop} [Decidable p] (x : ℝ)
   · exact hf _
   · exact le_rfl
 
-/-- **The closed realization on `LocalChartPacketsC14D`** (review 52, order of work step 3,
-PARTIAL): for every threshold strategy `U` there is a common strategy `T` refining it (the C14D
-producer's Skolem thresholds and LC09's `w₀` added slot by slot), with `H m = m + 2` and LC18's
-obstruction, such that EVERY staged register at `T` is realized: prefix witnesses `εr < cap`,
-`δ'`, `Λz` with `20Λz ≤ T₀Low`, one cone error `δ < δ'`, and on every member of the register's
-tail a normalized model carrying the final family `LocalChartPacketsC14D` with exactly the
-register's values, LC09 at `σ_col` and LC18's exclusion. Missing (PARTIAL): LPA02's joint witness
-and the zero-ball selection. -/
 theorem exists_closed_realization_C14D_VAL4 (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ x, 0 < x → 0 < A x) (Wseq : ℕ → CompactCarrier.{u})
     (gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier)
@@ -632,10 +588,6 @@ theorem exists_closed_realization_C14D_VAL4 (K : ℕ) (hK : 10 ≤ K) (A : ℝ �
   refine ⟨⟨ρ, hρ, hwin, ?_⟩⟩
   simpa only [R.β_eq_closedβV3_VAL3, eER, eLZ, eV] using fam
 
-/-- **One admissible register, realized on `LocalChartPacketsC14D`** (review 52's chain,
-consumer): a common strategy `T` refining `U` and ONE staged register at `T` on whose tail every
-member carries the final family with LFR44 item 2 at the register's values, with `20 Λz ≤ T₀` and
-`εr < ε₀`. -/
 theorem exists_realized_closedRegisterV2_C14D_VAL4 (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ x, 0 < x → 0 < A x) (Wseq : ℕ → CompactCarrier.{u})
     (gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier)

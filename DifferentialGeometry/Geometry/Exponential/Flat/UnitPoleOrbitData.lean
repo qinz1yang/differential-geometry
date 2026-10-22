@@ -1,12 +1,6 @@
 import DifferentialGeometry.Geometry.Exponential.Flat.UnitPoleStabilizers
 import DifferentialGeometry.Geometry.Exponential.Flat.FiniteOrbitCounts
 
-/-!
-The actual holonomy pole orbits are labelled by a set of at most three indices. Their real
-orbit and cyclic stabilizer cardinals retain the orbit-stabilizer products and the exact
-Burnside sum, supplying numerical signatures without a classification premise.
--/
-
 set_option autoImplicit false
 
 noncomputable section

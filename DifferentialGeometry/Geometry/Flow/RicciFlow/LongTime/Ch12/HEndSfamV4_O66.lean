@@ -2,29 +2,22 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HoldAssembly_O
 
 set_option autoImplicit false
 
-/-! # CH12-O66 G4: `[FROZEN v4] CH12-O66 hEndSfam` (v3 + OLD right-regularisation premise)
-
-Lead ruling (O68 hEvt at data level): the v3 family gains the premise `hRR` (old-model images at
-a time `t` are right-continuous: `mold i s '' B(ρ) ⊆ mold i t '' B(ρ+1)` for `s ∈ [t, t+δ)` in the same
-stage).  `hEndSfam_v4_of_v3_O66`: v3 ⇒ v4 (the v3 producer `hEndSfam_v3_O66` feeds v4 directly). -/
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology Set
-open Manifold GC.LongTime DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.RicciFlow.Surgery.Topology Set
+open Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.CheegerGromovCompactness
 open TopologicalSpace Filter
 open scoped Manifold ContDiff ENNReal Topology
 
 universe u
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-/-- G4: `[FROZEN v4] CH12-O66 hEndSfam` = v3 + the OLD right-regularisation premise `hRR`
-(lead ruling: hEvt at data level), inserted right after the OLD-GOOD premise.  v3 ⇒ v4. -/
 theorem hEndSfam_v4_of_v3_O66 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (wstar a : ℝ)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (wstar a : ℝ)
     (h3 : ∀ (old : ℕ) (Hold : Fin old → FiniteVolumeHyperbolicModel.{u}) (sold : Fin old → ℝ)
       (mold : ∀ i (t : ℝ), sold i ≤ t → (Hold i).Carrier → (postStage F.observation t).Carrier)
       (_Rold : Fin old → ℝ) (H : FiniteVolumeHyperbolicModel.{u}) (S : LatePointSequence_S13 F)
@@ -188,4 +181,4 @@ theorem hEndSfam_v4_of_v3_O66 {P : OrientedThreeStage.{u}} {g : P.Metric}
     := fun old Hold sold mold Rold H S Φ C hcan hgo _ hW hESC hMIN =>
   h3 old Hold sold mold Rold H S Φ C hcan hgo hW hESC hMIN
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

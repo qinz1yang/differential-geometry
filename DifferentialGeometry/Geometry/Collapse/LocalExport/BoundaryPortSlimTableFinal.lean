@@ -1,21 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimTable
 
-/-!
-# PORT target: the interior slim stage table, final assembly (lane B-PORT-SLIMc)
-
-Completes the frozen port targets of the slim stage (PortTargets v3.1,
-`docs/geometrization/chapter14/evidence/boundary/PortTargets-v3.1.lean.txt`, and the supplement
-`PortTargets-v3-supplement.lean.txt`) on top of the clause layer `BoundaryPortSlimTable`:
-
-* `slimTable_FM_BPS`, `slimTable_ZB_BPS` — the clauses (FM*-int) and (ZB*-int) in the frozen wording
-  (classical windows around the radius selections `rpre`);
-* **`port_slim_interior_table_BAUGP`** — the interior half of the stage-`2` table on the actual
-  slot, STRENGTHENED: the unused premises `Γ < 1`, `sg < Γ³/(100·sgpGraphBound)` and
-  `eg < Γ·sg/100` of the frozen text are dropped; the verbatim frozen form is kept as an `example`
-  right after it;
-* **`port_slim_cloud_scale_BAUGP`** — (PRE~), the frozen supplement statement verbatim.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -23,8 +7,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -55,9 +39,6 @@ variable (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
   (rpre : (actualSlotsV2_BAUGD S).stageCloudEnlarged 2 → W.pieceInterior ⊤)
 
 open Classical in
-/-- **(FM*-int)** on the classical contributor windows: a stage-`2` marker with a threshold-`7`
-core point `p` is full at every cloud point `y` of the window and annihilates the plane
-`DΨ(η(pre y))`. -/
 theorem slimTable_FM_BPS (hΔ1 : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hΛΔ : 1000000 * Δ * Λ < 1 / 100000)
     (hV : 0 ≤ V) (hβ1 : 0 < β 1) (hb : 0 < b) {eg : ℝ} (heg0 : 0 ≤ eg) (heg : eg < 1 / 100)
     (hTG : ∀ i : S.SlimIdx_BAUGD, ∀ x : W.pieceInterior ⊤,
@@ -107,9 +88,6 @@ theorem slimTable_FM_BPS (hΔ1 : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hΛΔ : 1000000 * �
   · exact absurd hm (by simp [BoundarySupplyCore.markerStage_BAUGC])
 
 open Classical in
-/-- **(ZB*-int)** on the classical contributor windows: for a zero centre `k` and a preimage `p`
-of a point of `S₂` with `ρ(p) > 200R_k/T`, the zero block of every window cloud point `y` and of
-the plane `DΨ(η(pre y))` vanish. -/
 theorem slimTable_ZB_BPS (hΔ1 : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hΛΔ : 1000000 * Δ * Λ < 1 / 100000)
     (hV : 0 ≤ V) (hβ1 : 0 < β 1) (hb : 0 < b) (hT : 1600 * (1000000 * Δ) ≤ T) (he : e < 1 / 40)
     (hpre : ∀ x, (letI := inducedMetricSpace S.completion.metric
@@ -154,12 +132,6 @@ theorem slimTable_ZB_BPS (hΔ1 : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hΛΔ : 1000000 * �
 end BoundarySupply
 
 open Classical in
-/-- **PORT TARGET (SLIM (SGP02–SGP06), stage `2`)**: the interior stage table of the actual slot
-(PortTargets v3.1), STRENGTHENED: the frozen premises `Γ < 1`, `sg < Γ³/(100·sgpGraphBound)` and
-`eg < Γ·sg/100` are not needed and are dropped (the verbatim frozen form is the `example` below).
-Data: `Ψ a = slimStageModel_BPS` (SGP04's full model of the slim centre `a`), `Kint a = id`,
-`Pc a = slimStageOwn_BPS`, core preimages `pre` with references `ref` (threshold-`7` cores),
-radius preimages `rpre` (any preimage). Closed twin `exists_slimStagePlanes_PLN`. -/
 theorem port_slim_interior_table_BAUGP {Γ sg eg : ℝ} (hΓ : 0 < Γ)
     (hsg : 0 < sg) (hsgΓ : sg < Γ / 200)
     (heg : 0 < eg) (heg1 : eg < 1 / 100) :
@@ -188,20 +160,16 @@ theorem port_slim_interior_table_BAUGP {Γ sg eg : ℝ} (hΓ : 0 < Γ)
         (rpre : (actualSlotsV2_BAUGD S).stageCloudEnlarged 2 → W.pieceInterior ⊤)
         (pre : (actualSlotsV2_BAUGD S).stageCloud 2 → W.pieceInterior ⊤)
         (ref : (actualSlotsV2_BAUGD S).stageCloud 2 → W.pieceInterior ⊤),
-      -- (M)
       (∀ a ∈ S.stageCentres_BIF 2, ContDiff ℝ 2 (Kint a ∘ Ψ a) ∧ ∀ u,
         ‖fderiv ℝ (Kint a ∘ Ψ a) u‖ ≤ sgpGraphBound ∧
             ‖fderiv ℝ (fderiv ℝ (Kint a ∘ Ψ a)) u‖ ≤ sgpGraphBound) ∧
-      -- (OWN)
       (∀ a ∈ S.stageCentres_BIF 2, (∀ z, ‖Pc a z‖ ≤ ‖z‖) ∧ (∀ u, Pc a ((Kint a ∘ Ψ a) u) = u) ∧
         ∀ x : W.pieceInterior ⊤, (dist x a < 1000000 * Δ * S.rho a ∧
             |S.slimEta_BIF a x| ≤ 8 * (100000 * Δ)) →
           Pc a ((S.rho a)⁻¹ • blockRestrict (S.stageTagsV2_BAUGD 2) (S.interiorMapOn_BAUGA x)) =
             S.slimEta_BIF a x) ∧
-      -- (Q)
       (∀ a ∈ S.stageCentres_BIF 2, ∀ u,
         blockRestrict (S.stageTagsV2_BAUGD 2) ((Kint a ∘ Ψ a) u) = (Kint a ∘ Ψ a) u) ∧
-      -- (TG)
       (∀ a ∈ S.stageCentres_BIF 2, ∀ x : W.pieceInterior ⊤, (dist x a < 1000000 * Δ * S.rho a ∧
           |S.slimEta_BIF a x| ≤ 8 * (100000 * Δ)) →
         ‖(S.rho a)⁻¹ • blockRestrict (S.stageTagsV2_BAUGD 2) (S.interiorMapOn_BAUGA x) -
@@ -212,13 +180,11 @@ theorem port_slim_interior_table_BAUGP {Γ sg eg : ℝ} (hΓ : 0 < Γ)
               fderiv ℝ (Kint a ∘ Ψ a) (S.slimEta_BIF a x)
                 (mvfderiv 𝓘(ℝ, E3) (S.slimEta_BIF a) x w)‖ ≤
             eg * Real.sqrt ((S.rho a)⁻¹ ^ 2 * S.completion.metric.inner x w w)) ∧
-      -- (SEL)
       (∀ x, (actualSlotsV2_BAUGD S).stageProj 2 (S.boundaryOriginalMap (rpre x).val) = x.1) ∧
       (∀ x, ref x ∈ S.stageCentres_BIF 2 ∧ (dist (pre x) (ref x) < 1000000 * Δ * S.rho (ref x) ∧
           |S.slimEta_BIF (ref x) (pre x)| ≤ 7 * (100000 * Δ)) ∧
         dist (pre x) (ref x) < stageDomain_BIF Δ 2 * S.rho (ref x) ∧
         (actualSlotsV2_BAUGD S).stageProj 2 (S.boundaryOriginalMap (pre x).val) = x.1) ∧
-      -- (LOC)
       (∀ x (hx : x ∈ (actualSlotsV2_BAUGD S).stageCloud 2),
         ∀ y ∈ (actualSlotsV2_BAUGD S).stageCloudEnlarged 2,
           ‖augIntProjCLM_BAUGC (y - x)‖ ≤ sg * S.rho (ref ⟨x, hx⟩) / Γ →
@@ -226,7 +192,6 @@ theorem port_slim_interior_table_BAUGP {Γ sg eg : ℝ} (hΓ : 0 < Γ)
               |S.slimEta_BIF (ref ⟨x, hx⟩) q| ≤ 8 * (100000 * Δ)) ∧
             dist q (ref ⟨x, hx⟩) < stageDomain_BIF Δ 2 * S.rho (ref ⟨x, hx⟩) ∧
             (actualSlotsV2_BAUGD S).stageProj 2 (S.boundaryOriginalMap q.val) = y) ∧
-      -- (COV)
       (∀ x (hx : x ∈ (actualSlotsV2_BAUGD S).stageCloud 2), ∀ u : ℝ,
         ‖u - S.slimEta_BIF (ref ⟨x, hx⟩) (pre ⟨x, hx⟩)‖ ≤ 2 * sg / Γ →
         ∃ q : W.pieceInterior ⊤, (dist q (ref ⟨x, hx⟩) < 1000000 * Δ * S.rho (ref ⟨x, hx⟩) ∧
@@ -235,14 +200,12 @@ theorem port_slim_interior_table_BAUGP {Γ sg eg : ℝ} (hΓ : 0 < Γ)
           S.slimEta_BIF (ref ⟨x, hx⟩) q = u ∧
           (actualSlotsV2_BAUGD S).stageProj 2 (S.boundaryOriginalMap q.val) ∈
             (actualSlotsV2_BAUGD S).stageCloudEnlarged 2) ∧
-      -- (PRE)
       (∀ x (hx : x ∈ (actualSlotsV2_BAUGD S).stageCloud 2), ∀ q : W.pieceInterior ⊤,
         (actualSlotsV2_BAUGD S).stageProj 2 (S.boundaryOriginalMap q.val) = x →
         (dist q (ref ⟨x, hx⟩) < 1000000 * Δ * S.rho (ref ⟨x, hx⟩) ∧
             |S.slimEta_BIF (ref ⟨x, hx⟩) q| ≤ 8 * (100000 * Δ)) ∧
           dist q (ref ⟨x, hx⟩) < stageDomain_BIF Δ 2 * S.rho (ref ⟨x, hx⟩) ∧
           S.slimEta_BIF (ref ⟨x, hx⟩) q = S.slimEta_BIF (ref ⟨x, hx⟩) (pre ⟨x, hx⟩)) ∧
-      -- (MCb)
       (∀ sel : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) → W.pieceInterior ⊤,
         (∀ x ∈ (actualSlotsV2_BAUGD S).stageCloudEnlarged 2,
           (actualSlotsV2_BAUGD S).stageProj 2 (S.boundaryOriginalMap (sel x).val) = x) →
@@ -252,17 +215,14 @@ theorem port_slim_interior_table_BAUGP {Γ sg eg : ℝ} (hΓ : 0 < Γ)
           dist y x ≤ L' * max (sg * S.rho (sel y)) (sg * S.rho (sel x)) →
           sg * S.rho (sel x) / (5 / 3) ≤ sg * S.rho (sel y) ∧
             sg * S.rho (sel y) ≤ 5 / 3 * (sg * S.rho (sel x))) ∧
-      -- (PP-int)
       (∀ x (hx : x ∈ (actualSlotsV2_BAUGD S).stageCloud 2), ∀ q : W.pieceInterior ⊤,
         (actualSlotsV2_BAUGD S).stageProj 2 (S.boundaryOriginalMap q.val) = x →
         ∀ m : S.MarkerIdx_BAUGC, S.rho (S.markerCentre_BAUGC m) < S.rho q / 5 →
           ∀ v : ℝ, ((fderiv ℝ (Kint (ref ⟨x, hx⟩) ∘ Ψ (ref ⟨x, hx⟩))
             (S.slimEta_BIF (ref ⟨x, hx⟩) (pre ⟨x, hx⟩)) v) (S.markerTag_BAUGC m)).snd = 0) ∧
-      -- (SB-int)
       (∀ a ∈ S.stageCentres_BIF 2, ∀ m : S.MarkerIdx_BAUGC,
         S.rho (S.markerCentre_BAUGC m) ≤ smallBlockFactor_BAUGC 2 * S.rho a →
         ∀ u, (Kint a ∘ Ψ a) u (S.markerTag_BAUGC m) = 0) ∧
-      -- (FM*-int)
       (∀ εc σ' : ℝ, 0 < εc → 0 ≤ σ' → σ' ≤ εc / 10000 → ∀ (x₀ : W.pieceInterior ⊤)
         (m : S.MarkerIdx_BAUGC), S.markerStage_BAUGC m = 2 → ∀ p ∈ S.markerCore7_BAUGC m,
         ∀ y (hy : y ∈ (actualSlotsV2_BAUGD S).stageCloud 2),
@@ -276,7 +236,6 @@ theorem port_slim_interior_table_BAUGP {Γ sg eg : ℝ} (hΓ : 0 < Γ)
           S.markerCLM_BAUGC m y = S.rho (S.markerCentre_BAUGC m) ∧
           ∀ v : ℝ, ((fderiv ℝ (Kint (ref ⟨y, hy⟩) ∘ Ψ (ref ⟨y, hy⟩))
             (S.slimEta_BIF (ref ⟨y, hy⟩) (pre ⟨y, hy⟩)) v) (S.markerTag_BAUGC m)).snd = 0) ∧
-      -- (ZB*-int)
       (∀ εc σ' : ℝ, 0 < εc → σ' ≤ εc / 10000 → ∀ (x₀ : W.pieceInterior ⊤)
         (k : S.ZeroIdx_BAUGC) (p : W.pieceInterior ⊤),
         (actualSlotsV2_BAUGD S).stageProj 2 (S.boundaryOriginalMap p.val) ∈
@@ -349,148 +308,6 @@ theorem port_slim_interior_table_BAUGP {Γ sg eg : ℝ} (hΓ : 0 < Γ)
     hTableM, hTableOWN, hTableQ, hTableTG, hrpre, hTableSEL, hTableLOC, hTableCOV, hTablePRE,
     hTableMCb, hTablePP, hTableSB, hTableFM, hTableZB⟩
 
-open Classical in
-/-- `port_slim_interior_table_BAUGP` in the verbatim frozen form of PortTargets v3.1 (with the three
-unused premises `hΓ1`, `hsgC`, `hegΓ`). -/
-example {Γ sg eg : ℝ} (hΓ : 0 < Γ) (hΓ1 : Γ < 1)
-    (hsg : 0 < sg) (hsgΓ : sg < Γ / 200) (hsgC : sg < Γ ^ 3 / (100 * sgpGraphBound))
-    (heg : 0 < eg) (heg1 : eg < 1 / 100) (hegΓ : eg < Γ * sg / 100) :
-    ∀ β₂ : ℝ, 0 < β₂ → β₂ < 1 → ∀ Δ : ℝ, 1200 ≤ Δ →
-    ∃ θs : ℝ, 0 < θs ∧ θs < 1 ∧ ∃ Lc η₀ : ℝ, 0 < Lc ∧ 0 < η₀ ∧
-    ∀ {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
-      {βd εN Λ w σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
-      {W : CompactCarrier.{0}} [ConnectedSpace W.Carrier]
-      {g : SmoothRiemannianMetric W.model W.Carrier} {δn : ℝ} {n : ℕ}
-      {B : NearlyCuspidalBoundary W g K δn}
-      {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
-      (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
-        θ W g δn n B oM),
-      0 ≤ Λ → μ ≤ 1 / 100 → τ ≤ 1 / 100 → 10 ^ 6 * Δ * Λ < 1 / 10 ^ 5 →
-      e < 1 / 40 → 1600 * (1000000 * Δ) ≤ T → 20 * Λz ≤ T →
-      β 2 = β₂ → β 1 ≤ η₀ → Lc ≤ Lmax → 0 < σs → σs < θs ^ 2 / 10 ^ 6 → vs < θs / 100 →
-      0 < ζ → ζ < θs ^ 2 / 10 ^ 6 → ζ < 1 / (100 * (1000000 * Δ)) →
-      εr < θs / (100 * (1000000 * Δ)) → 0 ≤ εr →
-      0 < Δ → 100 * Δ * Λ ≤ 1 / 100 → 0 ≤ V → 0 < β 1 → 0 < b → e ≤ 1 / 10 →
-      S.SeparatedCollarZero_BIF →
-      letI := inducedMetricSpace S.completion.metric
-      ∃ (Ψ : W.pieceInterior ⊤ → ℝ → BlockSpace (fun _ : S.IntTag_BAUGA => ℝ²))
-        (Kint : W.pieceInterior ⊤ → BlockSpace (fun _ : S.IntTag_BAUGA => ℝ²) →L[ℝ]
-          BlockSpace (fun _ : S.IntTag_BAUGA => ℝ²))
-        (Pc : W.pieceInterior ⊤ → BlockSpace (fun _ : S.IntTag_BAUGA => ℝ²) →L[ℝ] ℝ)
-        (rpre : (actualSlotsV2_BAUGD S).stageCloudEnlarged 2 → W.pieceInterior ⊤)
-        (pre : (actualSlotsV2_BAUGD S).stageCloud 2 → W.pieceInterior ⊤)
-        (ref : (actualSlotsV2_BAUGD S).stageCloud 2 → W.pieceInterior ⊤),
-      -- (M)
-      (∀ a ∈ S.stageCentres_BIF 2, ContDiff ℝ 2 (Kint a ∘ Ψ a) ∧ ∀ u,
-        ‖fderiv ℝ (Kint a ∘ Ψ a) u‖ ≤ sgpGraphBound ∧
-            ‖fderiv ℝ (fderiv ℝ (Kint a ∘ Ψ a)) u‖ ≤ sgpGraphBound) ∧
-      -- (OWN)
-      (∀ a ∈ S.stageCentres_BIF 2, (∀ z, ‖Pc a z‖ ≤ ‖z‖) ∧ (∀ u, Pc a ((Kint a ∘ Ψ a) u) = u) ∧
-        ∀ x : W.pieceInterior ⊤, (dist x a < 1000000 * Δ * S.rho a ∧
-            |S.slimEta_BIF a x| ≤ 8 * (100000 * Δ)) →
-          Pc a ((S.rho a)⁻¹ • blockRestrict (S.stageTagsV2_BAUGD 2) (S.interiorMapOn_BAUGA x)) =
-            S.slimEta_BIF a x) ∧
-      -- (Q)
-      (∀ a ∈ S.stageCentres_BIF 2, ∀ u,
-        blockRestrict (S.stageTagsV2_BAUGD 2) ((Kint a ∘ Ψ a) u) = (Kint a ∘ Ψ a) u) ∧
-      -- (TG)
-      (∀ a ∈ S.stageCentres_BIF 2, ∀ x : W.pieceInterior ⊤, (dist x a < 1000000 * Δ * S.rho a ∧
-          |S.slimEta_BIF a x| ≤ 8 * (100000 * Δ)) →
-        ‖(S.rho a)⁻¹ • blockRestrict (S.stageTagsV2_BAUGD 2) (S.interiorMapOn_BAUGA x) -
-            (Kint a ∘ Ψ a) (S.slimEta_BIF a x)‖ < eg ∧
-        ∀ w : TangentSpace 𝓘(ℝ, E3) x,
-          ‖(S.rho a)⁻¹ • mvfderiv 𝓘(ℝ, E3)
-              (fun y => blockRestrict (S.stageTagsV2_BAUGD 2) (S.interiorMapOn_BAUGA y)) x w -
-              fderiv ℝ (Kint a ∘ Ψ a) (S.slimEta_BIF a x)
-                (mvfderiv 𝓘(ℝ, E3) (S.slimEta_BIF a) x w)‖ ≤
-            eg * Real.sqrt ((S.rho a)⁻¹ ^ 2 * S.completion.metric.inner x w w)) ∧
-      -- (SEL)
-      (∀ x, (actualSlotsV2_BAUGD S).stageProj 2 (S.boundaryOriginalMap (rpre x).val) = x.1) ∧
-      (∀ x, ref x ∈ S.stageCentres_BIF 2 ∧ (dist (pre x) (ref x) < 1000000 * Δ * S.rho (ref x) ∧
-          |S.slimEta_BIF (ref x) (pre x)| ≤ 7 * (100000 * Δ)) ∧
-        dist (pre x) (ref x) < stageDomain_BIF Δ 2 * S.rho (ref x) ∧
-        (actualSlotsV2_BAUGD S).stageProj 2 (S.boundaryOriginalMap (pre x).val) = x.1) ∧
-      -- (LOC)
-      (∀ x (hx : x ∈ (actualSlotsV2_BAUGD S).stageCloud 2),
-        ∀ y ∈ (actualSlotsV2_BAUGD S).stageCloudEnlarged 2,
-          ‖augIntProjCLM_BAUGC (y - x)‖ ≤ sg * S.rho (ref ⟨x, hx⟩) / Γ →
-          ∃ q : W.pieceInterior ⊤, (dist q (ref ⟨x, hx⟩) < 1000000 * Δ * S.rho (ref ⟨x, hx⟩) ∧
-              |S.slimEta_BIF (ref ⟨x, hx⟩) q| ≤ 8 * (100000 * Δ)) ∧
-            dist q (ref ⟨x, hx⟩) < stageDomain_BIF Δ 2 * S.rho (ref ⟨x, hx⟩) ∧
-            (actualSlotsV2_BAUGD S).stageProj 2 (S.boundaryOriginalMap q.val) = y) ∧
-      -- (COV)
-      (∀ x (hx : x ∈ (actualSlotsV2_BAUGD S).stageCloud 2), ∀ u : ℝ,
-        ‖u - S.slimEta_BIF (ref ⟨x, hx⟩) (pre ⟨x, hx⟩)‖ ≤ 2 * sg / Γ →
-        ∃ q : W.pieceInterior ⊤, (dist q (ref ⟨x, hx⟩) < 1000000 * Δ * S.rho (ref ⟨x, hx⟩) ∧
-            |S.slimEta_BIF (ref ⟨x, hx⟩) q| ≤ 8 * (100000 * Δ)) ∧
-          dist q (ref ⟨x, hx⟩) < stageDomain_BIF Δ 2 * S.rho (ref ⟨x, hx⟩) ∧
-          S.slimEta_BIF (ref ⟨x, hx⟩) q = u ∧
-          (actualSlotsV2_BAUGD S).stageProj 2 (S.boundaryOriginalMap q.val) ∈
-            (actualSlotsV2_BAUGD S).stageCloudEnlarged 2) ∧
-      -- (PRE)
-      (∀ x (hx : x ∈ (actualSlotsV2_BAUGD S).stageCloud 2), ∀ q : W.pieceInterior ⊤,
-        (actualSlotsV2_BAUGD S).stageProj 2 (S.boundaryOriginalMap q.val) = x →
-        (dist q (ref ⟨x, hx⟩) < 1000000 * Δ * S.rho (ref ⟨x, hx⟩) ∧
-            |S.slimEta_BIF (ref ⟨x, hx⟩) q| ≤ 8 * (100000 * Δ)) ∧
-          dist q (ref ⟨x, hx⟩) < stageDomain_BIF Δ 2 * S.rho (ref ⟨x, hx⟩) ∧
-          S.slimEta_BIF (ref ⟨x, hx⟩) q = S.slimEta_BIF (ref ⟨x, hx⟩) (pre ⟨x, hx⟩)) ∧
-      -- (MCb)
-      (∀ sel : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) → W.pieceInterior ⊤,
-        (∀ x ∈ (actualSlotsV2_BAUGD S).stageCloudEnlarged 2,
-          (actualSlotsV2_BAUGD S).stageProj 2 (S.boundaryOriginalMap (sel x).val) = x) →
-        ∀ L' : ℝ, 0 ≤ L' → L' * sg ≤ 1 / 5 →
-        ∀ x ∈ (actualSlotsV2_BAUGD S).stageCloudEnlarged 2,
-        ∀ y ∈ (actualSlotsV2_BAUGD S).stageCloudEnlarged 2,
-          dist y x ≤ L' * max (sg * S.rho (sel y)) (sg * S.rho (sel x)) →
-          sg * S.rho (sel x) / (5 / 3) ≤ sg * S.rho (sel y) ∧
-            sg * S.rho (sel y) ≤ 5 / 3 * (sg * S.rho (sel x))) ∧
-      -- (PP-int)
-      (∀ x (hx : x ∈ (actualSlotsV2_BAUGD S).stageCloud 2), ∀ q : W.pieceInterior ⊤,
-        (actualSlotsV2_BAUGD S).stageProj 2 (S.boundaryOriginalMap q.val) = x →
-        ∀ m : S.MarkerIdx_BAUGC, S.rho (S.markerCentre_BAUGC m) < S.rho q / 5 →
-          ∀ v : ℝ, ((fderiv ℝ (Kint (ref ⟨x, hx⟩) ∘ Ψ (ref ⟨x, hx⟩))
-            (S.slimEta_BIF (ref ⟨x, hx⟩) (pre ⟨x, hx⟩)) v) (S.markerTag_BAUGC m)).snd = 0) ∧
-      -- (SB-int)
-      (∀ a ∈ S.stageCentres_BIF 2, ∀ m : S.MarkerIdx_BAUGC,
-        S.rho (S.markerCentre_BAUGC m) ≤ smallBlockFactor_BAUGC 2 * S.rho a →
-        ∀ u, (Kint a ∘ Ψ a) u (S.markerTag_BAUGC m) = 0) ∧
-      -- (FM*-int)
-      (∀ εc σ' : ℝ, 0 < εc → 0 ≤ σ' → σ' ≤ εc / 10000 → ∀ (x₀ : W.pieceInterior ⊤)
-        (m : S.MarkerIdx_BAUGC), S.markerStage_BAUGC m = 2 → ∀ p ∈ S.markerCore7_BAUGC m,
-        ∀ y (hy : y ∈ (actualSlotsV2_BAUGD S).stageCloud 2),
-          (closedBall y (80 * εc⁻¹ * (σ' * S.rho (if hyT : y ∈
-              (actualSlotsV2_BAUGD S).stageCloudEnlarged 2
-              then rpre ⟨y, hyT⟩ else x₀))) ∩
-            ball ((actualSlotsV2_BAUGD S).stageProj 2 (S.boundaryOriginalMap p.val))
-              (8 * εc⁻¹ * (σ' * S.rho (if hpT : (actualSlotsV2_BAUGD S).stageProj 2
-                  (S.boundaryOriginalMap p.val) ∈ (actualSlotsV2_BAUGD S).stageCloudEnlarged 2
-                then rpre ⟨_, hpT⟩ else x₀)))).Nonempty →
-          S.markerCLM_BAUGC m y = S.rho (S.markerCentre_BAUGC m) ∧
-          ∀ v : ℝ, ((fderiv ℝ (Kint (ref ⟨y, hy⟩) ∘ Ψ (ref ⟨y, hy⟩))
-            (S.slimEta_BIF (ref ⟨y, hy⟩) (pre ⟨y, hy⟩)) v) (S.markerTag_BAUGC m)).snd = 0) ∧
-      -- (ZB*-int)
-      (∀ εc σ' : ℝ, 0 < εc → σ' ≤ εc / 10000 → ∀ (x₀ : W.pieceInterior ⊤)
-        (k : S.ZeroIdx_BAUGC) (p : W.pieceInterior ⊤),
-        (actualSlotsV2_BAUGD S).stageProj 2 (S.boundaryOriginalMap p.val) ∈
-          (actualSlotsV2_BAUGD S).stageCloud 2 →
-        200 * S.zeroRadius_BAUGC k / T < S.rho p →
-        ∀ y (hy : y ∈ (actualSlotsV2_BAUGD S).stageCloud 2),
-          (closedBall y (80 * εc⁻¹ * (σ' * S.rho (if hyT : y ∈
-              (actualSlotsV2_BAUGD S).stageCloudEnlarged 2
-              then rpre ⟨y, hyT⟩ else x₀))) ∩
-            ball ((actualSlotsV2_BAUGD S).stageProj 2 (S.boundaryOriginalMap p.val))
-              (8 * εc⁻¹ * (σ' * S.rho (if hpT : (actualSlotsV2_BAUGD S).stageProj 2
-                  (S.boundaryOriginalMap p.val) ∈ (actualSlotsV2_BAUGD S).stageCloudEnlarged 2
-                then rpre ⟨_, hpT⟩ else x₀)))).Nonempty →
-          S.zeroBlockCLM_BAUGC k y = 0 ∧
-          ∀ v : ℝ, (fderiv ℝ (Kint (ref ⟨y, hy⟩) ∘ Ψ (ref ⟨y, hy⟩))
-            (S.slimEta_BIF (ref ⟨y, hy⟩) (pre ⟨y, hy⟩)) v) (S.zeroTag_BAUGC k) = 0) :=
-  (fun _ _ _ => port_slim_interior_table_BAUGP hΓ hsg hsgΓ heg heg1) hΓ1 hsgC hegΓ
-
-/-- **PORT TARGET (PRE~), SLIM, stage `2`** (frozen supplement, verbatim): two preimages in `W°` of
-the same point of the enlarged slim cloud `S̃₃ = π₂F_∂(Ã₂)` have `ρ q₁ ≤ 5/3·ρ q₂`.
-Closed twin: the fourth clause of `fc27_slim_cloud_scale` at distance `0`; here
-`slim_scale_ratio_BPS` with `σ = L' = 0`. -/
 theorem port_slim_cloud_scale_BAUGP :
     ∀ Δ : ℝ, 1200 ≤ Δ →
     ∀ {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
@@ -505,7 +322,6 @@ theorem port_slim_cloud_scale_BAUGP :
       e < 1 / 40 → 1600 * (1000000 * Δ) ≤ T → 20 * Λz ≤ T →
       0 < Δ → 100 * Δ * Λ ≤ 1 / 100 → 0 ≤ V → 0 < β 1 → 0 < b → e ≤ 1 / 10 →
       S.SeparatedCollarZero_BIF →
-      -- (PRE~)
       ∀ x ∈ (actualSlotsV2_BAUGD S).stageCloudEnlarged 2, ∀ q₁ q₂ : W.pieceInterior ⊤,
         (actualSlotsV2_BAUGD S).stageProj 2 (S.boundaryOriginalMap q₁.val) = x →
         (actualSlotsV2_BAUGD S).stageProj 2 (S.boundaryOriginalMap q₂.val) = x →

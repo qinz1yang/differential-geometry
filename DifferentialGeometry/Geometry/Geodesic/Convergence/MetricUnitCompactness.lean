@@ -4,14 +4,6 @@ import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Arity
 import DifferentialGeometry.Topology.VectorBundle.Compactness
 import Mathlib.Topology.Sequences
 
-/-!
-# Compact initial tangent extraction for the original converging metrics
-
-Covariant order-zero convergence bounds the actual unit vectors in the fixed native bundle norm.
-Compactness and continuity give a genuine unit limit in that same tangent bundle. The inverse
-partial-diffeomorphism adapter retains the original target vectors and derivative-square metric.
--/
-
 set_option autoImplicit false
 
 noncomputable section

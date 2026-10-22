@@ -6,7 +6,7 @@ noncomputable section
 open Manifold Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -101,7 +101,6 @@ private theorem metric_transport
       (mfderiv NeckCylinderModel ThreeModel f x V)
       (mfderiv NeckCylinderModel ThreeModel f x W))
 
-
 def IncomingBackwardNeck.ofInitialEmbedding
     {H J : ObservedHistory.{u}} (hcount : H.eventCount ≤ J.eventCount)
     (htime : ∀ j : Fin (H.eventCount + 1),
@@ -187,7 +186,6 @@ def IncomingBackwardNeck.ofInitialEmbedding
     exact (B.metric_on_slab j₀ hj ha₀ v hv hlo₀ hhi₀ x V W).trans
       (congrArg ((r ^ 2)⁻¹ * ·) hmetric.symm)
 
-
 def IncomingBackwardNeck.appendEvent
     {Q : OrientedThreeStage.{u}} (H : RetainedCoreHistory.{u}) {s : ℝ}
     (hs : H.time (Fin.last H.eventCount) < s)
@@ -208,7 +206,7 @@ def IncomingBackwardNeck.appendEvent
   rw [H.extendCoreEventFamily_toMetricCutCapEvent]
   exact H.toHistory.appendEvent_event_castSucc_heq hs E.toMetricCutCapEvent hinit j
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end
 
@@ -216,7 +214,7 @@ noncomputable section
 open Set
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 private structure CutoffFields {P Q : OrientedThreeStage.{u}} {a s : ℝ}
@@ -288,7 +286,6 @@ private structure CutoffFields {P Q : OrientedThreeStage.{u}} {a s : ℝ}
     (∀ x : E.incoming.terminalRegularOpen,
       L ≤ metricScalarAt E.terminal.metric x) →
     ∀ x : Q.Carrier, L ≤ metricScalarAt E.outputMetric x
-
 
 private def CutoffFields.ofRecord
     {H : ObservedHistory.{u}} {i : Fin H.eventCount} {p : CutoffParameters}
@@ -476,11 +473,11 @@ theorem GeometricCutoffRecord.appendEvent_static_heq
     HEq (GeometricCutoffRecord.appendEvent hs E hinit R).static R.static := by
   exact CutoffFields.transport_static_heq _ _ _ _ _ _ _
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -544,11 +541,10 @@ theorem GeometricCutoffRecord.appendEvent_order_heq
     HEq (GeometricCutoffRecord.appendEvent hs E hinit R).order R.order := by
   exact CutoffFields.transport_order_heq _ _ _ _ _ _ _
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 noncomputable section
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 theorem RetainedCoreHistory.exists_cutoff_records_at_appendEvent
@@ -632,4 +628,4 @@ theorem RetainedCoreHistory.exists_cutoff_records_at_appendEvent
   · rw [hRnew]
     exact hNorder
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

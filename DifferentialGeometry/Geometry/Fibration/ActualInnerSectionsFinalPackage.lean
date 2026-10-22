@@ -3,39 +3,13 @@ import DifferentialGeometry.Geometry.Fibration.ActualGlobalBlockMap
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14Applications
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14ZeroTypes
 
-/-!
-# CGP03 on the GIVEN final family (`LocalChartPacketsC14Z`), with the marker reading of preimages
-
-External review 60 (§三 CGP03, §六.2, §七.2) and dispositions-task60: the registered `cgp03_row`
-returns its sections on an EXISTENTIAL ancestor family `∃ L : LocalChartPacketsD`, which does not
-say that a later fixed family `P` has them. Blueprint `master207B.tex`, CGP03 (B:4004–4016): for
-`ℓ_i = 1, Δ, 10⁵Δ` (`i ∈ I_2, I_e, I_s`) a continuous section `s_i : B(0, 23ℓ_i/4) → U_i`,
-`η_i s_i = id`, with image in the original threshold-6 plateau, `t < Δ/100` on edges, full `i`
-marker and scale in `[3R_i/4, 5R_i/4]`.
-
-* `blockMap_marker_one_PKG`: FC01's marker reading — a point whose FULL block `i` equals the block
-  of a point with cutoff one (constant nonzero radius) has cutoff one and the SAME coordinate.
-* `cgp03_row_C14Z_PKG`: for the given `P : LocalChartPacketsC14Z` (no new family is produced), from
-  the pointwise section lemmas `cgp03_circle_section`, `cgp03_slim_section` (on `P`'s own charts)
-  and C14's `LocalChartPacketsC14.edge_section_FAM` restricted to `B(0, 23Δ/4)` with
-  `cgp03_edge_point`:
-  at every circle / slim / edge centre `j`, a continuous section with `η_j ∘ s = id`, position in
-  `U_j`, cutoff `= 1`, scale ratio in `[3/4, 5/4]`, `|η_j| < 6ℓ_j` (threshold-6 plateau: parameter
-  ball `23/4 < 6`), on edges also `0 ≤ F/ρ < Δ/100` (the ACTUAL height `F(s(a))/ρ(s(a))`) and
-  `d(s(a), j) < 10Δρ(j)`; and the marker reading: every `x` whose `j` block of
-  `𝓔⁰ = cgpGlobalMap P P.zero` equals that of `s(a)` has cutoff one and `η_j(x) = a`.
-  The scale budget is the producer's `ΔΛ·2·10⁶ ≤ 1/100` (as in `cgp03_row`).
-* consumer `cgp03_edge_height_PKG`: the edge sections of the final family stay in the region
-  `{t < Δ/100}` with full edge marker, at every edge centre.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology NNReal
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -55,9 +29,6 @@ section Marker
 variable {κ : Type*} {V : κ → Type*} [∀ i, NormedAddCommGroup (V i)]
   [∀ i, InnerProductSpace ℝ (V i)]
 
-/-- **FC01's marker reading of a preimage**: if the block `i` of `x` equals the block `i` of `y`,
-the radius is the same nonzero number at both and `ζ_i(y) = 1`, then `ζ_i(x) = 1` and
-`η_i(x) = η_i(y)`. -/
 theorem blockMap_marker_one_PKG {M : Type*} (R ζ : κ → M → ℝ) (η : ∀ i, M → V i) {i : κ}
     {x y : M} (hR : R i x = R i y) (hR0 : R i y ≠ 0) (hy : ζ i y = 1)
     (h : blockMap R ζ η x i = blockMap R ζ η y i) : ζ i x = 1 ∧ η i x = η i y := by
@@ -73,7 +44,6 @@ theorem blockMap_marker_one_PKG {M : Type*} (R ζ : κ → M → ℝ) (η : ∀ 
 
 end Marker
 
-/-- `planeAxis` is injective. -/
 theorem planeAxis_injective_PKG : Injective planeAxis := by
   intro t t' h
   have h0 : ‖planeAxis (t - t')‖ = 0 := by rw [map_sub, h, sub_self, norm_zero]
@@ -87,13 +57,11 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3}
 
-/-- The three CGP03 scale budgets from `ΔΛ·2·10⁶ ≤ 1/100` (`Δ ≥ 1`, `Λ ≥ 0`). -/
 theorem cgp03_budgets_PKG {Δ Λ : ℝ} (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (h : Δ * Λ * 2000000 ≤ 1 / 100) :
     Λ * 102 ≤ 1 / 4 ∧ Λ * (10 ^ 6 * Δ) ≤ 1 / 4 ∧ Λ * (10 * Δ) ≤ 1 / 4 := by
   have h1 : Λ ≤ Δ * Λ := by nlinarith
   refine ⟨by nlinarith, by nlinarith, by nlinarith⟩
 
-/-- **CGP03 on the GIVEN final closed family** (see the module docstring). -/
 theorem cgp03_row_C14Z_PKG
     (P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM) (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hΛΔ : Δ * Λ * 2000000 ≤ 1 / 100) :
@@ -174,10 +142,6 @@ theorem cgp03_row_C14Z_PKG
       (hρ j).ne' hcut hx
     exact ⟨h1, (planeAxis_injective_PKG h2).trans hco'⟩
 
-/-- **Consumer: the edge sections of the final family lie in `{t < Δ/100}` with full edge marker**:
-at every edge centre `j` of `P`, every point `s(a)`, `|a| < 23Δ/4`, of CGP03's edge section has
-`0 ≤ t(s(a)) < Δ/100` (`t = F/ρ` of the shared smoothing, `cgpHeight`) and edge block marker
-`R_jζ_j(s(a)) = ρ(j)` in `𝓔⁰`. -/
 theorem cgp03_edge_height_PKG
     (P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM) (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hΛΔ : Δ * Λ * 2000000 ≤ 1 / 100)

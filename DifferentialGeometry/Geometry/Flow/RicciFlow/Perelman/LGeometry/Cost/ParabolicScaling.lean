@@ -6,7 +6,7 @@ import Mathlib.Basic.Real.Pointwise
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Pointwise
@@ -75,4 +75,4 @@ theorem redLength_parabolic
     Real.sqrt R * (2 * Real.sqrt tau) by ring]
   exact mul_div_mul_left _ _ hsqrt
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

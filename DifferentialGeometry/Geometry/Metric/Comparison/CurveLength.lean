@@ -30,7 +30,6 @@ theorem riemannianEDistOf_le_arcLength
   rw [← ofReal_norm, norm_eq_sqrt_real_inner]
   congr 2
 
-
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem exists_riemannianEDistOf_le_mul_abs_sub

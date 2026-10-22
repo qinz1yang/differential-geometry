@@ -1,55 +1,15 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Normalize
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Contract
 
-/-!
-# The absorb move M3 of the (S⁺) normalization
-
-Lane N3, for `MoveAbsorb` of `Seifert/Normalize.lean`. An absorb seam `j` with side `b` joins a
-solid torus `V = seamPiece j b` to an annulus piece `A = hostPiece j b`. The presentation
-surgery is the contraction of P2a (`Seifert/Contract.lean`) along `seamPair j = {V, A}`, whose
-three side conditions are discharged here. The cut carrier has boundary as soon as there is a
-seam (`cutCarrier_kind_of_pos`). The pieces own no external torus (automatic on a closed
-carrier). The region interior is connected (`isConnected_region_seamPair`): it is the union of
-the images of the piece interiors of `V` and `A` and of the open collar of `j`, which meets both
-(`isInteriorPoint_sideCollar_pairSide`), as soon as `j` is the only seam with both sides in the
-pair. For an absorb seam this holds by counting ports (`IsAbsorbSeam.eq_of_internal`): `V`
-owns one side and `A` two, so a second internal seam would give `A` three sides.
-
-So `absorbContraction` is a torus presentation of the same carrier with one seam fewer
-(`absorbContraction_pairing_count`) and one piece fewer (`absorbContraction_components_count`).
-Its seams are the old seams other than `j` (`absorbSeamEquiv`), with the same seam charts and
-matchings (`absorbContraction_seam`, `absorbContraction_matching`). The merged piece is the last
-one (`absorbLast`) and owns exactly one side, the crossing side of the other port of `A`
-(`absorbContraction_card_ownedSide_last`, through the lift `contractLiftSide` of the contracted
-sides). `absorbPresentation` is the closed case.
-
-The merged piece does not in general inherit a `SolidTorusPiece` from the contracted collar.
-`ProductFibredPiece.collar_eq` is an equality on the whole half collar. If the distance between
-the meridian of `V` and the fibre of `A` is not `1`, the fibres of any product structure wind
-around the annulus near that port. This is impossible when the annulus collar accumulates on a
-continuum carrying no essential loop, such as a Warsaw circle. So the presentation has to be
-recollared, and tier 3 is stated conditionally.
-`moveAbsorb_of_absorbContractionElementary` derives `MoveAbsorb` from the single named input
-`AbsorbContractionElementary` (the absorb contraction admits an elementary presentation of the
-same carrier with as many seams). That input follows from two finer ones
-(`absorbContractionElementary_of_mergedSolidTorus_of_contractionRecollar`).
-`MergedSolidTorus` is the geometric core: the merged piece is diffeomorphic to the solid torus
-`V`, since a solid torus with a collar `T² × I` glued to its boundary is a solid torus.
-`ContractionRecollar` is presentation bookkeeping shared with the merge move. A contraction of
-an elementary presentation whose merged piece is a product over a planar base with as many
-boundary circles as it owns sides admits an elementary presentation with the same seam count.
-Its proof is collar straightening, shrinking and reparametrizing the seams.
--/
-
 set_option autoImplicit false
 
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 theorem kind_eq_withBoundary_of_isBoundaryPoint {C : CompactCarrier.{u}} {x : C.Carrier}
     (hx : C.model.IsBoundaryPoint x) : C.kind = .withBoundary := by
@@ -252,7 +212,7 @@ theorem isConnected_region_seamPair (j : Fin T.pairing.count)
     fun i => (isConnected_iff_connectedSpace.mpr (T.components.interior_connected i)).image _
       hcont.continuousOn
   have hK : IsConnected (T.seamCollar j) := (T.isPathConnected_seamCollar j).isConnected
-  have hp : ((1 : Torus), halfPoint (1 / 2) (by norm_num)) ∈ halfCollarSource := by
+  have hp : ((1 : Torus), halfSpacePoint (1 / 2) (by norm_num)) ∈ halfCollarSource := by
     change (1 / 2 : ℝ) < 1
     norm_num
   have hmeet : ∀ c : Bool, (T.cutMap '' (T.cutCarrier.pieceInterior
@@ -639,4 +599,4 @@ theorem moveAbsorb_of_mergedSolidTorus_of_contractionRecollar (hM : MergedSolidT
   moveAbsorb_of_absorbContractionElementary
     (absorbContractionElementary_of_mergedSolidTorus_of_contractionRecollar hM hR)
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

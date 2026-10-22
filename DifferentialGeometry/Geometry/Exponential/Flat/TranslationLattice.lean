@@ -3,12 +3,6 @@ import DifferentialGeometry.Geometry.Exponential.Flat.LatticePointGroup
 import Mathlib.Algebra.Module.ZLattice.Basic
 import Mathlib.GroupTheory.QuotientGroup.Basic
 
-/-!
-The actual spanning translation module of a bounded-orbit discrete affine group is an integer
-lattice with a constructed full real basis. Its rotational image is contained in the existing
-finite lattice point group, so the actual quotient by translations is finite.
--/
-
 set_option autoImplicit false
 
 noncomputable section

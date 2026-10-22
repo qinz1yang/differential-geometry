@@ -11,7 +11,7 @@ set_option autoImplicit false
 noncomputable section
 open Set Metric
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
 
@@ -188,4 +188,4 @@ theorem exists_finite_disjoint_scale_cover_of_hausdorffEDist_le
   simpa only [Metric.infDist, ENNReal.toReal_ofReal
     (mul_nonneg hδ.le (hrmin.trans_le (hlower x x.property)).le)] using hreal
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

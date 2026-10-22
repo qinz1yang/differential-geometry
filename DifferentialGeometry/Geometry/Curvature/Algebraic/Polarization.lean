@@ -1,16 +1,5 @@
 import DifferentialGeometry.Geometry.Curvature.Algebraic.Form
 
-/-!
-# Polarization bound for algebraic curvature forms
-
-An algebraic curvature form `B` is controlled by its sectional values `B u w w u`: if
-`|B u w w u| ≤ K N(u)² N(w)²` for a subadditive nonnegative gauge `N`, then
-`|B x y z w| ≤ 18 K r⁴` whenever `N x, N y, N z, N w ≤ r`
-(`IsAlgCurvForm.abs_le_of_abs_sectional_le`). The proof is the quantitative form of
-`IsAlgCurvForm.zero_of_diag`: polarize in the third slot, then in the second and fourth slots,
-and solve the first Bianchi identity.
--/
-
 set_option autoImplicit false
 
 namespace DifferentialGeometry.Geometry.Curvature.IsAlgCurvForm
@@ -75,9 +64,6 @@ private theorem abs_three_le (hB : IsAlgCurvForm B) (N : V → ℝ) (hN : ∀ x,
   rw [le_div_iff₀ (by norm_num : (0 : ℝ) < 2)]
   nlinarith [habs]
 
-/-- **Polarization bound.** An algebraic curvature form whose sectional values satisfy
-`|B u w w u| ≤ K N(u)² N(w)²` for a nonnegative subadditive `N` is bounded by `18 K r⁴` on
-quadruples with `N ≤ r`. -/
 theorem abs_le_of_abs_sectional_le (hB : IsAlgCurvForm B) (N : V → ℝ) (hN : ∀ x, 0 ≤ N x)
     (hNadd : ∀ x y, N (x + y) ≤ N x + N y) {K : ℝ} (hK : 0 ≤ K)
     (hk : ∀ u w, |B u w w u| ≤ K * N u ^ 2 * N w ^ 2) {r : ℝ} {x y z w : V}

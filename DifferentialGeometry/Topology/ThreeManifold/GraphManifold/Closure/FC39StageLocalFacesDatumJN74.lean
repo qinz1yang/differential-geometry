@@ -2,39 +2,22 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39Sta
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageCircleDescentJN74
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageCornerRankKernel74
 
-/-!
-# Draft 74, `local_faces`, step 1: the local datum from one or two face functions, `dT ≠ 0`
-
-Lane S-JUNCTIONS (by S-JUNCTIONS4), G23 part 2 (suffix `_JN74`). On any rows `R`:
-
-* `StageCutRows74.localFaces_one_JN74`, `StageCutRows74.localFaces_two_JN74`: the datum of
-  `JunctionRimFacts74.local_faces` at a point `c` (open `U`, label set `L` of one or two labels,
-  face functions `φ`) from one resp. two smooth functions `f` on an open `N ∋ c` with `f c = 0`,
-  independent differentials, the face-set clause and the sign model `C₁ ∩ N = {f ≤ 0}`;
-* `exists_open_preconnected_subset_JN74`: a point of the interior of a set of a one-dimensional
-  manifold has a preconnected open neighbourhood inside the set;
-* `StageCutRows74.mfderiv_cornerT_ne_zero_JN74`: at a point of the circle domain on the rim level
-  the differential of `T = cornerT` is not zero (rank two of the edge bundle).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} {A : SmoothStageGeometry74 W E}
   {D : StageCutChoice74 A}
 
-/-- **A point of the interior of a set of a locally connected space has a preconnected open
-neighbourhood inside the set.** -/
 theorem exists_open_preconnected_subset_JN74 {Y : Type*} [TopologicalSpace Y]
     [LocallyConnectedSpace Y] {S : Set Y} {c : Y} (hc : c ∈ interior S) :
     ∃ V : Set Y, IsOpen V ∧ c ∈ V ∧ IsPreconnected V ∧ V ⊆ S :=
@@ -46,7 +29,6 @@ namespace StageCutRows74
 
 variable (R : StageCutRows74 A D)
 
-/-- **The local datum of `local_faces` from one face function.** -/
 theorem localFaces_one_JN74 {c : R.circle.Base} (N : TopologicalSpace.Opens R.circle.Base)
     (hcN : c ∈ N)
     (l : CircleFaceLabel R.slimPieces.ResidualFace R.edge.EdgeBaseComponent)
@@ -86,7 +68,6 @@ theorem localFaces_one_JN74 {c : R.circle.Base} (N : TopologicalSpace.Opens R.ci
     simp only [mem_inter_iff, mem_ofPred_eq, Finset.mem_singleton, forall_eq]
     exact (Set.ext_iff.1 hsign c')
 
-/-- **The local datum of `local_faces` from two independent face functions.** -/
 theorem localFaces_two_JN74 {c : R.circle.Base} (N : TopologicalSpace.Opens R.circle.Base)
     (hcN : c ∈ N)
     (l₁ l₂ : CircleFaceLabel R.slimPieces.ResidualFace R.edge.EdgeBaseComponent) (hne : l₁ ≠ l₂)
@@ -148,7 +129,6 @@ theorem localFaces_two_JN74 {c : R.circle.Base} (N : TopologicalSpace.Opens R.ci
     exact (Set.ext_iff.1 hsign c').trans (by
       simp only [mem_ofPred_eq])
 
-/-- **At a rim-level point of the circle domain the differential of `T` is not zero.** -/
 theorem mfderiv_cornerT_ne_zero_JN74 (p : R.circle.domain)
     (hpS : (p : W.Carrier) ∈ R.edge.source)
     (hph : R.edge.height ⟨p, hpS⟩ = R.edge.level) :
@@ -181,4 +161,4 @@ theorem mfderiv_cornerT_ne_zero_JN74 (p : R.circle.domain)
 
 end StageCutRows74
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

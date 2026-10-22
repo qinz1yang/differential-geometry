@@ -1,19 +1,5 @@
 import DifferentialGeometry.Topology.Manifold.OneManifold.BoundaryFunction
 
-/-!
-# The double of a compact one-manifold with boundary
-
-`Double M = {(x, s) ∈ M × ℝ | |s| = bdryFn x}` is two copies of `M` (the sheets `s ≥ 0` and
-`s ≤ 0`) glued along the boundary. It carries a smooth boundaryless atlas modelled on `ℝ`:
-
-* at a point with `s = 0` (a boundary point `p` of `M`), the fold chart `(x, s) ↦ s` on
-  `bdryNbhd p`, whose inverse is `s ↦ (chart⁻¹ (r |s|), s)`;
-* at a point with `s ≠ 0`, the sheet chart `(x, s) ↦ chart coordinate of x` on one sheet.
-
-Coordinate changes are compositions of coordinate changes of `M` with `s ↦ ± r s`, so the
-double is a compact `T₂` smooth one-manifold without boundary.
--/
-
 set_option autoImplicit false
 
 open Set
@@ -23,7 +9,6 @@ noncomputable section
 
 namespace DifferentialGeometry.Topology.Manifold.OneManifold
 
-/-- The sign of a real number, with value `1` at `0`. -/
 def sgn (s : ℝ) : ℝ := if 0 ≤ s then 1 else -1
 
 theorem abs_sgn (s : ℝ) : |sgn s| = 1 := by
@@ -59,24 +44,18 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanHalfSpace 1) M
   [IsManifold (𝓡∂ 1) ∞ M] [CompactSpace M]
 
 variable (M) in
-/-- The double of a compact one-manifold with boundary. -/
 abbrev Double := {q : M × ℝ // |q.2| = bdryFn q.1}
 
 theorem double_snd_abs (q : Double M) : |q.1.2| = bdryFn q.1.1 := q.2
 
-/-! ### Fold charts -/
-
-/-- The point of `M` with fold coordinate `s` near the boundary point `p`. -/
 def foldPoint (p : Bdry M) (s : ℝ) : M :=
   (chartAt (EuclideanHalfSpace 1) p.1).symm (halfPt (bdryRadius p * |s|))
 
-/-- The inverse of the fold chart at `p`. -/
 def foldInv (p : Bdry M) (s : ℝ) : Double M :=
   ⟨(foldPoint p s, sgn s * bdryFn (foldPoint p s)), by
     change |sgn s * bdryFn (foldPoint p s)| = bdryFn (foldPoint p s)
     rw [abs_mul, abs_sgn, one_mul, abs_of_nonneg (bdryFn_nonneg _)]⟩
 
-/-- The target of the fold chart at `p`. -/
 def foldTarget (p : Bdry M) : Set ℝ :=
   {s | halfPt (bdryRadius p * |s|) ∈ (chartAt (EuclideanHalfSpace 1) p.1).target ∧
     foldPoint p s ∈ bdryNbhd p}
@@ -113,7 +92,6 @@ theorem continuousOn_foldPoint (p : Bdry M) : ContinuousOn (foldPoint p) (foldTa
   (chartAt (EuclideanHalfSpace 1) p.1).continuousOn_symm.comp
     (continuous_radius_halfPt p).continuousOn fun _ hs => hs.1
 
-/-- The fold chart at a boundary point `p`: `(x, s) ↦ s` near `(p, 0)`. -/
 def foldChart [T2Space M] (p : Bdry M) : OpenPartialHomeomorph (Double M) ℝ where
   toFun q := q.1.2
   invFun := foldInv p
@@ -143,9 +121,6 @@ def foldChart [T2Space M] (p : Bdry M) : OpenPartialHomeomorph (Double M) ℝ wh
         Prod.ext rfl (foldInv_snd p hs)
     exact Topology.IsEmbedding.subtypeVal.isInducing.continuousOn_iff.mpr hc
 
-/-! ### Sheet charts -/
-
-/-- The inverse of the sheet chart built on a chart `e` of `M`, on the sheet of sign `sgn s₀`. -/
 def sheetInv (e : OpenPartialHomeomorph M (EuclideanHalfSpace 1)) (s₀ t : ℝ) : Double M :=
   ⟨(e.symm (halfPt t), sgn s₀ * bdryFn (e.symm (halfPt t))), by
     change |sgn s₀ * bdryFn (e.symm (halfPt t))| = bdryFn (e.symm (halfPt t))
@@ -174,8 +149,6 @@ theorem bdryFn_symm_halfPt_pos {e : OpenPartialHomeomorph M (EuclideanHalfSpace 
     exact ht
   exact (𝓡∂ 1).isInteriorPoint_iff_not_isBoundaryPoint _ |>.mp hint
 
-/-- The sheet chart: on the sheet of sign `sgn s₀` over the source of a chart `e` of `M`,
-`(x, s) ↦ chart coordinate of x`. -/
 def sheetChart [T2Space M] (e : OpenPartialHomeomorph M (EuclideanHalfSpace 1))
     (he : e ∈ atlas (EuclideanHalfSpace 1) M) (s₀ : ℝ) : OpenPartialHomeomorph (Double M) ℝ where
   toFun q := chartCoord e q.1.1
@@ -222,13 +195,10 @@ def sheetChart [T2Space M] (e : OpenPartialHomeomorph M (EuclideanHalfSpace 1))
       hp.prodMk (continuousOn_const.mul (continuous_bdryFn.comp_continuousOn hp))
     exact Topology.IsEmbedding.subtypeVal.isInducing.continuousOn_iff.mpr hc
 
-/-! ### The atlas -/
-
 theorem mem_boundary_of_snd_eq_zero (q : Double M) (h : q.1.2 = 0) :
     q.1.1 ∈ (𝓡∂ 1).boundary M := by
   rw [← bdryFn_eq_zero_iff, ← double_snd_abs, h, abs_zero]
 
-/-- The preferred chart of the double at a point. -/
 def doubleChartAt [T2Space M] (q : Double M) : OpenPartialHomeomorph (Double M) ℝ :=
   if h : q.1.2 = 0 then foldChart ⟨q.1.1, mem_boundary_of_snd_eq_zero q h⟩
   else sheetChart (chartAt (EuclideanHalfSpace 1) q.1.1) (chart_mem_atlas _ _) q.1.2

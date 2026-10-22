@@ -2,27 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimChartInter
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceFibresV2b
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryActualZeroDomainsBGR
 
-/-!
-# BCF01's compact slim choice on the whole-fibre layer v2b (lane O-BD1)
-
-The BCF01 producer `exists_boundaryCompactSlimChoiceV2_BCF01` (lane S-BCF134c) takes the v2
-whole-fibre layer `BoundaryWholeFiberSpecV2`, whose buffer `{D > 10}` is not available for the
-actual bases (named revision for text v3.2: v2b, `{D > 5}`). The v2 layer enters only through the
-slim product charts (`slim_chart`: graph atlas of `B₃`, relative openness of `f₃|X₃`) and through
-`source ≠ univ` (a boundary point has `D = 0`), both of which hold on v2b. This module ports the
-producer chain to v2b, proofs unchanged:
-
-* `BoundaryWholeFiberSpecV2b.slimBase_graphAtlas_OBD`, `slimStage_relOpen_OBD`;
-* `BoundaryGaf02BasesV2.source_ne_univ_OBD`, `no_closed_base_component_OBD`,
-  `no_closed_slimBase_component_OBD` (G0 on v2b);
-* `BoundarySlimChartIntervals_BIFc.exists_arcs_OBD`, `exists_compactSlimChoiceV2_of_intervals_OBD`
-  (G1b on v2b);
-* `BoundaryActualZeroDomains_BIFc.slimPiece_regular_OBD`;
-* `BoundaryGaf02ChainE.slimBaseDomain_regular_OBD`, `exists_slimChartIntervals_OBD` (G1a on v2b,
-  `f₃(∂M₁ ∩ X₃)` finite by `frontier_M₁_image_finite_V2b_BGR`),
-  **`exists_boundaryCompactSlimChoiceV2_OBD`** (G1 on v2b).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -30,8 +9,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -63,7 +42,6 @@ namespace BoundaryWholeFiberSpecV2b
 
 variable {Bs : BoundaryGaf02BasesV2 C}
 
-/-- **A graph atlas of the slim base** from the v2b whole-fibre layer. -/
 theorem slimBase_graphAtlas_OBD (WF : BoundaryWholeFiberSpecV2b C Bs) :
     Nonempty (GraphAtlas1_BCF (Bs.base 2) (Bs.base 2)) := by
   refine exists_graphAtlas_of_immersions_BCF fun y hy => ?_
@@ -71,7 +49,6 @@ theorem slimBase_graphAtlas_OBD (WF : BoundaryWholeFiberSpecV2b C Bs) :
   · exact h.exists_base_immersion_BCF
   · exact h.exists_base_immersion_BCF
 
-/-- **A4c from the v2b layer**: `f₃|X₃` is a relatively open map onto `B₃`. -/
 theorem slimStage_relOpen_OBD (WF : BoundaryWholeFiberSpecV2b C Bs) :
     ∀ U ⊆ Bs.source 2, IsOpen U → ∃ O : Set (BoundaryAmbient_BIF S.IntTag_BAUGA
       (Fin S.packet.cusp.count)), IsOpen O ∧ O ∩ Bs.base 2 = C.stageMap 2 '' U := by
@@ -102,7 +79,6 @@ namespace BoundaryGaf02BasesV2
 
 variable (Bs : BoundaryGaf02BasesV2 C)
 
-/-- **Every source domain misses `∂W`** on v2b: `X_st ⊆ {D > 5}` and `∂W ≠ ∅`. -/
 theorem source_ne_univ_OBD (WF : BoundaryWholeFiberSpecV2b C Bs) (st : Fin 3) :
     Bs.source st ≠ univ := by
   intro h
@@ -116,7 +92,6 @@ theorem source_ne_univ_OBD (WF : BoundaryWholeFiberSpecV2b C Bs) (st : Fin 3) :
       _ = 0 := riemannianEDistOf_self _ _
   exact absurd (hlt.trans_le hle) (by simp)
 
-/-- **No closed component of an open-stage base** (`st ≠ 1`) on v2b. -/
 theorem no_closed_base_component_OBD (WF : BoundaryWholeFiberSpecV2b C Bs) {st : Fin 3}
     (hst : st ≠ 1)
     {Γ : Set (BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count))} (hΓB : Γ ⊆ Bs.base st)
@@ -130,7 +105,6 @@ theorem no_closed_base_component_OBD (WF : BoundaryWholeFiberSpecV2b C Bs) {st :
   obtain ⟨p, hp, rfl⟩ : y ∈ C.stageMap st '' Bs.source st := (Bs.image_eq st).symm ▸ hΓB hy
   exact (eq_empty_iff_forall_notMem.mp h0) p ⟨hp, hy⟩
 
-/-- **G0 on v2b**: no nonempty compact relatively open subset of `B₃`. -/
 theorem no_closed_slimBase_component_OBD (WF : BoundaryWholeFiberSpecV2b C Bs)
     {Y : Set (BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count))} (hYB : Y ⊆ Bs.base 2)
     (hYc : IsCompact Y) (hYne : Y.Nonempty) :
@@ -145,7 +119,6 @@ namespace BoundarySlimChartIntervals_BIFc
 variable {Bs : BoundaryGaf02BasesV2 C} {ι : Type*} {At : GraphAtlas1_BCF ι (Bs.base 2)}
   (Ki : BoundarySlimChartIntervals_BIFc Bs At)
 
-/-- **The arc decomposition of a chart-interval `K₃`** on v2b (loops excluded by G0 on v2b). -/
 theorem exists_arcs_OBD (WF : BoundaryWholeFiberSpecV2b C Bs) :
     ∃ Dm : SmoothCompactOneDomain_BCF (Bs.base 2), Dm.carrier = Ki.K₃ ∧ Dm.l = 0 ∧
       (⋃ k, Dm.arc k '' Icc 0 1) = Ki.K₃ := by
@@ -169,8 +142,6 @@ theorem exists_arcs_OBD (WF : BoundaryWholeFiberSpecV2b C Bs) :
 
 end BoundarySlimChartIntervals_BIFc
 
-/-- **G1b on v2b**: a chart-interval `K₃` is the union of finitely many disjoint smooth arcs of a
-compact slim choice with the SAME `K₃`, hence the same slim piece. -/
 theorem exists_compactSlimChoiceV2_of_intervals_OBD {Bs : BoundaryGaf02BasesV2 C}
     (WF : BoundaryWholeFiberSpecV2b C Bs) {ι : Type*} {At : GraphAtlas1_BCF ι (Bs.base 2)}
     (Ki : BoundarySlimChartIntervals_BIFc Bs At) :
@@ -194,7 +165,6 @@ theorem exists_compactSlimChoiceV2_of_intervals_OBD {Bs : BoundaryGaf02BasesV2 C
   rw [hU]
   rfl
 
-/-- **The slim piece of a compact `K` is regular when `K ∩ D₃` is regular in `B₃`** (v2b). -/
 theorem BoundaryActualZeroDomains_BIFc.slimPiece_regular_OBD {Bs : BoundaryGaf02BasesV2 C}
     (WF : BoundaryWholeFiberSpecV2b C Bs) (Z : BoundaryActualZeroDomains_BIFc C Bs)
     {Kset : Set (BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count))}
@@ -230,7 +200,6 @@ namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-/-- **`D₃` is regular in `B₃`** on v2b: `D₃ ⊆ cl(int_{B₃} D₃)`. -/
 theorem slimBaseDomain_regular_OBD {Bs : BoundaryGaf02BasesV2 C.toChain}
     (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
     (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
@@ -241,9 +210,6 @@ theorem slimBaseDomain_regular_OBD {Bs : BoundaryGaf02BasesV2 C.toChain}
     (Bs.continuousOn_stageMap_BCF 2) WF.slimStage_relOpen_OBD
     (C.M₁_subset_closure_interior_BCF hrd hrd4 hrdc hprem hθ)
 
-/-- **G1a on v2b, chart intervals**: over ANY graph atlas `At` of `B₃`, finitely many closed chart
-intervals with pairwise distinct endpoints, (K) and a regular slim piece. Premises: `εr < 1/2` and
-E4's (the finiteness of `f₃(∂M₁ ∩ X₃)`, F4c / F5 / F5z on v2b). -/
 theorem exists_slimChartIntervals_OBD {Bs : BoundaryGaf02BasesV2 C.toChain}
     (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) (Z : BoundaryActualZeroDomains_BIFc C.toChain Bs)
     (hεr : εr < 1 / 2) {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
@@ -308,8 +274,6 @@ theorem exists_slimChartIntervals_OBD {Bs : BoundaryGaf02BasesV2 C.toChain}
         At.param (ch r') (if x' then hi r' else lo r') := hxx
     exact hdisj r r' hrr _ hmem (by rw [hxx']; exact hmem')
 
-/-- **G1 BCF01 on v2b, composed**: a compact slim choice, from G1a over `B₃`'s own graph atlas and
-G1b. Premises: `εr < 1/2` and E4's. -/
 theorem exists_boundaryCompactSlimChoiceV2_OBD {Bs : BoundaryGaf02BasesV2 C.toChain}
     (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) (Z : BoundaryActualZeroDomains_BIFc C.toChain Bs)
     (hεr : εr < 1 / 2) {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)

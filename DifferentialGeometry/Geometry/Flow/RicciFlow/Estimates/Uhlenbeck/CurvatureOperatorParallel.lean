@@ -5,7 +5,7 @@ import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ExteriorPositiv
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle CovariantDerivative Set
 open DifferentialGeometry.Geometry.Connection
@@ -145,4 +145,4 @@ theorem traceNormalizedCurvatureEndomorphism_pullback_kernel_covariantly_invaria
   rw [hcov_eq t ht] at hinv
   exact hinv
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

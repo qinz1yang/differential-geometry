@@ -2,14 +2,6 @@ import DifferentialGeometry.Geometry.Measure.Area.EuclideanDisk
 import Mathlib.Analysis.Normed.Module.Connected
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 
-/-!
-# Finite punctures in the closed disk
-
-Removing finitely many interior points from the closed Euclidean disk leaves a
-preconnected set. The disk retraction maps the punctured plane onto this complement,
-since every interior point has a singleton fiber under the retraction.
--/
-
 open Set Metric DifferentialGeometry.Topology
 open scoped InnerProductSpace
 
@@ -35,7 +27,6 @@ private theorem diskRetraction_eq_of_interior {x : ℂ} {z : closedDisk}
   have hinner : ⟪x - (z : ℂ), x - (z : ℂ)⟫_ℝ ≤ 0 := by nlinarith [h]
   exact sub_eq_zero.mp (real_inner_self_nonpos.mp hinner)
 
-/-- Deleting finitely many strict interior points leaves the closed disk preconnected. -/
 theorem isPreconnected_closedDisk_compl_of_finite {D : Set closedDisk} (hD : D.Finite)
     (hinterior : ∀ z ∈ D, ‖(z : ℂ)‖ < 1) : IsPreconnected (Dᶜ : Set closedDisk) := by
   let S : Set ℂ := Subtype.val '' D

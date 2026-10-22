@@ -19,7 +19,7 @@ open Set Filter Manifold TopologicalSpace
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -277,9 +277,9 @@ theorem exists_ancient_flow_limit_of_pointed_convergence_of_local_solutions
     ← hG k t ht] at h1
   exact h1
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 universe v vE vH
 variable {E : Type vE} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
@@ -363,6 +363,6 @@ theorem exists_ancient_pointed_flow_limit_of_local_solutions
     exists_ancient_flow_limit_of_pointed_convergence_of_local_solutions hf F' C hC hPc hPconn
       W h hball hsol hzero hjets hcompat⟩
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end

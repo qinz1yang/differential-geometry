@@ -1,12 +1,5 @@
 import DifferentialGeometry.Geometry.Hyperbolic.Rigidity.MostowPrasad
 
-/-!
-# Consumer of the G4 intake (S-HG-INTAKE, suffix `_HGI`)
-
-Algebraic Mostow-Prasad rigidity (lattices in `PO n 1`, `n ≥ 3`) in dimension three:
-an isomorphism of cofinite-volume discrete subgroups of `PO 3 1` is realised by conjugation.
--/
-
 set_option autoImplicit false
 
 open MeasureTheory DifferentialGeometry.ProjectiveOrthogonalGroup

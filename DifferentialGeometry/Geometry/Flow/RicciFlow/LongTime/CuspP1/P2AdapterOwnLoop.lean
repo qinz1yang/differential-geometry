@@ -3,22 +3,18 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.P2AdapterOwn
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDisk
 import DifferentialGeometry.Topology.Manifold.OpenTarget
 
-/-!
-# P2A-13 (step 1): the transported prescribed meridian is a smooth embedded loop
--/
-
 set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.MinimalSurface
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology GC.Endpoint Set
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Topology.ThreeManifold Set
 open scoped Manifold ContDiff
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-open GC.LongTime
+open DifferentialGeometry.RicciFlow.LongTime
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g} {K : ℕ}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
   {cores : PersistentHyperbolicCores F K}
 
 namespace PrescribedCuspMeridianTop_CPQ
@@ -33,11 +29,9 @@ theorem slice_mem_domain_P2A (M : PrescribedCuspMeridianTop_CPQ cores) (t : ℝ)
   rw [h1]
   exact ⟨_, rfl⟩
 
-/-- The boundary-slice curve in the half-collar. -/
 def sliceCurve_P2A (M : PrescribedCuspMeridianTop_CPQ cores) : ℝ → CuspHalfSpace :=
   fun s => (loopLift M.loop s, halfZero)
 
-/-- The lifted curve in the hyperbolic model. -/
 def modelCurve_P2A (M : PrescribedCuspMeridianTop_CPQ cores) : ℝ → (cores.model M.model).Carrier :=
   fun s => (M.exterior.truncation M.model).cuspMap M.port (M.sliceCurve_P2A s)
 
@@ -79,9 +73,6 @@ theorem modelCurve_mfderiv_ne_zero_P2A (M : PrescribedCuspMeridianTop_CPQ cores)
   intro h0
   exact hne (hinj (h0.trans (map_zero _).symm))
 
-/-- Step 1 (IMS03): the transported prescribed meridian `M.transported t ht` is a smooth embedded
-loop in the sense of `IsSmoothEmbeddedLoop` (smooth, topologically embedded, nowhere-vanishing
-velocity). -/
 theorem transported_isSmoothEmbeddedLoop_P2A (M : PrescribedCuspMeridianTop_CPQ cores) (t : ℝ)
     (ht : M.exterior.start ≤ t) :
     IsSmoothEmbeddedLoop (E := ThreeSpace) (M.transported t ht) := by
@@ -122,7 +113,7 @@ theorem transported_isSmoothEmbeddedLoop_P2A (M : PrescribedCuspMeridianTop_CPQ 
     have hcomp := mfderiv_comp s hψd hdiff
     have hinj := hψ.isImmersion.mfderiv_injective (by simp) (a s)
     have hsub : mfderiv 𝓘(ℝ, ℝ) (𝓡 3) a s = mfderiv 𝓘(ℝ, ℝ) (𝓡 3) M.modelCurve_P2A s :=
-      (mfderiv_subtypeVal_comp (I := 𝓘(ℝ, ℝ)) (J := 𝓡 3) (cores.domain M.model t) a s).symm
+      (Topology.mfderiv_subtypeVal_comp (I := 𝓘(ℝ, ℝ)) (J := 𝓡 3) (cores.domain M.model t) a s).symm
     have h1 := M.modelCurve_mfderiv_ne_zero_P2A s
     have h2 : mfderiv 𝓘(ℝ, ℝ) (𝓡 3) a s (1 : ℝ) ≠ 0 := by rw [hsub]; exact h1
     have e : mfderiv 𝓘(ℝ, ℝ) (𝓡 3) (ψ ∘ a) s (1 : ℝ) =
@@ -133,4 +124,4 @@ theorem transported_isSmoothEmbeddedLoop_P2A (M : PrescribedCuspMeridianTop_CPQ 
 
 end PrescribedCuspMeridianTop_CPQ
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

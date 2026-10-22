@@ -1,22 +1,12 @@
 import DifferentialGeometry.Geometry.Fibration.ActualSlimZeroComparison
 
-/-!
-# Consumer of SGP03's zero part: the zero block's derivative is bounded on all of `D_i`
-
-On the thresholds of `sgp03_zero_row` (merged family `LocalChartPacketsRVZ`): at every point of
-`D_i = B(i, .95Lρ(i))` met by the zero ball at `p₀ = k`, the rescaled radial function `U₀ = s₀η₀`
-has `|dU₀(w)| ≤ (1 + σs + θ)√(ρ(i)⁻² g(w, w))` — the zero derivative bound of (SC) combined with the
-`(1 + σs)`-Lipschitz bound of the reference coordinate `η_i` (the input of SGP04's zero block,
-whose model derivative is `a₀`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Metric
 open scoped Manifold ContDiff
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -28,7 +18,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-- The model metrics of `LocalChartPacketsRVZ`, as a named local instance. -/
 local instance instMetricNRVZA_SGP3 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -38,7 +27,6 @@ local instance instMetricNRVZA_SGP3 {X : Type} [MetricSpace X] [ChartedSpace E3 
       V vs ζ Λz) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPacketsRVZ`, as a named local instance. -/
 local instance instChartedNRVZA_SGP3 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -48,7 +36,6 @@ local instance instChartedNRVZA_SGP3 {X : Type} [MetricSpace X] [ChartedSpace E3
       V vs ζ Λz) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPacketsRVZ`, as a named local instance. -/
 local instance instMetricCRVZA_SGP3 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -58,8 +45,6 @@ local instance instMetricCRVZA_SGP3 {X : Type} [MetricSpace X] [ChartedSpace E3 
       V vs ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- **The zero block's derivative on `D_i`** (consumer of `sgp03_zero_row`): on its thresholds,
-`|s₀ dη₀(w)| ≤ (1 + σs + θ)√(ρ(i)⁻² g(w, w))` at every point of a `D_i` met by the zero ball. -/
 theorem sgp03_zero_abs_mvfderiv_le {Δ β₂ θ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1)
     (hθ : 0 < θ) (hθ1 : θ < 1) (hE : 0 < E) (hEθ : E < θ ^ 2 / 10 ^ 6) :
     ∃ Lc η₀ : ℝ, 0 < Lc ∧ 0 < η₀ ∧

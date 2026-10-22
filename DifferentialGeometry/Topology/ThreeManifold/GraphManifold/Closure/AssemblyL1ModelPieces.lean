@@ -1,37 +1,21 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyL1ModelCharts
 
-/-!
-# Chapter-14 assembly, item L1, group G3a: the pieces of the model cycle
-
-The pieces of the model cycle of combinatorial length `len` at scale `ε`: the ball `k` is the
-model ball centred at height `4k`, the handle `k` and the necks `(k, b)` are the zone map of base
-`4k` (the neck `(k, true)` read through the flip `(z, τ) ↦ (z, 1 - τ)`), all followed by the model
-map into `S³`. This file records where the pieces sit: their heights modulo the period `4 len`
-(`zoneSphere_eq_ballSphere`, …), their radii, and the window lemma `eq_of_window` identifying
-the indices of two pieces meeting in `S³`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
 open scoped ContDiff Topology Manifold
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 variable {ε : ℝ}
 
-/-! ## Indices and windows -/
-
-/-- The base height of the zone `k` (and the centre of the ball `k`). -/
 def modelBase {len : ℕ} (k : Fin len) : ℝ := 4 * (k : ℕ)
 
-/-- **Window lemma.** Two heights `4a + x` and `4b + y` congruent modulo `4 len` with
-`|x - y| < 4` have `a = b` modulo `len`. -/
 theorem eq_of_window {len : ℕ} {a b m : ℤ} {x y : ℝ}
     (h : 4 * (a : ℝ) + x = 4 * b + y + 4 * len * m) (hxy : |x - y| < 4) : a = b + len * m := by
   have h1 : (4 : ℝ) * ((a - b - len * m : ℤ) : ℝ) = y - x := by
@@ -62,7 +46,6 @@ theorem fin_eq_of_int_eq {len : ℕ} {j k : Fin len} {m : ℤ}
   apply Fin.ext
   omega
 
-/-- The successor index modulo `len`. -/
 theorem finRotate_eq_add_one {len : ℕ} (k : Fin len) :
     ∃ m : ℤ, (((finRotate len k : Fin len) : ℕ) : ℤ) = (k : ℕ) + 1 + len * m := by
   obtain ⟨n, rfl⟩ : ∃ n, len = n + 1 := ⟨len - 1, by have := k.2; omega⟩
@@ -82,9 +65,6 @@ theorem eq_finRotate_of_int_eq {len : ℕ} {j k : Fin len} {m : ℤ}
   rw [h, hm']
   ring
 
-/-! ## The flip -/
-
-/-- The flip `(z, τ) ↦ (z, 1 - τ)` of the model space. -/
 def modelFlip : ModelSpace ≃ₘ^∞⟮𝓘(ℝ, ModelSpace), 𝓘(ℝ, ModelSpace)⟯ ModelSpace where
   toFun y := (y.1, 1 - y.2)
   invFun y := (y.1, 1 - y.2)
@@ -95,11 +75,9 @@ def modelFlip : ModelSpace ≃ₘ^∞⟮𝓘(ℝ, ModelSpace), 𝓘(ℝ, ModelSp
 
 theorem modelFlip_apply (y : ModelSpace) : modelFlip y = (y.1, 1 - y.2) := rfl
 
-/-- The identity of the model space as a diffeomorphism. -/
 abbrev modelId : ModelSpace ≃ₘ^∞⟮𝓘(ℝ, ModelSpace), 𝓘(ℝ, ModelSpace)⟯ ModelSpace :=
   Diffeomorph.refl 𝓘(ℝ, ModelSpace) ModelSpace ∞
 
-/-- The neck reparametrization of the end `b`. -/
 def neckFlip (b : Bool) : ModelSpace ≃ₘ^∞⟮𝓘(ℝ, ModelSpace), 𝓘(ℝ, ModelSpace)⟯ ModelSpace :=
   if b then modelFlip else modelId
 
@@ -123,8 +101,6 @@ theorem isOpen_modelNeckDomain (ε : ℝ) : IsOpen (neckDomain ε) :=
   (isOpen_lt (continuous_norm.comp continuous_fst) continuous_const).inter
     (isOpen_lt (continuous_abs.comp continuous_snd) continuous_const)
 
-/-! ## Heights and radii of the necks -/
-
 theorem capCos_neck_bounds {s : ℝ} (hs : 0 ≤ s) (hs' : s < 5 / 4) :
     39 / 89 < capCos s ∧ capCos s ≤ 1 := by
   refine ⟨?_, capCos_le_one s⟩
@@ -132,7 +108,6 @@ theorem capCos_neck_bounds {s : ℝ} (hs : 0 ≤ s) (hs' : s < 5 / 4) :
   have h2 : capCos (5 / 4) = 39 / 89 := by norm_num [capCos]
   linarith
 
-/-- The neck `(k, b)` in the model space. -/
 theorem zoneChartMap_neckFlip (hε : 0 < ε) (hε' : ε ≤ 1 / 8) (c : ℝ) (b : Bool) {q : ModelSpace}
     (hq : q ∈ neckDomain ε) :
     zoneChartMap ε c (neckFlip b q) = (neckRatio ε ‖q.1‖ q.2 • q.1,
@@ -161,4 +136,4 @@ theorem neck_height_mem (hε : 0 < ε) (hε' : ε ≤ 1 / 8) {q : ModelSpace} (h
   have hc := capCos_neck_bounds (norm_nonneg q.1) (by linarith)
   constructor <;> nlinarith
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

@@ -1,12 +1,6 @@
 import DifferentialGeometry.Topology.PiecewiseLinear.ChartGluing
 import DifferentialGeometry.Topology.PiecewiseLinear.Moise352Producer
 
-/-!
-Ch5 port (P0-PORT): the dimension-three, hypothesis-free chart-gluing step that the
-ch5 workbench (`Atlas/Gluing.lean`, baseline b0f2c40) states directly. Here it is
-obtained from the dg-ch15 hypothesis-parametrised version and `plApproximation_three`.
--/
-
 open Set Topology
 open scoped Manifold
 

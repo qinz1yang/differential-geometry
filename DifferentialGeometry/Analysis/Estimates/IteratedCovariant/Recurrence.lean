@@ -1,6 +1,4 @@
 import DifferentialGeometry.Analysis.Estimates.IteratedCovariant.Sums
-
-
 import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Basic
 import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.ConnectionDifference
 

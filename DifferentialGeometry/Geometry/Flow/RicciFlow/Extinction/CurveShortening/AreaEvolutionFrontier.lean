@@ -8,7 +8,7 @@ open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 open Surgery.Topology
 
@@ -168,4 +168,4 @@ theorem not_minimalDiskAreaVariation_of_eventually_diskArea_eq
   obtain ⟨u, φ, -, -, -, -, -, c, hc, htend⟩ := hvar t ht
   exact not_exists_tendsto_div_of_eventually_eq_zero_of_neg_bound hth (hz u φ) ⟨c, hc, htend⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening

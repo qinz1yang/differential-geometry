@@ -1,9 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HLiftAux_S86
 
-/-!
-# CH12-S86 G1: radial path lifting `hlift_S86`
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -12,12 +8,10 @@ open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic Set Manifold
 open DifferentialGeometry.CheegerGromovCompactness TopologicalSpace
 open scoped Manifold ContDiff Topology
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- Speed comparison of `f` on an open set where `ckErr 0 < 1/8`:
-`|df v|²_{gN} ≤ 2 |v|²_h` and `|v|²_h ≤ 2 |df v|²_{gN}`. -/
 theorem speed_comparison_S86 (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
     [TopologicalSpace N] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N] [IsManifold (𝓡 3) ∞ N]
     (gN : SmoothRiemannianMetric (𝓡 3) N) (f : H.Carrier → N) (B : Opens H.Carrier)
@@ -44,4 +38,4 @@ theorem speed_comparison_S86 (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
       (mfderiv_comp_val_C4 f B hfB ⟨x, hx⟩ v)
   exact ⟨e.symm.le.trans h3.2, h2.2.trans (mul_le_mul_of_nonneg_left e.le (by norm_num))⟩
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

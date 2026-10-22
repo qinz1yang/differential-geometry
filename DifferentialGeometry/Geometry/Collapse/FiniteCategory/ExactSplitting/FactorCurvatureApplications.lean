@@ -1,17 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.FactorCurvature
 import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.SplittingFrameExamples
 
-/-!
-# Consumers of LFR11 tier T4 (curvature of the zero factor)
-
-* `coefficientSectional_transition_linear`: the cross-space coefficient transition for a linear
-  change of model space;
-* `inducedMetric_sectionalCurvature_le`, `real_inducedMetric_sectionalCurvature_nonneg`: the
-  upper-bound and the rank-one (`F = ℝ`) forms used by LFR15/LFR16;
-* `realFrame_inducedMetric_sectionalCurvature_nonneg`: the actual real-line splitting of the
-  tier-T3 examples, with no geometric input.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -21,7 +10,6 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Analysis
 
-/-- Coefficient sectional curvature under a linear change of model space. -/
 theorem coefficientSectional_transition_linear {V E : Type*} [NormedAddCommGroup V]
     [NormedSpace ℝ V] [FiniteDimensional ℝ V] [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] (L : V ≃L[ℝ] E) {W : Set E} (hW : IsOpen W)
@@ -57,7 +45,6 @@ variable {E H M F Y : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 local notation "P" => Fin (Module.finrank ℝ E - Module.finrank ℝ F) → ℝ
 local notation "IZ" => 𝓘(ℝ, P)
 
-/-- Upper sectional curvature bounds pass to the zero factor. -/
 theorem inducedMetric_sectionalCurvature_le
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -85,8 +72,6 @@ variable {E H M Y : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
   [CompleteSpace M] [MetricSpace Y] [NeZero (Module.finrank ℝ E)] {r : ℕ∞}
 
-/-- The rank-one (`F = ℝ`) form of tier T4 used by LFR16: nonnegative curvature of the surface
-factor of a nonnegatively curved exact line splitting. -/
 theorem real_inducedMetric_sectionalCurvature_nonneg
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -124,8 +109,6 @@ private theorem realFrameMetric_sectionalCurvature_eq_zero (x : ℝ)
   rw [Module.finrank_self] at h
   omega
 
-/-- The actual real-line splitting `ℝ ≃ᵢ ℓ²(ℝ × PUnit)` of tier T3: its zero factor has
-nonnegative curvature. -/
 theorem realFrame_inducedMetric_sectionalCurvature_nonneg :
     letI := splittingFactorChartedSpace (r := 2) realFrameMetric le_rfl realFrame_enorm_F7LFR11b
       realFrameSplitting.{0}

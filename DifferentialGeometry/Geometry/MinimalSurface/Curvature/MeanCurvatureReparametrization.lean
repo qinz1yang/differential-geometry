@@ -19,8 +19,6 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]
   [IsManifold 𝓘(ℝ, E) ∞ M]
 
-/-- A source local isometry contributes no second fundamental form; the
-composition identity is obtained from actual smooth curves and their velocities. -/
 private theorem secondFundamentalForm_comp_diagonal
     (N P : TopologicalSpace.Opens ℂ)
     (gN : SmoothRiemannianMetric 𝓘(ℝ, ℂ) N)
@@ -84,8 +82,6 @@ private theorem secondFundamentalForm_comp_diagonal
     Q q.1 q.2 q.2 = R (ψ q.1) (D q.1 q.2) (D q.1 q.2)) hv
   exact htransport.mp hraw
 
-/-- Pull an actual zero-trace orthonormal frame back through the source
-coordinate differential. No conformality of the new coordinates is required. -/
 private theorem exists_zero_trace_frame_reparametrized
     (N P : TopologicalSpace.Opens ℂ)
     (gN : SmoothRiemannianMetric 𝓘(ℝ, ℂ) N)
@@ -133,9 +129,6 @@ private theorem exists_zero_trace_frame_reparametrized
       exact h
     exact (Finset.sum_congr rfl (fun i _ => hdiag i)).trans htrace
 
-/- The following finite-dimensional trace calculation originates in cusp_05's
-stationarity scratch, with the explicit-basis and nonrecursive rewriting repairs
-independently checked in cusp_13's acceleration-trace scratch. -/
 private theorem bilinear_trace_eq_inverse_gram
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     (N : TopologicalSpace.Opens ℂ) (gN : SmoothRiemannianMetric 𝓘(ℝ, ℂ) N)
@@ -247,8 +240,6 @@ private theorem bilinear_trace_eq_inverse_gram
     Δ⁻¹ • (c • Q 1 1 + a • Q Complex.I Complex.I - (2 * d) • Q 1 Complex.I)
   module
 
-/-- The sheet rank and the actual source-coordinate rank locate the image in
-an open immersion locus of the original map. Rank away from this image is unused. -/
 private theorem exists_original_immersion_locus
     (N : TopologicalSpace.Opens ℂ) (U F : ℂ → M) (ψ : ℂ → ℂ)
     (hU : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ U (Metric.ball 0 1))
@@ -325,10 +316,6 @@ private theorem exists_original_immersion_locus
   exact DifferentialGeometry.Topology.Manifold.isImmersionAt_of_injective_mfderiv
     (by simp) hUB (ψB ⟨q, hq⟩) (hirank ⟨q, hq⟩)
 
-/-- A genuine change of source coordinates preserves the zero induced mean
-trace of the original harmonic conformal disk. The original map may branch
-outside the image of the sheet. The conclusion is the full, unaveraged
-inverse-Gram trace for the same `F` and its canonical pullback metric. -/
 theorem inverseGram_secondFundamental_trace_eq_zero_of_harmonic_reparametrization
     (N : TopologicalSpace.Opens ℂ)
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (U F : ℂ → M) (ψ : ℂ → ℂ)

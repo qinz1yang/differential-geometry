@@ -5,28 +5,17 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ThickLimitInte
 
 set_option autoImplicit false
 
-/-! # CH12-S100 G2: the volume witness `hvolw` of `exists_disjoint_family_of_steps_O41`.
-
-* `post_vol_univ_eq_S100`: total volume of `postStage t` for the normalised metric = `normalizedTotalVolume_S13`
-  of the regular slice at `t` (transport along `postStage_regularSlice` / `postMetric_regularSlice`).
-* `core_image_S100`: for one model datum (the S4 conjuncts), the image of the model ball `B(x, 2)` at a late time is
-  open, lies in the image of the slice, and has normalised volume `≥ (2/3) ballVolume (B(x,2))` (G1).
-* `hvolw_S100`: `v := 4c/3` (`c` from `hMGL`), `V` from `hV : NormalizedVolumeBounded_S13 Hp`; `X` = the stage at a
-  common late regular time `t*` (so `hV` applies), `μ` = normalised Riemannian volume, `A i := map_i t* '' B(x_i, 2)`;
-  disjointness is the `DISJ` hypothesis, `μ (A i) ≥ (2/3) c = v/2`, `μ univ ≤ V`.
-  The Margulis input `hMGL` is the frozen shape of sheet S2 (`scratch/SheetH3H5_O15.lean`). -/
-
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology Set MeasureTheory Filter
-open Manifold GC.LongTime DifferentialGeometry.CheegerGromovCompactness Function
+open DifferentialGeometry.RicciFlow.Surgery.Topology Set MeasureTheory Filter
+open Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.CheegerGromovCompactness Function
 open DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff ENNReal
 universe u
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 theorem vol_univ_transport_S100 {Q Q' : OrientedThreeStage.{u}} (e : Q = Q') {m : Q.Metric}
     {m' : Q'.Metric} (hm : HEq m m') (c : ℝ) (hc : 0 < c) :
@@ -44,9 +33,8 @@ theorem post_vol_univ_eq_S100 {P : OrientedThreeStage.{u}} {g : P.Metric} (O : O
     normalizedTotalVolume_S13 s :=
   vol_univ_transport_S100 (postStage_regularSlice O s) (postMetric_regularSlice O s) _ _
 
-/-- One model datum: the image of `B(x, 2)` at a late time `t` (open, inside the slice image, volume `≥ 2/3`). -/
 theorem core_image_S100 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (K : ℕ)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ)
     (H : FiniteVolumeHyperbolicModel.{u}) (start : ℝ) (hstart : 0 < start) (α : ℝ → ℝ)
     (Ω : TopologicalSpace.Opens (ℝ × H.Carrier))
     (map : (t : ℝ) → start ≤ t → H.Carrier → (postStage F.observation t).Carrier)
@@ -109,9 +97,8 @@ theorem core_image_S100 {P : OrientedThreeStage.{u}} {g : P.Metric}
     exact hf.isOpenMap _ (hS.preimage continuous_subtype_val)
   · exact image_volume_lower_S100 hstart hD t ht x hy hRn hδ hS hSR
 
-/-- **G2.**  `hvolw` of `exists_disjoint_family_of_steps_O41`, from `hV` and the Margulis input `hMGL`. -/
 theorem hvolw_S100 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (K : ℕ) {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ) {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     (hV : NormalizedVolumeBounded_S13 Hp)
     (hMGL : ∃ a c : ℝ, 0 < a ∧ 0 < c ∧ ∀ H : FiniteVolumeHyperbolicModel.{u}, ∃ x : H.Carrier,
       ∀ y ∈ riemannianBallOf H.metric x a, ENNReal.ofReal c ≤ ballVolume H.metric y 2) :
@@ -212,4 +199,4 @@ theorem hvolw_S100 {P : OrientedThreeStage.{u}} {g : P.Metric}
   · rw [post_vol_univ_eq_S100 F.observation s]
     exact hVs s h1le
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

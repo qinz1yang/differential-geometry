@@ -1,28 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14Producer
 
-/-!
-# The chapter-14 requests on the chapter-13 parameters, and ONE admissible assignment
-
-Lane C14-FAM, registers R14 / R15 / R20 of external review 48 (design
-`build-logs/resume/design-C14-FAM.md` (g)): chapter 14's rows state numerical side conditions on the
-parameters of the ONE final family (`vs < θ/100`, `σs < θ²/10⁶`, `εr < θ/(100L)`, `γ + β₂ ≤ γ_T/10`,
-`T ≥ 1600L`, `Lmax ≥ 400V`, the scale minima of (RegScale), …). They are satisfiable at once
-because each one sits on a FREE binder of `eventually_nonempty_localChartPacketsC14` standing after
-everything it depends on (blueprint 207B, PBR01, B:10067–10265: "All parameter requirements …
-admit one assignment"; order `β₂ → Δ`, `w → b → β₁`, joint zero output last).
-
-* `C14Requests`: the record of all requests, in the producer's order: upper requests on the early
-  binders `γ, γc, β₂` and a lower request on `Δ`; upper requests on `σc ε μ τ s b' s' Λ b σs vs β₁ ζ
-  cap e` and a lower request on `T` as functions of the earlier `(β₂, Δ)`; a lower request on `Lmax`
-  as a function of `(β₂, Δ, V)` (`V` is the joint zero output, `Lmax` is bound after it).
-* `C14Assignment Rq`: one assignment of all free parameters with every request of `Rq` and the
-  producer's numerical guarantees.
-* `exists_c14_assignment`: for every `Rq` there is ONE assignment `A` such that, for every standing
-  sequence, with the joint zero output `V` and `Lmax := max 1 (Rq.Lmax β₂ Δ V)`, every late member
-  carries the final family `LocalChartPacketsC14` with exactly these parameters (R20's ONE
-  admissibility certificate for the chapter-13 block).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -33,7 +10,7 @@ open DifferentialGeometry.Topology.Ehresmann
 open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
-open GC.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
+open DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Topology
@@ -52,52 +29,27 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-- **The chapter-14 requests on the chapter-13 parameters** (R14 / R15 / R20), in the order of the
-producer `eventually_nonempty_localChartPacketsC14`. Upper requests are positive; lower requests are
-arbitrary reals. A request may depend only on what is bound before its binder: the early constants
-of chapter 14 (captured in the functions), `β₂` and `Δ` (and `V` for `Lmax`). -/
 structure C14Requests where
-  /-- Circle quality `γ` (TCP01 Gram `γ ≤ γ_T/20`, TCP03 `γ < θ₂²/10¹²`); before `β₀`. -/
   γ : ℝ
-  /-- Collar quality `γc` (TCP04 `γ_h < θ²/10¹²`, EDP03 anchor `1/1000`); before `σ₀, Δ₀`. -/
   γc : ℝ
-  /-- `β₂` (`10⁻⁷` for `tcp01_gram`, `γ_T/20`, `10⁻⁵` for EGP01, TCP02 compatibility). -/
   β₂ : ℝ
-  /-- Lower request on `Δ` (`10⁶`, the short-buffer lower bounds of TCP01–04, FC22, LFR35–38). -/
   Δ : ℝ
-  /-- Edge quality `σc` (EGP04 `min(θ_e²/10⁸, 1/(1000L))`). -/
   σc : ℝ → ℝ → ℝ
-  /-- Smoothing Lipschitz error `ε`. -/
   ε : ℝ → ℝ → ℝ
-  /-- Edge value error `μ` (`min(θ_e/(100Δ), θ₂/(100Δ))`). -/
   μ : ℝ → ℝ → ℝ
-  /-- Coarse-border error `τ` (`4τΔ < β₂`). -/
   τ : ℝ → ℝ → ℝ
-  /-- Strong endpoint quality `s`. -/
   s : ℝ → ℝ → ℝ
-  /-- Weak-edge splitting quality `b'`. -/
   b' : ℝ → ℝ → ℝ
-  /-- Weak-edge endpoint quality `s'`. -/
   s' : ℝ → ℝ → ℝ
-  /-- Scale Lipschitz constant `Λ` ((RegScale): `LΛ < 10⁻⁵`, `C_ρΔΛ < 10⁻⁶`, `ΔΛ < e₁/(1000C₁)`). -/
   Λ : ℝ → ℝ → ℝ
-  /-- Strong splitting quality `b` (EGP03 / TCP02 raw thresholds). -/
   b : ℝ → ℝ → ℝ
-  /-- Slim quality `σs` (SGP03 (SB): `min(1/100, θ_s²/10⁶, 1/(100L), …)`). -/
   σs : ℝ → ℝ → ℝ
-  /-- Slim value tolerance `vs` (`½ min(θ_s, θ_e, θ₂)/100`). -/
   vs : ℝ → ℝ → ℝ
-  /-- `β₁` (SGP02 / EGP03 / TCP02 remaining bounds; the rows' `β₁`-thresholds). -/
   β₁ : ℝ → ℝ → ℝ
-  /-- LC73 quality `ζ` of the zero shell clauses (`ζ₀`). -/
   ζ : ℝ → ℝ → ℝ
-  /-- Cap for the zero radial difference-Lipschitz constant (`min(θ/(100L), θ/1000, 1/100)`). -/
   cap : ℝ → ℝ → ℝ
-  /-- Zero absolute error `e` (ZSP `e₀ < 10⁻³`). -/
   e : ℝ → ℝ → ℝ
-  /-- Lower request on the lower zero scale `T` (`T ≥ 1600L`, shell / normal-flow bounds). -/
   T : ℝ → ℝ → ℝ
-  /-- Lower request on `Lmax` after the joint zero output `V` (`Lmax ≥ 400V`, test radii). -/
   Lmax : ℝ → ℝ → ℝ → ℝ
   γ_pos : 0 < γ
   γc_pos : 0 < γc
@@ -118,9 +70,6 @@ structure C14Requests where
   cap_pos : ∀ x y, 0 < cap x y
   e_pos : ∀ x y, 0 < e x y
 
-/-- **One admissible assignment** of the free parameters of
-`eventually_nonempty_localChartPacketsC14` meeting every request of `Rq`, with the producer's
-numerical guarantees that rows use. -/
 structure C14Assignment (Rq : C14Requests) where
   γ : ℝ
   βc : ℝ
@@ -208,9 +157,6 @@ structure C14Assignment (Rq : C14Requests) where
   e_pos : 0 < e
   e_lt : e < 1 / 40
 
-/-! ### Arithmetic of the assignment (standalone, small contexts) -/
-
-/-- The square-root budget of the edge producer from the split choices. -/
 theorem c14_sqrt_budget_FAM {γc ε Δ Λ τ : ℝ} (hγc : 0 < γc) (hε : ε ≤ γc / 16000)
     (hΔpos : 0 < Δ) (hΔ : 1008000 / (γc / 2000) ^ 2 ≤ Δ) (hΛ : 300 * Δ * Λ ≤ γc / 16000)
     (hτ0 : 0 ≤ τ) (hτ : τ ≤ (γc / 2000) ^ 2 / 10000) :
@@ -227,7 +173,6 @@ theorem c14_sqrt_budget_FAM {γc ε Δ Λ τ : ℝ} (hγc : 0 < γc) (hε : ε �
     exact Real.sqrt_lt_sqrt (by positivity) h2
   linarith
 
-/-- The scale-Lipschitz conditions of the producer from three upper bounds on `Λ`. -/
 theorem c14_lambda_FAM {γc Δ Λ s' : ℝ} (hΔ : 0 < Δ)
     (h1 : Λ ≤ 1 / (10 ^ 12 * Δ)) (h2 : Λ ≤ γc / (4800000 * Δ))
     (h3 : Λ ≤ s' / (200000000 * Δ ^ 2)) (hs' : 0 < s') :
@@ -246,7 +191,6 @@ theorem c14_lambda_FAM {γc Δ Λ s' : ℝ} (hΔ : 0 < Δ)
   · have := (le_div_iff₀ (by positivity)).mp h2
     nlinarith
 
-/-- `140√τ < ε²/20` once `τ ≤ (ε²/5600)²`. -/
 theorem c14_tau_sqrt_FAM {ε τ : ℝ} (hε : 0 < ε) (hτ : τ ≤ (ε ^ 2 / 5600) ^ 2) :
     140 * Real.sqrt τ < ε ^ 2 / 20 := by
   have h : Real.sqrt τ ≤ ε ^ 2 / 5600 := by
@@ -256,14 +200,12 @@ theorem c14_tau_sqrt_FAM {ε τ : ℝ} (hε : 0 < ε) (hτ : τ ≤ (ε ^ 2 / 56
   have hε2 : 0 < ε ^ 2 := by positivity
   linarith
 
-/-- `x ≤ c / (2d)` with `0 < c, d` gives `x < c / d`. -/
 theorem c14_half_lt_FAM {x c d : ℝ} (hc : 0 < c) (hd : 0 < d) (h : x ≤ c / (2 * d)) :
     x < c / d := by
   refine h.trans_lt ?_
   rw [div_lt_div_iff_of_pos_left hc (by positivity) hd]
   linarith
 
-/-- `b ≤ 1/(200Δ)` with `0 < b, Δ` gives `100Δ < b⁻¹`. -/
 theorem c14_b_inv_FAM {b Δ : ℝ} (hb : 0 < b) (hΔ : 0 < Δ) (h : b ≤ 1 / (200 * Δ)) :
     100 * Δ < b⁻¹ := by
   have h' : 200 * Δ ≤ b⁻¹ := by
@@ -271,11 +213,6 @@ theorem c14_b_inv_FAM {b Δ : ℝ} (hb : 0 < b) (hΔ : 0 < Δ) (h : b ≤ 1 / (2
     rwa [one_div] at h
   linarith
 
-/-- **ONE admissible assignment for all chapter-14 requests** (R20, chapter-13 block): for every
-request record `Rq` there is ONE assignment `A` of the free parameters of
-`eventually_nonempty_localChartPacketsC14`, meeting every request of `Rq`, such that for every
-standing sequence, with the joint zero output `V ≥ T` and `Lmax := max 1 (Rq.Lmax β₂ Δ V)`, every
-late member carries the final family `LocalChartPacketsC14` with exactly these parameters. -/
 theorem exists_c14_assignment (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ → ℝ)
     (hA : ∀ C v, 0 < C → 0 < v → v < 4 * Real.pi / 3 → 0 < A C v) (Rq : C14Requests) :
     ∃ P : C14Assignment Rq,
@@ -301,19 +238,16 @@ theorem exists_c14_assignment (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ → ℝ
           P.e P.T V P.vs P.ζ P.Λz) := by
   have hthr := threeSplittingExclusionThreshold_pos.{0, 0}
   obtain ⟨a₂, ha₂, h⟩ := eventually_nonempty_localChartPacketsC14 K hK A hA
-  -- γ
   obtain ⟨γ, hγd⟩ : ∃ γ : ℝ, γ = min Rq.γ (1 / 20) := ⟨_, rfl⟩
   have hγ : 0 < γ := by rw [hγd]; exact lt_min Rq.γ_pos (by norm_num)
   have hγ1 : γ < 1 / 10 := by rw [hγd]; exact (min_le_right _ _).trans_lt (by norm_num)
   obtain ⟨β₀, hβ₀, -, h⟩ := h γ hγ hγ1
-  -- βc, γc
   obtain ⟨γc, hγcd⟩ : ∃ γc : ℝ, γc = min Rq.γc (1 / 200) := ⟨_, rfl⟩
   have hγc : 0 < γc := by rw [hγcd]; exact lt_min Rq.γc_pos (by norm_num)
   have hγc1 : γc < 1 / 100 := by rw [hγcd]; exact (min_le_right _ _).trans_lt (by norm_num)
   have hβc : 0 < γc / 2000 := by positivity
   have hβcγ : γc / 2000 < γc / 1000 := by linarith
   obtain ⟨σ₀, hσ₀, Δ₀, -, h⟩ := h (γc / 2000) γc hβc hβcγ hγc hγc1
-  -- β₂, Δ
   obtain ⟨β₂, hβ₂d⟩ : ∃ β₂ : ℝ, β₂ = min (min β₀ Rq.β₂) (1 / 200) := ⟨_, rfl⟩
   have hβ₂ : 0 < β₂ := by rw [hβ₂d]; exact lt_min (lt_min hβ₀ Rq.β₂_pos) (by norm_num)
   have hβ₂β₀ : β₂ ≤ β₀ := by rw [hβ₂d]; exact (min_le_left _ _).trans (min_le_left _ _)
@@ -330,7 +264,6 @@ theorem exists_c14_assignment (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ → ℝ
     rw [hΔd]; exact (le_max_right _ _).trans (le_max_right _ _)
   have hΔpos : 0 < Δ := (by positivity : (0 : ℝ) < 100 / β₂).trans hΔβ₂
   obtain ⟨τ₀, hτ₀, bc₀, hbc₀, h⟩ := h β₂ Δ hβ₂ hβ₂β₀ hβ₂1 hΔβ₂ hΔ₀Δ
-  -- σc, ε, μ, τ
   obtain ⟨σc, hσcd⟩ : ∃ σc : ℝ, σc = min (min σ₀ (Rq.σc β₂ Δ)) (1 / 2) := ⟨_, rfl⟩
   have hσc : 0 < σc := by rw [hσcd]; exact lt_min (lt_min hσ₀ (Rq.σc_pos _ _)) (by norm_num)
   have hσcσ₀ : σc ≤ σ₀ := by rw [hσcd]; exact (min_le_left _ _).trans (min_le_left _ _)
@@ -362,7 +295,6 @@ theorem exists_c14_assignment (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ → ℝ
     rw [hτd]
     exact (min_le_right _ _).trans ((min_le_right _ _).trans (min_le_right _ _))
   have hθ := c14_tau_sqrt_FAM hε hτε
-  -- s, b', s'
   obtain ⟨b', hb'd⟩ : ∃ b' : ℝ, b' = min (Rq.b' β₂ Δ)
       (min (1 / (2 * 1000000 * Δ)) (τ * Δ / (2 * 1000000000))) := ⟨_, rfl⟩
   have hb' : 0 < b' := by
@@ -403,7 +335,6 @@ theorem exists_c14_assignment (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ → ℝ
       (by norm_num)))
   obtain ⟨a₀, b₁, ha₀, hb₁, h⟩ := h σc ε μ τ hσc hσcσ₀ hσc1 hε hε1 hμ hμ1 hτ hττ₀ hθ hε8 hμ8 s b'
     s' hs hs1 hsb' hss' hb'D hs'D hb'E hs'E
-  -- σ, Λ
   have hσ : 0 < min (min a₂ threeSplittingExclusionThreshold.{0, 0}) a₀ :=
     lt_min (lt_min ha₂ hthr) ha₀
   obtain ⟨Λ, hΛd⟩ : ∃ Λ : ℝ, Λ = min (Rq.Λ β₂ Δ) (min (1 / (10 ^ 12 * Δ))
@@ -421,13 +352,11 @@ theorem exists_c14_assignment (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ → ℝ
   obtain ⟨w₀, hw₀, h⟩ := h _ hσ ((min_le_left _ _).trans (min_le_left _ _))
     ((min_le_left _ _).trans (min_le_right _ _)) (min_le_right _ _) Λ hΛ hΛ1 hΛ2 hΛ3 hbudget hΛ4
     hΛ5
-  -- w
   have hw : 0 < min (w₀ / 2) 1 := lt_min (by positivity) one_pos
   have hww : min (w₀ / 2) 1 < w₀ := (min_le_left _ _).trans_lt (by linarith)
   have hwπ : min (w₀ / 2) 1 < 4 * Real.pi / 3 :=
     (min_le_right _ _).trans_lt (by linarith [Real.pi_gt_three])
   obtain ⟨bd₀, hbd₀, h⟩ := h _ hw hww hwπ
-  -- b, σs, vs
   obtain ⟨b, hbd⟩ : ∃ b : ℝ, b = min (Rq.b β₂ Δ) (min (s / (2 * 100000)) (min (bc₀ / 2)
       (min (b₁ / 2) (min (bd₀ / 2) (1 / (200 * Δ)))))) := ⟨_, rfl⟩
   have hb : 0 < b := by
@@ -461,7 +390,6 @@ theorem exists_c14_assignment (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ → ℝ
   have hσs1 : σs ≤ 1 / 100 := by rw [hσsd]; exact min_le_right _ _
   obtain ⟨b₀, hb₀, h⟩ := h b hb hbs hbc hbb₁ hsource hbbd σs (Rq.vs β₂ Δ) hσs hσs1
     (Rq.vs_pos _ _)
-  -- β, ζ, cap
   obtain ⟨ζ, hζd⟩ : ∃ ζ : ℝ, ζ = min (Rq.ζ β₂ Δ) (1 / 2) := ⟨_, rfl⟩
   have hζ : 0 < ζ := by rw [hζd]; exact lt_min (Rq.ζ_pos _ _) (by norm_num)
   have hζR : ζ ≤ Rq.ζ β₂ Δ := by rw [hζd]; exact min_le_left _ _
@@ -481,7 +409,6 @@ theorem exists_c14_assignment (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ → ℝ
   have hβ3 : β 3 = threeSplittingExclusionThreshold.{0, 0} := by simp [β]
   obtain ⟨εr, δ', Λz, hεr, hεr4, hεrcap, -, hΛz, h⟩ := h β hβ2 (hβ1 ▸ hβ₁) (hβ1 ▸ hβ₁b₀)
     (hβ1 ▸ hβ₁ζ.trans hζ1) hβ3.le ζ (Rq.cap β₂ Δ) (hβ1 ▸ hβ₁ζ) hζ1 (Rq.cap_pos _ _)
-  -- T, e
   obtain ⟨T, hTd⟩ : ∃ T : ℝ, T = max (20 * Λz) (Rq.T β₂ Δ) := ⟨_, rfl⟩
   have hTΛ : 20 * Λz ≤ T := by rw [hTd]; exact le_max_left _ _
   have hT : 0 < T := (by positivity : (0 : ℝ) < 20 * Λz).trans_le hTΛ

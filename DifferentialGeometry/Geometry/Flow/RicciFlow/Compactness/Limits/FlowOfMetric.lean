@@ -1,11 +1,11 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.Defs
-
 import DifferentialGeometry.Geometry.Curvature.Metric.LeviCivita
 import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
 import DifferentialGeometry.Geometry.Connection.MetricTrace.Connection
 import DifferentialGeometry.Geometry.Operator.Gradient.Regularity
+
 open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
@@ -17,10 +17,7 @@ noncomputable section
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry
-namespace PDE
 namespace RicciFlow
-
-
 
 universe u uE uH
 
@@ -105,7 +102,6 @@ theorem isSolutionOn_of_regularity
     exact gradientFun_mdiffAt (I := I) (g (t : Real)) hsm x
 
 end RicciFlow
-end PDE
 
 namespace CheegerGromovCompactness
 
@@ -136,9 +132,9 @@ def flowOfMetric
       letI : IsManifold I ((∞ : WithTop ℕ∞) + 1) P.M := by
         change IsManifold I ∞ P.M
         infer_instance
-      DifferentialGeometry.PDE.RicciFlow.IsSolutionOn (I := I)
+      DifferentialGeometry.RicciFlow.IsSolutionOn (I := I)
         ({ base := { metric := g } } :
-          DifferentialGeometry.PDE.RicciFlow.SolutionOn (I := I) (M := P.M) D)) :
+          DifferentialGeometry.RicciFlow.SolutionOn (I := I) (M := P.M) D)) :
     PointedFlowData.{u, uE, uH} (I := I) D where
   M := P.M
   topology := P.topology
@@ -161,7 +157,7 @@ def flowOfMetric
       change IsManifold I ∞ P.M
       infer_instance
     ({ base := { metric := g } } :
-      DifferentialGeometry.PDE.RicciFlow.SolutionOn (I := I) (M := P.M) D)
+      DifferentialGeometry.RicciFlow.SolutionOn (I := I) (M := P.M) D)
   isSolution := hsol
 
 theorem flowOfMetric_metric
@@ -184,9 +180,9 @@ theorem flowOfMetric_metric
       letI : IsManifold I ((∞ : WithTop ℕ∞) + 1) P.M := by
         change IsManifold I ∞ P.M
         infer_instance
-      DifferentialGeometry.PDE.RicciFlow.IsSolutionOn (I := I)
+      DifferentialGeometry.RicciFlow.IsSolutionOn (I := I)
         ({ base := { metric := g } } :
-          DifferentialGeometry.PDE.RicciFlow.SolutionOn (I := I) (M := P.M) D)) :
+          DifferentialGeometry.RicciFlow.SolutionOn (I := I) (M := P.M) D)) :
     letI : TopologicalSpace (flowOfMetric (I := I) D P g hsol).M :=
       (flowOfMetric (I := I) D P g hsol).topology
     letI : ChartedSpace H (flowOfMetric (I := I) D P g hsol).M :=
@@ -226,9 +222,9 @@ theorem flowOfMetric_atTime
       letI : IsManifold I ((∞ : WithTop ℕ∞) + 1) P.M := by
         change IsManifold I ∞ P.M
         infer_instance
-      DifferentialGeometry.PDE.RicciFlow.IsSolutionOn (I := I)
+      DifferentialGeometry.RicciFlow.IsSolutionOn (I := I)
         ({ base := { metric := g } } :
-          DifferentialGeometry.PDE.RicciFlow.SolutionOn (I := I) (M := P.M) D))
+          DifferentialGeometry.RicciFlow.SolutionOn (I := I) (M := P.M) D))
     (t : Real)
     (h : g t = P.metric) :
     (flowOfMetric (I := I) D P g hsol).atTime t = P := by

@@ -103,7 +103,6 @@ private theorem common_within_tangent_of_eqOn_seam
         ((1 : ℝ) • v)) at heval
   simpa only [one_smul] using! heval
 
-
 omit [FiniteDimensional ℝ E] [T3Space M] in
 private theorem inner_cast_seam
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {x y : M} (h : x = y)
@@ -139,7 +138,6 @@ private theorem continuousOn_seam_gram
       · exact hT z hz
     exact (contMDiffWithinAt_totalSpace.mp h).2.contDiffWithinAt
   exact hc.continuousOn
-
 
 omit [FiniteDimensional ℝ E] [T3Space M] in
 private theorem fold_seam_tangent_speed
@@ -182,9 +180,6 @@ private theorem fold_seam_tangent_speed
   rw [ht']
   exact inner_cast_seam g (hseam s hs) _ _
 
-
-/-- The two one-sided restrictions of a fold admit one actual supported velocity.
-The support excludes the circular patch edge and lies in the original exterior. -/
 private theorem exists_supported_field_negative_fold_flux
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {F₁ F₂ : ℂ → M} {W : Set M}
     {p r : ℝ} (hr : 0 < r)
@@ -227,7 +222,6 @@ private theorem exists_supported_field_negative_fold_flux
   have hpH : (p : ℂ) ∈ H := hreal hpJ
   have huniq : UniqueDiffOn ℝ H := uniqueDiffOn_fold_halfdisk p hr
   have hall := fold_seam_tangent_speed g hr hFH₁ hFH₂ hseam
-  -- The uncut field is chosen before the smaller scalar positivity interval.
   obtain ⟨Y₀, hY₀center⟩ :=
     ContMDiffSection.exists_eq_at (I := 𝓘(ℝ, E)) (F := E)
       (V := TangentSpace 𝓘(ℝ, E)) (n := (⊤ : ℕ∞)) (F₁ (p : ℂ))
@@ -277,7 +271,6 @@ private theorem exists_supported_field_negative_fold_flux
   let K : Set ℝ := Icc (p - ρ) (p + ρ)
   have hKJ : K ⊆ J :=
     Icc_subset_Icc (sub_le_sub_left hρr p) (add_le_add le_rfl hρr)
-  -- Both curved edges and every remaining real-seam point are excluded.
   let A : Set ℂ := (upperClosed ∩ Metric.sphere (p : ℂ) r) ∪
     (fun s : ℝ => (s : ℂ)) '' (Icc (p - r) (p - ρ) ∪ Icc (p + ρ) (p + r))
   have hAc : IsCompact A :=
@@ -693,8 +686,6 @@ private theorem exists_supported_flow_of_fold_mean_zero
     rw [hS, hflux₁, hflux₂]
     exact hnegative
 
-
-/-- Conformal-parameter specialization; copying charts need not satisfy these coordinate hypotheses. -/
 theorem exists_supported_flow_of_nonzero_fold
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (u : C(closedDisk, M))
     {W : Set M} {p R : ℝ} (hR : 0 < R)
@@ -741,10 +732,6 @@ theorem exists_supported_flow_of_nonzero_fold
       (fun q hq => hconfr q ⟨hq.1, (Metric.mem_ball.mp hq.2).trans_le hrR⟩)
       (fun q hq => htensionr q ⟨hq.1, (Metric.mem_ball.mp hq.2).trans_le hrR⟩) z
 
-/-- The literal folded disk may use arbitrary smooth source coordinates.
-Geometric minimality of both actual open half-sheets is derived from their
-identities with reparameterizations of the original harmonic conformal map.
-No conformality or flat-source harmonicity of the copied coordinates is assumed. -/
 theorem exists_supported_flow_of_reparametrized_nonzero_fold
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (u : C(closedDisk, M))
     (U₀ : ℂ → M) (ψ₁ ψ₂ : ℂ → ℂ)
@@ -821,10 +808,6 @@ theorem exists_supported_flow_of_reparametrized_nonzero_fold
       (fun q hq => hmaps₂ (hopen hq)) hbij hF hiF
       (fun q hq => heq₂ (hopen hq)) hconf₀ htension₀ z
 
-/-- The two actual halves of one literal folded disk may be reparameterized
-from different harmonic conformal maps in the same original metric. This is the
-replacement-filling variant: geometric minimality is proved independently for
-each half before applying the same supported fold variation. -/
 theorem exists_supported_flow_of_nonzero_fold_of_two_reparametrizations
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (u : C(closedDisk, M))
     (U₁ U₂ : ℂ → M) (ψ₁ ψ₂ : ℂ → ℂ)

@@ -1,21 +1,13 @@
 import DifferentialGeometry.Geometry.Metric.CloudCoverBindings
 import Mathlib.Tactic
 
-/-!
-# A dyadic cloud with unbounded full-radius overlap
-
-The actual truncated affine-plane tests have zero error. Full-radius balls are disjoint,
-while every centre lies in the five-radius ball at one and every cutoff at zero is active.
-This disproves the unshrunk packing inference, without asserting failure of smoothing.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Metric
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 open Classical in
 def dyadicCloudCenters (n : ℕ) : Finset ℝ :=
@@ -220,7 +212,6 @@ theorem dyadicCloud_cutoff_sum (n : ℕ) (χ : ℝ → ℝ)
       linarith
     _ = (n + 1 : ℕ) := by simp [dyadicCloud_card]
 
-
 theorem dyadicCloud_packet (n : ℕ) (δ : ℝ) (hδ : 0 < δ) :
     (dyadicCloudCenters n : Set ℝ) ⊆ dyadicCloudTestSet δ ∧
     Bornology.IsBounded (dyadicCloudCenters n : Set ℝ) ∧
@@ -290,4 +281,4 @@ theorem dyadicCloud_unbounded_local_count (B : ℕ) :
   rw [heq, dyadicCloud_card]
   omega
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

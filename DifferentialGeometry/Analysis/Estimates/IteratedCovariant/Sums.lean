@@ -1,6 +1,4 @@
 import DifferentialGeometry.Analysis.Estimates.IteratedCovariant.Constants
-
-
 import Mathlib.Algebra.BigOperators.NatAntidiagonal
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Tactic.Linarith

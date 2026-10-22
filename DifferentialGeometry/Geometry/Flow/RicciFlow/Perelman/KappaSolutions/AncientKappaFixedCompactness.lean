@@ -2,17 +2,16 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.KLim
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.StandardHarnackLimit
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.BlowupConvergence
 
-
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Filter Set
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
 open CanonicalNeighborhood CanonicalNeighborhood.FiniteHorn
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 universe u
@@ -24,13 +23,11 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact
 
-
 def ancientPointedFlowSeq
     (X : ℕ → PointedFlowData.{u, 0, 0} (I := I3) ancientTimeInterval) :
     PointedFlowSeq.{u, 0, 0} (I := I3) where
   D := ancientTimeInterval
   term := X
-
 
 def ancientFlowSequence
     (X : ℕ → PointedFlowData.{u, 0, 0} (I := I3) ancientTimeInterval) :
@@ -38,12 +35,10 @@ def ancientFlowSequence
   interval := fun _ => ancientTimeInterval
   term := X
 
-
 @[simp] theorem ancientFlowSequence_atTime_zero
     (X : ℕ → PointedFlowData.{u, 0, 0} (I := I3) ancientTimeInterval) :
     (ancientFlowSequence X).atTime 0 = (ancientPointedFlowSeq X).atTime (I := I3) 0 :=
   rfl
-
 
 theorem exists_ancientKappa_fixed_kappa_compactness {kappa : ℝ}
     (X : ℕ → PointedFlowData.{u, 0, 0} (I := I3) ancientTimeInterval)
@@ -72,7 +67,6 @@ theorem exists_ancientKappa_fixed_kappa_compactness {kappa : ℝ}
       (fun i => ancientKappaThree_toKLim (X i) (hX i) hdim) hbase
   exact ⟨L, phi, hphi, Phi, hanc, hbaseL, hKL, hconv, hcmp⟩
 
-
 theorem exists_ancientKappa_fixed_kappa_convergesOn {kappa : ℝ}
     (X : ℕ → PointedFlowData.{u, 0, 0} (I := I3) ancientTimeInterval)
     (hX : ∀ i, IsAncientKappaSolution (I := I3) kappa (X i))
@@ -95,7 +89,6 @@ theorem exists_ancientKappa_fixed_kappa_convergesOn {kappa : ℝ}
     eventually_ge_atTop k0] with i hi hik
   exact ⟨hsub, hk0 i hik, hi⟩
 
-
 theorem ancientKappa_fixed_kappa_compactness_of_capture {kappa : ℝ}
     (_hkappa : 0 < kappa)
     (X : ℕ → PointedFlowData.{u, 0, 0} (I := I3) ancientTimeInterval)
@@ -115,7 +108,6 @@ theorem ancientKappa_fixed_kappa_compactness_of_capture {kappa : ℝ}
     exists_ancientKappa_fixed_kappa_convergesOn X hX hbase
   exact ⟨L, f, hf, hanc, hbaseL, F, hcapture L f F hanc hconv, hconv⟩
 
-
 private theorem chapter25_fixed_kappa_compactness_slot {kappa : ℝ} (hkappa : 0 < kappa)
     (X : ℕ → PointedFlowData.{u, 0, 0} I3 ancientTimeInterval)
     (hX : ∀ i, IsAncientKappaSolution kappa (X i))
@@ -133,6 +125,6 @@ private theorem chapter25_fixed_kappa_compactness_slot {kappa : ℝ} (hkappa : 0
           (L.atTime 0) f, MetricSourceCapture F ∧ ConvergesOn F L.S :=
   ancientKappa_fixed_kappa_compactness_of_capture hkappa X hX hbase hcapture
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

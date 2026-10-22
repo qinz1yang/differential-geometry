@@ -2,23 +2,18 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Boundar
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgery
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CliffordBlocks
 
-/-!
-A second-circle reflection in an actual solid boundary marking corrects physical port orientation.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert
-open GC.Endpoint.CompactCarrier GC.GraphManifold.TorusPairing
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry.Topology.ThreeManifold.CompactCarrier DifferentialGeometry.Topology.ThreeManifold.GraphManifold.TorusPairing
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold
-
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 def boundaryPortSecondReflection : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus :=
   (Diffeomorph.refl (𝓡 1) Circle ∞).prodCongr circleInvDiffeo
@@ -38,7 +33,6 @@ theorem boundaryPortMarkedReflection_meridian
     (ψ : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus) (s : Circle) :
     boundaryPortMarkedReflection ψ (ψ (s, 1)) = ψ (s, 1) := by
   rw [boundaryPortMarkedReflection_apply, ψ.symm_apply_apply, inv_one]
-
 
 def boundaryPortSolidReflection :
     solidTorusSet.{u} ≃ₘ⟮𝓡∂ 3, 𝓡∂ 3⟯ solidTorusSet.{u} :=
@@ -330,7 +324,6 @@ private theorem exists_boundaryPortCollarMatching {S : CompactCarrier.{u}}
     change ReversesBoundaryOrientation S l r0
     exact boundaryPortOpposite_reversing l r0 hl hr0 OL OR hOL hOR hopp
 
-
 theorem exists_boundaryPortReversingMatching
     (C D : CompactCarrier.{u}) (hC : C.kind = .withBoundary) (hD : D.kind = .withBoundary)
     [Nonempty C.Carrier] [Nonempty D.Carrier]
@@ -346,4 +339,4 @@ theorem exists_boundaryPortReversingMatching
     (boundaryPortLeftCollar_source C D hC hD E1)
     (boundaryPortRightCollar_source C D hC hD E2 0) f0 ψ
 
-end GC.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

@@ -182,7 +182,6 @@ theorem exists_two_morse_cylinderCap_displacements_of_regular_height_between_sad
   exact intermediate_value_univ p q
     ((EuclideanSpace.proj 2).contMDiff.comp (hHf 1).contMDiff).continuous ⟨hgp.le, hgq.le⟩
 
-
 theorem exists_regular_height_cylinderCap_displacements_of_two_le_ncard_saddles
     {e : SphereTwo → EuclideanThree} (he : IsSmoothEmbedding (𝓡 2) (𝓡 3) ∞ e)
     (hnd : ∀ x, IsCriticalPointAt (𝓡 2) (fun y => e y 2) x →

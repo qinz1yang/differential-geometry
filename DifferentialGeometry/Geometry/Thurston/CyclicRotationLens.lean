@@ -2,19 +2,14 @@ import DifferentialGeometry.Geometry.Thurston.OrthogonalCyclicPlane
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.LensCover
 import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
 
-/-!
-The two real rotation blocks determine actual circle multipliers in the lens coordinates. The
-change of orthonormal basis is an orthogonal conjugacy of the original linear action.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry.Topology GC.Seifert GC.GraphManifold
+open DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped InnerProductSpace
 
-namespace GC.Geometry.SphericalCyclic
+namespace DifferentialGeometry.Geometry.SphericalCyclic
 
 private def rotationCircle (c s : ℝ) (hcs : c ^ 2 + s ^ 2 = 1) : Circle :=
   ⟨⟨c, s⟩, by
@@ -55,7 +50,6 @@ theorem rotation_basis_lens_conjugacy
     fin_cases i <;> apply Complex.ext <;>
       simp [ha0, ha1, ha2, ha3, map_add, map_smul, b.repr_self,
         pairCoordinates_apply, rotationCircle]
-
 
 theorem lens_conjugacy_primitive_roots (G : SphericalSpaceFormGroup) (γ : G.group)
     (u v : Circle)
@@ -142,7 +136,6 @@ theorem exists_free_lens_rotation (G : SphericalSpaceFormGroup) (γ : G.group)
     γ.val b c s d t hcs hdt ha0 ha1 ha2 ha3
   exact ⟨u, v, b.repr, hconj, lens_conjugacy_primitive_roots G γ u v b.repr hconj⟩
 
-
 private theorem lensPairRotation_neg :
     lensPairRotation (-1) (-1) = LinearIsometryEquiv.neg ℝ := by
   ext1 x
@@ -176,4 +169,4 @@ theorem exists_free_lens_rotation_all_orders (G : SphericalSpaceFormGroup) (γ :
     exact ⟨-1, -1, LinearIsometryEquiv.refl ℝ _, hc,
       lens_conjugacy_primitive_roots G γ (-1) (-1) (LinearIsometryEquiv.refl ℝ _) hc⟩
 
-end GC.Geometry.SphericalCyclic
+end DifferentialGeometry.Geometry.SphericalCyclic

@@ -5,24 +5,16 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.PatchWiringTai
 
 set_option autoImplicit false
 
-/-! # CH12-S72 G2a: `singleModelExplicit_S72` = `singleModel_S72` with the map exposed as `smoothedPhysicalMap_CX5` (+ θ data)
-
-(`singleModel_S72` itself, A09-1c sheet S4:)
-
-Statement = `[FROZEN v2] CH12-S72` G1 (sheet S4 with `ckErr_S45` / `sourceSlice_CX5`, S8 v5 data as binders;
-`hcomp` binder removed: `hcomp_S71` is used inside `exists_alpha_ckErr_S72`).  Proof: `α₀` and `Ω₀` from S61, shrink to `Ω''` (slice inside `B(ρ_j)`), a second
-diagonal `β` giving `B(2 β⁻¹) ⊆ slice Ω'' t` (the `τ`-condition, chosen after `Ω₀`), `α' = max α₀ β`
-from a start where `η_j < 1`; patches by `patch_mono_S72`, embedding by `smoothedMap_embedding_S72`. -/
 noncomputable section
 open Set Filter Topology DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
-open Manifold GC.LongTime
+open Manifold DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff ENNReal
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-theorem singleModelExplicit_S72 {P : OrientedThreeStage.{u}} {g : P.Metric} (F : GC.Interface.RawSurgery P g)
+theorem singleModelExplicit_S72 {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (K : ℕ) (H : FiniteVolumeHyperbolicModel.{u}) (wstar a : ℝ) {T : ℝ} (hT : 0 < T)
     (f : (j : ℕ) → (t : ℝ) → t ∈ Icc (dyadicTime_CX5 T j) (dyadicTime_CX5 T (j + 1)) →
       H.Carrier → (postStage F.observation t).Carrier)
@@ -184,4 +176,4 @@ theorem singleModelExplicit_S72 {P : OrientedThreeStage.{u}} {g : P.Metric} (F :
     have hmem := dyadicIndex_mem_CX5 hT hTt
     exact hthick (dyadicIndex_CX5 T t) t ⟨hmem.1, hmem.2.le⟩
       (θ (t / dyadicTime_CX5 T (dyadicIndex_CX5 T t))) y hy
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

@@ -10,11 +10,11 @@ noncomputable section
 open Set Manifold MeasureTheory
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman
 open DifferentialGeometry.Tensor0SBundle
 
 universe u
@@ -236,4 +236,4 @@ theorem backwardSurvivorFootprint_mapsTo_ball_of_reducedAction_lt
   exact (not_lt_of_ge (H.backwardSurvivorFootprint_reducedAction_ge_of_reaches_radius
     first i hle K hcs S hS hterminal C b r hb hr hback hRm α hα ⟨s, hs, hreach⟩)) hact
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

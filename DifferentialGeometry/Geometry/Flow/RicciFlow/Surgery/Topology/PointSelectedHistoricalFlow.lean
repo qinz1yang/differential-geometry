@@ -6,7 +6,7 @@ open Set Filter
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -115,4 +115,4 @@ theorem exists_point_selected_historical_flows
   exact (H n).exists_parabolic_terminal_ball_flow first (i n) hle (x n) (hr n).1 (hcpt n)
     hq hqQ hPhi hderiv hpinch (fun z hz => ((hbound n z hz).2).trans (by nlinarith [(hr n).2.2.2])) hθ hc hcap htime
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

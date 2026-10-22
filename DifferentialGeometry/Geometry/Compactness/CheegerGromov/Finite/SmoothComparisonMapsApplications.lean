@@ -1,17 +1,6 @@
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.SmoothComparisonMaps
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.CheegerGromovLimit
 
-/-!
-# Consumer of LFR48: LFR14 with SMOOTH comparison maps
-
-`exists_finite_cheeger_gromov_limit_with_smooth_comparison_maps`: under the hypotheses of LFR14
-(T0, `exists_finite_cheeger_gromov_limit`), the comparison maps can be taken SMOOTH: a subsequence
-`φ`, a proper pointed limit `(N, q)` on a smooth carrier with a `C^{K-1}` metric `G`, and smooth
-pointed partial diffeomorphisms `jt i : N → X (φ i)` whose sources exhaust `N`, with `C^{K-1}`
-chart convergence `jt i^* g → G`, pointed distortion `→ 0` on balls and strict-radius coverage.
-This is LFR48 applied to LFR14's maps (`exists_smooth_comparison_maps_of_finite_limit`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -25,7 +14,6 @@ open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.MetricSmoothing
 
 universe w
 
-/-- **LFR14 with smooth comparison maps (T0 + LFR48).** -/
 theorem exists_finite_cheeger_gromov_limit_with_smooth_comparison_maps
     (n K : ℕ) (hn : 2 ≤ n) (hK : 1 ≤ K) {r v : ℝ} (hr : 0 < r) (hv : 0 < v)
     (A : ℝ → ℝ) (hA : ∀ R > 0, 0 < A R)

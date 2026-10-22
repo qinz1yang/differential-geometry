@@ -3,35 +3,24 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6TraceRmFromS
 
 set_option autoImplicit false
 
-/-!
-# CX-SPINE：原 history 的 secondary ball 实际生产 traced region
-
-从新 TimeCore 与同源 chain 的真实 records 生产全部 traces、scalar/HI/Rm 控制。
-半径为 Rn^(-1/2)，深度 θ/Rn，Rm 常数 K0*Rn；θ、K0 在 L 和全部 queries 前选。
-seedTrace 也由本 seed 的 small-parabolic-curvature 实际抽取，不增加 trace 输入。
-保留原 history、同 A footprint，只有 nr(t)≤r guard，无 ratio 上界和 RegularSlice。
-因此包括 r/nr→∞ 的尾部，允许 terminal birth 与 horizon。
--/
-
 noncomputable section
 
 open Set DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open GC.GeneralFlow
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery
 open scoped Manifold ContDiff ENNReal NNReal
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- 原 history 上的实际有界曲率 traced region；不是目标 Good/Dt 的 conditional wrapper。 -/
 theorem exists_prepared_time_traced_region_CXSP
     (P : OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
         {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
-        (S : PreparedSpatialChain pBase Γf P g) (F : GC.Interface.RawSurgery P g)
+        (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
         (q : CutoffParameters), F.tower = S.tower →
         (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
           q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
@@ -124,4 +113,4 @@ theorem exists_prepared_time_traced_region_CXSP
     (fun v z => hHI F n (records n) v z)
     (fun v hbv hvt => ((hB v (hab.trans hbv) hvt).2.2).trans hscalarCompare)
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

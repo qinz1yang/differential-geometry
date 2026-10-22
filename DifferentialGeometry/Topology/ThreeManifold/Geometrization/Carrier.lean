@@ -8,7 +8,7 @@ set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry
 open scoped Manifold ContDiff Topology
-namespace GC.Endpoint
+namespace DifferentialGeometry.Topology.ThreeManifold
 universe u
 
 inductive CarrierModel
@@ -80,10 +80,10 @@ instance (C : CompactCarrier) (U : TopologicalSpace.Opens C.Carrier) :
 def InteriorGeometry (C : CompactCarrier) (U : TopologicalSpace.Opens C.Carrier) :=
   letI := Manifold.interiorChartedSpace C.model ∞ (M := C.pieceInterior U)
   letI := Manifold.interiorIsManifold C.model ∞ (M := C.pieceInterior U)
-  GC.Geometry.GeometricStructure (𝓡 3) (C.pieceInterior U)
+  DifferentialGeometry.Geometry.GeometricStructure (𝓡 3) (C.pieceInterior U)
 
 def interiorGeometryOfOriginal (C : CompactCarrier) (U : TopologicalSpace.Opens C.Carrier)
-    (g : GC.Geometry.GeometricStructure C.model (C.pieceInterior U)) :
+    (g : DifferentialGeometry.Geometry.GeometricStructure C.model (C.pieceInterior U)) :
     C.InteriorGeometry U := by
   letI := Manifold.interiorChartedSpace C.model ∞ (M := C.pieceInterior U)
   letI := Manifold.interiorIsManifold C.model ∞ (M := C.pieceInterior U)
@@ -93,4 +93,4 @@ def Components.Geometry {C : CompactCarrier} (D : C.Components) :=
   (i : Fin D.count) → C.InteriorGeometry (D.piece i)
 
 end CompactCarrier
-end GC.Endpoint
+end DifferentialGeometry.Topology.ThreeManifold

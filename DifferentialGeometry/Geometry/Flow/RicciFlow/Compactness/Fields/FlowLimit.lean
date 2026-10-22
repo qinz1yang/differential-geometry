@@ -1,10 +1,10 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.SourceEstimates
-
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Equation
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.FlowOfMetric
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.FlowConvergence
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Subsequence
-open DifferentialGeometry.PDE.RicciFlow
+
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
@@ -15,7 +15,7 @@ noncomputable section
 open Set Function Filter Bundle Manifold DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff BigOperators
 
-open DifferentialGeometry.PDE.RicciFlow (SolutionOn IsSolutionOn)
+open DifferentialGeometry.RicciFlow (SolutionOn IsSolutionOn)
 
 namespace DifferentialGeometry
 namespace CheegerGromovCompactness
@@ -44,7 +44,6 @@ theorem FlowMetricConvergenceData.metric_convergence
   simp only [Function.comp_apply, PointedCGHMaps.compSubseq_map]
   convert FlowMetricConvergenceData.metric_convergence_at (I := I) Φ R bf hsrc htgt β ψ co
     (hcarrier ht) x v w using 1
-
 
 theorem FlowMetricConvergenceData.scalar_convergence
     {X : PointedFlowSeq (I := I)}
@@ -164,7 +163,6 @@ theorem FlowMetricConvergenceData.ricci_convergence
   exact FlowMetricConvergenceData.ricci_convergence_at (I := I) Φ R bf hsrc htgt β ψ cLow hcLow hbound
     hcovTail co (hcarrier ht) x v w
 
-
 theorem FlowMetricConvergenceData.ricNorm_convergence
     {X : PointedFlowSeq (I := I)}
     {P : PointedRiemannianManifold (I := I)}
@@ -221,7 +219,7 @@ theorem FlowMetricConvergenceData.ricNorm_convergence
           (X.term ((subseq ∘ co.φ) k)).sigmaCompact
         letI : T2Space (X.term ((subseq ∘ co.φ) k)).M :=
           (X.term ((subseq ∘ co.φ) k)).t2
-        DifferentialGeometry.PDE.RicciFlow.ricciNorm (I := I)
+        DifferentialGeometry.RicciFlow.ricciNorm (I := I)
           (X.term ((subseq ∘ co.φ) k)).S t x)
       (fun t x ↦
         letI : TopologicalSpace P.M := P.topology
@@ -490,9 +488,9 @@ noncomputable def smoothFlowLimitSubsequenceOfMetricLimit
       letI : IsManifold I ((∞ : WithTop ℕ∞) + 1) mc.limit.M := by
         change IsManifold I ∞ mc.limit.M
         infer_instance
-      DifferentialGeometry.PDE.RicciFlow.IsSolutionOn (I := I)
+      DifferentialGeometry.RicciFlow.IsSolutionOn (I := I)
         ({ base := { metric := co.gInf } } :
-          DifferentialGeometry.PDE.RicciFlow.SolutionOn (I := I) (M := mc.limit.M) X.D))
+          DifferentialGeometry.RicciFlow.SolutionOn (I := I) (M := mc.limit.M) X.D))
     (scalar : ScalarPullbackTendsto (I := I)
       ((flowOfMetric_atTime (I := I) X.D mc.limit co.gInf hsol 0 hzero).symm ▸
         (Φ₀.compSubseq co.φ co.strictMono) :
@@ -547,9 +545,9 @@ theorem flowLimit_of_mc
       letI : IsManifold I ((∞ : WithTop ℕ∞) + 1) mc.limit.M := by
         change IsManifold I ∞ mc.limit.M
         infer_instance
-      DifferentialGeometry.PDE.RicciFlow.IsSolutionOn (I := I)
+      DifferentialGeometry.RicciFlow.IsSolutionOn (I := I)
         ({ base := { metric := co.gInf } } :
-          DifferentialGeometry.PDE.RicciFlow.SolutionOn (I := I) (M := mc.limit.M) X.D))
+          DifferentialGeometry.RicciFlow.SolutionOn (I := I) (M := mc.limit.M) X.D))
     (scalar : ScalarPullbackTendsto (I := I)
       ((flowOfMetric_atTime (I := I) X.D mc.limit co.gInf hsol 0 hzero).symm ▸
         (Φ₀.compSubseq co.φ co.strictMono) :
@@ -859,11 +857,11 @@ theorem flowLimit_endgame
       letI : IsManifold I ((∞ : WithTop ℕ∞) + 1) mc.limit.M := by
         change IsManifold I ∞ mc.limit.M
         infer_instance
-      DifferentialGeometry.PDE.RicciFlow.IsSolutionOn (I := I)
+      DifferentialGeometry.RicciFlow.IsSolutionOn (I := I)
         ({ base := {
           metric := (endgameCo Φ₀ R bf hsrc htgt β ψ hβψ hwin gRefT B Crel Bmax hBmax hCrel1
           hBmax1 hequivT hrel hShiT hcovSource hlipG).gInf } } :
-          DifferentialGeometry.PDE.RicciFlow.SolutionOn (I := I) (M := mc.limit.M) X.D))
+          DifferentialGeometry.RicciFlow.SolutionOn (I := I) (M := mc.limit.M) X.D))
     (scalar : ScalarPullbackTendsto (I := I)
       ((flowOfMetric_atTime (I := I) X.D mc.limit
         (endgameCo Φ₀ R bf hsrc htgt β ψ hβψ hwin gRefT B Crel Bmax hBmax hCrel1 hBmax1 hequivT
@@ -965,7 +963,7 @@ theorem flowLimit_endgame
       change IsManifold I ∞ (X.term ((mc.subseq ∘ co.φ) k)).M
       infer_instance
     exact congrArg
-      (fun y => DifferentialGeometry.PDE.RicciFlow.ricciNorm (I := I)
+      (fun y => DifferentialGeometry.RicciFlow.ricciNorm (I := I)
         (X.term ((mc.subseq ∘ co.φ) k)).S t y) (hmap k x).symm
   exact flowLimit_of_mc (I := I) mc Φ₀ R bf hsrc htgt β ψ hcarrier co hzero
     hsol scalar hricciRaw ricciNorm
@@ -1125,7 +1123,7 @@ theorem flowLimit_of_regularity
       co x v w htIcc).hasDerivAt hIcc
   have hsol : IsSolutionOn (I := I)
       ({ base := { metric := co.gInf } } : SolutionOn (I := I) (M := mc.limit.M) X.D) :=
-    DifferentialGeometry.PDE.RicciFlow.isSolutionOn_of_regularity
+    DifferentialGeometry.RicciFlow.isSolutionOn_of_regularity
       (I := I) co.gInf hsmooth hpde hscalarCont hscalarTime hricciCont hrm04Cont
   have hzero : co.gInf 0 = mc.limit.metric :=
     endgameCo_zero Φ₀ R bf hsrc htgt β ψ hβψ hwin gRefT B Crel Bmax hBmax

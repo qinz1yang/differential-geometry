@@ -7,16 +7,15 @@ noncomputable section
 
 open Set Function Filter Manifold DifferentialGeometry DifferentialGeometry.Topology
   DifferentialGeometry.Topology.Manifold DifferentialGeometry.Geometry.Hyperbolic
-  GC.Endpoint GC.LongTime.CuspP1
+  DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff Topology
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
 variable {H : FiniteVolumeHyperbolicModel.{u}} (T : HyperbolicTruncation H) (i : Fin T.count)
 
-/-- The positive cusp chart in a real height coordinate. -/
 def realCuspChart_CX1 : PartialDiffeomorph signedCollarModel (𝓡 3) (Torus × ℝ) H.Carrier ∞ :=
   ((Diffeomorph.refl torusModel Torus ∞).toPartialDiffeomorph.prod
     halfSpaceOneInteriorDiffeomorph).trans (cuspChart_CPA2 T i)
@@ -37,8 +36,6 @@ section Extension
 variable (d : SmoothTwoSidedCollar torusModel (𝓡 3)
   (fun x => T.cuspMap i (x, halfZero)))
 
-/-- Glue the smooth extension to the unchanged infinite cusp inside their
-positive overlap, retaining the original torus coordinate. -/
 def extendedCuspMap_CX1 (p : Torus × ℝ) : H.Carrier :=
   open Classical in
   if p.2 < d.radius / 2 then d.toPartialDiffeomorph p
@@ -135,8 +132,6 @@ theorem extendedCuspMap_injective_CX1 :
 
 end Extension
 
-/-- Smooth signed coordinates on an entire end, together with a closed support
-set strictly inside its open chart. These are data produced from the truncation. -/
 structure CuspEndChart_CX1 where
   radius : ℝ
   radius_pos : 0 < radius
@@ -152,8 +147,6 @@ structure CuspEndChart_CX1 where
   support_subset : support ⊆ chart.target
   large_heights : chart '' (univ ×ˢ Ici (-(3 * radius / 4))) ⊆ support
 
-/-- Produce signed coordinates on the full actual cusp, including a smooth
-inward extension and a closed set supporting the later height change. -/
 theorem exists_cuspEndChart_CX1 : Nonempty (CuspEndChart_CX1 T i) := by
   classical
   obtain ⟨d, hd, hneg, hend⟩ := exists_core_cusp_bicollar_CX1 T i
@@ -231,8 +224,7 @@ theorem exists_cuspEndChart_CX1 : Nonempty (CuspEndChart_CX1 T i) := by
   · exact Or.inl ⟨q, ⟨trivial, hq.2, hn⟩, rfl⟩
   · exact Or.inr ⟨(q.1, halfSpaceOneLift q.2), (hcusp q (le_of_not_ge hn)).symm⟩
 
-/-- Chosen signed chart on the entire cusp. -/
 def cuspEndChart_CX1 : CuspEndChart_CX1 T i :=
   Classical.choice (exists_cuspEndChart_CX1 T i)
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

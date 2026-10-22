@@ -5,13 +5,6 @@ import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Curvature
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Basic
 import DifferentialGeometry.Topology.Manifold.OpenSubtype
 
-/-!
-# Finite metric pullback on actual inverse patches
-
-The source and target opens of a finite partial diffeomorphism give a genuine finite
-bijection. Its pullback metric and sectional curvature retain the original patch derivative.
--/
-
 set_option autoImplicit false
 
 noncomputable section

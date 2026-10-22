@@ -1,12 +1,11 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PointedMetricTimeControl
 import DifferentialGeometry.Analysis.Calculus.MapConvergence.WeightedCompactTime
 
-
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Filter Set
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
@@ -41,7 +40,6 @@ private local instance uniformTimeMetricC1
   IsManifold.of_le (n := ∞) (by decide)
 private local instance uniformTimeMetricT2
     (F : PointedRiemannianManifold.{u, uE, uH} (I := I)) : T2Space F.M := F.t2
-
 
 theorem pointed_metric_quadratic_uniform_on_closed_time
     {X : PointedFlowSeq.{u, uE, uH} (I := I)}
@@ -125,6 +123,6 @@ theorem pointed_metric_quadratic_uniform_on_closed_time
   filter_upwards [huniform, hmod] with i hi hmi
   exact ⟨hmi.1, fun t ht x hx v => hi t ht ⟨⟨x, hx⟩, v⟩⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

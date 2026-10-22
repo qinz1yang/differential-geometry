@@ -5,7 +5,7 @@ noncomputable section
 open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal NNReal InnerProductSpace
 
-namespace DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Integral.Measure
@@ -37,7 +37,6 @@ private theorem mul4Le {a b c d A B C D : ℝ}
   mul_le_mul
     (mul_le_mul (mul_le_mul ha hb hb0 hA0) hc hc0 (mul_nonneg hA0 hB0))
     hd hd0 (mul_nonneg (mul_nonneg hA0 hB0) hC0)
-
 
 private theorem lowerScaleActions_three_tame_scalar_bound
     (Cqa Cqb Ka Kb0 Kb1 : ℕ → ℝ)
@@ -736,6 +735,6 @@ theorem exists_galerkin_energy_four_bound_parameters (hDim : Module.finrank ℝ 
     exists_galerkin_energy_four_bound_of_three_bound_parameters_explicit (I := I) (M := M) hDim g₀
   exact ⟨Ctop₃, Kr2, Kr1, Kcap, hCtop₃, hKr2, hKr1, hKcap, hord⟩
 
-end DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 end

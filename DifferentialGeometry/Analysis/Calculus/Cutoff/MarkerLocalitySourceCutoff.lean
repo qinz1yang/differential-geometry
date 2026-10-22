@@ -1,26 +1,5 @@
 import DifferentialGeometry.Analysis.Calculus.Cutoff.UniformAxisCutoff
 
-/-!
-# CFS31: the source first cutoff `ψ₁`
-
-Blueprint `master207B.tex`, CFS31 (`prop:fibration-marker-cutoff-sequence`, lines 3783–3855), first paragraph of
-the proof. For blocks `u_i : H → E_i`, `v_i : H → ℝ` (continuous linear, norm `≤ 1`) and the increasing profile
-`χ` of CFS22 (`cfsRamp`), the source summand is
-
-  `a_i = χ_{1/2,1}(v_i / R_i) · [1 − χ_{6,13/2}(|u_i| / v_i)]`
-
-(`markerLocalitySourceGate`; for `v_i ≤ R_i/2` the first factor vanishes, so no division by a zero marker is used)
-and `ψ₁ = χ_{1/2,1}(Σ_i a_i)` (`markerLocalitySourceCutoff`).
-
-* `markerLocalitySourceGate_contDiff`: each summand is smooth (including at `u_i = 0`, where the radial factor is
-  locally constant); `norm_fderiv_markerLocalitySourceGate_le`: `‖D a_i‖ ≤ 32 P / R_i` everywhere.
-* `markerLocalitySourceCutoff_row`: on the ORIGINAL map (`u_i F = R_i ζ_i η_i`, `v_i F = R_i ζ_i`), `ψ₁` is smooth with
-  values in `[0, 1]`, has the exact plateau `ψ₁(F p) = 1` where some `|η_i(p)| < 6` on `U_i`, its CLOSED support
-  localizes the original point: `F p ∈ tsupport ψ₁ ⇒ ∃ i, p ∈ U_i ∧ |η_i(p)| ≤ 13/2 < 7` (stage-one instance of
-  CFS29's localization hypothesis — the "first-stage" condition of review 39's §4.2 list), and
-  `‖Dψ₁(F p)‖ ≤ 80 N P² / ρ(p) ≤ 10⁴ (N+1)² P⁴ / ρ(p)` from at most `N` positive markers and (AS).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -28,14 +7,13 @@ noncomputable section
 open Set Filter Topology
 open scoped ContDiff BigOperators
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 section Gate
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
 
-/-- The CFS31 source summand `a(z) = χ_{1/2,1}(v z / R) · (1 − χ_{6,13/2}(‖u z‖ / v z))`. -/
 def markerLocalitySourceGate (χ : ℝ → ℝ) (R : ℝ) (u : H →L[ℝ] E) (v : H →L[ℝ] ℝ) (z : H) : ℝ :=
   cfsRamp χ (1 / 2) 1 (v z / R) * (1 - cfsRamp χ 6 (13 / 2) (‖u z‖ / v z))
 
@@ -110,7 +88,6 @@ theorem markerLocalitySourceGate_contDiff (hR : 0 < R) :
   contDiff_iff_contDiffAt.mpr (markerLocalitySourceGate_contDiffAt hχ hχ0 hχ1 u v hR)
 
 include hχ hχ0 hχ1 hχI in
-/-- `‖D a‖ ≤ 32 P / R` everywhere (CFS31: ratio differential `≤ 15/R`, two profile slopes `2P`). -/
 theorem norm_fderiv_markerLocalitySourceGate_le {P : ℝ} (hP1 : 1 ≤ P) (hP : ∀ t, |deriv χ t| ≤ P)
     (hu : ‖u‖ ≤ 1) (hv : ‖v‖ ≤ 1) (hR : 0 < R) (z : H) :
     ‖fderiv ℝ (markerLocalitySourceGate χ R u v) z‖ ≤ 32 * P / R := by
@@ -258,14 +235,10 @@ variable {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
   {I : Type*} [Fintype I] {E : I → Type*} [∀ i, NormedAddCommGroup (E i)]
   [∀ i, InnerProductSpace ℝ (E i)]
 
-/-- The CFS31 source first cutoff `ψ₁ = χ_{1/2,1}(Σ_i a_i)`. -/
 def markerLocalitySourceCutoff (χ : ℝ → ℝ) (R : I → ℝ) (u : ∀ i, H →L[ℝ] E i)
     (v : I → H →L[ℝ] ℝ) (z : H) : ℝ :=
   cfsRamp χ (1 / 2) 1 (∑ i, markerLocalitySourceGate χ (R i) (u i) (v i) z)
 
-/-- CFS31, the source first cutoff on the original map: smooth, `[0,1]`-valued, exact plateau on the `6` core,
-closed support localizing the ORIGINAL point to `|η_i| ≤ 13/2 < 7` on `U_i`, and `‖Dψ₁‖ ≤ 80 N P²/ρ ≤ C/ρ` along
-`F`. -/
 theorem markerLocalitySourceCutoff_row {χ : ℝ → ℝ} (hχ : ContDiff ℝ ∞ χ)
     (hχ0 : ∀ t ≤ 0, χ t = 0) (hχ1 : ∀ t, 1 ≤ t → χ t = 1) (hχI : ∀ t, χ t ∈ Icc (0 : ℝ) 1)
     {P : ℝ} (hP1 : 1 ≤ P) (hP : ∀ t, |deriv χ t| ≤ P) (N : ℕ)
@@ -294,7 +267,6 @@ theorem markerLocalitySourceCutoff_row {χ : ℝ → ℝ} (hχ : ContDiff ℝ �
       fun z => cfsRamp χ (1 / 2) 1 (∑ i, gate i z) := rfl
   have hsum : ContDiff ℝ ∞ (fun z => ∑ i, gate i z) :=
     ContDiff.sum fun i _ => hgsmooth i
-  -- the derivative bound along `F`
   have hderiv : ∀ p, ‖fderiv ℝ (markerLocalitySourceCutoff χ R u v) (F p)‖ ≤
       80 * N * P ^ 2 / ρ p := by
     intro p
@@ -349,7 +321,7 @@ theorem markerLocalitySourceCutoff_row {χ : ℝ → ℝ} (hχ : ContDiff ℝ �
     exact (contDiff_cfsRamp hχ _ _).comp hsum
   · intro z
     exact hχI _
-  · -- exact plateau on the `6` core
+  ·
     rintro p ⟨i, hpU, hη⟩
     have hζ1 := hplateau i p hpU hη
     have hRi := hR i
@@ -371,7 +343,7 @@ theorem markerLocalitySourceCutoff_row {χ : ℝ → ℝ} (hχ : ContDiff ℝ �
           Finset.single_le_sum (fun j _ => (hgmem j (F p)).1) (Finset.mem_univ i)
     rw [hψfun]
     exact cfsRamp_eq_one hχ1 (by norm_num) hsum1
-  · -- closed support localizes the original point to `|η_i| ≤ 13/2`
+  ·
     intro p hsupp
     by_contra hnot0
     have hnot : ∀ i, p ∈ U i → 13 / 2 < ‖η i p‖ := fun i hi =>
@@ -419,4 +391,4 @@ theorem markerLocalitySourceCutoff_row {χ : ℝ → ℝ} (hχ : ContDiff ℝ �
 
 end Row
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

@@ -2,24 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.EdgeSourceHeights
 import DifferentialGeometry.Geometry.Metric.Approximation.CoarseBorderDistance
 import DifferentialGeometry.Geometry.Metric.Approximation.CoarseBorderEnclosure
 
-/-!
-# LFR28 B5: the whole source slab lies in the model image, and is proper
-
-Blueprint 207A, LFR28 (A:27223), proof step 3 ("Strict-radius coverage now puts the entire source
-slab in `j_i(B_N(p, 6.1Δ))`. Its preimage has `|t| < 4.01Δ` ... and `r < 4.02Δ` ... Thus it is in
-`U`") and the properness sentence of step 4 ("proper by the compact closed slab").
-
-* `eventually_edgeSourceSlab_mem_image` (**B5, enclosure**): on every late index, every source point
-  `y ∈ B(p_i, 100Δ)` with `|f_i y| ≤ 4Δ` and `η_i y = F_i y/ρ_i y ≤ 4Δ` is `j_i x` for a model point
-  `x ∈ B(q, 6.5Δ)` with `|t(x)| < 5Δ` and `r(x) < 5Δ` — inside LFR24's cylinder. Inputs: (LFR28.6)
-  `coarseBorder_source_slab_subset_ball`, the EXACT strict-radius coverage of the L-CONS merge
-  (lane LFR28-B12), the axis convergence of the first chart coordinate, (LFR28.2)
-  `eventually_abs_height_sub_axisDist_le` and (LFR25.2) `coarseBorder_abs_infDist_sub_height_le`.
-* `isCompact_slab_preimage_of_subset_compact` (**B5, properness**): if the slab
-  `{|f| < β, H ≤ e}` of an open `O` lies in a compact `C ⊆ O` on which `f, H` are continuous, its
-  part over every compact `K ⊆ (-β, β)` is compact in `O`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -29,11 +11,8 @@ open scoped NNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-open GC.MetricGeometry DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Riemannian.Geodesic
 
-/-- **LFR28 B5 (enclosure).** On every late index every point of the source slab
-`{y ∈ B(p_i, 100Δ) : |f_i y| ≤ 4Δ, F_i y/ρ_i y ≤ 4Δ}` is the image `j_i x` of a model point with
-`d(x, q) < 6.5Δ`, `|t(x)| < 5Δ` and `r(x) < 5Δ`. -/
 theorem eventually_edgeSourceSlab_mem_image
     {N : Type*} [MetricSpace N] {M : ℕ → Type*} [∀ i, MetricSpace (M i)]
     {W : Type*} [MetricSpace W] (j : ∀ i, N → M i) (q : N)
@@ -68,7 +47,6 @@ theorem eventually_edgeSourceSlab_mem_image
   filter_upwards [hcovx (6 * Δ) (13 / 2 * Δ) (by positivity) (by linarith only [hΔ]), hheightTail,
     Metric.tendstoUniformlyOn_iff.mp hcoord (Δ / 1000) (by positivity)] with i hci hhi hco
   intro y hy hfy hηy
-  -- the scale is close to one on the ball
   have hρy : ∀ x ∈ ball (j i q) (100 * Δ), 0 < ρ i x ∧ ρ i x ≤ 1 + l := by
     intro x hx
     have h1 := (hρ i).dist_le_mul x (j i q)
@@ -81,18 +59,16 @@ theorem eventually_edgeSourceSlab_mem_image
     constructor
     · linarith only [h4.1, hl1]
     · linarith only [h4.2]
-  -- (LFR28.6): the slab point is within `6Δ` of the base point
   have hy6 : dist y (j i q) < 6 * Δ :=
     coarseBorder_source_slab_subset_ball hΔ hτ1 (by linarith only [hμ1])
       (by linarith only [hl1]) (hQp i) (hQdist i)
       (hheight i) (hpA i) (hborder i) (hf i) (fun x _ => hF i x) (hρy) hy hfy hηy
-  -- exact strict-radius coverage
   obtain ⟨x, hx, hxy⟩ := hci (mem_ball.mpr hy6)
   subst hxy
   have hxq : dist x q < 13 / 2 * Δ := hx
   have hx100 : x ∈ ball q (100 * Δ) := mem_ball.mpr (by linarith only [hxq, hΔ])
   refine ⟨x, hx, rfl, ?_, ?_⟩
-  · -- the time coordinate
+  ·
     have hc := hco x (mem_closedBall.mpr (by linarith only [hxq, hΔ]))
     rw [Real.dist_eq] at hc
     have h1 := abs_le.mp (hf i (j i x) hy)
@@ -105,7 +81,7 @@ theorem eventually_edgeSourceSlab_mem_image
     rw [abs_lt]
     constructor <;>
       linarith only [h1.1, h1.2, h2.1, h2.2, h3.1, h3.2, hμΔ, hΔ]
-  · -- the radius
+  ·
     have hht := abs_le.mp (hhi x hx100)
     have hy70 : j i x ∈ ball (j i q) (70 * Δ) :=
       mem_ball.mpr (by linarith only [hy6, hΔ])
@@ -137,9 +113,6 @@ theorem eventually_edgeSourceSlab_mem_image
     linarith only [hht.1, hht.2, hdb.1, hdb.2, hFA.1, hFA.2, hFy,
       hμΔ, hτΔ, hhΔ, hlΔ, hΔ]
 
-/-- **LFR28 B5 (properness).** If the slab `{|f| < β, H ≤ e}` of an open `O` lies in a compact
-`C ⊆ O` on which `f` and `H` are continuous, then its part over every compact `K ⊆ (-β, β)` is
-compact in `O`. -/
 theorem isCompact_slab_preimage_of_subset_compact {X : Type*} [TopologicalSpace X] [T2Space X]
     {O : TopologicalSpace.Opens X} {C : Set X} (hC : IsCompact C) (hCO : C ⊆ O)
     {f H : X → ℝ} (hf : ContinuousOn f C) (hH : ContinuousOn H C) {β e : ℝ}

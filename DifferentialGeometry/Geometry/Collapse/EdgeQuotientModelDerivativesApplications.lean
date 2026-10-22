@@ -1,14 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.EdgeQuotientModelDerivatives
 
-/-!
-# Consumer: the numeric form `< 10⁻³` of (LFR28.4) for the edge quotient
-
-Blueprint LFR28 proof step 2 fixes `ε, μ, λ ≤ 10⁻⁸` and `40√(h + τ) < 10⁻⁵`, and the model
-smoothing has gradient error `10⁻⁸`; then `‖d(η_i ∘ j_i) - dG_N‖ < 10⁻³` on the collar (LFR28.4).
-`eventually_abs_mvfderiv_edgeQuotient_comp_sub_model_le_thousandth` is that conclusion, from the
-binding with `c = ε' = 10⁻⁵` (bound `3·10⁻⁸ + 2·10⁻⁵ ≤ 10⁻³`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -33,9 +24,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   {M : ℕ → Type*} [∀ i, MetricSpace (M i)] [∀ i, ChartedSpace H (M i)]
   [∀ i, IsManifold I ∞ (M i)]
 
-/-- **(LFR28.4), numeric form.** Under the binding's hypotheses with LFR28's constants
-(`ε ≤ 10⁻⁸`, `100ΔΛ ≤ 10⁻⁸`, model gradient error `ε_N ≤ 10⁻⁸`, `40√(h+τ) < 10⁻⁵`), eventually on the
-collar `|d(η_i ∘ j_i)(X) - dG_N(X)| ≤ 10⁻³ |X|_G`. -/
 theorem eventually_abs_mvfderiv_edgeQuotient_comp_sub_model_le_thousandth [∀ i, CompleteSpace (M i)]
     [ProperSpace N] [RiemannianBundle (fun x : N => TangentSpace I x)] [IsRiemannianManifold I N]
     [CompleteSpace N] {r : ℕ∞} (hr : 2 ≤ r)

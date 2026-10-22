@@ -6,7 +6,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle Manifold MeasureTheory Set
 open scoped ContDiff Manifold Topology
@@ -96,4 +96,4 @@ theorem lConjugateChart_null
       (hf' := fun Z hZ => (hg Z hZ).hasFDerivWithinAt)
       (h'f' := hdet))
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

@@ -3,21 +3,17 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.PatchCore_S61
 
 set_option autoImplicit false
 
-/-! # CH12-S61 G2b: application of `hcomp` (inline binder, `[FROZEN] CH12-S55`; lane S60 proves it):
-the `ckErr` accuracy of the time-smoothed maps `x ↦ f j t (E j (μ, x))` on `B(2m)` for all large
-windows `j`.  Together with `exists_diagonal_alpha_S61` this gives the `ckErr` clause of sheet S4. -/
-
 noncomputable section
 open Set Filter Topology DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open Manifold GC.LongTime
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open Manifold DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 theorem smoothed_ckErr_threshold_S61 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) {T : ℝ} (K : ℕ)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) {T : ℝ} (K : ℕ)
     (f : (j : ℕ) → (t : ℝ) → t ∈ Icc (dyadicTime_CX5 T j) (dyadicTime_CX5 T (j + 1)) →
       H.Carrier → (postStage F.observation t).Carrier)
     (E : ℕ → ℝ × H.Carrier → H.Carrier) (η ρ : ℕ → ℝ) (ν : ℕ → ℕ)
@@ -80,4 +76,4 @@ theorem smoothed_ckErr_threshold_S61 {P : OrientedThreeStage.{u}} {g : P.Metric}
   exact ⟨J, fun j hj μ hμ t ht k hk p hp =>
     hJ j hj k (Finset.mem_range.2 (Nat.lt_succ_of_le hk)) μ hμ t ht p hp⟩
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

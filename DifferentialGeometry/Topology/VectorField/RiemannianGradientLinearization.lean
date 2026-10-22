@@ -13,11 +13,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H M : Type*} [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace H M]
   {I : ModelWithCorners ℝ E H} [IsManifold I ∞ M]
 
-
 def gradientInChart (g : SmoothRiemannianMetric I M) (f : M → ℝ) (x : M) (y : E) : E :=
   (trivializationAt E (TangentSpace I) x
     ⟨(extChartAt I x).symm y, gradientFun g f ((extChartAt I x).symm y)⟩).2
-
 
 theorem metricFlat_gradientInChart (g : SmoothRiemannianMetric I M)
     {f : M → ℝ} {x : M} {y : E} (hy : y ∈ interior (extChartAt I x).target)
@@ -53,7 +51,6 @@ theorem metricFlat_gradientInChart (g : SmoothRiemannianMetric I M)
   have hh := congrArg (fun L => L w) hcomp
   simpa only [mfderiv_eq_fderiv, ContinuousLinearMap.comp_apply, mvfderiv] using! hh.symm
 
-
 theorem contDiffAt_gradientInChart (g : SmoothRiemannianMetric I M)
     {f : M → ℝ} {x : M} (hx : I.IsInteriorPoint x)
     (hf : ContMDiffAt I 𝓘(ℝ, ℝ) ∞ f x) :
@@ -68,7 +65,6 @@ theorem contDiffAt_gradientInChart (g : SmoothRiemannianMetric I M)
     simpa only [extChartAt_to_inv] using hc
   exact (hc'.comp (extChartAt I x x) hs).contDiffAt
 
-
 theorem gradientInChart_center_zero (g : SmoothRiemannianMetric I M)
     {f : M → ℝ} {x : M} (hcrit : mfderiv I 𝓘(ℝ, ℝ) f x = 0) :
     gradientInChart g f x (extChartAt I x x) = 0 := by
@@ -76,7 +72,6 @@ theorem gradientInChart_center_zero (g : SmoothRiemannianMetric I M)
   rw [gradientFun_eq_zero_of_mfderiv_eq_zero g f hcrit]
   change tangentCoordChange I x x x 0 = 0
   exact map_zero _
-
 
 theorem linearizationAtZero_gradientFun_eq_fderivInChart
     (g : SmoothRiemannianMetric I M) {f : M → ℝ} {x : M}
@@ -98,7 +93,6 @@ theorem contDiffAt_scalarInChart {f : M → ℝ} {x : M}
     rw [(extChartAt I x).left_inv (mem_extChartAt_source x)]
     exact hf
   exact (hf'.comp (extChartAt I x x) hs).contDiffAt
-
 
 theorem metricFlat_comp_fderiv_gradientInChart
     (g : SmoothRiemannianMetric I M) {f : M → ℝ} {x : M}
@@ -130,7 +124,6 @@ theorem metricFlat_comp_fderiv_gradientInChart
     exact metricFlat_gradientInChart g hy hfy
   exact hprod.symm.trans heq.fderiv_eq
 
-
 theorem metricFlatContinuousEquiv_apply_self
     (g : SmoothRiemannianMetric I M) (x : M) (v w : TangentSpace I x) :
     metricFlatContinuousEquiv g x v w = g.inner x v w := by
@@ -138,7 +131,6 @@ theorem metricFlatContinuousEquiv_apply_self
     TangentBundle.symmL_trivializationAt (mem_chart_source H x),
     mfderivWithin_range_extChartAt_symm]
   rfl
-
 
 theorem metric_inner_linearizationAtZero_gradientFun
     (g : SmoothRiemannianMetric I M) {f : M → ℝ} {x : M}
@@ -151,7 +143,6 @@ theorem metric_inner_linearizationAtZero_gradientFun
   erw [linearizationAtZero_gradientFun_eq_fderivInChart g hx hf hcrit]
   rw [← metricFlatContinuousEquiv_apply_self]
   exact congrArg (fun L => L v w) (metricFlat_comp_fderiv_gradientInChart g hx hf hcrit)
-
 
 theorem linearizationAtZero_gradientFun_eq_metricSharp_hessian
     (g : SmoothRiemannianMetric I M) {f : M → ℝ} {x : M}

@@ -1,13 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.SimultaneousEdgeAnalyticData
 
-/-!
-# Consumer: every strong-edge centre is noncollapsed at its own normalized scale
-
-From `eventually_edge_coordinates_with_analytic_data`: on ONE tail and scale, the finite strong-edge
-family `Je` covers every strong edge within `Δρ(j)`, and at every centre the normalized unit ball
-`B(p, 1)` of `ρ(p)⁻² g` has positive volume (LPA01's uniform lower bound `v_*/(24 ∫₀¹ sinh²)`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -18,7 +10,7 @@ open DifferentialGeometry.Topology.Ehresmann
 open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
-open GC.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
+open DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Topology
@@ -37,7 +29,6 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-/-- **Consumer: noncollapsed strong-edge centres.** See the module docstring. -/
 theorem eventually_edge_centres_noncollapsed (hdim : Module.finrank ℝ E = 3) :
     ∃ a₂ : ℝ, 0 < a₂ ∧ ∀ γ : ℝ, 0 < γ → γ < 1 / 10 → ∃ β₀ : ℝ, 0 < β₀ ∧ β₀ ≤ a₂ ∧
       ∀ βc γc : ℝ, 0 < βc → βc < γc / 1000 → 0 < γc → γc < 1 / 100 →

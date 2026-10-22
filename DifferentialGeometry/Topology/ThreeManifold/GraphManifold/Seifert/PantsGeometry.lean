@@ -5,30 +5,12 @@ import Mathlib.Analysis.Complex.UpperHalfPlane.FixedPoints
 import Mathlib.NumberTheory.ModularForms.ProperlyDiscontinuous
 import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
 
-/-!
-# A complete `H² × ℝ` geometry on (open pants) × S¹: the group side
-
-`mobiusLog g hg` is the Möbius action of `g ∈ GL(2, ℝ)` with `0 < det g` on the upper half-plane,
-written in the log chart `x + i eʸ ↦ (x, y)` of the `.hyperbolicProduct` model
-`e^{-2y} dx² + dy² + dz²` and trivial on `z`; `mobiusLog_inner` says it is an isometry of the
-model (`logPointDeriv` is the derivative of the chart, the Möbius map multiplies it by
-`det g / (c w + d)²`). `pantsGroup = ⟨T, U₄⟩` with `U₄ = [[1, 0], [4, 1]]` lies in `Γ₁(4)`, and
-`gamma1_four_free`: a point of `ℍ` fixed by `γ ∈ Γ₁(4)` forces `γ` central (so `γ = 1`) or
-elliptic, and the trace of an element of `Γ₁(4)` is `≡ 2 mod 4`, never in `(-2, 2)`.
-`SL(2, ℤ)` acts properly discontinuously on `ℍ` (pulled back from `𝒮ℒ`), hence so does
-`pantsGroup`. The product `pantsGroup × Multiplicative ℤ` acts on `ModelCoordinates` by
-`mobiusLogMap` (Möbius in `(x, y)`, unit translation in `z`), freely, properly discontinuously,
-smoothly and isometrically; `pantsQuotientGeometry` is K13's `GeometricStructure.quotient` of
-`coordinateGeometricStructure .hyperbolicProduct` on `PantsQuotient`, of model
-`.hyperbolicProduct`.
--/
-
 set_option autoImplicit false
 noncomputable section
-open DifferentialGeometry GC.Geometry UpperHalfPlane Matrix MulAction CongruenceSubgroup
+open DifferentialGeometry DifferentialGeometry.Geometry UpperHalfPlane Matrix MulAction CongruenceSubgroup
 open scoped Manifold ContDiff MatrixGroups UpperHalfPlane
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 private abbrev coord (i : Fin 3) : ModelCoordinates →L[ℝ] ℝ :=
   PiLp.proj 2 (fun _ : Fin 3 => ℝ) i
@@ -413,4 +395,4 @@ def pantsQuotientGeometry : GeometricStructure (𝓡 3) PantsQuotient :=
 theorem pantsQuotientGeometry_model : pantsQuotientGeometry.model = .hyperbolicProduct :=
   rfl
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

@@ -10,8 +10,6 @@ open Set
 
 namespace DifferentialGeometry.Analysis
 
-/-- A literal nonzero-order power coordinate gives finite fibers of the
-original map, including at the branch value. Only the coordinate is injective. -/
 theorem finite_fiber_of_normalized_power_coordinate
     {M : Type*} {U : ℂ → M} {π : M → ℂ}
     {e : OpenPartialHomeomorph ℂ ℂ} {m : ℕ} {c : ℂ}

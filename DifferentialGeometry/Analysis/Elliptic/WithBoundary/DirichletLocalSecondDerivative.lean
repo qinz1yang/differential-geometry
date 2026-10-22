@@ -133,7 +133,6 @@ theorem exists_lp_second_weak_derivative_of_local_diffQuot_bound
     exact DeGiorgi.HasWeakPartialDeriv.restrict hΩ₀ hsub
       (hasWeakPartialDeriv_dirichletLocalWeakPartialLp q α hΩ hΩc hΩs i (v t))
 
-
 theorem exists_lp_second_weak_derivative_of_local_diffQuot_bound_restrict
     (q : SmoothRiemannianMetric I_hs M) (α : M) {Ω Ω₀ : Set EuStd}
     (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))

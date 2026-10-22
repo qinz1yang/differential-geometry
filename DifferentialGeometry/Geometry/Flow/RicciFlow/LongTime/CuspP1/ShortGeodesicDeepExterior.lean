@@ -3,13 +3,12 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.ShortGeodesi
 
 set_option autoImplicit false
 noncomputable section
-open Set Function Filter Manifold GC.Endpoint DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open Set Function Filter Manifold DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff Topology
 universe u
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-/-- A compact subset of a finite-volume hyperbolic model lies in a Riemannian ball. -/
 theorem exists_ball_of_isCompact_CPA2 {H : FiniteVolumeHyperbolicModel.{u}} {S : Set H.Carrier}
     (hS : IsCompact S) : ∃ R : ℝ, 0 < R ∧ S ⊆ riemannianBallOf H.metric H.basepoint R := by
   let B : ℕ → Set H.Carrier := fun n => riemannianBallOf H.metric H.basepoint (n : ℝ)
@@ -30,10 +29,9 @@ theorem exists_ball_of_isCompact_CPA2 {H : FiniteVolumeHyperbolicModel.{u}} {S :
   refine ⟨(n : ℝ) + 1, by positivity, hn.trans ?_⟩
   exact riemannianBallOf_mono _ _ (by linarith)
 
-open GC.LongTime in
-/-- The start time after which the deepened cores sit inside the advertised balls. -/
+open DifferentialGeometry.RicciFlow.LongTime in
 theorem exists_deepStart_CPA2 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {K : ℕ} {cores : PersistentHyperbolicCores F K}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ} {cores : PersistentHyperbolicCores F K}
     (E : PersistentCuspExterior cores)
     (hclosed : ∀ i (q : Fin (E.truncation i).count), IsClosed (range ((E.truncation i).cuspMap q)))
     {b : ℝ} (hb : 2 ≤ b) :
@@ -61,10 +59,9 @@ theorem exists_deepStart_CPA2 {P : OrientedThreeStage.{u}} {g : P.Metric}
     exact hlt
   exact (hRball i).trans (riemannianBallOf_mono _ _ (by linarith [hR₀ i]))
 
-open GC.LongTime in
-/-- **Deeper exterior.** Every truncation of the exterior is replaced by its deepening. -/
+open DifferentialGeometry.RicciFlow.LongTime in
 def deepExterior_CPA2 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {K : ℕ} {cores : PersistentHyperbolicCores F K}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ} {cores : PersistentHyperbolicCores F K}
     (E : PersistentCuspExterior cores)
     (hclosed : ∀ i (q : Fin (E.truncation i).count), IsClosed (range ((E.truncation i).cuspMap q)))
     {b : ℝ} (hb : 2 ≤ b) : PersistentCuspExterior cores where
@@ -74,12 +71,12 @@ def deepExterior_CPA2 {P : OrientedThreeStage.{u}} {g : P.Metric}
   in_ball := fun i t ht =>
     (Classical.choose_spec (exists_deepStart_CPA2 E hclosed hb)).2 i t ht
 
-open GC.LongTime in
+open DifferentialGeometry.RicciFlow.LongTime in
 theorem deepExterior_start_CPA2 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {K : ℕ} {cores : PersistentHyperbolicCores F K}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ} {cores : PersistentHyperbolicCores F K}
     (E : PersistentCuspExterior cores)
     (hclosed : ∀ i (q : Fin (E.truncation i).count), IsClosed (range ((E.truncation i).cuspMap q)))
     {b : ℝ} (hb : 2 ≤ b) : E.start ≤ (deepExterior_CPA2 E hclosed hb).start :=
   (Classical.choose_spec (exists_deepStart_CPA2 E hclosed hb)).1
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

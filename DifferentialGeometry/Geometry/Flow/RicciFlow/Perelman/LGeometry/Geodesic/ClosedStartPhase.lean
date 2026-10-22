@@ -6,7 +6,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle Set Filter
 open scoped Manifold ContDiff Topology
@@ -494,4 +494,4 @@ theorem lRegularizedCurve_eqOn_of_metric_eq {S₁ : SolutionOn (I := I) (M := M)
   exact lRegularizedCurve_eqOn_of_initial_data S₁ hS₁ T hJ₁ hJ₁c h0J₁ (hJ₁.inter hJ₂) hKc
     ⟨h0J₁, h0J₂⟩ halpha hbeta₁ ⟨hsJ₁, hsJ₁, hsJ₂⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

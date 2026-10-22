@@ -2,38 +2,26 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.KcoreEscape_O2
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornGeometry
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SpatialBoundedCurvatureAtDistance
 
-/-!
-# CH12-O29, group 2: the escape radius is at least `1/4` (`[FROZEN v2] CH12-O29 G2`)
-
-`hNoEsc_of_pos_O29`: `hNoEsc` from `hStrong` (`[FROZEN] CH12-O23 hStrong`) and `hNoEscPos`
-(= `hNoEsc` with the extra premise `1 / 4 ≤ ρ`).  No canonical witness at the base point is used
-(it may sit exactly at the strict threshold): if `z ∈ B(y, r/√R(y))`, `r < 1/4`, had
-`R(z) > (2|C2|+2) R(y)`, the intermediate value theorem on the path-connected ball gives `w` with
-`R(w) = 2 R(y)` (strictly above the threshold); the hStrong witness at `w` bounds `R(z) ≤ 2 C2 R(y)`
-since `d(w, z) < 2r/√R(y) < 1/√(2R(y))`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Topology
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian Set Filter
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Perelman
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff ENNReal NNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {δ : ℝ → ℝ}
 
-/-- **Escape radius `≥ 1/4`** (`[FROZEN v2] CH12-O29 G2`). -/
-theorem hNoEsc_of_pos_O29 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
+theorem hNoEsc_of_pos_O29 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (capPt : ℝ → ∀ s : RegularSlice F.observation, s.stage.Carrier → Prop)
     (hStrong : ∃ T : ℝ, ∀ s : RegularSlice F.observation, T ≤ s.time →
       ∀ x : s.stage.Carrier,
@@ -106,7 +94,6 @@ theorem hNoEsc_of_pos_O29 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
   have hRpos : 0 < Ry := lt_of_lt_of_le one_pos hR1
   have hsq : 0 < Real.sqrt Ry := Real.sqrt_pos.mpr hRpos
   have hzR : (2 * |Hp.C2| + 2) * Ry < metricScalarAt g' (z n) := (lt_div_iff₀ hRpos).mp hc2
-  -- intermediate value on the path-connected ball
   have hB := (isPathConnected_riemannianBallOf g' (y n)
     (div_pos hr0 hsq)).isConnected.isPreconnected
   have hcont : Continuous (metricScalarAt g') := (metricScalar_smooth g').continuous
@@ -155,4 +142,4 @@ theorem hNoEsc_of_pos_O29 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
     nlinarith [le_abs_self Hp.C2]
   linarith
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

@@ -13,6 +13,7 @@ import DifferentialGeometry.Tensor.Multilinear.Bundle.Evaluation
 import DifferentialGeometry.Geometry.Operator.Hessian.Trace.Realization
 import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
 import DifferentialGeometry.Geometry.Operator.Laplacian.Rough
+
 open DifferentialGeometry.Tensor.RicciIdentity
 open DifferentialGeometry.Geometry.Curvature
 
@@ -63,7 +64,6 @@ def inner02
     (g : SmoothRiemannianMetric I M) (x : M)
     (A B : Tensor02At (I := I) x) : Real :=
   Tensor0SBundle.inner0S (I := I) (M := M) g x 2 A B
-
 
 def normSq02
     (g : SmoothRiemannianMetric I M) (x : M)
@@ -154,7 +154,6 @@ private theorem norm02_event
             fin_cases q <;>
               simp [basis, DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt_basis_apply]
 
-
 theorem norm02_smooth
     (g : SmoothRiemannianMetric I M)
     (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
@@ -199,13 +198,11 @@ theorem norm02_smooth
           (fun q : Fin 2 => if q = 0 then k else l))
   exact hRhs.congr_of_eventuallyEq (norm02_event (I := I) g A x₀)
 
-
 def tensorNormSq02
     (G : MetricConnectionFamily (I := I) (M := M) Time)
     (A : Tensor02Field (I := I) (M := M) Time) :
     Time -> M -> Real :=
   fun t x => normSq02 (I := I) (G.metric t) x (A t x)
-
 
 def tensor02Comp
     {Idx : Type*}
@@ -281,7 +278,6 @@ theorem inner02_eq_coord
           (B t x) (vec2 (frame k x) (frame l x)) at h
   exact h
 
-
 theorem normSq02_eq_coord
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     {u : Set M}
@@ -326,7 +322,6 @@ omit [TopologicalSpace M] in
       ∑ I : Comp, weight t x I * component t x I * component t x I := by
   rfl
 
-
 def roughLapTensorInnerInFrame
     (weight roughLap component : Time -> M -> Comp -> Real) :
     Time -> M -> Real :=
@@ -368,12 +363,10 @@ def ScalarLaplacianRealizesTensorNormBochnerInFrame
         (∑ a : Dir, ∑ I : Comp,
           2 * (weight t x I * nablaComponent t x a I * nablaComponent t x a I))
 
-
 def TensorNormBochnerComponentsInFrame
     (lapNormSq roughLapInner nablaNormSq : Time -> M -> Real) : Prop :=
   forall (t : Time) (x : M),
     lapNormSq t x = 2 * roughLapInner t x + 2 * nablaNormSq t x
-
 
 omit [TopologicalSpace M] in
 theorem tensorNormBochnerComponentsInFrame_of_coordinate_expansion
@@ -409,7 +402,6 @@ theorem tensorNormBochnerComponentsInFrame_of_coordinate_expansion
     intro a _
     rw [Finset.mul_sum]
   rw [hrough, hnabla]
-
 
 omit [TopologicalSpace M] in
 theorem tensor_norm_laplacian_eq_of_bochner_components
@@ -466,7 +458,6 @@ omit [IsManifold I ∞ M] in
         Ric t x (frame i x) (frame j x) *
           raisedRicciComponentsInFrame (I := I) Ric gInv frame t x i j := by
   rfl
-
 
 def roughLapRicciInnerInFrame
     (roughLapRic : Time -> M -> Idx -> Idx -> Real)
@@ -655,7 +646,6 @@ private theorem sum_trace_tensor02_nabla
   simp_rw [Finset.mul_sum]
   simp [mul_left_comm, mul_comm]
 
-
 def tensor02RoughInnerCoord
     {Idx : Type*} [Fintype Idx]
     {x : M} (basis : Module.Basis Idx Real (TangentSpace I x))
@@ -666,7 +656,6 @@ def tensor02RoughInnerCoord
       (∑ k : Idx, ∑ l : Idx,
         gInv i k * gInv j l *
           A (vec2 (I := I) (basis k) (basis l)))
-
 
 def tensor02NablaNormCoord
     {Idx : Type*} [Fintype Idx]
@@ -697,7 +686,6 @@ theorem inner02_rough
   refine Finset.sum_congr rfl fun k _ => ?_
   refine Finset.sum_congr rfl fun l _ => ?_
   ring
-
 
 def tensor02FreezeNabla
     {x : M}
@@ -818,7 +806,6 @@ theorem tensor02_inner_mvfderiv_eq_inner_nabla
     tensor02FreezeNabla_eq_curry (I := I) (nablaB x) (X x)
   simpa [inner02, hfreezeA, hfreezeB] using h
 
-
 theorem inner02_symm
     (g : SmoothRiemannianMetric I M) (x : M)
     (A B : Tensor02At (I := I) x) :
@@ -933,7 +920,6 @@ theorem du_norm02
           rw [inner02_symm (I := I) g x (A x)
             (tensor02FreezeNabla (I := I) (nablaA x) W)]
           ring
-
 
 def tensor02FreezeNabla2
     {x : M}
@@ -1375,7 +1361,6 @@ def Tensor02NormSecondProductInBasis
       (tensor02RoughInnerCoord (I := I) basis gInv A roughA +
         tensor02NablaNormCoord (I := I) basis gInv nablaA)
 
-
 omit [FiniteDimensional ℝ E] in
 theorem Tensor02NormSecondProductInBasis.of_hessian_product
     {Idx : Type*} [Fintype Idx]
@@ -1494,7 +1479,6 @@ theorem Tensor02NormSecondProductInBasis.of_hessian_product
                   tensor02NablaNormCoord (I := I) basis gInv nablaA) := by
                   rw [hR, hN]
 
-
 theorem second_norm02_mc
     [T2Space M]
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
@@ -1537,7 +1521,6 @@ theorem second_norm02_mc
       (hess_norm02 (I := I) cov g hmc basis gInv hinv X hfields A
         nablaA nabla2A hA h2 du normSecond hdu hHess)
       hrough
-
 
 def Tensor02NormProductRuleInBasis
     {Idx : Type*} [Fintype Idx]

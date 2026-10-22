@@ -30,7 +30,6 @@ theorem riemannianDiskEnergy_eq_integral_of_eqOn_openDisk
   filter_upwards [Metric.isOpen_ball.mem_nhds hz] with w hw
   exact heq hw
 
-
 theorem riemannianDiskEnergy_comp_eq_of_extensions
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {u : C(closedDisk, M)} {U : ℂ → M}
     (hu : ∀ z : closedDisk, U z = u z) (φ : C(closedDisk, closedDisk)) {Φ : ℂ → ℂ}

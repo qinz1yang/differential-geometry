@@ -31,7 +31,6 @@ theorem interiorIndex_eq_in_coordinates
   localDegree_in_coordinates_eq I hV (DifferentialGeometry.Manifold.interiorChart I 1 x) c
     ((DifferentialGeometry.Manifold.mem_interiorChart_source_iff I 1 x).mpr hx) hcx
 
-
 theorem interiorIndex_eq_index [I.Boundaryless]
     {V : ∀ x : M, TangentSpace I x} {x : M}
     (hV : HasContinuousIsolatedZero I V x) (hx : I.IsInteriorPoint x) :

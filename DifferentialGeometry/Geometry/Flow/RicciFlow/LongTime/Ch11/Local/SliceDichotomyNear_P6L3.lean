@@ -1,15 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.SliceDichotomyBranches_P6L2
 
-/-!
-# 窗口切片二分（单切片）的 near-trace 形（O-CH11-P6ANCH3 G1，后缀 `_P6L3`）
-
-`RetainedCoreHistory.slice_dichotomy_P6L2` 的副本，证明体逐字；唯一改动：U 侧前提 `hU` 多收一个
-**near-trace** 条件 `d_v(zj, w) < Dd/√Rn`（`zj` = 基点 `z` 在 `K.stage j.castSucc` 里的 `HEq` 像）。
-原证明只在 `w` 满足 `d(z, w) < Dd/√Rn`（非 CWP 分支的 `hzw`）时取 `hU`，故条件可直接透传。
-用途（P6ANCH3 G1/G2）：条件形 `hUVC` 只能在 traced region 覆盖的范围内生产（survival 要 `w` 靠近
-trace 点），near-trace 形把这一信息交给生产方；seed Good 区条件 `d(sj, w) ≤ d1 + Dd/√Rn` 保留。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -17,21 +7,15 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
-/-- **切片二分（单切片，near-trace 形，`_P6L3`）**：`slice_dichotomy_P6L2` + `hU` 收
-`d(zj, w) < Dd/√Rn`。event slab `j` 内部切片 `v`、stage 变量 `k = j.castSucc`（`subst`；
-供序列层取 `k := activeStage v`）、基点 `z`（trace 点）与 seed 点 `sk`（`HEq sk sj`）、`d(sk, z) ≤ d1`；
-U 侧前提（Good 区 `d(sj, w) ≤ d1 + Dd/√Rn`、`Rn ≤ R(w)` 的每个 `w` 上：witness / 梯度 / 区域 κ，阈值 `4Rn`）
-+ slab 导数数据（同时喂 SLT 的 `hslabs`/`hder` 与 G2p）+ CWP 分支数据 ⇒ Kdata `hslice` 的二分体
-（`CWP := K.CapWindowPoint records j.castSucc · v Dcap (1/2)`）。 -/
 theorem RetainedCoreHistory.slice_dichotomy_near_P6L3
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) (κ C1 C2 : ℝ) (hκ : 0 < κ) (Ctime Cgrad : ℝ≥0)
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {η₃ Lc : ℝ}
@@ -162,4 +146,4 @@ theorem RetainedCoreHistory.slice_dichotomy_near_P6L3
       ((le_max_left _ _).trans hord) (hacc.trans (min_le_right _ _)) qcan a₀ hq0 hHI hlow hbirth
       j hslab v hv1 hv2 hder w hcw
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

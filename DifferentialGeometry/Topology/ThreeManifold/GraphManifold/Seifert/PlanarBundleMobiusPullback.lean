@@ -3,32 +3,16 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarB
 import DifferentialGeometry.Topology.Manifold.CoveringAtlas
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RegularSublevelAtlas
 
-/-!
-# The pulled-back circle fibration over the annulus
-
-Chapter 6, lane MD5, tier T4 of the P1 Morse-decomposition plan, second file (the first is
-`SF/PlanarBundleMobiusCover.lean`). For a circle fibration `F` whose base carries a smooth
-embedding `E` onto `mobiusModel`, the fibre product `PullTotal F hrange` of the double cover
-`cover : annulusSurface → F.base` and the projection is a compact carrier `pullCarrier F hE hrange`:
-its projection `pullProj` to `C` is a local homeomorphism (`isLocalHomeomorph_pullProj`; on the
-sheet over a half annulus it is inverted through `localSection`), so `C`'s atlas lifts by
-`Manifold.coveringChartedSpace` and `C`'s orientation pulls back
-(`Manifold.manifoldOrientationPullback`). Maps into it are smooth when their composite with
-`pullProj` is (`contMDiffAt_pull_of`, through the smooth sheet inverses). The first factor is a
-circle fibration `pullFibration F hE hrange` over `annulusSurface`, whose chart over a half annulus
-`pullNbhd x₀` is the chart of `F` at `cover x₀` read through the fibre product (`pullTriv`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 open Set
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology ComplexConjugate
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace MobiusCover
 
@@ -313,4 +297,4 @@ abbrev pullFibration : CircleFibration (pullCarrier F hE hrange) ⊤ where
 
 end MobiusCover
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

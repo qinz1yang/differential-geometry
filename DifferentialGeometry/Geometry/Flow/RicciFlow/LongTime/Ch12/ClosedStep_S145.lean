@@ -3,21 +3,13 @@ import DifferentialGeometry.Geometry.Collapse.InducedVolumeComparison
 
 set_option autoImplicit false
 
-/-! # CH12-S145 G2b: `closed_step_S145` — the closed step of the continuity method
-
-If `x_k` solve `mold σ_k x_k = w σ_k` with `σ_k ↓ s*` and `d_h(q', x_k) ≤ D_k → D'`, then there is `x'` with
-`mold s* x' = w s*` and `d_h(q', x') ≤ D'`.  Proof: cluster point `a` of `x_k` in the compact closed ball; patch at
-`(s*, a)`; for large `k`, `w s* = ψ_{s*}(map(σ_k, x_k))` (`flowline_unique_Icc_S115` against the survivor flow-line of
-`map(σ_k, x_k)`); `ψ_{s*} ∘ map` is continuous, so `ψ_{s*}(map(σ_k,x_k)) → ψ_{s*}(map(s*, a)) = mold s* a` and the
-stage carrier is Hausdorff. -/
-
 noncomputable section
 open Set Filter Topology DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Collapse
-open Manifold GC.LongTime GC.LongTime.Ch12 GC.LongTime.CuspP1
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Collapse
+open Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 theorem continuous_cast_S145 {A B : OrientedThreeStage.{u}} (h : A = B) :
@@ -27,7 +19,7 @@ theorem continuous_cast_S145 {A B : OrientedThreeStage.{u}} (h : A = B) :
 
 section Patch
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {Hold : FiniteVolumeHyperbolicModel.{u}} {start : ℝ} {α : ℝ → ℝ}
   {Ω : TopologicalSpace.Opens (ℝ × Hold.Carrier)}
   {mold : ∀ t : ℝ, start ≤ t → Hold.Carrier → (postStage F.observation t).Carrier}
@@ -47,7 +39,6 @@ theorem liftMap_continuous_S145 (p : PersistentModelPatch F Hold start α (sourc
   (continuous_cast_S145 (postStage_eq_stage_active_CPD2 F.observation p.n τ).symm).comp
     (backwardSurvivorMap_contMDiff_S110 (F.tower.history p.n).toHistory p.first p.last p.ordered _ _ _).continuous
 
-/-- Survivor flow-line of `y`: equals `liftMap y` at every time of the patch window (value form). -/
 theorem patch_flowline2_S145 (p : PersistentModelPatch F Hold start α (sourceSlice_CX5 Ω) mold t₀ x₀)
     (y : (F.tower.history p.n).toHistory.backwardSurvivorDomain p.first p.last p.ordered)
     (W : Set ℝ) (w₀ : ∀ s : ℝ, s ∈ W → (postStage F.observation s).Carrier) :
@@ -90,7 +81,7 @@ theorem patch_flowline2_S145 (p : PersistentModelPatch F Hold start α (sourceSl
 
 end Patch
 
-theorem closed_step_S145 {P : OrientedThreeStage.{u}} {g : P.Metric} (F : GC.Interface.RawSurgery P g)
+theorem closed_step_S145 {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (Hold : FiniteVolumeHyperbolicModel.{u}) (start : ℝ) (hstart : 0 < start)
     (mold : ∀ t : ℝ, start ≤ t → Hold.Carrier → (postStage F.observation t).Carrier)
     (α : ℝ → ℝ) (Ω : TopologicalSpace.Opens (ℝ × Hold.Carrier))
@@ -191,4 +182,4 @@ theorem closed_step_S145 {P : OrientedThreeStage.{u}} {g : P.Metric} (F : GC.Int
   rw [← hz]
   exact (liftMap_map_eq_mold_S145 p τs hsab hss p.mem_neighborhood).symm
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

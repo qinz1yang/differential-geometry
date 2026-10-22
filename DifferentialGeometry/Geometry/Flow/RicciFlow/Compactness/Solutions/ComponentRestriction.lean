@@ -2,8 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.OpenRe
 import DifferentialGeometry.Geometry.Geodesic.Naturality.OpenSubtype
 import DifferentialGeometry.Topology.Manifold.ConnectedComponent
 
-
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
@@ -17,7 +16,7 @@ open DifferentialGeometry.CheegerGromovCompactness
 
 open DifferentialGeometry.Integral.Measure
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -276,4 +275,4 @@ theorem forward_of_comp
     (compRestrict_pde (I := I) g₂ p h2pde)
     (compRestrict_initial (I := I) g₁ g₂ p a h₀) t ht
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

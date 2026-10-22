@@ -6,16 +6,6 @@ import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.BoundedCoefficien
 import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.BoundedGauge
 import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.WeakGaugeApproximation
 
-/-!
-# O-MY-R3B port 2/4：去 minimizer 的 `RegularCollisionContact`
-
-W8 `Plateau/Embeddedness/RegularCollisionContact.lean` 的 port：`hu : IsMorreyDisk g γ u` →
-`hsmI`、`hconfI`、`hharmI`（只用到这三个 field），其余结论与证明逐字不变；
-改名 `morrey_regular_collision_X` → `confHarm_X_R3B`。四个原 source body 的分段保留。
--/
-
--- O-MY-R3B port (orig. ActualMorreyIsothermalContact): IsMorreyDisk -> 3 fields
-
 set_option autoImplicit false
 
 noncomputable section
@@ -26,9 +16,6 @@ open DifferentialGeometry.Tensor.Coordinates
 open DifferentialGeometry.Geometry.Riemannian.Geodesic
 open scoped Topology ContDiff Manifold Interval
 
-/-- The same original Morrey graph-height difference admits a local full scalar
-Laplacian equation. This changes only scalar graph coordinates and retains both
-lower-order terms and the exact zero-set image equation. -/
 theorem CuspIncompressibility.ConsumerAudit.confHarm_isothermal_height_difference_with_contact_R3B
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] {M : Type*} [TopologicalSpace M]
@@ -140,9 +127,7 @@ theorem CuspIncompressibility.ConsumerAudit.confHarm_isothermal_height_differenc
     fun y hy => ⟨(hpde y hy).1, hEq y hy⟩, hep, heO, he0, he, hei, hlam, hlampos,
     hv0, hDv0, hv, hB, hq, hpdeIso, hmap, hzeros⟩
 
-end -- original module scope boundary
-
--- O-MY-R3B port (orig. ActualMorreyAugmentedContact): IsMorreyDisk -> 3 fields
+end
 
 set_option autoImplicit false
 
@@ -154,9 +139,6 @@ open DifferentialGeometry.Tensor.Coordinates
 open DifferentialGeometry.Geometry.Riemannian.Geodesic
 open scoped Topology ContDiff Manifold Interval ComplexConjugate
 
-/-- The literal isothermal height difference of the original Morrey disk supplies
-an augmented first-order equation and a local differential inequality at contact.
-This preserves the original scalar equation, coordinates, and zero-set transport. -/
 theorem CuspIncompressibility.ConsumerAudit.confHarm_augmented_height_difference_with_contact_R3B
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] {M : Type*} [TopologicalSpace M]
@@ -267,9 +249,7 @@ theorem CuspIncompressibility.ConsumerAudit.confHarm_augmented_height_difference
   · intro y _
     exact Analysis.planarGradientSection_eq_zero_iff v y
 
-end -- original module scope boundary
-
--- O-MY-R3B port (orig. ActualMorreyBoundedGaugeContact): IsMorreyDisk -> 3 fields
+end
 
 set_option autoImplicit false
 
@@ -300,7 +280,6 @@ private theorem small_ball_pair_coefficient_data
   · nlinarith
   · exact (hK.comp measurable_subtype_coe).aestronglyMeasurable
   · exact Eventually.of_forall fun z => hbound z
-
 
 private theorem pair_bounded_gauge_contact_data
     {T : Set ℂ} {C : ℝ} {Z : ℂ → ℂ × ℂ}
@@ -352,10 +331,6 @@ private theorem pair_bounded_gauge_contact_data
   exact ⟨R, hR, hRT, hk, K, hKmeas, hKeq, hKbound, hKzero,
     P, hnear, hunit, hH0, hweak⟩
 
-
-/-- The same augmented Morrey section supplies the actual bounded measurable
-gauge data on a smaller disk. The constructed unit gauge uses that same coefficient
-and satisfies its literal weak equation; no gauge differentiability is assumed. -/
 theorem CuspIncompressibility.ConsumerAudit.confHarm_bounded_gauge_with_contact_R3B
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] {M : Type*} [TopologicalSpace M]
@@ -477,9 +452,7 @@ theorem CuspIncompressibility.ConsumerAudit.confHarm_bounded_gauge_with_contact_
       hv0, hDv0, hv, hB, hq, hpde, hmap, hzeros, hZ0, hZ, hlinear, hconjugate, hsystem, hzero,
       T, C, hTo, h0T, hTe, hC, hbound, hgauge⟩
 
-end -- original module scope boundary
-
--- O-MY-R3B port (orig. ActualMorreyWeakInverseGaugeContact): IsMorreyDisk -> 3 fields
+end
 
 set_option autoImplicit false
 
@@ -491,9 +464,6 @@ open DifferentialGeometry.Tensor.Coordinates
 open DifferentialGeometry.Geometry.Riemannian.Geodesic
 open scoped Topology ContDiff Manifold Interval ComplexConjugate
 
-/-- The same actual Morrey graph section and same bounded integral gauge satisfy
-weak inverse-gauge cancellation. Every original graph, metric, scalar PDE and
-zero-set conclusion is retained in the same existential tuple. -/
 theorem CuspIncompressibility.ConsumerAudit.confHarm_weak_inverse_gauge_with_contact_R3B
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] {M : Type*} [TopologicalSpace M]
@@ -643,5 +613,4 @@ theorem CuspIncompressibility.ConsumerAudit.confHarm_weak_inverse_gauge_with_con
       T, C, hTo, h0T, hTe, hC, hbound, R, hR, hRT, hk, K, hKmeas, hKeq,
       hKbound, hKzero, P, hnear, hunit, hH0, hrep, hPunit, hweak, hcontinuous, hintegral⟩
 
-end -- original module scope boundary
-
+end

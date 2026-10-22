@@ -1,30 +1,6 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStagePerturbedRows
 import DifferentialGeometry.Geometry.Fibration.ActualStagePlaneTypes
 
-/-!
-# CFS10 on the native output: the global buffered graph certificate and its consequences
-
-Blueprint `master207B.tex`, CFS10 (`cor:fibration-full-tube-from-buffered-graphs`, B:2353–2390).
-The "single smooth embedded `k`-manifold `W`" is the zero set `W = O.Z` of a native output
-`O : Cfs15StageOutput` (CFS13–CFS14's construction; on the actual stage clouds `O` comes from
-`cfs14_row_CFSA` / `cfs15_row_CFSA` or the slots of `Gaf02Chain`). With `a = ε/3`, `R = r_x`, `m = K`:
-
-* the row's hypotheses hold for this `W`: (GB) `‖D^q g_x‖ ≤ a r_x^{1−q}` (`q ≤ K + 1`) for the graph
-  over `B_{L_x}(0, 4r_x)`, `G_x ⊆ W` and (IS) `W ∩ B(x, 3r_x) = G_x ∩ B(x, 3r_x)` (restriction of CFS13's
-  graph, as in CFS14's proof);
-* its conclusions: `W ∩ N_r(S)` properly embedded in `N_r(S)`; one smooth nearest-point submersion
-  `P : N_r(S) → W`; CFS09's scaled estimates relative to `P_{A_x}` on every `B(x, r_x)` (`|P − π| ≤ 3aR`,
-  `‖DP − π‖ ≤ 8a`, `‖D^q(P − π)‖ ≤ c_q a R^{1−q}` with `c_q = 1`); and on `W ∩ B(x, r_x)` the normal
-  projectors are within `2a` of `P_x` (new: the tangent space of `W` is the graph of `Dg_x`).
-
-* `norm_starProjection_sub_le_two_mul_CFSA`: two one-sided `a`-bounds give `‖π_R − π_L‖ ≤ 2a`.
-* `Cfs15StageOutput.graph_tangent_CFSA`: `u + Dg_x(t)u ∈ T_wW` at a graph point `w ∈ Ω`.
-* `Cfs15StageOutput.cfs10_normal_CFSA`: the `2a` normal clause.
-* `Cfs15StageOutput.cfs10_row_CFSA`: the whole row (certificate + conclusions) on `W = O.Z`.
-* Consumer `cfs10_firstStagePlanes_normal_CFSA`: on the actual first stage cloud with the enhanced
-  plane witness (dimension from `A.dimension`), the `2a` normal clause for any native output.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -32,14 +8,12 @@ noncomputable section
 open Set Metric Filter DifferentialGeometry.Analysis
 open scoped ContDiff Manifold Topology InnerProductSpace
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 section Gap
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
 
-/-- **Two one-sided bounds give the projector gap `2a`** (the two-term identity of CFS03 / CFS10):
-`π_R − π_L = (I − π_L)π_R − π_L(I − π_R)`. -/
 theorem norm_starProjection_sub_le_two_mul_CFSA (L R : Submodule ℝ H) [L.HasOrthogonalProjection]
     [R.HasOrthogonalProjection] {a : ℝ} (ha : 0 ≤ a)
     (hR : ∀ v ∈ R, ‖v - L.starProjection v‖ ≤ a * ‖v‖)
@@ -83,7 +57,6 @@ theorem norm_starProjection_sub_le_two_mul_CFSA (L R : Submodule ℝ H) [L.HasOr
     _ ≤ a * ‖z‖ + a * ‖z‖ := add_le_add h1 h2
     _ = 2 * a * ‖z‖ := by ring
 
-/-- For `t ∈ L` and `n ∈ Lᗮ`, `‖t‖ ≤ ‖t + n‖`. -/
 theorem norm_le_norm_add_orthogonal_CFSA (L : Submodule ℝ H) {t n : H} (ht : t ∈ L)
     (hn : n ∈ Lᗮ) : ‖t‖ ≤ ‖t + n‖ := by
   have h := norm_add_sq_eq_norm_sq_add_norm_sq_real (Submodule.inner_right_of_mem_orthogonal ht hn)
@@ -99,9 +72,6 @@ variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDim
 
 namespace Cfs15StageOutput
 
-/-- **The tangent space of `W` contains the graph of `Dg_x`.** At a graph point
-`w = x + (t₀, g_x t₀) ∈ Ω` (`|t₀| < 4ε⁻¹r_x`), every `u + Dg_x(t₀)u` (`u ∈ L_x`) lies in the range of
-`Da(w)`: `a ∘ γ = γ` near `t₀` for `γ(t) = x + (t, g_x t)` (retraction on `W ∩ Ω`). -/
 theorem graph_tangent_CFSA (O : Cfs15StageOutput k K ε cw S T r P) (x : S) {t₀ : P x}
     (ht₀ : t₀ ∈ ball (0 : P x) (4 * ε⁻¹ * r x))
     (hw : (x : H) + orthogonalCoordinateSum (P x) (t₀, O.g x t₀) ∈ cfs15Omega_C15 S r)
@@ -132,9 +102,6 @@ theorem graph_tangent_CFSA (O : Cfs15StageOutput k K ε cw S T r P) (x : S) {t�
   rw [h]
   rfl
 
-/-- **CFS10's normal clause on `W = O.Z`**: for planes of dimension `k`, on `W ∩ B(x, r_x)` the
-normal projectors are within `2a = 2ε/3` of `P_x` (the tangent space IS the graph of `Dg_x`,
-`‖Dg_x‖ ≤ a`, and the two-term identity). -/
 theorem cfs10_normal_CFSA (O : Cfs15StageOutput k K ε cw S T r P)
     (hdim : ∀ x ∈ S, Module.finrank ℝ (P x) = k) (x : S) (z : O.Z)
     (hz : (z : H) ∈ ball (x : H) (r x)) :
@@ -165,7 +132,6 @@ theorem cfs10_normal_CFSA (O : Cfs15StageOutput k K ε cw S T r P)
     rw [← hzt, hTS] at h
     exact h
   have ha : 0 ≤ ε / 3 := by positivity
-  -- one-sided bound from `L_x`
   have hL : ∀ u ∈ P x, ‖u - (actualZeroSetTangentSpace k O.Z z).starProjection u‖ ≤
       ε / 3 * ‖u‖ := by
     intro u hu
@@ -180,7 +146,6 @@ theorem cfs10_normal_CFSA (O : Cfs15StageOutput k K ε cw S T r P)
           rfl
       _ ≤ ‖fderiv ℝ (O.g x) t₀‖ * ‖(⟨u, hu⟩ : P x)‖ := (fderiv ℝ (O.g x) t₀).le_opNorm _
       _ ≤ ε / 3 * ‖u‖ := mul_le_mul_of_nonneg_right hDg (norm_nonneg _)
-  -- the tangent space is the graph of `Dg`
   let Gr : P x →ₗ[ℝ] H := (P x).subtype + (P x)ᗮ.subtype ∘ₗ (fderiv ℝ (O.g x) t₀).toLinearMap
   have hGr : ∀ u : P x, Gr u = (u : H) + (fderiv ℝ (O.g x) t₀ u : H) := fun _ => rfl
   have hGrinj : Function.Injective Gr := by
@@ -197,7 +162,6 @@ theorem cfs10_normal_CFSA (O : Cfs15StageOutput k K ε cw S T r P)
   have hGreq : LinearMap.range Gr = actualZeroSetTangentSpace k O.Z z :=
     Submodule.eq_of_le_of_finrank_le hle
       (by rw [hfin, LinearMap.finrank_range_of_inj hGrinj, hdim x x.2])
-  -- one-sided bound from the tangent space
   have hR : ∀ v ∈ actualZeroSetTangentSpace k O.Z z, ‖v - (P x).starProjection v‖ ≤
       ε / 3 * ‖v‖ := by
     intro v hv
@@ -223,14 +187,6 @@ theorem cfs10_normal_CFSA (O : Cfs15StageOutput k K ε cw S T r P)
   rw [heq, norm_neg]
   exact hgap
 
-/-- **CFS10 on `W = O.Z`** (`a = ε/3`, `R = r_x`, `m = K`; planes of dimension `k`). The row's
-hypotheses hold for this single `W`: the graph `g_x` over `B_{L_x}(0, 4r_x)` is smooth with (GB)
-`‖D^q g_x‖ ≤ a r_x^{1−q}` (`q ≤ K + 1`), `G_x ⊆ W`, and (IS) `W ∩ B(x, 3r_x) = G_x ∩ B(x, 3r_x)`.
-Its conclusions: `W ∩ N_r(S)` is properly embedded in `N_r(S)`; `p : N_r(S) → W` is ONE smooth
-nearest-point submersion (unique nearest points in the whole `W`); on every `B(x, r_x)`, with
-`P = ι ∘ p = O.ambient`, CFS09's estimates `|P − P_{A_x}| ≤ 3aR`, `‖DP − π‖ ≤ 8a` and
-`‖D^q(P − P_{A_x})‖ ≤ c_q a R^{1−q}` (`2 ≤ q ≤ K`, `c_q = 1`); and on `W ∩ B(x, r_x)` the normal
-projectors are within `2a` of `P_x`. -/
 theorem cfs10_row_CFSA (O : Cfs15StageOutput k K ε cw S T r P)
     (hdim : ∀ x ∈ S, Module.finrank ℝ (P x) = k) :
     (∀ x : S,
@@ -294,9 +250,9 @@ end Cfs15StageOutput
 
 end Output
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry
 
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -308,7 +264,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-- The model metrics of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instMetricNC14G_CFSA {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X]
     {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -320,7 +275,6 @@ local instance instMetricNC14G_CFSA {X : Type} [MetricSpace X] [ChartedSpace E3 
       V vs ζ Λz) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instChartedNC14G_CFSA {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X]
     {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -332,7 +286,6 @@ local instance instChartedNC14G_CFSA {X : Type} [MetricSpace X] [ChartedSpace E3
       V vs ζ Λz) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instMetricCC14G_CFSA {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X]
     {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -344,10 +297,6 @@ local instance instMetricCC14G_CFSA {X : Type} [MetricSpace X] [ChartedSpace E3 
       V vs ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- **Consumer: CFS10's `2a` normal clause on the actual first stage cloud**: for the enhanced
-first-stage plane witness `A` (planes of dimension `2` on `S₁`) and any native output `O` on `S₁` with
-radius `Σρ(A.rsel x₀ x)` and plane `A.plane` (e.g. from `cfs15_firstStagePlanes_CFSA`), the normal
-projectors of `W = O.Z` on `W ∩ B(x, r_x)` are within `2ε/3` of `P_x`. -/
 theorem cfs10_firstStagePlanes_normal_CFSA {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X]
     {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}

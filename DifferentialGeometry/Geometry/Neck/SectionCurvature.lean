@@ -13,7 +13,7 @@ open Set Manifold
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private local instance : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin (2 + 1))) = 2 + 1) := ⟨by simp⟩
 
@@ -51,7 +51,6 @@ theorem NormalizedNeck.metricRm04_chart_horizontal_pos
   rw [heq] at hpos
   erw [metricRm04StandardAt_localPullMetric, metricRmStandard_scale] at hpos
   exact (mul_pos_iff_of_pos_left N.scale_pos).mp hpos
-
 
 private def neckCentralSection (hδ : 0 < δ) (y : Sphere 2) : neckBuffer δ :=
   ⟨(y, 0), by have := inv_pos.mpr hδ; constructor <;> linarith⟩
@@ -112,7 +111,6 @@ theorem NormalizedNeck.exists_metricRm04_centralSphere_pos
     (mfderiv (𝓡 2) ThreeModel (N.chart ∘ F) y (basis i))
   rw [hd, hd]
   exact hpos
-
 
 theorem NormalizedNeck.metricRm04_chart_lower_bound_of_normalized
     (N : NormalizedNeck g δ k) (x : neckBuffer δ) (c : ℝ)
@@ -242,12 +240,12 @@ theorem NormalizedNeck.metricRm04_centralSphere_lower_bound
   have heq : (1 / 16 : ℝ) * N.scale = N.scale / 16 := by ring
   simpa only [heq] using h
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private instance : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 
@@ -353,4 +351,4 @@ theorem SpatialNeck.metricRm04_section_lower_bound
   erw [hd, hd]
   exact metricRm04_map_horizontal_lower_bound nk heps x u v
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

@@ -1,34 +1,16 @@
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainCoverAtOCL
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainRowsAtDRU74LND
 
-/-!
-# Draft 74 CL1, G4b: rows of the chain outputs at `D_R`, with the value rows and the register
-
-Lane O-CL1 (`_OCL`), group G4b. CL1 (`closed_rows_of_chain_outputs74`, revised) at the produced
-cut choice `D_R = S.goodCut_OCL B hT hεr`, on the produced stage geometry
-`P = S.closedStagesAt_OCL B hT hεr A zero` (G3a), with the remainder exit's cover produced (G4a):
-
-* **`remainingActualRowExitsU74_of_parts_OCL`**: `Hrows` at `D_R` from the RESIDUAL inputs only —
-  the zero exit, S-JUNCTIONS' slim exits `SlimExit74` on `P`, the edge exit, the circle facts,
-  the junction face and rim / corner facts (FDC04's cover is produced);
-* **`closed_rows_values_at_OCL`**: S-LANDING2 G5's `closed_rows_values_atDR_U74` fed with it:
-  `Rw : FC39RowsV2 W ∅` linked at `D_R` (revised table), G14's value rows on `W`, the
-  `transport_R74` identities, and GROUP G's certificate;
-* **`register_yields_closed_rows_at_OCL`**: on the register's sources (S-REG-NUM's numerics
-  record `N` and member facts), for every bases object, the residual inputs on the produced
-  stage geometry give the linked rows at `D_R` and the certificate.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry GC.Endpoint GC.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Analysis
 open DifferentialGeometry.Topology.Manifold
-open GC.GraphManifold GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -47,7 +29,6 @@ variable (S : ClosedChainEZRowsSource_RGC K R M δ εr Λz) (B : ClosedBases74 S
   (hT : ClosedStrategyBelowV4 T (closedStrategyCompleteV4C (earlyDataSharedV4 K)))
   (hεr : εr < 1 / 2) (A : SmoothStageBases74 S) (zero : ZSP02SmoothExit74 S)
 
-/-- **`Hrows` at `D_R` from the residual inputs** (FDC04's cover produced by G4a). -/
 theorem remainingActualRowExitsU74_of_parts_OCL
     (X : SlimExit74 (S.closedStagesAt_OCL B hT hεr A zero).A
       (S.closedStagesAt_OCL B hT hεr A zero).cut)
@@ -64,8 +45,6 @@ theorem remainingActualRowExitsU74_of_parts_OCL
     (S.zsp04ExitAt_OCL B hT hεr A zero X) edge
     (S.fdc03RemainderAt_OCL B hT hεr A zero edge cf) faces rims
 
-/-- **CL1 at `D_R` with the value rows** (S-LANDING2 G5 `closed_rows_values_atDR_U74`): the rows
-linked at `D_R`, G14's value rows on `W`, the transport identities and the certificate. -/
 theorem closed_rows_values_at_OCL (Htail : ClosedFdcFacts74 (S.goodCut_OCL B hT hεr))
     (X : SlimExit74 (S.closedStagesAt_OCL B hT hεr A zero).A
       (S.closedStagesAt_OCL B hT hεr A zero).cut)
@@ -114,9 +93,6 @@ end At
 
 end ClosedChainEZRowsSource_RGC
 
-/-- **CL1 / gate 1A on the register's sources** (S-REG-NUM's numerics record `N` and member facts;
-S-LANDING2 G5's register plumbing): for every bases object `B` and every `A`, the residual inputs
-on the produced stage geometry at `D_R` give rows linked at `D_R` and GROUP G's certificate. -/
 theorem register_yields_closed_rows_at_OCL (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ x, 0 < x → 0 < A x) (Wseq : ℕ → CompactCarrier.{0})
     (gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier)

@@ -1,22 +1,13 @@
-import
-DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeCutCapPresentationProducts
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeCutCapPresentationProducts
 import DifferentialGeometry.Topology.ThreeManifold.CutCap
-
-/-!
-# Protected cut-cap presentation data with independent profiles and support
-
-Every actual capped component receives a presentation. Protected seams have complete source
-ledgers, while the full surviving enumeration includes unprotected seams. All passive pieces
-have actual positive compact maps; new pieces have strict planar product certificates.
--/
 
 set_option autoImplicit false
 noncomputable section
-open Set Function GC.Topology
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open Set Function DifferentialGeometry.Topology
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 universe u
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 structure RelativeCapNativeProduct {W : CompactCarrier.{u}} {kind : CarrierModel}
     (S : EmbeddedCutSystem W kind) (i : Fin S.count) (k : ℕ) where
@@ -107,4 +98,4 @@ structure ControlledCapPresentation {M : ConnectedClosedOrientedManifold.{u} 3}
     ((presentation c).cutMap z).val = X.capping.coreInclusion x →
       x.val ∈ T.cutMap '' (T.components.piece (origin c i) : Set T.cutCarrier.Carrier)
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

@@ -5,27 +5,16 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.TimeSmoothingP
 
 set_option autoImplicit false
 
-/-! # CH12-S115 G2: the NEW half of `hflow` for `r ≤ t` in ONE dyadic window `j` (the same-window case)
-
-With `x s = smoothedPhysicalMap_CX5 H T hT θ f E s base = f j s (E j (θ (s / (2^j T)), base))` for `s` in
-window `j` (`smoothedPhysicalMap_eq_S115`), put `p := E j (θ_t, base)` (`θ_t = θ (t / (2^j T))`).  Then
-* the flow-line of `x t` back to time `r` is `s ↦ f j s p` (new data are time-independent in the model), and it is
-  lifted at EVERY `s` of the window (`hlift` = S8 conjunct 16 at the fixed point `p ∈ B(4 ρ_j)`), with value
-  `f j t p = x t` at `s = t` — this is the input of `flowline_unique_Icc_S115` (G1);
-* the two `C¹` pieces of `hflow` (new track): `γ₁` = the `E_j`-segment from `E j (θ_r, base)` to `p`, `γ₂` constant
-  at `p`; both in `B(4 ρ_j)` with `h`-speed² `≤ η_j²` (`eseg_path_ball_S101`).
-The 2-window case (`r` in window `j`, `t` in window `j+1`) additionally needs `p ∈ B(2ρ_j)` (seam `hend`), see the
-HANDOVER (`E_{j+1}(θ_t, base) ∈ B(2ρ_j)` is NOT a consequence of the S8 list). -/
 noncomputable section
 open Set Filter Topology DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
-open Manifold GC.LongTime
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
+open Manifold DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 theorem smoothedPhysicalMap_eq_S115 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} (H : FiniteVolumeHyperbolicModel.{u}) {T : ℝ} (hT : 0 < T)
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} (H : FiniteVolumeHyperbolicModel.{u}) {T : ℝ} (hT : 0 < T)
     (θ : ℝ → ℝ)
     (f : (j : ℕ) → (t : ℝ) → t ∈ Icc (2 ^ j * T) (2 ^ (j + 1) * T) → H.Carrier →
       (postStage F.observation t).Carrier)
@@ -36,7 +25,7 @@ theorem smoothedPhysicalMap_eq_S115 {P : OrientedThreeStage.{u}} {g : P.Metric}
   rfl
 
 theorem newside_same_window_S115 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) {T : ℝ} (hT : 0 < T)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) {T : ℝ} (hT : 0 < T)
     (θ : ℝ → ℝ) (hθ : ∀ s, θ s ∈ Icc (0 : ℝ) 1)
     (f : (j : ℕ) → (t : ℝ) → t ∈ Icc (2 ^ j * T) (2 ^ (j + 1) * T) → H.Carrier →
       (postStage F.observation t).Carrier)
@@ -110,4 +99,4 @@ theorem newside_same_window_S115 {P : OrientedThreeStage.{u}} {g : P.Metric}
     exact ⟨n, first, last, ordered, a, b, has, hsb, hb, stages, φ (E j (μt, H.basepoint)),
       fun r' hr' hrW => hφ r' hr' hrW _ hp⟩
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

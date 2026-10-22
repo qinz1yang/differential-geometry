@@ -3,22 +3,13 @@ import DifferentialGeometry.Geometry.Curvature.RiemannRicciNorm
 
 set_option autoImplicit false
 
-/-!
-# CH12-S70 / G2a: vector defect `|2 t Ric + g| ≤ η g` gives `|Rm| ≤ 189 / t`
-
-Polarisation: if `|Ric(V,V)| ≤ c g(V,V)` for all `V` at `x` (dimension 3), the components of `Ric` in a
-`g`-orthonormal basis are `≤ c`, so `|Ric| ≤ 3 c` (`sqrt_normSq0S_le_card_of_component_bound`), and
-`|Rm| ≤ 63 |Ric|` (`sqrt_normSq_metricRm04_le_ricci_three`).  With `c = (1 + η)/(2 t) ≤ 1 / t` this is the
-`riemannNorm ≤ K0 / t` hypothesis (`K0 = 189`) of `tracked_survives_event_of_good_S70`.
--/
-
 noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Tensor0SBundle
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
+  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u v
 
@@ -85,7 +76,6 @@ theorem sqrt_normSq0S_ricci_le_of_quad_S70 {P : OrientedThreeStage.{u}} (g : P.M
     rw [show (9 : ℝ) = 3 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]
   rwa [h9] at h
 
-/-- `|Ric(V,V) + g(V,V)/(2t)| ≤ (η/(2t)) g(V,V)` for all `V` and `η ≤ 1` give `|Rm| ≤ 189 / t`. -/
 theorem sqrt_normSq0S_rm_le_of_defect_S70 {P : OrientedThreeStage.{u}} (g : P.Metric)
     (x : P.Carrier) {t η : ℝ} (ht : 0 < t) (hη : η ≤ 1)
     (hdef : ∀ V : TangentSpace ThreeModel x,
@@ -109,7 +99,6 @@ theorem sqrt_normSq0S_rm_le_of_defect_S70 {P : OrientedThreeStage.{u}} (g : P.Me
   calc Real.sqrt (normSq0S g x 4 (metricRm04 g x)) ≤ 63 * (3 * (1 / t)) := hthree.trans (by linarith)
     _ = 189 / t := by ring
 
-/-- Flow form: the vector defect at `(t, z)` bounds `G.riemannNorm t z`. -/
 theorem riemannNorm_le_of_defect_S70 {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s)
     {t η : ℝ} (z : P.Carrier) (ht : 0 < t) (hη : η ≤ 1)
     (hdef : ∀ V : TangentSpace ThreeModel z,
@@ -118,8 +107,6 @@ theorem riemannNorm_le_of_defect_S70 {P : OrientedThreeStage.{u}} {a s : ℝ} (G
     G.riemannNorm t z ≤ 189 / t :=
   sqrt_normSq0S_rm_le_of_defect_S70 (G.flow.base.metric t) z ht hη hdef
 
-/-- **Closed step at an event time, defect form (no Riemann norm in the hypotheses).**  The Weak bound is
-the vector LTF03 defect `≤ η ≤ 1` at every tracked point for times `[a', τ)`; `|Rm| ≤ 189/t` is derived. -/
 theorem tracked_survives_event_of_defect_S70 (K : ObservedHistory.{u}) {i : Fin K.eventCount}
     {pr : CutoffParameters} (R : GeometricCutoffRecord K i pr) {Λ η : ℝ}
     (hΛ : 1 ≤ Λ) {a' : ℝ} (ha' : a' ∈ Ico (K.time i.castSucc) (K.time i.succ)) (ha0 : 0 < a')
@@ -151,4 +138,4 @@ theorem tracked_survives_event_of_defect_S70 (K : ObservedHistory.{u}) {i : Fin 
     (fun z hz t ht => riemannNorm_le_of_defect_S70 _ z (ha0.trans_le ht.1) hη (hdef z hz t ht))
     hx₀ hz₀ hη (hdef z₀ ⟨x₀, hx₀, hz₀⟩ · ·)
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

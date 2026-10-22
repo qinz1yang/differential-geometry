@@ -185,7 +185,7 @@ end DifferentialGeometry
 
 namespace DifferentialGeometry.Geometry.Hyperbolic
 
-open GC.Endpoint Horospherical
+open DifferentialGeometry.Topology.ThreeManifold Horospherical
 
 variable {E K N : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace K]
@@ -195,7 +195,7 @@ variable {E K N : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 private theorem exists_hyperbolicCusp_of_horospherical_cover
     (g : SmoothRiemannianMetric I N) (f : CuspHalfSpace → N)
     (hf : Manifold.IsImmersion halfCollarModel I ∞ f)
-    (c : Horizontal 2 → Torus)
+    (c : Horizontal 2 → Topology.Torus)
     (hc : IsLocalDiffeomorph 𝓘(ℝ, Horizontal 2) torusModel ∞ c)
     (hsurj : Function.Surjective c)
     (G : Hyperboloid (EuclideanSpace ℝ (Fin 3)) → N)
@@ -211,7 +211,7 @@ private theorem exists_hyperbolicCusp_of_horospherical_cover
       f (c x, r) = G ((Hyperboloid.horosphericalLogDiffeomorph 2).symm
         (x, (1 / 2) * r.val 0 + b))) :
     ∃ C : HyperbolicCusp,
-      (∀ (x : Torus) (v w : TangentSpace torusModel x),
+      (∀ (x : Topology.Torus) (v w : TangentSpace torusModel x),
         C.torusMetric.inner x v w = g.inner (f (x, halfZero))
           (mfderiv halfCollarModel I f (x, halfZero) (v, 0))
           (mfderiv halfCollarModel I f (x, halfZero) (w, 0))) ∧
@@ -347,7 +347,7 @@ end DifferentialGeometry.Hyperboloid
 
 namespace DifferentialGeometry.Geometry.Hyperbolic
 
-open GC.Endpoint Horospherical
+open DifferentialGeometry.Topology.ThreeManifold Horospherical
 
 variable {E K N : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace K]
@@ -357,7 +357,7 @@ variable {E K N : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 private theorem exists_hyperbolicCusp_of_upper_halfSpace_cover
     (g : SmoothRiemannianMetric I N) (f : CuspHalfSpace → N)
     (hf : Manifold.IsImmersion halfCollarModel I ∞ f)
-    (c : Horizontal 2 → Torus)
+    (c : Horizontal 2 → Topology.Torus)
     (hc : IsLocalDiffeomorph 𝓘(ℝ, Horizontal 2) torusModel ∞ c)
     (hsurj : Function.Surjective c)
     (F : DifferentialGeometry.Hyperbolic.HUpper 3 → N)
@@ -373,7 +373,7 @@ private theorem exists_hyperbolicCusp_of_upper_halfSpace_cover
       f (c x, r) = F ((HyperbolicAction.poMulAction (Nat.le_add_left 1 2)).smul a⁻¹
         (ofCoords x (Real.exp ((1 / 2) * r.val 0 + b)) (Real.exp_pos _)))) :
     ∃ C : HyperbolicCusp,
-      (∀ (x : Torus) (v w : TangentSpace torusModel x),
+      (∀ (x : Topology.Torus) (v w : TangentSpace torusModel x),
         C.torusMetric.inner x v w = g.inner (f (x, halfZero))
           (mfderiv halfCollarModel I f (x, halfZero) (v, 0))
           (mfderiv halfCollarModel I f (x, halfZero) (w, 0))) ∧
@@ -408,7 +408,7 @@ open CuspCrossSections (endStabilizer)
 open Horospherical (Horizontal)
 open HorosphereProjection (quotientHorosphereCoordinates)
 open Geometry.Hyperbolic
-open GC.Endpoint
+open DifferentialGeometry.Topology.ThreeManifold
 
 private local instance {m : ℕ} (Δ : Subgroup (PO (m + 1) 1)) :
     MulAction Δ (HUpper (m + 1)) :=
@@ -453,7 +453,7 @@ theorem exists_hyperbolicCusp_horoballCylinderMap_at_depth
       4 * Hyperboloid.riemannianMetric.inner ((Hyperboloid.hUpperDiffeomorph 3) p)
         (mfderiv (𝓡 3) (𝓡 3) (Hyperboloid.hUpperDiffeomorph 3) p v)
         (mfderiv (𝓡 3) (𝓡 3) (Hyperboloid.hUpperDiffeomorph 3) p w))
-    (F : Diffeomorph torusModel 𝓘(ℝ, Fin 2 → ℝ) Torus S ∞)
+    (F : Diffeomorph torusModel 𝓘(ℝ, Fin 2 → ℝ) Topology.Torus S ∞)
     (a : PO 3 1)
     (ha : (HyperbolicBoundary.poBoundaryMulAction (Nat.le_add_left 1 2)).smul a ξ.val =
       MobiusBoundary.ptInfty)
@@ -462,7 +462,7 @@ theorem exists_hyperbolicCusp_horoballCylinderMap_at_depth
       e (D.horoballCylinderMap hΓ ξ
         (F p.1, ⟨R + p.2.val 0 / 2, add_nonneg hR.le (div_nonneg p.2.property (by norm_num))⟩))
     ∃ C : HyperbolicCusp,
-      (∀ (x : Torus) (v w : TangentSpace torusModel x),
+      (∀ (x : Topology.Torus) (v w : TangentSpace torusModel x),
         C.torusMetric.inner x v w = H.metric.inner (f (x, halfZero))
           (mfderiv halfCollarModel (𝓡 3) f (x, halfZero) (v, 0))
           (mfderiv halfCollarModel (𝓡 3) f (x, halfZero) (w, 0))) ∧
@@ -476,7 +476,7 @@ theorem exists_hyperbolicCusp_horoballCylinderMap_at_depth
     HorosphereProjection.isLocalDiffeomorph_quotientHorosphereCoordinates
       P ξ.val (CuspCrossSections.horospherical_endStabilizer
         (Nat.le_add_left 1 2) Γ hΓ (D.region_nonempty ξ)) (D.level ξ) a ha
-  let c : Horizontal 2 → Torus := F.symm ∘ q
+  let c : Horizontal 2 → Topology.Torus := F.symm ∘ q
   have hc : IsLocalDiffeomorph 𝓘(ℝ, Horizontal 2) torusModel ∞ c :=
     isLocalDiffeomorph_comp F.symm.isLocalDiffeomorph hq
   have hs : Function.Surjective c :=

@@ -1,11 +1,5 @@
 import DifferentialGeometry.Geometry.MinimalSurface.Width.Family
 
-
-
-
-
-
-
 noncomputable section
 
 open Set Function ContinuousMap Manifold DifferentialGeometry
@@ -18,7 +12,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
   [CompactSpace M] [T3Space M] [Nonempty M] [PreconnectedSpace M]
   {n : ℕ}
-
 
 def classFamilyMaxima (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (e : M → EuclideanSpace ℝ (Fin n))
@@ -45,8 +38,6 @@ theorem classFamilyMaxima_bddBelow (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
   refine ⟨0, ?_⟩
   rintro _ ⟨Γ, _, rfl⟩
   exact regularFamilyMaximum_nonneg g e he hemb hi Γ
-
-
 
 def classWidth (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (e : M → EuclideanSpace ℝ (Fin n))
@@ -107,7 +98,6 @@ theorem exists_regularFamily_maximum_lt (g : SmoothRiemannianMetric 𝓘(ℝ, E)
       classWidth g e (he.of_le (by exact_mod_cast le_top)) hemb ξ + ε by linarith)
   exact ⟨Γ, hΓ, ha⟩
 
-
 def constantRegularSphereFamily (e : M → EuclideanSpace ℝ (Fin n))
     (he : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) 1 e)
     (q : M) : regularSphereFamily e he :=
@@ -122,7 +112,6 @@ theorem constantRegularSphereFamily_mem (e : M → EuclideanSpace ℝ (Fin n))
     constantRegularSphereFamily e he q ∈ regularFamilyRepresentatives e he hemb
       (LoopFamily.nullClass q) := rfl
 
-
 theorem regularFamilyMaximum_constant (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (e : M → EuclideanSpace ℝ (Fin n))
     (he : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ e)
@@ -134,7 +123,6 @@ theorem regularFamilyMaximum_constant (g : SmoothRiemannianMetric 𝓘(ℝ, E) M
   obtain ⟨k, hk⟩ := regularFamilyMaximum_attained g e he hemb hi
     (constantRegularSphereFamily e (he.of_le (by exact_mod_cast le_top)) q)
   exact hk.symm.trans (regularLeastArea_constant g q)
-
 
 theorem classWidth_nullClass (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (e : M → EuclideanSpace ℝ (Fin n))

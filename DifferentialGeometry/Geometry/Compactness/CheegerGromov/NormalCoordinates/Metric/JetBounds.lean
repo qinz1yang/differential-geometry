@@ -2,7 +2,6 @@ import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
 import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.MetricJets
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Jacobi.JetBounds
 
-
 set_option autoImplicit false
 
 noncomputable section

@@ -1,21 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.External.StrongWindowSplicePostBC12X
 
-/-!
-# Splice, post part (C12X, S16 `hwin` far branch; O-C12X-S16J G4)
-
-`RetainedCoreHistory.exists_splicePost_C12X` (= G4e-post): after the surgery, for standard times
-`τ ∈ [0, T_t]`, the survivor pull-in `Ψ` of the deep neck of a far-early window datum reads the
-rescaled flow `q · P.gflow (t_j + τ / q)` as a metric `η`-close in `C^r` to the shrinking cylinder
-`cylFam τ` (itself as reference) on the band `|z - z_u| ≤ L` around the marked buffer point `u`;
-and the scalar curvature at `(y, t)` is `η`-close to that of the cylinder at `T_t`.
-
-Constants as in the Birth lane: the window comparison
-`exists_standard_comparison_of_cap_window_trace` (window radius `Dw + L + 3`, order `max r 2`,
-accuracy from `exists_far_window_cylinder_close_C12X`), the window model
-`window_model_metric_eq_C12X`, then `splicePost_band_points_C12X` and
-`splicePost_band_transfer_C12X` (G3) with `metric_post`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -23,11 +7,11 @@ noncomputable section
 open Set Function TopologicalSpace
 open scoped NNReal Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 universe u
 
@@ -70,11 +54,6 @@ private theorem splicePost_sign_C12X (b : Bool) :
     (if b then (1 : ℝ) else -1) ^ 2 = 1 ∧ |(if b then (1 : ℝ) else -1)| = 1 := by
   cases b <;> norm_num
 
-/-- **Splice, post part (G4e-post).**  Far-early window datum `d` (`D₀ + 1 ≤ ‖d.x‖`, standard
-time `T_t = q (t - t_j) ≤ θ₀`), deep neck `D`, survivor pull-in `Sv`, package `P`, and the
-survivor output `u, ys`: the scalar curvature at `(y, t)` is `η`-close to that of `cylFam T_t`,
-and for every `τ ∈ [0, T_t]` and buffer point `w` with `|z_w - z_u| ≤ L`, `w ∈ Sv.U` and the
-rescaled package metric pulled back by `Ψ` is `η`-close in `C^r` to `cylFam τ` (own reference). -/
 theorem exists_splicePost_C12X {θ₀ : ℝ} (hθ₀ : θ₀ < 1) (r : ℕ) {η : ℝ}
     (hη : 0 < η) {L : ℝ} (hL : 0 ≤ L) :
     ∃ D₀ : ℝ, 0 < D₀ ∧
@@ -177,7 +156,6 @@ theorem exists_splicePost_C12X {θ₀ : ℝ} (hθ₀ : θ₀ < 1) (r : ℕ) {η 
       (P'.gflow (H.time d.j.succ + τ / q))) (fun w => (Ξ w).val) hΞ' := fun τ hτ => by
     rw [hS5 τ]
     exact H.window_model_metric_eq_C12X Gk d.hl P' hts hG hL' hΞ hS1 hS2 hq hτ.1 hτ.2
-  -- the scalar clause
   have hscal : |q⁻¹ * Gk.flow.scalar t y - (1 - T)⁻¹| ≤ η := by
     have hcoreT := hcore Q T ⟨hT0, hTΘ⟩ d.x.val hxD₁ (Dw + L + 3) hfit
     obtain ⟨f, hf, -, hcl⟩ := hcoreT
@@ -223,4 +201,4 @@ theorem exists_splicePost_C12X {θ₀ : ℝ} (hθ₀ : θ₀ < 1) (r : ℕ) {η 
 
 end RetainedCoreHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

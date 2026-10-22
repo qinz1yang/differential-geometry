@@ -1,29 +1,16 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPantsGeometryClassify
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldDescentComplete
 
-/-!
-# Completeness data of the two-cone fold
-
-Lane A5 (design `docs/geometrization/handoffs/20261004-design-a5-filled-pants-assembly.md`, §3.4,
-with review 21 §4.4). The exhaustion `twoConeExhaust` of the interior of the block is the outer
-exhaustion `D.outerExhaust ‖u‖` of A4D2's `ConeFoldDescentExhaust`, read through the punctured
-chart `C.puncturedChart` (zero on the central fibres of the tubes). Pulled back by the fold it is
-`D.outerExhaust ‖f z‖` over the main domain, the same with `σ₀ z` over its mirror, and zero over
-the cone discs (`exhaustFn_of_main`, `exhaustFn_of_mirrorMain`, `exhaustFn_of_discOne`, ...), so
-it is smooth on the fold domain (`contDiffOn_exhaustFn`) and equal to the coordinate `p 1 = log y`
-high in the outer cusp (`exhaustFn_eq_cuspInf`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 open Set Complex Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold GC.Geometry
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Geometry
 open scoped Topology ComplexConjugate ContDiff Manifold
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace TwoConeFold
 
@@ -314,4 +301,4 @@ end Fold
 
 end TwoConeFold
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

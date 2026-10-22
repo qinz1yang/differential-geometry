@@ -1,34 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6GuardWireP6GW
 
-/-!
-# GUARDWIRE G2：hdistW event 全链 hseedTop 消去（O-CH11-GUARDWIRE，后缀 `_P6GW`）
-
-`hdistW_eventSlab_guarded_P6GW` = ANCHOR5 `hdistW_eventSlab_of_hgood_local_noJ10_P6AN5` 的 guarded
-孪生：
-top-anchor 半 `topAnchorInputs_guarded_P6GW`（G1，guarded 合同）→
-`hanchor0_event_of_topInputsGuarded_P6GW`
-（ShortSLT 侧由 KSWEXIT `shortSLT_guarded_C11KX` 付，无 binder）；depth 半 / `hσev` /
-`hdistW_of_firstExit_P6DW`
-合成逐字。**结论 = `hdistW` 槽逐字（event 支）**。
-
-**binder 增减表（相对 ANCHOR5 event 全链）**：−1 `hseedTop`（BLOCKED → 消去）；+1 `0 ≤ C2g`（hgood witness 梯度常数
-的符号，平凡常数条件，`localPropagationRadius_pos` 需要）。K0 `hsmall / hclock / hRr`、`hwin`、`hpin`、`hL` 原表已有，
-现在同时供 P6DW 与 point-anchor。净变化：hseedTop → `0 ≤ C2g`。
-
-**剩余 binder 表（event 支，诚实口径）**：`hslabSel`（J10 残余，见下段）；`hdepthA`（depth driver 槽，⇐ J10GEN2A
-无 J10 late_cond driver，PROVISIONAL binder 照其块）；`hkappa`；hgood（`HgoodCg_C11SH`，`εg ≤ coneAccuracy`）；
-selection supplies（`records / hcan / hqcan / hpar / hscale / hθcap / hpinch / hnot / hT₀ / hRt`）+
-`hR / hRlim`；
-P6DW K0 / HI（`hsmall / hclock / hRr / hwin / hpin / hL`）；`hC2`、`0 ≤ C2g`（平凡）。hbcadC 不在本链（depth 槽的
-producer 侧）。
-
-**跨 slab `hslabs` 的来源（关闭 KSWEXIT HANDOVER 剩余 (2)）**：`ShortSLTGuarded_C11KX` 的 `hslabs`（早 event slab
-沿 `B.point` 的时间导数）在 ANCHOR 链里**只**由 `hslabSel : EventSlabsDerivative Ctime (Cg·R_n)`（prefix 全局导数
-背景，`hderE_of_slabSel_P6AN5`）付，**不经 U 侧 WindowSeed / point-anchor** ⇒ guard 在该槽直接丢弃，不需要跨 slab
-trace 版 point-anchor（WSBASE G3 §2b 的待确认项 = 否）。guarded 改接**不改变** `hslabSel` 的阈值形
-（`Q ≤ Cg·R`，J10 换皮），J10 残余仍由 SLTLOCAL（SLT 核 `eventually_scalar_bound_at_distance_window_P6M` 孪生）负责。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -37,21 +8,15 @@ open Set Function Filter
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
-/-- **G2 `hdistW_eventSlab_guarded_P6GW`（`_P6GW`，PROVISIONAL：binder = `hslabSel`（J10 残余，阈值形不变，owner
-SLTLOCAL）+ `hdepthA`（⇐ J10GEN2A）+ `hkappa` + hgood + selection supplies + P6DW K0 / HI + `hR /
-hRlim` +
-`0 ≤ C2g`；**无 hseedTop**、无 `hqR`）**：ANCHOR5 `hdistW_eventSlab_of_hgood_local_noJ10_P6AN5` 的孪生，只把
-hseedTop 换成 `0 ≤ C2g`（seed localization 改由 WSBASE point-anchor 在 guard 点付，ShortSLT 改 guarded 合同）。
-结论 = `hdistW` 槽逐字（event 支）。 -/
 theorem hdistW_eventSlab_guarded_P6GW :
       ∀ {Ctime : ℝ≥0} {phi : ℝ → ℝ},
       (hphi : Perelman.AdmissiblePinchingFunction phi) →
@@ -129,7 +94,7 @@ theorem hdistW_eventSlab_guarded_P6GW :
       ∀ {Cgrad : ℝ≥0}, C2g ≤ (Cgrad : ℝ) →
       0 ≤ C2g →
       Tendsto L atTop atTop →
-      (∀ n, GC.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) (r n)) →
+      (∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) (r n)) →
       (∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - r n ^ 2) →
       Tendsto (fun n => R n * r n ^ 2) atTop atTop →
       (∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, (aSeed n : ℝ) ≤ σ n - T / R n) →
@@ -167,9 +132,4 @@ theorem hdistW_eventSlab_guarded_P6GW :
     (ObservedHistory.hscalW_eventually_of_subseqDriver_P6AN2 (fun n => (K n).toHistory) Tn aSeed σ
       haT hsT has pT seedTrace y R L hR (fun φ hφ _ => hdepthA hanc φ hφ))
 
-/-- consumer（G2，`_P6GW`）：event 全链的 top-anchor 半不再吃 hseedTop——`topAnchorInputs_guarded_P6GW` 喂
-KSWEXIT
-guarded adapter（`hdistW_eventSlab_guarded_P6GW` 即如此使用）。 -/
-example := @hdistW_eventSlab_guarded_P6GW.{u}
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

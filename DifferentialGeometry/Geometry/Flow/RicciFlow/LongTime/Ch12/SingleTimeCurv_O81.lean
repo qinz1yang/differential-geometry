@@ -3,35 +3,24 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.CompImmersion_
 
 set_option autoImplicit false
 
-/-! # CH12-O81 G1 (part A): single-time copy of the O27 curvature transfer.
-
-`ThinBarrierTransferA/B_O27` are stated for a FAMILY `mp t` with accuracy `acc t → 0`, but every
-proof reads the family at ONE time `t` only (plus `acc t` small).  Here the same proofs for ONE map
-`φ : H → M_s` at ONE time `s`, on an open `U ⊇ B(base, 2/δ)`, with `ckErr_S45 … s⁻¹ φ k < δ` for
-`k ≤ 2` on `B(base, 2/δ)` and `δ ≤ 1/10000`:
-`localDiffeo_single_O81` (from `InjOn` + `ckErr0_immersion_S60`), metric bounds, first-exit capture,
-curvature bridge, `hUp_single_O81` (no `-1/8` lower sectional bound at `φ y`) and
-`hLow_single_O81` (universal `c₀`: sectional `≥ -(c₀²)⁻¹` on `B(φ y, c₀)`). -/
-
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology Set Filter
-open Manifold GC.LongTime DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry.RicciFlow.Surgery.Topology Set Filter
+open Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff ENNReal Topology
 universe u
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 section Single
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {Hm : FiniteVolumeHyperbolicModel.{u}} {s δ : ℝ} {U : TopologicalSpace.Opens Hm.Carrier}
   {φ : Hm.Carrier → (postStage F.observation s).Carrier}
 
-/-- `φ|U` is an injective local diffeomorphism: `InjOn` + order-0 `ckErr < 1` (injective differential). -/
 theorem localDiffeo_single_O81 {c : ℝ} (hsm : ContMDiffOn (𝓡 3) (𝓡 3) ∞ φ U)
     (hinj : Set.InjOn φ U)
     (h0 : ∀ p ∈ (U : Set Hm.Carrier), ckErr_S45 Hm (postMetric F.observation s) c φ 0 p < 1) :
@@ -325,10 +314,9 @@ private theorem singleTime_radius_bounds_O81 {C : ℝ} (hC : 1 ≤ C) :
   rw [le_inv_comm₀ hCp (pow_pos hc0 2)]
   simpa only [one_div] using hsq
 
-/-- Single-time `hLow` (universal `c₀`, depends on the model only). -/
 theorem hLow_single_O81 (Hm : FiniteVolumeHyperbolicModel.{u}) :
     ∃ c₀ : ℝ, 0 < c₀ ∧ ∀ {P : OrientedThreeStage.{u}} {g : P.Metric}
-      (F : GC.Interface.RawSurgery P g) (s : ℝ) (hs : 0 < s) (δ : ℝ)
+      (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (s : ℝ) (hs : 0 < s) (δ : ℝ)
       (U : TopologicalSpace.Opens Hm.Carrier) (φ : Hm.Carrier → (postStage F.observation s).Carrier),
       ContMDiffOn (𝓡 3) (𝓡 3) ∞ φ U →
       (IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ (fun x : U => φ x) ∧
@@ -358,7 +346,6 @@ theorem hLow_single_O81 (Hm : FiniteVolumeHyperbolicModel.{u}) :
   have hfour : (4 : ℝ) ≤ δ⁻¹ := by linarith only [hn]
   have hacc : δ ≤ 1 / 2 := by linarith only [hacc1]
   have hyd : y ∈ U := hU (riemannianBallOf_mono _ _ (by linarith only [hnpos]) hy)
-  -- first exit
   have hsource : riemannianClosedBallOf Hm.metric y 4 ⊆ (U : Set _) :=
     fun z hz => hU (closedBall_subset_buffer_single_O81 hδ y hy hfour hz)
   have hlow4 : ∀ x ∈ riemannianClosedBallOf Hm.metric y 4, ∀ v : TangentSpace (𝓡 3) x,
@@ -383,7 +370,6 @@ theorem hLow_single_O81 (Hm : FiniteVolumeHyperbolicModel.{u}) :
       ext a b
       simp only [localPullInner_apply, scaleMetric_inner, smul_apply, smul_eq_mul])
     z hz2
-  -- reference norm bound
   have hsec : ∀ a b : TangentSpace (𝓡 3) z,
       metricRm04StandardAt Hm.metric z a b b a =
         -(1 / 4 : ℝ) * (Hm.metric.inner z a a * Hm.metric.inner z b b -
@@ -408,11 +394,10 @@ theorem hLow_single_O81 (Hm : FiniteVolumeHyperbolicModel.{u}) :
         normSq0S q' z 4 (metricRm04At q' z) := rfl
     rw [h0] at hbd
     exact Real.sqrt_le_left hCpos0.le |>.mp hbd
-  have hsecq := DifferentialGeometry.PDE.RicciFlow.sectionalBoundedBelowAt_neg_sqrt_of_normSq0S_le
+  have hsecq := DifferentialGeometry.RicciFlow.sectionalBoundedBelowAt_neg_sqrt_of_normSq0S_le
     (I := 𝓡 3) q' z hbd'
   rw [Real.sqrt_sq hCpos0.le] at hsecq
   refine ((hiff _).mp hsecq).mono ?_
-  -- `Cs ≤ (c₀²)⁻¹`
   exact neg_le_neg (hCle.trans hradius.2)
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

@@ -1,33 +1,16 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldDescentBound
 import DifferentialGeometry.Geometry.Thurston.FoldDescent
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPantsGeometryNormalise
-
-/-!
-# Assembly: the `H² × ℝ` geometry of the one-cone block from a cone fold
-
-Route D (`TH/FoldDescent.lean`). For a shape `σ` with `θ₁ p = π`, `θ₂ = 0` and a two-dimensional
-fold `D : σ.FoldData`, the fold `foldMap : descentDomain → (descentCarrier c).pieceInterior ⊤` is a
-surjective local diffeomorphism whose same-image pairs are related by isometries of the
-`.hyperbolicProduct` coordinate metric preserving the fold near the first point
-(`foldMap_pairs`), so the restricted coordinate metric descends
-(`metricFiberCompatible_of_foldPairs`); the descended metric is complete by the proper exhaustion
-`carrierExhaust` with the uniform gradient bound of `exists_bound_fderiv_exhaustFn`
-(`foldMetric_complete_of_proper`). `GeometricStructure.ofFold` then gives an interior geometry
-of model `.hyperbolicProduct` (`descentGeometry`). For `c = coneFillingOf p q` the carrier is
-the standard one-cone carrier, which yields `oneConeBlock_interiorGeometry_of_foldData`, the
-input of the filled-pants assembly (`exists_oneConeInteriorGeometry_of_standard`).
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPantsGeometryNormalise
 
 set_option autoImplicit false
 noncomputable section
 open Complex Set Filter Topology
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold GC.Geometry
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Geometry
 open scoped ContDiff ComplexConjugate Manifold
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace ConeShape.FoldData
 
@@ -109,4 +92,4 @@ theorem oneConeBlock_interiorGeometry_of_foldData {p : ℕ} {q : ℤ} (hp : 2 �
   ⟨hF.descentGeometry (coneFillingOf p q hp hpq) hθ₁ hθ₂,
     hF.descentGeometry_model (coneFillingOf p q hp hpq) hθ₁ hθ₂⟩
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

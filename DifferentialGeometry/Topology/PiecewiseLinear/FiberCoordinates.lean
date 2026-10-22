@@ -63,7 +63,6 @@ theorem exists_affine_coordinates_of_linear_fiber {n : ℕ}
       change x - ℓ x • v + r • v = x
       rw [hx, sub_add_cancel]
 
-
 open Classical in
 omit [FiniteDimensional ℝ E] in
 theorem image_openSimplex_affineMap {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]

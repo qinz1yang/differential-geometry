@@ -1,9 +1,8 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.UpperSupport.HamiltonGradientTrace
 
-
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle Filter Set
 open DifferentialGeometry.Geometry.Curvature
@@ -159,4 +158,4 @@ theorem exists_contMDiffOn_lCost_upper_support_hess_trace_lt_energy
   exact ⟨P, Omega, hOmega, hsegment, hPsm, hDP, hON,
     U, hUopen, hyU, F, hFsm, hcontact, hupper, htrace⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

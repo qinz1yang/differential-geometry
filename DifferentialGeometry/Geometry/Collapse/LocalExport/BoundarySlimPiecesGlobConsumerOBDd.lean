@@ -1,18 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimPiecesGlobOBDd
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.EdgeComponentModelsEIMExits
 
-/-!
-# Consumer of the global form of the boundary slim pieces (lane S-BD2d2, `_OBDd`), group G10g
-
-**`BoundaryGaf02ChainE.exists_slim_edgeModels_glob_OBDd`**: the `slim` and `edgeModels` fields of
-`BoundaryLandingExits74b` together with the three end clauses the junction facts consume
-(S-BD2e: `hnew`, `hfree`, `hend`), in exactly their shapes on the pieces `Sl.pieces`:
-
-* `hnew`: every new end has `endFn en y = a (f₃ y)` with `a` smooth on the ambient base space;
-* `hfree`: the end set of a new end misses `∂M₁ = frontier (regionM1 zero cusp)`;
-* `hend`: every `x ∈ slimSet ∩ ∂M₁` lies in the end set of a SHARED end.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -20,10 +8,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Analysis DifferentialGeometry.Topology GC.GraphManifold
-  GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -53,7 +41,6 @@ namespace BoundaryGaf02ChainE
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
 include C in
-/-- **The `slim` and `edgeModels` fields with the end clauses `hnew`, `hfree`, `hend`.** -/
 theorem exists_slim_edgeModels_glob_OBDd (dec : BoundaryActualDecompositionV2b C.toChain)
     (zc : BoundaryZeroCuspExit74b C.toChain dec) (P : BoundaryStageGeometry74b zc)
     (hεr : εr < 1 / 2) {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)

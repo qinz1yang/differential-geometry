@@ -1,11 +1,10 @@
 import DifferentialGeometry.Geometry.Connection.LeviCivita.Chart.Koszul
 import DifferentialGeometry.Geometry.Curvature.Coordinates.RiemannTensorBridge
 
-
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open DifferentialGeometry.Tensor.Coordinates
 open Bundle Manifold Set
@@ -27,7 +26,6 @@ private theorem connectionCoefficient_differentiableAt
     DifferentiableAt ℝ (chartChristoffel g p i j k) y :=
   ((chartChristoffel_contDiffOn_interior g p i j k).contDiffAt
     (isOpen_interior.mem_nhds hy)).differentiableAt (by simp)
-
 
 theorem chartChristoffelContraction_fderiv_apply
     (g : SmoothRiemannianMetric I M) (p : M) (y : E)
@@ -65,7 +63,6 @@ theorem chartChristoffelContraction_fderiv_apply
   simp only [smul_apply, smul_eq_mul]
   ring
 
-
 theorem chartCoord_chartChristoffelContraction
     (g : SmoothRiemannianMetric I M) (p : M) (y v w : E)
     (k : Fin (Module.finrank ℝ E)) :
@@ -74,7 +71,6 @@ theorem chartCoord_chartChristoffelContraction
         chartChristoffel g p i j k y * chartCoord i v * chartCoord j w := by
   classical
   simp only [chartChristoffelContraction, chartCoord, Module.Basis.repr_sum_self]
-
 
 theorem chartCoord_fderiv_chartChristoffelContraction
     (g : SmoothRiemannianMetric I M) (p : M) (y : E)
@@ -177,7 +173,6 @@ private theorem curvature_contraction_coordinates {A : Type*} [Fintype A]
   rw [h1, h2, h3, h4]
   ring
 
-
 theorem chartRiemannCLM_model_eq_contractions [I.Boundaryless]
     (g : SmoothRiemannianMetric I M) (x : M) (v w u : E) :
     centeredChartTangentEquiv (I := I) x
@@ -236,4 +231,4 @@ theorem chartRiemannCLM_model_eq_contractions [I.Boundaryless]
     (fun a i j k => partialDeriv a (chartChristoffel g x i j k) y)
     (fun i => chartCoord i u) (fun j => chartCoord j v) (fun k => chartCoord k w) l
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

@@ -4,10 +4,10 @@ import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Covering
 set_option autoImplicit false
 noncomputable section
 open Set MeasureTheory DifferentialGeometry DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal
 universe u
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 theorem initial_volume_eq_S10 {P : OrientedThreeStage.{u}} {g : P.Metric} {H : ObservedHistory.{u}}
     (A : InitialIdentification P g H) :
@@ -33,4 +33,4 @@ theorem initial_volume_eq_S10 {P : OrientedThreeStage.{u}} {g : P.Metric} {H : O
   rw [Measure.map_apply A.map.continuous.measurable MeasurableSet.univ, preimage_univ] at h
   simpa using h.symm
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

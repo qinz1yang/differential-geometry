@@ -42,9 +42,6 @@ private theorem scalar_mem_frontier_inter_open_iff
     exact ⟨scalar_mem_closure_inter_of_mem_open hU hxU hx.1,
       fun hxSU => hx.2 hxSU.1⟩
 
-/-- Local continuation for the actual scalar operator on its given regular side.
-The chart is selected from the principal matrix only. The equation is used only
-on `S ∩ eIso.source`, and both original-side approach facts are retained. -/
 private theorem scalar_continuation_from_regular_side
     {O S : Set ℂ} (hO : IsOpen O) (hS : IsOpen S) (hSO : S ⊆ O)
     {y0 : ℂ} (hy0 : y0 ∈ O) (hy0S : y0 ∈ closure S)
@@ -266,10 +263,6 @@ private theorem scalar_graph_decomposition
     _ = x0 + (lift (y - P x0) + (eta (X - x0)) • N) := congrArg (x0 + ·) hs
     _ = x0 + lift (y - P x0) + (eta (X - x0)) • N := (add_assoc _ _ _).symm
 
-/-- The fixed original Morrey pair and the once-chosen forward seam give a scalar
-elliptic equation only on the retained graph side. One principal-coordinate chart
-and regular-side uniqueness yield a nonempty open coincidence patch and an image
-germ of the literal proper subdisk and the original alternative disk. -/
 theorem actual_morrey_forward_phase_scalar_continuation
     {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]

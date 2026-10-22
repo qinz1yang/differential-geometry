@@ -1,12 +1,6 @@
 import DifferentialGeometry.Analysis.Calculus.Cutoff.SymmetricCutoff
 import Mathlib.Tactic
 
-/-!
-The actual smoothTransition profile is nondecreasing and strictly increasing across its open
-transition interval. Its twice nested half-to-one gate loses the exact plateau after every
-positive marker perturbation below one half. Only this concrete profile is asserted here.
--/
-
 set_option autoImplicit false
 
 open Set

@@ -1,32 +1,15 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementarizeWiringMobiusCore
-
-/-!
-# A Möbius core from a planar decomposition of the core
-
-Lane P1X2 (P1 wiring, the Möbius branch).
-
-The frozen hypothesis `hMD3` of tier T4 (lane MD3's S-Asm statement) gives, for Morse data `D'`
-of the base, a `PlanarDecomposition D'.core` whose cuts are pointwise bicollars of the base and
-whose sides that are not cut sides are level-0 bicollars. Its pieces are `ElementaryBase`s, planar
-or Möbius. `nonempty_mobiusCore_of_decomposition` sorts them into the two families of a
-`MobiusCore D'`: the planar pieces are indexed by the subtype of indices with a planar base, the
-Möbius pieces by the complement (`planarData`, `mobiusData`: the case split on the base, with
-the same inclusion and the same collars), the sides are translated by `toSide` (a bijection, a
-Möbius base having one boundary circle), and the cuts are the base bicollars of `hMD3`. They lie
-above level 0 because the cut circles lie in the interior of the core.
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementarizeWiringMobiusCore
 
 set_option autoImplicit false
 
 noncomputable section
 open Set Function Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace ElementaryBase
 
@@ -81,7 +64,7 @@ theorem nonempty_mobiusCore_of_decomposition
           ∀ t s, -1 < s → s < 1 → (P.cut c (t, s)).val = cB (t, s))
     (hbot : ∀ j l, (∀ c b, P.cutSide c b ≠ ⟨j, l⟩) → ∃ (x₀ : B.Carrier)
       (hx₀ : D.f x₀ = D.level 0) (σ : Circle ≃ₘ⟮𝓡 1, 𝓡 1⟯ Circle), ∀ t s (hs : 0 ≤ s), s < 1 →
-        (P.inclusion j ((P.piece j).collar l (t, halfPoint s hs))).val =
+        (P.inclusion j ((P.piece j).collar l (t, halfSpacePoint s hs))).val =
           Classical.choose (D.exists_levelBicollar 0 hx₀) (σ t, s)) :
     Nonempty (MobiusCore D) := by
   classical
@@ -222,4 +205,4 @@ theorem nonempty_mobiusCore_of_decomposition
 
 end Decomposition
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

@@ -5,11 +5,11 @@ set_option autoImplicit false
 noncomputable section
 open Set Manifold
 open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.Topology GC.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology DifferentialGeometry.Topology
 open scoped Manifold ContDiff
 
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -17,7 +17,6 @@ section Survivor
 
 variable (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
 
-/-- The backward survivor map as a continuous map. -/
 def survivorCM (j : Fin (H.eventCount + 1)) (hj : first ≤ j) (hl : j ≤ last) :
     C(H.backwardSurvivorDomain first last hle, (H.stage j).Carrier) :=
   ⟨H.backwardSurvivorMap first last hle j hj hl,
@@ -34,8 +33,6 @@ section ActiveStage
 
 variable (H : ObservedHistory.{u})
 
-/-- Surgery-free intervals have constant active stage: if no event time lies in `(s, t]`
-then the active stage at `s` and at `t` coincide. -/
 theorem activeStage_eq_of_no_event (s t : Icc (0 : ℝ) H.horizon) (hst : (s : ℝ) ≤ t)
     (hno : ∀ i : Fin (H.eventCount + 1), H.time i ∉ Ioc (s : ℝ) t) :
     H.activeStage s = H.activeStage t := by
@@ -51,16 +48,13 @@ end ActiveStage
 
 section Patch
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {H : FiniteVolumeHyperbolicModel.{u}} {T₀ : ℝ} {α : ℝ → ℝ}
   {domain : ℝ → TopologicalSpace.Opens H.Carrier}
   {f : (t : ℝ) → T₀ ≤ t → H.Carrier → (postStage F.observation t).Carrier}
   {t₀ : ℝ} {x₀ : H.Carrier}
   {X : Type*} [TopologicalSpace X]
 
-/-- The torus (any space `X`) mapped into the model patch neighbourhood, pushed through the
-patch's smooth map `(t, x) ↦ map (t, x)` into the survivor domain: a continuous family. For
-`t ∉ (a, b)` the value is a harmless fallback (the value at `t₀`). -/
 def patchTorusMap (p : PersistentModelPatch F H T₀ α domain f t₀ x₀)
     (ι : C(X, H.Carrier)) (hι : ∀ y, ι y ∈ p.neighborhood) (t : ℝ) :
     C(X, (F.tower.history p.n).toHistory.backwardSurvivorDomain p.first p.last p.ordered) := by
@@ -90,14 +84,6 @@ theorem patchTorusMap_continuousOn (p : PersistentModelPatch F H T₀ α domain 
   rintro ⟨t, y⟩ ⟨ht, -⟩
   exact patchTorusMap_apply p ι hι ht y
 
-/-- IMS01 smooth segment (frozen interface).  Let `p` be a `PersistentModelPatch` of the actual
-`RawSurgery` `F` on the time window `(p.a, p.b)`, let `ι : X → model` be any continuous map
-(e.g. a cusp torus) landing in the patch neighbourhood, and let `φ_j` be the backward survivor
-map of the patch history to the stage `j ∈ [first, last]`.  Then the kernel of
-`π₁(X, x) → π₁(stage j)` induced by `φ_j ∘ p.map(t, ι ·)` is independent of `t ∈ (a, b)`.
-No surgery-freeness is needed for this statement: the survivor domain is a fixed space and the
-patch map is continuous in `t`; surgery-freeness is only what identifies `stage j` with the
-actual slice `M_t` (see `patch_kernel_const_surgeryFree`). -/
 theorem patch_kernel_const (p : PersistentModelPatch F H T₀ α domain f t₀ x₀)
     (ι : C(X, H.Carrier)) (hι : ∀ y, ι y ∈ p.neighborhood)
     (j : Fin ((F.tower.history p.n).eventCount + 1)) (hj : p.first ≤ j) (hl : j ≤ p.last)
@@ -109,7 +95,6 @@ theorem patch_kernel_const (p : PersistentModelPatch F H T₀ α domain f t₀ x
   kernel_const_of_family ordConnected_Ioo (patchTorusMap p ι hι)
     (patchTorusMap_continuousOn p ι hι) _ hs ht x
 
-/-- The same without pushing forward by any survivor map: kernel into the survivor domain. -/
 theorem patch_kernel_const_domain (p : PersistentModelPatch F H T₀ α domain f t₀ x₀)
     (ι : C(X, H.Carrier)) (hι : ∀ y, ι y ∈ p.neighborhood)
     {s t : ℝ} (hs : s ∈ Ioo p.a p.b) (ht : t ∈ Ioo p.a p.b) (x : X) :
@@ -119,9 +104,6 @@ theorem patch_kernel_const_domain (p : PersistentModelPatch F H T₀ α domain f
     (patchTorusMap_continuousOn p ι hι) (ContinuousMap.id _) hs ht x
   exact this
 
-/-- Surgery-free form: if no event time of the patch history lies in `(s, t]`, then the active
-stage is the same, `j = activeStage s = activeStage t`, lies in `[first, last]`, and the kernel of
-`π₁(X, x) → π₁(stage j)` of the transported family at `s` and at `t` agree. -/
 theorem patch_kernel_const_surgeryFree (p : PersistentModelPatch F H T₀ α domain f t₀ x₀)
     (ι : C(X, H.Carrier)) (hι : ∀ y, ι y ∈ p.neighborhood)
     (s t : Icc (0 : ℝ) (F.tower.history p.n).horizon) (hst : (s : ℝ) ≤ t)
@@ -145,10 +127,6 @@ theorem patch_kernel_const_surgeryFree (p : PersistentModelPatch F H T₀ α dom
     exact patch_kernel_const p ι hι j hj hl hs ht x
   exact aux _ _ heq _ _ _ _
 
-/-- Consumer form: if the actual maps `m t : X → M t` into the slices factor as
-`E t ∘ φ_j ∘ (patch family)` on a sub-interval `J` of the window with each `E t`
-`π₁`-injective (an identification of the stage with the slice, supplied by the caller from the
-tower's `SamePresentation` data), then `ker (π₁ X → π₁ M_t)` is constant on `J`. -/
 theorem patch_kernel_const_transported (p : PersistentModelPatch F H T₀ α domain f t₀ x₀)
     (ι : C(X, H.Carrier)) (hι : ∀ y, ι y ∈ p.neighborhood)
     (j : Fin ((F.tower.history p.n).eventCount + 1)) (hj : p.first ≤ j) (hl : j ≤ p.last)
@@ -170,4 +148,4 @@ theorem patch_kernel_const_transported (p : PersistentModelPatch F H T₀ α dom
 
 end Patch
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

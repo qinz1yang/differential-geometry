@@ -1,33 +1,18 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedSplitSite
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSphere
 
-/-!
-# The split tube of a mixed stage
-
-Lane MS, tier MS2 (design `handoffs/20261004-design-ms-mixed-split.md` §1.2). The Seifert instance
-of the split charts of lane N2c (`Seifert/MoveSplitCappedSphere.lean`, section `Instance`) for a
-split seam `j` on side `b` of a mixed stage `σ` with linear matching: standard product structures
-of the solid torus and of the host over the round disc and the round pants that agree with the
-actual piece collars on a sub-collar (`SplitData`, chosen once as `splitData`), the charts
-`solidMap`, `hostMap` (for any split datum `S`, so that an elementary
-presentation can pass its own), the seam chart `seamMap` read from the solid side, the host side
-`hostSide`, and `splitCharts : SplitTube.SplitCharts Q.Carrier`. The resulting one-tube system is
-`splitSeamTube`. Only the torus presentation and the two non-frozen pieces `V`, `H` are read; the
-texts are those of N2c with the elementary presentation replaced by the mixed stage.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 open Set Filter Function Metric
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert.RelativeNormalization.MixedStage
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization.MixedStage
 
-open GC.Seifert.ElementaryPresentation (sideHeight sideHeight_not sideHeight_neg clampDisc
+open DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation (sideHeight sideHeight_not sideHeight_neg clampDisc
   clampPants clampDisc_val clampPants_val discCollar_eq pantsCollar_eq
   isLocalDiffeomorphAt_clampDisc isLocalDiffeomorphAt_clampPants)
 
@@ -147,16 +132,16 @@ theorem seamMap_neg {h : σ.IsSplitSeam j b} (S : σ.SplitData h) (t : Torus) {r
   have hs0 : 0 ≤ -r := by linarith
   have hs1 : -r < 1 := by linarith
   rw [seamMap, seamCoord_apply, ← σ.cutMap_sideCollar_eq_seam j b t (-r) hs0 hs1]
-  have hp : (t, halfPoint (-r) hs0) ∈ halfCollarSource := hs1
+  have hp : (t, halfSpacePoint (-r) hs0) ∈ halfCollarSource := hs1
   have e1 := TorusPresentation.pieceCollar_apply σ.toTorus (σ.seamPiece j b)
     ⟨σ.seamSide j b, σ.sidePiece_seamSide j b⟩ hp
-  have e2 := S.hV 0 (t, halfPoint (-r) hs0) hp (by
+  have e2 := S.hV 0 (t, halfSpacePoint (-r) hs0) hp (by
     change -r < S.δ
     linarith)
   rw [σ.standardPort_seamPiece h] at e2
   rw [← e1, e2]
   change σ.toTorus.cutMap (S.ΘV ((discPlanarBase.{u} 1).collar 0
-    (t.1, halfPoint (-r) hs0), t.2) : σ.toTorus.cutCarrier.Carrier) =
+    (t.1, halfSpacePoint (-r) hs0), t.2) : σ.toTorus.cutCarrier.Carrier) =
     σ.toTorus.cutMap (S.ΘV (clampDisc ((3 + 3 * r / 2 : ℝ) • (t.1 : ℂ)), t.2) :
       σ.toTorus.cutCarrier.Carrier)
   rw [discCollar_eq hs0 hs1]
@@ -182,16 +167,16 @@ theorem seamMap_pos {h : σ.IsSplitSeam j b} (S : σ.SplitData h) (hlin : σ.IsL
   have e0 := σ.cutMap_sideCollar_eq_seam j (!b) (σ.crossMap j b t) r hr0.le hs1
   rw [leftOfSide_not_crossMap, sideHeight_not] at e0
   rw [seamMap, seamCoord_apply, sideHeight_neg, ← e0]
-  have hp : (σ.crossMap j b t, halfPoint r hr0.le) ∈ halfCollarSource := hs1
+  have hp : (σ.crossMap j b t, halfSpacePoint r hr0.le) ∈ halfCollarSource := hs1
   have e1 := TorusPresentation.pieceCollar_apply σ.toTorus (σ.hostPiece j b)
     ⟨σ.seamSide j !b, σ.sidePiece_seamSide j !b⟩ hp
-  have e2 := S.hH (σ.hostSide h) (σ.crossMap j b t, halfPoint r hr0.le) hp (by
+  have e2 := S.hH (σ.hostSide h) (σ.crossMap j b t, halfSpacePoint r hr0.le) hp (by
     change r < S.δ
     linarith)
   rw [σ.standardPort_hostSide h] at e2
   rw [← e1, e2]
   change σ.toTorus.cutMap (S.ΘH (pantsPlanarBase.{u}.collar (σ.hostSide h)
-    ((σ.crossMap j b t).1, halfPoint r hr0.le), (σ.crossMap j b t).2) :
+    ((σ.crossMap j b t).1, halfSpacePoint r hr0.le), (σ.crossMap j b t).2) :
       σ.toTorus.cutCarrier.Carrier) = _
   rw [pantsCollar_eq _ hr0.le hs1, hcross]
   rfl
@@ -273,4 +258,4 @@ theorem tubeMiddleSphere_splitSeamTube {h : σ.IsSplitSeam j b} (S : σ.SplitDat
     (hlin : σ.IsLinearSeam j) :
     tubeMiddleSphere (σ.splitSeamTube S hlin) () = σ.splitSeamSphere S hlin := rfl
 
-end GC.Seifert.RelativeNormalization.MixedStage
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization.MixedStage

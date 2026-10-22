@@ -6,7 +6,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle
 open DifferentialGeometry.Geometry
@@ -136,6 +136,6 @@ theorem ancientKappa_null_plane_cylinder_topological_models {kappa : ℝ}
     exact ⟨T, hT, _, hlocal', hsurjective',
       ancientCylinderModels_metric F T Psi' hproduct', Or.inr (Or.inr ⟨d, hd⟩)⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

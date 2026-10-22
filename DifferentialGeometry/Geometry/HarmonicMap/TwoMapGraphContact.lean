@@ -75,11 +75,6 @@ private theorem graph_coordinate_derivatives
   rw [← ContinuousLinearMap.comp_assoc]
   exact hFR
 
-/-- Distinct immersed maps with a common tangent plane have equal chart-height
-values and full derivatives in the same projection coordinates. Only a tangent
-range inclusion is needed once both actual projection inverse germs exist.
-The source points may coincide, and no source disjointness or common-map
-assumption is imposed. -/
 theorem chart_height_value_fderiv_eq_of_tangent_range_le
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {M : Type*} [TopologicalSpace M] [ChartedSpace E M]

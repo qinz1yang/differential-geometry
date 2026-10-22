@@ -1,19 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.External.StrongWindowSpliceCylC12X
 
-/-!
-# Strong neck from closeness to shifted, rescaled cylinders (C12X, O-C12X-S16H G4c)
-
-After the frame change of the far-early branch of `hwin`, the normalized flow at each target time
-`s ∈ [-1, 0]` is close to `cyl2 (s + e s) (c s)` (its own reference), with `e s` and `c s - 1`
-small (shift from the scalar normalization, axial factor from the pre/post normalization
-mismatch).  This file converts that into the input of the Splice core (G4b):
-
-* `exists_background_close_of_cyl2_close_C12X`: closeness to `cyl2 (s + e) c` ⇒ closeness to the
-  background `cylFam s` with reference `cylFam 0`, uniformly on the neck buffer;
-* `exists_strongNeck_of_cyl2_close_C12X`: hence a strong `ε`-neck
-  (`exists_strongNeck_of_uniform_close_C12X`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -21,12 +7,12 @@ noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology BigOperators
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 private local instance s16h_sphereDim3 :
     Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
@@ -36,9 +22,6 @@ private local instance s16h_bufferSigma3 (ε : ℝ) : SigmaCompactSpace (spatial
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen SpatialNeckCylinderModel
       (spatialNeckBuffer ε).isOpen)
 
-/-- **Shift, stretch and reference change.**  Closeness to a slightly time-shifted, axially
-rescaled cylinder `cyl2 (s + e) c` (measured with itself as reference) gives closeness to the
-background `cylFam s` with the fixed reference `cylFam 0`, uniformly on the neck buffer. -/
 theorem exists_background_close_of_cyl2_close_C12X (ε : ℝ) (p : ℕ) {δ : ℝ} (hδ : 0 < δ) :
     ∃ η : ℝ, 0 < η ∧ ∀ (g : SmoothRiemannianMetric SpatialNeckCylinderModel (spatialNeckBuffer ε))
       (s e c : ℝ), s ∈ Icc (-1 : ℝ) 0 → |e| < η → |c - 1| < η →
@@ -112,11 +95,6 @@ theorem exists_background_close_of_cyl2_close_C12X (ε : ℝ) (p : ℕ) {δ : �
 
 universe u
 
-/-- **Strong neck from closeness to shifted, rescaled cylinders.**  For `ε ∈ (0, 1/11)` and a
-depth buffer `μ > 0` there are `δ > 0`, `p` such that: if the flow lives on the window
-`[t - (1 + μ) R⁻¹, t]` and, at every `s ∈ [-1, 0]`, its normalized pullback by a neck embedding
-is `δ`-close in `C^p` to `cyl2 (s + e s) (c s)` (as its own reference) with `|e s|, |c s - 1| < δ`,
-then `x₀` is the center of a strong `ε`-neck at time `t`. -/
 theorem exists_strongNeck_of_cyl2_close_C12X {ε μ : ℝ} (hε : 0 < ε) (hε11 : ε < 1 / 11)
     (hμ : 0 < μ) :
     ∃ δ : ℝ, 0 < δ ∧ ∃ p : ℕ, ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
@@ -141,4 +119,4 @@ theorem exists_strongNeck_of_cyl2_close_C12X {ε μ : ℝ} (hε : 0 < ε) (hε11
     hcomb _ s (e s) (c s) hs (hec s hs).1 (hec s hs).2 (fun q' hq' x' => hclose s hs q' hq' x')
       q hq x
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

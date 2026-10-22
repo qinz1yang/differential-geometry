@@ -116,7 +116,6 @@ theorem covDerivAlong_scale
   rw [chartCovDerivAlong_def, chartCovDerivAlong_def]
   rw [chartChristoffelContraction_scale (I := I) c hc g]
 
-
 open DifferentialGeometry.Tensor.Coordinates
 
 omit E H I M [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] in

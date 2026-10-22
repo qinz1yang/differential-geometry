@@ -1,11 +1,5 @@
 import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds.ThinRegions
 
-/-!
-# Consumer of the G3 intake (S-HG-INTAKE, suffix `_HGI`)
-
-Local finiteness of the thin regions of a discrete subgroup of `PO 3 1`.
--/
-
 set_option autoImplicit false
 
 open DifferentialGeometry DifferentialGeometry.ProjectiveOrthogonalGroup

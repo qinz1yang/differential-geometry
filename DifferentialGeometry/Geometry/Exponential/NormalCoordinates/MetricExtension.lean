@@ -181,7 +181,6 @@ theorem riemannianEDistOf_le_norm_add_norm_of_pullback_extension
       (riemannianEDistOf_zero_le_norm_of_pullback_extension g p gExt hdom hmetric hy)
     _ = _ := (ENNReal.ofReal_add (norm_nonneg x) (norm_nonneg y)).symm
 
-
 end PullbackBounds
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]

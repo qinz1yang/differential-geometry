@@ -5,7 +5,6 @@ open DifferentialGeometry.TensorMetric (riemannianFiberNormSq
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Elliptic
 
-
 noncomputable section
 
 open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle

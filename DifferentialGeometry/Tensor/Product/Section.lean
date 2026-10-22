@@ -6,7 +6,6 @@ import DifferentialGeometry.Tensor.Product.Bundle
 
 noncomputable section
 
-
 open Bundle Set
 
 open scoped Manifold Topology Bundle TensorProduct

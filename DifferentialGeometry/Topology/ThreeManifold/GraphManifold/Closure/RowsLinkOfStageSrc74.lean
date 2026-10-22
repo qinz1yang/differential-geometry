@@ -1,46 +1,26 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageRowsLink74
 
-/-!
-# From the abstract stage link to the boundary-vocabulary tables (draft 74, D74-5, D74-16)
-
-Lane S-LANDING (`_LND74`), G3b kernel. On the boundary route the rows live directly on `W` (no
-carrier identification) and the link of D74-16 is stated with the decomposition's own sets: the
-stage sources `X_j = Bs.source j` (with the whole fibres `X_j ∩ f_j⁻¹{y}`), the open edge parent,
-`ι` into the slim / edge / circle base `B_j`. This module is the plain-data bridge from
-`StageRowsLink74` (lane S-JUNCTIONS) to those tables:
-
-* `StageIdentSrc_LND74 Q q ι src`: the open parent of `Q` IS the source `src`, `ι` embeds the base
-  of `Q` into the ambient base type and `ι ∘ Q.proj = q` on the parent;
-* `stageSetSrc_LND74`: the whole `Q`-preimage of `S` is `src ∩ q⁻¹(ι S)`;
-* `slimLinkSrc_of_stage_LND74`, `edgeLinkSrc_of_stage_LND74`, `circleLinkSrc_of_stage_LND74`:
-  the slim / edge / circle fields of `BoundaryRowsLink` in plain form.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
 universe u v
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 variable {W : CompactCarrier.{u}} {Bs : Type v} [TopologicalSpace Bs]
 
-/-- **Identification of a stage with the decomposition's final map and source**: the open parent
-of `Q` is the source `src`, `ι` embeds the base of `Q` into the ambient base type, and
-`ι ∘ Q.proj = q` on the parent. -/
 structure StageIdentSrc_LND74 {k : ℕ} (Q : StageProj74 W k) (q : W.Carrier → Bs)
     (ι : Q.Base → Bs) (src : Set W.Carrier) : Prop where
   emb : Topology.IsEmbedding ι
   proj_eq : ∀ x : Q.parent, ι (Q.proj x) = q x
   parent_eq : (Q.parent : Set W.Carrier) = src
 
-/-- The whole `Q`-preimage of `S` is `src ∩ q⁻¹(ι S)`. -/
 theorem stageSetSrc_LND74 {k : ℕ} {Q : StageProj74 W k} {q : W.Carrier → Bs} {ι : Q.Base → Bs}
     {src : Set W.Carrier} (h : StageIdentSrc_LND74 Q q ι src) (S : Set Q.Base) :
     {x | ∃ hx : x ∈ Q.parent, Q.proj ⟨x, hx⟩ ∈ S} = src ∩ q ⁻¹' (ι '' S) := by
@@ -64,8 +44,6 @@ section Slim
 variable {n : ℕ} {E : BoundaryTori W n} {A : SmoothStageGeometry74 W E} {D : StageCutChoice74 A}
   {Rw : FC39RowsV2 W E} {q : W.Carrier → Bs} {ι : A.slim.Base → Bs} {src : Set W.Carrier}
 
-/-- **The slim fields of the boundary link from the abstract link**: the pieces are the whole
-`f₃`-preimages (inside the source `X₃`) of the components of `D₃`. -/
 theorem slimLinkSrc_of_stage_LND74 (L : ZeroSlimLink74 A D Rw)
     (hid : StageIdentSrc_LND74 A.slim.toStageProj74 q ι src) {D₃c : Set Bs}
     (hD : ι '' D.D₃ = D₃c) (comp : ActualComponent D.D₃ ≃ ActualComponent D₃c)
@@ -88,9 +66,6 @@ variable {n : ℕ} {E : BoundaryTori W n} {A : SmoothStageGeometry74 W E} {D : S
   {Rw : FC39RowsV2 W E} {q : W.Carrier → Bs} {ι : A.edge.Base → Bs} {Hs : W.Carrier → ℝ}
   {lvl : ℝ} {edgeParent : Set W.Carrier}
 
-/-- **The edge fields of the boundary link from the abstract link**: the rows' edge base embeds into
-the ambient base with the FINAL map `q = f₂`, the height `Hs`, the level, WHOLE disks
-`X₂ ∩ f₂⁻¹{y}` (`X₂ = edgeParent ∩ {Hs ≤ lvl}`), and the edge piece. -/
 theorem edgeLinkSrc_of_stage_LND74 (L : EdgeLink74 A D Rw)
     (hid : StageIdentSrc_LND74 A.edge.toStageProj74 q ι edgeParent)
     (hH : ∀ x : A.edge.parent, A.edge.height x = Hs x) (hlvl : A.edge.level = lvl)
@@ -184,9 +159,6 @@ section Circle
 variable {n : ℕ} {E : BoundaryTori W n} {A : SmoothStageGeometry74 W E} {D : StageCutChoice74 A}
   {Rw : FC39RowsV2 W E} {q : W.Carrier → Bs} {ι : A.circle.Base → Bs} {src0 : Set W.Carrier}
 
-/-- **The circle fields of the boundary link from the abstract link**: the rows' circle base embeds
-into the ambient base with the FINAL map `q = f₁`, the domain lies in the source `X₁`, the
-fibres are the WHOLE fibres `X₁ ∩ f₁⁻¹{y}`, the region is the remainder `R_c`. -/
 theorem circleLinkSrc_of_stage_LND74 (L : CircleLink74 A D Rw)
     (hid : StageIdentSrc_LND74 A.circle q ι src0) {base0 : Set Bs} (hrange : range ι ⊆ base0)
     {remB : Set W.Carrier} (hC : ι '' D.C₁ = q '' remB)
@@ -244,7 +216,6 @@ section CutSets
 
 variable {n : ℕ} {E : BoundaryTori W n} {A : SmoothStageGeometry74 W E} {D : StageCutChoice74 A}
 
-/-- `M^edge = q₁⁻¹(C₂) ∩ {T ≤ level}` on `W`, inside the open edge parent. -/
 theorem edgeSetSrc_of_stage_LND74 {q : W.Carrier → Bs} {ι : A.edge.Base → Bs}
     {Hs : W.Carrier → ℝ} {lvl : ℝ} {edgeParent : Set W.Carrier}
     (hid : StageIdentSrc_LND74 A.edge.toStageProj74 q ι edgeParent)
@@ -273,9 +244,6 @@ theorem edgeSetSrc_of_stage_LND74 {q : W.Carrier → Bs} {ι : A.edge.Base → B
     exact hh
 
 omit [TopologicalSpace Bs] in
-/-- **The regions of the boundary link from the abstract link**: `M₁` (zero domains and cusp
-cores), `M₂ = M₁ ∖ int_{M₁} S`, `M₃ = M₂ ∖ int_{M₂} P_e` (relative interiors, §5.7) and the circle
-region `R_c = M₃`. -/
 theorem regionsLinkSrc_of_stage_LND74 {Rw : FC39RowsV2 W E} (L : RegionsLink74 A D Rw)
     {M₁c pieceB edgeB M₂c M₃c : Set W.Carrier} (hM₁ : regionM1 A.zero A.cusp = M₁c)
     (hS : D.slimSet = pieceB) (hE : D.edgeSet = edgeB) (hM₂ : M₂c = M₁c \ relInt M₁c pieceB)
@@ -293,4 +261,4 @@ theorem regionsLinkSrc_of_stage_LND74 {Rw : FC39RowsV2 W E} (L : RegionsLink74 A
 
 end CutSets
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

@@ -1,23 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyProducer
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyQuantitative
 
-/-!
-# Producer of the local chart family with cutoff formulas and curvature buffer
-
-`eventually_nonempty_localChartFamilyQ`: the parameter prefix of `eventually_nonempty_localChartFamily`
-through the tolerances `β` (blueprint LPA04 order), then the consumer's buffer radius `Lmax`, the
-sequence; on ONE tail ONE scale `ρ` with LC02's bounds and a `LocalChartFamilyQ`. The zero constants
-`ζ, T, V` of the re-chained tail are fixed internally (`ζ = (β₁ + 1)/2`, `T = V = 20Λ'`); the zero kind
-is supplied separately by LPA05 (`LocalChartFamilyWithZero` pattern).
-
-Proof: the G2 re-chain (`eventually_simultaneous_local_cover_with_edge_coordinates_reordered`), with
-* at every circle centre the tail's chart and the FORMULA cutoff `CircleChart.formulaCutoff`
-  (`CircleChart.formulaCutoff_spec`; plateau on `B(j, 2ρ(j))` from the tail's `‖η‖ ≤ 8` on `B(j, 2)`);
-* at every slim centre the SAME slim chart with the formula cutoff (`SlimChart.withFormulaCutoff`),
-  whose packet and product model come from the threshold producers (they hold for every slim chart);
-* the curvature buffer from the tail's sectional bounds (`α_i > 2 Lmax` eventually).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -28,7 +11,7 @@ open DifferentialGeometry.Topology.Ehresmann
 open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
-open GC.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
+open DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Topology
@@ -49,7 +32,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-- **Producer of `LocalChartFamilyQ` on the reordered tail.** See the module docstring. -/
 theorem eventually_nonempty_localChartFamilyQ
     {σs : ℝ} (hσs : 0 < σs) (hσs1 : σs ≤ 1 / 100) (K : ℕ) (hK : 5 ≤ K) (A : ℝ → ℝ → ℝ)
     (hA : ∀ C v, 0 < C → 0 < v → v < 4 * Real.pi / 3 → 0 < A C v) :
@@ -116,7 +98,6 @@ theorem eventually_nonempty_localChartFamilyQ
   refine ⟨a₀, b₁, ha₀, hb₁, fun σ hσ hσa hση hσa₀ Λ hΛ hΛΔ hΛ44 hlam hbudget hend => ?_⟩
   obtain ⟨w₀, hw₀, h⟩ := h σ hσ hσa hση hσa₀ Λ hΛ hΛΔ hΛ44 hlam hbudget hend
   refine ⟨w₀, hw₀, fun w hw hww hwc b hb hbs hbc hbb₁ hsource => ?_⟩
-  -- LPA01's `v_*` and `𝒜` for this `w`, fixed BEFORE `b₀`
   have hden : 1 < 2 * (1 + 2 * Λ⁻¹) ^ 3 := by
     have h := one_le_pow₀
       (show 1 ≤ 1 + 2 * Λ⁻¹ by linarith only [inv_pos.mpr hΛ]) (n := 3)
@@ -152,7 +133,6 @@ theorem eventually_nonempty_localChartFamilyQ
   obtain ⟨-, -, -, hdata⟩ := han
   refine ⟨ρ, hρpos, hρb, ?_⟩
   have hβinv : 0 < (β 1)⁻¹ := inv_pos.mpr hβ1
-  -- the circle family (as in `eventually_nonempty_circleFamily`)
   have hcdata : ∀ j ∈ J, ∃ c : (letI := (mX i).rescale (ρ j)⁻¹ (inv_pos.mpr (hρpos j));
       CircleChart 𝓘(ℝ, E3) (X i)), ∃ ζc : X i → ℝ,
       (letI := (mX i).rescale (ρ j)⁻¹ (inv_pos.mpr (hρpos j));
@@ -221,7 +201,6 @@ theorem eventually_nonempty_localChartFamilyQ
           refine ⟨hj, ball_subset_ball ?_ ((hcc j hj).2.2.2.2 hx)⟩
           linarith only [hρpos j]
         exact_mod_cast Set.ncard_le_ncard hsub (hJfin.subset inter_subset_left) }
-  -- the slim centres (as in `eventually_simultaneous_slim_packets_with_models_reordered`)
   have hscent : ∀ j ∈ Js, ∃ S : SlimCentre (X i) (g i) (hmetric i) ρ hρpos (β 1) Δ σs K j,
       let P := S.packet
       letI := S.instZ
@@ -313,7 +292,6 @@ theorem eventually_nonempty_localChartFamilyQ
       rfl
     exact ⟨@SlimCentre.mk (X i) (mX i) _ _ _ (g i) (hmetric i) ρ hρpos (β 1) Δ σs K j Z mZ z hD αs
       P (hPc ▸ Mod), hcut⟩
-  -- the edge charts (as in `exists_edgeCharts_of_strong_edge_family`)
   obtain ⟨F, hF0, hFL, hF⟩ := hcollar
   have hecent : ∀ j ∈ Je,
       let A : Set (X i) := closure

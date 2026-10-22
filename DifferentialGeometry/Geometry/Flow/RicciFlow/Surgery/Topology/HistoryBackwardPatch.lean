@@ -7,9 +7,9 @@ noncomputable section
 open Set Function DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff NNReal ENNReal
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.RetainedCoreHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory
 universe u
 
 private theorem test_radius_bounds {r Δ B : ℝ} (hr : 0 < r) (hΔ : 0 < Δ) (hB : 0 ≤ B) :
@@ -179,7 +179,7 @@ theorem exists_uniform_ordinary_backward_ball_flow
   exact H.isParabolicallyRmControlledBall_of_closedPrefixAt_incomingFootprint t ht first hle K gflow
     hslabs hlast x rtest Δ (B^2) hrt htΔ hroom hball hcurv htB
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.RetainedCoreHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory
 
 end
 
@@ -187,9 +187,9 @@ noncomputable section
 open Set Function DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff NNReal ENNReal
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.RetainedCoreHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory
 universe u
 
 private theorem incoming_footprint_sigmaCompact (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1))
@@ -354,6 +354,6 @@ theorem exists_uniform_ordinary_backward_patch_volume_and_action
       show (3 : ℝ) ^ 2 = 9 by norm_num, show 2 * (9 : ℝ) = 18 by norm_num,
       sub_sub_cancel] using hact
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.RetainedCoreHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory
 
 end

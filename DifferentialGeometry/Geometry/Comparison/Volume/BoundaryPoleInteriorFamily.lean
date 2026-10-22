@@ -2,11 +2,6 @@ import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPolePositiveFamil
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryOriginalPhaseSeed
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorEquation
 
-/-!
-The entire original positive pole birth family lifts to its genuine boundaryless interior atlas.
-Joint smoothness and the actual interior geodesic equation hold on one shared open domain.
--/
-
 set_option autoImplicit false
 
 noncomputable section

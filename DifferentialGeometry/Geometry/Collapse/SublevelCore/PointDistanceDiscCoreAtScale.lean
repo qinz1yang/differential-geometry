@@ -2,15 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.SublevelCore.PointDistanceCoreBind
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.ScaledMinimizingDirectionsApplications
 import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.RadialFunctionAtScaleApplications
 
-/-!
-# The LC55 disc core at every sufficiently large scale
-
-The threshold is selected once from the actual compact normal core, the point-direction margin
-and the supplied asymptotic cone approximations. Each larger scale produces its own smoothed
-point-distance function. The existing compact-support isotopy then identifies its full core
-with the radius sublevel of the same bundle, including the actual closed unit-disc map.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -22,7 +13,7 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Comparison DifferentialGeometry.Topology.VectorBundle
-open DifferentialGeometry.Topology.Morse GC.MetricGeometry
+open DifferentialGeometry.Topology.Morse DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Topology DifferentialGeometry.Geometry.Curvature
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup

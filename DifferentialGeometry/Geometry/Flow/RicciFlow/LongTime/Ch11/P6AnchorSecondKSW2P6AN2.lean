@@ -1,22 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6AnchorSecondP6AN2
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BoundedCurvatureAtDistanceSliceTerminalWindow_C11KS2
 
-/-!
-# ANCHOR 第二轮 G4：ShortSLT_β 由 KSW2 付清后的 top-anchor adapter（O-CH11-ANCHOR2，后缀 `_P6AN2`）
-
-KSW2 G3（DELIVERIES 19:26，PROVED）交付 `shortSLT_C11KS2 (hθ : 0 < θ) : ShortSLT_C11KS θ`。本文件把
-`P6AnchorSecondP6AN2` 里 G2 / G3 组合定理的 `ShortSLT_C11KS β` binder 用它消掉（`β > 0`），主文件保持不依赖
-KSW2 的未跟踪文件：
-* `hanchor0_of_topInputs_P6AN2`（+ event / final 版）：G-flow `hanchor0` ⇐ `TopAnchorInputs_P6AN2 β`
-  （`β > 0`）；
-* `hanchor0_of_local_P6AN2`：G-flow `hanchor0` ⇐ 显式 top-local residual `hlocal` + selection 型
-  schedule / `hnot`（`topAnchorInputs_of_local_P6AN2`）；
-* `hscalW_eventSlab_of_topInputs_P6AN2` / `hscalW_final_finalSlab_of_topInputs_P6AN2`：
-  `hscalW` / `hscalW_final_P6M6`
-  ⇐ P6CD / FINCOND 层 supplies + `TopAnchorInputs_P6AN2 β`（`β > 0`）+ `hbcadC`。
-非循环：同主文件；KSW2 链只 import SLT 窗口核（无 hscalU / hclosG / HU / CanonicalLateCore / hspine）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -25,17 +9,15 @@ open Set Function Filter
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
-/-- **`hanchor0_of_topInputs_P6AN2`（G4，PROVISIONAL：binder = `TopAnchorInputs_P6AN2 β` 单项）**：
-`hanchor0_of_shortSLT_top_P6AN2` 的 `ShortSLT_C11KS β` 由 KSW2 `shortSLT_C11KS2 hβ` 付。 -/
 theorem hanchor0_of_topInputs_P6AN2 {β : ℝ} (hβ : 0 < β)
     {s t : ℕ → ℝ} {H : ℕ → RetainedCoreHistory.{u}}
     {G : ∀ n, ((H n).stage (Fin.last (H n).eventCount)).IncomingSlab
@@ -52,7 +34,6 @@ theorem hanchor0_of_topInputs_P6AN2 {β : ℝ} (hβ : 0 < β)
         (G n).flow.scalar (t n) z ≤ Q * (G n).flow.scalar (t n) (y n) :=
   hanchor0_of_shortSLT_top_P6AN2 (shortSLT_C11KS2 hβ) hend hGi hat hts hin
 
-/-- **event 版（G4，PROVISIONAL：binder = `TopAnchorInputs_P6AN2 β` 于 event 构形）**。 -/
 theorem hanchor0_event_of_topInputs_P6AN2 {β : ℝ} (hβ : 0 < β)
     {K : ℕ → RetainedCoreHistory.{u}} {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ}
     (hjt : ∀ n, (K n).time (j n).castSucc < t n) (htj : ∀ n, t n < (K n).time (j n).succ)
@@ -69,7 +50,6 @@ theorem hanchor0_event_of_topInputs_P6AN2 {β : ℝ} (hβ : 0 < β)
           Q * ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n) :=
   hanchor0_event_of_shortSLT_top_P6AN2 (shortSLT_C11KS2 hβ) hjt htj hin
 
-/-- **final slab 版（G4，PROVISIONAL：binder = `TopAnchorInputs_P6AN2 β` 于 final 构形）**。 -/
 theorem hanchor0_final_of_topInputs_P6AN2 {β : ℝ} (hβ : 0 < β)
     {K : ℕ → RetainedCoreHistory.{u}} {t : ℕ → ℝ}
     (htl : ∀ n, (K n).time (Fin.last (K n).eventCount) < t n) (htK : ∀ n, t n < (K n).horizon)
@@ -90,11 +70,6 @@ theorem hanchor0_final_of_topInputs_P6AN2 {β : ℝ} (hβ : 0 < β)
             ((htl n).trans (htK n)) le_rfl).flow.scalar (t n) (yG n) :=
   hanchor0_final_of_shortSLT_top_P6AN2 (shortSLT_C11KS2 hβ) htl htK hin
 
-/-- **`hanchor0_of_local_P6AN2`（G4，PROVISIONAL：binder = 显式 top-local residual `hlocal`）**：G-flow
-`hanchor0` ⇐ selection 型数据（records / schedule / `hnot` / `R → ∞` / `R t → ∞` / `T₀`）+ `hlocal`，
-`β > 0`。
-= `hanchor0_of_topInputs_P6AN2 ∘ topAnchorInputs_of_local_P6AN2`。**hanchor0 的剩余分析内容 = `hlocal`**
-（top 时刻 `t n` 的 `q, ρ, U ⊇ B(y, Rad/√R)` 局部 supplies；owner：SHALLOW / PICKBALL 的 top 版）。 -/
 theorem hanchor0_of_local_P6AN2 {β : ℝ} (hβ : 0 < β) {s t : ℕ → ℝ}
     {H : ℕ → RetainedCoreHistory.{u}}
     {G : ∀ n, ((H n).stage (Fin.last (H n).eventCount)).IncomingSlab
@@ -189,9 +164,6 @@ theorem hanchor0_of_local_P6AN2 {β : ℝ} (hβ : 0 < β) {s t : ℕ → ℝ}
 
 namespace ObservedHistory
 
-/-- **`hscalW_eventSlab_of_topInputs_P6AN2`（G4，PROVISIONAL：binder = `TopAnchorInputs_P6AN2 β`（event
-构形，`β > 0`）+ `hbcadC`；其余为 P6CD 层 supplies）**：`hscalW_eventSlab_of_shortSLT_top_P6AN2` 的 ShortSLT 由
-KSW2 `shortSLT_C11KS2` 付。结论 = `hscalW` binder 逐字。 -/
 theorem hscalW_eventSlab_of_topInputs_P6AN2 :
       ∀ {Ctime : ℝ≥0} {phi : ℝ → ℝ},
       {ε : ℝ} → (hε : 0 < ε) → (hεX : ε ≤ crossingWindowNeckAccuracy.{u}) →
@@ -335,8 +307,6 @@ theorem hscalW_eventSlab_of_topInputs_P6AN2 :
     hqcan hpar hscale hθcap hpinch hslab hderG hqR hnot hT₀ hRt (shortSLT_C11KS2 hβ) hin Kh hKh σ y
     R hσ hyG hRn hr₀ hw hseed hκ ρnc hradii hkappa hqs hwitC hbcadC
 
-/-- **`hscalW_final_finalSlab_of_topInputs_P6AN2`（G4，PROVISIONAL：binder = `TopAnchorInputs_P6AN2 β`
-（final 构形，`β > 0`）+ `hbcadC`；其余为 FINCOND 层 supplies）**：结论 = `hscalW_final_P6M6`。 -/
 theorem hscalW_final_finalSlab_of_topInputs_P6AN2 :
       ∀ {Ctime : ℝ≥0} {phi : ℝ → ℝ},
       {ε : ℝ} → (hε : 0 < ε) → (hεX : ε ≤ crossingWindowNeckAccuracy.{u}) →
@@ -481,29 +451,6 @@ theorem hscalW_final_finalSlab_of_topInputs_P6AN2 :
     hδF hqcan hpar hscale hbirthA hθcap hpinch hslab hderG hqR hnot hT₀ hRt (shortSLT_C11KS2 hβ) hin
     Kh hKh σ y R hσ hyG hRn hr₀ hw hseed hκ ρnc hradii hkappa hqs hwitC hbcadC
 
-/-- **consumer（G4，`_P6AN2`）**：`hanchor0_of_local_P6AN2` 的输出直接喂 driver 包装
-`exists_subseq_htraced_extendAt_late_cond_P6CD` 所用的 `hanchor0_of_extendAt_P6D2`（E 层形）。 -/
-example {β : ℝ} (hβ : 0 < β) {s t : ℕ → ℝ} {H : ℕ → RetainedCoreHistory.{u}}
-    {G : ∀ n, ((H n).stage (Fin.last (H n).eventCount)).IncomingSlab
-      ((H n).time (Fin.last (H n).eventCount)) (s n)}
-    {y : ∀ n, ((H n).stage (Fin.last (H n).eventCount)).Carrier}
-    (hend : ∀ n, (H n).time (Fin.last (H n).eventCount) = (H n).horizon)
-    (hGi : ∀ n, (G n).flow.base.metric ((H n).time (Fin.last (H n).eventCount)) =
-      (H n).initialMetric (Fin.last (H n).eventCount))
-    (hat : ∀ n, (H n).time (Fin.last (H n).eventCount) < t n) (hts : ∀ n, t n < s n)
-    (hin : TopAnchorInputs_P6AN2 β H hend s G hGi t y)
-    (Hs : ℕ → ObservedHistory.{u}) (ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon)
-    (ys : ∀ n, ((Hs n).stageAt (ts n)).Carrier) (R : ℕ → ℝ)
-    (hHs : Hs = fun n => ((H n).extendAt (hend n) (G n) (hGi n) (hat n) (hts n)).toHistory)
-    (hts' : HEq ts (fun n => (H n).extendAtTime (hend n) (G n) (hGi n) (hat n) (hts n)))
-    (hys : ∀ n, HEq (ys n) (y n)) (hRn : ∀ n, R n = (G n).flow.scalar (t n) (y n)) :
-    ∀ A : ℝ, 0 < A → ∃ Q : ℝ, 2 ≤ Q ∧ ∀ᶠ n in atTop,
-      ∀ z ∈ riemannianBallOf ((Hs n).stageMetric ((Hs n).activeStage (ts n)) (ts n)) (ys n)
-          (A / Real.sqrt (R n)),
-        metricScalarAt ((Hs n).stageMetric ((Hs n).activeStage (ts n)) (ts n)) z ≤ Q * R n :=
-  hanchor0_of_extendAt_P6D2 hend hGi hat hts (hanchor0_of_topInputs_P6AN2 hβ hend hGi hat hts hin)
-    Hs ts ys R hHs hts' hys hRn
-
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

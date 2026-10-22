@@ -3,27 +3,15 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.LiftBridge_S65
 
 set_option autoImplicit false
 
-/-!
-# CH12-S103 / G4: transport of the `ckErr` closeness along the post-stage equality; `h0` defect half
-for the `postStage` / `postMetric` data of the hWA statement
-
-* `ckErr_S45_cast_stage_S103` : `ckErr_S45` of a metric / map is unchanged under `subst` of a stage
-  equality `P = P'` (map `f` cast along `congrArg Carrier`, metrics `HEq`).
-* `h0_defect_of_post_S103` : `h0_defect_S103` with the hypotheses in the shape of the frozen hWA (v3):
-  `f : H.Carrier → (postStage O t).Carrier`, `ckErr_S45 H (postMetric O t) t⁻¹ f j p < δ`,
-  `postStage O t = K.stage j0`, `HEq (postMetric O t) (K.stageMetric j0 t)` (`postData_eq_history_O3`),
-  `J = cast f`.
--/
-
 noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
+  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
-  DifferentialGeometry.Geometry.Riemannian GC.LongTime TopologicalSpace
+  DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.RicciFlow.LongTime TopologicalSpace
 open scoped Manifold ContDiff Topology
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -44,7 +32,6 @@ theorem isSmoothEmbedding_cast_stage_S103 {P P' : OrientedThreeStage.{u}} (hP : 
   subst hP
   exact hf
 
-/-- **G4** : the defect half of `h0` in the `postStage` / `postMetric` shape of the frozen hWA. -/
 theorem h0_defect_of_post_S103 {P : OrientedThreeStage.{u}} {g : P.Metric} (O : ObservationTower P g)
     (H : FiniteVolumeHyperbolicModel.{u}) (K : ObservedHistory.{u}) (j0 : Fin (K.eventCount + 1))
     {t : ℝ} (ht : 0 < t) (hact : actS_S70 K t = j0) (hP : postStage O t = K.stage j0)
@@ -60,4 +47,4 @@ theorem h0_defect_of_post_S103 {P : OrientedThreeStage.{u}} {g : P.Metric} (O : 
   rw [ckErr_S45_cast_stage_S103 H hP _ _ hm t⁻¹ f j p]
   exact hck j hj p hp
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

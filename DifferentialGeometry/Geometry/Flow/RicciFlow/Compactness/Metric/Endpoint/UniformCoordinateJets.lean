@@ -1,12 +1,11 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Endpoint.CoordinateJets
 import Mathlib.Topology.UniformSpace.UniformApproximation
 
-
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Filter Set Topology
 open DifferentialGeometry.CheegerGromovCompactness
@@ -43,7 +42,6 @@ private theorem spatial_jet_bounds_of_eventual
   · exact (hN i hi x hx).trans (le_max_left C b0)
   · exact (hb i x hx).trans
       ((hb0 (mem_image_of_mem b (Nat.lt_of_not_ge hi))).trans (le_max_right C b0))
-
 
 theorem uniform_spatial_jets_on_compact_time_of_local_bounds
     {U : Set E} (hU : IsOpen U) {J : Set ℝ} (hJ : IsCompact J)
@@ -132,6 +130,6 @@ theorem uniform_spatial_jets_on_compact_time_of_local_bounds
       _ = ε := by ring
   exact (not_lt_of_ge hclose.le) (hbad (σ n))
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

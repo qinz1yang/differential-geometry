@@ -1,44 +1,17 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeSeifertNormalizationMixedRefinement
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeSeifertNormalizationPorts
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementarizeWiringMobiusFinal
-
-/-!
-# The initial mixed stage
-
-Lane BR, tier R6 (review 26 §2.2). Let `T` be a torus presentation of a closed connected oriented
-`Q` whose pieces are interior hyperbolic or carry a raw graph presentation of their component
-carrier. For every raw piece, P1 (`Wiring.elementarizeOnSubCollar`) gives an elementary
-presentation of the component carrier, and it is moved by an orientation-preserving
-diffeomorphism so that its external collars are the port collars of `T`, up to a bijection of
-ports, torus diffeomorphisms `ψ` and a sub-collar of width `δᵢ`
-(`exists_elementary_subCollar_of_boundaryTori`). The coarse presentation is reparametrised on
-the matching sides by these `ψ` (`TorusPresentation.reparam`, matchings conjugated on both sides)
-and then `T` and every local presentation are shrunk by one width `δ ≤ min δᵢ`
-(`TorusPresentation.shrink`, `ElementaryPresentation.shrink`); the local external collars are then
-the port collars of `T₁ = (T.reparam α).shrink δ` on the whole collar. With the components
-themselves for the hyperbolic pieces this is a mixed refinement of `T₁`, whose splice is the
-initial mixed stage. Every old seam `j` of `T` is a protected seam of the stage with the exact
-ledger `seam'(t, s) = T.seam j (α t, δ s)` (`exists_initialMixedStage_of_kind`).
-
-When some piece is hyperbolic and `T` has no seam with boundary model, `T` has no seam at all, so
-it has one piece, which is frozen, and `T` itself is the stage
-(`components_count_eq_one_of_pairing_count_eq_zero`, `initialMixedStage_of_single`).
-`initialMixedStage` is the statement consumed by lane BE as `hInit`, proved unconditionally.
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeSeifertNormalizationMixedRefinement
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeSeifertNormalizationPorts
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementarizeWiringMobiusFinal
 
 set_option autoImplicit false
 
 noncomputable section
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert.RelativeNormalization
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization
 
 def recastDiffeomorph (D : CompactCarrier.{u}) (k : CarrierModel) (h : D.kind = k) :
     (recastCarrier D k h).Carrier ≃ₘ⟮(recastCarrier D k h).model, D.model⟯ D.Carrier := by
@@ -235,16 +208,16 @@ def singleFrozenStage {Q : ConnectedClosedOrientedManifold.{u} 3}
 
 theorem initialMixedStage : ∀ (Q : ConnectedClosedOrientedManifold.{u} 3)
       (T₀ : TorusPresentation.{u} (NoCuts.carrier Q)),
-      (∀ i, (∃ g : (GC.Topology.componentCarrier T₀.cutCarrier T₀.components i).InteriorGeometry ⊤,
+      (∀ i, (∃ g : (DifferentialGeometry.Topology.componentCarrier T₀.cutCarrier T₀.components i).InteriorGeometry ⊤,
           letI := Manifold.interiorChartedSpace
-            (GC.Topology.componentCarrier T₀.cutCarrier T₀.components i).model ∞
-            (M := (GC.Topology.componentCarrier T₀.cutCarrier T₀.components i).pieceInterior ⊤)
+            (DifferentialGeometry.Topology.componentCarrier T₀.cutCarrier T₀.components i).model ∞
+            (M := (DifferentialGeometry.Topology.componentCarrier T₀.cutCarrier T₀.components i).pieceInterior ⊤)
           letI := Manifold.interiorIsManifold
-            (GC.Topology.componentCarrier T₀.cutCarrier T₀.components i).model ∞
-            (M := (GC.Topology.componentCarrier T₀.cutCarrier T₀.components i).pieceInterior ⊤)
+            (DifferentialGeometry.Topology.componentCarrier T₀.cutCarrier T₀.components i).model ∞
+            (M := (DifferentialGeometry.Topology.componentCarrier T₀.cutCarrier T₀.components i).pieceInterior ⊤)
           g.model = .hyperbolic) ∨
         Nonempty (RawGraphPresentation
-          (GC.Topology.componentCarrier T₀.cutCarrier T₀.components i))) →
+          (DifferentialGeometry.Topology.componentCarrier T₀.cutCarrier T₀.components i))) →
       ∃ (σ : MixedStage Q) (e : Fin T₀.pairing.count ≃ σ.ProtSeam),
         ∀ j, Nonempty (CollarLedger Eq (T₀.seam j) (σ.toTorus.seam (e j).1)) := by
   intro Q T hprof
@@ -267,4 +240,4 @@ theorem initialMixedStage : ∀ (Q : ConnectedClosedOrientedManifold.{u} 3)
       fun j => (Fin.cast h0 j).elim0, fun c => absurd c.2 (Finset.notMem_empty _)⟩,
     fun j => (Fin.cast h0 j).elim0⟩
 
-end GC.Seifert.RelativeNormalization
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization

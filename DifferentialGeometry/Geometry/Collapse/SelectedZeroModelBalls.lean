@@ -2,29 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.SublevelCore.UniformJointScaleMode
 import DifferentialGeometry.Geometry.Collapse.SelectedZeroModelInputs
 import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.BufferedRadialFunctionAtScale
 
-/-!
-# LC80 item 2 at a fixed index: the LC58 data at every point, in LCP04's shape (GAP D)
-
-Master207A, LC80 (A:24719), item 2: "the SAME radius, nonnegative model, cone and radial function at
-each index, with the prescribed core/interior identification". Lane LC5X's GAP C
-(`exists_uniform_scale_interval_joint_witnesses`) already has no sequence in its conclusion: for
-`α > α₀` and EVERY `p ∈ M^α` one `s ∈ [T, V]` and one model `b` carry, at the scale `s ρ_α(p)`, a
-Kleiner–Lott map to `(C_b, o_b)` and the open-ball identification `B(p, ρ' s ρ_α(p)) ≃ N_b`.
-
-`exists_uniform_scale_zero_model_data` adds, at the SAME `p`, `s`, `b`, LCP04's remaining
-selected-center inputs, with LCP04's thresholds fixed FIRST (quantifier order of LC80 and LC73):
-* the original buffer `sec_g ≥ -(1/60)² (s ρ)⁻²` on `B(p, 400 s ρ)` (obligation (iii),
-  `eventually_original_buffer_of_sequential_curvature`, from the curvature component of LC58's
-  hypothesis);
-* the cone error `δ < δ'` (obligation (iv));
-* the radial function: LC67's choice at the scale `s ρ_α(p)` built from the SAME Kleiner–Lott map,
-  with every LC30 clause, the buffered window `{3/40 ≤ d ≤ 11}` that LCP04 needs, and LC31's cutoff
-  (obligation (i), `exists_buffered_radial_cutoff_at_scale`).
-The model clauses (obligation (ii)) depend on `b` only (`model_lcp04_clauses_of_sectional_nonneg`).
-The composition with LCP04's selection is the consumer
-`exists_selected_zero_packets_with_model_balls`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -34,7 +11,7 @@ open scoped Topology ContDiff Manifold NNReal
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Analysis.Calculus
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -47,13 +24,6 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   {H : Type} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-/-- **LC80 item 2 at a fixed index (GAP D).** Under LC58's sequential hypothesis (as in
-`exists_uniform_scale_interval_joint_witnesses`), for thresholds `0 < ε < 1`, `δ' > 0` fixed
-first, every `0 < e < 1/40` and `T`: there are `V ≥ T`, one cone error `0 < δ < δ'` and `α₀` such
-that for `α > α₀` every `p ∈ M^α` has `s ∈ [T, V]` and a model `b` with, at the scale `s ρ_α(p)`:
-the original buffer on `B(p, 400 s ρ_α(p))`; a Kleiner–Lott `δ`-map to `(C_b, o_b)`; an LC67
-radial function (all LC30 clauses, smooth near `{3/40 ≤ d ≤ 11}`) with LC31's cutoff; and for every
-`ρ' ∈ [1/5, 2]` a diffeomorphism of `B(p, ρ' s ρ_α(p))` onto `N_b`. -/
 theorem exists_uniform_scale_zero_model_data {mdim : ℕ}
     (hdim : Module.finrank ℝ E = mdim + 1)
     {M : ℕ → Type} [mM : ∀ α, MetricSpace (M α)] [∀ α, ChartedSpace H (M α)]

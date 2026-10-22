@@ -41,7 +41,6 @@ theorem euclideanLocalDegree_eq_linear_of_hasFDerivAt
   exact (euclideanSphereDegree_eq_of_homotopy H).trans
     (congrArg euclideanSphereDegree (sphereMap_linear_eq A R ⟨R, hR, le_rfl⟩))
 
-
 theorem euclideanLocalDegree_isUnit_of_hasFDerivAt
     (A : EuclideanSpace ℝ (Fin (d + 1)) ≃L[ℝ] EuclideanSpace ℝ (Fin (d + 1)))
     (hs : s ∈ 𝓝 x) (hf : ContinuousOn f s) (hz : f x = 0)
@@ -49,7 +48,6 @@ theorem euclideanLocalDegree_isUnit_of_hasFDerivAt
     IsUnit (euclideanLocalDegree f x h) := by
   rw [euclideanLocalDegree_eq_linear_of_hasFDerivAt A hs hf hz hd h]
   exact euclideanSphereDegree_isUnit (linearSphereHomeomorph A).toHomotopyEquiv
-
 
 theorem euclideanLocalDegree_eq_one_or_neg_one_of_hasFDerivAt
     (A : EuclideanSpace ℝ (Fin (d + 1)) ≃L[ℝ] EuclideanSpace ℝ (Fin (d + 1)))

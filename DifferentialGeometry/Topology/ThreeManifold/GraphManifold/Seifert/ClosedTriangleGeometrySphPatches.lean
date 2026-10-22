@@ -1,24 +1,4 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySphDiscs
-
-/-!
-# The wall patches of a spherical closed triangle fold
-
-Lane B3d2 (design `docs/geometrization/handoffs/20261004-design-b3d-spherical-row.md`, §5, with
-review 32 §5.4 and §6.6; the spherical analogue of B3c's `ClosedTriangleGeometryHypPatches`).
-For a spherical datum `K` with walls `wᵢ = σ.wallSide i` and reflections `rᵢ = σ.refl i`, the
-patch of wall `i` is `{z ∈ V i | Gᵢ z ∧ Gᵢ (rᵢ z)}` where `Gᵢ` collects open conditions which hold
-strictly on wall `i` minus its two vertices: the two other side functions are positive, both
-gauges `1 + v̄ⱼ z` have positive real part (each gauge is used on its own branch only, review 32
-§6.6), the wall image of `f` (`Re f < -3/2`, `> 3/2`, `|Re f| < 3/2` with `|f|² < 25/4`), and
-the angular wedges in the vertex discs of the wall; patch 0 also keeps `|Im z| < μ/2`, away from
-the mirror disc of `v₁`. Patch 2 is cut down further by the continuity window of the gauge defect
-`ψ₁ z + ψ₁ (r₂ z) - ψ₂ z - ψ₂ (r₂ z)` around `2 arg (1 + v₂ v₁)` (`patchTwo_window`). Since
-`rᵢ` is an involution on `V i` and the defect is symmetric, each patch is stable under its
-reflection (`patchZero_spec`, …); all conditions are continuous at the points where they hold,
-so the patches are open. The main set `openTriangle ∪ patches` avoids the vertices, lies in both
-gauge branches, meets its mirror only in patch 0 and never meets the mirror disc of `v₁`.
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySphDiscs
 
 set_option autoImplicit false
 
@@ -27,7 +7,7 @@ noncomputable section
 open Set Complex Filter
 open scoped ComplexConjugate Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace ClosedTriangle
 
@@ -406,4 +386,4 @@ end Sph
 
 end ClosedTriangle
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

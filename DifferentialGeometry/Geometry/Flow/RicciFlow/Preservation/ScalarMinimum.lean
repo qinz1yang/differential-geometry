@@ -5,7 +5,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle Set
 open DifferentialGeometry.Geometry.Curvature
@@ -94,4 +94,4 @@ theorem exists_scalar_le_at_earlier_time_of_compact
   exact ⟨x, scalar_lower_bound_of_compact S hS hslab hregular
     (fun z => hx (mem_univ z)) b ⟨hab, le_rfl⟩ y⟩
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

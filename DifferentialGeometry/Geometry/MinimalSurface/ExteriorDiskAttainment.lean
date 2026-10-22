@@ -28,8 +28,6 @@ variable {M : Type*} [TopologicalSpace M]
   [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [IsManifold (𝓡 3) ∞ M]
   [T3Space M]
 
-/-- An actual Morrey disk in an open target compares with every original exterior
-disk when the auxiliary metric agrees with the original metric on the exterior. -/
 theorem area_le_exteriorDisk_of_isMorreyDisk_open
     (g : SmoothRiemannianMetric (𝓡 3) M) (U : TopologicalSpace.Opens M)
     (G : SmoothRiemannianMetric (𝓡 3) U) {W : Set M}
@@ -66,8 +64,6 @@ theorem area_le_exteriorDisk_of_isMorreyDisk_open
   rw [← hareaU, ← hareaV]
   exact hu.minimizesSmooth vU hvU htrace
 
-/-- Area-preserving exact-trace replacement of the same confined Morrey disk
-attains the positive exterior infimum for the original metric. -/
 theorem isExteriorSpanningDisk.attains_positive_leastExteriorDiskArea_of_morrey_open
     (g : SmoothRiemannianMetric (𝓡 3) M) (U : TopologicalSpace.Opens M)
     (G : SmoothRiemannianMetric (𝓡 3) U) {W : Set M}

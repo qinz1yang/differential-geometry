@@ -10,9 +10,7 @@ import Mathlib.Analysis.InnerProductSpace.Completion
 open DifferentialGeometry.TensorMetric (tensorInnerPointwise tensorInnerPointwise_eq_zero_iff
   tensorInnerPointwise_nonneg)
 
-
 noncomputable section
-
 
 open Manifold MeasureTheory Set Filter Bundle DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal BigOperators Matrix
@@ -41,10 +39,8 @@ section DenseEmbedding
 variable [T2Space M] [SigmaCompactSpace M]
 variable {g : SmoothRiemannianMetric I M} {r s : ℕ}
 
-
 def toL2 : SmoothCcTensor g r s →L[ℝ] TensorL2 r s g :=
   UniformSpace.Completion.toComplL
-
 
 @[simp] theorem toL2_apply (S : SmoothCcTensor g r s) :
     (toL2 (g := g) (r := r) (s := s) S : TensorL2 r s g) =
@@ -52,7 +48,6 @@ def toL2 : SmoothCcTensor g r s →L[ℝ] TensorL2 r s g :=
   change (UniformSpace.Completion.toComplL S : TensorL2 r s g) =
     (S : UniformSpace.Completion (SmoothCcTensor g r s))
   rw [UniformSpace.Completion.coe_toComplL]
-
 
 theorem denseRange_toL2 :
     DenseRange (toL2 (g := g) (r := r) (s := s)) := by
@@ -65,7 +60,6 @@ theorem denseRange_toL2 :
   rw [hcoe]
   exact UniformSpace.Completion.denseRange_coe
 
-
 theorem norm_toL2 (S : SmoothCcTensor g r s) :
     ‖toL2 (g := g) (r := r) (s := s) S‖ = ‖S‖ := by
   have h := toL2_apply (g := g) (r := r) (s := s) S
@@ -73,7 +67,6 @@ theorem norm_toL2 (S : SmoothCcTensor g r s) :
         ‖(S : UniformSpace.Completion (SmoothCcTensor g r s))‖ from
       congrArg norm h]
   exact UniformSpace.Completion.norm_coe S
-
 
 theorem inner_toL2 (S T : SmoothCcTensor g r s) :
     ⟪toL2 (g := g) (r := r) (s := s) S,
@@ -86,7 +79,6 @@ theorem inner_toL2 (S T : SmoothCcTensor g r s) :
           (T : UniformSpace.Completion (SmoothCcTensor g r s))⟫_ℝ from by
       rw [hS, hT]]
   exact UniformSpace.Completion.inner_coe S T
-
 
 theorem smoothCcTensor_eq_of_toL2_eq (S T : SmoothCcTensor g r s)
     (h : toL2 (g := g) (r := r) (s := s) S =

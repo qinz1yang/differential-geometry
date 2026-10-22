@@ -2,24 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimLevelAdjus
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleFibreLevel
 import DifferentialGeometry.Topology.FundamentalGroup.Sphere
 
-/-!
-# O-WF G3e: the whole slim fibre is the adjusted level (local one-sheet at the slim stage)
-
-On `C : BoundaryGaf02ChainE DP …`, slim stage (`Θ₂ = id`, so `f₂ = f₂⁰`), sources
-`X₂ = C.baseSource_BBP 2`, bases `B₂ = C.baseSet_BBP 2`:
-
-* `realToFin1_OWF : ℝ ≃L ℝ¹` and the `ℝ¹`-valued slim chart coordinate `slimKappa1_OWF j`
-  (the base model of `SmoothProductChartAt_BIFc` is `EuclideanSpace ℝ (Fin 1)`);
-* `surjective_mfderiv_clm_comp_OWF` (a submersion stays one after a linear isomorphism);
-* `slim_localInverse_OWF`: the local inverse of `κ¹_j` on `Z₂` at a slim plateau point;
-* `slim_mem_Y_of_piece_OWF`, `slim_norm_kappa_lt_OWF` (`|κ_j y| < 4·10⁵Δ` on the ratio piece);
-* `slim_level_isPreconnected_OWF` (each whole adjusted level is the image of a standard connected
-  surface), **`slim_native_const_OWF`**, **`slim_fibre_eq_level_OWF`** (the whole slim fibre over
-  `y ∈ B₂` equals the whole adjusted level `{q ∈ Y_j | κ_j(f₂ q) = κ_j y}`).
-
-Register premises: `c₂ < 1/1000`, `K ≥ 5`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -27,9 +9,9 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped ENNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -45,15 +27,12 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
   connectedSpace_interior_BDRY2
 
-/-- The linear isometry class identification `ℝ ≃L ℝ¹`. -/
 def realToFin1_OWF : ℝ ≃L[ℝ] ℝ¹ :=
   ((EuclideanSpace.equiv (Fin 1) ℝ).trans (ContinuousLinearEquiv.funUnique (Fin 1) ℝ ℝ)).symm
 
-/-- `ClosureSphere` is connected. -/
 instance connectedSpace_closureSphere_OWF : ConnectedSpace ClosureSphere.{0} :=
   Homeomorph.ulift.symm.surjective.connectedSpace Homeomorph.ulift.symm.continuous
 
-/-- **A submersion stays a submersion after a linear isomorphism of the target.** -/
 theorem surjective_mfderiv_clm_comp_OWF {EM HM M F G : Type*} [NormedAddCommGroup EM]
     [NormedSpace ℝ EM] [TopologicalSpace HM] {I : ModelWithCorners ℝ EM HM} [TopologicalSpace M]
     [ChartedSpace HM M] [NormedAddCommGroup F] [NormedSpace ℝ F] [NormedAddCommGroup G]
@@ -78,7 +57,6 @@ namespace BoundarySupplyCore
 variable (S : BoundarySupplyCore K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
   ζ Λz W g δn n B oM)
 
-/-- The `ℝ¹`-valued slim chart coordinate `κ¹_j = e ∘ κ_j`. -/
 def slimKappa1_OWF (j : S.SlimIdx_BAUGD) :
     BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) →L[ℝ] ℝ¹ :=
   (realToFin1_OWF : ℝ →L[ℝ] ℝ¹).comp (S.slimKappa_BBP j)
@@ -98,7 +76,6 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
   (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-/-- **Local one-sheet, slim stage** (`κ¹_j` on `Z₂` near `f₂⁰(q)`). -/
 theorem slim_localInverse_OWF
     (O : Cfs15StageOutput (gafStageDim 2) Kj (Ξ 2) (cw 2)
       ((actualSlotsV2_BAUGD S).stageCloud 2) ((actualSlotsV2_BAUGD S).stageCloudEnlarged 2)
@@ -126,7 +103,6 @@ theorem slim_localInverse_OWF
     (surjective_mfderiv_clm_comp_OWF realToFin1_OWF hnd (C.stage_submersion_slim_BBP j hq hη))
 
 include C in
-/-- A final slim value in the ratio piece of chart `j` comes from a point of `Y_j`. -/
 theorem slim_mem_Y_of_piece_OWF (j : S.SlimIdx_BAUGD) {p : W.Carrier}
     (hp : C.toChain.stageMap 2 p ∈
       ratioPiece_BBP (S.slimKappa_BBP j) (S.slimMarker_BAUGD j) (S.rho j.1) (10 ^ 5 * Δ)) :
@@ -136,7 +112,6 @@ theorem slim_mem_Y_of_piece_OWF (j : S.SlimIdx_BAUGD) {p : W.Carrier}
   exact ⟨q, hq, hd, by nlinarith⟩
 
 include C in
-/-- A final slim value in the ratio piece of chart `j` has `|κ_j y| < 4·10⁵Δ`. -/
 theorem slim_norm_kappa_lt_OWF (j : S.SlimIdx_BAUGD) {p : W.Carrier}
     (hp : C.toChain.stageMap 2 p ∈
       ratioPiece_BBP (S.slimKappa_BBP j) (S.slimMarker_BAUGD j) (S.rho j.1) (10 ^ 5 * Δ)) :
@@ -170,7 +145,6 @@ theorem slim_norm_kappa_lt_OWF (j : S.SlimIdx_BAUGD) {p : W.Carrier}
   rw [hk, ← Real.norm_eq_abs]
   exact h
 
-/-- **Each whole adjusted slim level is preconnected** (the image of a standard surface). -/
 theorem slim_level_isPreconnected_OWF (hc : c 2 < 1 / 1000) (hK : 5 ≤ K) (j : S.SlimIdx_BAUGD)
     {a : ℝ} (ha : |a| < 4 * (10 ^ 5 * Δ)) :
     IsPreconnected {q | q ∈ S.slimY_OWF j ∧
@@ -183,7 +157,6 @@ theorem slim_level_isPreconnected_OWF (hc : c 2 < 1 / 1000) (hK : 5 ≤ K) (j : 
     rw [← hr]
     exact isPreconnected_range hψ.contMDiff.continuous
 
-/-- **The native slim map is constant on a whole adjusted level**. -/
 theorem slim_native_const_OWF (hc : c 2 < 1 / 1000) (hK : 5 ≤ K)
     (O : Cfs15StageOutput (gafStageDim 2) Kj (Ξ 2) (cw 2)
       ((actualSlotsV2_BAUGD S).stageCloud 2) ((actualSlotsV2_BAUGD S).stageCloudEnlarged 2)
@@ -212,7 +185,6 @@ theorem slim_native_const_OWF (hc : c 2 < 1 / 1000) (hK : 5 ≤ K)
     exact ⟨V, hV, hmem, fun w hw w' hw' heq =>
       (hl w hw).2.symm.trans ((congrArg ζ heq).trans (hl w' hw').2)⟩
 
-/-- **The whole slim fibre is the whole adjusted level**. -/
 theorem slim_fibre_eq_level_OWF (hc : c 2 < 1 / 1000) (hK : 5 ≤ K) (j : S.SlimIdx_BAUGD)
     {y : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)}
     (hy : y ∈ C.baseSet_BBP 2)

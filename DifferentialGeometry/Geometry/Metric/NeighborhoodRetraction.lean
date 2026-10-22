@@ -2,15 +2,6 @@ import DifferentialGeometry.Geometry.Metric.LocalCollapse
 import DifferentialGeometry.Analysis.Calculus.Retraction.FiniteCover
 import Mathlib.Geometry.Manifold.WhitneyEmbedding
 
-
-
-
-
-
-
-
-
-
 noncomputable section
 
 open Set Filter Function Manifold
@@ -25,8 +16,6 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [Nonempty M]
-
-
 
 theorem exists_smooth_neighborhood_retraction {e : M → F}
     (he : ContMDiff I 𝓘(ℝ, F) ∞ e) (hemb : _root_.Topology.IsEmbedding e)
@@ -78,8 +67,6 @@ theorem exists_compact_smooth_embedding [T2Space M] :
       _root_.Topology.IsClosedEmbedding e ∧
       ∀ p, Injective (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) e p) :=
   exists_embedding_euclidean_of_compact (I := 𝓘(ℝ, E)) (M := M)
-
-
 
 theorem exists_compact_embedding_and_retraction [T2Space M] :
     ∃ (n : ℕ) (e : M → EuclideanSpace ℝ (Fin n))

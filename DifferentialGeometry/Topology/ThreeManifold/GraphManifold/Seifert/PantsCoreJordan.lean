@@ -6,21 +6,12 @@ import DifferentialGeometry.Topology.Manifold.InjectiveLocalDiffeomorph
 import DifferentialGeometry.Topology.Manifold.InverseFunction.ContDiffOn
 import DifferentialGeometry.Topology.Manifold.PartialChartEmbedding
 
-/-!
-# Replacing a map inside a round circle by a plane diffeomorphism
-
-A smooth injective map with invertible differential on an open annulus around a round circle in
-`ℂ`, whose outer half meets an unbounded connected set avoiding the image circle, agrees near the
-circle with a diffeomorphism of `ℂ` carrying the open disc into the bounded side of the image
-circle.
--/
-
 set_option autoImplicit false
 
 open Set Metric Bornology
 open scoped ContDiff Manifold
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 open Schoenflies (Plane)
 open DifferentialGeometry.Topology.Manifold
@@ -278,4 +269,4 @@ theorem exists_core_replacement {E : ℂ → ℂ} {c : ℂ} {r δ : ℝ} (hδ : 
       exact mem_ball_iff_norm.mp hu
     · simp [Q]
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

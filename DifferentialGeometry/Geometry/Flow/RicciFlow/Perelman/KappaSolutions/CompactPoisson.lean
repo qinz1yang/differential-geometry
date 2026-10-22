@@ -6,7 +6,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open MeasureTheory
 open DifferentialGeometry.Geometry.Operator
@@ -32,6 +32,6 @@ theorem existsUnique_meanZero_smooth_poisson
   DifferentialGeometry.Analysis.Laplacian.existsUnique_meanZero_smooth_poisson
     (I := I) (M := M) g q hq
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

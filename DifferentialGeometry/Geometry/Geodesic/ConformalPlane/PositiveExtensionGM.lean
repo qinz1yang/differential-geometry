@@ -1,19 +1,6 @@
 import Mathlib.Geometry.Manifold.PartitionOfUnity
 import Mathlib.Topology.MetricSpace.Thickening
 
-/-!
-# 正函数从开集到全平面的光滑延拓（O-W-GEO-MIN G1，后缀 `_GM`）
-
-Route W 的 IMS05′ 第 (5) 步要在 `ℂ` 上用 complete Riemannian 度量的 Hopf–Rinow，而共形因子
-`ρ = u √lam` 只在开集 `Ω` 上光滑且为正。这里给出 cutoff 拼接：
-
-* `exists_cutoff_GM`：紧 `K ⊆ Ω`（开）⇒ 光滑 `χ : ℂ → [0,1]`、开 `V`，`K ⊆ V ⊆ Ω`，`χ = 1` on `V`，
-  `tsupport χ` 紧且 `⊆ Ω`；
-* `posExt_GM χ f := χ f + (1 − χ)`：`f` 在 `Ω` 上光滑且为正 ⇒ `posExt_GM χ f` 在 `ℂ` 上光滑
-  （`contDiff_posExt_GM`）、处处为正（`posExt_pos_GM`）、在 `{χ = 1}` 上等于 `f`、有全局上界
-  （`exists_posExt_le_GM`）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -23,7 +10,6 @@ open scoped Topology ContDiff Manifold
 
 namespace DifferentialGeometry.Geometry
 
-/-- cutoff：紧 `K ⊆ Ω` ⇒ 光滑 `χ ∈ [0,1]`，在 `K` 的开邻域 `V ⊆ Ω` 上 `χ = 1`，`tsupport χ` 紧 `⊆ Ω`。 -/
 theorem exists_cutoff_GM {Ω K : Set ℂ} (hΩ : IsOpen Ω) (hK : IsCompact K) (hKΩ : K ⊆ Ω) :
     ∃ (χ : ℂ → ℝ) (V : Set ℂ), ContDiff ℝ ∞ χ ∧ IsOpen V ∧ K ⊆ V ∧ V ⊆ Ω ∧
       (∀ z ∈ V, χ z = 1) ∧ (∀ z, 0 ≤ χ z ∧ χ z ≤ 1) ∧ IsCompact (tsupport χ) ∧
@@ -45,7 +31,6 @@ theorem exists_cutoff_GM {Ω K : Set ℂ} (hΩ : IsOpen Ω) (hK : IsCompact K) (
     fun z => hf01 z, (hK.cthickening (r := δ)).of_isClosed_subset (isClosed_tsupport _) hsupp,
     hsupp.trans hδΩ⟩
 
-/-- 拼接：`χ f + (1 − χ)`。 -/
 def posExt_GM (χ f : ℂ → ℝ) (z : ℂ) : ℝ := χ z * f z + (1 - χ z)
 
 theorem posExt_eq_GM {χ f : ℂ → ℝ} {z : ℂ} (h : χ z = 1) : posExt_GM χ f z = f z := by
@@ -98,8 +83,6 @@ theorem exists_posExt_le_GM {χ f : ℂ → ℝ} {Ω : Set ℂ} (hχΩ : tsuppor
   · have : χ z = 0 := image_eq_zero_of_notMem_tsupport hz
     simp [posExt_GM, this]
 
-/-- 正下界：`f > 0` 连续 on `Ω`、`tsupport χ` 紧 `⊆ Ω` ⇒ `posExt_GM χ f ≥ δ > 0` 处处成立
-（于是 `posExt_GM χ ρ` 作共形因子给出 complete 度量）。 -/
 theorem exists_le_posExt_GM {χ f : ℂ → ℝ} {Ω : Set ℂ} (hχΩ : tsupport χ ⊆ Ω)
     (hχc : IsCompact (tsupport χ)) (hχ01 : ∀ z, 0 ≤ χ z ∧ χ z ≤ 1)
     (hf : ContinuousOn f Ω) (hfpos : ∀ z ∈ Ω, 0 < f z) :

@@ -1,22 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.CrossingTracedHI_P6LL
 
-/-!
-# 无 J10 的 crossing traced-region 包装（O-CH11-J10CORE G1，R-C11-16 D-4 第二步 T2，后缀 `_P6JC`）
-
-`exists_eventually_isTracedRegion_extendAt_lateHI_P6LL`（`Local/CrossingTracedHI_P6LL.lean:74`）的孪生
-`RetainedCoreHistory.crossingTracedHI_noJ10_P6JC`：删掉 J10 型坏点比较
-`hqR : ∀ n, qcan n < R_n`（qcap < R），换成 `hR1 : ∀ᶠ n, 1 ≤ R_n`。原文里 `hqR` 只有两处真实用途：
-* `:195` `hR0 : 0 < R_n`（`hq0.trans (hqR n)`）→ 改为 `1 ≤ R_n`（`hR1`）；
-* `:226` B5 at-scale 前提 `1 ≤ Q·R`（`nlinarith [hqR n]`，经 `1 ≤ qcan < R`）→ 改由 `1 ≤ Q` 与 `1 ≤ R_n`
-  付（`nlinarith [hRn1, hQ]`）。
-B5（`exists_isTracedRegion_or_capWindowPoint_at_scale_win_P6LL`）**不动**：它的 `hdin`
-（`hslab` / `hderG` 经 `derivativeBound_inputs_extendAt`，阈值 `2·qcan`）只进 cap age bound，并与 birth 比较
-`2·qcan ≤ Cbirth·scale` 共用同一 `qcan` 参数——改成 q_sel 阈值会引入 D-3 禁止的 `q_sel ≤ C_birth·scale`，
-所以 `hslab` / `hderG` 保留为 **cap 输入**（J9 型 qcap 数据，D-2：`hderG` 在 `2·qcan` 以上成立、不用坏点
-`hQR`），不是 J10。结论逐字；证明除上面三处（filter 多取 `hR1`、`hR0`、`1 ≤ Q·R`，并删掉只为
-`nlinarith [hqR n]` 服务的 `hq1`）外逐字。生成器 `build-logs/scratch/O-CH11-J10CORE/gen1.py`。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -25,15 +8,12 @@ open Set Filter
 open DifferentialGeometry.Geometry.Curvature
 open scoped NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 namespace RetainedCoreHistory
 
-/-- **G1（`_P6JC`，无 J10）**：`exists_eventually_isTracedRegion_extendAt_lateHI_P6LL` 去掉
-`hqR : qcan n < R_n`，改吃 `hR1 : ∀ᶠ n, 1 ≤ R_n`；`hslab` / `hderG` 只作 B5 的 cap 输入（`2·qcan` 阈值）。
-结论逐字。 -/
 theorem crossingTracedHI_noJ10_P6JC
     {Ctime : ℝ≥0} {phi : ℝ → ℝ}
     (hphi : Perelman.AdmissiblePinchingFunction phi)
@@ -197,4 +177,4 @@ theorem crossingTracedHI_noJ10_P6JC
 
 end RetainedCoreHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -13,11 +13,11 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.PartialDiffeomorph (image_riemannianBall_eq_of_isometric_on_compact_ball
   image_riemannianClosedBall_eq_of_isometric_on_compact_ball)
 open DifferentialGeometry.Geometry.Measure
@@ -427,7 +427,6 @@ theorem secLower_image_of_isometryOn (e : PartialDiffeomorph I3 I3 N M ∞)
 
 end Isometry
 
-
 section Transport
 
 variable {N : Type u} [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold I3 ∞ N]
@@ -799,7 +798,6 @@ def SpatialCanonicalAlternative.pushforward {x : N} {V : Set N}
 
 end Transport
 
-
 section WitnessTransport
 
 variable {N : Type u} [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold I3 ∞ N]
@@ -1029,7 +1027,6 @@ theorem SpatialCanonicalWitness.capTubeHasNeckChart.pushforward {x : N}
 
 end WitnessTransport
 
-
 section Corollaries
 
 theorem SpatialCanonicalWitness.capTubeHasNeckChart_cast {p q : M} (hpq : p = q)
@@ -1162,5 +1159,4 @@ theorem SpatialCanonicalWitness.capTubeHasNeckChart.restrictOpen {x : M}
 
 end Corollaries
 
-
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

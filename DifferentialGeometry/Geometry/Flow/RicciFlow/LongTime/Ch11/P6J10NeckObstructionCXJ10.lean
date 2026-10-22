@@ -1,19 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6J10ScaleSepCXJ10
 
-/-!
-# J10 的 surgery-scale 阈值障碍（CX-J10 G2，后缀 `_CXJ10`）
-
-G1 把 J10 化成 scale separation `Θ_n < R^orig(σ_n, y_n)`。本文件说明 J9 阈值**不能**取 surgery 尺度
-`ρ(T′)⁻²`（`ρ = q.neckRadius`，`T′ ≥ Tno`，例如 `T′ = (Ho n).horizon`，即 `TimeDerivativeSupply_C11E`
-的阈值在整条 history 上的上确界）：冻结 hgapJ 前提 `R ≤ ((q.rescale_P6N c).neckRadius Tn ^ 2)⁻¹`
-（`c·Tn = Tno`）+ `AntitoneOn ρ` ⇒ `¬ c · ρ(T′)⁻² < R`。故 J10 的 `Qs` 必须是严格低于 surgery 尺度的
-canonical-neighborhood 阈值（P6WR 取 `qcanSup`），scale separation 是 `qcan` 带与 selected 曲率之间的
-真实分离，不能由 ρ 阈值替代。
-
-* `not_hJ10_neckThreshold_CXJ10`：标量形障碍。
-* `not_hJ10_horizonNeck_CXJ10`：hOpen 形实例（`Tn := rescaleTime Tno`，`T′ := (Ho n).horizon`）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -22,12 +8,10 @@ open Set Filter
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold NNReal Topology ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- **surgery 尺度阈值障碍**：`R ≤ ((q.rescale c).neckRadius Tn)⁻²`、`c·Tn ≤ T′`、`ρ` antitone ⇒
-`¬ c · ρ(T′)⁻² < R`。 -/
 theorem not_hJ10_neckThreshold_CXJ10 (q : CutoffParameters) (hρa : AntitoneOn q.neckRadius (Ici 0))
     {c Tn R T' : ℝ} (hc : 0 < c) (hTn : 0 ≤ Tn) (hT' : c * Tn ≤ T')
     (hQρ : R ≤ ((q.rescale_P6N c hc).neckRadius Tn ^ 2)⁻¹) :
@@ -49,7 +33,6 @@ theorem not_hJ10_neckThreshold_CXJ10 (q : CutoffParameters) (hρa : AntitoneOn q
     exact mul_le_mul_of_nonneg_left hinv hc.le
   linarith
 
-/-- hOpen 形实例：`Tn := rescaleTime Tno`、`T′ := (Ho).horizon`，阈值 `ρ(horizon)⁻²` 不满足 J10。 -/
 theorem not_hJ10_horizonNeck_CXJ10 (q : CutoffParameters) (hρa : AntitoneOn q.neckRadius (Ici 0))
     (Ho : RetainedCoreHistory.{u}) {c : ℝ} (hc : 0 < c) (Tno : Icc (0 : ℝ) Ho.toHistory.horizon)
     {R : ℝ} (hQρ : R ≤ ((q.rescale_P6N c hc).neckRadius (Ho.rescaleTime_P6X hc Tno) ^ 2)⁻¹) :
@@ -58,4 +41,4 @@ theorem not_hJ10_horizonNeck_CXJ10 (q : CutoffParameters) (hρa : AntitoneOn q.n
   rw [mul_div_cancel₀ _ hc.ne']
   exact Tno.2.2
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -607,7 +607,6 @@ private theorem principal_pointwise_bound
     rw [hη_zero]
     simp
 
-
 theorem principal_term_ge_lambda_norm_sq
     {Ω : Set E} (B : SmoothEllipticBilinearForm d Ω)
     {u : E → ℝ} (hu : ContDiff ℝ (⊤ : ℕ∞) u)

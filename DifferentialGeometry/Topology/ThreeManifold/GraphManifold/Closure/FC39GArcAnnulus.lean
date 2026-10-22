@@ -1,47 +1,29 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyCertificateParts
 
-/-!
-# FC39 GROUP G arcs (A6): the whole-fibre annulus over an embedded interval
-
-Lane FC39-G-ARC (external draft 58 §四 A6, disposition D58-5). Over a continuous injective path
-`γ : [0, 1] → R.Base` of the base of a circle region, the circle bundle is a product, in the weakest
-form the arc layer asks for: a map `S¹ × [0, 1] → W` that is continuous, injective, has the whole
-circle preimage of `range γ` as its image, and projects onto `γ` of the second parameter
-(`CircleRegion.exists_annulus_GARC`). No framing alignment, no trivialization over loops, no
-Ehresmann theorem: a Lebesgue number for the cover by trivializing neighbourhoods and induction on
-the subdivision `[0, k/M]`, extending through the fibre coordinate of the trivialization of the next
-step (`CircleRegion.sect_GARC`, `CircleRegion.coord_GARC`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-open Set Function Filter Topology GC.Endpoint
+open Set Function Filter Topology DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 variable {W : CompactCarrier.{u}} (R : CircleRegion W)
-
-/-! ## The local section and the fibre coordinate of one trivialization -/
 
 section Local
 
 variable (b : R.Base)
 
-/-- The points of `W` over the neighbourhood `b` (an open set of `W`). -/
 def CircleRegion.overNbhd_GARC : Set W.Carrier :=
   {x | ∃ hx : x ∈ R.domain, R.proj ⟨x, hx⟩ ∈ R.neighborhood b}
 
-/-- The local section `(c, z) ↦ triv_b⁻¹ (c, z)` (the point `x₀` off the neighbourhood). -/
 def CircleRegion.sect_GARC (x₀ : W.Carrier) (c : R.Base) (z : Circle) : W.Carrier := by
   classical
   exact if h : c ∈ R.neighborhood b then ((R.trivialization b).symm (⟨c, h⟩, z)).1.1 else x₀
 
-/-- The fibre coordinate of the trivialization `b` (`1` off the neighbourhood). -/
 def CircleRegion.coord_GARC (x : W.Carrier) : Circle := by
   classical
   exact if h : x ∈ R.overNbhd_GARC b then (R.trivialization b ⟨⟨x, h.1⟩, h.2⟩).2 else 1
@@ -133,8 +115,6 @@ theorem CircleRegion.continuousOn_sect_GARC (x₀ : W.Carrier) :
 
 end Local
 
-/-! ## Extension along a subdivision -/
-
 section Annulus
 
 variable {R}
@@ -149,7 +129,6 @@ theorem CircleRegion.eq_of_coord_eq_GARC {b : R.Base} (x₀ : W.Carrier) {x y : 
     x = y := by
   rw [← R.sect_coord_GARC x₀ hx hb, ← R.sect_coord_GARC x₀ hy (hxy ▸ hb), hxy, hc]
 
-/-- **The annulus over a path of the base, on `[0, 1]` inside `ℝ`.** -/
 theorem CircleRegion.exists_annulusOn_GARC (γ : ℝ → R.Base) (hγ : Continuous γ)
     (hinj : InjOn γ (Icc 0 1)) (x₀ : W.Carrier) :
     ∃ A : Circle × ℝ → W.Carrier, ContinuousOn A (univ ×ˢ Icc 0 1) ∧
@@ -324,7 +303,6 @@ theorem CircleRegion.exists_annulusOn_GARC (γ : ℝ → R.Base) (hγ : Continuo
   rw [hM1] at h1 h2 h3 h4
   exact ⟨A, h1, h2, h3, h4⟩
 
-/-- The unit circle of the plane and `Circle`. -/
 def sphereCircleHomeomorph_GARC :
     Metric.sphere (0 : EuclideanSpace ℝ (Fin 2)) 1 ≃ₜ Circle :=
   (Complex.orthonormalBasisOneI.repr.toHomeomorph.subtype fun z => by
@@ -333,8 +311,6 @@ def sphereCircleHomeomorph_GARC :
     rw [mem_sphere_zero_iff_norm, mem_sphere_zero_iff_norm,
       Complex.orthonormalBasisOneI.repr.norm_map]).symm
 
-/-- **A6: the whole-fibre annulus over an embedded interval** — continuous, injective, onto the
-whole circle preimage of `range γ`, projecting onto `γ` of the second parameter. -/
 theorem CircleRegion.exists_annulus_GARC (γ : Icc (0 : ℝ) 1 → R.Base) (hγ : Continuous γ)
     (hinj : Injective γ) :
     ∃ A : Metric.sphere (0 : EuclideanSpace ℝ (Fin 2)) 1 × Icc (0 : ℝ) 1 → W.Carrier,
@@ -377,4 +353,4 @@ theorem CircleRegion.exists_annulus_GARC (γ : Icc (0 : ℝ) 1 → R.Base) (hγ 
 
 end Annulus
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

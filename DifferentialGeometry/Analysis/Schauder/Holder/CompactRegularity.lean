@@ -100,7 +100,6 @@ theorem exists_holderOnWith_firstJet_comp_of_contDiffOn_isCompact
     (holderOnWith_prodMk (HolderWith.restrict_iff.mp hA)
       (holderOnWith_prodMk (HolderWith.restrict_iff.mp hB) hD)) hα huU hf
 
-
 theorem isCompact_parabolicCylinder_Icc
     {X : Type*} [TopologicalSpace X]
     (a b : Real) {K : Set X} (hK : IsCompact K) :

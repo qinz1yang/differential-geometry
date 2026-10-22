@@ -3,33 +3,13 @@ import DifferentialGeometry.Geometry.Fibration.ActualStageChainChartSlim
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdpBlocks
 import DifferentialGeometry.Analysis.InnerProductSpace.StageRankComparison
 
-/-!
-# GAF02 BASES step 1, slim stage: the stage submersion (frozen batch 2, (d))
-
-Blueprint `master207B.tex`, GAF02 (B:5797–5870); draft 59 §4 step 1; review 66 (D66-7: "original
-rank + same-plane normal error + `Da_j` + CHOICE margin"). Frozen statement of lane C14-BASESb
-(`ParallelTargets2.lean`): `Gaf02Chain.stage_submersion_slim_BAS`.
-
-At `p` in the slim chart `j`'s original threshold-6 plateau, with `x = π₃𝓔⁰(p) ∈ S₃` and
-`z = π₃g₂(p) ∈ B(x, r_x)`:
-
-* near `p`, `κ_j ∘ f₃ = κ_j ∘ a ∘ π₃ ∘ g₂` (`stageMap_eventuallyEq_BAS` and the retention
-  `κ_j ∘ π₃ = κ_j`), so `D(κ_j ∘ f₃)(p) = κ_j ∘ Da(z) ∘ π₃ ∘ Dg₂(p)`;
-* rank: `rank_ge_of_pp_comparison_BAS` with `D0 = ρ_i⁻¹D(π₃𝓔⁰)(p)` (the plane's (PP) at `x`, preimage
-  `p`, `C.test2`), `B = ρ_i⁻¹π₃Dg₂(p)` (`δ = H_d < c₂`, GAF02 CORE's derivative budget for `g₂`),
-  `Q = Da(z)` (`‖Da(z) − π_{L_x}‖ ≤ Ξ₃`), `Cu = 3C_*`, `e = e₃`, margin from (OS);
-* `range Da(z)` lies in the graph tangent `Tm` with `dim Tm = dim L_x = 1`, on which `u_j` is
-  injective (`ambient_injOn_tangent_BASP` with CGP06's `m = 1/(2Ω)`, `cgp06_slim_BAS`);
-* `surjective_of_rank_le_BAS`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -40,13 +20,10 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-/-- The `ContinuousSMul` instance of the block factors, named (protocol pitfall 2026-10-05). -/
 local instance instContinuousSMulPlaneBlock_BASP :
     ContinuousSMul ℝ (WithLp 2 (EuclideanSpace ℝ (Fin 2) × ℝ)) :=
   IsBoundedSMul.continuousSMul
 
-/-- Numeric margin of the slim rank comparison: `δ ≤ 1/512`, `Ξ < 1/(1000(Ω+1))`, `Cu ≤ 3Ω`,
-`e ≤ 1` give `δ + Ξ(Cu + e + δ) < 1/2`. -/
 theorem slim_rank_small_BASP {δ Ξ Ω Cu e : ℝ} (hΩ : 1 ≤ Ω) (hΞ0 : 0 ≤ Ξ)
     (hΞ : Ξ < 1 / (1000 * (Ω + 1))) (hCu : Cu ≤ 3 * Ω) (he : e ≤ 1) (hδ : δ ≤ 1 / 512) :
     δ + Ξ * (Cu + e + δ) < 1 / 2 := by
@@ -58,8 +35,6 @@ theorem slim_rank_small_BASP {δ Ξ Ω Cu e : ℝ} (hΩ : 1 ≤ Ω) (hΞ0 : 0 �
   have h2 : Ξ * (3 * (Ω + 1)) < 3 / 1000 := by nlinarith
   linarith
 
-/-- The manifold derivative of a continuous linear map after a vector-valued map:
-`D(A ∘ f)(x) v = A (Df(x) v)`. -/
 theorem mvfderiv_clm_comp_apply_BASP {E' H' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
     [TopologicalSpace H'] {I : ModelWithCorners ℝ E' H'} {M : Type*} [TopologicalSpace M]
     [ChartedSpace H' M] {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] (A : F →L[ℝ] F)
@@ -68,7 +43,6 @@ theorem mvfderiv_clm_comp_apply_BASP {E' H' : Type*} [NormedAddCommGroup E'] [No
   rw [mvfderiv_comp_apply x A.mdifferentiableAt hf, mvfderiv_eq_fderiv, ContinuousLinearMap.fderiv]
   rfl
 
-/-- A map locally equal to one with a surjective derivative has a surjective derivative. -/
 theorem surjective_mfderiv_of_eventuallyEq_BASP {E' H' : Type*} [NormedAddCommGroup E']
     [NormedSpace ℝ E'] [TopologicalSpace H'] {I : ModelWithCorners ℝ E' H'} {M : Type*}
     [TopologicalSpace M] [ChartedSpace H' M] {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -89,7 +63,6 @@ namespace Gaf02Chain
 variable {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
     εr e T V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-/-- The derivative of `π₃𝓔⁰` is `π₃ ∘ D𝓔⁰`. -/
 theorem mvfderiv_projMap_two_BASP (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw) (p : X)
     (w : TangentSpace 𝓘(ℝ, E3) p) :
     mvfderiv 𝓘(ℝ, E3) (cgpProjMap P.toLocalChartFamily P.zero
@@ -103,8 +76,6 @@ theorem mvfderiv_projMap_two_BASP (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ
   rw [hfun]
   exact mvfderiv_clm_comp_apply_BASP _ ((C.globalMap_smooth_EDPE p).mdifferentiableAt (by simp)) w
 
-/-- The stage-input derivative is close to the original one at the slim stage: with GAF02
-CORE's budget `‖Dg₂ − D𝓔⁰‖ ≤ H_d|·|_g`, `‖r⁻¹π₃Dg₂(p)v − r⁻¹D(π₃𝓔⁰)(p)v‖ ≤ H_d√(r⁻²g(v,v))`. -/
 theorem slim_stage_input_close_BASP (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)
     (p : X) {Hd : ℝ} (hHdb : ∀ (q : X) (w : TangentSpace 𝓘(ℝ, E3) q),
       ‖mvfderiv 𝓘(ℝ, E3) C.g₂ q w - mvfderiv 𝓘(ℝ, E3) (cgpGlobalMap P.toLocalChartFamily P.zero) q w‖ ≤
@@ -125,8 +96,6 @@ theorem slim_stage_input_close_BASP (C : Gaf02Chain P.toLocalChartPackets Kj Ξ 
   have h2 := mul_le_mul_of_nonneg_left h1 (inv_pos.mpr hr).le
   linarith
 
-/-- The slim rank margin on the chain: for GAF02 CORE's budget `H_d < c₂`,
-`H_d + Ξ₃(3C_* + e₃ + H_d) < 1/2` (CHOICE `c₂ ≤ 1/512`, (OS)). -/
 theorem slim_rank_margin_BASP (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)
     (R : Gaf02RoughData C) {Hd : ℝ} (hHd : Hd < c 1) :
     Hd + Ξ 2 * (3 * sgpGraphBound + eg 2 + Hd) < 1 / 2 := by
@@ -139,8 +108,6 @@ theorem slim_rank_margin_BASP (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S e
   exact slim_rank_small_BASP hΩ hΞ0.le hos.1 (by linarith [sgpGraphBound_le_gafGraphOmega_BAS])
     (by linarith [hos.2.2, (C.numbers.1 2).2.2.2]) (by linarith)
 
-/-- **The slim stage rank** (`rank_ge_of_pp_comparison_BAS` at `x = π₃𝓔⁰ p` with preimage `p`):
-for some reference `i` of the plane's (PP), `rank(Da(z) ∘ ρ_i⁻¹π₃Dg₂(p)) ≥ dim L_x`. -/
 theorem slim_stage_rank_BASP (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)
     (R : Gaf02RoughData C)
     (O : Cfs15StageOutput (gafStageDim 2) Kj (Ξ 2) (cw 2) (gafCloud P.toLocalChartFamily P.zero 2)
@@ -176,8 +143,6 @@ theorem slim_stage_rank_BASP (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg
     hPPp.1 hPPp.2.1 (fun w hw => hPPp.2.2.1 w (fun k hk => by simpa using hw k hk)) hPPp.2.2.2
     (C.slim_stage_input_close_BASP p hH.2 hρi) hQ hΞ0.le (C.slim_rank_margin_BASP R hH.1)⟩
 
-/-- **The slim stage-submersion core** (at `x = π₃𝓔⁰ p`, `z = π₃g₂ p`):
-`κ_j ∘ Da(z) ∘ π₃ ∘ Dg₂(p)` is onto `ℝ`. -/
 theorem slim_stage_core_BASP (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)
     (R : Gaf02RoughData C) (j : P.slim.finite_centres.toFinset)
     (O : Cfs15StageOutput (gafStageDim 2) Kj (Ξ 2) (cw 2) (gafCloud P.toLocalChartFamily P.zero 2)
@@ -196,7 +161,6 @@ theorem slim_stage_core_BASP (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg
   have hx := slimCloud_mem_BASP j hp hη
   have hρj := hρ j.1
   have hΩ := one_le_gafGraphOmega_BAS
-  -- CGP06 at `x` with preimage `p`
   have hm : ∀ v ∈ C.plane 2 (cgpProjMap P.toLocalChartFamily P.zero
       (cgpQ3Tags P.toLocalChartFamily P.zero) p),
       1 / (2 * gafGraphOmega_BAS) * ‖v‖ ≤
@@ -230,7 +194,6 @@ theorem slim_stage_core_BASP (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg
     exact hv
   rw [clm_smul_apply_BPRE, hv', smul_eq_mul, ← mul_assoc, inv_mul_cancel₀ hρj.ne', one_mul]
 
-/-- The slim chart coordinate reads a block retained by `π₃`: `κ_j ∘ π₃ = κ_j`. -/
 theorem slimKappa_starProjection_BASP (j : P.slim.finite_centres.toFinset) (y : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) :
     ((ρ j.1)⁻¹ • axisCoordCLM_BAS.comp (gafSlimVector P.toLocalChartFamily P.zero j))
         ((gafStageQ P.toLocalChartFamily P.zero 2).starProjection y) =
@@ -248,7 +211,6 @@ theorem slimKappa_starProjection_BASP (j : P.slim.finite_centres.toFinset) (y : 
   rw [clm_smul_apply_BPRE, clm_smul_apply_BPRE, ContinuousLinearMap.comp_apply,
     ContinuousLinearMap.comp_apply, hsv]
 
-/-- The derivative of `κ_j ∘ a ∘ π₃ ∘ g₂` at `p` (chain rule; `a` differentiable at `z = π₃g₂ p`). -/
 theorem slim_stage_mfderiv_BASP (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)
     (j : P.slim.finite_centres.toFinset)
     (O : Cfs15StageOutput (gafStageDim 2) Kj (Ξ 2) (cw 2) (gafCloud P.toLocalChartFamily P.zero 2)
@@ -274,8 +236,6 @@ theorem slim_stage_mfderiv_BASP (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S
       _ (ha.hasFDerivAt.comp _ (gafStageQ P.toLocalChartFamily P.zero 2).starProjection.hasFDerivAt)
   exact hF.hasMFDerivAt.comp p hg₂.hasMFDerivAt
 
-/-- On the slim plateau the projected stage input lies in the CFS15 ball of the cloud point:
-`π₃g₂(p) ∈ B(x, Σ₃ρ(sel₃ x))`, `x = π₃𝓔⁰(p)` (CFS16 at the plateau). -/
 theorem slim_stage_input_mem_BASP (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)
     {p : X} (hpl : p ∈ gafStagePlateau_BAS P.toLocalChartPackets 2) :
     (gafStageQ P.toLocalChartFamily P.zero 2).starProjection (C.g₂ p) ∈
@@ -288,7 +248,6 @@ theorem slim_stage_input_mem_BASP (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ
   rw [gafStageQ_starProjection_globalMap] at hzt
   exact hzt
 
-/-- Near a slim plateau point (active slot `O`): `κ_j ∘ f₃ = κ_j ∘ a ∘ π₃ ∘ g₂`. -/
 theorem slim_kappa_eventuallyEq_BASP (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)
     (j : P.slim.finite_centres.toFinset)
     {O : Cfs15StageOutput (gafStageDim 2) Kj (Ξ 2) (cw 2) (gafCloud P.toLocalChartFamily P.zero 2)
@@ -301,7 +260,6 @@ theorem slim_kappa_eventuallyEq_BASP (C : Gaf02Chain P.toLocalChartPackets Kj Ξ
   (C.stageMap_eventuallyEq_BAS hO hpl).mono fun _ hq =>
     (congrArg _ hq).trans (slimKappa_starProjection_BASP j _)
 
-/-- **Stage submersion, slim stage, for an active slot `O`** (the assembly). -/
 theorem stage_submersion_slim_of_active_BASP (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)
     (R : Gaf02RoughData C) (j : P.slim.finite_centres.toFinset)
     {O : Cfs15StageOutput (gafStageDim 2) Kj (Ξ 2) (cw 2) (gafCloud P.toLocalChartFamily P.zero 2)
@@ -324,10 +282,6 @@ theorem stage_submersion_slim_of_active_BASP (C : Gaf02Chain P.toLocalChartPacke
       (O.ambient_value_deriv (slimCloud_mem_BASP j hp6 hη7) hz).2.1)
     (C.slim_stage_core_BASP R j O hp6 hη7 hz)
 
-/-- **(d) Stage submersion, slim stage** (draft 59 §4 step 1, D66-7; chart form, `W₃`'s chart
-coordinate `κ_j = R_j⁻¹u_j`): at every point of the chart's original threshold-6 plateau,
-`D(κ_j ∘ f₃)(p)` is onto `ℝ`. (C14-BASESb proves the circle and edge versions,
-`stage_submersion_circle_BAS`, `stage_submersion_edge_BAS`, same shape.) -/
 theorem stage_submersion_slim_BAS (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)
     (R : Gaf02RoughData C) (j : P.slim.finite_centres.toFinset) {p : X}
     (hp : p ∈ ball j.1 (1000000 * Δ * ρ j.1))

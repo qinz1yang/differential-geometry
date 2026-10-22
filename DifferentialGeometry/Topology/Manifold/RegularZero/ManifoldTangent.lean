@@ -1,12 +1,5 @@
 import DifferentialGeometry.Topology.Manifold.RegularZero.ManifoldAtlas
 
-/-!
-# Tangent spaces of manifold regular-zero fibres
-
-The inclusion has injective differential, and its image is precisely the kernel of the original
-map's vector-valued manifold derivative. Both statements use the actual regular-zero atlas.
--/
-
 set_option autoImplicit false
 noncomputable section
 open Set Filter Function Manifold

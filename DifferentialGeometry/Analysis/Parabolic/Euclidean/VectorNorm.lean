@@ -76,5 +76,4 @@ theorem second_derivative_norm_sq_parabolic_eq {f b : ℝ → ℝ → E} {a : �
     real_inner_self_eq_norm_sq, two_smul]
   ring
 
-
 end DifferentialGeometry.Analysis.Parabolic

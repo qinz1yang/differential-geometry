@@ -1,22 +1,13 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageOneCutoff
 import DifferentialGeometry.Geometry.Fibration.ActualBlockBudgets
 
-/-!
-# Consumers of GAF02's stage-one cutoff on the actual `𝓔⁰`
-
-* `gaf02_stageOne_core_plateau`: on every circle core `B(c_i, 2ρ(c_i))` (the LC87 plateau) the
-  source cutoff is one at `𝓔⁰(p)`, so the stage-one adjustment there is the full projection.
-* `gaf02_stageOne_vanishing`: the source cutoff vanishes at `𝓔⁰(p)` unless some circle coordinate
-  has `|η_i(p)| ≤ 13/2` on its domain (the stage leaves `𝓔⁰` unchanged elsewhere).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -35,25 +26,21 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
 
-/-- The model metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricNSA_GAF
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPackets`, as a named local instance. -/
 local instance instChartedNSA_GAF
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricCSA_GAF
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- **Stage-one plateau on the circle cores**: `ψ₁(𝓔⁰ p) = 1` on `B(c_i, 2ρ(c_i))`. -/
 theorem gaf02_stageOne_core_plateau
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
@@ -87,8 +74,6 @@ theorem gaf02_stageOne_core_plateau
   exact (gaf02_stageOne_sourceCutoff P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1).2.2.1 p
     ⟨j, hp200, hη⟩
 
-/-- **Stage one leaves `𝓔⁰` alone away from the circle charts**: `ψ₁(𝓔⁰ p) = 0` unless some circle
-coordinate has `|η_i(p)| ≤ 13/2` on its domain `B(c_i, 200ρ(c_i))`. -/
 theorem gaf02_stageOne_vanishing
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)

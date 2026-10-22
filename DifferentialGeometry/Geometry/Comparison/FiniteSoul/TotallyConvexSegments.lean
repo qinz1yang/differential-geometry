@@ -1,15 +1,6 @@
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TotallyConvex
 import DifferentialGeometry.Geometry.Exponential.FiniteMetric.HopfRinow
 
-/-!
-# Segments inside totally convex sets of a complete finite metric
-
-* `IsTotallyConvexFinite.expMap_mem`: a radial arc `s ↦ exp_x (s u)`, `s ∈ [0, ℓ]`, with both
-  endpoints in a totally convex `C` stays in `C` (any `u`).
-* `IsTotallyConvexFinite.exists_unit_segment_mem`: two points of `C` are joined by a unit-speed
-  segment (CM-H's Hopf–Rinow segment) lying in `C`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -32,7 +23,6 @@ attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddC
 variable {r : ℕ∞}
 
 omit [NeZero (Module.finrank ℝ E)] in
-/-- A radial arc with both endpoints in a totally convex set stays in it. -/
 theorem IsTotallyConvexFinite.expMap_mem
     {g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _)}
     (hr : 2 ≤ r)
@@ -50,7 +40,6 @@ theorem IsTotallyConvexFinite.expMap_mem
   rw [hflow]
   exact hC _ ℓ hℓ hx (by rw [← hflow]; exact hy) s hs
 
-/-- Two points of a totally convex set are joined by a unit-speed segment lying in it. -/
 theorem IsTotallyConvexFinite.exists_unit_segment_mem
     {g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _)}
     (hr : 2 ≤ r)

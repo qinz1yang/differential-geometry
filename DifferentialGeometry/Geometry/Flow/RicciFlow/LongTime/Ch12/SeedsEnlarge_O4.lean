@@ -2,48 +2,32 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AnalyticAdmissibili
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HamiltonIveyCurvatureBound
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HamiltonIveyPinching
 
-/-!
-# CH12-O4, group G3a: scalar enlargement and Hamilton–Ivey conversion at a seed (D-WBD §4.2–4.3)
-
-Given a parabolic seed `hasSmallParabolicCurvature H u y (a r)` with volume `≥ c₁ (a r)³` on a tower
-history at a late time `u`, the profile field `larger_ball_scalar_control` (with
-`A = 20 / a + 1 / c₁`) bounds the scalar curvature on `B_u(y, 20 r)` by `K (a r)⁻²`; the
-history Hamilton–Ivey pinching (from the cutoff records and the initial identification, base
-`a₀ = u`) turns this into `|Rm| ≤ K₀ r⁻²`.  All constants depend only on `a`, `c₁` and the
-profile (not on the history index, the time or the point).
-
-This file proves only that step.  The seed itself (KL84.2) and the almost-Euclidean subball
-(KL83.1) are frozen, not proved (DELIVERIES CH12-O4).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Topology
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Curvature.DimensionThree
 open DifferentialGeometry.Tensor0SBundle
 open Set
 open scoped Manifold ContDiff ENNReal NNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {δ : ℝ → ℝ}
 
-/-- **G3a.**  A late parabolic seed of radius `a r` and volume ratio `c₁` gives `|Rm| ≤ K₀ r⁻²`
-on the concentric ball of radius `20 r` at the same time, uniformly over the tower. -/
-theorem enlarged_rm_bound_of_seed_O4 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
+theorem enlarged_rm_bound_of_seed_O4 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     {a c₁ : ℝ} (ha : 0 < a) (hc₁ : 0 < c₁) :
     ∃ T₀ ρ₀ K₀ : ℝ, 0 < T₀ ∧ 0 < ρ₀ ∧ 0 < K₀ ∧
       ∀ n, let H := (F.tower.history n).toHistory;
       ∀ (u : Icc (0 : ℝ) H.horizon) (y : (H.stageAt u).Carrier) (r : ℝ), 0 < r →
         T₀ ≤ (u : ℝ) → r ≤ ρ₀ * Real.sqrt u →
-        GC.LongTime.hasSmallParabolicCurvature H u y (a * r) →
+        DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature H u y (a * r) →
         ENNReal.ofReal (c₁ * (a * r) ^ 3) ≤
           ballVolume (H.stageMetric (H.activeStage u) u) y (a * r) →
         ∀ q ∈ riemannianBallOf (H.stageMetric (H.activeStage u) u) y (20 * r),
@@ -72,7 +56,6 @@ theorem enlarged_rm_bound_of_seed_O4 (Hp : GC.LongTime.AnalyticSurgeryProfile F 
   have hsqrt : 0 < Real.sqrt u := Real.sqrt_pos.mpr hupos
   have hsq : Real.sqrt u ^ 2 = u := Real.sq_sqrt hupos.le
   have har : 0 < a * r := mul_pos ha hr
-  -- scale conditions
   have hr1 : a * r ≤ rbar * Real.sqrt u := by
     have h := hru.trans (mul_le_mul_of_nonneg_right (min_le_left _ _) hsqrt.le)
     have h2 := mul_le_mul_of_nonneg_left h ha.le
@@ -100,7 +83,6 @@ theorem enlarged_rm_bound_of_seed_O4 (Hp : GC.LongTime.AnalyticSurgeryProfile F 
     have : 20 * r ≤ A * a * r := mul_le_mul_of_nonneg_right hA20 hr.le
     linarith [mul_assoc A a r]
   have hscal := hctrl n u y (a * r) htime hacc hseed hvol' hr1 q hqA
-  -- Hamilton–Ivey on the tower history
   have hpin : InFixedHamiltonIveyRegion (H.stageMetric (H.activeStage u) u) (a₀ + u) q := by
     obtain ⟨hf, hs⟩ := hHI H (F.tower.initial n)
     exact ((H.fixedHamiltonIveyRegion_and_scalar_lower (Hp.records n) ha₀ hf hs).1
@@ -129,4 +111,4 @@ theorem enlarged_rm_bound_of_seed_O4 (Hp : GC.LongTime.AnalyticSurgeryProfile F 
       ≤ 2 * Real.sqrt 3 * (B / 2 + (B + Real.exp 4 * ρ₀ ^ 2 / r ^ 2)) := by gcongr
     _ = K₀ / r ^ 2 := by rw [hBeq, hK₀]; field_simp; ring
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

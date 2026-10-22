@@ -1,27 +1,15 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPantsGeometryBound
 
-/-!
-# The `H² × ℝ` geometry of a two-cone filled pants block
-
-Lane A5 (design `docs/geometrization/handoffs/20261004-design-a5-filled-pants-assembly.md`, §0 route
-D and §6 tier T4, with review 21). The two-cone fold restricted to its open domain,
-`foldRestrict`, is a surjective local diffeomorphism onto the interior of the block; its
-same-image pairs are `FoldRel`-related (`foldRel_of_foldMap_eq`), which is the pair condition of
-`metricFiberCompatible_of_foldPairs`, and the proper exhaustion `twoConeExhaust` has a uniformly
-bounded differential along the fold (`exists_gradient_bound`), so `GeometricStructure.ofFold`
-gives an interior geometry of model `.hyperbolicProduct` (`twoConeGeometryOfFold`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 open Set Complex Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold GC.Geometry
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Geometry
 open scoped Topology ComplexConjugate ContDiff Manifold
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace TwoConeFold
 
@@ -149,4 +137,4 @@ end Fold
 
 end TwoConeFold
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

@@ -1,30 +1,15 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.PreparedNativeCertificateData
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.PreparedNativeCertificateDataPortC11P
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventDistanceScalar
-
-/-!
-# S-CH11-FIX8 port of astra `PreparedDistanceData`（`PortC11P`）
-
-来源：donor `PreparedDistanceData.lean`（Jui-Hui `chapter11-astra` @ `a73e4bdbfd`）。
-donor 文本在本树 elaboration 失败（1 个 error）。本 port 只有 elaboration 层面修补
-（no statement / definition / proof idea altered）：
-* `PreparedDistanceClassProvider.toNative` 的假设 `PreparedDistanceClassProvider …` 与结论
-  `PreparedClassProviderWithNative (fun K => …)` 里的 universe 都不被约束，定理多出自由 universe
-  参数，`@h P …` 报 universe 不匹配：两处都写 `.{u}`（同一个项）；
-* 陈述里未引用的 binder `IL` 改成 `_IL`（alpha-重命名，同一命题；消 unused-variable warning）。
-
-原路径 `PreparedDistanceData` 是只 import 本文件的 re-export shim。
--/
 
 set_option autoImplicit false
 noncomputable section
-open Set DifferentialGeometry DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open Set DifferentialGeometry DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff NNReal ENNReal
-namespace GC.GeneralFlow
+namespace DifferentialGeometry.RicciFlow.Surgery
 universe u
 
-/-- Retain one actual native history and its witnesses while carrying or forgetting its certificate. -/
 def PreparedGeometricObservationExtensionWithDistance
     (Cdist : ℝ≥0)
     (P : OrientedThreeStage.{u}) (g : P.Metric) (B ε κ : ℝ)
@@ -33,7 +18,6 @@ def PreparedGeometricObservationExtensionWithDistance
       (fun K => ∀ i : Fin K.eventCount,
         (K.toHistory.event i).HasUniformDistanceScalar Cdist) P g B ε κ p₀ δb ρb
 
-/-- Retain one actual native history and its witnesses while carrying or forgetting its certificate. -/
 theorem PreparedGeometricObservationExtensionWithDistance.toNative
     {Cdist : ℝ≥0} {P : OrientedThreeStage.{u}} {g : P.Metric}
     {B ε κ : ℝ} {p₀ : CutoffParameters} {δb ρb : ℝ}
@@ -43,7 +27,6 @@ theorem PreparedGeometricObservationExtensionWithDistance.toNative
         (K.toHistory.event i).HasUniformDistanceScalar Cdist) P g B ε κ p₀ δb ρb := by
   exact h
 
-/-- Retain one actual native history and its witnesses while carrying or forgetting its certificate. -/
 theorem PreparedGeometricObservationExtensionWithDistance.forget
     {Cdist : ℝ≥0} {P : OrientedThreeStage.{u}} {g : P.Metric}
     {B ε κ : ℝ} {p₀ : CutoffParameters} {δb ρb : ℝ}
@@ -51,7 +34,6 @@ theorem PreparedGeometricObservationExtensionWithDistance.forget
     PreparedGeometricObservationExtension P g B ε κ p₀ δb ρb := by
   exact PreparedGeometricObservationExtensionWithNative.forget h
 
-/-- Retain one actual native history and its witnesses while carrying or forgetting its certificate. -/
 def PreparedDistanceClassProvider
     (fixed : StaticCapScaffold) (recenter : ℝ) (Cdist : ℝ≥0) : Prop :=
     ∀ (P : OrientedThreeStage.{u}) (g : P.Metric) (B : ℝ), 0 < B →
@@ -73,7 +55,6 @@ def PreparedDistanceClassProvider
         L.NoncollapsedBefore κ ε L.horizon) ∧
       PreparedGeometricObservationExtensionWithDistance Cdist P g B ε κ p₀ δb ρb
 
-/-- Retain one actual native history and its witnesses while carrying or forgetting its certificate. -/
 theorem PreparedDistanceClassProvider.toNative
     {Cdist : ℝ≥0} {fixed : StaticCapScaffold} {recenter : ℝ}
     (h : PreparedDistanceClassProvider.{u} fixed recenter Cdist) :
@@ -105,4 +86,4 @@ theorem PreparedDistanceClassProvider.toNative
   refine ⟨nativeProjectionfield24, nativeProjectionfield25, nativeProjectionfield26, ?_⟩
   exact nativeProjectionh27
 
-end GC.GeneralFlow
+end DifferentialGeometry.RicciFlow.Surgery

@@ -10,9 +10,9 @@ open Set Function Bundle Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Topology.Manifold DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff ENNReal NNReal
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 universe u uE uH uM
 private theorem window_inclusion_isSmoothEmbedding {D D' : ℝ} (hDD : D ≤ D') :
     IsSmoothEmbedding ThreeModel ThreeModel ∞
@@ -215,7 +215,6 @@ private theorem prepared_incoming_cap_geometry_of_scalar_bound
     (m := m) (ζ := ζ) wsmall hm hζ hupper H first last hle s G L hinit J hJ
     q q₀ a₀ hq hq₀ hq₀Q haq hmetric hscalar parameters records hfixed hlower hδ hderiv hfinal
     htime z x Atrace hz hanchor
-
 
 theorem exists_uniform_prepared_incoming_cap_geometry
     (D r eps : ℝ) (C : ℝ≥0)
@@ -656,7 +655,6 @@ private theorem prepared_incoming_cap_window_flow_with_uniform_curvature_derivat
     q q₀ a₀ hq hq₀ hq₀Q haq hmetric hscalar parameters records hfixed hlower hδ hderiv hfinal
     htime z x Atrace hanchor
 
-
 theorem exists_uniform_prepared_incoming_cap_window_flow_with_uniform_curvature_derivative_bounds
     (N : ℕ) (D r eps : ℝ)
     (heps : 0 < eps) (hepssmall : eps ≤ 1 / 1000)
@@ -931,7 +929,6 @@ private theorem prepared_incoming_cap_window_flow_of_scalar_bound
     hmetricS, hgram, halljets, hterminal, hcontrol, hcurv⟩
   rw [hSzero, hwsmall, StandardCap.CanonicalStaticInsertionWitness.restrictWindow_windowMetric]
 
-
 theorem exists_uniform_prepared_incoming_cap_window_flow_with_curvature_derivative_bounds_of_radius_lower_bound
     (C : ℝ≥0) :
     ∃ C₀ : ℝ, 0 < C₀ ∧ (
@@ -1177,7 +1174,6 @@ theorem exists_uniform_prepared_incoming_cap_window_flow_with_curvature_derivati
       (by linarith : (2 : ℝ) ≤ eps⁻¹).trans (Nat.le_ceil _))
   exact hflow w hmargin (by omega)
 
-
 theorem exists_uniform_prepared_incoming_cap_curvature_derivative_bound
     (N : ℕ) (D r eps : ℝ) (C : ℝ≥0)
     (heps : 0 < eps) (hepssmall : eps ≤ 1 / 1000)
@@ -1273,4 +1269,4 @@ theorem exists_uniform_prepared_incoming_cap_curvature_derivative_bound
       hq₀Q haq hzero parameters records hfixed hlower hδ hderiv hfinal htime z x Atrace hanchor
   exact ⟨Ξ, hΞs, hbirth, hpoint, hcontrol, hcurv⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

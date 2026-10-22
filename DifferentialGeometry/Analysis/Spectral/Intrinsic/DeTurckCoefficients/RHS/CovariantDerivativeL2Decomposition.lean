@@ -8,7 +8,6 @@ import DifferentialGeometry.Analysis.Integration.Measure.Family.Decomposition
 
 noncomputable section
 
-
 open MeasureTheory Set Filter Topology
 open scoped ENNReal NNReal BigOperators Manifold ContDiff
 
@@ -20,7 +19,7 @@ namespace DeTurckCoefficients
 open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Integral.Measure
 
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
 open DifferentialGeometry.Analysis.Sobolev.Tensor
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral

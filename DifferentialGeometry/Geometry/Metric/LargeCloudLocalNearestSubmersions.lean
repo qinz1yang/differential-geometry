@@ -5,7 +5,7 @@ set_option autoImplicit false
 noncomputable section
 open Set Metric DifferentialGeometry.Analysis
 open scoped BigOperators NNReal ContDiff Manifold
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 universe u
 
 theorem exists_uniform_large_cloud_buffered_graph_manifold_with_local_nearest_submersions
@@ -180,4 +180,4 @@ theorem exists_uniform_large_cloud_buffered_graph_manifold_with_local_nearest_su
   · exact mul_le_mul_of_nonneg_right (by linarith : 3 * a ≤ ε) hr.le
   · linarith
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

@@ -3,26 +3,6 @@ import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.FiniteOrder.Suspensio
 import Mathlib.Geometry.Manifold.PartitionOfUnity
 import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
 
-/-!
-# The time-lifting field of a regular sublevel of a regular level
-
-Let `Ψ : ℝ × M → G` and `B : ℝ × M → ℝ` be `C^m`. Suppose that for every time `t` the slice
-`Ψ (t, ·)` is a submersion along `W_t = {Ψ (t, ·) = 0, B (t, ·) ≥ 0}` and that the slice
-`(Ψ, B) (t, ·)` is a submersion along `∂W_t = {Ψ (t, ·) = 0, B (t, ·) = 0}`, and that all the
-`W_t` lie in one compact set `S` inside an open set `N`. Then there is a jointly `C^n` time-dependent
-vector field `V` (`n + 1 ≤ m`), vanishing off a compact set `K ⊆ N`, with
-`dΨ (1, V) = 0` on an open neighbourhood of the trace `{Ψ = 0, B ≥ 0}` and `dB (1, V) = 0` on an
-open neighbourhood of the boundary trace `{Ψ = 0, B = 0}` (kernel A of
-`build-logs/resume/sheet-W5-FLOW.md`, statement S2).
-
-This is the construction of the field in blueprint LFR03 (A:24982–24995): local right inverses
-of the spatial derivative (here: local lifts of `(1, 0)` through `q ↦ (q.1, Ψ q)` resp.
-`q ↦ (q.1, Ψ q, B q)`, `exists_local_derivativeLift_of_surjective_Cn`), a partition of unity on
-`ℝ × M` (`exists_contMDiffSection_forall_mem_convex_of_local`, with an affine, hence convex,
-constraint), and a spatial cutoff. `M` may have boundary here; only the later flow needs a
-boundaryless `M`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -36,9 +16,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-/-- **Local time lift.** If `Λ : ℝ × M → G''` is `C^m` and its slice `Λ (q₀.1, ·)` has surjective
-derivative at `q₀.2`, then near `q₀` there is a `C^n` vector field `Y` on `ℝ × M` (`n + 1 ≤ m`)
-with time component `1` and `dΛ (Y q) = 0`. -/
 theorem exists_local_timeLift_Cn
     {G'' : Type*} [NormedAddCommGroup G''] [NormedSpace ℝ G''] [FiniteDimensional ℝ G'']
     {n : ℕ∞} {m : WithTop ℕ∞} (hmn : (n : WithTop ℕ∞) + 1 ≤ m)
@@ -114,7 +91,6 @@ theorem exists_local_timeLift_Cn
   exact ⟨congrArg Prod.fst h, congrArg Prod.snd h⟩
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
-/-- The derivative of a map into a product of vector spaces, componentwise. -/
 theorem mfderiv_prodMk_space_apply {G₁ G₂ : Type*} [NormedAddCommGroup G₁] [NormedSpace ℝ G₁]
     [NormedAddCommGroup G₂] [NormedSpace ℝ G₂] {Λ₁ : ℝ × M → G₁} {Λ₂ : ℝ × M → G₂} {q : ℝ × M}
     (h₁ : MDifferentiableAt (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, G₁) Λ₁ q)
@@ -147,13 +123,6 @@ section Global
 variable [T2Space M] [SigmaCompactSpace M]
   {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G] [FiniteDimensional ℝ G]
 
-/-- **Kernel A (statement S2 of W5-FLOW): the time-lifting field.** Let `Ψ : ℝ × M → G` and
-`B : ℝ × M → ℝ` be `C^m`, with `n + 1 ≤ m`. Suppose the slice `Ψ (t, ·)` is a submersion at every
-point of `W_t = {Ψ (t, ·) = 0, B (t, ·) ≥ 0}`, the slice `(Ψ, B) (t, ·)` is a submersion at every
-point of `∂W_t = {Ψ (t, ·) = 0, B (t, ·) = 0}`, and every `W_t` lies in the compact set `S ⊆ N`,
-`N` open. Then there are a jointly `C^n` time-dependent vector field `V`, a compact `K ⊆ N` off
-which `V` vanishes, and open sets `O ⊇ {Ψ = 0, B ≥ 0}`, `O' ⊇ {Ψ = 0, B = 0}` in `ℝ × M` with
-`dΨ (1, V) = 0` on `O` and `dB (1, V) = 0` on `O'`. -/
 theorem exists_timeLift_field_Cn {n : ℕ∞} {m : WithTop ℕ∞}
     (hmn : (n : WithTop ℕ∞) + 1 ≤ m)
     {Ψ : ℝ × M → G} (hΨ : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, G) m Ψ)
@@ -181,7 +150,6 @@ theorem exists_timeLift_field_Cn {n : ℕ∞} {m : WithTop ℕ∞}
   have hBd : MDifferentiable (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) B := hB.mdifferentiable hm0
   have : LocallyCompactSpace H := I.locallyCompactSpace
   have : LocallyCompactSpace M := ChartedSpace.locallyCompactSpace H M
-  -- the sets of points with a local time lift preserving `Ψ`, resp. `Ψ` and `B`
   set Oφ : Set (ℝ × M) := {q | ∃ U ∈ 𝓝 q, ∃ Y : (p : ℝ × M) → TangentSpace (𝓘(ℝ, ℝ).prod I) p,
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) (𝓘(ℝ, ℝ).prod I).tangent n
         (fun p ↦ (⟨p, Y p⟩ : TangentBundle (𝓘(ℝ, ℝ).prod I) (ℝ × M))) U ∧
@@ -220,7 +188,6 @@ theorem exists_timeLift_field_Cn {n : ℕ∞} {m : WithTop ℕ∞}
       (isClosed_eq hB.continuous continuous_const)
   obtain ⟨O₀, hO₀o, hWO₀, hO₀C⟩ := normal_exists_closure_subset hWc hOφo hWφ
   obtain ⟨O₀', hO₀'o, hbO₀', hO₀'C⟩ := normal_exists_closure_subset hbc hOβo hbβ
-  -- the affine constraint
   set T : (q : ℝ × M) → Set (TangentSpace (𝓘(ℝ, ℝ).prod I) q) := fun q =>
     {w | w.1 = 1 ∧ (q ∈ closure O₀ → mfderiv (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, G) Ψ q w = 0) ∧
       (q ∈ closure O₀' → mfderiv (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) B q w = 0)} with hT
@@ -258,7 +225,6 @@ theorem exists_timeLift_field_Cn {n : ℕ∞} {m : WithTop ℕ∞}
       exact ⟨rfl, fun hp' => absurd hp' hp.1, fun hp' => absurd hp' hp.2⟩
   obtain ⟨Y, hYT⟩ := exists_contMDiffSection_forall_mem_convex_of_local
     (I := 𝓘(ℝ, ℝ).prod I) (n := n) (TangentSpace (𝓘(ℝ, ℝ).prod I)) T hTconv hloc
-  -- the spatial cutoff
   obtain ⟨K, hK, hSK, hKN⟩ := exists_compact_between hS hN hSN
   obtain ⟨χ, hχ1, hχ0, -⟩ := exists_contMDiffMap_one_nhds_of_subset_interior I (n := n)
     hS.isClosed hSK

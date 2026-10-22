@@ -6,7 +6,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle Set
 open DifferentialGeometry.Geometry.Curvature
@@ -76,6 +76,6 @@ theorem metric_inner_le_exp_mul_of_ricci_lower_bound
     _ ≤ Real.exp (2 * δ * (b - a)) * (S.base.metric a).inner x u u :=
       mul_le_mul_of_nonneg_left hbound (Real.exp_pos _).le
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end

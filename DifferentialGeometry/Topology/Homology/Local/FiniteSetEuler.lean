@@ -11,7 +11,6 @@ variable (X : TopCat.{u}) [T2Space X] (Z : Set X) (hZ : Z.Finite)
   (k : Type u) [Field k]
 include hZ
 
-
 theorem finiteHomologyType_finitePuncture
     (h : ∀ p : Z, DifferentialGeometry.HomologicalComplex.finiteHomologyType
       (relativeChainComplex X ({p.val}ᶜ : Set X) (ModuleCat.of k k))) :
@@ -27,7 +26,6 @@ theorem finiteHomologyType_finitePuncture
     obtain ⟨B,hB⟩ := Finite.exists_le N
     exact ⟨B,fun n hn => isZero_relativeHomology_finitePuncture X Z (ModuleCat.of k k) hZ n
       (fun p => hN p n ((hB p).trans_lt hn))⟩
-
 
 theorem relativeEulerChar_finitePuncture
     (h : ∀ p : Z, DifferentialGeometry.HomologicalComplex.finiteHomologyType

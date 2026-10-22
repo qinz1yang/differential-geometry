@@ -12,11 +12,6 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]
   [IsManifold 𝓘(ℝ, E) ∞ M]
 
-/-- The original and alternative Morrey disks supply the full one-sided
-elliptic equation for their literal common graph heights. The receiving
-sections are the fixed original/alternative source parameters composed with
-the fixed graph inverses. All chart and source memberships are retained;
-no scalar PDE or conformality of these sections is an input. -/
 theorem IMS03Embeddedness.actual_two_morrey_graph_height_difference_on
     {g : SmoothRiemannianMetric 𝓘(ℝ, E) M} {γ γAlt : freeLoop M}
     {u qAlt : C(closedDisk, M)} (hu : IsMorreyDisk g γ u)

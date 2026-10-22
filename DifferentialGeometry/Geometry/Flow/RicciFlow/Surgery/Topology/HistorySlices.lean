@@ -4,11 +4,10 @@ import Mathlib.Order.Interval.Set.Infinite
 noncomputable section
 open Set
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 variable (H : ObservedHistory.{u})
-
 
 theorem restrict_activeStage (a : Icc (0 : ℝ) H.horizon)
     (t : Icc (0 : ℝ) (H.restrict a).horizon) :
@@ -43,13 +42,11 @@ theorem stageMetric_initial (j : Fin (H.eventCount + 1)) :
   | cast i =>
     simpa only [stageMetric, Fin.lastCases_castSucc] using H.event_initial i
 
-
 theorem restrict_restrict_eventCount (a : Icc (0 : ℝ) H.horizon)
     (t : Icc (0 : ℝ) (H.restrict a).horizon) :
     ((H.restrict a).restrict t).eventCount =
       (H.restrict ⟨t.1, t.2.1, t.2.2.trans a.2.2⟩).eventCount :=
   congrArg Fin.val (H.restrict_activeStage a t)
-
 
 theorem restrict_horizon_eventCount :
     (H.restrict ⟨H.horizon, H.horizon_nonneg, le_rfl⟩).eventCount = H.eventCount := by
@@ -105,7 +102,6 @@ theorem activeStage_mem (t : Icc (0 : ℝ) H.horizon) :
       exact congrArg (· + 1) hv
     simpa only [hi] using hn
 
-
 theorem restrict_sliceMetric (a : Icc (0 : ℝ) H.horizon)
     (t : Icc (0 : ℝ) (H.restrict a).horizon) :
     HEq ((H.restrict a).stageMetric ((H.restrict a).activeStage t) t.1)
@@ -148,4 +144,4 @@ theorem mem_event_slab_or_after_stage_of_ne_time
   · exact lt_of_le_of_ne (H.activeStage_time_le t) (Ne.symm (hne (H.activeStage t)))
   · exact H.activeStage_before_next t hkval
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

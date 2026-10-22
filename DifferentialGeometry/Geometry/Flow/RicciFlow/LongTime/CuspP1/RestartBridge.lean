@@ -1,37 +1,27 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.MeridianTopAssemblyV6
 
-/-!
-# CP1-RS: restart bridge (D-AB-2)
-
-`hP2After` (an explicit hypothesis shape, discharged by the Top-input eventual strong-disk supplier
-of producer 2) gives, for each Top object `M₀`, a threshold `T₀ ≥ M₀.exterior.start` after which a
-strong spanning disk exists.  The exterior is restarted at `T₀` (truncation unchanged) and the
-original `PrescribedCuspMeridian` is rebuilt.  Region equality is only claimed for `t ≥ T₀`.
--/
-
 set_option autoImplicit false
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold GC.Seifert GC.Topology
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.MinimalSurface
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology Set
+open DifferentialGeometry.RicciFlow.Surgery.Topology Set
 open scoped Manifold ContDiff
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-open GC.LongTime
+open DifferentialGeometry.RicciFlow.LongTime
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g} {K : ℕ}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
   {cores : PersistentHyperbolicCores F K}
 
-/-- Restart the exterior at `T₀ ≥ start`: same truncation. -/
-def _root_.GC.LongTime.PersistentCuspExterior.restart_CPRS (E : PersistentCuspExterior cores)
+def PersistentCuspExterior.restart_CPRS (E : PersistentCuspExterior cores)
     (T₀ : ℝ) (h₀ : E.start ≤ T₀) : PersistentCuspExterior cores where
   truncation := E.truncation
   start := T₀
   after_cores := E.after_cores.trans h₀
   in_ball := fun i t ht => E.in_ball i t (h₀.trans ht)
 
-theorem _root_.GC.LongTime.PersistentCuspExterior.region_restart_CPRS
+theorem PersistentCuspExterior.region_restart_CPRS
     (E : PersistentCuspExterior cores) (T₀ : ℝ) (h₀ : E.start ≤ T₀) (t : ℝ) (ht : T₀ ≤ t) :
     (E.restart_CPRS T₀ h₀).region t = E.region t := by
   unfold PersistentCuspExterior.region
@@ -39,7 +29,6 @@ theorem _root_.GC.LongTime.PersistentCuspExterior.region_restart_CPRS
   rw [dif_pos ht', dif_pos (h₀.trans ht)]
   rfl
 
-/-- Restart a Top object at `T₀`, given strong disks for all `t ≥ T₀`. -/
 def PrescribedCuspMeridianTop_CPQ.restartStrong_CPRS (M₀ : PrescribedCuspMeridianTop_CPQ cores)
     (T₀ : ℝ) (h₀ : M₀.exterior.start ≤ T₀)
     (disks : ∀ t : ℝ, ∀ ht : T₀ ≤ t, ∃ u : C(closedDisk, (postStage F.observation t).Carrier),
@@ -63,7 +52,7 @@ def PrescribedCuspMeridianTop_CPQ.restartStrong_CPRS (M₀ : PrescribedCuspMerid
     exact hu
 
 theorem exists_primitive_meridian_of_compressible_seam_via_restart_CPRS
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     (K : ℕ) (hK : lateDerivativeOrder ≤ K) (δ : ℝ → ℝ) (hadm : hasAnalyticAdmissibility F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
     {slices : ℕ → RegularSlice F.observation} (L : LateCutFamily F K slices)
@@ -79,4 +68,4 @@ theorem exists_primitive_meridian_of_compressible_seam_via_restart_CPRS
   obtain ⟨T₀, h₀, disks⟩ := hP2After M
   exact ⟨M.restartStrong_CPRS T₀ h₀ disks⟩
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

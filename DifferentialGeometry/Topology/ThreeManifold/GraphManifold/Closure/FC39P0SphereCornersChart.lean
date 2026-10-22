@@ -1,36 +1,16 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0SphereCornersBase
 import DifferentialGeometry.Topology.Manifold.OpenSubtypeDiffeomorph
 
-/-!
-# FC39 producer, packet P0 (gate 1): the S³ circle kind, the adapted corner charts
-
-Part B of the circle kind of the S³ inhabitant: the four corner charts of `C₁ = [1, 4]²`, adapted to
-the actual rows (lead decision 02:45). The corner `(b, e)` (`circCornerEquiv`) is centred at
-`(ψ, r) = (b ? 4 : 1, b xor e ? 4 : 1)`; its chart is
-
-  `k_{b,e}(x, y) = (circCornerInv ψ b x, circCornerInv r (b xor e) y)`
-
-on `rimBox 2`, i.e. the point whose `ψ`-slack is `x / 16` and whose `r`-slack is `y / 16`. Hence
-the first label (`N` if `b`, else `S`) reads `−x / 16` and the second label (`T` if `b xor e`, else
-`B`) reads `−y / 16` exactly; the other two defining functions are `< −1/8` on the chart; the
-targets are pairwise disjoint; every double zero is a chart centre.
-
-* `circPlaneChart σ σ'` — the chart in `ℝ × ℝ` coordinates `(ψ, r)` (source `rimBox 2`, target the
-  points with small slacks), with the explicit inverse `16 • slack`;
-* `circCornerChart b e` — composed with `(ψ, r) ↦ ℝ²` and the inverse of the open inclusion of the
-  base `(1/2, 8)²`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 
@@ -38,17 +18,12 @@ theorem isOpen_rimBox_CIRCB (r : ℝ) : IsOpen (rimBox r) :=
   (isOpen_lt (continuous_abs.comp continuous_fst) continuous_const).inter
     (isOpen_lt (continuous_abs.comp continuous_snd) continuous_const)
 
-/-! ## The chart in the coordinates `(ψ, r)` -/
-
-/-- The corner chart in the coordinates `(ψ, r)`. -/
 def circPlaneMap (σ σ' : Bool) (v : ℝ × ℝ) : ℝ × ℝ :=
   (circCornerInv false σ v.1, circCornerInv true σ' v.2)
 
-/-- Its inverse: sixteen times the two slacks. -/
 def circPlaneInv (σ σ' : Bool) (u : ℝ × ℝ) : ℝ × ℝ :=
   (16 * circSlack false σ u.1, 16 * circSlack true σ' u.2)
 
-/-- The target: positive coordinates with slacks in `(−1/8, 1/8)`. -/
 def circPlaneTarget (σ σ' : Bool) : Set (ℝ × ℝ) :=
   {u | 0 < u.1 ∧ 0 < u.2 ∧ |16 * circSlack false σ u.1| < 2 ∧ |16 * circSlack true σ' u.2| < 2}
 
@@ -76,7 +51,6 @@ theorem isOpen_circPlaneTarget (σ σ' : Bool) : IsOpen (circPlaneTarget σ σ')
 theorem sixteen_mul_one_div (s : ℝ) : 16 * (1 / 16 * s) = s := by
   ring
 
-/-- **The plane corner chart** `(x, y) ↦ (ψ, r)` with slacks `(x / 16, y / 16)`. -/
 def circPlaneChart (σ σ' : Bool) :
     PartialDiffeomorph 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, ℝ × ℝ) (ℝ × ℝ) (ℝ × ℝ) ∞ where
   toFun := circPlaneMap σ σ'
@@ -107,9 +81,6 @@ def circPlaneChart (σ σ' : Bool) :
   contMDiffOn_invFun := contMDiffOn_iff_contDiffOn.2
     ((contDiffOn_circPlaneInv σ σ').mono fun _ hu => ⟨hu.1, hu.2.1⟩)
 
-/-! ## Into the base `(1/2, 8)²` -/
-
-/-- The base coordinates `(ψ, r) ↦ ℝ²` as a partial diffeomorphism. -/
 def circEquivPD : PartialDiffeomorph 𝓘(ℝ, ℝ × ℝ) (𝓡 2) (ℝ × ℝ) E2 ∞ where
   toPartialEquiv := sphereCircleEquiv.symm.toHomeomorph.toPartialEquiv
   open_source := isOpen_univ
@@ -121,7 +92,6 @@ theorem circBase_nonempty : Nonempty sphereCircleBaseOpens :=
   ⟨⟨sphereCircleEquiv.symm (1, 1), sphereCircleEquiv_symm_mem ⟨by norm_num, by norm_num⟩
     ⟨by norm_num, by norm_num⟩⟩⟩
 
-/-- `(ψ, r) ↦` the base point, through the inverse of the open inclusion. -/
 def circToBase : PartialDiffeomorph 𝓘(ℝ, ℝ × ℝ) (𝓡 2) (ℝ × ℝ) sphereCircleBaseOpens ∞ :=
   circEquivPD.trans
     (DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph (𝓡 2) sphereCircleBaseOpens
@@ -150,9 +120,6 @@ theorem mem_circToBase_target (c : sphereCircleBaseOpens) : c ∈ circToBase.tar
   change c ∈ univ ∩ _ ⁻¹' univ
   simp
 
-/-! ## The corner charts -/
-
-/-- **The corner chart** of the corner `(b, e)`: `ψ`-side `b`, `r`-side `b xor e`. -/
 def circCornerChart (b e : Bool) :
     PartialDiffeomorph 𝓘(ℝ, ℝ × ℝ) (𝓡 2) (ℝ × ℝ) sphereCircleBaseOpens ∞ :=
   (circPlaneChart b (b ^^ e)).trans circToBase
@@ -188,9 +155,6 @@ theorem circCornerChart_symm (b e : Bool) (c : sphereCircleBaseOpens) :
     (circCornerChart b e).symm c = circPlaneInv b (b ^^ e) (sphereCircleEquiv c.val) :=
   rfl
 
-/-! ## Corner index `Fin 4 ≃ (b, e)` -/
-
-/-- The corner index `(b, e) ↦ 2 b + e`. -/
 def circCornerEquiv : Bool × Bool ≃ Fin 4 where
   toFun p := ⟨(if p.1 then 2 else 0) + (if p.2 then 1 else 0), by
     rcases p with ⟨_ | _, _ | _⟩ <;> decide⟩
@@ -198,15 +162,12 @@ def circCornerEquiv : Bool × Bool ≃ Fin 4 where
   left_inv := by decide
   right_inv := by decide
 
-/-- The corner charts indexed by `Fin 4`. -/
 def circCorner (k : Fin 4) : PartialDiffeomorph 𝓘(ℝ, ℝ × ℝ) (𝓡 2) (ℝ × ℝ) sphereCircleBaseOpens ∞ :=
   circCornerChart (circCornerEquiv.symm k).1 (circCornerEquiv.symm k).2
 
-/-- The first label of a corner: the `ψ`-face `(ψ, b)`. -/
 def circCornerFirst (k : Fin 4) : Fin 4 :=
   circFaceEquiv (false, (circCornerEquiv.symm k).1)
 
-/-- The second label of a corner: the `r`-face `(r, b xor e)`. -/
 def circCornerSecond (k : Fin 4) : Fin 4 :=
   circFaceEquiv (true, (circCornerEquiv.symm k).1 ^^ (circCornerEquiv.symm k).2)
 
@@ -218,7 +179,6 @@ theorem circCorner_ne (k : Fin 4) : circCornerFirst k ≠ circCornerSecond k := 
 theorem circCorner_source (k : Fin 4) : (circCorner k).source = rimBox 2 :=
   circCornerChart_source _ _
 
-/-- The plane targets of two different corners are disjoint. -/
 theorem circPlaneTarget_disjoint {σ₁ σ₁' σ₂ σ₂' : Bool} (h : (σ₁, σ₁') ≠ (σ₂, σ₂')) :
     Disjoint (circPlaneTarget σ₁ σ₁') (circPlaneTarget σ₂ σ₂') := by
   refine Set.disjoint_left.2 fun u hu hu' => ?_
@@ -254,19 +214,16 @@ theorem circCorner_disjoint : Pairwise fun k k' : Fin 4 =>
     exact Prod.ext h1 (aux _ _ _ h2)
   exact Set.disjoint_left.1 (circPlaneTarget_disjoint hne) hc hc'
 
-/-- **First label**: `−x / 16` on the chart. -/
 theorem circCorner_first (k : Fin 4) (v : ℝ × ℝ) (hv : v ∈ rimBox 2) :
     circDefining (circCornerFirst k) (circCorner k v) = -(1 / 16 * v.1) := by
   rw [circCornerFirst, circDefining_face, circFaceFn, circCorner,
     (circCoordL_circCornerChart _ _ hv).1, circSlack_circCornerInv _ _ hv.1]
 
-/-- **Second label**: `−y / 16` on the chart. -/
 theorem circCorner_second (k : Fin 4) (v : ℝ × ℝ) (hv : v ∈ rimBox 2) :
     circDefining (circCornerSecond k) (circCorner k v) = -(1 / 16 * v.2) := by
   rw [circCornerSecond, circDefining_face, circFaceFn, circCorner,
     (circCoordL_circCornerChart _ _ hv).2, circSlack_circCornerInv _ _ hv.2]
 
-/-- **The other two defining functions are negative** on the chart. -/
 theorem circCorner_other (k : Fin 4) (l : Fin 4) (v : ℝ × ℝ) (hl : l ≠ circCornerFirst k)
     (hl' : l ≠ circCornerSecond k) (hv : v ∈ rimBox 2) : circDefining l (circCorner k v) < 0 := by
   have small : ∀ (a σ : Bool) (s : ℝ), |s| < 2 →
@@ -295,13 +252,11 @@ theorem circCorner_other (k : Fin 4) (l : Fin 4) (v : ℝ × ℝ) (hl : l ≠ ci
     rw [hc.2, hσ]
     linarith [small true (b ^^ e) v.2 hv.2]
 
-/-- **Every double zero is a chart centre.** -/
 theorem circCorner_center (c : sphereCircleBaseOpens) (l l' : Fin 4) (hne : l ≠ l')
     (h : circDefining l c = 0) (h' : circDefining l' c = 0) : ∃ k, c = circCorner k (0, 0) := by
   have hax := circDefining_axes_ne hne h h'
   have hz := circFaceFn_eq_zero_iff.1 h
   have hz' := circFaceFn_eq_zero_iff.1 h'
-  -- the `ψ`-side `σ` and the `r`-side `τ` of the double zero
   obtain ⟨σ, τ, hσ, hτ⟩ : ∃ σ τ : Bool, circCoordL false c.val = circEndVal σ ∧
       circCoordL true c.val = circEndVal τ := by
     rcases ha : (circFaceEquiv.symm l).1 with _ | _ <;>
@@ -319,4 +274,4 @@ theorem circCorner_center (c : sphereCircleBaseOpens) (l l' : Fin 4) (hne : l �
   rw [hx, circCornerInv_zero, circCornerInv_zero, ← hσ, ← hτ]
   exact (sphereCircleEquiv.symm_apply_apply c.val).symm
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

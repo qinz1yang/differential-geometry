@@ -4,7 +4,7 @@ import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDeriv
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 noncomputable section
 
@@ -73,4 +73,4 @@ theorem laplacianAt_inner0S_eq_inner_roughLap_flowG_of_flat
 
 end
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

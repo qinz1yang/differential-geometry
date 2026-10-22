@@ -58,7 +58,6 @@ theorem ContinuousOn.trace_bundle
     ContinuousOn (fun z => LinearMap.trace 𝕜 (V (b z)) (A z).toLinearMap) s :=
   fun z hz => (hA z hz).trace_bundle
 
-
 end
 
 open Bundle Filter in

@@ -5,28 +5,17 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Seam
 
 set_option autoImplicit false
 
-/-!
-# CH12-S121 / G1: the glued survivor flow on the window `[t, 2t]` (O2 of the S110 handover)
-
-`exists_windowFlow_S121`: for `a < t`, `2t < b ≤ horizon`, `stages`, there is a smooth Ricci flow `G` on the survivor
-domain `N = backwardSurvivorDomain first last` with `Icc t (2t) ⊆ D.regular`, joint smoothness on `Icc t (2t) × N`
-and `G r = gStage_S110 … r` on `Icc t (2t)`.  Three cases: (i) `2t < time last`: the survivor flow `F` alone;
-(ii) `time last ≤ 2t`, `first < last`: `F` glued at `time last` with the closed prefix of the stage `last` (to `c = (2t+b)/2`);
-(iii) `first = last`: the closed prefix alone (`time last < t` by `a < t`).
--/
-
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology Set Filter TopologicalSpace Bundle
-open DifferentialGeometry.Topology.Manifold Manifold GC.LongTime GC.LongTime.Ch12
+open DifferentialGeometry.Geometry.Connection DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Surgery.Topology Set Filter TopologicalSpace Bundle
+open DifferentialGeometry.Topology.Manifold Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff ENNReal Topology
 universe u
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-/-- a closed slab restricted to an open set: joint smoothness and the Ricci-flow equation. -/
 theorem closedSlab_restrictOpen_S121 {P : OrientedThreeStage.{u}} {a b : ℝ} (C : P.ClosedSlab a b)
     (W : Opens P.Carrier) :
     ContMDiffOn (𝓘(ℝ, ℝ).prod (𝓡 3))
@@ -47,7 +36,6 @@ theorem closedSlab_restrictOpen_S121 {P : OrientedThreeStage.{u}} {a b : ℝ} (C
   rw [Geometry.Curvature.ricciTensor_restrictOpen]
   simpa only [SmoothRiemannianMetric.restrictOpen_inner, mfderiv_subtype_val_apply] using hd
 
-/-- the closed prefix of the stage `last = activeStage c'`, as the stage metric restricted to an open set. -/
 theorem rightPiece_S121 (K : ObservedHistory.{u}) (last : Fin (K.eventCount + 1))
     (c' : Icc (0 : ℝ) K.horizon) (hlast : K.activeStage c' = last) (hlc : K.time last < c'.1)
     (W : Opens (K.stage last).Carrier) :
@@ -66,7 +54,6 @@ theorem rightPiece_S121 (K : ObservedHistory.{u}) (last : Fin (K.eventCount + 1)
   rw [hfun]
   exact closedSlab_restrictOpen_S121 _ W
 
-/-- `K.time first < t` from `a < t` and the stage bookkeeping. -/
 theorem time_first_lt_S121 (K : ObservedHistory.{u}) (first last : Fin (K.eventCount + 1))
     (a b t : ℝ) (ht : 0 < t) (hat : a < t) (htb : t < b) (hbh : b ≤ K.horizon)
     (stages : ∀ r : Icc (0 : ℝ) K.horizon, (r : ℝ) ∈ Ico a b →
@@ -81,7 +68,6 @@ theorem time_first_lt_S121 (K : ObservedHistory.{u}) (first last : Fin (K.eventC
     K.time_strictMono.monotone h1
   exact lt_of_le_of_lt (h2.trans (K.activeStage_time_le _)) (max_lt hat ht)
 
-/-- on the last stage (`time last ≤ s`) `gStage` is the stage metric of `last` restricted to the survivor domain. -/
 theorem gStage_eq_restrict_S121 (K : ObservedHistory.{u}) (first last : Fin (K.eventCount + 1))
     (ordered : first ≤ last) (a b : ℝ)
     (stages : ∀ r : Icc (0 : ℝ) K.horizon, (r : ℝ) ∈ Ico a b →
@@ -132,7 +118,7 @@ theorem exists_windowFlow_S121 (K : ObservedHistory.{u}) (first last : Fin (K.ev
   have hfirst : K.time first < t :=
     time_first_lt_S121 K first last a b t ht hat (ht2.trans htb) hbh stages
   by_cases h2 : 2 * t < K.time last
-  · -- (i) the survivor flow alone
+  ·
     have hlt : first < last := K.time_strictMono.lt_iff_lt.mp (hfirst.trans (ht2.trans h2))
     obtain ⟨F, hslab, hinit, hsm, hsol⟩ := K.exists_backwardSurvivor_isSolutionOn first last hlt
     refine ⟨RealTimeInterval.closed (K.time first) (K.time last) (K.time_strictMono hlt).le,
@@ -149,7 +135,6 @@ theorem exists_windowFlow_S121 (K : ObservedHistory.{u}) (first last : Fin (K.ev
       exact survivorFlow_eq_stage_pullback_S107 K first last hlt.le F hslab hinit
         (K.activeStage ⟨r, hs0⟩) hst1 hst2 (K.activeStage_mem ⟨r, hs0⟩) (hr.2.trans h2.le)
   · replace h2 : K.time last ≤ 2 * t := not_lt.mp h2
-    -- the right piece: the closed prefix of the stage `last` up to `c = (2t + b)/2`
     obtain ⟨c, hc1, hc2⟩ : ∃ c : ℝ, 2 * t < c ∧ c < b :=
       ⟨(2 * t + b) / 2,
         by rw [lt_div_iff₀ two_pos, mul_two]; exact add_lt_add_right htb (2 * t),
@@ -167,7 +152,7 @@ theorem exists_windowFlow_S121 (K : ObservedHistory.{u}) (first last : Fin (K.ev
     let gR : ℝ → SmoothRiemannianMetric (𝓡 3) (K.backwardSurvivorDomain first last ordered) :=
       fun r => (K.stageMetric last r).restrictOpen (K.backwardSurvivorDomain first last ordered)
     by_cases he : first = last
-    · -- (iii) `first = last`: the prefix alone
+    ·
       have hlt' : K.time last < t := by rw [← he]; exact hfirst
       refine ⟨RealTimeInterval.closed (K.time last) c hlc.le,
         { base := { metric := gR } }, ?_, ?_, ?_, ?_⟩
@@ -184,7 +169,7 @@ theorem exists_windowFlow_S121 (K : ObservedHistory.{u}) (first last : Fin (K.ev
         obtain ⟨hs, hs0⟩ := hmem r hr
         exact (gStage_eq_restrict_S121 K first last ordered a b stages g0 hs hs0
           (hlt'.le.trans hr.1)).symm
-    · -- (ii) glue the survivor flow `F` (on `[time first, time last]`) with the prefix at `time last`
+    ·
       have hlt : first < last := lt_of_le_of_ne ordered he
       obtain ⟨F, hslab, hinit, hsm, hsol⟩ := K.exists_backwardSurvivor_isSolutionOn first last hlt
       have ha : K.time first < K.time last := K.time_strictMono hlt
@@ -230,9 +215,8 @@ theorem exists_windowFlow_S121 (K : ObservedHistory.{u}) (first last : Fin (K.ev
 
 section Post
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
 
-/-- `f` injective on `W` and `f = cast ∘ ψ ∘ φ` (as `HEq`) on `W` ⟹ `φ` injective on `W`. -/
 theorem injOn_phi_S121 (H : FiniteVolumeHyperbolicModel.{u}) (n : ℕ)
     (first last : Fin ((F.tower.history n).eventCount + 1)) (ordered : first ≤ last) (a b t : ℝ)
     (stages : ∀ r : Icc (0 : ℝ) (F.tower.history n).horizon, (r : ℝ) ∈ Ico a b →
@@ -253,6 +237,6 @@ theorem injOn_phi_S121 (H : FiniteVolumeHyperbolicModel.{u}) (n : ℕ)
 
 end Post
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime
 
 end

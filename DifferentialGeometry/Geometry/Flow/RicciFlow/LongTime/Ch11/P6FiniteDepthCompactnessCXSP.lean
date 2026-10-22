@@ -2,27 +2,16 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.TracedTe
 
 set_option autoImplicit false
 
-/-!
-# CX-SPINE G3：固定正归一深度的 terminal derivative / pointed compactness
-
-沿用 Local/TracedTerminalCompactnessWindow_P6WA 的局部 Shi 与 component compactness 证明，
-将序列深度趋无穷改为 eventually β≤Q(s-a)，β>0。buffer θ 缩为 min(θ,β/2)，重新取
-各阶 Shi 常数，保留原 trace 与正确的较短 pinching/导数时间域。
-结论是实际曲率导数界和 pointed convergence；所需 buffer、窗口导数、pinching、volume 仍显式。
-未声称仅由 spatial (b) 生产这些输入，亦未修改原 _P6WA 声明。
--/
-
 noncomputable section
 
 open Set Filter
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 
-/-- 原窗口归一化 Shi 叶子的本地证明，直接调用公开的 trace-window 曲率导数定理。 -/
 private theorem
     exists_curvature_derivative_bounds_of_buffer_CXSP
     (Phi : ℝ → ℝ) (hPhi : Perelman.AdmissiblePinchingFunction Phi)
@@ -119,7 +108,6 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact
 
-/-- 固定正归一深度足以在 buffered inner balls 上生产各阶统一曲率导数界。 -/
 theorem exists_terminal_derivative_bounds_of_fixed_depth_CXSP
     (Phi : ℝ → ℝ) (hPhi : Perelman.AdmissiblePinchingFunction Phi) {C : ℝ≥0}
     (H : ℕ → ObservedHistory.{u})
@@ -213,8 +201,6 @@ theorem exists_terminal_derivative_bounds_of_fixed_depth_CXSP
       (inter_subset_inter_right _ hsub)) hn.2.1
     htrace hstart' p y hy
 
-
-/-- 固定正深度版本的实际 component pointed convergence，保留原 volume 与 domain 结论。 -/
 theorem exists_terminal_pointed_convergence_of_fixed_depth_CXSP
     (Phi : ℝ → ℝ) (hPhi : Perelman.AdmissiblePinchingFunction Phi) {C : ℝ≥0}
     (H : ℕ → ObservedHistory.{u})
@@ -327,5 +313,4 @@ theorem exists_terminal_pointed_convergence_of_fixed_depth_CXSP
   exact exists_pointed_convergence_with_uniform_metric_bounds_on_base_components
     X hrho hcompact hjets hvolX
 
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

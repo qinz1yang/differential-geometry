@@ -170,7 +170,6 @@ theorem exists_reanchored_affine_corner_chart
     · rw [h p, (corner_profiles_smul hℓ (cornerSwap (e p))).2 ε,
         (cornerSwap_profiles (e p)).2 ε hε]
 
-
 theorem PrePolygon.sameRay_incident_edges_of_local_graph
     {m : ℕ} (P : PrePolygon m) (i : ZMod (m + 3)) (e : Plane ≃ᵃ[ℝ] Plane)
     {U : Set Plane} {d : ℝ} (hU : IsOpen U) (hiU : P.vertex i ∈ U)

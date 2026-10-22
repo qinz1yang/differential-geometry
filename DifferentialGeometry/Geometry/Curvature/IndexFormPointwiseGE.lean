@@ -3,21 +3,11 @@ import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Analysis.Complex.Basic
 
-/-!
-# 指标形式：逐点的复数 / 分量翻译（S-W-GEO G2）
-
-`a = c′(s)`、`b = c″(s)`、`ν = ‖a‖⁻¹ • (I a)`（单位法向）、`ν′ = ‖a‖⁻¹ • (I b) −
-(⟪a, b⟫/‖a‖³) • (I a)`；`L1 = Dρ(c)`、`L2 = D²ρ(c)`；变分场 `X = f ν`（`X′ = f₁ ν + f ν′`）与 `Y ν`。
-`index_pointwise_GE`：指标形式被积函数 `= d2 + zp − d1`（`WeightedLengthVariationGE` 的被积函数形状），
-由 `IndexFormAlgebraGE.index_identity_GE`（纯实数）与复数分量展开得到。
--/
-
 set_option autoImplicit false
 noncomputable section
 
 namespace DifferentialGeometry.Geometry
 
-/-- `ℂ` 上的实线性映射按两个坐标分量展开。 -/
 theorem clm_complex_apply_GE {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     (L : ℂ →L[ℝ] F) (w : ℂ) : L w = w.re • L 1 + w.im • L Complex.I := by
   have hw : w = w.re • (1 : ℂ) + w.im • Complex.I := by
@@ -33,10 +23,8 @@ theorem sq_norm_complex_GE (a : ℂ) : ‖a‖ ^ 2 = a.re ^ 2 + a.im ^ 2 := by
   rw [Complex.sq_norm, Complex.normSq_apply]
   ring
 
-/-- 单位法向 `ν = ‖a‖⁻¹ • (I a)`。 -/
 def nuVec (a : ℂ) : ℂ := ‖a‖⁻¹ • (Complex.I * a)
 
-/-- `ν` 沿曲线的导数（`a′ = b`）：`‖a‖⁻¹ • (I b) − (⟪a, b⟫/‖a‖³) • (I a)`。 -/
 def nuDeriv (a b : ℂ) : ℂ :=
   ‖a‖⁻¹ • (Complex.I * b) + (-(inner ℝ a b / ‖a‖) / ‖a‖ ^ 2) • (Complex.I * a)
 

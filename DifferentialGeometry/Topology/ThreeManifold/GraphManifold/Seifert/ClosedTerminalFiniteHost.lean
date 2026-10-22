@@ -1,23 +1,13 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTerminalFinitePants
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTerminalFiniteRelations
-
-/-!
-# Transport from the compact pants to the original product host
-
-The actual planar embedding identifies every pants base with the compact planar model,
-including its original boundary maps. Product trivializations then transport the boundary
-and fibre generators into the original host piece and its actual filling quotient.
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTerminalFinitePants
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTerminalFiniteRelations
 
 set_option autoImplicit false
 noncomputable section
 open Multiplicative
-open Set DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open Set DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Topology ContinuousMap unitInterval
 universe u
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 section GroupGeneration
 variable {G H : Type*} [Group G] [Group H]
 
@@ -83,7 +73,7 @@ theorem fundamentalGroupEquiv_baseSlice (b : P.base.surface.Carrier)
     (ContinuousMap.const P.base.surface.Carrier (1 : Circle))
   have hmap : FundamentalGroup.map P.closedTriangleBaseSlice b a =
       FundamentalGroup.map P.trivializationMap (b, 1) (FundamentalGroup.map f b a) :=
-    DFunLike.congr_fun (GC.Topology.fundamentalGroup_map_comp f P.trivializationMap b) a
+    DFunLike.congr_fun (DifferentialGeometry.Topology.fundamentalGroup_map_comp f P.trivializationMap b) a
   rw [hmap, P.fundamentalGroupEquiv_map_trivialization]
   apply Prod.ext
   · induction a using Path.Homotopic.Quotient.ind with
@@ -94,7 +84,7 @@ theorem fundamentalGroupEquiv_baseSlice (b : P.base.surface.Carrier)
     have hconst : FundamentalGroup.map ContinuousMap.snd (b, (1 : Circle))
         (FundamentalGroup.map f b a) =
           FundamentalGroup.map (ContinuousMap.const _ (1 : Circle)) b a :=
-      (DFunLike.congr_fun (GC.Topology.fundamentalGroup_map_comp f ContinuousMap.snd b) a).symm
+      (DFunLike.congr_fun (DifferentialGeometry.Topology.fundamentalGroup_map_comp f ContinuousMap.snd b) a).symm
     exact hconst.trans (fundamentalGroup_map_const (1 : Circle) b a)
 
 def closedTriangleFibreSlice (b : P.base.surface.Carrier) :
@@ -127,7 +117,7 @@ theorem fundamentalGroupEquiv_turnLoop (b : P.base.surface.Carrier) :
     FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk (circleTurnLoop 1))
   have hmap : FundamentalGroup.map (P.closedTriangleFibreSlice b) 1 a =
       FundamentalGroup.map P.trivializationMap (b, 1) (FundamentalGroup.map f 1 a) :=
-    DFunLike.congr_fun (GC.Topology.fundamentalGroup_map_comp f P.trivializationMap 1) a
+    DFunLike.congr_fun (DifferentialGeometry.Topology.fundamentalGroup_map_comp f P.trivializationMap 1) a
   rw [← P.closedTriangleFibreSlice_turnLoop, hmap, P.fundamentalGroupEquiv_map_trivialization]
   apply Prod.ext
   · change FundamentalGroup.map ContinuousMap.fst (b, (1 : Circle))
@@ -172,7 +162,6 @@ theorem closure_baseSlice_turnLoop (b : P.base.surface.Carrier)
 
 end ProductFibredPiece
 
-
 namespace SeifertData
 
 theorem closedThreeCones_kind (d : SeifertData) (hclosed : d.ports = 0)
@@ -207,7 +196,7 @@ theorem filledMarkedSection_eq_baseSlice
     B.filledMarkedSectionClass (B.product.closedTriangleBaseSlice b) m
         (β.map B.product.closedTriangleBaseSlice.continuous) =
       FundamentalGroup.map (B.productToCarrier.comp B.product.closedTriangleBaseSlice) b
-        (GC.Topology.markedMap (B.product.base.boundaryCircle (B.port (.inr m))) 1 β
+        (DifferentialGeometry.Topology.markedMap (B.product.base.boundaryCircle (B.port (.inr m))) 1 β
           (FundamentalGroup.fromPath ⟦circleLoop⟧)) := by
   have h := DFunLike.congr_fun (map_comp_markedMap
     (B.product.base.boundaryCircle (B.port (.inr m)))
@@ -217,7 +206,7 @@ theorem filledMarkedSection_eq_baseSlice
     ((β.map B.product.closedTriangleBaseSlice.continuous).map B.productToCarrier.continuous)
       (FundamentalGroup.map ((B.filledBoundaryMap m).comp circleInc) 1
         (FundamentalGroup.fromPath ⟦circleLoop⟧)) at h
-  rw [GC.Topology.fundamentalGroup_map_comp] at h
+  rw [DifferentialGeometry.Topology.fundamentalGroup_map_comp] at h
   change _ = fundamentalGroupChangeBasepoint
     ((β.map B.product.closedTriangleBaseSlice.continuous).map B.productToCarrier.continuous)
       (FundamentalGroup.map (B.filledBoundaryMap m) torusBase
@@ -231,7 +220,7 @@ theorem filledBaseSlice_fibre_relation (b : B.product.base.surface.Carrier)
     (β : Path b (B.product.base.boundaryCircle (B.port (.inr m)) 1)) :
     (show FundamentalGroup W.Carrier (B.productToCarrier (B.product.closedTriangleBaseSlice b))
       from FundamentalGroup.map (B.productToCarrier.comp B.product.closedTriangleBaseSlice) b
-        (GC.Topology.markedMap (B.product.base.boundaryCircle (B.port (.inr m))) 1 β
+        (DifferentialGeometry.Topology.markedMap (B.product.base.boundaryCircle (B.port (.inr m))) 1 β
           (FundamentalGroup.fromPath ⟦circleLoop⟧))) ^ (d.fillingSlope m).1 *
       B.fibreClass (B.product.closedTriangleBaseSlice b) ^ (d.fillingSlope m).2 = 1 := by
   rw [← B.filledMarkedSection_eq_baseSlice b m β]
@@ -292,10 +281,10 @@ theorem closure_baseSlice_fibreClass_of_closed_three_cones (hclosed : d.ports = 
       fun j => FundamentalGroup.map (B.productToCarrier.comp B.product.closedTriangleBaseSlice)
         b (x j) := by
     funext j
-    exact (DFunLike.congr_fun (GC.Topology.fundamentalGroup_map_comp
+    exact (DFunLike.congr_fun (DifferentialGeometry.Topology.fundamentalGroup_map_comp
       B.product.closedTriangleBaseSlice B.productToCarrier b) (x j)).symm
   rw [heq] at hs
   exact hs
 
 end SeifertBlock
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

@@ -8,7 +8,7 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.ProductCurve
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.ProductCurve
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] {H : Type*} [TopologicalSpace H]
@@ -89,7 +89,6 @@ theorem continuous_deriv_y_of_smoothProductCylinder
     exact hslice.differentiable (by simp) q.2
   rw [DifferentialGeometry.Analysis.deriv_eq_im_div_circleExp hy, hderiv, ← hcoord]
 
-
 theorem continuousOn_deriv_y_of_smoothProductCylinder
     {N : ℕ} (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N)
     {a b : ℝ} (hab : a < b) {P : Type*} [TopologicalSpace P]
@@ -109,4 +108,4 @@ theorem continuousOn_deriv_y_of_smoothProductCylinder
       (continuous_subtype_val.snd.subtype_mk _)).prodMk continuous_subtype_val.fst.snd
   exact h.comp hindex
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.ProductCurve
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.ProductCurve

@@ -4,10 +4,10 @@ import DifferentialGeometry.Topology.Compactness.SublevelEscape
 open Set Manifold Filter
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
   [T2Space M] {g : SmoothRiemannianMetric I3 M} {eps : ℝ}
@@ -81,4 +81,4 @@ theorem eventually_disjoint_spatial_neck_central_band_of_midpoint_avoids_earlier
     (lt_inv_comm₀ (by norm_num) (neck n).eps_pos).mpr (by linarith)
   exact ⟨hq, by constructor <;> linarith [ht.1, ht.2]⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

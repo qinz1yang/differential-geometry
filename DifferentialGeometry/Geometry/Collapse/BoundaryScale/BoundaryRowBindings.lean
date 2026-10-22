@@ -8,31 +8,12 @@ import DifferentialGeometry.Geometry.Collapse.BoundaryScale.BoundaryModifiedScal
 import DifferentialGeometry.Geometry.Collapse.BoundaryScale.VolumeLowerEverywhere
 import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CurvatureBuffers
 
-/-!
-# Chapter 14 boundary rows bound on statements E, G, H (BSA01, BSA04, BSA06, BCP04.a, BCP05.a)
-
-Thin bindings of the blueprint 207B rows to the delivered producers (no new hypothesis):
-* `bsa01_clauses_except_II`: every clause of BSA01 (`B:7591`) except the second fundamental form
-  clause `II ≥ g/4`: the cusp pinching on `z ≤ 98` (FT-C), the two-sided `‖dz‖` bound on the
-  whole collar, the unit ball, volume and curvature-scale clauses at heights `z ≤ 96` (the
-  blueprint says `95`), the localisation `d ≤ 10 ⇒ z < 11`, BSA01.c, and the torus diameter and
-  area bounds (BDY-G, B-5a, FT-C).
-* `bsa04_row`, `bsa04_row_counterexample`: BSA04 (`B:7838`), (a) at EVERY point and (c) on the
-  whole ball, for one member and along the counterexample ratios `δ_n` (every `n ≥ 3`); BSA01's
-  near-boundary input is G's first consumer clause.
-* `bsa06_clauses_of_scale`, `bsa06_row`, `bsa06_row_eventually`: BSA06 (`B:7979`) and BCP04.a
-  (`B:8443`) for every scale `0 < ρ ≤ 2 r(w')`, then for the smooth scale of BSA05 (BDY-H's
-  `H_bsa05`, `H_bsa05_eventually`); BSA02 is not used.
-* `bcp05a_zeroBall_small_of_scale`: BCP05.a (`B:8617`): a ball `B(z, R⁰)`, `R⁰ ≤ V ρ(z)`, `V < n`,
-  meeting a collar at height `≤ 98` has `R_z < 3`, `ρ(z) < 3/n`, `R⁰ < 3V/n`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian
 open scoped Manifold ContDiff ENNReal Topology
@@ -41,14 +22,6 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 universe u
 
-/-! ### BSA01 without the II clause -/
-
-/-- **BSA01, every clause except `II ≥ g/4`.** There is `δStar > 0` such that every nearly
-cuspidal boundary with `K ≥ 2` and `0 ≤ δ ≤ δStar` has: the pinching `-1/2 ≤ sec ≤ -1/8` on
-`z ≤ 98`; `|dz(u)| ≤ 1.01‖u‖` with a vector `dz(u) = 1`, `‖u‖ ≤ 1.01` on the whole collar; at
-heights `z ≤ 96` and radii `r ≤ 1`: the ball stays in `e{z < 98}`, `vol B ≤ 1000 δ² r` and
-`1 ≤ R < 3`; every point with `d(p, ∂W) ≤ 10` in a collar at height `< 11`; on a connected
-carrier `d(p, ∂W) < ⊤` and `R_p ≤ d(p, ∂W) + 3`; `diam g_T ≤ 2δ` and `Area g_T ≤ 4πδ²`. -/
 theorem bsa01_clauses_except_II :
     ∃ δStar > 0, ∀ (W : CompactCarrier.{u}) (g : SmoothRiemannianMetric W.model W.Carrier)
       (K : ℕ) (δ : ℝ), 2 ≤ K → 0 ≤ δ → δ ≤ δStar → ∀ B : NearlyCuspidalBoundary W g K δ,
@@ -75,13 +48,13 @@ theorem bsa01_clauses_except_II :
         1 ≤ curvatureRadius g ((B.collar i).toFun p) ∧
           curvatureRadius g ((B.collar i).toFun p) < 3) ∧
       (∀ p, distanceToBoundary W g p ≤ ENNReal.ofReal 10 →
-        ∃ i, ∃ x : Torus, ∃ z₁ : ℝ, 0 ≤ z₁ ∧ z₁ < 11 ∧
+        ∃ i, ∃ x : Topology.Torus, ∃ z₁ : ℝ, 0 ≤ z₁ ∧ z₁ < 11 ∧
           (B.collar i).toFun (x, halfSpaceOneLift z₁) = p) ∧
       (ConnectedSpace W.Carrier → ∀ p, distanceToBoundary W g p < ⊤ ∧
         curvatureRadius g p ≤ distanceToBoundary W g p + ENNReal.ofReal 3) ∧
-      (∀ (i : Fin B.count) (x y : Torus),
+      (∀ (i : Fin B.count) (x y : Topology.Torus),
         riemannianEDistOf (B.collar i).cusp.torusMetric x y ≤ ENNReal.ofReal (2 * δ)) ∧
-      ∀ i : Fin B.count, (Integral.Measure.riemannianVolumeMeasure torusModel Torus
+      ∀ i : Fin B.count, (Integral.Measure.riemannianVolumeMeasure torusModel Topology.Torus
         (B.collar i).cusp.torusMetric univ).toReal ≤ 4 * Real.pi * δ ^ 2 := by
   obtain ⟨δG, hδG, hG⟩ := G_consumer_clauses.{u}
   obtain ⟨δ₁, hδ₁, hpin⟩ := cusp_sectional_pinching.{u}
@@ -109,13 +82,6 @@ theorem bsa01_clauses_except_II :
   · intro i
     exact B.torus_area_le_four_pi_mul_sq hδc i
 
-/-! ### BSA04 -/
-
-/-- **BSA04 (one member).** There is `δStar > 0` such that, for a nearly cuspidal boundary with
-`K ≥ 2`, `0 ≤ δ ≤ δStar`, the static collapse and derivative control, `n ≥ 3` and
-`δ · 16 n⁴ ≤ 1`: (BSA04.a) `2 n r_p(1/n) < R_p` at EVERY point, and (BSA04.c) for `C < n`,
-`1/n ≤ w < ω₃` the bounds `|∇^k Rm| ≤ A'(C, w) r_p(w)^{-k-2}` on the whole ball
-`B(p, C r_p(w))`. -/
 theorem bsa04_row :
     ∃ δStar > 0, ∀ (W : CompactCarrier.{u}) (g : SmoothRiemannianMetric W.model W.Carrier)
       (K : ℕ) (δ : ℝ), 2 ≤ K → 0 ≤ δ → δ ≤ δStar → NearlyCuspidalBoundary W g K δ →
@@ -144,10 +110,6 @@ theorem bsa04_row :
   exact curvatureDerivativeNorm_le_on_firstVolumeScale_ball g hderiv
     (lt_of_lt_of_le (by norm_num : (1 : ℝ) < 3) hn) hδn' hstand hCn hwn hwc
 
-/-- **BSA04 along the counterexample ratios.** With `δStar` of `bsa04_row`, `0 < δ₀ ≤ δStar` and
-`K ≥ 2`, every sequence of carriers with nearly cuspidal boundaries, static collapse and derivative
-control at `δ_n = boundaryCounterexampleRatio δ₀ n` satisfies (BSA04.a) and (BSA04.c) at every
-point, for EVERY `n ≥ 3` (the uniform tail). -/
 theorem bsa04_row_counterexample :
     ∃ δStar > 0, ∀ {δ₀ : ℝ}, 0 < δ₀ → δ₀ ≤ δStar → ∀ (K : ℕ), 2 ≤ K → ∀ (A : ℝ → ℝ)
       (W : ℕ → CompactCarrier.{u}) (g : ∀ n, SmoothRiemannianMetric (W n).model (W n).Carrier),
@@ -168,9 +130,6 @@ theorem bsa04_row_counterexample :
     ((boundaryCounterexampleRatio_le δ₀ n).trans hδ₀S) (B n) (hcoll n) (hder n)
     (by exact_mod_cast hn) (boundaryCounterexampleRatio_mul_le δ₀ hn1) p
 
-/-! ### Real forms of the standing inequality -/
-
-/-- With `R_p ≤ d + 3`, `d = ofReal D`: the curvature scale is finite and `R_p.toReal ≤ D + 3`. -/
 theorem toReal_curvatureRadius_le_of_le_add_three (W : CompactCarrier.{u})
     (g : SmoothRiemannianMetric W.model W.Carrier) {p : W.Carrier} {D : ℝ} (hD : 0 ≤ D)
     (hd : distanceToBoundary W g p = ENNReal.ofReal D)
@@ -182,8 +141,6 @@ theorem toReal_curvatureRadius_le_of_le_add_three (W : CompactCarrier.{u})
   have h := ENNReal.toReal_mono ENNReal.ofReal_ne_top hR
   rwa [ENNReal.toReal_ofReal (by linarith)] at h
 
-/-- The standing inequality at a finite curvature scale, read for `u = r_p(w')` with `1/n ≤ w'`:
-`2 n u < R_p.toReal`. -/
 theorem two_mul_firstVolumeScale_lt_toReal_of_standing (W : CompactCarrier.{u})
     (g : SmoothRiemannianMetric W.model W.Carrier) (p : W.Carrier) {n w' : ℝ} (hn : 0 < n)
     (hstand : ENNReal.ofReal (2 * n * firstVolumeScale g p n⁻¹) < curvatureRadius g p)
@@ -194,15 +151,6 @@ theorem two_mul_firstVolumeScale_lt_toReal_of_standing (W : CompactCarrier.{u})
   have hlt := (ENNReal.ofReal_lt_iff_lt_toReal (by positivity) htop).mp hstand
   nlinarith
 
-/-! ### BSA06 and BCP04.a -/
-
-/-- **BSA06 and BCP04.a for every scale `0 < ρ ≤ 2 r(w')`.** There is `δStar > 0` such that, for
-a connected carrier with nearly cuspidal boundary (`K ≥ 2`, `0 ≤ δ ≤ δStar`), static collapse,
-derivative control with `A > 0`, `n ≥ 3`, `δ · 16 n⁴ ≤ 1`, `1/n ≤ w' < ω₃`, at EVERY point: the
-LPA01 volume lower bound `w'/(24 ∫₀¹ sinh²) ≤ vol B(p, ρ)/ρ³`, the sectional buffer of `ρ⁻² g`
-on its ball of radius `n/4`, the whole-ball derivative bounds `2^{K+2} A'(2R+2, w')`
-(`2R + 2 < n`); BCP04.a `n d/(d+3) < d/ρ` where `d > 0`; BSA06.a `n/2 < d/ρ` where `d > 10`,
-and then every scaled ball `B(p, b ρ)`, `b ≤ n/2`, is interior. -/
 theorem bsa06_clauses_of_scale :
     ∃ δStar > 0, ∀ (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
       (g : SmoothRiemannianMetric W.model W.Carrier) (K : ℕ) (δ : ℝ),
@@ -271,12 +219,6 @@ theorem bsa06_clauses_of_scale :
           (firstVolumeScale_nonneg g p w')) hRtop).mpr h2nu
     exact riemannianBallOf_scaled_subset_interior W g hd hR hst (hρ p) (hρu p) hb
 
-/-- **BSA06 with the smooth scale of BSA05, and BCP04.a.** On the uniform tail of statement H
-(`S = 1 + 2/Λ`, `w' = w/(2S³)`), for a connected carrier with nearly cuspidal boundary, static
-collapse and derivative control with `A > 0`, there is ONE `ρ` carrying BSA05 (smooth, positive,
-`r_p(w)/2 ≤ ρ ≤ 2 r_p(w')`, `Λ`-Lipschitz, `ρ < ε` on every collar region `z ≤ 96` on the
-`ε`-tail) and, at EVERY point, the BSA06 volume, sectional and derivative clauses, BCP04.a where
-`d > 0`, and BSA06.a with the interior containment where `d > 10`. -/
 theorem bsa06_row :
     ∃ δStar > 0, ∀ (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
       (g : SmoothRiemannianMetric W.model W.Carrier) (K : ℕ) (δ : ℝ),
@@ -329,11 +271,6 @@ theorem bsa06_row :
   exact hC W g K δ hK hδ0 (hδ.trans (min_le_right _ _)) B hcoll hderiv hA hn hδn hnw hw'c
     ρ hpos fun p => (hbd p).2
 
-/-- **BSA06 along the counterexample ratios.** For `0 < δ₀ ≤ δStar`, `K ≥ 2`, `A > 0`, `Λ > 0`,
-`0 < w < ω₃/4`, every sequence of connected carriers with nearly cuspidal boundaries, static
-collapse and derivative control at `δ_n = boundaryCounterexampleRatio δ₀ n` has scales `ρ_n` with,
-on one tail, BSA05.a and all BSA06 / BCP04.a clauses at every point (with `α = n`), and, for every
-`ε > 0`, `ρ_n < ε` on every collar region `z ≤ 96` on a further tail. -/
 theorem bsa06_row_eventually :
     ∃ δStar > 0, ∀ {δ₀ : ℝ}, 0 < δ₀ → δ₀ ≤ δStar → ∀ (K : ℕ), 2 ≤ K → ∀ (A : ℝ → ℝ),
       (∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) →
@@ -394,12 +331,6 @@ theorem bsa06_row_eventually :
     ((boundaryCounterexampleRatio_le δ₀ n).trans (hδ₀S.trans (min_le_right _ _))) (B n)
     (hcoll n) (hder n) hA h3 hδn hnw hw'c (ρ n) hpos fun p => (hbd p).2
 
-/-! ### BCP05.a -/
-
-/-- **BCP05.a.** There is `δStar > 0` such that, for a nearly cuspidal boundary (`K ≥ 2`,
-`0 ≤ δ ≤ δStar`) with static collapse, `n ≥ 3`, `δ · 16 n⁴ ≤ 1`, `1/n ≤ w'`, and any scale
-`0 < ρ ≤ 2 r(w')`: a ball `B(z, R⁰)` with `R⁰ ≤ V ρ(z)`, `V < n`, containing a collar point
-`e_i(q)` of height `≤ 98` has `R_z < 3`, `ρ(z) < 3/n` and `R⁰ < 3V/n`. -/
 theorem bcp05a_zeroBall_small_of_scale :
     ∃ δStar > 0, ∀ (W : CompactCarrier.{u}) (g : SmoothRiemannianMetric W.model W.Carrier)
       (K : ℕ) (δ : ℝ), 2 ≤ K → 0 ≤ δ → δ ≤ δStar → ∀ B : NearlyCuspidalBoundary W g K δ,

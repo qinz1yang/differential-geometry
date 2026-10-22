@@ -5,7 +5,7 @@ noncomputable section
 open Bundle Set
 open scoped Manifold ContDiff BigOperators
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Tensor.Coordinates
 
@@ -210,4 +210,4 @@ theorem exists_linear_covariant_connection_change_bound
   have hmul := mul_le_mul_of_nonneg_left hfinal heps.le
   simpa only [← mul_assoc, mul_inv_cancel₀ heps.ne', one_mul, mul_comm eps C] using hmul
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

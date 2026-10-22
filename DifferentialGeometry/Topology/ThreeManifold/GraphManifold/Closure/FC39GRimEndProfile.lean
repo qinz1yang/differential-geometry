@@ -4,20 +4,6 @@ import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
 import Mathlib.Analysis.Calculus.Deriv.Inverse
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 
-/-!
-# FC39 GROUP G, RIMBOX R3 kernel: the inward end profile
-
-External draft 58 §三 R3, disposition D58-4 (lane FC39-G-RIMBOX). At an end of a handle the
-horizontal coordinate read along the axial parameter `s` is a function `q` smooth near `0` with
-`q 0 = 0` and `q' 0 > 0` (from `descended_regular` and the inward sign). For a target square of
-half-width `a` and every small corner scale `l`, there is a GLOBALLY smooth profile `τ : ℝ → ℝ` with
-`τ 0 = 0`, `q (τ y) = l y`, `τ' > 0` and `τ` inside the domain of `q` on `[-a, a]`
-(`exists_endProfile_GRIM`; 1-D inverse function theorem `OpenPartialHomeomorph.contDiffAt_symm_deriv`
-on a restriction where `q' > 0`, then a `ContDiffBump` cut-off equal to `1` near `[-a, a]`). The
-rim-product form `exists_endProfile_rim_GRIM` adds `0 ≤ τ y < 1` on `[0, a]` (domain `(-δ, δ)`,
-`δ ≤ 1`), so the product equation of `RimProductAt` is never vacuous.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -25,9 +11,8 @@ noncomputable section
 open Set Function Filter
 open scoped ContDiff Topology
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
-/-- **The inward end profile (R3 kernel).** -/
 theorem exists_endProfile_GRIM {q : ℝ → ℝ} {δ : ℝ} (hδ : 0 < δ)
     (hq : ContDiffOn ℝ ∞ q (Ioo (-δ) δ)) (hq0 : q 0 = 0) (hd : 0 < deriv q 0) {a : ℝ}
     (ha : 0 < a) :
@@ -38,7 +23,6 @@ theorem exists_endProfile_GRIM {q : ℝ → ℝ} {δ : ℝ} (hδ : 0 < δ)
   have hcd : ∀ s ∈ Ioo (-δ) δ, ContDiffAt ℝ ∞ q s := fun s hs => hq.contDiffAt (hmem s hs)
   have hcont : ContinuousOn (deriv q) (Ioo (-δ) δ) :=
     hq.continuousOn_deriv_of_isOpen isOpen_Ioo (by simp)
-  -- positivity of the derivative near 0
   obtain ⟨ε₁, hε₁, hpos⟩ : ∃ ε₁ > 0, ∀ s, |s| < ε₁ → 0 < deriv q s := by
     have hev : ∀ᶠ s in 𝓝 (0 : ℝ), 0 < deriv q s :=
       (hcont.continuousAt (hmem 0 h0)).eventually (lt_mem_nhds hd)
@@ -51,7 +35,6 @@ theorem exists_endProfile_GRIM {q : ℝ → ℝ} {δ : ℝ} (hδ : 0 < δ)
   have hσpos : ∀ s ∈ Ioo (-σ) σ, 0 < deriv q s := fun s hs =>
     hpos s (abs_lt.mpr ⟨by linarith [hs.1, min_le_left ε₁ δ],
       lt_of_lt_of_le hs.2 (min_le_left ε₁ δ)⟩)
-  -- the local homeomorphism
   have hstrict : HasStrictDerivAt q (deriv q 0) 0 :=
     (hcd 0 h0).hasStrictDerivAt (by simp)
   let F₀ := (hstrict.hasStrictFDerivAt_equiv hd.ne').toOpenPartialHomeomorph q
@@ -64,7 +47,6 @@ theorem exists_endProfile_GRIM {q : ℝ → ℝ} {δ : ℝ} (hδ : 0 < δ)
     have := F.map_source hF0src
     rwa [hFapp, hq0] at this
   have hsrcσ : ∀ x ∈ F.source, x ∈ Ioo (-σ) σ := fun x hx => hx.2
-  -- smoothness and derivative of the inverse on the target
   have hsymm_deriv : ∀ z ∈ F.target, HasDerivAt F.symm (deriv q (F.symm z))⁻¹ z := by
     intro z hz
     have hs := F.map_target hz
@@ -78,7 +60,6 @@ theorem exists_endProfile_GRIM {q : ℝ → ℝ} {δ : ℝ} (hδ : 0 < δ)
     exact F.contDiffAt_symm_deriv hne hz
       (((hcd _ (hσδ (hsrcσ _ hs))).differentiableAt (by simp)).hasDerivAt)
       (hcd _ (hσδ (hsrcσ _ hs)))
-  -- a ball in the target
   obtain ⟨ε, hε, hball⟩ := Metric.isOpen_iff.mp F.open_target 0 hF0tgt
   refine ⟨ε / (4 * a), div_pos hε (by positivity), fun l hl hll => ?_⟩
   have hlin : ∀ y, |y| < 4 * a → l * y ∈ F.target := by
@@ -133,8 +114,6 @@ theorem exists_endProfile_GRIM {q : ℝ → ℝ} {δ : ℝ} (hδ : 0 < δ)
         rw [Metric.mem_closedBall, Real.dist_eq, sub_zero]; change |y| ≤ 3 * a / 2; linarith), one_mul]
       exact hσδ (hsrcσ _ (F.map_target hyt))
 
-/-- **The rim-product form of the end profile**: on `[0, a]` the profile takes values in `[0, 1)`
-(for a domain `(-δ, δ)` with `δ ≤ 1`), its derivative is positive on `[0, a)`. -/
 theorem exists_endProfile_rim_GRIM {q : ℝ → ℝ} {δ : ℝ} (hδ : 0 < δ) (hδ1 : δ ≤ 1)
     (hq : ContDiffOn ℝ ∞ q (Ioo (-δ) δ)) (hq0 : q 0 = 0) (hd : 0 < deriv q 0) {a : ℝ}
     (ha : 0 < a) :
@@ -155,4 +134,4 @@ theorem exists_endProfile_rim_GRIM {q : ℝ → ℝ} {δ : ℝ} (hδ : 0 < δ) (
   have := hmono ⟨le_rfl, ha.le⟩ hy hy.1
   rwa [hτ0] at this
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

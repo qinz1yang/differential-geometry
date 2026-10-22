@@ -7,7 +7,7 @@ open Set Bundle Filter
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Analysis.Parabolic
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompleteSpace E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -77,7 +77,6 @@ private theorem closed_slab_weight_attained
     (hc x).mono (Icc_subset_Icc le_rfl ht.2)
   exact exists_mem_Icc_nablaRmSupWeight_le (I := I) (M := M) S (t := t) (T := T) ht.1.le ht.2 x hct
 
-
 theorem shiFirstDerivative_local_nablaRmSupWeight_of_closed_slab
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
     {T a Ksec R r₁ r₂ Clap Cconn : ℝ} (p : M)
@@ -123,4 +122,4 @@ theorem shiFirstDerivative_local_nablaRmSupWeight_of_closed_slab
       exact lt_irrefl 0 hy
     exact (cut.support_subset_ball hmem).le.trans (ENNReal.ofReal_le_ofReal hr₂R)
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

@@ -1,8 +1,6 @@
 import DifferentialGeometry.Topology.LoopSpace.RegularBounds
 import DifferentialGeometry.Geometry.Metric.CurveLength
 
-
-
 noncomputable section
 
 open Set Function ContinuousMap Manifold Bundle DifferentialGeometry
@@ -45,8 +43,6 @@ theorem exists_regular_loop_lipschitz_factor (g : SmoothRiemannianMetric 𝓘(�
       (regularLoop_embedded_contDiff e he₁ γ) hLip (fun _ => mem_range_self _) x y
     simpa only [hleft] using! h
   exact loop_lipschitz_of_lift hlift θ η
-
-
 
 theorem regularLoop_riemannian_lipschitz (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (γ : regularLoop E M) :

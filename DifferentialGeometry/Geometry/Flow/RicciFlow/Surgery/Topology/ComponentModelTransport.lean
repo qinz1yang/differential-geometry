@@ -10,10 +10,10 @@ noncomputable section
 open Set Bundle Manifold
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 
 open Perelman.CanonicalNeighborhood
 
@@ -34,9 +34,9 @@ theorem componentTimeShift_rescaledMetric (c : ConnectedComponents P.Carrier)
     SmoothRiemannianMetric.restrictOpen_inner, ht]
   rfl
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 universe u
 
@@ -161,9 +161,9 @@ theorem WindowedModelWitness.ofComponentTimeShift_target
     _ = Subtype.val '' W.embedding.target :=
       congrArg (Set.image Subtype.val) W.embedding.toPartialEquiv.image_source_eq_target
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 open Perelman.CanonicalNeighborhood.FiniteHorn
 
@@ -183,4 +183,4 @@ theorem componentTimeShift_model_activeStage (H : ObservedHistory.{u}) (i : Fin 
   refine ⟨H.stageDomain_subset i.castSucc ht, (H.mem_stageDomain_iff _ i.castSucc).mp ht, ?_⟩
   simp only [stageMetric, Fin.lastCases_castSucc]
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

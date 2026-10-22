@@ -4,13 +4,14 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Curvature.NormHeat
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.Derivatives.First
 import DifferentialGeometry.Geometry.Metric.QuadraticBounds.FiniteArrayNorm
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
+
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry.Tensor0SBundle
 open scoped BigOperators
@@ -437,4 +438,4 @@ theorem nablaRm04NormHeatBoundOn_of_components
 
 end Solution
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

@@ -3,7 +3,7 @@ import Mathlib.Tactic.Ring
 
 set_option autoImplicit false
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 private theorem square_root_defect_bound {A u r B : ℝ}
     (hu : 0 < u) (hA : 0 ≤ A) (hr : 0 ≤ r) (hB : r ≤ B)
@@ -39,4 +39,4 @@ theorem product_positive_anchor_value_bound {Y : Type*} [MetricSpace Y]
   exact div_le_div_of_nonneg_left (sq_nonneg B) (by positivity)
     (by linarith [(abs_le.mp ht).2])
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

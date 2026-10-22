@@ -20,7 +20,6 @@ namespace DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Topology
 open DifferentialGeometry.Topology.VanKampen
 
-
 structure SmoothEmbeddedClosedThreeCellWithCollar
     (M : Type u) [TopologicalSpace M]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] where
@@ -37,13 +36,11 @@ structure SmoothEmbeddedClosedThreeCellWithCollar
 
   twoSidedCollar : TwoSidedCellCollar toFun
 
-
 abbrev SmoothEmbeddedClosedThreeCellWithCollar.complement
     {M : Type u} [TopologicalSpace M]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
     (B : SmoothEmbeddedClosedThreeCellWithCollar M) :=
   embeddedCellComplement B.toFun
-
 
 def SmoothEmbeddedClosedThreeCellWithCollar.boundaryMap
     {M : Type u} [TopologicalSpace M]
@@ -59,14 +56,12 @@ theorem SmoothEmbeddedClosedThreeCellWithCollar.continuous_boundaryMap
     Continuous B.boundaryMap :=
   continuous_embeddedCellBoundaryMap B.toFun B.injective_toFun B.continuous_toFun
 
-
 abbrev connectedSumLeftGluingPoint
     {M : Type u} [TopologicalSpace M]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
     (BM : SmoothEmbeddedClosedThreeCellWithCollar M) (b : CellBoundary 3) :
     BM.complement :=
   BM.boundaryMap b
-
 
 abbrev connectedSumRightGluingPoint
     {N : Type u} [TopologicalSpace N]
@@ -76,7 +71,6 @@ abbrev connectedSumRightGluingPoint
     BN.complement :=
   BN.boundaryMap (glue b)
 
-
 abbrev EmbeddedCellConnectedSum
     {M N : Type u} [TopologicalSpace M] [TopologicalSpace N]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
@@ -85,7 +79,6 @@ abbrev EmbeddedCellConnectedSum
     (BN : SmoothEmbeddedClosedThreeCellWithCollar N)
     (glue : CellBoundary 3 ≃ₜ CellBoundary 3) :=
   ConnectedSumNeck BM.boundaryMap BN.boundaryMap glue
-
 
 noncomputable def SmoothEmbeddedClosedThreeCellWithCollar.fundamentalGroupComplementEquiv
     {M : Type u} [TopologicalSpace M] [T2Space M] [ConnectedSpace M]
@@ -389,8 +382,6 @@ theorem fundamentalGroupEquiv_connectedSum_comp_right
           (connectedSumRightGluingPoint BN glue b)).symm g))
   congr 1
 
-
-
 noncomputable def connectedSumLeftTransportedFactorHom
     {M N : Type u} [TopologicalSpace M] [TopologicalSpace N]
     [T2Space M] [T2Space N] [ConnectedSpace M] [ConnectedSpace N]
@@ -405,7 +396,6 @@ noncomputable def connectedSumLeftTransportedFactorHom
         (connectedSumNeckMidpoint BM.boundaryMap BN.boundaryMap glue b) :=
   DifferentialGeometry.Topology.transportedFundamentalGroupHom
     (connectedSumLeftFactorHom BM BN glue b) β
-
 
 theorem connectedSumLeftTransportedFactorHom_apply
     {M N : Type u} [TopologicalSpace M] [TopologicalSpace N]
@@ -454,7 +444,6 @@ noncomputable def connectedSumRightTransportedFactorHom
         (connectedSumNeckMidpoint BM.boundaryMap BN.boundaryMap glue b) :=
   DifferentialGeometry.Topology.transportedFundamentalGroupHom
     (connectedSumRightFactorHom BM BN glue b) β
-
 
 theorem connectedSumRightTransportedFactorHom_apply
     {M N : Type u} [TopologicalSpace M] [TopologicalSpace N]

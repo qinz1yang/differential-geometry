@@ -13,9 +13,9 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryPart
 noncomputable section
 open Set Filter Manifold MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman
 open scoped Manifold ContDiff ENNReal NNReal Topology BigOperators
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 universe u
 variable (H : ObservedHistory.{u}) {X : Type u} [TopologicalSpace X] [ChartedSpace ThreeSpace X]
   [IsManifold ThreeModel ∞ X] [T2Space X]
@@ -130,7 +130,6 @@ theorem exists_lipschitz_spatial_minimum_of_joint_metric_of_action_lt_compact_ba
       rw [hηcost b hb] at hbound
       simpa only [m,heta b hb,hpoint b hb] using hbound
 
-
 private theorem exists_initial_stages_of_backward_clock
     (H : ObservedHistory.{u}) (first₀ last : Fin (H.eventCount + 1)) (hle : first₀ ≤ last)
     {T bmax : ℝ} (hupper : T ∈ H.stageDomain last)
@@ -165,7 +164,6 @@ private theorem exists_initial_stages_of_backward_clock
     change T - b ^ 2 ∈ H.stageDomain (if h : b ∈ Icc 0 bmax then H.activeStage (point b h) else last)
     rw [dite_eq_left hb]
     exact H.activeStage_mem (point b hb)
-
 
 theorem exists_short_negative_continuous_spatial_minimum_of_joint_history_metric
     (first₀ last : Fin (H.eventCount + 1)) (hle : first₀ ≤ last)
@@ -254,17 +252,16 @@ theorem exists_short_negative_continuous_spatial_minimum_of_joint_history_metric
   have hn := (hseed b ⟨hb₀.trans_le hb.1,hb.2⟩).2
   linarith
 
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 end
 
 noncomputable section
 open Set Filter Manifold MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman
 open scoped Manifold ContDiff ENNReal NNReal Topology BigOperators
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 universe u
 private theorem spatial_cost_minimum_value_eq
     (H : ObservedHistory.{u}) {j k last : Fin (H.eventCount + 1)}
@@ -435,16 +432,16 @@ theorem exists_continuous_spatial_cost_minimum_near_pole
       spatial_cost_infimum_eq H (hlast b) T B b _ ⟨_, hcost'⟩ hmin',
       η, hη, hη0, hηK, hval', hmem', hcost', hmin'⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 end
 
 noncomputable section
 open Set Filter Manifold MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman
 open scoped Manifold ContDiff ENNReal NNReal Topology BigOperators
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 universe u
 variable (H : ObservedHistory.{u}) {X : Type u} [TopologicalSpace X] [ChartedSpace ThreeSpace X]
   [IsManifold ThreeModel ∞ X] [T2Space X]
@@ -482,7 +479,6 @@ private theorem action_le_of_spatial_cost_lower_bound
   have hbound := (hmin (f ⟨first, le_rfl, hle⟩ (γ b))).trans
     (by simpa only [hγ0] using hlecost)
   exact WithTop.coe_le_coe.mp hbound
-
 
 private theorem exists_free_endpoint_minimizers_of_spatial_cost_minima
     (first₀ last : Fin (H.eventCount + 1)) (hle : first₀ ≤ last)
@@ -725,16 +721,16 @@ theorem exists_antitone_spatial_cost_minimum_near_pole
   obtain ⟨_, _, η, hη, hη0, _, hval, _, _, hmin⟩ := hm b hb
   exact ⟨η, hη, hη0, hval, hmin⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 end
 
 noncomputable section
 open Set Filter Manifold MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman
 open scoped Manifold ContDiff ENNReal NNReal Topology BigOperators
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 universe u
 variable (H : ObservedHistory.{u}) {X : Type u} [TopologicalSpace X] [ChartedSpace ThreeSpace X]
   [IsManifold ThreeModel ∞ X] [T2Space X]
@@ -806,16 +802,16 @@ theorem exists_regularizedCost_spatial_minimum_of_tendsto_time_of_compact_barrie
       (by simpa only [sub_zero, zero_pow (by norm_num : 3 ≠ 0)] using hγact.trans_le hbarrier)
   exact ⟨η, hη, hη0, hηK, hηact.trans_lt hγact, hmem, hcost, hmin⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 end
 
 noncomputable section
 open Set Filter Manifold MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman
 open scoped Manifold ContDiff ENNReal NNReal Topology BigOperators
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 universe u
 private theorem linear_le_inverse_cubic_barrier {c B C v b : ℝ}
     (hc : 0 ≤ c) (hB : 0 ≤ B) (hb : 0 < b) (hbv : b ≤ v)
@@ -1070,7 +1066,7 @@ theorem exists_regularizedCost_spatial_minimum_of_uniform_history_escape_barrier
     simpa only [show (2 : ℝ) * 3 = 6 by norm_num] using hguard
   simpa only [sub_zero, zero_pow (by norm_num : 3 ≠ 0)] using hact.trans_le hbarrier
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 end
 
@@ -1079,7 +1075,7 @@ open Set Filter
 open DifferentialGeometry.Geometry.Curvature
 open scoped Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 
@@ -1110,7 +1106,6 @@ private theorem lowerSemicontinuous_truncated_regularizedSpatialCost
     simp only [WithTop.untopD_coe]
     exact WithTop.coe_le_coe.mp hbound
   exact hfcont.comp_lowerSemicontinuous (H.lowerSemicontinuous_regularizedSpatialCost t B p hfloor) hfmono
-
 
 theorem regularizedSpatialCost_scaled_sub_sq_le_initial_of_liminf_slope_right_nonpos
     (H : ObservedHistory.{u}) (t : Icc (0 : ℝ) H.horizon) (B A : ℝ)
@@ -1183,6 +1178,6 @@ theorem regularizedSpatialCost_scaled_sub_sq_le_initial_of_liminf_slope_right_no
   refine ⟨by rwa [hC v] at hfinite, ?_, by rwa [hFvalue] at hFv⟩
   simpa only [hFvalue, hFa] using hmon v.val hv
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 end

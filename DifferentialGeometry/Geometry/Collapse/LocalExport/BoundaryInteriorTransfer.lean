@@ -2,34 +2,13 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorComple
 import DifferentialGeometry.Geometry.Curvature.Metric.DerivativeNormRestriction
 import DifferentialGeometry.Geometry.Collapse.NormalizedCenterData
 
-/-!
-# Local data across a partial isometry; the interior completion at `{d > 5}` (lane BDRY-1, G4)
-
-Route-independent transfer kit for LC88 / BCP04 (any target manifold `M`, so it serves the interior
-completion `(W°, ĝ)` as well as any closed extension of the carrier).
-
-* For a partial diffeomorphism `Φ : N ⇀ M` isometric (for `g₁`, `h₁`) on an open subset `S` of its
-  source: sectional bounds (`sectionalBoundedBelowAt_iff_of_isometricOnOpen_BDRY1`), balls inside
-  `S` (`image_riemannianBallOf_of_isometricOnOpen_BDRY1`, compact `N`), distances on quarter balls
-  (`riemannianEDistOf_of_isometricOnOpen_BDRY1`), ball volumes (`ballVolume_of_isometricOnOpen_BDRY1`,
-  boundaryless target model) and curvature derivative norms of every order
-  (`curvatureDerivativeNorm_of_isometricOnOpen_BDRY1`) are carried; constant rescaling keeps the
-  isometry (`scaleMetric_isometric_BDRY1`). The restriction is `PartialDiffeomorph.restrict`.
-* Region of a carrier: `{d(·, ∂W) > c}` is open (`isOpen_lt_distanceToBoundary_BDRY1`) and contains
-  `B(p, r)` when `r + c ≤ d(p, ∂W)` (`riemannianBallOf_subset_lt_distanceToBoundary_BDRY1`).
-* Interior completion (G2): on `regionFive_BDRY1 = {d > 5}` the inverse inclusion is isometric
-  (`completion_isometric_region_BDRY1`), hence at `{d > 5}` the sectional bounds, the curvature
-  derivative norms and (for `r ρ + 5 ≤ d`) the ball volumes of `ĝ` and of the normalized metric
-  `ρ⁻² ĝ` are those of `g` and `ρ⁻² g` on `W` — the LPA01 data of BSA06 carried to `(W°, ĝ)`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter Function Manifold Bundle
 open scoped ContDiff Manifold Topology ENNReal NNReal
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Curvature
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -49,8 +28,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   {M : Type*} [TopologicalSpace M] [ChartedSpace G M] [IsManifold J ∞ M] [T2Space M]
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] [T2Space N] [T2Space M] in
-/-- A partial diffeomorphism isometric on an open subset `S` of its source, restricted to `S`, is
-isometric on its whole source. -/
 theorem restrict_isometric_BDRY1 (g₁ : SmoothRiemannianMetric I N)
     (h₁ : SmoothRiemannianMetric J M) (Φ : PartialDiffeomorph I J N M ∞) {S : Set N}
     (hS : IsOpen S)
@@ -63,7 +40,6 @@ theorem restrict_isometric_BDRY1 (g₁ : SmoothRiemannianMetric I N)
           (mfderiv I J (DifferentialGeometry.Topology.PartialDiffeomorph.restrict Φ S hS) x w) :=
   fun x hx v w => hiso x hx.2 v w
 
-/-- **Sectional bounds** are carried at the points of an open set on which `Φ` is isometric. -/
 theorem sectionalBoundedBelowAt_iff_of_isometricOnOpen_BDRY1 (g₁ : SmoothRiemannianMetric I N)
     (h₁ : SmoothRiemannianMetric J M) (Φ : PartialDiffeomorph I J N M ∞) {S : Set N}
     (hS : IsOpen S) (hSs : S ⊆ Φ.source)
@@ -76,7 +52,6 @@ theorem sectionalBoundedBelowAt_iff_of_isometricOnOpen_BDRY1 (g₁ : SmoothRiema
     (restrict_isometric_BDRY1 g₁ h₁ Φ hS hiso) ⟨hSs hx, hx⟩
 
 omit [FiniteDimensional ℝ F] in
-/-- **Balls** inside an open set on which `Φ` is isometric are mapped onto balls (compact `N`). -/
 theorem image_riemannianBallOf_of_isometricOnOpen_BDRY1 [CompactSpace N]
     (g₁ : SmoothRiemannianMetric I N)
     (h₁ : SmoothRiemannianMetric J M) (Φ : PartialDiffeomorph I J N M ∞) {S : Set N}
@@ -89,7 +64,6 @@ theorem image_riemannianBallOf_of_isometricOnOpen_BDRY1 [CompactSpace N]
     (fun x hx v => (hiso x (hball hx) v v).symm)
 
 omit [FiniteDimensional ℝ F] in
-/-- **Distances** on the quarter ball of a ball inside an open set on which `Φ` is isometric. -/
 theorem riemannianEDistOf_of_isometricOnOpen_BDRY1 [CompactSpace N]
     (g₁ : SmoothRiemannianMetric I N)
     (h₁ : SmoothRiemannianMetric J M) (Φ : PartialDiffeomorph I J N M ∞) {S : Set N}
@@ -102,8 +76,6 @@ theorem riemannianEDistOf_of_isometricOnOpen_BDRY1 [CompactSpace N]
   riemannianEDistOf_map_eq_of_isometricOn g₁ h₁ Φ (hball.trans hSs)
     (fun z hz v => (hiso z (hball hz) v v).symm) hx hy
 
-/-- **Ball volumes** inside an open set on which `Φ` is isometric are preserved (compact `N`,
-boundaryless target model). -/
 theorem ballVolume_of_isometricOnOpen_BDRY1 [CompactSpace N] [J.Boundaryless]
     [SigmaCompactSpace N] [SigmaCompactSpace M] (g₁ : SmoothRiemannianMetric I N)
     (h₁ : SmoothRiemannianMetric J M) (Φ : PartialDiffeomorph I J N M ∞) {S : Set N}
@@ -117,7 +89,6 @@ theorem ballVolume_of_isometricOnOpen_BDRY1 [CompactSpace N] [J.Boundaryless]
     (restrict_isometric_BDRY1 g₁ h₁ Φ hS hiso) (fun _ hz => ⟨hSs (hball hz), hball hz⟩)
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] [T2Space N] [T2Space M] in
-/-- Constant rescaling preserves an isometry identity. -/
 theorem scaleMetric_isometric_BDRY1 (g₁ : SmoothRiemannianMetric I N)
     (h₁ : SmoothRiemannianMetric J M) (Φ : PartialDiffeomorph I J N M ∞) {S : Set N}
     (hiso : ∀ x ∈ S, ∀ v w : TangentSpace I x,
@@ -129,8 +100,6 @@ theorem scaleMetric_isometric_BDRY1 (g₁ : SmoothRiemannianMetric I N)
   intro x hx v w
   rw [scaleMetric_inner, scaleMetric_inner, hiso x hx v w]
 
-/-- **Curvature derivative norms** are carried at the points of an open set on which `Φ` is
-isometric. -/
 theorem curvatureDerivativeNorm_of_isometricOnOpen_BDRY1 [SigmaCompactSpace N]
     (g₁ : SmoothRiemannianMetric I N)
     (h₁ : SmoothRiemannianMetric J M) (Φ : PartialDiffeomorph I J N M ∞)
@@ -172,13 +141,10 @@ theorem curvatureDerivativeNorm_of_isometricOnOpen_BDRY1 [SigmaCompactSpace N]
 
 end OpenIsometry
 
-/-! ## The region `{d > c}` of a carrier -/
-
 section Region
 
 variable (W : CompactCarrier.{u}) (g : SmoothRiemannianMetric W.model W.Carrier)
 
-/-- `{d(·, ∂W) > c}` is open. -/
 theorem isOpen_lt_distanceToBoundary_BDRY1 (c : ℝ) :
     IsOpen {x : W.Carrier | ENNReal.ofReal c < distanceToBoundary W g x} := by
   refine isOpen_iff_forall_mem_open.mpr fun x hx => ?_
@@ -207,7 +173,6 @@ theorem isOpen_lt_distanceToBoundary_BDRY1 (c : ℝ) :
     rw [riemannianEDistOf_self]
     exact ENNReal.ofReal_pos.mpr hεpos
 
-/-- A ball `B(p, r)` with `r + c ≤ d(p, ∂W)` (`r, c ≥ 0`) lies in `{d > c}`. -/
 theorem riemannianBallOf_subset_lt_distanceToBoundary_BDRY1 {p : W.Carrier} {r c : ℝ}
     (hr : 0 ≤ r) (hc : 0 ≤ c) (hp : ENNReal.ofReal (r + c) ≤ distanceToBoundary W g p) :
     riemannianBallOf g p r ⊆ {x | ENNReal.ofReal c < distanceToBoundary W g x} := by
@@ -225,8 +190,6 @@ theorem riemannianBallOf_subset_lt_distanceToBoundary_BDRY1 {p : W.Carrier} {r c
 
 end Region
 
-/-! ## The interior completion: local data at `{d > 5}` -/
-
 section Completion
 
 attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
@@ -235,12 +198,9 @@ variable (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
   (g : SmoothRiemannianMetric W.model W.Carrier)
   (ĝ : SmoothRiemannianMetric (𝓡 3) (W.pieceInterior ⊤))
 
-/-- The region `{d > 5}` as an open set. -/
 def regionFive_BDRY1 : TopologicalSpace.Opens W.Carrier :=
   ⟨{x | ENNReal.ofReal 5 < distanceToBoundary W g x}, isOpen_lt_distanceToBoundary_BDRY1 W g 5⟩
 
-/-- The inverse of the inclusion is isometric from `(g, ĝ)`, and from their normalizations by any
-constant, on `{d > 5}`, which lies in its source. -/
 theorem completion_isometric_region_BDRY1
     (heq : ∀ x : W.pieceInterior ⊤, ENNReal.ofReal 5 ≤ distanceToBoundary W g x →
       ĝ.inner x = (pieceInteriorMetric W g ⊤).inner x) :
@@ -255,8 +215,6 @@ theorem completion_isometric_region_BDRY1
     (mem_interior_of_distanceToBoundary_pos_BDRY1 W g (lt_of_le_of_lt zero_le hx)),
     fun x hx v w => (interiorInclusion_symm_isometric_of_eq_BDRY1 W g ĝ heq hx v w).symm⟩
 
-/-- **Sectional bounds of the completion** at `{d > 5}`, for `ĝ` and for the normalized metrics
-`ρ⁻² ĝ`, `ρ⁻² g` (any `ρ > 0`). -/
 theorem sectionalBoundedBelowAt_completion_iff_BDRY1
     (heq : ∀ x : W.pieceInterior ⊤, ENNReal.ofReal 5 ≤ distanceToBoundary W g x →
       ĝ.inner x = (pieceInteriorMetric W g ⊤).inner x)
@@ -278,8 +236,6 @@ theorem sectionalBoundedBelowAt_completion_iff_BDRY1
   rw [hΦx] at h1 h2
   exact ⟨h1.symm, h2.symm⟩
 
-/-- **Curvature derivative norms of the completion** at `{d > 5}`, for `ĝ` and the normalized
-metrics. -/
 theorem curvatureDerivativeNorm_completion_eq_BDRY1
     (heq : ∀ x : W.pieceInterior ⊤, ENNReal.ofReal 5 ≤ distanceToBoundary W g x →
       ĝ.inner x = (pieceInteriorMetric W g ⊤).inner x)
@@ -300,9 +256,6 @@ theorem curvatureDerivativeNorm_completion_eq_BDRY1
   rw [hΦx] at h1 h2
   exact ⟨h1.symm, h2.symm⟩
 
-/-- **Ball volumes of the completion**: if `r ρ + 5 ≤ d(q, ∂W)` (`r ≥ 0`), the `ĝ`-ball of radius
-`r ρ` and the normalized `ρ⁻² ĝ`-ball of radius `r` about `q` have the volumes of the corresponding
-balls of `W`. -/
 theorem ballVolume_completion_eq_BDRY1
     (heq : ∀ x : W.pieceInterior ⊤, ENNReal.ofReal 5 ≤ distanceToBoundary W g x →
       ĝ.inner x = (pieceInteriorMetric W g ⊤).inner x)

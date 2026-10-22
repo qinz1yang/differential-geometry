@@ -1,29 +1,15 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TerminalPresentation
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusMappingClassProof
 
-/-!
-# Closed terminal primeness modulo the two three-cone certificates
-
-The standard-factor certificate `hsmall` of `ClosedTerminalPrime.lean` is already a theorem: a
-closed block with at most two cones is a standard factor by
-`SeifertBlock.isStandardFactor_of_closed_small` with `torusMappingClassLinear_holds`. Feeding it
-to the `_standard` variants leaves only the two three-cone certificates `hfin` (finite `π₁` when
-`0 < orbChi`) and `hnon` (a nontrivial fibre class when `orbChi ≤ 0`) as explicit hypotheses of
-`closedTerminal_prime_of_three_cone`, `zeroSeamBlocked_prime_of_three_cone` and
-`TerminalPresentation.isPrime_of_three_cone`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Topology GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
-/-- The `hsmall` input of the three `_standard` variants, obtained once from the torus
-mapping-class input `torusMappingClassLinear_holds`. -/
 private theorem isStandardFactor_of_closed_small_of_torus
     (Q : ConnectedClosedOrientedManifold.{u} 3) (d : SeifertData)
     (B : SeifertBlock (NoCuts.carrier Q) d) (hp : d.ports = 0) (hc : d.cones.length ≤ 2) :
@@ -65,4 +51,4 @@ theorem TerminalPresentation.isPrime_of_three_cone
     {Q : ConnectedClosedOrientedManifold.{u} 3} (T : TerminalPresentation Q) : IsPrime Q :=
   T.isPrime_of_standard hfin hnon isStandardFactor_of_closed_small_of_torus
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

@@ -15,7 +15,7 @@ set_option backward.isDefEq.respectTransparency false
 open Bundle Manifold DifferentialGeometry.Tensor0SBundle
 open scoped BigOperators Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 open DifferentialGeometry.Analysis (quartic_product_sum_le_interpolation_square
   sq_add_sq_le_sq_add_of_nonneg three_term_sq_le_weighted_product)
@@ -31,7 +31,7 @@ open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
-open DifferentialGeometry.PDE.DeTurck.RicciLinearization
+open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
 open DifferentialGeometry.Analysis.Spectral.DeTurck
 open DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
@@ -72,7 +72,7 @@ theorem metricLoweredConnectionDifference_self
     funext i
     rw [ContinuousLinearEquiv.apply_symm_apply]
   rw [hm, metricLoweredConnectionDifference_unitModel_apply]
-  simp only [PDE.DeTurck.connectionDifference_self, Pi.zero_apply,
+  simp only [RicciFlow.DeTurck.connectionDifference_self, Pi.zero_apply,
     zero_apply, map_zero]
   rfl
 theorem exists_metricLoweredConnectionDifference_covariantJetNormSq_bound
@@ -202,7 +202,7 @@ private lemma metricConnectionDifferenceLoweredCoefficient_unitModel
     unitModel (I := I) (M := M) g₀ 3
         (metricConnectionDifferenceLoweredCoefficient (I := I) (M := M) g₀ g₁ g₀) x
         (fun i => tangentSpaceModelContinuousLinearEquiv (I := I) x (m i)) =
-      g₁.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (m 0) (m 1)) (m 2) := by
+      g₁.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (m 0) (m 1)) (m 2) := by
   rw [unitModel]
   rw [show (metricConnectionDifferenceLoweredCoefficient (I := I) (M := M) g₀ g₁ g₀).toSection x
       (unitTensor (I := I) (M := M) x) =
@@ -983,7 +983,7 @@ theorem exists_lieCorrectionZeroVectorBundle_covariantJetNormSq_difference_bound
   simp only [B0, B1]
   exact quartic_product_sum_le_interpolation_square (hBhnn R hR) hCip hR hA hA4 hD2 hD3 hD4 hN hasq
 
-end DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 end
 end
@@ -995,7 +995,7 @@ noncomputable section
 open Bundle Manifold DifferentialGeometry.Tensor0SBundle
 open scoped BigOperators Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 open DifferentialGeometry.Analysis (quartic_product_sum_le_interpolation_square
   one_le_one_add_pow_four pow_four_le_one_add_pow_four sq_le_one_add_pow_four
@@ -1013,7 +1013,7 @@ open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
-open DifferentialGeometry.PDE.DeTurck.RicciLinearization
+open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
 open DifferentialGeometry.Analysis.Spectral.DeTurck
 open DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
@@ -2504,7 +2504,7 @@ theorem exists_deTurckLieCovariantDerivativeRemainder_covariantJetNormSq_differe
   simp only [B0, B1]
   exact quartic_product_sum_le_interpolation_square (hBhnn R hR) hCip hR hA hA4 hD2 hD3 hD4 hN hasq
 
-end DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 end
 end
@@ -2516,7 +2516,7 @@ noncomputable section
 open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
-namespace DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 open DifferentialGeometry.Integral.Connection
 open DifferentialGeometry.Integral.L2
@@ -2537,7 +2537,7 @@ open DifferentialGeometry.Analysis.Spectral
    tail_base_split toModel_rsDomDomCongr_apply)
 open DifferentialGeometry.Geometry.Connection (slotInsertEndoCc slotInsertEndoCc_toSection)
 open DifferentialGeometry.Geometry.Curvature (slotInsertEndoFib_apply_eval)
-open DifferentialGeometry.PDE.DeTurck.RicciLinearization
+open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
 open DifferentialGeometry.Analysis.Spectral.DeTurck
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
 
@@ -3375,7 +3375,7 @@ private lemma connContr11_insert_toModel
           (connectionDifferenceContrInsertionInnerField (I := I) g₀ g₁).toSection x) D) v =
       Tensor0SSpace.toModel D
         ![tangentSpaceModelContinuousLinearEquiv (I := I) x
-            (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
+            (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
               ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 1))
               ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 2))),
           v 0] := by
@@ -3387,7 +3387,7 @@ private lemma metricLoweredConnectionDifferenceCoefficient_unitModel_toModel
     (g g₁ : SmoothRiemannianMetric I M) (x : M) (v : Fin 3 → E) :
     unitModel (I := I) (M := M) g 3
         (metricLoweredConnectionDifferenceCoefficient (I := I) g g₁) x v =
-      g.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g x
+      g.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g x
         ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 0))
         ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 1)))
         ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 2)) := by
@@ -4040,6 +4040,6 @@ theorem lowerScalePathIntegrand_decomposition
       abel
 
 end RicciDeTurckPairing
-end DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.RicciFlow.IntrinsicSpectral
 end
 end

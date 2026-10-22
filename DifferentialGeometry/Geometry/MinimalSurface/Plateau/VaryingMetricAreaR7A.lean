@@ -2,24 +2,6 @@ import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SecondTrimR8
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension
 import DifferentialGeometry.Geometry.Measure.Area.ManifoldMeasurable
 
-/-!
-# S-MY-R7A G1：common competitor 的面积比较 + 面积随度量收敛
-
-外审 D-R-MY3-4：只控制 `B` 上的度量；`R7` 极限识别链 `A_G(q) ≤ A_G(u∞) ≤ liminf A_{Gₙ}(uₙ) ≤
-limsup A_{Gₙ}(uₙ) ≤ A_G(q)` 的末项由
-`A_{Gₙ}(uₙ) ≤ A_{Gₙ}(q) → A_G(q)` 给出。本文件给这两步：
-
-* `area_le_common_competitor_R7A`（[PF]，`MYD3/R06R07.lean:170` 逐字）：
-  `q` 光滑到边界（`SmoothDiskExtension`）⇒ 对每个 `Gₙ` 是 metric-Lipschitz 的合格 competitor。
-* `tangentTwoJacobian_rel_R7A`：逐点相对度量比较 ⇒ 面积密度比较（`(1 − ε) J_g ≤ J_h ≤ (1 + ε) J_g`）。
-* `area_tendsto_of_metric_tendsto_R7A`：`Gₙ → G` 于 `B`（chart-free 的相对一致收敛：
-  `|Gₙ(v,v) − G(v,v)| ≤ ε G(v,v)`，`x ∈ B`）且 `q` 的像在 `B` 内 ⇒ `A_{Gₙ}(q) → A_G(q)`。
-  相对一致收敛由 `R6b` 的 chart `C^∞`（只要 `k = 0`）经紧性给出（`MetricTendstoCInftyOn_MYD3` 的
-  `k = 0` 部分蕴含此形——桥接在 G1b 文件末尾）。**不需要 dominated convergence**：相对比较直接夹逼。
-
-不含新 Prop / structure。
--/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -32,8 +14,6 @@ namespace DifferentialGeometry.Geometry
 variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-/-- **G1a**（R7 核心比较，[PF]，`MYD3/R06R07.lean:170` 逐字）：`q` 光滑到边界且 trace class 为 `Γ` ⇒
-`A_{Gₙ}(uₙ) ≤ A_{Gₙ}(q)`（`q` 是**合格** common competitor）。 -/
 theorem area_le_common_competitor_R7A [FiniteDimensional ℝ E] {G : SmoothRiemannianMetric 𝓘(ℝ, E) M}
     {Gn : ℕ → SmoothRiemannianMetric 𝓘(ℝ, E) M} {Γ : freeLoop M}
     {q : C(closedDisk, M)} (hq : IsMorreyDisk G Γ q) {Q : ℂ → M}
@@ -42,7 +22,6 @@ theorem area_le_common_competitor_R7A [FiniteDimensional ℝ E] {G : SmoothRiema
     riemannianDiskArea (Gn n) (u n) ≤ riemannianDiskArea (Gn n) q :=
   (hu n).minimizesLipschitz q hq.trace (hQ.lipschitz (Gn n))
 
-/-- 逐点相对度量比较 ⇒ `tangentTwoJacobian` 比较：`h` 在 `x` 处与 `g` 相对误差 `≤ ε < 1`。 -/
 theorem tangentTwoJacobian_rel_R7A {g h : SmoothRiemannianMetric 𝓘(ℝ, E) M} {x : M} {ε : ℝ}
     (hε0 : 0 ≤ ε) (hε : ε < 1)
     (hx : ∀ v : TangentSpace 𝓘(ℝ, E) x, |h.inner x v v - g.inner x v v| ≤ ε * g.inner x v v)
@@ -65,7 +44,6 @@ theorem tangentTwoJacobian_rel_R7A {g h : SmoothRiemannianMetric 𝓘(ℝ, E) M}
     have := (abs_le.mp (hx v)).2
     linarith
 
-/-- 夹逼：对每个小 `ε`，`aₙ ∈ [(1 − ε) A, (1 + ε) A]` 终将成立 ⇒ `aₙ → A`（`A ≥ 0`）。 -/
 theorem tendsto_of_rel_le_R7A {a : ℕ → ℝ} {A : ℝ} (hA : 0 ≤ A)
     (h : ∀ ε : ℝ, 0 < ε → ε < 1 → ∀ᶠ n in atTop, (1 - ε) * A ≤ a n ∧ a n ≤ (1 + ε) * A) :
     Tendsto a atTop (𝓝 A) := by
@@ -89,8 +67,6 @@ theorem tendsto_of_rel_le_R7A {a : ℕ → ℝ} {A : ℝ} (hA : 0 ≤ A)
     filter_upwards [h ε hε0 hε1] with n hn
     nlinarith [hn.2]
 
-/-- **G1b**（R7A）：`Gₙ → G` 于 `B`（相对一致收敛）、`q` 的像在 `B` 内、`A_G(q) < ∞` ⇒
-`A_{Gₙ}(q) → A_G(q)`。夹逼 `(1 − ε) A_G(q) ≤ A_{Gₙ}(q) ≤ (1 + ε) A_G(q)`，不需 dominated convergence。 -/
 theorem area_tendsto_of_metric_tendsto_R7A [FiniteDimensional ℝ E]
     {G : SmoothRiemannianMetric 𝓘(ℝ, E) M} {Gn : ℕ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
     {B : Set M}
@@ -129,8 +105,6 @@ theorem area_tendsto_of_metric_tendsto_R7A [FiniteDimensional ℝ E]
       (Eventually.of_forall fun z => riemannianAreaDensity_nonneg _ _ _) hup
       (Eventually.of_forall fun z => (hpt z).2)
 
-/-! ## G4：面积 / 能量下半连续（度量也在变） -/
-
 omit [IsManifold 𝓘(ℝ, E) ∞ M] in
 theorem coe_extChartAt_eq_R7A (p : M) : (extChartAt 𝓘(ℝ, E) p : M → E) = chartAt E p := by
   ext x
@@ -141,7 +115,6 @@ theorem extChartAt_source_eq_R7A (p : M) :
     (extChartAt 𝓘(ℝ, E) p).source = (chartAt E p).source := by
   simp
 
-/-- chart 内 `C¹` 数据（`hCk` 的 `k = 0, 1`，单点）⇒ 固定度量下面积密度逐点收敛。 -/
 theorem tendsto_areaDensity_of_chart_R7A
     (G : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {U : ℕ → ℂ → M} {U₀ : ℂ → M} {z : ℂ} {p : M}
@@ -167,7 +140,6 @@ theorem tendsto_areaDensity_of_chart_R7A
   filter_upwards [hmaps] with n hn
   exact (riemannianAreaDensity_eq_chart G p (hU n) hn).symm
 
-/-- 相对夹逼：`aₙ → A`、`|bₙ − aₙ| ≤ ε aₙ`（每个小 `ε`，终将）⇒ `bₙ → A`。 -/
 theorem tendsto_of_rel_R7A {a b : ℕ → ℝ} {A : ℝ} (ha : Tendsto a atTop (𝓝 A))
     (h : ∀ ε : ℝ, 0 < ε → ε < 1 → ∀ᶠ n in atTop, |b n - a n| ≤ ε * a n) :
     Tendsto b atTop (𝓝 A) := by
@@ -196,9 +168,6 @@ theorem tendsto_of_rel_R7A {a b : ℕ → ℝ} {A : ℝ} (ha : Tendsto a atTop (
     _ ≤ |b n - a n| + |a n - A| := abs_add_le _ _
     _ < δ := by linarith
 
-/-- **G4a**（lintegral 形）：`uₙ → w` 在 chart `C¹_loc`（`hCk` 的形状，`q := w`）、`Gₙ → G` 于 `B`
-（相对一致收敛）、`uₙ` 的像在 `B` ⇒ 面积下半连续 `∫⁻ A_G(w) ≤ liminf ∫⁻ A_{Gₙ}(uₙ)`（Fatou，
-逐点收敛 + 度量相对夹逼）。 -/
 theorem area_lsc_lintegral_R7A [FiniteDimensional ℝ E]
     {G : SmoothRiemannianMetric 𝓘(ℝ, E) M} {Gn : ℕ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
     {B : Set M}
@@ -251,8 +220,6 @@ theorem area_lsc_lintegral_R7A [FiniteDimensional ℝ E]
         exact ((ENNReal.tendsto_ofReal (hpt z hz)).liminf_eq).ge
     _ ≤ _ := lintegral_liminf_le hF
 
-/-- **G4a'**（`ofReal` 形）：`uₙ` 的面积密度可积 ⇒
-`∫⁻ A_G(w) ≤ liminf ofReal (A_{Gₙ}(uₙ))`。 -/
 theorem area_lsc_R7A [FiniteDimensional ℝ E]
     {G : SmoothRiemannianMetric 𝓘(ℝ, E) M} {Gn : ℕ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
     {B : Set M}
@@ -276,8 +243,6 @@ theorem area_lsc_R7A [FiniteDimensional ℝ E]
   exact (ofReal_integral_eq_lintegral_ofReal (hint n)
     (Eventually.of_forall fun z => riemannianAreaDensity_nonneg _ _ _)).symm
 
-/-- **G4a''**（有界形，R7 极限识别链 `A_G(u∞) ≤ liminf ≤ c`）：`A_{Gₙ}(uₙ) ≤ c` 终将 ⇒ 极限的面积密度
-可积（于是 `A_G(w)` 是真实积分）且 `A_G(w) ≤ c`。 -/
 theorem area_lsc_of_bound_R7A [FiniteDimensional ℝ E]
     {G : SmoothRiemannianMetric 𝓘(ℝ, E) M} {Gn : ℕ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
     {B : Set M}
@@ -316,7 +281,6 @@ theorem area_lsc_of_bound_R7A [FiniteDimensional ℝ E]
     (Eventually.of_forall fun z => riemannianAreaDensity_nonneg _ _ _)] at hle
   exact (ENNReal.ofReal_le_ofReal_iff hc0).mp hle
 
-/-- 共形点上能量密度 = 面积密度。 -/
 theorem diskMapEnergyDensity_eq_areaDensity_of_conformal_R7A
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {U : ℂ → M} {z : ℂ}
     (h : DiskMapConformalAt g U z) :
@@ -328,8 +292,6 @@ theorem diskMapEnergyDensity_eq_areaDensity_of_conformal_R7A
   rw [← h.2]
   ring
 
-/-- **G4b**（能量下半连续，共形盘）：`uₙ` 对 `Gₙ` 共形、`w` 对 `G` 共形（内部）⇒ 能量也下半连续
-`∫⁻ E_G(w) ≤ liminf ∫⁻ E_{Gₙ}(uₙ)`（共形时能量密度 = 面积密度，归结为 G4a）。 -/
 theorem energy_lsc_R7A [FiniteDimensional ℝ E]
     {G : SmoothRiemannianMetric 𝓘(ℝ, E) M} {Gn : ℕ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
     {B : Set M}

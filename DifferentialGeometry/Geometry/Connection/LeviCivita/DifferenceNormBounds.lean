@@ -6,7 +6,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle Manifold Set DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature
@@ -124,4 +124,4 @@ theorem connectionDifferenceSq_le_of_common_connection_bounds
   have h₂ := hbound₂ v w
   exact h.trans (by dsimp [V₁, V₂] at *; nlinarith only [h₁, h₂])
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

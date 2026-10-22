@@ -1,14 +1,5 @@
 import DifferentialGeometry.Geometry.Metric.Pullback.FiniteCovariantJets
 
-/-!
-# CH12-O43 G2b prep: public copy of the chart model of the pullback error
-
-Public copy (suffix `_O43`) of the private `pullbackErrorExpression` / `pullbackError_model_eq` of
-`Geometry/Metric/Pullback/FiniteCovariantJets.lean`: in a chart at `p` (target chart at `q`), the
-model representative of `f^*g − G` is `β(pullbackForm(g_q(f̃ y), Df̃ y) − G_p(y))`,
-`f̃ = ext_q ∘ f ∘ ext_p⁻¹`.  For S80's `hmodel` take `p = q = c`, `g = G = H.metric`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -19,7 +10,7 @@ open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Connection
 open scoped Manifold ContDiff Topology
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -37,7 +28,6 @@ private local instance targetC1_O43 : IsManifold J 1 N := IsManifold.of_le (n :=
 def bilinearTensor02_O43 (B : E →L[ℝ] E →L[ℝ] ℝ) : Tensor0SModel 2 ℝ E :=
   ((continuousMultilinearCurryFin1 ℝ E ℝ).symm.toContinuousLinearMap.comp B).uncurryLeft
 
-/-- `bilinearTensor02_O43` is smooth (a continuous linear map). -/
 theorem bilinearTensor02_contDiff_O43 :
     ContDiff ℝ ∞ (bilinearTensor02_O43 (E := E)) := by
   let L₁ := (continuousMultilinearCurryFin1 ℝ E ℝ).symm.toContinuousLinearMap
@@ -51,9 +41,7 @@ def pullbackErrorExpression_O43 (g : SmoothRiemannianMetric J N)
     (pullbackMetricCoefficients g (interiorChart J ∞ q).symm z.2.1, z.2.2) -
       pullbackMetricCoefficients G (interiorChart I ∞ p).symm z.1)
 
-
 omit [FiniteDimensional ℝ F] in
-/-- Public copy of `pullbackError_model_eq` (private in FiniteCovariantJets). -/
 theorem pullbackError_model_eq_O43
     (g : SmoothRiemannianMetric J N) (G : SmoothRiemannianMetric I M)
     (f : M → N) (p : M) (q : N) {y : E}
@@ -110,5 +98,4 @@ theorem pullbackError_model_eq_O43
     (mfderiv 𝓘(ℝ, E) I c.symm y (slots 0))
     (mfderiv 𝓘(ℝ, E) I c.symm y (slots 1))) htarget.symm
 
-
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

@@ -1,26 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.BoundaryEarlyOverXBABSTD2
 
-/-!
-# The assignment on the combined early choice (lane BSTD2, G2)
-
-One register, one tail, the joint (BA) output.
-
-On the combined early choice
-`E : BoundaryEarlyOverXBA_BSTD2 (bdryThresholdsBA_BSTD2 K hK A hA θ ν) θ ν χ` (module G):
-
-* `BoundaryRegisterOverXBA_BSTD2 E V`: the extended register over `E` (as an extended early choice)
-  with the joint producer's late conditions `L_max ≥ σC⁻¹, σE⁻¹, σS⁻¹` and `ε_N ≤ θ²/(4·10⁷)`.
-* `BoundaryMemberOutputXBA_BSTD2 S n R`: the extended member output AND the joint per-member
-  conclusion at the ratio `δ_{n+1}`, the index `n + 1` and the error `θ` (text v3 H1's `hm`,
-  verbatim); `.supply_BSTD2` (for every orientation ONE `BoundarySupply` at the member's data, the
-  index `n + 1` and the (BA) error `θ`: text v3 H1's `Sup`), `.premises_BSTD2` (every numerical
-  premise of the boundary rows at the supply index `n + 1`).
-* `exists_boundarySequenceAssignmentXBA_req_BSTD2`, `exists_boundarySequenceAssignmentXBA_BSTD2`:
-  for every combined early choice and every standing sequence with `δ₀ ≤ δStar`, the joint
-  producer's `V ≥ T`, then a register over `(E, V)` (meeting late requests), then `n₀` with the
-  combined member output on every member `n ≥ n₀`. One early choice, one register, one tail.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -28,8 +7,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -45,9 +24,6 @@ attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
 
 attribute [local instance] BoundaryStandingSequence_BSTD1.conn
 
-/-- **The register of the combined early choice** over `(E, V)`: the extended register over `E`
-(read as an extended early choice) with the joint producer's late conditions, read after `V`:
-`L_max ≥ σC⁻¹, σE⁻¹, σS⁻¹` (lower) and `ε_N ≤ θ²/(4·10⁷)` (upper). -/
 structure BoundaryRegisterOverXBA_BSTD2 {Θ : BoundaryProducerThresholdsBA_BSTD2} {θ ν : ℝ}
     {χ : BoundaryChainThresholds_BSTD2} (E : BoundaryEarlyOverXBA_BSTD2 Θ θ ν χ) (V : ℝ) extends
     BoundaryRegisterOverX_BSTD2 E.toBoundaryEarlyOverX_BSTD2 V where
@@ -56,9 +32,6 @@ structure BoundaryRegisterOverXBA_BSTD2 {Θ : BoundaryProducerThresholdsBA_BSTD2
   Lmax_ge_σS : (Θ.SS E.toBdryParamsScale_BSTD1)⁻¹ ≤ Lmax
   εN_le_θ : εN ≤ θ ^ 2 / 40000000
 
-/-- **The output of one member on the combined register**: the extended member output and the
-joint (BA) per-member conclusion at the ratio `δ_{n+1}`, the index `n + 1`, exactly the register's
-parameters and the (BA) error `θ` (text v3 H1's hypothesis `hm`, verbatim). -/
 def BoundaryMemberOutputXBA_BSTD2 {Θ : BoundaryProducerThresholdsBA_BSTD2} {θ ν : ℝ}
     {χ : BoundaryChainThresholds_BSTD2} {K : ℕ} {A : ℝ → ℝ}
     {E : BoundaryEarlyOverXBA_BSTD2 Θ θ ν χ} {V : ℝ}
@@ -75,9 +48,6 @@ variable {Θ : BoundaryProducerThresholdsBA_BSTD2} {θ ν : ℝ} {χ : BoundaryC
   {K : ℕ} {A : ℝ → ℝ} {E : BoundaryEarlyOverXBA_BSTD2 Θ θ ν χ} {V : ℝ}
   {S : BoundaryStandingSequence_BSTD1 K A Θ.δStar} {n : ℕ} {R : BoundaryRegisterOverXBA_BSTD2 E V}
 
-/-- **ONE `BoundarySupply` per orientation at a tail member** (with BCG02's joint (BA)
-certificates at the error `θ`): the member's carrier, metric, ratio `δ_{n+1}`, boundary and index
-`n + 1`, exactly the register's parameters (text v3 H1's `Sup`). -/
 theorem BoundaryMemberOutputXBA_BSTD2.supply_BSTD2 (h : BoundaryMemberOutputXBA_BSTD2 S n R)
     (oM : ManifoldOrientation 𝓘(ℝ, E3) ((S.W n).pieceInterior ⊤) 3) :
     Nonempty (BoundarySupply K A E.β R.βd R.εN E.Λ E.w E.Δ E.σs E.σc E.μ E.b E.s E.b' E.s' E.ε
@@ -85,8 +55,6 @@ theorem BoundaryMemberOutputXBA_BSTD2.supply_BSTD2 (h : BoundaryMemberOutputXBA_
       (boundaryCounterexampleRatio S.δ₀ (n + 1)) (n + 1) (S.B n) oM) :=
   h.2.supply_BSTD2 oM
 
-/-- **Every numerical premise of the boundary rows at a tail member** (at its supply index
-`n + 1`; lane BSTD2 G1's block on the extended register). -/
 theorem BoundaryMemberOutputXBA_BSTD2.premises_BSTD2 (h : BoundaryMemberOutputXBA_BSTD2 S n R) :
     BoundaryRegisterPremisesX_BSTD2 E.toBoundaryEarlyOverX_BSTD2 R.toBoundaryRegisterOverX_BSTD2
       (n + 1) :=
@@ -94,14 +62,6 @@ theorem BoundaryMemberOutputXBA_BSTD2.premises_BSTD2 (h : BoundaryMemberOutputXB
 
 end Output
 
-/-! ### The assignment -/
-
-/-- **ONE per-sequence boundary assignment on the combined register, meeting late requests**: for
-`0 < θ < 1`, `0 < ν < 10⁻⁶`, every combined early choice `E` over the exported joint thresholds,
-every standing sequence `S` with `δ₀ ≤ δStar` and every late request record `Rq`, the joint
-producer's `V ≥ T`, then a combined register over `(E, V)` (`δ_local` the producer's cone error,
-`L_max ≥ Rq`, `β_∂ ≤ Rq`, `ε_N ≤ Rq`, `H_∂ ≥ Rq`, `r_∂ ≤ Rq`, each read in the D61-11 order), then
-`n₀` with the combined member output on every member `n ≥ n₀`. -/
 theorem exists_boundarySequenceAssignmentXBA_req_BSTD2 {K : ℕ} {hK : 10 ≤ K} {A : ℝ → ℝ}
     {hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w} {θ ν : ℝ} (hθ : 0 < θ)
     (hθ1 : θ < 1) (hν : 0 < ν) (hν1 : ν < 1 / 1000000) {χ : BoundaryChainThresholds_BSTD2}
@@ -172,10 +132,6 @@ theorem exists_boundarySequenceAssignmentXBA_req_BSTD2 {K : ℕ} {hK : 10 ≤ K}
     simpa only [mul_comm] using hbound
   exact ⟨⟨⟨hBA.toBFRZ_BSTD2, hprem⟩, hidx⟩, hBA⟩
 
-/-- **ONE per-sequence boundary assignment on the combined register** (G2): for `0 < θ < 1`,
-`0 < ν < 10⁻⁶`, every combined early choice and every standing sequence with `δ₀ ≤ δStar`, there
-are `V`, a combined register `R` over `(E, V)` and `n₀` such that every member `n ≥ n₀` has the
-combined output. -/
 theorem exists_boundarySequenceAssignmentXBA_BSTD2 {K : ℕ} {hK : 10 ≤ K} {A : ℝ → ℝ}
     {hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w} {θ ν : ℝ} (hθ : 0 < θ)
     (hθ1 : θ < 1) (hν : 0 < ν) (hν1 : ν < 1 / 1000000) {χ : BoundaryChainThresholds_BSTD2}

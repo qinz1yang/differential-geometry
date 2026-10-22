@@ -8,9 +8,7 @@ import Mathlib.MeasureTheory.Function.L1Space.Integrable
 import Mathlib.Geometry.Manifold.Metrizable
 import Mathlib.Geometry.Manifold.VectorBundle.Basic
 
-
 noncomputable section
-
 
 open Manifold MeasureTheory Set Filter Bundle DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal BigOperators Matrix
@@ -37,7 +35,6 @@ section PreHilbert
 variable [T2Space M] [SigmaCompactSpace M]
 variable {g : SmoothRiemannianMetric I M} {r s : ℕ}
 
-
 noncomputable instance instPreInnerProductSpaceCore :
     PreInnerProductSpace.Core ℝ (SmoothCcTensor g r s) where
   inner S T := tensorL2Inner (I := I) (M := M) g r s S.toFun T.toFun
@@ -62,20 +59,16 @@ noncomputable instance instPreInnerProductSpaceCore :
     rw [SmoothCcTensor.toFun_smul]
     exact tensorL2Inner_smul_left (I := I) (M := M) g r s c S.toFun T.toFun
 
-
 noncomputable instance instSeminormedAddCommGroup :
     SeminormedAddCommGroup (SmoothCcTensor g r s) :=
   InnerProductSpace.Core.toSeminormedAddCommGroup (𝕜 := ℝ)
-
 
 noncomputable instance instInnerProductSpace :
     InnerProductSpace ℝ (SmoothCcTensor g r s) :=
   InnerProductSpace.ofCore _
 
-
 @[simp] theorem SmoothCcTensor.inner_def (S T : SmoothCcTensor g r s) :
     ⟪S, T⟫_ℝ = tensorL2Inner (I := I) (M := M) g r s S.toFun T.toFun := rfl
-
 
 theorem SmoothCcTensor.norm_def (S : SmoothCcTensor g r s) :
     ‖S‖ = tensorL2Norm (I := I) (M := M) g r s S.toFun := rfl

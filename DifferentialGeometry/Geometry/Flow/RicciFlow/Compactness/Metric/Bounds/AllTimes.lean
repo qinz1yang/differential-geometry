@@ -1,7 +1,7 @@
 import DifferentialGeometry.Geometry.Metric.Convergence.Window.Bounds
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Bounds.FixedDomain
 
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
@@ -33,7 +33,7 @@ structure MetricFirstOrderWindowBoundsAssumptions
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     (K u : Set M) (β ψ t0 : Real)
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (SSeq : Nat -> DifferentialGeometry.PDE.RicciFlow.SolutionOn (I := I) (M := M) D)
+    (SSeq : Nat -> DifferentialGeometry.RicciFlow.SolutionOn (I := I) (M := M) D)
     (gRef : SmoothRiemannianMetric I M)
     (T :
       forall _i : Nat, Real -> forall x : M,
@@ -64,7 +64,7 @@ structure MetricFirstOrderWindowBoundsAssumptions
         (I := I) ((SSeq i).family.metric s) (gInv i s) frame
   christoffelEvolution :
     forall i : Nat,
-      DifferentialGeometry.PDE.RicciFlow.ChristoffelEvolutionEquationInFrameOn
+      DifferentialGeometry.RicciFlow.ChristoffelEvolutionEquationInFrameOn
         (I := I) (SSeq i) (gInv i) frame
         (localFrameOneOfInf (I := I) frame frame_isLocal) (nablaRic i)
   R : Real
@@ -91,7 +91,7 @@ structure MetricFirstOrderWindowBoundsAssumptions
 structure MetricFirstOrderWindowBounds
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (K : Set M) (β ψ : Real)
-    (SSeq : Nat -> DifferentialGeometry.PDE.RicciFlow.SolutionOn (I := I) (M := M) D)
+    (SSeq : Nat -> DifferentialGeometry.RicciFlow.SolutionOn (I := I) (M := M) D)
     (gRef : SmoothRiemannianMetric I M) where
   B : Real -> Real
   equiv_on_window :
@@ -106,7 +106,7 @@ omit [SigmaCompactSpace M] in
 theorem metricCovOrderOneWindow_of_christoffel
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     {K u : Set M} {β ψ t0 : Real} {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    {SSeq : Nat -> DifferentialGeometry.PDE.RicciFlow.SolutionOn (I := I) (M := M) D}
+    {SSeq : Nat -> DifferentialGeometry.RicciFlow.SolutionOn (I := I) (M := M) D}
     {gRef : SmoothRiemannianMetric I M}
     {T :
       forall _i : Nat, Real -> forall x : M,
@@ -197,7 +197,7 @@ theorem metricCovOrderOneWindow_of_christoffel
 def metricFirstOrderWindowBounds
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     {K u : Set M} {β ψ t0 : Real} {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    {SSeq : Nat -> DifferentialGeometry.PDE.RicciFlow.SolutionOn (I := I) (M := M) D}
+    {SSeq : Nat -> DifferentialGeometry.RicciFlow.SolutionOn (I := I) (M := M) D}
     {gRef : SmoothRiemannianMetric I M}
     {T :
       forall _i : Nat, Real -> forall x : M,

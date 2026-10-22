@@ -1,24 +1,16 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockGeometryEuclideanCharts
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockGeometryEuclideanCharts
 import DifferentialGeometry.Geometry.Thurston.FlatTwistedBundle
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockGeometryEuclideanNormal
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockGeometryEuclideanSolid
-/-!
-# Euclidean geometry for every two-cone twisted block
-Actual collar permutations and upper-triangular solid coordinates align the chart ports.
-A whole pants fibre shear reduces arbitrary odd slopes to the standard pair (2,1),(2,-1).
-The resulting actual whole-interior diffeomorphism transports the flat twisted geometry.
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockGeometryEuclideanNormal
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockGeometryEuclideanSolid
+
 set_option autoImplicit false
 noncomputable section
 open Set
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold GC.Geometry
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Geometry
 open scoped Manifold ContDiff Topology ComplexConjugate
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 theorem odd_of_twoCone_bezout (q a b : ℤ) (h : 2 * b - a * q = 1) : Odd q ∧ Odd a := by
   have hp : Odd (a * q) := by
@@ -74,7 +66,7 @@ theorem SeifertBlockCharts.twoConeBasis_normalization
   have h := C.bezout m
   rw [hp] at h
   obtain ⟨n, k, hq, ha, hmatrix⟩ :=
-    GC.Seifert.twoConeBasis_normalization (d.fillingSlope m).2 (C.a m) (C.b m) q₀ b₀ h h₀
+    DifferentialGeometry.Topology.ThreeManifold.Seifert.twoConeBasis_normalization (d.fillingSlope m).2 (C.a m) (C.b m) q₀ b₀ h h₀
   refine ⟨n, k, hq, ha, ?_⟩
   rw [C.matrix_eq m, hp]
   exact hmatrix
@@ -427,7 +419,6 @@ theorem SeifertBlockCharts.canonicalTwoConeCharts_matrix {W V : CompactCarrier.{
   rw [(C.canonicalTwoConeCharts hp).matrix_eq, (D.canonicalTwoConeCharts hp).matrix_eq,
     C.canonicalTwoConeCharts_a, D.canonicalTwoConeCharts_a, hb]
 
-
 abbrev twoConeDatum (q₁ q₂ : ℤ) (h₁ : Odd q₁) (h₂ : Odd q₂) : SeifertData where
   k := 3
   ports := 1
@@ -503,7 +494,6 @@ def twoHoleOpenShear (n₁ n₂ : ℤ) :
         contMDiff_subtype_val.contMDiffAt
     exact contMDiff_fst.prodMk (contMDiff_snd.mul (hphase.comp contMDiff_fst))
 
-
 def twoConeStandardSlope (m : Fin 2) : ℤ := if m = 0 then 1 else -1
 
 def twoConeStandardBezout (m : Fin 2) : ℤ := if m = 0 then 1 else 0
@@ -572,7 +562,6 @@ theorem twoConeTubeCorrection_angles (q₁ q₂ : ℤ) (h₁ : Odd q₁) (h₂ :
   exact congrArg (fun t : Torus => t * linearTorusMap (twoConeStandardMatrix m)
     (unitOf y.1, y.2)) ((linearTorusDiffeomorph (twoConeStandardMatrix m)).apply_symm_apply _)
 
-
 theorem twistedIBundleData_fillingSlope (m : Fin 2) :
     twistedIBundleData.fillingSlope m = (2, twoConeStandardSlope m) := by
   fin_cases m <;> simp [twistedIBundleData, SeifertData.fillingSlope, Fin.append, Fin.addCases,
@@ -627,7 +616,6 @@ theorem twoConeNormalizedSeam {W : CompactCarrier.{u}} (q₁ q₂ : ℤ)
   change (_, t.2 * ((twoConeTubePhase q₁ q₂ h₁ h₂ m).2 * t.1 ^ n m)) =
     (_, (twoConeTubePhase q₁ q₂ h₁ h₂ m).2 * (t.1 ^ n m * t.2))
   exact Prod.ext rfl (by ac_rfl)
-
 
 theorem twoConeTubeCorrection_symm_norm (q₁ q₂ : ℤ) (h₁ : Odd q₁) (h₂ : Odd q₂)
     (m : Fin 2) (y : ℂ × Circle) :
@@ -781,7 +769,6 @@ def twoConeNormalizedCharts {W : CompactCarrier.{u}} (q₁ q₂ : ℤ) (h₁ : O
     · exact Or.inl hp
     · exact Or.inr ⟨m, twoConeNormalizedTube_target q₁ q₂ h₁ h₂ C m ▸ hm⟩
 
-
 theorem exists_twoConeNormalizedCharts {W : CompactCarrier.{u}} (q₁ q₂ : ℤ)
     (h₁ : Odd q₁) (h₂ : Odd q₂) (C : SeifertBlockCharts W (twoConeDatum q₁ q₂ h₁ h₂)) :
     Nonempty (SeifertBlockCharts W twistedIBundleData) := by
@@ -811,7 +798,6 @@ theorem exists_twistedIBundleCharts {W : CompactCarrier.{u}} {d : SeifertData}
     Nonempty (SeifertBlockCharts W twistedIBundleData) := by
   have hd := twoConeData_eq q₁ q₂ hports hcones
   exact exists_twoConeNormalizedCharts q₁ q₂ _ _ (hd ▸ C)
-
 
 variable {W : CompactCarrier.{u}}
 
@@ -847,7 +833,6 @@ def standardTwistedIBundleInteriorDiffeomorph
   have hport : C''.port = D''.port := hC.trans hD.symm
   exact C''.compareInterior D'' hport (C'.canonicalTwoConeCharts_matrix D' hp)
 
-
 def twistedIBundleInteriorDiffeomorph {W : CompactCarrier.{u}} {d : SeifertData}
     (C : SeifertBlockCharts W d) (q₁ q₂ : ℤ)
     (hports : d.ports = 1) (hcones : d.cones = [(2, q₁), (2, q₂)]) :
@@ -861,7 +846,7 @@ def twistedIBundleInteriorGeometry {W : CompactCarrier.{u}} {d : SeifertData}
     (hports : d.ports = 1) (hcones : d.cones = [(2, q₁), (2, q₂)]) :
     W.InteriorGeometry ⊤ :=
   transportInteriorGeometry (twistedIBundleInteriorDiffeomorph C q₁ q₂ hports hcones)
-    GC.Geometry.mobiusBundle_interiorGeometry.{u}
+    DifferentialGeometry.Geometry.mobiusBundle_interiorGeometry.{u}
 
 theorem twistedIBundleInteriorGeometry_model {W : CompactCarrier.{u}} {d : SeifertData}
     (C : SeifertBlockCharts W d) (q₁ q₂ : ℤ)
@@ -874,7 +859,7 @@ def SeifertBlock.twistedIBundleInteriorGeometry {W : CompactCarrier.{u}} {d : Se
     (B : SeifertBlock W d) (hT : TorusMappingClassLinear) (q₁ q₂ : ℤ)
     (hports : d.ports = 1) (hcones : d.cones = [(2, q₁), (2, q₂)]) :
     W.InteriorGeometry ⊤ :=
-  GC.Seifert.twistedIBundleInteriorGeometry (Classical.choice (B.exists_charts hT))
+  DifferentialGeometry.Topology.ThreeManifold.Seifert.twistedIBundleInteriorGeometry (Classical.choice (B.exists_charts hT))
     q₁ q₂ hports hcones
 
 theorem SeifertBlock.twistedIBundleInteriorGeometry_model
@@ -886,4 +871,4 @@ theorem SeifertBlock.twistedIBundleInteriorGeometry_model
     (B.twistedIBundleInteriorGeometry hT q₁ q₂ hports hcones).model =
       ThurstonModel.euclidean := rfl
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

@@ -18,7 +18,7 @@ open DifferentialGeometry.Geometry.Curvature.DimensionThree
 open DifferentialGeometry.Tensor0SBundle
 open scoped Bundle Manifold ContDiff RealInnerProductSpace
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -54,9 +54,9 @@ private theorem riemann_pullback_contMDiff
         ((S.base.rm04 t x).compContinuousLinearMap (fun _ => (ι x).toContinuousLinearMap))) := by
   exact (S.base.rm04 t).contMDiff.multilinear_bundle_comp (fun _ => hι)
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -191,9 +191,9 @@ theorem traceNormalizedCurvatureEndomorphism_pullback_hasDerivWithinAt_of_ricci_
   traceNormalizedCurvatureEndomorphism_pullback_hasDerivWithinAt_of_evolution S t ι hι hmetric x hdim
     (riemann_tensor_hasDerivAt_of_solution S hS t x).hasDerivWithinAt hode
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -441,5 +441,4 @@ theorem exists_uhlenbeck_isometry_with_traceNormalizedCurvatureSelfAdjoint_evolu
     (F := F) (V := V) S hS ⟨t, hJD ht⟩ ι hιt (hmetric t ht) x
     ((VectorBundle.finrank_eq ℝ F V x).trans hdim) (fun v => hderiv x v t ht)
 
-
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

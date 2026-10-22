@@ -2,39 +2,13 @@ import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainCaps
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainJA
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainERow
 
-/-!
-# Register V4 yields the chain on the ENHANCED planes with (JA), on its OWN stage data
-
-Lane C14-REG-CHAIN (review 66, D66-2 / D66-3 / D66-5; coordinator 12:3x). The re-wiring of
-`exists_chainStrategy_RGC` (G2, present FC27 tests) to the enhanced chain object of D66-2:
-
-construction order (same packet, same numeric choice = the register's stage `R.stage`):
-enhanced planes `A_j` (lane C14-PLANES' producers `exists_firstStagePlanes_PLN`,
-`exists_edgeStagePlanes_PLN`, `exists_slimStagePlanes_PLN` at `(Γ_j, Σ_j, e_j)`) → native outputs
-`O_j` whose plane slot IS `A_j.plane` and whose radius is `Σ_jρ ∘ A_j.rsel x₀`
-(`ClosedStage.stageOutput_RGC`, from `earlyDataSharedV4_stageOutput_C15`, re-weighted to the PR10
-constant `c_w^{(j)} = stageCwAt_V4C R.stage j`) → `Ĉ : Gaf02ChainE` by lane C14-GAF8's kernel
-assembler `gaf02_chainE_mk_GAF8` (rough data: TCP05 / EGP06 / SGP04 at `e_j` and the register's
-CHOICE evidence `ClosedStage.choice_RGC`) → `Ĉ.withRegisterJA_RGC` : `Gaf02ChainEJA` with the
-register's early target `cadj = registerCadj_RGC K` (GAF01's (JA), lane C14-GAF-C's record).
-No independent `gaf02_chainE_row_GAF8` / GAF01 existence call is spliced to the register.
-
-The thresholds of the planes producers and of the three rough-graph rows are merged by `min`
-(upper slots) and `max` (lower slots) and placed with the SAME cap layer as G2
-(`ClosedThresholdsV4.withChainCaps_RGC`): first planes ⊓ TCP05 at `(st, ν = β₃/3)` (`σ, η₂, γ₀,
-η_c, θ`; `η₁` at `Δ`), edge planes ⊓ EGP06 and slim planes ⊓ SGP04 at `(st, Δ, β₂)`. No order
-conflict (each threshold is read after its arguments).
-
-* `exists_chainEStrategy_RGC K U`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -45,12 +19,6 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-/-- **Register V4 yields the enhanced chain with (JA)** (see the module header): for every strategy
-`U` there is `U'` refining it such that at every register `R` of every strategy below `U'`, on
-every packet of the final family at exactly `R`'s values (with `0 ≤ ε_r < ε₀`, `20Λ_z ≤ T₀Low`)
-and for every base point `x₀`, there is
-`Ĉ : Gaf02ChainEJA P K (Ξ_j(Γ_j)) Γ Σ e c (stageCwAt_V4C R.stage) (registerCadj_RGC K)`,
-`Ĉ.x₀ = x₀`, on `R`'s own stage data. -/
 theorem exists_chainEStrategy_RGC (K : ℕ) (U : ClosedThresholdsV4 (earlyDataSharedV4 K)) :
     ∃ U' : ClosedThresholdsV4 (earlyDataSharedV4 K), ClosedStrategyRefinesV4 U' U ∧
       ∀ T : ClosedThresholdsV4 (earlyDataSharedV4 K), ClosedStrategyBelowV4 T U' →
@@ -73,7 +41,6 @@ theorem exists_chainEStrategy_RGC (K : ℕ) (U : ClosedThresholdsV4 (earlyDataSh
             R.stage.Sig R.stage.e R.stage.c (stageCwAt_V4C R.stage) (registerCadj_RGC K),
           C.x₀ = x₀ := by
   classical
-  -- first planes (PLANES) at `(Γ₀, Σ₀, e₀, ν)`
   have hfirstP := fun (st : ClosedStage (earlyDataSharedV4 K)) (ν : ℝ) (hν : 0 < ν)
       (hν1 : ν < 1) =>
     exists_firstStagePlanes_PLN (st.chain_ranges_RGC 0).1 (st.chain_ranges_RGC 0).2.1
@@ -83,7 +50,6 @@ theorem exists_chainEStrategy_RGC (K : ℕ) (U : ClosedThresholdsV4 (earlyDataSh
   choose! σP hσP hσP1 hfirstP' using hfirstP
   choose! η₂P γ₀P ηcP θP hη₂P hγ₀P hηcP hθP hθP1 hrowP using hfirstP'
   choose! η₁P hη₁P hrowP' using hrowP
-  -- TCP05 at `(e₀, ν)`
   have hfirstT := fun (st : ClosedStage (earlyDataSharedV4 K)) (ν : ℝ) (hν : 0 < ν)
       (hν1 : ν < 1) =>
     tcp05_row_out_VAL3 (st.chain_ranges_RGC 0).2.2.2.2.2.1
@@ -91,7 +57,6 @@ theorem exists_chainEStrategy_RGC (K : ℕ) (U : ClosedThresholdsV4 (earlyDataSh
   choose! σT hσT hσT1 hfirstT' using hfirstT
   choose! η₂T γ₀T ηcT θT hη₂T hγ₀T hηcT hθT hθT1 hrowT using hfirstT'
   choose! η₁T hη₁T hrowT' using hrowT
-  -- edge planes and EGP06 at `(Γ₁, Σ₁, e₁, Δ, β₂)`
   have hedgeP := fun (st : ClosedStage (earlyDataSharedV4 K)) (Δ β₂ : ℝ) (hΔ : 1 ≤ Δ)
       (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1 / 1000000) =>
     exists_edgeStagePlanes_PLN (Γ := st.Γ 1) (Sg := st.Sig 1) (eg := st.e 1) hΔ hβ₂ hβ₂1
@@ -107,7 +72,6 @@ theorem exists_chainEStrategy_RGC (K : ℕ) (U : ClosedThresholdsV4 (earlyDataSh
     egp06_row_out_VAL3 (eg := st.e 1) hΔ hβ₂ hβ₂1 (st.chain_ranges_RGC 1).2.2.2.2.2.1
       (st.chain_ranges_RGC 1).2.2.2.2.2.2.1
   choose! LcG η₀G hLcG hη₀G hrowG using hedgeG
-  -- slim planes and SGP04 at `(Γ₂, Σ₂, e₂, Δ, β₂)`
   have hslimP := fun (st : ClosedStage (earlyDataSharedV4 K)) (Δ β₂ : ℝ) (hΔ : 1 ≤ Δ)
       (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1) =>
     exists_slimStagePlanes_PLN (Γ := st.Γ 2) (sg := st.Sig 2) (eg := st.e 2) hΔ hβ₂ hβ₂1
@@ -130,7 +94,6 @@ theorem exists_chainEStrategy_RGC (K : ℕ) (U : ClosedThresholdsV4 (earlyDataSh
     (fun st Δ β₂ => min (η₀S st Δ β₂) (η₀R st Δ β₂)),
     U.withChainCaps_refines_RGC _ _ _ _ _ _ _ _ _ _ _, ?_⟩
   intro T hT R X _ _ _ _ g hmetric ρ hρ Kf δ εr Λz P hεr0 hεr hΛz x₀
-  -- the register's arguments
   have hβ₃ := R.later.β₃_pos
   have hβ₃1 : R.later.excl.β₃ < 1 :=
     R.later.β₃_lt.trans_le (hT.lc18_le.trans (min_le_right _ _))
@@ -146,7 +109,6 @@ theorem exists_chainEStrategy_RGC (K : ℕ) (U : ClosedThresholdsV4 (earlyDataSh
     norm_num at this ⊢
     exact this
   have hβ₂1 : R.later.excl.β₂ < 1 := by linarith only [hβ₂a]
-  -- the merged thresholds at the register
   have hθm : 0 < min (θP R.stage (R.later.excl.β₃ / 3)) (θT R.stage (R.later.excl.β₃ / 3)) :=
     lt_min (hθP R.stage (R.later.excl.β₃ / 3) hν hν1) (hθT R.stage (R.later.excl.β₃ / 3) hν hν1)
   have hθsm : 0 < min (θS R.stage R.later.excl.Δ R.later.excl.β₂) (θR R.stage R.later.excl.Δ
@@ -180,7 +142,6 @@ theorem exists_chainEStrategy_RGC (K : ℕ) (U : ClosedThresholdsV4 (earlyDataSh
   obtain ⟨-, -, hε₀θ, -, -, -, hε₀E, -, -, -, hε₀S⟩ :=
     lt_of_lt_chainErrCap_RGC (herr R.later.err.co.ε₀ (by simp))
   obtain ⟨hμθ, hμE⟩ := mul_lt_of_lt_chainSectionCap_RGC hΔ0 hμc
-  -- the merged `θ`'s against each producer's own
   have hθP' := min_le_left (θP R.stage (R.later.excl.β₃ / 3)) (θT R.stage (R.later.excl.β₃ / 3))
   have hθT' := min_le_right (θP R.stage (R.later.excl.β₃ / 3)) (θT R.stage (R.later.excl.β₃ / 3))
   have hθP2 : min (θP R.stage (R.later.excl.β₃ / 3)) (θT R.stage (R.later.excl.β₃ / 3)) ^ 2 ≤ θP
@@ -206,7 +167,6 @@ theorem exists_chainEStrategy_RGC (K : ℕ) (U : ClosedThresholdsV4 (earlyDataSh
     R.stage (R.later.excl.β₃ / 3)))⁻¹ :=
     inv_anti₀ (lt_min (hσP R.stage (R.later.excl.β₃ / 3) hν hν1) (hσT R.stage (R.later.excl.β₃ /
       3) hν hν1)) (min_le_right _ _)
-  -- register facts used by the producers
   have hΛ : 0 ≤ R.later.scale.Λ := R.later.Λ_pos.le
   have hμ : R.later.err.bd.μ ≤ 1 / 100 := by linarith only [R.later.μ_lt_VAL6]
   have hτ : R.later.err.bd.τ ≤ 1 / 100 := by linarith only [R.later.τ_lt_VAL6]
@@ -267,7 +227,6 @@ theorem exists_chainEStrategy_RGC (K : ℕ) (U : ClosedThresholdsV4 (earlyDataSh
     R.later.excl.β₂) / (100 * (1000000 * R.later.excl.Δ)) := hεr.trans hε₀S
   have div_mono {a b d : ℝ} (hab : a ≤ b) (hd : 0 ≤ d) : a / d ≤ b / d :=
     div_le_div_of_nonneg_right hab hd
-  -- the enhanced planes and the rough-graph rows on `P`
   obtain ⟨A₀⟩ := hrowP' R.stage (R.later.excl.β₃ / 3) hν hν1 R.later.excl.Δ hΔ1200 P hΛ hμ hτ h4
     h5 he₀ hT₀
     R.later.ε_pos.le hε1.le R.later.qe_pos.le (hqeθ.trans_le (div_mono hθP2 (by norm_num))).le
@@ -324,7 +283,6 @@ theorem exists_chainEStrategy_RGC (K : ℕ) (U : ClosedThresholdsV4 (earlyDataSh
     R.later.qs_pos (hqsS.trans_le (div_mono hθR2 (by norm_num))) (hveS.trans_le (div_mono hθR' (by norm_num)))
     R.later.ζ_pos (hζS.trans_le (div_mono hθR2 (by norm_num))) hζΔ'
     (hεrS.trans_le (div_le_div_of_nonneg_right hθR' hD))
-  -- the three native outputs at the planes' slots and radii, at the register's `Ξ_j(Γ_j)`, `c_w`
   have he8 : R.later.err.co.e₀ ≤ 1 / 8 := by linarith only [he₀]
   have O₀ := (R.stage.stageOutput_RGC 0 P hΛ hΔ1 hμ hτ he8 h4 (A₀.rsel x₀) (A₀.cfs15_inputs x₀).1
     A₀.plane (fun x hx => (A₀.dimension x hx).1)

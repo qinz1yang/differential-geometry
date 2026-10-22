@@ -2,35 +2,13 @@ import DifferentialGeometry.Geometry.Fibration.ActualStageChainZeroBlock
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainE
 import DifferentialGeometry.Geometry.Fibration.ActualStagePlaneZeroBlock
 
-/-!
-# ZSP01 closed on `Gaf02ChainE`: zero blocks stay isolated through the stages
-
-Blueprint `master207B.tex`, ZSP01 (B:6323); dispositions D59-2 (ZB* derived on the enhanced
-planes), D66-8
-(ZSP01 stage part needs ZB*), lead decision 2026-10-05 (ZSP01 closes on `Gaf02ChainE`).
-
-* KERNEL (stage propagation, hypothesis `hZB` in the form ZB* supplies — with the localization
-  `x = π_st𝓔⁰(p) ∈ S_st`): `Gaf02Chain.zsp01_slot_zero_hx_GAF8`,
-  `Gaf02Chain.zsp01_stage_step_hx_GAF8`,
-  `Gaf02Chain.zsp01_ZI_hx_GAF8`, `Gaf02Chain.zsp01_ZE_hx_GAF8` (as in `ActualStageChainZeroBlock`,
-  whose
-  `hZB` omits the localization and is therefore not dischargeable by ZB*; those statements stay as
-  tiers).
-* CLOSURE: `Gaf02ChainE.zsp01_hZB_GAF8` (ZB* of lane C14-PLANES, `A_j.zero_block`, on the chain's
-own planes
-  and radius selections via `plane_eq`, `sel_eq`, with `Σ_j < ε_j/10000` from the rough data),
-  `Gaf02ChainE.zsp01_ZI_GAF8` ((ZI) at `g₁, g₂, E`), `Gaf02ChainE.zsp01_ZE_GAF8` ((ZE),
-  `δ₀ = 200c₃/T`, at
-  `g₁, g₂, E` and on `[𝓔⁰ p, E p]`, every `p`) — UNCONDITIONAL on `Ĉ`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -41,7 +19,6 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-/-- The model metrics of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instMetricNC14_GAF8Z {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -51,7 +28,6 @@ local instance instMetricNC14_GAF8Z {X : Type} [MetricSpace X] [ChartedSpace E3 
       V vs ζ Λz) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instChartedNC14_GAF8Z {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -61,7 +37,6 @@ local instance instChartedNC14_GAF8Z {X : Type} [MetricSpace X] [ChartedSpace E3
       V vs ζ Λz) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instMetricCC14_GAF8Z {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -71,10 +46,6 @@ local instance instMetricCC14_GAF8Z {X : Type} [MetricSpace X] [ChartedSpace E3 
       V vs ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- **ZSP01, the stage map keeps the zero block** (kernel; `hZB`): at a (ZI) point `p` with
-`x = π_st𝓔⁰(p)` in the stage cloud, the slot's map has zero `i` block on `B(x, Σρ(sel x))` (GAF03
-locality
-with `K = (ker J_i)ᗮ`, `c = 0`; contributors from `zsp01_contributor_zero_GAF8` and `hZB`). -/
 theorem Gaf02Chain.zsp01_slot_zero_hx_GAF8 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -127,12 +98,6 @@ theorem Gaf02Chain.zsp01_slot_zero_hx_GAF8 {X : Type} [MetricSpace X] [ChartedSp
     LinearMap.mem_ker, ContinuousLinearMap.coe_coe, blockProjCLM_apply_PLN] at hloc'
   exact hloc'
 
-/-- **ZSP01, one stage** (kernel; `hZB` = PLANES' whole-zero-block property of the contributing
-planes):
-if the stage input `w` has zero `i` block and, whenever the cutoff is nonzero at `w`, the stage
-localizes
-(`x = π_st𝓔⁰(p)` in the cloud, `π_st w ∈ B(x, Σρ(sel x))`), then the stage output
-`adjustmentMap Q_st (π_st ∘ a_st) ψ w` has zero `i` block, for any cutoff `ψ`. -/
 theorem Gaf02Chain.zsp01_stage_step_hx_GAF8 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -178,9 +143,6 @@ theorem Gaf02Chain.zsp01_stage_step_hx_GAF8 {X : Type} [MetricSpace X] [ChartedS
   rw [PiLp.add_apply, PiLp.smul_apply, PiLp.sub_apply, gafStageQ_starProjection_zeroTag_GAF8 P st i,
     gafStageQ_starProjection_zeroTag_GAF8 P st i, ha, hw, sub_zero, smul_zero, add_zero]
 
-/-- **ZSP01 (ZI) at every stage** (given `hZB`): `200R_i/T < ρ(p) ⇒` the `i` blocks of `g₁(p)`,
-`g₂(p)`,
-`E(p)` vanish (with the original half for `𝓔⁰`). -/
 theorem Gaf02Chain.zsp01_ZI_hx_GAF8 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -225,9 +187,6 @@ theorem Gaf02Chain.zsp01_ZI_hx_GAF8 {X : Type} [MetricSpace X] [ChartedSpace E3 
     exact C.zsp01_stage_step_hx_GAF8 2 i hZB hp _ _ h2 fun hψ => tube.2.2 (subset_tsupport _ hψ)
   exact ⟨h1, h2, h3⟩
 
-/-- **ZSP01 (ZE)** (given `hZB`): with `δ₀ = 200c₃/T`, `‖J_i(f(p) − 𝓔⁰(p))‖ < δ₀R_i` for
-`f = g₁, g₂, E` and
-for every point of the segment `[𝓔⁰ p, E p]`, at EVERY `p` (no global bound on `ρ/R_i`). -/
 theorem Gaf02Chain.zsp01_ZE_hx_GAF8 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -345,9 +304,6 @@ theorem Gaf02Chain.zsp01_ZE_hx_GAF8 {X : Type} [MetricSpace X] [ChartedSpace E3 
         mul_le_of_le_one_left (norm_nonneg _) hb1
     _ < 200 * c 2 / T * (P.zero.zero i.1 ((Set.Finite.mem_toFinset _).mp i.2)).radius := hE
 
-/-- **ZB\* on the chain object** (lane C14-PLANES' `zero_block`, on the chain's own planes and
-radius
-selections): the hypothesis `hZB` of the ZSP01 kernel holds for `Ĉ.toChain`. -/
 theorem Gaf02ChainE.zsp01_hZB_GAF8 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -394,9 +350,6 @@ theorem Gaf02ChainE.zsp01_hZB_GAF8 {X : Type} [MetricSpace X] [ChartedSpace E3 X
       (hnum 2).1 (C.rough.sigma_le 2).le C.x₀ i
       (gafStageQ_starProjection_globalMap P.toLocalChartFamily P.zero 2 p).symm hx hp hy hw).2
 
-/-- **ZSP01 (ZI) on `Gaf02ChainE`** (unconditional): `200R_i/T < ρ(p) ⇒` the whole `i` blocks of
-`g₁(p)`,
-`g₂(p)`, `E(p)` vanish (`Ĉ.toChain`'s stage outputs). -/
 theorem Gaf02ChainE.zsp01_ZI_GAF8 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -411,9 +364,6 @@ theorem Gaf02ChainE.zsp01_ZI_GAF8 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
             C.toChain.E p (.inr (.inr (.inr (.inl i))) : CGPTag P.toLocalChartFamily P.zero) = 0 :=
   Gaf02Chain.zsp01_ZI_hx_GAF8 (P := P) C.toChain i (C.zsp01_hZB_GAF8 i) hp
 
-/-- **ZSP01 (ZE) on `Gaf02ChainE`** (unconditional): with `δ₀ = 200c₃/T`,
-`‖J_i(f(p) − 𝓔⁰(p))‖ < δ₀R_i` for
-`f = g₁, g₂, E` and on the segment `[𝓔⁰ p, E p]`, at every `p`. -/
 theorem Gaf02ChainE.zsp01_ZE_GAF8 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}

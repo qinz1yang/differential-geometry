@@ -1,20 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.SliceDichotomy_P6L2
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SliceCapBranchP6M
 
-/-!
-# 窗口切片二分：单切片两分支装配（O-CH11-P6ANCH2 G3，后缀 `_P6L2`）
-
-Kdata `hslice` 的二分体在一个 event slab 内部切片上的生产：非 CWP 分支 = G3 `slice_scalar_bound_of_not_
-capWindowPoint_P6L2`（SLT 窗口版，`A := 2Dd√A' + 1`、`Cq := 4`、`θ := 1/2`、late records 取
-`fun i _ => records i`），CWP 分支 = G2p `capWindow_branch_of_records_P6M`（`Dw := Dcap`、
-`D₂ := Dcap + 1 + (2 Dd Lc √(2A') + 1)`、`η := η₃`）；
-`CWP := K.CapWindowPoint records j.castSucc · v Dcap (1/2)`。
-stage 指标用变量 `k`（`k = j.castSucc` 后 `subst`），基点 / seed 点在 `k` 形、U 侧前提在 `j` 形（`HEq` 对齐）：
-序列层取 `k := activeStage v` 即得 Kdata `hslice` 的逐字体。
-U 侧前提（witness / 梯度 / 区域 κ；slab 导数由数据 `EventSlabsDerivative` 给）只要求在 seed Good 区
-`d_v(seed, w) ≤ d1 + Dd/√Rn` 的高曲率点 `w` 的 `Rad/√R(w)`-球上（`d1` = 基点 trace 的相对 hdist 值）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -22,20 +8,15 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
-/-- **切片二分（单切片，`_P6L2`）**：event slab `j` 内部切片 `v`、stage 变量 `k = j.castSucc`（`subst`；
-供序列层取 `k := activeStage v`）、基点 `z`（trace 点）与 seed 点 `sk`（`HEq sk sj`）、`d(sk, z) ≤ d1`；
-U 侧前提（Good 区 `d(sj, w) ≤ d1 + Dd/√Rn`、`Rn ≤ R(w)` 的每个 `w` 上：witness / 梯度 / 区域 κ，阈值 `4Rn`）
-+ slab 导数数据（同时喂 SLT 的 `hslabs`/`hder` 与 G2p）+ CWP 分支数据 ⇒ Kdata `hslice` 的二分体
-（`CWP := K.CapWindowPoint records j.castSucc · v Dcap (1/2)`）。 -/
 theorem RetainedCoreHistory.slice_dichotomy_P6L2
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) (κ C1 C2 : ℝ) (hκ : 0 < κ) (Ctime Cgrad : ℝ≥0)
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {η₃ Lc : ℝ}
@@ -162,4 +143,4 @@ theorem RetainedCoreHistory.slice_dichotomy_P6L2
       ((le_max_left _ _).trans hord) (hacc.trans (min_le_right _ _)) qcan a₀ hq0 hHI hlow hbirth
       j hslab v hv1 hv2 hder w hcw
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

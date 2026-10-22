@@ -26,7 +26,6 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
   (hboundary : e '' ((Subtype.val : K.space → E) ⁻¹' L.space) = (𝓡∂ n).boundary M)
 include hLK e hboundary
 
-
 theorem boundaryFace_card_lt_of_geometric_pair {d : ℕ}
     (hd : ∀ t ∈ K.faces, t.card ≤ d) {s : Finset E} (hs : s ∈ L.faces) : s.card < d := by
   classical
@@ -38,7 +37,6 @@ theorem boundaryFace_card_lt_of_geometric_pair {d : ℕ}
   have hone := faceLink_values_of_geometric_boundary hLK e hboundary (hLK hs)
   rw [ite_eq_left hs] at hone
   exact absurd (hone.symm.trans hzero) (by decide)
-
 
 theorem boundaryFace_card_le_of_geometric_pair {s : Finset E} (hs : s ∈ L.faces) :
     s.card ≤ n := by

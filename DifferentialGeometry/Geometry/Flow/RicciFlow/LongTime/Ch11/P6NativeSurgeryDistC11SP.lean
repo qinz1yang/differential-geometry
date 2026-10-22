@@ -1,21 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6PreparedTimeWindowCXSP
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6NativeRecordScaleC11SP
 
-/-!
-# SPINE-A1 G5：native 有界 ratio 子情形（N-bdd）的 time first-exit / survival / window 孪生
-
-SPINE-B 分工（23:3x）：native 分 (N-bdd) `ρ < nr(τ) ≤ Λ ρ` 与 (N-zero) `ρ / nr → 0`。guard 链里
-`q.neckRadius t ≤ r` 的唯一真实消费点是 G21 `exists_late_seed_record_scale_CXSP`（crossed event 的
-static cap `4M < neck.scale`），经 `P6PreparedTime{FirstExit:128–138, Survival:151–156}CXSP`。
-SPINE-B 已证 Λ 版 `exists_late_seed_record_scale_of_ratio_C11SP`（`P6NativeRecordScaleC11SP`）。
-本文件把 FirstExit / Survival / Window 三叶逐字复制，只改：
-* 陈述：`∀ Afac, 1 < Afac →` 之后插 `∀ Λ : ℝ, 1 ≤ Λ →`（`Λ` 在 `Kwin` / `H0` / `T₀` 之前）；
-  `q.neckRadius t ≤ r →` 换成 `q.neckRadius t ≤ Λ * r →`；
-* 证明：G21 调用换 Λ 版（`L Λ`）；上游叶换本文件的孪生；`hguard'` / `hguardS` 的型随之改。
-其余（TimeCore、records、HI、预算、pair 距离）逐字。`Λ = 1` 时陈述退回原 guard 叶。
-不消费 hw / κ'' / Budget / SCRS⁺；不经 RegularSlice；(N-zero) 不在本页（SPINE-B 标 BLOCKED）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -26,22 +11,20 @@ section NativeFirstExit
 
 open Set DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
-open GC.GeneralFlow
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery
 open scoped Manifold ContDiff ENNReal NNReal
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-/-- （Λ 孪生，`nr ≤ Λ r`）TimeCore 支付 moving first-exit 的 analytic 输入；
-其常数独立于实际生产 surgery records 的 fine chain 参数。 -/
 theorem exists_prepared_firstExit_of_timeCore_of_ratio_C11SP
     (P : OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
         {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
-        (S : PreparedSpatialChain pBase Γf P g) (F : GC.Interface.RawSurgery P g)
+        (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
         (q : CutoffParameters), F.tower = S.tower →
         (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
           q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
@@ -157,7 +140,7 @@ theorem exists_prepared_firstExit_of_timeCore_of_ratio_C11SP
   · intro _v _hav _hvt _hstay w _haw _hwt _hvw _hwtlt _hage z _hz
     exact hHI F n (records n) w z
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime
 
 end NativeFirstExit
 
@@ -165,20 +148,19 @@ section NativeSurvival
 
 open Set DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open GC.GeneralFlow
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery
 open scoped Manifold ContDiff ENNReal NNReal
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-/-- （Λ 孪生）新时间载荷支付所有 suffix 的 Good，实际生产完整 trace 及其同一球内的距离界。 -/
 theorem exists_prepared_time_trace_survival_of_ratio_C11SP
     (P : OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
         {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
-        (S : PreparedSpatialChain pBase Γf P g) (F : GC.Interface.RawSurgery P g)
+        (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
         (q : CutoffParameters), F.tower = S.tower →
         (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
           q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
@@ -329,7 +311,7 @@ theorem exists_prepared_time_trace_survival_of_ratio_C11SP
   obtain ⟨B⟩ := hex
   exact ⟨B, hfirstU a le_rfl hat B⟩
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime
 
 end NativeSurvival
 
@@ -337,19 +319,18 @@ section NativeWindow
 
 open Set DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open GC.GeneralFlow
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery
 open scoped Manifold ContDiff ENNReal NNReal
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-/-- （Λ 孪生）TimeCore 与实际 chain 生产统一正深度的 seed trace；m 仅缩短窗口。 -/
 theorem exists_prepared_time_trace_window_of_ratio_C11SP
     (P : OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
         {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
-        (S : PreparedSpatialChain pBase Γf P g) (F : GC.Interface.RawSurgery P g)
+        (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
         (q : CutoffParameters), F.tower = S.tower →
         (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
           q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
@@ -439,6 +420,6 @@ theorem exists_prepared_time_trace_window_of_ratio_C11SP
   exact hmain n t p r ht htime hsmall hvol hguard aSeed haT hclock seedTrace a haa hat
     hhalf hML.le hqlo hqM hscalar hbudgetA hell hQ hage hgrad hKell hHIA hregion hmarginA
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime
 
 end NativeWindow

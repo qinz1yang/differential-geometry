@@ -2,11 +2,6 @@ import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryFlowExitDomain
 import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalCross
 import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Pullback
 
-/-!
-Ricci curvature transports across actual local isometries on genuine boundaryless spaces.
-The old corners model is retained on the original true interior, without changing original M.
--/
-
 set_option autoImplicit false
 
 noncomputable section

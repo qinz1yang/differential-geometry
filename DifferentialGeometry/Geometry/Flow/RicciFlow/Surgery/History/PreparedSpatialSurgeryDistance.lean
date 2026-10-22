@@ -1,27 +1,25 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialExistence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialSurgeryDecay
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialExistencePortC11P
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialSurgeryDecayPortC11P
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialDistanceChain
 
 set_option autoImplicit false
 noncomputable section
 
-open Set DifferentialGeometry DifferentialGeometry.PDE.RicciFlow
+open Set DifferentialGeometry DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff NNReal ENNReal
 
-namespace GC.GeneralFlow
+namespace DifferentialGeometry.RicciFlow.Surgery
 universe u
 
-/-- Retain the actual event distance certificates on the same surgery, common
-parameters and selected records supplied by this chain's spatial/decay producer. -/
 theorem PreparedSpatialChain.exists_surgery_with_spatial_control_and_decay_with_distance_scalars
     {pBase : CutoffParameters} {C : ClosedBirthConstants}
     {P : OrientedThreeStage.{u}} {g : P.Metric} {Cdist : ℝ≥0}
     (S : PreparedSpatialChain pBase C P g)
     (hS : ∀ n, (S.state n).DistanceData Cdist) :
-    ∃ (F : GC.Interface.RawSurgery P g) (q : CutoffParameters) (κ : ℝ → ℝ)
+    ∃ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters) (κ : ℝ → ℝ)
       (records : ∀ n, ∀ i : Fin (F.tower.history n).eventCount,
         GeometricCutoffRecord (F.tower.history n).toHistory i q),
       F.tower = S.tower ∧
@@ -77,9 +75,6 @@ theorem PreparedSpatialChain.exists_surgery_with_spatial_control_and_decay_with_
   rw [hTower]
   exact fun n => S.tower_hasUniformDistanceScalar hS n
 
-/-- One genuine certified chain and its same physical surgery from the original
-data. Uniform constants precede the data; the same base and future-class budget
-are retained with all spatial, record, noncollapse and decay conclusions. -/
 theorem exists_prepared_surgery_with_spatial_control_decay_and_distance_scalars :
     ∃ Cdist : ℝ≥0, 1 ≤ Cdist ∧ ∃ C : ClosedBirthConstants,
     ∀ (P : OrientedThreeStage.{u}) (g : P.Metric),
@@ -93,7 +88,7 @@ theorem exists_prepared_surgery_with_spatial_control_decay_and_distance_scalars 
         (L.native.initialMetric (Fin.last L.native.eventCount))
         ((3 : ℝ) ^ (n + 1) - L.history.time (Fin.last L.history.eventCount)) → ℝ → ℝ),
       (∀ n L future r, 0 < budget n L future r) →
-    ∃ (S : PreparedSpatialChain pBase C P g) (F : GC.Interface.RawSurgery P g) (q : CutoffParameters) (κ : ℝ → ℝ)
+    ∃ (S : PreparedSpatialChain pBase C P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters) (κ : ℝ → ℝ)
       (records : ∀ n, ∀ i : Fin (F.tower.history n).eventCount,
         GeometricCutoffRecord (F.tower.history n).toHistory i q),
       S.state 0 = base ∧ (∀ n, (S.state n).DistanceData Cdist) ∧
@@ -163,4 +158,4 @@ theorem exists_prepared_surgery_with_spatial_control_decay_and_distance_scalars 
     S.exists_surgery_with_spatial_control_and_decay_with_distance_scalars hDistance
   exact ⟨S, F, q, κ, records, hInitial, hDistance, hBudget, hFlow⟩
 
-end GC.GeneralFlow
+end DifferentialGeometry.RicciFlow.Surgery

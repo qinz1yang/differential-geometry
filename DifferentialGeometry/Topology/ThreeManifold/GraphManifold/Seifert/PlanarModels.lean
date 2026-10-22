@@ -3,50 +3,16 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Decompo
 import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Inclusion
 import DifferentialGeometry.Topology.Manifold.ConnectedInterior
 
-/-!
-# Planar bases and the product block `T² × I`
-
-Chapter 6, packet K06b: instances of the K06 vocabulary of `Seifert/Blocks.lean`.
-
-The round-hole models `planarModel 2` (the annulus `1/2 ≤ ‖z‖ ≤ 3`) and `planarModel 3` (the disc
-of radius `3` minus the open discs of radius `1/2` about `±3/2`) are the sublevel sets
-`planarFunction k ≤ 0`, where `planarFunction k` is the product of the functions
-`sqDist c ρ z = ‖z - c‖² - ρ²` of the boundary circles. At a zero of one factor the other factors do
-not vanish and the differential of that factor is `2⟪z - c, ·⟫`, so `0` is a regular value
-(`planarFunction_regular`). Every point of the model is joined to the outer circle by a vertical
-segment along which the distance to each real centre grows, so the model is connected
-(`isConnected_planarModel`).
-
-The surface `planarSet k` is the sublevel set in `PlaneLift = ULift ℂ` (for universe
-polymorphism), charted by `SmoothBoundaryAtlas.regularSublevel`, and `planarSurface k` is the
-compact connected surface. Circle `j` has the collar `planarCollar k j`,
-`(t, s) ↦ c_j + (r_j ∓ s/4) τ_j t` (inwards from the outer circle, outwards from the holes, `τ_j`
-the identity on the outer circle and `conj` on the holes), whose inverse is read off the polar
-coordinates about `c_j`; at height `0` it is `planarCircleMap k j`. The collar targets are disjoint
-and the collars exhaust the boundary `planarFunction k = 0`. The embedding is the inclusion into
-`ℂ`, a smooth embedding by `isSmoothEmbedding_subtype_val`. This gives `annulusSurface`,
-`annulusPlanarBase : PlanarBase 2`, `pantsSurface` and `pantsPlanarBase : PlanarBase 3`.
-
-`productSet k ⊆ PlaneLift × S¹` is the regular sublevel set of the same function in a
-three-manifold, oriented by the product of an orientation of `ℂ` and `circleOrientation`;
-`productCarrier k` is the compact carrier `Pₖ × S¹` and `productDiffeomorph k` identifies
-`Pₖ × S¹` with it. Its boundary tori are the planar collars times the circle.
-`productPresentation k` is the torus presentation with one piece, no seams and these `k` tori as
-external tori, and `productFibredPiece k` exhibits the piece as product fibred over
-`planarBase k`; the collar equality holds by definition. For `k = 2` this is the block
-`annulusCircleBlock : T2Interval annulusCircleCarrier`, good by `t2Interval_isGoodBlock`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 open Set Metric Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology ComplexConjugate
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 abbrev PlaneLift : Type u := ULift.{u} ℂ
 
@@ -98,7 +64,6 @@ theorem fderiv_sqDist_mul_ne_zero {R : ℂ → ℝ} {c z : ℂ} {ρ : ℝ} (hR :
   rw [hz, zero_mul, zero_add, real_inner_self_eq_norm_sq, hn, nsmul_eq_mul, Nat.cast_ofNat] at h1
   exact mul_ne_zero hRz (mul_ne_zero two_ne_zero (pow_ne_zero 2 hρ)) h1
 
-
 theorem norm_sub_eq_of_sqDist_eq_zero {c z : ℂ} {ρ : ℝ} (hρ : 0 ≤ ρ) (h : sqDist c ρ z = 0) :
     ‖z - c‖ = ρ :=
   (pow_left_inj₀ (norm_nonneg _) hρ two_ne_zero).mp (sub_eq_zero.mp h)
@@ -134,7 +99,6 @@ theorem mem_planarModel_two (z : ℂ) : z ∈ planarModel 2 ↔ ‖z‖ ≤ 3 �
 theorem mem_planarModel_three (z : ℂ) : z ∈ planarModel 3 ↔
     ‖z‖ ≤ 3 ∧ 1 / 2 ≤ ‖z - ((3 / 2 : ℝ) : ℂ)‖ ∧ 1 / 2 ≤ ‖z - ((-(3 / 2) : ℝ) : ℂ)‖ := by
   simp [planarModel, Fin.forall_fin_succ, planarCenter]
-
 
 theorem planarFunction_two (z : ℂ) :
     planarFunction 2 z = (‖z‖ ^ 2 - 3 ^ 2) * (‖z‖ ^ 2 - (1 / 2) ^ 2) := by
@@ -283,7 +247,6 @@ theorem planarFunction_regular (k : ℕ) {z : ℂ} (hz : planarFunction k z = 0)
         simp only [sqDist, sub_zero]
         exact mul_ne_zero (by nlinarith) (by nlinarith)
 
-
 theorem abs_planarCenter_le (k : ℕ) (j : Fin k) : |planarCenter k j| ≤ 3 / 2 := by
   unfold planarCenter
   split_ifs <;> norm_num
@@ -401,7 +364,6 @@ theorem isCompact_planarModel {k : ℕ} (hk : k = 2 ∨ k = 3) : IsCompact (plan
   · exact (isBounded_closedBall (x := (0 : ℂ)) (r := 3)).subset fun z hz =>
       mem_closedBall_zero_iff.mpr hz.1
 
-
 def planarSet (k : ℕ) : Set PlaneLift.{u} := {w | planarFunction k w.down ≤ 0}
 
 theorem mem_planarSet_iff {k : ℕ} (hk : k = 2 ∨ k = 3) (w : PlaneLift.{u}) :
@@ -457,7 +419,6 @@ def planarSurface (k : ℕ) (hk : k = 2 ∨ k = 3) : CompactSurface.{u} where
   connected := isConnected_iff_connectedSpace.mp (by
     rw [planarSet_eq_preimage hk]
     exact Homeomorph.ulift.isConnected_preimage.mpr (isConnected_planarModel k))
-
 
 def planarTwist {k : ℕ} (j : Fin k) (w : ℂ) : ℂ := if j.val = 0 then w else conj w
 
@@ -717,7 +678,6 @@ def planarCollar (k : ℕ) (hk : k = 2 ∨ k = 3) (j : Fin k) :
         positivity
     exact hfirst.prodMk hsecond
 
-
 theorem planarCollar_apply_val {k : ℕ} (hk : k = 2 ∨ k = 3) (j : Fin k)
     {p : Circle × EuclideanHalfSpace 1} (hp : p ∈ circleCollarSource) :
     (planarCollar.{u} k hk j p).val.down = planarCollarFormula k j ((p.1 : ℂ), p.2.val 0) :=
@@ -827,7 +787,6 @@ def pantsSurface : CompactSurface.{u} := planarSurface 3 (Or.inr rfl)
 
 def pantsPlanarBase : PlanarBase.{u} 3 := planarBase 3 (Or.inr rfl)
 
-
 def planeOrientation : ManifoldOrientation 𝓘(ℝ, ℂ) ℂ 2 :=
   (Manifold.exists_manifoldOrientation_of_simply_connected (M := ℂ)
     Complex.finrank_real_complex).some
@@ -923,7 +882,6 @@ theorem connectedSpace_pieceInterior_top (C : CompactCarrier.{u}) [ConnectedSpac
   rw [h]
   exact ⟨Manifold.dense_manifold_interior.nonempty, Manifold.isPreconnected_manifold_interior⟩
 
-
 def productCollarMap (k : ℕ) (hk : k = 2 ∨ k = 3) (j : Fin k)
     (p : Torus × EuclideanHalfSpace 1) : productSet.{u} k :=
   productDiffeomorph k (planarCollar k hk j (p.1.1, p.2), p.1.2)
@@ -1014,7 +972,6 @@ theorem productBoundary_eq (k : ℕ) (hk : k = 2 ∨ k = 3) :
   · intro hx
     obtain ⟨j, t, rfl⟩ := mem_iUnion.mp hx
     exact (productSet_isBoundaryPoint_iff k _).mp ((productBoundaryTori.{u} k hk).boundary_zero j t)
-
 
 def productComponents (k : ℕ) (hk : k = 2 ∨ k = 3) : (productCarrier.{u} k hk).Components :=
   @singleComponents _ (connectedSpace_productSet hk)
@@ -1138,4 +1095,4 @@ def annulusCircleBlock : T2Interval annulusCircleCarrier.{u} where
 theorem annulusCircleBlock_isGoodBlock : annulusCircleBlock.{u}.IsGoodBlock :=
   t2Interval_isGoodBlock _
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

@@ -1,13 +1,6 @@
 import DifferentialGeometry.Topology.Ehresmann.SideBoundaryInterval
 import DifferentialGeometry.Topology.Ehresmann.BallTrivialization
 
-/-!
-A compact base vector field admits an actual compact smooth lift preserving the side profile.
-The base may have any finite dimension; the construction uses the rank of the base map in the
-interior and the joint base and boundary rank near the side. This supplies complete flows for
-radial ball transport without assuming a family of source diffeomorphisms.
--/
-
 set_option autoImplicit false
 
 noncomputable section

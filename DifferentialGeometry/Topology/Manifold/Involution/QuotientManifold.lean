@@ -5,7 +5,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Set
 open scoped Manifold ContDiff
@@ -74,6 +74,6 @@ theorem involutionQuotient_isManifold
   involutionQuotient_isManifold_of_rightInverse tau hfree pi hfibres hlocal
     hsurjective.hasRightInverse.choose hsurjective.hasRightInverse.choose_spec
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

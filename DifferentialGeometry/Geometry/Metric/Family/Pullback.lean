@@ -74,7 +74,6 @@ theorem MetricFamilySmoothOn.of_pullback
     intro p _
     exact hinner p.1 p.2 _ _
 
-
 theorem MetricFamilySmoothOn.pullback
     [T2Space M]
     {D : RealTimeInterval}

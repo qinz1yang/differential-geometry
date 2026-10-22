@@ -1,39 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6GapWire8P6WR2
 
-/-!
-# J7 cap-birth 预算的合同与证书（O-CH11-J7BIRTH，后缀 `_P6J7`；R-C11-15 D-6）
-
-对象：`P6GapWire8P6WR2.lean` hOpen8（:392–407）第二合取里的 **J7 `hbirth`**
-`∀ n i hi b, max (Qs n) 1 ≤ Cb Ctime₀ n * ((recordsK n i hi).static b).neck.scale`，
-`Qs n := qcanSup_P6WR S (Ho n).horizon`，`Ho n := F.tower.history (ind n)`。
-
-**结论：J7 不能由 J6、J7b、`hCb` 推出，块标 PROVISIONAL[合同]。** 精确缺口（全部在本文件以 theorem 形证明）：
-* `Cb` 没有显式定义：RERUN8B `false_of_jointPrefix_eventRerun8_P6R8B` 从
-  `hnotK_of_diagonal_cws_P6SN` `choose` 出来，唯一已知是 `hCb : 0 < Cb C n ∧ Cb C n ≤ 1/(n+1)²`（只有上界）。
-* J6 `(n+1)·max((n+1)/c n, Qs n) ≤ scale` 只给 `Cb·scale ≥ Cb·(n+1)·Qs ≤ Qs/(n+1)`。
-  `exists_counterexample_J6_J7b_P6J7`：对每个 `n ≥ 1`，在 `Cb = 1/(n+1)²`（`hCb` 上界取等）下
-  J6 ∧ J7b ∧ `Qs ≤ (n+1)·scale` 都成立而 J7 不成立 ⇒ 纯实数层面推不出；简报候选合同
-  `Qs n ≤ (n+1)·scale` 已被 J6 蕴含，但不够用。
-* `cbLower_contract_vacuous_P6J7`：候选合同 `1/(n+1) ≤ Cb` 与 `hCb` 合取 ⇒ `n = 0`，
-  即 `n ≥ 1` 时 vacuous，**不可用**。
-* KNOM 供给方式：`diagonalPack_nom_CXKN` 的 `Q` 槽在 `Tmin` 之前给定，`Tmin` 与 `ind` 无关，且 WR2 的 `T₀`
-  在 `ind` 之前固定；但 `Qs n` 经 `(F.tower.history (ind n)).horizon` 依赖 `ind`，没有对 `ind` 一致的上界
-  （`qcanSup` 是前 `⌈v⌉₊+1` 个带 `qcan` 的最大值，随 horizon 无界）⇒ WR2 只能取 `Q := 0`，得到的是 J7b。
-  **这是 J7 的真实分析缺口。**
-
-本文件内容：
-* **合同** `CapBirthBudget_P6J7`（同一 `recordsK` 上 `Qs n ≤ Cb n * scale`）。在 J7b 下它与 J7 等价
-  （`hbirth_of_records_P6J7` ∧ `capBirthBudget_of_hbirth_P6J7`），所以是最小的新前提。
-* **time-last 单向下传**（R-C11-16 Q3）：`hbirth_timeLast_of_horizon_P6J7` /
-  `capBirthBudget_timeLast_of_horizon_P6J7`，在**同一 `recordsK`** 上由 `qcanSup(horizon)` 形推出
-  `qcanSup(time last)` 形；反方向不成立，不能用来生产。
-* **G2**：`hOpen8_of_capBirthBudget_P6J7`（hOpen8 中 J7 合取换成合同 ⇒ hOpen8 **逐字**，由脚本从 WR2 源文本生成）+
-  `hgapJ8_of_capBirthBudget_P6J7`（喂进 `hgapJ8_of_producers_P6WR2` 的 hOpen8 位，结论 = WR2 结论逐字）。
-  J7 与合同量化在 hOpen8 同一个 `∀ p recordsK` 之下，WR2 证明体只喂 KNOM `choose_spec` 那一个 witness
-  （`fun n i hi => recordsK0 n i ((hwin_le n).trans hi)`），所以 J6 / J7b / 合同 / J7 都落在
-  同一 records witness 上。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -42,29 +8,17 @@ open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
-open GC.LongTime.Ch11 (p6CoarseC_C11GT6 p6FineEta_C11GT6)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.LongTime (p6CoarseC_C11GT6 p6FineEta_C11GT6)
 
-/-- **合同 `CapBirthBudget_P6J7`**（J7 cap-birth 预算的 `Qs` 半边；PROVISIONAL）：在 records witness `recordsK`
-（事件时间 `≥ thr n` 的 cutoff records）上 `Qs n ≤ Cb n * scale`。hOpen8 中的实例是
-`thr n := max (T₀ n) (c n * (σ n - L n / R n))`、`Qs n := qcanSup_P6WR S (Ho n).horizon`、
-`Cb n := Cb Ctime₀ n`。
-
-**owner = records supplier（KNOM / `diagonalPack_nom_CXKN` 线）。** 供给它需要的精确前提：KNOM 的 `Q` 档
-`Q n := Qs n` 必须带**依赖 `ind` 的 `Tmin`**（因为 `Qs n` 经 horizon 依赖 `ind n`），而冻结的 `Tmin` / `T₀`
-与 `ind` 无关（`lateThrJ8_P6WR2`）。可选的修复：(i) 改量词序，让 `T₀` 在 `ind` 之后（冻结形状改动，需要 lead 裁定）；
-(ii) 一个对 `ind` 一致的上界 `qcanSup_P6WR S (F.tower.history k).horizon ≤ Qbar n`（一般不成立）；
-(iii) chain / surgery-parameter 相容性：surgery 尺度按 `qcanSup` 选，使 `Qs ≤ Cb·scale` 直接由构造给出。
-J6 推不出它：`Cb ≤ 1/(n+1)²` 只有上界，见 `exists_counterexample_J6_J7b_P6J7`、
-`cbLower_contract_vacuous_P6J7`。 -/
 def CapBirthBudget_P6J7 (Ho : ℕ → RetainedCoreHistory.{u}) (thr : ℕ → ℝ)
     (p : ℕ → CutoffParameters)
     (recordsK : ∀ n (i : Fin (Ho n).eventCount), thr n ≤ (Ho n).time i.succ →
@@ -72,8 +26,6 @@ def CapBirthBudget_P6J7 (Ho : ℕ → RetainedCoreHistory.{u}) (thr : ℕ → �
     (Qs Cb : ℕ → ℝ) : Prop :=
   ∀ n i hi b, Qs n ≤ Cb n * ((recordsK n i hi).static b).neck.scale
 
-/-- **J7 producer（PROVISIONAL[合同 `CapBirthBudget_P6J7`]）**：J7b（KNOM 的 `Q = 0` 档）∧ 合同 ⇒ J7 逐字形
-`max (Qs n) 1 ≤ Cb n * scale`，在**同一** `recordsK` 上。 -/
 theorem hbirth_of_records_P6J7 {Ho : ℕ → RetainedCoreHistory.{u}} {thr : ℕ → ℝ}
     {p : ℕ → CutoffParameters}
     {recordsK : ∀ n (i : Fin (Ho n).eventCount), thr n ≤ (Ho n).time i.succ →
@@ -83,8 +35,6 @@ theorem hbirth_of_records_P6J7 {Ho : ℕ → RetainedCoreHistory.{u}} {thr : ℕ
     ∀ n i hi b, max (Qs n) 1 ≤ Cb n * ((recordsK n i hi).static b).neck.scale :=
   fun n i hi b => max_le (hbud n i hi b) ((le_max_right (0 : ℝ) 1).trans (hJ7b n i hi b))
 
-/-- **合同的必要性（PROVED）**：J7 ⇒ 合同（同一 `recordsK`）。配合 `hbirth_of_records_P6J7`：在 J7b 下合同 ⟺ J7，
-所以 `CapBirthBudget_P6J7` 是最小的新前提。 -/
 theorem capBirthBudget_of_hbirth_P6J7 {Ho : ℕ → RetainedCoreHistory.{u}} {thr : ℕ → ℝ}
     {p : ℕ → CutoffParameters}
     {recordsK : ∀ n (i : Fin (Ho n).eventCount), thr n ≤ (Ho n).time i.succ →
@@ -94,41 +44,36 @@ theorem capBirthBudget_of_hbirth_P6J7 {Ho : ℕ → RetainedCoreHistory.{u}} {th
     CapBirthBudget_P6J7 Ho thr p recordsK Qs Cb :=
   fun n i hi b => (le_max_left (Qs n) 1).trans (hJ7 n i hi b)
 
-/-- **time-last 单向下传（PROVED；R-C11-16 Q3）**：在**同一** `recordsK` 上，horizon 阈值形的 J7 ⇒
-time-last 阈值形的 J7（`qcanSup(time last) ≤ qcanSup(horizon)`）。只能这个方向，不能用来生产 horizon 形。 -/
 theorem hbirth_timeLast_of_horizon_P6J7 {pBase : CutoffParameters}
-    {C : GC.GeneralFlow.ClosedBirthConstants} {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (S : GC.GeneralFlow.PreparedSpatialChain pBase C P g)
+    {C : DifferentialGeometry.RicciFlow.Surgery.ClosedBirthConstants} {P : OrientedThreeStage.{u}} {g : P.Metric}
+    (S : DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialChain pBase C P g)
     {Ho : ℕ → RetainedCoreHistory.{u}} {thr : ℕ → ℝ} {p : ℕ → CutoffParameters}
     {recordsK : ∀ n (i : Fin (Ho n).eventCount), thr n ≤ (Ho n).time i.succ →
       GeometricCutoffRecord (Ho n).toHistory i (p n)}
     {Cb : ℕ → ℝ}
-    (hJ7 : ∀ n i hi b, max (GC.LongTime.Ch11.qcanSup_P6WR S (Ho n).horizon) 1 ≤
+    (hJ7 : ∀ n i hi b, max (DifferentialGeometry.RicciFlow.LongTime.qcanSup_P6WR S (Ho n).horizon) 1 ≤
       Cb n * ((recordsK n i hi).static b).neck.scale) :
     ∀ n i hi b,
-      max (GC.LongTime.Ch11.qcanSup_P6WR S ((Ho n).time (Fin.last (Ho n).eventCount))) 1 ≤
+      max (DifferentialGeometry.RicciFlow.LongTime.qcanSup_P6WR S ((Ho n).time (Fin.last (Ho n).eventCount))) 1 ≤
         Cb n * ((recordsK n i hi).static b).neck.scale :=
   fun n i hi b =>
-    (max_le_max (GC.LongTime.Ch11.qcanSup_mono_P6WR S (Ho n).time_le_horizon) le_rfl).trans
+    (max_le_max (DifferentialGeometry.RicciFlow.LongTime.qcanSup_mono_P6WR S (Ho n).time_le_horizon) le_rfl).trans
       (hJ7 n i hi b)
 
-/-- 合同版的 time-last 单向下传（PROVED，同一 `recordsK`）。 -/
 theorem capBirthBudget_timeLast_of_horizon_P6J7 {pBase : CutoffParameters}
-    {C : GC.GeneralFlow.ClosedBirthConstants} {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (S : GC.GeneralFlow.PreparedSpatialChain pBase C P g)
+    {C : DifferentialGeometry.RicciFlow.Surgery.ClosedBirthConstants} {P : OrientedThreeStage.{u}} {g : P.Metric}
+    (S : DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialChain pBase C P g)
     {Ho : ℕ → RetainedCoreHistory.{u}} {thr : ℕ → ℝ} {p : ℕ → CutoffParameters}
     {recordsK : ∀ n (i : Fin (Ho n).eventCount), thr n ≤ (Ho n).time i.succ →
       GeometricCutoffRecord (Ho n).toHistory i (p n)}
     {Cb : ℕ → ℝ}
     (hbud : CapBirthBudget_P6J7 Ho thr p recordsK
-      (fun n => GC.LongTime.Ch11.qcanSup_P6WR S (Ho n).horizon) Cb) :
+      (fun n => DifferentialGeometry.RicciFlow.LongTime.qcanSup_P6WR S (Ho n).horizon) Cb) :
     CapBirthBudget_P6J7 Ho thr p recordsK
-      (fun n => GC.LongTime.Ch11.qcanSup_P6WR S ((Ho n).time (Fin.last (Ho n).eventCount))) Cb :=
+      (fun n => DifferentialGeometry.RicciFlow.LongTime.qcanSup_P6WR S ((Ho n).time (Fin.last (Ho n).eventCount))) Cb :=
   fun n i hi b =>
-    (GC.LongTime.Ch11.qcanSup_mono_P6WR S (Ho n).time_le_horizon).trans (hbud n i hi b)
+    (DifferentialGeometry.RicciFlow.LongTime.qcanSup_mono_P6WR S (Ho n).time_le_horizon).trans (hbud n i hi b)
 
-/-- 纯实数核：`m ≥ 2` 时，`Cb = 1/m²`、`c = 1`、`Qs = m²`、`scale = m³` 满足 J6 ∧ J7b ∧
-`Qs ≤ m·scale`，但 J7 不成立。 -/
 theorem counterexample_core_P6J7 (m : ℝ) (hm2 : 2 ≤ m) :
     ∃ Cb c Qs s : ℝ, 0 < Cb ∧ Cb ≤ 1 / m ^ 2 ∧ 0 < c ∧
       m * max (m / c) Qs ≤ s ∧ max (0 : ℝ) 1 ≤ Cb * s ∧ Qs ≤ m * s ∧
@@ -152,9 +97,6 @@ theorem counterexample_core_P6J7 (m : ℝ) (hm2 : 2 ≤ m) :
     have h' : m ^ 2 ≤ m := (le_max_left (m ^ 2) 1).trans h
     nlinarith
 
-/-- **证书 1（PROVED）：J6 ∧ J7b ⇏ J7。** 对每个 `n ≥ 1`，存在满足 `hCb`（取等 `Cb = 1/(n+1)²`）、`c > 0`、
-J6 `(n+1)·max((n+1)/c, Qs) ≤ scale`、J7b `max 0 1 ≤ Cb·scale`、简报候选 `Qs ≤ (n+1)·scale` 的实数，
-但 J7 `max Qs 1 ≤ Cb·scale` 不成立。 -/
 theorem exists_counterexample_J6_J7b_P6J7 (n : ℕ) (hn : 1 ≤ n) :
     ∃ Cb c Qs s : ℝ, 0 < Cb ∧ Cb ≤ 1 / ((n : ℝ) + 1) ^ 2 ∧ 0 < c ∧
       ((n : ℝ) + 1) * max (((n : ℝ) + 1) / c) Qs ≤ s ∧ max (0 : ℝ) 1 ≤ Cb * s ∧
@@ -162,7 +104,6 @@ theorem exists_counterexample_J6_J7b_P6J7 (n : ℕ) (hn : 1 ≤ n) :
   have h1 : (1 : ℝ) ≤ n := by exact_mod_cast hn
   exact counterexample_core_P6J7 ((n : ℝ) + 1) (by linarith)
 
-/-- **证书 2（PROVED）：候选合同 `1/(n+1) ≤ Cb` 与 `hCb` 不相容（`n ≥ 1` 时 vacuous）。** -/
 theorem cbLower_contract_vacuous_P6J7 (n : ℕ) (Cb : ℝ) (hCb : Cb ≤ 1 / ((n : ℝ) + 1) ^ 2)
     (hlow : 1 / ((n : ℝ) + 1) ≤ Cb) : n = 0 := by
   have hn0 : (0 : ℝ) ≤ n := Nat.cast_nonneg n
@@ -171,37 +112,13 @@ theorem cbLower_contract_vacuous_P6J7 (n : ℕ) (Cb : ℝ) (hCb : Cb ≤ 1 / ((n
   have hle : (n : ℝ) ≤ 0 := by nlinarith
   exact Nat.eq_zero_of_le_zero (by exact_mod_cast hle)
 
-/-- consumer（G1）：J7b ∧ 合同 ⇒ J7，再经 time-last 单向下传，全部在同一 `recordsK` 上。 -/
-example {pBase : CutoffParameters} {C : GC.GeneralFlow.ClosedBirthConstants}
-    {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (S : GC.GeneralFlow.PreparedSpatialChain pBase C P g)
-    {Ho : ℕ → RetainedCoreHistory.{u}} {thr : ℕ → ℝ} {p : ℕ → CutoffParameters}
-    {recordsK : ∀ n (i : Fin (Ho n).eventCount), thr n ≤ (Ho n).time i.succ →
-      GeometricCutoffRecord (Ho n).toHistory i (p n)}
-    {Cb : ℕ → ℝ}
-    (hbud : CapBirthBudget_P6J7 Ho thr p recordsK
-      (fun n => GC.LongTime.Ch11.qcanSup_P6WR S (Ho n).horizon) Cb)
-    (hJ7b : ∀ n i hi b, max (0 : ℝ) 1 ≤ Cb n * ((recordsK n i hi).static b).neck.scale) :
-    ∀ n i hi b,
-      max (GC.LongTime.Ch11.qcanSup_P6WR S ((Ho n).time (Fin.last (Ho n).eventCount))) 1 ≤
-        Cb n * ((recordsK n i hi).static b).neck.scale :=
-  hbirth_timeLast_of_horizon_P6J7 S (hbirth_of_records_P6J7 hbud hJ7b)
-
-/-- consumer（G1 证书）：`n = 1` 时 `hCb` 上界与候选合同 `1/(n+1) ≤ Cb` 不相容（该合同 vacuous）。 -/
-example : ¬ ∃ Cb : ℝ, Cb ≤ 1 / (((1 : ℕ) : ℝ) + 1) ^ 2 ∧ 1 / (((1 : ℕ) : ℝ) + 1) ≤ Cb := by
-  rintro ⟨Cb, h1, h2⟩
-  exact absurd (cbLower_contract_vacuous_P6J7 1 Cb h1 h2) one_ne_zero
-
 namespace ObservedHistory
 
-/-- **G2 适配（PROVISIONAL[合同]）**：hOpen8（WR2 :330–457）中 J7 合取换成合同 `CapBirthBudget_P6J7`
-（同一 `∀ p recordsK` 之下）⇒ hOpen8 **逐字**（由 build-logs/scratch/O-CH11-J7BIRTH/gen.py 从 WR2 源文本生成并断言）。
-J10 / J6 / J14 / J16 原样透传；J7 = `hbirth_of_records_P6J7`（J7b 与合同取自同一 `recordsK`）。 -/
 theorem hOpen8_of_capBirthBudget_P6J7 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     (Cb Rn ζ δ₀ : ℝ≥0 → ℕ → ℝ) (m₀ : ℝ≥0 → ℕ → ℕ)
-    {pBase : CutoffParameters} {Cc : GC.GeneralFlow.ClosedBirthConstants}
-    (S : GC.GeneralFlow.PreparedSpatialChain pBase Cc P g) {Ctime₀ : ℝ≥0} {a₀ : ℝ}
+    {pBase : CutoffParameters} {Cc : DifferentialGeometry.RicciFlow.Surgery.ClosedBirthConstants}
+    (S : DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialChain pBase Cc P g) {Ctime₀ : ℝ≥0} {a₀ : ℝ}
     {T₀ Qt : ℕ → ℝ}
     (hOpen8B : ∀ A : ℝ, 1 < A → ∀ (ind : ℕ → ℕ),
         let Ho : ℕ → RetainedCoreHistory.{u} := fun k => F.tower.history (ind k)
@@ -209,7 +126,7 @@ theorem hOpen8_of_capBirthBudget_P6J7 {P : OrientedThreeStage.{u}} {g : P.Metric
           (pTo : ∀ k, ((Ho k).toHistory.stageAt (Tno k)).Carrier) (r : ℕ → ℝ)
           (hr : ∀ k, 0 < r k), (∀ k : ℕ, (k : ℝ) + 1 ≤ (Tno k : ℝ)) →
           (∀ k, 2 * r k ^ 2 < (Tno k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
           (∀ k, ENNReal.ofReal (A⁻¹ * r k ^ 3) ≤ ballVolume ((Ho k).toHistory.stageMetric
             ((Ho k).toHistory.activeStage (Tno k)) (Tno k)) (pTo k) (r k)) →
         let c : ℕ → ℝ := fun k => r k ^ 2
@@ -221,7 +138,7 @@ theorem hOpen8_of_capBirthBudget_P6J7 {P : OrientedThreeStage.{u}} {g : P.Metric
           (Ho k).castRescale_P6X (hc k) (Tno k) (pTo k)
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
           (∀ k, T₀ k ≤ c k * (aSeed k : ℝ)) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
@@ -264,7 +181,7 @@ theorem hOpen8_of_capBirthBudget_P6J7 {P : OrientedThreeStage.{u}} {g : P.Metric
           (∀ k, ∃ j : Fin (Kh k).eventCount, (Kh k).time j.castSucc < (σ k : ℝ) ∧
           (σ k : ℝ) < (Kh k).time j.succ) →
           (∀ k : ℕ, (k : ℝ) + 1 < R k) →
-        let Qs : ℕ → ℝ := fun n => GC.LongTime.Ch11.qcanSup_P6WR S (Ho n).horizon
+        let Qs : ℕ → ℝ := fun n => DifferentialGeometry.RicciFlow.LongTime.qcanSup_P6WR S (Ho n).horizon
         (∀ n, c n * Qs n < R n) ∧
         (∀ (p : ℕ → CutoffParameters)
           (recordsK : ∀ n (i : Fin (Ho n).eventCount),
@@ -338,7 +255,7 @@ theorem hOpen8_of_capBirthBudget_P6J7 {P : OrientedThreeStage.{u}} {g : P.Metric
           (pTo : ∀ k, ((Ho k).toHistory.stageAt (Tno k)).Carrier) (r : ℕ → ℝ)
           (hr : ∀ k, 0 < r k), (∀ k : ℕ, (k : ℝ) + 1 ≤ (Tno k : ℝ)) →
           (∀ k, 2 * r k ^ 2 < (Tno k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
           (∀ k, ENNReal.ofReal (A⁻¹ * r k ^ 3) ≤ ballVolume ((Ho k).toHistory.stageMetric
             ((Ho k).toHistory.activeStage (Tno k)) (Tno k)) (pTo k) (r k)) →
         let c : ℕ → ℝ := fun k => r k ^ 2
@@ -350,7 +267,7 @@ theorem hOpen8_of_capBirthBudget_P6J7 {P : OrientedThreeStage.{u}} {g : P.Metric
           (Ho k).castRescale_P6X (hc k) (Tno k) (pTo k)
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
           (∀ k, T₀ k ≤ c k * (aSeed k : ℝ)) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
@@ -393,7 +310,7 @@ theorem hOpen8_of_capBirthBudget_P6J7 {P : OrientedThreeStage.{u}} {g : P.Metric
           (∀ k, ∃ j : Fin (Kh k).eventCount, (Kh k).time j.castSucc < (σ k : ℝ) ∧
           (σ k : ℝ) < (Kh k).time j.succ) →
           (∀ k : ℕ, (k : ℝ) + 1 < R k) →
-        let Qs : ℕ → ℝ := fun n => GC.LongTime.Ch11.qcanSup_P6WR S (Ho n).horizon
+        let Qs : ℕ → ℝ := fun n => DifferentialGeometry.RicciFlow.LongTime.qcanSup_P6WR S (Ho n).horizon
         (∀ n, c n * Qs n < R n) ∧
         (∀ (p : ℕ → CutoffParameters)
           (recordsK : ∀ n (i : Fin (Ho n).eventCount),
@@ -470,25 +387,21 @@ theorem hOpen8_of_capBirthBudget_P6J7 {P : OrientedThreeStage.{u}} {g : P.Metric
   have hb := h.2.1 p recordsK hcan hδ hacc hrad hord hJ7b hJ8
   exact ⟨hb.1, hbirth_of_records_P6J7 hb.2 hJ7b⟩
 
-/-- **G2 consumer（PROVISIONAL[合同]）**：`hgapJ8_of_producers_P6WR2` 的 hOpen8 位由
-`hOpen8_of_capBirthBudget_P6J7` 供给。前提 = WR2 前提逐字，只把 hOpen8 换成合同形 `hOpen8B`（J7 合取 →
-`CapBirthBudget_P6J7`）；结论 = WR2 结论逐字。WR2 证明体把 hOpen8 第二合取只用在 KNOM `choose_spec` 的
-那一个 witness 上，所以 J6 / J7b / 合同 / J7 落在同一 records witness 上（R-C11-16 Q3）。 -/
 theorem hgapJ8_of_capBirthBudget_P6J7 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     (Cb Rn ζ δ₀ : ℝ≥0 → ℕ → ℝ) (m₀ : ℝ≥0 → ℕ → ℕ)
     (hCb : ∀ (C : ℝ≥0) (n : ℕ), 0 < Cb C n ∧ Cb C n ≤ 1 / ((n : ℝ) + 1) ^ 2)
     (hζ : ∀ (C : ℝ≥0) (n : ℕ), 0 < ζ C n) (hδ₀ : ∀ (C : ℝ≥0) (n : ℕ), 0 < δ₀ C n)
     (hanti : AntitoneOn q.neckRadius (Ici 0))
     (hδq : Tendsto q.delta atTop (𝓝 0))
-    (records : GC.LongTime.Ch11.CutoffRecords_C11S F q)
+    (records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords_C11S F q)
     (hP5L : ∀ (D ε : ℝ) (m : ℕ), 0 < ε → ∃ T : ℝ, ∀ k, ∃ p : CutoffParameters,
       p.delta = q.delta ∧ p.neckRadius = q.neckRadius ∧ p.fixed = q.fixed ∧
       p.recenterConstant = q.recenterConstant ∧ D ≤ p.modelRadius ∧ p.modelAccuracy ≤ ε ∧
       m ≤ p.modelOrder ∧ ∃ rs : ∀ i : Fin (F.tower.history k).eventCount,
         T ≤ (F.tower.history k).time i.succ →
         GeometricCutoffRecord (F.tower.history k).toHistory i p,
-      (∀ i hi b, GC.LongTime.Ch11.linkedCanonicalWindow_C11E ((rs i hi).static b)) ∧
+      (∀ i hi b, DifferentialGeometry.RicciFlow.LongTime.linkedCanonicalWindow_C11E ((rs i hi).static b)) ∧
       ∀ i hi, (rs i hi).nominalRadius = (records k i).nominalRadius ∧
         (rs i hi).delta = (records k i).delta ∧
         (rs i hi).order = (records k i).order ∧
@@ -497,10 +410,10 @@ theorem hgapJ8_of_capBirthBudget_P6J7 {P : OrientedThreeStage.{u}} {g : P.Metric
         ∀ (b) (z : ThreeBall),
           ((rs i hi).static b).inclusion (((rs i hi).static b).witness.cap z) =
             ((records k i).static b).inclusion (((records k i).static b).witness.cap z))
-    (hrcs : GC.LongTime.Ch11.RecentCutoffSupply_C11S records)
-    {pBase : CutoffParameters} {Cc : GC.GeneralFlow.ClosedBirthConstants}
-    (S : GC.GeneralFlow.PreparedSpatialChain pBase Cc P g) (εcut Dcut : ℕ → ℝ) (mcut : ℕ → ℕ)
-    (W : ∀ m, GC.GeneralFlow.PreparedSpatialStepRetention (S.state m) (S.state (m + 1))
+    (hrcs : DifferentialGeometry.RicciFlow.LongTime.RecentCutoffSupply_C11S records)
+    {pBase : CutoffParameters} {Cc : DifferentialGeometry.RicciFlow.Surgery.ClosedBirthConstants}
+    (S : DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialChain pBase Cc P g) (εcut Dcut : ℕ → ℝ) (mcut : ℕ → ℕ)
+    (W : ∀ m, DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialStepRetention (S.state m) (S.state (m + 1))
       (S.accuracy m) (1 / ((m : ℝ) + 2)) (εcut m) (Dcut m) (mcut m))
     (hshift : ∀ m, (S.state (m + 1)).shift =
       (S.state m).history.time (Fin.last (S.state m).history.eventCount))
@@ -519,7 +432,7 @@ theorem hgapJ8_of_capBirthBudget_P6J7 {P : OrientedThreeStage.{u}} {g : P.Metric
           (pTo : ∀ k, ((Ho k).toHistory.stageAt (Tno k)).Carrier) (r : ℕ → ℝ)
           (hr : ∀ k, 0 < r k), (∀ k : ℕ, (k : ℝ) + 1 ≤ (Tno k : ℝ)) →
           (∀ k, 2 * r k ^ 2 < (Tno k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
           (∀ k, ENNReal.ofReal (A⁻¹ * r k ^ 3) ≤ ballVolume ((Ho k).toHistory.stageMetric
             ((Ho k).toHistory.activeStage (Tno k)) (Tno k)) (pTo k) (r k)) →
         let c : ℕ → ℝ := fun k => r k ^ 2
@@ -531,7 +444,7 @@ theorem hgapJ8_of_capBirthBudget_P6J7 {P : OrientedThreeStage.{u}} {g : P.Metric
           (Ho k).castRescale_P6X (hc k) (Tno k) (pTo k)
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
           (∀ k, T₀ k ≤ c k * (aSeed k : ℝ)) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
@@ -574,7 +487,7 @@ theorem hgapJ8_of_capBirthBudget_P6J7 {P : OrientedThreeStage.{u}} {g : P.Metric
           (∀ k, ∃ j : Fin (Kh k).eventCount, (Kh k).time j.castSucc < (σ k : ℝ) ∧
           (σ k : ℝ) < (Kh k).time j.succ) →
           (∀ k : ℕ, (k : ℝ) + 1 < R k) →
-        let Qs : ℕ → ℝ := fun n => GC.LongTime.Ch11.qcanSup_P6WR S (Ho n).horizon
+        let Qs : ℕ → ℝ := fun n => DifferentialGeometry.RicciFlow.LongTime.qcanSup_P6WR S (Ho n).horizon
         (∀ (p : ℕ → CutoffParameters)
           (recordsK : ∀ n (i : Fin (Ho n).eventCount),
             max (T₀ n) (c n * ((σ n : ℝ) - L n / R n)) ≤ (Ho n).time i.succ →
@@ -623,7 +536,7 @@ theorem hgapJ8_of_capBirthBudget_P6J7 {P : OrientedThreeStage.{u}} {g : P.Metric
           (pTo : ∀ k, ((Ho k).toHistory.stageAt (Tno k)).Carrier) (r : ℕ → ℝ)
           (hr : ∀ k, 0 < r k), (∀ k : ℕ, (k : ℝ) + 1 ≤ (Tno k : ℝ)) →
           (∀ k, 2 * r k ^ 2 < (Tno k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
           (∀ k, ENNReal.ofReal (A⁻¹ * r k ^ 3) ≤ ballVolume ((Ho k).toHistory.stageMetric
             ((Ho k).toHistory.activeStage (Tno k)) (Tno k)) (pTo k) (r k)) →
         let c : ℕ → ℝ := fun k => r k ^ 2
@@ -635,7 +548,7 @@ theorem hgapJ8_of_capBirthBudget_P6J7 {P : OrientedThreeStage.{u}} {g : P.Metric
           (Ho k).castRescale_P6X (hc k) (Tno k) (pTo k)
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
           (∀ k, T₀ k ≤ c k * (aSeed k : ℝ)) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
@@ -678,7 +591,7 @@ theorem hgapJ8_of_capBirthBudget_P6J7 {P : OrientedThreeStage.{u}} {g : P.Metric
           (∀ k, ∃ j : Fin (Kh k).eventCount, (Kh k).time j.castSucc < (σ k : ℝ) ∧
           (σ k : ℝ) < (Kh k).time j.succ) →
           (∀ k : ℕ, (k : ℝ) + 1 < R k) →
-        let Qs : ℕ → ℝ := fun n => GC.LongTime.Ch11.qcanSup_P6WR S (Ho n).horizon
+        let Qs : ℕ → ℝ := fun n => DifferentialGeometry.RicciFlow.LongTime.qcanSup_P6WR S (Ho n).horizon
         (∀ (p : ℕ → CutoffParameters)
           (recordsK : ∀ n (i : Fin (Ho n).eventCount),
             max (T₀ n) (c n * ((σ n : ℝ) - L n / R n)) ≤ (Ho n).time i.succ →
@@ -730,7 +643,7 @@ theorem hgapJ8_of_capBirthBudget_P6J7 {P : OrientedThreeStage.{u}} {g : P.Metric
           (pTo : ∀ k, ((Ho k).toHistory.stageAt (Tno k)).Carrier) (r : ℕ → ℝ)
           (hr : ∀ k, 0 < r k), (∀ k : ℕ, (k : ℝ) + 1 ≤ (Tno k : ℝ)) →
           (∀ k, 2 * r k ^ 2 < (Tno k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
           (∀ k, ENNReal.ofReal (A⁻¹ * r k ^ 3) ≤ ballVolume ((Ho k).toHistory.stageMetric
             ((Ho k).toHistory.activeStage (Tno k)) (Tno k)) (pTo k) (r k)) →
         let c : ℕ → ℝ := fun k => r k ^ 2
@@ -742,7 +655,7 @@ theorem hgapJ8_of_capBirthBudget_P6J7 {P : OrientedThreeStage.{u}} {g : P.Metric
           (Ho k).castRescale_P6X (hc k) (Tno k) (pTo k)
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
           (∀ k, T₀ k ≤ c k * (aSeed k : ℝ)) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
@@ -785,7 +698,7 @@ theorem hgapJ8_of_capBirthBudget_P6J7 {P : OrientedThreeStage.{u}} {g : P.Metric
           (∀ k, ∃ j : Fin (Kh k).eventCount, (Kh k).time j.castSucc < (σ k : ℝ) ∧
           (σ k : ℝ) < (Kh k).time j.succ) →
           (∀ k : ℕ, (k : ℝ) + 1 < R k) →
-        let Qs : ℕ → ℝ := fun n => GC.LongTime.Ch11.qcanSup_P6WR S (Ho n).horizon
+        let Qs : ℕ → ℝ := fun n => DifferentialGeometry.RicciFlow.LongTime.qcanSup_P6WR S (Ho n).horizon
         (∀ n, c n * Qs n < R n) ∧
         (∀ (p : ℕ → CutoffParameters)
           (recordsK : ∀ n (i : Fin (Ho n).eventCount),
@@ -859,7 +772,7 @@ theorem hgapJ8_of_capBirthBudget_P6J7 {P : OrientedThreeStage.{u}} {g : P.Metric
           (pTo : ∀ k, ((Ho k).toHistory.stageAt (Tno k)).Carrier) (r : ℕ → ℝ)
           (hr : ∀ k, 0 < r k), (∀ k : ℕ, (k : ℝ) + 1 ≤ (Tno k : ℝ)) →
           (∀ k, 2 * r k ^ 2 < (Tno k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
           (∀ k, ENNReal.ofReal (A⁻¹ * r k ^ 3) ≤ ballVolume ((Ho k).toHistory.stageMetric
             ((Ho k).toHistory.activeStage (Tno k)) (Tno k)) (pTo k) (r k)) →
         let c : ℕ → ℝ := fun k => r k ^ 2
@@ -871,7 +784,7 @@ theorem hgapJ8_of_capBirthBudget_P6J7 {P : OrientedThreeStage.{u}} {g : P.Metric
           (Ho k).castRescale_P6X (hc k) (Tno k) (pTo k)
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
           (∀ k, T₀ k ≤ c k * (aSeed k : ℝ)) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
@@ -1045,4 +958,4 @@ theorem hgapJ8_of_capBirthBudget_P6J7 {P : OrientedThreeStage.{u}} {g : P.Metric
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

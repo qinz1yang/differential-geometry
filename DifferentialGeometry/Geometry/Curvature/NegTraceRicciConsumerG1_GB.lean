@@ -2,13 +2,6 @@ import DifferentialGeometry.Geometry.Curvature.NegTraceRicci_GB
 
 set_option autoImplicit false
 
-/-!
-# G1 consumer（S-A10-GAUSS，后缀 `_GB`）
-
-用 `neg_trace_ricci_le_GB` / `diskMap_neg_ricci_trace_le_GB` 的小定理：带 scalar lower bound
-`ρ ≤ R` 的逐点不等式（G3 里 `ρ = −3/(2(t+c))`，来自 `AnalyticSurgeryProfile.scalar_lower`）。
--/
-
 noncomputable section
 
 open Bundle Manifold Set
@@ -22,8 +15,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M]
   [IsManifold (𝓘(ℝ, E)) ∞ M] [T2Space M]
 
-/-- 带 scalar lower bound 的曲率代数不等式：`ρ ≤ R(x)` ⇒
-`−(Ric e₁e₁ + Ric e₂e₂) ≤ −ρ/2 − (sec(e₁,e₂) + det II)`。 -/
 theorem neg_trace_ricci_le_of_scalar_lower_GB
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (x : M) (hdim : Module.finrank ℝ E = 3)
     {ρ : ℝ} (hρ : ρ ≤ metricScalarAt (I := 𝓘(ℝ, E)) g x)
@@ -37,8 +28,6 @@ theorem neg_trace_ricci_le_of_scalar_lower_GB
   exact le_trans (neg_trace_ricci_le_GB g x hdim v w hv hw hvw II hsym htr)
     (sub_le_sub_right (neg_le_neg (div_le_div_of_nonneg_right hρ zero_le_two)) _)
 
-/-- disk 密度版：`ρ ≤ R(U z)` ⇒ `−(Ric(U_x,U_x)+Ric(U_y,U_y)) ≤ −ρ·a/2 − K_Σ·a`
-（`a ≥ 0` 为共形系数）。 -/
 theorem diskMap_neg_ricci_trace_le_of_scalar_lower_GB
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (hdim : Module.finrank ℝ E = 3)
     {U : ℂ → M} {z : ℂ} {s : Set ℂ}

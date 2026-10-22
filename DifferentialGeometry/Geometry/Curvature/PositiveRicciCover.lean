@@ -20,7 +20,7 @@ theorem exists_spherical_cover_of_admits_positive_ricci
       IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ p) ∧
       ∀ x : M, Finite (FundamentalGroup M x) := by
   exact exists_spherical_cover_of_admits_constant_positive_sectional_curvature hM
-    (DifferentialGeometry.PDE.RicciFlow.HamiltonPositiveRicci.hamilton_positive_ricci
+    (DifferentialGeometry.RicciFlow.HamiltonPositiveRicci.hamilton_positive_ricci
       (I := 𝓡 3) (M := M) hM hpos).1
 
 end DifferentialGeometry.Geometry

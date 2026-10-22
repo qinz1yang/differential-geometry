@@ -5,11 +5,6 @@ import DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality.Var
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorMetric
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
 
-/-!
-The actual interior chart derivative maps native angular fields and velocities to the pole fields.
-It also maps the genuine native covariant angular derivative using the actual local isometry.
--/
-
 set_option autoImplicit false
 
 noncomputable section

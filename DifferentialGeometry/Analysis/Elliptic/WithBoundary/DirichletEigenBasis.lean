@@ -275,7 +275,6 @@ theorem dirichletLaplacianEigenvalue_nonneg
     (sub_nonneg.mpr (resolvent_eigenvalue_le_one g hu hune))
     (resolvent_eigenvalue_pos g i.1.property).le
 
-
 theorem one_add_dirichletLaplacianEigenvalue_eq_inv
     {g : SmoothRiemannianMetric (I_half n) M}
     (i : DirichletLaplacianEigenIndex g) :

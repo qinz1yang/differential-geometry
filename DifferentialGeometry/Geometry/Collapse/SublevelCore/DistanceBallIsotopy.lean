@@ -1,24 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.GradientBand
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.DistanceCrossing
 
-/-!
-# LC34: distance-sublevel homeomorphism with small tracks (binding)
-
-Blueprint LC34 (master207A:21486) for the LC30 radial function `η` on a complete Riemannian
-manifold (PC setting), with the LC32 constants `a = 1/8`, `b = 3`, `0 ≤ ε < 1/2`, `e < 1/40`
-and `ρ ∈ [1/5, 2]`.
-
-* `radial_distance_crossing_height`: the crossing height `h_ρ` on the band (unique `u ∈ (1/8, 3)`
-  with `d_p(Φ (u - η y) y) = ρ`), constant on flow lines, continuous on the band, `|h_ρ - ρ| < e`.
-* `radial_distance_sublevel_isotopy`: a continuous isotopy `H_λ` of homeomorphisms of `M`,
-  `H_0 = id`, equal to the identity where `η ∉ (1/8, 3)` (in particular off the band `K`), with
-  tracks `d(H_λ q, q) < e / (1 - ε)`, and `H_1` maps `A_ρ`, `η⁻¹(ρ)`, `{η < ρ}` onto the closed
-  distance ball, the distance sphere and the open distance ball of radius `ρ`.
-
-The flow is the LC33 gradient product flow; the slope is LC33's `c_ε = (1 - 2ε)/(1 - ε)`.
-Neither the distance sphere nor the isotopy is asserted to be smooth.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -43,8 +25,6 @@ variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
-/-- The flow data used by LC34: the LC33 product flow, the band value property, the slope of the
-distance along coordinate curves, and the Lipschitz bound of short flow segments in the band. -/
 private theorem radial_flow_data (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g) {p : M} {η : M → ℝ} {ε : ℝ≥0} {e : ℝ}
     (hε1 : (ε : ℝ) < 1) (he : e < 1 / 40) (hclose : ∀ x, |η x - dist p x| < e)
@@ -77,7 +57,6 @@ private theorem radial_flow_data (g : SmoothRiemannianMetric I M)
     have h := htrack (Φ (1 - η y) y) (hR y hy) s t hs hst ht
     rwa [hcomp, hcomp] at h
   · intro y hy s hs
-    -- the flow line `u ↦ Φ (u - η y) y` between `η y` and `η y + s`
     have hsm : ContMDiff 𝓘(ℝ, ℝ) I ∞ (fun u => Φ u y) :=
       hΦc.comp (contMDiff_id.prodMk contMDiff_const)
     have hlev : ∀ u, η y + u ∈ Icc (1 / 8 : ℝ) 3 → η (Φ u y) = η y + u := by
@@ -114,7 +93,6 @@ private theorem radial_flow_data (g : SmoothRiemannianMetric I M)
       rw [hΦ0', zero_sub] at this
       rwa [abs_of_nonpos h]
 
-/-- LC34, crossing height `h_ρ` for the LC30 radial function. -/
 theorem radial_distance_crossing_height (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g) {p : M} {η : M → ℝ} {ε : ℝ≥0} {e : ℝ}
     (hε : (ε : ℝ) < 1 / 2) (he : e < 1 / 40) (hclose : ∀ x, |η x - dist p x| < e)
@@ -146,8 +124,6 @@ theorem radial_distance_crossing_height (g : SmoothRiemannianMetric I M)
     hΦadd hval (div_pos (by linarith) (by linarith)) hslope hclose (by linarith [hρ.1])
     (by linarith [hρ.2])
 
-/-- LC34: the radial sublevel `A_ρ` is carried onto the closed distance ball by a continuous
-isotopy of homeomorphisms with small tracks. -/
 theorem radial_distance_sublevel_isotopy (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g) {p : M} {η : M → ℝ} {ε : ℝ≥0} {e : ℝ}
     (hε : (ε : ℝ) < 1 / 2) (he : e < 1 / 40) (hclose : ∀ x, |η x - dist p x| < e)

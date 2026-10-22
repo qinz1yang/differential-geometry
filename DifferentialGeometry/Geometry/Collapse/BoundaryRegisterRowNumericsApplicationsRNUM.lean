@@ -4,33 +4,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRimSourceZeroO
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeParentOfCore
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBcg07RowBGR
 
-/-!
-# Consumers of the boundary register-level numerics (S-REG-NUM2, G4, part 2)
-
-The rows of the boundary route applied at the parameters of ONE tail member of the stored-choice
-assignment (`EW`, `Sq`, `R`, `m`, the supply `S` of the member, a chain `C` over it): every
-numerical premise is read off the register / the producer's prefix by the theorems of
-`BoundaryRegisterRowNumericsRNUM`.
-
-* `bcg04_row_register_RNUM`, `bcg05_row_register_RNUM`, `bcg06_row_register_RNUM`: BCG04 / BCG05 /
-  BCG06 (`bcg0k_rowAll_BGR`) with `r_∂ := R.rd`: the member premise (N76-3) is the member output,
-  `θ < 1/100` is `EW.θ_lt`, `r_∂ < 1/10000` is `R.rd_phys`, and BCG06's `20 (c 2 + 1) r_∂ < 10⁻⁶`
-  comes from the late request `bdryRdRequest_RNUM (c 2)` (the hypothesis `hrd` is exactly what
-  `exists_boundaryRegister_rowPremises_RNUM`'s assignment theorem provides).
-* `rim_mem_source_zero_register_RNUM`: BCG07 F1 (07.0b) conjunct 1 with its six premises:
-  `β 2 < 1`, `0 ≤ γ ≤ 3/4` from the early choice, `c 2 < 10⁻⁵` from the CHOICE validity
-  (N76-4), `C_ρ Λ Δ < 10⁻⁶` (N76-9) from the staged request `bdryRowRequests_RNUM C_ρ` met by the
-  producer's prefix, and `3 β_c ≤ β₂` — the ONE premise the register does not store (PENDING
-  field `three_βc_le_β₂`; an explicit hypothesis here).
-* `bcg07_row_register_RNUM`, `bcg07_row_extras_register_RNUM`: BCG07's whole row and its BCF01
-  complement (`bcg07_row_BGR`, `bcg07_row_extras_BGR`) with all numerical premises read off the
-  register (F1's six as above, `ε_r < 1/2`, `e ≤ 1/1000`, the `r_∂` block, `θ < 1/100`).
-* `actualZeroDomain_cover_register_RNUM`: ZSP02's `zero_cover` on the boundary chain, with
-  `e ≤ 1/1000` (N76-6) from the producer's prefix.
-* `exists_edgeParent_register_RNUM`: the open edge parent on the chain with ALL its numerical
-  premises discharged (`c 2 < 10⁻⁵`, N76-9, `0 ≤ ε < 1`, `0 < γ_c ≤ 1/100`, `β_c ≤ 10⁻⁵`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -38,8 +11,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -75,20 +48,16 @@ namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-/-- **BCG04 at the register**: `r_∂ = R.rd`; the member premise is the member output. -/
 theorem bcg04_row_register_RNUM (hmem : BoundaryMemberOutputXBA_BSTD2 Sq m R) :
     type_of% (C.bcg04_rowAll_BGR (rd := R.rd) R.rd_pos hmem.1.1.2) :=
   C.bcg04_rowAll_BGR R.rd_pos hmem.1.1.2
 
-/-- **BCG05 at the register**: `r_∂ < 1/10000` from `R.rd_phys`, `θ < 1/100` from `EW.θ_lt`. -/
 theorem bcg05_row_register_RNUM (hmem : BoundaryMemberOutputXBA_BSTD2 Sq m R) :
     type_of% (C.bcg05_rowAll_BGR (rd := R.rd) R.rd_pos
       R.toBoundaryRegisterOver_BSTD1.rd_lt_ten_thousandth_RNUM hmem.1.1.2 EW.θ_lt) :=
   C.bcg05_rowAll_BGR R.rd_pos R.toBoundaryRegisterOver_BSTD1.rd_lt_ten_thousandth_RNUM
     hmem.1.1.2 EW.θ_lt
 
-/-- **BCG06 at the register**: as BCG05, and `20 (c 2 + 1) r_∂ < 10⁻⁶` from the late request
-`bdryRdRequest_RNUM (c 2)` met by the register (`hrd`). -/
 theorem bcg06_row_register_RNUM
     (hrd : R.rd ≤ (bdryRdRequest_RNUM (c 2)).rd V R.δlocal R.Lmax R.βd R.εN R.Hd)
     (hmem : BoundaryMemberOutputXBA_BSTD2 Sq m R) :
@@ -98,10 +67,6 @@ theorem bcg06_row_register_RNUM
   C.bcg06_rowAll_BGR R.rd_pos R.toBoundaryRegisterOver_BSTD1.rd_lt_ten_thousandth_RNUM
     (R.toBoundaryRegisterOver_BSTD1.rd_mul_lt_of_request_RNUM hrd) hmem.1.1.2 EW.θ_lt
 
-/-- **BCG07 F1 (07.0b) conjunct 1 at the register**: the rim of the edge source lies in the circle
-source. The six premises: `3 β_c ≤ β₂` (PENDING register field; hypothesis `h3βc`), `β 2 < 1`,
-`0 ≤ γ ≤ 3/4` (early choice), `c 2 < 10⁻⁵` (CHOICE validity, N76-4), `C_ρ Λ Δ < 10⁻⁶` (N76-9, the
-request `bdryRowRequests_RNUM C_ρ` met by the producer's prefix `P`). -/
 theorem rim_mem_source_zero_register_RNUM
     (hval : BoundaryChainChoiceValidity_BAUGD Ξ Γ Sg eg c cw cadj)
     (h3βc : 3 * EW.early.βc ≤ EW.early.β₂) {P : C14PreFinal}
@@ -114,9 +79,6 @@ theorem rim_mem_source_zero_register_RNUM
   exact C.rim_mem_source_zero_OF1 (by rw [EW.early.β_two]; exact h3βc) hβ2 hγ0 hγ34
     hval.c_two_lt_E4 hC Bs hp hT
 
-/-- **The open edge parent on the chain, all numerical premises discharged**: `c 2 < 10⁻⁵`
-(CHOICE validity), N76-9 (request met by the prefix `P`), `0 ≤ ε < 1`, `0 < γ_c ≤ 1/100`,
-`β_c ≤ 10⁻⁵` (early choice). -/
 theorem exists_edgeParent_register_RNUM
     (hval : BoundaryChainChoiceValidity_BAUGD Ξ Γ Sg eg c cw cadj) {P : C14PreFinal}
     (hEP : EW.early.toBoundaryEarlyParams_BSTD1 = P.toBdryParams_BSTD1)
@@ -131,8 +93,6 @@ theorem exists_edgeParent_register_RNUM
   exact C.exists_edgeParent_of_core_BAUGD hval.c_two_lt_E4 hC hε0 hε hγc hγc1 hβc1 Bc U hU hcut
     hsub hrk
 
-/-- **ZSP02 `zero_cover` on the boundary chain at the register** (N76-6): `e ≤ 1/1000` is the
-producer's prefix `P` (`P.e_lt3`). -/
 theorem actualZeroDomain_cover_register_RNUM {P : C14PreFinal}
     (hEP : EW.early.toBoundaryEarlyParams_BSTD1 = P.toBdryParams_BSTD1) (k : S.ZeroIdx_BAUGC)
     (q : (Sq.W m).pieceInterior ⊤)
@@ -142,9 +102,6 @@ theorem actualZeroDomain_cover_register_RNUM {P : C14PreFinal}
   C.actualZeroDomain_cover_BGR (e_lt_milli_of_prefix_RNUM EW.early.toBoundaryEarlyOver_BSTD1 hEP).le
     k q hq
 
-/-- **BCG07, the whole row, at the register**: every numerical premise of `bcg07_row_BGR` (F1's
-six, F3's `ε_r < 1/2` and `e ≤ 1/1000`, E4's `r_∂` block with `θ < 1/100`) read off the register /
-the producer's prefix; the PENDING register field `3 β_c ≤ β 2` is the hypothesis `h3βc`. -/
 theorem bcg07_row_register_RNUM
     (hval : BoundaryChainChoiceValidity_BAUGD Ξ Γ Sg eg c cw cadj)
     (h3βc : 3 * EW.early.βc ≤ EW.early.β 2) {P : C14PreFinal}
@@ -170,7 +127,6 @@ theorem bcg07_row_register_RNUM
     R.toBoundaryRegisterOver_BSTD1.rd_lt_ten_thousandth_RNUM
     (R.toBoundaryRegisterOver_BSTD1.rd_mul_lt_of_request_RNUM hrd) hmem.1.1.2 EW.θ_lt WF
 
-/-- **BCG07's complement used by BCF01, at the register** (`ε_r < 1/2` and the `r_∂` block). -/
 theorem bcg07_row_extras_register_RNUM
     (hrd : R.rd ≤ (bdryRdRequest_RNUM (c 2)).rd V R.δlocal R.Lmax R.βd R.εN R.Hd)
     (hmem : BoundaryMemberOutputXBA_BSTD2 Sq m R) {Bs : BoundaryGaf02BasesV2 C.toChain}

@@ -166,7 +166,6 @@ variable {V : Type v} {E : Type w} [Finite E]
       (flagMap N endpoint chart q '' closedBall (0 : E3) 2))
   (s : E) (a : BoundaryAttachment) (hends : endpoint s false ≠ endpoint s true)
 
-
 variable (b : LFlag endpoint s ⊕ RFlag endpoint s → OrientedBallChart (CS N endpoint chart s a).toClosedOrientedManifold)
   (C : ∀ v, SmoothBoundaryAtlas (𝓡 3) 3
     {x : (N v).Carrier | (⟨v, x⟩ : Σ v, (N v).Carrier) ∉
@@ -260,7 +259,6 @@ variable {V : Type v} {E : Type w} [Finite E]
     Disjoint (flagMap N endpoint chart p '' closedBall (0 : E3) 2)
       (flagMap N endpoint chart q '' closedBall (0 : E3) 2))
   (s : E) (a : BoundaryAttachment) (hends : endpoint s false ≠ endpoint s true)
-
 
 variable (b : LFlag endpoint s ⊕ RFlag endpoint s → OrientedBallChart (CS N endpoint chart s a).toClosedOrientedManifold)
   (H : Quot (seamRel N endpoint chart hdisj s a) ≃ₜ

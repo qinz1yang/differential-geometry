@@ -1,38 +1,12 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainRow
 
-/-!
-# The GAF02 chain assembler and the full CHOICE evidence (review 66, D66-2 / D66-3)
-
-* `Gaf02Chain.ofOutputs` (D66-2): the reusable ASSEMBLER — from given selections and planes with
-their
-  stage-test conclusions, the packet hypotheses, the numbers and, per stage, a native CFS15 output
-  whose
-  plane parameter IS the given plane and whose radius is `Σ_jρ ∘ sel_j`, the chain object with
-  `.active` slots (`.active O` records "has a native output", not "stage family non-empty", D66-4).
-  `ofOutputs_sel`, `ofOutputs_plane`, `ofOutputs_slot`, `ofOutputs_map` (rfl): the assembled
-  chain's data
-  are the given ones; its smoothing maps are the outputs' ambient nearest maps. The enhanced
-  producer feeds
-  it `A.plane` and `A`'s forgetful tests (lane C14-GAF8, `Gaf02ChainE`).
-* `gaf02_chain_choice_full_GAF8` (D66-3): ONE call of GAF01's shared-moduli row and its CHOICE
-(graph
-  moduli `C_TCP, C_EGP, C_SGP`) returning, besides `gaf02_chain_choice_GAF8`'s conclusions, the
-  whole
-  per-stage CHOICE evidence: (OS) `ε_j < 1/(1000(Ω+1))`, `e_j < Σ_j/1000`, `2e_j < 1/(48Ω)`,
-  `ε_j < 1/10`,
-  `ε_j < α_j`, the stage budgets (value, derivative, `ε_j(L₀ + H) + H < 1/2`), `ν + e_j ≤ 1/(48Ω)`,
-  and the
-  one-sheet budget (SN) — `Ω = max 1 (max C_TCP (max C_EGP C_SGP))`. Nothing is re-chosen after the
-  family.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -49,27 +23,20 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
 
-/-- The model metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricN_GAF8A
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPackets`, as a named local instance. -/
 local instance instChartedN_GAF8A
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricC_GAF8A
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
-/-- **The GAF02 chain assembler** (review 66, D66-2): the chain object built from given selections
-`sel` and planes `plane` with their stage-test conclusions and, per stage, a native CFS15 output
-whose
-plane slot is `plane st` and whose radius is `Σ_st ρ ∘ sel st`; every slot is `.active` (D66-4). -/
 def Gaf02Chain.ofOutputs {P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
     Lmax τ γ δ
     εr e T V} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
@@ -220,9 +187,6 @@ def Gaf02Chain.ofOutputs {P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs 
     Gaf02Chain P Kj Ξ Γ S eg c cw :=
   ⟨hstd, hnum, sel, hsel, plane, t0, t1, t2, fun st => .active (O st)⟩
 
-/-- The assembled chain's selections, planes and slots are the given ones; its smoothing maps are
-the
-outputs' ambient nearest maps `a_j = ι_j ∘ p_j`. -/
 theorem Gaf02Chain.ofOutputs_data {P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s'
     ε γc βc
     Lmax τ γ δ εr e T V} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
@@ -385,13 +349,6 @@ theorem Gaf02Chain.ofOutputs_data {P : LocalChartPackets X g hmetric ρ hρ Λ �
   · intro st
     exact Eq.refl ((O st).ambient)
 
-/-- **GAF01's moduli and the FULL CHOICE evidence in the chain's form** (D66-3): GAF01's shared
-moduli `θ, Ξ` at jet order
-`Kj` and a CHOICE `c, Γ, Σ, e` (graph moduli `C_TCP, C_EGP, C_SGP`, `c₃ < c_adj`) with the stage
-tests' parameter ranges (`Γ_j < 1`, `Σ_j < Γ_j/200`, `Σ_j < Γ_j³/(100C_j)`,
-`e_j < min(1/100, Γ_jΣ_j/100,
-Σ_j/1000)`), CFS15's modulus and interior condition at `Γ_j`, and the kernel's numbers
-(`128Ξ⁻¹Σ ≤ 1/5`, `(5/3)ΞΣ < c₁`, the derivative budgets, `c_j ≤ 4κ/5`, `c_j ≤ 3Σ_{j+1}/10`, …). -/
 theorem gaf02_chain_choice_full_GAF8 (Kj : ℕ) {cadj : ℝ} (hcadj : 0 < cadj) :
     ∃ (θ : Fin 3 → ℝ) (Ξ : Fin 3 → ℝ → ℝ) (c Γ S eg : Fin 3 → ℝ),
       (∀ j, 0 < θ j ∧ 0 < Γ j ∧ Γ j < θ j ∧ Γ j < 1 ∧ 0 < Ξ j (Γ j) ∧

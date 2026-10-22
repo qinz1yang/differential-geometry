@@ -8,35 +8,16 @@ import DifferentialGeometry.Topology.Manifold.ULift
 import DifferentialGeometry.Topology.Manifold.HalfLine
 import DifferentialGeometry.Topology.Manifold.EuclideanHalfSpace.Instances
 
-/-!
-# The model Möbius band base
-
-Lane MD3, T5. The first `MobiusBase` of the tree, `mobiusBase`, built like `planarBase`. Its
-surface `mobiusSurface` is the sublevel set `mobiusSet = {mobiusWidth ≤ 1}` of the width
-`mobiusWidth [θ, y] = y²` in the lift `MobiusLift = ULift MobiusBand` of the open Möbius band of
-`SaddleSlabModels.lean`, with the regular-sublevel atlas shifted by `shiftAtlas'` (`mobiusAtlas`;
-the shift keeps every chart off `0`, so pieces can be immersed across their boundary). The
-orientation double cover `mobiusBandCover (t, y) = [arg t, y]` of `Circle × ℝ` is smooth
-(`contMDiff_mobiusCover`), and
-`mobiusVec [θ, y] = y e^{iθ}` inverts it off the core (`mobiusBandCover_unitOf`). The collar
-`mobiusCollar (e^{iθ}, s) = [θ, 1 - s / 8]` (`mobiusCollar_apply`) exhausts the boundary
-`{y² = 1}` (`mobiusSet_boundary_eq`). The embedding `mobiusEmbed` into `ℝ³` is
-`[θ, y] ↦ mobiusPoint (e^{iθ}) ((1 - y) / 2)` (`mobiusBase_embedding_apply`): it is injective
-(`mobiusTriple_injOn`, through `mobiusVec` and `mobiusSq [θ, y] = e^{2iθ}`), an immersion
-(`isImmersion_mobiusEmbed`, by the explicit differential `hasFDerivAt_mobiusTripleLift`), and its
-range is `mobiusModel` (`range_mobiusEmbed_set`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 attribute [local instance] finrank_real_complex_fact'
 
@@ -391,7 +372,7 @@ theorem halfSpaceOneLift_val_zero' (h : EuclideanHalfSpace 1) :
   change max (h.val 0) 0 = h.val 0
   exact max_eq_left h.2
 
-theorem halfPoint_apply_zero (s : ℝ) (hs : 0 ≤ s) : (halfPoint s hs).val 0 = s := rfl
+theorem halfPoint_apply_zero (s : ℝ) (hs : 0 ≤ s) : (halfSpacePoint s hs).val 0 = s := rfl
 
 def mobiusCollarFun (q : Circle × EuclideanHalfSpace 1) : mobiusSet.{u} :=
   ⟨ULift.up (mobiusBandCover (q.1, 1 - min (q.2.val 0) 1 / 8)), by
@@ -524,9 +505,9 @@ def mobiusCollar : PartialDiffeomorph circleCollarModel (𝓡∂ 2) (Circle × E
 theorem mobiusCollar_source : mobiusCollar.{u}.source = circleCollarSource := rfl
 
 theorem mobiusCollar_apply (θ s : ℝ) (hs : 0 ≤ s) (hs1 : s < 1) :
-    (mobiusCollar.{u} (Circle.exp θ, halfPoint s hs)).val.down = mobiusProj (θ, 1 - s / 8) := by
-  change (mobiusCollarFun.{u} (Circle.exp θ, halfPoint s hs)).val.down = _
-  rw [mobiusCollarFun_val (show (Circle.exp θ, halfPoint s hs) ∈ circleCollarSource from hs1)]
+    (mobiusCollar.{u} (Circle.exp θ, halfSpacePoint s hs)).val.down = mobiusProj (θ, 1 - s / 8) := by
+  change (mobiusCollarFun.{u} (Circle.exp θ, halfSpacePoint s hs)).val.down = _
+  rw [mobiusCollarFun_val (show (Circle.exp θ, halfSpacePoint s hs) ∈ circleCollarSource from hs1)]
   exact mobiusBandCover_exp θ _
 
 theorem mobiusCollar_zero (t : Circle) :
@@ -972,4 +953,4 @@ theorem mobiusBase_embedding_apply (θ y : ℝ) (h : ULift.up (mobiusProj (θ, y
 
 end Base
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

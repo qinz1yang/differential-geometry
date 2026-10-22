@@ -1,19 +1,12 @@
 import DifferentialGeometry.Geometry.Metric.Approximation.LineUnitBallSplitting
 import DifferentialGeometry.Geometry.Comparison.OutwardPrefixCalibration
 
-/-!
-# Exact annular anchors with a radial calibration budget
-
-The auxiliary angle also satisfies θ ≤ σ/4. This retained choice allows LC69 to calibrate the
-original radial distance, uniformly for all sufficiently large normalization factors.
--/
-
 set_option autoImplicit false
 
 open Set Metric Real
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 universe u v
 
@@ -67,10 +60,8 @@ theorem exists_original_radial_exact_scale_anchors {σ : ℝ} (hσ : 0 < σ) (h�
   have hδ2 : δ < (1 - cos θ) / 600 := hδ.trans_le (min_le_right _ _)
   set D : ℝ := dist p q with hD
   have hDpos : 0 < D := by linarith
-  -- LC25: the outward point at twice the radius.
   obtain ⟨q', hpq', hlow, hhigh⟩ := φ.exists_outward_point_on_annulus H hsegments
     (a := 1 / 10) (b := 10) (by norm_num) (by norm_num) (by linarith) (by linarith) ⟨hq1, hq2⟩
-  -- The point `z` at distance `D` from `q` on a segment towards `q'`.
   obtain ⟨z, -, hqz, -, hzq', -, -, -⟩ :=
     exists_equal_radius_endpoints_with_excess_le hseg' q q' q' dist_nonneg hlow hlow
   have hpz_low : 2 * D - 15 * δ < dist p z := by
@@ -81,14 +72,12 @@ theorem exists_original_radial_exact_scale_anchors {σ : ℝ} (hσ : 0 < σ) (h�
     linarith
   have hpz_nonneg : 0 ≤ dist p z := dist_nonneg
   have hqp : dist q p = D := dist_comm q p
-  -- The angle at `q` of `(q; p, z)` at curvature `-(1/60)²`.
   have hangle0 : π - θ < comparisonAngleNegCurvature ((1 / 60) ^ 2) D D (dist p z) := by
     apply pi_sub_lt_comparisonAngle_equal (by norm_num) hDpos hpz_nonneg hpz_up
       (by nlinarith) hθ.le
     rw [div_lt_iff₀ hDpos]
     have : 4 * (2 * D - dist p z) < 60 * δ := by linarith
     nlinarith
-  -- Shortening to the exact length `s = L / λ`.
   set s : ℝ := L / lam with hs
   have hlampos : 0 < lam := lt_of_lt_of_le (by positivity) hlam
   have hspos : 0 < s := div_pos hLpos hlampos
@@ -132,7 +121,6 @@ theorem exists_original_radial_exact_scale_anchors {σ : ℝ} (hσ : 0 < σ) (h�
     linarith
   have hchord := two_mul_cos_half_lt_of_pi_sub_lt_comparisonAngleNegCurvature hκ hspos
     dist_nonneg hab_up hθ.le (by linarith [two_le_pi]) hangle_s
-  -- The comparison angle in the rescaled distance at curvature `-σ`.
   have hlams : lam * s = L := by
     rw [hs]
     field_simp
@@ -144,5 +132,4 @@ theorem exists_original_radial_exact_scale_anchors {σ : ℝ} (hσ : 0 < σ) (h�
   rw [hqa, hqb]
   exact hfinal
 
-
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

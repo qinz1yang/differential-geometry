@@ -1,19 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabProof.TwoArc
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabProof.Matching
 
-/-!
-# One-saddle strips with a connected lower level
-
-Lane RG03c (MD2b). When the lower level `f ⁻¹' {a}` of a one-saddle strip `D` is connected it is
-one circle, parametrised by `ι` (`exists_circle_connected`), and both attaching arcs
-`t ↦ invFun ι (arc D σ t)`, `σ = ±1`, are disjoint immersed arcs on it (`arcs_disjoint`); so they
-have an attaching type `s = ±1` (`HasArcType`). `exists_levelMatching_connected`: two such strips
-of the same model radius and the same type have maps `h`, `h'` between their lower levels with all
-the properties of `exists_levelMatching` (inverse to each other, matching both attaching arcs,
-`h ∘ π_a` smooth within the slab), built from one circle diffeomorphism
-`exists_addCircle_diffeo_twoArc`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -22,7 +9,7 @@ open Set Filter Function
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Topology DifferentialGeometry.Topology.Morse
 
-namespace GC.Seifert.SaddleSlabProof
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.SaddleSlabProof
 
 variable {H : Type} [TopologicalSpace H] {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   {I : ModelWithCorners ℝ (MorseModel 2) H} [IsManifold I ∞ M] [T2Space M] [I.Boundaryless]
@@ -230,4 +217,4 @@ theorem exists_levelMatching_connected (D : GradientLikeStrip I f a b {p})
     exact contMDiffWithinAt_branch D' hf' hrm' hab' hreg' hι k.symm hinv' hab₀' hrc'
       (fun z _ => rfl) hx hz
 
-end GC.Seifert.SaddleSlabProof
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.SaddleSlabProof

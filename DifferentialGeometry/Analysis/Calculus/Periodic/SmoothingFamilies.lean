@@ -2,14 +2,6 @@ import DifferentialGeometry.Analysis.Calculus.Periodic.Smoothing
 import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
 import Mathlib.Analysis.Calculus.Deriv.Support
 
-
-
-
-
-
-
-
-
 noncomputable section
 
 open MeasureTheory Filter Function ContinuousLinearMap Set
@@ -18,8 +10,6 @@ open scoped Topology ContDiff Convolution
 namespace DifferentialGeometry.Analysis
 
 variable {F K : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [TopologicalSpace K]
-
-
 
 theorem continuous_convolution_family {k : ℝ → ℝ} (hk : Continuous k)
     (hks : HasCompactSupport k) {f : K × ℝ → F} (hf : Continuous f) :
@@ -44,7 +34,6 @@ theorem hasCompactSupport_iteratedDeriv {k : ℝ → ℝ} (hk : HasCompactSuppor
   | zero => simpa only [iteratedDeriv_zero] using hk
   | succ n ih => simpa only [iteratedDeriv_succ] using ih.deriv
 
-
 theorem iteratedDeriv_convolution_left {k : ℝ → ℝ} (hk : ContDiff ℝ ∞ k)
     (hks : HasCompactSupport k) {f : ℝ → F} (hf : Continuous f) (n : ℕ) :
     iteratedDeriv n (k ⋆[lsmul ℝ ℝ, volume] f) =
@@ -59,7 +48,6 @@ theorem iteratedDeriv_convolution_left {k : ℝ → ℝ} (hk : ContDiff ℝ ∞ 
       exact hk.iterate_deriv n
     exact ((hasCompactSupport_iteratedDeriv hks n).hasDerivAt_convolution_left
       (lsmul ℝ ℝ) (hkn.of_le (by simp)) hf.locallyIntegrable x).deriv
-
 
 theorem continuous_iteratedDeriv_smoothPeriodic (φ : ContDiffBump (0 : ℝ))
     {f : K × ℝ → F} (hf : Continuous f) (n : ℕ) :

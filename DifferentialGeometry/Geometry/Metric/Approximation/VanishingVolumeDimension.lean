@@ -6,7 +6,7 @@ open Set Metric Filter MeasureTheory
 open scoped Topology ENNReal
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 
-namespace GC.MetricGeometry.PointedGHConverges
+namespace DifferentialGeometry.MetricGeometry.PointedGHConverges
 
 universe u v
 
@@ -32,4 +32,4 @@ theorem dimH_le_two_of_vanishing_normalizedHausdorffMeasure
   obtain ⟨i, hi, hj⟩ := (hbound.and hsmall).exists
   exact (not_lt_of_ge hi) hj
 
-end GC.MetricGeometry.PointedGHConverges
+end DifferentialGeometry.MetricGeometry.PointedGHConverges

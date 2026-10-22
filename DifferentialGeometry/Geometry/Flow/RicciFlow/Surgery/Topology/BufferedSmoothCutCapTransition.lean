@@ -16,7 +16,7 @@ open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Manifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -160,4 +160,4 @@ theorem exists_smoothCutCapTransition_boundaryFrameReversing_of_buffered_finite_
   exact buffered_boundary_orientation_signed hδ hδ1 f hf hdisj hs hL b o (oE b)
     (A b) (a b) (ha b) (hA b) (hmatched b) z v w
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -1,20 +1,5 @@
 import DifferentialGeometry.Geometry.Fibration.ManifoldBlockDerivativeApplications
 
-/-!
-# Riemannian derivative bounds from local Lipschitz bounds (tools for CGP02's block budgets)
-
-In T0's convention (a smooth metric `g` whose Riemannian distance is the distance of `M`, no bundle
-instances), with `ν = √(g_x(v, v))`:
-
-* `abs_mvfderiv_le_of_lipschitzOn_riem`: a real function `L`-Lipschitz on an open set `U ∋ x` and
-  differentiable at `x` has `|df(v)| ≤ L ν` (the tree's unit-vector version
-  `abs_mvfderiv_le_of_lipschitzOn` plus the scaling `abs_mvfderiv_le_mul_sqrt_of_unit`);
-* `norm_mvfderiv_le_of_lipschitzOn_riem`: the same for maps to an inner product space
-  (`‖df(v)‖ ≤ L ν`, testing against the unit vector `df(v)/‖df(v)‖`);
-* `mvfderiv_comp_hasDerivAt`, `mvfderiv_comp_hasFDerivAt`, `mvfderiv_clm_comp`: the chain rule for
-  a real profile, a vector profile and a continuous linear map after a manifold map.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -36,7 +21,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
 
-/-- Chain rule: a vector profile `φ` with derivative `φ'` at `f(x)` after a manifold map `f`. -/
 theorem mvfderiv_comp_hasFDerivAt {f : M → F} {x : M} (hf : MDifferentiableAt I 𝓘(ℝ, F) f x)
     {φ : F → G} {φ' : F →L[ℝ] G} (hφ : HasFDerivAt φ φ' (f x)) (v : TangentSpace I x) :
     mvfderiv I (fun y => φ (f y)) x v = φ' (mvfderiv I f x v) := by
@@ -46,13 +30,11 @@ theorem mvfderiv_comp_hasFDerivAt {f : M → F} {x : M} (hf : MDifferentiableAt 
   rw [h.mfderiv]
   rfl
 
-/-- Chain rule: a continuous linear map after a manifold map. -/
 theorem mvfderiv_clm_comp {f : M → F} {x : M} (hf : MDifferentiableAt I 𝓘(ℝ, F) f x)
     (A : F →L[ℝ] G) (v : TangentSpace I x) :
     mvfderiv I (fun y => A (f y)) x v = A (mvfderiv I f x v) :=
   mvfderiv_comp_hasFDerivAt hf A.hasFDerivAt v
 
-/-- Chain rule: a real profile `φ` with derivative `φ'` at `f(x)` after a real function `f`. -/
 theorem mvfderiv_comp_hasDerivAt {f : M → ℝ} {x : M} (hf : MDifferentiableAt I 𝓘(ℝ, ℝ) f x)
     {φ : ℝ → ℝ} {φ' : ℝ} (hφ : HasDerivAt φ φ' (f x)) (v : TangentSpace I x) :
     mvfderiv I (fun y => φ (f y)) x v = φ' * mvfderiv I f x v := by
@@ -69,7 +51,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [CompleteSpace M]
   [SigmaCompactSpace M]
 
-/-- **Local Lipschitz ⇒ Riemannian derivative bound** (real functions, T0 convention). -/
 theorem abs_mvfderiv_le_of_lipschitzOn_riem (g : SmoothRiemannianMetric I M)
     (hmetric : ∀ a b : M, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)) {f : M → ℝ}
     {U : Set M} (hU : IsOpen U) {x : M} (hx : x ∈ U) (hf : MDifferentiableAt I 𝓘(ℝ, ℝ) f x)
@@ -87,7 +68,6 @@ theorem abs_mvfderiv_le_of_lipschitzOn_riem (g : SmoothRiemannianMetric I M)
       hU hx hf hlip w hw
   exact abs_mvfderiv_le_mul_sqrt_of_unit g hEnorm hunit v
 
-/-- **Local Lipschitz ⇒ Riemannian derivative bound** for maps to an inner product space. -/
 theorem norm_mvfderiv_le_of_lipschitzOn_riem {W : Type*} [NormedAddCommGroup W]
     [InnerProductSpace ℝ W] (g : SmoothRiemannianMetric I M)
     (hmetric : ∀ a b : M, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)) {f : M → W}

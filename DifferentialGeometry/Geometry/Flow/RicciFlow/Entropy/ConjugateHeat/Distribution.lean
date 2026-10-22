@@ -6,7 +6,7 @@ import DifferentialGeometry.Geometry.Operator.Hessian.TraceFormula
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Entropy
+namespace DifferentialGeometry.RicciFlow.Entropy
 
 open Bundle Set _root_.MeasureTheory
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
@@ -99,4 +99,4 @@ theorem integral_conjugate_heat_adjoint_eq_divergence_in_chart
     (hρ.of_le (by norm_num)) (fun i => (0, chartModelBasis E i))
     (fun j => (0, chartModelBasis E j)) (1, 0) hdiv ht hφ hφc hφs
 
-end DifferentialGeometry.PDE.RicciFlow.Entropy
+end DifferentialGeometry.RicciFlow.Entropy

@@ -1,22 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldOneConeAssembly
 
-/-!
-# The image of the triangle under the assembled cone fold
-
-Lane A4b2 (design `docs/geometrization/handoffs/20261004-design-a4-cone-fold.md`, §6, "separation
-is structural"). On the triangle `T` of a one-cone shape every branch of `foldE p` has an
-explicit image region:
-* on `R₂ = {η₀ < h}`: `‖E - 3/2‖ = G(η₀) < G(h)` (`foldE_image_zero`);
-* on `R₁ = {η₁ < h}`: `‖E + 3/2‖ = coneRadial η₁ < G(h)` (`foldE_image_cone`);
-* on the lens: `‖E - 3/2‖ = G(η₀) ≥ G(h)`, `‖E + 3/2‖ = G(η₁) ≥ G(h)`, `‖E‖ < 2`
-  (`foldE_image_lens`);
-* elsewhere: `‖E‖ = outerProfile y > 2`, `‖E ∓ 3/2‖ ≥ G(h)` (`foldE_image_inf`; for `y ≤ Y₁` the
-  angle of `E` lies between those of the wall-0 and wall-1 bridges, and `|R e^{iA} ∓ 3/2|` is
-  monotone in `A ∈ [0, π]`; above `Y₁` the outer profile exceeds `3/2 + G(Y₁)`).
-In all cases `Im E ≥ 0` (the angles lie in `[0, π]`), `‖E‖ < 3` and `‖E - 3/2‖ > 1/2`
-(`foldE_mem_target`). Since `G(h) < 3/2` the four regions are pairwise disjoint.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -24,7 +7,7 @@ noncomputable section
 open Complex Filter
 open scoped ComplexConjugate ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 theorem halfArg_mem_Ico {S R J : ℝ} (hJ : 0 ≤ J) (hSR : 0 < S + R) :
     0 ≤ halfArg S R J ∧ halfArg S R J < Real.pi := by
@@ -68,8 +51,6 @@ theorem normSq_polar_sub (R c θ : ℝ) :
 namespace ConeShape
 
 variable (σ : ConeShape)
-
-/-! ### Angle ranges on the triangle -/
 
 theorem bridgeZero_im_nonneg {z : ℂ} (hx : 0 ≤ z.re) : 0 ≤ (σ.bridgeZero z).im :=
   twoCircle_im_nonneg hx
@@ -144,8 +125,6 @@ theorem angleInfW_mem {ν : ℂ → ℝ} {z : ℂ} (hz : z ∈ σ.domOne) (hx : 
   unfold angleInfW
   refine ⟨ha, ?_, ?_, hb⟩ <;> nlinarith
 
-/-! ### The branches of `foldE` on the triangle -/
-
 section Branches
 
 variable (hθ : σ.θ₂ = 0) (h₁ : Real.cos σ.θ₁ = 0 ∨ 1 / 2 ≤ Real.cos σ.θ₁)
@@ -186,8 +165,6 @@ theorem foldE_of_inf {p : ℕ} {z : ℂ} (h0 : σ.foldH ≤ cuspZeroHeight z)
     lt_trans (σ.foldA₁_lt_foldB₁ h₁ h₂) (σ.foldB₁_lt_foldH h₁ h₂)
   simp only [foldE, not_lt.2 h0, not_lt.2 (le_trans hAH.le h1), not_lt.2 h1, not_lt.2 hL,
     ↓reduceIte]
-
-/-! ### Image regions -/
 
 theorem coneProfile_foldH_lt : coneProfile σ.constK σ.foldH < 3 / 2 := by
   have := (coneProfile_lt_three_halves_iff σ.constK_pos σ.foldH_pos.le).2 σ.foldH_lt_sqrt
@@ -392,4 +369,4 @@ end Branches
 
 end ConeShape
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

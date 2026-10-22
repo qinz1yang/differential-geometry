@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Bounds.Bo
 import DifferentialGeometry.Geometry.Metric.Convergence.Defs
 import DifferentialGeometry.Topology.Exhaustion
 import DifferentialGeometry.Topology.SigmaCompactOpen
+
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
@@ -723,7 +724,6 @@ theorem metric_source_compact_set_is_compact
       exact ⟨⟨x, hKsrc hxK⟩, hxK, rfl⟩
   rw [hImage]
   exact hK
-
 
 end MetricCompactnessCore
 

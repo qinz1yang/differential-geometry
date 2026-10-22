@@ -13,7 +13,7 @@ import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm
 
 noncomputable section
 open Set Filter
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open DifferentialGeometry.CheegerGromovCompactness CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Curvature
 open scoped _root_.Manifold ContDiff _root_.Topology
@@ -168,7 +168,6 @@ private theorem exists_backward_slice_normalized_shrinker_of_euclidean_model
     dsimp only [P, PointedFlowData.atTime] at h' ⊢
     simpa only [Function.comp_def, hscale, theta] using h'
 
-
 end EuclideanModel
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -262,4 +261,4 @@ theorem exists_backward_slice_normalized_shrinker_of_reducedLength_bound
     apply (hpotential K hK).congr
     exact Filter.Eventually.of_forall fun i x _ => hell (Psi.map i x) (tau (phi i))
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

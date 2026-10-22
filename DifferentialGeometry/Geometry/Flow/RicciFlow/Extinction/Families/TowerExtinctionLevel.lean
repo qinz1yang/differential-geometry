@@ -6,9 +6,9 @@ noncomputable section
 
 open scoped Manifold
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+open DifferentialGeometry.RicciFlow.Extinction.Families
 
 universe u
 
@@ -149,6 +149,6 @@ theorem hasExtinctObservationTower_of_retainedCoreTower_extinctByLevelWithin
   hasExtinctObservationTower_of_retainedCoreTower_uniformRecordsAbove M g T hbfr hctrl
     (T.toObservationTower.uniformRecordsAbove_of_extinctByLevelWithin_extinctionThreshold h)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end

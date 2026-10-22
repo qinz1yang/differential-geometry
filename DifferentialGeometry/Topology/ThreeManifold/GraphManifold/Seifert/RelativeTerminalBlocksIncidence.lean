@@ -1,25 +1,15 @@
-import
-DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeTerminalBlocksSolid
-
-/-!
-# Solid incidence in the positive protected branch
-
-Two solid endpoints have no other ports. Connectedness of the original closed carrier then
-makes their seam pair contain every component. Such a configuration is incompatible with an
-actual protected injective seam. A terminal inner solid filling therefore has a pants host in
-the branch with a protected seam.
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeTerminalBlocksSolid
 
 set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert.RelativeNormalization.MixedStage
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization.MixedStage
 
 variable {Q : ConnectedClosedOrientedManifold.{u} 3}
 
@@ -96,4 +86,4 @@ theorem terminal_inner_solid_host_eq_three (ht : σ.IsTerminal)
   have h2 := σ.terminal_inner_solid_host_ne_two ht b hj hk
   omega
 
-end GC.Seifert.RelativeNormalization.MixedStage
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization.MixedStage

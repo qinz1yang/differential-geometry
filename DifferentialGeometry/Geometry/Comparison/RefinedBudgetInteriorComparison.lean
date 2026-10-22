@@ -5,7 +5,6 @@ import DifferentialGeometry.Topology.MetricSpace.IsometricBufferSegment
 
 set_option autoImplicit false
 
-
 open Set Metric Filter Topology
 
 namespace Metric.MinimizingHinge

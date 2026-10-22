@@ -5,22 +5,16 @@ set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology Set
-open Manifold GC.LongTime DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.RicciFlow.Surgery.Topology Set
+open Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff ENNReal
 
 universe u
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-/-! CH12-O50 GB: the thickness conjunct of P2 from `hthickW` (`thickW_shape_O40` body, inline)
-and the isotopy facts (bijective slices, identity off `B(4R)`): `E (μ, ·)` maps `B(a)` into
-`B(4R')` when `4R ≤ 4R'` and `a ≤ 4R'`. -/
-
-/-- **GB.** P2's last conjunct, for any track `f` satisfying the P2 hypothesis at `(ε', R', k')`
-with `R₀ ≤ R'`, `ε' ≤ ε₀`, `k₀ ≤ k'`, `T₀ ≤ t`. -/
 theorem step_thick_O50 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) (wstar a : ℝ)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) (wstar a : ℝ)
     (hthickW :
       ∃ (ε₀ R₀ T₀ : ℝ) (k₀ : ℕ), 0 < ε₀ ∧ ∃ hT₀ : 0 < T₀,
         ∀ (s : ℝ) (hs : T₀ ≤ s) (q : H.Carrier → (postStage F.observation s).Carrier) (R'' : ℝ),
@@ -67,4 +61,4 @@ theorem step_thick_O50 {P : OrientedThreeStage.{u}} {g : P.Metric}
   exact hth s (le_trans hTt hs.1) (f s hs) R' hR₀ hsm
     (fun k'' hk'' p hp => lt_of_lt_of_le (herr k'' (le_trans hk'' hk') p hp) hε') (E (μ, y)) hmem
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

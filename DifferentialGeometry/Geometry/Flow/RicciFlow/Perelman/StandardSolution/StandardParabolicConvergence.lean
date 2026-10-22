@@ -6,10 +6,10 @@ noncomputable section
 
 open Set Filter Manifold
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 
@@ -36,7 +36,6 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   change scaleMetric B hB ((S i).metric (time i + 0 / B)) =
     scaleMetric B hB ((S i).metric (time i))
   rw [zero_div, add_zero]
-
 
 theorem exists_standard_parabolic_pointed_convergence_within_radius
     (B : ℝ) (hB : 0 < B) (S : ℕ → PartialStandardSolution)
@@ -114,4 +113,4 @@ theorem exists_standard_parabolic_pointed_convergence_within_radius
     exact hcompact (r / Real.sqrt B) (div_nonneg hr hsqrt.le)
       ((div_lt_iff₀ hsqrt).mpr (by simpa only [mul_comm] using hrrho))
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

@@ -1,16 +1,6 @@
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.Separation
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.RayExhaustionConvex
 
-/-!
-# Consumer of the separation lemma: strict outward vectors for the convex exhaustion
-
-`exists_unit_strict_outward_rayExhaustion`: in a complete finite metric with `sec ≥ 0`, if every
-direction of a compact nonempty set `K` of `g_q`-unit vectors starts an arc along which the convex
-exhaustion `f = rayExhaustion o` drops strictly below `f q`, then one `g_q`-unit vector has negative
-pairing with all of `K`. This is the case `q ∉ C₀` of LFR45.1 (external review §3: `C = M`, `φ = f`),
-combining S-BUS (convexity of `f` along every geodesic, `f` is `1`-Lipschitz) with S-SEP.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -34,7 +24,6 @@ attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddC
 
 variable {r : ℕ∞}
 
-/-- Strict outward unit vectors for the convex exhaustion (LFR45.1, case `q ∉ C₀`). -/
 theorem exists_unit_strict_outward_rayExhaustion
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)

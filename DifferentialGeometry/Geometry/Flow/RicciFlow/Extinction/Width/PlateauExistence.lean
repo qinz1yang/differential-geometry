@@ -7,7 +7,7 @@ noncomputable section
 open Manifold Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+namespace DifferentialGeometry.RicciFlow.Extinction.Width
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
@@ -98,4 +98,4 @@ theorem conformal_disk_producer (g : SmoothRiemannianMetric I Q)
         rw [diskArea_pullbackMetricCross]
         congr 1
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+end DifferentialGeometry.RicciFlow.Extinction.Width

@@ -3,9 +3,9 @@ import DifferentialGeometry.Topology.ThreeManifold.Geometrization.NoCuts
 
 set_option autoImplicit false
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff Topology
-namespace GC.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 universe u
 
 abbrev SurfaceModel := ModelBoundaryKind
@@ -134,10 +134,10 @@ structure RawGraphPresentation (W : CompactCarrier.{u}) where
     reconstruction (pairing.quotientMap (pairing.leftParam i t))
   seam_positive : ∀ i t s (hs : 0 ≤ s), s < 1 → seam i (t, s) =
     reconstruction (pairing.quotientMap (pairing.rightCollar i
-      (pairing.matching i t, halfPoint s hs)))
+      (pairing.matching i t, halfSpacePoint s hs)))
   seam_negative : ∀ i t s (hs : s ≤ 0), -1 < s → seam i (t, s) =
     reconstruction (pairing.quotientMap (pairing.leftCollar i
-      (t, halfPoint (-s) (neg_nonneg.mpr hs))))
+      (t, halfSpacePoint (-s) (neg_nonneg.mpr hs))))
   seam_interior : ∀ i, (seam i).target ⊆ W.interior
   seam_disjoint : Pairwise (fun i j => Disjoint (seam i).target (seam j).target)
   marked_collar : ∀ i p, p ∈ halfCollarSource →
@@ -151,4 +151,4 @@ structure RawGraphPresentation (W : CompactCarrier.{u}) where
   external_owned : ∀ i, Set.range (cutExternal.torusMap i) ⊆
     components.piece (externalPiece i)
 
-end GC.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

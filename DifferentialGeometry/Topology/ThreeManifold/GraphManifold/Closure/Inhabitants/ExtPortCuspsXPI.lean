@@ -1,34 +1,18 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.ExtPortBandXPI
 
-/-!
-# FC39 external-port regression instance: carrier, ports and the two cusp cores
-
-The carrier `carrierW_XPI = annulusCircleCarrier` (`{1/2 ≤ |z| ≤ 3} × S¹`) with its two product
-boundary tori `portsE_XPI = productBoundaryTori 2` — a NON-EMPTY external port family (port `0`:
-the outer torus `|z| = 3`, collar target `|z| > 11/4`; port `1`: the inner torus `|z| = 1/2`,
-conjugate twist, collar target `|z| < 3/4`).
-
-* the radius `rad_XPI`, the interior `1/2 < rad < 3`, regularity of radial functions;
-* the cusp core `b`: the band from the external radius `3` / `1/2` to the internal radius `2` / `1`
-  with the twist of the port (`cuspRadii_XPI b`), cusp function `σ_b (rad² − ρ_b²)`;
-* **`extportCuspCores_XPI : CuspCores carrierW_XPI portsE_XPI`** (two cusps, both ports owned).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology ComplexConjugate
 
-namespace GC.GraphManifold.Assembly.FC39P0.ExtPortXPI
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.ExtPortXPI
 
-/-- The carrier of the external-port instance: `T² × I` as the annulus carrier. -/
 abbrev carrierW_XPI : CompactCarrier.{0} := annulusCircleCarrier.{0}
 
-/-- The two external ports: the product boundary tori. -/
 abbrev portsE_XPI : BoundaryTori carrierW_XPI 2 := productBoundaryTori.{0} 2 (Or.inl rfl)
 
 local instance carrierCharts_XPI' :
@@ -40,9 +24,6 @@ local instance carrierSmooth_XPI' : IsManifold (𝓡∂ 3) ∞ carrierW_XPI.Carr
   change IsManifold (𝓡∂ 3) ∞ (productSet.{0} 2)
   exact inferInstance
 
-/-! ## The radius -/
-
-/-- The radius `|z|` of a carrier point. -/
 def rad_XPI (x : carrierW_XPI.Carrier) : ℝ := ‖x.val.1.down‖
 
 theorem continuous_rad_XPI : Continuous rad_XPI :=
@@ -64,16 +45,12 @@ theorem carrier_isBoundaryPoint_iff_XPI {x : carrierW_XPI.Carrier} :
   rw [planarFunction_eq_zero_iff (Or.inl rfl), Fin.exists_fin_two]
   simp [planarCenter, planarRadius, rad_XPI, or_comm]
 
-/-- The interior of the carrier: `1/2 < rad < 3`. -/
 theorem mem_carrier_interior_XPI {x : carrierW_XPI.Carrier} (h1 : 1 / 2 < rad_XPI x)
     (h2 : rad_XPI x < 3) : x ∈ carrierW_XPI.interior := by
   change (𝓡∂ 3).IsInteriorPoint x
   rw [ModelWithCorners.isInteriorPoint_iff_not_isBoundaryPoint, carrier_isBoundaryPoint_iff_XPI]
   rintro (h | h) <;> linarith
 
-/-! ## Radial functions and their regularity -/
-
-/-- The ambient radial function `c + σ |z|²`. -/
 def radialFn_XPI (c σ : ℝ) (p : PlaneLift.{0} × Circle) : ℝ := c + σ * ‖p.1.down‖ ^ 2
 
 theorem contMDiff_radialFn_XPI (c σ : ℝ) :
@@ -107,8 +84,6 @@ theorem contMDiff_carrier_val_XPI :
       (Subtype.val : carrierW_XPI.Carrier → PlaneLift.{0} × Circle) :=
   (productAtlas.{0} 2).contMDiff_subtype_val
 
-/-- A carrier function pulled back from an ambient function with nonzero differential has
-nonzero differential. -/
 theorem carrier_regular_of_ambient_XPI {F : PlaneLift.{0} × Circle → ℝ}
     (hF : ContMDiff (𝓘(ℝ, ℂ).prod (𝓡 1)) 𝓘(ℝ, ℝ) ∞ F) (x : carrierW_XPI.Carrier)
     (hx : mfderiv (𝓘(ℝ, ℂ).prod (𝓡 1)) 𝓘(ℝ, ℝ) F x.val ≠ 0) :
@@ -130,7 +105,6 @@ theorem carrier_regular_of_ambient_XPI {F : PlaneLift.{0} × Circle → ℝ}
   rw [hu] at hv
   exact hv
 
-/-- The carrier radial function `c + σ rad²`. -/
 def carrierRadialFn_XPI (c σ : ℝ) (x : carrierW_XPI.Carrier) : ℝ := c + σ * rad_XPI x ^ 2
 
 theorem contMDiff_carrierRadialFn_XPI (c σ : ℝ) :
@@ -141,8 +115,6 @@ theorem carrierRadialFn_regular_XPI {c σ : ℝ} (hσ : σ ≠ 0) (x : carrierW_
     mfderiv (𝓡∂ 3) 𝓘(ℝ, ℝ) (carrierRadialFn_XPI c σ) x ≠ 0 :=
   carrier_regular_of_ambient_XPI (contMDiff_radialFn_XPI c σ) x
     (radialFn_regular_XPI hσ x.val (carrier_ne_zero_XPI x))
-
-/-! ## The ports -/
 
 theorem portsE_torusMap_val_XPI (b : Fin 2) (t : Torus) :
     (portsE_XPI.torusMap b t).val =
@@ -179,13 +151,8 @@ theorem closure_portsE_target_one_XPI :
   closure_minimal (fun _ hx => (mem_portsE_target_one_XPI.mp hx).le)
     (isClosed_le continuous_rad_XPI continuous_const)
 
-/-! ## The two cusp bands -/
-
-/-- The internal radius of the cusp `b`: `2` (outer cusp `0`) or `1` (inner cusp `1`). -/
 def cuspInternalRadius_XPI (b : Fin 2) : ℝ := if b.val = 0 then 2 else 1
 
-/-- The band of the cusp `b`: from the port radius `planarRadius b` (`3` or `1/2`) to the
-internal radius, with the twist of the port `b`. -/
 def cuspRadii_XPI (b : Fin 2) : BandRadii_XPI where
   r0 := planarRadius b
   r1 := cuspInternalRadius_XPI b
@@ -196,7 +163,6 @@ def cuspRadii_XPI (b : Fin 2) : BandRadii_XPI where
   r1_le := by unfold cuspInternalRadius_XPI; split_ifs <;> norm_num
   ne := by unfold planarRadius cuspInternalRadius_XPI; split_ifs <;> norm_num
 
-/-- The cusp piece `b`. -/
 def cuspPiece_XPI (b : Fin 2) : PieceEmbedding carrierW_XPI := bandPiece_XPI (cuspRadii_XPI b)
 
 theorem range_cuspPiece_zero_XPI :
@@ -239,11 +205,10 @@ theorem range_cuspPiece_one_XPI :
 
 theorem range_cuspInternal_XPI (b : Fin 2) :
     (range fun t => (cuspPiece_XPI b).map
-        (bandProduct_XPI (cuspRadii_XPI b) (t, Assembly.iccEnd true))) =
+        (bandProduct_XPI (cuspRadii_XPI b) (t, GraphManifold.iccEnd true))) =
       {x | rad_XPI x = cuspInternalRadius_XPI b} :=
   range_bandEnd_map_XPI (cuspRadii_XPI b) true
 
-/-- The cusp function `σ_b (rad² − ρ_b²)` (`4 − rad²` outer, `rad² − 1` inner). -/
 def cuspFn_XPI (b : Fin 2) : carrierW_XPI.Carrier → ℝ :=
   carrierRadialFn_XPI (-(planarSign b * cuspInternalRadius_XPI b ^ 2)) (planarSign b)
 
@@ -251,7 +216,6 @@ theorem planarSign_ne_zero_XPI (b : Fin 2) : planarSign b ≠ 0 := by
   unfold planarSign
   split_ifs <;> norm_num
 
-/-- The face neighbourhood of the cusp `b`: `|rad − ρ_b| < 1/4`. -/
 def cuspNear_XPI (b : Fin 2) : TopologicalSpace.Opens carrierW_XPI.Carrier :=
   ⟨{x | |rad_XPI x - cuspInternalRadius_XPI b| < 1 / 4},
     isOpen_lt (continuous_abs.comp (continuous_rad_XPI.sub continuous_const)) continuous_const⟩
@@ -326,11 +290,11 @@ theorem cusp_near_eq_XPI (b : Fin 2) :
       exact ⟨by nlinarith, h1⟩
 
 theorem cusp_external_end_XPI (b : Fin 2) (t : Torus) :
-    (cuspPiece_XPI b).map (bandProduct_XPI (cuspRadii_XPI b) (t, Assembly.iccEnd false)) =
+    (cuspPiece_XPI b).map (bandProduct_XPI (cuspRadii_XPI b) (t, GraphManifold.iccEnd false)) =
       portsE_XPI.torusMap b t := by
   apply Subtype.ext
   rw [portsE_torusMap_val_XPI, planarCircleMap_eq_XPI]
-  change ((ULift.up ((bandRadius_XPI (cuspRadii_XPI b) (Assembly.iccEnd false)) •
+  change ((ULift.up ((bandRadius_XPI (cuspRadii_XPI b) (GraphManifold.iccEnd false)) •
     planarTwist b (t.1 : ℂ)), t.2) : PlaneLift.{0} × Circle) = _
   rw [bandRadius_iccEnd_XPI]
   rfl
@@ -353,7 +317,7 @@ theorem cusp_collar_owned_XPI (b : Fin 2) :
 theorem cusp_collar_closure_off_XPI (b : Fin 2) :
     Disjoint (closure (portsE_XPI.collar b).target)
       (range fun t => (cuspPiece_XPI b).map
-        (bandProduct_XPI (cuspRadii_XPI b) (t, Assembly.iccEnd true))) := by
+        (bandProduct_XPI (cuspRadii_XPI b) (t, GraphManifold.iccEnd true))) := by
   rw [range_cuspInternal_XPI]
   fin_cases b
   · refine Set.disjoint_left.mpr fun x hx hx' => ?_
@@ -385,7 +349,6 @@ theorem cusp_disjoint_XPI :
   · exact h01.symm
   · exact (hne rfl).elim
 
-/-- **The two cusp cores of the external-port instance**: cusp `b` owns port `b`. -/
 def extportCuspCores_XPI : CuspCores carrierW_XPI portsE_XPI where
   ports := productBoundary_eq.{0} 2 (Or.inl rfl)
   piece := cuspPiece_XPI
@@ -411,4 +374,4 @@ theorem extportCuspCores_piece_XPI (b : Fin 2) :
     extportCuspCores_XPI.piece b = cuspPiece_XPI b :=
   rfl
 
-end GC.GraphManifold.Assembly.FC39P0.ExtPortXPI
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.ExtPortXPI

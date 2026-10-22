@@ -1,13 +1,6 @@
 import DifferentialGeometry.Geometry.Measure.Area.Riemannian
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 
-/-! # First variation of a two-dimensional Gram density
-
-Both tangent vectors and their base point may move, and the metric may vary.
-Independence is required only at the contact parameter; conformality is not
-required.
--/
-
 noncomputable section
 
 open Bundle Manifold DifferentialGeometry
@@ -21,8 +14,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-/-- Differentiate the actual area density of an independent moving tangent pair
-from the derivatives of its three actual Gram coefficients. -/
 theorem hasDerivAt_tangentTwoJacobian
     {G : ℝ → SmoothRiemannianMetric I M} {x : ℝ → M}
     {v w : ∀ r, TangentSpace I (x r)} {t A' B' C' : ℝ}

@@ -2,33 +2,6 @@ import DifferentialGeometry.Geometry.Comparison.FiniteSoul.RelativeShaveBall
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteNormalChart
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SliceOfOrderImage
 
-/-!
-# REL kernel, step (ii): the relative foot point (CMS3-REL, G1)
-
-Lane CMS3-REL, sub-lemma SL2 of `build-logs/resume/sheet-CMS3-REL.md` (review item 7: the relative foot
-point needs a finite-order first-variation / local propagation statement). Setting: a complete metric
-`g` of class `C^{r+1}` (`2 ≤ r`, `hnorm`, `sec ≥ 0` for the hinge), a closed totally convex `C`, its
-relative interior `Z` and relative boundary `B = C \ Z`. A vector `v` at `p` is called inner (written
-inline everywhere, never as a definition) when `exp_p (s v) ∈ Z` for all small `s > 0`.
-
-* `mem_maxSliceLocusOfOrder_of_inner_neg` (LOCAL PROPAGATION): if `v` and `-v` are inner at `p ∈ C`, the
-  geodesic arc through `p` has both ends in `Z`, so `p ∈ Z` (total convexity + SLICE (7)).
-* `symm_mem_sliceTangent_of_mem`, `mfderiv_symm_mem_sliceTangent_of_inner`: for `q ∈ Z` and a normal chart
-  `e_q` (`e_q = exp_q` on its source), `e_q⁻¹ (Z ∩ target) ⊆ T_q Z` (radial segments from `q` into `Z` lie
-  in `Z`), hence `d(e_q⁻¹)_p` maps every inner vector at `p ∈ target` into `T_q Z`.
-* `exists_inner_sub_smul` (OPENNESS): inner `a`, `b` at `p` give an inner `a - ε b`: in a normal chart at
-  `p` the relative interior is a `d`-slice inside the `d`-dimensional `d(e_q⁻¹)_p⁻¹ (T_q Z)`.
-* `inner_of_acute` (FIRST VARIATION): with `q = exp_p (r₀ w)`, `d(q, B) = d(q, p) = r₀`, every `z` with
-  `d(e_q⁻¹)_p z ∈ T_q Z` and `g_p(w, z) > 0` is inner: the curve `e_q (e_q⁻¹ p + s d(e_q⁻¹)_p z)` enters the
-  relative ball of `q` (finite first variation), the directions from `p` to it are inner and tend to `z`,
-  the hinge keeps the corresponding geodesics in `ball q r₀` (so away from `B`) on a uniform interval,
-  no escape keeps them in `Z`, and `C` is closed.
-* `eventually_expMap_notMem_maxSliceLocusOfOrder_of_foot` (RELATIVE FOOT POINT): at the foot `P` of a
-  segment realising `d(y, B) > 0`, no `ξ` with `g(ξ, P.snd) ≥ 0` is inner.
-* `expMap_notMem_maxSliceLocusOfOrder_of_foot`: the same for every `ξ` of length `< ρ` (uniform on a
-  compact set of feet), by SLICE's relative radial cone.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -57,7 +30,6 @@ theorem coe_ne_zero_of_two_le_CMS3REL (hr : 2 ≤ r) : (r : ℕ∞ω) ≠ 0 := b
   have h' : (1 : ℕ∞ω) ≤ r := by exact_mod_cast h
   exact (zero_lt_one.trans_le h').ne'
 
-/-- The radial curve `s ↦ exp_p (s v)` has velocity `v` at `0`. -/
 theorem hasMFDerivAt_expMap_smul_zero
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -78,7 +50,6 @@ theorem hasMFDerivAt_expMap_smul_zero
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M]
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
   [CompleteSpace M] in
-/-- Chain rule for a curve followed by a map into the model space, read as an ordinary derivative. -/
 theorem hasDerivAt_comp_of_hasMFDerivAt_CMS3REL {f : M → E} {γ : ℝ → M} {X : E}
     (hf : MDifferentiableAt I 𝓘(ℝ, E) f (γ 0))
     (hγ : HasMFDerivAt 𝓘(ℝ, ℝ) I γ 0 ((1 : ℝ →L[ℝ] ℝ).smulRight X)) :
@@ -94,7 +65,6 @@ theorem hasDerivAt_comp_of_hasMFDerivAt_CMS3REL {f : M → E} {γ : ℝ → M} {
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M]
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
   [CompleteSpace M] in
-/-- `dc⁻¹ ∘ dc = id` at a point of the source of a partial diffeomorphism `E → M` of order `k ≠ 0`. -/
 theorem mfderiv_symm_apply_mfderiv_of_source_CMS3REL {k : WithTop ℕ∞} (hk : k ≠ 0)
     {c : PartialDiffeomorph 𝓘(ℝ, E) I E M k} {X : E} (hX : X ∈ c.source) (w : E) :
     mfderiv I 𝓘(ℝ, E) c.symm (c X) (mfderiv 𝓘(ℝ, E) I c X w) = w := by
@@ -110,7 +80,6 @@ theorem mfderiv_symm_apply_mfderiv_of_source_CMS3REL {k : WithTop ℕ∞} (hk : 
   rw [heq.mfderiv_eq, mfderiv_id] at hcomp
   exact congrArg (fun L : TangentSpace 𝓘(ℝ, E) X →L[ℝ] TangentSpace 𝓘(ℝ, E) X => L w) hcomp.symm
 
-/-- One time in `Z` on a radial arc from `p ∈ C` gives all smaller positive times. -/
 theorem expMap_smul_mem_maxSliceLocusOfOrder_of_mem
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -128,7 +97,6 @@ theorem expMap_smul_mem_maxSliceLocusOfOrder_of_mem
   rw [hflow] at h ⊢
   exact hconv.proj_geodesicFlow_mem_maxSliceLocusOfOrder_of_end hr hnorm _ hs₀ hp h s hs
 
-/-- Frequently inner implies inner (`p ∈ C`). -/
 theorem eventually_expMap_smul_mem_of_frequently
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -144,7 +112,6 @@ theorem eventually_expMap_smul_mem_of_frequently
   exact expMap_smul_mem_maxSliceLocusOfOrder_of_mem g hr hnorm hconv hp hs₀pos' hs₀ s
     ⟨hs.1, hs.2.le⟩
 
-/-- **Local propagation.** If `v` and `-v` are both inner at `p ∈ C`, then `p ∈ Z`. -/
 theorem mem_maxSliceLocusOfOrder_of_inner_neg
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -189,8 +156,6 @@ theorem mem_maxSliceLocusOfOrder_of_inner_neg
   rw [hQt, show -b + b = 0 by ring, g.geodesicFlow_zero hr1] at h
   exact h
 
-/-- **Radial segments from a point of `Z` into `Z`.** For `q ∈ Z` and a chart `e` equal to `exp_q` on
-its source, `e⁻¹ a ∈ T_q Z` for every `a ∈ Z ∩ e.target`. -/
 theorem symm_mem_sliceTangent_of_mem
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -220,8 +185,6 @@ theorem symm_mem_sliceTangent_of_mem
     (by filter_upwards [Ioo_mem_nhdsGT one_pos] with s hs using hseg s ⟨hs.1, hs.2.le⟩)
   exact h
 
-/-- **Inner vectors at `p` map into `T_q Z`.** For `q ∈ Z`, a chart `e` equal to `exp_q` on its source
-and `p ∈ e.target`, an inner vector `v` at `p` satisfies `e⁻¹ p ∈ T_q Z` and `d(e⁻¹)_p v ∈ T_q Z`. -/
 theorem mfderiv_symm_mem_sliceTangent_of_inner
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -269,9 +232,6 @@ theorem mfderiv_symm_mem_sliceTangent_of_inner
   have h0' : e.symm (γv 0) ∈ K := by rw [hγ0]; exact h0
   exact K.sub_mem hs h0'
 
-/-- **Openness of inner vectors.** If `a` and `b` are inner at `p ∈ C`, so is `a - ε b` for some
-`ε > 0` (normal chart at `p`: the relative interior is a `d`-slice of `E` inside the `d`-dimensional
-`d(e_q⁻¹)_p⁻¹ (T_q Z)`, hence relatively open in it). -/
 theorem exists_inner_sub_smul
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -294,7 +254,6 @@ theorem exists_inner_sub_smul
   obtain ⟨ρp, hρp, hch⟩ := exists_uniform_normal_partialDiffeomorph g hr hnorm
     (isCompact_singleton (x := p))
   obtain ⟨ep, hsrc, htgt, hexpp, -, hbal, h0p, he0, -⟩ := hch p rfl
-  -- the subspace `L`
   set K : Submodule ℝ E := sliceTangent I Z q with hKdef
   set Aₗ : E →ₗ[ℝ] E := (mfderiv I 𝓘(ℝ, E) e.symm p).toLinearMap with hAdef
   set Bₗ : E →ₗ[ℝ] E := (mfderiv 𝓘(ℝ, E) I e (e.symm p)).toLinearMap with hBdef
@@ -317,7 +276,6 @@ theorem exists_inner_sub_smul
   have hinnerL : ∀ u : E, (∀ᶠ s in 𝓝[>] (0 : ℝ), g.expMap (⟨p, s • u⟩ : TangentBundle I M) ∈ Z) →
       u ∈ L := fun u hu =>
     (hmemL u).2 (mfderiv_symm_mem_sliceTangent_of_inner g hr hnorm hconv hq hexp hpT hu).2
-  -- the slice `V` of `E`
   set V : Set E := ep.symm '' (Z ∩ ep.target) with hVdef
   have hV : IsEmbeddedSliceOfOrder 𝓘(ℝ, E) (r : ℕ∞ω) d V :=
     (hZ.inter_open ep.open_target).image ep.symm fun y hy => hy.2
@@ -346,7 +304,6 @@ theorem exists_inner_sub_smul
     rw [Submodule.toAffineSubspace_direction]; exact hLdim
   have haL : a ∈ L := hinnerL a ha
   have hbL : b ∈ L := hinnerL b hb
-  -- a point `t • a ∈ V`
   have hsrcev : ∀ᶠ s in 𝓝 (0 : ℝ), s • a ∈ ep.source := by
     have hc : ContinuousAt (fun s : ℝ => s • a) 0 := (continuous_id.smul continuous_const).continuousAt
     exact hc.preimage_mem_nhds (by simpa using ep.open_source.mem_nhds h0p)
@@ -384,7 +341,6 @@ theorem exists_inner_sub_smul
   exact expMap_smul_mem_maxSliceLocusOfOrder_of_mem g hr hnorm hconv hpC htpos' hx s
     ⟨hs.1, hs.2.le⟩
 
-/-- **Continuation of an inner geodesic** while it avoids the relative boundary (no escape, SL1). -/
 theorem expMap_smul_mem_maxSliceLocusOfOrder_of_notMem
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -418,9 +374,6 @@ theorem expMap_smul_mem_maxSliceLocusOfOrder_of_notMem
       ← hflow] at h
     exact h
 
-/-- **Hinge at `p`**: if `exp_p (r₀ w)` realises the distance `r₀` and `e` is a unit vector with
-`g_p(w, e) ≥ c₀`, then `exp_p (τ e)` is strictly closer than `r₀` to `exp_p (r₀ w)` for
-`0 < τ < min ρ₁ (2 r₀ c₀)`. -/
 theorem dist_expMap_lt_of_hinge_CMS3REL [NeZero (Module.finrank ℝ E)]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -444,9 +397,6 @@ theorem dist_expMap_lt_of_hinge_CMS3REL [NeZero (Module.finrank ℝ E)]
       (g.expMap (⟨p, τ • e⟩ : TangentBundle I M)) ^ 2 := pow_le_pow_left₀ hr₀.le hge 2
   nlinarith
 
-/-- **Acute vectors are inner** (finite first variation + relative ball + hinge + closedness). Let
-`q = exp_p (r₀ w) ∈ Z` with `d(p, q) = d(q, B) = r₀`, `w` inner at `p ∈ C`, and `e` a normal chart at `q`
-with `p ∈ e.target`. Then every `z` with `d(e⁻¹)_p z ∈ T_q Z` and `g_p(w, z) > 0` is inner at `p`. -/
 theorem inner_of_acute [NeZero (Module.finrank ℝ E)]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -474,7 +424,6 @@ theorem inner_of_acute [NeZero (Module.finrank ℝ E)]
   have hnotB : ∀ x : M, dist q x < r₀ → x ∉ B := fun x hx hxB => by
     have h := infDist_le_dist_of_mem (x := q) hxB
     linarith
-  -- the curve `cur` through `p` with velocity `z`, inside the relative ball of `q`
   set X : E := e.symm p with hXdef
   have hXsrc : X ∈ e.source := e.toPartialEquiv.map_target hpT
   have heX : e X = p := e.toPartialEquiv.right_inv hpT
@@ -504,7 +453,6 @@ theorem inner_of_acute [NeZero (Module.finrank ℝ E)]
     change mfderiv 𝓘(ℝ, E) I e X ((1 : ℝ) • W) = (1 : ℝ) • z
     rw [one_smul, one_smul]
     exact hBW
-  -- first variation from `p` towards `q`
   have hpnq : p ∉ ({q} : Set M) := by
     intro h
     rw [mem_singleton_iff] at h
@@ -541,7 +489,6 @@ theorem inner_of_acute [NeZero (Module.finrank ℝ E)]
     change e (X + s • W) ∈ Z
     rw [hexp _ hsrc]
     exact h
-  -- the normal chart at `p` and the directions `U s` from `p` to `cur s`
   obtain ⟨ρp, hρp, hch⟩ := exists_uniform_normal_partialDiffeomorph g hr hnorm
     (isCompact_singleton (x := p))
   obtain ⟨ep, -, htgtp, hexpp, -, -, h0p, he0p, hderivp⟩ := hch p rfl
@@ -571,7 +518,6 @@ theorem inner_of_acute [NeZero (Module.finrank ℝ E)]
     have h := hUd.tendsto_slope.mono_left (nhdsWithin_mono _ fun t (ht : 0 < t) => ne_of_gt ht)
     refine h.congr' (Eventually.of_forall fun s => ?_)
     rw [slope_def_module, hU0, sub_zero, sub_zero]
-  -- normalisation
   set N : E → ℝ := fun v => Real.sqrt (g.inner p v v) with hNdef
   have hNc : Continuous N := by
     refine Real.continuous_sqrt.comp ?_
@@ -631,7 +577,6 @@ theorem inner_of_acute [NeZero (Module.finrank ℝ E)]
     have h : ∀ᶠ s in 𝓝 (0 : ℝ), cur s ∈ ep.target :=
       hc.preimage_mem_nhds (by rw [hcur0]; exact ep.open_target.mem_nhds hpTp)
     exact h.filter_mono nhdsWithin_le_nhds
-  -- the uniform interval
   obtain ⟨ρ₁, hρ₁, hrad⟩ := exists_radial_dist_eq g hr hnorm p
   set τ₀ : ℝ := min ρ₁ (2 * r₀ * c₀) with hτ₀def
   have hτ₀ : 0 < τ₀ := lt_min hρ₁ (by positivity)
@@ -643,7 +588,6 @@ theorem inner_of_acute [NeZero (Module.finrank ℝ E)]
     have h := dist_expMap_lt_of_hinge_CMS3REL g hr hnorm hsec hw hr₀ hmin hrad he' hwe' hτ.1
       (lt_of_lt_of_le hτ.2 (min_le_left _ _)) (lt_of_lt_of_le hτ.2 (min_le_right _ _))
     rwa [hqw] at h
-  -- the approximating geodesics stay in `Z` on the uniform interval
   have hgood : ∀ᶠ s in 𝓝[>] (0 : ℝ), ∀ τ ∈ Ioo 0 τ₀,
       g.expMap (⟨p, τ • F (U s)⟩ : TangentBundle I M) ∈ Z := by
     filter_upwards [hcurZ, hcurT, hUne, hc₀ev] with s hsZ hsT hsne hsc
@@ -670,7 +614,6 @@ theorem inner_of_acute [NeZero (Module.finrank ℝ E)]
       exact hseg (τ / N u) ⟨div_pos hτ.1 hNu, (div_le_one hNu).2 hτ.2⟩
     exact expMap_smul_mem_maxSliceLocusOfOrder_of_notMem g hr hnorm hCcl hconv hNu hin
       fun τ hτ => havoid (F u) (hunitF u hsne) hsc.le τ hτ
-  -- the limit direction
   have hlimZ : ∀ τ ∈ Ioo 0 τ₀, g.expMap (⟨p, τ • F z⟩ : TangentBundle I M) ∈ Z := by
     intro τ hτ
     have hsm : Continuous (fun v : E => τ • v) := continuous_const.smul continuous_id
@@ -696,9 +639,6 @@ theorem inner_of_acute [NeZero (Module.finrank ℝ E)]
   rw [← heq] at key
   exact key
 
-/-- **Relative foot point (SL2, local form).** Let the unit geodesic from `y ∈ C` in direction `u`
-reach the relative boundary at time `l = d(y, B) > 0` in the foot `P = φ_l (y, u)`. Then no `ξ` with
-`g(ξ, P.snd) ≥ 0` is inner at the foot: `exp_{π P} (s ξ) ∉ Z` for all small `s > 0`. -/
 theorem eventually_expMap_notMem_maxSliceLocusOfOrder_of_foot [NeZero (Module.finrank ℝ E)]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -752,7 +692,6 @@ theorem eventually_expMap_notMem_maxSliceLocusOfOrder_of_foot [NeZero (Module.fi
     have h := hsegZ (l - s) ⟨by linarith [hs.2], by linarith [hs.1]⟩
     rw [← hwflow] at h
     exact h
-  -- the auxiliary point `q` on the foot segment, close to `p`
   have : ProperSpace M := Manifold.properSpace_of_isRiemannianManifold I
   obtain ⟨ρ, hρ, hch⟩ := exists_uniform_normal_partialDiffeomorph g hr hnorm
     (isCompact_closedBall p l)
@@ -774,7 +713,6 @@ theorem eventually_expMap_notMem_maxSliceLocusOfOrder_of_foot [NeZero (Module.fi
   obtain ⟨e, -, htgt, hexp, hdist, -, -, -, -⟩ := hch q hqK
   have hpT : p ∈ e.target := by
     rw [htgt, mem_ball, hpq]; linarith
-  -- if `ξ` were inner: openness, acuteness and local propagation put the foot in `Z`
   by_contra hcon
   rw [Filter.not_eventually] at hcon
   simp only [not_not] at hcon
@@ -803,9 +741,6 @@ theorem eventually_expMap_notMem_maxSliceLocusOfOrder_of_foot [NeZero (Module.fi
     hwin hzK hzw
   exact hpZ (mem_maxSliceLocusOfOrder_of_inner_neg g hr hnorm hconv hvin hzin)
 
-/-- **Relative foot point (SL2, finite form).** Uniformly for feet in a compact `K`: no vector `ξ` of
-length `< ρ` with `g(ξ, P.snd) ≥ 0` at the foot has `exp_{π P} ξ ∈ Z` (local form + SLICE's relative
-radial cone). -/
 theorem expMap_notMem_maxSliceLocusOfOrder_of_foot [NeZero (Module.finrank ℝ E)]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)

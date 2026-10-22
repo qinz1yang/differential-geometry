@@ -1,14 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.SplittingFrame
 import DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.CoerciveBilinearInverse
 
-/-!
-# The linear frame of an exact metric splitting
-
-The Riesz inverse of the actual metric applied to the coordinate differential yields the
-canonical lifted coordinate directions. Its pairing, right inverse and exponential identities
-retain the original metric splitting map.
--/
-
 set_option autoImplicit false
 
 noncomputable section

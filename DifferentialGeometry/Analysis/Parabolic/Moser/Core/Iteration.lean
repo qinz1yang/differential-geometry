@@ -4,7 +4,6 @@ import DifferentialGeometry.Analysis.Integration.LpLimit
 import Mathlib.Analysis.SpecialFunctions.Exp
 import Mathlib.Analysis.SpecificLimits.Normed
 
-
 noncomputable section
 
 open Filter Metric

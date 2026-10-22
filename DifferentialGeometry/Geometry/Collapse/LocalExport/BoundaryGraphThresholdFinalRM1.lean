@@ -1,21 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryGraphThresholdOBDgA01B
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRimActualRM1
 
-/-!
-# The boundary endpoint input A01 at universe 0 with NO non-register input (lane S-RIM81, G6)
-
-`exists_boundary_graph_threshold_of_rim_A01B` (S-A01BMAP) proves the admitted
-`exists_boundary_graph_threshold` at `CompactCarrier.{0}` from ONE non-register input `hrims` (the
-rim conjunction `hV ∧ hF ∧ hsat` for every chain of the ready theorem's data). Review 81 B⁺ makes
-the rim conjunction a theorem (`rim3_actual_RM1`), with the register numerics read off the member
-output and the three row-readiness records exactly as in the S-A01BMAP member heads:
-
-* `rim3_of_member_records_RM1`: the rim conjunction from the member records
-  (`hm`, `ea`, `mr`, `rr`) and `hm.premises_BSTD2`;
-* **`exists_boundary_graph_threshold_final_RM1`**: A01 at universe 0, no hypothesis beyond the
-  statement's own `K`, `A`, `hA`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -23,10 +8,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Analysis DifferentialGeometry.Topology GC.GraphManifold
-  GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -42,9 +27,6 @@ attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
 
 attribute [local instance] BoundaryStandingSequence_BSTD1.conn
 
-/-- **The rim conjunction for a chain of the member output, from the records alone**: the register
-numerics of `rim3_actual_RM1` are read off `ea`, `rr`, `hm` as in
-`member_separated_to_labelled_certificate_OBDg_A01B`. -/
 theorem rim3_of_member_records_RM1 {K : ℕ} {hK : 10 ≤ K} {A : ℝ → ℝ}
     {hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w} {Ch : Type}
     {egOf : Ch → Fin 3 → ℝ} (EW : BoundaryEarlyWithChoice_BSTD2 K hK A hA egOf)
@@ -77,9 +59,6 @@ theorem rim3_of_member_records_RM1 {K : ℕ} {hK : 10 ≤ K} {A : ℝ → ℝ}
     rr.rd_mul (memberPremise_RNUM hm) EW.θ_lt (by linarith) EW.early.Λ_pos.le hμ hσc
     EW.early.σs_pos.le EW.early.σs_le (by linarith) hLΛ
 
-/-- **A01 at universe 0 with NO non-register input**: the statement of the admitted
-`exists_boundary_graph_threshold` at `CompactCarrier.{0}`
-(`exists_boundary_graph_threshold_of_rim_A01B` with `hrims := rim3_of_member_records_RM1`). -/
 theorem exists_boundary_graph_threshold_final_RM1 (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) :
     ∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < euclideanThreeUnitBallVolume ∧

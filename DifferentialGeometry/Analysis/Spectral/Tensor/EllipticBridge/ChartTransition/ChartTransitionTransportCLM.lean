@@ -1,10 +1,10 @@
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.AbstractChartPullCutoff
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.ChartTransition.TensorChartTransition
 import DifferentialGeometry.Analysis.Sobolev.Chart.CrossChartBounds.CrossChartBoundStrict
+
 open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
-
 
 open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal NNReal BigOperators
@@ -49,7 +49,6 @@ private lemma ae_eq_of_ae_eq_restrict_of_eqOn_compl
   rw [MeasureTheory.Measure.restrict_apply₀'] at h_restrict
   · rwa [h_inter]
   · exact hs.nullMeasurableSet
-
 
 def transportCoeffManifold
     (r s : ℕ) (β α : M)

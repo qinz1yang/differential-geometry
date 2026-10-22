@@ -5,7 +5,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle Manifold MeasureTheory Set
 open scoped ContDiff Manifold Topology
@@ -59,4 +59,4 @@ theorem lCutConj_null
   rintro y ⟨Z, _hcut, hconj, hend⟩
   exact ⟨Z, hconj, hend⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

@@ -2,30 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeDiskPacket
 import DifferentialGeometry.Topology.Manifold.DiskPolarRemodel
 import DifferentialGeometry.Topology.Manifold.RegularLevel.RegularSublevelBoundaryRegular
 
-/-!
-# R1 item (4): the raw-`H` polar edge disk packet
-
-Review 44 (rim-product clause for L1), item 3(b) R1, lane LFR28-ROW3. The packet structure
-`EdgeDiskPacket` is frozen; the polar clause is added as theorems about packets.
-
-* `EdgeDiskPacket.exists_polar`: every packet `P` has a re-modelled packet `P'` with the SAME edge
-  chart and slab (all fields but `diskModel` are those of `P`) whose disk model is polar for the raw
-  height `H = edgeRowHeight Δ F ρ` near the rim: `H (D z) = 4Δ + κ (‖z‖ - 1)` for `‖z‖ > 1 - δ`,
-  `D = P.diskModel` on the rim circle and on `‖z‖ ≤ 1 - η` (polar re-modelling
-  `exists_diskDiffeomorph_polar_of_boundaryDefining` with `T = -(4Δ - H)`, regular on the rim by
-  `regularSublevel_mfderiv_ne_zero`).
-* `EdgeDiskPacket.height_polar_of_trivial` (the GH clause): any trivialization `Θ'` of the packet's
-  `trivial` field preserves `H` on `{4Δ - H < r'}`, so near the rim
-  `H (Θ' (D z, t)) = 4Δ + κ (‖z‖ - 1)` while `η_p (Θ' (D z, t)) = t` for every `t ∈ (a₀, b₀)`:
-  the handle side of the rim product in packet form (the flow of `trivial` is defined on an open set
-  on BOTH sides of `H = 4Δ`, and the time interval `(a₀, b₀)` is arbitrary inside `(-4Δ, 4Δ)`, which
-  gives the time margin).
-* `exists_edgeDiskPacket_polar_of_exists`: transfer to any producer of the form
-  `∃ P, P.toEdgeChart = c` (`exists_edgeDiskPacket_threshold`,
-  `exists_edgeDiskPacket_comparison_threshold`, `exists_edgeDiskPackets_of_strong_edge_family`);
-  `exists_edgeDiskPacket_polar_threshold` is the threshold form.
--/
-
 set_option autoImplicit false
 noncomputable section
 open Bundle Set Function Filter Metric Manifold WithLp
@@ -42,7 +18,7 @@ open DifferentialGeometry.Geometry.Riemannian.Geodesic
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Integral.Measure
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
@@ -65,10 +41,6 @@ variable {M : Type*} [mM : MetricSpace M] [ChartedSpace E3 M] [IsManifold 𝓘(�
   {g : SmoothRiemannianMetric 𝓘(ℝ, E3) M} {hEnorm : IsMetricNorm g}
   {Δ σ μ b γ β : ℝ} {A : Set M} {ρ F : M → ℝ}
 
-/-- **R1 item (4): the raw-`H` polar packet.** Every edge disk packet can be re-modelled (same
-edge chart, same slab, all other fields unchanged) so that near the rim of the fibre the height is
-radial in the disk model: `H (D z) = 4Δ + κ (‖z‖ - 1)` for `‖z‖ > 1 - δ`; the new disk model agrees
-with the old one on the rim circle and on `‖z‖ ≤ 1 - η`. -/
 theorem EdgeDiskPacket.exists_polar (P : EdgeDiskPacket g hEnorm Δ σ μ b γ β A ρ F)
     {κ η : ℝ} (hκ : 0 < κ) (hη0 : 0 < η) (hη1 : η < 1) :
     ∃ P' : EdgeDiskPacket g hEnorm Δ σ μ b γ β A ρ F,
@@ -120,9 +92,6 @@ theorem EdgeDiskPacket.exists_polar (P : EdgeDiskPacket g hEnorm Δ σ μ b γ �
   · intro z hz
     exact congrArg (fun w : S => ((w.1 : P.slabOpen) : M)) (hDη z hz)
 
-/-- **The GH clause with the polar clause.** If the disk model of a packet is polar near the rim,
-every map `Θ'` preserving `H` on `{4Δ - H < r'}` (as the trivializations of the packet's `trivial`
-field do) is polar on the rim collar: `H (Θ' (D z, q)) = 4Δ + κ (‖z‖ - 1)` for `‖z‖ > 1 - δ'`. -/
 theorem EdgeDiskPacket.height_polar_of_trivial (P : EdgeDiskPacket g hEnorm Δ σ μ b γ β A ρ F)
     {κ δ : ℝ} (hκ : 0 < κ) (hδ : 0 < δ)
     (hpol : ∀ z : ClosedCell 2, 1 - δ < ‖(z : E2)‖ →
@@ -154,8 +123,6 @@ theorem EdgeDiskPacket.height_polar_of_trivial (P : EdgeDiskPacket g hEnorm Δ �
     linarith)]
   exact hH
 
-/-- **Transfer to the producers.** Whenever an edge chart extends to a packet, it extends to one
-whose disk model is polar for the raw height near the rim. -/
 theorem exists_edgeDiskPacket_polar_of_exists {c : EdgeChart g hEnorm Δ σ μ b γ β A ρ F}
     (h : ∃ P : EdgeDiskPacket g hEnorm Δ σ μ b γ β A ρ F, P.toEdgeChart = c)
     {κ η : ℝ} (hκ : 0 < κ) (hη0 : 0 < η) (hη1 : η < 1) :
@@ -168,9 +135,6 @@ theorem exists_edgeDiskPacket_polar_of_exists {c : EdgeChart g hEnorm Δ σ μ b
 
 end Packet
 
-/-- **LC84's producer, threshold form, with the polar clause (R1 item (4)).** For `b` below the
-threshold of `exists_edgeDiskPacket_threshold`, every edge chart with LFR28's data extends to an
-edge disk packet whose disk model is polar for the raw height near the rim. -/
 theorem exists_edgeDiskPacket_polar_threshold {Δ σ ε μ τ : ℝ} {Λ : ℝ≥0} (hΔ : 1 ≤ Δ)
     (hσ : 0 < σ) (hσ1 : σ ≤ 1 / 10 ^ 10) (hε : 0 ≤ ε) (hε1 : ε ≤ 1 / 10 ^ 8) (hμ : 0 < μ)
     (hμ1 : μ ≤ 1 / 10 ^ 8) (hτ : 0 < τ) (hτ1 : τ ≤ 1 / 10 ^ 30)

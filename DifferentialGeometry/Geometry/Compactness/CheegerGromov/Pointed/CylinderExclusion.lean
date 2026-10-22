@@ -6,7 +6,7 @@ import DifferentialGeometry.Topology.Manifold.ImmersionDifferential
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open _root_.Manifold
 open DifferentialGeometry.CheegerGromovCompactness
@@ -38,7 +38,6 @@ private theorem isSmoothEmbedding_diffeomorph_comp
   rw [mfderiv_comp x (d.contMDiff.mdifferentiableAt hn) (hf.contMDiff.mdifferentiableAt hn)]
   exact ((d.isLocalDiffeomorph (f x)).mfderivToContinuousLinearEquiv hn).injective.comp
     ((hf.isImmersion.isImmersionAt x).mfderiv_injective hn)
-
 
 end
 
@@ -87,4 +86,4 @@ theorem pointedLimit_not_nontrivialCylinderQuotient_diffeomorph
     exact isSmoothEmbedding_diffeomorph_comp
       CylinderDiagonalQuotient.isSmoothEmbedding_projectiveSlice d (by decide)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

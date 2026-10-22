@@ -3,34 +3,22 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.OuterThinAmbie
 
 set_option autoImplicit false
 
-/-!
-# CH12-O17 (G3): the slice form of S35's outer thinness (`hAmbS` of O17 G1)
-
-`outerThin_ambient_v2_S35` is stated on `postStage F.observation t` with the rescaled post metric;
-the leaf `hAmbS` of `exists_late_cut_family_thin_O17` is stated on the component metric of the
-slice.  Transport: `postStage_eq_sliceStage_CX4` + `postMetric_regularSlice` (`subst`), then the
-open-closed component restriction (`curvatureRadius_restrictOpen_of_isClosed`,
-`riemannianVolumeMeasure_ball_restrictOpen_of_isClosed`).  The point condition
-(`x ∉ ⋃ cores images of the truncations`) is the inline sub-leaf `hNC`.
--/
-
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Topology
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry
-open GC.Endpoint GC.GraphManifold DifferentialGeometry.Geometry.Hyperbolic Set
-open GC.Topology GC.LongTime
+open DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Geometry.Hyperbolic Set
+open DifferentialGeometry.Topology DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff ENNReal
 
 universe u
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
 
-/-- Stage transport of ambient collapse (generic `Q`, then `subst`). -/
 theorem volumeCollapsed_of_post_O17 {Q : OrientedThreeStage.{u}} (t : ℝ)
     (h : postStage F.observation t = Q) (m : Q.Metric)
     (hm : HEq (postMetric F.observation t) m) (hp : 0 < t⁻¹) (w : ℝ)
@@ -43,8 +31,6 @@ theorem volumeCollapsed_of_post_O17 {Q : OrientedThreeStage.{u}} (t : ℝ)
   obtain rfl := eq_of_heq hm
   exact hS y (fun hyS => hy ⟨y, hyS, rfl⟩)
 
-/-- Ambient collapse of the normalized slice metric at `x.val` gives collapse of the component
-metric at `x`. -/
 theorem volumeCollapsed_component_O17 (s : RegularSlice F.observation)
     (C : ConnectedComponents s.stage.Carrier) (w : ℝ)
     (x : (s.stage.toClosedOrientedManifold.component C).Carrier)
@@ -61,10 +47,6 @@ theorem volumeCollapsed_component_O17 (s : RegularSlice F.observation)
   rw [hvol]
   exact hx r hr (hRc ▸ hcr)
 
-/-- **`hAmbS` from S35 (O17 G3).**  The slice-form leaf of `exists_late_cut_family_thin_O17`
-from `outerThin_ambient_v2_S35` (inline `hTrans`, S40 / S41), the inner containment of the
-restart data, and the point sub-leaf `hNC` (a non-core piece point at boundary distance `> 10`
-is not in any core image of the truncations). -/
 theorem hAmbS_of_outerThin_O17 {K : ℕ} (slices : ℕ → RegularSlice F.observation)
     (htimes : ∀ j : ℕ, (j : ℝ) < (slices j).time)
     (B : BufferedPersistentCores F (K + 4))
@@ -149,11 +131,8 @@ theorem hAmbS_of_outerThin_O17 {K : ℕ} (slices : ℕ → RegularSlice F.observ
     (slices j).metric (postMetric_regularSlice F.observation (slices j)) _ w _ hpost _
     (hNC j hj C i hnc p hD)
 
-/-- **A09 from cores, v2 (O17 G3).**  As `exists_late_cut_family_of_cores_O17`, with the leaf
-`hAmbS` replaced by S35's `hTrans` (for `B`; transferred to the restart by `restart_map_S30`, rfl)
-and the point sub-leaf `hNC` (G-form). -/
 theorem exists_late_cut_family_of_cores_v2_O17 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (K : ℕ) (hK : lateDerivativeOrder ≤ K) (δ : ℝ → ℝ)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ) (hK : lateDerivativeOrder ≤ K) (δ : ℝ → ℝ)
     (hadm : hasAnalyticAdmissibility F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
     (slices : ℕ → RegularSlice F.observation)
@@ -161,9 +140,6 @@ theorem exists_late_cut_family_of_cores_v2_O17 {P : OrientedThreeStage.{u}} {g :
     (hnonempty : ∀ j : ℕ, Nonempty (slices j).stage.Carrier)
     (B : BufferedPersistentCores F (K + 4))
     (base : ∀ i : Fin B.count, HyperbolicTruncation (B.model i))
-    -- proved as `collarNegativePlane_S16` / `exists_negative_plane_of_nearlyCuspidal_S27`; inline only
-    -- because BoundaryWiringG2_S16 cannot be imported together with S29 (duplicate
-    -- `CuspEmbedding.isOpen_image`)
     (hG2 : CollarNegativePlane.{u} K)
     (hNP : ∀ (W : CompactCarrier.{u}) (h : SmoothRiemannianMetric W.model W.Carrier),
       NearlyCuspidalBoundary W h (K + 4) (1 / 10000) → ∃ q, ¬ SectionalBoundedBelowAt h q (-(1 / 81 : ℝ)))
@@ -268,4 +244,4 @@ theorem exists_late_cut_family_of_cores_v2_O17 {P : OrientedThreeStage.{u}} {g :
       ⟨c₀, hc₀, T₁, fun t ht hT1 i y hy => hT₁ t (hT.trans ht) hT1 i y hy⟩ hinner
       (hNC T hT level two_le hball hcore hlev hinner))
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

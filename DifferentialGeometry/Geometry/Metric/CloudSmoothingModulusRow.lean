@@ -1,20 +1,6 @@
 import DifferentialGeometry.Analysis.ParameterSelection.ThresholdModulus
 import DifferentialGeometry.Geometry.Metric.LargeCloudNearestBindings
 
-/-!
-# CFS15 in the (MCb) form: a smoothing modulus with CFS14's conclusions
-
-Blueprint `master207B.tex`, CFS15 (`cor:fibration-cloud-marker-modulus`, lines 2711–2745).
-`cfs15_modulus_row`: for fixed `k, K` and the ratio constant `B ≥ 1` of (MCb) there are `θ₁ > 0`
-and a modulus `Ξ(Γ) → 0` (`Γ ↓ 0`), with values `(1/2)^(m+4) ≤ 1/16`, such that for
-`0 < Γ < θ₁` every cloud of quality `Γ` satisfying the bounded-carrier hypotheses and (MCb) at
-the buffer `b = Ξ(Γ)⁻¹` (radius comparison on `|x − y| ≤ 128 Ξ(Γ)⁻¹ max(r x, r y)`) has all of
-CFS14's conclusions at accuracy `Ξ(Γ)` — the X80 Sol kernel
-`exists_uniform_large_cloud_nearest_blueprint_budget` at `ε = Ξ(Γ)`, with the threshold `δ₀`
-above `Γ`. The step "FC04 / FC26 markers with `Σ ≤ Ξ(Γ)/640` ⇒ (MCb)" (CFS07 on the actual
-cloud) is NOT part of this theorem; it waits for the actual cloud binding (FC26, FC27).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -22,11 +8,10 @@ noncomputable section
 open Set Metric Filter DifferentialGeometry.Analysis
 open scoped BigOperators NNReal ContDiff Manifold Topology
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 universe u
 
-/-- CFS15 in (MCb) form. -/
 theorem cfs15_modulus_row (k K : ℕ) (B : ℝ) (hB : 1 ≤ B) :
     ∃ θ₁ : ℝ, 0 < θ₁ ∧ ∃ Ξ : ℝ → ℝ, Tendsto Ξ (𝓝[>] 0) (𝓝 0) ∧
       ∀ Γ, 0 < Γ → Γ < θ₁ → (∃ m : ℕ, Ξ Γ = (1 / 2 : ℝ) ^ (m + 4)) ∧
@@ -216,4 +201,4 @@ theorem cfs15_modulus_row (k K : ℕ) (B : ℝ) (hB : 1 ≤ B) :
       hεsmall
   exact ⟨δ₀, hδ₀, fun Γ _ hΓ => ⟨F, hF, C, hC, δ₀, hδ₀, hδ₀le, hΓ, hrest⟩⟩
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

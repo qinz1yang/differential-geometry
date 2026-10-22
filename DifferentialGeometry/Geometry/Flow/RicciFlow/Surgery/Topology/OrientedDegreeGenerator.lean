@@ -5,7 +5,7 @@ noncomputable section
 open Bundle Manifold CategoryTheory AlgebraicTopology Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -75,4 +75,4 @@ theorem exists_orientedDegreeWith_eq_iff_orientedDegreeRelation
 
 end Charted
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

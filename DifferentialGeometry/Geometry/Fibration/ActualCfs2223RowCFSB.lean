@@ -1,37 +1,13 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageChain
 import DifferentialGeometry.Geometry.Metric.UniformCutoffConsumer
 
-/-!
-# CFS22 and CFS23 on the actual data: the uniform cutoffs at the chain's own preceding maps
-
-Blueprint `master207B.tex`, CFS22 (`lem:fibration-uniform-axis-cutoff`, B:3264–3351) and CFS23
-(`prop:fibration-uniform-edge-cutoff`, B:3353–3475). On the actual packets
-`P : LocalChartPackets …` (ancestor of `LocalChartPacketsC14Z`) with `F = 𝓔⁰ = cgpGlobalMap`:
-
-* the row's hypotheses on the ORIGINAL data hold for the actual slim family (`ℓ = 10⁵Δ`) and edge
-  family (`ℓ = Δ`): block formula `F_i = (R_iζ_iη_i, R_iζ_i)`, `0 ≤ ζ_i ≤ 1`, zero off `U_i`, at most
-  `N = gafMultiplicity` positive markers, `ζ_i > 0 ⇒ 3R_i/4 ≤ ρ ≤ 5R_i/4, |η_i| ≤ 9ℓ`, the slim
-  plateau `ζ_i = 1` on `|η_i| < 6ℓ`, and CFS23's edge identity `ζ_i = g(t/Δ)` on `|η_i| < 8Δ`
-  with the `E'` block `(ρtz₀, ρz₀)`;
-* the PRECEDING MAP is the actual preceding adjustment of the chain (`f = g₂` for the slim stage,
-  `f = g₁` for the edge stage; review 43), and its two hypotheses `|f − F| ≤ (4κ/5)ρ` and (ZM)
-  are PRODUCED by the chain (`Gaf02Chain.core_analytic`, not assumed);
-* the conclusions: smoothness (on `{x_ρ > 0}` for the edge cutoff), values in `[0, 1]`, the EXACT
-  plateau on `f` of the threshold-`6` union, CLOSED-support localization to the threshold-`7`
-  union, `‖Dψ‖ ≤ C/ρ(p)` on every segment `[F p, f p]`, with `C = 10⁴(N+1)²P⁴`,
-  `κ = 1/(1000(N+1)P²)` (`P = cgpProfileBound`; no `ℓ`, `Δ`, index count or dimension), and for
-  the slim formula the factorization through `Q₃` (and `Q₂`).
-
-Main theorems: `Gaf02Chain.cfs22_row_CFSB`, `Gaf02Chain.cfs23_row_CFSB`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -58,7 +34,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
 variable (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
   (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V)
 
-/-- The slim tags are tags of `Q₂` and of `Q₃`. -/
 theorem slimTag_mem_stageTags_CFSB (j : L.slim.finite_centres.toFinset) :
     (.inr (.inl j) : CGPTag L Z) ∈ gafStageTags L Z 1 ∧
       (.inr (.inl j) : CGPTag L Z) ∈ gafStageTags L Z 2 := by
@@ -69,7 +44,6 @@ theorem slimTag_mem_stageTags_CFSB (j : L.slim.finite_centres.toFinset) :
     exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, rfl⟩
 
 open Classical in
-/-- A slim block is unchanged by `π_{Q₂}` and by `π_{Q₃}`. -/
 theorem gafSlim_stageQ_CFSB (j : L.slim.finite_centres.toFinset) {st : Fin 3}
     (hst : st = 1 ∨ st = 2) (z : BlockSpace (fun _ : CGPTag L Z => ℝ²)) :
     gafSlimVector L Z j ((gafStageQ L Z st).starProjection z) = gafSlimVector L Z j z ∧
@@ -85,8 +59,6 @@ theorem gafSlim_stageQ_CFSB (j : L.slim.finite_centres.toFinset) {st : Fin 3}
   · change (blockRestrict (gafStageTags L Z st) z (.inr (.inl j))).snd = (z (.inr (.inl j))).snd
     simp only [blockRestrict_apply, hmem, ↓reduceIte]
 
-/-- **The slim formula factors through `Q₃` and `Q₂`** (CFS22's last clause; FC32): `ψ₃ ∘ π_{Q₃} =
-ψ₃` and `ψ₃ ∘ π_{Q₂} = ψ₃`. -/
 theorem gafStageThreeCutoff_factor_CFSB :
     gafStageThreeCutoff L Z ∘ (gafStageQ L Z 2).starProjection = gafStageThreeCutoff L Z ∧
       gafStageThreeCutoff L Z ∘ (gafStageQ L Z 1).starProjection = gafStageThreeCutoff L Z :=
@@ -109,8 +81,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V}
   {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-/-- The chain's preceding maps carry CFS31's boxed contract: `|g_j − F| ≤ (4κ/5)ρ` (`j = 1, 2`)
-and (ZM) for every retained marker. -/
 theorem prior_contract_CFSB (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
     (∀ q, ‖C.g₁ q - cgpGlobalMap P.toLocalChartFamily P.zero q‖ ≤ 4 * gafKappa / 5 * ρ q) ∧
     (∀ q, ‖C.g₂ q - cgpGlobalMap P.toLocalChartFamily P.zero q‖ ≤ 4 * gafKappa / 5 * ρ q) ∧
@@ -124,14 +94,6 @@ theorem prior_contract_CFSB (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
     fun q => (k5 q).le.trans (mul_le_mul_of_nonneg_right hc₁κ (hρ q).le),
     (gaf02_familyZM_GAF7 P _ k13).1, (gaf02_familyZM_GAF7 P _ k14).2⟩
 
-/-- **CFS22** (`lem:fibration-uniform-axis-cutoff`) on the actual slim family (`ℓ = 10⁵Δ`) at the
-chain's preceding map `f = g₂`. Original data: the slim blocks `(R_jζ_jη_j, R_jζ_j)` of `𝓔⁰`,
-`ζ_j ∈ [0, 1]` vanishing off `U_j = B(c_j, 10⁶ΔR_j)`, at most `N` positive markers, (AS) and
-`|η_j| ≤ 9ℓ` at positive markers, `ζ_j = 1` on `U_j ∩ {|η_j| < 6ℓ}`. Preceding map (PRODUCED by the
-chain): `|g₂ − F| ≤ (4κ/5)ρ` and (ZM). Conclusions for `ψ_s = gafStageThreeCutoff`: smooth,
-`[0,1]`-valued, one on `g₂` of the threshold-`6ℓ` union, closed support along `g₂(M)` only from the
-threshold-`7ℓ` union, `‖Dψ_s‖ ≤ C/ρ(p)` on every segment `[F p, g₂ p]`, `ψ_s` factors through
-`Q₃` (and `Q₂`); `C = 10⁴(N+1)²P⁴`, `κ = 1/(1000(N+1)P²)`. -/
 theorem cfs22_row_CFSB (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
     (∀ (j : P.slim.finite_centres.toFinset) p,
       gafSlimVector P.toLocalChartFamily P.zero j (cgpGlobalMap P.toLocalChartFamily P.zero p) =
@@ -202,16 +164,6 @@ theorem cfs22_row_CFSB (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
     convert hp using 2
     norm_num
 
-/-- **CFS23** (`prop:fibration-uniform-edge-cutoff`) on the actual edge family (`ℓ = Δ ≥ 1`) at the
-chain's preceding map `f = g₁`. Original data: the edge blocks `(R_jζ_jη_j, R_jζ_j)` of `𝓔⁰`,
-`ζ_j ∈ [0, 1]` vanishing off `U_j = B(c_j, 100ΔR_j)`, at most `N` positive markers, (AS) and
-`|η_j| ≤ 9Δ` at positive markers, the scale coordinate `x_ρ(F) = ρ`, the `E'` block
-`|u_{E'}| = ρtz₀`, `v_{E'} = ρz₀` with `z₀ = h(t/Δ)χ_{1/2,1}(Σζ_i)`, and the actual edge identity
-`ζ_j = g(t/Δ) = 1 − χ_{8,9}(t/Δ)` on `U_j ∩ {|η_j| < 8Δ}` (hence `ζ_j = 1` when also `t < 6Δ`).
-Preceding map (PRODUCED by the chain): `|g₁ − F| ≤ (4κ/5)ρ` and (ZM). Conclusions for
-`ψ_e = gafStageTwoCutoff`: smooth on `O = {x_ρ > 0}`, `[0,1]`-valued, one on `g₁` of the union
-`{|η_j| < 6Δ, t < 6Δ}`, closed support along `g₁(M)` only from `{|η_j| < 7Δ, t < 7Δ}`, and on
-every segment `[F p, g₁ p]` the scale coordinate is positive and `‖Dψ_e‖ ≤ C/ρ(p)`. -/
 theorem cfs23_row_CFSB (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
     (∀ (j : P.edge.finite_centres.toFinset) p,
       gafEdgeVector P.toLocalChartFamily P.zero j (cgpGlobalMap P.toLocalChartFamily P.zero p) =

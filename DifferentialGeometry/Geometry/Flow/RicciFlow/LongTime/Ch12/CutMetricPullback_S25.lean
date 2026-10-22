@@ -7,10 +7,10 @@ noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Topology
 open DifferentialGeometry.Geometry.Collapse
-open GC.Endpoint GC.Topology Set
+open DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology Set
 open scoped Manifold ContDiff
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 theorem inj_of_isInvertible_S25 {E₁ E₂ : Type*} [TopologicalSpace E₁] [AddCommMonoid E₁] [Module ℝ E₁]
@@ -19,7 +19,6 @@ theorem inj_of_isInvertible_S25 {E₁ E₂ : Type*} [TopologicalSpace E₁] [Add
   obtain ⟨A, rfl⟩ := h
   exact A.injective
 
-/-- `cutPieceMap` is an immersion at every point (boundary points included). -/
 theorem mfderiv_injective_cutPieceMap_aux_S25 {M : ConnectedClosedOrientedManifold.{u} 3}
     (D : TorusDecomposition M) (i : Fin D.components.count)
     (x : D.components.piece i) :
@@ -82,7 +81,6 @@ theorem mfderiv_injective_cutPieceMap_S25 {M : ConnectedClosedOrientedManifold.{
     Function.Injective (mfderiv (D.component i).model (𝓡 3) (cutPieceMap D i) x) :=
   mfderiv_injective_cutPieceMap_aux_S25 D i x
 
-/-- The induced piece metric: pullback of `g` along the actual cut map `cutPieceMap D i`. -/
 def cutMetric_S25 {M : ConnectedClosedOrientedManifold.{u} 3}
     (g : SmoothRiemannianMetric (𝓡 3) M.Carrier)
     (D : TorusDecomposition M) (i : Fin D.components.count) :
@@ -95,4 +93,4 @@ theorem isInducedCutMetric_cutMetric_S25 {M : ConnectedClosedOrientedManifold.{u
     isInducedCutMetric g D i (cutMetric_S25 g D i) :=
   fun _ _ _ => rfl
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

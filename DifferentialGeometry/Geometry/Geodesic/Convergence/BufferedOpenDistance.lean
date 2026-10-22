@@ -1,13 +1,6 @@
 import DifferentialGeometry.Geometry.Geodesic.Convergence.BufferedLimitDomain
 import DifferentialGeometry.Geometry.Metric.Path.RiemannianHopfRinow
 
-/-!
-# Literal intrinsic distances on the original buffered open limit source
-
-The inverse inclusion and the two buffered radial inequalities identify the actual restricted
-metric distance near the center with the complete ambient distance, without source completeness.
--/
-
 set_option autoImplicit false
 
 noncomputable section

@@ -1,13 +1,6 @@
 import DifferentialGeometry.Geometry.Geodesic.Convergence.ChartMetricFlow
 import DifferentialGeometry.Geometry.Geodesic.Convergence.ChartFirstExit
 
-/-!
-# Actual metric-flow convergence without approximating chart confinement
-
-Native covariant metric convergence gives the actual chart phase fields. The first-exit kernel
-then derives confinement and position/velocity convergence for the original geodesic flows.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -161,7 +154,6 @@ theorem geodesicFlow_chart_confinement_of_metricCP
       hsourceInf hstageODE hlimitODE hfield hfieldConv hinit⟩
   filter_upwards [hstay] with i hi t ht
   exact (heSource _).mp (hi ht)
-
 
 theorem realZero_geodesicFlow_chart_confinement {T : ℝ} (hT : 0 ≤ T) :
     let g := euclideanMetric (E := ℝ)

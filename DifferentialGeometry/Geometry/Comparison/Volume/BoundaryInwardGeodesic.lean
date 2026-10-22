@@ -6,11 +6,6 @@ import DifferentialGeometry.Geometry.Geodesic.Flow.CrossVectorFieldReduction
 import DifferentialGeometry.Geometry.Boundary.ModelDefiningFunction
 import Mathlib.Analysis.Calculus.Deriv.Slope
 
-/-!
-An actual inward initial velocity enters the original smooth boundary model for positive time.
-Local ambient metrics retain the original chart tensor when launching radial geodesics.
--/
-
 set_option autoImplicit false
 
 noncomputable section

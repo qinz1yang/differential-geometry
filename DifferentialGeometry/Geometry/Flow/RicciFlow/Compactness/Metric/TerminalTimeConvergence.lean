@@ -6,7 +6,7 @@ noncomputable section
 open Set Filter Bundle Manifold
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
@@ -48,4 +48,4 @@ theorem metricCPConvergenceOn_at_terminal_times_of_finite_ricci_bounds
         (hbound (D i) (age i) (hage i) (hageT i) (hcarrier i) (hregular i)
           (S i) (hS i) (hgram i) (hequiv i) (hjets i) (hRic i) V hVU s hs t ht))
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

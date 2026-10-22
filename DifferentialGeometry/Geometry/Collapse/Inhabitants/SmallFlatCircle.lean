@@ -2,11 +2,6 @@ import DifferentialGeometry.Geometry.Metric.AddCircle
 import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
 import DifferentialGeometry.Geometry.Curvature.DimensionOne.Flat
 
-/-!
-A canonical rescaling of the actual flat circle has uniformly small intrinsic diameter.
-Compactness is used for its length metric, and its one-dimensional curvature vanishes.
--/
-
 set_option autoImplicit false
 
 noncomputable section

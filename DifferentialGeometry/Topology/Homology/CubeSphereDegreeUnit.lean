@@ -8,7 +8,7 @@ noncomputable section
 open CategoryTheory CategoryTheory.Limits AlgebraicTopology ContinuousMap Set Module
 open scoped Topology
 open DifferentialGeometry.Homology
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -34,7 +34,7 @@ theorem euclideanToLiftedSphereMap_apply
 def cubeSphereUnliftedLoop :
     GenLoop (Fin 3) (Metric.sphere (0 : liftedSphereSpace.{u} 2) 1)
       (liftedSphereMap.{u} 2 (ULift.up (cubeSphereBasepoint 2))) :=
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.genLoopPostcompose (liftedSphereMap.{u} 2)
+  DifferentialGeometry.RicciFlow.Surgery.Topology.genLoopPostcompose (liftedSphereMap.{u} 2)
     (cubeSphereCollapse.{u} 2)
 
 theorem cubeSphereUnliftedLoop_apply (t : Fin 3 → unitInterval) :

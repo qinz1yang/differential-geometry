@@ -1,50 +1,26 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0SphereJointJunctions
 
-/-!
-# FC39 producer, packet P0 (gate 1): the layers of the one S³ configuration
-
-The certificate layers (`FC39P0Layers.lean`) that the joint links of §2 (`FC39P0Faces.lean`) are
-stated against, for the S³ data:
-
-* `sphereVertexLayer` — three vertices in the order `Z₋, S, Z₊` (vertex `k` is the row vertex of
-  `sphereRowIndex k`: `0 ↦ Z₋ = .inl 0`, `1 ↦ S = .inr (.inr 0)`, `2 ↦ Z₊ = .inl 1`);
-* `spherePortLayer` — no ports (closed `S³`);
-* `sphereSeamLayer` — one sphere seam, the shared sphere `r = 1/2` (`sphereSharedSeam`), side
-  `true` (`s ≤ 0`) the vertex `Z₋`, side `false` (`s ≥ 0`) the vertex `S`; no torus seam;
-* `sphereFaceEquiv : Fin 4 ≃ Σ v, ModelBoundaryFace (vertex v).piece` — the face catalogue:
-  `0 ↦ (Z₋, its boundary sphere)`, `1 ↦ (S, end r = 1/2)`, `2 ↦ (S, end r = 1)`,
-  `3 ↦ (Z₊, its boundary sphere)`;
-* `sphereFaceLayer` — the four faces (the images of the catalogue), kinds `sphereSeam 0 true`,
-  `sphereSeam 0 false`, `partitioned`, `partitioned`, models: the level spheres
-  `{q₀ = −15/17, −15/17, −3/5, 3/5}` are homeomorphic to `S²` (`sphereLevelHomeomorphJ`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open DifferentialGeometry.Topology.Manifold Manifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-/-! ## Vertices -/
-
-/-- The row index of the vertex `k` (order `Z₋, S, Z₊`). -/
 def sphereRowIndexFun : Fin 3 → sphereSlimPieces.RowIndex :=
   ![.inl (0 : Fin 2), .inr (.inr (0 : Fin 1)), .inl (1 : Fin 2)]
 
-/-- The vertex number of a row index. -/
 def sphereRowIndexInv : sphereSlimPieces.RowIndex → Fin 3
   | .inl i => if (i : ℕ) = 0 then 0 else 2
   | .inr (.inl b) => b.elim0
   | .inr (.inr _) => 1
 
-/-- **The vertex numbering of the S³ data**: `Fin 3 ≃` the row indices (`Z₋, S, Z₊`). -/
 def sphereRowIndex : Fin 3 ≃ sphereSlimPieces.RowIndex where
   toFun := sphereRowIndexFun
   invFun := sphereRowIndexInv
@@ -58,7 +34,6 @@ def sphereRowIndex : Fin 3 ≃ sphereSlimPieces.RowIndex where
       interval_cases j
       rfl
 
-/-- The row vertex of the S³ rows (the same rule as `FC39RowsV2.rowVertex`). -/
 def sphereRowVertex : sphereSlimPieces.RowIndex → Vertex sphereW
   | .inl i =>
     match sphereZeroDomains.model i with
@@ -67,7 +42,6 @@ def sphereRowVertex : sphereSlimPieces.RowIndex → Vertex sphereW
   | .inr (.inl b) => .cuspCore (sphereCuspCores.piece b) (sphereCuspCores.product b)
   | .inr (.inr j) => .slim (sphereSlimPieces.piece j) (sphereSlimPieces.model j)
 
-/-- **The vertex layer of the S³ data** (order `Z₋, S, Z₊`). -/
 def sphereVertexLayer : VertexLayer sphereW where
   vertexCount := 3
   vertex k := sphereRowVertex (sphereRowIndex k)
@@ -84,16 +58,11 @@ theorem sphereVertexLayer_piece_two :
     (sphereVertexLayer.vertex (2 : Fin 3)).piece = cycleBallPiece true :=
   rfl
 
-/-! ## Ports and seams -/
-
-/-- **The port layer of the S³ data** (no ports). -/
 def spherePortLayer : PortLayer sphereW (BoundaryTori.empty sphereW) sphereVertexLayer where
   external_exhausted := sphereCuspCores.ports
   externalOwner i := i.elim0
   external_owned i := i.elim0
 
-/-- **The seam layer of the S³ data**: one sphere seam `r = 1/2` between `Z₋` (side `true`) and `S`
-(side `false`); no torus seam. -/
 def sphereSeamLayer : SeamLayer sphereW sphereVertexLayer sphereCircleRegion where
   torusSeamCount := 0
   torusSeam c := c.elim0
@@ -109,9 +78,6 @@ def sphereSeamLayer : SeamLayer sphereW sphereVertexLayer sphereCircleRegion whe
   sphereSeam_disjoint c d h := absurd (Subsingleton.elim c d) h
   sphere_torus_seam_disjoint _ d := d.elim0
 
-/-! ## The face catalogue -/
-
-/-- The face catalogue: `0 ↦ (Z₋, ∂)`, `1 ↦ (S, r = 1/2)`, `2 ↦ (S, r = 1)`, `3 ↦ (Z₊, ∂)`. -/
 def sphereFaceFun : Fin 4 → Σ v : Fin 3, ModelBoundaryFace (sphereVertexLayer.vertex v).piece :=
   ![⟨0, innerBallFace⟩, ⟨1, slimEndFace false⟩, ⟨1, slimEndFace true⟩, ⟨2, outerBallFace⟩]
 
@@ -139,27 +105,21 @@ theorem sphereFaceFun_bijective : Bijective sphereFaceFun := by
       subst hF
       exact ⟨3, rfl⟩
 
-/-- **The face catalogue of the S³ data** `Fin 4 ≃ Σ v, ModelBoundaryFace (vertex v).piece`. -/
 def sphereFaceEquiv : Fin 4 ≃ Σ v : Fin 3, ModelBoundaryFace (sphereVertexLayer.vertex v).piece :=
   Equiv.ofBijective sphereFaceFun sphereFaceFun_bijective
 
 theorem sphereFaceEquiv_apply (f : Fin 4) : sphereFaceEquiv f = sphereFaceFun f :=
   rfl
 
-/-! ## The face sets -/
-
-/-- The ambient face of a catalogue entry. -/
 def sphereFaceSet (f : Fin 4) : Set sphereW.Carrier :=
   (sphereVertexLayer.vertex (sphereFaceFun f).1).piece.map '' (sphereFaceFun f).2.1
 
-/-- The height level of a face. -/
 def sphereFaceHeight : Fin 4 → ℝ
   | 0 => -15 / 17
   | 1 => -15 / 17
   | 2 => -3 / 5
   | 3 => 3 / 5
 
-/-- The stereographic radius of a face. -/
 def sphereFaceRadius : Fin 4 → ℝ
   | 0 => 1 / 2
   | 1 => 1 / 2
@@ -190,9 +150,6 @@ theorem circHeight_sphereFaceRadius (f : Fin 4) :
     circHeight (sphereFaceRadius f) = sphereFaceHeight f := by
   fin_cases f <;> simp [sphereFaceRadius, sphereFaceHeight, circHeight] <;> norm_num
 
-/-! ## The level spheres are spheres -/
-
-/-- The level sphere of radius `R` in the stereographic chart. -/
 def sphereLevelMapJ (R : ℝ) (θ : Metric.sphere (0 : E3) 1) : sphereW.Carrier :=
   cycleBallAmbient false (R • (θ : E3))
 
@@ -235,7 +192,6 @@ theorem range_sphereLevelMapJ {R : ℝ} (hR : 0 < R) :
     change cycleBallAmbient false (R • (sphereDirection southPole y : E3)) = _
     rw [← hn, norm_smul_sphereDirection southPole hy0]
 
-/-- **A level sphere `{q₀ = circHeight R}` is homeomorphic to `S²`.** -/
 def sphereLevelHomeomorphJ {R : ℝ} (hR : 0 < R) {A : Set sphereW.Carrier}
     (hA : A = {x | sphereHeight x = circHeight R}) :
     A ≃ₜ Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 :=
@@ -243,16 +199,12 @@ def sphereLevelHomeomorphJ {R : ℝ} (hR : 0 < R) {A : Set sphereW.Carrier}
     ((continuous_sphereLevelMapJ R).isClosedEmbedding
       (injective_sphereLevelMapJ hR)).isEmbedding.toHomeomorph.symm
 
-/-! ## The face layer -/
-
-/-- The kinds of the four faces. -/
 def sphereFaceKind : Fin 4 → FaceKind 0 0 1
   | 0 => .sphereSeam 0 true
   | 1 => .sphereSeam 0 false
   | 2 => .partitioned
   | 3 => .partitioned
 
-/-- Generic: the faces of a catalogue owned by a vertex exhaust its model boundary image. -/
 theorem faceEquiv_exhausted_JOINT {V : VertexLayer sphereW} {m : ℕ}
     (e : Fin m ≃ Σ v : Fin V.vertexCount, ModelBoundaryFace (V.vertex v).piece)
     (k : Fin V.vertexCount) :
@@ -278,7 +230,6 @@ theorem disjoint_sphereFaceSet {f f' : Fin 4} (h : sphereFaceHeight f ≠ sphere
   intro x hx hx'
   exact h ((show sphereHeight x = sphereFaceHeight f from hx).symm.trans hx')
 
-/-- **The face layer of the S³ data**: the four faces of the catalogue. -/
 def sphereFaceLayer :
     FaceLayer sphereW (BoundaryTori.empty sphereW) sphereVertexLayer sphereSeamLayer
       spherePortLayer where
@@ -328,4 +279,4 @@ theorem sphereFaceLayer_faceOwner (f : Fin 4) :
     sphereFaceLayer.faceOwner f = (sphereFaceEquiv f).1 :=
   rfl
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

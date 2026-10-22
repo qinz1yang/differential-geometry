@@ -2,32 +2,6 @@ import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalFlowMap
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulCarrierFlow
 import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.BundleDiscCore
 
-/-!
-# LFR49, noncompact branch, model side: the carrier data from LFR46 (tube form) and LFR47
-
-Frozen blueprint master207A, LFR49 (A:29096): "If it is noncompact, apply LFR45–LFR47, choosing the
-point-outward field before its flow map. The zero carrier now has metric order `K-5 ≥ 5`, its actual
-soul-flow and normal bundle are smooth, and all distances and the supplied cone remain unchanged."
-
-`lfr49_noncompact_carrier_data` writes this step against the RESTATED LFR46
-(`exists_finite_normalFlowMap_tube`, lane CMS3-FLOW2; the originally frozen form is false). From the
-same hypotheses (LFR45's tube `(ε, ψ)`, the base map `b` with its inverse contract, the normal
-parametrization `ι`), ONE choice of `X, ℓ, A₂, e` and the carrier generator `W` give:
-* LFR46's `|X|² ≤ 4` and point margin `-1/4` against the finite minimizing directions to `p`
-  beyond `A₂` (in the ORIGINAL structure of `M`);
-* on LFR47's carrier `TransportedCarrier e`: `W` smooth, `d(id) W = X`, `g_c(W, W) ≤ 4` for the
-  unchanged metric read in the carrier (`TransportedCarrier.metric`, every admissible order), and
-  `du(W) = 1` beyond `ℓ` for the fibre radius `u = ‖(D⁻¹ ·).2‖` of the smooth carrier map
-  `D = TransportedCarrier.diffeomorph e` (`exists_smooth_carrierFlow`);
-* T5's core data for `u` (`bundle_disc_core_data`): continuous, proper, smooth where positive, and
-  every open core `int {u ≤ T}` is the whole carrier.
-
-These are the model inputs of `exists_scale_eventually_open_ball_bundle_type_finite` EXCEPT two
-items that are not in this tree (state-LFR49.md): (a) the carrier re-charted over the model of the
-sources together with smooth comparison maps from it (`C¹` chart convergence to the carrier
-metric); (b) the point margin of `W` against the CARRIER metric's finite minimizing directions.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -54,12 +28,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
 
-/-- **LFR49 noncompact branch, model side (LFR46 tube form + LFR47 flow + T5).** Under the
-hypotheses of the restated LFR46 (`3 ≤ r`), one choice of `X, ℓ, A₂, e` and of the smooth carrier
-generator `W` has: `|X|² ≤ 4`, the point margin of `X` beyond `A₂`, the zero section onto `b`;
-`W` smooth on `TransportedCarrier e` with `d(id) W = X`, `g_c(W, W) ≤ 4` at every admissible order,
-`du(W) = 1` beyond `ℓ` for `u = ‖(D⁻¹ ·).2‖`, `D = TransportedCarrier.diffeomorph e`; and `u` is a
-continuous proper core coordinate, smooth where positive, whose open cores are the whole carrier. -/
 theorem lfr49_noncompact_carrier_data [NeZero (Module.finrank ℝ E)] {r : ℕ∞}
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 3 ≤ r)

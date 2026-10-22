@@ -10,7 +10,7 @@ open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Curvature
 open scoped Topology Manifold ContDiff BigOperators
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 
 universe u
 
@@ -82,7 +82,6 @@ theorem TerminalLimitMetric.eventually_scalar_close_on_compact (L : G.TerminalLi
   rw [← metricScalarAt_restrictOpen (G.flow.base.metric t) G.terminalRegularOpen x]
   exact hbound'.trans_lt ((mul_le_mul_of_nonneg_left hsum hC.le).trans_lt hfinal)
 
-
 theorem TerminalLimitMetric.tendsto_metricScalarAt (L : G.TerminalLimitMetric)
     (x : G.terminalRegularOpen) :
     Tendsto (fun t => metricScalarAt (G.flow.base.metric t) x.1)
@@ -99,9 +98,9 @@ theorem TerminalLimitMetric.scalar_lower_bound_of_tendsto
     B ≤ metricScalarAt L.metric x :=
   le_of_tendsto_of_tendsto hb (L.tendsto_metricScalarAt x) hbound
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.GeometricCutoffRecord
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord
 
 universe u
 
@@ -121,4 +120,4 @@ theorem scalar_lower_bound_output_of_incoming
   intro x
   simpa only [H.event_output i] using G.scalar_preserving B hB hterminal x
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.GeometricCutoffRecord
+end DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord

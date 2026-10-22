@@ -4,12 +4,12 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian.Topology
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 universe u uE uH
@@ -58,7 +58,6 @@ def NegativeTimeUniversalCoverSplitting : Prop :=
               (mfderiv ((𝓡 2).prod 𝓘(ℝ, ℝ)) I (fun z : G.M × ℝ => Phi z) (y, s) (w, c)) =
             (G.S.family.metric t).inner y v w + a * c
 
-
 theorem ancient_fixed_universal_cover_product_of_negative_time_splitting
     (hconnected : ConnectedSpace F.M)
     (hcompleteF : ∀ t : ℝ, t ≤ 0 → MetricComplete (I := I) (F.atTime t))
@@ -86,6 +85,6 @@ theorem ancient_fixed_universal_cover_product_of_negative_time_splitting
   exact ancient_fixed_universal_cover_product_of_negative_splitting
     F G Phi hconnected hcompleteF hconnG hsimplyG hcompleteG hscalarG hprod hscalar0
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

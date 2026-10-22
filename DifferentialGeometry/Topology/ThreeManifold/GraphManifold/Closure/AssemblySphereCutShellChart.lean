@@ -8,40 +8,22 @@ import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
 import DifferentialGeometry.Topology.Manifold.ULift
 
-/-!
-# Chapter-14 assembly, L2-relative COMPARE A6-a: the shell ball chart of a capped sphere
-
-Lane ASM-L2c. For a relative sphere capping `K` and a cut sphere `i`, the cap together with the
-cut collar below a height `s₀` is the image of the open unit ball under an interior ball chart of
-the capped carrier whose shell `1 ≤ ‖x‖ ≤ 2` IS the cut collar at heights `s₀ + μ (‖x‖ - 1)`
-(`RelativeSphereCapping.exists_shellBallChart`).
-
-Route: the cap extends to a ball chart `φ` (`exists_ballChart_of_closedCell_interior`); the collar
-near the cap lies in the target of `φ` (tube lemma); in the coordinates of `φ` the collar at heights
-`s₀ + μ (‖x‖ - 1)` is a partial diffeomorphism `F` of `ℝ³` near the unit sphere (inverse function
-theorem on the polar chart, the collar and the core); the smooth Schoenflies ball fill
-`exists_ballFill_of_shell` gives a diffeomorphism `G` of `ℝ³` with `G = F` near the unit sphere and
-`G '' ball 0 1` the cap region; `G` inside and `F` outside glue to the chart.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-/-- The sphere dimension instance used by the polar chart. -/
 local instance shellDim_ASML2c : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) :=
   ⟨finrank_euclideanSpace_fin⟩
 
-/-- The affine height `t ↦ a + b (t - 1)`. -/
 def shellAffine (a b : ℝ) (hb : 0 < b) : ℝ ≃ₘ⟮𝓘(ℝ, ℝ), 𝓘(ℝ, ℝ)⟯ ℝ where
   toFun t := a + b * (t - 1)
   invFun t := (t - a) / b + 1
@@ -54,7 +36,6 @@ def shellAffine (a b : ℝ) (hb : 0 < b) : ℝ ≃ₘ⟮𝓘(ℝ, ℝ), 𝓘(ℝ
 theorem shellAffine_apply (a b : ℝ) (hb : 0 < b) (t : ℝ) :
     shellAffine a b hb t = a + b * (t - 1) := rfl
 
-/-- The polar chart `x ↦ (x / ‖x‖, ‖x‖)`. -/
 def shellPolar : PartialDiffeomorph 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) ((𝓡 2).prod 𝓘(ℝ, ℝ))
     (EuclideanSpace ℝ (Fin 3)) (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × ℝ) ∞ :=
   (DifferentialGeometry.Geometry.Riemannian.euclideanPolarDiffeomorph (n := 2)).symm
@@ -68,7 +49,6 @@ theorem shellPolar_smul (z : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) {
 theorem mem_shellPolar_source {x : EuclideanSpace ℝ (Fin 3)} (hx : x ≠ 0) :
     x ∈ shellPolar.source := hx
 
-/-- `(z, t) ↦ (z, t)` into the cut-collar model, on positive heights. -/
 def shellLiftPD : PartialDiffeomorph ((𝓡 2).prod 𝓘(ℝ, ℝ)) sphereHalfCollarModel
     (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × ℝ)
     (ClosureSphere.{u} × EuclideanHalfSpace 1) ∞ :=
@@ -80,7 +60,6 @@ def shellLiftPD : PartialDiffeomorph ((𝓡 2).prod 𝓘(ℝ, ℝ)) sphereHalfCo
 variable {C Q : CompactCarrier.{u}} {B : MixedBoundaryCertificate C}
   (K : RelativeSphereCapping C Q B) (i : Fin B.sphereCount)
 
-/-- The cut collar of sphere `i` at height `a + b (‖x‖ - 1)` in direction `x / ‖x‖`. -/
 def shellPD (a b : ℝ) (hb : 0 < b) :
     PartialDiffeomorph 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) C.model
       (EuclideanSpace ℝ (Fin 3)) C.Carrier ∞ :=
@@ -119,7 +98,6 @@ theorem mem_shellPD_source (a b : ℝ) (hb : 0 < b) (z : Metric.sphere (0 : Eucl
   rw [B.sphere_source]
   exact shellLift_mem_source _ h1
 
-/-- The unit vector of a nonzero vector, as a point of the unit sphere. -/
 def shellDir {x : EuclideanSpace ℝ (Fin 3)} (hx : x ≠ 0) :
     Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 :=
   ⟨‖x‖⁻¹ • x, by
@@ -136,7 +114,6 @@ theorem norm_smul_sphere (z : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) 
     (hr : 0 ≤ r) : ‖r • (z : EuclideanSpace ℝ (Fin 3))‖ = r := by
   rw [norm_smul, Real.norm_of_nonneg hr, norm_eq_of_mem_sphere z, mul_one]
 
-/-- **Tube lemma.** The collar stays in an open set containing the cap up to a positive height. -/
 theorem exists_capCollar_height_mem {T : Set Q.Carrier} (hT : IsOpen T)
     (hcap : range (K.cap i) ⊆ T) :
     ∃ h : ℝ, 0 < h ∧ h < 1 ∧
@@ -163,7 +140,6 @@ theorem exists_capCollar_height_mem {T : Set Q.Carrier} (hT : IsOpen T)
     exact lt_of_le_of_lt hph (lt_of_le_of_lt (min_le_left _ _) (by linarith)))⟩
   exact hm.2
 
-/-- The collar in the coordinates of a chart `φ`, at height `a + b (‖x‖ - 1)`. -/
 def shellCoord (φ : PartialDiffeomorph (𝓡 3) Q.model (EuclideanSpace ℝ (Fin 3)) Q.Carrier ∞)
     (a b : ℝ) (hb : 0 < b) (x : EuclideanSpace ℝ (Fin 3)) : EuclideanSpace ℝ (Fin 3) :=
   φ.symm (K.core (shellPD i a b hb x))
@@ -176,7 +152,6 @@ theorem shellCoord_smul (φ : PartialDiffeomorph (𝓡 3) Q.model (EuclideanSpac
   rw [shellCoord, shellPD_smul i a b hb z hr]
   rfl
 
-/-- The open shell `1/2 < ‖x‖ < 3`. -/
 def shellSet : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin 3)) :=
   ⟨{x | 1 / 2 < ‖x‖ ∧ ‖x‖ < 3},
     (isOpen_lt continuous_const continuous_norm).inter (isOpen_lt continuous_norm continuous_const)⟩
@@ -249,8 +224,6 @@ theorem injOn_shellCoord : InjOn (shellCoord K i φ a b hb) shellSet := by
     (shellSet_core_mem_target K i φ hb hT hy) h
   exact (shellPD i a b hb).injOn hxs hys (core_injective K hc)
 
-/-- **The shell partial diffeomorphism**: the collar in the coordinates of `φ` near the unit
-sphere. -/
 def shellPartialDiffeomorph :
     PartialDiffeomorph (𝓡 3) (𝓡 3) (EuclideanSpace ℝ (Fin 3)) (EuclideanSpace ℝ (Fin 3)) ∞ :=
   DifferentialGeometry.Geometry.Collapse.partialDiffeomorphOfInjOn (shellCoord K i φ a b hb)
@@ -267,7 +240,6 @@ theorem shellCoord_eq (φ : PartialDiffeomorph (𝓡 3) Q.model (EuclideanSpace 
   conv_lhs => rw [← shellDir_smul hx]
   exact shellCoord_smul K i φ a b hb _ (norm_pos_iff.mpr hx)
 
-/-- The image of the collar below a height, in terms of the cut certificate. -/
 theorem capCollar_image_eq (s₀ : ℝ) :
     capCollar K i '' {p | 0 ≤ p.2 ∧ p.2 < s₀} = K.core '' (B.sphere i '' {p | p.2.val 0 < s₀}) := by
   ext y
@@ -282,8 +254,6 @@ theorem capCollar_image_eq (s₀ : ℝ) :
     change K.core (B.sphere i (ULift.up q.1.down, halfSpaceOneLift (q.2.val 0))) = _
     rw [shellLift_val]
 
-/-- A partial diffeomorphism's inverse carries the frontier and closure of an open set whose closure
-is a compact subset of its target. -/
 theorem image_symm_frontier_closure
     (φ : PartialDiffeomorph (𝓡 3) Q.model (EuclideanSpace ℝ (Fin 3)) Q.Carrier ∞)
     {A : Set Q.Carrier} (hA : IsOpen A) (hcl : closure A ⊆ φ.target)
@@ -309,9 +279,6 @@ theorem image_symm_frontier_closure
     rintro ⟨x', hx', he⟩
     exact hnx (φ.symm.injOn (hAt hx') (hcl hx) he ▸ hx')
 
-/-- **A6-a (shell ball chart).** The cap of a relative sphere capping, together with the collar of
-its cut sphere, is the closed unit ball of an interior ball chart whose shell `1 ≤ ‖x‖ ≤ 2` IS the
-cut collar at heights `s₀ + μ (‖x‖ - 1)`. -/
 theorem RelativeSphereCapping.exists_shellBallChart {C Q : CompactCarrier.{u}}
     {B : MixedBoundaryCertificate C} (K : RelativeSphereCapping C Q B) (i : Fin B.sphereCount) :
     ∃ (c : PartialDiffeomorph (𝓡 3) Q.model (EuclideanSpace ℝ (Fin 3)) Q.Carrier ∞)
@@ -319,7 +286,7 @@ theorem RelativeSphereCapping.exists_shellBallChart {C Q : CompactCarrier.{u}}
       Metric.closedBall 0 2 ⊆ c.source ∧ c.target ⊆ Q.interior ∧
       (∀ (z : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) (r : ℝ) (hr : 1 ≤ r), r ≤ 2 →
         c (r • (z : EuclideanSpace ℝ (Fin 3))) =
-          K.core (B.sphere i (ULift.up z, halfPoint (s₀ + μ * (r - 1))
+          K.core (B.sphere i (ULift.up z, halfSpacePoint (s₀ + μ * (r - 1))
             (add_nonneg hs₀.le (mul_nonneg hμ.le (sub_nonneg.mpr hr)))))) ∧
       c '' Metric.ball 0 1 =
         range (K.cap i) ∪ K.core '' (B.sphere i '' {p | p.2.val 0 < s₀}) := by
@@ -423,7 +390,7 @@ theorem RelativeSphereCapping.exists_shellBallChart {C Q : CompactCarrier.{u}}
       change h / 2 + h / 8 * (‖x‖ - 1) ≤ h / 2 at this
       linarith
   obtain ⟨G, hGU, hGcl, V, hVo, hSV, hVF, hGF⟩ :=
-    GC.Seifert.SplitTube.exists_ballFill_of_shell F hS hUo hUb hUc hfront hin hout
+    DifferentialGeometry.Topology.ThreeManifold.Seifert.SplitTube.exists_ballFill_of_shell F hS hUo hUb hUc hfront hin hout
   let Hm : EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3) :=
     fun x => if ‖x‖ < 1 then G x else F x
   have hHm (x : EuclideanSpace ℝ (Fin 3)) : Hm x = if ‖x‖ < 1 then G x else F x := rfl
@@ -550,4 +517,4 @@ theorem RelativeSphereCapping.exists_shellBallChart {C Q : CompactCarrier.{u}}
       rw [hHm, ite_eq_left hx1, hxe]
       exact φ.right_inv (hAt hy)
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

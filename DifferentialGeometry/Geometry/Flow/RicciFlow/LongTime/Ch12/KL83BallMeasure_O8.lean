@@ -2,13 +2,6 @@ import DifferentialGeometry.Analysis.Integration.Measure.NormalizedHausdorffMeas
 import DifferentialGeometry.Geometry.Comparison.Volume.Model
 import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
 
-/-!
-# CH12-O8, package P4b: Lipschitz images of Euclidean balls bound the Hausdorff volume
-
-If `f` is `K`-Lipschitz on `s` with values in `ℝ³` and `f '' s ⊇ B(v, ρ)`, then the normalized
-three-dimensional Hausdorff measure of `s` is at least `ω₃ ρ³ / K³`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -17,7 +10,7 @@ open Set Metric MeasureTheory
 open scoped NNReal ENNReal
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 theorem volume_euclidean_ball_three_O8 (v : EuclideanSpace ℝ (Fin 3)) {ρ : ℝ} (hρ : 0 ≤ ρ) :
     volume (ball v ρ) = ENNReal.ofReal (euclideanUnitBallVolume 3 * ρ ^ 3) := by
@@ -42,4 +35,4 @@ theorem ball_le_normalizedHausdorffMeasure_three_O8
     (Or.inl (ENNReal.pow_ne_top ENNReal.coe_ne_top))).mpr
   simpa only [mul_comm] using h
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

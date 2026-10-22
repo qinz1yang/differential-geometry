@@ -6,20 +6,15 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Assembl
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySphereCutCapped
 import DifferentialGeometry.Topology.ThreeManifold.StandardSphere
 
-/-!
-Two separated actual radius-one stereographic balls in the three-sphere provide compact
-smooth vertices for the explicit two-ball cycle geometry, with their native closed-cell models.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Manifold DifferentialGeometry DifferentialGeometry.Topology
-open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Manifold GC.Endpoint
+open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Manifold DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 attribute [local instance] Handle.closedCellChartedSpaceSucc Handle.closedCellIsManifold
 
@@ -116,4 +111,4 @@ theorem cycleBall_disjoint : Disjoint (range (cycleBallPiece false).map)
     (by norm_num : (0 : ℝ) < 4) y.val).mp hm
   linarith [y.property]
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

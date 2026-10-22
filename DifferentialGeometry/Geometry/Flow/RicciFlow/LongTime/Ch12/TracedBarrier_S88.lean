@@ -2,37 +2,21 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.GlobalSurgeryP
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.G3bTracedRegion_CX2
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.OutgoingSurvivor_CX2
 
-/-!
-# CH12-S88, group 1a: the event barrier as the explicit input (replacing the global `hnom`)
-
-CX2's `outgoing_survivor_chart_of_nominal_threshold_CX2` / `lift_global_outgoing_path_CX2` /
-`record_seed_tracedRegion_CX2` use the cutoff hypotheses `δ ≤ 1/8646`, `Λ · nominalRadius ≤ r` of an
-event record ONLY to obtain the barrier
-  `Barrier(i, L) : a preconnected outgoing set U with scalar ≤ L, anchored at a regular crossing,
-                   lies in the interior of the retained image  range (oldOutput)`
-(`outgoing_low_scalar_subset_oldInterior_CX2`).  At micro scale `r = aρ` the global `hnom` is false
-whenever a recent cut neck has nominal radius `≳ ρ`; the barrier is still true for the buffer if no
-point of the buffer lies in the (young) cap of that event (hBuf).  Here the chain is re-run with the
-barrier of each crossed event as the hypothesis (same proofs, `hsub` replaces the `hnom` step).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+  DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
   DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
   DifferentialGeometry.Geometry.Riemannian
 open MeasureTheory
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- The barrier gives a single survivor chart covering the whole outgoing set `U`
-(`outgoing_survivor_chart_of_nominal_threshold_CX2` with its `hsub` step as the hypothesis). -/
 theorem outgoing_survivor_chart_of_barrier_S88
     {H : ObservedHistory.{u}} {i : Fin H.eventCount}
     {U : Set (H.stage i.succ).Carrier}
@@ -64,11 +48,6 @@ theorem outgoing_survivor_chart_of_barrier_S88
   have heq : E (E.symm q) = q := E.right_inv hqE
   exact (congrArg (fun z => (H.event i).RegularCrossing (E.symm q).val z) heq).mp hc
 
-/-- The barrier needs no scalar bound once the connected set `U` avoids the frontier of the retained
-image: a connected set anchored at a regular crossing that never meets `frontier (range oldOutput)`
-lies in `interior (range oldOutput)`.  This is the interface to the cap analysis: the frontier of the
-retained image lies in the cap window of the event (clause `hFront` of the S88 freeze), so
-"`U` contains no young-cap point" (hBuf / `¬ CAP`) gives `hfree`. -/
 theorem barrier_of_no_frontier_S88
     {H : ObservedHistory.{u}} {i : Fin H.eventCount}
     {U : Set (H.stage i.succ).Carrier} (hU : IsPreconnected U)
@@ -84,11 +63,6 @@ theorem barrier_of_no_frontier_S88
   by_contra hqi
   exact Set.disjoint_left.mp hfree hq.2 ⟨by rwa [hclosed.closure_eq], hqi⟩
 
-/-- One surgery step for the path induction with the barrier of the event as the hypothesis,
-restricted to a location set `T` of the outgoing stage (`lift_global_outgoing_path_CX2` with `hδ`,
-`hnom` replaced by `hbar`; `T = univ` is the universal form `lift_outgoing_path_of_barrier_S88`).
-The restricted form is the one the cap analysis can supply: `T` = the outgoing points that are traces
-of buffer points. -/
 theorem lift_outgoing_path_of_barrier_in_S88
     {H : ObservedHistory.{u}} {i : Fin H.eventCount} {r K : ℝ}
     (T : Set (H.stage i.succ).Carrier)
@@ -146,8 +120,6 @@ theorem lift_outgoing_path_of_barrier_in_S88
     exact (congrArg Real.sqrt (MetricCutCapEvent.RegularCrossing.rmNormSq_eq
       (H.event i) (p := η s) (hc s hs))).trans_le (hRm s hs)
 
-/-- Universal form (`T = univ`): exactly the `hprotect` clause of `bounded_trace_of_seed_path_CX2`
-for the event `i`. -/
 theorem lift_outgoing_path_of_barrier_S88
     {H : ObservedHistory.{u}} {i : Fin H.eventCount} {r K : ℝ}
     (hbar : ∀ U : Set (H.stage i.succ).Carrier, IsPreconnected U →
@@ -174,8 +146,6 @@ theorem lift_outgoing_path_of_barrier_S88
   lift_outgoing_path_of_barrier_in_S88 univ (fun U _ => hbar U) γ (fun _ _ => mem_univ _) hγ hclip
     hRm x hcross
 
-/-- G3b on an actual history with the per-event barriers (the `hδ`, `hnom` of
-`record_seed_tracedRegion_CX2` replaced by the barrier at `L = 9K/r²`, and `Λ` dropped). -/
 theorem record_seed_tracedRegion_barrier_S88 (H : ObservedHistory.{u})
     {a t : Icc (0 : ℝ) H.horizon} {τ r K : ℝ}
     (hτ : 0 < τ) (hr : 0 < r) (hK : 0 < K)
@@ -212,4 +182,4 @@ theorem record_seed_tracedRegion_barrier_S88 (H : ObservedHistory.{u})
   intro i hf hl γ hγ hclip hRm q hcross
   exact lift_outgoing_path_of_barrier_S88 (hbar i hf hl) γ hγ hclip hRm q hcross
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

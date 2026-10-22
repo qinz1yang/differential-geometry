@@ -2,11 +2,6 @@ import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryCommonPoleFamily
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryBirthCovariantPairing
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPoleWronskian
 
-/-!
-One actual original common pole family yields native interior smooth Jacobi angular directions.
-Its native angular Wronskians vanish by the actual covariant pairing and genuine pole initial data.
--/
-
 set_option autoImplicit false
 
 noncomputable section

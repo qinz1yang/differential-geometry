@@ -1,22 +1,17 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.SphereCapBoundary
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.SphereCapGlobalOrientation
-
-/-!
-The actual oriented compact capping quotient and every original retained torus collar.
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.SphereCapGlobalOrientation
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.MixedBoundaryCertificate
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.MixedBoundaryCertificate
 
 variable {C : CompactCarrier.{u}} (B : MixedBoundaryCertificate C)
 
@@ -60,4 +55,4 @@ theorem sphereCapRetained_exhausted :
       obtain ⟨i, t, rfl⟩ := mem_iUnion.mp hx
       exact mem_iUnion.mpr ⟨i, t, B.sphereCapRetained_collar i (zero_mem_halfCollarSource t)⟩
 
-end GC.GraphManifold.MixedBoundaryCertificate
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.MixedBoundaryCertificate

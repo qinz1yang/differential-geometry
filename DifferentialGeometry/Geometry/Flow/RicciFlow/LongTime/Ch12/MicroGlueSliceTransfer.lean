@@ -3,36 +3,20 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCor
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HamiltonIveyPinching
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ExteriorDiskFlow
 
-/-!
-# CH12-O3 (helper R1): transfer of profile data to the slice history and slab
-
-For a regular slice `s` of `F.observation`, with `n = ⌈s.time⌉` and `k` the active stage of
-`F.tower.history n` at `s.time`, the *slice history* is the retained-core prefix
-`(F.tower.history n).prefixAt k` and the *slice slab* is the closed prefix of the stage-`k` flow
-from `time k` to `s.time`.  We transfer the profile fields `canonical`, `pinching` and the
-hypothesis shape `P2_O2` to these objects.
-
-The reusable kernel is `postData_eq_history_O3`: for `0 ≤ τ ≤ n`, the post-data
-`(postStage τ, postMetric τ)` agrees (as a Sigma) with the stage/stage metric of
-`F.tower.history n` at its active stage for `τ`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman
 open scoped Manifold ContDiff NNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
-
-/-! ## Generic transport along stage/metric identifications -/
 
 theorem stageMetric_transport_O3 {A B : OrientedThreeStage.{u}} (h : A = B) {mA : A.Metric}
     {mB : B.Metric} (hm : HEq mA mB) (Φ : (S : OrientedThreeStage.{u}) → S.Metric → Prop)
@@ -46,13 +30,10 @@ theorem stageMetric_heq_of_index_eq_O3 (K : ObservedHistory.{u}) {i j : Fin (K.e
   subst h
   rfl
 
-/-! ## The key identification -/
-
 section Key
 
 variable {P : OrientedThreeStage.{u}} {g : P.Metric}
 
-/-- Post-data at `τ` versus the last stage of `observe τ`. -/
 theorem postData_observe_O3 (O : ObservationTower P g) (τ : ℝ) (hτ : 0 ≤ τ) :
     postStage O τ = (O.observe τ hτ).stage (Fin.last (O.observe τ hτ).eventCount) ∧
       HEq (postMetric O τ)
@@ -73,8 +54,6 @@ theorem postData_observe_O3 (O : ObservationTower P g) (τ : ℝ) (hτ : 0 ≤ �
   unfold postStage
   rw [hobs]
 
-/-- **Key lemma.**  For `0 ≤ τ ≤ n`, the post-data at `τ` is the stage data of history `n` at its
-active stage for `τ`. -/
 theorem postData_eq_history_O3 (O : ObservationTower P g) (n : ℕ) (τ : ℝ) (hτ : 0 ≤ τ)
     (hτn : τ ≤ (n : ℝ)) (j : Fin ((O.history n).eventCount + 1))
     (hj : (O.history n).activeStage ⟨τ, hτ, by rw [O.horizon_eq]; exact hτn⟩ = j) :
@@ -106,7 +85,6 @@ theorem postData_eq_history_O3 (O : ObservationTower P g) (n : ℕ) (τ : ℝ) (
   · exact hs0.trans (hst.trans (hst2.trans (congrArg (O.history n).stage hact)))
   · exact hm0.trans (hmet2.trans (stageMetric_heq_of_index_eq_O3 _ hact τ))
 
-/-- Sigma form of the key lemma. -/
 theorem postData_sigma_eq_history_O3 (O : ObservationTower P g) (n : ℕ) (τ : ℝ) (hτ : 0 ≤ τ)
     (hτn : τ ≤ (n : ℝ)) :
     (⟨postStage O τ, postMetric O τ⟩ : Σ Q : OrientedThreeStage.{u}, Q.Metric) =
@@ -119,23 +97,18 @@ theorem postData_sigma_eq_history_O3 (O : ObservationTower P g) (n : ℕ) (τ : 
 
 end Key
 
-/-! ## Slice history and slice slab -/
-
 section Slice
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} (F : GC.Interface.RawSurgery P g)
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
 
-/-- The history index `⌈s.time⌉`. -/
 def sliceIndexR_O3 (s : RegularSlice F.observation) : ℕ := Nat.ceil s.time
 
-/-- The slice time inside history `⌈s.time⌉`. -/
 def sliceTimeR_O3 (s : RegularSlice F.observation) :
     Icc (0 : ℝ) (F.tower.history (sliceIndexR_O3 F s)).toHistory.horizon :=
   ⟨s.time, s.positive.le, by
     change s.time ≤ (F.tower.history (sliceIndexR_O3 F s)).horizon
     rw [F.tower.horizon_eq]; exact Nat.le_ceil _⟩
 
-/-- The active stage at the slice time. -/
 def sliceStageR_O3 (s : RegularSlice F.observation) :
     Fin ((F.tower.history (sliceIndexR_O3 F s)).eventCount + 1) :=
   (F.tower.history (sliceIndexR_O3 F s)).toHistory.activeStage (sliceTimeR_O3 F s)
@@ -144,11 +117,9 @@ theorem slice_precedingR_O3 (s : RegularSlice F.observation) :
     (F.tower.history (sliceIndexR_O3 F s)).time (sliceStageR_O3 F s) < s.time :=
   s.preceding
 
-/-- The slice history: the retained-core prefix up to the active stage. -/
 def sliceHistoryR_O3 (s : RegularSlice F.observation) : RetainedCoreHistory.{u} :=
   (F.tower.history (sliceIndexR_O3 F s)).prefixAt (sliceStageR_O3 F s)
 
-/-- The slice slab: the stage flow from the last surgery time to `s.time`. -/
 def sliceSlabR_O3 (s : RegularSlice F.observation) :
     ((sliceHistoryR_O3 F s).stage (Fin.last (sliceHistoryR_O3 F s).eventCount)).ClosedSlab
       ((sliceHistoryR_O3 F s).time (Fin.last (sliceHistoryR_O3 F s).eventCount)) s.time :=
@@ -160,7 +131,6 @@ theorem sliceSlabR_metric_O3 (s : RegularSlice F.observation) (τ : ℝ) :
       (F.tower.history (sliceIndexR_O3 F s)).toHistory.stageMetric (sliceStageR_O3 F s) τ :=
   (F.tower.history (sliceIndexR_O3 F s)).toHistory.closedPrefixAt_metric _ _ τ
 
-/-- On `[time k, s.time]` the active stage of history `⌈s.time⌉` is `k`. -/
 theorem slice_activeStage_O3 (s : RegularSlice F.observation) (τ : ℝ)
     (h1 : (F.tower.history (sliceIndexR_O3 F s)).time (sliceStageR_O3 F s) ≤ τ)
     (h2 : τ ≤ s.time) :
@@ -172,7 +142,6 @@ theorem slice_activeStage_O3 (s : RegularSlice F.observation) (τ : ℝ)
   exact (F.tower.history (sliceIndexR_O3 F s)).toHistory.le_activeStage (sliceTimeR_O3 F s) k
     (hk.trans h2)
 
-/-- Post-data on `[time k, s.time]` is the slab data. -/
 theorem postData_slice_O3 (s : RegularSlice F.observation) (τ : ℝ)
     (h1 : (F.tower.history (sliceIndexR_O3 F s)).time (sliceStageR_O3 F s) ≤ τ)
     (h2 : τ ≤ s.time) :
@@ -183,8 +152,6 @@ theorem postData_slice_O3 (s : RegularSlice F.observation) (τ : ℝ)
   exact postData_eq_history_O3 F.observation (sliceIndexR_O3 F s) τ
     (((F.tower.history (sliceIndexR_O3 F s)).toHistory.time_nonneg _).trans h1)
     (h2.trans (Nat.le_ceil _)) _ (slice_activeStage_O3 F s τ h1 h2)
-
-/-! ### T0 -/
 
 theorem sliceSlabR_initial_O3 (s : RegularSlice F.observation) :
     (sliceSlabR_O3 F s).flow.base.metric
@@ -205,14 +172,12 @@ theorem sliceSlabR_metric_time_O3 (s : RegularSlice F.observation) :
 
 end Slice
 
-/-! ## Profile transfer (T1–T5) -/
-
 section Profile
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {δ : ℝ → ℝ}
 
-theorem neckThreshold_mono_O3 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ) {a b : ℝ}
+theorem neckThreshold_mono_O3 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ) {a b : ℝ}
     (ha : 0 ≤ a) (hab : a ≤ b) :
     (Hp.parameters.neckRadius a ^ 2)⁻¹ ≤ (Hp.parameters.neckRadius b ^ 2)⁻¹ := by
   have hb : 0 ≤ b := ha.trans hab
@@ -220,8 +185,7 @@ theorem neckThreshold_mono_O3 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ) {a 
   have hr0 := Hp.parameters.neckRadius_pos _ hb
   exact inv_anti₀ (by positivity) (pow_le_pow_left₀ hr0.le hr 2)
 
-/-- **T1**: canonical witnesses on the slice slab at the slice time. -/
-theorem sliceSlab_canonical_O3 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
+theorem sliceSlab_canonical_O3 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (s : RegularSlice F.observation) :
     ∀ x, (Hp.parameters.neckRadius s.time ^ 2)⁻¹ < (sliceSlabR_O3 F s).flow.scalar s.time x →
       ∃ W : SpatialCanonicalWitness ((sliceSlabR_O3 F s).flow.base.metric s.time)
@@ -233,8 +197,7 @@ theorem sliceSlab_canonical_O3 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
         W.capTubeHasNeckChart Hp.epsilon)
     (Hp.canonical s.time s.positive.le)
 
-/-- **T2**: event-slab derivative bounds on the slice history. -/
-theorem sliceHistory_eventSlabsDerivative_O3 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
+theorem sliceHistory_eventSlabsDerivative_O3 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (s : RegularSlice F.observation) (Ctime : ℝ≥0) (q : ℝ) (hP2 : P2_O2 Hp Ctime)
     (hq : (Hp.parameters.neckRadius s.time ^ 2)⁻¹ ≤ q) :
     (sliceHistoryR_O3 F s).EventSlabsDerivative Ctime q
@@ -251,8 +214,7 @@ theorem sliceHistory_eventSlabsDerivative_O3 (Hp : GC.LongTime.AnalyticSurgeryPr
   exact (neckThreshold_mono_O3 Hp
     ((F.tower.history (sliceIndexR_O3 F s)).toHistory.time_nonneg _) hjs).trans hq
 
-/-- P2 on a single stage of history `n`, for times before `t` (`t` at most the next event). -/
-theorem stage_scalar_deriv_O3 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ) {Ctime : ℝ≥0}
+theorem stage_scalar_deriv_O3 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ) {Ctime : ℝ≥0}
     (hP2 : P2_O2 Hp Ctime) (n : ℕ) (k : Fin ((F.tower.history n).eventCount + 1)) (t : ℝ)
     (hkt : (F.tower.history n).time k < t) (ht : t ≤ (F.tower.history n).horizon)
     (hnext : ∀ i : Fin (F.tower.history n).eventCount, k = i.castSucc →
@@ -293,8 +255,7 @@ theorem slice_next_O3 (s : RegularSlice F.observation)
   rw [he] at hn'
   exact hn'.le
 
-/-- **T3**: the scalar time-derivative bound on the (incoming) slice slab. -/
-theorem sliceSlab_derivative_O3 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
+theorem sliceSlab_derivative_O3 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (s : RegularSlice F.observation) (Ctime : ℝ≥0) (q : ℝ) (hP2 : P2_O2 Hp Ctime)
     (hq : (Hp.parameters.neckRadius s.time ^ 2)⁻¹ ≤ q) :
     ((sliceSlabR_O3 F s).restrictIncoming le_rfl (sliceSlabR_O3 F s).lt le_rfl).DerivativeBoundBefore
@@ -313,9 +274,7 @@ theorem sliceSlab_derivative_O3 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
     (slice_precedingR_O3 F s) (sliceTimeR_O3 F s).2.2 (slice_next_O3 s) y τ hτ
     (((neckThreshold_mono_O3 Hp hτ0 hτ.2.le).trans hq).trans_lt hqy)
 
-/-- **T4**: the scalar gradient bound on the (incoming) slice slab, from the witnesses'
-`gradient` field at the earlier times. -/
-theorem sliceSlab_gradient_O3 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
+theorem sliceSlab_gradient_O3 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (s : RegularSlice F.observation) (q : ℝ)
     (hq : (Hp.parameters.neckRadius s.time ^ 2)⁻¹ ≤ q) :
     ((sliceSlabR_O3 F s).restrictIncoming le_rfl (sliceSlabR_O3 F s).lt le_rfl).GradientBoundBefore
@@ -334,8 +293,7 @@ theorem sliceSlab_gradient_O3 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
       exact W.gradient w)
   exact key y (((neckThreshold_mono_O3 Hp hτ0 hτ.2.le).trans hq).trans_lt hqy) v
 
-/-- Fixed Hamilton–Ivey region for the stage metrics of every history of the tower. -/
-theorem history_region_O3 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ) (n : ℕ) (τ : ℝ)
+theorem history_region_O3 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ) (n : ℕ) (τ : ℝ)
     (hτ : 0 ≤ τ) (hτn : τ ≤ (n : ℝ)) (j : Fin ((F.tower.history n).eventCount + 1))
     (hj : (F.observation.history n).activeStage
       ⟨τ, hτ, by rw [F.observation.horizon_eq]; exact hτn⟩ = j) :
@@ -346,8 +304,7 @@ theorem history_region_O3 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ) (n : �
     (fun Q m => ∀ x : Q.Carrier, InFixedHamiltonIveyRegion m (Hp.pinchingShift + τ) x)
     (Hp.pinching τ hτ)
 
-/-- Fixed Hamilton–Ivey region on the slice slab, on the closed interval. -/
-theorem slice_region_O3 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
+theorem slice_region_O3 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (s : RegularSlice F.observation) (τ : ℝ)
     (h1 : (F.tower.history (sliceIndexR_O3 F s)).time (sliceStageR_O3 F s) ≤ τ)
     (h2 : τ ≤ s.time) :
@@ -358,10 +315,7 @@ theorem slice_region_O3 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
     (fun Q m => ∀ x : Q.Carrier, InFixedHamiltonIveyRegion m (Hp.pinchingShift + τ) x)
     (Hp.pinching τ (((F.tower.history (sliceIndexR_O3 F s)).toHistory.time_nonneg _).trans h1))
 
-/-- **T5**: one admissible pinching function `phi` (depending only on the profile) such that every
-slice history has pinched event slabs and the slice slab is `phi`-almost nonnegative on the closed
-interval `[time last, s.time]` (and its incoming restriction on `[time last, s.time)`). -/
-theorem slice_pinching_O3 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ) :
+theorem slice_pinching_O3 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ) :
     ∃ phi : ℝ → ℝ, AdmissiblePinchingFunction phi ∧
       ∀ s : RegularSlice F.observation,
         (sliceHistoryR_O3 F s).EventSlabsPinched phi ∧
@@ -420,4 +374,4 @@ theorem slice_pinching_O3 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ) :
 
 end Profile
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

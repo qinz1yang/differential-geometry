@@ -5,17 +5,16 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Anci
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.BlowupConvergence
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.RmNormFromEigenvalues
 
-
 set_option autoImplicit false
 noncomputable section
 open Bundle Manifold Filter Set
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -27,7 +26,6 @@ private local instance propagationC1 {M : Type u} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M] : IsManifold I3 1 M :=
   IsManifold.of_le (n := ∞) (by decide)
 
-
 theorem NormalizedSequence.carrier_mem_nhdsLE
     {eps kappa sigma : ℝ} {Phi : ℝ → ℝ} (X : NormalizedSequence.{u} eps kappa sigma Phi)
     (i : ℕ) {t : ℝ} (ht : t ∈ Icc (-X.depth i) 0) :
@@ -36,7 +34,6 @@ theorem NormalizedSequence.carrier_mem_nhdsLE
   have hl : -(2 * X.depth i) < t := by linarith [X.depth_pos i, ht.1]
   exact Filter.mem_of_superset (Icc_mem_nhdsLE hl)
     (fun r hr => ⟨hr.1, hr.2.trans ht.2⟩)
-
 
 theorem NormalizedSequence.local_propagation_of_bounds
     {eps kappa sigma : ℝ} {Phi : ℝ → ℝ} (X : NormalizedSequence.{u} eps kappa sigma Phi)
@@ -109,7 +106,6 @@ theorem NormalizedSequence.local_propagation_of_bounds
   refine ⟨?_, hscalar, hrm⟩
   simpa only [rescalePinchingFunction, mul_zero, mul_assoc] using hlower
 
-
 theorem local_propagation_of_modelBound
     {kappa : ℝ} (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} I3 kappa) :
     ∃ epsStar c C : ℝ, 0 < epsStar ∧ 0 < c ∧ 0 < C ∧
@@ -149,7 +145,6 @@ theorem local_propagation_of_modelBound
     simpa only [mul_assoc] using hh
   exact X.local_propagation_of_bounds hPhi i hCStar.le hi hbnd hs z
 
-
 theorem canonical_neighborhood_local_propagation {kappa : ℝ} (hkappa : 0 < kappa) :
     ∃ epsStar c C : ℝ, 0 < epsStar ∧ 0 < c ∧ 0 < C ∧
       ∀ eps : ℝ, 0 < eps → eps ≤ epsStar → ∀ sigma : ℝ, 0 < sigma →
@@ -166,7 +161,6 @@ theorem canonical_neighborhood_local_propagation {kappa : ℝ} (hkappa : 0 < kap
   exact local_propagation_of_modelBound
     (KappaSolutions.ancientKappa_modelCurvatureBoundNearBase
       (I := I3) (by simp [ThreeSpace]) hkappa)
-
 
 theorem eventually_scalar_le_of_edist_tendsto_zero {kappa : ℝ} (hkappa : 0 < kappa) :
     ∃ epsStar : ℝ, 0 < epsStar ∧
@@ -198,7 +192,6 @@ theorem eventually_scalar_le_of_edist_tendsto_zero {kappa : ℝ} (hkappa : 0 < k
     exact ⟨hdi.le.trans (ENNReal.ofReal_le_ofReal hradius),
       ⟨by linarith [div_pos hc hL], le_rfl⟩⟩
   exact ((hi (s i) hsi (z i)).2 (y i) (s i) hmem).2.1.trans (by linarith)
-
 
 theorem eventually_edist_gt_of_scalar_tendsto_atTop {kappa : ℝ} (hkappa : 0 < kappa) :
     ∃ epsStar c : ℝ, 0 < epsStar ∧ 0 < c ∧
@@ -261,7 +254,7 @@ theorem NormalizedSequence.pinching_error_eventually
   filter_upwards [X.scale_tendsto.eventually (eventually_ge_atTop Q0)] with i hi
   exact hQ0 (X.scale i) hi
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 end
 
@@ -269,10 +262,10 @@ noncomputable section
 open Filter Set
 open scoped Topology Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
@@ -411,4 +404,4 @@ theorem exists_rescaled_local_curvature_cylinder
             mul_le_mul_of_nonneg_left hrm (inv_nonneg.mpr hQ.le)
         _ = C * (3 + 13 * Phi 1) := by field_simp
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

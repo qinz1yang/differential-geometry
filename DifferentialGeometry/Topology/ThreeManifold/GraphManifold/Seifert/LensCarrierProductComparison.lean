@@ -3,24 +3,16 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.LensCar
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusMappingClassProof
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Orientation
 
-/-!
-# Distance-zero genus-one carriers are sphere products
-
-A meridian-preserving upper triangular correction reduces the actual matching to the canonical
-sphere-product presentation. Full cut diffeomorphisms descend through the actual quotient.
-The established mapping class theorem handles arbitrary smooth matching internally.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 theorem exists_diffeomorph_product_of_linearTwoSolidTori
     {Q : ConnectedClosedOrientedManifold.{u} 3}
@@ -69,4 +61,4 @@ theorem exists_orientedDiffeomorph_product_of_twoSolidTori
   exact exists_orientedDiffeomorph_product_of_linearTwoSolidTori D hc P' j
     (torusUnit (T.pairing.matching j)) hm hp
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

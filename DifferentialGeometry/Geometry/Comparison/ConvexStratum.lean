@@ -174,7 +174,6 @@ private theorem branch_minimizing_pair
       (t • minimizingVec (I := I) g hEnorm yz.1 yz.2) = minJoin (I := I) g hEnorm yz.1 yz.2 t
     exact intrinsicGeodesic_smul (I := I) g hEnorm yz.1 (minimizingVec (I := I) g hEnorm yz.1 yz.2) t
 
-
 theorem IsTotallyConvex.minJoin
     {g : SmoothRiemannianMetric I M} (hEnorm : IsMetricNorm (I := I) g)
     {C : Set M} (hC : IsTotallyConvex (I := I) g C)
@@ -356,7 +355,6 @@ theorem maxSlice_eq_near
   · rintro x ⟨hxU, hxN⟩
     exact ⟨hxU, hNC hxN⟩
 
-
 theorem maxSliceLocus_eq_near
     {g : SmoothRiemannianMetric I M} (hEnorm : IsMetricNorm (I := I) g)
     {C : Set M} (hC : IsTotallyConvex (I := I) g C) {p : M} (hp : p ∈ maxSliceLocus I C) :
@@ -369,7 +367,6 @@ theorem maxSliceLocus_eq_near
   · rintro x hx
     rw [hEq] at hx
     exact ⟨hx.1, N, hx.2, hNC, hN⟩
-
 
 theorem isOpen_maxSliceLocus
     {g : SmoothRiemannianMetric I M} (hEnorm : IsMetricNorm (I := I) g)
@@ -529,7 +526,6 @@ theorem exists_isOpen_inter_eq_maxSliceLocus
   · intro x hx
     obtain ⟨U, hU, hxU, hUeq⟩ := maxSliceLocus_eq_near hEnorm hC hx
     exact ⟨maxSliceLocus_subset hx, U, ⟨hU, hUeq⟩, hxU⟩
-
 
 theorem isClosed_relBoundary
     {g : SmoothRiemannianMetric I M} (hEnorm : IsMetricNorm (I := I) g)

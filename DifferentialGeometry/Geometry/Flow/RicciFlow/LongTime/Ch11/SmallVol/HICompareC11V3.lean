@@ -5,36 +5,20 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborho
 
 set_option autoImplicit false
 
-/-!
-# S-CH11-SMALLVOL3 G3：晚期 Hamilton–Ivey ⇒ `|Rm| ≤ C·R`，discharge 晚期 `hcomp`（`_C11V3`，GAP-1′）
-
-* `metricScalar_eq_two_mul_sum_ordered_C11V3`（metric 级 `R = 2 Σ k_i`，经 trace-normalized 矩阵）；
-* `sqrt_normSq_le_of_HI_C11V3`（点态）：`InFixedHamiltonIveyRegion g a x`（`a > 0`）⇒
-  `√(normSq0S g x 4 Rm) ≤ 2√3 · (3/2 |R| + e⁴/a)`。正交基下 `k₀ ≥ k₁ ≥ k₂`，HI 区给
-  `0 ≤ 2k₂ ∨ X(log(aX) − 3) ≤ R`（`X = −2k₂`）；`aX ≥ e⁴` 时 `X ≤ R`，否则 `X < e⁴/a`，两种都有
-  `k₀ ≤ 3|R|/2 + e⁴/a`、`k₂ ≥ −(…)`，再用
-  `sqrt_normSq0S_le_of_abs_orderedSectionalCurvaturesAt_le`；
-* `hcomp_late_of_HI_C11V3`：HI（年龄 `c + t`）+ `-3/(t + c') ≤ R` + `nr ≤ M` ⇒ 晚期
-  `s⁻² ≤ 2500·R`（实得 `≤ 8R`）：`R ≤ 0` 时 `s⁻² ≤ K/2 < K = 2500/M² ≤ s⁻²` 矛盾；
-* `localKappaWindow_zero_of_narrowTuple_HI_C11V3` + consumer：narrow tuple + 晚期 HI 起步，**不再有显式
-  `hcomp`**，喂 `tracedKappa_of_window_P6B`。
--/
-
 noncomputable section
 
 open Set DifferentialGeometry
 open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Curvature.DimensionThree
-open DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- metric 级 `R = 2 Σ ordered sectional`（trace-normalized 矩阵 trace = scalar，特征值 = `2 •` ordered）。 -/
 theorem metricScalar_eq_two_mul_sum_ordered_C11V3 {X : Type u} [TopologicalSpace X]
     [ChartedSpace ThreeSpace X] [IsManifold ThreeModel ∞ X] [T2Space X]
     (g : SmoothRiemannianMetric ThreeModel X) (x : X)
@@ -58,8 +42,6 @@ theorem metricScalar_eq_two_mul_sum_ordered_C11V3 {X : Type u} [TopologicalSpace
   simp only [Pi.smul_apply, smul_eq_mul, ← Finset.mul_sum]
   rfl
 
-/-- **HI ⇒ 点态 `|Rm|` 上界**：`InFixedHamiltonIveyRegion g a x`（`a > 0`）⇒
-`√(normSq0S g x 4 Rm) ≤ 2√3 · (3/2 |R| + e⁴/a)`（metric 级，对应 G2 `hcan` 的 `normSq0S` 形）。 -/
 theorem sqrt_normSq_le_of_HI_C11V3 {X : Type u} [TopologicalSpace X]
     [ChartedSpace ThreeSpace X] [IsManifold ThreeModel ∞ X] [T2Space X]
     (g : SmoothRiemannianMetric ThreeModel X) {a : ℝ} (ha : 0 < a) (x : X)
@@ -116,12 +98,8 @@ theorem sqrt_normSq_le_of_HI_C11V3 {X : Type u} [TopologicalSpace X]
   exact sqrt_normSq0S_le_of_abs_orderedSectionalCurvaturesAt_le (I := ThreeModel) g x basis
     horth A habs
 
-/-- **晚期 `hcomp`（GAP-1′ 的来源）**：history slice 的 HI（年龄 `c + t`，`Pre841NativeData.pinching`）+
-标量下界（`-3/(t + c') ≤ R`，`scalar_lower` 的 `-3/(2(t+c))` 蕴含它）+ `nr ≤ M` ⇒ 存在 `T₀`，`v' ≥ T₀` 时
-`|Rm| = s⁻²`、`s < nr v'/50` ⇒ `s⁻² ≤ 2500·R`（实际得 `≤ 8R`）。晚期 `e⁴/(c+v')`、`1/(v'+c')` 与
-`K = 2500/M² ≤ s⁻²` 比较：`R ≤ 0` 时 `s⁻² ≤ K/2` 矛盾，故 `R > 0`，再 `s⁻² ≤ 6R + K/4`。 -/
 theorem hcomp_late_of_HI_C11V3 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {nr : ℝ → ℝ} {M c c' : ℝ} (hM : 0 < M)
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {nr : ℝ → ℝ} {M c c' : ℝ} (hM : 0 < M)
     (hnr : ∀ s, 0 ≤ s → nr s ≤ M) (hc : 0 < c) (hc' : 0 < c')
     (hHI : ∀ n, let H := (F.tower.history n).toHistory;
       ∀ (t : Icc (0 : ℝ) H.horizon) (x : (H.stageAt t).Carrier),
@@ -196,13 +174,10 @@ theorem hcomp_late_of_HI_C11V3 {P : OrientedThreeStage.{u}} {g : P.Metric}
   rw [abs_of_pos hRpos] at hbound
   nlinarith [mul_nonneg h30 hRpos.le]
 
-/-- **端到端（narrow tuple + 晚期 HI，无显式 `hcomp`）**：`hcomp` 由 history slice 的 HI（年龄 `c + t`）与
-标量下界 `-3/(2(t + c')) ≤ R`（`Pre841NativeData.pinching / scalar_lower` 的 history 形）+ `nr` 单调
-给出（`M = q.neckRadius 0`）。剩余显式前提只剩 GAP-2（`q.modelAccuracy ≤ ε₀`）与 K 链（GAP-3）。 -/
 theorem localKappaWindow_zero_of_narrowTuple_HI_C11V3 (D : ℝ)
     (hD : 4 * StandardCap.transitionEnd + 6 ≤ D) (ε C1 C2 : ℝ) (N : ℕ) (hN : 0 < N) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
-    ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+    ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
       {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {q : CutoffParameters} {A c c' : ℝ}, 0 < A → 0 < c → 0 < c' →
       q.modelRadius = D → q.modelAccuracy ≤ ε₀ → 2 ≤ q.modelOrder →
       ∀ records : CutoffRecords_C11S F q,
@@ -215,7 +190,7 @@ theorem localKappaWindow_zero_of_narrowTuple_HI_C11V3 (D : ℝ)
       (∀ n, let H := (F.tower.history n).toHistory;
         ∀ (t : Icc (0 : ℝ) H.horizon) (x : (H.stageAt t).Carrier),
           -3 / ((t : ℝ) + c') ≤ metricScalarAt (H.stageMetric (H.activeStage t) t) x) →
-      (∀ n j, GC.GeneralFlow.StageFiniteDegreeBound ((F.tower.history n).toHistory.stage j) N) →
+      (∀ n j, DifferentialGeometry.RicciFlow.Surgery.StageFiniteDegreeBound ((F.tower.history n).toHistory.stage j) N) →
       LargerBallAccuracySupply_C11S δ α → LocalKappaWideSupply_C11Q F δ α q.neckRadius →
       ∃ κ'' : ℝ, 0 < κ'' ∧ LocalKappaWindowAt_P6B F (fun _ => 0) A κ'' := by
   obtain ⟨ε₀, hε₀, hE⟩ := localKappaWindow_zero_of_narrowTuple_late_C11V3.{u} D hD ε C1 C2 N hN
@@ -226,39 +201,8 @@ theorem localKappaWindow_zero_of_narrowTuple_HI_C11V3 (D : ℝ)
     (q.neckRadius_pos 0 le_rfl) (fun s hs => hanti (Set.mem_Ici.mpr le_rfl) hs hs) hc hc' hHI hlow
   exact hE hA hDq hacc' hord records hwin hanti hcanon hcomp hdeg hacc hwide
 
-/-- **端到端 consumer（K 链 + 晚期 HI ⇒ `tracedKappa_of_window_P6B`）**。 -/
-example (D : ℝ) (hD : 4 * StandardCap.transitionEnd + 6 ≤ D) (ε C1 C2 : ℝ) (N : ℕ)
-    (hN : 0 < N) :
-    ∃ ε₀ : ℝ, 0 < ε₀ ∧
-    ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
-      {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {q : CutoffParameters} {A c c' : ℝ}, 0 < A → 0 < c → 0 < c' →
-      q.modelRadius = D → q.modelAccuracy ≤ ε₀ → 2 ≤ q.modelOrder →
-      ∀ records : CutoffRecords_C11S F q,
-      (∀ n i b, ((records n i).static b).hasCanonicalWindow) →
-      AntitoneOn q.neckRadius (Ici 0) →
-      HistoryCanonicalSupply_C11S F q.neckRadius ε C1 C2 →
-      (∀ n, let H := (F.tower.history n).toHistory;
-        ∀ (t : Icc (0 : ℝ) H.horizon) (x : (H.stageAt t).Carrier),
-          InFixedHamiltonIveyRegion (H.stageMetric (H.activeStage t) t) (c + t) x) →
-      (∀ n, let H := (F.tower.history n).toHistory;
-        ∀ (t : Icc (0 : ℝ) H.horizon) (x : (H.stageAt t).Carrier),
-          -3 / ((t : ℝ) + c') ≤ metricScalarAt (H.stageMetric (H.activeStage t) t) x) →
-      (∀ n j, GC.GeneralFlow.StageFiniteDegreeBound ((F.tower.history n).toHistory.stage j) N) →
-      LargerBallAccuracySupply_C11S δ α → LocalKappaWideSupply_C11Q F δ α q.neckRadius →
-      True := by
-  obtain ⟨ε₀, hε₀, hE⟩ := localKappaWindow_zero_of_narrowTuple_HI_C11V3.{u} D hD ε C1 C2 N hN
-  refine ⟨ε₀, hε₀, ?_⟩
-  intro P g F δ α q A c c' hA hc hc' hDq hacc hord records hwin hanti hcanon hHI hlow hdeg hS7
-    hwide
-  obtain ⟨κ'', -, hW0⟩ := hE hA hc hc' hDq hacc hord records hwin hanti hcanon hHI hlow hdeg hS7
-    hwide
-  have := tracedKappa_of_window_P6B hW0
-  trivial
-
-/-- **HI 与标量下界直接由 `records` 给出**（P6A L3a `exists_history_pinching_P6A`，`a₀` 一致于全部 history）：
-`c = c' = a₀`（标量下界取 `-3/(t + c')` 形，比 `scalar_lower` 的 `-3/(2(t+c))` 弱，后者蕴含前者）。 -/
 theorem history_HI_and_lower_of_records_C11V3 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {q : CutoffParameters} (records : CutoffRecords_C11S F q) :
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} (records : CutoffRecords_C11S F q) :
     ∃ c c' : ℝ, 0 < c ∧ 0 < c' ∧
       (∀ n, let H := (F.tower.history n).toHistory;
         ∀ (t : Icc (0 : ℝ) H.horizon) (x : (H.stageAt t).Carrier),
@@ -275,19 +219,17 @@ theorem history_HI_and_lower_of_records_C11V3 {P : OrientedThreeStage.{u}} {g : 
     rw [add_comm (t : ℝ) a₀]
     exact h
 
-/-- **端到端（narrow tuple，只吃 `records`，无 HI / `hcomp` 前提）**：HI 与标量下界由
-`history_HI_and_lower_of_records_C11V3` 内部给出。 -/
 theorem localKappaWindow_zero_of_narrowTuple_records_C11V3 (D : ℝ)
     (hD : 4 * StandardCap.transitionEnd + 6 ≤ D) (ε C1 C2 : ℝ) (N : ℕ) (hN : 0 < N) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
-    ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+    ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
       {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {q : CutoffParameters} {A : ℝ}, 0 < A →
       q.modelRadius = D → q.modelAccuracy ≤ ε₀ → 2 ≤ q.modelOrder →
       ∀ records : CutoffRecords_C11S F q,
       (∀ n i b, ((records n i).static b).hasCanonicalWindow) →
       AntitoneOn q.neckRadius (Ici 0) →
       HistoryCanonicalSupply_C11S F q.neckRadius ε C1 C2 →
-      (∀ n j, GC.GeneralFlow.StageFiniteDegreeBound ((F.tower.history n).toHistory.stage j) N) →
+      (∀ n j, DifferentialGeometry.RicciFlow.Surgery.StageFiniteDegreeBound ((F.tower.history n).toHistory.stage j) N) →
       LargerBallAccuracySupply_C11S δ α → LocalKappaWideSupply_C11Q F δ α q.neckRadius →
       ∃ κ'' : ℝ, 0 < κ'' ∧ LocalKappaWindowAt_P6B F (fun _ => 0) A κ'' := by
   obtain ⟨ε₀, hε₀, hE⟩ := localKappaWindow_zero_of_narrowTuple_HI_C11V3.{u} D hD ε C1 C2 N hN
@@ -296,27 +238,4 @@ theorem localKappaWindow_zero_of_narrowTuple_records_C11V3 (D : ℝ)
   obtain ⟨c, c', hc, hc', hHI, hlow⟩ := history_HI_and_lower_of_records_C11V3 records
   exact hE hA hc hc' hDq hacc' hord records hwin hanti hcanon hHI hlow hdeg hacc hwide
 
-/-- **端到端 consumer（records 形，最终入口）**：K 链 wide 供给 + narrow tuple 的 `records` /
-`HistoryCanonicalSupply` / 单调 + `N` + S7 ⇒ `nr := 0` window ⇒ `tracedKappa_of_window_P6B`；
-GAP-1 已闭合，剩 GAP-2（`q.modelAccuracy ≤ ε₀`）与 GAP-3（K 链）。 -/
-example (D : ℝ) (hD : 4 * StandardCap.transitionEnd + 6 ≤ D) (ε C1 C2 : ℝ) (N : ℕ)
-    (hN : 0 < N) :
-    ∃ ε₀ : ℝ, 0 < ε₀ ∧
-    ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
-      {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {q : CutoffParameters} {A : ℝ}, 0 < A →
-      q.modelRadius = D → q.modelAccuracy ≤ ε₀ → 2 ≤ q.modelOrder →
-      ∀ records : CutoffRecords_C11S F q,
-      (∀ n i b, ((records n i).static b).hasCanonicalWindow) →
-      AntitoneOn q.neckRadius (Ici 0) →
-      HistoryCanonicalSupply_C11S F q.neckRadius ε C1 C2 →
-      (∀ n j, GC.GeneralFlow.StageFiniteDegreeBound ((F.tower.history n).toHistory.stage j) N) →
-      LargerBallAccuracySupply_C11S δ α → LocalKappaWideSupply_C11Q F δ α q.neckRadius →
-      True := by
-  obtain ⟨ε₀, hε₀, hE⟩ := localKappaWindow_zero_of_narrowTuple_records_C11V3.{u} D hD ε C1 C2 N hN
-  refine ⟨ε₀, hε₀, ?_⟩
-  intro P g F δ α q A hA hDq hacc hord records hwin hanti hcanon hdeg hS7 hwide
-  obtain ⟨κ'', -, hW0⟩ := hE hA hDq hacc hord records hwin hanti hcanon hdeg hS7 hwide
-  have := tracedKappa_of_window_P6B hW0
-  trivial
-
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

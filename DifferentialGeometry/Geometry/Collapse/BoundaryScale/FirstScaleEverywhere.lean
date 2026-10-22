@@ -1,17 +1,10 @@
 import DifferentialGeometry.Geometry.Collapse.BoundaryScale.BoundaryBallVolume
 
-/-!
-# First volume scales at boundary centres and at every point
-
-The actual boundary half-ball estimate provides the small-radius barrier. The first
-crossing is positive and attained; the interior result supplies the other centres.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry GC.Endpoint Bundle Manifold MeasureTheory Set
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold Bundle Manifold MeasureTheory Set
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open scoped Manifold ContDiff ENNReal Topology
 

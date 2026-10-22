@@ -2,14 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.EdgeReferenceChartApplications
 import DifferentialGeometry.Geometry.Collapse.EdgeBandGradient
 import DifferentialGeometry.Geometry.Metric.Scaling.RescaleGeometry
 
-/-!
-# Actual smooth edge reference charts on the full buffer
-
-The parameters follow the blueprint order: the coarse and curvature tolerances
-are chosen after each Delta. The same prescribed anchors, original comparison
-map and smooth chart supply every scaled adapted clause.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -21,7 +13,7 @@ open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Geometry.Topology
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Comparison
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 

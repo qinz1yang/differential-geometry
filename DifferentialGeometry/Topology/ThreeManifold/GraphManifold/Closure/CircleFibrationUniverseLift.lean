@@ -1,21 +1,16 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.PresentationUniverseLift
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.PresentationUniverseLift
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Piece
-
-/-!
-The actual circle fibration lifts with its base, projection, neighborhoods and original charts.
--/
 
 set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.RawUniverseLift
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RawUniverseLift
 
 attribute [local instance] uliftChartedSpace isManifold_ulift
 
@@ -72,4 +67,4 @@ def fibration (C : CompactCarrier.{0}) (U : TopologicalSpace.Opens C.Carrier)
       (opensComapDiffeomorph (openDown C U)
         (TopologicalSpace.Opens.comap F.projection (F.neighborhood b.down)) x)
 
-end GC.GraphManifold.RawUniverseLift
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RawUniverseLift

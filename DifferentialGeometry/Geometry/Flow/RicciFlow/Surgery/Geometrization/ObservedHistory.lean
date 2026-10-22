@@ -5,15 +5,15 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ControlledE
 set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff
-namespace GC.Endpoint
+namespace DifferentialGeometry.Topology.ThreeManifold
 universe u
 
 structure HistoryEndpointInputs (H : ObservedHistory.{u}) where
   completion : (i : Fin H.eventCount) → SmoothCutCapCompletion (H.event i).transition
   reconstruction : (i : Fin H.eventCount) → OrientedEventReconstruction
-    (DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.SphericalCutCapTransition.ofSmoothCutCapTransition
+    (DifferentialGeometry.RicciFlow.Surgery.Topology.SphericalCutCapTransition.ofSmoothCutCapTransition
       (H.event i).transition (completion i))
   discarded : ∀ i : Fin H.eventCount,
     ComponentsGeometrize (H.event i).discarded.toClosedOrientedManifold
@@ -98,7 +98,7 @@ theorem geometrizes_of_observation_supplies
       (OrientedThreeStage.ofClosedOrientedManifold M.toClosedOrientedManifold) g)
     (topology : ObservedTopologySupply T) (late : LateComponentSupply T) :
     Geometrizes M := by
-  rcases GC.Surgery.marked_late_or_empty_prefixes T with
+  rcases DifferentialGeometry.RicciFlow.Surgery.marked_late_or_empty_prefixes T with
     ⟨a, ha, A, _, hempty, _⟩ | hlate
   · obtain ⟨K⟩ := topology a ha
     exact K.terminal M A (hempty a ha le_rfl)
@@ -110,10 +110,10 @@ theorem geometrizes_of_observation_supplies
 theorem geometrizes_of_rawSurgery_supplies
     (M : ConnectedClosedOrientedManifold.{u} 3)
     {g : (OrientedThreeStage.ofClosedOrientedManifold M.toClosedOrientedManifold).Metric}
-    (F : GC.Interface.RawSurgery
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery
       (OrientedThreeStage.ofClosedOrientedManifold M.toClosedOrientedManifold) g)
     (topology : ObservedTopologySupply F.observation)
     (late : LateComponentSupply F.observation) : Geometrizes M :=
   geometrizes_of_observation_supplies M F.observation topology late
 
-end GC.Endpoint
+end DifferentialGeometry.Topology.ThreeManifold

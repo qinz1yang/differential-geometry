@@ -5,10 +5,9 @@ set_option autoImplicit false
 
 open Set Metric
 
-
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 noncomputable def reverseStrainerTolerance (r α : ℝ) : ℝ :=
   min (1 / 8) (min (1 / (4 * (r + 1))) (equalRadiusStrainerMargin r α / 60))
@@ -72,4 +71,4 @@ theorem KleinerLottApprox.exists_exact_radius_strainer_of_le_reverseStrainerTole
       (fun j l => (hpair j l).le)
   exact ⟨a, harad, hamap, hpair, hopposite, hcross, hinj, hne⟩
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

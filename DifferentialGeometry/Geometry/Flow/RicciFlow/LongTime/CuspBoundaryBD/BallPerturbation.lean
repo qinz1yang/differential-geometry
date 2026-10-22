@@ -1,29 +1,19 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspBoundaryBD.CurvatureAssembly
 
-/-!
-# IMS04 / G6'（S-A10-BOUNDARY, suffix `_BD`）：`(I1) 联络差 + (I2) 模型加速度 ⇒ ĝ_t`-曲率界
-
-O-W-CURV 若分两项交付（I1：`difference (metricCov ĝ_t) (metricCov h_B)` 的 `h_B`-范数 `≤ A`；
-I2：模型 horocycle 加速度 `|D^{h_B} β_B'|_{h_B} ≤ ½ |β_B'|²_{h_B}`），本文件用
-`CurvatureKernel.sqrt_curvature_perturbation_BD`（`g := h_B`，`ĝ := ĝ_t`）+
-`pulledMetric_comparison_BD` 拼出 `|κ_{ĝ_t}(β_B)|_{ĝ_t} ≤ √(1+acc)(1/2 + A)/(1 - acc)`。
--/
-
 set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology GC.Endpoint Set TopologicalSpace
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Topology.ThreeManifold Set TopologicalSpace
 open scoped Manifold ContDiff
-namespace GC.LongTime
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g} {K : ℕ}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
   {cores : PersistentHyperbolicCores F K}
 
-/-- **(I1)+(I2) ⇒ 曲率界**。 -/
 theorem PrescribedCuspMeridian.sqrt_curvature_pulled_le_BD (M : PrescribedCuspMeridian cores)
     (t : ℝ) (ht : M.exterior.start ≤ t) (hacc : cores.accuracy t < 1) {A : ℝ} (hA : 0 ≤ A)
     (hconn : ∀ (x : ↥(cores.ballOpen_BD M.model t)) (u w : TangentSpace (𝓡 3) x),
@@ -102,4 +92,4 @@ theorem PrescribedCuspMeridian.sqrt_curvature_pulled_le_BD (M : PrescribedCuspMe
       rw [hAV]
       field_simp
 
-end GC.LongTime
+end DifferentialGeometry.RicciFlow.LongTime

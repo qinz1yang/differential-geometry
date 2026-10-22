@@ -10,7 +10,7 @@ noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] {H : Type*} [TopologicalSpace H]
@@ -100,7 +100,7 @@ theorem continuous_productCurve_of_continuous_map
     ((hbound (c p') (c p) m q ⟨mem_univ q.1, hq.2⟩).trans
       (mul_le_mul_of_nonneg_left ((hb q hq).trans (le_max_left _ _)) hK.le)) (hb₀ q hq))
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 end
 end
@@ -112,7 +112,7 @@ noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] {H : Type*} [TopologicalSpace H]
@@ -205,7 +205,7 @@ theorem continuous_map_of_continuous_productCurve
     ((hbound (c p') (c p) m q ⟨mem_univ q.1, hq.2⟩).trans
       (mul_le_mul_of_nonneg_left ((hb q hq).trans (le_max_left _ _)) hK.le)) (hb₀ q hq))
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 end
 end
@@ -217,7 +217,7 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] {H : Type*} [TopologicalSpace H]
@@ -240,7 +240,7 @@ theorem smoothProductCylinderTopology_continuous_mono
     hJK hJ hK hmap (fun p => (c p).smoothOn_map A (hs p))
   exact continuous_productCurve_of_continuous_map A e hJ c hrestrict
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 end
 end

@@ -1,17 +1,11 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopDefiningFamily
-
-/-!
-The actual global defining functions are strictly positive inside the original ball and handle.
-True native chart inverse images identify their whole closed pieces and ambient interiors.
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopDefiningFamily
 
 set_option autoImplicit false
 noncomputable section
 open Set Function Metric Manifold DifferentialGeometry DifferentialGeometry.Topology
-open GC.GraphManifold
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 private theorem pieceInterior_ballSource (x : ClosedCell 3) :
     x.val ∈ loopActualBallChart.source := by
@@ -111,4 +105,4 @@ theorem loopHandleDefining_handleInterior {z : loopCircleBase}
     ⟨by linarith [y.2.property.1],by linarith [y.2.property.2]⟩]
   linarith
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

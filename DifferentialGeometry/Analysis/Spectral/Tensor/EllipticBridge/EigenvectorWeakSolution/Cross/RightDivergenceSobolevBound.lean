@@ -1,11 +1,10 @@
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.RightHandSide.Chart.Regularity
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.MultiplyQuantK
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevSpace.IteratedSobolevQuant
+
 open DifferentialGeometry.Geometry.Curvature
 
-
 noncomputable section
-
 
 open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff BigOperators Matrix ENNReal NNReal
@@ -15,7 +14,6 @@ namespace DifferentialGeometry
 namespace Analysis
 namespace Parabolic
 namespace TensorSpectral
-
 
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.L2
@@ -39,7 +37,6 @@ private local instance : BorelSpace M := ⟨rfl⟩
 local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
 section OffKernelCoefBound
-
 
 omit [CompleteSpace E] [IsManifold I ∞ M] [CompactSpace M] [T2Space M] [SigmaCompactSpace M] in
 private lemma wkpNorm_offKernelSmoothCoef_mul_le
@@ -105,7 +102,6 @@ end OffKernelCoefBound
 
 section MemWkpFinsetSum
 
-
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)] in
 private lemma memWkp_finset_sum_iota
     {k : ℕ} {Ω : Set EuclN} (hΩ : IsOpen Ω)
@@ -131,7 +127,6 @@ end MemWkpFinsetSum
 
 section UniformConstant
 
-
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)] in
 private lemma exists_uniform_wkpNorm_bound
     {ι : Type*} [Finite ι] {K : ℕ}
@@ -152,7 +147,6 @@ private lemma exists_uniform_wkpNorm_bound
 end UniformConstant
 
 section OffKernelCoefBoundUniform
-
 
 omit [CompleteSpace E] [IsManifold I ∞ M] [CompactSpace M] [T2Space M] [SigmaCompactSpace M] in
 private lemma wkpNorm_offKernelSmoothCoef_mul_le_uniform

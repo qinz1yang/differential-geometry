@@ -1,23 +1,13 @@
 import DifferentialGeometry.Geometry.Fibration.ActualEdgeGraph
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14
 
-/-!
-# EGP06 on the final family: comparison and model clauses together
-
-* `egp06_full_C14`: on every actual `LocalChartPacketsC14` (the final chapter-14 family) with the
-  hypotheses of `egp06_row`, at every edge centre `i`: ONE choice of signs and translations for
-  which the model `Φ_i` is smooth, takes values in `Q₂`, has `‖DΦ_i‖, ‖D²Φ_i‖ ≤ C†`,
-  `|v| ≤ ‖DΦ_i(a) v‖` (own block `(a, 1)`), and (EG) holds on the edge core. This is the input
-  EGP07 (rank, normal error) and FC27's edge (CS) test consume.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -30,7 +20,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-- The model metrics of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instMetricNC14_KC4 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -40,7 +29,6 @@ local instance instMetricNC14_KC4 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
       V vs ζ Λz) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instChartedNC14_KC4 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -50,7 +38,6 @@ local instance instChartedNC14_KC4 {X : Type} [MetricSpace X] [ChartedSpace E3 X
       V vs ζ Λz) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instMetricCC14_KC4 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -61,12 +48,6 @@ local instance instMetricCC14_KC4 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
   P.instMetricC a
 
 open Classical in
-/-- **EGP06 on the final family, comparison and model together.** For `Δ ≥ 1`,
-`β₂ ∈ (0, 10⁻⁶)`, `0 < eg < 1/100` there are `Lc, η₀ > 0` such that on every actual
-`LocalChartPacketsC14` with the hypotheses of `egp06_row`, at every edge centre `i` there is ONE
-choice of signs `|sgn_t| ≤ 1` and translations `c_t` for which `Φ_i = egpModelGraph L Z i sgn c` is
-smooth, `‖DΦ_i‖, ‖D²Φ_i‖ ≤ C†`, `|v| ≤ ‖DΦ_i(a) v‖`, `Φ_i` takes values in `Q₂`, and EGP06's (EG)
-holds on the edge core. -/
 theorem egp06_full_C14 {Δ β₂ eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1 / 1000000)
     (heg : 0 < eg) (heg1 : eg < 1 / 100) :
     ∃ Lc η₀ : ℝ, 0 < Lc ∧ 0 < η₀ ∧

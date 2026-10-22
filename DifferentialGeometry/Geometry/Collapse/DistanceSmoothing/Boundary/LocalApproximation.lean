@@ -2,27 +2,6 @@ import DifferentialGeometry.Geometry.Metric.ChartDistanceComparison
 import DifferentialGeometry.Geometry.Metric.EuclideanChart
 import DifferentialGeometry.Analysis.Calculus.DistanceSmoothing.SeminormMollification
 
-/-!
-# Local Lipschitz smoothing up to the boundary (foundation F-d, local part)
-
-Every statement here holds on an arbitrary smooth manifold with corners (no `Boundaryless`, no
-metric-space instance, no connectedness); distances are the extended `g`-length distance
-`riemannianEDistOf g`.
-
-* `exists_open_chart_euclidean_comparison`: near `b`, the chart `φ = extChartAt I b` followed by
-  the linear isometry `A = metricChartEuclideanEquiv g b` onto `EuclideanSpace` is a
-  `κ`-bi-Lipschitz map for the `g`-distance (from the two-sided chart comparison
-  `exists_open_riemannianEDistOf_comparison`).
-* `exists_nhds_lipschitz_of_contMDiff` (F-d.1): a `C¹` function is Lipschitz near every point;
-  `exists_uniform_local_lipschitz_of_contMDiff`: on a compact manifold one constant serves near
-  every point.
-* `exists_local_lipschitz_approximation_of_corners` (F-d.2): a `K`-Lipschitz function is, near every
-  point, uniformly approximable by smooth `K κ²`-Lipschitz functions. The proof extends
-  `f ∘ (A ∘ φ)⁻¹` from the chart image to the whole Euclidean space by McShane's extension (this
-  replaces the half-chart reflection of the blueprint and works for every model with corners) and
-  mollifies.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -37,8 +16,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-/-- Near `b`, the chart at `b` followed by the `g_b`-orthonormal identification
-`metricChartEuclideanEquiv g b` is `κ`-bi-Lipschitz for the `g`-distance (corners allowed). -/
 theorem exists_open_chart_euclidean_comparison [RegularSpace M]
     (g : SmoothRiemannianMetric I M) (b : M) {κ : ℝ} (hκ : 1 < κ) :
     ∃ U : Set M, IsOpen U ∧ b ∈ U ∧ U ⊆ (chartAt H b).source ∧ ∀ x ∈ U, ∀ y ∈ U,
@@ -55,7 +32,6 @@ theorem exists_open_chart_euclidean_comparison [RegularSpace M]
   rw [← map_sub, metricChartEuclideanEquiv_norm]
   exact h
 
-/-- F-d.1: a `C¹` function is Lipschitz for the `g`-distance near every point (corners allowed). -/
 theorem exists_nhds_lipschitz_of_contMDiff [RegularSpace M] (g : SmoothRiemannianMetric I M)
     {ψ : M → ℝ} (hψ : ContMDiff I 𝓘(ℝ, ℝ) 1 ψ) (b : M) :
     ∃ C : ℝ≥0, ∃ V ∈ 𝓝 b, ∀ x ∈ V, ∀ y ∈ V,
@@ -99,8 +75,6 @@ theorem exists_nhds_lipschitz_of_contMDiff [RegularSpace M] (g : SmoothRiemannia
         rw [ENNReal.ofReal_mul hc0, mul_assoc]
     _ = (Real.toNNReal (c * 2) : ℝ≥0∞) * riemannianEDistOf g x y := rfl
 
-/-- On a compact manifold (corners allowed) a `C¹` function has one constant `C` such that every
-point has a neighbourhood on which the function is `C`-Lipschitz for the `g`-distance. -/
 theorem exists_uniform_local_lipschitz_of_contMDiff [RegularSpace M] [CompactSpace M]
     (g : SmoothRiemannianMetric I M) {ψ : M → ℝ} (hψ : ContMDiff I 𝓘(ℝ, ℝ) 1 ψ) :
     ∃ C : ℝ≥0, ∀ b : M, ∃ V ∈ 𝓝 b, ∀ x ∈ V, ∀ y ∈ V,
@@ -117,9 +91,6 @@ theorem exists_uniform_local_lipschitz_of_contMDiff [RegularSpace M] [CompactSpa
     exact_mod_cast Finset.single_le_sum (f := C) (fun _ _ => bot_le) hbt
   exact mul_le_mul_left hCb _
 
-/-- F-d.2: a `K`-Lipschitz function (for the `g`-distance) is, near every point `b` of a manifold
-with corners, uniformly approximable by functions smooth near `b` and `K κ²`-Lipschitz there. The
-neighbourhood does not depend on the approximation error. -/
 theorem exists_local_lipschitz_approximation_of_corners [RegularSpace M]
     (g : SmoothRiemannianMetric I M) {f : M → ℝ} {K : ℝ≥0}
     (hf : ∀ x y, ENNReal.ofReal |f x - f y| ≤ K * riemannianEDistOf g x y)

@@ -1,23 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.HclosFirstExit_P6L4
 
-/-!
-# final slab 的首出时刻核（S-CH11-HSCALU2 G1a，后缀 `_P6M6`）
-
-`firstExit_distance_P6M4` / `ricci_seed_or_scal_P6L4` / `seed_closure_firstExit_P6L4` 的
-**final slab 孪生**
-（stage `Fin.last`，度量 `H.stageMetric (Fin.last _) s`，窗口 `time last < τ ≤ v < horizon`）。
-`hclosGF`（HCLOSEF `hcloseF⁺` 的 final seed closure binder）的生产核；U 端条件标量界仍是显式前提
-（`HU_final_P6M6` 在 `P6HscalUFinalP6M6` 登记）。
-
-* `edist_le_add_of_final_ricci_P6M6`：Perelman I.8.3(b) 的 final slab 形
-  （`smooth_distance_distortion_C11D` 的 `k = Fin.last` 实例；`hnext` 空真）。
-* `firstExit_distance_final_P6M6`：`firstExit_distance_P6M4` 逐步孪生（USC 一步用 `(finalSlab hlt).flow`，
-  `time last < a`，`t < horizon`）。
-* `ricci_seed_or_scal_final_P6M6`：Good 时刻端点 Ricci 界（K0 种子端 `seed_rmNorm_le_of_smallParabolic_C11G`
-  与 pinching `inFixedHI_stage_C11G` 本来就对 stage `k` 泛型，`k := Fin.last`）。
-* `seed_closure_firstExit_final_P6M6`：`seed_closure_firstExit_P6L4` 的 final 孪生。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -26,12 +8,10 @@ open Set Filter
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- **I.8.3(b) final slab 形（`_P6M6`）**：`time last ≤ s ≤ t ≤ horizon`，`(s, t)` 上两端 `ℓ`-球
-`Ric ≤ (3/ℓ²) g` ⇒ `d_s(p, q) ≤ d_t(p, q) + (8/ℓ)(t − s)`（stage `Fin.last`）。 -/
 theorem ObservedHistory.edist_le_add_of_final_ricci_P6M6 (H : ObservedHistory.{u})
     {s t ℓ : ℝ} (hℓ : 0 < ℓ) (hst : s ≤ t) (hs : H.time (Fin.last H.eventCount) ≤ s)
     (ht : t ≤ H.horizon) (p q : (H.stage (Fin.last H.eventCount)).Carrier)
@@ -47,9 +27,6 @@ theorem ObservedHistory.edist_le_add_of_final_ricci_P6M6 (H : ObservedHistory.{u
   H.smooth_distance_distortion_C11D (Fin.last H.eventCount) hℓ hst hs
     (fun e he => absurd he (Fin.castSucc_lt_last e).ne') ht p q hRic
 
-/-- **首出时刻距离引理（final slab，`_P6M6`）**：`firstExit_distance_P6M4` 的 final 孪生。条件曲率 `hRic`
-（只在 `d_s(p, q) < X` 的时刻）+ 初始余量 `d_t + (8/ℓ)(t − a) < X` ⇒ `[a, t]` 全体时刻
-`d_s(p, q) ≤ d_t(p, q) + (8/ℓ)(t − s)`（`time last < a ≤ t < horizon`）。 -/
 theorem ObservedHistory.firstExit_distance_final_P6M6 (H : ObservedHistory.{u})
     {a t ℓ : ℝ} (hℓ : 0 < ℓ) (hat : a ≤ t) (ha : H.time (Fin.last H.eventCount) < a)
     (ht : t < H.horizon) (p q : (H.stage (Fin.last H.eventCount)).Carrier) {X : ℝ≥0∞}
@@ -66,7 +43,6 @@ theorem ObservedHistory.firstExit_distance_final_P6M6 (H : ObservedHistory.{u})
       riemannianEDistOf (H.stageMetric (Fin.last H.eventCount) t) p q +
         ENNReal.ofReal ((8 / ℓ) * (t - s)) := by
   have hlt : H.time (Fin.last H.eventCount) < H.horizon := lt_of_lt_of_le ha (hat.trans ht.le)
-  -- 区间 `[s, t]`（`a ≤ s`）上 Good ⇒ I.8.3(b)
   have hdist : ∀ s, a ≤ s → s ≤ t →
       (∀ s' ∈ Ioo s t, riemannianEDistOf (H.stageMetric (Fin.last H.eventCount) s') p q < X) →
       riemannianEDistOf (H.stageMetric (Fin.last H.eventCount) s) p q ≤
@@ -75,7 +51,6 @@ theorem ObservedHistory.firstExit_distance_final_P6M6 (H : ObservedHistory.{u})
     intro s has hst hgood
     exact H.edist_le_add_of_final_ricci_P6M6 hℓ hst (ha.le.trans has) ht.le p q
       (fun r hr z ξ hz => hRic r ⟨has.trans_lt hr.1, hr.2⟩ (hgood r hr) z ξ hz)
-  -- Good 集合与首出时刻
   let S : Set ℝ := {s | a ≤ s ∧ s ≤ t ∧
     ∀ s' ∈ Icc s t, riemannianEDistOf (H.stageMetric (Fin.last H.eventCount) s') p q < X}
   have htS : t ∈ S := by
@@ -103,7 +78,6 @@ theorem ObservedHistory.firstExit_distance_final_P6M6 (H : ObservedHistory.{u})
     · rw [← h]
       exact hstar_lt
     · exact hup s' ⟨h, hs'.2⟩
-  -- 首出时刻 = `a`（USC 左延拓，用 `(finalSlab hlt).flow`）
   have hstar_eq : sInf S = a := by
     by_contra hne'
     have hlt' : a < sInf S := lt_of_le_of_ne hastar (Ne.symm hne')
@@ -126,11 +100,9 @@ theorem ObservedHistory.firstExit_distance_final_P6M6 (H : ObservedHistory.{u})
   rw [hstar_eq]
   exact hs.1.trans hs'.1.le
 
-/-- **Good 时刻的端点 Ricci 界（final slab，`_P6M6`）**：`ricci_seed_or_scal_P6L4` 的 final 孪生
-（stage `Fin.last`；`time last < s`，`activeStage s = last`）。 -/
 theorem ObservedHistory.ricci_seed_or_scal_final_P6M6 (H : ObservedHistory.{u})
     {Tn aSeed : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ Tn) {pT : (H.stageAt Tn).Carrier} {r : ℝ}
-    (hsmall : GC.LongTime.hasSmallParabolicCurvature H Tn pT r)
+    (hsmall : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature H Tn pT r)
     (hclock : (aSeed : ℝ) = (Tn : ℝ) - r ^ 2)
     (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage Tn)
       (H.activeStage_mono haT) pT)
@@ -187,13 +159,9 @@ theorem ObservedHistory.ricci_seed_or_scal_final_P6M6 (H : ObservedHistory.{u})
       calc 3 * K ≤ 3 * (1 / ℓ ^ 2) := by linarith
         _ = 3 / ℓ ^ 2 := by ring
 
-/-- **单 history seed closure（首出时刻，final slab，`_P6M6`）**：`seed_closure_firstExit_P6L4` 的 final 孪生。
-final slab 内 `Q := R(v, w) ≥ R`、`x ∈ B_v(w, Rad/√Q)`、`d_v(O, w) ≤ d_σ + L/(2√R)`、
-窗 `τ ∈ [v − B/Q, v]`（`time last < τ`，`v < horizon`）；K0 种子 + pinching + **条件** U 端标量界 `hscal`（只在
-`d_s(O, x) ≤ d_σ + L/√R` 的时刻）⇒ `d_τ(O, x) ≤ d_σ + L/√R`。 -/
 theorem ObservedHistory.seed_closure_firstExit_final_P6M6 (H : ObservedHistory.{u})
     {Tn aSeed : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ Tn) {pT : (H.stageAt Tn).Carrier} {r : ℝ}
-    (hsmall : GC.LongTime.hasSmallParabolicCurvature H Tn pT r)
+    (hsmall : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature H Tn pT r)
     (hclock : (aSeed : ℝ) = (Tn : ℝ) - r ^ 2)
     (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage Tn)
       (H.activeStage_mono haT) pT)
@@ -257,7 +225,6 @@ theorem ObservedHistory.seed_closure_firstExit_final_P6M6 (H : ObservedHistory.{
   have hL0 : 0 ≤ L := by
     have : 0 ≤ 16 * Real.sqrt K * max B 0 := by positivity
     linarith
-  -- 漂移与初始余量
   have hdrift := drift_le_P6L4 (by linarith : (0 : ℝ) < K) hR hRQ hτB
   have hdr0 : 0 ≤ 8 / (1 / Real.sqrt K / Real.sqrt Q) * (v - τ) :=
     mul_nonneg (by positivity) (by linarith)
@@ -307,7 +274,6 @@ theorem ObservedHistory.seed_closure_firstExit_final_P6M6 (H : ObservedHistory.{
           ENNReal.ofReal (8 / (1 / Real.sqrt K / Real.sqrt Q) * (v - τ)) :=
           ENNReal.add_lt_add_right ENNReal.ofReal_ne_top hd2
       _ ≤ dσ + ENNReal.ofReal (L / Real.sqrt R) := hd3
-  -- 首出时刻
   have hfe := H.firstExit_distance_final_P6M6 hℓ hτv hτ1 hv2
     (seedTrace.point (Fin.last H.eventCount) h1 h2) x
     hmargin (fun s hs hgood => H.ricci_seed_or_scal_final_P6M6 haT hsmall hclock seedTrace ha₀
@@ -318,4 +284,4 @@ theorem ObservedHistory.seed_closure_firstExit_final_P6M6 (H : ObservedHistory.{
         (hz.trans_le (ENNReal.ofReal_le_ofReal hℓCQ)))) τ ⟨le_rfl, hτv⟩
   exact (lt_of_le_of_lt hfe hmargin).le
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

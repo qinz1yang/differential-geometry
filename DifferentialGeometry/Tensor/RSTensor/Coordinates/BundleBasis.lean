@@ -23,14 +23,13 @@ import Mathlib.LinearAlgebra.Dimension.Free
 import Mathlib.Topology.Algebra.Module.FiniteDimension
 import DifferentialGeometry.Tensor.Multilinear.Curry.Basic
 import Mathlib.Geometry.Manifold.VectorBundle.Hom
+
 open DifferentialGeometry.Tensor.Multilinear
 
 namespace DifferentialGeometry
 namespace Tensor0SBundle
 
 noncomputable section
-
-
 
 open Bundle Set ContinuousLinearMap
 open scoped Manifold Topology Bundle ContDiff BigOperators

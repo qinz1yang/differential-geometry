@@ -2,21 +2,6 @@ import DifferentialGeometry.Topology.Manifold.AddCircle.ParameterDerivative
 import DifferentialGeometry.Topology.Manifold.OpenEmbedding
 import DifferentialGeometry.Topology.Manifold.Quotient
 
-/-!
-# The torus descent of a periodic cover, with its formula
-
-Lane LFR54-Q0, group G3 (review 41, §5.6). Let `c : E → M` be an onto smooth local
-diffeomorphism from a two-dimensional model space whose fibres are exactly the cosets of
-`ℤ u + ℤ v` for linearly independent `u, v`. For every `q : E` there is a diffeomorphism
-`Φ : ℝ/ℤ × ℝ/ℤ → M` with `Φ ([s], [t]) = c (q + s u + t v)`
-(`exists_diffeomorph_addCircle_prod_apply_of_periodic_cover`).
-
-This is the construction of `FlatSurface.nonempty_diffeomorph_addCircle_prod_of_periodic_cover`
-(which exports only `Nonempty`), redone with the base point `q` and the descent formula: both
-directions are descended through the periodic local diffeomorphisms `z ↦ c (q + z)` and
-`z ↦ ([c₁ z], [c₂ z])` (coordinates in the basis `(u, v)`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -59,7 +44,6 @@ private theorem addCircle_coe_eq_coe_iff_LFR54Q0 {a b : ℝ} :
   · rintro ⟨m, hm⟩
     exact ⟨m, by rw [zsmul_eq_mul, mul_one]; linarith⟩
 
-/-- **Periodic descent with its formula** (review 41, §5.6). -/
 theorem exists_diffeomorph_addCircle_prod_apply_of_periodic_cover (hdim : Module.finrank ℝ E = 2)
     {c : E → M} (hc : IsLocalDiffeomorph 𝓘(ℝ, E) I ∞ c) (hsurj : Surjective c)
     {u v : E} (hli : LinearIndependent ℝ ![u, v])
@@ -90,7 +74,6 @@ theorem exists_diffeomorph_addCircle_prod_apply_of_periodic_cover (hdim : Module
     · change b.repr (s • u + t • v) 1 = t
       rw [h1]
       simp
-  -- the shifted cover and the torus coordinates
   let cov : E → M := fun z => c (q + z)
   let T : E ≃ₘ⟮𝓘(ℝ, E), 𝓘(ℝ, E)⟯ E :=
     { toEquiv := Equiv.addLeft q

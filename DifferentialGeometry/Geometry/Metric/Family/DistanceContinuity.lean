@@ -248,7 +248,6 @@ private theorem eventually_metric_upper_on_compact
     (g t) (g s) z (hnorm.trans hs.le) v).2
   simpa only [add_sub_cancel] using hbound
 
-
 private theorem eventually_edist_lt_of_lt
     (hg : MetricFamilySmoothOn D g) {t : ℝ} (ht : t ∈ D.regular) (x z : M)
     {R : ℝ} (hR : riemannianEDistOf (g t) x z < ENNReal.ofReal R) :

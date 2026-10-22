@@ -1,14 +1,6 @@
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteParallelSlice
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteParallelChartApplications
 
-/-!
-# Consumers of S3-PT.b (lane CMS3-PT, group G3)
-
-`exists_parallel_mem_sliceTangent`: along a geodesic arc inside a totally geodesic slice `Z`, the
-parallel transport (S3-PT.a) of a vector tangent to `Z` stays tangent to `Z` (S3-PT.b). This is the
-tangency clause that the relative shave (REL kernel) asks of the transverse-shift field.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -27,7 +19,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
 
-/-- **Parallel transport keeps tangency to a totally geodesic slice.** -/
 theorem exists_parallel_mem_sliceTangent
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)

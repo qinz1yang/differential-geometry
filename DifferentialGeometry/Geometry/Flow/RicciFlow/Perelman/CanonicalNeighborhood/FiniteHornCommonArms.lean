@@ -5,9 +5,9 @@ noncomputable section
 open Filter Manifold Set
 open scoped Topology Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
@@ -121,7 +121,6 @@ theorem exists_finiteHorn_common_arms_depth :
   intro n s hs t ht
   exact hconnect (arm 0 n s) (harmMem 0 n s hs) (arm 1 n t) (harmMem 1 n t ht)
 
-
 omit [SigmaCompactSpace W] in
 theorem finiteHorn_common_arms_of_endRay_dist_lt_sum
     (g : SmoothRiemannianMetric I3 W) (H : FiniteHorn g)
@@ -231,5 +230,4 @@ theorem finiteHorn_common_arms_of_endRay_dist_lt_sum
   intro n s hs t ht
   exact hconnect (arm 0 n s) (harmMem 0 n s hs) (arm 1 n t) (harmMem 1 n t ht)
 
-
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

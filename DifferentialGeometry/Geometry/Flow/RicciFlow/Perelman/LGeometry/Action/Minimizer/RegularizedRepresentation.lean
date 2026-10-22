@@ -11,7 +11,7 @@ open DifferentialGeometry.Geometry.Riemannian.AlongCurve
 open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 variable {E H M : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -96,4 +96,4 @@ theorem exists_lMinimizingVector_of_minimal
       hsqrt, hact, hExp, lCost_eq_regularity S T _ _ _ (sq_nonneg b), hsqrt, hcost]
   exact ⟨Z, ⟨hdom, hlength⟩, hExp, heq, hact⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

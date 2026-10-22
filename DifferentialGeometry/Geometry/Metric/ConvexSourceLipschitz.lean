@@ -1,8 +1,6 @@
 import DifferentialGeometry.Geometry.Metric.CurveSpeedCalculus
 import Mathlib.Analysis.Calculus.Deriv.AffineMap
 
-
-
 noncomputable section
 
 open Bundle Manifold Set DifferentialGeometry MeasureTheory
@@ -18,7 +16,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
 set_option backward.isDefEq.respectTransparency false in
-
 
 theorem riemannian_edist_le_on_convex_source
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {f : V → M} {U S : Set V} {C : ℝ≥0}

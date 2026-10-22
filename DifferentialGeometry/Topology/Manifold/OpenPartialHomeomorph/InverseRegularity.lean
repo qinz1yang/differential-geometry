@@ -18,9 +18,6 @@ variable {E F H H' M N : Type*}
   [TopologicalSpace M] [ChartedSpace H M]
   [TopologicalSpace N] [ChartedSpace H' N]
 
-/-- The existing inverse of an open partial homeomorphism has the same finite
-regularity as its forward map when the manifold derivative is invertible.
-The within-chart argument includes boundary points of either model. -/
 theorem contMDiffOn_symm_of_isInvertible_mfderiv
     (r : ℕ) (hr : 1 ≤ r) [IsManifold I r M] [IsManifold J r N]
     (d : _root_.OpenPartialHomeomorph M N)
@@ -95,8 +92,6 @@ theorem contMDiffOn_symm_of_isInvertible_mfderiv
   exact DifferentialGeometry.Analysis.contDiffOn_rightInverse_of_invertible_fderivWithin
     r hS hT hfcoord hgcoord hgs hfg (fun z hz => hcoordInv (g z) (hgs hz))
 
-/-- Bundle finite inverse regularity without changing either map or domain of
-the supplied open partial homeomorphism. -/
 def toPartialDiffeomorphOfIsInvertibleMFDeriv
     (r : ℕ) (hr : 1 ≤ r) [IsManifold I r M] [IsManifold J r N]
     (d : _root_.OpenPartialHomeomorph M N)

@@ -1,32 +1,21 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySphereBundle
 
-/-!
-# Chapter-14 assembly, L3-S²: the raw presentation of an `S²`-bundle over the circle
-
-Consumer of `AssemblySphereBundle.lean` (lane ASM-L3): the slim circle-base branch of the FC42
-consumer for a sphere fibre (design §3, FC42 step 2). An oriented `S²`-bundle over the circle with
-empty boundary has a raw graph presentation with one piece, no torus pairing and no external
-torus (L3-S² followed by the `S² × S¹` adapter, with the counts of the transported presentation).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 section Counts
 
 attribute [local instance] uliftChartedSpace isManifold_ulift
 
-/-- The `S² × S¹` adapter with the counts of the presentation: one piece, no pairing, no external
-torus. -/
 theorem exists_rawGraphPresentation_counts_of_sphereTwoTimesCircle_diffeomorph
     (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
     (e : W.Carrier ≃ₘ⟮W.model, (𝓡 2).prod (𝓡 1)⟯ SphereTwoTimesCircle) :
@@ -45,8 +34,6 @@ theorem exists_rawGraphPresentation_counts_of_sphereTwoTimesCircle_diffeomorph
 
 end Counts
 
-/-- **Slim circle-base branch, sphere fibre.** An oriented `S²`-bundle over the circle with empty
-boundary has a raw graph presentation with one piece, no torus pairing and no external torus. -/
 theorem exists_rawGraphPresentation_of_sphereBundle (W : CompactCarrier.{u})
     [ConnectedSpace W.Carrier] (hW : W.model.boundary W.Carrier = ∅) (p : W.Carrier → Circle)
     (hp : ContMDiff W.model (𝓡 1) ∞ p) (hsub : ∀ x, Surjective (mfderiv W.model (𝓡 1) p x))
@@ -57,4 +44,4 @@ theorem exists_rawGraphPresentation_of_sphereBundle (W : CompactCarrier.{u})
   obtain ⟨e⟩ := exists_sphereTwoTimesCircle_of_sphereBundle W hW p hp hsub f hf hr
   exact exists_rawGraphPresentation_counts_of_sphereTwoTimesCircle_diffeomorph W e
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

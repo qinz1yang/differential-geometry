@@ -7,23 +7,16 @@ import DifferentialGeometry.Topology.Manifold.OpenEmbedding
 import DifferentialGeometry.Topology.SigmaCompactOpen
 import DifferentialGeometry.Topology.Manifold.EuclideanHalfSpace.Instances
 
-/-!
-# CH12 C4 (G1): transfer of the `C^k` metric error along `cuspMap`
-
-`interior_rawNorm_eq_C4`: at a point of positive height, the raw covariant-derivative error norm of
-`(f ∘ cuspMap)^*g - H_cusp` in cusp coordinates equals that of `f^*g - H.metric` at the image point.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set TopologicalSpace DifferentialGeometry DifferentialGeometry.Tensor0SBundle
   DifferentialGeometry.Geometry.Connection DifferentialGeometry.CheegerGromovCompactness
-  DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.Manifold GC.Endpoint
+  DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.Manifold DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -61,7 +54,6 @@ theorem finrank_cusp_C4 : Module.finrank ℝ
       Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) := by
   simp [Module.finrank_prod]
 
-/-- The cusp map on the open interior collar. -/
 def cuspInteriorMap_C4 : cuspInterior_C4 → H.Carrier := fun x => T.cuspMap i x
 
 theorem contMDiff_cuspInteriorMap_C4 :
@@ -90,7 +82,6 @@ theorem isLocalDiffeomorph_cuspInterior_C4 :
     ((halfCollarModel.isInteriorPoint_iff_isInteriorPoint_val).mpr (halfCollar_interior_C4 x.2.1))
     (finrank_cusp_C4) (cuspInteriorMap_immersion_C4 T i x)
 
-/-- The cusp map restricted to the open interior collar is a diffeomorphism onto an open set. -/
 def cuspInteriorDiffeo_C4 :
     cuspInterior_C4 ≃ₘ⟮halfCollarModel, 𝓡 3⟯ (isLocalDiffeomorph_cuspInterior_C4 T i).image :=
   diffeomorphOntoImage (cuspInteriorMap_C4 T i) (isLocalDiffeomorph_cuspInterior_C4 T i)
@@ -117,8 +108,6 @@ theorem mfderiv_cuspInteriorDiffeo_C4 (y : cuspInterior_C4) (v : TangentSpace ha
     (isLocalDiffeomorph_cuspInterior_C4 T i).image (cuspInteriorDiffeo_C4 T i y)
     (mfderiv halfCollarModel (𝓡 3) (cuspInteriorDiffeo_C4 T i) y v)).symm
 
-/-- **Interior transfer.** At a point of positive height, the raw `C^k` error of
-`(f ∘ cuspMap)^*g - H_cusp` in cusp coordinates equals that of `f^*g - H.metric` at the image. -/
 theorem interior_rawNorm_eq_C4 (g : SmoothRiemannianMetric W.model W.Carrier)
     (f : H.Carrier → W.Carrier) (Uo : Opens H.Carrier)
     (hrange : ∀ p ∈ cuspDomain, T.cuspMap i p ∈ Uo)
@@ -209,4 +198,4 @@ theorem interior_rawNorm_eq_C4 (g : SmoothRiemannianMetric W.model W.Carrier)
 
 end Interior
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

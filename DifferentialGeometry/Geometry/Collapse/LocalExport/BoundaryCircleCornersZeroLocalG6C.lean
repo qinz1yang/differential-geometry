@@ -1,13 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleCornerLabelsG6C
 
-/-!
-# G6c local description, zero faces: `M₁` near one zero face (lane O-G6C, G2 step L4)
-
-* `interior_actualZeroDomain_G6C`: `int Z_k = {defFn_k < 0}` (closed sublevel, `∂Z_k = face`);
-* `M₁_inter_open_G6C`: on an open set `U` that misses the other zero domains and the cusp cores,
-  `M₁ ∩ U = {defFn_k ≥ 0} ∩ U` (`M₁ = W \ int(⋃ Z_j ∪ C_∂)`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -15,8 +7,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -44,7 +36,6 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
   {Kj : ℕ} {Ξ Sg eg c cw : Fin 3 → ℝ} {bcut bder κ : ℝ}
   {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ}
 
-/-- **`int Z_k = {defFn_k < 0}`.** -/
 theorem interior_actualZeroDomain_G6C (Zd : BoundaryZeroDefining_BIFc C) (k : S.ZeroIdx_BAUGC) :
     interior (C.actualZeroDomain_BIFc k) = {p | Zd.defFn k p < 0} := by
   rw [← self_sdiff_frontier, Zd.frontier_eq k, Zd.domain_eq k, Zd.face_eq k]
@@ -52,8 +43,6 @@ theorem interior_actualZeroDomain_G6C (Zd : BoundaryZeroDefining_BIFc C) (k : S.
   simp only [Set.mem_sdiff, mem_ofPred_eq]
   exact ⟨fun h => lt_of_le_of_ne h.1 h.2, fun h => ⟨h.le, h.ne⟩⟩
 
-/-- **`M₁` near one zero face**: on an open `U` missing the other zero domains and the cusp cores,
-`M₁ ∩ U = {defFn_k ≥ 0} ∩ U`. -/
 theorem M₁_inter_open_G6C (Zd : BoundaryZeroDefining_BIFc C) (k : S.ZeroIdx_BAUGC)
     {U : Set W.Carrier} (hU : IsOpen U) (hZ : ∀ j, j ≠ k → Disjoint U (C.actualZeroDomain_BIFc j))
     (hcusp : Disjoint U C.cuspCores_BIF) :

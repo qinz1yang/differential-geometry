@@ -4,31 +4,16 @@ import DifferentialGeometry.Topology.Manifold.ImmersionInterior
 
 set_option autoImplicit false
 
-/-!
-# CE ⇐ HasRadialCoordinates（O-CH11-NATIVE-WINDOW G3，后缀 `_C11SP`）
-
-G1c `native_trace_window_of_CC_CE_C11SP` 的 BLOCKED binder `hCE`（core exclusion）在 history 层的来源：
-若 static cap 的 witness 有径向坐标（`StaticCapWitness.HasRadialCoordinates`，StaticCapCoordinates:20），
-则 regular-crossing 像不落在 `window '' {‖z‖ ≤ TE}`。
-证明：`‖z‖ ≤ TE = standardCapL` ⇒ `z ∈ standardCapClosedCore`，径向坐标第一条给 `window z = capChart z ∈
-range cap`；`cap_eq` / `oldOutput_eq` + presentation 单射 ⇒ `capping.cap b k = coreInclusion w`；
-`core_cap_intersection` ⇒ `w` 是 core 边界球点 `tube (y, ±1)`；`w` 在 `old` 中是 interior 点 ⇒
-`old ↪ P` 在 `w` 处局部微分同胚（`isLocalDiffeomorphAt_of_isInteriorPoint_of_isImmersion`）⇒ `old` 的像
-含 `tube (y, ±1)` 的 P-邻域；但 `tube (y, s)`（`|s| < 1`）属于 removed band、不在 core，矛盾。
-**PROVED**。缺口只剩 producer 侧：records 合取不带 `HasRadialCoordinates`（见 state / G1 块）。
--/
-
 noncomputable section
 
 open Set Filter DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- 局部微分同胚点处像含邻域。 -/
 theorem range_mem_nhds_of_isLocalDiffeomorphAt_C11SP
     {E F H H' M N : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup F] [NormedSpace ℝ F] [TopologicalSpace H] [TopologicalSpace H']
@@ -43,7 +28,6 @@ theorem range_mem_nhds_of_isLocalDiffeomorphAt_C11SP
   filter_upwards [hT] with y hy
   exact ⟨Φ.symm y, (heq (Φ.map_target hy)).trans (Φ.right_inv hy)⟩
 
-/-- tube 边界球点的每个邻域都含 removed band 点。 -/
 theorem exists_removedBand_near_boundarySphere_C11SP {M : Type*} [TopologicalSpace M]
     (T : TubeSystem M) (b : T.Boundary) (y : Sphere 2) {U : Set M}
     (hU : U ∈ 𝓝 (T.boundarySphere b y)) : ∃ p ∈ U, p ∉ T.core := by
@@ -91,7 +75,6 @@ theorem exists_removedBand_near_boundarySphere_C11SP {M : Type*} [TopologicalSpa
   rw [hval]
   rcases hlvl with h | h <;> rw [h] <;> constructor <;> linarith only [hs0, hs1]
 
-/-- **G3（PROVED）CE ⇐ 径向坐标**：regular-crossing 像不落在 `window '' {‖z‖ ≤ TE}`。 -/
 theorem window_ne_of_regularCrossing_of_radial_C11SP
     {P Q : OrientedThreeStage.{u}} {a s : ℝ} (E : MetricCutCapEvent P Q a s)
     {fixed : StaticCapScaffold} {D η : ℝ} {m : ℕ} {b : E.RetainedBoundaryIndex}
@@ -136,43 +119,4 @@ theorem window_ne_of_regularCrossing_of_radial_C11SP
     exists_removedBand_near_boundarySphere_C11SP E.transition.trace.tubes b.1 y hnhds
   exact hpcore x.1.2
 
-/-- consumer（history 层）：records 径向 ⇒ G1b `exists_pair_firstExit_native_C11SP` /
-`crossing_class_of_good_suffix_C11SP` 的 `hCE` 前提。 -/
-example {H : ObservedHistory.{u}} {params : CutoffParameters}
-    (records : ∀ e : Fin H.eventCount, GeometricCutoffRecord H e params)
-    (hrad : ∀ e b, ((records e).static b).witness.HasRadialCoordinates) :
-    ∀ (e : Fin H.eventCount) (pm : (H.stage e.castSucc).Carrier)
-      (pp : (H.stage e.succ).Carrier), (H.event e).RegularCrossing pm pp →
-      ∀ (b : (H.event e).RetainedBoundaryIndex) (z : standardCapWindow params.modelRadius),
-        ‖z.val‖ ≤ StandardCap.transitionEnd → ((records e).static b).window z ≠ pp :=
-  fun e _ _ hcross b z hz =>
-    window_ne_of_regularCrossing_of_radial_C11SP (H.event e) ((records e).static b) (hrad e b) z hz
-      hcross
-
-/-- consumer（tower 层）：G1c 的 `hCE` binder ⇐ records 径向坐标（tower 形，同一量词前缀）。 -/
-example (P : OrientedThreeStage.{u}) (g : P.Metric)
-    (hradT : ∀ {pBase : CutoffParameters} {Γf : GC.GeneralFlow.ClosedBirthConstants}
-        (S : GC.GeneralFlow.PreparedSpatialChain pBase Γf P g) (F : GC.Interface.RawSurgery P g),
-        F.tower = S.tower → ∀ (params : CutoffParameters)
-        (records : ∀ n, ∀ e : Fin (F.tower.history n).eventCount,
-          GeometricCutoffRecord (F.tower.history n).toHistory e params),
-        (∀ n e b, ((records n e).static b).hasCanonicalWindow) →
-        ∀ n e b, ((records n e).static b).witness.HasRadialCoordinates) :
-    ∀ {pBase : CutoffParameters} {Γf : GC.GeneralFlow.ClosedBirthConstants}
-        (S : GC.GeneralFlow.PreparedSpatialChain pBase Γf P g) (F : GC.Interface.RawSurgery P g),
-        F.tower = S.tower → ∀ (params : CutoffParameters)
-        (records : ∀ n, ∀ e : Fin (F.tower.history n).eventCount,
-          GeometricCutoffRecord (F.tower.history n).toHistory e params),
-        (∀ n e b, ((records n e).static b).hasCanonicalWindow) →
-        ∀ (n : ℕ) (e : Fin (F.tower.history n).eventCount)
-          (pm : ((F.tower.history n).toHistory.stage e.castSucc).Carrier)
-          (pp : ((F.tower.history n).toHistory.stage e.succ).Carrier),
-          ((F.tower.history n).toHistory.event e).RegularCrossing pm pp →
-          ∀ (b : ((F.tower.history n).toHistory.event e).RetainedBoundaryIndex)
-            (z : standardCapWindow params.modelRadius),
-            ‖z.val‖ ≤ StandardCap.transitionEnd → ((records n e).static b).window z ≠ pp :=
-  fun S F hT params records hcan n e _ _ hcross b z hz =>
-    window_ne_of_regularCrossing_of_radial_C11SP _ ((records n e).static b)
-      (hradT S F hT params records hcan n e b) z hz hcross
-
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

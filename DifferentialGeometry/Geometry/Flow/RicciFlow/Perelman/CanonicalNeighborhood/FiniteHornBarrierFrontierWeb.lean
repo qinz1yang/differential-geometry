@@ -5,11 +5,11 @@ set_option autoImplicit false
 noncomputable section
 open scoped Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped _root_.Manifold ContDiff ENNReal
 
 universe u
@@ -20,7 +20,6 @@ attribute [local instance] RealizedFiniteHorn.metricSpace RealizedFiniteHorn.cha
 variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
   [IsManifold I3 ∞ W] [SigmaCompactSpace W]
 
-
 theorem hornRadialPosition_of_hornRadialOuterPosition {g : SmoothRiemannianMetric I3 W}
     (H : FiniteHorn g) (ray : EndRay H.endpoint) (d : ℕ → ℝ)
     (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
@@ -29,7 +28,6 @@ theorem hornRadialPosition_of_hornRadialOuterPosition {g : SmoothRiemannianMetri
       Filter.atTop Filter.atTop)
     (houter : HornRadialOuterPosition g H ray d) : HornRadialPosition g H ray d :=
   (hornRadialPosition_iff_hornRadialOuterPosition H ray d hd hzero hlarge).mpr houter
-
 
 theorem hornRadialOuterPosition_of_hornRadialExitPositionAtEndChart
     {g : SmoothRiemannianMetric I3 W} (H : FiniteHorn g) (ray : EndRay H.endpoint)
@@ -42,7 +40,6 @@ theorem hornRadialOuterPosition_of_hornRadialExitPositionAtEndChart
   (hornRadialPosition_iff_hornRadialOuterPosition H ray d hd hzero hlarge).mp
     (hornRadialPosition_of_hornRadialExitPositionAtEndChart g H ray d hd hzero hlarge hexit)
 
-
 theorem hornRadialOuterPosition_of_endChartTipSideDiameterBound
     {g : SmoothRiemannianMetric I3 W} (H : FiniteHorn g) (ray : EndRay H.endpoint)
     (d : ℕ → ℝ) (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
@@ -52,7 +49,6 @@ theorem hornRadialOuterPosition_of_endChartTipSideDiameterBound
     (hdiam : EndChartTipSideDiameterBound g H ray d) : HornRadialOuterPosition g H ray d :=
   hornRadialOuterPosition_of_hornRadialExitPositionAtEndChart H ray d hd hzero hlarge
     (hornRadialExitPositionAtEndChart_of_endChartTipSideDiameterBound g H ray d hd hlarge hdiam)
-
 
 theorem hornRadialOuterPosition_of_neckEndScaleWindow {g : SmoothRiemannianMetric I3 W}
     (H : FiniteHorn g) (ray : EndRay H.endpoint) (d : ℕ → ℝ)
@@ -64,7 +60,6 @@ theorem hornRadialOuterPosition_of_neckEndScaleWindow {g : SmoothRiemannianMetri
   (hornRadialPosition_iff_hornRadialOuterPosition H ray d hd hzero hlarge).mp
     (hornRadialPosition_of_neckEndScaleWindow g H ray d hd hzero hlarge hscale)
 
-
 theorem hornRadialOuterPosition_of_neckEndScale {g : SmoothRiemannianMetric I3 W}
     (H : FiniteHorn g) (ray : EndRay H.endpoint) (d : ℕ → ℝ)
     (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
@@ -75,7 +70,6 @@ theorem hornRadialOuterPosition_of_neckEndScale {g : SmoothRiemannianMetric I3 W
   hornRadialOuterPosition_of_neckEndScaleWindow H ray d hd hzero hlarge
     (neckEndScaleWindow_of_neckEndScale g H ray d hscale)
 
-
 theorem nonempty_hornBarriers_of_hornRadialExitPositionAtEndChart
     {g : SmoothRiemannianMetric I3 W} (H : FiniteHorn g) (ray : EndRay H.endpoint)
     (d : ℕ → ℝ) (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
@@ -85,7 +79,6 @@ theorem nonempty_hornBarriers_of_hornRadialExitPositionAtEndChart
     (hexit : HornRadialExitPositionAtEndChart g H ray d) : Nonempty (HornBarriers H ray d) :=
   nonempty_hornBarriers_of_hornRadialPosition g H ray d hd hzero
     (hornRadialPosition_of_hornRadialExitPositionAtEndChart g H ray d hd hzero hlarge hexit)
-
 
 theorem nonempty_hornBarriers_of_endChartTipSideDiameterBound
     {g : SmoothRiemannianMetric I3 W} (H : FiniteHorn g) (ray : EndRay H.endpoint)
@@ -98,7 +91,6 @@ theorem nonempty_hornBarriers_of_endChartTipSideDiameterBound
     (hornRadialPosition_of_hornRadialExitPositionAtEndChart g H ray d hd hzero hlarge
       (hornRadialExitPositionAtEndChart_of_endChartTipSideDiameterBound g H ray d hd hlarge
         hdiam))
-
 
 theorem eventually_div_sqrt_lt_scale_of_scale_diverges {d s : ℕ → ℝ} (hd : ∀ i, 0 < d i)
     (hlarge : Filter.Tendsto (fun i => s i * d i ^ 2) Filter.atTop Filter.atTop)
@@ -140,4 +132,4 @@ theorem finite_horn_construction_of_bounded_curvature_at_distance
         (Phi := Phi) hkappa hsigma hPhi
       exact ⟨e, he, fun eps hp hle X => (hb eps hp hle X).1⟩)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

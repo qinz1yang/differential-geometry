@@ -3,29 +3,6 @@ import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenBallModelTypeAtSc
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.FiniteUniformCollarApplications
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.FiniteCollarTransfer
 
-/-!
-# LC61 at a fixed scale for a finite model (LFR49, noncompact branch kernel)
-
-Frozen blueprint master207A, LFR49 (A:29096): "At this FIXED `R`, restrict LFR48's maps to a
-neighborhood of the closed radius-`10R` model ball. LC50's minimizing-direction argument uses only
-`C¹` metric convergence … It applies to this `C^{K-5}` metric … The noncompact model has the actual
-smooth total-normal-bundle map just constructed, so the unit-open-disk/full-bundle map in LC61
-finishes its smooth open-ball type."
-
-`exists_scale_eventually_open_ball_model_type_finite` (statement T4 of lane LFR49) is the
-finite-order twin of `exists_scale_eventually_open_ball_model_type` (LC5X, smooth model). The model
-is a complete finite-order (`C^{r+1}`, `1 ≤ r`) Riemannian manifold `(N, G)`, the comparison maps are
-SMOOTH in LFR48's shape, and the model data are a field `V` (`|V| ≤ 2`, point margin `-1/4` against
-the FINITE minimizing directions to `n` beyond `A₂`) and a core coordinate `u` whose open cores are
-the whole model. Proof at one fixed `R`:
-* LC57 (1)–(2) (`exists_scale_eventually_cone_radial_witnesses`): the source radial functions;
-* B4 (`eventually_pushforward_inner_le_of_finite_limit`, LC50′ inside) on the compact model annulus
-  `R/20 ≤ d_n ≤ 3R`: `|dj V| ≤ 4` and pairing `≤ -1/8` with the source minimizing directions;
-* scaling (`radialScaled_field_pairing_le` on the SOURCES): the margins at `R⁻² g_i`;
-* T3 (`eventually_open_ball_core_type_of_pulled_core`) with the rescaled instances;
-* the open cores of `u` (`hcore`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -40,12 +17,11 @@ open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.MetricSmoothing
 open DifferentialGeometry.Manifold
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-/-- A rescaled proper metric space is proper (same topology, closed balls of rescaled radius). -/
 theorem properSpace_rescale_of_properSpace {X : Type*} (m : MetricSpace X) (c : ℝ) (hc : 0 < c)
     (h : @ProperSpace X m.toPseudoMetricSpace) :
     @ProperSpace X (m.rescale c hc).toPseudoMetricSpace := by
@@ -71,13 +47,6 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [rmM : ∀ i, IsRiemannianManifold I (M i)] [hMc : ∀ i, CompleteSpace (M i)]
   [crM : ∀ i, IsContinuousRiemannianBundle E (fun x : M i => TangentSpace I x)]
 
-/-- **LC61 scale-R wrapper for a finite model (LFR49 noncompact branch, kernel).**
-A finite-order (`C^{r+1}`, `1 ≤ r`) complete model `(N, G)` with smooth comparison maps in LFR48's
-shape (exhaustion, `C¹` chart convergence of the pullback coefficients, distortion, coverage), a
-supplied cone, the separate source curvature bounds, a field `V` with `|V| ≤ 2` and the point
-margin `-1/4` against the FINITE minimizing directions to `n` beyond `A₂`, and an LC54-type core
-coordinate `u` whose open cores are the whole model: there is `R₀ > 0` such that for every
-`R ≥ R₀` one tail has every open ball `B(j_i n, ρ R)`, `ρ ∈ [1/5, 2]`, diffeomorphic to `N`. -/
 theorem exists_scale_eventually_open_ball_model_type_finite {mdim : ℕ}
     (hdim : Module.finrank ℝ E = mdim + 1)
     {N : Type} [mN : MetricSpace N] [ChartedSpace H N] [IsManifold I ∞ N] [pN : ProperSpace N]
@@ -117,11 +86,9 @@ theorem exists_scale_eventually_open_ball_model_type_finite {mdim : ℕ}
     ∃ R₀ : ℝ, 0 < R₀ ∧ ∀ R : ℝ, R₀ ≤ R → ∀ᶠ i in atTop, ∀ ρ ∈ Icc (1 / 5 : ℝ) 2,
       ∃ Ψ : PartialDiffeomorph I I (M i) N ∞,
         Ψ.source = Metric.ball (j i n) (ρ * R) ∧ Ψ.target = univ := by
-  -- the core `{u ≤ T₀}` is bounded
   obtain ⟨B₀, hB₀⟩ := (hucpt T₀).isBounded.subset_ball n
   have hmetricM : ∀ i a b, riemannianEDistOf (gSeq i) a b = ENNReal.ofReal (dist a b) :=
     fun i => riemannianEDistOf_eq_ofReal_dist (gSeq i) (hSeqNorm i)
-  -- LC57 (1)–(2): the source radial functions at every large scale
   obtain ⟨R₂, -, hG1⟩ := exists_scale_eventually_cone_radial_witnesses (M := M) gSeq hmetricM
     hGH Hc hcone Hb hHb hsecM (δ := 1 / 2) (ε := ((1 / 64 : ℝ≥0) : ℝ)) (e := 1 / 80)
     (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
@@ -135,7 +102,6 @@ theorem exists_scale_eventually_open_ball_model_type_finite {mdim : ℕ}
   have hRi : 0 < R⁻¹ := inv_pos.mpr hR
   have hA₂R : A₂ ≤ R / 20 := by linarith only [hRA, le_abs_self A₂]
   have hB₀R : B₀ < R / 20 := by linarith only [hRB, le_abs_self B₀]
-  -- `η_i`: LC57 (1)–(2) at scale `R`, in the core theorems' form
   let Q : ∀ i, (M i → ℝ) → Prop := fun i F =>
     letI := (mM i).rescale R⁻¹ (inv_pos.mpr hR)
     let gR : SmoothRiemannianMetric I (M i) :=
@@ -159,7 +125,6 @@ theorem exists_scale_eventually_open_ball_model_type_finite {mdim : ℕ}
     have hηi : η i = hi.choose := dite_eq_left hi
     rw [hηi]
     exact hi.choose_spec
-  -- B4 on the compact model annulus `R/20 ≤ d_n ≤ 3R`
   set CR : Set N := {x | R / 20 ≤ dist n x ∧ dist n x ≤ 3 * R} with hCRdef
   have hCRc : IsCompact CR := by
     refine (isCompact_closedBall n (3 * R)).of_isClosed_subset ?_ fun x hx => ?_
@@ -182,7 +147,6 @@ theorem exists_scale_eventually_open_ball_model_type_finite {mdim : ℕ}
     (a := 1 / 4) (B := 2) two_pos
     (fun x hx v hv => hVdir x (hA₂R.trans hx.1) v hv)
     (fun x _ => by norm_num; exact hVB x) (α := 1 / 8) (by norm_num)
-  -- T3 at the rescaled instances
   refine (fun hstep => ?_) (eventually_open_ball_core_type_of_pulled_core
     (mM := fun i => (mM i).rescale R⁻¹ hRi)
     (rbM := fun i => radialScaledBundle (gSeq i) R⁻¹ hRi)
@@ -273,7 +237,6 @@ theorem exists_scale_eventually_open_ball_model_type_finite {mdim : ℕ}
   case hη =>
     filter_upwards [hηQ] with i hi
     exact hi
-  -- the open cores of `u`
   obtain ⟨T₁, hT₁, hfin⟩ := hstep
   obtain ⟨Ψb, hΨbs, hΨbt⟩ := hcore ((T₀ + T₁) / 2) (by linarith only [hT₁])
   filter_upwards [hfin] with i hi ρ hρ

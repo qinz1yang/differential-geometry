@@ -10,19 +10,17 @@ open Set Manifold DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
   DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff ENNReal
 universe u
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 variable (H : FiniteVolumeHyperbolicModel.{u})
 
-/-- Constant curvature `-1/4` in the form `Rm(X,Y,Y,X) = -1/4 · (|X|²|Y|² - ⟨X,Y⟩²)`. -/
 theorem metricRm_eq_neg_quarter_S26 (x : H.Carrier) (X Y : TangentSpace (𝓡 3) x) :
     metricRm04StandardAt H.metric x X Y Y X =
       -(1 / 4 : ℝ) * (H.metric.inner x X X * H.metric.inner x Y Y -
         H.metric.inner x X Y * H.metric.inner x X Y) :=
-  (GC.Geometry.hasConstantSectionalCurvature_iff H.metric (-(1 / 4 : ℝ))).mp
+  (DifferentialGeometry.Geometry.hasConstantSectionalCurvature_iff H.metric (-(1 / 4 : ℝ))).mp
     H.curvature.toGC x X Y
 
-/-- Sectional curvature `≥ -1/4` everywhere, in the `SectionalBoundedBelowAt` form. -/
 theorem sectionalBoundedBelowAt_neg_quarter_S26 (x : H.Carrier) :
     SectionalBoundedBelowAt H.metric x (-(1 / 4 : ℝ)) := by
   intro v w
@@ -30,7 +28,6 @@ theorem sectionalBoundedBelowAt_neg_quarter_S26 (x : H.Carrier) :
   apply le_of_eq
   ring
 
-/-- **(G4)** The curvature radius of a hyperbolic model of curvature `-1/4` is `2` at every point. -/
 theorem curvatureRadius_eq_two_S26 (y : H.Carrier) :
     curvatureRadius H.metric y = ENNReal.ofReal 2 := by
   apply le_antisymm
@@ -80,4 +77,4 @@ theorem curvatureRadius_eq_two_S26 (y : H.Carrier) :
     convert h using 2
     norm_num
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

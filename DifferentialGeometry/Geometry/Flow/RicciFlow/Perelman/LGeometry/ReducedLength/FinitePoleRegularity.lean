@@ -4,10 +4,9 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.In
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.MinPrefix
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.MinNonconjugacy
 
-
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle Filter Manifold Set
 open DifferentialGeometry.Geometry.Curvature
@@ -222,7 +221,6 @@ theorem lCost_grad_of_rm
         (lCost S T x (lExp S T x Z tau) tau)) hcast
     _ = _ := ContinuousLinearEquiv.apply_symm_apply _ _
 
-
 theorem redLength_smooth_of_rm
     (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
     (T : Real) (hg : RiemannianMetricComplete (S.base.metric T)) (x : M)
@@ -244,7 +242,6 @@ theorem redLength_smooth_of_rm
   change lCost S T x y tau / (2 * Real.sqrt tau) =
     (2 * Real.sqrt tau)⁻¹ * lCost S T x y tau
   rw [div_eq_mul_inv, mul_comm]
-
 
 theorem redLength_hasMFD_of_rm
     (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
@@ -598,5 +595,4 @@ theorem redLength_HJ_of_rm
   simp only [lSpeedSq]
   ring
 
-
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

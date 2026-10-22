@@ -2,17 +2,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.MicroGlueSlice
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.CapScalarLower_S53
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabTerminalConvergence
 
-/-!
-# CH12-S53, group 2a: slice-level premises of the cap-window kernel
-
-* `curvDerivNormSq_restrictOpen_S53`: `curvDerivNormSq` is local under `restrictOpen`
-  (so jets of `L.metric = (s.metric).restrictOpen univ` are jets of `s.metric`).
-* `sliceEndpointMetric_S53`: `((sliceSlabR_O3 F s).endpointTerminalLimitMetric _).metric` is
-  `s.metric.restrictOpen _` on the whole carrier, hence `curvDerivNormSq j L.metric x = curvDerivNormSq j s.metric x.val`.
-* `slice_hfinal_S53`: the kernel's `hfinal` premise on the slice slab from P2.
-* `exists_a0_slice_S53`: the Hamilton-Ivey / scalar-lower constants `a₀` (uniform in the slice).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -20,12 +9,12 @@ noncomputable section
 open Set Filter
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -45,8 +34,8 @@ theorem curvDerivNormSq_restrictOpen_S53 {M : Type*} [TopologicalSpace M]
     exact Tensor0SBundle.normSq0S_nonneg _ _ _ _
   rw [h1, h1, h]
 
-theorem slice_hfinal_S53 {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
-    {δ : ℝ → ℝ} (Hp : GC.LongTime.AnalyticSurgeryProfile F δ) (s : RegularSlice F.observation)
+theorem slice_hfinal_S53 {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+    {δ : ℝ → ℝ} (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ) (s : RegularSlice F.observation)
     (Ctime : ℝ≥0) (q : ℝ) (hP2 : P2_O2 Hp Ctime)
     (hq : (Hp.parameters.neckRadius s.time ^ 2)⁻¹ ≤ q) :
     ∀ x : ((sliceHistoryR_O3 F s).stage (Fin.last (sliceHistoryR_O3 F s).eventCount)).Carrier,
@@ -59,7 +48,7 @@ theorem slice_hfinal_S53 {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Int
   fun x t ht hqx => sliceSlab_derivative_O3 Hp s Ctime q hP2 hq x t ht hqx
 
 theorem exists_a0_slice_S53 {P : OrientedThreeStage.{u}} (g : P.Metric)
-    (F : GC.Interface.RawSurgery P g) :
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) :
     ∃ a₀ : ℝ, 0 < a₀ ∧ ∀ s : RegularSlice F.observation,
       (∀ x, InFixedHamiltonIveyRegion ((sliceHistoryR_O3 F s).initialMetric 0) a₀ x) ∧
       ∀ x, -3 / a₀ ≤ metricScalarAt ((sliceHistoryR_O3 F s).initialMetric 0) x := by
@@ -67,4 +56,4 @@ theorem exists_a0_slice_S53 {P : OrientedThreeStage.{u}} (g : P.Metric)
   refine ⟨a₀, ha₀, fun s => ?_⟩
   exact hi (F.tower.history (sliceIndexR_O3 F s)).toHistory (F.observation.initial _)
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

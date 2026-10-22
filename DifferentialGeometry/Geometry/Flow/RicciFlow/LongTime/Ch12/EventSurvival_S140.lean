@@ -1,31 +1,22 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventProtectedBalls
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventData
 
-/-!
-# CH12-S140, group 1a: forward survival of a TERMINAL ball through one event
-
-`terminal_ball_survives_S140`: if the closed output ball `B̄_out(q,R)` lies in `interior (range oldOutput)` and
-`p` is a regular crossing of `q`, then every point of the closed TERMINAL ball `B̄_term(p,r)`, `r < R`, is a regular
-crossing whose image lies in `B̄_out(q,r)` (the survivor chart `F.symm` is an isometry of the balls).  This is the
-forward direction needed for `hsurv` (B): no clopen argument is required, only `EventProtectedBalls`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Riemannian
+  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Riemannian
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
 section helper
 
 open Filter
-open scoped Topology
+open scoped _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -34,7 +25,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   {N : Type*} [TopologicalSpace N] [ChartedSpace G N] [IsManifold J ∞ N]
 
-/-- Local copy of the private `inner_symm_of_partialDiffeomorph_inner` of `EventProtectedBalls`. -/
 private theorem inner_symm_S140
     (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric J N)
     (Φ : PartialDiffeomorph I J M N ∞)
@@ -102,4 +92,4 @@ theorem terminal_ball_survives_S140 {P Q : OrientedThreeStage.{u}} {a s : ℝ}
   have h2 : F (F.symm y) = y := F.right_inv' hyt
   exact (congrArg (fun z => E.RegularCrossing (F.symm y).val z) h2).mp hc
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

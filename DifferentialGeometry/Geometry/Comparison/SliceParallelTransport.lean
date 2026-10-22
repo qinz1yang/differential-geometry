@@ -32,8 +32,6 @@ variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
   [T2Space (TangentBundle I M)]
 
-
-
 omit [T2Space (TangentBundle I M)] in
 theorem eventually_intrinsicGeodesic_mem_maxSliceLocus
     {g : SmoothRiemannianMetric I M} (hEnorm : IsMetricNorm (I := I) g)
@@ -83,8 +81,6 @@ theorem eventually_intrinsicGeodesic_mem_maxSliceLocus
   · exact hfwd s ⟨hs0, hs.2⟩
   · have hmem := hbwd (-s) ⟨by linarith, by linarith [hs.1]⟩
     rwa [intrinsicGeodesic_neg, neg_neg] at hmem
-
-
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M]
   [ConnectedSpace M] [RiemannianBundle (fun x : M => TangentSpace I x)]
@@ -168,8 +164,6 @@ theorem hessFun_apply_eq_zero_of_mem_sliceTangent
   rw [hzero _ ha, hzero _ hb, ← hsymm] at key
   linarith
 
-
-
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
   [SigmaCompactSpace M] [ConnectedSpace M]
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
@@ -241,8 +235,6 @@ theorem hasDerivAt_inner_gradFun_of_parallel
   rw [hpar] at h
   simpa using h
 
-
-
 theorem eq_zero_of_norm_deriv_le_mul_norm {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] {y y' : ℝ → F} {a b K t₁ : ℝ}
     (hy : ∀ t ∈ Icc a b, HasDerivAt y (y' t) t)
@@ -285,15 +277,12 @@ theorem eq_zero_of_norm_deriv_le_mul_norm {F : Type*} [NormedAddCommGroup F]
   · exact hbackward t ⟨ht.1, hle⟩
   · exact hforward t ⟨hlt.le, ht.2⟩
 
-
-
 structure IsSliceDefiningFamilyOn (g : SmoothRiemannianMetric I M) (C : Set M)
     {m : ℕ} (F : Fin m → M → ℝ) (W : Set M) : Prop where
 
   isOpen : IsOpen W
 
   contMDiff : ∀ i : Fin m, ContMDiff I 𝓘(ℝ, ℝ) ∞ (F i)
-
 
   locallyConstant : ∀ z ∈ W, z ∈ maxSliceLocus I C → ∀ i : Fin m,
     ∀ᶠ z' in 𝓝 z, z' ∈ maxSliceLocus I C → F i z' = F i z
@@ -316,8 +305,6 @@ def sliceGram (g : SmoothRiemannianMetric I M) {m : ℕ} (F : Fin m → M → �
 def HasSliceDefiningFamilies (g : SmoothRiemannianMetric I M) (C : Set M) : Prop :=
   ∀ x ∈ maxSliceLocus I C, ∃ (m : ℕ) (F : Fin m → M → ℝ) (W : Set M),
     x ∈ W ∧ IsSliceDefiningFamilyOn (I := I) g C F W
-
-
 
 omit [T2Space (TangentBundle I M)] in
 private theorem forall_mem_sliceTangent_of_gram_bound
@@ -707,8 +694,6 @@ private theorem exists_local_sliceTangent_iff
   · intro h; exact hcore t ht' h t₀ ht₀'
   · intro h; exact hcore t₀ ht₀' h t ht'
 
-
-
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
   [IsManifold I ∞ M] [SigmaCompactSpace M] [ConnectedSpace M]
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
@@ -816,8 +801,6 @@ private theorem forall_mem_sliceTangent_of_hasFamilies
   intro t ht
   have hmem : (⟨t, ht⟩ : ↥(Icc a b)) ∈ T := by rw [huniv]; exact Set.mem_univ _
   exact hmem
-
-
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
   [IsManifold I ∞ M] [SigmaCompactSpace M] [ConnectedSpace M]
@@ -975,8 +958,6 @@ theorem hasSliceDefiningFamilies_of_totallyConvex
     simp only [hcoord] at hj
     rw [Finset.sum_ite_eq' Finset.univ j cf] at hj
     simpa using hj
-
-
 
 omit [T2Space (TangentBundle I M)] in
 theorem hasSliceParallelTransport_of_hasSliceDefiningFamilies

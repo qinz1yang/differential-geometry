@@ -2,22 +2,6 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFol
 import DifferentialGeometry.Tensor.LinearAlgebra.ComplexDeterminant
 import DifferentialGeometry.Compat.Ch567.Tensor.LinearAlgebra.ComplexDeterminant
 
-/-!
-# The branched model at a cone vertex
-
-Lane A4, tier 1 (design `docs/geometrization/handoffs/20261004-design-a4-cone-fold.md`, §0 (i),
-§5). At the vertex `v₁` of a `ConeShape` with `θ₁ = π/p` the fold is prescribed to be
-`coneApexOne σ p z = 3/2 + ω^p/2`, `ω = coneDisc v₁ z`; at a cone vertex `v₂` with `θ₂ = π/q` it
-is `coneApexTwo σ q z = -3/2 - ω₂^q/2`. These are the base maps of the filled carrier's cone
-chart `conePoint (3ω, 1) = 3/2 + ω^p/2` (`SF/FilledCarrier.lean:77`) and of the seam model of
-`SF/BlockCharts.lean`. Both are holomorphic on the upper half-plane, so their real Jacobian is
-`|f'|²` (`det_fderiv_of_hasDerivAt`), positive off the vertex and zero at it (the branched
-point, review 9 §3.1). The wall reflections through the vertex act by `ω ↦ ω̄` and
-`ω ↦ e^{2iθ} ω̄`, so `p θ₁ = π` gives the wall identities `f ∘ refl = conj ∘ f` on the whole
-upper half-plane (`coneApexOne_refl_one`, `coneApexOne_refl_two`), and the models are invariant
-under the rotation `refl 1 ∘ refl 2` about the vertex, which is `ω ↦ e^{-2iθ₁} ω`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -25,7 +9,7 @@ noncomputable section
 open Complex
 open scoped ComplexConjugate ContDiff
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 theorem det_fderiv_of_hasDerivAt {f : ℂ → ℂ} {z d : ℂ} (h : HasDerivAt f d z) :
     (fderiv ℝ f z).det = normSq d := by
@@ -119,4 +103,4 @@ theorem det_fderiv_coneApexOne_pos {p : ℕ} (hp : p ≠ 0) {z : ℂ} (hz : 0 < 
 
 end ConeShape
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

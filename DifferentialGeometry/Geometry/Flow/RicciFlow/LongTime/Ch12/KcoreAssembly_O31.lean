@@ -1,38 +1,26 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.KcoreRecentre_O31
 
-/-!
-# CH12-O31, group 2: assembly of the K-core from the remaining KL70.2 core (`[FROZEN] CH12-O31` G2)
-
-* `hNoEscPos_O31`: the `hNoEscPos` binder of `hNoEsc_of_pos_O29` (verbatim) from `hStrong` and
-  `hKL` = `hNoEscPos` with the re-centred witness supply of `exists_recentred_witness_O31` as one
-  extra premise (inserted after `1 / 4 ≤ ρ →`).  `hKL` is the remaining KL70.2 core ((a') local
-  limit, (b) cone, (c) strong-neck exclusion), `[FROZEN] CH12-O31` "需 lane".
-* `hcore_O31`: the K-core binder `hcore` of `hKcan_v2_of_branchesA_O23` (verbatim) =
-  `hcore_of_noEscape_O29 Hp capPt (hNoEsc_of_pos_O29 Hp capPt hStrong (hNoEscPos_O31 …))`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Topology
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian Set Filter
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Perelman
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff ENNReal NNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {δ : ℝ → ℝ}
 
-/-- **`hNoEscPos` from the KL70.2 core with re-centred witnesses** (`[FROZEN] CH12-O31` G2). -/
-theorem hNoEscPos_O31 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
+theorem hNoEscPos_O31 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (capPt : ℝ → ∀ s : RegularSlice F.observation, s.stage.Carrier → Prop)
     (hStrong : ∃ T : ℝ, ∀ s : RegularSlice F.observation, T ≤ s.time →
       ∀ x : s.stage.Carrier,
@@ -115,9 +103,7 @@ theorem hNoEscPos_O31 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
   exact hKL A hA s y z ρ htime hneck hRy hcap hρ0 hρA hzA hratio hbdd hesc hρ
     ⟨κ, hκ, hsup s y z ρ htime hneck hRy hratio hesc⟩
 
-/-- **The K-core** (`hcore` of `hKcan_v2_of_branchesA_O23`, verbatim) from `hStrong` and the
-KL70.2 core `hKL` (`[FROZEN] CH12-O31` G2). -/
-theorem hcore_O31 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
+theorem hcore_O31 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (capPt : ℝ → ∀ s : RegularSlice F.observation, s.stage.Carrier → Prop)
     (hStrong : ∃ T : ℝ, ∀ s : RegularSlice F.observation, T ≤ s.time →
       ∀ x : s.stage.Carrier,
@@ -184,4 +170,4 @@ theorem hcore_O31 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
   hcore_of_noEscape_O29 Hp capPt
     (hNoEsc_of_pos_O29 Hp capPt hStrong (hNoEscPos_O31 Hp capPt hStrong hKL))
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

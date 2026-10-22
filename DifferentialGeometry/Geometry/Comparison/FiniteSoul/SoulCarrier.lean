@@ -1,26 +1,6 @@
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulCarrierEuler
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulCarrierCurvatureApplications
 
-/-!
-# LFR47: the smooth soul-flow carrier (lane CMS3-CARRIER2, group G4b)
-
-Frozen interface `finiteSoul_transportedCarrier` (`build-logs/scratch/D-CMS3/FiniteSoulThreeInterfaces.lean`
-:615–641; review §13, dispositions D6/D9). For the soul's smooth Riemannian normal bundle
-`V → B` (model `EB × F`), a `C^{r−2}` diffeomorphism `e : TotalSpace F V → M` (`5 ≤ r`) and a field
-`X` with LFR46's ray identification:
-
-1. `X` lifts to a SMOOTH field `Xhat = prof(|w|) ∂_{|w|}` on the total space with `de ∘ Xhat = X ∘ e`
-   (`exists_smooth_carrierLift`, SoulCarrierEuler.lean);
-2. in the carrier transported along `e`, the UNCHANGED metric `g` read at any order
-   `2 ≤ m' ≤ r − 3` has `sec ≥ 0` (`finiteSoul_transportedCarrier_sectional_nonneg`, cross-model
-   curvature transfer, SoulCarrierCurvature.lean).
-
-Proved form: the frozen statement minus the hypotheses its proof does not use
-(`[CompactSpace B]`, `[T2Space B]`, `hdimE`; the ambient metric-space/Riemannian instances of `M`
-are not needed either). The verbatim frozen statement is an `example` in
-SoulCarrierApplications.lean.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -36,7 +16,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-/-- `5 ≤ r` makes the `C^{r−2}` order nonzero. -/
 theorem sub_two_ne_zero_of_five_le {r : ℕ∞} (hr : 5 ≤ r) : ((r - 2 : ℕ∞) : ℕ∞ω) ≠ 0 := by
   have h3 := three_le_sub_two_of_five_le hr
   intro h0
@@ -44,8 +23,6 @@ theorem sub_two_ne_zero_of_five_le {r : ℕ∞} (hr : 5 ≤ r) : ((r - 2 : ℕ�
   rw [h0] at h3
   exact absurd h3 (by decide)
 
-/-- **LFR47** (`5 ≤ r`): the smooth lift `Xhat` of the soul-flow field and `sec ≥ 0` of the
-unchanged metric in the carrier transported along `e`. -/
 theorem finiteSoul_transportedCarrier {r : ℕ∞}
     {EB : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB] [FiniteDimensional ℝ EB]
     {B : Type*} [TopologicalSpace B] [ChartedSpace EB B] [IsManifold 𝓘(ℝ, EB) ∞ B]

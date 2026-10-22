@@ -3,18 +3,12 @@ import DifferentialGeometry.Geometry.Thurston.FlatTorusCoords
 import Mathlib.Algebra.Module.ZLattice.Basic
 import Mathlib.Topology.Connected.TotallyDisconnected
 
-/-!
-Actual affine group elements preserve the fibres of the periodic map of their full translation
-basis. They therefore induce smooth torus homeomorphisms with a literal equivariance equation.
-The kernel is exactly the translation kernel, proved using the actual discrete integer lattice.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Module Submodule DifferentialGeometry.Topology.Manifold
-open GC.GraphManifold.FlatTorus
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FlatTorus
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.FlatSurface

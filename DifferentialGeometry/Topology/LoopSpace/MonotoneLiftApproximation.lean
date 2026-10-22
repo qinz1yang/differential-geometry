@@ -2,17 +2,12 @@ import DifferentialGeometry.Topology.LoopSpace.AffineLift
 import DifferentialGeometry.Analysis.Calculus.Periodic.MonotoneLiftApproximation
 import DifferentialGeometry.Topology.Homeomorph.AffinePeriodic
 
-
-
 noncomputable section
 
 open Function
 open scoped ContDiff NNReal
 
 namespace DifferentialGeometry.Topology
-
-
-
 
 theorem exists_affineCircleHomeomorph_approximation {ψ : ℝ → ℝ}
     (hc : Continuous ψ) (hm : Monotone ψ) (hp : ∀ t, ψ (t + 1) = ψ t + 1)

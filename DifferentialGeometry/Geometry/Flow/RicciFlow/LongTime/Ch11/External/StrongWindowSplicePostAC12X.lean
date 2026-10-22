@@ -8,23 +8,6 @@ import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalCross
 import DifferentialGeometry.Geometry.Metric.CylinderRotation
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
 
-/-!
-# Splice post part, geometric core (C12X, S16 `hwin` far branch; O-C12X-S16J G2)
-
-Tools for the post-surgery comparison of the far-early branch of `hwin` (G4e-post):
-
-* `isLocalDiffeomorph_codRestrict_C12X`: a local diffeomorphism with values in an open set is a
-  local diffeomorphism into that open set.
-* `cylIso_C12X e a σ`: the cylinder isometry `(ω, z) ↦ (e ω, a + σ z)` (`σ² = 1`), which preserves
-  every slice of the shrinking cylinder (`localPullMetric_cylFam_cylIso_C12X`).
-* `exists_far_window_cylinder_close_C12X`: on the band `S² × (-(L+1), L+1)`, the radial chart
-  `(ω, z) ↦ (‖x‖ + z) • rot_x ω` into a standard cap window pulls back every window metric which is
-  `C^p`-close to a standard solution at time `T ∈ [0, Θ]` (reference: the initial metric) to a
-  metric close to the cylinder `cylFam T` with itself as reference; uniformly in the standard
-  solution, `T`, and `‖x‖ ≥ D₁` (G4d + `exists_uniform_standard_metric_deriv_norm_reference_bound`
-  + `metric_deriv_norm_reference_change_le` twice).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -32,11 +15,11 @@ noncomputable section
 open Set Function TopologicalSpace
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 private local instance s16j_sphereDimA :
     Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
@@ -58,7 +41,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   {N : Type*} [TopologicalSpace N] [ChartedSpace G N]
 
-/-- A local diffeomorphism with values in an open set is a local diffeomorphism into it. -/
 theorem isLocalDiffeomorph_codRestrict_C12X (O : Opens N) {f : M → N}
     (hf : IsLocalDiffeomorph I J ∞ f) (hO : ∀ x, f x ∈ O) :
     IsLocalDiffeomorph I J ∞ (fun x => (⟨f x, hO x⟩ : O)) := by
@@ -82,7 +64,6 @@ end CodRestrict
 
 section CylinderIsometry
 
-/-- The cylinder isometry `(ω, z) ↦ (e ω, a + σ z)`, `σ² = 1`. -/
 def cylIso_C12X (e : EuclideanSpace ℝ (Fin 3) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 3)) (a σ : ℝ)
     (hσ : σ ^ 2 = 1) : SpatialNeckCylinder ≃ₘ⟮SpatialNeckCylinderModel, SpatialNeckCylinderModel⟯
       SpatialNeckCylinder :=
@@ -116,7 +97,6 @@ private theorem s16j_round_inv (e : EuclideanSpace ℝ (Fin 3) ≃ₗᵢ[ℝ] Eu
   rw [roundMetric_inner, roundMetric_inner, mfderiv_incl_sphereDiffeo,
     mfderiv_incl_sphereDiffeo, e.inner_map_map]
 
-/-- The cylinder isometries preserve every slice of the shrinking cylinder. -/
 theorem localPullMetric_cylFam_cylIso_C12X {τ : ℝ} (hτ : τ < 1)
     (e : EuclideanSpace ℝ (Fin 3) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 3)) (a σ : ℝ)
     (hσ : σ ^ 2 = 1) :
@@ -136,12 +116,11 @@ end CylinderIsometry
 
 section FarWindow
 
-open DifferentialGeometry.PDE.RicciFlow.StandardCap in
-/-- The band `S² × (-(L + 1), L + 1)` of the cylinder. -/
+open DifferentialGeometry.RicciFlow.StandardCap in
 def cylBand_C12X (L : ℝ) : Opens SpatialNeckCylinder :=
   ⟨univ ×ˢ Ioo (-(L + 1)) (L + 1), isOpen_univ.prod isOpen_Ioo⟩
 
-open DifferentialGeometry.PDE.RicciFlow.StandardCap in
+open DifferentialGeometry.RicciFlow.StandardCap in
 private theorem s16j_far_window_core {Θ : ℝ} (hΘ0 : 0 ≤ Θ) (hΘ : Θ < 1) (p : ℕ)
     {ε₁ : ℝ} (hε₁ : 0 < ε₁) (L : ℝ) :
     ∃ εc : ℝ, 0 < εc ∧ ∃ D₁ : ℝ, 0 < D₁ ∧
@@ -250,12 +229,7 @@ private theorem s16j_far_window_core {Θ : ℝ} (hΘ0 : 0 ≤ Θ) (hΘ : Θ < 1)
     CV (localPullMetric Qw f hf) p hδA.le hδA1.le hδAdim hδAbud
     (fun y' _ k' hk' => ha y' k' hk') (fun y' _ k' hk' => hc y' k' hk') z (mem_univ _) q hq
 
-open DifferentialGeometry.PDE.RicciFlow.StandardCap in
-/-- **Far window ⇒ cylinder.**  On the band `S² × (-(L+1), L+1)` the radial chart
-`f (ω, z) = (‖x‖ + z) • rot_x ω` into the window `standardCapWindow Dwin` pulls back every window
-metric `g` which is `εc`-close in `C^{max p 2}` to a standard solution at time `T ∈ [0, Θ]`
-(reference: the initial metric) to a metric `ε₁`-close in `C^p` to `cylFam T` (reference:
-`cylFam T`); and the scalar curvature of `g` at `x` is `ε₁`-close to `(1 - T)⁻¹`. -/
+open DifferentialGeometry.RicciFlow.StandardCap in
 theorem exists_far_window_cylinder_close_C12X {Θ : ℝ} (hΘ0 : 0 ≤ Θ) (hΘ : Θ < 1) (p : ℕ)
     {ε₁ : ℝ} (hε₁ : 0 < ε₁) {L : ℝ} (hL : 0 ≤ L) :
     ∃ εc : ℝ, 0 < εc ∧ ∃ D₁ : ℝ, 0 < D₁ ∧
@@ -307,4 +281,4 @@ theorem exists_far_window_cylinder_close_C12X {Θ : ℝ} (hΘ0 : 0 ≤ Θ) (hΘ 
 
 end FarWindow
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

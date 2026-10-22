@@ -2,27 +2,6 @@ import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.Relat
 import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.NormalDerivative
 import DifferentialGeometry.Geometry.Boundary.Manifold.Basic
 
-/-!
-# W3: relative smooth approximation of diffeomorphisms of manifolds with boundary
-
-`exists_smooth_diffeomorph_seq_rel_boundary` (collar form of W1 + W2, with the four clauses of
-the external review §3.2): a `C^k` diffeomorphism `h` (`1 ≤ k`) of compact manifolds with
-boundary (model `𝓡∂ (n + 1)`), already smooth on an open `O ⊇ ∂A`, is the limit of SMOOTH
-diffeomorphisms of manifolds with boundary `Φ j : A ≃ₘ⟮𝓡∂, 𝓡∂⟯ B` which
-(i) agree with `h` on one fixed smaller open `O' ⊇ ∂A` (relative fixedness on a smaller collar),
-(ii) preserve the boundary,
-(iii) have positive inward normal derivative along `∂A` for every defining function of `∂B` and
-every strictly inward field, and
-(iv) converge to `h` chart-wise in `C^k` on compact subsets of chart targets in the interior of the
-half-space.
-
-Assembly: `exists_smooth_seq_rel_chart_tendsto` (relative approximation, fixed on `O'`),
-`eventually_exists_diffeomorph_of_rel_chart_tendsto` (openness relative to the boundary, using that
-`h` is smooth with smooth inverse near `∂A`, `InverseSmooth.lean`), Mathlib's
-`IsLocalDiffeomorphAt.isBoundaryPoint_iff` for (ii), and `pos_mfderiv_comp_of_diffeomorph` (A3-b)
-for (iii).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -41,7 +20,6 @@ variable {n : ℕ}
   {B : Type*} [TopologicalSpace B] [ChartedSpace (EuclideanHalfSpace (n + 1)) B]
   [IsManifold (𝓡∂ (n + 1)) ∞ B]
 
-/-- **W3 (relative boundary form of W1 + W2).** -/
 theorem exists_smooth_diffeomorph_seq_rel_boundary {k : ℕ} (hk : 1 ≤ k)
     (h : A ≃ₘ^k⟮𝓡∂ (n + 1), 𝓡∂ (n + 1)⟯ B) {O : Set A} (hO : IsOpen O)
     (hbO : (𝓡∂ (n + 1)).boundary A ⊆ O)

@@ -5,7 +5,6 @@ set_option autoImplicit false
 
 noncomputable section
 
-
 open Bundle Metric
 open scoped ENNReal Manifold
 

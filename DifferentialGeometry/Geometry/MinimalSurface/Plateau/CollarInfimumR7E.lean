@@ -1,22 +1,6 @@
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ConfinedMorreyR7E
 import DifferentialGeometry.Geometry.Metric.RestrictionDistance
 
-/-!
-# O-MY-R7E G4：`K`-competitor 与 `K°`-competitor 的 infimum 相等
-
-`K`-competitor：`v : C(closedDisk, N)`，像在 `K`（可以碰 `{ρ = −b}`），trace 类 `ι ∘ Γ`，`G`-Lipschitz；
-`K°`-competitor：`w : C(closedDisk, K°)`，trace 类 `Γ`，`G|K°`-Lipschitz。
-
-* (a) 每个 `K`-competitor `v` 经 generic level `c ∈ (−b−δ, −b)` 的 level projection `R_c`
-  （`K` 是 `{ρ ≤ −b}` 的「连通闭」分支 `hKcomp` ⇒ `R_c(K) ⊆ K°`）给出 `K°`-competitor `w`，
-  `A_{G|K°}(w) ≤ A_G(v)`；
-* (b) 每个 `K°`-competitor `w` 经 inclusion 是 `K`-competitor，面积相等；
-* (c) 两个 infimum（`sInf` of area images）相等。
-
-`G|K°`-Lipschitz 由 `G`-Lipschitz 经树里 `exists_mem_nhds_riemannianEDistOf_restrictOpen_eq`
-（`d_{K°} = d_N` 局部）+ `lipschitz_of_local_closedDisk_R7E` 得到。
--/
-
 set_option autoImplicit false
 noncomputable section
 
@@ -31,7 +15,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-/-- `R_c ∘ V` 仍 `G`-Lipschitz（`N` 上；两支粘合 + 局部—整体）。 -/
 theorem lipschitz_collarProj_comp_R7E [T3Space N]
     (X : Cₛ^∞⟮𝓘(ℝ, E); E, (TangentSpace 𝓘(ℝ, E) : N → Type _)⟯)
     (hXc : IsCompact (tsupport (X : (x : N) → TangentSpace 𝓘(ℝ, E) x)))
@@ -82,7 +65,6 @@ theorem lipschitz_collarProj_comp_R7E [T3Space N]
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-/-- 像在开集 `O` 里的 `G`-Lipschitz 盘，其 lift 是 `G|O`-Lipschitz（`d_O = d_N` 局部 + 局部—整体）。 -/
 theorem lipschitz_liftToOpen_R7E [T3Space N] (G : SmoothRiemannianMetric 𝓘(ℝ, E) N)
     (O : TopologicalSpace.Opens N) {V : C(closedDisk, N)} (hVO : Set.range V ⊆ O) {L : ℝ≥0}
     (hV : ∀ z w, riemannianEDistOf G (V z) (V w) ≤ (L : ℝ≥0∞) * edist z w) :
@@ -114,7 +96,6 @@ variable (X : Cₛ^∞⟮𝓘(ℝ, E); E, (TangentSpace 𝓘(ℝ, E) : N → Typ
   (hβeq : ∀ r, a ≤ r → r ≤ b → β r = 1)
 
 include hρ hdρ hβ0 hβ1 hβeq in
-/-- `K` 是 `{ρ ≤ hi}` 的「连通闭」部分（`hKcomp`）⇒ `c < hi` 时 `R_c(K) ⊆ interior K`。 -/
 theorem collarProj_mem_interior_of_mem_R7E {K : Set N} (hKcl : IsClosed K) {hi : ℝ}
     (hhib : hi ≤ b) (hKρ : K ⊆ {x | ρ x ≤ hi}) (hfr : frontier K ⊆ {x | ρ x = hi})
     (hKcomp : ∀ S : Set N, IsPreconnected S → S ⊆ {x | ρ x ≤ hi} → (S ∩ K).Nonempty → S ⊆ K)
@@ -152,7 +133,6 @@ theorem collarProj_mem_interior_of_mem_R7E {K : Set N} (hKcl : IsClosed K) {hi :
 
 end Component
 
-/-- **G4**：`K`-competitor 与 `K°`-competitor 的 infimum 相等（以及两向的逐个比较）。 -/
 theorem inf_K_eq_inf_Ko_R7E [T3Space N] (G : SmoothRiemannianMetric 𝓘(ℝ, E) N)
     {ρ : N → ℝ} (hρ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ ρ) {b δ η : ℝ} (hδ : 0 < δ) (hη : 0 < η)
     (hcpt : IsCompact {x | ρ x ≤ -b + η})
@@ -182,7 +162,6 @@ theorem inf_K_eq_inf_Ko_R7E [T3Space N] (G : SmoothRiemannianMetric 𝓘(ℝ, E)
     fun c hc θ => collarProj_of_le_R7E X hXc (by
       change ρ (Γ θ : N) ≤ c
       linarith [hΓρ θ])
-  -- (a)
   have hA : ∀ v ∈ SK, ∃ w ∈ SKo,
       riemannianDiskArea (G.restrictOpen Ko) w ≤ riemannianDiskArea G v := by
     rintro v ⟨hvK, hvt, L, hvL⟩
@@ -213,7 +192,6 @@ theorem inf_K_eq_inf_Ko_R7E [T3Space N] (G : SmoothRiemannianMetric 𝓘(ℝ, E)
     change riemannianDiskArea G (collarProj_R7E X hXc ρ c ∘ v) ≤ _
     exact riemannianDiskArea_collarProj_le_R7E X hXc G hρ hdρ hβ0 hβ1 hβeq hperp
       (by linarith [hc.1]) hc.1.le hhib hlie hvL (fun z => hKρ (hvK ⟨z, rfl⟩)) hnull
-  -- (b)
   have hB : ∀ w ∈ SKo, ι.comp w ∈ SK ∧
       riemannianDiskArea G (ι.comp w) = riemannianDiskArea (G.restrictOpen Ko) w := by
     rintro w ⟨hwt, L, hwL⟩
@@ -223,7 +201,6 @@ theorem inf_K_eq_inf_Ko_R7E [T3Space N] (G : SmoothRiemannianMetric 𝓘(ℝ, E)
       exact interior_subset (show ((w z : Ko) : N) ∈ interior K by rw [← hKo]; exact (w z).2)
     · exact (riemannianDiskArea_restrictOpen G Ko w).symm
   refine ⟨hA, hB, ?_⟩
-  -- (c)
   have hbddK : BddBelow ((fun v : C(closedDisk, N) => riemannianDiskArea G v) '' SK) :=
     ⟨0, by rintro _ ⟨v, -, rfl⟩; exact riemannianDiskArea_nonneg G v⟩
   have hbddKo : BddBelow ((fun w : C(closedDisk, Ko) =>

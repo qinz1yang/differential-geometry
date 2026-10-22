@@ -10,7 +10,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Manifold Filter Set DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
@@ -342,7 +342,6 @@ theorem component0S_covariantEndomorphismAction0S_correction
 
 end Sharp
 
-
 section Main
 
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -518,6 +517,6 @@ theorem exists_mixed_curvature_jet_polynomials (n p q : ℕ) :
     obtain ⟨hd, hcomp⟩ := mixedJetPolynomial_hasDerivWithinAt n p S hS q t ht x basis
     exact ⟨(hd.hasDerivAt (D.regular_mem_nhds ht)).differentiableAt, hcomp⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

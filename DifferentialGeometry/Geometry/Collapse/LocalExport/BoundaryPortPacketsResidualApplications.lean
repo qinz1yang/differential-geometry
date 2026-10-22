@@ -9,18 +9,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSupportRow
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortBlockBudgets
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortRawAlignment
 
-/-!
-# Boundary port (lane B-PORT-A): LocalChartPacketsResidualApplications (circle-stage closure)
-
-GENERATED from
-`DifferentialGeometry/Geometry/Collapse/LocalExport/LocalChartPacketsResidualApplications.lean` by
-`build-logs/scratch/B-PORT-A/gen_circle.py` (engine `portlib2.py`); do
-not edit by hand, re-run the script. Closed family → boundary family (`LocalPacketsOnB` /
-`LocalPacketsOnBF`, complete σ-compact carrier, regional `…On` families, ACTIVE edge `edgeB`); every
-ported declaration `x` ↦ `x_BAUGP` (namespaced `T.m` ↦ `TOn.m_BAUGP`). Substitution table and
-failure points: `build-logs/resume/state-B-PORT-A.md`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -47,29 +35,24 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
   {vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
 
-/-- The model metrics of the zero kind, as a local instance. -/
 local instance instMetricN_CH13CLOSE2_BAUGP
     (L : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         ζ Λz U₁ U₂ Ue₁ Ue₂)
     (a : X) : MetricSpace (L.N a) :=
   L.instMetricN a
 
-/-- The model charts of the zero kind, as a local instance. -/
 local instance instChartedN_CH13CLOSE2_BAUGP
     (L : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         ζ Λz U₁ U₂ Ue₁ Ue₂)
     (a : X) : ChartedSpace E3 (L.N a) :=
   L.instChartedN a
 
-/-- The cone metrics of the zero kind, as a local instance. -/
 local instance instMetricC_CH13CLOSE2_BAUGP
     (L : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         ζ Λz U₁ U₂ Ue₁ Ue₂)
     (a : X) : MetricSpace (L.C a) :=
   L.instMetricC a
 
-/-- **TCP01, circle clause.** At every circle centre `j`, every point `x` of the chart domain
-`B(j, 200ρ(j))` with `|η_j(x)| ≤ 8` lies in `D_j = B(j, 10ρ(j))`. -/
 theorem dist_lt_of_norm_coord_le_BAUGP
     (L : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         ζ Λz U₁ U₂ Ue₁ Ue₂)
@@ -84,9 +67,6 @@ theorem dist_lt_of_norm_coord_le_BAUGP
   have h := (inv_mul_lt_iff₀ (hρ j)).mp h10
   linarith
 
-/-- **TCP01, zero clause.** If the zero-model ball `B(c, r_c)` meets `B(p, 10ρ(p))`, `T ≥ 20` and
-`Λ ≤ 1/20`, then `T/20 ≤ r_c/ρ(p)` (LC62's local comparison at `p`, which the meeting point puts in
-the closed ball `d(c, p) ≤ 10 r_c`). -/
 theorem zero_ratio_of_meets_BAUGP
     (L : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         ζ Λz U₁ U₂ Ue₁ Ue₂)
@@ -122,6 +102,5 @@ theorem zero_ratio_of_meets_BAUGP
   exact L.zero_local_comparison c hc p hcp'
 
 end LocalPacketsOnBF
-
 
 end DifferentialGeometry.Geometry.Collapse

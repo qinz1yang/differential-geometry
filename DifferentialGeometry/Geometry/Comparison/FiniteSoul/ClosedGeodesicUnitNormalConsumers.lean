@@ -1,14 +1,6 @@
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ClosedGeodesicUnitNormal
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ClosedGeodesicTubeConsumers
 
-/-!
-# Consumer of SA6: the circle tube without a prescribed normal field
-
-`exists_unitNormal_and_closedGeodesic_tube_dim_two`: for a closed unit geodesic of a complete
-finite surface (the circle output of S-SHAPE2 / S-SOUL2) a continuous unit normal field exists
-(SA6), and lane CMS-T's frozen S-TUBE statement `exists_closedGeodesic_tube` applies to it.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -29,9 +21,6 @@ attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddC
 
 variable {r : ℕ∞}
 
-/-- **Consumer of SA6.** A closed unit geodesic of a complete finite surface carries a
-continuous unit normal field `ν`, and the normal exponential `(t, h) ↦ exp_{γ t}(h ν t)` is
-injective on `[0, ℓ) × (−ε, ε)`, maps onto `{d_S < ε}` and is calibrated (`d_S = |h|`). -/
 theorem exists_unitNormal_and_closedGeodesic_tube_dim_two
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)

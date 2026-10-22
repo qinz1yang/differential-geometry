@@ -1,7 +1,7 @@
 import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Equivalence.NormEquivalence
 import DifferentialGeometry.Analysis.Sobolev.Manifold.Measure.UniformChartComparison
-open DifferentialGeometry.Geometry.Operator
 
+open DifferentialGeometry.Geometry.Operator
 
 noncomputable section
 

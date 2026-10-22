@@ -1,32 +1,16 @@
 import DifferentialGeometry.Geometry.Thurston.EquivariantRoundMetricA4
 
-/-!
-# Power decay for a nonnegative heat subsolution along a positively curved surface flow
-
-Chapter 7, packet P8, surface lemma U1, route (a), step a5.2 (potential gauge, design D18 (ii′)).
-Along a Ricci flow `S` on `[0, T)` with `T ≤ T*`, let `u ≥ 0` be jointly smooth on `(0, T) × M` with
-`∂ₜ u ≤ Δ u + (2 / (T* - t) - 2 R) u`, and suppose `R · 2 (T* - t) ≥ c`. Then
-`surfaceFlow_le_rpow_of_heat_subsolution`: for every `t₀ ∈ (0, T)` there is `C` with
-`(T* - t)² u(t, x) ≤ C (T* - t)^c` on `[t₀, T)`.
-
-On `[t₀, t]` the potential satisfies `(2 / (T* - s) - 2 R) u ≤ ((2 - c) / (T* - s)) u`, and the
-barrier `K (T* - s)^(c - 2)` solves the linear ODE `b' = ((2 - c) / (T* - s)) b`; the weak maximum
-principle with ODE comparison (`scalar_weak_maximum_principle_ode_compare_subsolution_of_heat_pot`)
-on the shifted interval `[0, t - t₀]` gives `u ≤ b`. Applied to `u = |M|²` for the traceless
-Hessian `M` of the potential, this is the decay `|M|_ĝ ≤ C e^{-c s}` of review 17 §5.2.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Analysis.Parabolic
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open Filter Topology Set
 open scoped Manifold ContDiff
 
-namespace GC.Geometry
+namespace DifferentialGeometry.Geometry
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -160,4 +144,4 @@ theorem surfaceFlow_le_rpow_of_heat_subsolution [Nonempty M]
   change u (t - t₀ + t₀) x ≤ K₁ * (Tst - t₀ - (t - t₀)) ^ (c - 2) at h
   rwa [sub_add_cancel, show Tst - t₀ - (t - t₀) = Tst - t by ring] at h
 
-end GC.Geometry
+end DifferentialGeometry.Geometry

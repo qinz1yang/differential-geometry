@@ -7,27 +7,11 @@ noncomputable section
 open Set DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace GC.LongTime.Ch12
-
-/-!
-# CH12-CX10: a fixed canonical volume deficit
-
-This is the independent geometric input of review CH12-R2 Q4(b), adopted in
-D-R2-6. The smallness condition is explicit: eps ≤ 1/100. The constants are
-A = 2 max(C1,1) + 30 max(C2,1) and eta = 1/2, chosen before the manifold and
-the witness. A negative plane anywhere in the same connected component
-excludes both whole-component alternatives; round positivity is proved in
-CanonicalRoundPositive_CX10 from the comparison's first two derivatives.
-
-For a cap, the neck center is the image of (nk.center,0) under the actual
-tube map supplied by capTubeHasNeckChart. It therefore lies in the witness
-domain. The witness's inside_ball and scalar_bounds control the displacement
-and the change of scalar-curvature scale, respectively. No KL83.1 input is used.
--/
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -35,7 +19,6 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
   {g : SmoothRiemannianMetric I3 M} {eps C1 C2 : ℝ} {q : M}
 
-/-- Convert a lower scalar comparison to an upper bound for a fixed neck radius. -/
 theorem canonical_neck_radius_le_CX10 (W : SpatialCanonicalWitness g eps C1 C2 q)
     {z : M} (hz : z ∈ W.domain.carrier) (hRz : 0 < metricScalarAt g z) :
     30 / Real.sqrt (metricScalarAt g z) ≤
@@ -60,7 +43,6 @@ theorem canonical_neck_radius_le_CX10 (W : SpatialCanonicalWitness g eps C1 C2 q
   apply (div_le_div_iff₀ (Real.sqrt_pos.mpr hRz) (Real.sqrt_pos.mpr W.Q_pos)).mpr
   nlinarith
 
-/-- The cap tube supplies a nearby genuine spatial neck, with a controlled scale. -/
 theorem canonical_cap_neck_CX10 (W : SpatialCanonicalWitness g eps C1 C2 q)
     (hchart : W.capTubeHasNeckChart eps)
     (cap : SpatialLocalCap g eps q W.domain.carrier)
@@ -101,7 +83,6 @@ theorem canonical_cap_neck_CX10 (W : SpatialCanonicalWitness g eps C1 C2 q)
         (div_nonneg (by norm_num) (Real.sqrt_nonneg _))]
     _ ≤ _ := ENNReal.ofReal_le_ofReal htotal
 
-/-- Fixed volume deficit, with explicit constants and an ambient extended-distance buffer. -/
 theorem canonical_volume_deficit_explicit_CX10
     (W : SpatialCanonicalWitness g eps C1 C2 q)
     (heps : eps ≤ 1 / 100) (hchart : W.capTubeHasNeckChart eps)
@@ -131,8 +112,6 @@ theorem canonical_volume_deficit_explicit_CX10
   | round whole data =>
     exact (canonical_round_excluded_CX10 W heps hneg whole data).elim
 
-/-- The real-distance formulation of the same buffer; finiteness comes from the
-extended-distance estimate, so no connectedness of the ambient manifold is assumed. -/
 theorem canonical_volume_deficit_metricDistance_CX10
     (W : SpatialCanonicalWitness g eps C1 C2 q)
     (heps : eps ≤ 1 / 100) (hchart : W.capTubeHasNeckChart eps)
@@ -152,8 +131,6 @@ theorem canonical_volume_deficit_metricDistance_CX10
     ENNReal.toReal_ofReal (div_nonneg hA.le (Real.sqrt_nonneg _))] at h
   exact ⟨z, b, hb, h, hv⟩
 
-/-- CH12-R2 Q4(b): the canonical deficit constants are chosen before the manifold,
-the point, and the canonical witness. They do not depend on a noncollapsing parameter. -/
 theorem canonical_volume_deficit_R2 (eps C1 C2 : ℝ) (heps : eps ≤ 1 / 100) :
     ∃ A_can η_can : ℝ, 0 < A_can ∧ 0 < η_can ∧ η_can < 1 ∧
       ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
@@ -173,4 +150,4 @@ theorem canonical_volume_deficit_R2 (eps C1 C2 : ℝ) (heps : eps ≤ 1 / 100) :
     simpa only [show (1 : ℝ) - 1 / 2 = 1 / 2 by norm_num] using
       canonical_volume_deficit_explicit_CX10 W heps hchart hneg
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

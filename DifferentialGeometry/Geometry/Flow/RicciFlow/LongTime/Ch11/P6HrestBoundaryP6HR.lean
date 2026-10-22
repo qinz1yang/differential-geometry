@@ -1,23 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6NormalizeHIP6X2
 
-/-!
-# hrest 的有损边界支按位置重分（O-CH11-HREST G2，后缀 `_P6HR`）
-
-P6SEL2 `hPN_of_pureClass_lateHI_P6X2` 的 `hrest`（与 P6SEL3 G4 的 `hrestS`，前缀多种子小曲率）的第二支
-`∀ k, ¬ ∃ spatial witness` 丢了位置（来自 `exists_strictMono_interior_or_boundary_P6S`）。前缀里已有
-`hsel : ¬Good`，故该支是冗余信息：本文件按位置**重新四分**（`exists_strictMono_position_P6S`）并证出
-* event 内部子类 ⇒ 下标平移 `ψ (k+1)` 后交 event 支 `hev`（`k+1 < R`）；final 内部子类 ⇒ `hfinal`；
-* stage 时刻子类：`time 0 = 0 < 1 ≤ aSeed ≤ σ` 排除 `m = 0` ⇒ `σ = time i.succ`
-  （`exists_succ_of_eq_time_P6HR`）⇒ `hstage`；
-* 视界子类：再二分（`exists_strictMono_or_P6HR`）——`time last = horizon`（seam）⇒ 落回 stage 子类；
-  `time last < horizon = σ`（final slab 闭端点）⇒ `hhor`。
-显式 binder（**PROVISIONAL**）只剩带完整位置的 **`hstage`**（`σ k = time (i k).succ`）与 **`hhor`**
-（`time last < horizon ∧ σ k = horizon`）；`hev` / `hfinal` 由 P6SEL2 `eventBranch_lateHI_P6X2` 与本车道 G1
-`finalBranch_lateHI_P6HR` 供给（G3 组装）。repair target 见
-docs/geometrization/chapter8/design-C11-hrest-20261007.md §3。
-陈述由 build-logs/scratch/O-CH11-HREST/mk_g2.py 从 `hrest` binder 文本生成。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -25,19 +7,18 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
 namespace ObservedHistory
 
-/-- 二分鸽笼：任意 `P : ℕ → Prop` 有严格单调子列整条满足 `P` 或整条满足 `¬P`。 -/
 theorem exists_strictMono_or_P6HR (P : ℕ → Prop) :
     ∃ φ : ℕ → ℕ, StrictMono φ ∧ ((∀ k, P (φ k)) ∨ ∀ k, ¬ P (φ k)) := by
   by_cases h : (Set.ofPred P).Infinite
@@ -51,7 +32,6 @@ theorem exists_strictMono_or_P6HR (P : ℕ → Prop) :
   exact ⟨Nat.nth fun k => ¬ P k, Nat.nth_strictMono h',
     Or.inr fun k => Nat.nth_mem_of_infinite h' k⟩
 
-/-- stage 时刻 `s = time m` 且 `0 < s` ⇒ `m` 是某个 event 的 `succ`（`time 0 = 0`）。 -/
 theorem exists_succ_of_eq_time_P6HR (H : ObservedHistory.{u}) {s : ℝ} (hs : 0 < s)
     {m : Fin (H.eventCount + 1)} (h : s = H.time m) :
     ∃ i : Fin H.eventCount, s = H.time i.succ := by
@@ -60,9 +40,8 @@ theorem exists_succ_of_eq_time_P6HR (H : ObservedHistory.{u}) {s : ℝ} (hs : 0 
     linarith
   · exact ⟨i, h⟩
 
-/-- **`hrest`（P6SEL2 形）⇐ event 支 + final 支 + `hstage` + `hhor`**：见文件头。 -/
 theorem hrest_of_branches_P6HR {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     (hev :
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
@@ -253,9 +232,9 @@ theorem hrest_of_branches_P6HR {P : OrientedThreeStage.{u}} {g : P.Metric}
     intro φ hφ hcls'
     have hφt := hφ.tendsto_atTop
     have hTc' : ∀ k : ℕ, (k : ℝ) + 1 ≤ c (φ k) * (Tn (φ k) : ℝ) := fun k =>
-      (GC.LongTime.Ch11.natCast_succ_le_of_strictMono_P6X hφ k).trans (hTc (φ k))
+      (DifferentialGeometry.RicciFlow.LongTime.natCast_succ_le_of_strictMono_P6X hφ k).trans (hTc (φ k))
     have hRr' : ∀ k : ℕ, (k : ℝ) + 1 ≤ R (φ k) := fun k =>
-      (GC.LongTime.Ch11.natCast_succ_le_of_strictMono_P6X hφ k).trans (hRr (φ k))
+      (DifferentialGeometry.RicciFlow.LongTime.natCast_succ_le_of_strictMono_P6X hφ k).trans (hRr (φ k))
     rcases hcls' with ⟨hev', hlt⟩ | hfin' | hst | hho
     · exact hev
         (fun k => ind (φ k)) (fun k => c (φ k)) (fun k => hc (φ k)) (fun k => Tn (φ k))
@@ -300,7 +279,7 @@ theorem hrest_of_branches_P6HR {P : OrientedThreeStage.{u}} {g : P.Metric}
       hψ.comp fun a b hab => Nat.add_lt_add_right hab 1
     refine key (fun k => ψ (k + 1)) hs (Or.inl ⟨fun k => h (k + 1), fun k => ?_⟩)
     have hk : ((k + 1 : ℕ) : ℝ) + 1 ≤ R (ψ (k + 1)) :=
-      (GC.LongTime.Ch11.natCast_succ_le_of_strictMono_P6X hψ (k + 1)).trans
+      (DifferentialGeometry.RicciFlow.LongTime.natCast_succ_le_of_strictMono_P6X hψ (k + 1)).trans
         (hRr (ψ (k + 1)))
     have hstep : (k : ℝ) + 1 < ((k + 1 : ℕ) : ℝ) + 1 := by
       rw [Nat.cast_add, Nat.cast_one]
@@ -321,9 +300,8 @@ theorem hrest_of_branches_P6HR {P : OrientedThreeStage.{u}} {g : P.Metric}
         (h (φ k)).trans (le_antisymm (not_lt.mp (h' k)) hle)
       exact (Kh (ψ (φ k))).exists_succ_of_eq_time_P6HR (hσpos (ψ (φ k))) heq
 
-/-- **`hrestS`（P6SEL3 G4 形，前缀带种子小曲率）⇐ 四支**：同 `hrest_of_branches_P6HR`。 -/
 theorem hrestS_of_branches_P6HR {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     (hev :
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
@@ -332,7 +310,7 @@ theorem hrestS_of_branches_P6HR {P : OrientedThreeStage.{u}} {g : P.Metric}
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
@@ -368,7 +346,7 @@ theorem hrestS_of_branches_P6HR {P : OrientedThreeStage.{u}} {g : P.Metric}
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
@@ -404,7 +382,7 @@ theorem hrestS_of_branches_P6HR {P : OrientedThreeStage.{u}} {g : P.Metric}
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
@@ -439,7 +417,7 @@ theorem hrestS_of_branches_P6HR {P : OrientedThreeStage.{u}} {g : P.Metric}
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
@@ -474,7 +452,7 @@ theorem hrestS_of_branches_P6HR {P : OrientedThreeStage.{u}} {g : P.Metric}
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
@@ -519,9 +497,9 @@ theorem hrestS_of_branches_P6HR {P : OrientedThreeStage.{u}} {g : P.Metric}
     intro φ hφ hcls'
     have hφt := hφ.tendsto_atTop
     have hTc' : ∀ k : ℕ, (k : ℝ) + 1 ≤ c (φ k) * (Tn (φ k) : ℝ) := fun k =>
-      (GC.LongTime.Ch11.natCast_succ_le_of_strictMono_P6X hφ k).trans (hTc (φ k))
+      (DifferentialGeometry.RicciFlow.LongTime.natCast_succ_le_of_strictMono_P6X hφ k).trans (hTc (φ k))
     have hRr' : ∀ k : ℕ, (k : ℝ) + 1 ≤ R (φ k) := fun k =>
-      (GC.LongTime.Ch11.natCast_succ_le_of_strictMono_P6X hφ k).trans (hRr (φ k))
+      (DifferentialGeometry.RicciFlow.LongTime.natCast_succ_le_of_strictMono_P6X hφ k).trans (hRr (φ k))
     rcases hcls' with ⟨hev', hlt⟩ | hfin' | hst | hho
     · exact hev
         (fun k => ind (φ k)) (fun k => c (φ k)) (fun k => hc (φ k)) (fun k => Tn (φ k))
@@ -566,7 +544,7 @@ theorem hrestS_of_branches_P6HR {P : OrientedThreeStage.{u}} {g : P.Metric}
       hψ.comp fun a b hab => Nat.add_lt_add_right hab 1
     refine key (fun k => ψ (k + 1)) hs (Or.inl ⟨fun k => h (k + 1), fun k => ?_⟩)
     have hk : ((k + 1 : ℕ) : ℝ) + 1 ≤ R (ψ (k + 1)) :=
-      (GC.LongTime.Ch11.natCast_succ_le_of_strictMono_P6X hψ (k + 1)).trans
+      (DifferentialGeometry.RicciFlow.LongTime.natCast_succ_le_of_strictMono_P6X hψ (k + 1)).trans
         (hRr (ψ (k + 1)))
     have hstep : (k : ℝ) + 1 < ((k + 1 : ℕ) : ℝ) + 1 := by
       rw [Nat.cast_add, Nat.cast_one]
@@ -589,4 +567,4 @@ theorem hrestS_of_branches_P6HR {P : OrientedThreeStage.{u}} {g : P.Metric}
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

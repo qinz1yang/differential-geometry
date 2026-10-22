@@ -2,22 +2,6 @@ import DifferentialGeometry.Topology.Manifold.DiskModelChartExtension
 import DifferentialGeometry.Topology.Manifold.ClosedBall
 import Mathlib.Geometry.Manifold.Instances.Icc
 
-/-!
-# FC39 GROUP G, RIMBOX route B (sheet §3 K3, step B1): the axial coordinate of an interval component
-
-Lane FC39-G-RIMBOX. The flow handle (`FC39GRimFlowHandle.lean`) needs a smooth axial coordinate
-`P = φ ∘ proj` along an interval component of the edge base with `φ ∘ intervalBase = id` on `[0, 1]`,
-regular, injective, with a margin `(-ε, 1 + ε)` and proper. For an arbitrary smooth embedding
-`β : [0, 1] → N` into a boundaryless 1-manifold this file builds `φ` on an open `V ⊇ β [0, 1]`:
-
-* `cellOneIccDiffeo_GRIM : ClosedCell 1 ≃ₘ [0, 1]` (affine; smoothness through
-  `contMDiff_iff_comp_subtypeVal_Icc` and the closed-cell inclusion immersion);
-* `exists_axialCoordinate_GRIM`: the chart `j` extending `β ∘ cellOneIccDiffeo_GRIM` across the ends
-  (`exists_partialDiffeomorph_extend_diskModel`, `m = 0`), `φ = affine ∘ j⁻¹` on
-  `V = j (ball 0 (1 + δ))`: smooth, `φ ∘ β = id`, injective, submersive, `φ V = (-ε, 1 + ε)`,
-  `V ∩ φ⁻¹ K` compact for compact `K ⊆ (-ε, 1 + ε)`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -26,7 +10,7 @@ open Set Function
 open DifferentialGeometry DifferentialGeometry.Topology
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 local instance cellOneCharts_GRIM : ChartedSpace (EuclideanHalfSpace 1) (ClosedCell 1) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 0
@@ -56,13 +40,11 @@ theorem eq_single_GRIM (x : EuclideanSpace ℝ (Fin 1)) : EuclideanSpace.single 
   fin_cases i
   simp
 
-/-- The affine map `[-1, 1] → [0, 1]`. -/
 def cellOneToIcc_GRIM (z : ClosedCell 1) : Icc (0 : ℝ) 1 :=
   ⟨((z : EuclideanSpace ℝ (Fin 1)) 0 + 1) / 2, by
     have h := abs_le.mp (abs_apply_le_one_GRIM z)
     constructor <;> linarith [h.1, h.2]⟩
 
-/-- The affine map `[0, 1] → [-1, 1]`. -/
 def iccToCellOne_GRIM (t : Icc (0 : ℝ) 1) : ClosedCell 1 :=
   ⟨EuclideanSpace.single 0 (2 * (t : ℝ) - 1), by
     have : ‖EuclideanSpace.single (0 : Fin 1) (2 * (t : ℝ) - 1)‖ = |2 * (t : ℝ) - 1| := by
@@ -91,7 +73,6 @@ theorem contMDiff_iccToCellOne_GRIM : ContMDiff (𝓡∂ 1) (𝓡∂ 1) ∞ iccT
   refine ⟨?_, hlin.contMDiff.comp contMDiff_subtypeVal_Icc⟩
   exact (hlin.continuous.comp continuous_subtype_val).subtype_mk _
 
-/-- **The closed 1-cell and the unit interval are diffeomorphic** (affine). -/
 def cellOneIccDiffeo_GRIM : ClosedCell 1 ≃ₘ⟮𝓡∂ 1, 𝓡∂ 1⟯ Icc (0 : ℝ) 1 where
   toFun := cellOneToIcc_GRIM
   invFun := iccToCellOne_GRIM
@@ -109,7 +90,6 @@ def cellOneIccDiffeo_GRIM : ClosedCell 1 ≃ₘ⟮𝓡∂ 1, 𝓡∂ 1⟯ Icc (0
   contMDiff_toFun := contMDiff_cellOneToIcc_GRIM
   contMDiff_invFun := contMDiff_iccToCellOne_GRIM
 
-/-- The affine coordinate `x ↦ (x 0 + 1) / 2` of `ℝ¹`. -/
 def cellAffine_GRIM (x : EuclideanSpace ℝ (Fin 1)) : ℝ := (x 0 + 1) / 2
 
 theorem contDiff_cellAffine_GRIM : ContDiff ℝ ∞ cellAffine_GRIM :=
@@ -119,9 +99,6 @@ theorem contDiff_cellAffine_GRIM : ContDiff ℝ ∞ cellAffine_GRIM :=
 theorem norm_eq_abs_GRIM (x : EuclideanSpace ℝ (Fin 1)) : ‖x‖ = |x 0| := by
   rw [EuclideanSpace.norm_eq, Fin.sum_univ_one, Real.norm_eq_abs, sq_abs, Real.sqrt_sq_eq_abs]
 
-/-- **The axial coordinate of an embedded arc in a 1-manifold**: a regular injective smooth
-function `φ` on an open neighbourhood `V` of the arc with `φ ∘ β = id`, image `(-ε, 1 + ε)` and
-compact preimages of compact subsets of `(-ε, 1 + ε)`. -/
 theorem exists_axialCoordinate_GRIM {N : Type*} [TopologicalSpace N]
     [ChartedSpace (EuclideanSpace ℝ (Fin 1)) N] [IsManifold (𝓡 1) ∞ N] [T2Space N]
     (β : Icc (0 : ℝ) 1 → N) (hβ : ContMDiff (𝓡∂ 1) (𝓡 1) ∞ β) (hβinj : Injective β)
@@ -270,5 +247,4 @@ theorem exists_axialCoordinate_GRIM {N : Type*} [TopologicalSpace N]
     exact hAc.image_of_continuousOn (j.contMDiffOn.continuousOn.mono
       (fun x hx => hballsrc x (hAball hx)))
 
-
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

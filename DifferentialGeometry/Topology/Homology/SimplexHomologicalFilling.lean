@@ -107,7 +107,6 @@ theorem exists_integralSingularSimplex_three_iff_boundary_of_compatible_faces
   · rintro ⟨b, hb⟩
     exact exists_integralSingularSimplex_three_of_compatible_faces_of_boundary f h b hb
 
-
 theorem exists_integralSingularConeTetrahedron_iff_integralSingularCycleClass_eq_zero
     (x : X) (σ : integralSingularSimplex 2 X) :
     (∃ τ : integralSingularSimplex 3 X,

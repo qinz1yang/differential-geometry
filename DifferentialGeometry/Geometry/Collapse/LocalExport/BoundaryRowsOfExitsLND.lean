@@ -1,16 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLandingExitsLND
 
-/-!
-# The boundary landing `boundary_rows_of_actual_decomposition74`, assembler as an argument
-
-Lane S-LANDING (`_LND74`), G3b. Draft 74 §4.3 / D74-16: from the chain `C`, the decomposition
-`dec`, the frozen exports `geom : BoundaryGeometricExports74 C dec` and the exits `X` in the
-assembler's vocabulary, tori `Et` whose labels are the packet's cusp components and rows
-`Rw : FC39RowsV2 W Et` with `BoundaryRowsLink C dec Et Rw`. The assembler `J1`
-(`rows_of_smooth_stage_geometry74`) is the explicit argument `hJ1`; `geom` supplies the
-saturation of `R_c` (the `pieces` clause of G6) that the circle fields need.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -18,10 +7,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Analysis DifferentialGeometry.Topology GC.GraphManifold
-  GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -41,8 +30,6 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {δn : ℝ} {n : ℕ} {B : NearlyCuspidalBoundary W g K δn}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
 
-/-- **D74-16 landing, assembler as an explicit argument**: tori `Et` with the packet's labels and
-rows `Rw` linked to the SAME decomposition. -/
 theorem boundary_rows_of_actual_decomposition74_of_assembler {S : BoundarySupply K A β βd εN Λ w Δ
     σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ W g δn n B oM}
     {Φ : BoundaryInteriorSlots_BIF S} {D : BoundaryAugmentedData S Φ} {Kj : ℕ}

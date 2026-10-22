@@ -7,7 +7,7 @@ set_option autoImplicit false
 open Filter Set
 open scoped Topology
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 private theorem exists_level (R η : ℝ) (hη : 0 < η) :
     ∃ m : ℕ, R < (m : ℝ) + 1 ∧ ((m : ℝ) + 1)⁻¹ < η := by
@@ -126,4 +126,4 @@ theorem exists_pointedGHConverges_of_uniform_finite_nets (p : ∀ n, X n)
   obtain ⟨N, hN⟩ := hnets R hR η hη
   exact ⟨N, 0, fun n _ => hN n⟩
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

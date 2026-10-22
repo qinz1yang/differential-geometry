@@ -3,28 +3,22 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PersistentHyperboli
 
 set_option autoImplicit false
 
-/-!
-# CP1-D6 (5): a `PersistentModelPatch` gives a local datum in any later history `N`
--/
-
 noncomputable section
-open Set Manifold DifferentialGeometry DifferentialGeometry.Topology GC.Topology
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology GC.Surgery GC.LongTime
+open Set Manifold DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.RicciFlow.Surgery DifferentialGeometry.RicciFlow.LongTime
 open DifferentialGeometry.Geometry.Hyperbolic
 open scoped Manifold ContDiff
 
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u v
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {Hm : FiniteVolumeHyperbolicModel.{u}} {T₀ : ℝ} {α : ℝ → ℝ}
   {domain : ℝ → TopologicalSpace.Opens Hm.Carrier}
   {f : (t : ℝ) → T₀ ≤ t → Hm.Carrier → (postStage F.observation t).Carrier}
   {t₀ : ℝ} {x₀ : Hm.Carrier} {X : Type v} [TopologicalSpace X]
 
-/-- The local datum of a patch, transported to the `N`-th history (`p.n ≤ N`) over the time set
-`(a, b) ∩ [T₀, ∞)` and the set `ι ⁻¹ (neighbourhood)`. -/
 def patchDatum_CPD6 (p : PersistentModelPatch F Hm T₀ α domain f t₀ x₀) (ι : C(X, Hm.Carrier))
     (N : ℕ) (hnN : p.n ≤ N) :
     LocalDatum_CPD6 F.observation T₀ (fun t hT y => f t hT (ι y)) N
@@ -76,4 +70,4 @@ def patchDatum_CPD6 (p : PersistentModelPatch F Hm T₀ α domain f t₀ x₀) (
         ((carrierHomeo_heq_CPD2 _ _).trans (p.agrees (tn t ht) ht.1 ht.2 (ι y) hy))
     exact key _ (hact t ht) _ _
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

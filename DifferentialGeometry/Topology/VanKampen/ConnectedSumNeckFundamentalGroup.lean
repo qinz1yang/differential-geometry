@@ -19,7 +19,6 @@ open DifferentialGeometry.Topology
 open DifferentialGeometry.Topology.CellAttachment
 open DifferentialGeometry.Topology.VanKampen
 
-
 noncomputable def connectedSumNeckLeftConnectorTime (t : unitInterval) : unitInterval :=
   ⟨(1 - (t : ℝ)) / 2, by
     constructor
@@ -43,7 +42,6 @@ theorem connectedSumNeckLeftConnectorTime_one :
   apply Subtype.ext
   norm_num [connectedSumNeckLeftConnectorTime]
 
-
 noncomputable def connectedSumNeckRightConnectorTime (t : unitInterval) : unitInterval :=
   ⟨(1 + (t : ℝ)) / 2, by
     constructor
@@ -66,7 +64,6 @@ theorem connectedSumNeckRightConnectorTime_one :
     connectedSumNeckRightConnectorTime 1 = 1 := by
   apply Subtype.ext
   norm_num [connectedSumNeckRightConnectorTime]
-
 
 noncomputable def connectedSumNeckLeftConnector
     {K L : Type u} [TopologicalSpace K] [TopologicalSpace L]
@@ -108,7 +105,6 @@ noncomputable def connectedSumNeckLeftConnector
     exact (connectedSumNeckLeftInclusion_boundary
       leftBoundary rightBoundary glue b).symm
 
-
 noncomputable def connectedSumNeckRightConnector
     {K L : Type u} [TopologicalSpace K] [TopologicalSpace L]
     (leftBoundary : CellBoundary 3 → K)
@@ -149,8 +145,6 @@ noncomputable def connectedSumNeckRightConnector
     rw [connectedSumNeckRightConnectorTime_one]
     exact (connectedSumNeckRightInclusion_boundary
       leftBoundary rightBoundary glue b).symm
-
-
 
 noncomputable def fundamentalGroupEquivConnectedSumNeck
     {K L : Type u} [TopologicalSpace K] [TopologicalSpace L]

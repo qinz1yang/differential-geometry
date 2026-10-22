@@ -2,8 +2,6 @@ import DifferentialGeometry.Geometry.Metric.SourceCoefficients
 import DifferentialGeometry.Geometry.Metric.CompactSourceEllipticity
 import Mathlib.Geometry.Manifold.MFDeriv.Atlas
 
-
-
 open Set Bundle Manifold DifferentialGeometry
 open scoped ContDiff Bundle Manifold
 
@@ -12,10 +10,6 @@ namespace DifferentialGeometry.Geometry
 variable {E V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
-
-
-
-
 
 theorem exists_uniform_metric_chart_bounds
     {ι J : Type*} [Finite ι] [Nonempty ι] [Finite J]

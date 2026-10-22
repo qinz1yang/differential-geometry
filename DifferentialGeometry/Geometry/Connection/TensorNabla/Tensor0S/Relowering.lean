@@ -5,7 +5,7 @@ import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.Algebra.Con
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Integral.Connection
@@ -304,5 +304,4 @@ theorem reLowerPair_self (g : SmoothRiemannianMetric I M) {s : ℕ}
     rfl
   simp [hz]
 
-
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

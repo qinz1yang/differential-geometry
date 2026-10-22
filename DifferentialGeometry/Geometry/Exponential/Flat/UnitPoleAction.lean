@@ -1,12 +1,6 @@
 import DifferentialGeometry.Geometry.Exponential.Flat.RotationUnitPoles
 import DifferentialGeometry.Geometry.Exponential.Flat.FiniteTwoFixedOrbits
 
-/-!
-The actual unit pole set is invariant under the actual point group, by conjugating its
-nonidentity stabilizer. Its resulting action retains the same vectors and group elements,
-so actual two-fixed-point counting supplies the finite pole orbit bound internally.
--/
-
 set_option autoImplicit false
 
 noncomputable section

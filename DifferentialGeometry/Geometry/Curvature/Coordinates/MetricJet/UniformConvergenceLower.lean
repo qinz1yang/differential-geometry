@@ -1,15 +1,5 @@
 import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.UniformConvergence
 
-/-!
-# Almost-lower curvature bounds pass to `C²`-close coefficient fields (general level `κ`)
-
-Lane CM-A (CM5.a). `eventually_coefficientRm04_lower` (B7) transfers the bound `Rm ≥ 0` of a
-limit coefficient field to `Rm ≥ -δ · Gram` for the approximating fields. Here the limit bound is
-`Rm ≥ κ · Gram` for an arbitrary real `κ`, and the transferred bound is `Rm ≥ (κ - δ) · Gram`.
-The Gram term `c(v,v) c(w,w) - c(v,w)²` converges uniformly on `L` times unit balls
-(`tendstoUniformlyOn_coefficientGramDet`), which absorbs the change of the Gram factor.
--/
-
 set_option autoImplicit false
 noncomputable section
 open Set Filter Topology
@@ -21,7 +11,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   {U L : Set E} {c : ℕ → E → E →L[ℝ] E →L[ℝ] ℝ} {c₀ : E → E →L[ℝ] E →L[ℝ] ℝ}
 
 omit [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] in
-/-- The Gram determinant `B(v,v) B(w,w) - B(v,w)²` of a bilinear form. -/
 private theorem continuous_gramDet [NormedSpace ℝ E] :
     Continuous fun P : (E →L[ℝ] E →L[ℝ] ℝ) × E × E =>
       P.1 P.2.1 P.2.1 * P.1 P.2.2 P.2.2 - (P.1 P.2.1 P.2.2) ^ 2 := by
@@ -33,8 +22,6 @@ private theorem continuous_gramDet [NormedSpace ℝ E] :
   exact ((h2 _ _ (by fun_prop) (by fun_prop)).mul (h2 _ _ (by fun_prop) (by fun_prop))).sub
     ((h2 _ _ (by fun_prop) (by fun_prop)).pow 2)
 
-/-- Uniform convergence of the Gram determinants on `L` times unit balls, from uniform convergence
-of the coefficient fields on the compact set `L` where the limit is continuous. -/
 theorem tendstoUniformlyOn_coefficientGramDet (hL : IsCompact L) (hc₀ : ContinuousOn c₀ L)
     (hconv : TendstoUniformlyOn c c₀ atTop L) :
     TendstoUniformlyOn (fun k (q : E × E × E) =>
@@ -72,9 +59,6 @@ private theorem lower_transfer_level {b : E → E →L[ℝ] E →L[ℝ] ℝ} {x 
     coefficientRm04_change_of_basis hb hsymm hco, mul_left_comm]
   exact mul_le_mul_of_nonneg_left h (sq_nonneg _)
 
-/-- **Almost-lower curvature bound at level `κ`.** If the limit coefficient field satisfies
-`Rm ≥ κ · Gram` on the compact set `L`, then for every `δ > 0` the approximating fields eventually
-satisfy `Rm ≥ (κ - δ) · Gram` on `L`. -/
 theorem eventually_coefficientRm04_lower_of_level (hU : IsOpen U) (hL : IsCompact L)
     (hLU : L ⊆ U) (hc : ∀ k, ContDiffOn ℝ 2 (c k) U) (hc₀ : ContDiffOn ℝ 2 c₀ U)
     (hsymm : ∀ k, ∀ y ∈ U, ∀ v w : E, c k y v w = c k y w v)

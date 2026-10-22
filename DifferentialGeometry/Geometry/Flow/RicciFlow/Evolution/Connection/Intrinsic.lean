@@ -7,7 +7,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle
 open DifferentialGeometry.Geometry.Connection
@@ -63,9 +63,9 @@ theorem leviCivita_hasDerivAt_of_solution
           change ((2 : ℕ∞) : WithTop ℕ∞) ≤ ((⊤ : ℕ∞) : WithTop ℕ∞)
           exact WithTop.coe_le_coe.mpr le_top)
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle
 open DifferentialGeometry.Geometry.Connection
@@ -122,4 +122,4 @@ theorem leviCivita_coeff_hasDerivAt_of_solution
     (b.repr (leviCivitaVariation S.family.metric t x (Y j x) (b i)) k) (t : ℝ) at hd
   simpa only [hYx, leviCivita_variation_coeff_eq_neg_ricci_cov_deriv S hS t x b] using hd
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

@@ -5,15 +5,6 @@ import DifferentialGeometry.Analysis.Elliptic.Euclidean.EigenRegularity_EG
 import DifferentialGeometry.Analysis.Elliptic.Euclidean.EigenStrongMin_EG
 import DifferentialGeometry.Analysis.Elliptic.Euclidean.RayleighStab_EG
 
-/-!
-# Positive first Dirichlet eigenfunction of `-Δ + W` on a planar domain (S-W-EIG, G2)
-
-Assembly: a Rayleigh minimizer `u ∈ H¹₀(Ω)` (G1), replaced by `|u|` (same energy and mass),
-satisfies the weak Euler–Lagrange equation, hence is `C^∞` on `Ω` (iterated `Hᵏ` regularity), solves
-`-Δũ + W ũ = μ ρ ũ` pointwise, is `≥ 0`, and is `> 0` on the connected set `Ω` by the strong minimum
-principle (`eq_zero_of_nonneg_EG`).  The eigenvalue `μ` is `≥ 0` by stability on `C_c^∞(Ω)`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -75,7 +66,6 @@ theorem exists_positive_first_eigenfunction_core_EG
       (∫ x in Ω, ⟪hab.weakGrad x, hφ.weakGrad x⟫_ℝ) =
         ∫ x in Ω, ((μ * ρ x - W x) * |u x|) * φ x := fun φ hφ0 hφ =>
     weak_euler_lagrange_EG hΩ hρm hWm hρabs hWB hab0 hab hNab hQab hmin hφ0 hφ
-  -- regularity
   set ψ : E2 → ℝ := fun x => μ * ρ x - W x with hψdef
   have hψs : ContDiffOn ℝ (⊤ : ℕ∞) ψ U := (contDiffOn_const.mul hρs).sub hWs
   have hψm : Measurable ψ := (hρm.const_mul μ).sub hWm
@@ -91,7 +81,6 @@ theorem exists_positive_first_eigenfunction_core_EG
       _ ≤ |μ| * B + B := add_le_add h1 h2
   have hΔ := DeGiorgi.classical_equation_EG hΩ hψm
     (hψs.continuousOn.mono (subset_closure.trans hΩU)) hψB hab hũ huũ.symm hweak
-  -- nonnegativity of the smooth representative
   have hae : ũ =ᵐ[volume.restrict Ω] fun x => |ũ x| := by
     filter_upwards [huũ] with x hx
     rw [← hx, abs_abs]
@@ -105,7 +94,6 @@ theorem exists_positive_first_eigenfunction_core_EG
     apply integral_congr_ae
     filter_upwards [huũ] with x hx
     rw [← hx]
-  -- strong minimum principle
   have hũ2 : ContDiffOn ℝ 2 ũ Ω := hũ.of_le (by norm_cast)
   have hpos : ∀ x ∈ Ω, 0 < ũ x := by
     by_contra hcon
@@ -134,10 +122,6 @@ theorem exists_positive_first_eigenfunction_core_EG
   simp only [hψdef]
   ring
 
-/-- **Positive first Dirichlet eigenfunction** of `-Δ + W` with weight `ρ` on a connected bounded
-open `Ω ⊂ ℝ²` (`ρ, W` smooth near `closure Ω`, `ρ > 0` there, `∫|∇φ|² + Wφ² ≥ 0` on test
-functions): there is a smooth positive `u ∈ H¹₀(Ω)` with `-Δu + W u = μ ρ u`, `μ ≥ 0` the minimum of
-the Rayleigh quotient, `∫ ρ u² = 1`. -/
 theorem exists_positive_first_eigenfunction_EG
     {Ω U : Set E2} (hΩ : IsOpen Ω) (hΩb : Bornology.IsBounded Ω) (hΩc : IsPreconnected Ω)
     (hne : Ω.Nonempty) (hU : IsOpen U) (hΩU : closure Ω ⊆ U) {ρ W : E2 → ℝ}

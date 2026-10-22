@@ -1,27 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14ZeroTypes
 
-/-!
-# ZSP02 on the complete closed family: the actual zero sublevel `{η_c ≤ .4}` (lane C14-FAM-Z)
-
-Consumer of `LocalChartPacketsC14Z.zero_sublevel_types` (external review 53, §4.1 and its ZSP02 row:
-"the compact smooth core type of the SAME `{η_c ≤ .4}` and its boundary"; blueprint 207B,
-`thm:fibration-actual-zero-domains`, B:6374, "smoothly ambient isotopic to the SAME original radial
-sublevel `{η_i ≤ .4}` and has its LPA05/LFR54 smooth type, including the boundary"). The ambient
-isotopy to the adjusted domain `Z_i` is a certificate of the later construction (class (c)); what
-the family has to supply about the original sublevel is proved here from the family's own fields.
-
-* `LocalChartPacketsC14Z.zero_sublevel_regular_FAMZ` (every `a ∈ [1/5, 2]`, derived from the zero
-  ball's `radial_spec`): `frontier {η_c ≤ a} = {η_c = a}` (regular level), the gradient of `η_c`
-  for `r_c⁻² g` is strictly transverse to it, and the enclosure
-  `B(c, (a - e) r_c) ⊆ {η_c ≤ a} ⊆ B(c, (a + e) r_c)`.
-* `LocalChartPacketsC14Z.zsp02_zero_sublevel_FAMZ` (ZSP02 at `a = 2/5`): `{η_c ≤ 2/5}` is compact,
-  has a regular boundary `{η_c = 2/5}` with transverse gradient and the ball enclosure, has one of
-  LFR54's types (`CompactModelSublevel oM ∨ PointSoulCoreSublevel ∨ CircleSoulCoreSublevel ∨
-  ProjectiveSoulCoreSublevel ∨ KleinSoulCoreSublevel`), and is the whole source or is carried by an
-  ambient partial diffeomorphism onto a closed disc core of its model with the level `{η_c = 2/5}`
-  onto the boundary of that core.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -30,7 +8,7 @@ open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology NNReal
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Operator
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -51,10 +29,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3}
 
-/-- **The actual zero sublevels have a regular boundary** (from the zero ball's `radial_spec`).
-For every zero centre `c` and every `a ∈ [1/5, 2]`: `frontier {η_c ≤ a} = {η_c = a}`, the gradient
-of `η_c` for `r_c⁻² g` is strictly transverse to this level, and
-`B(c, (a - e) r_c) ⊆ {η_c ≤ a} ⊆ B(c, (a + e) r_c)`. -/
 theorem LocalChartPacketsC14Z.zero_sublevel_regular_FAMZ
     (P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM) {c : X} (hc : c ∈ P.zero.centres) {a : ℝ} (ha : a ∈ Icc (1 / 5 : ℝ) 2) :
@@ -98,12 +72,6 @@ theorem LocalChartPacketsC14Z.zero_sublevel_regular_FAMZ
     rw [inv_mul_lt_iff₀ hR] at h2
     linarith
 
-/-- **ZSP02 at `a = 2/5` on the complete closed family.** For every zero centre `c`, the actual
-sublevel `A = {η_c ≤ 2/5}` of the zero ball's radial function: is compact; has the regular boundary
-`{η_c = 2/5}` with strictly transverse gradient; satisfies
-`B(c, (2/5 - e) r_c) ⊆ A ⊆ B(c, (2/5 + e) r_c)`; has one of LFR54's types (LFR53's on a compact
-model); and is the whole source, or lies in the source of an ambient partial diffeomorphism `Ψ` into
-its model with `Ψ '' A` a closed disc core and `Ψ '' {η_c = 2/5} = frontier (Ψ '' A)`. -/
 theorem LocalChartPacketsC14Z.zsp02_zero_sublevel_FAMZ
     (P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM) {c : X} (hc : c ∈ P.zero.centres) :

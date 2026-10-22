@@ -2,31 +2,13 @@ import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainNumbers
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4StageOutput
 import DifferentialGeometry.Geometry.Fibration.ActualStageChain
 
-/-!
-# The native stage output at the register's `Ξ_j(Γ_j)`, with the register's weight constant
-
-Lane C14-REG-CHAIN (review 66, D66-5). On a packet of the final family, at a stage `j` of the
-register's stage choice `st : ClosedStage (earlyDataSharedV4 K)`, every selection of original
-preimages and every family of stage planes with the (CS) test at quality `Γ_j` and radius
-`Σ_jρ ∘ sel` carry a `Cfs15StageOutput` built from the REGISTER'S OWN stage object
-(`earlyDataSharedV4_stageOutput_C15 st j`, accuracy `Ξ_j(Γ_j)`, jet order `K`), whose weight budget
-is the register's PR10 constant `c_w^{(j)} = stageCwAt_V4C st j`: CFS12's total bound
-`Σ_i ‖Dw_i‖ ≤ c_w^{(j)}/r_x` of `nb_cw_stage_selection_GAFS3` is proved for the SAME selection `I`
-of the SAME output (the output's own `I`, disjointness and tube inclusion). Nothing else of the
-output changes. For `j = 0` the constant is `sharedCw_VAL6 st` (`stageNbAt_zero_V4C`).
-
-* `cfs15StageOutput_withWeightBound_RGC`: replace the weight constant of an output by any constant
-  for which the total budget holds on the output's own selection.
-* `ClosedStage.stageOutput_RGC`: the stage output at `(K, Ξ_j(Γ_j), stageCwAt_V4C st j)`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -37,9 +19,6 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-/-- **Re-weighting a native output**: the weight constant of a `Cfs15StageOutput` enters only its
-field `weight_bound`; any constant `cw'` with the total budget on the output's own selection gives
-an output with every other field unchanged. -/
 def cfs15StageOutput_withWeightBound_RGC {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
     [FiniteDimensional ℝ H] {k K : ℕ} {ε cw : ℝ} {S T : Set H} {r : H → ℝ}
     {P : H → Submodule ℝ H} (O : Cfs15StageOutput k K ε cw S T r P) (cw' : ℝ)
@@ -48,7 +27,6 @@ def cfs15StageOutput_withWeightBound_RGC {H : Type} [NormedAddCommGroup H] [Inne
     Cfs15StageOutput k K ε cw' S T r P :=
   { O with weight_bound := h }
 
-/-- The re-weighted output has the same selection. -/
 theorem cfs15StageOutput_withWeightBound_I_RGC {H : Type} [NormedAddCommGroup H]
     [InnerProductSpace ℝ H] [FiniteDimensional ℝ H] {k K : ℕ} {ε cw : ℝ} {S T : Set H}
     {r : H → ℝ} {P : H → Submodule ℝ H} (O : Cfs15StageOutput k K ε cw S T r P) (cw' : ℝ)
@@ -57,13 +35,6 @@ theorem cfs15StageOutput_withWeightBound_I_RGC {H : Type} [NormedAddCommGroup H]
     (cfs15StageOutput_withWeightBound_RGC O cw' h).I = O.I :=
   rfl
 
-/-- **The native stage output on the actual stage cloud at the register's stage data** (D66-5):
-for the register's stage choice `st` and a stage `j`, on every packet of the final family with
-CFS14's inputs, every selection `sel` of original preimages over `S̃_j` and every family of planes
-of the stage dimension with the (CS) test at quality `Γ_j` and radius `Σ_jρ ∘ sel`, there is a
-`Cfs15StageOutput k_j K (Ξ_j(Γ_j)) (stageCwAt_V4C st j)` on `S_j ⊆ S̃_j` with these planes, built
-from `earlyDataSharedV4_stageOutput_C15 st j` and re-weighted by `nb_cw_stage_selection_GAFS3` on
-its own selection. -/
 theorem ClosedStage.stageOutput_RGC {K : ℕ} (st : ClosedStage (earlyDataSharedV4 K)) (j : Fin 3)
     {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X]
     {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}

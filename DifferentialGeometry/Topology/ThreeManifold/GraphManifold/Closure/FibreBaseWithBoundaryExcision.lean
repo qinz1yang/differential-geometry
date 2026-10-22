@@ -5,21 +5,17 @@ import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Maps
 import DifferentialGeometry.Topology.Manifold.EuclideanHalfSpaceInteriorSmooth
 import DifferentialGeometry.Topology.PuncturedConnected
 
-/-!
-A fixed interior disc is excised from an actual compact surface, retaining its existing boundary.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Metric Function Filter Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
 open scoped Manifold ContDiff Topology ComplexConjugate
 
 universe u
 
-namespace GC.GraphManifold.CompactSurface
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CompactSurface
 
 variable (B : CompactSurface.{u})
 variable (β : PartialDiffeomorph 𝓘(ℝ, ℂ) (SurfaceModel.model B.kind)
@@ -1220,4 +1216,4 @@ theorem exists_puncture_of_interiorChart_with_embedding :
     Subtype.val_injective,
     punctureVal_mfderiv B β hβ, hr, puncturedCollar_source B β hβ, puncturedCollar_val B β hβ, hb, hd⟩
 
-end GC.GraphManifold.CompactSurface
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CompactSurface

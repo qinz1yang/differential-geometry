@@ -3,22 +3,18 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HShi_S122
 
 set_option autoImplicit false
 
-/-!
-# CH12-S121 / G3: `hWB_S121` — `hWB''` (the hWB binder of the FIXed `hLTF04Ico_S91`) with the Shi binder CLOSED by `hShi_S122`
--/
-
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology Set
-open Manifold GC.LongTime GC.LongTime.Ch12
+open DifferentialGeometry.RicciFlow.Surgery.Topology Set
+open Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff ENNReal
 universe u
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem hWB_S121 {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g} :
+theorem hWB_S121 {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} :
     ∀ (H : FiniteVolumeHyperbolicModel.{u}) (R ε : ℝ) (k : ℕ), 0 < R → 0 < ε →
         ∃ δ' T η₀ : ℝ, 0 < δ' ∧ 0 < T ∧ 0 < η₀ ∧ ∀ (t : ℝ) (_ht0 : 0 < t) (_htT : T ≤ t)
           (U : TopologicalSpace.Opens H.Carrier)
@@ -82,6 +78,6 @@ theorem hWB_S121 {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.R
                     (φ q)) j p < ε
   := hWB_of_hShi_S121 hShi_S122
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime
 
 end

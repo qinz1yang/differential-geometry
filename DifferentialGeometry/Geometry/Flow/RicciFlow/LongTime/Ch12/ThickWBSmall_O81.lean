@@ -2,25 +2,17 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SingleTimeHLow
 
 set_option autoImplicit false
 
-/-! # CH12-O81 G2: P-small producer of `hthickW'` ([FROZEN] CH12-O74 G3 / [FROZEN] CH12-O81).
-
-`thickWB_small_O81 F H a : ∃ w₁ > 0, ∀ wstar ≤ w₁, <thickWB_shape_O74 F H wstar a body>` — closed.
-Constants: `N := max 10000 (|a| + 1)`, `δ := N⁻¹` (`≤ 1/10000`, `a + 1 ≤ δ⁻¹`), `ε₀ := δ`, `R₀ := N`
-(`B(base, 2N) ⊆ B(base, 4R'')`), `T₀ := 1`, `k₀ := 2`, `w₁ := w` of `hlow_single_O81 F H (a + 1)`;
-`wstar ≤ w₁` gives `ofReal (wstar r³) ≤ ofReal (w₁ r³)`. -/
-
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology Set
-open Manifold GC.LongTime
+open DifferentialGeometry.RicciFlow.Surgery.Topology Set
+open Manifold DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff ENNReal
 universe u
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-/-- **G2 ([FROZEN] CH12-O81 = (P-small) of [FROZEN] CH12-O74 G3).** -/
 theorem thickWB_small_O81 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) (a : ℝ) :
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) (a : ℝ) :
     ∃ w₁ : ℝ, 0 < w₁ ∧ ∀ wstar : ℝ, wstar ≤ w₁ →
       ∃ (ε₀ R₀ T₀ : ℝ) (k₀ : ℕ), 0 < ε₀ ∧ ∃ hT₀ : 0 < T₀,
         ∀ (s : ℝ) (hs : T₀ ≤ s) (q : H.Carrier → (postStage F.observation s).Carrier) (R'' : ℝ),
@@ -55,4 +47,4 @@ theorem thickWB_small_O81 {P : OrientedThreeStage.{u}} {g : P.Metric}
   refine ⟨r, hr, hcr, le_trans (ENNReal.ofReal_le_ofReal ?_) hvol⟩
   exact mul_le_mul_of_nonneg_right hws (by positivity)
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

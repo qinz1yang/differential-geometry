@@ -177,5 +177,4 @@ theorem mem_curvatureOperatorImageAnnihilatorAt_pullback_musical_iff
   · intro hv
     exact ⟨v, hv, rfl⟩
 
-
 end DifferentialGeometry.Geometry.Curvature

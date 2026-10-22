@@ -8,7 +8,7 @@ open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry
 open DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage
 
 universe u
 variable {P : OrientedThreeStage.{u}} {a s : ℝ}
@@ -102,4 +102,4 @@ theorem IncomingSlab.exists_metric_time_lipschitz_on_compact_regularRegion
     u ⟨(hdF x hxF).1.trans hu.1, hu.2⟩ y hyV).trans
       (mul_le_mul_of_nonneg_right (Finset.single_le_sum (fun x _ => hL x) hxF) (abs_nonneg _))
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage
+end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage

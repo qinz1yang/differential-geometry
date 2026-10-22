@@ -2,21 +2,17 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FibrePl
 import DifferentialGeometry.Analysis.Calculus.Inverse.LocalDiffeomorphStraightening
 import DifferentialGeometry.Topology.Manifold.ClosedBall.Diffeomorph
 
-/-!
-A real radial cap diffeomorphism with the canonical rational boundary germ.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-open Set Filter Function Metric GC.Endpoint
+open Set Filter Function Metric DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 theorem exists_boundedPlugCapRadius :
     ∃ D : ℝ ≃ₘ⟮𝓘(ℝ), 𝓘(ℝ)⟯ ℝ, StrictMono D ∧
@@ -258,7 +254,7 @@ theorem exists_boundedPlugCapBallCollar_germ :
       ∀ (z : ClosureSphere.{u}) (r : ℝ) (hr : 0 ≤ r) (hr1 : r ≤ 1),
         |r - 1| < ε →
         boundedPlugCapBallDiffeomorph (boundedPlugCapRadialPoint z r hr hr1) =
-          sphereCapBallCollar (z, GC.Endpoint.halfPoint (2 - 2 * r) (by linarith)) := by
+          sphereCapBallCollar (z, DifferentialGeometry.Topology.ThreeManifold.halfSpacePoint (2 - 2 * r) (by linarith)) := by
   obtain ⟨ε, hε, he⟩ := Metric.eventually_nhds_iff.mp boundedPlugCapRadius_boundary
   refine ⟨min ε (1 / 8), lt_min hε (by norm_num), ?_, ?_⟩
   · exact (min_le_right _ _).trans_lt (by norm_num)
@@ -299,7 +295,7 @@ theorem boundedPlugWholeCap_range (i : Fin B.sphereCount) :
 
 theorem boundedPlugWholeCap_boundary (i : Fin B.sphereCount) (z : ClosureSphere.{u}) :
     B.boundedPlugWholeCap i (closureSphereToBall z) =
-      B.sphereCapCore (B.sphere i (z, GC.Endpoint.halfZero)) := by
+      B.sphereCapCore (B.sphere i (z, DifferentialGeometry.Topology.ThreeManifold.halfZero)) := by
   rw [B.boundedPlugWholeCap_eq]
   have hfix : boundedPlugCapBallDiffeomorph (closureSphereToBall z) = closureSphereToBall z :=
     boundedPlugCapBallDiffeomorph_boundary z.down
@@ -322,4 +318,4 @@ theorem exists_boundedPlugWholeCap_normal_germ :
 
 end MixedBoundaryCertificate
 
-end GC.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

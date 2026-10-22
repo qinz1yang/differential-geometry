@@ -1,26 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.EdgeModelDirectionTransfer
 
-/-!
-# (LFR28.4): the source edge coordinate pulled back is close to the model smoothing (kernel)
-
-Blueprint LFR28 step 2, second half (master207A:27351–27363), modulo LFR14 data, a metric product
-structure `Φ`, and the two gradient estimates that LFR27 and LFR02 supply as theorems:
-
-* source: `|dF_i(w) + g_i(v_i, w)| ≤ ε_S |w|_{g_i}` for EVERY nearest-set direction `v_i` of `A_i`
-  (LFR27.1, with the quotient error `150ΔΛ` of `η = F/ρ` absorbed in `ε_S`);
-* model: `|dG_N(X) + G(v, X)| ≤ ε_N |X|_G` for EVERY radial inward direction `v` (LFR02 on `N`,
-  `exists_localized_distance_smoothing_lfr02`).
-
-Results:
-
-* `exists_mem_finiteMinimizingDirectionsTo_of_riemannianEDistOf`: nearest-set directions exist on the
-  approximants (closed nonempty sets, T0's convention);
-* `eventually_abs_pullback_inner_sub_le_of_isCompact`: the two-sided bilinear comparison
-  `|g_i(d j a, d j b) - G(a, b)| ≤ ρ |a|_G |b|_G` eventually, uniformly on compact sets;
-* `eventually_abs_mvfderiv_comp_sub_model_le` (**LFR28.4 kernel**): on LFR26's collar, for every
-  `c > 40 √(h + τ)` and `ε > 0`, eventually `‖d(F_i ∘ j_i) - dG_N‖_G ≤ ε_S + ε_N + c + ε`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -43,8 +22,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M' : Type*} [MetricSpace M'] [ChartedSpace H M'] [IsManifold I ∞ M'] [CompleteSpace M']
 
-/-- A complete smooth metric carrying the distance of `M'` (T0's convention) has a nearest-set
-direction at every point, for every closed nonempty set. -/
 theorem exists_mem_finiteMinimizingDirectionsTo_of_riemannianEDistOf
     (g : SmoothRiemannianMetric I M')
     (hmetric : ∀ a b : M', riemannianEDistOf g a b = ENNReal.ofReal (dist a b)) {S : Set M'}
@@ -67,9 +44,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : ℕ → Type*} [∀ i, MetricSpace (M i)] [∀ i, ChartedSpace H (M i)]
   [∀ i, IsManifold I ∞ (M i)]
 
-/-- **Two-sided bilinear comparison on compact sets.** For LFR14-shaped data (exhaustion and `C⁰`
-convergence of the pulled-back chart coefficients), eventually
-`|g_i(d j_i a, d j_i b) - G(a, b)| ≤ ρ |a|_G |b|_G` for all `x ∈ C` and `a, b ∈ T_x N`. -/
 theorem eventually_abs_pullback_inner_sub_le_of_isCompact {r : ℕ∞} (hr : 1 ≤ r)
     (G : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : N → Type _))
     (g : ∀ i, SmoothRiemannianMetric I (M i)) {K : ℕ} (hK : 1 ≤ K)
@@ -175,7 +149,6 @@ end Comparison
 
 section Numerics
 
-/-- If `|1 - a| ≤ ρ (√a)²` with `0 ≤ a` and `ρ ≤ 1/2`, then `√a ≤ 2`. -/
 theorem sqrt_le_two_of_abs_one_sub_le {a ρ : ℝ} (ha : 0 ≤ a) (hρ : ρ ≤ 1 / 2)
     (h : |1 - a| ≤ ρ * Real.sqrt a * Real.sqrt a) : Real.sqrt a ≤ 2 := by
   have hsa : Real.sqrt a * Real.sqrt a = a := Real.mul_self_sqrt ha
@@ -184,7 +157,6 @@ theorem sqrt_le_two_of_abs_one_sub_le {a ρ : ℝ} (ha : 0 ≤ a) (hρ : ρ ≤ 
   refine ⟨by norm_num, ?_⟩
   nlinarith
 
-/-- If `|b - a| ≤ ρ (√a)²` with `0 ≤ a` and `0 ≤ ρ`, then `√b ≤ (1 + ρ) √a`. -/
 theorem sqrt_le_one_add_mul_of_abs_sub_le {a b ρ : ℝ} (ha : 0 ≤ a) (hρ : 0 ≤ ρ)
     (h : |b - a| ≤ ρ * Real.sqrt a * Real.sqrt a) : Real.sqrt b ≤ (1 + ρ) * Real.sqrt a := by
   have hsa : Real.sqrt a * Real.sqrt a = a := Real.mul_self_sqrt ha
@@ -193,7 +165,6 @@ theorem sqrt_le_one_add_mul_of_abs_sub_le {a b ρ : ℝ} (ha : 0 ≤ a) (hρ : 0
   refine ⟨by positivity, ?_⟩
   nlinarith [Real.sqrt_nonneg a]
 
-/-- Numerical assembly of (LFR28.4). -/
 theorem abs_sub_le_of_gradient_bounds {dF gv Gu Gv dG s J U εS εN c ρ ε : ℝ}
     (h1 : |dF + gv| ≤ εS * J) (h2 : |gv - Gu| ≤ ρ * U * s) (h3 : |dG + Gv| ≤ εN * s)
     (h4 : |Gu - Gv| ≤ c * s) (hJ : J ≤ (1 + ρ) * s) (hU : U ≤ 2) (hs : 0 ≤ s) (hρ : 0 ≤ ρ)
@@ -225,12 +196,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [∀ i, IsManifold I ∞ (M i)]
   [ProperSpace N] [RiemannianBundle (fun x : N => TangentSpace I x)] [IsRiemannianManifold I N]
 
-/-- **(LFR28.4) kernel.** Under LFR26's hypotheses (with the sets `A i` closed), source functions
-`F i` differentiable along `j i` of the collar with LFR27's gradient estimate
-`|dF_i(w) + g_i(v_i, w)| ≤ ε_S |w|` for every nearest-set direction `v_i`, and a model function `G_N`
-with LFR02's gradient estimate `|dG_N(X) + G(v, X)| ≤ ε_N |X|` for every radial inward direction `v`:
-for every `c > 40 √(h + τ)` and `ε > 0`, eventually on the collar
-`|d(F_i ∘ j_i)(X) - dG_N(X)| ≤ (ε_S + ε_N + c + ε) |X|_G`. -/
 theorem eventually_abs_mvfderiv_comp_sub_model_le [∀ i, CompleteSpace (M i)]
     [CompleteSpace N] {r : ℕ∞} (hr : 2 ≤ r)
     (G : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : N → Type _))
@@ -338,7 +303,6 @@ theorem eventually_abs_mvfderiv_comp_sub_model_le [∀ i, CompleteSpace (M i)]
   have hs0 : 0 ≤ s := Real.sqrt_nonneg _
   have hu2 : Real.sqrt (G.inner x u u) ≤ 2 := sqrt_le_two_of_abs_one_sub_le hGu hρ1 e2u
   have hjX := sqrt_le_one_add_mul_of_abs_sub_le hGX hρ0.le e2X
-  -- `|G(u - v, X)| ≤ c |X|_G`
   have hcuv : |G.inner x (u - v) X| ≤ c * s := by
     have hc0 : 0 ≤ c := le_trans (by positivity) hc.le
     have h1 : Real.sqrt (G.inner x (u - v) (u - v)) ≤ c := Real.sqrt_le_iff.mpr ⟨hc0, h26x⟩

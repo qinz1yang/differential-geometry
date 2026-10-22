@@ -6,7 +6,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Topology.SimplexDegree
 
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open Convexity.StdSimplex (coordinateSet coordinateBarycenter coordinateBarycenter_apply
   coordinateHomeomorph)
 

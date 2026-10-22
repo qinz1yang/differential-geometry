@@ -4,17 +4,16 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Decompo
 
 set_option autoImplicit false
 noncomputable section
-open Set Function Manifold GC.Endpoint DifferentialGeometry DifferentialGeometry.Topology
+open Set Function Manifold DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry DifferentialGeometry.Topology
   DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff
 universe u
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 section Param
 
 variable {N : Type*} [TopologicalSpace N] [ChartedSpace E3 N] {F : CollaredTorusFamily_C2a N}
 
-/-- Collar parameter of the side `ε = ±1` at height `h ≥ 0`: `ε (1/2 + h/2)`. -/
 def sideParam_C2a (ε h : ℝ) : ℝ := ε * (1/2 + h/2)
 
 theorem sideParam_mem_source_C2a {ε h : ℝ} (hε : ε = 1 ∨ ε = -1) (t : Torus) (h0 : 0 ≤ h)
@@ -46,21 +45,17 @@ theorem sideMem_C2a (t : Torus) {h : ℝ} (h0 : 0 ≤ h) (h1 : h < 1) :
     F.collar i (t, sideParam_C2a ε h) ∈ cutSet_C2a F :=
   collar_mem_cutSet_C2a i (sideParam_mem_source_C2a hε t h0 h1) (sideParam_abs_C2a hε h0)
 
-/-- The torus `σ_i(·, ε/2)` as a map into the cut carrier. -/
 def sideTorus_C2a (t : Torus) : ↥(cutSet_C2a F) :=
   ⟨F.collar i (t, sideParam_C2a ε 0), sideMem_C2a F i hε t le_rfl zero_lt_one⟩
 
-/-- The forward map of the side half collar. -/
 def sideFun_C2a (p : Torus × EuclideanHalfSpace 1) : ↥(cutSet_C2a F) :=
   if hp : p.2.val 0 < 1 then
     ⟨F.collar i (p.1, sideParam_C2a ε (p.2.val 0)), sideMem_C2a F i hε p.1 p.2.2 hp⟩
   else sideTorus_C2a F i hε p.1
 
-/-- The inverse map of the side half collar. -/
 def sideInv_C2a (x : ↥(cutSet_C2a F)) : Torus × EuclideanHalfSpace 1 :=
   (((F.collar i).symm x.1).1, halfSpaceOneLift (2 * (ε * ((F.collar i).symm x.1).2) - 1))
 
-/-- The open target of the side half collar: `K ∩ σ_i(T² × {1/4 < ε s < 1})`. -/
 def sideTarget_C2a : Set ↥(cutSet_C2a F) :=
   {x | x.1 ∈ F.collar i '' (univ ×ˢ {s : ℝ | 1/4 < ε * s ∧ ε * s < 1})}
 
@@ -114,7 +109,6 @@ theorem sideTarget_subset_target_C2a {x : ↥(cutSet_C2a F)}
   rw [← hqx]
   refine (F.collar i).map_source (by rw [F.source_eq]; obtain ⟨-, h1, h2⟩ := hq; rcases hε with rfl | rfl <;> exact ⟨by linarith, by linarith⟩)
 
-/-- The open partial homeomorphism underlying the side half collar. -/
 def sideHomeo_C2a : OpenPartialHomeomorph (Torus × EuclideanHalfSpace 1) ↥(cutSet_C2a F) where
   toFun := sideFun_C2a F i hε
   invFun := sideInv_C2a F i (ε := ε)
@@ -212,8 +206,6 @@ def sideHomeo_C2a : OpenPartialHomeomorph (Torus × EuclideanHalfSpace 1) ↥(cu
     change 0 ≤ 2 * (ε * ((F.collar i).symm x.1).2) - 1
     linarith
 
-/-- **The side half collar** `(t, u) ↦ σ_i(t, ε (1/2 + u/2))` of the cut carrier, as a partial
-diffeomorphism from `T² × [0,1)`. -/
 def sideCollar_C2a : PartialDiffeomorph halfCollarModel (cutCarrier_C2a F).model
     (Torus × EuclideanHalfSpace 1) (cutCarrier_C2a F).Carrier ∞ :=
   { sideHomeo_C2a F i hε with
@@ -296,10 +288,8 @@ theorem injective_sideTorus_C2a : Function.Injective (sideTorus_C2a F i hε) := 
   have := (F.collar i).toOpenPartialHomeomorph.injOn (hs t) (hs t') h1
   exact (Prod.ext_iff.mp this).1
 
-/-- The cut torus on the side `ε`, as a subset of the cut carrier. -/
 def sideSet_C2a : Set ↥(cutSet_C2a F) := range (sideTorus_C2a F i hε)
 
-/-- Homeomorphism of the model torus onto the side torus. -/
 def sideParamHomeo_C2a : Torus ≃ₜ sideSet_C2a F i hε :=
   ((continuous_sideTorus_C2a F i hε).isClosedEmbedding (injective_sideTorus_C2a F i hε)).isEmbedding.toHomeomorph
 
@@ -359,8 +349,6 @@ theorem sideSet_blocks_disjoint_C2a {i j : Fin F.count} (hij : i ≠ j) :
     · exact sideSet_subset_target_C2a F j hR_C2a h
   exact (Set.disjoint_left.mp (F.disjoint hij)) hi hj
 
-/-- **S2: the gluing data.** The cut carrier with its `count` pairs of boundary tori
-`σ_i(·, -1/2)` (left) and `σ_i(·, 1/2)` (right), matched by the identity of the model torus. -/
 def cutGluing_C2a : TorusGluing (cutCarrier_C2a F) where
   count := F.count
   gluing :=
@@ -378,7 +366,7 @@ def cutGluing_C2a : TorusGluing (cutCarrier_C2a F) where
     change (sideParamHomeo_C2a F i hR_C2a) ((sideParamHomeo_C2a F i hL_C2a).symm
       ((sideParamHomeo_C2a F i hL_C2a) t)) = (sideParamHomeo_C2a F i hR_C2a) t
     rw [Homeomorph.symm_apply_apply]
-  torusOrientation := fun _ => GC.Seifert.productTorusOrientation
+  torusOrientation := fun _ => DifferentialGeometry.Topology.ThreeManifold.Seifert.productTorusOrientation
   leftCollar := fun i => sideCollar_C2a F i hL_C2a
   rightCollar := fun i => sideCollar_C2a F i hR_C2a
   left_source := fun i => rfl
@@ -402,7 +390,6 @@ def cutGluing_C2a : TorusGluing (cutCarrier_C2a F) where
 
 theorem cutGluing_count_C2a : (cutGluing_C2a F).count = F.count := rfl
 
-/-- Left collar value in the original collar coordinate: `σ_i(t, -(1/2 + u/2))`. -/
 theorem cutGluing_leftCollar_val_C2a (i : Fin F.count) {p : Torus × EuclideanHalfSpace 1}
     (hp : p ∈ halfCollarSource) :
     ((cutGluing_C2a F).leftCollar i p).1 = F.collar i (p.1, -(1/2 + p.2.val 0 / 2)) := by
@@ -417,4 +404,4 @@ theorem cutGluing_rightCollar_val_C2a (i : Fin F.count) {p : Torus × EuclideanH
 
 end Gluing
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

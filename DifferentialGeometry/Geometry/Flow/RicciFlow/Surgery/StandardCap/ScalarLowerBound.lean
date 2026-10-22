@@ -11,7 +11,7 @@ open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovC
 open DifferentialGeometry.Topology.Manifold.Attachment DifferentialGeometry.Geometry.Metric
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.StandardCap
 
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev Cap := {x : E3 // ‖x‖ ≤ transitionEnd}
@@ -53,9 +53,9 @@ theorem CanonicalStaticInsertionWitness.cap_scalar_eq_modelWindowPullback
   rw [hs]
   field_simp [d.scalar_pos.ne']
 
-end DifferentialGeometry.PDE.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.StandardCap
 
-namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.StandardCap
 
 private local instance {B : ℝ} {hB : 0 < B} : ChartedSpace E3 (InsertionQuotient hB) :=
   radialCapAttachmentChartedSpace transitionEnd_pos hB
@@ -129,4 +129,4 @@ theorem exists_canonicalStaticInsertionWitness_cap_scalar_lower_bound (A : ℝ) 
   have hh := mul_le_mul_of_nonneg_left hscalar d.scalar_pos.le
   simpa only [out, div_eq_mul_inv, one_mul] using hh
 
-end DifferentialGeometry.PDE.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.StandardCap

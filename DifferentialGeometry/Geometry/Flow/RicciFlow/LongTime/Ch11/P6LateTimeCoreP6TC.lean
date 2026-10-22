@@ -1,24 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6LateTimeCoreDefP6TC
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6NormalizePrefixP6X3
 
-/-!
-# 时间版 normalized-prefix 反证：`canonicalLateTimeCore_of_normalized_prefix_P6TC`（O-CH11-P6TIME G2a）
-
-R-C11-14 D-2 / G0 (a)：jointD 链上**唯一**的空间投影点是 `lateCoreAt_of_normalized_prefix_P6X3`
-（P6NormalizePrefixP6X3.lean L52–256）：它的反例取 `¬∃W` 坏点，并以
-`noWitness_castRescale_P6X … hG.1` 喂 retained selector 的 `hbad`。本文件：
-* **`noGood_castRescale_P6TC`**：`¬HSCTC` 坏点重标度（`c = r²`）后仍 `¬HSCTC`——空间分量走
-  `noWitness_castRescale_P6X`，时间分量走树内 `derivWithin_rescale_iff_P6X`（`∂R̃ = c²∂R`、`Ctime` 不变），
-  前件 `time (activeStage) < v`、`v < horizon` 同除 `c`；
-* `lateTimeCoreAt_mono_P6TC`：单个 `A` 的时间版对 `A` 向下单调（照 `lateCoreAt_mono_P6X`）；
-* **`lateTimeCoreAt_of_normalized_prefix_P6TC`** /
-  **`canonicalLateTimeCore_of_normalized_prefix_P6TC`**：binder（`hanti hcan hder T₀ Qt hPN`）
-  与 `_P6X3` 原文逐字相同；证明照抄，只把坏点谓词换成 `¬HSCTC`、`hbad` 换成
-  `noGood_castRescale_P6TC`，结论换时间版。
-陈述由 build-logs/scratch/O-CH11-P6TIME/mk_g2.py 从 `P6NormalizePrefixP6X3.lean`
-（sha256 e7647c09a841df4b…）逐字抽取 + 定点替换生成。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -27,19 +9,18 @@ open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
 namespace RetainedCoreHistory
 
-/-- **`¬HSCTC` 坏点重标度后仍 `¬HSCTC`**（`c > 0`，同 `ε C1 C2 Ctime`）。 -/
 theorem noGood_castRescale_P6TC (H : RetainedCoreHistory.{u}) {c : ℝ} (hc : 0 < c)
     (v : Icc (0 : ℝ) H.toHistory.horizon) (x : (H.toHistory.stageAt v).Carrier)
     {eps C1 C2 : ℝ} {Ctime : ℝ≥0}
@@ -73,18 +54,17 @@ theorem noGood_castRescale_P6TC (H : RetainedCoreHistory.{u}) {c : ℝ} (hc : 0 
 
 end RetainedCoreHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
-/-- 单个 `A` 的时间版对 `A` 向下单调（照抄 `lateCoreAt_mono_P6X`，输出换 HSCTC）。 -/
 theorem lateTimeCoreAt_mono_P6TC {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {A A' : ℝ}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {A A' : ℝ}
     (h :
       ∃ K₁ T : ℝ, 0 < K₁ ∧ 0 < T ∧
         ∀ n, let H := (F.tower.history n).toHistory;
@@ -116,10 +96,8 @@ theorem lateTimeCoreAt_mono_P6TC {P : OrientedThreeStage.{u}} {g : P.Metric}
   have hr : 0 < r := hs.1
   exact hB n t p r hTt ht hs hv' y (riemannianBallOf_mono _ _ (by nlinarith) hy) hK
 
-/-- **(b) 时间版于单个 `A > 1` ⇐ S5 + S11 + `hPNP`**：照抄 `lateCoreAt_of_normalized_prefix_P6X3`，坏点谓词
-`¬∃W` → `¬HSCTC`（不做空间投影）。 -/
 theorem lateTimeCoreAt_of_normalized_prefix_P6TC {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     (hanti : AntitoneOn q.neckRadius (Ici 0))
     (hcan : HistoryCanonicalSupply_C11S F q.neckRadius ε C1 C2)
     (hder : TimeDerivativeSupply_C11E F q.neckRadius Ctime) (T₀ Qt : ℕ → ℝ)
@@ -129,7 +107,7 @@ theorem lateTimeCoreAt_of_normalized_prefix_P6TC {P : OrientedThreeStage.{u}} {g
           (pTo : ∀ k, ((Ho k).toHistory.stageAt (Tno k)).Carrier) (r : ℕ → ℝ)
           (hr : ∀ k, 0 < r k), (∀ k : ℕ, (k : ℝ) + 1 ≤ (Tno k : ℝ)) →
           (∀ k, 2 * r k ^ 2 < (Tno k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
           (∀ k, ENNReal.ofReal (A⁻¹ * r k ^ 3) ≤ ballVolume ((Ho k).toHistory.stageMetric
             ((Ho k).toHistory.activeStage (Tno k)) (Tno k)) (pTo k) (r k)) →
         let c : ℕ → ℝ := fun k => r k ^ 2
@@ -141,7 +119,7 @@ theorem lateTimeCoreAt_of_normalized_prefix_P6TC {P : OrientedThreeStage.{u}} {g
           (Ho k).castRescale_P6X (hc k) (Tno k) (pTo k)
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
           (∀ k, T₀ k ≤ c k * (aSeed k : ℝ)) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
@@ -329,10 +307,8 @@ theorem lateTimeCoreAt_of_normalized_prefix_P6TC {P : OrientedThreeStage.{u}} {g
   rw [le_sub_iff_add_le, le_div_iff₀ (hc k)]
   linarith [htime k]
 
-/-- **(b) 时间版 ⇐ S5 + S11 + `hPNP`**（binder 与 `canonicalLateCore_of_normalized_prefix_P6X3` 逐字相同；
-`A ≤ 1` 借 `max A 2`）。 -/
 theorem canonicalLateTimeCore_of_normalized_prefix_P6TC {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     (hanti : AntitoneOn q.neckRadius (Ici 0))
     (hcan : HistoryCanonicalSupply_C11S F q.neckRadius ε C1 C2)
     (hder : TimeDerivativeSupply_C11E F q.neckRadius Ctime) (T₀ Qt : ℕ → ℝ)
@@ -342,7 +318,7 @@ theorem canonicalLateTimeCore_of_normalized_prefix_P6TC {P : OrientedThreeStage.
           (pTo : ∀ k, ((Ho k).toHistory.stageAt (Tno k)).Carrier) (r : ℕ → ℝ)
           (hr : ∀ k, 0 < r k), (∀ k : ℕ, (k : ℝ) + 1 ≤ (Tno k : ℝ)) →
           (∀ k, 2 * r k ^ 2 < (Tno k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
           (∀ k, ENNReal.ofReal (A⁻¹ * r k ^ 3) ≤ ballVolume ((Ho k).toHistory.stageMetric
             ((Ho k).toHistory.activeStage (Tno k)) (Tno k)) (pTo k) (r k)) →
         let c : ℕ → ℝ := fun k => r k ^ 2
@@ -354,7 +330,7 @@ theorem canonicalLateTimeCore_of_normalized_prefix_P6TC {P : OrientedThreeStage.
           (Ho k).castRescale_P6X (hc k) (Tno k) (pTo k)
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
           (∀ k, T₀ k ≤ c k * (aSeed k : ℝ)) →
         ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
@@ -398,10 +374,4 @@ theorem canonicalLateTimeCore_of_normalized_prefix_P6TC {P : OrientedThreeStage.
   exact lateTimeCoreAt_mono_P6TC
     (lateTimeCoreAt_of_normalized_prefix_P6TC hanti hcan hder T₀ Qt hPN hA2) hA (le_max_left _ _)
 
-/-- 投影回旧形：时间版 normalized-prefix ⇒ 原 `canonicalLateCore_of_normalized_prefix_P6X3` 的结论。 -/
-example : type_of% @canonicalLateCore_of_normalized_prefix_P6X3.{u} := by
-  intro P g F q ε C1 C2 Ctime hanti hcan hder T₀ Qt hPN
-  exact canonicalLateCore_of_timeCore_P6TC
-    (canonicalLateTimeCore_of_normalized_prefix_P6TC hanti hcan hder T₀ Qt hPN)
-
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

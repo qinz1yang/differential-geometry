@@ -6,7 +6,7 @@ import DifferentialGeometry.Topology.MetricSpace.PolynomialCovering
 open Filter Set
 open scoped MeasureTheory
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 universe u v
 variable {X : ℕ → Type u} {Y : Type v}
@@ -189,4 +189,4 @@ theorem PointedGHConverges.dimH_le_of_ceil_covering
   refine ⟨(2 + 4 * B ((i : ℝ) + 1 + 1)) ^ n, by positivity, ?_⟩
   exact polynomial_nets_closedBall_of_ceil_covering h n B hB hcover (by positivity)
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

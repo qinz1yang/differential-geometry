@@ -1,30 +1,17 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySphereCutDrillRaw
 
-/-!
-# Consumer of the relative raw fibre excision: the physical form
-
-`exists_relativeRawPhysicalExcision`: a raw presentation of a connected compact carrier `W` with
-ports supplies one actual physical fibre excision of `W`: an ambient regular-fibre chart `φ` of `W`
-(closed radius-three disc times the circle in its source, target in the interior), the connected
-retained carrier `L ↪ W` off the open unit tube, and a raw presentation of `L` with `n + 1` ports —
-the old ports of `W` after one recorded shrinking, and the radial collar of the tube last. This is
-the relative form of `exists_rawPhysicalExcisionData` (`Closure/RawPhysicalExcisionData.lean:32`)
-and the drilling input of the relative reverse-connected-sum comparison.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-/-- **Relative physical fibre excision with ports.** -/
 theorem exists_relativeRawPhysicalExcision (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
     (G : RawGraphPresentation W) :
     ∃ φ : PartialDiffeomorph (𝓘(ℝ, ℂ).prod (𝓡 1)) W.model (PlaneLift.{u} × Circle) W.Carrier ∞,
@@ -51,4 +38,4 @@ theorem exists_relativeRawPhysicalExcision (W : CompactCarrier.{u}) [ConnectedSp
     G.transportRegularFibreTube_interior ψ h3 hI, L, η, R, he, δ, hδ, hδ1, hLkind, hconn ‹_›, hη,
     hrange, hbij, hpos, hold, hnew⟩
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

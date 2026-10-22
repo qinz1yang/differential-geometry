@@ -9,7 +9,7 @@ noncomputable section
 open Bundle Manifold Set MeasureTheory Topology
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+namespace DifferentialGeometry.RicciFlow.Extinction.Width
 
 open Surgery.Topology
 
@@ -28,7 +28,6 @@ theorem regularFamily_area_bddAbove (g : SmoothRiemannianMetric I Q)
     BddAbove (Set.range (fun k => regularLeastArea g (Γ k))) :=
   (isCompact_range ((continuous_regularLeastArea g).comp Γ.continuous)).bddAbove
 
-
 def familyMaximum (g : SmoothRiemannianMetric I Q)
     (Γ : RegularFamily (I := I) (Q := Q) (Sphere 2)) : ℝ :=
   sSup (Set.range (fun k => regularLeastArea g (Γ k)))
@@ -37,7 +36,6 @@ theorem regularLeastArea_le_familyMaximum (g : SmoothRiemannianMetric I Q)
     (Γ : RegularFamily (I := I) (Q := Q) (Sphere 2)) (k : Sphere 2) :
     regularLeastArea g (Γ k) ≤ familyMaximum g Γ :=
   le_csSup (regularFamily_area_bddAbove g Γ) ⟨k, rfl⟩
-
 
 theorem familyMaximum_attained (g : SmoothRiemannianMetric I Q)
     (Γ : RegularFamily (I := I) (Q := Q) (Sphere 2)) :
@@ -55,11 +53,9 @@ theorem familyMaximum_nonneg (g : SmoothRiemannianMetric I Q)
   rw [hk]
   exact regularLeastArea_nonneg g (Γ k)
 
-
 def regularAreaMap (g : SmoothRiemannianMetric I Q) :
     C(ContractibleRegularLoop (I := I) (Q := Q), ℝ) :=
   ⟨regularLeastArea g, continuous_regularLeastArea g⟩
-
 
 theorem familyMaximum_eq_norm (g : SmoothRiemannianMetric I Q)
     (Γ : RegularFamily (I := I) (Q := Q) (Sphere 2)) :
@@ -74,14 +70,12 @@ theorem familyMaximum_eq_norm (g : SmoothRiemannianMetric I Q)
       Real.norm_eq_abs, abs_of_nonneg (regularLeastArea_nonneg g (Γ k))] using
       regularLeastArea_le_familyMaximum g Γ k
 
-
 theorem continuous_familyMaximum (g : SmoothRiemannianMetric I Q) :
     Continuous (familyMaximum g : RegularFamily (I := I) (Q := Q) (Sphere 2) → ℝ) := by
   have h : Continuous (fun Γ : RegularFamily (I := I) (Q := Q) (Sphere 2) =>
       ‖(regularAreaMap g).comp Γ‖) :=
     continuous_norm.comp (ContinuousMap.continuous_postcomp (regularAreaMap g))
   exact h.congr fun Γ => (familyMaximum_eq_norm g Γ).symm
-
 
 def representativeMaxima (g : SmoothRiemannianMetric I Q)
     (ξ : FreeContractibleSphereClass Q) : Set ℝ :=
@@ -98,7 +92,6 @@ theorem representativeMaxima_bddBelow (g : SmoothRiemannianMetric I Q)
   rintro _ ⟨Γ, rfl⟩
   exact familyMaximum_nonneg g Γ.1
 
-
 def classWidth (g : SmoothRiemannianMetric I Q) (ξ : FreeContractibleSphereClass Q) : ℝ :=
   sInf (representativeMaxima g ξ)
 
@@ -113,7 +106,6 @@ theorem classWidth_le_familyMaximum (g : SmoothRiemannianMetric I Q)
     classWidth g ξ ≤ familyMaximum g Γ.1 :=
   csInf_le (representativeMaxima_bddBelow g ξ) ⟨Γ, rfl⟩
 
-
 theorem familyMaximum_le_mul (g h : SmoothRiemannianMetric I Q) {c : ℝ} (hc : 0 ≤ c)
     (Γ : RegularFamily (I := I) (Q := Q) (Sphere 2))
     (hpoint : ∀ k, regularLeastArea h (Γ k) ≤ c * regularLeastArea g (Γ k)) :
@@ -122,7 +114,6 @@ theorem familyMaximum_le_mul (g h : SmoothRiemannianMetric I Q) {c : ℝ} (hc : 
   rintro _ ⟨k, rfl⟩
   exact (hpoint k).trans
     (mul_le_mul_of_nonneg_left (regularLeastArea_le_familyMaximum g Γ k) hc)
-
 
 theorem classWidth_le_mul (g h : SmoothRiemannianMetric I Q) {c : ℝ} (hc : 0 < c)
     (ξ : FreeContractibleSphereClass Q)
@@ -137,7 +128,6 @@ theorem classWidth_le_mul (g h : SmoothRiemannianMetric I Q) {c : ℝ} (hc : 0 <
   have h := (div_le_iff₀ hc).mp hlower
   simpa only [mul_comm] using h
 
-
 theorem exists_representative_maximum_lt (g : SmoothRiemannianMetric I Q)
     (ξ : FreeContractibleSphereClass Q) {η : ℝ} (hη : 0 < η) :
     ∃ Γ : RegularRepresentative (I := I) ξ, familyMaximum g Γ.1 < classWidth g ξ + η := by
@@ -146,7 +136,6 @@ theorem exists_representative_maximum_lt (g : SmoothRiemannianMetric I Q)
     (show sInf (representativeMaxima g ξ) < classWidth g ξ + η from
       lt_add_of_pos_right _ hη)
   exact ⟨Γ, hΓ⟩
-
 
 def nullFamilyClass (q : Q) : FreeContractibleSphereClass Q :=
   FreeHomotopyClass.mk (ContinuousMap.const (Sphere 2)
@@ -165,7 +154,6 @@ theorem familyMaximum_constant (g : SmoothRiemannianMetric I Q) (q : Q) :
     familyMaximum g (constantRegularRepresentative (I := I) q).1 = 0 := by
   unfold familyMaximum constantRegularRepresentative
   simp only [ContinuousMap.const_apply, regularLeastArea_constant, Set.range_const, csSup_singleton]
-
 
 theorem classWidth_null (g : SmoothRiemannianMetric I Q) (q : Q) :
     classWidth g (nullFamilyClass q) = 0 := by
@@ -309,7 +297,6 @@ theorem eventually_uniform_relative_metric_bound
     convert! hp.le using 1)
   simpa only [heval] using hall
 
-
 theorem classWidth_relative_metric_bound (g h : SmoothRiemannianMetric I Q)
     {δ : ℝ} (hδ : 0 ≤ δ) (hδone : δ < 1)
     (hmetric : ∀ q (v : TangentSpace I q),
@@ -329,7 +316,6 @@ theorem classWidth_relative_metric_bound (g h : SmoothRiemannianMetric I Q)
     (Real.sqrt_le_sqrt (by linarith)) hquad ξ
   rw [Real.sq_sqrt hminus.le, Real.sq_sqrt hplus] at hw
   exact abs_le.mpr ⟨by nlinarith [hw.1], by nlinarith [hw.2]⟩
-
 
 omit connectedQ in
 theorem leastArea_relative_metric_bound (g h : SmoothRiemannianMetric I Q)
@@ -408,7 +394,6 @@ theorem continuousOn_leastArea_metricFamily
   rw [Real.dist_eq]
   exact (leastArea_relative_metric_bound (g t₀) (g t) hδ.le hδone ht γ hctr
     (hLip t₀) (hLip t)).trans_lt hδA
-
 
 omit connectedQ in
 theorem regularLeastArea_relative_metric_bound (g h : SmoothRiemannianMetric I Q)
@@ -537,7 +522,7 @@ theorem continuousOn_regularLeastArea_family [Nonempty Q]
     _ ≤ δ * (A + 2) := by nlinarith
     _ < ε := hδbound
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+end DifferentialGeometry.RicciFlow.Extinction.Width
 
 end
 
@@ -546,7 +531,7 @@ noncomputable section
 open Bundle Manifold Set Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+namespace DifferentialGeometry.RicciFlow.Extinction.Width
 
 open Surgery.Topology
 
@@ -616,6 +601,6 @@ theorem uniform_regularLeastArea_of_uniform_embeddingFirstJet
   obtain ⟨n, hn⟩ := hsmall.exists
   exact (not_lt_of_ge (hlarge (φ n))) hn
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+end DifferentialGeometry.RicciFlow.Extinction.Width
 
 end

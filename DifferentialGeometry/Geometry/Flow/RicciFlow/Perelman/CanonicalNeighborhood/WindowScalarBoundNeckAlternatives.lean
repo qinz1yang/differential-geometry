@@ -7,10 +7,10 @@ noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 universe u
 
@@ -152,7 +152,6 @@ theorem exists_scalar_bound_far_of_neck_alternatives :
     (hball v).isConnected.isPreconnected.subset_connectedComponentIn hp
       (compl_subset_compl.mpr hcentral)
   exact hzcomp (hcomponent hz)
-
 
 theorem exists_uniform_scalar_bound_on_openClosed_window_of_neck_alternatives :
     ∃ εfar : ℝ, 0 < εfar ∧ ∀ {P : PointedRiemannianManifold.{u, 0, 0} I3} [ConnectedSpace P.M]
@@ -423,4 +422,4 @@ def windowNeckAccuracy : ℝ :=
 theorem windowNeckAccuracy_pos : 0 < windowNeckAccuracy.{u} :=
   exists_uniform_scalar_bound_on_openClosed_window_of_neck_alternatives.{u}.choose_spec.1
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -2,19 +2,10 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SeedWindowSc
 
 set_option autoImplicit false
 
-/-!
-# CX-SPINE G27：随标量上界变化但有定量深度的 window constants
-
-只在 m=1 调用 G7 选择基础 k0/lambda0/beta0。随后 k=k0(m+1)，
-lambda=lambda0/(m+1)，beta=beta0/(m+1)，保留所有预算并暴露准确 beta 衰减率。
-这是数值补强，不生产 full Good、几何域或任意 M/tau 的 trace-chain 合同。
--/
-
 open scoped NNReal
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-/-- 基础常数先于所有 m 选择；准确 beta0/(m+1) 支付整个 G7 数值合同。 -/
 theorem exists_uniform_seed_window_constants_CXSP
     {H Δ γ : ℝ} (hH : 4 ≤ H) (Ctime Cgrad : ℝ≥0) (hΔ : 0 < Δ) (hγ : 0 < γ) :
     ∃ k0 lam0 β0 : ℝ, 0 < k0 ∧ 0 < lam0 ∧ 0 < β0 ∧
@@ -92,7 +83,6 @@ theorem exists_uniform_seed_window_constants_CXSP
     rw [heq]
     exact hdrift0
 
-/-- 同一基础常数的 physical-scale 版本；beta 衰减率仍明确且先于 queries。 -/
 theorem exists_uniform_seed_window_scale_CXSP
     {H Δ γ : ℝ} (hH : 4 ≤ H) (Ctime Cgrad : ℝ≥0) (hΔ : 0 < Δ) (hγ : 0 < γ) :
     ∃ k0 lam0 β0 : ℝ, 0 < k0 ∧ 0 < lam0 ∧ 0 < β0 ∧
@@ -117,4 +107,4 @@ theorem exists_uniform_seed_window_scale_CXSP
   exact seed_window_scale_of_constants_CXSP hH (by linarith) Ctime Cgrad hlam hβ hJ hHi
     hlamH hlamγ hgrad hklam hβH htime hdrift r t hr ht
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

@@ -3,24 +3,6 @@ import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Basic
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.Defs
 import DifferentialGeometry.Geometry.Collapse.AnnularAdaptedCoordinates
 
-/-!
-# Inward minimizing directions at a rescaled metric (LC54/LC55 at scale `R`)
-
-Master207A, A:22905 (LC55) and its use in LC57 at a fixed scale `R`: the normalized model is
-`(N, R⁻¹ d, R⁻² g)`, realized by the instances `m.rescale R⁻¹`, `radialScaledBundle g R⁻¹`,
-`radialScaledContinuous`, `radialScaledManifold` (`AnnularAdaptedCoordinates.lean`). Constant
-scaling does not change the Christoffel symbols, hence not the geodesics; with `d_R = R⁻¹ d` and the
-reparametrization `γ_{c v}(s) = γ_v(c s)` (`intrinsicGeo_smul_apply`), the inward unit minimizing
-directions of the rescaled metric are `R` times those of `g`:
-`v ∈ 𝒰_R(n, q) ↔ R⁻¹ v ∈ 𝒰(n, q)`.
-
-* `chartChristoffel_scaleMetric`, `chartChristoffelContraction_scaleMetric`,
-  `isGeodesic_scaleMetric_iff`: the geodesic equation is scale invariant.
-* `intrinsicGeodesic_radialScaled_eq`: the intrinsic geodesics of `R⁻² g` (rescaled instances)
-  are those of `g`.
-* `mem_inwardMinimizingDirections_radialScaled_iff`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -92,7 +74,6 @@ private theorem chartGramOnE_scale' (c : ℝ) (hc : 0 < c) (g : SmoothRiemannian
   simp [chartGramOnE, DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply,
     scaleMetric_inner]
 
-/-- Constant scaling does not change the chart Christoffel symbols. -/
 theorem chartChristoffel_scaleMetric (c : ℝ) (hc : 0 < c) (g : SmoothRiemannianMetric I M)
     (x₀ : M) (i j k : Fin (Module.finrank ℝ E)) (y : E) :
     chartChristoffel (I := I) (scaleMetric (I := I) c hc g) x₀ i j k y =
@@ -110,7 +91,6 @@ theorem chartChristoffel_scaleMetric (c : ℝ) (hc : 0 < c) (g : SmoothRiemannia
   simp only [Matrix.smul_apply, smul_eq_mul]
   field_simp [hc₀]
 
-/-- Constant scaling does not change the Christoffel contraction of the geodesic equation. -/
 theorem chartChristoffelContraction_scaleMetric (c : ℝ) (hc : 0 < c)
     (g : SmoothRiemannianMetric I M) (x₀ : M) (v w y : E) :
     chartChristoffelContraction (I := I) (scaleMetric (I := I) c hc g) x₀ v w y =
@@ -119,7 +99,6 @@ theorem chartChristoffelContraction_scaleMetric (c : ℝ) (hc : 0 < c)
   unfold chartChristoffelContraction
   simp_rw [chartChristoffel_scaleMetric (I := I) c hc g]
 
-/-- The geodesic equation is invariant under constant scaling of the metric. -/
 theorem isGeodesic_scaleMetric_iff (c : ℝ) (hc : 0 < c) {g : SmoothRiemannianMetric I M}
     {γ : ℝ → M} :
     IsGeodesic (I := I) (scaleMetric (I := I) c hc g) γ ↔ IsGeodesic (I := I) g γ := by
@@ -141,16 +120,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
   [SigmaCompactSpace M] hM in
-/-- On a Riemannian manifold whose bundle metric is `g`, the metric-space distance realizes the
-`g`-length distance. -/
 theorem riemannianEDistOf_eq_ofReal_dist (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g) (a b : M) :
     riemannianEDistOf g a b = ENNReal.ofReal (dist a b) := by
   rw [riemannianEDistOf_eq_riemannianEDist g hEnorm, ← IsRiemannianManifold.out (I := I),
     edist_dist]
 
-/-- A continuous geodesic of a constant multiple of `g` with initial data `(p, v)` is the
-intrinsic geodesic of `g` with that initial data. -/
 theorem eq_intrinsicGeodesic_of_isGeodesic_scaleMetric
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g) {c : ℝ}
     (hc : 0 < c) {p : M} {v : TangentSpace I p} {Γ : ℝ → M}
@@ -163,8 +138,6 @@ theorem eq_intrinsicGeodesic_of_isGeodesic_scaleMetric
     (h0.trans (intrinsicGeodesic_zero (I := I) g hEnorm p v).symm)
     (hv.trans (intrinsicGeodesic_mfderiv_zero (I := I) g hEnorm p v).symm)
 
-/-- The rescaled intrinsic geodesic is a geodesic of the scaled tensor (stated for the original
-smooth structure). -/
 theorem isGeodesic_radialScaled_intrinsicGeodesic (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g) {R : ℝ} (hR : 0 < R) (p : M)
     (v : TangentSpace I p) :
@@ -190,7 +163,6 @@ theorem isGeodesic_radialScaled_intrinsicGeodesic (g : SmoothRiemannianMetric I 
   have hnR : IsMetricNorm (I := I) (M := M) gR := isMetricNorm_of_riemannianBundle gR
   exact intrinsicGeodesic_isGeodesic (I := I) gR hnR p v
 
-/-- The rescaled intrinsic geodesic is continuous. -/
 theorem continuous_radialScaled_intrinsicGeodesic (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g) {R : ℝ} (hR : 0 < R) (p : M)
     (v : TangentSpace I p) :
@@ -215,7 +187,6 @@ theorem continuous_radialScaled_intrinsicGeodesic (g : SmoothRiemannianMetric I 
   have hnR : IsMetricNorm (I := I) (M := M) gR := isMetricNorm_of_riemannianBundle gR
   exact intrinsicGeodesic_continuous (I := I) gR hnR p v
 
-/-- The rescaled intrinsic geodesic starts at `p`. -/
 theorem radialScaled_intrinsicGeodesic_zero (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g) {R : ℝ} (hR : 0 < R) (p : M)
     (v : TangentSpace I p) :
@@ -240,7 +211,6 @@ theorem radialScaled_intrinsicGeodesic_zero (g : SmoothRiemannianMetric I M)
   have hnR : IsMetricNorm (I := I) (M := M) gR := isMetricNorm_of_riemannianBundle gR
   exact intrinsicGeodesic_zero (I := I) gR hnR p v
 
-/-- The rescaled intrinsic geodesic has initial velocity `v`. -/
 theorem radialScaled_intrinsicGeodesic_mfderiv_zero (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g) {R : ℝ} (hR : 0 < R) (p : M)
     (v : TangentSpace I p) :
@@ -265,9 +235,6 @@ theorem radialScaled_intrinsicGeodesic_mfderiv_zero (g : SmoothRiemannianMetric 
   have hnR : IsMetricNorm (I := I) (M := M) gR := isMetricNorm_of_riemannianBundle gR
   exact intrinsicGeodesic_mfderiv_zero (I := I) gR hnR p v
 
-/-- **The intrinsic geodesics of `R⁻² g` are those of `g`.** With the rescaled instances
-(`m.rescale R⁻¹`, `radialScaledBundle g R⁻¹`, …) the intrinsic geodesic of the scaled tensor with
-initial velocity `v` is the intrinsic geodesic of `g` with the same initial velocity. -/
 theorem intrinsicGeodesic_radialScaled_eq (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g) {R : ℝ} (hR : 0 < R) (p : M)
     (v : TangentSpace I p) :
@@ -288,8 +255,6 @@ theorem intrinsicGeodesic_radialScaled_eq (g : SmoothRiemannianMetric I M)
     (radialScaled_intrinsicGeodesic_zero g hEnorm hR p v)
     (radialScaled_intrinsicGeodesic_mfderiv_zero g hEnorm hR p v)
 
-/-- **Inward minimizing directions at the rescaled metric.** With the rescaled instances, `v` is
-an inward unit minimizing direction of `R⁻² g` at `q` toward `n` iff `R⁻¹ v` is one of `g`. -/
 theorem mem_inwardMinimizingDirections_radialScaled_iff {g : SmoothRiemannianMetric I M}
     {hEnorm : IsMetricNorm (I := I) (M := M) g} {R : ℝ} (hR : 0 < R) {n q : M}
     {v : TangentSpace I q} :

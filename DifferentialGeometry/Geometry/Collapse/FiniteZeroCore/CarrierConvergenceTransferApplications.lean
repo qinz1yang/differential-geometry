@@ -1,17 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.CarrierConvergenceTransfer
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Basic
 
-/-!
-# Consumer of the chart transfer (lane LFR49-A, group G3)
-
-`CarrierRechart.exists_comparison_data`: comparison maps `j i : N → Y i` in LFR48's input shape
-(order `k ≥ m + 1`, exhaustion, `C^m` coefficient convergence in the charts of `N`, distortion at
-`q`) give comparison maps `jc i = j i ∘ id` FROM the re-charted carrier `N' = CarrierRechart e Λ`
-(`e` of class `C^s`, `m + 1 ≤ s`) of order `m + 1`, with the same values, exhaustion, `C^m`
-coefficient convergence to the transported metric `CarrierRechart.metric` in the charts of `N'`,
-and distortion at `⟨q⟩`: exactly LFR48's input on `N'` with `K' = m + 1`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -23,7 +12,7 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.MetricSmoothing
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {EB F : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB] [NormedAddCommGroup F]
@@ -31,7 +20,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [IsManifold (𝓘(ℝ, EB).prod 𝓘(ℝ, F)) ∞ X]
   {N : Type*} [MetricSpace N] [ProperSpace N] [ChartedSpace E N] [IsManifold 𝓘(ℝ, E) ∞ N]
 
-/-- **Comparison maps from the re-charted carrier (LFR48's input on `N'`).** -/
 theorem CarrierRechart.exists_comparison_data (Λ : (EB × F) ≃L[ℝ] E) {s : ℕ∞}
     (e : X ≃ₘ^s⟮𝓘(ℝ, EB).prod 𝓘(ℝ, F), 𝓘(ℝ, E)⟯ N) {m : ℕ} {n : ℕ∞ω}
     (G : ContMDiffRiemannianMetric 𝓘(ℝ, E) n E (TangentSpace 𝓘(ℝ, E) : N → Type _))

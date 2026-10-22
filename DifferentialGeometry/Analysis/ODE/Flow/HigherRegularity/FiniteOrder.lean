@@ -1,6 +1,5 @@
 import DifferentialGeometry.Analysis.ODE.Flow.C1Regularity.ContDiffOnOne
 
-
 noncomputable section
 
 open Set Function Filter Metric Asymptotics Real

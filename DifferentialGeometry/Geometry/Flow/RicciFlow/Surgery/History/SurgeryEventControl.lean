@@ -1,10 +1,11 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.EventTimeTranslation
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.MarkedContinuation
+
 set_option autoImplicit false
 noncomputable section
 open Set
-namespace GC.GeneralFlow
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 def SurgeryEventControl {P Q : OrientedThreeStage.{u}} {a s : ℝ}
@@ -33,8 +34,8 @@ theorem event_control_translate {P Q : OrientedThreeStage.{u}} {a s : ℝ}
 
 theorem controlled_event_geometry {P Q : OrientedThreeStage.{u}} {a s : ℝ}
     (E : RetainedCoreEvent P Q a s) (h : SurgeryEventControl E) :
-    GC.Surgery.ActualMetricEventGeometry E.toMetricCutCapEvent :=
-  GC.Surgery.actual_metric_event_geometry E.toMetricCutCapEvent h.2.1 h.2.2
+    DifferentialGeometry.RicciFlow.Surgery.ActualMetricEventGeometry E.toMetricCutCapEvent :=
+  DifferentialGeometry.RicciFlow.Surgery.actual_metric_event_geometry E.toMetricCutCapEvent h.2.1 h.2.2
 
 theorem history_control_append {Q : OrientedThreeStage.{u}}
     (H : RetainedCoreHistory.{u}) (hH : HistoryEventControl H) {s : ℝ}
@@ -63,4 +64,4 @@ theorem history_control_extend
       H.initialMetric (Fin.last H.eventCount)) :
     HistoryEventControl (H.extendHorizon T hT S hi) := hH
 
-end GC.GeneralFlow
+end DifferentialGeometry.RicciFlow.Surgery

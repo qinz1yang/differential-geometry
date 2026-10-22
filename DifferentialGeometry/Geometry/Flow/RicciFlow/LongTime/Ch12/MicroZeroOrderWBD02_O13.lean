@@ -1,39 +1,23 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.MicroWholeBallShi_O13
 import DifferentialGeometry.Geometry.Metric.Distance.Ball
 
-/-!
-# CH12-O13, group 3: whole-ball zero order at micro balls from Z1 and a test-ball-free kernel
-
-Blueprint WBD02 (`lem:collapse-microscopic-whole-ball`, master207A.tex l.31378–31427) in the
-unrescaled form.  Inputs: `hZ1` (the Z1 low point, shape of CH12-S33's
-`micro_low_scalar_point_S33`) and `hKcan`, the bounded-curvature-at-bounded-distance kernel
-(KL70.2) WITHOUT a volume-test premise and WITHOUT a cap alternative, uniform at late times.
-O3's local kernel does not have this form (it needs the level point inside a `w`-test ball and
-`Λ(A) ≤ (r/8)√R`); `hKcan` is the target of the K-can route recorded in `state-CH12-O13.md`.
-
-Proof: low point `y₀ ∈ B(p, ρ/8)` with `R(y₀) ≤ D/ρ²`; if `R(q) > D/ρ²` the path-connected ball
-contains `z` with `R(z) = D/ρ²` (intermediate values); the kernel at `z` with `A = 2√D` covers
-`B(z, 2ρ) ∋ q`, so `R(q) ≤ Q D / ρ²`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Topology
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian Set
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {δ : ℝ → ℝ}
 
-/-- Intermediate values of the scalar curvature on a (path-connected) metric ball. -/
 theorem exists_level_point_O13 {M : Type*} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
     (g : SmoothRiemannianMetric ThreeModel M) (p : M) {ρ c : ℝ} (hρ : 0 < ρ)
@@ -44,8 +28,7 @@ theorem exists_level_point_O13 {M : Type*} [TopologicalSpace M]
   have hcont : Continuous (metricScalarAt g) := (metricScalar_smooth g).continuous
   exact hpc.isConnected.isPreconnected.intermediate_value hy₁ hy₂ hcont.continuousOn ⟨h₁, h₂⟩
 
-/-- **Z0 (WBD02) from Z1 and the test-ball-free kernel `hKcan`.** -/
-theorem micro_zero_order_of_kernel_O13 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
+theorem micro_zero_order_of_kernel_O13 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (hZ1 : ∀ w : ℝ, 0 < w → ∃ D : ℝ, 1 ≤ D ∧
       ∀ s : RegularSlice F.observation, ∀ (p : s.stage.Carrier) (ρ : ℝ), 0 < ρ →
         ρ ≤ Hp.parameters.neckRadius s.time →
@@ -122,4 +105,4 @@ theorem micro_zero_order_of_kernel_O13 (Hp : GC.LongTime.AnalyticSurgeryProfile 
     calc metricScalarAt s.metric q ≤ Q * (D / ρ ^ 2) := hb
       _ = Q * D / ρ ^ 2 := by ring
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

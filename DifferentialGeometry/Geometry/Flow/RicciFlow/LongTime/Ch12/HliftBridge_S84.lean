@@ -6,22 +6,15 @@ noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology Set
-open Manifold GC.LongTime GC.LongTime.Ch12
+open DifferentialGeometry.RicciFlow.Surgery.Topology Set
+open Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff ENNReal
 universe u
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-/-- CH12-S84 adapter: the `Ioo` datum `hlift0` of `persistentModelPatch_of_windows_S61` /
-`singleModel_S72` / `hone_S4_S72` from the `Ico` datum `hlift0Ico` (the output shape of the O24 / O32 chain after
-[FROZEN v3] CH12-S70 hLTF04, plus the left-coverage clause `∀ r ∈ window, r ≤ s → a ≤ r`, true for the producer
-`hLTF04Ico_S70` whose lift starts at `a ≤ t = min window`) and the backward-crossing bridge `hbridge`
-(= `hlift_Ioo_of_Ico_S84`, [FROZEN] CH12-S84 bridge, proof: lane S89), applied at `S := ball (4 ρ j)`,
-`W := [2^j T, 2^(j+1) T]`, `w := f j`.  `hneg`: the post-side scalar of `f j t` on the ball is `≤ 0`
-(hyperbolic model region; from `hacc` closeness, LTF03 defect `< 1`). -/
 theorem hlift0_of_Ico_S84 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) {T : ℝ} (ρ : ℕ → ℝ)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) {T : ℝ} (ρ : ℕ → ℝ)
     (f : (j : ℕ) → (t : ℝ) → t ∈ Icc (dyadicTime_CX5 T j) (dyadicTime_CX5 T (j + 1)) →
       H.Carrier → (postStage F.observation t).Carrier)
     (hbridge : ∀ (S : Set H.Carrier) (W : Set ℝ)
@@ -85,4 +78,4 @@ theorem hlift0_of_Ico_S84 {P : OrientedThreeStage.{u}} {g : P.Metric}
           (f j r hrW p) :=
   fun j s hs => hbridge (riemannianBallOf H.metric H.basepoint (4 * ρ j)) (Icc (dyadicTime_CX5 T j) (dyadicTime_CX5 T (j + 1))) (fun r hr => f j r hr) s hs (hneg j s hs) (hlift0Ico j s hs)
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

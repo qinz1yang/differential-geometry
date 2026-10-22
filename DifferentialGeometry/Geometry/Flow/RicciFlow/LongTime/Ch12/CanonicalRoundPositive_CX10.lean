@@ -11,19 +11,12 @@ noncomputable section
 open Set DifferentialGeometry DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff Topology
 
-namespace GC.LongTime.Ch12
-
-/-!
-The round alternative is excluded by curvature, using its actual C² comparison.
-The scalar-one reference metric has sectional curvature 1/6 and |Rm|² = 1/3.
-The refined quantitative perturbation estimate gives sec ≥ R(x)/12
-when 0 < eps ≤ 1/100. The constant is independent of the spherical quotient.
--/
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -32,7 +25,6 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   {g : SmoothRiemannianMetric I3 M} {eps C1 C2 : ℝ} {x : M} {U : Set M}
 
 omit [T2Space M] [SigmaCompactSpace M] in
-/-- The tuple convention in `SecLower` agrees with the sectional-bound convention. -/
 theorem sectionalBoundedBelowAt_of_secLower_CX10 {c : ℝ} (h : SecLower g c U)
     {y : M} (hy : y ∈ U) : SectionalBoundedBelowAt g y c := by
   intro v w
@@ -42,7 +34,6 @@ theorem sectionalBoundedBelowAt_of_secLower_CX10 {c : ℝ} (h : SecLower g c U)
   simpa only [metricRm04StandardAt_apply, hv] using h y hy v w
 
 omit [SigmaCompactSpace M] in
-/-- Genuine strict sectional positivity derived from the round branch's C² error. -/
 theorem spatialRound_secLower_CX10 (D : SpatialRoundComponent g eps x U)
     (heps : 0 < eps) (hsmall : eps ≤ 1 / 100) :
     SecLower g ((1 / 12 : ℝ) * metricScalarAt g x) U := by
@@ -74,7 +65,7 @@ theorem spatialRound_secLower_CX10 (D : SpatialRoundComponent g eps x U)
       norm_num
       linarith
     exact_mod_cast htwo.trans (Nat.le_ceil _)
-  let O := DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.sourceOpen D.map
+  let O := DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.sourceOpen D.map
   let G := D.metric.restrictOpen O
   let gs := scaleMetric (metricScalarAt g x) D.Q_pos g
   let gp := openPullbackMetric D.map O (sourceOpen_subset D.map) gs
@@ -107,7 +98,6 @@ theorem spatialRound_secLower_CX10 (D : SpatialRoundComponent g eps x U)
   rw [himage] at h
   exact (secLower_scaleMetric_iff D.Q_pos g U).mp h
 
-/-- A negative plane in the component excludes a whole positive alternative. -/
 theorem canonical_positive_excluded_CX10 (W : SpatialCanonicalWitness g eps C1 C2 x)
     (hneg : ∃ y ∈ connectedComponent x, ¬ SectionalBoundedBelowAt g y 0)
     (whole : W.domain.carrier = connectedComponent x)
@@ -118,7 +108,6 @@ theorem canonical_positive_excluded_CX10 (W : SpatialCanonicalWitness g eps C1 C
   exact sectionalBoundedBelowAt_of_secLower_CX10
     (hsec.mono (mul_nonneg (inv_nonneg.mpr hC2.le) W.Q_pos.le)) (whole.symm ▸ hy)
 
-/-- A negative plane also excludes the approximately round alternative. -/
 theorem canonical_round_excluded_CX10 (W : SpatialCanonicalWitness g eps C1 C2 x)
     (hsmall : eps ≤ 1 / 100)
     (hneg : ∃ y ∈ connectedComponent x, ¬ SectionalBoundedBelowAt g y 0)
@@ -130,4 +119,4 @@ theorem canonical_round_excluded_CX10 (W : SpatialCanonicalWitness g eps C1 C2 x
     ((spatialRound_secLower_CX10 D W.eps_pos hsmall).mono
       (mul_nonneg (by norm_num) W.Q_pos.le)) (whole.symm ▸ hy)
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

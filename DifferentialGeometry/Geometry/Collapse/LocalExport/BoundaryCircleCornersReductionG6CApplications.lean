@@ -1,15 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleCornersReductionG6C
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBCF03RowBCF
 
-/-!
-# Consumer of the G6c reduction (lane O-G6C)
-
-`BoundaryGaf02ChainE.bcf03_face_partition_of_localDescription_G6C`: the whole BCF03 row
-(`bcf03_face_partition_of_rows_BCF`, S-BCF03c G30) with its input `hG6c : CircleBaseCornersV32 Kc`
-replaced by the local description along the whole fibres (G6's conjuncts 1 and 4 are taken from
-the row's own `hG6`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -17,8 +8,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -47,7 +38,6 @@ namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-/-- **BCF03 G7 with `hG6c` reduced to the local description along the whole fibres.** -/
 theorem bcf03_face_partition_of_localDescription_G6C {Bs : BoundaryGaf02BasesV2 C.toChain}
     (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) (Z : BoundaryActualZeroDomains_BIFc C.toChain Bs)
     {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)

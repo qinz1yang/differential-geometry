@@ -5,23 +5,6 @@ import DifferentialGeometry.Topology.Manifold.OpenSubtype
 import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
 import Mathlib.Analysis.InnerProductSpace.PiL2
 
-/-!
-# Proper submersions onto a planar disk are trivial over smaller disks (LC83 supplier)
-
-Blueprint 207A, LC83 (`prop:collapse-two-stratum-local`, A:25167–25199) needs: a proper smooth
-submersion `f : M → B(0, r) ⊂ ℝ²` is a trivial bundle over `B(0, R)` for every `R < r`.
-
-* `compactSupportFlowDiffeomorph_eq_add_smul`: the flow of a compactly supported field `v` on a
-  vector space that equals the constant `e` on an open convex set `S` is the translation by `t • e`
-  along segments in `S`.
-* `exists_trivialization_of_related_family_of_section`: a smooth family `D t` of diffeomorphisms
-  covering a family `d t` of the base, with a smooth section `σ` of `t ↦ d t y` over an open
-  `Q ∋ y`, trivializes `f` over `Q` (the tree's local-triviality argument with an explicit section).
-* `exists_trivialization_over_planeBall_of_proper`: the global trivialization over `B(0, R)`,
-  obtained from lifts of the two cut-off coordinate fields; the base flows are translations along
-  the L-shaped path `0 → t₀ e₀ → t₀ e₀ + t₁ e₁`, which stays in `B(0, ‖t‖)`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -114,7 +97,6 @@ theorem compactSupportFlowDiffeomorph_eq_add_smul {v : F → F} (hv : ContDiff �
       exact h0c.trans (by simp [γ]))
   exact heq hta
 
-
 end VectorSpace
 
 section Section
@@ -127,8 +109,6 @@ variable {E F H H' M N : Type*}
   {I : ModelWithCorners ℝ E H} {J : ModelWithCorners ℝ F H'}
   [I.Boundaryless] [J.Boundaryless] [IsManifold I ∞ M] [IsManifold J ∞ N]
 
-/-- A smooth family of diffeomorphisms `D t` of `M` covering a family `d t` of `N`, together with a
-smooth section `σ : Q → P` of `t ↦ d t y` over an open `Q ∋ y`, trivializes `f` over `Q`. -/
 theorem exists_trivialization_of_related_family_of_section
     {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
     (f : M → N) (hf : ContMDiff I J ∞ f) (hreg : ∀ x, Surjective (mfderiv I J f x)) (y : N)
@@ -205,7 +185,6 @@ section Ball
 
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-/-- The open Euclidean ball `B(0, r)` of `ℝ²` as an open set. -/
 def planeBallOpens (r : ℝ) : TopologicalSpace.Opens ℝ² := ⟨ball 0 r, isOpen_ball⟩
 
 theorem mem_planeBallOpens_iff {r : ℝ} {w : ℝ²} : w ∈ planeBallOpens r ↔ ‖w‖ < r := by
@@ -215,7 +194,6 @@ theorem mem_planeBallOpens_iff {r : ℝ} {w : ℝ²} : w ∈ planeBallOpens r �
 theorem zero_mem_planeBallOpens {r : ℝ} (hr : 0 < r) : (0 : ℝ²) ∈ planeBallOpens r :=
   mem_planeBallOpens_iff.mpr (by simpa using hr)
 
-/-- The ball `B(0, R)` inside the manifold `B(0, r)`. -/
 def planeBallInner (r R : ℝ) : TopologicalSpace.Opens (planeBallOpens r) :=
   ⟨Subtype.val ⁻¹' ball 0 R, isOpen_ball.preimage continuous_subtype_val⟩
 
@@ -240,9 +218,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   {I : ModelWithCorners ℝ E H} [I.Boundaryless] [IsManifold I ∞ M] [T2Space M]
   [SigmaCompactSpace M]
 
-/-- A proper smooth submersion onto the open disk `B(0, r) ⊂ ℝ²` is trivial over every smaller
-disk `B(0, R)`: the inverse image of `B(0, R)` is diffeomorphic to (fibre over `0`) × `B(0, R)`,
-over the identity of `B(0, R)` and restricting to the identity on the zero fibre. -/
 theorem exists_trivialization_over_planeBall_of_proper {r : ℝ}
     (f : M → planeBallOpens r) (hf : ContMDiff I 𝓘(ℝ, ℝ²) ∞ f) (hp : IsProperMap f)
     (hreg : ∀ x, Surjective (mfderiv I 𝓘(ℝ, ℝ²) f x)) {R : ℝ} (hR : 0 < R) (hRr : R < r) :

@@ -1,13 +1,14 @@
 import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.FirstNull.Compactness
 import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.FirstNull.Signs
+
 open DifferentialGeometry.Tensor.RicciIdentity
 open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 noncomputable section
 
@@ -308,11 +309,11 @@ theorem ofTotal
     (G := G) (S := S) (X := X) (N := N) (T := T)
     hsym hbar
     (fun delta t0 hdelta hsub =>
-      DifferentialGeometry.PDE.RicciFlow.metricFamQuadCont (I := I) (M := M)
+      DifferentialGeometry.RicciFlow.metricFamQuadCont (I := I) (M := M)
         G (Set.Icc t0 (t0 + delta))
         (hMetric delta t0 hdelta hsub))
     (fun delta t0 hdelta hsub =>
-      DifferentialGeometry.PDE.RicciFlow.tensorQuadCont (I := I) (M := M)
+      DifferentialGeometry.RicciFlow.tensorQuadCont (I := I) (M := M)
         S (Set.Icc t0 (t0 + delta))
         (hTensor delta t0 hdelta hsub))
     hFixed
@@ -548,11 +549,11 @@ theorem ofTotal
     (G := G) (S := S) (X := X) (N := N) (T := T)
     hsym hbar
     (fun delta t0 hdelta hsub =>
-      DifferentialGeometry.PDE.RicciFlow.metricFamQuadCont (I := I) (M := M)
+      DifferentialGeometry.RicciFlow.metricFamQuadCont (I := I) (M := M)
         G (Set.Icc t0 (t0 + delta))
         (hMetric delta t0 hdelta hsub))
     (fun delta t0 hdelta hsub =>
-      DifferentialGeometry.PDE.RicciFlow.tensorQuadCont (I := I) (M := M)
+      DifferentialGeometry.RicciFlow.tensorQuadCont (I := I) (M := M)
         S (Set.Icc t0 (t0 + delta))
         (hTensor delta t0 hdelta hsub))
     hFixed hSigns
@@ -651,4 +652,4 @@ end TensorWeakMaximumPrincipleSectionRegularity
 
 end
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

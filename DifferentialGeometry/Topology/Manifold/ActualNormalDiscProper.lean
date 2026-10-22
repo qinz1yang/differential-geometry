@@ -2,13 +2,11 @@ import DifferentialGeometry.Topology.Manifold.ActualNormalRelationClosed
 import Mathlib.Topology.Maps.Proper.Basic
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 
-/-! The literal projection of the same actual bounded normal disc is proper. -/
-
 set_option autoImplicit false
 noncomputable section
 open Set Metric Manifold
 open scoped ContDiff Topology
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
   {k : ℕ} {Z : Set H} [ChartedSpace (Fin k → ℝ) Z]
@@ -80,4 +78,4 @@ theorem nearestDiscProjection_surjective
   rw [e.apply_symm_apply] at hh
   exact hh.symm.trans (congrArg Subtype.val hyn)
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

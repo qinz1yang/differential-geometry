@@ -5,26 +5,6 @@ import DifferentialGeometry.Geometry.Metric.Pullback.TransportedCarrier
 import DifferentialGeometry.Geometry.Metric.Approximation.NonnegativeSectionalCarrier
 import DifferentialGeometry.Geometry.Thurston.Atlas
 
-/-!
-# Consumers of the finite zero-core kernels (LFR45–LFR47, LFR49, LFR53)
-
-* LFR45: in dimension three the soul has dimension at most two
-  (`exists_soul_strict_outward_tube_of_finrank_three`).
-* LFR46: the actual normal-flow map is calibrated inside its seam, `d_S(e z) = |z|` for `|z| ≤ ℓ`
-  (`exists_soul_normalFlow_calibrated`).
-* LFR47 → LFR50: on a compact carrier transported along a `C^r` diffeomorphism (`r ≥ 3`), the
-  unchanged finite metric with `sec ≥ 0` still yields LFR50's auxiliary smooth metric with
-  `sec ≥ 0` (`TransportedCarrier.exists_smooth_sectional_nonneg`).
-* LFR49 → LC05: supplied bounds `sec ≥ -ε_i` on `L_i`-balls, `L_i → ∞`, `ε_i → 0`, put in LC57's
-  form by the curvature scale, feed the central producer at scale one
-  (`exists_pointed_limit_of_vanishing_ball_lower_bounds`).
-* LFR53 (reduction only): the compact finite classification is the smooth classification U1
-  applied to LFR50's smooth metric on the SAME carrier. U1 is not in this tree (it is proved in
-  the chapter 5–7 checkout); the `example` below shows the composition against a U1-shaped
-  binder. The inherited admission `GC.Geometry.closed_nonnegative_sectional_classification` is not
-  used.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -36,7 +16,7 @@ open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Geometry.Topology
 open DifferentialGeometry.Geometry.Comparison.Toponogov
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -55,8 +35,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
   [T2Space (TangentBundle I M)]
 
-/-- **LFR45, three-dimensional form.** On a complete connected noncompact three-manifold with
-`sec ≥ 0` the soul has dimension at most two and strict outward directions off `S`. -/
 theorem exists_soul_strict_outward_tube_of_finrank_three [NoncompactSpace M]
     (hdim3 : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
@@ -71,8 +49,6 @@ theorem exists_soul_strict_outward_tube_of_finrank_three [NoncompactSpace M]
     exists_soul_strict_outward_tube g hEnorm hsec p
   exact ⟨S, hSne, hScomp, hconv, hB, by omega, hstrict⟩
 
-/-- **LFR46, calibration of the actual map.** The normal-flow map fixes the soul and is radially
-calibrated inside its seam: `d_S(e z) = |z|` for `|z| ≤ ℓ`. -/
 theorem exists_soul_normalFlow_calibrated [NoncompactSpace M]
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
     (hsec : ∀ x : M, metricRm04At (I := I) g x ∈
@@ -116,9 +92,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [∀ i, IsManifold I ∞ (X i)] [∀ i, T2Space (TangentBundle I (X i))]
   [∀ i, SigmaCompactSpace (X i)] [∀ i, CompleteSpace (X i)]
 
-/-- **LFR49 → LC05.** Complete manifolds with `sec ≥ -ε_i` on `B(p_i, L_i)`, `L_i → ∞`,
-`0 ≤ ε_i → 0`: after the curvature-scale normalization (LFR49, first step) the central producer
-LC05 applies at scale one, giving a pointed limit with nonnegative four-point comparison. -/
 theorem exists_pointed_limit_of_vanishing_ball_lower_bounds
     (g : ∀ i, SmoothRiemannianMetric I (X i))
     (hmetric : ∀ i a b, riemannianEDistOf (g i) a b = ENNReal.ofReal (dist a b))
@@ -159,10 +132,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
   [T2Space N] [CompactSpace N] [ConnectedSpace N]
 
-/-- **LFR47 → LFR50.** A compact connected three-manifold `N` with a `C^n` metric (`n ≥ 2`) of
-nonnegative sectional curvature, and a `C^r` diffeomorphism (`r ≥ 3`) from a smooth `X`: on the
-carrier transported along it, the unchanged metric (order two) still has `sec ≥ 0`, so LFR50
-gives a smooth metric with `sec ≥ 0` on the new carrier. -/
 theorem TransportedCarrier.exists_smooth_sectional_nonneg (hdim : Module.finrank ℝ E = 3)
     {r : ℕ∞} (F : X ≃ₘ^r⟮IX, I⟯ N) (hr : 3 ≤ r) {n : WithTop ℕ∞} (hn : 2 ≤ n)
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : N → Type _))
@@ -180,27 +149,6 @@ end Carrier
 section Classification
 
 universe v
-
-/-- **LFR53, reduction to the smooth classification (documentation, not an API theorem).** For a
-compact connected closed oriented carrier with a `C²` metric of `sec ≥ 0`, LFR50 (B7) produces a
-smooth `sec ≥ 0` metric on the SAME carrier, which is exactly the input of the smooth
-classification U1 (`closed_nonnegative_sectional_classification_unconditional` of the chapter
-5–7 checkout, not in this tree). The binder `hU1` has U1's statement. -/
-example (hU1 : ∀ (W : GC.Endpoint.CompactCarrier.{v}) [ConnectedSpace W.Carrier]
-      (h : SmoothRiemannianMetric W.model W.Carrier), W.model.boundary W.Carrier = ∅ →
-      Riemannian.SectionalBoundedBelow h 0 →
-      ∃ G : GC.Geometry.GeometricStructure W.model W.Carrier,
-        G.model = .spherical ∨ G.model = .sphericalProduct ∨ G.model = .euclidean)
-    (W : GC.Endpoint.CompactCarrier.{v}) [ConnectedSpace W.Carrier]
-    (hclosed : W.model.boundary W.Carrier = ∅)
-    (g : Bundle.ContMDiffRiemannianMetric W.model (2 : WithTop ℕ∞) (EuclideanSpace ℝ (Fin 3))
-      (TangentSpace W.model : W.Carrier → Type _))
-    (hsec : ∀ x (v w : TangentSpace W.model x), 0 ≤ g.sectionalCurvature x v w) :
-    ∃ G : GC.Geometry.GeometricStructure W.model W.Carrier,
-      G.model = .spherical ∨ G.model = .sphericalProduct ∨ G.model = .euclidean := by
-  obtain ⟨h, hh⟩ :=
-    W.exists_smooth_sectional_nonneg_of_metric2_of_boundary_eq_empty hclosed g hsec
-  exact hU1 W h hclosed hh
 
 end Classification
 

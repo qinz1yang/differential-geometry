@@ -1,10 +1,9 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.CurveRegularity
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedLength.FinitePoleRegularity
 
-
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle Filter Set
 open DifferentialGeometry.Geometry.Curvature
@@ -60,7 +59,6 @@ private theorem lMinimizingVector_nconj_lt_of_slab_bounds
     (hle : rho < sigma) : ¬ IsLConjugate S T x Z rho := by
   obtain ⟨K, hK⟩ := rm_bound_of_mem_lMinDomain S T x hRm hmin
   exact lMinVec_nconj_lt_of_rm S hS K T x hmin hle hK
-
 
 theorem lCost_joint_contMDiffAt_of_rm
     (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
@@ -250,4 +248,4 @@ theorem exists_lInjDomain_spacetime_rectangle_of_rm
   have hrV : r ∈ V := (hlu ⟨hla.trans_le hr.1, hr.2.trans_lt hbu⟩).1
   exact (hUV (show (y, r) ∈ U ×ˢ V from ⟨hy, hrV⟩)).2
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

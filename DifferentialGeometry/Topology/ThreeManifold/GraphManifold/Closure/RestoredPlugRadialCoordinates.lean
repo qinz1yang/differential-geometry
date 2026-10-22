@@ -1,22 +1,18 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.PlugComponentCapCollarGerm
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.RestoredPlugPunctures
 
-/-!
-The same physical component cap collar becomes the exact radial collar of its restored ball chart.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold GC.Seifert
-open GC.Endpoint.CompactCarrier GC.GraphManifold.RelativeSphereCapping
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry.Topology.ThreeManifold.CompactCarrier DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RelativeSphereCapping
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert.ElementaryPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
 
 variable {W : CompactCarrier.{u}} (E : ElementaryPresentation W)
   {j : Fin E.toTorus.pairing.count} {b : Bool} (h : E.IsSplitSeam j b)
@@ -113,7 +109,7 @@ theorem exists_restoredPlugRadialCoordinates :
       ∀ (z : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) (s : ℝ)
         (hs0 : 0 ≤ s) (hsη : s < η),
         e ((P0).quotientMap (Sum.inr ((Bᵢ).sphere 0
-          ((Kᵢ).attaching 0 (ULift.up z), halfPoint (2 * s) (by linarith))))) =
+          ((Kᵢ).attaching 0 (ULift.up z), halfSpacePoint (2 * s) (by linarith))))) =
           c.toBallChart.radialMap z (1 + s) ⟨by linarith, by linarith⟩ := by
   obtain ⟨η, hη, hη1, hg⟩ := E.exists_plugComponentCapCollarGerm
     h hlin d hs hI heq hc hn hρ hρ1 havρ
@@ -124,8 +120,8 @@ theorem exists_restoredPlugRadialCoordinates :
     C1 (Cᵢ) (Sᵢ) hC1 rfl rfl (Bᵢ) rfl (Kᵢ) E1 f hr0 hr1 _)).trans ?_)
   have hp := hg i (ULift.up z) (1 + s)
     (by linarith only [hs0]) (by linarith only [hsη, hη1])
-  have ht : halfPoint (2 * (1 + s) - 2) (by linarith only [hs0]) =
-      halfPoint (2 * s) (by linarith only [hs0]) := by
+  have ht : halfSpacePoint (2 * (1 + s) - 2) (by linarith only [hs0]) =
+      halfSpacePoint (2 * s) (by linarith only [hs0]) := by
     apply Subtype.ext
     ext k
     change 2 * (1 + s) - 2 = 2 * s
@@ -135,4 +131,4 @@ theorem exists_restoredPlugRadialCoordinates :
   exact (hH _).trans ((congrArg (fun y => regularFibreRestorationFill M φ
     ((markedRestorationSolidMap (Sᵢ) g ε).symm y)) hp'.symm).trans (hcx _).symm)
 
-end GC.Seifert.ElementaryPresentation
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation

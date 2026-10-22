@@ -1,20 +1,16 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.BoundaryPortPairing
 
-/-!
-The actual sides of a sphere complement remain separated after a one-port boundary attachment.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Topology TopologicalSpace
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 variable (C D : CompactCarrier.{u}) (hC : C.kind = .withBoundary) (hD : D.kind = .withBoundary)
   [ConnectedSpace C.Carrier] [ConnectedSpace D.Carrier]
@@ -194,7 +190,6 @@ theorem boundarySphereSide_connected (A : Bool → Set D.Carrier)
     rw [hside]
     exact (hconnected t).image r hr.continuousOn
 
-
 set_option backward.isDefEq.respectTransparency false in
 private theorem boundarySphereZero_not_block (Z : Set D.Carrier) (hZ : Z ⊆ D.interior)
     {x : (C.withBoundarySum D hC hD).Carrier} (hx : x ∈ Sum.inr '' Z) (k : Fin 1) :
@@ -275,4 +270,4 @@ theorem boundarySphereSide_remaining_owner (A : Bool → Set D.Carrier) (t0 t : 
   rintro x ⟨z, rfl⟩
   exact ⟨_, ⟨Sum.inr (E2.torusMap i.succ z), hi (mem_range_self z), rfl⟩, rfl⟩
 
-end GC.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

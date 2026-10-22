@@ -220,7 +220,6 @@ private theorem exists_gradient_source_weak_partials
     intro s hs
     rw [hy s, hdy s]
 
-
 end
 
 variable {n : ℕ} [NeZero n]
@@ -460,7 +459,6 @@ private theorem source_spatial_derivative_of_weak_gradient_equation
     (fun p => U p) (fun i p => V i p) U₀ V₀ H R K DR F Co
       hjet.1 hjet.2.1 hjet.2.2.2 hjet.2.2.1 hK hDR hCo hFinite).elim (fun DF hDFData => ?_)
   exact ⟨K, DR, DF, hK, hDR, hDFData.1, hDFData.2.1, hDFData.2.2.1, hDFData.2.2.2⟩
-
 
 theorem IsWeakEvolutionSolution.exists_lp_weak_gradient_equation_with_source_spatial_derivative
     {q : SmoothRiemannianMetric I_hs M}

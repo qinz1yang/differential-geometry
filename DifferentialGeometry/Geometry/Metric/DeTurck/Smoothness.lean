@@ -1,8 +1,8 @@
 import DifferentialGeometry.Geometry.Metric.DeTurck.Trace
+
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
-
 
 noncomputable section
 
@@ -10,9 +10,7 @@ open Bundle Manifold Set
 open scoped Manifold Topology ContDiff Matrix
 
 namespace DifferentialGeometry
-namespace PDE
-namespace DeTurck
-
+namespace RicciFlow.DeTurck
 
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.DivergenceTheorem
@@ -192,6 +190,5 @@ theorem deTurckFun_contMDiff_total (g g' : SmoothRiemannianMetric I M) :
     rw [h]
   exact (hsmooth_local2 x hx_source).contMDiffAt (hsrc_open.mem_nhds hx_source)
 
-end DeTurck
-end PDE
+end RicciFlow.DeTurck
 end DifferentialGeometry

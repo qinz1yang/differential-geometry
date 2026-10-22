@@ -3,10 +3,9 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedVo
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.RedJacobian
 import DifferentialGeometry.Geometry.Operator.Gradient.Regularity
 
-
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle Filter Set
 open DifferentialGeometry.Geometry.Curvature
@@ -83,7 +82,6 @@ private theorem rm_bound_of_mem_lMinDomain
   have h := lExpPosDom_regularity S T x Z hdom hsqrt
   have heq : T - (Real.sqrt (T - t)) ^ 2 = t := by rw [Real.sq_sqrt ht0]; ring
   simpa only [heq] using h
-
 
 omit [NeZero (Module.finrank ℝ E)] [T2Space (TangentBundle I M)] [SigmaCompactSpace M] in
 private theorem lK_quotient_eq_of_mem_lMinDomain
@@ -164,9 +162,9 @@ theorem redLength_laplacian_eq_of_redVolume_eq_one
     (Icc_subset_Icc (sub_le_sub_left hrhotau T) le_rfl).trans hslab
   have hvolrho : redVolume S T x rho = 1 := by
     apply le_antisymm
-    · exact DifferentialGeometry.PDE.RicciFlow.redVolume_le_one_of_rm
+    · exact DifferentialGeometry.RicciFlow.redVolume_le_one_of_rm
         S hS T hg x hRm rho (hs.trans hsrho) hslabrho
-    · have hm := DifferentialGeometry.PDE.RicciFlow.redVolume_anti_of_rm
+    · have hm := DifferentialGeometry.RicciFlow.redVolume_anti_of_rm
         S hS T hg x hRm (hs.trans hsrho) hrhotau hslab
       change redVolume S T x tau ≤ redVolume S T x rho at hm
       rwa [hvol] at hm
@@ -212,4 +210,4 @@ theorem redLength_conjugateHeat_of_redVolume_eq_one
   simp only [lSpeedSq]
   ring
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

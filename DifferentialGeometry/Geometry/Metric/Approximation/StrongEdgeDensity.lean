@@ -2,7 +2,7 @@ import DifferentialGeometry.Geometry.Metric.Approximation.StrongEdgeLifts
 
 set_option autoImplicit false
 open Set Metric
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 private theorem dist_lt_scale_of_endpoint_radius {X : Type*} [MetricSpace X]
     {p a : X} {Δ e s h : ℝ} {Λ : NNReal} {ρ : X → ℝ}
@@ -68,4 +68,4 @@ theorem exists_strong_edge_near_ray_model {o : Ici (0 : ℝ)}
   apply dist_lt_scale_of_endpoint_radius hρ hρp hΔ hscale he hssmall ho
   simpa only [abs_zero, zero_add] using hrad
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

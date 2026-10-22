@@ -2,37 +2,18 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FibreEx
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyCutSystem
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CollarGermAdapter
 
-/-!
-# Chapter-14 assembly, relative COMPARE shared seams: the radius-one torus of a placed tube
-
-Lane ASM-L2e2, shared seam group (for G5 SEP and G6 NONSEP; any number of pieces). For a tube
-`φ : PlaneLift × Circle ⇀ Q` of a carrier `Q`, a diffeomorphism `Ψ` of `Q` and a partial
-diffeomorphism `F : Q ⇀ W`, the thin band of radii `(1 - κ, 1 + κ)` of the tube, read through
-`Ψ⁻¹` and `F`, is a torus seam of `W`:
-`σ (τ, s) = F (Ψ⁻¹ (φ ((1 + κ s) τ₁, τ₂)))` (`tubeSeam`), once the band lies in the source of `φ`
-and its `Ψ⁻¹`-image in the source of `F`. The band chart is `fibreExcisionPolar` scaled by `2 κ`.
-
-* `tubeBand κ`, `tubeSeamCollar`, `tubeSeamCollar_apply`, `tubeSeamCollar_zero`,
-  `tubeSeamCollar_source`, `mem_tubeSeamCollar_target`, `tubeSeam`.
-* The two half collars of the seam from given radial collars of the two sides:
-  `tubeSeam_inner_lift` (a collar `(τ, s) ↦ F (Ψ⁻¹ (φ ((1 - ν s / 2) τ₁, τ₂)))`, shrunk by
-  `2 κ / ν`) and `drillSeamLift` / `drillSeamLift_eq` (a collar `(τ, s) ↦ φ ((1 + s / 2) τ₁, τ₂)` of a
-  carrier mapped by `η`, shrunk by `2 κ`, carried into a piece by a diffeomorphism).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-/-- The open band of radii `(1 - κ, 1 + κ)` of the tube model. -/
 def tubeBand (κ : ℝ) : Set (PlaneLift.{u} × Circle) :=
   {p | 1 - κ < ‖p.1.down‖ ∧ ‖p.1.down‖ < 1 + κ}
 
@@ -61,8 +42,6 @@ variable {Q W : CompactCarrier.{u}}
   (φ : PartialDiffeomorph (𝓘(ℝ, ℂ).prod (𝓡 1)) Q.model (PlaneLift.{u} × Circle) Q.Carrier ∞)
   {κ : ℝ} (hκ : 0 < κ)
 
-/-- The band of the tube `φ` of radii `(1 - κ, 1 + κ)`, read through `Ψ⁻¹` and `F`, as a signed
-collar. -/
 def tubeSeamCollar : PartialDiffeomorph signedCollarModel W.model (Torus × ℝ) W.Carrier ∞ :=
   shrinkSignedCollar (mul_pos two_pos hκ)
     (CircleFibration.fibreExcisionPolar.trans (φ.trans (Ψ.symm.toPartialDiffeomorph.trans F)))
@@ -95,7 +74,6 @@ theorem tubeSeamCollar_source (hκ1 : κ < 1) (hB : tubeBand κ ⊆ φ.source)
     rw [hpol]
     exact ⟨hB hb, mem_univ _, hBF _ hb⟩
 
-/-- Every point of the seam target is the image of a band point. -/
 theorem mem_tubeSeamCollar_target (hκ1 : κ < 1) {y : W.Carrier}
     (hy : y ∈ (tubeSeamCollar F Ψ φ hκ).target) :
     ∃ p ∈ tubeBand κ, p ∈ φ.source ∧ Ψ.symm (φ p) ∈ F.source ∧ y = F (Ψ.symm (φ p)) := by
@@ -115,7 +93,6 @@ theorem mem_tubeSeamCollar_target (hκ1 : κ < 1) {y : W.Carrier}
   · conv_lhs => rw [← hyx]
     exact tubeSeamCollar_apply F Ψ φ hκ _
 
-/-- The `F`-image of an interior tube point read through `Ψ⁻¹` is interior. -/
 theorem isInteriorPoint_tube (hφI : φ.target ⊆ Q.interior) {p : PlaneLift.{u} × Circle}
     (hp : p ∈ φ.source) (hpF : Ψ.symm (φ p) ∈ F.source) :
     W.model.IsInteriorPoint (F (Ψ.symm (φ p))) := by
@@ -130,7 +107,6 @@ theorem tubeSeamCollar_target_interior (hκ1 : κ < 1) (hφI : φ.target ⊆ Q.i
   obtain ⟨p, -, hp, hpF, rfl⟩ := mem_tubeSeamCollar_target F Ψ φ hκ hκ1 hy
   exact isInteriorPoint_tube F Ψ φ hφI hp hpF
 
-/-- **The seam of a placed tube**: the band of radii `(1 - κ, 1 + κ)` read through `Ψ⁻¹` and `F`. -/
 def tubeSeam (hκ1 : κ < 1) (hB : tubeBand κ ⊆ φ.source)
     (hBF : ∀ p ∈ tubeBand κ, Ψ.symm (φ p) ∈ F.source) (hφI : φ.target ⊆ Q.interior) :
     TorusSeam W where
@@ -138,10 +114,6 @@ def tubeSeam (hκ1 : κ < 1) (hB : tubeBand κ ⊆ φ.source)
   source_eq := tubeSeamCollar_source F Ψ φ hκ hκ1 hB hBF
   target_interior := tubeSeamCollar_target_interior F Ψ φ hκ hκ1 hφI
 
-/-! ### The two half collars of the seam -/
-
-/-- **The inner side.** A half collar `(τ, s) ↦ F (Ψ⁻¹ (φ ((1 - ν s / 2) τ₁, τ₂)))` of a map into
-`W`, shrunk by `2 κ / ν`, is the negative half of the seam. -/
 theorem tubeSeam_inner_lift {E' H' N : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
     [TopologicalSpace H'] {J : ModelWithCorners ℝ E' H'} [TopologicalSpace N] [ChartedSpace H' N]
     (g : N → W.Carrier)
@@ -150,13 +122,13 @@ theorem tubeSeam_inner_lift {E' H' N : Type*} [NormedAddCommGroup E'] [NormedSpa
     (hℓ : ∀ p, p ∈ halfCollarSource → g (ℓ p) =
       F (Ψ.symm (φ (ULift.up ((1 - ν * p.2.val 0 / 2) • (p.1.1 : ℂ)), p.1.2))))
     (τ : Torus) {s : ℝ} (hs : 0 ≤ s) (hs1 : s < 1) :
-    g (shrinkHalfCollar (div_pos (mul_pos two_pos hκ) hν) ℓ (τ, halfPoint s hs)) =
+    g (shrinkHalfCollar (div_pos (mul_pos two_pos hκ) hν) ℓ (τ, halfSpacePoint s hs)) =
       tubeSeamCollar F Ψ φ hκ (τ, -s) := by
   have hδ1 : 2 * κ / ν ≤ 1 := (div_le_one hν).mpr hκν
-  have hmem : (τ, halfSpaceScale (div_pos (mul_pos two_pos hκ) hν) (halfPoint s hs)) ∈
+  have hmem : (τ, halfSpaceScale (div_pos (mul_pos two_pos hκ) hν) (halfSpacePoint s hs)) ∈
       halfCollarSource := halfSpaceScale_mem _ hδ1 (show s < 1 from hs1)
   rw [shrinkHalfCollar_apply, hℓ _ hmem, tubeSeamCollar_apply, halfSpaceScale_coord]
-  have h : 1 - ν * (2 * κ / ν * (halfPoint s hs).val 0) / 2 = 1 + κ * -s := by
+  have h : 1 - ν * (2 * κ / ν * (halfSpacePoint s hs).val 0) / 2 = 1 + κ * -s := by
     change 1 - ν * (2 * κ / ν * s) / 2 = 1 + κ * -s
     field_simp
     ring
@@ -168,8 +140,6 @@ theorem shrinkHalfCollar_zero {E' H' N : Type*} [NormedAddCommGroup E'] [NormedS
     (hδ : 0 < δ) (τ : Torus) : shrinkHalfCollar hδ ℓ (τ, halfZero) = ℓ (τ, halfZero) := by
   rw [shrinkHalfCollar_apply, halfSpaceScale_halfZero]
 
-/-- **The outer side.** A half collar `Γ` of a carrier `L` with `η (Γ (τ, s)) = φ ((1 + s/2) τ₁, τ₂)`,
-shrunk by `2 κ` and carried into a manifold `N` by a diffeomorphism `e`. -/
 def drillSeamLift {L : CompactCarrier.{u}} {N : Type*} [TopologicalSpace N]
     [ChartedSpace (EuclideanHalfSpace 3) N]
     (Γ : PartialDiffeomorph halfCollarModel L.model (Torus × EuclideanHalfSpace 1) L.Carrier ∞)
@@ -209,15 +179,15 @@ theorem drillSeamLift_eq {L : CompactCarrier.{u}} {N : Type*} [TopologicalSpace 
     (e : L.Carrier ≃ₘ⟮L.model, 𝓡∂ 3⟯ N) (g : N → W.Carrier)
     (hg : ∀ x, g (e x) = F (Ψ.symm (η x))) (hκ2 : 2 * κ ≤ 1)
     (τ : Torus) {s : ℝ} (hs : 0 ≤ s) (hs1 : s < 1) :
-    g (drillSeamLift hκ Γ e (τ, halfPoint s hs)) = tubeSeamCollar F Ψ φ hκ (τ, s) := by
-  have hmem : (τ, halfSpaceScale (mul_pos two_pos hκ) (halfPoint s hs)) ∈ halfCollarSource :=
+    g (drillSeamLift hκ Γ e (τ, halfSpacePoint s hs)) = tubeSeamCollar F Ψ φ hκ (τ, s) := by
+  have hmem : (τ, halfSpaceScale (mul_pos two_pos hκ) (halfSpacePoint s hs)) ∈ halfCollarSource :=
     halfSpaceScale_mem _ hκ2 (show s < 1 from hs1)
   rw [drillSeamLift_apply, hg, hΓ _ hmem, tubeSeamCollar_apply, halfSpaceScale_coord]
-  have h : 1 + 2 * κ * (halfPoint s hs).val 0 / 2 = 1 + κ * s := by
+  have h : 1 + 2 * κ * (halfSpacePoint s hs).val 0 / 2 = 1 + κ * s := by
     change 1 + 2 * κ * s / 2 = 1 + κ * s
     ring
   rw [h]
 
 end Seam
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

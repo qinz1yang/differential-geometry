@@ -2,26 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeTraceOWF
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeHomotopyKernelOWF
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesStageSubmersionEdge
 
-/-!
-# O-WF G6b (part 3): the transversality of EDP04's homotopy on the boundary chain
-
-For `h_θ = (1 − θ)η_j + θ(g − a)` and `T_θ = (1 − θ)H₀ + θ(T − δ)` (`0 ≤ δ ≤ Δ/10`) on the
-original source `Y_j ⊆ W°`
-(`g = λ_j ∘ E ∘ val`, `T = A/s ∘ val`):
-
-* `BoundaryGaf02ChainE.homotopy_reg_OWF`: `dh_θ ≠ 0` at every point of `Y_j` (`dη_j > .99` on a
-  unit vector, `|dg − dη_j| ≤ H_d < c₃`, closed twin: the `hreg` step of `edp04_whole_disk_EFE`);
-* `BoundaryGaf02ChainE.homotopy_face_OWF`: on the rim of the trace (`h_θ = 0`, `T_θ = 4Δ`,
-  `|a| < 4.05Δ`) the pair `(h_θ, T_θ)` is a submersion onto `ℝ²` (closed twin:
-  `edge_homotopy_conorm_EDPE` + `surjective_of_conorm_pos_EDP6`), from the rim co-norm of
-  `(η_j, t)` and the rim kernel along the homotopy `homotopy_pair_surjective_of_conorm_OWF`.
-
-Supporting: `edgePlateau_OWF` (the cutoff plateau `{|η_j| < 8Δ, t < 8Δ}` of the chart ball),
-`abs_dedge_sub_deta_plateau_OWF`, `homotopy_rim_region_OWF`, `mvfderiv_congr_OWF`.
-Register premises: `μ, τ ≤ 10⁻⁸`, `σc ≤ 10⁻³`, `b ≤ 1/(1000Δ)`, `c₃ < 10⁻⁵`, N76-9,
-`0 ≤ ε < 1`, `0 < γc ≤ 1/100`, `βc ≤ 10⁻⁵`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -29,8 +9,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -45,7 +25,6 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
   connectedSpace_interior_BDRY2
 
-/-- Eventually equal real functions have the same differential. -/
 theorem mvfderiv_congr_OWF {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
     {f₁ f : M → ℝ} {x : M} (h : f₁ =ᶠ[𝓝 x] f) : mvfderiv I f₁ x = mvfderiv I f x := by
@@ -64,7 +43,6 @@ namespace BoundarySupplyCore
 variable (S : BoundarySupplyCore K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
   ζ Λz W g δn n B oM)
 
-/-- The cutoff plateau `{|η_j| < 8Δ, t < 8Δ}` of the chart ball of the `edgeB` centre `j`. -/
 def edgePlateau_OWF (j : S.EdgeIdx_BAUGD) : Set (W.pieceInterior ⊤) :=
   letI := inducedMetricSpace S.completion.metric
   {z | z ∈ ball j.1 (100 * Δ * S.rho j.1) ∧ |S.edgeEta_BIF j.1 z| < 8 * Δ ∧
@@ -86,7 +64,6 @@ theorem isOpen_edgePlateau_OWF (j : S.EdgeIdx_BAUGD) : IsOpen (S.edgePlateau_OWF
     abs_lt, S.edgeEta_eq_coord_BAUGP2 j z]
   tauto
 
-/-- On the cutoff plateau the normalized `edgeB` coordinate of `F_∂` is `η_j`. -/
 theorem edgeRatio_boundaryOriginalMap_plateau_OWF (hΔ : 0 < Δ) (j : S.EdgeIdx_BAUGD)
     {z : W.pieceInterior ⊤} (hz : z ∈ S.edgePlateau_OWF j) :
     S.edgeRatio_BAUGD j (S.boundaryOriginalMap z.val) = S.edgeEta_BIF j.1 z := by
@@ -106,21 +83,17 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
   (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-/-- The adjusted edge coordinate `g = λ_j ∘ E ∘ val` is smooth on `W°`. -/
 theorem edgeAdjusted_contMDiff_OWF (j : S.EdgeIdx_BAUGD) :
     ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞
       (fun q : W.pieceInterior ⊤ => S.edgeRatio_BAUGD j (C.toChain.E q.val)) :=
   (S.edgeRatio_BAUGD j).contDiff.comp_contMDiff
     ((C.stage_smooth_BAUGD 3).comp (isLocalDiffeomorph_pieceInterior_val W ⊤).contMDiff)
 
-/-- `T ∘ val` is smooth on `W°`. -/
 theorem heightRatio_interior_contMDiff_OWF :
     ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ (fun q : W.pieceInterior ⊤ => C.toChain.heightRatio q.val) :=
   C.heightRatio_contMDiff_BAUGD.comp (isLocalDiffeomorph_pieceInterior_val W ⊤).contMDiff
 
 include C in
-/-- **`dg` is close to `dη_j` on the cutoff plateau** (A3c; twin of
-`abs_dedge_sub_deta_BAUGD` without the lower height bound). -/
 theorem abs_dedge_sub_deta_plateau_OWF (hΔ : 0 < Δ) {Hd : ℝ}
     (hder : ∀ (p : W.Carrier) (v : TangentSpace W.model p),
       ‖mvfderiv W.model C.toChain.E p v - mvfderiv W.model S.boundaryOriginalMap p v‖ ≤
@@ -144,7 +117,6 @@ theorem abs_dedge_sub_deta_plateau_OWF (hΔ : 0 < Δ) {Hd : ℝ}
     (S.inner_dval_BAUGD q hD) u
 
 include C in
-/-- **`dh_θ ≠ 0` on the original source** (see the module docstring). -/
 theorem homotopy_reg_OWF (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8) (hσc : σc ≤ 1 / 1000)
     (hb : b ≤ 1 / (1000 * Δ)) (hc : c 2 < 1 / 100000) (j : S.EdgeIdx_BAUGD) (a : ℝ) {θ : ℝ}
     (hθ : θ ∈ Icc (0 : ℝ) 1) {q : W.pieceInterior ⊤} (hq : q ∈ S.edgeSource_OWF j) :
@@ -192,9 +164,6 @@ theorem homotopy_reg_OWF (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8) (h�
   nlinarith only [hlt, hHd, hc, h2, h3, h0]
 
 include C in
-/-- **The rim region along the homotopy**: an interior point of the chart ball with
-`|η_j| < 4.1Δ` and `3.8Δ < t < 4.2Δ` has `D ≥ 4`, lies in the plateau region, `|A − F| < c₃ρ`
-and `ρ(q)/ρ_j > 99/100` (twin of `rim_region_BAUGD` without `T = 4Δ`). -/
 theorem homotopy_rim_region_OWF (j : S.EdgeIdx_BAUGD) {q : W.pieceInterior ⊤}
     (hd : letI := inducedMetricSpace S.completion.metric; dist q j.1 < 100 * Δ * S.rho j.1)
     (hη : |S.edgeEta_BIF j.1 q| < 41 / 10 * Δ) (h39 : 19 / 5 * Δ < S.edgeHeightRaw q)
@@ -238,8 +207,6 @@ theorem homotopy_rim_region_OWF (j : S.EdgeIdx_BAUGD) {q : W.pieceInterior ⊤}
   exact ⟨hD4.le, hreg, hAerr, hρ99⟩
 
 include C in
-/-- **The rim pair along the homotopy in pair form**: at a rim point of the trace, every
-`y ∈ ℝ²` is `((1 − θ)dη_j + θ dg, (1 − θ)dt + θ dT)(v)` for some `v`. -/
 theorem homotopy_face_pair_OWF (hc : c 2 < 1 / 100000)
     (hC : 100 * (bder + 1) * (1 + bcut + cw 0 / Sg 0) * Λ * Δ < 1 / 1000000)
     (hε0 : 0 ≤ ε) (hε : ε < 1) (hγc : 0 < γc) (hγc1 : γc ≤ 1 / 100) (hβc1 : βc ≤ 1 / 100000)
@@ -344,14 +311,12 @@ theorem homotopy_face_pair_OWF (hc : c 2 < 1 / 100000)
   obtain ⟨v, hv⟩ := hsurj y
   exact ⟨v, congrArg Prod.fst hv, congrArg Prod.snd hv⟩
 
-/-- The normalized edge height `t` is continuous on `W°`. -/
 theorem continuous_edgeHeightRaw_OWF (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε
     γc βc Lmax τ γ δ εr e T V vs ζ Λz θ W g δn n B oM) : Continuous S.edgeHeightRaw := by
   let _ := inducedMetricSpace S.completion.metric
   let _ := S.completion.complete
   exact S.family.continuous_edgeBHeight_BAUGA
 
-/-- `H₀ = t` near a point with `t > 2Δ`. -/
 theorem edgeH0_eventuallyEq_OWF (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε
     γc βc Lmax τ γ δ εr e T V vs ζ Λz θ W g δn n B oM) (hΔ0 : 0 < Δ) {q : W.pieceInterior ⊤}
     (hq : 2 * Δ < S.edgeHeightRaw q) :
@@ -364,8 +329,6 @@ theorem edgeH0_eventuallyEq_OWF (S : BoundarySupply K A β βd εN Λ w Δ σs �
     hΔ0 (le_of_lt hz)
 
 include C in
-/-- **The pair `(h_θ, T_θ)` is a submersion on the rim of the trace** (see the module
-docstring). -/
 theorem homotopy_face_OWF (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8) (hσc : σc ≤ 1 / 1000)
     (hb : b ≤ 1 / (1000 * Δ)) (hc : c 2 < 1 / 100000)
     (hC : 100 * (bder + 1) * (1 + bcut + cw 0 / Sg 0) * Λ * Δ < 1 / 1000000)

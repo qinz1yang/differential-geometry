@@ -20,33 +20,16 @@ import DifferentialGeometry.Geometry.Curvature.ScalarSectional
 import DifferentialGeometry.Geometry.Curvature.Sphere.ConstCurvature
 import DifferentialGeometry.Topology.Manifold.ClosedOriented
 
-/-!
-# Developing maps for `S² × ℝ` structures
-
-Chapter 7, packet P8b, tier 2. A closed connected `3`-manifold `M` with a complete metric `g` and
-a model atlas of `sphericalProductModelMetric` admits a local isometry `f : S² × ℝ → M`
-(`exists_developing_of_modelAtlas`).
-
-The Ricci kernel of `g` is a parallel line field (`isParallelSubmoduleFamily_ricciLine`), so the
-universal cover splits isometrically as `N × ℝ`
-(`exists_global_product_diffeomorph_of_parallel_line`, after changing the model to
-`MorseModel 3`). The scalar curvature of `g` is `2`
-(`metricScalarAt_eq_two_of_modelAtlas`), hence the complete simply connected surface `N` has
-curvature `1`, is compact by Bonnet–Myers and isometric to the round sphere
-(`exists_isometry_round_sphere_of_constant_positive_sectional_curvature`); composing with the
-covering projection gives `f` (`exists_developing_of_parallelLine`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open scoped Manifold ContDiff
 
-namespace GC.Geometry.SphericalProduct
+namespace DifferentialGeometry.Geometry.SphericalProduct
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "CI" => SpatialNeckCylinderModel
@@ -99,11 +82,11 @@ theorem exists_developing_of_parallelLine (g : SmoothRiemannianMetric (𝓡 3) M
   let : ConnectedSpace N := hconn
   let : SimplyConnectedSpace N := hsc
   have hprod : Diffeomorph.pullbackMetricCross (liftedMetric (I := J) gJ) F =
-      h.prod (euclideanMetric (E := ℝ)) := by
+      h.prod (DifferentialGeometry.euclideanMetric (E := ℝ)) := by
     apply SmoothRiemannianMetric.ext_inner
     intro z u v
     rw [Diffeomorph.pullbackMetricCross_inner, SmoothRiemannianMetric.prod_inner]
-    have hflat : (euclideanMetric (E := ℝ)).inner z.2 u.2 v.2 = u.2 * v.2 := by
+    have hflat : (DifferentialGeometry.euclideanMetric (E := ℝ)).inner z.2 u.2 v.2 = u.2 * v.2 := by
       change inner ℝ u.2 v.2 = _
       rw [RCLike.inner_apply]
       simp only [conj_trivial]
@@ -114,8 +97,8 @@ theorem exists_developing_of_parallelLine (g : SmoothRiemannianMetric (𝓡 3) M
     simp [DifferentialGeometry.Topology.Morse.MorseModel]
   have hscalN : ∀ y : N, metricScalarAt h y = 2 := by
     intro y
-    have h1 := metricScalarAt_productMetric h (euclideanMetric (E := ℝ)) (y, (0 : ℝ))
-    have h2 := metricScalarAt_eq_zero_of_finrank_le_one (euclideanMetric (E := ℝ))
+    have h1 := metricScalarAt_productMetric h (DifferentialGeometry.euclideanMetric (E := ℝ)) (y, (0 : ℝ))
+    have h2 := metricScalarAt_eq_zero_of_finrank_le_one (DifferentialGeometry.euclideanMetric (E := ℝ))
       (by simp) (0 : ℝ)
     have h3 := CheegerGromovCompactness.metricScalar_cross (liftedMetric (I := J) gJ) F
       (y, (0 : ℝ))
@@ -123,8 +106,8 @@ theorem exists_developing_of_parallelLine (g : SmoothRiemannianMetric (𝓡 3) M
     have h4 := metricScalarAt_lifted (I := J) gJ (F (y, 0))
     have h5 := metricScalarAt_transContinuousLinearEquiv g morseEquivThree (proj (F (y, 0)))
     have h6 := hscal (proj (F (y, 0)))
-    change metricScalarAt (h.prod (euclideanMetric (E := ℝ))) (y, (0 : ℝ)) =
-      metricScalarAt h y + metricScalarAt (euclideanMetric (E := ℝ)) (0 : ℝ) at h1
+    change metricScalarAt (h.prod (DifferentialGeometry.euclideanMetric (E := ℝ))) (y, (0 : ℝ)) =
+      metricScalarAt h y + metricScalarAt (DifferentialGeometry.euclideanMetric (E := ℝ)) (0 : ℝ) at h1
     rw [h2, add_zero] at h1
     exact h1.symm.trans (h3.trans (h4.trans (h5.trans h6)))
   have hsecN : ∀ (x : N) (X Y : TangentSpace 𝓘(ℝ, MM2) x),
@@ -209,7 +192,7 @@ theorem metricScalarAt_sphericalProductModelMetric (p : SpatialNeckCylinder) :
 
 omit [CompactSpace M] [ConnectedSpace M] in
 theorem metricScalarAt_eq_two_of_modelAtlas (g : SmoothRiemannianMetric (𝓡 3) M)
-    (hA : GC.Geometry.ModelAtlas g sphericalProductModelMetric) (x : M) :
+    (hA : DifferentialGeometry.Geometry.ModelAtlas g sphericalProductModelMetric) (x : M) :
     metricScalarAt g x = 2 := by
   obtain ⟨e, hx, he⟩ := hA x
   let O : TopologicalSpace.Opens SpatialNeckCylinder := ⟨e.source, e.open_source⟩
@@ -234,18 +217,18 @@ theorem metricScalarAt_eq_two_of_modelAtlas (g : SmoothRiemannianMetric (𝓡 3)
 
 theorem exists_developing_of_modelAtlas (g : SmoothRiemannianMetric (𝓡 3) M)
     (hg : DifferentialGeometry.RiemannianMetricComplete g)
-    (hA : GC.Geometry.ModelAtlas g sphericalProductModelMetric) :
+    (hA : DifferentialGeometry.Geometry.ModelAtlas g sphericalProductModelMetric) :
     ∃ f : SpatialNeckCylinder → M, IsLocalDiffeomorph CI (𝓡 3) ∞ f ∧
       ∀ (x : SpatialNeckCylinder) (v w : TangentSpace CI x),
         g.inner (f x) (mfderiv CI (𝓡 3) f x v) (mfderiv CI (𝓡 3) f x w) =
           sphericalProductModelMetric.inner x v w := by
   let idJ : M ≃ₘ⟮𝓡 3, morseModelThree⟯ M :=
     ContinuousLinearEquiv.toTransContinuousLinearEquiv (𝓡 3) M morseEquivThree
-  have hAJ : GC.Geometry.ModelAtlas (g.transContinuousLinearEquiv morseEquivThree)
+  have hAJ : DifferentialGeometry.Geometry.ModelAtlas (g.transContinuousLinearEquiv morseEquivThree)
       sphericalProductModelMetric := hA.pullback idJ.symm
   let : NeZero (Module.finrank ℝ MM3) :=
     ⟨by simp [DifferentialGeometry.Topology.Morse.MorseModel]⟩
   exact exists_developing_of_parallelLine g hg (metricScalarAt_eq_two_of_modelAtlas g hA)
     (ricciLine _ hAJ) rfl (isParallelSubmoduleFamily_ricciLine _ hAJ)
 
-end GC.Geometry.SphericalProduct
+end DifferentialGeometry.Geometry.SphericalProduct

@@ -11,7 +11,7 @@ open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+namespace DifferentialGeometry.RicciFlow.Extinction.Families
 
 open Surgery.Topology Width CurveShortening
 
@@ -98,7 +98,6 @@ theorem productCurve_degree_eq_one_of_map_eq_initialRamp (c : ProductCurve Q)
   have hz : (c.degree : ℝ) = 1 := by linarith
   exact_mod_cast hz
 
-
 omit [SigmaCompactSpace Q] in
 theorem rampAreaBounds_of_projection_frontiers
     (B : RicciBackground (I := I) (M := Q) D a b)
@@ -175,5 +174,4 @@ theorem rfs_rampFamilyFlowSolutions_of_ramp_frontiers
     rw [(hdata p).2.2 z]
     rfl
 
-
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+end DifferentialGeometry.RicciFlow.Extinction.Families

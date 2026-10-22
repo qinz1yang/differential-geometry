@@ -5,6 +5,7 @@ import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.CovariantJetDe
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Parametric.JointSmoothness
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.ContractedBianchi
 import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.SlotSubstitutionBound
+
 open DifferentialGeometry.Tensor.Multilinear
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
@@ -24,10 +25,10 @@ open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.L2
 
 open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
 open DifferentialGeometry.Analysis.Spectral.DeTurck
-open DifferentialGeometry.PDE.DeTurck.RicciLinearization
+open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -85,7 +86,7 @@ noncomputable def metricConnectionDifferenceLoweredTrilin (gm gA gB : SmoothRiem
     TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ :=
   (ContinuousLinearMap.compL ℝ (TangentSpace I x) (TangentSpace I x)
       (TangentSpace I x →L[ℝ] ℝ) (gm.inner x)).comp
-    (PDE.DeTurck.connectionDifference (I := I) gA gB x)
+    (RicciFlow.DeTurck.connectionDifference (I := I) gA gB x)
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
@@ -93,7 +94,7 @@ omit [T2Space M] [SigmaCompactSpace M] in
 theorem metricConnectionDifferenceLoweredTrilin_apply (gm gA gB : SmoothRiemannianMetric I M) (x : M)
     (a b c : TangentSpace I x) :
     metricConnectionDifferenceLoweredTrilin (I := I) gm gA gB x a b c =
-      gm.inner x (PDE.DeTurck.connectionDifference (I := I) gA gB x a b) c := by
+      gm.inner x (RicciFlow.DeTurck.connectionDifference (I := I) gA gB x a b) c := by
   rw [metricConnectionDifferenceLoweredTrilin]
   rfl
 
@@ -110,7 +111,7 @@ theorem metricConnectionDifferenceLoweredFib_toModel (gm gA gB : SmoothRiemannia
     (v : Fin 3 → E) :
     Tensor0SBundle.Tensor0SSpace.toModel
         (metricConnectionDifferenceLoweredFib (I := I) gm gA gB x) v =
-      gm.inner x (PDE.DeTurck.connectionDifference (I := I) gA gB x
+      gm.inner x (RicciFlow.DeTurck.connectionDifference (I := I) gA gB x
         ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 0))
         ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 1)))
         ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 2)) := by
@@ -126,7 +127,7 @@ noncomputable def ccBilinConnectionDifferenceLoweredTrilin (g₀ : SmoothRiemann
     TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ :=
   (ContinuousLinearMap.compL ℝ (TangentSpace I x) (TangentSpace I x)
       (TangentSpace I x →L[ℝ] ℝ) (ccTensorBilinSymm (I := I) g₀ V x)).comp
-    (PDE.DeTurck.connectionDifference (I := I) gA gB x)
+    (RicciFlow.DeTurck.connectionDifference (I := I) gA gB x)
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
@@ -135,7 +136,7 @@ theorem ccBilinConnectionDifferenceLoweredTrilin_apply (g₀ : SmoothRiemannianM
     (V : SmoothCcTensor g₀ 0 2) (gA gB : SmoothRiemannianMetric I M) (x : M)
     (a b c : TangentSpace I x) :
     ccBilinConnectionDifferenceLoweredTrilin (I := I) g₀ V gA gB x a b c =
-      ccTensorBilinSymm (I := I) g₀ V x (PDE.DeTurck.connectionDifference (I := I) gA gB x a b) c := by
+      ccTensorBilinSymm (I := I) g₀ V x (RicciFlow.DeTurck.connectionDifference (I := I) gA gB x a b) c := by
   rw [ccBilinConnectionDifferenceLoweredTrilin]
   rfl
 
@@ -155,7 +156,7 @@ theorem ccBilinConnectionDifferenceLoweredFib_toModel (g₀ : SmoothRiemannianMe
     Tensor0SBundle.Tensor0SSpace.toModel
         (ccBilinConnectionDifferenceLoweredFib (I := I) g₀ V gA gB x) v =
       ccTensorBilinSymm (I := I) g₀ V x
-        (PDE.DeTurck.connectionDifference (I := I) gA gB x
+        (RicciFlow.DeTurck.connectionDifference (I := I) gA gB x
           ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 0))
           ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 1)))
         ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 2)) := by
@@ -225,13 +226,13 @@ theorem metricConnectionDifferenceLoweredFib_contMDiff (gm gA gB : SmoothRiemann
   intro Y0 Y1 Y2 x₀
   have hconn : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
       (fun x : M => TotalSpace.mk' E (E := fun z : M => TangentSpace I z) x
-        (PDE.DeTurck.connectionDifference (I := I) gA gB x (Y0 x) (Y1 x))) :=
-    PDE.DeTurck.connectionDifference_contMDiff (I := I) gA gB Y0.contMDiff Y1.contMDiff
+        (RicciFlow.DeTurck.connectionDifference (I := I) gA gB x (Y0 x) (Y1 x))) :=
+    RicciFlow.DeTurck.connectionDifference_contMDiff (I := I) gA gB Y0.contMDiff Y1.contMDiff
   have hscalar : ContMDiff I 𝓘(ℝ) ∞
       (fun x : M => gm.inner x
-        (PDE.DeTurck.connectionDifference (I := I) gA gB x (Y0 x) (Y1 x)) (Y2 x)) :=
+        (RicciFlow.DeTurck.connectionDifference (I := I) gA gB x (Y0 x) (Y1 x)) (Y2 x)) :=
     contMDiff_g_inner_of_smooth_sections (I := I) gm
-      ⟨fun x => PDE.DeTurck.connectionDifference (I := I) gA gB x (Y0 x) (Y1 x), hconn⟩ Y2
+      ⟨fun x => RicciFlow.DeTurck.connectionDifference (I := I) gA gB x (Y0 x) (Y1 x), hconn⟩ Y2
   refine (hscalar.contMDiffAt).congr_of_eventuallyEq ?_
   filter_upwards with x
   rw [metricConnectionDifferenceLoweredTrilin_apply]
@@ -250,11 +251,11 @@ theorem ccBilinConnectionDifferenceLoweredFib_contMDiff (g₀ : SmoothRiemannian
   intro Y0 Y1 Y2 x₀
   have hconn : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
       (fun x : M => TotalSpace.mk' E (E := fun z : M => TangentSpace I z) x
-        (PDE.DeTurck.connectionDifference (I := I) gA gB x (Y0 x) (Y1 x))) :=
-    PDE.DeTurck.connectionDifference_contMDiff (I := I) gA gB Y0.contMDiff Y1.contMDiff
+        (RicciFlow.DeTurck.connectionDifference (I := I) gA gB x (Y0 x) (Y1 x))) :=
+    RicciFlow.DeTurck.connectionDifference_contMDiff (I := I) gA gB Y0.contMDiff Y1.contMDiff
   have h_total : ContMDiffAt I (I.prod 𝓘(ℝ, ℝ)) ∞
       (fun x : M => (⟨x, ccTensorBilinSymm (I := I) g₀ V x
-        (PDE.DeTurck.connectionDifference (I := I) gA gB x (Y0 x) (Y1 x)) (Y2 x)⟩ :
+        (RicciFlow.DeTurck.connectionDifference (I := I) gA gB x (Y0 x) (Y1 x)) (Y2 x)⟩ :
           TotalSpace ℝ (Bundle.Trivial M ℝ))) x₀ :=
     (ContMDiffOn.clm_bundle_apply₂ (F₁ := E) (F₂ := E) (F₃ := ℝ) (b := id)
       (ccTensorBilinSymm_contMDiff (I := I) g₀ V).contMDiffOn hconn.contMDiffOn

@@ -8,11 +8,11 @@ set_option autoImplicit false
 noncomputable section
 open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.PDE.RicciFlow Bundle.continuousMultilinearMap
+open DifferentialGeometry.RicciFlow Bundle.continuousMultilinearMap
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor.Coordinates
 open DifferentialGeometry.Integral.Measure DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff BigOperators
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
@@ -161,4 +161,4 @@ theorem CurvatureExpression.eval_timeIter_on {D : RealTimeInterval}
   exact he.of_subset_closure
     (A.time_jet_contDiffOn S D.carrier hJ hgram b x).1.continuousOn
     ((A.timeIter b).eval_contDiffOn S D.carrier hJ hgram x).continuousOn D.regular_subset hdense
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

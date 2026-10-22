@@ -2,42 +2,22 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0S
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0SphereCircleFaces
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0SphereCornersBase
 
-/-!
-# FC39 producer, packet P0 (gate 1): the joint S³ configuration, the shell `1 ≤ r ≤ 4`
-
-The joint structures of the ONE S³ configuration (review 49, T49-1: two zero pieces, one slim
-piece, two handles, one sphere seam) need the shell `M₂ = {1 ≤ r ≤ 4} = {−3/5 ≤ q₀ ≤ 3/5}` cut
-into the edge piece (the two polar disk handles, `ψ ≤ 1` and `ψ ≥ 4`) and the circle region
-(`1 ≤ ψ ≤ 4`). In the stereographic chart `x = ambient(r • θ)` (`θ ∈ S²`, `ψ = ‖stereo_N θ‖`):
-
-* `sphereCircleEquiv_proj_of_eq`: the base point `(ψ, r)` of a shell point of the circle domain;
-* `band_subset_edge_union_region`: every point of the band lies on a handle or in the region;
-* `edge_mem_domain_psi_le`, `edge_mem_domain_vertical`: a handle point of the circle domain has
-  `ψ ≤ 1` or `ψ ≥ 4`, and `ψ ∈ [1, 4]` only on the vertical face;
-* `sphere_edge_region` (`edge_region` of `JunctionsV2`): `P ∩ M₃ = V`;
-* `sphereCircleRegion_subset_band`, `isClosed_sphereCircleRegion`;
-* `vertical_mem_closure_JOINT`: a vertical point is a limit of non-edge points of the same height
-  (moving `ψ` into `(1, 4)` in the circle chart).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open DifferentialGeometry.Topology.Manifold Manifold
 open scoped Manifold ContDiff Topology InnerProductSpace
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
 local instance diskChartsShell_JOINT : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
-
-/-! ## Inverses of the charts -/
 
 theorem ambient_symm_ambient_JOINT (y : E3) :
     (cycleBallAmbient false).symm (cycleBallAmbient false y) = y :=
@@ -61,7 +41,6 @@ theorem stereo_symm_ne_JOINT (w : E2) : (Handle.stereoChart northPole).symm w �
   rw [Handle.stereoChart_source] at h
   simpa using h
 
-/-- The inverse stereographic image of `0` is the south pole `−N`. -/
 theorem stereo_symm_zero_JOINT :
     ((Handle.stereoChart northPole).symm 0 : E3) = -(northPole : E3) := by
   have hi0 := Handle.inner_stereoChart_symm northPole 0
@@ -77,7 +56,6 @@ theorem stereo_symm_zero_JOINT :
   rw [norm_eq_zero] at h0
   exact eq_neg_of_add_eq_zero_left h0
 
-/-- The antipodal stereographic coordinate `w ↦ −(4/‖w‖²) w` has norm `4/‖w‖`. -/
 theorem norm_antipodeW_JOINT {w : E2} (hw : w ≠ 0) : ‖-(4 / ‖w‖ ^ 2) • w‖ = 4 / ‖w‖ := by
   have hn : 0 < ‖w‖ := norm_pos_iff.2 hw
   rw [norm_smul, norm_neg, Real.norm_of_nonneg (by positivity)]
@@ -94,8 +72,6 @@ theorem antipodeW_antipodeW_JOINT {w : E2} (hw : w ≠ 0) :
   convert one_smul ℝ w using 2
   field_simp
 
-/-! ## The handle charts in shell form -/
-
 theorem cycleHandleChart_false_shell (w : E2) (t : ℝ) :
     cycleHandleChart false (w, t) =
       cycleBallAmbient false (cycleHandleRadius t • ((Handle.stereoChart northPole).symm w : E3)) := by
@@ -108,17 +84,12 @@ theorem cycleHandleChart_true_shell (w : E2) (t : ℝ) :
   rw [cycleHandleChart_eq_FC39P0]
   rfl
 
-/-! ## The base point of a shell point -/
-
-/-- **The base point of a shell point** `x = ambient(r • θ)` of the circle domain is
-`(ψ, r) = (‖stereo_N θ‖, r)`. -/
 theorem sphereCircleEquiv_proj_of_eq {x : sphereCircleDomain} {r : ℝ} (hr : 0 < r)
     {θ : sphere (0 : E3) 1} (hx : x.val = cycleBallAmbient false (r • (θ : E3))) :
     sphereCircleEquiv (sphereCircleProj x : E2) = (‖Handle.stereoChart northPole θ‖, r) := by
   rw [sphereCircleEquiv_proj, hx, ambient_symm_ambient_JOINT, sphereDirection_pos_smul _ θ hr,
     norm_smul, Real.norm_of_nonneg hr.le, norm_eq_of_mem_sphere θ, mul_one]
 
-/-- The ray of the north pole misses the circle domain. -/
 theorem ambient_north_not_mem_domain_JOINT {r : ℝ} (hr : 0 < r) :
     cycleBallAmbient false (r • (northPole : E3)) ∉ sphereCircleDomain := by
   intro hx
@@ -136,14 +107,11 @@ theorem ambient_north_not_mem_domain_JOINT {r : ℝ} (hr : 0 < r) :
   have hθ : (θ : E3) = (northPole : E3) := smul_right_injective E3 hr.ne' h
   exact stereo_symm_ne_JOINT _ (Subtype.ext hθ)
 
-/-- A shell point off the north ray is a point of the circle chart. -/
 theorem ambient_eq_sphereCircleChart_JOINT (r : ℝ) {θ : sphere (0 : E3) 1} (hθ : θ ≠ northPole) :
     cycleBallAmbient false (r • (θ : E3)) = sphereCircleChart
       (sphereCircleEquiv.symm (‖Handle.stereoChart northPole θ‖, r),
         unitOf (Complex.orthonormalBasisOneI.repr.symm (Handle.stereoChart northPole θ))) := by
   rw [sphereCircleChart_equiv_symm, planeOfCircle_unitOf_CIRCA, stereo_symm_stereo_JOINT hθ]
-
-/-! ## Heights in the circle chart -/
 
 theorem sphereHeight_sphereCircleChart (p : E2 × Circle) :
     sphereHeight (sphereCircleChart p) = circHeight (sphereCircleEquiv p.1).2 := by
@@ -160,7 +128,6 @@ theorem circHeight_mem_band {r : ℝ} (hr : r ∈ Icc (1 : ℝ) 4) :
   change 0 ≤ 3 / 5 - circHeight r at h2
   constructor <;> linarith
 
-/-- **The circle region lies in the band `−3/5 ≤ q₀ ≤ 3/5`** (`M₃ ⊆ M₂`). -/
 theorem sphereCircleRegion_subset_band :
     sphereCircleBundle.region ⊆ {x | -3 / 5 ≤ sphereHeight x ∧ sphereHeight x ≤ 3 / 5} := by
   rw [sphereCircleBundle_region]
@@ -182,8 +149,6 @@ theorem isCompact_sphereCircleRegion : IsCompact sphereCircleBundle.region := by
 theorem isClosed_sphereCircleRegion : IsClosed sphereCircleBundle.region :=
   isCompact_sphereCircleRegion.isClosed
 
-/-! ## The band is the union of the handles and the region -/
-
 theorem norm_mem_Icc_of_band {y : E3} (h1 : -3 / 5 ≤ (‖y‖ ^ 2 - 4) / (‖y‖ ^ 2 + 4))
     (h2 : (‖y‖ ^ 2 - 4) / (‖y‖ ^ 2 + 4) ≤ 3 / 5) : ‖y‖ ∈ Icc (1 : ℝ) 4 := by
   rw [le_stereoHeight_iff (sq_nonneg _) (by norm_num)] at h1
@@ -191,7 +156,6 @@ theorem norm_mem_Icc_of_band {y : E3} (h1 : -3 / 5 ≤ (‖y‖ ^ 2 - 4) / (‖y
   norm_num at h1 h2
   constructor <;> nlinarith [norm_nonneg y]
 
-/-- **The band `−3/5 ≤ q₀ ≤ 3/5` is covered by the two handles and the circle region.** -/
 theorem band_subset_edge_union_region {x : sphereW.Carrier} (h1 : -3 / 5 ≤ sphereHeight x)
     (h2 : sphereHeight x ≤ 3 / 5) :
     x ∈ sphereEdgeBundle.edgePiece ∪ sphereCircleBundle.region := by
@@ -248,10 +212,6 @@ theorem band_subset_edge_union_region {x : sphereW.Carrier} (h1 : -3 / 5 ≤ sph
         exact ⟨⟨hw1.le, hw4.le⟩, hr⟩
       · rw [sphereCircleChart_equiv_symm, planeOfCircle_unitOf_CIRCA, hθw]
 
-/-! ## Handle points in the circle domain -/
-
-/-- A handle point of the circle domain: its base coordinate `ψ` is `‖w‖` (south handle) or
-`4 / ‖w‖` with `w ≠ 0` (north handle). -/
 theorem edge_mem_domain_psi {x : sphereCircleDomain} (hx : x.val ∈ sphereEdgeBundle.edgePiece) :
     ∃ (w : ClosedCell 2) (t : Icc (0 : ℝ) 1),
       (x.val = (cycleS3Handle false).map (w, t) ∧
@@ -289,7 +249,6 @@ theorem edge_mem_domain_psi {x : sphereCircleDomain} (hx : x.val ∈ sphereEdgeB
       rw [h, stereo_stereo_symm_JOINT, norm_antipodeW_JOINT hw]
       exact ⟨hwt.symm, hw, rfl⟩
 
-/-- **A handle point of the circle domain has `ψ ≤ 1` or `ψ ≥ 4`.** -/
 theorem edge_mem_domain_psi_le {x : sphereCircleDomain}
     (hx : x.val ∈ sphereEdgeBundle.edgePiece) :
     (sphereCircleEquiv (sphereCircleProj x : E2)).1 ≤ 1 ∨
@@ -302,7 +261,6 @@ theorem edge_mem_domain_psi_le {x : sphereCircleDomain}
     rw [h, le_div_iff₀ (norm_pos_iff.2 hw)]
     nlinarith [w.2]
 
-/-- A handle point with `‖w‖ = 1` lies on the vertical face. -/
 theorem handle_mem_vertical_JOINT (b : Bool) (w : ClosedCell 2) (t : Icc (0 : ℝ) 1)
     (hw : ‖w.val‖ = 1) : (cycleS3Handle b).map (w, t) ∈ sphereEdgeBundle.vertical := by
   obtain ⟨hs, hp⟩ := cycleS3Handle_proj b w t
@@ -313,7 +271,6 @@ theorem handle_mem_vertical_JOINT (b : Bool) (w : ClosedCell 2) (t : Icc (0 : �
   · change edgeHeightR ((cycleS3Handle b).map (w, t)) = 1
     rw [cycleS3Handle_map, edgeHeightR_chart (handle_box w t), hw, one_pow]
 
-/-- **A handle point of the circle domain with `ψ ∈ [1, 4]` lies on the vertical face.** -/
 theorem edge_mem_domain_vertical {x : sphereCircleDomain}
     (hx : x.val ∈ sphereEdgeBundle.edgePiece)
     (hψ : (sphereCircleEquiv (sphereCircleProj x : E2)).1 ∈ Icc (1 : ℝ) 4) :
@@ -329,8 +286,6 @@ theorem edge_mem_domain_vertical {x : sphereCircleDomain}
     rw [div_le_iff₀ hn] at h4
     exact handle_mem_vertical_JOINT true w t (le_antisymm w.2 (by linarith))
 
-/-- **`edge_region` for the S³ data**: `P ∩ M₃ = V` (the edge piece meets the circle region
-exactly in the vertical face). -/
 theorem sphere_edge_region :
     sphereEdgeBundle.edgePiece ∩ sphereCircleBundle.region = sphereEdgeBundle.vertical := by
   apply Subset.antisymm
@@ -343,10 +298,6 @@ theorem sphere_edge_region :
     obtain ⟨y, ⟨h1, h2⟩, rfl⟩ := hx
     exact ⟨y, ⟨h1, h2.le⟩, rfl⟩
 
-/-! ## Vertical points are limits of non-edge points -/
-
-/-- **A vertical point is a limit of points of the same height off the edge piece** (move `ψ`
-from `1` or `4` into `(1, 4)` in the circle chart). -/
 theorem vertical_mem_closure_JOINT {x : sphereW.Carrier} (hx : x ∈ sphereEdgeBundle.vertical) :
     x ∈ closure {z | sphereHeight z = sphereHeight x ∧ z ∉ sphereEdgeBundle.edgePiece} := by
   rw [sphereEdgeBundle_vertical_eq] at hx
@@ -399,4 +350,4 @@ theorem vertical_mem_closure_JOINT {x : sphereW.Carrier} (hx : x ∈ sphereEdgeB
     · exact absurd h (not_le.2 hψ.1)
     · exact absurd h (not_le.2 hψ.2)
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

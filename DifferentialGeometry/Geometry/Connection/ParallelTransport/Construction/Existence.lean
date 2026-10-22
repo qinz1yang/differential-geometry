@@ -8,15 +8,14 @@ import DifferentialGeometry.Analysis.Integration.Measure.Chart.Density
 import Mathlib.Analysis.ODE.PicardLindelof
 import Mathlib.Analysis.ODE.Gronwall
 import Mathlib.Analysis.Calculus.MeanValue
+
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-
 
 noncomputable section
 
 open Set Function Filter Manifold Bundle
 open scoped Topology Manifold ContDiff
-
 
 namespace DifferentialGeometry
 namespace Geometry
@@ -34,7 +33,6 @@ open DifferentialGeometry.Geometry.Riemannian.AlongCurve
 open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
 open DifferentialGeometry.Geometry.Riemannian.Geodesic
 
-
 omit [NeZero (Module.finrank ℝ E)] in
 theorem parallel_ode_chart_local
     (g : SmoothRiemannianMetric I M) (α : M) (γ : ℝ → M)
@@ -49,7 +47,6 @@ theorem parallel_ode_chart_local
   refine forall_congr' (fun t => ?_)
   refine imp_congr_right (fun _ => ?_)
   simp [zero_sub]
-
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem parallel_local_existence_uniqueness [I.Boundaryless]
@@ -77,7 +74,6 @@ theorem parallel_local_existence_uniqueness [I.Boundaryless]
   rintro Y' ⟨hY'_deriv, hY'_initial⟩
   exact parallel_local_uniqueness_on_Icc (I := I) g α γ uPrime hab ht₀ huCont
     huCurveCont hsource hY_deriv hY'_deriv (hY_initial.trans hY'_initial.symm)
-
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem parallel_chart_overlap_consistency [I.Boundaryless]
@@ -203,7 +199,6 @@ theorem parallel_chart_overlap_consistency [I.Boundaryless]
       simpa using hYβd
     exact hgoal
 
-
 omit [NeZero (Module.finrank ℝ E)] in
 theorem parallel_global_extension [I.Boundaryless]
     (g : SmoothRiemannianMetric I M) (α : M) (γ : ℝ → M)
@@ -248,7 +243,6 @@ theorem parallel_global_extension [I.Boundaryless]
   exact IsParallelChart.unique_of_initial hY_par hV'_par hK_Ioo ht₀
     (hY_initial.trans hV'_initial.symm)
 
-
 structure ParallelTransportSegment [I.Boundaryless]
     (g : SmoothRiemannianMetric I M) (α : M) (γ : ℝ → M) (a b t₀ : ℝ) : Prop where
   interval_nonempty : a ≤ b
@@ -259,7 +253,6 @@ structure ParallelTransportSegment [I.Boundaryless]
     HasDerivAt (chartCurve (I := I) α γ) (deriv (chartCurve (I := I) α γ) t) t
   curve_mem_chartSource : ∀ t ∈ Set.Icc a b, γ t ∈ (chartAt H α).source
 
-
 noncomputable def parallelTransport [I.Boundaryless]
     (g : SmoothRiemannianMetric I M) (α : M) (γ : ℝ → M) {a b t₀ : ℝ}
     (hd : ParallelTransportSegment (I := I) g α γ a b t₀) (v₀ : E) :
@@ -267,7 +260,6 @@ noncomputable def parallelTransport [I.Boundaryless]
   ⟨(parallel_global_extension (I := I) g α γ hd.interval_nonempty hd.initial_mem
       hd.velocity_continuous hd.curve_continuous hd.curve_hasDerivAt
       hd.curve_mem_chartSource v₀).choose⟩
-
 
 omit [NeZero (Module.finrank ℝ E)] in
 lemma parallelTransport_spec [I.Boundaryless]
@@ -281,14 +273,12 @@ lemma parallelTransport_spec [I.Boundaryless]
     hd.velocity_continuous hd.curve_continuous hd.curve_hasDerivAt
     hd.curve_mem_chartSource v₀).choose_spec.1
 
-
 omit [NeZero (Module.finrank ℝ E)] in
 @[simp] theorem parallelTransport_initial [I.Boundaryless]
     (g : SmoothRiemannianMetric I M) (α : M) (γ : ℝ → M) {a b t₀ : ℝ}
     (hd : ParallelTransportSegment (I := I) g α γ a b t₀) (v₀ : E) :
     (parallelTransport (I := I) g α γ hd v₀).toFun t₀ = v₀ :=
   (parallelTransport_spec (I := I) g α γ hd v₀).1
-
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem parallelTransport_isParallel [I.Boundaryless]
@@ -298,7 +288,6 @@ theorem parallelTransport_isParallel [I.Boundaryless]
       (fun t => deriv (chartCurve (I := I) α γ) t)
       (parallelTransport (I := I) g α γ hd v₀).toFun (Set.Ioo a b) :=
   (parallelTransport_spec (I := I) g α γ hd v₀).2
-
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem chartGramAlongCurve_hasDerivAt_zero_of_parallel [I.Boundaryless]
@@ -365,7 +354,6 @@ theorem chartGramAlongCurve_hasDerivAt_zero_of_parallel [I.Boundaryless]
   rw [hVzero, hWzero] at hbase
   simpa using hbase
 
-
 omit [NeZero (Module.finrank ℝ E)] in
 theorem parallelTransport_preserves_inner_product [I.Boundaryless]
     (g : SmoothRiemannianMetric I M) (α : M) (γ : ℝ → M) {a b t₀ : ℝ}
@@ -402,7 +390,6 @@ theorem parallelTransport_preserves_inner_product [I.Boundaryless]
       (fun τ hτ => (hderiv τ hτ).deriv) hx hd.initial_mem
   exact hconst t ht
 
-
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
 theorem trivialization_coordinateChange_eq_chartTransitionAt [I.Boundaryless]
     (α β : M) {b : M}
@@ -434,7 +421,6 @@ theorem trivialization_coordinateChange_eq_chartTransitionAt [I.Boundaryless]
     rw [hrange, fderivWithin_univ]
   rw [← hcc]
   exact hcomp
-
 
 theorem exists_uniform_chart_partition
     (γ : ℝ → M) (hγ : Continuous γ) {L : ℝ} (hL : 0 < L) :
@@ -501,7 +487,6 @@ theorem exists_uniform_chart_partition
   choose! tp htp using hchoose
   exact ⟨N, fun k => γ (tp k), hN_pos, fun k hk t ht => htp k hk t ht⟩
 
-
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] in
 theorem chartCurve_continuousOn_of_mapsTo
     (α : M) (γ : ℝ → M) (hγ : Continuous γ) {a b : ℝ}
@@ -514,7 +499,6 @@ theorem chartCurve_continuousOn_of_mapsTo
     rw [extChartAt_source (I := I) α]
     exact hsrc t ht
   exact hφ.comp hγ.continuousOn hmaps
-
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem exists_piece_parallel_section [I.Boundaryless]
@@ -655,7 +639,6 @@ theorem exists_piece_parallel_section [I.Boundaryless]
       rw [hrep_eqβ.deriv_eq, hrep_eqβ.eq_of_nhds]
     rw [hgoal, hYβ_zero]
 
-
 omit [NeZero (Module.finrank ℝ E)] in
 theorem parallel_transport_preserves_inner_product [I.Boundaryless]
     (g : SmoothRiemannianMetric I M) (γ : ℝ → M)
@@ -769,7 +752,6 @@ theorem parallel_transport_preserves_inner_product [I.Boundaryless]
   intro t ht
   exact hconst t ht
 
-
 omit [NeZero (Module.finrank ℝ E)] in
 theorem parallel_transport_unique_of_eq_at_point [I.Boundaryless]
     (g : SmoothRiemannianMetric I M) (γ : ℝ → M)
@@ -826,7 +808,6 @@ theorem parallel_transport_unique_of_eq_at_point [I.Boundaryless]
   rw [sub_eq_zero] at this
   exact this
 
-
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
 theorem chartRepAt_eventuallyEq_of_eventuallyEq (γ : ℝ → M)
     {V W : ∀ t, TangentSpace I (γ t)} {t : ℝ}
@@ -834,7 +815,6 @@ theorem chartRepAt_eventuallyEq_of_eventuallyEq (γ : ℝ → M)
     chartRepAt (I := I) γ V t =ᶠ[𝓝 t] chartRepAt (I := I) γ W t := by
   filter_upwards [h] with s hs
   rw [chartRepAt_apply, chartRepAt_apply, hs]
-
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem covDerivAlong_congr_of_eventuallyEq (g : SmoothRiemannianMetric I M) (γ : ℝ → M)
@@ -844,7 +824,6 @@ theorem covDerivAlong_congr_of_eventuallyEq (g : SmoothRiemannianMetric I M) (γ
   have hrep := chartRepAt_eventuallyEq_of_eventuallyEq (I := I) γ h
   rw [covDerivAlong_def, covDerivAlong_def, chartCovDerivAlong_def, chartCovDerivAlong_def]
   rw [hrep.deriv_eq, hrep.eq_of_nhds]
-
 
 theorem exists_uniform_chart_radius
     (γ : ℝ → M) (hγ : Continuous γ) (L : ℝ) :
@@ -875,7 +854,6 @@ theorem exists_uniform_chart_radius
   have := hτ hsball
   simp only [hc_def, Set.mem_preimage] at this
   exact this
-
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem exists_global_parallel_transport_on_Ioo [I.Boundaryless]
@@ -1049,7 +1027,6 @@ theorem exists_global_parallel_transport_on_Ioo [I.Boundaryless]
     exact hV_diff t ⟨ht.1, ht.2⟩
   · intro t ht
     exact hV_par t ⟨ht.1, ht.2⟩
-
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem exists_parallel_transport_on_Icc [I.Boundaryless]

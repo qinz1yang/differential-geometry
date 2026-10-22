@@ -2,24 +2,19 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HLTF04Assembly
 
 set_option autoImplicit false
 
-/-!
-# CH12-S93 / G3b: `hLTF04Ico_strong_S93` = `hLTF04Ico_S70` with `a ≤ t` exposed per `s` (left-coverage of the S84 bridge)
--/
-
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology Set
-open Manifold GC.LongTime GC.LongTime.Ch12 GC.LongTime.CuspP1
+open DifferentialGeometry.RicciFlow.Surgery.Topology Set
+open Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff ENNReal
 universe u
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
 
-/-- CH12-S93: the conclusion clauses of `hLTF04_S45` for one global survivor lift, with the left-coverage `a ≤ t` exposed per `s`. -/
 theorem exists_fs_of_global_lift_strong_S93 (H : FiniteVolumeHyperbolicModel.{u}) (R ε : ℝ) (k : ℕ)
     (t : ℝ) (ht0 : 0 < t) (f : H.Carrier → (postStage F.observation t).Carrier)
     (hinj : Set.InjOn f (riemannianBallOf H.metric H.basepoint R))
@@ -65,7 +60,6 @@ theorem exists_fs_of_global_lift_strong_S93 (H : FiniteVolumeHyperbolicModel.{u}
               HEq ((F.tower.history n).toHistory.backwardSurvivorMap first last ordered
                 ((F.tower.history n).toHistory.activeStage r) (stages r hr).1 (stages r hr).2
                 (φ p)) (fs r hrs p) := by
-  -- the time `s ∈ [t, 2t]` as a point of the horizon interval, and membership in `(a, b)`
   have hrt : ∀ s : ℝ, s ∈ Icc t (2 * t) → s ∈ Icc (0 : ℝ) (F.tower.history n).horizon :=
     fun s hs => ⟨by linarith [hs.1], by linarith [hs.2]⟩
   have hab : ∀ s : ℝ, s ∈ Icc t (2 * t) → s ∈ Ico a b :=
@@ -117,11 +111,7 @@ theorem exists_fs_of_global_lift_strong_S93 (H : FiniteVolumeHyperbolicModel.{u}
   · intro r hr hrs p hp
     exact liftMap_heq_S65 (F := F) n first last ordered r (stages r hr).1 (stages r hr).2 (φ p)
 
-/-- CH12-S65 (W-C assembly): `hLTF04Ico_strong_S93` = [FROZEN v2] CH12-S45 verbatim, from the inline binders
-`hWA` (W-A: `hLTF04_lift_k0_S56` shape with `a < t`) and `hWB` (W-B upgrade, [FROZEN] CH12-S65).
-`hdec hneg hLTF03 hW2 hW1 Hp` are kept for the frozen consumer shape (unused here: they are the
-inputs of the producers of `hWA`, `hWB`). -/
-theorem hLTF04Ico_strong_S93 {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+theorem hLTF04Ico_strong_S93 {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
     (hneg : EventuallyNegativeScalar_S13 F)
@@ -129,7 +119,7 @@ theorem hLTF04Ico_strong_S93 {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC
       SeedHyperbolicOnFixedBallsSeq_S13 Hp hdec hneg S a v L)
     (_hW2 : ∀ w : ℝ, 0 < w → ∃ T Λ b τ C : ℝ, 0 < T ∧ 1 ≤ Λ ∧ 0 < b ∧ 0 < τ ∧ 0 < C ∧
       τ * b ^ 2 < 1 / 2 ∧
-      ∀ s : GC.LongTime.RegularSlice F.observation, T ≤ s.time →
+      ∀ s : DifferentialGeometry.RicciFlow.LongTime.RegularSlice F.observation, T ≤ s.time →
       ∀ (p : (s.history.stageAt (sliceTop_S8 s)).Carrier) (r : ℝ), 0 < r →
         r ≤ b * Real.sqrt s.time →
         (∀ q ∈ riemannianBallOf (s.history.stageMetric (s.history.activeStage (sliceTop_S8 s))
@@ -282,4 +272,4 @@ theorem hLTF04Ico_strong_S93 {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC
   exact exists_fs_of_global_lift_strong_S93 H R ε k t ht0 f hinj n first last ordered a b hat htb hbh
     stages φ hφ hIC hk
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

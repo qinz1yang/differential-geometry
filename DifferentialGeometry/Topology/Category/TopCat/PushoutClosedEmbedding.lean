@@ -17,7 +17,6 @@ variable {A D X P : TopCat.{u}} {f : A ⟶ D} {g : A ⟶ X}
 
 include h
 
-
 theorem isOpen_iff_preimages (s : Set P) :
     IsOpen s ↔ IsOpen (r ⁻¹' s) ∧ IsOpen (b ⁻¹' s) := by
   refine (_root_.TopCat.isOpen_iff_of_isColimit h.cocone h.isColimit s).trans ?_
@@ -30,11 +29,9 @@ theorem isOpen_iff_preimages (s : Set P) :
     · exact hr
     · exact hb
 
-
 theorem isClosed_iff_preimages (s : Set P) :
     IsClosed s ↔ IsClosed (r ⁻¹' s) ∧ IsClosed (b ⁻¹' s) := by
   simpa only [← isOpen_compl_iff, Set.preimage_compl] using isOpen_iff_preimages h sᶜ
-
 
 theorem jointly_surjective (p : P) : (∃ d, r d = p) ∨ ∃ x, b x = p :=
   Types.eq_or_eq_of_isPushout (h.map (forget TopCat)) p
@@ -43,7 +40,6 @@ theorem inl_eq_inr_iff (hf : Function.Injective f) (d : D) (x : X) :
     r d = b x ↔ ∃ a, f a = d ∧ g a = x :=
   Types.pushoutCocone_inl_eq_inr_iff_of_isColimit
     (h.map (forget TopCat)).isColimit hf d x
-
 
 theorem injective_inr (hf : Function.Injective f) : Function.Injective b :=
   Types.pushoutCocone_inr_injective_of_isColimit (h.map (forget TopCat)).isColimit hf
@@ -88,7 +84,6 @@ theorem inl_eq_inl_iff (hf : Function.Injective f) (d e : D) :
     (Types.Pushout.quot_mk_eq_iff ft gt (Sum.inl d) (Sum.inl e)).trans
       (Types.Pushout.inl_rel'_inl_iff ft gt d e)
 
-
 theorem injOn_inl_compl (hf : Function.Injective f) :
     Set.InjOn r (Set.range f)ᶜ := by
   intro d hd e _ he
@@ -113,10 +108,8 @@ theorem image_inl_compl (hf : Function.Injective f) :
       exact hp (by simpa [← preimage_inl_range_inr h hf] using hd)
     · exact (hp ⟨x, hx⟩).elim
 
-
 def inlComplement : C({d : D // d ∉ Set.range f}, P) :=
   ⟨fun d ↦ r d.val, r.hom.continuous.comp continuous_subtype_val⟩
-
 
 theorem isOpenEmbedding_inlComplement (hf : IsClosedEmbedding f) :
     IsOpenEmbedding (inlComplement (f := f) (r := r)) := by
@@ -154,7 +147,6 @@ theorem range_inlComplement (hf : Function.Injective f) :
     exact ⟨d.val, d.property, rfl⟩
   · rintro ⟨d, hd, rfl⟩
     exact ⟨⟨d, hd⟩, rfl⟩
-
 
 theorem isQuotientMap_sumElim : IsQuotientMap (Sum.elim r b) := by
   refine ⟨?_, ?_⟩

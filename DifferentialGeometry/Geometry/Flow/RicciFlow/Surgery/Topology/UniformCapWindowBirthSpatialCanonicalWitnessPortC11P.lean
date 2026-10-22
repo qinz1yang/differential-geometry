@@ -1,21 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.UniformCapWindowSpatialCanonicalWitness
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.IncomingBirthGradient
-
-/-!
-# S-CH11-FIX8 port of astra `UniformCapWindowBirthSpatialCanonicalWitness`（`PortC11P`）
-
-来源：donor `UniformCapWindowBirthSpatialCanonicalWitness.lean`
-（Jui-Hui `chapter11-astra` @ `a73e4bdbfd`）。
-donor 文本在本树 elaboration 失败（`key` 末尾两处 `linarith failed`）。
-
-本 port 只有 elaboration 层面修补（no statement / definition / proof idea altered）：
-* `hscale` 的陈述行超 100 字符，仅折行（内容不变）。
-* `W.radius_upper` 的界里出现 `metricScalarAt (Sshort.base.metric T) z`，而 `hRS` / `hs` 讲
-  `metricScalarAt (S.base.metric T) z`；二者 definitionally 相等（`Sshort` 只是 `S` 的 time restrict），
-  但 `linarith` 把它们当作不同原子。补一条 `rfl` 桥接等式 `hSS` 并 `rw [hSS] at hup`。
-
-原路径 `UniformCapWindowBirthSpatialCanonicalWitness` 是只 import 本文件的 re-export shim。
--/
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.IncomingBirthGradientPortC11P
 
 set_option autoImplicit false
 
@@ -24,12 +8,12 @@ noncomputable section
 open Set Function
 open scoped Manifold ContDiff NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open private capWindowSpatialSigmaCompact from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.UniformCapWindowSpatialCanonicalWitness
@@ -37,9 +21,6 @@ attribute [local instance] capWindowSpatialSigmaCompact
 
 namespace RetainedCoreHistory
 
-/-- Every actual cap-window point at stage birth has a spatial canonical
-witness in that postmetric. The canonical constant precedes window radius and
-age, and the original outgoing gradient coefficient is retained unchanged. -/
 theorem exists_uniform_capWindowPoint_spatialCanonicalWitness_at_birth
     {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
     ∃ Cs : ℝ, 1 ≤ Cs ∧ ∀ (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric),
@@ -238,7 +219,6 @@ theorem exists_uniform_capWindowPoint_spatialCanonicalWitness_at_birth
       W.capTubeHasNeckChart ε) hscale) outputScaled
   exact hyz ▸ output
 
-
 end RetainedCoreHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

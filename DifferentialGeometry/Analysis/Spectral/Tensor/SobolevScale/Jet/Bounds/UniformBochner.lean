@@ -1,4 +1,5 @@
 import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Bochner.DirichletGap
+
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq)
 
 open DifferentialGeometry.Analysis.Sobolev

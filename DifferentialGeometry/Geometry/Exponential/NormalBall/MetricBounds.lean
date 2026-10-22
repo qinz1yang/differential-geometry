@@ -69,7 +69,6 @@ theorem exists_metricBounds_identity_of_inner_bounds [FiniteDimensional ℝ E]
   rw [metric_identity]
   exact hh
 
-
 end DifferentialGeometry.Geometry.Riemannian.NormalCoordinates.NormalBallChart
 
 end

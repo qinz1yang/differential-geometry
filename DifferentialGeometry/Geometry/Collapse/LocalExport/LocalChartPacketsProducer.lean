@@ -2,20 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyEdgePr
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPackets
 import DifferentialGeometry.Geometry.Collapse.LocalExport.CircleAdaptedKernels
 
-/-!
-# Producer of the local chart family with circle adapted-coordinate packets (packet (i))
-
-`eventually_nonempty_localChartFamilyEA`: the statement of `eventually_nonempty_localChartFamilyE`
-(same parameter order) with conclusion: a `LocalChartFamilyE` together with a
-`CircleAdaptedCentre` for EVERY circle chart of the family. The proof is that of
-`eventually_nonempty_localChartFamilyE` except at the circle centres: on the tail's own selection
-`J` (same disjointness, cover and multiplicity) the chart at `j` is produced by
-`exists_circleChart_with_tests` at the normalized scale `ρ(j)` from the tail's actual
-`(2, β₂)`-splitting at `j`, the actual Kleiner–Lott map to the two-dimensional model at `j` and the
-tail's sectional bound; the SAME splitting is recorded in the adapted packet with the original long
-derivative tests. `a₂, β₀` are folded in by `min`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -26,7 +12,7 @@ open DifferentialGeometry.Topology.Ehresmann
 open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
-open GC.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
+open DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Topology
@@ -47,11 +33,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-/-- **A circle chart with its original tests at a physical scale `r`** (the per-centre step of
-`eventually_nonempty_localChartFamilyEA`): from an actual Kleiner–Lott map of `(X, r⁻¹ d, j)` to a
-two-dimensional nonnegative geodesic model, an actual `(2, β)`-splitting `F` and `sec ≥ -β² r⁻²` on
-`B(j, β⁻¹ r)`, a circle chart at normalized scale with the formula cutoff, its physical plateau and
-support, and the adapted packet against the SAME `F`. -/
 theorem exists_circleChart_with_tests_at_scale_LC87 :
     ∃ a₂ : ℝ, 0 < a₂ ∧ ∀ γ : ℝ, 0 < γ → γ < 1 / 10 → ∃ β₀ : ℝ, 0 < β₀ ∧ β₀ ≤ a₂ ∧
       ∀ (X : Type u) [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
@@ -147,8 +128,6 @@ theorem exists_circleChart_with_tests_at_scale_LC87 :
     change @dist X mX.toDist x j < 200 * r
     linarith
 
-/-- **Producer of `LocalChartFamilyE` with circle adapted-coordinate packets.** See the module
-docstring. -/
 theorem eventually_nonempty_localChartFamilyEA
     {σs : ℝ} (hσs : 0 < σs) (hσs1 : σs ≤ 1 / 100) (K : ℕ) (hK : 5 ≤ K) (A : ℝ → ℝ → ℝ)
     (hA : ∀ C v, 0 < C → 0 < v → v < 4 * Real.pi / 3 → 0 < A C v) :
@@ -245,7 +224,6 @@ theorem eventually_nonempty_localChartFamilyEA
     simpa only [one_div] using h2
   have hE := hE b hb (hbc'.trans_le (min_le_right _ _)) (hbb₁'.trans_le (min_le_right _ _)) hb100
     hsource hbs
-  -- LPA01's `v_*` and `𝒜` for this `w`, fixed BEFORE `b₀`
   have hden : 1 < 2 * (1 + 2 * Λ⁻¹) ^ 3 := by
     have h := one_le_pow₀ (show 1 ≤ 1 + 2 * Λ⁻¹ by linarith only [inv_pos.mpr hΛ]) (n := 3)
     linarith only [h]
@@ -282,7 +260,6 @@ theorem eventually_nonempty_localChartFamilyEA
   obtain ⟨-, -, -, hdata⟩ := han
   refine ⟨ρ, hρpos, hρb, ?_⟩
   have hβinv : 0 < (β 1)⁻¹ := inv_pos.mpr hβ1
-  -- the circle family: charts with their original tests, rebuilt at the tail's own centres
   have hβ2pos : 0 < β 2 := by rw [hβ2]; exact hβ₂
   have hcdata : ∀ j ∈ J, ∃ c : (letI := (mX i).rescale (ρ j)⁻¹ (inv_pos.mpr (hρpos j));
       CircleChart 𝓘(ℝ, E3) (X i)), ∃ ζc : X i → ℝ,
@@ -356,7 +333,6 @@ theorem eventually_nonempty_localChartFamilyEA
           refine ⟨hj, ball_subset_ball ?_ ((hcc j hj).2.2.2.2.1 hx)⟩
           linarith only [hρpos j]
         exact_mod_cast Set.ncard_le_ncard hsub (hJfin.subset inter_subset_left) }
-  -- the slim centres (as in `eventually_simultaneous_slim_packets_with_models_reordered`)
   have hscent : ∀ j ∈ Js, ∃ S : SlimCentre (X i) (g i) (hmetric i) ρ hρpos (β 1) Δ σs K j,
       let P := S.packet
       letI := S.instZ
@@ -448,7 +424,6 @@ theorem eventually_nonempty_localChartFamilyEA
       rfl
     exact ⟨@SlimCentre.mk (X i) (mX i) _ _ _ (g i) (hmetric i) ρ hρpos (β 1) Δ σs K j Z mZ z hD αs
       P (hPc ▸ Mod), hcut⟩
-  -- the edge family with the recorded coarse-border composite
   have hsecκ : ∀ p ∈ Je, ∀ z ∈ ball p (10000 * (Δ * ρ p)),
       SectionalBoundedBelowAt (g i) z (-(κe / ρ p) ^ 2) := by
     intro p _ z hz

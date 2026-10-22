@@ -33,7 +33,6 @@ private theorem exists_compact_target_for_uniform_tail
   exact mem_cthickening_of_dist_le (u j x) (v x) (min η ρ) S (hv hx)
     (by simpa only [dist_comm] using (hN j hj x hx).le)
 
-
 namespace DifferentialGeometry.Geometry
 
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology

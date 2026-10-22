@@ -3,7 +3,6 @@ import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Inner
 
 noncomputable section
 
-
 open Bundle Manifold Set
 open scoped Manifold Topology ContDiff BigOperators RealInnerProductSpace
 

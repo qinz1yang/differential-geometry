@@ -1,19 +1,12 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopDefiningFamily
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopPositiveGeometry
-
-/-!
-The actual compact rounded and cornered base sets satisfy all genuine global defining inequalities.
-The whole physical section height and both prescribed positive corner fills give the inclusion.
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopDefiningFamily
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopPositiveGeometry
 
 set_option autoImplicit false
 noncomputable section
 open Set Function Metric Manifold DifferentialGeometry DifferentialGeometry.Topology
-open GC.GraphManifold
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 theorem loopCircleSection_height (z : loopCircleBase) :
     cliffordHeight (loopCircleSection z) = 1-2*‖z.val‖^2 := by
@@ -58,4 +51,4 @@ theorem loopCircleCornerBase_family {z : loopCircleBase} (hz : z ∈ loopCircleC
       exact neg_nonpos.mpr hv.1.2.1
     · exact (loopDefining_chart_other b 2 (by decide) (by decide) hs).le
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

@@ -1,50 +1,24 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0SphereSlimLabels
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0Faces
 
-/-!
-# FC39 producer, packet P0 (gate 1): the shared sphere seam of the S³ data
-
-The ONE sphere seam of the common S³ configuration (lead decision T49-1), at the shared face
-`r = 1/2` of the slim piece and `Z₋` (stereographic convention, `r = ‖y‖`):
-
-* `sphereSharedSeam : SphereSeam sphereW`, collar `(z, s) ↦ ambient((1/2 + s/40) z)` on
-  `S² × (−1, 1)` (`sharedCollarMap`; a partial diffeomorphism by
-  `exists_partialDiffeomorph_of_injOn`);
-* its zero slice is the common image of the two side parametrizations of
-  `FC39P0SphereSlimFaces.lean` (`sphereSharedSeam_zero_slim`, `sphereSharedSeam_zero_ball`), hence
-  the actual shared face and the neighbour face (`range_sphereSharedSeam_zero`,
-  `range_sphereSharedSeam_zero_neighbour`);
-* the sides: `s ≤ 0` lies in `Z₋`, `s ≥ 0` in the slim piece (`sphereSharedSeam_neg_mem`,
-  `sphereSharedSeam_pos_mem`): side `true` = `Z₋`, side `false` = the slim piece;
-* the prescribed safe neighbourhood `sphereSharedNear = {q₀ < −4/5}` of the shared face: it
-  contains the face and the closed collar, and its closure stays in `{q₀ ≤ −4/5}`, hence off the
-  edge piece (`sphereSharedNear_off_edge`, the edge piece lies in `{|q₀| ≤ 3/5}`) and off the
-  external collars (no ports); the safe-neighbourhood family of the shared faces
-  (`sphereSharedSafeFamily`) with the slim-side clauses of `SharedSafe`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open DifferentialGeometry.Topology.Manifold Manifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
 local notation "S2" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 
-/-! ## The collar map -/
-
-/-- The collar radius `1/2 + s/40` (in `(19/40, 21/40)` on `(−1, 1)`). -/
 def sharedCollarRadius (s : ℝ) : ℝ :=
   1 / 2 + 1 / 40 * s
 
-/-- The seam collar `(z, s) ↦ ambient((1/2 + s/40) z)`. -/
 def sharedCollarMap (p : ClosureSphere.{0} × ℝ) : sphereW.Carrier :=
   cycleBallAmbient false (sharedCollarRadius p.2 • (p.1.down : E3))
 
@@ -103,7 +77,6 @@ theorem exists_sharedCollar :
   exact exists_partialDiffeomorph_of_injOn (isOpen_univ.prod isOpen_Ioo)
     isLocalDiffeomorphOn_sharedCollarMap injOn_sharedCollarMap
 
-/-- **The shared sphere seam of the S³ data**: the collar `(z, s) ↦ ambient((1/2 + s/40) z)`. -/
 def sphereSharedSeam : SphereSeam sphereW where
   collar := exists_sharedCollar.choose
   source_eq := exists_sharedCollar.choose_spec.1
@@ -117,8 +90,6 @@ theorem sphereSharedSeam_target :
     sphereSharedSeam.collar.target = sharedCollarMap '' sphereSignedCollarSource :=
   exists_sharedCollar.choose_spec.2.1
 
-/-! ## The zero slice is the shared face -/
-
 theorem sphereSharedSeam_zero_slim (z : ClosureSphere.{0}) :
     sphereSharedSeam.collar (z, 0) = sphereSlimPiece.map (slimSideParam z) := by
   rw [sphereSharedSeam_apply, slimSideParam_map, sharedCollarMap, sharedCollarRadius]
@@ -128,22 +99,17 @@ theorem sphereSharedSeam_zero_ball (z : ClosureSphere.{0}) :
     sphereSharedSeam.collar (z, 0) = sphereInnerBall.map (ballSideParam z) := by
   rw [sphereSharedSeam_zero_slim, slimSideParam_map_eq_ballSideParam_map]
 
-/-- **The zero slice of the seam is the actual shared face** (`sphere_slim` for the S³ data). -/
 theorem range_sphereSharedSeam_zero :
     (range fun z => sphereSharedSeam.collar (z, 0)) =
       sphereSlimPieces.endSet sphereSharedFace.1 := by
   rw [← range_sideParam_map]
   simp only [sphereSharedSeam_zero_slim]
 
-/-- **The zero slice of the seam is the neighbour face** (`sphere_neighbour` for the S³ data). -/
 theorem range_sphereSharedSeam_zero_neighbour :
     (range fun z => sphereSharedSeam.collar (z, 0)) = neighbourSet slimSharedNeighbour := by
   rw [range_sphereSharedSeam_zero]
   exact sphereSlim_shared_eq _ _ rfl
 
-/-! ## The two sides -/
-
-/-- **Side `true` (`s ≤ 0`) lies in `Z₋`.** -/
 theorem sphereSharedSeam_neg_mem (z : ClosureSphere.{0}) {s : ℝ} (hs : s ≤ 0) (hs' : -1 < s) :
     sphereSharedSeam.collar (z, s) ∈ range sphereInnerBall.map := by
   rw [range_innerBall, sphereSharedSeam_apply, mem_ofPred_eq,
@@ -156,7 +122,6 @@ theorem sphereSharedSeam_neg_mem (z : ClosureSphere.{0}) {s : ℝ} (hs : s ≤ 0
     (-15 / 17 : ℝ) < 1)).2 (by norm_num; linarith)
   linarith
 
-/-- **Side `false` (`s ≥ 0`) lies in the slim piece.** -/
 theorem sphereSharedSeam_pos_mem (z : ClosureSphere.{0}) {s : ℝ} (hs : 0 ≤ s) (hs' : s < 1) :
     sphereSharedSeam.collar (z, s) ∈ range sphereSlimPiece.map := by
   change _ ∈ range slimMap
@@ -166,9 +131,6 @@ theorem sphereSharedSeam_pos_mem (z : ClosureSphere.{0}) {s : ℝ} (hs : 0 ≤ s
   unfold sharedCollarRadius
   constructor <;> linarith
 
-/-! ## The safe neighbourhood of the shared face -/
-
-/-- **The prescribed safe neighbourhood** `{q₀ < −4/5}` of the shared face. -/
 def sphereSharedNear : TopologicalSpace.Opens sphereW.Carrier :=
   ⟨{x | sphereHeight x < -4 / 5}, isOpen_lt contMDiff_sphereHeight.continuous continuous_const⟩
 
@@ -198,8 +160,6 @@ theorem sphereHeight_le_of_mem_sharedSeam {x : sphereW.Carrier}
     nlinarith [hs.2]
   exact (stereoHeight_le_iff (sq_nonneg _) (by norm_num)).2 (by norm_num; linarith)
 
-/-- **The closed seam collar lies in the safe neighbourhood** (`sphere_closure` for the S³
-data). -/
 theorem closure_sphereSharedSeam_target :
     closure sphereSharedSeam.collar.target ⊆ (sphereSharedNear : Set sphereW.Carrier) := by
   have hcl : closure sphereSharedSeam.collar.target ⊆ {x | sphereHeight x ≤ -6 / 7} :=
@@ -211,7 +171,6 @@ theorem closure_sphereSharedSeam_target :
   change sphereHeight x < -4 / 5
   linarith
 
-/-- The edge piece lies in the band `−3/5 ≤ q₀ ≤ 3/5` (`1 ≤ r ≤ 4`). -/
 theorem sphereHeight_edgePiece {x : sphereW.Carrier} (hx : x ∈ sphereEdgeBundle.edgePiece) :
     -3 / 5 ≤ sphereHeight x ∧ sphereHeight x ≤ 3 / 5 := by
   rw [sphere_edgePiece_eq] at hx
@@ -240,7 +199,6 @@ theorem sphereHeight_edgePiece {x : sphereW.Carrier} (hx : x ∈ sphereEdgeBundl
       show (4 * (1 + 3 / 5) / (1 - 3 / 5) : ℝ) = 16 by norm_num]
     nlinarith
 
-/-- **The closed safe neighbourhood avoids the edge piece** (`off_edge` for the S³ data). -/
 theorem sphereSharedNear_off_edge :
     Disjoint (closure (sphereSharedNear : Set sphereW.Carrier)) sphereEdgeBundle.edgePiece := by
   rw [Set.disjoint_left]
@@ -250,18 +208,15 @@ theorem sphereSharedNear_off_edge :
   change sphereHeight x ≤ -4 / 5 at h1
   linarith
 
-/-- The safe neighbourhoods of the actual shared faces of the S³ data (one face). -/
 def sphereSharedSafeFamily (_ : ActualSharedFace sphereSlimPieces) :
     TopologicalSpace.Opens sphereW.Carrier :=
   sphereSharedNear
 
-/-- `face_subset` of `SharedSafe` for the S³ data. -/
 theorem sphereSharedSafe_face_subset (σ : ActualSharedFace sphereSlimPieces) :
     sphereSlimPieces.endSet σ.1 ⊆ sphereSharedSafeFamily σ := by
   rw [eq_sphereSharedFace σ]
   exact sphereSharedFace_subset_near
 
-/-- `closure_disjoint` of `SharedSafe` for the S³ data (vacuous: one shared face). -/
 theorem sphereSharedSafe_closure_disjoint :
     Pairwise fun σ τ : ActualSharedFace sphereSlimPieces =>
       Disjoint (closure (sphereSharedSafeFamily σ : Set sphereW.Carrier))
@@ -269,10 +224,9 @@ theorem sphereSharedSafe_closure_disjoint :
   intro σ τ h
   exact absurd ((eq_sphereSharedFace σ).trans (eq_sphereSharedFace τ).symm) h
 
-/-- `off_edge` of `SharedSafe` for the S³ data. -/
 theorem sphereSharedSafe_off_edge (σ : ActualSharedFace sphereSlimPieces) :
     Disjoint (closure (sphereSharedSafeFamily σ : Set sphereW.Carrier))
       sphereEdgeBundle.edgePiece :=
   sphereSharedNear_off_edge
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

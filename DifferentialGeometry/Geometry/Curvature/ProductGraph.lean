@@ -87,7 +87,6 @@ theorem exists_diffeomorph_graph_of_positive_tangent_sectional_curvature
     e he hinj himm hdim
     (vertical_not_mem_range_of_positive_tangent_sectional_curvature g e hdim2 hsec)
 
-
 theorem exists_diffeomorph_graph_of_nonzero_tangent_sectional_curvature
     [CompactSpace M] [ConnectedSpace M] [ConnectedSpace N]
     (g : SmoothRiemannianMetric J N) (e : M → N × ℝ)

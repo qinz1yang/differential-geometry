@@ -4,28 +4,18 @@ import DifferentialGeometry.Topology.Manifold.InteriorBoundary
 set_option autoImplicit false
 noncomputable section
 open Set Function Manifold TopologicalSpace DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.Topology.Manifold DifferentialGeometry.Geometry.Hyperbolic GC.Endpoint
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology GC.LongTime
+  DifferentialGeometry.Topology.Manifold DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold
+  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff
 universe u
-namespace GC.LongTime.Ch12
-
-/-!
-# S31 group G1: port/seam equation and block/complement dichotomy for the REAL cut
-
-`sliceTorusDecomposition_S31` is `sliceTorusDecomposition_S19` with the decomposition fixed to
-`sliceDec_S28 D ht C` (the S12 cut presentation of the seam family of `C`), obtained by exposing the
-witness of `cutAlongTori_C2a_S12` instead of an existential.  `blockCore_complement_S31` and its
-companions classify the blocks of the real cut against the truncated cores (via S28).
--/
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 section Port
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g} {K : ℕ}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
   {cores : PersistentHyperbolicCores F K} {t : ℝ}
   (D : TruncatedCutData_IF4 cores t) (ht : cores.start ≤ t)
 
-/-- **S31 (a).** Statement of `sliceTorusDecomposition_S19` with `G C := sliceDec_S28 D ht C`. -/
 theorem sliceTorusDecomposition_S31 :
     ∃ port : (Σ C : ConnectedComponents (postStage F.observation t).toClosedOrientedManifold.Carrier,
         Fin (sliceDec_S28 D ht C).boundary.count) ≃
@@ -66,14 +56,13 @@ end Port
 
 section Complement
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g} {K : ℕ}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
   {cores : PersistentHyperbolicCores F K} {t : ℝ}
   (D : TruncatedCutData_IF4 cores t) (ht : cores.start ≤ t)
   (hdom : ∀ i, range (D.truncation i).inclusion ⊆ (cores.domain i t : Set (cores.model i).Carrier))
 include hdom
 
 omit hdom in
-/-- The interior of a truncated core is nonempty. -/
 theorem core_interior_nonempty_S31 (c : Fin cores.count) :
     ((D.truncation c).core.interior : Set (D.truncation c).core.Carrier).Nonempty := by
   have hne : Nonempty (D.truncation c).core.Carrier := (D.truncation c).connected.toNonempty
@@ -81,9 +70,6 @@ theorem core_interior_nonempty_S31 (c : Fin cores.count) :
   exact (ModelWithCorners.dense_interior (I := (D.truncation c).core.model)
     (M := (D.truncation c).core.Carrier)).nonempty
 
-/-- **S31 (b).** A block `j` of the real cut of `C` which is not the core block (image equal to the
-core interior image) of any core `c` with `coreComp c = C` has interior image disjoint from every
-`corePhi c '' core.interior` with `coreComp c = C`. -/
 theorem blockCore_complement_S31
     (C : ConnectedComponents (postStage F.observation t).toClosedOrientedManifold.Carrier)
     (j : Fin (sliceDec_S28 D ht C).components.count)
@@ -100,9 +86,6 @@ theorem blockCore_complement_S31
     exact absurd himg (hj c rfl)
   · exact hdisj j hjj
 
-/-- **S31 (b), dichotomy.**  Every block of the real cut of `C` is either a complement block (its
-interior image is disjoint from every core interior image) or is diffeomorphic to the interior of the
-truncated core `c` it meets, with `coreComp c = C`. -/
 theorem block_core_or_complement_S31
     (C : ConnectedComponents (postStage F.observation t).toClosedOrientedManifold.Carrier)
     (j : Fin (sliceDec_S28 D ht C).components.count) :
@@ -128,8 +111,6 @@ theorem block_core_or_complement_S31
       exact ⟨c, rfl, hdiff⟩
     · exact absurd (hdisj j hjj) hnd
 
-/-- **S31 (b), different cores give different blocks.**  If the block `j` has interior image equal
-to that of the core `c` and the block `j'` that of the core `c' ≠ c` (both in `C`), then `j ≠ j'`. -/
 theorem blockCore_injective_S31
     (C : ConnectedComponents (postStage F.observation t).toClosedOrientedManifold.Carrier)
     {c c' : Fin cores.count} (hcc : c ≠ c')
@@ -148,4 +129,4 @@ theorem blockCore_injective_S31
 
 end Complement
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

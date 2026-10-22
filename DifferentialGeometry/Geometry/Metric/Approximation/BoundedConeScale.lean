@@ -1,29 +1,12 @@
 import DifferentialGeometry.Geometry.Metric.Approximation.BoundedRescaling
 import DifferentialGeometry.Geometry.Metric.Scaling.RescaleComposition
 
-/-!
-# LC23 in the blueprint's normalization: a bounded interval containing a cone scale
-
-Blueprint 207A, LC23 (`thm:collapse-bounded-cone-scale`, A:20853–20896). The sources are pointed
-metric spaces `M α` with a positive scale function `ρ α`; the sequential model property is stated
-for the normalized spaces `(ρ_α(p)⁻¹ M^α, p)`, and every model `(N b, n b)` carries the
-approximation clause of an LC21 package with target `(C b, o b)`. The conclusion is stated at
-the composite scale `s ρ_α(p)` with `s ∈ [T, V]`, uniformly in `p` on one tail.
-
-The proof is the existing metric argument `exists_uniform_bounded_rescaling` (LC22 inside a
-compactness contradiction) together with the composition of rescalings. Completeness and
-properness of the models and cones, and the AC82 radial maps of the cones, are not used by the
-argument and are therefore not assumed; the returned index `b` lets a consumer use its own radial
-data `H b`. The scale lower bound is `0 < T` (the blueprint has `T > 1`).
--/
-
 set_option autoImplicit false
 open Set Filter
 open scoped Topology
 
 namespace MetricSpace
 
-/-- Rescaling by equal factors gives equal metric structures. -/
 theorem rescale_congr {X : Type*} (m : MetricSpace X) {c c' : ℝ} (h : c = c') (hc : 0 < c)
     (hc' : 0 < c') : m.rescale c hc = m.rescale c' hc' := by
   subst h
@@ -31,14 +14,10 @@ theorem rescale_congr {X : Type*} (m : MetricSpace X) {c c' : ℝ} (h : c = c') 
 
 end MetricSpace
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 universe u w z
 
-/-- LC23: under the sequential model property for the normalized spaces and LC21 approximation
-clauses for the models, every `0 < δ < 1` and `T > 0` admit `V ≥ T` and a tail on which every
-point has a scale `s ∈ [T, V]` and a model index `b` with an actual pointed Kleiner–Lott
-`δ`-approximation `((s ρ_α(p))⁻¹ M^α, p) → (C b, o b)`. -/
 theorem exists_bounded_cone_scale {M : ℕ → Type u} [mM : ∀ α, MetricSpace (M α)]
     (ρ : ∀ α, M α → ℝ) (hρ : ∀ α x, 0 < ρ α x)
     {ι : Type w} {N C : ι → Type z} [mN : ∀ b, MetricSpace (N b)] [mC : ∀ b, MetricSpace (C b)]
@@ -71,4 +50,4 @@ theorem exists_bounded_cone_scale {M : ℕ → Type u} [mM : ∀ α, MetricSpace
   rw [heq] at hb
   exact hb
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

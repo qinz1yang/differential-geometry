@@ -2,7 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.Pullba
 import DifferentialGeometry.Geometry.Metric.ModelChange
 import DifferentialGeometry.Geometry.Metric.Family.Descent
 import DifferentialGeometry.Geometry.Metric.Family.JointSmoothness
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SlabJetBootstrap
+import DifferentialGeometry.Analysis.Calculus.TimeJet.JetPDE
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalJointSpatialJets
 import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.ChartBridge
 
@@ -11,7 +11,7 @@ noncomputable section
 open Bundle Filter Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry.Analysis DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure DifferentialGeometry.Integral.DivergenceTheorem
@@ -185,7 +185,6 @@ private theorem solution_metricCLMSection_contMDiffOn_closed_of_innerProductSpac
     chartGramMatrix (S.base.metric p.1) x ((extChartAt I x).symm (extChartAt I x p.2)) i j
   rw [(extChartAt I x).left_inv (hsource hp.2)]
 
-
 end InnerProductModel
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -225,7 +224,6 @@ theorem solution_metricCLMSection_contMDiffOn_closed
   intro t ht
   exact (Diffeomorph.pullbackMetricCross_eq_localPullMetric (S.base.metric t) Phi.symm).symm
 
-
 theorem solution_chartGram_contDiffOn_closed
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
     {a c b : ℝ} (hac : a < c) (hcb : c < b)
@@ -239,4 +237,4 @@ theorem solution_chartGram_contDiffOn_closed
   exact fun i j => chartGramOnE_joint_contDiffOn S.base.metric (Icc c b)
     (solution_metricCLMSection_contMDiffOn_closed S hS hac hcb hslab hreg) p i j
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

@@ -28,8 +28,6 @@ variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
   [T2Space (TangentBundle I M)]
 
-
-
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
   [IsManifold I ∞ M] [SigmaCompactSpace M] [ConnectedSpace M]
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
@@ -93,8 +91,6 @@ theorem curveVelocity_intrinsicGeodesic_mem_sliceTangent
     exact hτ (t + σ) ⟨by linarith [hσ.1, ht.1], by linarith [hσ.2]⟩
   exact curveVelocity_mem_sliceTangent hc hev
 
-
-
 theorem parallelShift_mem_maxSliceLocus
     {g : SmoothRiemannianMetric I M} (hEnorm : IsMetricNorm (I := I) g)
     {C : Set M} (hC : IsTotallyConvex (I := I) g C) (hCclosed : IsClosed C)
@@ -131,8 +127,6 @@ theorem mem_sliceTangent_of_parallelShift_mem
       (intrinsicGeodesic (I := I) g hEnorm y u t) := by
   refine mem_sliceTangent_of_isInnerDirection (g := g) (hEnorm := hEnorm) (C := C) ?_
   exact hmem
-
-
 
 def HasSliceParallelTransport (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) g) (C : Set M) : Prop :=

@@ -2,30 +2,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.External.Stron
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.SurgeryNeckSG
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalCapWindows
 
-/-!
-# `hwin` Survive: the far window point in the pulled-in tube (C12X, S16I G3)
-
-Main theorem of design §4 G3 (lane C), route β:
-`RetainedCoreHistory.exists_spliceSurvivor_C12X`.  A window datum `d` of `(y, t)` whose standard
-window coordinate lies beyond the transition radius, `transitionEnd < ‖d.x‖` (in particular every
-far-early datum `D₀ + 1 ≤ ‖d.x‖` once `transitionEnd < D₀ + 1`), together with a deep backward neck
-`D` of its tube `α = d.b.1.1`, yields
-
-* a survivor pull-in `Sv : SpliceSurvivor_C12X D k d.hl` (`StrongWindowSurviveC12X`) and a survivor
-  package with start `Sv.first ≤ d.j.castSucc` (`time first ≤ time j.succ − θ r²`);
-* a buffer point `u ∈ Sv.U` with `Ψ u = y`, whose output-stage survivor image is the window point
-  `static.window d.x`;
-* its static collar coordinate `ys` (`0 < z < δ_s⁻¹`): `witness.window d.x = witness.retained ys`
-  and `u` is the recentred `ys` (`recenter_chart`).
-
-Combined with `metric_pre` / `metric_surgery` / `metric_post` (`StrongWindowSurviveMetricC12X`,
-with `hscale := (records d.j).scale_eq α`) this is the Survive input of the Splice lane.
-
-Window point ⇒ retained collar point: the window is injective and, by `hasCanonicalWindow`, covers
-every cap point with coordinates of norm `≤ transitionEnd`; the static witness covers its output by
-`retained ∪ cap` and glues the collar boundary `z = 0` to the cap (`boundary_eq`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -33,7 +9,7 @@ noncomputable section
 open Set TopologicalSpace
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -42,7 +18,6 @@ section Window
 variable {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : MetricCutCapEvent P Q a s}
   {fixed : StaticCapScaffold} {D ε : ℝ} {m : ℕ} {b : E.RetainedBoundaryIndex}
 
-/-- A window point beyond the transition radius is not a cap point. -/
 private theorem s16i_window_ne_cap (S : E.PresentedStaticCap fixed D m ε b)
     (hcan : S.hasCanonicalWindow) {x : standardCapWindow D}
     (hx : StandardCap.transitionEnd < ‖x.val‖) (z : ThreeBall) :
@@ -58,7 +33,6 @@ private theorem s16i_window_ne_cap (S : E.PresentedStaticCap fixed D m ε b)
   rw [h2] at hx'
   linarith
 
-/-- A window point beyond the transition radius is a retained point of the open collar. -/
 private theorem s16i_exists_collar (S : E.PresentedStaticCap fixed D m ε b)
     (hcan : S.hasCanonicalWindow) {x : standardCapWindow D}
     (hx : StandardCap.transitionEnd < ‖x.val‖) :
@@ -87,10 +61,6 @@ end Window
 
 namespace RetainedCoreHistory
 
-/-- **Survive (hwin G3).** A window datum beyond the transition radius and a deep backward neck of
-its tube give a survivor pull-in `Sv`, a survivor package from `Sv.first ≤ j.castSucc`, and a
-buffer point `u` with `Ψ u = y`, whose output-stage survivor image is the window point and which is
-the recentred static collar coordinate `ys` of `d.x`. -/
 theorem exists_spliceSurvivor_C12X {H : RetainedCoreHistory.{u}} {p₀ p : CutoffParameters}
     {δbound ρbound : ℝ} {records : ∀ i, GeometricCutoffRecord H.toHistory i p}
     (hfam : H.IsCanonicalCutoffRecordFamily p₀ δbound ρbound records)
@@ -140,6 +110,6 @@ theorem exists_spliceSurvivor_C12X {H : RetainedCoreHistory.{u}} {p₀ p : Cutof
 
 end RetainedCoreHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end

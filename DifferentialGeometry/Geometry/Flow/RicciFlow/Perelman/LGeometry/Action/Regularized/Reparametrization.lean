@@ -6,7 +6,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open DifferentialGeometry.Geometry.Curvature
 open Bundle MeasureTheory Set
@@ -302,4 +302,4 @@ theorem lLength_squareReparametrization_ae
       lDensity_squareReparametrization_of_pos (I := I) S T gamma s hspos
   simpa only [lLength] using hsub'.symm.trans hcongr
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

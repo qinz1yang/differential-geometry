@@ -77,7 +77,6 @@ def SmoothRiemannianMetric.exponentialWarpedEnd (g : SmoothRiemannianMetric I M)
     Real.exp (-κ * p.2.val 0) ^ 2 * g.inner p.1 v.1 w.1 = _
   rw [halfLineMetric_inner, he]
 
-
 theorem SmoothRiemannianMetric.exponentialWarpedEnd_sliceFst
     (g : SmoothRiemannianMetric I M) (κ : ℝ) (r : EuclideanHalfSpace 1) :
     (g.exponentialWarpedEnd κ).sliceFst r =

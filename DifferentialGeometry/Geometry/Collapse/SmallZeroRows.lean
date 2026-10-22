@@ -2,10 +2,7 @@ import DifferentialGeometry.Geometry.Collapse.SmallRadial
 import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.JointZeroPacketAssembled
 import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.LPA02UniformWitnesses
 import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.LPA05SublevelTypeClause
-/-!
-The finite joint zero packet is produced on the same small model of each actual source.
-Its diffeomorphisms remain explicit for returning all source maps to the original carrier.
--/
+
 set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Manifold
@@ -13,7 +10,7 @@ open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.CheegerGromovCo
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.MetricSmoothing DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Analysis.Calculus
-open GC.MetricGeometry Set Filter Bundle
+open DifferentialGeometry.MetricGeometry Set Filter Bundle
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 open scoped Manifold ContDiff ENNReal Topology
 universe u
@@ -359,7 +356,7 @@ theorem lpa05_selected_sublevel_types_withCarrier_smallSources
       let hρY := fun p => hρ ((S i).diffeo p)
       ∃ (N C : Y i → Type) (_modelMetrics : ∀ b, MetricSpace (N b))
         (_modelCharts : ∀ b, ChartedSpace E3 (N b))
-       
+
         (_modelSmooth : ∀ b, IsManifold I3 ∞ (N b))
         (_coneMetrics : ∀ b, MetricSpace (C b)) (o : ∀ b, C b),
         ∃ Z : ZeroModelFamily I3 (Y i) (gY i) ρY hρY β N C o δ ε e T V,

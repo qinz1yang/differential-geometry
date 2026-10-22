@@ -1,40 +1,23 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.MicroZeroOrderWBD02_O13
 
-/-!
-# CH12-O14, adapter: Z0 (WBD02) from Z1 and the corrected kernel `hKcan_v2`
-
-`[FROZEN v2] CH12-O14`: the test-ball-free kernel of `[FROZEN] CH12-O13 G3` gets the extra
-premise `Λ ≤ R(y)` (the tree's KL70.2 limit needs `Q_n → ∞` for the time-independent pinching;
-`neckRadius` is only antitone, so `(neckRadius t)⁻² ≤ R(y)` does not force it).  The WBD02 level
-point still satisfies it: `R(z) = D/ρ²` and `ρ ≤ c · neckRadius t ≤ c · neckRadius 0` for any
-`c > 0` at late micro balls (`micro_scale_le_neckRadius_O13`).
-
-* `hKcan_v2_of_hKcan_O14`: O13's shape implies the v2 shape (v2 is weaker).
-* `hKcan_v2_of_branches_O14`: v2 from the K-can core and the cap branch (S44), split by a
-  common predicate `capPt`.
-* `micro_zero_order_of_kernel_v2_O14`: the conclusion of `micro_zero_order_of_kernel_O13`
-  verbatim, from `hZ1` and `hKcan_v2`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Topology
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian Set
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {δ : ℝ → ℝ}
 
-/-- O13's frozen `hKcan` implies the corrected v2 shape. -/
-theorem hKcan_v2_of_hKcan_O14 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
+theorem hKcan_v2_of_hKcan_O14 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (hKcan : ∀ A : ℝ, 0 < A → ∃ Q T : ℝ, 1 ≤ Q ∧
       ∀ s : RegularSlice F.observation, T ≤ s.time → ∀ y : s.stage.Carrier,
         (Hp.parameters.neckRadius s.time ^ 2)⁻¹ ≤ metricScalarAt s.metric y →
@@ -50,10 +33,7 @@ theorem hKcan_v2_of_hKcan_O14 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
   obtain ⟨Q, T, hQ, h⟩ := hKcan A hA
   exact ⟨Q, 1, T, hQ, le_rfl, fun s hs y hy _ => h s hs y hy⟩
 
-/-- **hKcan_v2 from the two branches** (lead L2 decision, 2026-10-06): the K-can core `hcore`
-(points outside `capPt`) and the cap branch `hcap` (points in `capPt`, lane S44).  `capPt` is the
-recent-cap-window predicate on which both branches agree; it must not depend on `A`. -/
-theorem hKcan_v2_of_branches_O14 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
+theorem hKcan_v2_of_branches_O14 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (capPt : ∀ s : RegularSlice F.observation, s.stage.Carrier → Prop)
     (hcore : ∀ A : ℝ, 0 < A → ∃ Q Λ T : ℝ, 1 ≤ Q ∧ 1 ≤ Λ ∧
       ∀ s : RegularSlice F.observation, T ≤ s.time → ∀ y : s.stage.Carrier,
@@ -90,8 +70,7 @@ theorem hKcan_v2_of_branches_O14 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
       (le_trans (le_max_left _ _) hΛy) hc z hz).trans
       (mul_le_mul_of_nonneg_right (le_max_left _ _) hR0)
 
-/-- **Z0 (WBD02) from Z1 and the corrected test-ball-free kernel `hKcan_v2`.** -/
-theorem micro_zero_order_of_kernel_v2_O14 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
+theorem micro_zero_order_of_kernel_v2_O14 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (hZ1 : ∀ w : ℝ, 0 < w → ∃ D : ℝ, 1 ≤ D ∧
       ∀ s : RegularSlice F.observation, ∀ (p : s.stage.Carrier) (ρ : ℝ), 0 < ρ →
         ρ ≤ Hp.parameters.neckRadius s.time →
@@ -200,4 +179,4 @@ theorem micro_zero_order_of_kernel_v2_O14 (Hp : GC.LongTime.AnalyticSurgeryProfi
     calc metricScalarAt s.metric q ≤ Q * (D / ρ ^ 2) := hb
       _ = Q * D / ρ ^ 2 := by ring
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

@@ -10,8 +10,8 @@ open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.CheegerGromovCompactness
 
-open GC.MetricGeometry
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 universe u uE uH
 
@@ -111,7 +111,6 @@ theorem MetricConvergenceData.eventually_pointedBallApprox
       rw [hleft, dist_self]
       exact hε }
   exact ⟨f, fun _ => rfl⟩
-
 
 theorem MetricConvergenceData.pointedGHConverges
     (C : MetricConvergenceData Phi)

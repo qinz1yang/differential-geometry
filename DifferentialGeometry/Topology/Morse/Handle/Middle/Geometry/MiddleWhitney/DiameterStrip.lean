@@ -174,7 +174,6 @@ theorem diameterStrip_middle (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradie
       exact smul_ne_zero (hτd y hy h1) (htr _ hσ)
     exact key _ (hder y hy hτ0' (Pi.single 1 1))
 
-
 theorem exists_diameterStrip (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : GradientLikeStrip I f a b crit)
     {p q : M} (hp : p ∈ crit) (hq : q ∈ crit) {ℓ : ℕ} (hkp : (D.chart p hp).k = ℓ)
     (hkq : (D.chart q hq).k = ℓ + 1) (h6 : 6 ≤ n) (hℓ : 2 ≤ ℓ) (hℓn : ℓ + 3 ≤ n)
@@ -669,7 +668,6 @@ theorem exists_diameterStrip (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradie
     obtain ⟨hb1, hb2⟩ := hbd y (hNSg hy).1 (hNSg hy).2
     have h0 := abs_le.1 hy0
     exact hflowO (σ y) (y 0) ⟨by linarith, by linarith⟩ (by linarith) (τ y) (by linarith)
-
 
 end GradientLikeStrip
 

@@ -2,11 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.SmallZeroRows
 import DifferentialGeometry.Geometry.Collapse.SmallRadial
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsResidualProducer
 
-/-!
-The residual packet is produced on one small model, with its scale returned to the actual source.
-The metric and orientation squares retain the original carrier and the same selected data.
--/
-
 set_option autoImplicit false
 
 noncomputable section

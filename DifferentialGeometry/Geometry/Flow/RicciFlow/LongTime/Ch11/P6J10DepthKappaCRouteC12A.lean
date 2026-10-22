@@ -2,24 +2,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6J10DepthExte
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6KRouteNoJ10CeilP6JG
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6KappaDriverCondP6KA
 
-/-!
-# C12-4：CXJP `hextend` 与条件形 driver `hkappaC` 的同一路由（`_C12A`）
-
-核对结论（读 `P6J10DepthExtendCXJP:121-` 与 `P6KappaDriverCondP6KA:585-`）：
-* CXJP `crossingDepthHI_extend_noJ10_CXJP` 里的 `hanc` **不是 κ 输入**：它是 driver 在延伸一步时自己
-  供给的 anchor 窗口标量上界（`∀ T' < Tstar, … ≤ M·R`），binder 与 driver 的 `hextend` 槽逐字一致，
-  所以 `hanc` 无需改吃 `hkappaC_tower_of_fresh_P6KA`；κ 只经 driver 的 `hkappaC` binder 进入。
-* `exists_subseq_forall_depthExtendable_kappaC_P6KA` 的 `hextend` 槽（`Cst`）与
-  `crossingDepthHI_extend_noJ10_CXJP`（`Cst := Ctime′·max(Cg,1)`）形状相同；J10GEN 路由
-  `kRouteHICond_noJ10_firstExit_P6JG` 走全局 `hkappa` 的 `bcadC` driver，故本文件给**孪生**：
-  binder 逐字取自 `kRouteHICond_noJ10_firstExit_P6JG`，仅 (i) `hkappa` 换成 driver 的条件形 `hkappaC`
-  （binder 逐字取自 driver），(ii) 删 `Cext` / `hextend`（由 CXJP 填入）。
-* 状态：PROVISIONAL —— binder `hkappaC` 仍是条件形 binder（`hkappaC_tower_of_fresh_P6KA` 的结论是逐
-  塔层 `Kh k` 的体，R4 中心对齐另计，本文件不实例化，也不宣称统一正 κ），以及 J10WIRE (B) 族、`hsepX`、
-  `hdistC` 等与 J10GEN 同一批 binder。`hTR` 本体未付。
-陈述由 build-logs/scratch/C12-456/gen/g1.py 逐字抽取生成。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -27,19 +9,18 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
 namespace ObservedHistory
 
-/-- **条件形 `hkappaC` 路由，`hextend` 由 CXJP 填（`_C12A`，PROVISIONAL[hkappaC, 同 J10GEN binder 族]）**。 -/
 theorem kRouteHICond_noJ10_kappaC_CXJP_C12A
     {Ctime : ℝ≥0} {phi : ℝ → ℝ}
     (hphi : Perelman.AdmissiblePinchingFunction phi)
@@ -192,7 +173,7 @@ theorem kRouteHICond_noJ10_kappaC_CXJP_C12A
                 ((Hs n).activeStage_mono (hsT n))) (ys n) +
             ENNReal.ofReal (L n / Real.sqrt (R n)))
     {r : ℝ} (hC2 : 0 ≤ C2') (hr : 0 < r)
-    (hsmall : ∀ n, GC.LongTime.hasSmallParabolicCurvature (Hs n) (Tn n) (pT n) r)
+    (hsmall : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Hs n) (Tn n) (pT n) r)
     (hclock : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - r ^ 2)
     (a₀X : ℕ → ℝ) (ha₀X : ∀ n, 0 ≤ a₀X n)
     (hpinX : ∀ n (τ : Icc (0 : ℝ) (Hs n).horizon) (x : ((Hs n).stageAt τ).Carrier),
@@ -238,4 +219,4 @@ theorem kRouteHICond_noJ10_kappaC_CXJP_C12A
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

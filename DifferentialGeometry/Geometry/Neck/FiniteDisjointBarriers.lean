@@ -8,10 +8,10 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold I3 ∞ M] {g : SmoothRiemannianMetric I3 M} {eps : ℝ} {p : M}
@@ -68,7 +68,6 @@ private theorem SpatialNeck.signedLevelChart_image (nk : SpatialNeck g eps p)
     rw [nk.signedLevelChart_apply]
     have heq : a + ν * (ν * (t - a)) = t := by rcases hν with rfl | rfl <;> ring
     rw [heq]
-
 
 universe u v
 
@@ -246,7 +245,6 @@ private theorem exists_spatial_neck_complement_retraction_tolerance :
   · exact isCompact_iUnion (fun i => (isCompact_univ.prod isCompact_Icc).image_of_continuousOn
       ((nk i).map.contMDiffOn_toFun.continuousOn.mono (hsource4 i)))
 
-
 theorem exists_finite_disjoint_spatial_neck_barriers_tolerance :
     ∃ eta : ℝ, 0 < eta ∧
       ∀ eps : ℝ, eps ≤ eta →
@@ -354,4 +352,4 @@ theorem exists_finite_disjoint_spatial_neck_barriers_tolerance :
     closure_minimal hsub (isClosed_closure.union hKcompact.isClosed)
   exact ⟨((hcompact x hxP hx).union hKcompact).of_isClosed_subset isClosed_closure hclsub, hclsub⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

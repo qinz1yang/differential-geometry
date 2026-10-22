@@ -2,25 +2,11 @@ import DifferentialGeometry.Geometry.Collapse.BoundaryScale.AnalyticData
 import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CurvatureBuffers
 import DifferentialGeometry.Geometry.Hyperbolic.Cusp
 
-/-!
-# Consumers of the boundary-scale kernels (chapter 14, BSA/BCP)
-
-* `curvatureRadius_cusp_lt_three`: the reference cusp metric (now with its PROVED curvature
-  formula `cusp_constant_sectional_curvature_of_fields`) has curvature scale `< 3` at every point
-  carrying a nondegenerate plane — the reference case of BSA01.b, through the BSA01 kernel.
-* `boundary_standing_normalized_data`: on an actual compact carrier with the tree's static
-  boundary hypotheses (volume collapse beyond distance `10`, whole-ball derivative control) and
-  BSA01's near-boundary output, the BSA04.a standing inequality and the BSA06 sectional and
-  derivative conclusions hold at EVERY point for any smooth-scale data `0 < ρ ≤ 2 r_p(w')`.
-* `scaled_ball_subset_interior_of_negative_plane`: BSA01.c through a negative plane, combined
-  with BSA06.a, puts the scaled buffers of centers with `d(p, ∂W) > 10` in the interior.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Geometry.Riemannian GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Hyperbolic
 open scoped Manifold ContDiff ENNReal
 
@@ -28,8 +14,6 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 universe u
 
-/-- The reference cusp metric has curvature scale below `3` at every point with a nondegenerate
-plane (BSA01.b for the reference metric). -/
 theorem curvatureRadius_cusp_lt_three (Hc : HyperbolicCusp) (p : CuspHalfSpace)
     (v w : TangentSpace halfCollarModel p)
     (hgram : 0 < Hc.metric.inner p v v * Hc.metric.inner p w w - Hc.metric.inner p v w ^ 2) :
@@ -43,8 +27,6 @@ section Carrier
 
 variable (W : CompactCarrier.{u}) (g : SmoothRiemannianMetric W.model W.Carrier)
 
-/-- BSA04.a + BSA06 on an actual compact carrier: the standing inequality, the sectional buffer
-and the whole-ball derivative bounds of the normalized metric at EVERY point. -/
 theorem boundary_standing_normalized_data {K : ℕ} {A : ℝ → ℝ} {n δ w' ρ : ℝ}
     (hn : 3 ≤ n) (hδ : 0 ≤ δ) (hδn : δ * (16 * n ^ 4) ≤ 1)
     (hcoll : boundaryVolumeCollapsed W g δ)
@@ -71,9 +53,6 @@ theorem boundary_standing_normalized_data {K : ℕ} {A : ℝ → ℝ} {n δ w' �
       (by linarith only [hn]) hδn'
       hstand hwn hwc hρ hρu⟩
 
-/-- BSA01.c through a negative plane, then BSA06.a: at a center with `d(p, ∂W) = D > 10` and a
-point within `D + 1.01` carrying a plane with sectional curvature at most `-1/8`, the standing
-inequality puts every scaled ball `B(p, B ρ)`, `B ≤ n/2`, `0 < ρ ≤ 2u`, in the interior. -/
 theorem scaled_ball_subset_interior_of_negative_plane {p q : W.Carrier} {D n u ρ B : ℝ}
     (hDp : distanceToBoundary W g p = ENNReal.ofReal D) (hD : 10 < D)
     (hq : riemannianEDistOf g p q ≤ ENNReal.ofReal (D + 101 / 100))

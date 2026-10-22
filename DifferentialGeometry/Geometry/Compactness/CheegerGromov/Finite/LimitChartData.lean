@@ -2,24 +2,6 @@ import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.SmoothCarri
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.LimitChartGlue
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.CarrierChart
 
-/-!
-# I-LIM: the finite-regularity limit chart data on the smooth carrier (LFR14 steps 1–3)
-
-Blueprint 207A, LFR14 (Theorem 13.97, A:25869–26084), steps 1–3 together with the LFR01 carrier,
-in the shape the patching kernels of step 4 consume (frozen interface I-LIM of
-`build-logs/scratch/D-LFR14/Interfaces.lean`).
-
-The proof binds the ported theorem `exists_pointed_smooth_carrier_limit_of_curvature_bounds`
-(`Limit/SmoothCarrier.lean`) to the aligned block of chapter 13:
-* the sources are the aligned pointed manifolds `{ M := X i, basepoint := p i, metric := g i }`
-  (completeness from `metricComplete_aligned`; their Riemannian metric space is the given one,
-  `riemMetricSpace_aligned_eq`);
-* the limit is the smooth carrier `N := SmoothCarrier 𝒜` with the carrier metric `G'`;
-* `σ a := carrierChartParam 𝒜 (ψ a) …` (order `K`, partial equivalence that of `ψ a`),
-  `d a i := Φ a (τ i)`, `D a := ball 0 (a_j)`, the subsequence is `φ ∘ ν ∘ τ`;
-* the pointed ball approximations are those of the theorem along `τ`, read with the given metric.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -29,7 +11,7 @@ open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.CheegerGromovCompactness
 
-open DifferentialGeometry.Geometry DifferentialGeometry.Integral.Measure GC.MetricGeometry
+open DifferentialGeometry.Geometry DifferentialGeometry.Integral.Measure DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Topology.Manifold
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
@@ -37,11 +19,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 universe u
 
-/-- **I-LIM.** The limit of LFR14 steps 1–3 on its smooth carrier `N`: the countable limit chart
-parametrizations `σ a` (order `K`), the actual smooth normal charts `d a i` of the sources, the
-convex buffers `D a`, the `C^K` transition convergence, the `C^{K-1}` coefficient limits `b a`
-(= `G` in `σ a` coordinates), and the pointed ball approximations `F i : X (φ i) → N` with the
-chart capture. -/
 theorem exists_finite_limit_chart_data
     (n K : ℕ) (hn : 2 ≤ n) (hK : 1 ≤ K) {r v : ℝ} (hr : 0 < r) (hv : 0 < v)
     (A : ℝ → ℝ) (hA : ∀ R > 0, 0 < A R)
@@ -136,14 +113,12 @@ theorem exists_finite_limit_chart_data
   have : ProperSpace Y := hYp
   have : ConnectedSpace Y := hYconn
   have hK0 : (K : ℕ∞ω) ≠ 0 := by exact_mod_cast Nat.one_le_iff_ne_zero.mp hK
-  -- the per-chart clauses of the theorem
   have hψsrc : ∀ j, (ψ j).source = ball 0 (rad (j.elim 0 Prod.fst) / 16) :=
     fun j => (h5 j).2.2.2.2.2.2.2.2.2.2.2.2.1
   have hψ0 : ∀ j, ψ j 0 = qq j :=
     fun j => (h5 j).2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
   have hΦsrc : ∀ j i, (Φ j i).source = ball 0 (2 * rad (j.elim 0 Prod.fst)) := fun j i =>
     ((h5 j).2.2.2.2.1 i).1
-  -- the ball approximations, read with the given metric and post-composed with `ofBase`
   have hFex := fun i => exists_pointedBallApprox_of_metricSpace_eq
     (riemMetricSpace_aligned_eq (g (φ (ν (τ i)))) (hmetric (φ (ν (τ i))))) (F (τ i))
   choose F₁ hF₁ using hFex
@@ -157,7 +132,7 @@ theorem exists_finite_limit_chart_data
     inferInstance, inferInstanceAs (ConnectedSpace Y), hRiemN, ?_,
     hR.comp hτ.tendsto_atTop, hε.comp hτ.tendsto_atTop, fun x => hcover x, ?_, ?_,
     fun i => hΦ0 (τ i), ?_, ?_, ?_, ?_, ?_⟩
-  · -- pointed Gromov–Hausdorff convergence along `ν ∘ τ`, read with the given metrics
+  ·
     exact pointedGHConverges_comp_of_metricSpace_eq
       (fun i => riemMetricSpace_aligned_eq (g (φ i)) (hmetric (φ i))) (hν.comp hτ) hGH
   · change (0 : EuclideanSpace ℝ (Fin n)) ∈ (ψ none).source

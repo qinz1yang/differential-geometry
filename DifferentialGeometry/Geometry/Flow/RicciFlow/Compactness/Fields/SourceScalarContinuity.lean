@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedMaps
 
-
 noncomputable section
 
 namespace DifferentialGeometry.CheegerGromovCompactness

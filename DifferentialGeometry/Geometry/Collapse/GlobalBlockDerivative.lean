@@ -2,23 +2,10 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 
-/-!
-# The early derivative constant of the original block map (CGP02, arithmetic kernel)
-
-Blueprint 207B, CGP02 (`prop:fibration-actual-global-derivative`, B:3956–4002). With FC02's
-assembly bound `‖D𝓔⁰‖ ≤ (Λ² + N' B² + B_E²)^{1/2}` (`N' = N + 1` active constant-radius blocks),
-the block budgets of CGP02's proof — `B ≤ 2 + 80 P₀`, the `E'` marker
-`ρ|dζ_{E'}| ≤ (22 P₀ + (25/2) N P₀²)/Δ ≤ 40 (N+1) P₀²/Δ`, the variable-block constant
-`B_E ≤ 500 (N+1) P₀²` (using `ρ|dt| ≤ 2`, `t ≤ 9Δ`, `ΔΛ ≤ 1/10`, `Δ ≥ 1`), and `Λ ≤ 1` — give
-`(GD) ‖DF‖ ≤ L₀ = 1000 (N+2) P₀²`. These are the inequalities proved here; FC02 itself (the
-square-sum over the actual blocks) and the actual block bounds are NOT in the tree.
--/
-
 set_option autoImplicit false
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-/-- CGP02: the `E'` marker bound and the variable-block constant. -/
 theorem joint_block_budget {N P Δ Λ : ℝ} (hN : 0 ≤ N) (hP : 1 ≤ P) (hΔ : 1 ≤ Δ) (hΛ0 : 0 ≤ Λ)
     (hΔΛ : Δ * Λ ≤ 1 / 10) :
     (22 * P + 25 / 2 * N * P ^ 2) / Δ ≤ 40 * (N + 1) * P ^ 2 / Δ ∧
@@ -34,7 +21,6 @@ theorem joint_block_budget {N P Δ Λ : ℝ} (hN : 0 ≤ N) (hP : 1 ≤ P) (hΔ 
   have hP1 : 1 ≤ (N + 1) * P ^ 2 := by nlinarith
   nlinarith
 
-/-- CGP02 (GD): the square-sum of the block budgets is at most `1000 (N+2) P₀²`. -/
 theorem early_derivative_constant {N P Λ B BE : ℝ} (hN : 0 ≤ N) (hP : 1 ≤ P) (hΛ0 : 0 ≤ Λ)
     (hΛ : Λ ≤ 1) (hB0 : 0 ≤ B) (hB : B ≤ 2 + 80 * P) (hBE0 : 0 ≤ BE)
     (hBE : BE ≤ 500 * (N + 1) * P ^ 2) :

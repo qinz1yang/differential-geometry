@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricDeriv
 import DifferentialGeometry.Geometry.Operator.Laplacian.Rough
+
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 
@@ -128,8 +129,6 @@ end Coord
 section Intrinsic
 
 variable {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
-
-
 
 omit [Fintype Idx] [DecidableEq Idx] in
 omit [FiniteDimensional ℝ E] in

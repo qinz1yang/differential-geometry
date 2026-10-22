@@ -9,7 +9,6 @@ import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Flat
 import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Continuity
 import DifferentialGeometry.Geometry.Metric.Convergence.Locality
 import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
-
 import DifferentialGeometry.Analysis.FiniteDimensional.Coercivity
 
 section
@@ -19,7 +18,7 @@ noncomputable section
 open Bundle Filter Set
 open scoped Manifold ContDiff Topology BigOperators
 namespace DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
 
@@ -133,7 +132,7 @@ theorem metricDerivNorm_restrictOpen_le_of_coefficient_components
     rw [hQ w (e (s 0)) (e (s 1)), hB w (e (s 0)) (e (s 1))]
     rfl
   have hdiff := metric_iterCovComp_mdifferentiableAt V e B Q hBcd hQcd hco
-  have hres := DifferentialGeometry.PDE.RicciFlow.iterCovComp_restrict
+  have hres := DifferentialGeometry.RicciFlow.iterCovComp_restrict
     V (fun i ↦ e i) Gamma base hdiff a z slots
   calc
     |iterCovComp (I := 𝓘(Real, E)) (M := V)
@@ -163,7 +162,6 @@ end
 
 end
 
-
 section
 
 set_option autoImplicit false
@@ -171,7 +169,7 @@ noncomputable section
 open Filter Set
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
 
@@ -254,7 +252,6 @@ end DifferentialGeometry.CheegerGromovCompactness
 end
 
 end
-
 
 section
 
@@ -345,7 +342,6 @@ end DifferentialGeometry.CheegerGromovCompactness
 end
 
 end
-
 
 section
 

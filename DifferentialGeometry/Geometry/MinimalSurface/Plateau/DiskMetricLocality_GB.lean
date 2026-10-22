@@ -4,16 +4,6 @@ import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskLocality
 
 set_option autoImplicit false
 
-/-!
-# 盘的共形 / 调和条件对度量的 locality（车道 S-A10-GAUSS，G4，后缀 `_GB`）
-
-`IsMorreyDisk G γU q` 是在 open target `Ω` 上对 canonical positive-domain metric `G` 陈述的；
-`_HC` 的 local metric clause 给出 `G.inner = (g.restrictOpen Ω).inner` 在 `q z` 的邻域上。
-这里证明：两个度量在 `γ t` 的邻域上相等 ⇒ `covDerivAlong` 在 `t` 相等（Christoffel 的 locality，
-`Geodesic/Naturality/MetricLocality.lean` 里的同名 private 引理的公开版），进而
-`diskMapTension` 与 `DiskMapConformalAt` 只依赖 `U z` 附近的度量。
--/
-
 noncomputable section
 
 open Bundle Manifold Set Filter
@@ -78,7 +68,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {U : ℂ → M} {z : ℂ}
 
 omit [FiniteDimensional ℝ E] in
-/-- `DiskMapConformalAt` 只用 `U z` 处的度量。 -/
 theorem diskMapConformalAt_congr_of_metric_GB
     (g₁ g₂ : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (h : ∀ v w : TangentSpace 𝓘(ℝ, E) (U z), g₁.inner (U z) v w = g₂.inner (U z) v w) :
@@ -86,7 +75,6 @@ theorem diskMapConformalAt_congr_of_metric_GB
   unfold DiskMapConformalAt
   simp only [h]
 
-/-- `diskMapTension` 只用 `U z` 邻域上的度量（Christoffel 的 locality）。 -/
 theorem diskMapTension_congr_of_metric_eventuallyEq_GB
     (g₁ g₂ : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (h : ∀ᶠ y in 𝓝 (U z), ∀ v w : TangentSpace 𝓘(ℝ, E) y,
@@ -103,7 +91,6 @@ theorem diskMapTension_congr_of_metric_eventuallyEq_GB
   rw [hcov 1 1, hcov Complex.I Complex.I]
 
 omit [FiniteDimensional ℝ E] in
-/-- `riemannianAreaDensity` 只用 `U z` 处的度量。 -/
 theorem riemannianAreaDensity_congr_of_metric_GB
     (g₁ g₂ : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (h : ∀ v w : TangentSpace 𝓘(ℝ, E) (U z), g₁.inner (U z) v w = g₂.inner (U z) v w) :

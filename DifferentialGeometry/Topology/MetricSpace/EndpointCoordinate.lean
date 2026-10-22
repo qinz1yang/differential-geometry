@@ -28,7 +28,6 @@ theorem closedBall_eq_segment_range_at_endpoint_of_isOpen
     rw [mem_closedBall, hσ.dist_eq]
     simpa only [Subtype.dist_eq, Real.dist_eq, sub_zero, abs_of_nonneg t.property.1] using t.property.2
 
-
 theorem isometry_dist_from_endpoint_of_isOpen_segments
     (hsegments : ∀ x y : X, ∃ f : Icc (0 : ℝ) 1 → X,
       Continuous f ∧ f ⟨0, by norm_num⟩ = x ∧ f ⟨1, by norm_num⟩ = y ∧

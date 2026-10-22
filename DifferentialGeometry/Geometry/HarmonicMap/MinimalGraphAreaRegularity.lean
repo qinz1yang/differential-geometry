@@ -18,7 +18,6 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]
   [IsManifold 𝓘(ℝ, E) ∞ M]
 
-/-- Smoothness of the actual original metric evaluated on varying chart vectors. -/
 private theorem chartMetricBilin_contDiffOn
     {Z : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z]
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (a : M)
@@ -43,7 +42,6 @@ private theorem chartMetricBilin_contDiffOn
     (chartCoordCLM E j).contDiff.comp_contDiffOn hW
   exact (hG.mul hVi).mul hWj
 
-/-- Smoothness of the original metric's Christoffel contraction on its actual chart. -/
 private theorem chartChristoffelContraction_contDiffOn
     {Z : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z]
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (a : M)
@@ -63,9 +61,6 @@ private theorem chartChristoffelContraction_contDiffOn
   exact (hΓ.mul hVi).mul hWj
 
 omit [FiniteDimensional ℝ E] in
-/-- Projection supplies graph rank for every first jet, including the center.
-The determinant is positive for the original metric, without a current-normal
-assumption on the fixed vector `N`. -/
 theorem chartGraphArea_determinant_pos
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (a : M)
     (x : E) (hx : x ∈ (extChartAt 𝓘(ℝ, E) a).target)
@@ -120,9 +115,6 @@ theorem chartGraphArea_determinant_pos
   simpa only [B, D, add_apply, ContinuousLinearMap.smulRight_apply,
     pow_two] using hp
 
-/-- The original graph-area flux and height source depend smoothly on the first
-jet whenever the retained projection splits it and the graph stays in its chart.
-No PDE or variable-normal assumption is used for this regularity assertion. -/
 theorem chartGraphArea_firstJet_contDiffOn
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (a : M)
     (x₀ : E) (c : ℂ) (proj : E →L[ℝ] ℂ) (L : ℂ →L[ℝ] E) (N : E)
@@ -182,8 +174,6 @@ theorem chartGraphArea_firstJet_contDiffOn
       (hVW.mul ((hpair hCV hW).add (hpair hCW hV)))).div hJ hJne
   exact ⟨hflux, hsource⟩
 
-/-- The original graph area integrand is smooth on the complete Euclidean first-jet
-chart domain, including slope directions away from the actual graph. -/
 theorem chartGraphAreaLagrangian_euclideanJet_regular
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (a : M)
     (x₀ : E) (c : ℂ) (L : ℂ →L[ℝ] E) (proj : E →L[ℝ] ℂ) (N : E)

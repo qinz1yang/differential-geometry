@@ -11,7 +11,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Manifold
 open DifferentialGeometry.Geometry.Connection
@@ -342,6 +342,6 @@ theorem metricRm04_difference_le_of_metricDerivNorm_le
               (mul_le_mul_of_nonneg_right hcoef (hnorm v)) (hnorm w)) (hnorm u)) (hnorm z))
     _ = _ := by ring
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

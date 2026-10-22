@@ -2,25 +2,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.AdapterA
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticWitnessTransport
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalCapWindows
 
-/-!
-# G3c（AD-age 收尾，part 1）：`PresentedStaticCap` 的抛物重标度（`_P6M`）
-
-`MetricCutCapEvent.rescale μ`（time ↦ time/μ、metric ↦ μ⁻¹·g）把 incoming slab 换成
-`E.incoming.rescale μ`，其 terminal open 与原来只是**命题相等**
-（`IncomingSlab.rescale_terminalRegularOpen`），所以 `PresentedStaticCap` 的 neck / witness 不能
-直接 cast（witness 沿 `▸` 后 `Output` 字段非定义等）。照树内
-`History/CutoffRecordConcatenation` 的私有 `TerminalStaticPresentation`，本文件复写一份以
-`(U, h)` 为指标的同构结构 `TerminalStaticPresentation_P6M`：
-* `ofPresented` / `toPresented`（字段原样）、`rescale`（neck = G3a `NormalizedNeck.rescale_P6N`、
-  witness = G3b `StaticCapWitness.rescale_P6N`、`inclusion_metric` 两侧同乘 `μ⁻¹`）、
-  `castOpen`（沿 `U = V` 与度量 `HEq`，by `subst`/`cases`）；
-* **`MetricCutCapEvent.PresentedStaticCap.rescale_P6M`** 与几何引理（`delta` 不变、
-  `neck.scale ↦ μ · scale`、`sphereMark` / chart 值 / `window` 不变）；
-* **`hasCanonicalWindow_rescale_P6M`**：`normalizedDatum.rescaled μ⁻¹` + 树内
-  `CanonicalStaticInsertionWitness.rescale`（`StandardCap/StaticWitnessTransport`）；windowMetric
-  不变（`rescale_windowMetric_inner_P6M`：`metricScalarAt (μ⁻¹ g) x₀ · μ⁻¹ out = R · out`）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -29,7 +10,7 @@ open Set Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -52,9 +33,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {g : SmoothRiemannianMetric I M} {x₀ : M} {δ : ℝ} {k : ℕ}
   {d : normalizedDatum g x₀ δ k} {A : ℝ} {hA : 0 < A} {D : ℝ} {m : ℕ} {ε : ℝ}
 
-/-- 树内 `CanonicalStaticInsertionWitness.rescale c`（datum `d.rescaled c`）的标准帽窗口度量与原来
-逐点相同：`metricScalarAt (c g) x₀ · (c · out) = R · out`（`rescaling_laws`：`windowMap` 不变、
-`outMetric ↦ c · outMetric`）。 -/
 theorem rescale_windowMetric_inner_P6M
     (w : StandardCap.CanonicalStaticInsertionWitness d A hA D m ε) (c : ℝ) (hc : 0 < c)
     (hD : 0 < D) (x : standardCapWindow D) (v z : TangentSpace ThreeModel x) :
@@ -84,8 +62,6 @@ private local instance opensLocallyCompact_P6M (U : TopologicalSpace.Opens P.Car
 
 private local instance threeFinrank_P6M : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
 
-/- 以 terminal open `U` 与其上度量 `h` 为指标的 `PresentedStaticCap` 同构结构（照树内私有
-`TerminalStaticPresentation`）；只去掉 incoming slab 的时间指标，几何字段原样。 -/
 private structure TerminalStaticPresentation_P6M
     (X : SmoothCutCapTransition P Q D₀ N₀)
     (U : TopologicalSpace.Opens P.Carrier) (h : SmoothRiemannianMetric ThreeModel U)
@@ -153,7 +129,6 @@ private def toPresented {a s : ℝ} {E : MetricCutCapEvent P Q a s}
   retained_point_eq := S.retained_point_eq
   retained_eq := S.retained_eq
 
-/-- `(U, h, g) ↦ (U, μ⁻¹ h, μ⁻¹ g)`：neck / witness 用 G3a / G3b 的重标度，其余原样。 -/
 private def rescale {U : TopologicalSpace.Opens P.Carrier}
     {h : SmoothRiemannianMetric ThreeModel U} {g : Q.Metric}
     (S : TerminalStaticPresentation_P6M X U h g fixed D m ε b) (μ : ℝ) (hμ : 0 < μ) :
@@ -174,7 +149,6 @@ private def rescale {U : TopologicalSpace.Opens P.Carrier}
   retained_point_eq := S.retained_point_eq
   retained_eq := S.retained_eq
 
-/-- 沿 terminal open 相等 `U = V` 与度量 `HEq h h'` 搬运（by `subst` / `cases`）。 -/
 private def castOpen {U V : TopologicalSpace.Opens P.Carrier} (hUV : U = V)
     {h : SmoothRiemannianMetric ThreeModel U} {h' : SmoothRiemannianMetric ThreeModel V}
     (hh : HEq h h') {g : Q.Metric}
@@ -231,7 +205,6 @@ private theorem castOpen_window {U V : TopologicalSpace.Opens P.Carrier} (hUV : 
   obtain rfl := eq_of_heq hh
   rfl
 
-/- `hasCanonicalWindow` 的 `(U, h)` 指标形（照树内私有 `TerminalStaticPresentation.Canonical`）。 -/
 private def Canonical {U : TopologicalSpace.Opens P.Carrier}
     {h : SmoothRiemannianMetric ThreeModel U} {g : Q.Metric}
     (S : TerminalStaticPresentation_P6M X U h g fixed D m ε b) : Prop :=
@@ -260,7 +233,6 @@ private theorem real_rescale_mul_P6M {μ : ℝ} (hμ : 0 < μ) (s Y : ℝ) :
     s * Y = μ * s * (μ⁻¹ * Y) := by
   field_simp
 
-/-- 重标度保持 canonical window：datum `d.rescaled μ⁻¹`、witness `w.rescale μ⁻¹`。 -/
 private theorem rescale_canonical {U : TopologicalSpace.Opens P.Carrier}
     {h : SmoothRiemannianMetric ThreeModel U} {g : Q.Metric}
     (S : TerminalStaticPresentation_P6M X U h g fixed D m ε b) (hS : S.Canonical)
@@ -291,8 +263,6 @@ namespace MetricCutCapEvent.PresentedStaticCap
 variable {a s : ℝ} {E : MetricCutCapEvent P Q a s} {fixed : StaticCapScaffold} {D ε : ℝ}
   {m : ℕ} {b : E.RetainedBoundaryIndex}
 
-/-- **`_P6M`**：presented static cap 的抛物重标度（`E ↦ E.rescale μ`）：neck `scale ↦ μ · scale`、
-witness 度量 × `μ⁻¹`、inclusion / cap / retained 数据原样，沿 terminal open 相等搬运。 -/
 def rescale_P6M (S : E.PresentedStaticCap fixed D m ε b) (μ : ℝ) (hμ : 0 < μ) :
     (E.rescale μ hμ).PresentedStaticCap fixed D m ε b :=
   TerminalStaticPresentation_P6M.toPresented
@@ -321,7 +291,6 @@ theorem rescale_P6M_window (S : E.PresentedStaticCap fixed D m ε b) (μ : ℝ) 
     (S.rescale_P6M μ hμ).window = S.window :=
   TerminalStaticPresentation_P6M.castOpen_window _ _ _
 
-/-- **`_P6M`**：重标度保持 `hasCanonicalWindow`。 -/
 theorem hasCanonicalWindow_rescale_P6M (S : E.PresentedStaticCap fixed D m ε b)
     (hS : S.hasCanonicalWindow) (μ : ℝ) (hμ : 0 < μ) :
     (S.rescale_P6M μ hμ).hasCanonicalWindow := by
@@ -337,13 +306,4 @@ end MetricCutCapEvent.PresentedStaticCap
 
 end Presentation
 
-/-- consumer：重标度 cap 仍有 canonical window，且 `neck.scale ↦ μ · scale`、`window` 不变。 -/
-example {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : MetricCutCapEvent P Q a s}
-    {fixed : StaticCapScaffold} {D ε : ℝ} {m : ℕ} {b : E.RetainedBoundaryIndex}
-    (S : E.PresentedStaticCap fixed D m ε b) (hS : S.hasCanonicalWindow) (μ : ℝ) (hμ : 0 < μ) :
-    (S.rescale_P6M μ hμ).hasCanonicalWindow ∧
-      (S.rescale_P6M μ hμ).neck.scale = μ * S.neck.scale ∧
-      (S.rescale_P6M μ hμ).window = S.window :=
-  ⟨S.hasCanonicalWindow_rescale_P6M hS μ hμ, S.rescale_P6M_scale μ hμ, S.rescale_P6M_window μ hμ⟩
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

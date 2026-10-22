@@ -8,16 +8,15 @@ noncomputable section
 open Set Metric Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold I3 ∞ M] [T2Space M]
   {D : RealTimeInterval} {S : SolutionOn (I := I3) (M := M) D}
   {eps epsc t : ℝ} {p y : M} {U : Set M}
-
 
 theorem SpatialNeck.exists_cap_filling_or_containment_of_sphere_subset
     {g : SmoothRiemannianMetric I3 M} (nk : SpatialNeck g eps p)
@@ -89,4 +88,4 @@ theorem SpatialNeck.exists_cap_filling_or_containment
       exact hcapture ⟨(v, level), ⟨mem_univ _, abs_le.mp hlevel⟩, rfl⟩)
     hW hconn hR hfront hdis
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

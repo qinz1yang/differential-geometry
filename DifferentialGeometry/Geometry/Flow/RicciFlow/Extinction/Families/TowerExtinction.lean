@@ -7,9 +7,9 @@ open Set Filter
 open Bundle Manifold
 open scoped Topology ENNReal Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+open DifferentialGeometry.RicciFlow.Extinction.Families
 
 universe u
 
@@ -153,4 +153,4 @@ theorem exists_poincare_controlled_extinction_of_closedOriented_tower_extinct
     (OrientedThreeStage.ofClosedOrientedManifold M.toClosedOrientedManifold) g T
     ‹Nonempty M.Carrier› hc hout hctrl hextinct
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

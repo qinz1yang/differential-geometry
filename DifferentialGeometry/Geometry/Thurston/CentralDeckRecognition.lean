@@ -1,20 +1,14 @@
 import DifferentialGeometry.Geometry.Exponential.Flat.CentralDeckAxis
 import DifferentialGeometry.Geometry.Thurston.InvariantAxisRecognition
 
-/-!
-A nonidentity central motion in the actual free affine deck group constructs a common fixed
-axis and hence a raw graph presentation on the same covered oriented closed manifold.
-No axis, coordinate, fibre, cyclic classification or raw presentation is assumed.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff
 
-namespace GC.GraphManifold.FlatTorus
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FlatTorus
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 open DifferentialGeometry.Geometry.FlatSurface
@@ -34,4 +28,4 @@ theorem rawGraphPresentation_of_centralDeck (Q : ConnectedClosedOrientedManifold
   exact rawGraphPresentation_of_invariantAxisDeck Q G p hp hs hrel hdisc hcov
     hfree hdet q h.1 h.2
 
-end GC.GraphManifold.FlatTorus
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FlatTorus

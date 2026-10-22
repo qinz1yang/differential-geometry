@@ -1,18 +1,8 @@
 import Mathlib
 
-/-!
-# CH12-S94 G2 (a): the numeric constants of `hsub86N_S94` (pure real arithmetic)
-
-`hsub86N_consts_S94`: given `A, rbar, C > 0`, `1 ≤ C2`, `0 ≤ ct` and the thresholds `T₀, B`, the constants
-`A' = A + rbar²`, `Cb = ct + 1`, `Q = 32 C2 A'`, `κ₀ = 1/(10(Q+1))`, `K = C Q κ₀²/4`, `Λs = √(18K)+1`,
-`τs`, `τ₁ = 1/(64 Cb A')`, `τ₂ = τs κ₀²/4`, `C₁`, `T` with all positivity / order facts used downstream.
-(Kept in its own theorem: a single declaration with the big `hev` binder plus these facts exceeds
-200000 heartbeats.)
--/
-
 set_option autoImplicit false
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 theorem hsub86N_consts_S94 {A rbar C C2 ct T₀ B : ℝ} (hA1 : 1 ≤ A) (hrbar : 0 < rbar) (hCpos : 0 < C)
     (hC2 : 1 ≤ C2) (hct : 0 ≤ ct) (hT₀ : 0 < T₀) :
@@ -75,4 +65,4 @@ theorem hsub86N_consts_S94 {A rbar C C2 ct T₀ B : ℝ} (hA1 : 1 ≤ A) (hrbar 
   exact ⟨A', Cb, Q, κ₀, K, Λs, τs, τ₁, τ₂, C₁, T, hA'def, hAA', hA'1, hCbdef, hCb, hCbC, hQdef, hQ, hκdef, hκ,
     hKdef, hK, hΛs1, hΛsK, hτs, hexp, hτ₁def, hτ₁, hτ₂def, hτ₂, hτ₂le, hC₁1, hC₁A, hC₁Λ, hTT₀, hTB, hTL, hT⟩
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

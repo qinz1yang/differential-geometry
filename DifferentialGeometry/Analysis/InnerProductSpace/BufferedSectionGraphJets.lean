@@ -3,7 +3,6 @@ import DifferentialGeometry.Analysis.Calculus.Inverse.AllOrderContractionGraphJe
 import DifferentialGeometry.Analysis.InnerProductSpace.ProjectionZeroEquivalence
 import DifferentialGeometry.Analysis.InnerProductSpace.NormalGraphSheetExclusion
 
-
 set_option autoImplicit false
 noncomputable section
 open Set Metric

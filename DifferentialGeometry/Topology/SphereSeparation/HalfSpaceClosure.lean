@@ -93,7 +93,6 @@ theorem exists_oriented_embeddedSphereNormalChart
     · exact Or.inl (Or.inr hyS)
     · exact Or.inr hyNeg
 
-
 inductive NormalOrientation where
   | positive
   | negative
@@ -101,11 +100,9 @@ inductive NormalOrientation where
 
 namespace NormalOrientation
 
-
 def orient : NormalOrientation → ℝ → ℝ
   | .positive, t => t
   | .negative, t => -t
-
 
 def continuousLinearEquiv : NormalOrientation → ℝ ≃L[ℝ] ℝ
   | .positive => ContinuousLinearEquiv.refl ℝ ℝ
@@ -141,7 +138,6 @@ noncomputable def tangentNormalEquiv
 end NormalOrientation
 
 namespace InteriorHalfSpace
-
 
 noncomputable def setFirst (z : EuclideanThree) (a : ℝ) : EuclideanThree :=
   WithLp.toLp 2 (Function.update z.ofLp 0 a)
@@ -423,7 +419,6 @@ namespace SideInteriorChart
 
 variable {B : Set N}
 
-
 def inclusion : B → closure B :=
   Set.inclusion subset_closure
 
@@ -432,7 +427,6 @@ theorem isOpenEmbedding_inclusion (hB : IsOpen B) :
     Topology.IsOpenEmbedding (inclusion : B → closure B) :=
   Topology.IsOpenEmbedding.inclusion subset_closure
     (hB.preimage continuous_subtype_val)
-
 
 noncomputable def ambientChart (hB : IsOpen B)
     (p : closure B) (hp : p.1 ∈ B) :
@@ -504,7 +498,6 @@ theorem liftedChart_target_subset_chart_target (hB : IsOpen B)
 noncomputable def chart (hB : IsOpen B) (p : closure B) (hp : p.1 ∈ B) :
     OpenPartialHomeomorph (closure B) (EuclideanHalfSpace 3) :=
   (liftedChart hB p hp).trans InteriorHalfSpace.chart
-
 
 theorem chart_transition_mem_contDiffGroupoid
     [IsManifold (modelWithCornersSelf ℝ EuclideanThree) ∞ N]
@@ -785,7 +778,6 @@ theorem mem_side_iff_coordinate_pos
   rw [c.coordinate_zero_apply]
   exact c.mem_side_iff_oriented_pos hy
 
-
 noncomputable def coordinateInv
     (c : EmbeddedSphereSideNormalChart e B x) (z : EuclideanThree) : N :=
   c.base.normalForm.codChart.symm
@@ -862,13 +854,11 @@ theorem continuousOn_coordinateInv
         (c.orientation.tangentNormalEquiv.symm z))) c.coordinateTarget
   exact hinv
 
-
 noncomputable def closureSource
     (c : EmbeddedSphereSideNormalChart e B x) :
     TopologicalSpace.Opens (closure B) :=
   ⟨Subtype.val ⁻¹' c.base.neighborhood,
     c.base.isOpen_neighborhood.preimage continuous_subtype_val⟩
-
 
 noncomputable def halfSpaceTarget
     (c : EmbeddedSphereSideNormalChart e B x) :
@@ -1866,7 +1856,6 @@ noncomputable def smoothSideClosure
   boundary_image :=
     sideClosure_boundary_image hBopen hclosure normalChart
 
-
 @[instance_reducible]
 noncomputable def compactClosureChartedSpace
     (he : Manifold.IsSmoothEmbedding (𝓡 2)
@@ -1875,7 +1864,6 @@ noncomputable def compactClosureChartedSpace
     ChartedSpace (EuclideanHalfSpace 3) (closure d.compactSide) :=
   sideClosureChartedSpace d.isOpen_compactSide d.closure_compactSide
     (compactSideNormalChart_nonempty he d)
-
 
 @[instance_reducible]
 noncomputable def endClosureChartedSpace

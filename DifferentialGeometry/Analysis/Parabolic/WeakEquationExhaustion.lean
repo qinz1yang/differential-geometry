@@ -2,6 +2,7 @@ import DifferentialGeometry.Analysis.Integration.Measure.Gradient
 import DifferentialGeometry.Analysis.Integration.Measure.VolumeDensity
 import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Properties
 import DifferentialGeometry.Analysis.Sobolev.Manifold.Lipschitz
+
 noncomputable section
 open Set Filter MeasureTheory
 open scoped Manifold ContDiff Topology NNReal

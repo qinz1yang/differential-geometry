@@ -1,45 +1,13 @@
 import DifferentialGeometry.Geometry.Thurston.Atlas
 
-/-!
-# Connection metrics in coordinates and the fixed Thurston models (GM03, local form)
-
-On `ModelCoordinates` with coordinates `(x, y, z)`, a diagonal base coframe `σ = (a dx, b dy)`
-and a connection one-form `α = A dx + B dy` (coefficients depending on `(x, y)` only) give the
-connection metric `a² dx² + b² dy² + (dz + α)²` (`connectionInner`). `BaseCoframe.gaussCurvature`
-is the Gauss curvature of the base and `FibreConnection.HasCurvature α σ c` says `dα = c dA_σ`.
-
-Normal forms per model, with constants `(κ, c)` proved: `flat` (κ = 0), `hyperbolic`
-`e^{-2y} dx² + dy²` (κ = -1), `round R` the stereographic chart of the sphere of radius `R`
-(κ = 1 / R²); `nil = -x dy` over `flat` (c = -1), `universalSL2 = e^{-y} dx` over `hyperbolic`
-(c = 1), `hopf = (x dy - y dx) / (1 + x² + y²)` over `round (1/2)` (c = 2). The coframes are
-literally `coordinateCoframe .hyperbolicProduct`, `.nil`, `.universalSL2`; `flat` with `α = 0`
-is the Euclidean inner product, and `round 1` with `α = 0` is the pullback of
-`unitCylinderMetric` along inverse stereographic projection times the identity
-(`stereoCylinderChart`). Hence a chart in which a metric is literally one of these expressions is
-a model chart: `ConnectionAtlas.hasThurstonAtlas` for the six models of `ConnectionModel`.
-
-S³: `hopfParam (x, y, z) = (e^{iz}, (x + iy) e^{iz}) / √(1 + x² + y²)` maps `ModelCoordinates`
-to the round unit three-sphere, `2π`-periodically in `z` (`hopfParam_periodic`, fibre length
-`2π`), and pulls `sphericalModelMetric` back to the connection metric of `(round (1/2), hopf)`,
-curvature 4 and `c = 2` (`sphericalModelMetric_hopfParam`); `hopfChart a` is its inverse on
-`a - π < z < a + π` (an `arg` branch), giving the model charts for S³.
-
-Scaling: `FibreScaledAtlas g σ α ℓ` (metric `h + ℓ² (dz + α)²`) is `ConnectionAtlas g σ (ℓ • α)`;
-the reflections `y ↦ -y`, `x ↦ -x` flip the sign of `c`; so `h_κ + ℓ² (dz + c α_m)²` is modelled
-on model `m` as soon as `ℓ c = ±1` (`FibreScaledAtlas.hasThurstonAtlas`). A homothety by `λ²`
-is the connection metric of `(λ σ, λ α)` with constants `(κ / λ², c / λ)`
-(`connectionInner_homothety`, `gaussCurvature_smul`, `HasCurvature.homothety`).
-Global realizability of the constants by block parameters is not addressed here.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open scoped Manifold ContDiff
 
-namespace GC.Geometry
+namespace DifferentialGeometry.Geometry
 
 private local instance : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 
@@ -143,7 +111,6 @@ theorem gaussCurvature_round {R : ℝ} (hR : R ≠ 0) (x y : ℝ) :
   field_simp
   ring
 
-
 theorem gaussCurvature_smul {l : ℝ} (hl : l ≠ 0) (σ : BaseCoframe) (x y : ℝ) :
     (l • σ).gaussCurvature x y = σ.gaussCurvature x y / l ^ 2 := by
   have hs : (fun s => deriv (fun s' => (l • σ).yScale s' y) s / (l • σ).xScale s y) =
@@ -235,7 +202,6 @@ theorem hasCurvature_hopf : hopf.HasCurvature (.round (1 / 2)) 2 := by
   simp only [curvature, hopf, BaseCoframe.area, BaseCoframe.round, h1, h2]
   field_simp
   ring
-
 
 theorem HasCurvature.smul {α : FibreConnection} {σ : BaseCoframe} {c : ℝ}
     (h : α.HasCurvature σ c) (l : ℝ) : (l • α).HasCurvature σ (l * c) := by
@@ -543,7 +509,6 @@ def stereoCylinderChart :
   contMDiffOn_toFun := contMDiffOn_stereoProj
   contMDiffOn_invFun := contMDiff_cylinderParam.contMDiffOn
 
-
 theorem connectionInner_round_zero (R : ℝ) (p v w : ModelCoordinates) :
     connectionInner (.round R) 0 p v w =
       (2 * R / stereoDenom p) ^ 2 * (v 0 * w 0 + v 1 * w 1) + v 2 * w 2 := by
@@ -576,7 +541,6 @@ theorem stereoCylinderChart_inner (y : SpatialNeckCylinder) (hy : y ∈ stereoCy
   rw [hid, hid, hpt] at h
   rw [h]
   exact (connectionInner_round_zero 1 _ _ _).trans (by rw [mul_one])
-
 
 def hopfFrame (p : ModelCoordinates) : EuclideanSpace ℝ (Fin 4) :=
   !₂[Real.cos (p 2), Real.sin (p 2), p 0 * Real.cos (p 2) - p 1 * Real.sin (p 2),
@@ -778,7 +742,6 @@ theorem hopfParam_periodic (p q : ModelCoordinates) (h0 : q 0 = p 0) (h1 : q 1 =
   apply Subtype.ext
   simp only [hopfParam, hopfAmbient, hopfFrame, stereoDenom, h0, h1, h2, Real.cos_add_two_pi,
     Real.sin_add_two_pi]
-
 
 def hopfAngleCoord (a : ℝ) (u : EuclideanSpace ℝ (Fin 4)) : ℂ :=
   ((u 0 * Real.cos a + u 1 * Real.sin a : ℝ) : ℂ) +
@@ -1284,4 +1247,4 @@ theorem connectionInner_homothety (σ : BaseCoframe) (α : FibreConnection) {l :
   simp [connectionInner, connectionCoframe, Fin.sum_univ_three]
   ring
 
-end GC.Geometry
+end DifferentialGeometry.Geometry

@@ -6,7 +6,7 @@ import DifferentialGeometry.Geometry.Metric.OpenEmbeddingPullback
 set_option autoImplicit false
 noncomputable section
 open Set Filter Manifold
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.CheegerGromovCompactness
@@ -69,7 +69,6 @@ private theorem pointedMaps_eventually_fixedDomain_metric_bound
   have href : D.referenceMetric = D.limitMetric := rfl
   rw [href,hlim] at heq
   exact heq.trans_lt hb
-
 
 omit [SigmaCompactSpace M] in
 theorem exists_eventually_fixed_domain_diffeomorph_capturing_ball
@@ -190,7 +189,7 @@ theorem exists_eventually_fixed_domain_diffeomorph_capturing_balls
   have hdist (x : L.M) (hx : x ∈ riemannianClosedBallOf L.metric z A) :
       riemannianEDistOf (X.obj (subseq i)).metric (Phi.map i z) (Phi.map i x) ≤
         ENNReal.ofReal (2 * A) := by
-    have hd := DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.edistOf_map_le_of_metric_upper_on_buffered_ball
+    have hd := DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.edistOf_map_le_of_metric_upper_on_buffered_ball
       L.metric (X.obj (subseq i)).metric (Phi.partialDiffeomorph i) z z x hA
       (by linarith : 3 * A < R) (by norm_num : (0 : ℝ) < 2) hi.1
       (fun y hy v => by

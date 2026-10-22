@@ -1,20 +1,15 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.RawFibreAssembly
 
-/-!
-An arbitrary original closed raw presentation supplies an actual same-tube punctured raw
-presentation, with every old seam, matching and component index retained literally.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
 open scoped Manifold ContDiff Topology
 
 universe u
-namespace GC.GraphManifold.RawGraphPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RawGraphPresentation
 
 set_option backward.isDefEq.respectTransparency false in
 private theorem rawExcision_positive {C K : CompactCarrier.{u}} (f : K.Carrier → C.Carrier)
@@ -132,4 +127,4 @@ theorem exists_rawFibreExcision
   exact ⟨φ, h3, hI, L, η, R, hUi, hLkind, hη, hLrange, hηbij, hηpositive,
     hcR, hpR, heR, δ, hδ, hδ1, hmatching, hleftPiece, hrightPiece, hseam, hexternal⟩
 
-end GC.GraphManifold.RawGraphPresentation
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RawGraphPresentation

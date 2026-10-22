@@ -12,7 +12,7 @@ open Set Filter
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -105,7 +105,6 @@ private theorem historical_normalized_pullback_overlap
   simp only [localPullMetric_inner, hd₁, hd₂] at hh
   change N.scale * _ = N.scale * _
   exact congrArg (N.scale * ·) hh
-
 
 end
 
@@ -325,7 +324,6 @@ private theorem exists_same_chart_historical_rows_from_survivor_footprints :
     rw [hNscale]
     exact hpinch n j
 
-
 include hδ heps horder hprecision hN htrace hinside hstart2 hderivative hphi hpinching
   hδlim hq hscale in
 theorem exists_subsequence_selected_backward_neck_from_survivor_footprints :
@@ -345,9 +343,9 @@ theorem exists_subsequence_selected_backward_neck_from_survivor_footprints :
     hderiv hphi hpinch
   exact ⟨rho,hrho,hB.mono fun i hi => ⟨hi.choose⟩⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -489,4 +487,4 @@ theorem exists_subsequence_selected_backward_neck_of_growing_source_traces
     hdlim eps order O heps horder hprecision0 hk N hN radius hradius hfit0 htrace
     hstart2 C q hscale hderivative hphi hpinching
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

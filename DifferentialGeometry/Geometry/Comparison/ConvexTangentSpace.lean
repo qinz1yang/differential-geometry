@@ -138,8 +138,6 @@ private theorem branch_minimizing_pair
     exact intrinsicGeodesic_smul (I := I) g hEnorm yz.1
       (minimizingVec (I := I) g hEnorm yz.1 yz.2) t
 
-
-
 omit [ConnectedSpace M] [T2Space (TangentBundle I M)] in
 theorem mem_sliceTangent_of_isInnerDirection
     {g : SmoothRiemannianMetric I M} {hEnorm : IsMetricNorm (I := I) g}
@@ -166,8 +164,6 @@ theorem finrank_sliceTangent_maxSliceLocus
     (hx : x ∈ maxSliceLocus I C) :
     Module.finrank ℝ (sliceTangent I (maxSliceLocus I C) x) = maxSliceDim I C :=
   finrank_sliceTangent (isEmbeddedSlice_maxSliceLocus hEnorm hC) hx
-
-
 
 theorem isInnerDirection_of_mem_sliceTangent
     {g : SmoothRiemannianMetric I M} (hEnorm : IsMetricNorm (I := I) g)
@@ -263,8 +259,6 @@ theorem isInnerDirection_of_mem_sliceTangent
     exact hsrcy
   rw [hgeo, ← hpsi, ← happ _ hsrcs, ← hy, hval]
   exact hyN
-
-
 
 theorem mem_maxSliceLocus_of_mem_sliceTangent
     {g : SmoothRiemannianMetric I M} (hEnorm : IsMetricNorm (I := I) g)
@@ -402,8 +396,6 @@ theorem isInnerDirection_iff_mem_sliceTangent
       v ∈ sliceTangent I (maxSliceLocus I C) x :=
   ⟨mem_sliceTangent_of_isInnerDirection,
     isInnerDirection_of_mem_sliceTangent hEnorm hC hx⟩
-
-
 
 def HasTangentConeSpan (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) g) (C : Set M) : Prop :=

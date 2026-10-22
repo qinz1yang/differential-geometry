@@ -1,38 +1,15 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TerminalUnionPrimeVertex
 
-/-!
-# The fibre of a block with two fillings is central
-
-Chapter 5 plan P4, the vertex condition of T2 for blocks with two fillings (and one free port).
-
-Deformations. `exists_collarShrinkHomotopy_ite` is the homotopy form of K10e's
-`exists_collarShrink_ite`: the collar shrink of one seam on a closed part, a given homotopy on the
-other. A deformation of an open set `U` into the image of a piece `i`, fixing that image, makes the
-induced retraction onto the piece a π₁-bijection (`exists_bijective_retraction_of_deformation`,
-the homotopy-equivalence half of `exists_regionRetraction` of `TwoSolidTori.lean`). For a block
-this gives π₁-bijective retractions of the left region of a filling seam onto its solid torus
-(`exists_bijective_leafRetraction`) and, for two fillings, of the middle region
-`R₀ ∩ R₁` onto the product piece (`exists_bijective_middleRetraction`).
-
-Centrality. `commute_of_cover`: if a space is covered by open path-connected `U`, `V` with
-path-connected intersection, `π₁ U` is commutative, a fibre loop pushed into `V` is central in
-`π₁ V` and runs in `U ∩ V`, then it is central in the whole space. For two fillings this is
-applied inside `R₁ = L₀ ∪ (R₀ ∩ R₁)` and then to `W = L₁ ∪ R₁`
-(`exists_fibreClass_commute_of_fillingCount_eq_two`). With the zero- and one-filling cases every
-good block with a free port has freely indecomposable, non-cyclic π₁
-(`SeifertBlock.indecomposableNoncyclic`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
-open Set CategoryTheory DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint
-open GC.GraphManifold DifferentialGeometry.Topology.VanKampen
+open Set CategoryTheory DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.VanKampen
 open scoped Topology ContinuousMap unitInterval
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace TorusPresentation
 
@@ -392,10 +369,10 @@ theorem exists_fibreClass_commute_of_fillingCount_eq_two (h2 : d.fillingCount = 
   have hid : Function.Bijective (FundamentalGroup.map (f'.comp ιV) p₀) := by
     rw [hcomp]
     exact bijective_map_homeomorph (Homeomorph.refl _) p₀
-  rw [GC.Topology.fundamentalGroup_map_comp, MonoidHom.coe_comp] at hid
+  rw [DifferentialGeometry.Topology.fundamentalGroup_map_comp, MonoidHom.coe_comp] at hid
   have hf' : Function.Bijective (FundamentalGroup.map f' (ιV p₀)) := by
     change Function.Bijective (FundamentalGroup.map (fM.comp ⟨eM, eM.continuous⟩) (ιV p₀))
-    rw [GC.Topology.fundamentalGroup_map_comp, MonoidHom.coe_comp]
+    rw [DifferentialGeometry.Topology.fundamentalGroup_map_comp, MonoidHom.coe_comp]
     exact (hfMb _).comp (bijective_map_homeomorph eM _)
   have hιV : Function.Bijective (FundamentalGroup.map ιV p₀) :=
     (Function.Bijective.of_comp_iff' hf' _).mp hid
@@ -447,4 +424,4 @@ theorem indecomposableNoncyclic (hB : B.IsGoodBlock) (hp : d.ports ≠ 0) (x : W
 
 end SeifertBlock
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

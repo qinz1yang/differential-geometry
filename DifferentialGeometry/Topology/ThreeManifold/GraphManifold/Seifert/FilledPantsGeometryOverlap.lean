@@ -1,30 +1,13 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPantsGeometryLift
 
-/-!
-# The model maps of the two-cone fold and their overlap identities
-
-Lane A5 (design `docs/geometrization/handoffs/20261004-design-a5-filled-pants-assembly.md`, §3.1,
-with review 21 §4.1, §5.5). For the cones `(p₁, q₁)` at `3/2` and `(p₂, q₂)` at `-3/2`, with
-Bézout columns `(aᵢ, bᵢ)`, `kᵢ = qᵢ/pᵢ` and `c₀ = k₁ + k₂`:
-`liftT p = (f z, e(s) basePhase(f z))` on the triangle side, `liftS = conjPair ∘ liftT ∘ flip_{c₀}`
-on the mirrored side, and the tube coordinates `tubeOne p = (ω₁ e(a₁(s + β₁)), e(p₁(s + β₁)))`,
-`tubeTwo p = (ξ e(a₂(s + β₂)), e(p₂(s + β₂)))` with `ξ = e^{iθ₂} ω₂` and the smooth fibre shifts
-`β₁ = -k₂ phaseArg(-3/2)(f z)/2π`, `β₂ = -k₁ phaseArg(3/2)(f z)/2π` (the second-cone constant of
-review 21 §5.5 is the value of `β₂` at `v₂`; it rotates both tube coordinates). On the overlaps the
-base lift is the inner seam model of the tube coordinates: `liftT = seamFwd(tubeOne)` on
-`mainSet ∩ discOne` (`liftT_eq_seamFwd_tubeOne`), `liftT = seamFwd(tubeTwo)` on `mainSet ∩ discTwo`
-(`liftT_eq_seamFwd_tubeTwo`), `liftT = liftS` on `patchZero` (`liftT_eq_liftS`), and `tubeTwo` is
-mirror symmetric on `discTwo` (`conjPair_tubeTwo_flip`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 open Set Complex Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold GC.Geometry
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Geometry
 open scoped Topology ComplexConjugate ContDiff Manifold
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace TwoConeFold
 
@@ -384,4 +367,4 @@ end Fold
 
 end TwoConeFold
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

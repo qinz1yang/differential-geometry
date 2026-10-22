@@ -3,31 +3,16 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CollarG
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FillingDisc
 import DifferentialGeometry.Topology.Embedding.Diffeomorph
 
-/-!
-# Standard product structures near a split seam
-
-Lane N2c, tier 0. A product fibred piece of kind `k` of an elementary presentation is
-re-trivialised over any planar base `B` with `k` boundary circles: the bases are identified
-through their embeddings onto `planarModel k` (`baseDiffeo`), which match the boundary circles
-on the nose, so the piece collars and the collars of `B` agree on the zero section
-(`pieceCollar_standardPort_zero`). Collar straightening (`exists_germ_trivialization`) then
-gives a trivialisation over `B` whose collars agree with the piece collars on a sub-collar
-(`exists_standardTriv`). For a split seam this exhibits the solid torus over the round disc
-`discPlanarBase 1` (collar `(t, s) ↦ (3 - 3s/2) t`) and the host over the round pants
-`pantsPlanarBase` (collars `c_l + (r_l ∓ s/4) τ_l t`), near all their boundary tori
-(`exists_standardSplit`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 open Set
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 theorem planarCircleMap_cast {k k' : ℕ} (hk : k = k') (j : Fin k) (t : Circle) :
     planarCircleMap k' (Fin.cast hk j) t = planarCircleMap k j t := by
@@ -114,4 +99,4 @@ theorem exists_standardSplit {j : Fin E.toTorus.pairing.count} {b : Bool}
 
 end ElementaryPresentation
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

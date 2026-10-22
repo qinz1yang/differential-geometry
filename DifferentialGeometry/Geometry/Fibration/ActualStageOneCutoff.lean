@@ -2,33 +2,13 @@ import DifferentialGeometry.Geometry.Fibration.ActualAdjustmentChoice
 import DifferentialGeometry.Geometry.Fibration.ActualRetainedMarkerCloud
 import DifferentialGeometry.Analysis.Calculus.Cutoff.MarkerLocalitySourceCutoff
 
-/-!
-# GAF02, stage one: CFS31's source cutoff on the actual `𝓔⁰`
-
-Blueprint `master207B.tex`, GAF02 (`thm:fibration-actual-final-submersions`, B:5797–5858), first
-step of its proof: "CFS31 first constructs the source cutoff … its CLOSED support localizes the
-original point to the corresponding original core". This module binds CFS31's first paragraph
-(`markerLocalitySourceCutoff_row`, B:3783) to CGP01's actual map `𝓔⁰ = cgpGlobalMap` on
-`LocalChartPackets`: the stage-one family `𝓘₁ = I₂` is the family of circle centres, with their
-blocks `u_i = (·)_i.fst`, `v_i = (·)_i.snd` (`blockVectorCLM`, `blockMarkerCLM`), radii
-`R_i = ρ(c_i)`, coordinates `η_i` = the circle chart coordinates and cutoffs `ζ_i` = LC87's circle
-cutoffs; the profile is CGP01's `χ_E = lc87EdgeTransition` with the actual profile bound
-`P₀ = cgpProfileBound` and the actual multiplicity `N = gafMultiplicity`.
-
-`gaf02_stageOne_sourceCutoff`: `ψ₁` is smooth, `[0,1]`-valued, equal to one at `𝓔⁰(p)` whenever
-some circle coordinate has `|η_i(p)| < 6` on its domain `B(c_i, 200ρ(c_i))`, its closed support
-only meets `𝓔⁰`-images of points with some `|η_i| ≤ 13/2` on that domain, and
-`‖Dψ₁(𝓔⁰p)‖ ≤ b_cut/ρ(p)` with GAF01's `b_cut = gafCutoffConstant`. Hypotheses: parameter ranges
-of the producer only.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -46,11 +26,9 @@ section Blocks
 variable {κ : Type*} [Fintype κ] {V : κ → Type*} [∀ i, NormedAddCommGroup (V i)]
   [∀ i, InnerProductSpace ℝ (V i)]
 
-/-- The vector component `y ↦ (y_t).fst` of one block of the block space. -/
 def blockVectorCLM (t : κ) : BlockSpace V →L[ℝ] V t :=
   (WithLp.fstL 2 ℝ (V t) ℝ).comp (PiLp.proj 2 (fun i => WithLp 2 (V i × ℝ)) t)
 
-/-- The marker component `y ↦ (y_t).snd` of one block of the block space. -/
 def blockMarkerCLM (t : κ) : BlockSpace V →L[ℝ] ℝ :=
   (WithLp.sndL 2 ℝ (V t) ℝ).comp (PiLp.proj 2 (fun i => WithLp 2 (V i × ℝ)) t)
 
@@ -72,7 +50,6 @@ theorem norm_blockMarkerCLM_le (t : κ) : ‖(blockMarkerCLM t : BlockSpace V �
 
 end Blocks
 
-/-- CGP01's increasing profile `χ_E` has `|χ_E'| ≤ P₀` (from the bound on `χ_{1/2,1}`). -/
 theorem abs_deriv_lc87EdgeTransition_le_cgp (y : ℝ) :
     |deriv lc87EdgeTransition y| ≤ cgpProfileBound := by
   have hP := cgpProfileBound_spec.2.2.2.2.2.2.2
@@ -100,41 +77,33 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
 
-/-- The model metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricNS_GAF
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPackets`, as a named local instance. -/
 local instance instChartedNS_GAF
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricCS_GAF
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- The stage-one vector blocks `u_i` (circle centres) of `𝓔⁰`. -/
 def gafCircleVector
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (j : P.circle.finite_centres.toFinset) :
     BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ² :=
   blockVectorCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) (.inl j)
 
-/-- The stage-one markers `v_i` (circle centres) of `𝓔⁰`. -/
 def gafCircleMarker
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (j : P.circle.finite_centres.toFinset) :
     BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ :=
   blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) (.inl j)
 
-/-- **GAF02, stage one** (CFS31's source cutoff `ψ₁` on the actual `𝓔⁰`): smooth, `[0, 1]`-valued,
-exact plateau over `|η_i| < 6`, closed support localizing the original point to some `|η_i| ≤ 13/2`
-on `B(c_i, 200ρ(c_i))`, and `‖Dψ₁(𝓔⁰ p)‖ ≤ b_cut / ρ(p)`. -/
 theorem gaf02_stageOne_sourceCutoff
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
@@ -153,18 +122,15 @@ theorem gaf02_stageOne_sourceCutoff
   have hΔ0 : 0 < Δ := by linarith
   have hsmall : Λ * (1000000 * Δ) ≤ 1 / 4 := by nlinarith
   have hAS := (fc26_row P.toLocalChartFamily P.zero hΔ hσs hσs1 hΛ hsmall).1
-  -- the block identities of `𝓔⁰`
   have hblock : ∀ (j : P.circle.finite_centres.toFinset) p,
       gafCircleVector P j (F p) = (ρ j.1 * P.circle.cutoff j.1 p) •
         cgpCoord P.toLocalChartFamily P.zero (.inl j) p ∧
       gafCircleMarker P j (F p) = ρ j.1 * P.circle.cutoff j.1 p := fun _ _ => ⟨rfl, rfl⟩
-  -- the cutoff vanishes off its domain
   have hζU : ∀ (j : P.circle.finite_centres.toFinset) p, p ∉ ball j.1 (200 * ρ j.1) →
       P.circle.cutoff j.1 p = 0 := by
     intro j p hp
     by_contra h
     exact hp (cgpMarkerCutoff_ne_zero P.toLocalChartFamily hΔ0 (.inl j) p h)
-  -- comparability (FC26 (AS))
   have hcomp : ∀ (j : P.circle.finite_centres.toFinset) p, 0 < P.circle.cutoff j.1 p →
       3 / 4 * ρ j.1 ≤ ρ p ∧ ρ p ≤ 5 / 4 * ρ j.1 := by
     intro j p hpos
@@ -175,7 +141,6 @@ theorem gaf02_stageOne_sourceCutoff
     change 3 * ρ j.1 / 4 ≤ ρ p at h1
     change ρ p ≤ 5 * ρ j.1 / 4 at h2
     constructor <;> linarith
-  -- the plateau over `|η| < 6`
   have hplateau : ∀ (j : P.circle.finite_centres.toFinset) p, p ∈ ball j.1 (200 * ρ j.1) →
       ‖cgpCoord P.toLocalChartFamily P.zero (.inl j) p‖ < 6 → P.circle.cutoff j.1 p = 1 := by
     intro j p hp hη
@@ -188,7 +153,6 @@ theorem gaf02_stageOne_sourceCutoff
     have h8 : (circleCutoffBump_LC87 : ContDiffBump (0 : ℝ²)).rIn = 8 := rfl
     rw [h8]
     exact le_of_lt (lt_trans hη (by norm_num))
-  -- the multiplicity
   have hcount : ∀ p, (Finset.univ.filter fun j : P.circle.finite_centres.toFinset =>
       0 < P.circle.cutoff j.1 p).card ≤ gafMultiplicity := by
     intro p

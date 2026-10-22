@@ -13,7 +13,6 @@ namespace DifferentialGeometry.Analysis.Integration
 
 variable {α ι : Type*} {m : MeasurableSpace α} {μ : Measure α}
 
-
 theorem unifIntegrable_one_of_eLpNorm_bdd {f : ι → α → ℝ} {p : ℝ}
     (hp : 1 < p) (hf : ∀ i, AEStronglyMeasurable (f i) μ)
     {C : ℝ≥0∞} (hC : C ≠ ⊤) (hbound : ∀ i, eLpNorm (f i) (ENNReal.ofReal p) μ ≤ C) :
@@ -36,7 +35,6 @@ theorem unifIntegrable_one_of_eLpNorm_bdd {f : ι → α → ℝ} {p : ℝ}
       mul_le_mul_left ((eLpNorm_restrict_le _ _ _ _).trans (hbound i)) _
     _ ≤ C * d ^ (1 - 1 / p) :=
       mul_le_mul_right (ENNReal.rpow_le_rpow hμs ha.le) C
-
 
 theorem tendsto_integral_sq_mul_log_sq_of_eLpNorm_bdd [IsFiniteMeasure μ]
     {q : ℝ} (hq : 2 < q) {f : ℕ → α → ℝ} {u : α → ℝ}

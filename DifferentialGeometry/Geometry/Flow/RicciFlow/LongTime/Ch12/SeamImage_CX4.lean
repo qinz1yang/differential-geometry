@@ -2,30 +2,15 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCutGeometry
 
 set_option autoImplicit false
 
-/-!
-# The stage/range adapter for `LateCutFamily.seam_image`
-
-Source contract: `review-CH12-R1.md`, section 7.2, at commit `4230848283`.
-The sole stage equality is directed from `postStage` to the regular slice. A
-pointwise equality is proved in the slice carrier before ranges are compared.
-The optional torus reparametrisation acts on the cusp side of that equality.
-
-The assembly lemmas take the prospective fields separately: they do not require
-an already constructed `LateCutFamily`, or assume its `seam_image` field.
--/
-
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.Geometry.Hyperbolic GC.Endpoint GC.Topology Set
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology Set
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u v
 
-/-- Compare ranges after a specified type equality, allowing a change of source
-parameter. No topological identification of the target types is substituted for
-the equality `hXY`. -/
 theorem range_cast_eq_of_pointwise_CX4 {X Y : Type u} {A : Type v}
     (hXY : X = Y) (f : A → X) (g : A → Y) (e : A ≃ A)
     (hpoint : ∀ x, cast hXY (f (e x)) = g x) :
@@ -37,8 +22,6 @@ theorem range_cast_eq_of_pointwise_CX4 {X Y : Type u} {A : Type v}
   · rintro ⟨x, rfl⟩
     exact ⟨e x, hpoint x⟩
 
-/-- Package an equality of transported ranges as the heterogeneous equality of
-the original ranges. All elimination of target-type equality is localized here. -/
 theorem heq_range_of_cast_range_eq_CX4 {X Y : Type u} {A : Type v}
     (hXY : X = Y) (f : A → X) (g : A → Y)
     (hrange : range (fun x => cast hXY (f x)) = range g) :
@@ -47,21 +30,17 @@ theorem heq_range_of_cast_range_eq_CX4 {X Y : Type u} {A : Type v}
   exact heq_of_eq hrange
 
 variable {P : OrientedThreeStage.{u}} {g : P.Metric}
-  {F : GC.Interface.RawSurgery P g}
+  {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
 
-/-- The frozen direction `e_j : postStage(t_j) = stage(slices j)`. -/
 theorem postStage_eq_sliceStage_CX4 (s : RegularSlice F.observation) :
     postStage F.observation s.time = s.stage :=
   postStage_regularSlice F.observation s
 
-/-- Cast points along the frozen stage equality, from the post-surgery carrier
-to the regular-slice carrier. -/
 def sliceCast_CX4 (s : RegularSlice F.observation) :
     (postStage F.observation s.time).Carrier → s.stage.Carrier :=
   cast (congrArg (fun Q : OrientedThreeStage.{u} => Q.Carrier)
     (postStage_eq_sliceStage_CX4 s))
 
-/-- Range equality in the actual slice carrier, retaining the parametrised maps. -/
 theorem sliceRange_of_pointwise_CX4 (s : RegularSlice F.observation)
     (f : Torus → (postStage F.observation s.time).Carrier)
     (seam : Torus → s.stage.Carrier) (e : Torus ≃ Torus)
@@ -69,8 +48,6 @@ theorem sliceRange_of_pointwise_CX4 (s : RegularSlice F.observation)
     range (fun x => sliceCast_CX4 s (f x)) = range seam :=
   range_cast_eq_of_pointwise_CX4 _ f seam e hpoint
 
-/-- The generic regular-slice adapter: first compare transported ranges, then
-return `HEq` of the untransported ranges. -/
 theorem sliceRange_heq_of_pointwise_CX4 (s : RegularSlice F.observation)
     (f : Torus → (postStage F.observation s.time).Carrier)
     (seam : Torus → s.stage.Carrier) (e : Torus ≃ Torus)
@@ -79,7 +56,6 @@ theorem sliceRange_heq_of_pointwise_CX4 (s : RegularSlice F.observation)
   heq_range_of_cast_range_eq_CX4 _ f seam
     (sliceRange_of_pointwise_CX4 s f seam e hpoint)
 
-/-- The homogeneous range equality for a core cusp and a decomposition seam. -/
 theorem seamRange_of_pointwise_CX4 {K : ℕ}
     (cores : PersistentHyperbolicCores F K) (s : RegularSlice F.observation)
     (ht : cores.start ≤ s.time) (i : Fin cores.count)
@@ -96,8 +72,6 @@ theorem seamRange_of_pointwise_CX4 {K : ℕ}
           (D.reconstructionAtlas.torusInPrime D.reconstruction b x).val) :=
   sliceRange_of_pointwise_CX4 s _ _ e hpoint
 
-/-- Direct adapter for one entry of the prospective `LateCutFamily.seam_image`
-field. Choose `e := Equiv.refl Torus` when no reparametrisation is needed. -/
 theorem seamImage_of_pointwise_CX4 {K : ℕ}
     (cores : PersistentHyperbolicCores F K) (s : RegularSlice F.observation)
     (ht : cores.start ≤ s.time) (i : Fin cores.count)
@@ -114,8 +88,6 @@ theorem seamImage_of_pointwise_CX4 {K : ℕ}
   heq_range_of_cast_range_eq_CX4 _ _ _
     (seamRange_of_pointwise_CX4 cores s ht i T q C D b e hpoint)
 
-/-- Family version with exactly the binders, port lookup, and conclusion of
-`LateCutFamily.seam_image`. This can fill that field during A09 assembly. -/
 theorem seamImageFamily_of_pointwise_CX4 {K : ℕ}
     (slices : ℕ → RegularSlice F.observation)
     (cores : PersistentHyperbolicCores F (K + 4))
@@ -148,4 +120,4 @@ theorem seamImageFamily_of_pointwise_CX4 {K : ℕ}
     (port j hj ⟨C, b⟩).2 C (decomposition j C) b (reparam j hj C b)
     (hpoint j hj C b)
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

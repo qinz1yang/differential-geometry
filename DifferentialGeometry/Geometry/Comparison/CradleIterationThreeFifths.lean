@@ -2,8 +2,6 @@ import DifferentialGeometry.Geometry.Comparison.CradleSideLimitThreeFifths
 
 set_option autoImplicit false
 
-
-
 open Set Real
 
 namespace DifferentialGeometry.Geometry.Comparison.Toponogov

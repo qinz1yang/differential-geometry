@@ -10,7 +10,7 @@ noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Topology.Manifold GC.Endpoint Bundle Set
+open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Topology.ThreeManifold Bundle Set
 open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -27,7 +27,7 @@ theorem exists_collar_localization_of_distanceToBoundary_le
     {g : SmoothRiemannianMetric W.model W.Carrier} {δ : ℝ}
     (B : NearlyCuspidalBoundary W g (K + 4) δ) (hδ : δ ≤ 1 / 10000)
     (p : W.Carrier) (hp : distanceToBoundary W g p ≤ ENNReal.ofReal 10) :
-    ∃ (i : Fin B.count) (y : Torus),
+    ∃ (i : Fin B.count) (y : Topology.Torus),
       (B.collar i).toFun (y, halfZero) ∈ W.model.boundary W.Carrier ∧
       (B.collar i).toFun (y, halfZero) ∈ B.component i ∧
       riemannianEDistOf g p ((B.collar i).toFun (y, halfZero)) < ENNReal.ofReal 11 ∧
@@ -43,7 +43,7 @@ theorem exists_collar_localization_of_distanceToBoundary_le
     rw [B.covers]
     exact b.property
   obtain ⟨i, hi⟩ := Set.mem_iUnion.mp hbcover
-  have hrange : b.val ∈ Set.range (fun y : Torus => (B.collar i).toFun (y, halfZero)) := by
+  have hrange : b.val ∈ Set.range (fun y : Topology.Torus => (B.collar i).toFun (y, halfZero)) := by
     rwa [(B.collar i).boundary_image]
   obtain ⟨y, hy⟩ := hrange
   let e := B.collar i

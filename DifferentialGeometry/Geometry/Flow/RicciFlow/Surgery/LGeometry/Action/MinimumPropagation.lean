@@ -7,16 +7,17 @@ import DifferentialGeometry.Analysis.Calculus.UpperSupport.Propagation
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.C1Attainment
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.IndexEstimate
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.SpatialMinimum
+
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter _root_.MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman
 open scoped _root_.Manifold ContDiff _root_.Topology Interval BigOperators
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 
@@ -235,9 +236,9 @@ private theorem exists_constant_tail_extension_action_le
         _ = _ := by simp only [Finset.sum_add_distrib, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
     exact hsum.trans_le (add_le_add le_rfl htailBound)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe uMinExtend
 
@@ -297,9 +298,9 @@ private theorem exists_spatial_action_minimum_le_of_constant_tail
     apply hmL.trans
     simpa only [L, hsum] using hbetaSum
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 
@@ -414,9 +415,9 @@ private theorem tail_truncation_action_ge
   rw [hsum]
   linarith
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe uMinBounds
 
@@ -475,9 +476,9 @@ private theorem spatial_action_minimum_clock_bounds
   rw [hsumw] at hbound
   exact (sub_le_sub_right hmvA _).trans hbound
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 
@@ -523,9 +524,9 @@ private theorem exists_scalar_ceiling_on_clock_interval
   change metricScalarAt (S.base.metric (T - r ^ 2)) x ≤ C at hbound
   rwa [hmetric] at hbound
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe uMinCont
 
@@ -594,9 +595,9 @@ private theorem continuousOn_spatial_action_minimum
     (Eventually.of_forall (fun w => dist_nonneg))
     (by filter_upwards [self_mem_nhdsWithin] with w hw; exact hdist v w hv hw)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe uMinCost
 
@@ -629,9 +630,9 @@ private theorem regularizedCost_eq_and_le_of_spatial_action_minimum
       (Set.not_nonempty_iff_eq_empty.mp hne)]
     exact le_top
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe uMinExists
 
@@ -702,9 +703,9 @@ theorem exists_continuous_spatial_regularizedCost_minimum
   exact ⟨q, hmem, regularizedCost_eq_and_le_of_spatial_action_minimum H first last hle
     T B u v hupper (hfloor v hv) p q (f v) hmem hminimum⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 
 universe u
 
@@ -788,9 +789,9 @@ private theorem TerminalLimitMetric.exists_constant_incoming_action_le
   rw [intervalIntegral.integral_congr_ae_restrict hlag]
   exact hle.trans_eq hpolyEq
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe uEventUpper
 
@@ -842,9 +843,9 @@ private theorem exists_event_prefix_action_le
       simpa only [Aold, H.stageRegularizedAction_castSucc] using hbound
     linarith
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 
@@ -879,9 +880,9 @@ private theorem action_ge_spatial_minimum_at_event
   have hnewLower := hmin _ Anew hnew
   linarith
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe uEventLimit
 
@@ -987,9 +988,9 @@ private theorem exists_spatial_minimum_tendsto_at_regular_event_from_old_side
   refine ⟨d, hkd, C, m, ?_, hlimit, hm⟩
   exact dite_eq_right (by simp : k ∉ Ioc k d)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe uEventContinuous
 
@@ -1056,9 +1057,9 @@ private theorem continuousOn_spatial_minimum_at_event_of_tendsto
     filter_upwards [self_mem_nhdsWithin, nhdsWithin_le_nhds (Ioi_mem_nhds haw)] with r hr har
     exact ⟨har.le, hr.2⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe uEventCostLimit
 
@@ -1138,9 +1139,9 @@ theorem exists_continuous_spatial_regularizedCost_minimum_of_regularCrossing
   · intro w hw
     simpa only [hmk] using hminima w hw
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u uSupport uPropagation uEventPropagation uTargetSlice
 
@@ -1870,4 +1871,4 @@ theorem exists_spatial_regularizedCost_minimum_lt_three_mul
   have hmul := mul_nonneg hw.le (sub_nonneg.mpr (not_lt.mp h))
   nlinarith only [hneg, hmul]
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

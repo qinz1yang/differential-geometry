@@ -52,7 +52,6 @@ theorem slice_add (f g : timeL2 X T) (a b : ℝ) (ha : 0 ≤ a) (hbT : b ≤ T) 
     ae_add_right_timeMeasure ha hbT (Lp.coeFn_add f g)] with t hfg hf hg hadd hshift
   simpa only [hfg, hadd, hf, hg, Pi.add_apply] using hshift
 
-
 omit [CompleteSpace X] in
 theorem slice_compLpL {Y : Type*} [NormedAddCommGroup Y] [NormedSpace ℝ Y] (L : X →L[ℝ] Y) (f : timeL2 X T)
     (a b : ℝ) (ha : 0 ≤ a) (hbT : b ≤ T) :
@@ -65,7 +64,6 @@ theorem slice_compLpL {Y : Type*} [NormedAddCommGroup Y] [NormedSpace ℝ Y] (L 
     ae_add_right_timeMeasure ha hbT (L.coeFn_compLpL (p := 2) (μ := timeMeasure T) f)]
     with t hslice hL hf hshift
   simpa only [hslice, hL, hf] using hshift
-
 
 end timeL2
 
@@ -123,7 +121,6 @@ theorem slice_toFunL2 (u : timeH1 X T) (c d : ℝ) (hc : 0 ≤ c) (hdT : d ≤ T
   change (u.slice c d hc hdT).toFunL2 t = (u.slice c d hc hdT).toFun t at hs
   change u.toFunL2 (c + t) = u.toFun (c + t) at hu
   rw [hs, hf, add_comm t c, hu, slice_toFun u c d hc hdT ht]
-
 
 end timeH1
 

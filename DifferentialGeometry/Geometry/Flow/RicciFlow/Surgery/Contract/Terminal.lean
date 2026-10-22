@@ -21,7 +21,7 @@ open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Topology
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -380,7 +380,6 @@ theorem not_nonempty_globalStepInputs_of_not_endInput
   obtain ⟨G⟩ := hF
   exact h ⟨G.endInput⟩
 
-
 def GlobalStepConclusion (p : CutoffParameters) (τ ε d : ℝ) (k : ℕ) (a₀ : ℝ)
     (DiscardedCutOpen : Type u → Prop)
     (inputs : GlobalStepInputs.{u} p τ ε d k DiscardedCutOpen) : Prop :=
@@ -411,7 +410,6 @@ theorem GlobalStepConclusion.scale_positive
   obtain ⟨hstar, hpos, hlt, _⟩ := h
   exact ⟨hstar, hpos, hlt⟩
 
-
 theorem nonempty_globalStepInputs_falseDiscard_iff (p : CutoffParameters) (τ ε d : ℝ)
     (k : ℕ) :
     Nonempty (GlobalStepInputs.{u} p τ ε d k fun _ => False) ↔
@@ -429,4 +427,4 @@ theorem nonempty_globalStepInputs_falseDiscard_iff (p : CutoffParameters) (τ ε
              cylinderInput := hcylinder
              protectInput := hprotect }⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

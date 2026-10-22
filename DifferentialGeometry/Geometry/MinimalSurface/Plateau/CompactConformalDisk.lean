@@ -8,14 +8,6 @@ import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SelectedConformalDis
 import DifferentialGeometry.Geometry.Measure.Area.SpanningComponent
 import DifferentialGeometry.Topology.LoopSpace.RegularDerivativeBounds
 
-
-
-
-
-
-
-
-
 noncomputable section
 
 open Bundle Manifold DifferentialGeometry ContinuousMap
@@ -27,10 +19,6 @@ namespace DifferentialGeometry.Geometry
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
   [CompactSpace M] [T3Space M]
-
-
-
-
 
 theorem selectedMorreyDisk_conformal_output_of_compact
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (hd : Module.finrank ℝ E = 3)
@@ -51,10 +39,6 @@ theorem selectedMorreyDisk_conformal_output_of_compact
     γ.val.val hγ
     (spanningDiskCompetitors_nonempty_of_compact g γ.property.choose_spec γ.val.property)
   exact ⟨v, σ, U, hid, harea, hconf, hconf.area_eq_leastSpanningArea hγ.smooth⟩
-
-
-
-
 
 theorem exists_conformalMinimizingDisk_of_compact
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (hd : Module.finrank ℝ E = 3)
@@ -78,6 +62,5 @@ theorem exists_conformalMinimizingDisk_of_compact
   obtain ⟨u, σ, U, _, _, hu⟩ := hq.exists_conformal_minimizing_disk
     (g.restrictOpen N) hd hγN ⟨Q, hQ⟩
   exact ⟨_, σ, _, hu.component_inclusion g γ⟩
-
 
 end DifferentialGeometry.Geometry

@@ -14,7 +14,7 @@ open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Curva
 open DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff BigOperators
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {X : Type*} [TopologicalSpace X] [ChartedSpace ThreeSpace X]
   [IsManifold ThreeModel ∞ X] [T2Space X]
@@ -88,10 +88,9 @@ theorem exists_pos_inFixedHamiltonIveyRegion_and_scalar_lower_bound
   exact ⟨a,ha,fun x => (inFixedHamiltonIveyRegion_iff_mem_fixedHamiltonIveyRegion g a x).mpr
     (hbound x).1,fun x => (hbound x).2⟩
 
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Surgery.Topology
 
@@ -123,11 +122,11 @@ theorem exists_admissiblePinchingFunction_phiAlmostNonnegative_of_fixedHamiltonI
       (S.base.metric t) x⟩) ≤ Phi (S.scalar t x) at hb
   linarith
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 open DifferentialGeometry.Analysis.Convex
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -255,12 +254,12 @@ theorem IncomingSlab.fixedHamiltonIveyRegion_and_scalar_lower (G : P.IncomingSla
 
 end OrientedThreeStage
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open Bundle Manifold Filter
 open scoped Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 
 universe u
 variable {P : OrientedThreeStage.{u}} {a s : ℝ} {G : P.IncomingSlab a s}
@@ -298,9 +297,9 @@ theorem TerminalLimitMetric.fixedHamiltonIveyRegion_and_scalar_lower
     filter_upwards [Ioo_mem_nhdsLT G.lt] with t ht
     exact (hincoming t ⟨ht.1.le, ht.2⟩ x.1).2
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.MetricCutCapEvent
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.MetricCutCapEvent
 
 universe u
 variable {P Q : OrientedThreeStage.{u}} {a s : ℝ}
@@ -330,9 +329,9 @@ theorem fixedHamiltonIveyRegion_and_scalar_lower_of_preservation
       hpreserve _ (div_nonpos_of_nonpos_of_nonneg (by norm_num) hAs.le)
         (fun y => (hterminal y).2) x⟩⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.MetricCutCapEvent
+end DifferentialGeometry.RicciFlow.Surgery.Topology.MetricCutCapEvent
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.GeometricCutoffRecord
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord
 
 universe u
 variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffParameters}
@@ -357,9 +356,9 @@ theorem fixedHamiltonIveyRegion_and_scalar_lower_output_of_incoming
     (H.event i).fixedHamiltonIveyRegion_and_scalar_lower_of_preservation
       G.curvature_preserving G.scalar_preserving hA hincoming
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.GeometricCutoffRecord
+end DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 
@@ -513,7 +512,6 @@ theorem fixedHamiltonIveyRegion_and_scalar_lower_of_preservation :
         a₀ + H.time i.succ := by rw [add_right_comm a₀, add_sub_assoc, sub_self, add_zero]
     simpa only [heq] using hterm
 
-
 end
 
 variable (H : ObservedHistory.{u}) {parameters : CutoffParameters}
@@ -535,9 +533,9 @@ theorem fixedHamiltonIveyRegion_and_scalar_lower :
     (fun i => (records i).curvature_preserving) (fun i => (records i).scalar_preserving)
     ha₀ hfixed hscalar
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Surgery.Topology
 open DifferentialGeometry.Geometry.Curvature.DimensionThree
@@ -627,8 +625,7 @@ theorem exists_admissiblePinchingFunction_for_observedHistories
     hbound H (fun i => (records i).curvature_preserving)
       (fun i => (records i).scalar_preserving) hfixed hscalar⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
-
+end DifferentialGeometry.RicciFlow.Perelman
 
 set_option autoImplicit false
 noncomputable section
@@ -636,7 +633,7 @@ open Set Manifold
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.InitialIdentification
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.InitialIdentification
 
 universe u
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {H : ObservedHistory.{u}}
@@ -662,10 +659,9 @@ theorem fixedHamiltonIveyRegion_and_scalar_lower_bound
     erw [← (hcurv x).1]
     exact hlower x
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.InitialIdentification
+end DifferentialGeometry.RicciFlow.Surgery.Topology.InitialIdentification
 
-
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -678,8 +674,7 @@ theorem exists_pos_fixedHamiltonIveyRegion_for_identified_histories
   obtain ⟨a, ha, hfixed, hlower⟩ := exists_pos_inFixedHamiltonIveyRegion_and_scalar_lower_bound g
   exact ⟨a, ha, fun H A => A.fixedHamiltonIveyRegion_and_scalar_lower_bound hfixed hlower⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 set_option autoImplicit false
 noncomputable section
@@ -687,7 +682,7 @@ open Set
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Surgery.Topology
 universe u
@@ -737,4 +732,4 @@ theorem exists_admissiblePinchingFunction_for_identified_incomingSlabs
     simpa only [show a₀ + H.time last + t - H.time last = a₀ + t by ring] using
       (hfuture t ht x).1
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

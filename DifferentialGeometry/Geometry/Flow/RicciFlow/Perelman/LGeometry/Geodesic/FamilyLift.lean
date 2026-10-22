@@ -3,7 +3,7 @@ import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.FamilyLift
 import DifferentialGeometry.Geometry.Curve.VelocityFamily
 
 noncomputable section
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 open Set Bundle Filter
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff _root_.Topology
@@ -100,4 +100,4 @@ theorem exists_lRegularizedGeodesicFamily_lift_to_time
   · rw [hpointβ, hvelocityβ]
     exact hphase a (hUU₀ ha)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

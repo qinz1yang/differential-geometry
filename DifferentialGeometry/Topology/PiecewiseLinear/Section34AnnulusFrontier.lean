@@ -84,7 +84,6 @@ theorem IsAnnulusOn.frontier_eq_ends {M : Type*} [TopologicalSpace M] [T2Space M
   simpa only [g, image_image, h₀, h₁] using
     frontier_range_cylinder_eq (E := EuclideanSpace ℝ (Fin 2)) g hg hi
 
-
 theorem IsAnnulusOn.ends_disjoint_interior_of_inter {M : Type*}
     [TopologicalSpace M] [T2Space M] {A A₀ A₁ S T : Set M}
     [ChartedSpace (EuclideanSpace ℝ (Fin 2)) S]
@@ -103,7 +102,6 @@ theorem IsAnnulusOn.ends_disjoint_interior_of_inter {M : Type*}
     rw [hfront]
     exact hx
   exact hxfront.2 (hint hxT)
-
 
 theorem IsAnnulusOn.disjoint_ends_of_subset {M : Type*}
     [TopologicalSpace M] [T2Space M] [ChartedSpace (EuclideanSpace ℝ (Fin 2)) M]

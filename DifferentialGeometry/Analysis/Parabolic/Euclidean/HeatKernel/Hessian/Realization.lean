@@ -8,7 +8,6 @@ import Mathlib.Analysis.Fourier.Convolution
 import Mathlib.Analysis.Distribution.SchwartzSpace.Fourier
 import Mathlib.MeasureTheory.Function.L2Space
 
-
 noncomputable section
 
 open Complex MeasureTheory Real Set

@@ -6,35 +6,18 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6NativeFlowNC
 
 set_option autoImplicit false
 
-/-!
-# G2：hPlN′ 的 (b) ray neck 子句（O-CH11-NATIVE-RAYNECK，后缀 `_C11SP`）
-
-路线（lead 01:0x 批准 (a)）：不 recenter traced region（G47 常数刚性），而在 `x_i = Phi.map i (ray v)`
-处直接用 G47 的 witness，并以 **near-minimizer G33 孪生** 排除其 cap alternative：
-`x_i` 与 G56 实段内点 `γ_i v` 的 scaled 距离 → 0（`tendsto_edist_map_zero` + ambient quadratic
-control，由 `M` 的 canonical domain 支付），scalar 收敛（`pointedScalar_tendsto_*`）给比值与双端 gap。
-
-* `alternative_eq_neck_of_near_minimizing_C11SP`（PROVED）：near-minimizer G33。
-* `slice_traced_of_near_segment_C11SP`（PROVED）：G47 + near-G33 ⇒ slice 顶层 traced region
-  （scaled 段数据，任意 HEq 表示的 stage / metric）。
-* `rayNeck_of_segment_C11SP`（PROVISIONAL[hseg, hbr, hQnr]）：ray neck 子句。
-  `hseg` = G56 `exists_stage_escape_scalar_ray_CXSP` 的段输出沿 `Phi` 的指标；`hbr` = 每个 `t'` 是
-  RegularSlice 时刻 + G1 精确桥合同 `SliceTowerTraceAt_C11SP`（`idx' = ⌈t'⌉` 时由 G1 PROVED）；
-  `hQnr` = `nr(t')⁻² ≤ Q`（native 尺度）。Phi 近等距 / scalar 收敛**不是** binder（由 `M` 证）。
--/
-
 noncomputable section
 
 open Set Filter Bundle
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open GC.GeneralFlow
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 variable {M : Type*} [TopologicalSpace M] [T2Space M]
   [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
@@ -42,7 +25,6 @@ variable {M : Type*} [TopologicalSpace M] [T2Space M]
 
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace in
-/-- G33 private band 引理的逐字孪生。 -/
 theorem minimizer_mem_boundary_neck_band_C11SP
     (nk : SpatialNeck g eps v) (heps : eps < 1 / 20000)
     {K : Set M}
@@ -107,7 +89,6 @@ theorem coneAccuracy_lt_twenty_thousandth_C11SP :
 variable [SigmaCompactSpace M] {C1 C2 : ℝ} {x : M}
 
 omit [T2Space M] [SigmaCompactSpace M] in
-/-- cap core 的内部包含 `x` 的 `1/√R(x)` 球：tube（含 core frontier）距 `x` 至少 `10000/√R(x)`。 -/
 theorem SpatialLocalCap.ball_subset_interior_core_C11SP {U : Set M}
     (data : SpatialLocalCap g eps x U)
     (deep : ∀ y ∈ data.tube, 10000 / Real.sqrt (metricScalarAt g x) ≤ metricDistance g x y)
@@ -142,7 +123,6 @@ theorem SpatialLocalCap.ball_subset_interior_core_C11SP {U : Set M}
   exact hconn.subset_left_of_subset_union isOpen_interior isClosed_closure.isOpen_compl
     (disjoint_compl_right.mono_left interior_subset_closure) hsub ⟨x, hxB, data.center_inside⟩
 
-/-- **near-minimizer G33 孪生**：`x` 只需 `1/√R(x)`-靠近最短段内点 `gamma t`。 -/
 theorem SpatialCanonicalWitness.alternative_eq_neck_of_near_minimizing_C11SP
     (W : SpatialCanonicalWitness g eps C1 C2 x)
     (hW : W.capTubeHasNeckChart eps) (heps : eps ≤ coneAccuracy)
@@ -238,7 +218,6 @@ theorem SpatialCanonicalWitness.alternative_eq_neck_of_near_minimizing_C11SP
         ENNReal.ofReal (112 / Real.sqrt (metricScalarAt g v)) := by
       exact hbound.trans (ENNReal.ofReal_le_ofReal
         (div_le_div_of_nonneg_right (by nlinarith) (Real.sqrt_nonneg _)))
-    -- `R(x) ≤ 4 R(v)` ⇒ `1/√R(v) ≤ 2/√R(x)`。
     have hxv : Real.sqrt (metricScalarAt g x) ≤ 2 * Real.sqrt (metricScalarAt g v) := by
       have h4 : metricScalarAt g x ≤ 4 * metricScalarAt g v := by linarith
       calc Real.sqrt (metricScalarAt g x) ≤ Real.sqrt (4 * metricScalarAt g v) :=
@@ -273,11 +252,11 @@ theorem SpatialCanonicalWitness.alternative_eq_neck_of_near_minimizing_C11SP
       exact this
     norm_num at this
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -285,7 +264,6 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
-/-- scaled 单位速度段在 unscaled metric 下的 `√c` 重参数化。 -/
 theorem edist_reparam_of_scaled_C11SP {Z : OrientedThreeStage.{u}} (h : Z.Metric)
     {c : ℝ} (hc : 0 < c) (gamma : ℝ → Z.Carrier) {L : ℝ}
     (hmin : ∀ a ∈ Icc (0 : ℝ) L, ∀ b ∈ Icc (0 : ℝ) L,
@@ -304,12 +282,10 @@ theorem edist_reparam_of_scaled_C11SP {Z : OrientedThreeStage.{u}} (h : Z.Metric
   rw [edistOf_scale, ← mul_sub, abs_mul, abs_of_pos hsc, ENNReal.ofReal_mul hsc.le] at h1
   exact (ENNReal.mul_right_inj (ENNReal.ofReal_pos.mpr hsc).ne' ENNReal.ofReal_ne_top).mp h1
 
-/-- **G2b（PROVED）**：G47 的 witness 在 near-minimizer 点上是 neck ⇒ slice 顶层 traced region。
-stage / metric 以任意 HEq 表示给出（供 G1 桥使用），段数据是 scaled（因子 `c`）单位速度。 -/
 theorem slice_traced_of_near_segment_C11SP
     {P : OrientedThreeStage.{u}} {g : P.Metric}
     {pBase : CutoffParameters} {Γf : ClosedBirthConstants} {C1 C2 : ℝ}
-    (S : PreparedSpatialChain pBase Γf P g) (F : GC.Interface.RawSurgery P g)
+    (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (hTower : F.tower = S.tower) (q : CutoffParameters)
     (hdiag : ∀ t : ℝ, 0 ≤ t → q.neckRadius t = (chainDiagonal_C11A S).neckRadius t)
     (hC1 : C1ceil_C11SC.{u} Γf ≤ C1) (hC2 : C2ceil_C11SC.{u} Γf ≤ C2) :
@@ -364,14 +340,12 @@ theorem slice_traced_of_near_segment_C11SP
     (by rw [hgL]; exact hright)
   exact hneck nk hnk yt hyt
 
-
 section Convergence
 
 variable {X : PointedRiemannianSeq.{u, 0, 0} ThreeModel}
   {L : PointedRiemannianManifold.{u, 0, 0} ThreeModel} {σ : ℕ → ℕ}
   {Φ : PointedRiemannianConvergenceMaps X L σ}
 
-/-- canonical domain 的 metric convergence ⇒ 映射的度量上界（`PointedSegmentNecks` 的同款推导）。 -/
 theorem metric_upper_of_canonical_C11SP (M : MetricConvergenceData Φ)
     (hcanonical : ∀ n, M.domain n = CanonicalMetricCompactness.canonicalSourceData Φ n) :
     ∀ K : Set L.M, IsCompact K → ∀ D : ℝ, 1 < D → ∀ᶠ n in atTop,
@@ -395,7 +369,6 @@ theorem metric_upper_of_canonical_C11SP (M : MetricConvergenceData Φ)
     (D ^ 2 - 1) * L.metric.inner y w w at hh
   nlinarith
 
-/-- 映射的极限点与逆像收敛到它的源点：scaled 距离 → 0。 -/
 theorem tendsto_edist_map_of_inverse_C11SP (M : MetricConvergenceData Φ)
     (hcanonical : ∀ n, M.domain n = CanonicalMetricCompactness.canonicalSourceData Φ n)
     {x : L.M} (y : ∀ n, (X.obj (σ n)).M) (hy : ∀ᶠ n in atTop, y n ∈ Φ.target n)
@@ -414,7 +387,6 @@ theorem tendsto_edist_map_of_inverse_C11SP (M : MetricConvergenceData Φ)
 
 end Convergence
 
-/-- 主体的单点代数：scaled 收敛数据给出 G2b 的五个点条件（unscaled 形）。 -/
 theorem near_conditions_of_scaled_C11SP {C2 Q Rx Rg Rg0 Rgl c0 Lv : ℝ} (hQ : 0 < Q)
     (hL : max 2 (|C2| * (|c0| + 1) + 1) < Lv)
     (hx : Rx / Q ∈ Ioo (Lv - 1 / 2) (Lv + 1 / 2)) (hg : Rg / Q ∈ Ioo (Lv - 1 / 2) (Lv + 1 / 2))
@@ -454,13 +426,10 @@ theorem near_conditions_of_scaled_C11SP {C2 Q Rx Rg Rg0 Rgl c0 Lv : ℝ} (hQ : 0
   · rw [hRx, hRgl]
     nlinarith
 
-/-- **G2（PROVISIONAL[hseg, hbr, hQnr]）**：hPlN′ / hneckRay 的 ray neck 子句。
-`hseg` = (`ell γ hell hmin hstay hconv hhigh`)：G56 `exists_stage_escape_scalar_ray_CXSP`
-的段输出沿 `Phi` 的指标；`hbr` = `t i` 为 RegularSlice 时刻 + G1 桥合同；`hQnr` = `nr⁻² ≤ Q`。 -/
 theorem rayNeck_of_segment_C11SP
     {P : OrientedThreeStage.{u}} {g : P.Metric}
     {pBase : CutoffParameters} {Γf : ClosedBirthConstants} {C1 C2 : ℝ}
-    (S : PreparedSpatialChain pBase Γf P g) (F : GC.Interface.RawSurgery P g)
+    (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (hTower : F.tower = S.tower) (q : CutoffParameters)
     (hdiag : ∀ t : ℝ, 0 ≤ t → q.neckRadius t = (chainDiagonal_C11A S).neckRadius t)
     (hC1 : C1ceil_C11SC.{u} Γf ≤ C1) (hC2 : C2ceil_C11SC.{u} Γf ≤ C2)
@@ -592,17 +561,13 @@ theorem rayNeck_of_segment_C11SP
       (Phi.map n (ray v)) (cast_heq _ _) _ _ _ (fun xt hxt => key xt (hxt.trans (cast_heq _ _)))
   exact htimes'.eventually hev
 
-
-/-- **G2 consumer（PROVISIONAL[hPlSeg]）**：NATIVE-NJ G4 的 `hPlN′` 退为 (a) 分量 + 本车道的段 / slice 数据。
-`hPlSeg` = `hPlN′` 的 (a) 分量（十条 + 第一层数据 + canonical，逐字）∧ `r' < nr(t')` ∧ slices + G1 桥合同
-∧ G56 段数据沿 `Phi` 的指标；(b) ray neck 子句由 `rayNeck_of_segment_C11SP` 支付。 -/
 theorem hPlN'_of_PlSeg_C11SP
     (P : OrientedThreeStage.{u}) (g : P.Metric)
     (hPlSeg :
       ∃ ε₀ : ℝ, 0 < ε₀ ∧
         ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
           {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
-          (S : PreparedSpatialChain pBase Γf P g) (F : GC.Interface.RawSurgery P g)
+          (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
           (q : CutoffParameters), F.tower = S.tower →
           (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
             q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
@@ -695,7 +660,7 @@ theorem hPlN'_of_PlSeg_C11SP
       ∃ ε₀ : ℝ, 0 < ε₀ ∧
         ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
           {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
-          (S : PreparedSpatialChain pBase Γf P g) (F : GC.Interface.RawSurgery P g)
+          (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
           (q : CutoffParameters), F.tower = S.tower →
           (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
             q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
@@ -809,14 +774,13 @@ theorem hPlN'_of_PlSeg_C11SP
     ht' Q hQ hQnr sl hsl hbr f hf Pl Phi M hcan hrho ray hten.2.2.2.2.2.2.2.2.1 ell γ hell hmin
     hstay hconv hhigh
 
-/-- consumer：`hPlSeg` ⇒ `hnzero`（经 NATIVE-NJ G4 `native_hnzero_of_PlData_C11SP`）。 -/
 theorem native_hnzero_of_PlSeg_C11SP
     (P : OrientedThreeStage.{u}) (g : P.Metric)
     (hPlSeg :
       ∃ ε₀ : ℝ, 0 < ε₀ ∧
         ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
           {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
-          (S : PreparedSpatialChain pBase Γf P g) (F : GC.Interface.RawSurgery P g)
+          (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
           (q : CutoffParameters), F.tower = S.tower →
           (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
             q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
@@ -909,7 +873,7 @@ theorem native_hnzero_of_PlSeg_C11SP
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
         {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
-        (S : PreparedSpatialChain pBase Γf P g) (F : GC.Interface.RawSurgery P g)
+        (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
         (q : CutoffParameters), F.tower = S.tower →
         (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
           q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
@@ -938,6 +902,6 @@ theorem native_hnzero_of_PlSeg_C11SP
       False :=
   native_hnzero_of_PlData_C11SP P g (hPlN'_of_PlSeg_C11SP P g hPlSeg)
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime
 
 end

@@ -5,15 +5,6 @@ import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 import Mathlib.Analysis.Calculus.Deriv.Pow
 
-/-!
-# The rounded height `(x, t) ↦ f x + t²` (SF6, step 2)
-
-For `f` smooth on an open set `W` of a manifold, the function `G (x, t) = f x + t²` on `W × ℝ` is
-smooth, with differential `(v, τ) ↦ df(v) + 2 t τ`.  At a point of a level `G = c` it is a submersion
-as soon as `t ≠ 0` or `df ≠ 0`: so if `c` is a regular value of `f`, the level `{G = c}` (the "rounded
-double" of the sublevel `{f ≤ c}`) is a smooth closed hypersurface of `W × ℝ`.
--/
-
 set_option autoImplicit false
 
 open Set Function
@@ -25,7 +16,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {Z : Type*} [TopologicalSpace Z] [ChartedSpace H Z]
 
-/-- The rounded height `(x, t) ↦ f x + t²` on `W × ℝ`. -/
 def roundedHeight (W : TopologicalSpace.Opens Z) (f : Z → ℝ) (p : W × ℝ) : ℝ :=
   f p.1 + p.2 ^ 2
 
@@ -37,7 +27,6 @@ theorem contMDiff_roundedHeight {W : TopologicalSpace.Opens Z} {f : Z → ℝ}
   have h2 : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ∞ (fun t : ℝ => t ^ 2) := (contDiff_id.pow 2).contMDiff
   exact (h1.comp contMDiff_fst).add (h2.comp contMDiff_snd)
 
-/-- The differential of the rounded height: `(v, τ) ↦ df(v) + 2 t τ`. -/
 theorem exists_hasMFDerivAt_roundedHeight {W : TopologicalSpace.Opens Z} {f : Z → ℝ}
     (hfW : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ f W) (p : W × ℝ) :
     ∃ L : E × ℝ →L[ℝ] ℝ, HasMFDerivAt (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) (roundedHeight W f) p L ∧
@@ -62,7 +51,6 @@ theorem exists_hasMFDerivAt_roundedHeight {W : TopologicalSpace.Opens Z} {f : Z 
   push_cast
   ring
 
-/-- The rounded height is a submersion at `p` as soon as `t ≠ 0` or `df ≠ 0` at `p`. -/
 theorem surjective_mfderiv_roundedHeight {W : TopologicalSpace.Opens Z} {f : Z → ℝ}
     (hfW : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ f W) (p : W × ℝ)
     (hp : p.2 ≠ 0 ∨ ∃ v, mvfderiv (I := I) f p.1 v ≠ 0) :

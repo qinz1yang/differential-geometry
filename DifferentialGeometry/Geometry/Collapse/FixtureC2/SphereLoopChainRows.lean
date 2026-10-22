@@ -3,31 +3,9 @@ import DifferentialGeometry.Geometry.Fibration.ActualStageChainEJARow
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainGaf07RowStrong
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEZeroFacesStandard
 
-/-!
-# The counted slim rows run on the production chain over the sphere loop packet
-(S-FIXTURE-C2c, R2, G6 file 3; acceptance configuration C-S of D75, slim stage)
-
-`loopSlimRows_FXC2`: at one legal register (`Δ = 1200`, `K = 5`, `ν = 1/100`, `c_adj = 1`,
-`β₂ ≤ 10⁻⁷`, `εr = 0`) of the production chain row `gaf02_chainEJA_row_GAFC` the closed family
-`loopPacketsC14Z_FXC2` (non-empty slim family, for every orientation parameter `oM`) satisfies
-
-* the conclusions of SGP04 (`Sgp04OutV2`) and SGP06 (`Sgp06OutV2`) on the packet (their thresholds
-  are met by ONE triple: `loopSgp46_FXC2`);
-* the hypotheses of the chain row, hence a chain `Ĉ : Gaf02ChainEJA` at every base point `x₀`, with
-  an ACTIVE stage-2 slot at a slim centre of the slim stage core; the zero family is empty;
-* the register facts `β 2 ≤ 10⁻⁷`, `γ + β 2 < 1/10`, `5 ≤ K`, `εr < 1/2`.
-
-`loopChain_strongRows_FXC2`: these facts are exactly the hypotheses of GAF07's STRONG row
-(`gaf07_row_strong_GAFD`; its slim part quantifies over the actual slim centres: D1 base piece,
-chart map, local trivializations; D2 whole-fibre isotopy; for every orientation) and of ZSP02's
-strong row (`zsp02_row_strong_ZSP35` on `PZ`), which therefore apply to every chain of
-`loopSlimRows_FXC2`. (The two strong-row types are not repeated inside the existential statement:
-their elaborated size alone exceeds the heartbeat budget of the register proof.)
--/
-
 set_option autoImplicit false
 noncomputable section
-open Set Function Metric Bundle Manifold Filter GC.MetricGeometry
+open Set Function Metric Bundle Manifold Filter DifferentialGeometry.MetricGeometry
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Collapse
@@ -48,12 +26,6 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "C14of" PZ => LocalChartPacketsC14D.toLocalChartPacketsC14
   (LocalChartPacketsC14Z.toLocalChartPacketsC14D PZ)
 
-/-- **GAF07's STRONG row and ZSP02's strong row on a chain over the closed C2 family.** The four
-numeric hypotheses are exactly the register facts of `loopSlimRows_FXC2`
-(`β 2 ≤ 10⁻⁷`, `γ + β 2 < 1/10`, `5 ≤ K`, `εr < 1/2`), so the rows apply to every chain it
-produces. The slim part of the GAF07 row quantifies over the ACTUAL slim centres of `PZ`
-(D1: base piece, chart map, local trivializations; D2: whole-fibre isotopy), the ZSP02 row over the
-zero centres (an empty family on C2). -/
 theorem loopChain_strongRows_FXC2 {ℓ : LoopLen_FXC2} {R : ℝ} {hR : 0 < R} {Lam : ℝ}
     {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ} {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
     {oM : ManifoldOrientation 𝓘(ℝ, E3) (LoopC_FXC2 ℓ) 3}
@@ -69,7 +41,6 @@ theorem loopChain_strongRows_FXC2 {ℓ : LoopLen_FXC2} {R : ℝ} {hR : 0 < R} {L
   ⟨fun oM' => C.gaf07_row_strong_GAFD hβ hd hK oM',
     Gaf02ChainE.zsp02_row_strong_ZSP35 (P := PZ) C.toGaf02ChainE hεr⟩
 
-/-- **The counted slim rows on the C2 chain.** See the module docstring. -/
 theorem loopSlimRows_FXC2 :
     ∃ (Kj : ℕ) (Ξ : Fin 3 → ℝ → ℝ) (Γ S eg c cw : Fin 3 → ℝ) (cadj : ℝ) (R : ℝ) (hR : 0 < R)
       (ℓ : LoopLen_FXC2) (β : ℕ → ℝ) (Δ σs vs : ℝ) (K : ℕ)

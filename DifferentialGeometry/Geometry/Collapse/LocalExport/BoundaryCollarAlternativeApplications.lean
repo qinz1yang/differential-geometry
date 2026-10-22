@@ -1,22 +1,12 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollarAlternative
 import DifferentialGeometry.Geometry.Collapse.RankStrata
 
-/-!
-# Consumers of the LC88 export layer
-
-* `BoundaryExportPacket.nonempty_of_hypotheses`: the tree's `boundaryCollapseHypotheses` on a
-  connected carrier give an export packet (`2 ≤ K`, `w₀ ≤ 1/6408`, `0 < ε ≤ 1/1000`).
-* `BoundaryExportPacket.one_le_scaledSplittingRank` (the LC88 zero-rank exclusion on the
-  depth band): for a positive scale `ρ` that is small on the collar (BSA05), every point of
-  `e_i{2 ≤ z ≤ 98}` with `5 ≤ η_i ≤ 95` has `ρ`-scaled splitting rank at least one (LC16, `β₁`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set
-open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic GC.Endpoint GC.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -28,14 +18,11 @@ namespace BoundaryExportPacket
 variable {W : CompactCarrier.{u}} [ConnectedSpace W.Carrier]
   {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {A : ℝ → ℝ} {w₀ ε : ℝ}
 
-/-- The tree's boundary collapse hypotheses give an export packet. -/
 theorem nonempty_of_hypotheses (h : boundaryCollapseHypotheses W g K A w₀) (hK : 2 ≤ K)
     (hw : w₀ ≤ 1 / 6408) (hε : 0 < ε) (hε1 : ε ≤ 1 / 1000) :
     Nonempty (BoundaryExportPacket W g K A w₀ ε) :=
   nonempty_of_premises (BoundaryCollapsePremises.ofHypotheses h) hK hw hε hε1
 
-/-- **Zero rank excluded on the depth band** (LC88 / KL 16.4 with `β₁ = βs 1`), for the packet's
-own height. -/
 theorem one_le_scaledSplittingRank (P : BoundaryExportPacket W g K A w₀ ε)
     (i : Fin P.cusp.count) (ρ : W.Carrier → ℝ) (hρ : ∀ x, 0 < ρ x) (βs : ℕ → ℝ) {γ L : ℝ}
     (hβ : 0 < βs 1) (hβγ : βs 1 < γ) (hγ1 : γ < 1) (hL : 0 ≤ L)

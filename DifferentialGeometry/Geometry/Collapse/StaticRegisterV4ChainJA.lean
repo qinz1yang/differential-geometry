@@ -1,39 +1,13 @@
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainNumbers
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEJA
 
-/-!
-# Register V4's early choices give GAF01's (JA) and the CHOICE evidence of the chain
-
-Lane C14-REG-CHAIN (review 66, D66-3: the CHOICE evidence of the SAME numeric choice travels with
-the chain; never re-call GAF01's existence theorem, never choose small quantities after the
-family). GAF01's (JA) (B:5705–5711) reads `Σ_j ≤ ε_j/10000` and `c₃ < min{c_adjust, 1/1000, 1/512}`.
-The record of lane C14-GAF-C is `Gaf02RoughDataJA C cadj` (BASES' `Gaf02RoughData C` plus
-`c 2 < cadj`, `c 2 < 1/1000`). Here every numeric clause is filled from the register's OWN stage
-choice `st : ClosedStage (earlyDataSharedV4 K)` (PR04–PR09), chosen first in V4's order:
-
-* `registerCadj_RGC K := closedC₃Bound (earlyDataSharedV4 K)`: the early target of `c₃`
-  (`min{c_adjust, 1/1000, 1/512, 10⁻⁵, 1/(10⁵(P+1))}`, fixed before the stage), with
-  `registerCadj_le_RGC` (`≤ 1/1000`, `≤ 10⁻⁵`, `≤ 1/(10⁵(P+1))`);
-* `ClosedStage.c_two_bounds_RGC`: `c₃ < cadj`, `c₃ < 1/1000` (GAF06, GAF07, FDC02), `c₃ < 10⁻⁵`
-  (EDP-E's height rows), and FDC02's `(1 + 2P_cgp)(5c₃/4) < 1/1000`;
-* `earlyDataSharedV4_Ω_RGC`: GAF01's `Ω` of the register is BASES' `gafGraphOmega_BAS`;
-* `ClosedStage.choice_RGC`: GAF01's (OS), the one-sheet budget (SN), the CGP06 rank margin,
-  `Σ_j < ε_j/10000` and `0 ≤ c_w^{(j)}`, verbatim the non-row fields of `Gaf02RoughData`, at
-  `(Ξ_j(Γ_j), Σ_j, e_j, c_w^{(j)} = stageCwAt_V4C st j)`;
-* `ClosedStage.roughData_RGC`, `ClosedStage.roughDataJA_RGC`: on ANY chain at the register's stage
-  data, the three rough-graph rows (TCP05, EGP06, SGP04 at `e_j`) complete the record
-  `Gaf02RoughData C`, and with the register's `c₃` the (JA) record `Gaf02RoughDataJA C cadj`;
-* `Gaf02ChainE.withRegisterJA_RGC` (consumer): a chain on the enhanced planes at the register's
-  stage data is a `Gaf02ChainEJA … (registerCadj_RGC K)` (lane C14-GAF-C's `withJA_GAFC`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -43,12 +17,9 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-/-- The register's early target of `c₃` (GAF01's `c_adjust` part of (JA), merged with EDP-E's and
-FDC02's requests): `closedC₃Bound (earlyDataSharedV4 K)`, fixed before the stage choice. -/
 def registerCadj_RGC (K : ℕ) : ℝ :=
   closedC₃Bound (earlyDataSharedV4 K)
 
-/-- The early target is below `1/1000`, `10⁻⁵` and `1/(10⁵(P+1))`. -/
 theorem registerCadj_le_RGC (K : ℕ) :
     registerCadj_RGC K ≤ 1 / 1000 ∧ registerCadj_RGC K ≤ 1 / 100000 ∧
       registerCadj_RGC K ≤ 1 / (10 ^ 5 * ((earlyDataSharedV4 K).P + 1)) := by
@@ -58,7 +29,6 @@ theorem registerCadj_le_RGC (K : ℕ) :
     norm_num
   · exact (min_le_right _ _).trans (min_le_right _ _)
 
-/-- GAF01's `Ω` of the register's early data is BASES' `Ω`. -/
 theorem earlyDataSharedV4_Ω_RGC (K : ℕ) : (earlyDataSharedV4 K).Ω = gafGraphOmega_BAS :=
   rfl
 
@@ -103,8 +73,6 @@ namespace ClosedStage
 
 variable {K : ℕ} (st : ClosedStage (earlyDataSharedV4 K))
 
-/-- **The register's `c₃` meets every early request on it**: `c₃ < cadj`, `c₃ < 1/1000`
-(GAF06, GAF07, FDC02), `c₃ < 10⁻⁵` (EDP-E) and FDC02's `(1 + 2P_cgp)(5c₃/4) < 1/1000`. -/
 theorem c_two_bounds_RGC :
     st.c 2 < registerCadj_RGC K ∧ st.c 2 < 1 / 1000 ∧ st.c 2 < 1 / 100000 ∧
       (1 + 2 * cgpProfileBound) * (5 / 4 * st.c 2) < 1 / 1000 := by
@@ -120,9 +88,6 @@ theorem c_two_bounds_RGC :
     rwa [lt_div_iff₀ (by positivity)] at h
   exact profile_bound_RGC hc0 hPc hlt
 
-/-- **GAF01's CHOICE evidence at the register's stage values** (the non-row fields of
-`Gaf02RoughData`, verbatim): (OS) `ε_j < 1/(1000(Ω+1))`, `e_j < Σ_j/1000`, `2e_j < 1/(48Ω)`; the
-one-sheet budget (SN); the CGP06 rank margin; `Σ_j < ε_j/10000`; `0 ≤ c_w^{(j)}`. -/
 theorem choice_RGC :
     (∀ j, (earlyDataSharedV4 K).Ξ j (st.Γ j) < 1 / (1000 * (gafGraphOmega_BAS + 1)) ∧
       st.e j < st.Sig j / 1000 ∧ 2 * st.e j < 1 / (48 * gafGraphOmega_BAS)) ∧
@@ -160,8 +125,6 @@ theorem choice_RGC :
   · exact (one_sheet_bounds_RGC hΩ (st.Sig_pos j) hR
       (st.stage_bounds_RGC j).2.2.2.2.2.2.2.2.2.2.2.1 (hΞ j) hrx).2
 
-/-- **The rough-graph record at the register's stage data** (BASES' `Gaf02RoughData`): on any chain
-at the register's stage values, the three rough-graph rows complete GAF01's CHOICE evidence. -/
 theorem roughData_RGC {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
     [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -176,9 +139,6 @@ theorem roughData_RGC {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold
   obtain ⟨hos, hone, hrank, hsig, hcw⟩ := st.choice_RGC
   exact ⟨hT05, hE06, hS04, hos, hone, hrank, hsig, hcw⟩
 
-/-- **The (JA) record at the register's stage data** (lane C14-GAF-C's `Gaf02RoughDataJA`): the
-rough-graph record together with `c₃ < cadj` and `c₃ < 1/1000` for the register's early target
-`cadj = registerCadj_RGC K`. -/
 theorem roughDataJA_RGC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -197,9 +157,6 @@ end ClosedStage
 
 namespace Gaf02ChainE
 
-/-- **A chain on the enhanced planes at the register's stage data carries (JA)** (consumer): it is a
-`Gaf02ChainEJA` for the register's early target `cadj = registerCadj_RGC K`, with the same
-`Gaf02ChainE`. -/
 def withRegisterJA_RGC {K : ℕ} (st : ClosedStage (earlyDataSharedV4 K)) {X : Type}
     [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X]
     {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -214,7 +171,6 @@ def withRegisterJA_RGC {K : ℕ} (st : ClosedStage (earlyDataSharedV4 K)) {X : T
       (stageCwAt_V4C st) (registerCadj_RGC K) :=
   C.withJA_GAFC (st.roughDataJA_RGC C.toChain C.rough)
 
-/-- `withRegisterJA_RGC` keeps the chain on the enhanced planes. -/
 theorem withRegisterJA_toGaf02ChainE_RGC {K : ℕ} (st : ClosedStage (earlyDataSharedV4 K))
     {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X]
     {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}

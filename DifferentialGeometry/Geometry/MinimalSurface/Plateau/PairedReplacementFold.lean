@@ -112,11 +112,6 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]
   [IsManifold 𝓘(ℝ, E) ∞ M] [T3Space M]
 
-/-- The actual paired replacement has literal opposite-side sheet identities
-in the explicit Cayley chart about any matched circle point. The first half
-comes from the copied first disk; the reflected half comes from the unchanged
-outside of the second disk. This constructs those identities from the pasting
-output, rather than assuming a folded replacement. -/
 theorem exists_paired_subdisk_replacement_with_cayley_sheets
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (u : C(closedDisk, M))
     {Uext : ℂ → M} (hUext : SmoothDiskExtension (E := E) u Uext)
@@ -189,7 +184,6 @@ theorem exists_paired_subdisk_replacement_with_cayley_sheets
     let q : closedDisk := ⟨e₂ (c (conj z)), Metric.ball_subset_closedBall hzD⟩
     change diskExtension v (e₂ (c (conj z))) = diskExtension u (e₂ (c (conj z)))
     exact (diskExtension_coe v q).trans ((hvouter q hout).trans (diskExtension_coe u q).symm)
-
 
 private theorem paired_fold_uniqueMDiff {r : ℝ} (hr : 0 < r) :
     UniqueMDiffOn 𝓘(ℝ, ℂ) (closedHalfDisk 0 r) := by
@@ -268,11 +262,6 @@ private theorem paired_fold_sheet_regular
   exact (hiU (ψ z) (htarget (ψ.map_source' (hsource hz)))).comp
     ((ψ.isLocalDiffeomorphAt 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ (hsource hz)).mfderivToContinuousLinearEquiv (by simp)).injective
 
-
-/-- Smooth genuine paired source disks with transverse matching tangent planes
-produce an actual regular nonzero fold of the pasted disk in a local Cayley
-source chart. Smoothness is required of the supplied source charts here; the
-C¹ copying theorem alone does not supply smooth copied coordinates. -/
 theorem exists_regular_nonzero_fold_of_paired_subdisk_replacement
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (u : C(closedDisk, M))
     {Uext : ℂ → M} (hUext : SmoothDiskExtension (E := E) u Uext)
@@ -427,7 +416,6 @@ theorem exists_regular_nonzero_fold_of_paired_subdisk_replacement
     rw [paired_fold_conormal_congr g hF₁ hz, paired_fold_conormal_congr g hF₂ hz]
     exact hnonzero
 
-
 private theorem paired_subdisk_area_le_of_morrey
     {g : SmoothRiemannianMetric 𝓘(ℝ, E) M} {γ : freeLoop M} {u : C(closedDisk, M)}
     (hu : IsMorreyDisk g γ u) {Uext : ℂ → M} (hUext : SmoothDiskExtension (E := E) u Uext)
@@ -449,9 +437,6 @@ private theorem paired_subdisk_area_le_of_morrey
   have hmin := hu.minimizesLipschitz v hvJordan ⟨L, hvLip⟩
   linarith
 
-/-- On the same Morrey minimizer, two genuine source disks with matching
-parameterized boundary trace have equal area. Each inequality is obtained from
-the actual subtraction/addition competitor in its corresponding copy direction. -/
 theorem IsMorreyDisk.paired_subdisk_areas_eq
     {g : SmoothRiemannianMetric 𝓘(ℝ, E) M} {γ : freeLoop M} {u : C(closedDisk, M)}
     (hu : IsMorreyDisk g γ u) {Uext : ℂ → M} (hUext : SmoothDiskExtension (E := E) u Uext)
@@ -548,10 +533,6 @@ private theorem paired_fold_contradicts_morrey
   have hmin := hu.minimizesLipschitz w hwJordan ⟨K, hwLip⟩
   exact (not_lt_of_ge hmin) (hwarea.trans_eq hvareaeq)
 
-/-- Global C¹ paired source disks need smooth coordinates only near the marked
-matched boundary point. Smooth local charts are obtained from the supplied
-open-neighborhood regularity and the already invertible C¹ chart derivatives.
-Copying and both area comparisons still use the original global C¹ charts. -/
 theorem IsMorreyDisk.not_transverse_of_paired_source_disks_smooth_near
     {g : SmoothRiemannianMetric 𝓘(ℝ, E) M} {γ : freeLoop M} {u : C(closedDisk, M)}
     (hu : IsMorreyDisk g γ u) {Uext : ℂ → M} (hUext : SmoothDiskExtension (E := E) u Uext)
@@ -797,11 +778,6 @@ theorem IsMorreyDisk.not_transverse_of_paired_source_disks_smooth_near
     χ hχsrc hχinside ψ₁ ψ₂ d hd_def hHsrc htarget₁ htarget₂
     hF₁ hF₂ hd₁ hd₂ hdi₁ hdi₂ hdcenter hdfold
 
-/-- Genuine smoothly parameterized paired source disks on a Morrey minimizer
-cannot meet transversely at a matched circle point whose image is interior to
-the allowed target region. The paired disks and their entire boundary matching
-are supplied; the copied disk, its nonzero fold, supported variation and strict
-fixed-trace competitor are constructed in the proof. -/
 theorem IsMorreyDisk.not_transverse_of_paired_source_disks
     {g : SmoothRiemannianMetric 𝓘(ℝ, E) M} {γ : freeLoop M} {u : C(closedDisk, M)}
     (hu : IsMorreyDisk g γ u) {Uext : ℂ → M} (hUext : SmoothDiskExtension (E := E) u Uext)

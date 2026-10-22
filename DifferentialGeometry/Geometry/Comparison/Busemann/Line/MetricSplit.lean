@@ -707,7 +707,6 @@ private theorem inner_mfderiv_busemannProdDiffeomorph_inl_inr_eq
       inner_gradFun_right (I := I), hmove, hzero]
     exact mul_zero _
 
-
 private def splitModelEquiv
     (hd : 2 < Module.finrank ℝ E) :
     E ≃L[ℝ] Topology.Morse.MorseModel
@@ -715,7 +714,6 @@ private def splitModelEquiv
   apply ContinuousLinearEquiv.ofFinrankEq
   rw [Module.finrank_fin_fun]
   omega
-
 
 private theorem inner_add_blocks
     {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]

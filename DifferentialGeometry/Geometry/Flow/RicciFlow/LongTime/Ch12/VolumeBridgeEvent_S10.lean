@@ -6,11 +6,11 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryRest
 set_option autoImplicit false
 noncomputable section
 open Set Filter MeasureTheory DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Integral.Measure DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal Topology
 universe u
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 variable {P Q : OrientedThreeStage.{u}}
 
@@ -25,8 +25,6 @@ theorem solution_scalar_eq_S10 {D : RealTimeInterval}
     S.scalar t x = metricScalarAt (S.base.metric t) x := by
   rfl
 
-/-- VB-D step: normalised volume does not increase across one event, given the explicit
-event input `hB` (VB-B) and `R ≥ -3/(2(t+c))` on the incoming slab. -/
 theorem event_step_S10 {a s : ℝ} (E : MetricCutCapEvent P Q a s) {c : ℝ} (hc : 0 < c)
     (ha : 0 ≤ a)
     (hR : ∀ t ∈ Ioo a s, ∀ x, -(3 / (2 * (t + c))) ≤
@@ -91,7 +89,6 @@ theorem event_step_S10 {a s : ℝ} (E : MetricCutCapEvent P Q a s) {c : ℝ} (hc
   rw [hrw]
   exact hout'
 
-/-- Smooth final slab: normalised volume does not increase. -/
 theorem closed_slab_step_S10 {a b : ℝ} (G : P.ClosedSlab a b) {c : ℝ} (hc : 0 < c) (ha : 0 ≤ a)
     (hR : ∀ t ∈ Ioo a b, ∀ x, -(3 / (2 * (t + c))) ≤ metricScalarAt (G.flow.base.metric t) x) :
     (riemannianVolumeMeasure ThreeModel P.Carrier (G.flow.base.metric b) univ).toReal / (b + c) ^ (3 / 2 : ℝ) ≤
@@ -109,9 +106,6 @@ theorem closed_slab_step_S10 {a b : ℝ} (G : P.ClosedSlab a b) {c : ℝ} (hc : 
   simp only [flowVolume_S10, Real.rpow_neg hbp.le, Real.rpow_neg hap.le] at h
   simpa [div_eq_mul_inv] using h
 
-/-- VB-D assembly on one observed history: with the explicit per-event inputs `hB` (VB-B) and the
-scalar lower bound on every smooth interval, the final volume is at most
-`vol(g(0)) c^{-3/2} (T+c)^{3/2}`. -/
 theorem history_volume_bound_S10 (H : ObservedHistory.{u}) {c : ℝ} (hc : 0 < c)
     (hlt : H.time (Fin.last H.eventCount) < H.horizon)
     (hRev : ∀ i : Fin H.eventCount, ∀ t ∈ Ioo (H.time i.castSucc) (H.time i.succ), ∀ x,
@@ -154,4 +148,4 @@ theorem history_volume_bound_S10 (H : ObservedHistory.{u}) {c : ℝ} (hc : 0 < c
         exact hfin
     _ ≤ _ := by gcongr
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

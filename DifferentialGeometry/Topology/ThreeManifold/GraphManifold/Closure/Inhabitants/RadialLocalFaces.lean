@@ -1,12 +1,11 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.RadialFibreFaces
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.RadialFibreFaces
 
 set_option autoImplicit false
 noncomputable section
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
-namespace GC.GraphManifold.Assembly.FC39P0.X135Radial
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X135Radial
 
 theorem radial_cbase_iff {b : radialCircleBase} : b ∈ radialCircleBundle.cbase ↔
     ∀ l : Fin 2, radialCircleDefining l b ≤ 0 := by
@@ -141,4 +140,4 @@ theorem radial_local_faces : ∀ c ∈ frontier radialCircleBundle.cbase,
       have h := hb (radialFaceEquiv l) (Finset.mem_singleton_self _)
       rwa [hφ] at h
 
-end GC.GraphManifold.Assembly.FC39P0.X135Radial
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X135Radial

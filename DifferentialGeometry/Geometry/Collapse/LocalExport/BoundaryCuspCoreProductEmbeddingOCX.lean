@@ -2,26 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreChainE
 import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.InnerCollarEmbeddingOCX
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyCertificateParts
 
-/-!
-# BCG06 E4c: the SAME whole-core product as a smooth embedding into `W` (lane O-CROSS, G2)
-
-Target E4c of `TargetsBoundary-v3.1.lean.txt` (D74-16, draft 74 §3.2): the rows' cusp piece needs
-the labelled product `T² × [0, 1] ≅ C_b` as a smooth embedding into `W` (model
-`torusModel.prod (𝓡∂ 1)` into `W.model`), end `0` onto the boundary component `∂_b W`, end `1` onto
-the front `H_b`. BCG6-K's E6 product (`cuspCore_labelled_product_BCG6K`) is the same kernel
-(`CuspEmbedding.exists_sublevel_diffeomorph_torus_Icc` at the modified level `G`, levels
-`a = levelBase b < 40 = r`) read through lane SUB-BDY's sublevel structure; the embedding is that
-product followed by the sublevel inclusion, which is a smooth embedding `𝓡∂ 3 → 𝓡∂ 3`
-(`boundarySublevel_isSmoothEmbedding_val_OCX`: front points by the vector-chart kernel of
-`CrossModelHalfSpaceOCX`), and the linear model change `halfCollarLinearEquiv_OCX`.
-
-* `BoundaryCollarPacket.cuspCore_product_embedding_BCG6K_OCX` (kernel, BCG6-K's hypotheses);
-* `range_iccEnd_eq_OCX` (end ranges from the end labels);
-* **`BoundaryGaf02ChainE.bcg06_product_embedding_on_chain_OCX`** (E4c on the enhanced chain;
-  premises of E4b `bcg06_coreSpec_on_chain_BGR`; the frozen premise `cadj ≤ 10⁻⁵` is unused —
-  strengthening, verbatim form as an `example`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -29,9 +9,9 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Analysis GC.GraphManifold.Assembly
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Analysis DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -47,8 +27,6 @@ attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
 
 universe u
 
-/-- **End ranges from end labels**: if `Φ` maps onto `C`, `Bd ⊆ C`, and `Φ p ∈ Bd ↔ p₂ = s`, then
-`Φ (·, s)` maps onto `Bd`. -/
 theorem range_iccEnd_eq_OCX {T X : Type*} {Φ : T × Icc (0 : ℝ) 1 → X} {C Bd : Set X}
     (hrange : range Φ = C) (hBd : Bd ⊆ C) (s : Bool)
     (hlab : ∀ p, Φ p ∈ Bd ↔ (p.2 : ℝ) = (iccEnd s : ℝ)) :
@@ -70,8 +48,6 @@ namespace BoundaryCollarPacket
 variable {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ}
   {A : ℝ → ℝ} {w₀ ε : ℝ} {P : BoundaryCollarPacket W g K A w₀ ε} {b : Fin P.cusp.count}
 
-/-- **E4c kernel (BCG6-K's hypotheses)**: the labelled whole-core product as a smooth embedding
-`T² × [0, 1] → W` onto `C_b`, `∂_b W` at end `0`, the front `H_b` at end `1`. -/
 theorem cuspCore_product_embedding_BCG6K_OCX (hε : ε ≤ 1 / 1000)
     {u v : Fin P.cusp.count → W.Carrier → ℝ} (hu : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ (u b))
     {εd c₃ : ℝ} (hεd : εd < 1 / 1000000) (hc₃ : 0 ≤ c₃) (hR : 80 * εd + 102 / 100 * c₃ < 1)
@@ -80,7 +56,7 @@ theorem cuspCore_product_embedding_BCG6K_OCX (hε : ε ≤ 1 / 1000)
     (hBD : ∀ x ∈ P.collarBand_BAUGA b, 38 ≤ P.height b x → P.height b x ≤ 42 →
       ∀ w : TangentSpace W.model x, |mvfderiv W.model (fun y => u b y - P.height b y) x w| ≤
         c₃ * Real.sqrt (g.inner x w w)) :
-    ∃ Φ : Torus × Icc (0 : ℝ) 1 → W.Carrier,
+    ∃ Φ : Topology.Torus × Icc (0 : ℝ) 1 → W.Carrier,
       IsSmoothEmbedding (torusModel.prod (𝓡∂ 1)) W.model ∞ Φ ∧
         range Φ = P.cuspCore_BCG6K b u v ∧
         (∀ p, Φ p ∈ P.cusp.component b ↔ (p.2 : ℝ) = 0) ∧
@@ -119,8 +95,6 @@ theorem cuspCore_product_embedding_BCG6K_OCX (hε : ε ≤ 1 / 1000)
     exact har.le
   · exact le_of_eq hx
 
-/-- **E4c kernel, concrete form** (BCG6-K's `cuspCore_labelled_product_BCG6K` on the SAME charted
-space and product, plus the smooth embedding `val ∘ D` into `W`). -/
 theorem cuspCore_labelled_product_embedding_BCG6K_OCX (hε : ε ≤ 1 / 1000)
     {u v : Fin P.cusp.count → W.Carrier → ℝ} (hu : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ (u b))
     {εd c₃ : ℝ} (hεd : εd < 1 / 1000000) (hc₃ : 0 ≤ c₃) (hR : 80 * εd + 102 / 100 * c₃ < 1)
@@ -135,7 +109,7 @@ theorem cuspCore_labelled_product_embedding_BCG6K_OCX (hε : ε ≤ 1 / 1000)
       ContMDiff (𝓡∂ 3) W.model ∞ (fun y : P.cuspCore_BCG6K b u v => (y : W.Carrier)) ∧
       (∀ y : P.cuspCore_BCG6K b u v, (𝓡∂ 3).IsBoundaryPoint y ↔
         ((y : W.Carrier) ∈ P.cusp.component b ∨ (y : W.Carrier) ∈ P.cuspFront_BCG6K b u v)) ∧
-      ∃ D : Diffeomorph (torusModel.prod (𝓡∂ 1)) (𝓡∂ 3) (Torus × Icc (0 : ℝ) 1)
+      ∃ D : Diffeomorph (torusModel.prod (𝓡∂ 1)) (𝓡∂ 3) (Topology.Torus × Icc (0 : ℝ) 1)
           (P.cuspCore_BCG6K b u v) ∞,
         (∀ p, (D p : W.Carrier) ∈ P.cusp.component b ↔ (p.2 : ℝ) = 0) ∧
         (∀ p, (D p : W.Carrier) ∈ P.cuspFront_BCG6K b u v ↔ (p.2 : ℝ) = 1) ∧
@@ -159,7 +133,7 @@ theorem cuspCore_labelled_product_embedding_BCG6K_OCX (hε : ε ≤ 1 / 1000)
   let cs' : ChartedSpace (EuclideanHalfSpace 3) {x | P.coreLevel_BCG6K b (u b) x ≤ 40} := cs
   let := cs'
   refine ⟨cs', hman, hval, hbdy,
-    unitCylinderDiffeomorphOfProduct (P.levelBase b) 40 (Diffeomorph.refl torusModel Torus _) D,
+    unitCylinderDiffeomorphOfProduct (P.levelBase b) 40 (Diffeomorph.refl torusModel Topology.Torus _) D,
     fun p => ?_, fun p => ?_, ?_⟩
   · rw [unitCylinderDiffeomorphOfProduct_apply, hDX, affineIntervalDiffeomorph_apply]
     constructor
@@ -182,7 +156,7 @@ theorem cuspCore_labelled_product_embedding_BCG6K_OCX (hε : ε ≤ 1 / 1000)
     · intro h
       rw [h]
       ring
-  · exact hemb.comp_diffeomorph ((Diffeomorph.refl torusModel Torus ∞).prodCongr
+  · exact hemb.comp_diffeomorph ((Diffeomorph.refl torusModel Topology.Torus ∞).prodCongr
       (affineIntervalDiffeomorph (P.levelBase b) 40))
 
 end BoundaryCollarPacket
@@ -201,14 +175,11 @@ namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-/-- **E4c the SAME product as a smooth embedding into `W`** (D74-16): for every boundary component
-`i`, a smooth embedding `Φ : T² × [0, 1] → W` with `range Φ = C_b`, end `0` onto `∂_b W` and end
-`1` onto the front `H_b` (premises of E4b; `cadj ≤ 10⁻⁵` unused). -/
 theorem bcg06_product_embedding_on_chain_OCX {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
     (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
     (hθ : θ < 1 / 100) :
-    ∀ i : Fin S.packet.cusp.count, ∃ Φ : Torus × Icc (0 : ℝ) 1 → W.Carrier,
+    ∀ i : Fin S.packet.cusp.count, ∃ Φ : Topology.Torus × Icc (0 : ℝ) 1 → W.Carrier,
       IsSmoothEmbedding (torusModel.prod (𝓡∂ 1)) W.model ∞ Φ ∧
         range Φ = C.toChain.cuspCore_BIF i ∧
         (range fun t => Φ (t, iccEnd false)) = S.packet.cusp.component i ∧
@@ -231,21 +202,6 @@ theorem bcg06_product_embedding_on_chain_OCX {rd : ℝ} (hrd : 0 < rd) (hrd4 : r
   · rw [h1 p]
     rfl
 
-/-- The frozen E4c statement verbatim (with the unused premise `cadj ≤ 10⁻⁵`). -/
-example : ∀ {rd : ℝ}, 0 < rd → rd < 1 / 10000 → 20 * (c 2 + 1) * rd < 1 / 1000000 →
-    1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2 →
-    cadj ≤ 1 / 100000 → θ < 1 / 100 →
-    ∀ i : Fin S.packet.cusp.count, ∃ Φ : Torus × Icc (0 : ℝ) 1 → W.Carrier,
-      IsSmoothEmbedding (torusModel.prod (𝓡∂ 1)) W.model ∞ Φ ∧
-        range Φ = C.toChain.cuspCore_BIF i ∧
-        (range fun t => Φ (t, iccEnd false)) = S.packet.cusp.component i ∧
-        (range fun t => Φ (t, iccEnd true)) = C.toChain.cuspFront_BIF i :=
-  fun hrd hrd4 hrdc hprem _ hθ => C.bcg06_product_embedding_on_chain_OCX hrd hrd4 hrdc hprem hθ
-
-/-- **E4c on the enhanced chain, concrete form** (the hypothesis `hE` of BD0's
-`cuspCoresData_of_same_product_BGR`): for every component, the SAME charted structure on `C_b`
-(manifold, smooth inclusion, boundary `∂_b W ∪ H_b`) and the SAME labelled product `D`, with
-`val ∘ D` a smooth embedding into `W`. Premises of E4b. -/
 theorem bcg06_labelled_product_embedding_on_chain_OCX {rd : ℝ} (hrd : 0 < rd)
     (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
@@ -258,7 +214,7 @@ theorem bcg06_labelled_product_embedding_on_chain_OCX {rd : ℝ} (hrd : 0 < rd)
       (∀ y : C.toChain.cuspCore_BIF i, (𝓡∂ 3).IsBoundaryPoint y ↔
         ((y : W.Carrier) ∈ S.packet.cusp.component i ∨
           (y : W.Carrier) ∈ C.toChain.cuspFront_BIF i)) ∧
-      ∃ D : Diffeomorph (torusModel.prod (𝓡∂ 1)) (𝓡∂ 3) (Torus × Icc (0 : ℝ) 1)
+      ∃ D : Diffeomorph (torusModel.prod (𝓡∂ 1)) (𝓡∂ 3) (Topology.Torus × Icc (0 : ℝ) 1)
           (C.toChain.cuspCore_BIF i) ∞,
         (∀ p, (D p : W.Carrier) ∈ S.packet.cusp.component i ↔ (p.2 : ℝ) = 0) ∧
         (∀ p, (D p : W.Carrier) ∈ C.toChain.cuspFront_BIF i ↔ (p.2 : ℝ) = 1) ∧

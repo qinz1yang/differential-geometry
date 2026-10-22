@@ -140,7 +140,7 @@ end SphericalCutCapTransition
 
 end DifferentialGeometry.Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery
+namespace DifferentialGeometry.RicciFlow.Surgery
 
 universe u
 
@@ -219,14 +219,14 @@ theorem finiteSurgeryHistory_componentConnectedSumDecomposition_of_event_data
       (SphericalCutCapTransition.cutCapSummandFrontier_of_noTube_of_gluing_of_count
         _ (hnoTube i) (hglue i) (hcount i))
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery
+end DifferentialGeometry.RicciFlow.Surgery
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 open DifferentialGeometry.Topology (SphericalCutCapTransition)
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.SphericalCutCapTransition
+open DifferentialGeometry.RicciFlow.Surgery.Topology.SphericalCutCapTransition
 
 variable {P Q : OrientedThreeStage.{u}} {a s : ℝ}
 
@@ -249,4 +249,4 @@ theorem retainedCoreEventData_every_component_meets_core_of_completion
             Sum.inl q ∧ ConnectedComponents.mk q = c :=
   D.completion.every_component_meets_core
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

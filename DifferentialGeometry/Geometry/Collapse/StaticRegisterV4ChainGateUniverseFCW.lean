@@ -1,41 +1,15 @@
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainConsumersAtDRFCW
 
-/-!
-# The universe-0 gate: FC39 gate 1A's residual inputs feed PBR02, PBR03, FC44 at `D_R`
-
-Lane S-FC-WRAP5 (suffix `_FCW`), group G17 (review 78 Q12, last paragraph of §12.3: universe).
-The tree's gate `closed_rows_gate4_OCL` (O-CL1) is stated at `CompactCarrier.{0}` (its stage
-geometry, the zero exit, the edge exits and the corner records live over `Type 0` carriers), while
-the FCW layer of groups G15 / G16 (`closed_rows_sequence_head_of_rowsAt_FCW`, `_atDR_FCW`) is
-universe polymorphic: it consumes the local layer `hrowsAt` at `CompactCarrier.{u}`. Generalising
-the gate (about forty modules of the closed-landing chain) is not needed for the closed route: the
-standing sequences of the closed threshold are over `CompactCarrier.{0}`, and `hrowsAt` at universe
-`0` is exactly what the gate delivers from its residual inputs. So the bridge is a universe-0
-instantiation:
-
-* `closed_rowsAt_all_of_residuals_FCW`: the residual inputs (b) slim exit, (f) saturation, (g)
-  faces, (h) rims, (i) corner descent and rank data of FC39 gate 1A at every source, numerics
-  record, bases object and FDC facts at `D_R` give `hrowsAt` at universe 0
-  (`closed_rows_gate4_OCL`);
-* `pbr02_certificate_gate_FCW`, `closedSeq_gate_FCW`, `pbr03_threshold_gate_FCW`,
-  `fc44_closed_binding_gate_FCW`: the consumers of G16 at universe 0 with `hres` as the only
-  explicit hypothesis (the residual inputs of the gate; once the producers deliver them, `hres` is
-  replaced by a proof and the four statements are unconditional).
-
-No lowering of a universe-`u` carrier to universe `0` is claimed; for `u > 0` only the `hrowsAt`
-forms of G16 apply.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry GC.Endpoint GC.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Analysis
 open DifferentialGeometry.Geometry.Curvature
-open GC.GraphManifold GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -70,8 +44,6 @@ variable (K : ℕ) (hres : ∀ (T : ClosedThresholdsV4 (earlyDataSharedV4 K))
 
 include hres
 
-/-- **The local layer at universe 0 from the gate's residual inputs**: `hrowsAt` for every source,
-numerics record, bases object and FDC facts at `D_R`. -/
 theorem closed_rowsAt_all_of_residuals_FCW :
     ∀ (T : ClosedThresholdsV4 (earlyDataSharedV4 K))
       (R : ClosedRegisterV4 (earlyDataSharedV4 K) T) (W : CompactCarrier.{0})
@@ -84,13 +56,6 @@ theorem closed_rowsAt_all_of_residuals_FCW :
   fun T R W g M δ εr Λz S N B Htail =>
     closed_rowsAt_of_residuals_FCW S N B Htail (hres T R W g M δ εr Λz S N B Htail)
 
-
-/-- **PBR02, certificate part, on the same-source head** (B:10257–10275): the static data of
-`pbr02_staticEZ_RGC` AND, at every register on every member from the common tail `n ≥ R.later.tail`
-on, a closed strong certificate `Dc` (rim-product clause) and, by FC42 form (b), a raw graph
-presentation or a closed auxiliary `sec ≥ 0` metric. Only the local layer `hrowsAt` is assumed.
-Universe 0: the gate's residual inputs `hres` replace `hrowsAt`
-(`closed_rowsAt_all_of_residuals_FCW`). -/
 theorem pbr02_certificate_gate_FCW (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ x, 0 < x → 0 < A x) (Wseq : ℕ → CompactCarrier.{0})
     (gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier)
@@ -114,11 +79,6 @@ theorem pbr02_certificate_gate_FCW (hK : 10 ≤ K) (A : ℝ → ℝ)
   pbr02_certificate_atDR_FCW K hK A hA Wseq gseq hf hg
     (closed_rowsAt_all_of_residuals_FCW K hres)
 
-/-- **The per-sequence closed binding on the same-source head**: on every closed standing sequence
-there is a tail `n` (the head's actual `n_good`) on which every member has a closed strong
-certificate (the `closedSeq` input of the common static threshold).
-Universe 0: the gate's residual inputs `hres` replace `hrowsAt`
-(`closed_rowsAt_all_of_residuals_FCW`). -/
 theorem closedSeq_gate_FCW (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ x, 0 < x → 0 < A x)
     (W : ℕ → CompactCarrier.{0}) [hW : ∀ m, ConnectedSpace (W m).Carrier]
@@ -128,12 +88,6 @@ theorem closedSeq_gate_FCW (hK : 10 ≤ K) (A : ℝ → ℝ)
     ∃ N : ℕ, ∀ m : ℕ, N ≤ m → ∃ Dc : ClosedDecompositionCertificate (W m), Dc.cert.RimProduct :=
   closedSeq_atDR_FCW K hK A hA (closed_rowsAt_all_of_residuals_FCW K hres) W g hseq
 
-/-- **PBR03, the closed static threshold, on the same-source head** (B:10277–10333, the
-nonnegative branch included, form (b)): there is `w₀ < ω₃` such that every closed connected member
-with finite curvature scales at volume ratio `w₀` and the whole-ball derivative bounds is a graph
-manifold (raw presentation) or carries a closed auxiliary `sec ≥ 0` metric.
-Universe 0: the gate's residual inputs `hres` replace `hrowsAt`
-(`closed_rowsAt_all_of_residuals_FCW`). -/
 theorem pbr03_threshold_gate_FCW (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ x, 0 < x → 0 < A x) :
     ∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < euclideanThreeUnitBallVolume ∧
@@ -145,15 +99,6 @@ theorem pbr03_threshold_gate_FCW (hK : 10 ≤ K) (A : ℝ → ℝ)
             SectionalBoundedBelow g' 0) :=
   pbr03_threshold_atDR_FCW K hK A hA (closed_rowsAt_all_of_residuals_FCW K hres)
 
-/-- **FC44's closed binding on the same-source head** (B:9998–10024, B:10336): ONE strategy `T`
-(the head's), the register inhabited, the validity record, and at EVERY register `R` the stage part
-of `fc44_closed_binding_RGC` (the chain's numbers are `R`'s stage values chosen first, PR10's `C_ρ`
-dominates every constant, `C_ρ Δ Λ < 10⁻⁶`; read from `T.Nb`, `T.cw` only) together with the head's
-member part at the SAME `ε_r, δ, Λ_z` and the common tail `n ≥ R.later.tail`: on every member the
-model with its identification and, at every base point, the source with its FDC facts and rows at
-`D_R`.
-Universe 0: the gate's residual inputs `hres` replace `hrowsAt`
-(`closed_rowsAt_all_of_residuals_FCW`). -/
 theorem fc44_closed_binding_gate_FCW (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ x, 0 < x → 0 < A x) (Wseq : ℕ → CompactCarrier.{0})
     (gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier)

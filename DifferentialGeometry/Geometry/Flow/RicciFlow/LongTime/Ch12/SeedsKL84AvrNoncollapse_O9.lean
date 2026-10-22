@@ -3,35 +3,18 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Asym
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PointedBallVolumeLower
 import DifferentialGeometry.Geometry.Curvature.Bounds.RicciUpper
 
-/-!
-# CH12-O9, Group A (part 1): noncollapsing of an ancient limit from a time-zero volume growth
-
-KL Cor. 45.1/45.13 blow-up (G2a-core, DELIVERIES CH12-O9).  For an ancient Ricci flow `G` on a
-connected manifold, complete at all times, with nonnegative curvature operator and bounded scalar
-curvature, a Euclidean-type volume growth `v rⁿ ≤ vol_{G 0} B(p, r)` at time `0` (all radii)
-propagates to **all** times `t ≤ 0` and **all** centres:
-
-`v rⁿ ≤ vol_{G t} B(x, r)`.
-
-Route: `AVR(G 0) ≥ v/om` (definition), `AVR(G t) ≥ AVR(G 0)` (Hamilton's additive distance bound
-`d_t ≤ d_0 + C|t|` and `G 0 ≤ G t` since `Ric ≥ 0`), basepoint independence of the AVR
-(Bishop–Gromov), and `AVR ≤ vol B(x,r)/(ω rⁿ)` (definition of the AVR as an infimum).
-This replaces earlier-time noncollapsing hypotheses on the blow-up sources (which a local
-volume test cannot supply) by the time-zero volume test alone.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter MeasureTheory
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open DifferentialGeometry.Integral.Measure DifferentialGeometry.Geometry.Riemannian.BonnetMyers
 open scoped Manifold ContDiff ENNReal Topology
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)]
@@ -45,7 +28,6 @@ private local instance avrO9C1 : IsManifold I 1 M := IsManifold.of_le (n := ∞)
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
   [T2Space (TangentBundle I M)] in
-/-- `v/ω ≤ vol B(x,r)/(ω rⁿ)` gives `v rⁿ ≤ vol B(x,r)`. -/
 theorem le_ballVolume_of_div_le_ratio_O9 (g : SmoothRiemannianMetric I M) (x : M)
     {v : ℝ≥0∞} {r : ℝ} (hr : 0 < r)
     (h : v / euclideanUnitBallVolume (Module.finrank ℝ E) ≤ normalizedBallVolumeRatio g x r) :
@@ -64,7 +46,6 @@ theorem le_ballVolume_of_div_le_ratio_O9 (g : SmoothRiemannianMetric I M) (x : M
         rw [← mul_assoc, ENNReal.div_mul_cancel hom0 homt]
     _ ≤ _ := h2
 
-/-- **Volume growth propagates along an ancient flow with `Rm ≥ 0` and bounded scalar curvature.** -/
 theorem ballVolume_lower_all_times_of_ancient_O9 (hdim : 2 ≤ Module.finrank ℝ E)
     [ConnectedSpace M] (G : ℝ → SmoothRiemannianMetric I M)
     (hsol : IsSolutionOn ({ base.metric := G } : SolutionOn (I := I) (M := M)
@@ -87,7 +68,6 @@ theorem ballVolume_lower_all_times_of_ancient_O9 (hdim : 2 ≤ Module.finrank �
     intro s hs y w
     rw [zero_mul, ← metricRicciAt_apply_eq_ricciTensor]
     exact metricRicciAt_nonnegative_of_curvatureOperator_nonnegative (G s) y (hcone s hs y) w
-  -- additive distance bound on `[t, 0]`
   set n := Module.finrank ℝ E
   have hn1 : (0 : ℝ) < (n : ℝ) - 1 := by
     have : (2 : ℝ) ≤ (n : ℝ) := by exact_mod_cast hdim
@@ -147,4 +127,4 @@ theorem ballVolume_lower_all_times_of_ancient_O9 (hdim : 2 ≤ Module.finrank �
     hlow.trans (hcomp.trans (hbase.le.trans (asymptoticVolumeRatio_le_ratio (G t) x hr)))
   exact le_ballVolume_of_div_le_ratio_O9 (G t) x hr hchain
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

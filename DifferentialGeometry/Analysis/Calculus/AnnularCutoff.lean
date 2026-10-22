@@ -3,18 +3,6 @@ import Mathlib.Analysis.Calculus.Deriv.Support
 import Mathlib.Analysis.Calculus.ContDiff.Basic
 import Mathlib.Topology.Algebra.Support
 
-/-!
-# The scalar annular cutoff of LC31
-
-Blueprint 207A, before LC31 (A:21275–21292). Fix a smooth `φ : ℝ → ℝ` with values in `[0, 1]`,
-equal to one on `(-∞, 0]` and to zero on `[1, ∞)`. For `a < b` put
-`χ_{a,b}(t) = φ ((t - a) / (b - a))` (the inverse affine change; the project's repair of KL
-equation (2.1)) and `Φ(t) = χ_{-3/10,-1/5}(-t) · χ_{4/5,9/10}(t)`. Then `Φ` is smooth, valued in
-`[0, 1]`, vanishes for `t ≤ 1/5` and for `t ≥ 9/10`, equals one on `[3/10, 4/5]`, and has a
-finite derivative bound `L_Φ`. A profile `φ` exists: `t ↦ smoothTransition (1 - t)`; it is also
-nonincreasing (the blueprint's extra requirement, not used by the endpoint properties).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -23,10 +11,8 @@ open scoped Topology ContDiff
 
 namespace DifferentialGeometry.Analysis.Calculus
 
-/-- The affine cutoff `χ_{a,b}(t) = φ ((t - a) / (b - a))`. -/
 def affineCutoff (φ : ℝ → ℝ) (a b t : ℝ) : ℝ := φ ((t - a) / (b - a))
 
-/-- The LC31 annular cutoff `Φ(t) = χ_{-3/10,-1/5}(-t) · χ_{4/5,9/10}(t)`. -/
 def annularCutoff (φ : ℝ → ℝ) (t : ℝ) : ℝ :=
   affineCutoff φ (-3 / 10) (-1 / 5) (-t) * affineCutoff φ (4 / 5) (9 / 10) t
 
@@ -35,7 +21,6 @@ theorem annularCutoff_eq (φ : ℝ → ℝ) (t : ℝ) :
   unfold annularCutoff affineCutoff
   congr 2 <;> ring
 
-/-- The standard profile `t ↦ smoothTransition (1 - t)`. -/
 def cutoffProfile (t : ℝ) : ℝ := Real.smoothTransition (1 - t)
 
 theorem cutoffProfile_contDiff : ContDiff ℝ ∞ cutoffProfile :=
@@ -93,7 +78,6 @@ theorem hasCompactSupport_annularCutoff (hzero : ∀ t, 1 ≤ t → φ t = 0) :
   HasCompactSupport.intro (isCompact_Icc (a := (1 / 5 : ℝ)) (b := 9 / 10)) fun _ ht =>
     annularCutoff_eq_zero_of_not_mem hzero fun h => ht (Ioo_subset_Icc_self h)
 
-/-- The finite derivative bound `L_Φ`. -/
 theorem exists_abs_deriv_annularCutoff_le (hφ : ContDiff ℝ ∞ φ) (hzero : ∀ t, 1 ≤ t → φ t = 0) :
     ∃ L : ℝ, 0 ≤ L ∧ ∀ t, |deriv (annularCutoff φ) t| ≤ L := by
   obtain ⟨C, hC⟩ := ((annularCutoff_contDiff hφ).continuous_deriv (by simp)).bounded_above_of_compact_support

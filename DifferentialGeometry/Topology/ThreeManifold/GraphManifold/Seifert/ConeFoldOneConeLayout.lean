@@ -1,34 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldConeCornerWalls
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldLayout
 
-/-!
-# The layout of the cone fold in the coordinates of the corner maps
-
-Lane A4b2 (errata after review 15 to the design
-`docs/geometrization/handoffs/20261004-design-a4-cone-fold.md`, and `SF/ConeFoldLayout.lean`).
-The layout regions are `R₂ = {η₀ < h}` (cusp `0`), `R₁ = {η₁ < h}` (cone vertex `v₁`) with
-`h = foldH = √K/λ`, `λ = 21/20`, and the lens `|sinh n| < 1/10` along the circle wall, where
-`sinh n = 2 wallSide₂/Im z` is the sinh of the signed distance to the circle wall. This file
-translates the layout into the coordinates used by the corner maps:
-* near the cusp `0`: `sinh n = 4 η₀ (horoX + 1/2)` (`sinhN_eq_horoX`), so the switch window
-  `1/10 ≤ sinh n ≤ 7/50` of `∂R₂` is `foldA₀ ≤ horoX ≤ foldB₀` with
-  `foldA₀ = -1/2 + 1/(40h)`, `foldB₀ = -1/2 + 7/(200h)` (`horoX_lt_foldA₀`, `foldB₀_lt_horoX`);
-* near `v₁`: `sinh n = sinhRad η₁ · sin (θ₁ - φ)` with `φ = discAngle ω₁` and
-  `sinhRad η = (η² - y₁²)/(2 η y₁)` the sinh of the distance to `v₁` (`sinhN_eq_sinhRad`), so on
-  `∂R₁` the switch window is `foldPhiA ≤ φ ≤ foldPhiB` with
-  `θ₁ - foldPhiA = arcsin (7/(50 sD))`, `θ₁ - foldPhiB = arcsin (1/(10 sD))`, `sD = sinhRad h`
-  (`foldPhiB_lt_of_sinhN_lt`, `lt_foldPhiA_of_sinhN_gt`); the radial blend of the cone corner
-  runs over `foldA₁ ≤ η₁ ≤ foldB₁` with `8 sinhRad foldA₁ > sD` (erratum 2), so on the band
-  `|sinh n| < 1/80` outside the apex zone the cone corner is the pure wall-2 bridge
-  (`foldPhiB_lt_of_band`).
-The closed regions `R₁`, `R₂` are disjoint (`foldH_lt_etaOne_of_cuspZeroHeight_le`), the triangle
-minus `v₁` lies in the domains of both cone bridges with `0 ≤ φ ≤ θ₁`
-(`mem_domOne_of_mem_triangle`, `mem_domTwo_of_mem_triangle`, `discAngle_mem_of_mem_triangle`),
-and the exact core certificates of `SF/ConeFoldLayout.lean` are restated for points of the
-triangle (`inner_core_of_lens`, `inner_core_of_windowOne`, `inner_core_of_windowTwo`,
-`wallSide_pos_of_outer_core`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -36,13 +8,11 @@ noncomputable section
 open Complex
 open scoped ComplexConjugate
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace ConeShape
 
 variable (σ : ConeShape)
-
-/-! ### Parameters -/
 
 def foldH : ℝ := 20 / 21 * Real.sqrt σ.constK
 
@@ -340,9 +310,6 @@ theorem foldY₁_pos : 0 < σ.foldY₁ := by
   unfold foldY₁
   positivity
 
-
-/-! ### Translation of `sinh n` -/
-
 theorem sinhN_eq_horoX (hθ : σ.θ₂ = 0) {z : ℂ} (hz : 0 < z.im) :
     σ.sinhN z = 4 * cuspZeroHeight z * (horoX z + 1 / 2) := by
   have hz0 : z ≠ 0 := fun h => by rw [h] at hz; simp at hz
@@ -424,8 +391,6 @@ theorem sinhN_eq_sinhRad {z : ℂ} (hz : z ∈ σ.domOne) :
   have h3 : 1 - ‖σ.discOne z‖ ^ 2 ≠ 0 := by nlinarith
   rw [σ.sinhN_eq_wallTwo hz.1, σ.wallTwo_eq_polar hz, σ.sinhRad_etaOne hz.1]
   field_simp
-
-/-! ### The triangle minus `v₁` in the bridge domains -/
 
 theorem coneDisc_re_mul (v z : ℂ) :
     (coneDisc v z).re * normSq (z - conj v) = (z.re - v.re) ^ 2 + z.im ^ 2 - v.im ^ 2 := by
@@ -575,8 +540,6 @@ theorem discAngle_mem_of_mem_triangle {z : ℂ} (hz : z ∈ σ.triangle) (hzv : 
     (by linarith [hm.2])
   linarith
 
-/-! ### Regions -/
-
 theorem im_le_cuspZeroHeight {z : ℂ} (hz : 0 < z.im) : z.im ≤ cuspZeroHeight z := by
   have := cuspZeroHeight_sub_im hz
   have : 0 ≤ z.re ^ 2 * (1 / z.im) := by positivity
@@ -609,8 +572,6 @@ theorem foldH_lt_cuspZeroHeight_of_etaOne_le (hθ : σ.θ₂ = 0) {z : ℂ} (hz 
   push Not at hle
   have := σ.foldH_lt_etaOne_of_cuspZeroHeight_le hθ hz hle
   linarith
-
-/-! ### Switch windows -/
 
 include h₁ h₂ in
 theorem sin_lt_of_window {z : ℂ} (hz : z ∈ σ.domOne) (he : σ.etaOne z = σ.foldH) {c : ℝ}
@@ -745,8 +706,6 @@ theorem foldB₀_lt_horoX (hθ : σ.θ₂ = 0) {z : ℂ} (hz : 0 < z.im)
   linarith
 
 end Params
-
-/-! ### The core certificates for points of the triangle -/
 
 theorem chart_neg_re {z : ℂ} (hz : 0 < z.im) :
     -(σ.fermiChart z).re = σ.sinhN z * (σ.fermiChart z).im := by
@@ -919,4 +878,4 @@ theorem wallSide_pos_of_outer_core (h₁ : Real.cos σ.θ₁ = 0 ∨ 1 / 2 ≤ R
 
 end ConeShape
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

@@ -5,26 +5,14 @@ import DifferentialGeometry.Geometry.Collapse.InducedVolumeComparison
 
 set_option autoImplicit false
 
-/-! # CH12-O44 G1: fixed-radius DISJ of a new model against an old family ([FROZEN] CH12-O44).
-
-* `exists_frontier_preimage_O44`: a preconnected set meeting the open image `f '' B` and its complement
-  meets `f '' (C \ B)` when `B ⊆ C`, `C` compact and `f` continuous on `C`.
-* `isOpen_image_slice_O44`: the image of an open subset of the slice under the smooth embedding is open.
-* `disjoint_fixed_radius_O44`: for an old family with INV2 (hpi07 inputs at `β_i` on a larger `Ω'_i`
-  and `slice ⊆ B(1/(2β_i))`) there is `R0` such that every new model whose basepoint image is
-  `wstar`-thick and escapes the old images of `B(R0 i)` has, for each fixed radius `R` at which the
-  HLOW thickness bound holds, the image of `B_H(R)` eventually disjoint from all old full slices.
-  Proof: basepoint escape (hpi07 contrapositive, R0 i = 1/min(wstar, w0_i) + 1), frontier of
-  `map_i '' B(1/(2β_i))`, thick transfer at the frontier point (depth `1/(2β_i t) → ∞`). -/
-
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology Set
-open Manifold GC.LongTime
+open DifferentialGeometry.RicciFlow.Surgery.Topology Set
+open Manifold DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff ENNReal Topology
 universe u
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 theorem exists_frontier_preimage_O44 {M X : Type*} [TopologicalSpace M] [TopologicalSpace X]
     [T2Space X] (f : M → X) {B C : Set M} (hBC : B ⊆ C) (hC : IsCompact C)
@@ -69,7 +57,7 @@ theorem riemannianClosedBallOf_subset_ballOf_O44 (H : FiniteVolumeHyperbolicMode
   fun _ hx => lt_of_le_of_lt hx ((ENNReal.ofReal_lt_ofReal_iff (hr.trans_lt h)).mpr h)
 
 theorem disjoint_fixed_radius_O44 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (K : ℕ)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ)
     (hHG03 : ∀ H : FiniteVolumeHyperbolicModel.{u}, Nonempty (HyperbolicTruncation H))
     (wstar : ℝ) (hw : 0 < wstar) {count : ℕ} (model : Fin count → FiniteVolumeHyperbolicModel.{u})
     (start : Fin count → ℝ) (Ω : ∀ i, TopologicalSpace.Opens (ℝ × (model i).Carrier))
@@ -137,7 +125,6 @@ theorem disjoint_fixed_radius_O44 {P : OrientedThreeStage.{u}} {g : P.Metric}
   have hTei : Te i ≤ t := (le_abs_self _).trans (by linarith [abs_nonneg (T7 i), abs_nonneg (Tb i)])
   have hTLt : TL ≤ t := (le_max_left _ _).trans ((le_max_left _ _).trans hT)
   have hTαt : Tα ≤ t := (le_max_right _ _).trans ((le_max_left _ _).trans hT)
-  -- radii
   have hb := hβpos i t hi
   set ρ : ℝ := (2 * β i t)⁻¹ with hρ
   have hρpos : 0 < ρ := inv_pos.mpr (by positivity)
@@ -155,7 +142,6 @@ theorem disjoint_fixed_radius_O44 {P : OrientedThreeStage.{u}} {g : P.Metric}
   have hAopen : IsOpen (map i t hi '' riemannianBallOf (model i).metric (model i).basepoint ρ) :=
     isOpen_image_slice_O44 _ (map i t hi) (hem i t hi) (isOpen_riemannianBallOf_S61 _ _)
       (hBC.trans hCU)
-  -- thick transfer at level v ≤ w0 i
   have htr : ∀ (v : ℝ), 0 < v → v ≤ w0 i → ∀ q ∈ riemannianClosedBallOf (model i).metric
       (model i).basepoint ρ, ∀ r : ℝ, 0 < r →
       curvatureRadius (scaleMetric t⁻¹ (inv_pos.mpr ((hstart i).trans_le hi))
@@ -164,7 +150,6 @@ theorem disjoint_fixed_radius_O44 {P : OrientedThreeStage.{u}} {g : P.Metric}
         (postMetric F.observation t)) (map i t hi q) r →
       q ∈ riemannianBallOf (model i).metric (model i).basepoint v⁻¹ :=
     fun v hv0 hvle q hq r hr hcr hvol => hT7 i t hi hT7i v hv0 hvle q (hCB hq) r hr hcr hvol
-  -- new image: path connected, contains the basepoint image
   have hRα : R < 2 * (αH t)⁻¹ := by
     have h1 := hTα t hTαt
     have hαpos := hαpos t hn
@@ -179,7 +164,6 @@ theorem disjoint_fixed_radius_O44 {P : OrientedThreeStage.{u}} {g : P.Metric}
     change riemannianEDistOf H.metric H.basepoint H.basepoint < ENNReal.ofReal R
     rw [riemannianEDistOf_self]
     exact ENNReal.ofReal_pos.mpr hR
-  -- basepoint escape
   have hx0 : mapH t hn H.basepoint ∉ map i t hi '' riemannianBallOf (model i).metric
       (model i).basepoint ρ := by
     rintro ⟨q, hq, hqe⟩
@@ -196,7 +180,6 @@ theorem disjoint_fixed_radius_O44 {P : OrientedThreeStage.{u}} {g : P.Metric}
       ((ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_right (min_le_left _ _)
         (by positivity : (0 : ℝ) ≤ r ^ 3))).trans hvol)
     exact riemannianBallOf_mono _ _ (by linarith) hmem
-  -- frontier argument
   refine Set.disjoint_left.mpr fun z hz hzN => ?_
   obtain ⟨x, hx, rfl⟩ := hz
   have hzA : map i t hi x ∈ map i t hi '' riemannianBallOf (model i).metric (model i).basepoint ρ :=
@@ -216,4 +199,4 @@ theorem disjoint_fixed_radius_O44 {P : OrientedThreeStage.{u}} {g : P.Metric}
     rw [hρ]; exact inv_anti₀ (by positivity) hβv
   exact hqB (riemannianBallOf_mono _ _ hvρ hmem)
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

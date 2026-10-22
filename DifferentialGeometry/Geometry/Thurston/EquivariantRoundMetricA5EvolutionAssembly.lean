@@ -4,27 +4,6 @@ import DifferentialGeometry.Geometry.Thurston.EquivariantRoundMetricA5Tower
 import DifferentialGeometry.Geometry.Thurston.EquivariantRoundMetricA2
 import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEquivalence
 
-/-!
-# The normalized scalar curvature rate of a surface Ricci flow (assembly of a5.2)
-
-Chapter 7, packet P8, surface lemma U1, route (a), step a5.2 (potential gauge, design D18 (viii),
-review 18 §6).
-
-* `tracelessHessField g f`: the traceless Hessian `∇²f - ½ (Δf) g` as a smooth `(0, 2)`-field.
-* `kInf_bounds_of_rate`: a limit `k∞` of metrics `k(t)` (rate `(T* - t)^β` in `C^q`, `q ≤ 2`, with
-  respect to `g(0)`) inherits half the common lower bound and the `C²` bounds.
-* `surfaceFlow_normalized_scalar_rate` (D18 (viii)): the conditional core. Besides `T = T*` and
-  a5.1 (`hshi`) it takes the frozen statements of (i) (`hpot`, lane U1V), (iii) (`hiii`, lane
-  U1E2) and (v)+(vi) (`hgauge`, lane U1V) as hypotheses, and composes them with (ii′)
-  (`surfaceFlow_tracelessHess_decay`), (iv) (`surfaceFlow_exists_potential_gauge`) and (vii)
-  (`normalizedFlowMetric_scalar_rate_of_gauge`); a4 gives the exponent `c`. All rates are written
-  in `t`: the exponent `β` of (v) is already the `t`-exponent `β_t` (a rate `e^{-β_s s}` in
-  normalized time is `(T* - t)^{β_s / 2}`, `flowExtinctionTime_sub_eq_exp`). The terminal rate on
-  `[t₀, T)` extends to `[0, T)` by compactness.
-* `a5_decay`: D17's form for a maximal flow: `hTeq` from `surfaceFlow_maximal_time_eq` (a2) and
-  `hshi` from `surfaceFlow_shi_iterCov_bound` (a5.1); (i), (iii), (v)+(vi) remain hypotheses.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -32,11 +11,11 @@ noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.RicciFlow DifferentialGeometry.Integral.Measure
 open Bundle Filter Topology Set MeasureTheory
 open scoped Manifold ContDiff
 
-namespace GC.Geometry
+namespace DifferentialGeometry.Geometry
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -373,4 +352,4 @@ theorem a5_decay [NeZero (Module.finrank ℝ E)] [CompactSpace M] [ConnectedSpac
     (surfaceFlow_maximal_time_eq hdim hTm S hS hscal hmax)
     (surfaceFlow_shi_iterCov_bound hdim S hS hscal) hpot hiii hgauge
 
-end GC.Geometry
+end DifferentialGeometry.Geometry

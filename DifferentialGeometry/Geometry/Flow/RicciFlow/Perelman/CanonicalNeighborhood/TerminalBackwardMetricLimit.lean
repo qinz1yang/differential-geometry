@@ -5,10 +5,10 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.MetricComparison
 
 set_option autoImplicit false
 noncomputable section
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open Filter Set
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped _root_.Manifold ContDiff _root_.Topology
 universe u
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
@@ -176,4 +176,4 @@ theorem exists_backward_metric_limit_of_terminal_scalar_bound
     rw [hG n t ht]
     exact hj i hi t ht
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

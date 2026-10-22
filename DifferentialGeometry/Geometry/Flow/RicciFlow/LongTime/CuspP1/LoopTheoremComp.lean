@@ -1,8 +1,9 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.LoopTheoremCore
+
 set_option autoImplicit false
 open Set Topology
-namespace GC.LongTime.CuspP1
-open GC.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime
+open DifferentialGeometry.Topology
 
 theorem connectedComponentIn_range_family_LTP4 {E : Type*} [TopologicalSpace E] [T2Space E]
     {ι : Type} [Finite ι] [TopologicalSpace ι] [DiscreteTopology ι]
@@ -48,4 +49,4 @@ theorem connectedComponentIn_range_family_LTP4 {E : Type*} [TopologicalSpace E] 
       (hCsub.trans hrange.subset) ⟨_, hx, hxT⟩ ⟨y, hy, hyU⟩
     exact Set.disjoint_left.mp hdisj hw.2.1 hw.2.2
   · exact hT.isPreconnected.subset_connectedComponentIn hxT (hrange ▸ subset_union_left)
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

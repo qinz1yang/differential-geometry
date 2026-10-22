@@ -10,11 +10,11 @@ open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Perelman
 open scoped Manifold Topology ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 variable {E H M : Type*}
   [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -53,9 +53,9 @@ theorem lCut_null_of_rm
     hRm t (hsub ht) y
   rw [lCut_split_of_rm S hS K T hg x tau rho htr hreg hRm]
   exact measure_union_null
-    (DifferentialGeometry.PDE.RicciFlow.Perelman.lCutConj_null S hS T x tau g)
+    (DifferentialGeometry.RicciFlow.Perelman.lCutConj_null S hS T x tau g)
     (lCutMulti_null_of_rm S hS K T hg x tau htau hregTau hRmTau g)
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end

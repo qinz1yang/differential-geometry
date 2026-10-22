@@ -6,25 +6,19 @@ import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalCross
 
 set_option autoImplicit false
 
-/-!
-# CH12-S98 / G2b: N-level auxiliaries (two-sided C⁰ bound, Ricci naturality of `pullbackRestrict`)
--/
-
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Topology.Manifold
 open Set TopologicalSpace Manifold
 open scoped Manifold ContDiff Topology ENNReal
 universe u
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-/-- the open ball `B(2R)` as an `Opens`. -/
 def ballU_S98 (H : FiniteVolumeHyperbolicModel.{u}) (R : ℝ) : Opens H.Carrier :=
   ⟨riemannianBallOf H.metric H.basepoint (2 * R), isOpen_ball_S98 H (2 * R)⟩
 
-/-- two-sided form of `pullback_inner_le_of_ckErr_S49`. -/
 theorem abs_pullback_sub_le_S98 (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
     [TopologicalSpace N] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N] [IsManifold (𝓡 3) ∞ N]
     (g' : SmoothRiemannianMetric (𝓡 3) N) (c : ℝ) (f : H.Carrier → N) (p : H.Carrier) {δ : ℝ}
@@ -40,8 +34,6 @@ theorem abs_pullback_sub_le_S98 (H : FiniteVolumeHyperbolicModel.{u}) {N : Type 
   rw [Real.mul_self_sqrt (metric_inner_self_nonneg _ _ _)] at hb
   exact hb.trans (mul_le_mul_of_nonneg_right h0.le (metric_inner_self_nonneg _ _ _))
 
-/-- Ricci curvature and inner product of the pull-back `(f|_U)^* m` at `x : U` are those of `m` at `f x`
-on the pushed-forward vector (local isometry `f|_U : ↥U → N`). -/
 theorem ricci_pullbackRestrict_S98 (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
     [TopologicalSpace N] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N] [IsManifold (𝓡 3) ∞ N]
     [T2Space N] [SigmaCompactSpace N]
@@ -66,4 +58,4 @@ theorem ricci_pullbackRestrict_S98 (H : FiniteVolumeHyperbolicModel.{u}) {N : Ty
   · rw [hmet, ricciTensor_localPull (I := 𝓡 3) (J := 𝓡 3) m _ hloc x w w, hd]
   · rw [hmet, localPullMetric_inner, hd]
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

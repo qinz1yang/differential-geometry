@@ -3,7 +3,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.AncientScalarTimeC
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientMetricMonotonicity
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientTerminalBounds
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.TensorNormFinrankNeZero
-
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.Comparison
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientScalarMonotonicity
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientVolumeComparison
@@ -11,7 +10,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Anci
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Set
 open CanonicalNeighborhood
@@ -51,7 +50,7 @@ theorem exists_lCost_base_time_bound_of_ancient
     dsimp only [K]
     nlinarith [le_abs_self B, abs_nonneg B, sq_nonneg (|B|)]
   obtain ⟨C, hC, hscalarTime⟩ :=
-    DifferentialGeometry.PDE.RicciFlow.exists_scalar_time_lipschitz_bound_of_complete_ancient_bounded_curvature
+    DifferentialGeometry.RicciFlow.exists_scalar_time_lipschitz_bound_of_complete_ancient_bounded_curvature
       F.S F.isSolution hF.carrier_eq hF.regular_eq hK
       (fun t ht => ⟨hF.complete t ht⟩) (fun t ht x => (hB t ht x).trans hBK)
   have hmetric (x : F.M) (v : TangentSpace I x) :
@@ -90,5 +89,4 @@ theorem exists_lCost_base_time_exp_bound_of_ancient
       (mul_nonneg (by norm_num) hK) (sub_nonneg.mpr hRT))
     exact hsc.trans (le_mul_of_one_le_left (hC (T - s) hTs x).1 he)
 
-
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

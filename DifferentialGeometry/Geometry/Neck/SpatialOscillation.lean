@@ -7,10 +7,10 @@ noncomputable section
 open Set Manifold
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 set_option backward.isDefEq.respectTransparency false in
 private theorem abs_sub_le_of_path_bound
@@ -123,4 +123,4 @@ theorem exists_spatial_neck_slab_oscillation_constant :
     (add_le_add hfirst hsecond)
   exact ht.trans_eq (by dsimp only [C]; ring)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

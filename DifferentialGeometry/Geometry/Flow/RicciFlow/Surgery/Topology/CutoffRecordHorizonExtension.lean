@@ -5,7 +5,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCu
 noncomputable section
 open Set
 open scoped Manifold ContDiff
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 variable {H : RetainedCoreHistory.{u}}
@@ -37,4 +37,4 @@ theorem RetainedCoreHistory.poincareStandardDiscarded_extendHorizon
     ∀ i : Fin (H.extendHorizon T hT S hS).eventCount,
       ((H.extendHorizon T hT S hS).coreEvent i).toMetricCutCapEvent.poincareStandardDiscarded := hctrl
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -5,14 +5,6 @@ import DifferentialGeometry.Analysis.Integration.Measure.EuclideanPlane
 import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottIsometryTransport
 import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanProduct
 
-/-!
-# Native plane coordinates and actual coarse-chart anchor consumers
-
-The exact plane isometry transports the original comparison map. All four
-prescribed anchors lie in the actual approximation source, not merely in the
-coarse chart's larger ball.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -23,13 +15,12 @@ open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Geometry.Topology
 open DifferentialGeometry.Geometry.Operator
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
 
-namespace GC.MetricGeometry
-
+namespace DifferentialGeometry.MetricGeometry
 
 def planeReferenceIsometry : WithLp 2 (ℝ × ℝ) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 2) where
   toLinearEquiv := (WithLp.prodContinuousLinearEquiv 2 ℝ ℝ ℝ).toLinearEquiv.trans
@@ -51,7 +42,6 @@ def planeReferenceIsometry : WithLp 2 (ℝ × ℝ) ≃ₗᵢ[ℝ] EuclideanSpace
 @[simp] theorem planeReferenceIsometry_apply_one (z : WithLp 2 (ℝ × ℝ)) :
     planeReferenceIsometry z 1 = z.snd := by
   simp [planeReferenceIsometry, euclideanPlaneProdEquiv_symm_apply]
-
 
 def planeReferenceProductIsometry :
     WithLp 2 (ℝ × ℝ) ≃ᵢ WithLp 2 (EuclideanSpace ℝ (Fin 2) × PUnit.{1}) :=
@@ -131,7 +121,7 @@ theorem exists_planeReference_rankTwo_source (hΔ : 0 < Δ) (hν : 0 < ν) (hν1
   exact ⟨F, hfst, A, B, fun j => ⟨hAp j, hAx j, hAQ j, hAF j⟩,
     fun j => ⟨hBp j, hBx j, hBQ j, hBF j⟩⟩
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -282,7 +272,6 @@ theorem exists_coarse_edge_reference_parameters {β ε R : ℝ}
     exact (exists_planeComparison_of_infDist hΔ1 hβ hβsmall hβΔ hτbound hτβ
       hQp hdist hheight hcover hpA hborder hbordercover hx hxA hxA' hq hq').1
 
-
 section BufferedLipschitz
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -396,4 +385,3 @@ theorem edgeReference_image_clauses {X : Type*} [MetricSpace X] {x : X} {β γ :
     linarith [hclose y hy100]
 
 end DifferentialGeometry.Geometry.Collapse
-

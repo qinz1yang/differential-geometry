@@ -187,7 +187,6 @@ theorem exists_ball_or_complement_of_projective_sphere_frontier
       exact congrArg (fun A : Set Z => Aᶜ) hh
     exact ⟨hcl ▸ hVs, hcl ▸ hFc, hc ▸ hFi⟩
 
-
 omit [CompactSpace Z] in
 theorem exists_ball_or_complement_of_projective_cap_sphere_frontier
     (p : S3 → Z) (hp : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ p)

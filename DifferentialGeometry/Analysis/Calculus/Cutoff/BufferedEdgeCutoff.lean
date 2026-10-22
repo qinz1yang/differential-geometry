@@ -1,32 +1,6 @@
 import DifferentialGeometry.Analysis.Calculus.Cutoff.UniformAxisCutoff
 import Mathlib.Analysis.Calculus.MeanValue
 
-/-!
-# CFS23: a uniform buffered edge cutoff
-
-Blueprint `master207B.tex`, CFS23 (`prop:fibration-uniform-edge-cutoff`, lines 3353–3476), in the
-explicit finite-index form of external review 39, §5.3. It reuses the CFS22 kernel
-(`UniformAxisCutoff.lean`): the ramps `χ_{a,b} = cfsRamp χ a b` and the axis gates
-`a_i = cfsAxisGate χ Δ R_i u_i v_i`.
-
-New objects (all on an arbitrary real normed space `H`):
-* `cfsTrunc`: the truncation `T(s) = s · χ_{1/16,1/8}(s)`;
-* `cfsAxisRatioFactor`: the ratio factor `q(‖u‖/(ℓ v)) = 1 − χ_{6.2,6.8}(‖u‖/(ℓ v))`;
-* `cfsEdgeGate`: `B_E = χ_{1/8,1/4}(x'' / x_ρ) · q(‖x'‖/(Δ x''))`;
-* `cfsTruncAggregate`: `Z = χ_{1/2,1}(Σ_i T(v_i / R_i))`;
-* `cfsEdgeDefect`: `d_i = (v_i / R_i) Z − x'' / x_ρ`;
-* `cfsBufferedEdgeCutoff`: `ψ_e = χ_{1/4,1/2}(Σ_i a_i (B_E + χ_{1/8,1/4}(d_i)))`.
-
-Main theorem `cfs23_row`: under the CFS22 data minus its one-axis plateau hypothesis, plus the
-scale functional `x_ρ` with `x_ρ(F p) = ρ(p)`, the variable edge block `(x', x'')` with
-`(‖x'(F p)‖, x''(F p)) = (ρ t z₀, ρ z₀)` on `D = ⋃ U_i`, `z₀ = h(t/Δ) χ_{1/2,1}(Σ ζ_i)`, and the
-joint edge identity `ζ_i = 1 − χ_{8,9}(t/Δ)` where `|η_i| < 8Δ` on `U_i`, the cutoff `ψ_e` is
-smooth on `O = {x_ρ > 0}` with values in `[0, 1]`, equals one at `f(p)` on the joint inner region
-`{|η_i| < 6Δ, t < 6Δ}`, vanishes near `f(p)` off the joint outer region `{|η_i| < 7Δ, t < 7Δ}`
-(closed support), and has `‖Dψ_e‖ ≤ C₀/ρ(p)` at every point of the segment from `F(p)` to `f(p)`,
-which lies in `O`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -34,13 +8,12 @@ noncomputable section
 open Set Filter Topology
 open scoped ContDiff BigOperators
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 section RealProfiles
 
 variable {χ : ℝ → ℝ}
 
-/-- Mean value bound for a real function with a bounded derivative. -/
 theorem cfs_abs_sub_le_of_abs_deriv_le {g : ℝ → ℝ} (hg : Differentiable ℝ g) {C : ℝ}
     (hC : ∀ s, |deriv g s| ≤ C) (a b : ℝ) : |g a - g b| ≤ C * |a - b| := by
   have h := Convex.norm_image_sub_le_of_norm_deriv_le (s := univ) (fun x _ => hg x)
@@ -67,7 +40,6 @@ theorem cfsRamp_comp_eventually_zero {H : Type*} [TopologicalSpace H] (hχ0 : �
   filter_upwards [hg.eventually (gt_mem_nhds h)] with w hw
   exact cfsRamp_eq_zero hχ0 hab hw.le
 
-/-- The truncation `T(s) = s · χ_{1/16,1/8}(s)`. -/
 def cfsTrunc (χ : ℝ → ℝ) (s : ℝ) : ℝ := s * cfsRamp χ (1 / 16) (1 / 8) s
 
 theorem contDiff_cfsTrunc (hχ : ContDiff ℝ ∞ χ) : ContDiff ℝ ∞ (cfsTrunc χ) :=
@@ -147,7 +119,6 @@ section Product
 
 variable {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
 
-/-- Product rule bound for real functions. -/
 theorem cfs_norm_fderiv_mul_le {c d : H → ℝ} {z : H} (hc : DifferentiableAt ℝ c z)
     (hd : DifferentiableAt ℝ d z) {A B A' B' : ℝ} (hcA : |c z| ≤ A) (hdB : |d z| ≤ B)
     (hc' : ‖fderiv ℝ c z‖ ≤ A') (hd' : ‖fderiv ℝ d z‖ ≤ B') :
@@ -160,7 +131,6 @@ theorem cfs_norm_fderiv_mul_le {c d : H → ℝ} {z : H} (hc : DifferentiableAt 
         exact add_le_add (mul_le_mul hcA hd' (norm_nonneg _) ((abs_nonneg _).trans hcA))
           (mul_le_mul hdB hc' (norm_nonneg _) ((abs_nonneg _).trans hdB))
 
-/-- Chain rule bound for a ramp after a real function. -/
 theorem cfs_norm_fderiv_ramp_comp_le {χ : ℝ → ℝ} (hχ : ContDiff ℝ ∞ χ) {P : ℝ}
     (hP : ∀ t, |deriv χ t| ≤ P) {a b : ℝ} (hab : a < b) {g : H → ℝ} {z : H}
     (hg : DifferentiableAt ℝ g z) {B : ℝ} (hB : ‖fderiv ℝ g z‖ ≤ B) :
@@ -177,7 +147,6 @@ theorem cfs_differentiableAt_div {c d : H → ℝ} {z : H} (hc : DifferentiableA
   have h := hc.fun_mul (hd.fun_inv hx)
   simpa only [div_eq_mul_inv] using h
 
-/-- Quotient rule bound for a real function over a positive continuous linear functional. -/
 theorem cfs_norm_fderiv_div_clm_le {c : H → ℝ} {z : H} (hc : DifferentiableAt ℝ c z)
     (L : H →L[ℝ] ℝ) (hLz : 0 < L z) {A A' K : ℝ} (hcA : |c z| ≤ A)
     (hc' : ‖fderiv ℝ c z‖ ≤ A') (hL : ‖L‖ ≤ K) :
@@ -203,7 +172,6 @@ section RatioFactor
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
 
-/-- The ratio factor `q(‖u‖/(ℓ v)) = 1 − χ_{6.2,6.8}(‖u‖/(ℓ v))` of the CFS22/CFS23 gates. -/
 def cfsAxisRatioFactor (χ : ℝ → ℝ) (ℓ : ℝ) (u : H →L[ℝ] E) (v : H →L[ℝ] ℝ) (z : H) : ℝ :=
   1 - cfsRamp χ (31 / 5) (34 / 5) (‖u z‖ / (ℓ * v z))
 
@@ -251,7 +219,6 @@ theorem cfsAxisRatioFactor_contDiffAt (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t 
       (contDiffAt_const.mul v.contDiff.contDiffAt) (mul_ne_zero hℓ hv)
   exact contDiffAt_const.sub ((contDiff_cfsRamp hχ _ _).contDiffAt.comp z hs)
 
-/-- `‖D q‖ ≤ 13 P / v` at points with `v > 0`. -/
 theorem norm_fderiv_cfsAxisRatioFactor_le (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t ≤ 0, χ t = 0)
     (hχ1 : ∀ t, 1 ≤ t → χ t = 1) {P : ℝ} (hP : ∀ t, |deriv χ t| ≤ P) (hu : ‖u‖ ≤ 1)
     (hv : ‖v‖ ≤ 1) (hℓ : 1 ≤ ℓ) {z : H} (hvz : 0 < v z) :
@@ -331,7 +298,6 @@ section EdgeGate
 variable {E' : Type*} [NormedAddCommGroup E'] [InnerProductSpace ℝ E']
   {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
 
-/-- The edge gate `B_E = χ_{1/8,1/4}(x''/x_ρ) · q(‖x'‖/(Δ x''))`. -/
 def cfsEdgeGate (χ : ℝ → ℝ) (Δ : ℝ) (xρ : H →L[ℝ] ℝ) (x1 : H →L[ℝ] E') (x2 : H →L[ℝ] ℝ)
     (z : H) : ℝ :=
   cfsRamp χ (1 / 8) (1 / 4) (x2 z / xρ z) * cfsAxisRatioFactor χ Δ x1 x2 z
@@ -378,7 +344,6 @@ theorem cfsEdgeGate_contDiffAt (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t ≤ 0, 
     (x2.contDiff.contDiffAt.div xρ.contDiff.contDiffAt hz.ne')).mul
     (cfsAxisRatioFactor_contDiffAt x1 x2 hχ hχ0 hΔ hx2.ne')
 
-/-- `‖D (x''/x_ρ)‖ ≤ 10 / r` where `x_ρ ≥ r/2` and `|x''| ≤ 2r`. -/
 theorem norm_fderiv_cfsEdgeRatio_le (hxρ : ‖xρ‖ ≤ 1) (hx2 : ‖x2‖ ≤ 1) {r : ℝ} (hr : 0 < r)
     {z : H} (hzr : r ≤ 2 * xρ z) (hx2z : |x2 z| ≤ 2 * r) :
     ‖fderiv ℝ (fun w => x2 w / xρ w) z‖ ≤ 10 / r := by
@@ -399,7 +364,6 @@ theorem norm_fderiv_cfsEdgeRatio_le (hxρ : ‖xρ‖ ≤ 1) (hx2 : ‖x2‖ ≤
         · exact mul_le_mul_of_nonneg_right hinv zero_le_one
     _ = 10 / r := by field_simp; ring
 
-/-- `‖D B_E‖ ≤ 300 P / r` where `x_ρ ≥ r/2` and `|x''| ≤ 2r`. -/
 theorem norm_fderiv_cfsEdgeGate_le (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t ≤ 0, χ t = 0)
     (hχ1 : ∀ t, 1 ≤ t → χ t = 1) (hχI : ∀ t, χ t ∈ Icc (0 : ℝ) 1) {P : ℝ}
     (hP : ∀ t, |deriv χ t| ≤ P) (hxρ : ‖xρ‖ ≤ 1) (hx1 : ‖x1‖ ≤ 1) (hx2 : ‖x2‖ ≤ 1)
@@ -480,7 +444,6 @@ theorem cfs_norm_segment_sub_le {s : ℝ} (hs : s ∈ Icc (0 : ℝ) 1) (a b : H)
   calc s * ‖b - a‖ ≤ 1 * ‖b - a‖ := mul_le_mul_of_nonneg_right hs.2 (norm_nonneg _)
     _ = ‖b - a‖ := one_mul _
 
-/-- The axis gate equals one near a full marker inside the `6ℓ` core (CFS22 plateau step). -/
 theorem cfsAxisGate_eq_one_of_near (hχ0 : ∀ t ≤ 0, χ t = 0) (hχ1 : ∀ t, 1 ≤ t → χ t = 1)
     {ℓ R κ a : ℝ} (hR : 0 < R) (hℓ : 1 ≤ ℓ) (hκ0 : 0 ≤ κ) (hκ : κ ≤ 1 / 1000) {w : H}
     (hvw : R * (1 - κ) ≤ v w) (huw : ‖u w‖ ≤ R * a + κ * R) (ha : a < 6 * ℓ) :
@@ -504,7 +467,6 @@ theorem cfsAxisGate_eq_one_of_near (hχ0 : ∀ t ≤ 0, χ t = 0) (hχ1 : ∀ t,
     linarith
   rw [cfsAxisGate_eq_mul_ratioFactor, cfsAxisRatioFactor, hA, hB, sub_zero, mul_one]
 
-/-- The axis gate vanishes near a point whose marker block is far out (CFS22 support step). -/
 theorem cfsAxisGate_eventually_zero_of_far (hχ0 : ∀ t ≤ 0, χ t = 0)
     (hχ1 : ∀ t, 1 ≤ t → χ t = 1) {ℓ R κ ζ a : ℝ} (hR : 0 < R) (hℓ : 1 ≤ ℓ) (hκ0 : 0 ≤ κ)
     (hκ : κ ≤ 1 / 1000) (hζ : 0 ≤ ζ) {w : H} (hvw : |v w - R * ζ| ≤ κ * R)
@@ -537,11 +499,9 @@ section Aggregate
 variable {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
   {I : Type*} [Fintype I]
 
-/-- The truncated aggregate `Z = χ_{1/2,1}(Σ_i T(v_i / R_i))`. -/
 def cfsTruncAggregate (χ : ℝ → ℝ) (R : I → ℝ) (v : I → H →L[ℝ] ℝ) (z : H) : ℝ :=
   cfsRamp χ (1 / 2) 1 (∑ i, cfsTrunc χ (v i z / R i))
 
-/-- The edge defect `d_i = (v_i / R_i) Z − x''/x_ρ`. -/
 def cfsEdgeDefect (χ : ℝ → ℝ) (R : I → ℝ) (v : I → H →L[ℝ] ℝ) (xρ x2 : H →L[ℝ] ℝ) (i : I)
     (z : H) : ℝ :=
   v i z / R i * cfsTruncAggregate χ R v z - x2 z / xρ z
@@ -580,7 +540,6 @@ theorem norm_fderiv_div_const_clm_le (L : H →L[ℝ] ℝ) (hL : ‖L‖ ≤ 1) 
   rw [cfs_div_const_clm_eq, ContinuousLinearMap.fderiv]
   exact cfs_norm_inv_smul_clm_le L hL hc
 
-/-- `‖D T(v/R)‖ ≤ (1 + 2P)/R`. -/
 theorem norm_fderiv_cfsTrunc_comp_le (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t ≤ 0, χ t = 0)
     (hχ1 : ∀ t, 1 ≤ t → χ t = 1) (hχI : ∀ t, χ t ∈ Icc (0 : ℝ) 1) {P : ℝ}
     (hP : ∀ t, |deriv χ t| ≤ P) (L : H →L[ℝ] ℝ) (hL : ‖L‖ ≤ 1) {c : ℝ} (hc : 0 < c) (z : H) :
@@ -593,8 +552,6 @@ theorem norm_fderiv_cfsTrunc_comp_le (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t �
   exact h.trans (mul_le_mul_of_nonneg_left (norm_fderiv_div_const_clm_le L hL hc z)
     (by positivity))
 
-/-- `‖DZ‖ ≤ 8 N P² / r` when only the indices of `S` (`|S| ≤ N`, `R_i ≥ 4r/5`) have markers
-`≥ 1/16` at `z`. -/
 theorem norm_fderiv_cfsTruncAggregate_le (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t ≤ 0, χ t = 0)
     (hχ1 : ∀ t, 1 ≤ t → χ t = 1) (hχI : ∀ t, χ t ∈ Icc (0 : ℝ) 1) {P : ℝ} (hP1 : 1 ≤ P)
     (hP : ∀ t, |deriv χ t| ≤ P) (hv : ∀ i, ‖v i‖ ≤ 1) (hR : ∀ i, 0 < R i) {N : ℕ}
@@ -644,7 +601,6 @@ theorem norm_fderiv_cfsTruncAggregate_le (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀
   have : P * (1 + 2 * P) ≤ 3 * P ^ 2 := by nlinarith
   nlinarith
 
-/-- `|Z w − Z w'| ≤ 2P Σ_i |T(v_i w / R_i) − T(v_i w' / R_i)|`. -/
 theorem abs_cfsTruncAggregate_sub_le (hχ : ContDiff ℝ ∞ χ) {P : ℝ}
     (hP : ∀ t, |deriv χ t| ≤ P) (w w' : H) :
     |cfsTruncAggregate χ R v w - cfsTruncAggregate χ R v w'| ≤
@@ -665,7 +621,6 @@ theorem cfsEdgeDefect_contDiffAt (hχ : ContDiff ℝ ∞ χ) (xρ x2 : H →L[�
   ((((v i).contDiff.div_const (R i)).mul (contDiff_cfsTruncAggregate R v hχ)).contDiffAt).sub
     (x2.contDiff.contDiffAt.div xρ.contDiff.contDiffAt hz)
 
-/-- `‖D d_i‖ ≤ 2 B_Z + 1/R_i + 10/r`. -/
 theorem norm_fderiv_cfsEdgeDefect_le (hχ : ContDiff ℝ ∞ χ) (hχI : ∀ t, χ t ∈ Icc (0 : ℝ) 1)
     (hv : ∀ i, ‖v i‖ ≤ 1) (hR : ∀ i, 0 < R i) (xρ x2 : H →L[ℝ] ℝ) (hxρ : ‖xρ‖ ≤ 1)
     (hx2 : ‖x2‖ ≤ 1) (i : I) {r BZ : ℝ} (hr : 0 < r) {z : H} (hzr : r ≤ 2 * xρ z)
@@ -705,14 +660,12 @@ variable {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
   [∀ i, InnerProductSpace ℝ (E i)]
   {E' : Type*} [NormedAddCommGroup E'] [InnerProductSpace ℝ E']
 
-/-- The summand `a_i (B_E + χ_{1/8,1/4}(d_i))` of CFS23. -/
 def cfsEdgeSummand (χ : ℝ → ℝ) (Δ : ℝ) (R : I → ℝ) (u : ∀ i, H →L[ℝ] E i)
     (v : I → H →L[ℝ] ℝ) (xρ : H →L[ℝ] ℝ) (x1 : H →L[ℝ] E') (x2 : H →L[ℝ] ℝ) (i : I)
     (z : H) : ℝ :=
   cfsAxisGate χ Δ (R i) (u i) (v i) z *
     (cfsEdgeGate χ Δ xρ x1 x2 z + cfsRamp χ (1 / 8) (1 / 4) (cfsEdgeDefect χ R v xρ x2 i z))
 
-/-- The buffered edge cutoff `ψ_e = χ_{1/4,1/2}(Σ_i a_i (B_E + χ_{1/8,1/4}(d_i)))` of CFS23. -/
 def cfsBufferedEdgeCutoff (χ : ℝ → ℝ) (Δ : ℝ) (R : I → ℝ) (u : ∀ i, H →L[ℝ] E i)
     (v : I → H →L[ℝ] ℝ) (xρ : H →L[ℝ] ℝ) (x1 : H →L[ℝ] E') (x2 : H →L[ℝ] ℝ) (z : H) : ℝ :=
   cfsRamp χ (1 / 4) (1 / 2) (∑ i, cfsEdgeSummand χ Δ R u v xρ x1 x2 i z)
@@ -746,7 +699,6 @@ theorem cfsBufferedEdgeCutoff_contDiffAt (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀
   (contDiff_cfsRamp hχ _ _).contDiffAt.comp z
     (ContDiffAt.sum fun i _ => cfsEdgeSummand_contDiffAt R u v xρ x1 x2 hχ hχ0 hχ1 hR hΔ i hz)
 
-/-- CFS23 smoothness: `ψ_e` is smooth on `O = {x_ρ > 0}`. -/
 theorem cfsBufferedEdgeCutoff_contDiffOn (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t ≤ 0, χ t = 0)
     (hχ1 : ∀ t, 1 ≤ t → χ t = 1) (hR : ∀ i, 0 < R i) (hΔ : 0 < Δ) :
     ContDiffOn ℝ ∞ (cfsBufferedEdgeCutoff χ Δ R u v xρ x1 x2) {z | 0 < xρ z} := fun _ hz =>
@@ -765,7 +717,6 @@ theorem cfs_kappa_facts {P : ℝ} (hP1 : 1 ≤ P) (N : ℕ) :
     nlinarith
   · field_simp
 
-/-- CFS23 exact plateau: `ψ_e(f p) = 1` on the joint inner region `{|η_i| < 6Δ, t < 6Δ}`. -/
 theorem cfs23_plateau (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t ≤ 0, χ t = 0)
     (hχ1 : ∀ t, 1 ≤ t → χ t = 1) (hχI : ∀ t, χ t ∈ Icc (0 : ℝ) 1) (hχmono : Monotone χ)
     {P : ℝ} (hP1 : 1 ≤ P) (hP : ∀ t, |deriv χ t| ≤ P) (N : ℕ) (hu : ∀ i, ‖u i‖ ≤ 1)
@@ -795,7 +746,6 @@ theorem cfs23_plateau (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t ≤ 0, χ t = 0)
   have hΔ0 : 0 < Δ := by linarith only [hΔ]
   have hρp := hρ p
   have hRi := hR i
-  -- the full marker of the witness
   have hζ1 : ζ i p = 1 := by
     rw [hedge i p hpU (by linarith only [hη6, hΔ0]), cfsRamp_eq_zero hχ0 (by norm_num) ?_, sub_zero]
     rw [div_le_iff₀ hΔ0]
@@ -815,7 +765,6 @@ theorem cfs23_plateau (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t ≤ 0, χ t = 0)
       apply mul_le_mul_of_nonneg_right _ hρp.le
       linarith only [hκsmall]
     linarith only [he, this]
-  -- the axis gate of the witness equals one
   have hvdiff := cfs_abs_clm_sub_le (v i) (hv i) (f p) (F p)
   rw [hv1] at hvdiff
   have hvf_lo : R i * (1 - κ) ≤ v i (f p) := by
@@ -829,7 +778,6 @@ theorem cfs23_plateau (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t ≤ 0, χ t = 0)
     linarith only [h1, hudiff, heR]
   have hgate : cfsAxisGate χ Δ (R i) (u i) (v i) (f p) = 1 :=
     cfsAxisGate_eq_one_of_near (u i) (v i) hχ0 hχ1 hRi hΔ hκpos.le hκsmall hvf_lo huf hη6
-  -- the edge data
   obtain ⟨hx1F, hx2F⟩ := hedgeblock p ⟨i, hpU⟩
   have hz0I : 0 ≤ h (t p / Δ) * cfsRamp χ (1 / 2) 1 (∑ j, ζ j p) ∧
       h (t p / Δ) * cfsRamp χ (1 / 2) 1 (∑ j, ζ j p) ≤ 1 := by
@@ -852,13 +800,12 @@ theorem cfs23_plateau (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t ≤ 0, χ t = 0)
   have hx2hi : x2 (f p) ≤ ρ p * z₀ + e := by linarith only [(abs_le.mp hx2diff).2]
   have hxρpos : 0 < xρ (f p) := by linarith only [hxρlo, heρ, hρp]
   have hρz0 : 0 ≤ ρ p * z₀ := mul_nonneg hρp.le hz0I.1
-  -- the witness summand is at least one
   have hBb : 1 ≤ cfsEdgeGate χ Δ xρ x1 x2 (f p) +
       cfsRamp χ (1 / 8) (1 / 4) (cfsEdgeDefect χ R v xρ x2 i (f p)) := by
     have hBI := cfsEdgeGate_mem_Icc (Δ := Δ) xρ x1 x2 hχI (f p)
     have hbI := cfsRamp_mem_Icc hχI (1 / 8) (1 / 4) (cfsEdgeDefect χ R v xρ x2 i (f p))
     by_cases hz : 3 / 8 ≤ z₀
-    · -- the edge gate is saturated
+    ·
       have hρz : 3 / 8 * ρ p ≤ ρ p * z₀ := by
         have := mul_le_mul_of_nonneg_left hz hρp.le
         linarith only [this]
@@ -878,7 +825,7 @@ theorem cfs23_plateau (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t ≤ 0, χ t = 0)
           have k6 : ρ p * t p * z₀ = t p * (ρ p * z₀) := by ring
           linarith only [hx1f, k1, k2, k3, k4, k5, k6, he0]
       linarith only [hB1, hbI.1]
-    · -- the defect gate is saturated
+    ·
       rw [not_le] at hz
       have hρz : ρ p * z₀ ≤ 3 / 8 * ρ p := by
         have := mul_le_mul_of_nonneg_left hz.le hρp.le
@@ -935,8 +882,6 @@ theorem cfs23_plateau (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t ≤ 0, χ t = 0)
             (Finset.mem_univ i)
   exact cfsRamp_eq_one hχ1 (by norm_num) (by linarith only [hsum])
 
-/-- CFS23 closed-support localization: `ψ_e` vanishes on a neighbourhood of `f(p)` unless `p`
-lies in the joint outer region `{|η_i| < 7Δ, t < 7Δ}`. -/
 theorem cfs23_support (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t ≤ 0, χ t = 0)
     (hχ1 : ∀ t, 1 ≤ t → χ t = 1) (hχI : ∀ t, χ t ∈ Icc (0 : ℝ) 1) (hχmono : Monotone χ)
     {P : ℝ} (hP1 : 1 ≤ P) (hP : ∀ t, |deriv χ t| ≤ P) (N : ℕ) (hu : ∀ i, ‖u i‖ ≤ 1)
@@ -985,7 +930,6 @@ theorem cfs23_support (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t ≤ 0, χ t = 0)
   have hxρlo : ρ p - e ≤ xρ (f p) := by linarith only [(abs_le.mp hxρdiff).1]
   have hxρhi : xρ (f p) ≤ ρ p + e := by linarith only [(abs_le.mp hxρdiff).2]
   have hxρpos : 0 < xρ (f p) := by linarith only [hxρlo, heρ, hρp]
-  -- the truncated aggregate at `F p` and its perturbation
   let S : Finset I := Finset.univ.filter fun j => 0 < ζ j p
   have hmF : ∀ j, v j (F p) / R j = ζ j p := fun j => by
     rw [(hblock j p).2, mul_div_cancel_left₀ _ (hR j).ne']
@@ -1038,7 +982,6 @@ theorem cfs23_support (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t ≤ 0, χ t = 0)
           calc 2 * P * (N * ((1 + 2 * P) * κ)) = (2 * P * (1 + 2 * P)) * (N * κ) := by ring
             _ ≤ (6 * P ^ 2) * (N * κ) := mul_le_mul_of_nonneg_right h6 hk
             _ = 6 * N * P ^ 2 * κ := by ring
-  -- every summand vanishes near `f p`
   have hsummand : ∀ i,
       cfsEdgeSummand χ Δ R u v xρ x1 x2 i =ᶠ[𝓝 (f p)] fun _ => 0 := by
     intro i
@@ -1090,7 +1033,6 @@ theorem cfs23_support (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t ≤ 0, χ t = 0)
     rw [hx2F] at hx2diff
     have hx2lo : ρ p * (ζ i p * Z₀) - e ≤ x2 (f p) := by linarith only [(abs_le.mp hx2diff).1]
     have hx2hi : x2 (f p) ≤ ρ p * (ζ i p * Z₀) + e := by linarith only [(abs_le.mp hx2diff).2]
-    -- the defect gate vanishes near `f p`
     have hb : (fun z => cfsRamp χ (1 / 8) (1 / 4) (cfsEdgeDefect χ R v xρ x2 i z)) =ᶠ[𝓝 (f p)]
         fun _ => 0 := by
       refine cfsRamp_comp_eventually_zero hχ0 (by norm_num)
@@ -1121,7 +1063,6 @@ theorem cfs23_support (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t ≤ 0, χ t = 0)
           v i (f p) / R i * Zf - x2 (f p) / xρ (f p) := rfl
       rw [hdef]
       linarith only [k1, k2, k3, k4, hvE, hNκ, hκsmall]
-    -- the edge gate vanishes near `f p`
     have hB : cfsEdgeGate χ Δ xρ x1 x2 =ᶠ[𝓝 (f p)] fun _ => 0 := by
       by_cases hvE : x2 (f p) / xρ (f p) < 1 / 8
       · exact cfsEdgeGate_eventually_zero_of_lt xρ x1 x2 hχ0 hxρpos.ne' hvE
@@ -1157,8 +1098,6 @@ theorem cfs23_support (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t ≤ 0, χ t = 0)
   simp only [cfsBufferedEdgeCutoff, hz, Finset.sum_const_zero]
   exact cfsRamp_eq_zero hχ0 (by norm_num) (by norm_num)
 
-/-- CFS23 derivative bound: every point of the segment from `F p` to `f p` lies in
-`O = {x_ρ > 0}` and `‖Dψ_e‖ ≤ C₀ / ρ(p)` there, `C₀ = 10⁴ (N+1)² P⁴`. -/
 theorem cfs23_segment (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t ≤ 0, χ t = 0)
     (hχ1 : ∀ t, 1 ≤ t → χ t = 1) (hχI : ∀ t, χ t ∈ Icc (0 : ℝ) 1) {P : ℝ} (hP1 : 1 ≤ P)
     (hP : ∀ t, |deriv χ t| ≤ P) (N : ℕ) (hu : ∀ i, ‖u i‖ ≤ 1) (hv : ∀ i, ‖v i‖ ≤ 1)
@@ -1248,7 +1187,6 @@ theorem cfs23_segment (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t ≤ 0, χ t = 0)
       have : R i * ζ i p ≤ R i * 1 := mul_le_mul_of_nonneg_left hζ1 hRi.le
       have : κ * R i ≤ 1 / 1000 * R i := mul_le_mul_of_nonneg_right hκsmall hRi.le
       linarith only [h1, h2, this, mul_le_mul_of_nonneg_left hζ1 hRi.le, hRi]
-    -- the derivative of each factor
     have hgd : ‖fderiv ℝ (cfsAxisGate χ Δ (R i) (u i) (v i)) z‖ ≤ 75 / 2 * P / ρ p := by
       refine (norm_fderiv_cfsAxisGate_le hχ hχ0 hχ1 hχI (u i) (v i) hP1 hP (hu i) (hv i) hRi hΔ
         z).trans ?_
@@ -1321,7 +1259,6 @@ theorem cfs23_segment (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t ≤ 0, χ t = 0)
       _ ≤ 700 * ((N : ℝ) + 1) * P ^ 3 / ρ p := by
           apply div_le_div_of_nonneg_right _ hρp.le
           linarith only [hP3, hNP3, hP1]
-  -- the sum and the outer ramp
   have hsdiff : ∀ i ∈ (Finset.univ : Finset I),
       DifferentiableAt ℝ (cfsEdgeSummand χ Δ R u v xρ x1 x2 i) z := fun i _ =>
     (cfsEdgeSummand_contDiffAt R u v xρ x1 x2 hχ hχ0 hχ1 hR hΔ0 i hxpos).differentiableAt
@@ -1357,14 +1294,6 @@ theorem cfs23_segment (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t ≤ 0, χ t = 0)
               mul_le_mul_of_nonneg_right h1 hk
           _ = 10 ^ 4 * ((N : ℝ) + 1) ^ 2 * P ^ 4 := by ring
 
-/-- CFS23 (`prop:fibration-uniform-edge-cutoff`, B:3353) in the explicit finite-index form of
-external review 39, §5.3: the CFS22 data without the one-axis plateau hypothesis, a monotone
-profile, the scale functional `x_ρ` with `x_ρ(F p) = ρ(p)`, the variable edge block
-`(‖x'(F p)‖, x''(F p)) = (ρ t z₀, ρ z₀)` on `D = ⋃ U_i` with `z₀ = h(t/Δ) χ_{1/2,1}(Σ ζ_i)`, and
-the joint edge identity `ζ_i = 1 − χ_{8,9}(t/Δ)` where `|η_i| < 8Δ` on `U_i`. Conclusions: `ψ_e`
-is smooth on `O = {x_ρ > 0}` with values in `[0, 1]`; `ψ_e(f p) = 1` on the joint inner region;
-`f p ∈ tsupport ψ_e` only from the joint outer region (closed support, in fact in all of `H`);
-every segment point lies in `O` with `‖Dψ_e‖ ≤ 10⁴ (N+1)² P⁴ / ρ(p)`. -/
 theorem cfs23_row (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t ≤ 0, χ t = 0)
     (hχ1 : ∀ t, 1 ≤ t → χ t = 1) (hχI : ∀ t, χ t ∈ Icc (0 : ℝ) 1) (hχmono : Monotone χ)
     {P : ℝ} (hP1 : 1 ≤ P) (hP : ∀ t, |deriv χ t| ≤ P) (N : ℕ) (hu : ∀ i, ‖u i‖ ≤ 1)
@@ -1427,4 +1356,4 @@ theorem cfs23_row (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t ≤ 0, χ t = 0)
 
 end Row
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

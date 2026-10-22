@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Connection.LeviCivita.Defs
+
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
@@ -8,9 +9,7 @@ open Bundle Manifold Set
 open scoped Manifold Topology ContDiff
 
 namespace DifferentialGeometry
-namespace PDE
-namespace DeTurck
-
+namespace RicciFlow.DeTurck
 
 open DifferentialGeometry.Integral.Measure
 
@@ -140,6 +139,5 @@ theorem connectionDifference_contMDiffOn (g g' : SmoothRiemannianMetric I M)
         (fun y => (LeviCivita (I := I) g').toFun σ y (τ y))) x⟩
   rw [Pi.sub_apply, hval]
 
-end DeTurck
-end PDE
+end RicciFlow.DeTurck
 end DifferentialGeometry

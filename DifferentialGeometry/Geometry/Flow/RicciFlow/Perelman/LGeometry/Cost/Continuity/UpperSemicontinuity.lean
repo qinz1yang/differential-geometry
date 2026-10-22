@@ -6,7 +6,7 @@ import Mathlib.Topology.Semicontinuity.Basic
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Filter Manifold Set
 open DifferentialGeometry.Geometry.Curvature
@@ -91,4 +91,4 @@ theorem upperSemicontinuous_lCost_of_complete_bounded_curvature
         b hb (hnoBall (extChartAt I y z) hz)
     simpa only [hyCost, hzCost] using hA
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

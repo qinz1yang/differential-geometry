@@ -1,7 +1,6 @@
 import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothInSpace.VariationalODE.BanachIC
 import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 
-
 noncomputable section
 
 namespace DifferentialGeometry.Analysis.ODE.Flow

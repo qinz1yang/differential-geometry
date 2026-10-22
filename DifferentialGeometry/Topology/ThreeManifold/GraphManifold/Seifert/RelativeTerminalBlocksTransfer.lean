@@ -1,14 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveMergeLedgerKeptPorts
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeTerminalBlocksSelected
-
-/-!
-# Passive selected stars under an actual selected contraction
-
-A selected star disjoint from the contracted pieces retains its actual compact product and
-solid pieces, full half collars, directed arm labels and filling slopes. Native kept indices
-also identify its selected set exactly, for recursion through finite disjoint groups.
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeTerminalBlocksSelected
 
 set_option autoImplicit false
 
@@ -16,12 +7,12 @@ set_option backward.isDefEq.respectTransparency false
 
 noncomputable section
 
-open Set Function DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open Set Function DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace TorusPresentation
 
@@ -100,7 +91,6 @@ private theorem relativeTransfer_arm_right (l : Fin d.fillingCount) :
   rw [he] at hp
   exact hp
 
-
 def relativeSelectedTransfer : SelectedStarGroup (T.contractAlong S K hK hext hk hconn) d where
   center := T.contractAlongKeptIndex S K hK hext hk hconn
     (G.relativeTransfer_center_not_mem S hG)
@@ -150,4 +140,4 @@ theorem relativeSelectedTransfer_index_mem_set {i : Fin T.components.count} (hi 
 
 end SelectedStarGroup
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

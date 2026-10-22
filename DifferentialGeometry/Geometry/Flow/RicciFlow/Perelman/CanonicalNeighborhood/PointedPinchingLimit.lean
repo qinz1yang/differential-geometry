@@ -4,12 +4,11 @@ import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergen
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PointedSectionalCurvature
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PointedScalarConvergence
 
-
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open Bundle _root_.Manifold Filter Set
 open DifferentialGeometry.Geometry.Curvature
@@ -18,7 +17,6 @@ open KappaSolutions
 open scoped _root_.Manifold ContDiff _root_.Topology BigOperators
 
 universe u uE uH
-
 
 theorem rescalePinchingFunction_tendsto_zero_of_eventually_bounded
     {Phi : ℝ → ℝ} (hPhi : AdmissiblePinchingFunction Phi)
@@ -50,7 +48,6 @@ attribute [local instance] PointedRiemannianManifold.topology
   PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
   PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
   PointedRiemannianManifold.t2TangentBundle
-
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem curvatureOperator_nonnegative_of_pointed_admissible_pinching_eventually
@@ -124,7 +121,6 @@ theorem sectional_nonnegative_of_pointed_admissible_pinching_eventually
     tensor04StandardAt_apply, metricAlgebraicCurvatureTensorAt_coe,
     metricRm04StandardAt_apply] using h
 
-
 omit [NeZero (Module.finrank ℝ E)] in
 theorem sectional_nonnegative_of_pointed_admissible_pinching
     (C : MetricConvergenceData F)
@@ -140,8 +136,6 @@ theorem sectional_nonnegative_of_pointed_admissible_pinching
   exact sectional_nonnegative_of_pointed_admissible_pinching_eventually C hcanonical hPhi
     Q hQpos hQ (Eventually.of_forall fun k => hpinching (subseq k))
 
-
-
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 end

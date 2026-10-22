@@ -1,43 +1,23 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WindowDataST
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PostStageGeneralST
 
-/-!
-# regular 时刻 `t₀` 的 window 数据加强版：`Φ` 在边界曲线上的 `t`-速度（lane S-A14-STATIC-2，G1）
-
-`window_data_of_no_event_ST`（G6）把 `Φ` 藏在 `∃` 里，结论里没有 `Φ` 的 `t`-速度信息。本文件复制
-G6 的构造（同一个 `Φd`、`isotopyExtend_ST`、`stageDiffeo_ST`），在原有条款之外多一条 **`hvel`**
-（O-W-CURV 冻结的形状）：对每个 `s`，`W s := ∂_r|_{t₀} Φ r (γ_{t₀}(s))` 在 `postMetric t₀` 下满足
-`√(g(W s, W s))·√t₀ < cores.accuracy t₀`（parabolic scaling 下的速度小）。
-
-数学：`Φ r (γ_{t₀}(s)) = ι_{t₀}(z(r, x))`（`x = cuspMap(loop s, halfZero) ∈ range inclusion`），其
-`t`-速度就是 `static_patches` 在 `x` 的 patch 的 `track` 速度经 cast diffeo
-`c : postStage t₀ ≃ stageAt` 的搬运：`c ∘ Φ_·(γ_{t₀} s) = track(·, x)`（`HEq` 链：
-`heq_stageDiffeo_ST_apply`、`ι_r(Φ_r γ_{t₀}) = γ_r`、patch `agrees`、无事件区间 `activeStage` 常值），
-再链式法则 + `postMetric = pullbackMetric stageMetric c`（G5 的 HEq 桥）+ patch 的 `speed` 字段。
-把 G6 证明里 `∀ t ∈ I` 的条款先作为 `hlast`（显式 `ι := stageDiffeo_ST hp`）证出，供 `hvel` 复用。
--/
-
 set_option autoImplicit false
 noncomputable section
 
 open Set Function Filter Manifold DifferentialGeometry DifferentialGeometry.Topology
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.Geometry.Curvature GC.Endpoint GC.LongTime.CuspP1
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.RicciFlow.LongTime
 open DifferentialGeometry.Geometry.Hyperbolic
 open scoped Manifold ContDiff Topology
 
-namespace GC.LongTime
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g} {K : ℕ}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
 
 section Velocity
 
-/-- 无事件窗口内 `t₀` 处，任何与 `cores.map i r · x` 在 `r ≈ t₀` 上 `HEq` 的光滑曲线 `φ`
-（`φ r ∈ postStage t₀`）的 `t₀`-速度 `φ'(t₀)` 在 `postMetric t₀` 下满足 patch 的 speed 界
-`g(φ', φ') < acc² / t₀`：`static_patches` 在 `x` 的 patch 的 `track` 经 `postStage t₀ = stageAt`
-的 cast diffeo `c` 满足 `c ∘ φ = track(·, x)`（活跃 stage 常值），链式法则给 `dc φ' = ∂_t track`。 -/
 theorem velocity_of_heq_curve_ST2 (cores : PersistentHyperbolicCores F K) {a0 b0 : ℝ}
     (ha0 : 0 ≤ a0) (hno : ∀ s ∈ F.observation.eventTimes, s ∉ Ioo a0 b0) {t₀ : ℝ}
     (ht₀ : t₀ ∈ Ioo a0 b0) (hstart : cores.start < t₀) (i : Fin cores.count)
@@ -106,8 +86,6 @@ theorem velocity_of_heq_curve_ST2 (cores : PersistentHyperbolicCores F K) {a0 b0
   rw [← hpb, Diffeomorph.pullbackMetric_inner, hW, hc0]
   exact hsp
 
-/-- `velocity_of_heq_curve_ST2` 的 scaled 形式：`√(g(φ', φ'))·√t₀ < acc t₀`（parabolic scaling 下
-的速度）。 -/
 theorem velocity_sqrt_of_heq_curve_ST2 (cores : PersistentHyperbolicCores F K) {a0 b0 : ℝ}
     (ha0 : 0 ≤ a0) (hno : ∀ s ∈ F.observation.eventTimes, s ∉ Ioo a0 b0) {t₀ : ℝ}
     (ht₀ : t₀ ∈ Ioo a0 b0) (hstart : cores.start < t₀) (i : Fin cores.count)
@@ -125,7 +103,6 @@ theorem velocity_sqrt_of_heq_curve_ST2 (cores : PersistentHyperbolicCores F K) {
   rw [← Real.sqrt_mul hQ, Real.sqrt_lt' (cores.accuracy_pos t₀ hstart.le)]
   exact (lt_div_iff₀ hpos).mp h
 
-/-- 纯算术：`√Q·√t < a` ⇒ `Q < a² / t`（`Q ≥ 0`、`t > 0`）。 -/
 theorem lt_div_of_sqrt_mul_sqrt_lt_ST2 {Q a t : ℝ} (hQ : 0 ≤ Q) (ht : 0 < t)
     (h : Real.sqrt Q * Real.sqrt t < a) : Q < a ^ 2 / t := by
   rw [← Real.sqrt_mul hQ] at h
@@ -137,10 +114,6 @@ end Velocity
 
 section Main
 
-/-- **G1 主定理（`window_data_flux_of_no_event_ST2`）**：`window_data_of_no_event_ST` 的加强版，
-在 `Φ t₀ = refl` 之后多一条 `hvel`：`Φ` 在 `γ_{t₀}(s)` 处的 `t₀`-速度 `W s` 满足
-`√(g_{t₀}(W s, W s))·√t₀ < cores.accuracy t₀`（与 BOUNDARY `velocity_postMetric_BD` 第二条同形）。
-前提与原定理逐字相同。 -/
 theorem window_data_flux_of_no_event_ST2 (cores : PersistentHyperbolicCores F K)
     (E : PersistentCuspExterior cores) (i₀ : Fin cores.count)
     (port : Fin (E.truncation i₀).count) (loop : freeLoop Torus)
@@ -351,47 +324,6 @@ open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.MinimalSurface
 
 variable {cores : PersistentHyperbolicCores F K}
 
-/-- G1 consumer（type alignment + 用到 `hvel`）：`PrescribedCuspMeridian` 的加强 window 数据照旧喂给
-O-IFACE G2 的 `exists_C1_barrier_of_window_IF`（`hvel` 之外的条款逐字同 G6 的 consumer），并且
-`hvel` 本身给出 flux 被积函数里速度因子的平方形式 `g(W, W) < acc² / t₀`。 -/
-example (M : PrescribedCuspMeridian cores) {t₀ : ℝ} (ht₀ : M.exterior.start < t₀)
-    (hreg : t₀ ∉ F.observation.eventTimes) (A : ℝ → ℝ)
-    (hA_le : ∀ (t : ℝ) (ht : M.exterior.start ≤ t)
-      (v : C(closedDisk, (postStage F.observation t).Carrier)),
-      DiskSmoothUpToBoundary (E := EuclideanSpace ℝ (Fin 3)) v →
-      DiskWeakJordanTrace (M.transported t ht) v → range v ⊆ M.exterior.region t →
-      A t ≤ riemannianDiskArea (postMetric F.observation t) v) : True := by
-  obtain ⟨I, D, G, Φ, hI, ht₀I, hG, hD, hG₀, -, hΦ, hΦ₀, hvel, hι⟩ :=
-    window_data_flux_of_no_event_ST2 cores M.exterior M.model M.port M.loop M.transported
-      M.prescribed ht₀ hreg
-  have _key := @exists_C1_barrier_of_window_IF P g F.observation
-    (fun t => M.exterior.region t) M.exterior.start M.transported A t₀ ht₀.le hA_le I hI ht₀I G D
-    hG hD hG₀ Φ hΦ hΦ₀ (fun t ht hts => by
-      obtain ⟨ι, h1, h2, h3⟩ := hι t ht hts
-      exact ⟨ι, h1, h2, fun p hp => h3.le ⟨p, hp, rfl⟩⟩)
-  have _sq : ∀ s : ℝ,
-      (postMetric F.observation t₀).inner (loopLift (M.transported t₀ ht₀.le) s)
-        (mfderiv 𝓘(ℝ, ℝ) (𝓡 3) (fun r : ℝ => Φ r (loopLift (M.transported t₀ ht₀.le) s)) t₀ 1)
-        (mfderiv 𝓘(ℝ, ℝ) (𝓡 3) (fun r : ℝ => Φ r (loopLift (M.transported t₀ ht₀.le) s)) t₀ 1) <
-        cores.accuracy t₀ ^ 2 / t₀ := fun s => by
-    have hpos : 0 < t₀ := cores.start_pos.trans (M.exterior.after_cores.trans_lt ht₀)
-    exact lt_div_of_sqrt_mul_sqrt_lt_ST2 (metric_inner_self_nonneg _ _ _) hpos (hvel s)
-  trivial
-
-/-- G1 consumer：`PrescribedCuspMeridianTop_CPQ`（Top 版）同样适用，`hvel` 的点是
-`M.transported t₀`。 -/
-example (M : PrescribedCuspMeridianTop_CPQ cores) {t₀ : ℝ} (ht₀ : M.exterior.start < t₀)
-    (hreg : t₀ ∉ F.observation.eventTimes) : True := by
-  obtain ⟨I, D, G, Φ, -, -, -, -, -, -, -, -, hvel, -⟩ :=
-    window_data_flux_of_no_event_ST2 cores M.exterior M.model M.port M.loop M.transported
-      M.prescribed ht₀ hreg
-  have _v : ∀ s : ℝ,
-      Real.sqrt ((postMetric F.observation t₀).inner (loopLift (M.transported t₀ ht₀.le) s)
-        (mfderiv 𝓘(ℝ, ℝ) (𝓡 3) (fun r : ℝ => Φ r (loopLift (M.transported t₀ ht₀.le) s)) t₀ 1)
-        (mfderiv 𝓘(ℝ, ℝ) (𝓡 3) (fun r : ℝ => Φ r (loopLift (M.transported t₀ ht₀.le) s)) t₀ 1)) *
-        Real.sqrt t₀ < cores.accuracy t₀ := hvel
-  trivial
-
 end Consumer
 
-end GC.LongTime
+end DifferentialGeometry.RicciFlow.LongTime

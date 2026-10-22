@@ -20,7 +20,7 @@ import DifferentialGeometry.Geometry.Coordinates.Calculus.FixedBaseDerivative
 set_option autoImplicit false
 
 open DifferentialGeometry.Geometry.Connection
-namespace DifferentialGeometry.PDE.RicciFlow.Entropy
+namespace DifferentialGeometry.RicciFlow.Entropy
 
 noncomputable section
 
@@ -31,7 +31,6 @@ open DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff
 
 variable {M : Type*}
-
 
 variable {M : Type*}
 
@@ -171,4 +170,4 @@ def expWeightedIntegralVariationIntegrand
 
 end
 
-end DifferentialGeometry.PDE.RicciFlow.Entropy
+end DifferentialGeometry.RicciFlow.Entropy

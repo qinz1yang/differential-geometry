@@ -6,7 +6,7 @@ import DifferentialGeometry.Geometry.Comparison.ExactSplittingCompatibility
 
 set_option autoImplicit false
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 open Set Filter Metric
 open scoped Topology
@@ -107,4 +107,4 @@ theorem exists_splitting_compatibility_parameter {j k n : ℕ}
   obtain ⟨i, hi⟩ := hgood.exists
   exact hfail (α (χ i)) hi
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

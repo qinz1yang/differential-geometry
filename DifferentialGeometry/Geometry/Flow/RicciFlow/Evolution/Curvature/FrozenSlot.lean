@@ -1,15 +1,16 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Raising
 import DifferentialGeometry.Geometry.Connection.MetricTrace.Higher
+
 open DifferentialGeometry.Tensor.Multilinear
 open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle DifferentialGeometry.Tensor0SBundle Filter
 open DifferentialGeometry.Tensor.Coordinates
@@ -45,7 +46,6 @@ private theorem freezeAllButSlots_apply
   by_cases hi : i = q
   · subst hi; simp [freezeAllButSlots]
   · simp [freezeAllButSlots, Function.update_of_ne hi]
-
 
 noncomputable def freezeAllBut04Field
     (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
@@ -331,9 +331,9 @@ private theorem allBut04FreezeNabla
         4 cov A x (Fin.cons (X x)
           (Function.update (fun i : Fin 4 => Y i x) q U)) := hAtot.symm
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Tensor.Coordinates
@@ -460,4 +460,4 @@ theorem nablaRmFrozenSlot_eval
   exact allBut04FreezeNabla (I := I) (M := M)
     (S.family.connection (t : Real)) (S.base.rm04 (t : Real)) q X Y hYzero U
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

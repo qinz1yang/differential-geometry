@@ -3,39 +3,18 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6PreparedTime
 
 set_option autoImplicit false
 
-/-!
-# WindowNative：hSL1 rev2 ⇐ CC ∧ CE（O-CH11-NATIVE-WINDOW G1c，后缀 `_C11SP`）
-
-R-C11-19 D-19-2 第一箭头 (D4′) + CC ⇒ WindowNative 的 tower 层装配。结论**逐字** = NATIVE-NJ G1 rev2
-`P6NativeJetsV2C11SP.lean:45–118` 的 `hSL1` binder（生成器断言 `SL1body_rev2.txt` 逐行相等）。
-**块状态 BLOCKED[CE]**（不是 PROVISIONAL）：
-* `hCC` = NATIVE-CC 统一形（逐字 = `pairEDist_window_of_CC_record_C11SP` 的 binder，生成器断言）；
-* `hCE`（core exclusion）：regular-crossing 像不落在 `window '' {‖z‖ ≤ TE}`。树内**推不出**：
-  records 合取只有 `hasCanonicalWindow`（cap ⊆ window(‖x‖ ≤ TE)，单向），反向需
-  `StaticCapWitness.HasRadialCoordinates`（StaticCapCoordinates:20），而 `PreparedSpatialState.records`
-  不带径向坐标字段（`PreparedSpatialStep` 只把它存进 `nativeRecordHyp`）。repair target 见 state。
-装配相对 Window:30 / HANDOVER v3 草案的三处偏离（lead 01:4x 批准）：
-1. 乘性 first-exit（G1a/G1b），stay 半径 `X = C_buf^{2n₀+1}(d0+Δ)r`，TimeCore footprint
-   `A′ = C_buf^{2n₀+1}·Afac`；
-2. `β0 := min β0 θ̄`（CC 窗深 `θ·B ≤ θ̄`，取 `θ := β`、`B := m`）；
-3. CC 只在子窗 `[v', t]` 上用，R ≤ 2mQ 与 crossing 分类都条件化在 stay 上。
-trace 二分：`Nonempty` trace ⇒ alive；否则 `exists_cap_capture` 给 born event（`‖z‖ ≤ TE`），
-born scale `≤ 4mQ` = 出生点 `R ≤ 2mQ`（`scalar_at_stage_time_le_two_mul_CXSP`）+ cap 标量下界。
--/
-
 noncomputable section
 
 open Set Filter DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open GC.GeneralFlow
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery
 open scoped Manifold ContDiff ENNReal NNReal Topology
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- `C^k·y < ofReal (C^k·z)`（`C ≥ 1`，`y < ofReal z`）。 -/
 theorem pow_mul_lt_ofReal_C11SP {C : ℝ} (hC : 1 ≤ C) (k : ℕ) {y : ℝ≥0∞} {z : ℝ}
     (h : y < ENNReal.ofReal z) :
     ENNReal.ofReal C ^ k * y < ENNReal.ofReal (C ^ k * z) := by
@@ -47,7 +26,6 @@ theorem pow_mul_lt_ofReal_C11SP {C : ℝ} (hC : 1 ≤ C) (k : ℕ) {y : ℝ≥0�
   have h' := ENNReal.mul_lt_mul_left h0 hinf h
   rwa [mul_comm y, mul_comm (ENNReal.ofReal z)] at h'
 
-/-- HEq 沿 stage 指标相等搬运 trace 点。 -/
 theorem point_heq_of_eq_C11SP {H : ObservedHistory.{u}} {first last : Fin (H.eventCount + 1)}
     {hle : first ≤ last} {y : (H.stage last).Carrier} (B : BackwardPointTrace H first last hle y)
     {j k : Fin (H.eventCount + 1)} (hjk : j = k) (h1 : first ≤ j) (h2 : j ≤ last)
@@ -55,11 +33,10 @@ theorem point_heq_of_eq_C11SP {H : ObservedHistory.{u}} {first last : Fin (H.eve
   subst hjk
   rfl
 
-/-- **G1c（BLOCKED[CE]）**：`hSL1 rev2`（NATIVE-NJ V2 binder 逐字）⇐ CC（统一形）∧ CE。 -/
 theorem native_trace_window_of_CC_CE_C11SP (P : OrientedThreeStage.{u}) (g : P.Metric)
     (hCC : ∃ ε₀ : ℝ, 0 < ε₀ ∧ ∃ (θbar : ℝ) (n₀ : ℕ), 0 < θbar ∧
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
-        (S : PreparedSpatialChain pBase Γf P g) (F : GC.Interface.RawSurgery P g),
+        (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g),
         F.tower = S.tower → ∀ q : CutoffParameters,
         (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
           q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
@@ -105,7 +82,7 @@ theorem native_trace_window_of_CC_CE_C11SP (P : OrientedThreeStage.{u}) (g : P.M
               A.point e.succ (hf.trans e.castSucc_lt_succ.le) hl ∧
             ((records n e).static b).neck.scale ≤ 4 * (B * Q)} ≤ n₀)
     (hCE : ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
-        (S : PreparedSpatialChain pBase Γf P g) (F : GC.Interface.RawSurgery P g),
+        (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g),
         F.tower = S.tower → ∀ (params : CutoffParameters)
         (records : ∀ n, ∀ e : Fin (F.tower.history n).eventCount,
           GeometricCutoffRecord (F.tower.history n).toHistory e params),
@@ -120,7 +97,7 @@ theorem native_trace_window_of_CC_CE_C11SP (P : OrientedThreeStage.{u}) (g : P.M
     ∃ ε₀ : ℝ, 0 < ε₀ ∧ ∃ n₀ : ℕ,
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
         {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
-        (S : PreparedSpatialChain pBase Γf P g) (F : GC.Interface.RawSurgery P g)
+        (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
         (q : CutoffParameters), F.tower = S.tower →
         (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
           q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
@@ -237,7 +214,6 @@ theorem native_trace_window_of_CC_CE_C11SP (P : OrientedThreeStage.{u}) (g : P.M
   obtain ⟨hQ, _hML, hqlo, hqM, hHIeq⟩ := seed_survival_thresholds_CXSP hH0 hKw hm hr
   obtain ⟨hell, htau0, htauR0, hage0, _hellR, hellγ, hgrad, hKell, _hKr, hHI0, hbudget0,
     hdrift0⟩ := hscale m hm r t hr htime
-  -- β0 收缩：tau' = β/Q ≤ tau
   have hm1 : 0 < m + 1 := by linarith only [hmpos]
   have hβ : 0 < β := div_pos (lt_min hβ0 hθbar) hm1
   have hββ : β ≤ β0 / (m + 1) := div_le_div_of_nonneg_right (min_le_left _ _) hm1.le
@@ -300,7 +276,6 @@ theorem native_trace_window_of_CC_CE_C11SP (P : OrientedThreeStage.{u}) (g : P.M
     exact inv_anti₀ hA0 (le_mul_of_one_le_left hA0.le hCN1)
   have hTGt : 2 * TG ≤ (t : ℝ) := (le_max_left _ _).trans ht
   have hTCt : TC ≤ (t : ℝ) := (le_max_right _ _).trans ht
-  -- 窗 [u, t] 上的 native first-exit（alive：u = a；born：u = 出生时刻）
   have hwin (u : Icc (0 : ℝ) H.horizon) (hau : a ≤ u) (hut : u ≤ t)
       (B : BackwardPointTrace H (H.activeStage u) (H.activeStage t) (H.activeStage_mono hut) x) :
       let A := seedTrace.restrictFirst (H.activeStage_mono (haa.trans hau))
@@ -378,7 +353,6 @@ theorem native_trace_window_of_CC_CE_C11SP (P : OrientedThreeStage.{u}) (g : P.M
             exact ⟨W⟩) z hz hR ξ)
       (fun _v _ _ _ w _ _ _ _ _ z _ => hHI F n (records n) w z)
     exact hres
-  -- 第一行 ⇐ 第二行 + 余量
   have hline1 (u : Icc (0 : ℝ) H.horizon) (hau : a ≤ u) (hut : u ≤ t)
       (B : BackwardPointTrace H (H.activeStage u) (H.activeStage t) (H.activeStage_mono hut) x)
       (v : Icc (0 : ℝ) H.horizon) (huv : u ≤ v) (hvt : v ≤ t) :
@@ -426,7 +400,7 @@ theorem native_trace_window_of_CC_CE_C11SP (P : OrientedThreeStage.{u}) (g : P.M
       exact hline1 u hau hut B' v huv hvt
     · exact (heq_of_eq hpoint.symm).trans
         (point_heq_of_eq_C11SP Bj hact.symm le_rfl hl _ _)
-    · -- born scale：出生点 R ≤ 2mQ + cap 标量下界
+    ·
       have hRb := B'.scalar_at_stage_time_le_two_mul_CXSP (s := (u : ℝ)) hut hMpos hqM
         (fun w huw hwt _huwl _hwtl hR =>
           hGood n t p r hTGt htime hsmall hvol' aSeed haT hclock seedTrace w
@@ -445,4 +419,4 @@ theorem native_trace_window_of_CC_CE_C11SP (P : OrientedThreeStage.{u}) (g : P.M
         (hnorm.trans_lt (by linarith only [hrad']))
       linarith only [hR2, hRlow]
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

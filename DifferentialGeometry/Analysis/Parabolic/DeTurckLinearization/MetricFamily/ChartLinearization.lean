@@ -3,26 +3,24 @@ import DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.PrincipalSymbol
 import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.Symbol.SecondOrderPart
 import DifferentialGeometry.Analysis.Parabolic.DeTurckLinearization.PrincipalSymbol.Remainder
 import Mathlib.Analysis.Calculus.FDeriv.Symmetric
+
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 
-
 noncomputable section
-
 
 open Set Function
 open scoped Topology ContDiff Matrix Manifold BigOperators
 
 namespace DifferentialGeometry
-namespace PDE
-namespace DeTurck
+namespace RicciFlow.DeTurck
 namespace DeTurckLinearization
 
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.PDE.DeTurck.RicciLinearization
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -1285,7 +1283,7 @@ omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] [Boundary
     [I.Boundaryless] in
 private lemma chartPushforwardFrameVec_eq_chartBasisVecFiber
     (α : M) (i : Fin (Module.finrank ℝ E)) (x : M) :
-    DifferentialGeometry.PDE.RicciFlow.chartPushforwardFrameVec (I := I) α i x =
+    DifferentialGeometry.RicciFlow.chartPushforwardFrameVec (I := I) α i x =
       DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x := rfl
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -1293,8 +1291,8 @@ omit [SigmaCompactSpace M] in
 lemma chartFComponentOnE_deTurckRicciRHS_eq
     (g_bg g : SmoothRiemannianMetric I M) (α : M) (i j : Fin (Module.finrank ℝ E))
     {y : E} (hy : y ∈ interior (extChartAt I α).target) :
-    DifferentialGeometry.PDE.RicciFlow.chartFComponentOnE (I := I)
-        (DifferentialGeometry.PDE.RicciFlow.deTurckRicciRHS (I := I) g_bg) g α i j y =
+    DifferentialGeometry.RicciFlow.chartFComponentOnE (I := I)
+        (DifferentialGeometry.RicciFlow.deTurckRicciRHS (I := I) g_bg) g α i j y =
       chartDeTurckRicciRHS (I := I) g g_bg α i j y := by
   have hy_t : y ∈ (extChartAt I α).target := interior_subset hy
   set z : M := (extChartAt I α).symm y with hz_def
@@ -1306,7 +1304,7 @@ lemma chartFComponentOnE_deTurckRicciRHS_eq
     simp only [Set.mem_preimage, hyz]; exact hy
   have hz_good : z ∈ DifferentialGeometry.Geometry.Connection.chartLeviCivitaGoodSet (I := I) α :=
     ⟨⟨hz_source, hz_base⟩, hz_pre⟩
-  rw [DifferentialGeometry.PDE.RicciFlow.chartFComponentOnE]
+  rw [DifferentialGeometry.RicciFlow.chartFComponentOnE]
   simp only [chartPushforwardFrameVec_eq_chartBasisVecFiber]
   rw [deTurckRicciRHS_chartBasisVecFiber_eq_chartDeTurckRicciRHS (I := I) g g_bg α i j hz_good,
     hyz]
@@ -1326,13 +1324,13 @@ theorem hasDerivAt_chartFComponentOnE_deTurckRicciRHS
     (g_bg : SmoothRiemannianMetric I M) (i j : Fin (Module.finrank ℝ E)) {y : E}
     (hy : y ∈ interior (extChartAt I α).target) :
     HasDerivAt
-      (fun s : ℝ => DifferentialGeometry.PDE.RicciFlow.chartFComponentOnE (I := I)
-        (DifferentialGeometry.PDE.RicciFlow.deTurckRicciRHS (I := I) g_bg) (gfam s) α i j y)
+      (fun s : ℝ => DifferentialGeometry.RicciFlow.chartFComponentOnE (I := I)
+        (DifferentialGeometry.RicciFlow.deTurckRicciRHS (I := I) g_bg) (gfam s) α i j y)
       (((-2 : ℝ) * chartRicciSecondOrderPart (I := I) g₀ α h i j y +
           chartDeTurckCorrectionSecondOrderPart (I := I) g₀ α h i j y) +
         metricFamilyDeTurckRicciFirstOrderRemainder (I := I) g₀ g_bg α h i j y) 0 := by
-  have hcongr : (fun s : ℝ => DifferentialGeometry.PDE.RicciFlow.chartFComponentOnE (I := I)
-        (DifferentialGeometry.PDE.RicciFlow.deTurckRicciRHS (I := I) g_bg) (gfam s) α i j y) =
+  have hcongr : (fun s : ℝ => DifferentialGeometry.RicciFlow.chartFComponentOnE (I := I)
+        (DifferentialGeometry.RicciFlow.deTurckRicciRHS (I := I) g_bg) (gfam s) α i j y) =
       (fun s : ℝ => chartDeTurckRicciRHS (I := I) (gfam s) g_bg α i j y) := by
     funext s
     exact chartFComponentOnE_deTurckRicciRHS_eq (I := I) g_bg (gfam s) α i j hy
@@ -1681,8 +1679,7 @@ theorem metricFamilyDeTurckRicciFirstOrderRemainder_vanish
   ring
 
 end DeTurckLinearization
-end DeTurck
-end PDE
+end RicciFlow.DeTurck
 end DifferentialGeometry
 
 end

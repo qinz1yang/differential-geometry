@@ -6,17 +6,15 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+  DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
   DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
   DifferentialGeometry.Geometry.Riemannian
 open scoped Manifold ContDiff ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-/-- Finite backward induction across all actual events, with a single
-cumulative path-length budget. -/
 theorem bounded_trace_of_seed_path_CX2 (H : ObservedHistory.{u})
     {a t : Icc (0 : ℝ) H.horizon} (hat : a < t)
     (hregular : H.time (H.activeStage t) < t.val)
@@ -88,4 +86,4 @@ theorem bounded_trace_of_seed_path_CX2 (H : ObservedHistory.{u})
   obtain ⟨S⟩ := pathState_initial_CX2 H hat hregular Y hr htop γ hγ0 hγ1 hγ hclip hlen.le
   exact hfinish _ S
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

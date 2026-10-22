@@ -7,18 +7,17 @@ set_option autoImplicit false
 noncomputable section
 open Set Function Manifold Filter DifferentialGeometry DifferentialGeometry.Geometry
   DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
-  DifferentialGeometry.Topology.Manifold GC.Endpoint
+  DifferentialGeometry.Topology.Manifold DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff ENNReal Topology
 universe u
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 variable {H : FiniteVolumeHyperbolicModel.{u}} (T : HyperbolicTruncation H)
 
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
 
-/-- The vertical ray of a cusp has unit speed, so its length is the height. -/
-theorem edist_cusp_ray_le_S26 (i : Fin T.count) (θ : Torus) {z : ℝ} (hz : 0 ≤ z) :
+theorem edist_cusp_ray_le_S26 (i : Fin T.count) (θ : Topology.Torus) {z : ℝ} (hz : 0 ≤ z) :
     riemannianEDistOf H.metric (T.cuspMap i (θ, halfSpaceOneLift 0))
       (T.cuspMap i (θ, halfSpaceOneLift z)) ≤ ENNReal.ofReal z := by
   let σ : ℝ → CuspHalfSpace := fun r => (θ, halfSpaceOneLift r)
@@ -72,7 +71,6 @@ theorem edist_cusp_ray_le_S26 (i : Fin T.count) (θ : Torus) {z : ℝ} (hz : 0 �
   have hd := riemannianEDistOf_le_of_curve_speed_bound H.metric hz hc hspeed
   simpa [σ, Function.comp] using hd
 
-/-- Core points are within a uniform distance of `x`. -/
 theorem exists_edist_core_le_S26 (x : H.Carrier) :
     ∃ D : ℝ, ∀ p ∈ range T.inclusion, riemannianEDistOf H.metric x p ≤ ENNReal.ofReal D := by
   have hK : IsCompact (range T.inclusion) := isCompact_range T.inclusion.continuous
@@ -84,7 +82,6 @@ theorem exists_edist_core_le_S26 (x : H.Carrier) :
   rw [← ENNReal.ofReal_toReal (riemannianEDistOf_ne_top H.metric x p)]
   exact ENNReal.ofReal_le_ofReal (hD ⟨p, hp, rfl⟩)
 
-/-- Cusp points are within `D + height` of `x`. -/
 theorem exists_edist_cusp_le_S26 (x : H.Carrier) (i : Fin T.count) :
     ∃ D : ℝ, 0 ≤ D ∧ ∀ q : CuspHalfSpace,
       riemannianEDistOf H.metric x (T.cuspMap i q) ≤ ENNReal.ofReal (D + q.2.val 0) := by
@@ -116,4 +113,4 @@ theorem exists_edist_cusp_le_S26 (x : H.Carrier) (i : Fin T.count) :
     _ ≤ ENNReal.ofReal (max D 0) + ENNReal.ofReal (q.2.val 0) := by gcongr; exact le_max_left _ _
     _ = _ := (ENNReal.ofReal_add (le_max_right _ _) hz).symm
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

@@ -3,11 +3,10 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Regularity
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching.Definitions
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ModelWitness
 
-
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Filter Set
 open DifferentialGeometry.Geometry.Curvature
@@ -78,7 +77,6 @@ private theorem ancient_ricci_pinch_gap_continuous
   rw [pinchSec_eq S c] at h
   exact h
 
-
 theorem ancient_ricci_pinching_preserved
     (S : SolutionOn (I := I) (M := M) ancientTimeInterval)
     (hS : IsSolutionOn S) (hdim : Module.finrank ℝ E = 3)
@@ -100,7 +98,6 @@ theorem ancient_ricci_pinching_preserved
   · intro s hs
     exact sub_nonneg.mpr
       (ancient_ricci_pinching_regular S hS hdim hs.1.le (hs.2.trans_le hb) hc hinit x v)
-
 
 theorem ancient_ricci_lower_bound_of_backward_pinching
     (S : SolutionOn (I := I) (M := M) ancientTimeInterval)
@@ -175,7 +172,6 @@ private theorem ricci_einstein_of_sharp_lower_bound
       rw [hT]
       simp [g]
 
-
 theorem ancient_ricci_einstein_of_backward_pinching
     (S : SolutionOn (I := I) (M := M) ancientTimeInterval)
     (hS : IsSolutionOn S) (hdim : Module.finrank ℝ E = 3)
@@ -190,7 +186,6 @@ theorem ancient_ricci_einstein_of_backward_pinching
   intro b hb x
   exact ricci_einstein_of_sharp_lower_bound S hdim b x
     (ancient_ricci_lower_bound_of_backward_pinching S hS hdim ha hc hcUpper hinit b hb x)
-
 
 theorem ancient_scalar_constant_of_backward_pinching [ConnectedSpace M]
     (S : SolutionOn (I := I) (M := M) ancientTimeInterval)
@@ -211,7 +206,6 @@ theorem ancient_scalar_constant_of_backward_pinching [ConnectedSpace M]
   obtain ⟨basis, _l1, _l2, _l3, horth, _hdiag⟩ :=
     ricciEigen3 g (S.ricciAt b x) hdim (ricci_is_symmetric S b x)
   exact dScalar_zero_ein3_at g basis delta3 (orthonormal_invBasis3 g basis horth) hEinStatic X
-
 
 theorem ancient_constant_sectional_of_backward_pinching [ConnectedSpace M]
     (S : SolutionOn (I := I) (M := M) ancientTimeInterval)
@@ -247,4 +241,4 @@ theorem ancient_constant_sectional_of_backward_pinching [ConnectedSpace M]
         (g.inner x X X * g.inner x Y Y - g.inner x X Y * g.inner x X Y) := hRm
     _ = _ := by rw [hR x]; ring
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

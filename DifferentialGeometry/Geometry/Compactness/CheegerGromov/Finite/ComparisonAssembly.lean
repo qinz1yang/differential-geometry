@@ -2,28 +2,6 @@ import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.StageCompa
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Exhaustion
 import DifferentialGeometry.Analysis.Calculus.MapConvergence.DeterminantSign
 
-/-!
-# LFR14, assembly kernel: one sequence of comparison maps from the stage data
-
-Blueprint LFR14 (master207A.tex:25869), step 5 ("exhaustion and one sequence"). The input is the
-limit chart data of steps 1–3 (interface I-LIM, here as hypotheses on abstract data) together with
-the stage construction I-STAGE (`exists_stage_comparison_maps_of_isCompact`), applied to the
-closed balls `closedBall q (k + 1)`. A diagonal choice of stages
-(`PartialDiffeomorph.exists_exhausting_restrictions`) gives ONE sequence of `C^K` partial
-diffeomorphisms `j i : N → Y i`.
-
-* `exhaustsByOpen_ball_add_one`: the balls `ball q (k + 1)` exhaust a metric space.
-* `exists_compact_exhaustion_of_isOpen`: an increasing sequence of compact subsets of an open set
-  of a proper space, cofinal in its compact subsets through interiors.
-* `eventually_forall_exists_det_pos_of_chart_cover`: on a compact set covered by chart targets,
-  `C¹` chart convergence to the identity makes the chart Jacobians eventually positive at a chart
-  preimage of every point.
-* `exists_comparison_maps_of_stage_data`: the assembly kernel. Pointed for EVERY index (a fallback
-  chart map is used before a stage is available), sources exhaust compacts, `C^{K-1}` convergence
-  of the pulled-back coefficients in every limit chart, distortion `→ 0` on balls, and positive
-  Jacobians in the limit/source charts on the whole source (used for orientations).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -33,9 +11,8 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.CheegerGromovCompactness
 
-open DifferentialGeometry.Geometry GC.MetricGeometry
+open DifferentialGeometry.Geometry DifferentialGeometry.MetricGeometry
 
-/-- The balls `ball q (k + 1)` exhaust a metric space by open sets. -/
 theorem exhaustsByOpen_ball_add_one {N : Type*} [MetricSpace N] (q : N) :
     ExhaustsByOpen (fun k : ℕ => ball q ((k : ℝ) + 1)) where
   isOpen _ := isOpen_ball
@@ -47,10 +24,6 @@ theorem exhaustsByOpen_ball_add_one {N : Type*} [MetricSpace N] (q : N) :
     have : (k₀ : ℝ) ≤ k := by exact_mod_cast hk
     linarith
 
-/-- **Cofinal compact exhaustion of an open set.** An open set `s` of a proper metric space carries
-an increasing sequence of compact subsets `T m` that is cofinal in the compact subsets of `s`
-THROUGH INTERIORS: every compact `S ⊆ s` lies in `interior (T m)` for all large `m`. Explicitly
-`T m = closedBall z m \ thickening (1 / (m + 1)) sᶜ`. -/
 theorem exists_compact_exhaustion_of_isOpen {E : Type*} [MetricSpace E] [ProperSpace E]
     (z : E) {s : Set E} (hs : IsOpen s) :
     ∃ T : ℕ → Set E, (∀ m, IsCompact (T m) ∧ T m ⊆ s) ∧ Monotone T ∧
@@ -74,7 +47,6 @@ theorem exists_compact_exhaustion_of_isOpen {E : Type*} [MetricSpace E] [ProperS
     have hlt : 1 / ((m : ℝ) + 1) < δ := by
       have h1 : 1 / δ < (m : ℝ) + 1 := ((le_max_right _ _).trans_lt hm₀).trans (by linarith)
       exact (one_div_lt (by positivity) hδ).mpr h1
-    -- an open set between `S` and `T m`
     let A : Set E := ball z m ∩ (cthickening (1 / ((m : ℝ) + 1)) sᶜ)ᶜ
     have hAo : IsOpen A := isOpen_ball.inter isClosed_cthickening.isOpen_compl
     have hAT : A ⊆ closedBall z m \ thickening (1 / ((m : ℝ) + 1)) sᶜ := fun x hx =>
@@ -85,11 +57,6 @@ theorem exists_compact_exhaustion_of_isOpen {E : Type*} [MetricSpace E] [ProperS
         mem_thickening_iff.mp (cthickening_subset_thickening' hδ hlt _ hxc)
       exact hy (hδs (mem_thickening_iff.mpr ⟨x, hx, by rw [dist_comm]; exact hxy⟩))
 
-/-- **Positive chart Jacobians on a compact set.** Let `Fᵢ` be `C^K` (`1 ≤ K`) on an open `W` and
-let its chart representations `(d a i)⁻¹ ∘ Fᵢ ∘ σ a` be eventually captured and converge to the
-identity in `C¹` on the compacts of `σ a⁻¹ W`. On a compact `C ⊆ W` covered by the targets of the
-`σ a`, eventually every point `x ∈ C` has a chart preimage `u` at which the chart representation
-has positive Jacobian. -/
 theorem eventually_forall_exists_det_pos_of_chart_cover
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {N : Type*} [TopologicalSpace N] [T2Space N] [ChartedSpace E N] {K : ℕ} (hK : 1 ≤ K)
@@ -151,18 +118,6 @@ theorem eventually_forall_exists_det_pos_of_chart_cover
   simp only [Function.comp_apply, hσu] at h
   exact h
 
-/-- **Assembly kernel (LFR14 step 5).** From the limit chart data (I-LIM, as hypotheses: chart
-parametrizations `σ a` of order `K` covering the proper limit `N`, smooth source charts `d a i`,
-convex buffers `D a`, `C^K` transition convergence, `C^{K-1}` coefficient limits `b a`, pointed
-ball approximations `F i` with chart capture), there is ONE sequence of `C^K` partial
-diffeomorphisms `j i : N → Y i` such that
-* `j i q = p i` with `q` in the source, for EVERY `i`;
-* every compact set eventually lies in the sources;
-* the pulled-back coefficients converge in `C^{K-1}` to `b a` on the compacts of every `σ a`
-  source;
-* the distortion on every ball about `q` tends to zero;
-* eventually, every point of the source has a chart preimage at which the chart representation
-  `(d a i)⁻¹ ∘ j i ∘ σ a` has positive Jacobian. -/
 theorem exists_comparison_maps_of_stage_data
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
     {N : Type*} [MetricSpace N] [ProperSpace N] [ChartedSpace E N]
@@ -204,7 +159,6 @@ theorem exists_comparison_maps_of_stage_data
   have : Nonempty α := ⟨a₀⟩
   have hq : q ∈ (σ a₀).target := h₀.2.1 ▸ (σ a₀).toPartialEquiv.map_source h₀.1
   have hKle : ((K : ℕ) : ℕ∞ω) ≤ ∞ := by exact_mod_cast le_top
-  -- the stages: I-STAGE over `closedBall q (k + 1)`
   choose W Fm hW _ hBW hFm hpt hcoord hunif hemb using fun k : ℕ =>
     exists_stage_comparison_maps_of_isCompact hK g σ d D hD htrans b hb q p a₀ h₀ R ε F hε hchart
       (isCompact_closedBall q ((k : ℝ) + 1)) (fun x _ => mem_iUnion.mpr (hcover x))
@@ -214,7 +168,6 @@ theorem exists_comparison_maps_of_stage_data
   have hOc : ∀ k : ℕ, IsCompact (closure (O k)) := fun k =>
     (isCompact_closedBall q _).of_isClosed_subset isClosed_closure closure_ball_subset_closedBall
   have hqO : ∀ k : ℕ, q ∈ O k := fun k => mem_ball_self (by positivity)
-  -- the fallback chart map, pointed for every index
   let fb : ∀ i, PartialDiffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) N (Y i) K := fun i =>
     (σ a₀).symm.trans (DifferentialGeometry.PartialDiffeomorph.ofLE (d a₀ i) hKle)
   have h0 : (σ a₀).symm q = 0 := by
@@ -229,7 +182,6 @@ theorem exists_comparison_maps_of_stage_data
     · change d a₀ i ((σ a₀).symm q) = p i
       rw [h0]
       exact h₀.2.2 i
-  -- the stage maps
   let good : ℕ → ℕ → Prop := fun (k i : ℕ) =>
     ∃ e : PartialDiffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) N (Y i) K,
       e.source = O k ∧ (e : N → Y i) = Fm k i ∧ Fm k i q = p i
@@ -248,10 +200,8 @@ theorem exists_comparison_maps_of_stage_data
       exact ⟨hqO k, hp⟩
     · simp only [st, h, ↓reduceDIte]
       exact hfb i
-  -- the test compacts of the chart sources
   choose T hT _ hTex using fun a => exists_compact_exhaustion_of_isOpen (0 : E) (σ a).open_source
   obtain ⟨e, he⟩ := exists_surjective_nat α
-  -- the stage predicate
   let P : ℕ → ℕ → Prop := fun (k i : ℕ) =>
     (st k i : N → Y i) = Fm k i ∧
     (∀ x ∈ closedBall q ((k : ℝ) + 1), ∀ y ∈ closedBall q ((k : ℝ) + 1),
@@ -291,7 +241,6 @@ theorem exists_comparison_maps_of_stage_data
     refine ⟨hs.symm ▸ subset_rfl, ?_, hf, hd, hc, fun x hx => hdt x (subset_closure hx)⟩
     rw [hf]
     exact hp
-  -- the diagonal
   obtain ⟨s, hs, ψ, hψf, -, hψsrc, -, htail, hexh⟩ :=
     DifferentialGeometry.PartialDiffeomorph.exists_exhausting_restrictions
       (exhaustsByOpen_ball_add_one q) st q p P hstage
@@ -300,13 +249,13 @@ theorem exists_comparison_maps_of_stage_data
     filter_upwards [htail, hs.eventually_ge_atTop k₀] with i hi hik
     exact ⟨hi.2.2.2, by exact_mod_cast hik⟩
   refine ⟨ψ, fun i => ?_, hexh, ?_, ?_, ?_⟩
-  · -- pointed, for every index
+  ·
     refine ⟨?_, ?_⟩
     · rw [hψsrc i]
       exact ⟨(hstpt (s i) i).1, hqO (s i)⟩
     · rw [hψf i]
       exact (hstpt (s i) i).2
-  · -- the coefficients in the limit charts
+  ·
     intro a S hS hSs
     obtain ⟨m, hm⟩ := hTex a S hS hSs
     have hSm : S ⊆ T a m := (hm m le_rfl).trans interior_subset
@@ -341,7 +290,7 @@ theorem exists_comparison_maps_of_stage_data
       (b (e t₁)) u ≤ η
     rw [hψf i, hf]
     exact hb.trans hη'
-  · -- distortion on balls
+  ·
     intro r η hη
     obtain ⟨k₀, hk₀⟩ := exists_nat_gt (max r (1 / η))
     filter_upwards [hsi k₀] with i hi x hx y hy
@@ -355,7 +304,7 @@ theorem exists_comparison_maps_of_stage_data
       exact (one_div_lt (by positivity) hη).mpr h1
     rw [hψf i, hf]
     exact (hd x (hball hx) y (hball hy)).trans hη'
-  · -- positive Jacobians on the whole source
+  ·
     filter_upwards [htail] with i hi x hx
     obtain ⟨hsrc, -, -, hf, -, -, hdt⟩ := hi
     rw [hsrc] at hx

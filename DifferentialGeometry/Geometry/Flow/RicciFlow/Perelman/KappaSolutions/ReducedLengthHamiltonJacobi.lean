@@ -12,7 +12,7 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
 set_option autoImplicit false
 noncomputable section
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open Set Filter MeasureTheory
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Curvature
@@ -376,4 +376,4 @@ theorem ancient_redLength_hamilton_jacobi_of_mdifferentiableAt_terminal
   simp only [div_eq_mul_inv, mul_inv_rev] at heq ⊢
   linarith
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

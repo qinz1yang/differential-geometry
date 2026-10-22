@@ -3,7 +3,6 @@ import DifferentialGeometry.Analysis.Schauder.Holder.Basic
 
 noncomputable section
 
-
 open Filter Set Topology
 open scoped NNReal
 

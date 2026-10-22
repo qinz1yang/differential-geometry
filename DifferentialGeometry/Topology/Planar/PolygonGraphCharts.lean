@@ -30,7 +30,6 @@ import Mathlib.Analysis.Convex.PathConnected
 import Mathlib.Analysis.Normed.Affine.AddTorsorBases
 import Mathlib.Topology.Order.DenselyOrdered
 
-
 namespace LeanEval.Topology.ClassificationOfSurfaces.Moise
 
 theorem TriangleMesh.one_edge_free_central_neighborhood
@@ -202,7 +201,6 @@ theorem TriangleMesh.one_edge_free_central_survivor_sides
     (M.eraseTriangle T.1).toPlaneComplex.isCompact_support.isClosed hsplit hattach).2
 
 end LeanEval.Topology.ClassificationOfSurfaces.Moise
-
 
 section
 

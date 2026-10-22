@@ -2,49 +2,18 @@ import DifferentialGeometry.Geometry.Fibration.ActualStageStepApplications
 import DifferentialGeometry.Geometry.Metric.CloudSmoothInterpolant
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14
 
-/-!
-# CFS16 and CFS05 on the three actual stage clouds (whole rows)
-
-Blueprint `master207B.tex`, CFS16 (`lem:fibration-original-cloud-tube`, B:2911–2938) and CFS05
-(`prop:fibration-cloud-local-zero-set`, B:2008–2029, with the cloud convention (CS) of B:1766–1782
-and the radius inequality after FC07). Actual data: the stage clouds `S_st = π_st𝓔⁰(A_st) ⊆ S̃_st`
-of `𝓔⁰ = cgpGlobalMap` on the final family `LocalChartPacketsC14`, radius `Σρ(sel x)` for ANY
-selection `sel` of preimages over `S̃_st` (FC04 at `st = 0`, FC26 at `st = 1, 2`).
-
-* `cfs16_row_CFSA` (CFS16): for every original point `p` with `x = π_st𝓔⁰(p) ∈ S_st`, the chosen
-  radius obeys `3/5 Σρ(p) ≤ r(x) ≤ 5/3 Σρ(p)` (equality `r(x) = Σρ(p)` at `st = 0`), and for every map
-  `f` with `|f(p) − 𝓔⁰(p)| ≤ eρ(p)`, `e ≤ 3Σ/10`, the input `y = π_st f(p)` satisfies `|y − x| ≤ r(x)/2`,
-  `B(y, r(x)/2) ⊆ B(x, r(x)) ⊆ N_r(S_st)` and `[x, y] ⊆ B(x, r(x))`. No descent of `ρ` is used.
-* `gafCloud_radius_ineq_CFSA`: the radius inequality `|r(y) − r(x)| ≤ 2(|x − y| + r(x))` (`C = 2`) on
-  every actual stage cloud for `0 ≤ Σ ≤ 1/2` (FC04's `Σ`-Lipschitz radius, FC26's selected radius).
-* `cfs05_row_CFSA` (CFS05, the row in its own generality, as the accepted CFS02–CFS04 wrappers):
-  `δ₀(k, C) > 0` and `F` with: the zero set of CFS04's section `η` on its buffered domain is a smooth
-  embedded `k`-manifold, properly embedded there, and over every selected centre, in the cylinder
-  of radius `λr_i/4`, it is exactly one graph `n = g_i(t)` with `‖D^q g_i‖ ≤ F_m δ r_i^{1−q}`.
-* `cfs05_actual_CFSA`: CFS05 on the actual stage clouds (`C = 2`; boundedness, radius bounds and
-  the radius inequality discharged; the (CS) tests at quality `δ ≤ δ₀` are the row's hypothesis).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped BigOperators ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry DifferentialGeometry.Analysis
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry DifferentialGeometry.Analysis
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 universe u
 
-/-- **CFS05** (`prop:fibration-cloud-local-zero-set`) in the row's own generality: for model
-dimension `k` and radius-inequality constant `C ≥ 0` there are `δ₀ > 0` and constants `F_m ≥ 0`
-such that every bounded cloud `S ⊆ S̃` with `k`-planes, radius bounded above and away from zero, the
-radius inequality and (CS) at quality `0 < δ ≤ δ₀` has CFS02's selection `I` with: CFS04's section
-`η` smooth on `Ω = ⋃ B(x_i, 6λr_i) ⊇ U = ⋃ B(x_i, 5λr_i)`, its zero set `Z ⊆ Ω` properly embedded in
-`Ω` and a smooth embedded `k`-manifold, and over every selected centre `x_i` exactly one graph
-`n = g_i(t)` in the cylinder `|t| < λr_i/4`, `|n| ≤ λr_i/4` (closed normal ball: strengthening), with
-`‖D^q g_i‖ ≤ F_m δ r_i^{1−q}` for `q ≤ m`. -/
 theorem cfs05_row_CFSA (k : ℕ) (C : ℝ) (hC : 0 ≤ C) :
     ∃ δ₀ : ℝ, 0 < δ₀ ∧ ∃ F : ℕ → ℝ, (∀ m, 0 ≤ F m) ∧
       ∀ (H : Type u) [NormedAddCommGroup H] [InnerProductSpace ℝ H]
@@ -89,7 +58,7 @@ theorem cfs05_row_CFSA (k : ℕ) (C : ℝ) (hC : 0 ≤ C) :
               ‖iteratedFDeriv ℝ j g t‖ ≤ F m * δ * r i * ((r i)⁻¹) ^ j :=
   exists_uniform_cloud_smooth_interpolant.{u} k C hC
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -114,8 +83,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
 variable (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
   (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V)
 
-/-- At the first stage the selected radius is exact: `ρ(sel x) = ρ(p)` for every preimage `p` of
-a point `x` of `S̃₁` (FC04's scale block). -/
 theorem gafCloud_first_radius_eq_CFSA
     (sel : BlockSpace (fun _ : CGPTag L Z => ℝ²) → X)
     (hsel : ∀ x ∈ gafCloudEnlarged L Z 0, cgpProjMap L Z (gafStageTags L Z 0) (sel x) = x)
@@ -136,8 +103,6 @@ theorem gafCloud_first_radius_eq_CFSA
   rw [hs'] at h2
   linarith
 
-/-- **The radius inequality on the actual stage clouds** (`C = 2`): for `0 ≤ Σ ≤ 1/2` and every
-selection of preimages over `S̃_st`, `|Σρ(sel y) − Σρ(sel x)| ≤ 2(|x − y| + Σρ(sel x))` on `S_st`. -/
 theorem gafCloud_radius_ineq_CFSA (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
     (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4) (st : Fin 3)
     (sel : BlockSpace (fun _ : CGPTag L Z => ℝ²) → X)
@@ -183,12 +148,6 @@ theorem gafCloud_radius_ineq_CFSA (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
     rwa [show cgpProjMap L Z (cgpQ3Tags L Z) (sel x) = x from hsx,
       show cgpProjMap L Z (cgpQ3Tags L Z) (sel y) = y from hsy] at h
 
-/-- **CFS16 on the actual stage clouds** (B:2911). Let `p` be an original point with
-`x = π_st𝓔⁰(p) ∈ S_st` and `r(x) = Σρ(sel x)` the radius actually chosen at `x` (ANY selection of
-preimages over `S̃_st`). Then `3/5 Σρ(p) ≤ r(x) ≤ 5/3 Σρ(p)`, with equality `r(x) = Σρ(p)` at the
-first stage; and for every map `f` with `|f(p) − 𝓔⁰(p)| ≤ eρ(p)` and `e ≤ 3Σ/10`, the perturbed
-input `y = π_st f(p)` has `|y − x| ≤ r(x)/2`, `B(y, r(x)/2) ⊆ B(x, r(x)) ⊆ N_r(S_st)`, and the
-segment `[x, y]` lies in `B(x, r(x))`. -/
 theorem cfs16_row_CFSA (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4)
     (st : Fin 3) (sel : BlockSpace (fun _ : CGPTag L Z => ℝ²) → X)
     (hsel : ∀ x ∈ gafCloudEnlarged L Z st, cgpProjMap L Z (gafStageTags L Z st) (sel x) = x)
@@ -233,7 +192,6 @@ theorem cfs16_row_CFSA (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hsmall : Λ * (1000000
 
 end Model
 
-/-- The model metrics of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instMetricNC14T_CFSA {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -243,7 +201,6 @@ local instance instMetricNC14T_CFSA {X : Type} [MetricSpace X] [ChartedSpace E3 
       V vs ζ Λz) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instChartedNC14T_CFSA {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -253,7 +210,6 @@ local instance instChartedNC14T_CFSA {X : Type} [MetricSpace X] [ChartedSpace E3
       V vs ζ Λz) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instMetricCC14T_CFSA {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -263,10 +219,6 @@ local instance instMetricCC14T_CFSA {X : Type} [MetricSpace X] [ChartedSpace E3 
       V vs ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- **CFS05's hypotheses on the actual stage clouds** (all but the (CS) tests, `C = 2`): on the
-final family in FC07's range, for every selection of preimages over `S̃_st` and `0 < Σ ≤ 1/2`:
-`S_st ⊆ S̃_st`, `S_st` totally bounded, `Σρ ∘ sel` bounded above and away from zero on `S_st`, the
-radius inequality `|r(y) − r(x)| ≤ 2(|x − y| + r(x))` on `S_st`, and the stage dimension. -/
 theorem cfs05_actual_inputs_CFSA {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -297,9 +249,6 @@ theorem cfs05_actual_inputs_CFSA {X : Type} [MetricSpace X] [ChartedSpace E3 X]
   exact ⟨hin.1, hin.2.1, hin.2.2.1, gafCloud_radius_ineq_CFSA P.toLocalChartFamily P.zero
     (hρ := hρ) hΔ hΛ hsmall st sel hsel hsg.le hsg2⟩
 
-/-- **Consumer: CFS05 on an actual stage cloud** (`C = 2`, `λ = 1/300`): with the (CS) tests at
-quality `0 < δ ≤ δ₀`, CFS05's selection exists on `S_st` (finite, disjoint `λr`-balls, the
-`5λr`-cover of `N_{λr}(S_st)`) — `cfs05_row_CFSA` applied to `cfs05_actual_inputs_CFSA`. -/
 theorem cfs05_actual_cover_CFSA (st : Fin 3) :
     ∃ δ₀ : ℝ, 0 < δ₀ ∧
       ∀ (X : Type) [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]

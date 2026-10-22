@@ -1,35 +1,17 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySphereCutRelSeamCutApplications
 
-/-!
-# Chapter-14 assembly, relative COMPARE G5 SEP: the separating assembly
-
-Lane ASM-L2e3, group G5 (frozen statement: ASM-L2e `Targets.lean`, theorem G5). With two capped
-components, the two drilled components (each a connected Raw carrier embedded off the open unit tube
-of its own component, with its radial port), the placed plug piece of G4 and the fold of G1 give a
-raw presentation of `W`: the generic tube cut (`SphereCutCapped.exists_rawGraphPresentation_of_tubeCut`)
-with `k = m = 2`, the partition of the capped carrier into the two components of the cut spheres
-(distinct: `spherePiece` is a surjection between sets of two elements) and the owner of the tube `t` the component `t`.
-
-Deviation from the frozen text: the hypothesis `hν1 : ν ≤ 1` is dropped (unused; the frozen text is
-checked verbatim in `build-logs/scratch/ASM-L2e3/CheckVerbatim.lean`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-/-- **G5.** The separating assembly: the two drilled capped components (each a connected Raw
-carrier embedded off the open unit tube of its own component, with its radial port), the placed plug
-piece of G4 and the fold of G1 give a raw presentation of `W` (a three-piece `RegularCutData`; the
-ports of `W` are kept on a recorded shrinking with the same boundary image). -/
 theorem exists_rawGraphPresentation_of_separatingPlacement (W : CompactCarrier.{u})
     [ConnectedSpace W.Carrier] {S : SphereSeam W} {n : ℕ} {E : BoundaryTori W n}
     (X : SphereCutCapped W S E) (DQ : X.Q.Components) (h2 : DQ.count = 2)
@@ -133,4 +115,4 @@ theorem exists_rawGraphPresentation_of_separatingPlacement (W : CompactCarrier.{
     (fun t => (DQ.piece _).isOpen) hOd hOc L hLk hLc hLR η hη hηb hηr' (fun t => t) Γ hΓs hΓ hLb'
     P hPR Pc e hν lift hls hl hPb.subset hPi hPr hcap'
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

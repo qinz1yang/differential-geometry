@@ -1,46 +1,23 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6CondBridgeP6CD
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SliceHistoryBridgeFinalP6M
 
-/-!
-# J10GEN2A G1：K→E 桥 `hgood` / `hdistC`（O-CH11-J10GEN2A，后缀 `_P6JA`）
-
-无 J10 driver（`kRouteHICond_noJ10_P6JG` 族 / `kRouteHICond_noJ10_full_P6JA`）在 E 层吃 seed 数据
-`(Tn, aSeed, pT, seedTrace)` 与 `hgood` / `hwin` / `hdistC`；四主合同与 consumer 在 K 层给同名前提。
-本文件把 K 层 ⇒ E 层（仿 `hwitC_seq_of_eventPrefix_P6CD`），两种帧：
-* **event 帧** `E = (K.eventPrefix j t).toHistory`
-  （`eventPrefix_activeStage_val` / `eventPrefix_stageMetric`，
-  E 的 stage `m` = K 的 stage `Fin.castLE _ m`，定义等）；
-* **final 帧** `E = ((K.prefixAt last).extendAt … finalSlab …).toHistory`（`activeStage_final_P6M` /
-  `stageMetric_final_P6M`，stage 指标同型）。
-E 层 seed 与 K 层 seed 的联系 = 显式兼容前提 `hseed`（同实时刻的 seed 点 `HEq`）+ `haa`（E 起点不早于 K 起点：`aK ≤ aE`）；
-`exists_seed_eventPrefix_P6JA` / `exists_seed_final_P6JA` 证明兼容 seed **存在**（K 的 seedTrace 限制到
-`[aSeed, σ]`，`Tn^E := ts`——E 的 horizon 就是 `ts`，故 `hsT` 迫使 `Tn^E = ts`）。
-主定理（全部 PROVED，standard axioms）：
-* `hgood_seq_of_eventPrefix_P6JA` / `hdistC_seq_of_eventPrefix_P6JA`（event 帧）；
-* `hgood_seq_final_P6JA` / `hdistC_seq_final_P6JA`（final 帧）；
-* `hwin_seq_P6JA`（帧无关，`aE = aK` + `hσ`）/ `hwinE_of_clock_P6JA`（E 层 hwin ⇐ (B) 族 `hclock`）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
 namespace RetainedCoreHistory
 
-/-! ### 通用指标搬运（`subst` 推广） -/
-
-/-- 点态性质按 stage 指标搬运（`m = m'`、`HEq` 点）。 -/
 theorem pt_index_P6JA (H : ObservedHistory.{u})
     (P : ∀ m : Fin (H.eventCount + 1), (H.stage m).Carrier → Prop)
     {m m' : Fin (H.eventCount + 1)} (hm : m = m') {x : (H.stage m).Carrier}
@@ -49,7 +26,6 @@ theorem pt_index_P6JA (H : ObservedHistory.{u})
   obtain rfl := eq_of_heq hx
   exact h
 
-/-- 同一 trace 在相等指标处的点 `HEq`。 -/
 theorem point_heq_P6JA {H : ObservedHistory.{u}} {f l : Fin (H.eventCount + 1)} {hle : f ≤ l}
     {x : (H.stage l).Carrier} (B : BackwardPointTrace H f l hle x)
     {m m' : Fin (H.eventCount + 1)} (hm : m = m') (h1 : f ≤ m) (h2 : m ≤ l) (h1' : f ≤ m')
@@ -57,7 +33,6 @@ theorem point_heq_P6JA {H : ObservedHistory.{u}} {f l : Fin (H.eventCount + 1)} 
   subst hm
   rfl
 
-/-- 距离按 stage 指标搬运（度量 `g = stageMetric m w`、`HEq` 两点）。 -/
 theorem edist_congr_P6JA (H : ObservedHistory.{u}) {m m' : Fin (H.eventCount + 1)}
     (hm : m = m') (w : ℝ) (g : (H.stage m).Metric) (hg : g = H.stageMetric m w)
     (a b : (H.stage m).Carrier) (a' b' : (H.stage m').Carrier) (ha : HEq a a') (hb : HEq b b') :
@@ -68,7 +43,6 @@ theorem edist_congr_P6JA (H : ObservedHistory.{u}) {m m' : Fin (H.eventCount + 1
   obtain rfl := eq_of_heq hb
   rfl
 
-/-- 标量按 stage 指标搬运。 -/
 theorem scalar_congr_P6JA (H : ObservedHistory.{u}) {m m' : Fin (H.eventCount + 1)}
     (hm : m = m') (w : ℝ) (g : (H.stage m).Metric) (hg : g = H.stageMetric m w)
     (a : (H.stage m).Carrier) (a' : (H.stage m').Carrier) (ha : HEq a a') :
@@ -80,10 +54,6 @@ theorem scalar_congr_P6JA (H : ObservedHistory.{u}) {m m' : Fin (H.eventCount + 
 
 variable (K : RetainedCoreHistory.{u})
 
-/-! ### event 帧 `E = K.eventPrefix j T` -/
-
-/-- **`_P6JA`（event 帧，点态 time control）**：K 层 `HasSpatialCanonicalTimeControl`（同实时刻、`HEq` 点）
-⇒ E 层（E 的 `v < horizon = T` ⇒ K 的 `v < K.horizon`）。 -/
 theorem timeControl_of_eventPrefix_P6JA (j : Fin K.eventCount) {T : ℝ}
     (hjT : K.time j.castSucc < T) (hTj : T < K.time j.succ)
     (v : Icc (0 : ℝ) (K.eventPrefix j T hjT hTj).toHistory.horizon)
@@ -112,8 +82,6 @@ theorem timeControl_of_eventPrefix_P6JA (j : Fin K.eventCount) {T : ℝ}
   rw [hfun]
   exact ⟨hP.1, fun h1 h2 => hP.2 h1 (lt_of_lt_of_le h2 hTH)⟩
 
-/-- **`_P6JA`（event 帧，单 history `hgood`）**：K 层 hgood（K seed、基点 `τ'`、`yK`）+ seed 兼容
-`haa` / `hseed` ⇒ E 层 hgood（E seed、基点 `τ`、`yE`；同 `L` / `Rn` / 阈值 `Cg·Rn`）。 -/
 theorem hgood_of_eventPrefix_P6JA (j : Fin K.eventCount) {T : ℝ}
     (hjT : K.time j.castSucc < T) (hTj : T < K.time j.succ)
     (E : ObservedHistory.{u}) (hE : E = (K.eventPrefix j T hjT hTj).toHistory)
@@ -200,8 +168,6 @@ theorem hgood_of_eventPrefix_P6JA (j : Fin K.eventCount) {T : ℝ}
   exact K.timeControl_of_eventPrefix_P6JA j hjT hTj v v' rfl z z' hzz
     (hK v' hav' hvs' hL' z' hd' (hs.trans_eq e3))
 
-/-- **`_P6JA`（event 帧，单 history `hdist`）**：K 层 seed 距离界（基点球半径 `ρ`、深度 `θ`、余量 `δ`）
-+ seed 兼容 ⇒ E 层同形（E 的 trace 经 `forall_trace_eventPrefix_P6M` 上推到 K）。 -/
 theorem hdist_of_eventPrefix_P6JA (j : Fin K.eventCount) {T : ℝ}
     (hjT : K.time j.castSucc < T) (hTj : T < K.time j.succ)
     (E : ObservedHistory.{u}) (hE : E = (K.eventPrefix j T hjT hTj).toHistory)
@@ -298,9 +264,6 @@ theorem hdist_of_eventPrefix_P6JA (j : Fin K.eventCount) {T : ℝ}
   exact (e1.trans_le hfn).trans_eq
     (congrArg (fun a => a + δ) e2.symm)
 
-/-- **`_P6JA`（event 帧，兼容 E seed 存在）**：K 的 seedTrace（`[aK, TnK]`，`τ' ≤ TnK`）限制到 `[aK, τ']`
-并按 `Fin.castLE` 搬到 E（`Tn^E := τ`、起点 `a^E := a ∈ [aK, τ]` 任选）；seed 点与 K 的同实时刻 seed 点 `HEq`。
-（`hgood_of_eventPrefix_P6JA` / `hdist_of_eventPrefix_P6JA` 的 `haa` / `hseed` 前提可满足。） -/
 theorem exists_seed_eventPrefix_P6JA (j : Fin K.eventCount) {T : ℝ}
     (hjT : K.time j.castSucc < T) (hTj : T < K.time j.succ)
     (E : ObservedHistory.{u}) (hE : E = (K.eventPrefix j T hjT hTj).toHistory)
@@ -367,10 +330,6 @@ theorem exists_seed_eventPrefix_P6JA (j : Fin K.eventCount) {T : ℝ}
   exact point_heq_P6JA seedK (Fin.ext (K.eventPrefix_activeStage_val j hjT hTj v v' hvv)) _ _
     h1' h2'
 
-/-! ### final 帧 `E = (K.prefixAt last).extendAt … finalSlab …` -/
-
-/-- **`_P6JA`（final 帧，点态 time control）**：K 层 `HasSpatialCanonicalTimeControl`（同实时刻、`HEq` 点）
-⇒ E 层（E 的 `v < horizon = T` ⇒ K 的 `v < K.horizon`）。 -/
 theorem timeControl_final_P6JA (hfin : K.time (Fin.last K.eventCount) < K.horizon)
     {T : ℝ} (hT : K.time (Fin.last K.eventCount) < T) (hTs : T < K.horizon)
     (v : Icc (0 : ℝ) ((K.prefixAt (Fin.last K.eventCount)).extendAt (K.prefixAt_time_last _)
@@ -409,8 +368,6 @@ theorem timeControl_final_P6JA (hfin : K.time (Fin.last K.eventCount) < K.horizo
   rw [hfun]
   exact ⟨hP.1, fun h1 h2 => hP.2 h1 (lt_of_lt_of_le h2 hTH)⟩
 
-/-- **`_P6JA`（final 帧，单 history `hgood`）**：K 层 hgood（K seed、基点 `τ'`、`yK`）+ seed 兼容
-`haa` / `hseed` ⇒ E 层 hgood（E seed、基点 `τ`、`yE`；同 `L` / `Rn` / 阈值 `Cg·Rn`）。 -/
 theorem hgood_final_P6JA (hfin : K.time (Fin.last K.eventCount) < K.horizon)
     {T : ℝ} (hT : K.time (Fin.last K.eventCount) < T) (hTs : T < K.horizon)
     (E : ObservedHistory.{u}) (hE : E =
@@ -512,8 +469,6 @@ theorem hgood_final_P6JA (hfin : K.time (Fin.last K.eventCount) < K.horizon)
   exact K.timeControl_final_P6JA hfin hT hTs v v' rfl z z' hzz
     (hK v' hav' hvs' hL' z' hd' (hs.trans_eq e3))
 
-/-- **`_P6JA`（final 帧，单 history `hdist`）**：K 层 seed 距离界（基点球半径 `ρ`、深度 `θ`、余量 `δ`）
-+ seed 兼容 ⇒ E 层同形（E 的 trace 经 `forall_trace_final_P6M` 上推到 K）。 -/
 theorem hdist_final_P6JA (hfin : K.time (Fin.last K.eventCount) < K.horizon)
     {T : ℝ} (hT : K.time (Fin.last K.eventCount) < T) (hTs : T < K.horizon)
     (E : ObservedHistory.{u}) (hE : E =
@@ -638,9 +593,6 @@ theorem hdist_final_P6JA (hfin : K.time (Fin.last K.eventCount) < K.horizon)
   exact (e1.trans_le hfn).trans_eq
     (congrArg (fun a => a + δ) e2.symm)
 
-/-- **`_P6JA`（final 帧，兼容 E seed 存在）**：K 的 seedTrace（`[aK, TnK]`，`τ' ≤ TnK`）限制到 `[aK, τ']`
-搬到 final 截断 E（stage 指标同型）（`Tn^E := τ`、`a^E := aK`）；seed 点与 K 的同实时刻 seed 点 `HEq`。
-（`hgood_final_P6JA` / `hdist_final_P6JA` 的 `haa` / `hseed` 前提可满足。） -/
 theorem exists_seed_final_P6JA (hfin : K.time (Fin.last K.eventCount) < K.horizon)
     {T : ℝ} (hT : K.time (Fin.last K.eventCount) < T) (hTs : T < K.horizon)
     (E : ObservedHistory.{u}) (hE : E =
@@ -730,7 +682,6 @@ end RetainedCoreHistory
 
 namespace ObservedHistory
 
-/-- **`_P6JA`（`hwin`，帧无关）**：K 层 `aK ≤ σ − T/R` ⇒ E 层 `aE ≤ ts − T/R`（`haa`、`hσ`）。 -/
 theorem hwin_seq_P6JA {Hs : ℕ → ObservedHistory.{u}} {Kh : ℕ → ObservedHistory.{u}}
     {ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon} {σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon}
     {aE : ∀ n, Icc (0 : ℝ) (Hs n).horizon} {aK : ∀ n, Icc (0 : ℝ) (Kh n).horizon} {R : ℕ → ℝ}
@@ -739,9 +690,6 @@ theorem hwin_seq_P6JA {Hs : ℕ → ObservedHistory.{u}} {Kh : ℕ → ObservedH
     ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, (aE n : ℝ) ≤ ts n - T / R n :=
   fun T hT => (h T hT).mono fun n hn => by rw [haa n, hσ n]; exact hn
 
-/-- **`_P6JA`（E 层 `hwin` ⇐ (B) 族 `hclock`，帧无关）**：E seed 顶 `Tn^E ≥ ts = horizon`（故 `Tn^E = ts`）且
-`aE = Tn^E − rX²`（`rX > 0`）⇒ `aE ≤ ts − T/R` eventually（`R → ∞`）。twins 用它代替 K 层 `hwin`
-（E 起点不必等于 K 起点）。 -/
 theorem hwinE_of_clock_P6JA {Hs : ℕ → ObservedHistory.{u}} {ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon}
     {TnE aE : ∀ n, Icc (0 : ℝ) (Hs n).horizon} {R : ℕ → ℝ} {rX : ℝ}
     (hsTE : ∀ n, ts n ≤ TnE n) (htop : ∀ n, (ts n : ℝ) = (Hs n).horizon) (hrX : 0 < rX)
@@ -777,8 +725,6 @@ variable {K : ℕ → RetainedCoreHistory.{u}} {j : ∀ n, Fin (K n).eventCount}
   {seedE : ∀ n, BackwardPointTrace (Hs n) ((Hs n).activeStage (aE n))
     ((Hs n).activeStage (TnE n)) ((Hs n).activeStage_mono (haTE n)) (pTE n)}
 
-/-- **G1（`_P6JA`，PROVED；序列 `hgood`，event 帧）**：K 层 hgood（closed-kappa / RERUN8B / CoarseChainA
-的合同前提形，基点 `σ`、`y`）+ seed 兼容 ⇒ E 层 hgood（driver `kRouteHICond_noJ10_*` 的槽逐字）。 -/
 theorem hgood_seq_of_eventPrefix_P6JA
     (hHs : ∀ n, Hs n = ((K n).eventPrefix (j n) (t n) (hjt n) (htj n)).toHistory)
     (hσ : ∀ n, (ts n : ℝ) = σ n) (hys : ∀ n, HEq (ys n) (y n))
@@ -822,9 +768,6 @@ theorem hgood_seq_of_eventPrefix_P6JA
     (ys n) (y n) (hys n) (TnK n) (aK n) (haTK n) (hsTK n) (hasK n) (pTK n) (seedK n) (TnE n)
     (aE n) (haTE n) (hsTE n) (hasE n) (pTE n) (seedE n) (haa n) (hseed n) (hK n)
 
-/-- **G1（`_P6JA`，PROVED；序列 `hdistC`，event 帧）**：K 层条件形 seed 距离界（余量 `δ n` 任意；closed-kappa
-的 `L/4` 形先在 K 层放宽）+ seed 兼容 ⇒ E 层条件形（driver 槽逐字，`δ n := ofReal (L n/√R n)`）；
-traced 条件 E → K 用 `tracedC_of_eventPrefix_P6CD`。 -/
 theorem hdistC_seq_of_eventPrefix_P6JA
     (hHs : ∀ n, Hs n = ((K n).eventPrefix (j n) (t n) (hjt n) (htj n)).toHistory)
     (hσ : ∀ n, (ts n : ℝ) = σ n) (hys : ∀ n, HEq (ys n) (y n))
@@ -900,8 +843,6 @@ variable {K : ℕ → RetainedCoreHistory.{u}} {t : ℕ → ℝ}
   {seedE : ∀ n, BackwardPointTrace (Hs n) ((Hs n).activeStage (aE n))
     ((Hs n).activeStage (TnE n)) ((Hs n).activeStage_mono (haTE n)) (pTE n)}
 
-/-- **G1（`_P6JA`，PROVED；序列 `hgood`，final 帧）**：K 层 hgood（FCKRoute / RERUN8B final 支
-的合同前提形，基点 `σ`、`y`）+ seed 兼容 ⇒ E 层 hgood（driver `kRouteHICond_noJ10_*` 的槽逐字）。 -/
 theorem hgood_seq_final_P6JA
     (hHs : ∀ n, Hs n = (((K n).prefixAt (Fin.last (K n).eventCount)).extendAt
       ((K n).prefixAt_time_last _) (((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming
@@ -948,9 +889,6 @@ theorem hgood_seq_final_P6JA
     (ys n) (y n) (hys n) (TnK n) (aK n) (haTK n) (hsTK n) (hasK n) (pTK n) (seedK n) (TnE n)
     (aE n) (haTE n) (hsTE n) (hasE n) (pTE n) (seedE n) (haa n) (hseed n) (hK n)
 
-/-- **G1（`_P6JA`，PROVED；序列 `hdistC`，final 帧）**：K 层条件形 seed 距离界（余量 `δ n` 任意；closed-kappa
-的 `L/4` 形先在 K 层放宽）+ seed 兼容 ⇒ E 层条件形（driver 槽逐字，`δ n := ofReal (L n/√R n)`）；
-traced 条件 E → K 用 `isTracedRegion'_final_P6M`。 -/
 theorem hdistC_seq_final_P6JA
     (hHs : ∀ n, Hs n = (((K n).prefixAt (Fin.last (K n).eventCount)).extendAt
       ((K n).prefixAt_time_last _) (((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming
@@ -1016,4 +954,4 @@ end SeqFinal
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

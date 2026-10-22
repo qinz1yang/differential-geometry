@@ -3,20 +3,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6BcadLateCgP6
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6ClosureLateCgP6M3
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6CloseLateP6M3
 
-/-!
-# P6 late 主形收口版（`hgood` 阈值 `Cg·R`）：`hbcad` / `hdist` 消去（S-CH11-P6CG G3，后缀 `_P6S3`）
-
-`false_of_selection_eventSlab_late_closed_Cg_P6S3`：O-CH11-P6ANCH3 G4 收口版
-`false_of_selection_eventSlab_late_closed_P6M3` 的 Cg 化副本（与 G5
-`false_of_selection_eventSlab_late_Cg_P6M3` 对齐）：新 binder `(Cg : ℝ) (hCg : 2 ≤ Cg)` 紧接
-`hgood`，`hgood` 阈值 `Cg * R n`；其余 binder（`hdistQ`、U 侧
-`κ Aκ hκ r ρV hρV hroom hdistσ hκR`、全局 seed closure `hclosG`）逐字不变。证明：
-G5 主形 `false_of_selection_eventSlab_late_Cg_P6M3` + `hdist` ⇐ `hdistQ` + `hbcad` ⇐ G2
-`hbcad_lateHI_of_slice_data_P6S3`（`a₀ n := a₀`；`hbirthA` ⇐ `hscaleK`；窗口 pinching ⇐ 全体）+ G1
-`hUVG_of_selection_Cg_P6S3`。P6BND2 左移重跑的 `8R` 阈值 = `Cg := 8`（`hCg := by norm_num`）。
-**DF-1 的剩余几何缺口仍是 `hclosG`**（O-CH11-P6ANCH4 在做）。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -24,19 +10,17 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
 namespace ObservedHistory
 
-/-- **P6 late 主形收口版，`hgood` 阈值 `Cg·R`（`2 ≤ Cg`）**（`_P6S3`）：冻结主形去 `hdist` / `hbcad`，
-换 `hdistQ` + U 侧数据 + `hclosG`；新 binder `(Cg) (hCg : 2 ≤ Cg)` 紧接 `hgood` 之前。 -/
 theorem false_of_selection_eventSlab_late_closed_Cg_P6S3 :
     ∃ epsW : ℝ, 0 < epsW ∧ ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW →
     ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} → ε ≤ coneAccuracy →
@@ -78,7 +62,7 @@ theorem false_of_selection_eventSlab_late_closed_Cg_P6S3 :
       (R : ℕ → ℝ) → (hσ : ∀ n, (σ n : ℝ) = t n) → (hyG : ∀ n, HEq (y n) (yG n)) →
       (hRn : ∀ n, R n = ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n)) →
       (hRpos : ∀ n, 0 < R n) →
-      (d : GC.LongTime.Ch11.Pre841Data_C11K Kh σ y R hRpos) →
+      (d : DifferentialGeometry.RicciFlow.LongTime.Pre841Data_C11K Kh σ y R hRpos) →
       (hT₀ : ∀ B : ℝ, ∀ᶠ n in atTop, T₀ n ≤ (σ n : ℝ) - B / R n) →
       (Tn aSeed : ∀ n, Icc (0 : ℝ) (Kh n).horizon) → (haT : ∀ n, aSeed n ≤ Tn n) →
       (hsT : ∀ n, σ n ≤ Tn n) → (has : ∀ n, aSeed n ≤ σ n) →
@@ -235,21 +219,6 @@ theorem false_of_selection_eventSlab_late_closed_Cg_P6S3 :
     hslabK hqR hnotK Kh hKh σ y R hσ hyG hRn hRpos d hT₀ Tn aSeed haT hsT has pT seedTrace L hL
     Cg hCg hgood hwin hdist hbcad hsel
 
-/-- consumer：`Cg := 4`（`hCg := by norm_num`）还原 O-CH11-P6ANCH3 G4 收口版
-`false_of_selection_eventSlab_late_closed_P6M3`（阈值 `4 * R n`）；P6BND2 的 `8R` 阈值 = `Cg := 8`
-同法（`2 ≤ 8`）。 -/
-example : type_of% @false_of_selection_eventSlab_late_closed_P6M3.{u} := by
-  obtain ⟨epsW, hepsW, hB⟩ := false_of_selection_eventSlab_late_closed_Cg_P6S3.{u}
-  refine ⟨epsW, hepsW, fun ε hε hsmall hεW hεX hεN hεcone => ?_⟩
-  obtain ⟨C, hC, hB'⟩ := hB ε hε hsmall hεW hεX hεN hεcone
-  refine ⟨C, hC, fun {C1' C2' Ctime'} hC1 hC2 hCt => ?_⟩
-  intro Ctime phi hphi K j t hjt htj Q T₀ p pF recordsK recordsF yG a₀ ha₀ hHI hcanK hδF hacc hrad
-    hord hscaleK hpinchK0 hslabK hqR hnotK Kh hKh σ y R hσ hyG hRn hRpos d hT₀ Tn aSeed haT hsT has
-    pT seedTrace L hL hgood hwin hdistQ κ Aκ hκ r ρV hρV hroom hdistσ hκR hclosG hsel
-  exact hB' hC1 hC2 hCt hphi hjt htj recordsF ha₀ hHI hcanK hδF hacc hrad hord hscaleK hpinchK0
-    hslabK hqR hnotK Kh hKh σ y R hσ hyG hRn hRpos d hT₀ Tn aSeed haT hsT has pT seedTrace L hL 4
-    (by norm_num) hgood hwin hdistQ hκ r ρV hρV hroom hdistσ hκR hclosG hsel
-
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

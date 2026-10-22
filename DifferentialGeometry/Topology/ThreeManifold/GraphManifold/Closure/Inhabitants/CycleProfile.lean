@@ -1,10 +1,5 @@
 import DifferentialGeometry.Analysis.Calculus.Cutoff.SmoothTransition
 
-/-!
-The two-ball stereographic handle interpolation has exact inner and outer cap radius germs,
-a positive derivative and a genuine inverse across the full interval of radii.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -12,7 +7,7 @@ noncomputable section
 open Set Function
 open scoped ContDiff
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 def cycleHandleBlend (t : ℝ) : ℝ := Real.smoothTransition (2 * t - 1 / 2)
 
@@ -114,4 +109,4 @@ theorem cycleHandleRadius_inverse {r : ℝ} (hr : r ∈ Icc 1 4) :
   intro s hs
   exact Subtype.ext (cycleHandleRadius_strictMono.injOn s.property ht (hs.trans he.symm))
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

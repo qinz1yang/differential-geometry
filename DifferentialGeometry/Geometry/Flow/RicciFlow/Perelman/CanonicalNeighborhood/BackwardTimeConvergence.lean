@@ -5,10 +5,10 @@ import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergen
 set_option autoImplicit false
 noncomputable section
 open scoped Topology
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open Filter Set
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped _root_.Manifold ContDiff ENNReal
 universe u
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
@@ -35,18 +35,17 @@ def FlowSequence.timeShift (X : FlowSequence.{u}) (s : ℝ) : FlowSequence.{u} w
 theorem FlowSequence.timeShift_atTime (X : FlowSequence.{u}) (s t : ℝ) :
     (X.timeShift s).atTime t = X.atTime (t + s) := rfl
 
-
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 end
 
 set_option autoImplicit false
 noncomputable section
 open scoped Topology
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open Filter Set
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped _root_.Manifold ContDiff ENNReal
 universe u
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
@@ -85,8 +84,6 @@ theorem ConvergesOn.metric_eq_on_overlap
   exact tendsto_nhds_unique (h₁.tendsto_metric_inner ht₁ x v w)
     (h₂.tendsto_metric_inner ht₂ x v w)
 
-
-
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 end

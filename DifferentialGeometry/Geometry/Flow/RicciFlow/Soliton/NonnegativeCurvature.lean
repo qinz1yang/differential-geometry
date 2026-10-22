@@ -8,7 +8,7 @@ set_option autoImplicit false
 noncomputable section
 open Bundle Manifold Set
 open scoped Manifold ContDiff BigOperators
-namespace DifferentialGeometry.PDE.RicciFlow.Soliton
+namespace DifferentialGeometry.RicciFlow.Soliton
 open DifferentialGeometry.Geometry Curvature
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -55,7 +55,7 @@ theorem canonicalMetric_curvatureOperator_nonnegative
   rw [heq]
   exact mul_nonneg (mem_canonicalTimeDomain_iff.mp ht).le hbase
 
-end DifferentialGeometry.PDE.RicciFlow.Soliton
+end DifferentialGeometry.RicciFlow.Soliton
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -65,11 +65,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 namespace DifferentialGeometry.Geometry
 
 open Curvature Curvature.DimensionThree
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
   (IsSolutionOn
     curvatureOperatorImageAt_finrank_eq_at_later_time
     curvatureOperatorImageAt_finrank_trichotomy_at_later_time)
-open DifferentialGeometry.PDE.RicciFlow.Soliton
+open DifferentialGeometry.RicciFlow.Soliton
   (zero_mem_canonicalTimeDomain canonicalMetricFamily canonicalMetricFamily_eq canonicalMetric_curvatureOperator_nonnegative canonicalTimeDomain canonicalSolutionOn canonicalSolutionOn_metric_zero
     canonicalSolutionOn_isSolutionOn canonicalSolutionOn_complete)
 
@@ -79,7 +79,7 @@ private theorem exists_nonnegative_canonical_slab
     (hsol : gradientRicciSoliton (I := I) g f σ)
     (hcone : ∀ y : M, metricAlgebraicCurvatureTensorAt g y ∈
       algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M)) :
-    ∃ (D : RealTimeInterval) (S : DifferentialGeometry.PDE.RicciFlow.SolutionOn (I := I) (M := M) D),
+    ∃ (D : RealTimeInterval) (S : DifferentialGeometry.RicciFlow.SolutionOn (I := I) (M := M) D),
       IsSolutionOn S ∧ ∃ s : ℝ, s < 0 ∧ Icc s 0 ⊆ D.regular ∧
       (∀ r ∈ Icc s 0, ∀ x : M,
         (⟨metricRm04At (S.family.metric r) x,
@@ -159,7 +159,6 @@ theorem gradientRicciSoliton_curvatureOperatorImageAt_finrank_trichotomy_of_nonn
   rw [hzero] at heq
   exact heq
 
-
 theorem gradientRicciSoliton_metricCurvatureOperatorRankAt_trichotomy_of_nonnegative
     (g : SmoothRiemannianMetric I M) (f : C^∞⟮I, M; ℝ⟯) (σ : ℝ)
     (hcomplete : RiemannianMetricComplete (I := I) g)
@@ -173,7 +172,6 @@ theorem gradientRicciSoliton_metricCurvatureOperatorRankAt_trichotomy_of_nonnega
   rw [metricCurvatureOperatorRankAt_eq_curvatureOperatorImageAt_finrank g x hdim]
   exact gradientRicciSoliton_curvatureOperatorImageAt_finrank_trichotomy_of_nonnegative g f σ hcomplete hsol hdim hcone x
 
-
 theorem gradientRicciSoliton_curvatureOperatorKernelAt_parallel_of_nonnegative
     (g : SmoothRiemannianMetric I M) (f : C^∞⟮I, M; ℝ⟯) (σ : ℝ)
     (hcomplete : RiemannianMetricComplete (I := I) g)
@@ -185,7 +183,7 @@ theorem gradientRicciSoliton_curvatureOperatorKernelAt_parallel_of_nonnegative
         ⟨metricRm04At g x, metricRm04At_mem_algebraicCurvatureTensorSubmodule g x⟩) := by
   obtain ⟨D, S, hS, s, hs, hreg, hR, hzero⟩ :=
     exists_nonnegative_canonical_slab g f σ hcomplete hsol hcone
-  have heq := DifferentialGeometry.PDE.RicciFlow.curvatureOperatorKernelAt_parallel_at_later_time S hS hdim
+  have heq := DifferentialGeometry.RicciFlow.curvatureOperatorKernelAt_parallel_at_later_time S hS hdim
     hs hreg hR
   rw [hzero] at heq
   exact heq

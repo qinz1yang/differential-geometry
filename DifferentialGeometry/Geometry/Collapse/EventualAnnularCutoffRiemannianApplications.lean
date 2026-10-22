@@ -1,13 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.EventualAnnularCutoffRiemannian
 
-/-!
-# Consumer: the LC31 cutoff of a Riemannian limit model in physical units
-
-`exists_eventual_annularCutoff_riemannian` read in the ORIGINAL distance of the source: every late
-point `p` has a scale `r ∈ [T ρ_α(p), V ρ_α(p)]` and a smooth `[0, 1]`-valued cutoff `ζ` that vanishes
-outside the physical annulus `(1/5 - e) r < d(x, p) < (9/10 + e) r`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -15,7 +7,7 @@ open Set Filter
 open scoped Manifold ContDiff ENNReal Topology
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Analysis.Calculus
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -34,8 +26,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NeZero (Module.finrank ℝ E')]
   {H' : Type*} [TopologicalSpace H'] {I' : ModelWithCorners ℝ E' H'} [I'.Boundaryless]
 
-/-- The LC31 cutoff at the cone scale of a Riemannian limit model, in physical units: smooth,
-`[0, 1]`-valued, nonzero only on `(1/5 - e) r < d(x, p) < (9/10 + e) r`, `r ∈ [T ρ_α(p), V ρ_α(p)]`. -/
 theorem eventual_riemannian_cutoff_physical_annulus (g : ∀ α, SmoothRiemannianMetric I (M α))
     (hmetric : ∀ α a b, riemannianEDistOf (g α) a b = ENNReal.ofReal (dist a b))
     (ρ : ∀ α, M α → ℝ) (hρ : ∀ α x, 0 < ρ α x) {L : ℕ → ℝ} (hL : Tendsto L atTop atTop)

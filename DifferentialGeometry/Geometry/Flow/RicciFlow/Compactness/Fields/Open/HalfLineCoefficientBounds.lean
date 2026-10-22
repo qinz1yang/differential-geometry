@@ -5,7 +5,6 @@ import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.WithinSmoothne
 import DifferentialGeometry.Geometry.Connection.ChartBridge.Curvature.BasisIdentityOffCenter
 import Mathlib.Analysis.Normed.Group.Bounded
 
-
 noncomputable section
 
 open Set Filter
@@ -13,10 +12,10 @@ open scoped Manifold ContDiff Topology NNReal
 
 namespace DifferentialGeometry.CheegerGromovCompactness
 
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.RicciFlow DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 universe u uE uH
 

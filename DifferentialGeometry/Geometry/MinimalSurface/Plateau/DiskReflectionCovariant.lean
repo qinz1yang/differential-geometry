@@ -1,7 +1,5 @@
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskReflectionDifferential
 
-
-
 noncomputable section
 
 open Bundle Manifold DifferentialGeometry Function
@@ -12,7 +10,6 @@ namespace DifferentialGeometry.Geometry
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
-
 
 theorem diskMapCovariantPartial_comp_conj_one (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (U : ℂ → M) (z : ℂ) :
@@ -25,9 +22,6 @@ theorem diskMapCovariantPartial_comp_conj_one (g : SmoothRiemannianMetric 𝓘(�
   congr 1 <;> funext t
   · exact congrArg U (hc t)
   · exact congrArg (fun w : ℂ => (diskMapPartial U w 1 : E)) (hc t)
-
-
-
 
 theorem diskMapCovariantPartial_comp_conj_I (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (U : ℂ → M) (z : ℂ) :
@@ -52,8 +46,6 @@ theorem diskMapCovariantPartial_comp_conj_I (g : SmoothRiemannianMetric 𝓘(ℝ
   simp only [neg_smul, one_smul, neg_neg]
   change (covDerivAlong g γ V ((-1 : ℝ) * 0) : E) = covDerivAlong g γ V 0
   exact congrArg (fun t : ℝ => (covDerivAlong g γ V t : E)) (mul_zero (-1 : ℝ))
-
-
 
 theorem diskMapTension_comp_conj (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (U : ℂ → M) (z : ℂ) :

@@ -9,10 +9,10 @@ noncomputable section
 open Set Filter
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 open DifferentialGeometry.Geometry.Curvature (metricScalarAt RealTimeInterval)
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman
 open DifferentialGeometry.Integral.Measure (paramDensity)
 open DifferentialGeometry.Tensor.Coordinates (chartModelBasis)
 
@@ -48,7 +48,6 @@ private theorem exists_nhds_lRegularizedDomain_of_window :
   filter_upwards [hV.mem_nhds hzV] with Z hZ
   exact lRegularizedCurve_eqOn W.S W.solution T hK hKc h0K (hfamc Z hZ) hsK
 
-
 include hdom in
 private theorem exists_contMDiffOn_lRegularizedCurve_of_window :
     ∃ K : Set ℝ, IsOpen K ∧ IsPreconnected K ∧ Icc 0 W.b ⊆ K ∧
@@ -66,7 +65,6 @@ private theorem exists_contMDiffOn_lRegularizedCurve_of_window :
 
 variable {B : ℝ} (hfloor : ∀ j, ∀ t ∈ H.stageDomain j, ∀ y : (H.stage j).Carrier,
   -B ≤ metricScalarAt (H.stageMetric j t) y)
-
 
 end AnyWindow
 
@@ -599,7 +597,6 @@ private theorem historyReducedJacobian_le_gaussian_of_seamWindow
   change _ / lSourceDensity W.S T x * _ ≤ _
   rwa [div_mul_eq_mul_div]
 
-
 end SeamBaseWindow
 
 section SeamBaseLimit
@@ -670,4 +667,4 @@ theorem exists_pos_historyReducedJacobian_le_gaussian_of_time_eq (hT : H.time la
     hmin hbdd hv hZv
 
 end SeamBaseLimit
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

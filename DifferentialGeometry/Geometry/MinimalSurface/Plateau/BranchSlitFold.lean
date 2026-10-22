@@ -25,9 +25,6 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsManifold 𝓘(ℝ, E) ∞ M] [T3Space M]
 
 omit [T3Space M] in
-/-- Algebraic identification of the actual pasted disk on its original source
-patch. The filling and replacement identities are exactly the conclusions of
-`exists_actual_branch_slit_filling`; no continuity of the raw slit map is used. -/
 private theorem slit_pasted_value
     (u d v : C(closedDisk, M)) (e S : OpenPartialHomeomorph ℂ ℂ)
     {R : ℝ} (hR : 0 < R)
@@ -79,9 +76,6 @@ private theorem slit_pasted_value
       rw [hscale, (hSnorm w hw).2.2.1]
 
 omit [T3Space M] in
-/-- Transport the finite-map closed-cell equations to the actual disk cut out
-of the globally pasted replacement. The affine equations will be supplied by
-the single literal `SlitSeamCharts` construction. -/
 private theorem slit_pasted_halfdisk_identities
     (u v : C(closedDisk, M)) (e S : OpenPartialHomeomorph ℂ ℂ)
     {R : ℝ} (T Bplus Bminus : ℂ → ℂ)
@@ -201,11 +195,7 @@ private theorem slit_fold_sheet_regular
   exact (hiU (ψ z) (ψ.map_source' (hsource hz))).comp
     ((ψ.isLocalDiffeomorphAt 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ (hsource hz)).mfderivToContinuousLinearEquiv (by simp)).injective
 
-
 omit [T3Space M] in
-/-- Construct the three actual source charts from the one supplied punctured
-chart and the one regular-buffer parameter. Their total functions stay literal
-after the two sheet charts are restricted to a unit parameter ball. -/
 private theorem slit_regular_charts
     {u : C(closedDisk, M)}
     (hU : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ (diskExtension u) (Metric.ball 0 1))
@@ -278,10 +268,6 @@ private theorem slit_regular_charts
     simpa only [Complex.ofReal_div, Complex.ofReal_ofNat, Complex.ofReal_neg, neg_div] using
       congrArg κ (DifferentialGeometry.Topology.Planar.SlitSeamCharts.centers ell η).2.2
 
-/-- The existing local fold variation applied to the exact replacement. This
-private receiving step is called only after the literal filling and its area
-identity have been constructed. `univ` is the same Morrey target, not a change
-of metric or an assertion of ambient original-metric minimality. -/
 private theorem slit_fold_contradiction
     {g : SmoothRiemannianMetric 𝓘(ℝ, E) M} {γ : freeLoop M}
     {u : C(closedDisk, M)} (hu : IsMorreyDisk g γ u)
@@ -420,10 +406,6 @@ private theorem slit_fold_contradiction
   have hmin := hu.minimizesLipschitz w hwJordan ⟨K, hwLip⟩
   exact (not_lt_of_ge hmin) (hwarea.trans_eq hvArea)
 
-/-- A finite slit replacement of the same disk rules out a transverse regular
-pair on its retained nodal arc. The replacement and its area equality are
-constructed in the original metric. The straightening is required to be smooth
-only away from the center; its total maps stay those of the supplied witness. -/
 theorem IsMorreyDisk.not_transverse_of_actual_slit_straightening
     {g : SmoothRiemannianMetric 𝓘(ℝ, E) M} {γ : freeLoop M}
     {u : C(closedDisk, M)} (hu : IsMorreyDisk g γ u)

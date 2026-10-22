@@ -1,35 +1,13 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Kappa.KappaSeedScaleWideC11Q4b
 
-/-!
-# 块半径比有界 ⇒ late doubling（S-CH11-DOUBLE G2，后缀 `_C11ND`）
-
-SMALLVOL5 / KAPPA3 G7 的显式前提（逐字）
-
-  `hnrDoubling : ∃ C T₀ : ℝ, ∀ t, T₀ ≤ t → nr (3 * t / 4) ≤ C * nr t`
-
-在 `nr` 单调不增、处处正的前提下，等价于（只差常数）"几何块边界上的 nr 的相邻比有界"：
-
-  `∃ C k₀, ∀ k ≥ k₀, nr (b ^ k) ≤ C * nr (b ^ (k + 1))`，块长 `b = 3`（astra `3^n`）或 `b = 2`。
-
-**不需要块内常数**：`nr` 单调 ⇒ 块内任一点的值夹在两端值之间；`t ∈ [b^(m+1), b^(m+2))` 时
-`3t/4 ≥ b^m`（`b ≥ 4/3`），所以 `nr (3t/4) ≤ nr (b^m) ≤ C² · nr (b^(m+2)) ≤ C² · nr t`。
-
-* `nrDoubling_of_blockRatio_C11ND`：一般块长底 `b ≥ 4/3`；
-* `nrDoubling_of_blockRatio_three_C11ND` / `…_two_C11ND`：`b = 3` / `b = 2`；
-* `seedScale_of_blockRatio_C11ND`：`seedScale_of_doubling_C11Q4b` 的 `hnrDoubling` 换成块比前提。
-
-块比本身（`nr (3^k) = rad (k+1)`，`rad (k+2) ≥ rad (k+1)/C`）的来源见 `KappaBlockRadiusC11ND`。
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-/-- **块比 ⇒ late doubling（一般底 `b ≥ 4/3`）**。 -/
 theorem nrDoubling_of_blockRatio_C11ND {nr : ℝ → ℝ} {b : ℝ} (hb : 4 / 3 ≤ b)
     (hanti : AntitoneOn nr (Ici 0)) (hpos : ∀ t, 0 ≤ t → 0 < nr t)
     (hratio : ∃ C : ℝ, ∃ k₀ : ℕ, ∀ k : ℕ, k₀ ≤ k → nr (b ^ k) ≤ C * nr (b ^ (k + 1))) :
@@ -71,7 +49,6 @@ theorem nrDoubling_of_blockRatio_C11ND {nr : ℝ → ℝ} {b : ℝ} (hb : 4 / 3 
     _ = C * C * nr (b ^ (m + 1 + 1)) := by ring
     _ ≤ C * C * nr t := mul_le_mul_of_nonneg_left hnr2 (mul_nonneg hCpos.le hCpos.le)
 
-/-- **astra 块长 `3^n`** 的形：`nr (3^k) ≤ C · nr (3^(k+1))` ⇒ `hnrDoubling`。 -/
 theorem nrDoubling_of_blockRatio_three_C11ND {nr : ℝ → ℝ} (hanti : AntitoneOn nr (Ici 0))
     (hpos : ∀ t, 0 ≤ t → 0 < nr t)
     (hratio : ∃ C : ℝ, ∃ k₀ : ℕ, ∀ k : ℕ, k₀ ≤ k →
@@ -79,7 +56,6 @@ theorem nrDoubling_of_blockRatio_three_C11ND {nr : ℝ → ℝ} (hanti : Antiton
     ∃ C T₀ : ℝ, ∀ t : ℝ, T₀ ≤ t → nr (3 * t / 4) ≤ C * nr t :=
   nrDoubling_of_blockRatio_C11ND (b := 3) (by norm_num) hanti hpos hratio
 
-/-- **二进块 `2^k`** 的形：`nr (2^k) ≤ C · nr (2^(k+1))` ⇒ `hnrDoubling`。 -/
 theorem nrDoubling_of_blockRatio_two_C11ND {nr : ℝ → ℝ} (hanti : AntitoneOn nr (Ici 0))
     (hpos : ∀ t, 0 ≤ t → 0 < nr t)
     (hratio : ∃ C : ℝ, ∃ k₀ : ℕ, ∀ k : ℕ, k₀ ≤ k →
@@ -87,8 +63,6 @@ theorem nrDoubling_of_blockRatio_two_C11ND {nr : ℝ → ℝ} (hanti : AntitoneO
     ∃ C T₀ : ℝ, ∀ t : ℝ, T₀ ≤ t → nr (3 * t / 4) ≤ C * nr t :=
   nrDoubling_of_blockRatio_C11ND (b := 2) (by norm_num) hanti hpos hratio
 
-/-- **consumer**：`seedScale_of_doubling_C11Q4b` 的 `hnrDoubling` 换成块比前提（块长 `3^k`），
-结论原样（P6 种子的 shift 尺度条件 `nr v ≤ r n`）。 -/
 theorem seedScale_of_blockRatio_C11ND {nr : ℝ → ℝ} (hanti : AntitoneOn nr (Ici 0))
     (hpos : ∀ t, 0 ≤ t → 0 < nr t)
     (hratio : ∃ C : ℝ, ∃ k₀ : ℕ, ∀ k : ℕ, k₀ ≤ k →
@@ -99,4 +73,4 @@ theorem seedScale_of_blockRatio_C11ND {nr : ℝ → ℝ} (hanti : AntitoneOn nr 
   seedScale_of_doubling_C11Q4b hanti hpos
     (nrDoubling_of_blockRatio_three_C11ND hanti hpos hratio) hT hlate hrat
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime

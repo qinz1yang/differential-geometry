@@ -1,15 +1,6 @@
 import DifferentialGeometry.Geometry.Exponential.FiniteMetric.UniformNormalCharts
 import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.SegmentKernel
 
-/-!
-# Short metric segments are radial geodesics (CM1.e)
-
-A unit-speed metric segment `c` from `x` of length `ℓ < ρ` inside a normal chart `e` of radius `ρ`
-is `t ↦ exp_x (t • u)` with `|u|_{g_x} = 1` (`eq_expMap_of_short_segment`). Key step
-(`hasDerivAt_expChart_symm_segment`): `w = e.symm ∘ c` satisfies `w' = w / τ`, by the direction
-kernel `hasDerivAt_of_quadratic_radial` read in a normal chart at `c τ` and the Gauss lemma.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -28,7 +19,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
   {r : ℕ∞} (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
 
-/-- Along a short unit-speed segment, `w = e.symm ∘ c` satisfies `w'(τ) = w(τ) / τ`. -/
 theorem hasDerivAt_expChart_symm_segment (hr : 2 ≤ r)
     (hnorm : ∀ (x : M) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w)))
     {x : M} {ρ : ℝ} (e : OpenPartialHomeomorph E M)
@@ -65,7 +55,6 @@ theorem hasDerivAt_expChart_symm_segment (hr : 2 ≤ r)
   set y := g.expMap (⟨x, v⟩ : TangentBundle I M) with hydef
   have hcy : c τ = y := by rw [hydef, ← (hexp v hvs).2, e.right_inv (hct τ hτI)]
   have hgv : g.inner x v v = τ ^ 2 := hgw τ hτI
-  -- the exponential map at `x` and its inverse chart at `v`
   set f : E → M := fun u => g.expMap (⟨x, u⟩ : TangentBundle I M) with hfdef
   have hvdom : v ∈ {u : E | (⟨x, u⟩ : TangentBundle I M) ∈ g.expDomain} := (hexp v hvs).1
   have hyt : y ∈ e.target := hcy ▸ hct τ hτI
@@ -103,7 +92,6 @@ theorem hasDerivAt_expChart_symm_segment (hr : 2 ≤ r)
       rintro u rfl h
       exact h
     exact key _ hsv (congrArg (fun T => T ζ) hc).symm
-  -- Gauss
   have hgauss : ∀ ζ : E, g.inner x v (P ζ) = g.inner y V ζ := by
     intro ζ
     have h := g.inner_mfderiv_expMap_radial hr x hvdom (P ζ)
@@ -114,7 +102,6 @@ theorem hasDerivAt_expChart_symm_segment (hr : 2 ≤ r)
     rw [← hfdef] at h
     rw [← hgv]
     exact h
-  -- a normal chart at `y`
   obtain ⟨ρy, hρy, hcharty⟩ := g.exists_uniform_normal_charts hr hnorm (isCompact_singleton (x := y))
   obtain ⟨ey, hsrcy, htgty, hexpy, -, -, hdisty⟩ := hcharty y rfl
   have h0y : (0 : E) ∈ ey.source := by
@@ -139,7 +126,6 @@ theorem hasDerivAt_expChart_symm_segment (hr : 2 ≤ r)
     intro h hh hρ
     rw [htgty, mem_ball, dist_comm, hdy h hh]
     rwa [Real.dist_eq, sub_zero] at hρ
-  -- the transition map and the squared radial function
   set Θ : E → E := fun ζ => e.symm (ey ζ) with hΘdef
   have hΘ : HasFDerivAt Θ P 0 := by
     have hey : HasMFDerivAt 𝓘(ℝ, E) I ey 0 (ContinuousLinearMap.id ℝ E) := by
@@ -196,7 +182,6 @@ theorem hasDerivAt_expChart_symm_segment (hr : 2 ≤ r)
     (g.inner y : E →L[ℝ] E →L[ℝ] ℝ) (fun u hu => g.pos y u hu)
   have hξd := hasDerivAt_of_quadratic_radial (E := E) (G := (g.inner y : E →L[ℝ] E →L[ℝ] ℝ))
     (g.symm y) hcy0 hcoer hτ.1 hVV hR hR0 hξprop
-  -- the chain rule
   have hξ0 : ξ 0 = 0 := by
     simp only [hξdef, add_zero]
     rw [hcy, ← hey0, ey.left_inv h0y]
@@ -220,9 +205,6 @@ theorem hasDerivAt_expChart_symm_segment (hr : 2 ≤ r)
   change e.symm (c s) = e.symm (c (τ + (s + -τ)))
   rw [show τ + (s + -τ) = s by ring]
 
-/-- **CM1.e** A short unit-speed metric segment from `x` is the radial geodesic
-`t ↦ exp_x (t • u)`, `|u|_{g_x} = 1`. The chart hypothesis `he` is the six-clause conclusion of
-`exists_uniform_normal_charts` (interface change S3 of the CM-N sheet). -/
 theorem eq_expMap_of_short_segment [NeZero (Module.finrank ℝ E)] (hr : 2 ≤ r)
     (hnorm : ∀ (x : M) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w)))
     {x : M} {ρ : ℝ} (e : OpenPartialHomeomorph E M)
@@ -241,7 +223,7 @@ theorem eq_expMap_of_short_segment [NeZero (Module.finrank ℝ E)] (hr : 2 ≤ r
     simp only [map_smul, smul_apply, smul_eq_mul]
     ring
   rcases eq_or_lt_of_le hℓ with hℓ0 | hℓ0
-  · -- `ℓ = 0`: any unit vector
+  ·
     subst hℓ0
     have : Nontrivial E := Module.nontrivial_of_finrank_pos (NeZero.pos (Module.finrank ℝ E))
     obtain ⟨v, hv⟩ := exists_ne (0 : E)
@@ -268,7 +250,6 @@ theorem eq_expMap_of_short_segment [NeZero (Module.finrank ℝ E)] (hr : 2 ≤ r
     have h2 := Real.sq_sqrt (g.inner_self_nonneg' x (e.symm (c s)))
     rw [← h] at h2
     exact h2.symm
-  -- `s ↦ s⁻¹ • e.symm (c s)` has derivative zero on `(0, ℓ)`
   have hU' : ∀ τ ∈ Ioo 0 ℓ, HasDerivAt (fun s : ℝ => s⁻¹ • e.symm (c s)) 0 τ := by
     intro τ hτ
     have hw := g.hasDerivAt_expChart_symm_segment hr hnorm e
@@ -278,7 +259,6 @@ theorem eq_expMap_of_short_segment [NeZero (Module.finrank ℝ E)] (hr : 2 ≤ r
     have hτ0 : τ ≠ 0 := hτ.1.ne'
     have hcoef : τ⁻¹ * τ⁻¹ + -(τ ^ 2)⁻¹ = 0 := by rw [sq, mul_inv]; ring
     rw [hcoef, zero_smul]
-  -- continuity up to `ℓ`
   have hcc : ContinuousOn c (Icc 0 ℓ) := by
     rw [Metric.continuousOn_iff]
     intro b hb ε hε

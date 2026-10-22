@@ -10,11 +10,11 @@ noncomputable section
 open Set Bundle
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open Geometry.Curvature CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
-open Surgery.Topology (Sphere ThreeSpace)
-open Geometry.Metric (cylinderAxialDiffeomorph cylinderAxialDiffeomorph_mfderiv)
+open DifferentialGeometry.RicciFlow.Surgery.Topology (Sphere ThreeSpace)
+open DifferentialGeometry.Geometry.Metric (cylinderAxialDiffeomorph cylinderAxialDiffeomorph_mfderiv)
 open KappaSolutions (pullbackTensor02FieldCross pullbackTensor02FieldCross_apply
   tensor02CovDerivNormWith_pullbackTensor02FieldCross)
 
@@ -185,6 +185,6 @@ theorem SpatialNeck.exists_at_coordinate_of_scalar_close
     comparison := shifted.mono (subset_refl _) horder le_rfl }
   exact ⟨out, rfl, rfl⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 end

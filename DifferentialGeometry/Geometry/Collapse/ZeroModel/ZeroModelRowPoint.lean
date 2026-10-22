@@ -3,28 +3,6 @@ import DifferentialGeometry.Topology.VectorBundle.RankOneQuotient.Descend
 import DifferentialGeometry.Topology.VectorBundle.DiscCoreTransport
 import DifferentialGeometry.Topology.Manifold.ClosedBall
 
-/-!
-# The point-soul zero model: `D_T(V) ≅ D³ = ClosedCell 3` (LFR51 point row, LFR54 → `ZeroModel.ball`)
-
-Lane LFR54-ROW, group G2. Frozen blueprint master207A, LFR51 (A:29309, table (LFR51.1), first row
-`{*} | ℝ³ | D³`) and LFR54 (A:29526, type `D³` "on the ACTUAL sublevels … including their
-boundary"). For a smooth Riemannian vector bundle `V` over a one-point base (`[Subsingleton B]
-[Nonempty B]`, `finrank EB = 0`, rank `m + 1`):
-
-* `exists_euclidean_diffeomorph_totalSpace_of_subsingleton`: the total space is `ℝ^(m+1)`, through
-  a smooth diffeomorphism carrying the fibre norm to the Euclidean norm (51-P + dropping the point);
-* `exists_closedCell_diffeomorph_normClosedDisc_of_norm_eq` (kernel): a norm-preserving smooth
-  diffeomorphism of the total space onto `ℝ^(m+1)` identifies every closed `T`-disc bundle (native
-  boundary charts) with the closed cell `ClosedCell (m + 1)` (`𝓡∂ (m + 1)`), radius divided by `T`;
-* `exists_closedCell_diffeomorph_normClosedDisc_of_subsingleton`: the point row on `D_T(V)`;
-* `exists_closedCell_diffeomorph_discCore_of_subsingleton`: the point row on every actual disc core
-  `D_T = {‖(e⁻¹ x).2‖ ≤ T} ⊆ N` of a carrier `e` (X84 `discCoreChartedSpace`), for every `T > 0`.
-
-In each form the SAME diffeomorphism `Ψ` satisfies `T · ‖Ψ x‖ = ‖(e⁻¹ x).2‖`, hence carries the
-boundary `{‖(e⁻¹ x).2‖ = T}` exactly onto the boundary sphere `‖·‖ = 1` of the cell (stated as the
-second clause).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -37,12 +15,10 @@ namespace DifferentialGeometry.Geometry.Collapse.ZeroModel
 
 open DifferentialGeometry.Topology DifferentialGeometry.Topology.VectorBundle
 
-/-- The boundary charts of the closed cell `ClosedCell (m + 1)` (`𝓡∂ (m + 1)`). -/
 local instance cellCharts_LFR54ROW (m : ℕ) :
     ChartedSpace (EuclideanHalfSpace (m + 1)) (ClosedCell (m + 1)) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc m
 
-/-- The closed cell is a smooth manifold with boundary. -/
 local instance cellSmooth_LFR54ROW (m : ℕ) : IsManifold (𝓡∂ (m + 1)) ∞ (ClosedCell (m + 1)) :=
   DifferentialGeometry.Topology.Handle.closedCellIsManifold m
 
@@ -53,7 +29,6 @@ variable {EB : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB]
   {B : Type*} [TopologicalSpace B] [ChartedSpace HB B]
   {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- The fibre coordinate of the trivial bundle is smooth. -/
 theorem contMDiff_trivial_fiberCoord :
     ContMDiff (IB.prod 𝓘(ℝ, E)) 𝓘(ℝ, E) ∞ (fun z : TotalSpace E (Trivial B E) => z.2) := by
   intro z
@@ -65,7 +40,6 @@ theorem contMDiff_trivial_fiberCoord :
     h.contMDiffAt (by simpa only [Trivial.trivialization_source] using Filter.univ_mem)
   exact contMDiffAt_snd.comp z hz
 
-/-- A point of the base with a smooth fibre coordinate is a smooth map into the trivial bundle. -/
 theorem contMDiff_trivial_mk_const (b₀ : B) :
     ContMDiff 𝓘(ℝ, E) (IB.prod 𝓘(ℝ, E)) ∞ (fun x : E => (⟨b₀, x⟩ : TotalSpace E (Trivial B E))) := by
   intro x
@@ -74,7 +48,6 @@ theorem contMDiff_trivial_mk_const (b₀ : B) :
   simp only [Trivial.fiberBundle_trivializationAt', Trivial.trivialization_apply]
   exact contMDiffAt_id
 
-/-- Over a one-point base the total space of the trivial bundle is the fibre. -/
 def trivialPointDiffeomorph [Subsingleton B] (b₀ : B) :
     Diffeomorph (IB.prod 𝓘(ℝ, E)) 𝓘(ℝ, E) (TotalSpace E (Trivial B E)) E ∞ where
   toFun z := z.2
@@ -100,8 +73,6 @@ variable {EB : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB] [FiniteDimens
 
 omit [FiniteDimensional ℝ EB] [IB.Boundaryless] [IsManifold IB ∞ B]
   [ContMDiffVectorBundle ∞ F V IB] in
-/-- **LFR51 point row, total space.** Over a one-point base a smooth Riemannian vector bundle of
-rank `k` is `ℝᵏ`, through a smooth diffeomorphism carrying the fibre norm to the Euclidean norm. -/
 theorem exists_euclidean_diffeomorph_totalSpace_of_subsingleton [Subsingleton B] [Nonempty B]
     {k : ℕ} (hk : finrank ℝ F = k) :
     ∃ Φ : Diffeomorph (IB.prod 𝓘(ℝ, F)) 𝓘(ℝ, EuclideanSpace ℝ (Fin k)) (TotalSpace F V)
@@ -115,10 +86,6 @@ theorem exists_euclidean_diffeomorph_totalSpace_of_subsingleton [Subsingleton B]
   exact h.symm
 
 omit [FiniteDimensional ℝ F] in
-/-- **Kernel: closed disc bundles of a bundle isometric to `ℝ^(m+1)`.** A smooth diffeomorphism of
-the total space onto `ℝ^(m+1)` carrying the fibre norm to the Euclidean norm identifies each closed
-`T`-disc bundle (native boundary charts) with `ClosedCell (m + 1)`, radius divided by `T`; the
-boundary `‖z‖ = T` goes exactly onto the boundary sphere. -/
 theorem exists_closedCell_diffeomorph_normClosedDisc_of_norm_eq [FiniteDimensional ℝ F] {m : ℕ}
     (hd : finrank ℝ (EB × F) = m + 1)
     (Φ : Diffeomorph (IB.prod 𝓘(ℝ, F)) 𝓘(ℝ, EuclideanSpace ℝ (Fin (m + 1))) (TotalSpace F V)
@@ -179,9 +146,6 @@ theorem exists_closedCell_diffeomorph_normClosedDisc_of_norm_eq [FiniteDimension
   · intro h
     rw [h, mul_one]
 
-/-- **LFR51 point row, disc bundle (`D³`).** Over a one-point base (`finrank EB = 0`) every closed
-`T`-disc bundle of a smooth Riemannian bundle of rank `m + 1`, with its native boundary charts, is
-diffeomorphic to `ClosedCell (m + 1)`, radius divided by `T`, boundary onto the boundary sphere. -/
 theorem exists_closedCell_diffeomorph_normClosedDisc_of_subsingleton [Subsingleton B] [Nonempty B]
     {m : ℕ} (hd : finrank ℝ (EB × F) = m + 1) (h0 : finrank ℝ EB = 0) (T : ℝ) (hT : 0 < T) :
     letI := normClosedDiscBundleChartedSpace (IB := IB) (V := V) hd T hT
@@ -194,11 +158,6 @@ theorem exists_closedCell_diffeomorph_normClosedDisc_of_subsingleton [Subsinglet
   obtain ⟨Φ, hΦ⟩ := exists_euclidean_diffeomorph_totalSpace_of_subsingleton (IB := IB) (V := V) hk
   exact exists_closedCell_diffeomorph_normClosedDisc_of_norm_eq hd Φ hΦ T hT
 
-/-- **LFR54 point soul, on the actual disc core.** If `e` identifies `N` with a smooth Riemannian
-bundle of rank `m + 1` over a one-point base, EVERY disc core `D_T = {‖(e⁻¹ x).2‖ ≤ T} ⊆ N`,
-`T > 0`, with its transported boundary charts (X84 `discCoreChartedSpace`), is diffeomorphic to
-`ClosedCell (m + 1)` by a `Ψ` with `T · ‖Ψ x‖ = ‖(e⁻¹ x).2‖`; in particular `Ψ` carries the
-boundary `{‖(e⁻¹ x).2‖ = T}` exactly onto the boundary sphere. -/
 theorem exists_closedCell_diffeomorph_discCore_of_subsingleton [Subsingleton B] [Nonempty B]
     {m : ℕ} (hd : finrank ℝ (EB × F) = m + 1) (h0 : finrank ℝ EB = 0)
     {EN : Type*} [NormedAddCommGroup EN] [NormedSpace ℝ EN]

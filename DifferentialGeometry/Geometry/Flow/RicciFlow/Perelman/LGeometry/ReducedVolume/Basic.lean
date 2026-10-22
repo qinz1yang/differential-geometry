@@ -10,7 +10,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 section DensityBound
 
@@ -418,4 +418,4 @@ theorem redVolume_anti
         ∂modelHaar (E := E) :=
       MeasureTheory.lintegral_mono_set hdomain
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

@@ -9,9 +9,9 @@ set_option autoImplicit false
 noncomputable section
 open Set Filter Bundle Manifold MeasureTheory
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Perelman
 open scoped ContDiff Manifold Topology Interval
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 variable {E H M : Type*}
   [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -272,4 +272,4 @@ theorem lCost_lt_event_of_rm
     (fun z => lRegularizedCosts_bdd_rm S hS K T 0 b (by norm_num) hb.le hregSq hRmSq x z) A hA
   simpa only [hb2] using h
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

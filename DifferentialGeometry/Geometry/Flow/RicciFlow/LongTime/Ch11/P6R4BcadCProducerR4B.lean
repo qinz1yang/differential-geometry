@@ -9,51 +9,28 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HpinRescaled
 
 set_option autoImplicit false
 
-/-!
-# R4BCAD G1：R4 帧 hbcadC 的 producer（后缀 `_R4B`）
-
-主定理 `hbcadC_R4center_Rc_R4B`（中心归一化泛型）：HTRSPAY R4 driver 的 hbcadC 残余，在 E2a′ 回调环境
-（R4 中心 `(t, y′)`）内由 HFINDT G1 `hbcadC_final_of_guarded2T_HFT`（中心泛型，取 σ := t、y := y′、
-归一化 := `Rc`、`Cg := 8`）付出。`Rc` 只需 `R/2 < Rc < 2R`、`k + 1 ≤ Rc k`、`√Rc → ∞`（R4NORM 取
-`Rc = scalar(t, y′)`；HTP 现形取 `Rc := R`，即推论 `hbcadC_R4center_R4B`）；σ 侧数据（gate、天花板、
-recent records、hgood′ 窗）仍以 σ 处 `R` 陈述；`σ − t ≤ Cc/R`、`d_t ≤ d_σ + B/√R`（常数 `Cc, B ≥ 0`）。
-三项缺口：
-(1) `hdistσ@t` ⇐ `hcompR` + σ 处 gate（`ofReal_div_sqrt_Rc_le_R4B` 因子 2 转换，`2L′ ≤ L − 2 − B`）；
-    同源的 `hfinK`（`d_t ≠ ⊤`）⇐ `ne_top_of_comp_gate_R4B`；
-(2) `∀ n` 的 `hroom@t` ⇐ 重选 `L′ := max 0 (min ((L − 2 − B)/2) √(max 0 (R(t − Tn + ½))/2))`（→ ∞）与逐 n
-    半径 `r n := max 1 √(2(Tn − t + L′²/Rc))`（`∀ n` 室条件代数成立，eventually `r n = 1`）；
-(3) 细 recordsK 包 ⇐ HNRSUP `drvResE_records_of_engine_HNS`（以 σ 处 `R` 调用，hrcs := recent 供给逐字；
-    `Θ` 在 `∃ Θ` 处输出，由调用方并入 E2a′ 阈值序列；`σ̂ := max t (Tn − ½ + L′²/R)`，eventually `σ̂ = t`）。
-其余：κ 族 ⇐ FRESH `hκR_K_DH` / `hκRF_K_DH`；`hslabK` / `hderF` ⇐ `hkernelDtT_of_supply_P6KT`；
-pinching ⇐ `hpinch_of_initial_P6HP`；`hdistQC` ⇐ `hdistQC_anyPos_eventually_P6DP4C2`（中心 `(t, y′)`）。
-无新 binder：前提全是 HTP driver 已有环境项（recent / hfine / TDS / FRESH / hanti / hδq）与回调字段。
-生成器 build-logs/scratch/R4BCAD/gen/gG1b.py（+ gG1p.py）。
--/
-
 noncomputable section
 
 open Set Filter Function Manifold
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- 因子 2 转换（`_R4B`，PROVED）：`R/2 < Rc` ⇒ `x/Rc ≤ 2x/R`（`x ≥ 0`）。 -/
 theorem div_Rc_le_R4B {R Rc x : ℝ} (hR : 0 < R) (h : R / 2 < Rc) (hx : 0 ≤ x) :
     x / Rc ≤ 2 * x / R := by
   have hRc : 0 < Rc := by linarith
   rw [div_le_div_iff₀ hRc hR]
   nlinarith
 
-/-- 因子 2 转换（`_R4B`，PROVED）：`R/2 < Rc` ⇒ `ofReal (x/√Rc) ≤ ofReal (2x/√R)`（`x ≥ 0`）。 -/
 theorem ofReal_div_sqrt_Rc_le_R4B {R Rc x : ℝ} (hR : 0 < R) (h : R / 2 < Rc) (hx : 0 ≤ x) :
     ENNReal.ofReal (x / Real.sqrt Rc) ≤ ENNReal.ofReal (2 * x / Real.sqrt R) := by
   have hRc : 0 < Rc := by linarith
@@ -64,8 +41,6 @@ theorem ofReal_div_sqrt_Rc_le_R4B {R Rc x : ℝ} (hR : 0 < R) (h : R / 2 < Rc) (
   rw [div_le_div_iff₀ (Real.sqrt_pos.2 hRc) (Real.sqrt_pos.2 hR)]
   nlinarith [Real.sqrt_nonneg R]
 
-/-- **hfinK（`_R4B`，PROVED）**：R4 中心距离有限——`d_t(seed, y′) ≤ d_σ(seed, y) + ofReal u` 与
-σ 处 gate `d_σ + ofReal v ≤ ofReal w` ⇒ `d_t ≠ ⊤`（R4J10 的 `hfinK` 与 hdistσ@t 同源）。 -/
 theorem ne_top_of_comp_gate_R4B {dt ds : ℝ≥0∞} {u v w : ℝ} (hcomp : dt ≤ ds + ENNReal.ofReal u)
     (hgate : ds + ENNReal.ofReal v ≤ ENNReal.ofReal w) : dt ≠ ⊤ := by
   have hds : ds ≠ ⊤ := fun h => by
@@ -73,11 +48,8 @@ theorem ne_top_of_comp_gate_R4B {dt ds : ℝ≥0∞} {u v w : ℝ} (hcomp : dt �
     exact ENNReal.ofReal_ne_top (top_le_iff.mp hgate)
   exact ne_top_of_le_ne_top (ENNReal.add_ne_top.2 ⟨hds, ENNReal.ofReal_ne_top⟩) hcomp
 
-/-- **R4 帧 hbcadC producer，中心归一化泛型版（`_R4B`）**：结论以中心归一化序列 `Rc` 陈述
-（R4NORM：`Rc k = scalar(t k, y′ k)`，`R/2 < Rc < 2R`）；σ 侧数据（gate、天花板、recent records、hgood′ 窗）
-仍以 σ 处 `R` 陈述；`σ − t ≤ Cc/R`、`d_t ≤ d_σ + B/√R`。`Θ` 只依赖引擎数据，调用方须保证 `Θ k ≤ c k · Tn k`。 -/
 theorem hbcadC_R4center_Rc_R4B {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     (hεle : ε ≤ coneAccuracy) (hC2 : 0 ≤ C2)
     (q : CutoffParameters) (hanti : AntitoneOn q.neckRadius (Ici 0))
     (hδq : Tendsto q.delta atTop (𝓝 0))
@@ -94,7 +66,7 @@ theorem hbcadC_R4center_Rc_R4B {P : OrientedThreeStage.{u}} {g : P.Metric}
           GeometricCutoffRecord (F.tower.history n).toHistory i p,
         (∀ i hi b, ((records' i hi).static b).hasCanonicalWindow) ∧
         ∀ i hi b, ((records' i hi).static b).neck.scale = ((recQ n i).static b).neck.scale)
-    (hTD : GC.LongTime.Ch11.TimeDerivativeSupply_C11E F q.neckRadius Ctime)
+    (hTD : DifferentialGeometry.RicciFlow.LongTime.TimeDerivativeSupply_C11E F q.neckRadius Ctime)
     (hsupA : ∀ Aseed : ℝ, 1 < Aseed → ∃ κ : ℝ, 0 < κ ∧ ∃ Tf : ℝ,
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k) (k : ℕ),
         KappaSeedWindowFwd_C11PK
@@ -108,7 +80,7 @@ theorem hbcadC_R4center_Rc_R4B {P : OrientedThreeStage.{u}} {g : P.Metric}
         (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
       ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
         (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-        (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+        (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         (∀ k, ENNReal.ofReal (Aseed⁻¹ * 1 ^ 3) ≤
           riemannianVolumeMeasure ThreeModel ((Kh k).stageAt (Tn k)).Carrier
             ((Kh k).stageMetric ((Kh k).activeStage (Tn k)) (Tn k))
@@ -215,7 +187,6 @@ theorem hbcadC_R4center_Rc_R4B {P : OrientedThreeStage.{u}} {g : P.Metric}
     filter_upwards [hwinR (2 * T') (mul_pos two_pos hT')] with n hn
     have hd := hdivRc n T' hT'.le
     linarith only [hn, hd]
-  -- (2) 重选 L′ 与逐 n 半径 rr
   have hX : Tendsto (fun n => R n * ((t n : ℝ) - ((Tn n : ℝ) - 1 / 2))) atTop atTop := by
     refine tendsto_atTop_mono (fun n => ?_) (tendsto_atTop_add_const_right atTop (-Cc) hroomT)
     have h1 : R n * ((σ n : ℝ) - t n) ≤ Cc := by
@@ -284,7 +255,6 @@ theorem hbcadC_R4center_Rc_R4B {P : OrientedThreeStage.{u}} {g : P.Metric}
     have hdiv := div_nonneg (sq_nonneg (L' n)) (hRpos n).le
     have e : 2 * L' n ^ 2 / R n = 2 * (L' n ^ 2 / R n) := by ring
     exact max_eq_left (by norm_num; linarith only [hn, hdiv, e])
-  -- (3) 细 records（HNRSUP，同元组；σ̂ := sh）
   have hρK : ∀ n, R n ≤ c n * (q.neckRadius (c n * (Tn n : ℝ)) ^ 2)⁻¹ := fun n => by
     rw [← RetainedCoreHistory.neckRadius_rescale_inv_sq_P6X (hc n) q (Tn n : ℝ)]
     exact hceil n
@@ -380,7 +350,6 @@ theorem hbcadC_R4center_Rc_R4B {P : OrientedThreeStage.{u}} {g : P.Metric}
       have h6 : 0 < ((n : ℝ) + 1 - 4 * C) * R n :=
         mul_pos (by linarith only [hN, hn']) hRp
       nlinarith only [h6, h5, h3]
-  -- hdistQC 于 (t, y′)
   have hRrr : Tendsto (fun n => Rc n * rr n ^ 2) atTop atTop :=
     hRlim.congr' (hrr1.mono fun n hn => by simp [hn])
   have hdistQC := hQC K t y' Rc rr (fun n => L' n / 4) Tn aSeed haT hsT' hat pT seedTrace
@@ -414,7 +383,6 @@ theorem hbcadC_R4center_Rc_R4B {P : OrientedThreeStage.{u}} {g : P.Metric}
       change StandardCap.transitionEnd + 10 < (pp n).modelRadius
       linarith only [hN, hNn, h2])
     hsep hT₀K
-  -- κ 族（FRESH，Aseed + 3 窗）
   obtain ⟨κ, hκ, Tf, hsupK⟩ := hsupA (Aseed + 3) (by linarith only [hA])
   have hTf : ∀ᶠ k in atTop, Tf / c k ≤ (Tn k : ℝ) := by
     obtain ⟨N, hN⟩ := exists_nat_ge Tf
@@ -436,13 +404,12 @@ theorem hbcadC_R4center_Rc_R4B {P : OrientedThreeStage.{u}} {g : P.Metric}
     (Tf := fun k => Tf / c k) (fun k => hsupK ind c hc k) Tn aSeed haT pT seedTrace
     (fun _ => 1) (fun _ => 1 / 200) hTf (fun k => by norm_num; linarith only [hTn2 k]) hsm hvolW
     hclock (fun _ => by norm_num) (fun k w h1 h2 => hnrS k w h1 h2)
-  -- hslabK / hderF ⇐ TDS（Q := ρ̃(Tn)⁻²）
   obtain ⟨G, hG⟩ : ∃ G : ∀ n, (K n).time (Fin.last (K n).eventCount) < (K n).horizon →
       ((K n).stage (Fin.last (K n).eventCount)).IncomingSlab
         ((K n).time (Fin.last (K n).eventCount)) (K n).horizon,
       ∀ n h, G n h = ((K n).finalSlab h).restrictIncoming le_rfl h le_rfl :=
     ⟨fun n h => ((K n).finalSlab h).restrictIncoming le_rfl h le_rfl, fun _ _ => rfl⟩
-  obtain ⟨hslab0, hderF0⟩ := GC.LongTime.Ch11.hkernelDtT_of_supply_P6KT hTD le_rfl hanti
+  obtain ⟨hslab0, hderF0⟩ := DifferentialGeometry.RicciFlow.LongTime.hkernelDtT_of_supply_P6KT hTD le_rfl hanti
     q.neckRadius_pos ind c hc (fun n => (q.neckRadius (c n * (Tn n : ℝ)) ^ 2)⁻¹)
     (fun n => c n * (Tn n : ℝ)) (fun _ => le_rfl)
   have hTc' : ∀ n, c n * (Tn n : ℝ) / c n = (Tn n : ℝ) := fun n =>
@@ -465,7 +432,6 @@ theorem hbcadC_R4center_Rc_R4B {P : OrientedThreeStage.{u}} {g : P.Metric}
     rw [hQe n, hTc' n] at h
     rw [hG n hf]
     exact h
-  -- pinching（同一 Phi）
   have ha₀K : ∀ n, 0 < a₀ / c n := fun n => div_pos ha₀ (hc n)
   have hT₀K1 : ∀ n, (1 : ℝ) ≤ a₀ / c n + T₀K n := fun n => by
     have h1 : (1 : ℝ) ≤ T₀K n := le_max_left _ _
@@ -484,7 +450,6 @@ theorem hbcadC_R4center_Rc_R4B {P : OrientedThreeStage.{u}} {g : P.Metric}
     fun n h => (hP (fun _ => K n) (fun _ => q.rescale_P6N (c n) (hc n)) (fun _ => hrecF n)
       (fun _ => a₀ / c n) (fun _ => T₀K n) (fun _ => ha₀K n) (fun _ => hT₀K1 n)
       (fun _ => hHIK n)).2 (fun _ => (K n).horizon) (fun _ => G n h) (fun _ => hGinit n h) 0
-  -- hgood@t（Rc 归一化，Cg := 8；2L′ ≤ L − 2）
   have h2L : ∀ n, 2 * L' n ≤ max 0 (L n - 2) := fun n => by
     have h1 := hL'L n
     rcases le_or_gt 0 ((L n - 2 - B) / 2) with h | h
@@ -531,7 +496,6 @@ theorem hbcadC_R4center_Rc_R4B {P : OrientedThreeStage.{u}} {g : P.Metric}
     have h2 : 2 * L' n ^ 2 / R n ≤ (L n - 2) ^ 2 / R n :=
       div_le_div_of_nonneg_right (hLsq n) (hRpos n).le
     linarith only [h1, h2, hwv]
-  -- (1) hdistσ@t ⇐ hcompR + σ 处 gate（Rc 归一化）
   have hdistσ : ∀ᶠ n in atTop,
       riemannianEDistOf ((Kh n).stageMetric ((Kh n).activeStage (t n)) (t n))
           ((seedTrace n).point ((Kh n).activeStage (t n)) ((Kh n).activeStage_mono (hat n))
@@ -587,10 +551,8 @@ theorem hbcadC_R4center_Rc_R4B {P : OrientedThreeStage.{u}} {g : P.Metric}
     hRa (fun _ => 0)
     (ObservedHistory.hT₀X_zero_A6K aSeed) (ObservedHistory.hOldX_kernel_A6K K _)
 
-/-- **R4 帧 hbcadC producer（`_R4B`）**：见模块文档。`Θ` 只依赖引擎数据（不依赖 `ind`），调用方须保证
-`Θ k ≤ c k · Tn k`（E2a′ 的阈值序列并入 `Θ`）。 -/
 theorem hbcadC_R4center_R4B {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     (hεle : ε ≤ coneAccuracy) (hC2 : 0 ≤ C2)
     (q : CutoffParameters) (hanti : AntitoneOn q.neckRadius (Ici 0))
     (hδq : Tendsto q.delta atTop (𝓝 0))
@@ -607,7 +569,7 @@ theorem hbcadC_R4center_R4B {P : OrientedThreeStage.{u}} {g : P.Metric}
           GeometricCutoffRecord (F.tower.history n).toHistory i p,
         (∀ i hi b, ((records' i hi).static b).hasCanonicalWindow) ∧
         ∀ i hi b, ((records' i hi).static b).neck.scale = ((recQ n i).static b).neck.scale)
-    (hTD : GC.LongTime.Ch11.TimeDerivativeSupply_C11E F q.neckRadius Ctime)
+    (hTD : DifferentialGeometry.RicciFlow.LongTime.TimeDerivativeSupply_C11E F q.neckRadius Ctime)
     (hsupA : ∀ Aseed : ℝ, 1 < Aseed → ∃ κ : ℝ, 0 < κ ∧ ∃ Tf : ℝ,
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k) (k : ℕ),
         KappaSeedWindowFwd_C11PK
@@ -621,7 +583,7 @@ theorem hbcadC_R4center_R4B {P : OrientedThreeStage.{u}} {g : P.Metric}
         (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
       ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
         (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-        (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+        (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
         (∀ k, ENNReal.ofReal (Aseed⁻¹ * 1 ^ 3) ≤
           riemannianVolumeMeasure ThreeModel ((Kh k).stageAt (Tn k)).Carrier
             ((Kh k).stageMetric ((Kh k).activeStage (Tn k)) (Tn k))
@@ -701,10 +663,4 @@ theorem hbcadC_R4center_R4B {P : OrientedThreeStage.{u}} {g : P.Metric}
     (fun k => by linarith [hRpos k]) (fun k => by linarith [hRpos k]) hRr hradii hclose hcompR
     hgood'
 
-/-- consumer。 -/
-example : True := by
-  have := @hbcadC_R4center_R4B.{0}
-  have := @hbcadC_R4center_Rc_R4B.{0}
-  trivial
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

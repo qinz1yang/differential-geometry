@@ -7,7 +7,7 @@ noncomputable section
 open Set Manifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
 
 theorem exists_scalar_metric_comparison_of_standard_close (T : ℝ) (hT : 0 ≤ T) (hT1 : T < 1) :
@@ -58,4 +58,4 @@ theorem exists_scalar_metric_comparison_of_standard_close (T : ℝ) (hT : 0 ≤ 
     _ = 2 * Λ * g.inner x v v := by ring
     _ ≤ (2 * Λ) ^ 2 * g.inner x v v := mul_le_mul_of_nonneg_right hcoef hgn
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

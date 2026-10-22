@@ -4,7 +4,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle
 open scoped ContDiff Manifold Topology
@@ -103,4 +103,4 @@ theorem lRegularizedCurve_endpoint_velocity_ne_of_initialVector_ne_of_endpoint_e
   exact hZW (lRegularizedCurve_initialVector_eq_of_endpoint_eq_of_velocity_eq
     S hS T x hZ hW hpos hvel)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

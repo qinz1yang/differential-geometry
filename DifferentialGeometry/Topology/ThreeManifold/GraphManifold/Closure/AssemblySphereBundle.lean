@@ -8,44 +8,21 @@ import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SeamOrientationG
 import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingComposition
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Embedding
 
-/-!
-# Chapter-14 assembly, L3-S²: oriented `S²`-bundles over the circle
-
-Lane ASM-L3 (design `docs/geometrization/chapter14/design-fc39-fc42-assembly-20261004.md`, §0.7 and
-§3 L3; frozen statements in the interface file, §3).
-
-* `nonempty_diffeomorph_sphereTwoTimesCircle_of_orientedSphereBundle`: a closed oriented
-  `3`-manifold fibred over the circle with an actual `S²` fibre over `1` is `S² × S¹`. The two
-  opposite slabs of the cut map (`CircleFibre.exists_circleSlabs`) are the input of the double-slab
-  recognition `DoubleCylinder.nonempty_diffeomorph_sphereTwoTimesCircle_of_oriented_opposite_slabs`,
-  which derives the degree `+1` of the monodromy from the orientation of the total space
-  (`sphereDiffeomorphDegree_eq_one_of_closed_cylinder_return`) and then uses the flattened isotopy
-  of `SphereMappingTorusTrivialization.lean:36–78`.
-* `exists_sphereTwoTimesCircle_of_sphereBundle` (**L3-S²**, frozen): the same on a carrier with empty
-  boundary, through the closed model of B0 (`exists_closedModel_of_boundary_eq_empty`).
-* `exists_rawGraphPresentation_of_sphereTwoTimesCircle_diffeomorph` (**S²×S¹ adapter**, frozen): the
-  universe-`u` raw presentation `sphereTwoTimesCircleUliftRawGraphPresentation`
-  (`Seifert/NormalizeTerminalSplit.lean:63`) transported by G1
-  (`nonempty_rawGraphPresentation_of_carrierDiffeomorph`). No universe lift is needed: the tree has
-  the universe-`u` presentation already.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 theorem nonempty_unitSphere_three : Nonempty (sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :=
   (NormedSpace.sphere_nonempty.mpr zero_le_one).to_subtype
 
-/-- **Oriented `S²`-bundles over the circle are `S² × S¹`** (closed boundaryless form). -/
 theorem nonempty_diffeomorph_sphereTwoTimesCircle_of_orientedSphereBundle {M : Type*}
     [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [IsManifold (𝓡 3) ∞ M]
     [T2Space M] [CompactSpace M] (o : ManifoldOrientation (𝓡 3) M 3)
@@ -62,10 +39,6 @@ theorem nonempty_diffeomorph_sphereTwoTimesCircle_of_orientedSphereBundle {M : T
       (OrientationAssembly.reindexManifoldOrientation (𝓡 3) (finCongr o.dimension_eq.symm) o))
     A P φ (Diffeomorph.refl (𝓡 2) _ ∞) hA hP h0 h1 hmeet hcover
 
-/-- **L3-S² (recognition).** An oriented `S²`-bundle over the circle is `S² × S¹`. Route: cut,
-interval trivialization, degree-one monodromy, `exists_sphereMappingTorusIsotopy_of_degree_one`
-and `sphereMappingTorusDiffeomorphSphereTwoTimesCircle`
-(`Topology/ThreeManifold/SphereMappingTorusTrivialization.lean:36–78`). -/
 theorem exists_sphereTwoTimesCircle_of_sphereBundle (W : CompactCarrier.{u})
     [ConnectedSpace W.Carrier] (hW : W.model.boundary W.Carrier = ∅) (p : W.Carrier → Circle)
     (hp : ContMDiff W.model (𝓡 1) ∞ p) (hsub : ∀ x, Surjective (mfderiv W.model (𝓡 1) p x))
@@ -125,11 +98,6 @@ section Adapter
 
 attribute [local instance] uliftChartedSpace isManifold_ulift
 
-/-- **S²×S¹ adapter.** Raw presentation of any carrier diffeomorphic to `S² × S¹`, from
-`sphereTwoTimesCircleRawGraphPresentation` (`GraphManifold/SphereProduct.lean:203`, universe `0`)
-lifted to universe `u` and transported by G1 (`Closure/CarrierDiffeomorphTransport.lean:38`).
-The universe-`u` form is `sphereTwoTimesCircleUliftRawGraphPresentation`; the connectedness of the
-source carrier needed by G1 is transported from `W` along the diffeomorphism. -/
 theorem exists_rawGraphPresentation_of_sphereTwoTimesCircle_diffeomorph (W : CompactCarrier.{u})
     [ConnectedSpace W.Carrier]
     (e : W.Carrier ≃ₘ⟮W.model, (𝓡 2).prod (𝓡 1)⟯ SphereTwoTimesCircle) :
@@ -146,4 +114,4 @@ theorem exists_rawGraphPresentation_of_sphereTwoTimesCircle_diffeomorph (W : Com
 
 end Adapter
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

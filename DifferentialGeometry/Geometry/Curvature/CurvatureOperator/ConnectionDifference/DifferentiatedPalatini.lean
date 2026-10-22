@@ -6,7 +6,6 @@ set_option autoImplicit false
 
 noncomputable section
 
-
 open Bundle Manifold Set Filter
 open scoped Manifold Topology ContDiff
 open DifferentialGeometry.Geometry.Connection

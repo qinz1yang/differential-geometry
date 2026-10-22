@@ -1,40 +1,22 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SelectionRetainedP6R2
 
-/-!
-# (α) 路线 G1：margin split + 二次重标度集合 ⊂ selection 的 `hgood` 域（O-CH11-ALPHA G1，后缀 `_C11AL`）
-
-设计：`docs/geometrization/chapter8/design-C11-alpha-20261007.md` §1 / §3 S3。canonical 输入**只**是
-`selection_of_bad_sequence_retained_P6R2` 输出里的 `hgood`（阈值 `4 R_n`、深度 `L²/R`、seed 余量 `L/√R`）；
-不调用 `CanonicalLateCore` / `hspine` / `LargerBallCanonicalLateSupply`。
-
-* `hgood_mono_C11AL`：hgood 关于 `L` 反单调（`0 ≤ L' ≤ L`，`0 ≤ R`）——下游以 `L' := L/2` 运行的依据
-  （margin split，§1）。
-* `hgood_secondScale_C11AL`（主定理）：对任意固定 `T K η`（`0 < η`），`∀ᶠ n`，对任意二次尺度 `q ≥ max 1 (4/η) · R n`、
-  任意 ExitGuard(`L/2`) 点 `(s, x)`（`σ − T/R ≤ s ≤ σ`），二次尺度集合
-  `{(v, z) : s − K/q ≤ v ≤ s, d_v(O_v, z) ≤ d_s(O_s, x) + K/√q, η q ≤ R(v, z)}` 上处处
-  `HasSpatialCanonicalTimeControl`。即 review Q1(c) 的"阈值 `C_g R_n / q_high → 0`"（`C_g = 4`）在域上成立。
-* `hgood_secondScale_of_selection_C11AL`（consumer）：P6R2 前提逐字 ⇒ selection 输出 ∧ 上述二次尺度控制。
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
 namespace ObservedHistory
 
-/-- **hgood 关于 `L` 反单调（`_C11AL`）**：P6R2 的 hgood 合取项（单 history 形）在 `L` 处成立 ⇒ 在任意
-`0 ≤ L' ≤ L` 处成立（时间域 `σ − L'²/R ≤ v` 更小、seed 余量 `L'/√R` 更小；需 `0 ≤ R`）。 -/
 theorem hgood_mono_C11AL (H : ObservedHistory.{u}) {eps C1 C2 : ℝ} {Ctime : ℝ≥0}
     (aSeed T σ : Icc (0 : ℝ) H.horizon) (haT : aSeed ≤ T) (hsT : σ ≤ T) (has : aSeed ≤ σ)
     {p : (H.stageAt T).Carrier}
@@ -73,8 +55,6 @@ theorem hgood_mono_C11AL (H : ObservedHistory.{u}) {eps C1 C2 : ℝ} {Ctime : �
   exact add_le_add le_rfl
     (ENNReal.ofReal_le_ofReal (div_le_div_of_nonneg_right hLL (Real.sqrt_nonneg R)))
 
-/-- 二次尺度算术（`_C11AL`）：`0 < R ≤ q`、`T + max K 0 ≤ L²` ⇒ `σ − T/R ≤ s`、`s − K/q ≤ v` 推出
-`σ − L²/R ≤ v`。 -/
 theorem secondScale_time_C11AL {R q L T K σ s v : ℝ} (hR : 0 < R) (hRq : R ≤ q)
     (hTK : T + max K 0 ≤ L ^ 2) (hs : σ - T / R ≤ s) (hv : s - K / q ≤ v) :
     σ - L ^ 2 / R ≤ v := by
@@ -87,8 +67,6 @@ theorem secondScale_time_C11AL {R q L T K σ s v : ℝ} (hR : 0 < R) (hRq : R �
     exact div_le_div_of_nonneg_right hTK hR.le
   linarith
 
-/-- 二次尺度 seed 余量（`_C11AL`）：`0 < R ≤ q`、`2 max K 0 ≤ L` ⇒
-`ofReal((L/2)/√R) + ofReal(K/√q) ≤ ofReal(L/√R)`。 -/
 theorem secondScale_margin_C11AL {R q L K : ℝ} (hR : 0 < R) (hRq : R ≤ q)
     (hKL : 2 * max K 0 ≤ L) :
     ENNReal.ofReal (L / 2 / Real.sqrt R) + ENNReal.ofReal (K / Real.sqrt q) ≤
@@ -111,7 +89,6 @@ theorem secondScale_margin_C11AL {R q L K : ℝ} (hR : 0 < R) (hRq : R ≤ q)
         refine div_le_div_of_nonneg_right ?_ hsR.le
         linarith
 
-/-- 二次尺度阈值（`_C11AL`）：`0 < η`、`0 ≤ R`、`max 1 (4/η) · R ≤ q`、`η q ≤ S` ⇒ `4 R ≤ S`。 -/
 theorem secondScale_threshold_C11AL {R q η S : ℝ} (hη : 0 < η) (hR : 0 ≤ R)
     (hq : max 1 (4 / η) * R ≤ q) (hS : η * q ≤ S) : 4 * R ≤ S := by
   have h1 : 4 / η * R ≤ q := (mul_le_mul_of_nonneg_right (le_max_right _ _) hR).trans hq
@@ -119,13 +96,6 @@ theorem secondScale_threshold_C11AL {R q η S : ℝ} (hη : 0 < η) (hR : 0 ≤ 
   have h3 : η * (4 / η * R) = 4 * R := by field_simp
   linarith
 
-/-- **二次重标度集合 ⊂ hgood 域（G1 主定理，`_C11AL`）**：`hgood` = P6R2 输出的 hgood 合取项
-（逐字），`L → ∞`、`0 < R n`。对任意固定 `T K η`（`0 < η`），`∀ᶠ n`：对任意 `q ≥ max 1 (4/η) · R n`、
-任意 ExitGuard(`L/2`) 点 `(s, x)`（`aSeed ≤ s ≤ σ`，`σ − T/R ≤ s`，
-`d_s(O_s, x) ≤ d_σ(O_σ, y) + (L/2)/√R`），二次尺度集合 `s − K/q ≤ v ≤ s`、
-`d_v(O_v, z) ≤ d_s(O_s, x) + K/√q`、`η q ≤ R(v, z)` 上处处 `HasSpatialCanonicalTimeControl`。
-`n` 的门槛只依赖 `(T, K)`（`L n ≥ max (max 1 (T + max K 0)) (2 max K 0)`），
-与 `q, s, x, v, z, η` 无关。 -/
 theorem hgood_secondScale_C11AL (Kh : ℕ → ObservedHistory.{u})
     (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
@@ -199,9 +169,6 @@ theorem hgood_secondScale_C11AL (Kh : ℕ → ObservedHistory.{u})
         rw [add_assoc]
         exact add_le_add le_rfl (secondScale_margin_C11AL hRn hRq hKL)
 
-/-- **consumer（`_C11AL`）**：`selection_of_bad_sequence_retained_P6R2` 的前提逐字 ⇒ 存在 selection
-`(σ, y, R, L)`：坏点 `¬Control(σ, y)`、`L → ∞`，且二次尺度集合（G1 主定理形）上处处 `HasSpatialCanonicalTimeControl`。
-唯一 canonical 输入 = 同一次 selection 的 hgood。 -/
 theorem hgood_secondScale_of_selection_C11AL {Kh : ℕ → ObservedHistory.{u}}
     (q : ℕ → CutoffParameters)
     {eps C1 C2 C1' C2' : ℝ} (hC1 : C1 ≤ C1') (hC2 : C2 ≤ C2')
@@ -266,4 +233,4 @@ theorem hgood_secondScale_of_selection_C11AL {Kh : ℕ → ObservedHistory.{u}}
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

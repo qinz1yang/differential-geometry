@@ -275,5 +275,4 @@ theorem exists_uniform_time_translated_vector_lipschitz
     K₀ K₁ hparam
   exact hfamily
 
-
 end DifferentialGeometry.Analysis.Parabolic.QuasiLinear

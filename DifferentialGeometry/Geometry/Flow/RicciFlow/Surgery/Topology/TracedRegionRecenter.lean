@@ -6,7 +6,7 @@ noncomputable section
 
 open Set
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 
@@ -24,4 +24,4 @@ theorem isTracedRegion.recenter {H : ObservedHistory.{u}}
   exact (riemannianEDistOf_triangle (H.stageMetric (H.activeStage t) t) p q x).trans_lt
     ((ENNReal.add_lt_add_left hdist hx).trans_le hbuffer)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

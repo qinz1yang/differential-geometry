@@ -1,21 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenDiskBundle
 
-/-!
-# Radial normalization outside a disk bundle (the end-count step of LFR52)
-
-Frozen blueprint master207A, lemma `lem:collapse-twisted-core-identifications` (LFR52, lines
-29380–29437), end assertions: "Outside one such disk, radial normalization is a smooth product
-`S(Ê) × (R, ∞)`. Hence its number of ends is the number of components of the unit sphere bundle."
-
-For ANY smooth vector bundle and any smooth fibrewise-quadratic `Q` (`Q (c • z) = c² Q z`, e.g. the
-squared length of a fibre metric), the region `{Q > R²}` outside the closed `R`-disk bundle is
-homeomorphic to `{Q = 1} × (R, ∞)` by `z ↦ (z / √(Q z), √(Q z))`, with inverse `(u, t) ↦ t • u`
-(`exists_radialProduct_homeomorph`). Consequently that region is connected iff the unit sphere
-bundle is (`connectedSpace_outside_iff`). The tree has no notion of ends; the cofinality of the
-closed disk bundles and the end count itself are not formalized here. The instance for the PC soul
-normal bundle is `exists_soul_normal_radialProduct_homeomorph`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -35,8 +19,6 @@ variable {EB F : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB]
   [∀ x, TopologicalSpace (V x)] [TopologicalSpace (TotalSpace F V)]
   [FiberBundle F V] [VectorBundle ℝ F V]
 
-/-- **LFR52, radial product kernel.** Outside the closed `R`-disk bundle `{Q ≤ R²}`, radial
-normalization identifies the total space with `{Q = 1} × (R, ∞)`. -/
 theorem exists_radialProduct_homeomorph (Q : TotalSpace F V → ℝ)
     (hQ : ContMDiff (IB.prod 𝓘(ℝ, F)) 𝓘(ℝ, ℝ) ∞ Q)
     (hQsmul : ∀ (c : ℝ) (z : TotalSpace F V), Q ⟨z.proj, c • z.snd⟩ = c ^ 2 * Q z)
@@ -100,8 +82,6 @@ theorem exists_radialProduct_homeomorph (Q : TotalSpace F V → ℝ)
     rw [hst, smul_smul, inv_mul_cancel₀ ht.ne', one_smul]
   refine ⟨⟨⟨fwd, bwd, hleft, hright⟩, hfwd, hbwd⟩, fun z => ⟨rfl, rfl⟩, fun u t => rfl⟩
 
-/-- **LFR52, connectedness outside a disk bundle.** The region outside the closed `R`-disk bundle
-is connected iff the unit sphere bundle `{Q = 1}` is connected. -/
 theorem connectedSpace_outside_iff {Q : TotalSpace F V → ℝ}
     (hQ : ContMDiff (IB.prod 𝓘(ℝ, F)) 𝓘(ℝ, ℝ) ∞ Q)
     (hQsmul : ∀ (c : ℝ) (z : TotalSpace F V), Q ⟨z.proj, c • z.snd⟩ = c ^ 2 * Q z)
@@ -141,9 +121,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
   [T2Space (TangentBundle I M)]
 
-/-- **LFR52 radial product for the PC soul normal bundle.** Outside the closed `R`-disk bundle
-(squared `g`-length `≤ R²`), the normal bundle of a totally convex boundaryless `S` is the product
-of its unit sphere bundle with `(R, ∞)`, by radial normalization. -/
 theorem exists_soul_normal_radialProduct_homeomorph
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
     {S : Set M} (hconv : IsTotallyConvex g S) (hB : relBoundary I S = ∅) {R : ℝ} (hR : 0 < R) :

@@ -86,11 +86,6 @@ theorem flatMetric_parameterTangent_unit (z : AddCircle (1 : ℝ)) :
     auxiliaryMetric.inner z (parameterTangent z) (parameterTangent z) = 1
   exact inv_mul_cancel₀ (parameterTangent_inner_pos auxiliaryMetric z).ne'
 
-
-
-
-
-
 def metricOfCoefficient (a : C^∞⟮𝓘(ℝ, ℝ), AddCircle (1 : ℝ); ℝ⟯)
     (ha : ∀ z, 0 < a z) : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)) :=
   conformalMetric flatMetric ⟨fun z => Real.log (a z) / 2, by
@@ -161,7 +156,6 @@ theorem flatMetric_inner_mfderiv_coe (x a b : ℝ) :
     (flatMetric.inner (x : AddCircle (1 : ℝ)) (parameterTangent (x : AddCircle (1 : ℝ)))).map_smul]
   change a * (b * _) = a * b
   rw [flatMetric_parameterTangent_unit, mul_one]
-
 
 section
 
@@ -235,7 +229,6 @@ private theorem mfderiv_graph_injective
   rw [mfderiv_graph_apply, mfderiv_graph_apply] at hvw
   exact congrArg Prod.fst hvw
 
-
 end
 
 section
@@ -254,9 +247,7 @@ theorem graphMetric_eq_pullbackOfImmersion
   erw [SmoothRiemannianMetric.prod_inner, euclideanMetric_inner]
   rfl
 
-
 end
-
 
 end AddCircle
 

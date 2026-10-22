@@ -1,23 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypShape
 
-/-!
-# The hyperbolic compact triangle: reflections and vertices
-
-Lane CF-H, tier 1 (design
-`docs/geometrization/handoffs/20261004-design-cf-compact-triangle-fold.md`,
-§2, curvature `-1`). The three reflections of `CompactShape` preserve the unit disc
-(`norm_refl_lt_one`), which lies in their chart domains (`mem_reflChart`), are involutions there
-(`refl_refl`), fix their wall pointwise (`refl_eq_self`), reverse the side function of their wall
-up to a positive factor (`wallSide_refl`), and preserve the pseudo-hyperbolic distance to the two
-vertices of their wall (`norm_disc_refl_*`): in the coordinate `rotTwo` the reflection in wall 2
-is complex conjugation (`rotTwo_refl_two`).
-
-The vertices lie on their walls and in the triangle (`zero_mem_triangle`,
-`vertexOne_mem_triangle`, `vertexTwo_mem_triangle`). On the real axis and on the ray of wall 1 the
-side function of wall 2 factors through the two roots `t` and `1/t` of the geodesic circle
-(`wallSide_two_ofReal`, `wallSide_two_ray`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -25,7 +7,7 @@ noncomputable section
 open Complex
 open scoped ComplexConjugate
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace HypFold
 
@@ -343,4 +325,4 @@ end Hyp
 
 end HypFold
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

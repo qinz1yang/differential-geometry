@@ -1,8 +1,6 @@
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ConformalDisk
 import Mathlib.Analysis.SpecialFunctions.Complex.CircleMap
 
-
-
 noncomputable section
 
 open Set Function Bundle Manifold DifferentialGeometry
@@ -11,17 +9,12 @@ open scoped Topology ContDiff Bundle Manifold
 
 namespace DifferentialGeometry.Geometry
 
-
-
 theorem diskBoundary_angle (θ : ℝ) :
     (diskBoundary ((θ / (2 * Real.pi) : ℝ) : loopCircle) : ℂ) = circleMap 0 1 θ := by
   rw [diskBoundary_coe]
   have hθ : 2 * Real.pi * (θ / (2 * Real.pi)) = θ := by
     field_simp
   simp [hθ, circleMap]
-
-
-
 
 theorem IsSmoothPositiveCircleMap.exists_angle_parameter {σ : C(loopCircle, loopCircle)}
     (hσ : IsSmoothPositiveCircleMap σ) :
@@ -39,8 +32,6 @@ theorem IsSmoothPositiveCircleMap.exists_angle_parameter {σ : C(loopCircle, loo
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M]
-
-
 
 theorem SmoothDiskExtension.angle_trace {u : C(closedDisk, M)} {U : ℂ → M}
     (hu : SmoothDiskExtension (E := E) u U) {γ : freeLoop M}

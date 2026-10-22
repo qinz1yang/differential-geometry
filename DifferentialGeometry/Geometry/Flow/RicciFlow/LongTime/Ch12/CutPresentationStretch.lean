@@ -4,12 +4,10 @@ set_option autoImplicit false
 noncomputable section
 open Set Function Filter
 open scoped Manifold ContDiff
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-/-- The transition `ν`: `0` for `s ≤ 1/8`, `1` for `s ≥ 3/8`. -/
 def nuS12 (s : ℝ) : ℝ := Real.smoothTransition (4 * (s - 1/8))
 
-/-- `H s = s + ν(s)/2`: the identity for `s ≤ 1/8`, the shift by `1/2` for `s ≥ 3/8`. -/
 def stretchH_S12 (s : ℝ) : ℝ := s + nuS12 s / 2
 
 theorem contDiff_stretchH_S12 : ContDiff ℝ ∞ stretchH_S12 := by
@@ -63,7 +61,6 @@ theorem surjective_stretchH_S12 : Surjective stretchH_S12 := by
     change s + nuS12 s / 2 ≤ id s + 1/2
     unfold nuS12; simp only [id]; linarith
 
-/-- `H` as an order isomorphism of the line. -/
 def stretchHIso_S12 : ℝ ≃o ℝ :=
   StrictMono.orderIsoOfSurjective stretchH_S12 strictMono_stretchH_S12 surjective_stretchH_S12
 
@@ -73,11 +70,8 @@ theorem contDiff_stretchHIso_symm_S12 : ContDiff ℝ ∞ stretchHIso_S12.symm :=
   Homeomorph.contDiff_symm_deriv stretchHIso_S12.toHomeomorph stretchH_deriv_ne_zero_S12
     hasDerivAt_stretchH_S12 contDiff_stretchH_S12
 
-/-- The collar stretch `ψ u = 1 - H⁻¹(1 - u)`: `ψ 0 = 1/2`, `ψ u = u` for `u ≥ 7/8`, `ψ` is an
-increasing diffeomorphism of the line. -/
 def psi_S12 (u : ℝ) : ℝ := 1 - stretchHIso_S12.symm (1 - u)
 
-/-- Its inverse `ρ v = 1 - H(1 - v)`: `ρ(1/2) = 0`, `ρ v = v` for `v ≥ 7/8`. -/
 def rho_S12 (v : ℝ) : ℝ := 1 - stretchH_S12 (1 - v)
 
 theorem contDiff_psi_S12 : ContDiff ℝ ∞ psi_S12 :=
@@ -155,9 +149,9 @@ theorem deriv_rho_pos_S12 (v : ℝ) : 0 < deriv rho_S12 v := by
     Real.smoothTransition.monotone.deriv_nonneg
   linarith
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 theorem rho_neg_half_S12 : rho_S12 (-1/2) = -1 := by
   unfold rho_S12
@@ -172,4 +166,4 @@ theorem rho_zero_S12 : rho_S12 0 = -1/2 := by
   rw [show (1:ℝ) - 0 = 1 by norm_num, show stretchH_S12 1 = 3/2 by
     rw [stretchH_of_ge_S12 (by norm_num)]; norm_num]; norm_num
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

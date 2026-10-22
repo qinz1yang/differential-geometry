@@ -2,19 +2,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryFacesAssembleO
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimPiecesGlobConsumerOBDd
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLandingAssembleOBDe
 
-/-!
-# The stage lift `hlift` as a theorem (G12): `BoundaryLandingExits74b` from the exports
-
-Lane O-BD1 (by S-BD2f, suffix `_OBDf`), group G12. For a decomposition `dec` with its exports
-`geom` and every zero / cusp exit `zc`: the produced stages
-(`exists_stageGeometry74b_embedded_OBD`, which needs the explicit input
-`hint : dec.bases.edgeParent ⊆ W°`, obstruction O1), the cover (`cutCover_OBD`), the circle facts
-(`exists_circleCutFacts_OBDd`), the slim pieces with their end data
-(`exists_slim_edgeModels_glob_OBDd`, G10g), the face facts (`exists_faces_OBDf`), then the
-assembly `exists_landingExits_of_faces_OBDe`. The only inputs are the register numerics
-(`hεr`, `hrd hrd4 hrdc hprem hθ`, obstruction O5) and `hint`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -22,10 +9,10 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Analysis DifferentialGeometry.Topology GC.GraphManifold
-  GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -60,8 +47,6 @@ namespace BoundaryGaf02ChainE
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
 include C in
-/-- **`hlift` as a theorem**: every zero / cusp exit of a decomposition with its exports extends to
-the whole boundary landing exits (inputs: `hint` (O1) and the register numerics). -/
 theorem exists_landingExits_OBDf (dec : BoundaryActualDecompositionV2b C.toChain)
     (geom : BoundaryGeometricExports74b C.toChain dec)
     (hint : dec.bases.edgeParent ⊆ (W.interior : Set W.Carrier))

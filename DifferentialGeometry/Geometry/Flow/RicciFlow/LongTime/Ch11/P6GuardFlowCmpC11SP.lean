@@ -1,34 +1,19 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6GuardFlowC11SP
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.LocalEndComparison
 
-/-!
-# SPINE-A1 G3：guard 分支固定 V flow + end 比较（P6L:444 结论中 history 无关的后半）
-
-G2 的固定 `V` kernel（unit window solutions 的 localPullback）改喂树内
-`exists_nonnegative_local_flow_with_end_comparison`
-（`Compactness/Limits/LocalEndComparison.lean:31`）：
-给定第一层比较数据 `(Hn, x, B, R₀)`（source / basepoint / capture / 二次型 `1 ± η`），
-同时产出反向非负 flow 与 `C n : V ⇀ N`、半径 `r`、compact、capture、两点距离比较，即
-`RetainedCoreHistory.exists_local_backward_limit_at_final_slab_end_of_eventual_traces_P6L`
-（`Local/BoundedCurvatureAtDistanceTracedCone_P6L.lean:444`）结论里 `g / C / r` 的部分。
-Codex 草稿 `CXSP-HANDOVER-20261007/pkg/drafts/P6StageLocalEndComparisonCXSP.lean`（未编）
-有实例与 `mfderiv` 对齐问题，本文件不用它，改走树内已编的 LocalEndComparison。
-第一层比较数据的 producer（二次 metric limit：G64 + ScalarRescaling + G45）不在本文件。
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.RicciFlow.Perelman
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open GC.GeneralFlow
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace GC.LongTime.Ch11
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u v
 
@@ -39,10 +24,6 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
 variable {Nc : Type v} [TopologicalSpace Nc] [ChartedSpace ThreeSpace Nc]
   [IsManifold ThreeModel ∞ Nc] [T2Space Nc]
 
-/-- G3 kernel：G2 固定 V kernel 的 pullback solutions 改喂树内
-`exists_nonnegative_local_flow_with_end_comparison`
-（`Compactness/Limits/LocalEndComparison.lean:31`），
-同时产 end 比较 `C / r / capture / dist`（第一层比较数据按同一 shift `n + N` 重索引）。 -/
 theorem exists_local_flow_endComparison_of_unit_windows_C11SP
     (X : PointedRiemannianSeq.{u, 0, 0} ThreeModel)
     (θ : ℝ) (hθ : 0 < θ) (Phi : ℝ → ℝ) (hPhi : AdmissiblePinchingFunction Phi)
@@ -244,12 +225,10 @@ theorem exists_local_flow_endComparison_of_unit_windows_C11SP
   exact ⟨V, hp, hpath, hcompact, N, fun n => (hN' n).1, G, hGzero, hGsol, hGnonnegative,
     _, hcenter, r, hr, hcpt, hcap, hdist⟩
 
-/-- **SPINE-A1 G3**：traced stage 序列（G2 的输入）+ 第一层比较数据 ⇒ 固定 `V` 上反向非负 flow
-连同 end 比较 `C / r / capture / dist`（陈述无 `let`）。 -/
 theorem guard_stageLocalFlow_endComparison_C11SP
     {P : OrientedThreeStage.{u}} {g : P.Metric}
     {pBase : CutoffParameters} {Γ : ClosedBirthConstants}
-    (chain : PreparedSpatialChain pBase Γ P g) (F : GC.Interface.RawSurgery P g)
+    (chain : PreparedSpatialChain pBase Γ P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (hTower : F.tower = chain.tower) (θ K : ℝ) (hθ : 0 < θ) (hK : 0 < K)
     (idx : ℕ → ℕ)
     (t : ∀ n, Icc (0 : ℝ) (F.tower.history (idx n)).toHistory.horizon)
@@ -360,6 +339,6 @@ theorem guard_stageLocalFlow_endComparison_C11SP
     (fun n => (a₀ + (t n : ℝ) - θ / R n) * R n) hLambdaPos hLambdaTop J hJ hdata
     f hf Pl maps M hcanonical Hn x B hR₀ hBsource hBbase hcapture hBconv
 
-end GC.LongTime.Ch11
+end DifferentialGeometry.RicciFlow.LongTime
 
 end

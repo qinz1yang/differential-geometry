@@ -7,7 +7,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle Filter Set
 open scoped ContDiff Manifold Topology
@@ -445,4 +445,4 @@ theorem intervalIntegrable_lRegularizedIndexIntegrand_of_contMDiff
   intervalIntegrable_lRegularizedIndexIntegrand_of_contMDiffOn S hS T a b alpha Y W isOpen_univ
     (Set.subset_univ (uIcc a b)) hY.contMDiffOn hW.contMDiffOn hreg
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

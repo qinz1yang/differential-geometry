@@ -1,28 +1,17 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyCycleUnionCycle
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyCycleSeamSidesApplications
 
-/-!
-# Consumers of packet H3 (the cycles of FC42 step 6)
-
-* `CyclePartition.toBallHandleCycle_spec`: the L1 inputs of one cycle (union = rounded union,
-  balls in `W.interior`, rim product under the certificate clause);
-* `exists_ballHandleCycles_of_badVertexCount_eq_zero`: without sphere seams and bad vertices, the
-  certificate yields finitely many `BallHandleCycle`s whose unions are pairwise disjoint, contain
-  every ball vertex and every handle, and are pieces whose boundary is the zero level of the common
-  defining function `ρ` (the input shape of packet T4a).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 local instance ballChartsUA_ASMCYC3 : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 2
@@ -43,8 +32,6 @@ namespace CyclePartition
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} {D : DecompositionCertificate W E}
   (P : D.CyclePartition)
 
-/-- **The L1 inputs of one cycle**: the `BallHandleCycle`, its union is the rounded union, its
-balls lie in `W.interior`, and under the certificate rim-product clause it is a rim product. -/
 theorem toBallHandleCycle_spec (hprodD : D.RimProduct) (j : Fin P.cnt) :
     range (P.toBallHandleCycle j).union.map = P.unionSet j ∧
       (∀ k, range ((P.toBallHandleCycle j).ball k).map ⊆ (W.interior : Set W.Carrier)) ∧
@@ -56,7 +43,6 @@ end CyclePartition
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} (D : DecompositionCertificate W E)
 
-/-- **The cycles of FC42 step 6.** -/
 theorem exists_ballHandleCycles_of_badVertexCount_eq_zero (hsph : D.sphereSeamCount = 0)
     (hbad : D.badVertexCount = 0) :
     ∃ (cnt : ℕ) (C : Fin cnt → BallHandleCycle W),
@@ -87,4 +73,4 @@ theorem exists_ballHandleCycles_of_badVertexCount_eq_zero (hsph : D.sphereSeamCo
 
 end DecompositionCertificate
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

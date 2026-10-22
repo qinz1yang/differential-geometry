@@ -6,6 +6,7 @@ import DifferentialGeometry.Geometry.Exponential.ChartFlow.Orbit.Existence
 import DifferentialGeometry.Geometry.Exponential.ChartFlow.Rescaling.Basic
 import DifferentialGeometry.Geometry.Geodesic.Maximal.Interval
 import DifferentialGeometry.Geometry.Geodesic.Maximal.Rescaling
+
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 

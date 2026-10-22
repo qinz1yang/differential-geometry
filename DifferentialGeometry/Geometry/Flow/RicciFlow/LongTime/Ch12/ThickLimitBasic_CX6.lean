@@ -4,27 +4,23 @@ import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergen
 
 set_option autoImplicit false
 
-/-! # CH12-CX6: actual sequences, the empty-family alternative, and total limit volume -/
-
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.CheegerGromovCompactness
-open GC.LongTime Set Filter MeasureTheory
+open DifferentialGeometry.RicciFlow.LongTime Set Filter MeasureTheory
 open scoped Manifold ContDiff ENNReal Topology
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
 
 theorem thick_subsequence_CX6 {S : LatePointSequence_S13 F} {w : ℝ}
     (h : IsWThickSequence_S13 S w) (σ : ℕ → ℕ) (hσ : StrictMono σ) :
     IsWThickSequence_S13 (S.subsequence σ hσ) w := fun j => h (σ j)
 
-/-- The empty actual-limit family forces eventual emptiness of the fixed thick
-part.  No nonempty model is postulated in this alternative. -/
 theorem eventually_no_thick_points_CX6 {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
     (hneg : EventuallyNegativeScalar_S13 F) (w : ℝ) (hw : 0 < w)
@@ -50,8 +46,6 @@ attribute [local instance] PointedRiemannianManifold.topology
   PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
   PointedRiemannianManifold.t2TangentBundle
 
-/-- The unconditional S10 volume budget bounds the *total* volume of every
-canonical pointed limit of actual normalized slices. -/
 theorem canonical_limit_volume_bound_CX6 {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ) :
     ∃ V : ℝ, 0 < V ∧ ∀ (S : LatePointSequence_S13 F) (σ : ℕ → ℕ), StrictMono σ →
       ∀ (L : PointedRiemannianManifold.{u, 0, 0} ThreeModel)
@@ -95,4 +89,4 @@ theorem canonical_limit_volume_bound_CX6 {δ : ℝ → ℝ} (Hp : AnalyticSurger
         simpa only [setLIntegral_const, one_mul] using hcompact _ (isCompact_compactCovering L.M n)
   simpa only [lintegral_const, one_mul] using hlin
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

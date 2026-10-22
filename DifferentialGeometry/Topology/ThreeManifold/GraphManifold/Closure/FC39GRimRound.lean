@@ -2,34 +2,6 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Assembl
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GRimCornerScale
 import Mathlib.Geometry.Manifold.PartitionOfUnity
 
-/-!
-# FC39 GROUP G, RIMBOX G7: the common rounding relative to normalized corners (kernel)
-
-Lane FC39-RIMBOX-ROUND, disposition D62-4 (external review 62 §5.2–5.3; suggested name
-`exists_rounding_relative_normalizedCorners`). On a σ-compact Hausdorff surface `B` with finitely many
-defining functions `f l` (smooth, regular at their zeros, compact cornered region
-`C = {∀ l, f l ≤ 0}`, two simultaneous zeros only at corner centres) and normalized corner charts `κ k`
-on `(-2, 2)²` which are the restrictions of LARGER charts `K k` on `(-3, 3)²` (pairwise disjoint
-targets; the two active functions read `-(λ x)`, `-(λ y)`, the others are negative), there is ONE
-smooth function `r` with the five rounding fields of `CircleRegion`:
-
-* `r ∘ κ k = -(λ_k ψ_std)` on the WHOLE box `(-2, 2)²` (`rounding_chart`);
-* `{r ≤ 0}` agrees with `C` off the unit-box images (`rounding_agree`) and the symmetric difference
-  lies in the unit-box images;
-* `0` is a regular value of `r`; `{r ≤ 0} ⊆ C` is compact.
-
-Construction (review 62 §5.2): `r = Σ_α ρ_α g_α` for a smooth partition of unity `ρ` subordinate to
-the targets `K k (rimBox 3)` (local function `g = -λ ψ_std ∘ K⁻¹`), the face sets
-`{f l' < 0 for l' ≠ l} \ ⋃ K (closed box 2)` (`g = f l`), the inside `{∀ l, f l < 0}` (`g = -1`) and the
-outside `{∃ l, f l > 0}` (`g = 1`), the last three off the closed boxes. The weight of corner `k` is `1`
-on `K k [-2, 2]²` (all other supports avoid it), which gives `rounding_chart` exactly. Off the unit
-boxes every local function has the sign of the cornered region (`ψ_std` outside the unit box is the
-quadrant test), so the convex combination has it too; at a common zero off the boxes `(-2, 2)²` the
-only active local functions coincide with the one vanishing face function near the point
-(`ψ_std = x` near `(0, y)`, `y ≥ 2`), so `r` equals it near the point; inside a box the chart formula
-and `dψ_std ≠ 0` give regularity.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -39,11 +11,8 @@ open DifferentialGeometry.Topology.Manifold.CornerRounding
 open Manifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
-/-! ## The standard rim rounding off the unit box -/
-
-/-- The closed square `[-r, r]²`. -/
 def closedRimBox_GRND (r : ℝ) : Set (ℝ × ℝ) :=
   {v | |v.1| ≤ r ∧ |v.2| ≤ r}
 
@@ -63,7 +32,6 @@ theorem closedRimBox_subset_rimBox_GRND {r s : ℝ} (h : r < s) : closedRimBox_G
 theorem zero_mem_rimBox_GRND {r : ℝ} (hr : 0 < r) : ((0 : ℝ), (0 : ℝ)) ∈ rimBox r :=
   ⟨by simpa using hr, by simpa using hr⟩
 
-/-- Outside the open unit box, `ψ_std > 0` is the open quadrant. -/
 theorem standardRimRounding_pos_iff_GRND {v : ℝ × ℝ} (hv : v ∉ rimBox 1) :
     0 < standardRimRounding v ↔ (0 < v.1 ∧ 0 < v.2) := by
   constructor
@@ -76,7 +44,6 @@ theorem standardRimRounding_pos_iff_GRND {v : ℝ × ℝ} (hv : v ∉ rimBox 1) 
     · exact absurd h (not_le.2 h2)
     · exact absurd h (not_le.2 h1)
 
-/-- `ψ_std = x` where `y ≥ x + 1/4`. -/
 theorem standardRimRounding_eq_fst_GRND {w : ℝ × ℝ} (h : w.1 + 1 / 4 ≤ w.2) :
     standardRimRounding w = w.1 := by
   have hab : rimRoundingWidth ≤ |w.1 - w.2| := by
@@ -84,7 +51,6 @@ theorem standardRimRounding_eq_fst_GRND {w : ℝ × ℝ} (h : w.1 + 1 / 4 ≤ w.
     linarith
   rw [standardRimRounding, roundedMin_eq_min rimRoundingWidth_pos hab, min_eq_left (by linarith)]
 
-/-- `ψ_std = y` where `x ≥ y + 1/4`. -/
 theorem standardRimRounding_eq_snd_GRND {w : ℝ × ℝ} (h : w.2 + 1 / 4 ≤ w.1) :
     standardRimRounding w = w.2 := by
   have hab : rimRoundingWidth ≤ |w.1 - w.2| := by
@@ -92,14 +58,10 @@ theorem standardRimRounding_eq_snd_GRND {w : ℝ × ℝ} (h : w.2 + 1 / 4 ≤ w.
     linarith
   rw [standardRimRounding, roundedMin_eq_min rimRoundingWidth_pos hab, min_eq_right (by linarith)]
 
-/-! ## The cover and the local functions -/
-
 section Kernel
 
 variable {B : Type*} [TopologicalSpace B] [ChartedSpace (EuclideanSpace ℝ (Fin 2)) B]
 
-/-- The open cover of the rounding construction: the larger corner targets, the face sets, the
-outside and the inside (the last three off the closed boxes `K k [-2, 2]²`). -/
 def roundCover_GRND {m c : ℕ} (f : Fin m → B → ℝ)
     (K : Fin c → PartialDiffeomorph 𝓘(ℝ, ℝ × ℝ) (𝓡 2) (ℝ × ℝ) B ∞) :
     Fin c ⊕ (Fin m ⊕ Bool) → Set B
@@ -108,7 +70,6 @@ def roundCover_GRND {m c : ℕ} (f : Fin m → B → ℝ)
   | .inr (.inr true) => {b | ∃ l, 0 < f l b} \ ⋃ k, K k '' closedRimBox_GRND 2
   | .inr (.inr false) => {b | ∀ l, f l b < 0} \ ⋃ k, K k '' closedRimBox_GRND 2
 
-/-- The local functions of the rounding construction. -/
 def roundLocal_GRND {m c : ℕ} (f : Fin m → B → ℝ)
     (K : Fin c → PartialDiffeomorph 𝓘(ℝ, ℝ × ℝ) (𝓡 2) (ℝ × ℝ) B ∞) (lam : Fin c → ℝ) :
     Fin c ⊕ (Fin m ⊕ Bool) → B → ℝ
@@ -118,7 +79,6 @@ def roundLocal_GRND {m c : ℕ} (f : Fin m → B → ℝ)
   | .inr (.inr false) => fun _ => -1
 
 omit [TopologicalSpace B] [ChartedSpace (EuclideanSpace ℝ (Fin 2)) B] in
-/-- The sign of a corner local function off the unit box is the sign of the cornered region. -/
 theorem corner_sign_GRND {m : ℕ} (f : Fin m → B → ℝ) {p : B} {first second : Fin m} {lam : ℝ}
     (hlam : 0 < lam) {v : ℝ × ℝ} (hv : v ∉ rimBox 1) (hfirst : f first p = -(lam * v.1))
     (hsecond : f second p = -(lam * v.2))
@@ -162,18 +122,11 @@ theorem corner_sign_GRND {m : ℕ} (f : Fin m → B → ℝ) {p : B} {first seco
 
 end Kernel
 
-/-! ## The kernel -/
-
 section Main
 
 variable {B : Type*} [TopologicalSpace B] [ChartedSpace (EuclideanSpace ℝ (Fin 2)) B]
   [IsManifold (𝓡 2) ∞ B] [T2Space B] [SigmaCompactSpace B]
 
-/-- **G7 kernel (D62-4): relative rounding with normalized corners.** See the module docstring. The
-corner charts `κ k` of the circle region are the restrictions of the larger charts `K k`; the output
-is the five rounding fields of `CircleRegion` (`rounding_smooth`, `rounding_regular`,
-`rounding_chart`, `rounding_agree`, `rounded_compact`) for `κ`, and the symmetric difference of
-`{r ≤ 0}` and `C` inside the unit-box images. -/
 theorem exists_rounding_relative_normalizedCorners_GRND
     {m c : ℕ} (f : Fin m → B → ℝ) (hf : ∀ l, ContMDiff (𝓡 2) 𝓘(ℝ, ℝ) ∞ (f l))
     (hreg : ∀ l b, f l b = 0 → mfderiv (𝓡 2) 𝓘(ℝ, ℝ) (f l) b ≠ 0)
@@ -195,7 +148,6 @@ theorem exists_rounding_relative_normalizedCorners_GRND
       symmDiff {b | r b ≤ 0} C ⊆ ⋃ k, κ k '' rimBox 1 := by
   classical
   subst hC
-  -- chart bookkeeping
   have hleft : ∀ k v, v ∈ rimBox 3 → (K k).symm (K k v) = v := fun k v hv =>
     (K k).toPartialEquiv.left_inv (by rw [hK k]; exact hv)
   have hright : ∀ k b, b ∈ (K k).target → K k ((K k).symm b) = b := fun k b hb =>
@@ -214,7 +166,6 @@ theorem exists_rounding_relative_normalizedCorners_GRND
   have hκK1 : (⋃ k, κ k '' rimBox 1) = ⋃ k, K k '' rimBox 1 := by
     refine iUnion_congr fun k => image_congr fun v hv => hκK k v (h12 hv)
   rw [hκK1]
-  -- the closed boxes
   have hKcomp : ∀ k, IsCompact (K k '' closedRimBox_GRND 2) := fun k =>
     (isCompact_closedRimBox_GRND 2).image_of_continuousOn
       ((K k).contMDiffOn.continuousOn.mono (by rw [hK k]; exact hcb3))
@@ -222,7 +173,6 @@ theorem exists_rounding_relative_normalizedCorners_GRND
     isClosed_iUnion_of_finite fun k => (hKcomp k).isClosed
   set U := roundCover_GRND f K with hU
   set g := roundLocal_GRND f K lam with hg
-  -- openness of the cover
   have hopen : ∀ α, IsOpen (U α) := by
     rintro (k | l | _ | _)
     · exact (K k).open_target
@@ -236,13 +186,11 @@ theorem exists_rounding_relative_normalizedCorners_GRND
     · refine IsOpen.sdiff ?_ hKc_closed
       simp only [ofPred_exists]
       exact isOpen_iUnion fun l => isOpen_lt continuous_const (hf l).continuous
-  -- a centre of a corner lies in its unit box image
   have hcentre : ∀ b l l', l ≠ l' → f l b = 0 → f l' b = 0 → ∃ k, b ∈ K k '' rimBox 1 := by
     intro b l l' hll' hl hl'
     obtain ⟨k, rfl⟩ := hcenter b l l' hll' hl hl'
     exact ⟨k, (0, 0), zero_mem_rimBox_GRND one_pos,
       (hκK k (0, 0) (zero_mem_rimBox_GRND two_pos)).symm⟩
-  -- the cover covers
   have hcover : univ ⊆ ⋃ α, U α := by
     intro b _
     rw [mem_iUnion]
@@ -265,13 +213,10 @@ theorem exists_rounding_relative_normalizedCorners_GRND
       exact absurd hin hb
   obtain ⟨ρ, hρ⟩ := SmoothPartitionOfUnity.exists_isSubordinate (𝓡 2) isClosed_univ U hopen hcover
   set r : B → ℝ := fun b => ∑ᶠ α, ρ α b • g α b with hr
-  -- active weights live in their sets
   have hact : ∀ α b, ρ α b ≠ 0 → b ∈ U α := fun α b hb =>
     hρ α (subset_tsupport _ (mem_support.2 hb))
-  -- pointwise agreement
   have hpt : ∀ b (h : ℝ), (∀ α, ρ α b ≠ 0 → g α b = h) → r b = h := fun b h hα =>
     ρ.finsum_smul_mem_convex (mem_univ b) (t := {h}) (fun α hα' => hα α hα') (convex_singleton h)
-  -- on a closed box only the corner survives
   have hbox : ∀ k v, v ∈ closedRimBox_GRND 2 → r (K k v) = -(lam k * standardRimRounding v) := by
     intro k v hv
     refine hpt _ _ fun α hα => ?_
@@ -288,7 +233,6 @@ theorem exists_rounding_relative_normalizedCorners_GRND
     · exact absurd hin hU.2
   have hchart : ∀ k v, v ∈ rimBox 2 → r (κ k v) = -(lam k * standardRimRounding v) :=
     fun k v hv => by rw [hκK k v hv]; exact hbox k v (rimBox_subset_closedRimBox_GRND 2 hv)
-  -- the sign lemma for the local functions
   have hsign : ∀ α b, b ∈ U α → b ∉ ⋃ k, K k '' rimBox 1 →
       (g α b ≤ 0 ↔ ∀ l, f l b ≤ 0) ∧ (g α b < 0 ↔ ∀ l, f l b < 0) := by
     intro α b hU hb1
@@ -321,7 +265,6 @@ theorem exists_rounding_relative_normalizedCorners_GRND
       change ((1 : ℝ) ≤ 0 ↔ _) ∧ ((1 : ℝ) < 0 ↔ _)
       exact ⟨⟨fun h => absurd h (by norm_num), fun h => absurd (h l) (not_le.2 hl)⟩,
         ⟨fun h => absurd h (by norm_num), fun h => absurd (h l) (not_lt.2 hl.le)⟩⟩
-  -- the sign of `r` off the unit boxes
   have hrsign : ∀ b, b ∉ ⋃ k, K k '' rimBox 1 →
       (r b ≤ 0 ↔ ∀ l, f l b ≤ 0) ∧ (r b < 0 ↔ ∀ l, f l b < 0) := by
     intro b hb1
@@ -346,7 +289,6 @@ theorem exists_rounding_relative_normalizedCorners_GRND
       · intro h
         exact ρ.finsum_smul_mem_convex (mem_univ b)
           (fun α hα => (hsign α b (hact α b hα) hb1).2.2 h) (convex_Iio (0 : ℝ))
-  -- smoothness
   have hsmooth : ContMDiff (𝓡 2) 𝓘(ℝ, ℝ) ∞ r := by
     refine hρ.contMDiff_finsum_smul (n := ⊤) hopen fun α => ?_
     rcases α with k | l | _ | _
@@ -356,7 +298,6 @@ theorem exists_rounding_relative_normalizedCorners_GRND
     · exact (hf l).contMDiffOn
     · exact contMDiffOn_const
     · exact contMDiffOn_const
-  -- agreement off the unit boxes
   have hagree : {b | r b ≤ 0} \ (⋃ k, K k '' rimBox 1) =
       {b | ∀ l, f l b ≤ 0} \ ⋃ k, K k '' rimBox 1 := by
     ext b
@@ -366,7 +307,6 @@ theorem exists_rounding_relative_normalizedCorners_GRND
       exact ⟨(hrsign b hb).1.1 h, hb⟩
     · rintro ⟨h, hb⟩
       exact ⟨(hrsign b hb).1.2 h, hb⟩
-  -- the rounded base lies in the cornered base
   have hsubC : {b | r b ≤ 0} ⊆ {b | ∀ l, f l b ≤ 0} := by
     intro b hrb
     by_cases hb1 : b ∈ ⋃ k, K k '' rimBox 1
@@ -384,7 +324,6 @@ theorem exists_rounding_relative_normalizedCorners_GRND
         exact mul_nonneg (hlam k).le hy
       exact (hother k l v hl1 hl2 (h23 (h12 hv))).le
     · exact (hrsign b hb1).1.1 hrb
-  -- regularity
   have hregular : ∀ b, r b = 0 → mfderiv (𝓡 2) 𝓘(ℝ, ℝ) r b ≠ 0 := by
     intro b hrb
     by_cases hb2 : b ∈ ⋃ k, K k '' rimBox 2
@@ -422,7 +361,6 @@ theorem exists_rounding_relative_normalizedCorners_GRND
       have hothers : ∀ l', l' ≠ l → f l' b < 0 := fun l' hl' =>
         (hle l').lt_of_ne fun h => hb1 (hcentre b l' l hl' h hl0 |> fun ⟨k, hk⟩ =>
           mem_iUnion.2 ⟨k, hk⟩)
-      -- every local weight vanishes near `b` or its function is `f l` near `b`
       have hloc : ∀ α, ∀ᶠ q in 𝓝 b, ρ α q = 0 ∨ g α q = f l q := by
         intro α
         by_cases hbU : b ∈ U α
@@ -449,7 +387,7 @@ theorem exists_rounding_relative_normalizedCorners_GRND
               (K k).symm.contMDiffOn.continuousOn.isOpen_inter_preimage (K k).open_target
                 (isOpen_lt (continuous_snd.add continuous_const) continuous_fst)
             rcases hl12 with hlk | hlk
-            · -- the vertical face: `x = 0`, `y ≥ 2`
+            ·
               have hx : ((K k).symm b).1 = 0 := by
                 rw [hlk, hf1, neg_eq_zero] at hl0
                 exact (mul_eq_zero.1 hl0).resolve_left (hlam k).ne'
@@ -469,7 +407,7 @@ theorem exists_rounding_relative_normalizedCorners_GRND
                 change -(lam k * standardRimRounding ((K k).symm q)) = f l q
                 rw [standardRimRounding_eq_fst_GRND (le_of_lt hq.2), hlk,
                   ← hfirst k _ hwq, hright k q hq.1]
-            · -- the horizontal face: `y = 0`, `x ≥ 2`
+            ·
               have hy : ((K k).symm b).2 = 0 := by
                 rw [hlk, hf2, neg_eq_zero] at hl0
                 exact (mul_eq_zero.1 hl0).resolve_left (hlam k).ne'
@@ -520,4 +458,4 @@ theorem exists_rounding_relative_normalizedCorners_GRND
 
 end Main
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

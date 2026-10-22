@@ -6,9 +6,7 @@ open DifferentialGeometry.TensorMetric (riemannianFiberNormSq
   riemannianFiberNormSq_zero tensorInnerPointwise)
 open DifferentialGeometry.Analysis.Elliptic
 
-
 noncomputable section
-
 
 open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal BigOperators
@@ -35,7 +33,6 @@ private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
 theorem tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s) :
@@ -46,7 +43,6 @@ theorem tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq
       (r := 0) (s := s) (x := x) (S.toSection x) := rfl
   rw [hfun]
   exact tensorL2Norm_sq_eq_integral_riemannianFiberNormSq (I := I) (M := M) g 0 s _
-
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
 theorem integrable_riemannianFiberNormSq_toSection
@@ -63,7 +59,6 @@ theorem integrable_riemannianFiberNormSq_toSection
   simp only [SmoothCcTensor.toFun_apply]
   exact (riemannianFiberNormSq_eq_tensorInnerPointwise (I := I) (M := M) g r s x
     (S.toSection x)).symm
-
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
 theorem tensorL2Norm_le_of_pointwise_fiberNormSq_bound_three
@@ -183,7 +178,6 @@ theorem tensorL2Norm_le_of_pointwise_fiberNormSq_bound_three
       _ = (C * (nA + nB + nD)) ^ 2 := by ring
   exact le_of_sq_le_sq hfinal_sq hy_nn
 
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
 theorem tensorL2Norm_le_of_pointwise_fiberNormSq_bound_two
     (g : SmoothRiemannianMetric I M) {a b c : ℕ}
@@ -204,7 +198,6 @@ theorem tensorL2Norm_le_of_pointwise_fiberNormSq_bound_two
       simp only [ContMDiffSection.coe_zero, Pi.zero_apply]
       exact riemannianFiberNormSq_zero (I := I) (M := M) g 0 b x
     rw [hz, add_zero]; exact hpt x
-
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
 theorem tensorL2Norm_le_of_pointwise_fiberNormSq_bound_sum

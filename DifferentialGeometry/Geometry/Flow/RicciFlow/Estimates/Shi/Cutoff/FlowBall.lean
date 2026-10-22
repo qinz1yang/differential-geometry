@@ -6,7 +6,7 @@ import DifferentialGeometry.Geometry.Metric.Family.DistanceContinuity
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.FlowMetricBall
+namespace DifferentialGeometry.RicciFlow.Perelman.FlowMetricBall
 
 open Bundle Filter Manifold Set
 open DifferentialGeometry.Geometry.Curvature
@@ -779,4 +779,4 @@ def shiParabolicCutoff
       exact nonempty_lowerSupport_of_ne_center hS B hB
         (htpos.trans_le ht.2) hreg ht htpos (hTB ht) hEnorm hOx hx
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.FlowMetricBall
+end DifferentialGeometry.RicciFlow.Perelman.FlowMetricBall

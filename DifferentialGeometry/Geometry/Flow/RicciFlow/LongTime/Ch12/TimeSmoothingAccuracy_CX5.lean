@@ -3,22 +3,13 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.TimeSmoothingT
 
 set_option autoImplicit false
 
-/-! # HPS04--05: finite-family choices and one decreasing accuracy
-
-This implements the explicit correction following HPS04: take a maximum of
-starting thresholds and a minimum of allowed errors. The harmless extra values
-`0` and `1` make both choices valid for the empty family as well. The source
-domains are inputs already obtained from an open space-time domain; the
-accuracy diagonal does not redefine those domains as moving balls.
--/
-
 noncomputable section
 open Set Filter Topology DifferentialGeometry
 open DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u v
 
@@ -51,8 +42,6 @@ theorem commonTolerance_pos_CX5 {ι : Type*} [Fintype ι] {ε : ι → ℝ}
     rw [← hi]
     exact hε i
 
-/-- Simultaneous finite-family admission, including a genuinely positive common
-smallness tolerance. The common starting time is the maximum, not the minimum. -/
 theorem finiteWindowChoice_CX5 {ι : Type*} [Fintype ι] (T ε : ι → ℝ)
     (hε : ∀ i, 0 < ε i) :
     0 < commonTolerance_CX5 ε ∧
@@ -61,9 +50,6 @@ theorem finiteWindowChoice_CX5 {ι : Type*} [Fintype ι] (T ε : ι → ℝ)
   ⟨commonTolerance_pos_CX5 hε, fun i _ _ ht hδ =>
     ⟨(le_commonThreshold_CX5 T i).trans ht, hδ.trans (commonTolerance_le_CX5 ε i)⟩⟩
 
-/-- Direct common speed accuracy from the finitely many H1 isotopy-speed
-sequences. The inputs are `η_i(j) → 0`, not a speed estimate with an already
-chosen accuracy. Its start is strictly later than the dyadic base time. -/
 theorem commonSpeedAccuracy_CX5 {ι : Type*} [Finite ι] {T : ℝ} (hT : 0 < T)
     (B : ℝ) (η : ι → ℕ → ℝ) (hη : ∀ i, Tendsto (η i) atTop (𝓝 0)) :
     ∃ (start : ℝ) (α : ℝ → ℝ), T < start ∧
@@ -98,13 +84,8 @@ theorem commonSpeedAccuracy_CX5 {ι : Type*} [Finite ι] {T : ℝ} (hT : 0 < T)
       (by simpa only [limits, dite_eq_left ha] using hi)
     exact hb.trans (half_lt_self ha)
 
-/-- One positive, decreasing accuracy for a finite family of actual physical
-maps and velocity vectors. `error` is the numerical metric-jet error obtained
-from the HPS04 pullback calculation; all orders, balls, and tolerances are
-explicit. The input is one eventual bound for each *fixed* requested accuracy.
-No simultaneous infinite-order bound at one time is assumed. -/
 theorem commonAccuracy_physical_CX5
-    {P : OrientedThreeStage.{u}} {g : P.Metric} (F : GC.Interface.RawSurgery P g)
+    {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     {ι : Type v} [Finite ι] (H : ι → FiniteVolumeHyperbolicModel.{u}) (K : ℕ) (T₀ : ℝ)
     (domain : ∀ i, ℝ → Set (H i).Carrier)
     (f : ∀ i (t : ℝ), T₀ ≤ t → (H i).Carrier → (postStage F.observation t).Carrier)
@@ -162,4 +143,4 @@ theorem commonAccuracy_physical_CX5
       refine (hbound.2.2 p hp).trans (div_lt_div_of_pos_right ?_ htpos)
       nlinarith [sq_pos_of_pos ha]
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

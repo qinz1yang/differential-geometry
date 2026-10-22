@@ -8,8 +8,8 @@ import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Properties
 import DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.Riemannian
 import Mathlib.Analysis.InnerProductSpace.Defs
 import Mathlib.MeasureTheory.Integral.Bochner.Basic
-open DifferentialGeometry.Geometry.Operator
 
+open DifferentialGeometry.Geometry.Operator
 
 noncomputable section
 
@@ -165,7 +165,6 @@ end UnrestrictedSmoothScalar
 
 variable [T2Space M] [CompactSpace M]
 
-
 omit [T2Space M] [CompactSpace M] in
 lemma UnrestrictedSmoothScalar.continuous_inner_grad
     {g : SmoothRiemannianMetric (I_half n) M} (f h : UnrestrictedSmoothScalar g) :
@@ -206,7 +205,6 @@ def unrestrictedSmoothScalarH1Inner
         (gradFun (I := I_half n) g h.toFun x)
       ∂(riemannianVolumeMeasure (I := I_half n) (M := M) g))
 
-
 lemma unrestrictedSmoothScalarH1Inner_def
     {g : SmoothRiemannianMetric (I_half n) M} (f h : UnrestrictedSmoothScalar g) :
     unrestrictedSmoothScalarH1Inner f h =
@@ -215,7 +213,6 @@ lemma unrestrictedSmoothScalarH1Inner_def
       (∫ x, g.inner x (gradFun (I := I_half n) g f.toFun x)
             (gradFun (I := I_half n) g h.toFun x)
           ∂(riemannianVolumeMeasure (I := I_half n) (M := M) g)) := rfl
-
 
 lemma unrestrictedSmoothScalarH1Inner_symm
     {g : SmoothRiemannianMetric (I_half n) M} (f h : UnrestrictedSmoothScalar g) :
@@ -227,7 +224,6 @@ lemma unrestrictedSmoothScalarH1Inner_symm
   · refine integral_congr_ae (Filter.Eventually.of_forall ?_)
     intro x
     exact g.symm x _ _
-
 
 lemma UnrestrictedSmoothScalar.integral_mul_self_nonneg
     {g : SmoothRiemannianMetric (I_half n) M} (f : UnrestrictedSmoothScalar g) :
@@ -246,7 +242,6 @@ lemma SmoothRiemannianMetric_inner_self_nonneg
   · subst hv; simp [map_zero]
   · exact (g.pos x v hv).le
 
-
 lemma UnrestrictedSmoothScalar.integral_inner_grad_self_nonneg
     {g : SmoothRiemannianMetric (I_half n) M} (f : UnrestrictedSmoothScalar g) :
     0 ≤ ∫ x, g.inner x (gradFun (I := I_half n) g f.toFun x)
@@ -255,7 +250,6 @@ lemma UnrestrictedSmoothScalar.integral_inner_grad_self_nonneg
   refine integral_nonneg ?_
   intro x
   exact SmoothRiemannianMetric_inner_self_nonneg g x _
-
 
 lemma unrestrictedSmoothScalarH1Inner_nonneg
     {g : SmoothRiemannianMetric (I_half n) M} (f : UnrestrictedSmoothScalar g) :
@@ -365,7 +359,6 @@ lemma UnrestrictedSmoothScalar.gradFun_smul_apply
   change (c • d_f) v = c * d_f v
   rw [smul_apply, smul_eq_mul]
 
-
 lemma unrestrictedSmoothScalar_integral_mul_smul_left
     {g : SmoothRiemannianMetric (I_half n) M}
     (c : ℝ) (f h : UnrestrictedSmoothScalar g) :
@@ -378,7 +371,6 @@ lemma unrestrictedSmoothScalar_integral_mul_smul_left
     funext x; rw [UnrestrictedSmoothScalar.toFun_smul_apply]; ring
   rw [hpt]
   rw [integral_const_mul]
-
 
 lemma unrestrictedSmoothScalar_integral_inner_grad_smul_left
     {g : SmoothRiemannianMetric (I_half n) M}
@@ -398,7 +390,6 @@ lemma unrestrictedSmoothScalar_integral_inner_grad_smul_left
     rw [UnrestrictedSmoothScalar.gradFun_smul_apply c f x]
     rw [map_smul, smul_apply, smul_eq_mul]
   rw [hpt, integral_const_mul]
-
 
 lemma unrestrictedSmoothScalarH1Inner_smul_left
     {g : SmoothRiemannianMetric (I_half n) M}

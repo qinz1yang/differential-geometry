@@ -1,21 +1,12 @@
 import DifferentialGeometry.Geometry.Fibration.ActualSlimGraphModel
 
-/-!
-# Consumer of SGP04's model: FC25's regularity and Hessian inputs for SGP06
-
-SGP06 applies FC25 (`hausdorffDist_coordinate_graph_coverage_le`, GraphCoverageAdapters) "with
-Hessian bound `C_*`" to the model graph `Φ_i`. Its hypotheses `hreg` (`C²` at every parameter of
-the test ball) and `hsecond` (`‖iteratedFDeriv 2 Φ_i‖ ≤ C_*` there) are supplied by
-`contDiff_sgpFullGraph` and `sgp04_full_model_bounds` (`sgp06_model_inputs`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Metric
 open scoped Manifold ContDiff
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -34,9 +25,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {N C : X → Type} [∀ a, MetricSpace (N a)] [∀ a, ChartedSpace E3 (N a)]
   [∀ a, MetricSpace (C a)] {o : ∀ a, C a} {δ εr e T V : ℝ}
 
-/-- **FC25's model inputs for SGP06**: on every closed parameter ball the full model graph `Φ_i`
-is `C²` with `‖iteratedFDeriv 2 Φ_i‖ ≤ C_*` (the `hreg`, `hsecond` hypotheses of
-`hausdorffDist_coordinate_graph_coverage_le` with `B = C_*`). -/
 theorem sgp06_model_inputs
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)

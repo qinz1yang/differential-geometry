@@ -1,43 +1,12 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldFermi
 
-/-!
-# The layout of the cone fold: exact certificates
-
-Lane A4, layout of the errata after review 15 to the design
-`docs/geometrization/handoffs/20261004-design-a4-cone-fold.md`, in the Fermi chart
-`ζ = fermiChart z` of the circle wall (`SF/ConeFoldFermi.lean`), `ζ = -ξ + iY`, `ξ ≥ 0` on the
-triangle, `sinh n = ξ/Y`. Parameters: `λ = 21/20`, lens `0 < ξ < βY` with `β = 1/10`, switch windows
-`βY ≤ ξ ≤ β'Y` with `β' = 7/50`, wall-2 band `ξ < βY/8`. The cone discs are
-`regionOne t ζ < 0` (`1 + t|ζ|² < (1/λ + λt) Y`, the disc `η₁ < √K/λ`) and `regionTwo t ζ < 0`
-(`|ζ|² + t < (1/λ + λt) Y`), for the uniform parameters `t ∈ [0, 2/3]` of all admissible shapes.
-The Jordan core is the Euclidean disc of the chart centred at `coreCentre = -201/1000 + 993/1000 i`
-with inner radius `33/200` and outer radius `9/50` (a hyperbolic disc; it replaces the Fermi
-description of the errata, same position up to `10⁻³`).
-
-Certificates (all exact, rational, uniform in `t₁, t₂ ∈ [0, 2/3]`):
-* (J3) `lens_mem_core`: a point of the lens boundary `ξ = βY` in the triangle (so
-  `t₁|ζ|² ≤ 1 ≤ |ζ|²/t₂`) outside both cone discs lies in the inner core;
-* (J1/J2) `windowOne_mem_core`, `windowTwo_mem_core`: the switch windows of `∂R₁`, `∂R₂` lie in the
-  inner core;
-* (J4) `core_band`: the closed outer core lies in `βY/8 < ξ` (off the wall-2 band);
-  `core_wallOne_pos`, `core_wallZero_pos`: for admissible shapes (`cos θᵢ = 0` or `≥ 1/2`, i.e.
-  orders `pᵢ ≥ 2` or a cusp) the closed outer core lies strictly inside the triangle's walls 1, 0;
-* (J5, windows before walls) `window_before_wallOne`, `window_before_wallTwo`:
-  `2λβ'√t < sin θ (1 - λ²t)`, squared, i.e. `β' < sinh D sin θ` for the cone-disc radius `D`.
-
-The method: monotonicity of the cone discs in `t` (they are nested, decreasing in `t`), a ray
-argument (`regionOne_ray_le`, `regionTwo_ray_ge`) which bounds a point of the lens or of a window
-on its ray by an explicit rational point inside the disc for `t = 2/3`, and convexity of the disc
-condition along rays and horizontals (`quad_lt_of_endpoints`, `box_lt`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Complex
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace ConeLayout
 
@@ -473,4 +442,4 @@ theorem window_before_wallTwo (σ : ConeShape) (hθ : 0 < σ.θ₂)
 
 end ConeLayout
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

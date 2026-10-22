@@ -50,7 +50,6 @@ theorem periodic_comp_eq_of_parabolic_residual_bound
     rw [hcomp.deriv]
     exact hres x t ht'
 
-
 theorem periodic_comp_eq_of_retractionParabolicResidual_eq_zero
     {u : ℝ → ℝ → E} {P : E → E}
     {A : ℝ × E × E → E} {a : ℝ × E × E → ℝ}

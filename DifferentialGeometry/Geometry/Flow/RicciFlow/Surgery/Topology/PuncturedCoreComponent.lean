@@ -6,7 +6,7 @@ noncomputable section
 
 open Set
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 namespace TubeSystem
 
@@ -41,4 +41,4 @@ theorem not_forall_simplyConnectedSpace_puncturedCore :
     exists_tubeSystem_nonemptyIndex_not_simplyConnectedSpace_puncturedCore
   exact hcon (h M htop T)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

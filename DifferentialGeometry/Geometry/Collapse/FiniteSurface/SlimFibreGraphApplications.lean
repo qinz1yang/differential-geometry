@@ -1,14 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimFibreGraph
 
-/-!
-# Consumer: (LFR20.1) along the vertical field gives monotone coordinate lines
-
-`strictMonoOn_comp_splitting_line`: if `f` is differentiable along the coordinate line
-`s ↦ Φ⁻¹(s, w)` and `df(V) > 0` there for `s ∈ [-b, b]`, then `s ↦ f(Φ⁻¹(s, w))` is strictly
-increasing on `[-b, b]` — the input `hmono` of `nonempty_homeomorph_zeroLevel_of_graph`, from the
-derivative bound (LFR20.1) of `eventually_three_quarters_lt_mvfderiv_vertical`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -28,8 +19,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [RiemannianBundle (fun x : N => TangentSpace I x)] [IsRiemannianManifold I N]
   [CompleteSpace N] {r : ℕ∞} {W : Type*} [MetricSpace W]
 
-/-- **Monotone coordinate lines.** A positive derivative along `V` on the line makes the
-restriction of `f` to the line strictly increasing. -/
 theorem strictMonoOn_comp_splitting_line
     (G : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : N → Type _))
     (hr : 2 ≤ r)

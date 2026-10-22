@@ -1,19 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.LateKernelsG1_P6LL
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.CrossingDepthLate_P6LL
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.TracedOrCapWin_P6LL
-
-/-!
-# (1) 的逐 n HI + 窗口 pinching 版（O-CH11-P6LATE G3，lead D-17 选项 (A)，后缀 `_P6LL`）
-
-`exists_eventually_isTracedRegion_extendAt_late_P6LL`（G1 (1)）里 HI 常数 `a₀` 是 uniform 的，rescale
-（D-17 normalization：`g ↦ λ_n g`）后时刻 0 的 HI 常数变成 `λ_n a₀`（可 → 0）。内核（B5 / age bound /
-standard comparison / WindowPersistence）本来就逐 history 取 `a₀`，uniform 只用于从 `hscale` 推 birth
-比较 `1 ≤ a₀ · scale`。本文件把 `{a₀ : ℝ} (ha₀) (hHI)` 换成 `{a₀ : ℕ → ℝ} (hHI)`（逐 n）+
-`hbirthA : ∀ᶠ n, ∀ i hi b, 1 ≤ a₀ n · scale`（`a₀ · scale` 在 `g ↦ λg` 下不变，原图里由 `hscale` 给）。
-pinching 改窗口形 `∩ Ici (T₀ n)`（rescale 后早期 slab 无一致 `phi`），B5 换
-`exists_isTracedRegion_or_capWindowPoint_at_scale_win_P6LL`，final slab 用
-`extendHorizon_finalSlab_phiAlmostNonnegative_window_P6LL`。证明其余逐字
-（`persistence_inputs_eventually_lateHI_P6LL` 由 G1 版取 `a₀ = 1` + `hbirthA`）。
--/
 
 set_option autoImplicit false
 
@@ -23,13 +9,12 @@ open Set Filter
 open DifferentialGeometry.Geometry.Curvature
 open scoped NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 namespace RetainedCoreHistory
 
-/-- `extendHorizon_finalSlab_phiAlmostNonnegative`（`TracedRegion:907`）的窗口版。 -/
 theorem extendHorizon_finalSlab_phiAlmostNonnegative_window_P6LL {H : RetainedCoreHistory.{u}}
     {s : ℝ} {G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s}
     {hG : G.flow.base.metric (H.time (Fin.last H.eventCount)) =
@@ -46,8 +31,6 @@ theorem extendHorizon_finalSlab_phiAlmostNonnegative_window_P6LL {H : RetainedCo
           (H.extendHorizon T hHT (G.closedPrefix T hT hTs) hG).horizon ∩ Ici w) phi :=
   ⟨hT, fun v hv x => hp v ⟨⟨hv.1.1, hv.1.2.trans_lt hTs⟩, hv.2⟩ x⟩
 
-/-- `persistence_inputs_eventually_late_P6LL` 的逐 n HI 版（`_P6LL`）：`a₀ n` 逐 n，birth 比较
-`1 ≤ a₀ n · scale` 由 `hbirthA` 直接给（它在 `g ↦ λg` 下不变：`a₀ ↦ λa₀`、`scale ↦ scale/λ`）。 -/
 theorem persistence_inputs_eventually_lateHI_P6LL {D qcan T₀ : ℕ → ℝ} {p : ℕ → CutoffParameters}
     {δb : ℕ → ℝ} {H : ℕ → RetainedCoreHistory.{u}}
     {records : ∀ n (i : Fin (H n).eventCount), T₀ n ≤ (H n).time i.succ →
@@ -69,8 +52,6 @@ theorem persistence_inputs_eventually_lateHI_P6LL {D qcan T₀ : ℕ → ℝ} {p
   obtain ⟨h1, h2, h3, h4, h5, h6⟩ := hn
   exact ⟨h1, h2, h3, h4, fun i hi b => ⟨(h5 i hi b).1, hA i hi b⟩, h6⟩
 
-/-- **`_P6LL`（(1) 逐 n HI 版）**：`exists_eventually_isTracedRegion_extendAt_late_P6LL` 的副本，HI 常数
-`a₀ n` 逐 n，birth 比较 `hbirthA` 直接给（见文件头）。 -/
 theorem exists_eventually_isTracedRegion_extendAt_lateHI_P6LL
     {Ctime : ℝ≥0} {phi : ℝ → ℝ}
     (hphi : Perelman.AdmissiblePinchingFunction phi)
@@ -235,4 +216,4 @@ theorem exists_eventually_isTracedRegion_extendAt_lateHI_P6LL
 
 end RetainedCoreHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

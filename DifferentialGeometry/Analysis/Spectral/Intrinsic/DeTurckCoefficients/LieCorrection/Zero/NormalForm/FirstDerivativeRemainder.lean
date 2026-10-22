@@ -4,7 +4,6 @@ import Mathlib.Tactic.Ring
 
 noncomputable section
 
-
 open scoped BigOperators
 
 namespace DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients.LieCorrectionZeroNormalForm
@@ -4125,7 +4124,6 @@ private theorem d1rD_expand {n : ℕ} (ig f : Fin n → Fin n → ℝ)
     mul_sub, sub_mul, mul_neg, Finset.sum_add_distrib,
     Finset.sum_sub_distrib, Finset.sum_neg_distrib]
   try ring
-
 
 private theorem d1r_expand {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     (ga0 ga1 gbg : Fin n → Fin n → Fin n → ℝ)

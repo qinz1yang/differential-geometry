@@ -1,21 +1,4 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySphPatches
-
-/-!
-# Angle windows in the vertex discs of a spherical closed triangle fold
-
-Lane B3d2 (design `docs/geometrization/handoffs/20261004-design-b3d-spherical-row.md`, §5; the
-spherical analogue of B3c's `ClosedTriangleGeometryHypSectors`). On the vertex discs the fold
-datum is the apex germ (`f_of_mem_discOne`, `f_of_mem_discTwo`) resp. the outer germ
-(`f_of_mem_discThree`), so `Re f ≥ 1` on the disc of `v₁`, `Re f ≤ -1` on the disc of `v₂` and
-`|f| ≥ 3` on the punctured disc of `0`. The side functions are positive multiples of the
-imaginary parts of the rotated disc coordinates (CF-S's `wallSide_one_eq_rotOne_sph`,
-`wallSide_two_eq_rotOne_sph`, `wallSide_two_eq_sph`, `wallSide_zero_eq_rotTwo_sph`), so in the
-open triangle the coordinate of a vertex lies in the open sector `(0, θⱼ)`; in the patches it lies
-in the wedge of the patch definition, or the patch misses the disc by its image condition. Hence
-on the main set the angles lie in the good windows `(-θⱼ/2, 3θⱼ/2)` (`main_window_one`,
-`main_window_two`, `main_window_three`).
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySphPatches
 
 set_option autoImplicit false
 
@@ -24,7 +7,7 @@ noncomputable section
 open Set Complex
 open scoped ComplexConjugate
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace ClosedTriangle
 
@@ -250,4 +233,4 @@ end Sph
 
 end ClosedTriangle
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

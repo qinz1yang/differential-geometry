@@ -3,13 +3,6 @@ import DifferentialGeometry.Geometry.Curvature.Surface.PeriodicGaussBonnetApplic
 import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 import Mathlib.Analysis.Convex.Contractible
 
-/-!
-# Universal finite flat covers and a finite Euclidean consumer
-
-The covering plane is actually simply connected. The Euclidean metric reindexed at finite order
-four supplies a concrete complete flat surface to the general finite-cover producer.
--/
-
 set_option autoImplicit false
 
 noncomputable section

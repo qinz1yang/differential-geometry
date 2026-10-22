@@ -1,34 +1,17 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyL1StandardFacts
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyBallHandleCycleApplications
 
-/-!
-# Chapter-14 assembly, item L1, group G3b: the closed neck box and the relative signs
-
-Shared definitions of the four sub-statements of G3b (`BallHandleCycle.exists_cycleNormalForm`,
-lane ASM-L1b; sub-statements frozen in `build-logs/scratch/ASM-L1b/Targets.lean`):
-
-* `closedNeckDomain ε`: the closed neck box `{‖z‖ ≤ 1 + 2ε, |τ| ≤ 2ε}`. The necks of G3b are
-  constructed on a neighbourhood of this compact box: a new handle (ball) must equal its neck on the
-  OPEN end strip (cap region) and be smooth on the CLOSED cell, so the neck must extend across the
-  far side of the strip.
-* `restrictNeck`: the restriction of a partial diffeomorphism to an open part of its source (the
-  necks of `CycleNormalForm` have source exactly `neckDomain ε`).
-* `handleNeckDet`, `ballNeckDet`: the determinant of a neck differential read through the inverse
-  differential of an edge handle (resp. of a ball read in `ClosedCell 3`). The orientation of the
-  carrier enters G3b only through the signs of these determinants.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 local instance diskCharts_ASML1b : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
@@ -36,7 +19,6 @@ local instance diskCharts_ASML1b : ChartedSpace (EuclideanHalfSpace 2) (ClosedCe
 local instance ballCharts_ASML1b : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 2
 
-/-- The closed neck box at scale `ε`. -/
 def closedNeckDomain (ε : ℝ) : Set (EuclideanSpace ℝ (Fin 2) × ℝ) :=
   {q | ‖q.1‖ ≤ 1 + 2 * ε ∧ |q.2| ≤ 2 * ε}
 
@@ -57,7 +39,6 @@ theorem isCompact_closedNeckDomain (ε : ℝ) : IsCompact (closedNeckDomain ε) 
 theorem neckDomain_subset_closedNeckDomain (ε : ℝ) : neckDomain ε ⊆ closedNeckDomain ε :=
   fun _ hq => ⟨hq.1.le, hq.2.le⟩
 
-/-- The restriction of a partial diffeomorphism to `Φ.source ∩ s`, `s` open. -/
 def restrictNeck {E E' H H' M M' : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup E'] [NormedSpace ℝ E'] [TopologicalSpace H] [TopologicalSpace H']
     {I : ModelWithCorners ℝ E H} {I' : ModelWithCorners ℝ E' H'}
@@ -92,15 +73,12 @@ theorem restrictNeck_target_subset : (restrictNeck Φ s hs).target ⊆ Φ.target
 
 end restrictNeck
 
-/-- `ℝ² × ℝ¹ ≃ ℝ² × ℝ` (the tangent space of the handle model and the neck space). -/
 def cylTangentEquiv :
     (EuclideanSpace ℝ (Fin 2) × EuclideanSpace ℝ (Fin 1)) ≃L[ℝ]
       (EuclideanSpace ℝ (Fin 2) × ℝ) :=
   (ContinuousLinearEquiv.refl ℝ (EuclideanSpace ℝ (Fin 2))).prodCongr
     ((EuclideanSpace.equiv (Fin 1) ℝ).trans (ContinuousLinearEquiv.funUnique (Fin 1) ℝ ℝ))
 
-/-- The determinant of `(dH_q)⁻¹ ∘ L` (read in `ℝ² × ℝ`): the orientation of a neck differential
-`L` relative to the handle `H` at `q`. -/
 def handleNeckDet {W : CompactCarrier.{u}} (H : EdgeHandle W) (q : ClosedCell 2 × Icc (0 : ℝ) 1)
     (L : (EuclideanSpace ℝ (Fin 2) × ℝ) →L[ℝ] EuclideanSpace ℝ (Fin 3)) : ℝ :=
   LinearMap.det ((cylTangentEquiv : (EuclideanSpace ℝ (Fin 2) × EuclideanSpace ℝ (Fin 1)) →ₗ[ℝ]
@@ -108,12 +86,9 @@ def handleNeckDet {W : CompactCarrier.{u}} (H : EdgeHandle W) (q : ClosedCell 2 
     ((LinearEquiv.ofBijective (mfderiv ((𝓡∂ 2).prod (𝓡∂ 1)) W.model H.map q).toLinearMap
       (H.mfderiv_bijective q)).symm.toLinearMap ∘ₗ L.toLinearMap))
 
-/-- A fixed identification `ℝ³ ≃ ℝ² × ℝ` (only signs of determinants computed with it are used). -/
 def neckSpaceEquiv : EuclideanSpace ℝ (Fin 3) ≃ₗ[ℝ] (EuclideanSpace ℝ (Fin 2) × ℝ) :=
   LinearEquiv.ofFinrankEq _ _ (by simp)
 
-/-- The determinant of `de_{e⁻¹x} ∘ (dB_{e⁻¹x})⁻¹ ∘ L ∘ J` (`J = neckSpaceEquiv`): the orientation of
-a neck differential `L` relative to the ball `B ∘ e⁻¹` (read in `ClosedCell 3`) at `x`. -/
 def ballNeckDet {W : CompactCarrier.{u}} (B : PieceEmbedding W)
     (e : B.Piece ≃ₘ⟮𝓡∂ 3, 𝓡∂ 3⟯ ClosedCell 3) (x : ClosedCell 3)
     (L : (EuclideanSpace ℝ (Fin 2) × ℝ) →L[ℝ] EuclideanSpace ℝ (Fin 3)) : ℝ :=
@@ -122,4 +97,4 @@ def ballNeckDet {W : CompactCarrier.{u}} (B : PieceEmbedding W)
       (B.mfderiv_bijective (e.symm x))).symm.toLinearMap ∘ₗ L.toLinearMap ∘ₗ
     neckSpaceEquiv.toLinearMap)
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

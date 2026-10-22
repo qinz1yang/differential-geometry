@@ -8,7 +8,7 @@ universe u uK
 open Bundle Manifold Set Topology
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+namespace DifferentialGeometry.RicciFlow.Extinction.Width
 
 open Surgery.Topology
 
@@ -24,7 +24,6 @@ theorem canonicalWidth_nonneg (g : SmoothRiemannianMetric ThreeModel M)
     (o : TangentOrientationSection M) : 0 ≤ canonicalWidth g o :=
   classWidth_nonneg g (positiveFreeContractibleClass o)
 
-
 theorem canonical_regularRepresentative_nonempty (o : TangentOrientationSection M) :
     Nonempty (RegularRepresentative (I := ThreeModel) (positiveFreeContractibleClass o)) :=
   regularRepresentative_nonempty (I := ThreeModel) (positiveFreeContractibleClass o)
@@ -36,7 +35,6 @@ theorem canonicalWidth_smooth_near_minimizer (g : SmoothRiemannianMetric ThreeMo
       familyMaximum g Γ.1 < canonicalWidth g o + η ∧
         HasContinuousSmoothLoopJets e Γ.1 :=
   rfs_width_finiteness g (positiveFreeContractibleClass o) e hη
-
 
 theorem canonical_regularRepresentative_not_null
     (o : TangentOrientationSection M)
@@ -93,4 +91,4 @@ theorem rfs_canonical_width_lipschitz
   rw [positiveFreeContractibleClass_natural oM oN f hdegree] at hw
   exact hw
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+end DifferentialGeometry.RicciFlow.Extinction.Width

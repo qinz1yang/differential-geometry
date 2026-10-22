@@ -3,7 +3,6 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.Integration
 import DifferentialGeometry.Analysis.Integration.Lp.ContinuousOn
 
-
 noncomputable section
 
 open MeasureTheory
@@ -110,7 +109,6 @@ private theorem nirenberg_lower_order_flux_le_of_bounds
   rw [heq]
   have ht := abs_add_le (p * (a * e * w)) (b * (e * e) * z * w)
   nlinarith
-
 
 variable {α : Type*} [MeasurableSpace α] {μ : Measure α}
 
@@ -447,7 +445,6 @@ private theorem integral_cutoff_diffQuot_sq_le_restrict
   exact (mul_le_mul_of_nonneg_right
     (by simpa only [sq_abs, one_pow] using (sq_le_sq₀ (abs_nonneg _) zero_le_one).mpr (hηb x)) (sq_nonneg _)).trans_eq (by simp)
 
-
 variable {ι : Type*} [Fintype ι]
 
 private theorem finite_flux_energy_le
@@ -541,7 +538,6 @@ private theorem finite_flux_absorption
   have hw := mul_le_mul_of_nonneg_right ((le_max_right Cg Cw).trans (le_max_right 0 (max Cg Cw))) hW
   nlinarith
 
-
 theorem integral_nirenberg_flux_lower_bound_local
     {Ω : Set E} (hΩ : MeasurableSet Ω) {u : E → ℝ} {g : Fin d → E → ℝ}
     (hu : MemLp u 2 (volume.restrict Ω)) (hg : ∀ i, MemLp (g i) 2 (volume.restrict Ω))
@@ -626,9 +622,6 @@ theorem integral_nirenberg_flux_lower_bound_local
 
 end DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction
 
-
-
-
 namespace DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction
 
 variable {d : ℕ}
@@ -707,9 +700,7 @@ theorem integral_coefficient_mul_nirenberg_flux_eq_local
     (memLp_nirenberg_flux_local hΩ hu hv hη hηc k j h hηs) hGs k h hηs, neg_neg]
   simp only [NirenbergEuclidean.diffQuot_mul]
 
-
 end DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction
-
 
 namespace DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction
 

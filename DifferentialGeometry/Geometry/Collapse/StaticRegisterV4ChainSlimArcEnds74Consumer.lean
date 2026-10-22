@@ -1,27 +1,19 @@
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainSlimArcEnds74
 
-/-!
-# Consumer of the arc end kernel: an arc whose two ends are both free
-
-If both ends of an arc have an `X`-side regular defining function (`exists_freeEnd74`'s input),
-the end data `ArcEnds74` of the carried arc exist with both ends free (`kind = none`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
-open GC.GraphManifold.Assembly GC.GraphManifold.Assembly.FC39P0
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
-namespace GC.GraphManifold.Assembly.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "I3" => 𝓘(ℝ, EuclideanSpace ℝ (Fin 3))
 
-/-- **Both ends free**: `ArcEnds74` of the carried arc from two regular defining functions. -/
 theorem exists_arcEnds_of_free74 {X : Type} [TopologicalSpace X] [ChartedSpace E3 X]
     {W : CompactCarrier.{0}} {n : ℕ} {E : BoundaryTori W n} {Z : ZeroDomains W}
     {Cu : CuspCores W E} (φ : X ≃ₘ⟮I3, W.model⟯ W.Carrier)
@@ -37,4 +29,4 @@ theorem exists_arcEnds_of_free74 {X : Type} [TopologicalSpace X] [ChartedSpace E
   exact ⟨none, fn, near, fun F hF => absurd hF (by simp), fun _ => h1, fun _ => h2, fun _ => h3,
     fun _ => h4, fun _ => h5⟩
 
-end GC.GraphManifold.Assembly.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0

@@ -4,16 +4,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurv
 import DifferentialGeometry.Geometry.Curvature.OpenEmbeddingPullback
 import DifferentialGeometry.Geometry.Metric.OpenEmbeddingPullback
 
-/-!
-# CH12-S53, group 1: the ODE part of `q/4 ≤ R` on a flowed cap
-
-* `scalar_ge_of_lapR_S53`: along a smooth Ricci-flow solution on `[0, T]`, if
-  `|Δ R| ≤ c √(|∇² Rm|²)` at a fixed point `y` and `|∇² Rm|² ≤ B` there, then
-  `R(T, y) ≥ R(0, y) - c √B T` (from `∂ₜ R = Δ R + 2 |Ric|²` and `|Ric|² ≥ 0`).
-* `scalar_eq_of_scaled_inner_local_S53`: scalar curvature of a metric which is the `q`-scaled
-  pullback of `h` under an injective local diffeomorphism.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -22,13 +12,12 @@ open Set Filter
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff Topology
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
-/-- The ODE comparison: `R(T) ≥ R(0) - c √B T`. -/
 theorem scalar_ge_of_lapR_S53 {N : Type} [TopologicalSpace N] [ChartedSpace ThreeSpace N]
     [IsManifold ThreeModel ∞ N] [T2Space N] (c B T : ℝ) (hT : 0 ≤ T)
     (S : SolutionOn (I := ThreeModel) (M := N) (RealTimeInterval.closed 0 T hT))
@@ -82,7 +71,6 @@ theorem scalar_ge_of_lapR_S53 {N : Type} [TopologicalSpace N] [ChartedSpace Thre
   simp only [g] at h
   linarith
 
-/-- Scalar curvature of the `q`-scaled pullback of `h` under an injective local diffeomorphism. -/
 theorem scalar_eq_of_scaled_inner_local_S53 {M N : Type*} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
     [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold ThreeModel ∞ N] [T2Space N]
@@ -100,4 +88,4 @@ theorem scalar_eq_of_scaled_inner_local_S53 {M N : Type*} [TopologicalSpace M]
   rw [heq]
   exact metricScalarAt_pullbackMetricOfInjectiveLocalDiffeomorph_scale h J hJ hinj q hq x
 
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

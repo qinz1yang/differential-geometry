@@ -17,7 +17,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Endpoint.
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Set Filter
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
@@ -88,14 +88,14 @@ theorem exists_eventually_metric_bounds_on_compact_of_terminal_convergence
     ⟨fun q hq t ht x hx => hi.1 q hq t ht x (hKK' hx),
       fun q hq s hs t ht x hx => hi.2 q hq s hs t ht x (hKK' hx)⟩⟩
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end
 
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Set Filter
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
@@ -119,14 +119,14 @@ theorem exists_eventually_metric_uniform_equivalence_of_terminal_convergence
   exact exists_eventually_metric_uniform_equivalence_of_time_slice_convergence
     S hS R hab hslab hreg ⟨hab.le, le_rfl⟩ K hK (hterminal K hK 0) hcurv
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end
 
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Set Filter
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
@@ -190,14 +190,14 @@ private theorem exists_metric_subsequence_on_closed_interval_of_terminal_converg
     obtain ⟨N, hN⟩ := hterminal K hK p epsilon hepsilon
     exact ⟨N, fun i hi => hN (rho i) (hi.trans (hrho.id_le i))⟩
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end
 
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Set Filter
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
@@ -266,4 +266,4 @@ theorem exists_metric_subsequence_on_closed_interval_of_terminal_convergence
     rw [hpull]
     exact hN i hi t ht
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

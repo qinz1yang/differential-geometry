@@ -13,7 +13,7 @@ namespace DifferentialGeometry.CheegerGromovCompactness
 
 open Geometry.Curvature
 open DifferentialGeometry.Topology.SphereSeparation
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 universe u uE uH
 
@@ -118,7 +118,6 @@ theorem exists_pointed_metric_line_of_minimizing_segments_intersecting_bounded_s
     C href hcomplete hconnected centered hB hcentered radius hradius
     (fun _ => 0) tendsto_const_nhds hsegment
   exact ⟨line, hline⟩
-
 
 theorem exists_pointed_metric_line_of_separating_minimizing_segments
     (C : MetricConvergenceData Phi)

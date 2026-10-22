@@ -1,7 +1,6 @@
 import DifferentialGeometry.Geometry.Operator.Gradient.ChartPairing
 import DifferentialGeometry.Analysis.Calculus.Derivative.LocallyLipschitz
 
-
 noncomputable section
 
 namespace DifferentialGeometry.Geometry.Operator

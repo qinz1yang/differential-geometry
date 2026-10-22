@@ -1,6 +1,5 @@
 import DifferentialGeometry.Analysis.Sobolev.Tools.Convolution
 
-
 noncomputable section
 
 open MeasureTheory Metric Filter Topology Set Function

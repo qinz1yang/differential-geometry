@@ -57,7 +57,7 @@ private theorem metricCovDeriv_conformalMetric
 theorem connectionDifference_conformalMetric
     (g : SmoothRiemannianMetric I M) (u : C^∞⟮I, M; Real⟯)
     (x : M) (v w : TangentSpace I x) :
-    PDE.DeTurck.connectionDifference (conformalMetric g u) g x w v =
+    RicciFlow.DeTurck.connectionDifference (conformalMetric g u) g x w v =
       mvfderiv I (u : M → Real) x v • w + mvfderiv I (u : M → Real) x w • v -
         g.inner x v w • gradientFun g u x := by
   apply SmoothRiemannianMetric.eq_of_inner_eq (conformalMetric g u)
@@ -85,7 +85,7 @@ theorem LeviCivita_conformalMetric
       mvfderiv I (u : M → Real) x v • Y x + mvfderiv I (u : M → Real) x (Y x) • v -
         g.inner x v (Y x) • gradientFun g u x := by
   have h := connectionDifference_conformalMetric g u x v (Y x)
-  rw [PDE.DeTurck.connectionDifference_apply _ _ hY] at h
+  rw [RicciFlow.DeTurck.connectionDifference_apply _ _ hY] at h
   calc
     _ = LeviCivita g Y x v +
         (mvfderiv I (u : M → Real) x v • Y x +

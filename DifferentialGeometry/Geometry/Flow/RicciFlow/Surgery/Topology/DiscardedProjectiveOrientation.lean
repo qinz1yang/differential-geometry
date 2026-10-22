@@ -11,7 +11,7 @@ open Set Metric Manifold
 open DifferentialGeometry.Topology
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.SmoothCutCapTransition
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.SmoothCutCapTransition
 
 universe u
 private abbrev S3 := sphere (0 : EuclideanSpace ℝ (Fin 4)) 1
@@ -91,4 +91,4 @@ theorem exists_oriented_discardedCap_model_collar_of_projective_cap_cover
         SphericalSpaceFormGroup.antipodal e boundary hdiscarded hcomponent c capSide hcap
     exact ⟨SphericalSpaceFormGroup.antipodal,e,H,τ,f,fCap,profile,fCap',profile',Or.inr rfl,h⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.SmoothCutCapTransition
+end DifferentialGeometry.RicciFlow.Surgery.Topology.SmoothCutCapTransition

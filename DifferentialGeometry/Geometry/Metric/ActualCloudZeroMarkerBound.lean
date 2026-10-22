@@ -1,24 +1,14 @@
 import DifferentialGeometry.Geometry.Metric.ActualCloudStagePreservation
 import DifferentialGeometry.Analysis.NormedSpace.ScaleVanishing
 
-/-! CFS30 (master207B, B:3757): the zero-marker bound (AZM) from the actual plane rule.
-
-Start with `F` and perform any initial segment of stages `g (k+1) = adjustmentMap (Q k) (Pst k) (ψ k) ∘ g k`, each with
-CFS29's support, localization and error hypotheses. Induction with CFS29, starting from the original zero blocks
-(CFS26's scale gap), gives EXACT vanishing of every block with `R_i < ρ(p)/16` at every stage. For the remaining
-blocks the scalar marker moves by at most `E ρ ≤ 16 E R_i ≤ R_i/32`; convexity gives the bound on the whole segment
-`[F p, g n p]`. This is the boxed ZM field of the CFS22/CFS23 contracts (review 39, §5.2–§5.3); no zero marker is
-inferred from `|f − F| ≪ ρ` alone. -/
-
 set_option autoImplicit false
 noncomputable section
 open Set Metric DifferentialGeometry.Analysis
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
 
-/-- CFS30: exact vanishing of the small blocks at every stage, and (AZM) on the straight segment. -/
 theorem actualCloud_zero_marker_bound {M A : Type*}
     (n : ℕ) (Q : ℕ → Submodule ℝ H) (Pst : ℕ → H → H) (hP : ∀ k z, Pst k z ∈ Q k)
     (ψ : ℕ → H → ℝ) (F : M → H) (g : ℕ → M → H) (hg0 : ∀ q, g 0 q = F q)
@@ -76,4 +66,4 @@ theorem actualCloud_zero_marker_bound {M A : Type*}
         apply mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hE512 (by norm_num)) hRi
     _ = R i / 32 := by ring
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

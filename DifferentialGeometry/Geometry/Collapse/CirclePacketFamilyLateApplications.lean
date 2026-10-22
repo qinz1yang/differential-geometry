@@ -1,14 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.CirclePacketFamilyLate
 
-/-!
-# Consumer of CF3: closed circle cutoff supports on the late tail
-
-`eventually_circle_packet_family` applied once: on one late tail, every point with a
-`(2, β)`-splitting at scale `ρ` has a selected center `j` whose packet cutoff `ζ` is smooth,
-`[0,1]`-valued, equal to one at that point, with CLOSED support inside the physical ball
-`B(j, 200 ρ_j)`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -16,7 +7,7 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
 open DifferentialGeometry.Geometry.Riemannian
-open GC.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
+open DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -29,7 +20,6 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-/-- **Late-tail closed circle cutoff cover (consumer of CF3).** -/
 theorem eventually_circle_cutoff_closed_cover (hdim : Module.finrank ℝ E = 3) {Λ : ℝ} (hΛ : 0 < Λ)
     (hΛsmall : Λ * 2000000 ≤ 1 / 100) :
     ∃ a₂ : ℝ, 0 < a₂ ∧ ∀ γ : ℝ, 0 < γ → γ < 1 / 10 → ∃ β₀ : ℝ, 0 < β₀ ∧ β₀ ≤ a₂ ∧

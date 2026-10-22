@@ -6,10 +6,10 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Manifold Module
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff
 
 local notation "S" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
@@ -102,6 +102,6 @@ theorem not_antipodal_product_localDiffeomorph
     (hantipodal : ∀ p : S × ℝ, q (-p.1, p.2) = q p) : False :=
   not_antipodal_product_localDiffeomorphAt_zero o q (fun y => hq (y, 0)) hantipodal
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

@@ -1,11 +1,10 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.StrongNeck
 import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEquivalence
 
-
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Filter _root_.Manifold Set
 open DifferentialGeometry.Geometry DifferentialGeometry.CheegerGromovCompactness
@@ -14,7 +13,6 @@ open scoped _root_.Manifold ContDiff _root_.Topology
 
 private local instance cylinderTimeChangeSphereDimension :
     Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
-
 
 theorem shrinkingCylinder_scaled_time_error_inner
     (a : ℝ) (ha : 0 < a) (s : ℝ) (hs : s ≤ 0)
@@ -30,7 +28,6 @@ theorem shrinkingCylinder_scaled_time_error_inner
     scalarOneShrinkingCylinderMetric_inner, doubleSphereCylinderMetric_inner]
   field_simp [ha.ne']
   ring
-
 
 theorem shrinkingCylinder_backward_forward_reference_equivalent
     (theta s : ℝ) (htheta : theta ∈ Icc (1 : ℝ) 3) (hs : s ∈ Icc (-1 : ℝ) 0) :
@@ -53,7 +50,6 @@ theorem shrinkingCylinder_backward_forward_reference_equivalent
   erw [scalarOneShrinkingCylinderMetric_inner, scalarOneShrinkingCylinderMetric_inner]
   constructor <;> linarith only [hlo', hhi', sq_nonneg r]
 
-
 theorem shrinkingCylinder_backward_forward_tensor_norm_le
     (theta s : ℝ) (htheta : theta ∈ Icc (1 : ℝ) 3) (hs : s ∈ Icc (-1 : ℝ) 0)
     (x : SpatialNeckCylinder) (r : ℕ) (T : Tensor0SSpace r SpatialNeckCylinderModel x) :
@@ -63,7 +59,6 @@ theorem shrinkingCylinder_backward_forward_tensor_norm_le
           (by linarith [htheta.1])) x r T) := by
   have heq := shrinkingCylinder_backward_forward_reference_equivalent theta s htheta hs
   exact sqrt_normSq0S_le_of_metric_equiv _ _ x r (by norm_num) (heq.2 x (mem_univ x)) T
-
 
 theorem strongNeckBackground_scaled_time_error_inner
     (epsilon a : ℝ) (ha : 0 < a) (s : ℝ) (hs : s ≤ 0)
@@ -81,7 +76,6 @@ theorem strongNeckBackground_scaled_time_error_inner
     scalarOneShrinkingCylinderMetric_zero]
   simpa only [SmoothRiemannianMetric.restrictOpen_inner] using hmodel
 
-
 theorem strongNeckBackground_time_error_hasDerivWithinAt
     (epsilon a : ℝ) (ha : 0 < a) (s : ℝ) (hs : s ∈ Icc (-1 : ℝ) 0)
     (x : spatialNeckBuffer epsilon) (v w : TangentSpace SpatialNeckCylinderModel x) :
@@ -94,4 +88,4 @@ theorem strongNeckBackground_time_error_hasDerivWithinAt
       strongNeckBackground_scaled_time_error_inner epsilon a ha t ht.2 x v w)
     (strongNeckBackground_scaled_time_error_inner epsilon a ha s hs.2 x v w)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

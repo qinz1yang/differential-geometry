@@ -159,7 +159,6 @@ theorem BallChartIsotopic.symm {c c' : BallChart 3 (𝓡 3) M} (h : BallChartIso
     rw [← hJ1 x hx]
     exact (J 1).symm_apply_apply (c.chart x)
 
-
 omit [FiniteDimensional ℝ E] in
 private theorem extendChartById_chartSymm
     (φ : PartialDiffeomorph 𝓘(ℝ, ballChartModel) (𝓡 3) ballChartModel M ∞)
@@ -222,7 +221,6 @@ theorem nonempty_connectedSumQuotient_diffeomorph_of_ballChartTransport
     (fun x hx => by simpa only [Diffeomorph.coe_toHomeomorph] using hΨd x hx)
 
 end DifferentialGeometry.Topology
-
 
 namespace DifferentialGeometry.Topology
 

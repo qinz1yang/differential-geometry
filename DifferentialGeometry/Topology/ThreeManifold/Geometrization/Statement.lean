@@ -5,7 +5,7 @@ set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology
 open scoped Manifold ContDiff Topology
-namespace GC.Endpoint
+namespace DifferentialGeometry.Topology.ThreeManifold
 universe u
 
 structure GeometricDecomposition (P : ConnectedClosedOrientedManifold.{u} 3) where
@@ -65,4 +65,4 @@ theorem geometrizes_of_orientedDiffeomorph
   obtain ⟨C⟩ := h
   exact ⟨C.transport f⟩
 
-end GC.Endpoint
+end DifferentialGeometry.Topology.ThreeManifold

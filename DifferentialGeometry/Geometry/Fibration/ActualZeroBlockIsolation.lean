@@ -1,31 +1,13 @@
 import DifferentialGeometry.Geometry.Fibration.ActualFirstComparisonList
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsResidualApplications
 
-/-!
-# ZSP01, original half: the zero blocks of the actual `𝓔⁰` are isolated
-
-Blueprint `master207B.tex`, ZSP01 (`lem:fibration-actual-zero-block-isolation`, B:6323–6372), first
-step of the proof: "A positive original `i` cutoff places `p` in the selected zero ball's closed
-ten-radius neighborhood, by its annular support and the radial value estimate. LPA05 then gives
-`ρ(p) ≤ 20R_i/T₀`. Thus the original block vanishes in (ZI)." On `LocalChartPacketsR` (LC87 with
-LC62's local comparison `zero_local_comparison`, the LPA05 ratio `T/20 ≤ r_c/ρ(q)` on
-`d(c, q) ≤ 10 r_c`):
-
-* `zero_cutoff_ratio_GAF`: at a point of the closed support of the zero cutoff of the zero ball at
-  `c`, `ρ(p) ≤ 20 R_c / T`;
-* `zsp01_original_zero_block`: if `20 R_c/T < ρ(p)`, the WHOLE zero block of `𝓔⁰(p)` vanishes; in
-  particular for (ZI)'s range `200 R_c/T < ρ(p)` (consumer `zsp01_original_zero_block_ZI`).
-The stage half of (ZI) and (ZE) consume GAF02's stage maps and are not part of this module.
-Parameter ranges: `0 < T`, `e < 1/10`, `0 ≤ 1 + εr`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -44,26 +26,21 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
 
-/-- The model metrics of `LocalChartPacketsR`, as a named local instance. -/
 local instance instMetricNZ_GAF
     (P : LocalChartPacketsR X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPacketsR`, as a named local instance. -/
 local instance instChartedNZ_GAF
     (P : LocalChartPacketsR X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPacketsR`, as a named local instance. -/
 local instance instMetricCZ_GAF
     (P : LocalChartPacketsR X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- **LPA05 on the zero supports**: at a point of the closed support of LC31's annular cutoff of the
-zero ball at `c`, `ρ(p) ≤ 20 R_c / T`. -/
 theorem zero_cutoff_ratio_GAF
     (P : LocalChartPacketsR X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hT : 0 < T) (he : e < 1 / 10) (hεr : 0 ≤ 1 + εr) {c : X} (hc : c ∈ P.zero.centres) {p : X}
@@ -82,8 +59,6 @@ theorem zero_cutoff_ratio_GAF
   rw [le_div_iff₀ hT]
   linarith
 
-/-- **ZSP01 (ZI), original half**: if `20 R_c/T < ρ(p)` the WHOLE zero block of `𝓔⁰(p)` at the zero
-ball of `c` is zero. -/
 theorem zsp01_original_zero_block
     (P : LocalChartPacketsR X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hT : 0 < T) (he : e < 1 / 10) (hεr : 0 ≤ 1 + εr) (i : P.zero.finite_centres.toFinset)

@@ -8,7 +8,7 @@ noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open Geometry.Curvature CheegerGromovCompactness
 
@@ -31,7 +31,7 @@ theorem exists_pointed_convergence_of_cylindrical_local_pullbacks
     (δ : ℕ → ℝ) (hδ : ∀ n, 0 < δ n) (hδlim : Tendsto δ atTop (𝓝 0))
     (Gm : ∀ n, ℕ → SmoothRiemannianMetric NeckCylinderModel (neckBuffer (δ n)))
     (hconv : ∀ n, MetricCInfConvergenceOnCompacts (Gm n)
-      ((PDE.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) v).restrictOpen (neckBuffer (δ n)))
+      ((DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) v).restrictOpen (neckBuffer (δ n)))
       (roundCylinderMetric.restrictOpen (neckBuffer (δ n))))
     (hmetric : ∀ n, ∀ᶠ i in atTop, ∃ hni : eps i ≤ δ n,
       ∀ (z : neckBuffer (δ n)) (a b : TangentSpace NeckCylinderModel z),
@@ -44,7 +44,7 @@ theorem exists_pointed_convergence_of_cylindrical_local_pullbacks
             (fun w : neckBuffer (δ n) => psi i (TopologicalSpace.Opens.inclusion
               (neckBuffer_le_of_le (heps i) hni) w)) z b)) :
     let Pτ : PointedRiemannianManifold ThreeModel := { P with
-      metric := Diffeomorph.pullbackMetricCross (PDE.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) v) e.symm}
+      metric := Diffeomorph.pullbackMetricCross (DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) v) e.symm}
     RiemannianMetricComplete Pτ.metric ∧
       (∀ y : Pτ.M, metricScalarAt Pτ.metric y = (1 - v)⁻¹) ∧
       (∀ y : Pτ.M, metricScalarAt Pτ.metric y ≤ 1) ∧
@@ -65,11 +65,11 @@ theorem exists_pointed_convergence_of_cylindrical_local_pullbacks
   have hv1 : v < 1 := hv.trans_lt zero_lt_one
   have hc : RiemannianMetricComplete Pτ.metric :=
     RiemannianMetricComplete.pullbackCross _ e.symm
-      (PDE.RicciFlow.shrinkingCylinderMetric_complete (E := ThreeSpace) v)
+      (DifferentialGeometry.RicciFlow.shrinkingCylinderMetric_complete (E := ThreeSpace) v)
   have hscalar (y : Pτ.M) : metricScalarAt Pτ.metric y = (1 - v)⁻¹ := by
     change metricScalarAt (Diffeomorph.pullbackMetricCross _ e.symm) y = _
     rw [metricScalar_cross,
-      PDE.RicciFlow.shrinkingCylinderMetric_scalar hv1]
+      DifferentialGeometry.RicciFlow.shrinkingCylinderMetric_scalar hv1]
   have hbound (y : Pτ.M) : metricScalarAt Pτ.metric y ≤ 1 := by
     rw [hscalar]
     exact inv_le_one_of_one_le₀ (by linarith)
@@ -78,10 +78,10 @@ theorem exists_pointed_convergence_of_cylindrical_local_pullbacks
         (Geometry.roundMetric (E := ThreeSpace) (n := 2))).prod (euclideanMetric (E := ℝ)) := by
     change Diffeomorph.pullbackMetricCross (Diffeomorph.pullbackMetricCross _ e.symm) e = _
     rw [show Diffeomorph.pullbackMetricCross (Diffeomorph.pullbackMetricCross
-        (PDE.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) v) e.symm) e =
-        PDE.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) v from
+        (DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) v) e.symm) e =
+        DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) v from
       Diffeomorph.pullbackMetricCross_symm_eq_iff.mpr rfl]
-    exact PDE.RicciFlow.shrinkingCylinderMetric_eq_prod hv1
+    exact DifferentialGeometry.RicciFlow.shrinkingCylinderMetric_eq_prod hv1
   refine ⟨hc, hscalar, hbound, hproduct, ?_⟩
   have hexhaust_general {η : ℕ → ℝ} (hη : ∀ i, 0 < η i) (hηlim : Tendsto η atTop (𝓝 0))
       (K : Set NeckCylinder) (hK : IsCompact K) : ∀ᶠ i in atTop, K ⊆ neckBuffer (η i) := by
@@ -96,7 +96,7 @@ theorem exists_pointed_convergence_of_cylindrical_local_pullbacks
     constructor <;> linarith [le_abs_self A, le_abs_self z.2, neg_le_abs z.2]
   have hexhaust := hexhaust_general heps hepslim
   apply exists_pointed_convergence_of_local_pullbacks_along_diffeomorph
-    (P := Pτ) e.symm (PDE.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) v) rfl f
+    (P := Pτ) e.symm (DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) v) rfl f
       (fun i => neckBuffer (eps i)) hp psi hpsi hinj hbase hexhaust
   intro K hK
   obtain ⟨n, hn⟩ := (hexhaust_general hδ hδlim K hK).exists
@@ -108,4 +108,4 @@ theorem exists_pointed_convergence_of_cylindrical_local_pullbacks
     obtain ⟨hni, hh⟩ := hi
     exact ⟨neckBuffer_le_of_le (heps i) hni, hh⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

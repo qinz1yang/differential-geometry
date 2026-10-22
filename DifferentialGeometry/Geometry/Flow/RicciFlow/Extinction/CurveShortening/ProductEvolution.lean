@@ -13,7 +13,7 @@ open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.ProductCurve
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.ProductCurve
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E]
@@ -94,7 +94,7 @@ theorem hasDerivWithinAt_speed
   rw [CurveMap.q, hk, hr, he t ht] at hs
   exact hs.congr_of_mem (fun τ hτ => (he τ hτ).symm) ht
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.ProductCurve
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.ProductCurve
 
 end
 end
@@ -107,7 +107,7 @@ open Bundle Manifold Set
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.ProductCurve
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.ProductCurve
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E]
@@ -171,7 +171,6 @@ private theorem hasDerivWithinAt_angle_of_speed (c : ProductCurve M)
   field_simp [hv]
   ring
 
-
 variable [SigmaCompactSpace M] [T2Space M] [I.Boundaryless]
     {D : RealTimeInterval} {a b s u : ℝ}
 
@@ -194,7 +193,7 @@ theorem hasDerivWithinAt_angle
     (c.speed_pos_of_immersedOn B.family.metric lambda hlambda hc.immersed x t ht).ne'
     (hasDerivWithinAt_speed B c lambda hlambda hsu hwindow hc x t ht)
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.ProductCurve
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.ProductCurve
 
 end
 end
@@ -207,7 +206,7 @@ open Bundle Manifold Set Filter
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.ProductCurve
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.ProductCurve
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -317,7 +316,7 @@ theorem regularized_curvature_evolution
       exact ds_congr c B.family.metric lambda _ _ y t (fun z => he z t ht)
     simpa only [hd, hss, hk x t ht, he x t ht, hC] using hpde x t ht
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.ProductCurve
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.ProductCurve
 
 end
 end

@@ -1,17 +1,6 @@
 import DifferentialGeometry.Geometry.Exponential.FiniteMetric.DerivativeAtZero
 import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
 
-/-!
-# Uniform local inverses of the exponential map of a finite-regularity metric
-
-Around every `x₀` there are a neighbourhood `W` and a radius `δ > 0` such that for every `x ∈ W`
-and `ρ ≤ δ`, `exp_x` is a `C^r` diffeomorphism from the `g_x`-ball of radius `ρ` onto an open set
-(`exists_nhds_expMap_partialHomeomorph`). This is the classical totally-normal-neighbourhood
-argument: the two-point map `(x, v) ↦ (x, exp_x v)`, read in the charts at `x₀`
-(`expChartPair`), has derivative `(a, b) ↦ (a, a + b)` at `(x₀, 0)`, and the inverse function
-theorem applies.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -32,7 +21,6 @@ local instance uniformBilinNormedSpace : NormedSpace ℝ (E →L[ℝ] E →L[ℝ
   ContinuousLinearMap.toNormedSpace
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] in
-/-- The tangent-bundle chart at `⟨x₀, 0⟩` on a tangent vector based in the chart domain. -/
 theorem extChartAt_tangent_mk (x₀ : M) {x : M} (hx : x ∈ (chartAt H x₀).source)
     (v : TangentSpace I x) :
     extChartAt I.tangent (⟨x₀, 0⟩ : TangentBundle I M) (⟨x, v⟩ : TangentBundle I M) =
@@ -44,7 +32,6 @@ theorem extChartAt_tangent_mk (x₀ : M) {x : M} (hx : x ∈ (chartAt H x₀).so
     rfl
 
 omit [FiniteDimensional ℝ E] in
-/-- The inverse tangent-bundle chart at `⟨x₀, 0⟩` over a point of the chart domain. -/
 theorem extChartAt_tangent_symm_mk (x₀ : M) {x : M} (hx : x ∈ (chartAt H x₀).source) (ξ : E) :
     (extChartAt I.tangent (⟨x₀, 0⟩ : TangentBundle I M)).symm ((extChartAt I x₀ x, ξ) : E × E) =
       (⟨x, mfderiv 𝓘(ℝ, E) I (extChartAt I x₀).symm (extChartAt I x₀ x) ξ⟩ :
@@ -66,7 +53,6 @@ theorem extChartAt_tangent_symm_mk (x₀ : M) {x : M} (hx : x ∈ (chartAt H x�
   exact h.symm
 
 omit [FiniteDimensional ℝ E] in
-/-- The inverse tangent-bundle chart at `⟨x₀, 0⟩` on the zero section. -/
 theorem extChartAt_tangent_symm_zero (x₀ : M) {x : M} (hx : x ∈ (chartAt H x₀).source) :
     (extChartAt I.tangent (⟨x₀, 0⟩ : TangentBundle I M)).symm
         ((extChartAt I x₀ x, (0 : E)) : E × E) = (⟨x, 0⟩ : TangentBundle I M) := by
@@ -75,7 +61,6 @@ theorem extChartAt_tangent_symm_zero (x₀ : M) {x : M} (hx : x ∈ (chartAt H x
   exact map_zero _
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] in
-/-- The tangent-bundle chart at `⟨x₀, 0⟩` on the zero section. -/
 theorem extChartAt_tangent_zero (x₀ : M) {x : M} (hx : x ∈ (chartAt H x₀).source) :
     extChartAt I.tangent (⟨x₀, 0⟩ : TangentBundle I M) (⟨x, 0⟩ : TangentBundle I M) =
       ((extChartAt I x₀ x, (0 : E)) : E × E) := by
@@ -83,7 +68,6 @@ theorem extChartAt_tangent_zero (x₀ : M) {x : M} (hx : x ∈ (chartAt H x₀).
   congr 1
   exact map_zero _
 
-/-- The two-point map `(x, v) ↦ (x, exp_x v)` read in the charts at `x₀`. -/
 def expChartPair {n : ℕ∞ω} (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _))
     (x₀ : M) (z : E × E) : E × E :=
   (z.1, extChartAt I x₀
@@ -106,7 +90,6 @@ theorem expChartPair_mk {n : ℕ∞ω}
 variable [T2Space M] {r : ℕ∞}
   (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
 
-/-- The open set of `E × E` on which `expChartPair` is a composition of `C^r` maps. -/
 def expChartPairDomain (x₀ : M) : Set (E × E) :=
   (extChartAt I.tangent (⟨x₀, 0⟩ : TangentBundle I M)).target ∩
     (extChartAt I.tangent (⟨x₀, 0⟩ : TangentBundle I M)).symm ⁻¹'
@@ -146,7 +129,6 @@ theorem mem_expChartPairDomain_zero (hr : 1 ≤ r) (x₀ : M) :
     simp only [mem_preimage, g.expMap_zero hr, extChartAt_source]
     exact hx₀
 
-/-- The derivative of the two-point map at `(x₀, 0)` is `(a, b) ↦ (a, a + b)`. -/
 theorem hasFDerivAt_expChartPair (hr : 1 ≤ r) (x₀ : M) :
     HasFDerivAt (g.expChartPair x₀)
       ((ContinuousLinearMap.fst ℝ E E).prod
@@ -170,7 +152,6 @@ theorem hasFDerivAt_expChartPair (hr : 1 ≤ r) (x₀ : M) :
   set D := fderiv ℝ (g.expChartPair x₀) z₀ with hD
   have hF : HasFDerivAt (g.expChartPair x₀) D ((extChartAt I x₀ x₀, (0 : E)) : E × E) :=
     hdiff.hasFDerivAt
-  -- the base direction
   have hbase : ∀ᶠ y in 𝓝 (extChartAt I x₀ x₀), g.expChartPair x₀ (y, 0) = (y, y) := by
     filter_upwards [(isOpen_extChartAt_target x₀).mem_nhds (mem_extChartAt_target x₀)] with y hy
     have hys : (extChartAt I x₀).symm y ∈ (chartAt H x₀).source := by
@@ -189,7 +170,6 @@ theorem hasFDerivAt_expChartPair (hr : 1 ≤ r) (x₀ : M) :
       ((hasFDerivAt_id (extChartAt I x₀ x₀)).prodMk (hasFDerivAt_id (extChartAt I x₀ x₀))).congr_of_eventuallyEq hbase
     have h3 := congrArg (fun L : E →L[ℝ] E × E => L a) (h1.unique h2)
     simpa using h3
-  -- the fibre direction
   have hfib : ∀ ξ : E, g.expChartPair x₀ (extChartAt I x₀ x₀, ξ) =
       (extChartAt I x₀ x₀, extChartAt I x₀ (g.expMap (⟨x₀, ξ⟩ : TangentBundle I M))) := by
     intro ξ
@@ -240,9 +220,6 @@ private theorem half_coercive_of_abs_sub_le (c n b₀ b : ℝ)
   have hsub := (abs_le.mp h).1
   linarith only [h₀, hsub]
 
-/-- **Uniform local inverses of `exp`.** Around every `x₀` there are a neighbourhood `W` and a
-radius `δ > 0` such that, for `x ∈ W` and `ρ ≤ δ`, `exp_x` restricted to the `g_x`-ball of radius
-`ρ` is a `C^r` diffeomorphism onto an open subset of `M`. -/
 theorem exists_nhds_expMap_partialHomeomorph (hr : 1 ≤ r) (x₀ : M) :
     ∃ W ∈ 𝓝 x₀, ∃ δ : ℝ, 0 < δ ∧ ∀ x ∈ W, ∀ ρ : ℝ, 0 ≤ ρ → ρ ≤ δ →
       ∃ e : OpenPartialHomeomorph E M, e.source = {v : E | g.inner x v v < ρ ^ 2} ∧
@@ -280,7 +257,6 @@ theorem exists_nhds_expMap_partialHomeomorph (hr : 1 ≤ r) (x₀ : M) :
     rw [hΨ'def, OpenPartialHomeomorph.restrOpen_source]
     exact inter_eq_right.mpr inter_subset_left
   have hΨ'F : (Ψ' : E × E → E × E) = F := by rw [hΨ'def, OpenPartialHomeomorph.coe_restrOpen, hΨF]
-  -- uniform coercivity near `x₀`
   obtain ⟨c, hc, hcoer⟩ := g.isCoercive_chartInner x₀ (mem_extChartAt_target (I := I) x₀)
   have hBc : ContinuousAt (g.chartInner x₀) (extChartAt I x₀ x₀) :=
     (g.contDiffOn_chartInner x₀).continuousOn.continuousAt
@@ -302,7 +278,6 @@ theorem exists_nhds_expMap_partialHomeomorph (hr : 1 ≤ r) (x₀ : M) :
     have := hx.1
     rwa [extChartAt_source] at this
   have hxa : dist (extChartAt I x₀ x) (extChartAt I x₀ x₀) < a := hx.2
-  -- the chart differential at `x` and its inverse
   set A : E →L[ℝ] E := mfderiv I 𝓘(ℝ, E) (extChartAt I x₀) x with hA
   set A' : E →L[ℝ] E := mfderiv 𝓘(ℝ, E) I (extChartAt I x₀).symm (extChartAt I x₀ x) with hA'
   have hxs : x ∈ (extChartAt I x₀).source := hx.1
@@ -311,7 +286,6 @@ theorem exists_nhds_expMap_partialHomeomorph (hr : 1 ≤ r) (x₀ : M) :
     have hcomp := mfderivWithin_extChartAt_symm_comp_mfderiv_extChartAt' (I := I) hxs
     rw [I.range_eq_univ, mfderivWithin_univ] at hcomp
     exact congrArg (fun T => T v) hcomp
-  -- the norm comparison
   have hnormA : ∀ v : E, g.inner x v v < ρ ^ 2 → ‖A v‖ < a := by
     intro v hv
     have hread := g.inner_eq_chartInner hxc v v
@@ -346,7 +320,6 @@ theorem exists_nhds_expMap_partialHomeomorph (hr : 1 ≤ r) (x₀ : M) :
         _ = c / 2 * a ^ 2 := by rw [hδ2, mul_comm]
     have hsq : ‖A v‖ ^ 2 < a ^ 2 := lt_of_mul_lt_mul_left hlt (by positivity)
     exact (pow_lt_pow_iff_left₀ (norm_nonneg _) ha0.le (by norm_num)).mp hsq
-  -- the slice of `S` over `x`
   have hsliceS : ∀ v : E, g.inner x v v < ρ ^ 2 →
       ((extChartAt I x₀ x, A v) : E × E) ∈ S := by
     intro v hv

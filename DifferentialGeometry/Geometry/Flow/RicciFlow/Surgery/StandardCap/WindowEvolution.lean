@@ -1,7 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.WindowCommonFlow
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.WindowDiscarding
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FirstCapDiscarding
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.PreparedCapCommonFlow
 
 set_option autoImplicit false
 noncomputable section
@@ -10,7 +8,7 @@ open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u uE uH uM
 
@@ -277,4 +275,4 @@ theorem exists_uniform_prepared_cap_evolution
     exact ⟨hc.1.trans (pow_le_pow_left₀ hPd.le (le_max_left Pd Ps) 2),
       hc.2.trans (le_max_left _ _)⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

@@ -9,7 +9,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Redu
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Filter Set MeasureTheory
 open CanonicalNeighborhood
@@ -96,7 +96,6 @@ theorem ancient_reducedVolume_upperSemicontinuousWithinAt_terminal
     ancient_reducedVolume_tendsto_terminal F hF htau p
   exact hcont.upperSemicontinuousWithinAt
 
-
 theorem ancient_reducedVolume_antitone
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F) (p : F.M) :
     AntitoneOn (intrinsicReducedVolume F.S 0 p) (Ioi 0) := by
@@ -122,5 +121,4 @@ theorem ancient_reducedVolume_antitone
   exact (ancient_reducedVolume_antitone_of_regular_base F hF p
     (T := T) hT) h₁ h₂ h₁₂
 
-
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

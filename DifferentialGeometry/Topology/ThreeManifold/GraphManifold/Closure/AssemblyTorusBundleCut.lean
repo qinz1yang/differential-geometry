@@ -4,42 +4,17 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Assembl
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.TorusMonodromy
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.CarrierDiffeomorphTransport
 
-/-!
-# Chapter-14 assembly, L3-cut: a torus bundle over the circle cut along one fibre
-
-Lane ASM-L3 (design `docs/geometrization/chapter14/design-fc39-fc42-assembly-20261004.md`, §0.7 and
-§3 L3; external draft (c) L3). The bundle is NOT cut by taking a closure of a preimage: it is pulled
-back to the closed interval `[0, 1]` of the base so that the two ends become two different fibre
-copies.
-
-* `exists_circleCut_of_boundary_eq_empty`: the cut map of a fibre bundle over the circle on a carrier
-  with empty boundary (B0 closed model, then `CircleFibre.exists_circleCut`, transported back).
-* The piece is the actual `T² × I = annulusCircleCarrier` (`productSet 2`), read through the polar
-  diffeomorphism `torusMonodromyPolarDiffeomorph : productSet 2 ≃ₘ T² × [0, 1]`; the fold is the cut
-  map on `T² × [0, 1]` (`torusCutPiece`).
-* Endpoint matching: the end `T² × {1}` is glued to `T² × {0}` by the monodromy `φ`,
-  `Ψ (z, 1) = Ψ (φ z, 0)`.
-* The self-seam is the cut map on `T² × (-1/10, 1/10)` (an affine strip chart), with source exactly
-  `signedCollarSource`; its two half collars are the outer collar (side `false`) and the inner collar
-  twisted by `φ⁻¹` (side `true`), with the B2-side equalities on all of `0 ≤ s < 1`.
-* `exists_selfSeam_cutData_of_torusBundle` (**L3-cut**, frozen): one piece, one self-seam, the piece
-  `annulusCircleCarrier`. No comparison with the mapping-torus carrier of
-  `Closure/TorusBundleRaw.lean:45–64` is made; the monodromy need not be isotopic to the identity.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert GC.GraphManifold Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.Assembly
-
-/-! ### The cut map on a carrier with empty boundary -/
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 theorem mem_interior_of_boundary_eq_empty {W : CompactCarrier.{u}}
     (hW : W.model.boundary W.Carrier = ∅) (x : W.Carrier) : x ∈ W.interior := by
@@ -47,7 +22,6 @@ theorem mem_interior_of_boundary_eq_empty {W : CompactCarrier.{u}}
   rw [← ModelWithCorners.compl_boundary, hW]
   exact Set.notMem_empty x
 
-/-- **Cut of a fibre bundle over the circle, on a carrier with empty boundary.** -/
 theorem exists_circleCut_of_boundary_eq_empty (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
     (hW : W.model.boundary W.Carrier = ∅) (p : W.Carrier → Circle)
     (hp : ContMDiff W.model (𝓡 1) ∞ p) (hsub : ∀ x, Surjective (mfderiv W.model (𝓡 1) p x))
@@ -116,10 +90,7 @@ theorem exists_circleCut_of_boundary_eq_empty (W : CompactCarrier.{u}) [Connecte
       change e.symm (d q) = e.symm (Ψ (q.1, a + b * q.2))
       rw [hdf]
 
-
-/-! ### The polar coordinates of the two collars of `T² × I` -/
-
-theorem halfPoint_val (s : ℝ) (hs : 0 ≤ s) : (halfPoint s hs).val 0 = s := rfl
+theorem halfPoint_val (s : ℝ) (hs : 0 ≤ s) : (halfSpacePoint s hs).val 0 = s := rfl
 
 theorem polar_outerCollar {p : Torus × EuclideanHalfSpace 1} (hp : p ∈ halfCollarSource) :
     (torusMonodromyPolarDiffeomorph.{u} (torusMonodromyOuterCollar p)).1 = p.1 ∧
@@ -160,8 +131,7 @@ theorem polar_innerCollar {p : Torus × EuclideanHalfSpace 1} (hp : p ∈ halfCo
     rw [hnorm]
     ring
 
-/-- The boundary of `T² × I` is the union of the two ends `T² × {0}` and `T² × {1}`. -/
-theorem productSet_two_isBoundaryPoint_iff {x : GC.Seifert.productSet.{u} 2} :
+theorem productSet_two_isBoundaryPoint_iff {x : DifferentialGeometry.Topology.ThreeManifold.Seifert.productSet.{u} 2} :
     (𝓡∂ 3).IsBoundaryPoint x ↔
       ((torusMonodromyPolarDiffeomorph.{u} x).2 : ℝ) = 0 ∨
         ((torusMonodromyPolarDiffeomorph.{u} x).2 : ℝ) = 1 := by
@@ -184,11 +154,6 @@ theorem productSet_two_isBoundaryPoint_iff {x : GC.Seifert.productSet.{u} 2} :
     · right
       linarith
 
-
-/-! ### The cut piece and the self-seam -/
-
-/-- A smooth map whose affine reparametrizations are partial diffeomorphisms on strips has
-bijective differential everywhere. -/
 theorem bijective_mfderiv_of_stripCharts {W : CompactCarrier.{u}} {Ψ : Torus × ℝ → W.Carrier}
     (hchart : ∀ a b u v : ℝ, 0 < b → b * (v - u) ≤ 1 →
       ∃ d : PartialDiffeomorph signedCollarModel W.model (Torus × ℝ) W.Carrier ∞,
@@ -209,14 +174,12 @@ theorem bijective_mfderiv_of_stripCharts {W : CompactCarrier.{u}} {Ψ : Torus ×
   rw [← hL]
   exact L.bijective
 
-/-- **The cut piece.** The actual `T² × I` (`annulusCircleCarrier`), folded into `W` by the cut map
-on `T² × [0, 1]`, read through the polar diffeomorphism. -/
 def torusCutPiece (W : CompactCarrier.{u}) (Ψ : Torus × ℝ → W.Carrier)
     (hΨ : ContMDiff signedCollarModel W.model ∞ Ψ)
     (hbij : ∀ q, Bijective (mfderiv signedCollarModel W.model Ψ q)) : PieceFold W where
-  Piece := GC.Seifert.productSet.{u} 2
-  charts := (inferInstance : ChartedSpace (EuclideanHalfSpace 3) (GC.Seifert.productSet.{u} 2))
-  manifold := (inferInstance : IsManifold (𝓡∂ 3) ∞ (GC.Seifert.productSet.{u} 2))
+  Piece := DifferentialGeometry.Topology.ThreeManifold.Seifert.productSet.{u} 2
+  charts := (inferInstance : ChartedSpace (EuclideanHalfSpace 3) (DifferentialGeometry.Topology.ThreeManifold.Seifert.productSet.{u} 2))
+  manifold := (inferInstance : IsManifold (𝓡∂ 3) ∞ (DifferentialGeometry.Topology.ThreeManifold.Seifert.productSet.{u} 2))
   compact := annulusCircleCarrier.{u}.compact
   connected := annulusCircleCarrier_connectedSpace
   map q := Ψ ((torusMonodromyPolarDiffeomorph.{u} q).1,
@@ -245,14 +208,13 @@ def torusCutPiece (W : CompactCarrier.{u}) (Ψ : Torus × ℝ → W.Carrier)
 theorem torusCutPiece_map (W : CompactCarrier.{u}) (Ψ : Torus × ℝ → W.Carrier)
     (hΨ : ContMDiff signedCollarModel W.model ∞ Ψ)
     (hbij : ∀ q, Bijective (mfderiv signedCollarModel W.model Ψ q))
-    (q : GC.Seifert.productSet.{u} 2) :
+    (q : DifferentialGeometry.Topology.ThreeManifold.Seifert.productSet.{u} 2) :
     (torusCutPiece W Ψ hΨ hbij).map q = Ψ ((torusMonodromyPolarDiffeomorph.{u} q).1,
       ((torusMonodromyPolarDiffeomorph.{u} q).2 : ℝ)) := rfl
 
-/-- The inner collar of `T² × I` twisted by `φ⁻¹`: the side-`true` half collar of the self-seam. -/
 def twistedInnerCollar (φ : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus) :
     PartialDiffeomorph halfCollarModel (𝓡∂ 3) (Torus × EuclideanHalfSpace 1)
-      (GC.Seifert.productSet.{u} 2) ∞ :=
+      (DifferentialGeometry.Topology.ThreeManifold.Seifert.productSet.{u} 2) ∞ :=
   (φ.symm.prodCongr (Diffeomorph.refl (𝓡∂ 1) (EuclideanHalfSpace 1) ∞)).toPartialDiffeomorph.trans
     torusMonodromyInnerCollar.{u}
 
@@ -268,12 +230,6 @@ theorem twistedInnerCollar_source (φ : Torus ≃ₘ⟮torusModel, torusModel⟯
   simp only [mem_univ, true_and]
   rfl
 
-
-/-! ### L3-cut -/
-
-/-- **L3-cut (torus bundle over the circle, cut at a fibre).** One piece, one self-seam, the
-piece an actual `T² × I` (`annulusCircleCarrier`); no comparison with the mapping-torus carrier
-of `Closure/TorusBundleRaw.lean:45–64`. -/
 theorem exists_selfSeam_cutData_of_torusBundle (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
     (hW : W.model.boundary W.Carrier = ∅) (p : W.Carrier → Circle)
     (hp : ContMDiff W.model (𝓡 1) ∞ p) (hsub : ∀ x, Surjective (mfderiv W.model (𝓡 1) p x))
@@ -297,16 +253,15 @@ theorem exists_selfSeam_cutData_of_torusBundle (W : CompactCarrier.{u}) [Connect
       target_interior := fun x _ => mem_interior_of_boundary_eq_empty hW x }
   let P := torusCutPiece W Ψ hΨ hbij
   let pol := torusMonodromyPolarDiffeomorph.{u}
-  have hmap (q : GC.Seifert.productSet.{u} 2) : P.map q = Ψ ((pol q).1, ((pol q).2 : ℝ)) := rfl
+  have hmap (q : DifferentialGeometry.Topology.ThreeManifold.Seifert.productSet.{u} 2) : P.map q = Ψ ((pol q).1, ((pol q).2 : ℝ)) := rfl
   let L : Bool → PartialDiffeomorph halfCollarModel (𝓡∂ 3) (Torus × EuclideanHalfSpace 1)
-      (GC.Seifert.productSet.{u} 2) ∞ :=
+      (DifferentialGeometry.Topology.ThreeManifold.Seifert.productSet.{u} 2) ∞ :=
     fun b => if b then twistedInnerCollar.{u} φ else torusMonodromyOuterCollar.{u}
   have hmem (t : Torus) {s : ℝ} (hs : 0 ≤ s) (hs1 : s < 1) :
-      (t, halfPoint s hs) ∈ halfCollarSource := hs1
+      (t, halfSpacePoint s hs) ∈ halfCollarSource := hs1
   have hzero (t : Torus) : (t, halfZero) ∈ halfCollarSource := hmem t le_rfl one_pos
-  -- the fold on the two half collars
   have hfold_false (t : Torus) {s : ℝ} (hs : 0 ≤ s) (hs1 : s < 1) :
-      P.map (torusMonodromyOuterCollar.{u} (t, halfPoint s hs)) = S.collar (t, s) := by
+      P.map (torusMonodromyOuterCollar.{u} (t, halfSpacePoint s hs)) = S.collar (t, s) := by
     obtain ⟨h1, h2⟩ := polar_outerCollar.{u} (hmem t hs hs1)
     rw [hmap]
     change Ψ ((pol _).1, ((pol _).2 : ℝ)) = d (t, s)
@@ -314,8 +269,8 @@ theorem exists_selfSeam_cutData_of_torusBundle (W : CompactCarrier.{u}) [Connect
     congr 2
     ring
   have hfold_true (t : Torus) {s : ℝ} (hs : 0 ≤ s) (hs1 : s < 1) :
-      P.map (twistedInnerCollar.{u} φ (t, halfPoint s hs)) = S.collar (t, -s) := by
-    obtain ⟨h1, h2⟩ := polar_innerCollar.{u} (p := (φ.symm t, halfPoint s hs)) (hmem _ hs hs1)
+      P.map (twistedInnerCollar.{u} φ (t, halfSpacePoint s hs)) = S.collar (t, -s) := by
+    obtain ⟨h1, h2⟩ := polar_innerCollar.{u} (p := (φ.symm t, halfSpacePoint s hs)) (hmem _ hs hs1)
     rw [hmap, twistedInnerCollar_apply]
     change Ψ ((pol _).1, ((pol _).2 : ℝ)) = d (t, -s)
     rw [h1, h2, hd, halfPoint_val, show (1 : ℝ) - s / 10 = -(s / 10) + 1 by ring, hper,
@@ -393,7 +348,7 @@ theorem exists_selfSeam_cutData_of_torusBundle (W : CompactCarrier.{u}) [Connect
       overlap := by
         intro j j' q q' hqq
         obtain rfl : j = j' := Subsingleton.elim _ _
-        have hseam (r : GC.Seifert.productSet.{u} 2) (hr1 : ((pol r).2 : ℝ) = 1) :
+        have hseam (r : DifferentialGeometry.Topology.ThreeManifold.Seifert.productSet.{u} 2) (hr1 : ((pol r).2 : ℝ) = 1) :
             P.map r = S.collar (φ (pol r).1, 0) := by
           rw [hmap]
           change Ψ ((pol r).1, ((pol r).2 : ℝ)) = d (φ (pol r).1, 0)
@@ -420,4 +375,4 @@ theorem exists_selfSeam_cutData_of_torusBundle (W : CompactCarrier.{u}) [Connect
   exact ⟨D, rfl, rfl, fun _ => rfl,
     fun _ => ⟨Diffeomorph.refl annulusCircleCarrier.{u}.model annulusCircleCarrier.{u}.Carrier ∞⟩⟩
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

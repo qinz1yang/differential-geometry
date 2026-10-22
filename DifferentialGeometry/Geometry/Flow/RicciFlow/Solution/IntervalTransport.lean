@@ -28,7 +28,7 @@ end RealTimeInterval
 
 end DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle
 open scoped Manifold ContDiff
@@ -40,8 +40,6 @@ variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [IsManifold I 1 M]
 variable [SigmaCompactSpace M] [T2Space M]
-
-
 
 section Interval
 
@@ -128,8 +126,6 @@ theorem parabolicInterval_eq_closedOpen
     rfl
 
 end Interval
-
-
 
 namespace SolutionOn
 
@@ -265,6 +261,6 @@ theorem isSolutionOn_paraSolution_cast_closedOpen
     (parabolicInterval_closedOpen_carrier_eq hab hR hτ)
     (parabolicInterval_closedOpen_regular_eq hab hR hτ)
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end

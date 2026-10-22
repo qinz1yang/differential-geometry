@@ -1,37 +1,16 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreSpec
 import DifferentialGeometry.Geometry.Collapse.Inhabitants.SmallBoundaryPackets
 
-/-!
-# BCG06 consumers: the original map and the double cusp `T² × [0, 240]` (lane BCG6-K)
-
-Concrete consumers of the BCG06 kernel (groups G1–G4a), review 65 M4 instance precision: the
-kernel is applied to the ORIGINAL boundary pairs `(u_b, v_b) = F_{∂,b} = P.block b` (the map
-`E = F_∂`, zero actual error) with POSITIVE tolerances `ε∂ = 10⁻⁷`, `c₃ = 10⁻⁶`.
-
-* `original_BI_BCG6K`, `original_BFM_BCG6K`, `original_BD_BCG6K`: the three premises for `E = F_∂`;
-  `chainBoundary_original_eq_BCG6K`: BCG7-COLLAR's `J_b ∘ F_∂` is the same pair, so the front of
-  `J_b ∘ F_∂` is the front of `P.block b`;
-* `original_cuspCore_labelled_product_BCG6K`, `original_frontier_cuspCore_BCG6K`: for every
-  collar packet with `ε ≤ 1/1000` and every component, the core of the original map is a labelled
-  `T² × [0, 1]` with relative frontier the front;
-* regression (review 65 M4): `exists_band_root_not_front_BCG6K` — there is a band point with
-  `u_b = 40` (the second root of `η ζ(η) = 40`, `η > 78`) that is NOT in the front: `H_b` is never
-  `{u = 40} ∩ band`;
-* `doubleCusp_boundaryGeometricOutput_BCG6K`: on the double cusp `T² × [0, 240]` (two ends, the
-  export packet of `exists_doubleCuspBoundaryExport`) both ends carry the labelled core and the
-  geometric output exists (the instance takes the product branch).
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Filter
 open scoped Manifold ContDiff Topology ENNReal
-open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold
   DifferentialGeometry.Analysis DifferentialGeometry.Geometry.Riemannian
   DifferentialGeometry.Topology.Manifold
-open GC.Seifert
+open DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -46,29 +25,24 @@ namespace BoundaryCollarPacket
 
 variable (P : BoundaryCollarPacket W g K A w₀ ε)
 
-/-- The first boundary coordinate of the original map, `u_b = (P.block b).1`. -/
 def originalBoundaryU_BCG6K (b : Fin P.cusp.count) (x : W.Carrier) : ℝ := (P.block b x).1
 
-/-- The marker of the original map, `v_b = (P.block b).2`. -/
 def originalBoundaryV_BCG6K (b : Fin P.cusp.count) (x : W.Carrier) : ℝ := (P.block b x).2
 
 theorem contMDiff_originalBoundaryU_BCG6K (b : Fin P.cusp.count) :
     ContMDiff W.model 𝓘(ℝ, ℝ) ∞ (P.originalBoundaryU_BCG6K b) :=
   contDiff_fst.contMDiff.comp (P.contMDiff_block b)
 
-/-- (BI) for `E = F_∂` at any positive tolerance. -/
 theorem original_BI_BCG6K {εd : ℝ} (hεd : 0 < εd) (b : Fin P.cusp.count) (x : W.Carrier) :
     |P.originalBoundaryU_BCG6K b x - (P.block b x).1| < εd ∧
       |P.originalBoundaryV_BCG6K b x - (P.block b x).2| < εd := by
   simp only [originalBoundaryU_BCG6K, originalBoundaryV_BCG6K, sub_self, abs_zero]
   exact ⟨hεd, hεd⟩
 
-/-- (BFM) for `E = F_∂`: the marker is `1` on `Safe_b`. -/
 theorem original_BFM_BCG6K (b : Fin P.cusp.count) :
     ∀ x ∈ P.safeBand_BAUGA b, P.originalBoundaryV_BCG6K b x = 1 :=
   fun _ hx => P.cutoff_eq_one_of_mem_safeBand_BAUGA b hx
 
-/-- (BD) for `E = F_∂`: near a band point with `38 ≤ η_b ≤ 42`, `u_b = η_b`. -/
 theorem original_BD_BCG6K {c₃ : ℝ} (hc₃ : 0 ≤ c₃) (b : Fin P.cusp.count) :
     ∀ x ∈ P.collarBand_BAUGA b, 38 ≤ P.height b x → P.height b x ≤ 42 →
       ∀ w : TangentSpace W.model x,
@@ -88,7 +62,6 @@ theorem original_BD_BCG6K {c₃ : ℝ} (hc₃ : 0 ≤ c₃) (b : Fin P.cusp.coun
   simp only [zero_apply, abs_zero]
   exact mul_nonneg hc₃ (Real.sqrt_nonneg _)
 
-/-- BCG7-COLLAR's `J_b ∘ F_∂` is the original pair. -/
 theorem chainBoundary_original_eq_BCG6K {ι : Type*}
     (Fint : W.Carrier → BlockSpace (fun _ : ι => ℝ²)) :
     chainBoundaryU_BCG6K (boundaryOriginalMap_BAUGA P Fint) = P.originalBoundaryU_BCG6K ∧
@@ -98,8 +71,6 @@ theorem chainBoundary_original_eq_BCG6K {ι : Type*}
       originalBoundaryV_BCG6K, boundaryOriginalMap_BAUGA,
       augmentedBoundaryCoord_boundaryAugmentedMap_BC7C]
 
-/-- **Consumer: the labelled core of the original map** for every collar packet with
-`ε ≤ 1/1000` and every component. -/
 theorem original_cuspCore_labelled_product_BCG6K (hε : ε ≤ 1 / 1000) (b : Fin P.cusp.count) :
     ∃ cs : ChartedSpace (EuclideanHalfSpace 3)
         (P.cuspCore_BCG6K b P.originalBoundaryU_BCG6K P.originalBoundaryV_BCG6K),
@@ -113,7 +84,7 @@ theorem original_cuspCore_labelled_product_BCG6K (hε : ε ≤ 1 / 1000) (b : Fi
         (𝓡∂ 3).IsBoundaryPoint y ↔ ((y : W.Carrier) ∈ P.cusp.component b ∨
           (y : W.Carrier) ∈
             P.cuspFront_BCG6K b P.originalBoundaryU_BCG6K P.originalBoundaryV_BCG6K)) ∧
-      ∃ D : Diffeomorph (torusModel.prod (𝓡∂ 1)) (𝓡∂ 3) (Torus × Icc (0 : ℝ) 1)
+      ∃ D : Diffeomorph (torusModel.prod (𝓡∂ 1)) (𝓡∂ 3) (Topology.Torus × Icc (0 : ℝ) 1)
           (P.cuspCore_BCG6K b P.originalBoundaryU_BCG6K P.originalBoundaryV_BCG6K) ∞,
         (∀ p, (D p : W.Carrier) ∈ P.cusp.component b ↔ (p.2 : ℝ) = 0) ∧
         ∀ p, (D p : W.Carrier) ∈
@@ -124,7 +95,6 @@ theorem original_cuspCore_labelled_product_BCG6K (hε : ε ≤ 1 / 1000) (b : Fi
     (P.original_BI_BCG6K (by norm_num) b) (P.original_BFM_BCG6K b)
     (P.original_BD_BCG6K (by norm_num) b)
 
-/-- **Consumer: the relative frontier of the original core** is the original front. -/
 theorem original_frontier_cuspCore_BCG6K (hε : ε ≤ 1 / 1000) (b : Fin P.cusp.count) :
     frontier (P.cuspCore_BCG6K b P.originalBoundaryU_BCG6K P.originalBoundaryV_BCG6K) =
       P.cuspFront_BCG6K b P.originalBoundaryU_BCG6K P.originalBoundaryV_BCG6K :=
@@ -133,13 +103,10 @@ theorem original_frontier_cuspCore_BCG6K (hε : ε ≤ 1 / 1000) (b : Fin P.cusp
     (P.original_BI_BCG6K (by norm_num) b) (P.original_BFM_BCG6K b)
     (P.original_BD_BCG6K (by norm_num) b)
 
-/-- **Regression (review 65 M4)**: the original map has a band point with `u_b = 40` that is
-not in the front (the second root of `η ζ(η) = 40`, between heights `79` and `91`), so the front
-is never `{u = 40} ∩ band`. -/
 theorem exists_band_root_not_front_BCG6K (b : Fin P.cusp.count) :
     ∃ x ∈ P.collarBand_BAUGA b, P.originalBoundaryU_BCG6K b x = 40 ∧
       x ∉ P.cuspFront_BCG6K b P.originalBoundaryU_BCG6K P.originalBoundaryV_BCG6K := by
-  obtain ⟨θ₀⟩ := (inferInstance : Nonempty Torus)
+  obtain ⟨θ₀⟩ := (inferInstance : Nonempty Topology.Torus)
   have hε1 := P.tolerance_le_one
   have hz : ∀ s : ℝ, 0 ≤ s → ((θ₀, halfSpaceOneLift s) : CuspHalfSpace).2.val 0 = s := by
     intro s hs
@@ -198,15 +165,10 @@ theorem exists_band_root_not_front_BCG6K (b : Fin P.cusp.count) :
 
 end BoundaryCollarPacket
 
-/-- The double cusp carrier is connected (as in `SmallBoundaryPackets`). -/
 local instance connectedSpace_annulusCircleCarrier_BCG6K :
     ConnectedSpace annulusCircleCarrier.{u}.Carrier :=
   connectedSpace_productSet (Or.inl rfl)
 
-/-- **Consumer on the double cusp `T² × [0, 240]`**: the export packet of the two-ended double
-cusp (`w₀ = 1/6408`, tolerance `1/1000`) carries, for both ends, the labelled core of the original
-map, and the BCG06 geometric output exists (no zero balls are involved; the instance takes the
-product branch of the packet's alternative). -/
 theorem doubleCusp_boundaryGeometricOutput_BCG6K (K : ℕ) (hK : 2 ≤ K) :
     ∃ a : ℝ, ∃ ha : 0 < a, ∃ A : ℝ → ℝ, (∀ w, 0 < A w) ∧
       ∃ P : BoundaryExportPacket annulusCircleCarrier.{u} (doubleCuspMetric.{u} a ha) K A

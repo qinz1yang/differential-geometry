@@ -1,14 +1,15 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialRoundFiniteDegree
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ReservedCanonical
+
 set_option autoImplicit false
 noncomputable section
 open Set MeasureTheory
 open scoped Manifold ContDiff ENNReal
-namespace GC.GeneralFlow
+namespace DifferentialGeometry.RicciFlow.Surgery
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
@@ -59,4 +60,4 @@ theorem degreeBoundCanonicalConsumer (ε C1 C2 : ℝ) (N : ℕ) (hN : 0 < N) :
   intro P g x W hc hcard r hr hcurv
   exact hball (ReservedCanonicalWitness.ofDegreeBound W hc N hcard) r hr hcurv
 
-end GC.GeneralFlow
+end DifferentialGeometry.RicciFlow.Surgery

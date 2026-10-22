@@ -2,45 +2,11 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Re
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.MovingEndpointSecondVariation
 import DifferentialGeometry.Geometry.Comparison.Variation.EndpointAccelerationChain
 
-/-!
-# S-CH11-FIX4 `PortC11P` port
-
-Module `Perelman.LGeometry.Action.Regularized.FiniteJointSecondVariation`.
-
-Source: donor file of the same relative path in the chapter-11 branch (ch11 HEAD a73e4bdbfd).
-Verbatim it does not elaborate against this tree (about 10 errors in
-`hasDerivAt_deriv_finiteJointAction_line`; first, `open scoped Topology` inside the namespace
-is read as `_root_.DifferentialGeometry.Topology`, so `𝓝` is unknown).
-Elaboration-level repairs:
-* `open scoped _root_.Topology` instead of `open scoped Topology` (namespace clash).
-* statement and `hconcl`: the bound variables of `HasDerivAt (fun u => deriv (fun z => ..) u)`
-  get the ascription `(u z : ℝ)`; unannotated, `z • ξ` is elaborated with `z : ℕ` and
-  `NontriviallyNormedField ℕ` fails (same elaborated statement).
-* `hend`: `have h : ContMDiff 𝓘(ℝ, ℝ) I (8 : ℕ) (fun u => beta i u r) := ...` (the constant `r`
-  of `contMDiff_const` was an unassigned metavariable).
-* `hline`: `hcont : Continuous (fun u : ℝ => u • ξ)` stated first, then `hcont.tendsto 0` (the
-  type ascription on the term did not stop `simp` from seeing `id • fun _ => ξ`).
-* `hjoinBeta`: `hline.eventually hjoin` for `hjoin.comp_tendsto hline` (`Filter.Eventually`
-  has no `comp_tendsto`; `Tendsto.eventually` is the same statement).
-* `hvelocityBeta`: `simpa only [beta, zero_smul, lVelocity] using ..` becomes
-  `simp only [beta]; rw [zero_smul]; have h := hvelocity i; simp only [lVelocity] at h; exact h`
-  (`zero_smul` cannot be a `simp` step inside the dependent `mfderiv` arguments; `rw` abstracts
-  all occurrences at once).
-* `hexpBeta`, `hboundary`: `simpa only [..] using e` becomes `have h := e; simp only [..] at h ⊢;
-  exact h` (the `simpa` closing check is reducible-only and sees the `TangentSpace`/`E` instance
-  paths as different; `exact` unifies at default transparency); `hexpBeta` also adds
-  `Function.comp_def`.
-* final step: `simpa only [index, beta, zero_smul] using hconcl` becomes
-  `have h := hconcl; simp only [index, beta] at h; rw [zero_smul] at h; exact h`.
-No statement, definition or proof idea is altered.  The module
-`Perelman.LGeometry.Action.Regularized.FiniteJointSecondVariation` is a shim re-exporting this file.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle Filter Set
 open DifferentialGeometry.Geometry.Curvature
@@ -59,11 +25,6 @@ variable {n : ℕ} {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [∀ i, ChartedSpace H (M i)] [∀ i, IsManifold I ∞ (M i)] [∀ i, T2Space (M i)]
   {D : Fin (n + 1) → RealTimeInterval}
 
-/-- Second variation of the actual finite joint action along a parameter line.
-Only the central curves satisfy the geodesic equation. Endpoint germs and the
-actual metric and velocity transmission cancel the internal acceleration terms;
-the terminal exponential germ cancels variation acceleration, without imposing
-zero final velocity on the central curve. -/
 theorem hasDerivAt_deriv_finiteJointAction_line
     (S : (i : Fin (n + 1)) → SolutionOn (I := I) (M := M i) (D i))
     (hS : ∀ i, IsSolutionOn (S i)) (T : ℝ)
@@ -201,4 +162,4 @@ theorem hasDerivAt_deriv_finiteJointAction_line
   rw [zero_smul] at h
   exact h
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

@@ -10,7 +10,7 @@ open Set Manifold
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable {H : ObservedHistory.{u}} {i : Fin H.eventCount}
@@ -88,4 +88,4 @@ theorem NormalizedNeck.connectedSpace_historical_footprint
     (interior K) hc (fun x hx => htrace x (interior_subset hx))
   exact isConnected_iff_connectedSpace.mp hpre
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

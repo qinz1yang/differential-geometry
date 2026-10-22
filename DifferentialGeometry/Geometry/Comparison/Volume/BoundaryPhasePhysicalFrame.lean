@@ -2,11 +2,6 @@ import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPhaseRadialFrame
 import DifferentialGeometry.Geometry.Comparison.Variation.JacobiReparam
 import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.SmoothSpray
 
-/-!
-Actual native phase flow and its angular Jacobi fields retain their equations in physical time.
-Literal affine time transport derives velocities, smooth bundles and covariant derivatives.
--/
-
 set_option autoImplicit false
 
 noncomputable section

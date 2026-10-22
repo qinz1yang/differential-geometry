@@ -9,7 +9,7 @@ noncomputable section
 open Filter Set TopologicalSpace
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open Geometry.Curvature CheegerGromovCompactness
 open Surgery.Topology
@@ -221,4 +221,4 @@ theorem exists_subsequence_compatible_metric_limits_below_controlled_radius
   rw [hφ]
   exact (hcompat j x v w).symm
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

@@ -54,5 +54,4 @@ theorem hasCompactSupport_diffQuot_of_hasCompactSupport
       h_translate.sub hv
     exact h_diff.smul_left
 
-
 end DifferentialGeometry.Analysis.Sobolev

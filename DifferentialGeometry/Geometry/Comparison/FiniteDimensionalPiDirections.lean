@@ -7,7 +7,7 @@ open Set Metric Filter Topology
 
 namespace DifferentialGeometry.Geometry.Comparison.Toponogov
 
-open GC.MetricGeometry
+open DifferentialGeometry.MetricGeometry
 
 theorem compact_pi_geodesic_directions_of_local_comparison_and_dimH
     {X : Type*} [m : MetricSpace X] [CompleteSpace X]

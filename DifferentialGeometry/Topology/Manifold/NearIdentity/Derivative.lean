@@ -117,6 +117,5 @@ theorem hlocHinj_of_chartNeumann
   exact ⟨hloc, Coordinates.injOn_of_writtenInExtChart (I := I₀) (J := I₀)
     x₀ hUsub hinjChart⟩
 
-
 end CheegerGromovCompactness
 end DifferentialGeometry

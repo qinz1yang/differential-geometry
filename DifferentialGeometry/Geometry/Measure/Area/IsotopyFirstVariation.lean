@@ -107,10 +107,6 @@ private theorem hasDerivAt_pullback_gramCoefficient
       g.inner (F (t, z)) (P (0, v) (t, z)) (P (0, w) (t, z))
     rw [Diffeomorph.pullbackMetric_inner, hPcomp, hPcomp])
 
-/-- The actual first Gram area variation of the supplied ambient isotopy is
-its tangential covariant trace in the original independent coordinate frame.
-The same initial velocity is used at every ambient point. No normality,
-conformality, or minimality is assumed. -/
 theorem diskMapGramMetricVariationDensity_pullback_eq_tangentTrace
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (Φ : ℝ → Diffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) M M ∞)

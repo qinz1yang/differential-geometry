@@ -1,30 +1,14 @@
 import DifferentialGeometry.Geometry.Collapse.BoundarySequenceSupplyV3
 import DifferentialGeometry.Geometry.Collapse.Inhabitants.DoubleCuspStandingSequenceInstApplications
 
-/-!
-# Instance evidence for the per-sequence boundary supply (lane FC39-BQ3)
-
-External review 54, §4 and §7 (dispositions rows 4, 7): the boundary supply is re-accepted when
-the wiring AND an unconditional instance are committed. Here FC39-BQ3 G3's proved supply
-(`boundarySupplyV3_holds_BQ3`) is applied to BDRY-INST's double-cusp standing sequence
-(`exists_doubleCusp_standing_sequence_ratio_INST`, two boundary components per member, ONE `A`
-before `δ⋆`) at the supply's own `δ⋆`: the analytic supply package exists on that ACTUAL
-sequence, and at a register of its strategy T3B-R's export packets exist on the universe-`0`
-models of all members of a tail, with `packet.cusp = B₀`. No counterfactual hypothesis.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-/-- **The boundary supply on an actual sequence** (review 54 §4, §7): for `K ≥ 10`, one `A > 0`,
-the supply's early data `D`, BDRY-INST's double-cusp standing sequence at `D.δStar`, the analytic
-supply package on it, a register of its strategy and a tail on which T3B-R's export packets exist
-on the models of the members, with `packet.cusp = B₀`. -/
 theorem exists_boundarySupply_doubleCusp_BQ3 (K : ℕ) (hK : 10 ≤ K) :
     ∃ A : ℝ → ℝ, (∀ w, 0 < A w) ∧ ∃ D : BoundaryEarlyData,
       ∃ (W : ℕ → CompactCarrier.{0}) (_ : ∀ n, ConnectedSpace (W n).Carrier)

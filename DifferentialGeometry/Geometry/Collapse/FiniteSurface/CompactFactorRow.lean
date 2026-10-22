@@ -2,23 +2,6 @@ import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.OrientedSp
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceOrientationNoncompact
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceFactor
 
-/-!
-# LFR16: eventual ballwise bounds and a compact factor (the row)
-
-Chapter 13, row LFR16 (`lem:collapse-finite-compact-factor`, A:26159), the three-dimensional
-oriented case. Sources: complete connected smooth oriented 3-manifolds with the basepoint volume
-bound, EVENTUAL ballwise curvature-derivative bounds of orders `0..K` (`K ≥ 4`), expanding-ball
-sectional lower bounds `-ηᵢ → 0`, and normalized `(1, δᵢ)`-splittings `Φᵢ` (`δᵢ → 0`) whose
-residual factors have diameter `≤ D`. Along ONE subsequence, the SAME oriented finite limit
-`(N, G, q, jᵢ, oN)` (LFR14's conclusions, orientation preserved eventually by the actual maps)
-has `sec_G ≥ 0`, an exact line splitting `e : N ≃ᵢ ℝ × W` with `W` compact of diameter `≤ D`
-tracked by the actual maps, and its zero factor `Z = t⁻¹(0)` is a compact connected boundaryless
-`C^K` surface of diameter `≤ D` with nonnegatively curved `C^{K-1}` induced metric and `C^K`
-product map (`surfaceFactor_of_finite_limit`), ORIENTED on a compatible smooth carrier by `oN`
-and the ordered normal factor `∂_t` (`surfaceFactor_oriented_smoothCarrier`):
-`exists_finite_model_compact_surface_factor`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -30,7 +13,7 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.ExactSplitting
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.MetricSmoothing
-open DifferentialGeometry.Integral.Measure GC.MetricGeometry
+open DifferentialGeometry.Integral.Measure DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Topology DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Topology.Manifold
 
@@ -47,7 +30,6 @@ local instance nezero_finrank_euclidean_three_row16_F7LFR11c :
 
 universe u w
 
-/-- **LFR16 (row), three-dimensional oriented case.** -/
 theorem exists_finite_model_compact_surface_factor
     (K : ℕ) (hK : 4 ≤ K) {r v : ℝ} (hr : 0 < r) (hv : 0 < v)
     (A : ℝ → ℝ)

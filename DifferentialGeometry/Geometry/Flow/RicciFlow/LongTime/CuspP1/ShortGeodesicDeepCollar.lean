@@ -5,15 +5,13 @@ import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Maps
 
 set_option autoImplicit false
 noncomputable section
-open Set Function Filter Manifold GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
-  DifferentialGeometry.Topology GC.GraphManifold
+open Set Function Filter Manifold DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
+  DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 universe u
-namespace GC.LongTime.CuspP1
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 open DifferentialGeometry.Topology.Manifold in
-/-- Reflection of the half collar: `(t, s) ↦ (t, b - s)` (clamped away from `0` outside
-`s < 1`), landing in the cusp half-space. -/
 def reflect_CPA2 (b : ℝ) (q : Torus × EuclideanHalfSpace 1) : CuspHalfSpace :=
   (q.1, halfSpaceOneLift (max (b - q.2.val 0) (b - 1)))
 
@@ -71,7 +69,6 @@ section Collar
 
 variable (hclosed : ∀ i, IsClosed (range (T.cuspMap i))) {b : ℝ} (hb : 2 ≤ b)
 
-/-- The point of the deeper core at depth `b - s` of the `i`-th cusp (clamped). -/
 def collarPoint_CPA2 (i : Fin T.count) (q : Torus × EuclideanHalfSpace 1) : deepSet_CPA2 T b :=
   ⟨T.cuspMap i (reflect_CPA2 b q), by
     apply mem_deepSet_cuspMap_CPA2 T (by linarith) i
@@ -82,12 +79,10 @@ def collarPoint_CPA2 (i : Fin T.count) (q : Torus × EuclideanHalfSpace 1) : dee
       have : (0 : ℝ) ≤ q.2.val 0 := q.2.2
       linarith⟩
 
-/-- Inverse of the collar: coordinates of a point of the deeper core inside the `i`-th cusp. -/
 def collarInv_CPA2 (i : Fin T.count) (p : deepSet_CPA2 T b) : Torus × EuclideanHalfSpace 1 :=
   (((cuspChart_CPA2 T i).symm p.val).1,
     DifferentialGeometry.Topology.Manifold.halfSpaceOneLift (b - cuspHeight_CPA2 T i p.val))
 
-/-- Target of the collar. -/
 def collarTarget_CPA2 (i : Fin T.count) : Set (deepSet_CPA2 T b) :=
   {p | p.val ∈ cuspW_CPA2 T i ∧ b - 1 < cuspHeight_CPA2 T i p.val}
 
@@ -219,7 +214,6 @@ theorem isOpen_collarTarget_CPA2 (i : Fin T.count) : IsOpen (collarTarget_CPA2 (
       (isOpen_cuspW_CPA2 T i) isOpen_Ioi
   exact h1.preimage continuous_subtype_val
 
-/-- The half collar of the `i`-th boundary torus of the deeper core. -/
 def deepCollar_CPA2 (i : Fin T.count) :
     PartialDiffeomorph halfCollarModel (deepCarrier_CPA2 T hclosed hb).model
       (Torus × EuclideanHalfSpace 1) (deepCarrier_CPA2 T hclosed hb).Carrier ∞ where
@@ -258,7 +252,6 @@ theorem collar_zero_isBoundaryPoint_CPA2 (i : Fin T.count) (t : Torus) :
   rw [this, lam_eq_CPA2 hb1]
   ring
 
-/-- The boundary tori of the deeper core. -/
 def deepBoundary_CPA2 : BoundaryTori (deepCarrier_CPA2 T hclosed hb) T.count where
   collar := deepCollar_CPA2 T hclosed hb
   source_eq := fun _ => rfl
@@ -272,4 +265,4 @@ def deepBoundary_CPA2 : BoundaryTori (deepCarrier_CPA2 T hclosed hb) T.count whe
 
 end Collar
 
-end GC.LongTime.CuspP1
+end DifferentialGeometry.RicciFlow.LongTime

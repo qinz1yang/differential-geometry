@@ -10,7 +10,7 @@ noncomputable section
 open Bundle Manifold Set Metric Module
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private abbrev CapE3 := EuclideanSpace ℝ (Fin 3)
 private abbrev CapE4 := EuclideanSpace ℝ (Fin 4)
@@ -472,4 +472,4 @@ theorem standardNeckCapping_cap_isSmoothEmbedding :
         (M := Sphere 3) (M' := Sphere 3))
         (standardNeckCapFun_isSmoothEmbedding true)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

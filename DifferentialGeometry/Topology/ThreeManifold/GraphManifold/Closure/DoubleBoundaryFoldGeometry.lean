@@ -1,23 +1,17 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.BoundaryReversalFoldTransport
-
-/-!
-The same two boundary quotients give three whole physical maps into the final carrier.
-Each map is smooth and preserves the actual orientation through its complete differential.
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.BoundaryReversalFoldTransport
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold GC.Seifert
-open GC.Endpoint.CompactCarrier
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry.Topology.ThreeManifold.CompactCarrier
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 theorem doubleBoundaryFold_comp_positive {A B C : CompactCarrier.{u}}
     {f : B.Carrier → C.Carrier} {g : A.Carrier → B.Carrier}
@@ -150,4 +144,4 @@ theorem doubleBoundaryMiddleMap_positive : IsOrientedFold MiddleFold :=
 theorem doubleBoundaryRightMap_positive : IsOrientedFold RightFold :=
   doubleFoldRight_positive N K1 Q hN hK1 T2 hcut2
 
-end GC.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

@@ -1,18 +1,9 @@
 import DifferentialGeometry.Geometry.Metric.ReferenceNormComparison
 
-/-!
-# CH12-S76 G3a: uniform reference-norm comparison
-
-`uniform_comparison_S76` is `exists_tensor_bound_on_open` of `Metric/ReferenceNormComparison.lean`
-(private there; existing file untouched) copied with its proof, the quantifier order changed
-so that the constant `C` depends only on `(k, A, D)` (the proof's `C` never used the metrics),
-and with the order-0 jet hypothesis dropped (`hjet` is only used for `1 ≤ i`).
--/
-
 set_option autoImplicit false
 noncomputable section
 open Set Bundle DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor.Coordinates
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff ENNReal BigOperators
@@ -146,6 +137,5 @@ theorem uniform_comparison_S76 (k : ℕ) (A D : ℝ) (hA : 1 ≤ A) (hD : 0 ≤ 
       _ ≤ _ := mul_le_mul_of_nonneg_right (by exact_mod_cast hj) (by positivity)
   simp only [one_mul] at hf
   exact hf.trans (by dsimp [C]; nlinarith [hbase j hj, mul_le_mul_of_nonneg_left hsum hCr])
-
 
 end DifferentialGeometry.Geometry.Metric

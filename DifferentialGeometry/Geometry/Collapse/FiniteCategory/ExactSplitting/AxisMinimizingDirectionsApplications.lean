@@ -1,18 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.AxisMinimizingDirections
 
-/-!
-# Consumers of R1a and R1 (lane LFR28-R12)
-
-* `expMap_axisDirection_endpoint` (from R1a): the minimizing geodesic from `x` to the axis
-  `e⁻¹{snd = z₀}` ends at the point `e⁻¹(t_x, z₀)` of the time slice of `x` (the foot point is the
-  orthogonal projection).
-* `inner_mfderiv_axisMinimizingDirection` (from R1, with the product pull-back `Θ^*G = dt² + κ`):
-  against a minimizing direction `v` to the axis, every lifted vector `dΘ(a, w)` pairs as
-  `κ(w, u)` for a `κ`-minimizing direction `u` from `s` to `s₀`; in particular the time direction
-  `dΘ(1, 0)` is `G`-orthogonal to `v` (the shape of the model gradient clause of LFR28.4 for
-  `Δ · F_S ∘ (Θ⁻¹ ·).2`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -28,8 +15,6 @@ attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddC
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 
-/-- **The foot point on the axis is in the time slice.** For a minimizing direction `v` from `x` to
-the axis `e⁻¹{snd = z₀}`, `exp_x(d(x, axis) v) = e⁻¹(t_x, z₀)`. -/
 theorem expMap_axisDirection_endpoint {N W : Type} [MetricSpace N] [ChartedSpace E3 N]
     [IsManifold 𝓘(ℝ, E3) ∞ N] [CompleteSpace N]
     [RiemannianBundle (fun x : N => TangentSpace 𝓘(ℝ, E3) x)]
@@ -50,10 +35,6 @@ theorem expMap_axisDirection_endpoint {N W : Type} [MetricSpace N] [ChartedSpace
   rw [e.apply_symm_apply]
   exact congrArg (WithLp.toLp 2) (Prod.ext hfst hsnd)
 
-/-- **Pairing with a minimizing direction to the axis.** With `Θ^*G = dt² + κ`, for every
-`G`-minimizing direction `v` from `Θ(t, s)` (`s ≠ s₀`) to the axis `e⁻¹{snd = ψ s₀}` there is a
-`κ`-minimizing direction `u` from `s` to `s₀` with `G(dΘ(a, w), v) = κ(w, u)` for all `(a, w)`; in
-particular `G(dΘ(1, 0), v) = 0`. -/
 theorem inner_mfderiv_axisMinimizingDirection {N W S : Type} [MetricSpace N]
     [ChartedSpace E3 N] [IsManifold 𝓘(ℝ, E3) ∞ N] [CompleteSpace N]
     [RiemannianBundle (fun x : N => TangentSpace 𝓘(ℝ, E3) x)]

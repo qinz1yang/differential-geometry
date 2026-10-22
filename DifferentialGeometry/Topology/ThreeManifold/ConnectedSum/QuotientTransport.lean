@@ -447,7 +447,6 @@ theorem homeomorphOfClosedBallTwoAgreement_seamMap (x : Seam) :
 
 end DifferentialGeometry.Topology.ConnectedSumQuotient
 
-
 namespace DifferentialGeometry.Topology.ConnectedSumQuotient
 
 universe u

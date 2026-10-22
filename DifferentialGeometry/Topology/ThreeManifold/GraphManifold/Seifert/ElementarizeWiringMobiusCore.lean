@@ -1,40 +1,15 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementarizeWiringComponent
 
-/-!
-# Planar and Möbius pieces of a core decomposition
-
-Lane P1X2 (P1 wiring, the Möbius branch).
-
-For a non-orientable base the core decomposition has planar pieces and Möbius pieces
-(`ElementaryBase.mobius`). A `MobiusCore D` records it in the form the wiring needs, with the two
-kinds of pieces as two separate families (`CorePieces`): planar bases `base j` (`j : PI`) and Möbius
-bases `mob m` (`m : MI`) embedded in the core of `D`, the sides `(Σ j, Fin (kind j)) ⊕ MI` (a
-Möbius base has one boundary circle), the cuts as bicollars of the base `B` lying above level 0,
-the cut sides and the bottom sides (level-0 bicollars) with their collar formulas, and the overlap
-on the cut circles. This is `PlanarCore` with Möbius pieces allowed.
-
-As for `PlanarCore`: the pieces embed into the interior of `B` (`isSmoothEmbedding_ιP`,
-`isSmoothEmbedding_ιM`), the points of height `ℓ = level 0` are exactly the zero sections of the
-bottom sides, each on exactly one (`exists_bottom_of_level`, `bottom_unique`), every side carries
-a bicollar of `B` with a lifted flow (`exists_sideData`; cuts get `cutLift`, bottom sides
-`bottomLift`), MD5's `exists_syncedPiece` gives the synchronised planar piece maps
-(`exists_planarPieceMap`), and a synchronised Möbius piece map
-`χ : mobiusBundleCarrier → U` comes from the frozen hypothesis `hMD5` of tier T4
-(`exists_mobiusPieceMap`). The frozen text of `hMD5` writes the model of `mobiusBundleCarrier` as
-`𝓡∂ 3`; the two instances at the top (the charts and the manifold structure of
-`mobiusBundleSet`, which are those of `mobiusBundleCarrier` by definition) let it elaborate.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 open Set Function Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 instance : ChartedSpace (EuclideanHalfSpace 3) mobiusBundleCarrier.{u}.Carrier :=
   inferInstanceAs (ChartedSpace (EuclideanHalfSpace 3) mobiusBundleSet.{u})
@@ -150,10 +125,10 @@ structure MobiusCore {B : CompactSurface.{u}} (D : BaseMorseData B) where
   cutSide : Fin cutCount → Bool → pieces.Side
   cutSide_injective : Function.Injective (Function.uncurry cutSide)
   cutSide_collar : ∀ c b, ∃ σ : Circle ≃ₘ⟮𝓡 1, 𝓡 1⟯ Circle, ∀ t s (hs : 0 ≤ s), s < 1 →
-    pieces.sidePt (cutSide c b) (t, halfPoint s hs) = cut c (σ t, if b then s else -s)
+    pieces.sidePt (cutSide c b) (t, halfSpacePoint s hs) = cut c (σ t, if b then s else -s)
   bottom_collar : ∀ w, (∀ c b, cutSide c b ≠ w) → ∃ (x₀ : B.Carrier)
     (hx₀ : D.f x₀ = D.level 0) (σ : Circle ≃ₘ⟮𝓡 1, 𝓡 1⟯ Circle), ∀ t s (hs : 0 ≤ s), s < 1 →
-      pieces.sidePt w (t, halfPoint s hs) = Classical.choose (D.exists_levelBicollar 0 hx₀) (σ t, s)
+      pieces.sidePt w (t, halfSpacePoint s hs) = Classical.choose (D.exists_levelBicollar 0 hx₀) (σ t, s)
   overlap : ∀ y y' : pieces.Pt, pieces.piece y ≠ pieces.piece y' → pieces.pt y = pieces.pt y' →
     ∃ c t, (pieces.pt y).val = cut c (t, 0)
 
@@ -195,7 +170,7 @@ def bottomSigma (w : P.pieces.Side) (h : P.IsBottom w) : Circle ≃ₘ⟮𝓡 1,
 
 theorem bottomSigma_spec (w : P.pieces.Side) (h : P.IsBottom w) (t : Circle) (s : ℝ)
     (hs : 0 ≤ s) (hs1 : s < 1) :
-    P.pieces.sidePt w (t, halfPoint s hs) = P.bottomBicollar w h (P.bottomSigma w h t, s) :=
+    P.pieces.sidePt w (t, halfSpacePoint s hs) = P.bottomBicollar w h (P.bottomSigma w h t, s) :=
   (P.bottom_collar w h).choose_spec.choose_spec.choose_spec t s hs hs1
 
 def cutSigma (c : Fin P.cutCount) (b : Bool) : Circle ≃ₘ⟮𝓡 1, 𝓡 1⟯ Circle :=
@@ -203,13 +178,13 @@ def cutSigma (c : Fin P.cutCount) (b : Bool) : Circle ≃ₘ⟮𝓡 1, 𝓡 1⟯
 
 theorem cutSigma_spec (c : Fin P.cutCount) (b : Bool) (t : Circle) (s : ℝ) (hs : 0 ≤ s)
     (hs1 : s < 1) :
-    P.pieces.sidePt (P.cutSide c b) (t, halfPoint s hs) =
+    P.pieces.sidePt (P.cutSide c b) (t, halfSpacePoint s hs) =
       P.cut c (P.cutSigma c b t, if b then s else -s) :=
   (P.cutSide_collar c b).choose_spec t s hs hs1
 
 theorem cutSide_collar_eq {c : Fin P.cutCount} {b : Bool} {w : P.pieces.Side}
     (h : P.cutSide c b = w) (t : Circle) (s : ℝ) (hs : 0 ≤ s) (hs1 : s < 1) :
-    P.pieces.sidePt w (t, halfPoint s hs) = P.cut c (P.cutSigma c b t, if b then s else -s) := by
+    P.pieces.sidePt w (t, halfSpacePoint s hs) = P.cut c (P.cutSigma c b t, if b then s else -s) := by
   rw [← h]
   exact P.cutSigma_spec c b t s hs hs1
 
@@ -217,12 +192,12 @@ theorem level_lt_of_not_isBottom {w : P.pieces.Side} (h : ¬ P.IsBottom w) (t : 
     D.level 0 < D.f (P.pieces.sidePt w (t, halfZero)) := by
   simp only [IsBottom, not_forall, not_not] at h
   obtain ⟨c, b, hcb⟩ := h
-  rw [show halfZero = halfPoint 0 le_rfl from rfl, P.cutSide_collar_eq hcb t 0 le_rfl one_pos]
+  rw [show halfZero = halfSpacePoint 0 le_rfl from rfl, P.cutSide_collar_eq hcb t 0 le_rfl one_pos]
   exact P.cut_level c _ _ (by cases b <;> norm_num) (by cases b <;> norm_num)
 
 theorem level_bottom {w : P.pieces.Side} (h : P.IsBottom w) (t : Circle) :
     D.f (P.pieces.sidePt w (t, halfZero)) = D.level 0 := by
-  rw [show halfZero = halfPoint 0 le_rfl from rfl, P.bottomSigma_spec w h t 0 le_rfl one_pos,
+  rw [show halfZero = halfSpacePoint 0 le_rfl from rfl, P.bottomSigma_spec w h t 0 le_rfl one_pos,
     (P.bottomBicollar_spec w h).2.2.1 _ 0 (by norm_num) (by norm_num), mul_zero, add_zero]
 
 def zeroSec (w : P.pieces.Side) : Set B.Carrier := range fun t => P.pieces.sidePt w (t, halfZero)
@@ -235,7 +210,7 @@ theorem zeroSec_eq {w : P.pieces.Side} (h : P.IsBottom w) :
     exact ⟨P.bottomSigma w h t, (P.bottomSigma_spec w h t 0 le_rfl one_pos).symm⟩
   · rintro ⟨θ, rfl⟩
     refine ⟨(P.bottomSigma w h).symm θ, ?_⟩
-    change P.pieces.sidePt w ((P.bottomSigma w h).symm θ, halfPoint 0 le_rfl) = _
+    change P.pieces.sidePt w ((P.bottomSigma w h).symm θ, halfSpacePoint 0 le_rfl) = _
     rw [P.bottomSigma_spec w h _ 0 le_rfl one_pos, Diffeomorph.apply_symm_apply]
 
 theorem zeroSec_eq_cut {c : Fin P.cutCount} {b : Bool} {w : P.pieces.Side}
@@ -244,12 +219,12 @@ theorem zeroSec_eq_cut {c : Fin P.cutCount} {b : Bool} {w : P.pieces.Side}
   constructor
   · rintro ⟨t, rfl⟩
     refine ⟨P.cutSigma c b t, ?_⟩
-    change P.cut c (P.cutSigma c b t, 0) = P.pieces.sidePt w (t, halfPoint 0 le_rfl)
+    change P.cut c (P.cutSigma c b t, 0) = P.pieces.sidePt w (t, halfSpacePoint 0 le_rfl)
     rw [P.cutSide_collar_eq h t 0 le_rfl one_pos]
     cases b <;> simp
   · rintro ⟨θ, rfl⟩
     refine ⟨(P.cutSigma c b).symm θ, ?_⟩
-    change P.pieces.sidePt w ((P.cutSigma c b).symm θ, halfPoint 0 le_rfl) = P.cut c (θ, 0)
+    change P.pieces.sidePt w ((P.cutSigma c b).symm θ, halfSpacePoint 0 le_rfl) = P.cut c (θ, 0)
     rw [P.cutSide_collar_eq h _ 0 le_rfl one_pos, Diffeomorph.apply_symm_apply]
     cases b <;> simp
 
@@ -354,7 +329,7 @@ theorem exists_sideData (w : P.pieces.Side) :
       (Circle × ℝ) F.base.Carrier ∞) (_ : cB.source = {p | -1 < p.2 ∧ p.2 < 1}) (b : Bool)
       (σ : Circle ≃ₘ⟮𝓡 1, 𝓡 1⟯ Circle) (L : LiftedBicollar F cB),
       (∀ t s (hs : 0 ≤ s), s < 1 →
-        P.pieces.sidePt w (t, halfPoint s hs) = cB (σ t, if b then s else -s)) ∧
+        P.pieces.sidePt w (t, halfSpacePoint s hs) = cB (σ t, if b then s else -s)) ∧
       (∀ c b', P.cutSide c b' = w → b = b' ∧ L.flow = (cutLift F P c).flow) ∧
       ∀ h : P.IsBottom w, b = true ∧ L.flow = (bottomLift F P w h).flow := by
   by_cases h : P.IsBottom w
@@ -385,11 +360,11 @@ theorem exists_planarPieceMap (j : P.pieces.PI) :
       range Φ = F.projection ⁻¹' range (P.pieces.ιP j) ∧
       ∃ δ > 0, (∀ (l : Fin (P.pieces.kind j)) (c : Fin P.cutCount) (b : Bool),
           P.cutSide c b = .inl ⟨j, l⟩ →
-          ∀ t v s (hs : 0 ≤ s), s < δ → Φ ((P.pieces.base j).collar l (t, halfPoint s hs), v) =
+          ∀ t v s (hs : 0 ≤ s), s < δ → Φ ((P.pieces.base j).collar l (t, halfSpacePoint s hs), v) =
             (cutLift F P c).flow (if b then s else -s)
               (Φ ((P.pieces.base j).collar l (t, halfZero), v))) ∧
         ∀ (l : Fin (P.pieces.kind j)) (h : P.IsBottom (.inl ⟨j, l⟩)) t v s (hs : 0 ≤ s), s < δ →
-          Φ ((P.pieces.base j).collar l (t, halfPoint s hs), v) =
+          Φ ((P.pieces.base j).collar l (t, halfSpacePoint s hs), v) =
             (bottomLift F P _ h).flow s (Φ ((P.pieces.base j).collar l (t, halfZero), v)) := by
   classical
   choose cB hcB b σ L hcol hcut hbot using fun l : Fin (P.pieces.kind j) =>
@@ -414,7 +389,7 @@ theorem exists_mobiusPieceMap
         F.base.Carrier ∞)
       (_hc : c.source = {p | -1 < p.2 ∧ p.2 < 1}) (b : Bool) (σ : Circle ≃ₘ⟮𝓡 1, 𝓡 1⟯ Circle)
       (_hcol : ∀ t s (hs : 0 ≤ s), s < 1 →
-        ι (M.collar (t, halfPoint s hs)) = c (σ t, if b then s else -s))
+        ι (M.collar (t, halfSpacePoint s hs)) = c (σ t, if b then s else -s))
       (_hint : ∀ q, (SurfaceModel.model F.base.kind).IsInteriorPoint (ι q))
       (L : LiftedBicollar F c),
       ∃ χ : mobiusBundleCarrier.{u}.Carrier → U, ContMDiff (𝓡∂ 3) C.model ∞ (fun q => (χ q).val) ∧
@@ -423,7 +398,7 @@ theorem exists_mobiusPieceMap
         range χ = F.projection ⁻¹' range ι ∧
         range (fun t => χ (mobiusExternalCollar (t, halfZero))) =
           F.projection ⁻¹' range (fun θ => c (θ, 0)) ∧
-        ∃ δ > 0, ∀ t s (hs : 0 ≤ s), s < δ → χ (mobiusExternalCollar (t, halfPoint s hs)) =
+        ∃ δ > 0, ∀ t s (hs : 0 ≤ s), s < δ → χ (mobiusExternalCollar (t, halfSpacePoint s hs)) =
           L.flow (if b then s else -s) (χ (mobiusExternalCollar (t, halfZero))))
     (m : P.pieces.MI) :
     ∃ χ : mobiusBundleCarrier.{u}.Carrier → U, ContMDiff (𝓡∂ 3) C.model ∞ (fun q => (χ q).val) ∧
@@ -433,10 +408,10 @@ theorem exists_mobiusPieceMap
       range (fun t => χ (mobiusExternalCollar (t, halfZero))) =
         F.projection ⁻¹' P.zeroSec (.inr m) ∧
       ∃ δ > 0, (∀ (c : Fin P.cutCount) (b : Bool), P.cutSide c b = .inr m →
-          ∀ t s (hs : 0 ≤ s), s < δ → χ (mobiusExternalCollar (t, halfPoint s hs)) =
+          ∀ t s (hs : 0 ≤ s), s < δ → χ (mobiusExternalCollar (t, halfSpacePoint s hs)) =
             (cutLift F P c).flow (if b then s else -s) (χ (mobiusExternalCollar (t, halfZero)))) ∧
         ∀ (h : P.IsBottom (.inr m)) t s (hs : 0 ≤ s), s < δ →
-          χ (mobiusExternalCollar (t, halfPoint s hs)) =
+          χ (mobiusExternalCollar (t, halfSpacePoint s hs)) =
             (bottomLift F P _ h).flow s (χ (mobiusExternalCollar (t, halfZero))) := by
   obtain ⟨cB, hcB, b, σ, L, hcol, hcut, hbot⟩ := exists_sideData F P (.inr m)
   obtain ⟨χ, hχs, hχi, hχb, hχr, hχz, δ, hδ, hχsync⟩ := hMD5 F (P.pieces.mob m)
@@ -446,12 +421,12 @@ theorem exists_mobiusPieceMap
     constructor
     · rintro ⟨t, rfl⟩
       refine ⟨σ t, ?_⟩
-      change cB (σ t, 0) = P.pieces.sidePt (.inr m) (t, halfPoint 0 le_rfl)
+      change cB (σ t, 0) = P.pieces.sidePt (.inr m) (t, halfSpacePoint 0 le_rfl)
       rw [hcol t 0 le_rfl one_pos]
       cases b <;> simp
     · rintro ⟨θ, rfl⟩
       refine ⟨σ.symm θ, ?_⟩
-      change P.pieces.sidePt (.inr m) (σ.symm θ, halfPoint 0 le_rfl) = _
+      change P.pieces.sidePt (.inr m) (σ.symm θ, halfSpacePoint 0 le_rfl) = _
       rw [hcol _ 0 le_rfl one_pos, Diffeomorph.apply_symm_apply]
       cases b <;> simp
   refine ⟨χ, hχs, hχi, hχb, hχr, hz ▸ hχz, δ, hδ, fun c b' hcb t s hs hs1 => ?_,
@@ -466,4 +441,4 @@ end Lift
 
 end MobiusCore
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

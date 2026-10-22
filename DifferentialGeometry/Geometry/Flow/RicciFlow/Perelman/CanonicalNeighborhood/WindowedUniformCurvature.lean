@@ -6,10 +6,10 @@ noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Tensor0SBundle
 
 universe u
@@ -106,7 +106,6 @@ theorem exists_uniform_windowed_source_scalar_bounds :
   rw [← mul_assoc, mul_inv_cancel₀ W.scalar_pos.ne', one_mul] at hm
   simpa only [mul_comm] using hm
 
-
 theorem exists_windowed_curvature_radius_lower_bound_of_scalar_tendsto_atTop
     {r : ℝ} (hr : 0 ≤ r) :
     ∃ epsStar : ℝ, 0 < epsStar ∧
@@ -173,6 +172,6 @@ theorem exists_windowed_scalar_mul_sq_distance_limit_lower_bound {r : ℝ} (hr :
     r ^ 2 ≤ (Real.sqrt Q * d) ^ 2 := pow_le_pow_left₀ hr hmul 2
     _ = Q * d ^ 2 := by rw [mul_pow, Real.sq_sqrt hQ.le]
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 end

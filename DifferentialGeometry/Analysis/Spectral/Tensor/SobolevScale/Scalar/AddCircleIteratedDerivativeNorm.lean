@@ -288,7 +288,6 @@ theorem tendstoUniformlyOn_of_tensorHsInclusion_of_iteratedParameterDerivativeHs
     exists_norm_piLp_le_max_of_iteratedParameterDerivativeHs (ι := ι) g n m
   exact tendstoUniformlyOn_of_fixed_graph_estimate J D W₀ W hC hbound hJ hD
 
-
 end AddCircle
 
 end

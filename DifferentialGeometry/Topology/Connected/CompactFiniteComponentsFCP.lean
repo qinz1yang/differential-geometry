@@ -6,34 +6,6 @@ import Mathlib.Topology.OpenPartialHomeomorph.Basic
 import Mathlib.Topology.OpenPartialHomeomorph.Continuity
 import Mathlib.Analysis.Normed.Module.Convex
 
-/-!
-# A compact set with open components has a finite list of components (FDC04, "all the lists are
-finite")
-
-Lane S-FINCOMP, group G1 (suffix `_FCP`). Blueprint `master207B.tex`, FDC04 (B:7367-7435): "compact
-manifold bases have finitely many components, so all the lists are finite". Mathlib has the space
-statement (`[LocallyConnectedSpace α] [CompactSpace α] : Finite (ConnectedComponents α)`, from
-`finite_of_compact_of_discrete`); this module gives the SET forms the chapter needs.
-
-* `finite_connectedComponents_of_isOpen_connectedComponent_FCP`: a compact space whose connected
-  components are open has finitely many (the weakest hypothesis, strictly weaker than local
-  connectedness).
-* `finite_connectedComponents_of_isCompact_FCP`: set form, `s` compact and
-  `connectedComponentIn s x ∈ 𝓝[s] x` for `x ∈ s`.
-* `finite_connectedComponents_of_isCompact_locallyConnected_FCP`: the Mathlib instance in set form
-  (`LocallyConnectedSpace s`).
-* `exists_finite_components_of_isCompact_FCP` (and the local-connectedness form): the finite LIST
-  `B : Fin m → Set X` of pairwise disjoint compact connected, relatively clopen components with
-  `s = ⋃ i, B i` and `B i = connectedComponentIn s x` for `x ∈ B i`.
-* `locallyConnectedSpace_of_forall_exists_preconnected_FCP`: the set-level criterion for
-  `LocallyConnectedSpace s` (preconnected neighbourhoods of `x` in `s`, inside every neighbourhood
-  of `x` in `X`) used to verify the hypothesis on concrete regions.
-* `finite_connectedComponents_of_image_FCP` / `finite_connectedComponents_image_iff_FCP`: a compact
-  `s` with a continuous map `f` to a Hausdorff space with connected fibres on `s` has as many
-  components as `f '' s` (circle bundle `M₃ → C₁`: the components of `M₃` are the preimages of the
-  components of `C₁`).
--/
-
 set_option autoImplicit false
 
 open Set Function Filter Topology
@@ -42,15 +14,12 @@ namespace DifferentialGeometry.Topology
 
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 
-/-- A compact space whose connected components are open has finitely many connected components. -/
 theorem finite_connectedComponents_of_isOpen_connectedComponent_FCP [CompactSpace X]
     (h : ∀ x : X, IsOpen (connectedComponent x)) : Finite (ConnectedComponents X) := by
   have : DiscreteTopology (ConnectedComponents X) :=
     ConnectedComponents.discreteTopology_iff.mpr h
   exact finite_of_compact_of_discrete
 
-/-- The component of `x` in the subtype `s`, seen in `s`, is open as soon as
-`connectedComponentIn s y` is a neighbourhood of `y` within `s` for every `y ∈ s`. -/
 theorem isOpen_connectedComponent_subtype_of_mem_nhdsWithin_FCP {s : Set X}
     (h : ∀ x ∈ s, connectedComponentIn s x ∈ 𝓝[s] x) (x : s) :
     IsOpen (connectedComponent x) := by
@@ -61,25 +30,17 @@ theorem isOpen_connectedComponent_subtype_of_mem_nhdsWithin_FCP {s : Set X}
   have hy' : connectedComponent y ∈ 𝓝 y := mem_nhds_subtype_iff_nhdsWithin.mpr hmem
   rwa [connectedComponent_eq hy]
 
-/-- **Set form** of the finiteness: a compact set `s` such that `connectedComponentIn s x` is a
-neighbourhood of `x` within `s` for every `x ∈ s` has finitely many connected components. -/
 theorem finite_connectedComponents_of_isCompact_FCP {s : Set X} (hs : IsCompact s)
     (h : ∀ x ∈ s, connectedComponentIn s x ∈ 𝓝[s] x) : Finite (ConnectedComponents s) := by
   have : CompactSpace s := isCompact_iff_compactSpace.mp hs
   exact finite_connectedComponents_of_isOpen_connectedComponent_FCP
     (isOpen_connectedComponent_subtype_of_mem_nhdsWithin_FCP h)
 
-/-- Mathlib's instance (`LocallyConnectedSpace` and `CompactSpace` give finitely many components)
-in set form. -/
 theorem finite_connectedComponents_of_isCompact_locallyConnected_FCP {s : Set X}
     (hs : IsCompact s) [LocallyConnectedSpace s] : Finite (ConnectedComponents s) := by
   have : CompactSpace s := isCompact_iff_compactSpace.mp hs
   infer_instance
 
-/-- **The finite list of components** (the shape of the FDC04 lists): for a compact set `s` whose
-components are neighbourhoods within `s`, finitely many pairwise disjoint compact connected sets
-`B 0, …, B (m-1)`, each relatively clopen in `s` and equal to `connectedComponentIn s x` at each
-of its points, with union `s`. -/
 theorem exists_finite_components_of_isCompact_FCP {s : Set X} (hs : IsCompact s)
     (h : ∀ x ∈ s, connectedComponentIn s x ∈ 𝓝[s] x) :
     ∃ (m : ℕ) (B : Fin m → Set X), (∀ i, IsCompact (B i)) ∧ (∀ i, IsConnected (B i)) ∧
@@ -135,8 +96,6 @@ theorem exists_finite_components_of_isCompact_FCP {s : Set X} (hs : IsCompact s)
       exact ⟨⟨x, hx⟩, mem_connectedComponent, rfl⟩
     · exact iUnion_subset hBs
 
-/-- The finite list of components of a compact, locally connected set (Mathlib's instance in the
-list shape). -/
 theorem exists_finite_components_of_isCompact_locallyConnected_FCP {s : Set X}
     (hs : IsCompact s) [LocallyConnectedSpace s] :
     ∃ (m : ℕ) (B : Fin m → Set X), (∀ i, IsCompact (B i)) ∧ (∀ i, IsConnected (B i)) ∧
@@ -148,10 +107,6 @@ theorem exists_finite_components_of_isCompact_locallyConnected_FCP {s : Set X}
     exact mem_nhds_subtype_iff_nhdsWithin.mp
       ((isOpen_connectedComponent (x := (⟨x, hx⟩ : s))).mem_nhds mem_connectedComponent)
 
-/-- **Set-level criterion for local connectedness of a subset**: if every `x ∈ s` has, inside
-every neighbourhood `U` of `x` in `X`, a preconnected neighbourhood of `x` within `s`, then the
-subtype `s` is locally connected. (For a region cut out by inequalities this is the statement that
-the region is locally a convex corner, checked chart by chart.) -/
 theorem locallyConnectedSpace_of_forall_exists_preconnected_FCP {s : Set X}
     (h : ∀ x ∈ s, ∀ U ∈ 𝓝 x, ∃ V : Set X, V ∈ 𝓝[s] x ∧ IsPreconnected V ∧ V ⊆ s ∩ U) :
     LocallyConnectedSpace s := by
@@ -167,11 +122,6 @@ theorem locallyConnectedSpace_of_forall_exists_preconnected_FCP {s : Set X}
   rw [← Topology.IsInducing.subtypeVal.isPreconnected_image, himg]
   exact hVc
 
-/-- **Components of a compact set versus components of a continuous image with connected
-fibres** (circle bundle `M₃ → C₁`): for `s` compact, `f` continuous on `s` into a Hausdorff space,
-with `s ∩ f⁻¹{y}` connected for every `y ∈ f '' s`, the induced map from the components of `s` to
-those of `f '' s` is bijective; in particular `s` has finitely many components as soon as
-`f '' s` has. -/
 theorem finite_connectedComponents_of_image_FCP [T2Space Y] {s : Set X} (hs : IsCompact s)
     {f : X → Y} (hf : ContinuousOn f s) (hfib : ∀ y ∈ f '' s, IsConnected (s ∩ f ⁻¹' {y}))
     (himg : Finite (ConnectedComponents (f '' s))) : Finite (ConnectedComponents s) := by
@@ -198,7 +148,6 @@ theorem finite_connectedComponents_of_image_FCP [T2Space Y] {s : Set X} (hs : Is
       Topology.IsInducing.subtypeVal.isPreconnected_image.mp h1.isPreconnected⟩
   exact Finite.of_injective _ (hco.connectedComponentsMap_bijective hfibg).1
 
-/-- Converse direction (a continuous surjection has at most as many components as its source). -/
 theorem finite_connectedComponents_image_of_finite_FCP {s : Set X} {f : X → Y}
     (hf : ContinuousOn f s) (hs : Finite (ConnectedComponents s)) :
     Finite (ConnectedComponents (f '' s)) := by
@@ -210,10 +159,6 @@ theorem finite_connectedComponents_image_of_finite_FCP {s : Set X} {f : X → Y}
     exact ⟨⟨x, hx⟩, rfl⟩
   exact Finite.of_surjective _ (Continuous.connectedComponentsMap_surjective hg hgs)
 
-/-- **A set that is locally a convex corner is locally connected.** If every `p ∈ s` lies in the
-source of an open partial homeomorphism `e` to a real normed space with
-`e '' (s ∩ e.source) = K ∩ e.target` for a convex set `K` (half space, quadrant, a whole chart:
-the local models of a manifold with corners), then the subtype `s` is locally connected. -/
 theorem locallyConnectedSpace_of_convex_charts_FCP {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] {s : Set X}
     (h : ∀ p ∈ s, ∃ e : OpenPartialHomeomorph X E, p ∈ e.source ∧
@@ -258,8 +203,6 @@ theorem locallyConnectedSpace_of_convex_charts_FCP {E : Type*} [NormedAddCommGro
   · rintro _ ⟨z, hz, rfl⟩
     exact ⟨hVs z hz, (hbU z hz.2).1⟩
 
-/-- **The finite list of components of a compact set that is locally a convex corner** (compact
-manifold with corners; the shape of the FDC04 lists). -/
 theorem exists_finite_components_of_convex_charts_FCP {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] {s : Set X} (hs : IsCompact s)
     (h : ∀ p ∈ s, ∃ e : OpenPartialHomeomorph X E, p ∈ e.source ∧

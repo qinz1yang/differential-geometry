@@ -16,7 +16,7 @@ noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology BigOperators
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open DifferentialGeometry.CheegerGromovCompactness CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Connection
@@ -56,7 +56,6 @@ theorem ancient_redLength_time_deriv_add_laplacian_lower_test_of_regular_base
     exact hK t (by simpa only [hF.carrier_eq, mem_Iic] using ht.2.trans hT.le) y
 
 end RegularBase
-
 
 section Ancient
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
@@ -158,7 +157,6 @@ private theorem reducedLengthHeatOperatorInChart_continuousOn (a : F.M) :
   · refine continuousOn_finsetSum _ fun i _ => continuousOn_finsetSum _ fun j _ => ?_
     refine (hA i j).mul (ContinuousOn.sub (by dsimp only [Z]; fun_prop) ?_)
     exact continuousOn_finsetSum _ fun k _ => (hC i j k).mul (by dsimp only [Z]; fun_prop)
-
 
 theorem ancient_redLength_time_deriv_add_laplacian_lower_test_in_chart
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F) {tau : ℝ} (htau : 0 < tau)
@@ -395,4 +393,4 @@ theorem ancient_redLength_conjugate_heat_lower_test_in_chart
     hgrad] at hh
 
 end Ancient
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

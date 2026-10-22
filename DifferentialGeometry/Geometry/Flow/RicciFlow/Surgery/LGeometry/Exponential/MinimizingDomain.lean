@@ -9,7 +9,7 @@ open Set MeasureTheory
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -281,4 +281,4 @@ theorem exists_reducedVolume_eq_lintegral_image_historyMinDomain :
 
 end RetainedCoreHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

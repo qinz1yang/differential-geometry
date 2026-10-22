@@ -13,9 +13,6 @@ open scoped Topology ContDiff Manifold Interval
 
 namespace DifferentialGeometry.Geometry
 
-/-- The two original graph germs give a punctured equation for the literal
-root-height difference. All coefficient fields are defined from the same root
-height before the two germs are used; no equation is an input. -/
 theorem chartLeadingPlaneProjection_root_pair_height_difference
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] {M : Type*} [TopologicalSpace M]
@@ -246,7 +243,6 @@ theorem chartLeadingPlaneProjection_root_pair_height_difference
     funext t
     simp only [BaseJ, hheight₁, hheight₂, hgrad₁, hgrad₂]
     rfl
-  -- This is equality on EVERY jet, not just equality on the integration segment.
   have hBasePhi : BasePhi (P w) = PhiRoot zeta w := by
     funext j
     simp only [BasePhi, hsecond]
@@ -260,8 +256,6 @@ theorem chartLeadingPlaneProjection_root_pair_height_difference
     rfl
   have hbaseglobal : Analysis.planarScalarOperator (fun _ => A1 w)
       (fun _ => betaRoot zeta w) (fun _ => cRoot zeta w) f (P w) = 0 := by
-    -- The hypothesis and the goal are two spellings of the same linearized equation: unfold
-    -- both definitionally into the raw graph spelling, where they agree syntactically.
     dsimp only [P, c, F, proj, X, A, G, Y, V, Q, BaseBeta, BaseC, BasePhi, BaseJ, f, h₁, h₂,
       dirs, duals, theta, Phi, Jet] at hbase
     simp only [A1, ← hheight₁, ← hgrad₁, ← hBaseBeta, ← hBaseC]

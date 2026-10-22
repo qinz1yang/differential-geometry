@@ -4,6 +4,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivati
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Regularity.Norm
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Maximal.Time
 import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
+
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Analysis.Parabolic
@@ -15,7 +16,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry.Tensor.Coordinates
 
@@ -38,7 +39,6 @@ theorem rmTowerCost_zero (d : Nat) :
   rw [hcard, hsq, hres]
   push_cast
   ring
-
 
 theorem rmTowerCost_zero_pos {d : Nat} (hd : d ≠ 0) :
     0 < rmTowerCost d 0 := by
@@ -448,4 +448,4 @@ theorem one_div_le_endpoint_sub_of_maximal_dim_three
 
 end DimensionThree
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

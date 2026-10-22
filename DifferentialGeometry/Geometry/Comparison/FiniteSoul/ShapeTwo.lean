@@ -1,28 +1,6 @@
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShapeLocal
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ExhaustionConsumers
 
-/-!
-# S-SHAPE2: compact totally convex sets with empty interior in a surface
-
-`totallyConvex_point_or_arc_or_closedGeodesic_dim_two` (frozen interface of the finite soul
-package, `build-logs/scratch/D-CMS/FiniteSoulInterfaces.lean`): a compact, nonempty, totally
-convex set with empty interior in a complete surface with a metric of class `C^{r+1}`, `r ≥ 2`,
-is a point, an injective unit geodesic arc, or a closed unit geodesic `Φ_ℓ p = p`, injective on
-`[0, ℓ)`. No curvature hypothesis is used.
-
-Route (review of the finite soul design, §5; no classification of compact 1-manifolds):
-* local collinearity (`ShapeLocal.lean`): near every point of `C` the chart preimage of `C` lies on
-  a line;
-* along a unit geodesic `γ` starting in `C`, the set `A = {t | γ [0, t] ⊆ C}` is a closed interval;
-  near each `γ t`, `t ∈ A`, the set `C` is the geodesic itself (interval filling); hence
-  `C = γ '' A` by connectedness;
-* a re-encounter `γ t₁ = γ t₂` (`t₁ ≠ t₂` in `A`) has equal velocities: opposite velocities would
-  give a zero velocity at the midpoint (`geodesicFlow_ne_neg_of_unit`, reversal of the flow), so it
-  is a phase-space period;
-* an unbounded `A` forces a re-encounter (compactness), a bounded one is an injective arc; with a
-  period, the least return time `ℓ ≥ ρ` is a period and `γ` is injective on `[0, ℓ)`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -46,7 +24,6 @@ variable {r : ℕ∞}
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M] [CompleteSpace M] in
-/-- A unit vector is nonzero. -/
 theorem ne_zero_of_inner_self_eq_one
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     {z : M} {ξ : E} (h : g.inner z ξ ξ = 1) : ξ ≠ 0 := by
@@ -56,9 +33,6 @@ theorem ne_zero_of_inner_self_eq_one
   norm_num at h1
 
 omit [NeZero (Module.finrank ℝ E)] in
-/-- **No opposite-direction re-encounter.** Along a unit geodesic of a complete finite metric,
-the state at time `t₂` is never the state at time `t₁` with reversed velocity: the midpoint
-would have zero velocity. -/
 theorem geodesicFlow_ne_neg_of_unit
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -99,10 +73,6 @@ theorem geodesicFlow_ne_neg_of_unit
     (g.inner_geodesicFlow_eq hr1 p (t₁ + h) (hmem p _)).trans hp
   exact ne_zero_of_inner_self_eq_one g hunit hzero
 
-/-- **S-SHAPE2.** A compact, nonempty, totally convex set with empty interior in a complete
-surface is a point, an injective unit geodesic arc, or a closed unit geodesic of least period
-`ℓ` (injective on `[0, ℓ)`). Verbatim frozen interface; `[SigmaCompactSpace M]` of the interface
-file is not needed. -/
 theorem totallyConvex_point_or_arc_or_closedGeodesic_dim_two
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -128,7 +98,6 @@ theorem totallyConvex_point_or_arc_or_closedGeodesic_dim_two
       g.geodesicFlow (g.geodesicFlow Q s) t = g.geodesicFlow Q (s + t) := fun Q s t =>
     (g.geodesicFlow_add hr1 (hmem Q s) (hmem Q (s + t))).symm
   have hCcl : IsClosed C := hCc.isClosed
-  /- local data: one radius `ρ` on `C` -/
   obtain ⟨ρ, hρ, hch⟩ :=
     exists_radius_not_linearIndependent_dim_two g hr hnorm hdim hCc hconv hint
   have hloc : ∀ z ∈ C, ∀ v w : E, g.inner z v v < ρ ^ 2 → g.inner z w w < ρ ^ 2 →
@@ -154,7 +123,6 @@ theorem totallyConvex_point_or_arc_or_closedGeodesic_dim_two
     obtain ⟨e, hsrc, -, hexp, hdist, -⟩ := hch z hz
     have hv' : v ∈ e.source := by rw [hsrc]; exact hv
     rw [← (hexp v hv').2]; exact hdist v hv'
-  /- the point case -/
   by_cases hsing : ∃ x, C = {x}
   · exact Or.inl hsing
   right
@@ -163,7 +131,6 @@ theorem totallyConvex_point_or_arc_or_closedGeodesic_dim_two
     by_contra hcon
     push Not at hcon
     exact hsing ⟨x, Set.eq_singleton_iff_unique_mem.2 ⟨hx, hcon⟩⟩
-  /- a unit geodesic starting in `C` -/
   obtain ⟨u, hu, -, -, hmemC⟩ := hconv.exists_unit_segment_mem hr hnorm hx hy
   set a₀ : ℝ := dist x y with ha₀def
   have ha₀ : 0 < a₀ := dist_pos.2 (Ne.symm hyx)
@@ -190,7 +157,6 @@ theorem totallyConvex_point_or_arc_or_closedGeodesic_dim_two
     have h := hmemC s hs
     rw [hflow] at h
     exact h
-  /- the time set `A = {t | γ [0, t] ⊆ C}` -/
   set A : Set ℝ := {t | ∀ μ ∈ Icc (0 : ℝ) 1, γ (μ * t) ∈ C} with hAdef
   have hAiff : ∀ t, t ∈ A ↔ ∀ s ∈ uIcc 0 t, γ s ∈ C := by
     intro t
@@ -257,7 +223,6 @@ theorem totallyConvex_point_or_arc_or_closedGeodesic_dim_two
       have hs3 : min (ρ / 2) t ≤ t := min_le_right _ _
       refine ⟨-min (ρ / 2) t, neg_ne_zero.2 hs1.ne', by rw [neg_sq]; nlinarith only [hs1, hs2, hρ], ?_⟩
       exact hAconn t ht _ (by rw [uIcc_of_le ht0.le]; exact ⟨by linarith only [hs3], by linarith only [hs1.le]⟩)
-  /- velocity lemma: at `t ∈ A`, chart vectors with image in `C` are multiples of `γ' t` -/
   have hvel : ∀ t ∈ A, ∀ v : E, g.inner (γ t) v v < ρ ^ 2 →
       g.expMap (⟨γ t, v⟩ : TangentBundle I M) ∈ C →
       ∃ c : ℝ, v = c • V t := by
@@ -278,7 +243,6 @@ theorem totallyConvex_point_or_arc_or_closedGeodesic_dim_two
     push Not at hdep
     obtain ⟨a, ha⟩ := hdep
     exact ⟨a * s, by rw [← ha, smul_smul]⟩
-  /- interval filling -/
   have hIF : ∀ t ∈ A, ∀ y ∈ C, dist (γ t) y < ρ →
       ∃ c : ℝ, c ^ 2 < ρ ^ 2 ∧ t + c ∈ A ∧ γ (t + c) = y := by
     intro t ht y hy hdist
@@ -313,7 +277,6 @@ theorem totallyConvex_point_or_arc_or_closedGeodesic_dim_two
         rw [hc, smul_smul, hexpc, div_mul_cancel₀ _ hc0, add_sub_cancel] at h
         exact h
     · rw [← hexpc, ← hc]; exact hvy
-  /- connectedness: `C = γ '' A` -/
   have hCsub : C ⊆ γ '' A := by
     set O : Set M := ⋃ t ∈ A, ball (γ t) (ρ / 2) with hOdef
     have hOopen : IsOpen O := isOpen_biUnion fun t _ => isOpen_ball
@@ -338,7 +301,6 @@ theorem totallyConvex_point_or_arc_or_closedGeodesic_dim_two
     obtain ⟨c, -, hcA, hcz⟩ := hIF t ht z hz (by rw [dist_comm]; linarith only [hzt, hρ])
     exact ⟨t + c, hcA, hcz⟩
   have hCeq : C = γ '' A := hCsub.antisymm (by rintro _ ⟨t, ht, rfl⟩; exact hAγ t ht)
-  /- re-encounters are phase-space periods -/
   have hmid := geodesicFlow_ne_neg_of_unit g hr hnorm hp₀
   have hRE : ∀ t₁ ∈ A, ∀ t₂ ∈ A, γ t₁ = γ t₂ →
       g.geodesicFlow p₀ t₁ = g.geodesicFlow p₀ t₂ := by
@@ -380,7 +342,7 @@ theorem totallyConvex_point_or_arc_or_closedGeodesic_dim_two
       apply hmid t₁ t₂
       exact h2.trans (congrArg (fun w : E => (⟨P₁.proj, w⟩ : TangentBundle I M)) hξ)
   by_cases hrep : ∃ t₁ ∈ A, ∃ t₂ ∈ A, t₁ ≠ t₂ ∧ γ t₁ = γ t₂
-  · /- the closed geodesic -/
+  ·
     right
     obtain ⟨a, ha, b, hb, hab, hγab⟩ : ∃ a ∈ A, ∃ b ∈ A, a < b ∧ γ a = γ b := by
       obtain ⟨t₁, ht₁, t₂, ht₂, hne, heq⟩ := hrep
@@ -427,7 +389,6 @@ theorem totallyConvex_point_or_arc_or_closedGeodesic_dim_two
       apply Subset.antisymm
       · rw [hCeq]; exact image_subset_range _ _
       · rintro _ ⟨s, rfl⟩; exact hall s
-    -- small return times are excluded by the normal chart at `x`
     have hlow : ∀ τ : ℝ, 0 < τ → τ < ρ → γ τ ≠ γ 0 := by
       intro τ hτ0 hτρ heq
       have hτ2 : g.inner x (τ • u) (τ • u) < ρ ^ 2 := by
@@ -474,7 +435,7 @@ theorem totallyConvex_point_or_arc_or_closedGeodesic_dim_two
     rcases lt_or_gt_of_ne hne with h | h
     · exact hno t₁ t₂ ht₁.1 h ht₂.2 heq
     · exact hno t₂ t₁ ht₂.1 h ht₁.2 heq.symm
-  · /- the injective arc -/
+  ·
     left
     push Not at hrep
     have hinjA : InjOn γ A := by

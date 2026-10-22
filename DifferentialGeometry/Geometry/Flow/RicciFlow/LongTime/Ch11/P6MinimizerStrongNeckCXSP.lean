@@ -3,35 +3,14 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurv
 
 set_option autoImplicit false
 
-/-!
-# CX-SPINE: the selected witness is a neck on a two-sided scalar gap
-
-The cap branch of `SpatialCanonicalWitness.nonempty_spatialNeck_of_minimizing_segment`
-does not use `SpatialCanonicalAlternative.cap.deep`. Here that field rules out the cap
-alternative itself. Its fixed bound is `10000 / sqrt R(center)`; it has no C1/C2 factor.
-
-Exact source steps:
-* `Geometry/Neck/SpatialMinimizer.lean:20-81`: a minimizing segment with endpoints outside
-  a cap core cannot reach outside the boundary neck's axial [-50,50] band.
-* `Perelman/CanonicalNeighborhood/NeckRegionBall.lean:156`: that band is within
-  `(50+6)*sqrt(1+eps)/sqrt R(boundary)` of its center.
-* `Geometry/Neck/SpatialChart.lean:193`: on the band, R(center) ≤ 2 R(boundary).
-* `Perelman/CanonicalNeighborhood/SpatialCanonicalWitness.lean:94-96`: cap depth is
-  `10000/sqrt R(center)`, and the boundary neck center belongs to the cap tube.
-
-The numerical contradiction is 10000*sqrt R(boundary) ≤ 112*sqrt R(center), whereas
-R(center) ≤ 2 R(boundary). Fixed eps ≤ coneAccuracy pays every smallness requirement.
-No adjustment of Gamma.epsilon via pBase.modelAccuracy is being made.
--/
-
 noncomputable section
 
 open Set Bundle
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 variable {M : Type*} [TopologicalSpace M] [T2Space M]
   [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
@@ -102,7 +81,6 @@ private theorem cone_accuracy_lt_twenty_thousandth_CXSP :
 
 variable [SigmaCompactSpace M] {C1 C2 : ℝ} {x : M}
 
-/-- The same supplied witness must be a neck, so its S16 full-neck implication applies. -/
 theorem SpatialCanonicalWitness.alternative_eq_neck_of_minimizing_scalar_gaps_CXSP
     (W : SpatialCanonicalWitness g eps C1 C2 x)
     (hW : W.capTubeHasNeckChart eps) (heps : eps ≤ coneAccuracy)
@@ -182,7 +160,6 @@ theorem SpatialCanonicalWitness.alternative_eq_neck_of_minimizing_scalar_gaps_CX
         ENNReal.ofReal (112 / Real.sqrt (metricScalarAt g v)) := by
       exact hbound.trans (ENNReal.ofReal_le_ofReal
         (div_le_div_of_nonneg_right (by nlinarith) (Real.sqrt_nonneg _)))
-    -- The finite ofReal upper bound justifies conversion to metricDistance.
     have hdist : metricDistance g x v ≤ 112 / Real.sqrt (metricScalarAt g v) := by
       rw [metricDistance, riemannianEDistOf_comm g x v]
       exact ENNReal.toReal_le_of_le_ofReal
@@ -197,6 +174,6 @@ theorem SpatialCanonicalWitness.alternative_eq_neck_of_minimizing_scalar_gaps_CX
       (mul_nonneg (by norm_num) (Real.sqrt_nonneg _)) hmul
     nlinarith [nk.Q_pos, Real.sq_sqrt nk.Q_pos.le, Real.sq_sqrt W.Q_pos.le]
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 end

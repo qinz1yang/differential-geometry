@@ -4,18 +4,6 @@ import Mathlib.Analysis.Complex.Basic
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.Calculus.FDeriv.Analytic
 
-/-!
-# F4-a（`_F4A`）G5（= lead 的 G3′）：一变量接触阶（D-R-AN1-4(4)，F4-b 平面路线的核心零件）
-
-两条正则解析弧在共同图坐标 `y = h₁(x)`、`y = h₂(x)` 下：不共芽 ⇒ `h₁ - h₂ = x^m a(x)`，`a(0) ≠ 0` ⇒ 交点孤立 /
-有限接触阶——全归结为**一变量解析零点阶**。
-
-* `contact_order_of_analytic_graphs_F4A`：核心引理（Mathlib `exists_eventuallyEq_pow_smul_nonzero_iff`）。
-* `analytic_arc_graph_F4A`：解析正则弧（切向分量导数 `≠ 0`）局部写成沿 `ê` 的图
-  `γ (σ x) = γ 0 + (x + i h x) ê`，`σ`、`h` 解析（Mathlib 一变量解析反函数 `analyticAt_localInverse`）。
-* **`analytic_arcs_contact_dichotomy_F4A`**：两条共基点解析弧要么共芽，要么在基点附近只交于基点。
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -25,8 +13,6 @@ open scoped Topology
 
 namespace DifferentialGeometry.Geometry
 
-/-- 一变量接触阶：两个在 `x₀` 解析的图函数 `h₁ h₂`，若 `h₁ - h₂` 在 `x₀` 附近不恒为 `0`，则
-`h₁ - h₂ = (x - x₀)^m a(x)`，`a` 解析且 `a x₀ ≠ 0`；特别地 `x₀` 是 `h₁ = h₂` 的孤立点。 -/
 theorem contact_order_of_analytic_graphs_F4A {h₁ h₂ : ℝ → ℝ} {x₀ : ℝ}
     (h1 : AnalyticAt ℝ h₁ x₀) (h2 : AnalyticAt ℝ h₂ x₀)
     (hne : ¬ ∀ᶠ x in 𝓝 x₀, h₁ x = h₂ x) :
@@ -52,8 +38,6 @@ theorem contact_order_of_analytic_graphs_F4A {h₁ h₂ : ℝ → ℝ} {x₀ : �
   · exact pow_ne_zero m hxne' h'
   · exact hx.2 h'
 
-/-- 解析正则弧的图坐标：`γ` 在 `0` 解析，沿单位向量 `ê` 的切向分量导数 `≠ 0`，则局部可写成
-`γ (σ x) = γ 0 + (x + i h x) ê`，`σ`、`h` 解析，且 `σ` 是 `ξ s = ((γ s - γ 0) conj ê).re` 的局部逆。 -/
 theorem analytic_arc_graph_F4A {γ : ℝ → ℂ} (hγ : AnalyticAt ℝ γ 0) {ê : ℂ} (hê : ‖ê‖ = 1)
     (hdir : (deriv γ 0 * (starRingEnd ℂ) ê).re ≠ 0) :
     ∃ σ h : ℝ → ℝ, AnalyticAt ℝ σ 0 ∧ AnalyticAt ℝ h 0 ∧ σ 0 = 0 ∧
@@ -101,8 +85,6 @@ theorem analytic_arc_graph_F4A {γ : ℝ → ℂ} (hγ : AnalyticAt ℝ γ 0) {�
   rw [← hdecomp]
   ring
 
-/-- 两条共基点、切向分量非零的解析弧：要么（在小球内）`γ₁` 的像含于 `γ₂` 的像（共芽），要么二者在基点附近
-只交于基点（有限接触阶，`h₁ - h₂ = x^m a(x)`，`a 0 ≠ 0`，见 `contact_order_of_analytic_graphs_F4A`）。 -/
 theorem analytic_arcs_contact_dichotomy_F4A {γ₁ γ₂ : ℝ → ℂ} (h₁ : AnalyticAt ℝ γ₁ 0)
     (h₂ : AnalyticAt ℝ γ₂ 0) (h0 : γ₁ 0 = γ₂ 0) {ê : ℂ} (hê : ‖ê‖ = 1)
     (hd₁ : (deriv γ₁ 0 * (starRingEnd ℂ) ê).re ≠ 0)
@@ -125,7 +107,7 @@ theorem analytic_arcs_contact_dichotomy_F4A {γ₁ γ₂ : ℝ → ℂ} (h₁ : 
   have hξ₁0 : ξ₁ 0 = 0 := by simp [ξ₁]
   have hξ₂0 : ξ₂ 0 = 0 := by simp [ξ₂, h0]
   by_cases hEq : ∀ᶠ x in 𝓝 (0 : ℝ), g₁ x = g₂ x
-  · -- 共芽
+  ·
     have e1 : ∀ᶠ s in 𝓝 (0 : ℝ), g₁ (ξ₁ s) = g₂ (ξ₁ s) :=
       hξ₁c.tendsto.eventually (by rw [hξ₁0]; exact hEq)
     have e2 : ∀ᶠ s in 𝓝 (0 : ℝ), γ₂ (σ₂ (ξ₁ s)) = γ₁ 0 + ((ξ₁ s : ℂ) + (g₂ (ξ₁ s) : ℂ) *
@@ -142,7 +124,7 @@ theorem analytic_arcs_contact_dichotomy_F4A {γ₁ γ₂ : ℝ → ℂ} (h₁ : 
     calc γ₁ s = γ₁ (σ₁ (ξ₁ s)) := by rw [hs1']
       _ = γ₁ 0 + ((ξ₁ s : ℂ) + (g₁ (ξ₁ s) : ℂ) * Complex.I) * ê := hs4
       _ = γ₂ (σ₂ (ξ₁ s)) := by rw [hs3, hs2]
-  · -- 孤立交点
+  ·
     obtain ⟨m, a, -, -, -, hiso⟩ := contact_order_of_analytic_graphs_F4A hg₁ hg₂ hEq
     have hiso' : ∀ᶠ x in 𝓝 (0 : ℝ), x ≠ 0 → g₁ x ≠ g₂ x := eventually_nhdsWithin_iff.mp hiso
     have e1 : ∀ᶠ s in 𝓝 (0 : ℝ), ξ₁ s ≠ 0 → g₁ (ξ₁ s) ≠ g₂ (ξ₁ s) :=

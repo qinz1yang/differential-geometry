@@ -1,10 +1,11 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.GeometricHorizons
-namespace GC.GeneralFlow
+
+namespace DifferentialGeometry.RicciFlow.Surgery
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open Set MeasureTheory
-open scoped Manifold ContDiff ENNReal
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open Set _root_.MeasureTheory
+open scoped _root_.Manifold ContDiff ENNReal
 set_option autoImplicit false
 noncomputable section
 universe u
@@ -47,7 +48,7 @@ theorem finite_geometric_horizon_of_production
       (∀ i : Fin K.eventCount, (K.coreEvent i).transition.boundaryFrameReversing) ∧
       (∀ i : Fin K.eventCount, (K.coreEvent i).toMetricCutCapEvent.poincareStandardDiscarded) ∧
       ∀ i : Fin K.eventCount,
-        GC.Surgery.ActualMetricEventGeometry (K.coreEvent i).toMetricCutCapEvent := by
+        DifferentialGeometry.RicciFlow.Surgery.ActualMetricEventGeometry (K.coreEvent i).toMetricCutCapEvent := by
   classical
   obtain ⟨c,hc,hscalar0⟩ := initial_scalar_barrier_for_stage P g
   obtain ⟨p₀,v,Inv,hv,hInv,hstep⟩ := hproduce B hB
@@ -149,7 +150,7 @@ theorem finite_geometric_horizon_of_production
     intro K hK i t ht x
     let A' := (InitialIdentification.atZero P g).ofStageZero (prefix_stage_zero_eq hK.1)
       (prefix_metric_zero_heq hK.1)
-    have hstage := DifferentialGeometry.PDE.RicciFlow.stageInitial_scalarLowerBound_of_history
+    have hstage := DifferentialGeometry.RicciFlow.stageInitial_scalarLowerBound_of_history
       (Classical.choice (hrecords K hK)) hc (A'.stageZero_scalarLowerBound hscalar0)
     have hinit : ∀ y : (K.stage i.castSucc).Carrier,
         -3 / (2 * (K.time i.castSucc + c)) ≤
@@ -160,7 +161,7 @@ theorem finite_geometric_horizon_of_production
           (K.time i.castSucc)) y
       rw [K.event_initial i]
       exact hstage i.castSucc y
-    have hbound := DifferentialGeometry.PDE.RicciFlow.incomingSlab_scalarLowerBarrier_le
+    have hbound := DifferentialGeometry.RicciFlow.incomingSlab_scalarLowerBarrier_le
       (K.toHistory.time_nonneg i.castSucc) hc (K.coreEvent i).incoming hinit ht x
     have ht0 : 0 ≤ t := (K.toHistory.time_nonneg i.castSucc).trans ht.1
     have hd : 3 / (2 * (t + c)) ≤ 3 / (2 * c) :=
@@ -178,7 +179,7 @@ theorem finite_geometric_horizon_of_production
     refine ⟨J,A,p J hJ,hJB,?_,hrecords J hJ,hbfr J hJ,hctrl J hJ,?_⟩
     · exact ⟨hJ.1,((InitialIdentification.atZero P g).map_of_stageZero_heq _ _).symm⟩
     · intro i
-      exact GC.Surgery.actual_metric_event_geometry (J.coreEvent i).toMetricCutCapEvent
+      exact DifferentialGeometry.RicciFlow.Surgery.actual_metric_event_geometry (J.coreEvent i).toMetricCutCapEvent
         (hbfr J hJ i) (hctrl J hJ i)
   · let K := J.extendHorizon B hJB G hG
     let A := (InitialIdentification.atZero P g).ofStageZero
@@ -189,7 +190,7 @@ theorem finite_geometric_horizon_of_production
       exact GeometricCutoffRecord.extendHorizon B hJB G hG
         (Classical.choice (hrecords J hJ) i)
     · intro i
-      exact GC.Surgery.actual_metric_event_geometry (K.coreEvent i).toMetricCutCapEvent
+      exact DifferentialGeometry.RicciFlow.Surgery.actual_metric_event_geometry (K.coreEvent i).toMetricCutCapEvent
         (hbfr J hJ i) (hctrl J hJ i)
 
 theorem finite_geometric_horizon
@@ -202,8 +203,8 @@ theorem finite_geometric_horizon
       (∀ i : Fin K.eventCount, (K.coreEvent i).transition.boundaryFrameReversing) ∧
       (∀ i : Fin K.eventCount, (K.coreEvent i).toMetricCutCapEvent.poincareStandardDiscarded) ∧
       ∀ i : Fin K.eventCount,
-        GC.Surgery.ActualMetricEventGeometry (K.coreEvent i).toMetricCutCapEvent :=
+        DifferentialGeometry.RicciFlow.Surgery.ActualMetricEventGeometry (K.coreEvent i).toMetricCutCapEvent :=
   finite_geometric_horizon_of_production P g (geometric_horizon_production P g hcn) B hB
 
 end
-end GC.GeneralFlow
+end DifferentialGeometry.RicciFlow.Surgery

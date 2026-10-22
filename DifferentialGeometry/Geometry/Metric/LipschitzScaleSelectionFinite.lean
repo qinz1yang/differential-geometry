@@ -2,27 +2,14 @@ import DifferentialGeometry.Topology.MetricSpace.LipschitzBallSelection
 import Mathlib.Data.Set.Card
 import Mathlib.Order.Zorn
 
-/-!
-# Maximal disjoint scale-ball families (LC86, metric part)
-
-Blueprint row LC86 (`lem:collapse-local-selection-packet`, master207A): on a compact metric space
-with a positive continuous scale `ρ`, every pairwise disjoint family of `a ρ`-balls is finite with a
-uniform cardinality bound; maximal families with centres in a prescribed set exist; and when
-intersecting `a ρ`-balls have centres in each other's `b ρ`-balls, the `b ρ`-balls of any maximal
-family cover the prescribed set.  For a `Λ`-Lipschitz scale with `Λ a ≤ 1 / 2` one may take
-`b = 4 a`.
--/
-
 set_option autoImplicit false
 
 open Set Metric
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 variable {X : Type*} [MetricSpace X]
 
-/-- LC86: on a compact space, the cardinality of a pairwise disjoint family of `a ρ`-balls is
-bounded uniformly, for any positive continuous scale `ρ`. -/
 theorem exists_ncard_bound_of_pairwiseDisjoint_scale_balls [CompactSpace X]
     {ρ : X → ℝ} (hρ : Continuous ρ) (hρpos : ∀ p, 0 < ρ p) {a : ℝ} (ha : 0 < a) :
     ∃ N : ℕ, ∀ I : Set X, I.PairwiseDisjoint (fun i => ball i (a * ρ i)) →
@@ -64,7 +51,6 @@ theorem exists_ncard_bound_of_pairwiseDisjoint_scale_balls [CompactSpace X]
     subst hI
     exact ⟨finite_empty, by simp⟩
 
-/-- LC86: maximal pairwise disjoint families of `a ρ`-balls with centres in `S` exist. -/
 theorem exists_maximal_pairwiseDisjoint_scale_family (S : Set X) (ρ : X → ℝ) (a : ℝ) :
     ∃ I : Set X, Maximal (fun J : Set X => J ⊆ S ∧
       J.PairwiseDisjoint (fun i => ball i (a * ρ i))) I := by
@@ -75,8 +61,6 @@ theorem exists_maximal_pairwiseDisjoint_scale_family (S : Set X) (ρ : X → ℝ
     exact (pairwiseDisjoint_sUnion hc.directedOn).mpr fun J hJ => (hcS hJ).2)
   exact ⟨I, hI⟩
 
-/-- LC86: if intersecting `a ρ`-balls have centres in each other's `b ρ`-balls, the `b ρ`-balls of
-a maximal pairwise disjoint family with centres in `S` cover `S`. -/
 theorem subset_iUnion_ball_of_maximal_pairwiseDisjoint
     {ρ : X → ℝ} {a b : ℝ} {S I : Set X} (ha : 0 < a) (hρpos : ∀ p, 0 < ρ p)
     (hcomp : ∀ p q, (ball p (a * ρ p) ∩ ball q (a * ρ q)).Nonempty → dist p q < b * ρ q)
@@ -96,8 +80,6 @@ theorem subset_iUnion_ball_of_maximal_pairwiseDisjoint
   have hself : p ∈ ball p (a * ρ p) := mem_ball_self (mul_pos ha (hρpos p))
   exact hfar p hpI (hcomp p p ⟨p, hself, hself⟩)
 
-/-- For a `Λ`-Lipschitz scale with `Λ a ≤ 1 / 2`, intersecting `a ρ`-balls have centres in each
-other's `4 a ρ`-balls. -/
 theorem dist_lt_of_inter_lipschitz_scale_balls
     {ρ : X → ℝ} {Λ : NNReal} {a : ℝ} {p q : X}
     (hρ : LipschitzWith Λ ρ) (ha : 0 < a) (hsmall : (Λ : ℝ) * a ≤ 1 / 2)
@@ -116,9 +98,6 @@ theorem dist_lt_of_inter_lipschitz_scale_balls
   have hs := mul_le_mul_of_nonneg_right hsmall (dist_nonneg : 0 ≤ dist p q)
   nlinarith only [hd, hr, hs]
 
-/-- LC86, metric part, for a Lipschitz scale: on a compact space with a positive `Λ`-Lipschitz
-scale and `Λ a ≤ 1 / 2`, there is a uniform bound on disjoint `a ρ`-families, a maximal family
-with centres in `S` exists, and every maximal family is finite and its `4 a ρ`-balls cover `S`. -/
 theorem lipschitz_scale_maximal_selection [CompactSpace X]
     (S : Set X) {ρ : X → ℝ} {Λ : NNReal} {a : ℝ}
     (hρ : LipschitzWith Λ ρ) (hρpos : ∀ p, 0 < ρ p) (ha : 0 < a)
@@ -137,4 +116,4 @@ theorem lipschitz_scale_maximal_selection [CompactSpace X]
     (fun p q hpq => dist_lt_of_inter_lipschitz_scale_balls hρ ha hsmall hpq) hI
   simpa only [mul_assoc] using h
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

@@ -4,37 +4,13 @@ import Mathlib.Data.Sym.Sym2
 import Mathlib.Logic.Equiv.Fin.Rotate
 import Mathlib.Algebra.BigOperators.Fin
 
-/-!
-# A finite multigraph in which every vertex has degree two is a disjoint union of cycles
-
-Frozen blueprint master207B, FC42 (`prop:fibration-static-assembly`, lines 7509–7544): "FC40 gives
-degree two at each vertex, counting loop incidences twice. A finite graph all of whose vertices
-have degree two is a disjoint union of cycles, allowing loops and parallel edges." The same step is
-used by the boundary decomposition BCF03/BCF04.
-
-A finite multigraph is a vertex type `V`, a finite edge type `Ed` and the two ends
-`src tgt : Ed → V` of every edge (loops `src e = tgt e` and parallel edges are allowed; the order of
-the two ends is arbitrary). The degree of `v` is `#{e | src e = v} + #{e | tgt e = v}`, so a loop
-counts twice (finiteness of `V` follows from the degree condition, so it is not assumed).
-`exists_cycle_decomposition_of_degree_two` produces finitely many cycles `c : C` of
-lengths `n c ≥ 1` and bijections `vtx : (Σ c, Fin (n c)) ≃ V`, `edg : (Σ c, Fin (n c)) ≃ Ed` such that
-the edge `edg ⟨c, k⟩` joins `vtx ⟨c, k⟩` and `vtx ⟨c, k + 1 mod n c⟩` (as an unordered pair). A
-cycle of length one is a loop, one of length two is a pair of parallel edges.
-
-Proof: on the half-edges (darts) `Ed × Bool` the flip `σ` (other end of the same edge) and the
-other dart `τ` at the same vertex are fixed-point-free involutions; the cycles of `φ = τ ∘ σ` trace
-the graph's cycles, and `σ` pairs the two orientations of each cycle. A cycle of `φ` is never
-`σ`-invariant: that would give a fixed point of `σ` or of `τ` (`dartFlip_ne_iterate`). One
-orientation is selected from each pair.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Function Finset
 
-namespace GC.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 universe u v
 
@@ -42,10 +18,8 @@ namespace DegreeTwoMultigraph
 
 variable {V : Type v} {Ed : Type u}
 
-/-- The vertex of a dart: `false` is the source end, `true` the target end. -/
 def dartHead (src tgt : Ed → V) (d : Ed × Bool) : V := bif d.2 then tgt d.1 else src d.1
 
-/-- The other dart of the same edge. -/
 def dartFlip (d : Ed × Bool) : Ed × Bool := (d.1, !d.2)
 
 theorem dartFlip_dartFlip (d : Ed × Bool) : dartFlip (dartFlip d) = d := by
@@ -104,7 +78,6 @@ theorem eq_of_ne_of_dartHead_eq {d a b : Ed × Bool} (ha : a ≠ d) (hb : b ≠ 
   rw [hcard, hdeg] at hle
   omega
 
-/-- The other dart at the same vertex. -/
 def dartOther (d : Ed × Bool) : Ed × Bool := Classical.choose (exists_dartOther src tgt hdeg d)
 
 theorem dartOther_ne (d : Ed × Bool) : dartOther src tgt hdeg d ≠ d :=
@@ -120,7 +93,6 @@ theorem dartOther_dartOther (d : Ed × Bool) :
     (Ne.symm (dartOther_ne src tgt hdeg d)) (dartHead_dartOther src tgt hdeg _)
     (dartHead_dartOther src tgt hdeg d).symm
 
-/-- The permutation `φ = τ ∘ σ` of the darts. -/
 def dartStep : Equiv.Perm (Ed × Bool) :=
   (Function.Involutive.toPerm dartFlip dartFlip_dartFlip).trans
     (Function.Involutive.toPerm (dartOther src tgt hdeg) (dartOther_dartOther src tgt hdeg))
@@ -162,7 +134,6 @@ theorem dartFlip_iterate_eq (y : Ed × Bool) (m : ℕ)
     have hm : m - k = (m - (k + 1)) + 1 := by omega
     rw [hm, iterate_succ_apply']
 
-/-- No cycle of `φ` is `σ`-invariant. -/
 theorem dartFlip_ne_iterate (y : Ed × Bool) (m : ℕ) :
     dartFlip y ≠ (dartStep src tgt hdeg)^[m] y := by
   intro h
@@ -213,11 +184,6 @@ theorem val_finRotate_of_pos {n : ℕ} (hn : 0 < n) (k : Fin n) :
     rw [Nat.mod_eq_of_lt hlt]
 
 open DegreeTwoMultigraph in
-/-- **Degree-two multigraphs are disjoint unions of cycles.** A finite multigraph (loops and
-parallel edges allowed) in which every vertex has degree two, a loop counting twice, is a disjoint
-union of finitely many cycles: there are cycles `c : C` of lengths `n c ≥ 1` and bijections of
-`Σ c, Fin (n c)` with the vertices and with the edges such that the edge `edg ⟨c, k⟩` joins
-`vtx ⟨c, k⟩` and `vtx ⟨c, k + 1 mod n c⟩`. -/
 theorem exists_cycle_decomposition_of_degree_two {V : Type v} {Ed : Type u}
     [Fintype Ed] [DecidableEq V] (src tgt : Ed → V)
     (hdeg : ∀ w, (univ.filter (fun e => src e = w)).card +
@@ -256,14 +222,12 @@ theorem exists_cycle_decomposition_of_degree_two {V : Type v} {Ed : Type u}
   let n : C → ℕ := fun c => minimalPeriod φ (r c)
   have hn : ∀ c, 0 < n c := fun c =>
     minimalPeriod_pos_of_mem_periodicPts (mem_periodicPts_dartStep src tgt hd (r c))
-  -- the selected orientation of every pair
   have hsel : ∀ c c' : C, c'.1 ≠ fbar c.1 := by
     intro c c' h
     have h1 := c.2
     have h2 := c'.2
     rw [h, fbar_fbar] at h2
     exact absurd (h1.trans h2) (lt_irrefl _)
-  -- one dart in a selected cycle
   have hsame : ∀ (c c' : C) (k k' : ℕ), k < n c → k' < n c' →
       φ^[k] (r c) = φ^[k'] (r c') → c = c' ∧ k = k' := by
     intro c c' k k' hk hk' h
@@ -281,7 +245,6 @@ theorem exists_cycle_decomposition_of_degree_two {V : Type v} {Ed : Type u}
     rw [← hr c, ← hr c', fbar_mk, hQ]
     exact ((sameCycle_iterate src tgt hd (r c') k').trans h).trans
       (sameCycle_dartFlip src tgt hd (sameCycle_iterate src tgt hd (r c) k)).symm
-  -- every dart, or its flip, is on a selected cycle
   have hcover : ∀ d : Ed × Bool, ∃ (c : C) (k : ℕ), k < n c ∧
       (φ^[k] (r c) = d ∨ φ^[k] (r c) = dartFlip d) := by
     intro d
@@ -381,4 +344,4 @@ theorem exists_cycle_decomposition_of_degree_two {V : Type v} {Ed : Type u}
   · rfl
   · exact Sym2.eq_swap
 
-end GC.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

@@ -5,7 +5,6 @@ open DifferentialGeometry.TensorMetric (tensorInnerPointwise tensorInnerPointwis
   tensorInnerPointwise_smul_right tensorInnerPointwise_sq_le_mul tensorInnerPointwise_symm
   tensorInnerPointwise_zero_left tensorInnerPointwise_zero_right)
 
-
 noncomputable section
 
 open Manifold MeasureTheory Set Filter Bundle DifferentialGeometry.Tensor0SBundle
@@ -27,7 +26,6 @@ private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-
 theorem tensorL2Inner_symm
     [T2Space M] [SigmaCompactSpace M]
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
@@ -39,7 +37,6 @@ theorem tensorL2Inner_symm
   refine Filter.Eventually.of_forall ?_
   intro x
   exact tensorInnerPointwise_symm (I := I) (M := M) g r s x (S x) (T x)
-
 
 theorem tensorL2Inner_add_left
     [T2Space M] [SigmaCompactSpace M]
@@ -70,7 +67,6 @@ theorem tensorL2Inner_add_left
   rw [hcongr]
   exact MeasureTheory.integral_add h₁ h₂
 
-
 theorem tensorL2Inner_add_right
     [T2Space M] [SigmaCompactSpace M]
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
@@ -100,7 +96,6 @@ theorem tensorL2Inner_add_right
   rw [hcongr]
   exact MeasureTheory.integral_add h₁ h₂
 
-
 theorem tensorL2Inner_smul_left
     [T2Space M] [SigmaCompactSpace M]
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
@@ -119,7 +114,6 @@ theorem tensorL2Inner_smul_left
       c * tensorInnerPointwise (I := I) (M := M) g r s x (S x) (T x)
     exact this
   rw [hcongr, MeasureTheory.integral_const_mul]
-
 
 theorem tensorL2Inner_smul_right
     [T2Space M] [SigmaCompactSpace M]
@@ -140,7 +134,6 @@ theorem tensorL2Inner_smul_right
     exact this
   rw [hcongr, MeasureTheory.integral_const_mul]
 
-
 theorem tensorL2Inner_zero_left
     [T2Space M] [SigmaCompactSpace M]
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
@@ -156,7 +149,6 @@ theorem tensorL2Inner_zero_left
     exact tensorInnerPointwise_zero_left (I := I) (M := M) g r s x (T x)
   rw [hzero]
   exact MeasureTheory.integral_zero M ℝ
-
 
 theorem tensorL2Inner_zero_right
     [T2Space M] [SigmaCompactSpace M]
@@ -174,7 +166,6 @@ theorem tensorL2Inner_zero_right
   rw [hzero]
   exact MeasureTheory.integral_zero M ℝ
 
-
 theorem tensorL2Inner_nonneg
     [T2Space M] [SigmaCompactSpace M]
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
@@ -184,7 +175,6 @@ theorem tensorL2Inner_nonneg
   refine MeasureTheory.integral_nonneg ?_
   intro x
   exact tensorInnerPointwise_nonneg (I := I) (M := M) g r s x (S x)
-
 
 theorem MemL2.integrable_inner_of_aestronglyMeasurable
     [T2Space M] [SigmaCompactSpace M]
@@ -252,7 +242,6 @@ theorem MemL2.integrable_inner_of_aestronglyMeasurable
   refine MeasureTheory.Integrable.mono' hG_integrable hST_meas ?_
   exact Filter.Eventually.of_forall h_bound
 
-
 theorem MemL2.add
     [T2Space M] [SigmaCompactSpace M]
     {g : SmoothRiemannianMetric I M} {r s : ℕ}
@@ -311,7 +300,6 @@ theorem MemL2.add
     funext (fun x => hexpand x)
   rw [hcongr]
   exact hsum
-
 
 theorem MemL2.smul
     [T2Space M] [SigmaCompactSpace M]

@@ -1,7 +1,6 @@
 import DifferentialGeometry.Geometry.Metric.Convergence.Compactness.Components
 import DifferentialGeometry.Geometry.Metric.Convergence.Compactness.Bridge
 
-
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
@@ -15,7 +14,7 @@ open scoped Manifold ContDiff Topology BigOperators
 
 open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.TensorLieDeriv
 open Filter Topology
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E] [CompleteSpace E]

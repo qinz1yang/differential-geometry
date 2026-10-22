@@ -1,30 +1,14 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySphLifts
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatMoves
-
-/-!
-# The model side of the generator moves of a spherical closed triangle fold
-
-Lane B3d (design `docs/geometrization/handoffs/20261004-design-b3d-spherical-row.md`, §3, §6, with
-review 32 §6.3 and §7.1). For a `SphDatum` all lifts are invariant under the fibre shifts by
-integer multiples of `ℓ` (`liftP_shift`, `liftM_shift`, `tube*_shift`), in particular under the
-Hopf period `2π = n ℓ` (`liftP_period`, ...). The screw about the outer vertex `0` is global in the
-Hopf chart (`screwDiffeomorph (-2π/p₃) (-ℓ q₃/p₃)`, the chart of `screwAtLiftS3 0`) and preserves
-`tubeThree` (`tubeThree_screwZero`); it carries the wall-1 patch to the mirror side, where the
-mirror lift equals the base lift by the wall-1 rule (`liftM_screwZero`). The screws about the
-inner vertices are local in the chart (`screwChart`) and preserve the full tube maps
-(`tubeOne_screwChart`, `tubeTwo_screwChart`).
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySphLifts
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatMoves
 
 set_option autoImplicit false
 
 noncomputable section
 open Set Complex
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold GC.Geometry
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Geometry
 open scoped Topology ComplexConjugate ContDiff Manifold
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace ClosedTriangle
 
@@ -83,13 +67,13 @@ theorem rotThreeInv_shift {y y' : ModelCoordinates} (m : ℤ) (hp : planeOf y' =
     ring
 
 theorem planeOf_add_fibreShift' (x : ModelCoordinates) (s : ℝ) :
-    planeOf (x + GC.Geometry.fibreShift s) = planeOf x :=
+    planeOf (x + DifferentialGeometry.Geometry.fibreShift s) = planeOf x :=
   planeOf_add_fibreShift s x
 
 theorem period_div (x : ModelCoordinates) (m : ℤ) :
-    (x + GC.Geometry.fibreShift (2 * Real.pi * m)) 2 / K.ℓ = x 2 / K.ℓ + ((K.n * m : ℤ) : ℝ) := by
-  have h : (x + GC.Geometry.fibreShift (2 * Real.pi * m)) 2 = x 2 + 2 * Real.pi * m := by
-    simp [GC.Geometry.fibreShift]
+    (x + DifferentialGeometry.Geometry.fibreShift (2 * Real.pi * m)) 2 / K.ℓ = x 2 / K.ℓ + ((K.n * m : ℤ) : ℝ) := by
+  have h : (x + DifferentialGeometry.Geometry.fibreShift (2 * Real.pi * m)) 2 = x 2 + 2 * Real.pi * m := by
+    simp [DifferentialGeometry.Geometry.fibreShift]
   rw [h, K.period]
   push_cast
   field_simp [K.ℓ_ne]
@@ -303,4 +287,4 @@ end Sph
 
 end ClosedTriangle
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

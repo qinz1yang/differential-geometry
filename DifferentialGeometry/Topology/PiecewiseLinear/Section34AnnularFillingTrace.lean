@@ -34,7 +34,6 @@ theorem inter_eq_band_of_end_caps {M : Type*} [TopologicalSpace M]
     · exact hxF
   · exact subset_inter hFS hFC
 
-
 theorem subset_or_inter_eq_of_connected_interior {M : Type*} [TopologicalSpace M]
     {A C F : Set M} (hA : IsClosed A) (hreg : closure (interior C) = C)
     (hconn : IsPreconnected (interior C)) (hmeet : frontier A ∩ C = F)

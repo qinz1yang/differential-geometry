@@ -4,7 +4,7 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.NormNum
 
 set_option autoImplicit false
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 private theorem rescale_domain_budget {R c ε δ : ℝ}
     (hR : 0 ≤ R) (hc : 1 / 2 < c) (hε : 0 < ε) (hδ : 0 < δ)
@@ -70,4 +70,4 @@ theorem edge_recenter_rescale_budgets {Δ Λ q b s b' s' R D : ℝ}
   have hfinal : 2 * q⁻¹ * D + 3 * q⁻¹ * s ≤ s' / 2 := by nlinarith
   exact ⟨hclow, hchigh, hbudget, hdomb, hendbudget, hdoms, hfinal⟩
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

@@ -1,20 +1,16 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.RelativeCaps
 
-/-!
-Removing the actual open cap balls recovers the same cut core as a whole homeomorphism.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold.RelativeSphereCapping
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RelativeSphereCapping
 
 local instance sphereCappingCoreBallCharts :
     ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
@@ -65,4 +61,4 @@ def corePunctureHomeomorph : C.Carrier ≃ₜ ↥K.capInteriorImageᶜ :=
 theorem corePunctureHomeomorph_apply (x : C.Carrier) :
     (K.corePunctureHomeomorph x).val = K.core x := rfl
 
-end GC.GraphManifold.RelativeSphereCapping
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RelativeSphereCapping

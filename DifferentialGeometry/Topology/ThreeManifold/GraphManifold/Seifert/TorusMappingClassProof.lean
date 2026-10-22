@@ -4,34 +4,15 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.LinearS
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CliffordCoordinates
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledCarrier
 
-/-!
-# The mapping class group of the torus is linear
-
-Chapter 6, packet K08, lane MC5 of the `TorusMappingClassLinear` programme (survey §5 MC5,
-review 12). The annulus push of MC2 (`exists_isotopic_annulus_push`) and the relative push of MC4
-(`exists_isotopic_beta_push`) discharge the two hypotheses of the curve-straightening chain, which
-gives the frozen stage (ii) and (i) statements and the kernel theorem
-`isotopic_refl_of_torusMatrix_eq_one` (a torus diffeomorphism with matrix `1` is isotopic to the
-identity); `torusMappingClassLinear_holds` follows from the reduction of MC0.
-
-Corollaries, each derived once from the theorem:
-- `exists_collar_concordance` (W2): the slice diffeomorphism `(x, s) ↦ (collarTwist s x, s)` of
-  `SF/LinearSeams.lean` built from the linear isotopy of `φ`.
-- `exists_solidTorus_extension` (EXT): for `ψ` with matrix `1` and an isotopy `F` from `ψ` to the
-  identity, `Θ (z, w) = (‖z‖ · u', w')` with `(u', w') = F (χ ‖z‖) (z / ‖z‖, w)`, where the cutoff
-  `χ` is `0` for `‖z‖ ≥ 1` and `1` for `‖z‖ ≤ 1/2`; it is the identity on `‖z‖ < 1/2` and the
-  radial extension of `ψ` on `‖z‖ ≥ 1`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 open AnnulusStraightening
 
@@ -178,4 +159,4 @@ theorem exists_solidTorus_extension (ψ : TDiff) (h : torusMatrix ψ = 1) :
   change extMap F _ = _
   rw [extMap_real_mul F hr, h0]
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

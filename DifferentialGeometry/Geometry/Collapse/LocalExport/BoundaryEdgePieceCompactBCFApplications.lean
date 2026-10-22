@@ -1,15 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgePieceCompactBCF
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspFrontComponentBCFApplications
 
-/-!
-# Consumer of G20: the cusp dichotomy with `hPe` discharged (lane S-BCF03)
-
-`BoundaryGaf02ChainE.cuspDichotomy_of_registers_BCF`: `cuspDichotomy_BCF03` (G18) with its explicit
-hypothesis `hPe : IsClosed Kc.edgePiece` replaced by BCF02's compactness on the v2 objects
-(`isClosed_edgePiece_BCF`, G20) under BCF2K's register premises. The only remaining input is the
-torus disk count `hdisk` (G7 part 1).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -17,8 +8,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -47,8 +38,6 @@ namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-/-- **BCF03's cusp dichotomy with `hPe` discharged**: BCF02's compactness of the edge piece on the
-v2 objects (G20) replaces the explicit closedness hypothesis of `cuspDichotomy_BCF03`. -/
 theorem cuspDichotomy_of_registers_BCF {Bs : BoundaryGaf02BasesV2 C.toChain}
     (WF : BoundaryWholeFiberSpecV2 C.toChain Bs) (Z : BoundaryActualZeroDomains_BIFc C.toChain Bs)
     {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)

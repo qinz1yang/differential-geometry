@@ -4,33 +4,6 @@ import DifferentialGeometry.Analysis.Calculus.ContDiff.ClosedSupportNeighborhood
 import DifferentialGeometry.Analysis.InnerProductSpace.AdjustmentFactorization
 import DifferentialGeometry.Analysis.ParameterSelection.ThreeStageAdjustmentChoice
 
-/-!
-# CFS25: the uniform cutoff consumer
-
-Blueprint `master207B.tex`, CFS25 (`cor:fibration-uniform-cutoff-consumer`, lines 3522–3568).
-The row composes the uniform cutoffs CFS23 (edge, `cfs23_row`) and CFS22 (slim, `cfs22_row`)
-with CFS16 (`retained_marker_projected_half_buffer`), CFS18
-(`exists_contDiffOn_closedSupport_adjustment`), FC32 (`starProjection_adjustmentMap_of_le`) and
-the CFS20/GAF01 budget (`exists_three_stage_adjustment_choice`). Kernel statements:
-
-* `cfs25_edge_consumer`: FC30's support, exact plateau and derivative requirements for the edge
-  cutoff with `C₀ = 10⁴ (N+1)² P⁴` (independent of `Δ`) when the preceding value error is at most
-  `e ρ` with `e ≤ 4κ/5` and `e ≤ 3σ/10`; on the closed support the projected perturbed input is in
-  the half-tube of the ORIGINAL centre (CFS16). The full marker needed by CFS16 at every original
-  core point is produced from the edge identity (no extra hypothesis).
-* `cfs25_slim_consumer`: the same for the slim cutoff; here the full marker at every point of the
-  threshold-`7ℓ` core is FC26 data (explicit hypothesis `hfull`).
-* `cfs25_closedSupport_neighborhood`, `cfs25_edge_neighborhood`, `cfs25_slim_neighborhood`: CFS18
-  then gives a smooth adjustment on an open neighbourhood of the actual image `f(X)` for any
-  smoothing field on the projected tube `cfsProjectedTube`.
-* `cfsUniformAxisCutoff_comp_of_factor`, `cfs25_slim_adjustment_factor`: a slim cutoff built from
-  `Q₂`-coordinates factors over `π_{Q₂}`, hence so does the stage-three adjustment (FC32).
-* `cfs25_parameter_choice`: CFS20 with `b_j = C₀` and `4κ/5` added to the preceding-error minimum,
-  in the retained order (`C₀`, `κ` depend only on `N`, `P`).
-* `starProjection_adjustmentMap_eq_zero`, `cfs25_zero_marker_of_locality`: the sufficient (ZL)
-  route — every stage keeps an originally zero marker zero, so (ZM) holds.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -38,14 +11,13 @@ noncomputable section
 open Set Filter Topology Metric
 open scoped ContDiff BigOperators
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 section Tube
 
 variable {X H Hq : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
   [NormedAddCommGroup Hq] [NormedSpace ℝ Hq]
 
-/-- The projected tube `{z | ∃ p ∈ A, π z ∈ B(π F(p), r(p))}` around the original centres. -/
 def cfsProjectedTube (π : H →L[ℝ] Hq) (F : X → H) (A : Set X) (r : X → ℝ) : Set H :=
   {z | ∃ p ∈ A, π z ∈ ball (π (F p)) (r p)}
 
@@ -57,9 +29,6 @@ theorem isOpen_cfsProjectedTube (π : H →L[ℝ] Hq) (F : X → H) (A : Set X) 
   rw [h]
   exact isOpen_biUnion fun p _ => isOpen_ball.preimage π.continuous
 
-/-- CFS18 on the actual image: if the closed support of `ψ` meets `f(X)` only at points `f p`
-with `p ∈ A` and `π f(p) ∈ B(π F(p), r(p))`, the closed-support adjustment by any field `h`
-smooth on `O ∩ T` is smooth on an open neighbourhood `V ⊆ O` of `f(X)`. -/
 theorem cfs25_closedSupport_neighborhood (π : H →L[ℝ] Hq) (F f : X → H) (A : Set X)
     (r : X → ℝ) {O : Set H} (hO : IsOpen O) (hfO : ∀ p, f p ∈ O) {ψ : H → ℝ}
     (hψ : ContDiffOn ℝ ∞ ψ O)
@@ -95,10 +64,6 @@ variable {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
   {E' : Type*} [NormedAddCommGroup E'] [InnerProductSpace ℝ E']
   {Hq : Type*} [NormedAddCommGroup Hq] [NormedSpace ℝ Hq]
 
-/-- CFS25, edge family: the CFS23 cutoff meets FC30's requirements with `C₀ = 10⁴ (N+1)² P⁴`
-when the preceding value error is at most `e ρ`, `e ≤ 4κ/5`, `e ≤ 3σ/10`; on its closed support
-the original point is in the threshold-`7Δ` core and the projected input `π f(p)` lies in the
-half-tube of the original centre `π F(p)` of radius `σ ρ(sel p)` (CFS16). -/
 theorem cfs25_edge_consumer {χ : ℝ → ℝ} (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t ≤ 0, χ t = 0)
     (hχ1 : ∀ t, 1 ≤ t → χ t = 1) (hχI : ∀ t, χ t ∈ Icc (0 : ℝ) 1) (hχmono : Monotone χ)
     {P : ℝ} (hP1 : 1 ≤ P) (hP : ∀ t, |deriv χ t| ≤ P) (N : ℕ) (u : ∀ i, H →L[ℝ] E i)
@@ -159,9 +124,6 @@ theorem cfs25_edge_consumer {χ : ℝ → ℝ} (hχ : ContDiff ℝ ∞ χ) (hχ0
   exact ⟨⟨i, hpU, hη7, ht7⟩, hbuf.2.1, hbuf.2.2.1, hbuf.2.2.2.1, hbuf.2.2.2.2.1,
     hbuf.2.2.2.2.2⟩
 
-/-- CFS25 + CFS18, edge family: a smooth adjustment on an open neighbourhood of `f(X)` inside
-`O = {x_ρ > 0}`, for any smoothing field `k` smooth on `O ∩ T`, `T` the projected tube around
-the original threshold-`7Δ` centres with radii `σ ρ(sel p)`. -/
 theorem cfs25_edge_neighborhood {χ : ℝ → ℝ} (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t ≤ 0, χ t = 0)
     (hχ1 : ∀ t, 1 ≤ t → χ t = 1) (hχI : ∀ t, χ t ∈ Icc (0 : ℝ) 1) (hχmono : Monotone χ)
     {P : ℝ} (hP1 : 1 ≤ P) (hP : ∀ t, |deriv χ t| ≤ P) (N : ℕ) (u : ∀ i, H →L[ℝ] E i)
@@ -216,10 +178,6 @@ theorem cfs25_edge_neighborhood {χ : ℝ → ℝ} (hχ : ContDiff ℝ ∞ χ) (
   rw [mem_ball, dist_eq_norm]
   linarith
 
-/-- CFS25, slim family: the CFS22 cutoff meets FC30's requirements with `C₀` when the preceding
-value error is at most `e ρ`, `e ≤ 4κ/5`, `e ≤ 3σ/10`; given FC26's full marker at every point of
-the threshold-`7ℓ` core (`hfull`), the projected input on the closed support lies in the
-half-tube of the original centre (CFS16). -/
 theorem cfs25_slim_consumer {χ : ℝ → ℝ} (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t ≤ 0, χ t = 0)
     (hχ1 : ∀ t, 1 ≤ t → χ t = 1) (hχI : ∀ t, χ t ∈ Icc (0 : ℝ) 1) {P : ℝ} (hP1 : 1 ≤ P)
     (hP : ∀ t, |deriv χ t| ≤ P) (N : ℕ) (u : ∀ i, H →L[ℝ] E i) (v : I → H →L[ℝ] ℝ)
@@ -267,8 +225,6 @@ theorem cfs25_slim_consumer {χ : ℝ → ℝ} (hχ : ContDiff ℝ ∞ χ) (hχ0
     hsupport p (sel p) (hsel p).symm j hfullj σ e hσ he3 (herr p)
   exact ⟨hcore, hbuf.2.1, hbuf.2.2.1, hbuf.2.2.2.1, hbuf.2.2.2.2.1, hbuf.2.2.2.2.2⟩
 
-/-- CFS25 + CFS18, slim family: a smooth adjustment on an open neighbourhood of `f(X)` for any
-smoothing field `k` smooth on the projected tube around the threshold-`7ℓ` centres. -/
 theorem cfs25_slim_neighborhood {χ : ℝ → ℝ} (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t ≤ 0, χ t = 0)
     (hχ1 : ∀ t, 1 ≤ t → χ t = 1) (hχI : ∀ t, χ t ∈ Icc (0 : ℝ) 1) {P : ℝ} (hP1 : 1 ≤ P)
     (hP : ∀ t, |deriv χ t| ≤ P) (N : ℕ) (u : ∀ i, H →L[ℝ] E i) (v : I → H →L[ℝ] ℝ)
@@ -322,8 +278,6 @@ variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
   {I : Type*} [Fintype I] {E : I → Type*} [∀ i, NormedAddCommGroup (E i)]
   [∀ i, InnerProductSpace ℝ (E i)]
 
-/-- A slim cutoff built from coordinates that factor through `π` is unchanged by precomposition
-with `π`. -/
 theorem cfsUniformAxisCutoff_comp_of_factor (χ : ℝ → ℝ) (ℓ : ℝ) (R : I → ℝ)
     (u : ∀ i, H →L[ℝ] E i) (v : I → H →L[ℝ] ℝ) (π : H → H)
     (hu : ∀ i z, u i (π z) = u i z) (hv : ∀ i z, v i (π z) = v i z) :
@@ -331,8 +285,6 @@ theorem cfsUniformAxisCutoff_comp_of_factor (χ : ℝ → ℝ) (ℓ : ℝ) (R : 
   funext z
   simp only [Function.comp_apply, cfsUniformAxisCutoff, cfsAxisGate, hu, hv]
 
-/-- CFS25 (FC32 clause): when the slim blocks are `Q₂`-coordinates, the stage-three adjustment by
-the slim cutoff factors over `π_{Q₂}` for any `Q₃ ≤ Q₂`. -/
 theorem cfs25_slim_adjustment_factor (Q₃ Q₂ : Submodule ℝ H) [Q₃.HasOrthogonalProjection]
     [Q₂.HasOrthogonalProjection] (h32 : Q₃ ≤ Q₂) {Pm : H → H} (hPm : ∀ z, Pm z ∈ Q₃)
     (χ : ℝ → ℝ) (ℓ : ℝ) (R : I → ℝ) (u : ∀ i, H →L[ℝ] E i) (v : I → H →L[ℝ] ℝ)
@@ -348,9 +300,6 @@ theorem cfs25_slim_adjustment_factor (Q₃ Q₂ : Submodule ℝ H) [Q₃.HasOrth
   rw [hfac] at h
   exact h
 
-/-- One adjustment stage keeps a zero `V`-coordinate: either `V ≤ Q` and the smoothing output has
-zero `V`-coordinate wherever the cutoff is nonzero (the CFS24 conclusion under (ZL)), or `V ≤ Q⊥`
-(FC32: a coordinate outside the adjusted summand is unchanged). -/
 theorem starProjection_adjustmentMap_eq_zero (Q V : Submodule ℝ H) [Q.HasOrthogonalProjection]
     [Qᗮ.HasOrthogonalProjection] [V.HasOrthogonalProjection] {Pm : H → H}
     (hPm : ∀ z, Pm z ∈ Q) (ψ : H → ℝ) {z : H} (hz : V.starProjection z = 0)
@@ -374,10 +323,6 @@ theorem starProjection_adjustmentMap_eq_zero (Q V : Submodule ℝ H) [Q.HasOrtho
     rw [← hVQ', DifferentialGeometry.Analysis.starProjection_orthogonal_adjustmentMap Q hPm ψ z,
       hVQ', hz]
 
-/-- CFS25, the sufficient (ZL) route: along stages `g (k+1) = Ψ_k ∘ g k` (FC32 adjustments), if at
-every stage and every point with zero `V`-coordinate the alternative of
-`starProjection_adjustmentMap_eq_zero` holds (CFS24 under (ZL), or `V ⊥ Q_k`), an originally zero
-`V`-coordinate stays zero; for a marker `J` factoring through `V` this gives (ZM). -/
 theorem cfs25_zero_marker_of_locality (V : Submodule ℝ H) [V.HasOrthogonalProjection]
     (Q : ℕ → Submodule ℝ H) [∀ k, (Q k).HasOrthogonalProjection]
     [∀ k, (Q k)ᗮ.HasOrthogonalProjection] (Pm : ℕ → H → H) (hPm : ∀ k z, Pm k z ∈ Q k)
@@ -407,11 +352,6 @@ end Factorization
 section Parameters
 
 open DifferentialGeometry.Analysis in
-/-- CFS25 numerical clause: CFS20 with the cutoff constant `b_j = C₀ = 10⁴ (N+1)² P⁴` and
-`4κ/5`, `κ = 1/(1000 (N+1) P²)`, added to the preceding-error minimum, in the retained order
-(GAF01 kernel). `C₀` and `κ` depend only on `N`, `P`, so they are fixed before every `Γ_j`, `Σ_j`
-and `Δ`. The preceding error of stages two and three is then at most `4κ/5` and `3 Σ_j/10`, as
-`cfs25_edge_consumer` / `cfs25_slim_consumer` require. -/
 theorem cfs25_parameter_choice (Ξ : Fin 3 → ℝ → ℝ) (hΞpos : ∀ j Γ, 0 < Γ → 0 < Ξ j Γ)
     (hΞ : ∀ j, Tendsto (Ξ j) (𝓝[>] 0) (𝓝 0)) {cadj L₀ Ω P : ℝ} (N : ℕ) (C : Fin 3 → ℝ)
     (hcadj : 0 < cadj) (hP1 : 1 ≤ P) (hL : 0 ≤ L₀) (hΩ : 1 ≤ Ω) (hC : ∀ j, 0 < C j) :
@@ -441,4 +381,4 @@ theorem cfs25_parameter_choice (Ξ : Fin 3 → ℝ → ℝ) (hΞpos : ∀ j Γ, 
 
 end Parameters
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

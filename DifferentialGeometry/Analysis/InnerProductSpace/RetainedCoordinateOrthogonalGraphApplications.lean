@@ -1,16 +1,6 @@
 import DifferentialGeometry.Analysis.InnerProductSpace.RetainedCoordinateOrthogonalGraph
 import Mathlib.Analysis.Complex.OperatorNorm
 
-/-!
-# Consumer of the orthogonal-sum CGP06 row (G1 of lane C14-BASES-PRE)
-
-Concrete data in the Euclidean plane `ℂ`: the plane `L = ℝ ∙ 1` (the real axis), the retained
-coordinate `π = Re` (norm one), the reference derivative `T = ofReal` (`Re ∘ T = id`, `Ω = 1`),
-`D = T` (`e = 0`), `Dη = B = id`, normal error `ν = 0`, and an arbitrary constant orthogonal-sum
-graph `g ≡ w₀ ∈ Lᗮ` over any ball (slope `a = 0`). The row gives injectivity of `Re` on the whole
-graph and the tangent-plane coframe bound `|w|/2 ≤ |Re w|`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -20,7 +10,6 @@ open scoped ContDiff
 
 namespace DifferentialGeometry.Analysis
 
-/-- The real axis of `ℂ` as a plane. -/
 abbrev realAxis_BPRE : Submodule ℝ ℂ := ℝ ∙ (1 : ℂ)
 
 theorem finrank_realAxis_BPRE : Module.finrank ℝ realAxis_BPRE = Module.finrank ℝ ℝ := by
@@ -30,9 +19,6 @@ theorem ofRealCLM_mem_realAxis_BPRE (c : ℝ) : Complex.ofRealCLM c ∈ realAxis
   refine Submodule.mem_span_singleton.mpr ⟨c, ?_⟩
   simp
 
-/-- **G1 consumer.** For every constant orthogonal-sum graph over the real axis of `ℂ` and every
-base point, `Re` is injective on the whole graph over any ball, and on every tangent plane of the
-graph `(1/2)|w| ≤ |Re w|`. -/
 theorem cgp06_row_orthogonal_graph_realAxis_BPRE (w₀ : realAxis_BPREᗮ) (R : ℝ) (x : ℂ) :
     InjOn (fun t : realAxis_BPRE =>
       Complex.reCLM (x + orthogonalCoordinateSum realAxis_BPRE (t, w₀))) (ball 0 R) ∧

@@ -9,7 +9,7 @@ namespace DifferentialGeometry.CheegerGromovCompactness
 open Bundle
 open scoped _root_.Manifold ContDiff
 
-open PDE.RicciFlow.Perelman (lVelocity)
+open DifferentialGeometry.RicciFlow.Perelman (lVelocity)
 
 universe u uE uH
 
@@ -106,7 +106,6 @@ theorem SourceDomainMetricData.pullbackMetric_inner_lVelocity
         (g := fun y : SourceDomain (I := I) Phi k ↦ Phi.map k (y : P.M))
         hmap halpha (1 : Real))
   rw [hvel]
-
 
 theorem PointedCGHMaps.sourceMetric_inner_lVelocity
     {X : PointedFlowSeq.{u, uE, uH} (I := I)}

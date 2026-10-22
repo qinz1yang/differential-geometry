@@ -2,12 +2,12 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.Derivatives.Lo
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle Filter Manifold Set
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator (gradientFun)
-open Perelman (FlowMetricBall)
+open DifferentialGeometry.RicciFlow.Perelman (FlowMetricBall)
 open scoped Manifold ContDiff ENNReal Topology
 
 universe u uE uH
@@ -90,4 +90,4 @@ theorem exists_uniform_scalar_gradient_bound_on_Icc
     exact ENNReal.ofReal_pos.mpr (div_pos hrho (by norm_num))
   simpa only [B] using hgrad hS B hB hregB hcompleteB t htB x v hx
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

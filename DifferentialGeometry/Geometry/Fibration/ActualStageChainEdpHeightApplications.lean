@@ -3,35 +3,13 @@ import DifferentialGeometry.Geometry.Fibration.ActualEdgeBuffer
 import DifferentialGeometry.Geometry.Fibration.ActualEdgeCollarCircleApplications
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14ZeroTypes
 
-
-/-!
-# EDP04–EDP06's final-map clauses: the compact time trace, EDP06's rim step, the final family
-
-Lane C14-EDP-E. Blueprint `master207B.tex`, EDP04 (B:6974–6986: "the ENTIRE time-dependent inverse
-image lies in the interior of the SAME compact `Q_i` from EDP03. It is closed in `Q_i × [0,1]`, and
-hence compact") and EDP06 (B:7103–7108: a point of (EV) is in EDP06's band, two-stratum and in a
-circle chart), for a chain `C : Gaf02Chain L.toLocalChartPackets …` on `L : LocalChartPacketsC14`.
-
-* `edp04_trace_compact_C14_EDPE`: with EDP03's own `Q_j` (`edp03_buffer`), for every `|a| < 4Δ`
-  the whole trace of `X_a` in `Y_j × [0, 1]` lies in `int Q_j × [0, 1]` and is compact.
-* `edge_vertical_rank_C14Z_EDPE`: `D(g, T)` onto along the rim inside `Y_j`, on the final closed
-  family `LocalChartPacketsC14Z` (projection).
-* `eventually_edp06_final_rim_circle_EDPE` (consumer of `Gaf02Chain.edge_trace_EDPE` and of
-  C14-EDP6's binding `eventually_edp06_collar_circle_EDP6`, reused): on LC20's tail every point of
-  the actual rim `T = 4Δ` in `Y_j` with `|g_j| < 4Δ` is two-stratum and lies in a circle chart.
-
-The witnessing index and `x ∈ Y_j` are inputs here; that every point of `∂X₂` has one is EDP02's
-(ELoc) (needs GAF05/GAF06, sheet `state-C14-EDP-E.md`). FC34's transport, `f₂⁻¹(w) ∩ X₂`, X₁/B₁
-(GAF07) are not here.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -52,28 +30,21 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
   {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-/-- The model metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricN_EDPEb
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-/-- The model charts of `LocalChartPackets`, as a named local instance. -/
 local instance instChartedN_EDPEb
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-/-- The cone metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricC_EDPEb
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-/-- **EDP04's whole time trace is compact, inside the SAME compact buffer `Q_j`** (B:6974–6986):
-with EDP03's `Q_j` (`edp03_buffer`), for every `|a| < 4Δ` every trace point
-`p ∈ Y_j`, `τ ∈ [0, 1]`, `(1 − τ)η + τg = a`, `(1 − τ)H₀ + τT ≤ 4Δ` lies in `int Q_j`, and the
-trace `{(p, τ) : p ∈ Y_j, τ ∈ [0, 1], …}` is compact (closed in `Q_j × [0, 1]`). -/
 theorem edp04_trace_compact_C14_EDPE
     {L : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz}
@@ -138,9 +109,6 @@ theorem edp04_trace_compact_C14_EDPE
   · rintro ⟨⟨⟨hqQ, hqI⟩, hfib⟩, hH⟩
     exact ⟨hQY hqQ, hqI, hfib, hH⟩
 
-/-- **EDP04–EDP06's rim rank on the final closed family** (projection of
-`Gaf02Chain.edge_vertical_rank_EDPE`): at a point of `Y_j` with `|g| < 4Δ` and `T = 4Δ`, `D(g, T)`
-is onto. -/
 theorem edge_vertical_rank_C14Z_EDPE {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3}
     {L : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM}
@@ -165,14 +133,6 @@ theorem edge_vertical_rank_C14Z_EDPE {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3
 
 end Family
 
-
-/-- **EDP06's first step on the chain object, on LC20's tail** (B:7103–7108; consumer of
-`Gaf02Chain.edge_trace_EDPE` and of lane C14-EDP6's binding `eventually_edp06_collar_circle_EDP6`,
-reused, no no-three hypothesis): on one tail, for every family `LocalChartPacketsC14` on a scale in
-LC02's window (`β 3` below LC18's threshold, `3βc ≤ β 2 < 1`, `0 ≤ γ`) and every chain `C` on it
-with EDP01's and (SE)'s numbers, every point `x ∈ Y_j` of the actual rim `T = 4Δ` with
-`|g_j| < 4Δ` is two-stratum and lies at distance `< 2ρ(a)` from a circle centre `a` with
-`‖η_a(x)‖ < 2(1 + γ)`. -/
 theorem eventually_edp06_final_rim_circle_EDPE {Λ₀ : ℝ} (hΛ₀ : 0 < Λ₀) :
     ∃ w₀ : ℝ, 0 < w₀ ∧ ∀ w : ℝ, 0 < w → w < w₀ → w < 4 * Real.pi / 3 →
       ∀ (Y : ℕ → Type) [mY : ∀ i, MetricSpace (Y i)] [∀ i, ChartedSpace E3 (Y i)]

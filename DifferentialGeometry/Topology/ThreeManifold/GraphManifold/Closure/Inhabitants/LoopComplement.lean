@@ -1,19 +1,14 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopOrbit
 
-/-!
-A genuine deep complementary solid torus for the one-ball, one-handle loop in S³.
-Its whole compact image has Clifford height at least 3/4 and leaves a nonempty orbit shell.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
-open Set Function Metric Manifold DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint
-open GC.GraphManifold
+open Set Function Metric Manifold DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 local instance complementSphereSecond : SecondCountableTopology SphereCarrier.{0} :=
   secondCountableTopology_sphereCarrier
@@ -154,4 +149,4 @@ theorem loopComplementVertex_disjoint :
   change cliffordHeight p ≤ 0 at hs
   linarith
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

@@ -5,11 +5,11 @@ noncomputable section
 
 open Set Filter Manifold
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff Topology NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 
 universe u
 variable {P : OrientedThreeStage.{u}} {a s : ℝ} {G : P.IncomingSlab a s}
@@ -34,7 +34,6 @@ theorem TerminalLimitMetric.eventually_scalar_range_on_canonical_domains
     rw [heq] at hmul
     exact hmul.trans hs.1
   · exact hs.2.trans (mul_le_mul_of_nonneg_left hthi.le hC2.le)
-
 
 theorem TerminalLimitMetric.eventually_cap_neck_compact_capture
     (L : G.TerminalLimitMetric) {τ : ℕ → ℝ} (hτ : Tendsto τ atTop (𝓝[<] s))
@@ -203,4 +202,4 @@ theorem TerminalLimitMetric.eventually_normalizedNeck_of_moving_spatialNecks_of_
   exact L.eventually_normalizedNeck_of_moving_spatialNecks_of_scalar_control
     hτ hq hbound v hδ hδ1 hepsδ hfit k hk neck hqmin hrange
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab

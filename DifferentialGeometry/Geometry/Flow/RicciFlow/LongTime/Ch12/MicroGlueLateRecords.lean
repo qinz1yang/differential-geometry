@@ -1,16 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.MicroGlueTerminalLocal
 
-/-!
-# CH12-O3 (late records): the local-κ surgery-tolerant KL70.2 kernel with late cutoff records
-
-Same as `MicroGlueTerminalLocal.lean`, but cutoff records are only required for events `i` with
-`T₀ ≤ H.time i.succ`, under the extra premise `T₀ + θ ≤ t`.  The backward-trace capture chain of
-`ST/BackwardTraceChainCapture.lean` and `ST/BoundedCurvatureAtDistanceSlice.lean` is re-proved
-for such partial record families; the cap-window alternative is written inline.
-`..._closed_late_O3L` is the same kernel for a closed terminal slab `S` on `[time last, t]`
-(pinching then has to be assumed on the closed interval `Icc (time last) t`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -19,13 +8,13 @@ open Set Filter TopologicalSpace Manifold
 open DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace GC.LongTime.Ch12
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -1106,7 +1095,6 @@ theorem exists_scalar_bound_at_distance_of_not_capWindowPoint_terminal_late_O3L
     z hz hbad
   exact tendsto_atTop_add_const_left atTop _ tendsto_natCast_atTop_atTop
 
-
 theorem chain_traces_of_not_capWindowPoint_of_closedSlab_O3L
     (H : RetainedCoreHistory.{u}) (hend : H.time (Fin.last H.eventCount) = H.horizon) {t : ℝ}
     (S : (H.stage (Fin.last H.eventCount)).ClosedSlab (H.time (Fin.last H.eventCount)) t)
@@ -1626,5 +1614,4 @@ theorem exists_scalar_bound_at_distance_of_not_capWindowPoint_closed_late_O3L
     z hz hbad
   exact tendsto_atTop_add_const_left atTop _ tendsto_natCast_atTop_atTop
 
-
-end GC.LongTime.Ch12
+end DifferentialGeometry.RicciFlow.LongTime

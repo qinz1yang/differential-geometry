@@ -1,35 +1,13 @@
 import DifferentialGeometry.Geometry.Fibration.ActualCfs2223RowCFSB
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainLater
 
-/-!
-# CFS25 on the actual data: the uniform cutoff consumer at the chain's stages two and three
-
-Blueprint `master207B.tex`, CFS25 (`cor:fibration-uniform-cutoff-consumer`, B:3522–3568). On the
-chain `C : Gaf02Chain P …` (actual packets, actual clouds, CFS15 native outputs, the actual
-cutoffs; `F = 𝓔⁰`), the row's premises are produced, not assumed:
-
-* the actual PRECEDING adjustments supply (ZM) for the next edge / slim family and have cumulative
-  value error at most `4κ/5` and at most `3Σ_j/10` (`Gaf02Chain.prior_contract_CFSB`, `C.numbers`);
-* the auxiliary cutoffs are CFS23 (`ψ₂`, edge) and CFS22 (`ψ₃`, slim) — `cfs23_row_CFSB`,
-  `cfs22_row_CFSB` give their support, exact plateau and derivative requirements with
-  `C = 10⁴(N+1)²P⁴`, fixed before `Δ`;
-
-and the row's conclusions: the closed support localizes the ORIGINAL point to the stage core and
-CFS16 puts the perturbed projected input in the half-tube of the original centre
-(`C.stage_input_mem_tube`); CFS18 gives a smooth open neighbourhood of each actual image on which
-the stage map is smooth (`stage_neighborhood_CFSB`); the slim adjustment factors over `Q₂`; the
-derivative budget of every stage uses `b_j = C` (`C.numbers`).
-
-Main theorem: `Gaf02Chain.cfs25_row_CFSB`.
--/
-
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -53,11 +31,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V}
   {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-/-- **CFS18 at a stage of the chain**: if a preceding map `f` has its values in an open `O` on
-which the cutoff `ψ` is smooth, and the closed support of `ψ` along `f` localizes to the native
-tube of stage `st` (`π_st F p ∈ S_st`, `π_st f p ∈ B(π_st F p, Σ_st ρ(sel_st(π_st F p)))`), then
-the stage adjustment `adjustmentMap Q_st (π_st ∘ a_st) ψ` is smooth on an open `V` with
-`f(M) ⊆ V ⊆ O`. -/
 theorem stage_neighborhood_CFSB (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (st : Fin 3)
     (ψ : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) → ℝ)
     (f : X → BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))
@@ -105,7 +78,6 @@ theorem stage_neighborhood_CFSB (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (st : Fin 
   · rfl
   · rw [adjustmentMap_apply, hzero z hz hzt, zero_smul, add_zero, id]
 
-/-- CFS25, the preceding errors and (ZM) at the chain's preceding maps. -/
 theorem cfs25_prior_CFSB (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
     (∀ q, ‖C.g₁ q - cgpGlobalMap P.toLocalChartFamily P.zero q‖ ≤ 4 * gafKappa / 5 * ρ q ∧
       ‖C.g₁ q - cgpGlobalMap P.toLocalChartFamily P.zero q‖ ≤ 3 * S 1 / 10 * ρ q) ∧
@@ -124,8 +96,6 @@ theorem cfs25_prior_CFSB (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
     fun q => ⟨(k5 q).le.trans (mul_le_mul_of_nonneg_right hc₁κ (hρ q).le),
       (k5 q).le.trans (mul_le_mul_of_nonneg_right hc₁s (hρ q).le)⟩, hZM₁, hZM₂⟩
 
-/-- CFS25, CFS16 at the closed supports: the stage-two / stage-three closed supports localize the
-original point and put the projected perturbed input in the half-tube of the original centre. -/
 theorem cfs25_tube_CFSB (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
     (∀ p, C.g₁ p ∈ tsupport (gafStageTwoCutoff P.toLocalChartFamily P.zero) →
       (∃ j : P.edge.finite_centres.toFinset, p ∈ ball j.1 (100 * Δ * ρ j.1) ∧
@@ -153,8 +123,6 @@ theorem cfs25_tube_CFSB (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
   exact ⟨fun p hp => ⟨e4 p hp, (C.stage_input_mem_tube p).2.1 hp⟩,
     fun p hp => ⟨s4 p hp, (C.stage_input_mem_tube p).2.2 hp⟩⟩
 
-/-- CFS25, CFS18 and FC32: the stage maps `Ψ₂`, `Ψ₃` are smooth on open neighbourhoods of the
-actual preceding images, and `Ψ₃` commutes with `π_{Q₂}`. -/
 theorem cfs25_smooth_CFSB (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
     (∃ W : Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)), IsOpen W ∧
       range C.g₁ ⊆ W ∧ W ⊆ {z | 0 < gafScaleMarker P.toLocalChartFamily P.zero z} ∧
@@ -183,14 +151,6 @@ theorem cfs25_smooth_CFSB (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
     (fun z => Submodule.starProjection_apply_mem _ _)
     (gafStageThreeCutoff_starProjection_BAS P) z
 
-/-- **CFS25** (`cor:fibration-uniform-cutoff-consumer`) on the actual data of the chain. The actual
-preceding adjustments `g₁`, `g₂` have cumulative value errors at most `4κ/5` and at most
-`3Σ_j/10` (`j` = the next stage) and supply (ZM) for the next edge / slim family; the auxiliary
-cutoffs are CFS23 (`ψ₂`) and CFS22 (`ψ₃`) with their support, exact plateau and derivative bound
-`C/ρ`, `C = 10⁴(N+1)²P⁴` fixed before `Δ`; their closed supports localize the original point and
-CFS16 puts `π_j g_{j−1} p` in the half-tube of the original centre; CFS18: each stage map is
-smooth on an open neighbourhood of the actual preceding image; the slim adjustment factors over
-`Q₂`; every stage derivative budget is the one with `b_j = C`. -/
 theorem cfs25_row_CFSB (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
     (∀ q, ‖C.g₁ q - cgpGlobalMap P.toLocalChartFamily P.zero q‖ ≤ 4 * gafKappa / 5 * ρ q ∧
       ‖C.g₁ q - cgpGlobalMap P.toLocalChartFamily P.zero q‖ ≤ 3 * S 1 / 10 * ρ q) ∧

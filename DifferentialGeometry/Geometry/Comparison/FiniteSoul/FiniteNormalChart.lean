@@ -1,17 +1,6 @@
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShaveOpenCore
 import DifferentialGeometry.Geometry.Exponential.FiniteMetric.DerivativeAtZero
 
-/-!
-# Normal charts of a finite-order metric as partial diffeomorphisms (lane CMS3-SLICE, group G2)
-
-`exists_uniform_normal_partialDiffeomorph`: on a compact set `K` there is a uniform radius `ρ > 0` such
-that for every `x ∈ K` the normal chart of CM1.d (`exists_uniform_normal_charts`) is a `C^r` partial
-diffeomorphism `e : E → M` with source the `g_x`-ball of radius `ρ`, target `ball x ρ`, `e = exp_x` on
-its source, `d(x, e v) = |v|_{g_x}`, source balanced (`t • v` for `|t| ≤ 1`), `e 0 = x` and
-`d e (0) = id` (`hasMFDerivAt_expMap_zero`). This is the finite-order replacement of the smooth suite's
-diagonal inverse branches in the S3-SLICE route.
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -27,7 +16,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
-/-- An open partial homeomorphism `E → M` that is `C^n` both ways, as a partial diffeomorphism. -/
 def partialDiffeomorphOfContMDiffOn {n : WithTop ℕ∞} (e : OpenPartialHomeomorph E M)
     (h₁ : ContMDiffOn 𝓘(ℝ, E) I n e e.source) (h₂ : ContMDiffOn I 𝓘(ℝ, E) n e.symm e.target) :
     PartialDiffeomorph 𝓘(ℝ, E) I E M n where
@@ -49,7 +37,6 @@ attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddC
 
 variable {r : ℕ∞}
 
-/-- **Uniform normal charts as `C^r` partial diffeomorphisms** (`2 ≤ r`). -/
 theorem exists_uniform_normal_partialDiffeomorph
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)

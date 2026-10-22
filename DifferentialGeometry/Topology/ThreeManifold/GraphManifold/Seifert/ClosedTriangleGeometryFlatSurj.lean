@@ -1,29 +1,15 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatFold
-
-/-!
-# The fold of a flat closed triangle block is onto
-
-Lane B3 (design `docs/geometrization/handoffs/20261004-design-b3-closed-triangle-assembly.md`,
-§4). In the closed triangle every point other than a vertex lies in the good sector of the vertex
-discs (`triangle_sector_one`, `triangle_sector_two`, `triangle_sector_three`), so on the triangle
-minus the outer vertex the fold is `P ∘ liftP` and on its mirror `P ∘ liftM`
-(`flatMap_of_triangle`, `flatMap_of_conjTriangle`). Every point of the block is `P (u, ζ)` with
-`|u| < 7/2` or on a core circle: for `Im u ≥ 0` take the preimage of `u` in the triangle and the
-fibre coordinate solving `e(t/ℓ) Ψ = ζ`, for `Im u < 0` the mirror point, and a core circle is the
-image of the fibre over its vertex (`surjective_flatMap`).
--/
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatFold
 
 set_option autoImplicit false
 
 noncomputable section
 open Set Complex
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold GC.Geometry
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Geometry
 open scoped Topology ComplexConjugate ContDiff Manifold
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace ClosedTriangle
 
@@ -269,4 +255,4 @@ end Surj
 
 end ClosedTriangle
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

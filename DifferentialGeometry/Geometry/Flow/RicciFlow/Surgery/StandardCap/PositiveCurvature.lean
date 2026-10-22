@@ -8,7 +8,7 @@ open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Riemannian
 open scoped Manifold InnerProductSpace ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.StandardCap
 
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 
@@ -70,4 +70,4 @@ theorem sectionalCurvature_pos {x : E3} (hL : ‖x‖ < transitionEnd) (u v : E3
   exact (div_pos (metricRm04_pos hL u v hpos) hpos).trans_eq
     (sectionalCurvature_eq_metricRm04StandardAt_div metric x u v).symm
 
-end DifferentialGeometry.PDE.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.StandardCap

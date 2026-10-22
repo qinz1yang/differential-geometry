@@ -17,7 +17,6 @@ structure HasContinuousIsolatedZero (V : ∀ x : M, TangentSpace I x) (x : M) : 
     ContinuousOn (fun y => (⟨y, V y⟩ : TangentBundle I M)) s
   isolated : ∀ᶠ y in 𝓝 x, V y = 0 → y = x
 
-
 theorem HasContinuousIsolatedZero.neg {V : ∀ x : M, TangentSpace I x} {x : M}
     (hV : HasContinuousIsolatedZero I V x) : HasContinuousIsolatedZero I (-V) x where
   zero := by change -V x = 0; rw [hV.zero, neg_zero]

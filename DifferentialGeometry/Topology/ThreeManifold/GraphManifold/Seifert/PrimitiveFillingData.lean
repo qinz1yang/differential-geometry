@@ -1,22 +1,14 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CollarGermAdapter
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Adapters
 
-/-!
-# Actual primitive filling data
-
-The product host and the filling solids have complete piece and port correspondences. Filling
-slopes are arbitrary primitive slopes, including the fibre slope. The boundary correction goes
-from the original solid coordinates through the host map to the target solid coordinates.
--/
-
 set_option autoImplicit false
 noncomputable section
 open Set
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 structure PrimitiveFillingPresentation (W : CompactCarrier.{u}) (n r : ℕ) where
   presentation : TorusPresentation W
@@ -146,4 +138,4 @@ theorem external_owned (a : Fin r) : range (E.torusMap a) ⊆ D.piece (A.piece n
 
 end PrimitiveFillingPieces
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

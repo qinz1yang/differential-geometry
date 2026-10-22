@@ -12,6 +12,7 @@ import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Permutation.FiberNo
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.Linearization
 import DifferentialGeometry.Geometry.Metric.DeTurck.ConnectionDifference.Identities
 import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.BracketDivergenceForm
+
 open DifferentialGeometry.Tensor.Multilinear
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Spectral
@@ -28,7 +29,7 @@ open scoped ENNReal NNReal BigOperators Manifold ContDiff
 
 namespace DifferentialGeometry.Analysis.Sobolev
 
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
   (connectionDifferenceCovDerivBiContrFib deTurckLieConnectionDifferenceDerivativeBiContrFib_contMDiff deTurckLieCovariantDerivativeInsertionFib deTurckLieCovariantDerivativeInsertionFib_contMDiff
@@ -44,7 +45,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.PDE.DeTurck.RicciLinearization
+open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
   (metricPerturbationPath convexPerturbation metricPerturbationPath_inner_of_mem convexPerturbation_gFibreOpBound_abs
     abs_convex_smallConstant_lt_one metricPerturbationPathDomain)
 open DifferentialGeometry.SmoothRiemannianMetric
@@ -347,16 +348,16 @@ lemma deTurckLieConnectionDifferenceDerivativeLoweredCc_unitModel_apply (g₀ g�
 def deTurckLieConnectionDifferenceDerivativeConnTermPt (g₀ gc : SmoothRiemannianMetric I M) :
     ContMDiffSection I (E →L[ℝ] (E →L[ℝ] E)) ∞
       (fun x : M => TangentSpace I x →L[ℝ] (TangentSpace I x →L[ℝ] TangentSpace I x)) :=
-  ⟨fun x : M => PDE.DeTurck.connectionDifference (I := I) gc g₀ x,
+  ⟨fun x : M => RicciFlow.DeTurck.connectionDifference (I := I) gc g₀ x,
     bilinEndoField_contMDiff (I := I) (M := M)
-      (fun x : M => PDE.DeTurck.connectionDifference (I := I) gc g₀ x)
-      (fun V0 W => PDE.DeTurck.connectionDifference_contMDiff (I := I) gc g₀ V0.contMDiff W.contMDiff)⟩
+      (fun x : M => RicciFlow.DeTurck.connectionDifference (I := I) gc g₀ x)
+      (fun V0 W => RicciFlow.DeTurck.connectionDifference_contMDiff (I := I) gc g₀ V0.contMDiff W.contMDiff)⟩
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
 private lemma deTurckLieConnectionDifferenceDerivativeConnTermPt_apply (g₀ gc : SmoothRiemannianMetric I M) (x : M) :
-    deTurckLieConnectionDifferenceDerivativeConnTermPt (I := I) (M := M) g₀ gc x = PDE.DeTurck.connectionDifference (I := I) gc g₀ x := rfl
+    deTurckLieConnectionDifferenceDerivativeConnTermPt (I := I) (M := M) g₀ gc x = RicciFlow.DeTurck.connectionDifference (I := I) gc g₀ x := rfl
 
 def deTurckLieConnectionDifferenceDerivativeQuadCc (g₀ g_arm g_out : SmoothRiemannianMetric I M) :
     SmoothCcTensor g₀ 1 3 :=
@@ -372,8 +373,8 @@ lemma deTurckLieConnectionDifferenceDerivativeQuadCc_toModel (g₀ g_arm g_out :
         ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 3 I x from
           (deTurckLieConnectionDifferenceDerivativeQuadCc (I := I) (M := M) g₀ g_arm g_out).toSection x) om) w =
       cotangentToDual (I := I) (x := x) om
-        (PDE.DeTurck.connectionDifference (I := I) g_out g₀ x
-          (PDE.DeTurck.connectionDifference (I := I) g_arm g₀ x
+        (RicciFlow.DeTurck.connectionDifference (I := I) g_out g₀ x
+          (RicciFlow.DeTurck.connectionDifference (I := I) g_arm g₀ x
             ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (w 1))
             ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (w 2)))
           ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (w 0))) := by
@@ -401,7 +402,7 @@ lemma deTurckLieConnectionDifferenceDerivativeQuadCc_toModel (g₀ g_arm g_out :
                 ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (w 1))
                 ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (w 2)))
           else w 0)) =
-      (Fin.cons (PDE.DeTurck.connectionDifference (I := I) g_arm g₀ x
+      (Fin.cons (RicciFlow.DeTurck.connectionDifference (I := I) g_arm g₀ x
           ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (w 1))
           ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (w 2)))
         (fun _ : Fin 1 =>

@@ -1,19 +1,13 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopArcLayer
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopArcLayer
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0Strong
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopRimProduct
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopRimProduct
 
-/-!
-The SAME actual original ball-handle cycle, deep solid core and first-circle region assemble.
-Its actual one handle and two corners retain the original RimProduct in the strong closed wrapper.
--/
 set_option autoImplicit false
 noncomputable section
 open Set Function Metric Manifold DifferentialGeometry DifferentialGeometry.Topology
-open GC.GraphManifold GC.Endpoint
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff Topology
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open FC39P0
 
 def loopActualCertificate : DecompositionCertificate
@@ -60,4 +54,4 @@ theorem loopActualStrongCertificate_same : loopActualStrongCertificate.val =
 theorem loopActualClosedCertificate_same :
     loopActualClosedCertificate.cert = loopActualCertificate := rfl
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

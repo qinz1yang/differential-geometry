@@ -3,14 +3,6 @@ import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalCross
 import DifferentialGeometry.Geometry.Comparison.SectionalLowerBound
 import DifferentialGeometry.Geometry.Metric.RicciSoliton.Models
 
-/-!
-# The flat torus has vanishing curvature (S-FIXTURE-C1, K1, file 8)
-
-`torMetric_sectional_FXC1`: `SectionalBoundedBelowAt (torMetric_FXC1 Λ) y K` for every `K ≤ 0`
-(`sec = 0`): the Riemann tensor of `torMetric` pulls back along the local isometry `torPi` to the
-Riemann tensor of the Euclidean metric, which vanishes (`metricRm04StandardAt_localPullMetric`).
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -26,7 +18,6 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-/-- The Riemann tensor of the flat torus vanishes. -/
 theorem torMetric_rm04_FXC1 (Λ : TorusPeriods_FXC1) (y : Tor_FXC1 Λ)
     (v w : TangentSpace 𝓘(ℝ, E3) y) :
     metricRm04StandardAt (torMetric_FXC1 Λ) y v w w v = 0 := by
@@ -48,7 +39,6 @@ theorem torMetric_rm04_FXC1 (Λ : TorusPeriods_FXC1) (y : Tor_FXC1 Λ)
   simp only [metricRm04StandardAt_apply, euclideanMetric_metricRm04At_eq_zero]
   rfl
 
-/-- **`sec = 0`**: the flat torus is bounded below by every nonpositive constant. -/
 theorem torMetric_sectional_FXC1 (Λ : TorusPeriods_FXC1) (y : Tor_FXC1 Λ) {K : ℝ} (hK : K ≤ 0) :
     SectionalBoundedBelowAt (torMetric_FXC1 Λ) y K := by
   have h0 : SectionalBoundedBelowAt (torMetric_FXC1 Λ) y 0 := by
